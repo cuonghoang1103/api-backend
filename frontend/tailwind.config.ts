@@ -79,7 +79,16 @@ const config: Config = {
             DEFAULT: "var(--c-danger)",
             bg: "var(--c-danger-bg)",
           },
-          info: "var(--c-info)",
+          info: {
+            DEFAULT: "var(--c-info)",
+            bg: "var(--c-info-bg)",
+          },
+          code: {
+            bg: "var(--c-code-bg)",
+            text: "var(--c-code-text)",
+            border: "var(--c-code-border)",
+            "inline-bg": "var(--c-code-inline-bg)",
+          },
           focus: "var(--c-focus)",
           overlay: "var(--c-overlay)",
         },

@@ -45,8 +45,6 @@ import { nenMotCot, tachGachDauDong } from '@/lib/courseBlurb';
 import { tachCauDai } from '@/lib/courseDescription';
 import { phimKhoa } from '@/lib/videoMoDau';
 import { CourseDescription } from '@/components/courses/CourseDescription';
-import TienDoDuAn from '@/components/courses/du-an/TienDoDuAn';
-import CourseLabCard from '@/components/labs/CourseLabCard';
 import { HangKhoaV2 } from '@/components/courses/chuong-trinh/v2/TheKhoaV2';
 import {
   chonNgonNgu,
@@ -69,7 +67,9 @@ import {
   thoiLuongGio,
   type BoChuKhoaV2,
 } from './chuKhoaV2';
+import { DuAnKhoaV2 } from './DuAnKhoaV2';
 import { MucLucV2 } from './MucLucV2';
+import { PhongLabV2 } from './PhongLabV2';
 import { ThanhCtaMobileV2 } from './ThanhCtaMobileV2';
 import { TheDangKyV2 } from './TheDangKyV2';
 import v2s from './v2.module.css';
@@ -417,8 +417,8 @@ export default function TrangKhoaV2({
 
   const labVaDuAn = (
     <>
-      <CourseLabCard slug={course.slug} locale={locale} />
-      <TienDoDuAn courseSlug={course.slug} locale={locale} baiTheoSlug={baiTheoSlug} />
+      <PhongLabV2 slug={course.slug} locale={locale} />
+      <DuAnKhoaV2 courseSlug={course.slug} locale={locale} baiTheoSlug={baiTheoSlug} />
     </>
   );
 
@@ -621,7 +621,7 @@ export default function TrangKhoaV2({
                     </li>
                   ))}
                 </ul>
-                <div className={cn(v2s.cauNoiK, 'mt-6 space-y-6 empty:hidden [&>a]:mb-0')}>{labVaDuAn}</div>
+                <div className="empty:hidden [&>a]:mt-6 [&>section]:mt-12">{labVaDuAn}</div>
               </section>
             )}
 
@@ -653,7 +653,7 @@ export default function TrangKhoaV2({
               onMoBaiSoDo={onMoBaiSoDo}
               khoiDauPhu={
                 danhSachHocDuoc.length === 0 ? (
-                  <div className={cn(v2s.cauNoiK, 'mb-8 space-y-6 empty:hidden [&>a]:mb-0')}>{labVaDuAn}</div>
+                  <div className="mb-12 empty:hidden [&>section:not(:first-child)]:mt-12">{labVaDuAn}</div>
                 ) : undefined
               }
               className={danhSachHocDuoc.length > 0 ? PHAN_CACH_MUC : 'mt-12'}

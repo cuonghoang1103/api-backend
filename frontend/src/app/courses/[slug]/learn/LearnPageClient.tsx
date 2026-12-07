@@ -33,6 +33,9 @@ import LessonPdfViewer from './LessonPdfViewer';
 import type { Course, LessonDto, LessonProgress, LessonDetail, LessonVideoTrack, VideoTrackKey } from '@/types';
 import { useToMauCode } from '@/lib/toMauCode';
 import { LAB_SELECTOR } from '@/components/labs/selector';
+import { useUiV2 } from '@/lib/useUiV2';
+import TrangHocV2, { type TrangHocV2Props } from '@/components/courses/hoc/v2/TrangHocV2';
+import { KhungChoHocV2, LoiHocV2 } from '@/components/courses/hoc/v2/KhungChoHocV2';
 import dynamic from 'next/dynamic';
 
 // Bôi đen → "📝 Lưu vào sổ tay" + mục "Ghi chú của bạn cho bài này".
@@ -141,6 +144,7 @@ interface LearnPageClientProps {
 }
 
 export default function LearnPageClient({ slug }: LearnPageClientProps) {
+  const uiV2 = useUiV2();
   // The server-side wrapper (page.tsx) has already verified
   // the backend_token httpOnly cookie is present, so we don't
   // need the multi-source auth gate (mounted && isHydrated &&
@@ -674,6 +678,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   };
 
   if (loading) {
+    if (uiV2) return <KhungChoHocV2 />;
     return (
       <div className="min-h-screen bg-darkbg flex items-center justify-center">
         <Loader2 className="w-10 h-10 animate-spin text-neon-violet" />
@@ -682,6 +687,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   }
 
   if (loadError === 'NOT_FOUND' || (!course && loadError)) {
+    if (uiV2) return <LoiHocV2 kieu={loadError === 'NETWORK' ? 'NETWORK' : 'NOT_FOUND'} slug={slug} en={locale === 'en'} onThuLai={loadError === 'NETWORK' ? loadCourse : undefined} />;
     return (
       <div className="min-h-screen bg-darkbg flex items-center justify-center px-4">
         <div className="text-center max-w-md">
@@ -714,6 +720,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   }
 
   if (loadError === 'NETWORK') {
+    if (uiV2) return <LoiHocV2 kieu="NETWORK" slug={slug} en={locale === 'en'} onThuLai={loadCourse} />;
     return (
       <div className="min-h-screen bg-darkbg flex items-center justify-center px-4">
         <div className="text-center max-w-md">
@@ -748,6 +755,62 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   const overallProgress = course.totalLessons > 0
     ? Math.round((progress.filter(p => p.isCompleted).length / course.totalLessons) * 100)
     : 0;
+
+  const hocV2: TrangHocV2Props = {
+    slug,
+    locale,
+    setLocale,
+    course,
+    currentLesson,
+    lessonDetail,
+    progress,
+    isCompleted,
+    daXongBai,
+    overallProgress,
+    flatLessons,
+    currentIndex,
+    prevLesson,
+    nextLesson,
+    chuongCuaBai,
+    selectLesson,
+    markComplete,
+    savingProgress,
+    expandedSections,
+    setExpandedSections,
+    toggleSection,
+    lessonDuration,
+    sectionDuration,
+    videoTracks,
+    activeTrack,
+    activeVideo,
+    chooseTrack,
+    videoKey,
+    resumeAt,
+    dangKyPlayer,
+    savePosition,
+    reportDuration,
+    layGiayVideo,
+    tuaToiMoc,
+    khungVideoRef,
+    khungNoiDungRef,
+    daDangNhap,
+    certificate,
+    redeemCode,
+    redeeming,
+    handleRedeem,
+    courseDocs,
+    thuVienMo,
+    setThuVienMo,
+    dongThuVien,
+    previewKind,
+    previewDocument,
+    previewingDocId,
+    withLessonRef,
+    toEmbedUrl,
+    CourseVideoPlayer,
+    LessonYouTubePlayer,
+  };
+  if (uiV2) return <TrangHocV2 {...hocV2} />;
 
   return (
     <div className="h-screen bg-darkbg flex flex-col pt-16 overflow-hidden">

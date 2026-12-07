@@ -194,6 +194,18 @@ export const CHU_KHOA_V2 = {
     vietDanhGia: 'Viết đánh giá',
     khongThayMoTa: 'Khoá học này không tồn tại hoặc chưa được xuất bản.',
     dangTaiKhoa: 'Đang tải khoá học',
+    phongLab: 'Phòng lab',
+    duAnCuoiKhoa: 'Dự án cuối khoá',
+    duAnMoTa: (soDeTai: number, soMoc: number) =>
+      `Một dự án thật làm dần theo từng chương: ${soDeTai} đề tài gợi ý (hoặc tự chọn, AI duyệt), ${soMoc} mốc, cuối khoá bảo vệ chấm theo rubric.`,
+    duAnGoiY: 'Gợi ý',
+    duAnChuaChon: 'Bạn chưa chọn đề tài.',
+    duAnChonDeTai: 'Chọn đề tài →',
+    duAnMoc: (xong: number, tong: number) => `${xong}/${tong} mốc`,
+    mocDaXong: 'Đã xong',
+    mocDangLam: 'Đang làm',
+    mocChuaLam: 'Chưa nộp',
+    diemBaoVeCaoNhat: 'Điểm bảo vệ cao nhất',
   },
   en: {
     fptuAcademy: 'FPTU Academy',
@@ -250,6 +262,19 @@ export const CHU_KHOA_V2 = {
     vietDanhGia: 'Write a review',
     khongThayMoTa: 'This course does not exist or has not been published yet.',
     dangTaiKhoa: 'Loading course',
+    phongLab: 'Lab',
+    duAnCuoiKhoa: 'Final project',
+    duAnMoTa: (soDeTai: number, soMoc: number) =>
+      `One real project built chapter by chapter: ${soDeTai} suggested topics (or your own, AI-reviewed), ${soMoc} milestones, then a defence graded on a rubric.`,
+    duAnGoiY: 'Suggested',
+    duAnChuaChon: 'You have not chosen a topic yet.',
+    duAnChonDeTai: 'Choose a topic →',
+    duAnMoc: (xong: number, tong: number) =>
+      `${xong}/${tong} ${tong === 1 ? 'milestone' : 'milestones'}`,
+    mocDaXong: 'Done',
+    mocDangLam: 'In progress',
+    mocChuaLam: 'To do',
+    diemBaoVeCaoNhat: 'Best defence score',
   },
 } as const;
 

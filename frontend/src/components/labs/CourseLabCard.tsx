@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { FlaskConical, ArrowRight } from 'lucide-react';
 
-const LAB_OF: Record<string, { href: string; vi: string; en: string; subVi: string; subEn: string }> = {
+export const LAB_OF: Record<string, { href: string; vi: string; en: string; subVi: string; subEn: string }> = {
   'introduction-to-computer-science': {
     href: '/cpu-lab', vi: 'Phòng lab: Máy tính từ số 0', en: 'Lab: A computer from zero',
     subVi: '6 mô phỏng (bit, chữ & số thực, cổng logic, CPU, từ C tới mã máy, cache) — mỗi cái có hướng dẫn từng bước.',

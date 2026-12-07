@@ -33,7 +33,11 @@ const ICON: Record<LoaiNut, LucideIcon> = {
   'bat-dau': Star, bai: Play, slide: Presentation, lab: FlaskConical, 'code-lab': Code2, quiz: ListChecks,
   'du-an': Hammer, 'de-thi': Trophy, 'on-tap': Layers, 'tai-lieu': FileText, 'chuyen-sau': Sparkles,
 };
-const MAU_TT: Record<TrangThai, string> = { xong: '#22c55e', dang: '#8b5cf6', chua: '#94a3b8' };
+const MAU_TT: Record<TrangThai, string> = {
+  xong: 'var(--sd-xong, #22c55e)',
+  dang: 'var(--sd-dang, #8b5cf6)',
+  chua: 'var(--sd-chua, #94a3b8)',
+};
 const VANG = {
   nen: 'var(--sd-chuong-nen, #facc15)',
   chu: 'var(--sd-chuong-chu, #1c1917)',
@@ -80,9 +84,9 @@ function useLaHep() {
 
 /** Nền ô theo loại: lý thuyết ⇒ vàng nhạt (kiểu roadmap.sh), thực hành ⇒ nhuộm màu loại; xong ⇒ xanh nhạt. */
 function nenNut(n: NutRoadmap) {
-  if (n.trangThai === 'xong') return 'color-mix(in srgb, #22c55e 13%, var(--bg-card))';
-  if (n.ben === 'phai') return `color-mix(in srgb, ${NHAN_LOAI_NUT[n.loai].mau} 11%, var(--bg-card))`;
-  return 'color-mix(in srgb, #fde68a 24%, var(--bg-card))';
+  if (n.trangThai === 'xong') return 'var(--sd-nut-xong, color-mix(in srgb, #22c55e 13%, var(--bg-card)))';
+  if (n.ben === 'phai') return `var(--sd-nut-phai, color-mix(in srgb, ${NHAN_LOAI_NUT[n.loai].mau} 11%, var(--bg-card)))`;
+  return 'var(--sd-nut-trai, color-mix(in srgb, #fde68a 24%, var(--bg-card)))';
 }
 
 function ONut({ n, lang, chon, onChon, onRef }: {
@@ -90,6 +94,7 @@ function ONut({ n, lang, chon, onChon, onRef }: {
 }) {
   const Icon = ICON[n.loai];
   const mau = NHAN_LOAI_NUT[n.loai].mau;
+  const mauLoai = `var(--sd-loai, ${mau})`;
   const tl = thoiLuongChu(n.thoiLuong, lang);
   const dang = n.trangThai === 'dang';
   return (
@@ -99,24 +104,24 @@ function ONut({ n, lang, chon, onChon, onRef }: {
       className="group relative flex w-full items-start gap-2 rounded-xl border px-2.5 py-2 text-left outline-none transition hover:-translate-y-px hover:shadow-md focus-visible:ring-2"
       style={{
         background: nenNut(n),
-        borderColor: chon ? mau : dang ? '#8b5cf6' : n.trangThai === 'xong' ? '#22c55e88' : 'var(--border-color)',
-        borderLeft: `4px solid ${mau}`,
-        boxShadow: chon ? `0 0 0 2px ${mau}55` : dang ? '0 0 0 2px #8b5cf655, 0 6px 18px -10px #8b5cf6' : undefined,
-        ['--tw-ring-color' as string]: mau,
+        borderColor: chon ? mauLoai : dang ? 'var(--sd-dang, #8b5cf6)' : n.trangThai === 'xong' ? 'var(--sd-xong-vien, #22c55e88)' : 'var(--border-color)',
+        borderLeft: `4px solid ${mauLoai}`,
+        boxShadow: chon ? `var(--sd-chon-bong, 0 0 0 2px ${mau}55)` : dang ? 'var(--sd-dang-bong, 0 0 0 2px #8b5cf655, 0 6px 18px -10px #8b5cf6)' : undefined,
+        ['--tw-ring-color' as string]: mauLoai,
       }}>
-      <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: mau }} aria-hidden />
+      <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: mauLoai }} aria-hidden />
       <span className="min-w-0 flex-1">
         <span className="line-clamp-2 text-[12.5px] font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>
-          {n.so && <span className="mr-1 font-bold tabular-nums" style={{ color: mau }}>{n.so}</span>}{n.ten}
+          {n.so && <span className="mr-1 font-bold tabular-nums" style={{ color: mauLoai }}>{n.so}</span>}{n.ten}
         </span>
-        <span className="mt-0.5 flex items-center gap-1.5 text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
-          <span style={{ color: mau }} className="font-semibold">{NHAN_LOAI_NUT[n.loai][lang]}</span>
+        <span className="mt-0.5 flex items-center gap-1.5 text-[length:var(--sd-fs-nho,10.5px)]" style={{ color: 'var(--text-muted)' }}>
+          <span style={{ color: mauLoai }} className="font-semibold">{NHAN_LOAI_NUT[n.loai][lang]}</span>
           {tl && <><span aria-hidden>·</span><span>{tl}</span></>}
-          {dang && <span className="ml-auto rounded-full px-1.5 text-[9.5px] font-bold text-white" style={{ background: '#8b5cf6' }}>{T[lang].dangHoc}</span>}
+          {dang && <span className="ml-auto rounded-full px-1.5 text-[length:var(--sd-fs-nho,9.5px)] font-bold" style={{ background: 'var(--sd-dang, #8b5cf6)', color: 'var(--sd-tren-dang, #fff)' }}>{T[lang].dangHoc}</span>}
         </span>
       </span>
       {n.trangThai === 'xong' && (
-        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-white" style={{ background: '#22c55e' }} aria-hidden>
+        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full" style={{ background: 'var(--sd-xong, #22c55e)', color: 'var(--sd-tren-xong, #fff)' }} aria-hidden>
           <Check className="h-2.5 w-2.5" strokeWidth={3.5} />
         </span>
       )}
@@ -128,14 +133,14 @@ function OChuong({ c, lang, onRef }: { c: ChangRoadmap; lang: Lang; onRef?: (el:
   const pct = c.tong ? Math.round((c.xong / c.tong) * 100) : 0;
   return (
     <div ref={onRef} className="relative z-[1] w-full rounded-xl border-2 px-3 py-2.5 text-center shadow-sm"
-      style={{ background: VANG.nen, borderColor: c.trangThai === 'xong' ? '#15803d' : VANG.vien, color: VANG.chu }}>
-      <div className="flex items-center justify-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider opacity-75">
+      style={{ background: VANG.nen, borderColor: c.trangThai === 'xong' ? 'var(--sd-xong-vien, #15803d)' : VANG.vien, color: VANG.chu }}>
+      <div className="flex items-center justify-center gap-1.5 text-[length:var(--sd-fs-nho,10.5px)] font-bold uppercase tracking-wider opacity-75">
         {c.trangThai === 'xong' && <Check className="h-3 w-3" strokeWidth={3.5} />}{c.nhan}
       </div>
       <div className="mt-0.5 line-clamp-2 text-[14px] font-extrabold leading-snug">{c.ten}</div>
-      <div className="mt-1.5 flex items-center gap-2 text-[10.5px] font-semibold opacity-80">
-        <span className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ background: 'rgba(28,25,23,0.15)' }}>
-          <span className="block h-full rounded-full" style={{ width: `${pct}%`, background: '#15803d' }} />
+      <div className="mt-1.5 flex items-center gap-2 text-[length:var(--sd-fs-nho,10.5px)] font-semibold opacity-80">
+        <span className="h-1.5 flex-1 overflow-hidden rounded-full" style={{ background: 'var(--sd-chuong-ray, rgba(28,25,23,0.15))' }}>
+          <span className="block h-full rounded-full" style={{ width: `${pct}%`, background: 'var(--sd-xong, #15803d)' }} />
         </span>
         <span className="tabular-nums">{c.xong}/{c.tong}</span>
         {c.thoiLuong > 0 && <span className="tabular-nums">· {thoiLuongChu(c.thoiLuong, lang)}</span>}
@@ -194,7 +199,7 @@ function HangChuong({ c, lang, chonId, onChon }: { c: ChangRoadmap; lang: Lang; 
       <div className="flex flex-col items-center gap-2">
         <OChuong c={c} lang={lang} onRef={(el) => { truc.current = el; }} />
         {c.hoc && (
-          <p className="relative z-[1] rounded-lg px-2.5 py-1.5 text-center text-[11px] leading-snug" title={c.hoc}
+          <p className="relative z-[1] rounded-lg px-2.5 py-1.5 text-center text-[length:var(--sd-fs-nho,11px)] leading-snug" title={c.hoc}
             style={{ background: 'var(--bg-card)', color: 'var(--text-secondary)', border: '1px solid var(--border-color)' }}>
             <span className="line-clamp-3">{c.hoc}</span>
           </p>
@@ -210,7 +215,7 @@ function HangChuong({ c, lang, chonId, onChon }: { c: ChangRoadmap; lang: Lang; 
 function KhoiChu({ tieuDe, icon: Icon, children, mau }: { tieuDe: string; icon: LucideIcon; children: React.ReactNode; mau: string }) {
   return (
     <div className="relative z-[1] rounded-xl border p-3 text-left" style={{ background: 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
-      <p className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide" style={{ color: mau }}><Icon className="h-3.5 w-3.5" /> {tieuDe}</p>
+      <p className="mb-1 flex items-center gap-1.5 text-[length:var(--sd-fs-nho,11px)] font-bold uppercase tracking-wide" style={{ color: mau }}><Icon className="h-3.5 w-3.5" /> {tieuDe}</p>
       <div className="text-[12px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{children}</div>
     </div>
   );
@@ -309,34 +314,34 @@ function SoDoMayTinh({ chang, lang, chonId, onChon, yeuCau, hocDuoc, toanMan }: 
             <div className="grid items-start pb-2" style={{ gridTemplateColumns: '1fr 270px 1fr', columnGap: 76 }}>
               <div className="justify-self-end" style={{ width: 300 }}>
                 {yeuCau && yeuCau.length > 0 && (
-                  <KhoiChu tieuDe={s.canTruoc} icon={Puzzle} mau="#0ea5e9">
+                  <KhoiChu tieuDe={s.canTruoc} icon={Puzzle} mau="var(--sd-khoi, #0ea5e9)">
                     <ul className="list-disc space-y-0.5 pl-4">{yeuCau.slice(0, 4).map((y) => <li key={y} className="line-clamp-2">{y}</li>)}</ul>
                   </KhoiChu>
                 )}
               </div>
-              <div className="relative z-[1] mx-auto mt-2 flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold text-white shadow-lg" style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+              <div className="relative z-[1] mx-auto mt-2 flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold shadow-lg" style={{ background: 'var(--sd-nut-chinh, linear-gradient(135deg,#6366f1,#8b5cf6))', color: 'var(--sd-tren-chinh, #fff)' }}>
                 <Flag className="h-4 w-4" /> {s.batDau}
               </div>
               <div className="justify-self-start" style={{ width: 300 }}>
                 {hocDuoc && hocDuoc.length > 0 && (
-                  <KhoiChu tieuDe={s.hocXong} icon={Rocket} mau="#16a34a">
+                  <KhoiChu tieuDe={s.hocXong} icon={Rocket} mau="var(--sd-khoi, #16a34a)">
                     <ul className="list-disc space-y-0.5 pl-4">{hocDuoc.slice(0, 4).map((y) => <li key={y} className="line-clamp-2">{y}</li>)}</ul>
                   </KhoiChu>
                 )}
               </div>
             </div>
-            <div className="grid pb-1 pt-3 text-[11px] font-bold uppercase tracking-wider" style={{ gridTemplateColumns: '1fr 270px 1fr', columnGap: 76, color: 'var(--text-muted)' }}>
+            <div className="grid pb-1 pt-3 text-[length:var(--sd-fs-nho,11px)] font-bold uppercase tracking-wider" style={{ gridTemplateColumns: '1fr 270px 1fr', columnGap: 76, color: 'var(--text-muted)' }}>
               <span className="justify-self-end pr-1" style={{ width: 300, textAlign: 'right' }}>← {s.lyThuyet}</span><span />
               <span className="justify-self-start pl-1" style={{ width: 300 }}>{s.thucHanh} →</span>
             </div>
             {chang.map((c) => <HangChuong key={c.id} c={c} lang={lang} chonId={chonId} onChon={onChon} />)}
-            <div className="relative z-[1] mx-auto mt-4 flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold text-white shadow-lg" style={{ background: 'linear-gradient(135deg,#16a34a,#22c55e)' }}>
+            <div className="relative z-[1] mx-auto mt-4 flex w-fit items-center gap-2 rounded-full px-5 py-2.5 text-sm font-extrabold shadow-lg" style={{ background: 'var(--sd-ket-thuc, linear-gradient(135deg,#16a34a,#22c55e))', color: 'var(--sd-tren-ket-thuc, #fff)' }}>
               <GraduationCap className="h-4 w-4" /> {s.ketThuc}
             </div>
           </div>
         </div>
       </div>
-      <p className="mt-2 text-center text-[11px]" style={{ color: 'var(--text-muted)' }}>{s.keo}</p>
+      <p className="mt-2 text-center text-[length:var(--sd-fs-nho,11px)]" style={{ color: 'var(--text-muted)' }}>{s.keo}</p>
     </div>
   );
 }
@@ -351,7 +356,7 @@ function SoDoDienThoai({ chang, lang, chonId, onChon }: { chang: ChangRoadmap[];
         const m = mo.has(c.id);
         return (
           <li key={c.id} className="relative">
-            <span aria-hidden className="absolute -left-[23px] top-4 h-3.5 w-3.5 rounded-full border-2" style={{ background: c.trangThai === 'xong' ? '#22c55e' : VANG.nen, borderColor: c.trangThai === 'xong' ? '#15803d' : VANG.vien }} />
+            <span aria-hidden className="absolute -left-[23px] top-4 h-3.5 w-3.5 rounded-full border-2" style={{ background: c.trangThai === 'xong' ? 'var(--sd-xong, #22c55e)' : VANG.nen, borderColor: c.trangThai === 'xong' ? 'var(--sd-xong-vien, #15803d)' : VANG.vien }} />
             <button type="button" aria-expanded={m} onClick={() => setMo((p) => { const n = new Set(p); if (n.has(c.id)) n.delete(c.id); else n.add(c.id); return n; })} className="block w-full text-left">
               <div className="relative">
                 <OChuong c={c} lang={lang} />
@@ -360,7 +365,7 @@ function SoDoDienThoai({ chang, lang, chonId, onChon }: { chang: ChangRoadmap[];
             </button>
             {m && (
               <div className="mt-2 space-y-1.5 border-l-2 border-dotted pl-3" style={{ borderColor: 'var(--text-muted)' }}>
-                {c.hoc && <p className="pb-1 text-[11.5px] leading-snug" style={{ color: 'var(--text-secondary)' }}>{c.hoc}</p>}
+                {c.hoc && <p className="pb-1 text-[length:var(--sd-fs-nho,11.5px)] leading-snug" style={{ color: 'var(--text-secondary)' }}>{c.hoc}</p>}
                 {c.nut.map((n) => <ONut key={n.id} n={n} lang={lang} chon={n.id === chonId} onChon={onChon} />)}
               </div>
             )}
@@ -377,6 +382,7 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
 }) {
   const s = T[lang];
   const mau = NHAN_LOAI_NUT[n.loai].mau;
+  const mauLoai = `var(--sd-loai, ${mau})`;
   const Icon = ICON[n.loai];
   const truoc = tatCa[n.thuTu - 1];
   const sau = tatCa[n.thuTu + 1];
@@ -393,7 +399,7 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
     window.addEventListener('keydown', f);
     return () => window.removeEventListener('keydown', f);
   }, [onDong, onChon, truoc, sau]);
-  const tt = n.trangThai === 'xong' ? { chu: s.daHoc, mau: '#16a34a' } : n.trangThai === 'dang' ? { chu: s.dangHoc, mau: '#8b5cf6' } : { chu: s.chuaHoc, mau: 'var(--text-muted)' };
+  const tt = n.trangThai === 'xong' ? { chu: s.daHoc, mau: 'var(--sd-xong, #16a34a)' } : n.trangThai === 'dang' ? { chu: s.dangHoc, mau: 'var(--sd-dang, #8b5cf6)' } : { chu: s.chuaHoc, mau: 'var(--text-muted)' };
   const theBai = (x: { id: number; ten: string; loai: LoaiNut }) => {
     const dich = tatCa.find((y) => y.id === x.id);
     const K = ICON[x.loai];
@@ -401,15 +407,15 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
       <button key={x.id} type="button" onClick={() => dich && onChon(dich)}
         className="inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 text-left text-xs font-medium transition hover:opacity-80"
         style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
-        <K className="h-3.5 w-3.5 shrink-0" style={{ color: NHAN_LOAI_NUT[x.loai].mau }} />
+        <K className="h-3.5 w-3.5 shrink-0" style={{ color: `var(--sd-loai, ${NHAN_LOAI_NUT[x.loai].mau})` }} />
         <span className="truncate">{dich?.so ? `${dich.so} · ` : ''}{x.ten}</span>
-        {dich?.trangThai === 'xong' && <Check className="h-3 w-3 shrink-0 text-green-500" strokeWidth={3} />}
+        {dich?.trangThai === 'xong' && <Check className="h-3 w-3 shrink-0" style={{ color: 'var(--sd-xong, #22c55e)' }} strokeWidth={3} />}
       </button>
     );
   };
   const muc = (tieuDe: string, I: LucideIcon, mauY: string, noiDung: string, them?: React.ReactNode) => (noiDung || them) ? (
     <section className="rounded-2xl border p-3.5" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)' }}>
-      <h4 className="mb-1.5 flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wide" style={{ color: mauY }}><I className="h-4 w-4" /> {tieuDe}</h4>
+      <h4 className="mb-1.5 flex items-center gap-1.5 text-[length:var(--sd-fs-nho,11.5px)] font-bold uppercase tracking-wide" style={{ color: mauY }}><I className="h-4 w-4" /> {tieuDe}</h4>
       {noiDung && <p className="text-[13.5px] leading-relaxed" style={{ color: 'var(--text-primary)' }}>{noiDung}</p>}
       {them && <div className="mt-2 flex flex-wrap gap-1.5">{them}</div>}
     </section>
@@ -421,25 +427,25 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
       <aside ref={hopRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={n.ten}
         className="fixed inset-x-0 bottom-0 z-[95] flex max-h-[86vh] flex-col overflow-hidden rounded-t-3xl border shadow-2xl outline-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[440px] sm:rounded-none sm:rounded-l-3xl"
         style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-color)' }}>
-        <div className="shrink-0 border-b px-5 pb-4 pt-4" style={{ borderColor: 'var(--border-color)', background: `linear-gradient(180deg, color-mix(in srgb, ${mau} 14%, var(--bg-card)), var(--bg-card))` }}>
+        <div className="shrink-0 border-b px-5 pb-4 pt-4" style={{ borderColor: 'var(--border-color)', background: `var(--sd-ngan-dau, linear-gradient(180deg, color-mix(in srgb, ${mau} 14%, var(--bg-card)), var(--bg-card)))` }}>
           <div className="mx-auto mb-2 h-1 w-10 rounded-full sm:hidden" style={{ background: 'var(--border-color)' }} />
           <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-white shadow" style={{ background: mau }}><Icon className="h-5 w-5" /></span>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow" style={{ background: `var(--sd-loai-nen, ${mau})`, color: 'var(--sd-loai-chu, #fff)' }}><Icon className="h-5 w-5" /></span>
             <div className="min-w-0 flex-1">
-              {c && <p className="truncate text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>{c.nhan} · {c.ten}</p>}
+              {c && <p className="truncate text-[length:var(--sd-fs-nho,11px)] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>{c.nhan} · {c.ten}</p>}
               <h3 className="mt-0.5 text-[17px] font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
-                {n.so && <span className="mr-1.5 tabular-nums" style={{ color: mau }}>{n.so}</span>}{n.ten}
+                {n.so && <span className="mr-1.5 tabular-nums" style={{ color: mauLoai }}>{n.so}</span>}{n.ten}
               </h3>
             </div>
             <button type="button" onClick={onDong} aria-label={s.dong} className="rounded-xl p-1.5 transition hover:opacity-70" style={{ color: 'var(--text-secondary)' }}><X className="h-5 w-5" /></button>
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-            <span className="rounded-full px-2 py-0.5 text-white" style={{ background: mau }}>{NHAN_LOAI_NUT[n.loai][lang]}</span>
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[length:var(--sd-fs-nho,11px)] font-semibold">
+            <span className="rounded-full px-2 py-0.5" style={{ background: `var(--sd-loai-nen, ${mau})`, color: 'var(--sd-loai-chu, #fff)' }}>{NHAN_LOAI_NUT[n.loai][lang]}</span>
             {n.thoiLuong > 0 && <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}><Clock className="h-3 w-3" /> {thoiLuongChu(n.thoiLuong, lang)}</span>}
             <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5" style={{ borderColor: 'var(--border-color)', color: tt.mau }}>
               {n.trangThai === 'xong' ? <Check className="h-3 w-3" strokeWidth={3} /> : n.trangThai === 'dang' ? <Play className="h-3 w-3" /> : null}{tt.chu}
             </span>
-            {n.hocThu && <span className="rounded-full px-2 py-0.5" style={{ background: '#22c55e22', color: '#16a34a' }}>{s.hocThu}</span>}
+            {n.hocThu && <span className="rounded-full px-2 py-0.5" style={{ background: 'var(--sd-hoc-thu-nen, #22c55e22)', color: 'var(--sd-xong, #16a34a)' }}>{s.hocThu}</span>}
           </div>
         </div>
         <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4 thin-scroll">
@@ -448,17 +454,17 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
               <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {s.dangSoan}
             </p>
           )}
-          {muc(s.hoc, BookOpen, '#3b82f6', n.hoc)}
-          {muc(s.canBiet, Puzzle, '#0ea5e9', n.canBiet, n.canBietBai.length ? n.canBietBai.map(theBai) : undefined)}
-          {muc(s.lamDuoc, Rocket, '#16a34a', n.lamDuoc)}
-          {muc(s.ketHop, Link2, '#ec4899', n.ketHop, (n.ketHopBai.length || n.ketHopKhoa.length) ? (
+          {muc(s.hoc, BookOpen, 'var(--sd-khoi, #3b82f6)', n.hoc)}
+          {muc(s.canBiet, Puzzle, 'var(--sd-khoi, #0ea5e9)', n.canBiet, n.canBietBai.length ? n.canBietBai.map(theBai) : undefined)}
+          {muc(s.lamDuoc, Rocket, 'var(--sd-khoi, #16a34a)', n.lamDuoc)}
+          {muc(s.ketHop, Link2, 'var(--sd-khoi, #ec4899)', n.ketHop, (n.ketHopBai.length || n.ketHopKhoa.length) ? (
             <>
               {n.ketHopBai.map(theBai)}
               {n.ketHopKhoa.map((k) => (
                 <a key={k.slug} href={`/courses/${k.slug}`} target="_blank" rel="noopener noreferrer" title={`${s.xemKhoa} — ${s.moTab}`}
                   className="inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-medium transition hover:opacity-80"
-                  style={{ borderColor: '#ec489955', background: '#ec48990f', color: 'var(--text-primary)' }}>
-                  <GraduationCap className="h-3.5 w-3.5 shrink-0 text-pink-500" /><span className="truncate">{k.ten}</span><ExternalLink className="h-3 w-3 shrink-0 opacity-60" />
+                  style={{ borderColor: 'var(--sd-chip-vien, #ec489955)', background: 'var(--sd-chip-nen, #ec48990f)', color: 'var(--text-primary)' }}>
+                  <GraduationCap className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--sd-khoi, #ec4899)' }} /><span className="truncate">{k.ten}</span><ExternalLink className="h-3 w-3 shrink-0 opacity-60" />
                 </a>
               ))}
             </>
@@ -474,8 +480,8 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
             <span className="hidden min-[380px]:inline">{s.sau}</span><ArrowRight className="h-3.5 w-3.5" />
           </button>
           <button type="button" onClick={() => onVaoHoc(n.id)}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold text-white shadow transition hover:opacity-90"
-            style={{ background: 'linear-gradient(135deg,#6366f1,#8b5cf6)' }}>
+            className="ml-auto inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-bold shadow transition hover:opacity-90"
+            style={{ background: 'var(--sd-nut-chinh, linear-gradient(135deg,#6366f1,#8b5cf6))', color: 'var(--sd-tren-chinh, #fff)' }}>
             <Play className="h-4 w-4" /> {nhanVao ?? s.vaoHoc}
           </button>
         </div>
@@ -559,13 +565,13 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
       className={toanMan ? 'fixed inset-0 z-[85] overflow-y-auto p-4 sm:p-6' : `rounded-2xl border p-4 sm:p-5 ${className ?? ''}`}
       style={{ background: toanMan ? 'var(--bg-primary)' : 'var(--bg-card)', borderColor: 'var(--border-color)' }}>
       <div className="flex flex-wrap items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-white shadow" style={{ background: 'var(--sd-icon-nen, linear-gradient(135deg,#f59e0b,#eab308))' }}>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl shadow" style={{ background: 'var(--sd-icon-nen, linear-gradient(135deg,#f59e0b,#eab308))', color: 'var(--sd-tren-chinh, #fff)' }}>
           <MapIcon className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
           <h2 id={`so-do-${slug}`} className="text-lg font-bold leading-tight" style={{ color: 'var(--text-primary)' }}>{s.tieuDe}</h2>
           <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>{s.phu}</p>
-          <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+          <div className="mt-2 flex flex-wrap gap-1.5 text-[length:var(--sd-fs-nho,11px)]">
             {[`${rd.chang.length} ${s.chang}`, `${rd.tongNut} ${s.bai}`, `${pct}% ${s.xong}`, ...(rd.soCoMoTa ? [`${rd.soCoMoTa} ${s.coMoTa}`] : [])].map((x) => (
               <span key={x} className="rounded-full border px-2 py-0.5 font-semibold tabular-nums" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>{x}</span>
             ))}
@@ -588,10 +594,10 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
 
       {mo && (
         <>
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px]" aria-label={s.chuGiai}>
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[length:var(--sd-fs-nho,11px)]" aria-label={s.chuGiai}>
             {loaiCo.map((l) => {
               const I = ICON[l];
-              return <span key={l} className="inline-flex items-center gap-1 font-semibold" style={{ color: NHAN_LOAI_NUT[l].mau }}><I className="h-3 w-3" /> {NHAN_LOAI_NUT[l][lang]}</span>;
+              return <span key={l} className="inline-flex items-center gap-1 font-semibold" style={{ color: `var(--sd-loai, ${NHAN_LOAI_NUT[l].mau})` }}><I className="h-3 w-3" /> {NHAN_LOAI_NUT[l][lang]}</span>;
             })}
             <span className="mx-1 h-3 w-px" style={{ background: 'var(--border-color)' }} aria-hidden />
             {(['xong', 'dang', 'chua'] as TrangThai[]).map((t) => (

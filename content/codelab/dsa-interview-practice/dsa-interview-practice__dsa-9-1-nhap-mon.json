@@ -1,0 +1,907 @@
+{
+  "trackSlug": "dsa-interview-practice",
+  "moduleSlug": "dsa-9-1-nhap-mon",
+  "lesson": {
+    "course": "dsa-interview",
+    "slug": "dsa-9-1-nhap-mon"
+  },
+  "exercises": [
+    {
+      "title": "Dorm corridor: count the ways to lay 2 × 1 tiles",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "dynamic programming",
+        "recurrence",
+        "space optimisation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The dorm is re-tiling a corridor that is 2 units wide and <code>n</code> units long, using 2 × 1 tiles. A tile can be laid <b>vertically</b> (covering one column of both rows) or <b>horizontally</b> (two horizontal tiles stacked cover a 2 × 2 block).</p>\n<p>Write <code>tileWays(n)</code> returning the number of different tilings, <b>modulo 1 000 000 007</b>. <code>n = 0</code> has exactly one tiling (nothing to do).</p>\n<p>Equivalent LeetCode pattern: <i>Climbing Stairs</i> / <i>Fibonacci Number</i> in disguise — say the state, the transition, the base case and the order before coding. The large check is n = 1 000 000.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ký túc xá lát lại một hành lang rộng 2 đơn vị, dài <code>n</code> đơn vị, bằng gạch 2 × 1. Một viên có thể đặt <b>dọc</b> (phủ một cột của cả hai hàng) hoặc <b>ngang</b> (hai viên ngang chồng lên nhau phủ một khối 2 × 2).</p>\n<p>Viết <code>tileWays(n)</code> trả về số cách lát khác nhau, <b>modulo 1 000 000 007</b>. <code>n = 0</code> có đúng một cách (không phải làm gì).</p>\n<p>Tương đương dạng LeetCode: <i>Climbing Stairs</i> / <i>Fibonacci Number</i> đội lốt — nói trạng thái, chuyển, cơ sở và thứ tự trước khi code. Kiểm lớn là n = 1 000 000.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — corridor length (integer ≥ 0).|||n — chiều dài hành lang (số nguyên ≥ 0).",
+      "outputSpec": "A number in [0, 1 000 000 007).|||Một số trong [0, 1 000 000 007).",
+      "constraints": "0 ≤ n ≤ 1 000 000.\nTarget O(n) time, O(1) memory.|||0 ≤ n ≤ 1 000 000.\nMục tiêu O(n) thời gian, O(1) bộ nhớ.",
+      "examplesJson": [
+        {
+          "input": "tileWays(3)",
+          "output": "3",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Look at the right end of the corridor: it is either one vertical tile (leaving length n − 1) or two stacked horizontal tiles (leaving n − 2).|||Nhìn đầu bên phải hành lang: hoặc là một viên dọc (còn lại dài n − 1), hoặc hai viên ngang chồng nhau (còn lại n − 2).",
+        "So <code>ways(n) = ways(n − 1) + ways(n − 2)</code>, <code>ways(0) = ways(1) = 1</code>. Fill from small to large and keep only the last two values; take the modulo at every step.|||Vậy <code>ways(n) = ways(n − 1) + ways(n − 2)</code>, <code>ways(0) = ways(1) = 1</code>. Tính từ nhỏ tới lớn và chỉ giữ hai giá trị cuối; lấy modulo ở mỗi bước."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: corridor length\n * returns the number of ways to tile a 2 x n corridor with 2 x 1 tiles, modulo 1 000 000 007\n */\nfunction tileWays(n) {\n  // Write your solution here\n  return n;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — ways(n) = ways(n-1) + ways(n-2), rolled into two variables, modulo at every step.\nfunction tileWays(n) {\n  var MOD = 1000000007;\n  // ways(i) = ways(i-1) [one vertical tile] + ways(i-2) [two horizontal tiles stacked]\n  var a = 1, b = 1; // ways(0) = 1 (the empty floor), ways(1) = 1\n  for (var i = 2; i <= n; i++) { var c = (a + b) % MOD; a = b; b = c; }\n  return n === 0 ? 1 : b;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>State: <code>ways(i)</code> = tilings of a 2 × i corridor. Transition: the rightmost column is either covered by a vertical tile or is half of a horizontal 2 × 2 block — these cases are disjoint and cover everything, so they add. Base: ways(0) = ways(1) = 1. Order: increasing i, and since step i reads only i − 1 and i − 2, two variables suffice. O(n) time, O(1) memory; the sum of two values below 10⁹+7 stays far below 2⁵³, so the modulo per step keeps every number exact.</p>",
+      "solutionExplanationHtmlVi": "<p>Trạng thái: <code>ways(i)</code> = số cách lát hành lang 2 × i. Chuyển: cột phải cùng hoặc được phủ bởi một viên dọc, hoặc là nửa của một khối ngang 2 × 2 — hai trường hợp tách rời và phủ hết, nên cộng lại. Cơ sở: ways(0) = ways(1) = 1. Thứ tự: i tăng dần, và vì bước i chỉ đọc i − 1 và i − 2 nên hai biến là đủ. O(n) thời gian, O(1) bộ nhớ; tổng hai giá trị dưới 10⁹+7 vẫn xa dưới 2⁵³, nên lấy modulo mỗi bước giữ mọi số chính xác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "n = 3 ⇒ 3 tilings",
+              "vi": "n = 3 ⇒ 3 cách"
+            },
+            "goi": "tileWays(3)",
+            "mongDoi": 3
+          },
+          {
+            "moTa": {
+              "en": "n = 4 ⇒ 5",
+              "vi": "n = 4 ⇒ 5"
+            },
+            "goi": "tileWays(4)",
+            "mongDoi": 5
+          },
+          {
+            "moTa": {
+              "en": "Empty corridor ⇒ 1",
+              "vi": "Hành lang rỗng ⇒ 1"
+            },
+            "goi": "tileWays(0)",
+            "mongDoi": 1
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "tileWays(1)",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "tileWays(2)",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "tileWays(10)",
+            "mongDoi": 89,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "tileWays(25)",
+            "mongDoi": 121393,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "tileWays(30)",
+            "mongDoi": 1346269,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: n = 60 and n = 1 000 000 (plain recursion never finishes; recursion with memo overflows the stack; modulo needed every step)",
+              "vi": "Hiệu năng: n = 60 và n = 1 000 000 (đệ quy trần không bao giờ xong; đệ quy có nhớ tràn ngăn xếp; cần lấy modulo mỗi bước)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nreturn [tileWays(60), tileWays(100), tileWays(1000000)];\n})()",
+            "mongDoi": [
+              730764433,
+              782204094,
+              534400663
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Plain recursion <code>ways(n − 1) + ways(n − 2)</code>: about 1.6ⁿ calls — fine for n = 25, hopeless for n = 60.|||Đệ quy trần <code>ways(n − 1) + ways(n − 2)</code>: khoảng 1,6ⁿ lời gọi — ổn với n = 25, vô vọng với n = 60."
+        },
+        {
+          "loi": "Taking the modulo only at the end: the values pass 2⁵³ around n = 78 and the result is wrong.|||Chỉ lấy modulo ở cuối: giá trị vượt 2⁵³ quanh n = 78 và kết quả sai."
+        },
+        {
+          "loi": "Recursion with memo for n = 10⁶: correct in theory, but a million nested calls overflow the stack (<code>RangeError</code>).|||Đệ quy có nhớ với n = 10⁶: đúng về lý thuyết, nhưng một triệu lời gọi lồng nhau làm tràn ngăn xếp (<code>RangeError</code>)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "recurrence",
+          "vi": "công thức truy hồi"
+        },
+        {
+          "en": "tabulation",
+          "vi": "lập bảng (từ dưới lên)"
+        },
+        {
+          "en": "rolling variables",
+          "vi": "cuộn biến",
+          "giaiThich": "chỉ giữ vài giá trị cuối của bảng."
+        },
+        {
+          "en": "modulo",
+          "vi": "phép lấy dư"
+        }
+      ]
+    },
+    {
+      "title": "Vending machine: in how many orders can you insert the coins?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 20,
+      "points": 10,
+      "concepts": [
+        "dynamic programming",
+        "counting sequences",
+        "memoisation pitfalls"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The vending machine in the library lobby accepts coins of the values in <code>coins</code> (distinct, unlimited supply). A drink costs <code>n</code>. Inserting 1 then 2 is a <b>different</b> order from 2 then 1 — the machine logs the sequence.</p>\n<p>Write <code>payOrders(n, coins)</code> returning the number of sequences of coins whose sum is exactly <code>n</code>, <b>modulo 1 000 000 007</b>. <code>n = 0</code> has one sequence (insert nothing).</p>\n<p>Two traps from the lesson live here. Many amounts can have <b>0</b> ways (e.g. odd amounts with only even coins), so a memo that tests <code>if (memo[s])</code> recomputes them forever; and the large check is n = 100 000, deeper than the call stack allows for top-down recursion.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy bán nước ở sảnh thư viện nhận xu có mệnh giá trong <code>coins</code> (không trùng, không giới hạn số lượng). Một chai giá <code>n</code>. Bỏ 1 rồi 2 là thứ tự <b>khác</b> với 2 rồi 1 — máy ghi lại cả dãy.</p>\n<p>Viết <code>payOrders(n, coins)</code> trả về số dãy xu có tổng đúng bằng <code>n</code>, <b>modulo 1 000 000 007</b>. <code>n = 0</code> có một dãy (không bỏ xu nào).</p>\n<p>Hai cái bẫy của bài nằm ở đây. Nhiều số tiền có <b>0</b> cách (ví dụ số lẻ khi chỉ có xu chẵn), nên memo kiểm <code>if (memo[s])</code> sẽ tính lại chúng mãi; và kiểm lớn là n = 100 000, sâu hơn mức ngăn xếp cho phép với đệ quy từ trên xuống.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — price (≥ 0); coins — distinct positive integers.|||n — giá (≥ 0); coins — các số nguyên dương không trùng.",
+      "outputSpec": "A number in [0, 1 000 000 007).|||Một số trong [0, 1 000 000 007).",
+      "constraints": "0 ≤ n ≤ 100 000; 1 ≤ coins.length ≤ 10; 1 ≤ coins[i] ≤ 1 000.",
+      "examplesJson": [
+        {
+          "input": "payOrders(4, [1,2])",
+          "output": "5",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Look at the LAST coin of the sequence: if it is c, the coins before it form any sequence for <code>s − c</code>. So <code>ways(s) = Σ ways(s − c)</code> over coins c ≤ s.|||Nhìn đồng xu CUỐI của dãy: nếu là c, các xu trước nó là một dãy bất kỳ cho <code>s − c</code>. Vậy <code>ways(s) = Σ ways(s − c)</code> qua các xu c ≤ s.",
+        "Fill an array from s = 0 up to n (bottom-up): no recursion, and a stored 0 is just a value.|||Điền mảng từ s = 0 lên n (từ dưới lên): không đệ quy, và số 0 đã lưu chỉ là một giá trị.",
+        "If you prefer a memo, mark \"computed\" with <code>memo[s] !== undefined</code> (or a separate array), never with truthiness.|||Nếu thích dùng memo, đánh dấu \"đã tính\" bằng <code>memo[s] !== undefined</code> (hoặc mảng riêng), đừng bao giờ dựa vào giá trị đúng/sai."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: price, coins: number[] (distinct values, unlimited supply)\n * returns the number of ORDERED coin sequences summing to n, modulo 1 000 000 007\n */\nfunction payOrders(n, coins) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — bottom-up table over amounts: ways[s] = sum of ways[s - c] (classify by the last coin).\nfunction payOrders(n, coins) {\n  var MOD = 1000000007;\n  var ways = new Array(n + 1).fill(0); // bottom-up: no recursion depth, and 0 is a REAL value, not \"not computed\"\n  ways[0] = 1; // one way to pay nothing: hand over no coin\n  for (var s = 1; s <= n; s++) {\n    var t = 0;\n    for (var j = 0; j < coins.length; j++) if (coins[j] <= s) t += ways[s - coins[j]]; // the LAST coin handed over\n    ways[s] = t % MOD;\n  }\n  return ways[n];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Classifying sequences by their last coin splits them into disjoint groups, each in bijection with the sequences of the remaining amount — so the counts add. The base case ways(0) = 1 counts the empty sequence. Filling s in increasing order guarantees every ways(s − c) is ready. Time O(n · |coins|), memory O(n); no recursion means no stack limit, and \"0 ways\" is stored like any other value so nothing is recomputed. (Swapping the two loops would build each multiset only in one canonical order — that is the different problem \"count combinations\".)</p>",
+      "solutionExplanationHtmlVi": "<p>Phân loại các dãy theo đồng xu cuối chia chúng thành các nhóm rời nhau, mỗi nhóm song ánh với các dãy của số tiền còn lại — nên các số đếm cộng lại. Cơ sở ways(0) = 1 đếm dãy rỗng. Điền s tăng dần bảo đảm mọi ways(s − c) đã sẵn sàng. Thời gian O(n · |coins|), bộ nhớ O(n); không đệ quy nên không vướng trần ngăn xếp, và \"0 cách\" được lưu như mọi giá trị khác nên không tính lại gì. (Đổi chỗ hai vòng lặp sẽ chỉ dựng mỗi đa tập theo một thứ tự chuẩn — đó là bài khác: \"đếm tổ hợp\".)</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "1111, 112, 121, 211, 22 ⇒ 5",
+              "vi": "1111, 112, 121, 211, 22 ⇒ 5"
+            },
+            "goi": "payOrders(4, [1,2])",
+            "mongDoi": 5
+          },
+          {
+            "moTa": {
+              "en": "Odd price, even coins ⇒ 0",
+              "vi": "Giá lẻ, xu chẵn ⇒ 0"
+            },
+            "goi": "payOrders(5, [2,4])",
+            "mongDoi": 0
+          },
+          {
+            "moTa": {
+              "en": "n = 0 ⇒ 1",
+              "vi": "n = 0 ⇒ 1"
+            },
+            "goi": "payOrders(0, [5])",
+            "mongDoi": 1
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "payOrders(7, [1,3,4])",
+            "mongDoi": 15,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Every coin too big ⇒ 0",
+              "vi": "Xu nào cũng quá lớn ⇒ 0"
+            },
+            "goi": "payOrders(3, [5])",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Only one sequence: 3+3+3+3",
+              "vi": "Chỉ một dãy: 3+3+3+3"
+            },
+            "goi": "payOrders(12, [3])",
+            "mongDoi": 1,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "payOrders(30, [2,5,10])",
+            "mongDoi": 406,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Grows like Fibonacci — needs the modulo",
+              "vi": "Tăng như Fibonacci — cần modulo"
+            },
+            "goi": "payOrders(40, [1,2])",
+            "mongDoi": 165580141,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Odd amount again ⇒ 0",
+              "vi": "Lại số lẻ ⇒ 0"
+            },
+            "goi": "payOrders(41, [2,6,10])",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: n = 100 000 with odd amounts unreachable (top-down recursion overflows the stack; a truthy memo recomputes every 0)",
+              "vi": "Hiệu năng: n = 100 000 với mọi số lẻ không trả được (đệ quy từ trên xuống tràn ngăn xếp; memo kiểm đúng/sai tính lại mọi số 0)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nreturn [payOrders(100000, [2, 4, 6, 8]), payOrders(99999, [2, 4, 6, 8]), payOrders(100000, [1, 7, 30, 365])];\n})()",
+            "mongDoi": [
+              598291850,
+              0,
+              560287576
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "<code>if (memo[s]) return memo[s]</code>: amounts with 0 ways are never treated as computed, so the recursion below them runs again and again — exponential.|||<code>if (memo[s]) return memo[s]</code>: số tiền có 0 cách không bao giờ được coi là đã tính, nên phần đệ quy bên dưới chạy lại mãi — hàm mũ."
+        },
+        {
+          "loi": "Top-down recursion for n = 100 000: one nested call per unit of money ⇒ <code>RangeError: Maximum call stack size exceeded</code>.|||Đệ quy từ trên xuống với n = 100 000: mỗi đơn vị tiền một lời gọi lồng ⇒ <code>RangeError: Maximum call stack size exceeded</code>."
+        },
+        {
+          "loi": "Looping coins outside and amounts inside: that counts <b>combinations</b> (order ignored), not sequences.|||Vòng xu ở ngoài, vòng số tiền ở trong: cách đó đếm <b>tổ hợp</b> (bỏ qua thứ tự), không phải dãy."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "memoisation",
+          "vi": "ghi nhớ (memo)"
+        },
+        {
+          "en": "bottom-up",
+          "vi": "từ dưới lên"
+        },
+        {
+          "en": "call stack",
+          "vi": "ngăn xếp lời gọi"
+        },
+        {
+          "en": "sentinel value",
+          "vi": "giá trị canh",
+          "giaiThich": "giá trị đặc biệt đánh dấu \"chưa tính\" — không được trùng giá trị thật."
+        }
+      ]
+    },
+    {
+      "title": "Campus token exchange: keep the token or split it?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "memoisation",
+        "sparse state space",
+        "top-down DP"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>At the spring festival, a game token worth <code>x</code> points can be exchanged at a booth for three tokens worth <code>⌊x/2⌋</code>, <code>⌊x/3⌋</code> and <code>⌊x/4⌋</code> points — and each of those can be exchanged again, as often as you like. At the end you cash in your tokens for points.</p>\n<p>Write <code>bestExchange(n)</code> returning the maximum number of points obtainable from one token worth <code>n</code>.</p>\n<p>The value can be up to 10⁹, so a table indexed by value is impossible, and plain recursion makes about n¹·⁰⁸ calls. Only a few thousand distinct values are ever reached — memoise them in a <code>Map</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở hội xuân, một token trò chơi giá trị <code>x</code> điểm có thể đổi tại quầy thành ba token giá trị <code>⌊x/2⌋</code>, <code>⌊x/3⌋</code> và <code>⌊x/4⌋</code> — và mỗi token đó lại đổi tiếp được, bao nhiêu lần cũng được. Cuối cùng bạn quy đổi các token ra điểm.</p>\n<p>Viết <code>bestExchange(n)</code> trả về số điểm lớn nhất thu được từ một token giá trị <code>n</code>.</p>\n<p>Giá trị có thể tới 10⁹, nên bảng đánh chỉ số theo giá trị là không thể, còn đệ quy trần gọi khoảng n¹·⁰⁸ lần. Chỉ vài nghìn giá trị khác nhau từng được chạm tới — nhớ chúng trong một <code>Map</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — token value (integer ≥ 0).|||n — giá trị token (số nguyên ≥ 0).",
+      "outputSpec": "number — maximum points.|||number — số điểm lớn nhất.",
+      "constraints": "0 ≤ n ≤ 10⁹; the answer is below 2⁵³.|||0 ≤ n ≤ 10⁹; đáp án dưới 2⁵³.",
+      "examplesJson": [
+        {
+          "input": "bestExchange(12)",
+          "output": "13",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Recurrence: <code>f(x) = max(x, f(⌊x/2⌋) + f(⌊x/3⌋) + f(⌊x/4⌋))</code>, with <code>f(0) = 0</code>.|||Truy hồi: <code>f(x) = max(x, f(⌊x/2⌋) + f(⌊x/3⌋) + f(⌊x/4⌋))</code>, với <code>f(0) = 0</code>.",
+        "The reachable values are all of the form ⌊n / (2^a 3^b)⌋ — only a few thousand. Top-down with a <code>Map</code> visits each once; recursion depth is only about log₂ n.|||Các giá trị chạm tới được đều có dạng ⌊n / (2^a 3^b)⌋ — chỉ vài nghìn. Từ trên xuống với một <code>Map</code> thăm mỗi giá trị một lần; độ sâu đệ quy chỉ khoảng log₂ n."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: token value\n * returns the maximum points obtainable by exchanging (x -> x/2, x/3, x/4, floored) or cashing in\n */\nfunction bestExchange(n) {\n  // Write your solution here\n  return n;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — top-down recursion with a Map memo over the sparse set of reachable values.\nfunction bestExchange(n) {\n  var memo = new Map();\n  function f(x) {\n    if (x < 12) return x; // small coins are never worth splitting (x/2 + x/3 + x/4 < x for x < 12)\n    var hit = memo.get(x);\n    if (hit !== undefined) return hit;\n    var v = Math.max(x, f(Math.floor(x / 2)) + f(Math.floor(x / 3)) + f(Math.floor(x / 4)));\n    memo.set(x, v);\n    return v;\n  }\n  return f(n);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The four sentences: state f(x) = best points from one token of value x; transition: either cash it (x) or exchange it, after which the three tokens are independent subproblems; base f(0) = 0 (the code short-cuts x &lt; 12, where splitting never helps); order: top-down, because only the values reachable from n matter. Since ⌊⌊n/a⌋/b⌋ = ⌊n/(ab)⌋, every reachable value is ⌊n / (2^a 3^b)⌋ (4 = 2²), i.e. O(log² n) states — about 2 000 for n = 10⁹ — each computed once in O(1). Recursion depth is O(log n), so no stack problem. This is the case where memoisation beats tabulation: the state space is huge but sparse.</p>",
+      "solutionExplanationHtmlVi": "<p>Bốn câu: trạng thái f(x) = điểm tốt nhất từ một token giá trị x; chuyển: hoặc quy đổi luôn (x), hoặc đem đổi, sau đó ba token là ba bài con độc lập; cơ sở f(0) = 0 (mã cắt ngắn x &lt; 12, nơi tách không bao giờ lợi); thứ tự: từ trên xuống, vì chỉ các giá trị chạm tới được từ n mới quan trọng. Vì ⌊⌊n/a⌋/b⌋ = ⌊n/(ab)⌋, mọi giá trị chạm tới được là ⌊n / (2^a 3^b)⌋ (4 = 2²), tức O(log² n) trạng thái — khoảng 2 000 với n = 10⁹ — mỗi trạng thái tính một lần O(1). Độ sâu đệ quy O(log n), nên không lo ngăn xếp. Đây là trường hợp nhớ thắng lập bảng: không gian trạng thái khổng lồ nhưng thưa.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "12 → 6 + 4 + 3 = 13",
+              "vi": "12 → 6 + 4 + 3 = 13"
+            },
+            "goi": "bestExchange(12)",
+            "mongDoi": 13
+          },
+          {
+            "moTa": {
+              "en": "Small token: keep it",
+              "vi": "Token nhỏ: giữ nguyên"
+            },
+            "goi": "bestExchange(2)",
+            "mongDoi": 2
+          },
+          {
+            "moTa": {
+              "en": "Split 12 again ⇒ 27",
+              "vi": "Tách tiếp 12 ⇒ 27"
+            },
+            "goi": "bestExchange(24)",
+            "mongDoi": 27
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "bestExchange(0)",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "bestExchange(11)",
+            "mongDoi": 11,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "bestExchange(100)",
+            "mongDoi": 120,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "bestExchange(1000)",
+            "mongDoi": 1370,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "bestExchange(123456)",
+            "mongDoi": 248604,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: n = 10⁹ and two other large values (plain recursion ⇒ ~10⁹ calls; an array of size n does not fit)",
+              "vi": "Hiệu năng: n = 10⁹ và hai giá trị lớn khác (đệ quy trần ⇒ ~10⁹ lời gọi; mảng cỡ n không vừa)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nreturn [bestExchange(1000000000), bestExchange(987654321), bestExchange(50000000)];\n})()",
+            "mongDoi": [
+              4243218150,
+              4241507870,
+              172443032
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Plain recursion without memo: the same small values are recomputed millions of times — n = 10⁹ never finishes.|||Đệ quy trần không nhớ: cùng những giá trị nhỏ bị tính lại hàng triệu lần — n = 10⁹ không bao giờ xong."
+        },
+        {
+          "loi": "A bottom-up array of size n + 1: 10⁹ entries do not fit in memory (and most of them are never needed).|||Mảng từ dưới lên cỡ n + 1: 10⁹ phần tử không vừa bộ nhớ (và phần lớn không bao giờ cần tới)."
+        },
+        {
+          "loi": "Always splitting (forgetting the <code>max</code> with x): small tokens like 5 → 2 + 1 + 1 = 4 lose points.|||Luôn tách (quên <code>max</code> với x): token nhỏ như 5 → 2 + 1 + 1 = 4 bị mất điểm."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "top-down",
+          "vi": "từ trên xuống"
+        },
+        {
+          "en": "sparse states",
+          "vi": "trạng thái thưa"
+        },
+        {
+          "en": "overlapping subproblems",
+          "vi": "bài con chồng lặp"
+        },
+        {
+          "en": "Map",
+          "vi": "bảng băm Map"
+        }
+      ]
+    },
+    {
+      "title": "Hiking trail: the least tiring way across the stepping stones",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "dynamic programming",
+        "optimal substructure",
+        "sliding window of states"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>On the FPT camping trip, a student crosses a stream on stepping stones of heights <code>heights[0 … n−1]</code>, starting on stone 0 and ending on stone <code>n − 1</code>. From stone i they can jump forward to any of the next <code>k</code> stones (i + 1 … i + k). A jump from i to j costs <code>|heights[i] − heights[j]|</code> energy.</p>\n<p>Write <code>minEnergy(heights, k)</code> returning the least total energy needed. With one stone (or none) the answer is 0.</p>\n<p>Equivalent pattern: the classic \"Frog jump with k steps\" (AtCoder DP contest style). Large check: n = 50 000, k = 60.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong chuyến cắm trại của FPT, một sinh viên qua suối trên các phiến đá cao <code>heights[0 … n−1]</code>, bắt đầu ở phiến 0 và kết thúc ở phiến <code>n − 1</code>. Từ phiến i có thể nhảy tới bất kỳ phiến nào trong <code>k</code> phiến kế tiếp (i + 1 … i + k). Một cú nhảy từ i tới j tốn <code>|heights[i] − heights[j]|</code> sức.</p>\n<p>Viết <code>minEnergy(heights, k)</code> trả về tổng sức ít nhất cần dùng. Một phiến (hoặc không phiến nào) thì đáp án là 0.</p>\n<p>Tương đương dạng: \"Frog jump k bước\" kinh điển (kiểu AtCoder DP contest). Kiểm lớn: n = 50 000, k = 60.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "heights — array of integers; k — maximum jump length (≥ 1).|||heights — mảng số nguyên; k — bước nhảy dài nhất (≥ 1).",
+      "outputSpec": "number — the minimum total energy.|||number — tổng sức ít nhất.",
+      "constraints": "0 ≤ n ≤ 100 000; 1 ≤ k ≤ 100; 0 ≤ heights[i] ≤ 10⁹.\nTarget O(n · k).|||0 ≤ n ≤ 100 000; 1 ≤ k ≤ 100; 0 ≤ heights[i] ≤ 10⁹.\nMục tiêu O(n · k).",
+      "examplesJson": [
+        {
+          "input": "minEnergy([10,30,40,50,20], 3)",
+          "output": "30",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "State: <code>best[i]</code> = least energy to stand on stone i. The last jump into i came from some j in [i − k, i − 1].|||Trạng thái: <code>best[i]</code> = sức ít nhất để đứng trên phiến i. Cú nhảy cuối vào i đến từ một j trong [i − k, i − 1].",
+        "<code>best[i] = min over j of best[j] + |h[i] − h[j]|</code>, <code>best[0] = 0</code>; fill i from left to right.|||<code>best[i] = min theo j của best[j] + |h[i] − h[j]|</code>, <code>best[0] = 0</code>; điền i từ trái sang phải."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * heights: number[], k: max jump length\n * returns the least total |h[i] - h[j]| to go from stone 0 to stone n-1\n */\nfunction minEnergy(heights, k) {\n  // Write your solution here\n  return 0;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — best[i] = min over the k previous stones of best[j] + |h[i] - h[j]|.\nfunction minEnergy(heights, k) {\n  var n = heights.length;\n  if (n === 0) return 0;\n  var best = new Array(n).fill(Infinity); // best[i] = least energy to stand on stone i\n  best[0] = 0;\n  for (var i = 1; i < n; i++) {\n    for (var j = Math.max(0, i - k); j < i; j++) { // the last jump came from one of the k stones before i\n      var cand = best[j] + Math.abs(heights[i] - heights[j]);\n      if (cand < best[i]) best[i] = cand;\n    }\n  }\n  return best[n - 1];\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Every route to stone i ends with one jump from some j in the window, and the cheapest route through j is best[j] plus that jump (optimal substructure), so the minimum over the window is exactly best[i]. Base best[0] = 0; increasing i guarantees the window is already computed. O(n · k) time — 3·10⁶ steps for the large check — and O(n) memory (a ring buffer of k values would make it O(k)). Totals stay below 10¹⁴, exact in a JS number.</p>",
+      "solutionExplanationHtmlVi": "<p>Mọi đường tới phiến i đều kết thúc bằng một cú nhảy từ một j trong cửa sổ, và đường rẻ nhất qua j là best[j] cộng cú nhảy đó (cấu trúc con tối ưu), nên min trên cửa sổ đúng là best[i]. Cơ sở best[0] = 0; i tăng dần bảo đảm cửa sổ đã được tính. Thời gian O(n · k) — 3·10⁶ bước ở kiểm lớn — và bộ nhớ O(n) (vòng đệm k giá trị sẽ làm nó O(k)). Tổng luôn dưới 10¹⁴, chính xác trong số JS.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "10 → 30 → 20 costs 30",
+              "vi": "10 → 30 → 20 tốn 30"
+            },
+            "goi": "minEnergy([10,30,40,50,20], 3)",
+            "mongDoi": 30
+          },
+          {
+            "moTa": {
+              "en": "k = 1: must step on every stone",
+              "vi": "k = 1: phải đặt chân lên mọi phiến"
+            },
+            "goi": "minEnergy([10,20,10], 1)",
+            "mongDoi": 20
+          },
+          {
+            "moTa": {
+              "en": "Flat ⇒ 0",
+              "vi": "Bằng phẳng ⇒ 0"
+            },
+            "goi": "minEnergy([10,10], 100)",
+            "mongDoi": 0
+          },
+          {
+            "moTa": {
+              "en": "One stone ⇒ 0",
+              "vi": "Một phiến ⇒ 0"
+            },
+            "goi": "minEnergy([5], 2)",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "minEnergy([], 2)",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Greedy steps onto the cliff",
+              "vi": "Tham lam bước lên vách"
+            },
+            "goi": "minEnergy([0,1,100,2,100,3], 2)",
+            "mongDoi": 3,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "minEnergy([40,10,20,70,80,10,20,70,80,60], 4)",
+            "mongDoi": 40,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "minEnergy([1,1000000000,1,1000000000,1,1000000000,1], 2)",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "minEnergy([3,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3,2,3,8,4], 3)",
+            "mongDoi": 11,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: n = 50 000, k = 60 (recursion without a table ⇒ exponential)",
+              "vi": "Hiệu năng: n = 50 000, k = 60 (đệ quy không bảng ⇒ hàm mũ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar h = []; for (var i = 0; i < 50000; i++) h.push(R(1000000000)); return [minEnergy(h, 60), minEnergy(h, 1), minEnergy(h.slice(0, 5000), 37)];\n})()",
+            "mongDoi": [
+              8378304485,
+              17189927197151,
+              2507491625
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Greedy: always jump to the stone with the smallest immediate cost — a cheap first jump can lead into an expensive cliff.|||Tham lam: luôn nhảy tới phiến tốn ít nhất trước mắt — một cú nhảy đầu rẻ có thể dẫn vào vách đá đắt."
+        },
+        {
+          "loi": "Plain recursion over the last jump: about kⁿ-ish calls, dead for n in the hundreds.|||Đệ quy trần theo cú nhảy cuối: số lời gọi cỡ hàm mũ, chết khi n vài trăm."
+        },
+        {
+          "loi": "Letting j go below 0 (<code>heights[-1]</code> is <code>undefined</code> ⇒ <code>NaN</code> spreads through the table).|||Để j xuống dưới 0 (<code>heights[-1]</code> là <code>undefined</code> ⇒ <code>NaN</code> lan khắp bảng)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "optimal substructure",
+          "vi": "cấu trúc con tối ưu"
+        },
+        {
+          "en": "state",
+          "vi": "trạng thái"
+        },
+        {
+          "en": "transition",
+          "vi": "chuyển trạng thái"
+        },
+        {
+          "en": "greedy",
+          "vi": "tham lam"
+        }
+      ]
+    },
+    {
+      "title": "Print queue: the fewest days to clear every document",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "memoisation",
+        "state reduction",
+        "exchange argument"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>The faculty print shop has a queue of <code>n</code> documents. Each day it does exactly <b>one</b> of these:</p>\n<ul><li>print 1 document;</li><li>if the queue size is divisible by 2, print half of the queue;</li><li>if the queue size is divisible by 3, print two thirds of the queue.</li></ul>\n<p>Write <code>fewestDays(n)</code> returning the minimum number of days to empty the queue. <code>n</code> can be up to 2·10⁹.</p>\n<p>Equivalent LeetCode pattern: <i>Minimum Number of Days to Eat N Oranges</i>. A table over 0 … n is far too big, and a greedy \"divide whenever you can\" is wrong. Key observation: an optimal plan only prints single documents to reach the next multiple of 2 or 3 — so only states of the form ⌊n / (2^a 3^b)⌋ matter.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiệm in của khoa có hàng đợi <code>n</code> tài liệu. Mỗi ngày tiệm làm đúng <b>một</b> trong các việc:</p>\n<ul><li>in 1 tài liệu;</li><li>nếu số tài liệu chia hết cho 2, in một nửa hàng đợi;</li><li>nếu số tài liệu chia hết cho 3, in hai phần ba hàng đợi.</li></ul>\n<p>Viết <code>fewestDays(n)</code> trả về số ngày ít nhất để hàng đợi rỗng. <code>n</code> có thể tới 2·10⁹.</p>\n<p>Tương đương dạng LeetCode: <i>Minimum Number of Days to Eat N Oranges</i>. Bảng trên 0 … n là quá lớn, còn tham lam \"chia được thì chia\" là sai. Quan sát then chốt: phương án tối ưu chỉ in lẻ từng tài liệu để tới bội số kế tiếp của 2 hoặc 3 — nên chỉ các trạng thái dạng ⌊n / (2^a 3^b)⌋ là quan trọng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "n — queue size (integer ≥ 0).|||n — số tài liệu (số nguyên ≥ 0).",
+      "outputSpec": "number — minimum days.|||number — số ngày ít nhất.",
+      "constraints": "0 ≤ n ≤ 2·10⁹.",
+      "examplesJson": [
+        {
+          "input": "fewestDays(10)",
+          "output": "4",
+          "explanation": "The first sample case (Run executes every visible case; hidden cases only run on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy mọi ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Start with the obvious DP <code>d(x) = 1 + min(d(x − 1), d(x/2) if even, d(x/3) if divisible by 3)</code> — correct, but it needs every value up to n.|||Bắt đầu từ DP hiển nhiên <code>d(x) = 1 + min(d(x − 1), d(x/2) nếu chẵn, d(x/3) nếu chia hết cho 3)</code> — đúng, nhưng cần mọi giá trị tới n.",
+        "Printing single documents many times in a row and then halving is never better than halving earlier. So from x, either print <code>x % 2</code> singles then halve, or <code>x % 3</code> singles then take a third.|||In lẻ nhiều lần liên tiếp rồi mới chia đôi không bao giờ tốt hơn chia đôi sớm hơn. Vậy từ x, hoặc in <code>x % 2</code> tài liệu lẻ rồi chia đôi, hoặc in <code>x % 3</code> tài liệu lẻ rồi lấy một phần ba.",
+        "<code>f(x) = 1 + min(x % 2 + f(⌊x/2⌋), x % 3 + f(⌊x/3⌋))</code>, <code>f(0) = 0, f(1) = 1</code>, memoised in a Map — a few hundred states.|||<code>f(x) = 1 + min(x % 2 + f(⌊x/2⌋), x % 3 + f(⌊x/3⌋))</code>, <code>f(0) = 0, f(1) = 1</code>, nhớ trong Map — vài trăm trạng thái."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number of documents in the queue\n * returns the minimum number of days (print 1 / print half if even / print two thirds if divisible by 3)\n */\nfunction fewestDays(n) {\n  // Write your solution here\n  return n;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — f(x) = 1 + min(x%2 + f(x/2), x%3 + f(x/3)) memoised over the O(log² n) reachable states.\nfunction fewestDays(n) {\n  var memo = new Map();\n  function f(x) {\n    if (x <= 1) return x; // 0 documents: done; 1 document: one day\n    var hit = memo.get(x);\n    if (hit !== undefined) return hit;\n    // Optimal plans only subtract 1 to reach a multiple of 2 or 3, then divide:\n    //   x % 2 days of \"-1\", one day of \"/2\", then f(x/2); same with 3.\n    var v = 1 + Math.min(x % 2 + f(Math.floor(x / 2)), x % 3 + f(Math.floor(x / 3)));\n    memo.set(x, v);\n    return v;\n  }\n  return f(n);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Exchange argument: in any plan, a block of single prints followed by a halving can be reordered so that at most one single print (to fix the parity) precedes the halving, without increasing the day count — 2 single prints before halving equal 1 single print after it. The same holds for thirds with at most 2 singles. Hence the recurrence above is exact. The states reached are ⌊n / (2^a 3^b)⌋, O(log² n) of them (a few hundred for 2·10⁹), each computed once with a Map; recursion depth O(log n). This is the lesson's \"say the state before the code\" taken one step further: choosing a smarter state set turns an impossible table into a tiny memo.</p>",
+      "solutionExplanationHtmlVi": "<p>Lập luận hoán đổi: trong mọi phương án, một khối in lẻ rồi chia đôi có thể sắp lại để chỉ còn nhiều nhất một lần in lẻ (sửa tính chẵn lẻ) trước khi chia đôi, mà không tăng số ngày — 2 lần in lẻ trước khi chia đôi bằng 1 lần in lẻ sau đó. Điều tương tự đúng cho chia ba với nhiều nhất 2 lần in lẻ. Vì vậy công thức trên là chính xác. Các trạng thái chạm tới là ⌊n / (2^a 3^b)⌋, O(log² n) cái (vài trăm với 2·10⁹), mỗi cái tính một lần bằng Map; độ sâu đệ quy O(log n). Đây là \"nói trạng thái trước khi code\" đi thêm một bước: chọn tập trạng thái khôn hơn biến một bảng bất khả thành một memo bé xíu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "10 → 9 → 3 → 1 → 0 ⇒ 4 (greedy says 5)",
+              "vi": "10 → 9 → 3 → 1 → 0 ⇒ 4 (tham lam ra 5)"
+            },
+            "goi": "fewestDays(10)",
+            "mongDoi": 4
+          },
+          {
+            "moTa": {
+              "en": "6 → 2 → 1 → 0 ⇒ 3",
+              "vi": "6 → 2 → 1 → 0 ⇒ 3"
+            },
+            "goi": "fewestDays(6)",
+            "mongDoi": 3
+          },
+          {
+            "moTa": {
+              "en": "One document ⇒ 1 day",
+              "vi": "Một tài liệu ⇒ 1 ngày"
+            },
+            "goi": "fewestDays(1)",
+            "mongDoi": 1
+          },
+          {
+            "moTa": {
+              "en": "Empty queue ⇒ 0",
+              "vi": "Hàng rỗng ⇒ 0"
+            },
+            "goi": "fewestDays(0)",
+            "mongDoi": 0,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "fewestDays(2)",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "fewestDays(56)",
+            "mongDoi": 6,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "fewestDays(97)",
+            "mongDoi": 8,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "fewestDays(1000)",
+            "mongDoi": 10,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "fewestDays(65535)",
+            "mongDoi": 19,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: n up to 2·10⁹ (a table over 0 … n cannot be built)",
+              "vi": "Hiệu năng: n tới 2·10⁹ (không dựng nổi bảng 0 … n)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nreturn [fewestDays(2000000000), fewestDays(1999999999), fewestDays(123456789), fewestDays(820592)];\n})()",
+            "mongDoi": [
+              32,
+              32,
+              28,
+              22
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Greedy (divide by 3 when possible, else by 2, else print one): n = 10 takes 5 days that way, but 10 → 9 → 3 → 1 → 0 takes 4.|||Tham lam (chia 3 khi được, không thì chia 2, không nữa thì in một): n = 10 mất 5 ngày theo cách đó, nhưng 10 → 9 → 3 → 1 → 0 chỉ mất 4."
+        },
+        {
+          "loi": "A bottom-up table up to n: correct for small n, but 2·10⁹ entries are impossible.|||Bảng từ dưới lên tới n: đúng với n nhỏ, nhưng 2·10⁹ phần tử là không thể."
+        },
+        {
+          "loi": "Top-down with the \"−1\" branch kept: recursion depth n ⇒ stack overflow, and the memo grows to n entries.|||Từ trên xuống mà vẫn giữ nhánh \"−1\": độ sâu đệ quy n ⇒ tràn ngăn xếp, và memo phình tới n phần tử."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "exchange argument",
+          "vi": "lập luận hoán đổi"
+        },
+        {
+          "en": "state space",
+          "vi": "không gian trạng thái"
+        },
+        {
+          "en": "memoisation",
+          "vi": "ghi nhớ"
+        },
+        {
+          "en": "greedy counterexample",
+          "vi": "phản ví dụ cho tham lam"
+        }
+      ]
+    }
+  ]
+}

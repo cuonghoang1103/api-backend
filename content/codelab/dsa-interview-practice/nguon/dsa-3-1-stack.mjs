@@ -1,5 +1,5 @@
 /** Coding Interview Prep · 3.1 — Stack: khớp ngoặc (trả vị trí lỗi), ngăn xếp đơn điệu, stack nhớ thêm thông tin, đóng góp của từng phần tử. Đề tự soạn (không trùng đề LeetCode của bài). */
-import { mod, bai, tn, nguon } from './_dsa.mjs';
+import { mod, bai, tn, nguon, goi } from './_dsa.mjs';
 
 /* ── 1. Khớp ngoặc: vị trí ngoặc lỗi đầu tiên (để tô đỏ trong trình soạn thảo) ── */
 function firstBadBracket(code) {
@@ -282,4 +282,211 @@ function sumOfBottlenecks(caps) {
   ],
 });
 
-export default mod('dsa-3-1-stack', '3.1 Stack: matching, monotonic stack, undo', [D1, D2, D3, D4]);
+/* ════ Đợt 2 (07/12/2026): thêm 3 đề — xoá cặp kề bằng stack, giải nén lồng nhau, hình chữ nhật lớn nhất (stack đơn điệu) ════ */
+const vd = (ham, fn, ...ds) => ds.map(([args, en, vi]) => ({ input: goi(ham, ...args), output: JSON.stringify(fn(...args)), explanation: `${en}|||${vi}` }));
+
+/* ── 5. Stack ký tự: cặp kề giống nhau triệt tiêu ── */
+function removeStutter(text) {
+  const st = [];
+  for (const ch of text) {
+    if (st.length && st[st.length - 1] === ch) st.pop(); // the new char cancels the one just before it
+    else st.push(ch);
+  }
+  return st.join('');
+}
+const D5 = bai({
+  ten: 'Sticky keyboard: cancel every doubled letter until none is left', kho: 'EASY', phut: 15, ham: 'removeStutter',
+  kieu: { args: ['string'], ra: 'string' },
+  en: `<p>A lab keyboard has a sticky key bug: whenever two <b>identical letters</b> end up next to each other, the editor deletes both. Deleting a pair can bring two other identical letters together, which then vanish too, and so on until no two neighbours are equal.</p>
+<p>Write <code>removeStutter(text)</code> returning the final text. The result does not depend on the order in which pairs are removed. (Same idea as LeetCode "Remove All Adjacent Duplicates In String".)</p>`,
+  vi: `<p>Bàn phím phòng lab bị lỗi phím dính: hễ hai <b>chữ cái giống nhau</b> đứng cạnh nhau là trình soạn thảo xoá cả hai. Xoá một cặp có thể làm hai chữ giống nhau khác đứng cạnh nhau, và chúng cũng biến mất, cứ thế tới khi không còn hai chữ kề nhau nào giống nhau.</p>
+<p>Viết <code>removeStutter(text)</code> trả về văn bản cuối cùng. Kết quả không phụ thuộc thứ tự xoá các cặp. (Cùng ý với "Remove All Adjacent Duplicates In String" trên LeetCode.)</p>`,
+  dauVao: ['text — string of lowercase letters.', 'text — chuỗi chữ thường.'],
+  dauRa: ['string — the text after all cancellations.', 'string — văn bản sau mọi lần triệt tiêu.'],
+  rangBuoc: [['0 ≤ text.length ≤ 2·10⁵.', '0 ≤ text.length ≤ 2·10⁵.'], ['Target: O(n) with a stack. Repeatedly searching and replacing pairs is O(n²) in the worst case.', 'Mục tiêu: O(n) với stack. Lặp lại việc tìm và thay các cặp là O(n²) trường hợp xấu.']],
+  goiY: [
+    ['When a new letter arrives, the only letter it can cancel with is the one right before it in the CURRENT (already cleaned) text.', 'Khi một chữ mới tới, chữ duy nhất nó có thể triệt tiêu là chữ ngay trước nó trong văn bản HIỆN TẠI (đã được dọn).'],
+    ['Keep the cleaned text as a stack: equal to the top ⇒ pop; otherwise push. Join at the end.', 'Giữ văn bản đã dọn như một stack: bằng đỉnh ⇒ pop; ngược lại push. Cuối cùng nối lại.'],
+  ],
+  loi: [
+    ['One left-to-right pass that removes pairs but never looks back: "abba" becomes "aa" instead of "".', 'Một lượt trái sang phải xoá các cặp mà không nhìn lại: "abba" thành "aa" thay vì "".'],
+    ['Looping <code>text = text.replace(/(.)\\1/g, "")</code> until nothing changes: correct, but a nested text needs n/2 passes ⇒ O(n²).', 'Lặp <code>text = text.replace(/(.)\\1/g, "")</code> tới khi không đổi: đúng, nhưng văn bản lồng nhau cần n/2 lượt ⇒ O(n²).'],
+    ['Building the result with <code>result = result.slice(0, -1)</code> on every pop: strings are immutable, each slice copies — O(n²). Use an array as the stack.', 'Dựng kết quả bằng <code>result = result.slice(0, -1)</code> mỗi lần pop: chuỗi bất biến, mỗi lần slice là một lần chép — O(n²). Hãy dùng mảng làm stack.'],
+  ],
+  gt: ['Invariant: the stack holds the fully reduced form of the prefix read so far (no two neighbours equal). A new letter can only cancel the top; if it does, the letter below the top is now adjacent to the next input letter, exactly as the cascading deletion requires. Each letter is pushed and popped at most once: O(n) time, O(n) memory.', 'Bất biến: stack giữ dạng đã rút gọn hoàn toàn của phần đầu đã đọc (không có hai chữ kề nhau giống nhau). Một chữ mới chỉ có thể triệt tiêu đỉnh; nếu vậy, chữ dưới đỉnh giờ kề với chữ kế tiếp của đầu vào, đúng như việc xoá dây chuyền yêu cầu. Mỗi chữ được push và pop tối đa một lần: O(n) thời gian, O(n) bộ nhớ.'],
+  kn: ['stack', 'string processing'],
+  tns: [tn('stack', 'ngăn xếp'), tn('cascade', 'dây chuyền'), tn('reduction', 'rút gọn')],
+  dau: `/**
+ * text: string
+ * returns the text after repeatedly deleting pairs of equal neighbouring letters
+ */
+function removeStutter(text) {
+  // Write your solution here
+  return text;
+}
+`,
+  giai: '// Reference solution — the cleaned text lives on a stack; an equal letter cancels the top.\n' + nguon(removeStutter),
+  viDu: vd('removeStutter', removeStutter,
+    [['helllo'], 'One "ll" pair disappears; the third l stays ⇒ "helo".', 'Một cặp "ll" biến mất; chữ l thứ ba ở lại ⇒ "helo".'],
+    [['xabbay'], 'bb goes, then the two a\'s meet and go ⇒ "xy".', 'bb biến mất, rồi hai chữ a gặp nhau và biến mất ⇒ "xy".']),
+  cases: [
+    { args: ['helllo'] },
+    { args: ['xabbay'] },
+    { args: [''], moTa: ['Empty text', 'Văn bản rỗng'] },
+    { args: ['a'], an: true },
+    { args: ['abba'], an: true, moTa: ['Cascades down to nothing', 'Dây chuyền tới rỗng'] },
+    { args: ['aaaa'], an: true },
+    { args: ['abcdef'], an: true },
+    { args: ['mississippi'], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 letters that cancel from the middle outwards (repeated replace times out)', 'Hiệu năng: 200 000 chữ triệt tiêu từ giữa ra ngoài (thay lặp lại thì hết giờ)'],
+    than: 'var h = [], prev = ""; for (var i = 0; i < 100000; i++) { var c; do { c = "abcd"[R(4)]; } while (c === prev); h.push(c); prev = c; } var s = h.join("") + h.slice().reverse().join(""); var t = ""; for (var j = 0; j < 30; j++) t += "abcde"[R(5)]; return [removeStutter(s).length, removeStutter(t)];',
+  }],
+  saiMau: [
+    { ten: ['Repeated regex replace until stable, O(n²)', 'Lặp thay bằng regex tới khi ổn định, O(n²)'], chiHieuNang: true, ma: 'function removeStutter(text) {\n  var prev;\n  do { prev = text; text = text.replace(/(.)\\1/g, ""); } while (text !== prev);\n  return text;\n}\n' },
+    { ten: ['One pass, never looks back', 'Một lượt, không nhìn lại'], ma: 'function removeStutter(text) {\n  var out = "";\n  for (var i = 0; i < text.length; i++) { if (i + 1 < text.length && text[i] === text[i + 1]) { i++; continue; } out += text[i]; }\n  return out;\n}\n' },
+  ],
+});
+
+/* ── 6. Stack các ngữ cảnh: khi gặp "[" cất chuỗi hiện tại + số lần lặp ── */
+function expandStickers(code) {
+  const stack = [];          // saved [textBefore, repeatCount] for every open bracket
+  let cur = '', num = 0;
+  for (const ch of code) {
+    if (ch >= '0' && ch <= '9') num = num * 10 + (ch.charCodeAt(0) - 48); // counts can have several digits
+    else if (ch === '[') { stack.push([cur, num]); cur = ''; num = 0; }  // enter a new group
+    else if (ch === ']') { const [before, k] = stack.pop(); cur = before + cur.repeat(k); } // close it
+    else cur += ch;
+  }
+  return cur;
+}
+const D6 = bai({
+  ten: 'Chat sticker codes: expand the compressed message', kho: 'MEDIUM', phut: 25, ham: 'expandStickers',
+  kieu: { args: ['string'], ra: 'string' },
+  en: `<p>The club's chat bot compresses long sticker messages: <code>k[text]</code> means "<code>text</code> repeated <code>k</code> times", groups can be <b>nested</b>, and <code>k</code> may have several digits. For example <code>2[ha3[!]]</code> means <code>ha!!!ha!!!</code>.</p>
+<p>Write <code>expandStickers(code)</code> returning the expanded message. The input is always well-formed (letters, digits right before every <code>[</code>, balanced brackets) and the output has at most 10⁵ characters. (Same idea as LeetCode "Decode String".)</p>`,
+  vi: `<p>Bot chat của câu lạc bộ nén các tin nhắn sticker dài: <code>k[text]</code> nghĩa là "<code>text</code> lặp lại <code>k</code> lần", các nhóm có thể <b>lồng nhau</b>, và <code>k</code> có thể nhiều chữ số. Ví dụ <code>2[ha3[!]]</code> nghĩa là <code>ha!!!ha!!!</code>.</p>
+<p>Viết <code>expandStickers(code)</code> trả về tin nhắn đã giải nén. Đầu vào luôn đúng dạng (chữ cái, số đứng ngay trước mỗi <code>[</code>, ngoặc cân bằng) và đầu ra tối đa 10⁵ ký tự. (Cùng ý với "Decode String" trên LeetCode.)</p>`,
+  dauVao: ['code — a well-formed compressed string (letters, "!", digits, brackets).', 'code — chuỗi nén đúng dạng (chữ, "!", chữ số, ngoặc vuông).'],
+  dauRa: ['string — the expanded message.', 'string — tin nhắn đã giải nén.'],
+  rangBuoc: [['1 ≤ code.length ≤ 3·10⁴; 1 ≤ k ≤ 300; output ≤ 10⁵ characters.', '1 ≤ code.length ≤ 3·10⁴; 1 ≤ k ≤ 300; đầu ra ≤ 10⁵ ký tự.'], ['Target: O(output length) roughly.', 'Mục tiêu: xấp xỉ O(độ dài đầu ra).']],
+  goiY: [
+    ['When you meet <code>[</code>, you must "pause" what you were building and the count in front of the bracket, and start a fresh string inside. That pause is a stack push.', 'Khi gặp <code>[</code>, bạn phải "tạm dừng" chuỗi đang dựng và số đứng trước ngoặc, rồi bắt đầu một chuỗi mới bên trong. Việc tạm dừng đó là một lần push vào stack.'],
+    ['On <code>]</code>: pop <code>[before, k]</code> and continue with <code>before + inside.repeat(k)</code>. Digits: <code>num = num · 10 + digit</code>.', 'Khi gặp <code>]</code>: pop <code>[before, k]</code> rồi tiếp tục với <code>before + inside.repeat(k)</code>. Chữ số: <code>num = num · 10 + chữ_số</code>.'],
+  ],
+  loi: [
+    ['Reading only one digit: <code>12[a]</code> becomes "aa" (or crashes).', 'Chỉ đọc một chữ số: <code>12[a]</code> thành "aa" (hoặc lỗi).'],
+    ['A single regex pass like <code>/(\\d+)\\[(.*?)\\]/</code>: the lazy match stops at the first <code>]</code> and breaks nested groups.', 'Một lượt regex kiểu <code>/(\\d+)\\[(.*?)\\]/</code>: phép khớp lười dừng ở <code>]</code> đầu tiên và làm hỏng nhóm lồng nhau.'],
+    ['Forgetting to reset <code>num</code> after pushing it: the next group inherits the old count.', 'Quên đặt lại <code>num</code> sau khi push: nhóm kế tiếp thừa hưởng số cũ.'],
+    ['Losing the text BEFORE a group (e.g. "ab2[c]" → "cc").', 'Mất phần chữ TRƯỚC một nhóm (ví dụ "ab2[c]" → "cc").'],
+  ],
+  gt: ['Brackets nest, so the most recently opened group is always the first to close — a stack of saved contexts (text built so far, repeat count) mirrors the nesting exactly. Each character of the input is processed once; the work is dominated by building the output strings, roughly O(output · depth) in the worst case with string concatenation, O(output) with arrays of pieces. Memory is O(depth + output).', 'Các ngoặc lồng nhau, nên nhóm mở gần nhất luôn là nhóm đóng trước — một stack các ngữ cảnh đã cất (chuỗi đã dựng, số lần lặp) phản ánh đúng cấu trúc lồng. Mỗi ký tự đầu vào xử lý một lần; công việc chủ yếu là dựng chuỗi đầu ra, xấp xỉ O(đầu ra · độ sâu) trường hợp xấu khi nối chuỗi, O(đầu ra) nếu dùng mảng các mảnh. Bộ nhớ O(độ sâu + đầu ra).'],
+  kn: ['stack', 'parsing', 'nested structure'],
+  tns: [tn('parser', 'bộ phân tích cú pháp'), tn('nesting', 'lồng nhau'), tn('context', 'ngữ cảnh')],
+  dau: `/**
+ * code: string — like "3[ab]2[c]" or "2[ha3[!]]"
+ * returns the expanded message
+ */
+function expandStickers(code) {
+  // Write your solution here
+  return code.replace(/[0-9\\[\\]]/g, '');
+}
+`,
+  giai: '// Reference solution — a stack of [text before the bracket, repeat count].\n' + nguon(expandStickers),
+  viDu: vd('expandStickers', expandStickers,
+    [['3[ab]2[c]'], 'ab three times, then c twice.', 'ab ba lần, rồi c hai lần.'],
+    [['2[ha3[!]]'], 'Inner group first: ha!!!, then twice.', 'Nhóm trong trước: ha!!!, rồi lặp hai lần.']),
+  cases: [
+    { args: ['3[ab]2[c]'] },
+    { args: ['2[ha3[!]]'] },
+    { args: ['hello'], moTa: ['No groups', 'Không có nhóm'] },
+    { args: ['12[a]'], an: true, moTa: ['Two-digit count', 'Số hai chữ số'] },
+    { args: ['ab2[c]de'], an: true, moTa: ['Text around a group', 'Chữ quanh một nhóm'] },
+    { args: ['2[a2[b2[c]]]'], an: true, moTa: ['Three levels', 'Ba tầng lồng'] },
+    { args: ['3[z]2[2[y]pq4[2[jk]e1[f]]]ef'], an: true },
+    { args: ['1[x]'], an: true },
+    { args: ['100[ab]'], an: true },
+  ],
+  saiMau: [
+    { ten: ['One digit only', 'Chỉ đọc một chữ số'], ma: 'function expandStickers(code) {\n  var st = [], cur = "", num = 0;\n  for (var i = 0; i < code.length; i++) { var ch = code[i]; if (ch >= "0" && ch <= "9") num = +ch; else if (ch === "[") { st.push([cur, num]); cur = ""; num = 0; } else if (ch === "]") { var t = st.pop(); cur = t[0] + cur.repeat(t[1]); } else cur += ch; }\n  return cur;\n}\n' },
+    { ten: ['One lazy regex pass', 'Một lượt regex lười'], ma: 'function expandStickers(code) {\n  return code.replace(/(\\d+)\\[(.*?)\\]/g, function (m, k, t) { return t.repeat(+k); });\n}\n' },
+  ],
+});
+
+/* ── 7. Stack đơn điệu: với mỗi cột, đoạn nó là cột thấp nhất ── */
+function largestBillboard(heights) {
+  const st = [];             // indices of bars with INCREASING heights
+  let best = 0;
+  for (let i = 0; i <= heights.length; i++) {
+    const h = i === heights.length ? 0 : heights[i]; // a 0-height sentinel flushes the stack at the end
+    while (st.length && heights[st[st.length - 1]] >= h) {
+      const top = st.pop();
+      // bar `top` is the lowest of everything between the new stack top (exclusive) and i (exclusive)
+      const left = st.length ? st[st.length - 1] + 1 : 0;
+      const area = heights[top] * (i - left);
+      if (area > best) best = area;
+    }
+    st.push(i);
+  }
+  return best;
+}
+const D7 = bai({
+  ten: 'Skyline billboard: the largest rectangle that fits on the rooftops', kho: 'HARD', phut: 40, ham: 'largestBillboard',
+  kieu: { args: ['int[]'], ra: 'long' },
+  en: `<p>An advertising company wants to hang one rectangular billboard across the facades of a row of buildings, each 1 metre wide, with heights <code>heights[i]</code> (metres). The billboard sits on the ground, spans a contiguous range of buildings, and cannot be taller than the <b>lowest</b> building in that range.</p>
+<p>Write <code>largestBillboard(heights)</code> returning the maximum possible area (m²). (Same idea as LeetCode "Largest Rectangle in Histogram".)</p>`,
+  vi: `<p>Một công ty quảng cáo muốn treo một tấm biển hình chữ nhật dọc mặt tiền một dãy nhà, mỗi nhà rộng 1 mét, cao <code>heights[i]</code> mét. Tấm biển đặt sát mặt đất, trải trên một dãy nhà liên tiếp, và không được cao hơn nhà <b>thấp nhất</b> trong dãy đó.</p>
+<p>Viết <code>largestBillboard(heights)</code> trả về diện tích lớn nhất có thể (m²). (Cùng ý với "Largest Rectangle in Histogram" trên LeetCode.)</p>`,
+  dauVao: ['heights — array of non-negative integers.', 'heights — mảng số nguyên không âm.'],
+  dauRa: ['number — the maximum area (up to ~2·10⁹: long in Java).', 'number — diện tích lớn nhất (tới ~2·10⁹: Java dùng long).'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵; 0 ≤ heights[i] ≤ 10⁴.', '0 ≤ n ≤ 2·10⁵; 0 ≤ heights[i] ≤ 10⁴.'], ['Target: O(n) with a monotonic stack. Trying every range is O(n²).', 'Mục tiêu: O(n) với stack đơn điệu. Thử mọi dãy là O(n²).']],
+  goiY: [
+    ['In the best billboard, some building is the lowest one. For every building i, how wide can a billboard of height <code>heights[i]</code> be? Until the first LOWER building on each side.', 'Trong tấm biển tốt nhất, có một nhà là nhà thấp nhất. Với mỗi nhà i, tấm biển cao <code>heights[i]</code> rộng được bao nhiêu? Tới nhà THẤP HƠN đầu tiên ở mỗi bên.'],
+    ['A stack of indices with increasing heights finds both limits: when a lower bar <code>i</code> arrives, every taller bar popped has its right limit at <code>i</code> and its left limit just after the bar now under it.', 'Một stack chỉ số với chiều cao tăng dần tìm được cả hai giới hạn: khi cột thấp hơn <code>i</code> tới, mọi cột cao hơn bị pop có giới hạn phải ở <code>i</code> và giới hạn trái ngay sau cột đang nằm dưới nó.'],
+    ['Append a virtual building of height 0 at the end so every bar is popped.', 'Thêm một toà nhà ảo cao 0 ở cuối để mọi cột đều được pop.'],
+  ],
+  loi: [
+    ['Only extending to the right of each building: the best rectangle for a bar may extend to its left too.', 'Chỉ mở rộng sang phải của mỗi nhà: hình tốt nhất cho một cột có thể mở rộng cả sang trái.'],
+    ['Computing the width as <code>i − top</code> instead of <code>i − (newTop + 1)</code>: bars already popped to the left of <code>top</code> were taller and belong to its rectangle.', 'Tính độ rộng là <code>i − top</code> thay vì <code>i − (đỉnhMới + 1)</code>: các cột đã bị pop bên trái <code>top</code> cao hơn và thuộc về hình của nó.'],
+    ['Forgetting to flush the stack at the end (no 0 sentinel): increasing skylines report 0.', 'Quên dọn stack ở cuối (không có lính canh 0): dãy nhà tăng dần báo 0.'],
+    ['Trying every range with a running minimum: O(n²) ⇒ times out.', 'Thử mọi dãy với min chạy: O(n²) ⇒ hết giờ.'],
+  ],
+  gt: ['The optimal rectangle has the height of its lowest bar, and for that bar it extends exactly to the nearest strictly lower bars on both sides. The increasing stack computes those limits for every bar: a bar is popped by the first lower-or-equal bar to its right, and the bar beneath it in the stack is the nearest lower bar to its left (equal heights are handled because the last of a run of equals gets the full width). Every index is pushed and popped once: O(n) time, O(n) memory.', 'Hình chữ nhật tối ưu cao bằng cột thấp nhất của nó, và với cột đó nó trải đúng tới các cột thấp hơn gần nhất ở hai bên. Stack tăng dần tính các giới hạn đó cho mọi cột: một cột bị pop bởi cột thấp-hơn-hoặc-bằng đầu tiên bên phải, và cột nằm dưới nó trong stack là cột thấp hơn gần nhất bên trái (chiều cao bằng nhau vẫn đúng vì cột cuối của một dãy bằng nhau nhận đủ độ rộng). Mỗi chỉ số được push và pop một lần: O(n) thời gian, O(n) bộ nhớ.'],
+  kn: ['monotonic stack', 'histogram'],
+  tns: [tn('monotonic stack', 'stack đơn điệu'), tn('histogram', 'biểu đồ cột'), tn('sentinel', 'phần tử canh (lính canh)')],
+  dau: `/**
+ * heights: number[] — building heights, 1 m wide each
+ * returns the largest rectangle area under the skyline
+ */
+function largestBillboard(heights) {
+  // Write your solution here
+  return Math.max(0, ...heights);
+}
+`,
+  giai: '// Reference solution — increasing monotonic stack with a 0-height sentinel at the end.\n' + nguon(largestBillboard),
+  viDu: vd('largestBillboard', largestBillboard,
+    [[[2, 1, 5, 6, 2, 3]], 'Buildings 2–3 (heights 5, 6) at height 5 ⇒ 10.', 'Nhà 2–3 (cao 5, 6) ở độ cao 5 ⇒ 10.'],
+    [[[4, 4, 4, 1, 4]], 'The first three buildings at height 4 ⇒ 12; the full row at height 1 is only 5.', 'Ba nhà đầu ở độ cao 4 ⇒ 12; cả dãy ở độ cao 1 chỉ được 5.']),
+  cases: [
+    { args: [[2, 1, 5, 6, 2, 3]] },
+    { args: [[4, 4, 4, 1, 4]] },
+    { args: [[]], moTa: ['No buildings', 'Không có nhà'] },
+    { args: [[7]], an: true },
+    { args: [[1, 2, 3, 4, 5]], an: true, moTa: ['Increasing (needs the final flush)', 'Tăng dần (cần dọn stack ở cuối)'] },
+    { args: [[5, 4, 3, 2, 1]], an: true },
+    { args: [[0, 0, 0]], an: true },
+    { args: [[2, 4, 2]], an: true, moTa: ['The best rectangle extends to the left', 'Hình tốt nhất mở rộng sang trái'] },
+    { args: [[6, 2, 5, 4, 5, 1, 6]], an: true },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 buildings (trying every range times out)', 'Hiệu năng: 200 000 nhà (thử mọi dãy thì hết giờ)'],
+    than: 'var n = 200000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 5000 + R(5001); var b = []; for (var j = 0; j < n; j++) b.push(1 + (j % 10000)); return [largestBillboard(a), largestBillboard(b)];',
+  }],
+  saiMau: [
+    { ten: ['Every range with a running minimum, O(n²)', 'Mọi dãy với min chạy, O(n²)'], chiHieuNang: true, ma: 'function largestBillboard(heights) {\n  var best = 0;\n  for (var i = 0; i < heights.length; i++) { var m = Infinity; for (var j = i; j < heights.length; j++) { if (heights[j] < m) m = heights[j]; if (m * (j - i + 1) > best) best = m * (j - i + 1); } }\n  return best;\n}\n' },
+    { ten: ['Only extends to the right', 'Chỉ mở rộng sang phải'], ma: 'function largestBillboard(heights) {\n  var best = 0;\n  for (var i = 0; i < heights.length; i++) { var j = i; while (j < heights.length && heights[j] >= heights[i]) j++; if (heights[i] * (j - i) > best) best = heights[i] * (j - i); }\n  return best;\n}\n' },
+  ],
+});
+
+export default mod('dsa-3-1-stack', '3.1 Stack: matching, monotonic stack, undo', [D1, D2, D3, D4, D5, D6, D7]);

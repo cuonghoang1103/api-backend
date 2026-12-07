@@ -224,4 +224,154 @@ function smallestOrder(tasks, deps) {
   ],
 });
 
-export default mod('dsa-7-3-topo', '7.3 Topological sort: verify, layer, order', [T1, T2, T3]);
+/* ── 4 (đợt 2). Đường găng: thời điểm xong sớm nhất khi chạy song song không giới hạn ── */
+function projectFinish(n, durations, deps) {
+  var adj = [], indeg = new Int32Array(n), finish = new Float64Array(n), start = new Float64Array(n);
+  for (var i = 0; i < n; i++) adj.push([]);
+  for (var e = 0; e < deps.length; e++) { adj[deps[e][0]].push(deps[e][1]); indeg[deps[e][1]]++; }
+  var q = [], head = 0, done = 0, best = 0;
+  for (var v = 0; v < n; v++) if (indeg[v] === 0) q.push(v);
+  while (head < q.length) {
+    var u = q[head++];
+    done++;
+    finish[u] = start[u] + durations[u];           // all prerequisites of u are final when it leaves the queue
+    if (finish[u] > best) best = finish[u];
+    for (var k = 0; k < adj[u].length; k++) {
+      var w = adj[u][k];
+      if (finish[u] > start[w]) start[w] = finish[u]; // w can only start after its LATEST prerequisite
+      if (--indeg[w] === 0) q.push(w);
+    }
+  }
+  return done === n ? best : -1; // some task never reached in-degree 0 ⇒ a cycle
+}
+const T4 = bai({
+  ten: 'Capstone project plan: the earliest possible finish', kho: 'MEDIUM', phut: 25, ham: 'projectFinish',
+  kieu: { args: ['int', 'int[]', 'int[][]'], ra: 'long' },
+  en: `<p>An SWP391 team has <code>n</code> tasks (<code>0 … n−1</code>), task i takes <code>durations[i]</code> days, and <code>deps</code> lists pairs <code>[a, b]</code>: task a must be finished before task b starts. With enough people, any number of tasks can run in parallel.</p>
+<p>Write <code>projectFinish(n, durations, deps)</code> returning the earliest day on which every task is finished (the project starts at day 0), or <code>-1</code> if the dependencies contain a cycle.</p>
+<p>Equivalent LeetCode pattern: <i>Parallel Courses III</i> — the critical path, computed in topological order. Large check: 100 000 tasks and 200 000 dependencies.</p>`,
+  vi: `<p>Một nhóm SWP391 có <code>n</code> việc (<code>0 … n−1</code>), việc i mất <code>durations[i]</code> ngày, và <code>deps</code> liệt kê các cặp <code>[a, b]</code>: việc a phải xong trước khi việc b bắt đầu. Đủ người thì bao nhiêu việc cũng chạy song song được.</p>
+<p>Viết <code>projectFinish(n, durations, deps)</code> trả về ngày sớm nhất mà mọi việc đều xong (dự án bắt đầu ở ngày 0), hoặc <code>-1</code> nếu các phụ thuộc có chu trình.</p>
+<p>Tương đương dạng LeetCode: <i>Parallel Courses III</i> — đường găng, tính theo thứ tự tô-pô. Kiểm lớn: 100 000 việc và 200 000 phụ thuộc.</p>`,
+  dauVao: ['n; durations — positive integers; deps — array of [a, b], a ≠ b.', 'n; durations — số nguyên dương; deps — mảng [a, b], a ≠ b.'],
+  dauRa: ['number — earliest finishing day, or -1.', 'number — ngày xong sớm nhất, hoặc -1.'],
+  rangBuoc: [['0 ≤ n ≤ 100 000; 0 ≤ deps.length ≤ 200 000; 1 ≤ durations[i] ≤ 10⁴.', '0 ≤ n ≤ 100 000; 0 ≤ deps.length ≤ 200 000; 1 ≤ durations[i] ≤ 10⁴.'], ['Target O(n + m).', 'Mục tiêu O(n + m).']],
+  goiY: [
+    ['A task can start when its LAST prerequisite finishes: <code>start[b] = max(finish[a])</code> over its prerequisites, <code>finish[b] = start[b] + durations[b]</code>.', 'Một việc bắt đầu được khi điều kiện CUỐI CÙNG của nó xong: <code>start[b] = max(finish[a])</code> qua các điều kiện, <code>finish[b] = start[b] + durations[b]</code>.'],
+    ['Process tasks in Kahn order (in-degree 0 first): when a task is dequeued, all its prerequisites are final. If fewer than n tasks get dequeued, there is a cycle.', 'Xử lý theo thứ tự Kahn (bậc vào 0 trước): khi một việc ra khỏi hàng, mọi điều kiện của nó đã chốt. Nếu ít hơn n việc ra khỏi hàng thì có chu trình.'],
+  ],
+  loi: [
+    ['Summing all durations: that is the time for ONE person, not the parallel finish.', 'Cộng mọi thời lượng: đó là thời gian cho MỘT người, không phải lúc xong khi chạy song song.'],
+    ['Relaxing every dependency again and again until nothing changes: O(n · m) on long chains, and it never stops on a cycle.', 'Nới mọi phụ thuộc lặp đi lặp lại tới khi không đổi: O(n · m) trên chuỗi dài, và không bao giờ dừng nếu có chu trình.'],
+    ['Taking the minimum instead of the maximum over prerequisites.', 'Lấy min thay vì max qua các điều kiện.'],
+    ['Forgetting cycle detection: tasks on the cycle are silently skipped.', 'Quên phát hiện chu trình: các việc trên chu trình bị bỏ qua câm lặng.'],
+  ],
+  gt: ['In a DAG, the earliest finish of a task is its duration plus the latest finish among its prerequisites — the longest path ending there (the critical path). Kahn\'s order guarantees that when a task is dequeued every prerequisite has already pushed its finish into <code>start</code>, so each value is computed exactly once. The project finishes at the maximum finish. A cycle leaves some in-degrees positive forever, which the <code>done</code> counter detects. O(n + m) time and memory.', 'Trong DAG, thời điểm xong sớm nhất của một việc là thời lượng cộng thời điểm xong muộn nhất trong các điều kiện — đường dài nhất kết thúc tại đó (đường găng). Thứ tự Kahn bảo đảm khi một việc ra khỏi hàng thì mọi điều kiện đã đẩy thời điểm xong của chúng vào <code>start</code>, nên mỗi giá trị tính đúng một lần. Dự án xong ở giá trị xong lớn nhất. Chu trình để lại bậc vào dương mãi, bộ đếm <code>done</code> phát hiện điều đó. O(n + m) thời gian và bộ nhớ.'],
+  kn: ['topological sort', 'critical path', 'DAG longest path'],
+  tns: [tn('critical path', 'đường găng'), tn('in-degree', 'bậc vào'), tn('longest path in a DAG', 'đường dài nhất trên DAG'), tn('cycle detection', 'phát hiện chu trình')],
+  dau: `/**
+ * n: tasks, durations: number[], deps: [a, b][] (a before b)
+ * returns the earliest day all tasks are finished with unlimited parallelism, or -1 on a cycle
+ */
+function projectFinish(n, durations, deps) {
+  // Write your solution here
+  return durations.reduce(function (s, x) { return s + x; }, 0);
+}
+`,
+  giai: '// Reference solution — Kahn order; start[b] = max finish of prerequisites; -1 if not every task is processed.\n' + nguon(projectFinish),
+  cases: [
+    { args: [3, [3, 2, 5], [[0, 2], [1, 2]]], moTa: ['Task 2 waits for task 0 (3 days) ⇒ 8', 'Việc 2 chờ việc 0 (3 ngày) ⇒ 8'] },
+    { args: [5, [1, 2, 3, 4, 5], [[0, 4], [1, 4], [2, 4], [3, 4]]], moTa: ['Four in parallel then one ⇒ 9', 'Bốn việc song song rồi một việc ⇒ 9'] },
+    { args: [2, [1, 1], [[0, 1], [1, 0]]], moTa: ['Cycle ⇒ -1', 'Chu trình ⇒ -1'] },
+    { args: [0, [], []], an: true },
+    { args: [3, [4, 6, 2], []], an: true, moTa: ['No dependencies ⇒ the longest task', 'Không phụ thuộc ⇒ việc dài nhất'] },
+    { args: [4, [2, 3, 4, 1], [[0, 1], [1, 2], [2, 3]]], an: true, moTa: ['A chain ⇒ the sum', 'Một chuỗi ⇒ tổng'] },
+    { args: [6, [1, 10, 1, 1, 1, 1], [[0, 1], [0, 2], [2, 3], [3, 4], [1, 5], [4, 5]]], an: true },
+    { args: [4, [1, 1, 1, 1], [[0, 1], [1, 2], [2, 1], [0, 3]]], an: true, moTa: ['Cycle in the middle ⇒ -1', 'Chu trình ở giữa ⇒ -1'] },
+  ],
+  perf: [{
+    moTa: ['Performance: 100 000 tasks, a long backbone chain + 100 000 random forward edges (relax-until-stable ⇒ O(n · m))', 'Hiệu năng: 100 000 việc, một chuỗi xương sống dài + 100 000 cạnh tiến ngẫu nhiên (nới tới khi ổn định ⇒ O(n · m))'],
+    than: 'var n = 100000, d = [], e = []; for (var i = 0; i < n; i++) d.push(1 + R(10000)); for (var j = n - 1; j > 0; j--) e.push([j - 1, j]); for (var k = 0; k < 100000; k++) { var a = R(n - 1); e.push([a, a + 1 + R(n - 1 - a)]); } var r1 = projectFinish(n, d, e); e.push([n - 1, 0]); return [r1, projectFinish(n, d, e)];',
+  }],
+  saiMau: [
+    { ten: ['Relax every edge until nothing changes', 'Nới mọi cạnh tới khi không đổi'], chiHieuNang: true, ma: 'function projectFinish(n, durations, deps) {\n  var f = durations.slice(), changed = true, rounds = 0;\n  while (changed) { if (++rounds > n + 1) return -1; changed = false; for (var e of deps) { var c = f[e[0]] + durations[e[1]]; if (c > f[e[1]]) { f[e[1]] = c; changed = true; } } }\n  var b = 0; for (var x of f) if (x > b) b = x;\n  return b;\n}\n' },
+    { ten: ['No cycle detection', 'Không phát hiện chu trình'], ma: 'function projectFinish(n, durations, deps) {\n  var adj = Array.from({ length: n }, function () { return []; }), ind = new Array(n).fill(0), st = new Array(n).fill(0), q = [], b = 0;\n  for (var e of deps) { adj[e[0]].push(e[1]); ind[e[1]]++; }\n  for (var v = 0; v < n; v++) if (!ind[v]) q.push(v);\n  for (var h = 0; h < q.length; h++) { var u = q[h], f = st[u] + durations[u]; b = Math.max(b, f); for (var w of adj[u]) { st[w] = Math.max(st[w], f); if (--ind[w] === 0) q.push(w); } }\n  return b;\n}\n' },
+  ],
+});
+
+/* ── 5 (đợt 2). Suy thứ tự chữ cái từ từ điển đã sắp — dựng đồ thị từ cặp kề, Kahn + chọn nhỏ nhất ── */
+function alienOrder(words) {
+  var present = new Array(26).fill(false), edge = [], indeg = new Array(26).fill(0);
+  for (var a = 0; a < 26; a++) edge.push(new Array(26).fill(false));
+  for (var i = 0; i < words.length; i++) for (var j = 0; j < words[i].length; j++) present[words[i].charCodeAt(j) - 97] = true;
+  for (var w = 0; w + 1 < words.length; w++) {
+    var x = words[w], y = words[w + 1], m = Math.min(x.length, y.length), k = 0;
+    while (k < m && x[k] === y[k]) k++;
+    if (k === m) { if (x.length > y.length) return ''; continue; } // "abc" before "ab" can never be sorted
+    var u = x.charCodeAt(k) - 97, v = y.charCodeAt(k) - 97;     // ONLY the first difference tells us anything
+    if (!edge[u][v]) { edge[u][v] = true; indeg[v]++; }
+  }
+  var out = '', total = 0;
+  for (var t = 0; t < 26; t++) if (present[t]) total++;
+  for (;;) { // Kahn, always taking the smallest available letter ⇒ the lexicographically smallest valid order
+    var pick = -1;
+    for (var c = 0; c < 26; c++) if (present[c] && indeg[c] === 0) { pick = c; break; }
+    if (pick < 0) break;
+    present[pick] = false; out += String.fromCharCode(97 + pick);
+    for (var d = 0; d < 26; d++) if (edge[pick][d]) indeg[d]--;
+  }
+  return out.length === total ? out : ''; // letters left over ⇒ a cycle
+}
+const T5 = bai({
+  ten: 'Invented alphabet: recover the letter order from a sorted word list', kho: 'HARD', phut: 40, ham: 'alienOrder',
+  kieu: { args: ['string[]'], ra: 'string' },
+  en: `<p>For a linguistics club game, a student invented a new order of the lowercase letters and gave you a word list <code>words</code> that is <b>sorted</b> by that order (compared like a dictionary: first different letter decides; a word comes before any longer word it is a prefix of).</p>
+<p>Write <code>alienOrder(words)</code> returning an order of <b>all letters that appear</b> in the words that is consistent with the list. If several orders are consistent, return the <b>alphabetically smallest</b> one (in normal a–z order) — e.g. letters with no constraint come out as a, b, c… If the list cannot be sorted in any order (a contradiction, or a word before its own prefix), return <code>""</code>.</p>
+<p>Equivalent LeetCode pattern: <i>Alien Dictionary</i> (with a deterministic tie-break). Only <b>adjacent</b> words give information, and only at their first differing letter.</p>`,
+  vi: `<p>Trong trò chơi của CLB ngôn ngữ học, một sinh viên nghĩ ra thứ tự mới cho các chữ thường và đưa bạn danh sách từ <code>words</code> đã <b>sắp</b> theo thứ tự đó (so như từ điển: chữ khác nhau đầu tiên quyết định; một từ đứng trước mọi từ dài hơn mà nó là tiền tố).</p>
+<p>Viết <code>alienOrder(words)</code> trả về một thứ tự của <b>mọi chữ xuất hiện</b> trong các từ, khớp với danh sách. Nếu nhiều thứ tự cùng khớp, trả thứ tự <b>nhỏ nhất theo a–z thông thường</b> — ví dụ các chữ không bị ràng buộc ra theo a, b, c… Nếu danh sách không thể là đã sắp theo bất kỳ thứ tự nào (mâu thuẫn, hoặc một từ đứng trước chính tiền tố của nó), trả <code>""</code>.</p>
+<p>Tương đương dạng LeetCode: <i>Alien Dictionary</i> (có luật chọn xác định). Chỉ các từ <b>kề nhau</b> cho thông tin, và chỉ ở chữ khác nhau đầu tiên.</p>`,
+  dauVao: ['words — array of lowercase strings.', 'words — mảng chuỗi chữ thường.'],
+  dauRa: ['string — the smallest consistent order, or "".', 'string — thứ tự khớp nhỏ nhất, hoặc "".'],
+  rangBuoc: [['1 ≤ words.length ≤ 10 000; total length ≤ 100 000.', '1 ≤ words.length ≤ 10 000; tổng độ dài ≤ 100 000.']],
+  goiY: [
+    ['For each adjacent pair, find the first position where they differ: that gives one edge <code>x[k] → y[k]</code>. If one word is a prefix of the other, the shorter must come first — otherwise the input is invalid.', 'Với mỗi cặp kề nhau, tìm vị trí khác nhau đầu tiên: nó cho một cạnh <code>x[k] → y[k]</code>. Nếu từ này là tiền tố của từ kia thì từ ngắn phải đứng trước — không thì đầu vào không hợp lệ.'],
+    ['Topological sort of the letters with Kahn\'s algorithm, always taking the smallest available letter (26 letters ⇒ a simple scan is enough). Letters left over mean a cycle.', 'Sắp tô-pô các chữ bằng Kahn, luôn lấy chữ nhỏ nhất đang sẵn sàng (26 chữ ⇒ quét đơn giản là đủ). Còn chữ thừa nghĩa là có chu trình.'],
+  ],
+  loi: [
+    ['Adding edges for every position of a pair, not only the first difference: letters after the first difference say nothing.', 'Thêm cạnh cho mọi vị trí của một cặp, không chỉ chỗ khác đầu tiên: các chữ sau chỗ khác đầu tiên không nói lên gì.'],
+    ['Missing the prefix check: <code>["abc", "ab"]</code> is impossible.', 'Thiếu kiểm tiền tố: <code>["abc", "ab"]</code> là không thể.'],
+    ['Forgetting letters that appear but have no edges — they must still be in the answer.', 'Quên các chữ có xuất hiện nhưng không có cạnh — chúng vẫn phải có trong đáp án.'],
+    ['DFS-based topological order: valid, but not the smallest one the statement asks for.', 'Thứ tự tô-pô kiểu DFS: hợp lệ, nhưng không phải thứ tự nhỏ nhất đề yêu cầu.'],
+  ],
+  gt: ['A sorted list implies exactly the constraints from adjacent pairs at their first difference (constraints between non-adjacent words follow by transitivity), plus the prefix rule. An order is consistent iff it is a topological order of that letter graph. Kahn\'s algorithm finds one iff the graph is acyclic; always choosing the smallest available letter yields the lexicographically smallest topological order (the standard exchange argument: any smaller first letter would have to be available). Building the graph is O(total length); the Kahn loop is O(26²).', 'Một danh sách đã sắp cho ra đúng các ràng buộc từ các cặp kề tại chỗ khác đầu tiên (ràng buộc giữa các từ không kề suy ra bằng bắc cầu), cộng luật tiền tố. Một thứ tự là khớp khi và chỉ khi nó là thứ tự tô-pô của đồ thị chữ đó. Kahn tìm được một thứ tự khi và chỉ khi đồ thị không có chu trình; luôn chọn chữ nhỏ nhất đang sẵn sàng cho thứ tự tô-pô nhỏ nhất theo từ điển (lập luận hoán đổi chuẩn: bất kỳ chữ đầu nhỏ hơn nào cũng phải đang sẵn sàng). Dựng đồ thị O(tổng độ dài); vòng Kahn O(26²).'],
+  kn: ['topological sort', 'graph construction', 'lexicographically smallest order'],
+  tns: [tn('alien dictionary', 'từ điển người ngoài hành tinh'), tn('first difference', 'chỗ khác nhau đầu tiên'), tn('transitivity', 'tính bắc cầu'), tn('Kahn\'s algorithm', 'thuật toán Kahn')],
+  dau: `/**
+ * words: string[] sorted by an unknown letter order
+ * returns the alphabetically smallest consistent order of all letters that appear, or ""
+ */
+function alienOrder(words) {
+  // Write your solution here
+  return '';
+}
+`,
+  giai: '// Reference solution — edges from the first difference of adjacent words, prefix check, Kahn taking the smallest letter.\n' + nguon(alienOrder),
+  cases: [
+    { args: [['wrt', 'wrf', 'er', 'ett', 'rftt']], moTa: ['t<f, w<e, r<t, e<r ⇒ "wertf"', 't<f, w<e, r<t, e<r ⇒ "wertf"'] },
+    { args: [['z', 'x', 'z']], moTa: ['z<x and x<z ⇒ ""', 'z<x và x<z ⇒ ""'] },
+    { args: [['abc', 'ab']], moTa: ['Word before its prefix ⇒ ""', 'Từ đứng trước tiền tố của nó ⇒ ""'] },
+    { args: [['z']], an: true },
+    { args: [['ba', 'bc', 'ac', 'cab']], an: true },
+    { args: [['cab', 'cab', 'cabd']], an: true, moTa: ['No information ⇒ alphabetical', 'Không có thông tin ⇒ theo a–z'] },
+    { args: [['qx', 'qy', 'p']], an: true, moTa: ['Only x<y and q<p; the rest free', 'Chỉ x<y và q<p; còn lại tự do'] },
+    { args: [['ab', 'adc']], an: true, moTa: ['Letters after the first difference say nothing', 'Chữ sau chỗ khác đầu tiên không nói gì'] },
+    { args: [['a', 'b', 'ca', 'cc']], an: true },
+  ],
+  saiMau: [
+    { ten: ['No prefix check', 'Không kiểm tiền tố'], ma: 'function alienOrder(words) {\n  var pres = {}, edge = {}, ind = {};\n  for (var w of words) for (var ch of w) { pres[ch] = true; ind[ch] = ind[ch] || 0; }\n  for (var i = 0; i + 1 < words.length; i++) { var x = words[i], y = words[i + 1]; for (var k = 0; k < Math.min(x.length, y.length); k++) if (x[k] !== y[k]) { var key = x[k] + y[k]; if (!edge[key]) { edge[key] = 1; ind[y[k]]++; } break; } }\n  var out = "", left = Object.keys(pres).sort();\n  while (left.length) { var p = left.find(function (c) { return ind[c] === 0; }); if (!p) return ""; out += p; left = left.filter(function (c) { return c !== p; }); for (var c of left) if (edge[p + c]) ind[c]--; }\n  return out;\n}\n' },
+    { ten: ['Edges from every differing position', 'Cạnh từ mọi vị trí khác nhau'], ma: 'function alienOrder(words) {\n  var pres = {}, edge = {}, ind = {};\n  for (var w of words) for (var ch of w) { pres[ch] = true; ind[ch] = ind[ch] || 0; }\n  for (var i = 0; i + 1 < words.length; i++) { var x = words[i], y = words[i + 1], m = Math.min(x.length, y.length), same = true; for (var k = 0; k < m; k++) if (x[k] !== y[k]) { same = false; var key = x[k] + y[k]; if (!edge[key]) { edge[key] = 1; ind[y[k]]++; } } if (same && x.length > y.length) return ""; }\n  var out = "", left = Object.keys(pres).sort();\n  while (left.length) { var p = left.find(function (c) { return ind[c] === 0; }); if (!p) return ""; out += p; left = left.filter(function (c) { return c !== p; }); for (var c of left) if (edge[p + c]) ind[c]--; }\n  return out;\n}\n' },
+  ],
+});
+
+export default mod('dsa-7-3-topo', '7.3 Topological sort: verify, layer, order', [T1, T2, T3, T4, T5]);

@@ -361,3 +361,41 @@ html.ui-v2 {
   --sd-hoc-thu-nen: var(--c-success-bg);
   --sd-ngan-dau: var(--c-surface);
 }
+
+/* ── 1i. Trang chủ v2: nút "Hỏi CuongMini" (FloatingAIAssistant ở "/") ──
+   Nút này mượn biến `--color-ink/paper/rule` của `.landing-root` (trang chủ cũ). Trang chủ v2 không có lớp đó ⇒ nút mất
+   nền, thành chữ trôi. Dựng lại theo token: nút phụ nổi (không tím đặc — nút tím duy nhất của màn là nút chính hero). */
+:root.ui-v2 .landing-ai-fab-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--sp-2);
+  border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-full);
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--sh-2);
+  padding-inline: var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+}
+:root.ui-v2 .landing-ai-fab-button:hover {
+  background: var(--c-surface-2);
+}
+:root.ui-v2 .landing-ai-fab-button:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 639.98px) {
+  /* Bản điện thoại chỉ còn icon (globals.css ẩn chữ) — giữ đủ 44px, không thu nhỏ như robot 66px ở mục 1f. */
+  :root.ui-v2 .ai-robot-fab.landing-ai-fab {
+    scale: 1;
+  }
+  :root.ui-v2 .landing-ai-fab-button {
+    min-width: 44px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+}

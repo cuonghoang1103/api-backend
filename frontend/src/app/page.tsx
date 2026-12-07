@@ -7,6 +7,11 @@
  */
 import type { Metadata } from 'next';
 import RiveLanding from '@/components/home/landing/RiveLanding';
+import { layDuLieuTrangChu } from '@/components/home/landing/v2/layDuLieuTrangChu';
+
+// ISR: bản công khai (không cookie) dựng lại tối đa mỗi 5 phút — số liệu + thẻ khoá của trang chủ v2 có sẵn trong HTML.
+// Lúc `next build` backend không chạy ⇒ dữ liệu rỗng, trình duyệt tự gọi lại phần thiếu (xem `layDuLieuTrangChu.ts`).
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: 'CuongThai — Interactive learning & career platform',
@@ -25,6 +30,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
-  return <RiveLanding />;
+export default async function HomePage() {
+  const duLieu = await layDuLieuTrangChu();
+  return <RiveLanding duLieu={duLieu} />;
 }

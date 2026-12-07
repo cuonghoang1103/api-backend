@@ -708,6 +708,581 @@
           "giaiThich": "không có nút thật, \"next\" là một mảng hay một hàm."
         }
       ]
+    },
+    {
+      "title": "Lucky ticket game: does the number end at 1 or loop forever?",
+      "language": "javascript",
+      "difficulty": "EASY",
+      "estimatedMinutes": 15,
+      "points": 10,
+      "concepts": [
+        "fast and slow pointers",
+        "cycle detection",
+        "implicit linked list"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>At the club fair, your ticket number <code>n</code> is fed to a little machine that repeatedly replaces the number by the <b>sum of the squares of its digits</b> (e.g. 82 → 8² + 2² = 68). The ticket is <b>lucky</b> if the machine eventually shows <code>1</code>; otherwise the numbers repeat in a loop forever and the machine never stops.</p>\n<p>Write <code>isLuckyTicket(n)</code> returning whether the ticket is lucky. Think of the sequence as a hidden linked list <code>x → next(x)</code>. (Same idea as LeetCode \"Happy Number\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ở hội chợ câu lạc bộ, số vé <code>n</code> của bạn được đưa vào một chiếc máy nhỏ, máy lặp lại việc thay số bằng <b>tổng bình phương các chữ số</b> của nó (ví dụ 82 → 8² + 2² = 68). Vé <b>may mắn</b> nếu cuối cùng máy hiện <code>1</code>; ngược lại các số lặp thành vòng mãi mãi và máy không bao giờ dừng.</p>\n<p>Viết <code>isLuckyTicket(n)</code> trả về vé có may mắn không. Hãy coi dãy số như một danh sách liên kết ẩn <code>x → next(x)</code>. (Cùng ý với \"Happy Number\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n</ul>",
+      "inputSpec": "n — integer, 1 ≤ n ≤ 2³¹ − 1.|||n — số nguyên, 1 ≤ n ≤ 2³¹ − 1.",
+      "outputSpec": "boolean.",
+      "constraints": "1 ≤ n ≤ 2147483647.\nTarget: O(log n) steps with O(1) memory (a Set of seen numbers is also fine).|||1 ≤ n ≤ 2147483647.\nMục tiêu: O(log n) bước với O(1) bộ nhớ (một Set các số đã gặp cũng được).",
+      "examplesJson": [
+        {
+          "input": "isLuckyTicket(19)",
+          "output": "true",
+          "explanation": "19 → 82 → 68 → 100 → 1: lucky.|||19 → 82 → 68 → 100 → 1: may mắn."
+        },
+        {
+          "input": "isLuckyTicket(2)",
+          "output": "false",
+          "explanation": "2 → 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 → … a loop that never contains 1 (nor 2).|||2 → 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 → … một vòng không bao giờ chứa 1 (cũng không chứa 2)."
+        }
+      ],
+      "hintsJson": [
+        "After one step any 10-digit number becomes at most 10 · 81 = 810, so the sequence stays small and must either hit 1 or repeat.|||Sau một bước, mọi số 10 chữ số trở thành tối đa 10 · 81 = 810, nên dãy luôn nhỏ và hoặc chạm 1 hoặc lặp lại.",
+        "Detect the repeat like a cycle in a linked list: slow moves one step, fast two; stop when fast reaches 1 or meets slow.|||Phát hiện lặp như chu trình trong danh sách liên kết: slow đi một bước, fast đi hai; dừng khi fast chạm 1 hoặc gặp slow."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * n: number\n * returns true if repeatedly replacing n by the sum of the squares of its digits reaches 1\n */\nfunction isLuckyTicket(n) {\n  // Write your solution here\n  return n === 1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Floyd on the hidden list x → next(x).\nfunction isLuckyTicket(n) {\n  const next = (x) => {                 // sum of the squares of the digits\n    let s = 0;\n    while (x > 0) { const d = x % 10; s += d * d; x = Math.floor(x / 10); }\n    return s;\n  };\n  let slow = n, fast = next(n);\n  while (fast !== 1 && slow !== fast) { // the sequence either reaches 1 or falls into a loop\n    slow = next(slow);\n    fast = next(next(fast));\n  }\n  return fast === 1;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>next(x) maps the whole range into small numbers (≤ 810 after one step from any 32-bit value), so the walk x, next(x), next(next(x)), … is a path in a finite functional graph: it ends in the fixed point 1 or in a cycle. Floyd's two speeds detect either outcome without storing anything; once the fast pointer is inside the loop it gains one step per round on the slow one, so they meet within the loop length. Each step is O(number of digits): O(log n) overall, O(1) memory.</p>",
+      "solutionExplanationHtmlVi": "<p>next(x) đưa cả miền giá trị về các số nhỏ (≤ 810 sau một bước từ mọi giá trị 32 bit), nên đường đi x, next(x), next(next(x)), … là một đường trong đồ thị hàm hữu hạn: nó kết thúc ở điểm bất động 1 hoặc trong một chu trình. Hai tốc độ của Floyd phát hiện được cả hai kết cục mà không cần lưu gì; khi con trỏ nhanh đã vào vòng, mỗi lượt nó gần con chậm thêm một bước, nên chúng gặp nhau trong độ dài vòng. Mỗi bước O(số chữ số): tổng O(log n), O(1) bộ nhớ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: isLuckyTicket(19)",
+              "vi": "Ca 1"
+            },
+            "goi": "isLuckyTicket(19)",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Case 2: isLuckyTicket(2)",
+              "vi": "Ca 2"
+            },
+            "goi": "isLuckyTicket(2)",
+            "mongDoi": false
+          },
+          {
+            "moTa": {
+              "en": "Already 1",
+              "vi": "Đã là 1"
+            },
+            "goi": "isLuckyTicket(1)",
+            "mongDoi": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "isLuckyTicket(7)",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "isLuckyTicket(4)",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "isLuckyTicket(100)",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "isLuckyTicket(2147483647)",
+            "mongDoi": false,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "isLuckyTicket(1111111)",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 9",
+              "vi": "Ca ẩn 9"
+            },
+            "goi": "isLuckyTicket(3)",
+            "mongDoi": false,
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Looping <code>while (n !== 1)</code> without cycle detection: an unlucky ticket never stops — the grader cuts it off.|||Lặp <code>while (n !== 1)</code> mà không phát hiện chu trình: vé không may mắn chạy mãi — máy chấm cắt ngang."
+        },
+        {
+          "loi": "Stopping only when the number returns to the ORIGINAL n: the loop usually does not contain n itself (e.g. 2 → 4 → 16 → … → 4).|||Chỉ dừng khi số quay về đúng n BAN ĐẦU: vòng lặp thường không chứa chính n (ví dụ 2 → 4 → 16 → … → 4)."
+        },
+        {
+          "loi": "Summing the digits instead of their squares.|||Cộng các chữ số thay vì bình phương của chúng."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "functional graph",
+          "vi": "đồ thị hàm",
+          "giaiThich": "mỗi đỉnh có đúng một cạnh đi ra."
+        },
+        {
+          "en": "fixed point",
+          "vi": "điểm bất động"
+        },
+        {
+          "en": "Floyd's cycle detection",
+          "vi": "phát hiện chu trình Floyd"
+        }
+      ]
+    },
+    {
+      "title": "Key-tag printer: the number printed more than once, without moving the tags",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "fast and slow pointers",
+        "cycle entrance",
+        "functional graph"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>A faulty printer produced <code>n + 1</code> locker key tags, each with a number from <code>1</code> to <code>n</code>; so at least one number was printed twice. The tags are glued in a row (<code>tags</code>), and in this exercise <b>exactly one number</b> is repeated (possibly more than twice) — find it.</p>\n<p>Write <code>duplicateTag(tags)</code> <b>without modifying</b> <code>tags</code> and with O(1) extra memory in mind (no sort, no Set — the grader checks the array is untouched; memory you must police yourself). (Same idea as LeetCode \"Find the Duplicate Number\".)</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một máy in lỗi in ra <code>n + 1</code> thẻ chìa khoá tủ, mỗi thẻ một số từ <code>1</code> tới <code>n</code>; vậy có ít nhất một số bị in hai lần. Các thẻ được dán thành hàng (<code>tags</code>), và trong bài này có <b>đúng một số</b> bị lặp (có thể hơn hai lần) — hãy tìm nó.</p>\n<p>Viết <code>duplicateTag(tags)</code> <b>không sửa</b> <code>tags</code> và hướng tới O(1) bộ nhớ thêm (không sắp, không Set — máy chấm kiểm mảng không bị đụng; bộ nhớ thì bạn tự giữ kỷ luật). (Cùng ý với \"Find the Duplicate Number\" trên LeetCode.)</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "tags — array of length n + 1 with values in 1…n; exactly one value repeats.|||tags — mảng độ dài n + 1, giá trị trong 1…n; đúng một giá trị bị lặp.",
+      "outputSpec": "number — the repeated value.|||number — giá trị bị lặp.",
+      "constraints": "1 ≤ n ≤ 2·10⁵.\nTarget: O(n) time, O(1) extra memory, input unchanged. Comparing every pair is O(n²).|||1 ≤ n ≤ 2·10⁵.\nMục tiêu: O(n) thời gian, O(1) bộ nhớ thêm, đầu vào giữ nguyên. So mọi cặp là O(n²).",
+      "examplesJson": [
+        {
+          "input": "duplicateTag([3,1,3,4,2])",
+          "output": "3",
+          "explanation": "0 → 3 → 4 → 2 → 3 → …: the cycle 3 → 4 → 2 is entered at 3 ⇒ 3.|||0 → 3 → 4 → 2 → 3 → …: vòng 3 → 4 → 2 có cửa vào ở 3 ⇒ 3."
+        },
+        {
+          "input": "duplicateTag([2,2,2,2])",
+          "output": "2",
+          "explanation": "The duplicate may appear many times.|||Số lặp có thể xuất hiện nhiều lần."
+        }
+      ],
+      "hintsJson": [
+        "Read the array as pointers: from index i go to index <code>tags[i]</code>. Starting at 0, where can this walk end up?|||Đọc mảng như con trỏ: từ chỉ số i đi tới chỉ số <code>tags[i]</code>. Bắt đầu từ 0, đường đi này có thể kết thúc ở đâu?",
+        "Values are 1…n, so the walk never leaves the array and must enter a cycle. Two different indices point to the duplicated value — that value is where the \"tail\" joins the cycle.|||Giá trị là 1…n, nên đường đi không bao giờ ra khỏi mảng và phải đi vào một chu trình. Hai chỉ số khác nhau cùng trỏ tới giá trị bị lặp — giá trị đó là chỗ \"đuôi\" nối vào vòng.",
+        "Floyd phase 1: slow/fast meet inside the cycle. Phase 2: restart one pointer at 0, move both one step at a time — they meet at the entrance.|||Floyd lượt 1: slow/fast gặp nhau trong vòng. Lượt 2: đặt lại một con trỏ về 0, cả hai đi mỗi lần một bước — chúng gặp nhau ở cửa vào vòng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * tags: number[] — n + 1 values in 1..n, exactly one value repeated\n * returns the repeated value (do not modify tags)\n */\nfunction duplicateTag(tags) {\n  // Write your solution here\n  tags.sort((a, b) => a - b);\n  for (let i = 1; i < tags.length; i++) if (tags[i] === tags[i - 1]) return tags[i];\n  return -1;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — Floyd on the implicit list i → tags[i]; the cycle entrance is the duplicate.\nfunction duplicateTag(tags) {\n  // Index i points to tags[i]. Values are in 1..n and index 0 is never pointed back to,\n  // so walking from 0 enters a cycle — and the cycle's ENTRANCE is the duplicated value.\n  let slow = tags[0], fast = tags[tags[0]];\n  while (slow !== fast) { slow = tags[slow]; fast = tags[tags[fast]]; }\n  slow = 0;                                  // phase 2: one pointer from the start, both at speed 1\n  while (slow !== fast) { slow = tags[slow]; fast = tags[fast]; }\n  return slow;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>With values in 1…n and n + 1 cells, the map i → tags[i] is a functional graph where index 0 has no incoming edge, so the walk from 0 is a \"ρ\": a tail then a cycle. The cycle's entrance has two predecessors (one on the tail, one on the cycle), i.e. two indices hold that value — the duplicate. Floyd finds a meeting point inside the cycle, and the classic distance argument (tail length μ ≡ distance from the meeting point to the entrance, mod cycle length) shows that restarting one pointer at 0 makes them meet exactly at the entrance. O(n) time, O(1) memory, no writes.</p>",
+      "solutionExplanationHtmlVi": "<p>Với giá trị trong 1…n và n + 1 ô, ánh xạ i → tags[i] là một đồ thị hàm trong đó chỉ số 0 không có cạnh đi vào, nên đường đi từ 0 có hình \"ρ\": một đuôi rồi một vòng. Cửa vào vòng có hai đỉnh đi tới (một ở đuôi, một trong vòng), tức là hai chỉ số giữ giá trị đó — chính là số bị lặp. Floyd tìm một điểm gặp trong vòng, và lập luận khoảng cách kinh điển (độ dài đuôi μ ≡ khoảng cách từ điểm gặp tới cửa vào, theo modulo độ dài vòng) cho thấy đặt lại một con trỏ về 0 khiến chúng gặp nhau đúng ở cửa vào. O(n) thời gian, O(1) bộ nhớ, không ghi gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: duplicateTag([3,1,3,4,2])",
+              "vi": "Ca 1"
+            },
+            "goi": "duplicateTag([3,1,3,4,2])",
+            "mongDoi": 3
+          },
+          {
+            "moTa": {
+              "en": "Case 2: duplicateTag([2,2,2,2])",
+              "vi": "Ca 2"
+            },
+            "goi": "duplicateTag([2,2,2,2])",
+            "mongDoi": 2
+          },
+          {
+            "moTa": {
+              "en": "n = 1",
+              "vi": "n = 1"
+            },
+            "goi": "duplicateTag([1,1])",
+            "mongDoi": 1
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "duplicateTag([1,3,4,2,2])",
+            "mongDoi": 2,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "duplicateTag([4,3,1,4,2])",
+            "mongDoi": 4,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "duplicateTag([5,1,2,3,4,5])",
+            "mongDoi": 5,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "duplicateTag([1,5,5,5,2,3])",
+            "mongDoi": 5,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The tags must not be moved",
+              "vi": "Không được dịch chuyển thẻ"
+            },
+            "goi": "(function () { var a = [3, 1, 3, 4, 2]; duplicateTag(a); return a; })()",
+            "mongDoi": [
+              3,
+              1,
+              3,
+              4,
+              2
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 001 tags (comparing every pair times out)",
+              "vi": "Hiệu năng: 200 001 thẻ (so mọi cặp thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = []; for (var i = 1; i <= n; i++) a.push(i); var d = 1 + R(n); a.push(d); for (var j = a.length - 1; j > 0; j--) { var k = R(j + 1), t = a[j]; a[j] = a[k]; a[k] = t; } return [duplicateTag(a), d];\n})()",
+            "mongDoi": [
+              22781,
+              22781
+            ]
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sorting <code>tags</code> in place to find neighbours: the input must stay unchanged.|||Sắp <code>tags</code> tại chỗ để tìm hai số cạnh nhau: đầu vào phải giữ nguyên."
+        },
+        {
+          "loi": "Marking visited values by negating <code>tags[v]</code>: also modifies the input (and is easy to forget to undo).|||Đánh dấu giá trị đã gặp bằng cách đổi dấu <code>tags[v]</code>: cũng sửa đầu vào (và dễ quên khôi phục)."
+        },
+        {
+          "loi": "Returning the meeting point of phase 1: that is some node inside the cycle, not necessarily its entrance.|||Trả về điểm gặp của lượt 1: đó là một nút nào đó trong vòng, chưa chắc là cửa vào."
+        },
+        {
+          "loi": "Using the sum formula Σ − n(n+1)/2: wrong when the duplicate appears 3+ times (other numbers are then missing).|||Dùng công thức tổng Σ − n(n+1)/2: sai khi số lặp xuất hiện từ 3 lần (khi đó thiếu các số khác)."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "cycle entrance",
+          "vi": "cửa vào chu trình"
+        },
+        {
+          "en": "pigeonhole principle",
+          "vi": "nguyên lý chuồng bồ câu"
+        },
+        {
+          "en": "read-only input",
+          "vi": "đầu vào chỉ đọc"
+        }
+      ]
+    },
+    {
+      "title": "Boarding queue: alternate passengers from the front and the back",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "fast and slow pointers",
+        "linked list reversal",
+        "merge"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "dsa-interview",
+        "coding-interview"
+      ],
+      "problemHtml": "<p>To board a long-distance bus faster, the driver lets passengers in alternately from the <b>front</b> and the <b>back</b> of the waiting line: first, last, second, second-to-last, and so on. The line is a singly linked list of passengers.</p>\n<p>Write <code>interleaveLine(head)</code> that rearranges the <b>nodes</b> (not just the values) into the order L₀, Lₙ₋₁, L₁, Lₙ₋₂, … and returns the head, in O(n) time and O(1) extra memory. (Same idea as LeetCode \"Reorder List\".)</p>\n<p>A node is <code>{ val, next }</code>; the grader builds the list from an array and reads the returned list back into an array.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Write the function in <code>solution.js</code> and <b>return</b> the answer — do not print it.</li>\n  <li>Do not modify the input arrays/objects.</li>\n  <li>Mind the constraints: one check runs on a large input and every check has a 4-second limit, so an O(n²) loop fails it.</li>\n</ul>",
+      "problemHtmlVi": "<p>Để lên xe khách đường dài nhanh hơn, tài xế cho hành khách lên lần lượt xen kẽ từ <b>đầu</b> và <b>cuối</b> hàng chờ: người đầu, người cuối, người thứ hai, người áp chót, cứ thế. Hàng chờ là một danh sách liên kết đơn các hành khách.</p>\n<p>Viết <code>interleaveLine(head)</code> sắp xếp lại các <b>nút</b> (không chỉ giá trị) theo thứ tự L₀, Lₙ₋₁, L₁, Lₙ₋₂, … và trả về đầu danh sách, trong O(n) thời gian và O(1) bộ nhớ thêm. (Cùng ý với \"Reorder List\" trên LeetCode.)</p>\n<p>Một nút là <code>{ val, next }</code>; máy chấm dựng danh sách từ một mảng và đọc danh sách trả về thành mảng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Viết hàm trong <code>solution.js</code> và <b>trả về</b> kết quả — đừng in ra.</li>\n  <li>Không sửa mảng/object đầu vào.</li>\n  <li>Để ý ràng buộc: một kiểm chạy trên đầu vào lớn và mỗi kiểm có trần 4 giây, nên vòng lặp O(n²) sẽ trượt kiểm đó.</li>\n</ul>",
+      "inputSpec": "head — the first node of a singly linked list, or null.|||head — nút đầu của danh sách liên kết đơn, hoặc null.",
+      "outputSpec": "The head of the rearranged list.|||Đầu của danh sách đã sắp lại.",
+      "constraints": "0 ≤ n ≤ 2·10⁵.\nTarget: O(n) time, O(1) extra memory. Walking to the tail for every move is O(n²).|||0 ≤ n ≤ 2·10⁵.\nMục tiêu: O(n) thời gian, O(1) bộ nhớ thêm. Đi tới đuôi cho mỗi lần chuyển là O(n²).",
+      "examplesJson": [
+        {
+          "input": "interleaveLine(list [\"An\",\"Binh\",\"Chi\",\"Dung\",\"Em\"])",
+          "output": "[\"An\",\"Em\",\"Binh\",\"Dung\",\"Chi\"]",
+          "explanation": "First, last, second, second-to-last, middle.|||Người đầu, người cuối, người thứ hai, người áp chót, người giữa."
+        },
+        {
+          "input": "interleaveLine(list [1,2,3,4])",
+          "output": "[1,4,2,3]",
+          "explanation": "Even length: halves [1,2] and [4,3] woven together.|||Độ dài chẵn: hai nửa [1,2] và [4,3] đan vào nhau."
+        }
+      ],
+      "hintsJson": [
+        "The back half is needed in REVERSE order. Three steps: find the middle, reverse the second half, weave the two halves.|||Nửa sau cần theo thứ tự NGƯỢC. Ba bước: tìm điểm giữa, đảo nửa sau, đan hai nửa vào nhau.",
+        "Middle: slow one step, fast two steps, stop when <code>fast.next</code> or <code>fast.next.next</code> is null; then cut <code>slow.next = null</code>.|||Điểm giữa: slow một bước, fast hai bước, dừng khi <code>fast.next</code> hoặc <code>fast.next.next</code> là null; rồi cắt <code>slow.next = null</code>.",
+        "Weave: save both <code>next</code> pointers before relinking <code>a.next = b; b.next = aNext</code>.|||Đan: lưu cả hai con trỏ <code>next</code> trước khi nối lại <code>a.next = b; b.next = aNext</code>."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "/**\n * head: { val, next } | null\n * rearranges the list to L0, Ln-1, L1, Ln-2, ... and returns the head\n */\nfunction interleaveLine(head) {\n  // Write your solution here\n  return head;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "solution.js",
+          "language": "javascript",
+          "code": "// Reference solution — middle with fast/slow, reverse the second half, weave.\nfunction interleaveLine(head) {\n  if (head === null || head.next === null) return head;\n  let slow = head, fast = head;\n  while (fast.next !== null && fast.next.next !== null) { slow = slow.next; fast = fast.next.next; } // slow = end of the first half\n  let second = slow.next;\n  slow.next = null;                                   // cut the list in two\n  let prev = null;                                    // reverse the second half\n  while (second !== null) { const nx = second.next; second.next = prev; prev = second; second = nx; }\n  let a = head, b = prev;                             // weave: a1, b1, a2, b2, …\n  while (b !== null) {\n    const an = a.next, bn = b.next;\n    a.next = b; b.next = an;\n    a = an; b = bn;\n  }\n  return head;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Fast/slow finds the end of the first half in one pass (the first half gets the extra node when n is odd). Reversing the second half turns \"take from the back\" into \"take from the front\", and weaving two lists alternately produces L₀, Lₙ₋₁, L₁, … Each step is a single linear pass with a constant number of pointers: O(n) time, O(1) memory, and no node is created or lost.</p>",
+      "solutionExplanationHtmlVi": "<p>Nhanh/chậm tìm cuối nửa đầu trong một lượt (nửa đầu nhận thêm một nút khi n lẻ). Đảo nửa sau biến \"lấy từ cuối\" thành \"lấy từ đầu\", và đan xen hai danh sách cho ra L₀, Lₙ₋₁, L₁, … Mỗi bước là một lượt tuyến tính với số con trỏ cố định: O(n) thời gian, O(1) bộ nhớ, không nút nào bị tạo thêm hay mất đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "solution.js",
+        "tepNap": [
+          "solution.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: interleaveLine(list [\"An\",\"Binh\",\"Chi\",\"Dung\",\"Em\"])",
+              "vi": "Ca 1"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([\"An\", \"Binh\", \"Chi\", \"Dung\", \"Em\"]))));\n})()",
+            "mongDoi": [
+              "An",
+              "Em",
+              "Binh",
+              "Dung",
+              "Chi"
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Case 2: interleaveLine(list [1,2,3,4])",
+              "vi": "Ca 2"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([1, 2, 3, 4]))));\n})()",
+            "mongDoi": [
+              1,
+              4,
+              2,
+              3
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Empty line",
+              "vi": "Hàng rỗng"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([]))));\n})()",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([7]))));\n})()",
+            "mongDoi": [
+              7
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([1, 2]))));\n})()",
+            "mongDoi": [
+              1,
+              2
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([1, 2, 3]))));\n})()",
+            "mongDoi": [
+              1,
+              3,
+              2
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn (__raDs(interleaveLine(__ds([10, 20, 30, 40, 50, 60, 70, 80]))));\n})()",
+            "mongDoi": [
+              10,
+              80,
+              20,
+              70,
+              30,
+              60,
+              40,
+              50
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The nodes themselves are relinked (not new nodes)",
+              "vi": "Chính các nút được nối lại (không tạo nút mới)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nreturn ((function () { var h = __ds([1, 2, 3, 4, 5]), nodes = []; for (var p = h; p; p = p.next) nodes.push(p); var r = interleaveLine(h); var out = []; for (var q = r; q && out.length < 10; q = q.next) out.push(nodes.indexOf(q)); return out; })());\n})()",
+            "mongDoi": [
+              0,
+              4,
+              1,
+              3,
+              2
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Performance: 200 000 passengers (walking to the tail for every move times out)",
+              "vi": "Hiệu năng: 200 000 hành khách (đi tới đuôi cho mỗi lần chuyển thì hết giờ)"
+            },
+            "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(i); var r = __raDs(interleaveLine(__ds(a))); var h = 0; for (var k = 0; k < r.length; k++) h = (h * 31 + r[k]) % 1000000007; return { len: r.length, first: r.slice(0, 6), h: h };\n})()",
+            "mongDoi": {
+              "len": 200000,
+              "first": [
+                0,
+                199999,
+                1,
+                199998,
+                2,
+                199997
+              ],
+              "h": 682508258
+            }
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting to cut the first half (<code>slow.next = null</code>): the result loops back into itself.|||Quên cắt nửa đầu (<code>slow.next = null</code>): kết quả quay vòng vào chính nó."
+        },
+        {
+          "loi": "Losing nodes during the weave by overwriting <code>a.next</code> before saving it.|||Mất nút khi đan vì ghi đè <code>a.next</code> trước khi lưu."
+        },
+        {
+          "loi": "Repeatedly walking to the last node and moving it forward: O(n²) on 2·10⁵ passengers.|||Lặp lại việc đi tới nút cuối rồi chuyển nó lên: O(n²) với 2·10⁵ hành khách."
+        },
+        {
+          "loi": "Copying values into an array and writing them back: works, but uses O(n) memory and does not rearrange the nodes.|||Chép giá trị ra mảng rồi ghi lại: chạy được, nhưng tốn O(n) bộ nhớ và không sắp lại các nút."
+        }
+      ],
+      "glossaryJson": [
+        {
+          "en": "middle node",
+          "vi": "nút giữa"
+        },
+        {
+          "en": "in-place reversal",
+          "vi": "đảo tại chỗ"
+        },
+        {
+          "en": "interleave / weave",
+          "vi": "đan xen"
+        }
+      ]
     }
   ]
 }

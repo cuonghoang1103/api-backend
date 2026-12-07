@@ -1,5 +1,5 @@
 /** Coding Interview Prep · 2.3 — Con trỏ nhanh chậm: cách nhau k nút, điểm giữa (chia đôi, xoá giữa), chu trình trên danh sách ẩn (Floyd: đuôi μ + vòng λ). Đề tự soạn. */
-import { mod, bai, tn, nguon, boc } from './_dsa.mjs';
+import { mod, bai, tn, nguon, boc, goi } from './_dsa.mjs';
 
 /* ── 1. Hai con trỏ cách nhau k nút: phần tử thứ k từ cuối ── */
 function kthFromEnd(head, k) {
@@ -246,4 +246,220 @@ function redirectLoop(next, start) {
   ],
 });
 
-export default mod('dsa-2-3-nhanh-cham', '2.3 Fast and slow pointers: cycles, middles, hidden lists', [F1, F2, F3, F4]);
+/* ════ Đợt 2 (07/12/2026): thêm 3 đề — chu trình trên dãy số (số "may mắn"), Floyd trên mảng (phần tử trùng), điểm giữa + đảo + đan xen ════ */
+const vd = (ham, fn, ...ds) => ds.map(([args, en, vi]) => ({ input: goi(ham, ...args), output: JSON.stringify(fn(...args)), explanation: `${en}|||${vi}` }));
+
+/* ── 5. Danh sách ẩn x → f(x): Floyd phát hiện vòng ── */
+function isLuckyTicket(n) {
+  const next = (x) => {                 // sum of the squares of the digits
+    let s = 0;
+    while (x > 0) { const d = x % 10; s += d * d; x = Math.floor(x / 10); }
+    return s;
+  };
+  let slow = n, fast = next(n);
+  while (fast !== 1 && slow !== fast) { // the sequence either reaches 1 or falls into a loop
+    slow = next(slow);
+    fast = next(next(fast));
+  }
+  return fast === 1;
+}
+const F5 = bai({
+  ten: 'Lucky ticket game: does the number end at 1 or loop forever?', kho: 'EASY', phut: 15, ham: 'isLuckyTicket',
+  kieu: { args: ['int'], ra: 'bool' },
+  en: `<p>At the club fair, your ticket number <code>n</code> is fed to a little machine that repeatedly replaces the number by the <b>sum of the squares of its digits</b> (e.g. 82 → 8² + 2² = 68). The ticket is <b>lucky</b> if the machine eventually shows <code>1</code>; otherwise the numbers repeat in a loop forever and the machine never stops.</p>
+<p>Write <code>isLuckyTicket(n)</code> returning whether the ticket is lucky. Think of the sequence as a hidden linked list <code>x → next(x)</code>. (Same idea as LeetCode "Happy Number".)</p>`,
+  vi: `<p>Ở hội chợ câu lạc bộ, số vé <code>n</code> của bạn được đưa vào một chiếc máy nhỏ, máy lặp lại việc thay số bằng <b>tổng bình phương các chữ số</b> của nó (ví dụ 82 → 8² + 2² = 68). Vé <b>may mắn</b> nếu cuối cùng máy hiện <code>1</code>; ngược lại các số lặp thành vòng mãi mãi và máy không bao giờ dừng.</p>
+<p>Viết <code>isLuckyTicket(n)</code> trả về vé có may mắn không. Hãy coi dãy số như một danh sách liên kết ẩn <code>x → next(x)</code>. (Cùng ý với "Happy Number" trên LeetCode.)</p>`,
+  dauVao: ['n — integer, 1 ≤ n ≤ 2³¹ − 1.', 'n — số nguyên, 1 ≤ n ≤ 2³¹ − 1.'],
+  dauRa: ['boolean.', 'boolean.'],
+  rangBuoc: [['1 ≤ n ≤ 2147483647.', '1 ≤ n ≤ 2147483647.'], ['Target: O(log n) steps with O(1) memory (a Set of seen numbers is also fine).', 'Mục tiêu: O(log n) bước với O(1) bộ nhớ (một Set các số đã gặp cũng được).']],
+  goiY: [
+    ['After one step any 10-digit number becomes at most 10 · 81 = 810, so the sequence stays small and must either hit 1 or repeat.', 'Sau một bước, mọi số 10 chữ số trở thành tối đa 10 · 81 = 810, nên dãy luôn nhỏ và hoặc chạm 1 hoặc lặp lại.'],
+    ['Detect the repeat like a cycle in a linked list: slow moves one step, fast two; stop when fast reaches 1 or meets slow.', 'Phát hiện lặp như chu trình trong danh sách liên kết: slow đi một bước, fast đi hai; dừng khi fast chạm 1 hoặc gặp slow.'],
+  ],
+  loi: [
+    ['Looping <code>while (n !== 1)</code> without cycle detection: an unlucky ticket never stops — the grader cuts it off.', 'Lặp <code>while (n !== 1)</code> mà không phát hiện chu trình: vé không may mắn chạy mãi — máy chấm cắt ngang.'],
+    ['Stopping only when the number returns to the ORIGINAL n: the loop usually does not contain n itself (e.g. 2 → 4 → 16 → … → 4).', 'Chỉ dừng khi số quay về đúng n BAN ĐẦU: vòng lặp thường không chứa chính n (ví dụ 2 → 4 → 16 → … → 4).'],
+    ['Summing the digits instead of their squares.', 'Cộng các chữ số thay vì bình phương của chúng.'],
+  ],
+  gt: ['next(x) maps the whole range into small numbers (≤ 810 after one step from any 32-bit value), so the walk x, next(x), next(next(x)), … is a path in a finite functional graph: it ends in the fixed point 1 or in a cycle. Floyd\'s two speeds detect either outcome without storing anything; once the fast pointer is inside the loop it gains one step per round on the slow one, so they meet within the loop length. Each step is O(number of digits): O(log n) overall, O(1) memory.', 'next(x) đưa cả miền giá trị về các số nhỏ (≤ 810 sau một bước từ mọi giá trị 32 bit), nên đường đi x, next(x), next(next(x)), … là một đường trong đồ thị hàm hữu hạn: nó kết thúc ở điểm bất động 1 hoặc trong một chu trình. Hai tốc độ của Floyd phát hiện được cả hai kết cục mà không cần lưu gì; khi con trỏ nhanh đã vào vòng, mỗi lượt nó gần con chậm thêm một bước, nên chúng gặp nhau trong độ dài vòng. Mỗi bước O(số chữ số): tổng O(log n), O(1) bộ nhớ.'],
+  kn: ['fast and slow pointers', 'cycle detection', 'implicit linked list'],
+  tns: [tn('functional graph', 'đồ thị hàm', 'mỗi đỉnh có đúng một cạnh đi ra.'), tn('fixed point', 'điểm bất động'), tn("Floyd's cycle detection", 'phát hiện chu trình Floyd')],
+  dau: `/**
+ * n: number
+ * returns true if repeatedly replacing n by the sum of the squares of its digits reaches 1
+ */
+function isLuckyTicket(n) {
+  // Write your solution here
+  return n === 1;
+}
+`,
+  giai: '// Reference solution — Floyd on the hidden list x → next(x).\n' + nguon(isLuckyTicket),
+  viDu: vd('isLuckyTicket', isLuckyTicket,
+    [[19], '19 → 82 → 68 → 100 → 1: lucky.', '19 → 82 → 68 → 100 → 1: may mắn.'],
+    [[2], '2 → 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 → … a loop that never contains 1 (nor 2).', '2 → 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4 → … một vòng không bao giờ chứa 1 (cũng không chứa 2).']),
+  cases: [
+    { args: [19] },
+    { args: [2] },
+    { args: [1], moTa: ['Already 1', 'Đã là 1'] },
+    { args: [7], an: true },
+    { args: [4], an: true },
+    { args: [100], an: true },
+    { args: [2147483647], an: true },
+    { args: [1111111], an: true },
+    { args: [3], an: true },
+  ],
+  saiMau: [
+    { ten: ['Stops only when it returns to the original n', 'Chỉ dừng khi quay về đúng n ban đầu'], ma: 'function isLuckyTicket(n) {\n  function nx(x) { var s = 0; while (x > 0) { var d = x % 10; s += d * d; x = Math.floor(x / 10); } return s; }\n  var x = nx(n);\n  while (x !== 1 && x !== n) x = nx(x);\n  return x === 1;\n}\n' },
+    { ten: ['Sums the digits, not their squares', 'Cộng các chữ số, không bình phương'], ma: 'function isLuckyTicket(n) {\n  function nx(x) { var s = 0; while (x > 0) { s += x % 10; x = Math.floor(x / 10); } return s; }\n  var seen = new Set();\n  while (n !== 1 && !seen.has(n)) { seen.add(n); n = nx(n); }\n  return n === 1;\n}\n' },
+  ],
+});
+
+/* ── 6. Floyd trên mảng: i → nums[i] là một danh sách ẩn có vòng ── */
+function duplicateTag(tags) {
+  // Index i points to tags[i]. Values are in 1..n and index 0 is never pointed back to,
+  // so walking from 0 enters a cycle — and the cycle's ENTRANCE is the duplicated value.
+  let slow = tags[0], fast = tags[tags[0]];
+  while (slow !== fast) { slow = tags[slow]; fast = tags[tags[fast]]; }
+  slow = 0;                                  // phase 2: one pointer from the start, both at speed 1
+  while (slow !== fast) { slow = tags[slow]; fast = tags[fast]; }
+  return slow;
+}
+const F6 = bai({
+  ten: 'Key-tag printer: the number printed more than once, without moving the tags', kho: 'MEDIUM', phut: 25, ham: 'duplicateTag',
+  kieu: { args: ['int[]'], ra: 'int' },
+  en: `<p>A faulty printer produced <code>n + 1</code> locker key tags, each with a number from <code>1</code> to <code>n</code>; so at least one number was printed twice. The tags are glued in a row (<code>tags</code>), and in this exercise <b>exactly one number</b> is repeated (possibly more than twice) — find it.</p>
+<p>Write <code>duplicateTag(tags)</code> <b>without modifying</b> <code>tags</code> and with O(1) extra memory in mind (no sort, no Set — the grader checks the array is untouched; memory you must police yourself). (Same idea as LeetCode "Find the Duplicate Number".)</p>`,
+  vi: `<p>Một máy in lỗi in ra <code>n + 1</code> thẻ chìa khoá tủ, mỗi thẻ một số từ <code>1</code> tới <code>n</code>; vậy có ít nhất một số bị in hai lần. Các thẻ được dán thành hàng (<code>tags</code>), và trong bài này có <b>đúng một số</b> bị lặp (có thể hơn hai lần) — hãy tìm nó.</p>
+<p>Viết <code>duplicateTag(tags)</code> <b>không sửa</b> <code>tags</code> và hướng tới O(1) bộ nhớ thêm (không sắp, không Set — máy chấm kiểm mảng không bị đụng; bộ nhớ thì bạn tự giữ kỷ luật). (Cùng ý với "Find the Duplicate Number" trên LeetCode.)</p>`,
+  dauVao: ['tags — array of length n + 1 with values in 1…n; exactly one value repeats.', 'tags — mảng độ dài n + 1, giá trị trong 1…n; đúng một giá trị bị lặp.'],
+  dauRa: ['number — the repeated value.', 'number — giá trị bị lặp.'],
+  rangBuoc: [['1 ≤ n ≤ 2·10⁵.', '1 ≤ n ≤ 2·10⁵.'], ['Target: O(n) time, O(1) extra memory, input unchanged. Comparing every pair is O(n²).', 'Mục tiêu: O(n) thời gian, O(1) bộ nhớ thêm, đầu vào giữ nguyên. So mọi cặp là O(n²).']],
+  goiY: [
+    ['Read the array as pointers: from index i go to index <code>tags[i]</code>. Starting at 0, where can this walk end up?', 'Đọc mảng như con trỏ: từ chỉ số i đi tới chỉ số <code>tags[i]</code>. Bắt đầu từ 0, đường đi này có thể kết thúc ở đâu?'],
+    ['Values are 1…n, so the walk never leaves the array and must enter a cycle. Two different indices point to the duplicated value — that value is where the "tail" joins the cycle.', 'Giá trị là 1…n, nên đường đi không bao giờ ra khỏi mảng và phải đi vào một chu trình. Hai chỉ số khác nhau cùng trỏ tới giá trị bị lặp — giá trị đó là chỗ "đuôi" nối vào vòng.'],
+    ['Floyd phase 1: slow/fast meet inside the cycle. Phase 2: restart one pointer at 0, move both one step at a time — they meet at the entrance.', 'Floyd lượt 1: slow/fast gặp nhau trong vòng. Lượt 2: đặt lại một con trỏ về 0, cả hai đi mỗi lần một bước — chúng gặp nhau ở cửa vào vòng.'],
+  ],
+  loi: [
+    ['Sorting <code>tags</code> in place to find neighbours: the input must stay unchanged.', 'Sắp <code>tags</code> tại chỗ để tìm hai số cạnh nhau: đầu vào phải giữ nguyên.'],
+    ['Marking visited values by negating <code>tags[v]</code>: also modifies the input (and is easy to forget to undo).', 'Đánh dấu giá trị đã gặp bằng cách đổi dấu <code>tags[v]</code>: cũng sửa đầu vào (và dễ quên khôi phục).'],
+    ['Returning the meeting point of phase 1: that is some node inside the cycle, not necessarily its entrance.', 'Trả về điểm gặp của lượt 1: đó là một nút nào đó trong vòng, chưa chắc là cửa vào.'],
+    ['Using the sum formula Σ − n(n+1)/2: wrong when the duplicate appears 3+ times (other numbers are then missing).', 'Dùng công thức tổng Σ − n(n+1)/2: sai khi số lặp xuất hiện từ 3 lần (khi đó thiếu các số khác).'],
+  ],
+  gt: ['With values in 1…n and n + 1 cells, the map i → tags[i] is a functional graph where index 0 has no incoming edge, so the walk from 0 is a "ρ": a tail then a cycle. The cycle\'s entrance has two predecessors (one on the tail, one on the cycle), i.e. two indices hold that value — the duplicate. Floyd finds a meeting point inside the cycle, and the classic distance argument (tail length μ ≡ distance from the meeting point to the entrance, mod cycle length) shows that restarting one pointer at 0 makes them meet exactly at the entrance. O(n) time, O(1) memory, no writes.', 'Với giá trị trong 1…n và n + 1 ô, ánh xạ i → tags[i] là một đồ thị hàm trong đó chỉ số 0 không có cạnh đi vào, nên đường đi từ 0 có hình "ρ": một đuôi rồi một vòng. Cửa vào vòng có hai đỉnh đi tới (một ở đuôi, một trong vòng), tức là hai chỉ số giữ giá trị đó — chính là số bị lặp. Floyd tìm một điểm gặp trong vòng, và lập luận khoảng cách kinh điển (độ dài đuôi μ ≡ khoảng cách từ điểm gặp tới cửa vào, theo modulo độ dài vòng) cho thấy đặt lại một con trỏ về 0 khiến chúng gặp nhau đúng ở cửa vào. O(n) thời gian, O(1) bộ nhớ, không ghi gì.'],
+  kn: ['fast and slow pointers', 'cycle entrance', 'functional graph'],
+  tns: [tn('cycle entrance', 'cửa vào chu trình'), tn('pigeonhole principle', 'nguyên lý chuồng bồ câu'), tn('read-only input', 'đầu vào chỉ đọc')],
+  dau: `/**
+ * tags: number[] — n + 1 values in 1..n, exactly one value repeated
+ * returns the repeated value (do not modify tags)
+ */
+function duplicateTag(tags) {
+  // Write your solution here
+  tags.sort((a, b) => a - b);
+  for (let i = 1; i < tags.length; i++) if (tags[i] === tags[i - 1]) return tags[i];
+  return -1;
+}
+`,
+  giai: '// Reference solution — Floyd on the implicit list i → tags[i]; the cycle entrance is the duplicate.\n' + nguon(duplicateTag),
+  viDu: vd('duplicateTag', duplicateTag,
+    [[[3, 1, 3, 4, 2]], '0 → 3 → 4 → 2 → 3 → …: the cycle 3 → 4 → 2 is entered at 3 ⇒ 3.', '0 → 3 → 4 → 2 → 3 → …: vòng 3 → 4 → 2 có cửa vào ở 3 ⇒ 3.'],
+    [[[2, 2, 2, 2]], 'The duplicate may appear many times.', 'Số lặp có thể xuất hiện nhiều lần.']),
+  cases: [
+    { args: [[3, 1, 3, 4, 2]] },
+    { args: [[2, 2, 2, 2]] },
+    { args: [[1, 1]], moTa: ['n = 1', 'n = 1'] },
+    { args: [[1, 3, 4, 2, 2]], an: true },
+    { args: [[4, 3, 1, 4, 2]], an: true },
+    { args: [[5, 1, 2, 3, 4, 5]], an: true },
+    { args: [[1, 5, 5, 5, 2, 3]], an: true },
+    { goi: '(function () { var a = [3, 1, 3, 4, 2]; duplicateTag(a); return a; })()', an: true, moTa: ['The tags must not be moved', 'Không được dịch chuyển thẻ'] },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 001 tags (comparing every pair times out)', 'Hiệu năng: 200 001 thẻ (so mọi cặp thì hết giờ)'],
+    than: 'var n = 200000, a = []; for (var i = 1; i <= n; i++) a.push(i); var d = 1 + R(n); a.push(d); for (var j = a.length - 1; j > 0; j--) { var k = R(j + 1), t = a[j]; a[j] = a[k]; a[k] = t; } return [duplicateTag(a), d];',
+  }],
+  saiMau: [
+    { ten: ['Compare every pair, O(n²)', 'So mọi cặp, O(n²)'], chiHieuNang: true, ma: 'function duplicateTag(tags) {\n  for (var i = 0; i < tags.length; i++) for (var j = i + 1; j < tags.length; j++) if (tags[i] === tags[j]) return tags[i];\n  return -1;\n}\n' },
+    { ten: ['Sorts the tags in place', 'Sắp các thẻ tại chỗ'], ma: 'function duplicateTag(tags) {\n  tags.sort(function (a, b) { return a - b; });\n  for (var i = 1; i < tags.length; i++) if (tags[i] === tags[i - 1]) return tags[i];\n  return -1;\n}\n' },
+    { ten: ['Sum formula (wrong when the duplicate appears 3+ times)', 'Công thức tổng (sai khi số lặp xuất hiện từ 3 lần)'], ma: 'function duplicateTag(tags) {\n  var n = tags.length - 1, s = 0;\n  for (var i = 0; i < tags.length; i++) s += tags[i];\n  return s - n * (n + 1) / 2;\n}\n' },
+  ],
+});
+
+/* ── 7. Điểm giữa (nhanh–chậm) + đảo nửa sau + đan xen ── */
+function interleaveLine(head) {
+  if (head === null || head.next === null) return head;
+  let slow = head, fast = head;
+  while (fast.next !== null && fast.next.next !== null) { slow = slow.next; fast = fast.next.next; } // slow = end of the first half
+  let second = slow.next;
+  slow.next = null;                                   // cut the list in two
+  let prev = null;                                    // reverse the second half
+  while (second !== null) { const nx = second.next; second.next = prev; prev = second; second = nx; }
+  let a = head, b = prev;                             // weave: a1, b1, a2, b2, …
+  while (b !== null) {
+    const an = a.next, bn = b.next;
+    a.next = b; b.next = an;
+    a = an; b = bn;
+  }
+  return head;
+}
+const F7 = bai({
+  ten: 'Boarding queue: alternate passengers from the front and the back', kho: 'MEDIUM', phut: 25, ham: 'interleaveLine',
+  kieu: { args: ['ListNode'], ra: 'ListNode' },
+  en: `<p>To board a long-distance bus faster, the driver lets passengers in alternately from the <b>front</b> and the <b>back</b> of the waiting line: first, last, second, second-to-last, and so on. The line is a singly linked list of passengers.</p>
+<p>Write <code>interleaveLine(head)</code> that rearranges the <b>nodes</b> (not just the values) into the order L₀, Lₙ₋₁, L₁, Lₙ₋₂, … and returns the head, in O(n) time and O(1) extra memory. (Same idea as LeetCode "Reorder List".)</p>
+<p>A node is <code>{ val, next }</code>; the grader builds the list from an array and reads the returned list back into an array.</p>`,
+  vi: `<p>Để lên xe khách đường dài nhanh hơn, tài xế cho hành khách lên lần lượt xen kẽ từ <b>đầu</b> và <b>cuối</b> hàng chờ: người đầu, người cuối, người thứ hai, người áp chót, cứ thế. Hàng chờ là một danh sách liên kết đơn các hành khách.</p>
+<p>Viết <code>interleaveLine(head)</code> sắp xếp lại các <b>nút</b> (không chỉ giá trị) theo thứ tự L₀, Lₙ₋₁, L₁, Lₙ₋₂, … và trả về đầu danh sách, trong O(n) thời gian và O(1) bộ nhớ thêm. (Cùng ý với "Reorder List" trên LeetCode.)</p>
+<p>Một nút là <code>{ val, next }</code>; máy chấm dựng danh sách từ một mảng và đọc danh sách trả về thành mảng.</p>`,
+  dauVao: ['head — the first node of a singly linked list, or null.', 'head — nút đầu của danh sách liên kết đơn, hoặc null.'],
+  dauRa: ['The head of the rearranged list.', 'Đầu của danh sách đã sắp lại.'],
+  rangBuoc: [['0 ≤ n ≤ 2·10⁵.', '0 ≤ n ≤ 2·10⁵.'], ['Target: O(n) time, O(1) extra memory. Walking to the tail for every move is O(n²).', 'Mục tiêu: O(n) thời gian, O(1) bộ nhớ thêm. Đi tới đuôi cho mỗi lần chuyển là O(n²).']],
+  goiY: [
+    ['The back half is needed in REVERSE order. Three steps: find the middle, reverse the second half, weave the two halves.', 'Nửa sau cần theo thứ tự NGƯỢC. Ba bước: tìm điểm giữa, đảo nửa sau, đan hai nửa vào nhau.'],
+    ['Middle: slow one step, fast two steps, stop when <code>fast.next</code> or <code>fast.next.next</code> is null; then cut <code>slow.next = null</code>.', 'Điểm giữa: slow một bước, fast hai bước, dừng khi <code>fast.next</code> hoặc <code>fast.next.next</code> là null; rồi cắt <code>slow.next = null</code>.'],
+    ['Weave: save both <code>next</code> pointers before relinking <code>a.next = b; b.next = aNext</code>.', 'Đan: lưu cả hai con trỏ <code>next</code> trước khi nối lại <code>a.next = b; b.next = aNext</code>.'],
+  ],
+  loi: [
+    ['Forgetting to cut the first half (<code>slow.next = null</code>): the result loops back into itself.', 'Quên cắt nửa đầu (<code>slow.next = null</code>): kết quả quay vòng vào chính nó.'],
+    ['Losing nodes during the weave by overwriting <code>a.next</code> before saving it.', 'Mất nút khi đan vì ghi đè <code>a.next</code> trước khi lưu.'],
+    ['Repeatedly walking to the last node and moving it forward: O(n²) on 2·10⁵ passengers.', 'Lặp lại việc đi tới nút cuối rồi chuyển nó lên: O(n²) với 2·10⁵ hành khách.'],
+    ['Copying values into an array and writing them back: works, but uses O(n) memory and does not rearrange the nodes.', 'Chép giá trị ra mảng rồi ghi lại: chạy được, nhưng tốn O(n) bộ nhớ và không sắp lại các nút.'],
+  ],
+  gt: ['Fast/slow finds the end of the first half in one pass (the first half gets the extra node when n is odd). Reversing the second half turns "take from the back" into "take from the front", and weaving two lists alternately produces L₀, Lₙ₋₁, L₁, … Each step is a single linear pass with a constant number of pointers: O(n) time, O(1) memory, and no node is created or lost.', 'Nhanh/chậm tìm cuối nửa đầu trong một lượt (nửa đầu nhận thêm một nút khi n lẻ). Đảo nửa sau biến "lấy từ cuối" thành "lấy từ đầu", và đan xen hai danh sách cho ra L₀, Lₙ₋₁, L₁, … Mỗi bước là một lượt tuyến tính với số con trỏ cố định: O(n) thời gian, O(1) bộ nhớ, không nút nào bị tạo thêm hay mất đi.'],
+  kn: ['fast and slow pointers', 'linked list reversal', 'merge'],
+  tns: [tn('middle node', 'nút giữa'), tn('in-place reversal', 'đảo tại chỗ'), tn('interleave / weave', 'đan xen')],
+  dau: `/**
+ * head: { val, next } | null
+ * rearranges the list to L0, Ln-1, L1, Ln-2, ... and returns the head
+ */
+function interleaveLine(head) {
+  // Write your solution here
+  return head;
+}
+`,
+  giai: '// Reference solution — middle with fast/slow, reverse the second half, weave.\n' + nguon(interleaveLine),
+  viDu: [
+    { input: 'interleaveLine(list ["An","Binh","Chi","Dung","Em"])', output: '["An","Em","Binh","Dung","Chi"]', explanation: 'First, last, second, second-to-last, middle.|||Người đầu, người cuối, người thứ hai, người áp chót, người giữa.' },
+    { input: 'interleaveLine(list [1,2,3,4])', output: '[1,4,2,3]', explanation: 'Even length: halves [1,2] and [4,3] woven together.|||Độ dài chẵn: hai nửa [1,2] và [4,3] đan vào nhau.' },
+  ],
+  cases: [
+    { goi: boc('__raDs(interleaveLine(__ds(["An", "Binh", "Chi", "Dung", "Em"])))'), hien: 'interleaveLine(list ["An","Binh","Chi","Dung","Em"])' },
+    { goi: boc('__raDs(interleaveLine(__ds([1, 2, 3, 4])))'), hien: 'interleaveLine(list [1,2,3,4])' },
+    { goi: boc('__raDs(interleaveLine(__ds([])))'), hien: 'interleaveLine(list [])', moTa: ['Empty line', 'Hàng rỗng'] },
+    { goi: boc('__raDs(interleaveLine(__ds([7])))'), hien: 'interleaveLine(list [7])', an: true },
+    { goi: boc('__raDs(interleaveLine(__ds([1, 2])))'), hien: 'interleaveLine(list [1,2])', an: true },
+    { goi: boc('__raDs(interleaveLine(__ds([1, 2, 3])))'), hien: 'interleaveLine(list [1,2,3])', an: true },
+    { goi: boc('__raDs(interleaveLine(__ds([10, 20, 30, 40, 50, 60, 70, 80])))'), hien: 'interleaveLine(list [10..80])', an: true },
+    { goi: boc('(function () { var h = __ds([1, 2, 3, 4, 5]), nodes = []; for (var p = h; p; p = p.next) nodes.push(p); var r = interleaveLine(h); var out = []; for (var q = r; q && out.length < 10; q = q.next) out.push(nodes.indexOf(q)); return out; })()'), hien: 'interleaveLine(list [1,2,3,4,5]) — which ORIGINAL nodes, in order', an: true, moTa: ['The nodes themselves are relinked (not new nodes)', 'Chính các nút được nối lại (không tạo nút mới)'] },
+  ],
+  perf: [{
+    moTa: ['Performance: 200 000 passengers (walking to the tail for every move times out)', 'Hiệu năng: 200 000 hành khách (đi tới đuôi cho mỗi lần chuyển thì hết giờ)'],
+    than: 'var a = []; for (var i = 0; i < 200000; i++) a.push(i); var r = __raDs(interleaveLine(__ds(a))); var h = 0; for (var k = 0; k < r.length; k++) h = (h * 31 + r[k]) % 1000000007; return { len: r.length, first: r.slice(0, 6), h: h };',
+  }],
+  saiMau: [
+    { ten: ['Walk to the tail for every move, O(n²)', 'Đi tới đuôi cho mỗi lần chuyển, O(n²)'], chiHieuNang: true, ma: 'function interleaveLine(head) {\n  var a = head;\n  while (a && a.next && a.next.next) { var p = a; while (p.next.next) p = p.next; var last = p.next; p.next = null; last.next = a.next; a.next = last; a = last.next; }\n  return head;\n}\n' },
+    { ten: ['Forgets to cut the first half', 'Quên cắt nửa đầu'], ma: 'function interleaveLine(head) {\n  if (!head || !head.next) return head;\n  var s = head, f = head; while (f.next && f.next.next) { s = s.next; f = f.next.next; }\n  var sec = s.next, prev = null; while (sec) { var nx = sec.next; sec.next = prev; prev = sec; sec = nx; }\n  var a = head, b = prev; while (b) { var an = a.next, bn = b.next; a.next = b; b.next = an; a = an; b = bn; }\n  return head;\n}\n' },
+  ],
+});
+
+export default mod('dsa-2-3-nhanh-cham', '2.3 Fast and slow pointers: cycles, middles, hidden lists', [F1, F2, F3, F4, F5, F6, F7]);

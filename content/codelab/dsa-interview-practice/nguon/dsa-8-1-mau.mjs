@@ -16,7 +16,7 @@ function passwordCandidates(slots) {
   return out;
 }
 const B1 = bai({
-  ten: 'Forgot my password: every candidate from what I remember', kho: 'EASY', phut: 15, ham: 'passwordCandidates',
+  ten: 'Forgot my password: every candidate from what I remember', kho: 'EASY', phut: 15, ham: 'passwordCandidates', kieu: '(string[] slots) -> string[]',
   en: `<p>A student locked out of the FAP portal remembers their password only partly: for each position they remember a few possible characters — "the first letter was <code>c</code> or <code>C</code>, then <code>@</code> or <code>a</code>, …". <code>slots[i]</code> is a string listing the possible characters of position <code>i</code>, in the order the student wants to try them.</p>
 <p>Write <code>passwordCandidates(slots)</code> returning every candidate password, in the order a person would try them: first character varies slowest, last character fastest, and within a position characters keep the order given in <code>slots[i]</code>.</p>
 <p>With no positions at all there is exactly one candidate, the empty string. If some position has no possible character, there is no candidate.</p>`,
@@ -84,7 +84,7 @@ function routesWithinBudget(n, roads, from, to, budget) {
   return out;
 }
 const B2 = bai({
-  ten: 'Campus tour: every route that fits the time budget', kho: 'MEDIUM', phut: 25, ham: 'routesWithinBudget',
+  ten: 'Campus tour: every route that fits the time budget', kho: 'MEDIUM', phut: 25, ham: 'routesWithinBudget', kieu: '(int n, int[][] roads, int source, int target, int budget) -> int[][]',
   en: `<p>The open-day team plans guided tours. The campus has <code>n</code> spots <code>0 … n−1</code>; <code>roads</code> lists walkways <code>[a, b, minutes]</code> (two-way, at most one walkway per pair, minutes ≥ 1). A tour starts at <code>from</code>, ends at <code>to</code>, never visits a spot twice, and must take <b>at most</b> <code>budget</code> minutes in total.</p>
 <p>Write <code>routesWithinBudget(n, roads, from, to, budget)</code> returning every such tour as an array of spots, sorted lexicographically (compare spot numbers left to right). A tour ends the moment it reaches <code>to</code>. If <code>from === to</code> the only tour is <code>[from]</code>.</p>
 <p>The large check is a 7 × 7 grid of spots with 1-minute walkways: it has over 500 million simple routes corner to corner, but fewer than a thousand fit the budget — you must stop exploring a route as soon as it goes over budget.</p>`,
@@ -159,7 +159,7 @@ function examSlots(n, conflicts, k) {
   return go(0) ? slot : [];
 }
 const B3 = bai({
-  ten: 'Exam timetable: the earliest-slot assignment with no clashes', kho: 'HARD', phut: 35, ham: 'examSlots',
+  ten: 'Exam timetable: the earliest-slot assignment with no clashes', kho: 'HARD', phut: 35, ham: 'examSlots', kieu: '(int n, int[][] conflicts, int k) -> int[]',
   en: `<p>The exam office must place <code>n</code> exams (<code>0 … n−1</code>) into <code>k</code> time slots (<code>0 … k−1</code>). Each pair <code>[a, b]</code> in <code>conflicts</code> means some student sits both exams, so they must be in <b>different</b> slots.</p>
 <p>Write <code>examSlots(n, conflicts, k)</code> returning an array <code>slot</code> of length n, or <code>[]</code> if no clash-free timetable exists. When several timetables work, return the <b>lexicographically smallest</b> one: exam 0 gets the smallest slot that still allows a complete timetable, then exam 1, and so on.</p>
 <p>The large checks have 40 exams and 3 slots: 3⁴⁰ ≈ 1.2·10¹⁹ complete timetables. You must reject a slot the moment it clashes with an exam already placed.</p>`,

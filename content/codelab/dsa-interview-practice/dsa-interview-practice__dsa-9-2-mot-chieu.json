@@ -70,7 +70,14 @@
               "vi": "Không bậc ướt: 5 cách"
             },
             "goi": "stairWays(4, [])",
-            "mongDoi": 5
+            "mongDoi": 5,
+            "du": {
+              "args": [
+                4,
+                []
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -78,7 +85,16 @@
               "vi": "Bậc 2 ướt ⇒ 2 cách"
             },
             "goi": "stairWays(5, [2])",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                5,
+                [
+                  2
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -86,7 +102,17 @@
               "vi": "Hai bậc ướt liền nhau chặn hết ⇒ 0"
             },
             "goi": "stairWays(6, [3,4])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                6,
+                [
+                  3,
+                  4
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -95,7 +121,14 @@
             },
             "goi": "stairWays(0, [])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                []
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -104,7 +137,16 @@
             },
             "goi": "stairWays(7, [7])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                7,
+                [
+                  7
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -113,7 +155,14 @@
             },
             "goi": "stairWays(1, [])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                []
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -122,7 +171,18 @@
             },
             "goi": "stairWays(24, [5,11,17])",
             "mongDoi": 1625,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                24,
+                [
+                  5,
+                  11,
+                  17
+                ]
+              ],
+              "mong": 1625
+            }
           },
           {
             "moTa": {
@@ -131,7 +191,14 @@
             },
             "goi": "stairWays(25, [])",
             "mongDoi": 121393,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                25,
+                []
+              ],
+              "mong": 121393
+            }
           },
           {
             "moTa": {
@@ -142,9 +209,25 @@
             "mongDoi": [
               949926014,
               755204270
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "stairWays",
+          "kieu": "(int n, int[] broken) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int stairWays(int n, int[] broken) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def stairWays(self, n: int, broken: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -242,7 +325,18 @@
               "vi": "Làm, làm, nghỉ, làm ⇒ 15"
             },
             "goi": "maxShiftPay([5,5,5,5])",
-            "mongDoi": 15
+            "mongDoi": 15,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5,
+                  5,
+                  5
+                ]
+              ],
+              "mong": 15
+            }
           },
           {
             "moTa": {
@@ -250,7 +344,18 @@
               "vi": "Hai ngày liền VẪN được ⇒ 21"
             },
             "goi": "maxShiftPay([10,1,1,10])",
-            "mongDoi": 21
+            "mongDoi": 21,
+            "du": {
+              "args": [
+                [
+                  10,
+                  1,
+                  1,
+                  10
+                ]
+              ],
+              "mong": 21
+            }
           },
           {
             "moTa": {
@@ -258,7 +363,17 @@
               "vi": "⇒ 103"
             },
             "goi": "maxShiftPay([3,100,3])",
-            "mongDoi": 103
+            "mongDoi": 103,
+            "du": {
+              "args": [
+                [
+                  3,
+                  100,
+                  3
+                ]
+              ],
+              "mong": 103
+            }
           },
           {
             "moTa": {
@@ -267,7 +382,13 @@
             },
             "goi": "maxShiftPay([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -276,7 +397,17 @@
             },
             "goi": "maxShiftPay([0,0,0])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -285,7 +416,15 @@
             },
             "goi": "maxShiftPay([7])",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7
+                ]
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -294,7 +433,22 @@
             },
             "goi": "maxShiftPay([4,4,9,4,4,9,4,4])",
             "mongDoi": 30,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  4,
+                  4,
+                  9,
+                  4,
+                  4,
+                  9,
+                  4,
+                  4
+                ]
+              ],
+              "mong": 30
+            }
           },
           {
             "moTa": {
@@ -303,7 +457,24 @@
             },
             "goi": "maxShiftPay([50,1,50,50,1,50,50,50,1,2])",
             "mongDoi": 253,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  50,
+                  1,
+                  50,
+                  50,
+                  1,
+                  50,
+                  50,
+                  50,
+                  1,
+                  2
+                ]
+              ],
+              "mong": 253
+            }
           },
           {
             "moTa": {
@@ -312,7 +483,30 @@
             },
             "goi": "maxShiftPay([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16])",
             "mongDoi": 96,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16
+                ]
+              ],
+              "mong": 96
+            }
           },
           {
             "moTa": {
@@ -320,9 +514,25 @@
               "vi": "Hiệu năng: 200 000 ngày (đệ quy thử hết là hàm mũ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, p = new Array(n); for (var i = 0; i < n; i++) p[i] = R(1000001); return maxShiftPay(p);\n})()",
-            "mongDoi": 76799173749
+            "mongDoi": 76799173749,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxShiftPay",
+          "kieu": "(int[] pay) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long maxShiftPay(int[] pay) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxShiftPay(self, pay: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -417,7 +627,29 @@
               "vi": "Một lịch dài thắng hai lịch ngắn ⇒ 120"
             },
             "goi": "maxBookingRevenue([[540,600,50],[600,660,50],[540,660,120]])",
-            "mongDoi": 120
+            "mongDoi": 120,
+            "du": {
+              "args": [
+                [
+                  [
+                    540,
+                    600,
+                    50
+                  ],
+                  [
+                    600,
+                    660,
+                    50
+                  ],
+                  [
+                    540,
+                    660,
+                    120
+                  ]
+                ]
+              ],
+              "mong": 120
+            }
           },
           {
             "moTa": {
@@ -425,7 +657,29 @@
               "vi": "Lịch nối tiếp không đụng nhau ⇒ 140"
             },
             "goi": "maxBookingRevenue([[540,600,70],[600,660,70],[540,660,120]])",
-            "mongDoi": 140
+            "mongDoi": 140,
+            "du": {
+              "args": [
+                [
+                  [
+                    540,
+                    600,
+                    70
+                  ],
+                  [
+                    600,
+                    660,
+                    70
+                  ],
+                  [
+                    540,
+                    660,
+                    120
+                  ]
+                ]
+              ],
+              "mong": 140
+            }
           },
           {
             "moTa": {
@@ -433,7 +687,44 @@
               "vi": "⇒ 17"
             },
             "goi": "maxBookingRevenue([[1,3,5],[2,5,6],[4,6,5],[6,7,4],[5,8,11],[7,9,2]])",
-            "mongDoi": 17
+            "mongDoi": 17,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    3,
+                    5
+                  ],
+                  [
+                    2,
+                    5,
+                    6
+                  ],
+                  [
+                    4,
+                    6,
+                    5
+                  ],
+                  [
+                    6,
+                    7,
+                    4
+                  ],
+                  [
+                    5,
+                    8,
+                    11
+                  ],
+                  [
+                    7,
+                    9,
+                    2
+                  ]
+                ]
+              ],
+              "mong": 17
+            }
           },
           {
             "moTa": {
@@ -442,7 +733,13 @@
             },
             "goi": "maxBookingRevenue([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -451,7 +748,19 @@
             },
             "goi": "maxBookingRevenue([[0,10,7]])",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    10,
+                    7
+                  ]
+                ]
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -460,7 +769,29 @@
             },
             "goi": "maxBookingRevenue([[1,2,1],[1,2,9],[1,2,4]])",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    9
+                  ],
+                  [
+                    1,
+                    2,
+                    4
+                  ]
+                ]
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -469,7 +800,39 @@
             },
             "goi": "maxBookingRevenue([[5,9,3],[0,5,3],[9,12,3],[0,12,8],[3,6,4]])",
             "mongDoi": 9,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    9,
+                    3
+                  ],
+                  [
+                    0,
+                    5,
+                    3
+                  ],
+                  [
+                    9,
+                    12,
+                    3
+                  ],
+                  [
+                    0,
+                    12,
+                    8
+                  ],
+                  [
+                    3,
+                    6,
+                    4
+                  ]
+                ]
+              ],
+              "mong": 9
+            }
           },
           {
             "moTa": {
@@ -478,7 +841,44 @@
             },
             "goi": "maxBookingRevenue([[10,20,5],[12,18,2],[13,14,2],[15,16,2],[17,18,2],[19,30,1]])",
             "mongDoi": 7,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    10,
+                    20,
+                    5
+                  ],
+                  [
+                    12,
+                    18,
+                    2
+                  ],
+                  [
+                    13,
+                    14,
+                    2
+                  ],
+                  [
+                    15,
+                    16,
+                    2
+                  ],
+                  [
+                    17,
+                    18,
+                    2
+                  ],
+                  [
+                    19,
+                    30,
+                    1
+                  ]
+                ]
+              ],
+              "mong": 7
+            }
           },
           {
             "moTa": {
@@ -489,9 +889,25 @@
             "mongDoi": [
               2097172,
               true
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxBookingRevenue",
+          "kieu": "(int[][] bookings) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int maxBookingRevenue(int[][] bookings) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxBookingRevenue(self, bookings: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

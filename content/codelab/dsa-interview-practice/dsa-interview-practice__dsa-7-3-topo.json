@@ -69,7 +69,32 @@
               "vi": "Thứ tự hợp lệ ⇒ true"
             },
             "goi": "respectsDeps([\"lint\",\"test\",\"build\",\"deploy\"], [[\"lint\",\"build\"],[\"test\",\"build\"],[\"build\",\"deploy\"]])",
-            "mongDoi": true
+            "mongDoi": true,
+            "du": {
+              "args": [
+                [
+                  "lint",
+                  "test",
+                  "build",
+                  "deploy"
+                ],
+                [
+                  [
+                    "lint",
+                    "build"
+                  ],
+                  [
+                    "test",
+                    "build"
+                  ],
+                  [
+                    "build",
+                    "deploy"
+                  ]
+                ]
+              ],
+              "mong": true
+            }
           },
           {
             "moTa": {
@@ -77,7 +102,23 @@
               "vi": "build chạy trước lint ⇒ false"
             },
             "goi": "respectsDeps([\"build\",\"lint\",\"deploy\"], [[\"lint\",\"build\"]])",
-            "mongDoi": false
+            "mongDoi": false,
+            "du": {
+              "args": [
+                [
+                  "build",
+                  "lint",
+                  "deploy"
+                ],
+                [
+                  [
+                    "lint",
+                    "build"
+                  ]
+                ]
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -85,7 +126,22 @@
               "vi": "build không bao giờ chạy ⇒ false"
             },
             "goi": "respectsDeps([\"lint\",\"deploy\"], [[\"build\",\"deploy\"]])",
-            "mongDoi": false
+            "mongDoi": false,
+            "du": {
+              "args": [
+                [
+                  "lint",
+                  "deploy"
+                ],
+                [
+                  [
+                    "build",
+                    "deploy"
+                  ]
+                ]
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -94,7 +150,14 @@
             },
             "goi": "respectsDeps([], [])",
             "mongDoi": true,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                []
+              ],
+              "mong": true
+            }
           },
           {
             "moTa": {
@@ -103,7 +166,22 @@
             },
             "goi": "respectsDeps([\"a\",\"b\"], [[\"a\",\"a\"]])",
             "mongDoi": false,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b"
+                ],
+                [
+                  [
+                    "a",
+                    "a"
+                  ]
+                ]
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -112,7 +190,18 @@
             },
             "goi": "respectsDeps([\"x\",\"y\",\"z\"], [])",
             "mongDoi": true,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                []
+              ],
+              "mong": true
+            }
           },
           {
             "moTa": {
@@ -121,7 +210,40 @@
             },
             "goi": "respectsDeps([\"a\",\"b\",\"c\",\"d\"], [[\"a\",\"d\"],[\"b\",\"c\"],[\"c\",\"d\"],[\"a\",\"c\"],[\"d\",\"b\"]])",
             "mongDoi": false,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c",
+                  "d"
+                ],
+                [
+                  [
+                    "a",
+                    "d"
+                  ],
+                  [
+                    "b",
+                    "c"
+                  ],
+                  [
+                    "c",
+                    "d"
+                  ],
+                  [
+                    "a",
+                    "c"
+                  ],
+                  [
+                    "d",
+                    "b"
+                  ]
+                ]
+              ],
+              "mong": false
+            }
           },
           {
             "moTa": {
@@ -129,9 +251,25 @@
               "vi": "Hiệu năng: 150 000 job, 150 000 phụ thuộc, vi phạm duy nhất nằm cuối (indexOf cho mỗi phụ thuộc hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 150000, o = new Array(n); for (var i = 0; i < n; i++) o[i] = \"job-\" + i; var d = []; for (var j = 0; j < 150000; j++) { var a = R(n - 1); d.push([o[a], o[a + 1 + R(n - 1 - a)]]); } d.push([o[n - 1], o[R(n - 1)]]); return respectsDeps(o, d);\n})()",
-            "mongDoi": false
+            "mongDoi": false,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "respectsDeps",
+          "kieu": "(string[] order, string[][] deps) -> bool",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public boolean respectsDeps(String[] order, String[][] deps) {\n        // Write your solution here\n        return false;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def respectsDeps(self, order: List[str], deps: List[List[str]]) -> bool:\n        # Write your solution here\n        return False\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -223,7 +361,31 @@
               "vi": "0 → {1, 2} → 3 ⇒ 3 kỳ"
             },
             "goi": "minSemesters(4, [[0,1],[0,2],[1,3],[2,3]])",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -231,7 +393,14 @@
               "vi": "Không có tiên quyết ⇒ 1 kỳ"
             },
             "goi": "minSemesters(3, [])",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                3,
+                []
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -239,7 +408,27 @@
               "vi": "Chu trình ⇒ −1"
             },
             "goi": "minSemesters(3, [[0,1],[1,2],[2,0]])",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ]
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -248,7 +437,14 @@
             },
             "goi": "minSemesters(0, [])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                0,
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -257,7 +453,31 @@
             },
             "goi": "minSemesters(5, [[0,1],[0,1],[1,2],[3,4]])",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ]
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -266,7 +486,35 @@
             },
             "goi": "minSemesters(6, [[0,1],[1,2],[3,4],[4,4],[2,5]])",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -275,7 +523,39 @@
             },
             "goi": "minSemesters(6, [[5,4],[4,3],[3,2],[2,1],[1,0],[5,0]])",
             "mongDoi": 6,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    5,
+                    4
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ]
+                ]
+              ],
+              "mong": 6
+            }
           },
           {
             "moTa": {
@@ -284,7 +564,43 @@
             },
             "goi": "minSemesters(7, [[0,3],[1,3],[2,4],[3,5],[4,5],[5,6],[1,6]])",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                7,
+                [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    1,
+                    6
+                  ]
+                ]
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -292,9 +608,25 @@
               "vi": "Hiệu năng: 200 000 môn có một chuỗi dài 200 000 (quét lại mỗi kỳ hết giờ; đệ quy tràn ngăn xếp)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, p = []; for (var i = 0; i + 1 < n; i++) p.push([i, i + 1]); for (var j = 0; j < 100000; j++) { var a = R(n - 1); p.push([a, a + 1 + R(n - 1 - a)]); } return minSemesters(n, p);\n})()",
-            "mongDoi": 200000
+            "mongDoi": 200000,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "minSemesters",
+          "kieu": "(int n, int[][] prereqs) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int minSemesters(int n, int[][] prereqs) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def minSemesters(self, n: int, prereqs: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -399,7 +731,37 @@
               "build",
               "migrate-db",
               "smoke-test"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "migrate-db",
+                  "build",
+                  "backup",
+                  "smoke-test"
+                ],
+                [
+                  [
+                    "backup",
+                    "migrate-db"
+                  ],
+                  [
+                    "build",
+                    "smoke-test"
+                  ],
+                  [
+                    "migrate-db",
+                    "smoke-test"
+                  ]
+                ]
+              ],
+              "mong": [
+                "backup",
+                "build",
+                "migrate-db",
+                "smoke-test"
+              ]
+            }
           },
           {
             "moTa": {
@@ -411,7 +773,27 @@
               "b",
               "c",
               "a"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "c",
+                  "b",
+                  "a"
+                ],
+                [
+                  [
+                    "c",
+                    "a"
+                  ]
+                ]
+              ],
+              "mong": [
+                "b",
+                "c",
+                "a"
+              ]
+            }
           },
           {
             "moTa": {
@@ -419,7 +801,26 @@
               "vi": "Chu trình ⇒ []"
             },
             "goi": "smallestOrder([\"x\",\"y\"], [[\"x\",\"y\"],[\"y\",\"x\"]])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [
+                  "x",
+                  "y"
+                ],
+                [
+                  [
+                    "x",
+                    "y"
+                  ],
+                  [
+                    "y",
+                    "x"
+                  ]
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -428,7 +829,14 @@
             },
             "goi": "smallestOrder([], [])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                []
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -441,7 +849,22 @@
               "alpha",
               "beta"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "beta",
+                  "Alpha",
+                  "alpha"
+                ],
+                []
+              ],
+              "mong": [
+                "Alpha",
+                "alpha",
+                "beta"
+              ]
+            }
           },
           {
             "moTa": {
@@ -456,7 +879,39 @@
               "e",
               "b"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "d",
+                  "a",
+                  "c",
+                  "b",
+                  "e"
+                ],
+                [
+                  [
+                    "d",
+                    "a"
+                  ],
+                  [
+                    "e",
+                    "b"
+                  ],
+                  [
+                    "c",
+                    "e"
+                  ]
+                ]
+              ],
+              "mong": [
+                "c",
+                "d",
+                "a",
+                "e",
+                "b"
+              ]
+            }
           },
           {
             "moTa": {
@@ -470,7 +925,41 @@
               "t2",
               "t1"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "t1",
+                  "t2",
+                  "t3",
+                  "t4"
+                ],
+                [
+                  [
+                    "t4",
+                    "t3"
+                  ],
+                  [
+                    "t3",
+                    "t2"
+                  ],
+                  [
+                    "t2",
+                    "t1"
+                  ],
+                  [
+                    "t4",
+                    "t1"
+                  ]
+                ]
+              ],
+              "mong": [
+                "t4",
+                "t3",
+                "t2",
+                "t1"
+              ]
+            }
           },
           {
             "moTa": {
@@ -479,7 +968,31 @@
             },
             "goi": "smallestOrder([\"a\",\"b\",\"c\"], [[\"a\",\"b\"],[\"b\",\"c\"],[\"c\",\"b\"]])",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b",
+                  "c"
+                ],
+                [
+                  [
+                    "a",
+                    "b"
+                  ],
+                  [
+                    "b",
+                    "c"
+                  ],
+                  [
+                    "c",
+                    "b"
+                  ]
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -496,9 +1009,25 @@
               ],
               "last": "1fbik-46915",
               "at40000": "1mz8l-39142"
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "smallestOrder",
+          "kieu": "(string[] tasks, string[][] deps) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] smallestOrder(String[] tasks, String[][] deps) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def smallestOrder(self, tasks: List[str], deps: List[List[str]]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

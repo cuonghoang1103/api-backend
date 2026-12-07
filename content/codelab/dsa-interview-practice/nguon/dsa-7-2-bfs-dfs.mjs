@@ -23,7 +23,7 @@ function devicesWithinHops(n, links, start, k) {
   return count;
 }
 const E1 = bai({
-  ten: 'Mesh Wi-Fi: devices within k hops of the router', kho: 'EASY', phut: 15, ham: 'devicesWithinHops',
+  ten: 'Mesh Wi-Fi: devices within k hops of the router', kho: 'EASY', phut: 15, ham: 'devicesWithinHops', kieu: '(int n, int[][] links, int start, int k) -> int',
   en: `<p>The dormitory runs a mesh Wi-Fi network: <code>n</code> access points numbered <code>0 … n−1</code>, and <code>links</code> lists the pairs that can talk to each other directly (both ways). Each hop adds latency, so the support team only guarantees a good connection to access points at most <code>k</code> hops away from the main router <code>start</code>.</p>
 <p>Write <code>devicesWithinHops(n, links, start, k)</code> that returns how many access points <b>other than the router itself</b> are reachable from <code>start</code> using at most <code>k</code> links. The network may be disconnected, and the same link may be listed twice.</p>`,
   vi: `<p>Ký túc xá chạy mạng Wi-Fi mesh: <code>n</code> điểm phát số <code>0 … n−1</code>, và <code>links</code> liệt kê các cặp nói chuyện trực tiếp được với nhau (cả hai chiều). Mỗi bước nhảy (hop) thêm độ trễ, nên đội hỗ trợ chỉ cam kết kết nối tốt tới các điểm phát cách router chính <code>start</code> tối đa <code>k</code> bước.</p>
@@ -98,7 +98,7 @@ function largestRoom(plan) {
   return best;
 }
 const E2 = bai({
-  ten: 'Floor plan: the largest connected room', kho: 'MEDIUM', phut: 20, ham: 'largestRoom',
+  ten: 'Floor plan: the largest connected room', kho: 'MEDIUM', phut: 20, ham: 'largestRoom', kieu: '(string[] plan) -> int',
   en: `<p>The facilities office scanned the floor plan of the new Beta building into a grid of strings: <code>'.'</code> is floor, <code>'#'</code> is a wall. Two floor cells belong to the same room when they touch <b>horizontally or vertically</b> (diagonal touching does not count — you cannot walk through the corner of two walls).</p>
 <p>Write <code>largestRoom(plan)</code> that returns the number of floor cells in the largest room, or 0 if there is no floor at all.</p>
 <p><b>Size warning:</b> plans go up to 700 × 700, and one corridor-shaped room can contain about 250 000 cells. A recursive DFS goes that many calls deep and overflows the call stack (<code>RangeError: Maximum call stack size exceeded</code>) — use an explicit stack or a queue.</p>`,
@@ -179,7 +179,7 @@ function fewestShuttles(routes, from, to) {
   return -1;
 }
 const E3 = bai({
-  ten: 'Campus shuttles: the fewest rides between two stops', kho: 'HARD', phut: 30, ham: 'fewestShuttles',
+  ten: 'Campus shuttles: the fewest rides between two stops', kho: 'HARD', phut: 30, ham: 'fewestShuttles', kieu: '(int[][] routes, int source, int target) -> int',
   en: `<p>FPT's shuttle buses run fixed loops: <code>routes[i]</code> is the list of stops (numbers) bus line <code>i</code> visits, and a bus goes back and forth along its line forever, so you can ride it between any two of its stops. You can change lines at any stop that both lines serve.</p>
 <p>Write <code>fewestShuttles(routes, from, to)</code>: the minimum number of <b>buses you have to board</b> to travel from stop <code>from</code> to stop <code>to</code>. Return 0 when <code>from === to</code> and −1 when it is impossible. Walking is not allowed.</p>`,
   vi: `<p>Xe đưa đón của FPT chạy các tuyến cố định: <code>routes[i]</code> là danh sách trạm (số) mà tuyến <code>i</code> đi qua, và xe chạy đi chạy lại mãi trên tuyến, nên bạn đi được giữa hai trạm bất kỳ của tuyến đó. Bạn đổi tuyến được ở trạm mà cả hai tuyến cùng dừng.</p>

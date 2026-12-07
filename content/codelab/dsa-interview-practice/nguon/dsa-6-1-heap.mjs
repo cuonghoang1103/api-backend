@@ -54,7 +54,7 @@ function fastestLaps(times, k) {
   return out.reverse();               // … so reverse for ascending order
 }
 const D1 = bai({
-  ten: 'Go-kart club: the k fastest lap times', kho: 'EASY', phut: 15, ham: 'fastestLaps',
+  ten: 'Go-kart club: the k fastest lap times', kho: 'EASY', phut: 15, ham: 'fastestLaps', kieu: '(int[] times, int k) -> int[]',
   en: `<p>The FPTU go-kart club logs every lap time (in milliseconds) of a race day in <code>times</code>. The leaderboard screen shows the <code>k</code> fastest laps, fastest first.</p>
 <p>Write <code>fastestLaps(times, k)</code> returning the <code>k</code> smallest values in ascending order (duplicates are separate laps and are kept). If there are fewer than <code>k</code> laps, return them all, sorted. <b>Do not modify</b> <code>times</code> — the timing system still uses it.</p>${GHI_HEAP.en}`,
   vi: `<p>Câu lạc bộ go-kart FPTU ghi mọi thời gian vòng chạy (mili giây) của một ngày đua vào <code>times</code>. Màn hình bảng xếp hạng hiện <code>k</code> vòng nhanh nhất, nhanh nhất trước.</p>
@@ -117,7 +117,7 @@ function mergeLogsCost(sizes) {
   return cost;
 }
 const D2 = bai({
-  ten: 'Log rotation: merge all log files at minimum cost', kho: 'MEDIUM', phut: 20, ham: 'mergeLogsCost',
+  ten: 'Log rotation: merge all log files at minimum cost', kho: 'MEDIUM', phut: 20, ham: 'mergeLogsCost', kieu: '(int[] sizes) -> long',
   en: `<p>Every night the server keeps one log file per service, with sizes <code>sizes</code> (MB). The archiver can only merge <b>two files at a time</b>, and merging files of sizes <code>a</code> and <code>b</code> costs <code>a + b</code> (it reads both and writes the result, which is a file of size <code>a + b</code>). Files can be merged in any order until one file is left.</p>
 <p>Write <code>mergeLogsCost(sizes)</code> returning the minimum total cost. Zero or one file costs <code>0</code>.</p>${GHI_HEAP.en}`,
   vi: `<p>Mỗi đêm máy chủ giữ một tệp log cho mỗi dịch vụ, kích thước <code>sizes</code> (MB). Bộ lưu trữ chỉ gộp được <b>hai tệp một lúc</b>, và gộp hai tệp cỡ <code>a</code> và <code>b</code> tốn <code>a + b</code> (đọc cả hai và ghi kết quả là một tệp cỡ <code>a + b</code>). Có thể gộp theo thứ tự bất kỳ cho tới khi còn một tệp.</p>

@@ -69,7 +69,37 @@
               "vi": "1, 4 (1 bước) và 2, 5 (2 bước) ⇒ 4"
             },
             "goi": "devicesWithinHops(6, [[0,1],[1,2],[2,3],[0,4],[4,5]], 0, 2)",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                6,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                0,
+                2
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -77,7 +107,29 @@
               "vi": "Tam giác: mỗi hàng xóm đếm một lần ⇒ 2"
             },
             "goi": "devicesWithinHops(3, [[0,1],[1,2],[0,2]], 0, 1)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                3,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                0,
+                1
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -85,7 +137,25 @@
               "vi": "Mạng không liên thông ⇒ 1"
             },
             "goi": "devicesWithinHops(4, [[0,1],[2,3]], 0, 5)",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                4,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                0,
+                5
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -94,7 +164,25 @@
             },
             "goi": "devicesWithinHops(5, [[0,1],[1,2]], 2, 0)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                2,
+                0
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -103,7 +191,16 @@
             },
             "goi": "devicesWithinHops(1, [], 0, 3)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                1,
+                [],
+                0,
+                3
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -112,7 +209,41 @@
             },
             "goi": "devicesWithinHops(5, [[0,1],[0,1],[1,0],[1,2],[2,3],[3,4]], 1, 2)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                5,
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                1,
+                2
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -121,7 +252,49 @@
             },
             "goi": "devicesWithinHops(7, [[3,0],[3,1],[3,2],[0,4],[1,4],[2,5],[5,6],[4,6]], 3, 2)",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                7,
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    4,
+                    6
+                  ]
+                ],
+                3,
+                2
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -129,9 +302,25 @@
               "vi": "Hiệu năng: 150 000 điểm phát, 200 000 liên kết, k = 40 (quét mọi liên kết cho mỗi nút hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 150000, L = []; for (var i = 1; i < n; i++) L.push([i, R(i)]); for (var j = 0; j < 50000; j++) L.push([R(n), R(n)]); return devicesWithinHops(n, L, 7, 40);\n})()",
-            "mongDoi": 149999
+            "mongDoi": 149999,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "devicesWithinHops",
+          "kieu": "(int n, int[][] links, int start, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int devicesWithinHops(int n, int[][] links, int start, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def devicesWithinHops(self, n: int, links: List[List[int]], start: int, k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -231,7 +420,18 @@
               "vi": "Hai phòng: 4 ô và 9 ô ⇒ 9"
             },
             "goi": "largestRoom([\"..#..\",\"..#..\",\"###..\",\"#....\"])",
-            "mongDoi": 10
+            "mongDoi": 10,
+            "du": {
+              "args": [
+                [
+                  "..#..",
+                  "..#..",
+                  "###..",
+                  "#...."
+                ]
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -239,7 +439,16 @@
               "vi": "Chạm chéo không tính là nối ⇒ 1"
             },
             "goi": "largestRoom([\".#\",\"#.\"])",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  ".#",
+                  "#."
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -247,7 +456,16 @@
               "vi": "Không có sàn ⇒ 0"
             },
             "goi": "largestRoom([\"###\",\"###\"])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  "###",
+                  "###"
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -256,7 +474,13 @@
             },
             "goi": "largestRoom([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -265,7 +489,15 @@
             },
             "goi": "largestRoom([\".\"])",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "."
+                ]
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -274,7 +506,19 @@
             },
             "goi": "largestRoom([\".....\",\".###.\",\".#.#.\",\".###.\",\".....\"])",
             "mongDoi": 16,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  ".....",
+                  ".###.",
+                  ".#.#.",
+                  ".###.",
+                  "....."
+                ]
+              ],
+              "mong": 16
+            }
           },
           {
             "moTa": {
@@ -283,7 +527,17 @@
             },
             "goi": "largestRoom([\"..#...#..\",\"#.#.#.#.#\",\"..#.#....\"])",
             "mongDoi": 13,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "..#...#..",
+                  "#.#.#.#.#",
+                  "..#.#...."
+                ]
+              ],
+              "mong": 13
+            }
           },
           {
             "moTa": {
@@ -294,9 +548,25 @@
             "mongDoi": [
               245350,
               2301
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "largestRoom",
+          "kieu": "(string[] plan) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int largestRoom(String[] plan) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def largestRoom(self, plan: List[str]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -395,7 +665,26 @@
               "vi": "Đi tuyến 0 tới trạm 7, đổi sang tuyến 1 ⇒ 2"
             },
             "goi": "fewestShuttles([[1,2,7],[3,6,7]], 1, 6)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    7
+                  ],
+                  [
+                    3,
+                    6,
+                    7
+                  ]
+                ],
+                1,
+                6
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -403,7 +692,23 @@
               "vi": "Một xe đi suốt ⇒ 1"
             },
             "goi": "fewestShuttles([[1,2,3,4,5]], 1, 5)",
-            "mongDoi": 1
+            "mongDoi": 1,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ]
+                ],
+                1,
+                5
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -411,7 +716,24 @@
               "vi": "Không có trạm chung ⇒ −1"
             },
             "goi": "fewestShuttles([[1,2],[3,4]], 1, 4)",
-            "mongDoi": -1
+            "mongDoi": -1,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                1,
+                4
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -420,7 +742,20 @@
             },
             "goi": "fewestShuttles([[1,2]], 9, 9)",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                9,
+                9
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -429,7 +764,20 @@
             },
             "goi": "fewestShuttles([[1,2]], 9, 2)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                9,
+                2
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -438,7 +786,37 @@
             },
             "goi": "fewestShuttles([[7,12],[4,5,15],[6],[15,19],[9,12,13]], 15, 12)",
             "mongDoi": -1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    7,
+                    12
+                  ],
+                  [
+                    4,
+                    5,
+                    15
+                  ],
+                  [
+                    6
+                  ],
+                  [
+                    15,
+                    19
+                  ],
+                  [
+                    9,
+                    12,
+                    13
+                  ]
+                ],
+                15,
+                12
+              ],
+              "mong": -1
+            }
           },
           {
             "moTa": {
@@ -447,7 +825,36 @@
             },
             "goi": "fewestShuttles([[1,10],[10,20],[20,30],[30,40],[1,40]], 1, 30)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    10
+                  ],
+                  [
+                    10,
+                    20
+                  ],
+                  [
+                    20,
+                    30
+                  ],
+                  [
+                    30,
+                    40
+                  ],
+                  [
+                    1,
+                    40
+                  ]
+                ],
+                1,
+                30
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -456,7 +863,31 @@
             },
             "goi": "fewestShuttles([[1,2,3],[3,4,5],[5,6,1]], 2, 6)",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    4,
+                    5
+                  ],
+                  [
+                    5,
+                    6,
+                    1
+                  ]
+                ],
+                2,
+                6
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -467,9 +898,25 @@
             "mongDoi": [
               200,
               -1
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fewestShuttles",
+          "kieu": "(int[][] routes, int source, int target) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int fewestShuttles(int[][] routes, int source, int target) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fewestShuttles(self, routes: List[List[int]], source: int, target: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

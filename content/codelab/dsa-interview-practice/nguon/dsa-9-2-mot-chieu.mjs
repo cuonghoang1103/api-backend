@@ -14,7 +14,7 @@ function stairWays(n, broken) {
   return prev1;
 }
 const P1 = bai({
-  ten: 'Wet stairs: count the safe ways up', kho: 'EASY', phut: 15, ham: 'stairWays',
+  ten: 'Wet stairs: count the safe ways up', kho: 'EASY', phut: 15, ham: 'stairWays', kieu: '(int n, int[] broken) -> int',
   en: `<p>After the rain, some steps of the outdoor staircase to the Alpha building are wet and slippery. A student standing on the ground (step 0) wants to reach step <code>n</code>, moving up <b>1 or 2 steps</b> at a time and never landing on a step listed in <code>broken</code>.</p>
 <p>Write <code>stairWays(n, broken)</code> that returns the number of different ways to reach step <code>n</code>, <b>modulo 1 000 000 007</b>. If step <code>n</code> itself is wet, the answer is 0.</p>`,
   vi: `<p>Sau cơn mưa, vài bậc của cầu thang ngoài trời lên toà Alpha bị ướt và trơn. Một sinh viên đứng ở mặt đất (bậc 0) muốn lên bậc <code>n</code>, mỗi lần bước lên <b>1 hoặc 2 bậc</b> và không bao giờ đặt chân lên bậc có trong <code>broken</code>.</p>
@@ -77,7 +77,7 @@ function maxShiftPay(pay) {
   return Math.max(r, w1, w2);
 }
 const P2 = bai({
-  ten: 'Part-time shifts: never three days in a row', kho: 'MEDIUM', phut: 20, ham: 'maxShiftPay',
+  ten: 'Part-time shifts: never three days in a row', kho: 'MEDIUM', phut: 20, ham: 'maxShiftPay', kieu: '(int[] pay) -> long',
   en: `<p>A student works part-time at a coffee shop near campus. <code>pay[i]</code> is what the shift on day <code>i</code> pays (in thousand VND). Because of classes, the student refuses to work <b>three days in a row</b> — at most two consecutive working days, then at least one day off.</p>
 <p>Write <code>maxShiftPay(pay)</code> returning the maximum total pay over the whole period. Working on no day at all (total 0) is allowed.</p>`,
   vi: `<p>Một sinh viên làm thêm ở quán cà phê gần trường. <code>pay[i]</code> là tiền ca ngày <code>i</code> (nghìn đồng). Vì còn đi học, bạn ấy không chịu làm <b>ba ngày liền</b> — tối đa hai ngày làm liên tiếp, rồi nghỉ ít nhất một ngày.</p>
@@ -144,7 +144,7 @@ function maxBookingRevenue(bookings) {
   return dp[b.length];
 }
 const P3 = bai({
-  ten: 'Meeting room: accept the bookings that earn the most', kho: 'HARD', phut: 35, ham: 'maxBookingRevenue',
+  ten: 'Meeting room: accept the bookings that earn the most', kho: 'HARD', phut: 35, ham: 'maxBookingRevenue', kieu: '(int[][] bookings) -> int',
   en: `<p>The startup incubator rents out its one big meeting room. Each request in <code>bookings</code> is <code>[start, end, price]</code> (times in minutes, <code>start &lt; end</code>). The room can host one booking at a time; times are <b>half-open</b>, so a booking ending at 600 and another starting at 600 do not clash.</p>
 <p>Write <code>maxBookingRevenue(bookings)</code> returning the maximum total price of a set of non-overlapping bookings. Do not modify the input array.</p>`,
   vi: `<p>Vườn ươm khởi nghiệp cho thuê phòng họp lớn duy nhất của mình. Mỗi yêu cầu trong <code>bookings</code> là <code>[start, end, price]</code> (thời gian tính bằng phút, <code>start &lt; end</code>). Phòng chỉ phục vụ một lịch tại một thời điểm; thời gian là <b>nửa mở</b>, nên lịch kết thúc lúc 600 và lịch bắt đầu lúc 600 không đụng nhau.</p>

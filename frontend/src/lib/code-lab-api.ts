@@ -35,6 +35,7 @@ import type {
   IncidentListResponse,
   IncidentDetail,
   IncidentComment,
+  PvGoi,
 } from '@/types/code-lab';
 import type { Diem, KetQuaKiem, TestsJson } from '@/components/code-lab/cham/kieu';
 import type { DocBlock } from '@/types/exp-hub';
@@ -74,14 +75,26 @@ export const codeLabApi = {
 
   // ─── Máy chấm + lượt nộp (đợt Academy 28/10/2026) ───
   /** Lối vào trang chủ: Môn học (Academy) + Khoá học (Courses); `mine` = tiến độ theo track khi đăng nhập. */
+  /** Khu "Luyện phỏng vấn" kiểu LeetCode: mọi đề thuật toán + dạng + bài mỗi ngày (+ `me` khi đăng nhập). */
+  getPhongVan: () => api.get<Ok<PvGoi>>(`${BASE}/phong-van`),
   getCatalog: () => api.get<Ok<{ catalog: CodeCatalogEntry[]; mine: Record<number, { solved: number; inProgress: number }> | null }>>(`${BASE}/catalog`),
   /** Bộ kiểm ĐỦ (cả kiểm ẩn) — chỉ gọi khi Nộp. */
   getSubmitTests: (exerciseId: number) =>
     api.get<Ok<{ id: number; gradeKind: string | null; testsJson: TestsJson }>>(`${BASE}/exercises/${exerciseId}/tests`),
   getDemo: (exerciseId: number) => api.get<Ok<{ id: number; html: string }>>(`${BASE}/exercises/${exerciseId}/demo`),
-  submit: (exerciseId: number, body: { code?: CodeBlock[]; results?: Array<Pick<KetQuaKiem, 'dat' | 'thay' | 'ms'>>; answers?: Record<string, unknown>; ms?: number }) =>
+  submit: (exerciseId: number, body: { code?: CodeBlock[]; results?: Array<Pick<KetQuaKiem, 'dat' | 'thay' | 'ms'>>; answers?: Record<string, unknown>; ms?: number; ngon?: 'javascript' | 'python' }) =>
     api.post<Ok<{ submission: CodeSubmission; diem: Diem; ketQua: KetQuaKiem[]; status: 'IN_PROGRESS' | 'SOLVED' }>>(`${BASE}/exercises/${exerciseId}/submissions`, body),
   mySubmissions: (exerciseId: number) => api.get<Ok<CodeSubmission[]>>(`${BASE}/exercises/${exerciseId}/submissions`),
+  // Máy chấm MÁY CHỦ (Java, 07/12/2026): code chạy ở máy nhà; 'chay' không lưu, 'nop' lưu lượt nộp. Có thể chờ hàng ≤ 45 s.
+  chamMayChu: (exerciseId: number, body: { ngon: 'java'; code: CodeBlock[]; cheDo: 'chay' | 'nop' }) =>
+    api.post<Ok<{
+      cheDo: 'chay' | 'nop';
+      bienDich: { ok: boolean; loi?: string };
+      ketQua: KetQuaKiem[];
+      diem: Diem;
+      ms: number;
+      luu: null | { submission: CodeSubmission; diem: Diem; status: 'IN_PROGRESS' | 'SOLVED' };
+    }>>(`${BASE}/exercises/${exerciseId}/cham-may-chu`, body, { timeout: 100_000 }),
 
   // AI explanation of one exercise. Reading a cached one is free; generating it
   // and asking follow-ups is Pro-gated on the server.

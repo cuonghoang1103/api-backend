@@ -70,7 +70,26 @@
               "vi": "[0,120) + [200,230) = 150"
             },
             "goi": "busyMinutes([[60,120],[0,90],[200,230]])",
-            "mongDoi": 150
+            "mongDoi": 150,
+            "du": {
+              "args": [
+                [
+                  [
+                    60,
+                    120
+                  ],
+                  [
+                    0,
+                    90
+                  ],
+                  [
+                    200,
+                    230
+                  ]
+                ]
+              ],
+              "mong": 150
+            }
           },
           {
             "moTa": {
@@ -78,7 +97,22 @@
               "vi": "Hai lượt chạm nhau: 60"
             },
             "goi": "busyMinutes([[0,30],[30,60]])",
-            "mongDoi": 60
+            "mongDoi": 60,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    30,
+                    60
+                  ]
+                ]
+              ],
+              "mong": 60
+            }
           },
           {
             "moTa": {
@@ -86,7 +120,13 @@
               "vi": "Ca 3"
             },
             "goi": "busyMinutes([])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -95,7 +135,26 @@
             },
             "goi": "busyMinutes([[0,600],[100,120],[300,310]])",
             "mongDoi": 600,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    600
+                  ],
+                  [
+                    100,
+                    120
+                  ],
+                  [
+                    300,
+                    310
+                  ]
+                ]
+              ],
+              "mong": 600
+            }
           },
           {
             "moTa": {
@@ -104,7 +163,26 @@
             },
             "goi": "busyMinutes([[5,10],[5,10],[5,10]])",
             "mongDoi": 5,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    5,
+                    10
+                  ],
+                  [
+                    5,
+                    10
+                  ]
+                ]
+              ],
+              "mong": 5
+            }
           },
           {
             "moTa": {
@@ -113,7 +191,30 @@
             },
             "goi": "busyMinutes([[900,1000],[0,1],[500,950],[2,3]])",
             "mongDoi": 502,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    900,
+                    1000
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    500,
+                    950
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ]
+              ],
+              "mong": 502
+            }
           },
           {
             "moTa": {
@@ -122,7 +223,22 @@
             },
             "goi": "busyMinutes([[0,1000000000],[999999999,1000000000]])",
             "mongDoi": 1000000000,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    1000000000
+                  ],
+                  [
+                    999999999,
+                    1000000000
+                  ]
+                ]
+              ],
+              "mong": 1000000000
+            }
           },
           {
             "moTa": {
@@ -130,9 +246,25 @@
               "vi": "Hiệu năng: 200 000 lượt đặt phần lớn rời nhau (quét danh sách đã gộp cho mỗi lượt thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 200000, a = new Array(n); for (var i = 0; i < n; i++) { var s = R(1000000000 - 1000); a[i] = [s, s + 1 + R(1000)]; } return busyMinutes(a);\n})()",
-            "mongDoi": 94873982
+            "mongDoi": 94873982,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "busyMinutes",
+          "kieu": "(int[][] bookings) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int busyMinutes(int[][] bookings) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def busyMinutes(self, bookings: List[List[int]]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -448,7 +580,27 @@
               "vi": "Vừa khít giữ người rảnh từ 0 cho [3,25) ⇒ 3"
             },
             "goi": "maxProctored([[0,10],[12,20],[3,25]], 2)",
-            "mongDoi": 3
+            "mongDoi": 3,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    12,
+                    20
+                  ],
+                  [
+                    3,
+                    25
+                  ]
+                ],
+                2
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -456,7 +608,31 @@
               "vi": "Vừa khít: ca 12:00 cho người rảnh từ phút 10 ⇒ 4"
             },
             "goi": "maxProctored([[0,5],[0,10],[12,20],[6,30]], 2)",
-            "mongDoi": 4
+            "mongDoi": 4,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    12,
+                    20
+                  ],
+                  [
+                    6,
+                    30
+                  ]
+                ],
+                2
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -464,7 +640,27 @@
               "vi": "Một giám thị, hai ca chạm nhau ⇒ 2"
             },
             "goi": "maxProctored([[0,60],[60,120],[30,90]], 1)",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    60
+                  ],
+                  [
+                    60,
+                    120
+                  ],
+                  [
+                    30,
+                    90
+                  ]
+                ],
+                1
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -472,7 +668,14 @@
               "vi": "Ca 4"
             },
             "goi": "maxProctored([], 3)",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [],
+                3
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -481,7 +684,31 @@
             },
             "goi": "maxProctored([[0,100],[10,20],[20,30],[30,40]], 1)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    10,
+                    20
+                  ],
+                  [
+                    20,
+                    30
+                  ],
+                  [
+                    30,
+                    40
+                  ]
+                ],
+                1
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -490,7 +717,31 @@
             },
             "goi": "maxProctored([[0,5],[0,5],[0,5],[0,5]], 3)",
             "mongDoi": 3,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                3
+              ],
+              "mong": 3
+            }
           },
           {
             "moTa": {
@@ -499,7 +750,39 @@
             },
             "goi": "maxProctored([[1,4],[2,5],[3,6],[4,7],[5,8],[6,9]], 2)",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    5
+                  ],
+                  [
+                    3,
+                    6
+                  ],
+                  [
+                    4,
+                    7
+                  ],
+                  [
+                    5,
+                    8
+                  ],
+                  [
+                    6,
+                    9
+                  ]
+                ],
+                2
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -508,7 +791,39 @@
             },
             "goi": "maxProctored([[0,10],[5,15],[10,20],[15,25],[9,11],[0,30]], 2)",
             "mongDoi": 4,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    5,
+                    15
+                  ],
+                  [
+                    10,
+                    20
+                  ],
+                  [
+                    15,
+                    25
+                  ],
+                  [
+                    9,
+                    11
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                2
+              ],
+              "mong": 4
+            }
           },
           {
             "moTa": {
@@ -517,7 +832,19 @@
             },
             "goi": "maxProctored([[0,1000000000]], 1)",
             "mongDoi": 1,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  [
+                    0,
+                    1000000000
+                  ]
+                ],
+                1
+              ],
+              "mong": 1
+            }
           },
           {
             "moTa": {
@@ -525,9 +852,25 @@
               "vi": "Hiệu năng: 100 000 ca, 100 giám thị"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, a = new Array(n); for (var i = 0; i < n; i++) { var s = R(1000000); a[i] = [s, s + 1 + R(5000)]; } return maxProctored(a, 100);\n})()",
-            "mongDoi": 60255
+            "mongDoi": 60255,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "maxProctored",
+          "kieu": "(int[][] sessions, int k) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int maxProctored(int[][] sessions, int k) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def maxProctored(self, sessions: List[List[int]], k: int) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

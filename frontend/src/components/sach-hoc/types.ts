@@ -143,7 +143,34 @@ export type Block =
    * mờ để tô, dòng dưới tự viết. `kieu: 'doan'` = đề + gợi ý + giấy trống, bài mẫu ẩn tới khi bấm. Có bản in.
    */
   | { t: 'giayViet'; id: string; kieu: 'chep' | 'doan'; title: string; de?: string; goiY?: string[]; mau: Ex[]; dong?: number }
+  /**
+   * 🗂️ Ngân hàng câu luyện (07/12/2026, "Kiểm tra Bài N" khoá Dekiru) — nhat/NganHang.tsx: từ vựng 2 chiều, đọc chữ Hán,
+   * katakana, số–ngày–giờ, chào hỏi, ngữ pháp từng ポイント, ghép câu, dịch, nghe. Xáo ngẫu nhiên, làm lại câu sai, tiến
+   * độ "đã thuộc" lưu trên máy. Câu hỏi tải chậm theo `bai` (dekiru/bai/nganHangB13.ts) — một khối gộp được nhiều bài.
+   */
+  | { t: 'nganHang'; id: string; bai: number[]; title?: string }
+  /**
+   * 🤖🎤 Thi nói với AI (07/12/2026) — nhat/ThiNoiAi.tsx: giám khảo đọc câu hỏi (dễ → khó), người học ghi âm hoặc gõ câu
+   * trả lời ⇒ POST /ielts/ai/cham-noi-nhat chấm /10, sửa lỗi, đưa câu đúng + câu nâng cao. `kieu: 'tranh'` ⇒ mỗi câu có
+   * tranh (`anh`) + thẻ thông tin (`the`) + mô tả cho máy chấm (`moTa`). `bai` = phạm vi ngữ pháp của câu gợi ý.
+   */
+  | { t: 'thiNoiAi'; id: string; bai: number; kieu: 'ban-than' | 'tranh'; title?: string; cau: CauNoiAi[] }
   | SoDo;
+
+/** Một câu của "Thi nói với AI". `hoi`/`mau` viết `{漢字|かな}`; `muc` 1 = cơ bản · 2 = vừa · 3 = nâng cao. */
+export type CauNoiAi = { hoi: string; vi: string; mau: string[]; muc: 1 | 2 | 3; anh?: string; the?: string[]; moTa?: string };
+
+/** Nhóm câu của ngân hàng luyện (lọc + đếm tiến độ). */
+export type LoaiNH = 'tu-vn' | 'tu-nv' | 'han' | 'kata' | 'so' | 'chao' | 'np' | 'ghep' | 'dich' | 'nghe';
+/**
+ * Một câu của ngân hàng luyện. `k`: `chon` (trắc nghiệm — `dung` + các `sai`, trang tự xáo) · `go` (gõ kana/romaji, chấm
+ * bằng chamCau) · `ghep` (xếp mảnh). `nghe` = câu máy đọc (khối nghe: chữ chỉ hiện sau khi trả lời). `pt` = số ポイント.
+ * Chữ Nhật viết `{漢字|かな}` (câu hỏi đọc chữ Hán thì để chữ trần).
+ */
+export type CauNH =
+  | { k: 'chon'; l: LoaiNH; q: string; dung: string; sai: string[]; why: string; nghe?: string; pt?: number }
+  | { k: 'go'; l: LoaiNH; q: string; dap: string; alt?: string[]; why: string; nghe?: string; pt?: number }
+  | { k: 'ghep'; l: LoaiNH; q: string; chips: string[]; dap: string[]; why: string; pt?: number; /** Thứ tự khác cũng đúng. */ alt?: string[][] };
 
 /** Một câu của khối `luyenCau`. `ja` có furigana `{漢字|かな}`; `alt` = cách viết khác cũng đúng; `np` = mẫu câu (nhãn lọc). */
 export type CauLuyen = { vi: string; ja: string; ro: string; alt?: string[]; np?: string; goi?: string; /** Các từ của câu (theo DSL, có ruby) — app iOS dùng làm mảnh "xếp câu" (28/11). */ tu?: string[] };

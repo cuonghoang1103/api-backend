@@ -13,7 +13,7 @@ function missingStudents(roster, present) {
   return out;
 }
 const T1 = bai({
-  ten: 'Roll call: who on the roster did not show up', kho: 'EASY', phut: 10, ham: 'missingStudents',
+  ten: 'Roll call: who on the roster did not show up', kho: 'EASY', phut: 10, ham: 'missingStudents', kieu: '(int[] roster, int[] present) -> int[]',
   en: `<p>For every slot, FAP exports two lists of student numbers, both <b>sorted ascending</b>: <code>roster</code> (everybody enrolled in the class, no duplicates) and <code>present</code> (the cards that were scanned — may contain IDs of students from other classes, but no duplicates).</p>
 <p>Write <code>missingStudents(roster, present)</code> returning, in ascending order, the roster IDs that do not appear in <code>present</code>. Aim for one pass over both lists and O(1) extra memory besides the output.</p>`,
   vi: `<p>Mỗi slot, FAP xuất hai danh sách mã số sinh viên, cả hai <b>đã sắp tăng dần</b>: <code>roster</code> (mọi người đăng ký lớp, không trùng) và <code>present</code> (các thẻ đã quẹt — có thể có mã sinh viên lớp khác, không trùng).</p>
@@ -75,7 +75,7 @@ function minTrips(weights, limit) {
   return trips;
 }
 const T2 = bai({
-  ten: 'Moving day: the fewest elevator trips, two boxes at a time', kho: 'MEDIUM', phut: 15, ham: 'minTrips',
+  ten: 'Moving day: the fewest elevator trips, two boxes at a time', kho: 'MEDIUM', phut: 15, ham: 'minTrips', kieu: '(int[] weights, int limit) -> int',
   en: `<p>The lab is moving from building Alpha to Beta. The service elevator carries <b>at most two boxes</b> per trip and their total weight must not exceed <code>limit</code> kg. Every single box weighs at most <code>limit</code>.</p>
 <p>Write <code>minTrips(weights, limit)</code> returning the minimum number of trips needed to move every box. Do not modify <code>weights</code>.</p>`,
   vi: `<p>Phòng lab chuyển từ toà Alpha sang toà Beta. Thang máy chở hàng mang <b>tối đa hai thùng</b> mỗi chuyến và tổng khối lượng không vượt quá <code>limit</code> kg. Mỗi thùng riêng lẻ nặng không quá <code>limit</code>.</p>
@@ -141,7 +141,7 @@ function bestGiftPair(prices, budget) {
   return best;
 }
 const T3 = bai({
-  ten: 'Teachers\' Day gift: two items, as close to the budget as possible', kho: 'MEDIUM', phut: 15, ham: 'bestGiftPair',
+  ten: 'Teachers\' Day gift: two items, as close to the budget as possible', kho: 'MEDIUM', phut: 15, ham: 'bestGiftPair', kieu: '(int[] prices, int budget) -> int',
   en: `<p>For Vietnamese Teachers' Day (20/11) the class fund buys <b>two different items</b> from the campus shop for their lecturer. They want to spend as much of the fund as possible without going over: the largest total <code>prices[i] + prices[j]</code> (<code>i ≠ j</code>) that is <code>≤ budget</code>.</p>
 <p>Write <code>bestGiftPair(prices, budget)</code> returning that total, or <code>-1</code> if no two items fit. Do not modify <code>prices</code>.</p>`,
   vi: `<p>Ngày Nhà giáo Việt Nam (20/11), quỹ lớp mua <b>hai món khác nhau</b> ở cửa hàng trong trường tặng giảng viên. Lớp muốn tiêu càng nhiều tiền quỹ càng tốt mà không vượt: tổng lớn nhất <code>prices[i] + prices[j]</code> (<code>i ≠ j</code>) mà <code>≤ budget</code>.</p>
@@ -205,7 +205,7 @@ function countFittingPairs(sizes, lo, hi) {
   return countAtMost(s, hi) - countAtMost(s, lo - 1); // "between" = "at most hi" minus "at most lo-1"
 }
 const T4 = bai({
-  ten: 'Merged lab groups: count pairs whose size fits the room', kho: 'HARD', phut: 25, ham: 'countFittingPairs',
+  ten: 'Merged lab groups: count pairs whose size fits the room', kho: 'HARD', phut: 25, ham: 'countFittingPairs', kieu: '(int[] sizes, int lo, int hi) -> long',
   en: `<p>For the hackathon the organisers merge study groups two by two. A merged pair is usable only if its total size fits a hackathon room: at least <code>lo</code> people (otherwise the room is wasted) and at most <code>hi</code> (fire safety). Given the group sizes, how many different pairs of groups are usable?</p>
 <p>Write <code>countFittingPairs(sizes, lo, hi)</code>: the number of index pairs <code>i &lt; j</code> with <code>lo ≤ sizes[i] + sizes[j] ≤ hi</code>. Do not modify <code>sizes</code>.</p>`,
   vi: `<p>Cho hackathon, ban tổ chức gộp các nhóm học hai nhóm một. Một cặp gộp chỉ dùng được nếu tổng số người vừa một phòng thi: ít nhất <code>lo</code> người (không thì phí phòng) và nhiều nhất <code>hi</code> (an toàn cháy nổ). Cho kích thước các nhóm, có bao nhiêu cặp nhóm khác nhau dùng được?</p>

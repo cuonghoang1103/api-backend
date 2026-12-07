@@ -259,7 +259,17 @@
               "vi": "01:00 và 02:00 thứ Hai ⇒ 3600"
             },
             "goi": "minGapSeconds([3600,90000,7200])",
-            "mongDoi": 3600
+            "mongDoi": 3600,
+            "du": {
+              "args": [
+                [
+                  3600,
+                  90000,
+                  7200
+                ]
+              ],
+              "mong": 3600
+            }
           },
           {
             "moTa": {
@@ -267,7 +277,17 @@
               "vi": "23:59:50 CN → 00:00:05 thứ Hai ⇒ 15"
             },
             "goi": "minGapSeconds([604790,5,300000])",
-            "mongDoi": 15
+            "mongDoi": 15,
+            "du": {
+              "args": [
+                [
+                  604790,
+                  5,
+                  300000
+                ]
+              ],
+              "mong": 15
+            }
           },
           {
             "moTa": {
@@ -275,7 +295,17 @@
               "vi": "Sắp theo số, không theo chuỗi"
             },
             "goi": "minGapSeconds([100000,99,250000])",
-            "mongDoi": 99901
+            "mongDoi": 99901,
+            "du": {
+              "args": [
+                [
+                  100000,
+                  99,
+                  250000
+                ]
+              ],
+              "mong": 99901
+            }
           },
           {
             "moTa": {
@@ -284,7 +314,16 @@
             },
             "goi": "minGapSeconds([42,42])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  42,
+                  42
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -293,7 +332,16 @@
             },
             "goi": "minGapSeconds([0,302400])",
             "mongDoi": 302400,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  0,
+                  302400
+                ]
+              ],
+              "mong": 302400
+            }
           },
           {
             "moTa": {
@@ -302,7 +350,19 @@
             },
             "goi": "minGapSeconds([500000,10,499990,200,604799])",
             "mongDoi": 10,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  500000,
+                  10,
+                  499990,
+                  200,
+                  604799
+                ]
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -311,7 +371,16 @@
             },
             "goi": "minGapSeconds([1,604799])",
             "mongDoi": 2,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  1,
+                  604799
+                ]
+              ],
+              "mong": 2
+            }
           },
           {
             "moTa": {
@@ -319,9 +388,25 @@
               "vi": "Hiệu năng: 200 000 job (so mọi cặp hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar a = []; for (var i = 0; i < 200000; i++) a.push(3 * i + 1 + R(2)); for (var t = a.length - 1; t > 0; t--) { var u = R(t + 1), x = a[t]; a[t] = a[u]; a[u] = x; } return minGapSeconds(a);\n})()",
-            "mongDoi": 2
+            "mongDoi": 2,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "minGapSeconds",
+          "kieu": "(int[] starts) -> int",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int minGapSeconds(int[] starts) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def minGapSeconds(self, starts: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -420,7 +505,28 @@
               "A1-0042",
               "A1-0003",
               "B7-0100"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "A1-0042",
+                  "C2-0007",
+                  "B7-0100",
+                  "A1-0003"
+                ],
+                [
+                  "C2",
+                  "A1",
+                  "B7"
+                ]
+              ],
+              "mong": [
+                "C2-0007",
+                "A1-0042",
+                "A1-0003",
+                "B7-0100"
+              ]
+            }
           },
           {
             "moTa": {
@@ -432,7 +538,24 @@
               "A1-0002",
               "Z9-0001",
               "Q0-0003"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "Z9-0001",
+                  "A1-0002",
+                  "Q0-0003"
+                ],
+                [
+                  "A1"
+                ]
+              ],
+              "mong": [
+                "A1-0002",
+                "Z9-0001",
+                "Q0-0003"
+              ]
+            }
           },
           {
             "moTa": {
@@ -440,7 +563,16 @@
               "vi": "Ca 3"
             },
             "goi": "pickingOrder([], [\"A1\"])",
-            "mongDoi": []
+            "mongDoi": [],
+            "du": {
+              "args": [
+                [],
+                [
+                  "A1"
+                ]
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -453,7 +585,25 @@
               "B10-0001",
               "B10-0003"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "B10-0001",
+                  "B1-0002",
+                  "B10-0003"
+                ],
+                [
+                  "B1",
+                  "B10"
+                ]
+              ],
+              "mong": [
+                "B1-0002",
+                "B10-0001",
+                "B10-0003"
+              ]
+            }
           },
           {
             "moTa": {
@@ -465,7 +615,20 @@
               "A1-0001",
               "A1-0002"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "A1-0001",
+                  "A1-0002"
+                ],
+                []
+              ],
+              "mong": [
+                "A1-0001",
+                "A1-0002"
+              ]
+            }
           },
           {
             "moTa": {
@@ -481,7 +644,32 @@
               "D4-0003",
               "X1-0004"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "D4-0001",
+                  "C3-0002",
+                  "D4-0003",
+                  "X1-0004",
+                  "C3-0005",
+                  "A2-0006"
+                ],
+                [
+                  "A2",
+                  "C3",
+                  "D4"
+                ]
+              ],
+              "mong": [
+                "A2-0006",
+                "C3-0002",
+                "C3-0005",
+                "D4-0001",
+                "D4-0003",
+                "X1-0004"
+              ]
+            }
           },
           {
             "moTa": {
@@ -500,9 +688,25 @@
                 "R5024-199669",
                 "R5044-199767"
               ]
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "pickingOrder",
+          "kieu": "(string[] items, string[] aisleOrder) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] pickingOrder(String[] items, String[] aisleOrder) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def pickingOrder(self, items: List[str], aisleOrder: List[str]) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -600,7 +804,24 @@
             "mongDoi": [
               "swp391",
               "fap"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "SWP391",
+                  "fap",
+                  " swp391 ",
+                  "FAP",
+                  "swp391",
+                  "lms"
+                ],
+                2
+              ],
+              "mong": [
+                "swp391",
+                "fap"
+              ]
+            }
           },
           {
             "moTa": {
@@ -612,7 +833,24 @@
               "dbi202",
               "prj301",
               "csd201"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "prj301",
+                  "dbi202",
+                  "csd201",
+                  "dbi202",
+                  "prj301"
+                ],
+                3
+              ],
+              "mong": [
+                "dbi202",
+                "prj301",
+                "csd201"
+              ]
+            }
           },
           {
             "moTa": {
@@ -623,7 +861,20 @@
             "mongDoi": [
               "a",
               "b"
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  "a",
+                  "b"
+                ],
+                5
+              ],
+              "mong": [
+                "a",
+                "b"
+              ]
+            }
           },
           {
             "moTa": {
@@ -634,7 +885,21 @@
             "mongDoi": [
               "ojt"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "   ",
+                  "",
+                  "ojt",
+                  " "
+                ],
+                2
+              ],
+              "mong": [
+                "ojt"
+              ]
+            }
           },
           {
             "moTa": {
@@ -643,7 +908,14 @@
             },
             "goi": "topKeywords([], 3)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                3
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -656,7 +928,24 @@
               "zalo",
               "banana"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "Zalo",
+                  "apple",
+                  "zalo",
+                  "Apple",
+                  "banana"
+                ],
+                3
+              ],
+              "mong": [
+                "apple",
+                "zalo",
+                "banana"
+              ]
+            }
           },
           {
             "moTa": {
@@ -668,7 +957,24 @@
               "c",
               "c#"
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  "c#",
+                  "c++",
+                  "c",
+                  "c++",
+                  "c#",
+                  "c"
+                ],
+                2
+              ],
+              "mong": [
+                "c",
+                "c#"
+              ]
+            }
           },
           {
             "moTa": {
@@ -682,9 +988,25 @@
               "kw16",
               "kw13",
               "kw36"
-            ]
+            ],
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "topKeywords",
+          "kieu": "(string[] searches, int k) -> string[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public String[] topKeywords(String[] searches, int k) {\n        // Write your solution here\n        return new String[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def topKeywords(self, searches: List[str], k: int) -> List[str]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

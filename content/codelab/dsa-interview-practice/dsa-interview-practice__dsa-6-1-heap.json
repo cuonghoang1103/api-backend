@@ -73,7 +73,24 @@
               58900,
               59800,
               60500
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  61200,
+                  59800,
+                  60500,
+                  58900,
+                  62000
+                ],
+                3
+              ],
+              "mong": [
+                58900,
+                59800,
+                60500
+              ]
+            }
           },
           {
             "moTa": {
@@ -84,7 +101,22 @@
             "mongDoi": [
               8000,
               9000
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  9000,
+                  10000,
+                  9500,
+                  8000
+                ],
+                2
+              ],
+              "mong": [
+                8000,
+                9000
+              ]
+            }
           },
           {
             "moTa": {
@@ -95,7 +127,20 @@
             "mongDoi": [
               65000,
               70000
-            ]
+            ],
+            "du": {
+              "args": [
+                [
+                  70000,
+                  65000
+                ],
+                5
+              ],
+              "mong": [
+                65000,
+                70000
+              ]
+            }
           },
           {
             "moTa": {
@@ -104,7 +149,14 @@
             },
             "goi": "fastestLaps([], 3)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [],
+                3
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -113,7 +165,18 @@
             },
             "goi": "fastestLaps([5,1,4], 0)",
             "mongDoi": [],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  1,
+                  4
+                ],
+                0
+              ],
+              "mong": []
+            }
           },
           {
             "moTa": {
@@ -127,7 +190,25 @@
               7,
               7
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  7,
+                  7,
+                  3,
+                  7,
+                  3
+                ],
+                4
+              ],
+              "mong": [
+                3,
+                3,
+                7,
+                7
+              ]
+            }
           },
           {
             "moTa": {
@@ -141,7 +222,22 @@
               500,
               300
             ],
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  900,
+                  100,
+                  500,
+                  300
+                ],
+                2
+              ],
+              "mong": [
+                100,
+                300
+              ]
+            }
           },
           {
             "moTa": {
@@ -162,9 +258,25 @@
                 65002
               ],
               "sum": 5750193793
+            },
+            "du": {
+              "sinh": 1
             }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "fastestLaps",
+          "kieu": "(int[] times, int k) -> int[]",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public int[] fastestLaps(int[] times, int k) {\n        // Write your solution here\n        return new int[0];\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def fastestLaps(self, times: List[int], k: int) -> List[int]:\n        # Write your solution here\n        return []\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",
@@ -258,7 +370,18 @@
               "vi": "2+3=5, 4+5=9, 6+9=15 ⇒ 29"
             },
             "goi": "mergeLogsCost([4,3,2,6])",
-            "mongDoi": 29
+            "mongDoi": 29,
+            "du": {
+              "args": [
+                [
+                  4,
+                  3,
+                  2,
+                  6
+                ]
+              ],
+              "mong": 29
+            }
           },
           {
             "moTa": {
@@ -266,7 +389,18 @@
               "vi": "(1+1) + (1+1) + (2+2) = 8, không phải 9"
             },
             "goi": "mergeLogsCost([1,1,1,1])",
-            "mongDoi": 8
+            "mongDoi": 8,
+            "du": {
+              "args": [
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": 8
+            }
           },
           {
             "moTa": {
@@ -274,7 +408,15 @@
               "vi": "Ca 3"
             },
             "goi": "mergeLogsCost([42])",
-            "mongDoi": 0
+            "mongDoi": 0,
+            "du": {
+              "args": [
+                [
+                  42
+                ]
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -283,7 +425,13 @@
             },
             "goi": "mergeLogsCost([])",
             "mongDoi": 0,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                []
+              ],
+              "mong": 0
+            }
           },
           {
             "moTa": {
@@ -292,7 +440,16 @@
             },
             "goi": "mergeLogsCost([5,5])",
             "mongDoi": 10,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  5,
+                  5
+                ]
+              ],
+              "mong": 10
+            }
           },
           {
             "moTa": {
@@ -301,7 +458,20 @@
             },
             "goi": "mergeLogsCost([10,1,1,1,1,1])",
             "mongDoi": 27,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  10,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "mong": 27
+            }
           },
           {
             "moTa": {
@@ -310,7 +480,22 @@
             },
             "goi": "mergeLogsCost([20,4,8,2,1,7,3,9])",
             "mongDoi": 141,
-            "an": true
+            "an": true,
+            "du": {
+              "args": [
+                [
+                  20,
+                  4,
+                  8,
+                  2,
+                  1,
+                  7,
+                  3,
+                  9
+                ]
+              ],
+              "mong": 141
+            }
           },
           {
             "moTa": {
@@ -318,9 +503,25 @@
               "vi": "Hiệu năng: 100 000 tệp (sắp lại sau mỗi lần gộp thì hết giờ)"
             },
             "goi": "(function () {\nfunction __cay(a) { if (!a.length || a[0] == null) return null; var root = { val: a[0], left: null, right: null }, q = [root], h = 0, i = 1;\n  while (i < a.length) { var n = q[h++]; if (a[i] != null) { n.left = { val: a[i], left: null, right: null }; q.push(n.left); } i++;\n    if (i < a.length && a[i] != null) { n.right = { val: a[i], left: null, right: null }; q.push(n.right); } i++; } return root; }\nfunction __raCay(r) { var out = [], q = [r], h = 0; while (h < q.length) { var n = q[h++]; if (n == null) { out.push(null); continue; } out.push(n.val); q.push(n.left == null ? null : n.left, n.right == null ? null : n.right); }\n  while (out.length && out[out.length - 1] === null) out.pop(); return out; }\nfunction __ds(a) { var head = null; for (var i = a.length - 1; i >= 0; i--) head = { val: a[i], next: head }; return head; }\nfunction __raDs(h) { var out = []; while (h && out.length < 1000000) { out.push(h.val); h = h.next; } return out; }\nvar __s = 20261115; function R(m) { __s = (__s * 48271) % 2147483647; return __s % m; }\nvar n = 100000, a = new Array(n); for (var i = 0; i < n; i++) a[i] = 1 + R(10000); return mergeLogsCost(a);\n})()",
-            "mongDoi": 8185108182
+            "mongDoi": 8185108182,
+            "du": {
+              "sinh": 1
+            }
           }
-        ]
+        ],
+        "daNgon": {
+          "phienBan": 1,
+          "ham": "mergeLogsCost",
+          "kieu": "(int[] sizes) -> long",
+          "ngon": [
+            "java",
+            "python"
+          ],
+          "khoiDau": {
+            "java": "import java.util.*;\n\nclass Solution {\n    public long mergeLogsCost(int[] sizes) {\n        // Write your solution here\n        return 0;\n    }\n}\n",
+            "python": "from typing import List, Optional\n\nclass Solution:\n    def mergeLogsCost(self, sizes: List[int]) -> int:\n        # Write your solution here\n        return 0\n"
+          }
+        }
       },
       "gradeKind": "js",
       "kind": "practice",

@@ -15,7 +15,7 @@ function busyMinutes(bookings) {
   return total;
 }
 const D1 = bai({
-  ten: 'Lab usage report: total minutes the room was booked', kho: 'EASY', phut: 15, ham: 'busyMinutes',
+  ten: 'Lab usage report: total minutes the room was booked', kho: 'EASY', phut: 15, ham: 'busyMinutes', kieu: '(int[][] bookings) -> int',
   en: `<p>Room AL-L301 is booked through an online form, and the form does not stop overlapping requests, so <code>bookings</code> is a messy list of half-open intervals <code>[start, end)</code> in minutes since the start of the semester. For the facility report, the department needs the <b>number of minutes during which the room was booked by at least one person</b>.</p>
 <p>Write <code>busyMinutes(bookings)</code> returning the total length of the union of all intervals. Overlapping minutes are counted once. Do not modify the input.</p>`,
   vi: `<p>Phòng AL-L301 được đặt qua một form trực tuyến, và form không chặn các yêu cầu chồng giờ, nên <code>bookings</code> là danh sách lộn xộn các khoảng nửa mở <code>[start, end)</code>, tính bằng phút kể từ đầu học kỳ. Để làm báo cáo cơ sở vật chất, khoa cần <b>số phút mà phòng có ít nhất một người đặt</b>.</p>
@@ -153,7 +153,7 @@ function maxProctored(sessions, k) {
   return count;
 }
 const D3 = bai({
-  ten: 'Online exam proctoring: supervise as many sessions as possible', kho: 'HARD', phut: 35, ham: 'maxProctored',
+  ten: 'Online exam proctoring: supervise as many sessions as possible', kho: 'HARD', phut: 35, ham: 'maxProctored', kieu: '(int[][] sessions, int k) -> int',
   en: `<p>During the FE week the testing centre runs many online exam sessions; session <code>i</code> is the half-open interval <code>sessions[i] = [start, end)</code> in minutes. There are <code>k</code> proctors. A proctor watches <b>one whole session at a time</b> and can start a new one at the minute the previous one ends. A session is valid only if one proctor watches it from start to end.</p>
 <p>Write <code>maxProctored(sessions, k)</code> returning the maximum number of sessions that can be fully proctored.</p>`,
   vi: `<p>Trong tuần thi FE, trung tâm khảo thí chạy nhiều ca thi trực tuyến; ca <code>i</code> là khoảng nửa mở <code>sessions[i] = [start, end)</code> tính bằng phút. Có <code>k</code> giám thị. Một giám thị coi <b>trọn một ca tại một thời điểm</b> và có thể bắt đầu ca mới đúng phút ca trước kết thúc. Một ca chỉ hợp lệ nếu có một giám thị coi từ đầu tới cuối.</p>

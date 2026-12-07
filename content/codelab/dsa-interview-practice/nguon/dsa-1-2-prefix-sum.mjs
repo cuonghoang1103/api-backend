@@ -11,7 +11,7 @@ function absencesInRange(log, queries) {
   return queries.map(function (q) { return pre[q[1] + 1] - pre[q[0]]; });
 }
 const P1 = bai({
-  ten: 'Attendance log: absences in any range of slots', kho: 'EASY', phut: 10, ham: 'absencesInRange',
+  ten: 'Attendance log: absences in any range of slots', kho: 'EASY', phut: 10, ham: 'absencesInRange', kieu: '(string log, int[][] queries) -> int[]',
   en: `<p>FPT's attendance system stores one character per class slot for a student across the whole semester: <code>'P'</code> present, <code>'A'</code> absent, <code>'L'</code> late. The academic office then fires many questions like "how many absences between slot 12 and slot 40?" (both ends included).</p>
 <p>Write <code>absencesInRange(log, queries)</code> where <code>queries[i] = [l, r]</code>, returning an array with the number of <code>'A'</code> in <code>log[l..r]</code> for every query, in order.</p>`,
   vi: `<p>Hệ thống điểm danh của FPT lưu mỗi slot học một ký tự cho một sinh viên suốt học kỳ: <code>'P'</code> có mặt, <code>'A'</code> vắng, <code>'L'</code> đi muộn. Phòng đào tạo bắn rất nhiều câu hỏi kiểu "từ slot 12 tới slot 40 vắng bao nhiêu buổi?" (tính cả hai đầu).</p>
@@ -74,7 +74,7 @@ function peakOccupancy(bookings, hours) {
   return [best, at];
 }
 const P2 = bai({
-  ten: 'Lab booking: the busiest hour of the week', kho: 'MEDIUM', phut: 15, ham: 'peakOccupancy',
+  ten: 'Lab booking: the busiest hour of the week', kho: 'MEDIUM', phut: 15, ham: 'peakOccupancy', kieu: '(int[][] bookings, int hours) -> int[]',
   en: `<p>The lab booking system of building Alpha stores bookings as <code>[start, end, seats]</code>: the group uses <code>seats</code> seats during every hour <code>h</code> with <code>start ≤ h &lt; end</code> (hours are numbered from 0 at Monday 00:00; the end hour is free again). The facilities team wants the peak load to decide whether to open a second room.</p>
 <p>Write <code>peakOccupancy(bookings, hours)</code> returning <code>[peak, hour]</code>: the maximum total seats in use during any hour <code>0 ≤ h &lt; hours</code>, and the <b>earliest</b> hour where that peak happens. If nothing is ever booked, return <code>[0, 0]</code>.</p>`,
   vi: `<p>Hệ thống đặt phòng lab toà Alpha lưu mỗi lượt đặt dạng <code>[start, end, seats]</code>: nhóm dùng <code>seats</code> chỗ trong mọi giờ <code>h</code> với <code>start ≤ h &lt; end</code> (giờ đánh số từ 0 lúc 00:00 thứ Hai; giờ end đã trống lại). Đội cơ sở vật chất cần biết tải đỉnh để quyết định có mở phòng thứ hai không.</p>
@@ -141,7 +141,7 @@ function longestBreakEven(net) {
   return bestLen === 0 ? [] : [bestStart, bestStart + bestLen - 1];
 }
 const P3 = bai({
-  ten: 'Shop ledger: the longest break-even period', kho: 'MEDIUM', phut: 20, ham: 'longestBreakEven',
+  ten: 'Shop ledger: the longest break-even period', kho: 'MEDIUM', phut: 20, ham: 'longestBreakEven', kieu: '(int[] net) -> int[]',
   en: `<p>A small shop near campus logs its daily <b>net</b> result <code>net[i]</code> (profit positive, loss negative, in thousand VND). The owner asks: what is the longest run of consecutive days whose results add up to <b>exactly 0</b> — a period where the shop "only broke even"?</p>
 <p>Write <code>longestBreakEven(net)</code> returning <code>[start, end]</code> (inclusive day indexes) of the longest such run. If several runs have the same maximum length, return the one that starts earliest. If no run sums to 0, return <code>[]</code>.</p>`,
   vi: `<p>Một quán nhỏ gần trường ghi kết quả <b>ròng</b> mỗi ngày <code>net[i]</code> (lãi dương, lỗ âm, nghìn đồng). Chủ quán hỏi: chuỗi ngày liên tiếp dài nhất có tổng kết quả <b>đúng bằng 0</b> — giai đoạn quán "chỉ hoà vốn" — là chuỗi nào?</p>
@@ -207,7 +207,7 @@ function longestEvenWindow(log) {
   return best;
 }
 const P4 = bai({
-  ten: 'Equipment desk: the longest window where every item was borrowed an even number of times', kho: 'HARD', phut: 25, ham: 'longestEvenWindow',
+  ten: 'Equipment desk: the longest window where every item was borrowed an even number of times', kho: 'HARD', phut: 25, ham: 'longestEvenWindow', kieu: '(string log) -> int',
   en: `<p>The equipment desk of the IoT lab lends five kinds of items, logged by one letter each: <code>A</code> Arduino kit, <code>B</code> breadboard, <code>C</code> camera module, <code>D</code> DHT sensor, <code>E</code> ESP32. Other characters in the log (<code>x</code> for "desk closed", <code>-</code> for "returned") are noise and do not count. The auditor suspects items are being borrowed in pairs and wants the length of the longest contiguous part of the log in which <b>each of A, B, C, D, E appears an even number of times</b> (zero counts as even).</p>
 <p>Write <code>longestEvenWindow(log)</code> returning that length (0 if no such non-empty window exists).</p>`,
   vi: `<p>Quầy thiết bị của phòng lab IoT cho mượn năm loại đồ, mỗi loại ghi bằng một chữ cái: <code>A</code> bộ Arduino, <code>B</code> breadboard, <code>C</code> module camera, <code>D</code> cảm biến DHT, <code>E</code> ESP32. Các ký tự khác trong log (<code>x</code> là "quầy đóng", <code>-</code> là "đã trả") là nhiễu, không tính. Người kiểm toán nghi đồ bị mượn theo cặp và muốn biết độ dài đoạn log liên tiếp dài nhất trong đó <b>mỗi chữ A, B, C, D, E xuất hiện một số CHẴN lần</b> (0 lần cũng là chẵn).</p>

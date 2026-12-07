@@ -18,7 +18,7 @@ function maxPortion(bags, students) {
   return lo - 1; // 0 when even 1-gram portions are not enough
 }
 const D1 = bai({
-  ten: 'Volunteer kitchen: the biggest equal portion for everyone', kho: 'EASY', phut: 20, ham: 'maxPortion',
+  ten: 'Volunteer kitchen: the biggest equal portion for everyone', kho: 'EASY', phut: 20, ham: 'maxPortion', kieu: '(int[] bags, long students) -> int',
   en: `<p>The student union's charity kitchen received bags of rice of different weights, <code>bags[i]</code> grams. Every one of the <code>students</code> volunteers' families must receive <b>one portion of the same weight</b> <code>x</code> (a whole number of grams). A portion has to come from a single bag — you cannot combine two half-empty bags — and leftovers smaller than <code>x</code> stay in the kitchen.</p>
 <p>Write <code>maxPortion(bags, students)</code> returning the largest possible <code>x</code>, or <code>0</code> if even 1-gram portions are not enough.</p>`,
   vi: `<p>Bếp từ thiện của hội sinh viên nhận các bao gạo nặng khác nhau, <code>bags[i]</code> gam. Mỗi gia đình trong số <code>students</code> gia đình được nhận <b>một phần cùng khối lượng</b> <code>x</code> (số gam nguyên). Một phần phải lấy từ một bao duy nhất — không được gộp hai bao vơi — và phần dư nhỏ hơn <code>x</code> ở lại bếp.</p>
@@ -86,7 +86,7 @@ function shortestLongestSegment(lengths, maxCuts) {
   return lo;
 }
 const D2 = bai({
-  ten: 'Lecture videos: cut so the longest segment is as short as possible', kho: 'MEDIUM', phut: 25, ham: 'shortestLongestSegment',
+  ten: 'Lecture videos: cut so the longest segment is as short as possible', kho: 'MEDIUM', phut: 25, ham: 'shortestLongestSegment', kieu: '(int[] lengths, int maxCuts) -> int',
   en: `<p>The course team uploads recorded lectures to a platform that works best with short segments. <code>lengths[i]</code> is the length of video <code>i</code> in seconds. The editor can make at most <code>maxCuts</code> cuts <b>in total</b>; each cut splits one segment into two at any whole second. Videos are never joined.</p>
 <p>Write <code>shortestLongestSegment(lengths, maxCuts)</code> returning the smallest possible length of the <b>longest</b> segment after cutting.</p>`,
   vi: `<p>Nhóm làm khoá học tải bài giảng quay sẵn lên một nền tảng chạy tốt nhất với đoạn ngắn. <code>lengths[i]</code> là độ dài video <code>i</code> tính bằng giây. Người dựng được cắt tối đa <code>maxCuts</code> nhát <b>tổng cộng</b>; mỗi nhát chia một đoạn thành hai ở một giây nguyên bất kỳ. Không bao giờ ghép các video với nhau.</p>
@@ -157,7 +157,7 @@ function kthSmallestGap(latencies, k) {
   return lo;
 }
 const D3 = bai({
-  ten: 'Network lab: the k-th smallest latency gap between two PCs', kho: 'HARD', phut: 35, ham: 'kthSmallestGap',
+  ten: 'Network lab: the k-th smallest latency gap between two PCs', kho: 'HARD', phut: 35, ham: 'kthSmallestGap', kieu: '(int[] latencies, long k) -> int',
   en: `<p>The networking lab measured the ping latency of every PC to the gateway, <code>latencies[i]</code> in microseconds. To pick a threshold for "these two PCs behave alike", the instructor wants the <code>k</code>-th smallest value among the gaps <code>|latencies[i] − latencies[j]|</code> over all pairs <code>i &lt; j</code> (1-indexed, gaps counted with multiplicity).</p>
 <p>Write <code>kthSmallestGap(latencies, k)</code>. With 100 000 PCs there are about 5·10⁹ pairs — you cannot list them.</p>`,
   vi: `<p>Phòng lab mạng đo độ trễ ping của mọi máy tới gateway, <code>latencies[i]</code> micro giây. Để chọn ngưỡng "hai máy này giống nhau", giảng viên muốn giá trị nhỏ thứ <code>k</code> trong các khoảng cách <code>|latencies[i] − latencies[j]|</code> của mọi cặp <code>i &lt; j</code> (đếm từ 1, khoảng cách trùng được đếm đủ lần).</p>

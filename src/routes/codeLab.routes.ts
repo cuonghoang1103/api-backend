@@ -38,6 +38,7 @@ import type { ApiResponse } from '../types/index.js';
 import rateLimit from 'express-rate-limit';
 import * as codeLab from '../services/codeLab.service.js';
 import * as luotNop from '../services/codeLab.submission.service.js';
+import * as phongVan from '../services/codeLab.phongVan.service.js';
 import { isSafeSlug } from '../services/codeLab.practice.js';
 import * as explainService from '../services/codeLab.explain.service.js';
 import * as coachService from '../services/codeLab.coach.service.js';
@@ -161,6 +162,18 @@ router.get('/catalog', optionalAuth, async (req, res: Response<ApiResponse>, nex
     ]);
     res.set('Cache-Control', userId || admin ? 'private, no-store' : 'public, max-age=60, stale-while-revalidate=300');
     res.json({ success: true, data: { catalog, mine } });
+  } catch (e) { next(e); }
+});
+
+// GET /phong-van — khu "Luyện phỏng vấn" kiểu LeetCode (07/12/2026): mọi đề thuật toán + dạng bài + tỉ lệ đạt
+// + bài mỗi ngày; đăng nhập ⇒ kèm `me` (trạng thái từng đề, streak, lịch 12 tuần). Không bảng mới.
+router.get('/phong-van', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    const userId = req.user?.userId ?? null;
+    const admin = isEditor(req);
+    const data = await phongVan.getPhongVan({ userId, admin });
+    res.set('Cache-Control', userId || admin ? 'private, no-store' : 'public, max-age=60, stale-while-revalidate=300');
+    res.json({ success: true, data });
   } catch (e) { next(e); }
 });
 

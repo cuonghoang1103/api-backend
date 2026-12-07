@@ -35,6 +35,7 @@ import type {
   IncidentListResponse,
   IncidentDetail,
   IncidentComment,
+  PvGoi,
 } from '@/types/code-lab';
 import type { Diem, KetQuaKiem, TestsJson } from '@/components/code-lab/cham/kieu';
 import type { DocBlock } from '@/types/exp-hub';
@@ -74,6 +75,8 @@ export const codeLabApi = {
 
   // ─── Máy chấm + lượt nộp (đợt Academy 28/10/2026) ───
   /** Lối vào trang chủ: Môn học (Academy) + Khoá học (Courses); `mine` = tiến độ theo track khi đăng nhập. */
+  /** Khu "Luyện phỏng vấn" kiểu LeetCode: mọi đề thuật toán + dạng + bài mỗi ngày (+ `me` khi đăng nhập). */
+  getPhongVan: () => api.get<Ok<PvGoi>>(`${BASE}/phong-van`),
   getCatalog: () => api.get<Ok<{ catalog: CodeCatalogEntry[]; mine: Record<number, { solved: number; inProgress: number }> | null }>>(`${BASE}/catalog`),
   /** Bộ kiểm ĐỦ (cả kiểm ẩn) — chỉ gọi khi Nộp. */
   getSubmitTests: (exerciseId: number) =>

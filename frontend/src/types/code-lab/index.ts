@@ -176,6 +176,40 @@ export interface CodeCatalogEntry {
   };
 }
 
+// ─── Luyện phỏng vấn kiểu LeetCode (07/12/2026) — GET /code-lab/phong-van ───
+export interface PvDe {
+  id: number;
+  slug: string;
+  title: string;
+  trackSlug: string;
+  moduleId: number;
+  difficulty: CodeDifficulty;
+  minutes: number | null;
+  points: number;
+  kind: string;
+  /** Có máy chấm trên web; false = tự chấm trên máy (manual). */
+  graded: boolean;
+  solveCount: number;
+  /** % lượt nộp đạt (mọi người); chưa ai nộp ⇒ null. */
+  acceptance: number | null;
+  submissions: number;
+}
+export interface PvCuaToi {
+  status: Record<number, { s: 'SOLVED' | 'IN_PROGRESS'; n: number; solvedAt: string | null }>;
+  streak: { hienTai: number; daiNhat: number; homNayXong: boolean };
+  hoatDong: Record<string, { nop: number; dat: number }>;
+  tuNgay: string;
+  tongNop: number;
+}
+export interface PvGoi {
+  homNay: string;
+  tracks: Array<{ id: number; slug: string; name: string; color: string | null; language: string }>;
+  patterns: Array<{ id: number; trackSlug: string; slug: string; name: string; sortOrder: number }>;
+  problems: PvDe[];
+  daily: number | null;
+  me: PvCuaToi | null;
+}
+
 export interface CodeProgress {
   id: number;
   userId: number;

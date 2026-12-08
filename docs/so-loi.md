@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — Nhạc — `GET /music/admin/tracks` và `POST /music/admin/youtube-import` mở cho MỌI tài khoản
+- **Triệu chứng:** soát quyền trang Nhạc: hai tuyến mang tiền tố `/admin/` nhưng tài khoản thường gọi được — đọc cả bài đã ẩn (`includeInactive=true`) và thêm bài vào thư viện dùng chung (tiêu luôn hạn mức YouTube Data API).
+- **Nguyên nhân:** `src/routes/music.routes.ts:227` (`/admin/tracks`) và `:1393` (`/admin/youtube-import`) chỉ có `authenticate`, thiếu `requireRole('ADMIN')` — chỉ trang `/admin/music` gọi nên "ẩn nút" là lớp chặn duy nhất.
+- **Cách sửa:** thêm `requireRole('ADMIN')` (kèm step-up MFA admin) cho cả hai; test HTTP+DB `src/routes/music.admin.db.test.ts` phủ 7 tuyến admin nhạc (khách 401 · thường 403 · admin chưa xác minh MFA 403 · admin chạy; yt-dlp/YouTube/DNS giả, R2 sandbox).
+- **Ảnh hưởng:** chưa thấy dấu hiệu bị lạm dụng; web `/music` và app desktop không gọi hai tuyến này nên không ai mất chức năng.
+- **Bài học:** tiền tố `/admin/` trong đường dẫn KHÔNG phải quyền — mỗi tuyến tự gắn `requireRole`; thêm tuyến admin mới ⇒ thêm luôn một dòng vào test quyền.
+
 ### 08/12/2026 — Render máy nhà — `cp -r` vào thư mục RỖNG có sẵn lồng ảnh thành `slides/slides` ⇒ prisma-7-2 LOI 404
 - **Triệu chứng:** `prisma-7-2` LOI 2 lần, log Remotion `public/bai/prisma-7-2/slides/001.webp` 404; soát ra 743 tập có `slides/slides` (hoặc `anh/anh`) với cấp trên rỗng.
 - **Nguyên nhân:** `~/vbg-dp/dieu-phoi-linux/render.sh:99` bù slide từ Kioxia khi `public/bai/<id>/<b>` rỗng bằng `cp -r "$sub" "public/bai/$id/$b"` — đích ĐÃ tồn tại (rỗng) nên `cp -r` chép VÀO trong, thành `<b>/<b>`.

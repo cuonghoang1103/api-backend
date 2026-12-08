@@ -223,10 +223,14 @@ router.get(
 
 // ════════════════════════════════════════════════════════════════
 // GET /api/v1/music/admin/tracks
+// ⛔ CHỈ ADMIN (+ step-up MFA qua requireRole) từ 08/12/2026 — trước đó chỉ
+// `authenticate` ⇒ mọi tài khoản đọc được cả bài đã ẩn (`includeInactive=true`).
+// Người gọi duy nhất: trang /admin/music.
 // ════════════════════════════════════════════════════════════════
 router.get(
   '/admin/tracks',
   authenticate,
+  requireRole('ADMIN'),
   async (req: any, res: Response<ApiResponse>, next) => {
     try {
       const result = await musicService.getAdminTracks({
@@ -1389,10 +1393,14 @@ router.put(
 // ════════════════════════════════════════════════════════════════
 // POST /api/v1/music/admin/youtube-import
 // Import a track from YouTube URL (video URL + thumbnail)
+// ⛔ CHỈ ADMIN (+ step-up MFA qua requireRole) từ 08/12/2026 — trước đó chỉ
+// `authenticate` ⇒ mọi tài khoản thêm được bài vào thư viện chung bằng tuyến "admin"
+// (và tiêu hạn mức YouTube Data API). Người gọi duy nhất: trang /admin/music.
 // ════════════════════════════════════════════════════════════════
 router.post(
   '/admin/youtube-import',
   authenticate,
+  requireRole('ADMIN'),
   async (req: any, res: Response<ApiResponse>, next) => {
     try {
       const { url, title, artist } = req.body as {

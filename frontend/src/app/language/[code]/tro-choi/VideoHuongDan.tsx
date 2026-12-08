@@ -8,8 +8,9 @@ import s from './trochoi.module.css';
  * ▶ Video hướng dẫn chơi ~30 giây (08/12/2026) — người mới "đọc cách chơi không hiểu và lười".
  * Cùng tệp với app iOS (`VideoHuongDanGameCTL.swift`): quay cảnh chơi thật, phụ đề tiếng Việt, giọng đọc cuong8, mỗi ngôn ngữ một bản.
  * Dựng lại video ⇒ tải lên dưới PHIÊN BẢN mới (CDN giữ bản cũ của khoá bị ghi đè) rồi đổi `PHIEN_BAN` ở cả hai nơi.
+ * ⚠️ Cloudflare giữ cả 404: mở URL TRƯỚC khi tải lên ⇒ edge nhớ 404 hàng giờ (v1 dính 08/12) ⇒ tải lên trước, mở sau.
  */
-const PHIEN_BAN = 'v1';
+const PHIEN_BAN = 'v2';
 /** Trò của web đã có video (Đối Đáp chỉ có trên web, chưa quay). */
 const CO_VIDEO = new Set(['cau-chu', 'tai-thinh']);
 const KHOA_DA_GOI_Y = 'ctl.web.troChoi.daGoiYVideo';

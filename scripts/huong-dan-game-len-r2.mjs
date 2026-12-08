@@ -6,6 +6,8 @@
  *
  * App iOS (`VideoHuongDanGameCTL.swift`) và web (`tro-choi/VideoHuongDan.tsx`) đọc cùng khoá này. Dựng lại video ⇒ dùng
  * PHIÊN BẢN mới (--ban v2) rồi đổi hằng phiên bản ở hai nơi — Cloudflare giữ bản cũ của khoá bị ghi đè.
+ * ⚠️ Cloudflare nhớ cả 404 (cf-cache-status HIT): ai mở URL trước lúc tải lên ⇒ khoá đó trả 404 hàng giờ dù HEAD báo 200 —
+ * 08/12/2026 dính ở v1 ⇒ lên v2. Script kiểm bằng GET (không chỉ HEAD). Tải lên TRƯỚC, mở URL SAU.
  * Chạy lại an toàn: đối tượng đã có cùng kích thước thì bỏ qua. In URL công khai + mã HTTP kiểm lại.
  */
 import { S3Client, PutObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
@@ -42,6 +44,8 @@ for (const f of tep) {
     }));
   }
   const url = `${goc}/${key}`;
-  const r = await fetch(url, { method: 'HEAD' });
-  console.log(`${co ? '=' : '↑'} ${url}  ${(body.length / 1e6).toFixed(2)} MB  HTTP ${r.status} ${r.headers.get('content-type') ?? ''}`);
+  const r = await fetch(url);
+  const nhan = Buffer.from(await r.arrayBuffer());
+  const khop = r.ok && nhan.equals(body);
+  console.log(`${co ? '=' : '↑'} ${url}  ${(body.length / 1e6).toFixed(2)} MB  HTTP ${r.status} ${khop ? '✓ đúng byte' : '✗ CDN trả khác tệp (404 bị nhớ?) — dùng --ban mới'}`);
 }

@@ -7,6 +7,7 @@ import type { Voice } from '@/components/sach-hoc/types';
 import { useLangUser } from '@/components/language/primitives';
 import { HuyHieuGau, TaiGau, XeMayChayNgang, skinTheoNgonNgu } from '@/components/linh-vat';
 import Gau from './Gau';
+import { NutVideoHuongDan } from './VideoHuongDan';
 import {
   TEN_HOP, TEN_NN, TEN_PHU, anhTu, congXu, danhDauHomNay, demSoNho, docKyLuc, docLuaChon, docSoNho, dongBoSoNho, ghiKyLuc,
   ghiLuaChon, guiDiem, taiXepHang, tachFuri, xuCuaVan,
@@ -179,6 +180,7 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
       </div>
 
       <div className={s.sanhLuoi}>
+        <NutVideoHuongDan ma={game.ma} ten={game.ten} nn={nn} />
         <section className={s.the}>
           <h3 className={s.h3}>1 · Chọn bộ {game.donVi} <span className={s.mo}>(chạm để bật/tắt)</span></h3>
           {loi && <p className={s.canhBao}>{loi}</p>}

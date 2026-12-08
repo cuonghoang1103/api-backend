@@ -95,6 +95,28 @@
 .sanhTen .khauHieu { color: rgba(255, 255, 255, 0.92); }
 .sanhLuoi { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: 16px; }
 .theHuongDan { grid-column: 1 / -1; }
+/* ▶ Video hướng dẫn 30 giây (08/12/2026) — thẻ ở đầu sảnh + hộp xem. Hai theme đi theo token --lh-*. */
+.theVideo {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer; font: inherit;
+  background: var(--lh-surface); color: var(--lh-ink); border: 1.5px solid color-mix(in srgb, var(--c1) 40%, var(--lh-line));
+  border-radius: 20px; padding: 14px 16px; box-shadow: var(--lh-shadow); transition: transform 0.12s, border-color 0.12s;
+}
+.theVideo:hover { border-color: var(--c1); transform: translateY(-1px); }
+.theVideoMoi { background: color-mix(in srgb, var(--c1) 10%, var(--lh-surface)); border-color: var(--c1); }
+.theVideoNut {
+  flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 18px; padding-left: 3px;
+  background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 6px 14px -6px var(--c2);
+}
+.theVideoChu { display: flex; flex-direction: column; gap: 2px; }
+.theVideoChu b { font-size: 16px; font-weight: 800; }
+.theVideoChu small { font-size: 13px; color: var(--lh-ink-3); }
+.hopVideoNen { position: fixed; inset: 0; z-index: 1000; background: rgba(10, 11, 14, 0.72); display: grid; place-items: center; padding: 16px; }
+.hopVideo {
+  background: var(--lh-surface); color: var(--lh-ink); border: 1px solid var(--lh-line); border-radius: 22px; padding: 12px;
+  width: min(440px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; gap: 10px;
+}
+.hopVideoDau { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; }
+.hopVideoPhim { width: 100%; max-height: calc(100vh - 120px); aspect-ratio: 540 / 1174; object-fit: contain; background: #000; border-radius: 16px; }
 @media (max-width: 800px) { .sanhLuoi { grid-template-columns: 1fr; } }
 
 .dayBai { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; margin-bottom: 12px; }

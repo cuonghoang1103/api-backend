@@ -48,11 +48,13 @@ export const GIONG = {
   'ie-nam': 'en-GB-Wavenet-D',
   // Khoá tiếng Nhật (Dekiru, JPD113/123) dùng chung đường này.
   'ja-nu': 'ja-JP-Wavenet-A',
-  'ja-nam': 'ja-JP-Wavenet-C',
+  // 08/12/2026: user ghét giọng nam máy Keita/Daichi (và WaveNet nam) — 'tự đổi sang giọng robot nam' ở vai nam của hội thoại.
+  // Vai nam tiếng Nhật nay đọc bằng giọng NỮ tự nhiên khác giọng vai nữ (vẫn phân biệt được hai người); mã giữ nguyên.
+  'ja-nam': 'ja-JP-Wavenet-B',
   // Giọng THỨ HAI cùng giới (09/11/2026): hội thoại/bài nghe có 2 người cùng giới (マルコ + ナタポン…) từng
   // đọc chung một giọng ⇒ không biết ai nói. Trang tự gán người thứ hai sang ja2-* (sach-hoc/Blocks2 tachGiong).
   'ja2-nu': 'ja-JP-Wavenet-B',
-  'ja2-nam': 'ja-JP-Wavenet-D',
+  'ja2-nam': 'ja-JP-Wavenet-A',
   // Khoá JP/CH (05/10/2026): tiếng Trung phổ thông.
   'zh-nu': 'cmn-CN-Wavenet-A',
   'zh-nam': 'cmn-CN-Wavenet-B',
@@ -76,9 +78,9 @@ const GIONG_AZURE: Record<Giong, string> = {
   'ie-nu': 'en-IE-EmilyNeural',
   'ie-nam': 'en-IE-ConnorNeural',
   'ja-nu': 'ja-JP-NanamiNeural',
-  'ja-nam': 'ja-JP-KeitaNeural',
+  'ja-nam': 'ja-JP-AoiNeural', // 08/12: thay Keita (user: 'rất khó nghe, loại nó đi')
   'ja2-nu': 'ja-JP-AoiNeural',
-  'ja2-nam': 'ja-JP-DaichiNeural',
+  'ja2-nam': 'ja-JP-NanamiNeural', // 08/12: thay Daichi
   'zh-nu': 'zh-CN-XiaoxiaoNeural',
   'zh-nam': 'zh-CN-YunxiNeural',
   dan: 'en-GB-LibbyNeural',
@@ -184,7 +186,9 @@ export async function docTo(userId: number | string, b: { text?: unknown; giong?
   const toc = Math.min(1.2, Math.max(0.6, Number(b.toc) || 0.95));
   const danhVan = b.kieu === 'danhvan';
 
-  const bam = crypto.createHash('sha1').update(`${giong}|${toc}|${danhVan ? 'dv' : 'tt'}|${text}`).digest('hex');
+  // 08/12: vai nam tiếng Nhật đổi giọng ⇒ băm KHÁC (thêm '|v2') để không phát lại file Keita/Daichi đã lưu trên R2.
+  const doiGiong = giong === 'ja-nam' || giong === 'ja2-nam' ? '|v2' : '';
+  const bam = crypto.createHash('sha1').update(`${giong}${doiGiong}|${toc}|${danhVan ? 'dv' : 'tt'}|${text}`).digest('hex');
 
   // 1. Azure — thư mục riêng `az-…` để không lẫn với file WaveNet/Google Dịch cũ.
   if (process.env.AZURE_SPEECH_KEY) {

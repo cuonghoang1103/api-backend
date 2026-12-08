@@ -52,7 +52,7 @@ test('SSML giọng Việt bản xứ: phần Việt = Hoài My, phần ngoại n
 test('giọng ngoại ngữ người học chọn (app CT Language): chỉ nhận mã đúng ngôn ngữ, sai ⇒ giữ giọng mặc định', () => {
   assert.equal(azureNgoai('us-nam', 'en'), 'en-US-AndrewNeural');
   assert.equal(azureNgoai('au-nu', 'en'), 'en-AU-NatashaNeural');
-  assert.equal(azureNgoai('ja2-nam', 'ja'), 'ja-JP-DaichiNeural');
+  assert.equal(azureNgoai('ja2-nam', 'ja'), 'ja-JP-NanamiNeural');
   assert.equal(azureNgoai('zh-nam', 'zh'), 'zh-CN-YunxiNeural');
   for (const [g, nn] of [['ja-nu', 'en'], ['us-nu', 'zh'], ['dan', 'en'], ['toString', 'en'], [undefined, 'ja'], [42, 'en']] as const)
     assert.equal(azureNgoai(g, nn), undefined, String(g));

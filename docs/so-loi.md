@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — CT Language (app + web) — "đang dùng Nanami tự đổi sang giọng robot nam" (Keita/Daichi)
+- **Triệu chứng:** user chọn giọng Nanami nhưng hội thoại/bài nghe tiếng Nhật thỉnh thoảng đọc bằng giọng nam máy rất khó nghe (Keita; người thứ hai cùng giới là Daichi) — cả app lẫn web.
+- **Nguyên nhân:** không phải "tự đổi" — vai NAM của hội thoại được gán cứng `ja-nam`/`ja2-nam` (`frontend/src/components/sach-hoc/Blocks2.tsx › useVoiceFor` + dữ liệu bài), máy chủ đổi ra `ja-JP-KeitaNeural`/`DaichiNeural` (`src/services/ielts/docTo.service.ts` GIONG_AZURE), WaveNet dự phòng cũng giọng nam; app còn cho chọn Keita/Daichi trong Giọng đọc.
+- **Cách sửa:** `ja-nam` → Aoi, `ja2-nam` → Nanami (Azure; WaveNet dự phòng sang giọng nữ), băm tệp thêm `|v2` cho hai mã này để không phát lại file cũ đã lưu R2 (51e5750ae); app bỏ Keita/Daichi khỏi danh sách (ios-app eb9af23).
+- **Ảnh hưởng:** mọi chỗ đọc tiếng Nhật vai nam (hội thoại, bài nghe, CuongMini khi chọn Keita/Daichi) nay là giọng nữ tự nhiên, vẫn khác giọng vai nữ nên phân biệt được hai người.
+- **Bài học:** "lựa chọn giọng của người dùng" phải thắng mọi giọng gán cứng theo vai — khi gán theo vai, hỏi người dùng có chấp nhận giọng đó không trước khi đưa lên.
+
 ### 08/12/2026 — Trò chuyện CuongMini (web) — thân yêu cầu ghi đè được `loiSan` (trường chỉ máy chủ được đặt)
 - **Triệu chứng:** soát khi làm "Gọi CuongMini theo bài": `POST /api/v1/ielts/ai/tro-chuyen/luong` trải nguyên JSON `trangThai` của trình duyệt vào `chayLuot` ⇒ ai cũng gửi được `loiSan` (lời đọc sẵn của giám khảo thi nói) để mượn máy đọc TTS của web đọc chữ tuỳ ý, không qua model, không ăn trần.
 - **Nguyên nhân:** `src/routes/ielts.routes.ts:201` `{ ...tt }` không lọc; tuyến app (`goiCuongMini.ts`) có xoá `loiSan` nhưng tuyến web thì không.

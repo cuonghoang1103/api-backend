@@ -42,6 +42,8 @@ import { useDuLieuTrangChu, useHocTiep, type MucHocTiep } from './useDuLieuTrang
 import ManNoiBat from './ManNoiBat';
 import { VIDEO_HAU_TRUONG } from '@/components/video/hauTruong';
 import LangPixelV2 from './LangPixelV2';
+import { DEEP_DIVES } from '../deepDivesData';
+import { getLandingCopy } from '../landingCopy';
 
 // Chỉ icon của các lộ trình tiêu biểu (tên icon đọc từ API) — không kéo cả bảng ~60 icon của `roadmap/icons.ts`.
 const ICON_LO_TRINH: Record<string, LucideIcon> = { Monitor, Server, Infinity: InfinityIcon, Layers, Sparkles, Grid3x3 };
@@ -90,6 +92,9 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
               : Array.from({ length: 4 }, (_, i) => <TheCho key={i} />)}
           </ul>
         </section>
+
+        {/* ── Ghi chép kỹ thuật (bài dài) — 08/12/2026 đưa lại: bản v2 (07/12) lỡ bỏ khu Deep Dives của trang chủ cũ */}
+        <KhuGhiChep nn={nn} locale={locale} />
 
         {/* ── Academy + Lộ trình */}
         <div className="mt-16 grid gap-5 sm:mt-20 lg:grid-cols-2">
@@ -194,6 +199,78 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
 
 const LIEN_KET_CHU =
   'ct-anim rounded-ct-xs text-ct-text-2 underline-offset-4 transition-colors duration-[120ms] hover:text-ct-text hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus';
+
+/* ───────────────────── Ghi chép kỹ thuật (Deep Dives) ───────────────────── */
+
+const CHU_GHI_CHEP = {
+  vi: {
+    tieuDe: 'Ghi chép kỹ thuật mình viết',
+    moTa: 'Mỗi bài đi hết một chủ đề, viết lại từ những gì mình đã làm thật — đọc xong là có thứ chạy được trong tay.',
+    docBai: 'Đọc bài',
+    moNoiDung: 'Mở nội dung',
+    tatCa: 'Tất cả bài viết',
+  },
+  en: {
+    tieuDe: 'Technical notes I wrote',
+    moTa: 'Each piece goes all the way through one topic, written from things I actually built — finish it and you have something working.',
+    docBai: 'Read',
+    moNoiDung: 'Open',
+    tatCa: 'All articles',
+  },
+} as const;
+
+function KhuGhiChep({ nn, locale }: { nn: NgonNgu; locale: string }) {
+  const t = CHU_GHI_CHEP[nn];
+  const copy = getLandingCopy(locale).deepDives;
+  return (
+    <section aria-labelledby="tc-ghi-chep" className="mt-16 sm:mt-20">
+      <DauKhu id="tc-ghi-chep" tieuDe={t.tieuDe} moTa={t.moTa} lienKet={{ href: '/tech-trends', nhan: t.tatCa }} />
+      <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+        {DEEP_DIVES.map((d, i) => {
+          const dich = copy.items[d.title];
+          const tieuDe = dich?.title ?? d.title;
+          const moTa = dich?.blurb ?? d.blurb;
+          const via = dich?.via ?? d.via;
+          const href = d.article ? `/tech-trends/${d.article}` : d.href!;
+          const noiBat = i === 0;
+          return (
+            <li key={d.title} className={cn('min-w-0', noiBat && 'sm:col-span-2 lg:col-span-2')}>
+              <Link href={href} className={cn(THE_BAM, 'flex h-full gap-4 p-5', noiBat ? 'flex-col sm:flex-row sm:items-start sm:p-6' : 'flex-col')}>
+                <span
+                  className={cn(
+                    'flex shrink-0 items-center justify-center rounded-ct-md border border-ct-border bg-ct-surface-2',
+                    noiBat ? 'h-14 w-14' : 'h-11 w-11',
+                  )}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- SVG tự phục vụ ở /public/logos (CSP img-src 'self') */}
+                  <img src={`/logos/${d.logo}.svg`} alt="" aria-hidden="true" className={noiBat ? 'h-8 w-8' : 'h-6 w-6'} loading="lazy" />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span
+                    className={cn(
+                      'ct-anim font-ct-heading font-semibold text-ct-text transition-colors duration-[120ms] group-hover:text-ct-accent-text',
+                      noiBat ? 'text-ct-h3' : 'text-ct-h4',
+                    )}
+                  >
+                    {tieuDe}
+                  </span>
+                  <span className={cn('mt-1.5 text-ct-sm text-ct-text-2', noiBat ? 'line-clamp-3' : 'line-clamp-2')}>{moTa}</span>
+                  <span className="mt-auto flex items-center justify-between gap-3 pt-4 text-ct-xs text-ct-text-3">
+                    <span className="truncate">{via ?? ''}</span>
+                    <span className="ct-anim inline-flex shrink-0 items-center gap-1 font-semibold text-ct-accent-text transition-transform duration-[120ms] group-hover:translate-x-0.5">
+                      {d.article ? t.docBai : t.moNoiDung}
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </span>
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
 
 /* ───────────────────────────── Hero ───────────────────────────── */
 

@@ -35,6 +35,7 @@ export default {
       ['pydantic-model', 'Request bodies with Pydantic models', 'Body request với Pydantic model', 'BaseModel định nghĩa schema · Validate lồng nhau · Lỗi 422 tự động khi sai kiểu'],
       ['response-model', 'Response models and serialization', 'Response model và serialize dữ liệu', 'response_model lọc field trả về · model_config và alias · Trả danh sách và phân trang cơ bản'],
       ['http-status', 'Status codes and raising HTTPException', 'Mã trạng thái HTTP và HTTPException', 'status_code trên route · raise HTTPException(404, …) · Chuẩn hoá response lỗi'],
+      ['openapi-versioning', 'OpenAPI in practice: the generated docs, API versioning and generating typed clients', 'OpenAPI trong thực tế: tài liệu tự sinh, đánh phiên bản API và sinh client có kiểu', 'Schema OpenAPI sinh từ type hint · Tag, mô tả, ví dụ trong docs · /v1 và /v2 chạy song song · Sinh client TypeScript cho frontend'],
     ]],
     ['Chapter 2 — Pydantic v2 in depth', 'Chương 2 — Pydantic v2 đào sâu', 'Validate, transform và serialize dữ liệu chính xác.', [
       ['validator', 'Field and model validators', 'Field validator và model validator', '@field_validator · @model_validator cho logic liên trường · Validate trước/sau khi Pydantic parse'],
@@ -59,6 +60,7 @@ export default {
       ['jwt-tao-doc', 'Creating and verifying JWTs', 'Tạo và xác minh JWT', 'python-jose hoặc pyjwt · Payload, thời hạn hết hạn · Verify trong dependency get_current_user'],
       ['phan-quyen', 'Scopes and role-based access', 'Scope và phân quyền theo vai trò', 'Security scopes trong OAuth2 · Kiểm vai trò trong dependency · 401 vs 403'],
       ['refresh-token', 'Refresh tokens and logout', 'Refresh token và đăng xuất', 'Access ngắn hạn, refresh dài hạn · Lưu refresh token ở đâu · Thu hồi token khi đăng xuất'],
+      ['bola-idor', 'Broken object-level authorization (BOLA/IDOR): the most common API vulnerability', 'Lỗi phân quyền cấp đối tượng (BOLA/IDOR): lỗ hổng API phổ biến nhất', 'Đăng nhập rồi vẫn đọc được dữ liệu người khác · Kiểm quyền sở hữu trong dependency · Test tự động cho mọi endpoint có id · OWASP API Security Top 10'],
     ]],
     ['Chapter 6 — Background tasks and jobs', 'Chương 6 — Tác vụ nền', 'Trả response ngay, xử lý nặng chạy sau.', [
       ['background-tasks', 'BackgroundTasks built into FastAPI', 'BackgroundTasks có sẵn của FastAPI', 'Thêm task sau khi trả response · Giới hạn: chạy trong cùng process, không bền nếu server restart · Khi nào đủ dùng'],
@@ -71,12 +73,15 @@ export default {
       ['sse-format', 'The SSE wire format', 'Định dạng dữ liệu SSE', 'data:, event:, id: · Gửi JSON trong từng sự kiện · Kết thúc stream đúng cách'],
       ['stream-llm', 'Streaming an LLM response through FastAPI', 'Stream phản hồi LLM qua FastAPI', 'Nhận stream từ API LLM rồi chuyển tiếp qua SSE · Không buffer toàn bộ trước khi gửi · Huỷ stream khi client ngắt kết nối'],
       ['frontend-sse', 'Consuming SSE from a React frontend', 'Nhận SSE từ frontend React', 'EventSource hoặc fetch + ReadableStream · Ghép các mẩu chữ vào UI dần dần · Xử lý lỗi giữa stream'],
+      ['websocket', 'WebSockets in FastAPI: two-way streaming, connection management and when SSE is enough', 'WebSocket trong FastAPI: truyền hai chiều, quản lý kết nối và khi nào SSE là đủ', 'Endpoint WebSocket và vòng nhận–gửi · Xác thực khi bắt tay · Nhiều worker thì phát tin qua Redis pub/sub · SSE vs WebSocket cho chat AI'],
     ]],
     ['Chapter 8 — Errors, middleware and CORS', 'Chương 8 — Lỗi, middleware và CORS', 'Một API nhất quán và an toàn để gọi từ trình duyệt.', [
       ['exception-handler', 'Custom exception handlers', 'Exception handler tuỳ biến', '@app.exception_handler · Định dạng lỗi nhất quán cho toàn API · Không lộ traceback ra production'],
       ['middleware', 'Writing middleware', 'Viết middleware', 'BaseHTTPMiddleware · Log request/response, đo thời gian xử lý · Thứ tự middleware chạy'],
       ['cors', 'CORS for a browser frontend', 'CORS cho frontend chạy trên trình duyệt', 'CORSMiddleware · allow_origins nên cụ thể, không nên "*" ở production · Preflight OPTIONS'],
       ['rate-limit', 'Basic rate limiting', 'Giới hạn tần suất cơ bản', 'slowapi hoặc middleware tự viết · Giới hạn theo IP/user · Trả 429 đúng chuẩn'],
+      ['upload-tep', 'File uploads: UploadFile, size limits, streaming large files and presigned URLs', 'Tải tệp lên: UploadFile, giới hạn dung lượng, stream tệp lớn và URL ký sẵn', 'UploadFile vs bytes · Chặn tệp quá lớn và sai loại · Ghi theo khúc không nuốt RAM · Tải thẳng lên object storage bằng URL ký sẵn'],
+      ['cache-redis', 'Caching with Redis: response caching, invalidation and caching LLM answers', 'Cache với Redis: cache phản hồi, xoá cache đúng lúc và cache câu trả lời LLM', 'Cache-aside với redis-py async · TTL và khoá cache · Xoá cache khi dữ liệu đổi · Cache theo câu hỏi chuẩn hoá cho tính năng AI'],
     ]],
     ['Chapter 9 — Testing FastAPI', 'Chương 9 — Test FastAPI', 'pytest, TestClient và test bất đồng bộ thật.', [
       ['testclient', 'TestClient basics', 'TestClient căn bản', 'Gửi request không cần chạy server · Test route đồng bộ đơn giản · Fixture app dùng chung'],
@@ -89,6 +94,7 @@ export default {
       ['dockerfile-fastapi', 'A production Dockerfile for FastAPI', 'Dockerfile production cho FastAPI', 'Base image python:3.13-slim · uv để cài dependency nhanh và có khoá phiên bản · Multi-stage build'],
       ['bien-moi-truong-prod', 'Environment variables and secrets in production', 'Biến môi trường và secret ở production', 'pydantic-settings đọc từ env thật · Không commit .env · Healthcheck endpoint cho orchestrator'],
       ['checkpoint-deploy', 'Deploying to a VPS behind Nginx', 'Deploy lên VPS phía sau Nginx', 'docker compose với FastAPI + Postgres + Nginx · Nginx reverse proxy giữ nguyên header cho SSE · Kiểm production bằng curl'],
+      ['opentelemetry', 'Observability for FastAPI: request IDs, structured logs, metrics and OpenTelemetry traces', 'Quan sát FastAPI: request id, log có cấu trúc, chỉ số và trace OpenTelemetry', 'Middleware gắn request id vào mọi dòng log · Log JSON · Tự đo bằng OpenTelemetry instrumentation · Theo một request qua API, CSDL và lời gọi LLM'],
     ]],
     ['Chapter 11 — Capstone: a streaming AI API', 'Chương 11 — Dự án cuối khoá: API AI có streaming', 'Ráp toàn bộ: routing, DB, auth, streaming, test, Docker.', [
       ['thiet-ke-api', 'Designing the API: chat endpoint + history', 'Thiết kế API: endpoint chat + lịch sử hội thoại', 'Schema Conversation/Message trong PostgreSQL · Endpoint tạo hội thoại và gửi tin nhắn · Xác thực ai được xem hội thoại nào'],

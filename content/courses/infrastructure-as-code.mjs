@@ -36,6 +36,7 @@ export default {
       ['cap-phat-cau-hinh', 'Provisioning vs configuration management vs image building', 'Cấp phát vs quản lý cấu hình vs dựng image', 'Terraform tạo máy, Ansible cấu hình máy, Packer đóng image · Mutable vs immutable · Chỗ giao nhau'],
       ['chon', 'The landscape: Terraform, OpenTofu, Pulumi, CloudFormation, CDK, Ansible, Salt, Nix', 'Toàn cảnh: Terraform, OpenTofu, Pulumi, CloudFormation, CDK, Ansible, Salt, Nix', 'HCL vs ngôn ngữ lập trình thật · Khoá vào một cloud hay đa cloud · Giấy phép BSL và OpenTofu · Chọn gì cho đội nhỏ'],
       ['git', 'IaC workflow: Git, pull requests, review of plans', 'Quy trình IaC: Git, pull request, review bản plan', 'Mọi thay đổi hạ tầng qua PR · Đọc plan như đọc diff · Không sửa tay trên console'],
+      ['pulumi-cdk', 'Pulumi and CDK in one hour: infrastructure in a real programming language', 'Pulumi và CDK trong một giờ: hạ tầng bằng ngôn ngữ lập trình thật', 'Cùng một hạ tầng viết bằng HCL, Pulumi TypeScript và CDK · Vòng lặp, hàm, test bằng ngôn ngữ quen · State của Pulumi, CloudFormation của CDK · Khi nào chọn chúng thay Terraform'],
     ]],
     ['Chapter 2 — Terraform fundamentals', 'Chương 2 — Terraform căn bản', 'HCL, provider, resource và vòng đời plan/apply.', [
       ['neu-da-hoc-aws', 'If you took Cloud AWS: the Terraform chapter in ten minutes', 'Nếu đã học khoá Cloud AWS: chương Terraform trong mười phút', 'Link /courses/cloud-aws Chương 8 · init/plan/apply nhắc lại · Khoá này đi tiếp: không phụ thuộc AWS, Cloudflare và VPS, state và module sâu'],
@@ -79,6 +80,9 @@ export default {
       ['vault', 'Secrets with Ansible Vault and external lookups', 'Bí mật với Ansible Vault và tra cứu bên ngoài', 'Mã hoá file biến · Mật khẩu vault ở đâu · Lookup từ SOPS/1Password/Vault · no_log cho task nhạy cảm'],
       ['molecule', 'Testing roles with Molecule and ansible-lint', 'Kiểm thử role với Molecule và ansible-lint', 'Kịch bản Molecule trên container · Kiểm idempotent tự động · ansible-lint trong CI'],
       ['compose', 'Deploying Docker Compose stacks with Ansible', 'Triển khai cụm Docker Compose bằng Ansible', 'Chép compose + .env từ vault · docker_compose_v2 module · Ghi đè file tại chỗ cho bind-mount (bài học inode của web này) · Rolling restart'],
+      ['sops-age', 'Secrets in IaC repositories: SOPS with age, and when to use a secret manager instead', 'Bí mật trong repo IaC: SOPS với age, và khi nào nên dùng trình quản lý bí mật', 'Mã hoá giá trị, để khoá YAML đọc được · Khoá age theo người và theo môi trường · Giải mã trong CI · So với Ansible Vault và kho bí mật bên ngoài'],
+      ['dynamic-inventory-awx', 'Dynamic inventory and AWX/Ansible Automation Platform', 'Inventory động và AWX/Ansible Automation Platform', 'Inventory sinh từ cloud theo tag · Plugin inventory · AWX: giao diện, lịch chạy, phân quyền, nhật ký · Khi nào chỉ cần CI chạy ansible-playbook'],
+      ['ansible-windows', 'Ansible for Windows servers: WinRM or SSH, win_ modules and what is different', 'Ansible cho máy chủ Windows: WinRM hoặc SSH, module win_ và những chỗ khác biệt', 'Kết nối WinRM hoặc OpenSSH · Bộ module ansible.windows · Cài phần mềm, dịch vụ, cập nhật · Khách hàng doanh nghiệp hay có Windows — mức khái niệm và lệnh mẫu'],
     ]],
     ['Chapter 9 — Images and bootstrapping: Packer and cloud-init', 'Chương 9 — Image và khởi tạo máy: Packer và cloud-init', 'Máy mới lên là đã đúng cấu hình.', [
       ['cloud-init', 'cloud-init: user-data for first boot', 'cloud-init: user-data cho lần khởi động đầu', 'Tạo user, SSH key, gói cài sẵn · Gọi Ansible pull · Log cloud-init để gỡ lỗi · Bẫy: cloud-init ghi drop-in sshd'],
@@ -90,12 +94,14 @@ export default {
       ['test', 'Testing Terraform: terraform test, Terratest and ephemeral environments', 'Kiểm thử Terraform: terraform test, Terratest và môi trường tạm', 'terraform test với mock provider · Terratest (Go) dựng thật rồi huỷ · Chi phí và thời gian · Test cái gì cho đáng'],
       ['bao-mat', 'Security scanning: Checkov, Trivy config, and the misconfigurations that matter', 'Quét bảo mật: Checkov, Trivy config, và những cấu hình sai quan trọng', 'Bucket công khai, cổng mở, thiếu mã hoá · Ngoại lệ có lý do · Trỏ khoá DevSecOps và Bảo mật Cloud'],
       ['policy', 'Policy as code for plans: OPA/Conftest on plan JSON', 'Policy as code cho plan: OPA/Conftest trên plan dạng JSON', 'terraform show -json · Cấm xoá tài nguyên có nhãn prod · Giới hạn loại máy · Chạy trước apply'],
+      ['chi-phi-pr', 'Cost on every pull request: Infracost and cost policies', 'Chi phí trên mỗi pull request: Infracost và chính sách chi phí', 'Ước tính tiền tăng/giảm từ plan · Bình luận chi phí vào PR · Chặn thay đổi đắt bất thường · Giới hạn của ước tính'],
     ]],
     ['Chapter 11 — IaC in CI/CD and GitOps', 'Chương 11 — IaC trong CI/CD và GitOps', 'Không ai apply từ laptop nữa.', [
       ['ci', 'Plan on pull request, apply on merge with approval, in GitHub Actions', 'Plan trên pull request, apply khi merge có duyệt, trong GitHub Actions', 'Bình luận plan vào PR · Environment prod có người duyệt · Apply đúng plan đã duyệt · Khoá concurrency'],
       ['oidc', 'Credentials in CI: OIDC, scoped Cloudflare tokens, no long-lived keys', 'Thông tin xác thực trong CI: OIDC, token Cloudflare phạm vi hẹp, không khoá sống lâu', 'OIDC tới AWS/GCP · Token Cloudflare chỉ quyền DNS của một zone · Bí mật theo environment'],
       ['atlantis', 'Atlantis and Terraform Cloud/HCP at a glance', 'Lướt qua Atlantis và Terraform Cloud/HCP', 'Chạy plan/apply qua bình luận PR · Khi nào đáng dùng · Chi phí'],
       ['gitops', 'GitOps with Argo CD or Flux: Git as the source of truth for clusters', 'GitOps với Argo CD hoặc Flux: Git là nguồn sự thật cho cụm', 'Kéo thay vì đẩy · Tự đồng bộ và phát hiện lệch · Quản bí mật với Sealed Secrets/SOPS · Trỏ khoá Kubernetes'],
+      ['terraform-kubernetes', 'Terraform for things inside the cluster: the Kubernetes and Helm providers, and where to stop', 'Terraform cho thứ bên trong cụm: provider Kubernetes và Helm, và nên dừng ở đâu', 'Dựng cụm và add-on trong cùng cấu hình — rủi ro phụ thuộc · Helm release bằng Terraform · Ranh giới Terraform ↔ GitOps (Argo CD) · Nhắc khoá kubernetes'],
     ]],
     ['Chapter 12 — Capstone: rebuild a real stack from nothing', 'Chương 12 — Dự án cuối khoá: dựng lại một hệ thống thật từ con số 0', 'Hạ tầng kiểu cuongthai.com và LabFlow, chỉ bằng code.', [
       ['terraform', 'Terraform: VPS, firewall, Cloudflare DNS, WAF rules, R2 buckets, remote state on R2', 'Terraform: VPS, tường lửa, DNS Cloudflare, quy tắc WAF, bucket R2, state từ xa trên R2', 'Import zone thật (ở zone thử) · Module theo tầng · prevent_destroy cho bucket dữ liệu'],
@@ -107,6 +113,7 @@ export default {
       ['terraform-associate', 'HashiCorp Certified: Terraform Associate — scope and practice', 'HashiCorp Certified: Terraform Associate — phạm vi và cách luyện', 'Các mảng thi · Câu hỏi về state, module, workflow · Kiểm phiên bản đề mới nhất trên trang HashiCorp'],
       ['ansible-cert', 'Red Hat Certified Engineer (EX294) and Ansible skills employers look for', 'Red Hat Certified Engineer (EX294) và kỹ năng Ansible nhà tuyển dụng tìm', 'Thi thực hành · Chủ đề chính · Có đáng với sinh viên không'],
       ['cau-hoi', 'Interview questions: state, drift, Terraform vs Ansible, zero-downtime changes', 'Câu hỏi phỏng vấn: state, drift, Terraform vs Ansible, thay đổi không downtime', 'State lưu ở đâu và vì sao · Hai người apply cùng lúc thì sao · Import tài nguyên có sẵn · Kể một lần plan cứu bạn'],
+      ['doi-chieu-associate', 'Terraform Associate objectives mapped to this course', 'Đối chiếu đề cương Terraform Associate với khoá này', 'Đọc đề cương chính thức bản mới nhất · Bảng mục tiêu ↔ bài · Phần đề thi hỏi mà khoá dạy ít · Kế hoạch ôn hai tuần'],
     ]],
   ]),
 };

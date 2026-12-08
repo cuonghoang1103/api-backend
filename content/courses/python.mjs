@@ -59,12 +59,17 @@ export default {
       ['context-manager', 'Context managers and the with statement', 'Context manager và câu lệnh with', 'with mở/đóng tài nguyên tự động · Tự viết context manager bằng @contextmanager · Vì sao luôn dùng with cho file'],
       ['file-json', 'Reading files and working with JSON', 'Đọc file và làm việc với JSON', 'open() và mode đọc/ghi · json.load/dump · Encoding UTF-8 khi làm việc với tiếng Việt'],
       ['env-config', 'Environment variables and configuration', 'Biến môi trường và cấu hình', 'os.environ · python-dotenv cho .env · Không hardcode secret trong code'],
+      ['logging', 'Logging done right: the logging module, levels, handlers and structured logs instead of print', 'Ghi log cho đúng: module logging, mức log, handler và log có cấu trúc thay cho print', 'getLogger(__name__) và cây logger · Mức DEBUG/INFO/WARNING/ERROR · Handler, formatter, ghi ra tệp có xoay vòng · Log JSON và không ghi bí mật vào log'],
+      ['datetime-regex', 'Dates, times, time zones and regular expressions', 'Ngày giờ, múi giờ và biểu thức chính quy', 'datetime có múi giờ vs không múi giờ — bẫy kinh điển · zoneinfo và giờ Việt Nam · ISO 8601 khi lưu và gửi API · Module re: tìm, tách, thay và nhóm bắt'],
     ]],
     ['Chapter 6 — Modern tooling', 'Chương 6 — Công cụ hiện đại', 'Môi trường, dependency, type hint và linter — cách làm việc chuyên nghiệp.', [
       ['uv', 'Virtual environments and uv', 'Môi trường ảo và uv', 'Vì sao cần venv (cô lập dependency) · uv init/uv add/uv run · So với pip + venv truyền thống, và pyenv cho nhiều bản Python'],
       ['type-hint', 'Type hints', 'Type hint', 'Cú pháp def f(x: int) -> str · Optional, Union, list[int] · Type hint không ép kiểu lúc chạy — chỉ để công cụ kiểm'],
       ['pyright-ruff', 'Static checking with pyright and ruff', 'Kiểm tĩnh với pyright và ruff', 'pyright bắt lỗi kiểu trước khi chạy · ruff format + lint thay Black/Flake8/isort · Tích hợp VS Code'],
       ['cau-truc-du-an', 'Structuring a real Python project', 'Cấu trúc một dự án Python thật', 'pyproject.toml · src layout chuẩn · Script entrypoint và __main__.py'],
+      ['cli', 'Command-line tools: argparse, subcommands, exit codes and Typer', 'Công cụ dòng lệnh: argparse, lệnh con, mã thoát và Typer', 'Tham số vị trí và tuỳ chọn · Lệnh con như git · Mã thoát và stderr để script khác dùng được · Typer dựa trên type hint'],
+      ['dong-goi', 'Packaging and publishing: pyproject.toml, building wheels, versioning and PyPI', 'Đóng gói và phát hành: pyproject.toml, dựng wheel, đánh phiên bản và PyPI', 'sdist vs wheel · Khai entry point cho lệnh CLI · Phiên bản ngữ nghĩa · Phát hành lên TestPyPI rồi PyPI bằng Trusted Publishing'],
+      ['an-toan-cai-goi', 'Installing packages safely: pinning, hashes, lockfiles, typosquatting and supply-chain attacks', 'Cài gói an toàn: ghim phiên bản, mã băm, lockfile, gói giả tên và tấn công chuỗi cung ứng', 'uv.lock và --require-hashes · Gói tên gần giống gói thật · Vụ Ultralytics trên PyPI 12/2024 · pip-audit và quét lỗ hổng'],
     ]],
     ['Chapter 7 — Testing with pytest', 'Chương 7 — Test với pytest', 'Viết và tổ chức test — nền cho mọi khoá sau.', [
       ['pytest-co-ban', 'pytest basics: functions and assert', 'pytest căn bản: hàm test và assert', 'Không cần class, không cần self.assertEqual · assert thuần · Chạy pytest và đọc output'],
@@ -83,6 +88,8 @@ export default {
       ['gather-task', 'Running things concurrently: gather and tasks', 'Chạy song song: gather và task', 'asyncio.gather · asyncio.create_task · Khi nào song song thực sự nhanh hơn'],
       ['sync-vs-async', 'When async helps and when it does not', 'Khi nào async có ích, khi nào không', 'I/O-bound vs CPU-bound · async không làm code chạy nhanh hơn cho việc tính toán nặng · Trộn sync/async an toàn'],
       ['loi-async', 'Common async bugs', 'Lỗi thường gặp khi viết code bất đồng bộ', 'Block event loop bằng code đồng bộ nặng · Exception trong task bị nuốt · Đóng client đúng lúc'],
+      ['thread-process-gil', 'Threads, processes and the GIL: concurrent.futures for I/O-bound and CPU-bound work', 'Luồng, tiến trình và GIL: concurrent.futures cho việc chờ I/O và việc nặng CPU', 'GIL là gì và chặn cái gì · ThreadPoolExecutor vs ProcessPoolExecutor · Đo thật tuần tự vs luồng vs tiến trình · Bản Python không GIL (PEP 703) ở mức giới thiệu'],
+      ['profiling', 'Measure before you optimize: timeit, cProfile and tracemalloc', 'Đo trước khi tối ưu: timeit, cProfile và tracemalloc', 'timeit cho đoạn mã nhỏ · cProfile tìm hàm tốn thời gian · tracemalloc tìm chỗ phình bộ nhớ · Đọc kết quả và sửa đúng chỗ'],
     ]],
     ['Chapter 10 — Data basics: numpy and pandas', 'Chương 10 — Nền dữ liệu: numpy và pandas', 'Vừa đủ để đọc, biến đổi và tóm tắt dữ liệu cho AI.', [
       ['numpy-co-ban', 'numpy arrays and vectorized operations', 'Mảng numpy và phép toán vector hoá', 'ndarray vs list Python · Vì sao vector hoá nhanh hơn vòng lặp · Shape, broadcasting cơ bản'],

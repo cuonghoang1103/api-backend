@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — Video hướng dẫn trò chơi CT Language — Cloudflare nhớ 404, tải lên xong vẫn 404 (HEAD lại báo 200)
+- **Triệu chứng:** đẩy 18 video `videos/huong-dan-game/v1/*.mp4` lên R2, HEAD trả 200 cả 18; tải thử bằng GET thì `canh-troi-ja/zh` + `tai-thinh-en` trả 404 trang HTML 28 KB, `cf-cache-status: HIT`, `age` ~40 phút.
+- **Nguyên nhân:** máy ảo đã mở màn video (AVPlayer GET) TRƯỚC lúc tải lên ⇒ edge Cloudflare của `media.cuongthai.com` lưu luôn phản hồi 404; HEAD đi đường khác nên không lộ. Script tải lên chỉ kiểm HEAD.
+- **Cách sửa:** đẩy lại dưới khoá mới `v2` (chưa ai từng mở), đổi hằng phiên bản ở app iOS (`VideoHuongDanGameCTL.phienBan`) + web (`tro-choi/VideoHuongDan.tsx`); `scripts/huong-dan-game-len-r2.mjs` nay GET và so từng byte với tệp gốc (commit d825e008f).
+- **Ảnh hưởng:** không ai ngoài máy ảo thử thấy (chưa phát hành); khoá v1 bỏ lại trong bucket.
+- **Bài học:** với tệp công khai trên CDN: TẢI LÊN TRƯỚC, mở URL SAU; nghiệm thu bằng GET + so byte, không bằng HEAD — giống bài "ghi đè khoá thì CDN giữ bản cũ", lần này là giữ cả 404.
+
 ### 08/12/2026 — Khung khoá mới — `shortDescription` dài 560–803 ký tự (cột VarChar(500)) ⇒ seed sẽ chết lúc deploy
 - **Triệu chứng:** chưa nổ (bắt được trước deploy): 5 khung mới commit 3def7aa92 (jenkins-gitlab-ci 613, azure-devops 560, computer-vision-ocr 644, phong-van-big-tech 703, xay-llm-tu-so-0 803 ký tự) — seed nội dung ghi `course.shortDescription` vào cột `VarChar(500)` ⇒ lỗi giữa bước seed của deploy-nha.
 - **Nguyên nhân:** khung do agent viết tay ở `content/courses/<slug>.mjs`; `node -e import(...)` và `course-content-check.mjs` đều không kiểm độ dài trường so với schema Prisma; mình chỉ kiểm import + số chương trước khi commit.

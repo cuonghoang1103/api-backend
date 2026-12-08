@@ -10,7 +10,7 @@ import s from './trochoi.module.css';
  * Dựng lại video ⇒ tải lên dưới PHIÊN BẢN mới (CDN giữ bản cũ của khoá bị ghi đè) rồi đổi `PHIEN_BAN` ở cả hai nơi.
  * ⚠️ Cloudflare giữ cả 404: mở URL TRƯỚC khi tải lên ⇒ edge nhớ 404 hàng giờ (v1 dính 08/12) ⇒ tải lên trước, mở sau.
  */
-const PHIEN_BAN = 'v2';
+const PHIEN_BAN = 'v3';
 /** Trò của web đã có video (Đối Đáp chỉ có trên web, chưa quay). */
 const CO_VIDEO = new Set(['cau-chu', 'tai-thinh']);
 const KHOA_DA_GOI_Y = 'ctl.web.troChoi.daGoiYVideo';

@@ -1,11 +1,10 @@
 /**
- * Curated YouTube track for ENW492c — Academic Writing Skills.
- * Every id verified live+embeddable via YouTube oEmbed.
+ * YouTube track cho ENW492c — Academic Writing Skills. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
  *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/academic-writing-skills.mjs
  */
 export default {
-  courseSlug: 'academic-writing-skills',
-  defaultVideoTrack: 'YT',
+  courseSlug: "academic-writing-skills",
+  defaultVideoTrack: "YT",
   lessons: {
     "enw492c-gioi-thieu": { yt: "Cq4J8bPBcck", credit: "EAPFoundation.com — What is Academic Writing? 7 Features of Academic Writing" },
     "enw492c-ngan-hang-de-tai": { yt: "zxMsZsNw47U", credit: "Smart Student — How to Choose a GOOD Research Topic: Research Papers for Beginners" },
@@ -23,5 +22,14 @@ export default {
     "enw492c-6-1-exam-question-bank": { yt: "ga-ONwAX9cg", credit: "Ms. Peer Editor — Timed Essay Strategies" },
     "enw492c-7-1-register-cohesion": { yt: "3EzJICqv3WY", credit: "EAPFoundation.com — Coherence and Cohesion in Academic Writing" },
     "enw492c-7-2-ethical-ai": { yt: "ubNum9cGLT0", credit: "Writing Better — Using AI in Academic Writing/ Is it ok?" },
+    "enw492c-flm-b002": { yt: "gfYq2ng9s4E", credit: "Oxford Online English — English Punctuation Guide - English Writing Lesson" },
+    "enw492c-flm-b004": { yt: "h2I6N5tsKhc", credit: "britishcouncilsg — How to Write an Argumentative Essay - Thesis Statements and Paragraphs" },
+    "enw492c-flm-b005": { yt: "FGU5Tkh-Rvg", credit: "English Units — How to Write an Essay: Introduction Paragraph  (with Worksheet)" },
+    "enw492c-flm-b006": { yt: "IE-TTz13P7w", credit: "Harvard University — Stylish Academic Writing |Steven Pinker | Office of Faculty Development & Diversity" },
+    "enw492c-flm-b007": { yt: "TScPcKfQ9ds", credit: "AWUC — An Introduction to Cohesion in Academic Writing" },
+    "enw492c-flm-b008": { yt: "ArynsHGwJ5A", credit: "Lady of the Library — How to Research Any Topic | Essay & Writing Advice" },
+    "enw492c-flm-b009": { yt: "NYI1FK7xbHY", credit: "KU Libraries — Evaluating Sources for Credibility" },
+    "enw492c-flm-b010": { yt: "-JcgRyJUfZM", credit: "Marble Jar Channel — My Step by Step Guide to Writing a Research Paper" },
+    "enw492c-flm-b011": { yt: "L1JhCPM_Iy8", credit: "Kaelyn Grace Apple, The Historian — HOW TO WRITE A RESEARCH PAPER |Beginners Guide to Writing Quality Essays from An Oxford Grad Student" },
   },
 };

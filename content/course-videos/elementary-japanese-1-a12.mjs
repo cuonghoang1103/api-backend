@@ -1,46 +1,62 @@
 /**
- * Video bài giảng tiếng Việt (giọng chủ kênh + giọng Nhật Azure) cho JPD123 — Elementary Japanese 1-A1.2 (≈ Dekiru Bài 4–8).
- * ─────────────────────────────────────────────────────────────────────────────
- * Khung CHỜ VIDEO (15/10/2026): mỗi bài VIDEO của khoá một dòng `{ }` (seed bỏ qua dòng
- * rỗng), chú thích cuối dòng = video dự kiến theo ~/Documents/video-bai-giang/KE-HOACH-JPD.md §1.2.
- * Video tự làm nằm ở thư mục khoá `~/Videos/CuongThai-KhoaHoc/tieng-nhat-dekiru` (KHÁC slug khoá
- * Academy) ⇒ gắn bằng `xuat/gan-sach.mts` (đọc trường `academy` trong thong-tin.json, ghi
- * `vi: { url }, defaultVideoTrack: 'VI'` vào đúng dòng — cùng cách ghi với xuat/gan-web.mts).
- * Một bài Academy chỉ gắn MỘT video ⇒ bài gộp nhiều video dùng bản ghép `-tron` (xuat/ghep-phan.mts).
- *
- * Chưa có `yt` tuyển chọn ⇒ trang học chỉ có nút VI khi video lên. Áp vào CSDL:
- *   node scripts/course-video-seed.mjs --file ./content/course-videos/elementary-japanese-1-a12.mjs          (dry)
- *   node scripts/course-video-seed.mjs --file ./content/course-videos/elementary-japanese-1-a12.mjs --apply  (deploy-nha chạy --all)
+ * YouTube track cho JPD123 — Elementary Japanese 1. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/elementary-japanese-1-a12.mjs
  */
 export default {
-  courseSlug: 'elementary-japanese-1-a12',
+  courseSlug: "elementary-japanese-1-a12",
+  defaultVideoTrack: "YT",
   lessons: {
-    'jpd123-gioi-thieu': { }, // dự kiến: jp-0-1
-    'jpd123-dieu-kien-qua-mon': { }, // dự kiến: jp-0-1
-    'jpd123-dong-tu-masu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-04-bang-chia-qua-khu-4-loai-tu-31e2ffc5.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b3-chia (+ jp-b5-chia)
-    'jpd123-tro-tu': { }, // dự kiến: jp-b3-p1
-    'jpd123-tinh-tu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-53e16156.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b4-chia
-    'jpd123-tinh-tu-chia-4-dang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-04-bang-chia-tinh-tu-i-na-8d8bd196.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b4-chia
-    'jpd123-tinh-tu-bo-nghia-dong-tu': { }, // dự kiến: — (không thuộc ポイント 1–80, không có video)
-    'jpd123-tu-chi-muc-do': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-53e16156.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b4-p1
-    'jpd123-lien-tu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-07-diem-32-36-the-nao-va-nhung-nhi-e7b06d0c.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b4-p3
-    'jpd123-nguphap-chuong3': { },
-    'jpd123-moi-ru': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-04-diem-48-49-ru-nhan-loi-tu-choi-d2780bee.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b6-p1
-    'jpd123-dem-thoi-gian': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-05-diem-50-52-co-hen-su-kien-may-ve-4b1260be.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b6-p2
-    'jpd123-mong-muon': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-06-diem-39-43-thich-muon-di-de-lam-2e290692.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b5-p2
-    'jpd123-muc-dich-chuyen-di': { }, // dự kiến: jp-b5-p2
-    'jpd123-so-thich': { }, // dự kiến: jp-b5-p2
-    'jpd123-qua-khu-ly-do': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-05-diem-37-38-da-lam-gi-the-nao-32f1ef6f.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b5-p3
-    'jpd123-sac-thai-hoi-thoai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-07-diem-57-60-da-chua-goi-y-ne-yo-d023f15d.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b6-p4
-    'jpd123-so-sanh-hon-kem': { }, // dự kiến: jp-b6-p3
-    'jpd123-so-sanh-nhat': { }, // dự kiến: jp-b6-p3
-    'jpd123-cau-hoi-so-sanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-06-diem-53-56-nhat-hon-chon-mot-trong-hai-e7dfe0e6.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b6-p3
-    'jpd123-nguphap-chuong6': { },
-    'jpd123-the-te': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-06-diem-63-66-71-nho-cach-lam-bang-gi-8a832cf7.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b7-chia (+ jp-b7-p2)
-    'jpd123-bang-chia-the-te': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-04-the-te-ba-nhom-dong-tu-a82c315b.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b7-chia
-    'jpd123-teimasu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-07-diem-64-65-dang-lam-de-toi-giup-1561edac.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b7-p3
-    'jpd123-ton-tai-dung-cu-cach-lam': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-05-diem-61-62-o-dau-o-do-co-gi-0d552d0a.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b7-p1 (+ jp-b7-p2)
-    'jpd123-kanji': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-08-chu-han-lop-bai-5-6e08af31.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: ghép jp-b4…b7-kj (-tron)
-    'jpd123-nang-cao': { },
+    "jpd123-gioi-thieu": {  },
+    "jpd123-dieu-kien-qua-mon": {  },
+    "jpd123-dong-tu-masu": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-04-bang-chia-qua-khu-4-loai-tu-31e2ffc5.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-tro-tu": {  },
+    "jpd123-tinh-tu": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-53e16156.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-tinh-tu-chia-4-dang": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-04-bang-chia-tinh-tu-i-na-8d8bd196.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-tinh-tu-bo-nghia-dong-tu": {  },
+    "jpd123-tu-chi-muc-do": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-53e16156.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-lien-tu": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-07-diem-32-36-the-nao-va-nhung-nhi-e7b06d0c.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-nguphap-chuong3": {  },
+    "jpd123-moi-ru": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-04-diem-48-49-ru-nhan-loi-tu-choi-d2780bee.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-dem-thoi-gian": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-05-diem-50-52-co-hen-su-kien-may-ve-4b1260be.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-mong-muon": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-06-diem-39-43-thich-muon-di-de-lam-2e290692.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-muc-dich-chuyen-di": {  },
+    "jpd123-so-thich": {  },
+    "jpd123-qua-khu-ly-do": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-05-diem-37-38-da-lam-gi-the-nao-32f1ef6f.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-sac-thai-hoi-thoai": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-07-diem-57-60-da-chua-goi-y-ne-yo-d023f15d.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-so-sanh-hon-kem": {  },
+    "jpd123-so-sanh-nhat": {  },
+    "jpd123-cau-hoi-so-sanh": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-06-diem-53-56-nhat-hon-chon-mot-trong-hai-e7dfe0e6.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-nguphap-chuong6": {  },
+    "jpd123-the-te": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-06-diem-63-66-71-nho-cach-lam-bang-gi-8a832cf7.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-bang-chia-the-te": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-04-the-te-ba-nhom-dong-tu-a82c315b.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-teimasu": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-07-diem-64-65-dang-lam-de-toi-giup-1561edac.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-ton-tai-dung-cu-cach-lam": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-05-diem-61-62-o-dau-o-do-co-gi-0d552d0a.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-kanji": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-08-chu-han-lop-bai-5-6e08af31.mp4' }, defaultVideoTrack: "VI" },
+    "jpd123-nang-cao": {  },
+    "jpd123-flm-b001": { yt: "wFjBIG4pjhc", credit: "Learn Japanese - Coto Japanese Academy — JLPT N5 Grammar: ましょう (mashou): Let's~; shall we~ in Japanese" },
+    "jpd123-flm-b002": { yt: "2RLkwiAM4s4", credit: "StudyIn Daily Japanese — Days of the week in Japanese (一週間・何曜日？？） [#4]" },
+    "jpd123-flm-b003": { yt: "Hi3oMVwPacM", credit: "MYsensei — Genki L1 #7 Telling time in Japanese with A.M./P.M. and minutes" },
+    "jpd123-flm-b004": { yt: "2bFLOaWTm60", credit: "ShekMatz Japan — Learn the dates in Japanese (days, months, years) | How to Say Your Birthday in Japanese | shekmatz" },
+    "jpd123-flm-b005": { yt: "RY2u8amvn3c", credit: "Learn Japanese with JapanesePod101.com — から (kara) #11 Ultimate Japanese Particle Guide - Learn Japanese Grammar" },
+    "jpd123-flm-b007": { yt: "ps_CqTqfFpg", credit: "りさのJapanesePodcast — Japanese Podcast/私の週末の予定（My Weekend Plans）" },
+    "jpd123-flm-b008": { yt: "0uc3Jng7LX0", credit: "あつこせんせい — JLPT N5 100 Kanji Reading Quiz | Read Kanji words in 3 seconds | 日本語能力試験N5 漢字 読み練習 100問" },
+    "jpd123-flm-b014": { yt: "CiJF9fs0ESE", credit: "Japanese Ammo with Misa — Want to / たい - Japanese Beginner Lesson  #21" },
+    "jpd123-flm-b015": { yt: "JamAgyaGGWE", credit: "Learn With Juri — Japanese for Beginners #2 — Hobbies & Things You Like" },
+    "jpd123-flm-b016": { yt: "vxPz5jvAG-Y", credit: "Learn Japanese - Coto Japanese Academy — JLPT N5 Grammar: Place に(ni) Verb に行く(ni iku) : How to say \"I am going to do~\" in Japanese" },
+    "jpd123-flm-b017": { yt: "quTMJXgcxN0", credit: "Learn Japanese with JapanesePod101.com — が (ga) #2 Ultimate Japanese Particle Guide - Learn Japanese Grammar" },
+    "jpd123-flm-b018": { yt: "xWNKNB3_kWQ", credit: "L Aeru(エル)@Japanese teacher — JLPT N4 Grammar lesson1 - 〜がほしい(ga hoshii) I want~ - with Aeru" },
+    "jpd123-flm-b020": { yt: "NmUMRDTfmU0", credit: "Learn Japanese with JapanesePod101.com — Learn How to Talk About Your Hobbies in Japanese | Can Do #22" },
+    "jpd123-flm-b032": { yt: "x7ACYdXQG1A", credit: "Learn Japanese with Moon-chan — Japanese Grammar yori hou ga より ほうが  | Learn Japanese with anime" },
+    "jpd123-flm-b033": { yt: "Bp929CUm_kM", credit: "Shiro Neko Japanese — [GENKI Lesson 10] Comparison Between Two Items - A is more ... than B / Which is more ...?" },
+    "jpd123-flm-b037": { yt: "xrUMQvdPjLw", credit: "Learn Japanese with JapanesePod101.com — Learn How to Talk About the Weather in Japanese | Can Do #12" },
+    "jpd123-flm-b038": { yt: "9kMwkDOVK6E", credit: "Japanese Ammo with Misa — Shop in Japanese! MUST-KNOW Convenience Store Phrases" },
+    "jpd123-flm-b039": { yt: "I67TxJYfHFQ", credit: "Everyday Japanese Academy — Japanese Listening Practice | Man and Woman Everyday Dialogue" },
+    "jpd123-flm-b045": { yt: "GzEVLMDC8nw", credit: "Organic Japanese with Cure Dolly — Lesson 5: Japanese verb groups and the te-form. Verb groups 1, 2, 3 made easy. Organic Japanese" },
+    "jpd123-flm-b047": { yt: "HAdmKhVjVs8", credit: "Jouzu Juls (上手 ジューズ) — The ULTIMATE Japanese Te-Form CHEAT SHEET 【て Form】" },
+    "jpd123-flm-b048": { yt: "L0ZmLKggWLU", credit: "Japanese Ammo with Misa — ている/ています (To be -ing) TE Form Lesson Pt.2" },
+    "jpd123-flm-b049": { yt: "2eqE3pG-wDI", credit: "Learn Japanese with Tanaka san — 50 Basic Japanese Verbs in Dictionary, MASU and TE Forms" },
+    "jpd123-flm-b050": { yt: "e9ZH6EcGzeY", credit: "Masa Sensei — # 25 Learn Japanese - \"te\" + mo ii desu & \"te\" + imasu ～てもいいです、～ています" },
+    "jpd123-flm-b051": { yt: "4A3HgXMQFpw", credit: "Learn Japanese for beginners 【 あいう 】 — Asking and Giving Directions to Japanese Mt. Fuji | Japanese Conversation Practice" },
+    "jpd123-flm-b052": { yt: "TstpJKaEV08", credit: "Learn Japanese with Hamano — All JLPT N5 Verbs" },
   },
 };

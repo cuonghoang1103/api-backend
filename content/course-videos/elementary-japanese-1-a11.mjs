@@ -1,59 +1,86 @@
 /**
- * Video bài giảng tiếng Việt (giọng chủ kênh + giọng Nhật Azure) cho JPD113 — Elementary Japanese 1-A1.1 (≈ Dekiru Bài 0–3).
- * ─────────────────────────────────────────────────────────────────────────────
- * Khung CHỜ VIDEO (15/10/2026): mỗi bài VIDEO của khoá một dòng `{ }` (seed bỏ qua dòng
- * rỗng), chú thích cuối dòng = video dự kiến theo ~/Documents/video-bai-giang/KE-HOACH-JPD.md §1.2.
- * Video tự làm nằm ở thư mục khoá `~/Videos/CuongThai-KhoaHoc/tieng-nhat-dekiru` (KHÁC slug khoá
- * Academy) ⇒ gắn bằng `xuat/gan-sach.mts` (đọc trường `academy` trong thong-tin.json, ghi
- * `vi: { url }, defaultVideoTrack: 'VI'` vào đúng dòng — cùng cách ghi với xuat/gan-web.mts).
- * Một bài Academy chỉ gắn MỘT video ⇒ bài gộp nhiều video dùng bản ghép `-tron` (xuat/ghep-phan.mts).
- *
- * Chưa có `yt` tuyển chọn ⇒ trang học chỉ có nút VI khi video lên. Áp vào CSDL:
- *   node scripts/course-video-seed.mjs --file ./content/course-videos/elementary-japanese-1-a11.mjs          (dry)
- *   node scripts/course-video-seed.mjs --file ./content/course-videos/elementary-japanese-1-a11.mjs --apply  (deploy-nha chạy --all)
+ * YouTube track cho JPD113 — Elementary Japanese 1. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/elementary-japanese-1-a11.mjs
  */
 export default {
-  courseSlug: 'elementary-japanese-1-a11',
+  courseSlug: "elementary-japanese-1-a11",
+  defaultVideoTrack: "YT",
   lessons: {
-    'jpd113-gioi-thieu': { }, // dự kiến: jp-0-1
-    'jpd113-dieu-kien-qua-mon': { }, // dự kiến: jp-0-1
-    'jpd113-hiragana-goc': { }, // dự kiến: ghép jp-h-1…h-4 (-tron)
-    'jpd113-hiragana-bien-am': { }, // dự kiến: jp-h-5
-    'jpd113-n-truong-am-tro-tu': { }, // dự kiến: jp-h-6
-    'jpd113-katakana': { }, // dự kiến: ghép jp-k-1…k-4 (-tron)
-    'jpd113-chao-hoi-so': { }, // dự kiến: jp-0-2
-    'jpd113-so-dem-day-du': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-03-so-dem-va-gia-tien-e30b88f5.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-p2
-    'jpd113-tien-gia-ca': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-03-so-dem-va-gia-tien-e30b88f5.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-p2
-    'jpd113-ngay-gio-tuoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-01-doc-gio-phut-hoi-gio-mo-cua-ff768edb.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b3-gio
-    'jpd113-youbi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-02-thu-thang-ngay-lich-nam-642c87c7.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b3-gio
-    'jpd113-dem-tang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-01-hoi-cho-toa-nha-tang-may-1ffaa516.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-p1
-    'jpd113-nguphap-chuong3': { },
-    'jpd113-bai-1-ngu-phap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-01-chao-lan-dau-noi-ten-hoi-ten-9bb5aac4.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b1-p1 (+ jp-b1-p2)
-    'jpd113-mo-ka': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-05-so-thich-to-mo-giong-nhau-1925ebe6.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b1-p2
-    'jpd113-quoc-tich-nghe-nghiep': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-02-ten-nuoc-nguoi-nuoc-nao-khong-phai-6d511c3e.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b1-0
-    'jpd113-tu-trong-ngon-ngu-khac': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-06-cua-ai-tieng-gi-tong-hop-bai-2-d458598d.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-p3
-    'jpd113-nguphap-chuong4': { },
-    'jpd113-bai-2-3-ngu-phap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-01-hoi-cho-toa-nha-tang-may-1ffaa516.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-p1
-    'jpd113-kono-sono-ano': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-02-do-vat-gan-xa-kore-sore-are-14a6f348.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-p1
-    'jpd113-tu-de-hoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-05-nha-hang-goi-mon-nan-no-doko-no-f8d19240.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-p3
-    'jpd113-tro-tu-wo-ni-de-e': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-04-tro-tu-ni-de-ke-mot-ngay-e9d43a33.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b3-p1
-    'jpd113-kochira-dokono-nanno': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-05-nha-hang-goi-mon-nan-no-doko-no-f8d19240.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-p1
-    'jpd113-to-ya-nado': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-05-ya-nado-nani-mo-doko-e-mo-3111190d.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b3-p2
-    'jpd113-nguphap-chuong5': { },
-    'jpd113-masu-form': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-03-dong-tu-masu-tro-tu-e-o-ac6e1651.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b3-chia
-    'jpd113-dong-tu-thuong-gap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-03-dong-tu-masu-tro-tu-e-o-ac6e1651.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b3-tv2
-    'jpd113-idou-full': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-05-ya-nado-nani-mo-doko-e-mo-3111190d.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b3-p1 · jp-b3-p2
-    'jpd113-kara-made': { }, // dự kiến: jp-b3-p2
-    'jpd113-nguphap-chuong6': { },
-    'jpd113-kanji': { }, // dự kiến: jp-b1-kj
-    'jpd113-kanji-so-thoi-gian': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-06-chu-han-gio-thu-buoi-5756ffaf.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b2-kj
-    'jpd113-kanji-nguoi-truong-hoc': { }, // dự kiến: jp-b3-kj
-    'jpd113-nang-cao': { },
-    'jpd113-speaking-cau-truc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-58ec7b29.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-0-2
-    'jpd113-speaking-doc-1-7': { },
-    'jpd113-speaking-doc-8-13': { },
-    'jpd113-speaking-cau-hoi-khong-tranh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-58ec7b29.mp4' }, defaultVideoTrack: 'VI' }, // dự kiến: jp-b1-noi
-    'jpd113-speaking-cau-hoi-co-tranh': { },
-    'jpd113-speaking-lo-trinh-meo': { },
+    "jpd113-gioi-thieu": {  },
+    "jpd113-dieu-kien-qua-mon": {  },
+    "jpd113-hiragana-goc": {  },
+    "jpd113-hiragana-bien-am": {  },
+    "jpd113-n-truong-am-tro-tu": {  },
+    "jpd113-katakana": {  },
+    "jpd113-chao-hoi-so": {  },
+    "jpd113-so-dem-day-du": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-03-so-dem-va-gia-tien-e30b88f5.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-tien-gia-ca": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-03-so-dem-va-gia-tien-e30b88f5.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-ngay-gio-tuoi": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-01-doc-gio-phut-hoi-gio-mo-cua-ff768edb.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-youbi": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-02-thu-thang-ngay-lich-nam-642c87c7.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-dem-tang": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-01-hoi-cho-toa-nha-tang-may-1ffaa516.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-nguphap-chuong3": {  },
+    "jpd113-bai-1-ngu-phap": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-01-chao-lan-dau-noi-ten-hoi-ten-9bb5aac4.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-mo-ka": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-05-so-thich-to-mo-giong-nhau-1925ebe6.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-quoc-tich-nghe-nghiep": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-02-ten-nuoc-nguoi-nuoc-nao-khong-phai-6d511c3e.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-tu-trong-ngon-ngu-khac": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-06-cua-ai-tieng-gi-tong-hop-bai-2-d458598d.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-nguphap-chuong4": {  },
+    "jpd113-bai-2-3-ngu-phap": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-01-hoi-cho-toa-nha-tang-may-1ffaa516.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-kono-sono-ano": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-02-do-vat-gan-xa-kore-sore-are-14a6f348.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-tu-de-hoi": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-05-nha-hang-goi-mon-nan-no-doko-no-f8d19240.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-tro-tu-wo-ni-de-e": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-04-tro-tu-ni-de-ke-mot-ngay-e9d43a33.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-kochira-dokono-nanno": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-05-nha-hang-goi-mon-nan-no-doko-no-f8d19240.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-to-ya-nado": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-05-ya-nado-nani-mo-doko-e-mo-3111190d.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-nguphap-chuong5": {  },
+    "jpd113-masu-form": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-03-dong-tu-masu-tro-tu-e-o-ac6e1651.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-dong-tu-thuong-gap": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-03-dong-tu-masu-tro-tu-e-o-ac6e1651.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-idou-full": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-05-ya-nado-nani-mo-doko-e-mo-3111190d.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-kara-made": {  },
+    "jpd113-nguphap-chuong6": {  },
+    "jpd113-kanji": {  },
+    "jpd113-kanji-so-thoi-gian": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-06-chu-han-gio-thu-buoi-5756ffaf.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-kanji-nguoi-truong-hoc": {  },
+    "jpd113-nang-cao": {  },
+    "jpd113-speaking-cau-truc": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-58ec7b29.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-speaking-doc-1-7": {  },
+    "jpd113-speaking-doc-8-13": {  },
+    "jpd113-speaking-cau-hoi-khong-tranh": { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-58ec7b29.mp4' }, defaultVideoTrack: "VI" },
+    "jpd113-speaking-cau-hoi-co-tranh": {  },
+    "jpd113-speaking-lo-trinh-meo": {  },
+    "jpd113-flm-b001": { yt: "x9-e_3GHrzw", credit: "Langfocus — The Japanese Language" },
+    "jpd113-flm-b002": { yt: "X5muAbdK9O0", credit: "KCP NihonGO! — Learn Hiragana Ka Ki Ku Ke Ko" },
+    "jpd113-flm-b003": { yt: "6p9Il_j0zjc", credit: "Learn Japanese with JapanesePod101.com — Learn ALL Hiragana in 1 Hour - How to Write and Read Japanese" },
+    "jpd113-flm-b004": { yt: "0SAIK5dGGJM", credit: "Satou's Nihongo Playground — Hiragana -2- Learn Hiragana (Diacritical Marks, Contracted Sounds, Double Consonants)" },
+    "jpd113-flm-b005": { yt: "kEK8wOipDrc", credit: "Campanas de Japanese — How to Pronounce Kya Kyu Kyo - Japanese Pronunciation" },
+    "jpd113-flm-b006": { yt: "DXZrxQwNtbA", credit: "Learn Japanese with Tanaka san — 50 Japanese Classroom Phrases You Should Know!" },
+    "jpd113-flm-b008": { yt: "hFbsWVMCgJM", credit: "Yuko Sensei — Japanese small tsu つ -  How do you pronounce it?" },
+    "jpd113-flm-b009": { yt: "94F5sTXhhjg", credit: "Learn Japanese with JapanesePod101.com — A Complete Guide to Japanese Numbers" },
+    "jpd113-flm-b010": { yt: "qAxpv3cCHO8", credit: "ShekMatz Japan — HOW TO INTRODUCE YOURSELF in JAPANESE | EASY for BEGINNERS | FREE TUTORIAL" },
+    "jpd113-flm-b011": { yt: "s6DKRgtVLGA", credit: "Learn Japanese with JapanesePod101.com — Learn ALL Katakana in 1 Hour - How to Write and Read Japanese" },
+    "jpd113-flm-b012": { yt: "4IzFp5-wCzg", credit: "Satou's Nihongo Playground — Katakana : Learn with Mnemonics" },
+    "jpd113-flm-b015": { yt: "qkgwaJzd2-c", credit: "Ichiyo's Japanese Channel — Katakana Long Vowels and the Pronunciation | Japanese Basics for Beginners" },
+    "jpd113-flm-b016": { yt: "qVGWNyvVECk", credit: "Yuko Sensei — Katakana Reading Practice (3) - Small ツ for Double Consonants #katakana" },
+    "jpd113-flm-b017": { yt: "EwJgubX_J4k", credit: "TOMO sensei — HIRAGANA TEST 01 - Japanese Words Quiz: Hiragana Reading Practice for Beginners" },
+    "jpd113-flm-b019": { yt: "X6lXlpf-n6k", credit: "Learn Japanese with JapanesePod101.com — How to Introduce Yourself in Japanese | Innovative Japanese" },
+    "jpd113-flm-b020": { yt: "7KAPJWpSEb4", credit: "SARAL JAPANI - Let's go to Japan! — Where are you from? (dochira kara / okuni wa dochira/ nihonjin) - Japanese Lesson 30" },
+    "jpd113-flm-b022": { yt: "9J4FL1CbXTg", credit: "Learn Japanese with JapanesePod101.com — の (no) #7 Ultimate Japanese Particle Guide - Learn Japanese Grammar" },
+    "jpd113-flm-b024": { yt: "N1NJ3f64Ls0", credit: "Learn Japanese From Zero! — Months and Days of the Month | Japanese From Zero! Video 22" },
+    "jpd113-flm-b027": { yt: "gRJqmOSzONE", credit: "JAPANESE WORLD ACADEMY — How to ask \"What is it?\" in Japanese : \"Nan desu ka?\"" },
+    "jpd113-flm-b028": { yt: "W68QomjbzUY", credit: "Learn Japanese with JapanesePod101.com — も (mo) #10 Ultimate Japanese Particle Guide - Learn Japanese Grammar" },
+    "jpd113-flm-b029": { yt: "UCbKbglhLC4", credit: "Learn Japanese Channel — Kanji N5 | Lesson 1 Numbers | Practice Reading and Writing for Beginners" },
+    "jpd113-flm-b034": { yt: "wvyquHHc_9o", credit: "Japanese with Jiji — [Japanese Grammar] Mastering Koko, Soko, Asoko, Doko | Japanese Location Words | Japanese with Jiji" },
+    "jpd113-flm-b035": { yt: "wngb9ZhgPtY", credit: "Learn Japanese — 「Learn Japanese」 Kochira (こちら)/Sochira (そちら)/Achira (あちら) as “this/that way”" },
+    "jpd113-flm-b036": { yt: "HlyLmM20odk", credit: "Japanese with Jiji — [Japanese Grammar] Mastering 'Kore, Sore, Are, Dore' | Creative Learning with Japanese with Jiji" },
+    "jpd113-flm-b037": { yt: "2u8X7qbUg-E", credit: "MYsensei — Genki L2  #4 この, その, あの, どの /kono sono ano dono: pointing words (JLPT N5)" },
+    "jpd113-flm-b039": { yt: "zQyYkFaaiq0", credit: "SUSHI ROOM（Japanese Lesson） — Numbers in Japanese 【1~10000】ーHow to count in Japanese." },
+    "jpd113-flm-b040": { yt: "3LnTxWD1fk0", credit: "Learn Japanese From Zero! — Possession and Particle NO | Japanese From Zero! Video 13" },
+    "jpd113-flm-b043": { yt: "0F6v45QhFW4", credit: "Learn Japanese Channel — Kanji N4 | Lesson 2 Time＆Season | Japanese Reading and Writing Practice" },
+    "jpd113-flm-b046": { yt: "OS9QtmnI39k", credit: "Learn Japanese with JapanesePod101.com — Learn Japanese Grammar - Telling Time in Japanese" },
+    "jpd113-flm-b049": { yt: "V4simApUbuI", credit: "Japanese Ammo with Misa — The Ultimate Guide to Japanese Verbs for Beginners (Let's, Want to, Don't...)" },
+    "jpd113-flm-b050": { yt: "OFCX8VdbayA", credit: "Learn Japanese with JapanesePod101.com — へ (e) #4 Ultimate Japanese Particle Guide - Learn Japanese Grammar" },
+    "jpd113-flm-b051": { yt: "yzHqn3E5SdI", credit: "Satou's Nihongo Playground — Basic Japanese for Beginners - Lesson15 : Verb (Negative Form) - N5 level" },
+    "jpd113-flm-b052": { yt: "bqsZxKOPXIE", credit: "Learn Japanese with JapanesePod101.com — で (de) #6 Ultimate Japanese Particle Guide - Learn Japanese Grammar" },
+    "jpd113-flm-b053": { yt: "-_BZBgLsUAU", credit: "Yuko Sensei — What is ます MASU Form? - How to Use Japanese Verb" },
+    "jpd113-flm-b054": { yt: "yxakQYCPzpI", credit: "Learn Japanese with JapanesePod101.com — に (ni) #5 Ultimate Japanese Particle Guide - Learn Japanese Grammar" },
+    "jpd113-flm-b055": { yt: "2eqE3pG-wDI", credit: "Learn Japanese with Tanaka san — 50 Basic Japanese Verbs in Dictionary, MASU and TE Forms" },
   },
 };

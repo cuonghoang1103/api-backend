@@ -1,0 +1,170 @@
+{
+  "id": "jpd113-noi-de-24",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 24 — Bảng tầng ひかりビル — ATM, 100円ショップ, nhà vệ sinh",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 24,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "しゅみは なんですか。",
+      "hoi": "しゅみは なんですか。",
+      "hien": "しゅみは なんですか。\nNghĩa: Sở thích của bạn là gì?",
+      "mau": "わたしの しゅみは サッカー です。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: わたしの しゅみは サッカー です。)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "B1：きっさてん",
+          "1かい：インフォメーション・ATM",
+          "2かい：100円（ひゃくえん）ショップ",
+          "3かい：ふく（ズボン・Tシャツ）・トイレ",
+          "4かい：パソコン・けいたいでんわ",
+          "5かい：ほんや",
+          "6かい：レストラン・トイレ"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-24",
+      "moTaAnh": "Mặt cắt toà nhà ひかりビル có tầng hầm và 6 tầng nổi, thang máy bên trái. Từ dưới lên: tầng hầm là quán giải khát (bàn nhỏ, tách cà phê); tầng 1 quầy thông tin + máy ATM; tầng 2 cửa hàng 100 yên (rổ đồ lặt vặt); tầng 3 quần áo (quần, áo phông); tầng 4 máy tính và điện thoại; tầng 5 hiệu sách; tầng 6 nhà hàng. Biểu tượng nhà vệ sinh có ở tầng 3 và tầng 6.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "すみません、100えんショップは なんがいですか。",
+      "hoi": "すみません、100えんショップは なんがいですか。",
+      "hien": "すみません、100円（ひゃくえん）ショップは 何階（なんがい）ですか。\nNghĩa: Xin lỗi, cửa hàng 100 yên ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "B1：きっさてん",
+          "1かい：インフォメーション・ATM",
+          "2かい：100円（ひゃくえん）ショップ",
+          "3かい：ふく（ズボン・Tシャツ）・トイレ",
+          "4かい：パソコン・けいたいでんわ",
+          "5かい：ほんや",
+          "6かい：レストラン・トイレ"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-24",
+      "moTaAnh": "Mặt cắt toà nhà ひかりビル có tầng hầm và 6 tầng nổi, thang máy bên trái. Từ dưới lên: tầng hầm là quán giải khát (bàn nhỏ, tách cà phê); tầng 1 quầy thông tin + máy ATM; tầng 2 cửa hàng 100 yên (rổ đồ lặt vặt); tầng 3 quần áo (quần, áo phông); tầng 4 máy tính và điện thoại; tầng 5 hiệu sách; tầng 6 nhà hàng. Biểu tượng nhà vệ sinh có ở tầng 3 và tầng 6.",
+      "mau": "100えんショップは にかいです。",
+      "dapAn": "2階 = にかい + です",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、パソコンうりばは なんがいですか。",
+      "hoi": "つぎに、パソコンうりばは なんがいですか。",
+      "hien": "つぎに、パソコンうりばは なんがいですか。\nNghĩa: Tiếp theo, quầy máy tính ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "B1：きっさてん",
+          "1かい：インフォメーション・ATM",
+          "2かい：100円（ひゃくえん）ショップ",
+          "3かい：ふく（ズボン・Tシャツ）・トイレ",
+          "4かい：パソコン・けいたいでんわ",
+          "5かい：ほんや",
+          "6かい：レストラン・トイレ"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-24",
+      "moTaAnh": "Mặt cắt toà nhà ひかりビル có tầng hầm và 6 tầng nổi, thang máy bên trái. Từ dưới lên: tầng hầm là quán giải khát (bàn nhỏ, tách cà phê); tầng 1 quầy thông tin + máy ATM; tầng 2 cửa hàng 100 yên (rổ đồ lặt vặt); tầng 3 quần áo (quần, áo phông); tầng 4 máy tính và điện thoại; tầng 5 hiệu sách; tầng 6 nhà hàng. Biểu tượng nhà vệ sinh có ở tầng 3 và tầng 6.",
+      "mau": "パソコンうりばは よんかいです。",
+      "dapAn": "4階 = よんかい + です",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、トイレは なんがいですか。",
+      "hoi": "つぎに、トイレは なんがいですか。",
+      "hien": "つぎに、トイレは なんがいですか。\nNghĩa: Tiếp theo, nhà vệ sinh ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "B1：きっさてん",
+          "1かい：インフォメーション・ATM",
+          "2かい：100円（ひゃくえん）ショップ",
+          "3かい：ふく（ズボン・Tシャツ）・トイレ",
+          "4かい：パソコン・けいたいでんわ",
+          "5かい：ほんや",
+          "6かい：レストラン・トイレ"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-24",
+      "moTaAnh": "Mặt cắt toà nhà ひかりビル có tầng hầm và 6 tầng nổi, thang máy bên trái. Từ dưới lên: tầng hầm là quán giải khát (bàn nhỏ, tách cà phê); tầng 1 quầy thông tin + máy ATM; tầng 2 cửa hàng 100 yên (rổ đồ lặt vặt); tầng 3 quần áo (quần, áo phông); tầng 4 máy tính và điện thoại; tầng 5 hiệu sách; tầng 6 nhà hàng. Biểu tượng nhà vệ sinh có ở tầng 3 và tầng 6.",
+      "mau": "トイレは さんがいと ろっかいです。",
+      "dapAn": "Hai tầng: 3階 さんがい と 6階 ろっかい — nối hai danh từ bằng と",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9,
+        5
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

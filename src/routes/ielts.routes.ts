@@ -198,7 +198,9 @@ router.post('/ai/tro-chuyen/luong', audioNoi.single('audio'), async (req, res) =
   try {
     let tt: Record<string, unknown> = {};
     try { tt = JSON.parse(String(req.body?.trangThai ?? '{}')) as Record<string, unknown>; } catch { /* lượt mở đầu */ }
-    await chayLuot(uid(req), { audio: req.file?.buffer, mime: req.file?.mimetype, ...tt }, gui, ctl.signal);
+    // `loiSan` / `chuDeSan` chỉ máy chủ được đặt (08/12/2026) — không cho thân yêu cầu ghi đè lời nói / prompt.
+    const { loiSan: _ls, chuDeSan: _cd, ...ttSach } = tt;
+    await chayLuot(uid(req), { audio: req.file?.buffer, mime: req.file?.mimetype, ...ttSach }, gui, ctl.signal);
   } catch (e) {
     gui({ type: 'loi', lyDo: 'loi', message: (e as Error)?.message?.slice(0, 200) || 'Có lỗi, bạn thử lại nhé.' });
   } finally {

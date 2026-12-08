@@ -1,0 +1,114 @@
+{
+  "id": "jpd123-noi-de-7",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD123-NOI",
+  "ten": "JPD123 Nói · Đề 7 — Hai toà tháp ở Tokyo — より",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 5,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 10,
+  "thuTu": 7,
+  "nguon": "jpd123-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu ① · Có tranh",
+      "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu ②③ · Không tranh",
+      "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "the",
+      "loi": "まず、この 絵を 見て ください。",
+      "hien": "まず、この 絵（え）を 見て ください。\nNghĩa: Trước tiên, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "東京（とうきょう）スカイツリー：634m",
+          "東京タワー：333m"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-7",
+      "moTaAnh": "Hai toà tháp đứng cạnh nhau: bên trái là tháp Tokyo màu đỏ trắng (thấp hơn), bên phải là Tokyo Skytree màu trắng xanh, cao gần gấp đôi.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "スカイツリーは 東京タワーより 高いですか。",
+      "hoi": "スカイツリーは 東京タワーより 高いですか。",
+      "hien": "スカイツリーは 東京（とうきょう）タワーより 高（たか）いですか。\nNghĩa: Skytree có cao hơn tháp Tokyo không?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "東京（とうきょう）スカイツリー：634m",
+          "東京タワー：333m"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-7",
+      "moTaAnh": "Hai toà tháp đứng cạnh nhau: bên trái là tháp Tokyo màu đỏ trắng (thấp hơn), bên phải là Tokyo Skytree màu trắng xanh, cao gần gấp đôi.",
+      "mau": "はい、スカイツリーは 東京タワーより 高いです。",
+      "dapAn": "はい ＋ N1 は N2 より 高いです (đúng trợ từ より; 634m > 333m).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        54
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "ベトナムの 夏は どうですか。",
+      "hoi": "ベトナムの 夏は どうですか。",
+      "hien": "ベトナムの 夏（なつ）は どうですか。\nNghĩa: Mùa hè ở Việt Nam thế nào?",
+      "mau": "とても あついです。そして、雨が 多いです。",
+      "dapAn": "どうですか ⇒ trả lời bằng tính từ (あついです); khuyến khích thêm そして.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "あなたの 学校は どんな 学校ですか。",
+      "hoi": "あなたの 学校は どんな 学校ですか。",
+      "hien": "あなたの 学校（がっこう）は どんな 学校ですか。\nNghĩa: Trường bạn là trường như thế nào?",
+      "mau": "大きい 学校です。そして、きれいです。",
+      "dapAn": "どんな N ⇒ A ＋ N です (大きい 学校です).",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "jpd123-noi-de-21",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD123-NOI",
+  "ten": "JPD123 Nói · Đề 21 — マイさん muốn có máy ảnh mới — ほしい",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 5,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 10,
+  "thuTu": 21,
+  "nguon": "jpd123-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu ① · Có tranh",
+      "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu ②③ · Không tranh",
+      "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "the",
+      "loi": "まず、この 絵を 見て ください。",
+      "hien": "まず、この 絵（え）を 見て ください。\nNghĩa: Trước tiên, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "マイさん",
+          "あたらしい カメラが ほしい"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-21",
+      "moTaAnh": "Cô bé マイ đứng trước tủ kính cửa hàng, nhìn chăm chú một chiếc máy ảnh mới với ánh mắt thích thú.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "マイさんは 何が ほしいですか。",
+      "hoi": "マイさんは 何が ほしいですか。",
+      "hien": "マイさんは 何（なに）が ほしいですか。\nNghĩa: Chị Mai muốn có cái gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "マイさん",
+          "あたらしい カメラが ほしい"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-21",
+      "moTaAnh": "Cô bé マイ đứng trước tủ kính cửa hàng, nhìn chăm chú một chiếc máy ảnh mới với ánh mắt thích thú.",
+      "mau": "マイさんは あたらしい カメラが ほしいです。",
+      "dapAn": "N が ほしいです (trợ từ が) — ポイント 40.",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        40
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "今、ハノイは さむいですか。",
+      "hoi": "今、ハノイは さむいですか。",
+      "hien": "今（いま）、ハノイは さむいですか。\nNghĩa: Bây giờ Hà Nội có lạnh không?",
+      "mau": "はい、少し さむいです。",
+      "dapAn": "はい／いいえ ＋ tính từ (少し／とても／あまり).",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "この 教室に 何が ありますか。",
+      "hoi": "この 教室に 何が ありますか。",
+      "hien": "この 教室（きょうしつ）に 何（なに）が ありますか。\nNghĩa: Trong phòng học này có gì?",
+      "mau": "つくえと いすが あります。",
+      "dapAn": "N に N が あります.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

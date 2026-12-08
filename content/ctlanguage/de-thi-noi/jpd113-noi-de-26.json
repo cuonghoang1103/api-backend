@@ -1,0 +1,161 @@
+{
+  "id": "jpd113-noi-de-26",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 26 — Nhân viên quầy thông tin — こちら／そちら／あちら",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 26,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "まいにち、何をしますか。／何時に おきますか／何時に ねますか。",
+      "hoi": "まいにち、何をしますか。／何時に おきますか／何時に ねますか。",
+      "hien": "まいにち、何をしますか。／何時に おきますか／何時に ねますか。\nNghĩa: Hằng ngày bạn làm gì? Dậy lúc mấy giờ? Ngủ lúc mấy giờ?",
+      "mau": "まいにち、わたしは 学校に 行きます。まいあさ、わたしは ろくじ に おきます。わたしは よる じゅういちじ に ねます。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: まいにち、わたしは 学校に 行きます。まいあさ、わたしは ろくじ に おきます。わたしは よる じゅういちじ に ねます。)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（đồng phục ĐỎ）= あなた（てんいん）· B（áo XANH）= きゃく（giám khảo）",
+          "A の そば：エスカレーター",
+          "B の そば：レジ",
+          "とおく：エレベーター",
+          "てんいん ⇒ こちら／そちら／あちら（lịch sự）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-26",
+      "moTaAnh": "Bạn là nhân viên mặc đồng phục ĐỎ (A) đứng ở quầy thông tin; ngay sau lưng bạn là thang cuốn. Khách mặc áo XANH (B — giám khảo) đứng trước quầy; ngay cạnh khách là quầy thu ngân (レジ). Ở rất xa phía cuối tầng là thang máy.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "すみません、エスカレーターは どちらですか。",
+      "hoi": "すみません、エスカレーターは どちらですか。",
+      "hien": "すみません、エスカレーターは どちらですか。\nNghĩa: Xin lỗi, thang cuốn ở phía nào ạ?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（đồng phục ĐỎ）= あなた（てんいん）· B（áo XANH）= きゃく（giám khảo）",
+          "A の そば：エスカレーター",
+          "B の そば：レジ",
+          "とおく：エレベーター",
+          "てんいん ⇒ こちら／そちら／あちら（lịch sự）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-26",
+      "moTaAnh": "Bạn là nhân viên mặc đồng phục ĐỎ (A) đứng ở quầy thông tin; ngay sau lưng bạn là thang cuốn. Khách mặc áo XANH (B — giám khảo) đứng trước quầy; ngay cạnh khách là quầy thu ngân (レジ). Ở rất xa phía cuối tầng là thang máy.",
+      "mau": "エスカレーターは こちらです。",
+      "dapAn": "Nhân viên nói lịch sự; cạnh bạn ⇒ こちらです (ここです đúng vị trí nhưng kém lịch sự).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、レジは どちらですか。",
+      "hoi": "つぎに、レジは どちらですか。",
+      "hien": "つぎに、レジは どちらですか。\nNghĩa: Tiếp theo, quầy thu ngân ở phía nào?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（đồng phục ĐỎ）= あなた（てんいん）· B（áo XANH）= きゃく（giám khảo）",
+          "A の そば：エスカレーター",
+          "B の そば：レジ",
+          "とおく：エレベーター",
+          "てんいん ⇒ こちら／そちら／あちら（lịch sự）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-26",
+      "moTaAnh": "Bạn là nhân viên mặc đồng phục ĐỎ (A) đứng ở quầy thông tin; ngay sau lưng bạn là thang cuốn. Khách mặc áo XANH (B — giám khảo) đứng trước quầy; ngay cạnh khách là quầy thu ngân (レジ). Ở rất xa phía cuối tầng là thang máy.",
+      "mau": "レジは そちらです。",
+      "dapAn": "Cạnh khách (người nghe) ⇒ そちらです.",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、エレベーターは どちらですか。",
+      "hoi": "つぎに、エレベーターは どちらですか。",
+      "hien": "つぎに、エレベーターは どちらですか。\nNghĩa: Tiếp theo, thang máy ở phía nào?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（đồng phục ĐỎ）= あなた（てんいん）· B（áo XANH）= きゃく（giám khảo）",
+          "A の そば：エスカレーター",
+          "B の そば：レジ",
+          "とおく：エレベーター",
+          "てんいん ⇒ こちら／そちら／あちら（lịch sự）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-26",
+      "moTaAnh": "Bạn là nhân viên mặc đồng phục ĐỎ (A) đứng ở quầy thông tin; ngay sau lưng bạn là thang cuốn. Khách mặc áo XANH (B — giám khảo) đứng trước quầy; ngay cạnh khách là quầy thu ngân (レジ). Ở rất xa phía cuối tầng là thang máy.",
+      "mau": "エレベーターは あちらです。",
+      "dapAn": "Xa cả hai ⇒ あちらです.",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

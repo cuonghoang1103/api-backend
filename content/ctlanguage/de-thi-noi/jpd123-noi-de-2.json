@@ -73,7 +73,10 @@
    "mau": "パクさんは ジュースを 飲んで います。",
    "dapAn": "Nói đúng anh Pak đang uống nước ép/nước uống với thể て います (ジュースを 飲んで います).",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    64
+   ]
   },
   {
    "phan": "p2",

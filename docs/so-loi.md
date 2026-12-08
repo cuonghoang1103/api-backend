@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — Trò chuyện CuongMini (web) — thân yêu cầu ghi đè được `loiSan` (trường chỉ máy chủ được đặt)
+- **Triệu chứng:** soát khi làm "Gọi CuongMini theo bài": `POST /api/v1/ielts/ai/tro-chuyen/luong` trải nguyên JSON `trangThai` của trình duyệt vào `chayLuot` ⇒ ai cũng gửi được `loiSan` (lời đọc sẵn của giám khảo thi nói) để mượn máy đọc TTS của web đọc chữ tuỳ ý, không qua model, không ăn trần.
+- **Nguyên nhân:** `src/routes/ielts.routes.ts:201` `{ ...tt }` không lọc; tuyến app (`goiCuongMini.ts`) có xoá `loiSan` nhưng tuyến web thì không.
+- **Cách sửa:** tuyến web bỏ `loiSan` + `chuDeSan` (chủ đề dựng sẵn mới thêm — prompt do máy chủ dựng) trước khi gọi `chayLuot`; tuyến app bỏ cả `chuDeSan`; test `goiTheoBaiThuan.test.ts` kiểm app không đặt được `chuDeSan` (nhánh ctl-goi-theo-bai).
+- **Ảnh hưởng:** chưa thấy lạm dụng; hành vi web không đổi (web không bao giờ gửi hai trường này).
+- **Bài học:** trường "chỉ máy chủ được đặt" trong kiểu vào chung (`VaoLuot`) phải bị xoá ở MỌI tuyến nhận thân yêu cầu — thêm trường như vậy ⇒ grep mọi chỗ gọi hàm đó.
+
 ### 08/12/2026 — Khung khoá mới — `shortDescription` dài 560–803 ký tự (cột VarChar(500)) ⇒ seed sẽ chết lúc deploy
 - **Triệu chứng:** chưa nổ (bắt được trước deploy): 5 khung mới commit 3def7aa92 (jenkins-gitlab-ci 613, azure-devops 560, computer-vision-ocr 644, phong-van-big-tech 703, xay-llm-tu-so-0 803 ký tự) — seed nội dung ghi `course.shortDescription` vào cột `VarChar(500)` ⇒ lỗi giữa bước seed của deploy-nha.
 - **Nguyên nhân:** khung do agent viết tay ở `content/courses/<slug>.mjs`; `node -e import(...)` và `course-content-check.mjs` đều không kiểm độ dài trường so với schema Prisma; mình chỉ kiểm import + số chương trước khi commit.

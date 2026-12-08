@@ -1,0 +1,114 @@
+{
+  "id": "jpd123-noi-de-13",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD123-NOI",
+  "ten": "JPD123 Nói · Đề 13 — Giờ nghỉ trưa của ミンさん — もう／まだ",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 5,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 10,
+  "thuTu": 13,
+  "nguon": "jpd123-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu ① · Có tranh",
+      "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu ②③ · Không tranh",
+      "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "the",
+      "loi": "まず、この 絵を 見て ください。",
+      "hien": "まず、この 絵（え）を 見て ください。\nNghĩa: Trước tiên, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "いま：12:30",
+          "ミンさん：ひるごはんは まだ"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-13",
+      "moTaAnh": "Anh ミン ngồi ở bàn làm việc, đồng hồ treo tường chỉ 12 giờ 30, hộp cơm trưa trước mặt vẫn còn đóng nắp (chưa ăn).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "ミンさんは もう 昼ごはんを 食べましたか。",
+      "hoi": "ミンさんは もう 昼ごはんを 食べましたか。",
+      "hien": "ミンさんは もう 昼（ひる）ごはんを 食（た）べましたか。\nNghĩa: Anh Minh đã ăn trưa chưa?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "いま：12:30",
+          "ミンさん：ひるごはんは まだ"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-13",
+      "moTaAnh": "Anh ミン ngồi ở bàn làm việc, đồng hồ treo tường chỉ 12 giờ 30, hộp cơm trưa trước mặt vẫn còn đóng nắp (chưa ăn).",
+      "mau": "いいえ、まだです。",
+      "dapAn": "Chưa ⇒ いいえ、まだです (KHÔNG nói まだ 食べませんでした) — ポイント 57.",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        57
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "もう ばんごはんを 食べましたか。",
+      "hoi": "もう ばんごはんを 食べましたか。",
+      "hien": "もう ばんごはんを 食（た）べましたか。\nNghĩa: Bạn đã ăn tối chưa?",
+      "mau": "いいえ、まだです。",
+      "dapAn": "はい、もう 食べました ／ いいえ、まだです (không nói まだ食べませんでした).",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "あなたの へやに 何が ありますか。",
+      "hoi": "あなたの へやに 何が ありますか。",
+      "hien": "あなたの へやに 何（なに）が ありますか。\nNghĩa: Trong phòng bạn có gì?",
+      "mau": "つくえと ベッドが あります。",
+      "dapAn": "N（nơi）に N が あります.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

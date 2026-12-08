@@ -66,6 +66,8 @@ export function napDeNoi(thuMuc = THU_MUC_DE_NOI): Map<string, DeNoi> {
 }
 
 const kho = () => (khoNoi ??= napDeNoi());
+/** Kho đề nói đã nạp (gọi CuongMini theo bài lấy câu hỏi TRANH có gắn `pt` — `goiTheoBai.ts`). */
+export const khoDeNoi = (): Map<string, DeNoi> => kho();
 /** Test: thay kho đề nói. */
 export function _datKhoDeNoi(m: Map<string, DeNoi> | null) { khoNoi = m; }
 /** Tên đề nói theo id (lịch sử thi dùng chung). */

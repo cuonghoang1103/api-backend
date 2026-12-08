@@ -227,7 +227,10 @@
       "mau": "ここは こうえんです。",
       "dapAn": "こうえん (công viên)",
       "diem": 15,
-      "giayNoi": 40
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
     },
     {
       "phan": "p2",
@@ -244,7 +247,10 @@
       "mau": "この 人（ひと）は テニスを します。",
       "dapAn": "テニスを します (chơi tennis, đúng trợ từ を)",
       "diem": 15,
-      "giayNoi": 40
+      "giayNoi": 40,
+      "pt": [
+        18
+      ]
     },
     {
       "phan": "p2",

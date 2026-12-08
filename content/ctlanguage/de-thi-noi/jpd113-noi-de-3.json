@@ -192,7 +192,10 @@
       "mau": "ほんやは さんがいです。",
       "dapAn": "さんがい (tầng 3, bắt buộc đọc biến âm さんがい)",
       "diem": 15,
-      "giayNoi": 40
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
     },
     {
       "phan": "p2",
@@ -216,7 +219,10 @@
       "mau": "スーパーは ちかいっかいです。",
       "dapAn": "ちかいっかい (tầng hầm 1, bắt buộc đọc biến âm いっかい)",
       "diem": 15,
-      "giayNoi": 40
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
     },
     {
       "phan": "p2",
@@ -240,7 +246,10 @@
       "mau": "かばん うりばは よんかいです。",
       "dapAn": "よんかい (tầng 4, đọc đúng よんかい)",
       "diem": 15,
-      "giayNoi": 40
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
     },
     {
       "phan": "p2",

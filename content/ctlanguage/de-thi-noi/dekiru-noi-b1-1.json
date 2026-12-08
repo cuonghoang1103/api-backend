@@ -83,7 +83,11 @@
    "mau": "たなかさんの国は日本です。",
    "dapAn": "Nhật Bản (日本です / 日本人です), dùng trọn câu です",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    3,
+    4
+   ]
   },
   {
    "phan": "p2",
@@ -104,7 +108,11 @@
    "mau": "いいえ、キムさんは会社員じゃありません。FPT大学の学生です。",
    "dapAn": "bắt đầu bằng いいえ + phủ định 会社員じゃありません + thông tin đúng FPT大学の学生です",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    1,
+    2
+   ]
   },
   {
    "phan": "p2",
@@ -125,7 +133,11 @@
    "mau": "はい、アンさんもFPT大学の学生です。",
    "dapAn": "bắt đầu bằng はい + dùng trợ từ も (アンさんもFPT大学の学生です)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    6,
+    2
+   ]
   },
   {
    "phan": "p2",

@@ -1,0 +1,169 @@
+{
+  "id": "jpd113-noi-de-23",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 23 — Bảng tầng さくらデパート (tầng hầm + 6 tầng)",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 23,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "おくには どちらですか。",
+      "hoi": "おくには どちらですか。",
+      "hien": "おくには どちらですか。\nNghĩa: Bạn đến từ nước nào?",
+      "mau": "ベトナム です。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: ベトナム です。)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "B1（ちか いっかい）：スーパー",
+          "1かい：くつ",
+          "2かい：かばん",
+          "3かい：とけい",
+          "4かい：カメラ",
+          "5かい：ほんや",
+          "6かい：レストラン"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-23",
+      "moTaAnh": "Mặt cắt một trung tâm mua sắm có tầng hầm và 6 tầng nổi, thang máy chạy dọc bên phải. Từ dưới lên: tầng hầm (dưới mặt đất) là siêu thị có rau quả; tầng 1 bày giày; tầng 2 túi xách; tầng 3 đồng hồ; tầng 4 máy ảnh; tầng 5 hiệu sách; tầng 6 nhà hàng có bàn ăn.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "カメラうりばは なんがいですか。",
+      "hoi": "カメラうりばは なんがいですか。",
+      "hien": "カメラうりばは なんがいですか。\nNghĩa: Quầy máy ảnh ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "B1（ちか いっかい）：スーパー",
+          "1かい：くつ",
+          "2かい：かばん",
+          "3かい：とけい",
+          "4かい：カメラ",
+          "5かい：ほんや",
+          "6かい：レストラン"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-23",
+      "moTaAnh": "Mặt cắt một trung tâm mua sắm có tầng hầm và 6 tầng nổi, thang máy chạy dọc bên phải. Từ dưới lên: tầng hầm (dưới mặt đất) là siêu thị có rau quả; tầng 1 bày giày; tầng 2 túi xách; tầng 3 đồng hồ; tầng 4 máy ảnh; tầng 5 hiệu sách; tầng 6 nhà hàng có bàn ăn.",
+      "mau": "カメラうりばは よんかいです。",
+      "dapAn": "4階 = よんかい + です (không nói よかい / しかい)",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、レストランは なんがいですか。",
+      "hoi": "つぎに、レストランは なんがいですか。",
+      "hien": "つぎに、レストランは なんがいですか。\nNghĩa: Tiếp theo, nhà hàng ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "B1（ちか いっかい）：スーパー",
+          "1かい：くつ",
+          "2かい：かばん",
+          "3かい：とけい",
+          "4かい：カメラ",
+          "5かい：ほんや",
+          "6かい：レストラン"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-23",
+      "moTaAnh": "Mặt cắt một trung tâm mua sắm có tầng hầm và 6 tầng nổi, thang máy chạy dọc bên phải. Từ dưới lên: tầng hầm (dưới mặt đất) là siêu thị có rau quả; tầng 1 bày giày; tầng 2 túi xách; tầng 3 đồng hồ; tầng 4 máy ảnh; tầng 5 hiệu sách; tầng 6 nhà hàng có bàn ăn.",
+      "mau": "レストランは ろっかいです。",
+      "dapAn": "6階 = ろっかい (biến âm) + です",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、スーパーは なんがいですか。",
+      "hoi": "つぎに、スーパーは なんがいですか。",
+      "hien": "つぎに、スーパーは なんがいですか。\nNghĩa: Tiếp theo, siêu thị ở tầng mấy?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "B1（ちか いっかい）：スーパー",
+          "1かい：くつ",
+          "2かい：かばん",
+          "3かい：とけい",
+          "4かい：カメラ",
+          "5かい：ほんや",
+          "6かい：レストラン"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-23",
+      "moTaAnh": "Mặt cắt một trung tâm mua sắm có tầng hầm và 6 tầng nổi, thang máy chạy dọc bên phải. Từ dưới lên: tầng hầm (dưới mặt đất) là siêu thị có rau quả; tầng 1 bày giày; tầng 2 túi xách; tầng 3 đồng hồ; tầng 4 máy ảnh; tầng 5 hiệu sách; tầng 6 nhà hàng có bàn ăn.",
+      "mau": "スーパーは ちか いっかいです。",
+      "dapAn": "Tầng hầm 1 = ちか いっかい + です (đúng 地下)",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        9
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

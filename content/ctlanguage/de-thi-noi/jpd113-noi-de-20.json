@@ -416,7 +416,11 @@
       "mau": "ナタポンさんです。",
       "dapAn": "ナタポンさん + です (thêm さん khi nói về người khác)",
       "diem": 15,
-      "giayNoi": 40
+      "giayNoi": 40,
+      "pt": [
+        3,
+        4
+      ]
     },
     {
       "phan": "p2",
@@ -438,7 +442,10 @@
       "mau": "はたちです。",
       "dapAn": "20 tuổi = はたち (cách nói chuẩn; にじゅっさい / にじっさい cũng chấp nhận)",
       "diem": 15,
-      "giayNoi": 40
+      "giayNoi": 40,
+      "pt": [
+        3
+      ]
     },
     {
       "phan": "p2",
@@ -460,7 +467,11 @@
       "mau": "サッカーと おんがくです。",
       "dapAn": "サッカー と おんがく + です (nối hai danh từ bằng と)",
       "diem": 15,
-      "giayNoi": 40
+      "giayNoi": 40,
+      "pt": [
+        4,
+        5
+      ]
     },
     {
       "phan": "p2",

@@ -1,0 +1,116 @@
+{
+  "id": "jpd123-noi-de-17",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD123-NOI",
+  "ten": "JPD123 Nói · Đề 17 — Lớp học nóng — V て ください",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 5,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 10,
+  "thuTu": 17,
+  "nguon": "jpd123-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu ① · Có tranh",
+      "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu ②③ · Không tranh",
+      "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "the",
+      "loi": "まず、この 絵を 見て ください。",
+      "hien": "まず、この 絵（え）を 見て ください。\nNghĩa: Trước tiên, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "あなた：せんせい（áo xanh）",
+          "へや：あつい・まど（cửa sổ）が しまって いる",
+          "まどを あけます（mở cửa sổ）"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-17",
+      "moTaAnh": "Phòng học nóng bức: học sinh quạt tay, đổ mồ hôi; cửa sổ đang đóng. Bạn là giáo viên (áo xanh) đứng trên bục, một học sinh đứng dậy hỏi.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "先生、何を しましょうか。",
+      "hoi": "先生、何を しましょうか。",
+      "hien": "先生（せんせい）、何（なに）を しましょうか。\nNghĩa: Thưa thầy/cô, em làm gì ạ?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "あなた：せんせい（áo xanh）",
+          "へや：あつい・まど（cửa sổ）が しまって いる",
+          "まどを あけます（mở cửa sổ）"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-17",
+      "moTaAnh": "Phòng học nóng bức: học sinh quạt tay, đổ mồ hôi; cửa sổ đang đóng. Bạn là giáo viên (áo xanh) đứng trên bục, một học sinh đứng dậy hỏi.",
+      "mau": "まどを あけて ください。",
+      "dapAn": "Nhờ / bảo ⇒ V て ください (あけます → あけて) — ポイント 63.",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        63
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "日本で どこへ 行きたいですか。どうしてですか。",
+      "hoi": "日本で どこへ 行きたいですか。どうしてですか。",
+      "hien": "日本（にほん）で どこへ 行（い）きたいですか。どうしてですか。\nNghĩa: Ở Nhật bạn muốn đi đâu? Tại sao?",
+      "mau": "京都へ 行きたいです。古い お寺を 見たいですから。",
+      "dapAn": "N へ 行きたいです ＋ lý do ～から.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "スポーツと 音楽と どちらが 好きですか。",
+      "hoi": "スポーツと 音楽と どちらが 好きですか。",
+      "hien": "スポーツと 音楽（おんがく）と どちらが 好（す）きですか。\nNghĩa: Thể thao và âm nhạc, bạn thích cái nào hơn?",
+      "mau": "音楽の ほうが 好きです。",
+      "dapAn": "N の ほうが 好きです.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

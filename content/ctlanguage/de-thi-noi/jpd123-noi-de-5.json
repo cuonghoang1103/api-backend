@@ -63,7 +63,10 @@
    "mau": "ねこは テーブルの 下に います。",
    "dapAn": "Nói đúng vị trí con mèo ở dưới bàn (テーブルの 下に います hoặc つくえの 下に います), dùng đúng động từ います.",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    61
+   ]
   },
   {
    "phan": "p2",

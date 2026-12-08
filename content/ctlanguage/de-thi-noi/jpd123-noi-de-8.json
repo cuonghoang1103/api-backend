@@ -1,0 +1,115 @@
+{
+  "id": "jpd123-noi-de-8",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD123-NOI",
+  "ten": "JPD123 Nói · Đề 8 — Ramen rất cay và bánh không ngọt lắm — とても／あまり",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 5,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 10,
+  "thuTu": 8,
+  "nguon": "jpd123-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu ① · Có tranh",
+      "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu ②③ · Không tranh",
+      "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "the",
+      "loi": "まず、この 絵を 見て ください。",
+      "hien": "まず、この 絵（え）を 見て ください。\nNghĩa: Trước tiên, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "ラーメン：とても からい",
+          "ケーキ：あまり あまくない"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-8",
+      "moTaAnh": "Bên trái: một bát mì ramen nước dùng đỏ rực, có ớt, bốc hơi (rất cay). Bên phải: một miếng bánh ngọt kem trắng với ít trái cây, trông nhẹ nhàng (không ngọt lắm).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "この ケーキは あまいですか。",
+      "hoi": "この ケーキは あまいですか。",
+      "hien": "この ケーキは あまいですか。\nNghĩa: Bánh này có ngọt không?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "ラーメン：とても からい",
+          "ケーキ：あまり あまくない"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-8",
+      "moTaAnh": "Bên trái: một bát mì ramen nước dùng đỏ rực, có ớt, bốc hơi (rất cay). Bên phải: một miếng bánh ngọt kem trắng với ít trái cây, trông nhẹ nhàng (không ngọt lắm).",
+      "mau": "いいえ、あまり あまくないです。",
+      "dapAn": "いいえ ＋ あまり ＋ イA-くないです (あまり đi với phủ định).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        27,
+        24
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "うちから 学校まで 何で 行きますか。",
+      "hoi": "うちから 学校まで 何で 行きますか。",
+      "hien": "うちから 学校（がっこう）まで 何（なに）で 行（い）きますか。\nNghĩa: Từ nhà đến trường bạn đi bằng gì?",
+      "mau": "バイクで 行きます。",
+      "dapAn": "Phương tiện + で 行きます (đi bộ: 歩いて 行きます).",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "ハノイは ベトナムの どこですか。",
+      "hoi": "ハノイは ベトナムの どこですか。",
+      "hien": "ハノイは ベトナムの どこですか。\nNghĩa: Hà Nội ở đâu của Việt Nam?",
+      "mau": "ベトナムの 北です。",
+      "dapAn": "N（nước）の 北／南／真ん中 です.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

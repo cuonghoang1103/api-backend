@@ -85,7 +85,10 @@
    "mau": "この三つの食べ物で、焼き肉がいちばん高いです。",
    "dapAn": "焼き肉がいちばん高いです (yakiniku đắt nhất, 2.500 yên, dùng đúng trợ từ が và いちばん高いです)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    53
+   ]
   },
   {
    "phan": "p2",
@@ -107,7 +110,11 @@
    "mau": "ラーメンのほうが安いです。",
    "dapAn": "ラーメンのほうが安いです (ramen 800 yên rẻ hơn okonomiyaki 1.000 yên, dùng đúng mẫu Nのほうが安いです)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    55,
+    56
+   ]
   },
   {
    "phan": "p2",
@@ -129,7 +136,11 @@
    "mau": "すみません、今週の土曜日は約束があります。また今度、一緒に行きましょう。",
    "dapAn": "từ chối khéo bằng すみません + lý do 今週の土曜日は約束があります (có thể thêm 残念です hoặc また今度)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    48,
+    49
+   ]
   },
   {
    "phan": "p2",

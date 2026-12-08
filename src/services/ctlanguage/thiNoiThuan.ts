@@ -50,6 +50,11 @@ export interface BuocNoi {
   dapAn?: string;
   /** Điểm tối đa của câu (đề JPD, theo phiếu chấm của trường: JPD113 tranh 15 · không tranh 10; JPD123 mỗi câu 15). */
   diem?: number;
+  /**
+   * 08/12/2026 — số ポイント (điểm ngữ pháp, đánh số liên tục theo sách できる日本語: Bài 1 = 1–6 … Bài 7 = 61–71) mà câu
+   * hỏi TRANH này luyện. Dùng cho bảng phủ ポイント → đề (test) và cho "Gọi CuongMini theo bài" (hỏi bằng tranh đúng điểm).
+   */
+  pt?: number[];
 }
 
 export interface PhanNoi { id: string; ten: string; moTa: string; /** Trần giây cả phần; 0 = không giới hạn. */ giayToiDa: number }
@@ -131,6 +136,7 @@ export function kiemDeNoi(de: DeNoi): string[] {
     if (b.kieu === 'nhacLai' && !coChu(b.hoi)) loi.push(`${ob}: bước nhắc lại phải có hoi (câu gốc)`);
     if (b.anh !== undefined && !LA_ANH.test(String(b.anh))) loi.push(`${ob}: anh phải là slug ai-… (a-z0-9-)`);
     if (b.anh !== undefined && !coChu(b.moTaAnh, 20)) loi.push(`${ob}: bước có ảnh phải có moTaAnh (chữ thay thế)`);
+    if (b.pt !== undefined && (!Array.isArray(b.pt) || !b.pt.length || b.pt.some((x) => !Number.isInteger(x) || x < 1 || x > 400) || !b.anh || b.kieu !== 'hoi')) loi.push(`${ob}: pt phải là mảng số ポイント 1–400, chỉ ở câu hỏi có tranh`);
     if (laJpd && b.kieu === 'hoi' && !b.khongCham) {
       if (!coChu(b.hoi) || !coChu(b.mau) || !coChu(b.dapAn)) loi.push(`${ob}: câu JPD phải có hoi + mau + dapAn`);
       const tran = b.docTo ? 30 : 20;
@@ -345,7 +351,7 @@ export function docChamHskk(raw: string): { p2: { diem: number; nhanXet: string 
 // ─── JPD (thi nói tiếng Nhật FPT): dựng kịch bản + chấm ─────────
 
 /** Một câu hỏi của đề JPD (nguồn soạn — `content/ctlanguage/de-thi-noi/jpd*.json` dựng bằng `deNoiJpd`). */
-export interface CauJpd { loi: string; hien: string; vi: string; mau: string; dapAn: string }
+export interface CauJpd { loi: string; hien: string; vi: string; mau: string; dapAn: string; /** ポイント câu tranh luyện. */ pt?: number[] }
 export interface NguonNoiJpd {
   cap: (typeof CAP_JPD_NOI)[number];
   /** JPD113/123: số đề. DEKIRU-NOI: số thứ tự đề trong bài (1, 2…). */
@@ -382,6 +388,7 @@ export function deNoiJpd(n: NguonNoiJpd): DeNoi {
     { phan: pTranh, kieu: 'the', loi: n.tranh.gioiThieu, hien: n.tranh.gioiThieuHien, the, ...anh, giayChuanBi: 10, giayNoi: 0 },
     ...n.tranh.cau.map((c): BuocNoi => ({
       phan: pTranh, kieu: 'hoi', loi: c.loi, hoi: c.loi, hien: hienCau(c), the, ...anh, mau: c.mau, dapAn: c.dapAn, diem: ch.diemTranh, giayNoi: 40,
+      ...(c.pt?.length ? { pt: c.pt } : {}),
     })),
   ];
   const cuoi = 'p2'; // cả hai khuôn đều kết thúc ở phần 2

@@ -85,7 +85,10 @@
    "mau": "来週の日曜日、さくら公園でジャズのコンサートがあります。",
    "dapAn": "さくら公園でジャズのコンサートがあります (dùng đúng trợ từ で chỉ nơi diễn ra sự kiện và が あります)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    51
+   ]
   },
   {
    "phan": "p2",
@@ -107,7 +110,10 @@
    "mau": "男の人はチケットが2枚あります。",
    "dapAn": "チケットが2枚（にまい）あります (đọc đúng にまい, trợ từ が あります)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    52
+   ]
   },
   {
    "phan": "p2",
@@ -129,7 +135,11 @@
    "mau": "はい、いいですね。ぜひ行きましょう。",
    "dapAn": "nhận lời mời (vì thẻ ghi Chủ nhật tuần sau là ngày nghỉ) dùng はい、いいですね và 行きましょう",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    48,
+    49
+   ]
   },
   {
    "phan": "p2",

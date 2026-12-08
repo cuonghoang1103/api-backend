@@ -1,0 +1,116 @@
+{
+  "id": "jpd123-noi-de-18",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD123-NOI",
+  "ten": "JPD123 Nói · Đề 18 — Cô giáo mang nhiều sách — V ましょうか",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 5,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 10,
+  "thuTu": 18,
+  "nguon": "jpd123-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu ① · Có tranh",
+      "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu ②③ · Không tranh",
+      "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "the",
+      "loi": "まず、この 絵を 見て ください。",
+      "hien": "まず、この 絵（え）を 見て ください。\nNghĩa: Trước tiên, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "たなかせんせい：ほんが たくさん（nặng）",
+          "Bạn muốn giúp cô mang sách",
+          "もちます（mang, cầm）"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-18",
+      "moTaAnh": "Cô giáo たなか ôm một chồng sách cao và nặng ở hành lang, vẻ mặt mệt. Bạn đứng ngay cạnh cô.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "ああ、本が 多いですね。おもいです。",
+      "hoi": "ああ、本が 多いですね。おもいです。",
+      "hien": "ああ、本（ほん）が 多（おお）いですね。おもいです。\nNghĩa: Ôi, nhiều sách quá. Nặng thật.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "たなかせんせい：ほんが たくさん（nặng）",
+          "Bạn muốn giúp cô mang sách",
+          "もちます（mang, cầm）"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-18",
+      "moTaAnh": "Cô giáo たなか ôm một chồng sách cao và nặng ở hành lang, vẻ mặt mệt. Bạn đứng ngay cạnh cô.",
+      "mau": "先生、もちましょうか。",
+      "dapAn": "Đề nghị giúp ⇒ V ましょうか (ポイント 65): もちましょうか.",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        65
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "あした、やくそくが ありますか。",
+      "hoi": "あした、やくそくが ありますか。",
+      "hien": "あした、やくそくが ありますか。\nNghĩa: Ngày mai bạn có hẹn không?",
+      "mau": "はい、友だちと やくそくが あります。",
+      "dapAn": "はい、あります ／ いいえ、ありません (N が あります).",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "ベトナムで 何が いちばん おいしいですか。",
+      "hoi": "ベトナムで 何が いちばん おいしいですか。",
+      "hien": "ベトナムで 何（なに）が いちばん おいしいですか。\nNghĩa: Ở Việt Nam món gì ngon nhất?",
+      "mau": "フォーが いちばん おいしいです。",
+      "dapAn": "N が いちばん A です.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

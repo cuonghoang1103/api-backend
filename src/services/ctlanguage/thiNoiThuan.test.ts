@@ -204,10 +204,10 @@ test('chấm JPD: đề bài cho máy chấm có tranh + thẻ + chào; điểm 
   assert.equal(docChamJpd('xin lỗi', de, cau), null);
 });
 
-test('đề JPD trong repo: 22 đề JPD113 (10 đề gốc + 12 đề tranh giá/giờ/hồ sơ 02/12) + 6 đề JPD123 + 30 đề luyện theo bài Dekiru 1–15, mỗi ảnh đã khai prompt ở scripts/hinh/ai/de-thi-noi.json', () => {
+test('đề JPD trong repo: 29 đề JPD113 (10 gốc + 12 tranh giá/giờ/hồ sơ 02/12 + 7 tranh tầng/chỉ chỗ/gần–xa 08/12) + 22 đề JPD123 (6 + 16 phủ ポイント 08/12) + 30 đề luyện theo bài Dekiru 1–15, mỗi ảnh đã khai prompt ở scripts/hinh/ai/de-thi-noi.json', () => {
   const noi = [...napDeNoi().values()].filter((d) => d.kyThi === 'JPD');
-  assert.equal(noi.filter((d) => d.cap === 'JPD113-NOI').length, 22);
-  assert.equal(noi.filter((d) => d.cap === 'JPD123-NOI').length, 6);
+  assert.equal(noi.filter((d) => d.cap === 'JPD113-NOI').length, 29);
+  assert.equal(noi.filter((d) => d.cap === 'JPD123-NOI').length, 22);
   // Luyện theo bài: MỖI bài Dekiru 1–15 đúng 2 đề.
   const dk = noi.filter((d) => d.cap === 'DEKIRU-NOI');
   for (let n = 1; n <= 15; n++) assert.deepEqual(dk.filter((d) => d.bai === n).map((d) => d.id).sort(), [`dekiru-noi-b${n}-1`, `dekiru-noi-b${n}-2`], `Bài ${n}`);
@@ -220,4 +220,24 @@ test('đề JPD trong repo: 22 đề JPD113 (10 đề gốc + 12 đề tranh gi�
     for (const a of anh) assert.ok(prompt[a] && /no text/i.test(prompt[a]!), `${a}: thiếu prompt / thiếu "no text"`);
     for (const b of d.buoc) assert.ok(!/[A-Za-zÀ-ỹ]/.test(b.loi), `${d.id}: lời giám khảo chỉ tiếng Nhật: ${b.loi}`);
   }
+});
+
+test('PHỦ ポイント: mọi ポイント 1–71 của できる日本語 Bài 1–7 (JPD113 + JPD123) có ít nhất một câu hỏi TRANH (pt) trong đề JPD/DEKIRU-NOI; pt chỉ ở câu tranh', () => {
+  const noi = [...napDeNoi().values()].filter((d) => d.kyThi === 'JPD');
+  const phu = new Map<number, string[]>();
+  for (const d of noi) d.buoc.forEach((b) => { for (const p of b.pt ?? []) phu.set(p, [...(phu.get(p) ?? []), d.id]); });
+  const thieu = Array.from({ length: 71 }, (_, i) => i + 1).filter((p) => !phu.get(p)?.length);
+  assert.deepEqual(thieu, [], `ポイント chưa có câu hỏi tranh: ${thieu.join(', ')}`);
+  // ポイント 9 (ここ/そこ/あそこ · こちら… · 何階) — chủ app yêu cầu: nhiều bảng tầng KHÁC NHAU + tranh hai người chỉ chỗ.
+  assert.ok(new Set(phu.get(9)).size >= 6);
+  for (const id of ['jpd113-noi-de-23', 'jpd113-noi-de-24', 'jpd113-noi-de-25', 'jpd113-noi-de-26', 'jpd113-noi-de-27', 'jpd113-noi-de-28']) assert.ok(noi.some((d) => d.id === id), id);
+  // JPD123 mới: câu ① tranh có pt, đúng khuôn trường.
+  for (const d of noi.filter((x) => x.cap === 'JPD123-NOI')) {
+    const tranh = d.buoc.filter((b) => b.kieu === 'hoi' && b.anh);
+    assert.equal(tranh.length, 1, d.id);
+    assert.ok(tranh[0]!.pt?.length, `${d.id}: câu tranh thiếu pt`);
+  }
+  const de = noi[0]!;
+  const i = de.buoc.findIndex((b) => b.kieu === 'hoi' && !b.anh);
+  assert.ok(kiemDeNoi({ ...de, buoc: de.buoc.map((b, k) => (k === i ? { ...b, pt: [3] } : b)) }).some((l) => l.includes('pt')));
 });

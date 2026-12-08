@@ -83,7 +83,11 @@
    "mau": "ケンさんは毎朝午前6時半に起きます。",
    "dapAn": "6:30 sáng (ごぜんろくじはんに起きます), dùng đúng trợ từ に",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    19,
+    16
+   ]
   },
   {
    "phan": "p2",
@@ -104,7 +108,10 @@
    "mau": "ケンさんは毎朝パンやサラダや果物などを食べます。",
    "dapAn": "bánh mì, salad, hoa quả (パン・サラダ・果物), dùng trợ từ を và khuyến khích や〜など",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    18
+   ]
   },
   {
    "phan": "p2",
@@ -125,7 +132,10 @@
    "mau": "大学の授業は午前9時から12時15分までです。",
    "dapAn": "từ 9 giờ đến 12 giờ 15 phút, đọc đúng くじ và じゅうごふん, dùng から〜まで",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    21
+   ]
   },
   {
    "phan": "p2",

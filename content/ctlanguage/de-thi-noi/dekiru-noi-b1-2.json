@@ -83,7 +83,11 @@
    "mau": "ユリさんの誕生日は十月一日です。",
    "dapAn": "10月1日 đọc đúng biến âm じゅうがつついたち, trọn câu です",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    3,
+    4
+   ]
   },
   {
    "phan": "p2",
@@ -104,7 +108,11 @@
    "mau": "ミンさんの趣味はサッカーとテニスです。",
    "dapAn": "bóng đá và tennis, dùng trợ từ と (サッカーとテニスです)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    3,
+    4
+   ]
   },
   {
    "phan": "p2",
@@ -125,7 +133,11 @@
    "mau": "ミンさんは二十歳です。トムさんも二十歳です。",
    "dapAn": "20 tuổi đọc đúng đặc biệt はたち cho cả hai, dùng trợ từ も cho anh Tom (トムさんも二十歳です)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    3,
+    1
+   ]
   },
   {
    "phan": "p2",

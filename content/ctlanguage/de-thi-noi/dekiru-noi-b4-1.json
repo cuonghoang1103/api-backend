@@ -83,7 +83,12 @@
    "mau": "京都は日本の西です。東京から京都まで新幹線で2時間15分です。",
    "dapAn": "日本の西です và 新幹線で2時間15分です (đọc đúng にじかんじゅうごふん)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    29,
+    30,
+    31
+   ]
   },
   {
    "phan": "p2",
@@ -104,7 +109,10 @@
    "mau": "京都にお寺や川や山などがあります。",
    "dapAn": "dùng 京都に + danh từ nhìn thấy trong tranh (お寺・川・山・緑) + があります",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    28
+   ]
   },
   {
    "phan": "p2",
@@ -125,7 +133,11 @@
    "mau": "京都は古い町です。そして、きれいな町です。",
    "dapAn": "dùng tính từ bổ nghĩa danh từ 古い町 và きれいな町 (nhớ な trước danh từ), nối bằng そして (không chia thể て)",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    32,
+    25
+   ]
   },
   {
    "phan": "p2",

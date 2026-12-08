@@ -1,0 +1,159 @@
+{
+  "id": "jpd113-noi-de-28",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 28 — この／その／あの — どこの, いくら, 〜語で",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 28,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "日曜日はどこに行きますか。",
+      "hoi": "日曜日はどこに行きますか。",
+      "hien": "日曜日はどこに行きますか。\nNghĩa: Chủ Nhật bạn đi đâu?",
+      "mau": "こうえんへ 行きます。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: こうえんへ 行きます。). Đáp án gốc スポーツを しに行きます dùng ngữ pháp JPD123. Ở A1.1 trả lời こうえんへ 行きます là đúng và an toàn.",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（bạn）の そば：さいふ・イタリアの",
+          "B（giám khảo）の そば：シャツ・1,500円（えん）",
+          "とおく：カメラ・にほんの",
+          "さいふ ＝ ví（tiếng Việt）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-28",
+      "moTaAnh": "Người áo ĐỎ (A — bạn) cầm một chiếc ví da màu nâu. Người áo XANH (B — giám khảo) cầm một chiếc áo phông trắng. Ở xa phía sau, trong tủ kính, có một chiếc máy ảnh.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "その さいふは どこの さいふですか。",
+      "hoi": "その さいふは どこの さいふですか。",
+      "hien": "その さいふは どこの さいふですか。\nNghĩa: Chiếc ví đó (của bạn) là ví của nước nào?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（bạn）の そば：さいふ・イタリアの",
+          "B（giám khảo）の そば：シャツ・1,500円（えん）",
+          "とおく：カメラ・にほんの",
+          "さいふ ＝ ví（tiếng Việt）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-28",
+      "moTaAnh": "Người áo ĐỎ (A — bạn) cầm một chiếc ví da màu nâu. Người áo XANH (B — giám khảo) cầm một chiếc áo phông trắng. Ở xa phía sau, trong tủ kính, có một chiếc máy ảnh.",
+      "mau": "この さいふは イタリアの さいふです。",
+      "dapAn": "Ví gần bạn ⇒ この さいふ; xuất xứ ⇒ イタリアの さいふです.",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        8,
+        13
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、この シャツは いくらですか。",
+      "hoi": "つぎに、この シャツは いくらですか。",
+      "hien": "つぎに、この シャツは いくらですか。\nNghĩa: Tiếp theo, chiếc áo này (giám khảo cầm) bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（bạn）の そば：さいふ・イタリアの",
+          "B（giám khảo）の そば：シャツ・1,500円（えん）",
+          "とおく：カメラ・にほんの",
+          "さいふ ＝ ví（tiếng Việt）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-28",
+      "moTaAnh": "Người áo ĐỎ (A — bạn) cầm một chiếc ví da màu nâu. Người áo XANH (B — giám khảo) cầm một chiếc áo phông trắng. Ở xa phía sau, trong tủ kính, có một chiếc máy ảnh.",
+      "mau": "その シャツは せん ごひゃく えんです。",
+      "dapAn": "Gần người hỏi ⇒ その シャツ; 1,500円 = せん ごひゃく えん.",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        8,
+        11
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、「さいふ」は ベトナムごで なんですか。",
+      "hoi": "つぎに、「さいふ」は ベトナムごで なんですか。",
+      "hien": "つぎに、「さいふ」は ベトナム語（ご）で 何（なん）ですか。\nNghĩa: Tiếp theo, \"さいふ\" tiếng Việt là gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（bạn）の そば：さいふ・イタリアの",
+          "B（giám khảo）の そば：シャツ・1,500円（えん）",
+          "とおく：カメラ・にほんの",
+          "さいふ ＝ ví（tiếng Việt）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-28",
+      "moTaAnh": "Người áo ĐỎ (A — bạn) cầm một chiếc ví da màu nâu. Người áo XANH (B — giám khảo) cầm một chiếc áo phông trắng. Ở xa phía sau, trong tủ kính, có một chiếc máy ảnh.",
+      "mau": "「ví」です。",
+      "dapAn": "「さいふ」は ベトナム語で 「ví」です (～語で なんですか ⇒ 「X」です).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        15
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

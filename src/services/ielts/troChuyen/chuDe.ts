@@ -30,6 +30,12 @@ export interface ChuDe {
   cueCard?: { de: string; goiY: string[] };
   /** Chế độ giám khảo: sửa lỗi chỉ nằm trên thẻ, KHÔNG chen tiếng Việt vào lời nói (giữ nhịp phòng thi). */
   giamKhao?: boolean;
+  /**
+   * (08/12/2026 — gọi CuongMini THEO BÀI, `ctlanguage/goiTheoBai*.ts`) Luật lượt RIÊNG thay cho luật sửa lỗi/câu hỏi chung
+   * của `dungPrompt`, và trường JSON thêm sau `"cam"` (vd. `"dat":…,"chuyen":…`). Chỉ máy chủ dựng — không có trong `CHU_DE`.
+   */
+  luatThem?: string;
+  jsonThem?: string;
 }
 
 const P1 = 'IELTS Speaking Part 1 (câu hỏi ngắn về bản thân), mục tiêu band 6.5';

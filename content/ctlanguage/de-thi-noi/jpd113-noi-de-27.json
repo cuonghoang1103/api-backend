@@ -1,0 +1,155 @@
+{
+  "id": "jpd113-noi-de-27",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 27 — Đồ vật gần–xa — これ／それ／あれ, だれの, いくら",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 27,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "おしごとは？",
+      "hoi": "おしごとは？",
+      "hien": "おしごとは？\nNghĩa: Công việc của bạn là gì?",
+      "mau": "わたしの しごとは がくせい です。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: わたしの しごとは がくせい です。)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（bạn, áo ĐỎ）の て：でんしじしょ・18,000円（えん）",
+          "B（giám khảo, áo XANH）の て：とけい・やまださんの",
+          "とおく：パソコン・98,000円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-27",
+      "moTaAnh": "Người áo ĐỎ (A — bạn) cầm một chiếc kim từ điển điện tử trên tay. Người áo XANH (B — giám khảo) đứng cạnh, cầm một chiếc đồng hồ đeo tay. Ở xa phía sau, trên một chiếc bàn trưng bày, có một máy tính xách tay.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "それは なんですか。",
+      "hoi": "それは なんですか。",
+      "hien": "それは なんですか。\nNghĩa: Cái đó (trên tay bạn) là gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（bạn, áo ĐỎ）の て：でんしじしょ・18,000円（えん）",
+          "B（giám khảo, áo XANH）の て：とけい・やまださんの",
+          "とおく：パソコン・98,000円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-27",
+      "moTaAnh": "Người áo ĐỎ (A — bạn) cầm một chiếc kim từ điển điện tử trên tay. Người áo XANH (B — giám khảo) đứng cạnh, cầm một chiếc đồng hồ đeo tay. Ở xa phía sau, trên một chiếc bàn trưng bày, có một máy tính xách tay.",
+      "mau": "これは でんしじしょです。",
+      "dapAn": "Vật trong tay NGƯỜI TRẢ LỜI ⇒ これは… (giám khảo nói それ thì bạn đáp これ).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        7
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、これは だれの とけいですか。",
+      "hoi": "つぎに、これは だれの とけいですか。",
+      "hien": "つぎに、これは だれの とけいですか。\nNghĩa: Tiếp theo, cái này (trên tay giám khảo) là đồng hồ của ai?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（bạn, áo ĐỎ）の て：でんしじしょ・18,000円（えん）",
+          "B（giám khảo, áo XANH）の て：とけい・やまださんの",
+          "とおく：パソコン・98,000円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-27",
+      "moTaAnh": "Người áo ĐỎ (A — bạn) cầm một chiếc kim từ điển điện tử trên tay. Người áo XANH (B — giám khảo) đứng cạnh, cầm một chiếc đồng hồ đeo tay. Ở xa phía sau, trên một chiếc bàn trưng bày, có một máy tính xách tay.",
+      "mau": "それは やまださんの とけいです。",
+      "dapAn": "Vật gần người hỏi ⇒ それは + やまださん の とけいです (đúng trợ từ の).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        14,
+        7
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、あれは いくらですか。",
+      "hoi": "つぎに、あれは いくらですか。",
+      "hien": "つぎに、あれは いくらですか。\nNghĩa: Tiếp theo, cái kia (máy tính ở xa) bao nhiêu tiền?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "A（bạn, áo ĐỎ）の て：でんしじしょ・18,000円（えん）",
+          "B（giám khảo, áo XANH）の て：とけい・やまださんの",
+          "とおく：パソコン・98,000円（えん）"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-27",
+      "moTaAnh": "Người áo ĐỎ (A — bạn) cầm một chiếc kim từ điển điện tử trên tay. Người áo XANH (B — giám khảo) đứng cạnh, cầm một chiếc đồng hồ đeo tay. Ở xa phía sau, trên một chiếc bàn trưng bày, có một máy tính xách tay.",
+      "mau": "あれは きゅうまん はっせん えんです。",
+      "dapAn": "98,000円 = きゅうまん はっせん えん (きゅうまん + はっせん; không nói はちせん).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        11,
+        7
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

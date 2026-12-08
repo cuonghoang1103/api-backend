@@ -67,7 +67,10 @@
    "mau": "今、ゆきです。とても さむいです。",
    "dapAn": "Nói đúng trời có tuyết (ゆきです) và lạnh (さむいです) — thiếu một trong hai ý trừ điểm, nói nắng/nóng là sai.",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    32
+   ]
   },
   {
    "phan": "p2",

@@ -25,10 +25,10 @@ import { docThongBao, dsTheoDoi, dsThongBao, hoSoNguoi, soChuaDoc, theoDoi, xepH
 import { luotGau, nhoGauTraLoi } from '../services/ctlanguage/congDongGau.js';
 import { timNguoi, trucTuyen } from '../services/ctlanguage/tinNhanCTL.js';
 import { ANH_BYTE_TOI_DA, taiAnh } from '../services/ctlanguage/congDongAnh.js';
-import { chamBuoiGoi, chayLuotGoi, luotGoi } from '../services/ctlanguage/goiCuongMini.js';
+import { chamBuoiGoi, chayLuotGoi, luotGoi, type SuKienGoi } from '../services/ctlanguage/goiCuongMini.js';
+import { danhMucBai, diemChoApp } from '../services/ctlanguage/goiTheoBai.js';
 import { demCuocGoi, ghiLuotTra } from '../services/ctlanguage/khamPha.js';
 import { dsChoWeb, docNN } from '../services/ielts/troChuyen/chuDe.js';
-import type { SuKienTC } from '../services/ielts/troChuyen/troChuyenLuong.service.js';
 
 const router = Router();
 
@@ -335,6 +335,17 @@ router.post('/cong-dong/:nn', gioiHanGhi, async (req: Request, res: Response<Api
 router.get('/ai/goi/chu-de', (req: Request, res: Response<ApiResponse>) => {
   res.json({ success: true, data: { items: dsChoWeb(docNN(req.query.nn)) } });
 });
+/**
+ * GỌI THEO BÀI (08/12/2026): danh mục bài Dekiru có mẫu câu + nhóm chọn nhanh (JPD113 · Bài 1–3, JPD123 · Bài 4–7) + chế độ.
+ * App cũ không gọi ⇒ không ảnh hưởng. Máy chủ cũ (chưa có tuyến này) trả 404 ⇒ app mới ẩn mục "Luyện theo bài học".
+ */
+router.get('/ai/goi/bai', async (_req: Request, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await danhMucBai() }); } catch (e) { next(e); }
+});
+/** Điểm cần phủ của phạm vi: `?bai=1,2,3&cheDo=phan-xa|nhap-vai` ⇒ `{ tong, ds: [{id, bai, loai, ten, pt?, coTranh}] }`. */
+router.get('/ai/goi/bai/diem', async (req: Request, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await diemChoApp(req.query) }); } catch (e) { next(e); }
+});
 router.get('/ai/goi/luot', async (req: Request, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await luotGoi(req.userId!) }); } catch (e) { next(e); }
 });
@@ -347,7 +358,7 @@ router.post('/ai/goi/luong', audioGoi.single('audio'), async (req: Request, res)
   res.setHeader('Connection', 'keep-alive');
   res.setHeader('X-Accel-Buffering', 'no');
   res.flushHeaders?.();
-  const gui = (e: SuKienTC | { type: 'luot'; conLai: number | null; laPro: boolean }): void => { if (!res.writableEnded) res.write(`data: ${JSON.stringify(e)}\n\n`); };
+  const gui = (e: SuKienGoi): void => { if (!res.writableEnded) res.write(`data: ${JSON.stringify(e)}\n\n`); };
   const keepalive = setInterval(() => { if (!res.writableEnded) res.write(': ka\n\n'); }, 15_000);
   const ctl = new AbortController();
   res.on('close', () => { clearInterval(keepalive); if (!res.writableFinished) ctl.abort(); });

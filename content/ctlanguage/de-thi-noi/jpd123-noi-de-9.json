@@ -1,0 +1,115 @@
+{
+  "id": "jpd123-noi-de-9",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD123-NOI",
+  "ten": "JPD123 Nói · Đề 9 — Căn phòng rộng và sáng — そして",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 5,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 10,
+  "thuTu": 9,
+  "nguon": "jpd123-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu ① · Có tranh",
+      "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu ②③ · Không tranh",
+      "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "the",
+      "loi": "まず、この 絵を 見て ください。",
+      "hien": "まず、この 絵（え）を 見て ください。\nNghĩa: Trước tiên, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "へや：ひろい・あかるい",
+          "えきから ちかい"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-9",
+      "moTaAnh": "Một căn phòng ký túc xá rộng, có cửa sổ lớn đầy nắng, giường, bàn học gọn gàng. Ngoài cửa sổ thấy nhà ga tàu ngay gần.",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "この へやは どうですか。",
+      "hoi": "この へやは どうですか。",
+      "hien": "この へやは どうですか。\nNghĩa: Căn phòng này thế nào?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "へや：ひろい・あかるい",
+          "えきから ちかい"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-9",
+      "moTaAnh": "Một căn phòng ký túc xá rộng, có cửa sổ lớn đầy nắng, giường, bàn học gọn gàng. Ngoài cửa sổ thấy nhà ga tàu ngay gần.",
+      "mau": "ひろいです。そして、あかるいです。",
+      "dapAn": "どうですか ⇒ tính từ; hai ý cùng chiều nối bằng そして (ポイント 34).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        34,
+        33
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "きのう、何を しましたか。",
+      "hoi": "きのう、何を しましたか。",
+      "hien": "きのう、何（なに）を しましたか。\nNghĩa: Hôm qua bạn đã làm gì?",
+      "mau": "うちで 日本語を べんきょうしました。",
+      "dapAn": "Quá khứ Vました; nơi làm việc dùng で.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "先週の 週末、どこかへ 行きましたか。",
+      "hoi": "先週の 週末、どこかへ 行きましたか。",
+      "hien": "先週（せんしゅう）の 週末（しゅうまつ）、どこかへ 行（い）きましたか。\nNghĩa: Cuối tuần trước bạn có đi đâu không?",
+      "mau": "はい、こうえんへ 行きました。",
+      "dapAn": "はい ＋ N へ 行きました ／ いいえ、どこも 行きませんでした.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

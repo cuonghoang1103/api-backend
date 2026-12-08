@@ -1,0 +1,159 @@
+{
+  "id": "jpd113-noi-de-29",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD113-NOI",
+  "ten": "JPD113 Nói · Đề 29 — Cuối tuần của サラさん — 〜や〜など, どこも, Vません",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD113 (Dekiru 第1–3課): 1 câu không tranh + 3 câu về một bức tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 5 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 6,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 5,
+  "thuTu": 29,
+  "nguon": "jpd113-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu không tranh",
+      "moTa": "Một câu hỏi về bản thân (ngân hàng 22 câu)",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu hỏi về tranh",
+      "moTa": "Một bức tranh, ba câu hỏi — trả lời trọn câu です/ます",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "休みの日、何をしますか。",
+      "hoi": "休みの日、何をしますか。",
+      "hien": "休みの日、何をしますか。\nNghĩa: Ngày nghỉ bạn làm gì?",
+      "mau": "休みの日、わたしは えいがを みます。",
+      "dapAn": "Trả lời đúng câu được hỏi, trọn câu です/ます (mẫu: 休みの日、わたしは えいがを みます。)",
+      "diem": 10,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "the",
+      "loi": "では、この えを みて ください。",
+      "hien": "では、この えを みて ください。\nNghĩa: Nào, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "サラさんの しゅうまつ",
+          "どようび：テニス・かいもの・えいが",
+          "にちようび：どこも いきません（うちで ねます）",
+          "あさごはん：たべません"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-29",
+      "moTaAnh": "Tranh hai ô cuối tuần của cô サラ. Ô thứ Bảy: サラ chơi tennis, xách túi mua sắm, và xem phim ở rạp. Ô Chủ nhật: サラ ngủ ở nhà cả ngày, không đi đâu. Góc dưới: bàn ăn sáng trống, không có đồ ăn (サラ không ăn sáng).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "サラさんは どようび、なにを しますか。",
+      "hoi": "サラさんは どようび、なにを しますか。",
+      "hien": "サラさんは どようび、なにを しますか。\nNghĩa: Thứ Bảy chị Sara làm gì?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "サラさんの しゅうまつ",
+          "どようび：テニス・かいもの・えいが",
+          "にちようび：どこも いきません（うちで ねます）",
+          "あさごはん：たべません"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-29",
+      "moTaAnh": "Tranh hai ô cuối tuần của cô サラ. Ô thứ Bảy: サラ chơi tennis, xách túi mua sắm, và xem phim ở rạp. Ô Chủ nhật: サラ ngủ ở nhà cả ngày, không đi đâu. Góc dưới: bàn ăn sáng trống, không có đồ ăn (サラ không ăn sáng).",
+      "mau": "テニスや かいものなどを します。",
+      "dapAn": "Liệt kê không hết ⇒ N1 や N2 など を します (ポイント 22).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        22,
+        18
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、にちようび、どこへ いきますか。",
+      "hoi": "つぎに、にちようび、どこへ いきますか。",
+      "hien": "つぎに、にちようび、どこへ いきますか。\nNghĩa: Tiếp theo, Chủ nhật chị ấy đi đâu?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "サラさんの しゅうまつ",
+          "どようび：テニス・かいもの・えいが",
+          "にちようび：どこも いきません（うちで ねます）",
+          "あさごはん：たべません"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-29",
+      "moTaAnh": "Tranh hai ô cuối tuần của cô サラ. Ô thứ Bảy: サラ chơi tennis, xách túi mua sắm, và xem phim ở rạp. Ô Chủ nhật: サラ ngủ ở nhà cả ngày, không đi đâu. Góc dưới: bàn ăn sáng trống, không có đồ ăn (サラ không ăn sáng).",
+      "mau": "どこも いきません。",
+      "dapAn": "Không đi đâu cả ⇒ どこ（へ）も いきません (ポイント 23).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        23,
+        17
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "つぎに、サラさんは あさごはんを たべますか。",
+      "hoi": "つぎに、サラさんは あさごはんを たべますか。",
+      "hien": "つぎに、サラさんは あさごはんを たべますか。\nNghĩa: Tiếp theo, chị Sara có ăn sáng không?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi 3 câu về tranh này.",
+        "goiY": [
+          "サラさんの しゅうまつ",
+          "どようび：テニス・かいもの・えいが",
+          "にちようび：どこも いきません（うちで ねます）",
+          "あさごはん：たべません"
+        ]
+      },
+      "anh": "ai-dtn-jpd113-noi-de-29",
+      "moTaAnh": "Tranh hai ô cuối tuần của cô サラ. Ô thứ Bảy: サラ chơi tennis, xách túi mua sắm, và xem phim ở rạp. Ô Chủ nhật: サラ ngủ ở nhà cả ngày, không đi đâu. Góc dưới: bàn ăn sáng trống, không có đồ ăn (サラ không ăn sáng).",
+      "mau": "いいえ、たべません。",
+      "dapAn": "Câu có/không ⇒ いいえ + Vません (ポイント 16).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        16
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

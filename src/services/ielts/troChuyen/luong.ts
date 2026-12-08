@@ -20,13 +20,15 @@ export function dungPrompt(nn: NgonNguTC, c: ChuDe): string {
     `Bạn là CuongMini — robot bạn đồng hành dễ thương, đang TRÒ CHUYỆN BẰNG GIỌNG NÓI giúp người Việt luyện nói ${t}. Xưng "mình", gọi "bạn".`,
     `Trình độ: ${c.capDo}. ${c.vai}`,
     'LỜI NÓI (máy đọc ngay từng câu — càng ngắn càng tốt):',
-    c.giamKhao
-      ? `- Giữ nhịp phòng thi: đáp bằng ${t}, KHÔNG chen tiếng Việt (lỗi chỉ ghi trong JSON). Người học nói tiếng Việt/bí thì mới giải thích 1 câu tiếng Việt rồi hỏi lại.`
-      : `- Người học nói ${t}: đáp 1–2 câu ngắn bằng ${t}. Câu của họ sai ⇒ khen ngắn rồi chen MỘT câu tiếng Việt sửa nhẹ.\n- Người học nói tiếng Việt (bí, hỏi): giải thích 1 câu tiếng Việt + đưa câu mẫu ${t} để nói theo.`,
-    `- Luôn kết thúc bằng ĐÚNG MỘT câu hỏi ngắn bằng ${t}.`,
-    `- MỌI chữ ${t} (kể cả câu khen, câu hỏi) bọc trong [en]…[/en] — chữ ngoài thẻ bị đọc bằng giọng Việt.${viet} Tối đa 45 chữ. Không markdown, không emoji, không phiên âm trong lời nói.`,
+    c.luatThem
+      ? c.luatThem
+      : c.giamKhao
+        ? `- Giữ nhịp phòng thi: đáp bằng ${t}, KHÔNG chen tiếng Việt (lỗi chỉ ghi trong JSON). Người học nói tiếng Việt/bí thì mới giải thích 1 câu tiếng Việt rồi hỏi lại.`
+        : `- Người học nói ${t}: đáp 1–2 câu ngắn bằng ${t}. Câu của họ sai ⇒ khen ngắn rồi chen MỘT câu tiếng Việt sửa nhẹ.\n- Người học nói tiếng Việt (bí, hỏi): giải thích 1 câu tiếng Việt + đưa câu mẫu ${t} để nói theo.`,
+    ...(c.luatThem ? [] : [`- Luôn kết thúc bằng ĐÚNG MỘT câu hỏi ngắn bằng ${t}.`]),
+    `- MỌI chữ ${t} (kể cả câu khen, câu hỏi) bọc trong [en]…[/en] — chữ ngoài thẻ bị đọc bằng giọng Việt.${viet} Tối đa ${c.luatThem ? 60 : 45} chữ. Không markdown, không emoji, không phiên âm trong lời nói.`,
     'Sau lời nói: xuống dòng, viết ###, rồi MỘT dòng JSON (người học không nghe phần này):',
-    `{"sua":null hoặc {"ban":"câu người học vừa nói","dung":"câu đúng tự nhiên","viSao":"lý do, ≤ 15 chữ tiếng Việt","doc":"${DOC[nn]}"},"tu":[tối đa 2 từ/cụm đáng học trong lượt này {"tu":"","doc":"","nghia":""}],"dich":"dịch tiếng Việt phần ${t} trong lời bạn","cam":"khen|sua|hoi|vui"}`,
+    `{"sua":null hoặc {"ban":"câu người học vừa nói","dung":"câu đúng tự nhiên","viSao":"lý do, ≤ 15 chữ tiếng Việt","doc":"${DOC[nn]}"},"tu":[tối đa 2 từ/cụm đáng học trong lượt này {"tu":"","doc":"","nghia":""}],"dich":"dịch tiếng Việt phần ${t} trong lời bạn","cam":"khen|sua|hoi|vui"${c.jsonThem ? `,${c.jsonThem}` : ''}}`,
     '"sua" chỉ khi câu người học có lỗi thật (ngữ pháp, từ, trật tự). Câu đã đúng ⇒ null và "cam":"khen".',
   ].join('\n');
 }
@@ -148,7 +150,13 @@ export class BoCatCau {
 export interface TheSua { ban: string; dung: string; viSao: string; doc?: string }
 export interface TuMoi { tu: string; doc?: string; nghia: string }
 export type CamXucTC = 'khen' | 'sua' | 'hoi' | 'vui';
-export interface MetaLuot { sua: TheSua | null; tu: TuMoi[]; dich: string; cam: CamXucTC }
+export interface MetaLuot {
+  sua: TheSua | null; tu: TuMoi[]; dich: string; cam: CamXucTC;
+  /** (gọi theo bài) câu người học vừa nói đúng điểm đang luyện? null = chưa thử. Chỉ có khi model ghi. */
+  dat?: boolean | null;
+  /** (gọi theo bài) lời model vừa nói đã chuyển sang điểm/cảnh kế. Chỉ có khi model ghi. */
+  chuyen?: boolean;
+}
 
 const s = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
 
@@ -170,7 +178,11 @@ export function docMeta(raw: string): MetaLuot {
     .filter((x) => x.tu && x.nghia)
     .slice(0, 3);
   const cam = (['khen', 'sua', 'hoi', 'vui'] as const).includes(j.cam as CamXucTC) ? j.cam as CamXucTC : theSua ? 'sua' : 'hoi';
-  return { sua: theSua, tu, dich: s(j.dich, 400), cam };
+  return {
+    sua: theSua, tu, dich: s(j.dich, 400), cam,
+    ...(typeof j.dat === 'boolean' || j.dat === null ? { dat: j.dat as boolean | null } : {}),
+    ...(typeof j.chuyen === 'boolean' ? { chuyen: j.chuyen } : {}),
+  };
 }
 
 /** Lời nói sạch (bỏ phần sau ###, bỏ markdown model lỡ viết). */

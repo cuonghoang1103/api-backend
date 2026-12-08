@@ -67,7 +67,10 @@
    "mau": "カフェは パン屋と 本屋の 間に あります。",
    "dapAn": "Nói đúng vị trí quán cà phê ở giữa tiệm bánh mì và hiệu sách (パン屋と 本屋の 間に あります) hoặc bên cạnh tiệm bánh mì / hiệu sách (パン屋の となり / 本屋の となりに あります), dùng đúng あります.",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    61
+   ]
   },
   {
    "phan": "p2",

@@ -69,7 +69,11 @@
    "mau": "ハチの ほうが 大きいです。",
    "dapAn": "Chọn đúng Hachi to hơn với cấu trúc so sánh ハチの ほうが 大きいです.",
    "diem": 15,
-   "giayNoi": 40
+   "giayNoi": 40,
+   "pt": [
+    55,
+    56
+   ]
   },
   {
    "phan": "p2",

@@ -1,0 +1,115 @@
+{
+  "id": "jpd123-noi-de-10",
+  "nn": "ja",
+  "kyThi": "JPD",
+  "cap": "JPD123-NOI",
+  "ten": "JPD123 Nói · Đề 10 — Khách sạn đẹp nhưng đắt — 〜が、〜",
+  "moTa": "Phần hỏi–đáp của bài thi nói JPD123 (Dekiru 第4–7課): câu ① có tranh + 2 câu không tranh, chấm theo phiếu của trường (trọn câu です/ます, đúng thông tin trên tranh, đúng trợ từ) + tác phong 10 điểm. Chưa có phần đọc to (Reading). Quy về thang 100.",
+  "phut": 5,
+  "diemDat": 50,
+  "diemToiDa": 100,
+  "diemTacPhong": 10,
+  "thuTu": 10,
+  "nguon": "jpd123-noi",
+  "phan": [
+    {
+      "id": "p1",
+      "ten": "Câu ① · Có tranh",
+      "moTa": "Nhìn tranh + thẻ thông tin, trả lời đúng thông tin trên tranh",
+      "giayToiDa": 0
+    },
+    {
+      "id": "p2",
+      "ten": "Câu ②③ · Không tranh",
+      "moTa": "Câu hỏi về bản thân, quê hương, sở thích, dự định",
+      "giayToiDa": 0
+    }
+  ],
+  "buoc": [
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 15,
+      "loi": "こんにちは。どうぞ よろしく おねがいします。おなまえは？",
+      "hien": "こんにちは。どうぞ よろしく おねがいします。おなまえは？\nNghĩa: Xin chào. Rất mong được giúp đỡ. Tên em là gì?"
+    },
+    {
+      "phan": "p1",
+      "kieu": "the",
+      "loi": "まず、この 絵を 見て ください。",
+      "hien": "まず、この 絵（え）を 見て ください。\nNghĩa: Trước tiên, hãy nhìn bức tranh này.",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "ホテル：きれい・あたらしい",
+          "1ばん（một đêm）：30,000円（えん）— たかい"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-10",
+      "moTaAnh": "Một khách sạn mới, sạch đẹp, sảnh lộng lẫy có đèn chùm. Một vị khách nhìn ví tiền với vẻ mặt lo lắng (giá đắt).",
+      "giayChuanBi": 10,
+      "giayNoi": 0
+    },
+    {
+      "phan": "p1",
+      "kieu": "hoi",
+      "loi": "この ホテルは どうですか。",
+      "hoi": "この ホテルは どうですか。",
+      "hien": "この ホテルは どうですか。\nNghĩa: Khách sạn này thế nào?",
+      "the": {
+        "de": "Nhìn tranh và thẻ thông tin — giám khảo sẽ hỏi một câu về tranh này.",
+        "goiY": [
+          "ホテル：きれい・あたらしい",
+          "1ばん（một đêm）：30,000円（えん）— たかい"
+        ]
+      },
+      "anh": "ai-dtn-jpd123-noi-de-10",
+      "moTaAnh": "Một khách sạn mới, sạch đẹp, sảnh lộng lẫy có đèn chùm. Một vị khách nhìn ví tiền với vẻ mặt lo lắng (giá đắt).",
+      "mau": "きれいですが、たかいです。",
+      "dapAn": "Hai ý ngược nhau (đẹp ↔ đắt) nối bằng ～が、～ (ポイント 35).",
+      "diem": 15,
+      "giayNoi": 40,
+      "pt": [
+        35,
+        33
+      ]
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "どんな 食べ物が 好きですか。",
+      "hoi": "どんな 食べ物が 好きですか。",
+      "hien": "どんな 食（た）べ物（もの）が 好（す）きですか。\nNghĩa: Bạn thích món ăn như thế nào?",
+      "mau": "あまい 食べ物が 好きです。",
+      "dapAn": "A ＋ 食べ物 が 好きです (trợ từ が).",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "loi": "夏休みに 何を したいですか。",
+      "hoi": "夏休みに 何を したいですか。",
+      "hien": "夏休（なつやす）みに 何（なに）を したいですか。\nNghĩa: Nghỉ hè bạn muốn làm gì?",
+      "mau": "りょこうを したいです。",
+      "dapAn": "V(bỏ ます)たいです.",
+      "diem": 15,
+      "giayNoi": 40
+    },
+    {
+      "phan": "p2",
+      "kieu": "hoi",
+      "khongCham": true,
+      "giayNoi": 10,
+      "loi": "これで しけんは おわりです。",
+      "hien": "これで しけんは おわりです。\nNghĩa: Bài thi đến đây là hết. (Chào giám khảo trước khi ra về: ありがとうございました。)"
+    },
+    {
+      "phan": "p2",
+      "kieu": "ket",
+      "giayNoi": 0,
+      "loi": "おつかれさまでした。"
+    }
+  ]
+}

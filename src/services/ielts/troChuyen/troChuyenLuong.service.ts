@@ -30,7 +30,7 @@ import { dauNgayVn } from '../../agent/anthropicChinhHang/hanMuc.js';
 import { docGiaSuTheoGiong, docGiong, type GiongGoi } from '../goiGiaSu.service.js';
 import { azureNgoai } from '../docTo.service.js';
 import { boSungTheNN } from '../theNgoaiNgu.js';
-import { cauMoDau, docNN, timChuDe, type NgonNguTC } from './chuDe.js';
+import { cauMoDau, docNN, timChuDe, type ChuDe, type NgonNguTC } from './chuDe.js';
 import {
   BoCatCau, chonDuong, docCaiDat, docMeta, dungPrompt, loiNoiSach, sachLichSu, thanhTinNhan,
   type DuongTC, type MetaLuot,
@@ -166,6 +166,11 @@ export interface VaoLuot {
    * ⚠️ Chỉ máy chủ được đặt (từ kịch bản đề); tuyến nào nhận thân yêu cầu của app phải tự xoá trường này trước.
    */
   loiSan?: string;
+  /**
+   * Chủ đề ĐÃ DỰNG SẴN (gọi CuongMini theo bài Dekiru — `ctlanguage/goiTheoBai.ts`, 08/12/2026): thay cho tra `chuDeId`.
+   * ⚠️ Chỉ máy chủ được đặt (như `loiSan`) — tuyến nhận thân yêu cầu của app phải xoá trường này trước.
+   */
+  chuDeSan?: ChuDe;
 }
 
 /** Câu ngoại ngữ CuongMini hỏi gần nhất trong lịch sử (để nói tiếp đúng chỗ). */
@@ -210,7 +215,7 @@ export async function chayLuot(userId: number, v: VaoLuot, gui: (e: SuKienTC) =>
   // máy chủ khỏi tổng hợp (không tốn Azure, câu đến nhanh hơn). Sự kiện `cau` vẫn gửi, chỉ `audioUrls` rỗng.
   const khongDoc = v.giong === 'may';
   const ngoai = azureNgoai(v.giongNgoai, nn);
-  const chuDe = timChuDe(nn, v.chuDeId, String(v.tenBai ?? ''));
+  const chuDe = v.chuDeSan ?? timChuDe(nn, v.chuDeId, String(v.tenBai ?? ''));
   // Chuẩn hoá thẻ ngoại ngữ NGAY ở đây: web tô đậm + lưu lịch sử đúng, "tiếp tục buổi trước" tìm đúng câu hỏi.
   const hang = new HangDoc((t) => (khongDoc ? Promise.resolve({ audioUrls: [] as string[], giongThat: giong }) : pt.tts(t, giong, nn, ngoai)), gui, t0, (t) => boSungTheNN(t, nn));
 

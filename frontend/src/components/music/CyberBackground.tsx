@@ -42,19 +42,24 @@ export default function CyberBackground() {
     const baseCtx = baseLayer.getContext('2d');
     const scanCtx = scanLayer.getContext('2d');
 
+    // Theo theme toàn site (08/12/2026): lớp `theme-dark` trên <html> ⇒ nền tối như cũ; không có ⇒
+    // nền sáng, lưới tím nhạt hơn, bỏ vạch quét (vạch đen trên nền trắng trông như bẩn màn hình).
+    const laToi = () => document.documentElement.classList.contains('theme-dark');
+
     const buildStaticLayers = () => {
+      const toi = laToi();
       baseLayer.width = canvas.width;
       baseLayer.height = canvas.height;
       scanLayer.width = canvas.width;
       scanLayer.height = canvas.height;
       if (baseCtx) {
-        baseCtx.fillStyle = '#0f172a';
+        baseCtx.fillStyle = toi ? '#0f172a' : '#f8fafc';
         baseCtx.fillRect(0, 0, canvas.width, canvas.height);
         const cols = 40;
         const rows = 40;
         const w = canvas.width / cols;
         const h = canvas.height / rows;
-        baseCtx.strokeStyle = 'rgba(139, 92, 246, 0.04)';
+        baseCtx.strokeStyle = toi ? 'rgba(139, 92, 246, 0.04)' : 'rgba(139, 92, 246, 0.07)';
         baseCtx.lineWidth = 0.5;
         for (let i = 0; i <= cols; i++) {
           baseCtx.beginPath();
@@ -71,6 +76,7 @@ export default function CyberBackground() {
       }
       if (scanCtx) {
         scanCtx.clearRect(0, 0, canvas.width, canvas.height);
+        if (!toi) return;
         scanCtx.fillStyle = 'rgba(0,0,0,0.03)';
         for (let y = 0; y < canvas.height; y += 4) {
           scanCtx.fillRect(0, y, canvas.width, 2);
@@ -85,6 +91,9 @@ export default function CyberBackground() {
     };
     resize();
     window.addEventListener('resize', resize);
+    // Đổi theme giữa chừng ⇒ dựng lại lớp nền tĩnh.
+    const theoDoiTheme = new MutationObserver(() => buildStaticLayers());
+    theoDoiTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
     // Initialize particles
     const initParticles = () => {
@@ -196,6 +205,7 @@ export default function CyberBackground() {
     return () => {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener('resize', resize);
+      theoDoiTheme.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);

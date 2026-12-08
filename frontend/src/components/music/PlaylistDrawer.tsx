@@ -104,11 +104,11 @@ export default function PlaylistDrawer() {
   const c = {
     primary: '#a855f7',
     secondary: '#ec4899',
-    text: '#f8fafc',
-    textSecondary: '#94a3b8',
-    textMuted: '#64748b',
-    glassBg: 'rgba(10,6,25,0.92)',
-    glassBgLight: 'rgba(20,15,40,0.7)',
+    text: 'var(--nhac-chu)',
+    textSecondary: 'var(--nhac-chu-2)',
+    textMuted: 'var(--nhac-chu-3)',
+    glassBg: 'var(--nhac-the-dac)',
+    glassBgLight: 'var(--nhac-phu)',
     border: 'rgba(168,85,247,0.18)',
     borderLight: 'rgba(168,85,247,0.08)',
     danger: '#f43f5e',
@@ -143,7 +143,7 @@ export default function PlaylistDrawer() {
               backdropFilter: 'blur(40px)',
               WebkitBackdropFilter: 'blur(40px)',
               borderLeft: `1px solid ${c.border}`,
-              boxShadow: `-20px 0 60px rgba(0,0,0,0.5)`,
+              boxShadow: `-20px 0 60px var(--nhac-bong-mau)`,
             }}
           >
             {/* Top accent */}
@@ -171,9 +171,9 @@ export default function PlaylistDrawer() {
               <button
                 onClick={closeDrawer}
                 className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors"
-                style={{ color: c.textMuted, background: 'rgba(255,255,255,0.04)' }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = c.text; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.08)'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = c.textMuted; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.04)'; }}
+                style={{ color: c.textMuted, background: 'var(--nhac-phu)' }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = c.text; (e.currentTarget as HTMLElement).style.background = 'var(--nhac-vien-nhe)'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = c.textMuted; (e.currentTarget as HTMLElement).style.background = 'var(--nhac-phu)'; }}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -219,7 +219,7 @@ export default function PlaylistDrawer() {
                   type="button"
                   onClick={() => coverInputRef.current?.click()}
                   className="w-10 h-10 rounded-xl overflow-hidden shrink-0 flex items-center justify-center"
-                  style={{ border: `1px dashed ${c.border}`, background: 'rgba(255,255,255,0.03)' }}
+                  style={{ border: `1px dashed ${c.border}`, background: 'var(--nhac-phu)' }}
                 >
                   <input
                     ref={coverInputRef}
@@ -243,7 +243,7 @@ export default function PlaylistDrawer() {
                   maxLength={100}
                   className="flex-1 px-3 py-2 rounded-xl text-sm outline-none transition-all min-w-0"
                   style={{
-                    background: 'rgba(255,255,255,0.05)',
+                    background: 'var(--nhac-phu)',
                     border: `1px solid ${c.border}`,
                     color: c.text,
                   }}
@@ -320,7 +320,7 @@ function PlaylistItem({
   return (
     <div
       className="rounded-xl overflow-hidden"
-      style={{ border: `1px solid ${colors.border}`, background: 'rgba(255,255,255,0.02)' }}
+      style={{ border: `1px solid ${colors.border}`, background: 'var(--nhac-phu)' }}
     >
       {/* Main row */}
       <div className="flex items-center gap-2.5 p-2.5">
@@ -389,7 +389,7 @@ function PlaylistItem({
           <button
             onClick={onToggleExpand}
             className="w-7 h-7 rounded-lg flex items-center justify-center transition-colors"
-            style={{ color: colors.textMuted, background: 'rgba(255,255,255,0.04)' }}
+            style={{ color: colors.textMuted, background: 'var(--nhac-phu)' }}
           >
             <ChevronRight
               className="w-3.5 h-3.5 transition-transform"

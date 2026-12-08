@@ -33,8 +33,8 @@ const C = {
   primary: '#8B5CF6',
   secondary: '#06b6d4',
   accent: '#ec4899',
-  text: '#f8fafc',
-  textMuted: '#94a3b8',
+  text: 'var(--nhac-chu)',
+  textMuted: 'var(--nhac-chu-2)',
   dark: '#0f172a',
 };
 
@@ -53,7 +53,7 @@ function CyberShell({ chu = 'Đang mở trang nhạc…' }: { chu?: string }) {
   return (
     <div
       className="relative min-h-screen overflow-hidden"
-      style={{ background: `linear-gradient(135deg, ${C.dark} 0%, #1e1b4b 40%, ${C.dark} 100%)` }}
+      style={{ background: 'var(--nhac-nen)' }}
     >
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen">
         <motion.div
@@ -78,20 +78,20 @@ function CyberShell({ chu = 'Đang mở trang nhạc…' }: { chu?: string }) {
 function KhungXuong() {
   return (
     <div className="max-w-7xl mx-auto flex flex-col xl:flex-row gap-6" aria-label="Đang tải thư viện nhạc" role="status">
-      <div className="w-full xl:w-[42%] rounded-3xl p-5 space-y-3" style={{ background: 'rgba(15,23,42,0.7)', border: '1px solid rgba(139,92,246,0.15)' }}>
-        <div className="h-14 w-1/2 rounded-2xl bg-white/5 animate-pulse" />
-        <div className="h-9 rounded-xl bg-white/5 animate-pulse" />
+      <div className="w-full xl:w-[42%] rounded-3xl p-5 space-y-3" style={{ background: 'var(--nhac-kinh)', border: '1px solid rgba(139,92,246,0.15)' }}>
+        <div className="h-14 w-1/2 rounded-2xl nhac-xuong animate-pulse" />
+        <div className="h-9 rounded-xl nhac-xuong animate-pulse" />
         {Array.from({ length: 7 }, (_, i) => (
           <div key={i} className="flex items-center gap-3">
-            <div className="h-11 w-11 rounded-lg bg-white/10 animate-pulse" />
+            <div className="h-11 w-11 rounded-lg nhac-xuong animate-pulse" />
             <div className="flex-1 space-y-1.5">
-              <div className="h-3 rounded bg-white/10 animate-pulse" style={{ width: `${55 + ((i * 17) % 35)}%` }} />
-              <div className="h-2.5 w-1/4 rounded bg-white/5 animate-pulse" />
+              <div className="h-3 rounded nhac-xuong animate-pulse" style={{ width: `${55 + ((i * 17) % 35)}%` }} />
+              <div className="h-2.5 w-1/4 rounded nhac-bg-phu animate-pulse" />
             </div>
           </div>
         ))}
       </div>
-      <div className="hidden xl:block flex-1 rounded-3xl bg-white/[0.03] animate-pulse" style={{ minHeight: 420 }} />
+      <div className="hidden xl:block flex-1 rounded-3xl nhac-bg-phu animate-pulse" style={{ minHeight: 420 }} />
     </div>
   );
 }
@@ -184,12 +184,12 @@ export default function CyberMusicPage() {
 
   return (
     <div
-      className="relative min-h-screen overflow-x-clip"
-      style={{ background: `linear-gradient(135deg, ${C.dark} 0%, #1e1b4b 40%, ${C.dark} 100%)` }}
+      className="nhac-trang relative min-h-screen overflow-x-clip"
+      style={{ background: 'var(--nhac-nen)' }}
     >
       {/* Đường quét mờ (chất "cyber" giữ lại, rất nhẹ) */}
       <div
-        className="pointer-events-none fixed inset-0 z-50"
+        className="nhac-vach-quet pointer-events-none fixed inset-0 z-50"
         aria-hidden
         style={{
           backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px)',
@@ -201,19 +201,19 @@ export default function CyberMusicPage() {
         <CyberBackground />
       </ClientOnly>
 
-      <div className="relative z-10 flex flex-col min-h-screen pt-16 pb-28 sm:pb-0">
+      <div className="relative z-10 flex flex-col min-h-screen pt-16">
         {/* Khung dính phía trên, ngay dưới thanh điều hướng */}
         <motion.header
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="sticky top-16 z-20 w-full"
+          className="nhac-khung-dinh sticky top-16 z-20 w-full"
         >
           <div
             className="px-4 sm:px-6 py-3"
             style={{
-              background: 'rgba(10,15,25,0.78)',
-              borderBottom: '1px solid rgba(14,165,233,0.3)',
+              background: 'var(--nhac-thanh)',
+              borderBottom: '1px solid var(--nhac-thanh-vien)',
               backdropFilter: 'blur(24px)',
               WebkitBackdropFilter: 'blur(24px)',
             }}
@@ -244,16 +244,16 @@ export default function CyberMusicPage() {
               <nav
                 aria-label="Chọn thư viện"
                 className="inline-flex items-center gap-1 p-1 rounded-xl shrink-0 md:ml-2"
-                style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+                style={{ background: 'var(--nhac-phu)', border: '1px solid var(--nhac-vien-nhe)' }}
               >
                 <span
                   aria-current="page"
                   className="px-3 py-1.5 rounded-lg text-xs font-semibold"
-                  style={{ background: `${C.secondary}22`, color: '#67e8f9', border: `1px solid ${C.secondary}55` }}
+                  style={{ background: `${C.secondary}22`, color: 'var(--nhac-lam)', border: `1px solid ${C.secondary}55` }}
                 >
                   Nhạc thường
                 </span>
-                <Link href="/music/remix" className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors hover:text-white" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                <Link href="/music/remix" className="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors nhac-hover-c1" style={{ color: 'var(--nhac-chu-2)' }}>
                   Remix
                 </Link>
               </nav>
@@ -263,8 +263,8 @@ export default function CyberMusicPage() {
                 <button
                   type="button"
                   onClick={() => setHienPhimTat(true)}
-                  className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs transition-colors hover:bg-white/10"
-                  style={{ color: C.textMuted, border: '1px solid rgba(255,255,255,0.08)' }}
+                  className="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs transition-colors nhac-hover-phu"
+                  style={{ color: C.textMuted, border: '1px solid var(--nhac-vien-nhe)' }}
                   title="Phím tắt (?)"
                   aria-label="Xem phím tắt"
                 >
@@ -275,7 +275,7 @@ export default function CyberMusicPage() {
                   onClick={refresh}
                   disabled={refreshing || isLoading}
                   className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all disabled:opacity-40 hover:brightness-125"
-                  style={{ background: `${C.primary}18`, border: '1px solid rgba(139,92,246,0.25)', color: '#c4b5fd' }}
+                  style={{ background: `${C.primary}18`, border: '1px solid rgba(139,92,246,0.25)', color: 'var(--nhac-tim)' }}
                   title="Tải lại danh sách bài"
                   aria-label="Làm mới danh sách"
                 >
@@ -285,7 +285,7 @@ export default function CyberMusicPage() {
                 <Link
                   href="/music/now-playing"
                   className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all hover:brightness-125"
-                  style={{ background: `${C.secondary}15`, border: '1px solid rgba(6,182,212,0.25)', color: '#67e8f9' }}
+                  style={{ background: `${C.secondary}15`, border: '1px solid rgba(6,182,212,0.25)', color: 'var(--nhac-lam)' }}
                   title="Mở trình phát toàn màn hình (lời bài hát, nghe cùng nhau)"
                   aria-label="Toàn màn hình"
                 >
@@ -307,7 +307,7 @@ export default function CyberMusicPage() {
               {activePlaylistId === null && !isLoading && !isError && (
                 <div
                   className="mt-2.5 flex gap-1 rounded-xl p-1 xl:hidden"
-                  style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}
+                  style={{ background: 'var(--nhac-phu)', border: '1px solid var(--nhac-vien-nhe)' }}
                   role="tablist"
                   aria-label="Chuyển danh sách / trình phát"
                 >
@@ -321,8 +321,8 @@ export default function CyberMusicPage() {
                       className="flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition-colors"
                       style={
                         mobilePane === k
-                          ? { background: `${mau}22`, color: '#e0e7ff', border: `1px solid ${mau}55` }
-                          : { color: 'rgba(255,255,255,0.6)', border: '1px solid transparent' }
+                          ? { background: `${mau}22`, color: 'var(--nhac-chu)', border: `1px solid ${mau}55` }
+                          : { color: 'var(--nhac-chu-2)', border: '1px solid transparent' }
                       }
                     >
                       {nhan}
@@ -334,12 +334,12 @@ export default function CyberMusicPage() {
           </div>
         </motion.header>
 
-        <main className="flex-1 px-3 sm:px-6 pt-5 pb-28">
+        <main className="flex-1 px-3 sm:px-6 pt-5 pb-24">
           {isLoading && <KhungXuong />}
 
           {!isLoading && isError && (
             <div className="flex flex-col items-center justify-center h-64 gap-3 text-center" role="alert">
-              <AlertTriangle className="w-9 h-9" style={{ color: '#fbbf24' }} aria-hidden />
+              <AlertTriangle className="w-9 h-9" style={{ color: 'var(--nhac-vang)' }} aria-hidden />
               <p className="text-sm font-semibold" style={{ color: C.text }}>Chưa tải được danh sách bài</p>
               <p className="text-xs max-w-sm" style={{ color: C.textMuted }}>Mạng chập chờn hoặc máy chủ đang bận. Bài đang phát (nếu có) vẫn tiếp tục.</p>
               <button
@@ -360,7 +360,7 @@ export default function CyberMusicPage() {
               ) : (
                 <>
                   {showEmpty && (
-                    <div className="mb-6 rounded-2xl px-5 py-6 text-center" style={{ background: 'rgba(15,23,42,0.7)', border: '1px dashed rgba(139,92,246,0.35)' }}>
+                    <div className="mb-6 rounded-2xl px-5 py-6 text-center" style={{ background: 'var(--nhac-kinh)', border: '1px dashed rgba(139,92,246,0.35)' }}>
                       <p className="text-sm font-semibold" style={{ color: C.text }}>Thư viện chưa có bài nào</p>
                       <p className="mt-1 text-xs" style={{ color: C.textMuted }}>
                         Dán link YouTube vào ô tìm phía trên để nghe ngay{laAdmin ? ' — rồi bấm “Lưu về R2” để đưa vào thư viện.' : '.'}

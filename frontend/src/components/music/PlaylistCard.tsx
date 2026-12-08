@@ -25,7 +25,7 @@ function PlaylistCard({ playlist, onClick }: PlaylistCardProps) {
   return (
     <motion.div
       whileHover={{ y: -4, scale: 1.02 }}
-      className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden cursor-pointer group"
+      className="nhac-bg-phu backdrop-blur-sm border nhac-vien rounded-2xl overflow-hidden cursor-pointer group"
       onClick={() => onClick(playlist)}
     >
       {/* Cover grid */}
@@ -74,13 +74,13 @@ function PlaylistCard({ playlist, onClick }: PlaylistCardProps) {
 
       {/* Info */}
       <div className="p-3">
-        <p className="text-sm font-semibold text-white truncate">{playlist.name}</p>
+        <p className="text-sm font-semibold nhac-c1 truncate">{playlist.name}</p>
         <div className="flex items-center justify-between mt-1">
-          <p className="text-xs text-gray-400 truncate">
+          <p className="text-xs nhac-c2 truncate">
             {playlist.trackCount} {playlist.trackCount === 1 ? 'track' : 'tracks'}
           </p>
           {totalSec > 0 && (
-            <p className="text-xs text-gray-500 flex items-center gap-1">
+            <p className="text-xs nhac-c3 flex items-center gap-1">
               <Clock className="w-3 h-3" />
               {formatDuration(totalSec)}
             </p>
@@ -88,7 +88,7 @@ function PlaylistCard({ playlist, onClick }: PlaylistCardProps) {
         </div>
         {/* Creator */}
         {playlist.user && (
-          <p className="text-xs text-gray-500 mt-1 truncate">
+          <p className="text-xs nhac-c3 mt-1 truncate">
             by {playlist.user.username}
           </p>
         )}

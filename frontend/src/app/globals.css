@@ -3910,6 +3910,12 @@ html.light #app-splash { background: #f6f7fb; }
   /* Global music bar sits directly ABOVE the bottom nav — never over it. */
   .music-bar-fixed {
     bottom: calc(var(--app-bottom-nav-h) + env(safe-area-inset-bottom, 0px)) !important;
+    transition: bottom 0.28s ease;
+  }
+  /* 08/12/2026: thanh điều hướng dưới trượt đi khi cuộn xuống (html.chrome-hidden) ⇒ thanh nhạc
+     hạ xuống đáy theo, không để lại một dải ~58px trống mà nội dung lọt qua. */
+  html.chrome-hidden .music-bar-fixed {
+    bottom: env(safe-area-inset-bottom, 0px) !important;
   }
 
   /* AI robot FAB floats above the nav, and above the music bar when a track

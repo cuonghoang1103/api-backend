@@ -32,10 +32,10 @@ const C = {
   secondary: '#06b6d4',
   accent: '#ec4899',
   glow: 'rgba(139,92,246,0.2)',
-  text: '#f8fafc',
-  textSecondary: '#94a3b8',
-  textMuted: '#8a94a8',
-  glassBg: 'rgba(15,23,42,0.78)',
+  text: 'var(--nhac-chu)',
+  textSecondary: 'var(--nhac-chu-2)',
+  textMuted: 'var(--nhac-chu-3)',
+  glassBg: 'var(--nhac-kinh)',
   border: 'rgba(139,92,246,0.15)',
   cardBgHover: 'rgba(139,92,246,0.08)',
   activeBg: 'rgba(139,92,246,0.12)',
@@ -292,9 +292,9 @@ export default function CyberPlaylist() {
                 onClick={() => setActiveTab(key)}
                 className="flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all"
                 style={{
-                  background: isActive ? `${C.primary}22` : 'rgba(255,255,255,0.03)',
+                  background: isActive ? `${C.primary}22` : 'var(--nhac-phu)',
                   border: `1px solid ${isActive ? `${C.primary}55` : C.border}`,
-                  color: isActive ? '#c4b5fd' : C.textMuted,
+                  color: isActive ? 'var(--nhac-tim)' : C.textMuted,
                 }}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden />
@@ -315,10 +315,10 @@ export default function CyberPlaylist() {
               value={search}
               onChange={(e) => handleSearchChange(e.target.value)}
               className="w-full rounded-xl py-2.5 pl-10 pr-9 text-sm outline-none transition-colors focus:border-violet-500"
-              style={{ background: 'rgba(255,255,255,0.04)', border: `1px solid ${C.border}`, color: C.text }}
+              style={{ background: 'var(--nhac-phu)', border: `1px solid ${C.border}`, color: C.text }}
             />
             {search && (
-              <button type="button" aria-label="Xoá bộ lọc" onClick={() => handleSearchChange('')} className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 hover:bg-white/10" style={{ color: C.textMuted }}>
+              <button type="button" aria-label="Xoá bộ lọc" onClick={() => handleSearchChange('')} className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 nhac-hover-phu" style={{ color: C.textMuted }}>
                 <X className="h-3.5 w-3.5" aria-hidden />
               </button>
             )}
@@ -344,9 +344,9 @@ export default function CyberPlaylist() {
                   onClick={() => setSortBy(key)}
                   className="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all"
                   style={{
-                    background: isActive ? `${C.secondary}20` : 'rgba(255,255,255,0.03)',
+                    background: isActive ? `${C.secondary}20` : 'var(--nhac-phu)',
                     border: `1px solid ${isActive ? `${C.secondary}55` : C.border}`,
-                    color: isActive ? '#67e8f9' : C.textMuted,
+                    color: isActive ? 'var(--nhac-lam)' : C.textMuted,
                   }}
                 >
                   {label}
@@ -360,9 +360,9 @@ export default function CyberPlaylist() {
                 onClick={() => setChiChuaR2((v) => !v)}
                 className="ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
                 style={{
-                  background: chiChuaR2 ? 'rgba(239,68,68,0.18)' : 'rgba(255,255,255,0.03)',
+                  background: chiChuaR2 ? 'rgba(239,68,68,0.18)' : 'var(--nhac-phu)',
                   border: `1px solid ${chiChuaR2 ? 'rgba(239,68,68,0.45)' : C.border}`,
-                  color: chiChuaR2 ? '#fca5a5' : C.textMuted,
+                  color: chiChuaR2 ? 'var(--nhac-do)' : C.textMuted,
                 }}
                 title="Chỉ hiện bài còn phát qua YouTube (chưa lưu về R2)"
               >
@@ -380,7 +380,7 @@ export default function CyberPlaylist() {
             whileTap={{ scale: 0.97 }}
             onClick={restoreAllTracks}
             className="mb-3 flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs"
-            style={{ background: `${C.secondary}20`, border: `1px solid ${C.secondary}40`, color: '#67e8f9' }}
+            style={{ background: `${C.secondary}20`, border: `1px solid ${C.secondary}40`, color: 'var(--nhac-lam)' }}
           >
             <ListMusic className="h-3.5 w-3.5" aria-hidden /> Quay về toàn bộ {savedAllTracks.length} bài
           </motion.button>
@@ -434,7 +434,7 @@ export default function CyberPlaylist() {
             ].map((item) => (
               <div key={item.label} className="flex items-center justify-between gap-4 py-2.5" style={{ borderBottom: `1px solid ${C.border}` }}>
                 <dt className="text-xs" style={{ color: C.textSecondary }}>{item.label}</dt>
-                <dd className="shrink-0 text-sm font-bold tabular-nums" style={{ color: '#c4b5fd' }}>{item.value}</dd>
+                <dd className="shrink-0 text-sm font-bold tabular-nums" style={{ color: 'var(--nhac-tim)' }}>{item.value}</dd>
               </div>
             ))}
           </dl>
@@ -559,7 +559,7 @@ function CyberTrackItem({
 
       {/* Tên bài (2 dòng) + ca sĩ */}
       <div className="min-w-0 flex-1">
-        <p className="nhac-ten-2-dong text-[13px] font-semibold leading-snug sm:text-sm" style={{ color: isActive ? '#c4b5fd' : C.text }} title={track.title}>
+        <p className="nhac-ten-2-dong text-[13px] font-semibold leading-snug sm:text-sm" style={{ color: isActive ? 'var(--nhac-tim)' : C.text }} title={track.title}>
           {track.title}
         </p>
         <p className="flex items-center gap-1.5 truncate text-[11px]" style={{ color: C.textMuted }} title={track.artist}>
@@ -589,7 +589,7 @@ function CyberTrackItem({
       {/* Máy tính: thanh thao tác NỔI khi rê chuột/focus — không ăn chỗ của tên bài */}
       <div
         className="absolute right-2 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded-xl px-1 py-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100 sm:flex"
-        style={{ background: 'rgba(15,23,42,0.94)', boxShadow: '0 4px 16px rgba(0,0,0,0.4)' }}
+        style={{ background: 'var(--nhac-the-dac)', boxShadow: '0 4px 16px var(--nhac-bong-mau)' }}
         onClick={(e) => e.stopPropagation()}
       >
         <NutIcon label={liked ? 'Bỏ thích' : 'Thích'} pressed={!!liked} onClick={onToggleLike} mau={liked ? C.accent : C.textSecondary}>
@@ -599,12 +599,12 @@ function CyberTrackItem({
         <NutIcon label="Thêm vào hàng đợi" onClick={onAddToQueue} mau={C.secondary}><ListPlus className="h-3.5 w-3.5" /></NutIcon>
         <NutIcon label="Thêm vào playlist" onClick={onAddToPlaylist} mau={C.primary}><Plus className="h-3.5 w-3.5" /></NutIcon>
         {onLuuR2 && (
-          <NutIcon label={dangLuu ? 'Đang lưu về R2…' : 'Lưu về R2 — nghe nền, khoá màn hình, không phụ thuộc YouTube'} onClick={onLuuR2} mau="#22d3ee" disabled={khoaLuu}>
+          <NutIcon label={dangLuu ? 'Đang lưu về R2…' : 'Lưu về R2 — nghe nền, khoá màn hình, không phụ thuộc YouTube'} onClick={onLuuR2} mau="var(--nhac-lam)" disabled={khoaLuu}>
             {dangLuu ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CloudUpload className="h-3.5 w-3.5" />}
           </NutIcon>
         )}
         {onXoa && (
-          <NutIcon label="Xoá khỏi thư viện" onClick={onXoa} mau="#fb7185"><Trash2 className="h-3.5 w-3.5" /></NutIcon>
+          <NutIcon label="Xoá khỏi thư viện" onClick={onXoa} mau="var(--nhac-hong)"><Trash2 className="h-3.5 w-3.5" /></NutIcon>
         )}
       </div>
 
@@ -624,7 +624,7 @@ function CyberTrackItem({
             {dangLuu ? <Loader2 className="h-4 w-4 animate-spin" /> : <MoreHorizontal className="h-4 w-4" />}
           </NutIcon>
           {menu && (
-            <div role="menu" className="absolute right-0 top-full z-30 mt-1 w-60 overflow-hidden rounded-xl py-1" style={{ background: 'rgba(15,23,42,0.98)', border: `1px solid ${C.border}`, boxShadow: '0 12px 32px rgba(0,0,0,0.5)' }}>
+            <div role="menu" className="absolute right-0 top-full z-30 mt-1 w-60 overflow-hidden rounded-xl py-1" style={{ background: 'var(--nhac-the-dac)', border: `1px solid ${C.border}`, boxShadow: '0 12px 32px var(--nhac-bong-mau)' }}>
               {muc.map((m) => (
                 <button
                   key={m.label}
@@ -632,8 +632,8 @@ function CyberTrackItem({
                   role="menuitem"
                   disabled={'disabled' in m && m.disabled}
                   onClick={() => { setMenu(false); m.onClick(); }}
-                  className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-[13px] hover:bg-white/5 disabled:opacity-40"
-                  style={{ color: 'tone' in m ? (m.tone === 'xoa' ? '#fda4af' : '#67e8f9') : C.text }}
+                  className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-[13px] nhac-hover-phu disabled:opacity-40"
+                  style={{ color: 'tone' in m ? (m.tone === 'xoa' ? 'var(--nhac-hong)' : 'var(--nhac-lam)') : C.text }}
                 >
                   <m.icon className="h-4 w-4 shrink-0" aria-hidden />
                   {m.label}
@@ -666,7 +666,7 @@ function NutIcon({
       onClick={(e) => { e.stopPropagation(); if (!disabled) onClick(); }}
       disabled={disabled}
       className={`flex h-8 w-8 items-center justify-center rounded-lg transition-transform hover:scale-110 active:scale-90 disabled:opacity-40 sm:h-7 sm:w-7 ${className}`}
-      style={{ color: mau, background: nen ?? `${mau}18` }}
+      style={{ color: mau, background: nen ?? `color-mix(in srgb, ${mau} 10%, transparent)` }}
       title={label}
       aria-label={label}
       aria-pressed={pressed}

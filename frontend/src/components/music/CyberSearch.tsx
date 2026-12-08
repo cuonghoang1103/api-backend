@@ -26,8 +26,8 @@ const C = {
   primary: '#8B5CF6',
   secondary: '#06b6d4',
   accent: '#ec4899',
-  text: '#f8fafc',
-  textMuted: '#94a3b8',
+  text: 'var(--nhac-chu)',
+  textMuted: 'var(--nhac-chu-2)',
 };
 
 interface KetQua {
@@ -92,8 +92,9 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
   const [ytQuery, setYtQuery] = useState('');
   const queryClient = useQueryClient();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const { laAdmin, luuVeR2 } = useNhacAdmin();
+  const { laAdmin, luuVeR2, luuTatCaVeR2 } = useNhacAdmin();
   const viec = useNhacAdminStore((s) => s.viec);
+  const loat = useNhacAdminStore((s) => s.loat);
 
   const loai = useMemo(() => phanLoaiTruyVan(query), [query]);
   const laLink = loai.loai === 'video' || loai.loai === 'playlist';
@@ -279,9 +280,28 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
       ? `Danh sách phát YouTube${totalResults ? ` · ${totalResults} bài` : ''}`
       : totalResults > 0 ? `${totalResults} kết quả` : 'Kết quả';
 
+  /** Kết quả → Track (bài tạm `yt-<id>` nếu chưa có trong thư viện). */
+  const thanhTrackTam = (r: KetQua): Track => r.track ?? {
+    id: `yt-${r.videoId}`, title: r.title, artist: r.artist, coverImage: r.thumbnail,
+    audioUrl: `https://www.youtube.com/watch?v=${r.videoId}`, duration: r.duration || '', durationSeconds: r.durationSeconds,
+  };
+  const soCanLuu = loai.loai === 'playlist' ? results.filter((r) => !(r.track && daLuuR2(r.track))).length : 0;
+  const dangChayLoat = !!loat?.dangChay;
+  /** Trạng thái của dòng trong lượt "Lưu tất cả" đang chạy (theo id bài hoặc `yt-<id>`). */
+  const ttLoat = (r: KetQua) => {
+    if (!dangChayLoat) return undefined;
+    const khoa = r.track ? String(r.track.id) : `yt-${r.videoId}`;
+    const khoaYt = `yt-${r.videoId}`;
+    return loat!.muc.find((m) => m.khoa === khoa || m.khoa === khoaYt)?.trangThai;
+  };
+
   const nutLuu = (r: KetQua) => {
     if (!laAdmin) return null;
     const daR2 = r.track ? daLuuR2(r.track) : false;
+    const tt = ttLoat(r);
+    if (!daR2 && (tt === 'cho' || tt === 'loi')) {
+      return <span className="nhac-chip" data-tt={tt}>{tt === 'cho' ? 'Đang chờ' : 'Lỗi'}</span>;
+    }
     if (daR2) {
       return (
         <span className="nhac-chip nhac-chip-r2" title="Bài đã có bản trên R2 — nghe nền / khoá màn hình được">
@@ -298,11 +318,7 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
         disabled={!!viec}
         onClick={(e) => {
           e.stopPropagation();
-          const t: Track = r.track ?? {
-            id: `yt-${r.videoId}`, title: r.title, artist: r.artist, coverImage: r.thumbnail,
-            audioUrl: `https://www.youtube.com/watch?v=${r.videoId}`, duration: r.duration || '', durationSeconds: r.durationSeconds,
-          };
-          void luuVeR2(t);
+          void luuVeR2(thanhTrackTam(r));
         }}
         title="Tải âm thanh về máy chủ (R2) — nghe nền, khoá màn hình, không phụ thuộc YouTube"
       >
@@ -377,7 +393,7 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
           aria-controls="ket-qua-tim-nhac"
           className="w-full rounded-xl py-2.5 pl-10 pr-9 text-sm outline-none transition-all sm:pr-16"
           style={{
-            background: 'rgba(255,255,255,0.05)',
+            background: 'var(--nhac-phu)',
             border: `1px solid ${open ? C.primary : 'rgba(139,92,246,0.22)'}`,
             color: C.text,
             boxShadow: open ? '0 0 20px rgba(139,92,246,0.15)' : 'none',
@@ -387,14 +403,14 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
           <button
             type="button"
             onClick={() => { setQuery(''); setYtQuery(''); inputRef.current?.focus(); }}
-            className="absolute right-3 rounded p-1 transition-colors hover:bg-white/10"
+            className="absolute right-3 rounded p-1 transition-colors nhac-hover-phu"
             style={{ color: C.textMuted }}
             aria-label="Xoá ô tìm"
           >
             <X className="h-3.5 w-3.5" aria-hidden />
           </button>
         ) : (
-          <kbd className="pointer-events-none absolute right-3 hidden rounded border px-1.5 text-[10px] sm:inline" style={{ borderColor: 'rgba(255,255,255,0.15)', color: C.textMuted }}>/</kbd>
+          <kbd className="pointer-events-none absolute right-3 hidden rounded border px-1.5 text-[10px] sm:inline" style={{ borderColor: 'var(--nhac-vien-nhe)', color: C.textMuted }}>/</kbd>
         )}
       </div>
 
@@ -408,26 +424,46 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
             transition={{ duration: 0.15 }}
             className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl md:left-auto md:w-[min(560px,92vw)]"
             style={{
-              background: '#0f172a',
+              background: 'var(--nhac-the-dac)',
               backdropFilter: 'blur(24px)',
               border: '1px solid rgba(139,92,246,0.25)',
-              boxShadow: '0 20px 60px rgba(0,0,0,0.55)',
+              boxShadow: '0 20px 60px var(--nhac-bong-mau)',
             }}
           >
-            <div className="flex items-center justify-between gap-2 px-4 py-2.5" style={{ borderBottom: '1px solid rgba(139,92,246,0.12)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5" style={{ borderBottom: '1px solid rgba(139,92,246,0.12)' }}>
               <span className="flex min-w-0 items-center gap-1.5 truncate text-[11px] font-bold uppercase tracking-wider" style={{ color: C.primary }}>
                 {loai.loai === 'playlist' ? <ListMusic className="h-3.5 w-3.5" aria-hidden /> : laLink ? <Link2 className="h-3.5 w-3.5" aria-hidden /> : null}
                 {tieuDe}
               </span>
-              {loai.loai === 'playlist' && results.length > 1 && (
-                <button
-                  type="button"
-                  className="nhac-nut-nho nhac-nut-chinh"
-                  onClick={() => { phat(results[0], results.slice(1)); dong(); setQuery(''); setYtQuery(''); }}
-                >
-                  <Play className="h-3 w-3" fill="currentColor" aria-hidden /> Phát tất cả
-                </button>
-              )}
+              <div className="flex shrink-0 items-center gap-1.5">
+                {laAdmin && loai.loai === 'playlist' && results.length > 0 && (
+                  soCanLuu === 0 ? (
+                    <span className="nhac-chip nhac-chip-r2" title="Mọi bài trong danh sách đã có bản trên R2">
+                      <CheckCircle2 className="h-3 w-3" aria-hidden /> Cả danh sách đã ở R2
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="nhac-nut-nho nhac-nut-r2"
+                      disabled={!!viec || dangChayLoat}
+                      onClick={() => void luuTatCaVeR2(results.map(thanhTrackTam))}
+                      title={`Lưu lần lượt ${soCanLuu} bài chưa có trên R2 — bài đã có thì bỏ qua, bài lỗi không làm dừng cả lượt. Tiến độ hiện ở thanh phía trên.`}
+                    >
+                      {dangChayLoat ? <Loader2 className="h-3 w-3 animate-spin" aria-hidden /> : <CloudUpload className="h-3 w-3" aria-hidden />}
+                      <span>{dangChayLoat ? 'Đang lưu…' : `Lưu tất cả về R2 (${soCanLuu})`}</span>
+                    </button>
+                  )
+                )}
+                {loai.loai === 'playlist' && results.length > 1 && (
+                  <button
+                    type="button"
+                    className="nhac-nut-nho nhac-nut-chinh"
+                    onClick={() => { phat(results[0], results.slice(1)); dong(); setQuery(''); setYtQuery(''); }}
+                  >
+                    <Play className="h-3 w-3" fill="currentColor" aria-hidden /> Phát tất cả
+                  </button>
+                )}
+              </div>
             </div>
 
             <div className="max-h-[min(70vh,440px)] overflow-y-auto py-1" role="listbox" aria-label="Kết quả tìm">
@@ -442,10 +478,10 @@ export default function CyberSearch({ localTracks }: CyberSearchProps) {
                 <div className="space-y-2 px-4 py-3" aria-label="Đang tìm">
                   {[0, 1, 2].map((i) => (
                     <div key={i} className="flex items-center gap-3">
-                      <div className="h-10 w-10 animate-pulse rounded-lg bg-white/10" />
+                      <div className="h-10 w-10 animate-pulse rounded-lg nhac-xuong" />
                       <div className="flex-1 space-y-1.5">
-                        <div className="h-3 w-2/3 animate-pulse rounded bg-white/10" />
-                        <div className="h-2.5 w-1/3 animate-pulse rounded bg-white/5" />
+                        <div className="h-3 w-2/3 animate-pulse rounded nhac-xuong" />
+                        <div className="h-2.5 w-1/3 animate-pulse rounded nhac-bg-phu" />
                       </div>
                     </div>
                   ))}

@@ -1,8 +1,83 @@
 /*
  * Trang /music (08/12/2026) — vài lớp dùng chung cho ô tìm nhận link, nút admin, thanh tiến trình.
- * Trang nhạc cố ý luôn TỐI (khung "cyber" riêng, không theo theme sáng/tối của web), nên ở đây
- * dùng màu cố định; KHÔNG dùng biến `dark:` của Tailwind (dành riêng cho Notes).
+ *
+ * THEME (08/12/2026, đợt 2): trang theo theme toàn site. Theme tối = lớp `theme-dark` trên <html>
+ * (KHÔNG phải `.dark` — Tailwind `dark:` dành riêng cho Notes, cấm dùng ở đây). Mọi màu nền/chữ/viền
+ * của trang đọc bảng biến `--nhac-*` dưới đây: mặc định = SÁNG, `html.theme-dark` đè thành TỐI.
+ * Biến đặt ở `:root` (không ở `.nhac-trang`) để cả Modal/hộp nổi render qua portal cũng đọc được;
+ * tiền tố `--nhac-` nên không đụng trang khác. Màu nhấn (tím #8B5CF6, xanh #06b6d4, hồng #ec4899)
+ * dùng chung hai theme.
  */
+:root {
+  --nhac-nen: linear-gradient(135deg, #f8fafc 0%, #f3f0ff 45%, #ecfeff 100%);
+  --nhac-chu: #0f172a;
+  --nhac-chu-2: #475569;
+  --nhac-chu-3: #5f6b7d;
+  --nhac-kinh: rgba(255, 255, 255, 0.86);
+  --nhac-the-dac: #ffffff;
+  --nhac-thanh: rgba(255, 255, 255, 0.88);
+  --nhac-thanh-vien: rgba(109, 40, 217, 0.18);
+  --nhac-phu: rgba(15, 23, 42, 0.04);
+  --nhac-phu-2: rgba(15, 23, 42, 0.08);
+  --nhac-xuong: rgba(15, 23, 42, 0.09);
+  --nhac-vien-nhe: rgba(15, 23, 42, 0.1);
+  --nhac-vien: rgba(109, 40, 217, 0.16);
+  --nhac-ray: rgba(15, 23, 42, 0.1);
+  --nhac-tim: #6d28d9;
+  --nhac-lam: #0e7490;
+  --nhac-hong: #be123c;
+  --nhac-xanh: #047857;
+  --nhac-do: #b91c1c;
+  --nhac-vang: #a16207;
+  --nhac-quang: rgba(139, 92, 246, 0.16);
+  --nhac-bong-mau: rgba(15, 23, 42, 0.14);
+  --nhac-phu-anh: rgba(255, 255, 255, 0.9);
+  --nhac-man: rgba(15, 23, 42, 0.45);
+}
+html.theme-dark {
+  --nhac-nen: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #0f172a 100%);
+  --nhac-chu: #f8fafc;
+  --nhac-chu-2: #94a3b8;
+  --nhac-chu-3: #8a94a8;
+  --nhac-kinh: rgba(15, 23, 42, 0.78);
+  --nhac-the-dac: #0f172a;
+  --nhac-thanh: rgba(10, 15, 25, 0.78);
+  --nhac-thanh-vien: rgba(14, 165, 233, 0.3);
+  --nhac-phu: rgba(255, 255, 255, 0.04);
+  --nhac-phu-2: rgba(255, 255, 255, 0.08);
+  --nhac-xuong: rgba(255, 255, 255, 0.08);
+  --nhac-vien-nhe: rgba(255, 255, 255, 0.08);
+  --nhac-vien: rgba(139, 92, 246, 0.15);
+  --nhac-ray: rgba(255, 255, 255, 0.06);
+  --nhac-tim: #c4b5fd;
+  --nhac-lam: #67e8f9;
+  --nhac-hong: #fda4af;
+  --nhac-xanh: #6ee7b7;
+  --nhac-do: #fca5a5;
+  --nhac-vang: #fbbf24;
+  --nhac-quang: rgba(139, 92, 246, 0.4);
+  --nhac-bong-mau: rgba(0, 0, 0, 0.45);
+  --nhac-phu-anh: rgba(15, 23, 42, 0.94);
+  --nhac-man: rgba(0, 0, 0, 0.75);
+}
+
+/* Lớp tiện dụng thay cho `text-white` / `text-gray-*` / `bg-white/5` cố định màu tối. */
+.nhac-c1 { color: var(--nhac-chu); }
+.nhac-c2 { color: var(--nhac-chu-2); }
+.nhac-c3 { color: var(--nhac-chu-3); }
+.nhac-hover-c1:hover { color: var(--nhac-chu); }
+.nhac-bg-phu { background-color: var(--nhac-phu); }
+.nhac-hover-phu:hover { background-color: var(--nhac-phu-2); }
+.nhac-xuong { background-color: var(--nhac-xuong); }
+.nhac-vien { border-color: var(--nhac-vien-nhe); }
+.nhac-hover-vien:hover { border-color: var(--nhac-vien); }
+.nhac-the-dac { background-color: var(--nhac-the-dac); }
+.nhac-o-nhap {
+  background-color: var(--nhac-phu);
+  border: 1px solid var(--nhac-vien-nhe);
+  color: var(--nhac-chu);
+}
+.nhac-o-nhap::placeholder { color: var(--nhac-chu-3); }
 
 /* Tên bài dài: tối đa 2 dòng thay vì cắt cụt một dòng — tên đầy đủ ở tooltip (title). */
 .nhac-ten-2-dong {
@@ -25,7 +100,7 @@
   white-space: nowrap;
   border: 1px solid rgba(139, 92, 246, 0.3);
   background: rgba(139, 92, 246, 0.12);
-  color: #c4b5fd;
+  color: var(--nhac-tim);
   transition: background-color 120ms, border-color 120ms, opacity 120ms;
 }
 .nhac-nut-nho:hover:not(:disabled) { background: rgba(139, 92, 246, 0.22); }
@@ -42,14 +117,14 @@
 .nhac-nut-r2 {
   border-color: rgba(6, 182, 212, 0.35);
   background: rgba(6, 182, 212, 0.12);
-  color: #67e8f9;
+  color: var(--nhac-lam);
 }
 .nhac-nut-r2:hover:not(:disabled) { background: rgba(6, 182, 212, 0.22); }
 
 .nhac-nut-xoa {
   border-color: rgba(244, 63, 94, 0.35);
   background: rgba(244, 63, 94, 0.1);
-  color: #fda4af;
+  color: var(--nhac-hong);
 }
 .nhac-nut-xoa:hover:not(:disabled) { background: rgba(244, 63, 94, 0.2); }
 
@@ -64,9 +139,11 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.nhac-chip-r2 { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
-.nhac-chip-co { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
-.nhac-chip-yt { background: rgba(239, 68, 68, 0.14); color: #fca5a5; }
+.nhac-chip-r2 { background: rgba(16, 185, 129, 0.14); color: var(--nhac-xanh); }
+.nhac-chip-co { background: rgba(16, 185, 129, 0.14); color: var(--nhac-xanh); }
+.nhac-chip-yt { background: rgba(239, 68, 68, 0.14); color: var(--nhac-do); }
+.nhac-chip[data-tt='cho'] { background: var(--nhac-phu-2); color: var(--nhac-chu-2); }
+.nhac-chip[data-tt='loi'] { background: rgba(239, 68, 68, 0.14); color: var(--nhac-do); }
 
 /* Thanh tiến trình "Lưu về R2" — nằm trong khung dính phía trên của trang. */
 .nhac-tien-trinh {
@@ -78,17 +155,17 @@
   border-radius: 0.75rem;
   border: 1px solid rgba(6, 182, 212, 0.35);
   background: rgba(6, 182, 212, 0.1);
-  color: #a5f3fc;
+  color: var(--nhac-lam);
 }
-.nhac-tien-trinh[data-ket-qua='ok'] { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.12); color: #a7f3d0; }
-.nhac-tien-trinh[data-ket-qua='loi'] { border-color: rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.12); color: #fecdd3; }
+.nhac-tien-trinh[data-ket-qua='ok'] { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.12); color: var(--nhac-xanh); }
+.nhac-tien-trinh[data-ket-qua='loi'] { border-color: rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.12); color: var(--nhac-hong); }
 .nhac-tien-trinh-thanh {
   position: relative;
   height: 3px;
   margin-top: 0.35rem;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--nhac-ray);
 }
 .nhac-tien-trinh-thanh > i {
   position: absolute;
@@ -106,8 +183,31 @@
   .nhac-tien-trinh-thanh > i { animation: none; width: 100%; opacity: 0.5; }
 }
 
+/* Thanh tiến độ THẬT (lượt "Lưu tất cả về R2") — không chạy vô định. */
+.nhac-tien-trinh-that > i { animation: none; transform: none; transition: width 300ms ease; }
+
+/* Lượt "Lưu tất cả về R2": khung dọc, danh sách từng bài cuộn được. */
+.nhac-loat { flex-direction: column; align-items: stretch; }
+.nhac-loat-ds {
+  max-height: 11rem;
+  overflow-y: auto;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0 0;
+  border-top: 1px solid var(--nhac-vien-nhe);
+  font-size: 11px;
+  color: var(--nhac-chu-2);
+}
+.nhac-loat-ds li { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; }
+.nhac-loat-tt { flex-shrink: 0; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.nhac-loat-ds li[data-tt='ok'] .nhac-loat-tt,
+.nhac-loat-ds li[data-tt='co-san'] .nhac-loat-tt { color: var(--nhac-xanh); }
+.nhac-loat-ds li[data-tt='dang'] .nhac-loat-tt { color: var(--nhac-lam); }
+.nhac-loat-ds li[data-tt='loi'] .nhac-loat-tt { color: var(--nhac-hong); }
+.nhac-loat-ds li[data-tt='cho'] .nhac-loat-tt,
+.nhac-loat-ds li[data-tt='huy'] .nhac-loat-tt { color: var(--nhac-chu-3); font-weight: 500; }
+
 /* Danh sách "Tiếp theo" trong khung trình phát. */
-.nhac-tiep-theo { border-top: 1px solid rgba(139, 92, 246, 0.15); }
+.nhac-tiep-theo { border-top: 1px solid var(--nhac-vien); }
 
 /* Bảng phím tắt */
 .nhac-phim kbd {
@@ -119,4 +219,76 @@
   font-size: 11px;
   text-align: center;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Vạch quét mờ kiểu màn hình CRT — chỉ hợp nền tối; nền sáng trông như màn hình bẩn. */
+html:not(.theme-dark) .nhac-vach-quet { display: none; }
+
+/* Hàng chờ kéo thả (HangChoKeoTha) */
+.nhac-hang-ds { max-height: 16rem; overflow-y: auto; overscroll-behavior: contain; }
+.nhac-hang-dong {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.25rem;
+  border-radius: 0.6rem;
+  background: transparent;
+}
+.nhac-hang-dong:hover,
+.nhac-hang-dong:focus-within { background: var(--nhac-phu); }
+.nhac-hang-dong[data-dang-keo] {
+  z-index: 2;
+  background: var(--nhac-the-dac);
+  box-shadow: 0 8px 24px var(--nhac-bong-mau);
+  outline: 1px solid var(--nhac-vien);
+}
+.nhac-hang-nam {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 0.4rem;
+  color: var(--nhac-chu-3);
+  cursor: grab;
+}
+.nhac-hang-nam:active { cursor: grabbing; }
+.nhac-hang-nut { display: flex; align-items: center; gap: 0.1rem; flex-shrink: 0; }
+.nhac-hang-nut button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.4rem;
+  color: var(--nhac-chu-2);
+}
+.nhac-hang-nut button:hover { background: var(--nhac-phu-2); color: var(--nhac-chu); }
+.nhac-hang-nut button[aria-disabled='true'] { opacity: 0.3; cursor: default; }
+.nhac-hang-nam:focus-visible,
+.nhac-hang-nut button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 1px; }
+/* Chuột: nút ↑↓ chỉ hiện khi rê/đứng ở dòng cho gọn. Cảm ứng (không rê được): luôn hiện, nút to hơn. */
+@media (hover: hover) and (pointer: fine) {
+  .nhac-hang-nut button:not(:last-child) { opacity: 0; }
+  .nhac-hang-dong:hover .nhac-hang-nut button:not(:last-child),
+  .nhac-hang-dong:focus-within .nhac-hang-nut button:not(:last-child) { opacity: 1; }
+  .nhac-hang-dong:hover .nhac-hang-nut button[aria-disabled='true'],
+  .nhac-hang-dong:focus-within .nhac-hang-nut button[aria-disabled='true'] { opacity: 0.3; }
+}
+@media (pointer: coarse) {
+  .nhac-hang-nut button, .nhac-hang-nam { width: 2.25rem; height: 2.25rem; }
+}
+
+/* Khung dính phía trên của trang (08/12/2026): nằm ngay dưới thanh điều hướng 64px. Trên điện
+   thoại/máy tính bảng, thanh điều hướng TRƯỢT ĐI khi cuộn xuống (html.chrome-hidden,
+   useChromeAutoHide) — trước đây khung vẫn dính ở top 64px ⇒ một dải 64px trống phía trên mà
+   danh sách cuộn lọt qua. Nay khung trượt lên mép trên theo thanh điều hướng. */
+.nhac-khung-dinh { transition: top 0.3s ease; }
+@media (max-width: 1023.98px) {
+  html.chrome-hidden .nhac-khung-dinh { top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nhac-khung-dinh { transition: none; }
 }

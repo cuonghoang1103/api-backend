@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — Nhạc (điện thoại) — dải trống 64px phía trên khi cuộn + thanh nhạc lơ lửng cách đáy 58px
+- **Triệu chứng:** /music trên điện thoại: cuộn xuống thì thanh điều hướng trên trượt đi nhưng khung dính (tên trang + ô tìm) vẫn đứng cách mép trên 64px — danh sách cuộn lọt qua dải trống đó; thanh điều hướng dưới trượt đi nhưng thanh nhạc nổi vẫn đứng cách đáy ~58px. Cuối trang còn ~280px trống.
+- **Nguyên nhân:** `frontend/src/app/music/MusicClient.tsx:210` khung dính `sticky top-16` cố định, không biết `html.chrome-hidden` (useChromeAutoHide, <1024px); `frontend/src/app/globals.css:3911` `.music-bar-fixed { bottom: 58px+safe-area }` không có nhánh `chrome-hidden`; `MusicClient.tsx:204/337` đệm đáy hai lần (`pb-28` ở khung ngoài + `pb-28` ở main) chồng lên đệm 58px của `.app-main`.
+- **Cách sửa:** lớp `.nhac-khung-dinh` (nhac.css) ⇒ `html.chrome-hidden` thì `top: 0`; globals.css thêm `html.chrome-hidden .music-bar-fixed { bottom: safe-area }` (có transition); bỏ `pb-28` thừa, main còn `pb-24` (đủ chừa thanh nhạc).
+- **Ảnh hưởng:** chỉ giao diện điện thoại/máy tính bảng; thanh nhạc nổi đổi chỗ ở MỌI trang khi thanh dưới trượt đi (đúng ý: trước đó trang nào cũng hở 58px).
+- **Bài học:** thứ gì `sticky`/`fixed` canh theo thanh điều hướng thì phải theo cả trạng thái thanh đó ẩn/hiện (`html.chrome-hidden`) — chụp ảnh SAU khi cuộn, không chỉ màn đầu.
+
 ### 08/12/2026 — Nhạc — `GET /music/admin/tracks` và `POST /music/admin/youtube-import` mở cho MỌI tài khoản
 - **Triệu chứng:** soát quyền trang Nhạc: hai tuyến mang tiền tố `/admin/` nhưng tài khoản thường gọi được — đọc cả bài đã ẩn (`includeInactive=true`) và thêm bài vào thư viện dùng chung (tiêu luôn hạn mức YouTube Data API).
 - **Nguyên nhân:** `src/routes/music.routes.ts:227` (`/admin/tracks`) và `:1393` (`/admin/youtube-import`) chỉ có `authenticate`, thiếu `requireRole('ADMIN')` — chỉ trang `/admin/music` gọi nên "ẩn nút" là lớp chặn duy nhất.

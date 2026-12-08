@@ -28,8 +28,8 @@ const C = {
   primary: '#8B5CF6',
   secondary: '#06b6d4',
   accent: '#ec4899',
-  text: '#f8fafc',
-  muted: '#94a3b8',
+  text: 'var(--nhac-chu)',
+  muted: 'var(--nhac-chu-2)',
 };
 
 export interface ShareItem {
@@ -176,7 +176,7 @@ export default function ShareTrackModal({ open, onClose, item }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[210] flex items-end sm:items-center justify-center p-0 sm:p-4"
-          style={{ background: 'rgba(5,7,18,0.7)', backdropFilter: 'blur(8px)' }}
+          style={{ background: 'var(--nhac-man)', backdropFilter: 'blur(8px)' }}
           onClick={onClose}
         >
           <motion.div
@@ -185,8 +185,8 @@ export default function ShareTrackModal({ open, onClose, item }: Props) {
             exit={{ y: 60, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-white/10 p-5 max-h-[85vh] overflow-y-auto"
-            style={{ background: 'linear-gradient(160deg, #0f172a, #1e1b4b)' }}
+            className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border nhac-vien p-5 max-h-[85vh] overflow-y-auto"
+            style={{ background: 'var(--nhac-the-dac)' }}
           >
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -214,8 +214,8 @@ export default function ShareTrackModal({ open, onClose, item }: Props) {
                     className="flex-1 py-2 rounded-xl text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all"
                     style={{
                       minHeight: 44,
-                      background: active ? `${C.primary}20` : 'rgba(255,255,255,0.03)',
-                      border: `1px solid ${active ? `${C.primary}50` : 'rgba(255,255,255,0.08)'}`,
+                      background: active ? `${C.primary}20` : 'var(--nhac-phu)',
+                      border: `1px solid ${active ? `${C.primary}50` : 'var(--nhac-vien-nhe)'}`,
                       color: active ? C.primary : C.muted,
                     }}
                   >
@@ -231,7 +231,7 @@ export default function ShareTrackModal({ open, onClose, item }: Props) {
               value={caption}
               onChange={(e) => setCaption(e.target.value)}
               rows={3}
-              className="w-full rounded-xl bg-black/40 border border-white/10 p-3 outline-none font-mono mb-3"
+              className="w-full rounded-xl nhac-o-nhap p-3 outline-none font-mono mb-3"
               style={{ color: C.text, fontSize: 16, lineHeight: 1.6 }}
             />
             {youtubeUrl && (
@@ -245,7 +245,7 @@ export default function ShareTrackModal({ open, onClose, item }: Props) {
                 onClick={handlePostToFeed}
                 disabled={createPost.isPending}
                 className="w-full py-3 rounded-xl text-sm font-mono font-bold transition-all hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2"
-                style={{ minHeight: 44, color: '#0a0a0a', background: C.primary }}
+                style={{ minHeight: 44, color: '#fff', background: C.primary }}
               >
                 {createPost.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                 Đăng lên feed
@@ -289,8 +289,8 @@ export default function ShareTrackModal({ open, onClose, item }: Props) {
                       key={t.id}
                       onClick={() => handleSendToChat(t.id)}
                       disabled={sentThreadId === t.id || sendingThreadId === t.id}
-                      className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl transition-all hover:bg-white/5 disabled:opacity-60"
-                      style={{ minHeight: 44, border: '1px solid rgba(255,255,255,0.06)' }}
+                      className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl transition-all nhac-hover-phu disabled:opacity-60"
+                      style={{ minHeight: 44, border: '1px solid var(--nhac-ray)' }}
                     >
                       <span className="text-sm truncate" style={{ color: C.text }}>
                         {t.peer?.displayName || t.peer?.username || `Cuộc trò chuyện #${t.id}`}

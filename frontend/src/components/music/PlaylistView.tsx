@@ -68,17 +68,17 @@ function PlaylistTrackRow({
 
   return (
     <div
-      className={`flex items-center gap-3 px-4 py-2.5 hover:bg-white/5 rounded-xl group transition-colors cursor-pointer ${isActive ? 'bg-white/5' : ''}`}
+      className={`flex items-center gap-3 px-4 py-2.5 nhac-hover-phu rounded-xl group transition-colors cursor-pointer ${isActive ? 'nhac-bg-phu' : ''}`}
       onClick={onPlay}
     >
       <div className="w-8 flex items-center justify-center shrink-0">
         {isActive && isPlaying ? (
           <Pause className="w-4 h-4 text-neon-violet" />
         ) : (
-          <span className="text-xs text-gray-500 group-hover:hidden">{index + 1}</span>
+          <span className="text-xs nhac-c3 group-hover:hidden">{index + 1}</span>
         )}
         {!isActive && !isPlaying && (
-          <Play className="w-4 h-4 text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+          <Play className="w-4 h-4 nhac-c3 opacity-0 group-hover:opacity-100 transition-opacity" />
         )}
       </div>
 
@@ -98,19 +98,19 @@ function PlaylistTrackRow({
       </div>
 
       <div className="flex-1 min-w-0">
-        <p className={`text-sm font-medium truncate ${isActive ? 'text-neon-violet' : 'text-white'}`}>
+        <p className={`text-sm font-medium truncate ${isActive ? 'text-neon-violet' : 'nhac-c1'}`}>
           {track.title}
         </p>
-        <p className="text-xs text-gray-500 truncate">{track.artist}</p>
+        <p className="text-xs nhac-c3 truncate">{track.artist}</p>
       </div>
 
-      <div className="text-xs text-gray-500 tabular-nums w-10 text-right shrink-0">
+      <div className="text-xs nhac-c3 tabular-nums w-10 text-right shrink-0">
         {track.duration}
       </div>
 
       <button
         onClick={(e) => { e.stopPropagation(); onRemove(); }}
-        className="p-1.5 text-gray-600 opacity-0 group-hover:opacity-100 hover:text-red-400 transition-all rounded-lg hover:bg-red-500/10 shrink-0"
+        className="p-1.5 nhac-c3 opacity-0 group-hover:opacity-100 hover:text-red-400 transition-all rounded-lg hover:bg-red-500/10 shrink-0"
         title="Remove from playlist"
       >
         <Trash2 className="w-3.5 h-3.5" />
@@ -201,7 +201,7 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
   if (!playlist) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500">Playlist not found</p>
+        <p className="nhac-c3">Playlist not found</p>
         <button onClick={onBack} className="mt-4 text-neon-violet underline text-sm">
           Quay lai
         </button>
@@ -213,7 +213,7 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
     <div>
       <button
         onClick={onBack}
-        className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors mb-4"
+        className="flex items-center gap-2 text-sm nhac-c2 nhac-hover-c1 transition-colors mb-4"
       >
         <ArrowLeft className="w-4 h-4" />
         Tất cả bài hát
@@ -266,14 +266,14 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
         </div>
 
         <div className="flex-1 min-w-0">
-          <p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Playlist</p>
-          <h1 className="text-3xl font-bold text-white mb-1 truncate">{playlist.name}</h1>
+          <p className="text-xs nhac-c2 uppercase tracking-wider mb-1">Playlist</p>
+          <h1 className="text-3xl font-bold nhac-c1 mb-1 truncate">{playlist.name}</h1>
           {playlist.description && (
-            <p className="text-sm text-gray-400 mb-1">{playlist.description}</p>
+            <p className="text-sm nhac-c2 mb-1">{playlist.description}</p>
           )}
-          <div className="flex items-center gap-3 text-sm text-gray-500">
+          <div className="flex items-center gap-3 text-sm nhac-c3">
             {playlist.user && (
-              <span>Tạo bởi <span className="text-gray-300">{playlist.user.username}</span></span>
+              <span>Tạo bởi <span className="nhac-c1">{playlist.user.username}</span></span>
             )}
             <span>{tracks.length} bài hát</span>
             {totalSec > 0 && (
@@ -297,14 +297,14 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
         </button>
         <button
           onClick={() => setShowShare(true)}
-          className="flex items-center gap-1.5 px-3 py-2 text-gray-400 hover:text-neon-violet text-sm transition-colors"
+          className="flex items-center gap-1.5 px-3 py-2 nhac-c2 hover:text-neon-violet text-sm transition-colors"
         >
           <Share2 className="w-4 h-4" />
           Chia se
         </button>
         <button
           onClick={() => setShowDeleteConfirm(true)}
-          className="flex items-center gap-1.5 px-3 py-2 text-gray-400 hover:text-red-400 text-sm transition-colors"
+          className="flex items-center gap-1.5 px-3 py-2 nhac-c2 hover:text-red-400 text-sm transition-colors"
         >
           <Trash2 className="w-4 h-4" />
           Xoá playlist
@@ -318,7 +318,7 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
       />
 
       {tracks.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
+        <div className="text-center py-12 nhac-c3">
           <p className="text-sm">Playlist trong</p>
           <p className="text-xs mt-1">Them nhac vao playlist tu trang quan ly</p>
         </div>
@@ -339,16 +339,16 @@ export default function PlaylistView({ playlistId, onBack }: PlaylistViewProps) 
       )}
 
       {showDeleteConfirm && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(8px)' }}>
-          <div className="bg-darkcard border border-darkborder rounded-2xl p-6 max-w-sm w-full shadow-2xl">
-            <h3 className="text-lg font-bold text-white mb-2">Xoá playlist?</h3>
-            <p className="text-sm text-gray-400 mb-5">
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" style={{ background: 'var(--nhac-man)', backdropFilter: 'blur(8px)' }}>
+          <div className="nhac-the-dac border nhac-vien rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+            <h3 className="text-lg font-bold nhac-c1 mb-2">Xoá playlist?</h3>
+            <p className="text-sm nhac-c2 mb-5">
               Ban that su muon xoa playlist "{playlist.name}"? Hanh dong nay khong the hoan tac.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDeleteConfirm(false)}
-                className="flex-1 px-4 py-2.5 border border-darkborder rounded-xl text-sm text-gray-400 hover:text-white hover:border-white/20 transition-colors"
+                className="flex-1 px-4 py-2.5 border nhac-vien rounded-xl text-sm nhac-c2 nhac-hover-c1 nhac-hover-vien transition-colors"
               >
                 Huỷ
               </button>

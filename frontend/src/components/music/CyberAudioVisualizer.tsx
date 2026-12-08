@@ -155,7 +155,7 @@ export default function CyberAudioVisualizer({ isPlaying }: CyberAudioVisualizer
     <canvas
       ref={canvasRef}
       className="w-full h-16 rounded-xl"
-      style={{ display: 'block', background: 'rgba(255,255,255,0.02)' }}
+      style={{ display: 'block', background: 'var(--nhac-phu)' }}
     />
   );
 }

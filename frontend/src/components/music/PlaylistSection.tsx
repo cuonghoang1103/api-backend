@@ -13,8 +13,8 @@ import PlaylistCard from './PlaylistCard';
 
 const C = {
   primary: '#8B5CF6',
-  text: '#f8fafc',
-  muted: '#94a3b8',
+  text: 'var(--nhac-chu)',
+  muted: 'var(--nhac-chu-2)',
   border: 'rgba(139,92,246,0.15)',
 };
 
@@ -127,9 +127,9 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <ListMusic className="w-5 h-5 text-neon-violet" />
-          <h2 className="text-lg font-bold text-white">Playlist</h2>
+          <h2 className="text-lg font-bold nhac-c1">Playlist</h2>
           {playlists.length > 0 && (
-            <span className="text-xs text-gray-400 bg-white/5 px-2 py-0.5 rounded-full">
+            <span className="text-xs nhac-c2 nhac-bg-phu px-2 py-0.5 rounded-full">
               {playlists.length}
             </span>
           )}
@@ -149,11 +149,11 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
           <Loader2 className="w-6 h-6 text-neon-violet animate-spin" />
         </div>
       ) : playlists.length === 0 ? (
-        <div className="flex items-center justify-center gap-3 rounded-2xl border border-dashed border-white/10 px-4 py-5 text-left text-gray-400 sm:py-6">
+        <div className="flex items-center justify-center gap-3 rounded-2xl border border-dashed nhac-vien px-4 py-5 text-left nhac-c2 sm:py-6">
           <ListMusic className="w-8 h-8 shrink-0 opacity-40" />
           <div>
             <p className="text-sm">Chưa có playlist nào</p>
-            <p className="text-xs mt-0.5 text-gray-500">Bấm “Tạo playlist” để gom những bài bạn thích</p>
+            <p className="text-xs mt-0.5 nhac-c3">Bấm “Tạo playlist” để gom những bài bạn thích</p>
           </div>
         </div>
       ) : (
@@ -183,24 +183,24 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-            style={{ background: 'rgba(0,0,0,0.75)', backdropFilter: 'blur(8px)' }}
+            style={{ background: 'var(--nhac-man)', backdropFilter: 'blur(8px)' }}
             onClick={(e) => { if (e.target === e.currentTarget) setShowForm(false); }}
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="w-full max-w-md bg-darkcard border border-darkborder rounded-2xl p-6 shadow-2xl"
+              className="w-full max-w-md nhac-the-dac border nhac-vien rounded-2xl p-6 shadow-2xl"
             >
               {/* Header */}
               <div className="flex items-center justify-between mb-5">
-                <h3 className="text-lg font-bold text-white flex items-center gap-2">
+                <h3 className="text-lg font-bold nhac-c1 flex items-center gap-2">
                   <ListMusic className="w-5 h-5 text-neon-violet" />
                   Tạo playlist mới
                 </h3>
                 <button
                   onClick={() => setShowForm(false)}
-                  className="p-1 text-gray-400 hover:text-white transition-colors"
+                  className="p-1 nhac-c2 nhac-hover-c1 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -210,16 +210,16 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
               <div className="flex justify-center mb-4">
                 <label className="relative cursor-pointer group">
                   <div
-                    className="w-32 h-32 rounded-xl overflow-hidden border-2 border-dashed border-darkborder group-hover:border-neon-violet/50 transition-colors flex items-center justify-center"
+                    className="w-32 h-32 rounded-xl overflow-hidden border-2 border-dashed nhac-vien group-hover:border-neon-violet/50 transition-colors flex items-center justify-center"
                     style={{
-                      background: coverPreview ? 'transparent' : 'rgba(255,255,255,0.03)',
+                      background: coverPreview ? 'transparent' : 'var(--nhac-phu)',
                     }}
                   >
                     {coverPreview ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={coverPreview} alt="Cover preview" className="w-full h-full object-cover" />
                     ) : (
-                      <div className="flex flex-col items-center gap-1 text-gray-500">
+                      <div className="flex flex-col items-center gap-1 nhac-c3">
                         <Upload className="w-8 h-8" />
                         <span className="text-xs">Chon anh bia</span>
                       </div>
@@ -236,7 +236,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
 
               {/* Name */}
               <div className="mb-3">
-                <label className="block text-xs text-gray-400 mb-1.5">Tên playlist *</label>
+                <label className="block text-xs nhac-c2 mb-1.5">Tên playlist *</label>
                 <input
                   type="text"
                   value={name}
@@ -244,20 +244,20 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
                   onKeyDown={(e) => e.key === 'Enter' && void handleCreate()}
                   placeholder="VD: Nhạc học bài"
                   maxLength={100}
-                  className="w-full px-4 py-2.5 bg-darkbg border border-darkborder rounded-xl text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-neon-violet/60"
+                  className="w-full px-4 py-2.5 nhac-o-nhap rounded-xl text-sm focus:outline-none focus:border-neon-violet/60"
                 />
               </div>
 
               {/* Description */}
               <div className="mb-4">
-                <label className="block text-xs text-gray-400 mb-1.5">Mô tả (không bắt buộc)</label>
+                <label className="block text-xs nhac-c2 mb-1.5">Mô tả (không bắt buộc)</label>
                 <textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Mô tả playlist…"
                   rows={2}
                   maxLength={500}
-                  className="w-full px-4 py-2.5 bg-darkbg border border-darkborder rounded-xl text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-neon-violet/60 resize-none"
+                  className="w-full px-4 py-2.5 nhac-o-nhap rounded-xl text-sm focus:outline-none focus:border-neon-violet/60 resize-none"
                 />
               </div>
 
@@ -270,7 +270,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowForm(false)}
-                  className="flex-1 px-4 py-2.5 border border-darkborder rounded-xl text-sm text-gray-400 hover:text-white hover:border-white/20 transition-colors"
+                  className="flex-1 px-4 py-2.5 border nhac-vien rounded-xl text-sm nhac-c2 nhac-hover-c1 nhac-hover-vien transition-colors"
                 >
                   Huỷ
                 </button>

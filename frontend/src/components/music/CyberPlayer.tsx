@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useCallback, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Share2, X, Youtube, CloudUpload, Loader2, Keyboard } from 'lucide-react';
+import { Share2, Youtube, CloudUpload, Loader2, Keyboard } from 'lucide-react';
 import { useMusicStore } from '@/store/musicStore';
 import { useAuthStore } from '@/store/authStore';
 import { musicApi } from '@/lib/api';
@@ -10,6 +10,7 @@ import { useNhacAdmin, useNhacAdminStore, laBaiYouTube, daLuuR2 } from '@/hooks/
 import type { Track } from '@/types';
 import CyberAudioVisualizer from './CyberAudioVisualizer';
 import ShareTrackModal from './ShareTrackModal';
+import HangChoKeoTha from './HangChoKeoTha';
 
 function isSafeUrl(url: unknown): url is string {
   if (typeof url !== 'string' || !url.trim()) return false;
@@ -20,14 +21,14 @@ const C = {
   primary: '#8B5CF6',
   secondary: '#06b6d4',
   accent: '#ec4899',
-  glow: 'rgba(139,92,246,0.4)',
-  text: '#f8fafc',
-  textSecondary: '#94a3b8',
-  textMuted: '#64748b',
-  glassBg: 'rgba(15,23,42,0.75)',
-  glassBgLight: 'rgba(20,15,40,0.6)',
+  glow: 'var(--nhac-quang)',
+  text: 'var(--nhac-chu)',
+  textSecondary: 'var(--nhac-chu-2)',
+  textMuted: 'var(--nhac-chu-3)',
+  glassBg: 'var(--nhac-kinh)',
+  glassBgLight: 'var(--nhac-the-dac)',
   border: 'rgba(139,92,246,0.15)',
-  progressBg: 'rgba(255,255,255,0.06)',
+  progressBg: 'var(--nhac-ray)',
 };
 
 // For YouTube thumbnails: try successively smaller variants until one loads.
@@ -103,14 +104,14 @@ function VinylDisc({
             <div
               key={i}
               className="absolute rounded-full"
-              style={{ inset: `${8 + i * 12}px`, border: '1px solid rgba(255,255,255,0.03)' }}
+              style={{ inset: `${8 + i * 12}px`, border: '1px solid var(--nhac-phu)' }}
             />
           ))}
           <div
             className="absolute rounded-full"
             style={{
               top: '5%', left: '10%', width: '35%', height: '20%',
-              background: 'linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 100%)',
+              background: 'linear-gradient(135deg, var(--nhac-ray) 0%, transparent 100%)',
             }}
           />
         </div>
@@ -225,19 +226,22 @@ function useDienThoiLuong(currentTrack: Track | null, duration: number, currentT
   }, [currentTrack, duration, currentTime]);
 }
 
-/** "Tiếp theo": hàng đợi người dùng xếp trước, rồi các bài kế trong danh sách (khi không trộn). */
+/**
+ * "Tiếp theo": hàng chờ người dùng tự xếp (kéo thả / ↑↓ để đổi thứ tự — HangChoKeoTha), rồi các
+ * bài kế trong danh sách (khi không trộn).
+ */
 function TiepTheo() {
   const manualQueue = useMusicStore((s) => s.manualQueue);
   const tracks = useMusicStore((s) => s.tracks);
   const currentIndex = useMusicStore((s) => s.currentIndex);
   const isShuffled = useMusicStore((s) => s.isShuffled);
   const repeatMode = useMusicStore((s) => s.repeatMode);
-  const removeFromManualQueue = useMusicStore((s) => s.removeFromManualQueue);
 
   const hang = Array.isArray(manualQueue) ? manualQueue : [];
   const ke: Track[] = [];
   if (!isShuffled && tracks.length > 0) {
-    for (let i = 1; ke.length + hang.length < 5 && i < tracks.length; i++) {
+    const toiDa = Math.max(2, 5 - hang.length);
+    for (let i = 1; ke.length < toiDa && i < tracks.length; i++) {
       const j = currentIndex + i;
       if (j >= tracks.length && repeatMode !== 'all') break;
       ke.push(tracks[j % tracks.length]);
@@ -245,62 +249,51 @@ function TiepTheo() {
   }
   if (hang.length === 0 && ke.length === 0) return null;
 
-  const dong = (t: Track, trongHang: boolean, i: number) => (
-    <li key={`${trongHang ? 'q' : 'k'}-${t.id}-${i}`} className="group flex items-center gap-2.5 py-1.5">
-      <button
-        type="button"
-        className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
-        onClick={() => {
-          const st = useMusicStore.getState();
-          if (trongHang) st.removeFromManualQueue(t.id);
-          const idx = st.tracks.findIndex((x) => x.id === t.id);
-          if (idx >= 0) st.playTrackAtIndex(idx); else st.playTrack(t);
-        }}
-        title={`Phát ngay: ${t.title}`}
-      >
-        <span className="h-8 w-8 shrink-0 overflow-hidden rounded-md bg-white/5">
-          {isSafeUrl(t.coverImage) && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={t.coverImage}
-              alt=""
-              loading="lazy"
-              className="h-full w-full object-cover"
-              onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
-            />
-          )}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-xs font-semibold" style={{ color: C.text }}>{t.title}</span>
-          <span className="block truncate text-[11px]" style={{ color: C.textMuted }}>{t.artist}</span>
-        </span>
-      </button>
-      {trongHang ? (
-        <button
-          type="button"
-          className="rounded p-1 opacity-60 hover:bg-white/10 hover:opacity-100"
-          style={{ color: C.textSecondary }}
-          onClick={() => removeFromManualQueue(t.id)}
-          aria-label={`Bỏ “${t.title}” khỏi hàng đợi`}
-          title="Bỏ khỏi hàng đợi"
-        >
-          <X className="h-3.5 w-3.5" aria-hidden />
-        </button>
-      ) : t.duration ? (
-        <span className="text-[11px] tabular-nums" style={{ color: C.textMuted }}>{t.duration}</span>
-      ) : null}
-    </li>
-  );
-
   return (
     <div className="nhac-tiep-theo mt-5 pt-4">
-      <p className="mb-1 text-[11px] font-bold uppercase tracking-wider" style={{ color: C.secondary }}>
-        Tiếp theo{hang.length > 0 ? ` · ${hang.length} bài trong hàng đợi` : ''}
+      <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider" style={{ color: C.secondary }}>
+        Tiếp theo
       </p>
-      <ul>
-        {hang.slice(0, 5).map((t, i) => dong(t, true, i))}
-        {ke.map((t, i) => dong(t, false, i))}
-      </ul>
+      <HangChoKeoTha hang={hang} />
+      {ke.length > 0 && (
+        <>
+          {hang.length > 0 && <p className="mt-2 mb-0.5 text-[11px] nhac-c3">Sau đó, theo danh sách</p>}
+          <ul>
+            {ke.map((t, i) => (
+              <li key={`k-${t.id}-${i}`} className="flex items-center gap-2.5 py-1.5">
+                <button
+                  type="button"
+                  className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                  onClick={() => {
+                    const st = useMusicStore.getState();
+                    const idx = st.tracks.findIndex((x) => x.id === t.id);
+                    if (idx >= 0) st.playTrackAtIndex(idx); else st.playTrack(t);
+                  }}
+                  title={`Phát ngay: ${t.title}`}
+                >
+                  <span className="h-8 w-8 shrink-0 overflow-hidden rounded-md nhac-bg-phu">
+                    {isSafeUrl(t.coverImage) && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={t.coverImage}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                        onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
+                      />
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-xs font-semibold" style={{ color: C.text }}>{t.title}</span>
+                    <span className="block truncate text-[11px]" style={{ color: C.textMuted }}>{t.artist}</span>
+                  </span>
+                </button>
+                {t.duration ? <span className="text-[11px] tabular-nums" style={{ color: C.textMuted }}>{t.duration}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
   );
 }
@@ -405,7 +398,7 @@ export default function CyberPlayer() {
       <div
         className="rounded-3xl overflow-hidden"
         style={{
-          background: 'rgba(15,23,42,0.95)',
+          background: 'var(--nhac-the-dac)',
           border: `1px solid ${C.border}`,
         }}
       >
@@ -449,9 +442,9 @@ export default function CyberPlayer() {
       transition={{ duration: 0.3 }}
       className="rounded-3xl overflow-hidden"
       style={{
-        background: 'rgba(15,23,42,0.95)',
+        background: 'var(--nhac-the-dac)',
         border: `1px solid ${C.border}`,
-        boxShadow: `0 0 80px ${C.glow}, 0 25px 50px rgba(0,0,0,0.4)`,
+        boxShadow: `0 0 80px ${C.glow}, 0 25px 50px var(--nhac-bong-mau)`,
       }}
     >
       {/* Accent line */}
@@ -479,7 +472,7 @@ export default function CyberPlayer() {
           <button
             type="button"
             onClick={() => setShowShare(true)}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors hover:bg-white/10"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-colors nhac-hover-phu"
             style={{ color: C.textSecondary, border: `1px solid ${C.border}` }}
             title="Chia sẻ bài này lên bảng tin hoặc tin nhắn"
           >
@@ -515,7 +508,7 @@ export default function CyberPlayer() {
                 </span>
               ) : null}
               {(currentTrack.duration || duration > 0) && (
-                <span className="nhac-chip" style={{ background: 'rgba(139,92,246,0.14)', color: '#c4b5fd' }}>
+                <span className="nhac-chip" style={{ background: 'rgba(139,92,246,0.14)', color: 'var(--nhac-tim)' }}>
                   {currentTrack.duration || formatTime(duration)}
                 </span>
               )}
@@ -786,7 +779,7 @@ export default function CyberPlayer() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('nhac:phim-tat'))}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] transition-colors hover:bg-white/5"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11px] transition-colors nhac-hover-phu"
             style={{ color: C.textMuted }}
           >
             <Keyboard className="h-3.5 w-3.5" aria-hidden /> Phím tắt (?)

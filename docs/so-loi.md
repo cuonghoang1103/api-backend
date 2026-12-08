@@ -11,6 +11,19 @@
 - **Cách sửa:** tuyến web bỏ `loiSan` + `chuDeSan` (chủ đề dựng sẵn mới thêm — prompt do máy chủ dựng) trước khi gọi `chayLuot`; tuyến app bỏ cả `chuDeSan`; test `goiTheoBaiThuan.test.ts` kiểm app không đặt được `chuDeSan` (nhánh ctl-goi-theo-bai).
 - **Ảnh hưởng:** chưa thấy lạm dụng; hành vi web không đổi (web không bao giờ gửi hai trường này).
 - **Bài học:** trường "chỉ máy chủ được đặt" trong kiểu vào chung (`VaoLuot`) phải bị xoá ở MỌI tuyến nhận thân yêu cầu — thêm trường như vậy ⇒ grep mọi chỗ gọi hàm đó.
+### 08/12/2026 — App CT Language (iOS) — lần ĐẦU vào một trò trên iPhone: app đứng hình (vòng lặp AttributeGraph)
+- **Triệu chứng:** UI test `VideoHuongDanGameUITests` (tab Luyện → thẻ trò, lần đầu) treo 6/6 lượt trên iPhone: không đẩy được sảnh, màn không vẽ khung mới, XCTest "App event loop idle notification not received". iPad không dính. Bản HEAD cũ (sheet luật chữ lần đầu) cũng treo y vậy ⇒ lỗi có từ trước, không do video.
+- **Nguyên nhân:** `ios-app/CuongThaiApp/CTLanguageApp/GiaoDien/NenDongCTL.swift` `vungTrangThai(_:)` hỏi `UIWindow.safeAreaInsets` NGAY TRONG closure GeometryReader (đang cập nhật đồ thị). Sảnh ghi UserDefaults lần đầu ⇒ `UserDefaultObserver` cập nhật nền động đúng lúc đang đẩy màn ⇒ UIKit hỏi ngược tuỳ chọn thanh trạng thái của UIHostingController ⇒ chui lại đồ thị ⇒ `AG::Graph::print_cycle` lặp mãi (bắt bằng `sample <pid>`).
+- **Cách sửa:** chỉ hỏi `safeAreaInsets` một lần cho mỗi cỡ cửa sổ, các lượt sau dùng số đã nhớ (`dinhCuaSo()`); test lần đầu qua lại 4/4 cấu hình (iPhone/iPad × sáng/tối). Commit trong kho ios-app cùng đợt video hướng dẫn trò chơi.
+- **Ảnh hưởng:** có thể chính là ca "Gấu Canh Trời nhập chữ không được" (app đứng ⇒ bấm gì cũng không ăn) — người dùng mới vào trò lần đầu trên iPhone.
+- **Bài học:** không gọi API UIKit có thể hỏi ngược SwiftUI (safeAreaInsets cửa sổ, trait, status bar…) trong body/GeometryReader; nghi treo thì `sample` tiến trình máy ảo — "idle not received" của XCTest có khi là treo thật, không phải test chập chờn.
+
+### 08/12/2026 — Video hướng dẫn trò chơi CT Language — Cloudflare nhớ 404, tải lên xong vẫn 404 (HEAD lại báo 200)
+- **Triệu chứng:** đẩy 18 video `videos/huong-dan-game/v1/*.mp4` lên R2, HEAD trả 200 cả 18; tải thử bằng GET thì `canh-troi-ja/zh` + `tai-thinh-en` trả 404 trang HTML 28 KB, `cf-cache-status: HIT`, `age` ~40 phút.
+- **Nguyên nhân:** máy ảo đã mở màn video (AVPlayer GET) TRƯỚC lúc tải lên ⇒ edge Cloudflare của `media.cuongthai.com` lưu luôn phản hồi 404; HEAD đi đường khác nên không lộ. Script tải lên chỉ kiểm HEAD.
+- **Cách sửa:** đẩy lại dưới khoá mới `v2` (chưa ai từng mở), đổi hằng phiên bản ở app iOS (`VideoHuongDanGameCTL.phienBan`) + web (`tro-choi/VideoHuongDan.tsx`); `scripts/huong-dan-game-len-r2.mjs` nay GET và so từng byte với tệp gốc (commit d825e008f).
+- **Ảnh hưởng:** không ai ngoài máy ảo thử thấy (chưa phát hành); khoá v1 bỏ lại trong bucket.
+- **Bài học:** với tệp công khai trên CDN: TẢI LÊN TRƯỚC, mở URL SAU; nghiệm thu bằng GET + so byte, không bằng HEAD — giống bài "ghi đè khoá thì CDN giữ bản cũ", lần này là giữ cả 404.
 
 ### 08/12/2026 — Khung khoá mới — `shortDescription` dài 560–803 ký tự (cột VarChar(500)) ⇒ seed sẽ chết lúc deploy
 - **Triệu chứng:** chưa nổ (bắt được trước deploy): 5 khung mới commit 3def7aa92 (jenkins-gitlab-ci 613, azure-devops 560, computer-vision-ocr 644, phong-van-big-tech 703, xay-llm-tu-so-0 803 ký tự) — seed nội dung ghi `course.shortDescription` vào cột `VarChar(500)` ⇒ lỗi giữa bước seed của deploy-nha.

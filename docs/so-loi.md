@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 08/12/2026 — Khung khoá mới — `shortDescription` dài 560–803 ký tự (cột VarChar(500)) ⇒ seed sẽ chết lúc deploy
+- **Triệu chứng:** chưa nổ (bắt được trước deploy): 5 khung mới commit 3def7aa92 (jenkins-gitlab-ci 613, azure-devops 560, computer-vision-ocr 644, phong-van-big-tech 703, xay-llm-tu-so-0 803 ký tự) — seed nội dung ghi `course.shortDescription` vào cột `VarChar(500)` ⇒ lỗi giữa bước seed của deploy-nha.
+- **Nguyên nhân:** khung do agent viết tay ở `content/courses/<slug>.mjs`; `node -e import(...)` và `course-content-check.mjs` đều không kiểm độ dài trường so với schema Prisma; mình chỉ kiểm import + số chương trước khi commit.
+- **Cách sửa:** rút còn 396–449 ký tự (commit a95e8e401, cùng đợt thêm 3 khung CKA/AWS DevOps Pro/AI đa phương thức); kiểm lại cả 19 khung bằng `m.default.course.shortDescription.length <= 500`.
+- **Ảnh hưởng:** không lên prod; nếu lọt thì deploy dừng ở bước seed nội dung (ảnh đã tráo, khoá mới không vào CSDL).
+- **Bài học:** khung/nội dung mới phải đo độ dài so với `@db.VarChar(n)` của schema trước commit — "import được" không có nghĩa "seed được".
+
 ### 08/12/2026 — Nhạc (điện thoại) — dải trống 64px phía trên khi cuộn + thanh nhạc lơ lửng cách đáy 58px
 - **Triệu chứng:** /music trên điện thoại: cuộn xuống thì thanh điều hướng trên trượt đi nhưng khung dính (tên trang + ô tìm) vẫn đứng cách mép trên 64px — danh sách cuộn lọt qua dải trống đó; thanh điều hướng dưới trượt đi nhưng thanh nhạc nổi vẫn đứng cách đáy ~58px. Cuối trang còn ~280px trống.
 - **Nguyên nhân:** `frontend/src/app/music/MusicClient.tsx:210` khung dính `sticky top-16` cố định, không biết `html.chrome-hidden` (useChromeAutoHide, <1024px); `frontend/src/app/globals.css:3911` `.music-bar-fixed { bottom: 58px+safe-area }` không có nhánh `chrome-hidden`; `MusicClient.tsx:204/337` đệm đáy hai lần (`pb-28` ở khung ngoài + `pb-28` ở main) chồng lên đệm 58px của `.app-main`.

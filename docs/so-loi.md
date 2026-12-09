@@ -5,6 +5,12 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 09/12/2026 — CT Work (test) — `work.s3b.db.test.ts` đỏ "tự nhiên" từ 09/12, chặn deploy-nha push main
+- **Triệu chứng:** deploy 3d048417d lên prod OK nhưng bước 8 KHÔNG push: `test:work-db` hỏng đúng 1 tệp — feed lịch .ics của khách trống (`/SUMMARY:GOV · Kick-off/` không khớp), chạy lại vẫn đỏ (không phải chập chờn).
+- **Nguyên nhân:** bom hẹn giờ trong test — cuộc họp đặt cứng `2026-10-10` (`src/routes/work.s3b.db.test.ts`), còn feed chỉ lấy họp trong `PAST_DAYS = 60` ngày (`src/services/work/calendar.service.ts:27`) ⇒ từ 09/12 họp rơi khỏi cửa sổ; phép "nhân bản tuần sau" cũng so với ngày cứng `2026-10-17`.
+- **Cách sửa:** ngày họp tương đối (`ngayHop` = hôm nay + 7 ngày, giữ giờ UTC), DTSTART/DTEND và ngày nhân bản tính từ `ngayHop`; chạy riêng tệp trên CSDL tạm: 12/12 xanh.
+- **Ảnh hưởng:** không đụng production (mã không đổi); chỉ chặn push GitHub. Bài học: test có ngày tuyệt đối + logic "cửa sổ thời gian" là bom hẹn giờ — dùng ngày tương đối với `Date.now()`.
+
 ### 09/12/2026 — Hạ tầng dev (Mac) — `frontend/node_modules` của cây chính bị làm RỖNG giữa lúc agent dựng worktree
 - **Triệu chứng:** 17:37 thư mục `api-backend/frontend/node_modules` còn 0 mục (dev/build/tsc của cây chính chết, bộ kiểm CI của deploy-nha cũng symlink tới đây); 17:38 worktree `claude-scratch-ae6/web/frontend/node_modules` có đủ 834 gói.
 - **Nguyên nhân:** gần như chắc chắn worktree của agent "Đề thi 50 câu" ban đầu SYMLINK `node_modules` sang cây chính rồi chạy `npm ci` trong worktree — `npm ci` xoá sạch `node_modules` hiện có, đi theo symlink nên xoá luôn của cây chính, rồi cài lại vào thư mục thật của worktree (không có tiến trình npm nào khác lúc đó).

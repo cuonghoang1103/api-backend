@@ -299,13 +299,17 @@ describe('CT Work — đợt S3b: CR · RAID · họp (HTTP + DB thật)', { ski
     assert.equal(await prisma.socialNotification.count({ where: { receiverId: staff.id } }), before + 2, 'đổi ngày xem lại ⇒ nhắc lại');
   });
 
+  // Ngày họp TƯƠNG ĐỐI (09/12/2026): ngày cố định 2026-10-10 rơi khỏi cửa sổ lịch .ics (PAST_DAYS = 60 ở
+  // calendar.service.ts) từ 09/12 ⇒ phép kiểm feed khách đỏ dù mã không đổi. Giữ giờ UTC 02:00–03:30 như cũ.
+  const ngayHop = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
+  const ngayIcs = ngayHop.replace(/-/g, '');
   it('họp kick-off: mẫu chương trình, mời nhân viên + khách, email kèm .ics hợp lệ; khách chưa thấy biên bản', async () => {
     sent.length = 0;
     // Khách ở dự án không bật cổng ⇒ không mời được.
-    const np = await call(owner, 'POST', `/projects/${npPid}/meetings`, { title: 'x', startsAt: '2026-10-10T02:00:00Z', endsAt: '2026-10-10T03:00:00Z', attendeeIds: [client.id] });
+    const np = await call(owner, 'POST', `/projects/${npPid}/meetings`, { title: 'x', startsAt: `${ngayHop}T02:00:00Z`, endsAt: `${ngayHop}T03:00:00Z`, attendeeIds: [client.id] });
     assert.equal(np.code, 'WORK_BAD_ATTENDEE');
     const m = await call(staff, 'POST', `/projects/${pid}/meetings`, {
-      title: 'Kick-off, phase 1; scope', type: 'KICKOFF', startsAt: '2026-10-10T02:00:00Z', endsAt: '2026-10-10T03:30:00Z',
+      title: 'Kick-off, phase 1; scope', type: 'KICKOFF', startsAt: `${ngayHop}T02:00:00Z`, endsAt: `${ngayHop}T03:30:00Z`,
       timezone: 'Asia/Ho_Chi_Minh', meetingUrl: 'https://meet.google.com/abc-defg-hij', location: 'HQ, room 2', attendeeIds: [owner.id, client.id],
     });
     assert.equal(m.status, 201, JSON.stringify(m.raw));
@@ -321,8 +325,8 @@ describe('CT Work — đợt S3b: CR · RAID · họp (HTTP + DB thật)', { ski
     const ics = Buffer.from(toClient!.attachments![0].content, 'base64').toString('utf8');
     assert.match(ics, /BEGIN:VCALENDAR\r\n[\s\S]*BEGIN:VEVENT\r\n[\s\S]*END:VEVENT\r\nEND:VCALENDAR\r\n$/);
     const flat = ics.replace(/\r\n /g, '');
-    assert.match(flat, /\r\nDTSTART:20261010T020000Z\r\n/);
-    assert.match(flat, /\r\nDTEND:20261010T033000Z\r\n/);
+    assert.match(flat, new RegExp(`\\r\\nDTSTART:${ngayIcs}T020000Z\\r\\n`));
+    assert.match(flat, new RegExp(`\\r\\nDTEND:${ngayIcs}T033000Z\\r\\n`));
     assert.match(flat, /\r\nUID:ctwork-meeting-\d+@cuongthai\.com\r\n/);
     assert.match(flat, /\r\nORGANIZER;CN="[^"]+":mailto:/);
     assert.match(flat, /\r\nSUMMARY:GOV · Kick-off\\, phase 1\\; scope\r\n/);
@@ -387,7 +391,7 @@ describe('CT Work — đợt S3b: CR · RAID · họp (HTTP + DB thật)', { ski
   it('nhân bản tuần sau + xoá; dashboard nhận widget top_risks', async () => {
     const d = await call(staff, 'POST', `/projects/${pid}/meetings/${mtgNum}/duplicate`, {});
     assert.equal(d.status, 201);
-    assert.equal(new Date(d.data.startsAt).toISOString(), '2026-10-17T02:00:00.000Z');
+    assert.equal(new Date(d.data.startsAt).toISOString(), new Date(Date.parse(`${ngayHop}T02:00:00Z`) + 7 * 86_400_000).toISOString()); // nhân bản = tuần sau
     assert.equal(d.data.minutesJson, null);
     assert.equal(d.data.previous.number, mtgNum);
     assert.equal(d.data.attendees.length, 2);

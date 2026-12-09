@@ -70,6 +70,7 @@ function kiemTra(k: KT): Lesson[] {
         'Trước bài kiểm tra trên lớp: **🎯 Câu chưa thuộc** cho tới khi thanh tiến độ lên **100%**.',
         'Lọc theo **loại câu** để luyện đúng chỗ yếu (vd. chỉ "Số · ngày · giờ" hoặc chỉ "Katakana"). Câu nghe: bật loa.',
         'Câu gõ chấp nhận hiragana hoặc romaji (vd. **hatsuka** = はつか). Tiến độ lưu trên máy này.',
+        ...(n <= 2 ? ['Luyện như thi trên lớp: chuyển sang thẻ **📝 Đề thi 50 câu** — 5 đề × 50 câu kiểu Socrative, có đồng hồ, chấm khi nộp, điểm theo chủ đề.'] : []),
       ]),
       { t: 'nganHang', id: `b${n}-ngan-hang`, bai: [n], title: `Ngân hàng câu luyện Bài ${n} — ${k.ten}` },
       dieuHuong(n, 'kiem-tra-ngan-hang'),

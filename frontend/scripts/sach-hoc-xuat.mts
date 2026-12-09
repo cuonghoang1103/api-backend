@@ -118,8 +118,11 @@ const baiDu = (l: Lesson) => ({ id: l.id, kind: l.kind, title: l.title, goal: l.
  * App đọc JSON tĩnh ⇒ NHÚNG câu vào khối: `cau: { "<bài>": CauNH[] }`. Thiếu bài nào ⇒ dừng (đừng xuất khối rỗng câm).
  */
 let NGAN_HANG: Record<number, unknown[]> | null = null;
+/** "Đề thi 50 câu" (09/12/2026, dekiru/bai/deThiB12.ts): nhúng dưới khoá `deThi: { "<bài>": CauDeThi[50][5] }` — chỉ bài có đề. */
+let DE_THI: Record<number, unknown[][]> | null = null;
 async function napNganHang() {
   if (!NGAN_HANG) NGAN_HANG = (await load(join(LANG, 'dekiru/bai/nganHangB13.ts'))).NGAN_HANG as Record<number, unknown[]>;
+  if (!DE_THI) DE_THI = (await load(join(LANG, 'dekiru/bai/deThiB12.ts'))).DE_THI as Record<number, unknown[][]>;
 }
 function nhungNganHang(b: unknown) {
   const k = b as { t?: string; bai?: number[]; id?: string };
@@ -131,7 +134,9 @@ function nhungNganHang(b: unknown) {
     if (!ds?.length) throw new Error(`khối nganHang ${k.id}: ngân hàng không có câu cho Bài ${n}`);
     cau[String(n)] = ds;
   }
-  return { ...k, cau };
+  const deThi: Record<string, unknown[][]> = {};
+  for (const n of k.bai ?? []) if (DE_THI?.[n]?.length) deThi[String(n)] = DE_THI[n];
+  return { ...k, cau, ...(Object.keys(deThi).length ? { deThi } : {}) };
 }
 type KhoiViet = { t: 'write'; id: string; title?: string; chars?: string[] };
 /**

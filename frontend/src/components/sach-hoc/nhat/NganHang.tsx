@@ -6,10 +6,13 @@
  * Người học (sinh viên JPD113): "mỗi bài có đủ loại kiểm tra, NHIỀU câu để ôn tới 100%". Một khối gộp được nhiều bài
  * (`bai: [1, 2, 3]` cho trang ôn tổng). Bốn cách làm: xáo 20 câu · làm hết (xáo) · câu chưa thuộc · làm lại câu sai.
  * Mỗi câu có giải thích; trả lời sai ⇒ câu vào hộp "câu sai" tới khi làm lại đúng. Tiến độ lưu trên máy (localStorage).
+ *
+ * 09/12/2026: thẻ "📝 Đề thi 50 câu" (DeThi50.tsx — phòng thi kiểu Socrative) cho bài có đề (dekiru/bai/deThiB12.ts,
+ * tải chậm). Khối gộp nhiều bài ⇒ chọn bài trong phòng thi.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Volume2, RotateCcw, Check, X, ArrowRight } from 'lucide-react';
-import type { Block, CauNH, LoaiNH } from '../types';
+import type { Block, CauDeThi, CauNH, LoaiNH } from '../types';
 import { Inline } from '../Blocks';
 import { play } from '../audio';
 import { chamCau } from './chamCau';
@@ -17,6 +20,7 @@ import {
   TEN_LOAI, THU_TU_LOAI, chuDoc, daThuoc, dangSai, docKho, ghiKho, ghiLuotNH, gonGhep, khoaCauNH, xao,
   type KhoNH, type MucNH,
 } from './nganHangThuan';
+import DeThi50 from './DeThi50';
 import st from './nganhang.module.css';
 
 type CheDo = 'xao20' | 'het' | 'chua' | 'sai';
@@ -32,6 +36,17 @@ export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }
       .catch(() => { if (song) setLoi('Chưa tải được ngân hàng câu — kiểm tra mạng rồi tải lại trang.'); });
     return () => { song = false; };
   }, []);
+  // Đề thi 50 câu: tải chậm riêng (chỉ Bài 1–2 có đề); hỏng ⇒ chỉ ẩn thẻ đề thi, ngân hàng vẫn chạy.
+  const [deThi, setDeThi] = useState<Record<number, CauDeThi[][]> | null>(null);
+  useEffect(() => {
+    let song = true;
+    import('@/app/language/[code]/dekiru/bai/deThiB12')
+      .then((m) => { if (song) setDeThi(m.DE_THI); })
+      .catch(() => { /* không có đề thì thôi */ });
+    return () => { song = false; };
+  }, []);
+  const baiCoDe = useMemo(() => (deThi ? b.bai.filter((n) => deThi[n]?.length) : []), [deThi, b.bai]);
+  const [the, setThe] = useState<'nh' | 'de'>('nh');
 
   const tatCa: MucNH[] = useMemo(
     () => (kho0 ? b.bai.flatMap((n) => (kho0[n] ?? []).map((c) => ({ khoa: khoaCauNH(n, c), bai: n, c }))) : []),
@@ -102,6 +117,18 @@ export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }
         <div className={st.sub}>{tatCa.length} câu · mỗi câu có giải thích · tiến độ lưu trên máy này</div>
       </div>
 
+      {baiCoDe.length > 0 && !phien && (
+        <div className={st.tabs} role="tablist" aria-label="Kiểu luyện">
+          <button type="button" role="tab" aria-selected={the === 'nh'} className={st.tab} onClick={() => setThe('nh')}>
+            🗂️ Ngân hàng câu<small>xáo · làm lại câu sai</small>
+          </button>
+          <button type="button" role="tab" aria-selected={the === 'de'} className={st.tab} onClick={() => setThe('de')}>
+            📝 Đề thi 50 câu<small>như Socrative · {baiCoDe.length * 5} đề</small>
+          </button>
+        </div>
+      )}
+
+      {the === 'de' && deThi && baiCoDe.length > 0 ? <DeThi50 de={deThi} bai={baiCoDe} /> : (<>
       <div className={st.stats}>
         <div className={st.statWide}>
           <b>{pt}%</b>
@@ -186,6 +213,7 @@ export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }
       {phien && hetPhien && (
         <KetThuc phien={phien} onLai={(ds) => batDau('het', ds)} onVe={() => setPhien(null)} />
       )}
+      </>)}
     </section>
   );
 }

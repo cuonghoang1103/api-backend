@@ -174,3 +174,13 @@
 .tongKet { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tongKet td, .tongKet th { padding: 6px 8px; border-bottom: 1px solid var(--nh-line); text-align: left; vertical-align: top; }
 .tongKet th { font-size: 12px; color: var(--nh-ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Thẻ chọn: Ngân hàng câu / Đề thi 50 câu (09/12/2026) */
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 4px; border-radius: 16px; border: 1px solid var(--nh-line); background: var(--nh-bg); }
+.tab {
+  font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; padding: 8px 6px;
+  border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--nh-ink-2); font-size: 15px; font-weight: 700; line-height: 1.25; text-align: center;
+}
+.tab small { font-size: 12px; font-weight: 500; color: var(--nh-ink-3); }
+.tab[aria-selected='true'] { background: var(--nh-surface); border-color: var(--nh-line); color: var(--nh-ink); box-shadow: var(--lh-shadow, none); }
+.tab:focus-visible { outline: 2px solid var(--nh-accent); outline-offset: 1px; }

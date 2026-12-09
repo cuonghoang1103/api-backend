@@ -160,6 +160,14 @@ export type Block =
 /** Một câu của "Thi nói với AI". `hoi`/`mau` viết `{漢字|かな}`; `muc` 1 = cơ bản · 2 = vừa · 3 = nâng cao. */
 export type CauNoiAi = { hoi: string; vi: string; mau: string[]; muc: 1 | 2 | 3; anh?: string; the?: string[]; moTa?: string };
 
+/**
+ * Một câu của "Đề thi 50 câu" (09/12/2026, phòng thi kiểu Socrative trong khối `nganHang` — nhat/DeThi50.tsx). Chữ trần
+ * (không furigana/markup). `dung` = vị trí đáp án trong `chon` (2–4 lựa chọn, KHÔNG xáo — giữ A–D như đề trên lớp).
+ * `nguon`: `socrative` = câu đề thật trên lớp · `luyen` = từ ngân hàng luyện · `sinh` = sinh theo mẫu · `tay` = soạn tay.
+ * Dữ liệu sinh bằng scripts/dekiru-de-thi.mts ⇒ dekiru/bai/deThiB12.ts.
+ */
+export type CauDeThi = { chuDe: string; de: string; chon: string[]; dung: number; giaiThich: string; nguon: 'socrative' | 'luyen' | 'sinh' | 'tay' };
+
 /** Nhóm câu của ngân hàng luyện (lọc + đếm tiến độ). */
 export type LoaiNH = 'tu-vn' | 'tu-nv' | 'han' | 'kata' | 'so' | 'chao' | 'np' | 'ghep' | 'dich' | 'nghe';
 /**

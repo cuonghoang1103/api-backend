@@ -5,6 +5,12 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 09/12/2026 — Hạ tầng dev (Mac) — `frontend/node_modules` của cây chính bị làm RỖNG giữa lúc agent dựng worktree
+- **Triệu chứng:** 17:37 thư mục `api-backend/frontend/node_modules` còn 0 mục (dev/build/tsc của cây chính chết, bộ kiểm CI của deploy-nha cũng symlink tới đây); 17:38 worktree `claude-scratch-ae6/web/frontend/node_modules` có đủ 834 gói.
+- **Nguyên nhân:** gần như chắc chắn worktree của agent "Đề thi 50 câu" ban đầu SYMLINK `node_modules` sang cây chính rồi chạy `npm ci` trong worktree — `npm ci` xoá sạch `node_modules` hiện có, đi theo symlink nên xoá luôn của cây chính, rồi cài lại vào thư mục thật của worktree (không có tiến trình npm nào khác lúc đó).
+- **Cách sửa:** `(cd frontend && npm ci)` ở cây chính (830 gói, ~2 phút). Lời giao agent từ nay: worktree muốn cài riêng thì `rm` symlink trước rồi mới `npm ci`; muốn dùng chung thì CHỈ symlink, không chạy `npm ci`/`npm install`.
+- **Ảnh hưởng:** ~1 giờ cây chính không build được; không đụng production. Bài học: `npm ci` qua symlink là lệnh XOÁ thư mục đích — kiểm `[ -L node_modules ]` trước mọi lệnh cài.
+
 ### 08/12/2026 — CT Language (app + web) — "đang dùng Nanami tự đổi sang giọng robot nam" (Keita/Daichi)
 - **Triệu chứng:** user chọn giọng Nanami nhưng hội thoại/bài nghe tiếng Nhật thỉnh thoảng đọc bằng giọng nam máy rất khó nghe (Keita; người thứ hai cùng giới là Daichi) — cả app lẫn web.
 - **Nguyên nhân:** không phải "tự đổi" — vai NAM của hội thoại được gán cứng `ja-nam`/`ja2-nam` (`frontend/src/components/sach-hoc/Blocks2.tsx › useVoiceFor` + dữ liệu bài), máy chủ đổi ra `ja-JP-KeitaNeural`/`DaichiNeural` (`src/services/ielts/docTo.service.ts` GIONG_AZURE), WaveNet dự phòng cũng giọng nam; app còn cho chọn Keita/Daichi trong Giọng đọc.

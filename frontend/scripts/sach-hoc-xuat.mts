@@ -122,7 +122,10 @@ let NGAN_HANG: Record<number, unknown[]> | null = null;
 let DE_THI: Record<number, unknown[][]> | null = null;
 async function napNganHang() {
   if (!NGAN_HANG) NGAN_HANG = (await load(join(LANG, 'dekiru/bai/nganHangB13.ts'))).NGAN_HANG as Record<number, unknown[]>;
-  if (!DE_THI) DE_THI = (await load(join(LANG, 'dekiru/bai/deThiB12.ts'))).DE_THI as Record<number, unknown[][]>;
+  if (!DE_THI) DE_THI = {
+    ...((await load(join(LANG, 'dekiru/bai/deThiB12.ts'))).DE_THI as Record<number, unknown[][]>),
+    ...((await load(join(LANG, 'dekiru/bai/deThiB310.ts'))).DE_THI as Record<number, unknown[][]>), // Bài 3–10, 3 đề (10/12/2026)
+  };
 }
 function nhungNganHang(b: unknown) {
   const k = b as { t?: string; bai?: number[]; id?: string };
@@ -131,8 +134,9 @@ function nhungNganHang(b: unknown) {
   const cau: Record<string, unknown[]> = {};
   for (const n of k.bai ?? []) {
     const ds = NGAN_HANG[n];
-    if (!ds?.length) throw new Error(`khối nganHang ${k.id}: ngân hàng không có câu cho Bài ${n}`);
-    cau[String(n)] = ds;
+    // Bài 4–10 chỉ có đề thi (10/12/2026) ⇒ không có câu ngân hàng là hợp lệ khi có đề; thiếu cả hai mới dừng.
+    if (!ds?.length && !DE_THI?.[n]?.length) throw new Error(`khối nganHang ${k.id}: không có câu lẫn đề thi cho Bài ${n}`);
+    if (ds?.length) cau[String(n)] = ds;
   }
   const deThi: Record<string, unknown[][]> = {};
   for (const n of k.bai ?? []) if (DE_THI?.[n]?.length) deThi[String(n)] = DE_THI[n];

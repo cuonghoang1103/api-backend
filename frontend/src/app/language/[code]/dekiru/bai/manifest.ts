@@ -1270,6 +1270,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b4-doc-to","kind":"speaking","title":"🎙️ Đọc to kiểu đề thi (Reading 40 điểm) — Bài 4 (thành phố · thời tiết · đi lại)","goal":"Đọc trôi chảy, không sai chữ 6 đoạn đúng khuôn đề JPD113 (100–110 ký tự · 4 từ chữ Hán không furigana · 4 từ katakana · 70–80 chữ hiragana) chỉ dùng từ và ngữ pháp Bài 1–4, có máy chấm phát âm từng câu.","minutes":50,"ready":true},
       {"id":"b4-kiem-tra-noi","kind":"review","title":"Kiểm tra Bài 4 — đúng form thi · Phần NÓI (2 đoạn Reading + 6 câu Q&A)","goal":"Đọc trôi chảy 2 đoạn kiểu đề A chỉ dùng từ và ngữ pháp đến Bài 4, và trả lời trọn câu 6 câu hỏi Q&A của Bài 4 như trong phòng thi.","minutes":25,"ready":true},
       {"id":"b4-kiem-tra-viet","kind":"review","title":"Kiểm tra Bài 4 — đúng form thi · Phần VIẾT 40 câu (từ vựng · chữ Hán · ngữ pháp · đọc) — thang 10","goal":"Làm bài kiểm tra 40 câu của Bài 4 (ポイント 24–36) trong 30 phút, tự chấm thang 10 và biết sai câu nào thì ôn ポイント nào.","minutes":30,"ready":true},
+      {"id":"b4-de-thi-50","kind":"review","title":"📝 Đề thi 50 câu Bài 4 — 3 đề kiểu Socrative, tính giờ, chấm điểm","goal":"Làm 3 đề × 50 câu phủ toàn bộ Bài 4 như thi trắc nghiệm trên lớp; mỗi đề ≥ 45/50 là sẵn sàng.","minutes":25,"ready":true},
       {"id":"b4-buoi-slide-1","kind":"review","title":"📽️ Slide bài giảng Bài 4 (phần 1) — どこ: quê ở đâu, đi mất bao lâu, đi bằng gì","goal":"Theo slide, nói được quê ở phía nào (北・南・東・西・真ん中), từ A đến B mất bao lâu và đi bằng gì — ポイント 29–31.","minutes":30,"ready":true},
       {"id":"b4-buoi-slide-2","kind":"review","title":"📽️ Slide bài giảng Bài 4 (phần 2) — どんなところ: tính từ, あります, そして・が","goal":"Theo slide, tả được thành phố bằng tính từ い／な (khẳng định, phủ định, đứng trước danh từ), nói \"ở … có …\" (あります), nối câu bằng そして／が — ポイント 24, 25, 28, 32, 34, 35.","minutes":35,"ready":true},
       {"id":"b4-buoi-slide-3","kind":"review","title":"📽️ Slide bài giảng Bài 4 (phần 3) — thời tiết, món ăn, とても・あまり, どうですか + chữ Hán Bài 4","goal":"Theo slide, nói thời tiết theo mùa (ポイント 26), mức độ とても／少し／あまり (ポイント 27), hỏi cảm nhận どうですか (ポイント 33), ね (ポイント 36); đọc chữ Hán Bài 4 và nói trọn bài \"Thành phố của tôi\".","minutes":35,"ready":true},
@@ -1571,7 +1572,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b4-kt-ngu","title":"III. Ngữ pháp Bài 4 — câu 21–35 (mỗi câu ghi ポイント cần ôn)","lessonId":"b4-kiem-tra-viet","count":15},
       {"id":"b4-kt-doc","title":"IV. Đọc hiểu — câu 36–40","lessonId":"b4-kiem-tra-viet","count":5},
     ],
-    minutes: 1540,
+    minutes: 1565,
   },
   5: {
     lessons: [
@@ -1611,6 +1612,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b5-sach","kind":"review","title":"Theo sách — Bài 5 (trang 83–100)","goal":"Nhìn tranh sinh hoạt ngày nghỉ, lịch, quảng cáo trên tàu trong sách là hỏi–đáp được: đã làm gì, với ai, thấy thế nào, vì sao, kỳ nghỉ tới muốn làm gì.","minutes":60,"ready":true},
       {"id":"b5-kiem-tra-noi","kind":"review","title":"Kiểm tra Bài 5 — đúng form thi · Phần NÓI (2 đoạn Reading + 6 câu Q&A)","goal":"Đọc trôi chảy 2 đoạn kiểu đề A chỉ dùng từ và ngữ pháp đến Bài 5, và trả lời trọn câu 6 câu hỏi Q&A của Bài 5 như trong phòng thi.","minutes":25,"ready":true},
       {"id":"b5-kiem-tra-viet","kind":"review","title":"Kiểm tra Bài 5 — đúng form thi · Phần VIẾT 40 câu (từ vựng · chữ Hán · ngữ pháp · đọc) — thang 10","goal":"Làm bài kiểm tra 40 câu của Bài 5 (ポイント 37–47) trong 30 phút, tự chấm thang 10 và biết sai câu nào thì ôn ポイント nào.","minutes":30,"ready":true},
+      {"id":"b5-de-thi-50","kind":"review","title":"📝 Đề thi 50 câu Bài 5 — 3 đề kiểu Socrative, tính giờ, chấm điểm","goal":"Làm 3 đề × 50 câu phủ toàn bộ Bài 5 như thi trắc nghiệm trên lớp; mỗi đề ≥ 45/50 là sẵn sàng.","minutes":25,"ready":true},
       {"id":"b5-buoi-slide-1","kind":"review","title":"📽️ Slide bài giảng Bài 5 (phần 1) — 週末: đã làm gì, đi đâu, với ai","goal":"Theo slide, kể và hỏi việc đã làm cuối tuần: Vました／Vませんでした (ポイント 37), どこかへ (43), N(người)と (46), それから (45).","minutes":30,"ready":true},
       {"id":"b5-buoi-slide-2","kind":"review","title":"📽️ Slide bài giảng Bài 5 (phần 2) — 休みの後で: đã thế nào, vì sao","goal":"Theo slide, nói cảm tưởng ở quá khứ: イA-かったです, ナA／N-でした (ポイント 38), hỏi ～はどうでしたか, hỏi lý do どうして (44) và trả lời ～から (47).","minutes":30,"ready":true},
       {"id":"b5-buoi-slide-3","kind":"review","title":"📽️ Slide bài giảng Bài 5 (phần 3) — 今度の休みに: thích, muốn có, muốn làm + chữ Hán Bài 5","goal":"Theo slide, nói thích/ghét (ポイント 39), muốn có (40), muốn làm (41), đi đâu để làm gì (42); đọc 12 chữ Hán Bài 5 và kể trọn ngày nghỉ.","minutes":35,"ready":true},
@@ -1955,7 +1957,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b5-kt-ngu","title":"III. Ngữ pháp Bài 5 — câu 21–35 (mỗi câu ghi ポイント cần ôn)","lessonId":"b5-kiem-tra-viet","count":15},
       {"id":"b5-kt-doc","title":"IV. Đọc hiểu — câu 36–40","lessonId":"b5-kiem-tra-viet","count":5},
     ],
-    minutes: 1840,
+    minutes: 1865,
   },
   6: {
     lessons: [
@@ -1990,6 +1992,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b6-sach","kind":"review","title":"Theo sách — Bài 6 (trang 101–116)","goal":"Nhìn poster sự kiện, vé, tạp chí so sánh quán trong sách là rủ được bạn, nhận lời hoặc từ chối khéo, so sánh chọn chỗ, và hẹn giờ, chỗ gặp.","minutes":60,"ready":true},
       {"id":"b6-kiem-tra-noi","kind":"review","title":"Kiểm tra Bài 6 — đúng form thi · Phần NÓI (2 đoạn Reading + 6 câu Q&A)","goal":"Đọc trôi chảy 2 đoạn kiểu đề A chỉ dùng từ và ngữ pháp đến Bài 6, và trả lời trọn câu 6 câu hỏi Q&A của Bài 6 như trong phòng thi.","minutes":25,"ready":true},
       {"id":"b6-kiem-tra-viet","kind":"review","title":"Kiểm tra Bài 6 — đúng form thi · Phần VIẾT 40 câu (từ vựng · chữ Hán · ngữ pháp · đọc) — thang 10","goal":"Làm bài kiểm tra 40 câu của Bài 6 (ポイント 48–60) trong 30 phút, tự chấm thang 10 và biết sai câu nào thì ôn ポイント nào.","minutes":30,"ready":true},
+      {"id":"b6-de-thi-50","kind":"review","title":"📝 Đề thi 50 câu Bài 6 — 3 đề kiểu Socrative, tính giờ, chấm điểm","goal":"Làm 3 đề × 50 câu phủ toàn bộ Bài 6 như thi trắc nghiệm trên lớp; mỗi đề ≥ 45/50 là sẵn sàng.","minutes":25,"ready":true},
       {"id":"b6-buoi-slide-1","kind":"review","title":"📽️ Slide bài giảng Bài 6 (phần 1) — 一緒に: rủ, nhận lời, từ chối, đếm ～枚","goal":"Theo slide, rủ bạn (ポイント 48 ～ませんか), nhận lời (49 ～ましょう), từ chối khéo; nói có hẹn/có sự kiện (50, 51) và đếm vé bằng ～枚 (52).","minutes":30,"ready":true},
       {"id":"b6-buoi-slide-2","kind":"review","title":"📽️ Slide bài giảng Bài 6 (phần 2) — どちらがいいですか: nhất, hơn, chọn 1 trong 2","goal":"Theo slide, nói \"nhất\" (ポイント 53 いちばん), \"hơn\" (54 より), hỏi chọn 1 trong 2 (55 どちら) và trả lời (56 ～のほうが, どちらも).","minutes":30,"ready":true},
       {"id":"b6-buoi-slide-3","kind":"review","title":"📽️ Slide bài giảng Bài 6 (phần 3) — 約束: もう～ましたか, よ, どうですか, ね + chữ Hán Bài 6","goal":"Theo slide, hỏi \"đã … chưa?\" (ポイント 57), báo tin bằng よ (60), đề xuất bằng どうですか (58), xác nhận bằng ね (59), hẹn giờ và chỗ gặp; đọc 9 chữ Hán Bài 6.","minutes":30,"ready":true},
@@ -2237,7 +2240,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b6-kt-ngu","title":"III. Ngữ pháp Bài 6 — câu 21–35 (mỗi câu ghi ポイント cần ôn)","lessonId":"b6-kiem-tra-viet","count":15},
       {"id":"b6-kt-doc","title":"IV. Đọc hiểu — câu 36–40","lessonId":"b6-kiem-tra-viet","count":5},
     ],
-    minutes: 1575,
+    minutes: 1600,
   },
   7: {
     lessons: [
@@ -2290,6 +2293,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b7-thi-thu-123-de-10","kind":"review","title":"ĐỀ THI THỬ JPD123 — Đề 10 (Reading A-10 · Q&A B-10)","goal":"Làm trọn một lượt thi nói như trong phòng thi (20 giây chuẩn bị · đọc đoạn \"Chuyến công tác Kyoto\" · 3 câu hỏi, câu ① theo tranh), ghi âm, rồi tự chấm theo thang 100 điểm.","minutes":20,"ready":true},
       {"id":"b7-thi-thu-123-viet-a","kind":"review","title":"Đề viết cuối kỳ JPD123 — Đề A (Bài 4–7: chữ Hán · từ vựng · ngữ pháp · đọc · dịch — 89 câu, 60 phút)","goal":"Làm trọn một đề viết theo khuôn đề ôn cuối kỳ của cô, bấm giờ 60 phút, tự chấm thang 10 và biết sai phần nào thì ôn ポイント nào.","minutes":60,"ready":true},
       {"id":"b7-thi-thu-123-viet-b","kind":"review","title":"Đề viết cuối kỳ JPD123 — Đề B (Bài 4–7: chữ Hán · từ vựng · ngữ pháp · đọc · dịch — 89 câu, 60 phút)","goal":"Làm trọn một đề viết theo khuôn đề ôn cuối kỳ của cô, bấm giờ 60 phút, tự chấm thang 10 và biết sai phần nào thì ôn ポイント nào.","minutes":60,"ready":true},
+      {"id":"b7-de-thi-50","kind":"review","title":"📝 Đề thi 50 câu Bài 7 — 3 đề kiểu Socrative, tính giờ, chấm điểm","goal":"Làm 3 đề × 50 câu phủ toàn bộ Bài 7 như thi trắc nghiệm trên lớp; mỗi đề ≥ 45/50 là sẵn sàng.","minutes":25,"ready":true},
       {"id":"b7-buoi-slide-1","kind":"review","title":"📽️ Slide bài giảng Bài 7 (phần 1) — 道がわかりません: vị trí, あります／います, gọi điện hỏi đường","goal":"Theo slide, nói vị trí (上・下・中・外・前・後ろ・横・隣・近く・間), N1は N2に います／あります (ポイント 61), N1に N2が います／あります (62), gọi điện nói mình đang ở đâu.","minutes":30,"ready":true},
       {"id":"b7-buoi-slide-2","kind":"review","title":"📽️ Slide bài giảng Bài 7 (phần 2) — パーティーの準備: thể て, ～てください, で, ～方, どの・どれ + chữ Hán Bài 7","goal":"Theo slide, chia nhóm động từ và thể て, nhờ bằng Vてください (ポイント 63), nói dụng cụ bằng で (71), hỏi cách làm V方 (66), hỏi どの N (69) / どれ (70); đọc 13 chữ Hán Bài 7.","minutes":35,"ready":true},
       {"id":"b7-buoi-slide-3","kind":"review","title":"📽️ Slide bài giảng Bài 7 (phần 3) — 楽しいパーティー: ～ています, ～ましょうか, 誰が, まだ／もう","goal":"Theo slide, nói ai đang làm gì (ポイント 64 Vています), đề nghị làm giúp (65 Vましょうか), hỏi ai làm (68 誰が), hỏi còn hay hết (67 まだ／もう) và kể lại bữa tiệc.","minutes":30,"ready":true},
@@ -2655,7 +2659,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b7-tt123-viet-b-dich-vn","title":"VIII-a. Dịch Việt → Nhật (4 câu) — gõ câu tiếng Nhật","lessonId":"b7-thi-thu-123-viet-b","count":4},
       {"id":"b7-tt123-viet-b-dich-jp","title":"VIII-b. Dịch Nhật → Việt (4 câu) — chọn nghĩa đúng","lessonId":"b7-thi-thu-123-viet-b","count":4},
     ],
-    minutes: 2590,
+    minutes: 2615,
   },
   8: {
     lessons: [
@@ -2684,6 +2688,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b8-sach","kind":"review","title":"Theo sách — Bài 8 (trang 137–152)","goal":"Nhìn ảnh gia đình, thẻ thông tin bạn bè, tranh quà tặng trong sách là hỏi–đáp được: sống ở đâu, với ai, nhà mấy người, ai làm nghề gì, người đó thế nào, tặng gì, ai tặng.","minutes":60,"ready":true},
       {"id":"b8-kiem-tra-noi","kind":"review","title":"Kiểm tra Bài 8 — đúng form thi · Phần NÓI (2 đoạn Reading + 6 câu Q&A)","goal":"Đọc trôi chảy 2 đoạn kiểu đề A chỉ dùng từ và ngữ pháp đến Bài 8, và trả lời trọn câu 6 câu hỏi Q&A của Bài 8 như trong phòng thi.","minutes":25,"ready":true},
       {"id":"b8-kiem-tra-viet","kind":"review","title":"Kiểm tra Bài 8 — đúng form thi · Phần VIẾT 40 câu (từ vựng · chữ Hán · ngữ pháp · đọc) — thang 10","goal":"Làm bài kiểm tra 40 câu của Bài 8 (ポイント 72–80) trong 30 phút, tự chấm thang 10 và biết sai câu nào thì ôn ポイント nào.","minutes":30,"ready":true},
+      {"id":"b8-de-thi-50","kind":"review","title":"📝 Đề thi 50 câu Bài 8 — 3 đề kiểu Socrative, tính giờ, chấm điểm","goal":"Làm 3 đề × 50 câu phủ toàn bộ Bài 8 như thi trắc nghiệm trên lớp; mỗi đề ≥ 45/50 là sẵn sàng.","minutes":25,"ready":true},
       {"id":"b8-buoi-slide-1","kind":"review","title":"📽️ Slide bài giảng Bài 8 (phần 1) — 家族・友達: sống ở đâu, làm gì, mấy người","goal":"Theo slide, nói gia đình, bạn bè sống ở đâu (ポイント 72), làm nghề gì (73), có mấy anh chị em / thú cưng (79) và sống cùng mấy người (80); phân biệt cách gọi người nhà mình và người nhà người khác.","minutes":30,"ready":true},
       {"id":"b8-buoi-slide-2","kind":"review","title":"📽️ Slide bài giảng Bài 8 (phần 2) — こんな人: tả người + chữ Hán Bài 8","goal":"Theo slide, tả người bằng N1はN2がA (ポイント 74), nối hai ý bằng ～くて／～で (75), chỉ ra \"người nào\" bằng cụm tả người; đọc 12 chữ Hán Bài 8.","minutes":35,"ready":true},
       {"id":"b8-buoi-slide-3","kind":"review","title":"📽️ Slide bài giảng Bài 8 (phần 3) — プレゼント: あげます・もらいます・くれます + bài nói","goal":"Theo slide, nói cho – nhận đúng chiều: あげます (ポイント 76), もらいます (77), くれます (78); khen đồ và hỏi ai tặng, bàn chọn quà; kể trọn về một người quan trọng.","minutes":35,"ready":true},
@@ -2907,7 +2912,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b8-kt-ngu","title":"III. Ngữ pháp Bài 8 — câu 21–35 (mỗi câu ghi ポイント cần ôn)","lessonId":"b8-kiem-tra-viet","count":15},
       {"id":"b8-kt-doc","title":"IV. Đọc hiểu — câu 36–40","lessonId":"b8-kiem-tra-viet","count":5},
     ],
-    minutes: 1430,
+    minutes: 1455,
   },
   9: {
     lessons: [
@@ -2937,6 +2942,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b9-sach","kind":"review","title":"Theo sách — Bài 9 (trang 153–168)","goal":"Nhìn tranh sở thích, bảng thông báo, chuỗi tranh cuối tuần trong sách là hỏi–đáp được: sở thích là gì, đặc biệt thích gì, bao lâu một lần, làm được gì, cuối tuần làm gì theo thứ tự, và cách mua vé / đi đến / làm thẻ.","minutes":60,"ready":true},
       {"id":"b9-kiem-tra-noi","kind":"review","title":"Kiểm tra Bài 9 — đúng form thi · Phần NÓI (2 đoạn Reading + 6 câu Q&A)","goal":"Đọc trôi chảy 2 đoạn kiểu đề A chỉ dùng từ và ngữ pháp đến Bài 9, và trả lời trọn câu 6 câu hỏi Q&A của Bài 9 như trong phòng thi.","minutes":25,"ready":true},
       {"id":"b9-kiem-tra-viet","kind":"review","title":"Kiểm tra Bài 9 — đúng form thi · Phần VIẾT 40 câu (từ vựng · chữ Hán · ngữ pháp · đọc) — thang 10","goal":"Làm bài kiểm tra 40 câu của Bài 9 (ポイント 81–87) trong 30 phút, tự chấm thang 10 và biết sai câu nào thì ôn ポイント nào.","minutes":30,"ready":true},
+      {"id":"b9-de-thi-50","kind":"review","title":"📝 Đề thi 50 câu Bài 9 — 3 đề kiểu Socrative, tính giờ, chấm điểm","goal":"Làm 3 đề × 50 câu phủ toàn bộ Bài 9 như thi trắc nghiệm trên lớp; mỗi đề ≥ 45/50 là sẵn sàng.","minutes":25,"ready":true},
       {"id":"b9-buoi-slide-1","kind":"review","title":"📽️ Slide bài giảng Bài 9 (phần 1) — いろいろな趣味: thể từ điển, ～ことです, bao lâu, でも","goal":"Theo slide, đổi thể ます → thể từ điển (cả 3 nhóm), nói sở thích bằng V辞書形ことです (ポイント 81), nói mức thường xuyên いつも／よく／ときどき／あまり／全然 (85) và \"nhưng…\" bằng でも (87).","minutes":35,"ready":true},
       {"id":"b9-buoi-slide-2","kind":"review","title":"📽️ Slide bài giảng Bài 9 (phần 2) — できること: ～ができます, bao lâu bao nhiêu + chữ Hán Bài 9","goal":"Theo slide, nói làm được / không làm được bằng N が できます và V辞書形ことができます (ポイント 82), nói số lần, số lượng trong một khoảng thời gian (84) với ～回・～杯・～冊・～本; đọc 9 chữ Hán Bài 9.","minutes":35,"ready":true},
       {"id":"b9-buoi-slide-3","kind":"review","title":"📽️ Slide bài giảng Bài 9 (phần 3) — 楽しい週末: Vて、Vて、V · どうやって + bài nói","goal":"Theo slide, kể nhiều việc theo thứ tự bằng Vて、Vて、V (ポイント 83), hỏi và chỉ cách làm bằng どうやって (86) — đi xe buýt, mua vé, làm thẻ thư viện; kể trọn sở thích của mình.","minutes":35,"ready":true},
@@ -3142,7 +3148,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b9-kt-ngu","title":"III. Ngữ pháp Bài 9 — câu 21–35 (mỗi câu ghi ポイント cần ôn)","lessonId":"b9-kiem-tra-viet","count":15},
       {"id":"b9-kt-doc","title":"IV. Đọc hiểu — câu 36–40","lessonId":"b9-kiem-tra-viet","count":5},
     ],
-    minutes: 1495,
+    minutes: 1520,
   },
   10: {
     lessons: [
@@ -3170,6 +3176,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"lt-b10-noi-viet","kind":"speaking","title":"Luyện thêm Bài 10 · Nói & viết — 5 bộ tranh kiểu thi nói (3 câu tranh + 1 cá nhân) · đọc to · viết 3–5 câu","goal":"Trả lời trọn câu các câu hỏi thi nói Bài 10 (đã/chưa, xin phép – biển cấm, con vật đang làm gì, nơi làm được gì, thay đổi → đề xuất, chỉ đường qua điện thoại), đọc to trôi chảy, viết lời nhắc / tin nhắn chỉ đường / một ngày đi chơi / hội thoại đến muộn 3–5 câu.","minutes":90,"ready":true},
       {"id":"lt-b10-de-tong-hop","kind":"review","title":"Luyện thêm Bài 10 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra của cô (65 câu · 50 phút)","goal":"Làm thử một đề đủ các phần: từ vựng, chữ Hán (chữ nhiễu), ngữ pháp 10 điểm, gõ thể ない/thể て, đọc hiểu, dịch — bấm giờ 50 phút, tự chấm theo thang điểm và biết mình yếu phần nào.","minutes":50,"ready":true},
       {"id":"b10-sach","kind":"review","title":"Theo sách — Bài 10 (trang 169–184)","goal":"Nhìn tranh tour xe buýt, bảo tàng, sở thú trong sách là nói được: chưa …, đi … rồi về, chỉ đường qua điện thoại, xin phép, nhắc \"đừng …\", tả con vật đang làm gì, hỏi chỗ này làm được gì và đề xuất theo tình hình.","minutes":60,"ready":true},
+      {"id":"b10-de-thi-50","kind":"review","title":"📝 Đề thi 50 câu Bài 10 — 3 đề kiểu Socrative, tính giờ, chấm điểm","goal":"Làm 3 đề × 50 câu phủ toàn bộ Bài 10 như thi trắc nghiệm trên lớp; mỗi đề ≥ 45/50 là sẵn sàng.","minutes":25,"ready":true},
       {"id":"b10-buoi-slide-1","kind":"review","title":"📽️ Slide bài giảng Bài 10 (phần 1) — 集合: まだ～ていません, ～てきます, 見えます, hỏi đường","goal":"Theo slide, nói \"chưa V\" bằng まだVていません (ポイント 91), \"đi V rồi về\" bằng Vてきます (92), nói nhìn thấy / nghe thấy bằng Nが見えます／聞こえます (94), chỉ đường bằng N(nơi)をVます (96) và Vて、～てください.","minutes":35,"ready":true},
       {"id":"b10-buoi-slide-2","kind":"review","title":"📽️ Slide bài giảng Bài 10 (phần 2) — いろいろな注意: ないでください, てもいいですか, Nは + chữ Hán Bài 10","goal":"Theo slide, đổi thể ます → thể ない, nhắc \"xin đừng V\" bằng Vないでください (ポイント 88), xin phép bằng Vてもいいですか và đồng ý / từ chối khéo (89), đưa tân ngữ lên làm chủ đề bằng Nは (97); đọc 12 chữ Hán Bài 10.","minutes":35,"ready":true},
       {"id":"b10-buoi-slide-3","kind":"review","title":"📽️ Slide bài giảng Bài 10 (phần 3) — 動物園で: Nが～ています, ここで～ができます, ～なります + bài nói","goal":"Theo slide, chỉ cho bạn thấy con vật đang làm gì bằng NがVています (ポイント 90), hỏi chỗ này làm được gì bằng (nơi)で～ができます (93), nói \"trở nên…\" bằng ～くなります／～になります (95) rồi rủ việc tiếp theo; kể trọn một ngày đi tour.","minutes":35,"ready":true},
@@ -3379,7 +3386,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"lt-b10-de-vi-b","title":"VI-b. Dịch Nhật → Việt","lessonId":"lt-b10-de-tong-hop","count":4},
       {"id":"b10-sach-ghep","title":"Nghe câu hỏi (tiếng Việt) → ghép câu trả lời tiếng Nhật","lessonId":"b10-sach","count":10},
     ],
-    minutes: 1455,
+    minutes: 1480,
   },
   11: {
     lessons: [

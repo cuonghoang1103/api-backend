@@ -40,6 +40,8 @@ export function loadBai(n: number): Promise<Lesson[]> | null {
     // Kiểm tra từng bài đúng form thi (Bài 4–9) + thi cuối kỳ JPD123 đúng form "Speaking Demo" (cuối Bài 7).
     n >= 4 && n <= 9 ? import('./kiemTraBai49').then((m) => (m as unknown as Record<string, Lesson[]>)[`KIEM_TRA_B${n}`]) : [],
     n === 7 ? import('./thiCuoiKy123').then((m) => m.THI_CUOI_KY_123) : [],
+    // 📝 Đề thi 50 câu Bài 4–10 (10/12/2026, deThiBai.ts — 3 đề/bài; Bài 1–3 nằm trong mục Kiểm tra).
+    n >= 4 && n <= 10 ? import('./deThiBai').then((m) => [m.deThiBai(n)]) : [],
   ]).then((x) => x.flat());
   // + 🔁 Luyện câu 2 chiều + ✍️ Tập viết (luyenCau.ts — Bài 1–10, 28/11/2026), chèn sau mục Luyện nhớ.
   const lc = n >= 1 && n <= 3 ? import('./luyenCauB13').then((m) => m.LUYEN_CAU[n])

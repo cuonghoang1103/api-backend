@@ -7,6 +7,7 @@
  * (`bai: [1, 2, 3]` cho trang ôn tổng). Bốn cách làm: xáo 20 câu · làm hết (xáo) · câu chưa thuộc · làm lại câu sai.
  * Mỗi câu có giải thích; trả lời sai ⇒ câu vào hộp "câu sai" tới khi làm lại đúng. Tiến độ lưu trên máy (localStorage).
  *
+ * 10/12/2026: Bài 3–10 thêm 3 đề/bài (deThiB310.ts); khối chỉ có đề (Bài 4–10, chưa có ngân hàng) ⇒ hiện thẳng đề.
  * 09/12/2026: thẻ "📝 Đề thi 50 câu" (DeThi50.tsx — phòng thi kiểu Socrative) cho bài có đề (dekiru/bai/deThiB12.ts,
  * tải chậm). Khối gộp nhiều bài ⇒ chọn bài trong phòng thi.
  */
@@ -40,13 +41,18 @@ export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }
   const [deThi, setDeThi] = useState<Record<number, CauDeThi[][]> | null>(null);
   useEffect(() => {
     let song = true;
-    import('@/app/language/[code]/dekiru/bai/deThiB12')
-      .then((m) => { if (song) setDeThi(m.DE_THI); })
+    // Bài 1–2: 5 đề (deThiB12) · Bài 3–10: 3 đề (deThiB310, 10/12/2026) — chỉ tải tệp của bài khối này cần.
+    Promise.all([
+      b.bai.some((n) => n <= 2) ? import('@/app/language/[code]/dekiru/bai/deThiB12').then((m) => m.DE_THI) : {},
+      b.bai.some((n) => n >= 3 && n <= 10) ? import('@/app/language/[code]/dekiru/bai/deThiB310').then((m) => m.DE_THI) : {},
+    ])
+      .then(([a, c]) => { if (song) setDeThi({ ...a, ...c }); })
       .catch(() => { /* không có đề thì thôi */ });
     return () => { song = false; };
-  }, []);
+  }, [b.bai]);
   const baiCoDe = useMemo(() => (deThi ? b.bai.filter((n) => deThi[n]?.length) : []), [deThi, b.bai]);
   const [the, setThe] = useState<'nh' | 'de'>('nh');
+  const chiDe = !!kho0 && b.bai.every((n) => !kho0[n]?.length);
 
   const tatCa: MucNH[] = useMemo(
     () => (kho0 ? b.bai.flatMap((n) => (kho0[n] ?? []).map((c) => ({ khoa: khoaCauNH(n, c), bai: n, c }))) : []),
@@ -114,21 +120,22 @@ export default function NganHang({ b }: { b: Extract<Block, { t: 'nganHang' }> }
     <section className={st.root} aria-label={b.title ?? 'Ngân hàng câu luyện'}>
       <div className={st.head}>
         <div className={st.title}>🗂️ {b.title ?? 'Ngân hàng câu luyện'}</div>
-        <div className={st.sub}>{tatCa.length} câu · mỗi câu có giải thích · tiến độ lưu trên máy này</div>
+        <div className={st.sub}>{chiDe ? 'Đề thi 50 câu kiểu Socrative · tính giờ · nộp bài mới chấm · điểm thang 10' : `${tatCa.length} câu · mỗi câu có giải thích · tiến độ lưu trên máy này`}</div>
       </div>
 
-      {baiCoDe.length > 0 && !phien && (
+      {baiCoDe.length > 0 && !phien && !chiDe && (
         <div className={st.tabs} role="tablist" aria-label="Kiểu luyện">
           <button type="button" role="tab" aria-selected={the === 'nh'} className={st.tab} onClick={() => setThe('nh')}>
             🗂️ Ngân hàng câu<small>xáo · làm lại câu sai</small>
           </button>
           <button type="button" role="tab" aria-selected={the === 'de'} className={st.tab} onClick={() => setThe('de')}>
-            📝 Đề thi 50 câu<small>như Socrative · {baiCoDe.length * 5} đề</small>
+            📝 Đề thi 50 câu<small>như Socrative · {baiCoDe.reduce((t, n) => t + (deThi?.[n]?.length ?? 0), 0)} đề</small>
           </button>
         </div>
       )}
 
-      {the === 'de' && deThi && baiCoDe.length > 0 ? <DeThi50 de={deThi} bai={baiCoDe} /> : (<>
+      {(the === 'de' || chiDe) && deThi && baiCoDe.length > 0 ? <DeThi50 de={deThi} bai={baiCoDe} />
+        : chiDe ? <div className={st.box} aria-busy="true">Đang tải đề thi…</div> : (<>
       <div className={st.stats}>
         <div className={st.statWide}>
           <b>{pt}%</b>

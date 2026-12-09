@@ -6,7 +6,8 @@
  *
  * de.json do `tao-de.py` sinh (đã soát tay): `{ taoLuc, bai: { "1": { de: Cau[50][5] }, "2": … } }`, mỗi câu
  * `{ chuDe, de, chon[2–4], dung, giaiThich, nguon: socrative|luyen|sinh|tay }`. Script KIỂM rồi mới ghi:
- * mỗi bài đủ 5 đề × 50 câu, `dung` nằm trong `chon`, lựa chọn không trùng nhau, 5 đề cùng bài không trùng câu.
+ * mỗi bài 3–5 đề × 50 câu, `dung` nằm trong `chon`, lựa chọn không trùng nhau, các đề cùng bài không trùng câu.
+ * Bài 1–2 → deThiB12.ts (5 đề, phong-thi/de.json); Bài 3–10 → deThiB310.ts (3 đề, de-3-10/de-3-10.json — tao-de-3-10.py, 10/12/2026).
  * Ra `src/app/language/[code]/dekiru/bai/deThiB12.ts` — web tải CHẬM (dynamic import), bộ xuất JSON cho app
  * (sach-hoc-xuat.mts) nhúng vào khối `nganHang` dưới khoá `deThi`.
  */
@@ -15,7 +16,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, 'src/app/language/[code]/dekiru/bai/deThiB12.ts');
+const OUT = join(ROOT, 'src/app/language/[code]/dekiru/bai', process.argv[3] ?? 'deThiB12.ts');
 const NGUON = resolve(process.argv[2] ?? join(process.env.HOME ?? '', 'Documents/claude-scratch-ae6/on-jpd-0812/phong-thi/de.json'));
 
 type Cau = { chuDe: string; de: string; chon: string[]; dung: number; giaiThich: string; nguon: string };
@@ -35,7 +36,7 @@ for (const [k, v] of Object.entries(raw.bai ?? {})) {
   const n = Number(k);
   if (!Number.isInteger(n) || n < 1) { loi.push(`bài "${k}" không phải số`); continue; }
   const des = v.de ?? [];
-  if (des.length !== 5) loi.push(`Bài ${n}: ${des.length} đề (cần 5)`);
+  if (des.length < 3 || des.length > 5) loi.push(`Bài ${n}: ${des.length} đề (cần 3–5)`);
   const thay = new Map<string, string>();
   out[n] = des.map((de, i) => {
     if (de.length !== 50) loi.push(`Bài ${n} Đề ${i + 1}: ${de.length} câu (cần 50)`);
@@ -65,10 +66,10 @@ const veBai = Object.entries(out)
   .join('');
 const dem = Object.entries(out).map(([n, d]) => `Bài ${n}: ${d.length} đề × ${d[0]?.length ?? 0} câu`).join(' · ');
 const ts = `/**
- * 📝 ĐỀ THI 50 CÂU — Kiểm tra Dekiru Bài ${Object.keys(out).join('–')} (phòng thi kiểu Socrative, JPD113). ${dem}.
- * TỆP SINH — đừng sửa tay: \`npm run dekiru:de-thi -- <de.json>\` (scripts/dekiru-de-thi.mts). Nguồn de.json tạo ${raw.taoLuc ?? '?'}.
+ * 📝 ĐỀ THI 50 CÂU — Kiểm tra Dekiru Bài ${Object.keys(out)[0]}–${Object.keys(out).slice(-1)[0]} (phòng thi kiểu Socrative, JPD113). ${dem}.
+ * TỆP SINH — đừng sửa tay: \`npm run dekiru:de-thi -- <de.json> [tên-tệp-ra]\` (scripts/dekiru-de-thi.mts). Nguồn de.json tạo ${raw.taoLuc ?? '?'}.
  * Mỗi câu: chủ đề · đề · 2–4 lựa chọn · \`dung\` = vị trí đáp án · giải thích · nguồn (\`socrative\` = đề trên lớp).
- * 5 đề cùng bài không trùng câu. Web tải chậm (nhat/DeThi50.tsx); app nhận qua khối \`nganHang\` khoá \`deThi\`.
+ * Các đề cùng bài không trùng câu. Web tải chậm (nhat/DeThi50.tsx); app nhận qua khối \`nganHang\` khoá \`deThi\`.
  *
  * ⚠️ Tệp nạp bởi trình duyệt (dynamic import) — chỉ \`import type\`.
  */

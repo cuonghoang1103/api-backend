@@ -1,8 +1,8 @@
 /**
  * 📝 ĐỀ THI 50 CÂU — Kiểm tra Dekiru Bài 1–2 (phòng thi kiểu Socrative, JPD113). Bài 1: 5 đề × 50 câu · Bài 2: 5 đề × 50 câu.
- * TỆP SINH — đừng sửa tay: `npm run dekiru:de-thi -- <de.json>` (scripts/dekiru-de-thi.mts). Nguồn de.json tạo 2026-12-09.
+ * TỆP SINH — đừng sửa tay: `npm run dekiru:de-thi -- <de.json> [tên-tệp-ra]` (scripts/dekiru-de-thi.mts). Nguồn de.json tạo 2026-12-09.
  * Mỗi câu: chủ đề · đề · 2–4 lựa chọn · `dung` = vị trí đáp án · giải thích · nguồn (`socrative` = đề trên lớp).
- * 5 đề cùng bài không trùng câu. Web tải chậm (nhat/DeThi50.tsx); app nhận qua khối `nganHang` khoá `deThi`.
+ * Các đề cùng bài không trùng câu. Web tải chậm (nhat/DeThi50.tsx); app nhận qua khối `nganHang` khoá `deThi`.
  *
  * ⚠️ Tệp nạp bởi trình duyệt (dynamic import) — chỉ `import type`.
  */

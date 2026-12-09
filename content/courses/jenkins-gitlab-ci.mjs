@@ -7,6 +7,7 @@
  * Ảnh bìa: người điều phối dựng (logo simple-icons jenkins + gitlab).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './jenkins-gitlab-ci/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -25,7 +26,7 @@ export default {
     requirements: 'Đã học (hoặc nắm chắc) khoá GitHub Actions trên trang này — khái niệm CI/CD, runner, bí mật, deploy có duyệt; Git; Docker cơ bản (khoá Docker); Linux dòng lệnh. Máy có Docker Desktop để chạy Jenkins và GitLab Runner tại máy; tài khoản GitLab.com miễn phí cho phần GitLab CI.',
     documentsNote: 'Tài liệu chính: jenkins.io/doc (Pipeline syntax, Shared Libraries, Using credentials, Securing Jenkins) • jenkins.io/security/advisories • plugins.jenkins.io/configuration-as-code • docs.gitlab.com/ci (CI/CD YAML syntax, Runner, Environments, Variables, Migrate from GitHub Actions / from Jenkins) • about.gitlab.com/blog — postmortem sự cố 31/01/2017 • Khoá GitHub Actions trên trang này cho phần khái niệm.',
   },
-  sections: khung('jgc', [
+  sections: daSoan(khung('jgc', [
     ['Section 0 — Why Jenkins and GitLab CI still matter', 'Mục 0 — Vì sao Jenkins và GitLab CI vẫn quan trọng', 'Bạn sẽ gặp hai nền này ở dự án thật, dù đã quen GitHub Actions.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Jenkins and GitLab CI: what they are, where they came from, and who still runs them', 'Bắt đầu tại đây (1/2) — Jenkins và GitLab CI là gì, ra đời thế nào, và ai vẫn dùng', 'Từ Hudson tới Jenkins, từ GitLab tới GitLab CI — mốc có nguồn · Tự host vs SaaS: vì sao ngân hàng và khách hàng outsourcing giữ Jenkins · Đối chiếu nhanh với GitHub Actions · Vị trí Intern DevOps và câu hỏi phỏng vấn hay gặp'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — Inheriting a pipeline you did not write, and how to study this course', 'Bắt đầu tại đây (2/2) — Nhận một pipeline người khác viết, và cách học khoá này', 'Tình huống tuần đầu thực tập: Jenkins job đỏ, không ai nhớ ai cấu hình · Freestyle job bấm tay vs pipeline trong Git · Lộ trình: Jenkins → GitLab CI → port pipeline → vận hành · Dự án xuyên suốt: pipeline LabFlow'],
@@ -107,5 +108,5 @@ export default {
       ['gitlab', 'GitLab CI: DAG pipeline, registry, protected environments, review apps', 'GitLab CI: pipeline DAG, registry, environment có bảo vệ, review app', 'include template dùng chung · Deploy staging tự động, production duyệt tay · Smoke test và quay lui'],
       ['nghiem-thu', 'Acceptance: break it on purpose, measure, document', 'Nghiệm thu: cố tình làm hỏng, đo, viết tài liệu', 'Diễn tập bí mật lộ, agent chết, deploy hỏng · Bảng thời gian build · README và sơ đồ cho người nhận bàn giao'],
     ]],
-  ]),
+  ])),
 };

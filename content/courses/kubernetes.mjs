@@ -3,6 +3,7 @@
  * khoá Docker Ch15.4 (Từ Compose tới Kubernetes). Thực hành trên cụm kind/k3d cục bộ. Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './kubernetes/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -21,7 +22,7 @@ export default {
     requirements: 'Vững Docker và Docker Compose (khoá Docker trên trang này), Linux cơ bản, YAML.',
     documentsNote: 'Tài liệu chính: kubernetes.io/docs • kind.sigs.k8s.io • k3d.io • helm.sh/docs • argo-cd.readthedocs.io • "Kubernetes Up & Running". Tài nguyên tra cứu: Từ điển lệnh Kubernetes (/tu-dien-lenh/nhom/kubernetes) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: khung('k8s', [
+  sections: daSoan(khung('k8s', [
     ['Section 0 — Why Kubernetes', 'Mục 0 — Vì sao Kubernetes', 'Orchestration giải quyết gì, và khi nào không cần nó.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What Kubernetes is, where it came from, and why companies use it', 'Bắt đầu tại đây (1/2) — Kubernetes là gì, ra đời thế nào, vì sao công ty dùng', 'Kubernetes bằng hình ảnh đời thường · Lịch sử: Borg của Google → Kubernetes 2014 → CNCF · Ai dùng · Câu hỏi phỏng vấn'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — Kubernetes horror stories, and when you do not need it', 'Bắt đầu tại đây (2/2) — Chuyện kinh dị với Kubernetes, và khi nào không cần nó', 'Sự cố thật có nguồn · Đồ án SV dùng K8s là quá tay · Lộ trình học'],
@@ -94,5 +95,11 @@ export default {
       ['gitops', 'Delivering with Argo CD', 'Đưa lên bằng Argo CD', 'Cập nhật · Quay lui'],
       ['tong-ket', 'Operate, break, fix — and the checklist', 'Vận hành, phá, sửa — và checklist', 'Diễn tập sự cố · Checklist cả khoá'],
     ]],
-  ]),
+    ['Chapter 12 — (Extension) Extending Kubernetes: CRDs, operators and service mesh', 'Chương 12 — (Mở rộng) Mở rộng Kubernetes: CRD, operator và service mesh', 'Học sau dự án cuối khoá: khi API có sẵn không đủ, và khi mạng giữa các service cần một lớp riêng.', [
+      ['crd', 'Custom resources: CRDs, schemas and kubectl for your own objects', 'Tài nguyên tự định nghĩa: CRD, schema và kubectl cho đối tượng của riêng bạn', 'Khi nào cần đối tượng mới thay vì ConfigMap · openAPIV3Schema và kiểm hợp lệ · Phiên bản của CRD · Ví dụ: đối tượng PhongLab của LabFlow'],
+      ['operator', 'Operators: the controller pattern, reconcile loops and frameworks (Kubebuilder, Operator SDK, Kopf)', 'Operator: mẫu controller, vòng lặp đối soát và framework (Kubebuilder, Operator SDK, Kopf)', 'Trạng thái mong muốn vs thực tế · Vòng reconcile tự viết tối giản · Status, finalizer, owner reference · Operator có sẵn đáng tin đến đâu'],
+      ['service-mesh', 'Service mesh: mTLS, retries, traffic splitting and observability with Istio or Linkerd', 'Service mesh: mTLS, thử lại, chia lưu lượng và quan sát với Istio hoặc Linkerd', 'Sidecar vs ambient (không sidecar) · mTLS tự động giữa các service · Chia 90/10 cho canary · Nhắc Gateway API đã học ở chương 3'],
+      ['mesh-hay-khong', 'Do you need a mesh — and the enterprise Kubernetes distributions you may meet (OpenShift, Rancher)', 'Có cần mesh không — và các bản Kubernetes doanh nghiệp có thể gặp (OpenShift, Rancher)', 'Chi phí vận hành và độ trễ của mesh · Khi NetworkPolicy + thư viện là đủ · OpenShift khác Kubernetes gốc chỗ nào · Đọc tiếp ở kubernetes-admin-cka'],
+    ]],
+  ])),
 };

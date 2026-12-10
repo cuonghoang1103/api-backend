@@ -215,18 +215,37 @@ export function layNghe(): Promise<TrackNghe[]> {
   return api.get('/sach-rieng/dekiru/nghe').then((r) => r.data.data as TrackNghe[]);
 }
 
-/* ── 🖼️ Tài liệu gốc JPD123 + âm thanh track CD (23/10/2026) — cùng cổng quyền với Sách gốc ───────────────── */
-export type TaiLieuGoc = { id: string; nhom: string; ten: string; soTrang: number; bai?: number; lienKet: string[] };
+/* ── 🖼️ Tài liệu gốc JPD113 + JPD123 + âm thanh track CD (23/10/2026; JPD113 thêm 10/12/2026) — cùng cổng quyền với Sách gốc ── */
+export type KhoaTaiLieu = 'JPD113' | 'JPD123';
+/** `khoa` thiếu = JPD123 (danh mục cũ không ghi trường này). */
+export type TaiLieuGoc = { id: string; nhom: string; ten: string; soTrang: number; bai?: number; khoa?: KhoaTaiLieu; lienKet: string[] };
 export type DanhMucTaiLieu = { taiLieu: TaiLieuGoc[]; lienNgoai: Array<{ ten: string; url: string }>; track: number[] };
 
-export const NHOM_TAI_LIEU: Array<{ id: string; ten: string; mota: string }> = [
-  { id: 'slide-lop', ten: 'Slide của cô (Slot 1–20, 30)', mota: 'Đúng slide cô dạy trên lớp, theo thứ tự buổi.' },
-  { id: 'tong-hop', ten: 'Slide tổng hợp từ vựng & ngữ pháp', mota: 'Bộ slide ôn nhanh từng bài (4–7).' },
-  { id: 'bai-tap', ten: 'Bài tập của cô', mota: 'BT từ vựng, ngữ pháp, chia thể て (đề gốc để tự làm).' },
-  { id: 'on-thi', ten: 'Đề ôn giữa kỳ & cuối kỳ', mota: 'Đề ôn của cô: giữa kỳ, Kanji, ngữ pháp, chữ Hán cuối kỳ.' },
-  { id: 'thi-noi', ten: 'Thi nói', mota: 'Hướng dẫn thi nói + bài mẫu.' },
-  { id: 'doc-them', ten: 'Bài đọc thêm (Irodori)', mota: 'Đọc thêm khi muốn luyện đọc.' },
-  { id: 'tu-moi', ten: 'Danh sách từ mới', mota: 'Toàn bộ từ mới Dekiru Nihongo.' },
+export const khoaCua = (d: TaiLieuGoc): KhoaTaiLieu => d.khoa ?? 'JPD123';
+export const KHOA_TAI_LIEU: Array<{ id: KhoaTaiLieu; ten: string; bai: number[] }> = [
+  { id: 'JPD113', ten: 'JPD113 · Nhật 1 (bảng chữ cái, Bài 1–3)', bai: [0, 1, 2, 3] },
+  { id: 'JPD123', ten: 'JPD123 · Nhật 2 (Bài 4–7)', bai: [4, 5, 6, 7] },
+];
+/** Lesson CD → môn (Lesson 1–3 = JPD113, 4–7 = JPD123). */
+export const khoaCuaLesson = (lesson: number): KhoaTaiLieu => (lesson <= 3 ? 'JPD113' : 'JPD123');
+/** Số ≥ 1000 trong danh sách track = file bổ sung của cô (vd luyện nói Bài 1), không phải track CD. */
+export const laFileBoSung = (track: number) => track >= 1000;
+
+/** `chung` = hiện ở cả hai môn (danh sách từ mới Dekiru dùng chung). */
+export const NHOM_TAI_LIEU: Array<{ id: string; khoa: KhoaTaiLieu | 'chung'; ten: string; mota: string }> = [
+  { id: 'jpd113-chu-cai', khoa: 'JPD113', ten: 'Bảng chữ cái (Slot 1–8)', mota: 'Slide Hiragana, Katakana, âm đặc biệt, chào hỏi + đề ôn chữ cái.' },
+  { id: 'jpd113-bai-1', khoa: 'JPD113', ten: 'Bài 1 はじめまして (Slot 10–14)', mota: 'Slide của cô + sách BT từ vựng, ngữ pháp Bài 1.' },
+  { id: 'jpd113-bai-2', khoa: 'JPD113', ten: 'Bài 2 買い物・食事 (Slot 17–22)', mota: 'Slide của cô, chữ Hán Bài 2, quiz nghe + sách BT Bài 2.' },
+  { id: 'jpd113-bai-3', khoa: 'JPD113', ten: 'Bài 3 スケジュール (Slot 24–29)', mota: 'Slide của cô, ôn tập Bài 3 + sách BT Bài 3.' },
+  { id: 'jpd113-on-thi', khoa: 'JPD113', ten: 'Ôn thi giữa kỳ & cuối kỳ', mota: 'Slot 30 ôn tổng hợp, đề ôn Bài 1–3, chữ Hán, quiz giữa kỳ / cuối kỳ.' },
+  { id: 'jpd113-thi-noi', khoa: 'JPD113', ten: 'Thi nói', mota: 'Hướng dẫn thi nói, câu chào hỏi, giới thiệu bản thân, bài đọc thi nói.' },
+  { id: 'slide-lop', khoa: 'JPD123', ten: 'Slide của cô (Slot 1–20, 30)', mota: 'Đúng slide cô dạy trên lớp, theo thứ tự buổi.' },
+  { id: 'tong-hop', khoa: 'JPD123', ten: 'Slide tổng hợp từ vựng & ngữ pháp', mota: 'Bộ slide ôn nhanh từng bài (4–7).' },
+  { id: 'bai-tap', khoa: 'JPD123', ten: 'Bài tập của cô', mota: 'BT từ vựng, ngữ pháp, chia thể て (đề gốc để tự làm).' },
+  { id: 'on-thi', khoa: 'JPD123', ten: 'Đề ôn giữa kỳ & cuối kỳ', mota: 'Đề ôn của cô: giữa kỳ, Kanji, ngữ pháp, chữ Hán cuối kỳ.' },
+  { id: 'thi-noi', khoa: 'JPD123', ten: 'Thi nói', mota: 'Hướng dẫn thi nói + bài mẫu.' },
+  { id: 'doc-them', khoa: 'JPD123', ten: 'Bài đọc thêm (Irodori)', mota: 'Đọc thêm khi muốn luyện đọc.' },
+  { id: 'tu-moi', khoa: 'chung', ten: 'Danh sách từ mới', mota: 'Toàn bộ từ mới Dekiru Nihongo (dùng chung cả hai môn).' },
 ];
 
 let taiLieuDem: Promise<DanhMucTaiLieu> | null = null;

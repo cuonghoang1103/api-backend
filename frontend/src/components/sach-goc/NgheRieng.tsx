@@ -1,21 +1,21 @@
 'use client';
 
 /**
- * 🎧 Bản chép riêng các track nghe CD (Lesson 4–7): lời tiếng Nhật đã hiệu chỉnh
- * + romaji + nghĩa. CHỈ tài khoản được phép (cùng cổng với 📷 Sách gốc); không có
- * âm thanh — người học tự mở CD/tệp nghe của mình rồi đối chiếu theo số track.
+ * 🎧 Bản chép riêng các track nghe CD — Lesson 1–3 (JPD113, track 1–48) + Lesson 4–7 (JPD123, track 49–114):
+ * lời tiếng Nhật đã hiệu chỉnh + romaji + nghĩa, kèm nút phát âm thanh. CHỈ tài khoản được phép (cùng cổng với
+ * 📷 Sách gốc). Số ≥ 1000 = file bổ sung của cô (vd luyện nói Bài 1), không phải track CD.
  */
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import { Inline } from '@/components/sach-hoc/Blocks';
 import cs from '@/components/sach-hoc/course.module.css';
-import { layNghe, layTaiLieu, taiAmThanh, useQuyenSachRieng, type TrackNghe } from './useSachRieng';
+import { KHOA_TAI_LIEU, khoaCuaLesson, laFileBoSung, layNghe, layTaiLieu, taiAmThanh, useQuyenSachRieng, type KhoaTaiLieu, type TrackNghe } from './useSachRieng';
 
 const NHAN_TIN_CAY = { cao: 'Chắc', vua: 'Khá chắc', thap: 'Cần nghe lại' } as const;
 const MAU_TIN_CAY = { cao: '#16a34a', vua: '#d97706', thap: '#dc2626' } as const;
 
-/** Phát âm thanh track CD: chỉ tải khi bấm (66 track, không nạp trước). Cần quyền như trang này. */
+/** Phát âm thanh track CD: chỉ tải khi bấm (hơn 100 track, không nạp trước). Cần quyền như trang này. */
 function NutNghe({ track }: { track: number }) {
   const [src, setSrc] = useState<string | null>(null);
   const [dang, setDang] = useState(false);
@@ -35,6 +35,7 @@ export default function NgheRieng() {
   const [ds, setDs] = useState<TrackNghe[] | null>(null);
   const [loi, setLoi] = useState(false);
   const [bai, setBai] = useState<number | 0>(0);
+  const [khoa, setKhoa] = useState<KhoaTaiLieu | null>(null);
   const [hienRo, setHienRo] = useState(true);
   const [hienVi, setHienVi] = useState(true);
   const [tim, setTim] = useState('');
@@ -49,9 +50,9 @@ export default function NgheRieng() {
   const hien = useMemo(() => {
     const q = tim.trim().toLowerCase();
     return (ds ?? []).filter((t) =>
-      (!bai || t.lesson === bai) &&
+      (!bai || t.lesson === bai) && (!khoa || khoaCuaLesson(t.lesson) === khoa) &&
       (!q || t.ten.toLowerCase().includes(q) || String(t.track) === q || t.loi.some((l) => l.ja.includes(q) || (l.ro ?? '').toLowerCase().includes(q) || l.vi.toLowerCase().includes(q))));
-  }, [ds, bai, tim]);
+  }, [ds, bai, khoa, tim]);
 
   if (co === null) return <div style={{ padding: 32 }}>Đang kiểm tra quyền…</div>;
   if (!co) {
@@ -61,7 +62,7 @@ export default function NgheRieng() {
       </div>
     );
   }
-  const baiCo = [...new Set((ds ?? []).map((t) => t.lesson))].sort((a, b) => a - b);
+  const baiCo = [...new Set((ds ?? []).map((t) => t.lesson))].filter((n) => !khoa || khoaCuaLesson(n) === khoa).sort((a, b) => a - b);
 
   return (
     <div className={`${cs.root} ${cs.ja}`} style={{ maxWidth: 860, margin: '0 auto', padding: '16px 16px 80px' }}>
@@ -73,6 +74,14 @@ export default function NgheRieng() {
         Chép tự động từ file nghe rồi hiệu chỉnh bằng bài đã học; <b>không phải bản gốc của sách</b>. Bấm ▶ Nghe để nghe track và đối chiếu. Chỗ gắn nhãn
         “Cần nghe lại” hoặc “⚠” thì nghe lại track để chắc chắn. Chỉ mình bạn xem được trang này.
       </p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+        {([null, ...KHOA_TAI_LIEU.map((k) => k.id)] as Array<KhoaTaiLieu | null>).map((k) => (
+          <button key={k ?? 'tat-ca'} type="button" className={cs.btn} onClick={() => { setKhoa(k); setBai(0); }}
+            style={{ fontWeight: khoa === k ? 700 : 400, outline: khoa === k ? '2px solid currentColor' : undefined }}>
+            {k ? `${k} · Lesson ${k === 'JPD113' ? '1–3' : '4–7'}` : 'Cả hai môn'}
+          </button>
+        ))}
+      </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12, alignItems: 'center' }}>
         {[0, ...baiCo].map((n) => (
           <button key={n} type="button" className={cs.btn} onClick={() => setBai(n)}
@@ -92,8 +101,8 @@ export default function NgheRieng() {
         {hien.map((t) => (
           <section key={t.track} style={{ border: '1px solid rgba(128,128,128,.3)', borderRadius: 12, padding: 14 }}>
             <header style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'baseline', marginBottom: 8 }}>
-              <b>Track {t.track}</b>
-              <span style={{ opacity: 0.7, fontSize: 13 }}>Lesson {t.lesson}</span>
+              <b>{laFileBoSung(t.track) ? 'File của cô' : `Track ${t.track}`}</b>
+              <span style={{ opacity: 0.7, fontSize: 13 }}>Lesson {t.lesson} · {khoaCuaLesson(t.lesson)}</span>
               <span style={{ flex: 1 }}>{t.ten}</span>
               <span style={{ fontSize: 12, fontWeight: 600, color: MAU_TIN_CAY[t.tinCay] }}>{NHAN_TIN_CAY[t.tinCay]}</span>
             </header>

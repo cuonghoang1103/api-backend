@@ -175,7 +175,7 @@ router.get('/dekiru/nghe', async (_req, res: Response<ApiResponse>, next) => {
   } catch (e) { next(e); }
 });
 
-/** Danh mục tài liệu gốc JPD123 (slide cô, bài tập, đề ôn, Irodori, từ mới) + track nghe có âm thanh. */
+/** Danh mục tài liệu gốc JPD113 + JPD123 (slide cô, bài tập, đề ôn, Irodori, từ mới) + track nghe có âm thanh. */
 router.get('/dekiru/tai-lieu', async (_req, res: Response<ApiResponse>, next) => {
   try {
     res.setHeader('Cache-Control', 'private, no-store');

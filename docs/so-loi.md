@@ -5,6 +5,12 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 10/12/2026 — Sách riêng Dekiru (script) — tải tài liệu/bản chép của MỘT môn là xoá câm môn kia
+- **Triệu chứng:** khi thêm JPD113 (Bài 0–3) cạnh JPD123 (Bài 4–7): chạy lại `tai-lieu-tai-len.mts` hay `dekiru-nghe-tai-len.mts` sẽ ghi đè cả `rieng/sach/dekiru/tai-lieu.bin` / `nghe.bin` chỉ bằng phần của nó ⇒ mất sạch mục + track của môn còn lại (chưa xảy ra — bắt được trước khi chạy).
+- **Nguyên nhân:** `scripts/sach-rieng/tai-lieu-tai-len.mts:139` (bước 4 cũ) `goiLen(taiLieuDanhMuc, {taiLieu: danhMuc, …})` và `dekiru-nghe-tai-len.mts:31` `putObject(khoaR2.nghe, …ds)` — viết khi danh mục chỉ có một môn; thêm nữa `getObjectBytes` của `r2.ts` nuốt mọi lỗi thành `null`, nên "đọc hỏng" trông như "chưa có gì".
+- **Cách sửa:** `scripts/sach-rieng/_r2-rieng.mts` — `docMaHoaR2` (thiếu tệp = null, lỗi khác = ném), `gopDanhMuc` / `gopNghe` (thay theo id / số track, ném nếu bản gộp làm mất mục cũ); cả ba script (thêm `jpd113-tai-len.mts`) đều đọc → gộp → ghi, in số đếm trước/sau, có chạy khô (`--kho`). Kiểm thật: JPD123 45/45 tài liệu + 66/66 track + bản chép L4–7 khớp từng byte với bản sao lưu sau khi thêm JPD113.
+- **Ảnh hưởng:** không có dữ liệu nào mất (sửa trước lần chạy đầu). Bài học: tệp danh mục DÙNG CHUNG thì mọi script ghi nó phải gộp, không thay — và đọc-để-gộp phải phân biệt "không có" với "đọc lỗi".
+
 ### 09/12/2026 — CT Work (test) — `work.s3b.db.test.ts` đỏ "tự nhiên" từ 09/12, chặn deploy-nha push main
 - **Triệu chứng:** deploy 3d048417d lên prod OK nhưng bước 8 KHÔNG push: `test:work-db` hỏng đúng 1 tệp — feed lịch .ics của khách trống (`/SUMMARY:GOV · Kick-off/` không khớp), chạy lại vẫn đỏ (không phải chập chờn).
 - **Nguyên nhân:** bom hẹn giờ trong test — cuộc họp đặt cứng `2026-10-10` (`src/routes/work.s3b.db.test.ts`), còn feed chỉ lấy họp trong `PAST_DAYS = 60` ngày (`src/services/work/calendar.service.ts:27`) ⇒ từ 09/12 họp rơi khỏi cửa sổ; phép "nhân bản tuần sau" cũng so với ngày cứng `2026-10-17`.

@@ -8,6 +8,7 @@
  *   npx tsx scripts/sach-rieng/tai-lieu-tai-len.mts --ra <thư mục tạm> [--chi-danh-muc] [--bo-nghe] [--lam-lai]
  *
  * Cần `pdftoppm`, `cwebp`, `ffmpeg`, `textutil` (macOS). CỐ Ý chạm bucket thật (tệp đã mã hoá, tiền tố rieng/sach/dekiru/).
+ * Danh mục `tai-lieu.bin` dùng chung với JPD113 (jpd113-tai-len.mts) ⇒ bước cuối GỘP, không ghi đè.
  */
 import 'dotenv/config';
 import { execFile } from 'node:child_process';
@@ -17,7 +18,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { headObject, putObject } from '../../src/config/r2.js';
 import { khoaTuEnv, maHoa } from '../../src/services/sachRieng/maHoa.js';
-import { khoaR2 } from '../../src/services/sachRieng/sachRieng.service.js';
+import { khoaR2, type TaiLieuGoc } from '../../src/services/sachRieng/sachRieng.service.js';
+import { docDanhMuc, gopDanhMuc } from './_r2-rieng.mjs';
 
 const run = promisify(execFile);
 const arg = (k: string, d = '') => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1]! : d; };
@@ -82,13 +84,14 @@ async function main() {
   await mkdir(path.join(RA, 'tam'), { recursive: true });
 
   // 1. Ảnh trang từng tài liệu.
-  const danhMuc: Array<Doc & { soTrang: number; pdf: undefined; rong: undefined }> = [] as never;
+  const danhMuc: TaiLieuGoc[] = [];
   for (const d of DS) {
     if (!(await coSan(d.pdf))) throw new Error(`Không thấy tệp: ${d.pdf}`);
     const { stdout } = await run('pdfinfo', [d.pdf]);
     const soTrang = Number(/Pages:\s+(\d+)/.exec(stdout)?.[1]);
     if (!soTrang) throw new Error(`Không đọc được số trang: ${d.pdf}`);
-    danhMuc.push({ ...d, soTrang, pdf: undefined, rong: undefined } as never);
+    const { pdf: _pdf, rong: _rong, ...muc } = d;
+    danhMuc.push({ ...muc, soTrang });
     if (co('--chi-danh-muc')) continue;
     const thuMuc = path.join(RA, 'anh', d.id);
     await mkdir(thuMuc, { recursive: true });
@@ -134,10 +137,13 @@ async function main() {
     console.log(`✓ file nghe: ${tracks.length} track`);
   }
 
-  // 4. Danh mục.
+  // 4. Danh mục — GỘP với danh mục đang có (10/12/2026: danh mục chung với JPD113, xem jpd113-tai-len.mts).
+  //    Ghi đè cả tệp như trước thì mọi mục JPD113 + track 1–48 biến mất. Đọc hỏng ⇒ ném lỗi, không ghi.
   const tong = danhMuc.reduce((a, d) => a + d.soTrang, 0);
-  await goiLen(khoaR2.taiLieuDanhMuc, Buffer.from(JSON.stringify({ taiLieu: danhMuc, lienNgoai, track: tracks.sort((a, b) => a - b) })));
-  console.log(`✓ danh mục: ${danhMuc.length} tài liệu · ${tong} trang · ${tracks.length} track`);
+  const cu = await docDanhMuc(khoaR2.taiLieuDanhMuc, khoa);
+  const gop = gopDanhMuc(cu, { taiLieu: danhMuc.map((d) => ({ ...d, khoa: 'JPD123' as const })), lienNgoai: lienNgoai as Array<{ ten: string; url: string }>, track: tracks });
+  await goiLen(khoaR2.taiLieuDanhMuc, Buffer.from(JSON.stringify(gop)));
+  console.log(`✓ danh mục JPD123: ${danhMuc.length} tài liệu · ${tong} trang · ${tracks.length} track — cả danh mục: ${cu.taiLieu.length} → ${gop.taiLieu.length} tài liệu, ${cu.track.length} → ${gop.track.length} track`);
   await rm(path.join(RA, 'tam'), { recursive: true, force: true });
 }
 main().then(() => process.exit(0)).catch((e) => { console.error('❌', e.message); process.exit(1); });

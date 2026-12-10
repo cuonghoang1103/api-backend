@@ -34,7 +34,7 @@ export const khoaR2 = {
   huongDan: `${TIEN_TO}huong-dan.bin`,
   /** Bản chép riêng các track nghe CD (một tệp JSON gộp, mã hoá). */
   nghe: `${TIEN_TO}nghe.bin`,
-  /** Tài liệu gốc JPD123 (slide cô, bài tập, đề ôn, Irodori…): ảnh từng trang + danh mục + âm thanh track CD. */
+  /** Tài liệu gốc JPD113 + JPD123 (slide cô, bài tập, đề ôn, Irodori…): ảnh từng trang + danh mục + âm thanh track CD. */
   taiLieu: (id: string, p: number) => `${TIEN_TO}tai-lieu/${id}/p-${String(p).padStart(3, '0')}.bin`,
   taiLieuDanhMuc: `${TIEN_TO}tai-lieu.bin`,
   amNghe: (track: number) => `${TIEN_TO}nghe-am/t${track}.bin`,
@@ -217,6 +217,8 @@ export async function bangChepNghe(): Promise<TrackNghe[]> {
 
 export type TaiLieuGoc = {
   id: string; nhom: string; ten: string; soTrang: number; bai?: number;
+  /** Môn của tài liệu (10/12/2026: thêm JPD113 — Bài 0–3). Thiếu = JPD123 (danh mục cũ không ghi trường này). */
+  khoa?: 'JPD113' | 'JPD123';
   /** Tiền tố id bài học trên web mà tài liệu này đi cùng (để nút "Slide gốc" trong bài tìm đúng). */
   lienKet: string[];
 };

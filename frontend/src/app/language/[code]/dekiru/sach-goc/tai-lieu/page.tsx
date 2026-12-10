@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import TaiLieuRieng from '@/components/sach-goc/TaiLieuRieng';
 
-/** 🖼️ Tài liệu gốc JPD123 (riêng tư) — xem TaiLieuRieng.tsx. */
+/** 🖼️ Tài liệu gốc JPD113 + JPD123 (riêng tư) — xem TaiLieuRieng.tsx. */
 export default function TaiLieuPage() {
   if (String(useParams().code) !== 'ja') {
     return (

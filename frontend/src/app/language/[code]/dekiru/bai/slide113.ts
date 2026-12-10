@@ -1,6 +1,9 @@
 /**
  * JPD113 (Nhật 1) — SLIDE BÀI GIẢNG THEO TỪNG SLOT, Bài 1–3 (できる日本語 初級), soạn 09/11/2026.
  *
+ * 10/12/2026: ĐÃ có slide thật của cô (30 slot) — tên mục nay ghi kèm "≈ Slot … của cô" (bảng SLOT_CO), trang Đánh giá
+ * sửa theo slide Slot 1; đối chiếu đầy đủ ở onThi113Co.ts. Đoạn dưới là ghi chú lúc dựng (09/11):
+ *
  * ⚠ TRUNG THỰC: JPD113 KHÔNG có slide thật của cô trong tay người học. Bộ này là slide MÌNH DỰNG theo đúng
  * bảng Session của đề cương JPD113 (60 tiết 45′ = 20 slot × 135′; slot n = tiết 3n−2…3n) và bám thứ tự +
  * nội dung các buổi đã soạn bằng chữ ở jp113B12.ts / jp113B3.ts; phong cách học theo slide thật của cô ở
@@ -194,19 +197,31 @@ const Q = (q: string, ok: string, bad: string, why: string): QI => {
   return { q, options, correct: pos, why };
 };
 
+/**
+ * Số slot ở trên đánh theo ĐỀ CƯƠNG (20 slot × 135′). Lớp thật của cô chia 30 slot (slide nhận 10/12/2026: Slot 1–8 bảng chữ,
+ * 10–14 Bài 1, 17–22 Bài 2, 24–29 Bài 3, 30 ôn) ⇒ tên mục ghi kèm slot tương ứng của cô. id GIỮ NGUYÊN (tiến độ đã lưu theo id).
+ */
+const SLOT_CO: Record<string, string> = {
+  '1-07': '10–11', '1-08': '11–12', '1-09': '13–14', '1-10': '14',
+  '2-11': '17', '2-12': '18–19', '2-13': '19–20', '2-14': '21–22', '2-15': '22',
+  '3-15': '24', '3-16': '24', '3-17': '26–27', '3-18': '27–28', '3-19': '29–30',
+};
+
 function SLOT(
   bai: number, slot: string, slug: string, noiDung: string, goal: string,
   recap: string[], deckTitle: string, slides: Slide[], kt: QI[],
 ): Lesson {
+  const co = SLOT_CO[`${bai}-${slot}`];
+  const nhan = co ? `Slide ${slot} (≈ Slot ${co} của cô)` : `Slot ${slot}`;
   const blocks: Block[] = [
-    { t: 'recap', title: `Mục tiêu buổi — Slot ${slot}`, items: recap },
+    { t: 'recap', title: `Mục tiêu buổi — ${nhan}`, items: recap },
     { t: 'slides', id: `s113-slides-b${bai}-${slot}`, title: deckTitle, slides },
-    { t: 'mcq', id: `s113-slide-b${bai}-${slot}-kiem-tra`, title: `Kiểm tra cuối buổi — Slot ${slot}`, items: kt },
+    { t: 'mcq', id: `s113-slide-b${bai}-${slot}-kiem-tra`, title: `Kiểm tra cuối buổi — ${nhan}`, items: kt },
   ];
   return {
     id: `s113-slide-b${bai}-slot-${slot}-${slug}`,
     kind: 'review',
-    title: `📽️ Slot ${slot} — ${noiDung} (slide bài giảng)`,
+    title: `📽️ ${nhan} — ${noiDung} (slide bài giảng)`,
     goal,
     minutes: 45,
     blocks,
@@ -231,12 +246,12 @@ function TONG_HOP(bai: number, goal: string, recap: string[], deckTitle: string,
 /** Trang "Đánh giá" như slide đầu khoá của cô (theo mục assessment của đề cương JPD113). */
 const DANH_GIA = S('Đánh giá môn JPD113', {
   bang: B(['Đầu điểm', 'Trọng số', 'Nội dung'], [
-    ['Tham gia giờ học', '15%', 'đi đủ buổi, phát biểu, làm bài trên lớp'],
-    ['Kiểm tra nhỏ (2 bài)', '40%', 'Bài 1: bảng chữ + Bài 1 (Slot 11) · Bài 2: Bài 2 + Bài 3 (Slot 20)'],
-    ['Cuối kỳ — trắc nghiệm', '15%', 'từ vựng · ngữ pháp · chữ Hán Bài 1–3'],
-    ['Cuối kỳ — Nói', '30%', 'đọc to + trả lời câu hỏi của giám khảo'],
+    ['Chuyên cần, tham gia giờ học', '10%', 'đi đủ buổi, phát biểu, làm bài trên lớp'],
+    ['Kiểm tra nhỏ (2 bài)', '20%', 'mỗi bài 10%'],
+    ['Kiểm tra giữa kỳ', '30%', 'theo lịch của lớp'],
+    ['Kiểm tra cuối kỳ', '40%', 'nghe + trắc nghiệm 50 phút (từ vựng · ngữ pháp · chữ Hán · đọc hiểu) — slide Slot 30'],
   ]),
-  ghi: 'Phần Nói chiếm 30% — nhiều nhất cả môn, nên buổi nào cũng phải mở miệng đọc to theo slide. Hai bài kiểm tra nhỏ gộp lại 40%: học đều từng bài là qua.',
+  ghi: 'Theo slide Slot 1 của cô (đối chiếu 10/12/2026; bảng cũ 15/40/15/30 theo đề cương đã thay). Qua môn: trung bình điểm quá trình > 0, cuối kỳ ≥ 4 và tổng môn ≥ 5.',
 });
 
 /* ═════════════════════════════ BÀI 1 はじめまして ═════════════════════════════ */

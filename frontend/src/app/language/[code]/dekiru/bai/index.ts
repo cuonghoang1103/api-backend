@@ -42,6 +42,9 @@ export function loadBai(n: number): Promise<Lesson[]> | null {
     n === 7 ? import('./thiCuoiKy123').then((m) => m.THI_CUOI_KY_123) : [],
     // 📝 Đề thi 50 câu Bài 4–10 (10/12/2026, deThiBai.ts — 3 đề/bài; Bài 1–3 nằm trong mục Kiểm tra).
     n >= 4 && n <= 10 ? import('./deThiBai').then((m) => [m.deThiBai(n)]) : [],
+    // 📌 Ôn thi JPD113 theo tài liệu thật của cô (10/12/2026, onThi113Co.ts — Bài 0–3): lộ trình Slot 1–30, phiếu chữ Hán,
+    // đọc to đúng khuôn, câu hỏi mẫu thi nói, ôn giữa kỳ (Bài 1) và cuối kỳ (Bài 3).
+    n <= 3 ? import('./onThi113Co').then((m) => m.ON_THI_CO[n] ?? []) : [],
   ]).then((x) => x.flat());
   // + 🔁 Luyện câu 2 chiều + ✍️ Tập viết (luyenCau.ts — Bài 1–10, 28/11/2026), chèn sau mục Luyện nhớ.
   const lc = n >= 1 && n <= 3 ? import('./luyenCauB13').then((m) => m.LUYEN_CAU[n])

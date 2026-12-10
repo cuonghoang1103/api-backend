@@ -128,6 +128,8 @@ const SPECS: Spec[] = [
       const ck123 = (await load(join(dir, 'thiCuoiKy123.ts'))).THI_CUOI_KY_123 as Lesson[];
       // 📝 Đề thi 50 câu Bài 4–10 (10/12/2026) — cùng hàm với bộ nạp (deThiBai.ts).
       const { deThiBai } = await load(join(dir, 'deThiBai.ts'));
+      // 📌 Ôn thi JPD113 theo tài liệu thật của cô (10/12/2026) — cùng thứ tự với bộ nạp (onThi113Co.ts, Bài 0–3).
+      const onThiCo = (await load(join(dir, 'onThi113Co.ts'))).ON_THI_CO as Record<number, Lesson[]>;
       const sl113 = await load(join(dir, 'slide113.ts'));
       const s45 = (await load(join(dir, 'slideB45.ts'))).SLIDE_B45 as Lesson[];
       const s67 = (await load(join(dir, 'slideB67.ts'))).SLIDE_B67 as Lesson[];
@@ -164,7 +166,7 @@ const SPECS: Spec[] = [
         // Bài 4–7: thêm "Theo slide lớp" + "Luyện thêm" — cùng luật chia với loadGoc (bai/index.ts).
         const them: Lesson[] = n >= 1 && n <= 7 ? slideVaLuyen(n) : n === 0 ? lt0 : n === 8 || n === 9 ? l89[`LUYEN_THEM_B${n}`] : n === 10 ? l10 : n === 11 || n === 12 ? l1112[`LUYEN_THEM_B${n}`] : n === 13 || n === 14 ? l1314[`LUYEN_THEM_B${n}`] : n === 15 ? l15 : [];
         const hinh: Lesson[] | undefined = n >= 1 && n <= 4 ? hinh14[`HINH_B${n}`] : n >= 5 && n <= 7 ? hinh57[`HINH_B${n}`] : n >= 8 && n <= 10 ? hinh810[`HINH_B${n}`] : n >= 11 && n <= 13 ? hinh1113[`HINH_B${n}`] : n >= 14 && n <= 15 ? hinh1415[`HINH_B${n}`] : undefined;
-        const sau: Lesson[] = [...(n >= 1 && n <= 4 ? [docTo[`DOC_TO_B${n}`]] : []), ...(n === 3 ? thi113 : []), ...(n >= 1 && n <= 3 ? sl113[`SLIDE_113_B${n}`] : []), ...(n >= 1 && n <= 3 ? kt13[n] : []), ...(n >= 4 && n <= 9 ? kt49[`KIEM_TRA_B${n}`] : []), ...(n === 7 ? ck123 : []), ...(n >= 4 && n <= 10 ? [deThiBai(n)] : [])];
+        const sau: Lesson[] = [...(n >= 1 && n <= 4 ? [docTo[`DOC_TO_B${n}`]] : []), ...(n === 3 ? thi113 : []), ...(n >= 1 && n <= 3 ? sl113[`SLIDE_113_B${n}`] : []), ...(n >= 1 && n <= 3 ? kt13[n] : []), ...(n >= 4 && n <= 9 ? kt49[`KIEM_TRA_B${n}`] : []), ...(n === 7 ? ck123 : []), ...(n >= 4 && n <= 10 ? [deThiBai(n)] : []), ...(n <= 3 ? onThiCo[n] ?? [] : [])];
         const lc: Lesson[] | undefined = n >= 1 && n <= 3 ? lc13[n] : n >= 4 && n <= 7 ? lc47[n] : n >= 8 && n <= 10 ? lc810[n] : undefined;
         out[n] = chenLuyenCau(n, chenLuyenNho(n, chenHinh(n, [...chenHanLop(n, extra ? [...bai, ...them, extra] : [...bai, ...them]), ...sau], hinh)), lc);
       }

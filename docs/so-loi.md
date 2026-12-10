@@ -5,6 +5,12 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 10/12/2026 — Dekiru JPD113 (nội dung web) — slide "Đánh giá" sai trọng số, số slot lệch slot thật của cô
+- **Triệu chứng:** đối chiếu bộ tài liệu thật của cô (nhận 10/12) với web: slide "Đánh giá môn JPD113" ghi 15% / 40% / 15% / 30%, còn slide Slot 1 của cô là 10% chuyên cần · 20% kiểm tra nhỏ · 30% giữa kỳ · 40% cuối kỳ; các bộ "📽️ Slot 07–19" đánh số theo đề cương 20 slot trong khi lớp chia 30 slot (Bài 1 = Slot 10–14, Bài 2 = 17–22, Bài 3 = 24–29); nhiều ghi chú vẫn nói "dự kiến / không có slide thật".
+- **Nguyên nhân:** `frontend/src/app/language/[code]/dekiru/bai/slide113.ts` (`DANH_GIA`, `SLOT()`) và `jp113B12.ts` / `jp113B3.ts` soạn 09/11 khi chưa có slide của cô — trọng số lấy từ bảng assessment đề cương, số slot theo bảng Session 20 slot.
+- **Cách sửa:** `DANH_GIA` theo slide Slot 1; `SLOT()` ghi "Slide NN (≈ Slot X–Y của cô)" qua bảng `SLOT_CO` (id GIỮ NGUYÊN để không mất tiến độ đã lưu); tên buổi "(theo khung lớp)" → "(≈ Slot … của cô)", ghi chú "dự kiến" sửa theo phiếu "Ôn tập chữ Hán 113"; phần thiếu bù ở `onThi113Co.ts` (13 mục 📌, có bảng Slot 1–30 → mục web).
+- **Ảnh hưởng:** người học ôn thi lại JPD113 trước đó thấy trọng số điểm sai (tưởng Nói 30%, kiểm tra nhỏ 40%) và không ghép được slot trên lớp với mục trên web. Bài học: nội dung soạn "theo đề cương" phải ghi rõ nguồn + ngày, và khi có tài liệu thật thì đối chiếu từng mục rồi sửa cả ghi chú "dự kiến", không chỉ thêm bài mới.
+
 ### 10/12/2026 — Sách riêng Dekiru (script) — tải tài liệu/bản chép của MỘT môn là xoá câm môn kia
 - **Triệu chứng:** khi thêm JPD113 (Bài 0–3) cạnh JPD123 (Bài 4–7): chạy lại `tai-lieu-tai-len.mts` hay `dekiru-nghe-tai-len.mts` sẽ ghi đè cả `rieng/sach/dekiru/tai-lieu.bin` / `nghe.bin` chỉ bằng phần của nó ⇒ mất sạch mục + track của môn còn lại (chưa xảy ra — bắt được trước khi chạy).
 - **Nguyên nhân:** `scripts/sach-rieng/tai-lieu-tai-len.mts:139` (bước 4 cũ) `goiLen(taiLieuDanhMuc, {taiLieu: danhMuc, …})` và `dekiru-nghe-tai-len.mts:31` `putObject(khoaR2.nghe, …ds)` — viết khi danh mục chỉ có một môn; thêm nữa `getObjectBytes` của `r2.ts` nuốt mọi lỗi thành `null`, nên "đọc hỏng" trông như "chưa có gì".

@@ -3,6 +3,8 @@
  *
  * ⚠ TRUNG THỰC: bài do MÌNH SOẠN theo trình tự sách + khung buổi học của JPD123 Bài 4–7 — KHÔNG phải slide thật của cô
  * JPD113 (người học không có slide của cô). Từ vựng = danh sách "Từ mới bài 1/2" của cô; chữ Hán = hanLop.ts (dự kiến);
+ * 10/12/2026: ĐÃ đối chiếu slide thật Slot 10–14 (Bài 1) · 17–22 (Bài 2) + phiếu "Ôn tập chữ Hán 113" — tên buổi ghi kèm
+ * "≈ Slot … của cô", ghi chú "dự kiến" đã sửa theo phiếu; phần bù chỗ thiếu ở onThi113Co.ts (id `co113-…`).
  * khuôn đề nói/đọc to bám file "Luyện nói" của cô Huyền (JPD113). Mọi câu, hội thoại, đoạn đọc, kịch bản nghe đều VIẾT MỚI.
  *
  * Xuất: JP113_B1 · JP113_B2 (buổi học `s113-bN-NN-…`) · LT_B1 · LT_B2 (luyện thêm `lt-bN-…`).
@@ -229,7 +231,7 @@ const HOC = (items: string[]): Block => ({ t: 'note', title: 'Học thế nào',
 const PAT = (rows: { formula: string; vi: string; examples: Ex[] }[]): Block => ({ t: 'patterns', rows });
 const RULE = (formula: string, vi?: string): Block => ({ t: 'rule', formula, vi });
 const HONEST =
-  'Bài này **do mình soạn** theo trình tự sách + khung buổi học JPD123, **không phải slide thật của cô JPD113**. Từ mới là danh sách của cô; câu ví dụ, hội thoại, bài tập là viết mới.';
+  'Bài này **do mình soạn** theo trình tự sách (không chép slide của cô). Ngày 10/12/2026 đã **đối chiếu với slide thật của cô JPD113**: chủ đề từng buổi khớp các slot của cô (ghi trong tên buổi, vd "≈ Slot 11 của cô"); phần cô có mà web còn thiếu đã bù ở các mục 📌. Từ mới là danh sách của cô; câu ví dụ, hội thoại, bài tập là viết mới.';
 
 /** Đáp án gõ câu: thêm biến thể có 。 */
 const AS = (q: string, ans: string | string[], hint?: string) => {
@@ -246,7 +248,7 @@ const AS = (q: string, ans: string | string[], hint?: string) => {
 const S1_00: Lesson = {
   id: 's113-b1-00-doc-truoc',
   kind: 'intro',
-  title: 'Bài 1 はじめまして — Đọc trước: bài này soạn theo khung lớp (không phải slide thật của cô) + lộ trình 6 buổi',
+  title: 'Bài 1 はじめまして — Đọc trước: lộ trình 6 buổi (đã đối chiếu slide thật Slot 10–14 của cô)',
   goal: 'Biết Bài 1 gồm những buổi nào, mỗi buổi học gì, làm gì để cuối bài tự giới thiệu được 30 giây không nhìn giấy.',
   minutes: 15,
   blocks: [
@@ -259,7 +261,7 @@ const S1_00: Lesson = {
     NOTE('Trung thực về nguồn của bài này', [
       HONEST,
       'Phần **từ mới** đúng danh sách "Từ mới bài 1" cô phát (52 mục). Phần **câu hỏi thi nói** bám khuôn file "Luyện nói" của cô Huyền (10 câu không tranh + thẻ nhân vật có tranh).',
-      'Chữ Hán của lớp Bài 1 là **danh sách dự kiến** (xem bài `b1-han-lop`): 日 本 人 学 生 語 何 私 英 員. Khi có chữ Hán thật cô dạy, sẽ sửa lại cho khớp.',
+      'Chữ Hán Bài 1 theo **phiếu "Ôn tập chữ Hán 113" của cô**: 私 · 日本語 · 日本人 · 学校 · 学生 · 〜才 (一才 … 二十一才, 何才) — luyện đủ ở mục 📌 Phiếu chữ Hán Bài 1. Bảng cũ của web (日 本 人 学 生 語 何 私 英 員) vẫn giữ để đọc từ vựng; 英, 員 không có trong phiếu.',
     ]),
     RECAP('Bài 1 dạy gì? — mục tiêu hành động của cả bài', [
       'Chào lần đầu gặp, nói **tên – nước – nghề – tuổi – ngày sinh – sở thích** của mình, và **hỏi lại** người đối diện đúng những điều đó.',
@@ -308,7 +310,7 @@ const S1_00: Lesson = {
 const S1_01: Lesson = {
   id: 's113-b1-01-chao-hoi-ten',
   kind: 'grammar',
-  title: 'Buổi 1 — はじめまして: chào lần đầu, nói tên, hỏi tên (theo khung lớp)',
+  title: 'Buổi 1 — はじめまして: chào lần đầu, nói tên, hỏi tên (≈ Slot 10 của cô)',
   goal: 'Chào đúng lần đầu gặp, nói "Tôi là ___", hỏi "Tên bạn là gì?" và đáp はい／いいえ — dùng đúng さん và N1 は N2 です.',
   minutes: 40,
   blocks: [
@@ -422,7 +424,7 @@ const S1_01: Lesson = {
 const S1_02: Lesson = {
   id: 's113-b1-02-nuoc-nguoi',
   kind: 'grammar',
-  title: 'Buổi 2 — お{国|くに}はどちらですか: tên nước, 〜人, hỏi quê, trả lời "không phải" (theo khung lớp)',
+  title: 'Buổi 2 — お{国|くに}はどちらですか: tên nước, 〜人, hỏi quê, trả lời "không phải" (≈ Slot 10–11 của cô)',
   goal: 'Nói nước của mình, hỏi nước người khác bằng どちら, ghép 〜人, trả lời はい／いいえ và dùng じゃありません đúng.',
   minutes: 45,
   blocks: [
@@ -535,7 +537,7 @@ const S1_02: Lesson = {
 const S1_03: Lesson = {
   id: 's113-b1-03-truong-nghe',
   kind: 'grammar',
-  title: 'Buổi 3 — お仕事は？: trường học, nghề nghiệp, N1 の N2 (theo khung lớp)',
+  title: 'Buổi 3 — お仕事は？: trường học, nghề nghiệp, N1 の N2 (≈ Slot 11 của cô)',
   goal: 'Nói trường mình học/dạy, nghề của mình, phân biệt 先生/教師 và 会社員/社員, và dùng の nối hai danh từ.',
   minutes: 45,
   blocks: [
@@ -641,7 +643,7 @@ const S1_03: Lesson = {
 const S1_04: Lesson = {
   id: 's113-b1-04-tuoi-ngay-sinh',
   kind: 'grammar',
-  title: 'Buổi 4 — 私の誕生日: tuổi, tháng, ngày, sinh nhật, いつ (theo khung lớp)',
+  title: 'Buổi 4 — 私の誕生日: tuổi, tháng, ngày, sinh nhật, いつ (≈ Slot 12–13 của cô)',
   goal: 'Đọc đúng số 1–31, tháng, ngày, tuổi; hỏi và nói sinh nhật, tuổi bằng いつ／何歳.',
   minutes: 45,
   blocks: [
@@ -798,7 +800,7 @@ const S1_04: Lesson = {
 const S1_05: Lesson = {
   id: 's113-b1-05-so-thich',
   kind: 'grammar',
-  title: 'Buổi 5 — 私の趣味: sở thích, N1 と N2, N も (theo khung lớp)',
+  title: 'Buổi 5 — 私の趣味: sở thích, N1 と N2, N も (≈ Slot 14 của cô)',
   goal: 'Nói và hỏi sở thích, nối hai sở thích bằng と, nói "tôi cũng vậy" bằng も — tránh được ba lỗi "と／も／は" hay gặp.',
   minutes: 45,
   blocks: [
@@ -908,19 +910,19 @@ const S1_05: Lesson = {
 const S1_06: Lesson = {
   id: 's113-b1-06-tong-hop-noi-han',
   kind: 'review',
-  title: 'Buổi 6 — できる!: tự giới thiệu đủ 6 ポイント, chữ Hán lớp Bài 1, khuôn thi nói (theo khung lớp)',
+  title: 'Buổi 6 — できる!: tự giới thiệu đủ 6 ポイント, chữ Hán lớp Bài 1, khuôn thi nói (≈ Slot 13–14 của cô)',
   goal: 'Nói trôi một bài tự giới thiệu 7 câu, giới thiệu bạn cho người khác, đọc to không furigana, nắm khuôn đề nói JPD113 Bài 1.',
   minutes: 60,
   blocks: [
     HOC([
       'Buổi tổng kết: **đọc to bài mẫu 3 lần → thay thông tin của bạn → thu âm lần 1 → nghe lại → thu lần 2**.',
       'Đọc thật to và thu âm giúp bạn nghe được chỗ vấp. Chấm theo checklist ở cuối buổi.',
-      'Phần chữ Hán: chỉ cần **nhận mặt + đọc đúng trong từ** (日本人 · 学生 · 日本語 · 会社員…). Chữ Hán lớp Bài 1 là danh sách dự kiến.',
+      'Phần chữ Hán: chỉ cần **nhận mặt + đọc đúng trong từ** (日本人 · 学生 · 日本語 · 会社員…). Chữ Hán Bài 1 theo phiếu của cô: 私 日本語 日本人 学校 学生 〜才.',
     ]),
     RECAP('Buổi 6 dạy gì?', [
       '**できる!** — tự giới thiệu hoàn chỉnh dùng đủ ポイント 1–6, hỏi lại bạn, rồi giới thiệu bạn cho người thứ ba.',
       '**Khuôn đề thi nói JPD113 Bài 1**: Reading 40 điểm, 3 câu có tranh (15 điểm mỗi câu), 1 câu không tranh (10 điểm), chào khi vào/ra (5 điểm).',
-      '**Chữ Hán lớp (dự kiến)**: 日 本 人 学 生 語 何 私 英 員.',
+      '**Chữ Hán theo phiếu của cô**: 私 · 日本語 · 日本人 · 学校 · 学生 · 〜才 (bảng 日 本 人 学 生 語 何 私 英 員 bên dưới là bảng cũ của web, giữ để đọc từ vựng).',
       'Câu hỏi không tranh trong file "Luyện nói" của cô Huyền: 学生ですか · 会社員ですか · お国は · お仕事は · 何歳 · 誕生日 · ベトナム人ですか · 日本人ですか · 趣味は · 趣味はサッカーと水泳ですか.',
     ]),
     H('A. Bài tự giới thiệu mẫu — 7 câu, đủ 6 ポイント'),
@@ -957,7 +959,7 @@ const S1_06: Lesson = {
       'Giới thiệu bạn: 「**パクさん**は韓国人です」. Giới thiệu mình: 「**私**は…」 không có さん.',
       'Không dùng お{名前|なまえ}／お{国|くに}／お{仕事|しごと} khi nói về người thứ ba (お chỉ khi nói với người đối diện).',
     ]),
-    H('D. Chữ Hán lớp Bài 1 (dự kiến)'),
+    H('D. Chữ Hán trong từ vựng Bài 1 (phiếu thật của cô: mục 📌 Phiếu chữ Hán Bài 1)'),
     TABLE(
       ['Chữ', 'Đọc', 'Hán Việt', 'Từ thường gặp trong Bài 1'],
       [
@@ -972,7 +974,7 @@ const S1_06: Lesson = {
         ['英', 'えい', 'anh', `${JR('{英語|えいご}')}`],
         ['員', 'いん', 'viên', `${JR('{会社員|かいしゃいん}')} · ${JR('{社員|しゃいん}')}`],
       ],
-      'Danh sách dự kiến — sẽ sửa khi có chữ Hán thật cô dạy',
+      'Đối chiếu phiếu "Ôn tập chữ Hán 113" (10/12/2026): 私 日 本 人 学 生 語 có trong phiếu (thêm 校 và 才); 何 thuộc phần Bài 3; 英, 員 không có trong phiếu.',
     ),
     { t: 'hanlop', bai: 1 },
     H('E. Khuôn đề thi nói JPD113 — Bài 1'),
@@ -1030,7 +1032,7 @@ export const JP113_B1: Lesson[] = [S1_00, S1_01, S1_02, S1_03, S1_04, S1_05, S1_
 const S2_00: Lesson = {
   id: 's113-b2-00-doc-truoc',
   kind: 'intro',
-  title: 'Bài 2 どこですか・いくらですか — Đọc trước: bài này soạn theo khung lớp (không phải slide thật của cô) + lộ trình 6 buổi',
+  title: 'Bài 2 どこですか・いくらですか — Đọc trước: lộ trình 6 buổi (đã đối chiếu slide thật Slot 17–22 của cô)',
   goal: 'Biết Bài 2 gồm những buổi nào, cần thuộc gì (82 từ, 9 ポイント, số và giá tiền) và làm gì để mua đồ, hỏi giá, gọi món bằng tiếng Nhật.',
   minutes: 15,
   blocks: [
@@ -1044,7 +1046,7 @@ const S2_00: Lesson = {
       HONEST,
       'Từ mới là danh sách "Từ mới bài 2" của cô (82 mục). Khuôn hỏi–đáp thi nói Bài 2 bám file "Luyện nói" của cô Huyền (câu hỏi về thư viện, siêu thị, 100円ショップ, くつ屋, トイレ; thẻ nhân vật có nước và giá).',
       'Toà nhà **ひかりデパート** và các cửa hàng trong bài là tự đặt để luyện, không phải sơ đồ trong sách hay trong đề.',
-      'Chữ Hán lớp Bài 2 là **danh sách dự kiến** (xem `b2-han-lop`): 一 二 三 四 五 六 七 八 九 十 百 千 万 円.',
+      'Chữ Hán lớp Bài 2 **khớp slide chữ Hán Bài 2 của cô** (Slot 22, tiết 2): 一 二 三 四 五 六 七 八 九 十 百 千 万 円. Phiếu ôn tập của cô còn hỏi ngày (一日 … 二十四日), 一人 … 四人, お金 — luyện ở mục 📌 Phiếu chữ Hán Bài 2.',
     ]),
     RECAP('Bài 2 dạy gì? — mục tiêu hành động', [
       '**どこですか**: hỏi chỗ trong toà nhà, tầng mấy, đi lối nào.',
@@ -1087,7 +1089,7 @@ const S2_00: Lesson = {
 const S2_01: Lesson = {
   id: 's113-b2-01-noi-chon-toa-nha',
   kind: 'grammar',
-  title: 'Buổi 1 — どこですか: chỉ nơi chốn, toà nhà mua sắm, tầng mấy (theo khung lớp)',
+  title: 'Buổi 1 — どこですか: chỉ nơi chốn, toà nhà mua sắm, tầng mấy (≈ Slot 17–18 của cô)',
   goal: 'Hỏi và chỉ chỗ bằng ここ/そこ/あそこ/どこ (và こちら…), nói tầng bằng 〜階, đọc tên các nơi trong toà nhà.',
   minutes: 45,
   blocks: [
@@ -1228,7 +1230,7 @@ const S2_01: Lesson = {
 const S2_02: Lesson = {
   id: 's113-b2-02-do-vat-gan-xa',
   kind: 'grammar',
-  title: 'Buổi 2 — これ・それ・あれ / この・その・あの: chỉ đồ vật, đồ dùng, đồ điện tử, quần áo (theo khung lớp)',
+  title: 'Buổi 2 — これ・それ・あれ / この・その・あの: chỉ đồ vật, đồ dùng, đồ điện tử, quần áo (≈ Slot 19 của cô)',
   goal: 'Chỉ đồ vật gần/xa bằng これ/それ/あれ và この/その/あの + N, hỏi "Đây là cái gì?", biết tên 16 đồ vật thường gặp.',
   minutes: 45,
   blocks: [
@@ -1342,7 +1344,7 @@ const S2_02: Lesson = {
 const S2_03: Lesson = {
   id: 's113-b2-03-so-va-gia-tien',
   kind: 'grammar',
-  title: 'Buổi 3 — いくらですか: số, giá tiền, 円, じゃ (theo khung lớp)',
+  title: 'Buổi 3 — いくらですか: số, giá tiền, 円, じゃ (≈ Slot 19 của cô)',
   goal: 'Đọc đúng số đến hàng chục nghìn, nghe và nói giá bằng yên, hỏi giá bằng いくら và chốt mua bằng じゃ、これをください.',
   minutes: 50,
   blocks: [
@@ -1496,7 +1498,7 @@ const S2_03: Lesson = {
 const S2_04: Lesson = {
   id: 's113-b2-04-sieu-thi-mua-do',
   kind: 'grammar',
-  title: 'Buổi 4 — をください: siêu thị, mua đồ, đếm 〜つ (theo khung lớp)',
+  title: 'Buổi 4 — をください: siêu thị, mua đồ, đếm 〜つ (≈ Slot 20–21 của cô)',
   goal: 'Nói "Cho tôi N" và "Cho tôi 〜 cái N" đúng cấu trúc, đọc 〜つ từ 1 đến 10, nối hai món bằng と, biết tên thực phẩm ở siêu thị.',
   minutes: 45,
   blocks: [
@@ -1630,7 +1632,7 @@ const S2_04: Lesson = {
 const S2_05: Lesson = {
   id: 's113-b2-05-nha-hang-goi-mon',
   kind: 'grammar',
-  title: 'Buổi 5 — レストラン: món ăn, đồ uống, gọi món, 何の N, どこの N (theo khung lớp)',
+  title: 'Buổi 5 — レストラン: món ăn, đồ uống, gọi món, 何の N, どこの N (≈ Slot 21 của cô)',
   goal: 'Gọi món ở nhà hàng, hỏi "món gì / của nước nào", biết 18 món và đồ uống, dùng 何の N, どこの N.',
   minutes: 50,
   blocks: [
@@ -1759,7 +1761,7 @@ const S2_05: Lesson = {
 const S2_06: Lesson = {
   id: 's113-b2-06-cua-ai-tieng-gi-tong-hop',
   kind: 'review',
-  title: 'Buổi 6 — だれの・〜語で + tổng hợp Bài 2, chữ Hán lớp, khuôn thi nói (theo khung lớp)',
+  title: 'Buổi 6 — だれの・〜語で + tổng hợp Bài 2, chữ Hán lớp, khuôn thi nói (≈ Slot 22 của cô)',
   goal: 'Hỏi và nói đồ của ai, hỏi "…tiếng Nhật là gì?", ghép đủ ポイント 7–15 trong một đoạn hội thoại mua sắm, biết khuôn đề nói Bài 2.',
   minutes: 60,
   blocks: [
@@ -1817,7 +1819,7 @@ const S2_06: Lesson = {
       D('店員', 'm', '{1,200円|せんにひゃくえん} です。', '1.200 yên ạ.'),
       D('ワン', 'f', 'じゃ、 これ を ひとつ ください。', 'Vậy cho tôi cái này một cái.'),
     ]),
-    H('Chữ Hán lớp Bài 2 (dự kiến)'),
+    H('Chữ Hán lớp Bài 2 (khớp slide Slot 22 của cô)'),
     TABLE(
       ['Chữ', 'Đọc', 'Hán Việt', 'Gặp trong'],
       [
@@ -1827,7 +1829,7 @@ const S2_06: Lesson = {
         ['万', 'まん', 'vạn', `${JR('{10,000円|いちまんえん}')}`],
         ['円', 'えん', 'viên', `${JR('{150円|ひゃくごじゅうえん}')}`],
       ],
-      'Danh sách dự kiến — sẽ sửa khi có chữ Hán thật cô dạy',
+      'Đã khớp slide chữ Hán Bài 2 của cô (Slot 22, tiết 2) — đối chiếu 10/12/2026',
     ),
     { t: 'hanlop', bai: 2 },
     H('Khuôn đề thi nói JPD113 — Bài 2'),
@@ -1977,7 +1979,7 @@ const L1_LO_TRINH: Lesson = {
       ['Thứ tự', 'Lesson', 'Luyện gì', 'Ra trong đề nào'],
       [
         ['1', '`lt-b1-tu-vung`', '52 từ của cô: nhận mặt → điền câu → gõ từ', 'Trắc nghiệm từ vựng · câu hỏi nói'],
-        ['2', '`lt-b1-chu-han`', '10 chữ Hán dự kiến: 日 本 人 学 生 語 何 私 英 員', 'Reading, chọn cách đọc'],
+        ['2', '`lt-b1-chu-han`', '10 chữ Hán trong từ vựng Bài 1: 日 本 人 学 生 語 何 私 英 員', 'Reading, chọn cách đọc'],
         ['3–5', '`lt-b1-ngu-phap-1/2/3`', 'ポイント 1–6 từng nhóm', 'Trợ từ · chọn đáp án · ghép câu'],
         ['6', '`lt-b1-ngu-phap-tron`', 'Trộn 6 ポイント: sửa câu sai, dịch hai chiều', 'Phần dịch, điền cuối kỳ'],
         ['7', '`lt-b1-hoi-thoai`', '5 hội thoại mới: hiểu, điền, sắp lượt, đóng vai', 'Thi nói (Q&A)'],
@@ -2192,12 +2194,12 @@ const L1_TU_VUNG: Lesson = {
 const L1_CHU_HAN: Lesson = {
   id: 'lt-b1-chu-han',
   kind: 'kanji',
-  title: 'Luyện thêm Bài 1 — Chữ Hán của lớp (dự kiến): 日 本 人 学 生 語 何 私 英 員 — nhận mặt → đọc trong từ → đọc không furigana',
+  title: 'Luyện thêm Bài 1 — Chữ Hán trong từ vựng Bài 1: 日 本 人 学 生 語 何 私 英 員 — nhận mặt → đọc trong từ → đọc không furigana',
   goal: 'Nhận mặt 10 chữ Hán lớp Bài 1, đọc đúng chúng trong các từ của bài và đọc to câu không furigana như đề Reading.',
   minutes: 50,
   blocks: [
     NOTE('Học thế nào', [
-      'Danh sách chữ là **dự kiến** (lấy từ từ vựng của Bài 1; khi có chữ Hán thật cô dạy sẽ sửa). Thẻ chữ Hán chi tiết ở ngay bên dưới.',
+      'Danh sách chữ lấy từ từ vựng Bài 1 (soạn trước khi có phiếu của cô). Phiếu thật "Ôn tập chữ Hán 113" ở mục 📌 Phiếu chữ Hán Bài 1 — ôn thi thì ưu tiên mục đó. Thẻ chữ Hán chi tiết ở ngay bên dưới.',
       '**Học chữ THEO TỪ**: đừng học "日 = nhật" đứng một mình; học 日本, 日本人, 誕生日 — chữ nằm trong từ sẽ nhớ cách đọc đúng.',
       '🟢 nhận mặt · 🟡 chọn cách đọc trong từ · 🔴 đọc câu không furigana như đề. Cuối bài có phần tập viết tay.',
       'Lỗi hay mắc: 人 trong tên nước đọc **じん** (không phải ひと); 生 trong 誕生日 đọc **じょう**; 学校 đọc **がっこう** (có っ).',
@@ -3632,7 +3634,7 @@ const L2_LO_TRINH: Lesson = {
       ['Thứ tự', 'Lesson', 'Luyện gì', 'Ra trong đề nào'],
       [
         ['1', '`lt-b2-tu-vung`', '82 từ của cô: nhận mặt → điền câu → gõ từ', 'Trắc nghiệm từ vựng · câu hỏi nói'],
-        ['2', '`lt-b2-chu-han`', '14 chữ dự kiến: 一…十 百 千 万 円', 'Đọc giá tiền, Reading'],
+        ['2', '`lt-b2-chu-han`', '14 chữ (khớp slide Slot 22): 一…十 百 千 万 円', 'Đọc giá tiền, Reading'],
         ['3–5', '`lt-b2-ngu-phap-1/2/3`', 'ポイント 7–15 từng nhóm', 'Trợ từ · chọn đáp án · ghép câu'],
         ['6', '`lt-b2-ngu-phap-tron`', 'Trộn 9 ポイント', 'Dịch, điền cuối kỳ'],
         ['7', '`lt-b2-hoi-thoai`', '5 hội thoại mới: hỏi chỗ, mua, gọi món…', 'Thi nói (Q&A)'],
@@ -3873,12 +3875,12 @@ const L2_TU_VUNG: Lesson = {
 const L2_CHU_HAN: Lesson = {
   id: 'lt-b2-chu-han',
   kind: 'kanji',
-  title: 'Luyện thêm Bài 2 — Chữ Hán của lớp (dự kiến): 一 二 三 四 五 六 七 八 九 十 百 千 万 円 — số và giá tiền',
+  title: 'Luyện thêm Bài 2 — Chữ Hán của lớp: 一 二 三 四 五 六 七 八 九 十 百 千 万 円 — số và giá tiền',
   goal: 'Nhận mặt 14 chữ số và 円, đọc đúng giá tiền viết bằng chữ Hán và đọc to câu không furigana như đề Reading.',
   minutes: 50,
   blocks: [
     NOTE('Học thế nào', [
-      'Danh sách chữ là **dự kiến**; thẻ chữ Hán chi tiết ở ngay bên dưới.',
+      'Danh sách chữ khớp slide chữ Hán Bài 2 của cô (Slot 22); thẻ chữ Hán chi tiết ở ngay bên dưới.',
       'Chữ số rất dễ nhìn nhầm: **三 và 王**, **千 và 干**, **万 và 方**. Tập viết đủ nét để phân biệt.',
       'Đọc giá tiền theo **万 / 千 / 百 / 十**: 二万三千円 = にまん さんぜん えん. Nhớ các biến âm 三百 / 六百 / 八百 / 三千 / 八千.',
     ]),

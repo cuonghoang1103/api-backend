@@ -10,6 +10,8 @@
  * trình tự sách (できる日本語 初級 Bài 3, ポイント 16–23) + khung buổi học của JPD123 (cùng sách, cùng cô) — không phải
  * slide thật của cô JPD113 và không khẳng định "cô chiếu đúng thế". Cấu trúc đề thi lấy từ bản "Hướng dẫn ôn tập thi nói
  * môn JPD113" (09/06/2025) cô gửi. Mọi câu, hội thoại, bài đọc, kịch bản nghe đều VIẾT MỚI (không chép sách/CD/đề).
+ * 10/12/2026: ĐÃ đối chiếu slide thật Slot 24, 26–30 + phiếu "Ôn tập chữ Hán 113" — tên buổi ghi kèm "≈ Slot … của cô";
+ * phần bù chỗ thiếu ở onThi113Co.ts (id `co113-…`).
  *
  * Cách soạn: câu tiếng Nhật viết bằng "DSL từ" — các từ cách nhau bằng dấu cách, chữ Hán luôn {漢字|かな},
  * `^` đầu từ = viết hoa romaji (tên riêng), `-` trong từ = gạch nối romaji. `J()` bỏ dấu cách → chữ Nhật;
@@ -229,7 +231,7 @@ const JR = (s: string): string => `${J(s)} (${R(s)})`;
 /** Khối mở đầu mỗi lesson. */
 const HOW = (items: string[]) => NOTE('Học thế nào (cách học bài này)', items);
 /** Nhắc nguồn — dùng trong các buổi "theo khung lớp". */
-const NGUON = 'Bài này do mình soạn theo trình tự sách + khung buổi học JPD123, **không phải slide thật của cô JPD113**: nội dung ngữ pháp và từ vựng đúng sách và danh sách từ cô phát; thứ tự các mục chỉ là gợi ý học.';
+const NGUON = 'Bài này do mình soạn theo trình tự sách (không chép slide của cô). Ngày 10/12/2026 đã **đối chiếu với slide thật của cô JPD113** (Slot 24, 26–30): chủ đề từng buổi khớp các slot ghi trong tên buổi; ngữ pháp và từ vựng đúng sách và danh sách từ cô phát.';
 
 const SH3 = ['Mục (theo trình tự sách)', 'Giải thích bằng chữ'];
 const slides3 = (caption: string, rows: string[][]): Block => ({ t: 'table', caption, head: SH3, rows });
@@ -251,7 +253,7 @@ const TABLEJ1 = (head: string[], rows: string[][], caption?: string): Block =>
 const S_00: Lesson = {
   id: 's113-b3-00-doc-truoc-lo-trinh',
   kind: 'intro',
-  title: 'Buổi 0 — Đọc trước: Bài 3 スケジュール học thế nào, gồm 7 buổi (theo khung lớp)',
+  title: 'Buổi 0 — Đọc trước: Bài 3 スケジュール học thế nào, gồm 7 buổi (đã đối chiếu slide Slot 24–30 của cô)',
   goal: 'Biết Bài 3 gồm những gì, 7 buổi theo thứ tự nào, ポイント 16–23 nằm ở buổi nào và thi nói JPD113 hỏi gì về Bài 3.',
   minutes: 15,
   blocks: [
@@ -261,9 +263,9 @@ const S_00: Lesson = {
       'Học xong cả 7 buổi mới sang `lt-b3-…` (Luyện thêm Dễ → Vừa → Khó) và `on113-…` (Ôn thi JPD113 Bài 1–3).',
     ]),
     NOTE('Nguồn của bài này — đọc kỹ để khỏi hiểu nhầm', [
-      '**Bài này do mình soạn theo trình tự sách + khung buổi học JPD123, không phải slide thật của cô.** Lớp JPD113 của cô có thể chia buổi và chiếu slide khác.',
+      '**Bài này do mình soạn theo trình tự sách, không chép slide của cô.** Ngày 10/12/2026 đã đối chiếu với slide thật của cô (Slot 24, 26–30): chủ đề từng buổi khớp, tên buổi ghi kèm slot tương ứng.',
       'Thứ **đúng chắc**: ngữ pháp (ポイント 16–23), danh sách 80 từ mới của cô (file "Từ mới bài 3"), chữ Hán Bài 3 của lớp (`hanLop.ts`) và cấu trúc đề thi nói (file "Hướng dẫn ôn tập thi nói môn JPD113", 09/06/2025).',
-      'Thứ **chỉ là gợi ý**: chia ra 7 buổi và thứ tự các mục trong buổi. Khung này mượn từ cách cô dạy JPD123 (cùng sách Dekiru Nihongo, mỗi buổi 135 phút) — khi có slide thật của cô JPD113, hãy so lại.',
+      'Cách chia 7 buổi là của web; lớp của cô chia Slot 24 (giờ, thứ, から〜まで) · 26 (Vます, を, へ) · 27 (Vません, で) · 28 (まいにち, や〜など, なにも, に) · 29 (から〜まで V, どこへも) · 30 (ôn). Bảng ghép đủ 30 slot: mục 📌 "Học theo Slot 1–30" ở Bài 0.',
       'Mọi câu ví dụ, hội thoại, bài tập là **viết mới**, không chép sách hay đề.',
     ]),
     RECAP('Bài 3 trong một phút', [
@@ -305,7 +307,7 @@ const S_00: Lesson = {
       Q('Bài 3 có bao nhiêu ポイント ngữ pháp?', '8 (từ 16 đến 23)', '6 (từ 1 đến 6) | 9 (từ 7 đến 15) | 13 (từ 24 đến 36)', 'Bài 1: PT 1–6, Bài 2: PT 7–15, Bài 3: PT 16–23.'),
       Q('Cách đọc giờ nào đúng?', '四時（よじ）', '四時（よんじ） | 四時（しじ） | 四時（よっじ）', '4 giờ = よじ (không phải よんじ).'),
       Q('「{何時|なんじ}から{何時|なんじ}までですか」 dùng để hỏi gì?', 'Giờ mở cửa từ mấy giờ đến mấy giờ', 'Hôm nay là thứ mấy | Giá bao nhiêu tiền | Ở tầng mấy', 'から = từ, まで = đến; 何時 = mấy giờ.'),
-      Q('Bài này (do mình soạn) có phải slide thật của cô JPD113 không?', 'Không — soạn theo trình tự sách và khung JPD123', 'Có — chép nguyên từ slide của cô | Có — nhưng đã đổi tên | Là đề thi thật', 'Đã ghi rõ ở đầu bài: không phải slide thật của cô.'),
+      Q('Bài này (do mình soạn) có phải slide thật của cô JPD113 không?', 'Không — soạn theo trình tự sách, đã đối chiếu với slide của cô', 'Có — chép nguyên từ slide của cô | Có — nhưng đã đổi tên | Là đề thi thật', 'Đã ghi rõ ở đầu bài: không chép slide của cô; 10/12/2026 đã đối chiếu chủ đề từng buổi với slide thật.'),
       Q('Thi nói JPD113 (bản 06/2025) chấm bao nhiêu điểm phần Reading?', '40 điểm', '30 điểm | 45 điểm | 60 điểm', 'READING 40 · TALKING 55 · PRESENTING 5 (xem `on113-cau-truc`).'),
     ]),
   ],
@@ -316,7 +318,7 @@ const S_00: Lesson = {
 const S_01: Lesson = {
   id: 's113-b3-01-doc-gio-hoi-gio-mo-cua',
   kind: 'grammar',
-  title: 'Buổi 1 — Đọc giờ, phút và hỏi giờ mở cửa 何時から何時まで (theo khung lớp)',
+  title: 'Buổi 1 — Đọc giờ, phút và hỏi giờ mở cửa 何時から何時まで (≈ Slot 24 của cô)',
   goal: 'Đọc đúng giờ và phút (kể cả các số bất quy tắc), nói được 午前／午後, hỏi và trả lời "mở từ mấy giờ đến mấy giờ" bằng 〜から〜まで.',
   minutes: 40,
   blocks: [
@@ -446,7 +448,7 @@ const S_01: Lesson = {
 const S_02: Lesson = {
   id: 's113-b3-02-thu-thang-ngay-lich-nam',
   kind: 'grammar',
-  title: 'Buổi 2 — Thứ, tháng, ngày và lịch cả năm của trường いつからいつまで (theo khung lớp)',
+  title: 'Buổi 2 — Thứ, tháng, ngày và lịch cả năm của trường いつからいつまで (≈ Slot 24 của cô)',
   goal: 'Đọc đúng thứ trong tuần, tháng và ngày (kể cả ngày bất quy tắc), hỏi–đáp về lịch trường/ngày nghỉ bằng いつ・何曜日・何月何日 và 〜から〜まで.',
   minutes: 45,
   blocks: [
@@ -608,7 +610,7 @@ const S_02: Lesson = {
 const S_03: Lesson = {
   id: 's113-b3-03-dong-tu-masu-he-wo',
   kind: 'grammar',
-  title: 'Buổi 3 — Động từ ます／ません, trợ từ へ (đi đâu) và を (làm gì) — ポイント 16–18 (theo khung lớp)',
+  title: 'Buổi 3 — Động từ ます／ません, trợ từ へ (đi đâu) và を (làm gì) — ポイント 16–18 (≈ Slot 26–27 của cô)',
   goal: 'Dùng 14 động từ của Bài 3 ở dạng ます／ません／ますか, nói được "đi/đến/về đâu" bằng へ và "làm/ăn/xem/uống cái gì" bằng を.',
   minutes: 50,
   blocks: [
@@ -754,7 +756,7 @@ const S_03: Lesson = {
 const S_04: Lesson = {
   id: 's113-b3-04-ni-gio-de-noi-ke-mot-ngay',
   kind: 'grammar',
-  title: 'Buổi 4 — Trợ từ に (mốc giờ) và で (nơi làm việc), kể một ngày của mình — ポイント 19–20 (theo khung lớp)',
+  title: 'Buổi 4 — Trợ từ に (mốc giờ) và で (nơi làm việc), kể một ngày của mình — ポイント 19–20 (≈ Slot 27–28 của cô)',
   goal: 'Nói và hỏi được "làm lúc mấy giờ" bằng 〜時に, "làm ở đâu" bằng 〜で, phân biệt へ／に／で, rồi kể trọn một ngày từ lúc thức dậy đến lúc đi ngủ.',
   minutes: 50,
   blocks: [
@@ -888,7 +890,7 @@ const S_04: Lesson = {
 const S_05: Lesson = {
   id: 's113-b3-05-ya-nado-nanimo-dokoemo',
   kind: 'grammar',
-  title: 'Buổi 5 — や〜など (liệt kê) và 何も／どこへも〜ません (không … gì cả) — ポイント 22–23 (theo khung lớp)',
+  title: 'Buổi 5 — や〜など (liệt kê) và 何も／どこへも〜ません (không … gì cả) — ポイント 22–23 (≈ Slot 28–29 của cô)',
   goal: 'Liệt kê vài thứ tiêu biểu bằng N1 や N2 など, và trả lời phủ định hoàn toàn "không ăn gì cả / không đi đâu cả" bằng 何も・どこへも + ません.',
   minutes: 40,
   blocks: [
@@ -1012,13 +1014,13 @@ const S_05: Lesson = {
 const S_06: Lesson = {
   id: 's113-b3-06-chu-han-gio-thu-buoi',
   kind: 'kanji',
-  title: 'Buổi 6 — Chữ Hán Bài 3: 時 分 月 火 水 木 金 土 曜 朝 晩 (theo khung lớp)',
+  title: 'Buổi 6 — Chữ Hán Bài 3: 時 分 月 火 水 木 金 土 曜 朝 晩 (phiếu của cô: thêm 日 何 年 間, không có 分 朝 晩)',
   goal: 'Nhận mặt, đọc và hiểu nghĩa 11 chữ Hán chỉ giờ, tháng, thứ trong tuần, buổi sáng/tối; đọc được câu KHÔNG furigana như phần Reading của đề thi.',
   minutes: 40,
   blocks: [
     HOW([
       NGUON,
-      'Danh sách 11 chữ Bài 3 trên web (`hanLop.ts`) là **danh sách dự kiến**, chọn từ chữ Hán xuất hiện trong từ vựng và ngữ pháp Bài 3 — chưa phải ảnh slide chữ Hán của cô. Khi có slide thật, hãy so lại.',
+      'Đã so với phiếu "Ôn tập chữ Hán 113" của cô (10/12/2026): các từ thuộc Bài 3 trong phiếu là **月 火 水 木 金 土 日 曜 · 一時…十二時 · 何時 何日 何月 何曜日 何年 · 時間 · 年 · 月 · 木** — có 日 何 年 間, **không có 分 朝 晩**. Buổi này vẫn dạy 分 朝 晩 (có trong từ vựng), nhưng ôn thi thì làm mục 📌 Phiếu chữ Hán Bài 3.',
       'Học chữ Hán **theo từ**, không học chữ rời: 月曜日・五月・朝ご飯・毎晩. Đề Reading có **4 từ chữ Hán gạch chân không furigana (12 điểm)** — đọc sai một chữ mất cả từ.',
       'Cách học: chạm vào thẻ chữ ở khối dưới để xem **thứ tự nét**; đọc to các từ đi chung; làm bài đọc không furigana; cuối cùng tập viết.',
     ]),
@@ -1118,7 +1120,7 @@ const S_06: Lesson = {
 const S_07: Lesson = {
   id: 's113-b3-07-on-bai-3-thi-noi-lesson-3',
   kind: 'review',
-  title: 'Buổi 7 — Ôn Bài 3 và luyện thi nói Lesson 3: 10 dạng câu hỏi mẫu (theo khung lớp)',
+  title: 'Buổi 7 — Ôn Bài 3 và luyện thi nói Lesson 3: 10 dạng câu hỏi mẫu (≈ Slot 29–30 của cô)',
   goal: 'Ôn lại ポイント 16–23 trong một trang, trả lời trôi chảy 10 dạng câu hỏi Lesson 3 của đề mẫu thi nói JPD113 và sửa các lỗi hay mất điểm.',
   minutes: 45,
   blocks: [
@@ -1479,7 +1481,7 @@ const L_CHU_HAN: Lesson = {
     HOW([
       'Học chữ Hán **theo từ**: 月曜日 = げつようび, 毎朝 = まいあさ. Đừng cố thuộc âm từng chữ rời.',
       'Mức 🟢 Dễ chỉ hỏi **từ ghép quen**; 🟡 Vừa bắt đầu có **chữ nhiễu** (chữ na ná) và **một chữ nhiều cách đọc**; 🔴 Khó đọc **câu không furigana**.',
-      'Danh sách 11 chữ lấy từ `hanLop.ts` (Bài 3) — là danh sách **dự kiến** của web, chưa phải ảnh slide chữ Hán của cô JPD113.',
+      'Danh sách 11 chữ là bảng cũ của web. Phiếu "Ôn tập chữ Hán 113" của cô (đối chiếu 10/12/2026) có thêm 日 何 年 間 và không có 分 朝 晩 — ôn thi thì làm mục 📌 Phiếu chữ Hán Bài 3.',
       'Lỗi hay mắc: **月** đọc *gatsu* trong 五月 nhưng *getsu* trong 月曜日; **分** là *fun* sau 2・5・7・9 nhưng *pun* sau 1・3・4・6・8・10; **時** là *ji* trong 時間.',
     ]),
     TABLE(

@@ -17,6 +17,12 @@
 - **Cách sửa:** `scripts/sach-rieng/_r2-rieng.mts` — `docMaHoaR2` (thiếu tệp = null, lỗi khác = ném), `gopDanhMuc` / `gopNghe` (thay theo id / số track, ném nếu bản gộp làm mất mục cũ); cả ba script (thêm `jpd113-tai-len.mts`) đều đọc → gộp → ghi, in số đếm trước/sau, có chạy khô (`--kho`). Kiểm thật: JPD123 45/45 tài liệu + 66/66 track + bản chép L4–7 khớp từng byte với bản sao lưu sau khi thêm JPD113.
 - **Ảnh hưởng:** không có dữ liệu nào mất (sửa trước lần chạy đầu). Bài học: tệp danh mục DÙNG CHUNG thì mọi script ghi nó phải gộp, không thay — và đọc-để-gộp phải phân biệt "không có" với "đọc lỗi".
 
+### 11/12/2026 — CT Work (test) — `work.ctw8a.db.test.ts` đỏ từ 11/12 (bom hẹn giờ thứ hai), chặn deploy-nha push main
+- **Triệu chứng:** deploy ca6bdba00 (Dekiru JPD113) lên prod OK, smoke 102 route sạch, nhưng bước 8 KHÔNG push: `test:work-db` 88/89 — `Microsoft: họp đẩy lên Outlook…` ném `NotFoundError: No WorkCalendarLink found`.
+- **Nguyên nhân:** cuộc họp đặt cứng `2026-11-10` (cùng 11 ngày cứng khác của khối "lịch hai chiều", `src/routes/work.ctw8a.db.test.ts`), còn đồng bộ lịch chỉ lấy họp `endsAt ≥ hôm nay − 30 ngày` và thẻ `dueDate ≥ hôm nay − 60 ngày` (`src/services/work/cloud/calendarSync.ts:215,222`) ⇒ từ 11/12 họp rơi khỏi cửa sổ, không tạo liên kết lịch; thẻ sẽ rơi tiếp ~19/01.
+- **Cách sửa:** hàm `ngay(d)` = hôm nay + d ngày (chốt một mốc `GOC_NGAY`), thay 22 chuỗi ngày cứng của khối, giữ nguyên khoảng cách giữa các ngày; chạy riêng tệp trên CSDL tạm: 16/16 xanh.
+- **Ảnh hưởng:** không đụng production (chỉ test); chặn push GitHub của ca6bdba00 (đẩy tay sau). Bài học: lần 09/12 chỉ vá đúng tệp đỏ — lẽ ra phải quét MỌI `*.db.test.ts` có ngày tuyệt đối đi qua logic cửa sổ thời gian; còn `2026-11-12` (họp Teams/Meet, không qua cửa sổ) để nguyên.
+
 ### 09/12/2026 — CT Work (test) — `work.s3b.db.test.ts` đỏ "tự nhiên" từ 09/12, chặn deploy-nha push main
 - **Triệu chứng:** deploy 3d048417d lên prod OK nhưng bước 8 KHÔNG push: `test:work-db` hỏng đúng 1 tệp — feed lịch .ics của khách trống (`/SUMMARY:GOV · Kick-off/` không khớp), chạy lại vẫn đỏ (không phải chập chờn).
 - **Nguyên nhân:** bom hẹn giờ trong test — cuộc họp đặt cứng `2026-10-10` (`src/routes/work.s3b.db.test.ts`), còn feed chỉ lấy họp trong `PAST_DAYS = 60` ngày (`src/services/work/calendar.service.ts:27`) ⇒ từ 09/12 họp rơi khỏi cửa sổ; phép "nhân bản tuần sau" cũng so với ngày cứng `2026-10-17`.

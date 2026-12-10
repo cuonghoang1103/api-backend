@@ -398,10 +398,14 @@ describe('CT Work — đợt 8a: Microsoft 365 / Google (HTTP + DB thật, nhà 
   // ─── 2. Lịch hai chiều ─────────────────────────────────────────
 
   describe('lịch hai chiều', () => {
+    // 11/12/2026: ngày TƯƠNG ĐỐI — ngày cứng (họp 2026-11-10) rơi khỏi cửa sổ đồng bộ (họp: endsAt ≥ hôm nay − 30 ngày,
+    // thẻ: dueDate ≥ hôm nay − 60 ngày; calendarSync.ts) ⇒ test đỏ từ 11/12, chặn push của deploy-nha.
+    const GOC_NGAY = Date.now();
+    const ngay = (d: number) => new Date(GOC_NGAY + d * 86_400_000).toISOString().slice(0, 10);
     let num = 0;
     let eventId = '';
     it('bật đồng bộ Google ⇒ thẻ có hạn được giao đẩy lên (extendedProperties.ctworkId), sửa ⇒ PATCH, đồng bộ lại ⇒ KHÔNG gọi thừa', async () => {
-      const i = await call(owner, 'POST', `/projects/${pid}/issues`, { title: 'Write SRS', typeKey: 'TASK', assigneeId: owner.id, dueDate: '2026-11-20' });
+      const i = await call(owner, 'POST', `/projects/${pid}/issues`, { title: 'Write SRS', typeKey: 'TASK', assigneeId: owner.id, dueDate: `${ngay(10)}` });
       ok(i, 201);
       num = i.data.number;
       ok(await call(owner, 'PUT', '/integrations/google/calendar', { enabled: true, calendarId: 'primary', calendarName: 'Primary' }));
@@ -409,7 +413,7 @@ describe('CT Work — đợt 8a: Microsoft 365 / Google (HTTP + DB thật, nhà 
       eventId = link.eventId;
       const ev = fake.events.get(eventId)!;
       assert.equal(ev.ctworkId, `issue:${i.data.id}`);
-      assert.equal(ev.start, '2026-11-20'); assert.equal(ev.end, '2026-11-21'); assert.equal(ev.allDay, true);
+      assert.equal(ev.start, `${ngay(10)}`); assert.equal(ev.end, `${ngay(11)}`); assert.equal(ev.allDay, true);
 
       ok(await call(owner, 'PATCH', `/projects/${pid}/issues/${num}`, { title: 'Write SRS v2' }));
       await settle();
@@ -424,11 +428,11 @@ describe('CT Work — đợt 8a: Microsoft 365 / Google (HTTP + DB thật, nhà 
 
     it('sửa bên lịch ⇒ hạn thẻ đổi (có lịch sử), KHÔNG đẩy ngược (không vòng lặp)', async () => {
       const patches0 = fake.count('PATCH', /calendar\/v3/);
-      fake.moveEvent(eventId, '2026-11-24', '2026-11-25', new Date(Date.now() + 60_000));
+      fake.moveEvent(eventId, `${ngay(14)}`, `${ngay(15)}`, new Date(Date.now() + 60_000));
       const r = await call(owner, 'POST', '/integrations/google/sync');
       ok(r);
       assert.equal(r.data.pulled.applied, 1);
-      assert.equal(await issueDue(num), '2026-11-24');
+      assert.equal(await issueDue(num), `${ngay(14)}`);
       await settle();
       ok(await call(owner, 'POST', '/integrations/google/sync'));
       assert.equal(fake.count('PATCH', /calendar\/v3/), patches0, 'không PATCH ngược sau khi kéo về');
@@ -440,30 +444,30 @@ describe('CT Work — đợt 8a: Microsoft 365 / Google (HTTP + DB thật, nhà 
 
     it('xung đột: CT Work mới hơn ⇒ giữ CT Work và ghi đè lịch; lịch mới hơn ⇒ áp lịch', async () => {
       // Lịch sửa TRƯỚC (updated cũ), CT Work sửa SAU.
-      fake.moveEvent(eventId, '2026-11-26', '2026-11-27', new Date(Date.now() - 3600_000));
+      fake.moveEvent(eventId, `${ngay(16)}`, `${ngay(17)}`, new Date(Date.now() - 3600_000));
       await prisma.workCalendarLink.updateMany({ where: { eventId }, data: { pushedAt: new Date(Date.now() - 7200_000) } });
       // Sửa thẳng DB (không qua bus) để mô phỏng "chưa kịp đẩy".
-      await prisma.workIssue.updateMany({ where: { projectId: pid, number: num }, data: { dueDate: new Date('2026-11-28T00:00:00Z'), updatedAt: new Date() } });
+      await prisma.workIssue.updateMany({ where: { projectId: pid, number: num }, data: { dueDate: new Date(`${ngay(18)}T00:00:00Z`), updatedAt: new Date() } });
       const r = await call(owner, 'POST', '/integrations/google/sync');
       ok(r);
       assert.equal(r.data.pulled.conflicts, 1);
-      assert.equal(await issueDue(num), '2026-11-28');
-      assert.equal(fake.events.get(eventId)!.start, '2026-11-28', 'lần đẩy ghi đè giờ của lịch');
+      assert.equal(await issueDue(num), `${ngay(18)}`);
+      assert.equal(fake.events.get(eventId)!.start, `${ngay(18)}`, 'lần đẩy ghi đè giờ của lịch');
 
       // Ngược lại: CT Work đổi lúc trước, lịch đổi SAU ⇒ lịch thắng.
-      await prisma.workIssue.updateMany({ where: { projectId: pid, number: num }, data: { dueDate: new Date('2026-11-29T00:00:00Z'), updatedAt: new Date(Date.now() - 3600_000) } });
-      fake.moveEvent(eventId, '2026-12-01', '2026-12-02', new Date(Date.now() + 60_000));
+      await prisma.workIssue.updateMany({ where: { projectId: pid, number: num }, data: { dueDate: new Date(`${ngay(19)}T00:00:00Z`), updatedAt: new Date(Date.now() - 3600_000) } });
+      fake.moveEvent(eventId, `${ngay(21)}`, `${ngay(22)}`, new Date(Date.now() + 60_000));
       const r2 = await call(owner, 'POST', '/integrations/google/sync');
       ok(r2);
       assert.equal(r2.data.pulled.conflicts, 1);
-      assert.equal(await issueDue(num), '2026-12-01');
+      assert.equal(await issueDue(num), `${ngay(21)}`);
       const c = await prisma.workOAuthLog.findMany({ where: { userId: owner.id, kind: 'conflict' }, orderBy: { id: 'asc' } });
       assert.equal(c.length, 2);
       assert.match(c[0].summary, /CT Work edit is newer/); assert.match(c[1].summary, /calendar edit is newer/);
     });
 
     it('xoá bên lịch ⇒ thẻ giữ nguyên, liên kết tách, không tạo lại; bỏ giao ⇒ xoá sự kiện', async () => {
-      const i2 = await call(owner, 'POST', `/projects/${pid}/issues`, { title: 'Prepare demo', typeKey: 'TASK', assigneeId: owner.id, dueDate: '2026-12-05' });
+      const i2 = await call(owner, 'POST', `/projects/${pid}/issues`, { title: 'Prepare demo', typeKey: 'TASK', assigneeId: owner.id, dueDate: `${ngay(25)}` });
       ok(i2, 201);
       await settle();
       const l2 = await prisma.workCalendarLink.findFirstOrThrow({ where: { entityType: 'ISSUE', entityId: i2.data.id, connection: { provider: 'google' } } });
@@ -484,21 +488,21 @@ describe('CT Work — đợt 8a: Microsoft 365 / Google (HTTP + DB thật, nhà 
 
     it('Microsoft: họp đẩy lên Outlook (Graph), dời giờ bên Outlook ⇒ giờ họp đổi + audit, không đẩy ngược', async () => {
       ok(await call(owner, 'PUT', '/integrations/microsoft/calendar', { enabled: true, calendarId: 'primary', calendarName: 'Calendar', syncIssues: false }));
-      const start = new Date('2026-11-10T02:00:00Z');
+      const start = new Date(`${ngay(30)}T02:00:00Z`);
       const m = await call(owner, 'POST', `/projects/${pid}/meetings`, { title: 'Sprint planning', type: 'OTHER', startsAt: start.toISOString(), endsAt: new Date(start.getTime() + 3600_000).toISOString(), attendeeIds: [owner.id, member.id], sendInvites: false });
       ok(m, 201);
       await settle();
       const link = await prisma.workCalendarLink.findFirstOrThrow({ where: { entityType: 'MEETING', connection: { provider: 'microsoft' } } });
       const ev = fake.events.get(link.eventId)!;
-      assert.equal(ev.start, '2026-11-10T02:00:00'); assert.equal(ev.ctworkId, `meeting:${link.entityId}`);
+      assert.equal(ev.start, `${ngay(30)}T02:00:00`); assert.equal(ev.ctworkId, `meeting:${link.entityId}`);
       const patches0 = fake.count('PATCH', /graph\.microsoft\.com\/v1\.0\/me\/events/);
-      fake.moveEvent(link.eventId, '2026-11-10T04:00:00', '2026-11-10T05:30:00', new Date(Date.now() + 60_000));
+      fake.moveEvent(link.eventId, `${ngay(30)}T04:00:00`, `${ngay(30)}T05:30:00`, new Date(Date.now() + 60_000));
       const r = await call(owner, 'POST', '/integrations/microsoft/sync');
       ok(r);
       assert.equal(r.data.pulled.applied, 1);
       const mm = await prisma.workMeeting.findFirstOrThrow({ where: { id: link.entityId } });
-      assert.equal(mm.startsAt.toISOString(), '2026-11-10T04:00:00.000Z');
-      assert.equal(mm.endsAt.toISOString(), '2026-11-10T05:30:00.000Z');
+      assert.equal(mm.startsAt.toISOString(), `${ngay(30)}T04:00:00.000Z`);
+      assert.equal(mm.endsAt.toISOString(), `${ngay(30)}T05:30:00.000Z`);
       await settle();
       ok(await call(owner, 'POST', '/integrations/microsoft/sync'));
       assert.equal(fake.count('PATCH', /graph\.microsoft\.com\/v1\.0\/me\/events/), patches0);

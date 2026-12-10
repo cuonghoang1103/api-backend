@@ -17,8 +17,9 @@
  *  ② TRẮC NGHIỆM FE — 14 đề FE thật trong Phòng thi (content/exams/JPD113.mjs): 30 câu, 45 phút, 10 điểm, đạt ≥ 4;
  *     dạng câu (đếm trên 420 câu): đọc chữ Hán trong【】~11% · chọn chữ Hán cho từ trong【】~11% · điền chỗ trống
  *     (trợ từ, từ hỏi, chỉ thị, câu đáp hội thoại, động từ, từ vựng) phần lớn · sắp xếp câu · từ khác loại · nghĩa tiếng Việt.
- *     Đề FE KHÔNG có phần nghe, KHÔNG có đọc hiểu đoạn dài — nên đề thử ở đây cũng không thêm hai phần đó; phần "nghe"
- *     duy nhất của kỳ thi là nghe câu hỏi của giám thị ở phần Talking (khối `listen`).
+ *     14 đề FE CŨ trong Phòng thi không có phần nghe và không có đọc hiểu đoạn dài — các đề thử ở đây dựng theo đúng khuôn
+ *     cũ đó. NHƯNG khuôn cuối kỳ MỚI của cô (slide Slot 30) CÓ phần nghe (10–15 câu, nghe 2 lần) + trắc nghiệm 50 phút có
+ *     đọc hiểu 3 điểm/câu — luyện CẢ HAI: đề theo khuôn cô ở `co113-b3-thi-thu-khuon-co` (onThi113Co.ts, 10/12/2026).
  *
  * Mọi câu, đoạn đọc, tranh (mô tả bằng lời + hình Fluent Emoji) đều VIẾT MỚI; nhân vật lấy theo bảng nhân vật của khoá
  * (bai1.ts). Điểm "ước tính" trong bảng chấm mẫu là mình áp đúng các luật trừ điểm ở trên vào từng câu trả lời ví dụ —

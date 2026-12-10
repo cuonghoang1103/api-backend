@@ -7,23 +7,63 @@
  * (50 câu, 5 đề không trùng câu); Thi thật (chấm khi nộp) hoặc Luyện (chấm ngay + giải thích); 15/25/40 phút hoặc
  * không giới hạn, hết giờ tự nộp; từng câu một, đánh dấu ⚑, lưới 50 ô; kết quả /10 + điểm theo chủ đề + câu sai.
  * Logic thuần ở deThiThuan.ts (có test). Điểm cao nhất + bài làm dở lưu trên máy (localStorage).
+ *
+ * 10/12/2026 — dùng lại cho "Thi thử cuối kỳ theo khuôn cô" (ThiThuKhuon.tsx): câu có `nghe` ⇒ nút ▶ (Thi: tối đa 2 lần,
+ * lời thoại hiện sau khi nộp), `doan` ⇒ đoạn đọc hiểu, `diem` ⇒ chấm theo trọng số, `phan` ⇒ bảng điểm theo phần. Đề cũ
+ * không có các trường đó ⇒ giao diện y như trước. Prop tuỳ chọn: thời gian, tên đề, tiền tố khoá lưu, lời giới thiệu.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Flag, RotateCcw, X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeft, ArrowRight, Flag, RotateCcw, Volume2, X } from 'lucide-react';
 import type { CauDeThi } from '../types';
+import { play, stopAudio, type Clip } from '../audio';
 import {
-  NGUONG_DO, THOI_GIAN, cham, chonDapAn, conLai, docKhoDT, dongHo, ghiKhoDT, ghiNop, hetGio, loiNhacNop, luuDang,
-  nhanXet, soDaLam, taoLuot, tiepTuc, xoaDang, type CheDoThi, type KetQuaThi, type KhoDT, type LuotThi,
+  NGUONG_DO, SO_LAN_NGHE, THOI_GIAN, cham, chonDapAn, conLai, conLuotNghe, diemCau, docKhoDT, dongHo, ghiKhoDT, ghiNghe, ghiNop,
+  hetGio, loiNhacNop, luuDang, nhanXet, soDaLam, tachNghe, taoLuot, tiepTuc, tongDiem, xoaDang,
+  type CheDoThi, type KetQuaThi, type KhoDT, type LuotThi,
 } from './deThiThuan';
 import st from './dethi.module.css';
 
 const CHU = 'ABCD';
+// Người dẫn (đọc số câu + câu hỏi) dùng giọng Nhật thứ hai — giọng `dan` của khoá là người dẫn TIẾNG ANH (IELTS).
+const GIONG = { nu: 'ja-nu', nam: 'ja-nam', dan: 'ja2-nu' } as const;
+const NHAN_VAI = { nu: '女', nam: '男', dan: '' } as const;
 
-export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>; bai: number[] }) {
+/** Phát lời nghe của một câu: mỗi dòng một đoạn, đúng giọng vai, nghỉ ngắn giữa các dòng (như băng đề thi). */
+function phatNghe(nghe: string, onEnd: () => void) {
+  const clips: Clip[] = tachNghe(nghe).map((d) => ({ text: d.text, voice: GIONG[d.vai], toc: 0.9, congKhai: true }));
+  void play(clips, onEnd, { gapMs: 450 });
+}
+
+/** Lời thoại (hiện sau khi nộp / sau khi chọn ở chế độ Luyện). */
+function LoiNghe({ nghe }: { nghe: string }) {
+  return (
+    <div className={st.loiNghe} lang="ja">
+      {tachNghe(nghe).map((d, k) => (
+        <div key={k}>{NHAN_VAI[d.vai] ? <b>{NHAN_VAI[d.vai]}：</b> : null}{d.text}</div>
+      ))}
+    </div>
+  );
+}
+
+export default function DeThi50({
+  de, bai, thoiGian = THOI_GIAN, phutMacDinh = 25, tienToKhoa = '', tenDe, gioiThieu,
+}: {
+  de: Record<number, CauDeThi[][]>;
+  bai: number[];
+  /** Các mức thời gian (phút, 0 = không giới hạn). */
+  thoiGian?: readonly number[];
+  phutMacDinh?: number;
+  /** Tiền tố khoá lưu (điểm cao nhất, bài dở) — bộ đề khác dùng tiền tố riêng để không đè lên "Bài n · Đề i". */
+  tienToKhoa?: string;
+  tenDe?: (bai: number, i: number) => string;
+  gioiThieu?: ReactNode;
+}) {
   const dsBai = useMemo(() => bai.filter((n) => de[n]?.length), [de, bai]);
   const [chonBai, setChonBai] = useState(dsBai[0] ?? 1);
   const [cheDo, setCheDo] = useState<CheDoThi>('thi');
-  const [phut, setPhut] = useState<number>(25);
+  const [phut, setPhut] = useState<number>(phutMacDinh);
+  const [dangNghe, setDangNghe] = useState(false);
+  const ten = (n: number, i: number) => (tenDe ? tenDe(n, i) : `Bài ${n} · Đề ${i + 1}`);
   const [kho, setKho] = useState<KhoDT>({ best: {}, dang: {}, lich: [] });
   useEffect(() => { setKho(docKhoDT()); }, []);
 
@@ -48,16 +88,17 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
     veDau();
   };
   const moDe = (n: number, i: number) => {
-    const khoa = `${n}-${i}`;
+    const khoa = `${tienToKhoa}${n}-${i}`;
     const qs = de[n][i];
     const dang = tiepTuc(kho.dang[khoa], qs);
-    batDau(dang ? { ...dang, ten: `Bài ${n} · Đề ${i + 1}` } : taoLuot(khoa, `Bài ${n} · Đề ${i + 1}`, qs, cheDo, phut));
+    batDau(dang ? { ...dang, ten: ten(n, i) } : taoLuot(khoa, ten(n, i), qs, cheDo, phut));
   };
 
   const nop = useCallback(() => {
     const l = luotRef.current;
     if (!l) return;
     const r = cham(l);
+    stopAudio();
     capKho((k) => ghiNop(k, l, r));
     setXacNhan(false);
     setLuot(null);
@@ -85,14 +126,27 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
     const l = luotRef.current;
     if (l?.khoa) capKho((k) => luuDang(k, l));
   }, []);
-  const moc = luot ? `${luot.ans.join(',')}|${luot.co.join(',')}|${luot.cur}|${Math.floor(luot.daDung / 10)}` : '';
+  const moc = luot ? `${luot.ans.join(',')}|${luot.co.join(',')}|${luot.cur}|${luot.nghe?.join(',') ?? ''}|${Math.floor(luot.daDung / 10)}` : '';
   useEffect(() => { if (moc) ghiDang(); }, [moc, ghiDang]);
   useEffect(() => {
     window.addEventListener('pagehide', ghiDang);
     return () => { window.removeEventListener('pagehide', ghiDang); ghiDang(); };
   }, [ghiDang]);
 
-  const sang = (i: number) => setLuot((l) => (l ? { ...l, cur: Math.max(0, Math.min(l.qs.length - 1, i)) } : l));
+  // Sang câu khác ⇒ tắt tiếng câu đang nghe (như đề thật: mỗi câu một đoạn băng).
+  const sang = (i: number) => {
+    if (dangNghe) stopAudio();
+    setLuot((l) => (l ? { ...l, cur: Math.max(0, Math.min(l.qs.length - 1, i)) } : l));
+  };
+  const nghe = () => {
+    const l = luotRef.current;
+    const q = l?.qs[l.cur];
+    if (!l || !q?.nghe || conLuotNghe(l, l.cur) <= 0) return;
+    setLuot(ghiNghe(l, l.cur));
+    phatNghe(q.nghe, () => setDangNghe(false));
+    setDangNghe(true);
+  };
+  useEffect(() => () => stopAudio(), []);
   const tiep = () => {
     if (!luot) return;
     if (luot.cur < luot.qs.length - 1) sang(luot.cur + 1); else setXacNhan(true);
@@ -131,7 +185,8 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
     const lam = soDaLam(luot);
     const hienDap = luot.cheDo === 'luyen' && a != null;
     const con = conLai(luot);
-    const thoat = () => { ghiDang(); setLuot(null); setXacNhan(false); };
+    const conNghe = conLuotNghe(luot, luot.cur);
+    const thoat = () => { stopAudio(); ghiDang(); setLuot(null); setXacNhan(false); };
     return (
       <div className={st.wrap} ref={goc}>
         <div className={st.bar}>
@@ -149,11 +204,20 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
         <div className={st.card}>
           <div className={st.topic}>
             <span>{q.chuDe}</span>
-            {q.nguon === 'socrative' && <span className={st.lop}>đề trên lớp</span>}
+            {diemCau(q) !== 1 && <span className={st.lop}>{diemCau(q)} điểm</span>}
             <span className={st.flex} />
             <span>{luot.cheDo === 'luyen' ? 'Luyện · chấm ngay' : 'Thi thật · chấm khi nộp'}</span>
           </div>
-          <div className={`${st.q} ${q.de.length > 34 ? st.qLong : ''}`} lang="ja">{q.de}</div>
+          {q.doan && <div className={st.doan} lang="ja">{q.doan}</div>}
+          {q.nghe && (
+            <div className={st.ngheRow}>
+              <button type="button" className={st.btn} onClick={nghe} disabled={dangNghe || conNghe <= 0}>
+                <Volume2 size={16} /> {dangNghe ? 'Đang phát…' : conNghe === Infinity ? 'Nghe' : conNghe > 0 ? `Nghe (còn ${conNghe}/${SO_LAN_NGHE} lượt)` : 'Đã nghe đủ 2 lượt'}
+              </button>
+              <span className={st.mut}>Đọc câu hỏi + phương án trước rồi bấm nghe.{luot.cheDo === 'thi' ? ' Lời thoại hiện sau khi nộp bài.' : ''}</span>
+            </div>
+          )}
+          <div className={`${st.q} ${q.de.length > 34 || q.doan ? st.qLong : ''}`} lang="ja">{q.de}</div>
           <div className={st.opts} role="radiogroup" aria-label={`Câu ${luot.cur + 1}`}>
             {q.chon.map((c, j) => {
               const cls = hienDap ? (j === q.dung ? st.optOk : j === a ? st.optNo : st.optDim) : '';
@@ -169,6 +233,7 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
           {hienDap && (
             <div className={`${st.giai} ${a === q.dung ? st.giaiOk : st.giaiNo}`}>
               <b>{a === q.dung ? '✓ Đúng!' : `✗ Chưa đúng — đáp án ${CHU[q.dung]}.`}</b> {q.giaiThich}
+              {q.nghe && <LoiNghe nghe={q.nghe} />}
             </div>
           )}
           <div className={st.nav}>
@@ -227,9 +292,9 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
               {String(r.diem).replace('.', ',')}<small>/ 10 điểm</small>
             </div>
             <div className={st.scoreTxt}>
-              <b className={st.scoreTen}>{l.ten}: đúng {r.dung}/{r.tong} câu</b>
+              <b className={st.scoreTen}>{l.ten}: đúng {r.dung}/{r.tong} câu{r.diemToi !== r.tong ? ` · ${r.diemDat}/${r.diemToi} điểm` : ''}</b>
               <span className={st.mut}>Thời gian làm {dongHo(l.daDung)}{l.han && hetGio(l) ? ' (hết giờ, tự nộp)' : ''} · {nhanXet(r.dung, r.tong)}</span>
-              {l.khoa && kho.best[l.khoa] != null && <span className={st.mut}>Cao nhất đề này: {kho.best[l.khoa]}/{r.tong}</span>}
+              {l.khoa && kho.best[l.khoa] != null && <span className={st.mut}>Cao nhất đề này: {kho.best[l.khoa]}/{r.diemToi}{r.diemToi !== r.tong ? ' điểm' : ''}</span>}
               <div className={st.row}>
                 <button type="button" className={st.btnMain} onClick={lamLai}><RotateCcw size={15} /> Làm lại đề này</button>
                 {r.sai.length > 0 && (
@@ -242,6 +307,22 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
             </div>
           </div>
         </div>
+
+        {r.theoPhan.length > 0 && (<>
+          <div className={st.h}>Điểm theo phần</div>
+          <div className={st.tb}>
+            {r.theoPhan.map((p) => {
+              const pt = p.diemToi ? (p.diemDat / p.diemToi) * 100 : 0;
+              return (
+                <div key={p.phan} className={st.tr}>
+                  <span>{p.phan} <span className={st.mut}>({p.dung}/{p.tong} câu)</span></span>
+                  <span className={st.m}><i className={pt < 60 ? st.mLo : ''} style={{ width: `${pt}%` }} /></span>
+                  <span className={st.num}>{p.diemDat}/{p.diemToi}</span>
+                </div>
+              );
+            })}
+          </div>
+        </>)}
 
         <div className={st.h}>Điểm theo chủ đề</div>
         <div className={st.tb}>
@@ -257,11 +338,25 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
           })}
         </div>
 
+        {l.qs.some((q) => q.nghe) && (
+          <details className={`${st.note} ${st.tatCaNghe}`}>
+            <summary>🎧 Xem lời thoại toàn bộ phần nghe ({l.qs.filter((q) => q.nghe).length} câu)</summary>
+            {l.qs.map((q, i) => q.nghe ? (
+              <div key={i}>
+                <b>Câu {i + 1}</b> · {q.de} — đáp án <b lang="ja">{CHU[q.dung]}. {q.chon[q.dung]}</b>
+                <LoiNghe nghe={q.nghe} />
+              </div>
+            ) : null)}
+          </details>
+        )}
+
         <div className={st.h}>{r.sai.length ? `Câu sai và giải thích (${r.sai.length})` : 'Không sai câu nào 🎉'}</div>
         {r.sai.map(({ i, q, chon }) => (
           <div key={i} className={st.wrong}>
-            <div className={st.topic}><span>Câu {i + 1} · {q.chuDe}</span>{q.nguon === 'socrative' && <span className={st.lop}>đề trên lớp</span>}</div>
+            <div className={st.topic}><span>Câu {i + 1} · {q.chuDe}</span>{diemCau(q) !== 1 && <span className={st.lop}>{diemCau(q)} điểm</span>}</div>
+            {q.doan && <div className={st.doan} lang="ja">{q.doan}</div>}
             <div className={st.wq} lang="ja">{q.de}</div>
+            {q.nghe && <LoiNghe nghe={q.nghe} />}
             <div className={st.wa}>
               Đáp án: <b lang="ja">{CHU[q.dung]}. {q.chon[q.dung]}</b>
               {chon != null ? <> · bạn chọn: <s lang="ja">{CHU[chon]}. {q.chon[chon]}</s></> : <> · <em>bỏ trống</em></>}
@@ -277,9 +372,12 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
   const dsDe = de[chonBai] ?? [];
   return (
     <div className={st.wrap} ref={goc}>
-      <p className={st.intro}>
-        Năm đề cho mỗi bài, mỗi đề <b>50 câu khác nhau</b>, hiện từng câu một như Socrative. Câu đề thật trên lớp được rải đều vào các đề.
-      </p>
+      {gioiThieu ?? (
+        <p className={st.intro}>
+          Mỗi đề <b>50 câu khác nhau</b> (các đề cùng bài không trùng câu), hiện từng câu một như Socrative. Câu hỏi tự soạn theo đúng các
+          dạng đề trên lớp.
+        </p>
+      )}
       {dsBai.length > 1 && (
         <div className={st.row} role="group" aria-label="Chọn bài">
           <span className={st.lbl}>Bài</span>
@@ -295,21 +393,22 @@ export default function DeThi50({ de, bai }: { de: Record<number, CauDeThi[][]>;
       </div>
       <div className={st.row} role="group" aria-label="Thời gian">
         <span className={st.lbl}>Thời gian</span>
-        {THOI_GIAN.map((p) => (
+        {thoiGian.map((p) => (
           <button key={p} type="button" className={st.pill} aria-pressed={phut === p} onClick={() => setPhut(p)}>{p ? `${p} phút` : 'Không giới hạn'}</button>
         ))}
       </div>
       <div className={st.grid}>
         {dsDe.map((d, i) => {
-          const khoa = `${chonBai}-${i}`;
+          const khoa = `${tienToKhoa}${chonBai}-${i}`;
           const best = kho.best[khoa];
           const dang = tiepTuc(kho.dang[khoa], d);
+          const toi = tongDiem(d);
           return (
             <button key={khoa} type="button" className={st.de} onClick={() => moDe(chonBai, i)}>
               <b>Đề {i + 1}</b>
-              <span className={st.mut}>{d.length} câu · {new Set(d.map((c) => c.chuDe)).size} chủ đề</span>
+              <span className={st.mut}>{d.length} câu{toi !== d.length ? ` · ${toi} điểm` : ''} · {new Set(d.map((c) => c.chuDe)).size} chủ đề</span>
               {dang && <span className={st.dang}>Đang làm dở: {soDaLam(dang)}/{d.length}</span>}
-              <span className={st.stamp}>{best != null ? `Cao nhất: ${best}/${d.length}` : 'Chưa làm'}</span>
+              <span className={st.stamp}>{best != null ? `Cao nhất: ${best}/${toi}` : 'Chưa làm'}</span>
             </button>
           );
         })}

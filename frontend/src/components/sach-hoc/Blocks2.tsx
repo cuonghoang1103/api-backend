@@ -38,6 +38,8 @@ const GiayViet = dynamic(() => import('./nhat/GiayViet'), { ssr: false, loading:
 // 🗂️ Ngân hàng câu luyện + 🤖🎤 Thi nói với AI (Kiểm tra Bài N, khoá Dekiru, 07/12/2026) — chunk riêng.
 const NganHang = dynamic(() => import('./nhat/NganHang'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải ngân hàng câu…</div> });
 const ThiNoiAi = dynamic(() => import('./nhat/ThiNoiAi'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải phòng thi nói…</div> });
+// 📌 Thi thử cuối kỳ JPD113 theo khuôn cô (nghe 2 lượt + trắc nghiệm + đọc hiểu 3đ, 10/12/2026) — chunk riêng.
+const ThiThuKhuon = dynamic(() => import('./nhat/ThiThuKhuon'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải đề thi thử…</div> });
 // Tra cứu từ vựng cả khoá — cũng chỉ ở một mục tra cứu.
 const TraTuVung = dynamic(() => import('./TraTuVung'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang tải…</div> });
 
@@ -678,6 +680,7 @@ export function renderBlock2(b: Block, i: number) {
     case 'moBai': return <MoBai key={i} b={b} />;
     case 'nganHang': return <NganHang key={b.id} b={b} />;
     case 'thiNoiAi': return <ThiNoiAi key={b.id} b={b} />;
+    case 'thiThuKhuon': return <ThiThuKhuon key={b.id} b={b} />;
     default: return null;
   }
 }

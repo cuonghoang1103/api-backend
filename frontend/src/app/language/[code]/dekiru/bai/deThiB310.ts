@@ -1,7 +1,7 @@
 /**
  * 📝 ĐỀ THI 50 CÂU — Kiểm tra Dekiru Bài 3–10 (phòng thi kiểu Socrative, JPD113). Bài 3: 3 đề × 50 câu · Bài 4: 3 đề × 50 câu · Bài 5: 3 đề × 50 câu · Bài 6: 3 đề × 50 câu · Bài 7: 3 đề × 50 câu · Bài 8: 3 đề × 50 câu · Bài 9: 3 đề × 50 câu · Bài 10: 3 đề × 50 câu.
  * TỆP SINH — đừng sửa tay: `npm run dekiru:de-thi -- <de.json> [tên-tệp-ra]` (scripts/dekiru-de-thi.mts). Nguồn de.json tạo 2026-12-10.
- * Mỗi câu: chủ đề · đề · 2–4 lựa chọn · `dung` = vị trí đáp án · giải thích · nguồn (`socrative` = đề trên lớp).
+ * Mỗi câu: chủ đề · đề · 2–4 lựa chọn · `dung` = vị trí đáp án · giải thích · nguồn (luyen/sinh/tay — mọi câu đều tự soạn, không chép đề của cô).
  * Các đề cùng bài không trùng câu. Web tải chậm (nhat/DeThi50.tsx); app nhận qua khối `nganHang` khoá `deThi`.
  *
  * ⚠️ Tệp nạp bởi trình duyệt (dynamic import) — chỉ `import type`.

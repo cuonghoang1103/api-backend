@@ -161,6 +161,21 @@
 .wa b { color: var(--dt-good); }
 .wa s { color: var(--dt-red); }
 
+/* Thi thử khuôn cô (10/12/2026): đoạn đọc hiểu · nút nghe 2 lượt · lời thoại sau khi nộp */
+.doan {
+  padding: 14px 16px; border-radius: 14px; border: 1.5px dashed var(--dt-line); background: var(--dt-bg);
+  font-size: clamp(17px, 2.2vw, 19px); line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--font-inter), Inter, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', system-ui, sans-serif;
+}
+.ngheRow { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.loiNghe {
+  margin-top: 8px; padding: 10px 12px; border-radius: 10px; border-left: 4px solid var(--dt-accent); background: var(--dt-accent-soft);
+  font-size: 16px; line-height: 1.7; color: var(--dt-ink);
+}
+.loiNghe b { color: var(--dt-ink-2); }
+.tatCaNghe summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.tatCaNghe > div + div { margin-top: 10px; }
+
 @media (max-width: 600px) {
   .cells { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   .tr { grid-template-columns: minmax(0, 1fr) 70px 46px; }

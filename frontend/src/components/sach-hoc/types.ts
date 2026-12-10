@@ -155,6 +155,11 @@ export type Block =
    * tranh (`anh`) + thẻ thông tin (`the`) + mô tả cho máy chấm (`moTa`). `bai` = phạm vi ngữ pháp của câu gợi ý.
    */
   | { t: 'thiNoiAi'; id: string; bai: number; kieu: 'ban-than' | 'tranh'; title?: string; cau: CauNoiAi[] }
+  /**
+   * 📌 Thi thử cuối kỳ JPD113 theo khuôn cô (Slot 30, 10/12/2026) — nhat/ThiThuKhuon.tsx: phòng thi DeThi50 với phần nghe
+   * (2 lượt/câu), trắc nghiệm 1 điểm/câu và đọc hiểu 3 điểm/câu. Câu hỏi tải chậm từ dekiru/bai/thiThuKhuonCo113.ts.
+   */
+  | { t: 'thiThuKhuon'; id: string; title?: string }
   | SoDo;
 
 /** Một câu của "Thi nói với AI". `hoi`/`mau` viết `{漢字|かな}`; `muc` 1 = cơ bản · 2 = vừa · 3 = nâng cao. */
@@ -163,10 +168,21 @@ export type CauNoiAi = { hoi: string; vi: string; mau: string[]; muc: 1 | 2 | 3;
 /**
  * Một câu của "Đề thi 50 câu" (09/12/2026, phòng thi kiểu Socrative trong khối `nganHang` — nhat/DeThi50.tsx). Chữ trần
  * (không furigana/markup). `dung` = vị trí đáp án trong `chon` (2–4 lựa chọn, KHÔNG xáo — giữ A–D như đề trên lớp).
- * `nguon`: `socrative` = câu đề thật trên lớp · `luyen` = từ ngân hàng luyện · `sinh` = sinh theo mẫu · `tay` = soạn tay.
+ * `nguon`: `luyen` = từ ngân hàng luyện · `sinh` = sinh theo mẫu · `tay` = soạn tay. (Từ 10/12/2026 không còn `socrative`: câu
+ * chép đề của cô không được nằm ở phần công khai — đã viết lại, scripts/dekiru-de-thi.mts từ chối nguồn đó.)
  * Dữ liệu sinh bằng scripts/dekiru-de-thi.mts ⇒ dekiru/bai/deThiB12.ts.
+ *
+ * Trường tuỳ chọn cho đề thi thử theo khuôn cô (Slot 30 — dekiru/bai/thiThuKhuonCo113.ts, 10/12/2026); đề cũ không có ⇒ chạy y cũ:
+ *   `nghe`  = lời máy đọc (nhiều dòng; `女：`/`男：` đầu dòng = giọng nữ/nam, dòng trần = người dẫn). Chế độ Thi nghe tối đa 2 lần;
+ *             lời thoại chỉ hiện sau khi nộp (Luyện: sau khi chọn).
+ *   `doan`  = đoạn đọc hiểu hiện trên câu hỏi.
+ *   `diem`  = trọng số điểm (mặc định 1; đọc hiểu của cô = 3).
+ *   `phan`  = tên phần (Nghe / Trắc nghiệm / Đọc hiểu) ⇒ bảng điểm theo phần.
  */
-export type CauDeThi = { chuDe: string; de: string; chon: string[]; dung: number; giaiThich: string; nguon: 'socrative' | 'luyen' | 'sinh' | 'tay' };
+export type CauDeThi = {
+  chuDe: string; de: string; chon: string[]; dung: number; giaiThich: string; nguon: 'luyen' | 'sinh' | 'tay';
+  nghe?: string; doan?: string; diem?: number; phan?: string;
+};
 
 /** Nhóm câu của ngân hàng luyện (lọc + đếm tiến độ). */
 export type LoaiNH = 'tu-vn' | 'tu-nv' | 'han' | 'kata' | 'so' | 'chao' | 'np' | 'ghep' | 'dich' | 'nghe';

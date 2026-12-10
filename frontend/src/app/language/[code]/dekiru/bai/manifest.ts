@@ -937,6 +937,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"co113-b3-doc-to-co","kind":"speaking","title":"📌 🎙️ Đọc to đúng khuôn đề của cô — Bài 3: 8 đoạn mới (4 chữ Hán gạch chân · 4 katakana · 70–80 hiragana)","goal":"Đọc trôi chảy 8 đoạn 100–110 ký tự đúng khuôn phần READING, không sai từ chữ Hán nào trong phiếu \"Ôn tập chữ Hán 113\".","minutes":40,"ready":true},
       {"id":"co113-b3-noi-mau","kind":"speaking","title":"📌 🗣️ Câu hỏi mẫu thi nói Lesson 3 của cô — đủ 10 câu, trả lời mẫu + bẫy mất điểm + thi với AI","goal":"Trả lời trọn câu, đúng trợ từ cả 10 câu hỏi mẫu Lesson 3 trong hướng dẫn thi nói, và 9 câu hỏi theo tranh.","minutes":35,"ready":true},
       {"id":"co113-b3-on-cuoi-ky","kind":"review","title":"📌 📝 Ôn cuối kỳ JPD113 đúng dạng đề của cô — trợ từ có X · từ để hỏi · đọc hiểu ①② · dịch · số tới 一億 · từ khác loại · sắp câu · nghe kiểu FE","goal":"Làm được mọi dạng câu trong bài ôn cuối kỳ Bài 1–3 và dạng đề FE theo slide Slot 30 (nghe 10–15 câu + trắc nghiệm có đọc hiểu) bằng câu hỏi mới.","minutes":60,"ready":true},
+      {"id":"co113-b3-thi-thu-khuon-co","kind":"review","title":"📌 Thi thử cuối kỳ theo khuôn cô (Nghe + 50 phút MC) — 2 đề","goal":"Làm trọn 2 đề cuối kỳ đúng khuôn slide Slot 30: nghe hội thoại/chọn câu dịch/nghe số (mỗi câu nghe 2 lần) rồi trắc nghiệm từ vựng · ngữ pháp · chữ Hán và đọc hiểu 3 điểm/câu.","minutes":65,"ready":true},
       {"id":"b3-buoi-slide-1","kind":"review","title":"📽️ Slide bài giảng Bài 3 (phần 1) — đọc giờ, thứ, 何時から何時まで","goal":"Theo slide, đọc được giờ – phút – thứ, hỏi và nói giờ mở cửa / ngày nghỉ (～から～まで).","minutes":30,"ready":true},
       {"id":"b3-buoi-slide-2","kind":"review","title":"📽️ Slide bài giảng Bài 3 (phần 2) — động từ ます／ません, へ (đi đâu), を (làm gì)","goal":"Theo slide, dùng được 14 động từ thể ます／ません, nói đi đâu (へ) và làm gì với cái gì (を) — ポイント 16–18.","minutes":30,"ready":true},
       {"id":"b3-buoi-slide-3","kind":"review","title":"📽️ Slide bài giảng Bài 3 (phần 3) — に・で・や～など・何も + mùa, sự kiện, chữ Hán","goal":"Theo slide, nói làm việc gì lúc mấy giờ (に), ở đâu (で), liệt kê (や～など), \"không … gì cả\" (何も／どこへも), kể một ngày; nhận mặt chữ Hán Bài 3.","minutes":35,"ready":true},
@@ -1294,7 +1295,7 @@ export const MANIFEST: CourseManifest = {
       {"id":"b3-tv113-b-sap-xep","title":"V. Sắp xếp thành câu đúng (5 câu · 1 điểm/câu)","lessonId":"b3-thi-thu-viet-113","count":5},
       {"id":"b3-tv113-b-doc","title":"VII. Câu hỏi đọc hiểu (4 câu · 1 điểm/câu)","lessonId":"b3-thi-thu-viet-113","count":4},
     ],
-    minutes: 2605,
+    minutes: 2670,
   },
   4: {
     lessons: [

@@ -126,9 +126,16 @@ async function napNganHang() {
     ...((await load(join(LANG, 'dekiru/bai/deThiB12.ts'))).DE_THI as Record<number, unknown[][]>),
     ...((await load(join(LANG, 'dekiru/bai/deThiB310.ts'))).DE_THI as Record<number, unknown[][]>), // Bài 3–10, 3 đề (10/12/2026)
   };
+  if (!DE_KHUON) DE_KHUON = (await load(join(LANG, 'dekiru/bai/thiThuKhuonCo113.ts'))).DE_KHUON_CO as unknown[][];
 }
+/** Thi thử cuối kỳ theo khuôn cô (10/12/2026, dekiru/bai/thiThuKhuonCo113.ts): khối `thiThuKhuon` nhúng `de: CauDeThi[][]`. */
+let DE_KHUON: unknown[][] | null = null;
 function nhungNganHang(b: unknown) {
   const k = b as { t?: string; bai?: number[]; id?: string };
+  if (k?.t === 'thiThuKhuon') {
+    if (!DE_KHUON?.length) throw new Error(`khối thiThuKhuon ${k.id}: chưa nạp đề thi thử khuôn cô`);
+    return { ...k, de: DE_KHUON };
+  }
   if (k?.t !== 'nganHang') return b;
   if (!NGAN_HANG) throw new Error(`khối nganHang ${k.id}: chưa nạp ngân hàng câu`);
   const cau: Record<string, unknown[]> = {};

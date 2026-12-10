@@ -21,6 +21,8 @@
  *            dịch hai chiều).
  *   · Bài 3  `co113-b3-on-cuoi-ky` — ôn cuối kỳ đúng các dạng của cô (trợ từ có X · từ để hỏi · đọc hiểu điền ①② ·
  *            dịch hai chiều · số lớn tới 千万 · từ khác loại · sắp câu · nghe kiểu FE).
+ *            `co113-b3-thi-thu-khuon-co` — 2 đề thi thử trọn vẹn đúng khuôn Slot 30 (12 nghe + 42 MC + 4 đọc hiểu 3đ), phòng
+ *            thi DeThi50 (câu ở thiThuKhuonCo113.ts).
  *
  * ⚠ BẢN QUYỀN: tài liệu của cô chỉ dùng làm ĐỀ CƯƠNG (chủ đề, dạng câu, độ khó). Mọi câu hỏi, đoạn đọc, hội thoại ở đây
  * VIẾT MỚI. Thứ được lấy nguyên là danh sách sự kiện (từ nào/chữ Hán nào nằm trong phiếu, cách đọc của chúng).
@@ -1552,8 +1554,32 @@ const LO_TRINH_SLOT: Lesson = {
     ]),
     MO('Bài 3 — Slot 24–30', [
       ['s113-b3-01-doc-gio-hoi-gio-mo-cua', 'Buổi 1 ≈ Slot 24'], ['s113-b3-03-dong-tu-masu-he-wo', 'Buổi 3 ≈ Slot 26–27'], ['s113-b3-05-ya-nado-nanimo-dokoemo', 'Buổi 5 ≈ Slot 28–29'],
-      ['co113-b3-han-to-co', 'Phiếu chữ Hán — Bài 3 + trộn cả phiếu'], ['co113-b3-noi-mau', 'Câu hỏi mẫu thi nói Lesson 3'], ['co113-b3-on-cuoi-ky', 'Ôn cuối kỳ (Slot 30)'],
+      ['co113-b3-han-to-co', 'Phiếu chữ Hán — Bài 3 + trộn cả phiếu'], ['co113-b3-noi-mau', 'Câu hỏi mẫu thi nói Lesson 3'], ['co113-b3-on-cuoi-ky', 'Ôn cuối kỳ (Slot 30)'], ['co113-b3-thi-thu-khuon-co', 'Thi thử theo khuôn cô (nghe + 50 phút)'],
     ]),
+  ],
+};
+
+/* ══════════════ thi thử cuối kỳ theo khuôn cô (Slot 30) ══════════════ */
+
+/**
+ * Hai đề trọn vẹn theo mục "LƯU Ý KHI THI CUỐI KÌ" của slide Slot 30 — câu hỏi ở thiThuKhuonCo113.ts (tải chậm qua khối
+ * `thiThuKhuon` ⇒ nhat/ThiThuKhuon.tsx). Mỗi đề: 12 câu nghe (2 lượt) + 42 câu trắc nghiệm × 1đ + 4 câu đọc hiểu × 3đ.
+ */
+const THI_THU_KHUON: Lesson = {
+  id: 'co113-b3-thi-thu-khuon-co',
+  kind: 'review',
+  title: 'Thi thử cuối kỳ theo khuôn cô (Nghe + 50 phút MC) — 2 đề',
+  goal: 'Làm trọn 2 đề cuối kỳ đúng khuôn slide Slot 30: nghe hội thoại/chọn câu dịch/nghe số (mỗi câu nghe 2 lần) rồi trắc nghiệm từ vựng · ngữ pháp · chữ Hán và đọc hiểu 3 điểm/câu.',
+  minutes: 65,
+  blocks: [
+    RECAP('Đề này dựng theo khuôn nào', [
+      '**Nghe — 12 câu, mỗi câu nghe tối đa 2 lần** (chế độ Thi): もんだい1 hội thoại hỏi tuổi · nghề · quốc tịch · ngày sinh · số điện thoại · giờ/thứ; もんだい2 nghe một câu rồi chọn bản dịch; もんだい3 nghe số tiền/giờ rồi chọn số. Đọc câu hỏi + phương án TRƯỚC rồi mới bấm nghe.',
+      '**Trắc nghiệm — 42 câu × 1 điểm**: đọc chữ Hán trong 【 】 · chọn chữ Hán · từ vựng · trợ từ (có X) · từ để hỏi · こ/そ/あ/ど · câu đáp hội thoại.',
+      '**Đọc hiểu — 4 câu × 3 điểm** trên 2 đoạn ngắn không furigana. Tổng 66 điểm, quy về thang 10.',
+      'Chọn **65 phút** để làm như thật cả nghe lẫn trắc nghiệm, hoặc **50 phút** đúng giờ phần trắc nghiệm. Lời thoại phần nghe hiện sau khi nộp; chế độ Luyện nghe không giới hạn và xem đáp án ngay.',
+      'Mọi câu VIẾT MỚI trong phạm vi Dekiru Bài 1–3 — không phải đề thật. Thi thật một nửa phần nghe lấy trong sách Dekiru, nên nghe lại các bài nghe của sách nữa.',
+    ]),
+    { t: 'thiThuKhuon', id: 'co113-b3-thi-thu-khuon' },
   ],
 };
 
@@ -1567,5 +1593,5 @@ export const ON_THI_CO: Record<number, Lesson[]> = {
   0: danh([LO_TRINH_SLOT, SLOT_1_8]),
   1: danh([hanToCo(1), docToCo(1), noiMau(1), ON_GIUA_KY]),
   2: danh([hanToCo(2), docToCo(2), noiMau(2)]),
-  3: danh([hanToCo(3), docToCo(3), noiMau(3), ON_CUOI_KY]),
+  3: danh([hanToCo(3), docToCo(3), noiMau(3), ON_CUOI_KY, THI_THU_KHUON]),
 };

@@ -356,7 +356,8 @@ export type LlmPurpose =
   | 'long_tieng_dich'     // CT Lồng Tiếng (18/11/2026) — dịch lời video Trung/Anh sang tiếng Việt NÓI, vừa khe thời gian (JSON)
   | 'video_lenh'          // "Lệnh & code trong video" (20/11/2026) — giải thích lệnh terminal/khối code đã TRÍCH từ video (JSON, chạy lô)
   | 'du_an_duyet'         // Dự án xuyên suốt khoá (21/11/2026) — duyệt đề tài TỰ CHỌN của người học (1 lượt, JSON nhỏ)
-  | 'du_an_bao_ve';       // Dự án xuyên suốt khoá — hội đồng AI hỏi bảo vệ nhiều lượt + chấm theo rubric (JSON)
+  | 'du_an_bao_ve'        // Dự án xuyên suốt khoá — hội đồng AI hỏi bảo vệ nhiều lượt + chấm theo rubric (JSON)
+  | 'fb_page_bot';        // Bot Messenger fanpage "Cuong Hoang Tech" (11/12/2026) — trả lời câu hỏi về trang/sản phẩm, ngắn
 
 const PURPOSE_MODEL: Record<LlmPurpose, string> = {
   /**
@@ -576,6 +577,17 @@ const PURPOSE_MODEL: Record<LlmPurpose, string> = {
    */
   du_an_duyet: 'gpt-6-luna',
   du_an_bao_ve: 'gpt-6-sol',
+  /**
+   * Bot Messenger fanpage "Cuong Hoang Tech" (11/12/2026, `src/services/fbBot/`, docs/fb-messenger-bot.md). Người lạ
+   * hỏi về trang/khoá học/CT Work/CT Language ⇒ câu trả lời NGẮN (≤ ~6 câu) chỉ dựa trên khối kiến thức soạn sẵn
+   * (`src/services/kienThucCuongThai/`). Không cần suy luận sâu, không ảnh, nhưng phải viết tiếng Việt tự nhiên và KHÔNG
+   * bịa ⇒ `gpt-6-luna` (cùng hạng `work_digest`/`study_plan`/`du_an_duyet`: sổ ~0,85× 6-sol, đúng ngang bài thử) + effort
+   * `low` cho chữ đầu sớm. Là GPT ⇒ không đi gwai/rambo (viecDiRambo đòi `claude-*`) ⇒ giá đoán được, qua trần tiền
+   * `budget.ts` như việc tương tác. Không chọn `gpt-5.6-luna` (rẻ hơn nhiều) vì đo vòng lặp 18/10 nó chậm 177–299 s.
+   * Ước: ~3–4k token vào (kiến thức + 10 tin gần nhất) + ~250 ra ⇒ ~0,005 $/tin; trần 400 tin/ngày ⇒ ≤ ~2 $/ngày.
+   * Vặn không cần deploy: `LLM_MODEL_FB_PAGE_BOT=…`, `LLM_EFFORT_FB_PAGE_BOT=…`.
+   */
+  fb_page_bot: 'gpt-6-luna',
 
   cv_critique: 'gpt-6-sol',
   cv_writing: 'gpt-6-sol',
@@ -1520,6 +1532,8 @@ const SUY_LUAN_THEO_VIEC: Partial<Record<LlmPurpose, MucSuyLuan>> = {
   cv_parse: 'low', han_tra: 'low',
   // Dự án xuyên suốt khoá: JSON nhỏ / câu hỏi ngắn — nghĩ ít để rẻ + chữ đầu sớm (người học ngồi chờ).
   du_an_duyet: 'low', du_an_bao_ve: 'low',
+  // Bot Messenger fanpage: câu trả lời ngắn từ kiến thức soạn sẵn — chữ đầu sớm quan trọng hơn nghĩ sâu.
+  fb_page_bot: 'low',
   /* 19/10/2026: gia sư/trò chuyện ngoại ngữ là lượt NÓI ngắn — đo gpt-6-sol không gửi effort (cổng mặc định
      medium): 2,4–3,7 s/lượt, 30–86 token suy luận cho câu trả lời 25–190 ký tự. `low` cho chữ đầu sớm hơn. */
   language_tutor: 'low',

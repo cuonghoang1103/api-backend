@@ -18818,3 +18818,40 @@ model LessonSoTay {
   @@index([lessonId], map: "idx_lesson_so_tay_lesson")
   @@map("lesson_so_tay")
 }
+
+// ============================================================
+// BOT MESSENGER FANPAGE "Cuong Hoang Tech" (11/12/2026) — docs/fb-messenger-bot.md
+// ============================================================
+
+/// Một cuộc trò chuyện Messenger của fanpage với một người (PSID = id người đó theo TRANG, không phải id Facebook).
+/// `history`: ~10 tin gần nhất [{ r: 'u'|'b'|'a', t, at, mid? }] (u = người nhắn, b = bot, a = admin trả lời tay).
+/// `pausedUntil`: bot im tới mốc này (admin trả lời tay ⇒ 12 giờ; người nhắn xin gặp admin ⇒ 24 giờ).
+model FbBotThread {
+  id              Int       @id @default(autoincrement())
+  psid            String    @unique(map: "uk_fb_bot_thread_psid") @db.VarChar(64)
+  pausedUntil     DateTime? @map("paused_until")
+  /// ADMIN | USER_HANDOFF — vì sao bot đang im.
+  pauseReason     String?   @map("pause_reason") @db.VarChar(20)
+  history         Json      @default("[]")
+  /// message_id các tin BOT đã gửi gần đây — để nhận ra echo của chính mình (không tính là admin trả lời tay).
+  botMids         Json      @default("[]") @map("bot_mids")
+  hourWindowStart DateTime? @map("hour_window_start")
+  hourCount       Int       @default(0) @map("hour_count")
+  limitNotifiedAt DateTime? @map("limit_notified_at")
+  lastUserAt      DateTime? @map("last_user_at")
+  lastBotAt       DateTime? @map("last_bot_at")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+
+  @@index([updatedAt], map: "idx_fb_bot_thread_updated")
+  @@map("fb_bot_threads")
+}
+
+/// Đếm tin bot đã gửi trong một NGÀY (giờ Việt Nam) cho cả trang — trần `FB_BOT_MAX_PER_DAY`.
+model FbBotDailyUsage {
+  day         DateTime @id @db.Date
+  botMessages Int      @default(0) @map("bot_messages")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("fb_bot_daily_usage")
+}

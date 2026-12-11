@@ -1054,6 +1054,7 @@ for route in \
     ctlanguage/zh-net \
     xuong-3d/bo-phan \
     gifs \
+    fb/webhook \
     toc-do-mang/ping \
     tu-dien-lenh \
     kham-pha \

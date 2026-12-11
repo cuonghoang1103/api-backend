@@ -154,6 +154,8 @@ const {
 } = (await import(path.join(__dirname, 'routes', 'games.routes.js')));
 const { router: messagesRoutes, adminRouter: adminMessagesRoutes } = (await import(path.join(__dirname, 'routes', 'messages.routes.js')));
 const gifsRoutes = (await import(path.join(__dirname, 'routes', 'gifs.routes.js'))).default;
+// 💬 Bot Messenger fanpage "Cuong Hoang Tech" (11/12/2026) — docs/fb-messenger-bot.md. Mặc định TẮT (FB_BOT_ENABLED).
+const fbBotRoutes = (await import(path.join(__dirname, 'routes', 'fbBot.routes.js'))).default;
 const giongRoutes = (await import(path.join(__dirname, 'routes', 'giong.routes.js'))).default;
 const tocDoMangRoutes = (await import(path.join(__dirname, 'routes', 'tocDoMang.routes.js'))).default;
 // ⌨️ Từ điển lệnh (30/11/2026) — dữ liệu tĩnh content/tu-dien-lenh/, công khai, chỉ đọc.
@@ -416,6 +418,8 @@ app.use('/api/v1/ai/chat', aiRoutesModule.chatBodyParser);
 app.use('/api/v1/work/github/webhook', express.raw({ type: '*/*', limit: '5mb' }));
 // CTW đợt 7b: webhook kênh ngoài (Resend inbound / Discord interactions / Zalo OA) — chữ ký tính trên THÂN GỐC.
 app.use('/api/v1/work/intake', express.raw({ type: '*/*', limit: '5mb' }));
+// Bot Messenger fanpage: chữ ký X-Hub-Signature-256 tính trên THÂN GỐC ⇒ cũng phải đứng trước express.json.
+app.use('/api/v1/fb/webhook', express.raw({ type: '*/*', limit: '2mb' }));
 // AI Code gửi LẠI toàn bộ lịch sử mỗi lượt, kể cả ẢNH do tool tự chụp (web_mo, chụp
 // màn hình trình duyệt nhúng). Một việc dài vượt 10MB dù người dùng không gửi ảnh nào ⇒
 // 413 "Ảnh hoặc tệp gửi kèm quá lớn" giữa chừng (03/10/2026). Route agent có trần riêng;
@@ -798,6 +802,7 @@ app.use('/api/v1/maker-lab', makerLabRoutes);
 app.use('/api/v1/admin/maker-lab', makerLabAdminRoutes);
 app.use('/api/v1/messages', messagesRoutes);
 app.use('/api/v1/gifs', gifsRoutes);
+app.use('/api/v1/fb', fbBotRoutes);
 // Giọng ElevenLabs cho web + thống kê admin (15/11/2026) — services/giong/elevenlabs.ts
 app.use('/api/v1/giong', giongRoutes);
 app.use('/api/v1/toc-do-mang', tocDoMangRoutes);

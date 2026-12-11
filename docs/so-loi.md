@@ -17,6 +17,12 @@
 - **Cách sửa:** `scripts/sach-rieng/_r2-rieng.mts` — `docMaHoaR2` (thiếu tệp = null, lỗi khác = ném), `gopDanhMuc` / `gopNghe` (thay theo id / số track, ném nếu bản gộp làm mất mục cũ); cả ba script (thêm `jpd113-tai-len.mts`) đều đọc → gộp → ghi, in số đếm trước/sau, có chạy khô (`--kho`). Kiểm thật: JPD123 45/45 tài liệu + 66/66 track + bản chép L4–7 khớp từng byte với bản sao lưu sau khi thêm JPD113.
 - **Ảnh hưởng:** không có dữ liệu nào mất (sửa trước lần chạy đầu). Bài học: tệp danh mục DÙNG CHUNG thì mọi script ghi nó phải gộp, không thay — và đọc-để-gộp phải phân biệt "không có" với "đọc lỗi".
 
+### 11/12/2026 — Điều phối (zsh) — vòng `for p in $P` chép đè `content/courses/azure-devops.mjs` của cây làm việc chính bằng bản HEAD
+- **Triệu chứng:** đang tạo worktree nhánh soát cho Duet, lệnh báo `mkdir … File exists` + `cp … identical`; sau đó `git status` không còn ` M content/courses/azure-devops.mjs` (mất 3 dòng chưa commit: import `daSoan` + bọc `daSoan(khung(...))`).
+- **Nguyên nhân:** zsh KHÔNG tách từ biến `$P` (cả chuỗi thành một phần tử) nhưng CÓ tách `$(dirname $p)` ⇒ `cp -R <chuỗi> $WT/…/azure-devops.mjs content/courses/… content/courses/` chép tệp HEAD của worktree NGƯỢC vào `content/courses/` của repo chính.
+- **Cách sửa:** dựng lại đúng mẫu của `devsecops.mjs`/`infrastructure-as-code.mjs` (diff tổng trở lại 9+/6−, khoá nạp 13 chương · 77 bài); làm lại bằng `bash <<'EOF'` với đường dẫn viết từng cái. Nhánh `soat/devops-azure-iac-devsecops` (98e7308d6).
+- **Ảnh hưởng:** chỉ cây làm việc ở Mac, không đụng prod/GitHub. Bài học: Bash tool chạy zsh — vòng lặp trên danh sách đường dẫn + `cp` vào repo phải chạy trong `bash`, và chép theo một chiều rõ ràng (nguồn tuyệt đối → đích tuyệt đối).
+
 ### 11/12/2026 — CT Work (test) — `work.ctw8a.db.test.ts` đỏ từ 11/12 (bom hẹn giờ thứ hai), chặn deploy-nha push main
 - **Triệu chứng:** deploy ca6bdba00 (Dekiru JPD113) lên prod OK, smoke 102 route sạch, nhưng bước 8 KHÔNG push: `test:work-db` 88/89 — `Microsoft: họp đẩy lên Outlook…` ném `NotFoundError: No WorkCalendarLink found`.
 - **Nguyên nhân:** cuộc họp đặt cứng `2026-11-10` (cùng 11 ngày cứng khác của khối "lịch hai chiều", `src/routes/work.ctw8a.db.test.ts`), còn đồng bộ lịch chỉ lấy họp `endsAt ≥ hôm nay − 30 ngày` và thẻ `dueDate ≥ hôm nay − 60 ngày` (`src/services/work/cloud/calendarSync.ts:215,222`) ⇒ từ 11/12 họp rơi khỏi cửa sổ, không tạo liên kết lịch; thẻ sẽ rơi tiếp ~19/01.

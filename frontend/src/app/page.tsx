@@ -14,14 +14,14 @@ import { layDuLieuTrangChu } from '@/components/home/landing/v2/layDuLieuTrangCh
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: 'CuongThai — Interactive learning & career platform',
+  title: 'Cuong Hoang — Software Engineer · cuongthai.com',
   description:
-    'Practice interviews graded by AI, learn English, Japanese and Chinese with an AI tutor, build your CV, play games, and more — all in one place.',
+    'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
   alternates: { canonical: 'https://cuongthai.com/' }, // UX-D: trang chủ tự canonical
   openGraph: {
-    title: 'CuongThai — Interactive learning & career platform',
+    title: 'Cuong Hoang — Software Engineer · cuongthai.com',
     description:
-      'Interviews graded by AI, language learning, CV builder, games and more. Sign up and start today.',
+      'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
     type: 'website',
     // UX-D: openGraph của trang đè cả khối của layout gốc ⇒ phải khai lại site_name/locale/url (ảnh vẫn là ảnh gốc).
     siteName: 'CuongThai',

@@ -156,19 +156,18 @@ const MfaStepUpDialog = dynamic(
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://cuongthai.com'),
   title: {
-    default: 'CuongThai — Portfolio, Academy & E-commerce with AI',
+    default: 'Cuong Hoang — Software Engineer · cuongthai.com',
     template: '%s | CuongThai',
   },
   description:
-    'Portfolio, courses, music, blog & e-commerce platform built by Cuong Hoang. ' +
-    'AI-powered chatbot, real-time messaging, and a hand-curated dev hub.',
+    'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
   keywords: [
     'CuongThai',
     'Cuong Hoang',
     'portfolio',
-    'e-commerce',
-    'AI chatbot',
-    'online courses',
+    'Software Engineer',
+    'Node.js',
+    'DevOps',
     'Vietnam developer',
     'Next.js',
     'Spring Boot',
@@ -204,9 +203,8 @@ export const metadata: Metadata = {
   },
   // Open Graph (Facebook, LinkedIn, Discord, …) — used when someone
   // shares the homepage on social. The og:image MUST be a 1200x630
-  // PNG/JPG. We use Next.js's dynamic <AppRouter> OG image route
-  // (./opengraph-image.tsx) which auto-generates a branded card so
-  // we never have to ship a binary asset. Per-page OG overrides go
+  // PNG/JPG. Served by ./opengraph-image.tsx, which returns the pixel
+  // card og-bia-pixel.jpg (12/12/2026 — same art as the fanpage cover). Per-page OG overrides go
   // in each page's metadata export.
   openGraph: {
     type: 'website',
@@ -219,15 +217,16 @@ export const metadata: Metadata = {
     // so each page shares correctly. Pages that want an explicit og:url/canonical
     // set it in their own metadata (e.g. code-lab/[trackSlug]/layout.tsx).
     siteName: 'CuongThai',
-    title: 'CuongThai — Portfolio, Academy & E-commerce with AI',
+    title: 'Cuong Hoang — Software Engineer · cuongthai.com',
     description:
-      'Portfolio, courses, music, blog & e-commerce platform built by Cuong Hoang.',
+      'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
     images: [
       {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'CuongThai — Portfolio, Academy & E-commerce with AI',
+        alt: 'Cuong Hoang — Software Engineer · cuongthai.com',
+        type: 'image/jpeg',
       },
     ],
   },
@@ -236,9 +235,9 @@ export const metadata: Metadata = {
   // previews look identical.
   twitter: {
     card: 'summary_large_image',
-    title: 'CuongThai — Portfolio, Academy & E-commerce with AI',
+    title: 'Cuong Hoang — Software Engineer · cuongthai.com',
     description:
-      'Portfolio, courses, music, blog & e-commerce platform built by Cuong Hoang.',
+      'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
     creator: '@cuonghoang1103',
     images: ['/twitter-image'],
   },
@@ -315,7 +314,7 @@ export default function RootLayout({
         // maps to this site.
         alternateName: ['cuongthai', 'Cuong Thai', 'cuongthai.com'],
         description:
-          'Portfolio, courses, music, blog & e-commerce platform built by Cuong Hoang.',
+          'Trang cá nhân của Cuong Hoang: ghi chép mình tự soạn, Code Lab để luyện tay, và những sản phẩm mình đang dựng — CT Work, CT Language.',
         inLanguage: 'vi-VN',
         publisher: { '@id': 'https://cuongthai.com/#person' },
       },

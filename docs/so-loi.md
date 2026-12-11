@@ -5,6 +5,12 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 11/12/2026 — CT Work (test) — `work.ctw8a.db.test.ts` đỏ "tự nhiên" từ 10/12: họp ngày cố định rơi khỏi cửa sổ đồng bộ lịch
+- **Triệu chứng:** soát mọi `src/**/*.db.test.ts` có ngày cố định sau ca 09/12 (`work.s3b`): phần "lịch hai chiều" + "phòng họp" của `work.ctw8a.db.test.ts` đặt họp cứng `2026-11-10` / `2026-11-12` và thẻ hạn `2026-11-20` … `2026-12-05`; từ 10/12 phép kiểm họp Outlook không tìm thấy liên kết lịch (`findFirstOrThrow` workCalendarLink MEETING). Trùng thời điểm job `work-db` đỏ 10/12 (chưa đối chiếu log CI).
+- **Nguyên nhân:** cùng loại bom hẹn giờ — `services/work/cloud/calendarSync.ts` bỏ họp kết thúc quá 30 ngày (`:97`, `:222`) và thẻ hạn quá 60 ngày (`:215`) ⇒ họp 10/11 hỏng từ 10/12, họp 12/11 từ 12/12, thẻ 20/11 từ 19/01/2027, thẻ 05/12 từ 03/02/2027.
+- **Cách sửa:** hàm `ngay('…')` trong tệp test dời cả cụm ngày cố định đi một bội số 7 ngày (giữ khoảng cách + thứ trong tuần), ngày sớm nhất thành ≥ hôm nay + 7; giờ giữ nguyên. 51 tệp còn lại có ngày cố định đã soát: hoặc truyền đồng hồ (`now`/`BG`/`bayGio`), hoặc ngày cố ý ở quá khứ, hoặc mã không lọc theo hôm nay; riêng `work.portal.db.test.ts:271` (ngày nghỉ 01–03/12) không đỏ nhưng từ 02/01/2027 phép kiểm "khách thấy 0 ngày nghỉ" đúng vì cửa sổ 30 ngày chứ không vì quyền — để lại, ghi trong PR. Chưa chạy trên CSDL tạm khi ghi mục này.
+- **Ảnh hưởng:** không đụng production (mã không đổi); chặn push qua bước test của deploy-nha như ca 09/12. Bài học: khi sửa một bom hẹn giờ, grep luôn mọi test cùng tính năng (ở đây: mọi chỗ gọi đồng bộ lịch) chứ không chỉ tệp vừa đỏ.
+
 ### 10/12/2026 — Dekiru JPD113 (nội dung web) — slide "Đánh giá" sai trọng số, số slot lệch slot thật của cô
 - **Triệu chứng:** đối chiếu bộ tài liệu thật của cô (nhận 10/12) với web: slide "Đánh giá môn JPD113" ghi 15% / 40% / 15% / 30%, còn slide Slot 1 của cô là 10% chuyên cần · 20% kiểm tra nhỏ · 30% giữa kỳ · 40% cuối kỳ; các bộ "📽️ Slot 07–19" đánh số theo đề cương 20 slot trong khi lớp chia 30 slot (Bài 1 = Slot 10–14, Bài 2 = 17–22, Bài 3 = 24–29); nhiều ghi chú vẫn nói "dự kiến / không có slide thật".
 - **Nguyên nhân:** `frontend/src/app/language/[code]/dekiru/bai/slide113.ts` (`DANH_GIA`, `SLOT()`) và `jp113B12.ts` / `jp113B3.ts` soạn 09/11 khi chưa có slide của cô — trọng số lấy từ bảng assessment đề cương, số slot theo bảng Session 20 slot.

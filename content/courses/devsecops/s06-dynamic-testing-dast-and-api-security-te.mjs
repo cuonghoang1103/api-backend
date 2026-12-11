@@ -1777,7 +1777,7 @@ services:
       app:
         condition: service_healthy
     volumes:
-      - ./zap-out:/zap/wrk:rw
+      - ../zap-out:/zap/wrk:rw
     networks: [back]
 
 networks:
@@ -2663,7 +2663,7 @@ services:
       app:
         condition: service_healthy
     volumes:
-      - ./zap-out:/zap/wrk:rw
+      - ../zap-out:/zap/wrk:rw
     networks: [back]
 
 networks:

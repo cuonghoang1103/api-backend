@@ -9,12 +9,13 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <LegalShell title="Chính sách bảo mật" activeHref="/chinh-sach-bao-mat" updated="2026-11-15">
+    <LegalShell title="Chính sách bảo mật" activeHref="/chinh-sach-bao-mat" updated="2026-12-12">
       <p>
         CuongThai tôn trọng và bảo vệ thông tin cá nhân của người dùng, tuân thủ
         <b> Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</b> và <b>Nghị định 356/2025/NĐ-CP</b> (hiệu lực từ 01/01/2026, thay thế Nghị định 13/2023/NĐ-CP). Chính sách này
         mô tả cách chúng tôi thu thập, sử dụng, lưu trữ và bảo vệ dữ liệu của Quý khách trên website cuongthai.com và các ứng dụng
-        của CuongThai, trong đó có ứng dụng <b>CT Work</b> và ứng dụng học ngoại ngữ <b>CT Language</b> trên iOS (mục <a href="#ct-language">14</a>).
+        của CuongThai, trong đó có ứng dụng <b>CT Work</b>, ứng dụng học ngoại ngữ <b>CT Language</b> trên iOS (mục <a href="#ct-language">14</a>) và trợ lý tự động
+        trả lời tin nhắn <b>Messenger</b> của fanpage Cuong Hoang Tech (mục <a href="#facebook-messenger">15</a>).
       </p>
       <p lang="en">
         <i>An English summary of this policy is available in <a href="#english">section 13</a>.</i>
@@ -442,6 +443,38 @@ export default function Page() {
             every post, photo, message and profile can be reported (reviewed within 24 hours), and you can block users, delete posts or delete your account.</li>
           <li>Purchases are processed by Apple; we receive Apple-signed transaction details to grant or revoke Pro. Reminders are local notifications. No ads, no
             tracking. Delete your account in the app: Me › Delete account (completes after 72 hours, can be cancelled meanwhile — section 5).</li>
+        </ul>
+      </div>
+
+      <h2 id="facebook-messenger">15. Trợ lý tự động trên Messenger (fanpage Cuong Hoang Tech)</h2>
+      <ul>
+        <li><b>Là gì:</b> khi Quý khách nhắn tin cho fanpage <b>Cuong Hoang Tech</b> trên Facebook Messenger, một trợ lý tự động có thể trả lời các câu hỏi về
+          cuongthai.com, CT Work và CT Language. Quý khách có thể nhắn “gặp admin” bất cứ lúc nào để được người thật trả lời.</li>
+        <li><b>Thu gì:</b> mã định danh do Facebook cấp riêng cho trang (Page-Scoped ID — không phải tên hay tài khoản Facebook của Quý khách), <b>tối đa 10 tin gần
+          nhất</b> của cuộc trò chuyện (chữ; tệp đính kèm chỉ ghi là “[tệp đính kèm]”, không tải về) và các mốc thời gian để giới hạn số tin. Chúng tôi <b>không</b>
+          lấy tên, ảnh đại diện, danh sách bạn bè hay bất kỳ thông tin hồ sơ Facebook nào.</li>
+        <li><b>Dùng để làm gì:</b> chỉ để trả lời đúng mạch cuộc trò chuyện. Không dùng cho quảng cáo, không bán, không dùng để huấn luyện mô hình AI.</li>
+        <li><b>Chia sẻ:</b> tin nhắn mới nhất và vài tin trước đó được gửi tới nhà cung cấp mô hình AI (OpenAI, qua cổng modelapi.vn) để soạn câu trả lời; tin trả lời
+          được gửi lại qua Meta (Messenger Platform). Tin nhắn trong hộp thư Messenger do Meta lưu theo chính sách của Meta.</li>
+        <li><b>Thời hạn lưu:</b> cuộc trò chuyện <b>không có hoạt động 90 ngày</b> bị xoá tự động khỏi máy chủ của chúng tôi.</li>
+        <li id="xoa-du-lieu-messenger"><b>Xoá dữ liệu:</b> nhắn <b>“xoá dữ liệu của tôi”</b> (hoặc <i>“delete my data”</i>) cho fanpage — trợ lý xoá ngay toàn bộ
+          lịch sử đã lưu về Quý khách và xác nhận lại. Hoặc gửi email tới <a href="mailto:cuongthaihnhe176322@gmail.com">cuongthaihnhe176322@gmail.com</a> kèm
+          thời điểm Quý khách nhắn tin, chúng tôi xoá trong vòng 7 ngày. Muốn xoá cả tin trong hộp thư Messenger, Quý khách xoá cuộc trò chuyện trong ứng dụng
+          Messenger.</li>
+      </ul>
+      <div lang="en" id="facebook-messenger-en">
+        <p><b>Messenger assistant (Cuong Hoang Tech Facebook Page) — English summary.</b></p>
+        <ul>
+          <li>When you message the Cuong Hoang Tech Page on Facebook Messenger, an automated assistant may answer questions about cuongthai.com, CT Work and CT
+            Language. Type “talk to admin” anytime to reach a human.</li>
+          <li>We store only your Page-Scoped ID, up to the <b>10 most recent messages</b> of the conversation (text; attachments are recorded as “[attachment]” and not
+            downloaded) and timestamps used for rate limits. We do not collect your name, profile picture, friends or any other Facebook profile data.</li>
+          <li>The data is used only to reply in context — never for advertising, never sold, never used to train AI models. The latest messages are sent to an AI
+            model provider (OpenAI, via the modelapi.vn gateway) to draft the reply, which is delivered through Meta’s Messenger Platform.</li>
+          <li>Conversations with no activity for <b>90 days</b> are deleted automatically.</li>
+          <li><b>Data deletion:</b> message <b>“delete my data”</b> to the Page and the assistant immediately deletes everything stored about you and confirms; or
+            email <a href="mailto:cuongthaihnhe176322@gmail.com">cuongthaihnhe176322@gmail.com</a> with the time you messaged us and we delete it within 7 days.
+            Messages in your Messenger inbox are kept by Meta — delete the conversation in the Messenger app.</li>
         </ul>
       </div>
 

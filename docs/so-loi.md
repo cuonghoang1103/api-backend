@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 12/12/2026 — Bot Messenger mở đầu mọi câu trả lời bằng một câu giới thiệu chung về cuongthai.com
+- **Triệu chứng:** hỏi "có khoá học nào về AI không" ⇒ bot nói trước "cuongthai.com có các khoá học, Academy…, Code Lab…" rồi mới "Có, một số khoá…".
+- **Nguyên nhân:** `src/services/fbBot/traLoiAi.ts › taoSystemPrompt` không cấm mở đầu chung chung, KIẾN THỨC lại bắt đầu bằng đoạn tổng quan ⇒ model (`gpt-6-luna`, effort low) chép lại.
+- **Cách sửa:** thêm quy tắc 7 "đi thẳng vào câu trả lời, chỉ giới thiệu khi được hỏi trang là gì". Cùng đợt: lệnh "xoá dữ liệu của tôi" + tự xoá cuộc không hoạt động 90 ngày (chuẩn bị App Review).
+- **Ảnh hưởng:** chỉ câu trả lời dài dòng, đúng nội dung. Bài học: phát hiện nhờ người thật nhắn thử ngay sau khi bật — luôn thử bằng tin thật, test đơn vị dùng AI giả không thấy được giọng văn.
+- **Bẫy khi đặt khoá Meta (không phải lỗi mã):** nút **Copy** ở hộp "Token Generation" bị KHOÁ tới khi tick "I understand" ⇒ bấm Copy không chép gì; và chụp màn hình gửi Claude đè mất mã trong clipboard.
+
 ### 11/12/2026 — CuongMini web (/chat) — "chưa có thông tin" cho câu hỏi về chính trang; câu tiếng Anh bị trả lời tiếng Việt
 - **Triệu chứng:** hỏi "CT Work có mất phí không", "có app Android không", "báo lỗi ở đâu" ⇒ CuongMini nói chưa có thông tin, gợi ý liên hệ admin. Khi vá bằng khối kiến thức tiếng Việt dài, bộ chấm thử bắt thêm: "What is CT Work and is it free?" được trả lời tiếng Việt; lượt giọng nói đọc nguyên "https://…"; app iOS hỏi giá Pro ⇒ "liên hệ hỗ trợ để báo giá".
 - **Nguyên nhân:** `src/services/ai.service.ts › buildSystemPrompt` chỉ cho dùng "Ngữ cảnh từ hệ thống" (RAG `document_chunks`) cho câu về Cường/website — RAG trống là hết dữ kiện. Khối kiến thức tiếng Việt kéo ngôn ngữ trả lời; luật giọng nói/iOS nằm xa khối đầy link.

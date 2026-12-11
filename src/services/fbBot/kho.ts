@@ -28,7 +28,14 @@ export interface KhoFb {
   luu(s: TrangThaiTro): Promise<void>;
   /** Tăng đếm tin bot của NGÀY `day` (YYYY-MM-DD) nếu còn dưới `max`. Nguyên tử. Trả false = đã chạm trần. */
   tangNgay(day: string, max: number): Promise<boolean>;
+  /** Xoá HẾT dữ liệu đã lưu của một người nhắn (lệnh "xoá dữ liệu của tôi"). */
+  xoa(psid: string): Promise<void>;
+  /** Xoá cuộc trò chuyện không có hoạt động từ trước `truoc` + đếm ngày cũ. Trả số cuộc đã xoá. */
+  donCu(truoc: Date): Promise<number>;
 }
+
+/** Thời hạn lưu cuộc trò chuyện không hoạt động — khớp chính sách bảo mật (mục Messenger). */
+export const NGAY_GIU_DU_LIEU = 90;
 
 export const SO_TIN_LICH_SU = 10;
 export const SO_MID_BOT = 30;
@@ -74,6 +81,16 @@ export const khoPrisma: KhoFb = {
     });
     return r.count === 1;
   },
+  async xoa(psid) {
+    const { prisma } = await import('../../config/database.js');
+    await prisma.fbBotThread.deleteMany({ where: { psid } });
+  },
+  async donCu(truoc) {
+    const { prisma } = await import('../../config/database.js');
+    const r = await prisma.fbBotThread.deleteMany({ where: { updatedAt: { lt: truoc } } });
+    await prisma.fbBotDailyUsage.deleteMany({ where: { day: { lt: truoc } } });
+    return r.count;
+  },
 };
 
 /** Kho trong RAM — cho test. */
@@ -90,6 +107,15 @@ export function taoKhoRam(): KhoFb & { tro: Map<string, TrangThaiTro>; ngay: Map
       if (n >= max) return false;
       ngay.set(day, n + 1);
       return true;
+    },
+    async xoa(psid) { tro.delete(psid); },
+    async donCu(truoc) {
+      let n = 0;
+      for (const [k, v] of tro) {
+        const moc = Math.max(v.lastUserAt?.getTime() ?? 0, v.lastBotAt?.getTime() ?? 0);
+        if (moc < truoc.getTime()) { tro.delete(k); n++; }
+      }
+      return n;
     },
   };
 }

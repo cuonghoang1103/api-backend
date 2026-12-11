@@ -72,11 +72,25 @@ export function muonGapNguoi(text: string): boolean {
   return MAU_GAP_NGUOI.some((re) => re.test(t));
 }
 
+// ─── Ý định "xoá dữ liệu của tôi" ───────────────────────────────────────────
+
+const MAU_XOA_DU_LIEU: RegExp[] = [
+  /\bxoa (het |toan bo |tat ca )?(du lieu|lich su( tro chuyen| chat)?|thong tin|tin nhan)( cua (toi|minh|em|tui|tao))?\b/,
+  /\b(delete|erase|remove|wipe) (all )?(of )?(my )?(data|history|chat history|messages|information|info)\b/,
+];
+
+/** Người nhắn đòi xoá dữ liệu bot đã lưu về họ. Chỉ bắt tin ngắn (tránh câu dài tình cờ chứa cụm từ). */
+export function muonXoaDuLieu(text: string): boolean {
+  const t = chuanHoa(text);
+  if (!t || t.length > 120) return false;
+  return MAU_XOA_DU_LIEU.some((re) => re.test(t));
+}
+
 // ─── Ngôn ngữ ───────────────────────────────────────────────────────────────
 
 export type NgonNgu = 'vi' | 'en';
 const DAU_VIET = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
-const TU_ANH = /\b(the|what|how|is|are|can|could|you|your|i|do|does|price|hello|hi|hey|thanks|thank|please|where|when|which|course|app|free|want|need|learn)\b/;
+const TU_ANH = /\b(the|what|how|is|are|can|could|you|your|i|do|does|price|hello|hi|hey|thanks|thank|please|where|when|which|course|app|free|want|need|learn|my|me|delete|erase|data)\b/;
 const TU_VIET_KHONG_DAU = /\b(la|gi|ko|khong|k|minh|ban|cho|hoc|duoc|nhe|oi|em|anh|chi|sao|nao|bao nhieu|co|cua|voi|va|nhu|the nao|lam|giup|hoi|ạ)\b/;
 
 /** Đoán vi/en cho CÂU TRẢ LỜI SOẠN SẴN (LLM tự theo ngôn ngữ người hỏi). Mặc định vi. */
@@ -90,7 +104,7 @@ export function doanNgonNgu(text: string): NgonNgu {
 
 // ─── Câu soạn sẵn ───────────────────────────────────────────────────────────
 
-export type LoaiCau = 'du_phong' | 'gap_nguoi' | 'tep' | 'vuot_tran';
+export type LoaiCau = 'du_phong' | 'gap_nguoi' | 'tep' | 'vuot_tran' | 'xoa_du_lieu';
 
 export function cauSoanSan(loai: LoaiCau, nn: NgonNgu): string {
   const vi: Record<LoaiCau, string> = {
@@ -100,6 +114,8 @@ export function cauSoanSan(loai: LoaiCau, nn: NgonNgu): string {
       `Mình đã chuyển cuộc trò chuyện cho admin rồi nhé — admin sẽ trả lời bạn trực tiếp tại đây sớm nhất có thể. Bạn cứ nhắn thêm chi tiết trong lúc chờ. Kênh khác: chat hỗ trợ ${LIEN_KET.chatHoTro} hoặc email ${EMAIL_HO_TRO}.`,
     tep:
       'Mình đã nhận được tệp/ảnh bạn gửi. Trợ lý tự động chưa xem được tệp đính kèm, admin sẽ xem và trả lời bạn sớm nhé.',
+    xoa_du_lieu:
+      'Mình đã xoá toàn bộ lịch sử trò chuyện mà trợ lý tự động lưu về bạn trên máy chủ cuongthai.com. Tin nhắn trong hộp thư Messenger do Facebook lưu — bạn xoá cuộc trò chuyện ngay trong ứng dụng Messenger nhé.',
     vuot_tran:
       `Cảm ơn bạn đã hỏi nhiều như vậy! Các câu tiếp theo admin sẽ trả lời bạn trực tiếp sớm nhất có thể nhé. Cần gấp thì bạn nhắn qua ${LIEN_KET.chatHoTro} hoặc email ${EMAIL_HO_TRO}.`,
   };
@@ -110,6 +126,8 @@ export function cauSoanSan(loai: LoaiCau, nn: NgonNgu): string {
       `I've passed this conversation to the admin — they'll reply to you here as soon as possible. Feel free to add any details meanwhile. Other channels: support chat ${LIEN_KET.chatHoTro} or email ${EMAIL_HO_TRO}.`,
     tep:
       "Got your file/photo, thanks! The automated assistant can't view attachments yet — the admin will take a look and reply soon.",
+    xoa_du_lieu:
+      "Done — I've deleted all chat history the automated assistant stored about you on the cuongthai.com server. Messages in your Messenger inbox are kept by Facebook; you can delete the conversation in the Messenger app.",
     vuot_tran:
       `Thanks for all your questions! The admin will answer your next messages personally as soon as possible. If it's urgent: ${LIEN_KET.chatHoTro} or email ${EMAIL_HO_TRO}.`,
   };

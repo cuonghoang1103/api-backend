@@ -7,10 +7,11 @@ import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
 import express from 'express';
 import { docCauHinh, type CauHinhFbBot } from './cauHinh.js';
-import { cauSoanSan, chuanHoa, doanNgonNgu, khopFaq, kiemChuKy, kyThan, muonGapNguoi, tachTin, boMarkdown, ngayVN } from './thuan.js';
+import { cauSoanSan, chuanHoa, doanNgonNgu, khopFaq, kiemChuKy, kyThan, muonGapNguoi, muonXoaDuLieu, tachTin, boMarkdown, ngayVN } from './thuan.js';
 import { taoKhoRam } from './kho.js';
 import { METADATA_BOT, GRAPH_URL, taoGuiTinGraph, type GuiTin } from './graph.js';
-import { xuLyWebhook, IM_KHI_ADMIN_MS, IM_KHI_XIN_NGUOI_MS, type PhuThuoc } from './xuLy.js';
+import { xuLyWebhook, IM_KHI_ADMIN_MS, IM_KHI_XIN_NGUOI_MS, _datLaiDonDinhKy, type PhuThuoc } from './xuLy.js';
+import { NGAY_GIU_DU_LIEU } from './kho.js';
 import { dungTinChoAi, lamSachTraLoi, taoSystemPrompt, type HoiAi } from './traLoiAi.js';
 import { taoRouterFb } from '../../routes/fbBot.routes.js';
 import { tomTatCot, kienThucDayDu, dungPhanDong, xoaCacheKienThuc, EMAIL_HO_TRO, type NguonDong } from '../kienThucCuongThai/index.js';
@@ -390,4 +391,40 @@ test('cổng LLM: việc fb_page_bot có trong bản đồ, model GPT rẻ, suy 
     if (cu !== undefined) process.env.LLM_MODEL_FB_PAGE_BOT = cu;
     if (khoaCu === undefined) delete process.env.LLM_GATEWAY_API_KEY_GPT; else process.env.LLM_GATEWAY_API_KEY_GPT = khoaCu;
   }
+});
+
+// ─── Xoá dữ liệu + dọn quá hạn (12/12/2026, chuẩn bị App Review) ─────────────
+
+test('nhận ra "xoá dữ liệu của tôi" (vi/en), không nhầm câu hỏi thường', () => {
+  for (const c of ['xoá dữ liệu của tôi', 'Xóa hết dữ liệu của mình đi', 'xoa lich su tro chuyen', 'delete my data', 'Please erase my chat history']) {
+    assert.equal(muonXoaDuLieu(c), true, c);
+  }
+  for (const c of ['làm sao xoá dữ liệu trong bảng Excel bằng SQL DELETE vậy ad, mình học khoá database mà mãi chưa hiểu, ad giải thích giúp mình với nhé', 'cuongthai.com có khoá SQL không', 'delete là gì']) {
+    assert.equal(muonXoaDuLieu(c), false, c);
+  }
+});
+
+test('"xoá dữ liệu của tôi" ⇒ xoá bản ghi, xác nhận, KHÔNG gọi AI, KHÔNG lưu lại gì (kể cả khi echo về)', async () => {
+  const { d, kho, gui, goiAi, tien, luc } = dung();
+  await xuLyWebhook(tinNguoi('x1', 'CT Work có mất phí không?', luc()), d);
+  assert.ok(kho.tro.has('x1'));
+  tien(5_000);
+  await xuLyWebhook(tinNguoi('x1', 'xoá dữ liệu của tôi', luc()), d);
+  assert.equal(kho.tro.has('x1'), false);
+  assert.equal(goiAi.length, 1);
+  assert.match(gui.tin.at(-1)!.text, /đã xoá toàn bộ lịch sử/);
+  await xuLyWebhook(echo('x1', luc() + 1_000, { text: 'Mình đã xoá…', metadata: METADATA_BOT }), d);
+  assert.equal(kho.tro.has('x1'), false);
+  await xuLyWebhook(tinNguoi('x2', 'delete my data', luc()), d);
+  assert.match(gui.tin.at(-1)!.text, /deleted all chat history/);
+});
+
+test(`dọn định kỳ: cuộc không hoạt động quá ${NGAY_GIU_DU_LIEU} ngày bị xoá, cuộc mới giữ nguyên`, async () => {
+  _datLaiDonDinhKy();
+  const { d, kho, tien, luc } = dung();
+  await xuLyWebhook(tinNguoi('cu', 'cho mình hỏi khoá Docker', luc()), d);
+  tien((NGAY_GIU_DU_LIEU + 1) * 86_400_000);
+  await xuLyWebhook(tinNguoi('moi', 'cho mình hỏi khoá Linux', luc()), d);
+  assert.equal(kho.tro.has('cu'), false);
+  assert.equal(kho.tro.has('moi'), true);
 });

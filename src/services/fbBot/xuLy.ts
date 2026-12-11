@@ -12,13 +12,31 @@ import { logger } from '../../utils/logger.js';
 import type { CauHinhFbBot } from './cauHinh.js';
 import { METADATA_BOT, type GuiTin } from './graph.js';
 import type { KhoFb, TrangThaiTro } from './kho.js';
-import { SO_TIN_LICH_SU } from './kho.js';
-import { cauSoanSan, doanNgonNgu, khopFaq, muonGapNguoi, ngayVN, tachTin, type NgonNgu } from './thuan.js';
+import { NGAY_GIU_DU_LIEU, SO_TIN_LICH_SU } from './kho.js';
+import { cauSoanSan, doanNgonNgu, khopFaq, muonGapNguoi, muonXoaDuLieu, ngayVN, tachTin, type NgonNgu } from './thuan.js';
 import { dungTinChoAi, lamSachTraLoi, taoSystemPrompt, type HoiAi } from './traLoiAi.js';
 
 export const IM_KHI_ADMIN_MS = 12 * 3600_000;
 export const IM_KHI_XIN_NGUOI_MS = 24 * 3600_000;
 const MOT_GIO = 3600_000;
+const MOT_NGAY = 24 * MOT_GIO;
+let lanDonCuoi = 0;
+
+/** Dọn cuộc trò chuyện quá hạn — chạy kèm sự kiện, tối đa một lần mỗi 6 giờ (không cần cron riêng). */
+async function donDinhKy(d: PhuThuoc): Promise<void> {
+  const now = d.now();
+  if (now - lanDonCuoi < 6 * MOT_GIO) return;
+  lanDonCuoi = now;
+  try {
+    const n = await d.kho.donCu(new Date(now - NGAY_GIU_DU_LIEU * MOT_NGAY));
+    if (n) logger.info('fb-bot: đã xoá cuộc trò chuyện quá hạn', { soCuoc: n, ngay: NGAY_GIU_DU_LIEU });
+  } catch (e) {
+    logger.warn('fb-bot: dọn dữ liệu cũ hỏng', { err: (e as Error)?.message?.slice(0, 200) });
+  }
+}
+
+/** Cho test: quên mốc dọn lần trước. */
+export function _datLaiDonDinhKy(): void { lanDonCuoi = 0; }
 
 export interface PhuThuoc {
   cauHinh: CauHinhFbBot;
@@ -59,6 +77,7 @@ export async function xuLyWebhook(body: unknown, d: PhuThuoc): Promise<void> {
     }
   }
   await Promise.all(viec);
+  if (viec.length) await donDinhKy(d);
 }
 
 async function xuLySuKien(ev: SuKien, pageId: string, d: PhuThuoc): Promise<void> {
@@ -82,6 +101,14 @@ async function xuLySuKien(ev: SuKien, pageId: string, d: PhuThuoc): Promise<void
   const s = await d.kho.lay(psid);
   const mid = typeof msg?.mid === 'string' ? msg.mid : undefined;
   if (mid && s.history.some((h) => h.mid === mid)) return; // Meta gửi lại cùng một tin
+
+  // 0. "Xoá dữ liệu của tôi" ⇒ xoá bản ghi TRƯỚC rồi mới xác nhận, và KHÔNG lưu lại gì (echo mang METADATA_BOT nên không tạo bản ghi mới).
+  if (text && !tep.length && muonXoaDuLieu(text)) {
+    await d.kho.xoa(psid);
+    for (const phan of tachTin(cauSoanSan('xoa_du_lieu', doanNgonNgu(text)))) await d.gui.guiChu(psid, phan);
+    logger.info('fb-bot: người nhắn yêu cầu xoá dữ liệu — đã xoá', { psid: duoi(psid) });
+    return;
+  }
 
   s.lastUserAt = new Date(luc);
   themLichSu(s, { r: 'u', t: text || '[tệp đính kèm]', at: new Date(luc).toISOString(), ...(mid ? { mid } : {}) });

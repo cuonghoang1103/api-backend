@@ -112,3 +112,9 @@ Smoke-test deploy có `fb/webhook` trong danh sách của `deploy.sh` (deploy-nh
 
 Log chỉ ghi 4 ký tự cuối PSID, không ghi nội dung tin, không ghi token. Lịch sử 10 tin gần nhất mỗi cuộc nằm ở
 `fb_bot_threads.history` (để AI hiểu ngữ cảnh).
+
+**Xoá dữ liệu (12/12/2026, cho App Review):** người nhắn gõ "xoá dữ liệu của tôi" / "delete my data" (`thuan.ts › muonXoaDuLieu`)
+⇒ `kho.xoa(psid)` xoá HẲN bản ghi rồi mới xác nhận, không lưu lại gì (echo mang `METADATA_BOT` nên không tạo bản ghi mới).
+Cuộc không hoạt động `NGAY_GIU_DU_LIEU` = 90 ngày bị xoá tự động (`xuLy.ts › donDinhKy`, chạy kèm sự kiện, tối đa 6 giờ/lần).
+Chính sách công khai: https://cuongthai.com/chinh-sach-bao-mat#facebook-messenger — URL này dùng làm **Privacy Policy URL** và
+**User data deletion → Data deletion instructions URL** (`#xoa-du-lieu-messenger`) trong App settings › Basic. Đổi hành vi ⇒ sửa cả trang đó.

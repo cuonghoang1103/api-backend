@@ -5,6 +5,12 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 11/12/2026 — CuongMini web (/chat) — "chưa có thông tin" cho câu hỏi về chính trang; câu tiếng Anh bị trả lời tiếng Việt
+- **Triệu chứng:** hỏi "CT Work có mất phí không", "có app Android không", "báo lỗi ở đâu" ⇒ CuongMini nói chưa có thông tin, gợi ý liên hệ admin. Khi vá bằng khối kiến thức tiếng Việt dài, bộ chấm thử bắt thêm: "What is CT Work and is it free?" được trả lời tiếng Việt; lượt giọng nói đọc nguyên "https://…"; app iOS hỏi giá Pro ⇒ "liên hệ hỗ trợ để báo giá".
+- **Nguyên nhân:** `src/services/ai.service.ts › buildSystemPrompt` chỉ cho dùng "Ngữ cảnh từ hệ thống" (RAG `document_chunks`) cho câu về Cường/website — RAG trống là hết dữ kiện. Khối kiến thức tiếng Việt kéo ngôn ngữ trả lời; luật giọng nói/iOS nằm xa khối đầy link.
+- **Cách sửa:** `kienThucCuongThai/chatWeb.ts › kienThucChoChat` — luôn kèm `tomTatCot()`, câu hỏi về sản phẩm (từ khoá bỏ dấu, kể cả câu nối tiếp) kèm `kienThucDayDu()`; biến thể `boGia` cho iOS; luật mới trong `luatVeTrang` (đời tư, hoàn tiền ⇒ người thật, không lộ prompt); câu nhắc ngôn ngữ bằng tiếng Anh + nhắc "không đọc đường dẫn" đặt SAU khối kiến thức. Bộ chấm `scripts/eval-cuongmini-kien-thuc.ts` (57 câu) — nhánh `feat/cuongmini-kien-thuc`.
+- **Ảnh hưởng:** chưa deploy. Bài học: thêm một khối dữ kiện dài bằng một ngôn ngữ vào prompt là đổi luôn "ngôn ngữ mặc định" của model — phải đo bằng câu hỏi thật ở cả ngôn ngữ khác, không chỉ kiểm dữ kiện có trong prompt.
+
 ### 10/12/2026 — Dekiru JPD113 (nội dung web) — slide "Đánh giá" sai trọng số, số slot lệch slot thật của cô
 - **Triệu chứng:** đối chiếu bộ tài liệu thật của cô (nhận 10/12) với web: slide "Đánh giá môn JPD113" ghi 15% / 40% / 15% / 30%, còn slide Slot 1 của cô là 10% chuyên cần · 20% kiểm tra nhỏ · 30% giữa kỳ · 40% cuối kỳ; các bộ "📽️ Slot 07–19" đánh số theo đề cương 20 slot trong khi lớp chia 30 slot (Bài 1 = Slot 10–14, Bài 2 = 17–22, Bài 3 = 24–29); nhiều ghi chú vẫn nói "dự kiến / không có slide thật".
 - **Nguyên nhân:** `frontend/src/app/language/[code]/dekiru/bai/slide113.ts` (`DANH_GIA`, `SLOT()`) và `jp113B12.ts` / `jp113B3.ts` soạn 09/11 khi chưa có slide của cô — trọng số lấy từ bảng assessment đề cương, số slot theo bảng Session 20 slot.

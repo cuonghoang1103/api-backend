@@ -17,6 +17,12 @@
 - **Cách sửa:** `scripts/sach-rieng/_r2-rieng.mts` — `docMaHoaR2` (thiếu tệp = null, lỗi khác = ném), `gopDanhMuc` / `gopNghe` (thay theo id / số track, ném nếu bản gộp làm mất mục cũ); cả ba script (thêm `jpd113-tai-len.mts`) đều đọc → gộp → ghi, in số đếm trước/sau, có chạy khô (`--kho`). Kiểm thật: JPD123 45/45 tài liệu + 66/66 track + bản chép L4–7 khớp từng byte với bản sao lưu sau khi thêm JPD113.
 - **Ảnh hưởng:** không có dữ liệu nào mất (sửa trước lần chạy đầu). Bài học: tệp danh mục DÙNG CHUNG thì mọi script ghi nó phải gộp, không thay — và đọc-để-gộp phải phân biệt "không có" với "đọc lỗi".
 
+### 11/12/2026 — Deploy (VPS) — `docker pull` ảnh backend từ GHCR đứng 0 KB/s ⇒ deploy 45a3cfbb1 lỡ 1 lần, thêm ~1 giờ
+- **Triệu chứng:** bước tráo của `deploy-nha.sh` treo 40 phút ở `docker pull …backend:45a3cfbb1` (2 lớp "Pulling fs layer" mãi); kéo lại tay 10 phút vẫn hết giờ; ingest containerd tăng 0 KB/s trong khi `curl` từ VPS tải 25 MB/s ⇒ nghẽn phía GHCR, không phải mạng VPS hay đĩa (còn 4–5 G).
+- **Nguyên nhân:** blob lớn trên GHCR tải không nổi từ VPS lúc đó (bên ngoài, không tái hiện được). Kèm một lỗi của chính mình: vòng chờ `ssh vps 'pgrep -f "docker pull"'` tự khớp tiến trình `bash -c` chứa chuỗi đó ⇒ chờ vô tận.
+- **Cách sửa:** `kill` lệnh pull treo (khối tráo có `set -e` ⇒ deploy thoát an toàn, prod giữ ảnh cũ, web vẫn 200); đẩy ảnh THẲNG `ssh linux-nha "docker save BE FE | zstd" | ssh vps "zstd -d | docker load"` (~10 phút) rồi chạy lại deploy — pull chỉ còn đối chiếu manifest. Mẫu pgrep phải là `"[d]ocker pull"`.
+- **Ảnh hưởng:** không gián đoạn web; đề ITE302c trùng lặp lên muộn ~1 giờ. Bài học: GHCR đứng thì đừng chờ — `docker save | docker load` qua SSH là đường vòng nhanh; và mọi `pgrep -f` chạy qua `ssh … '…'` phải dùng mẫu `[x]yz` để không khớp chính nó.
+
 ### 11/12/2026 — CI "Lint & Type Check" đỏ trên main (2 job, không liên quan nhau) — Claude Duet tự phát hiện, PR #15
 - **Triệu chứng:** từ ca6bdba00 workflow CI đỏ cả Backend Type Check lẫn Frontend Type Check (ngoài job DB do bom hẹn giờ ctw8a); deploy-nha không thấy vì nó kiểm ở máy, không đọc Actions.
 - **Nguyên nhân:** (1) `workEmail.test.ts › norm()` thay mọi `${host}/work` bằng `{HOST}/work` ⇒ khi CI không có `FRONTEND_URL` (host = cuongthai.com) chữ cứng "cuongthai.com/work" ở chân thư cũng bị đổi, lệch snapshot; (2) `tsc` frontend cần ~5,9 GB heap (dữ liệu Dekiru sinh tự động lớn) mà job chạy trần mặc định ~4 GB ⇒ hết bộ nhớ sau ~42 s.

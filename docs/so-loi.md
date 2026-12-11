@@ -17,6 +17,12 @@
 - **Cách sửa:** `scripts/sach-rieng/_r2-rieng.mts` — `docMaHoaR2` (thiếu tệp = null, lỗi khác = ném), `gopDanhMuc` / `gopNghe` (thay theo id / số track, ném nếu bản gộp làm mất mục cũ); cả ba script (thêm `jpd113-tai-len.mts`) đều đọc → gộp → ghi, in số đếm trước/sau, có chạy khô (`--kho`). Kiểm thật: JPD123 45/45 tài liệu + 66/66 track + bản chép L4–7 khớp từng byte với bản sao lưu sau khi thêm JPD113.
 - **Ảnh hưởng:** không có dữ liệu nào mất (sửa trước lần chạy đầu). Bài học: tệp danh mục DÙNG CHUNG thì mọi script ghi nó phải gộp, không thay — và đọc-để-gộp phải phân biệt "không có" với "đọc lỗi".
 
+### 11/12/2026 — CI "Lint & Type Check" đỏ trên main (2 job, không liên quan nhau) — Claude Duet tự phát hiện, PR #15
+- **Triệu chứng:** từ ca6bdba00 workflow CI đỏ cả Backend Type Check lẫn Frontend Type Check (ngoài job DB do bom hẹn giờ ctw8a); deploy-nha không thấy vì nó kiểm ở máy, không đọc Actions.
+- **Nguyên nhân:** (1) `workEmail.test.ts › norm()` thay mọi `${host}/work` bằng `{HOST}/work` ⇒ khi CI không có `FRONTEND_URL` (host = cuongthai.com) chữ cứng "cuongthai.com/work" ở chân thư cũng bị đổi, lệch snapshot; (2) `tsc` frontend cần ~5,9 GB heap (dữ liệu Dekiru sinh tự động lớn) mà job chạy trần mặc định ~4 GB ⇒ hết bộ nhớ sau ~42 s.
+- **Cách sửa:** `norm()` chỉ gom `${host}/work/` (link mời có dấu `/`); `ci-lint.yml` đặt `NODE_OPTIONS=--max-old-space-size=8192` cho bước type check frontend, timeout 10 → 15 phút. Chạy lại test email với FRONTEND_URL trống/thật/khác: 9/9 xanh.
+- **Ảnh hưởng:** không đụng prod; chỉ CI đỏ trên GitHub. Bài học: deploy-nha chỉ chạy bộ kiểm ở máy (có `.env` đủ biến, heap 12 GB) nên không lộ lỗi phụ thuộc môi trường CI — thỉnh thoảng nhìn `gh run list --branch main`.
+
 ### 11/12/2026 — Điều phối (zsh) — vòng `for p in $P` chép đè `content/courses/azure-devops.mjs` của cây làm việc chính bằng bản HEAD
 - **Triệu chứng:** đang tạo worktree nhánh soát cho Duet, lệnh báo `mkdir … File exists` + `cp … identical`; sau đó `git status` không còn ` M content/courses/azure-devops.mjs` (mất 3 dòng chưa commit: import `daSoan` + bọc `daSoan(khung(...))`).
 - **Nguyên nhân:** zsh KHÔNG tách từ biến `$P` (cả chuỗi thành một phần tử) nhưng CÓ tách `$(dirname $p)` ⇒ `cp -R <chuỗi> $WT/…/azure-devops.mjs content/courses/… content/courses/` chép tệp HEAD của worktree NGƯỢC vào `content/courses/` của repo chính.

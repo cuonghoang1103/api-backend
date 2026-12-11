@@ -128,7 +128,7 @@ jobs:
   frontend-lint:
     name: Frontend Type Check
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend
@@ -142,6 +142,9 @@ jobs:
       - name: Install deps
         run: npm ci --no-audit --no-fund
       - name: TypeScript type-check (required)
+        # 11/12/2026: tsc frontend cần ~5,9 GB heap (tệp dữ liệu Dekiru sinh tự động rất lớn), trần mặc định ~4 GB ⇒ hết bộ nhớ.
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
         run: npx tsc --noEmit --skipLibCheck
       - name: Next.js ESLint (informational)
         continue-on-error: true

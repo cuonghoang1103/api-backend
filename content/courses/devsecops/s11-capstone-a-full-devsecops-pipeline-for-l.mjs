@@ -5118,23 +5118,23 @@ ISSUER='https://token.actions.githubusercontent.com'
 REF="&#36;{REPO}@&#36;{DIGEST}"
 
 # Three checks. set -e stops the whole script on any non-zero code, BEFORE touching the running container.
-echo "image signature"
+echo "1/4 image signature"
 cosign verify "$REF" &#92;
   --certificate-identity-regexp "$IDENTITY_RE" &#92;
   --certificate-oidc-issuer "$ISSUER" &gt; /dev/null
 
-echo "signed SBOM"
+echo "2/4 signed SBOM"
 cosign verify-attestation "$REF" --type cyclonedx &#92;
   --certificate-identity-regexp "$IDENTITY_RE" &#92;
   --certificate-oidc-issuer "$ISSUER" &gt; /dev/null
 
-echo "provenance signed by GitHub"
+echo "3/4 provenance signed by GitHub"
 gh attestation verify "oci://&#36;{REF}" &#92;
   --repo labflow/api &#92;
   --signer-workflow labflow/api/.github/workflows/release.yml &gt; /dev/null
 
 # Only now pull and swap, and swap EXACTLY the digest just verified.
-echo "swap exactly the verified digest"
+echo "4/4 swap exactly the verified digest"
 docker pull "$REF" &gt; /dev/null
 IMAGE_REF="$REF" docker compose -f "$COMPOSE_FILE" up -d api
 echo "deployed &#36;{REF}"</code></pre>

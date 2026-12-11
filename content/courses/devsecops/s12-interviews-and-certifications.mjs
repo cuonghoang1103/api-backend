@@ -178,7 +178,7 @@ kho: truoc
 <li><strong>Line 4</strong> is the real <code>shellcheck</code>: unquoted variables break when a value has spaces or special characters.</li>
 <li><strong>Line 5</strong> is the most notable: gitleaks reports a secret even though the current file is clean, because it reads history.</li>
 </ul>
-<p>To see the difference between "file tree" and "history" clearly, run gitleaks in both modes (it prints only the rule name, file and line; the secret is masked by <code>--redact</code>):</p>
+<p>To see the difference between "file tree" and "history" clearly, run gitleaks in both modes (the output below keeps only the rule name, file and line; the secret is masked by <code>--redact</code>):</p>
 <pre><code class="language-bash">gitleaks git --no-banner --no-color --redact -v kho-thu
 gitleaks dir --no-banner --no-color --redact -v kho-thu</code></pre>
 <div class="out">gitleaks git (cả lịch sử) — mã thoát 1
@@ -537,7 +537,7 @@ kho: truoc
 <li><strong>Dòng 4</strong> là <code>shellcheck</code> thật: biến không bọc nháy dễ vỡ khi giá trị có dấu cách hay ký tự đặc biệt.</li>
 <li><strong>Dòng 5</strong> là điều đáng chú ý nhất: gitleaks báo bí mật dù tệp hiện tại đã sạch, vì nó đọc lịch sử.</li>
 </ul>
-<p>Để thấy rõ khác biệt "cây tệp" và "lịch sử", chạy gitleaks hai kiểu (chỉ in tên luật, tệp, dòng; bí mật đã bị che bởi <code>--redact</code>):</p>
+<p>Để thấy rõ khác biệt "cây tệp" và "lịch sử", chạy gitleaks hai kiểu (kết quả dưới đây chỉ giữ tên luật, tệp, dòng; bí mật đã bị che bởi <code>--redact</code>):</p>
 <pre><code class="language-bash">gitleaks git --no-banner --no-color --redact -v kho-thu
 gitleaks dir --no-banner --no-color --redact -v kho-thu</code></pre>
 <div class="out">gitleaks git (cả lịch sử) — mã thoát 1
@@ -2980,8 +2980,8 @@ tổng: 0 phát hiện
 </div>
 <p>Read three things carefully. (a) Both rule tests PASS: four correct cases per rule. A rule without a test file has proven nothing, which is why the third rule in the repository gets its own caveat below. (b) The buggy code is caught in all three places and the fixed repository has 0 findings: that is the detect → fix → rescan-clean cycle. (c) The last case deserves thought: the two-step workflow (download to a file, then run the file) <strong>slips past</strong> the <code>labflow-no-curl-pipe-shell</code> rule. A regex rule is a thin net. That is why the repository README must state this limit (the sample does), and why the pillar 3 write-up has a "Catches?" column.</p>
 <p>The real actionlint on the two bad workflows in <code>loi/</code> shows how work divides between tools: it catches injection through <code>github.head_ref</code> but has no opinion on <code>curl | bash</code> or the two-step form. The two tools complement each other, they do not replace each other:</p>
-<div class="out">$ actionlint
-.github/workflows/ci-bad.yml:8:31: "github.head_ref" is potentially untrusted. avoid using it directly in inline scripts. instead, pass it through an environment variable. see https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks for more details [expression]
+<div class="out">$ actionlint loi/ci-bad.yml loi/ci-bad2.yml
+loi/ci-bad.yml:8:31: "github.head_ref" is potentially untrusted. avoid using it directly in inline scripts. instead, pass it through an environment variable. see https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks for more details [expression]
   |
 8 |       - run: echo "branch &#36;{{ github.head_ref }}"
   |                               ^~~~~~~~~~~~~~~
@@ -3728,8 +3728,8 @@ tổng: 0 phát hiện
 </div>
 <p>Đọc kỹ ba điều. (a) Cả hai luật kiểm đều PASS: bốn ca đúng mỗi luật. Một luật không có tệp kiểm thì nó chưa chứng minh được gì, và đó là lý do luật thứ ba của kho có ghi chú riêng ở dưới. (b) Mã lỗi bị bắt đủ ba chỗ, kho đã sửa 0 phát hiện: đó là chu trình phát hiện → sửa → quét lại sạch. (c) Ca cuối mới đáng suy nghĩ: workflow dạng hai bước (tải về tệp rồi chạy tệp) <strong>lọt</strong> qua luật <code>labflow-no-curl-pipe-shell</code>. Luật regex là lưới thưa. Vì vậy README của kho phải ghi giới hạn đó (kho mẫu đã ghi), và vì vậy bài viết ở trụ 3 có cột "Bắt được?".</p>
 <p>actionlint thật cho hai workflow xấu của <code>loi/</code> cho thấy phân công giữa các công cụ: nó bắt tiêm lệnh qua <code>github.head_ref</code>, nhưng không có ý kiến gì về <code>curl | bash</code> hay về dạng hai bước. Hai công cụ bổ sung nhau, không thay nhau:</p>
-<div class="out">$ actionlint
-.github/workflows/ci-bad.yml:8:31: "github.head_ref" is potentially untrusted. avoid using it directly in inline scripts. instead, pass it through an environment variable. see https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks for more details [expression]
+<div class="out">$ actionlint loi/ci-bad.yml loi/ci-bad2.yml
+loi/ci-bad.yml:8:31: "github.head_ref" is potentially untrusted. avoid using it directly in inline scripts. instead, pass it through an environment variable. see https://docs.github.com/en/actions/reference/security/secure-use#good-practices-for-mitigating-script-injection-attacks for more details [expression]
   |
 8 |       - run: echo "branch &#36;{{ github.head_ref }}"
   |                               ^~~~~~~~~~~~~~~
@@ -4677,7 +4677,7 @@ MÔ PHỎNG (không phải OpenSSF Scorecard) — máy chấm tự viết; actio
 [15] ✓ có cổng trước khi công khai (chạy được, gọi 3 công cụ)
 ĐIỂM: 15/15
 số commit sau khi viết lại lịch sử: 1</div>
-<p>The gate <code>scripts/truoc-khi-cong-khai.sh</code> runs the three real tools: on the faulty repo it exits with code 1, on the cleaned repo with code 0. (The first line carries a time that gitleaks prints by itself, so it differs on every run; you will not see this exact <code>1:10AM</code>.)</p>
+<p>The gate <code>scripts/truoc-khi-cong-khai.sh</code> runs the three real tools: on the faulty repo it exits with code 1, on the cleaned repo with code 0. (The first line carries a time that gitleaks prints by itself, so it differs on every run; you will not see this exact <code>1:16AM</code>.)</p>
 <div class="out">--- kho còn lỗi: gitleaks (dòng đầu tiên của cổng) ---
 1:16AM WRN leaks found: 2
 mã thoát của cổng: 1
@@ -4724,7 +4724,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
 <div class="callout ok"><ol>
 <li>Create the <code>lab12</code> folder, copy the kit and the starting repo exactly as in the lesson; run <code>node kit/dung-kho.mjs khoi-dau tmp/kho</code>, then score it. Write down the score.</li>
 <li>Fix ONE group of rules of your choice (for example group A), re-score, and note how much the score rose and which rules stay red.</li>
-<li>Run <code>gitleaks git --no-banner --redact tmp/kho</code> on its own and read one finding: which file, which commit, which line.</li>
+<li>Run <code>gitleaks git -v --no-banner --redact tmp/kho</code> on its own and read one finding: which file, which commit, which line.</li>
 <li>Invent a 14th break case (not among the 13) and predict which rule fires before you run it; note whether you were right.</li>
 </ol><p><strong>Done when:</strong> you have three score lines (start, after one group, after case 14), one sentence explaining why your prediction was right or wrong, and you pasted no unredacted gitleaks output anywhere.</p></div>
 
@@ -5490,7 +5490,7 @@ MÔ PHỎNG (không phải OpenSSF Scorecard) — máy chấm tự viết; actio
 [15] ✓ có cổng trước khi công khai (chạy được, gọi 3 công cụ)
 ĐIỂM: 15/15
 số commit sau khi viết lại lịch sử: 1</div>
-<p>Cổng <code>scripts/truoc-khi-cong-khai.sh</code> chạy thật ba công cụ: trên kho còn lỗi nó thoát mã 1, trên kho đã dọn thoát mã 0. (Dòng đầu có giờ do gitleaks tự in, nên mỗi lần chạy một khác; bạn sẽ không thấy đúng chữ <code>1:10AM</code> này.)</p>
+<p>Cổng <code>scripts/truoc-khi-cong-khai.sh</code> chạy thật ba công cụ: trên kho còn lỗi nó thoát mã 1, trên kho đã dọn thoát mã 0. (Dòng đầu có giờ do gitleaks tự in, nên mỗi lần chạy một khác; bạn sẽ không thấy đúng chữ <code>1:16AM</code> này.)</p>
 <div class="out">--- kho còn lỗi: gitleaks (dòng đầu tiên của cổng) ---
 1:16AM WRN leaks found: 2
 mã thoát của cổng: 1
@@ -5537,7 +5537,7 @@ ca 13 LỌT: nguồn [1] có, nhưng mã CVE viết sai          → 15/15  KHÔ
 <div class="callout ok"><ol>
 <li>Dựng thư mục <code>lab12</code>, chép bộ dựng và kho khởi đầu đúng như bài; chạy <code>node kit/dung-kho.mjs khoi-dau tmp/kho</code> rồi chấm. Ghi điểm.</li>
 <li>Sửa MỘT nhóm luật tuỳ bạn (ví dụ nhóm A), chấm lại, ghi điểm tăng bao nhiêu và luật nào còn đỏ.</li>
-<li>Chạy <code>gitleaks git --no-banner --redact tmp/kho</code> riêng lẻ và đọc một phát hiện: tệp nào, commit nào, dòng nào.</li>
+<li>Chạy <code>gitleaks git -v --no-banner --redact tmp/kho</code> riêng lẻ và đọc một phát hiện: tệp nào, commit nào, dòng nào.</li>
 <li>Tự nghĩ MỘT ca phá thứ 14 (không nằm trong 13 ca) và dự đoán luật nào kêu trước khi chạy; ghi dự đoán đúng hay sai.</li>
 </ol><p><strong>Đạt khi:</strong> bạn có ba dòng điểm (khởi đầu, sau một nhóm, sau ca 14), có một câu giải thích vì sao dự đoán của bạn đúng hoặc sai, và không dán output gitleaks nào chưa che.</p></div>
 

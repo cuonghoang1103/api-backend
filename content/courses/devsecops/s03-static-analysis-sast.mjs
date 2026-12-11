@@ -3600,7 +3600,7 @@ js-yaml OK  ci/alt-inside.yaml: luật=labflow-no-raw-unsafe-in-route</div>
 <p>From <a href="/courses/devsecops/learn?lessonSlug=dso-3-1-sast-la-gi">lesson 3.1</a> you only need this: a <strong>source</strong> is where outside data enters, a <strong>sink</strong> is where that data becomes dangerous (for example, part of the SQL text), a <strong>sanitizer</strong> or <strong>barrier</strong> is a cleaning gate that stops the path.</p>
 
 <h3>Practice ground: a flaw stretched across three files</h3>
-<p>LabFlow's lab-room search API has three layers: route (receives the request) → service (business logic) → repo (touches the database). You need Node.js 22 or newer (<code>node:sqlite</code> may print an experimental warning on some versions). The scanning and attacking in this lesson target only the app you build yourself on your own <code>127.0.0.1</code>. Create a folder <code>app/</code> with four files: an entry point (<code>server.mjs</code>) and the three layers above.</p>
+<p>LabFlow's lab-room search API has three layers: route (receives the request) → service (business logic) → repo (touches the database). You need Node.js 22.13 or newer (<code>node:sqlite</code> may print an experimental warning on some versions). The scanning and attacking in this lesson target only the app you build yourself on your own <code>127.0.0.1</code>. Create a folder <code>app/</code> with four files: an entry point (<code>server.mjs</code>) and the three layers above.</p>
 <p><code>app/server.mjs</code> — where the real HTTP request comes in: <code>req.url</code> is a string the sender decides.</p>
 <pre><code class="language-javascript">// API entry point: create the DB, take HTTP requests, build url from req.url, hand it to routes.
 import http from 'node:http';
@@ -4474,7 +4474,7 @@ jobs:
 <p>Từ <a href="/courses/devsecops/learn?lessonSlug=dso-3-1-sast-la-gi">bài 3.1</a> chỉ cần nhớ: <strong>source</strong> là nơi dữ liệu người ngoài đi vào, <strong>sink</strong> là nơi dữ liệu đó thành nguy hiểm (ví dụ thành chữ của câu SQL), <strong>sanitizer</strong> hay <strong>barrier</strong> là chốt làm sạch chặn đường đi.</p>
 
 <h3>Sân tập: lỗi nằm vắt qua ba tệp</h3>
-<p>API tìm phòng lab của LabFlow có ba tầng: route (nhận request) → service (nghiệp vụ) → repo (chạm CSDL). Bạn cần Node.js 22 trở lên (<code>node:sqlite</code> có thể in cảnh báo thử nghiệm trên một số bản). Máy quét và tấn công trong bài chỉ nhắm app tự dựng trên <code>127.0.0.1</code> của bạn. Tạo thư mục <code>app/</code> với bốn tệp: một tệp điểm vào (<code>server.mjs</code>) và ba tầng kể trên.</p>
+<p>API tìm phòng lab của LabFlow có ba tầng: route (nhận request) → service (nghiệp vụ) → repo (chạm CSDL). Bạn cần Node.js 22.13 trở lên (<code>node:sqlite</code> có thể in cảnh báo thử nghiệm trên một số bản). Máy quét và tấn công trong bài chỉ nhắm app tự dựng trên <code>127.0.0.1</code> của bạn. Tạo thư mục <code>app/</code> với bốn tệp: một tệp điểm vào (<code>server.mjs</code>) và ba tầng kể trên.</p>
 <p><code>app/server.mjs</code> — nơi request HTTP thật đi vào: <code>req.url</code> là chuỗi do người gửi quyết định.</p>
 <pre><code class="language-javascript">// Điểm vào của API: tạo CSDL, nhận request HTTP, dựng url từ req.url rồi giao cho routes.
 import http from 'node:http';

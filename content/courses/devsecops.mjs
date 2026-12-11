@@ -7,6 +7,7 @@
  * Ảnh bìa: người điều phối dựng (logo simple-icons githubactions).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './devsecops/_da-soan.mjs';
 
 export default {
   category: { slug: 'security', name: 'Bảo mật', icon: 'Shield', sortOrder: 8 },
@@ -25,7 +26,7 @@ export default {
     requirements: 'Git, một ngôn ngữ backend (Java/Spring Boot hoặc Node.js), Docker cơ bản, GitHub Actions cơ bản. Nên học trước: Bảo mật web, GitHub Actions, Docker, Testing.',
     documentsNote: 'Tài liệu chính: owasp.org/www-project-devsecops-guideline • NIST SP 800-218 (SSDF) • slsa.dev • docs.sigstore.dev • cyclonedx.org • spdx.dev • semgrep.dev/docs • codeql.github.com/docs • osv.dev • zaproxy.org/docs • checkov.io • openssf.org (Scorecard) • docs.github.com/actions/security-guides • first.org/epss • cisa.gov/known-exploited-vulnerabilities-catalog. Tài nguyên tra cứu: Từ điển lệnh bảo mật & phòng thủ (/tu-dien-lenh/nhom/bao-mat) để tra nhanh cú pháp, ví dụ bấm là chép, output mẫu và lỗi hay gặp • Từ điển lệnh đầy đủ (/tu-dien-lenh) cho hơn 700 lệnh Linux, macOS, Windows, git, docker, cloud.',
   },
-  sections: khung('dso', [
+  sections: daSoan(khung('dso', [
     ['Section 0 — Why security moved into the pipeline', 'Mục 0 — Vì sao bảo mật chuyển vào đường ống', 'Khi phát hành mỗi ngày, kiểm tra bảo mật cuối kỳ không còn theo kịp.', [
       ['bat-dau-tai-day', 'Start here (1/2) — What DevSecOps is, where it came from, and the supply-chain attacks that made it urgent', 'Bắt đầu tại đây (1/2) — DevSecOps là gì, từ đâu ra, và những vụ tấn công chuỗi cung ứng khiến nó thành cấp bách', 'Bảo mật là việc của mọi người, sớm và tự động · Mốc: Microsoft SDL (2004), DevOps (khoảng 2009), NIST SSDF (2022) · SolarWinds 2020: mã độc cài vào lúc build · Codecov 2021 · Log4Shell 2021 · xz-utils 2024 · tj-actions/changed-files 2025 · Chi phí sửa lỗi theo giai đoạn'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, roles, and the learning path', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, vị trí công việc, và lộ trình', 'Vị trí: DevSecOps Engineer, Application Security Engineer, Platform Engineer · Việc làm được sau khoá: một pipeline có cổng bảo mật cho dự án của mình · Khoá nền: Bảo mật web, GitHub Actions, Docker'],
@@ -110,5 +111,5 @@ export default {
       ['cau-hoi', 'Interview questions: design a secure pipeline, explain SolarWinds and xz-utils', 'Câu hỏi phỏng vấn: thiết kế pipeline an toàn, giải thích SolarWinds và xz-utils', 'Vẽ pipeline có cổng · SAST khác DAST khác SCA · Vì sao ghim SHA · SBOM giúp gì khi có CVE mới'],
       ['ho-so', 'Building a portfolio: public repo with a hardened pipeline and write-ups', 'Xây hồ sơ: repo công khai có pipeline đã siết và bài viết', 'Repo mẫu có badge Scorecard · Quy tắc Semgrep tự viết · Bài viết phân tích một sự cố chuỗi cung ứng'],
     ]],
-  ]),
+  ])),
 };

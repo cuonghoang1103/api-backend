@@ -2074,3 +2074,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** JWT giả ghép lúc chạy `['eyJ…','eyJ…','invalid'].join('.')`; `JWT_SECRET="$(openssl rand -hex 32)"`; `SCRAPE_TOKEN=…` một lần + `Bearer $SCRAPE_TOKEN` (cùng cách vá sdn302-lab-2). Sửa cả `out/` + `chay/…/khoi-dau` của làn để ghép lại không mất và khối khởi đầu vẫn khớp từng byte. Không thêm ignore.
 - **Ảnh hưởng:** không — chặn trước khi commit.
 - **Bài học:** brief soạn lab nên dặn: giá trị bí mật mẫu luôn qua biến môi trường/biến shell, không viết thẳng sau `Bearer`/`token:`; chạy gitleaks với `--config .gitleaks.toml` (chạy không cấu hình thì báo nhầm hàng chục chỗ đã được miễn).
+
+## 12/12/2026 — deploy ảnh chia sẻ OG hỏng ở `next build`: "Failed to parse URL from /_next/static/media/og-bia-pixel….jpg"
+- **Triệu chứng:** deploy-nha 091f5bb1d: build frontend ở máy nhà exit 1, "Error occurred prerendering page /twitter-image … TypeError: Failed to parse URL". Production không đổi (dừng trước bước tráo).
+- **Nguyên nhân:** `frontend/src/app/opengraph-image.tsx` đọc ảnh bằng `fetch(new URL('./og-bia-pixel.jpg', import.meta.url))`. `twitter-image.tsx` re-export `runtime` ⇒ Next không nhận (phải là literal) ⇒ route chạy nodejs và bị PRERENDER lúc build, khi đó import.meta.url ra đường tương đối ⇒ fetch ném. `next dev` không prerender nên chạy thử ở máy vẫn xanh.
+- **Cách sửa:** ảnh chuyển sang `public/og/og-bia-pixel.jpg`, đọc bằng `readFile(process.cwd()/public/…)` với `runtime = 'nodejs'`; `twitter-image.tsx` khai `runtime` literal (commit 0889585a4). Kiểm: `npm run build` + `next start` ⇒ /opengraph-image và /twitter-image 200 image/jpeg.
+- **Ảnh hưởng:** mất ~12 phút một lượt deploy; không ảnh hưởng người dùng.
+- **Bài học:** route ảnh OG/metadata phải thử bằng `npm run build` (không phải `next dev`) — dev không prerender. Đúng luật CLAUDE.md: "build là nguồn sự thật". Cảnh báo "can't recognize the exported `runtime`" là lỗi thật, không phải tiếng ồn.

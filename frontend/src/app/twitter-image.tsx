@@ -1,6 +1,5 @@
-// Twitter card image — Twitter caches these independently from
-// Open Graph, but we want the same visual. We re-export the OG
-// image component so both share one render path. The runtime
-// stays 'edge' so the image is generated at the CDN edge, close
-// to the scraper.
-export { default, size, contentType, runtime, alt } from './opengraph-image'
+// Twitter/X card image — dùng chung ảnh với Open Graph (./opengraph-image.tsx).
+// `runtime` PHẢI là chuỗi literal ngay tại tệp này: Next không đọc được giá trị
+// re-export (cảnh báo "can't recognize the exported `runtime` field").
+export { default, size, contentType, alt } from './opengraph-image'
+export const runtime = 'nodejs'

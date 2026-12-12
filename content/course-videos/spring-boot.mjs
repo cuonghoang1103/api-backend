@@ -122,7 +122,8 @@ export default {
     'sb-12-3-cors-spring': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-03-cors-spring-7324c07e.mp4' }, defaultVideoTrack: 'VI'},
     'sb-15-2-micrometer-prometheus': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-02-micrometer-prometheus-26135515.mp4' }, defaultVideoTrack: 'VI'},
     'sb-9-6-phan-quyen-role': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-06-phan-quyen-role-94aa7ee8.mp4' }, defaultVideoTrack: 'VI'},
-    'sb-14-2-scheduled': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-02-scheduled-c5370cdd.mp4' }, defaultVideoTrack: 'VI' },
-    'sb-14-5-rabbitmq': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-05-rabbitmq-e8ef1fe2.mp4' }, defaultVideoTrack: 'VI' },
+    'sb-14-2-scheduled': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-02-scheduled-c5370cdd.mp4' }, defaultVideoTrack: 'VI'},
+    'sb-14-5-rabbitmq': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-05-rabbitmq-e8ef1fe2.mp4' }, defaultVideoTrack: 'VI'},
+    'sb-2-5-virtual-threads': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-05-virtual-threads-55d2e882.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

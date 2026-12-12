@@ -1105,11 +1105,8 @@ export default {
               "text": "Delete any erroneous data.|||Xóa mọi dữ liệu bị lỗi."
             }
           ],
-          "correctIndexes": [
-            0,
-            3
-          ],
-          "explanation": "<div class=\"ml-vi\"><p>⚠️ <b>Đáp án các đề cũ không thống nhất</b> (2 đề: <i>Manipulate data or alter its interpretation. + Delete any erroneous data.</i>; 1 đề: <i>Manipulate data or alter its interpretation. + Aggregate data together.</i>; 1 đề: <i>Aggregate data together. + Manipulate data or alter its interpretation.</i>). Ở đây chọn theo nội dung khoá học; đi thi nếu gặp, ưu tiên đáp án này nhưng nhớ cả phương án kia.</p></div><div class=\"ml-en\"><p>⚠️ Past answer keys disagree (2 papers: <i>Manipulate data or alter its interpretation. + Delete any erroneous data.</i>; 1 papers: <i>Manipulate data or alter its interpretation. + Aggregate data together.</i>; 1 papers: <i>Aggregate data together. + Manipulate data or alter its interpretation.</i>). The answer here follows the course content.</p></div><div class=\"ml-en\"><p>Directly manipulating data/interpretation is clearly unethical, and indiscriminately deleting &quot;erroneous&quot; data without proper justification is a subtle but well-known unethical practice often used to hide inconvenient data points.</p></div><div class=\"ml-vi\"><p>Thao túng dữ liệu/cách diễn giải trực tiếp rõ ràng là phi đạo đức, và việc xóa dữ liệu &quot;lỗi&quot; một cách tùy tiện mà không có lý giải hợp lý là một thực hành phi đạo đức tinh vi nhưng nổi tiếng, thường dùng để che giấu điểm dữ liệu bất lợi.</p></div>"
+          "correctIndexes": [0, 1],
+          "explanation": "<div class=\"ml-en\"><p>⚠️ Old papers disagree on the second answer (Delete erroneous data vs Aggregate data). Counting all 12 papers, <b>Aggregate</b> wins 3–2, so the key is <b>A + B</b>. Manipulating data or its interpretation is directly unethical; aggregating datasets can re-identify people who were anonymous. Deleting data that is truly erroneous is normal data cleaning. If you see this in the exam: Manipulate + Aggregate.</p></div><div class=\"ml-vi\"><p>⚠️ Các đề cũ lệch nhau ở đáp án thứ hai (Xoá dữ liệu sai vs Gộp dữ liệu). Đếm cả 12 đề thì <b>Aggregate</b> thắng 3–2, nên đáp án là <b>A + B</b>. Thao túng dữ liệu/cách diễn giải là phi đạo đức trực tiếp; gộp các tập dữ liệu có thể làm lộ danh tính người đã ẩn danh. Xoá dữ liệu thật sự sai là làm sạch dữ liệu bình thường. Đi thi gặp câu này: chọn Manipulate + Aggregate.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -1661,10 +1658,8 @@ export default {
               "text": "They have a greater obligation to answer questions.|||Họ có nghĩa vụ lớn hơn phải trả lời câu hỏi."
             }
           ],
-          "correctIndexes": [
-            1
-          ],
-          "explanation": "<div class=\"ml-vi\"><p>⚠️ <b>Đáp án các đề cũ không thống nhất</b> (2 đề: <i>They are more likely to be candid and give forthright responses.</i>; 1 đề: <i>They may have more institutional knowledge about a subject than managers.</i>). Ở đây chọn theo nội dung khoá học; đi thi nếu gặp, ưu tiên đáp án này nhưng nhớ cả phương án kia.</p></div><div class=\"ml-en\"><p>⚠️ Past answer keys disagree (2 papers: <i>They are more likely to be candid and give forthright responses.</i>; 1 papers: <i>They may have more institutional knowledge about a subject than managers.</i>). The answer here follows the course content.</p></div><div class=\"ml-en\"><p>Ground-level staff often have more direct, practical institutional knowledge about how processes actually work day-to-day than managers do.</p></div><div class=\"ml-vi\"><p>Nhân viên cấp cơ sở thường có kiến thức thể chế trực tiếp, thực tế hơn về cách quy trình thực sự vận hành hàng ngày so với quản lý.</p></div>"
+          "correctIndexes": [0],
+          "explanation": "<div class=\"ml-en\"><p>⚠️ Old papers disagree. Counting all 12 papers, <b>\"more likely to be candid\"</b> wins 3–1. Ground-level staff worry less about the political/managerial impact of their answers, so they tend to answer more frankly than managers who may filter. Key: <b>A</b>.</p></div><div class=\"ml-vi\"><p>⚠️ Các đề cũ lệch nhau. Đếm cả 12 đề thì <b>\"thẳng thắn hơn (candid)\"</b> thắng 3–1. Nhân viên cấp thực thi ít bận tâm hệ quả chính trị/quản lý của câu trả lời nên thường nói thật hơn quản lý (người hay \"lọc\" câu trả lời). Đáp án: <b>A</b>.</p></div>"
         },
         {
           "kind": "MCQ",

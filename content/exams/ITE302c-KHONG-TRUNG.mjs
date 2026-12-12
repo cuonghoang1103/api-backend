@@ -61,10 +61,8 @@ export default {
               "text": "Provide a large, unrestricted text box where users can enter their thoughts at length.|||Đưa ra một ô văn bản lớn, không giới hạn để người dùng viết suy nghĩ dài."
             }
           ],
-          "correctIndexes": [
-            0
-          ],
-          "explanation": "<div class=\"ml-en\"><p>A series of guided open questions with short-answer fields balances structure (easy to analyze/aggregate) with enough openness to capture useful, specific feedback — more effective than a single unrestricted box or overly rigid yes/no format.</p></div><div class=\"ml-vi\"><p>Một loạt câu hỏi mở có định hướng với ô trả lời ngắn cân bằng giữa tính có cấu trúc (dễ phân tích/tổng hợp) và đủ độ mở để thu được phản hồi hữu ích, cụ thể — hiệu quả hơn một ô văn bản không giới hạn hoặc định dạng có/không quá cứng nhắc.</p></div>"
+          "correctIndexes": [3],
+          "explanation": "<div class=\"ml-en\"><p>Same question as one in the duplicate set (seen in 3 papers, all keyed the same): for nuanced, explanation-seeking feedback about AI products, a <b>large, unrestricted text box</b> captures the most detailed, useful input. Key: <b>D</b>.</p></div><div class=\"ml-vi\"><p>Câu này giống hệt một câu trong bộ câu trùng (xuất hiện ở 3 đề, cùng một đáp án): muốn thu phản hồi chi tiết về lời giải thích của AI thì <b>ô văn bản lớn, không giới hạn</b> thu được nhiều thông tin hữu ích nhất. Đáp án: <b>D</b>.</p></div>"
         },
         {
           "kind": "MCQ",
@@ -2204,10 +2202,8 @@ export default {
               "text": "groups|||các nhóm"
             }
           ],
-          "correctIndexes": [
-            2
-          ],
-          "explanation": "<div class=\"ml-en\"><p>The famous Strava heatmap incident revealed sensitive location patterns of certain individuals (e.g. military personnel) even though the data was aggregated/protected.</p></div><div class=\"ml-vi\"><p>Sự cố bản đồ nhiệt Strava nổi tiếng đã tiết lộ các khuôn mẫu vị trí nhạy cảm của một số cá nhân cụ thể (ví dụ: quân nhân) dù dữ liệu đã được tổng hợp/bảo vệ.</p></div>"
+          "correctIndexes": [3],
+          "explanation": "<div class=\"ml-en\"><p>The Strava heatmap showed that even when each individual is protected, aggregate data can reveal information about a <b>group</b> — e.g. the locations and routines of soldiers at secret military bases. Differential privacy protects individuals, not groups. Key: <b>D. groups</b>.</p></div><div class=\"ml-vi\"><p>Bản đồ nhiệt Strava cho thấy dù từng cá nhân được bảo vệ, dữ liệu tổng hợp vẫn lộ thông tin về cả một <b>nhóm</b> — ví dụ vị trí và lịch sinh hoạt của lính ở căn cứ quân sự bí mật. Differential privacy bảo vệ cá nhân, không bảo vệ nhóm. Đáp án: <b>D. groups</b>.</p></div>"
         },
         {
           "kind": "MCQ",

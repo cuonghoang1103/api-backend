@@ -128,5 +128,7 @@ export default {
     // Ôn tập & thi
     "prf192-on-tap-cuoi-ky": { yt: "87SH2Cn0s9A", credit: "Bro Code — C Programming Full Course for free ⚙️", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/14-nang-cao-4-du-an-c/14-02-on-tap-cuoi-ky-933727b4.mp4' }, defaultVideoTrack: 'VI'},
     "prf192-final-exam-pe": { yt: "U2K_bTN0eZ0", credit: "BillBird — C Programming Practice (Fall 2023) - 7.01 - Arrays (One Dimensional)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/15-cac-bai-thi/15-01-thi-thuc-hanh-pe-9ac5ccec.mp4' }, defaultVideoTrack: 'VI'},
+    'prf192-tai-lieu-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-05-tai-lieu-cong-cu-nop-bai-6fc9f09d.mp4' }, defaultVideoTrack: 'VI' },
+    'prf192-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-04-chuan-dau-ra-lo-trinh-e4dbcbbc.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

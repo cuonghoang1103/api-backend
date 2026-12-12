@@ -84,5 +84,6 @@ export default {
     'netdev-14-6-lan-nha-ky-tuc-xa': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/14-mang-thuc-chien/14-06-lan-nha-ky-tuc-xa-7b181d7a.mp4' }, defaultVideoTrack: 'VI'},
     'netdev-14-7-lab-mang-thuc-chien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/14-mang-thuc-chien/14-07-lab-mang-thuc-chien-6c16e288.mp4' }, defaultVideoTrack: 'VI'},
     'netdev-14-6b-toc-do-mang-nha': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/14-mang-thuc-chien/14-06b-toc-do-mang-nha-07640e8f.mp4' }, defaultVideoTrack: 'VI'},
+    'netdev-11-4b-loi-mang-trong-log': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/networking-for-developers/11-cong-cu-va-chan-doan/11-04b-loi-mang-trong-log-52949a61.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

@@ -236,7 +236,7 @@ ${RUN('62-xau', 'node kiem-noi.mjs 62-xau.txt --mode=demo', NOTE_RUN(en))}
 <thead><tr><th>${en ? 'Part' : 'Phần'}</th><th>${en ? 'Purpose' : 'Để làm gì'}</th><th>${en ? 'Say' : 'Câu mẫu'}</th></tr></thead>
 <tbody>
 <tr><td>1. ${en ? 'Opening' : 'Mở đầu'}</td><td>${en ? 'Goal and length, so they know what to watch' : 'Mục tiêu và thời lượng, để họ biết cần xem gì'}</td><td><em>Today I’ll show you the reservation feature from Sprint 6. It takes about five minutes.</em></td></tr>
-<tr><td>2. ${en ? 'Context' : 'Bối cảnh'}</td><td>${en ? 'Link to the requirement; say the data is fake' : 'Nối với yêu cầu; nói rõ dữ liệu là giả'}</td><td><em>This covers stories LAB-310 to LAB-315. All the data here is test data.</em></td></tr>
+<tr><td>2. ${en ? 'Context' : 'Bối cảnh'}</td><td>${en ? 'Link to the requirement; say the data is fake' : 'Nối với yêu cầu; nói rõ dữ liệu là giả'}</td><td><em>This covers stories LAB-310 to LAB-314. All the data here is test data.</em></td></tr>
 <tr><td>3. ${en ? 'Story' : 'Câu chuyện'}</td><td>${en ? 'A real user doing a real task' : 'Một người dùng thật làm một việc thật'}</td><td><em>Let me log in as a student who needs an oscilloscope on Thursday.</em></td></tr>
 <tr><td>4. ${en ? 'Walkthrough' : 'Dẫn từng bước'}</td><td>${en ? 'Do + say + point to the result' : 'Làm + nói + chỉ vào kết quả'}</td><td><em>I’ll click Save. As you can see, the status is Pending.</em></td></tr>
 <tr><td>5. ${en ? 'Wrap-up' : 'Tổng kết'}</td><td>${en ? 'What is done, what is not, next steps' : 'Đã xong gì, chưa xong gì, bước tiếp'}</td><td><em>To sum up… Two things are not in this sprint… Next steps: we’ll deploy on Friday.</em></td></tr>
@@ -717,8 +717,8 @@ ${bangNghe([
 
 <h3>${en ? 'Task A — Stand-up (60 seconds)' : 'Bài A — Standup (60 giây)'}</h3>
 <p>${en
-    ? 'Monday 30 November, Sprint 6 day 8. On Friday you opened the PR for LAB-315 (no-show release); Tuan left three review comments and you fixed two this morning; the third is about the time zone of the job. Q-007 is now closed, so LAB-322 (settings screen) can start. UAT starts today: if Priya’s team reports a bug, it comes first. Write keywords only (no full script), record, run <code>nghe.py</code> and <code>kiem-noi.mjs --sec=…</code>.'
-    : 'Thứ Hai 30/11, ngày 8 của Sprint 6. Thứ Sáu bạn đã mở PR cho LAB-315 (tự huỷ khi không đến lấy); Tuan để lại ba góp ý review, sáng nay bạn sửa xong hai; góp ý thứ ba về múi giờ của job. Q-007 đã đóng nên LAB-322 (màn hình cài đặt) bắt đầu được. Hôm nay UAT bắt đầu: đội của Priya báo lỗi thì lỗi được ưu tiên. Chỉ ghi từ khoá (không viết cả bài), ghi âm, chạy <code>nghe.py</code> và <code>kiem-noi.mjs --sec=…</code>.'}</p>
+    ? 'Monday 30 November, Sprint 7 day 6. On Friday you opened the PR for LAB-315 (no-show release); Tuan left three review comments and you fixed two this morning; the third is about the time zone of the job. Q-007 is now closed, so LAB-322 (settings screen) can start. UAT starts today: if Priya’s team reports a bug, it comes first. Write keywords only (no full script), record, run <code>nghe.py</code> and <code>kiem-noi.mjs --sec=…</code>.'
+    : 'Thứ Hai 30/11, ngày 6 của Sprint 7. Thứ Sáu bạn đã mở PR cho LAB-315 (tự huỷ khi không đến lấy); Tuan để lại ba góp ý review, sáng nay bạn sửa xong hai; góp ý thứ ba về múi giờ của job. Q-007 đã đóng nên LAB-322 (màn hình cài đặt) bắt đầu được. Hôm nay UAT bắt đầu: đội của Priya báo lỗi thì lỗi được ưu tiên. Chỉ ghi từ khoá (không viết cả bài), ghi âm, chạy <code>nghe.py</code> và <code>kiem-noi.mjs --sec=…</code>.'}</p>
 <details><summary>${en ? 'Model answer (real checker output)' : 'Đáp án gợi ý (kèm output thật của công cụ)'}</summary>
 ${E('65-a-dapan.txt')}
 ${RUN('65-a-dapan', 'node kiem-noi.mjs 65-a-dapan.txt', NOTE_RUN(en))}

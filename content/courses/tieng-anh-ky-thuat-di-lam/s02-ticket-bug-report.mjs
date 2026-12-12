@@ -536,7 +536,7 @@ ${tuVung(en ? [
 <p>${en ? 'Ticket LAB-236: "Loan form: a period of 7 days is rejected". Write the comment for each moment:' : 'Ticket LAB-236: "Loan form: a period of 7 days is rejected". Viết bình luận cho từng thời điểm:'}</p>
 <ol>
 <li>${en ? 'Mon 09:30 — you start and can reproduce it.' : 'Thứ Hai 09:30 — bạn bắt đầu và tái hiện được.'}</li>
-<li>${en ? 'Mon 11:00 — the spec says "up to 7 days" but you are not sure if 7 is included; you need the BA (@Mai) to confirm.' : 'Thứ Hai 11:00 — spec ghi "up to 7 days" nhưng bạn không chắc 7 có được tính; cần BA (@Mai) xác nhận.'}</li>
+<li>${en ? 'Mon 11:00 — spec 4.3.3 says "MUST NOT exceed 7 days", but the code rejects 7; you need the BA (@Mai) to confirm before you change it.' : 'Thứ Hai 11:00 — spec 4.3.3 ghi "MUST NOT exceed 7 days" nhưng code lại chặn 7 ngày; cần BA (@Mai) xác nhận trước khi sửa.'}</li>
 <li>${en ? 'Mon 15:00 — Mai confirmed 7 is allowed; PR #47 is open, you tested 6, 7 and 8 days.' : 'Thứ Hai 15:00 — Mai xác nhận 7 được phép; PR #47 đã mở, bạn đã test 6, 7 và 8 ngày.'}</li>
 <li>${en ? 'Tue — QA reopens: the UI date picker still blocks day 7 (only the API was fixed).' : 'Thứ Ba — QA mở lại: ô chọn ngày trên giao diện vẫn chặn ngày thứ 7 (mới sửa API).'}</li>
 </ol>
@@ -544,8 +544,8 @@ ${tuVung(en ? [
 ${mau(`
 1. Started. I can reproduce it locally: days=6 creates a loan, days=7 returns 400
    "Loan period must be between 1 and 7 days." ETA: today 17:00 ICT.
-2. Blocked: spec 4.3.3 says "up to 7 days". @Mai could you confirm that 7 days is
-   allowed (inclusive)? We assume yes, because the error message says "between 1 and 7".
+2. Blocked: spec 4.3.3 says "MUST NOT exceed 7 days". @Mai could you confirm that
+   exactly 7 days is allowed? We assume yes, because the error message says "between 1 and 7".
    Meanwhile I am preparing the test cases.
 3. Mai confirmed 7 is allowed (comment above). PR #47 is ready for review.
    Change: the check is now 1 <= days <= 7.

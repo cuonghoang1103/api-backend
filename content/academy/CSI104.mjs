@@ -716,7 +716,7 @@ ${thuNgay('vi', 'cpu', 'sum', 'Chu trình nạp → giải mã → thực thi b�
 </div>
 <p>As you go <strong>down</strong> the stack: bigger and cheaper, but slower. As you go <strong>up</strong>: faster, but tinier and pricier. The CPU always wants data at the top; the system's job is to keep the useful bits up there.</p>
 <h3>Cache — the clever shortcut</h3>
-<p>RAM is thousands of times slower than the CPU. If the CPU waited for RAM every time, it would sit idle most of the day. <strong>Cache</strong> is a small, very fast memory that keeps a copy of recently and frequently used data. Thanks to <em>locality</em> (programs reuse the same data and nearby data), the cache answers most requests instantly.</p>
+<p>RAM is hundreds of times slower than the CPU: one trip to DRAM takes about 100 ns — a few hundred CPU clock cycles. If the CPU waited for RAM every time, it would sit idle most of the time. <strong>Cache</strong> is a small, very fast memory that keeps a copy of recently and frequently used data. Thanks to <em>locality</em> (programs reuse the same data and nearby data), the cache answers most requests instantly.</p>
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">Ask</div><div class="lz-t">CPU needs data</div><div class="lz-d">Check cache first</div></div>
   <div class="lz-step"><div class="lz-k">Hit</div><div class="lz-t">Found in cache</div><div class="lz-d">Answer in ~1 ns</div></div>
@@ -743,7 +743,7 @@ ${thuNgay('en', 'cache', 'sequential', 'A cache keeps recently used blocks close
 </div>
 <p>Càng đi <strong>xuống</strong>: lớn hơn, rẻ hơn, nhưng chậm hơn. Càng đi <strong>lên</strong>: nhanh hơn, nhưng nhỏ và đắt hơn. CPU luôn muốn dữ liệu ở tầng trên; việc của hệ thống là giữ những bit hữu ích ở đó.</p>
 <h3>Cache — lối tắt thông minh</h3>
-<p>RAM chậm hơn CPU hàng nghìn lần. Nếu CPU chờ RAM mỗi lần, nó sẽ ngồi không gần cả ngày. <strong>Cache</strong> là bộ nhớ nhỏ, rất nhanh, giữ bản sao dữ liệu vừa và hay dùng. Nhờ <em>tính cục bộ (locality)</em> (chương trình dùng lại cùng dữ liệu và dữ liệu lân cận), cache trả lời hầu hết yêu cầu tức thì.</p>
+<p>RAM chậm hơn CPU hàng trăm lần: một lần truy cập DRAM mất khoảng 100 ns — tức vài trăm chu kỳ xung nhịp CPU. Nếu CPU chờ RAM mỗi lần, nó sẽ ngồi không phần lớn thời gian. <strong>Cache</strong> là bộ nhớ nhỏ, rất nhanh, giữ bản sao dữ liệu vừa và hay dùng. Nhờ <em>tính cục bộ (locality)</em> (chương trình dùng lại cùng dữ liệu và dữ liệu lân cận), cache trả lời hầu hết yêu cầu tức thì.</p>
 <div class="lz-flow">
   <div class="lz-step"><div class="lz-k">Hỏi</div><div class="lz-t">CPU cần dữ liệu</div><div class="lz-d">Kiểm cache trước</div></div>
   <div class="lz-step"><div class="lz-k">Trúng</div><div class="lz-t">Có trong cache</div><div class="lz-d">Trả lời trong ~1 ns</div></div>

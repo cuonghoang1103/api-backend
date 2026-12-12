@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 12/12/2026 — CSI104 bài 1.4 (và tập csi-1-4) nói "RAM chậm hơn CPU hàng nghìn lần"
+- **Triệu chứng:** bài web `csi104-1-4-memory-hierarchy` (khoá introduction-to-computer-science) và lời giảng + thẻ chữ của tập `csi-1-4` khẳng định RAM chậm hơn CPU "hàng nghìn lần / thousands of times", CPU "ngồi không gần cả ngày".
+- **Nguyên nhân:** `content/academy/CSI104.mjs:719` (EN) và `:746` (VI) phóng đại; tập video chép nguyên câu (`src/bai/csi-1-4/kichban.ts:96`, `canh.tsx:278`). Thực tế một lần truy cập DRAM ~100 ns ≈ vài trăm chu kỳ CPU (3–4 GHz) ⇒ "hàng trăm lần".
+- **Cách sửa:** sửa EN+VI thành "hundreds of times… ~100 ns, a few hundred CPU clock cycles / hàng trăm lần… vài trăm chu kỳ"; tập csi-1-4 (chưa lồng giọng) sửa câu thoại + thẻ chữ ở cả `~/Documents/video-bai-giang/src/bai/csi-1-4` và bản `agy-k-csi/xong` (md5 khớp).
+- **Ảnh hưởng:** người học mang con số sai một bậc độ lớn vào câu hỏi trắc nghiệm/phỏng vấn về phân cấp bộ nhớ; video chưa lồng nên chưa phải làm lại.
+- **Bài học:** con số so sánh (×100, ×1000) trong bài nhập môn phải kèm đơn vị đo được (ns, chu kỳ) để người soát đối chiếu ngay; câu thoại video chép từ web thì sửa web là phải rà cả tập video cùng bài.
+
 ### 12/12/2026 — ~120 video máy nhà đã lên R2 từ 30/11 mà Mac không biết ⇒ không ai gắn web, mục A của kiem-video-web giấu chúng
 - **Triệu chứng:** đọc thông tin tập từ linux-nha thì mục A ("lên R2 mà chưa gắn web") tăng 325 → 434 tập; ví dụ introduction-to-computer-science 34 tập (web chỉ 6/132 bài có video), statistics-and-probability 21 (17/146), oop-with-java-lab 20 (8/56), software-development-project 11, discrete-mathematics 10. Thêm 5 tập G (render xong ở nhà, chưa R2).
 - **Nguyên nhân:** `r2-nha` đẩy R2 và ghi `r2Url` vào `thong-tin.json` TRÊN NHÀ; chỉ `scratchpad/dong-bo-linux.sh` (bước 6) kéo thông tin đó về `~/Videos/…` trên Mac, mà nó chết khi Mac khởi động lại 30/11 07:59 (khởi động tay bằng nohup, không có launchd) ⇒ 110 thư mục tập không có trên Mac + 11 tập Mac thiếu `r2Url`; `xuat/tu-day-r2.mjs` và `gan-web` chỉ nhìn Mac nên báo "không có tập sót". Thêm nữa: bản sao hàng đợi trên Mac vẫn bị phiên khác ghi lại (mtime 21:09 hôm nay) dù nội dung đứng từ 30/11 ⇒ ngày sửa tệp không phải dấu hiệu tươi.

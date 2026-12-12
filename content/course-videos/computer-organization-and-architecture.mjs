@@ -36,8 +36,8 @@ export default {
 
     /* ---- Bổ sung: các bài "Slide by slide" + phần mở đầu/ôn thi ---- */
     // Section 0 — Introduction & Study Guide
-    "cea201-chuan-dau-ra": { yt: "aa6YISbAJEA", credit: "Branch Education — The Incredible Evolution of Computers" },
-    "cea201-tai-lieu": { yt: "1Zo8ZE0r_bo", credit: "THE IT CHANNEL — Architecture and Programming with Marie Simulator - A Short Tutorial (part 1/3)!" },
+    "cea201-chuan-dau-ra": { yt: "aa6YISbAJEA", credit: "Branch Education — The Incredible Evolution of Computers", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-10-clo-d3342330.mp4' }, defaultVideoTrack: 'VI'},
+    "cea201-tai-lieu": { yt: "1Zo8ZE0r_bo", credit: "THE IT CHANNEL — Architecture and Programming with Marie Simulator - A Short Tutorial (part 1/3)!", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/00-gioi-thieu-mon-hoc/00-04-tai-lieu-simulator-cach-hoc-3d9c4354.mp4' }, defaultVideoTrack: 'VI'},
     // Chapter 1 — Introduction
     "cea201-1-0a-slides-organization-architecture": { yt: "j8NnE1YeSN0", credit: "Gate Smashers — L-1.2: Von Neumann's Architecture | Stored Memory Concept in Computer Architecture", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-01-slide-kien-truc-to-chuc-may-ias-6e7790d1.mp4' }, defaultVideoTrack: 'VI'},
     "cea201-1-0b-slides-moore-intel-arm": { yt: "dX9CGRZwD-w", credit: "Branch Education — How are Microchips Made? 🖥️🛠️ CPU Manufacturing Process Steps", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-02-slide-moore-intel-nhung-arm-3fe363e0.mp4' }, defaultVideoTrack: 'VI'},

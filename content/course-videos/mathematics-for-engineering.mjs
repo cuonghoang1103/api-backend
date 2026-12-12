@@ -9,8 +9,8 @@ export default {
   lessons: {
     "mae101-gioi-thieu": { yt: "WUvTyaaNkzM", credit: "3Blue1Brown — The essence of calculus", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mathematics-for-engineering/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-ban-do-mon-05f9b69b.mp4' }, defaultVideoTrack: 'VI'},
     "mae101-dieu-kien-qua-mon": { yt: "jJxjFv_IqM4", credit: "The Math Sorcerer — Six Things That Will Get You An A in Calculus" },
-    "mae101-chuan-dau-ra": { yt: "kjBOesZCoqc", credit: "3Blue1Brown — Essence of linear algebra preview" },
-    "mae101-tai-lieu": { yt: "N0NOm4kWKy4", credit: "The Math Sorcerer — How To Self-Study Calculus FAST (From Zero)" },
+    "mae101-chuan-dau-ra": { yt: "kjBOesZCoqc", credit: "3Blue1Brown — Essence of linear algebra preview", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mathematics-for-engineering/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-1706c577.mp4' }, defaultVideoTrack: 'VI'},
+    "mae101-tai-lieu": { yt: "N0NOm4kWKy4", credit: "The Math Sorcerer — How To Self-Study Calculus FAST (From Zero)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mathematics-for-engineering/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cong-cu-cach-hoc-3053769f.mp4' }, defaultVideoTrack: 'VI'},
     "mae101-1-0-slides-gioi-han": { yt: "kfF40MiS7zA", credit: "3Blue1Brown — Limits, L'Hôpital's rule, and epsilon delta definitions | Chapter 7, Essence of calculus", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mathematics-for-engineering/01-gioi-han/01-01-slide-gioi-han-e561b87c.mp4' }, defaultVideoTrack: 'VI'},
     "mae101-1-1-gioi-han": { yt: "riXcZT2ICjA", credit: "Khan Academy — Introduction to limits | Limits | Differential Calculus | Khan Academy", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mathematics-for-engineering/01-gioi-han/01-02-gioi-han-c6915096.mp4' }, defaultVideoTrack: 'VI'},
     "mae101-1-2-tinh-gioi-han": { yt: "fOrOeZA-vdY", credit: "The Organic Chemistry Tutor — Evaluating Limits By Factoring", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mathematics-for-engineering/01-gioi-han/01-03-tinh-gioi-han-16ddaa40.mp4' }, defaultVideoTrack: 'VI'},

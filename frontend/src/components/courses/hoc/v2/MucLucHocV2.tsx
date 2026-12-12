@@ -210,22 +210,34 @@ export function MucLucHocV2({
                     aria-expanded={mo}
                     aria-controls={panelId}
                     onClick={() => toggleSection(section.id)}
-                    className="ct-anim flex min-h-[44px] w-full items-start gap-3 px-4 py-3 text-left transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus"
+                    className={cn(
+                      'ct-anim flex min-h-[52px] w-full items-start gap-3 px-4 py-3.5 text-left transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
+                      mo && 'bg-ct-surface-2',
+                    )}
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'grid h-6 w-6 shrink-0 place-items-center rounded-ct-xs border text-ct-caption tabular-nums',
+                        'mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-ct-sm border text-ct-xs font-semibold tabular-nums',
                         xongChuong
                           ? 'border-transparent bg-ct-success-bg text-ct-success'
-                          : 'border-ct-border-strong text-ct-text-3',
+                          : mo
+                            ? 'border-transparent bg-ct-accent text-white'
+                            : 'border-ct-border-strong text-ct-text-2',
                       )}
                     >
                       {xongChuong ? <Check size={12} /> : soHienThi}
                     </span>
 
-                    <span className="min-w-0 flex-1 line-clamp-2 break-words text-ct-sm font-medium text-ct-text">
-                      {ten}
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      {/* 12/12/2026: chương và bài từng cùng cỡ chữ, cùng màu ⇒ khó phân biệt. Chương: nhãn
+                          "CHƯƠNG n" màu nhấn + tên đậm, đậm màu; bài: chữ nhỏ hơn, nhạt hơn, thụt vào sau một vạch dọc. */}
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ct-accent">
+                        {nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
+                      </span>
+                      <span className="line-clamp-2 break-words text-ct-sm font-semibold leading-snug text-ct-text">
+                        {ten}
+                      </span>
                     </span>
 
                     <span className="mt-0.5 flex shrink-0 items-center gap-1.5 text-ct-xs tabular-nums text-ct-text-3">
@@ -243,7 +255,7 @@ export function MucLucHocV2({
                 </h3>
 
                 {mo && baiChuong.length > 0 && (
-                  <ol id={panelId}>
+                  <ol id={panelId} className="relative pb-1 before:absolute before:bottom-2 before:left-[29px] before:top-0 before:w-px before:bg-ct-border-strong before:content-['']">
                     {baiChuong.map((lesson) => {
                       const dangMo = currentLessonId === lesson.id;
                       const tenBai = giaiMa(pickLang(lesson.title, locale));
@@ -258,7 +270,7 @@ export function MucLucHocV2({
                             aria-current={dangMo ? 'true' : undefined}
                             onClick={() => onChonBai(lesson)}
                             className={cn(
-                              'ct-anim relative flex min-h-[44px] w-full items-start gap-3 py-2.5 pl-[52px] pr-4 text-left text-ct-sm transition-colors duration-[120ms] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
+                              'ct-anim relative flex min-h-[40px] w-full items-start gap-2.5 py-2 pl-[44px] pr-4 text-left text-[13px] leading-snug transition-colors duration-[120ms] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
                               dangMo
                                 ? 'bg-ct-accent-soft font-medium text-ct-text shadow-[inset_3px_0_0_var(--c-accent)]'
                                 : 'hover:bg-ct-surface-2',
@@ -269,7 +281,7 @@ export function MucLucHocV2({
                             <span
                               className={cn(
                                 'min-w-0 flex-1 line-clamp-2 break-words',
-                                dangMo ? 'font-medium text-ct-text' : 'text-ct-text-2',
+                                dangMo ? 'font-semibold text-ct-accent' : 'font-normal text-ct-text-2',
                               )}
                             >
                               {tenBai}

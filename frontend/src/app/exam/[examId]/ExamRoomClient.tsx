@@ -51,6 +51,10 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
   const [exam, setExam] = useState<FullExam | null>(null);
   const [attemptId, setAttemptId] = useState<number | null>(null);
   const [aiAssisted, setAiAssisted] = useState(false);
+  // Đảo thứ tự CÂU (12/12/2026): id câu theo thứ tự hiển thị; null = thứ tự gốc. Đáp án KHÔNG đảo —
+  // nhiều câu có ảnh chụp đề ghi sẵn A/B/C/D. `hoiDao` = đang mở hộp hỏi cho nút nào (false = thi thường, true = CuongMini).
+  const [thuTuCau, setThuTuCau] = useState<number[] | null>(null);
+  const [hoiDao, setHoiDao] = useState<boolean | null>(null);
   const [expiresAt, setExpiresAt] = useState<number | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const startedRef = useRef<number>(Date.now());
@@ -115,9 +119,11 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
   const timeSpentSeconds = () => Math.max(0, Math.floor((Date.now() - startedRef.current) / 1000));
 
   // ── Start / resume ───────────────────────────────────────────────────
-  const start = useCallback(async (withAi = false) => {
+  const start = useCallback(async (withAi = false, dao = false) => {
     try {
-      const r = await examApi.start(examId, withAi ? { aiAssisted: true } : undefined);
+      const opts = { ...(withAi ? { aiAssisted: true } : {}), ...(dao ? { daoThuTu: true } : {}) };
+      const r = await examApi.start(examId, Object.keys(opts).length ? opts : undefined);
+      setThuTuCau(r.data.data.thuTuCau ?? r.data.data.saved?.thuTuCau ?? null);
       setAttemptId(r.data.data.attemptId);
       setExpiresAt(r.data.data.expiresAt ? new Date(r.data.data.expiresAt).getTime() : null);
       setAiAssisted(!!r.data.data.aiAssisted);
@@ -226,6 +232,23 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
     return () => clearTimeout(h);
   }, [phase, attemptId, exam?.kind, answers, codeAnswers, flags, idx]);
 
+  // Danh sách câu theo thứ tự HIỂN THỊ (đã đảo nếu người học chọn). Câu không có trong thứ tự đã lưu
+  // (đề được thêm câu sau khi bắt đầu) xếp cuối. Đáp án vẫn lưu theo questionId nên chấm điểm không đổi.
+  const dsCau = useMemo(() => {
+    if (!exam) return [] as ExamTakingQuestion[];
+    if (!thuTuCau?.length || exam.kind !== 'FE') return exam.questions;
+    const vt = new Map(thuTuCau.map((id, i) => [id, i]));
+    return [...exam.questions].sort((a, b) => (vt.get(a.id) ?? 1e9) - (vt.get(b.id) ?? 1e9));
+  }, [exam, thuTuCau]);
+
+  // Bấm "Bắt đầu thi" / "Bắt đầu thi với CuongMini": lượt MỚI của đề trắc nghiệm ⇒ hỏi có đảo câu không;
+  // tiếp tục lượt dở ⇒ vào thẳng, giữ thứ tự đã chọn lúc đầu.
+  const batDau = (withAi: boolean) => {
+    const dangDo = withAi ? exam?.my?.aiInProgressId : exam?.my?.inProgressId;
+    if (exam?.kind === 'FE' && !dangDo && exam.questions.length > 1) setHoiDao(withAi);
+    else void start(withAi);
+  };
+
   if (phase === 'loading' || !exam) {
     return <div className="min-h-[60vh] flex items-center justify-center text-text-muted">{isVi ? 'Đang tải…' : 'Loading…'}</div>;
   }
@@ -240,6 +263,11 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
   if (phase === 'intro') {
     return (
       <div className="exam-root" data-ml={L}>
+        {hoiDao !== null && (
+          <HoiDaoCau isVi={isVi} soCau={exam.questions.length}
+            onChon={(dao) => { const ai = hoiDao; setHoiDao(null); try { localStorage.setItem('exam.daoThuTu', dao ? '1' : '0'); } catch { /* chế độ riêng tư */ } void start(ai, dao); }}
+            onHuy={() => setHoiDao(null)} />
+        )}
         <div className="max-w-2xl mx-auto px-4 py-10">
           <button onClick={() => router.push('/exam')} className="text-sm text-text-secondary hover:text-text-primary flex items-center gap-1 mb-6">
             <ArrowLeftIcon className="w-4 h-4" /> {isVi ? 'Phòng thi' : 'Exam Room'}
@@ -314,14 +342,14 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
                 {isVi ? `Thi ở ${TEN_PHONG}` : `Take it in ${TEN_PHONG}`}
               </button>
             ) : (
-            <button onClick={() => start(false)}
+            <button onClick={() => batDau(false)}
               className="w-full py-3.5 rounded-xl font-semibold text-white transition-transform active:scale-[.99]"
               style={{ background: 'linear-gradient(135deg, var(--exam-accent), var(--exam-accent-2))' }}>
               {exam.my?.inProgressId ? (isVi ? 'Tiếp tục bài thi' : 'Resume attempt') : (isVi ? 'Bắt đầu thi' : 'Start exam')}
             </button>
             )}
 
-            <button onClick={() => start(true)}
+            <button onClick={() => batDau(true)}
               className="mt-3 w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-white transition-transform active:scale-[.99]"
               style={{ background: 'linear-gradient(135deg,#8b5cf6,#6366f1)' }}>
               <BotIcon className="w-4 h-4" />
@@ -339,7 +367,7 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
   }
 
   // ── Taking / submitting ──────────────────────────────────────────────
-  const q = exam.questions[idx];
+  const q = dsCau[idx];
   const timerCls = remaining <= 60_000 ? 'exam-timer-danger' : remaining <= 300_000 ? 'exam-timer-warn' : 'exam-timer-normal';
 
   const totalQ = exam.questions.length;
@@ -363,7 +391,9 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
             </button>
             <div className="min-w-0">
               <div className="text-sm font-semibold truncate">{pickLang(exam.title, L)}</div>
-              <div className="text-xs text-text-muted">{showProgress ? `${doneCount}/${totalQ} ${isVi ? 'đã làm' : 'done'} · ${progressPct}%` : (exam.peType || '')}</div>
+              <div className="text-xs text-text-muted">{showProgress ? `${doneCount}/${totalQ} ${isVi ? 'đã làm' : 'done'} · ${progressPct}%` : (exam.peType || '')}
+                {exam.kind === 'FE' && thuTuCau && <span className="ml-1.5" title={isVi ? 'Thứ tự câu đã được đảo — đáp án giữ nguyên' : 'Question order shuffled — options unchanged'}>· 🔀 {isVi ? 'Đã đảo câu' : 'Shuffled'}</span>}
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -448,7 +478,7 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
             <div className="exam-card p-4">
               <div className="text-xs font-semibold text-text-secondary mb-3">{isVi ? 'Danh sách câu' : 'Questions'}</div>
               <div className="exam-nav-grid">
-                {exam.questions.map((qq, i) => (
+                {dsCau.map((qq, i) => (
                   <button key={qq.id} className="exam-nav-cell"
                     data-answered={isDone(qq)}
                     data-current={i === idx} data-flagged={flags.has(qq.id)}
@@ -500,6 +530,46 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
 }
 
 // ── Small pieces ───────────────────────────────────────────────────────
+// Hộp hỏi "Đảo thứ tự câu hỏi?" khi bắt đầu lượt mới (12/12/2026). Nút được chọn lần trước được
+// focus sẵn (Enter là đồng ý luôn). Chỉ đảo CÂU — đáp án A/B/C/D giữ nguyên để khớp ảnh chụp đề.
+function HoiDaoCau({ isVi, soCau, onChon, onHuy }: {
+  isVi: boolean; soCau: number; onChon: (dao: boolean) => void; onHuy: () => void;
+}) {
+  const [lanTruoc] = useState(() => { try { return localStorage.getItem('exam.daoThuTu') === '1'; } catch { return false; } });
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onHuy(); };
+    window.addEventListener('keydown', k);
+    return () => window.removeEventListener('keydown', k);
+  }, [onHuy]);
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,.55)' }}
+      onClick={onHuy} role="dialog" aria-modal="true" aria-labelledby="hoi-dao-tieu-de">
+      <div className="exam-card w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="text-3xl mb-2" aria-hidden>🔀</div>
+        <h2 id="hoi-dao-tieu-de" className="text-lg font-bold text-text-primary mb-2">
+          {isVi ? 'Bạn có muốn đảo thứ tự câu hỏi không?' : 'Shuffle the question order?'}
+        </h2>
+        <p className="text-sm text-text-secondary mb-5 leading-relaxed">
+          {isVi
+            ? `${soCau} câu sẽ hiện theo thứ tự ngẫu nhiên — luyện nhớ theo NỘI DUNG câu chứ không theo vị trí. Đáp án A/B/C/D giữ nguyên (khớp ảnh đề), chấm điểm như cũ.`
+            : `The ${soCau} questions appear in random order — you recall by content, not position. Options A/B/C/D stay the same (they match the exam images); scoring is unchanged.`}
+        </p>
+        <div className="flex flex-col sm:flex-row gap-2.5">
+          <button autoFocus={lanTruoc} onClick={() => onChon(true)}
+            className="flex-1 py-3 rounded-xl font-semibold text-white transition-transform active:scale-[.99]"
+            style={{ background: 'linear-gradient(135deg, var(--exam-accent), var(--exam-accent-2))' }}>
+            {isVi ? 'Có, đảo câu' : 'Yes, shuffle'}
+          </button>
+          <button autoFocus={!lanTruoc} onClick={() => onChon(false)}
+            className="flex-1 py-3 rounded-xl font-semibold border border-[var(--border-color)] text-text-primary hover:border-[var(--exam-accent)]">
+            {isVi ? 'Không, giữ nguyên' : 'No, keep order'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-3 text-center">

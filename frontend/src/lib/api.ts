@@ -1864,8 +1864,9 @@ export const examApi = {
   // Taking
   getForTaking: (examId: number) =>
     api.get<{ data: ExamHeader & { questions: ExamTakingQuestion[]; peTaiPea?: string | null } }>(`/exams/${examId}/take`),
-  start: (examId: number, opts?: { aiAssisted?: boolean }) =>
-    api.post<{ data: { attemptId: number; startedAt: string; expiresAt: string | null; resumed: boolean; aiAssisted: boolean; saved?: { answers: Record<string, unknown>; flags: number[]; idx: number } } }>(`/exams/${examId}/attempts`, opts),
+  // daoThuTu (12/12/2026): đảo thứ tự CÂU cho lượt mới; `thuTuCau` = id câu theo thứ tự hiển thị (null = giữ nguyên).
+  start: (examId: number, opts?: { aiAssisted?: boolean; daoThuTu?: boolean }) =>
+    api.post<{ data: { attemptId: number; startedAt: string; expiresAt: string | null; resumed: boolean; aiAssisted: boolean; thuTuCau?: number[] | null; saved?: { answers: Record<string, unknown>; flags: number[]; idx: number; thuTuCau?: number[] | null } } }>(`/exams/${examId}/attempts`, opts),
   // CuongMini — "Hiện đáp án" (không gọi AI) + hỏi AI (không stream, đường lùi).
   aiReveal: (attemptId: number, questionId: number) =>
     api.post<{ data: {

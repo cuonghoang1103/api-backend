@@ -375,7 +375,8 @@ export async function luuTienDo(attemptId: number, userId: number, body: { answe
 export async function baiDaLuu(attemptId: number) {
   const a = await prisma.examAttempt.findUnique({ where: { id: attemptId }, select: { answers: true, progress: true } });
   const p = (a?.progress ?? {}) as Progress;
-  return { answers: (a?.answers ?? {}) as Record<string, unknown>, flags: (p.flags ?? []).map(Number), idx: Number(p.idx) || 0 };
+  const thuTuCau = Array.isArray(p.thuTuCau) ? (p.thuTuCau as unknown[]).map(Number).filter(Number.isInteger) : null; // đảo câu (12/12/2026)
+  return { answers: (a?.answers ?? {}) as Record<string, unknown>, flags: (p.flags ?? []).map(Number), idx: Number(p.idx) || 0, thuTuCau };
 }
 
 /** Chế độ luyện: kiểm MỘT câu ngay (khoá đáp án câu đó, trả đáp án + giải thích). */

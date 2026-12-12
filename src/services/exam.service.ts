@@ -11,6 +11,7 @@
  * explanation, sampleSolution, rubric) are STRIPPED from the taking payload and
  * only returned once an attempt is submitted.
  */
+import { randomInt } from 'node:crypto';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { gradeCode, type PeGradeResult } from './exam.grading.service.js';
@@ -171,7 +172,7 @@ export async function getExamForTaking(examId: number, userId?: number) {
 }
 
 // ── Attempts ──────────────────────────────────────────────────────────
-export async function startAttempt(examId: number, userId: number, aiAssisted = false) {
+export async function startAttempt(examId: number, userId: number, aiAssisted = false, daoThuTu = false) {
   const exam = await prisma.exam.findUnique({ where: { id: examId } });
   if (!exam || !exam.isPublished) throw new AppError('Không tìm thấy đề thi', 404);
 
@@ -205,6 +206,20 @@ export async function startAttempt(examId: number, userId: number, aiAssisted = 
   // CuongMini là phòng ôn tập, KHÔNG tính giờ — expiresAt=null tắt luôn đồng
   // hồ + tự nộp khi hết giờ ở frontend (cả hai đều gate trên `expiresAt &&`).
   const expiresAt = aiAssisted ? null : new Date(now + exam.durationMinutes * 60_000);
+  // Đảo thứ tự CÂU (12/12/2026, người dùng chọn ở hộp hỏi lúc bắt đầu): chỉ đề FE, chỉ thứ tự câu —
+  // đáp án GIỮ NGUYÊN vì nhiều câu có ảnh chụp đề ghi sẵn A/B/C/D. Thứ tự lưu trong `progress.thuTuCau`
+  // nên "Tiếp tục bài thi" ra đúng thứ tự cũ; đáp án vẫn lưu theo questionId nên chấm điểm không đổi.
+  let thuTuCau: number[] | null = null;
+  if (daoThuTu && exam.kind === 'FE') {
+    const qs = await prisma.examQuestion.findMany({
+      where: { examId }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true },
+    });
+    thuTuCau = qs.map((x) => x.id);
+    for (let i = thuTuCau.length - 1; i > 0; i--) { // Fisher–Yates
+      const j = randomInt(i + 1);
+      [thuTuCau[i], thuTuCau[j]] = [thuTuCau[j], thuTuCau[i]];
+    }
+  }
   const created = await prisma.examAttempt.create({
     data: {
       userId, examId, status: 'IN_PROGRESS',
@@ -212,9 +227,10 @@ export async function startAttempt(examId: number, userId: number, aiAssisted = 
       answers: {},
       gradingMode: exam.kind === 'FE' ? 'AUTO' : 'AI',
       aiAssisted,
+      ...(thuTuCau ? { progress: { flags: [], idx: 0, thuTuCau } as object } : {}),
     },
   });
-  return { attemptId: created.id, startedAt: created.startedAt, expiresAt: created.expiresAt, resumed: false, aiAssisted: created.aiAssisted };
+  return { attemptId: created.id, startedAt: created.startedAt, expiresAt: created.expiresAt, resumed: false, aiAssisted: created.aiAssisted, thuTuCau };
 }
 
 /** Load an attempt owned by the user (throws on mismatch). */

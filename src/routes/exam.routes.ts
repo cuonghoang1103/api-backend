@@ -248,7 +248,8 @@ router.get('/:examId/take', authenticate, async (req, res: Response<ApiResponse>
 // CuongMini" (Pro-gated inside startAttempt, not just here).
 router.post('/:examId/attempts', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
-    const data = await examSvc.startAttempt(Number(req.params.examId), req.userId!, req.body?.aiAssisted === true);
+    // { daoThuTu?: true } (12/12/2026): đảo thứ tự CÂU HỎI cho lượt mới (đáp án giữ nguyên — ảnh đề ghi sẵn A/B/C/D).
+    const data = await examSvc.startAttempt(Number(req.params.examId), req.userId!, req.body?.aiAssisted === true, req.body?.daoThuTu === true);
     res.json({ success: true, data });
   } catch (e) { next(e); }
 });

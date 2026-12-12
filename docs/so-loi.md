@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 12/12/2026 — Khoá Tiếng Anh kỹ thuật: giọng chữ gốc đọc lệch từ viết tắt ("Let'ét", "Ill/Im/Id")
+- **Triệu chứng:** các tập tak đã lồng đọc `'` thẳng thành "…ét" và nuốt `’` cong (I’ll ⇒ "Ill", I’m ⇒ "Im", I’d ⇒ "Id").
+- **Nguyên nhân:** làn giọng `GIONG_CHU=goc` đưa nguyên câu `hien` vào F5, không có luật đọc từ viết tắt tiếng Anh; kịch bản tak viết viết tắt ngay trong lời đọc, vd. `linux-nha:~/vbg-dp/src/bai/tak-4-5/kichban.ts:65` (`I\'m going with UTC`), `:183` (`I can\'t`), `:191` (`doesn’t`), `tak-8-5/kichban.ts:266/267/330/340`, `tak-8-3:110/112/290`, `tak-8-1:199`, `tak-4-2:100/135`, `tak-4-1:258`, `tak-3-3:234`.
+- **Cách sửa:** chỉ trên các tập CHƯA lồng (đang chờ trong `hang-giong.txt`: tak-4-1/4-2/4-5/8-1/8-3/8-5 + tak-3-3 cùng lỗi) viết đầy đủ trong `hien` (do not, I am, cannot, I will, I would, it is, does not, should not); chữ trên slide/canh giữ viết tắt. Bản sao trước sửa: `linux-nha:~/vbg-dp/scratchpad/bk-viettat-1212/`. Sở hữu cách (today’s, Accent’s) để nguyên. Mac không có bản tak nào.
+- **Ảnh hưởng:** 16 câu thoại ở 7 tập; các tập tak đã lồng trước đó vẫn mang lỗi (chưa đo, cần nghe thử nếu muốn làm lại).
+- **Bài học:** soạn kịch bản cho làn chữ gốc thì câu tiếng Anh trong `hien` không được viết tắt; nên thêm luật mở viết tắt vào `giong/phienAmBai.ts` (`chuDocGoc`) để không phụ thuộc người soạn.
+
 ### 12/12/2026 — CSI104 bài 1.4 (và tập csi-1-4) nói "RAM chậm hơn CPU hàng nghìn lần"
 - **Triệu chứng:** bài web `csi104-1-4-memory-hierarchy` (khoá introduction-to-computer-science) và lời giảng + thẻ chữ của tập `csi-1-4` khẳng định RAM chậm hơn CPU "hàng nghìn lần / thousands of times", CPU "ngồi không gần cả ngày".
 - **Nguyên nhân:** `content/academy/CSI104.mjs:719` (EN) và `:746` (VI) phóng đại; tập video chép nguyên câu (`src/bai/csi-1-4/kichban.ts:96`, `canh.tsx:278`). Thực tế một lần truy cập DRAM ~100 ns ≈ vài trăm chu kỳ CPU (3–4 GHz) ⇒ "hàng trăm lần".

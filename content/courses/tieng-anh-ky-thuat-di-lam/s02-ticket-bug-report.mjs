@@ -43,6 +43,7 @@ Acceptance criteria
      When I click "Export CSV"
      Then the file contains only the header row.
   3. Given I am signed in as a member (not a lab manager)
+     When I open the Loan history page
      Then the "Export CSV" button is not displayed.
 
 Out of scope
@@ -400,7 +401,7 @@ ${mau(`
 <p><strong>${en ? 'Exercise 2 — severity and priority.' : 'Bài 2 — severity và priority.'}</strong> ${en ? 'Give a severity and a likely priority, with one reason each: (a) passwords are written in plain text to the server log; (b) the footer says "© 2025"; (c) the CSV export fails for months with more than 1,000 loans; (d) the client’s logo is stretched on the login page, demo tomorrow.' : 'Cho severity và priority khả dĩ, mỗi cái một lý do: (a) mật khẩu bị ghi nguyên văn vào log máy chủ; (b) chân trang ghi "© 2025"; (c) export CSV hỏng với tháng có hơn 1.000 phiếu mượn; (d) logo khách bị kéo méo ở trang đăng nhập, mai demo.'}</p>
 <details><summary>${en ? 'Suggested answer' : 'Đáp án gợi ý'}</summary>
 <p>${en
-    ? '(a) Critical / P1 — security, and the log may already be copied elsewhere; report privately. (b) Trivial / P4 — cosmetic, nobody blocked. (c) Major / P2 — a main function fails, but only for large months; workaround: export two half-month filters. (d) Trivial (or Minor) / P1 — cosmetic, but the client sees it tomorrow.'
+    ? '(a) Critical / P1 — security, and the log may already have been copied elsewhere; report privately. (b) Trivial / P4 — cosmetic, nobody blocked. (c) Major / P2 — a main function fails, but only for large months; workaround: export two half-month filters. (d) Trivial (or Minor) / P1 — cosmetic, but the client sees it tomorrow.'
     : '(a) Critical / P1 — bảo mật, và log có thể đã bị chép đi nơi khác; báo kênh riêng. (b) Trivial / P4 — hình thức, không ai bị chặn. (c) Major / P2 — chức năng chính hỏng nhưng chỉ với tháng lớn; cách tạm: export hai nửa tháng. (d) Trivial (hoặc Minor) / P1 — hình thức, nhưng mai khách nhìn thấy.'}</p>
 </details>
 <p><strong>${en ? 'Done when:' : 'Đạt khi:'}</strong> ${en ? 'your steps are imperative and numbered, "Actual" uses the present simple with exact text, and in Exercise 2 you separated severity from priority at least for (a) and (d).' : 'các bước là câu mệnh lệnh có đánh số, "Actual" dùng hiện tại đơn và nguyên văn, và ở Bài 2 bạn tách được severity khỏi priority ít nhất ở (a) và (d).'}</p>
@@ -695,7 +696,7 @@ const DAP_AN_LAB = mau(`
     Expected result: 201 Created — the name has 17 characters (limit: 20).
     Actual result: 400 {"error":"Member name must be at most 20 characters."}
     Frequency: Always (3/3). The same name without diacritics ("Nguyen Thi Phuong") is accepted.
-    Severity / Priority: Major / P2 — most Vietnamese members have diacritics in their names.
+    Severity / Priority: Major / P2 — most Vietnamese names have diacritics.
     Notes: Possible cause: the length is counted in UTF-8 bytes, not characters
     ("Nguyễn Thị Phương" = 17 characters, 23 bytes; "Đỗ Ngọc Hưởng" = 13 characters, 21 bytes, also rejected).
 

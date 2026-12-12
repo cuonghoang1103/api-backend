@@ -275,7 +275,7 @@ ${mau(`
 4. refactor(loans): extract the due-date calculation from LoanService
 5. feat(api)!: rename the days field to periodDays
    (body) BREAKING CHANGE: clients must send "periodDays" instead of "days".
-6. docs(loans): fix a typo in the overdue reminder email     (or style: … for code)
+6. fix(loans): correct a typo in the overdue reminder email
 7. test(loans): cover page 2 and an empty page in the loan list
 8. build(deps): upgrade Spring Boot from 3.3.4 to 3.3.5
 `)}
@@ -554,7 +554,7 @@ ${saiDung([
     ['Wrong.', 'issue: page=-1 returns loans 3–7. Should we return 400 for page < 1?', en ? 'Say what, where, and propose.' : 'Nói cái gì, ở đâu, kèm đề xuất.'],
     ['Why you do this?', 'question: What is the reason for the retry here? I may be missing context.', en ? '"Why you do" is ungrammatical and sounds accusing.' : '"Why you do" sai ngữ pháp và nghe như buộc tội.'],
     ['Change to Map.', 'suggestion: Could we use a Map here? Lookup would be O(1) instead of O(n).', en ? 'Request + reason.' : 'Đề nghị + lý do.'],
-    ['This code is bad.', 'This function does three things; splitting it would make the test easier.', en ? 'About the code, specific, with a benefit.' : 'Về mã, cụ thể, kèm lợi ích.'],
+    ['This code is bad.', 'This function does three things; splitting it would make it easier to test.', en ? 'About the code, specific, with a benefit.' : 'Về mã, cụ thể, kèm lợi ích.'],
     ['You forgot the test.', 'Could we add a test for exactly 7 days? It would protect this fix.', en ? '"We" shares ownership; no blame.' : '"We" chia sẻ trách nhiệm; không đổ lỗi.'],
     ['Sorry for bother you, sorry, maybe this is stupid but…', 'question: Is this called from the mobile app too?', en ? 'Over-apologising hides the point. One "Sorry if I missed it" is enough.' : 'Xin lỗi quá nhiều làm chìm ý chính. Một câu "Sorry if I missed it" là đủ.'],
   ], en)}

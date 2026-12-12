@@ -1844,16 +1844,16 @@ bye</div>
   ].join('\n'),
 };
 
-/* ───────── 7.2 — 🧪 Practice + 🗂 Glossary + 📌 Summary · Arrays of objects the PE way: CRUD, PE Q3, a LAB211 manager ───────── */
+/* ───────── 7.2 — 🧪 Practice + 🗂 Glossary + 📌 Summary · Arrays of objects: CRUD drills, PE question 3, a LAB211 manager ───────── */
 const L_on_ch7 = {
-  title: '7.2 — 🧪 Practice + 🗂 Glossary + 📌 Summary · Arrays of objects the PE way: CRUD, PE Q3, a LAB211 manager|||7.2 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Mảng đối tượng kiểu PE: CRUD, câu 3 PE, quản lý LAB211',
+  title: '7.2 — 🧪 Practice + 🗂 Glossary + 📌 Summary · Arrays of objects: CRUD drills, PE question 3, a LAB211 manager|||7.2 — 🧪 Thực hành + 🗂 Thuật ngữ + 📌 Tóm tắt · Mảng đối tượng: luyện CRUD, câu 3 đề PE, quản lý LAB211',
   slug: 'pro192-on-ch7',
   type: 'VIDEO',
   description: '6 bài tập Chương 7 có lời giải chạy thật trên JDK 8: đủ năm thao tác trên mảng dùng một phần kể cả chèn tại chỉ số (thứ slide không viết), một câu 3 đề PE với interface cho sẵn trên List thô (tìm lớn nhất, sắp xếp hai khoá, xoá tại chỗ), năm cách xoá khi đang lặp được đo thật (bỏ sót, ConcurrentModificationException, lặp ngược, Iterator.remove, removeIf), chương trình Product Manager kiểu LAB211 với ID dạng P000 không trùng chạy với dữ liệu có lỗi, sáu câu đoán output về mảng đối tượng, và báo cáo thống kê trên mảng đa hình; 14 thuật ngữ Anh–Việt; tóm tắt 8 ý.',
   content: [
     bi(`<span class="eyebrow">Chapter 7 · Lesson 7.2 · Practice &amp; review</span>
-<h2>Arrays of objects — the shape of PE question 3 and of every LAB211 program</h2>
-<p class="lead">Lesson 7.A corrected the school's antique shop line by line. Now the exam shapes. In the classic PE, question 3 hands you a class and an interface on a <code>List</code> and asks for three operations — find, sort, remove (Exam Room PE6, PE10, PE14); LAB211's first assignments are a menu over an array or list of your own objects with format and uniqueness rules; the FE asks what an array of objects really contains. Six exercises, each run for real on JDK 8.</p>
+<h2>Arrays of objects — PE question 3, the LAB211 manager and the FE traps</h2>
+<p class="lead">Lesson 7.A corrected the school's antique shop line by line. Now the exam shapes. First, what the PE is <em>not</em>: the real PRO192 PE (14 papers in the Exam Room) is four short questions where you write classes exactly as a UML-style spec says, marked automatically by test cases on what your code prints — none of the 14 papers has a menu or an add / update / delete program (see <a href="/courses/object-oriented-programming/learn?lessonSlug=pro192-final-exam-pe">PE — Practical Exam</a>). Arrays and lists of objects show up in question 3: it hands you a class and a given interface with <code>f1 / f2 / f3</code> on a <code>List</code> — find, sort, remove (Exam Room PE6, PE10, PE14). The CRUD drills below (exercises 1 and 4) are LAB211 practice, not the PE format: LAB211's first assignments are a menu over an array or list of your own objects with format and uniqueness rules; the FE asks what an array of objects really contains. Six exercises, each run for real on JDK 8.</p>
 <table>
 <thead><tr><th>Exercise</th><th>Skill</th><th>Exam link</th></tr></thead>
 <tbody>
@@ -1866,8 +1866,8 @@ const L_on_ch7 = {
 </tbody>
 </table>`,
     `<span class="eyebrow">Chương 7 · Bài 7.2 · Thực hành &amp; ôn tập</span>
-<h2>Mảng đối tượng — hình dạng của câu 3 đề PE và của mọi chương trình LAB211</h2>
-<p class="lead">Bài 7.A đã sửa từng dòng cửa hàng đồ cổ của trường. Giờ là các dạng đề. Trong đề PE kiểu cũ, câu 3 đưa sẵn một lớp và một interface trên <code>List</code> rồi hỏi ba thao tác — tìm, sắp xếp, xoá (Exam Room PE6, PE10, PE14); các bài đầu của LAB211 là một menu trên mảng hoặc danh sách đối tượng của chính bạn, kèm luật định dạng và không trùng; đề FE hỏi một mảng đối tượng thật ra chứa gì. Sáu bài tập, bài nào cũng chạy thật trên JDK 8.</p>
+<h2>Mảng đối tượng — câu 3 đề PE, chương trình quản lý LAB211 và bẫy FE</h2>
+<p class="lead">Bài 7.A đã sửa từng dòng cửa hàng đồ cổ của trường. Giờ là các dạng đề. Trước hết, PE <em>không</em> phải là gì: đề PE PRO192 thật (14 đề trong Phòng thi) là bốn câu ngắn, viết lớp đúng như đặc tả dạng UML, chấm tự động bằng test case so phần chương trình in ra — không đề nào trong 14 đề có menu hay chương trình thêm / sửa / xoá (xem bài <a href="/courses/object-oriented-programming/learn?lessonSlug=pro192-final-exam-pe">PE — Thi thực hành</a>). Mảng và danh sách đối tượng xuất hiện ở câu 3: đề đưa sẵn một lớp và một interface có <code>f1 / f2 / f3</code> trên <code>List</code> — tìm, sắp xếp, xoá (Exam Room PE6, PE10, PE14). Các bài luyện CRUD bên dưới (bài 1 và bài 4) là luyện cho LAB211, không phải dạng đề PE: các bài đầu của LAB211 là một menu trên mảng hoặc danh sách đối tượng của chính bạn, kèm luật định dạng và không trùng; đề FE hỏi một mảng đối tượng thật ra chứa gì. Sáu bài tập, bài nào cũng chạy thật trên JDK 8.</p>
 <table>
 <thead><tr><th>Bài</th><th>Kỹ năng</th><th>Liên hệ đề thi</th></tr></thead>
 <tbody>

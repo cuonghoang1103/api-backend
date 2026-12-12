@@ -5,11 +5,18 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 12/12/2026 — PRO192 bài 7.2 gọi bài luyện CRUD là "Arrays of objects the PE way"
+- **Triệu chứng:** tiêu đề bài `pro192-on-ch7` ghi "Arrays of objects the PE way: CRUD, PE Q3…" / "Mảng đối tượng kiểu PE: CRUD…", và h2 "the shape of PE question 3 and of every LAB211 program" ⇒ người học hiểu đề PE là chương trình CRUD có menu.
+- **Nguyên nhân:** `content/academy/pro192/ch7.mjs:1847–1849` (+ h2/lead ~1855–1870) viết theo giả định cũ "PE = CRUD có menu" — cùng giả định đã sửa ở `pro192-final-exam-pe` (commit 70e4077bd). 14 đề PE thật: 11 đề 4 câu viết lớp theo UML, 3 đề đọc–ghi tệp, chấm test case; không đề nào có menu/CRUD.
+- **Cách sửa:** đổi tiêu đề thành "Arrays of objects: CRUD drills, PE question 3, a LAB211 manager / Mảng đối tượng: luyện CRUD, câu 3 đề PE, quản lý LAB211"; h2 mới; đoạn mở đầu EN+VI nói rõ PE là 4 câu viết lớp theo UML chấm test case (link bài PE), câu 3 là chỗ mảng/List đối tượng xuất hiện (f1/f2/f3), còn bài 1 và 4 (CRUD) là luyện LAB211. Giữ nguyên phần bài tập. `node -e import` OK.
+- **Ảnh hưởng:** người học ôn PE lệch sang viết menu CRUD thay vì luyện UML→Java và xử lý List theo test case.
+- **Bài học:** sửa một nhận định sai về đề thi thì grep mọi chỗ cùng giả định (ở đây "the PE way … menus" còn ở 4.3, 5.2, 8.2 — chưa soát) chứ không chỉ bài mô tả đề.
+
 ### 12/12/2026 — Khoá Tiếng Anh kỹ thuật: giọng chữ gốc đọc lệch từ viết tắt ("Let'ét", "Ill/Im/Id")
 - **Triệu chứng:** các tập tak đã lồng đọc `'` thẳng thành "…ét" và nuốt `’` cong (I’ll ⇒ "Ill", I’m ⇒ "Im", I’d ⇒ "Id").
 - **Nguyên nhân:** làn giọng `GIONG_CHU=goc` đưa nguyên câu `hien` vào F5, không có luật đọc từ viết tắt tiếng Anh; kịch bản tak viết viết tắt ngay trong lời đọc, vd. `linux-nha:~/vbg-dp/src/bai/tak-4-5/kichban.ts:65` (`I\'m going with UTC`), `:183` (`I can\'t`), `:191` (`doesn’t`), `tak-8-5/kichban.ts:266/267/330/340`, `tak-8-3:110/112/290`, `tak-8-1:199`, `tak-4-2:100/135`, `tak-4-1:258`, `tak-3-3:234`.
 - **Cách sửa:** chỉ trên các tập CHƯA lồng (đang chờ trong `hang-giong.txt`: tak-4-1/4-2/4-5/8-1/8-3/8-5 + tak-3-3 cùng lỗi) viết đầy đủ trong `hien` (do not, I am, cannot, I will, I would, it is, does not, should not); chữ trên slide/canh giữ viết tắt. Bản sao trước sửa: `linux-nha:~/vbg-dp/scratchpad/bk-viettat-1212/`. Sở hữu cách (today’s, Accent’s) để nguyên. Mac không có bản tak nào.
-- **Ảnh hưởng:** 16 câu thoại ở 7 tập; các tập tak đã lồng trước đó vẫn mang lỗi (chưa đo, cần nghe thử nếu muốn làm lại).
+- **Ảnh hưởng:** 15 câu thoại ở 7 tập; các tập tak đã lồng trước đó vẫn mang lỗi (chưa đo, cần nghe thử nếu muốn làm lại).
 - **Bài học:** soạn kịch bản cho làn chữ gốc thì câu tiếng Anh trong `hien` không được viết tắt; nên thêm luật mở viết tắt vào `giong/phienAmBai.ts` (`chuDocGoc`) để không phụ thuộc người soạn.
 
 ### 12/12/2026 — CSI104 bài 1.4 (và tập csi-1-4) nói "RAM chậm hơn CPU hàng nghìn lần"

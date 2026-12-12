@@ -2081,3 +2081,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** ảnh chuyển sang `public/og/og-bia-pixel.jpg`, đọc bằng `readFile(process.cwd()/public/…)` với `runtime = 'nodejs'`; `twitter-image.tsx` khai `runtime` literal (commit 0889585a4). Kiểm: `npm run build` + `next start` ⇒ /opengraph-image và /twitter-image 200 image/jpeg.
 - **Ảnh hưởng:** mất ~12 phút một lượt deploy; không ảnh hưởng người dùng.
 - **Bài học:** route ảnh OG/metadata phải thử bằng `npm run build` (không phải `next dev`) — dev không prerender. Đúng luật CLAUDE.md: "build là nguồn sự thật". Cảnh báo "can't recognize the exported `runtime`" là lỗi thật, không phải tiếng ồn.
+
+## 12/12/2026 — App phòng thi in nguyên "It&#39;s concise" ở đáp án (ITE302c và mọi đề)
+- **Triệu chứng:** iPad, phòng ôn tập ITE302c: đáp án hiện "It&#39;s in a digital format" thay vì "It's…"; user thấy ở nhiều câu.
+- **Nguyên nhân:** dữ liệu đề (`content/exams/*.mjs`, ~58k thực thể trong 1.482 tệp) lưu chữ dạng HTML (`&#39;`, `&quot;`, `&rarr;`…). Web đưa qua innerHTML (`ExamRichContent`) nên tự giải mã; app iOS vẽ đáp án chữ thường bằng `Text(da)` (`ios-app/CuongThaiApp/Shared/PhongThi/NoiDungThi.swift`) ⇒ in nguyên văn. Web cũng có 6 chỗ in chữ thường: rubric `criterion` (ThiPeClient, CuongMiniPanel), `sampleSolution` (ExamReviewClient ×2, CuongMiniPanel), đề nói (`Recorder text`).
+- **Cách sửa:** app: `String.giaiMaThucTheHTML` (số thập phân/hex + thực thể tên, `&amp;` một lượt) áp cho nhánh `Text` của `NoiDungThi` + `lotTheHTMLThi`; web: `giaiMaThucThe()` trong `lib/utils.ts` áp cho 6 chỗ trên. KHÔNG sửa dữ liệu: `&lt;`/`&gt;` phải giữ cho web (bỏ đi thì `List<String>` bị DOMPurify nuốt).
+- **Ảnh hưởng:** mọi đề có dấu nháy/ngoặc kép/mũi tên hiện xấu trên app từ khi có phòng thi iOS (22/10); web chỉ dính rubric và lời giải mẫu PE.
+- **Bài học:** chuỗi dữ liệu "có thể là HTML" mà đi đường `Text`/text node thì phải giải mã thực thể — kiểm cả hai đường (HTML và chữ thường) khi thêm màn hiển thị mới.

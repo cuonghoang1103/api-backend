@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { ArrowLeft as ArrowLeftIcon, CheckCircle2 as CheckCircleIcon, XCircle as XCircleIcon, Clock as ClockIcon, RotateCw as ArrowPathIcon, Bookmark as BookmarkIcon, Eye as EyeIcon, EyeOff as EyeOffIcon } from 'lucide-react';
 import { examApi } from '@/lib/api';
-import { pickLang } from '@/lib/utils';
+import { pickLang, giaiMaThucThe } from '@/lib/utils';
 import ExamRichContent from '../../ExamRichContent';
 import ExamQuestionComments from '../../ExamQuestionComments';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
@@ -230,7 +230,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
                     {q.sampleSolution && (
                       <details className="mt-2">
                         <summary className="cursor-pointer text-sm font-semibold text-[var(--exam-accent)]">{isVi ? 'Xem đáp án mẫu' : 'Show reference solution'}</summary>
-                        <pre className="exam-terminal mt-2">{q.sampleSolution}</pre>
+                        <pre className="exam-terminal mt-2">{giaiMaThucThe(q.sampleSolution)}</pre>
                       </details>
                     )}
                     {q.expectedOutput && (
@@ -255,7 +255,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
                     {q.sampleSolution && (
                       <details>
                         <summary className="cursor-pointer text-sm font-semibold text-[var(--exam-accent)]">{isVi ? 'Xem đáp án mẫu' : 'Show reference solution'}</summary>
-                        <pre className="exam-terminal mt-2">{q.sampleSolution}</pre>
+                        <pre className="exam-terminal mt-2">{giaiMaThucThe(q.sampleSolution)}</pre>
                       </details>
                     )}
                   </div>

@@ -21,7 +21,7 @@ import {
 import { examMockApi, type MockAiReview, type MockPeAttempt } from '@/lib/api';
 import { codeLabApi } from '@/lib/code-lab-api';
 import { dinhDangGiay, dungGivenZip, kiemFileZip, tepTuZip, type KiemZip } from '@/lib/examMoPhong';
-import { pickLang, sanitizeHtml } from '@/lib/utils';
+import { pickLang, sanitizeHtml, giaiMaThucThe } from '@/lib/utils';
 import ExamRichContent from '../../../ExamRichContent';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
 import '../../../exam.css';
@@ -333,7 +333,7 @@ function SauKhiNop({ d, L, t, chon, setChon, diemTam, luuTuCham, dangLuuTc, cham
               const v = chon[String(c.id)]?.[r.id];
               return (
                 <div key={r.id} className="mo-tc">
-                  <div className="text-sm">{pickLang(r.criterion, L)} <span className="text-text-muted text-xs">({r.maxScore}đ)</span></div>
+                  <div className="text-sm">{giaiMaThucThe(pickLang(r.criterion, L))} <span className="text-text-muted text-xs">({r.maxScore}đ)</span></div>
                   <div className="mo-ba-nut" role="group">
                     {([[1, t('Đạt', 'Met')], [0.5, t('Một phần', 'Partly')], [0, t('Chưa', 'No')]] as const).map(([val, nh]) => (
                       <button key={val} data-v={val} data-on={v === val} onClick={() => setChon((s) => ({ ...s, [String(c.id)]: { ...(s[String(c.id)] ?? {}), [r.id]: val } }))}>{nh}</button>

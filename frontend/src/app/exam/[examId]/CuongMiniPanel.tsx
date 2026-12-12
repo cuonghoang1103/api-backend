@@ -11,7 +11,7 @@ import Link from 'next/link';
 import { Sparkles, Loader2, Send, X, Eye, Bot, BookOpen } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { examApi } from '@/lib/api';
-import { pickLang } from '@/lib/utils';
+import { pickLang, giaiMaThucThe } from '@/lib/utils';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import ExamRichContent from '../ExamRichContent';
 
@@ -246,7 +246,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                       <div className="mb-1 font-bold">{isVi ? 'Tiêu chí chấm' : 'Grading rubric'}</div>
                       <ul className="list-disc space-y-0.5 pl-4">
                         {reveal.rubric.map((r, i) => (
-                          <li key={i}>{pickLang(r.criterion || '', isVi ? 'vi' : 'en')}{r.maxScore != null ? ` — ${r.maxScore}đ` : ''}</li>
+                          <li key={i}>{giaiMaThucThe(pickLang(r.criterion || '', isVi ? 'vi' : 'en'))}{r.maxScore != null ? ` — ${r.maxScore}đ` : ''}</li>
                         ))}
                       </ul>
                     </div>
@@ -254,7 +254,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                   {reveal.sampleSolution && (
                     <div>
                       <div className="mb-1 font-bold">{isVi ? 'Lời giải mẫu' : 'Sample solution'}</div>
-                      <ChatMarkdown content={'```\n' + reveal.sampleSolution + '\n```'} />
+                      <ChatMarkdown content={'```\n' + giaiMaThucThe(reveal.sampleSolution) + '\n```'} />
                     </div>
                   )}
                   {reveal.explanation && <ExamRichContent html={reveal.explanation} L={isVi ? 'vi' : 'en'} />}

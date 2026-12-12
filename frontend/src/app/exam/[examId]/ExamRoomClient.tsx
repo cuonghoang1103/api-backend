@@ -21,7 +21,7 @@ import {
   Eye as EyeIcon, EyeOff as EyeOffIcon, Bot as BotIcon,
 } from 'lucide-react';
 import { examApi, examMockApi, type ExamHeader, type ExamTakingQuestion } from '@/lib/api';
-import { pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
+import { pickLang, sanitizeHtml, stripInlineColors, giaiMaThucThe } from '@/lib/utils';
 import ExamRichContent from '../ExamRichContent';
 import ExamQuestionComments from '../ExamQuestionComments';
 import CuongMiniPanel from './CuongMiniPanel';
@@ -757,7 +757,7 @@ function SpeakRunner({ exam, L, isVi, recordings, setRecordings, genPrompts, set
         </div>
       )}
       {prompts.map((p, i) => (
-        <Recorder key={i} index={i} text={pickLang(p.text, L)} imageUrl={p.imageUrl} isVi={isVi}
+        <Recorder key={i} index={i} text={giaiMaThucThe(pickLang(p.text, L))} imageUrl={p.imageUrl} isVi={isVi}
           blob={recordings[`${q.id}:${i}`]}
           onRecorded={(b) => setRecordings((r) => ({ ...r, [`${q.id}:${i}`]: b }))} />
       ))}

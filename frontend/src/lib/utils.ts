@@ -34,6 +34,31 @@ export function pickLang(text: string | null | undefined, locale: 'en' | 'vi'): 
   return locale === 'vi' ? (vi || en) : (en || vi);
 }
 
+const THUC_THE: Record<string, string> = {
+  nbsp: '\u00A0', quot: '"', apos: "'", lt: '<', gt: '>', rarr: '→', larr: '←', rArr: '⇒', lArr: '⇐',
+  harr: '↔', mdash: '—', ndash: '–', hellip: '…', ge: '≥', le: '≤', ne: '≠', times: '×', divide: '÷',
+  laquo: '«', raquo: '»', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', bull: '•', deg: '°', plusmn: '±', copy: '©',
+};
+
+/**
+ * Giải mã thực thể HTML cho chuỗi in dạng CHỮ THƯỜNG (text node React, `<pre>`, khối code markdown).
+ * Dữ liệu đề lưu `It&#39;s`, `&quot;`, `&rarr;`… — qua innerHTML thì trình duyệt tự giải mã, còn in
+ * thẳng `{chuoi}` thì hiện nguyên "&#39;" (12/12/2026, rubric/lời giải mẫu PE). Một lượt duy nhất nên
+ * "&amp;lt;" ra đúng "&lt;", không bị giải mã hai lần thành "<".
+ */
+export function giaiMaThucThe(s: string | null | undefined): string {
+  if (!s) return '';
+  if (!s.includes('&')) return s;
+  return s.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);/g, (m, ma: string) => {
+    if (ma[0] === '#') {
+      const n = ma[1] === 'x' || ma[1] === 'X' ? parseInt(ma.slice(2), 16) : parseInt(ma.slice(1), 10);
+      return Number.isFinite(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
+    }
+    if (ma === 'amp') return '&';
+    return THUC_THE[ma] ?? m;
+  });
+}
+
 /**
  * Strip inline `color` / `background-color` declarations from an HTML string.
  *

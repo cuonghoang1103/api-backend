@@ -2164,3 +2164,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** ghép lại bằng `ghep-phan.mts` → `len-r2` (preset medium) trên máy nhà (3 unit `ghep-1212-{1,2,3}`, hàng `~/vbg-dp/scratchpad/hang-ghep-1212.txt` ~230 bản, ~13–15 giờ CPU) → gắn CHỈ đúng bản `-tron` vừa xong bằng `scratchpad/gan-tron.mjs` (kiểm HTTP 200 từng link, từ chối ghi nếu số `vi:` giảm). Đợt đầu: nodejs 36/44 bài (commit 72f5cf71e, 04ec673cd, 5d05d4fd7, ae747ccb2).
 - **Ảnh hưởng:** người học xem bài tưởng đủ mà mất nửa nội dung từ 26/11 (PG) — khoá DONE xanh vẫn hỏng. 12 bài chữa đề `*-chua-tron-de` (PG/SWR/SWT) cố ý để sau vì MOC_* theo độ dài từng phần.
 - **Bài học:** bài nhiều phần phải luôn trỏ bản ghép đủ phần; gắn video phải so TỔNG thời lượng các phần với video được gắn; công cụ kiểm phải tách riêng nhóm "bài nhiều phần đang phát thiếu phần" thay vì gộp vào "R2 chưa gắn"; luật DONE phải kiểm cả độ đủ phần của video.
+
+### 13/12/2026 — Bảng "Lộ trình 6/7 buổi" JPD113 hiện nguyên chuỗi `` `s113-b1-01-…` `` (người học tưởng lỗi font)
+- **Triệu chứng:** Dekiru Bài 1–3, mục "Đọc trước: lộ trình 6 buổi" — cột "Lesson" hiện dấu backtick và mã bài thô `s113-bN-0x-…` bằng chữ khác kiểu, trông như vỡ font.
+- **Nguyên nhân:** `jp113B12.ts:273–280, 1058–1066` và `jp113B3.ts:279–287` viết ô bảng kiểu markdown `` `…` ``; `<Inline>` trong `components/sach-hoc/Blocks.tsx` chỉ hiểu `**`, `==`, `~~`, không hiểu backtick ⇒ in nguyên ký tự. Mã bài nội bộ vốn cũng vô nghĩa với người học.
+- **Cách sửa:** bỏ hẳn cột "Lesson" (19 ô) khỏi 3 bảng — commit 86ef03886.
+- **Ảnh hưởng:** chỉ hiển thị (3 bảng lộ trình JPD113), không mất nội dung.
+- **Bài học:** ô bảng/khối sách-học không phải markdown đầy đủ — chỉ dùng `**`/`==`/`~~`; không đưa mã id nội bộ ra giao diện người học. Soát bằng ảnh chụp trang thật, không chỉ tsc.

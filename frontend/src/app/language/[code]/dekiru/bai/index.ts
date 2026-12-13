@@ -45,6 +45,9 @@ export function loadBai(n: number): Promise<Lesson[]> | null {
     // 📌 Ôn thi JPD113 theo tài liệu thật của cô (10/12/2026, onThi113Co.ts — Bài 0–3): lộ trình Slot 1–30, phiếu chữ Hán,
     // đọc to đúng khuôn, câu hỏi mẫu thi nói, ôn giữa kỳ (Bài 1) và cuối kỳ (Bài 3).
     n <= 3 ? import('./onThi113Co').then((m) => m.ON_THI_CO[n] ?? []) : [],
+    // 🗓 Theo slot của cô (13/12/2026, theoSlotCo.ts — SINH TỰ ĐỘNG từ trang MyNihongo): Bài 0 = Slot 1–8 bảng chữ,
+    // Bài 1–3 = từng slot + chữ Hán + đề ôn tập bộ môn (676 câu trắc nghiệm, đáp án theo bộ môn).
+    n <= 3 ? import('./theoSlotCo').then((m) => m.THEO_SLOT_CO[n] ?? []) : [],
   ]).then((x) => x.flat());
   // + 🔁 Luyện câu 2 chiều + ✍️ Tập viết (luyenCau.ts — Bài 1–10, 28/11/2026), chèn sau mục Luyện nhớ.
   const lc = n >= 1 && n <= 3 ? import('./luyenCauB13').then((m) => m.LUYEN_CAU[n])

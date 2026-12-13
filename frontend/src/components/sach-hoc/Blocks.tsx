@@ -512,7 +512,7 @@ function Vocab({ b }: { b: Extract<Block, { t: 'vocab' }> }) {
                   <span className={s.wordVi}><Inline text={v.vi} /></span>
                 </Masked>
               </div>
-              {!hideW && (
+              {!hideW && v.ex && (
                 <div className={s.wordEx}>
                   <button type="button" className={s.linkBtn} style={{ fontWeight: 400, color: 'inherit', textAlign: 'left' }} onClick={() => play({ text: v.ex })}>
                     {v.ex.includes('{') ? <Inline text={v.ex} /> : <HighlightWord sentence={v.ex} word={v.w} />}
@@ -520,7 +520,7 @@ function Vocab({ b }: { b: Extract<Block, { t: 'vocab' }> }) {
                 </div>
               )}
               {v.exRo && !hideW && <div className={s.ro}>{v.exRo}</div>}
-              {!hideVi && <div className={s.wordExVi}><Inline text={v.exVi} /></div>}
+              {!hideVi && v.exVi && <div className={s.wordExVi}><Inline text={v.exVi} /></div>}
               {v.more && !hideVi && !hideW && <div className={s.wordMore}><span className={s.wordMoreTag}>＋</span><span className="min-w-0"><Inline text={v.more} /></span></div>}
             </div>
             {/* Hình gợi nghĩa — ẩn khi đang "Che nghĩa" (hình sẽ lộ đáp án), giữ khi "Che từ" (nhìn hình nhớ ra từ). */}

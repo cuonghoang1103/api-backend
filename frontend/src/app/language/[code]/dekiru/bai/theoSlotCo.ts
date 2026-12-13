@@ -12,15 +12,11 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "kind": "kana",
    "title": "🗓 Slot 1 của cô · Giới thiệu môn học · Ba loại chữ · Hiragana あ–と",
    "goal": "Nắm đúng nội dung slot 1 trên lớp: Tổng quan môn JPD113 và đặc điểm tiếng Nhật; Ba loại chữ và romaji; Hiragana 20 chữ đầu: hàng あ, か, さ, た; Chào hỏi cơ bản 1.",
-   "minutes": 30,
+   "minutes": 35,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 1 học gì"
-    },
-    {
      "t": "note",
-     "title": "Nội dung slot (theo trang MyNihongo của cô)",
+     "title": "Slot 1 học gì (theo trang của cô)",
      "items": [
       "Tổng quan môn JPD113 và đặc điểm tiếng Nhật",
       "Ba loại chữ và romaji",
@@ -29,8 +25,315 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Ba loại chữ"
+    },
+    {
      "t": "p",
-     "text": "Học xong phần lý thuyết ở các mục Bài 0 phía trên, rồi luyện bảng chữ ngay dưới đây cho tới khi đọc đúng không cần gợi ý."
+     "text": "Tiếng Nhật dùng ba loại chữ chính, thường xuất hiện cùng nhau trong một câu:"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Mục",
+      "Giải thích"
+     ],
+     "rows": [
+      [
+       "Hiragana (chữ mềm)",
+       "Viết từ gốc Nhật và các thành phần ngữ pháp như trợ từ, đuôi động từ, đuôi tính từ."
+      ],
+      [
+       "Katakana (chữ cứng)",
+       "Phiên âm từ nước ngoài, tên nước, tên người nước ngoài; dùng để nhấn mạnh."
+      ],
+      [
+       "Kanji (chữ Hán)",
+       "Viết từ gốc Hán, giúp làm rõ nghĩa."
+      ],
+      [
+       "Romaji",
+       "Chữ Latin, dùng cho tên riêng, logo công ty, quảng cáo, nhãn hàng."
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Câu ví dụ trong slide, mỗi màu là một loại chữ:"
+    },
+    {
+     "t": "p",
+     "text": "**私はFPTソフトウェア会社の新入社員です。**"
+    },
+    {
+     "t": "p",
+     "text": "Chữ nhỏ viết trên đầu chữ Hán để hướng dẫn cách đọc gọi là furigana."
+    },
+    {
+     "t": "h",
+     "text": "📘 Hiragana あ–と"
+    },
+    {
+     "t": "p",
+     "text": "20 chữ đầu gồm hàng あ (nguyên âm) và các hàng か, さ, た. Mỗi hàng sau thêm một phụ âm vào 5 nguyên âm a, i, u, e, o. Chú ý ba chữ đọc khác quy luật: し (shi), ち (chi), つ (tsu)."
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "あい",
+       "pos": "",
+       "ipa": "",
+       "vi": "ai · tình yêu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あう",
+       "pos": "",
+       "ipa": "",
+       "vi": "au · gặp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いえ",
+       "pos": "",
+       "ipa": "",
+       "vi": "ie · ngôi nhà",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あお",
+       "pos": "",
+       "ipa": "",
+       "vi": "ao · màu xanh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かお",
+       "pos": "",
+       "ipa": "",
+       "vi": "kao · khuôn mặt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あか",
+       "pos": "",
+       "ipa": "",
+       "vi": "aka · màu đỏ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いか",
+       "pos": "",
+       "ipa": "",
+       "vi": "ika · con mực",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あき",
+       "pos": "",
+       "ipa": "",
+       "vi": "aki · mùa thu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "えき",
+       "pos": "",
+       "ipa": "",
+       "vi": "eki · nhà ga",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かき",
+       "pos": "",
+       "ipa": "",
+       "vi": "kaki · quả hồng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きく",
+       "pos": "",
+       "ipa": "",
+       "vi": "kiku · nghe",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いけ",
+       "pos": "",
+       "ipa": "",
+       "vi": "ike · cái ao",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "こえ",
+       "pos": "",
+       "ipa": "",
+       "vi": "koe · giọng nói",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あさ",
+       "pos": "",
+       "ipa": "",
+       "vi": "asa · buổi sáng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かさ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kasa · cái ô",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "すし",
+       "pos": "",
+       "ipa": "",
+       "vi": "sushi · món sushi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "せかい",
+       "pos": "",
+       "ipa": "",
+       "vi": "sekai · thế giới",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "うそ",
+       "pos": "",
+       "ipa": "",
+       "vi": "uso · lời nói dối",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "たかい",
+       "pos": "",
+       "ipa": "",
+       "vi": "takai · cao, đắt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ちかい",
+       "pos": "",
+       "ipa": "",
+       "vi": "chikai · gần",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "くつ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kutsu · đôi giày",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "そと",
+       "pos": "",
+       "ipa": "",
+       "vi": "soto · bên ngoài",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あした",
+       "pos": "",
+       "ipa": "",
+       "vi": "ashita · ngày mai",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ここ",
+       "pos": "",
+       "ipa": "",
+       "vi": "koko · chỗ này",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Chào hỏi 1 · Theo buổi"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "おはようございます",
+       "pos": "",
+       "ipa": "ohayou gozaimasu",
+       "vi": "Chào buổi sáng",
+       "ex": "",
+       "exVi": "Khi: gặp giảng viên ở cổng trường lúc 7 giờ sáng"
+      },
+      {
+       "w": "こんにちは",
+       "pos": "",
+       "ipa": "konnichiwa",
+       "vi": "Xin chào (ban ngày)",
+       "ex": "",
+       "exVi": "Khi: gặp người quen lúc 2 giờ chiều"
+      },
+      {
+       "w": "こんばんは",
+       "pos": "",
+       "ipa": "konbanwa",
+       "vi": "Chào buổi tối",
+       "ex": "",
+       "exVi": "Khi: gặp hàng xóm lúc 8 giờ tối"
+      },
+      {
+       "w": "さようなら",
+       "pos": "",
+       "ipa": "sayounara",
+       "vi": "Tạm biệt",
+       "ex": "",
+       "exVi": "Khi: chia tay giảng viên sau buổi học cuối kỳ"
+      },
+      {
+       "w": "おやすみなさい",
+       "pos": "",
+       "ipa": "oyasuminasai",
+       "vi": "Chúc ngủ ngon",
+       "ex": "",
+       "exVi": "Khi: trước khi đi ngủ, nói với người trong nhà"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🎌 Luyện bảng chữ"
+    },
+    {
+     "t": "p",
+     "text": "Luyện cho tới khi đọc đúng không cần gợi ý."
     },
     {
      "t": "luyenKana"
@@ -42,15 +345,11 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "kind": "kana",
    "title": "🗓 Slot 2 của cô · Hiragana な–ん · Âm đục, bán đục",
    "goal": "Nắm đúng nội dung slot 2 trên lớp: Hiragana 26 chữ: hàng な đến ん; Âm đục ゛ và bán đục ゜; Chào hỏi cơ bản 2.",
-   "minutes": 30,
+   "minutes": 35,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 2 học gì"
-    },
-    {
      "t": "note",
-     "title": "Nội dung slot (theo trang MyNihongo của cô)",
+     "title": "Slot 2 học gì (theo trang của cô)",
      "items": [
       "Hiragana 26 chữ: hàng な đến ん",
       "Âm đục ゛ và bán đục ゜",
@@ -58,8 +357,480 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Hiragana な–ん"
+    },
+    {
      "t": "p",
-     "text": "Học xong phần lý thuyết ở các mục Bài 0 phía trên, rồi luyện bảng chữ ngay dưới đây cho tới khi đọc đúng không cần gợi ý."
+     "text": "26 chữ còn lại từ hàng な đến ん. Chú ý ふ đọc gần “fu”, hàng や chỉ có 3 chữ, を đọc là “o” và chỉ dùng làm trợ từ, ん đứng một mình."
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "さかな",
+       "pos": "",
+       "ipa": "",
+       "vi": "sakana · con cá",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "なつ",
+       "pos": "",
+       "ipa": "",
+       "vi": "natsu · mùa hè",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "くに",
+       "pos": "",
+       "ipa": "",
+       "vi": "kuni · đất nước",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "にく",
+       "pos": "",
+       "ipa": "",
+       "vi": "niku · thịt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かに",
+       "pos": "",
+       "ipa": "",
+       "vi": "kani · con cua",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いぬ",
+       "pos": "",
+       "ipa": "",
+       "vi": "inu · con chó",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ねこ",
+       "pos": "",
+       "ipa": "",
+       "vi": "neko · con mèo",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ぬの",
+       "pos": "",
+       "ipa": "",
+       "vi": "nuno · vải",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "はは",
+       "pos": "",
+       "ipa": "",
+       "vi": "haha · mẹ (của mình)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "はな",
+       "pos": "",
+       "ipa": "",
+       "vi": "hana · bông hoa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ひくい",
+       "pos": "",
+       "ipa": "",
+       "vi": "hikui · thấp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ふね",
+       "pos": "",
+       "ipa": "",
+       "vi": "fune · con thuyền",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "へそ",
+       "pos": "",
+       "ipa": "",
+       "vi": "heso · cái rốn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ほね",
+       "pos": "",
+       "ipa": "",
+       "vi": "hone · xương",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "しま",
+       "pos": "",
+       "ipa": "",
+       "vi": "shima · hòn đảo",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "みみ",
+       "pos": "",
+       "ipa": "",
+       "vi": "mimi · cái tai",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "みなみ",
+       "pos": "",
+       "ipa": "",
+       "vi": "minami · phía nam",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "むね",
+       "pos": "",
+       "ipa": "",
+       "vi": "mune · ngực",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "まめ",
+       "pos": "",
+       "ipa": "",
+       "vi": "mame · hạt đậu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "もも",
+       "pos": "",
+       "ipa": "",
+       "vi": "momo · quả đào",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "くも",
+       "pos": "",
+       "ipa": "",
+       "vi": "kumo · đám mây",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "やくそく",
+       "pos": "",
+       "ipa": "",
+       "vi": "yakusoku · lời hứa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "やま",
+       "pos": "",
+       "ipa": "",
+       "vi": "yama · ngọn núi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ゆき",
+       "pos": "",
+       "ipa": "",
+       "vi": "yuki · tuyết",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "はなよめ",
+       "pos": "",
+       "ipa": "",
+       "vi": "hanayome · cô dâu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "まくら",
+       "pos": "",
+       "ipa": "",
+       "vi": "makura · cái gối",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "くるま",
+       "pos": "",
+       "ipa": "",
+       "vi": "kuruma · ô tô",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "れきし",
+       "pos": "",
+       "ipa": "",
+       "vi": "rekishi · lịch sử",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きいろ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kiiro · màu vàng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "わたし",
+       "pos": "",
+       "ipa": "",
+       "vi": "watashi · tôi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ほん",
+       "pos": "",
+       "ipa": "",
+       "vi": "hon · quyển sách",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "はさみ",
+       "pos": "",
+       "ipa": "",
+       "vi": "hasami · cái kéo",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Âm đục, bán đục"
+    },
+    {
+     "t": "p",
+     "text": "Thêm dấu ゛ (tenten) vào hàng か, さ, た, は để được âm đục; thêm dấu ゜ (maru) vào hàng は để được âm bán đục."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Mục",
+      "Giải thích"
+     ],
+     "rows": [
+      [
+       "か + ゛",
+       "g: が ぎ ぐ げ ご"
+      ],
+      [
+       "さ + ゛",
+       "z: ざ じ ず ぜ ぞ"
+      ],
+      [
+       "た + ゛",
+       "d: だ ぢ づ で ど (ぢ, づ đọc giống じ, ず)"
+      ],
+      [
+       "は + ゛",
+       "b: ば び ぶ べ ぼ"
+      ],
+      [
+       "は + ゜",
+       "p: ぱ ぴ ぷ ぺ ぽ"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "がくせい",
+       "pos": "",
+       "ipa": "",
+       "vi": "gakusei · học sinh, sinh viên",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ふたご",
+       "pos": "",
+       "ipa": "",
+       "vi": "futago · sinh đôi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かぎ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kagi · chìa khóa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "めぐすり",
+       "pos": "",
+       "ipa": "",
+       "vi": "megusuri · thuốc nhỏ mắt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ふじさん",
+       "pos": "",
+       "ipa": "",
+       "vi": "fujisan · núi Phú Sĩ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "みず",
+       "pos": "",
+       "ipa": "",
+       "vi": "mizu · nước",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かぞく",
+       "pos": "",
+       "ipa": "",
+       "vi": "kazoku · gia đình",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あんぜん",
+       "pos": "",
+       "ipa": "",
+       "vi": "anzen · an toàn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "こども",
+       "pos": "",
+       "ipa": "",
+       "vi": "kodomo · trẻ em",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "でぐち",
+       "pos": "",
+       "ipa": "",
+       "vi": "deguchi · lối ra",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "だいがく",
+       "pos": "",
+       "ipa": "",
+       "vi": "daigaku · trường đại học",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "びじん",
+       "pos": "",
+       "ipa": "",
+       "vi": "bijin · người đẹp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ぶた",
+       "pos": "",
+       "ipa": "",
+       "vi": "buta · con lợn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "でんわ",
+       "pos": "",
+       "ipa": "",
+       "vi": "denwa · điện thoại",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "たべもの",
+       "pos": "",
+       "ipa": "",
+       "vi": "tabemono · đồ ăn",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Chào hỏi 2 · Lần đầu gặp"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "はじめまして",
+       "pos": "",
+       "ipa": "hajimemashite",
+       "vi": "Rất vui được gặp (lần đầu)",
+       "ex": "",
+       "exVi": "Khi: lần đầu gặp một bạn người nhật"
+      },
+      {
+       "w": "どうぞよろしくおねがいします",
+       "pos": "",
+       "ipa": "douzo yoroshiku onegaishimasu",
+       "vi": "Rất mong được giúp đỡ",
+       "ex": "",
+       "exVi": "Khi: kết thúc phần tự giới thiệu"
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Hai câu này mở đầu và kết thúc phần tự giới thiệu ở Bài 1."
+    },
+    {
+     "t": "h",
+     "text": "🎌 Luyện bảng chữ"
+    },
+    {
+     "t": "p",
+     "text": "Luyện cho tới khi đọc đúng không cần gợi ý."
     },
     {
      "t": "luyenKana"
@@ -71,15 +842,11 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "kind": "kana",
    "title": "🗓 Slot 3 của cô · Âm ghép · Âm mũi ん · Câu dùng trong lớp",
    "goal": "Nắm đúng nội dung slot 3 trên lớp: Ôn Hiragana; Âm ghép: 33 âm きゃ đến ぴょ; Âm mũi ん: cách đọc đổi theo âm sau; Chào hỏi cơ bản 3, câu dùng trong lớp học.",
-   "minutes": 30,
+   "minutes": 35,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 3 học gì"
-    },
-    {
      "t": "note",
-     "title": "Nội dung slot (theo trang MyNihongo của cô)",
+     "title": "Slot 3 học gì (theo trang của cô)",
      "items": [
       "Ôn Hiragana",
       "Âm ghép: 33 âm きゃ đến ぴょ",
@@ -88,8 +855,312 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Âm ghép"
+    },
+    {
      "t": "p",
-     "text": "Học xong phần lý thuyết ở các mục Bài 0 phía trên, rồi luyện bảng chữ ngay dưới đây cho tới khi đọc đúng không cần gợi ý."
+     "text": "Âm ghép gồm các chữ có đuôi i (き, し, ち, に, ひ, み, り, ぎ, じ, び, ぴ) cộng với ゃ, ゅ, ょ viết nhỏ. Cả cụm đọc thành một âm tiết."
+    },
+    {
+     "t": "p",
+     "text": "きや ki-ya (2 âm tiết) ↔ きゃ kya (1 âm tiết)"
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "かのじょ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kanojo · cô ấy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "でんしゃ",
+       "pos": "",
+       "ipa": "",
+       "vi": "densha · tàu điện",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "としょかん",
+       "pos": "",
+       "ipa": "",
+       "vi": "toshokan · thư viện",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "じんじゃ",
+       "pos": "",
+       "ipa": "",
+       "vi": "jinja · đền thờ Thần đạo",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ひゃく",
+       "pos": "",
+       "ipa": "",
+       "vi": "hyaku · một trăm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かいしゃ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kaisha · công ty",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きんぎょ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kingyo · cá vàng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きゃく",
+       "pos": "",
+       "ipa": "",
+       "vi": "kyaku · khách",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "しゃしん",
+       "pos": "",
+       "ipa": "",
+       "vi": "shashin · bức ảnh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "しょくじ",
+       "pos": "",
+       "ipa": "",
+       "vi": "shokuji · bữa ăn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ちゃいろ",
+       "pos": "",
+       "ipa": "",
+       "vi": "chairo · màu nâu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "りょかん",
+       "pos": "",
+       "ipa": "",
+       "vi": "ryokan · nhà trọ kiểu Nhật",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "しゅくだい",
+       "pos": "",
+       "ipa": "",
+       "vi": "shukudai · bài tập về nhà",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おきゃくさん",
+       "pos": "",
+       "ipa": "",
+       "vi": "okyakusan · khách hàng",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Âm mũi ん"
+    },
+    {
+     "t": "p",
+     "text": "ん luôn là một nhịp riêng, nhưng cách phát âm đổi theo âm đứng sau nó:"
+    },
+    {
+     "t": "table",
+     "head": [
+      "Âm đứng sau",
+      "ん đọc gần",
+      "Ví dụ"
+     ],
+     "rows": [
+      [
+       "t, d, n",
+       "n",
+       ""
+      ],
+      [
+       "p, b, m",
+       "m",
+       ""
+      ],
+      [
+       "k, g",
+       "ng",
+       ""
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Khi viết romaji vẫn ghi là n (shinbun), một số tài liệu ghi m (shimbun). Hệ thống chấp nhận cả hai."
+    },
+    {
+     "t": "h",
+     "text": "📘 Cảm ơn · Câu dùng trong lớp"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "どうもありがとうございます",
+       "pos": "",
+       "ipa": "doumo arigatou gozaimasu",
+       "vi": "Cảm ơn nhiều",
+       "ex": "",
+       "exVi": "Khi: bạn cho em mượn bút"
+      },
+      {
+       "w": "どういたしまして",
+       "pos": "",
+       "ipa": "douitashimashite",
+       "vi": "Không có chi",
+       "ex": "",
+       "exVi": "Khi: bạn cảm ơn vì em đã giúp"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Câu dùng trong lớp học"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "はじめましょう",
+       "pos": "",
+       "ipa": "hajimemashou",
+       "vi": "Chúng ta bắt đầu nào",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おわりましょう",
+       "pos": "",
+       "ipa": "owarimashou",
+       "vi": "Chúng ta kết thúc nào",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "やすみましょう",
+       "pos": "",
+       "ipa": "yasumimashou",
+       "vi": "Chúng ta nghỉ giải lao nào",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "わかりますか",
+       "pos": "",
+       "ipa": "wakarimasu ka",
+       "vi": "Các em có hiểu không?",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "はい、わかります",
+       "pos": "",
+       "ipa": "hai, wakarimasu",
+       "vi": "Vâng, em hiểu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いいえ、わかりません",
+       "pos": "",
+       "ipa": "iie, wakarimasen",
+       "vi": "Không, em không hiểu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "もういちど おねがいします",
+       "pos": "",
+       "ipa": "mou ichido onegaishimasu",
+       "vi": "Xin nhắc lại một lần nữa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "みてください",
+       "pos": "",
+       "ipa": "mite kudasai",
+       "vi": "Hãy nhìn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きいてください",
+       "pos": "",
+       "ipa": "kiite kudasai",
+       "vi": "Hãy nghe",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かいてください",
+       "pos": "",
+       "ipa": "kaite kudasai",
+       "vi": "Hãy viết",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いってください",
+       "pos": "",
+       "ipa": "itte kudasai",
+       "vi": "Hãy nói",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ゆっくり おねがいします",
+       "pos": "",
+       "ipa": "yukkuri onegaishimasu",
+       "vi": "Xin nói chậm lại",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🎌 Luyện bảng chữ"
+    },
+    {
+     "t": "p",
+     "text": "Luyện cho tới khi đọc đúng không cần gợi ý."
     },
     {
      "t": "luyenKana"
@@ -101,15 +1172,11 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "kind": "kana",
    "title": "🗓 Slot 4 của cô · Trường âm · Âm ngắt · Số đếm",
    "goal": "Nắm đúng nội dung slot 4 trên lớp: Trường âm: kéo dài gấp đôi; Âm ngắt っ; Số đếm đến 100.000.",
-   "minutes": 30,
+   "minutes": 35,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 4 học gì"
-    },
-    {
      "t": "note",
-     "title": "Nội dung slot (theo trang MyNihongo của cô)",
+     "title": "Slot 4 học gì (theo trang của cô)",
      "items": [
       "Trường âm: kéo dài gấp đôi",
       "Âm ngắt っ",
@@ -117,8 +1184,334 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Trường âm"
+    },
+    {
      "t": "p",
-     "text": "Học xong phần lý thuyết ở các mục Bài 0 phía trên, rồi luyện bảng chữ ngay dưới đây cho tới khi đọc đúng không cần gợi ý."
+     "text": "Trường âm là nguyên âm được kéo dài gấp đôi. Khi viết romaji, có thể ghi dấu gạch trên đầu (ā) hoặc viết hai nguyên âm."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Mục",
+      "Giải thích"
+     ],
+     "rows": [
+      [
+       "a + あ",
+       "おかあさん okāsan"
+      ],
+      [
+       "i + い",
+       "ちいさい chīsai"
+      ],
+      [
+       "u + う",
+       "くうこう kūkō"
+      ],
+      [
+       "e + え hoặc い",
+       "おねえさん onēsan · せんせい sensē"
+      ],
+      [
+       "o + お hoặc う",
+       "おおきい ōkī · とうめい tōmei"
+      ],
+      [
+       "Katakana",
+       "dùng dấu ー: ケーキ, ノート"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Nghe so sánh"
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "おばあさん",
+       "pos": "",
+       "ipa": "",
+       "vi": "obaasan · bà",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おじいさん",
+       "pos": "",
+       "ipa": "",
+       "vi": "ojiisan · ông",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おばさん",
+       "pos": "",
+       "ipa": "",
+       "vi": "obasan · cô, dì",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おじさん",
+       "pos": "",
+       "ipa": "",
+       "vi": "ojisan · chú, bác",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おかあさん",
+       "pos": "",
+       "ipa": "",
+       "vi": "okaasan · mẹ (người khác)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おねえさん",
+       "pos": "",
+       "ipa": "",
+       "vi": "oneesan · chị gái",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ちいさい",
+       "pos": "",
+       "ipa": "",
+       "vi": "chiisai · nhỏ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おおきい",
+       "pos": "",
+       "ipa": "",
+       "vi": "ookii · to, lớn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "とおか",
+       "pos": "",
+       "ipa": "",
+       "vi": "tooka · ngày mùng 10",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "とけい",
+       "pos": "",
+       "ipa": "",
+       "vi": "tokei · đồng hồ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "せんせい",
+       "pos": "",
+       "ipa": "",
+       "vi": "sensei · giáo viên",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "どうろ",
+       "pos": "",
+       "ipa": "",
+       "vi": "douro · đường xá",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "くうこう",
+       "pos": "",
+       "ipa": "",
+       "vi": "kuukou · sân bay",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ゆうめい",
+       "pos": "",
+       "ipa": "",
+       "vi": "yuumei · nổi tiếng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ほしい",
+       "pos": "",
+       "ipa": "",
+       "vi": "hoshii · muốn có",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Âm ngắt"
+    },
+    {
+     "t": "p",
+     "text": "Âm ngắt viết bằng つ nhỏ (っ). Khi đọc, ngắt một nhịp như vấp phải vật cản, rồi gấp đôi phụ âm phía sau. Katakana dùng ッ."
+    },
+    {
+     "t": "h",
+     "text": "Nghe so sánh"
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "もっと",
+       "pos": "",
+       "ipa": "",
+       "vi": "motto · hơn nữa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "おっと",
+       "pos": "",
+       "ipa": "",
+       "vi": "otto · chồng (của mình)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きっさてん",
+       "pos": "",
+       "ipa": "",
+       "vi": "kissaten · quán cà phê",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "しっぱい",
+       "pos": "",
+       "ipa": "",
+       "vi": "shippai · thất bại",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "けってい",
+       "pos": "",
+       "ipa": "",
+       "vi": "kettei · quyết định",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きって",
+       "pos": "",
+       "ipa": "",
+       "vi": "kitte · con tem",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "がっこう",
+       "pos": "",
+       "ipa": "",
+       "vi": "gakkou · trường học",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Số đếm"
+    },
+    {
+     "t": "p",
+     "text": "Số 1–10: いち, に, さん, よん (し), ご, ろく, なな (しち), はち, きゅう (く), じゅう. Số lớn hơn ghép từ hàng chục, trăm, nghìn, vạn (10.000 = いちまん)."
+    },
+    {
+     "t": "table",
+     "head": [
+      "Số",
+      "Đọc",
+      "Lưu ý"
+     ],
+     "rows": [
+      [
+       "100",
+       "ひゃく",
+       ""
+      ],
+      [
+       "300",
+       "さんびゃく",
+       "biến âm"
+      ],
+      [
+       "600",
+       "ろっぴゃく",
+       "biến âm"
+      ],
+      [
+       "800",
+       "はっぴゃく",
+       "biến âm"
+      ],
+      [
+       "1.000",
+       "せん",
+       "không đọc いちせん"
+      ],
+      [
+       "3.000",
+       "さんぜん",
+       "biến âm"
+      ],
+      [
+       "8.000",
+       "はっせん",
+       "biến âm"
+      ],
+      [
+       "10.000",
+       "いちまん",
+       "phải có いち"
+      ],
+      [
+       "100.000",
+       "じゅうまん",
+       "10 vạn"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Thử đọc một số bất kỳ"
+    },
+    {
+     "t": "p",
+     "text": "**せんきゅうひゃくきゅうじゅうさん**"
+    },
+    {
+     "t": "h",
+     "text": "🎌 Luyện bảng chữ"
+    },
+    {
+     "t": "p",
+     "text": "Luyện cho tới khi đọc đúng không cần gợi ý."
     },
     {
      "t": "luyenKana"
@@ -130,15 +1523,11 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "kind": "kana",
    "title": "🗓 Slot 5 của cô · Luyện đọc, viết từ · Gõ tiếng Nhật · Chào hỏi 4",
    "goal": "Nắm đúng nội dung slot 5 trên lớp: Luyện đọc và viết từ dài; Chào hỏi cơ bản 4: xin lỗi, trước và sau bữa ăn; Gõ tiếng Nhật trên máy tính.",
-   "minutes": 30,
+   "minutes": 35,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 5 học gì"
-    },
-    {
      "t": "note",
-     "title": "Nội dung slot (theo trang MyNihongo của cô)",
+     "title": "Slot 5 học gì (theo trang của cô)",
      "items": [
       "Luyện đọc và viết từ dài",
       "Chào hỏi cơ bản 4: xin lỗi, trước và sau bữa ăn",
@@ -146,8 +1535,184 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Gõ tiếng Nhật"
+    },
+    {
      "t": "p",
-     "text": "Học xong phần lý thuyết ở các mục Bài 0 phía trên, rồi luyện bảng chữ ngay dưới đây cho tới khi đọc đúng không cần gợi ý."
+     "text": "Ở Slot 5, em cần tự gõ được chữ Nhật trên máy. Bộ gõ chuyển romaji em gõ thành Hiragana, rồi cho đổi sang Katakana hoặc Kanji."
+    },
+    {
+     "t": "h",
+     "text": "Windows"
+    },
+    {
+     "t": "note",
+     "title": "Các bước",
+     "items": [
+      "Settings → Time & Language → Language & region → Add a language → Japanese.",
+      "Chuyển bộ gõ bằng Windows + Space, rồi Alt + ` để bật chế độ chữ Nhật (biểu tượng あ).",
+      "Gõ romaji; nhấn F7 để đổi sang Katakana."
+     ]
+    },
+    {
+     "t": "h",
+     "text": "macOS và điện thoại"
+    },
+    {
+     "t": "note",
+     "title": "Các bước",
+     "items": [
+      "macOS: System Settings → Keyboard → Input Sources → thêm Japanese – Romaji.",
+      "Điện thoại: thêm bàn phím Tiếng Nhật (Romaji hoặc Kana) trong phần cài đặt bàn phím."
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Muốn gõ",
+      "Gõ phím"
+     ],
+     "rows": [
+      [
+       "ん",
+       "nn"
+      ],
+      [
+       "っ (âm ngắt)",
+       "gõ đôi phụ âm: kitte → きって"
+      ],
+      [
+       "ー (Katakana)",
+       "phím -"
+      ],
+      [
+       "を",
+       "wo"
+      ],
+      [
+       "chữ nhỏ ぁ ゃ っ",
+       "thêm x hoặc l phía trước: xya → ゃ"
+      ]
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Thử gõ"
+    },
+    {
+     "t": "p",
+     "text": "Hệ thống sẽ cho biết em đã gõ ra chữ Nhật chưa."
+    },
+    {
+     "t": "h",
+     "text": "📘 Xin lỗi · Bữa ăn · Ra vào nhà"
+    },
+    {
+     "t": "h",
+     "text": "Xin lỗi, xin phép"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "すみません",
+       "pos": "",
+       "ipa": "sumimasen",
+       "vi": "Xin lỗi / xin phép",
+       "ex": "",
+       "exVi": "Khi: muốn gọi nhân viên cửa hàng"
+      },
+      {
+       "w": "ごめんなさい",
+       "pos": "",
+       "ipa": "gomennasai",
+       "vi": "Xin lỗi (thân mật)",
+       "ex": "",
+       "exVi": "Khi: lỡ làm rơi đồ của bạn thân"
+      },
+      {
+       "w": "しつれいします",
+       "pos": "",
+       "ipa": "shitsurei shimasu",
+       "vi": "Xin phép (vào, ra)",
+       "ex": "",
+       "exVi": "Khi: gõ cửa và bước vào phòng giảng viên"
+      },
+      {
+       "w": "しつれいですが",
+       "pos": "",
+       "ipa": "shitsurei desu ga",
+       "vi": "Xin lỗi, cho tôi hỏi",
+       "ex": "",
+       "exVi": "Khi: muốn hỏi tên một người lạ một cách lịch sự"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Bữa ăn, ra vào nhà"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "いただきます",
+       "pos": "",
+       "ipa": "itadakimasu",
+       "vi": "Mời, tôi xin ăn",
+       "ex": "",
+       "exVi": "Khi: ngay trước khi bắt đầu ăn"
+      },
+      {
+       "w": "ごちそうさまでした",
+       "pos": "",
+       "ipa": "gochisousama deshita",
+       "vi": "Cảm ơn vì bữa ăn",
+       "ex": "",
+       "exVi": "Khi: vừa ăn xong"
+      },
+      {
+       "w": "いってきます",
+       "pos": "",
+       "ipa": "ittekimasu",
+       "vi": "Tôi đi đây",
+       "ex": "",
+       "exVi": "Khi: ra khỏi nhà để đi học"
+      },
+      {
+       "w": "いってらっしゃい",
+       "pos": "",
+       "ipa": "itterasshai",
+       "vi": "Đi nhé",
+       "ex": "",
+       "exVi": "Khi: người nhà chuẩn bị ra khỏi nhà"
+      },
+      {
+       "w": "ただいま",
+       "pos": "",
+       "ipa": "tadaima",
+       "vi": "Tôi về rồi",
+       "ex": "",
+       "exVi": "Khi: vừa đi học về đến nhà"
+      },
+      {
+       "w": "おかえりなさい",
+       "pos": "",
+       "ipa": "okaerinasai",
+       "vi": "Đã về đấy à",
+       "ex": "",
+       "exVi": "Khi: người nhà vừa về đến nhà"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🎌 Luyện bảng chữ"
+    },
+    {
+     "t": "p",
+     "text": "Luyện cho tới khi đọc đúng không cần gợi ý."
     },
     {
      "t": "luyenKana"
@@ -159,15 +1724,11 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "kind": "kana",
    "title": "🗓 Slot 6 của cô · Katakana ア–ト",
    "goal": "Nắm đúng nội dung slot 6 trên lớp: Giới thiệu Katakana và công dụng; Katakana 20 chữ đầu: hàng ア, カ, サ, タ; Từ ngoại lai.",
-   "minutes": 30,
+   "minutes": 35,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 6 học gì"
-    },
-    {
      "t": "note",
-     "title": "Nội dung slot (theo trang MyNihongo của cô)",
+     "title": "Slot 6 học gì (theo trang của cô)",
      "items": [
       "Giới thiệu Katakana và công dụng",
       "Katakana 20 chữ đầu: hàng ア, カ, サ, タ",
@@ -175,8 +1736,125 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Katakana ア–ト"
+    },
+    {
      "t": "p",
-     "text": "Học xong phần lý thuyết ở các mục Bài 0 phía trên, rồi luyện bảng chữ ngay dưới đây cho tới khi đọc đúng không cần gợi ý."
+     "text": "Katakana dùng để phiên âm từ ngoại lai, tên nước, tên người và địa điểm nước ngoài, từ tượng thanh, tên động thực vật trong khoa học. Mỗi chữ Katakana có cùng cách đọc với chữ Hiragana tương ứng."
+    },
+    {
+     "t": "h",
+     "text": "Từ ngoại lai"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "エア",
+       "pos": "",
+       "ipa": "",
+       "vi": "ea · không khí",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "アイス",
+       "pos": "",
+       "ipa": "",
+       "vi": "aisu · kem, đá",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "キス",
+       "pos": "",
+       "ipa": "",
+       "vi": "kisu · nụ hôn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "キオスク",
+       "pos": "",
+       "ipa": "",
+       "vi": "kiosuku · ki-ốt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "スイス",
+       "pos": "",
+       "ipa": "",
+       "vi": "suisu · Thụy Sĩ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "テスト",
+       "pos": "",
+       "ipa": "",
+       "vi": "tesuto · bài kiểm tra",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ソース",
+       "pos": "",
+       "ipa": "",
+       "vi": "soosu · nước sốt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ケーキ",
+       "pos": "",
+       "ipa": "",
+       "vi": "keeki · bánh ngọt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "タクシー",
+       "pos": "",
+       "ipa": "",
+       "vi": "takushii · taxi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ウイスキー",
+       "pos": "",
+       "ipa": "",
+       "vi": "uisukii · rượu whisky",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ケア",
+       "pos": "",
+       "ipa": "",
+       "vi": "kea · chăm sóc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コスト",
+       "pos": "",
+       "ipa": "",
+       "vi": "kosuto · chi phí",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🎌 Luyện bảng chữ"
+    },
+    {
+     "t": "p",
+     "text": "Luyện cho tới khi đọc đúng không cần gợi ý."
     },
     {
      "t": "luyenKana"
@@ -188,23 +1866,232 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "kind": "kana",
    "title": "🗓 Slot 7 của cô · Katakana ナ–ン",
    "goal": "Nắm đúng nội dung slot 7 trên lớp: Katakana 26 chữ: hàng ナ đến ン; Tên nước, đồ vật bằng Katakana.",
-   "minutes": 30,
+   "minutes": 35,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 7 học gì"
-    },
-    {
      "t": "note",
-     "title": "Nội dung slot (theo trang MyNihongo của cô)",
+     "title": "Slot 7 học gì (theo trang của cô)",
      "items": [
       "Katakana 26 chữ: hàng ナ đến ン",
       "Tên nước, đồ vật bằng Katakana"
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Katakana ナ–ン"
+    },
+    {
      "t": "p",
-     "text": "Học xong phần lý thuyết ở các mục Bài 0 phía trên, rồi luyện bảng chữ ngay dưới đây cho tới khi đọc đúng không cần gợi ý."
+     "text": "26 chữ Katakana còn lại. Hai cặp hay nhầm nhất là シ/ツ và ソ/ン: chú ý hướng của nét dài."
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "テニス",
+       "pos": "",
+       "ipa": "",
+       "vi": "tenisu · quần vợt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ネクタイ",
+       "pos": "",
+       "ipa": "",
+       "vi": "nekutai · cà vạt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ノート",
+       "pos": "",
+       "ipa": "",
+       "vi": "nooto · quyển vở",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ナイフ",
+       "pos": "",
+       "ipa": "",
+       "vi": "naifu · con dao",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ソフト",
+       "pos": "",
+       "ipa": "",
+       "vi": "sofuto · phần mềm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "マイク",
+       "pos": "",
+       "ipa": "",
+       "vi": "maiku · micro",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ハム",
+       "pos": "",
+       "ipa": "",
+       "vi": "hamu · giăm bông",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "メモ",
+       "pos": "",
+       "ipa": "",
+       "vi": "memo · ghi chú",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ライト",
+       "pos": "",
+       "ipa": "",
+       "vi": "raito · đèn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "リスト",
+       "pos": "",
+       "ipa": "",
+       "vi": "risuto · danh sách",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ルール",
+       "pos": "",
+       "ipa": "",
+       "vi": "ruuru · quy tắc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ワイン",
+       "pos": "",
+       "ipa": "",
+       "vi": "wain · rượu vang",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "マスク",
+       "pos": "",
+       "ipa": "",
+       "vi": "masuku · khẩu trang",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "カメラ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kamera · máy ảnh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ミシン",
+       "pos": "",
+       "ipa": "",
+       "vi": "mishin · máy may",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "クラス",
+       "pos": "",
+       "ipa": "",
+       "vi": "kurasu · lớp học",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "テキスト",
+       "pos": "",
+       "ipa": "",
+       "vi": "tekisuto · giáo trình",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "タオル",
+       "pos": "",
+       "ipa": "",
+       "vi": "taoru · khăn tắm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "カラオケ",
+       "pos": "",
+       "ipa": "",
+       "vi": "karaoke · karaoke",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "アメリカ",
+       "pos": "",
+       "ipa": "",
+       "vi": "amerika · nước Mỹ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "タイ",
+       "pos": "",
+       "ipa": "",
+       "vi": "tai · Thái Lan",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ケニア",
+       "pos": "",
+       "ipa": "",
+       "vi": "kenia · Kenya",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "メキシコ",
+       "pos": "",
+       "ipa": "",
+       "vi": "mekishiko · Mexico",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ホテル",
+       "pos": "",
+       "ipa": "",
+       "vi": "hoteru · khách sạn",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🎌 Luyện bảng chữ"
+    },
+    {
+     "t": "p",
+     "text": "Luyện cho tới khi đọc đúng không cần gợi ý."
     },
     {
      "t": "luyenKana"
@@ -216,15 +2103,11 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "kind": "kana",
    "title": "🗓 Slot 8 của cô · Katakana: âm đục, ghép, ー, ッ · Ôn tập tổng hợp",
    "goal": "Nắm đúng nội dung slot 8 trên lớp: Katakana âm đục, bán đục, âm ghép; Trường âm ー, âm ngắt ッ; Kiểu ghép đặc biệt ファ, ティ, ウィ…; Ôn tập tổng hợp chữ mềm, chữ cứng.",
-   "minutes": 30,
+   "minutes": 35,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 8 học gì"
-    },
-    {
      "t": "note",
-     "title": "Nội dung slot (theo trang MyNihongo của cô)",
+     "title": "Slot 8 học gì (theo trang của cô)",
      "items": [
       "Katakana âm đục, bán đục, âm ghép",
       "Trường âm ー, âm ngắt ッ",
@@ -233,8 +2116,278 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Katakana: âm đục, ghép, ー, ッ"
+    },
+    {
      "t": "p",
-     "text": "Học xong phần lý thuyết ở các mục Bài 0 phía trên, rồi luyện bảng chữ ngay dưới đây cho tới khi đọc đúng không cần gợi ý."
+     "text": "Katakana có âm đục, bán đục và âm ghép giống Hiragana. Trường âm viết bằng dấu ー, âm ngắt viết bằng ッ nhỏ."
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "バス",
+       "pos": "",
+       "ipa": "",
+       "vi": "basu · xe buýt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "バイク",
+       "pos": "",
+       "ipa": "",
+       "vi": "baiku · xe máy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "アルバイト",
+       "pos": "",
+       "ipa": "",
+       "vi": "arubaito · việc làm thêm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "インド",
+       "pos": "",
+       "ipa": "",
+       "vi": "indo · Ấn Độ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ブラジル",
+       "pos": "",
+       "ipa": "",
+       "vi": "burajiru · Brazil",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ドア",
+       "pos": "",
+       "ipa": "",
+       "vi": "doa · cánh cửa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "パソコン",
+       "pos": "",
+       "ipa": "",
+       "vi": "pasokon · máy tính cá nhân",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ライター",
+       "pos": "",
+       "ipa": "",
+       "vi": "raitaa · bật lửa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "スキー",
+       "pos": "",
+       "ipa": "",
+       "vi": "sukii · trượt tuyết",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コート",
+       "pos": "",
+       "ipa": "",
+       "vi": "kooto · áo khoác",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コンサート",
+       "pos": "",
+       "ipa": "",
+       "vi": "konsaato · buổi hòa nhạc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ベッド",
+       "pos": "",
+       "ipa": "",
+       "vi": "beddo · cái giường",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コップ",
+       "pos": "",
+       "ipa": "",
+       "vi": "koppu · cái cốc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "サッカー",
+       "pos": "",
+       "ipa": "",
+       "vi": "sakkaa · bóng đá",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ヘルメット",
+       "pos": "",
+       "ipa": "",
+       "vi": "herumetto · mũ bảo hiểm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ヨーロッパ",
+       "pos": "",
+       "ipa": "",
+       "vi": "yooroppa · châu Âu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "シャツ",
+       "pos": "",
+       "ipa": "",
+       "vi": "shatsu · áo sơ mi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ジュース",
+       "pos": "",
+       "ipa": "",
+       "vi": "juusu · nước ép",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コンピューター",
+       "pos": "",
+       "ipa": "",
+       "vi": "konpyuutaa · máy tính",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "シャワー",
+       "pos": "",
+       "ipa": "",
+       "vi": "shawaa · vòi sen",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ニュース",
+       "pos": "",
+       "ipa": "",
+       "vi": "nyuusu · tin tức",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ジョギング",
+       "pos": "",
+       "ipa": "",
+       "vi": "jogingu · chạy bộ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ベトナム",
+       "pos": "",
+       "ipa": "",
+       "vi": "betonamu · Việt Nam",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ハノイ",
+       "pos": "",
+       "ipa": "",
+       "vi": "hanoi · Hà Nội",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Kiểu ghép đặc biệt"
+    },
+    {
+     "t": "p",
+     "text": "Một số kiểu ghép chỉ có trong Katakana, dùng để ghi những âm nước ngoài mà tiếng Nhật vốn không có."
+    },
+    {
+     "t": "h",
+     "text": "Từ ví dụ"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "パーティー",
+       "pos": "",
+       "ipa": "",
+       "vi": "paatii · bữa tiệc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "チェック",
+       "pos": "",
+       "ipa": "",
+       "vi": "chekku · kiểm tra",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "フォーク",
+       "pos": "",
+       "ipa": "",
+       "vi": "fooku · cái nĩa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ファックス",
+       "pos": "",
+       "ipa": "",
+       "vi": "fakkusu · máy fax",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ミーティング",
+       "pos": "",
+       "ipa": "",
+       "vi": "miitingu · cuộc họp",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🎌 Luyện bảng chữ"
+    },
+    {
+     "t": "p",
+     "text": "Luyện cho tới khi đọc đúng không cần gợi ý."
     },
     {
      "t": "luyenKana"
@@ -3487,16 +5640,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u9",
    "kind": "review",
    "title": "🗓 Slot 10 của cô · Bài 1 · ST1: Tên, quốc tịch",
-   "goal": "Nắm đủ nội dung Slot 10 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 10 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 10 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 1 · ST1: Tên, quốc tịch",
+     "title": "Slot 10 học gì (theo trang của cô)",
      "items": [
       "Mục tiêu Bài 1, 話してみよう, 聞いてみよう",
       "チャレンジ1–3: はじめまして, N1は N2です",
@@ -3506,7 +5655,340 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
     },
     {
      "t": "h",
-     "text": "Từ vựng của slot"
+     "text": "📘 Bài 1 · Mục tiêu và cách học"
+    },
+    {
+     "t": "p",
+     "text": "**簡単に自分のこと（名前・国・趣味など）を話したり相手のことを聞いたりすることができる。**"
+    },
+    {
+     "t": "p",
+     "text": "Nói đơn giản về bản thân (tên, đất nước, sở thích…) và hỏi được về người đối diện."
+    },
+    {
+     "t": "h",
+     "text": "Ba tiểu chủ đề (ST)"
+    },
+    {
+     "t": "note",
+     "title": "Mục tiêu Can-do",
+     "items": [
+      "ST1 · 私の名前・国・仕事 — Tên, đất nước, công việc của tôi — Có thể làm được: Nói được tên, đất nước, công việc của mình và hỏi được người khác. — Slot 10, Slot 11",
+      "ST2 · 私の誕生日 — Sinh nhật của tôi — Có thể làm được: Nói được tuổi; nói và hỏi được ngày sinh. — Slot 12, Slot 13",
+      "ST3 · 私の趣味 — Sở thích của tôi — Có thể làm được: Nói và hỏi được sở thích. — Slot 14"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "Mỗi ST học như thế nào"
+    },
+    {
+     "t": "note",
+     "title": "Các bước",
+     "items": [
+      "**Thử nói trước** (チャレンジ！): em nhìn tình huống và tự nghĩ cách nói bằng những gì đã biết, trước khi xem mẫu.",
+      "**Luyện** (言ってみよう): luyện từ và mẫu câu với gợi ý theo bậc, gợi ý rút dần khi em làm được.",
+      "**Làm cùng bạn** (やってみよう): phỏng vấn bạn cùng nhóm để dùng mẫu câu thật.",
+      "**Tự đánh giá**: chấm Can-do của slot, so với kết quả luyện tập."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "話してみよう · Cùng nghĩ trước giờ học",
+     "items": [
+      "Khi gặp một người lần đầu, em muốn biết những gì về họ? Em đã nói được những gì bằng tiếng Nhật? Ghi ra 3 điều em muốn hỏi và mang đến lớp để thảo luận cùng nhóm."
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Tên, quốc tịch"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "私",
+       "pos": "",
+       "ipa": "わたし",
+       "vi": "Tôi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "名前",
+       "pos": "",
+       "ipa": "なまえ",
+       "vi": "Tên (お名前: tên của bạn)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "国",
+       "pos": "",
+       "ipa": "くに",
+       "vi": "Đất nước (お国: nước của bạn)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "日本",
+       "pos": "",
+       "ipa": "にほん",
+       "vi": "Nhật Bản",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "韓国",
+       "pos": "",
+       "ipa": "かんこく",
+       "vi": "Hàn Quốc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "中国",
+       "pos": "",
+       "ipa": "ちゅうごく",
+       "vi": "Trung Quốc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "アメリカ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Mỹ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "イタリア",
+       "pos": "",
+       "ipa": "",
+       "vi": "Ý",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "オーストラリア",
+       "pos": "",
+       "ipa": "",
+       "vi": "Úc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "タイ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Thái Lan",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ロシア",
+       "pos": "",
+       "ipa": "",
+       "vi": "Nga",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ベトナム",
+       "pos": "",
+       "ipa": "",
+       "vi": "Việt Nam · từ thêm trong slide",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～さん",
+       "pos": "",
+       "ipa": "さん",
+       "vi": "Anh, chị, ông, bà, bạn ～",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～人",
+       "pos": "",
+       "ipa": "じん",
+       "vi": "Người (nước nào)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "どちら",
+       "pos": "",
+       "ipa": "",
+       "vi": "Ở đâu, phía nào (lịch sự)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "はじめまして",
+       "pos": "",
+       "ipa": "",
+       "vi": "Xin chào (lần đầu gặp mặt)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "よろしくお願いします",
+       "pos": "",
+       "ipa": "よろしくおねがいします",
+       "vi": "Rất mong được giúp đỡ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "こちらこそ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Tôi cũng vậy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あのう",
+       "pos": "",
+       "ipa": "",
+       "vi": "Anh, chị ơi… (mở lời)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "すみません",
+       "pos": "",
+       "ipa": "",
+       "vi": "Xin lỗi, cho tôi hỏi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "そうですか",
+       "pos": "",
+       "ipa": "",
+       "vi": "Thế à",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "はい",
+       "pos": "",
+       "ipa": "",
+       "vi": "Dạ, vâng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いいえ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Không, không phải",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N1 は N2 です",
+     "items": [
+      "**わたし は ワン です。**",
+      "は đọc là “wa”, đánh dấu chủ đề; です kết câu một cách lịch sự. Khi nói tên mình không thêm さん; gọi người khác thì thêm さん: ワンさん."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Tên nước + 人 (じん)",
+     "items": [
+      "**わたしは ベトナムじん です。**",
+      "ベトナム → ベトナムじん (người Việt Nam); にほん → にほんじん; かんこく → かんこくじん."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "お国は どちらですか",
+     "items": [
+      "**A：おくには どちらですか。 B：タイです。**",
+      "Hỏi đất nước một cách lịch sự. Trả lời bằng tên nước, không thêm 人."
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "はじめまして。わたしは ハーです。よろしく おねがいします。",
+       "vi": "Rất vui được gặp. Tôi là Hà. Rất mong được giúp đỡ."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "はじめまして。たなかです。こちらこそ、よろしく おねがいします。",
+       "vi": "Rất vui được gặp. Tôi là Tanaka. Tôi cũng vậy."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "ハーさん、おくには どちらですか。",
+       "vi": "Chị Hà, nước chị là nước nào?"
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u9-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Ngày đầu vào lớp tiếng Nhật, em gặp một bạn lần đầu. Hãy chào, nói tên mình và nhờ bạn giúp đỡ.",
+     "goiY": [
+      "Từ khóa: はじめまして",
+      "よろしく おねがいします",
+      "Khung câu: はじめまして。わたしは ＿＿です。よろしく おねがいします。"
+     ],
+     "mau": [
+      {
+       "en": "はじめまして。わたしは ハーです。よろしく おねがいします。",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u9-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Em muốn hỏi một bạn mới quen đến từ nước nào. Bạn ấy đến từ Thái Lan.",
+     "goiY": [
+      "Từ khóa: おくに",
+      "どちら",
+      "Khung câu: A：おくには ＿＿ですか。 B：＿＿です。"
+     ],
+     "mau": [
+      {
+       "en": "A：おくには どちらですか。 B：タイです。",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "h",
+     "text": "📋 Bảng từ vựng của slot"
     },
     {
      "t": "table",
@@ -3632,10 +6114,6 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
        "Không, không phải"
       ]
      ]
-    },
-    {
-     "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 1 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
     }
    ]
   },
@@ -3643,16 +6121,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u10",
    "kind": "review",
    "title": "🗓 Slot 11 của cô · Bài 1 · ST1: Nghề nghiệp, nơi học",
-   "goal": "Nắm đủ nội dung Slot 11 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 11 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 11 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 1 · ST1: Nghề nghiệp, nơi học",
+     "title": "Slot 11 học gì (theo trang của cô)",
      "items": [
       "チャレンジ4–6: お仕事は？",
       "～ですか / はい / いいえ、～じゃありません",
@@ -3662,7 +6136,210 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
     },
     {
      "t": "h",
-     "text": "Từ vựng của slot"
+     "text": "📘 Nghề nghiệp, nơi học"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "仕事",
+       "pos": "",
+       "ipa": "しごと",
+       "vi": "Công việc (お仕事: công việc của bạn)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "学生",
+       "pos": "",
+       "ipa": "がくせい",
+       "vi": "Học sinh, sinh viên",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "先生",
+       "pos": "",
+       "ipa": "せんせい",
+       "vi": "Thầy, cô giáo (gọi người khác)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "教師",
+       "pos": "",
+       "ipa": "きょうし",
+       "vi": "Giáo viên (nói về nghề của mình)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "会社員",
+       "pos": "",
+       "ipa": "かいしゃいん",
+       "vi": "Nhân viên công ty",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "社員",
+       "pos": "",
+       "ipa": "しゃいん",
+       "vi": "Nhân viên (của công ty nào đó)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "高校",
+       "pos": "",
+       "ipa": "こうこう",
+       "vi": "Trường THPT (cấp 3)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "大学",
+       "pos": "",
+       "ipa": "だいがく",
+       "vi": "Trường đại học",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "日本語学校",
+       "pos": "",
+       "ipa": "にほんごがっこう",
+       "vi": "Trường tiếng Nhật",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "銀行員",
+       "pos": "",
+       "ipa": "ぎんこういん",
+       "vi": "Nhân viên ngân hàng · từ thêm trong slide",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "医者",
+       "pos": "",
+       "ipa": "いしゃ",
+       "vi": "Bác sĩ · từ thêm trong slide",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "お仕事は？",
+     "items": [
+      "**A：あのう、パクさん、おしごとは？ B：がくせいです。**",
+      "Hỏi nghề nghiệp. あのう dùng để mở lời nhẹ nhàng."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N1 は N2 ですか / はい・いいえ",
+     "items": [
+      "**A：かいしゃいんですか。B：はい、かいしゃいんです。 / いいえ、かいしゃいんじゃ ありません。**",
+      "Thêm か cuối câu để hỏi. Phủ định: N じゃ ありません."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N1 の N2",
+     "items": [
+      "**わたしは FPTだいがくの がくせいです。**",
+      "の nối hai danh từ: N1 làm rõ cho N2 (sinh viên của trường nào, nhân viên của công ty nào)."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Chú ý cách dùng từ",
+     "items": [
+      "**しゃいん / かいしゃいん:** FPTの しゃいん (nhân viên của FPT); nói nghề chung thì かいしゃいん.**きょうし / せんせい:** nói nghề của mình dùng きょうし; gọi hoặc nói về giáo viên khác dùng せんせい."
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "ベトナムです。たなかさん、おしごとは？",
+       "vi": "Việt Nam. Anh Tanaka làm nghề gì?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "かいしゃいんです。ハーさんは がくせいですか。",
+       "vi": "Tôi là nhân viên công ty. Chị Hà là sinh viên à?"
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "はい、FPTだいがくの がくせいです。",
+       "vi": "Vâng, tôi là sinh viên Đại học FPT."
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "やってみよう ST1"
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u10-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Ở buổi giao lưu, em hỏi nghề của anh Tanaka. Anh ấy là nhân viên công ty.",
+     "goiY": [
+      "Từ khóa: あのう",
+      "おしごと",
+      "Khung câu: A：あのう、＿＿さん、おしごとは？ B：＿＿です。"
+     ],
+     "mau": [
+      {
+       "en": "A：あのう、たなかさん、おしごとは？ B：かいしゃいんです。",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u10-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Bạn hỏi em có phải nhân viên công ty không. Em trả lời không phải, em là sinh viên Đại học FPT.",
+     "goiY": [
+      "Từ khóa: いいえ",
+      "じゃありません",
+      "の",
+      "Khung câu: いいえ、＿＿じゃありません。＿＿の がくせいです。"
+     ],
+     "mau": [
+      {
+       "en": "いいえ、かいしゃいんじゃありません。FPTだいがくの がくせいです。",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "h",
+     "text": "📋 Bảng từ vựng của slot"
     },
     {
      "t": "table",
@@ -3728,10 +6405,6 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
        "Bác sĩ"
       ]
      ]
-    },
-    {
-     "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 1 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
     }
    ]
   },
@@ -3739,16 +6412,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u11",
    "kind": "review",
    "title": "🗓 Slot 12 của cô · Bài 1 · ST2: Tuổi, ngày sinh",
-   "goal": "Nắm đủ nội dung Slot 12 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 12 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 12 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 1 · ST2: Tuổi, ngày sinh",
+     "title": "Slot 12 học gì (theo trang của cô)",
      "items": [
       "～さいです; cách nói tuổi đặc biệt",
       "Cách nói tháng: ～がつ",
@@ -3758,7 +6427,178 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
     },
     {
      "t": "h",
-     "text": "Từ vựng của slot"
+     "text": "📘 Tuổi, ngày sinh"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "誕生日",
+       "pos": "",
+       "ipa": "たんじょうび",
+       "vi": "Ngày sinh, sinh nhật",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ブラジル",
+       "pos": "",
+       "ipa": "",
+       "vi": "Brazil",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～月",
+       "pos": "",
+       "ipa": "がつ",
+       "vi": "Tháng ～",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～日",
+       "pos": "",
+       "ipa": "にち",
+       "vi": "Ngày (mùng) ～",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～歳",
+       "pos": "",
+       "ipa": "さい",
+       "vi": "～ tuổi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いつ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Khi nào",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Tuổi: số + さい",
+     "items": [
+      "**Ghi nhớ:** 1 tuổi いっさい, 8 tuổi はっさい, 10 tuổi じゅっさい, 20 tuổi はたち; các số có đuôi 1, 8, 0 cũng biến âm như vậy (21 にじゅういっさい, 18 じゅうはっさい, 30 さんじゅっさい).",
+      "いっさい — 1 tuổi · はっさい — 8 tuổi · じゅっさい — 10 tuổi · じゅうはっさい — 18 tuổi · はたち — 20 tuổi · にじゅういっさい — 21 tuổi · にじゅうはっさい — 28 tuổi · さんじゅっさい — 30 tuổi"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Tháng: số + がつ",
+     "items": [
+      "Chú ý tháng 4, 7, 9.",
+      "いちがつ — Tháng 1 · にがつ — Tháng 2 · さんがつ — Tháng 3 · しがつ — Tháng 4 · ごがつ — Tháng 5 · ろくがつ — Tháng 6 · しちがつ — Tháng 7 · はちがつ — Tháng 8 · くがつ — Tháng 9 · じゅうがつ — Tháng 10 · じゅういちがつ — Tháng 11 · じゅうにがつ — Tháng 12"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Ngày: số + にち",
+     "items": [
+      "Ngày 1–10, 14, 20, 24 có cách đọc riêng.",
+      "ついたち — Ngày 1 · ふつか — Ngày 2 · みっか — Ngày 3 · よっか — Ngày 4 · いつか — Ngày 5 · むいか — Ngày 6 · なのか — Ngày 7 · ようか — Ngày 8 · ここのか — Ngày 9 · とおか — Ngày 10 · じゅうよっか — Ngày 14 · はつか — Ngày 20 · にじゅうよっか — Ngày 24 · じゅういちにち — Ngày 11 · じゅうしちにち — Ngày 17 · じゅうくにち — Ngày 19"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "たんじょうびは いつですか",
+     "items": [
+      "**A：たんじょうびは いつですか。 B：じゅうがつ はつかです。**",
+      "いつ hỏi “khi nào”. Trả lời: ～がつ ～にち です."
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "ハーさん、なんさいですか。",
+       "vi": "Hà bao nhiêu tuổi?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "じゅうはっさいです。",
+       "vi": "18 tuổi."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "たんじょうびは いつですか。",
+       "vi": "Sinh nhật bạn là khi nào?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "じゅうがつ はつかです。",
+       "vi": "Ngày 20 tháng 10."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "そうですか。",
+       "vi": "Thế à."
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u11-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Hãy nói tuổi của em.",
+     "goiY": [
+      "Từ khóa: ～さい (chú ý 1, 8, 10, 20 tuổi)",
+      "Khung câu: わたしは ＿＿さいです。"
+     ],
+     "mau": [
+      {
+       "en": "わたしは じゅうはっさいです。（18 tuổi）",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u11-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Em hỏi ngày sinh của bạn. Bạn sinh ngày 20 tháng 10.",
+     "goiY": [
+      "Từ khóa: たんじょうび",
+      "いつ",
+      "ngày 20 đọc đặc biệt",
+      "Khung câu: A：たんじょうびは ＿＿ですか。 B：＿＿がつ ＿＿です。"
+     ],
+     "mau": [
+      {
+       "en": "A：たんじょうびは いつですか。 B：じゅうがつ はつかです。",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "h",
+     "text": "📋 Bảng từ vựng của slot"
     },
     {
      "t": "table",
@@ -3799,10 +6639,6 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
        "Khi nào"
       ]
      ]
-    },
-    {
-     "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 1 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
     }
    ]
   },
@@ -3810,16 +6646,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u12",
    "kind": "review",
    "title": "🗓 Slot 13 của cô · Bài 1 · ST2: やってみよう, ôn chữ",
-   "goal": "Nắm đủ nội dung Slot 13 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 13 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 13 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 1 · ST2: やってみよう, ôn chữ",
+     "title": "Slot 13 học gì (theo trang của cô)",
      "items": [
       "やってみよう ST2: phỏng vấn tuổi, ngày sinh",
       "Ôn Hiragana, Katakana qua từ của các bài sau",
@@ -3827,8 +6659,369 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 やってみよう · Ôn chữ"
+    },
+    {
+     "t": "h",
+     "text": "やってみよう ST2"
+    },
+    {
+     "t": "h",
+     "text": "Ôn chữ qua từ mới (theo slide Slot 13)"
+    },
+    {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 1 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
+     "text": "Các từ này sẽ xuất hiện ở Bài 2 và Bài 3. Đọc được là đủ, chưa cần nhớ nghĩa."
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "きっさてん",
+       "pos": "",
+       "ipa": "",
+       "vi": "kissaten · quán giải khát",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きつえんじょ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kitsuenjo · nơi hút thuốc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "けいたいでんわ",
+       "pos": "",
+       "ipa": "",
+       "vi": "keitaidenwa · điện thoại di động",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "でんしじしょ",
+       "pos": "",
+       "ipa": "",
+       "vi": "denshijisho · từ điển điện tử",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "けしゴム",
+       "pos": "",
+       "ipa": "",
+       "vi": "keshigomu · cục tẩy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ぎゅうにく",
+       "pos": "",
+       "ipa": "",
+       "vi": "gyuuniku · thịt bò",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ぶたにく",
+       "pos": "",
+       "ipa": "",
+       "vi": "butaniku · thịt lợn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "こうちゃ",
+       "pos": "",
+       "ipa": "",
+       "vi": "koucha · trà đen",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ちゅうもん",
+       "pos": "",
+       "ipa": "",
+       "vi": "chuumon · gọi món",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "としょかん",
+       "pos": "",
+       "ipa": "",
+       "vi": "toshokan · thư viện",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ぎんこう",
+       "pos": "",
+       "ipa": "",
+       "vi": "ginkou · ngân hàng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "じゅぎょう",
+       "pos": "",
+       "ipa": "",
+       "vi": "jugyou · giờ học",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "べんとう",
+       "pos": "",
+       "ipa": "",
+       "vi": "bentou · cơm hộp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "トイレ",
+       "pos": "",
+       "ipa": "",
+       "vi": "toire · nhà vệ sinh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "インフォメーション",
+       "pos": "",
+       "ipa": "",
+       "vi": "infomeeshon · quầy thông tin",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "エスカレーター",
+       "pos": "",
+       "ipa": "",
+       "vi": "esukareetaa · thang cuốn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "エレベーター",
+       "pos": "",
+       "ipa": "",
+       "vi": "erebeetaa · thang máy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "レジ",
+       "pos": "",
+       "ipa": "",
+       "vi": "reji · quầy thu ngân",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "スーパー",
+       "pos": "",
+       "ipa": "",
+       "vi": "suupaa · siêu thị",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "レストラン",
+       "pos": "",
+       "ipa": "",
+       "vi": "resutoran · nhà hàng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "カメラ",
+       "pos": "",
+       "ipa": "",
+       "vi": "kamera · máy ảnh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "パソコン",
+       "pos": "",
+       "ipa": "",
+       "vi": "pasokon · máy tính cá nhân",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "トイレットペーパー",
+       "pos": "",
+       "ipa": "",
+       "vi": "toirettopeepaa · giấy vệ sinh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ケーキ",
+       "pos": "",
+       "ipa": "",
+       "vi": "keeki · bánh ngọt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ズボン",
+       "pos": "",
+       "ipa": "",
+       "vi": "zubon · quần dài",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "シャツ",
+       "pos": "",
+       "ipa": "",
+       "vi": "shatsu · áo sơ mi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "カレー",
+       "pos": "",
+       "ipa": "",
+       "vi": "karee · cà ri",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "スープ",
+       "pos": "",
+       "ipa": "",
+       "vi": "suupu · súp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ハンバーグ",
+       "pos": "",
+       "ipa": "",
+       "vi": "hanbaagu · thịt băm viên",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ジュース",
+       "pos": "",
+       "ipa": "",
+       "vi": "juusu · nước ép",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コーヒー",
+       "pos": "",
+       "ipa": "",
+       "vi": "koohii · cà phê",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ビール",
+       "pos": "",
+       "ipa": "",
+       "vi": "biiru · bia",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ワイン",
+       "pos": "",
+       "ipa": "",
+       "vi": "wain · rượu vang",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "インド",
+       "pos": "",
+       "ipa": "",
+       "vi": "indo · Ấn Độ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ドイツ",
+       "pos": "",
+       "ipa": "",
+       "vi": "doitsu · Đức",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "フランス",
+       "pos": "",
+       "ipa": "",
+       "vi": "furansu · Pháp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ソフトウェア",
+       "pos": "",
+       "ipa": "",
+       "vi": "sofutowea · phần mềm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ファッション",
+       "pos": "",
+       "ipa": "",
+       "vi": "fasshon · thời trang",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "フィリピン",
+       "pos": "",
+       "ipa": "",
+       "vi": "firipin · Philippines",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ニュース",
+       "pos": "",
+       "ipa": "",
+       "vi": "nyuusu · tin tức",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コンピューター",
+       "pos": "",
+       "ipa": "",
+       "vi": "konpyuutaa · máy tính",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "パーティー",
+       "pos": "",
+       "ipa": "",
+       "vi": "paatii · bữa tiệc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ファイル",
+       "pos": "",
+       "ipa": "",
+       "vi": "fairu · tệp tin",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
     }
    ]
   },
@@ -3836,16 +7029,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u13",
    "kind": "review",
    "title": "🗓 Slot 14 của cô · Bài 1 · ST3: Sở thích",
-   "goal": "Nắm đủ nội dung Slot 14 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 14 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 14 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 1 · ST3: Sở thích",
+     "title": "Slot 14 học gì (theo trang của cô)",
      "items": [
       "チャレンジ1: しゅみは なんですか",
       "チャレンジ2: N1と N2 (và)",
@@ -3855,7 +7044,221 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
     },
     {
      "t": "h",
-     "text": "Từ vựng của slot"
+     "text": "📘 Sở thích"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "趣味",
+       "pos": "",
+       "ipa": "しゅみ",
+       "vi": "Sở thích",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "スポーツ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Thể thao",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "サッカー",
+       "pos": "",
+       "ipa": "",
+       "vi": "Bóng đá",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "テニス",
+       "pos": "",
+       "ipa": "",
+       "vi": "Quần vợt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "水泳",
+       "pos": "",
+       "ipa": "すいえい",
+       "vi": "Bơi lội",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "映画",
+       "pos": "",
+       "ipa": "えいが",
+       "vi": "Phim, điện ảnh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "音楽",
+       "pos": "",
+       "ipa": "おんがく",
+       "vi": "Âm nhạc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "読書",
+       "pos": "",
+       "ipa": "どくしょ",
+       "vi": "Đọc sách",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "旅行",
+       "pos": "",
+       "ipa": "りょこう",
+       "vi": "Du lịch",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "料理",
+       "pos": "",
+       "ipa": "りょうり",
+       "vi": "Nấu ăn, món ăn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "何",
+       "pos": "",
+       "ipa": "なん",
+       "vi": "Cái gì",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あ（っ）",
+       "pos": "",
+       "ipa": "あ",
+       "vi": "A! (khi chợt nhận ra)",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "しゅみは なんですか",
+     "items": [
+      "**A：しゅみは なんですか。 B：サッカーです。**",
+      "なん (何): cái gì."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N1 と N2 (và)",
+     "items": [
+      "**しゅみは りょこうと えいがです。**",
+      "と nối hai danh từ."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N3 も N2 です (cũng)",
+     "items": [
+      "**A：しゅみは どくしょです。 B：あ、わたしの しゅみも どくしょです。**",
+      "も thay cho は khi điều mình nói giống với điều vừa được nói."
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "キムさん、しゅみは なんですか。",
+       "vi": "Kim, sở thích của bạn là gì?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "りょこうと えいがです。ハーさんは？",
+       "vi": "Du lịch và xem phim. Còn Hà?"
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "あ、わたしの しゅみも えいがです。",
+       "vi": "A, sở thích của mình cũng là xem phim."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "そうですか。",
+       "vi": "Thế à."
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "やってみよう ST3"
+    },
+    {
+     "t": "p",
+     "text": "Tìm trong nhóm một bạn có cùng sở thích với em, rồi nói câu có も."
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u13-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Em hỏi sở thích của bạn. Bạn thích du lịch và xem phim.",
+     "goiY": [
+      "Từ khóa: しゅみ",
+      "なん",
+      "と",
+      "Khung câu: A：しゅみは ＿＿ですか。 B：＿＿と ＿＿です。"
+     ],
+     "mau": [
+      {
+       "en": "A：しゅみは なんですか。 B：りょこうと えいがです。",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u13-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Bạn vừa nói sở thích của bạn là nấu ăn. Em cũng thích nấu ăn. Em nói gì?",
+     "goiY": [
+      "Từ khóa: あ",
+      "も",
+      "Khung câu: あ、わたしの しゅみ＿＿ ＿＿です。"
+     ],
+     "mau": [
+      {
+       "en": "あ、わたしの しゅみも りょうりです。",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "h",
+     "text": "📋 Bảng từ vựng của slot"
     },
     {
      "t": "table",
@@ -3926,10 +7329,6 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
        "A! (khi chợt nhận ra)"
       ]
      ]
-    },
-    {
-     "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 1 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
     }
    ]
   },
@@ -3937,16 +7336,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u14",
    "kind": "review",
    "title": "🗓 Slot 15 của cô · Bài 1 · Chữ Hán 1, tự giới thiệu",
-   "goal": "Nắm đủ nội dung Slot 15 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 15 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 15 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 1 · Chữ Hán 1, tự giới thiệu",
+     "title": "Slot 15 học gì (theo trang của cô)",
      "items": [
       "Tổng quan chữ Hán: tượng hình, quy tắc viết, âm On, âm Kun, âm Hán Việt",
       "9 chữ Hán Bài 1: 私 人 才 学 生 校 日 本 語",
@@ -3954,97 +7349,126 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Chữ Hán Bài 1"
+    },
+    {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 1 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
-    }
-   ]
-  },
-  {
-   "id": "slot-co-b1-kanji",
-   "kind": "kanji",
-   "title": "🈷 Chữ Hán Bài 1 theo danh sách của cô",
-   "goal": "Đọc, viết, hiểu nghĩa 9 chữ Hán Bài 1.",
-   "minutes": 20,
-   "blocks": [
+     "text": "Chữ Hán gốc là chữ tượng hình. Viết theo quy tắc: trên trước dưới sau, trái trước phải sau. Mỗi chữ có **âm On** (âm đọc gốc Hán, thường dùng khi ghép với chữ khác), **âm Kun** (âm Nhật, thường dùng khi đứng một mình), và **âm Hán Việt** giúp người Việt nhớ nghĩa."
+    },
     {
      "t": "table",
      "head": [
       "Chữ",
       "Hán Việt",
-      "Âm On",
-      "Âm Kun",
-      "Nghĩa"
+      "Nghĩa",
+      "Âm On · Kun",
+      "Từ ví dụ"
      ],
      "rows": [
       [
        "私",
        "TƯ",
-       "し",
-       "わたし",
-       "tôi"
+       "tôi",
+       "On: し · Kun: わたし",
+       "私 (わたし) tôi"
       ],
       [
        "人",
        "NHÂN",
-       "じん, にん",
-       "ひと",
-       "người"
+       "người",
+       "On: じん, にん · Kun: ひと",
+       "日本人 (にほんじん) người Nhật · ベトナム人 (ベトナムじん) người Việt Nam · あの人 (あのひと) người kia · ３人 (さんにん) ba người"
       ],
       [
        "才",
        "TÀI",
-       "さい",
-       "",
-       "tuổi (viết thay cho 歳)"
+       "tuổi (viết thay cho 歳)",
+       "On: さい · Kun: –",
+       "２才 (にさい) 2 tuổi · ８才 (はっさい) 8 tuổi · 何才 (なんさい) mấy tuổi"
       ],
       [
        "学",
        "HỌC",
-       "がく",
-       "",
-       "học"
+       "học",
+       "On: がく · Kun: –",
+       "大学 (だいがく) đại học · 学生 (がくせい) sinh viên · 学校 (がっこう) trường học · 日本語学校 (にほんごがっこう) trường tiếng Nhật"
       ],
       [
        "生",
        "SINH",
-       "せい",
-       "",
-       "sinh, sống"
+       "sinh, sống",
+       "On: せい · Kun: –",
+       "学生 (がくせい) sinh viên · 先生 (せんせい) giáo viên"
       ],
       [
        "校",
        "HIỆU",
-       "こう",
-       "",
-       "trường"
+       "trường",
+       "On: こう · Kun: –",
+       "学校 (がっこう) trường học · 日本語学校 (にほんごがっこう) trường tiếng Nhật"
       ],
       [
        "日",
        "NHẬT",
-       "にち, じつ",
-       "ひ, び, か",
-       "ngày, mặt trời"
+       "ngày, mặt trời",
+       "On: にち, じつ · Kun: ひ, び, か",
+       "日本人 (にほんじん) người Nhật · 日本 (にほん) Nhật Bản · 日本語 (にほんご) tiếng Nhật · １０日 (とおか) mùng 10"
       ],
       [
        "本",
        "BẢN",
-       "ほん",
-       "",
-       "gốc; sách"
+       "gốc; sách",
+       "On: ほん · Kun: –",
+       "日本人 (にほんじん) người Nhật · 日本 (にほん) Nhật Bản · 本 (ほん) sách · 日本語 (にほんご) tiếng Nhật"
       ],
       [
        "語",
        "NGỮ",
-       "ご",
-       "",
-       "ngôn ngữ"
+       "ngôn ngữ",
+       "On: ご · Kun: –",
+       "日本語 (にほんご) tiếng Nhật · ベトナム語 (ベトナムご) tiếng Việt · 日本語学校 (にほんごがっこう) trường tiếng Nhật"
       ]
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Tự giới thiệu (作文1)"
+    },
+    {
+     "t": "p",
+     "text": "作文1 là bài tự giới thiệu đơn giản, dùng các mẫu câu của Bài 1. Theo đề cương, em chuẩn bị bài viết ở nhà (có thể dùng AI để kiểm tra), rồi trình bày trước lớp và trả lời 3 câu hỏi của giảng viên. Thang điểm: trình bày 40 điểm, mỗi câu trả lời 20 điểm."
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u14-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Hãy tự giới thiệu trong 5–7 câu: chào, tên, nước, trường hoặc nghề, tuổi, sinh nhật, sở thích, lời chào cuối.",
+     "goiY": [
+      "Ý cần có: はじめまして → tên → người nước nào → trường/nghề → tuổi → sinh nhật → sở thích → よろしく",
+      "Khung: はじめまして。わたしは ＿です。＿じんです。＿の がくせいです。＿さいです。たんじょうびは ＿です。しゅみは ＿です。よろしく おねがいします。"
+     ],
+     "mau": [
+      {
+       "en": "はじめまして。わたしは ハーです。ベトナムじんです。FPTだいがくの がくせいです。じゅうはっさいです。たんじょうびは さんがつ にじゅういちにちです。しゅみは りょこうと えいがです。よろしく おねがいします。",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
      "t": "write",
      "id": "slotco-viet-b1",
-     "title": "Tập viết chữ Hán Bài 1",
+     "title": "✍️ Tập viết chữ Hán Bài 1",
      "chars": [
       "私",
       "人",
@@ -4669,16 +8093,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u15",
    "kind": "review",
    "title": "🗓 Slot 16 của cô · Bài 2 · ST1: Ở đâu? Tầng mấy?",
-   "goal": "Nắm đủ nội dung Slot 16 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 16 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 16 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 2 · ST1: Ở đâu? Tầng mấy?",
+     "title": "Slot 16 học gì (theo trang của cô)",
      "items": [
       "Mục tiêu Bài 2",
       "チャレンジ1: ～は なんかいですか (tầng mấy)",
@@ -4687,8 +8107,403 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Bài 2 · Mục tiêu"
+    },
+    {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 2 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
+     "text": "**お店の人や友達と簡単なやりとりをして、買い物をしたり料理の注文をしたりすることができる。**"
+    },
+    {
+     "t": "p",
+     "text": "Trao đổi đơn giản với nhân viên cửa hàng hoặc bạn bè để mua đồ và gọi món."
+    },
+    {
+     "t": "h",
+     "text": "Ba tiểu chủ đề (ST)"
+    },
+    {
+     "t": "note",
+     "title": "Mục tiêu Can-do",
+     "items": [
+      "ST1 · どこですか — Ở đâu? — Có thể làm được: Hỏi được món đồ mình muốn mua ở đâu. — Slot 16",
+      "ST2 · いくらですか — Bao nhiêu tiền? — Có thể làm được: Hỏi được giá món đồ mình muốn mua. — Slot 17, Slot 18",
+      "ST3 · レストラン — Nhà hàng — Có thể làm được: Gọi được món ở nhà hàng; hỏi được đồ bỏ quên là của ai. — Slot 18, Slot 19"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "話してみよう · Cùng nghĩ trước giờ học",
+     "items": [
+      "Ở Nhật, khi vào một trung tâm thương mại hay nhà hàng lần đầu, em cần hỏi những gì? Ghi ra 3 câu em muốn nói được sau Bài 2."
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Tầng mấy? Ở đâu?"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "ここ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Chỗ này, ở đây",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "そこ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Chỗ đó",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あそこ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Chỗ kia, đằng kia",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "こちら",
+       "pos": "",
+       "ipa": "",
+       "vi": "Phía này (lịch sự)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "そちら",
+       "pos": "",
+       "ipa": "",
+       "vi": "Phía đó (lịch sự)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あちら",
+       "pos": "",
+       "ipa": "",
+       "vi": "Phía kia (lịch sự)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "どこ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Ở đâu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "インフォメーション",
+       "pos": "",
+       "ipa": "",
+       "vi": "Quầy thông tin",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "エスカレーター",
+       "pos": "",
+       "ipa": "",
+       "vi": "Thang cuốn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "エレベーター",
+       "pos": "",
+       "ipa": "",
+       "vi": "Thang máy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きつえんじょ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Nơi hút thuốc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "トイレ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Nhà vệ sinh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "レジ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Quầy thu ngân",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "きっさてん",
+       "pos": "",
+       "ipa": "",
+       "vi": "Quán giải khát",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "１００円ショップ",
+       "pos": "",
+       "ipa": "ひゃくえんショップ",
+       "vi": "Cửa hàng 100 Yên",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "レストラン",
+       "pos": "",
+       "ipa": "",
+       "vi": "Nhà hàng, quán ăn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "地下",
+       "pos": "",
+       "ipa": "ちか",
+       "vi": "Tầng hầm, dưới lòng đất",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～階",
+       "pos": "",
+       "ipa": "かい",
+       "vi": "Tầng ～",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～屋",
+       "pos": "",
+       "ipa": "や",
+       "vi": "Cửa hàng, hiệu ～ (本屋: hiệu sách)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "カメラ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Máy ảnh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "携帯電話",
+       "pos": "",
+       "ipa": "けいたいでんわ",
+       "vi": "Điện thoại di động",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "電子辞書",
+       "pos": "",
+       "ipa": "でんしじしょ",
+       "vi": "Kim từ điển",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "パソコン",
+       "pos": "",
+       "ipa": "",
+       "vi": "Máy tính cá nhân",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "くつ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Giày",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "消しゴム",
+       "pos": "",
+       "ipa": "けしゴム",
+       "vi": "Cục tẩy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ペン",
+       "pos": "",
+       "ipa": "",
+       "vi": "Bút",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "トイレットペーパー",
+       "pos": "",
+       "ipa": "",
+       "vi": "Giấy vệ sinh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "油",
+       "pos": "",
+       "ipa": "あぶら",
+       "vi": "Dầu ăn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "米",
+       "pos": "",
+       "ipa": "こめ",
+       "vi": "Gạo",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "卵",
+       "pos": "",
+       "ipa": "たまご",
+       "vi": "Trứng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "パン",
+       "pos": "",
+       "ipa": "",
+       "vi": "Bánh mì",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "水",
+       "pos": "",
+       "ipa": "みず",
+       "vi": "Nước",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "～は なんかいですか",
+     "items": [
+      "**A：すみません、くつやは なんかいですか。 B：にかいです。**",
+      "**Ghi nhớ:** tầng 1 いっかい, 3 さんがい (hoặc さんかい), 6 ろっかい, 8 はっかい, 10 じゅっかい; hỏi tầng: なんかい. Tầng hầm: ちか いっかい.",
+      "いっかい — Tầng 1 · にかい — Tầng 2 · さんがい — Tầng 3 · よんかい — Tầng 4 · ごかい — Tầng 5 · ろっかい — Tầng 6 · ななかい — Tầng 7 · はっかい — Tầng 8 · きゅうかい — Tầng 9 · じゅっかい — Tầng 10"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "ここ · そこ · あそこ · どこ",
+     "items": [
+      "**A：すみません、エスカレーターは どこですか。 B：あそこです。**",
+      "ここ: chỗ gần người nói; そこ: chỗ gần người nghe; あそこ: chỗ xa cả hai; どこ: hỏi ở đâu. Câu ここは トイレです nghĩa là “chỗ này là nhà vệ sinh”."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "こちら · そちら · あちら",
+     "items": [
+      "**A：カメラは どこですか。 B：カメラは あちらです。**",
+      "Cách nói lịch sự (nhân viên hay dùng với khách), mang nghĩa phương hướng: phía này, phía đó, phía kia."
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "いらっしゃいませ。",
+       "vi": "Kính chào quý khách."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "すみません、くつやは なんかいですか。",
+       "vi": "Xin lỗi, hiệu giày ở tầng mấy?"
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "さんがいです。エスカレーターは あちらです。",
+       "vi": "Tầng 3 ạ. Thang cuốn ở phía kia."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "そうですか。ありがとうございます。",
+       "vi": "Vậy à. Cảm ơn chị."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "👥 やってみよう · Hỏi chỗ trong trung tâm thương mại",
+     "items": [
+      "**Vai A ·**Khách: hỏi 3 thứ em muốn mua ở tầng mấy, ở đâu.",
+      "**Vai B ·**Nhân viên quầy thông tin: xem sơ đồ và trả lời, dùng こちら/あちら.",
+      "Mẫu câu dùng: すみません、～は なんかいですか。 · ～かいです。 · ～は どこですか。 · あちらです。 · ありがとうございます。"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u15-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Ở trung tâm thương mại, em muốn hỏi nhà hàng ở tầng mấy. Nhà hàng ở tầng 5.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u15-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Em hỏi nhân viên nhà vệ sinh ở đâu. Nhân viên chỉ về phía đằng kia.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
     }
    ]
   },
@@ -4696,16 +8511,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u16",
    "kind": "review",
    "title": "🗓 Slot 17 của cô · Bài 2 · ST2: Bao nhiêu tiền?",
-   "goal": "Nắm đủ nội dung Slot 17 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 17 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 17 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 2 · ST2: Bao nhiêu tiền?",
+     "title": "Slot 17 học gì (theo trang của cô)",
      "items": [
       "チャレンジ1: これは いくらですか; ～えん",
       "これ, それ, あれ; これは なんですか",
@@ -4714,8 +8525,235 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Bao nhiêu tiền?"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "これ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Cái này",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "それ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Cái đó",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あれ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Cái kia",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "この～",
+       "pos": "",
+       "ipa": "この",
+       "vi": "Cái ～ này",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "その～",
+       "pos": "",
+       "ipa": "その",
+       "vi": "Cái ～ đó",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "あの～",
+       "pos": "",
+       "ipa": "あの",
+       "vi": "Cái ～ kia",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "かばん",
+       "pos": "",
+       "ipa": "",
+       "vi": "Cặp, túi xách",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ズボン",
+       "pos": "",
+       "ipa": "",
+       "vi": "Quần dài",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "Tシャツ",
+       "pos": "",
+       "ipa": "ティーシャツ",
+       "vi": "Áo phông",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "時計",
+       "pos": "",
+       "ipa": "とけい",
+       "vi": "Đồng hồ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～円",
+       "pos": "",
+       "ipa": "えん",
+       "vi": "～ Yên",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いくら",
+       "pos": "",
+       "ipa": "",
+       "vi": "Bao nhiêu tiền",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "店員",
+       "pos": "",
+       "ipa": "てんいん",
+       "vi": "Nhân viên bán hàng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いらっしゃいませ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Kính chào quý khách",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ありがとうございます",
+       "pos": "",
+       "ipa": "",
+       "vi": "Xin cảm ơn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "じゃ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Thế thì, vậy thì",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "これ · それ · あれ",
+     "items": [
+      "**A：これは なんですか。 B：それは でんしじしょです。**",
+      "Chỉ đồ vật: これ (gần người nói), それ (gần người nghe), あれ (xa cả hai). Người hỏi nói これ thì người trả lời nói それ."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "～は いくらですか · ～えんです",
+     "items": [
+      "**A：すみません、これは いくらですか。 B：よんせんえんです。**",
+      "**Ghi nhớ:** 300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく, 1.000 せん, 3.000 さんぜん, 8.000 はっせん, 10.000 いちまん; + えん.",
+      "さんびゃくえん — 300 yên · ろっぴゃくえん — 600 yên · はっぴゃくえん — 800 yên · せんえん — 1.000 yên · さんぜんえん — 3.000 yên · はっせんえん — 8.000 yên · いちまんえん — 10.000 yên"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "この · その · あの + N",
+     "items": [
+      "**A：あの Tシャツは いくらですか。 B：さんぜんえんです。**",
+      "Khi có danh từ phía sau thì dùng この/その/あの, không dùng これ/それ/あれ."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "～ですか · はい · いいえ",
+     "items": [
+      "**A：これは エスカレーターですか。 B：いいえ、エスカレーターじゃ ありません。エレベーターです。**"
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "いらっしゃいませ。",
+       "vi": "Kính chào quý khách."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "すみません、この かばんは いくらですか。",
+       "vi": "Xin lỗi, cái cặp này bao nhiêu tiền?"
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "にせんはっぴゃくえんです。",
+       "vi": "2.800 yên ạ."
+      }
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 2 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u16-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Ở cửa hàng, em chỉ vào chiếc đồng hồ ở cạnh nhân viên và hỏi giá. Giá 3.500 yên.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u16-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Em cầm một món đồ lạ trong cửa hàng và hỏi đây là cái gì. Đó là kim từ điển.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
     }
    ]
   },
@@ -4723,16 +8761,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u17",
    "kind": "review",
    "title": "🗓 Slot 18 của cô · Bài 2 · ST2–3: Mua hàng, món ăn",
-   "goal": "Nắm đủ nội dung Slot 18 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 18 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 18 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 2 · ST2–3: Mua hàng, món ăn",
+     "title": "Slot 18 học gì (theo trang của cô)",
      "items": [
       "チャレンジ3: じゃ、～を ください",
       "やってみよう ST2: đóng vai mua hàng",
@@ -4742,8 +8776,272 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Mua hàng · Món ăn"
+    },
+    {
+     "t": "note",
+     "title": "じゃ、～を ください",
+     "items": [
+      "**A：その Tシャツは いくらですか。 B：にせんえんです。 A：じゃ、それを ください。**",
+      "N を ください: lấy cho tôi N, tôi mua N. じゃ: vậy thì (khi đã quyết định)."
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "B",
+       "role": "b",
+       "text": "そうですか。その かばんは？",
+       "vi": "Vậy à. Còn cái cặp đó?"
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "せんごひゃくえんです。",
+       "vi": "1.500 yên ạ."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "じゃ、それを ください。",
+       "vi": "Vậy cho tôi cái đó."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "👥 やってみよう · Mua đồ ở cửa hàng",
+     "items": [
+      "**Vai A ·**Khách: hỏi giá ít nhất 2 món, chọn mua 1 món với tổng không quá 5.000 yên.",
+      "**Vai B ·**Nhân viên: chào khách, trả lời giá theo bảng.",
+      "Mẫu câu dùng: いらっしゃいませ。 · すみません、この ～は いくらですか。 · ～えんです。 · その ～は？ · じゃ、それを ください。"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "ST3 · レストラン"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "魚",
+       "pos": "",
+       "ipa": "さかな",
+       "vi": "Cá",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "肉",
+       "pos": "",
+       "ipa": "にく",
+       "vi": "Thịt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "牛肉",
+       "pos": "",
+       "ipa": "ぎゅうにく",
+       "vi": "Thịt bò",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "鶏肉",
+       "pos": "",
+       "ipa": "とりにく",
+       "vi": "Thịt gà",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "豚肉",
+       "pos": "",
+       "ipa": "ぶたにく",
+       "vi": "Thịt lợn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "野菜",
+       "pos": "",
+       "ipa": "やさい",
+       "vi": "Rau",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "イチゴ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Quả dâu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "リンゴ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Quả táo",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "カレー",
+       "pos": "",
+       "ipa": "",
+       "vi": "Cà ri",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "スープ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Canh, súp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "とんかつ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Thịt lợn chiên xù",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ハンバーグ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Thịt băm viên",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ご飯",
+       "pos": "",
+       "ipa": "ごはん",
+       "vi": "Cơm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ライス",
+       "pos": "",
+       "ipa": "",
+       "vi": "Cơm (gọi trong nhà hàng)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ジュース",
+       "pos": "",
+       "ipa": "",
+       "vi": "Nước ép, nước ngọt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コーヒー",
+       "pos": "",
+       "ipa": "",
+       "vi": "Cà phê",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "紅茶",
+       "pos": "",
+       "ipa": "こうちゃ",
+       "vi": "Trà đen",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "お茶",
+       "pos": "",
+       "ipa": "おちゃ",
+       "vi": "Trà",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ビール",
+       "pos": "",
+       "ipa": "",
+       "vi": "Bia",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ワイン",
+       "pos": "",
+       "ipa": "",
+       "vi": "Rượu vang",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "なんの りょうりですか (N1の N2: làm từ)",
+     "items": [
+      "**A：とんかつは なんの りょうりですか。 B：ぶたにくの りょうりです。**",
+      "イチゴの ケーキ (bánh dâu), やさいの ジュース (nước ép rau), さかなの スープ (súp cá)."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "～は ～ごで なんですか",
+     "items": [
+      "**A：ぶたにくは えいごで なんですか。 B：Porkです。**",
+      "Hỏi một từ trong tiếng khác gọi là gì. Câu rất hữu ích khi gặp từ mới."
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 2 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u17-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Em hỏi giá chiếc áo phông ở gần nhân viên (2.000 yên), thấy rẻ nên quyết định mua.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u17-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Ở nhà hàng Nhật, em hỏi món とんかつ được làm từ gì. Đó là món thịt lợn.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
     }
    ]
   },
@@ -4751,16 +9049,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u18",
    "kind": "review",
    "title": "🗓 Slot 19 của cô · Bài 2 · ST3: Gọi món, đồ của ai",
-   "goal": "Nắm đủ nội dung Slot 19 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 19 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 19 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 2 · ST3: Gọi món, đồ của ai",
+     "title": "Slot 19 học gì (theo trang của cô)",
      "items": [
       "チャレンジ3: どこの N (xuất xứ)",
       "チャレンジ4: ～つ; N を ～つ ください",
@@ -4770,8 +9064,228 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Gọi món · Đồ của ai"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "インド",
+       "pos": "",
+       "ipa": "",
+       "vi": "Ấn Độ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ドイツ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Đức",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "フランス",
+       "pos": "",
+       "ipa": "",
+       "vi": "Pháp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "財布",
+       "pos": "",
+       "ipa": "さいふ",
+       "vi": "Ví tiền",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "英語",
+       "pos": "",
+       "ipa": "えいご",
+       "vi": "Tiếng Anh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～語",
+       "pos": "",
+       "ipa": "ご",
+       "vi": "Tiếng (nước nào)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～つ",
+       "pos": "",
+       "ipa": "つ",
+       "vi": "～ cái, chiếc (cách đếm)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "だれ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Ai",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "注文をお願いします",
+       "pos": "",
+       "ipa": "ちゅうもんをおねがいします",
+       "vi": "Cho tôi gọi món",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "どうぞ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Xin mời",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "どこの N (xuất xứ)",
+     "items": [
+      "**A：これは どこの ビールですか。 B：ドイツの ビールです。**"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "～つ · N を ～つ ください",
+     "items": [
+      "**Ghi nhớ:** ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお.",
+      "ひとつ — 1 cái · ふたつ — 2 cái · みっつ — 3 cái · よっつ — 4 cái · いつつ — 5 cái · むっつ — 6 cái · ななつ — 7 cái · やっつ — 8 cái · ここのつ — 9 cái · とお — 10 cái",
+      "**とんかつを ふたつと カレーを ひとつ ください。**"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "ちゅうもんを おねがいします",
+     "items": [
+      "**A：すみません、ちゅうもんを おねがいします。 B：はい、どうぞ。**"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "だれの N",
+     "items": [
+      "**A：これは だれの さいふですか。 B：わたしの さいふです。**",
+      "N1の N2 có ba nghĩa trong Bài 1–2: thuộc về (たなかさんの かばん), làm từ (イチゴの ケーキ), xuất xứ (アメリカの ビール)."
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "すみません、ちゅうもんを おねがいします。",
+       "vi": "Xin lỗi, cho tôi gọi món."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "はい、どうぞ。",
+       "vi": "Vâng, xin mời."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "これは なんの りょうりですか。",
+       "vi": "Món này làm từ gì vậy?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "とりにくの りょうりです。",
+       "vi": "Món thịt gà ạ."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "じゃ、それを ふたつと ビールを ひとつ ください。",
+       "vi": "Vậy cho tôi 2 suất món đó và 1 bia."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "はい。",
+       "vi": "Vâng."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "👥 やってみよう · Gọi món ở nhà hàng",
+     "items": [
+      "**Vai A ·**Khách (2–3 người): hỏi 1 món làm từ gì, rồi gọi món và đồ uống cho cả nhóm.",
+      "**Vai B ·**Nhân viên: trả lời nguyên liệu, nhắc lại món khách gọi.",
+      "Mẫu câu dùng: すみません、ちゅうもんを おねがいします。 · はい、どうぞ。 · これは なんの りょうりですか。 · ～の りょうりです。 · ～を ～つと ～を ～つ ください。"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 2 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u18-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Em gọi món ở nhà hàng: 2 suất cà ri và 1 cà phê.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u18-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Em thấy một chiếc ví trên bàn và hỏi mọi người đây là ví của ai. Bạn Anna nhận là của mình.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u18-noi-3",
+     "kieu": "doan",
+     "title": "Tình huống 3",
+     "de": "Em hỏi bạn chai rượu vang này là của nước nào. Đó là rượu vang Pháp.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
     }
    ]
   },
@@ -4779,148 +9293,139 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u19",
    "kind": "review",
    "title": "🗓 Slot 20 của cô · Bài 2 · Chữ Hán 2, ôn tập",
-   "goal": "Nắm đủ nội dung Slot 20 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 20 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 20 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 2 · Chữ Hán 2, ôn tập",
+     "title": "Slot 20 học gì (theo trang của cô)",
      "items": [
       "14 chữ Hán: 一 二 三 四 五 六 七 八 九 十 百 千 万 円",
       "聞いてみよう, ôn tập Bài 2"
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Chữ Hán Bài 2"
+    },
+    {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 2 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
-    }
-   ]
-  },
-  {
-   "id": "slot-co-b2-kanji",
-   "kind": "kanji",
-   "title": "🈷 Chữ Hán Bài 2 theo danh sách của cô",
-   "goal": "Đọc, viết, hiểu nghĩa 14 chữ Hán Bài 2.",
-   "minutes": 20,
-   "blocks": [
+     "text": "14 chữ Hán về số và tiền. Chú ý cách đọc thay đổi theo từ đi kèm: 一日 ついたち, 一人 ひとり, 一つ ひとつ."
+    },
     {
      "t": "table",
      "head": [
       "Chữ",
       "Hán Việt",
-      "Âm On",
-      "Âm Kun",
-      "Nghĩa"
+      "Nghĩa",
+      "Âm On · Kun",
+      "Từ ví dụ"
      ],
      "rows": [
       [
        "一",
        "NHẤT",
-       "いち",
-       "ひと・つ",
-       "một"
+       "một",
+       "On: いち · Kun: ひと・つ",
+       "一日 (ついたち) ngày mùng 1 · 一つ (ひとつ) 1 cái · 一人 (ひとり) 1 người"
       ],
       [
        "二",
        "NHỊ",
-       "に",
-       "ふた・つ",
-       "hai"
+       "hai",
+       "On: に · Kun: ふた・つ",
+       "二日 (ふつか) ngày mùng 2 · 二つ (ふたつ) 2 cái · 二人 (ふたり) 2 người"
       ],
       [
        "三",
        "TAM",
-       "さん",
-       "みっ・つ",
-       "ba"
+       "ba",
+       "On: さん · Kun: みっ・つ",
+       "三日 (みっか) ngày mùng 3 · 三つ (みっつ) 3 cái · 三人 (さんにん) 3 người"
       ],
       [
        "四",
        "TỨ",
-       "し",
-       "よん, よっ・つ",
-       "bốn"
+       "bốn",
+       "On: し · Kun: よん, よっ・つ",
+       "四日 (よっか) ngày mùng 4 · 四つ (よっつ) 4 cái · 四人 (よにん) 4 người"
       ],
       [
        "五",
        "NGŨ",
-       "ご",
-       "いつ・つ",
-       "năm"
+       "năm",
+       "On: ご · Kun: いつ・つ",
+       "五日 (いつか) ngày mùng 5 · 五つ (いつつ) 5 cái"
       ],
       [
        "六",
        "LỤC",
-       "ろく",
-       "むっ・つ",
-       "sáu"
+       "sáu",
+       "On: ろく · Kun: むっ・つ",
+       "六日 (むいか) ngày mùng 6 · 六つ (むっつ) 6 cái · 六百 (ろっぴゃく) 600"
       ],
       [
        "七",
        "THẤT",
-       "しち",
-       "なな・つ",
-       "bảy"
+       "bảy",
+       "On: しち · Kun: なな・つ",
+       "七日 (なのか) ngày mùng 7 · 七つ (ななつ) 7 cái"
       ],
       [
        "八",
        "BÁT",
-       "はち",
-       "やっ・つ",
-       "tám"
+       "tám",
+       "On: はち · Kun: やっ・つ",
+       "八日 (ようか) ngày mùng 8 · 八つ (やっつ) 8 cái"
       ],
       [
        "九",
        "CỬU",
-       "きゅう, く",
-       "ここの・つ",
-       "chín"
+       "chín",
+       "On: きゅう, く · Kun: ここの・つ",
+       "九日 (ここのか) ngày mùng 9 · 九つ (ここのつ) 9 cái"
       ],
       [
        "十",
        "THẬP",
-       "じゅう",
-       "とお",
-       "mười"
+       "mười",
+       "On: じゅう · Kun: とお",
+       "十日 (とおか) ngày mùng 10"
       ],
       [
        "百",
        "BÁCH",
-       "ひゃく",
-       "",
-       "trăm"
+       "trăm",
+       "On: ひゃく · Kun: –",
+       "三百 (さんびゃく) 300 · 六百 (ろっぴゃく) 600 · 百円 (ひゃくえん) 100 yên"
       ],
       [
        "千",
        "THIÊN",
-       "せん",
-       "",
-       "nghìn"
+       "nghìn",
+       "On: せん · Kun: –",
+       "千 (せん) 1.000 · 三千 (さんぜん) 3.000 · 千円 (せんえん) 1.000 yên"
       ],
       [
        "万",
        "VẠN",
-       "まん",
-       "",
-       "vạn (10.000)"
+       "vạn (10.000)",
+       "On: まん · Kun: –",
+       "一万 (いちまん) 10.000 · 三万 (さんまん) 30.000"
       ],
       [
        "円",
        "VIÊN",
-       "えん",
-       "",
-       "tròn; đơn vị Yên"
+       "tròn; đơn vị Yên",
+       "On: えん · Kun: –",
+       "百円 (ひゃくえん) 100 yên · 千円 (せんえん) 1.000 yên"
       ]
      ]
     },
     {
      "t": "write",
      "id": "slotco-viet-b2",
-     "title": "Tập viết chữ Hán Bài 2",
+     "title": "✍️ Tập viết chữ Hán Bài 2",
      "chars": [
       "一",
       "二",
@@ -5922,16 +10427,12 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u20",
    "kind": "review",
    "title": "🗓 Slot 24 của cô · Bài 3 · ST1: Mấy giờ? Đến mấy giờ?",
-   "goal": "Nắm đủ nội dung Slot 24 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 24 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 24 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 3 · ST1: Mấy giờ? Đến mấy giờ?",
+     "title": "Slot 24 học gì (theo trang của cô)",
      "items": [
       "Mục tiêu Bài 3",
       "いま なんじですか; ～じ ～ふん, ～じはん",
@@ -5941,8 +10442,394 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
      ]
     },
     {
+     "t": "h",
+     "text": "📘 Bài 3 · Mục tiêu"
+    },
+    {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 3 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
+     "text": "**時間や曜日を聞いたり、1年の予定や毎日の生活について簡単に話したりすることができる。**"
+    },
+    {
+     "t": "p",
+     "text": "Hỏi được giờ, thứ; nói chuyện đơn giản về kế hoạch trong năm và sinh hoạt hằng ngày."
+    },
+    {
+     "t": "h",
+     "text": "Ba tiểu chủ đề (ST)"
+    },
+    {
+     "t": "note",
+     "title": "Mục tiêu Can-do",
+     "items": [
+      "ST1 · 何時までですか — Đến mấy giờ? — Có thể làm được: Hỏi được giờ mở cửa, giờ học và ngày nghỉ. — Slot 24, Slot 25",
+      "ST2 · 私のスケジュール — Lịch của tôi — Có thể làm được: Hỏi về lịch trong năm của trường; nói được kế hoạch một năm của mình. — Slot 26, Slot 27",
+      "ST3 · どんな毎日？ — Một ngày thế nào? — Có thể làm được: Nói và hỏi được về sinh hoạt hằng ngày. — Slot 28, Slot 29"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Bài 3 bắt đầu dùng động từ (dạng ～ます). Cuối bài em viết 作文2 “私の1週間” (từ 100 chữ trở lên) và trình bày trước lớp."
+    },
+    {
+     "t": "note",
+     "title": "話してみよう · Cùng nghĩ trước giờ học",
+     "items": [
+      "Một tuần của em thường thế nào? Em dậy lúc mấy giờ, đi đâu, làm gì vào cuối tuần? Ghi ra 3 việc em muốn kể được bằng tiếng Nhật sau Bài 3."
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Mấy giờ? Thứ mấy?"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "今",
+       "pos": "",
+       "ipa": "いま",
+       "vi": "Bây giờ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "午前",
+       "pos": "",
+       "ipa": "ごぜん",
+       "vi": "Buổi sáng (trước 12 giờ trưa), AM",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "午後",
+       "pos": "",
+       "ipa": "ごご",
+       "vi": "Buổi chiều (sau 12 giờ trưa), PM",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "昼",
+       "pos": "",
+       "ipa": "ひる",
+       "vi": "Buổi trưa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "銀行",
+       "pos": "",
+       "ipa": "ぎんこう",
+       "vi": "Ngân hàng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "体育館",
+       "pos": "",
+       "ipa": "たいいくかん",
+       "vi": "Nhà thi đấu, nhà tập thể dục",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "図書館",
+       "pos": "",
+       "ipa": "としょかん",
+       "vi": "Thư viện",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "病院",
+       "pos": "",
+       "ipa": "びょういん",
+       "vi": "Bệnh viện",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "郵便局",
+       "pos": "",
+       "ipa": "ゆうびんきょく",
+       "vi": "Bưu điện",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "授業",
+       "pos": "",
+       "ipa": "じゅぎょう",
+       "vi": "Giờ học",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "テスト",
+       "pos": "",
+       "ipa": "",
+       "vi": "Bài kiểm tra",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "休み",
+       "pos": "",
+       "ipa": "やすみ",
+       "vi": "Nghỉ, ngày nghỉ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "時間",
+       "pos": "",
+       "ipa": "じかん",
+       "vi": "Thời gian, giờ giấc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "何時",
+       "pos": "",
+       "ipa": "なんじ",
+       "vi": "Mấy giờ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "何曜日",
+       "pos": "",
+       "ipa": "なんようび",
+       "vi": "Thứ mấy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～時",
+       "pos": "",
+       "ipa": "じ",
+       "vi": "～ giờ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～分",
+       "pos": "",
+       "ipa": "ふん",
+       "vi": "～ phút",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～時半",
+       "pos": "",
+       "ipa": "じはん",
+       "vi": "～ giờ rưỡi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "～曜日",
+       "pos": "",
+       "ipa": "ようび",
+       "vi": "Thứ ～",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "月曜日",
+       "pos": "",
+       "ipa": "げつようび",
+       "vi": "Thứ Hai",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "火曜日",
+       "pos": "",
+       "ipa": "かようび",
+       "vi": "Thứ Ba",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "水曜日",
+       "pos": "",
+       "ipa": "すいようび",
+       "vi": "Thứ Tư",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "木曜日",
+       "pos": "",
+       "ipa": "もくようび",
+       "vi": "Thứ Năm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "金曜日",
+       "pos": "",
+       "ipa": "きんようび",
+       "vi": "Thứ Sáu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "土曜日",
+       "pos": "",
+       "ipa": "どようび",
+       "vi": "Thứ Bảy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "日曜日",
+       "pos": "",
+       "ipa": "にちようび",
+       "vi": "Chủ nhật",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "いま なんじですか · ～じ",
+     "items": [
+      "**A：いま なんじですか。 B：よじです。**",
+      "**Ghi nhớ:** 4 giờ よじ, 7 giờ しちじ, 9 giờ くじ; giờ rưỡi: ～じはん; hỏi giờ: なんじ.",
+      "いちじ — 1 giờ · にじ — 2 giờ · さんじ — 3 giờ · よじ — 4 giờ · ごじ — 5 giờ · ろくじ — 6 giờ · しちじ — 7 giờ · はちじ — 8 giờ · くじ — 9 giờ · じゅうじ — 10 giờ · じゅういちじ — 11 giờ · じゅうにじ — 12 giờ"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "～ふん / ～ぷん · ～じはん",
+     "items": [
+      "**いま くじ にじゅっぷんです。 いま しちじはんです。**",
+      "**Ghi nhớ:** 1 いっぷん, 3 さんぷん, 4 よんぷん, 6 ろっぷん, 8 はっぷん, 10 じゅっぷん; còn 2 にふん, 5 ごふん, 7 ななふん, 9 きゅうふん. Hỏi phút: なんぷん.",
+      "いっぷん — 1 phút · にふん — 2 phút · さんぷん — 3 phút · よんぷん — 4 phút · ごふん — 5 phút · ろっぷん — 6 phút · ななふん — 7 phút · はっぷん — 8 phút · きゅうふん — 9 phút · じゅっぷん — 10 phút · じゅうごふん — 15 phút · にじゅっぷん — 20 phút · さんじゅっぷん — 30 phút"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "ごぜん · ごご",
+     "items": [
+      "**ごぜん くじ (9 giờ sáng) · ごご さんじ (3 giờ chiều)**",
+      "ごぜん: trước 12 giờ trưa; ごご: sau 12 giờ trưa. Nói ごぜん/ごご trước giờ."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "～から ～までです",
+     "items": [
+      "**A：ぎんこうは なんじから なんじまでですか。 B：くじから さんじまでです。**",
+      "から: từ; まで: đến. Có thể hỏi riêng: なんじからですか / なんじまでですか."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "～ようび · やすみは なんようびですか",
+     "items": [
+      "**A：やすみは なんようびですか。 B：にちようびです。**",
+      "げつようび — Thứ Hai · かようび — Thứ Ba · すいようび — Thứ Tư · もくようび — Thứ Năm · きんようび — Thứ Sáu · どようび — Thứ Bảy · にちようび — Chủ nhật"
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "すみません、としょかんは なんじからですか。",
+       "vi": "Xin lỗi, thư viện mở từ mấy giờ?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "ごぜん はちじからです。",
+       "vi": "Từ 8 giờ sáng."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "なんじまでですか。",
+       "vi": "Đến mấy giờ?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "よる くじまでです。",
+       "vi": "Đến 9 giờ tối."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "やすみは なんようびですか。",
+       "vi": "Ngày nghỉ là thứ mấy?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "げつようびです。",
+       "vi": "Thứ Hai."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "そうですか。ありがとうございます。",
+       "vi": "Vậy à. Cảm ơn."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "👥 やってみよう · Hỏi giờ mở cửa",
+     "items": [
+      "**Vai A ·**Du học sinh mới đến: hỏi 2 nơi mở từ mấy giờ đến mấy giờ và nghỉ thứ mấy.",
+      "**Vai B ·**Người địa phương: trả lời theo bảng, dùng ごぜん/ごご.",
+      "Mẫu câu dùng: すみません、～は なんじからですか。 · なんじまでですか。 · やすみは なんようびですか。 · ～じから ～じまでです。 · ありがとうございます。"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u20-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Em hỏi một người bên cạnh bây giờ là mấy giờ. Bây giờ là 9 giờ 20 sáng.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u20-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Em hỏi nhân viên bưu điện mở cửa từ mấy giờ đến mấy giờ và ngày nghỉ là thứ mấy. Bưu điện mở 9:00–17:00, nghỉ Chủ nhật.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
     }
    ]
   },
@@ -5950,242 +10837,133 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
    "id": "slot-co-u21",
    "kind": "review",
    "title": "🗓 Slot 25 của cô · Bài 3 · Chữ Hán 3",
-   "goal": "Nắm đủ nội dung Slot 25 trên lớp.",
-   "minutes": 20,
+   "goal": "Học đủ nội dung Slot 25 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
    "blocks": [
     {
-     "t": "h",
-     "text": "Slot 25 học gì"
-    },
-    {
      "t": "note",
-     "title": "Bài 3 · Chữ Hán 3",
+     "title": "Slot 25 học gì (theo trang của cô)",
      "items": [
       "12 chữ Hán: 月 火 水 木 金 土 曜 何 年 時 間 分",
       "Đọc thứ, tháng, giờ, phút viết bằng chữ Hán"
      ]
     },
     {
-     "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 3 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
-    }
-   ]
-  },
-  {
-   "id": "slot-co-u22",
-   "kind": "review",
-   "title": "🗓 Slot 26 của cô · Bài 3 · ST2: Lịch của tôi (1)",
-   "goal": "Nắm đủ nội dung Slot 26 trên lớp.",
-   "minutes": 20,
-   "blocks": [
-    {
      "t": "h",
-     "text": "Slot 26 học gì"
-    },
-    {
-     "t": "note",
-     "title": "Bài 3 · ST2: Lịch của tôi (1)",
-     "items": [
-      "チャレンジ1: なにを しますか; N を Vます",
-      "Động từ dạng ます: たべます, のみます, みます, します",
-      "チャレンジ2: どこへ いきますか; ～へ (đọc “e”)",
-      "Phản hồi: いいですね, へえ, えっ"
-     ]
+     "text": "📘 Chữ Hán Bài 3"
     },
     {
      "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 3 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
-    }
-   ]
-  },
-  {
-   "id": "slot-co-u23",
-   "kind": "review",
-   "title": "🗓 Slot 27 của cô · Bài 3 · ST2: Lịch của tôi (2)",
-   "goal": "Nắm đủ nội dung Slot 27 trên lớp.",
-   "minutes": 20,
-   "blocks": [
-    {
-     "t": "h",
-     "text": "Slot 27 học gì"
+     "text": "12 chữ Hán về thứ, tháng, năm, giờ, phút. Chú ý cách đọc đổi theo từ: 月 げつ (月よう日) · がつ (四月); 分 ふん (五分) · ぷん (十分) · わ (分かります)."
     },
-    {
-     "t": "note",
-     "title": "Bài 3 · ST2: Lịch của tôi (2)",
-     "items": [
-      "チャレンジ3: Vません (phủ định)",
-      "チャレンジ4: N(nơi chốn)で N を Vます",
-      "Bốn mùa, kỳ nghỉ trong năm",
-      "やってみよう ST2: kế hoạch một năm"
-     ]
-    },
-    {
-     "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 3 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
-    }
-   ]
-  },
-  {
-   "id": "slot-co-u24",
-   "kind": "review",
-   "title": "🗓 Slot 28 của cô · Bài 3 · ST3: Một ngày thế nào? (1)",
-   "goal": "Nắm đủ nội dung Slot 28 trên lớp.",
-   "minutes": 20,
-   "blocks": [
-    {
-     "t": "h",
-     "text": "Slot 28 học gì"
-    },
-    {
-     "t": "note",
-     "title": "Bài 3 · ST3: Một ngày thế nào? (1)",
-     "items": [
-      "チャレンジ1: まいにち, まいあさ, まいばん + Vます",
-      "チャレンジ2: N1や N2など",
-      "チャレンジ3: なにも Vません",
-      "チャレンジ4: N(giờ)に V; なんじに おきますか"
-     ]
-    },
-    {
-     "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 3 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
-    }
-   ]
-  },
-  {
-   "id": "slot-co-u25",
-   "kind": "review",
-   "title": "🗓 Slot 29 của cô · Bài 3 · ST3: Một ngày thế nào? (2)",
-   "goal": "Nắm đủ nội dung Slot 29 trên lớp.",
-   "minutes": 20,
-   "blocks": [
-    {
-     "t": "h",
-     "text": "Slot 29 học gì"
-    },
-    {
-     "t": "note",
-     "title": "Bài 3 · ST3: Một ngày thế nào? (2)",
-     "items": [
-      "チャレンジ5: N1から N2まで V",
-      "チャレンジ6: どこ(へ)も いきません",
-      "やってみよう ST3: phỏng vấn một ngày của bạn",
-      "作文2: 私の1週間 (từ 100 chữ)"
-     ]
-    },
-    {
-     "t": "p",
-     "text": "Phần giải thích chi tiết, hội thoại và bài luyện của nội dung này nằm ở các mục Bài 3 phía trên (hội thoại, từ vựng, ngữ pháp, chữ Hán). Học xong thì làm đề ôn tập bộ môn ở mục cuối."
-    }
-   ]
-  },
-  {
-   "id": "slot-co-b3-kanji",
-   "kind": "kanji",
-   "title": "🈷 Chữ Hán Bài 3 theo danh sách của cô",
-   "goal": "Đọc, viết, hiểu nghĩa 12 chữ Hán Bài 3.",
-   "minutes": 20,
-   "blocks": [
     {
      "t": "table",
      "head": [
       "Chữ",
       "Hán Việt",
-      "Âm On",
-      "Âm Kun",
-      "Nghĩa"
+      "Nghĩa",
+      "Âm On · Kun",
+      "Từ ví dụ"
      ],
      "rows": [
       [
        "月",
        "NGUYỆT",
-       "げつ, がつ",
-       "つき",
-       "mặt trăng; tháng"
+       "mặt trăng; tháng",
+       "On: げつ, がつ · Kun: つき",
+       "月よう日 (げつようび) thứ Hai · 一月 (いちがつ) tháng 1 · 四月 (しがつ) tháng 4"
       ],
       [
        "火",
        "HỎA",
-       "か",
-       "ひ",
-       "lửa"
+       "lửa",
+       "On: か · Kun: ひ",
+       "火よう日 (かようび) thứ Ba"
       ],
       [
        "水",
        "THỦY",
-       "すい",
-       "みず",
-       "nước"
+       "nước",
+       "On: すい · Kun: みず",
+       "水よう日 (すいようび) thứ Tư · 水 (みず) nước"
       ],
       [
        "木",
        "MỘC",
-       "もく",
-       "き",
-       "cây"
+       "cây",
+       "On: もく · Kun: き",
+       "木よう日 (もくようび) thứ Năm · 木 (き) cây"
       ],
       [
        "金",
        "KIM",
-       "きん",
-       "かね",
-       "vàng; tiền"
+       "vàng; tiền",
+       "On: きん · Kun: かね",
+       "金よう日 (きんようび) thứ Sáu"
       ],
       [
        "土",
        "THỔ",
-       "ど, と",
-       "つち",
-       "đất"
+       "đất",
+       "On: ど, と · Kun: つち",
+       "土よう日 (どようび) thứ Bảy"
       ],
       [
        "曜",
        "DIỆU",
-       "よう",
-       "",
-       "ngày trong tuần"
+       "ngày trong tuần",
+       "On: よう · Kun: –",
+       "曜日 (ようび) thứ (trong tuần)"
       ],
       [
        "何",
        "HÀ",
-       "",
-       "なに, なん",
-       "cái gì"
+       "cái gì",
+       "On: – · Kun: なに, なん",
+       "何よう日 (なんようび) thứ mấy · 何月 (なんがつ) tháng mấy · 何日 (なんにち) ngày mấy"
       ],
       [
        "年",
        "NIÊN",
-       "ねん",
-       "とし",
-       "năm"
+       "năm",
+       "On: ねん · Kun: とし",
+       "何年 (なんねん) năm nào; mấy năm · 一年 (いちねん) 1 năm"
       ],
       [
        "時",
        "THỜI",
-       "じ",
-       "とき",
-       "giờ, thời gian"
+       "giờ, thời gian",
+       "On: じ · Kun: とき",
+       "四時 (よじ) 4 giờ · 七時 (しちじ) 7 giờ · 九時 (くじ) 9 giờ"
       ],
       [
        "間",
        "GIAN",
-       "かん",
-       "あいだ",
-       "khoảng, giữa"
+       "khoảng, giữa",
+       "On: かん · Kun: あいだ",
+       "時間 (じかん) thời gian · 三時間 (さんじかん) 3 tiếng · 何時間 (なんじかん) mấy tiếng"
       ],
       [
        "分",
        "PHÂN",
-       "ふん, ぷん, ぶん",
-       "わ(かります)",
-       "phút; chia; hiểu"
+       "phút; chia; hiểu",
+       "On: ふん, ぷん, ぶん · Kun: わ(かります)",
+       "一分 (いっぷん) 1 phút · 六分 (ろっぷん) 6 phút · 十分 (じゅっぷん) 10 phút"
       ]
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Bảy ngày trong tuần",
+     "items": [
+      "Mỗi ngày gắn với một chữ Hán: 月 thứ hai · 火 thứ ba · 水 thứ tư · 木 thứ năm · 金 thứ sáu · 土 thứ bảy · 日 chủ nhật.",
+      "げつようび — 月よう日 · かようび — 火よう日 · すいようび — 水よう日 · もくようび — 木よう日 · きんようび — 金よう日 · どようび — 土よう日 · にちようび — 日よう日"
      ]
     },
     {
      "t": "write",
      "id": "slotco-viet-b3",
-     "title": "Tập viết chữ Hán Bài 3",
+     "title": "✍️ Tập viết chữ Hán Bài 3",
      "chars": [
       "月",
       "火",
@@ -6200,6 +10978,981 @@ export const THEO_SLOT_CO: Record<number, Lesson[]> = {
       "間",
       "分"
      ]
+    }
+   ]
+  },
+  {
+   "id": "slot-co-u22",
+   "kind": "review",
+   "title": "🗓 Slot 26 của cô · Bài 3 · ST2: Lịch của tôi (1)",
+   "goal": "Học đủ nội dung Slot 26 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
+   "blocks": [
+    {
+     "t": "note",
+     "title": "Slot 26 học gì (theo trang của cô)",
+     "items": [
+      "チャレンジ1: なにを しますか; N を Vます",
+      "Động từ dạng ます: たべます, のみます, みます, します",
+      "チャレンジ2: どこへ いきますか; ～へ (đọc “e”)",
+      "Phản hồi: いいですね, へえ, えっ"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Làm gì? Đi đâu?"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "スケジュール",
+       "pos": "",
+       "ipa": "",
+       "vi": "Kế hoạch, lịch",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "アルバイト",
+       "pos": "",
+       "ipa": "",
+       "vi": "Việc làm thêm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "スキー",
+       "pos": "",
+       "ipa": "",
+       "vi": "Trượt tuyết",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "パーティー",
+       "pos": "",
+       "ipa": "",
+       "vi": "Bữa tiệc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "バーベキュー",
+       "pos": "",
+       "ipa": "",
+       "vi": "Tiệc nướng ngoài trời",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "花火",
+       "pos": "",
+       "ipa": "はなび",
+       "vi": "Pháo hoa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "（お）花見",
+       "pos": "",
+       "ipa": "はなみ",
+       "vi": "Ngắm hoa (anh đào)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "（お）祭り",
+       "pos": "",
+       "ipa": "まつり",
+       "vi": "Lễ hội",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "桜",
+       "pos": "",
+       "ipa": "さくら",
+       "vi": "Hoa anh đào",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "（お）酒",
+       "pos": "",
+       "ipa": "さけ",
+       "vi": "Rượu (Nhật)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "（お）すし",
+       "pos": "",
+       "ipa": "すし",
+       "vi": "Món sushi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "（お）弁当",
+       "pos": "",
+       "ipa": "べんとう",
+       "vi": "Cơm hộp",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "何",
+       "pos": "",
+       "ipa": "なに",
+       "vi": "Cái gì (なに: trước を)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "行きます",
+       "pos": "",
+       "ipa": "いきます",
+       "vi": "Đi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "帰ります",
+       "pos": "",
+       "ipa": "かえります",
+       "vi": "Về, trở về",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "飲みます",
+       "pos": "",
+       "ipa": "のみます",
+       "vi": "Uống",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "食べます",
+       "pos": "",
+       "ipa": "たべます",
+       "vi": "Ăn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "見ます",
+       "pos": "",
+       "ipa": "みます",
+       "vi": "Xem, nhìn",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "します",
+       "pos": "",
+       "ipa": "",
+       "vi": "Làm, chơi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "いいですね",
+       "pos": "",
+       "ipa": "",
+       "vi": "Hay quá nhỉ!",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Động từ dạng ～ます",
+     "items": [
+      "**たべます · のみます · みます · します · いきます · かえります**",
+      "Dạng lịch sự, dùng nhiều trong hội thoại; nói việc ở hiện tại, thói quen hoặc tương lai. Câu: N は Vます (わたしは たべます)."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N を Vます · なにを しますか",
+     "items": [
+      "**A：なにを しますか。 B：バーベキューを します。**",
+      "を (đọc “o”) đánh dấu đối tượng của hành động: すしを たべます, さくらを みます, ビールを のみます. なにを しますか dùng để hỏi chung “làm gì?”."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "どこへ いきますか · ～へ いきます",
+     "items": [
+      "**A：どこへ いきますか。 B：ほっかいどうへ いきます。**",
+      "へ (đọc “e”) chỉ hướng đi tới, dùng với いきます, かえります, きます: くにへ かえります."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Phản hồi",
+     "items": [
+      "**いいですね (hay quá nhỉ) · へえ (chà) · えっ (ơ, hả)**"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u22-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Bạn kể: ngày 21 tháng 5 có tiệc du học sinh. Em tỏ ra thích thú và hỏi ở tiệc sẽ làm gì. Bạn nói: ăn món ăn, uống nước ép.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u22-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Bạn hỏi kỳ nghỉ đông em đi đâu. Em sẽ đi Hokkaido và trượt tuyết.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    }
+   ]
+  },
+  {
+   "id": "slot-co-u23",
+   "kind": "review",
+   "title": "🗓 Slot 27 của cô · Bài 3 · ST2: Lịch của tôi (2)",
+   "goal": "Học đủ nội dung Slot 27 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
+   "blocks": [
+    {
+     "t": "note",
+     "title": "Slot 27 học gì (theo trang của cô)",
+     "items": [
+      "チャレンジ3: Vません (phủ định)",
+      "チャレンジ4: N(nơi chốn)で N を Vます",
+      "Bốn mùa, kỳ nghỉ trong năm",
+      "やってみよう ST2: kế hoạch một năm"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Vません · Làm gì ở đâu"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "海",
+       "pos": "",
+       "ipa": "うみ",
+       "vi": "Biển",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "公園",
+       "pos": "",
+       "ipa": "こうえん",
+       "vi": "Công viên",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ホームステイ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Ở cùng gia đình bản địa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "バス",
+       "pos": "",
+       "ipa": "",
+       "vi": "Xe buýt",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "留学生",
+       "pos": "",
+       "ipa": "りゅうがくせい",
+       "vi": "Du học sinh",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "１年",
+       "pos": "",
+       "ipa": "いちねん",
+       "vi": "1 năm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "春",
+       "pos": "",
+       "ipa": "はる",
+       "vi": "Mùa xuân",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "夏",
+       "pos": "",
+       "ipa": "なつ",
+       "vi": "Mùa hè",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "秋",
+       "pos": "",
+       "ipa": "あき",
+       "vi": "Mùa thu",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "冬",
+       "pos": "",
+       "ipa": "ふゆ",
+       "vi": "Mùa đông",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "ゴールデンウイーク",
+       "pos": "",
+       "ipa": "",
+       "vi": "Tuần lễ vàng (đầu tháng 5)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "えっ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Ơ! Hả?",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "へえ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Chà, ồ",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Vません (phủ định)",
+     "items": [
+      "**A：くにへ かえりますか。 B：いいえ、かえりません。**",
+      "Đổi ～ます thành ～ません: いきます → いきません, します → しません. Câu hỏi bằng động từ thì trả lời bằng động từ, không dùng じゃありません."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N(nơi chốn)で N を Vます",
+     "items": [
+      "**ほっかいどうで スキーを します。 こうえんで おべんとうを たべます。**",
+      "で: nơi diễn ra hành động. So sánh: ほっかいどうへ いきます (đi tới) và ほっかいどうで スキーを します (làm ở đó)."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "Bốn mùa và kỳ nghỉ",
+     "items": [
+      "**はる · なつ · あき · ふゆ · なつやすみ · ふゆやすみ · ゴールデンウイーク**"
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "ハーさん、なつやすみ、くにへ かえりますか。",
+       "vi": "Hà ơi, nghỉ hè bạn có về nước không?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "いいえ、かえりません。とうきょうで アルバイトを します。",
+       "vi": "Không, mình không về. Mình làm thêm ở Tokyo."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "そうですか。",
+       "vi": "Vậy à."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "リンさんは？",
+       "vi": "Còn Linh?"
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "わたしは ほっかいどうへ いきます。ほっかいどうで はなびを みます。",
+       "vi": "Mình đi Hokkaido. Mình xem pháo hoa ở Hokkaido."
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "へえ、いいですね。",
+       "vi": "Chà, hay quá nhỉ."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "👥 やってみよう · Kế hoạch một năm",
+     "items": [
+      "**Vai A ·**Hỏi bạn về 3 dịp trong năm: đi đâu, làm gì ở đó. Phản hồi bằng いいですね / へえ.",
+      "**Vai B ·**Trả lời theo kế hoạch thật của em, hoặc chọn từ bảng gợi ý.",
+      "Mẫu câu dùng: ～やすみ、どこへ いきますか。 · ～へ いきます。 · ～で なにを しますか。 · ～を します。 · いいえ、～ません。 · へえ、いいですね。"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u23-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Bạn hỏi nghỉ hè em có về nước không. Em không về, em ở lại làm thêm.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u23-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Bạn hỏi Tuần lễ vàng em làm gì. Em đi Osaka và ăn sushi ở đó.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    }
+   ]
+  },
+  {
+   "id": "slot-co-u24",
+   "kind": "review",
+   "title": "🗓 Slot 28 của cô · Bài 3 · ST3: Một ngày thế nào? (1)",
+   "goal": "Học đủ nội dung Slot 28 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
+   "blocks": [
+    {
+     "t": "note",
+     "title": "Slot 28 học gì (theo trang của cô)",
+     "items": [
+      "チャレンジ1: まいにち, まいあさ, まいばん + Vます",
+      "チャレンジ2: N1や N2など",
+      "チャレンジ3: なにも Vません",
+      "チャレンジ4: N(giờ)に V; なんじに おきますか"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 Mỗi ngày · ～や～など · ～じに"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "朝",
+       "pos": "",
+       "ipa": "あさ",
+       "vi": "Buổi sáng (sớm)",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "夜",
+       "pos": "",
+       "ipa": "よる",
+       "vi": "Buổi tối, đêm",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "毎日",
+       "pos": "",
+       "ipa": "まいにち",
+       "vi": "Hằng ngày",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "毎朝",
+       "pos": "",
+       "ipa": "まいあさ",
+       "vi": "Hằng sáng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "毎晩",
+       "pos": "",
+       "ipa": "まいばん",
+       "vi": "Mỗi tối",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "朝ご飯",
+       "pos": "",
+       "ipa": "あさごはん",
+       "vi": "Bữa sáng",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "昼ごはん",
+       "pos": "",
+       "ipa": "ひるごはん",
+       "vi": "Bữa trưa",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "家",
+       "pos": "",
+       "ipa": "うち",
+       "vi": "Nhà",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "コンビニ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Cửa hàng tiện lợi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "牛乳",
+       "pos": "",
+       "ipa": "ぎゅうにゅう",
+       "vi": "Sữa bò",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "果物",
+       "pos": "",
+       "ipa": "くだもの",
+       "vi": "Hoa quả, trái cây",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "サラダ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Món salad",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "チーズ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Pho mát",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "インターネット",
+       "pos": "",
+       "ipa": "",
+       "vi": "Mạng internet",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "新聞",
+       "pos": "",
+       "ipa": "しんぶん",
+       "vi": "Báo",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "テレビ",
+       "pos": "",
+       "ipa": "",
+       "vi": "Ti vi",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "買います",
+       "pos": "",
+       "ipa": "かいます",
+       "vi": "Mua",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "聞きます",
+       "pos": "",
+       "ipa": "ききます",
+       "vi": "Nghe",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "読みます",
+       "pos": "",
+       "ipa": "よみます",
+       "vi": "Đọc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "起きます",
+       "pos": "",
+       "ipa": "おきます",
+       "vi": "Thức dậy",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "寝ます",
+       "pos": "",
+       "ipa": "ねます",
+       "vi": "Ngủ",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "来ます",
+       "pos": "",
+       "ipa": "きます",
+       "vi": "Tới, đến",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "まいにち · まいあさ · まいばん + Vます",
+     "items": [
+      "**まいあさ、ぎゅうにゅうを のみます。 まいばん、テレビを みます。**",
+      "Các từ chỉ thời gian lặp lại (まいにち, まいあさ, まいばん) và いま không đi với に."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N1や N2など",
+     "items": [
+      "**A：なにを たべますか。 B：パンや たまごなどを たべます。**",
+      "Liệt kê vài thứ tiêu biểu, ngụ ý còn thứ khác. と liệt kê đủ: パンと たまごを たべます (chỉ hai thứ)."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "なにも Vません",
+     "items": [
+      "**A：あさ、なにを たべますか。 B：なにも たべません。**",
+      "なにも luôn đi với động từ phủ định: không … gì cả."
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N(giờ)に V · なんじに おきますか",
+     "items": [
+      "**A：なんじに おきますか。 B：ろくじはんに おきます。**",
+      "Mốc giờ cụ thể + に. Hỏi: なんじに ～ますか."
+     ]
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u24-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Bạn hỏi sáng nào em cũng ăn sáng không và ăn gì. Em ăn bánh mì, trứng… và uống sữa.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u24-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Bạn hỏi em mấy giờ dậy, mấy giờ đi ngủ. Em dậy lúc 6 giờ rưỡi, ngủ lúc 11 giờ.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    }
+   ]
+  },
+  {
+   "id": "slot-co-u25",
+   "kind": "review",
+   "title": "🗓 Slot 29 của cô · Bài 3 · ST3: Một ngày thế nào? (2)",
+   "goal": "Học đủ nội dung Slot 29 như trên lớp: từ vựng, mẫu câu, hội thoại, thử nói.",
+   "minutes": 30,
+   "blocks": [
+    {
+     "t": "note",
+     "title": "Slot 29 học gì (theo trang của cô)",
+     "items": [
+      "チャレンジ5: N1から N2まで V",
+      "チャレンジ6: どこ(へ)も いきません",
+      "やってみよう ST3: phỏng vấn một ngày của bạn",
+      "作文2: 私の1週間 (từ 100 chữ)"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 ～から～まで · どこへも"
+    },
+    {
+     "t": "vocab",
+     "items": [
+      {
+       "w": "会社",
+       "pos": "",
+       "ipa": "かいしゃ",
+       "vi": "Công ty",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "学校",
+       "pos": "",
+       "ipa": "がっこう",
+       "vi": "Trường học",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "働きます",
+       "pos": "",
+       "ipa": "はたらきます",
+       "vi": "Làm việc",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "勉強します",
+       "pos": "",
+       "ipa": "べんきょうします",
+       "vi": "Học, học bài",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "何も",
+       "pos": "",
+       "ipa": "なにも",
+       "vi": "(+ phủ định) Không… gì cả",
+       "ex": "",
+       "exVi": ""
+      },
+      {
+       "w": "どこ（へ）も",
+       "pos": "",
+       "ipa": "どこへも",
+       "vi": "(+ phủ định) Không… đâu cả",
+       "ex": "",
+       "exVi": ""
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "N1から N2まで V",
+     "items": [
+      "**くじから ごじまで はたらきます。 ごご いちじから さんじまで べんきょうします。**"
+     ]
+    },
+    {
+     "t": "note",
+     "title": "どこ(へ)も Vません",
+     "items": [
+      "**A：にちようび、どこへ いきますか。 B：どこへも いきません。**",
+      "Giống なにも: どこへも + phủ định = không đi đâu cả."
+     ]
+    },
+    {
+     "t": "dialogue",
+     "title": "Hội thoại luyện nghe",
+     "lines": [
+      {
+       "who": "A",
+       "role": "a",
+       "text": "まいあさ なんじに おきますか。",
+       "vi": "Mỗi sáng bạn dậy lúc mấy giờ?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "ろくじはんに おきます。",
+       "vi": "Mình dậy lúc 6 giờ rưỡi."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "あさごはんを たべますか。",
+       "vi": "Bạn có ăn sáng không?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "はい。パンや くだものなどを たべます。",
+       "vi": "Có. Mình ăn bánh mì, hoa quả…"
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "がっこうは なんじから なんじまでですか。",
+       "vi": "Trường học từ mấy giờ đến mấy giờ?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "ごぜん はちじから ごご さんじまでです。",
+       "vi": "Từ 8 giờ sáng đến 3 giờ chiều."
+      },
+      {
+       "who": "A",
+       "role": "a",
+       "text": "よるは なにを しますか。",
+       "vi": "Buổi tối bạn làm gì?"
+      },
+      {
+       "who": "B",
+       "role": "b",
+       "text": "うちで にほんごを べんきょうします。テレビは みません。",
+       "vi": "Mình học tiếng Nhật ở nhà. Mình không xem ti vi."
+      }
+     ]
+    },
+    {
+     "t": "note",
+     "title": "👥 やってみよう · Một ngày của bạn",
+     "items": [
+      "**Vai A ·**Phỏng vấn bạn: mấy giờ dậy, ăn sáng gì, học hoặc làm từ mấy giờ đến mấy giờ, tối làm gì, mấy giờ ngủ. Ghi lại để so với bài 作文2 của bạn.",
+      "**Vai B ·**Trả lời về một ngày thật của em.",
+      "Mẫu câu dùng: なんじに おきますか。 · あさごはんは なにを たべますか。 · なんじから なんじまで ～ますか。 · よるは なにを しますか。 · なんじに ねますか。 · なにも ～ません。"
+     ]
+    },
+    {
+     "t": "h",
+     "text": "📘 私の1週間 (作文2)"
+    },
+    {
+     "t": "p",
+     "text": "作文2 “私の1週間” là bài viết từ 100 chữ trở lên về một tuần của em, dùng các mẫu câu Bài 3: giờ + に, ～へ いきます, ～で ～を Vます, ～から ～まで, Vません, ～や ～など. Em lập lịch tuần, dùng khung câu do hệ thống tạo để bắt đầu, rồi tự viết lại; bạn cùng nhóm và giảng viên nhận xét trước buổi trình bày."
+    },
+    {
+     "t": "h",
+     "text": "🗣 Thử nói trước (チャレンジ)"
+    },
+    {
+     "t": "p",
+     "text": "Đọc tình huống, tự nói thành tiếng (hoặc viết ra) bằng những gì đã biết, rồi mới mở câu mẫu để so. Tên trong câu mẫu thay bằng tên của bạn."
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u25-noi-1",
+     "kieu": "doan",
+     "title": "Tình huống 1",
+     "de": "Bạn hỏi em làm thêm từ mấy giờ đến mấy giờ. Em làm ở cửa hàng tiện lợi từ 6 giờ đến 10 giờ tối.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
+    },
+    {
+     "t": "giayViet",
+     "id": "slotco-u25-noi-2",
+     "kieu": "doan",
+     "title": "Tình huống 2",
+     "de": "Bạn hỏi Chủ nhật em đi đâu. Em không đi đâu cả, ở nhà xem ti vi.",
+     "goiY": [],
+     "mau": [
+      {
+       "en": "—",
+       "vi": ""
+      }
+     ],
+     "dong": 2
     }
    ]
   },

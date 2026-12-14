@@ -275,7 +275,8 @@ function TheViec({ v, baoToast, moPhat }: { v: ViecHienThi; baoToast: (m: string
         <span>{TEN_NGON_NGU[v.lang] ?? v.lang}</span>
         <span>Giọng gốc {Math.round(v.goc * 100)}%</span>
         <span>{v.nhip === 'tang-toc' ? 'Tăng tốc giọng' : 'Video chờ giọng'}</span>
-        <span>⏱ {dinhDangThoiLuong(giayDaTroi(v.tao, h.ketThuc ? v.xong : null, bayGio))}</span>
+        {/* 14/12: việc lỗi/huỷ không có `xong` ⇒ đồng hồ từng chạy mãi ("631:03:24"). Kết thúc mà không có mốc xong ⇒ ẩn. */}
+        {(!h.ketThuc || v.xong) && <span>⏱ {dinhDangThoiLuong(giayDaTroi(v.tao, h.ketThuc ? v.xong : null, bayGio))}</span>}
         {v.thoiLuong ? <span>Video {dinhDangThoiLuong(v.thoiLuong)}</span> : null}
       </div>
       {coThanhTienDo && (

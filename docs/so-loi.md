@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): thanh tiến độ cài công cụ AI tụt lùi / đứng im ở 11 %
+- **Triệu chứng:** cài "Phụ đề tự động" thấy thanh nhảy 78 % → 52 % → 48 % mỗi khi pip sang gói mới; lúc tải mô hình Whisper 1,6 GB thanh đứng im 11 % gần 3 phút như treo.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/congCuAi.ts` (`chayPip`) tính % từ `Progress x of y` của TỪNG tệp, không cộng dồn; `main/phuDeTuDong.ts` chỉ đọc tqdm của huggingface — bản hf_xet không in tiến độ từng byte ra stderr.
+- **Cách sửa:** pip: đếm số gói đã tải, quy về một thanh đơn điệu (không bao giờ giảm); mô hình: đo dung lượng thư mục `python-ai/hf` mỗi 1,5 s so với ~1,6 GB. Commit fbaa5c6b1.
+- **Ảnh hưởng:** chỉ bản thử; bắt khi tự bấm cài qua CDP và đọc thanh mỗi 10 s.
+- **Bài học:** tiến độ của công cụ ngoài (pip, huggingface) không có hợp đồng — kiểm bằng cách THEO DÕI thật cả quá trình, đừng tin một lần đọc; khi không có số thì đo thứ thấy được (byte trên đĩa).
+
 ### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): đặt mốc nhịp sau giây cuối video chính ⇒ mốc dồn hết về cuối
 - **Triệu chứng:** bản dựng nhiều clip dài hơn video chính (hoặc nhạc nền phủ quá video) ⇒ mốc beat/mốc tay đặt ở giây 150 của bản dựng 100 s-nguồn bị ghi thành giây 100; "Tự cắt theo nhịp" thiếu nhịp ở đoạn cuối.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenh.ts` (`themDanhDau`) kẹp `t` bằng `kep()` theo độ dài video CHÍNH — di sản thời một nguồn, khi giây dựng = giây nguồn.

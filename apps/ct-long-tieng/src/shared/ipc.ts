@@ -13,6 +13,7 @@ import type { DuAn } from './duAn';
 import type { HienThi, LoaiChip } from './trangThai';
 import type { NguoiDungThuVien } from './thuVienLoc';
 
+import type { GoiAi, TrangThaiCongCu } from './congCu';
 import type { TrangThaiKho } from './kho';
 
 export const KENH = {
@@ -62,6 +63,10 @@ export const KENH = {
   tuLieuDoi: 'ctlt:tu-lieu-doi',
   kho: 'ctlt:kho',
   nhip: 'ctlt:nhip',
+  congCu: 'ctlt:cong-cu',
+  congCuCai: 'ctlt:cong-cu-cai',
+  congCuDoi: 'ctlt:cong-cu-doi',
+  tachNhac: 'ctlt:tach-nhac',
   khoVaoMuc: 'ctlt:kho-vao-muc',
 } as const;
 
@@ -189,6 +194,10 @@ export interface TuLieu {
   /** Đỉnh biên độ 0..255 (base64), `tocDo` mẫu/giây. */
   songAm: { tocDo: number; du: string } | null;
   daiAnh: { url: string; soAnh: number; cot: number; hang: number; rongO: number; caoO: number; buoc: number } | null;
+  /** Kết quả tách giọng / nhạc (demucs) nếu đã có. */
+  tach?: { giong: string; nhac: string } | null;
+  /** Khoá tệp (để khớp với việc AI đang chạy). */
+  khoa?: string;
 }
 
 export interface KetQuaThaoTac {
@@ -253,6 +262,12 @@ export interface CtltApi {
   kho(): Promise<TrangThaiKho>;
   /** Bắt nhịp: tệp trong kho (`kho`, kèm BPM kho làm gợi ý) hoặc tiếng của video một mục thư viện. */
   nhip(nguon: { kho: string; bpm?: number | null } | { mucId: string; ban: 'vi' | 'viGoc' }): Promise<{ ok: boolean; loi?: string; bpm?: number; beat?: number[]; downbeat?: number[] }>;
+  /** Công cụ AI trên máy: Python, gói đã cài, việc đang chạy. */
+  congCu(): Promise<TrangThaiCongCu>;
+  congCuCai(goi: GoiAi): Promise<KetQuaThaoTac>;
+  onCongCuDoi(cb: (t: TrangThaiCongCu) => void): () => void;
+  /** Tách giọng/nhạc tiếng của bản video `ban` của mục (chạy nền; xong thì `tuLieu` có `tach`). */
+  tachNhac(mucId: string, ban: 'vi' | 'viGoc'): Promise<KetQuaThaoTac>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */
   khoVaoMuc(mucId: string, duongDan: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
   onTuLieuDoi(cb: () => void): () => void;

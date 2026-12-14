@@ -285,13 +285,17 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     return () => cancelAnimationFrame(h);
   }, [dangPhat, chuoi, tong, srcCua, denClip, sangDung]);
 
+  // Clip dùng tiếng đã tách (giọng / nhạc) ⇒ tắt tiếng video, phát tệp tách cùng giây nguồn.
+  const tlClipHien = clipHien ? tuLieuCua(clipHien) : undefined;
+  const urlTach = clipHien?.amNguon && tlClipHien?.tach ? tlClipHien.tach[clipHien.amNguon] : null;
   // Âm thanh xem trước: âm lượng chung × riêng của clip (trình duyệt trần 100 %).
   useEffect(() => {
     const v = video.current;
     if (!v || !duAn) return;
-    v.muted = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat;
+    v.muted = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat || !!urlTach;
     v.volume = Math.min(1, duAn.amThanh.amLuong * (clipHien?.amLuong ?? 1));
-  }, [duAn, srcXem, clipHien]);
+  }, [duAn, srcXem, clipHien, urlTach]);
+  useTiengTach(urlTach, video, dangPhat, t, duAn && clipHien && !clipHien.tat && duAn.amThanh.ranh !== 'tat' ? Math.min(1, duAn.amThanh.amLuong * clipHien.amLuong) : 0);
   // Đổi tệp (VI ↔ VI + gốc, bật/tắt proxy) giữ nguyên vị trí + trạng thái phát.
   const srcCu = useRef<string | null>(null);
   useLayoutEffect(() => {
@@ -442,7 +446,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           </div>
           <div className="bang-than">
             {tabPhai === 'thuoc-tinh'
-              ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} am={amChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} />
+              ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} am={amChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} tuLieuCua={tuLieuCua} banCua={banCua} />
               : <TroLyAi thucHien={thucHien} />}
           </div>
         </aside>
@@ -472,6 +476,26 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
  * Nghe thử nhạc nền / hiệu ứng từ kho khi xem trước: mỗi âm thanh phụ một <audio>, bám theo đầu phát (lệch > 0,3 s
  * mới tua lại để khỏi giật). Âm lượng xấp xỉ bản xuất (chuẩn hoá LUFS × âm lượng, trần 100 %); bỏ qua to/nhỏ dần.
  */
+/** Phát tệp tiếng đã tách bám theo giây nguồn của video đang xem (lệch > 0,25 s mới tua). */
+function useTiengTach(url: string | null, video: React.RefObject<HTMLVideoElement>, dangPhat: boolean, t: number, amLuong: number) {
+  const a = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => {
+    if (!url) { a.current?.pause(); return; }
+    if (!a.current || a.current.dataset.url !== url) {
+      a.current?.pause();
+      a.current = new Audio(url);
+      a.current.preload = 'auto';
+      a.current.dataset.url = url;
+    }
+    const au = a.current;
+    const v = video.current;
+    au.volume = amLuong;
+    if (!v || !dangPhat) { if (!au.paused) au.pause(); return; }
+    if (au.paused) { au.currentTime = v.currentTime; void au.play().catch(() => undefined); } else if (Math.abs(au.currentTime - v.currentTime) > 0.25) au.currentTime = v.currentTime;
+  }, [url, dangPhat, t, amLuong, video]);
+  useEffect(() => () => { a.current?.pause(); }, []);
+}
+
 function useAmPhuXemTruoc(ds: AmPhu[], t: number, dangPhat: boolean) {
   const the = useRef(new Map<string, HTMLAudioElement>());
   useEffect(() => {

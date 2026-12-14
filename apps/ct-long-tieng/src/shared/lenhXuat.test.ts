@@ -61,6 +61,12 @@ describe('dungLenhXuat', () => {
     expect(b).toContain('-c:a');
     expect(b.join(' ')).not.toContain('stream_loop');
   });
+  it('clip dùng tiếng đã tách: đầu vào riêng tua cùng khúc, thay tiếng video', () => {
+    const a = dungLenhXuat({ ...goc, dsPhu: null, phuDeMem: [], clip: [{ ...goc.clip[0], tepAm: '/tl/k.giong.m4a' }, goc.clip[1]] });
+    expect(a.join(' ')).toContain('-ss 10 -t 10 -i /tl/k.giong.m4a');
+    expect(loc(a)).toContain('[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=1,apad,atrim=duration=10');
+    expect(loc(a)).not.toContain('[0:a]');
+  });
   it('chuỗi trống ⇒ báo lỗi rõ', () => {
     expect(() => dungLenhXuat({ ...goc, clip: [] })).toThrow(/trống/);
   });

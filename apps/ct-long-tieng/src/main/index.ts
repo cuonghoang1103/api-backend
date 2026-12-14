@@ -29,6 +29,7 @@ import * as dung from './trinhDung';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docKho, tepTrongKho } from './khoStudio';
 import { nhipCuaTep } from './nhip';
+import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
@@ -349,6 +350,27 @@ function dangKyIpc(): void {
     try { return { ok: true, ...(await dung.chepAnhVaoMuc(hang.thuMucKetQua, m, p)) }; } catch (e) { return { ok: false, loi: (e as Error).message }; }
   });
   xuLy(KENH.kho, () => docKho());
+  let henDoiCongCu: NodeJS.Timeout | null = null;
+  ngheDoiCongCu(() => {
+    if (henDoiCongCu) return;
+    henDoiCongCu = setTimeout(() => {
+      henDoiCongCu = null;
+      void trangThaiCongCu().then((t) => {
+        cuaSo?.webContents.send(KENH.congCuDoi, t);
+        // Việc xong ⇒ tư liệu (kết quả tách) đổi.
+        if (t.viec.some((v) => v.giai === 'xong')) cuaSo?.webContents.send(KENH.tuLieuDoi);
+      });
+    }, 250);
+  });
+  xuLy(KENH.congCu, () => trangThaiCongCu());
+  xuLy(KENH.congCuCai, (g: unknown) => caiGoi(g as 'tach-nhac'));
+  xuLy(KENH.tachNhac, async (id: unknown, ban: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const p = await tepVideoCua(hang.thuMucKetQua, m, ban === 'viGoc' ? 'viGoc' : 'vi') ?? await tepVideoCua(hang.thuMucKetQua, m, 'vi');
+    if (!p) return { ok: false, loi: 'Không tìm thấy tệp video.' };
+    return tachNhac(p, m.replace(/^\d{4}-\d{2}-\d{2} /, ''));
+  });
   xuLy(KENH.nhip, async (n: unknown) => {
     try {
       const o = (typeof n === 'object' && n ? n : {}) as Record<string, unknown>;

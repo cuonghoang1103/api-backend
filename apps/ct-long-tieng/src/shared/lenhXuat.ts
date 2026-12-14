@@ -19,6 +19,8 @@ export interface ClipXuat {
   amLuong: number;
   /** Cách đưa nguồn này vào khung ra (mỗi clip có thể khác tỉ lệ). */
   vua: VuaKhung;
+  /** Tiếng lấy từ tệp khác cùng mốc thời gian (giọng/nhạc đã tách) thay cho tiếng của video. */
+  tepAm?: string;
 }
 
 /** Âm thanh phụ (nhạc nền / hiệu ứng từ kho) trộn lên tiếng của bản dựng. */
@@ -85,6 +87,15 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     if (m.lapLai) args.push('-stream_loop', '-1');
     args.push('-i', m.tep);
   }
+  // Tiếng tách riêng của từng clip (nếu có) là đầu vào thêm, tua cùng khúc.
+  const iTach = new Map<number, number>();
+  let iSau = iAm0 + t.amPhu.length;
+  t.clip.forEach((c, i) => {
+    if (!c.tepAm) return;
+    args.push('-ss', s3(c.a), '-t', s3(c.b - c.a), '-i', c.tepAm);
+    iTach.set(i, iSau);
+    iSau += 1;
+  });
   const tong = t.clip.reduce((s, c) => s + (c.b - c.a), 0);
   const coAmRa = t.coTieng || t.amPhu.length > 0;
 
@@ -95,7 +106,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     const dai = s3(c.b - c.a);
     loc.push(...locVua(`[${i}:v]`, c.vua, W, H, `[v${i}]`, `fps=${t.fps},format=yuv420p,trim=duration=${dai},setpts=PTS-STARTPTS`));
     if (t.coTieng) {
-      if (c.coAm && c.amLuong > 0) loc.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${s3(c.amLuong)},apad,atrim=duration=${dai},asetpts=PTS-STARTPTS[a${i}]`);
+      if (iTach.has(i) && c.amLuong > 0) loc.push(`[${iTach.get(i)}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${s3(c.amLuong)},apad,atrim=duration=${dai},asetpts=PTS-STARTPTS[a${i}]`);
+      else if (c.coAm && c.amLuong > 0) loc.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${s3(c.amLuong)},apad,atrim=duration=${dai},asetpts=PTS-STARTPTS[a${i}]`);
       else loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${dai}[a${i}]`);
     }
   });

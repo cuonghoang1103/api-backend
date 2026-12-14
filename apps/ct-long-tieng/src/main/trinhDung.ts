@@ -20,6 +20,7 @@ import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCa
 import type { AmPhuXuat, ClipXuat, VuaKhung } from '../shared/lenhXuat';
 import { gomGhiNguon, heSoChuanHoa } from '../shared/kho';
 import { docKho, tepTrongKho } from './khoStudio';
+import { ketQuaTach } from './congCuAi';
 import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
 import { docTienDo, dungLenhXuat, vietDsPhu } from '../shared/lenhXuat';
 import { docSrt } from '../shared/srt';
@@ -240,10 +241,17 @@ export async function xuatChay(
     if (Math.abs(rN / cN - tl) < 0.01) return { kieu: 'gian' };
     return d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
   };
-  const clipXuat: ClipXuat[] = chuoi.map((c) => {
+  const clipXuat: ClipXuat[] = [];
+  for (const c of chuoi) {
     const n = tepNguon.get(c.nguon)!;
-    return { tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaCua(n.rong, n.cao) };
-  });
+    let tepAm: string | undefined;
+    if (c.amNguon) {
+      const t = await ketQuaTach(n.tep);
+      if (!t) return huyVoi('Có clip dùng tiếng đã tách (giọng/nhạc) nhưng chưa tách xong — đợi việc tách hoặc đổi lại “Tiếng gốc”.');
+      tepAm = c.amNguon === 'giong' ? t.giong : t.nhac;
+    }
+    clipXuat.push({ tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaCua(n.rong, n.cao), ...(tepAm ? { tepAm } : {}) });
+  }
   const thuMuc = duongDanMuc(goc, p.mucId);
   if (!thuMuc) return huyVoi('Không tìm thấy mục thư viện.');
   const coSan = new Set(await fsp.readdir(thuMuc));

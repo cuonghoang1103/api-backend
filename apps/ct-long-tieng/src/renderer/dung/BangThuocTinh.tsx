@@ -9,6 +9,8 @@ import { useState } from 'react';
 import { nhipTrenTimeline } from '../../shared/nhip';
 import { CongTac } from './BangCongCu';
 import { useKho } from './KhoLuoi';
+import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
+import type { TuLieu } from '../../shared/ipc';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
 
 const TEN_LOAI = { chu: 'Chữ', anh: 'Ảnh / logo', hinh: 'Hình', nhan: 'Nhãn dán' } as const;
@@ -23,6 +25,35 @@ function Truot({ nhan, gt, min, max, buoc = 1, hs = 1, donVi = '', doi, khoa }: 
       <div className="hang">
         <input type="range" min={min} max={max} step={buoc} value={Math.round((gt * hs) / buoc) * buoc} onChange={(e) => doi(Number(e.target.value) / hs, khoa)} aria-label={nhan} />
         <output>{Math.round(gt * hs)}{donVi}</output>
+      </div>
+    </>
+  );
+}
+
+/** Tiếng của clip: gốc / chỉ giọng / chỉ nhạc — tách bằng demucs trên máy (cài lười, chạy nền). */
+function TiengClip({ clip, tl, nguon, thucHien }: { clip: Clip; tl: TuLieu | undefined; nguon: { muc: string; ban: 'vi' | 'viGoc' }; thucHien: ThucHien }) {
+  const cc = useCongCu();
+  const v = viecCua(cc, (x) => x.loai === 'tach' && !!tl?.khoa && x.khoa === tl.khoa);
+  const [loi, datLoi] = useState<string | null>(null);
+  const chon = clip.amNguon ?? 'goc';
+  return (
+    <>
+      <label>Tiếng</label>
+      <div style={{ display: 'grid', gap: 6 }}>
+        {tl?.tach ? (
+          <div className="phan-doan">
+            {([['goc', 'Gốc'], ['giong', 'Chỉ giọng'], ['nhac', 'Chỉ nhạc']] as const).map(([k, n]) => (
+              <button key={k} aria-pressed={chon === k} onClick={() => thucHien({ loai: 'suaClip', id: clip.id, amNguon: k })}>{n}</button>
+            ))}
+          </div>
+        ) : (
+          <CanGoi goi="tach-nhac">
+            {v && v.giai !== 'xong' ? <ThanhViec v={v} /> : (
+              <button className="nut nho" onClick={async () => { const r = await window.ctlt.tachNhac(nguon.muc, nguon.ban); datLoi(r.ok ? null : r.loi ?? 'Không tách được.'); }}>Tách giọng / nhạc</button>
+            )}
+          </CanGoi>
+        )}
+        {loi && <small className="goi-y" style={{ color: 'var(--do)' }}>{loi}</small>}
       </div>
     </>
   );
@@ -73,9 +104,9 @@ function OTg({ nhan, gt, doi }: { nhan: string; gt: number; doi: (v: number) => 
   );
 }
 
-export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong, thoiLuong, khung, tenNguon }: {
+export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong, thoiLuong, khung, tenNguon, tuLieuCua, banCua }: {
   duAn: DuAn; lop: Lop | null; clip: Clip | null; am: AmPhu | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; tong: number; thoiLuong: number; khung: number;
-  tenNguon: (n: string) => string;
+  tenNguon: (n: string) => string; tuLieuCua: (c: Clip) => TuLieu | undefined; banCua: (n: string) => { muc: string; ban: 'vi' | 'viGoc' };
 }) {
   if (am) {
     const s = (thayDoi: Partial<AmPhu>, khoa: string | null = null) => thucHien({ loai: 'suaAmPhu', id: am.id, thayDoi }, khoa);
@@ -114,6 +145,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
           <Truot nhan="Âm lượng clip" gt={clip.amLuong} min={0} max={200} buoc={5} hs={100} donVi="%" doi={(v, k) => s({ amLuong: v }, k)} khoa={`al-${clip.id}`} />
           <label>Tắt tiếng</label>
           <div className="hang"><CongTac bat={clip.tat} doi={(b) => s({ tat: b })} nhan="Tắt tiếng clip" /></div>
+          <TiengClip clip={clip} tl={tuLieuCua(clip)} nguon={banCua(clip.nguon)} thucHien={thucHien} />
           <span className="rong hang" style={{ gap: 6 }}>
             <button className="nut nho" onClick={() => thucHien({ loai: 'catTai', t })}>{Icon.keo(12)} Tách tại đầu phát</button>
             <button className="nut nguy nho" disabled={duAn.chuoi.length < 2} onClick={() => { thucHien({ loai: 'xoaClip', id: clip.id }); datChon(null); }}>{Icon.xoa(12)} Xoá clip</button>

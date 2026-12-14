@@ -127,6 +127,8 @@ export interface Clip {
   /** Âm lượng riêng của clip 0..2 (nhân với âm lượng chung). */
   amLuong: number;
   tat: boolean;
+  /** Tiếng của clip: gốc, chỉ giọng hoặc chỉ nhạc (sau khi tách bằng demucs trên máy). Thiếu = gốc. */
+  amNguon?: 'giong' | 'nhac';
 }
 
 /** Âm thanh phụ (nhạc nền, hiệu ứng âm thanh) lấy từ kho — đặt theo thời gian dựng. */
@@ -302,6 +304,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     a, b,
     amLuong: so(o.amLuong, 1, 0, 2),
     tat: bool(o.tat, false),
+    ...(o.amNguon === 'giong' || o.amNguon === 'nhac' ? { amNguon: o.amNguon } : {}),
   };
 }
 

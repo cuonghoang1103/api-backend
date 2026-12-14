@@ -34,7 +34,7 @@ export type Lenh =
   | { loai: 'tachXoa'; t: number; phia: 'truoc' | 'sau' }
   | { loai: 'catTai'; t: number }
   | { loai: 'xoaClip'; id: string }
-  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean }
+  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac' }
   | { loai: 'doiThuTuClip'; id: string; viTri: number }
   | { loai: 'chenDoan'; nguon?: string; a: number; b: number; t?: number; cheDo?: 'chen' | 'ghiDe' }
   | { loai: 'chenDoanCon'; id: string; t?: number; cheDo?: 'chen' | 'ghiDe' }
@@ -77,7 +77,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   tachXoa: 'Tách tại t rồi xoá phần trước hoặc phần sau.',
   catTai: 'Tách clip ở giây dựng t thành hai clip (phím S / ⌘B).',
   xoaClip: 'Xoá một clip khỏi rãnh video chính theo id; phần sau dồn lên.',
-  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat.',
+  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước).',
   doiThuTuClip: 'Chuyển clip tới vị trí viTri (0 = đầu chuỗi) trên rãnh video chính.',
   chenDoan: 'Đặt khúc [a, b] (giây nguồn) của nguồn (\'\' = video chính, hoặc mã mục thư viện khác) vào timeline tại giây dựng t (mặc định cuối): cheDo chen (dồn phần sau) | ghiDe (thay đúng đoạn đó).',
   chenDoanCon: 'Như chenDoan nhưng lấy khúc từ đoạn con đã lưu (id).',
@@ -261,8 +261,16 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
         const tran = c.nguon === '' ? thoiLuong : Infinity;
         x = suaKhucClip(x, c.id, so(lenh.a) ? Math.max(0, lenh.a) : c.a, so(lenh.b) ? Math.min(tran, lenh.b) : c.b);
       }
-      if (lenh.amLuong !== undefined || lenh.tat !== undefined) {
-        x = chuanHoaDuAn({ ...x, chuoi: x.chuoi.map((y) => (y.id === c.id ? { ...y, ...pick(L, ['amLuong', 'tat']) } : y)) });
+      if (lenh.amLuong !== undefined || lenh.tat !== undefined || lenh.amNguon !== undefined) {
+        x = chuanHoaDuAn({
+          ...x,
+          chuoi: x.chuoi.map((y) => {
+            if (y.id !== c.id) return y;
+            const z: Record<string, unknown> = { ...y, ...pick(L, ['amLuong', 'tat']) };
+            if (lenh.amNguon !== undefined) { if (lenh.amNguon === 'giong' || lenh.amNguon === 'nhac') z.amNguon = lenh.amNguon; else delete z.amNguon; }
+            return z as unknown as typeof y;
+          }),
+        });
       }
       return { duAn: x };
     }

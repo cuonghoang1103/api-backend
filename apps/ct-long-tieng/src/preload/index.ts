@@ -75,6 +75,14 @@ const api: CtltApi = {
   tuLieu: (id, ban) => goi(KENH.tuLieu, id, ban),
   kho: () => goi(KENH.kho),
   nhip: (n) => goi(KENH.nhip, n),
+  congCu: () => goi(KENH.congCu),
+  congCuCai: (g) => goi(KENH.congCuCai, g),
+  onCongCuDoi: (cb) => {
+    const f = (_: unknown, t: Parameters<typeof cb>[0]) => cb(t);
+    ipcRenderer.on(KENH.congCuDoi, f);
+    return () => { ipcRenderer.removeListener(KENH.congCuDoi, f); };
+  },
+  tachNhac: (id, ban) => goi(KENH.tachNhac, id, ban),
   khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),
   onTuLieuDoi: (cb) => {
     const f = () => cb();

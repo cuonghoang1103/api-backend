@@ -38,6 +38,9 @@ export async function layTuLieu(p: string, xong: () => void): Promise<TuLieu> {
     try { ra.daiAnh = { ...(JSON.parse(await fsp.readFile(tepDaiJson, 'utf8')) as DaiAnh), url: `ctlt-media://tu-lieu/${k}.dai.jpg` }; } catch { /* tạo lại */ }
   }
   if (tienDoProxy.has(k)) ra.tienDoProxy = tienDoProxy.get(k)!;
+  ra.khoa = k;
+  ra.tach = fs.existsSync(path.join(goc, `${k}.giong.m4a`)) && fs.existsSync(path.join(goc, `${k}.nhac.m4a`))
+    ? { giong: `ctlt-media://tu-lieu/${k}.giong.m4a`, nhac: `ctlt-media://tu-lieu/${k}.nhac.m4a` } : null;
   const thieu = (can && !ra.proxy) || !ra.songAm || !ra.daiAnh;
   if (thieu && !dangLam.has(k) && d.thoiLuong) {
     if (can && !ra.proxy) tienDoProxy.set(k, 0);

@@ -58,7 +58,8 @@ function laGocApp(url: string | undefined): boolean {
 // Thư mục dữ liệu riêng, tên không dấu (tránh trục trặc đường dẫn Unicode ở vài bản Linux/Windows cũ). Chế độ thử
 // dùng thư mục KHÁC hẳn ⇒ không bao giờ lẫn mã kết nối thật với dữ liệu giả.
 app.setName('CT Lồng Tiếng');
-app.setPath('userData', path.join(app.getPath('appData'), MOCK ? 'ct-long-tieng-mock' : 'ct-long-tieng'));
+// CTLT_USER_DATA (chỉ chế độ thử): nhiều phiên thử chạy song song không giẫm dữ liệu/khoá một-phiên của nhau.
+app.setPath('userData', MOCK && process.env.CTLT_USER_DATA ? path.resolve(process.env.CTLT_USER_DATA) : path.join(app.getPath('appData'), MOCK ? 'ct-long-tieng-mock' : 'ct-long-tieng'));
 
 if (!app.requestSingleInstanceLock()) {
   app.quit();

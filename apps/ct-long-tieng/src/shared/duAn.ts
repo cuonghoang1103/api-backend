@@ -118,6 +118,8 @@ export interface LopAnh extends LopGoc {
   bo: number;
   /** Lấy từ kho CT Studio (để gom ghi nguồn khi xuất). */
   khoId?: string;
+  /** CHỈ lúc xuất (không lưu): ảnh động nhiều khung ⇒ chia khung phủ theo từng khung hình. */
+  dong?: boolean;
 }
 
 export interface LopHinh extends LopGoc {

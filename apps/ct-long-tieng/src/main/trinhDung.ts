@@ -24,9 +24,9 @@ import { gomGhiNguon, heSoChuanHoa } from '../shared/kho';
 import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, daiDung } from '../shared/toc';
-import { BLEND_FFMPEG, coHieuUngNhip, laMauMacDinh, locMau } from '../shared/hieuUng';
+import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, laMauMacDinh, locMau } from '../shared/hieuUng';
 import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
-import { docTienDo, dungLenhXuat, locVua, vietDsPhu } from '../shared/lenhXuat';
+import { boTriClip, docTienDo, dungLenhXuat, locVua, vietDsPhu } from '../shared/lenhXuat';
 import { docSrt } from '../shared/srt';
 import { chayFfmpeg, doTep, dsMaHoa, layFfmpeg } from './doVideo';
 import { docPhuDe, duongDanMuc, tepVideoCua } from './thuVien';
@@ -111,6 +111,8 @@ interface Phien {
   phu?: Array<{ kill: () => void }>;
   huy: boolean;
   ra: string | null;
+  /** Chuyển cảnh GL đã lấy khung (chỉ số clip đã kẹp, tên shader, số khung). */
+  gl?: Array<{ i: number; ten: string; so: number }>;
 }
 
 const phien = new Map<string, Phien>();
@@ -142,6 +144,74 @@ export async function xuatKhung(id: unknown, chiSo: unknown, png: unknown): Prom
   return { ok: true };
 }
 
+const tenAnhCanh = (ben: 'a' | 'b' | 'g', k: number) => `${ben}${String(k).padStart(4, '0')}.png`;
+
+/**
+ * Chuyển cảnh GL, bước 1: lấy khung hai bên mỗi chỗ nối GL đúng như khi vào xfade (một lượt ffmpeg, ảnh PNG RGB).
+ * Renderer đọc từng cặp, vẽ shader bằng WebGL, gửi lại bằng `xuatKhungCanh`; `xuatChay` phủ các khung đó lên bản xuất.
+ */
+export async function xuatCanhGL(goc: string, id: unknown): Promise<{ ok: boolean; loi?: string; canh?: Array<{ i: number; ten: string; so: number; rong: number; cao: number }> }> {
+  const p = typeof id === 'string' ? phien.get(id) : undefined;
+  if (!p || p.proc) return { ok: false, loi: 'Phiên xuất không tồn tại.' };
+  const cb = await chuanBiClip(goc, p);
+  if (typeof cb === 'string') return { ok: false, loi: cb };
+  const bt = boTriClip(cb.clipXuat);
+  const ds = cb.clipXuat.flatMap((c, i) => {
+    const g = i > 0 && c.chuyen ? giaiChuyen(c.chuyen.kieu) : null;
+    return g?.gl && bt[i].d > 0 ? [{ i, ten: g.gl }] : [];
+  });
+  p.gl = [];
+  if (!ds.length) return { ok: true, canh: [] };
+  for (const c of ds) await fsp.mkdir(path.join(p.thuMucTam, `gl${c.i}`), { recursive: true });
+  const ff = await layFfmpeg();
+  if (!ff) return { ok: false, loi: 'Không có ffmpeg.' };
+  const args = dungLenhXuat({
+    clip: cb.clipXuat, amPhu: [], rong: cb.rong, cao: cb.cao, fps: 30, coTieng: false, dsPhu: null, phuDeMem: [],
+    maHoa: 'libx264', chatLuong: p.duAn.xuat.chatLuong, ra: '',
+    layCanh: ds.map((c) => ({ i: c.i, raA: path.join(p.thuMucTam, `gl${c.i}`, 'a%04d.png'), raB: path.join(p.thuMucTam, `gl${c.i}`, 'b%04d.png') })),
+  });
+  const kq = await new Promise<{ ma: number | null; loi: string }>((resolve) => {
+    const proc = spawn(ff, args, { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+    p.proc = proc;
+    let loi = '';
+    proc.stderr.on('data', (c: Buffer) => { loi = (loi + c.toString()).slice(-3000); });
+    proc.on('close', (code) => { p.proc = null; resolve({ ma: code, loi }); });
+    proc.on('error', (e) => { p.proc = null; resolve({ ma: -1, loi: e.message }); });
+  });
+  if (p.huy) return { ok: false, loi: 'Đã huỷ.' };
+  if (kq.ma !== 0) return { ok: false, loi: `ffmpeg lỗi khi lấy khung chuyển cảnh: ${kq.loi.trim().split('\n').slice(-2).join(' | ')}` };
+  const ra: Array<{ i: number; ten: string; so: number; rong: number; cao: number }> = [];
+  for (const c of ds) {
+    const tep = await fsp.readdir(path.join(p.thuMucTam, `gl${c.i}`));
+    const so = Math.min(tep.filter((x) => /^a\d{4}\.png$/.test(x)).length, tep.filter((x) => /^b\d{4}\.png$/.test(x)).length);
+    if (!so) return { ok: false, loi: `Không lấy được khung cho chuyển cảnh trước clip ${c.i + 1}.` };
+    p.gl.push({ i: c.i, ten: c.ten, so });
+    ra.push({ ...c, so, rong: cb.rong, cao: cb.cao });
+  }
+  return { ok: true, canh: ra };
+}
+
+/** Đọc một khung hai bên chỗ nối GL (PNG) đã lấy ở `xuatCanhGL`. */
+export async function xuatDocCanh(id: unknown, i: unknown, ben: unknown, k: unknown): Promise<Uint8Array | null> {
+  const p = typeof id === 'string' ? phien.get(id) : undefined;
+  const g = p?.gl?.find((x) => x.i === i);
+  if (!p || !g || (ben !== 'a' && ben !== 'b') || typeof k !== 'number' || !Number.isInteger(k) || k < 0 || k >= g.so) return null;
+  try { return new Uint8Array(await fsp.readFile(path.join(p.thuMucTam, `gl${g.i}`, tenAnhCanh(ben, k)))); } catch { return null; }
+}
+
+/** Nhận một khung chuyển cảnh GL renderer đã vẽ. */
+export async function xuatKhungCanh(id: unknown, i: unknown, k: unknown, png: unknown): Promise<KetQuaThaoTac> {
+  const p = typeof id === 'string' ? phien.get(id) : undefined;
+  const g = p?.gl?.find((x) => x.i === i);
+  if (!p || p.proc || !g) return { ok: false, loi: 'Phiên xuất không tồn tại.' };
+  if (typeof k !== 'number' || !Number.isInteger(k) || k < 0 || k >= g.so) return { ok: false, loi: 'Chỉ số khung sai.' };
+  if (!(png instanceof Uint8Array) || png.byteLength > 32 * 1024 * 1024) return { ok: false, loi: 'Khung ảnh không hợp lệ.' };
+  const b = Buffer.from(png.buffer, png.byteOffset, png.byteLength);
+  if (!b.subarray(0, 8).equals(PNG)) return { ok: false, loi: 'Khung ảnh không phải PNG.' };
+  await fsp.writeFile(path.join(p.thuMucTam, `gl${g.i}`, tenAnhCanh('g', k)), b);
+  return { ok: true };
+}
+
 export async function xuatHuy(id: unknown): Promise<void> {
   const p = typeof id === 'string' ? phien.get(id) : undefined;
   if (!p) return;
@@ -164,6 +234,74 @@ function tenGoc(video: string): string {
   return path.basename(video, path.extname(video)).replace(/\s*\[VI[^\]]*\]\s*$/i, '').trim() || 'Video';
 }
 
+/** Chuẩn bị clip cho ffmpeg (tệp nguồn, khúc đã kẹp, khung ra, reframe, tốc độ, chuyển cảnh). Chuỗi = lỗi. */
+async function chuanBiClip(goc: string, p: Phien): Promise<string | {
+  tepNguon: Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>;
+  chuoi: DuAn['chuoi']; tong: number; video: string; rong: number; cao: number; clipXuat: ClipXuat[];
+}> {
+  const d = p.duAn;
+  // Tệp của từng nguồn: '' = video chính (bản theo rãnh âm thanh đã chọn), còn lại = mục thư viện khác.
+  const tepNguon = new Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>();
+  for (const nguon of new Set(d.chuoi.map((c) => c.nguon))) {
+    const muc = nguon || p.mucId;
+    const ban = nguon === '' && d.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi';
+    const tep = await tepVideoCua(goc, muc, ban) ?? await tepVideoCua(goc, muc, ban === 'vi' ? 'viGoc' : 'vi');
+    if (!tep) return (nguon ? `Không tìm thấy video của clip "${nguon}" (đã xoá khỏi thư viện?).` : 'Không tìm thấy tệp video của mục này.');
+    const dt = await doTep(tep);
+    if (!dt.thoiLuong) return (`Không đọc được video ${path.basename(tep)} (ffmpeg không mở được tệp).`);
+    tepNguon.set(nguon, { tep, thoiLuong: dt.thoiLuong, rong: dt.rong ?? 1920, cao: dt.cao ?? 1080, coAm: dt.coAm !== false });
+  }
+  // Kẹp khúc của từng clip theo độ dài thật của nguồn (dự án v1 "tới hết" mang mốc rất lớn).
+  const chuoi = d.chuoi.flatMap((c) => {
+    const n = tepNguon.get(c.nguon)!;
+    const b = Math.min(c.b, n.thoiLuong);
+    return b - c.a >= 0.05 ? [{ ...c, b }] : [];
+  });
+  if (!chuoi.length) return ('Không còn đoạn nào để xuất — rãnh video chính đang trống.');
+  const tong = tongDaiChuoi(chuoi);
+  const chinh = tepNguon.get('') ?? [...tepNguon.values()][0];
+  const video = chinh.tep;
+
+  const { rong, cao } = kichThuocXuat(d.xuat.chatLuong, d.xuat.khung, chinh.rong, chinh.cao);
+  const tl = tiLeKhung(d.xuat.khung, chinh.rong, chinh.cao);
+  const vuaCua = (rN: number, cN: number): VuaKhung => {
+    if (Math.abs(rN / cN - tl) < 0.01) return { kieu: 'gian' };
+    return d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
+  };
+  /** Reframe theo người: vệt tâm chuẩn ⇒ góc trên-trái vùng cắt (px, chẵn, kẹp trong khung nguồn). */
+  const vuaTheo = (v: VuaKhung, theo: Array<[number, number, number]> | undefined, rN: number, cN: number): VuaKhung => {
+    if (v.kieu !== 'cat' || !theo?.length) return v;
+    const chan = (x: number) => Math.floor(x / 2) * 2;
+    return {
+      ...v,
+      theo: theo.map(([t, cx, cy]) => ({
+        t,
+        x: chan(Math.min(rN - v.rong, Math.max(0, cx * rN - v.rong / 2))),
+        y: chan(Math.min(cN - v.cao, Math.max(0, cy * cN - v.cao / 2))),
+      })),
+    };
+  };
+  const clipXuat: ClipXuat[] = [];
+  for (const c of chuoi) {
+    const n = tepNguon.get(c.nguon)!;
+    let tepAm: string | undefined;
+    if (c.amNguon) {
+      const t = await ketQuaTach(n.tep);
+      if (!t) return ('Có clip dùng tiếng đã tách (giọng/nhạc) nhưng chưa tách xong — đợi việc tách hoặc đổi lại “Tiếng gốc”.');
+      tepAm = c.amNguon === 'giong' ? t.giong : t.nhac;
+    }
+    clipXuat.push({
+      tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaTheo(vuaCua(n.rong, n.cao), c.theo, n.rong, n.cao),
+      thoiLuongNguon: n.thoiLuong,
+      ...(tepAm ? { tepAm } : {}),
+      ...((c.toc ?? 1) !== 1 || c.duongCong ? { buoc: buocToc(c) } : {}),
+      ...(c.chuyen ? { chuyen: c.chuyen } : {}),
+      ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),
+    });
+  }
+  return { tepNguon, chuoi, tong, video, rong, cao, clipXuat };
+}
+
 export async function xuatChay(
   goc: string,
   id: unknown,
@@ -177,28 +315,9 @@ export async function xuatChay(
   const ma = id as string;
   const d = p.duAn;
   const huyVoi = async (loi: string): Promise<KetQuaThaoTac> => { await donPhien(ma); return { ok: false, loi }; };
-
-  // Tệp của từng nguồn: '' = video chính (bản theo rãnh âm thanh đã chọn), còn lại = mục thư viện khác.
-  const tepNguon = new Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>();
-  for (const nguon of new Set(d.chuoi.map((c) => c.nguon))) {
-    const muc = nguon || p.mucId;
-    const ban = nguon === '' && d.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi';
-    const tep = await tepVideoCua(goc, muc, ban) ?? await tepVideoCua(goc, muc, ban === 'vi' ? 'viGoc' : 'vi');
-    if (!tep) return huyVoi(nguon ? `Không tìm thấy video của clip "${nguon}" (đã xoá khỏi thư viện?).` : 'Không tìm thấy tệp video của mục này.');
-    const dt = await doTep(tep);
-    if (!dt.thoiLuong) return huyVoi(`Không đọc được video ${path.basename(tep)} (ffmpeg không mở được tệp).`);
-    tepNguon.set(nguon, { tep, thoiLuong: dt.thoiLuong, rong: dt.rong ?? 1920, cao: dt.cao ?? 1080, coAm: dt.coAm !== false });
-  }
-  // Kẹp khúc của từng clip theo độ dài thật của nguồn (dự án v1 "tới hết" mang mốc rất lớn).
-  const chuoi = d.chuoi.flatMap((c) => {
-    const n = tepNguon.get(c.nguon)!;
-    const b = Math.min(c.b, n.thoiLuong);
-    return b - c.a >= 0.05 ? [{ ...c, b }] : [];
-  });
-  if (!chuoi.length) return huyVoi('Không còn đoạn nào để xuất — rãnh video chính đang trống.');
-  const tong = tongDaiChuoi(chuoi);
-  const chinh = tepNguon.get('') ?? [...tepNguon.values()][0];
-  const video = chinh.tep;
+  const cb = await chuanBiClip(goc, p);
+  if (typeof cb === 'string') return huyVoi(cb);
+  const { tepNguon, chuoi, tong, video, rong, cao, clipXuat } = cb;
 
   // Danh sách khung phủ: phải phủ đúng [0, tổng độ dài bản dựng]. Hai tầng: thường (trên cùng) và SAU người.
   const docDs = async (vao: unknown, ten: string): Promise<string | null | false> => {
@@ -268,43 +387,15 @@ export async function xuatChay(
   ];
   const ghiNguon = idKho.length ? gomGhiNguon(kho.muc, idKho) : '';
 
-  const { rong, cao } = kichThuocXuat(d.xuat.chatLuong, d.xuat.khung, chinh.rong, chinh.cao);
-  const tl = tiLeKhung(d.xuat.khung, chinh.rong, chinh.cao);
-  const vuaCua = (rN: number, cN: number): VuaKhung => {
-    if (Math.abs(rN / cN - tl) < 0.01) return { kieu: 'gian' };
-    return d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
-  };
-  /** Reframe theo người: vệt tâm chuẩn ⇒ góc trên-trái vùng cắt (px, chẵn, kẹp trong khung nguồn). */
-  const vuaTheo = (v: VuaKhung, theo: Array<[number, number, number]> | undefined, rN: number, cN: number): VuaKhung => {
-    if (v.kieu !== 'cat' || !theo?.length) return v;
-    const chan = (x: number) => Math.floor(x / 2) * 2;
-    return {
-      ...v,
-      theo: theo.map(([t, cx, cy]) => ({
-        t,
-        x: chan(Math.min(rN - v.rong, Math.max(0, cx * rN - v.rong / 2))),
-        y: chan(Math.min(cN - v.cao, Math.max(0, cy * cN - v.cao / 2))),
-      })),
-    };
-  };
-  const clipXuat: ClipXuat[] = [];
-  for (const c of chuoi) {
-    const n = tepNguon.get(c.nguon)!;
-    let tepAm: string | undefined;
-    if (c.amNguon) {
-      const t = await ketQuaTach(n.tep);
-      if (!t) return huyVoi('Có clip dùng tiếng đã tách (giọng/nhạc) nhưng chưa tách xong — đợi việc tách hoặc đổi lại “Tiếng gốc”.');
-      tepAm = c.amNguon === 'giong' ? t.giong : t.nhac;
-    }
-    clipXuat.push({
-      tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaTheo(vuaCua(n.rong, n.cao), c.theo, n.rong, n.cao),
-      thoiLuongNguon: n.thoiLuong,
-      ...(tepAm ? { tepAm } : {}),
-      ...((c.toc ?? 1) !== 1 || c.duongCong ? { buoc: buocToc(c) } : {}),
-      ...(c.chuyen ? { chuyen: c.chuyen } : {}),
-      ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),
-    });
+  // Chuyển cảnh GL: mọi chỗ nối GL phải có đủ khung renderer đã vẽ (bước xuatCanhGL ⇒ xuatKhungCanh).
+  const btGL = boTriClip(clipXuat);
+  const canGL = clipXuat.filter((c, i) => i > 0 && c.chuyen && giaiChuyen(c.chuyen.kieu)?.gl && btGL[i].d > 0).length;
+  const chuyenGL: Array<{ i: number; mau: string }> = [];
+  for (const g of p.gl ?? []) {
+    for (let k = 0; k < g.so; k += 1) if (!fs.existsSync(path.join(p.thuMucTam, `gl${g.i}`, tenAnhCanh('g', k)))) return huyVoi(`Chuyển cảnh GL trước clip ${g.i + 1} chưa vẽ đủ khung.`);
+    chuyenGL.push({ i: g.i, mau: path.join(p.thuMucTam, `gl${g.i}`, 'g%04d.png') });
   }
+  if (chuyenGL.length !== canGL) return huyVoi('Chuyển cảnh GL chưa được vẽ — mở lại hộp Xuất rồi thử lại.');
   // Màu toàn bài: LUT + lớp phủ là tệp trong kho (phải còn trên máy).
   let mauXuat: { m: typeof d.mau; lut: string | null; lopPhu: string | null } | undefined;
   if (!laMauMacDinh(d.mau)) {
@@ -346,6 +437,7 @@ export async function xuatChay(
         ...(mauXuat ? { mau: mauXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
         ...(tangHoa.length ? { tangHoa } : {}),
+        ...(chuyenGL.length ? { chuyenGL } : {}),
         ...them,
       });
       const proc = spawn(ff!, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });

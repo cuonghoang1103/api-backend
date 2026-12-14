@@ -746,3 +746,5 @@ kbd { font: 600 10.5px var(--font); padding: 0 4px; border: 1px solid currentCol
 .tro-ly .huong-dan-tro-ly code { font-size: 11.5px; padding: 1px 5px; border-radius: 4px; background: var(--nen); }
 .tro-ly .lenh-truc-tiep { border-top: 1px solid var(--vien-nhat); }
 .tro-ly .lenh-truc-tiep summary { padding: 10px 12px; cursor: pointer; font-size: 12px; color: var(--chu-phu); }
+.xem-gl { display: grid; gap: 6px; }
+.xem-gl canvas { width: 100%; max-height: 260px; object-fit: contain; border-radius: 8px; background: #000; }

@@ -2,11 +2,13 @@
  * Bảng công cụ hình: Chuyển cảnh · Bộ lọc (LUT kho) · Điều chỉnh (màu + hạt + tối viền + lớp phủ kho) · Hiệu ứng nhịp.
  * Mọi thay đổi là LỆNH (hoàn tác được, trợ lý AI gọi được). Xem trước gần đúng bằng CSS; LUT xem bằng "Khung màu thật".
  */
-import { useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { batDauClip } from '../../shared/chuoi';
 import type { DuAn } from '../../shared/duAn';
 import { CHUYEN_SAN, type CheDoHoaTron, type MauToanBai } from '../../shared/hieuUng';
 import { useKho, urlKho } from './KhoLuoi';
+import { veChuyenGLPhien } from './glChuyen';
+import { timKho } from '../../shared/kho';
 import type { ThucHien } from './TrinhDung';
 
 function Truot({ nhan, gt, min, max, buoc = 0.05, doi, hs = 100, donVi = '' }: { nhan: string; gt: number; min: number; max: number; buoc?: number; doi: (v: number) => void; hs?: number; donVi?: string }) {
@@ -31,9 +33,56 @@ function choNoi(d: DuAn, t: number, chon: string | null): number {
   return tot;
 }
 
-export function TabChuyenCanh({ duAn, t, chon, thucHien, baoToast }: { duAn: DuAn; t: number; chon: string | null; thucHien: ThucHien; baoToast: (m: string) => void }) {
+/**
+ * Xem chuyển cảnh THẬT: chạy đúng đường của bản xuất (main lấy khung hai bên chỗ nối bằng ffmpeg, WebGL vẽ shader)
+ * rồi phát vòng các khung vừa vẽ — cái thấy ở đây là cái sẽ có trong bản xuất.
+ */
+function XemGLThat({ mucId, duAn, i }: { mucId: string; duAn: DuAn; i: number }) {
+  const cv = useRef<HTMLCanvasElement>(null);
+  const [tt, datTt] = useState<string | null>(null);
+  const [khung, datKhung] = useState<ImageBitmap[] | null>(null);
+  useEffect(() => { datKhung(null); datTt(null); }, [duAn.chuoi, i]);
+  useEffect(() => {
+    if (!khung?.length) return undefined;
+    let k = 0;
+    const h = window.setInterval(() => {
+      const c = cv.current?.getContext('2d');
+      const f = khung[Math.min(k, khung.length - 1)];
+      if (c && f) { cv.current!.width = f.width; cv.current!.height = f.height; c.drawImage(f, 0, 0); }
+      k = (k + 1) % (khung.length + 12); // dừng ~0,4 s ở khung cuối rồi lặp
+    }, 1000 / 30);
+    return () => window.clearInterval(h);
+  }, [khung]);
+  const xem = async () => {
+    datTt('Đang lấy khung hai bên chỗ nối…');
+    // Phiên xuất tạm chỉ chứa đúng hai clip quanh chỗ nối ⇒ nhanh, và không đụng bản xuất nào.
+    const hai = { ...duAn, chuoi: [duAn.chuoi[i - 1], duAn.chuoi[i]], lop: [], amPhu: [] };
+    const mo = await window.ctlt.xuatMo(mucId, { duAn: hai, soKhung: 0 });
+    if (!mo.ok || !mo.phien) { datTt(mo.loi ?? 'Không mở được phiên.'); return; }
+    try {
+      const r = await veChuyenGLPhien(mo.phien, (da, n) => datTt(`Đang vẽ ${da}/${n}…`), true);
+      datKhung(r[0]?.khung ?? []);
+      datTt(r[0] ? null : 'Chỗ nối này không có chuyển cảnh GL.');
+    } catch (e) {
+      datTt((e as Error).message);
+    } finally {
+      await window.ctlt.xuatHuy(mo.phien);
+    }
+  };
+  return (
+    <div className="xem-gl">
+      <button className="nut nho" onClick={() => void xem()} disabled={!!tt && tt.startsWith('Đang')}>▶ Xem chuyển cảnh thật</button>
+      {tt && <span className="goi-y">{tt}</span>}
+      {khung && khung.length > 0 && <canvas ref={cv} aria-label="Chuyển cảnh đã vẽ" />}
+    </div>
+  );
+}
+
+export function TabChuyenCanh({ duAn, t, chon, thucHien, baoToast, mucId }: { duAn: DuAn; t: number; chon: string | null; thucHien: ThucHien; baoToast: (m: string) => void; mucId: string }) {
   const { kho } = useKho();
   const [dai, datDai] = useState(0.5);
+  const [timGL, datTimGL] = useState('');
+  const [nhieuGL, datNhieuGL] = useState(false);
   const i = choNoi(duAn, t, chon);
   const hien = i > 0 ? duAn.chuoi[i].chuyen?.kieu ?? null : null;
   const dat = (kieu: string | null) => {
@@ -41,6 +90,9 @@ export function TabChuyenCanh({ duAn, t, chon, thucHien, baoToast }: { duAn: DuA
     thucHien({ loai: 'suaClip', id: duAn.chuoi[i].id, chuyen: kieu ? { kieu, dai } : null });
   };
   const xfade = (kho?.muc ?? []).filter((m) => m.loai === 'chuyen-canh' && m.ffmpeg?.transition);
+  const tatCaGL = useMemo(() => (kho?.muc ?? []).filter((m) => m.loai === 'chuyen-canh' && m.nhom === 'gl-transitions' && m.duongDan && /\.glsl$/.test(m.duongDan)), [kho]);
+  const glLoc = useMemo(() => (timGL.trim() ? timKho(tatCaGL, timGL) : tatCaGL), [tatCaGL, timGL]);
+  const tenGL = (duongDan: string) => duongDan.split('/').pop()!.replace(/\.glsl$/, '');
   return (
     <>
       <h3>Chuyển cảnh</h3>
@@ -63,6 +115,26 @@ export function TabChuyenCanh({ duAn, t, chon, thucHien, baoToast }: { duAn: DuA
           </button>
         ))}
       </div>
+      {hien?.startsWith('gl:') && i > 0 && <XemGLThat mucId={mucId} duAn={duAn} i={i} />}
+      {tatCaGL.length > 0 && (
+        <>
+          <h3 style={{ padding: '6px 0 0' }}>Chuyển cảnh GL ({tatCaGL.length}) — vẽ bằng GPU, có trong bản xuất</h3>
+          <input className="o-nhap" placeholder="Tìm: zoom, 3d, glitch, gấp…" value={timGL} onChange={(e) => datTimGL(e.target.value)} aria-label="Tìm chuyển cảnh GL" />
+          <div className="luoi-hu">
+            {(nhieuGL ? glLoc : glLoc.slice(0, 24)).map((m) => {
+              const k = `gl:${tenGL(m.duongDan!)}`;
+              const anh = m.xemTruoc?.dong ?? m.xemTruoc?.anh;
+              return (
+                <button key={m.id} className="o-hu" aria-pressed={hien === k} onClick={() => dat(k)} title={m.tenVi}>
+                  {anh ? <img src={urlKho(anh)} alt="" loading="lazy" /> : <span className="o-hu-anh">✦</span>}
+                  <span>{m.tenVi.replace(/\s*\(.*\)$/, '')}</span>
+                </button>
+              );
+            })}
+          </div>
+          {glLoc.length > 24 && <button className="nut trong nho" onClick={() => datNhieuGL((x) => !x)}>{nhieuGL ? 'Thu gọn' : `Xem cả ${glLoc.length} kiểu`}</button>}
+        </>
+      )}
       {xfade.length > 0 && <h3 style={{ padding: '6px 0 0' }}>Kho chuyển cảnh ({xfade.length})</h3>}
       <div className="luoi-hu">
         {xfade.map((m) => {

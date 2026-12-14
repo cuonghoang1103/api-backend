@@ -19,9 +19,18 @@ export const CHUYEN_SAN: Record<string, { ten: string; xfade: string; them?: 'mo
   mo: { ten: 'Mờ chéo', xfade: 'fade' },
 };
 
-/** Tên xfade + hiệu ứng thêm của một kiểu chuyển cảnh; null = không hợp lệ. */
-export function giaiChuyen(kieu: string): { xfade: string; them?: 'mo-ngang' | 'xoay' | 'nhieu' | 'mo' } | null {
+/** Tên chuyển cảnh GL Transitions trong kho (`gl:<Tên>` ⇒ `chuyen-canh/gl-transitions/glsl/<Tên>.glsl`). */
+export const laTenGL = (ten: string): boolean => /^[A-Za-z0-9_-]{1,48}$/.test(ten);
+export const duongDanGL = (ten: string): string => `chuyen-canh/gl-transitions/glsl/${ten}.glsl`;
+
+/**
+ * Tên xfade + hiệu ứng thêm của một kiểu chuyển cảnh; null = không hợp lệ. Kiểu GL: xfade `fade` chỉ để giữ đúng
+ * thời gian — bản xuất phủ khung GL (renderer vẽ bằng WebGL) lên đúng khoảng đó.
+ */
+export function giaiChuyen(kieu: string): { xfade: string; them?: 'mo-ngang' | 'xoay' | 'nhieu' | 'mo'; gl?: string } | null {
   if (CHUYEN_SAN[kieu]) return CHUYEN_SAN[kieu];
+  const g = /^gl:(.+)$/.exec(kieu);
+  if (g) return laTenGL(g[1]) ? { xfade: 'fade', gl: g[1] } : null;
   const m = /^xfade:([a-z]{2,20})$/.exec(kieu);
   return m ? { xfade: m[1] } : null;
 }

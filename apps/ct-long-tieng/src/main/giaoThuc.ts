@@ -66,7 +66,8 @@ export const CSP = [
   `img-src 'self' data: ${SCHEME_MEDIA}:`,
   `media-src ${SCHEME_MEDIA}:`,
   `font-src 'self' ${SCHEME_MEDIA}:`,
-  "connect-src 'self'",
+  // fetch() đọc tệp kho (shader GL) + ảnh lớp (giải mã sticker động) qua giao thức media của app — vẫn chỉ tệp main cho phép.
+  `connect-src 'self' ${SCHEME_MEDIA}:`,
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
@@ -119,7 +120,7 @@ export function phucVuMedia(
     if (u.host === 'kho') {
       // Kho CT Studio (chỉ đọc): ảnh xem trước, sticker, nhạc nghe thử, video lớp phủ, font — chỉ tệp nằm trong thư mục kho.
       const rel = u.pathname.split('/').filter(Boolean).map((x) => decodeURIComponent(x)).join('/');
-      if (!/\.(png|jpe?g|webp|gif|svg|mp3|wav|m4a|ogg|mp4|webm|ttf|otf|woff2)$/i.test(rel)) return new Response('Forbidden', { status: 403 });
+      if (!/\.(png|jpe?g|webp|gif|svg|mp3|wav|m4a|ogg|mp4|webm|ttf|otf|woff2|glsl)$/i.test(rel)) return new Response('Forbidden', { status: 403 });
       const p = await tepTrongKho(rel);
       if (!p) return new Response('Not found', { status: 404 });
       return traTep(p, req.headers.get('range'), { 'Cache-Control': 'max-age=3600' });

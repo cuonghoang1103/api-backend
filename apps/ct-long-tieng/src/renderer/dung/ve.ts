@@ -6,6 +6,7 @@
  * Toạ độ: lớp đặt theo TÂM (x, y ∈ 0..1 của khung); cỡ chữ `co` tính ở khung có CẠNH NGẮN 1080 ⇒ nhân `min(W, H) / 1080` (16:9 và 9:16 cùng cỡ chữ so với bề ngang hẹp).
  */
 import type { CauTg, DuAn, KieuPhuDe, Lop, LopChu, MatNa } from '../../shared/duAn';
+import { khungDong } from './anhDong';
 import { mocTu, tachTu, trangThaiHinh, trangThaiTu } from '../../shared/hoatHinh';
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
@@ -248,7 +249,8 @@ function veMotLop(c: Ctx, l: Lop, W: number, H: number, anh: KhoAnh, t?: number)
     if (l.phoiCanh) vePhoiCanh(c, l.phoiCanh, w, h, (c2) => veChu(c2, l, w, h, s, r, W, H));
     else veChu(c, l, w, h, s, r, W, H);
   } else if (l.loai === 'anh') {
-    const img = anh.get(l.tep);
+    // Sticker động: đúng khung theo thời gian (cùng hàm cho khung xem và bản xuất); ảnh tĩnh ⇒ ảnh đã nạp.
+    const img = (t !== undefined ? khungDong(l.tep, t - l.batDau) : null) ?? anh.get(l.tep);
     if (img) {
       if (l.bo > 0) { hcnBo(c, -w / 2, -h / 2, w, h, l.bo * s); c.clip(); }
       c.drawImage(img, -w / 2, -h / 2, w, h);

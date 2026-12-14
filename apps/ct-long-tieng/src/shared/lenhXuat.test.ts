@@ -111,6 +111,23 @@ describe('dungLenhXuat', () => {
     expect(l).toContain('blend=all_mode=normal:all_opacity=0.5');
     expect(l).toContain('trim=duration=10[vh]'); // 10/2 + 5 = 10 giây dựng
   });
+  it('chuyển cảnh GL: lấy khung đuôi/đầu đúng như vào xfade; bản xuất phủ khung đã vẽ lên đúng khoảng', () => {
+    const c = [{ ...goc.clip[0], thoiLuongNguon: 60 }, { ...goc.clip[1], a: 1, chuyen: { kieu: 'gl:Accordion', dai: 0.5 } }];
+    const lay = dungLenhXuat({ ...goc, clip: c, coTieng: false, dsPhu: null, phuDeMem: [], layCanh: [{ i: 1, raA: '/t/a%04d.png', raB: '/t/b%04d.png' }] });
+    const l = loc(lay);
+    expect(l).toContain('[v0]null[cv0_0]');
+    expect(l).toContain('[cv0_0]trim=start=9.75,setpts=PTS-STARTPTS[ga1]'); // luồng 10,25 s (kèm tay cầm 0,25) ⇒ đuôi 0,5 s
+    expect(l).toContain('[cv1_0]trim=duration=0.5,setpts=PTS-STARTPTS[gb1]');
+    expect(lay.slice(-10)).toEqual(['-map', '[gb1]', '-an', '-f', 'image2', '-start_number', '0', '-pix_fmt', 'rgb24', '/t/b%04d.png']);
+    expect(lay).not.toContain('-c:v');
+    const xuat = dungLenhXuat({ ...goc, clip: c, chuyenGL: [{ i: 1, mau: '/t/g%04d.png' }] });
+    const lx = loc(xuat);
+    expect(xuat.join(' ')).toContain('-framerate 30 -start_number 0 -i /t/g%04d.png');
+    expect(lx).toContain('xfade=transition=fade:duration=0.5:offset=9.75[vg]');
+    expect(lx).toMatch(/\[4:v\]scale=1280:720,format=yuv420p,setpts=PTS-STARTPTS\+9\.75\/TB\[gl1\]/);
+    expect(lx).toContain("[vg][gl1]overlay=0:0:eof_action=pass:enable='between(t,9.75,10.233)'[vgl1]");
+    expect(lx).toContain('[vgl1]format=yuv420p');
+  });
   it('chuỗi trống ⇒ báo lỗi rõ', () => {
     expect(() => dungLenhXuat({ ...goc, clip: [] })).toThrow(/trống/);
   });

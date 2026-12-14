@@ -89,6 +89,13 @@ export interface ThamSoXuat {
   tachNguoi?: { mat: string; dsPhuSau: string | null; xoaPhong: Array<{ a: number; b: number; kieu: XoaPhong }> };
   /** Tầng ảnh phủ có chế độ hoà trộn (mỗi chế độ một danh sách concat; `che` = blend all_mode của ffmpeg). */
   tangHoa?: Array<{ ds: string; che: string }>;
+  /**
+   * Chỉ LẤY KHUNG cho chuyển cảnh GL: khung cuối của clip i−1 (raA) và khung đầu của clip i (raB) đúng như khi vào xfade
+   * (đã đổi tốc độ, reframe, Ken Burns) — mẫu tên ảnh kiểu `…/a%04d.png`. Không mã hoá video.
+   */
+  layCanh?: Array<{ i: number; raA: string; raB: string }>;
+  /** Khung GL đã vẽ (mẫu tên ảnh, đánh số từ 0) phủ lên chỗ nối trước clip i. */
+  chuyenGL?: Array<{ i: number; mau: string }>;
 }
 
 export type XoaPhong = 'mo' | 'den' | 'trang' | 'xanh';
@@ -167,6 +174,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   const tangHoa = (t.tangHoa ?? []).filter((x) => /^[a-z]+$/.test(x.che));
   const iHoa0 = iSau;
   for (const h of tangHoa) { args.push('-f', 'concat', '-safe', '0', '-i', h.ds); iSau += 1; }
+  const gl = t.nenSan || t.layCanh ? [] : (t.chuyenGL ?? []).filter((g) => g.i > 0 && g.i < t.clip.length);
+  const iGL = new Map<number, number>();
+  for (const g of gl) { args.push('-framerate', String(t.fps), '-start_number', '0', '-i', g.mau); iGL.set(g.i, iSau); iSau += 1; }
   const tong = bt.reduce((s, x) => s + x.dai, 0);
   const coAmRa = t.coTieng || t.amPhu.length > 0;
 
@@ -235,6 +245,26 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       } else loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(b.dai)}[a${i}]`);
     }
   });
+  if (t.layCanh) {
+    // Mỗi luồng clip dùng bao nhiêu lần (một chỗ nối GL lấy đuôi clip trước + đầu clip sau) ⇒ tách luồng cho đủ.
+    const dung = new Map<number, string[]>();
+    const lay = (i: number) => { const ds = dung.get(i) ?? []; const nhan = `[cv${i}_${ds.length}]`; ds.push(nhan); dung.set(i, ds); return nhan; };
+    const ra: Array<[string, string]> = [];
+    for (const c of t.layCanh) {
+      if (c.i <= 0 || c.i >= n || bt[c.i].d <= 0) continue;
+      const d = bt[c.i].d;
+      const truoc = bt[c.i - 1];
+      const daiTruoc = truoc.padT + truoc.tT / truoc.vT + truoc.dai + truoc.tS / truoc.vS + truoc.padS;
+      const a = lay(c.i - 1);
+      const b = lay(c.i);
+      loc.push(`${a}trim=start=${s3(daiTruoc - d)},setpts=PTS-STARTPTS[ga${c.i}]`, `${b}trim=duration=${s3(d)},setpts=PTS-STARTPTS[gb${c.i}]`);
+      ra.push([`[ga${c.i}]`, c.raA], [`[gb${c.i}]`, c.raB]);
+    }
+    for (const [i, ds] of dung) loc.push(ds.length > 1 ? `[v${i}]split=${ds.length}${ds.join('')}` : `[v${i}]null${ds[0]}`);
+    args.push('-filter_complex', loc.join(';'));
+    for (const [nhan, tep] of ra) args.push('-map', nhan, '-an', '-f', 'image2', '-start_number', '0', '-pix_fmt', 'rgb24', tep);
+    return args;
+  }
   if (t.nenSan) loc.push(`[${iNen}:v]setpts=PTS-STARTPTS,fps=${t.fps},format=yuv420p,trim=duration=${s3(tong)}[vc]`);
   else {
     // Ghép hình: nối thẳng, hoặc xfade ở chỗ có chuyển cảnh (tay cầm hai bên ⇒ thời lượng không đổi).
@@ -252,8 +282,20 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       cur = o;
     }
     if (n === 1) loc.push('[v0]null[vg]');
+    // Chuyển cảnh GL: khung đã vẽ sẵn phủ kín đúng khoảng xfade (xfade "fade" bên dưới chỉ để giữ thời gian).
+    let lech = 0;
+    let nhanG = '[vg]';
+    for (let i = 1; i < n; i += 1) {
+      lech += bt[i - 1].dai;
+      const k = iGL.get(i);
+      if (k === undefined || bt[i].d <= 0) continue;
+      const o = lech - bt[i].d / 2;
+      loc.push(`[${k}:v]scale=${W}:${H},format=yuv420p,setpts=PTS-STARTPTS+${s3(o)}/TB[gl${i}]`);
+      loc.push(`${nhanG}[gl${i}]overlay=0:0:eof_action=pass:enable='between(t,${s3(o)},${s3(o + bt[i].d - 0.5 / t.fps)})'[vgl${i}]`);
+      nhanG = `[vgl${i}]`;
+    }
     const sau = [...them, ...(t.nhip ? locNhip(t.nhip.n, t.nhip.moc, W, H, t.fps) : [])];
-    loc.push(`[vg]${sau.length ? `${sau.join(',')},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
+    loc.push(`${nhanG}${sau.length ? `${sau.join(',')},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
     if (t.mau && (!laMauMacDinh(t.mau.m) || t.mau.lut)) {
       const m = t.mau.m;
       if (iLopPhu >= 0 && m.lopPhu) {

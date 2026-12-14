@@ -108,7 +108,7 @@ export function BangCongCu(p: {
 }
 
 function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon, datChonNguon, datNguonVao, lamMoiMucs, coPhuDe, coPhuDeVi, coPhuDeGoc, thucHien, datChon, mucId, themAnhVaoKho, baoToast, xemMauThat, chon: idChon }: Parameters<typeof BangCongCu>[0]) {
-  if (tab === 'chuyen-canh') return <TabChuyenCanh duAn={duAn} t={t} chon={idChon} thucHien={thucHien} baoToast={baoToast} />;
+  if (tab === 'chuyen-canh') return <TabChuyenCanh duAn={duAn} t={t} chon={idChon} thucHien={thucHien} baoToast={baoToast} mucId={mucId} />;
   if (tab === 'bo-loc') return <TabBoLoc duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} />;
   if (tab === 'dieu-chinh') return <TabDieuChinh duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} />;
   if (tab === 'hieu-ung') return <TabHieuUngNhip duAn={duAn} thucHien={thucHien} />;
@@ -233,7 +233,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
         <h3>Từ kho CT Studio</h3>
         <div className="khoi">
           <KhoLuoi loai={['sticker', 'sticker-dong', 'khung']} dung={(mk) => void dungAnhKho(mk)} />
-          <span className="goi-y">Bấm để chèn tại đầu phát. Mục cần ghi nguồn (OpenMoji, Noto…) được tự ghi vào tệp “ghi nguồn” cạnh bản xuất. Sticker động hiện khung đầu trong bản xuất (chuyển động: đợt sau).</span>
+          <span className="goi-y">Bấm để chèn tại đầu phát. Mục cần ghi nguồn (OpenMoji, Noto…) được tự ghi vào tệp “ghi nguồn” cạnh bản xuất. Sticker động chuyển động cả trong khung xem lẫn bản xuất.</span>
         </div>
         <h3>Nhãn dán</h3>
         <div className="khoi">

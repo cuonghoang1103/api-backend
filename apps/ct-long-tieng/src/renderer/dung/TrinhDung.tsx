@@ -19,6 +19,7 @@ import { BangCongCu, type TabCongCu } from './BangCongCu';
 import { BangThuocTinh } from './BangThuocTinh';
 import { useCongCu } from './CongCuAi';
 import { dungTai, tocTai } from '../../shared/toc';
+import { napAnhDong } from './anhDong';
 import { cssXemTruoc } from './xemHieuUng';
 import { noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
@@ -208,10 +209,15 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         const img = new Image();
         img.onload = () => datKhoAnh((k) => new Map(k).set(tep, img));
         img.src = u;
+        // Sticker động: giải mã đủ khung để khung xem chạy đúng như bản xuất.
+        void napAnhDong(tep, u).then((d) => { if (d) datKhoAnh((k) => new Map(k)); });
       });
     }
   }, [duAn, khoAnh, mucId]);
-  const themAnhVaoKho = useCallback((tep: string, img: HTMLImageElement) => datKhoAnh((k) => new Map(k).set(tep, img)), []);
+  const themAnhVaoKho = useCallback((tep: string, img: HTMLImageElement) => {
+    datKhoAnh((k) => new Map(k).set(tep, img));
+    void napAnhDong(tep, img.src).then((d) => { if (d) datKhoAnh((k) => new Map(k)); });
+  }, []);
 
   // ── Phát / tua (thời gian DỰNG; một <video> đổi nguồn khi sang clip của tệp khác) ──
   const iHien = Math.min(iClip, Math.max(0, chuoi.length - 1));

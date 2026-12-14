@@ -56,6 +56,9 @@ export const KENH = {
   docAnhLop: 'ctlt:doc-anh-lop',
   xuatMo: 'ctlt:xuat-mo',
   xuatKhung: 'ctlt:xuat-khung',
+  xuatCanhGL: 'ctlt:xuat-canh-gl',
+  xuatDocCanh: 'ctlt:xuat-doc-canh',
+  xuatKhungCanh: 'ctlt:xuat-khung-canh',
   xuatChay: 'ctlt:xuat-chay',
   xuatHuy: 'ctlt:xuat-huy',
   xuatTienDo: 'ctlt:xuat-tien-do',
@@ -268,6 +271,10 @@ export interface CtltApi {
   docAnhLop(mucId: string, tep: string): Promise<string | null>;
   xuatMo(mucId: string, c: CauHinhXuat): Promise<{ ok: boolean; loi?: string; phien?: string }>;
   xuatKhung(phien: string, chiSo: number, png: Uint8Array): Promise<KetQuaThaoTac>;
+  /** Chuyển cảnh GL: lấy khung hai bên mỗi chỗ nối GL (đúng như vào xfade). */
+  xuatCanhGL(phien: string): Promise<{ ok: boolean; loi?: string; canh?: Array<{ i: number; ten: string; so: number; rong: number; cao: number }> }>;
+  xuatDocCanh(phien: string, i: number, ben: 'a' | 'b', k: number): Promise<Uint8Array | null>;
+  xuatKhungCanh(phien: string, i: number, k: number, png: Uint8Array): Promise<KetQuaThaoTac>;
   /** Bắt đầu mã hoá; tiến độ về qua `onTienDoXuat`. `doan` = chuỗi (chỉ số khung, độ dài giây) theo thời gian. */
   /** `doanSau` = tầng ảnh phủ đặt SAU người (chữ sau chủ thể) — cần tách người khi xuất. */
   xuatChay(phien: string, doan: Array<{ k: number; dai: number }>, doanSau?: Array<{ k: number; dai: number }>, tangHoa?: Array<{ che: string; doan: Array<{ k: number; dai: number }> }>): Promise<KetQuaThaoTac>;

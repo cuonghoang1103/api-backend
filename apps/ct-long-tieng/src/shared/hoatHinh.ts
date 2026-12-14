@@ -176,11 +176,12 @@ export function trangThaiTu(cd: ChuDong, moc: number, mocSau: number | null, r: 
 /**
  * Các khoảng (giây dựng) lớp đang CHUYỂN ĐỘNG — bản xuất vẽ từng khung trong các khoảng này, ngoài ra một ảnh tĩnh.
  */
-export function khoangDong(l: CoBan & { chuDong?: ChuDong; noiDung?: string; loai?: string }): Array<[number, number]> {
+export function khoangDong(l: CoBan & { chuDong?: ChuDong; noiDung?: string; loai?: string; dong?: boolean }): Array<[number, number]> {
   const ra: Array<[number, number]> = [];
   const a = l.batDau;
   const b = l.ketThuc;
   const them = (x: number, y: number) => { const p = Math.max(a, x); const q = Math.min(b, y); if (q - p > 1e-4) ra.push([p, q]); };
+  if (l.dong) them(a, b); // sticker động: đổi khung suốt thời gian hiện
   if (l.khoa && l.khoa.length > 1) them(a + l.khoa[0].t, a + l.khoa[l.khoa.length - 1].t);
   if (l.hoatHinh) {
     if (l.hoatHinh.vao !== 'khong') them(a, a + l.hoatHinh.daiVao);

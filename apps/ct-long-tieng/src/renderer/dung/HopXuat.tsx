@@ -13,17 +13,20 @@ import { CongTac } from './BangCongCu';
 import type { ThucHien } from './TrinhDung';
 import { choFont, veLopPhu, type KhoAnh } from './ve';
 import { dangKyFontKho } from './fontKho';
+import { laAnhDong, napAnhDong } from './anhDong';
+import { veChuyenGLPhien } from './glChuyen';
 
 const TEN_GIAI: Record<TienDoXuat['giai'], string> = {
   'chuan-bi': 'Đang chuẩn bị…', nen: 'Đang dựng hình nền (lượt 1/2)…', 'tach-nguoi': 'Đang tách người khỏi nền (Apple Vision, trên máy)…', 'ma-hoa': 'Đang mã hoá video…', 'anh-bia': 'Đang nhúng ảnh bìa…', xong: 'Xong', loi: 'Lỗi', huy: 'Đã huỷ',
 };
 
-export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong, moPhat, baoToast, thucHien }: {
+export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, khoAnh, dong, moPhat, baoToast, thucHien }: {
   mucId: string; duAn: DuAn; tong: number; vw: number; vh: number; cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh;
   dong: () => void; moPhat: (p: MoPhat) => void; baoToast: (m: string) => void; thucHien: ThucHien;
 }) {
+  let duAn = duAnVao;
   const [td, datTd] = useState<TienDoXuat | null>(null);
-  const [veKhung, datVeKhung] = useState<{ da: number; tong: number } | null>(null);
+  const [veKhung, datVeKhung] = useState<{ da: number; tong: number; ten?: string } | null>(null);
   const [loi, datLoi] = useState<string | null>(null);
   const phien = useRef<string | null>(null);
   const batDauLuc = useRef(0);
@@ -53,6 +56,14 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     datTd(null);
     if (!duAn.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return; }
     batDauLuc.current = Date.now();
+    // Sticker động: giải mã đủ khung trước, đánh dấu lớp "động" để mỗi khung hình một ảnh phủ.
+    for (const l of duAn.lop) {
+      if (l.loai !== 'anh' || l.an) continue;
+      const u = await window.ctlt.docAnhLop(mucId, l.tep);
+      if (u) await napAnhDong(l.tep, u);
+    }
+    const duAnGoc = duAn;
+    duAn = { ...duAnGoc, lop: duAnGoc.lop.map((l) => (l.loai === 'anh' && laAnhDong(l.tep) ? { ...l, dong: true } : l)) };
     // Hai tầng ảnh phủ: thường (trên cùng, kèm phụ đề đốt) và SAU người (lớp đánh dấu "sau người").
     const ds = chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong, 30, (l) => !l.sauNguoi && !l.hoaTron);
     // Mỗi chế độ hoà trộn một tầng riêng (ffmpeg trộn tầng đó với video theo đúng chế độ).
@@ -94,6 +105,10 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
         const r = await window.ctlt.xuatKhung(mo.phien, i, new Uint8Array(await blob.arrayBuffer()));
         if (!r.ok) throw new Error(r.loi ?? 'Không gửi được khung lớp phủ.');
         datVeKhung({ da: i + 1, tong: khoa.length });
+      }
+      // Chuyển cảnh GL: main lấy khung hai bên chỗ nối, ở đây vẽ shader (cùng hàm với "Xem chuyển cảnh thật").
+      if (duAn.chuoi.some((c) => c.chuyen?.kieu.startsWith('gl:'))) {
+        await veChuyenGLPhien(mo.phien, (da, n) => datVeKhung({ da, tong: n, ten: 'chuyển cảnh GL' }));
       }
       const r = await window.ctlt.xuatChay(
         mo.phien,
@@ -157,7 +172,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
 
         {(td || veKhung !== null) && (
           <div className="tien-do-xuat">
-            <b>{td ? TEN_GIAI[td.giai] : `Đang vẽ lớp phủ ${veKhung!.da}/${veKhung!.tong}…`}</b>
+            <b>{td ? TEN_GIAI[td.giai] : `Đang vẽ ${veKhung!.ten ?? 'lớp phủ'} ${veKhung!.da}/${veKhung!.tong}…`}</b>
             <div className={`thanh-tien-do${!td && veKhung ? '' : ''}`}><i style={{ width: `${td ? (td.giai === 'xong' ? 100 : pt) : veKhung && veKhung.tong ? (veKhung.da / veKhung.tong) * 5 : 0}%` }} /></div>
             <div className="so">
               <span>{td && td.tong ? `${dinhDangThoiLuong(td.daLam)} / ${dinhDangThoiLuong(td.tong)}` : ''}{td?.maHoa ? ` · ${td.maHoa === 'h264_videotoolbox' ? 'mã hoá phần cứng' : 'mã hoá phần mềm'}` : ''}</span>

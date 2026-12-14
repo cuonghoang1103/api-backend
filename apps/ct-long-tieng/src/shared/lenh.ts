@@ -36,6 +36,11 @@ export type Lenh =
   // Mốc đánh dấu (M) — đợt 2: beat/downbeat từ bắt nhịp nhạc cũng là mốc
   | { loai: 'themDanhDau'; t: number; ten?: string; kieu?: 'tay' | 'beat' | 'downbeat' }
   | { loai: 'xoaDanhDau'; t: number; saiSo?: number }
+  // Đoạn con (màn xem nguồn): chọn khúc hay trong clip dài
+  | { loai: 'themDoanCon'; a: number; b: number; ten?: string; sao?: number }
+  | { loai: 'suaDoanCon'; id: string; ten?: string; sao?: number }
+  | { loai: 'xoaDoanCon'; id: string }
+  | { loai: 'dungDoanCon'; id: string }
   // Âm thanh, phụ đề, khung, xuất
   | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
@@ -61,6 +66,10 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datLaiCat: 'Bỏ mọi cắt: dùng lại toàn bộ video.',
   themDanhDau: 'Đặt mốc đánh dấu tại t (giây nguồn), có thể kèm tên; kieu beat/downbeat dành cho bắt nhịp nhạc.',
   xoaDanhDau: 'Xoá mốc gần t nhất trong phạm vi saiSo giây (mặc định 0,25).',
+  themDoanCon: 'Lưu đoạn con [a, b] (giây nguồn) — khúc hay trong clip dài, có tên và sao 0..5.',
+  suaDoanCon: 'Đổi tên / số sao của đoạn con theo id.',
+  xoaDoanCon: 'Xoá đoạn con theo id (không đụng tới phần cắt của bản dựng).',
+  dungDoanCon: 'Dựng từ đoạn con: bản dựng bắt đầu/kết thúc đúng ở đoạn đó (cắt bỏ nằm ngoài đoạn bị bỏ).',
   datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng) và âm lượng 0..2.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
@@ -198,6 +207,34 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       d.danhDau.forEach((x, i) => { if (Math.abs(x.t - lenh.t) <= ss && (gan < 0 || Math.abs(x.t - lenh.t) < Math.abs(d.danhDau[gan].t - lenh.t))) gan = i; });
       if (gan < 0) return { duAn: d, loi: 'Không có mốc nào ở gần.' };
       return { duAn: { ...d, danhDau: d.danhDau.filter((_, i) => i !== gan) } };
+    }
+    case 'themDoanCon': {
+      if (!so(lenh.a) || !so(lenh.b)) return { duAn: d, loi: 'Thiếu mốc a/b.' };
+      const a = kep(Math.min(lenh.a, lenh.b));
+      const b = kep(Math.max(lenh.a, lenh.b));
+      if (b - a < 0.1) return { duAn: d, loi: 'Đoạn con quá ngắn.' };
+      if (d.doanCon.length >= 500) return { duAn: d, loi: 'Tối đa 500 đoạn con.' };
+      const co = new Set(d.doanCon.map((x) => x.id));
+      let n = d.doanCon.length + 1;
+      while (co.has(`d${n}`)) n += 1;
+      const id = `d${n}`;
+      const moi = chuanHoaDuAn({ ...d, doanCon: [...d.doanCon, { id, a, b, ten: lenh.ten ?? `Đoạn ${n}`, sao: lenh.sao ?? 0 }] });
+      return { duAn: moi, idMoi: id };
+    }
+    case 'suaDoanCon': {
+      const i = d.doanCon.findIndex((x) => x.id === lenh.id);
+      if (i < 0) return { duAn: d, loi: `Không có đoạn con "${String(lenh.id)}".` };
+      const doanCon = d.doanCon.slice();
+      doanCon[i] = { ...doanCon[i], ...pick(L, ['ten', 'sao']) } as typeof doanCon[number];
+      return { duAn: chuanHoaDuAn({ ...d, doanCon }) };
+    }
+    case 'xoaDoanCon':
+      if (!d.doanCon.some((x) => x.id === lenh.id)) return { duAn: d, loi: `Không có đoạn con "${String(lenh.id)}".` };
+      return { duAn: { ...d, doanCon: d.doanCon.filter((x) => x.id !== lenh.id) } };
+    case 'dungDoanCon': {
+      const x = d.doanCon.find((y) => y.id === lenh.id);
+      if (!x) return { duAn: d, loi: `Không có đoạn con "${String(lenh.id)}".` };
+      return { duAn: { ...d, catDau: x.a, catCuoi: x.b >= thoiLuong - 0.01 ? null : x.b, catBo: d.catBo.filter((c) => c.b > x.a && c.a < x.b) } };
     }
     case 'datLaiCat':
       return { duAn: { ...d, catDau: 0, catCuoi: null, catBo: [] } };

@@ -26,7 +26,7 @@ export interface NguoiDungThuVien {
   gan: Record<string, string[]>;
 }
 
-export const MAU_BO_SUU_TAP = ['#8b9bf5', '#7fe6c9', '#f3c26b', '#ff8fa3', '#b48cf2', '#6cc4ff'] as const;
+export const MAU_BO_SUU_TAP = ['#22d3e6', '#5fdc9f', '#f5b94f', '#ff8a7a', '#6cb4ff', '#e7e7ea'] as const;
 
 export function nguoiDungRong(): NguoiDungThuVien {
   return { xem: {}, boSuuTap: [], gan: {} };

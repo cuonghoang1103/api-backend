@@ -63,7 +63,7 @@ describe('lệnh thời gian + cài đặt', () => {
   });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(20);
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(24);
   });
 });
 
@@ -75,6 +75,21 @@ describe('mốc đánh dấu', () => {
     expect(apDung(d, { loai: 'themDanhDau', t: 3 }, 100).loi).toBeTruthy();
     expect(apDung(d, { loai: 'xoaDanhDau', t: 8.9 }).duAn.danhDau.map((x) => x.t)).toEqual([3]);
     expect(apDung(d, { loai: 'xoaDanhDau', t: 6 }).loi).toBeTruthy();
+  });
+});
+
+describe('đoạn con (màn xem nguồn)', () => {
+  it('thêm, sửa sao, dựng từ đoạn con, xoá', () => {
+    let r = apDung(d0, { loai: 'themDoanCon', a: 40, b: 25 }, 100);
+    expect(r.idMoi).toBe('d1');
+    expect(r.duAn.doanCon[0]).toMatchObject({ a: 25, b: 40, ten: 'Đoạn 1', sao: 0 });
+    let d = apDung(r.duAn, { loai: 'suaDoanCon', id: 'd1', sao: 9, ten: 'Cảnh biển' }).duAn;
+    expect(d.doanCon[0]).toMatchObject({ sao: 5, ten: 'Cảnh biển' });
+    d = { ...d, catBo: [{ a: 5, b: 8 }, { a: 30, b: 32 }] };
+    r = apDung(d, { loai: 'dungDoanCon', id: 'd1' }, 100);
+    expect(r.duAn).toMatchObject({ catDau: 25, catCuoi: 40, catBo: [{ a: 30, b: 32 }] });
+    expect(apDung(r.duAn, { loai: 'xoaDoanCon', id: 'd1' }).duAn.doanCon).toEqual([]);
+    expect(apDung(d0, { loai: 'themDoanCon', a: 3, b: 3.05 }, 100).loi).toBeTruthy();
   });
 });
 

@@ -100,6 +100,15 @@ export interface DanhDau {
   ten: string;
 }
 
+/** Đoạn con (subclip) chọn ở màn xem nguồn: một khúc hay trong clip dài, có tên + sao để lọc. */
+export interface DoanCon {
+  id: string;
+  a: number;
+  b: number;
+  ten: string;
+  sao: number;
+}
+
 export interface DuAn {
   phienBan: 1;
   catDau: number;
@@ -109,6 +118,7 @@ export interface DuAn {
   amThanh: { ranh: RanhAm; amLuong: number };
   lop: Lop[];
   danhDau: DanhDau[];
+  doanCon: DoanCon[];
   phuDe: KieuPhuDe;
   anhBia: { bat: boolean; t: number };
   xuat: { chatLuong: ChatLuong; kemPhuDeMem: boolean; khung: KhungXuat; cachVua: CachVua; reX: number; reY: number };
@@ -128,6 +138,7 @@ export function duAnMoi(): DuAn {
     amThanh: { ranh: 'vi', amLuong: 1 },
     lop: [],
     danhDau: [],
+    doanCon: [],
     phuDe: { bat: false, nguon: 'vi', font: 'Be Vietnam Pro', co: 46, mau: '#ffffff', mauGoc: '#f3c26b', kieu: 'nen', viTri: 'duoi' },
     anhBia: { bat: false, t: 3 },
     xuat: { chatLuong: '1080p', kemPhuDeMem: true, khung: 'goc', cachVua: 'cat', reX: 0.5, reY: 0.5 },
@@ -191,9 +202,9 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
         ...goc, loai: 'hinh',
         kieu: mot(o.kieu, ['chu-nhat', 'tron', 'khung', 'gach', 'mui-ten'] as const, 'khung'),
         cao: so(o.cao, 0.2, 0.005, 2),
-        mau: mau(o.mau, '#7fe6c9'),
+        mau: mau(o.mau, '#22d3e6'),
         doMoNen: so(o.doMoNen, 1, 0, 1),
-        mauVien: mau(o.mauVien, '#7fe6c9'),
+        mauVien: mau(o.mauVien, '#22d3e6'),
         day: so(o.day, 6, 0, 80),
         bo: so(o.bo, 12, 0, 500),
       };
@@ -239,6 +250,17 @@ export function chuanHoaDuAn(v: unknown): DuAn {
         const t = so(x.t, -1, 0, VO_HAN);
         return t >= 0 ? [{ t, loai: mot(x.loai, ['tay', 'beat', 'downbeat'] as const, 'tay'), ten: chu(x.ten, '', 80) }] : [];
       }).sort((a, b) => a.t - b.t)
+      : [],
+    doanCon: Array.isArray(o.doanCon)
+      ? o.doanCon.slice(0, 500).flatMap((d, i) => {
+        if (typeof d !== 'object' || d === null) return [];
+        const x = d as Record<string, unknown>;
+        const a = so(x.a, -1, 0, VO_HAN);
+        const b = so(x.b, -1, 0, VO_HAN);
+        if (a < 0 || b - a < 0.1) return [];
+        const id = typeof x.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(x.id) ? x.id : `d${i + 1}`;
+        return [{ id, a, b, ten: chu(x.ten, '', 80), sao: Math.round(so(x.sao, 0, 0, 5)) }];
+      })
       : [],
     phuDe: {
       bat: bool(pd.bat, md.phuDe.bat),

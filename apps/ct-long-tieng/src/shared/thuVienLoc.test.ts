@@ -29,7 +29,7 @@ describe('chuanHoaNguoiDung', () => {
       gan: { a: ['hoc', 'khong-co'], '../x': ['hoc'] },
       xem: { a: { viTri: -3, thoiLuong: 10, daXem: 'yes' } },
     });
-    expect(n.boSuuTap).toEqual([{ id: 'hoc', ten: 'Học', mau: '#8b9bf5' }]);
+    expect(n.boSuuTap).toEqual([{ id: 'hoc', ten: 'Học', mau: '#22d3e6' }]);
     expect(n.gan).toEqual({ a: ['hoc'] });
     expect(n.xem.a).toMatchObject({ viTri: 0, thoiLuong: 10, daXem: false });
     expect(chuanHoaNguoiDung(null)).toEqual(nguoiDungRong());
@@ -42,7 +42,7 @@ describe('locVaSap', () => {
     muc('b', { tieuDe: 'Bài giảng Trung', taoLuc: 3, thoiLuong: 1600, tongDungLuong: 10, ngonNgu: 'zh', daChinhSua: true }),
     muc('c', { tieuDe: 'An toàn', taoLuc: 2, thoiLuong: null, tongDungLuong: 99, ngonNgu: null }),
   ];
-  const nd = { ...nguoiDungRong(), boSuuTap: [{ id: 'k8s', ten: 'K8s', mau: '#8b9bf5' }], gan: { c: ['k8s'] }, xem: { a: { viTri: 50, thoiLuong: 130, daXem: false, capNhat: '2026-12-14' } } };
+  const nd = { ...nguoiDungRong(), boSuuTap: [{ id: 'k8s', ten: 'K8s', mau: '#22d3e6' }], gan: { c: ['k8s'] }, xem: { a: { viTri: 50, thoiLuong: 130, daXem: false, capNhat: '2026-12-14' } } };
   const b = (p: Partial<BoLoc>): BoLoc => ({ tim: '', khay: 'tat-ca', ngonNgu: 'tat-ca', sapXep: 'ngay-moi', ...p });
   const ten = (x: MucThuVien[]) => x.map((m) => m.id);
   it('sắp xếp', () => {

@@ -4,8 +4,9 @@
  * phím tắt, và (đợt 2) khung chat AI dùng chung một cửa, chung undo/redo.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { doanGiu, nguonSangXuat, nhayQuaCat, tiLeKhung, tongDai, vungCat, type CauTg, type DuAn, type Lop } from '../../shared/duAn';
-import type { MoDuAn, MucThuVien, TrangThaiApp } from '../../shared/ipc';
+import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi } from '../../shared/chuoi';
+import { duAnMoi, tiLeKhung, vungCat, type CauTg, type Clip, type DuAn, type Lop } from '../../shared/duAn';
+import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
 import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type Lenh, type LichSu } from '../../shared/lenh';
 import { docSrt } from '../../shared/srt';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
@@ -21,6 +22,8 @@ import { KHOA_TOUR, Tour } from './Tour';
 import { kichThuocLop, trangThaiTai, veLopPhu, choFont, type KhoAnh } from './ve';
 
 export type ThucHien = (lenh: Lenh, khoaGop?: string | null) => KetQuaLenh;
+/** Thứ đang chọn trong bảng Media để chèn/ghi đè vào timeline (phím , và .). */
+export type ChonNguon = { loai: 'muc'; id: string } | { loai: 'doan'; id: string };
 
 /** 75.4 ⇒ "1:15.4" */
 export function tgChinhXac(t: number): string {
@@ -38,8 +41,15 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [mo, datMo] = useState<MoDuAn | null>(null);
   const [ls, datLs] = useState<LichSu | null>(null);
   const lsRef = useRef<LichSu | null>(null);
-  const [cauVi, datCauVi] = useState<CauTg[]>([]);
-  const [cauGoc, datCauGoc] = useState<CauTg[]>([]);
+  const [mucs, datMucs] = useState<Map<string, MucThuVien>>(new Map());
+  const [cauCua, datCauCua] = useState<Record<string, { vi: CauTg[]; goc: CauTg[] }>>({});
+  const [tuLieu, datTuLieu] = useState<Record<string, TuLieu>>({});
+  const [dungProxy, datDungProxy] = useState(() => localStorage.getItem('td-proxy') !== '0');
+  const [iClip, datIClip] = useState(0);
+  const iClipRef = useRef(0);
+  /** Mốc vừa tua tới (trước khi tệp mới nạp xong) — phím bấm liên tiếp cộng dồn đúng. */
+  const tTua = useRef(0);
+  const [chonNguon, datChonNguon] = useState<ChonNguon | null>(null);
   const [khoAnh, datKhoAnh] = useState<KhoAnh>(new Map());
   const [chon, datChon] = useState<string | null>(null);
   const [t, datT] = useState(0);
@@ -50,6 +60,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [luu, datLuu] = useState<'da-luu' | 'dang-luu' | 'loi' | null>(null);
   const [moXuat, datMoXuat] = useState(false);
   const [kichVideo, datKichVideo] = useState<{ w: number; h: number } | null>(null);
+  const [kichChinh, datKichChinh] = useState<{ w: number; h: number } | null>(null);
   const [tour, datTour] = useState(() => !localStorage.getItem(KHOA_TOUR));
   const [caoTl, datCaoTl] = useState(() => Number(localStorage.getItem('td-cao-tl')) || 236);
   const video = useRef<HTMLVideoElement>(null);
@@ -63,10 +74,14 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       if (huy) return;
       const x = ds.find((d) => d.id === mucId) ?? null;
       datM(x);
+      datMucs(new Map(ds.map((d) => [d.id, d])));
       datMo(moDa);
       if (moDa.canhBao) baoToast(moDa.canhBao);
-      const { chuanHoaDuAn, duAnMoi } = await import('../../shared/duAn');
-      let dau = moDa.duAn ? chuanHoaDuAn(moDa.duAn) : duAnMoi();
+      const { chuanHoaDuAn } = await import('../../shared/duAn');
+      const tl = moDa.thoiLuong ?? x?.thoiLuong ?? 0;
+      let dau = moDa.duAn ? chuanHoaDuAn(moDa.duAn, tl) : duAnMoi(tl);
+      // Dự án mở từ màn xem nguồn (chỉ có đoạn con) chưa có clip nào ⇒ rãnh video = cả video chính.
+      if (!dau.chuoi.length && tl > 0) dau = { ...dau, chuoi: duAnMoi(tl).chuoi };
       if (x && !x.vi && x.viGoc && !moDa.duAn) dau = { ...dau, amThanh: { ...dau.amThanh, ranh: 'viGoc' } };
       // Mẫu bắt đầu nhanh chọn ở màn chào: áp một lần cho dự án MỚI của đúng mục này.
       const cho = docMauCho();
@@ -75,18 +90,66 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         if (!moDa.duAn) for (const lenh of MAU_DU_AN[cho.mau]?.lenh ?? []) dau = apDung(dau, lenh, moDa.thoiLuong ?? Infinity).duAn;
       }
       const l = lichSuMoi(dau);
-      if (dau.catDau > 0) datT(dau.catDau); // mở ở đầu bản dựng, không phải giây 0 của nguồn
+      const c0 = dau.chuoi[0];
+      if (c0) viTriCho.current = { t: c0.a, phat: false };
       lsRef.current = l;
       datLs(l);
-      if (moDa.rong && moDa.cao) datKichVideo({ w: moDa.rong, h: moDa.cao });
-      if (x?.coPhuDeVi) void window.ctlt.docPhuDe(mucId, 'vi').then((s) => { if (!huy && s) datCauVi(docSrt(s)); });
-      if (x?.coPhuDeGoc) void window.ctlt.docPhuDe(mucId, 'goc').then((s) => { if (!huy && s) datCauGoc(docSrt(s)); });
+      if (moDa.rong && moDa.cao) { datKichVideo({ w: moDa.rong, h: moDa.cao }); datKichChinh({ w: moDa.rong, h: moDa.cao }); }
     })();
     return () => { huy = true; };
   }, [mucId, baoToast]);
 
   const duAn = ls?.hienTai ?? null;
-  const thoiLuong = mo?.thoiLuong ?? m?.thoiLuong ?? video.current?.duration ?? 0;
+  const thoiLuong = mo?.thoiLuong ?? m?.thoiLuong ?? 0;
+  const chuoi = duAn?.chuoi ?? [];
+  const dauClip = useMemo(() => batDauClip(chuoi), [chuoi]);
+  const tong = useMemo(() => tongDaiChuoi(chuoi), [chuoi]);
+  const dsNguon = useMemo(() => nguonCuaChuoi(chuoi), [chuoi]);
+  const ranh = duAn?.amThanh.ranh ?? 'vi';
+  /** Mục thư viện + bản video (vi / viGoc) của một nguồn clip. */
+  const banCua = useCallback((nguon: string): { muc: string; ban: 'vi' | 'viGoc' } => ({ muc: nguon || mucId, ban: nguon === '' && ranh === 'viGoc' ? 'viGoc' : 'vi' }), [mucId, ranh]);
+
+  // Phụ đề của từng nguồn (nạp một lần) ⇒ phụ đề theo thời gian dựng.
+  const khoaNguon = dsNguon.join('\u0000');
+  useEffect(() => {
+    let huy = false;
+    for (const n of dsNguon) {
+      if (n in cauCua) continue;
+      const x = n ? mucs.get(n) : m;
+      if (!x) continue;
+      datCauCua((c) => ({ ...c, [n]: { vi: [], goc: [] } }));
+      void Promise.all([
+        x.coPhuDeVi ? window.ctlt.docPhuDe(x.id, 'vi') : null,
+        x.coPhuDeGoc ? window.ctlt.docPhuDe(x.id, 'goc') : null,
+      ]).then(([vi, goc]) => { if (!huy) datCauCua((c) => ({ ...c, [n]: { vi: vi ? docSrt(vi) : [], goc: goc ? docSrt(goc) : [] } })); });
+    }
+    return () => { huy = true; };
+  }, [khoaNguon, mucs, m]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cauVi = useMemo(() => cauTheoChuoi(chuoi, (n) => cauCua[n]?.vi), [chuoi, cauCua]);
+  const cauGoc = useMemo(() => cauTheoChuoi(chuoi, (n) => cauCua[n]?.goc), [chuoi, cauCua]);
+
+  // Tư liệu (proxy / sóng âm / dải ảnh) của từng nguồn; main báo khi tạo xong ⇒ hỏi lại.
+  const napTuLieu = useCallback(() => {
+    for (const n of dsNguon) {
+      const { muc, ban } = banCua(n);
+      void window.ctlt.tuLieu(muc, ban).then((tl) => datTuLieu((x) => ({ ...x, [`${muc}|${ban}`]: tl })));
+    }
+  }, [dsNguon, banCua]);
+  useEffect(() => { napTuLieu(); }, [khoaNguon, ranh]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => window.ctlt.onTuLieuDoi(napTuLieu), [napTuLieu]);
+  const tuLieuCua = useCallback((c: Clip) => { const { muc, ban } = banCua(c.nguon); return tuLieu[`${muc}|${ban}`]; }, [banCua, tuLieu]);
+  useEffect(() => { localStorage.setItem('td-proxy', dungProxy ? '1' : '0'); }, [dungProxy]);
+
+  /** URL xem trước của nguồn: proxy (nếu bật + đã có) hoặc tệp gốc. */
+  const srcCua = useCallback((nguon: string): string | null => {
+    const x = nguon ? mucs.get(nguon) : m;
+    if (!x) return null;
+    const { muc, ban } = banCua(nguon);
+    const tl = tuLieu[`${muc}|${ban}`];
+    if (dungProxy && tl?.proxy) return tl.proxy;
+    return ban === 'viGoc' ? x.viGoc ?? x.vi : x.vi ?? x.viGoc;
+  }, [mucs, m, banCua, tuLieu, dungProxy]);
+  const tenNguon = useCallback((n: string) => (n ? mucs.get(n)?.tieuDe ?? n.replace(/^\d{4}-\d{2}-\d{2} /, '') : m?.tieuDe ?? 'Video chính'), [mucs, m]);
 
   const thucHien: ThucHien = useCallback((lenh, khoaGop = null) => {
     const cu = lsRef.current;
@@ -140,62 +203,113 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }, [duAn, khoAnh, mucId]);
   const themAnhVaoKho = useCallback((tep: string, img: HTMLImageElement) => datKhoAnh((k) => new Map(k).set(tep, img)), []);
 
-  // ── Phát / tua ──
-  const giu = useMemo(() => (duAn && thoiLuong ? doanGiu(duAn, thoiLuong) : []), [duAn, thoiLuong]);
-  const tua = useCallback((x: number) => {
+  // ── Phát / tua (thời gian DỰNG; một <video> đổi nguồn khi sang clip của tệp khác) ──
+  const iHien = Math.min(iClip, Math.max(0, chuoi.length - 1));
+  const clipHien = chuoi[iHien] ?? null;
+  const srcXem = clipHien ? srcCua(clipHien.nguon) : null;
+
+  /** Hiện clip i ở giây nguồn tn. Cùng tệp ⇒ tua tại chỗ; khác tệp ⇒ đổi src, tua khi tệp mới nạp xong. */
+  const denClip = useCallback((i: number, tn: number, phat: boolean) => {
+    const c = chuoi[i];
+    if (!c) return;
     const v = video.current;
-    const tt = Math.max(0, Math.min(thoiLuong || x, x));
-    if (v) v.currentTime = tt;
+    const cu = chuoi[iClipRef.current];
+    const cungTep = !!cu && srcCua(cu.nguon) === srcCua(c.nguon);
+    iClipRef.current = i;
+    datIClip(i);
+    if (cungTep && v) {
+      if (Math.abs(v.currentTime - tn) > 0.01) v.currentTime = tn;
+      if (phat && v.paused) void v.play();
+    } else viTriCho.current = { t: tn, phat };
+  }, [chuoi, srcCua]);
+
+  const tua = useCallback((T: number) => {
+    const tt = Math.max(0, Math.min(tong, T));
+    const vt = viTriTrongChuoi(chuoi, tt);
+    if (vt) denClip(vt.i, vt.tn, !!video.current && !video.current.paused);
+    tTua.current = tt;
     datT(tt);
-  }, [thoiLuong]);
+  }, [chuoi, tong, denClip]);
+  // Chuỗi đổi (cắt, xoá, chèn) ⇒ đặt lại đúng clip cho mốc t hiện tại.
+  useEffect(() => {
+    const vt = viTriTrongChuoi(chuoi, Math.min(t, tong));
+    if (vt && (vt.i !== iClipRef.current || chuoi[vt.i] !== clipHien)) denClip(vt.i, vt.tn, !!video.current && !video.current.paused);
+    if (t > tong) datT(tong);
+  }, [chuoi]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Giây nguồn của <video> ⇒ giây dựng. */
+  const sangDung = useCallback((tn: number) => {
+    const c = chuoi[iClipRef.current];
+    return c ? dauClip[iClipRef.current] + Math.max(0, Math.min(c.b, tn) - c.a) : 0;
+  }, [chuoi, dauClip]);
+
+  /** Tệp nguồn phát hết (clip kéo tới cuối tệp) ⇒ sang clip kế; vòng rAF đã dừng vì sự kiện pause đến trước. */
+  const khiHetTep = useCallback(() => {
+    const j = iClipRef.current + 1;
+    if (j < chuoi.length) denClip(j, chuoi[j].a, true);
+  }, [chuoi, denClip]);
 
   const phatDung = useCallback(() => {
     const v = video.current;
     if (!v) return;
     if (v.paused) {
-      // Đứng ngoài phần giữ lại ⇒ nhảy vào đoạn giữ kế tiếp (hoặc về đầu bản dựng).
-      const toi = nhayQuaCat(v.currentTime, giu);
-      if (toi === null && giu.length) v.currentTime = giu[0].a;
-      else if (toi !== null && toi !== v.currentTime) v.currentTime = toi;
+      if (t >= tong - 0.05) tua(0);
       void v.play();
     } else v.pause();
-  }, [giu]);
+  }, [t, tong, tua]);
 
-  // Vòng rAF lúc phát: đầu phát mượt + nhảy qua phần cắt bỏ + dừng ở điểm kết thúc.
+  // Vòng rAF lúc phát: đầu phát mượt + sang clip kế tiếp ở cuối mỗi clip + dừng ở cuối bản dựng.
   useEffect(() => {
     if (!dangPhat) return undefined;
     let h = 0;
     const buoc = () => {
       const v = video.current;
-      if (v) {
-        let x = v.currentTime;
-        if (giu.length) {
-          const toi = nhayQuaCat(x, giu);
-          if (toi === null) { v.pause(); x = giu[giu.length - 1].b; v.currentTime = x; } else if (toi - x > 0.02) { v.currentTime = toi; x = toi; }
+      const i = iClipRef.current;
+      const c = chuoi[i];
+      if (v && c) {
+        if (v.currentTime >= c.b - 0.02 || v.ended) {
+          const j = i + 1;
+          if (j >= chuoi.length) { v.pause(); datT(tong); return; }
+          const n = chuoi[j];
+          // Clip kế cùng tệp và nối liền (vừa tách) ⇒ cứ chạy tiếp, không tua.
+          if (srcCua(n.nguon) === srcCua(c.nguon) && Math.abs(n.a - v.currentTime) < 0.06) { iClipRef.current = j; datIClip(j); }
+          else denClip(j, n.a, true);
         }
-        datT(x);
+        datT(sangDung(v.currentTime));
       }
       h = requestAnimationFrame(buoc);
     };
     h = requestAnimationFrame(buoc);
     return () => cancelAnimationFrame(h);
-  }, [dangPhat, giu]);
+  }, [dangPhat, chuoi, tong, srcCua, denClip, sangDung]);
 
-  // Âm thanh xem trước theo rãnh + âm lượng (trình duyệt trần 100 %).
-  const ranh = duAn?.amThanh.ranh ?? 'vi';
-  const srcXem = m ? (ranh === 'viGoc' && m.viGoc ? m.viGoc : m.vi ?? m.viGoc) : null;
+  // Âm thanh xem trước: âm lượng chung × riêng của clip (trình duyệt trần 100 %).
   useEffect(() => {
     const v = video.current;
     if (!v || !duAn) return;
-    v.muted = duAn.amThanh.ranh === 'tat';
-    v.volume = Math.min(1, duAn.amThanh.amLuong);
-  }, [duAn, srcXem]);
-  // Đổi tệp nguồn (VI ↔ VI + gốc) giữ nguyên vị trí + trạng thái phát.
+    v.muted = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat;
+    v.volume = Math.min(1, duAn.amThanh.amLuong * (clipHien?.amLuong ?? 1));
+  }, [duAn, srcXem, clipHien]);
+  // Đổi tệp (VI ↔ VI + gốc, bật/tắt proxy) giữ nguyên vị trí + trạng thái phát.
   const srcCu = useRef<string | null>(null);
   useLayoutEffect(() => {
-    if (srcCu.current && srcCu.current !== srcXem && video.current) viTriCho.current = { t: video.current.currentTime, phat: !video.current.paused };
+    if (srcCu.current && srcCu.current !== srcXem && video.current && !viTriCho.current) viTriCho.current = { t: video.current.currentTime, phat: !video.current.paused };
     srcCu.current = srcXem;
   }, [srcXem]);
+
+  /** Đặt nguồn đang chọn trong bảng Media vào timeline tại đầu phát. */
+  const datNguonVao = useCallback((cheDo: 'chen' | 'ghiDe' | 'cuoi', nguon: ChonNguon | null = chonNguon) => {
+    if (!nguon) { baoToast('Chọn một video hoặc đoạn con trong bảng Media trước (bấm vào nó).'); return; }
+    const tt = cheDo === 'cuoi' ? tong : t;
+    const che = cheDo === 'ghiDe' ? 'ghiDe' : 'chen';
+    if (nguon.loai === 'doan') thucHien({ loai: 'chenDoanCon', id: nguon.id, t: tt, cheDo: che });
+    else {
+      const x = mucs.get(nguon.id);
+      if (!x?.thoiLuong) { baoToast('Chưa đo được độ dài video này — thử lại sau giây lát.'); return; }
+      thucHien({ loai: 'chenDoan', nguon: nguon.id === mucId ? '' : nguon.id, a: 0, b: x.thoiLuong, t: tt, cheDo: che });
+    }
+  }, [chonNguon, tong, t, thucHien, mucs, mucId, baoToast]);
+  const lamMoiMucs = useCallback(async () => { const ds = await window.ctlt.thuVien(); datMucs(new Map(ds.map((d) => [d.id, d]))); }, []);
 
   // ── Phím tắt ──
   const tHienThi = t;
@@ -207,19 +321,21 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       const cmd = e.metaKey || e.ctrlKey;
       const k = e.key;
       // Đọc thẳng từ <video> — nhấn phím liên tiếp nhanh hơn một lần vẽ lại vẫn cộng dồn đúng.
-      const t = video.current?.currentTime ?? tHienThi;
+      const t = video.current && video.current.readyState > 0 && !viTriCho.current ? sangDung(video.current.currentTime) : tTua.current ?? tHienThi;
       let xong = true;
       if (cmd && (k === 'z' || k === 'Z')) { if (e.shiftKey) lamLaiF(); else hoanTacF(); }
       else if (cmd && (k === 'y' || k === 'Y')) lamLaiF();
-      else if (cmd && (k === 'd' || k === 'D')) { if (chon) { const r = thucHien({ loai: 'nhanBanLop', id: chon }); if (r.idMoi) datChon(r.idMoi); } }
+      else if (cmd && (k === 'd' || k === 'D')) { if (chon && duAn.lop.some((l) => l.id === chon)) { const r = thucHien({ loai: 'nhanBanLop', id: chon }); if (r.idMoi) datChon(r.idMoi); } }
+      else if (cmd && (k === 'b' || k === 'B')) thucHien({ loai: 'catTai', t });
       else if (cmd) xong = false;
       else if (k === ' ') phatDung();
-      else if (k === 'ArrowLeft') tua(t - (e.shiftKey ? 10 : 1));
-      else if (k === 'ArrowRight') tua(t + (e.shiftKey ? 10 : 1));
-      else if (k === ',') tua(t - 1 / 30);
-      else if (k === '.') tua(t + 1 / 30);
-      else if (k === 'Home') tua(giu[0]?.a ?? 0);
-      else if (k === 'End') tua(giu[giu.length - 1]?.b ?? thoiLuong);
+      else if (k === 'ArrowLeft') tua(t - (e.altKey ? 1 / 30 : e.shiftKey ? 10 : 1));
+      else if (k === 'ArrowRight') tua(t + (e.altKey ? 1 / 30 : e.shiftKey ? 10 : 1));
+      else if (k === ',') datNguonVao('chen');
+      else if (k === '.') datNguonVao('ghiDe');
+      else if (k === 's' || k === 'S') thucHien({ loai: 'catTai', t });
+      else if (k === 'Home') tua(0);
+      else if (k === 'End') tua(tong);
       else if (k === 'i' || k === 'I') datIo((x) => ({ ...x, vao: t }));
       else if (k === 'o' || k === 'O') datIo((x) => ({ ...x, ra: t }));
       else if ((k === 'x' || k === 'X') && io.vao !== null && io.ra !== null) { thucHien({ loai: 'catBoDoan', a: io.vao, b: io.ra }); datIo({ vao: null, ra: null }); }
@@ -227,7 +343,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       else if (k === 'w' || k === 'W') thucHien({ loai: 'tachXoa', t, phia: 'sau' });
       else if (k === 'm' || k === 'M') thucHien({ loai: 'themDanhDau', t });
       else if (k === 't' || k === 'T') { const r = thucHien({ loai: 'themChu', batDau: t, ketThuc: t + 4 }); if (r.idMoi) datChon(r.idMoi); }
-      else if ((k === 'Delete' || k === 'Backspace') && chon) { thucHien({ loai: 'xoaLop', id: chon }); datChon(null); }
+      else if ((k === 'Delete' || k === 'Backspace') && chon) { thucHien(chuoi.some((c) => c.id === chon) ? { loai: 'xoaClip', id: chon } : { loai: 'xoaLop', id: chon }); datChon(null); }
       else if (k === 'Escape') { datChon(null); datIo({ vao: null, ra: null }); }
       else xong = false;
       if (xong) e.preventDefault();
@@ -259,10 +375,13 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }
 
   const lopChon = duAn.lop.find((l) => l.id === chon) ?? null;
-  const daiBanDung = tongDai(giu);
-  const tXuat = nguonSangXuat(t, giu);
+  const clipChon = chuoi.find((c) => c.id === chon) ?? null;
   const vw = kichVideo?.w ?? 1920;
   const vh = kichVideo?.h ?? 1080;
+  const cw = kichChinh?.w ?? vw;
+  const ch = kichChinh?.h ?? vh;
+  const tlHien = clipHien ? tuLieuCua(clipHien) : undefined;
+  const tenAm = duAn.amThanh.ranh === 'tat' ? 'Không tiếng' : m.loai === 'tu-quay' ? 'Âm thanh gốc' : duAn.amThanh.ranh === 'viGoc' ? 'Việt + giọng gốc' : 'Giọng Việt';
 
   return (
     <div className="td" style={{ ['--cao-tl' as string]: `${caoTl}px` }}>
@@ -275,31 +394,37 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         <button className="nut trong nho vuong" data-goi-y="Làm lại (⇧⌘Z)" aria-label="Làm lại" disabled={!ls.sau.length} onClick={lamLaiF}>{Icon.lamLai(15)}</button>
         <span className="duong-ke" style={{ width: 1, height: 18, margin: '0 4px' }} />
         <button className="nut trong nho vuong" data-goi-y="Hướng dẫn nhanh — xem lại tour 5 bước" aria-label="Hướng dẫn nhanh" onClick={() => datTour(true)}>?</button>
+        {Object.values(tuLieu).some((x) => x.canProxy) && (
+          <button className="nut trong nho" aria-pressed={dungProxy} onClick={() => datDungProxy(!dungProxy)} data-goi-y="Xem trước bằng bản proxy 720p cho video 4K/HEVC — tua mượt hơn; bản xuất luôn dùng tệp gốc">
+            Proxy {dungProxy ? 'bật' : 'tắt'}{tlHien?.tienDoProxy != null ? ` · đang tạo ${tlHien.tienDoProxy}%` : ''}
+          </button>
+        )}
         <button className="nut nho" onClick={() => moPhat({ mucId })}>{Icon.phat(12)} Xem bản gốc</button>
         <button className="nut xuat" onClick={() => { video.current?.pause(); datMoXuat(true); }}>{Icon.xuat(14)} Xuất video</button>
       </div>
 
       <div className="td-giua">
         <BangCongCu
-          tab={tab} datTab={datTab} duAn={duAn} m={m} t={t} io={io} datIo={datIo} giu={giu} thoiLuong={thoiLuong}
+          tab={tab} datTab={datTab} duAn={duAn} m={m} t={t} io={io} datIo={datIo} tong={tong} thoiLuong={thoiLuong}
+          mucs={mucs} chonNguon={chonNguon} datChonNguon={datChonNguon} datNguonVao={datNguonVao} lamMoiMucs={lamMoiMucs}
           coPhuDe={cauVi.length > 0 || cauGoc.length > 0} coPhuDeVi={cauVi.length > 0} coPhuDeGoc={cauGoc.length > 0}
           thucHien={thucHien} datChon={datChon} mucId={mucId} themAnhVaoKho={themAnhVaoKho} baoToast={baoToast}
         />
 
         <KhungXem
-          duAn={duAn} src={srcXem} video={video} viTriCho={viTriCho} t={t} datT={datT} dangPhat={dangPhat} datDangPhat={datDangPhat}
+          duAn={duAn} src={srcXem} video={video} viTriCho={viTriCho} t={t} datT={(tn) => datT(sangDung(tn))} dangPhat={dangPhat} datDangPhat={datDangPhat} khiHetTep={khiHetTep}
           cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh} chon={chon} datChon={datChon} thucHien={thucHien}
-          vw={vw} vh={vh} datKichVideo={datKichVideo}
+          vw={vw} vh={vh} cw={cw} ch={ch} datKichVideo={datKichVideo}
         >
           <button className="nut trong nho vuong" aria-label="Lùi 1 giây" data-goi-y="Lùi 1 s (←)" onClick={() => tua(t - 1)}>{Icon.lui10(16)}</button>
           <button className="nut nho vuong" aria-label={dangPhat ? 'Dừng' : 'Phát'} data-goi-y="Phát / dừng (Space)" onClick={phatDung}>{dangPhat ? Icon.dung(14) : Icon.phat(14)}</button>
           <button className="nut trong nho vuong" aria-label="Tới 1 giây" data-goi-y="Tới 1 s (→)" onClick={() => tua(t + 1)}>{Icon.toi10(16)}</button>
           <span className="tg">
-            <b>{tgChinhXac(t)}</b> <span>/ {dinhDangThoiLuong(thoiLuong)}</span>
+            <b>{tgChinhXac(t)}</b> <span>/ {dinhDangThoiLuong(tong)}</span>
           </span>
           <span className="gian" />
           <span className="ghi-chu so">
-            {tXuat === null ? 'Đoạn này bị cắt bỏ' : `Bản dựng ${tgChinhXac(tXuat)} / ${dinhDangThoiLuong(daiBanDung)}`}
+            {clipHien ? `Clip ${iHien + 1}/${chuoi.length} · ${tenNguon(clipHien.nguon)} @ ${tgChinhXac(video.current?.currentTime ?? clipHien.a)}` : 'Rãnh video trống'}
           </span>
         </KhungXem>
 
@@ -312,7 +437,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           </div>
           <div className="bang-than">
             {tabPhai === 'thuoc-tinh'
-              ? <BangThuocTinh duAn={duAn} lop={lopChon} t={t} thucHien={thucHien} datChon={datChon} giu={giu} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, vw, vh)} />
+              ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} />
               : <TroLyAi thucHien={thucHien} />}
           </div>
         </aside>
@@ -321,14 +446,14 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       <div className="keo-doi" onPointerDown={keoTl} role="separator" aria-orientation="horizontal" aria-label="Kéo đổi chiều cao timeline" />
 
       <DongThoiGian
-        duAn={duAn} thoiLuong={thoiLuong} t={t} tua={tua} chon={chon} datChon={datChon} thucHien={thucHien}
-        io={io} cauVi={cauVi} cauGoc={cauGoc} tuQuay={m.loai === 'tu-quay'}
+        duAn={duAn} tong={tong} t={t} tua={tua} chon={chon} datChon={datChon} thucHien={thucHien}
+        io={io} cauVi={cauVi} cauGoc={cauGoc} tuLieuCua={tuLieuCua} tenNguon={tenNguon} tenAm={tenAm}
       />
 
       {tour && <Tour xong={() => datTour(false)} />}
       {moXuat && (
         <HopXuat
-          mucId={mucId} duAn={duAn} thoiLuong={thoiLuong} vw={vw} vh={vh} cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh}
+          mucId={mucId} duAn={duAn} tong={tong} vw={cw} vh={ch} cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh}
           dong={() => datMoXuat(false)} moPhat={moPhat} baoToast={baoToast} thucHien={thucHien}
         />
       )}
@@ -338,11 +463,11 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
 // ── Khung xem ────────────────────────────────────────────────────────────────
 
-function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, datKichVideo, children }: {
-  duAn: DuAn; src: string; video: React.RefObject<HTMLVideoElement>; viTriCho: React.MutableRefObject<{ t: number; phat: boolean } | null>;
-  t: number; datT: (t: number) => void; dangPhat: boolean; datDangPhat: (b: boolean) => void;
+function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, children }: {
+  duAn: DuAn; src: string | null; video: React.RefObject<HTMLVideoElement>; viTriCho: React.MutableRefObject<{ t: number; phat: boolean } | null>;
+  t: number; datT: (t: number) => void; dangPhat: boolean; datDangPhat: (b: boolean) => void; khiHetTep: () => void;
   cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh; chon: string | null; datChon: (id: string | null) => void; thucHien: ThucHien;
-  vw: number; vh: number; datKichVideo: (k: { w: number; h: number }) => void; children: React.ReactNode;
+  vw: number; vh: number; cw: number; ch: number; datKichVideo: (k: { w: number; h: number }) => void; children: React.ReactNode;
 }) {
   const sanKhau = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -359,7 +484,7 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
   }, []);
   useEffect(() => { void choFont(duAn).then(() => datFontXong((n) => n + 1)); }, [duAn]);
 
-  const R = tiLeKhung(duAn.xuat.khung, vw, vh);
+  const R = tiLeKhung(duAn.xuat.khung, cw, ch);
   const fw = Math.max(40, Math.min(kich.w - 28, (kich.h - 28) * R));
   const fh = fw / R;
   const cungTiLe = Math.abs(vw / vh - R) < 0.01;
@@ -415,7 +540,7 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
       v.currentTime = cho.t;
       if (cho.phat) void v.play();
       viTriCho.current = null;
-    } else if (t > 0) v.currentTime = t;
+    }
   };
 
   // Ô chọn trên khung xem cho các lớp đang hiện.
@@ -428,8 +553,8 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
           {cheDo === 'nen-mo' && <canvas className="nen-mo" ref={nenMo} style={{ left: 0, top: 0, width: '100%', height: '100%' }} />}
           <video
             ref={video}
-            key={src}
-            src={src}
+            key={src ?? 'trong'}
+            src={src ?? undefined}
             style={kieuVideo}
             preload="auto"
             playsInline
@@ -437,6 +562,7 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
             onPlay={() => datDangPhat(true)}
             onPause={(e) => { datDangPhat(false); datT(e.currentTarget.currentTime); }}
             onSeeked={(e) => { if (!dangPhat) datT(e.currentTarget.currentTime); }}
+            onEnded={khiHetTep}
           />
           <canvas className="phu" ref={canvas} />
           <div className="lop-chon" onPointerDown={(e) => { if (e.target === e.currentTarget) datChon(null); }}>

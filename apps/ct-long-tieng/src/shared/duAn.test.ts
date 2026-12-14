@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chiaKhungPhu, chuanHoaDuAn, doanGiu, doiPhuDe, duAnMoi, kichThuocXuat, nguonSangXuat, nhayQuaCat, tongDai, vietSrt, vungCat, xuatSangNguon } from './duAn';
+import { chiaKhungPhu, chuanHoaDuAn, doanGiu, duAnMoi, kichThuocXuat, tongDai, vietSrt, vungCat } from './duAn';
 
 describe('chuanHoaDuAn', () => {
   it('rác ⇒ dự án mặc định', () => {
@@ -18,8 +18,7 @@ describe('chuanHoaDuAn', () => {
         { loai: 'lạ' },
       ],
     });
-    expect(d.catDau).toBe(0);
-    expect(d.catCuoi).toBe(3);
+    expect(d.chuoi).toEqual([{ id: 'c1', nguon: '', a: 0, b: 3, amLuong: 1, tat: false }]);
     expect(d.amThanh).toEqual({ ranh: 'vi', amLuong: 2 });
     expect(d.lop).toHaveLength(2);
     const c = d.lop[0];
@@ -31,10 +30,29 @@ describe('chuanHoaDuAn', () => {
     }
     expect(d.lop[1].loai).toBe('anh');
   });
-  it('catCuoi <= catDau ⇒ null (tới hết); đoạn cắt bỏ được gộp', () => {
-    const d = chuanHoaDuAn({ catDau: 10, catCuoi: 5, catBo: [{ a: 5, b: 8 }, { a: 7, b: 9 }, { a: 20, b: 10 }] });
-    expect(d.catCuoi).toBeNull();
-    expect(d.catBo).toEqual([{ a: 5, b: 9 }]);
+  it('dự án v1 ⇒ chuỗi clip theo phần giữ lại; lớp phủ, mốc, ảnh bìa dời sang giây dựng', () => {
+    const d = chuanHoaDuAn({
+      phienBan: 1, catDau: 2, catCuoi: 20, catBo: [{ a: 5, b: 8 }, { a: 7, b: 9 }],
+      lop: [{ id: 'a', loai: 'chu', batDau: 10, ketThuc: 14 }, { id: 'b', loai: 'chu', batDau: 5.5, ketThuc: 7 }],
+      danhDau: [{ t: 12 }], anhBia: { bat: true, t: 4 },
+    }, 30);
+    expect(d.phienBan).toBe(2);
+    expect(d.chuoi.map((c) => [c.a, c.b])).toEqual([[2, 5], [9, 20]]);
+    expect(d.lop.map((l) => [l.id, l.batDau, l.ketThuc])).toEqual([['a', 4, 8]]);
+    expect(d.danhDau[0].t).toBe(6);
+    expect(d.anhBia.t).toBe(2);
+    // v1 không cắt gì, không biết thời lượng ⇒ một clip "tới hết" (kẹp khi dùng), lớp giữ nguyên.
+    const e = chuanHoaDuAn({ phienBan: 1, catDau: 0, catCuoi: null, catBo: [], lop: [{ loai: 'chu', batDau: 3, ketThuc: 5 }] });
+    expect(e.chuoi).toHaveLength(1);
+    expect(e.lop[0].batDau).toBe(3);
+  });
+  it('clip sai bị bỏ, nguồn thoát thư mục bị bỏ, id trùng được đổi', () => {
+    const d = chuanHoaDuAn({ chuoi: [
+      { id: 'c1', nguon: '', a: 0, b: 5 }, { id: 'c1', nguon: 'Clip khác', a: 1, b: 2, amLuong: 7 },
+      { nguon: '../x', a: 0, b: 1 }, { nguon: '', a: 4, b: 4 },
+    ] });
+    expect(d.chuoi.map((c) => [c.nguon, c.amLuong])).toEqual([['', 1], ['Clip khác', 2]]);
+    expect(new Set(d.chuoi.map((c) => c.id)).size).toBe(2);
   });
 });
 
@@ -44,37 +62,12 @@ describe('doanGiu + ánh xạ thời gian', () => {
     expect(giu).toEqual([{ a: 2, b: 5 }, { a: 8, b: 15 }, { a: 16, b: 20 }]);
     expect(tongDai(giu)).toBe(14);
   });
-  it('nguồn ⇄ xuất', () => {
-    expect(nguonSangXuat(2, giu)).toBe(0);
-    expect(nguonSangXuat(6, giu)).toBeNull();
-    expect(nguonSangXuat(9, giu)).toBe(4);
-    expect(nguonSangXuat(20, giu)).toBe(14);
-    expect(xuatSangNguon(4, giu)).toBe(9);
-    expect(xuatSangNguon(99, giu)).toBe(20);
-  });
-  it('xem trước nhảy qua phần cắt', () => {
-    expect(nhayQuaCat(0, giu)).toBe(2);
-    expect(nhayQuaCat(6, giu)).toBe(8);
-    expect(nhayQuaCat(10, giu)).toBe(10);
-    expect(nhayQuaCat(25, giu)).toBeNull();
-  });
   it('catCuoi vượt thời lượng bị kẹp; mẩu quá ngắn bị bỏ', () => {
     expect(doanGiu({ catDau: 0, catCuoi: 99, catBo: [{ a: 0.02, b: 10 }] }, 10)).toEqual([]);
   });
 });
 
-describe('doiPhuDe + vietSrt', () => {
-  it('xén câu bị cắt một phần, bỏ câu nằm trọn trong phần cắt, gộp câu bị chia đôi', () => {
-    const giu = [{ a: 0, b: 4 }, { a: 6, b: 10 }];
-    const ra = doiPhuDe([
-      { batDau: 1, ketThuc: 3, chu: 'A' },
-      { batDau: 4.2, ketThuc: 5.8, chu: 'B' },
-      { batDau: 5, ketThuc: 7, chu: 'C' },
-    ], giu);
-    expect(ra).toEqual([{ batDau: 1, ketThuc: 3, chu: 'A' }, { batDau: 4, ketThuc: 5, chu: 'C' }]);
-    const g = doiPhuDe([{ batDau: 3, ketThuc: 7, chu: 'D' }], [{ a: 0, b: 4 }, { a: 4, b: 10 }]);
-    expect(g).toEqual([{ batDau: 3, ketThuc: 7, chu: 'D' }]);
-  });
+describe('vietSrt', () => {
   it('SRT đúng định dạng', () => {
     expect(vietSrt([{ batDau: 3661.5, ketThuc: 3662, chu: 'Xin chào' }])).toBe('1\n01:01:01,500 --> 01:01:02,000\nXin chào\n');
   });

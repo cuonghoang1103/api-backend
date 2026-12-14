@@ -1,15 +1,19 @@
 /**
- * Timeline nhiều rãnh: thước + mốc, các rãnh lớp phủ (trên cùng = vẽ sau cùng), rãnh video (mép cắt đầu/cuối, vùng
- * cắt bỏ), rãnh phụ đề Việt / gốc, rãnh âm thanh. Kéo khối = dời, kéo mép = đổi thời gian; điểm kéo "hít" vào đầu
- * phát, mốc, mép lớp khác và điểm cắt (giữ ⌥ để tắt hít). Mọi thay đổi là lệnh — kéo liên tục chỉ một bước hoàn tác.
+ * Timeline nhiều rãnh (thời gian DỰNG): thước + mốc, rãnh lớp phủ (trên cùng = vẽ sau cùng), RÃNH VIDEO CHÍNH là chuỗi
+ * clip (dải ảnh thu nhỏ, kéo mép = đổi khúc dùng, kéo thân = đổi thứ tự), rãnh phụ đề, rãnh âm thanh có sóng âm.
+ * Điểm kéo "hít" vào đầu phát, mốc, mép lớp, chỗ nối clip (giữ ⌥ để tắt). Mọi thay đổi là LỆNH — kéo liên tục chỉ
+ * một bước hoàn tác. Dải ảnh + sóng âm chỉ vẽ phần đang nhìn thấy (video 30 phút phóng to vẫn nhẹ).
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import type { CauTg, DuAn, Lop } from '../../shared/duAn';
+import { batDauClip } from '../../shared/chuoi';
+import type { CauTg, Clip, DuAn, Lop } from '../../shared/duAn';
+import type { TuLieu } from '../../shared/ipc';
 import { Icon } from '../Hinh';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
 
 const CAO_THUOC = 24;
 const CAO_RANH = 30;
+const CAO_VIDEO = 46;
 const BUOC_VACH = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1200];
 const PPS_MAX = 240;
 
@@ -21,17 +25,37 @@ const tenVach = (s: number, buoc: number) => {
 
 const TEN_LOP = (l: Lop) => l.ten || (l.loai === 'chu' ? l.noiDung.split('\n')[0] : l.loai === 'nhan' ? l.kyTu : l.loai === 'anh' ? 'Ảnh' : 'Hình');
 
-export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien, io, cauVi, cauGoc, tuQuay }: {
-  duAn: DuAn; thoiLuong: number; t: number; tua: (t: number) => void; chon: string | null; datChon: (id: string | null) => void;
-  thucHien: ThucHien; io: { vao: number | null; ra: number | null }; cauVi: CauTg[]; cauGoc: CauTg[]; tuQuay: boolean;
+/** Giải base64 sóng âm một lần cho mỗi chuỗi. */
+const boDemSong = new Map<string, Uint8Array>();
+function songAmCua(tl: TuLieu | undefined): { tocDo: number; du: Uint8Array } | null {
+  if (!tl?.songAm) return null;
+  let u = boDemSong.get(tl.songAm.du);
+  if (!u) {
+    const s = atob(tl.songAm.du);
+    u = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i += 1) u[i] = s.charCodeAt(i);
+    if (boDemSong.size > 20) boDemSong.clear();
+    boDemSong.set(tl.songAm.du, u);
+  }
+  return { tocDo: tl.songAm.tocDo, du: u };
+}
+
+export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, cauVi, cauGoc, tuLieuCua, tenNguon, tenAm }: {
+  duAn: DuAn; tong: number; t: number; tua: (t: number) => void; chon: string | null; datChon: (id: string | null) => void;
+  thucHien: ThucHien; io: { vao: number | null; ra: number | null }; cauVi: CauTg[]; cauGoc: CauTg[];
+  tuLieuCua: (c: Clip) => TuLieu | undefined; tenNguon: (nguon: string) => string; tenAm: string;
 }) {
   const cuon = useRef<HTMLDivElement>(null);
   const dau = useRef<HTMLDivElement>(null);
+  const songCv = useRef<HTMLCanvasElement>(null);
   const [rongNhin, datRongNhin] = useState(800);
   const [cuonX, datCuonX] = useState(0);
   const [zoom, datZoom] = useState(0);
   const [hit, datHit] = useState(true);
-  const dai = Math.max(1, thoiLuong);
+  const [keoClip, datKeoClip] = useState<{ id: string; x: number; viTri: number } | null>(null);
+  const dai = Math.max(1, tong);
+  const chuoi = duAn.chuoi;
+  const dauClip = useMemo(() => batDauClip(chuoi), [chuoi]);
 
   useLayoutEffect(() => {
     const el = cuon.current;
@@ -48,7 +72,6 @@ export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien,
   const t0 = Math.max(0, cuonX / pps - buoc);
   const t1 = (cuonX + rongNhin) / pps + buoc;
 
-  // Đầu phát chạy ra ngoài vùng nhìn (đang phát / tua bằng phím) ⇒ cuộn theo.
   useEffect(() => {
     const el = cuon.current;
     if (!el) return;
@@ -56,7 +79,6 @@ export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien,
     if (x < el.scrollLeft || x > el.scrollLeft + el.clientWidth - 20) el.scrollLeft = Math.max(0, x - el.clientWidth * 0.15);
   }, [t, pps]);
 
-  // Zoom quanh đầu phát.
   const doiZoom = (z: number) => {
     const el = cuon.current;
     const zz = Math.max(0, Math.min(1, z));
@@ -65,13 +87,9 @@ export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien,
     if (el) requestAnimationFrame(() => { el.scrollLeft = Math.max(0, t * ppsMoi - (t * pps - el.scrollLeft)); });
   };
 
-  const moc = useMemo(() => {
-    const ds = [0, dai, duAn.catDau, ...(duAn.catCuoi !== null ? [duAn.catCuoi] : []), ...duAn.danhDau.map((d) => d.t)];
-    for (const c of duAn.catBo) ds.push(c.a, c.b);
-    return ds;
-  }, [duAn, dai]);
+  const moc = useMemo(() => [0, dai, ...dauClip, ...duAn.danhDau.map((d) => d.t)], [dauClip, duAn.danhDau, dai]);
 
-  /** Hít `x` (giây) vào mốc gần nhất trong 8 px. */
+  /** Hít `x` (giây dựng) vào mốc gần nhất trong 8 px. */
   const hitVao = (x: number, boQua: string | null, ev: PointerEvent) => {
     if (!hit || ev.altKey) return x;
     const nguong = 8 / pps;
@@ -84,10 +102,14 @@ export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien,
     return tot;
   };
 
-  const tuaTheoChuot = (e: React.PointerEvent) => {
+  const xTuChuot = (cx: number) => {
     const el = cuon.current!;
     const r = el.getBoundingClientRect();
-    const tg = (cx: number) => Math.max(0, Math.min(dai, (cx - r.left + el.scrollLeft) / pps));
+    return (cx - r.left + el.scrollLeft) / pps;
+  };
+
+  const tuaTheoChuot = (e: React.PointerEvent) => {
+    const tg = (cx: number) => Math.max(0, Math.min(dai, xTuChuot(cx)));
     tua(tg(e.clientX));
     const di = (ev: PointerEvent) => tua(tg(ev.clientX));
     const tha = () => { window.removeEventListener('pointermove', di); window.removeEventListener('pointerup', tha); };
@@ -127,57 +149,121 @@ export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien,
     window.addEventListener('pointerup', tha);
   };
 
-  const keoMepVideo = (e: React.PointerEvent, phia: 'dau' | 'cuoi') => {
+  /** Kéo mép clip: đổi khúc dùng của nguồn (phần sau dồn theo). Kéo thân: đổi thứ tự (thả ⇒ một lệnh). */
+  const keoClipF = (e: React.PointerEvent, i: number, kieu: 'giua' | 'trai' | 'phai') => {
     e.stopPropagation();
     e.preventDefault();
+    const c = chuoi[i];
+    datChon(c.id);
     const x0 = e.clientX;
-    const g0 = phia === 'dau' ? duAn.catDau : duAn.catCuoi ?? dai;
+    const khoa = `clip-${c.id}-${kieu}`;
+    let daDi = false;
+    let viTri = i;
     const di = (ev: PointerEvent) => {
-      const g = Math.max(0, Math.min(dai, hitVao(g0 + (ev.clientX - x0) / pps, null, ev)));
-      thucHien(phia === 'dau' ? { loai: 'catDauCuoi', dau: g } : { loai: 'catDauCuoi', cuoi: g }, `cat-${phia}`);
-      tua(g);
+      if (!daDi && Math.abs(ev.clientX - x0) < 3) return;
+      daDi = true;
+      const d = (ev.clientX - x0) / pps;
+      if (kieu === 'trai') thucHien({ loai: 'suaClip', id: c.id, a: Math.max(0, Math.min(c.b - 0.1, c.a + d)) }, khoa);
+      else if (kieu === 'phai') {
+        // Hít mép phải vào mốc theo thời gian dựng.
+        const cuoiT = hitVao(dauClip[i] + (c.b - c.a) + d, null, ev);
+        thucHien({ loai: 'suaClip', id: c.id, b: Math.max(c.a + 0.1, c.a + (cuoiT - dauClip[i])) }, khoa);
+      } else {
+        const x = xTuChuot(ev.clientX);
+        viTri = chuoi.length;
+        for (let j = 0; j < chuoi.length; j += 1) if (x < dauClip[j] + (chuoi[j].b - chuoi[j].a) / 2) { viTri = j; break; }
+        datKeoClip({ id: c.id, x, viTri });
+      }
     };
-    const tha = () => { window.removeEventListener('pointermove', di); window.removeEventListener('pointerup', tha); };
+    const tha = (ev: PointerEvent) => {
+      window.removeEventListener('pointermove', di);
+      window.removeEventListener('pointerup', tha);
+      datKeoClip(null);
+      if (!daDi) { tua(Math.max(0, Math.min(dai, xTuChuot(ev.clientX)))); return; }
+      if (kieu === 'giua') {
+        const dich = viTri > i ? viTri - 1 : viTri;
+        if (dich !== i) thucHien({ loai: 'doiThuTuClip', id: c.id, viTri: dich });
+      }
+    };
     window.addEventListener('pointermove', di);
     window.addEventListener('pointerup', tha);
   };
 
+  // Sóng âm: một canvas phủ đúng vùng đang nhìn của rãnh âm thanh.
+  const dpr = window.devicePixelRatio || 1;
+  useEffect(() => {
+    const cv = songCv.current;
+    if (!cv) return;
+    const W = Math.max(1, Math.round(rongNhin * dpr));
+    const H = Math.round(CAO_RANH * dpr);
+    if (cv.width !== W) cv.width = W;
+    if (cv.height !== H) cv.height = H;
+    const g = cv.getContext('2d')!;
+    g.clearRect(0, 0, W, H);
+    if (duAn.amThanh.ranh === 'tat') return;
+    const mauSong = getComputedStyle(cv).color || '#5fdc9f';
+    g.fillStyle = mauSong;
+    const giua = H / 2;
+    chuoi.forEach((c, i) => {
+      const s = songAmCua(tuLieuCua(c));
+      const x0 = dauClip[i] * pps - cuonX;
+      const x1 = x0 + (c.b - c.a) * pps;
+      if (x1 < 0 || x0 > rongNhin) return;
+      if (!s || c.tat) {
+        g.globalAlpha = 0.25;
+        g.fillRect(Math.max(0, x0) * dpr, giua - dpr / 2, (Math.min(rongNhin, x1) - Math.max(0, x0)) * dpr, dpr);
+        g.globalAlpha = 1;
+        return;
+      }
+      const hs = Math.min(1, duAn.amThanh.amLuong * c.amLuong);
+      for (let px = Math.max(0, Math.floor(x0)); px < Math.min(rongNhin, x1); px += 1) {
+        const ta = c.a + (px - x0) / pps;
+        const tb = c.a + (px + 1 - x0) / pps;
+        let dinh = 0;
+        for (let k = Math.floor(ta * s.tocDo); k <= Math.floor(tb * s.tocDo) && k < s.du.length; k += 1) if (s.du[k] > dinh) dinh = s.du[k];
+        const h = Math.max(dpr, (dinh / 255) * hs * (H - 4 * dpr));
+        g.fillRect(px * dpr, giua - h / 2, Math.max(1, dpr * 0.8), h);
+      }
+    });
+  }, [chuoi, dauClip, pps, cuonX, rongNhin, dpr, tuLieuCua, duAn.amThanh]);
+
   const lopTren = [...duAn.lop].reverse();
-  const cuoi = duAn.catCuoi ?? dai;
-  const ranh: Array<{ k: string; ten: string; mau: string }> = [
+  const ranh: Array<{ k: string; ten: string; mau: string; cao?: number }> = [
     ...lopTren.map((l) => ({ k: l.id, ten: TEN_LOP(l), mau: l.loai === 'chu' ? 'var(--clip-chu)' : l.loai === 'anh' ? 'var(--clip-anh)' : 'var(--clip-hinh)' })),
-    { k: 'video', ten: 'Video', mau: 'var(--clip-video)' },
+    { k: 'video', ten: `Video · ${chuoi.length} clip`, mau: 'var(--clip-video)', cao: CAO_VIDEO },
     ...(cauVi.length ? [{ k: 'pd-vi', ten: 'Phụ đề Việt', mau: 'var(--viet)' }] : []),
     ...(cauGoc.length ? [{ k: 'pd-goc', ten: 'Phụ đề gốc', mau: 'var(--goc)' }] : []),
-    { k: 'am', ten: 'Âm thanh', mau: duAn.amThanh.ranh === 'tat' ? 'var(--chu-mo)' : 'var(--viet)' },
+    { k: 'am', ten: tenAm, mau: duAn.amThanh.ranh === 'tat' ? 'var(--chu-mo)' : 'var(--viet)' },
   ];
   const x = (s: number) => s * pps;
   const ioA = io.vao !== null && io.ra !== null ? Math.min(io.vao, io.ra) : null;
   const ioB = io.vao !== null && io.ra !== null ? Math.max(io.vao, io.ra) : null;
-  const tenAm = duAn.amThanh.ranh === 'tat' ? 'Không tiếng' : tuQuay ? 'Âm thanh gốc' : duAn.amThanh.ranh === 'viGoc' ? 'Việt + giọng gốc' : 'Giọng Việt';
+  const clipChon = chuoi.find((c) => c.id === chon) ?? null;
 
   return (
     <section className="dong-tg" aria-label="Dòng thời gian">
       <div className="cong-cu-tl">
-        <button className="nut trong nho" data-goi-y="Bỏ phần trước đầu phát (Q)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'truoc' })}>{Icon.keo(13)} Cắt trước</button>
+        <button className="nut trong nho" data-goi-y="Tách clip tại đầu phát (S hoặc ⌘B)" onClick={() => thucHien({ loai: 'catTai', t })}>{Icon.keo(13)} Tách</button>
+        <button className="nut trong nho" data-goi-y="Bỏ phần trước đầu phát (Q)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'truoc' })}>Cắt trước</button>
         <button className="nut trong nho" data-goi-y="Bỏ phần sau đầu phát (W)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'sau' })}>Cắt sau</button>
+        <button className="nut trong nho" disabled={!clipChon || chuoi.length < 2} data-goi-y="Xoá clip đang chọn, phần sau dồn lên (⌫)" onClick={() => { if (clipChon) { thucHien({ loai: 'xoaClip', id: clipChon.id }); datChon(null); } }}>{Icon.xoa(13)} Xoá clip</button>
         <span className="duong-ke" style={{ width: 1, height: 16 }} />
         <button className="nut trong nho" data-goi-y="Đặt mốc (M)" onClick={() => thucHien({ loai: 'themDanhDau', t })}>{Icon.moc(13)} Mốc</button>
-        <button className="nut trong nho" aria-pressed={hit} data-goi-y="Hít vào đầu phát, mốc, mép lớp (giữ ⌥ khi kéo để tạm tắt)" onClick={() => datHit(!hit)} style={hit ? { color: 'var(--nhan)' } : undefined}>Hít</button>
+        <button className="nut trong nho" aria-pressed={hit} data-goi-y="Hít vào đầu phát, mốc, chỗ nối clip, mép lớp (giữ ⌥ khi kéo để tạm tắt)" onClick={() => datHit(!hit)} style={hit ? { color: 'var(--nhan)' } : undefined}>Hít</button>
         {io.vao !== null && <span className="goi-y so">Vào {tgChinhXac(io.vao)}{io.ra !== null ? ` · Ra ${tgChinhXac(io.ra)} — X để cắt bỏ` : ' — O đặt điểm ra'}</span>}
         <span className="gian" />
         <div className="zoom">
           <button className="nut trong nho vuong" aria-label="Thu nhỏ" onClick={() => doiZoom(zoom - 0.1)}>−</button>
           <input type="range" min={0} max={1000} value={Math.round(zoom * 1000)} onChange={(e) => doiZoom(Number(e.target.value) / 1000)} aria-label="Thu phóng timeline" />
           <button className="nut trong nho vuong" aria-label="Phóng to" onClick={() => doiZoom(zoom + 0.1)}>+</button>
-          <button className="nut trong nho" onClick={() => doiZoom(0)} data-goi-y="Xem cả video">Vừa</button>
+          <button className="nut trong nho" onClick={() => doiZoom(0)} data-goi-y="Xem cả bản dựng">Vừa</button>
         </div>
       </div>
 
       <div className="dau-ranh" ref={dau}>
         <div className="o-thuoc" />
         {ranh.map((r) => (
-          <div key={r.k} className="ten-ranh" aria-selected={r.k === chon} onClick={() => { if (duAn.lop.some((l) => l.id === r.k)) datChon(r.k); }} data-goi-y={r.ten}>
+          <div key={r.k} className="ten-ranh" style={r.cao ? { height: r.cao } : undefined} aria-selected={r.k === chon} onClick={() => { if (duAn.lop.some((l) => l.id === r.k)) datChon(r.k); }} data-goi-y={r.ten}>
             <i style={{ background: r.mau }} /><span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.ten}</span>
           </div>
         ))}
@@ -205,7 +291,7 @@ export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien,
                 key={d.t}
                 className={`moc-dd ${d.loai}`}
                 style={{ left: x(d.t) }}
-                data-goi-y={`${d.ten || 'Mốc'} ${tgChinhXac(d.t)} — nhấp đúp để xoá`}
+                data-goi-y={`${d.ten || (d.loai === 'tay' ? 'Mốc' : d.loai === 'downbeat' ? 'Phách mạnh' : 'Nhịp')} ${tgChinhXac(d.t)} — nhấp đúp để xoá`}
                 onPointerDown={(e) => { e.stopPropagation(); tua(d.t); }}
                 onDoubleClick={(e) => { e.stopPropagation(); thucHien({ loai: 'xoaDanhDau', t: d.t, saiSo: 0.001 }); }}
               />
@@ -228,21 +314,57 @@ export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien,
             </div>
           ))}
 
-          <div className="ranh" onPointerDown={(e) => { if (e.target === e.currentTarget) tuaTheoChuot(e); }}>
-            <div className="khoi-video" style={{ left: x(duAn.catDau), width: Math.max(8, x(cuoi - duAn.catDau)) }} onPointerDown={tuaTheoChuot}>
-              <i className="mep trai" data-goi-y="Kéo để cắt đầu" onPointerDown={(e) => keoMepVideo(e, 'dau')} />
-              <i className="mep phai" data-goi-y="Kéo để cắt cuối" onPointerDown={(e) => keoMepVideo(e, 'cuoi')} />
-            </div>
-            {duAn.catBo.map((c) => (
-              <div
-                key={`${c.a}-${c.b}`}
-                className="vung-cat"
-                style={{ left: x(c.a), width: Math.max(2, x(c.b - c.a)) }}
-                data-goi-y={`Đã cắt bỏ ${tgChinhXac(c.a)} – ${tgChinhXac(c.b)} — nhấp đúp để khôi phục`}
-                onPointerDown={(e) => e.stopPropagation()}
-                onDoubleClick={() => thucHien({ loai: 'giuLaiDoan', a: c.a, b: c.b })}
-              />
-            ))}
+          <div className="ranh ranh-video" style={{ height: CAO_VIDEO }} onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
+            {chuoi.map((c, i) => {
+              const l = x(dauClip[i]);
+              const w = Math.max(6, x(c.b - c.a));
+              if (l + w < cuonX - 50 || l > cuonX + rongNhin + 50) return null;
+              const tl = tuLieuCua(c);
+              const da = tl?.daiAnh;
+              // Dải ảnh: ô cao bằng rãnh, chỉ dựng ô trong vùng nhìn.
+              const o: React.ReactNode[] = [];
+              if (da) {
+                const caoO = CAO_VIDEO - 8;
+                const rongO = (da.rongO / da.caoO) * caoO;
+                const k0 = Math.max(0, Math.floor((cuonX - l) / rongO));
+                const k1 = Math.min(Math.ceil(w / rongO), Math.ceil((cuonX + rongNhin - l) / rongO) + 1);
+                for (let k = k0; k < k1; k += 1) {
+                  const tn = c.a + ((k + 0.5) * rongO) / pps;
+                  const n = Math.min(da.soAnh - 1, Math.max(0, Math.floor(tn / da.buoc)));
+                  o.push(
+                    <span
+                      key={k}
+                      className="o-dai"
+                      style={{
+                        left: k * rongO, width: rongO, height: caoO,
+                        backgroundImage: `url("${da.url}")`,
+                        backgroundSize: `${da.cot * rongO}px ${da.hang * caoO}px`,
+                        backgroundPosition: `${-(n % da.cot) * rongO}px ${-Math.floor(n / da.cot) * caoO}px`,
+                      }}
+                    />,
+                  );
+                }
+              }
+              const nhan = c.nguon ? tenNguon(c.nguon) : 'Video chính';
+              return (
+                <div
+                  key={c.id}
+                  className={`khoi-clip${c.nguon ? ' khac' : ''}${keoClip?.id === c.id ? ' dang-keo' : ''}`}
+                  aria-selected={c.id === chon}
+                  style={{ left: l, width: w }}
+                  onPointerDown={(e) => keoClipF(e, i, 'giua')}
+                  data-goi-y={`${nhan} · nguồn ${tgChinhXac(c.a)}–${tgChinhXac(c.b)} · kéo để đổi chỗ, kéo mép để cắt`}
+                >
+                  <div className="dai-anh">{o}</div>
+                  <span className="ten-clip">{nhan}{tl?.tienDoProxy != null ? ` · proxy ${tl.tienDoProxy}%` : ''}</span>
+                  <i className="mep trai" onPointerDown={(e) => keoClipF(e, i, 'trai')} />
+                  <i className="mep phai" onPointerDown={(e) => keoClipF(e, i, 'phai')} />
+                </div>
+              );
+            })}
+            {keoClip && (
+              <div className="cho-tha" style={{ left: x(keoClip.viTri < chuoi.length ? dauClip[keoClip.viTri] : dai) }} />
+            )}
           </div>
 
           {cauVi.length > 0 && (
@@ -260,16 +382,14 @@ export function DongThoiGian({ duAn, thoiLuong, t, tua, chon, datChon, thucHien,
             </div>
           )}
 
-          <div className="ranh" onPointerDown={tuaTheoChuot}>
-            <div className={`khoi-am ${duAn.amThanh.ranh === 'tat' ? 'tat' : duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(duAn.catDau), width: Math.max(8, x(cuoi - duAn.catDau)) }}>
-              {tenAm}{duAn.amThanh.ranh !== 'tat' && duAn.amThanh.amLuong !== 1 ? ` · ${Math.round(duAn.amThanh.amLuong * 100)}%` : ''}
-            </div>
+          <div className="ranh ranh-am" onPointerDown={tuaTheoChuot}>
+            {chuoi.map((c, i) => (
+              <div key={c.id} className={`khoi-am ${duAn.amThanh.ranh === 'tat' || c.tat ? 'tat' : c.nguon ? 'viet' : duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(dauClip[i]), width: Math.max(4, x(c.b - c.a)) }} />
+            ))}
+            <canvas className={`song-am ${duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} ref={songCv} style={{ left: cuonX, width: rongNhin, height: CAO_RANH }} />
           </div>
 
-          {/* Phần bị cắt (ngoài đầu/cuối + cắt bỏ) phủ tối mọi rãnh để thấy ngay bản dựng gồm những gì. */}
-          <div className="ngoai-cat" style={{ left: 0, width: x(duAn.catDau), top: CAO_THUOC }} />
-          <div className="ngoai-cat" style={{ left: x(cuoi), width: Math.max(0, x(dai - cuoi)), top: CAO_THUOC }} />
-          {duAn.catBo.map((c) => <div key={`n${c.a}`} className="ngoai-cat" style={{ left: x(c.a), width: x(c.b - c.a), top: CAO_THUOC + (lopTren.length + 1) * CAO_RANH }} />)}
+          {dauClip.slice(1).map((s) => <div key={`n${s}`} className="cho-noi" style={{ left: x(s), top: CAO_THUOC }} />)}
           {ioA !== null && ioB !== null && <div className="moc-io" style={{ left: x(ioA), width: Math.max(1, x(ioB - ioA)), top: CAO_THUOC }} />}
           {io.vao !== null && io.ra === null && <div className="moc-io" style={{ left: x(io.vao), width: 1, top: CAO_THUOC }} />}
           {duAn.danhDau.map((d) => <div key={`l${d.t}`} className={`vach-dd ${d.loai}`} style={{ left: x(d.t) }} />)}

@@ -2,57 +2,53 @@ import { describe, expect, it } from 'vitest';
 import { docDacTinh, docTienDo, dungLenhXuat, vietDsPhu, type ThamSoXuat } from './lenhXuat';
 
 const goc: ThamSoXuat = {
-  video: '/v/a [VI].mp4',
-  amThanh: '/v/a [VI].mp4',
-  amLuong: 1,
-  giu: [{ a: 10, b: 20 }, { a: 30, b: 35 }],
+  clip: [
+    { tep: '/v/a [VI].mp4', a: 10, b: 20, coAm: true, amLuong: 1, vua: { kieu: 'gian' } },
+    { tep: '/v/b.mov', a: 0, b: 5, coAm: false, amLuong: 1, vua: { kieu: 'nen-mo' } },
+  ],
   rong: 1280,
   cao: 720,
-  vua: { kieu: 'gian' },
+  fps: 30,
+  coTieng: true,
   dsPhu: '/tmp/ds.txt',
   phuDeMem: [{ duongDan: '/tmp/vi.srt', ngonNgu: 'vie', ten: 'Tiếng Việt' }],
   maHoa: 'libx264',
   chatLuong: '720p',
   ra: '/v/a [chỉnh sửa].mp4.part',
 };
+const loc = (a: string[]) => a[a.indexOf('-filter_complex') + 1];
 
 describe('dungLenhXuat', () => {
-  it('tua tới đoạn đầu, mốc trim trừ đi phần đã tua, map đủ luồng', () => {
+  it('mỗi clip một đầu vào đã tua, concat đủ hình + tiếng, phủ chồng sau concat, map phụ đề', () => {
     const a = dungLenhXuat(goc);
-    expect(a.slice(a.indexOf('-ss'), a.indexOf('-ss') + 4)).toEqual(['-ss', '10', '-i', '/v/a [VI].mp4']);
-    expect(a.filter((x) => x === '-i')).toHaveLength(3); // video (kiêm âm) + ảnh phủ + srt
-    const loc = a[a.indexOf('-filter_complex') + 1];
-    expect(loc).toContain('trim=start=0:end=10');
-    expect(loc).toContain('trim=start=20:end=25');
-    expect(loc).toContain('[1:v]format=rgba');
-    expect(loc).toContain('concat=n=2:v=1:a=1[vc][ac]');
-    expect(a).toContain('2:s');
+    expect(a.slice(a.indexOf('-ss'), a.indexOf('-ss') + 6)).toEqual(['-ss', '10', '-t', '10', '-i', '/v/a [VI].mp4']);
+    expect(a.filter((x) => x === '-i')).toHaveLength(4); // 2 clip + ảnh phủ + srt
+    const l = loc(a);
+    expect(l).toContain('[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=1,apad,atrim=duration=10');
+    expect(l).toContain('anullsrc=r=48000:cl=stereo,atrim=duration=5[a1]'); // clip không tiếng ⇒ im lặng đủ dài
+    expect(l).toContain('[v0][a0][v1][a1]concat=n=2:v=1:a=1[vc][ac]');
+    expect(l).toContain('[2:v]format=rgba');
+    expect(l).toContain('[v1m][v1r]overlay=(W-w)/2:(H-h)/2');
+    expect(a).toContain('3:s');
     expect(a.slice(-3)).toEqual(['-f', 'mp4', goc.ra]);
   });
-  it('âm từ tệp khác ⇒ đầu vào riêng cũng được tua; không tiếng ⇒ concat a=0', () => {
-    const a = dungLenhXuat({ ...goc, amThanh: '/v/b.mp4', dsPhu: null, phuDeMem: [] });
-    expect(a.filter((x) => x === '-ss')).toHaveLength(2);
-    expect(a[a.indexOf('-filter_complex') + 1]).toContain('[1:a]volume=1');
-    const b = dungLenhXuat({ ...goc, amThanh: null, dsPhu: null, phuDeMem: [], giu: [{ a: 0, b: 5 }] });
-    const loc = b[b.indexOf('-filter_complex') + 1];
-    expect(loc).toContain('concat=n=1:v=1:a=0[vc]');
-    expect(loc).not.toContain('split');
+  it('không tiếng ⇒ concat a=0, không mã hoá âm; clip tắt tiếng ⇒ im lặng', () => {
+    const b = dungLenhXuat({ ...goc, coTieng: false, dsPhu: null, phuDeMem: [] });
+    expect(loc(b)).toContain('concat=n=2:v=1:a=0[vc]');
     expect(b).not.toContain('-c:a');
+    const c = dungLenhXuat({ ...goc, clip: [{ ...goc.clip[0], amLuong: 0 }] });
+    expect(loc(c)).toContain('anullsrc');
   });
-  it('khung khác tỉ lệ: cắt vùng / nền mờ', () => {
-    const a = dungLenhXuat({ ...goc, rong: 1080, cao: 1920, vua: { kieu: 'cat', x: 656, y: 0, rong: 608, cao: 1080 } });
-    expect(a[a.indexOf('-filter_complex') + 1]).toContain('[0:v]crop=608:1080:656:0,scale=1080:1920');
-    const b = dungLenhXuat({ ...goc, rong: 1080, cao: 1920, vua: { kieu: 'nen-mo' } });
-    const loc = b[b.indexOf('-filter_complex') + 1];
-    expect(loc).toContain('boxblur');
-    expect(loc).toContain('[mo][ro]overlay=(W-w)/2:(H-h)/2');
+  it('cắt vùng theo từng clip', () => {
+    const a = dungLenhXuat({ ...goc, rong: 1080, cao: 1920, clip: [{ ...goc.clip[0], vua: { kieu: 'cat', x: 656, y: 0, rong: 608, cao: 1080 } }] });
+    expect(loc(a)).toContain('[0:v]crop=608:1080:656:0,scale=1080:1920');
   });
   it('videotoolbox dùng bitrate theo chất lượng', () => {
     const a = dungLenhXuat({ ...goc, maHoa: 'h264_videotoolbox', chatLuong: '1080p' });
     expect(a.join(' ')).toContain('-c:v h264_videotoolbox -b:v 10M');
   });
-  it('không còn đoạn ⇒ báo lỗi rõ', () => {
-    expect(() => dungLenhXuat({ ...goc, giu: [] })).toThrow(/Không còn đoạn/);
+  it('chuỗi trống ⇒ báo lỗi rõ', () => {
+    expect(() => dungLenhXuat({ ...goc, clip: [] })).toThrow(/trống/);
   });
 });
 

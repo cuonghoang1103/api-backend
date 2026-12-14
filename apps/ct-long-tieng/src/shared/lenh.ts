@@ -10,8 +10,9 @@
  *
  * `MO_TA_LENH` mô tả từng lệnh bằng lời — đợt 2 sinh JSON schema/tool cho AI từ đây.
  */
+import { datClip, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import {
-  chuanHoaDuAn, chuanHoaLop, gopDoan, NHAN_DAN,
+  chuanHoaDuAn, chuanHoaLop, laNguonClip, NHAN_DAN,
   type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
 } from './duAn';
 
@@ -27,11 +28,16 @@ export type Lenh =
   | { loai: 'xoaLop'; id: string }
   | { loai: 'nhanBanLop'; id: string; lech?: number }
   | { loai: 'doiThuTuLop'; id: string; huong: 'len' | 'xuong' | 'tren-cung' | 'duoi-cung' }
-  // Thời gian
+  // Thời gian / rãnh video chính (mọi mốc là giây DỰNG trên timeline)
   | { loai: 'catDauCuoi'; dau?: number; cuoi?: number | null }
   | { loai: 'catBoDoan'; a: number; b: number }
-  | { loai: 'giuLaiDoan'; a: number; b: number }
   | { loai: 'tachXoa'; t: number; phia: 'truoc' | 'sau' }
+  | { loai: 'catTai'; t: number }
+  | { loai: 'xoaClip'; id: string }
+  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean }
+  | { loai: 'doiThuTuClip'; id: string; viTri: number }
+  | { loai: 'chenDoan'; nguon?: string; a: number; b: number; t?: number; cheDo?: 'chen' | 'ghiDe' }
+  | { loai: 'chenDoanCon'; id: string; t?: number; cheDo?: 'chen' | 'ghiDe' }
   | { loai: 'datLaiCat' }
   // Mốc đánh dấu (M) — đợt 2: beat/downbeat từ bắt nhịp nhạc cũng là mốc
   | { loai: 'themDanhDau'; t: number; ten?: string; kieu?: 'tay' | 'beat' | 'downbeat' }
@@ -41,6 +47,7 @@ export type Lenh =
   | { loai: 'suaDoanCon'; id: string; ten?: string; sao?: number }
   | { loai: 'xoaDoanCon'; id: string }
   | { loai: 'dungDoanCon'; id: string }
+  | { loai: 'datMocNguon'; t: number; bat?: boolean }
   // Âm thanh, phụ đề, khung, xuất
   | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
@@ -51,7 +58,7 @@ export type Lenh =
 export type LoaiLenh = Lenh['loai'];
 
 export const MO_TA_LENH: Record<LoaiLenh, string> = {
-  themChu: 'Chèn chữ (noiDung) hiện từ batDau tới ketThuc (giây NGUỒN); kieu: font, co (px khi cạnh ngắn của khung = 1080), mau #rrggbb, dam, nghieng, canh, vien{bat,mau,day}, nen{bat,mau,doMo,bo}, bong, x/y (tâm, 0..1), doMo.',
+  themChu: 'Chèn chữ (noiDung) hiện từ batDau tới ketThuc (giây DỰNG); kieu: font, co (px khi cạnh ngắn của khung = 1080), mau #rrggbb, dam, nghieng, canh, vien{bat,mau,day}, nen{bat,mau,doMo,bo}, bong, x/y (tâm, 0..1), doMo.',
   themAnh: 'Chèn ảnh/logo đã có trong thư mục tài nguyên (tep = tên do app đặt), tiLe = rộng/cao ảnh; kieu: x, y, rong (0..1 bề rộng khung), doMo, bo.',
   themHinh: 'Chèn hình trang trí: kieu = chu-nhat | tron | khung | gach | mui-ten; thuocTinh: mau, doMoNen, mauVien, day, bo, rong, cao, x, y, xoay.',
   themNhan: 'Chèn nhãn dán emoji (kyTu), kieu: co, x, y, xoay.',
@@ -59,22 +66,28 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   xoaLop: 'Xoá lớp theo id.',
   nhanBanLop: 'Nhân bản lớp; lech = dời bản sao (giây), mặc định ngay sau bản gốc.',
   doiThuTuLop: 'Đưa lớp lên/xuống một bậc hoặc lên trên cùng/xuống dưới cùng (thứ tự vẽ).',
-  catDauCuoi: 'Đặt điểm bắt đầu (dau) và/hoặc kết thúc (cuoi, null = tới hết) của bản dựng — giây nguồn.',
-  catBoDoan: 'Cắt bỏ đoạn [a, b] (giây nguồn) khỏi bản dựng.',
-  giuLaiDoan: 'Khôi phục đoạn [a, b] đã cắt bỏ.',
-  tachXoa: 'Tách tại t rồi xoá phần trước hoặc phần sau (tương đương kéo điểm đầu/cuối tới t).',
-  datLaiCat: 'Bỏ mọi cắt: dùng lại toàn bộ video.',
-  themDanhDau: 'Đặt mốc đánh dấu tại t (giây nguồn), có thể kèm tên; kieu beat/downbeat dành cho bắt nhịp nhạc.',
+  catDauCuoi: 'Bỏ phần trước giây dựng dau và/hoặc phần sau giây dựng cuoi (null = giữ tới hết); phần sau dồn lên.',
+  catBoDoan: 'Xoá khoảng [a, b] (giây dựng) khỏi bản dựng; mọi thứ phía sau dồn lên (ripple).',
+  tachXoa: 'Tách tại t rồi xoá phần trước hoặc phần sau.',
+  catTai: 'Tách clip ở giây dựng t thành hai clip (phím S / ⌘B).',
+  xoaClip: 'Xoá một clip khỏi rãnh video chính theo id; phần sau dồn lên.',
+  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat.',
+  doiThuTuClip: 'Chuyển clip tới vị trí viTri (0 = đầu chuỗi) trên rãnh video chính.',
+  chenDoan: 'Đặt khúc [a, b] (giây nguồn) của nguồn (\'\' = video chính, hoặc mã mục thư viện khác) vào timeline tại giây dựng t (mặc định cuối): cheDo chen (dồn phần sau) | ghiDe (thay đúng đoạn đó).',
+  chenDoanCon: 'Như chenDoan nhưng lấy khúc từ đoạn con đã lưu (id).',
+  datLaiCat: 'Rãnh video chính trở lại một clip cả video chính (lớp phủ giữ nguyên).',
+  themDanhDau: 'Đặt mốc đánh dấu tại t (giây dựng), có thể kèm tên; kieu beat/downbeat dành cho bắt nhịp nhạc.',
   xoaDanhDau: 'Xoá mốc gần t nhất trong phạm vi saiSo giây (mặc định 0,25).',
   themDoanCon: 'Lưu đoạn con [a, b] (giây nguồn) — khúc hay trong clip dài, có tên và sao 0..5.',
   suaDoanCon: 'Đổi tên / số sao của đoạn con theo id.',
   xoaDoanCon: 'Xoá đoạn con theo id (không đụng tới phần cắt của bản dựng).',
-  dungDoanCon: 'Dựng từ đoạn con: bản dựng bắt đầu/kết thúc đúng ở đoạn đó (cắt bỏ nằm ngoài đoạn bị bỏ).',
+  dungDoanCon: 'Rãnh video chính chỉ còn đúng đoạn con này.',
+  datMocNguon: 'Đặt (bat=true, mặc định) hoặc bỏ mốc tại giây nguồn t của video chính — mốc của màn xem nguồn.',
   datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng) và âm lượng 0..2.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
-  datAnhBia: 'Ảnh bìa: bat, t = giây nguồn của khung hình làm bìa.',
+  datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
 };
 
 export interface KetQuaLenh {
@@ -108,7 +121,7 @@ const khung = (batDau: unknown, ketThuc: unknown) => {
   return { batDau: a, ketThuc: so(ketThuc) && ketThuc > a ? ketThuc : a + THOI_LUONG_MAC_DINH };
 };
 
-/** Áp một lệnh. `thoiLuong` (giây nguồn) để kẹp các mốc cắt; không biết thì truyền Infinity. */
+/** Áp một lệnh. `thoiLuong` = độ dài video CHÍNH (giây nguồn) để kẹp khúc của nó; không biết thì truyền Infinity. */
 export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
   const L = lenh as Lenh & Record<string, unknown>;
   const kep = (t: number) => Math.max(0, Math.min(t, thoiLuong));
@@ -163,36 +176,87 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return { duAn: { ...d, lop } };
     }
     case 'catDauCuoi': {
-      let { catDau, catCuoi } = d;
-      if (so(lenh.dau)) catDau = kep(lenh.dau);
-      if (lenh.cuoi === null) catCuoi = null;
-      else if (so(lenh.cuoi)) catCuoi = kep(lenh.cuoi) >= thoiLuong - 0.01 ? null : kep(lenh.cuoi);
-      if (catCuoi !== null && catCuoi - catDau < 0.1) return { duAn: d, loi: 'Điểm kết thúc phải sau điểm bắt đầu.' };
-      return { duAn: { ...d, catDau, catCuoi } };
+      const tong = tongDaiChuoi(d.chuoi);
+      let x = d;
+      if (so(lenh.cuoi) && lenh.cuoi < tong) {
+        if (lenh.cuoi < (so(lenh.dau) ? lenh.dau : 0) + 0.1) return { duAn: d, loi: 'Điểm kết thúc phải sau điểm bắt đầu.' };
+        x = xoaKhoang(x, Math.max(0, lenh.cuoi), tong);
+      }
+      if (so(lenh.dau) && lenh.dau > 0) {
+        if (lenh.dau >= tongDaiChuoi(x.chuoi) - 0.05) return { duAn: d, loi: 'Điểm bắt đầu phải trước cuối bản dựng.' };
+        x = xoaKhoang(x, 0, lenh.dau);
+      }
+      return { duAn: x };
     }
     case 'catBoDoan': {
       if (!so(lenh.a) || !so(lenh.b)) return { duAn: d, loi: 'Thiếu mốc a/b.' };
-      const a = kep(Math.min(lenh.a, lenh.b));
-      const b = kep(Math.max(lenh.a, lenh.b));
-      if (b - a < 0.05) return { duAn: d, loi: 'Đoạn cắt quá ngắn.' };
-      return { duAn: { ...d, catBo: gopDoan([...d.catBo, { a, b }]) } };
-    }
-    case 'giuLaiDoan': {
-      if (!so(lenh.a) || !so(lenh.b)) return { duAn: d, loi: 'Thiếu mốc a/b.' };
-      const a = Math.min(lenh.a, lenh.b);
-      const b = Math.max(lenh.a, lenh.b);
-      const catBo = d.catBo.flatMap((c) => {
-        if (c.b <= a || c.a >= b) return [c];
-        const ra = [];
-        if (c.a < a) ra.push({ a: c.a, b: a });
-        if (c.b > b) ra.push({ a: b, b: c.b });
-        return ra;
-      }).filter((c) => c.b - c.a >= 0.05);
-      return { duAn: { ...d, catBo } };
+      if (Math.abs(lenh.b - lenh.a) < 0.05) return { duAn: d, loi: 'Đoạn cắt quá ngắn.' };
+      const x = xoaKhoang(d, lenh.a, lenh.b);
+      if (!x.chuoi.length) return { duAn: d, loi: 'Không xoá được cả bản dựng — phải còn ít nhất một khúc.' };
+      return { duAn: x };
     }
     case 'tachXoa':
       if (!so(lenh.t)) return { duAn: d, loi: 'Thiếu mốc t.' };
       return apDung(d, lenh.phia === 'truoc' ? { loai: 'catDauCuoi', dau: lenh.t } : { loai: 'catDauCuoi', cuoi: lenh.t }, thoiLuong);
+    case 'catTai': {
+      if (!so(lenh.t)) return { duAn: d, loi: 'Thiếu mốc t.' };
+      const r = tachChuoiTai(d.chuoi, lenh.t);
+      if (!r.tach) return { duAn: d, loi: 'Đầu phát đang ở sát mép clip — không có gì để tách.' };
+      return { duAn: { ...d, chuoi: r.chuoi } };
+    }
+    case 'xoaClip': {
+      const i = d.chuoi.findIndex((c) => c.id === lenh.id);
+      if (i < 0) return { duAn: d, loi: `Không có clip "${String(lenh.id)}".` };
+      if (d.chuoi.length === 1) return { duAn: d, loi: 'Đây là clip cuối cùng của bản dựng — không xoá được.' };
+      const dau = d.chuoi.slice(0, i).reduce((s, c) => s + (c.b - c.a), 0);
+      return { duAn: xoaKhoang(d, dau, dau + (d.chuoi[i].b - d.chuoi[i].a)) };
+    }
+    case 'suaClip': {
+      const c = d.chuoi.find((x) => x.id === lenh.id);
+      if (!c) return { duAn: d, loi: `Không có clip "${String(lenh.id)}".` };
+      let x = d;
+      if (so(lenh.a) || so(lenh.b)) {
+        const tran = c.nguon === '' ? thoiLuong : Infinity;
+        x = suaKhucClip(x, c.id, so(lenh.a) ? Math.max(0, lenh.a) : c.a, so(lenh.b) ? Math.min(tran, lenh.b) : c.b);
+      }
+      if (lenh.amLuong !== undefined || lenh.tat !== undefined) {
+        x = chuanHoaDuAn({ ...x, chuoi: x.chuoi.map((y) => (y.id === c.id ? { ...y, ...pick(L, ['amLuong', 'tat']) } : y)) });
+      }
+      return { duAn: x };
+    }
+    case 'doiThuTuClip': {
+      const i = d.chuoi.findIndex((c) => c.id === lenh.id);
+      if (i < 0) return { duAn: d, loi: `Không có clip "${String(lenh.id)}".` };
+      if (!so(lenh.viTri)) return { duAn: d, loi: 'Thiếu viTri.' };
+      const chuoi = d.chuoi.slice();
+      const [c] = chuoi.splice(i, 1);
+      chuoi.splice(Math.max(0, Math.min(chuoi.length, Math.round(lenh.viTri))), 0, c);
+      return { duAn: { ...d, chuoi } };
+    }
+    case 'chenDoan':
+    case 'chenDoanCon': {
+      let nguon = '';
+      let a: number;
+      let b: number;
+      if (lenh.loai === 'chenDoanCon') {
+        const x = d.doanCon.find((y) => y.id === lenh.id);
+        if (!x) return { duAn: d, loi: `Không có đoạn con "${String(lenh.id)}".` };
+        a = x.a;
+        b = x.b;
+      } else {
+        if (!laNguonClip(lenh.nguon ?? '')) return { duAn: d, loi: 'Nguồn không hợp lệ.' };
+        if (!so(lenh.a) || !so(lenh.b)) return { duAn: d, loi: 'Thiếu mốc a/b.' };
+        nguon = lenh.nguon ?? '';
+        a = Math.max(0, Math.min(lenh.a, lenh.b));
+        b = Math.max(lenh.a, lenh.b);
+        if (nguon === '') b = Math.min(b, thoiLuong);
+      }
+      if (b - a < 0.1) return { duAn: d, loi: 'Khúc chèn quá ngắn.' };
+      if (d.chuoi.length >= 1000) return { duAn: d, loi: 'Tối đa 1000 clip.' };
+      const t = so(lenh.t) ? lenh.t : tongDaiChuoi(d.chuoi);
+      const r = datClip(d, { nguon, a, b, amLuong: 1, tat: false }, t, lenh.cheDo === 'ghiDe' ? 'ghiDe' : 'chen');
+      return { duAn: r.duAn, idMoi: r.id };
+    }
     case 'themDanhDau': {
       if (!so(lenh.t)) return { duAn: d, loi: 'Thiếu mốc t.' };
       if (d.danhDau.length >= 5000) return { duAn: d, loi: 'Quá nhiều mốc.' };
@@ -234,10 +298,18 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'dungDoanCon': {
       const x = d.doanCon.find((y) => y.id === lenh.id);
       if (!x) return { duAn: d, loi: `Không có đoạn con "${String(lenh.id)}".` };
-      return { duAn: { ...d, catDau: x.a, catCuoi: x.b >= thoiLuong - 0.01 ? null : x.b, catBo: d.catBo.filter((c) => c.b > x.a && c.a < x.b) } };
+      return { duAn: { ...d, chuoi: [{ id: 'c1', nguon: '', a: x.a, b: Math.min(x.b, thoiLuong), amLuong: 1, tat: false }] } };
+    }
+    case 'datMocNguon': {
+      if (!so(lenh.t)) return { duAn: d, loi: 'Thiếu mốc t.' };
+      const t = kep(lenh.t);
+      const khac = d.mocNguon.filter((x) => Math.abs(x - t) > 0.25);
+      if (lenh.bat === false) return khac.length === d.mocNguon.length ? { duAn: d, loi: 'Không có mốc nào ở gần.' } : { duAn: { ...d, mocNguon: khac } };
+      return { duAn: chuanHoaDuAn({ ...d, mocNguon: [...khac, t] }) };
     }
     case 'datLaiCat':
-      return { duAn: { ...d, catDau: 0, catCuoi: null, catBo: [] } };
+      if (!Number.isFinite(thoiLuong)) return { duAn: d, loi: 'Chưa biết độ dài video chính.' };
+      return { duAn: { ...d, chuoi: [{ id: 'c1', nguon: '', a: 0, b: thoiLuong, amLuong: 1, tat: false }] } };
     case 'datAmThanh':
       return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, ...pick(L, ['ranh', 'amLuong']) } }) };
     case 'datPhuDe':

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): chèn clip giữa clip khác ⇒ hai clip trùng mã; clip kéo tới cuối tệp ⇒ xem trước dừng hẳn
+- **Triệu chứng:** (1) chèn một đoạn vào giữa một clip (phím `,`) ⇒ chuỗi có hai clip cùng mã `c3` (bấm chọn/xoá trúng nhầm clip); (2) xem trước nhiều clip: clip dùng tới hết tệp nguồn (4K 12,05 s) phát xong thì dừng ở đó, không sang clip kế.
+- **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/chuoi.ts › datClip` lấy mã clip mới TRƯỚC khi `tachChuoiTai` tách clip đích — nửa phải vừa tách chiếm đúng mã đó; (2) `dung/TrinhDung.tsx`: vòng rAF chuyển clip khi `currentTime >= clip.b`, nhưng ở cuối tệp sự kiện `pause` đến trước ⇒ `dangPhat = false` ⇒ vòng dừng trước khi kịp chuyển.
+- **Cách sửa:** lấy mã sau khi tách / sau khi bỏ khoảng (có test); thêm `onEnded` ⇒ `khiHetTep` sang clip kế. `chuanHoaDuAn` vẫn khử mã trùng cho dự án đã lưu lỗi. Commit cùng mục này (mục 2 đợt 2).
+- **Ảnh hưởng:** chỉ bản dựng thử trên máy; bắt được khi kiểm qua CDP (lấy mẫu `src`/`currentTime` lúc phát qua 5 clip 3 nguồn).
+- **Bài học:** hàm sinh mã "chưa dùng" phải gọi trên đúng tập SAU mọi bước tạo mã khác trong cùng thao tác; phát nhiều nguồn bằng một `<video>` phải xử lý cả ba đường hết clip: tới mốc `b`, `ended`, và đổi tệp.
+
 ### 15/12/2026 — App CT Lồng Tiếng 0.2.0 (chưa phát hành): mở trình phát/trình dựng với dự án cũ ⇒ màn hình đen trắng trơn
 - **Triệu chứng:** sau khi thêm trường `doanCon` vào mô hình dự án, mở video đã có `du-an-chinh-sua.json` cũ ⇒ cả cửa sổ trắng/đen trơn, `#goc` rỗng; CDP bắt `TypeError: Cannot read properties of undefined (reading 'length')`.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/TrinhPhat.tsx` và `dung/TrinhDung.tsx` dùng thẳng `r.duAn` từ IPC (`duAn.doanCon.length`) mà không qua `chuanHoaDuAn` — tệp ghi trước khi có trường mới thiếu mảng đó.

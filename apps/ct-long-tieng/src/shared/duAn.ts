@@ -3,8 +3,11 @@
  * sửa tiếp. Hàm ở đây THUẦN (không DOM, không Node) — main dùng để kiểm/chuẩn hoá dữ liệu renderer gửi, renderer
  * dùng để xem trước + chuẩn bị xuất; có test (`duAn.test.ts`).
  *
- * MỌI mốc thời gian tính theo video NGUỒN (giây). Cắt đầu/cuối + cắt bỏ đoạn chỉ quyết định phần nào được GIỮ khi
- * xuất (`doanGiu`) — lớp phủ, phụ đề không phải tính lại khi đổi cắt.
+ * Phiên bản 2 (CT Studio đợt 2): rãnh video chính là CHUỖI CLIP (`chuoi`) nối liền nhau — mỗi clip là một khúc
+ * [a, b] (giây NGUỒN) của video chính của mục (`nguon = ''`) hoặc của một mục thư viện khác (clip tự quay nhập vào).
+ * Lớp phủ, mốc, ảnh bìa tính theo THỜI GIAN DỰNG (giây trên timeline, 0 = đầu bản xuất). Đoạn con và mốc nguồn
+ * (màn xem nguồn) vẫn tính theo giây NGUỒN của video chính. Dự án v1 (cắt đầu/cuối + cắt bỏ) tự chuyển sang v2 khi
+ * đọc (`chuanHoaDuAn`) — lớp phủ được dời theo phần đã cắt.
  *
  * Toạ độ lớp phủ chuẩn hoá theo khung hình ra: `x`,`y` là TÂM (0..1), `rong` là bề rộng / bề rộng khung. Cỡ chữ
  * (`co`) tính bằng px khi CẠNH NGẮN của khung = 1080 — khung xem trước nhỏ, bản 720p hay khung dọc 9:16 đều nhân theo `min(rộng, cao) / 1080`.
@@ -109,12 +112,24 @@ export interface DoanCon {
   sao: number;
 }
 
+/** Một clip trên rãnh video chính. */
+export interface Clip {
+  id: string;
+  /** '' = video chính của mục đang dựng; khác = mã mục thư viện khác. */
+  nguon: string;
+  /** Khúc dùng của nguồn (giây nguồn). */
+  a: number;
+  b: number;
+  /** Âm lượng riêng của clip 0..2 (nhân với âm lượng chung). */
+  amLuong: number;
+  tat: boolean;
+}
+
 export interface DuAn {
-  phienBan: 1;
-  catDau: number;
-  /** null = tới hết video. */
-  catCuoi: number | null;
-  catBo: Array<{ a: number; b: number }>;
+  phienBan: 2;
+  chuoi: Clip[];
+  /** Mốc đặt ở màn xem nguồn (giây nguồn của video chính). */
+  mocNguon: number[];
   amThanh: { ranh: RanhAm; amLuong: number };
   lop: Lop[];
   danhDau: DanhDau[];
@@ -129,12 +144,12 @@ export const FONT_CHU = ['Be Vietnam Pro', 'Helvetica Neue', 'Arial', 'Avenir Ne
 
 export const NHAN_DAN = ['⭐', '🔥', '✅', '❌', '⚠️', '💡', '📌', '👉', '🎯', '🚀', '❤️', '👍', '🤔', '📝', '🔔', '🎉', '⏱️', '🧠'] as const;
 
-export function duAnMoi(): DuAn {
+/** Dự án mới; biết thời lượng video chính thì rãnh video có sẵn một clip cả video. */
+export function duAnMoi(thoiLuongChinh = 0): DuAn {
   return {
-    phienBan: 1,
-    catDau: 0,
-    catCuoi: null,
-    catBo: [],
+    phienBan: 2,
+    chuoi: thoiLuongChinh > 0 ? [{ id: 'c1', nguon: '', a: 0, b: thoiLuongChinh, amLuong: 1, tat: false }] : [],
+    mocNguon: [],
     amThanh: { ranh: 'vi', amLuong: 1 },
     lop: [],
     danhDau: [],
@@ -217,8 +232,43 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
   }
 }
 
-/** Dữ liệu bất kỳ ⇒ DuAn hợp lệ (giá trị lạ về mặc định; đoạn cắt sắp xếp + gộp; tối đa 200 lớp). */
-export function chuanHoaDuAn(v: unknown): DuAn {
+/** Mã mục thư viện làm nguồn clip: '' hoặc tên thư mục con hợp lệ (không '/', '\\', '..'). */
+export const laNguonClip = (v: unknown): v is string =>
+  typeof v === 'string' && v.length <= 255 && !/[\\/\u0000]/.test(v) && v !== '.' && v !== '..';
+
+function chuanHoaClip(v: unknown, i: number): Clip | null {
+  if (typeof v !== 'object' || v === null) return null;
+  const o = v as Record<string, unknown>;
+  if (!laNguonClip(o.nguon ?? '')) return null;
+  const a = so(o.a, -1, 0, VO_HAN);
+  const b = so(o.b, -1, 0, VO_HAN);
+  if (a < 0 || b - a < 0.05) return null;
+  return {
+    id: typeof o.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(o.id) ? o.id : `c${i + 1}`,
+    nguon: (o.nguon as string | undefined) ?? '',
+    a, b,
+    amLuong: so(o.amLuong, 1, 0, 2),
+    tat: bool(o.tat, false),
+  };
+}
+
+/** Giây nguồn (v1) ⇒ giây dựng: rơi vào phần đã cắt thì về đầu đoạn giữ kế tiếp. */
+function nguonSangDung(t: number, giu: Doan[]): number {
+  let truoc = 0;
+  for (const d of giu) {
+    if (t < d.a) return truoc;
+    if (t < d.b) return truoc + (t - d.a);
+    truoc += d.b - d.a;
+  }
+  return truoc;
+}
+
+/**
+ * Dữ liệu bất kỳ ⇒ DuAn v2 hợp lệ (giá trị lạ về mặc định; tối đa 200 lớp, 1000 clip). Dự án v1 được chuyển:
+ * phần giữ lại ⇒ các clip, mốc thời gian nguồn ⇒ thời gian dựng. `thoiLuongChinh` (giây) để biết "tới hết video"
+ * của v1 dài bao nhiêu — không biết thì để rất lớn, nơi dùng sẽ kẹp theo độ dài thật của nguồn.
+ */
+export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
   const md = duAnMoi();
   if (typeof v !== 'object' || v === null) return md;
   const o = v as Record<string, unknown>;
@@ -226,31 +276,58 @@ export function chuanHoaDuAn(v: unknown): DuAn {
   const pd = (typeof o.phuDe === 'object' && o.phuDe ? o.phuDe : {}) as Record<string, unknown>;
   const bia = (typeof o.anhBia === 'object' && o.anhBia ? o.anhBia : {}) as Record<string, unknown>;
   const xuat = (typeof o.xuat === 'object' && o.xuat ? o.xuat : {}) as Record<string, unknown>;
-  const catDau = so(o.catDau, 0, 0, VO_HAN);
-  const catCuoiTho = o.catCuoi === null || o.catCuoi === undefined ? null : so(o.catCuoi, VO_HAN, 0, VO_HAN);
-  const catBo = Array.isArray(o.catBo)
-    ? gopDoan(o.catBo.slice(0, 500).flatMap((d) => {
+  let lop = Array.isArray(o.lop) ? o.lop.slice(0, 200).map(chuanHoaLop).filter((l): l is Lop => !!l) : [];
+  let danhDau: DanhDau[] = Array.isArray(o.danhDau)
+    ? o.danhDau.slice(0, 5000).flatMap((d) => {
       if (typeof d !== 'object' || d === null) return [];
-      const a = so((d as Record<string, unknown>).a, -1, 0, VO_HAN);
-      const b = so((d as Record<string, unknown>).b, -1, 0, VO_HAN);
-      return a >= 0 && b > a ? [{ a, b }] : [];
-    }))
+      const x = d as Record<string, unknown>;
+      const t = so(x.t, -1, 0, VO_HAN);
+      return t >= 0 ? [{ t, loai: mot(x.loai, ['tay', 'beat', 'downbeat'] as const, 'tay'), ten: chu(x.ten, '', 80) }] : [];
+    })
     : [];
-  return {
-    phienBan: 1,
-    catDau,
-    catCuoi: catCuoiTho !== null && catCuoiTho > catDau ? catCuoiTho : null,
-    catBo,
-    amThanh: { ranh: mot(am.ranh, ['vi', 'viGoc', 'tat'] as const, 'vi'), amLuong: so(am.amLuong, 1, 0, 2) },
-    lop: Array.isArray(o.lop) ? o.lop.slice(0, 200).map(chuanHoaLop).filter((l): l is Lop => !!l) : [],
-    danhDau: Array.isArray(o.danhDau)
-      ? o.danhDau.slice(0, 5000).flatMap((d) => {
+  let tBia = so(bia.t, 3, 0, VO_HAN);
+  let chuoi: Clip[];
+  if (Array.isArray(o.chuoi)) {
+    chuoi = o.chuoi.slice(0, 1000).map(chuanHoaClip).filter((c): c is Clip => !!c);
+    const daCo = new Set<string>();
+    chuoi = chuoi.map((c, i) => { let id = c.id; while (daCo.has(id)) id = `c${i + 1}x${daCo.size}`; daCo.add(id); return { ...c, id }; });
+  } else {
+    // ── Chuyển v1 ⇒ v2 ──
+    const catDau = so(o.catDau, 0, 0, VO_HAN);
+    const catCuoiTho = o.catCuoi === null || o.catCuoi === undefined ? null : so(o.catCuoi, VO_HAN, 0, VO_HAN);
+    const catBo = Array.isArray(o.catBo)
+      ? o.catBo.slice(0, 500).flatMap((d) => {
         if (typeof d !== 'object' || d === null) return [];
-        const x = d as Record<string, unknown>;
-        const t = so(x.t, -1, 0, VO_HAN);
-        return t >= 0 ? [{ t, loai: mot(x.loai, ['tay', 'beat', 'downbeat'] as const, 'tay'), ten: chu(x.ten, '', 80) }] : [];
-      }).sort((a, b) => a.t - b.t)
+        const a = so((d as Record<string, unknown>).a, -1, 0, VO_HAN);
+        const b = so((d as Record<string, unknown>).b, -1, 0, VO_HAN);
+        return a >= 0 && b > a ? [{ a, b }] : [];
+      })
+      : [];
+    const dai = thoiLuongChinh > 0 ? thoiLuongChinh : VO_HAN;
+    const giu = doanGiu({ catDau, catCuoi: catCuoiTho !== null && catCuoiTho > catDau ? catCuoiTho : null, catBo }, dai);
+    chuoi = giu.map((g, i) => ({ id: `c${i + 1}`, nguon: '', a: g.a, b: g.b, amLuong: 1, tat: false }));
+    const coCat = catDau > 0 || catCuoiTho !== null || catBo.length > 0;
+    if (coCat && giu.length) {
+      lop = lop.flatMap((l) => {
+        const a = nguonSangDung(l.batDau, giu);
+        const b = nguonSangDung(l.ketThuc, giu);
+        return b - a >= 0.1 ? [{ ...l, batDau: a, ketThuc: b }] : [];
+      });
+      danhDau = danhDau.map((d) => ({ ...d, t: nguonSangDung(d.t, giu) }));
+      tBia = nguonSangDung(tBia, giu);
+    }
+  }
+  const tDanh = new Set<number>();
+  danhDau = danhDau.sort((a, b) => a.t - b.t).filter((d) => { const k = Math.round(d.t * 100); if (tDanh.has(k)) return false; tDanh.add(k); return true; });
+  return {
+    phienBan: 2,
+    chuoi,
+    mocNguon: Array.isArray(o.mocNguon)
+      ? [...new Set(o.mocNguon.slice(0, 2000).filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= VO_HAN))].sort((a, b) => a - b)
       : [],
+    amThanh: { ranh: mot(am.ranh, ['vi', 'viGoc', 'tat'] as const, 'vi'), amLuong: so(am.amLuong, 1, 0, 2) },
+    lop,
+    danhDau,
     doanCon: Array.isArray(o.doanCon)
       ? o.doanCon.slice(0, 500).flatMap((d, i) => {
         if (typeof d !== 'object' || d === null) return [];
@@ -272,7 +349,7 @@ export function chuanHoaDuAn(v: unknown): DuAn {
       kieu: mot(pd.kieu, ['nen', 'vien', 'bong'] as const, 'nen'),
       viTri: mot(pd.viTri, ['duoi', 'tren'] as const, 'duoi'),
     },
-    anhBia: { bat: bool(bia.bat, false), t: so(bia.t, 3, 0, VO_HAN) },
+    anhBia: { bat: bool(bia.bat, false), t: tBia },
     xuat: {
       chatLuong: mot(xuat.chatLuong, ['720p', '1080p'] as const, '1080p'),
       kemPhuDeMem: bool(xuat.kemPhuDeMem, true),
@@ -302,7 +379,7 @@ export function gopDoan(ds: Doan[]): Doan[] {
 }
 
 /** Các đoạn NGUỒN được giữ khi xuất: [catDau, catCuoi] trừ các đoạn cắt bỏ; bỏ mẩu < 0,05 s. */
-export function doanGiu(d: Pick<DuAn, 'catDau' | 'catCuoi' | 'catBo'>, thoiLuong: number): Doan[] {
+export function doanGiu(d: { catDau: number; catCuoi: number | null; catBo: Doan[] }, thoiLuong: number): Doan[] {
   const dau = Math.max(0, Math.min(d.catDau, thoiLuong));
   const cuoi = Math.min(thoiLuong, d.catCuoi ?? thoiLuong);
   if (cuoi - dau < 0.05) return [];
@@ -321,62 +398,7 @@ export function doanGiu(d: Pick<DuAn, 'catDau' | 'catCuoi' | 'catBo'>, thoiLuong
 
 export const tongDai = (ds: Doan[]): number => ds.reduce((s, d) => s + (d.b - d.a), 0);
 
-/** Giây NGUỒN ⇒ giây trong BẢN XUẤT; null nếu mốc đó bị cắt bỏ. */
-export function nguonSangXuat(t: number, giu: Doan[]): number | null {
-  let truoc = 0;
-  for (const d of giu) {
-    if (t >= d.a && t < d.b) return truoc + (t - d.a);
-    truoc += d.b - d.a;
-  }
-  const cuoi = giu[giu.length - 1];
-  if (cuoi && Math.abs(t - cuoi.b) < 1e-6) return truoc;
-  return null;
-}
-
-/** Giây trong BẢN XUẤT ⇒ giây NGUỒN. */
-export function xuatSangNguon(t: number, giu: Doan[]): number {
-  let con = Math.max(0, t);
-  for (const d of giu) {
-    const dai = d.b - d.a;
-    if (con < dai) return d.a + con;
-    con -= dai;
-  }
-  const cuoi = giu[giu.length - 1];
-  return cuoi ? cuoi.b : 0;
-}
-
-/** Mốc nguồn `t` đang nằm trong phần bị cắt bỏ ⇒ mốc giữ lại kế tiếp (null = hết). Dùng khi xem trước. */
-export function nhayQuaCat(t: number, giu: Doan[]): number | null {
-  for (const d of giu) {
-    if (t < d.a) return d.a;
-    if (t < d.b) return t;
-  }
-  return null;
-}
-
 export interface CauTg { batDau: number; ketThuc: number; chu: string }
-
-/** Phụ đề theo thời gian nguồn ⇒ theo bản xuất (câu bị cắt một phần được xén, câu nằm trọn trong phần cắt bị bỏ). */
-export function doiPhuDe(ds: CauTg[], giu: Doan[]): CauTg[] {
-  const ra: CauTg[] = [];
-  let truoc = 0;
-  for (const d of giu) {
-    for (const c of ds) {
-      const a = Math.max(c.batDau, d.a);
-      const b = Math.min(c.ketThuc, d.b);
-      if (b - a >= 0.05) ra.push({ batDau: truoc + (a - d.a), ketThuc: truoc + (b - d.a), chu: c.chu });
-    }
-    truoc += d.b - d.a;
-  }
-  // Câu bị chia đôi bởi một chỗ cắt thành hai mẩu liền nhau ⇒ gộp lại.
-  const gop: CauTg[] = [];
-  for (const c of ra.sort((x, y) => x.batDau - y.batDau)) {
-    const p = gop[gop.length - 1];
-    if (p && p.chu === c.chu && Math.abs(p.ketThuc - c.batDau) < 0.01) p.ketThuc = c.ketThuc;
-    else gop.push({ ...c });
-  }
-  return gop;
-}
 
 function moc(t: number): string {
   const ms = Math.max(0, Math.round(t * 1000));

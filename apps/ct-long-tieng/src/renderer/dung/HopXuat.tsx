@@ -3,7 +3,7 @@
  * vẽ với khung xem) ⇒ main ghép bằng ffmpeg cục bộ. Có tiến độ, nút huỷ; bản xuất là tệp MỚI `… [chỉnh sửa].mp4`.
  */
 import { useEffect, useRef, useState } from 'react';
-import { chiaKhungPhu, doanGiu, kichThuocXuat, tongDai, type CauTg, type DuAn } from '../../shared/duAn';
+import { chiaKhungPhu, kichThuocXuat, type CauTg, type DuAn } from '../../shared/duAn';
 import type { TienDoXuat } from '../../shared/ipc';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import type { MoPhat } from '../App';
@@ -17,8 +17,8 @@ const TEN_GIAI: Record<TienDoXuat['giai'], string> = {
   'chuan-bi': 'Đang chuẩn bị…', 'ma-hoa': 'Đang mã hoá video…', 'anh-bia': 'Đang nhúng ảnh bìa…', xong: 'Xong', loi: 'Lỗi', huy: 'Đã huỷ',
 };
 
-export function HopXuat({ mucId, duAn, thoiLuong, vw, vh, cauVi, cauGoc, khoAnh, dong, moPhat, baoToast, thucHien }: {
-  mucId: string; duAn: DuAn; thoiLuong: number; vw: number; vh: number; cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh;
+export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong, moPhat, baoToast, thucHien }: {
+  mucId: string; duAn: DuAn; tong: number; vw: number; vh: number; cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh;
   dong: () => void; moPhat: (p: MoPhat) => void; baoToast: (m: string) => void; thucHien: ThucHien;
 }) {
   const [td, datTd] = useState<TienDoXuat | null>(null);
@@ -28,7 +28,6 @@ export function HopXuat({ mucId, duAn, thoiLuong, vw, vh, cauVi, cauGoc, khoAnh,
   const batDauLuc = useRef(0);
   const [bayGio, datBayGio] = useState(Date.now());
 
-  const giu = doanGiu(duAn, thoiLuong);
   const { rong, cao } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, vw, vh);
   const dangChay = (veKhung !== null && !td) || (td !== null && (td.giai === 'chuan-bi' || td.giai === 'ma-hoa' || td.giai === 'anh-bia'));
 
@@ -51,9 +50,9 @@ export function HopXuat({ mucId, duAn, thoiLuong, vw, vh, cauVi, cauGoc, khoAnh,
   const xuat = async () => {
     datLoi(null);
     datTd(null);
-    if (!giu.length) { datLoi('Không còn đoạn nào để xuất.'); return; }
+    if (!duAn.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return; }
     batDauLuc.current = Date.now();
-    const ds = chiaKhungPhu(duAn, cauVi, cauGoc, giu[0].a, giu[giu.length - 1].b);
+    const ds = chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong);
     const coPhu = ds.some((d) => d.khoa !== '');
     const khoa: string[] = [];
     const chiSo = new Map<string, number>();
@@ -123,7 +122,7 @@ export function HopXuat({ mucId, duAn, thoiLuong, vw, vh, cauVi, cauGoc, khoAnh,
               <button aria-pressed={duAn.xuat.chatLuong === '1080p'} onClick={() => thucHien({ loai: 'datXuat', chatLuong: '1080p' })}>1080p</button>
             </div>
             <span className="nhan">Kích thước</span><span className="so">{rong}×{cao} · mp4 H.264 + AAC</span>
-            <span className="nhan">Độ dài</span><span className="so">{dinhDangThoiLuong(tongDai(giu))}{giu.length > 1 ? ` · ghép ${giu.length} đoạn` : ''}</span>
+            <span className="nhan">Độ dài</span><span className="so">{dinhDangThoiLuong(tong)}{duAn.chuoi.length > 1 ? ` · ghép ${duAn.chuoi.length} clip` : ''}</span>
             <span className="nhan">Lớp phủ</span><span>{duAn.lop.filter((l) => !l.an).length} lớp{duAn.phuDe.bat ? ' + phụ đề cứng' : ''}</span>
             <label>Phụ đề mềm</label>
             <div className="hang"><CongTac bat={duAn.xuat.kemPhuDeMem} doi={(b) => thucHien({ loai: 'datXuat', kemPhuDeMem: b })} nhan="Kèm phụ đề mềm" /><span className="goi-y">bật/tắt được khi xem</span></div>
@@ -159,7 +158,7 @@ export function HopXuat({ mucId, duAn, thoiLuong, vw, vh, cauVi, cauGoc, khoAnh,
           {!dangChay && td?.giai !== 'xong' && (
             <>
               <button className="nut trong" onClick={dong}>Đóng</button>
-              <button className="nut xuat" disabled={!giu.length} onClick={() => void xuat()}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : 'Xuất'}</button>
+              <button className="nut xuat" disabled={!duAn.chuoi.length} onClick={() => void xuat()}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : 'Xuất'}</button>
             </>
           )}
         </div>

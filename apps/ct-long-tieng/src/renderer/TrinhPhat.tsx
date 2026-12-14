@@ -40,6 +40,7 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
   const [io, datIo] = useState<{ vao: number | null; ra: number | null }>({ vao: null, ra: null });
   const [moNguon, datMoNguon] = useState(() => localStorage.getItem('tp-mo-nguon') === '1');
   const [loiNguon, datLoiNguon] = useState<string | null>(null);
+  const [baoNguon, datBaoNguon] = useState<string | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   const goc = useRef<HTMLDivElement>(null);
   const viTriCho = useRef<{ t: number; phat: boolean } | null>(null);
@@ -62,7 +63,7 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
         datTiep(xem.viTri);
       }
     })();
-    void window.ctlt.docDuAn(mucId).then((r) => { if (!huy) datDuAn(r.duAn ? chuanHoaDuAn(r.duAn) : duAnMoi()); });
+    void window.ctlt.docDuAn(mucId).then((r) => { if (!huy) datDuAn(r.duAn ? chuanHoaDuAn(r.duAn, r.thoiLuong ?? 0) : duAnMoi(r.thoiLuong ?? 0)); });
     void window.ctlt.docPhuDe(mucId, 'vi').then((s) => { if (!huy) datPdVi(s ? docSrt(s) : []); });
     void window.ctlt.docPhuDe(mucId, 'goc').then((s) => { if (!huy) datPdGoc(s ? docSrt(s) : []); });
     return () => { huy = true; };
@@ -143,15 +144,30 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
   };
   useEffect(() => { localStorage.setItem('tp-mo-nguon', moNguon ? '1' : '0'); }, [moNguon]);
   /** Chạy một lệnh của lớp lệnh trên dự án của mục rồi lưu ngay (cùng lệnh với trình dựng / trợ lý AI). */
-  const chay = async (lenh: Lenh) => {
-    const goc0 = duAn ?? duAnMoi();
-    const r = apDung(goc0, lenh, dai || Infinity);
-    if (r.loi) { datLoiNguon(r.loi); return null; }
+  const chay = async (lenh: Lenh | Lenh[]) => {
+    let r: ReturnType<typeof apDung> = { duAn: duAn ?? duAnMoi(dai) };
+    for (const l of Array.isArray(lenh) ? lenh : [lenh]) {
+      r = apDung(r.duAn, l, dai || Infinity);
+      if (r.loi) { datLoiNguon(r.loi); return null; }
+    }
     datLoiNguon(null);
     datDuAn(r.duAn);
     const l = await window.ctlt.luuDuAn(mucId, r.duAn);
     if (!l.ok) datLoiNguon(l.loi ?? 'Không lưu được dự án.');
     return r;
+  };
+  /** `,` — đưa khúc vào–ra xuống cuối bản dựng. Bản dựng còn nguyên cả video ⇒ khúc này THAY nó (bắt đầu dựng từ khúc chọn). */
+  const themVaoBanDung = () => {
+    if (io.vao === null || io.ra === null) { datLoiNguon('Đặt điểm vào (I) và ra (O) trước khi thêm vào bản dựng.'); return; }
+    const a = Math.min(io.vao, io.ra);
+    const b = Math.max(io.vao, io.ra);
+    const ch = (duAn ?? duAnMoi(dai)).chuoi;
+    const nguyenVen = ch.length === 1 && !ch[0].nguon && ch[0].a < 0.05 && ch[0].b >= dai - 0.05;
+    const tong = ch.reduce((s, c) => s + c.b - c.a, 0);
+    void chay(nguyenVen ? [{ loai: 'chenDoan', a, b, t: tong }, { loai: 'xoaClip', id: ch[0].id }] : { loai: 'chenDoan', a, b, t: tong }).then((r) => {
+      if (r) { datLoiNguon(null); datBaoNguon(`Đã thêm ${dinhDangThoiLuong(b - a)} vào cuối bản dựng (${r.duAn.chuoi.length} clip).`); }
+    });
+    datIo({ vao: null, ra: null });
   };
   const luuDoan = () => {
     if (io.vao === null || io.ra === null) return;
@@ -176,7 +192,8 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
       else if (k === 'ArrowUp') datAmLuong((a) => Math.min(1, Math.round((a + 0.1) * 10) / 10));
       else if (k === 'ArrowDown') datAmLuong((a) => Math.max(0, Math.round((a - 0.1) * 10) / 10));
       else if ((k === 'm' || k === 'M') && e.shiftKey) datTatTieng((x) => !x);
-      else if (k === 'm' || k === 'M') { if (v) void chay({ loai: 'themDanhDau', t: v.currentTime }); }
+      else if (k === 'm' || k === 'M') { if (v) void chay({ loai: 'datMocNguon', t: v.currentTime, bat: !(duAn?.mocNguon ?? []).some((x) => Math.abs(x - v.currentTime) <= 0.25) }); }
+      else if (k === ',') themVaoBanDung();
       else if (k === 'i' || k === 'I') { if (v) { datIo((x) => ({ ...x, vao: v.currentTime })); datMoNguon(true); } }
       else if (k === 'o' || k === 'O') { if (v) { datIo((x) => ({ ...x, ra: v.currentTime })); datMoNguon(true); } }
       else if ((k === 'Enter') && io.vao !== null && io.ra !== null) luuDoan();
@@ -263,7 +280,7 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
         <aside className="bang-nguon" aria-label="Đoạn con">
           <div className="dau-nguon">
             <b>Đoạn con</b>
-            <span className="goi-y">Đặt điểm vào <kbd>I</kbd>, điểm ra <kbd>O</kbd>, rồi <kbd>↵</kbd> để lưu.</span>
+            <span className="goi-y">Đặt điểm vào <kbd>I</kbd>, điểm ra <kbd>O</kbd>, rồi <kbd>↵</kbd> để lưu, hoặc <kbd>,</kbd> để thêm thẳng vào cuối bản dựng.</span>
           </div>
           <div className="io-nguon so">
             <button className="nut nho" onClick={() => { const v = video.current; if (v) datIo({ ...io, vao: v.currentTime }); }}>Vào {io.vao !== null ? dinhDangThoiLuong(io.vao) : '—'}</button>
@@ -292,12 +309,13 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
               </div>
             ))}
           </div>
-          {!!duAn?.danhDau.length && <p className="goi-y" style={{ padding: '0 12px' }}>{duAn.danhDau.length} mốc (M) — hiện trên thanh tua và timeline trình dựng.</p>}
+          {!!duAn?.mocNguon.length && <p className="goi-y" style={{ padding: '0 12px' }}>{duAn.mocNguon.length} mốc (M) — hiện trên thanh tua. Nhấn M gần mốc cũ để bỏ.</p>}
+          {baoNguon && <p className="goi-y" style={{ padding: '0 12px', color: 'var(--nhan)' }}>{baoNguon}</p>}
         </aside>
       )}
 
       <div className="dieu-khien-tp">
-        <ThanhTua t={t} dai={dai} dem={dem} cau={coPhuDe ? pdVi : []} datViTri={datViTri} io={io} moc={duAn?.danhDau.map((x) => x.t) ?? []} doan={duAn?.doanCon ?? []} />
+        <ThanhTua t={t} dai={dai} dem={dem} cau={coPhuDe ? pdVi : []} datViTri={datViTri} io={io} moc={duAn?.mocNguon ?? []} doan={duAn?.doanCon ?? []} />
         <div className="hang-nut">
           <button className="nut nho vuong" onClick={phatDung} aria-label={dangPhat ? 'Dừng' : 'Phát'} data-goi-y="Phát / dừng (Space)">{dangPhat ? Icon.dung(15) : Icon.phat(15)}</button>
           <button className="nut trong nho vuong" onClick={() => tua(-10)} aria-label="Lùi 10 giây" data-goi-y="Lùi 10 s (←)">{Icon.lui10(18)}</button>
@@ -330,7 +348,7 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
           <button className="nut trong nho vuong" onClick={toanManHinh} aria-label="Toàn màn hình" data-goi-y="Toàn màn hình (F)">{Icon.toanManHinh(16)}</button>
         </div>
         <div className="phim-tat">
-          <kbd>Space</kbd> phát/dừng · <kbd>←</kbd><kbd>→</kbd> ±10 s (⇧ ±30 s) · <kbd>0</kbd>–<kbd>9</kbd> nhảy 0–90% · <kbd>V</kbd> đổi bản · <kbd>C</kbd>/<kbd>G</kbd> phụ đề · <kbd>I</kbd><kbd>O</kbd> điểm vào/ra · <kbd>↵</kbd> lưu đoạn · <kbd>M</kbd> mốc · <kbd>⇧M</kbd> tắt tiếng · <kbd>[</kbd><kbd>]</kbd> tốc độ · <kbd>F</kbd> toàn màn hình
+          <kbd>Space</kbd> phát/dừng · <kbd>←</kbd><kbd>→</kbd> ±10 s (⇧ ±30 s) · <kbd>0</kbd>–<kbd>9</kbd> nhảy 0–90% · <kbd>V</kbd> đổi bản · <kbd>C</kbd>/<kbd>G</kbd> phụ đề · <kbd>I</kbd><kbd>O</kbd> điểm vào/ra · <kbd>↵</kbd> lưu đoạn · <kbd>,</kbd> thêm vào bản dựng · <kbd>M</kbd> mốc · <kbd>⇧M</kbd> tắt tiếng · <kbd>[</kbd><kbd>]</kbd> tốc độ · <kbd>F</kbd> toàn màn hình
         </div>
       </div>
     </div>

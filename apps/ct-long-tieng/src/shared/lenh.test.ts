@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { duAnMoi } from './duAn';
 import { apDung, ghiLichSu, hoanTac, lamLai, lichSuMoi, MO_TA_LENH, thucHienLenh, type Lenh } from './lenh';
 
-const d0 = duAnMoi();
+const d0 = duAnMoi(100);
 
 describe('lệnh lớp phủ', () => {
   it('thêm chữ ⇒ id mới, chuẩn hoá, không sửa dự án cũ', () => {
@@ -40,20 +40,52 @@ describe('lệnh lớp phủ', () => {
 });
 
 describe('lệnh thời gian + cài đặt', () => {
-  it('cắt đầu/cuối, kẹp theo thời lượng, cuối ≥ thời lượng ⇒ null', () => {
-    expect(apDung(d0, { loai: 'catDauCuoi', dau: 5, cuoi: 50 }, 100).duAn).toMatchObject({ catDau: 5, catCuoi: 50 });
-    expect(apDung(d0, { loai: 'catDauCuoi', cuoi: 120 }, 100).duAn.catCuoi).toBeNull();
-    expect(apDung({ ...d0, catDau: 10 }, { loai: 'catDauCuoi', cuoi: 5 }, 100).loi).toBeTruthy();
+  const d1 = duAnMoi(100);
+  const khuc = (d: typeof d1) => d.chuoi.map((c) => [c.nguon, c.a, c.b]);
+  it('cắt đầu/cuối theo giây dựng; lớp phủ dồn theo', () => {
+    const x = apDung(apDung(d1, { loai: 'themChu', batDau: 10, ketThuc: 12 }).duAn, { loai: 'catDauCuoi', dau: 5, cuoi: 50 }, 100).duAn;
+    expect(khuc(x)).toEqual([['', 5, 50]]);
+    expect([x.lop[0].batDau, x.lop[0].ketThuc]).toEqual([5, 7]);
+    expect(apDung(d1, { loai: 'catDauCuoi', dau: 60, cuoi: 50 }, 100).loi).toBeTruthy();
   });
-  it('cắt bỏ rồi giữ lại một phần', () => {
-    const a = apDung(d0, { loai: 'catBoDoan', a: 20, b: 10 }, 100).duAn;
-    expect(a.catBo).toEqual([{ a: 10, b: 20 }]);
-    expect(apDung(a, { loai: 'giuLaiDoan', a: 12, b: 15 }).duAn.catBo).toEqual([{ a: 10, b: 12 }, { a: 15, b: 20 }]);
-    expect(apDung(a, { loai: 'datLaiCat' }).duAn.catBo).toEqual([]);
+  it('cắt bỏ khoảng giữa ⇒ hai clip, phần sau dồn lên; không xoá hết được', () => {
+    const x = apDung(d1, { loai: 'catBoDoan', a: 20, b: 10 }, 100).duAn;
+    expect(khuc(x)).toEqual([['', 0, 10], ['', 20, 100]]);
+    expect(apDung(d1, { loai: 'catBoDoan', a: 0, b: 100 }, 100).loi).toBeTruthy();
+    expect(khuc(apDung(x, { loai: 'datLaiCat' }, 100).duAn)).toEqual([['', 0, 100]]);
   });
-  it('tách tại t rồi xoá phần trước/sau', () => {
-    expect(apDung(d0, { loai: 'tachXoa', t: 7, phia: 'truoc' }, 100).duAn.catDau).toBe(7);
-    expect(apDung(d0, { loai: 'tachXoa', t: 7, phia: 'sau' }, 100).duAn.catCuoi).toBe(7);
+  it('tách tại t rồi xoá phần trước/sau; tách clip (S)', () => {
+    expect(khuc(apDung(d1, { loai: 'tachXoa', t: 7, phia: 'truoc' }, 100).duAn)).toEqual([['', 7, 100]]);
+    expect(khuc(apDung(d1, { loai: 'tachXoa', t: 7, phia: 'sau' }, 100).duAn)).toEqual([['', 0, 7]]);
+    const r = apDung(d1, { loai: 'catTai', t: 30 }, 100).duAn;
+    expect(khuc(r)).toEqual([['', 0, 30], ['', 30, 100]]);
+    expect(r.chuoi[0].id).not.toBe(r.chuoi[1].id);
+    expect(apDung(r, { loai: 'catTai', t: 30.01 }, 100).loi).toBeTruthy();
+  });
+  it('chèn (dồn) / ghi đè đoạn của nguồn khác; lớp phủ sau điểm chèn dời theo', () => {
+    const co = apDung(d1, { loai: 'themChu', batDau: 50, ketThuc: 52 }).duAn;
+    const c = apDung(co, { loai: 'chenDoan', nguon: 'Clip dọc', a: 2, b: 7, t: 40 }, 100);
+    expect(khuc(c.duAn)).toEqual([['', 0, 40], ['Clip dọc', 2, 7], ['', 40, 100]]);
+    expect(c.duAn.lop[0].batDau).toBe(55);
+    const g = apDung(co, { loai: 'chenDoan', nguon: 'Clip dọc', a: 2, b: 7, t: 40, cheDo: 'ghiDe' }, 100).duAn;
+    expect(khuc(g)).toEqual([['', 0, 40], ['Clip dọc', 2, 7], ['', 45, 100]]);
+    expect(g.lop[0].batDau).toBe(50);
+    expect(khuc(apDung(d1, { loai: 'chenDoan', nguon: 'X', a: 0, b: 3 }, 100).duAn).slice(-1)).toEqual([['X', 0, 3]]);
+    expect(apDung(d1, { loai: 'chenDoan', nguon: '../x', a: 0, b: 3 }, 100).loi).toBeTruthy();
+  });
+  it('kéo mép clip (ripple), đổi thứ tự, xoá clip, âm lượng clip', () => {
+    let x = apDung(d1, { loai: 'catTai', t: 30 }, 100).duAn;
+    x = apDung(x, { loai: 'themChu', batDau: 60, ketThuc: 62 }).duAn;
+    const [c1, c2] = x.chuoi;
+    const y = apDung(x, { loai: 'suaClip', id: c1.id, b: 20 }, 100).duAn;
+    expect(khuc(y)).toEqual([['', 0, 20], ['', 30, 100]]);
+    expect(y.lop[0].batDau).toBe(50);
+    expect(khuc(apDung(x, { loai: 'doiThuTuClip', id: c2.id, viTri: 0 }).duAn)).toEqual([['', 30, 100], ['', 0, 30]]);
+    const z = apDung(x, { loai: 'xoaClip', id: c1.id }, 100).duAn;
+    expect(khuc(z)).toEqual([['', 30, 100]]);
+    expect(z.lop[0].batDau).toBe(30);
+    expect(apDung(z, { loai: 'xoaClip', id: c2.id }).loi).toBeTruthy();
+    expect(apDung(x, { loai: 'suaClip', id: c1.id, amLuong: 5, tat: true }).duAn.chuoi[0]).toMatchObject({ amLuong: 2, tat: true });
   });
   it('âm thanh / khung / phụ đề đi qua chuẩn hoá', () => {
     expect(apDung(d0, { loai: 'datAmThanh', amLuong: 5 }).duAn.amThanh).toEqual({ ranh: 'vi', amLuong: 2 });
@@ -63,7 +95,7 @@ describe('lệnh thời gian + cài đặt', () => {
   });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(24);
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(30);
   });
 });
 
@@ -85,9 +117,13 @@ describe('đoạn con (màn xem nguồn)', () => {
     expect(r.duAn.doanCon[0]).toMatchObject({ a: 25, b: 40, ten: 'Đoạn 1', sao: 0 });
     let d = apDung(r.duAn, { loai: 'suaDoanCon', id: 'd1', sao: 9, ten: 'Cảnh biển' }).duAn;
     expect(d.doanCon[0]).toMatchObject({ sao: 5, ten: 'Cảnh biển' });
-    d = { ...d, catBo: [{ a: 5, b: 8 }, { a: 30, b: 32 }] };
     r = apDung(d, { loai: 'dungDoanCon', id: 'd1' }, 100);
-    expect(r.duAn).toMatchObject({ catDau: 25, catCuoi: 40, catBo: [{ a: 30, b: 32 }] });
+    expect(r.duAn.chuoi.map((c) => [c.a, c.b])).toEqual([[25, 40]]);
+    const ch = apDung({ ...d, chuoi: duAnMoi(100).chuoi }, { loai: 'chenDoanCon', id: 'd1', t: 0 }, 100).duAn;
+    expect(ch.chuoi.map((c) => [c.a, c.b])).toEqual([[25, 40], [0, 100]]);
+    const m = apDung(apDung(d, { loai: 'datMocNguon', t: 12 }, 100).duAn, { loai: 'datMocNguon', t: 3 }, 100).duAn;
+    expect(m.mocNguon).toEqual([3, 12]);
+    expect(apDung(m, { loai: 'datMocNguon', t: 12.1, bat: false }, 100).duAn.mocNguon).toEqual([3]);
     expect(apDung(r.duAn, { loai: 'xoaDoanCon', id: 'd1' }).duAn.doanCon).toEqual([]);
     expect(apDung(d0, { loai: 'themDoanCon', a: 3, b: 3.05 }, 100).loi).toBeTruthy();
   });
@@ -100,10 +136,10 @@ describe('lịch sử', () => {
     ls = thucHienLenh(ls, { loai: 'catDauCuoi', dau: 3 }, 100, null, 10).ls;
     expect(ls.truoc).toHaveLength(2);
     ls = hoanTac(ls);
-    expect(ls.hienTai.catDau).toBe(0);
+    expect(ls.hienTai.chuoi[0].a).toBe(0);
     expect(ls.hienTai.lop).toHaveLength(1);
     ls = lamLai(ls);
-    expect(ls.hienTai.catDau).toBe(3);
+    expect(ls.hienTai.chuoi[0].a).toBe(3);
     ls = hoanTac(hoanTac(ls));
     expect(ls.hienTai).toBe(d0);
     expect(hoanTac(ls)).toBe(ls);
@@ -118,7 +154,7 @@ describe('lịch sử', () => {
     expect(ls.truoc).toHaveLength(2);
     ls = hoanTac(ls);
     expect(ls.sau).toHaveLength(1);
-    ls = ghiLichSu(ls, { ...ls.hienTai, catDau: 1 }, null, 6000);
+    ls = ghiLichSu(ls, { ...ls.hienTai, mocNguon: [1] }, null, 6000);
     expect(ls.sau).toHaveLength(0);
   });
   it('lệnh lỗi không ghi lịch sử', () => {

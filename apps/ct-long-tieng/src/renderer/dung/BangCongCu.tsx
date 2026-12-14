@@ -1,12 +1,12 @@
 /**
  * Cột công cụ bên trái trình dựng: ray biểu tượng + nội dung từng công cụ. Mọi nút chỉ phát LỆNH (`thucHien`).
  */
-import type { ReactNode } from 'react';
-import { FONT_CHU, NHAN_DAN, tongDai, type Doan, type DuAn, type KieuHinh, type KhungXuat } from '../../shared/duAn';
+import { useEffect, useState, type ReactNode } from 'react';
+import { FONT_CHU, NHAN_DAN, type DuAn, type KieuHinh, type KhungXuat } from '../../shared/duAn';
 import type { MucThuVien } from '../../shared/ipc';
 import type { Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
-import { tgChinhXac, type ThucHien } from './TrinhDung';
+import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 
 export type TabCongCu =
   | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'dieu-chinh'
@@ -14,12 +14,12 @@ export type TabCongCu =
 
 /** Ray công cụ kiểu CapCut. `sapCo` = chỗ đã chừa cho đợt sau (bấm vào thấy kế hoạch, không phải nút chết). */
 const RAY: Array<{ k: TabCongCu; ten: string; ic: (s?: number) => ReactNode; mo: string; sapCo?: boolean }> = [
-  { k: 'media', ten: 'Media', ic: Icon.anh, mo: 'Chèn logo, ảnh từ máy lên video' },
+  { k: 'media', ten: 'Media', ic: Icon.anh, mo: 'Video trong thư viện + đoạn con để chèn vào timeline (phím , chèn · . ghi đè), logo/ảnh' },
   { k: 'am-thanh', ten: 'Âm thanh', ic: Icon.loa, mo: 'Chọn rãnh tiếng và âm lượng' },
   { k: 'chu', ten: 'Chữ', ic: Icon.chu, mo: 'Chèn chữ có sẵn kiểu — phím T' },
   { k: 'sticker', ten: 'Sticker', ic: Icon.nhan, mo: 'Nhãn dán emoji và hình trang trí (khung, mũi tên…)' },
   { k: 'phu-de', ten: 'Phụ đề', ic: Icon.phuDe, mo: 'Đốt phụ đề Việt / gốc / song ngữ vào hình' },
-  { k: 'cat', ten: 'Cắt', ic: Icon.keo, mo: 'Cắt đầu/cuối và cắt bỏ đoạn — phím I, O, X, Q, W' },
+  { k: 'cat', ten: 'Cắt', ic: Icon.keo, mo: 'Tách clip (S), cắt đầu/cuối, cắt bỏ đoạn — phím S, I, O, X, Q, W' },
   { k: 'khung', ten: 'Khung', ic: Icon.khung, mo: 'Khung xuất 16:9 YouTube, 9:16 TikTok/Reels, 1:1' },
   { k: 'bia', ten: 'Ảnh bìa', ic: Icon.bia, mo: 'Chọn khung hình làm ảnh bìa nhúng vào mp4' },
   { k: 'hieu-ung', ten: 'Hiệu ứng', ic: Icon.hieuUng, mo: 'Glitch, zoom, rung, flash… (đợt sau)', sapCo: true },
@@ -67,7 +67,9 @@ const KHUNG: Array<[KhungXuat, string, string]> = [
 export function BangCongCu(p: {
   tab: TabCongCu; datTab: (t: TabCongCu) => void; duAn: DuAn; m: MucThuVien; t: number;
   io: { vao: number | null; ra: number | null }; datIo: (x: { vao: number | null; ra: number | null }) => void;
-  giu: Doan[]; thoiLuong: number; coPhuDe: boolean; coPhuDeVi: boolean; coPhuDeGoc: boolean;
+  tong: number; thoiLuong: number; coPhuDe: boolean;
+  mucs: Map<string, MucThuVien>; chonNguon: ChonNguon | null; datChonNguon: (x: ChonNguon | null) => void;
+  datNguonVao: (cheDo: 'chen' | 'ghiDe' | 'cuoi', nguon?: ChonNguon | null) => void; lamMoiMucs: () => Promise<void>; coPhuDeVi: boolean; coPhuDeGoc: boolean;
   thucHien: ThucHien; datChon: (id: string | null) => void; mucId: string;
   themAnhVaoKho: (tep: string, img: HTMLImageElement) => void; baoToast: (m: string) => void;
 }) {
@@ -88,9 +90,9 @@ export function BangCongCu(p: {
   );
 }
 
-function NoiDung({ tab, duAn, m, t, io, datIo, giu, thoiLuong, coPhuDe, coPhuDeVi, coPhuDeGoc, thucHien, datChon, mucId, themAnhVaoKho, baoToast }: Parameters<typeof BangCongCu>[0]) {
+function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon, datChonNguon, datNguonVao, lamMoiMucs, coPhuDe, coPhuDeVi, coPhuDeGoc, thucHien, datChon, mucId, themAnhVaoKho, baoToast }: Parameters<typeof BangCongCu>[0]) {
   const chon = (r: { idMoi?: string }) => { if (r.idMoi) datChon(r.idMoi); };
-  const den = Math.min(thoiLuong || t + 5, t + 5);
+  const den = Math.min(tong || t + 5, t + 5);
 
   if (tab === 'chu') {
     return (
@@ -118,13 +120,54 @@ function NoiDung({ tab, duAn, m, t, io, datIo, giu, thoiLuong, coPhuDe, coPhuDeV
       const img = new Image();
       img.onload = () => {
         themAnhVaoKho(r.tep!, img);
-        chon(thucHien({ loai: 'themAnh', tep: r.tep!, tiLe: img.naturalWidth / Math.max(1, img.naturalHeight), batDau: duAn.lop.length ? t : 0, ketThuc: duAn.lop.length ? den : thoiLuong || den }));
+        chon(thucHien({ loai: 'themAnh', tep: r.tep!, tiLe: img.naturalWidth / Math.max(1, img.naturalHeight), batDau: duAn.lop.length ? t : 0, ketThuc: duAn.lop.length ? den : tong || den }));
       };
       img.src = r.url;
     };
     const daCo = duAn.lop.filter((l) => l.loai === 'anh');
+    const video = [...mucs.values()].filter((x) => (x.vi || x.viGoc) && x.thoiLuong);
+    const la = (x: ChonNguon) => chonNguon?.loai === x.loai && chonNguon.id === x.id;
     return (
       <>
+        <h3>Đưa vào timeline</h3>
+        <div className="khoi">
+          <span className="goi-y">Bấm chọn một mục rồi: <kbd>,</kbd> chèn tại đầu phát (phần sau dồn ra) · <kbd>.</kbd> ghi đè từ đầu phát · hoặc nút “Thêm cuối”.</span>
+          {duAn.doanCon.length > 0 && (
+            <>
+              <h4 className="nhan-nho">Đoạn con của video này</h4>
+              <div className="ds-nguon">
+                {duAn.doanCon.map((d) => {
+                  const x: ChonNguon = { loai: 'doan', id: d.id };
+                  return (
+                    <div key={d.id} className="dong-nguon" aria-selected={la(x)} onClick={() => datChonNguon(x)} onDoubleClick={() => datNguonVao('cuoi', x)} data-goi-y="Nhấp đúp để thêm vào cuối bản dựng">
+                      <span className="sao">{'★'.repeat(d.sao) || '☆'}</span>
+                      <span className="ten">{d.ten}</span>
+                      <small className="so">{tgChinhXac(d.b - d.a)}</small>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+          <h4 className="nhan-nho">Video trong thư viện <button className="nut trong nho" style={{ marginLeft: 'auto' }} onClick={() => void lamMoiMucs()} aria-label="Tải lại danh sách">{Icon.thuLai(12)}</button></h4>
+          <div className="ds-nguon">
+            {video.map((v) => {
+              const x: ChonNguon = { loai: 'muc', id: v.id };
+              return (
+                <div key={v.id} className="dong-nguon" aria-selected={la(x)} onClick={() => datChonNguon(x)} onDoubleClick={() => datNguonVao('cuoi', x)} data-goi-y={`${v.tieuDe} — nhấp đúp để thêm vào cuối`}>
+                  <AnhNho mucId={v.id} />
+                  <span className="ten">{v.id === m.id ? `${v.tieuDe} (video này)` : v.tieuDe}</span>
+                  <small className="so">{tgChinhXac(v.thoiLuong ?? 0)}</small>
+                </div>
+              );
+            })}
+          </div>
+          <div className="hang" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <button className="nut nho" disabled={!chonNguon} onClick={() => datNguonVao('chen')} data-goi-y="Chèn tại đầu phát (,)">Chèn</button>
+            <button className="nut nho" disabled={!chonNguon} onClick={() => datNguonVao('ghiDe')} data-goi-y="Ghi đè từ đầu phát (.)">Ghi đè</button>
+            <button className="nut chinh nho" disabled={!chonNguon} onClick={() => datNguonVao('cuoi')}>Thêm cuối</button>
+          </div>
+        </div>
         <h3>Logo / ảnh</h3>
         <div className="khoi">
           <button className="nut chinh" onClick={() => void chonAnh()}>{Icon.them(14)} Chọn ảnh từ máy…</button>
@@ -141,7 +184,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, giu, thoiLuong, coPhuDe, coPhuDeV
         <h3>Nhãn dán</h3>
         <div className="khoi">
           <div className="luoi-nhan">
-            {NHAN_DAN.map((k) => <button key={k} onClick={() => chon(thucHien({ loai: 'themNhan', kyTu: k, batDau: t, ketThuc: Math.min(thoiLuong || t + 3, t + 3) }))} aria-label={`Nhãn ${k}`}>{k}</button>)}
+            {NHAN_DAN.map((k) => <button key={k} onClick={() => chon(thucHien({ loai: 'themNhan', kyTu: k, batDau: t, ketThuc: Math.min(tong || t + 3, t + 3) }))} aria-label={`Nhãn ${k}`}>{k}</button>)}
           </div>
         </div>
         <h3>Hình trang trí</h3>
@@ -226,17 +269,18 @@ function NoiDung({ tab, duAn, m, t, io, datIo, giu, thoiLuong, coPhuDe, coPhuDeV
   }
 
   if (tab === 'cat') {
-    const cuoi = duAn.catCuoi ?? thoiLuong;
+    const ch = duAn.chuoi;
+    const nguyenVen = ch.length === 1 && !ch[0].nguon && ch[0].a === 0 && Math.abs(ch[0].b - thoiLuong) < 0.05;
     return (
       <>
         <h3>Cắt</h3>
         <div className="khoi">
           <div className="thuoc-tinh" style={{ padding: 0 }}>
-            <label>Bắt đầu</label><span className="so">{tgChinhXac(duAn.catDau)}</span>
-            <label>Kết thúc</label><span className="so">{tgChinhXac(cuoi)}</span>
-            <label>Bản dựng dài</label><span className="so">{tgChinhXac(tongDai(giu))}</span>
+            <label>Bản dựng dài</label><span className="so">{tgChinhXac(tong)}</span>
+            <label>Số clip</label><span className="so">{ch.length}</span>
           </div>
-          <div className="hang" style={{ display: 'flex', gap: 6 }}>
+          <div className="hang" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+            <button className="nut nho" data-goi-y="Tách clip tại đầu phát (S hoặc ⌘B)" onClick={() => thucHien({ loai: 'catTai', t })}>{Icon.keo(13)} Tách tại đây</button>
             <button className="nut nho" data-goi-y="Bỏ phần trước đầu phát (Q)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'truoc' })}>Bắt đầu từ đây</button>
             <button className="nut nho" data-goi-y="Bỏ phần sau đầu phát (W)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'sau' })}>Kết thúc ở đây</button>
           </div>
@@ -246,16 +290,6 @@ function NoiDung({ tab, duAn, m, t, io, datIo, giu, thoiLuong, coPhuDe, coPhuDeV
             <button className="nut nho" onClick={() => datIo({ ...io, ra: t })} data-goi-y="Điểm ra (O)">Ra {io.ra !== null ? tgChinhXac(io.ra) : '—'}</button>
           </div>
           <button className="nut nguy nho" disabled={io.vao === null || io.ra === null} onClick={() => { thucHien({ loai: 'catBoDoan', a: io.vao!, b: io.ra! }); datIo({ vao: null, ra: null }); }}>{Icon.keo(13)} Cắt bỏ đoạn vào–ra (X)</button>
-          {duAn.catBo.length > 0 && (
-            <div className="ds-ban-xuat">
-              {duAn.catBo.map((c) => (
-                <div key={`${c.a}-${c.b}`} className="dong-ban">
-                  <span className="so">{tgChinhXac(c.a)} – {tgChinhXac(c.b)}</span>
-                  <button className="nut trong nho" onClick={() => thucHien({ loai: 'giuLaiDoan', a: c.a, b: c.b })}>Khôi phục</button>
-                </div>
-              ))}
-            </div>
-          )}
           {duAn.doanCon.length > 0 && (
             <>
               <h3 style={{ padding: '6px 0 0' }}>Đoạn con đã lưu</h3>
@@ -264,14 +298,15 @@ function NoiDung({ tab, duAn, m, t, io, datIo, giu, thoiLuong, coPhuDe, coPhuDeV
                   <div key={d.id} className="dong-ban">
                     <span data-goi-y={d.ten}>{'★'.repeat(d.sao)}{d.sao ? ' ' : ''}{d.ten}</span>
                     <small className="so goi-y">{tgChinhXac(d.a)}–{tgChinhXac(d.b)}</small>
-                    <button className="nut trong nho" data-goi-y="Bản dựng = đúng đoạn này" onClick={() => thucHien({ loai: 'dungDoanCon', id: d.id })}>Dùng</button>
+                    <button className="nut trong nho" data-goi-y="Chèn đoạn này vào đầu phát" onClick={() => thucHien({ loai: 'chenDoanCon', id: d.id, t })}>Chèn</button>
+                    <button className="nut trong nho" data-goi-y="Bản dựng = đúng đoạn này" onClick={() => thucHien({ loai: 'dungDoanCon', id: d.id })}>Chỉ dùng</button>
                   </div>
                 ))}
               </div>
             </>
           )}
-          <button className="nut trong nho" disabled={!duAn.catBo.length && !duAn.catDau && duAn.catCuoi === null} onClick={() => thucHien({ loai: 'datLaiCat' })}>{Icon.thuLai(13)} Dùng lại toàn bộ video</button>
-          <span className="goi-y">Video gốc không bao giờ bị sửa — cắt chỉ áp vào bản xuất. Kéo mép trắng của rãnh video trên timeline cũng cắt được đầu/cuối.</span>
+          <button className="nut trong nho" disabled={nguyenVen} onClick={() => thucHien({ loai: 'datLaiCat' })}>{Icon.thuLai(13)} Dùng lại toàn bộ video</button>
+          <span className="goi-y">Video gốc không bao giờ bị sửa — cắt chỉ áp vào bản xuất. Trên timeline: kéo mép một clip để cắt, kéo thân để đổi chỗ, ⌫ xoá clip đang chọn (phần sau dồn lên).</span>
         </div>
       </>
     );
@@ -342,6 +377,12 @@ function NoiDung({ tab, duAn, m, t, io, datIo, giu, thoiLuong, coPhuDe, coPhuDeV
       </div>
     </>
   );
+}
+
+function AnhNho({ mucId }: { mucId: string }) {
+  const [url, datUrl] = useState<string | null>(null);
+  useEffect(() => { let huy = false; void window.ctlt.anhNho(mucId).then((u) => { if (!huy) datUrl(u); }); return () => { huy = true; }; }, [mucId]);
+  return url ? <img src={url} alt="" /> : <span className="o-anh" />;
 }
 
 export function CongTac({ bat, doi, nhan }: { bat: boolean; doi: (b: boolean) => void; nhan: string }) {

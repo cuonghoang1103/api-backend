@@ -1,28 +1,36 @@
 /**
  * Dựng đối số ffmpeg cho bản xuất — hàm thuần, có test. Main chỉ việc chạy.
  *
- * Đồ thị lọc:
- *   [video] scale → (overlay luồng ảnh phủ từ concat demuxer, thời gian NGUỒN) → split → trim từng đoạn giữ
- *   [âm]    volume → asplit → atrim từng đoạn giữ
- *   → concat (n đoạn) → format=yuv420p
- * `-ss <bu>` trước mọi đầu vào để khỏi giải mã cả phần đầu video khi chỉ giữ đoạn sau; mọi mốc trừ đi `bu`.
+ * Mỗi clip của rãnh video chính là MỘT đầu vào `-ss a -t dài -i tệp` (tua nhanh, chỉ giải mã phần dùng):
+ *   [i:v] đưa vào khung (giãn / cắt vùng / nền mờ) → fps chung → yuv420p          ⇒ [v_i]
+ *   [i:a] 48 kHz stereo → âm lượng clip → đệm/xén đúng độ dài   (không tiếng ⇒ im lặng) ⇒ [a_i]
+ *   concat n clip ⇒ [vc][ac] → overlay luồng ảnh phủ (thời gian DỰNG, concat demuxer) → yuv420p
  */
-import type { Doan } from './duAn';
+export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number } | { kieu: 'nen-mo' };
+
+export interface ClipXuat {
+  tep: string;
+  /** Khúc dùng (giây nguồn). */
+  a: number;
+  b: number;
+  /** Nguồn có luồng tiếng không. */
+  coAm: boolean;
+  /** Âm lượng cuối cùng của clip (chung × riêng), 0 = tắt. */
+  amLuong: number;
+  /** Cách đưa nguồn này vào khung ra (mỗi clip có thể khác tỉ lệ). */
+  vua: VuaKhung;
+}
 
 export interface ThamSoXuat {
-  video: string;
-  /** Tệp lấy âm thanh (có thể chính là `video`); null = bản xuất không tiếng. */
-  amThanh: string | null;
-  amLuong: number;
-  /** Đoạn NGUỒN giữ lại (đã gộp, tăng dần). */
-  giu: Doan[];
+  clip: ClipXuat[];
   rong: number;
   cao: number;
-  /** Cách đưa nguồn vào khung ra: co giãn thẳng (cùng tỉ lệ), cắt một vùng, hoặc thu vừa trên nền mờ. */
-  vua: { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number } | { kieu: 'nen-mo' };
-  /** Danh sách concat của luồng ảnh phủ (bắt đầu tại giu[0].a); null = không phủ gì. */
+  fps: number;
+  /** false = bản xuất không tiếng. */
+  coTieng: boolean;
+  /** Danh sách concat của luồng ảnh phủ (bắt đầu tại T = 0); null = không phủ gì. */
   dsPhu: string | null;
-  /** Phụ đề mềm kèm theo (đã đổi thời gian theo bản xuất). */
+  /** Phụ đề mềm kèm theo (thời gian dựng). */
   phuDeMem: Array<{ duongDan: string; ngonNgu: string; ten: string }>;
   maHoa: 'h264_videotoolbox' | 'libx264';
   chatLuong: '720p' | '1080p';
@@ -31,58 +39,50 @@ export interface ThamSoXuat {
 
 const s3 = (n: number) => String(Math.round(n * 1000) / 1000);
 
+/** Chuỗi lọc đưa một luồng hình `vao` vào khung W×H theo `vua`, kết thúc ở nhãn `ra`. */
+function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: string, hau: string): string[] {
+  if (vua.kieu === 'cat') return [`${vao}crop=${vua.rong}:${vua.cao}:${vua.x}:${vua.y},scale=${W}:${H}:flags=lanczos,setsar=1,${hau}${ra}`];
+  if (vua.kieu === 'nen-mo') {
+    const k = ra.slice(1, -1);
+    return [
+      `${vao}split=2[${k}m0][${k}r0]`,
+      `[${k}m0]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=24:2,eq=brightness=-0.08[${k}m]`,
+      `[${k}r0]scale=${W}:${H}:force_original_aspect_ratio=decrease:flags=lanczos[${k}r]`,
+      `[${k}m][${k}r]overlay=(W-w)/2:(H-h)/2,setsar=1,${hau}${ra}`,
+    ];
+  }
+  return [`${vao}scale=${W}:${H}:flags=lanczos,setsar=1,${hau}${ra}`];
+}
+
 export function dungLenhXuat(t: ThamSoXuat): string[] {
-  if (!t.giu.length) throw new Error('Không còn đoạn nào để xuất — kiểm lại cắt đầu/cuối và các đoạn cắt bỏ.');
-  const bu = Math.max(0, t.giu[0].a);
+  if (!t.clip.length) throw new Error('Không còn đoạn nào để xuất — rãnh video chính đang trống.');
   const args: string[] = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-progress', 'pipe:1', '-nostats'];
-  args.push('-ss', s3(bu), '-i', t.video);
-  let iAm = -1;
-  if (t.amThanh) {
-    if (t.amThanh === t.video) iAm = 0;
-    else { args.push('-ss', s3(bu), '-i', t.amThanh); iAm = 1; }
-  }
-  let iPhu = -1;
-  if (t.dsPhu) {
-    iPhu = iAm === 1 ? 2 : 1;
-    args.push('-f', 'concat', '-safe', '0', '-i', t.dsPhu);
-  }
-  const iSrt0 = 1 + (iAm === 1 ? 1 : 0) + (iPhu >= 0 ? 1 : 0);
+  for (const c of t.clip) args.push('-ss', s3(c.a), '-t', s3(c.b - c.a), '-i', c.tep);
+  const n = t.clip.length;
+  const iPhu = t.dsPhu ? n : -1;
+  if (t.dsPhu) args.push('-f', 'concat', '-safe', '0', '-i', t.dsPhu);
+  const iSrt0 = n + (t.dsPhu ? 1 : 0);
   for (const p of t.phuDeMem) args.push('-i', p.duongDan);
 
-  const n = t.giu.length;
-  const loc: string[] = [];
   const W = t.rong;
   const H = t.cao;
-  if (t.vua.kieu === 'cat') {
-    loc.push(`[0:v]crop=${t.vua.rong}:${t.vua.cao}:${t.vua.x}:${t.vua.y},scale=${W}:${H}:flags=lanczos,setsar=1[nen]`);
-  } else if (t.vua.kieu === 'nen-mo') {
-    loc.push(`[0:v]split=2[mo0][ro0]`);
-    loc.push(`[mo0]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=24:2,eq=brightness=-0.08[mo]`);
-    loc.push(`[ro0]scale=${W}:${H}:force_original_aspect_ratio=decrease:flags=lanczos[ro]`);
-    loc.push(`[mo][ro]overlay=(W-w)/2:(H-h)/2,setsar=1[nen]`);
-  } else {
-    loc.push(`[0:v]scale=${W}:${H}:flags=lanczos,setsar=1[nen]`);
-  }
-  let vao = '[nen]';
-  if (iPhu >= 0) {
-    loc.push(`[${iPhu}:v]format=rgba,scale=${t.rong}:${t.cao}[phu]`);
-    loc.push(`[nen][phu]overlay=0:0:eof_action=pass:format=auto[ghep]`);
-    vao = '[ghep]';
-  }
-  if (n > 1) loc.push(`${vao}split=${n}${t.giu.map((_, i) => `[v${i}]`).join('')}`);
-  t.giu.forEach((d, i) => {
-    loc.push(`${n > 1 ? `[v${i}]` : vao}trim=start=${s3(d.a - bu)}:end=${s3(d.b - bu)},setpts=PTS-STARTPTS[tv${i}]`);
+  const loc: string[] = [];
+  t.clip.forEach((c, i) => {
+    const dai = s3(c.b - c.a);
+    loc.push(...locVua(`[${i}:v]`, c.vua, W, H, `[v${i}]`, `fps=${t.fps},format=yuv420p,trim=duration=${dai},setpts=PTS-STARTPTS`));
+    if (t.coTieng) {
+      if (c.coAm && c.amLuong > 0) loc.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${s3(c.amLuong)},apad,atrim=duration=${dai},asetpts=PTS-STARTPTS[a${i}]`);
+      else loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${dai}[a${i}]`);
+    }
   });
-  if (iAm >= 0) {
-    loc.push(`[${iAm}:a]volume=${s3(t.amLuong)},aresample=async=1${n > 1 ? `,asplit=${n}${t.giu.map((_, i) => `[a${i}]`).join('')}` : '[a0]'}`);
-    t.giu.forEach((d, i) => loc.push(`[a${i}]atrim=start=${s3(d.a - bu)}:end=${s3(d.b - bu)},asetpts=PTS-STARTPTS[ta${i}]`));
-  }
-  const vaoConcat = t.giu.map((_, i) => `[tv${i}]${iAm >= 0 ? `[ta${i}]` : ''}`).join('');
-  loc.push(`${vaoConcat}concat=n=${n}:v=1:a=${iAm >= 0 ? 1 : 0}[vc]${iAm >= 0 ? '[ac]' : ''}`);
-  loc.push('[vc]format=yuv420p[vra]');
+  loc.push(`${t.clip.map((_, i) => `[v${i}]${t.coTieng ? `[a${i}]` : ''}`).join('')}concat=n=${n}:v=1:a=${t.coTieng ? 1 : 0}[vc]${t.coTieng ? '[ac]' : ''}`);
+  if (iPhu >= 0) {
+    loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H}[phu]`);
+    loc.push(`[vc][phu]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vra]`);
+  } else loc.push('[vc]format=yuv420p[vra]');
   args.push('-filter_complex', loc.join(';'));
   args.push('-map', '[vra]');
-  if (iAm >= 0) args.push('-map', '[ac]');
+  if (t.coTieng) args.push('-map', '[ac]');
   t.phuDeMem.forEach((_, i) => args.push('-map', `${iSrt0 + i}:s`));
 
   if (t.maHoa === 'h264_videotoolbox') {
@@ -90,7 +90,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   } else {
     args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', t.chatLuong === '720p' ? '21' : '19');
   }
-  if (iAm >= 0) args.push('-c:a', 'aac', '-b:a', '192k');
+  if (t.coTieng) args.push('-c:a', 'aac', '-b:a', '192k');
   if (t.phuDeMem.length) {
     args.push('-c:s', 'mov_text');
     t.phuDeMem.forEach((p, i) => args.push(`-metadata:s:s:${i}`, `language=${p.ngonNgu}`, `-metadata:s:s:${i}`, `title=${p.ten}`));

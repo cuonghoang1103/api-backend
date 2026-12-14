@@ -491,13 +491,39 @@ kbd { font: 600 10.5px var(--font); padding: 0 4px; border: 1px solid currentCol
 .khoi-tl.hinh, .khoi-tl.nhan { background: color-mix(in srgb, var(--clip-hinh) 40%, var(--mat)); }
 .khoi-tl[aria-selected='true'] { border-color: #fff; box-shadow: 0 0 0 1px var(--nhan); }
 .khoi-tl.an { opacity: 0.4; }
-.khoi-video { position: absolute; top: 4px; bottom: 4px; border-radius: 4px; background: color-mix(in srgb, var(--clip-video) 70%, var(--mat)); }
-.khoi-video .mep { position: absolute; top: 0; bottom: 0; width: 8px; background: rgba(255, 255, 255, 0.85); cursor: ew-resize; border-radius: 3px; }
-.khoi-video .mep.trai { left: 0; }
-.khoi-video .mep.phai { right: 0; }
-.vung-cat { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(-45deg, var(--do-nen) 0 6px, rgba(255, 107, 116, 0.32) 6px 8px); border-left: 1px solid var(--do); border-right: 1px solid var(--do); cursor: pointer; }
-.vung-cat:hover { background-color: rgba(255, 107, 116, 0.2); }
-.ngoai-cat { position: absolute; top: 0; bottom: 0; background: rgba(0, 0, 0, 0.55); pointer-events: none; }
+.ranh-video { background: color-mix(in srgb, var(--nen-sau) 60%, transparent) !important; }
+.khoi-clip {
+  position: absolute; top: 3px; bottom: 3px; border-radius: 5px; overflow: hidden; cursor: grab;
+  background: color-mix(in srgb, var(--clip-video) 55%, var(--mat)); border: 1px solid color-mix(in srgb, var(--clip-video) 80%, #000);
+}
+.khoi-clip.khac { background: color-mix(in srgb, var(--clip-anh) 45%, var(--mat)); border-color: color-mix(in srgb, var(--clip-anh) 80%, #000); }
+.khoi-clip[aria-selected='true'] { border-color: #fff; box-shadow: 0 0 0 1px var(--nhan); z-index: 1; }
+.khoi-clip.dang-keo { opacity: 0.55; cursor: grabbing; }
+.khoi-clip .dai-anh { position: absolute; inset: 0; pointer-events: none; }
+.khoi-clip .o-dai { position: absolute; top: 0; background-repeat: no-repeat; opacity: 0.92; }
+.khoi-clip .ten-clip {
+  position: absolute; left: 6px; bottom: 2px; max-width: calc(100% - 14px); font-size: 10.5px; color: #fff; pointer-events: none;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 1px 2px #000, 0 0 3px #000;
+}
+.khoi-clip .mep { position: absolute; top: 0; bottom: 0; width: 7px; cursor: ew-resize; z-index: 1; }
+.khoi-clip .mep.trai { left: 0; }
+.khoi-clip .mep.phai { right: 0; }
+.khoi-clip:hover .mep, .khoi-clip[aria-selected='true'] .mep { background: rgba(255, 255, 255, 0.8); }
+.cho-tha { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--vang, #f5b94f); border-radius: 2px; z-index: 5; pointer-events: none; }
+.cho-noi { position: absolute; bottom: 0; width: 1px; background: rgba(255, 255, 255, 0.18); pointer-events: none; z-index: 1; }
+.ranh-am .khoi-am { opacity: 0.55; }
+.song-am { position: absolute; top: 0; pointer-events: none; z-index: 1; }
+.song-am.viet { color: var(--viet); }
+.song-am.goc { color: var(--goc); }
+.ds-nguon { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow-y: auto; margin: 0 -4px; }
+.dong-nguon { display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+.dong-nguon:hover { background: var(--mat-2); }
+.dong-nguon[aria-selected='true'] { background: var(--nhan-nen); box-shadow: inset 0 0 0 1px var(--nhan); }
+.dong-nguon img, .dong-nguon .o-anh { width: 48px; height: 27px; object-fit: cover; border-radius: 3px; background: var(--nen-sau); flex: none; }
+.dong-nguon .ten { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dong-nguon .sao { color: var(--vang, #f5b94f); font-size: 11px; flex: none; }
+.dong-nguon small { color: var(--chu-mo); flex: none; }
+.nhan-nho { display: flex; align-items: center; margin: 4px 0 0; font-size: 11px; font-weight: 600; color: var(--chu-mo); text-transform: uppercase; letter-spacing: 0.04em; }
 .cau-tl { position: absolute; top: 6px; bottom: 6px; border-radius: 3px; font-size: 10.5px; padding: 0 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 16px; }
 .cau-tl.viet { background: var(--viet-nen); color: var(--viet); box-shadow: inset 2px 0 0 var(--viet); }
 .cau-tl.goc { background: var(--goc-nen); color: var(--goc); box-shadow: inset 2px 0 0 var(--goc); }

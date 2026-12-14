@@ -2,7 +2,7 @@
  * Bảng thuộc tính bên phải: lớp đang chọn (mọi ô sửa = lệnh `suaLop`, kéo thanh trượt gộp thành một bước hoàn tác),
  * hoặc tóm tắt dự án + phím tắt khi chưa chọn gì.
  */
-import { FONT_CHU, tongDai, type Doan, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
+import { FONT_CHU, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import { Icon } from '../Hinh';
 import { CongTac } from './BangCongCu';
@@ -42,25 +42,47 @@ function OTg({ nhan, gt, doi }: { nhan: string; gt: number; doi: (v: number) => 
   );
 }
 
-export function BangThuocTinh({ duAn, lop, t, thucHien, datChon, giu, thoiLuong, khung }: {
-  duAn: DuAn; lop: Lop | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; giu: Doan[]; thoiLuong: number; khung: number;
+export function BangThuocTinh({ duAn, lop, clip, t, thucHien, datChon, tong, thoiLuong, khung, tenNguon }: {
+  duAn: DuAn; lop: Lop | null; clip: Clip | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; tong: number; thoiLuong: number; khung: number;
+  tenNguon: (n: string) => string;
 }) {
+  if (clip) {
+    const s = (x: { a?: number; b?: number; amLuong?: number; tat?: boolean }, khoa: string | null = null) => thucHien({ loai: 'suaClip', id: clip.id, ...x }, khoa);
+    return (
+      <div>
+        <div className="thuoc-tinh">
+          <span className="nhan">Clip</span><span>{tenNguon(clip.nguon)}</span>
+          <span className="nhan">Dài</span><span className="so">{tgChinhXac(clip.b - clip.a)}</span>
+          <OTg nhan="Từ giây nguồn" gt={clip.a} doi={(v) => s({ a: Math.max(0, v) })} />
+          <OTg nhan="Đến giây nguồn" gt={clip.b} doi={(v) => s({ b: Math.max(clip.a + 0.1, v) })} />
+          <Truot nhan="Âm lượng clip" gt={clip.amLuong} min={0} max={200} buoc={5} hs={100} donVi="%" doi={(v, k) => s({ amLuong: v }, k)} khoa={`al-${clip.id}`} />
+          <label>Tắt tiếng</label>
+          <div className="hang"><CongTac bat={clip.tat} doi={(b) => s({ tat: b })} nhan="Tắt tiếng clip" /></div>
+          <span className="rong hang" style={{ gap: 6 }}>
+            <button className="nut nho" onClick={() => thucHien({ loai: 'catTai', t })}>{Icon.keo(12)} Tách tại đầu phát</button>
+            <button className="nut nguy nho" disabled={duAn.chuoi.length < 2} onClick={() => { thucHien({ loai: 'xoaClip', id: clip.id }); datChon(null); }}>{Icon.xoa(12)} Xoá clip</button>
+          </span>
+        </div>
+        <p className="goi-y" style={{ padding: '0 12px' }}>Đổi “từ / đến” là cắt lại khúc dùng của nguồn — các clip sau tự dồn theo, lớp phủ giữ nguyên vị trí.</p>
+      </div>
+    );
+  }
   if (!lop) {
     return (
       <div>
         <div className="thuoc-tinh">
-          <span className="nhan">Bản dựng</span><span className="so">{dinhDangThoiLuong(tongDai(giu))} / {dinhDangThoiLuong(thoiLuong)} gốc</span>
+          <span className="nhan">Bản dựng</span><span className="so">{dinhDangThoiLuong(tong)} / {dinhDangThoiLuong(thoiLuong)} gốc</span>
           <span className="nhan">Khung</span><span>{TEN_KHUNG[duAn.xuat.khung]} · {duAn.xuat.chatLuong}</span>
           <span className="nhan">Lớp phủ</span><span>{duAn.lop.length ? `${duAn.lop.length} lớp` : 'Chưa có'}</span>
-          <span className="nhan">Đoạn cắt bỏ</span><span>{duAn.catBo.length || 'Không'}</span>
+          <span className="nhan">Clip</span><span>{duAn.chuoi.length}</span>
           <span className="nhan">Mốc</span><span>{duAn.danhDau.length || 'Không'}</span>
         </div>
         <div className="nhom-tt" style={{ borderTop: '1px solid var(--vien-nhat)' }}>
           <h3>Phím tắt</h3>
           <dl className="phim-tat" style={{ padding: '8px 12px' }}>
             {[
-              ['Space', 'Phát / dừng'], ['← →', 'Lùi / tới 1 giây (⇧ 10 giây)'], [', .', 'Từng khung hình'],
-              ['I  O', 'Đặt điểm vào / ra'], ['X', 'Cắt bỏ đoạn vào–ra'], ['Q  W', 'Bắt đầu / kết thúc tại đầu phát'],
+              ['Space', 'Phát / dừng'], ['← →', 'Lùi / tới 1 giây (⇧ 10 giây, ⌥ một khung)'], ['S  ⌘B', 'Tách clip tại đầu phát'],
+              [',  .', 'Chèn / ghi đè mục chọn ở Media'], ['I  O', 'Đặt điểm vào / ra'], ['X', 'Cắt bỏ đoạn vào–ra'], ['Q  W', 'Bắt đầu / kết thúc tại đầu phát'],
               ['M', 'Đặt mốc'], ['T', 'Chèn chữ'], ['⌘D', 'Nhân bản lớp'], ['⌫', 'Xoá lớp'], ['⌘Z  ⇧⌘Z', 'Hoàn tác / làm lại'],
             ].map(([k, v]) => <div key={k} style={{ display: 'contents' }}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}
           </dl>
@@ -181,7 +203,7 @@ export function BangThuocTinh({ duAn, lop, t, thucHien, datChon, giu, thoiLuong,
             <button className="nut nho" onClick={() => sua({ ketThuc: Math.max(lop.batDau + 0.1, t) })}>Kết thúc ở đầu phát</button>
           </span>
           <span className="rong hang" style={{ gap: 6 }}>
-            <button className="nut trong nho" onClick={() => sua({ batDau: 0, ketThuc: thoiLuong || lop.ketThuc })}>Hiện suốt video</button>
+            <button className="nut trong nho" onClick={() => sua({ batDau: 0, ketThuc: tong || lop.ketThuc })}>Hiện suốt video</button>
             {!dangHien && <span className="goi-y">Lớp không hiện ở {tgChinhXac(t)}.</span>}
           </span>
         </div>

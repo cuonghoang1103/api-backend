@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): đặt mốc nhịp sau giây cuối video chính ⇒ mốc dồn hết về cuối
+- **Triệu chứng:** bản dựng nhiều clip dài hơn video chính (hoặc nhạc nền phủ quá video) ⇒ mốc beat/mốc tay đặt ở giây 150 của bản dựng 100 s-nguồn bị ghi thành giây 100; "Tự cắt theo nhịp" thiếu nhịp ở đoạn cuối.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenh.ts` (`themDanhDau`) kẹp `t` bằng `kep()` theo độ dài video CHÍNH — di sản thời một nguồn, khi giây dựng = giây nguồn.
+- **Cách sửa:** mốc là giây dựng ⇒ chỉ chặn dưới 0; test trong `lenh.test.ts`. Commit 7c340ec05.
+- **Ảnh hưởng:** chỉ bản thử trên máy; bắt khi viết test cho lệnh `datMocNhip`.
+- **Bài học:** đổi mô hình thời gian (nguồn → dựng) ⇒ rà MỌI chỗ kẹp theo `thoiLuong`, không chỉ chỗ đã gặp lỗi.
+
 ### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): chèn clip giữa clip khác ⇒ hai clip trùng mã; clip kéo tới cuối tệp ⇒ xem trước dừng hẳn
 - **Triệu chứng:** (1) chèn một đoạn vào giữa một clip (phím `,`) ⇒ chuỗi có hai clip cùng mã `c3` (bấm chọn/xoá trúng nhầm clip); (2) xem trước nhiều clip: clip dùng tới hết tệp nguồn (4K 12,05 s) phát xong thì dừng ở đó, không sang clip kế.
 - **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/chuoi.ts › datClip` lấy mã clip mới TRƯỚC khi `tachChuoiTai` tách clip đích — nửa phải vừa tách chiếm đúng mã đó; (2) `dung/TrinhDung.tsx`: vòng rAF chuyển clip khi `currentTime >= clip.b`, nhưng ở cuối tệp sự kiện `pause` đến trước ⇒ `dangPhat = false` ⇒ vòng dừng trước khi kịp chuyển.

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng 0.3: xuất video "đứng" ở bước vẽ lớp phủ khi cửa sổ bị thu nhỏ / ẩn
+- **Triệu chứng:** bấm Xuất rồi chuyển sang app khác / thu nhỏ cửa sổ ⇒ "Đang vẽ lớp phủ x/y…" nhích rất chậm, đồng hồ "Đã chạy" vẫn chạy (lần trước thấy đứng ~0:20). Đo: dự án 6 s có sticker động (160 khung phủ) mất **3:16** khi cửa sổ ẩn, **0:10** khi hiện.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/index.ts` (BrowserWindow) để mặc định `backgroundThrottling: true` — Chromium hãm trang bị ẩn, mà bước vẽ khung phủ / chuyển cảnh GL (canvas → PNG → IPC) chạy trong renderer.
+- **Cách sửa:** `webPreferences.backgroundThrottling: false`. Đo lại khi đã thu nhỏ cửa sổ (gọi `minimize()` từ main): 0:10, trang vẫn `visible`. Commit cùng mục này.
+- **Ảnh hưởng:** mọi bản xuất có lớp phủ (chữ, sticker, phụ đề đốt) khi người dùng rời cửa sổ app; ffmpeg (main) không bị ảnh hưởng nên chỉ bước vẽ chậm.
+- **Bài học:** việc nặng chạy trong renderer phải tính tới cửa sổ bị ẩn; tái hiện "đứng" bằng cách đo cùng một việc ở hai trạng thái (hiện / ẩn), không đoán.
+
 ### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): chữ động (hiện từng từ) mất từ trong BẢN XUẤT dù xem trước đúng
 - **Triệu chứng:** dựng video thử phong cách mẫu, lớp "NÓNG HỔI" kiểu nảy từng từ: bản xuất ở 5,3 s có đủ "NÓNG HỔI", ở 7,0 s chỉ còn "NÓNG"; màn xem trước luôn đúng.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/duAn.ts` `chiaKhungPhu` — đoạn TĨNH chỉ khoá theo `lớp|câu Việt|câu gốc`; đoạn tĩnh sau từ 1 và đoạn tĩnh sau từ cuối trùng khoá ⇒ `HopXuat` (vẽ mỗi khoá một lần) dùng lại ảnh đầu tiên.

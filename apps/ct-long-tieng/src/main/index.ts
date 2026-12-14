@@ -137,6 +137,8 @@ function taoCuaSo(): void {
       preload: path.join(__dirname, '../preload/index.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
+      // Xuất video vẽ lớp phủ / chuyển cảnh GL trong renderer: cửa sổ bị ẩn / thu nhỏ mà bị hãm thì bước vẽ bò rất chậm.
+      backgroundThrottling: false,
       sandbox: true,
       webSecurity: true,
       devTools: !app.isPackaged,

@@ -13,6 +13,8 @@
  * (`co`) tính bằng px khi CẠNH NGẮN của khung = 1080 — khung xem trước nhỏ, bản 720p hay khung dọc 9:16 đều nhân theo `min(rộng, cao) / 1080`.
  */
 
+import { laDuongKho } from './kho';
+
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
 
@@ -59,6 +61,8 @@ export interface LopAnh extends LopGoc {
   /** rộng / cao của ảnh gốc. */
   tiLe: number;
   bo: number;
+  /** Lấy từ kho CT Studio (để gom ghi nguồn khi xuất). */
+  khoId?: string;
 }
 
 export interface LopHinh extends LopGoc {
@@ -125,6 +129,29 @@ export interface Clip {
   tat: boolean;
 }
 
+/** Âm thanh phụ (nhạc nền, hiệu ứng âm thanh) lấy từ kho — đặt theo thời gian dựng. */
+export interface AmPhu {
+  id: string;
+  khoId: string;
+  /** Đường dẫn tương đối trong thư mục kho. */
+  tep: string;
+  ten: string;
+  /** Nhạc nền (rãnh nhạc) hay hiệu ứng (rãnh SFX). */
+  kieu: 'nhac' | 'sfx';
+  batDau: number;
+  ketThuc: number;
+  /** Bắt đầu phát từ giây này của tệp. */
+  a: number;
+  /** Độ dài tệp (để lặp / giới hạn khi không lặp). */
+  thoiLuongTep: number;
+  lapLai: boolean;
+  /** Âm lượng người chỉnh, 0..2 — áp SAU khi đã chuẩn hoá về −16 LUFS theo `lufs`. */
+  amLuong: number;
+  lufs: number | null;
+  moVao: number;
+  moRa: number;
+}
+
 export interface DuAn {
   phienBan: 2;
   chuoi: Clip[];
@@ -132,6 +159,7 @@ export interface DuAn {
   mocNguon: number[];
   amThanh: { ranh: RanhAm; amLuong: number };
   lop: Lop[];
+  amPhu: AmPhu[];
   danhDau: DanhDau[];
   doanCon: DoanCon[];
   phuDe: KieuPhuDe;
@@ -152,6 +180,7 @@ export function duAnMoi(thoiLuongChinh = 0): DuAn {
     mocNguon: [],
     amThanh: { ranh: 'vi', amLuong: 1 },
     lop: [],
+    amPhu: [],
     danhDau: [],
     doanCon: [],
     phuDe: { bat: false, nguon: 'vi', font: 'Be Vietnam Pro', co: 46, mau: '#ffffff', mauGoc: '#f3c26b', kieu: 'nen', viTri: 'duoi' },
@@ -172,9 +201,33 @@ export const laMau = (v: unknown): v is string => typeof v === 'string' && /^#[0
 const mau = (v: unknown, md: string): string => (laMau(v) ? v.toLowerCase() : md);
 const font = (v: unknown): string => mot(v, FONT_CHU, 'Be Vietnam Pro');
 /** Tên tệp tài nguyên: chỉ `<hex>.<đuôi ảnh>` do main tự đặt. */
-export const laTenTaiNguyen = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8,64}\.(png|jpe?g|webp)$/i.test(v);
+export const laTenTaiNguyen = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8,64}\.(png|jpe?g|webp|svg)$/i.test(v);
 
 const VO_HAN = 24 * 3600;
+
+export function chuanHoaAmPhu(v: unknown, i: number): AmPhu | null {
+  if (typeof v !== 'object' || v === null) return null;
+  const o = v as Record<string, unknown>;
+  if (!laDuongKho(o.tep) || typeof o.khoId !== 'string' || !o.khoId) return null;
+  const batDau = so(o.batDau, 0, 0, VO_HAN);
+  const thoiLuongTep = so(o.thoiLuongTep, 0, 0, VO_HAN);
+  const lapLai = bool(o.lapLai, false);
+  const a = so(o.a, 0, 0, Math.max(0, thoiLuongTep - 0.1));
+  let ketThuc = Math.max(batDau + 0.1, so(o.ketThuc, batDau + (thoiLuongTep - a || 5), 0, VO_HAN));
+  if (!lapLai && thoiLuongTep > 0) ketThuc = Math.min(ketThuc, batDau + Math.max(0.1, thoiLuongTep - a));
+  return {
+    id: typeof o.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(o.id) ? o.id : `am${i + 1}`,
+    khoId: o.khoId.slice(0, 300),
+    tep: o.tep,
+    ten: chu(o.ten, '', 120),
+    kieu: mot(o.kieu, ['nhac', 'sfx'] as const, 'nhac'),
+    batDau, ketThuc, a, thoiLuongTep, lapLai,
+    amLuong: so(o.amLuong, 1, 0, 2),
+    lufs: typeof o.lufs === 'number' && Number.isFinite(o.lufs) ? Math.max(-70, Math.min(0, o.lufs)) : null,
+    moVao: so(o.moVao, 0, 0, 30),
+    moRa: so(o.moRa, 0, 0, 30),
+  };
+}
 
 export function chuanHoaLop(v: unknown, i: number): Lop | null {
   if (typeof v !== 'object' || v === null) return null;
@@ -211,7 +264,7 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
       };
     case 'anh':
       if (!laTenTaiNguyen(o.tep)) return null;
-      return { ...goc, loai: 'anh', tep: o.tep, tiLe: so(o.tiLe, 1, 0.05, 20), bo: so(o.bo, 0, 0, 500) };
+      return { ...goc, loai: 'anh', tep: o.tep, tiLe: so(o.tiLe, 1, 0.05, 20), bo: so(o.bo, 0, 0, 500), ...(typeof o.khoId === 'string' && o.khoId ? { khoId: o.khoId.slice(0, 300) } : {}) };
     case 'hinh':
       return {
         ...goc, loai: 'hinh',
@@ -327,6 +380,11 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
       : [],
     amThanh: { ranh: mot(am.ranh, ['vi', 'viGoc', 'tat'] as const, 'vi'), amLuong: so(am.amLuong, 1, 0, 2) },
     lop,
+    amPhu: (() => {
+      const ds = Array.isArray(o.amPhu) ? o.amPhu.slice(0, 200).map(chuanHoaAmPhu).filter((x): x is AmPhu => !!x) : [];
+      const daCo = new Set<string>();
+      return ds.map((x, i) => { let id = x.id; while (daCo.has(id)) id = `am${i + 1}x${daCo.size}`; daCo.add(id); return { ...x, id }; });
+    })(),
     danhDau,
     doanCon: Array.isArray(o.doanCon)
       ? o.doanCon.slice(0, 500).flatMap((d, i) => {

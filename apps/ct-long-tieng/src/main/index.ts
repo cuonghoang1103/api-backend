@@ -27,6 +27,7 @@ import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
 import { docPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
 import * as dung from './trinhDung';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
+import { docKho, tepTrongKho } from './khoStudio';
 import { timFfmpeg } from './ytdlp';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
@@ -346,6 +347,14 @@ function dangKyIpc(): void {
     if (r.canceled || !p) return { ok: false };
     try { return { ok: true, ...(await dung.chepAnhVaoMuc(hang.thuMucKetQua, m, p)) }; } catch (e) { return { ok: false, loi: (e as Error).message }; }
   });
+  xuLy(KENH.kho, () => docKho());
+  xuLy(KENH.khoVaoMuc, async (id: unknown, rel: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const p = await tepTrongKho(rel);
+    if (!p) return { ok: false, loi: 'Không tìm thấy tệp trong kho (kho đã đổi?).' };
+    try { return { ok: true, ...(await dung.chepAnhVaoMuc(hang.thuMucKetQua, m, p)) }; } catch (e) { return { ok: false, loi: (e as Error).message }; }
+  });
   xuLy(KENH.docAnhLop, (id: unknown, tep: unknown) => {
     const m = kiemMucId(id);
     return m ? dung.docAnhLop(hang.thuMucKetQua, m, tep) : null;
@@ -431,7 +440,7 @@ void app.whenReady().then(async () => {
     const bai = nhacDaBiet.get(id);
     if (!bai?.nghiThu) return new Response('Not found', { status: 404 });
     return api.layNgheThu(bai.nghiThu, range);
-  }, thuMucAnhNho, thuMucTuLieu);
+  }, thuMucAnhNho, thuMucTuLieu, tepTrongKho);
 
   const thuMucMacDinh = MOCK ? path.join(app.getPath('temp'), 'ctlt-mock-videos') : undefined;
   caiDat = docCaiDat(thuMucMacDinh);

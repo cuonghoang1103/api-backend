@@ -5,7 +5,9 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi } from '../../shared/chuoi';
-import { duAnMoi, tiLeKhung, vungCat, type CauTg, type Clip, type DuAn, type Lop } from '../../shared/duAn';
+import { duAnMoi, tiLeKhung, vungCat, type AmPhu, type CauTg, type Clip, type DuAn, type Lop } from '../../shared/duAn';
+import { heSoChuanHoa } from '../../shared/kho';
+import { urlKho } from './KhoLuoi';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
 import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type Lenh, type LichSu } from '../../shared/lenh';
 import { docSrt } from '../../shared/srt';
@@ -297,6 +299,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     srcCu.current = srcXem;
   }, [srcXem]);
 
+  useAmPhuXemTruoc(duAn?.amPhu ?? [], t, dangPhat);
+
   /** Đặt nguồn đang chọn trong bảng Media vào timeline tại đầu phát. */
   const datNguonVao = useCallback((cheDo: 'chen' | 'ghiDe' | 'cuoi', nguon: ChonNguon | null = chonNguon) => {
     if (!nguon) { baoToast('Chọn một video hoặc đoạn con trong bảng Media trước (bấm vào nó).'); return; }
@@ -343,7 +347,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       else if (k === 'w' || k === 'W') thucHien({ loai: 'tachXoa', t, phia: 'sau' });
       else if (k === 'm' || k === 'M') thucHien({ loai: 'themDanhDau', t });
       else if (k === 't' || k === 'T') { const r = thucHien({ loai: 'themChu', batDau: t, ketThuc: t + 4 }); if (r.idMoi) datChon(r.idMoi); }
-      else if ((k === 'Delete' || k === 'Backspace') && chon) { thucHien(chuoi.some((c) => c.id === chon) ? { loai: 'xoaClip', id: chon } : { loai: 'xoaLop', id: chon }); datChon(null); }
+      else if ((k === 'Delete' || k === 'Backspace') && chon) { thucHien(chuoi.some((c) => c.id === chon) ? { loai: 'xoaClip', id: chon } : duAn.amPhu.some((x) => x.id === chon) ? { loai: 'xoaAmPhu', id: chon } : { loai: 'xoaLop', id: chon }); datChon(null); }
       else if (k === 'Escape') { datChon(null); datIo({ vao: null, ra: null }); }
       else xong = false;
       if (xong) e.preventDefault();
@@ -376,6 +380,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
   const lopChon = duAn.lop.find((l) => l.id === chon) ?? null;
   const clipChon = chuoi.find((c) => c.id === chon) ?? null;
+  const amChon = duAn.amPhu.find((x) => x.id === chon) ?? null;
   const vw = kichVideo?.w ?? 1920;
   const vh = kichVideo?.h ?? 1080;
   const cw = kichChinh?.w ?? vw;
@@ -437,7 +442,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           </div>
           <div className="bang-than">
             {tabPhai === 'thuoc-tinh'
-              ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} />
+              ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} am={amChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} />
               : <TroLyAi thucHien={thucHien} />}
           </div>
         </aside>
@@ -462,6 +467,35 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 }
 
 // ── Khung xem ────────────────────────────────────────────────────────────────
+
+/**
+ * Nghe thử nhạc nền / hiệu ứng từ kho khi xem trước: mỗi âm thanh phụ một <audio>, bám theo đầu phát (lệch > 0,3 s
+ * mới tua lại để khỏi giật). Âm lượng xấp xỉ bản xuất (chuẩn hoá LUFS × âm lượng, trần 100 %); bỏ qua to/nhỏ dần.
+ */
+function useAmPhuXemTruoc(ds: AmPhu[], t: number, dangPhat: boolean) {
+  const the = useRef(new Map<string, HTMLAudioElement>());
+  useEffect(() => {
+    const m = the.current;
+    for (const [id, a] of m) if (!ds.some((x) => x.id === id && a.dataset.tep === x.tep)) { a.pause(); m.delete(id); }
+    for (const x of ds) {
+      let a = m.get(x.id);
+      if (!a) {
+        a = new Audio(urlKho(x.tep));
+        a.preload = 'auto';
+        a.dataset.tep = x.tep;
+        m.set(x.id, a);
+      }
+      a.loop = x.lapLai;
+      a.volume = Math.min(1, heSoChuanHoa(x.lufs) * x.amLuong);
+      const trong = t >= x.batDau && t < x.ketThuc;
+      if (!dangPhat || !trong) { if (!a.paused) a.pause(); continue; }
+      let vt = x.a + (t - x.batDau);
+      if (x.lapLai && x.thoiLuongTep > 0.5) vt %= x.thoiLuongTep;
+      if (a.paused) { a.currentTime = vt; void a.play().catch(() => undefined); } else if (Math.abs(a.currentTime - vt) > 0.3) a.currentTime = vt;
+    }
+  }, [ds, t, dangPhat]);
+  useEffect(() => () => { for (const a of the.current.values()) a.pause(); the.current.clear(); }, []);
+}
 
 function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, children }: {
   duAn: DuAn; src: string | null; video: React.RefObject<HTMLVideoElement>; viTriCho: React.MutableRefObject<{ t: number; phat: boolean } | null>;

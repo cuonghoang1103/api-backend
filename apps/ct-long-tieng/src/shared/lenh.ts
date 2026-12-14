@@ -12,8 +12,8 @@
  */
 import { datClip, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import {
-  chuanHoaDuAn, chuanHoaLop, laNguonClip, NHAN_DAN,
-  type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
+  chuanHoaAmPhu, chuanHoaDuAn, chuanHoaLop, laNguonClip, NHAN_DAN,
+  type AmPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
 } from './duAn';
 
 type PhanLop = Partial<Omit<Lop, 'loai' | 'id'>> & Record<string, unknown>;
@@ -21,7 +21,7 @@ type PhanLop = Partial<Omit<Lop, 'loai' | 'id'>> & Record<string, unknown>;
 export type Lenh =
   // Lớp phủ
   | { loai: 'themChu'; noiDung?: string; batDau: number; ketThuc?: number; kieu?: PhanLop }
-  | { loai: 'themAnh'; tep: string; tiLe: number; batDau: number; ketThuc?: number; kieu?: PhanLop }
+  | { loai: 'themAnh'; tep: string; tiLe: number; batDau: number; ketThuc?: number; kieu?: PhanLop; khoId?: string }
   | { loai: 'themHinh'; kieu: KieuHinh; batDau: number; ketThuc?: number; thuocTinh?: PhanLop }
   | { loai: 'themNhan'; kyTu: string; batDau: number; ketThuc?: number; kieu?: PhanLop }
   | { loai: 'suaLop'; id: string; thayDoi: PhanLop }
@@ -48,6 +48,10 @@ export type Lenh =
   | { loai: 'xoaDoanCon'; id: string }
   | { loai: 'dungDoanCon'; id: string }
   | { loai: 'datMocNguon'; t: number; bat?: boolean }
+  // Âm thanh phụ từ kho (nhạc nền, hiệu ứng âm thanh)
+  | { loai: 'themAmPhu'; khoId: string; tep: string; ten?: string; kieu?: 'nhac' | 'sfx'; batDau: number; ketThuc?: number; thoiLuongTep: number; lufs?: number | null; lapLai?: boolean; amLuong?: number }
+  | { loai: 'suaAmPhu'; id: string; thayDoi: Partial<Omit<AmPhu, 'id' | 'khoId' | 'tep'>> }
+  | { loai: 'xoaAmPhu'; id: string }
   // Âm thanh, phụ đề, khung, xuất
   | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
@@ -83,6 +87,9 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   xoaDoanCon: 'Xoá đoạn con theo id (không đụng tới phần cắt của bản dựng).',
   dungDoanCon: 'Rãnh video chính chỉ còn đúng đoạn con này.',
   datMocNguon: 'Đặt (bat=true, mặc định) hoặc bỏ mốc tại giây nguồn t của video chính — mốc của màn xem nguồn.',
+  themAmPhu: 'Thêm nhạc nền (kieu nhac) hoặc hiệu ứng âm thanh (kieu sfx) từ kho CT Studio: khoId + tep (đường dẫn trong kho, lấy từ danh sách kho), thoiLuongTep, lufs (doLonLUFS của mục kho), batDau/ketThuc (giây dựng), lapLai, amLuong 0..2 (sau khi đã chuẩn hoá −16 LUFS; nhạc nền nên ~0,3 để không lấn giọng).',
+  suaAmPhu: 'Sửa âm thanh phụ theo id: batDau, ketThuc, a (bắt đầu từ giây này của tệp), amLuong, lapLai, moVao/moRa (giây làm to dần/nhỏ dần).',
+  xoaAmPhu: 'Xoá âm thanh phụ theo id.',
   datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng) và âm lượng 0..2.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
@@ -132,7 +139,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return themLop(d, { x: 0.5, y: 0.82, ...k, loai: 'chu', noiDung, ten: noiDung.slice(0, 40), ...khung(lenh.batDau, lenh.ketThuc) });
     }
     case 'themAnh':
-      return themLop(d, { x: 0.86, y: 0.14, rong: 0.16, ...(lenh.kieu ?? {}), loai: 'anh', tep: lenh.tep, tiLe: lenh.tiLe, ten: 'Logo', ...khung(lenh.batDau, lenh.ketThuc) });
+      return themLop(d, { x: 0.86, y: 0.14, rong: 0.16, ...(lenh.kieu ?? {}), loai: 'anh', tep: lenh.tep, tiLe: lenh.tiLe, ten: typeof lenh.kieu?.ten === 'string' && lenh.kieu.ten ? lenh.kieu.ten : 'Logo', ...(typeof lenh.khoId === 'string' ? { khoId: lenh.khoId } : {}), ...khung(lenh.batDau, lenh.ketThuc) });
     case 'themHinh':
       return themLop(d, { rong: 0.3, cao: 0.2, ...(lenh.thuocTinh ?? {}), loai: 'hinh', kieu: lenh.kieu, ten: TEN_HINH[lenh.kieu] ?? 'Hình', ...khung(lenh.batDau, lenh.ketThuc) });
     case 'themNhan': {
@@ -156,6 +163,37 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       lop[i] = l;
       return { duAn: { ...d, lop } };
     }
+    case 'themAmPhu': {
+      if (d.amPhu.length >= 200) return { duAn: d, loi: 'Tối đa 200 âm thanh phụ.' };
+      const co = new Set(d.amPhu.map((x) => x.id));
+      let n = d.amPhu.length + 1;
+      while (co.has(`am${n}`)) n += 1;
+      const batDau = so(lenh.batDau) ? Math.max(0, lenh.batDau) : 0;
+      const tl = so(lenh.thoiLuongTep) ? lenh.thoiLuongTep : 0;
+      const sfx = lenh.kieu === 'sfx';
+      const x = chuanHoaAmPhu({
+        id: `am${n}`, khoId: lenh.khoId, tep: lenh.tep, ten: lenh.ten ?? '', kieu: sfx ? 'sfx' : 'nhac', batDau,
+        ketThuc: so(lenh.ketThuc) && lenh.ketThuc > batDau ? lenh.ketThuc : batDau + (tl || THOI_LUONG_MAC_DINH),
+        a: 0, thoiLuongTep: tl, lapLai: lenh.lapLai ?? false, amLuong: so(lenh.amLuong) ? lenh.amLuong : sfx ? 1 : 0.3,
+        lufs: lenh.lufs ?? null, moVao: 0, moRa: sfx ? 0 : Math.min(2, tl / 4),
+      }, d.amPhu.length);
+      if (!x) return { duAn: d, loi: 'Âm thanh không hợp lệ (cần khoId + tep là đường dẫn trong kho).' };
+      return { duAn: { ...d, amPhu: [...d.amPhu, x] }, idMoi: x.id };
+    }
+    case 'suaAmPhu': {
+      const i = d.amPhu.findIndex((x) => x.id === lenh.id);
+      if (i < 0) return { duAn: d, loi: `Không có âm thanh "${String(lenh.id)}".` };
+      const td = { ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } as Record<string, unknown>;
+      delete td.id; delete td.khoId; delete td.tep;
+      const x = chuanHoaAmPhu({ ...d.amPhu[i], ...td }, i);
+      if (!x) return { duAn: d, loi: 'Thay đổi không hợp lệ.' };
+      const amPhu = [...d.amPhu];
+      amPhu[i] = x;
+      return { duAn: { ...d, amPhu } };
+    }
+    case 'xoaAmPhu':
+      if (!d.amPhu.some((x) => x.id === lenh.id)) return { duAn: d, loi: `Không có âm thanh "${String(lenh.id)}".` };
+      return { duAn: { ...d, amPhu: d.amPhu.filter((x) => x.id !== lenh.id) } };
     case 'xoaLop':
       if (!d.lop.some((l) => l.id === lenh.id)) return { duAn: d, loi: `Không có lớp "${String(lenh.id)}".` };
       return { duAn: { ...d, lop: d.lop.filter((l) => l.id !== lenh.id) } };

@@ -6,6 +6,7 @@ const goc: ThamSoXuat = {
     { tep: '/v/a [VI].mp4', a: 10, b: 20, coAm: true, amLuong: 1, vua: { kieu: 'gian' } },
     { tep: '/v/b.mov', a: 0, b: 5, coAm: false, amLuong: 1, vua: { kieu: 'nen-mo' } },
   ],
+  amPhu: [],
   rong: 1280,
   cao: 720,
   fps: 30,
@@ -46,6 +47,19 @@ describe('dungLenhXuat', () => {
   it('videotoolbox dùng bitrate theo chất lượng', () => {
     const a = dungLenhXuat({ ...goc, maHoa: 'h264_videotoolbox', chatLuong: '1080p' });
     expect(a.join(' ')).toContain('-c:v h264_videotoolbox -b:v 10M');
+  });
+  it('nhạc nền từ kho: lặp, chuẩn hoá, mờ dần, đặt đúng giây, trộn không chia nhỏ tiếng; bản không tiếng vẫn có nhạc', () => {
+    const am = { tep: '/kho/nhac.mp3', a: 3, batDau: 2.5, dai: 10, lapLai: true, heSo: 0.15, moVao: 1, moRa: 2 };
+    const a = dungLenhXuat({ ...goc, amPhu: [am] });
+    expect(a.join(' ')).toContain('-stream_loop -1 -i /kho/nhac.mp3');
+    const l = loc(a);
+    expect(l).toContain('[4:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start=3,asetpts=PTS-STARTPTS,atrim=duration=10,volume=0.15,afade=t=in:d=1,afade=t=out:st=8:d=2,adelay=2500:all=1[m0]');
+    expect(l).toContain('[ac][m0]amix=inputs=2:duration=first:normalize=0');
+    expect(a[a.indexOf('[vra]') + 2]).toBe('[am]');
+    const b = dungLenhXuat({ ...goc, coTieng: false, amPhu: [{ ...am, lapLai: false }] });
+    expect(loc(b)).toContain('anullsrc=r=48000:cl=stereo,atrim=duration=15[ac]');
+    expect(b).toContain('-c:a');
+    expect(b.join(' ')).not.toContain('stream_loop');
   });
   it('chuỗi trống ⇒ báo lỗi rõ', () => {
     expect(() => dungLenhXuat({ ...goc, clip: [] })).toThrow(/trống/);

@@ -2,7 +2,7 @@
  * Bảng thuộc tính bên phải: lớp đang chọn (mọi ô sửa = lệnh `suaLop`, kéo thanh trượt gộp thành một bước hoàn tác),
  * hoặc tóm tắt dự án + phím tắt khi chưa chọn gì.
  */
-import { FONT_CHU, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
+import { FONT_CHU, type AmPhu, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import { Icon } from '../Hinh';
 import { CongTac } from './BangCongCu';
@@ -42,10 +42,34 @@ function OTg({ nhan, gt, doi }: { nhan: string; gt: number; doi: (v: number) => 
   );
 }
 
-export function BangThuocTinh({ duAn, lop, clip, t, thucHien, datChon, tong, thoiLuong, khung, tenNguon }: {
-  duAn: DuAn; lop: Lop | null; clip: Clip | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; tong: number; thoiLuong: number; khung: number;
+export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong, thoiLuong, khung, tenNguon }: {
+  duAn: DuAn; lop: Lop | null; clip: Clip | null; am: AmPhu | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; tong: number; thoiLuong: number; khung: number;
   tenNguon: (n: string) => string;
 }) {
+  if (am) {
+    const s = (thayDoi: Partial<AmPhu>, khoa: string | null = null) => thucHien({ loai: 'suaAmPhu', id: am.id, thayDoi }, khoa);
+    return (
+      <div>
+        <div className="thuoc-tinh">
+          <span className="nhan">{am.kieu === 'nhac' ? 'Nhạc nền' : 'Hiệu ứng âm'}</span><span>{am.ten}</span>
+          <OTg nhan="Bắt đầu" gt={am.batDau} doi={(v) => s({ batDau: Math.max(0, v), ketThuc: Math.max(v + 0.1, am.ketThuc) })} />
+          <OTg nhan="Kết thúc" gt={am.ketThuc} doi={(v) => s({ ketThuc: Math.max(am.batDau + 0.1, v) })} />
+          <OTg nhan="Từ giây của bài" gt={am.a} doi={(v) => s({ a: Math.max(0, v) })} />
+          <Truot nhan="Âm lượng" gt={am.amLuong} min={0} max={200} buoc={5} hs={100} donVi="%" doi={(v, k) => s({ amLuong: v }, k)} khoa={`aml-${am.id}`} />
+          <Truot nhan="To dần" gt={am.moVao} min={0} max={10} buoc={0.5} donVi=" s" doi={(v, k) => s({ moVao: v }, k)} khoa={`amv-${am.id}`} />
+          <Truot nhan="Nhỏ dần" gt={am.moRa} min={0} max={10} buoc={0.5} donVi=" s" doi={(v, k) => s({ moRa: v }, k)} khoa={`amr-${am.id}`} />
+          <label>Lặp lại</label>
+          <div className="hang"><CongTac bat={am.lapLai} doi={(b) => s({ lapLai: b })} nhan="Lặp lại" /></div>
+          <span className="rong hang" style={{ gap: 6 }}>
+            <button className="nut nho" onClick={() => s({ batDau: t, ketThuc: t + (am.ketThuc - am.batDau) })}>Dời tới đầu phát</button>
+            <button className="nut trong nho" onClick={() => s({ batDau: 0, ketThuc: tong, lapLai: am.lapLai || am.thoiLuongTep < tong })}>Phủ cả video</button>
+            <button className="nut nguy nho" onClick={() => { thucHien({ loai: 'xoaAmPhu', id: am.id }); datChon(null); }}>{Icon.xoa(12)} Xoá</button>
+          </span>
+        </div>
+        <p className="goi-y" style={{ padding: '0 12px' }}>Âm lượng tính sau khi đã chuẩn hoá về −16 LUFS{am.lufs !== null ? ` (bài gốc ${am.lufs.toFixed(1)} LUFS)` : ''} — 30 % là mức nền dễ nghe dưới giọng nói.</p>
+      </div>
+    );
+  }
   if (clip) {
     const s = (x: { a?: number; b?: number; amLuong?: number; tat?: boolean }, khoa: string | null = null) => thucHien({ loai: 'suaClip', id: clip.id, ...x }, khoa);
     return (

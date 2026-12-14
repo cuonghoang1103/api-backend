@@ -13,6 +13,8 @@ import type { DuAn } from './duAn';
 import type { HienThi, LoaiChip } from './trangThai';
 import type { NguoiDungThuVien } from './thuVienLoc';
 
+import type { TrangThaiKho } from './kho';
+
 export const KENH = {
   layTrangThai: 'ctlt:lay-trang-thai',
   capNhat: 'ctlt:cap-nhat',
@@ -58,6 +60,8 @@ export const KENH = {
   xuatTienDo: 'ctlt:xuat-tien-do',
   tuLieu: 'ctlt:tu-lieu',
   tuLieuDoi: 'ctlt:tu-lieu-doi',
+  kho: 'ctlt:kho',
+  khoVaoMuc: 'ctlt:kho-vao-muc',
 } as const;
 
 export interface TuyChonViec {
@@ -169,6 +173,8 @@ export interface TienDoXuat {
   maHoa?: string;
   tep?: string;
   loi?: string;
+  /** Lời ghi nguồn tài nguyên kho đã dùng (cũng ghi ra tệp `… — ghi nguồn.txt` cạnh bản xuất). */
+  ghiNguon?: string;
 }
 
 /** Tư liệu xem trước của một tệp video (tạo nền, xem `main/tuLieu.ts`). */
@@ -242,6 +248,10 @@ export interface CtltApi {
   onTienDoXuat(cb: (t: TienDoXuat) => void): () => void;
   /** Proxy / sóng âm / dải ảnh của bản video `ban` của mục; thiếu thì main tạo nền rồi báo `onTuLieuDoi`. */
   tuLieu(mucId: string, ban: 'vi' | 'viGoc'): Promise<TuLieu>;
+  /** Kho tài nguyên CT Studio trên máy (đọc lười, chỉ đọc). Tệp kho phục vụ ở `ctlt-media://kho/<đường dẫn>`. */
+  kho(): Promise<TrangThaiKho>;
+  /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */
+  khoVaoMuc(mucId: string, duongDan: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
   onTuLieuDoi(cb: () => void): () => void;
 }
 

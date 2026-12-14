@@ -73,6 +73,8 @@ const api: CtltApi = {
   xuatChay: (ph, ds) => goi(KENH.xuatChay, ph, ds),
   xuatHuy: (ph) => goi(KENH.xuatHuy, ph),
   tuLieu: (id, ban) => goi(KENH.tuLieu, id, ban),
+  kho: () => goi(KENH.kho),
+  khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),
   onTuLieuDoi: (cb) => {
     const f = () => cb();
     ipcRenderer.on(KENH.tuLieuDoi, f);

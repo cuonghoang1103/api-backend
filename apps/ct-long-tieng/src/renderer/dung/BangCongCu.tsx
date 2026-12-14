@@ -6,6 +6,8 @@ import { FONT_CHU, NHAN_DAN, type DuAn, type KieuHinh, type KhungXuat } from '..
 import type { MucThuVien } from '../../shared/ipc';
 import type { Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
+import { tepAnhCua, type MucKho } from '../../shared/kho';
+import { KhoLuoi } from './KhoLuoi';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 
 export type TabCongCu =
@@ -179,8 +181,30 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
   }
 
   if (tab === 'sticker') {
+    const dungAnhKho = async (mk: MucKho) => {
+      const rel = tepAnhCua(mk);
+      if (!rel) return;
+      const r = await window.ctlt.khoVaoMuc(mucId, rel);
+      if (!r.ok || !r.tep || !r.url) { baoToast(r.loi ?? 'Không lấy được ảnh từ kho.'); return; }
+      const img = new Image();
+      img.onload = () => {
+        themAnhVaoKho(r.tep!, img);
+        const tiLe = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;
+        const laKhung = mk.loai === 'khung';
+        chon(thucHien({
+          loai: 'themAnh', tep: r.tep!, tiLe, khoId: mk.id, batDau: t, ketThuc: Math.min(tong || t + 3, t + (laKhung ? 5 : 3)),
+          kieu: laKhung ? { x: 0.5, y: 0.5, rong: 1, ten: mk.tenVi } : { x: 0.5, y: 0.45, rong: 0.16, ten: mk.tenVi },
+        }));
+      };
+      img.src = r.url;
+    };
     return (
       <>
+        <h3>Từ kho CT Studio</h3>
+        <div className="khoi">
+          <KhoLuoi loai={['sticker', 'sticker-dong', 'khung']} dung={(mk) => void dungAnhKho(mk)} />
+          <span className="goi-y">Bấm để chèn tại đầu phát. Mục cần ghi nguồn (OpenMoji, Noto…) được tự ghi vào tệp “ghi nguồn” cạnh bản xuất. Sticker động hiện khung đầu trong bản xuất (chuyển động: đợt sau).</span>
+        </div>
         <h3>Nhãn dán</h3>
         <div className="khoi">
           <div className="luoi-nhan">
@@ -262,7 +286,37 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
             <input type="range" min={0} max={200} step={5} value={Math.round(am.amLuong * 100)} disabled={am.ranh === 'tat'} onChange={(e) => thucHien({ loai: 'datAmThanh', amLuong: Number(e.target.value) / 100 }, 'am-luong')} aria-label="Âm lượng" />
             <output>{Math.round(am.amLuong * 100)}%</output>
           </div>
-          <span className="goi-y rong">Trên 100% chỉ nghe được ở bản xuất (trình xem trước tối đa 100%). Nhạc nền, khử ồn, tách giọng sẽ có ở đợt sau.</span>
+          <span className="goi-y rong">Trên 100% chỉ nghe được ở bản xuất (trình xem trước tối đa 100%).</span>
+        </div>
+        {duAn.amPhu.length > 0 && (
+          <>
+            <h3>Đang dùng</h3>
+            <div className="ds-ban-xuat">
+              {duAn.amPhu.map((x) => (
+                <div key={x.id} className="dong-ban">
+                  <span data-goi-y={x.ten}>{x.kieu === 'nhac' ? '♪' : '✦'} {x.ten}</span>
+                  <small className="so goi-y">{tgChinhXac(x.batDau)}–{tgChinhXac(x.ketThuc)}</small>
+                  <button className="nut trong nho" onClick={() => datChon(x.id)}>Sửa</button>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        <h3>Nhạc nền &amp; hiệu ứng từ kho</h3>
+        <div className="khoi">
+          <KhoLuoi
+            loai={['nhac-nen', 'hieu-ung-am-thanh']}
+            dung={(mk) => {
+              if (!mk.duongDan) return;
+              const nhac = mk.loai === 'nhac-nen';
+              const tl = mk.thoiLuong ?? 0;
+              chon(thucHien({
+                loai: 'themAmPhu', khoId: mk.id, tep: mk.duongDan, ten: mk.tenVi, kieu: nhac ? 'nhac' : 'sfx',
+                batDau: nhac ? 0 : t, ketThuc: nhac ? tong : undefined, thoiLuongTep: tl, lufs: mk.doLonLUFS ?? null, lapLai: nhac && tl > 0 && tl < tong,
+              }));
+            }}
+          />
+          <span className="goi-y">Nhạc nền phủ cả bản dựng (tự lặp nếu ngắn hơn), âm lượng 30 % sau khi chuẩn hoá −16 LUFS để không lấn giọng. Hiệu ứng đặt tại đầu phát. Kéo khối trên rãnh âm thanh để dời.</span>
         </div>
       </>
     );

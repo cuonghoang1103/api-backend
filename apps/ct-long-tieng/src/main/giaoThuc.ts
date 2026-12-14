@@ -20,7 +20,8 @@ import { duongDanTep } from './thuVien';
 const MIME: Record<string, string> = {
   mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mkv: 'video/x-matroska',
   srt: 'text/plain; charset=utf-8', vtt: 'text/vtt; charset=utf-8',
-  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif',
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml',
+  mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', ogg: 'audio/ogg',
 };
 
 /** Trả một tệp trên đĩa như máy chủ HTTP tử tế: 200 (cả tệp) / 206 (một khoảng) / 416 (khoảng sai). */
@@ -92,6 +93,7 @@ export function phucVuMedia(
   ngheThu: (id: string, range: string | null) => Promise<Response>,
   thuMucAnhNho: () => string,
   thuMucTuLieu: () => string,
+  tepTrongKho: (rel: string) => Promise<string | null>,
 ): void {
   protocol.handle(SCHEME_MEDIA, async (req) => {
     const u = new URL(req.url);
@@ -112,6 +114,14 @@ export function phucVuMedia(
       const ten = decodeURIComponent(u.pathname.replace(/^\/+/, ''));
       if (!/^[a-f0-9]{40}\.(proxy\.mp4|dai\.jpg)$/.test(ten)) return new Response('Bad request', { status: 400 });
       return traTep(path.join(thuMucTuLieu(), ten), req.headers.get('range'), { 'Cache-Control': 'max-age=31536000, immutable' });
+    }
+    if (u.host === 'kho') {
+      // Kho CT Studio (chỉ đọc): ảnh xem trước, sticker, nhạc nghe thử, video lớp phủ — chỉ tệp nằm trong thư mục kho.
+      const rel = u.pathname.split('/').filter(Boolean).map((x) => decodeURIComponent(x)).join('/');
+      if (!/\.(png|jpe?g|webp|gif|svg|mp3|wav|m4a|ogg|mp4|webm)$/i.test(rel)) return new Response('Forbidden', { status: 403 });
+      const p = await tepTrongKho(rel);
+      if (!p) return new Response('Not found', { status: 404 });
+      return traTep(p, req.headers.get('range'), { 'Cache-Control': 'max-age=3600' });
     }
     if (u.host !== 'thu-vien') return new Response('Not found', { status: 404 });
     const phan = u.pathname.split('/').filter(Boolean).map((s) => decodeURIComponent(s));

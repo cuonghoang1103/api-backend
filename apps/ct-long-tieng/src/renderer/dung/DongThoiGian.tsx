@@ -6,7 +6,7 @@
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { batDauClip } from '../../shared/chuoi';
-import type { CauTg, Clip, DuAn, Lop } from '../../shared/duAn';
+import type { AmPhu, CauTg, Clip, DuAn, Lop } from '../../shared/duAn';
 import type { TuLieu } from '../../shared/ipc';
 import { Icon } from '../Hinh';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
@@ -149,6 +149,34 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
     window.addEventListener('pointerup', tha);
   };
 
+  /** Kéo khối âm thanh phụ: thân = dời, mép trái = cắt đầu (đổi cả `a` để tiếng không trượt), mép phải = độ dài. */
+  const keoAm = (e: React.PointerEvent, m: AmPhu, kieu: 'giua' | 'trai' | 'phai') => {
+    e.stopPropagation();
+    e.preventDefault();
+    datChon(m.id);
+    const x0 = e.clientX;
+    const khoa = `am-${m.id}-${kieu}`;
+    let daDi = false;
+    const di = (ev: PointerEvent) => {
+      if (!daDi && Math.abs(ev.clientX - x0) < 3) return;
+      daDi = true;
+      const d = (ev.clientX - x0) / pps;
+      if (kieu === 'giua') {
+        let a = Math.max(0, hitVao(m.batDau + d, null, ev));
+        a = Math.max(0, a);
+        thucHien({ loai: 'suaAmPhu', id: m.id, thayDoi: { batDau: a, ketThuc: a + (m.ketThuc - m.batDau) } }, khoa);
+      } else if (kieu === 'trai') {
+        const a = Math.max(m.batDau - m.a, Math.min(m.ketThuc - 0.1, hitVao(m.batDau + d, null, ev)));
+        thucHien({ loai: 'suaAmPhu', id: m.id, thayDoi: { batDau: Math.max(0, a), a: m.a + (Math.max(0, a) - m.batDau) } }, khoa);
+      } else {
+        thucHien({ loai: 'suaAmPhu', id: m.id, thayDoi: { ketThuc: Math.max(m.batDau + 0.1, hitVao(m.ketThuc + d, null, ev)) } }, khoa);
+      }
+    };
+    const tha = () => { window.removeEventListener('pointermove', di); window.removeEventListener('pointerup', tha); };
+    window.addEventListener('pointermove', di);
+    window.addEventListener('pointerup', tha);
+  };
+
   /** Kéo mép clip: đổi khúc dùng của nguồn (phần sau dồn theo). Kéo thân: đổi thứ tự (thả ⇒ một lệnh). */
   const keoClipF = (e: React.PointerEvent, i: number, kieu: 'giua' | 'trai' | 'phai') => {
     e.stopPropagation();
@@ -234,6 +262,8 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
     ...(cauVi.length ? [{ k: 'pd-vi', ten: 'Phụ đề Việt', mau: 'var(--viet)' }] : []),
     ...(cauGoc.length ? [{ k: 'pd-goc', ten: 'Phụ đề gốc', mau: 'var(--goc)' }] : []),
     { k: 'am', ten: tenAm, mau: duAn.amThanh.ranh === 'tat' ? 'var(--chu-mo)' : 'var(--viet)' },
+    ...(duAn.amPhu.some((m) => m.kieu === 'nhac') ? [{ k: 'r-nhac', ten: 'Nhạc nền', mau: 'var(--goc)' }] : []),
+    ...(duAn.amPhu.some((m) => m.kieu === 'sfx') ? [{ k: 'r-sfx', ten: 'Hiệu ứng âm', mau: 'var(--clip-hinh)' }] : []),
   ];
   const x = (s: number) => s * pps;
   const ioA = io.vao !== null && io.ra !== null ? Math.min(io.vao, io.ra) : null;
@@ -388,6 +418,25 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
             ))}
             <canvas className={`song-am ${duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} ref={songCv} style={{ left: cuonX, width: rongNhin, height: CAO_RANH }} />
           </div>
+
+          {(['nhac', 'sfx'] as const).filter((k) => duAn.amPhu.some((m) => m.kieu === k)).map((k) => (
+            <div key={k} className="ranh" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
+              {duAn.amPhu.filter((m) => m.kieu === k).map((m) => (
+                <div
+                  key={m.id}
+                  className={`khoi-tl am-phu ${k}`}
+                  aria-selected={m.id === chon}
+                  style={{ left: x(m.batDau), width: Math.max(4, x(m.ketThuc - m.batDau)) }}
+                  onPointerDown={(e) => keoAm(e, m, 'giua')}
+                  data-goi-y={`${m.ten} · ${tgChinhXac(m.batDau)} – ${tgChinhXac(m.ketThuc)}${m.lapLai ? ' · lặp' : ''}`}
+                >
+                  <span>{k === 'nhac' ? '♪ ' : '✦ '}{m.ten}</span>
+                  <i className="mep trai" onPointerDown={(e) => keoAm(e, m, 'trai')} />
+                  <i className="mep phai" onPointerDown={(e) => keoAm(e, m, 'phai')} />
+                </div>
+              ))}
+            </div>
+          ))}
 
           {dauClip.slice(1).map((s) => <div key={`n${s}`} className="cho-noi" style={{ left: x(s), top: CAO_THUOC }} />)}
           {ioA !== null && ioB !== null && <div className="moc-io" style={{ left: x(ioA), width: Math.max(1, x(ioB - ioA)), top: CAO_THUOC }} />}

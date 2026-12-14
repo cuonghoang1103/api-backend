@@ -677,3 +677,22 @@ kbd { font: 600 10.5px var(--font); padding: 0 4px; border: 1px solid currentCol
 .thuoc-tinh-bang dl.phim-tat { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; margin: 0; align-items: center; }
 .thuoc-tinh-bang dl.phim-tat dt, .thuoc-tinh-bang dl.phim-tat dd { margin: 0; }
 .thuoc-tinh-bang dl.phim-tat dd { color: var(--chu-phu); font-size: 12px; }
+
+/* Kho CT Studio */
+.kho { display: flex; flex-direction: column; gap: 6px; }
+.kho .hang-tim { display: flex; gap: 4px; }
+.kho .hang-tim .o-nhap { flex: 1; min-width: 0; }
+.luoi-kho { flex: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); grid-auto-rows: 50px; gap: 4px; max-height: 340px; overflow-y: auto; }
+.o-kho { height: 100%; min-width: 0; padding: 4px; border-radius: 6px; background: var(--nen-sau); border: 1px solid var(--vien-nhat); display: grid; place-items: center; cursor: pointer; overflow: hidden; }
+.o-kho:hover { border-color: var(--nhan); background: var(--mat-2); }
+.o-kho img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.o-kho span { font-size: 11px; color: var(--chu-mo); }
+.ds-am-kho { flex: none; display: flex; flex-direction: column; gap: 2px; max-height: 320px; overflow-y: auto; }
+.dong-am-kho { display: flex; align-items: center; gap: 6px; padding: 3px 2px; border-radius: 5px; font-size: 12px; }
+.dong-am-kho:hover { background: var(--mat-2); }
+.dong-am-kho .ten { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dong-am-kho small { color: var(--chu-mo); flex: none; }
+.khoi-tl.am-phu.nhac { background: var(--goc-nen); color: var(--goc); }
+.khoi-tl.am-phu.sfx { background: color-mix(in srgb, var(--clip-hinh) 35%, var(--mat)); }
+.ghi-nguon { display: flex; flex-direction: column; gap: 4px; padding: 8px; border-radius: 6px; background: var(--nen-sau); }
+.ghi-nguon pre { margin: 0; white-space: pre-wrap; font-size: 11.5px; color: var(--chu-phu); max-height: 120px; overflow-y: auto; }

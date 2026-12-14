@@ -74,18 +74,22 @@ function boKhoangChuoi(ch: Clip[], a: number, b: number): Clip[] {
 }
 
 /** Dời mọi thứ theo thời gian dựng (lớp phủ, mốc, ảnh bìa) khi khoảng [a, b] bị xoá và phần sau dồn lên. */
-function doiKhiXoa(d: DuAn, a: number, b: number): Pick<DuAn, 'lop' | 'danhDau' | 'anhBia'> {
+function doiKhiXoa(d: DuAn, a: number, b: number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia'> {
   const dl = b - a;
-  const lop = d.lop.flatMap((l) => {
+  // Khối theo thời gian dựng (lớp phủ, âm thanh phụ): sau khoảng ⇒ dời lên; chồng khoảng ⇒ co lại; nằm trọn ⇒ bỏ.
+  // Âm thanh phụ co lại KHÔNG đổi `a` — nhạc nền chạy tiếp liền mạch qua chỗ cắt.
+  const doi = <T extends { batDau: number; ketThuc: number }>(ds: T[]): T[] => ds.flatMap((l) => {
     if (l.ketThuc <= a) return [l];
     if (l.batDau >= b) return [{ ...l, batDau: l.batDau - dl, ketThuc: l.ketThuc - dl }];
     const s = l.batDau < a ? l.batDau : a;
     const e = l.ketThuc > b ? l.ketThuc - dl : a;
     return e - s >= 0.1 ? [{ ...l, batDau: s, ketThuc: e }] : [];
   });
+  const lop = doi(d.lop);
+  const amPhu = doi(d.amPhu);
   const danhDau = d.danhDau.flatMap((x) => (x.t < a ? [x] : x.t >= b ? [{ ...x, t: x.t - dl }] : []));
   const t = d.anhBia.t;
-  return { lop, danhDau, anhBia: { ...d.anhBia, t: t < a ? t : t >= b ? t - dl : a } };
+  return { lop, amPhu, danhDau, anhBia: { ...d.anhBia, t: t < a ? t : t >= b ? t - dl : a } };
 }
 
 /** Xoá khoảng [a, b] trên timeline, dồn phần sau (ripple) — clip, lớp phủ, mốc cùng dời. */
@@ -97,9 +101,10 @@ export function xoaKhoang(d: DuAn, a: number, b: number): DuAn {
 }
 
 /** Chèn khoảng trống dài `dai` tại T cho các thứ theo thời gian dựng (lớp/mốc/bìa bắt đầu từ T trở đi dời sau). */
-function doiKhiChen(d: DuAn, T: number, dai: number): Pick<DuAn, 'lop' | 'danhDau' | 'anhBia'> {
+function doiKhiChen(d: DuAn, T: number, dai: number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia'> {
   return {
     lop: d.lop.map((l) => (l.batDau >= T - 1e-6 ? { ...l, batDau: l.batDau + dai, ketThuc: l.ketThuc + dai } : l)),
+    amPhu: d.amPhu.map((l) => (l.batDau >= T - 1e-6 ? { ...l, batDau: l.batDau + dai, ketThuc: l.ketThuc + dai } : l)),
     danhDau: d.danhDau.map((x) => (x.t >= T - 1e-6 ? { ...x, t: x.t + dai } : x)),
     anhBia: d.anhBia.t >= T - 1e-6 ? { ...d.anhBia, t: d.anhBia.t + dai } : d.anhBia,
   };

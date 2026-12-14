@@ -21,8 +21,25 @@ export interface ClipXuat {
   vua: VuaKhung;
 }
 
+/** Âm thanh phụ (nhạc nền / hiệu ứng từ kho) trộn lên tiếng của bản dựng. */
+export interface AmPhuXuat {
+  tep: string;
+  /** Bắt đầu từ giây này của tệp. */
+  a: number;
+  /** Đặt tại giây dựng. */
+  batDau: number;
+  dai: number;
+  lapLai: boolean;
+  /** Hệ số tuyến tính cuối cùng (chuẩn hoá LUFS × âm lượng người chỉnh). */
+  heSo: number;
+  moVao: number;
+  moRa: number;
+}
+
 export interface ThamSoXuat {
   clip: ClipXuat[];
+  /** Nhạc nền / hiệu ứng âm thanh; bản dựng không tiếng vẫn có nhạc. */
+  amPhu: AmPhuXuat[];
   rong: number;
   cao: number;
   fps: number;
@@ -63,6 +80,13 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (t.dsPhu) args.push('-f', 'concat', '-safe', '0', '-i', t.dsPhu);
   const iSrt0 = n + (t.dsPhu ? 1 : 0);
   for (const p of t.phuDeMem) args.push('-i', p.duongDan);
+  const iAm0 = iSrt0 + t.phuDeMem.length;
+  for (const m of t.amPhu) {
+    if (m.lapLai) args.push('-stream_loop', '-1');
+    args.push('-i', m.tep);
+  }
+  const tong = t.clip.reduce((s, c) => s + (c.b - c.a), 0);
+  const coAmRa = t.coTieng || t.amPhu.length > 0;
 
   const W = t.rong;
   const H = t.cao;
@@ -76,13 +100,25 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     }
   });
   loc.push(`${t.clip.map((_, i) => `[v${i}]${t.coTieng ? `[a${i}]` : ''}`).join('')}concat=n=${n}:v=1:a=${t.coTieng ? 1 : 0}[vc]${t.coTieng ? '[ac]' : ''}`);
+  if (!t.coTieng && t.amPhu.length) loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(tong)}[ac]`);
+  if (t.amPhu.length) {
+    t.amPhu.forEach((m, j) => {
+      const dai = s3(m.dai);
+      const ms = Math.round(m.batDau * 1000);
+      let f = `[${iAm0 + j}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start=${s3(m.a)},asetpts=PTS-STARTPTS,atrim=duration=${dai},volume=${s3(m.heSo)}`;
+      if (m.moVao > 0) f += `,afade=t=in:d=${s3(Math.min(m.moVao, m.dai))}`;
+      if (m.moRa > 0) f += `,afade=t=out:st=${s3(Math.max(0, m.dai - m.moRa))}:d=${s3(Math.min(m.moRa, m.dai))}`;
+      loc.push(`${f},adelay=${ms}:all=1[m${j}]`);
+    });
+    loc.push(`[ac]${t.amPhu.map((_, j) => `[m${j}]`).join('')}amix=inputs=${t.amPhu.length + 1}:duration=first:normalize=0:dropout_transition=0[am]`);
+  }
   if (iPhu >= 0) {
     loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H}[phu]`);
     loc.push(`[vc][phu]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vra]`);
   } else loc.push('[vc]format=yuv420p[vra]');
   args.push('-filter_complex', loc.join(';'));
   args.push('-map', '[vra]');
-  if (t.coTieng) args.push('-map', '[ac]');
+  if (coAmRa) args.push('-map', t.amPhu.length ? '[am]' : '[ac]');
   t.phuDeMem.forEach((_, i) => args.push('-map', `${iSrt0 + i}:s`));
 
   if (t.maHoa === 'h264_videotoolbox') {
@@ -90,7 +126,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   } else {
     args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', t.chatLuong === '720p' ? '21' : '19');
   }
-  if (t.coTieng) args.push('-c:a', 'aac', '-b:a', '192k');
+  if (coAmRa) args.push('-c:a', 'aac', '-b:a', '192k');
   if (t.phuDeMem.length) {
     args.push('-c:s', 'mov_text');
     t.phuDeMem.forEach((p, i) => args.push(`-metadata:s:s:${i}`, `language=${p.ngonNgu}`, `-metadata:s:s:${i}`, `title=${p.ten}`));

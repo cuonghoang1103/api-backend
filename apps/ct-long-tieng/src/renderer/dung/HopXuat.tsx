@@ -142,6 +142,17 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
               <span>{td?.giai === 'xong' ? `Mất ${dinhDangThoiLuong(daChay)}` : dangChay ? `Đã chạy ${dinhDangThoiLuong(daChay)}${conLai !== null ? ` · còn ~${dinhDangThoiLuong(conLai)}` : ''}` : ''}</span>
             </div>
             {td?.giai === 'xong' && <span className="chon-duoc" style={{ overflowWrap: 'anywhere' }}>{td.tep}</span>}
+            {td?.giai === 'xong' && td.ghiNguon && (
+              <div className="ghi-nguon">
+                <div className="hang" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <b style={{ fontSize: 12 }}>Ghi nguồn (dán vào mô tả YouTube / TikTok)</b>
+                  <span style={{ flex: 1 }} />
+                  <button className="nut trong nho" onClick={() => { void navigator.clipboard.writeText(td.ghiNguon!); baoToast('Đã chép lời ghi nguồn.'); }}>Chép</button>
+                </div>
+                <pre className="chon-duoc">{td.ghiNguon}</pre>
+                <small className="goi-y">Đã lưu cạnh bản xuất: “… — ghi nguồn.txt”.</small>
+              </div>
+            )}
             {td?.giai === 'loi' && <div className="loi-thanh">{td.loi}</div>}
             {loi && <div className="loi-thanh">{loi}</div>}
           </div>

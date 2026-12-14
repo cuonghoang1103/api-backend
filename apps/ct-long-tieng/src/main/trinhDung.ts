@@ -17,7 +17,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { cauTheoChuoi, tongDaiChuoi } from '../shared/chuoi';
 import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn } from '../shared/duAn';
-import type { ClipXuat, VuaKhung } from '../shared/lenhXuat';
+import type { AmPhuXuat, ClipXuat, VuaKhung } from '../shared/lenhXuat';
+import { gomGhiNguon, heSoChuanHoa } from '../shared/kho';
+import { docKho, tepTrongKho } from './khoStudio';
 import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
 import { docTienDo, dungLenhXuat, vietDsPhu } from '../shared/lenhXuat';
 import { docSrt } from '../shared/srt';
@@ -53,7 +55,7 @@ export async function luuDuAn(goc: string, mucId: string, v: unknown): Promise<v
 
 // ── Ảnh / logo ──────────────────────────────────────────────────────────────
 
-const MIME_ANH: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+const MIME_ANH: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml' };
 const TRAN_ANH = 25 * 1024 * 1024;
 
 /** Chép ảnh người dùng chọn (đường dẫn từ hộp thoại của main) vào `<mục>/tai-nguyen/<sha>.<đuôi>`. */
@@ -61,7 +63,7 @@ export async function chepAnhVaoMuc(goc: string, mucId: string, nguon: string): 
   const thuMuc = duongDanMuc(goc, mucId);
   if (!thuMuc) throw new Error('Không tìm thấy mục thư viện.');
   const duoi = path.extname(nguon).slice(1).toLowerCase();
-  if (!MIME_ANH[duoi]) throw new Error('Chỉ nhận ảnh PNG, JPG hoặc WebP.');
+  if (!MIME_ANH[duoi]) throw new Error('Chỉ nhận ảnh PNG, JPG, WebP hoặc SVG.');
   const st = await fsp.stat(nguon);
   if (st.size > TRAN_ANH) throw new Error('Ảnh lớn quá 25 MB.');
   const buf = await fsp.readFile(nguon);
@@ -77,6 +79,7 @@ function laAnhThat(b: Buffer, duoi: string): boolean {
   if (duoi === 'png') return b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
   if (duoi === 'jpg' || duoi === 'jpeg') return b[0] === 0xff && b[1] === 0xd8;
   if (duoi === 'webp') return b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP';
+  if (duoi === 'svg') return /<svg[\s>]/i.test(b.subarray(0, 4096).toString('utf8'));
   return false;
 }
 
@@ -218,6 +221,19 @@ export async function xuatChay(
     }
   }
 
+  // Âm thanh phụ từ kho: tệp phải còn trong kho; khúc vượt cuối bản dựng bị xén.
+  const amPhuXuat: AmPhuXuat[] = [];
+  for (const m of d.amPhu) {
+    const dai = Math.min(m.ketThuc, tong) - m.batDau;
+    if (dai < 0.05 || m.amLuong <= 0) continue;
+    const tep = await tepTrongKho(m.tep);
+    if (!tep) return huyVoi(`Không tìm thấy "${m.ten || m.tep}" trong kho CT Studio (~/Documents/ct-studio-kho) — kho đã đổi hoặc chưa có trên máy này.`);
+    amPhuXuat.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa });
+  }
+  // Ghi nguồn: mọi mục kho đã dùng (ảnh lớp phủ + âm thanh phụ).
+  const idKho = [...d.lop.flatMap((l) => (l.loai === 'anh' && l.khoId ? [l.khoId] : [])), ...d.amPhu.map((m) => m.khoId)];
+  const ghiNguon = idKho.length ? gomGhiNguon((await docKho()).muc, idKho) : '';
+
   const { rong, cao } = kichThuocXuat(d.xuat.chatLuong, d.xuat.khung, chinh.rong, chinh.cao);
   const tl = tiLeKhung(d.xuat.khung, chinh.rong, chinh.cao);
   const vuaCua = (rN: number, cN: number): VuaKhung => {
@@ -243,7 +259,7 @@ export async function xuatChay(
   const chay = (maHoa: 'h264_videotoolbox' | 'libx264') => new Promise<{ ma: number | null; loi: string; daLam: number }>((resolve) => {
     void layFfmpeg().then((ff) => {
       const args = dungLenhXuat({
-        clip: clipXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
+        clip: clipXuat, amPhu: amPhuXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
         maHoa, chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
       });
       const proc = spawn(ff!, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -290,8 +306,9 @@ export async function xuatChay(
         bao({ phien: ma, giai: 'anh-bia', phanTram: 99, daLam: tong, tong });
         await ganAnhBia(ra, Math.min(d.anhBia.t, Math.max(0, tong - 0.1)), p.thuMucTam);
       }
+      if (ghiNguon) await fsp.writeFile(ra.replace(/\.mp4$/i, ' — ghi nguồn.txt'), ghiNguon, 'utf8').catch(() => undefined);
       p.ra = null; // đã thành tệp thật — dọn phiên không được xoá
-      bao({ phien: ma, giai: 'xong', phanTram: 100, daLam: tong, tong, tep: path.basename(ra) });
+      bao({ phien: ma, giai: 'xong', phanTram: 100, daLam: tong, tong, tep: path.basename(ra), ...(ghiNguon ? { ghiNguon } : {}) });
       await donPhien(ma);
     } catch (e) {
       bao({ phien: ma, giai: 'loi', phanTram: 0, daLam: 0, tong, loi: (e as Error).message });

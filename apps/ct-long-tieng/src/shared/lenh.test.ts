@@ -95,7 +95,7 @@ describe('lệnh thời gian + cài đặt', () => {
   });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(30);
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(33);
   });
 });
 
@@ -162,5 +162,21 @@ describe('lịch sử', () => {
     const r = thucHienLenh(ls, { loai: 'xoaLop', id: 'x' }, 100, null, 0);
     expect(r.ls).toBe(ls);
     expect(r.kq.loi).toBeTruthy();
+  });
+
+  it('âm thanh phụ từ kho: thêm, sửa, kẹp theo độ dài tệp, dời khi cắt bỏ phía trước, xoá', () => {
+    const d0 = duAnMoi(100);
+    const r = apDung(d0, { loai: 'themAmPhu', khoId: 'nhac-nen/x', tep: 'am-thanh/nhac/x.mp3', batDau: 10, thoiLuongTep: 30, lufs: -10 });
+    expect(r.loi).toBeUndefined();
+    const am = r.duAn.amPhu[0];
+    expect([am.batDau, am.ketThuc, am.amLuong, am.kieu]).toEqual([10, 40, 0.3, 'nhac']);
+    expect(apDung(d0, { loai: 'themAmPhu', khoId: 'x', tep: '../ngoai.mp3', batDau: 0, thoiLuongTep: 3 }).loi).toBeTruthy();
+    // Không lặp ⇒ không kéo dài quá tệp; lặp ⇒ được.
+    expect(apDung(r.duAn, { loai: 'suaAmPhu', id: am.id, thayDoi: { ketThuc: 90 } }).duAn.amPhu[0].ketThuc).toBe(40);
+    const lap = apDung(r.duAn, { loai: 'suaAmPhu', id: am.id, thayDoi: { lapLai: true, ketThuc: 90 } }).duAn;
+    expect(lap.amPhu[0].ketThuc).toBe(90);
+    const cat = apDung(lap, { loai: 'catBoDoan', a: 0, b: 5 }).duAn;
+    expect([cat.amPhu[0].batDau, cat.amPhu[0].ketThuc]).toEqual([5, 85]);
+    expect(apDung(cat, { loai: 'xoaAmPhu', id: am.id }).duAn.amPhu).toHaveLength(0);
   });
 });

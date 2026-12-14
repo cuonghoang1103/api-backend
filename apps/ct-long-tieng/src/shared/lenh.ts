@@ -10,10 +10,13 @@
  *
  * `MO_TA_LENH` mô tả từng lệnh bằng lời — đợt 2 sinh JSON schema/tool cho AI từ đây.
  */
-import { datClip, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
+import { daiDung, dungTai, TEN_DUONG_CONG, type DuongCong } from './toc';
+import type { HieuUngNhip, MauToanBai } from './hieuUng';
+import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import {
-  chuanHoaAmPhu, chuanHoaDuAn, chuanHoaLop, laNguonClip, NHAN_DAN,
+  chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, laNguonClip, NHAN_DAN,
   type AmPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
+  type ChuyenCanh, type ChuyenDong,
 } from './duAn';
 
 type PhanLop = Partial<Omit<Lop, 'loai' | 'id'>> & Record<string, unknown>;
@@ -34,7 +37,10 @@ export type Lenh =
   | { loai: 'tachXoa'; t: number; phia: 'truoc' | 'sau' }
   | { loai: 'catTai'; t: number }
   | { loai: 'xoaClip'; id: string }
-  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac' }
+  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac'; toc?: number; duongCong?: DuongCong; chuyen?: ChuyenCanh | null; chuyenDong?: ChuyenDong | null }
+  | { loai: 'chuyenCanhTatCa'; kieu: string | null; dai?: number }
+  | { loai: 'datMau'; thayDoi: Partial<MauToanBai> }
+  | { loai: 'datHieuUngNhip'; thayDoi: Partial<HieuUngNhip> }
   | { loai: 'doiThuTuClip'; id: string; viTri: number }
   | { loai: 'chenDoan'; nguon?: string; a: number; b: number; t?: number; cheDo?: 'chen' | 'ghiDe' }
   | { loai: 'chenDoanCon'; id: string; t?: number; cheDo?: 'chen' | 'ghiDe' }
@@ -78,7 +84,10 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   tachXoa: 'Tách tại t rồi xoá phần trước hoặc phần sau.',
   catTai: 'Tách clip ở giây dựng t thành hai clip (phím S / ⌘B).',
   xoaClip: 'Xoá một clip khỏi rãnh video chính theo id; phần sau dồn lên.',
-  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước).',
+  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước), toc 0,1–8 (tốc độ), duongCong deu | tang | giam | montage | hero | bullet | nhay-vao | nhay-ra (speed ramp), chuyen {kieu, dai} = chuyển cảnh VÀO clip (kieu: whip-trai, whip-phai, zoom, blur, spin, glitch, flash, den, mo hoặc xfade:<tên xfade ffmpeg>; null = cắt thẳng), chuyenDong zoom-vao | zoom-ra | lia-trai | lia-phai | lia-len | lia-xuong (Ken Burns; null = tắt). Đổi tốc độ làm clip dài/ngắn lại, phần sau dồn theo.',
+  chuyenCanhTatCa: 'Đặt cùng một chuyển cảnh cho MỌI chỗ nối giữa các clip (kieu null = bỏ hết), dai giây (mặc định 0,5).',
+  datMau: 'Màu toàn bài: lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, sang/tuongPhan/baoHoa/nhietDo −1..1, hat (hạt phim) 0..1, toiVien 0..1, lopPhu {tep, ten, cheDo normal|screen|overlay|softlight|multiply|addition|lighten|darken, doMo} hoặc null.',
+  datHieuUngNhip: 'Hiệu ứng trên mốc nhịp: theo beat | downbeat; punch (zoom giật), rung, chop (chớp sáng), rgb (tách màu) — mỗi cái 0..1, 0 = tắt. Cần có mốc nhịp (Bắt nhịp nhạc nền trước).',
   doiThuTuClip: 'Chuyển clip tới vị trí viTri (0 = đầu chuỗi) trên rãnh video chính.',
   chenDoan: 'Đặt khúc [a, b] (giây nguồn) của nguồn (\'\' = video chính, hoặc mã mục thư viện khác) vào timeline tại giây dựng t (mặc định cuối): cheDo chen (dồn phần sau) | ghiDe (thay đúng đoạn đó).',
   chenDoanCon: 'Như chenDoan nhưng lấy khúc từ đoạn con đã lưu (id).',
@@ -252,8 +261,8 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       const i = d.chuoi.findIndex((c) => c.id === lenh.id);
       if (i < 0) return { duAn: d, loi: `Không có clip "${String(lenh.id)}".` };
       if (d.chuoi.length === 1) return { duAn: d, loi: 'Đây là clip cuối cùng của bản dựng — không xoá được.' };
-      const dau = d.chuoi.slice(0, i).reduce((s, c) => s + (c.b - c.a), 0);
-      return { duAn: xoaKhoang(d, dau, dau + (d.chuoi[i].b - d.chuoi[i].a)) };
+      const dau = d.chuoi.slice(0, i).reduce((s, c) => s + daiDung(c), 0);
+      return { duAn: xoaKhoang(d, dau, dau + daiDung(d.chuoi[i])) };
     }
     case 'suaClip': {
       const c = d.chuoi.find((x) => x.id === lenh.id);
@@ -262,6 +271,31 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       if (so(lenh.a) || so(lenh.b)) {
         const tran = c.nguon === '' ? thoiLuong : Infinity;
         x = suaKhucClip(x, c.id, so(lenh.a) ? Math.max(0, lenh.a) : c.a, so(lenh.b) ? Math.min(tran, lenh.b) : c.b);
+      }
+      if (lenh.toc !== undefined || lenh.duongCong !== undefined) {
+        const c2 = x.chuoi.find((y) => y.id === c.id)!;
+        const moi = { ...c2 } as Record<string, unknown>;
+        if (so(lenh.toc)) { if (Math.abs(lenh.toc - 1) < 1e-3) delete moi.toc; else moi.toc = Math.max(0.1, Math.min(8, lenh.toc)); }
+        if (lenh.duongCong !== undefined) { if (lenh.duongCong === 'deu' || !(lenh.duongCong in TEN_DUONG_CONG)) delete moi.duongCong; else moi.duongCong = lenh.duongCong; }
+        const i = x.chuoi.findIndex((y) => y.id === c.id);
+        const T0 = x.chuoi.slice(0, i).reduce((s2, y) => s2 + daiDung(y), 0);
+        const cu = daiDung(c2);
+        const moiDai = daiDung(moi as unknown as typeof c2);
+        const chuoi2 = x.chuoi.map((y) => (y.id === c.id ? (moi as unknown as typeof c2) : y));
+        x = dieuChinhDai({ ...x, chuoi: chuoi2 }, T0 + cu, moiDai - cu);
+      }
+      if (lenh.chuyen !== undefined || lenh.chuyenDong !== undefined) {
+        x = {
+          ...x,
+          chuoi: x.chuoi.map((y) => {
+            if (y.id !== c.id) return y;
+            const z = { ...y } as Record<string, unknown>;
+            if (lenh.chuyen !== undefined) { const ch = lenh.chuyen ? chuanHoaChuyen(lenh.chuyen) : null; if (ch) z.chuyen = ch; else delete z.chuyen; }
+            if (lenh.chuyenDong !== undefined) { if (lenh.chuyenDong) z.chuyenDong = lenh.chuyenDong; else delete z.chuyenDong; }
+            return z as unknown as typeof y;
+          }),
+        };
+        x = chuanHoaDuAn(x);
       }
       if (lenh.amLuong !== undefined || lenh.tat !== undefined || lenh.amNguon !== undefined) {
         x = chuanHoaDuAn({
@@ -410,9 +444,9 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
           if (k.nguon !== c.nguon) continue;
           const a = Math.max(c.a, k.a + dem);
           const b = Math.min(c.b, k.b - dem);
-          if (b - a >= 0.1) cat.push([T + a - c.a, T + b - c.a]);
+          if (b - a >= 0.1) cat.push([T + dungTai(c, a), T + dungTai(c, b)]);
         }
-        T += c.b - c.a;
+        T += daiDung(c);
       }
       if (!cat.length) return { duAn: d, loi: 'Không có khoảng lặng nào đủ dài để cắt.' };
       const bo = cat.reduce((s2, [a, b]) => s2 + b - a, 0);
@@ -425,6 +459,16 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return { duAn: chuanHoaDuAn({ ...d, phuDe: { ...d.phuDe, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } }) };
     case 'datKhung':
       return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['khung', 'cachVua', 'reX', 'reY']) } }) };
+    case 'chuyenCanhTatCa': {
+      if (d.chuoi.length < 2) return { duAn: d, loi: 'Cần ít nhất hai clip mới có chỗ nối.' };
+      const ch = lenh.kieu ? chuanHoaChuyen({ kieu: lenh.kieu, dai: so(lenh.dai) ? lenh.dai : 0.5 }) : null;
+      if (lenh.kieu && !ch) return { duAn: d, loi: 'Kiểu chuyển cảnh không hợp lệ.' };
+      return { duAn: { ...d, chuoi: d.chuoi.map((c, i) => { if (i === 0) return c; const z = { ...c }; if (ch) z.chuyen = ch; else delete z.chuyen; return z; }) } };
+    }
+    case 'datMau':
+      return { duAn: chuanHoaDuAn({ ...d, mau: { ...d.mau, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } }) };
+    case 'datHieuUngNhip':
+      return { duAn: chuanHoaDuAn({ ...d, hieuUngNhip: { ...d.hieuUngNhip, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } }) };
     case 'datXuat':
       return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['chatLuong', 'kemPhuDeMem']) } }) };
     case 'datAnhBia':

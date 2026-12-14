@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { tongDaiChuoi } from './chuoi';
 import { duAnMoi } from './duAn';
 import { apDung, ghiLichSu, hoanTac, lamLai, lichSuMoi, MO_TA_LENH, thucHienLenh, type Lenh } from './lenh';
 
@@ -95,7 +96,7 @@ describe('lệnh thời gian + cài đặt', () => {
   });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(36);
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(39);
   });
 });
 
@@ -204,5 +205,30 @@ describe('lịch sử', () => {
     // 10.25–11.75 bị bỏ (1,5 s); đoạn 0,2 s quá ngắn; nguồn khác không đụng.
     expect(r.chuoi.map((c) => [c.a, c.b])).toEqual([[0, 10.25], [11.75, 100]]);
     expect(apDung(d, { loai: 'catKhoangLang', khoang: [{ nguon: '', a: 0, b: 100 }], dem: 0 }).loi).toMatch(/im lặng/);
+  });
+
+  it('tốc độ clip dồn phần sau; chuyển cảnh cho mọi chỗ nối; màu + hiệu ứng nhịp đi qua chuẩn hoá', () => {
+    let d = duAnMoi(20);
+    d = apDung(d, { loai: 'catTai', t: 10 }).duAn;
+    d = apDung(d, { loai: 'themDanhDau', t: 15 }).duAn;
+    const id = d.chuoi[0].id;
+    d = apDung(d, { loai: 'suaClip', id, toc: 2 }, 20).duAn;
+    expect(tongDaiChuoi(d.chuoi)).toBe(15);
+    expect(d.danhDau[0].t).toBe(10); // mốc ở clip sau dồn lên 5 s
+    d = apDung(d, { loai: 'suaClip', id, toc: 1, duongCong: 'bullet' }, 20).duAn;
+    expect(d.chuoi[0].toc).toBeUndefined();
+    expect(d.chuoi[0].duongCong).toBe('bullet');
+    expect(tongDaiChuoi(d.chuoi)).toBeGreaterThan(20);
+    d = apDung(d, { loai: 'chuyenCanhTatCa', kieu: 'whip-trai', dai: 0.4 }).duAn;
+    expect(d.chuoi[0].chuyen).toBeUndefined();
+    expect(d.chuoi[1].chuyen).toEqual({ kieu: 'whip-trai', dai: 0.4 });
+    d = apDung(d, { loai: 'suaClip', id: d.chuoi[1].id, chuyen: null, chuyenDong: 'zoom-vao' }).duAn;
+    expect(d.chuoi[1].chuyen).toBeUndefined();
+    expect(d.chuoi[1].chuyenDong).toBe('zoom-vao');
+    d = apDung(d, { loai: 'datMau', thayDoi: { lut: 'mau/am-ap.cube', hat: 5, nhietDo: 0.4 } }).duAn;
+    expect(d.mau).toMatchObject({ lut: 'mau/am-ap.cube', hat: 1, nhietDo: 0.4 });
+    expect(apDung(d, { loai: 'datMau', thayDoi: { lut: '../../etc/x.cube' } }).duAn.mau.lut).toBeNull();
+    d = apDung(d, { loai: 'datHieuUngNhip', thayDoi: { punch: 0.7, theo: 'beat' } }).duAn;
+    expect(d.hieuUngNhip).toMatchObject({ punch: 0.7, theo: 'beat', rung: 0 });
   });
 });

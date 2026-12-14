@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { batDauClip, cauTheoChuoi, datClip, tongDaiChuoi, viTriTrongChuoi } from './chuoi';
+import { batDauClip, cauTheoChuoi, datClip, tachChuoiTai, tongDaiChuoi, viTriTrongChuoi } from './chuoi';
 import { duAnMoi } from './duAn';
 import type { Clip } from './duAn';
 
@@ -32,5 +32,16 @@ describe('thời gian dựng của chuỗi clip', () => {
     expect(duAn.chuoi[1].id).toBe(id);
     const g = datClip(duAn, { nguon: 'khac', a: 0, b: 1, amLuong: 1, tat: false }, 1, 'ghiDe').duAn.chuoi.map((c) => c.id);
     expect(new Set(g).size).toBe(g.length);
+  });
+
+  it('tách / xoá khúc clip có đường cong tốc độ giữ nguyên tổng độ dài dựng', () => {
+    const c = { id: 'c1', nguon: '', a: 0, b: 10, amLuong: 1, tat: false, duongCong: 'bullet' as const, chuyen: { kieu: 'zoom', dai: 0.5 } };
+    const truoc = tongDaiChuoi([c]);
+    const r = tachChuoiTai([c], truoc * 0.4);
+    expect(r.tach).toBe(true);
+    expect(tongDaiChuoi(r.chuoi)).toBeCloseTo(truoc, 1);
+    expect(r.chuoi[0].chuyen).toBeDefined();
+    expect(r.chuoi[1].chuyen).toBeUndefined();
+    expect(r.chuoi.every((x) => !x.duongCong)).toBe(true);
   });
 });

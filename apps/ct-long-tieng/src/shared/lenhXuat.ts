@@ -6,6 +6,8 @@
  *   [i:a] 48 kHz stereo → âm lượng clip → đệm/xén đúng độ dài   (không tiếng ⇒ im lặng) ⇒ [a_i]
  *   concat n clip ⇒ [vc][ac] → overlay luồng ảnh phủ (thời gian DỰNG, concat demuxer) → yuv420p
  */
+import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip, locThemChuyen, type HieuUngNhip, type MauToanBai } from './hieuUng';
+
 export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number } | { kieu: 'nen-mo' };
 
 export interface ClipXuat {
@@ -21,6 +23,14 @@ export interface ClipXuat {
   vua: VuaKhung;
   /** Tiếng lấy từ tệp khác cùng mốc thời gian (giọng/nhạc đã tách) thay cho tiếng của video. */
   tepAm?: string;
+  /** Đoạn tốc độ (giây nguồn, tuyệt đối) — thiếu = tốc độ 1. */
+  buoc?: Array<{ a: number; b: number; v: number }>;
+  /** Chuyển cảnh VÀO clip này. */
+  chuyen?: { kieu: string; dai: number };
+  /** Máy quay ảo (Ken Burns). */
+  chuyenDong?: string;
+  /** Độ dài tệp nguồn (để biết còn "tay cầm" cho chuyển cảnh không); null = không rõ ⇒ coi như hết. */
+  thoiLuongNguon?: number | null;
 }
 
 /** Âm thanh phụ (nhạc nền / hiệu ứng từ kho) trộn lên tiếng của bản dựng. */
@@ -65,12 +75,33 @@ export interface ThamSoXuat {
   chatLuong: '720p' | '1080p';
   ra: string;
   xuLyAm?: XuLyAmXuat;
+  /** Màu toàn bài (lut/lớp phủ đã là đường dẫn tuyệt đối). */
+  mau?: { m: MauToanBai; lut: string | null; lopPhu: string | null };
+  /** Hiệu ứng theo nhịp + mốc (giây dựng). */
+  nhip?: { n: HieuUngNhip; moc: number[] };
+}
+
+/** Thông tin dựng của từng clip: độ dài trên timeline, tay cầm trước/sau cho chuyển cảnh, chỗ thiếu phải giữ khung. */
+export function boTriClip(ds: ClipXuat[]): Array<{ dai: number; d: number; tT: number; tS: number; padT: number; padS: number; vT: number; vS: number }> {
+  const buocCua = (c: ClipXuat) => c.buoc?.length ? c.buoc : [{ a: c.a, b: c.b, v: 1 }];
+  const dai = ds.map((c) => buocCua(c).reduce((x, y) => x + (y.b - y.a) / y.v, 0));
+  const d = ds.map((c, i) => (i > 0 && c.chuyen && giaiChuyen(c.chuyen.kieu) ? Math.max(0.1, Math.min(c.chuyen.dai, 0.8 * dai[i - 1], 0.8 * dai[i])) : 0));
+  return ds.map((c, i) => {
+    const b = buocCua(c);
+    const vT = b[0].v;
+    const vS = b[b.length - 1].v;
+    const canT = (d[i] / 2) * vT;
+    const canS = ((d[i + 1] ?? 0) / 2) * vS;
+    const tT = Math.min(canT, c.a);
+    const tS = Math.min(canS, c.thoiLuongNguon ? Math.max(0, c.thoiLuongNguon - c.b - 0.05) : 0);
+    return { dai: dai[i], d: d[i], tT, tS, padT: (canT - tT) / vT, padS: (canS - tS) / vS, vT, vS };
+  });
 }
 
 const s3 = (n: number) => String(Math.round(n * 1000) / 1000);
 
 /** Chuỗi lọc đưa một luồng hình `vao` vào khung W×H theo `vua`, kết thúc ở nhãn `ra`. */
-function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: string, hau: string): string[] {
+export function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: string, hau: string): string[] {
   if (vua.kieu === 'cat') return [`${vao}crop=${vua.rong}:${vua.cao}:${vua.x}:${vua.y},scale=${W}:${H}:flags=lanczos,setsar=1,${hau}${ra}`];
   if (vua.kieu === 'nen-mo') {
     const k = ra.slice(1, -1);
@@ -87,7 +118,8 @@ function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: string, ha
 export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (!t.clip.length) throw new Error('Không còn đoạn nào để xuất — rãnh video chính đang trống.');
   const args: string[] = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-progress', 'pipe:1', '-nostats'];
-  for (const c of t.clip) args.push('-ss', s3(c.a), '-t', s3(c.b - c.a), '-i', c.tep);
+  const bt = boTriClip(t.clip);
+  t.clip.forEach((c, i) => args.push('-ss', s3(c.a - bt[i].tT), '-t', s3(c.b - c.a + bt[i].tT + bt[i].tS), '-i', c.tep));
   const n = t.clip.length;
   const iPhu = t.dsPhu ? n : -1;
   if (t.dsPhu) args.push('-f', 'concat', '-safe', '0', '-i', t.dsPhu);
@@ -107,22 +139,97 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     iTach.set(i, iSau);
     iSau += 1;
   });
-  const tong = t.clip.reduce((s, c) => s + (c.b - c.a), 0);
+  const iLopPhu = t.mau?.lopPhu ? iSau : -1;
+  if (t.mau?.lopPhu) { args.push('-stream_loop', '-1', '-i', t.mau.lopPhu); iSau += 1; }
+  const tong = bt.reduce((s, x) => s + x.dai, 0);
   const coAmRa = t.coTieng || t.amPhu.length > 0;
 
   const W = t.rong;
   const H = t.cao;
   const loc: string[] = [];
+  const nhanh = (vao: string, len: number, phan: Array<{ tu: number; den: number; v: number }>, la: string, laAm: boolean, ra: string): string => {
+    // Chia một luồng (giây đầu vào) thành các đoạn tốc độ không đổi rồi nối lại; một đoạn tốc độ 1 ⇒ chỉ trim.
+    const tr = laAm ? 'atrim' : 'trim';
+    const pts = laAm ? 'asetpts' : 'setpts';
+    const tempo = (v: number) => {
+      if (!laAm) return `${pts}=(PTS-STARTPTS)/${s3(v)}`;
+      const ds: string[] = [];
+      let x = v;
+      while (x < 0.5) { ds.push('atempo=0.5'); x /= 0.5; }
+      while (x > 2) { ds.push('atempo=2'); x /= 2; }
+      if (Math.abs(x - 1) > 1e-4) ds.push(`atempo=${s3(x)}`);
+      return [`${pts}=PTS-STARTPTS`, ...ds].join(',');
+    };
+    const ph = phan.filter((p) => p.den - p.tu > 1e-4);
+    if (ph.length <= 1) {
+      const p = ph[0] ?? { tu: 0, den: len, v: 1 };
+      if (p.tu < 1e-4 && p.v === 1) return vao; // cả đầu vào, tốc độ 1 ⇒ khỏi lọc
+      loc.push(`${vao}${tr}=start=${s3(p.tu)}:end=${s3(p.den)},${tempo(p.v)}${ra}`);
+      return ra;
+    }
+    loc.push(`${vao}${laAm ? 'asplit' : 'split'}=${ph.length}${ph.map((_, k) => `[${la}s${k}]`).join('')}`);
+    ph.forEach((p, k) => loc.push(`[${la}s${k}]${tr}=start=${s3(p.tu)}:end=${s3(p.den)},${tempo(p.v)}[${la}p${k}]`));
+    loc.push(`${ph.map((_, k) => `[${la}p${k}]`).join('')}concat=n=${ph.length}:v=${laAm ? 0 : 1}:a=${laAm ? 1 : 0}${ra}`);
+    return ra;
+  };
   t.clip.forEach((c, i) => {
-    const dai = s3(c.b - c.a);
-    loc.push(...locVua(`[${i}:v]`, c.vua, W, H, `[v${i}]`, `fps=${t.fps},format=yuv420p,trim=duration=${dai},setpts=PTS-STARTPTS`));
+    const b = bt[i];
+    const buoc = c.buoc?.length ? c.buoc : [{ a: c.a, b: c.b, v: 1 }];
+    const goc = c.a - b.tT; // giây nguồn ứng với giây 0 của đầu vào
+    const phan = [
+      { tu: 0, den: b.tT, v: b.vT },
+      ...buoc.map((x) => ({ tu: x.a - goc, den: x.b - goc, v: x.v })),
+      { tu: c.b - goc, den: c.b - goc + b.tS, v: b.vS },
+    ];
+    const daiTong = b.padT + b.tT / b.vT + b.dai + b.tS / b.vS + b.padS;
+    const vVao = nhanh(`[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
+    const hau = [`fps=${t.fps}`, 'format=yuv420p'];
+    if (b.padT > 0.001 || b.padS > 0.001) hau.push(`tpad=start_mode=clone:start_duration=${s3(b.padT)}:stop_mode=clone:stop_duration=${s3(b.padS)}`);
+    const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
+    loc.push(...locVua(vVao, c.vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
     if (t.coTieng) {
-      if (iTach.has(i) && c.amLuong > 0) loc.push(`[${iTach.get(i)}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${s3(c.amLuong)},apad,atrim=duration=${dai},asetpts=PTS-STARTPTS[a${i}]`);
-      else if (c.coAm && c.amLuong > 0) loc.push(`[${i}:a]aresample=48000,aformat=channel_layouts=stereo,volume=${s3(c.amLuong)},apad,atrim=duration=${dai},asetpts=PTS-STARTPTS[a${i}]`);
-      else loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${dai}[a${i}]`);
+      const tail = `volume=${s3(c.amLuong)},apad,atrim=duration=${s3(b.dai)},asetpts=PTS-STARTPTS[a${i}]`;
+      const pAm = buoc.map((x) => ({ tu: x.a - c.a, den: x.b - c.a, v: x.v }));
+      if ((iTach.has(i) || c.coAm) && c.amLuong > 0) {
+        const vao = iTach.has(i) ? `[${iTach.get(i)}:a]` : `[${i}:a]`;
+        const lech = iTach.has(i) ? 0 : b.tT;
+        const ph = pAm.map((p) => ({ ...p, tu: p.tu + lech, den: p.den + lech }));
+        if (ph.length === 1 && ph[0].v === 1) {
+          const cat = lech > 1e-4 ? `atrim=start=${s3(lech)},asetpts=PTS-STARTPTS,` : '';
+          loc.push(`${vao}aresample=48000,aformat=channel_layouts=stereo,${cat}${tail}`);
+        } else {
+          loc.push(`${vao}aresample=48000,aformat=channel_layouts=stereo[ar${i}]`);
+          loc.push(`${nhanh(`[ar${i}]`, c.b - c.a, ph, `a${i}`, true, `[aq${i}]`)}${tail}`);
+        }
+      } else loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(b.dai)}[a${i}]`);
     }
   });
-  loc.push(`${t.clip.map((_, i) => `[v${i}]${t.coTieng ? `[a${i}]` : ''}`).join('')}concat=n=${n}:v=1:a=${t.coTieng ? 1 : 0}[vc]${t.coTieng ? '[ac]' : ''}`);
+  // Ghép hình: nối thẳng, hoặc xfade ở chỗ có chuyển cảnh (tay cầm hai bên ⇒ thời lượng không đổi).
+  let cur = '[v0]';
+  let T = 0;
+  const them: string[] = [];
+  for (let i = 1; i < n; i += 1) {
+    T += bt[i - 1].dai;
+    const o = i === n - 1 ? '[vg]' : `[vx${i}]`;
+    const g = t.clip[i].chuyen ? giaiChuyen(t.clip[i].chuyen!.kieu) : null;
+    if (g && bt[i].d > 0) {
+      loc.push(`${cur}[v${i}]xfade=transition=${g.xfade}:duration=${s3(bt[i].d)}:offset=${s3(T - bt[i].d / 2)}${o}`);
+      if (g.them) them.push(...locThemChuyen(g.them, T, bt[i].d));
+    } else loc.push(`${cur}[v${i}]concat=n=2:v=1:a=0${o}`);
+    cur = o;
+  }
+  if (n === 1) loc.push('[v0]null[vg]');
+  const sau = [...them, ...(t.nhip ? locNhip(t.nhip.n, t.nhip.moc, W, H, t.fps) : [])];
+  loc.push(`[vg]${sau.length ? `${sau.join(',')},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
+  if (t.mau && (!laMauMacDinh(t.mau.m) || t.mau.lut)) {
+    const m = t.mau.m;
+    if (iLopPhu >= 0 && m.lopPhu) {
+      loc.push(...locMau(m, t.mau.lut, '[vh]', '[vm0]'));
+      loc.push(`[${iLopPhu}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${t.fps},format=gbrp[lp]`);
+      loc.push(`[vm0]format=gbrp[vm1]`, `[vm1][lp]blend=all_mode=${BLEND_FFMPEG[m.lopPhu.cheDo]}:all_opacity=${s3(m.lopPhu.doMo)}:shortest=1,format=yuv420p[vc]`);
+    } else loc.push(...locMau(m, t.mau.lut, '[vh]', '[vc]'));
+  } else loc.push('[vh]null[vc]');
+  if (t.coTieng) loc.push(`${t.clip.map((_, i) => `[a${i}]`).join('')}concat=n=${n}:v=0:a=1[ac]`);
   if (!t.coTieng && t.amPhu.length) loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(tong)}[ac]`);
   const xl = t.xuLyAm ?? { khuNhieu: false, giamNhacKhiNoi: false, lufs: null };
   let nhanAm = '[ac]';

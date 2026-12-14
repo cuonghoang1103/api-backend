@@ -382,6 +382,10 @@ function dangKyIpc(): void {
     }
     return { ok: true, khoang };
   });
+  xuLy(KENH.khungMau, (id: unknown, v: unknown, t: unknown) => {
+    const m = kiemMucId(id);
+    return m ? dung.khungMauThat(hang.thuMucKetQua, m, v, t) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
   xuLy(KENH.taoPhuDe, async (id: unknown, nn: unknown) => {
     const m = kiemMucId(id);
     if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };

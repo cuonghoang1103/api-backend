@@ -15,14 +15,16 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { cauTheoChuoi, tongDaiChuoi } from '../shared/chuoi';
+import { cauTheoChuoi, tongDaiChuoi, viTriTrongChuoi } from '../shared/chuoi';
 import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn } from '../shared/duAn';
 import type { AmPhuXuat, ClipXuat, VuaKhung } from '../shared/lenhXuat';
 import { gomGhiNguon, heSoChuanHoa } from '../shared/kho';
 import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
+import { buocToc } from '../shared/toc';
+import { BLEND_FFMPEG, coHieuUngNhip, laMauMacDinh, locMau } from '../shared/hieuUng';
 import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
-import { docTienDo, dungLenhXuat, vietDsPhu } from '../shared/lenhXuat';
+import { docTienDo, dungLenhXuat, locVua, vietDsPhu } from '../shared/lenhXuat';
 import { docSrt } from '../shared/srt';
 import { chayFfmpeg, doTep, dsMaHoa, layFfmpeg } from './doVideo';
 import { docPhuDe, duongDanMuc, tepVideoCua } from './thuVien';
@@ -232,8 +234,13 @@ export async function xuatChay(
     amPhuXuat.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu });
   }
   // Ghi nguồn: mọi mục kho đã dùng (ảnh lớp phủ + âm thanh phụ).
-  const idKho = [...d.lop.flatMap((l) => (l.loai === 'anh' && l.khoId ? [l.khoId] : [])), ...d.amPhu.map((m) => m.khoId)];
-  const ghiNguon = idKho.length ? gomGhiNguon((await docKho()).muc, idKho) : '';
+  const kho = await docKho();
+  const duongMau = [d.mau.lut, d.mau.lopPhu?.tep].filter(Boolean);
+  const idKho = [
+    ...d.lop.flatMap((l) => (l.loai === 'anh' && l.khoId ? [l.khoId] : [])), ...d.amPhu.map((m) => m.khoId),
+    ...kho.muc.filter((m) => m.duongDan && duongMau.includes(m.duongDan)).map((m) => m.id),
+  ];
+  const ghiNguon = idKho.length ? gomGhiNguon(kho.muc, idKho) : '';
 
   const { rong, cao } = kichThuocXuat(d.xuat.chatLuong, d.xuat.khung, chinh.rong, chinh.cao);
   const tl = tiLeKhung(d.xuat.khung, chinh.rong, chinh.cao);
@@ -250,8 +257,25 @@ export async function xuatChay(
       if (!t) return huyVoi('Có clip dùng tiếng đã tách (giọng/nhạc) nhưng chưa tách xong — đợi việc tách hoặc đổi lại “Tiếng gốc”.');
       tepAm = c.amNguon === 'giong' ? t.giong : t.nhac;
     }
-    clipXuat.push({ tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaCua(n.rong, n.cao), ...(tepAm ? { tepAm } : {}) });
+    clipXuat.push({
+      tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaCua(n.rong, n.cao),
+      thoiLuongNguon: n.thoiLuong,
+      ...(tepAm ? { tepAm } : {}),
+      ...((c.toc ?? 1) !== 1 || c.duongCong ? { buoc: buocToc(c) } : {}),
+      ...(c.chuyen ? { chuyen: c.chuyen } : {}),
+      ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),
+    });
   }
+  // Màu toàn bài: LUT + lớp phủ là tệp trong kho (phải còn trên máy).
+  let mauXuat: { m: typeof d.mau; lut: string | null; lopPhu: string | null } | undefined;
+  if (!laMauMacDinh(d.mau)) {
+    const lut = d.mau.lut ? await tepTrongKho(d.mau.lut) : null;
+    if (d.mau.lut && !lut) return huyVoi(`Không tìm thấy bộ màu "${d.mau.lutTen || d.mau.lut}" trong kho CT Studio.`);
+    const lopPhu = d.mau.lopPhu ? await tepTrongKho(d.mau.lopPhu.tep) : null;
+    if (d.mau.lopPhu && !lopPhu) return huyVoi(`Không tìm thấy lớp phủ "${d.mau.lopPhu.ten}" trong kho CT Studio.`);
+    mauXuat = { m: d.mau, lut, lopPhu };
+  }
+  const mocNhip = d.danhDau.filter((x) => (d.hieuUngNhip.theo === 'beat' ? x.loai === 'beat' || x.loai === 'downbeat' : x.loai === 'downbeat')).map((x) => x.t).filter((x) => x < tong).sort((a, b) => a - b);
   const thuMuc = duongDanMuc(goc, p.mucId);
   if (!thuMuc) return huyVoi('Không tìm thấy mục thư viện.');
   const coSan = new Set(await fsp.readdir(thuMuc));
@@ -270,6 +294,8 @@ export async function xuatChay(
         clip: clipXuat, amPhu: amPhuXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
         maHoa, chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
         xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null },
+        ...(mauXuat ? { mau: mauXuat } : {}),
+        ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
       });
       const proc = spawn(ff!, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
       p.proc = proc;
@@ -335,4 +361,46 @@ async function ganAnhBia(ra: string, t: number, tam: string): Promise<void> {
   const tamMp4 = path.join(tam, 'bia.mp4');
   const r2 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-i', ra, '-i', jpg, '-map', '0', '-map', '1', '-c', 'copy', '-c:v:1', 'mjpeg', '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', '-f', 'mp4', tamMp4], 300_000);
   if (r2.ma === 0 && fs.existsSync(tamMp4)) await fsp.copyFile(tamMp4, ra);
+}
+
+/**
+ * "Xem khung màu thật": dựng đúng MỘT khung ở giây dựng T với chuỗi màu của bản xuất (LUT kho, chỉnh màu, tối viền,
+ * hạt, lớp phủ) — để xem LUT mà CSS không mô phỏng được. Trả data URL JPEG cỡ khung ra (cạnh ngắn 540).
+ */
+export async function khungMauThat(goc: string, mucId: string, v: unknown, T: unknown): Promise<{ ok: boolean; loi?: string; url?: string }> {
+  if (typeof T !== 'number' || !Number.isFinite(T)) return { ok: false, loi: 'Thiếu giây.' };
+  const d = chuanHoaDuAn(v);
+  const vt = viTriTrongChuoi(d.chuoi, T);
+  if (!vt) return { ok: false, loi: 'Bản dựng trống.' };
+  const c = d.chuoi[vt.i];
+  const ban = c.nguon === '' && d.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi';
+  const tep = await tepVideoCua(goc, c.nguon || mucId, ban) ?? await tepVideoCua(goc, c.nguon || mucId, ban === 'vi' ? 'viGoc' : 'vi');
+  if (!tep) return { ok: false, loi: 'Không tìm thấy video.' };
+  const dt = await doTep(tep);
+  const chinhTep = await tepVideoCua(goc, mucId, ban) ?? tep;
+  const chinh = chinhTep === tep ? dt : await doTep(chinhTep);
+  const k = kichThuocXuat('720p', d.xuat.khung, chinh.rong ?? 1920, chinh.cao ?? 1080);
+  const s = 540 / Math.min(k.rong, k.cao);
+  const W = Math.round((k.rong * s) / 2) * 2;
+  const H = Math.round((k.cao * s) / 2) * 2;
+  const tl = tiLeKhung(d.xuat.khung, chinh.rong ?? 1920, chinh.cao ?? 1080);
+  const rN = dt.rong ?? 1920;
+  const cN = dt.cao ?? 1080;
+  const vua: VuaKhung = Math.abs(rN / cN - tl) < 0.01 ? { kieu: 'gian' } : d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
+  const lut = d.mau.lut ? await tepTrongKho(d.mau.lut) : null;
+  const lopPhu = d.mau.lopPhu ? await tepTrongKho(d.mau.lopPhu.tep) : null;
+  const loc = [...locVua('[0:v]', vua, W, H, '[v0]', 'format=yuv420p')];
+  if (lopPhu && d.mau.lopPhu) {
+    loc.push(...locMau(d.mau, lut, '[v0]', '[m0]'));
+    loc.push(`[1:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},format=gbrp[lp]`, '[m0]format=gbrp[m1]', `[m1][lp]blend=all_mode=${BLEND_FFMPEG[d.mau.lopPhu.cheDo]}:all_opacity=${d.mau.lopPhu.doMo}[ra]`);
+  } else loc.push(...locMau(d.mau, lut, '[v0]', '[ra]'));
+  const tam = path.join(os.tmpdir(), `ctlt-mau-${process.pid}-${Date.now()}.jpg`);
+  const args = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tep];
+  if (lopPhu) args.push('-ss', '0.5', '-i', lopPhu);
+  args.push('-filter_complex', loc.join(';'), '-map', '[ra]', '-frames:v', '1', '-q:v', '3', tam);
+  const r = await chayFfmpeg(args, 30_000);
+  try {
+    if (r.ma !== 0) return { ok: false, loi: `ffmpeg: ${r.loi.trim().split('\n').slice(-1)[0] ?? 'lỗi'}` };
+    return { ok: true, url: `data:image/jpeg;base64,${(await fsp.readFile(tam)).toString('base64')}` };
+  } finally { await fsp.rm(tam, { force: true }); }
 }

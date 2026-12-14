@@ -14,6 +14,8 @@
  */
 
 import { laDuongKho } from './kho';
+import { MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type HieuUngNhip, type MauToanBai } from './hieuUng';
+import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
@@ -129,7 +131,22 @@ export interface Clip {
   tat: boolean;
   /** Tiếng của clip: gốc, chỉ giọng hoặc chỉ nhạc (sau khi tách bằng demucs trên máy). Thiếu = gốc. */
   amNguon?: 'giong' | 'nhac';
+  /** Tốc độ (0,1–8; thiếu = 1) và đường cong tốc độ (speed ramp). */
+  toc?: number;
+  duongCong?: DuongCong;
+  /** Chuyển cảnh VÀO clip này từ clip trước (thiếu = cắt thẳng). */
+  chuyen?: ChuyenCanh;
+  /** Máy quay ảo trên clip (Ken Burns): zoom / lia. */
+  chuyenDong?: ChuyenDong;
 }
+
+/** Chuyển cảnh: `xfade:<tên>` (bộ lọc xfade của ffmpeg) hoặc kiểu dựng sẵn whip/zoom/spin/glitch…; dài 0,1–2 s. */
+export interface ChuyenCanh { kieu: string; dai: number }
+export type ChuyenDong = 'zoom-vao' | 'zoom-ra' | 'lia-trai' | 'lia-phai' | 'lia-len' | 'lia-xuong';
+export const CHUYEN_DONG: ChuyenDong[] = ['zoom-vao', 'zoom-ra', 'lia-trai', 'lia-phai', 'lia-len', 'lia-xuong'];
+export const TEN_CHUYEN_DONG: Record<ChuyenDong, string> = {
+  'zoom-vao': 'Zoom chậm vào', 'zoom-ra': 'Zoom chậm ra', 'lia-trai': 'Lia sang trái', 'lia-phai': 'Lia sang phải', 'lia-len': 'Lia lên', 'lia-xuong': 'Lia xuống',
+};
 
 /** Âm thanh phụ (nhạc nền, hiệu ứng âm thanh) lấy từ kho — đặt theo thời gian dựng. */
 export interface AmPhu {
@@ -168,6 +185,10 @@ export interface DuAn {
   phuDe: KieuPhuDe;
   anhBia: { bat: boolean; t: number };
   xuat: { chatLuong: ChatLuong; kemPhuDeMem: boolean; khung: KhungXuat; cachVua: CachVua; reX: number; reY: number };
+  /** Màu toàn bài (lớp điều chỉnh): LUT kho, chỉnh cơ bản, hạt phim, tối viền, lớp phủ kho. */
+  mau: MauToanBai;
+  /** Hiệu ứng trên mốc nhịp (punch zoom, rung, chớp, tách RGB). */
+  hieuUngNhip: HieuUngNhip;
   capNhat: string;
 }
 
@@ -189,6 +210,8 @@ export function duAnMoi(thoiLuongChinh = 0): DuAn {
     phuDe: { bat: false, nguon: 'vi', font: 'Be Vietnam Pro', co: 46, mau: '#ffffff', mauGoc: '#f3c26b', kieu: 'nen', viTri: 'duoi' },
     anhBia: { bat: false, t: 3 },
     xuat: { chatLuong: '1080p', kemPhuDeMem: true, khung: 'goc', cachVua: 'cat', reX: 0.5, reY: 0.5 },
+    mau: { ...MAU_MAC_DINH },
+    hieuUngNhip: { ...NHIP_MAC_DINH },
     capNhat: new Date(0).toISOString(),
   };
 }
@@ -292,6 +315,33 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
 export const laNguonClip = (v: unknown): v is string =>
   typeof v === 'string' && v.length <= 255 && !/[\\/\u0000]/.test(v) && v !== '.' && v !== '..';
 
+const CHE_DO: CheDoHoaTron[] = ['normal', 'screen', 'overlay', 'softlight', 'multiply', 'addition', 'lighten', 'darken'];
+
+export function chuanHoaMau(v: unknown): MauToanBai {
+  const o = (typeof v === 'object' && v ? v : {}) as Record<string, unknown>;
+  const lp = (typeof o.lopPhu === 'object' && o.lopPhu ? o.lopPhu : null) as Record<string, unknown> | null;
+  return {
+    lut: laDuongKho(o.lut) && /\.cube$/i.test(o.lut as string) ? (o.lut as string) : null,
+    lutTen: chu(o.lutTen, '', 80),
+    lutManh: so(o.lutManh, 1, 0, 1),
+    sang: so(o.sang, 0, -1, 1), tuongPhan: so(o.tuongPhan, 0, -1, 1), baoHoa: so(o.baoHoa, 0, -1, 1), nhietDo: so(o.nhietDo, 0, -1, 1),
+    hat: so(o.hat, 0, 0, 1), toiVien: so(o.toiVien, 0, 0, 1),
+    lopPhu: lp && laDuongKho(lp.tep) ? { tep: lp.tep as string, ten: chu(lp.ten, '', 80), cheDo: mot(lp.cheDo, CHE_DO, 'overlay'), doMo: so(lp.doMo, 0.5, 0, 1) } : null,
+  };
+}
+
+export function chuanHoaNhip(v: unknown): HieuUngNhip {
+  const o = (typeof v === 'object' && v ? v : {}) as Record<string, unknown>;
+  return { theo: mot(o.theo, ['beat', 'downbeat'] as const, 'downbeat'), punch: so(o.punch, 0, 0, 1), rung: so(o.rung, 0, 0, 1), chop: so(o.chop, 0, 0, 1), rgb: so(o.rgb, 0, 0, 1) };
+}
+
+export function chuanHoaChuyen(v: unknown): ChuyenCanh | null {
+  if (typeof v !== 'object' || v === null) return null;
+  const o = v as Record<string, unknown>;
+  if (typeof o.kieu !== 'string' || !/^[a-z0-9:_-]{2,60}$/i.test(o.kieu)) return null;
+  return { kieu: o.kieu, dai: so(o.dai, 0.5, 0.1, 2) };
+}
+
 function chuanHoaClip(v: unknown, i: number): Clip | null {
   if (typeof v !== 'object' || v === null) return null;
   const o = v as Record<string, unknown>;
@@ -306,6 +356,10 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     amLuong: so(o.amLuong, 1, 0, 2),
     tat: bool(o.tat, false),
     ...(o.amNguon === 'giong' || o.amNguon === 'nhac' ? { amNguon: o.amNguon } : {}),
+    ...(typeof o.toc === 'number' && Number.isFinite(o.toc) && o.toc !== 1 ? { toc: Math.max(TOC_MIN, Math.min(TOC_MAX, o.toc)) } : {}),
+    ...(typeof o.duongCong === 'string' && o.duongCong in TEN_DUONG_CONG && o.duongCong !== 'deu' ? { duongCong: o.duongCong as DuongCong } : {}),
+    ...(chuanHoaChuyen(o.chuyen) ? { chuyen: chuanHoaChuyen(o.chuyen)! } : {}),
+    ...(typeof o.chuyenDong === 'string' && (CHUYEN_DONG as string[]).includes(o.chuyenDong) ? { chuyenDong: o.chuyenDong as ChuyenDong } : {}),
   };
 }
 
@@ -423,6 +477,8 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
       reX: so(xuat.reX, 0.5, 0, 1),
       reY: so(xuat.reY, 0.5, 0, 1),
     },
+    mau: chuanHoaMau(o.mau),
+    hieuUngNhip: chuanHoaNhip(o.hieuUngNhip),
     capNhat: typeof o.capNhat === 'string' && !Number.isNaN(Date.parse(o.capNhat)) ? o.capNhat : md.capNhat,
   };
 }

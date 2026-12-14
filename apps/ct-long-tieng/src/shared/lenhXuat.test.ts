@@ -27,7 +27,8 @@ describe('dungLenhXuat', () => {
     const l = loc(a);
     expect(l).toContain('[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=1,apad,atrim=duration=10');
     expect(l).toContain('anullsrc=r=48000:cl=stereo,atrim=duration=5[a1]'); // clip không tiếng ⇒ im lặng đủ dài
-    expect(l).toContain('[v0][a0][v1][a1]concat=n=2:v=1:a=1[vc][ac]');
+    expect(l).toContain('[v0][v1]concat=n=2:v=1:a=0[vg]');
+    expect(l).toContain('[a0][a1]concat=n=2:v=0:a=1[ac]');
     expect(l).toContain('[2:v]format=rgba');
     expect(l).toContain('[v1m][v1r]overlay=(W-w)/2:(H-h)/2');
     expect(a).toContain('3:s');
@@ -35,7 +36,7 @@ describe('dungLenhXuat', () => {
   });
   it('không tiếng ⇒ concat a=0, không mã hoá âm; clip tắt tiếng ⇒ im lặng', () => {
     const b = dungLenhXuat({ ...goc, coTieng: false, dsPhu: null, phuDeMem: [] });
-    expect(loc(b)).toContain('concat=n=2:v=1:a=0[vc]');
+    expect(loc(b)).toContain('concat=n=2:v=1:a=0[vg]');
     expect(b).not.toContain('-c:a');
     const c = dungLenhXuat({ ...goc, clip: [{ ...goc.clip[0], amLuong: 0 }] });
     expect(loc(c)).toContain('anullsrc');
@@ -82,6 +83,33 @@ describe('dungLenhXuat', () => {
     const b = dungLenhXuat({ ...goc, xuLyAm: { khuNhieu: false, giamNhacKhiNoi: true, lufs: -14 } });
     expect(loc(b)).toContain('[ac]loudnorm=I=-14');
     expect(loc(b)).not.toContain('sidechain');
+  });
+  it('tốc độ + chuyển cảnh có tay cầm (thời lượng không đổi) + Ken Burns + hiệu ứng nhịp + màu', () => {
+    const t: ThamSoXuat = {
+      ...goc, dsPhu: null, phuDeMem: [],
+      clip: [
+        { ...goc.clip[0], buoc: [{ a: 10, b: 20, v: 2 }], thoiLuongNguon: 60 },
+        { ...goc.clip[1], chuyen: { kieu: 'whip-trai', dai: 0.6 }, chuyenDong: 'zoom-vao', thoiLuongNguon: 5 },
+      ],
+      nhip: { n: { theo: 'beat', punch: 1, rung: 0, chop: 0.5, rgb: 0 }, moc: [1, 2] },
+      mau: { m: { lut: 'mau/x.cube', lutTen: 'X', lutManh: 0.5, sang: 0, tuongPhan: 0.2, baoHoa: 0, nhietDo: 0.5, hat: 0.3, toiVien: 0.4, lopPhu: null }, lut: '/kho/mau/x.cube', lopPhu: null },
+    };
+    const a = dungLenhXuat(t);
+    const j = a.join(' ');
+    // Clip 1 (tốc độ 2) cần tay cầm sau 0,3 s dựng = 0,6 s nguồn; clip 2 bắt đầu từ 0 ⇒ không có tay cầm trước ⇒ giữ khung 0,3 s.
+    expect(j).toContain('-ss 10 -t 10.6 -i /v/a [VI].mp4');
+    expect(j).toContain('-ss 0 -t 5 -i /v/b.mov');
+    const l = loc(a);
+    expect(l).toContain('setpts=(PTS-STARTPTS)/2');
+    expect(l).toContain('atempo=2');
+    expect(l).toContain('tpad=start_mode=clone:start_duration=0.3');
+    expect(l).toContain('xfade=transition=slideleft:duration=0.6:offset=4.7');
+    expect(l).toContain("avgblur=sizeX=48:sizeY=1:enable='between(t,4.7,5.3)'");
+    expect(l).toContain('zoompan=z=');
+    expect(l).toContain("eq=brightness='0.225*(");
+    expect(l).toContain("lut3d=file='/kho/mau/x.cube'");
+    expect(l).toContain('blend=all_mode=normal:all_opacity=0.5');
+    expect(l).toContain('trim=duration=10[vh]'); // 10/2 + 5 = 10 giây dựng
   });
   it('chuỗi trống ⇒ báo lỗi rõ', () => {
     expect(() => dungLenhXuat({ ...goc, clip: [] })).toThrow(/trống/);

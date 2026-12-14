@@ -3,12 +3,14 @@
  * T = giây trên timeline (0 = đầu bản xuất); mỗi clip chiếm [batDau(i), batDau(i) + (b − a)].
  */
 import type { CauTg, Clip, DuAn } from './duAn';
+import { daiDung, dungTai, nguonTai } from './toc';
 
-export const daiClip = (c: Pick<Clip, 'a' | 'b'>) => c.b - c.a;
+/** Thời lượng clip trên timeline (tính cả tốc độ / đường cong). */
+export const daiClip = (c: Pick<Clip, 'a' | 'b' | 'toc' | 'duongCong'>) => daiDung(c);
 
 export function tongDaiChuoi(ch: Clip[]): number {
   let s = 0;
-  for (const c of ch) s += c.b - c.a;
+  for (const c of ch) s += daiDung(c);
   return s;
 }
 
@@ -16,7 +18,7 @@ export function tongDaiChuoi(ch: Clip[]): number {
 export function batDauClip(ch: Clip[]): number[] {
   const ra: number[] = [];
   let s = 0;
-  for (const c of ch) { ra.push(s); s += c.b - c.a; }
+  for (const c of ch) { ra.push(s); s += daiDung(c); }
   return ra;
 }
 
@@ -26,8 +28,8 @@ export function viTriTrongChuoi(ch: Clip[], T: number): { i: number; tn: number 
   let s = 0;
   const t = Math.max(0, T);
   for (let i = 0; i < ch.length; i += 1) {
-    const dai = ch[i].b - ch[i].a;
-    if (t < s + dai - 1e-6) return { i, tn: ch[i].a + (t - s) };
+    const dai = daiDung(ch[i]);
+    if (t < s + dai - 1e-6) return { i, tn: nguonTai(ch[i], t - s) };
     s += dai;
   }
   const i = ch.length - 1;
@@ -48,9 +50,28 @@ export function tachChuoiTai(ch: Clip[], T: number): { chuoi: Clip[]; tach: bool
   if (!v) return { chuoi: ch, tach: false };
   const c = ch[v.i];
   if (v.tn - c.a < 0.05 || c.b - v.tn < 0.05) return { chuoi: ch, tach: false };
-  const trai = { ...c, b: v.tn };
-  const phai = { ...c, id: taoIdClip(ch), a: v.tn };
+  const trai: Clip = { ...c, b: v.tn };
+  const phai: Clip = { ...c, id: taoIdClip(ch), a: v.tn };
+  delete phai.chuyen; // chuyển cảnh VÀO thuộc nửa trái
+  if (c.duongCong) {
+    // Đường cong phủ cả clip — tách ra thì mỗi nửa giữ tốc độ trung bình của chính nó ⇒ tổng độ dài không đổi.
+    const x = dungTai(c, v.tn);
+    delete trai.duongCong;
+    delete phai.duongCong;
+    trai.toc = Math.min(8, Math.max(0.1, (v.tn - c.a) / Math.max(1e-3, x)));
+    phai.toc = Math.min(8, Math.max(0.1, (c.b - v.tn) / Math.max(1e-3, daiDung(c) - x)));
+  }
   return { chuoi: [...ch.slice(0, v.i), trai, phai, ...ch.slice(v.i + 1)], tach: true };
+}
+
+/** Khúc nguồn [na, nb] của clip c; clip có đường cong ⇒ khúc lấy tốc độ trung bình của chính nó (giữ đúng độ dài dựng). */
+function khucCua(c: Clip, na: number, nb: number): Clip {
+  const k: Clip = { ...c, a: na, b: nb };
+  if (c.duongCong) {
+    delete k.duongCong;
+    k.toc = Math.min(8, Math.max(0.1, (nb - na) / Math.max(1e-3, dungTai(c, nb) - dungTai(c, na))));
+  }
+  return k;
 }
 
 /** Bỏ khoảng [a, b] (T) khỏi chuỗi, phần sau dồn lên (ripple). */
@@ -59,13 +80,15 @@ function boKhoangChuoi(ch: Clip[], a: number, b: number): Clip[] {
   let s = 0;
   let them = 0;
   for (const c of ch) {
-    const e = s + (c.b - c.a);
+    const e = s + daiDung(c);
     if (e <= a + 1e-6 || s >= b - 1e-6) ra.push(c);
     else {
-      if (a - s >= 0.05) ra.push({ ...c, b: c.a + (a - s) });
+      if (a - s >= 0.05) ra.push(khucCua(c, c.a, nguonTai(c, a - s)));
       if (e - b >= 0.05) {
         const giuId = !(a - s >= 0.05);
-        ra.push({ ...c, id: giuId ? c.id : taoIdClip([...ch, ...ra], (them += 1)), a: c.a + (b - s) });
+        const k = khucCua(c, nguonTai(c, b - s), c.b);
+        if (!giuId) delete k.chuyen;
+        ra.push({ ...k, id: giuId ? c.id : taoIdClip([...ch, ...ra], (them += 1)) });
       }
     }
     s = e;
@@ -119,7 +142,7 @@ function doiKhiChen(d: DuAn, T: number, dai: number): Pick<DuAn, 'lop' | 'amPhu'
 export function datClip(d: DuAn, moi: Omit<Clip, 'id'>, T: number, cheDo: 'chen' | 'ghiDe'): { duAn: DuAn; id: string } {
   const tong = tongDaiChuoi(d.chuoi);
   const t = Math.max(0, Math.min(tong, T));
-  const dai = moi.b - moi.a;
+  const dai = daiDung(moi);
   if (cheDo === 'chen') {
     const { chuoi } = tachChuoiTai(d.chuoi, t);
     // Mã clip lấy SAU khi tách — nửa phải vừa tách đã chiếm mã kế tiếp.
@@ -148,13 +171,20 @@ export function suaKhucClip(d: DuAn, id: string, a: number, b: number): DuAn {
   const moiA = Math.max(0, Math.min(a, b - 0.1));
   const moiB = Math.max(moiA + 0.1, b);
   const T0 = batDauClip(d.chuoi)[i];
-  const cuoiCu = T0 + (c.b - c.a);
-  const dl = (moiB - moiA) - (c.b - c.a);
+  const cuoiCu = T0 + daiDung(c);
+  const dl = daiDung({ ...c, a: moiA, b: moiB }) - daiDung(c);
   const chuoi = d.chuoi.slice();
   chuoi[i] = { ...c, a: moiA, b: moiB };
   if (Math.abs(dl) < 1e-6) return { ...d, chuoi };
   if (dl > 0) return { ...d, chuoi, ...doiKhiChen(d, cuoiCu, dl) };
   return { ...d, chuoi, ...doiKhiXoa(d, cuoiCu + dl, cuoiCu) };
+}
+
+/** Một clip đổi độ dài (tốc độ) — cuối cũ ở T, đổi `dl` giây: lớp/mốc phía sau dồn theo. */
+export function dieuChinhDai(d: DuAn, T: number, dl: number): DuAn {
+  if (Math.abs(dl) < 1e-6) return d;
+  if (dl > 0) return { ...d, ...doiKhiChen(d, T, dl) };
+  return { ...d, ...doiKhiXoa(d, T + dl, T) };
 }
 
 /** Phụ đề của từng nguồn (giây nguồn) ⇒ phụ đề theo thời gian dựng; câu bị cắt được xén, câu bị chia đôi được gộp. */
@@ -165,9 +195,9 @@ export function cauTheoChuoi(ch: Clip[], cauCua: (nguon: string) => CauTg[] | un
     for (const x of cauCua(c.nguon) ?? []) {
       const a = Math.max(x.batDau, c.a);
       const b = Math.min(x.ketThuc, c.b);
-      if (b - a >= 0.05) ra.push({ batDau: truoc + (a - c.a), ketThuc: truoc + (b - c.a), chu: x.chu });
+      if (b - a >= 0.05) ra.push({ batDau: truoc + dungTai(c, a), ketThuc: truoc + dungTai(c, b), chu: x.chu });
     }
-    truoc += c.b - c.a;
+    truoc += daiDung(c);
   }
   const gop: CauTg[] = [];
   for (const c of ra.sort((x, y) => x.batDau - y.batDau)) {

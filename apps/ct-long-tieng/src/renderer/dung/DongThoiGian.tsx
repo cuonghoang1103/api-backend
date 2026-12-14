@@ -5,7 +5,8 @@
  * một bước hoàn tác. Dải ảnh + sóng âm chỉ vẽ phần đang nhìn thấy (video 30 phút phóng to vẫn nhẹ).
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { batDauClip } from '../../shared/chuoi';
+import { batDauClip, daiClip } from '../../shared/chuoi';
+import { nguonTai } from '../../shared/toc';
 import type { AmPhu, CauTg, Clip, DuAn, Lop } from '../../shared/duAn';
 import type { TuLieu } from '../../shared/ipc';
 import { Icon } from '../Hinh';
@@ -191,15 +192,16 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
       if (!daDi && Math.abs(ev.clientX - x0) < 3) return;
       daDi = true;
       const d = (ev.clientX - x0) / pps;
-      if (kieu === 'trai') thucHien({ loai: 'suaClip', id: c.id, a: Math.max(0, Math.min(c.b - 0.1, c.a + d)) }, khoa);
+      const r = (c.b - c.a) / Math.max(0.01, daiClip(c)); // giây nguồn / giây dựng (tốc độ trung bình)
+      if (kieu === 'trai') thucHien({ loai: 'suaClip', id: c.id, a: Math.max(0, Math.min(c.b - 0.1, c.a + d * r)) }, khoa);
       else if (kieu === 'phai') {
         // Hít mép phải vào mốc theo thời gian dựng.
-        const cuoiT = hitVao(dauClip[i] + (c.b - c.a) + d, null, ev);
-        thucHien({ loai: 'suaClip', id: c.id, b: Math.max(c.a + 0.1, c.a + (cuoiT - dauClip[i])) }, khoa);
+        const cuoiT = hitVao(dauClip[i] + daiClip(c) + d, null, ev);
+        thucHien({ loai: 'suaClip', id: c.id, b: Math.max(c.a + 0.1, c.a + (cuoiT - dauClip[i]) * r) }, khoa);
       } else {
         const x = xTuChuot(ev.clientX);
         viTri = chuoi.length;
-        for (let j = 0; j < chuoi.length; j += 1) if (x < dauClip[j] + (chuoi[j].b - chuoi[j].a) / 2) { viTri = j; break; }
+        for (let j = 0; j < chuoi.length; j += 1) if (x < dauClip[j] + daiClip(chuoi[j]) / 2) { viTri = j; break; }
         datKeoClip({ id: c.id, x, viTri });
       }
     };
@@ -235,7 +237,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
     chuoi.forEach((c, i) => {
       const s = songAmCua(tuLieuCua(c));
       const x0 = dauClip[i] * pps - cuonX;
-      const x1 = x0 + (c.b - c.a) * pps;
+      const x1 = x0 + daiClip(c) * pps;
       if (x1 < 0 || x0 > rongNhin) return;
       if (!s || c.tat) {
         g.globalAlpha = 0.25;
@@ -245,8 +247,8 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
       }
       const hs = Math.min(1, duAn.amThanh.amLuong * c.amLuong);
       for (let px = Math.max(0, Math.floor(x0)); px < Math.min(rongNhin, x1); px += 1) {
-        const ta = c.a + (px - x0) / pps;
-        const tb = c.a + (px + 1 - x0) / pps;
+        const ta = nguonTai(c, (px - x0) / pps);
+        const tb = nguonTai(c, (px + 1 - x0) / pps);
         let dinh = 0;
         for (let k = Math.floor(ta * s.tocDo); k <= Math.floor(tb * s.tocDo) && k < s.du.length; k += 1) if (s.du[k] > dinh) dinh = s.du[k];
         const h = Math.max(dpr, (dinh / 255) * hs * (H - 4 * dpr));
@@ -347,7 +349,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
           <div className="ranh ranh-video" style={{ height: CAO_VIDEO }} onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
             {chuoi.map((c, i) => {
               const l = x(dauClip[i]);
-              const w = Math.max(6, x(c.b - c.a));
+              const w = Math.max(6, x(daiClip(c)));
               if (l + w < cuonX - 50 || l > cuonX + rongNhin + 50) return null;
               const tl = tuLieuCua(c);
               const da = tl?.daiAnh;
@@ -359,7 +361,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
                 const k0 = Math.max(0, Math.floor((cuonX - l) / rongO));
                 const k1 = Math.min(Math.ceil(w / rongO), Math.ceil((cuonX + rongNhin - l) / rongO) + 1);
                 for (let k = k0; k < k1; k += 1) {
-                  const tn = c.a + ((k + 0.5) * rongO) / pps;
+                  const tn = nguonTai(c, ((k + 0.5) * rongO) / pps);
                   const n = Math.min(da.soAnh - 1, Math.max(0, Math.floor(tn / da.buoc)));
                   o.push(
                     <span
@@ -386,7 +388,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
                   data-goi-y={`${nhan} · nguồn ${tgChinhXac(c.a)}–${tgChinhXac(c.b)} · kéo để đổi chỗ, kéo mép để cắt`}
                 >
                   <div className="dai-anh">{o}</div>
-                  <span className="ten-clip">{nhan}{tl?.tienDoProxy != null ? ` · proxy ${tl.tienDoProxy}%` : ''}</span>
+                  <span className="ten-clip">{(c.toc ?? 1) !== 1 || c.duongCong ? `${c.duongCong ? '〰 ' : ''}${(c.toc ?? 1).toString().replace('.', ',')}× · ` : ''}{c.chuyen ? '⧉ ' : ''}{nhan}{tl?.tienDoProxy != null ? ` · proxy ${tl.tienDoProxy}%` : ''}</span>
                   <i className="mep trai" onPointerDown={(e) => keoClipF(e, i, 'trai')} />
                   <i className="mep phai" onPointerDown={(e) => keoClipF(e, i, 'phai')} />
                 </div>
@@ -414,7 +416,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
 
           <div className="ranh ranh-am" onPointerDown={tuaTheoChuot}>
             {chuoi.map((c, i) => (
-              <div key={c.id} className={`khoi-am ${duAn.amThanh.ranh === 'tat' || c.tat ? 'tat' : c.nguon ? 'viet' : duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(dauClip[i]), width: Math.max(4, x(c.b - c.a)) }} />
+              <div key={c.id} className={`khoi-am ${duAn.amThanh.ranh === 'tat' || c.tat ? 'tat' : c.nguon ? 'viet' : duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(dauClip[i]), width: Math.max(4, x(daiClip(c))) }} />
             ))}
             <canvas className={`song-am ${duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} ref={songCv} style={{ left: cuonX, width: rongNhin, height: CAO_RANH }} />
           </div>

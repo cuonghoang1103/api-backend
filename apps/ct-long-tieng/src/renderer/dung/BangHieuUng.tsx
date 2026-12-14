@@ -1,0 +1,199 @@
+/**
+ * Bảng công cụ hình: Chuyển cảnh · Bộ lọc (LUT kho) · Điều chỉnh (màu + hạt + tối viền + lớp phủ kho) · Hiệu ứng nhịp.
+ * Mọi thay đổi là LỆNH (hoàn tác được, trợ lý AI gọi được). Xem trước gần đúng bằng CSS; LUT xem bằng "Khung màu thật".
+ */
+import { useState } from 'react';
+import { batDauClip } from '../../shared/chuoi';
+import type { DuAn } from '../../shared/duAn';
+import { CHUYEN_SAN, type CheDoHoaTron, type MauToanBai } from '../../shared/hieuUng';
+import { useKho, urlKho } from './KhoLuoi';
+import type { ThucHien } from './TrinhDung';
+
+function Truot({ nhan, gt, min, max, buoc = 0.05, doi, hs = 100, donVi = '' }: { nhan: string; gt: number; min: number; max: number; buoc?: number; doi: (v: number) => void; hs?: number; donVi?: string }) {
+  return (
+    <>
+      <label>{nhan}</label>
+      <div className="hang">
+        <input type="range" min={min} max={max} step={buoc} value={gt} onChange={(e) => doi(Number(e.target.value))} aria-label={nhan} onDoubleClick={() => doi(0)} />
+        <output>{Math.round(gt * hs)}{donVi}</output>
+      </div>
+    </>
+  );
+}
+
+/** Chỗ nối đang nhắm: clip đang chọn (không phải clip đầu), nếu không thì chỗ nối gần đầu phát nhất. */
+function choNoi(d: DuAn, t: number, chon: string | null): number {
+  const i = d.chuoi.findIndex((c) => c.id === chon);
+  if (i > 0) return i;
+  const dau = batDauClip(d.chuoi);
+  let tot = -1;
+  for (let k = 1; k < dau.length; k += 1) if (tot < 0 || Math.abs(dau[k] - t) < Math.abs(dau[tot] - t)) tot = k;
+  return tot;
+}
+
+export function TabChuyenCanh({ duAn, t, chon, thucHien, baoToast }: { duAn: DuAn; t: number; chon: string | null; thucHien: ThucHien; baoToast: (m: string) => void }) {
+  const { kho } = useKho();
+  const [dai, datDai] = useState(0.5);
+  const i = choNoi(duAn, t, chon);
+  const hien = i > 0 ? duAn.chuoi[i].chuyen?.kieu ?? null : null;
+  const dat = (kieu: string | null) => {
+    if (i <= 0) { baoToast('Cần ít nhất hai clip — tách clip (S) hoặc chèn thêm ở tab Media.'); return; }
+    thucHien({ loai: 'suaClip', id: duAn.chuoi[i].id, chuyen: kieu ? { kieu, dai } : null });
+  };
+  const xfade = (kho?.muc ?? []).filter((m) => m.loai === 'chuyen-canh' && m.ffmpeg?.transition);
+  return (
+    <>
+      <h3>Chuyển cảnh</h3>
+      <span className="goi-y">{i > 0 ? `Đang đặt cho chỗ nối ${i} (trước clip ${i + 1}) — chọn clip trên timeline để đổi chỗ nối.` : 'Chưa có chỗ nối nào.'} Chuyển cảnh lấy thêm khung hai bên chỗ nối nên bản dựng không bị ngắn đi.</span>
+      <div className="thuoc-tinh" style={{ padding: 0 }}>
+        <label>Độ dài</label>
+        <div className="hang"><input type="range" min={0.1} max={2} step={0.05} value={dai} onChange={(e) => datDai(Number(e.target.value))} aria-label="Độ dài chuyển cảnh" /><output>{dai.toFixed(2).replace('.', ',')} s</output></div>
+      </div>
+      <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+        <button className="nut nho" onClick={() => dat(null)} aria-pressed={!hien}>Cắt thẳng</button>
+        <button className="nut trong nho" disabled={duAn.chuoi.length < 2 || !hien} onClick={() => thucHien({ loai: 'chuyenCanhTatCa', kieu: hien, dai })}>Áp cho mọi chỗ nối</button>
+        <button className="nut trong nho" disabled={duAn.chuoi.length < 2} onClick={() => thucHien({ loai: 'chuyenCanhTatCa', kieu: null })}>Bỏ hết</button>
+      </div>
+      <h3 style={{ padding: '6px 0 0' }}>Kiểu dựng sẵn</h3>
+      <div className="luoi-hu">
+        {Object.entries(CHUYEN_SAN).map(([k, v]) => (
+          <button key={k} className="o-hu" aria-pressed={hien === k} onClick={() => dat(k)} title={v.ten}>
+            <span className="o-hu-anh">{k.startsWith('whip') ? '💨' : k === 'zoom' ? '🔍' : k === 'spin' ? '🌀' : k === 'glitch' ? '📺' : k === 'flash' ? '⚡' : k === 'den' ? '⬛' : k === 'blur' ? '🌫️' : '◐'}</span>
+            <span>{v.ten}</span>
+          </button>
+        ))}
+      </div>
+      {xfade.length > 0 && <h3 style={{ padding: '6px 0 0' }}>Kho chuyển cảnh ({xfade.length})</h3>}
+      <div className="luoi-hu">
+        {xfade.map((m) => {
+          const k = `xfade:${m.ffmpeg!.transition}`;
+          const anh = m.xemTruoc?.dong ?? m.xemTruoc?.anh;
+          return (
+            <button key={m.id} className="o-hu" aria-pressed={hien === k} onClick={() => dat(k)} title={m.tenVi}>
+              {anh ? <img src={urlKho(anh)} alt="" loading="lazy" /> : <span className="o-hu-anh">◐</span>}
+              <span>{m.tenVi}</span>
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+export function TabBoLoc({ duAn, thucHien, xemMauThat }: { duAn: DuAn; thucHien: ThucHien; xemMauThat: () => Promise<void> }) {
+  const { kho } = useKho();
+  const m = duAn.mau;
+  const lut = (kho?.muc ?? []).filter((x) => x.loai === 'mau' && x.duongDan);
+  const nhom = [...new Set(lut.map((x) => x.nhom))];
+  const [dang, datDang] = useState(false);
+  return (
+    <>
+      <h3>Bộ lọc màu (LUT)</h3>
+      <div className="thuoc-tinh" style={{ padding: 0 }}>
+        <Truot nhan="Độ mạnh" gt={m.lutManh} min={0} max={1} doi={(v) => thucHien({ loai: 'datMau', thayDoi: { lutManh: v } }, 'lut-manh')} donVi="%" />
+      </div>
+      <div style={{ display: 'grid', gap: 4 }}>
+        <button className="nut nho" style={{ justifySelf: 'start' }} disabled={dang} onClick={async () => { datDang(true); await xemMauThat(); datDang(false); }}>{dang ? 'Đang dựng khung…' : 'Xem khung màu thật'}</button>
+        <span className="goi-y">LUT chỉ thấy đúng ở khung này và ở bản xuất.</span>
+      </div>
+      <div className="luoi-hu">
+        <button className="o-hu" aria-pressed={!m.lut} onClick={() => thucHien({ loai: 'datMau', thayDoi: { lut: null, lutTen: '' } })}><span className="o-hu-anh">∅</span><span>Không lọc</span></button>
+      </div>
+      {nhom.map((n) => (
+        <div key={n} style={{ display: 'grid', gap: 6 }}>
+          <small className="goi-y">{n}</small>
+          <div className="luoi-hu">
+            {lut.filter((x) => x.nhom === n).map((x) => (
+              <button key={x.id} className="o-hu" aria-pressed={m.lut === x.duongDan} onClick={() => thucHien({ loai: 'datMau', thayDoi: { lut: x.duongDan, lutTen: x.tenVi } })} title={x.tenVi}>
+                {x.xemTruoc?.canh ? <img src={urlKho(x.xemTruoc.canh)} alt="" loading="lazy" /> : <span className="o-hu-anh">🎨</span>}
+                <span>{x.tenVi}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      {!lut.length && <span className="goi-y">Chưa thấy bộ màu nào trong kho CT Studio (~/Documents/ct-studio-kho/mau).</span>}
+    </>
+  );
+}
+
+const MAU_NHANH: Array<{ ten: string; m: Partial<MauToanBai> }> = [
+  { ten: 'Phim ấm', m: { nhietDo: 0.45, tuongPhan: 0.15, baoHoa: -0.1, hat: 0.35, toiVien: 0.45 } },
+  { ten: 'Lạnh điện ảnh', m: { nhietDo: -0.4, tuongPhan: 0.2, baoHoa: -0.15, hat: 0.2, toiVien: 0.35 } },
+  { ten: 'Rực rỡ', m: { baoHoa: 0.35, tuongPhan: 0.15, sang: 0.05, hat: 0, toiVien: 0 } },
+  { ten: 'Bạc màu', m: { baoHoa: -0.45, tuongPhan: 0.25, hat: 0.25, toiVien: 0.3, nhietDo: 0.1 } },
+  { ten: 'Về mặc định', m: { sang: 0, tuongPhan: 0, baoHoa: 0, nhietDo: 0, hat: 0, toiVien: 0, lopPhu: null } },
+];
+
+export function TabDieuChinh({ duAn, thucHien, xemMauThat }: { duAn: DuAn; thucHien: ThucHien; xemMauThat: () => Promise<void> }) {
+  const { kho } = useKho();
+  const m = duAn.mau;
+  const dat = (x: Partial<MauToanBai>, khoa?: string) => thucHien({ loai: 'datMau', thayDoi: x }, khoa ?? null);
+  const lopPhu = (kho?.muc ?? []).filter((x) => x.loai === 'lop-phu' && x.duongDan && /\.(mp4|mov|webm|png|jpe?g)$/i.test(x.duongDan));
+  return (
+    <>
+      <h3>Điều chỉnh màu (cả video)</h3>
+      <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+        {MAU_NHANH.map((x) => <button key={x.ten} className="nut trong nho" onClick={() => dat(x.m)}>{x.ten}</button>)}
+      </div>
+      <div className="thuoc-tinh" style={{ padding: 0 }}>
+        <Truot nhan="Độ sáng" gt={m.sang} min={-1} max={1} doi={(v) => dat({ sang: v }, 'mau-sang')} />
+        <Truot nhan="Tương phản" gt={m.tuongPhan} min={-1} max={1} doi={(v) => dat({ tuongPhan: v }, 'mau-tp')} />
+        <Truot nhan="Bão hoà" gt={m.baoHoa} min={-1} max={1} doi={(v) => dat({ baoHoa: v }, 'mau-bh')} />
+        <Truot nhan="Nhiệt độ" gt={m.nhietDo} min={-1} max={1} doi={(v) => dat({ nhietDo: v }, 'mau-nd')} />
+        <Truot nhan="Hạt phim" gt={m.hat} min={0} max={1} doi={(v) => dat({ hat: v }, 'mau-hat')} />
+        <Truot nhan="Tối viền" gt={m.toiVien} min={0} max={1} doi={(v) => dat({ toiVien: v }, 'mau-tv')} />
+      </div>
+      <button className="nut nho" onClick={() => void xemMauThat()}>Xem khung màu thật</button>
+      <h3 style={{ padding: '6px 0 0' }}>Lớp phủ (hạt phim, rò sáng, VHS…)</h3>
+      {m.lopPhu && (
+        <div className="thuoc-tinh" style={{ padding: 0 }}>
+          <label>Hoà trộn</label>
+          <select className="o-nhap" value={m.lopPhu.cheDo} onChange={(e) => dat({ lopPhu: { ...m.lopPhu!, cheDo: e.target.value as CheDoHoaTron } })}>
+            {(['overlay', 'softlight', 'screen', 'addition', 'multiply', 'lighten', 'darken', 'normal'] as const).map((x) => <option key={x} value={x}>{x}</option>)}
+          </select>
+          <Truot nhan="Độ mờ" gt={m.lopPhu.doMo} min={0} max={1} doi={(v) => dat({ lopPhu: { ...m.lopPhu!, doMo: v } }, 'mau-lp')} donVi="%" />
+        </div>
+      )}
+      <div className="luoi-hu">
+        <button className="o-hu" aria-pressed={!m.lopPhu} onClick={() => dat({ lopPhu: null })}><span className="o-hu-anh">∅</span><span>Không phủ</span></button>
+        {lopPhu.map((x) => (
+          <button key={x.id} className="o-hu" aria-pressed={m.lopPhu?.tep === x.duongDan} title={x.tenVi}
+            onClick={() => dat({ lopPhu: { tep: x.duongDan!, ten: x.tenVi, cheDo: (x.cheDoHoaTron === 'normal' ? 'normal' : x.cheDoHoaTron ?? 'overlay'), doMo: x.cheDoHoaTron === 'normal' ? 1 : 0.6 } })}>
+            {x.xemTruoc?.anh ? <img src={urlKho(x.xemTruoc.anh)} alt="" loading="lazy" /> : <span className="o-hu-anh">✨</span>}
+            <span>{x.tenVi}</span>
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function TabHieuUngNhip({ duAn, thucHien }: { duAn: DuAn; thucHien: ThucHien }) {
+  const n = duAn.hieuUngNhip;
+  const soMoc = duAn.danhDau.filter((x) => (n.theo === 'beat' ? x.loai !== 'tay' : x.loai === 'downbeat')).length;
+  const dat = (x: Partial<typeof n>, khoa?: string) => thucHien({ loai: 'datHieuUngNhip', thayDoi: x }, khoa ?? null);
+  return (
+    <>
+      <h3>Hiệu ứng trên nhịp</h3>
+      <span className="goi-y">{soMoc ? `Áp trên ${soMoc} mốc ${n.theo === 'beat' ? 'nhịp' : 'phách mạnh'}.` : 'Chưa có mốc nhịp — chọn nhạc nền trên timeline › “Bắt nhịp” (hoặc Cắt › “Bắt nhịp tiếng của video”).'}</span>
+      <div className="thuoc-tinh" style={{ padding: 0 }}>
+        <label>Theo</label>
+        <div className="phan-doan" style={{ flexDirection: 'row' }}>
+          <button aria-pressed={n.theo === 'downbeat'} onClick={() => dat({ theo: 'downbeat' })}>Phách mạnh</button>
+          <button aria-pressed={n.theo === 'beat'} onClick={() => dat({ theo: 'beat' })}>Mọi nhịp</button>
+        </div>
+        <Truot nhan="Punch zoom" gt={n.punch} min={0} max={1} doi={(v) => dat({ punch: v }, 'nh-p')} donVi="%" />
+        <Truot nhan="Rung máy" gt={n.rung} min={0} max={1} doi={(v) => dat({ rung: v }, 'nh-r')} donVi="%" />
+        <Truot nhan="Chớp sáng" gt={n.chop} min={0} max={1} doi={(v) => dat({ chop: v }, 'nh-c')} donVi="%" />
+        <Truot nhan="Tách màu RGB" gt={n.rgb} min={0} max={1} doi={(v) => dat({ rgb: v }, 'nh-g')} donVi="%" />
+      </div>
+      <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+        <button className="nut trong nho" onClick={() => dat({ punch: 0.6, rung: 0, chop: 0.3, rgb: 0 })}>Vlog điện ảnh</button>
+        <button className="nut trong nho" onClick={() => dat({ punch: 0.9, rung: 0.6, chop: 0.5, rgb: 0.6 })}>Sôi động</button>
+        <button className="nut trong nho" onClick={() => dat({ punch: 0, rung: 0, chop: 0, rgb: 0 })}>Tắt hết</button>
+      </div>
+      <span className="goi-y">Tách màu RGB chỉ thấy ở bản xuất; các hiệu ứng khác xem trước gần đúng.</span>
+    </>
+  );
+}

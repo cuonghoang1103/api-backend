@@ -17,6 +17,8 @@ import { Icon, Robot } from '../Hinh';
 import { BangCongCu, type TabCongCu } from './BangCongCu';
 import { BangThuocTinh } from './BangThuocTinh';
 import { useCongCu } from './CongCuAi';
+import { dungTai, tocTai } from '../../shared/toc';
+import { cssXemTruoc } from './xemHieuUng';
 import { DongThoiGian } from './DongThoiGian';
 import { HopXuat } from './HopXuat';
 import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
@@ -48,6 +50,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [cauCua, datCauCua] = useState<Record<string, { vi: CauTg[]; goc: CauTg[] }>>({});
   const [tuLieu, datTuLieu] = useState<Record<string, TuLieu>>({});
   const [dungProxy, datDungProxy] = useState(() => localStorage.getItem('td-proxy') !== '0');
+  /** Khung "màu thật" (ffmpeg) đang hiện đè lên video — chỉ khi đứng yên đúng giây đó và màu chưa đổi. */
+  const [khungMau, datKhungMau] = useState<{ url: string; t: number; khoa: string } | null>(null);
   const [iClip, datIClip] = useState(0);
   const iClipRef = useRef(0);
   /** Mốc vừa tua tới (trước khi tệp mới nạp xong) — phím bấm liên tiếp cộng dồn đúng. */
@@ -243,7 +247,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   /** Giây nguồn của <video> ⇒ giây dựng. */
   const sangDung = useCallback((tn: number) => {
     const c = chuoi[iClipRef.current];
-    return c ? dauClip[iClipRef.current] + Math.max(0, Math.min(c.b, tn) - c.a) : 0;
+    return c ? dauClip[iClipRef.current] + dungTai(c, Math.max(c.a, Math.min(c.b, tn))) : 0;
   }, [chuoi, dauClip]);
 
   /** Tệp nguồn phát hết (clip kéo tới cuối tệp) ⇒ sang clip kế; vòng rAF đã dừng vì sự kiện pause đến trước. */
@@ -278,6 +282,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           if (srcCua(n.nguon) === srcCua(c.nguon) && Math.abs(n.a - v.currentTime) < 0.06) { iClipRef.current = j; datIClip(j); }
           else denClip(j, n.a, true);
         }
+        // Tốc độ / đường cong của clip ⇒ playbackRate theo đoạn tốc độ hiện tại.
+        const cc = chuoi[iClipRef.current];
+        if (cc) { const r = tocTai(cc, v.currentTime); if (Math.abs(v.playbackRate - r) > 0.001) v.playbackRate = r; }
         datT(sangDung(v.currentTime));
       }
       h = requestAnimationFrame(buoc);
@@ -433,12 +440,19 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           mucs={mucs} chonNguon={chonNguon} datChonNguon={datChonNguon} datNguonVao={datNguonVao} lamMoiMucs={lamMoiMucs}
           coPhuDe={cauVi.length > 0 || cauGoc.length > 0} coPhuDeVi={cauVi.length > 0} coPhuDeGoc={cauGoc.length > 0}
           thucHien={thucHien} datChon={datChon} mucId={mucId} themAnhVaoKho={themAnhVaoKho} baoToast={baoToast}
+          chon={chon}
+          xemMauThat={async () => {
+            const r = await window.ctlt.khungMau(mucId, duAn, t);
+            if (!r.ok || !r.url) { baoToast(r.loi ?? 'Không dựng được khung.'); return; }
+            datKhungMau({ url: r.url, t, khoa: JSON.stringify(duAn.mau) });
+          }}
         />
 
         <KhungXem
           duAn={duAn} src={srcXem} video={video} viTriCho={viTriCho} t={t} datT={(tn) => datT(sangDung(tn))} dangPhat={dangPhat} datDangPhat={datDangPhat} khiHetTep={khiHetTep}
           cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh} chon={chon} datChon={datChon} thucHien={thucHien}
-          vw={vw} vh={vh} cw={cw} ch={ch} datKichVideo={datKichVideo}
+          vw={vw} vh={vh} cw={cw} ch={ch} datKichVideo={datKichVideo} hieuUng={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? {} : cssXemTruoc(duAn, t, dauClip)}
+          anhMau={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? khungMau.url : null}
         >
           <button className="nut trong nho vuong" aria-label="Lùi 1 giây" data-goi-y="Lùi 1 s (←)" onClick={() => tua(t - 1)}>{Icon.lui10(16)}</button>
           <button className="nut nho vuong" aria-label={dangPhat ? 'Dừng' : 'Phát'} data-goi-y="Phát / dừng (Space)" onClick={phatDung}>{dangPhat ? Icon.dung(14) : Icon.phat(14)}</button>
@@ -536,7 +550,8 @@ function useAmPhuXemTruoc(ds: AmPhu[], t: number, dangPhat: boolean) {
   useEffect(() => () => { for (const a of the.current.values()) a.pause(); the.current.clear(); }, []);
 }
 
-function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, children }: {
+function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, hieuUng, anhMau, children }: {
+  hieuUng: { filter?: string; transform?: string }; anhMau: string | null;
   duAn: DuAn; src: string | null; video: React.RefObject<HTMLVideoElement>; viTriCho: React.MutableRefObject<{ t: number; phat: boolean } | null>;
   t: number; datT: (t: number) => void; dangPhat: boolean; datDangPhat: (b: boolean) => void; khiHetTep: () => void;
   cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh; chon: string | null; datChon: (id: string | null) => void; thucHien: ThucHien;
@@ -623,6 +638,7 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
     <section className="xem-truoc" aria-label="Khung xem">
       <div className="san-khau" ref={sanKhau} onPointerDown={(e) => { if (e.target === e.currentTarget) datChon(null); }}>
         <div className="khung-ra" style={{ width: fw, height: fh }}>
+          <div className="lop-hinh" style={{ position: 'absolute', inset: 0, overflow: 'hidden', ...hieuUng }}>
           {cheDo === 'nen-mo' && <canvas className="nen-mo" ref={nenMo} style={{ left: 0, top: 0, width: '100%', height: '100%' }} />}
           <video
             ref={video}
@@ -637,6 +653,10 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
             onSeeked={(e) => { if (!dangPhat) datT(e.currentTarget.currentTime); }}
             onEnded={khiHetTep}
           />
+          {duAn.mau.toiVien > 0 && <div className="xem-toi-vien" style={{ opacity: duAn.mau.toiVien }} />}
+          {duAn.mau.hat > 0 && <div className="xem-hat" style={{ opacity: duAn.mau.hat * 0.5 }} />}
+          {anhMau && !dangPhat && <img className="xem-mau-that" src={anhMau} alt="Khung màu thật" />}
+          </div>
           <canvas className="phu" ref={canvas} />
           <div className="lop-chon" onPointerDown={(e) => { if (e.target === e.currentTarget) datChon(null); }}>
             {dang.map((l) => <OChon key={l.id} l={l} fw={fw} fh={fh} khoAnh={khoAnh} chon={l.id === chon} datChon={datChon} thucHien={thucHien} />)}

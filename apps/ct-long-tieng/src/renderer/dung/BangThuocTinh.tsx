@@ -2,10 +2,12 @@
  * Bảng thuộc tính bên phải: lớp đang chọn (mọi ô sửa = lệnh `suaLop`, kéo thanh trượt gộp thành một bước hoàn tác),
  * hoặc tóm tắt dự án + phím tắt khi chưa chọn gì.
  */
-import { FONT_CHU, type AmPhu, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
+import { CHUYEN_DONG, FONT_CHU, TEN_CHUYEN_DONG, type ChuyenDong, type AmPhu, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import { Icon } from '../Hinh';
 import { useState } from 'react';
+import { daiDung, TEN_DUONG_CONG, type DuongCong } from '../../shared/toc';
+import { CHUYEN_SAN } from '../../shared/hieuUng';
 import { nhipTrenTimeline } from '../../shared/nhip';
 import { CongTac } from './BangCongCu';
 import { useKho } from './KhoLuoi';
@@ -139,13 +141,39 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
       <div>
         <div className="thuoc-tinh">
           <span className="nhan">Clip</span><span>{tenNguon(clip.nguon)}</span>
-          <span className="nhan">Dài</span><span className="so">{tgChinhXac(clip.b - clip.a)}</span>
+          <span className="nhan">Dài</span><span className="so">{tgChinhXac(daiDung(clip))}{(clip.toc ?? 1) !== 1 || clip.duongCong ? ` (nguồn ${tgChinhXac(clip.b - clip.a)})` : ""}</span>
           <OTg nhan="Từ giây nguồn" gt={clip.a} doi={(v) => s({ a: Math.max(0, v) })} />
           <OTg nhan="Đến giây nguồn" gt={clip.b} doi={(v) => s({ b: Math.max(clip.a + 0.1, v) })} />
           <Truot nhan="Âm lượng clip" gt={clip.amLuong} min={0} max={200} buoc={5} hs={100} donVi="%" doi={(v, k) => s({ amLuong: v }, k)} khoa={`al-${clip.id}`} />
           <label>Tắt tiếng</label>
           <div className="hang"><CongTac bat={clip.tat} doi={(b) => s({ tat: b })} nhan="Tắt tiếng clip" /></div>
           <TiengClip clip={clip} tl={tuLieuCua(clip)} nguon={banCua(clip.nguon)} thucHien={thucHien} />
+          <label>Tốc độ</label>
+          <div className="hang">
+            <input type="range" min={-1} max={3} step={0.01} value={Math.log2(clip.toc ?? 1)} aria-label="Tốc độ clip"
+              onChange={(e) => thucHien({ loai: 'suaClip', id: clip.id, toc: Math.round(2 ** Number(e.target.value) * 100) / 100 }, `toc-${clip.id}`)}
+              onDoubleClick={() => thucHien({ loai: 'suaClip', id: clip.id, toc: 1 })} />
+            <output>{(clip.toc ?? 1).toFixed(2).replace('.', ',')}×</output>
+          </div>
+          <label>Đường cong</label>
+          <select className="o-nhap" value={clip.duongCong ?? 'deu'} aria-label="Đường cong tốc độ" onChange={(e) => thucHien({ loai: 'suaClip', id: clip.id, duongCong: e.target.value as DuongCong })}>
+            {(Object.keys(TEN_DUONG_CONG) as DuongCong[]).map((k) => <option key={k} value={k}>{TEN_DUONG_CONG[k]}</option>)}
+          </select>
+          <label>Ken Burns</label>
+          <select className="o-nhap" value={clip.chuyenDong ?? ''} aria-label="Chuyển động máy quay" onChange={(e) => thucHien({ loai: 'suaClip', id: clip.id, chuyenDong: (e.target.value || null) as ChuyenDong | null })}>
+            <option value="">Không</option>
+            {CHUYEN_DONG.map((k) => <option key={k} value={k}>{TEN_CHUYEN_DONG[k]}</option>)}
+          </select>
+          {duAn.chuoi[0]?.id !== clip.id && (
+            <>
+              <label>Chuyển cảnh vào</label>
+              <select className="o-nhap" value={clip.chuyen?.kieu ?? ''} aria-label="Chuyển cảnh vào clip" onChange={(e) => thucHien({ loai: 'suaClip', id: clip.id, chuyen: e.target.value ? { kieu: e.target.value, dai: clip.chuyen?.dai ?? 0.5 } : null })}>
+                <option value="">Cắt thẳng</option>
+                {Object.entries(CHUYEN_SAN).map(([k, v]) => <option key={k} value={k}>{v.ten}</option>)}
+                {clip.chuyen && !CHUYEN_SAN[clip.chuyen.kieu] && <option value={clip.chuyen.kieu}>{clip.chuyen.kieu.replace('xfade:', 'Kho: ')}</option>}
+              </select>
+            </>
+          )}
           <span className="rong hang" style={{ gap: 6 }}>
             <button className="nut nho" onClick={() => thucHien({ loai: 'catTai', t })}>{Icon.keo(12)} Tách tại đầu phát</button>
             <button className="nut nguy nho" disabled={duAn.chuoi.length < 2} onClick={() => { thucHien({ loai: 'xoaClip', id: clip.id }); datChon(null); }}>{Icon.xoa(12)} Xoá clip</button>

@@ -8,6 +8,8 @@ import type { Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
 import { tepAnhCua, type MucKho } from '../../shared/kho';
 import { KhoLuoi } from './KhoLuoi';
+import { TabBoLoc, TabChuyenCanh, TabDieuChinh, TabHieuUngNhip } from './BangHieuUng';
+import { daiDung, dungTai } from '../../shared/toc';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 
@@ -25,10 +27,10 @@ const RAY: Array<{ k: TabCongCu; ten: string; ic: (s?: number) => ReactNode; mo:
   { k: 'cat', ten: 'Cắt', ic: Icon.keo, mo: 'Tách clip (S), cắt đầu/cuối, cắt bỏ đoạn — phím S, I, O, X, Q, W' },
   { k: 'khung', ten: 'Khung', ic: Icon.khung, mo: 'Khung xuất 16:9 YouTube, 9:16 TikTok/Reels, 1:1' },
   { k: 'bia', ten: 'Ảnh bìa', ic: Icon.bia, mo: 'Chọn khung hình làm ảnh bìa nhúng vào mp4' },
-  { k: 'hieu-ung', ten: 'Hiệu ứng', ic: Icon.hieuUng, mo: 'Glitch, zoom, rung, flash… (đợt sau)', sapCo: true },
-  { k: 'chuyen-canh', ten: 'Chuyển cảnh', ic: Icon.chuyenCanh, mo: 'Chuyển cảnh giữa các đoạn (đợt sau)', sapCo: true },
-  { k: 'bo-loc', ten: 'Bộ lọc', ic: Icon.boLoc, mo: 'Bộ màu LUT từ kho (đợt sau)', sapCo: true },
-  { k: 'dieu-chinh', ten: 'Điều chỉnh', ic: Icon.dieuChinh, mo: 'Phơi sáng, tương phản, nhiệt độ màu… (đợt sau)', sapCo: true },
+  { k: 'hieu-ung', ten: 'Hiệu ứng', ic: Icon.hieuUng, mo: 'Punch zoom, rung, chớp, tách màu trên nhịp nhạc' },
+  { k: 'chuyen-canh', ten: 'Chuyển cảnh', ic: Icon.chuyenCanh, mo: 'Whip, zoom, xoay, glitch + 58 kiểu xfade từ kho' },
+  { k: 'bo-loc', ten: 'Bộ lọc', ic: Icon.boLoc, mo: 'Bộ màu LUT từ kho, độ mạnh 0–100 %' },
+  { k: 'dieu-chinh', ten: 'Điều chỉnh', ic: Icon.dieuChinh, mo: 'Sáng, tương phản, bão hoà, nhiệt độ, hạt phim, tối viền, lớp phủ' },
   { k: 'mau', ten: 'Mẫu', ic: Icon.mauDung, mo: 'Mẫu intro/outro, mẫu chữ động (đợt sau)', sapCo: true },
   { k: 'ai', ten: 'AI', ic: Icon.ai, mo: 'Tự phụ đề, cắt lặng, khử ồn, xoá phông… (đợt sau)', sapCo: true },
 ];
@@ -74,7 +76,7 @@ export function BangCongCu(p: {
   mucs: Map<string, MucThuVien>; chonNguon: ChonNguon | null; datChonNguon: (x: ChonNguon | null) => void;
   datNguonVao: (cheDo: 'chen' | 'ghiDe' | 'cuoi', nguon?: ChonNguon | null) => void; lamMoiMucs: () => Promise<void>; coPhuDeVi: boolean; coPhuDeGoc: boolean;
   thucHien: ThucHien; datChon: (id: string | null) => void; mucId: string;
-  themAnhVaoKho: (tep: string, img: HTMLImageElement) => void; baoToast: (m: string) => void;
+  themAnhVaoKho: (tep: string, img: HTMLImageElement) => void; baoToast: (m: string) => void; xemMauThat: () => Promise<void>; chon: string | null;
 }) {
   const { tab, datTab } = p;
   return (
@@ -93,7 +95,11 @@ export function BangCongCu(p: {
   );
 }
 
-function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon, datChonNguon, datNguonVao, lamMoiMucs, coPhuDe, coPhuDeVi, coPhuDeGoc, thucHien, datChon, mucId, themAnhVaoKho, baoToast }: Parameters<typeof BangCongCu>[0]) {
+function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon, datChonNguon, datNguonVao, lamMoiMucs, coPhuDe, coPhuDeVi, coPhuDeGoc, thucHien, datChon, mucId, themAnhVaoKho, baoToast, xemMauThat, chon: idChon }: Parameters<typeof BangCongCu>[0]) {
+  if (tab === 'chuyen-canh') return <TabChuyenCanh duAn={duAn} t={t} chon={idChon} thucHien={thucHien} baoToast={baoToast} />;
+  if (tab === 'bo-loc') return <TabBoLoc duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} />;
+  if (tab === 'dieu-chinh') return <TabDieuChinh duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} />;
+  if (tab === 'hieu-ung') return <TabHieuUngNhip duAn={duAn} thucHien={thucHien} />;
   const chon = (r: { idMoi?: string }) => { if (r.idMoi) datChon(r.idMoi); };
   const den = Math.min(tong || t + 5, t + 5);
 
@@ -474,7 +480,7 @@ function LamSachTieng({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn; thucHie
   );
 }
 
-const tongDai = (d: DuAn) => d.chuoi.reduce((s, c) => s + c.b - c.a, 0);
+const tongDai = (d: DuAn) => d.chuoi.reduce((s, c) => s + daiDung(c), 0);
 
 /** Phụ đề tự động bằng Whisper chạy trên máy (cài lười). */
 function PhuDeTuDong({ mucId, coPhuDeVi, baoToast }: { mucId: string; coPhuDeVi: boolean; baoToast: (m: string) => void }) {
@@ -520,8 +526,8 @@ function DungTheoNhip({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn; thucHie
       const ra: number[] = [];
       let T = 0;
       for (const c of duAn.chuoi) {
-        if (!c.nguon) for (const b of ds) if (b >= c.a && b < c.b) ra.push(Math.round((T + b - c.a) * 1000) / 1000);
-        T += c.b - c.a;
+        if (!c.nguon) for (const b of ds) if (b >= c.a && b < c.b) ra.push(Math.round((T + dungTai(c, b)) * 1000) / 1000);
+        T += daiDung(c);
       }
       return ra;
     };

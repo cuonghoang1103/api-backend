@@ -68,6 +68,7 @@ export const KENH = {
   congCuDoi: 'ctlt:cong-cu-doi',
   tachNhac: 'ctlt:tach-nhac',
   khoangLang: 'ctlt:khoang-lang',
+  khungMau: 'ctlt:khung-mau',
   taoPhuDe: 'ctlt:tao-phu-de',
   khoVaoMuc: 'ctlt:kho-vao-muc',
 } as const;
@@ -272,6 +273,8 @@ export interface CtltApi {
   tachNhac(mucId: string, ban: 'vi' | 'viGoc'): Promise<KetQuaThaoTac>;
   /** Dò khoảng lặng của các nguồn clip ('' = video chính của `mucId`, bản `ban`) — giây nguồn. */
   khoangLang(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[], nguong: number, toiThieu: number): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number }> }>;
+  /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */
+  khungMau(mucId: string, duAn: DuAn, t: number): Promise<{ ok: boolean; loi?: string; url?: string }>;
   /** Phụ đề tự động bằng Whisper trên máy cho video của mục (chạy nền; xong thì có tệp .srt cạnh video). */
   taoPhuDe(mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh'): Promise<KetQuaThaoTac>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */

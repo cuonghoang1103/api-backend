@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 14/12/2026 — App CT Lồng Tiếng: trình phát không tua được — kéo thanh tiến trình / ±10 s / đổi giọng đều bật về 0:00
+- **Triệu chứng:** trong trình phát, kéo thanh tiến trình, bấm ±10 s, phím ←/→ hay đổi "Chỉ giọng Việt ↔ Giữ giọng gốc" (cần đặt lại vị trí) đều không có tác dụng — video quay về 0:00. Đo trên bản cài qua CDP: `video.seekable` = `[0, 0]`, đặt `currentTime = 60` ⇒ đọc lại `0`.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/giaoThuc.ts:70` (cũ) phục vụ `ctlt-media://` bằng `net.fetch(file://…, { headers: req.headers })`. Đo bằng Electron 33.4.11: với `Range: bytes=1000-1999` nó trả đúng 1000 byte nhưng **status 200**, KHÔNG có `Content-Range` / `Content-Length` / `Accept-Ranges` ⇒ Chromium coi nguồn là luồng không tua được. (Chú thích cũ trong tệp còn khẳng định "đi qua net.fetch nên TUA được".)
+- **Cách sửa:** `traTep()` trong `giaoThuc.ts` tự phục vụ tệp: `fs.stat` + `createReadStream({start,end})` ⇒ 200 (cả tệp) / **206** + `Content-Range` + `Content-Length` + `Accept-Ranges: bytes` / 416; phân tích Range là hàm thuần `src/shared/range.ts` có test. Đo lại: `seekable` = `[0, 1645]`, `currentTime` = 60 sau khi đặt 60. Commit cùng mục này.
+- **Ảnh hưởng:** mọi video trong thư viện của app 0.1.0 chỉ xem được từ đầu tới cuối; đổi bản giọng mất vị trí đang xem.
+- **Bài học:** giao thức tuỳ biến phục vụ media phải trả Range đúng chuẩn HTTP — `stream: true` ở `registerSchemesAsPrivileged` là chưa đủ; kiểm bằng `video.seekable` + đặt `currentTime` trên tệp thật, đừng tin chú thích "tua được".
+
 ### 12/12/2026 — PRO192 bài 7.2 gọi bài luyện CRUD là "Arrays of objects the PE way"
 - **Triệu chứng:** tiêu đề bài `pro192-on-ch7` ghi "Arrays of objects the PE way: CRUD, PE Q3…" / "Mảng đối tượng kiểu PE: CRUD…", và h2 "the shape of PE question 3 and of every LAB211 program" ⇒ người học hiểu đề PE là chương trình CRUD có menu.
 - **Nguyên nhân:** `content/academy/pro192/ch7.mjs:1847–1849` (+ h2/lead ~1855–1870) viết theo giả định cũ "PE = CRUD có menu" — cùng giả định đã sửa ở `pro192-final-exam-pe` (commit 70e4077bd). 14 đề PE thật: 11 đề 4 câu viết lớp theo UML, 3 đề đọc–ghi tệp, chấm test case; không đề nào có menu/CRUD.

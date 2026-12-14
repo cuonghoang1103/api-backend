@@ -3,13 +3,49 @@
  *   • `ctlt://app/…`              — gói giao diện đã dựng (bản đóng gói). Có CSP chặt.
  *   • `ctlt-media://thu-vien/<mục>/<tệp>` — video/phụ đề trong thư viện, cho thẻ <video>.
  *
- * `ctlt-media` đi qua `net.fetch(file://…)` nên thẻ <video> TUA được (Range) và không nạp cả tệp vào RAM. Mọi
- * đường dẫn được resolve rồi ĐỐI CHIẾU với gốc — `ctlt-media://thu-vien/..%2F..%2Fetc/passwd` bị chặn.
+ * `ctlt-media` TỰ phục vụ tệp với Range đúng chuẩn (206 + Content-Range + Content-Length + Accept-Ranges), đọc
+ * bằng luồng (không nạp cả tệp vào RAM). KHÔNG dùng `net.fetch(file://…)`: ở Electron 33 nó cắt byte theo Range
+ * nhưng trả 200 trần ⇒ Chromium coi video là không tua được (lỗi 14/12/2026 — docs/so-loi.md). Mọi đường dẫn được
+ * resolve rồi ĐỐI CHIẾU với gốc — `ctlt-media://thu-vien/..%2F..%2Fetc/passwd` bị chặn.
  */
 import { net, protocol } from 'electron';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
 import path from 'node:path';
+import { Readable } from 'node:stream';
 import { pathToFileURL } from 'node:url';
+import { phanTichRange } from '../shared/range';
 import { duongDanTep } from './thuVien';
+
+const MIME: Record<string, string> = {
+  mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mkv: 'video/x-matroska',
+  srt: 'text/plain; charset=utf-8', vtt: 'text/vtt; charset=utf-8',
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif',
+};
+
+/** Trả một tệp trên đĩa như máy chủ HTTP tử tế: 200 (cả tệp) / 206 (một khoảng) / 416 (khoảng sai). */
+export async function traTep(p: string, range: string | null, them: Record<string, string> = {}): Promise<Response> {
+  let st: fs.Stats;
+  try { st = await fsp.stat(p); } catch { return new Response('Not found', { status: 404 }); }
+  if (!st.isFile()) return new Response('Not found', { status: 404 });
+  const kich = st.size;
+  const h: Record<string, string> = {
+    'Content-Type': MIME[path.extname(p).slice(1).toLowerCase()] ?? 'application/octet-stream',
+    'Accept-Ranges': 'bytes',
+    'X-Content-Type-Options': 'nosniff',
+    'Last-Modified': st.mtime.toUTCString(),
+    ...them,
+  };
+  const k = phanTichRange(range, kich);
+  if (k === 'khong-hop') return new Response(null, { status: 416, headers: { ...h, 'Content-Range': `bytes */${kich}` } });
+  const dau = k ? k.dau : 0;
+  const cuoi = k ? k.cuoi : kich - 1;
+  const dai = kich === 0 ? 0 : cuoi - dau + 1;
+  h['Content-Length'] = String(dai);
+  if (k) h['Content-Range'] = `bytes ${dau}-${cuoi}/${kich}`;
+  const than = dai === 0 ? null : (Readable.toWeb(fs.createReadStream(p, { start: dau, end: cuoi })) as unknown as ReadableStream<Uint8Array>);
+  return new Response(than, { status: k ? 206 : 200, headers: h });
+}
 
 export const SCHEME_APP = 'ctlt';
 export const SCHEME_MEDIA = 'ctlt-media';
@@ -64,8 +100,7 @@ export function phucVuMedia(layGoc: () => string, ngheThu: (id: string, range: s
     const phan = u.pathname.split('/').filter(Boolean).map((s) => decodeURIComponent(s));
     if (phan.length !== 2) return new Response('Bad request', { status: 400 });
     const p = duongDanTep(layGoc(), phan[0], phan[1]);
-    if (!p || !/\.(mp4|m4v|webm|mkv|mov|srt|vtt)$/i.test(p)) return new Response('Forbidden', { status: 403 });
-    // Chuyển tiếp Range để <video> tua được.
-    return net.fetch(pathToFileURL(p).toString(), { headers: req.headers });
+    if (!p || !/\.(mp4|m4v|webm|mkv|mov|srt|vtt|png|jpe?g|webp)$/i.test(p)) return new Response('Forbidden', { status: 403 });
+    return traTep(p, req.headers.get('range'));
   });
 }

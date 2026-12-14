@@ -4,6 +4,7 @@
  */
 import type { DuAn, Lop } from '../../shared/duAn';
 import { TEN_CHU_DONG, TEN_EM, TEN_VAO, tachTu, type Em, type KieuChuDong, type KieuVao } from '../../shared/hoatHinh';
+import { useState } from 'react';
 import type { ThucHien } from './TrinhDung';
 
 const BANG_MAU: Array<{ ten: string; mau: string[] }> = [
@@ -14,7 +15,18 @@ const BANG_MAU: Array<{ ten: string; mau: string[] }> = [
   { ten: 'Pastel', mau: ['#ffd1dc', '#c1e1ff', '#fff4b8'] },
 ];
 
-export function ChuyenDongLop({ duAn, lop, t, thucHien }: { duAn: DuAn; lop: Lop; t: number; thucHien: ThucHien }) {
+export function ChuyenDongLop({ duAn, lop, t, thucHien, mucId }: { duAn: DuAn; lop: Lop; t: number; thucHien: ThucHien; mucId: string }) {
+  const [bam, datBam] = useState<string | null>(null);
+  /** Bám vật: Vision bám vật dưới điểm neo của lớp (từ giây bắt đầu) ⇒ keyframe vị trí, gộp một bước hoàn tác. */
+  const bamVat = async () => {
+    datBam('Đang bám vật…');
+    const r = await window.ctlt.bamLop(mucId, duAn, lop.id);
+    if (!r.ok || !r.khoa) { datBam(r.loi ?? 'Không bám được.'); return; }
+    const gop = `bam-${lop.id}-${Date.now()}`;
+    thucHien({ loai: 'xoaKhoa', id: lop.id }, gop);
+    for (const k of r.khoa) thucHien({ loai: 'datKhoa', id: lop.id, t: k.t, thayDoi: { x: k.x, y: k.y, em: 'tuyen' } }, gop);
+    datBam(`Đã bám: ${r.khoa.length} khoá, tới ${(r.khoa[r.khoa.length - 1].t - lop.batDau).toFixed(1)} giây của lớp.`);
+  };
   const sua = (thayDoi: Record<string, unknown>, khoa: string | null = null) => thucHien({ loai: 'suaLop', id: lop.id, thayDoi }, khoa);
   const h = lop.hoatHinh ?? { vao: 'khong' as KieuVao, ra: 'khong' as KieuVao, daiVao: 0.5, daiRa: 0.5 };
   const r = t - lop.batDau;
@@ -56,7 +68,9 @@ export function ChuyenDongLop({ duAn, lop, t, thucHien }: { duAn: DuAn; lop: Lop
             ◆ {khoaTai ? 'Bỏ khoá ở đây' : 'Thêm khoá ở đầu phát'}
           </button>
           {khoa.length > 0 && <button className="nut trong nho" onClick={() => thucHien({ loai: 'xoaKhoa', id: lop.id })}>Xoá hết ({khoa.length})</button>}
+          <button className="nut nho" disabled={bam === 'Đang bám vật…'} onClick={() => void bamVat()} data-goi-y="Đặt lớp lên vật ở giây bắt đầu lớp rồi bấm — lớp sẽ đi theo vật">⌖ Bám theo vật</button>
         </div>
+        {bam && <span className="goi-y rong">{bam}</span>}
         {khoaTai && (
           <>
             <label>Phóng</label>

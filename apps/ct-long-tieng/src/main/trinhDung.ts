@@ -16,7 +16,8 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { batDauClip, cauTheoChuoi, tongDaiChuoi, viTriTrongChuoi } from '../shared/chuoi';
-import { matNguoiAnh, matNguoiVideo } from './tachNguoi';
+import { matNguoiAnh, matNguoiVideo, theoDoiVung } from './tachNguoi';
+import { tamTai } from '../shared/reframe';
 import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn } from '../shared/duAn';
 import type { AmPhuXuat, ClipXuat, ThamSoXuat, VuaKhung } from '../shared/lenhXuat';
 import { gomGhiNguon, heSoChuanHoa } from '../shared/kho';
@@ -445,6 +446,11 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   const rN = dt.rong ?? 1920;
   const cN = dt.cao ?? 1080;
   const vua: VuaKhung = Math.abs(rN / cN - tl) < 0.01 ? { kieu: 'gian' } : d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
+  const tamR = vua.kieu === 'cat' ? tamTai(c.theo ?? [], vt.tn) : null;
+  if (vua.kieu === 'cat' && tamR) {
+    vua.x = Math.floor(Math.min(rN - vua.rong, Math.max(0, tamR[0] * rN - vua.rong / 2)) / 2) * 2;
+    vua.y = Math.floor(Math.min(cN - vua.cao, Math.max(0, tamR[1] * cN - vua.cao / 2)) / 2) * 2;
+  }
   if (cheDo === 'nguoi') {
     // Người tách khỏi nền ở khung này (PNG trong suốt) — để xem trước chữ SAU người khi dừng.
     const tamRaw = path.join(os.tmpdir(), `ctlt-ng-${process.pid}-${Date.now()}`);
@@ -477,4 +483,70 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
     if (r.ma !== 0) return { ok: false, loi: `ffmpeg: ${r.loi.trim().split('\n').slice(-1)[0] ?? 'lỗi'}` };
     return { ok: true, url: `data:image/jpeg;base64,${(await fsp.readFile(tam)).toString('base64')}` };
   } finally { await fsp.rm(tam, { force: true }); }
+}
+
+/**
+ * Bám vật cho một lớp: lấy điểm neo của lớp ở giây bắt đầu, bám vật dưới điểm đó (Vision, trên máy) suốt khúc clip đang
+ * chứa nó, rồi trả các khoá vị trí (giây dựng, x/y chuẩn của khung ra) — renderer biến thành keyframe qua lớp lệnh.
+ */
+export async function bamLop(goc: string, mucId: string, v: unknown, lopId: unknown): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; x: number; y: number }> }> {
+  const d = chuanHoaDuAn(v);
+  const l = d.lop.find((x) => x.id === lopId);
+  if (!l) return { ok: false, loi: 'Không thấy lớp.' };
+  const T0 = l.batDau;
+  const vt = viTriTrongChuoi(d.chuoi, T0);
+  if (!vt) return { ok: false, loi: 'Bản dựng trống.' };
+  const c = d.chuoi[vt.i];
+  const toc = c.duongCong ? 1 : c.toc ?? 1;
+  const dau = batDauClip(d.chuoi)[vt.i];
+  const ban = c.nguon === '' && d.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi';
+  const tep = await tepVideoCua(goc, c.nguon || mucId, ban) ?? await tepVideoCua(goc, c.nguon || mucId, ban === 'vi' ? 'viGoc' : 'vi');
+  if (!tep) return { ok: false, loi: 'Không tìm thấy video.' };
+  const dt = await doTep(tep);
+  const chinhTep = await tepVideoCua(goc, mucId, ban) ?? tep;
+  const chinh = chinhTep === tep ? dt : await doTep(chinhTep);
+  const tl = tiLeKhung(d.xuat.khung, chinh.rong ?? 1920, chinh.cao ?? 1080);
+  const rN = dt.rong ?? 1920;
+  const cN = dt.cao ?? 1080;
+  const kieu = Math.abs(rN / cN - tl) < 0.01 ? 'gian' : d.xuat.cachVua === 'nen-mo' ? 'nen-mo' : 'cat';
+  const cat = vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY);
+  // Khung ra chuẩn (x, y ∈ 0..1) ⇔ px nguồn, ở giây nguồn tn (vùng cắt có thể chạy theo người).
+  const goc0 = (tn: number) => {
+    if (kieu !== 'cat') return { x: cat.x, y: cat.y };
+    const tm = tamTai(c.theo ?? [], tn);
+    return tm ? { x: Math.min(rN - cat.rong, Math.max(0, tm[0] * rN - cat.rong / 2)), y: Math.min(cN - cat.cao, Math.max(0, tm[1] * cN - cat.cao / 2)) } : { x: cat.x, y: cat.y };
+  };
+  const k = Math.min(tl / rN, 1 / cN);
+  const raNguon = (x: number, y: number, tn: number): [number, number] => {
+    if (kieu === 'gian') return [x * rN, y * cN];
+    if (kieu === 'cat') { const g = goc0(tn); return [g.x + x * cat.rong, g.y + y * cat.cao]; }
+    return [(x * tl - (tl - rN * k) / 2) / k, (y - (1 - cN * k) / 2) / k];
+  };
+  const nguonRa = (px: number, py: number, tn: number): [number, number] => {
+    if (kieu === 'gian') return [px / rN, py / cN];
+    if (kieu === 'cat') { const g = goc0(tn); return [(px - g.x) / cat.rong, (py - g.y) / cat.cao]; }
+    return [(px * k + (tl - rN * k) / 2) / tl, py * k + (1 - cN * k) / 2];
+  };
+  const [px, py] = raNguon(l.x, l.y, vt.tn);
+  if (px < 0 || py < 0 || px > rN || py > cN) return { ok: false, loi: 'Điểm neo của lớp nằm ngoài hình video.' };
+  const canh = Math.min(rN, cN) * 0.14;
+  const vung: [number, number, number, number] = [
+    Math.max(0, (px - canh / 2) / rN), Math.max(0, (py - canh / 2) / cN), Math.min(1, canh / rN), Math.min(1, canh / cN),
+  ];
+  const ketThucNguon = Math.min(c.b, vt.tn + (Math.min(l.ketThuc, dau + daiDung(c)) - T0) * toc);
+  if (ketThucNguon - vt.tn < 0.2) return { ok: false, loi: 'Lớp quá ngắn để bám.' };
+  const r = await theoDoiVung(tep, vt.tn, ketThucNguon, 'bam', vung);
+  if (!r.ok || !r.mau) return { ok: false, loi: r.loi ?? 'Không bám được.' };
+  const khoa: Array<{ t: number; x: number; y: number }> = [];
+  let mat = 0;
+  for (let i = 0; i < r.mau.length; i += 1) {
+    const m = r.mau[i];
+    if (!m.r || (m.c ?? 1) < 0.3) { mat += 1; if (mat >= 8) break; continue; }
+    mat = 0;
+    if (i % 3 !== 0 && i !== r.mau.length - 1) continue; // ~5 khoá/giây là đủ mượt
+    const [x, y] = nguonRa((m.r[0] + m.r[2] / 2) * rN, (m.r[1] + m.r[3] / 2) * cN, m.t);
+    khoa.push({ t: Math.round((dau + (m.t - c.a) / toc) * 1000) / 1000, x: Math.round(x * 1e4) / 1e4, y: Math.round(y * 1e4) / 1e4 });
+  }
+  if (khoa.length < 2) return { ok: false, loi: 'Vật mất dấu ngay từ đầu — thử đặt lớp lên vật rõ nét hơn.' };
+  return { ok: true, khoa };
 }

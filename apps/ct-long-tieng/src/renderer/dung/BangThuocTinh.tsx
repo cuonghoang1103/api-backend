@@ -366,7 +366,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
           </span>
         </div>
       </div>
-      <ChuyenDongLop duAn={duAn} lop={lop} t={t} thucHien={thucHien} />
+      <ChuyenDongLop duAn={duAn} lop={lop} t={t} thucHien={thucHien} mucId={banCua('').muc} />
       <p className="goi-y" style={{ padding: '0 12px' }}>Khung ra tỉ lệ {khung.toFixed(2)} — vị trí tính theo khung ra, nên đổi 16:9 ↔ 9:16 lớp vẫn ở đúng chỗ tương đối.</p>
     </div>
   );

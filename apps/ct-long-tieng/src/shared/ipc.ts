@@ -70,6 +70,7 @@ export const KENH = {
   khoangLang: 'ctlt:khoang-lang',
   khungMau: 'ctlt:khung-mau',
   theoDoi: 'ctlt:theo-doi',
+  bamLop: 'ctlt:bam-lop',
   taoPhuDe: 'ctlt:tao-phu-de',
   khoVaoMuc: 'ctlt:kho-vao-muc',
 } as const;
@@ -277,6 +278,8 @@ export interface CtltApi {
   khoangLang(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[], nguong: number, toiThieu: number): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number }> }>;
   /** Vision trên máy: theo mặt/người (`mat`, reframe) hoặc bám một vùng (`bam`) trong khúc [a, b] giây nguồn. */
   theoDoi(mucId: string, nguon: string, ban: 'vi' | 'viGoc', a: number, b: number, cheDo: 'mat' | 'bam', vung?: [number, number, number, number]): Promise<{ ok: boolean; loi?: string; mau?: Array<{ t: number; r: [number, number, number, number] | null; c?: number }> }>;
+  /** Bám vật dưới điểm neo của lớp (từ giây bắt đầu lớp) ⇒ các khoá vị trí theo giây dựng. */
+  bamLop(mucId: string, duAn: DuAn, lopId: string): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; x: number; y: number }> }>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */
   khungMau(mucId: string, duAn: DuAn, t: number, cheDo?: 'mau' | 'nguoi'): Promise<{ ok: boolean; loi?: string; url?: string }>;
   /** Phụ đề tự động bằng Whisper trên máy cho video của mục (chạy nền; xong thì có tệp .srt cạnh video). */

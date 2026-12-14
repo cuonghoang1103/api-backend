@@ -393,6 +393,10 @@ function dangKyIpc(): void {
     const vg = Array.isArray(vung) && vung.length === 4 && vung.every((x) => typeof x === 'number' && x >= 0 && x <= 1) ? (vung as [number, number, number, number]) : undefined;
     return theoDoiVung(tep, a, b, cd === 'bam' ? 'bam' : 'mat', vg);
   });
+  xuLy(KENH.bamLop, (id: unknown, v: unknown, lop: unknown) => {
+    const m = kiemMucId(id);
+    return m ? dung.bamLop(hang.thuMucKetQua, m, v, lop) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
   xuLy(KENH.khungMau, (id: unknown, v: unknown, t: unknown, cd: unknown) => {
     const m = kiemMucId(id);
     return m ? dung.khungMauThat(hang.thuMucKetQua, m, v, t, cd === 'nguoi' ? 'nguoi' : 'mau') : { ok: false, loi: 'Mã mục không hợp lệ.' };

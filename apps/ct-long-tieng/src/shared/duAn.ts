@@ -684,7 +684,8 @@ export function chiaKhungPhu(
   const moc = new Set<number>([tu, den]);
   for (const l of lop) { moc.add(l.batDau); moc.add(l.ketThuc); }
   for (const c of [...dungVi, ...dungGoc]) { moc.add(c.batDau); moc.add(c.ketThuc); }
-  const dong = lop.flatMap((l) => khoangDong(l));
+  const dongLop = new Map(lop.map((l) => [l.id, khoangDong(l)] as const));
+  const dong = [...dongLop.values()].flat();
   const buoc = 1 / Math.max(1, fps);
   for (const [a, b] of dong) {
     for (let k = Math.ceil((a - 1e-6) / buoc); k * buoc < b; k += 1) moc.add(Math.round(k * buoc * 1e6) / 1e6);
@@ -699,10 +700,13 @@ export function chiaKhungPhu(
     if (b - a < 1e-4) continue;
     const giua = (a + b) / 2;
     const dangLop = lop.filter((l) => l.batDau <= giua && giua < l.ketThuc).map((l) => l.id);
+    // Đoạn tĩnh giữa hai khoảng chuyển động (vd. sau từ 1, sau từ cuối) trông KHÁC nhau ⇒ khoá ghi pha của từng lớp,
+    // không thì hai đoạn dùng chung một ảnh (renderer vẽ mỗi khoá một lần) và từ đã hiện biến mất trong bản xuất.
+    const pha = dangLop.map((id) => { const n = (dongLop.get(id) ?? []).filter(([, q]) => q <= giua).length; return n ? `${id}~${n}` : id; });
     const cv = dungVi.length ? chiSoCau(cauVi, giua) : -1;
     const cg = dungGoc.length ? chiSoCau(cauGoc, giua) : -1;
     const dongNay = dong.some(([p, q]) => giua >= p && giua < q);
-    const khoa = dangLop.length || cv >= 0 || cg >= 0 ? `${dangLop.join(',')}|${cv}|${cg}${dongNay ? `@${a.toFixed(4)}` : ''}` : '';
+    const khoa = dangLop.length || cv >= 0 || cg >= 0 ? `${pha.join(',')}|${cv}|${cg}${dongNay ? `@${a.toFixed(4)}` : ''}` : '';
     const p = ra[ra.length - 1];
     if (p && p.khoa === khoa) p.b = b;
     else ra.push({ a, b, t: dongNay ? a : giua, khoa, lop: dangLop, cauVi: cv, cauGoc: cg });

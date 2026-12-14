@@ -89,6 +89,13 @@ describe('chiaKhungPhu', () => {
     expect(ds).toHaveLength(1);
     expect(ds[0]).toMatchObject({ a: 0, b: 10, khoa: '', lop: [], cauVi: -1, cauGoc: -1 });
   });
+  it('đoạn tĩnh sau từ 1 và sau từ cuối là HAI ảnh khác nhau (không dùng chung khoá)', () => {
+    const d = duAnMoi();
+    d.lop = [chuanHoaLop({ id: 'a', loai: 'chu', noiDung: 'NÓNG HỔI', batDau: 0, ketThuc: 4, chuDong: { kieu: 'nay-tu', tu: [0, 1], daiTu: 0.3 } }, 0)!];
+    const tinh = chiaKhungPhu(d, [], [], 0, 4, 10).filter((x) => x.lop.length && !x.khoa.includes('@'));
+    expect(tinh).toHaveLength(2);
+    expect(tinh[0].khoa).not.toBe(tinh[1].khoa);
+  });
   it('lớp chuyển động ⇒ một ảnh mỗi khung trong lúc động, tĩnh thì gộp', () => {
     const d = duAnMoi();
     const l = chuanHoaLop({ id: 'a', loai: 'chu', noiDung: 'Xin chào', batDau: 1, ketThuc: 5, hoatHinh: { vao: 'mo', daiVao: 0.5 } }, 0)!;
@@ -99,7 +106,7 @@ describe('chiaKhungPhu', () => {
     expect(new Set(dong.map((x) => x.khoa)).size).toBe(5);
     expect(dong[2].t).toBeCloseTo(1.2, 5);
     const tinh = ds.find((x) => x.a === 1.5)!;
-    expect(tinh).toMatchObject({ b: 5, khoa: 'a|-1|-1' });
+    expect(tinh).toMatchObject({ b: 5, khoa: 'a~1|-1|-1' });
     // Chữ động: mỗi từ một khoảng động riêng.
     d.lop = [chuanHoaLop({ ...l, hoatHinh: undefined, chuDong: { kieu: 'tung-tu', tu: [0, 1, 2], daiTu: 0.2 } }, 0)!];
     expect(chiaKhungPhu(d, [], [], 0, 6, 10).filter((x) => x.khoa.includes('@'))).toHaveLength(4); // "Xin chào" = 2 từ × 2 khung

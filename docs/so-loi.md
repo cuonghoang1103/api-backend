@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): chữ động (hiện từng từ) mất từ trong BẢN XUẤT dù xem trước đúng
+- **Triệu chứng:** dựng video thử phong cách mẫu, lớp "NÓNG HỔI" kiểu nảy từng từ: bản xuất ở 5,3 s có đủ "NÓNG HỔI", ở 7,0 s chỉ còn "NÓNG"; màn xem trước luôn đúng.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/duAn.ts` `chiaKhungPhu` — đoạn TĨNH chỉ khoá theo `lớp|câu Việt|câu gốc`; đoạn tĩnh sau từ 1 và đoạn tĩnh sau từ cuối trùng khoá ⇒ `HopXuat` (vẽ mỗi khoá một lần) dùng lại ảnh đầu tiên.
+- **Cách sửa:** khoá đoạn tĩnh ghi thêm pha của từng lớp (`id~n` = số khoảng chuyển động của lớp đã qua). Test mới trong `duAn.test.ts`. Commit cùng mục này.
+- **Ảnh hưởng:** mọi bản xuất có chữ động (từng từ / nảy từ / karaoke có mốc) hay lớp có nhiều khoảng động tách rời, từ khi có chữ động trong 0.3 (chưa phát hành).
+- **Bài học:** khoá bộ nhớ đệm phải gồm MỌI thứ làm ảnh khác đi — có thời gian trong lớp thì phải có pha; kiểm bản xuất bằng khung hình ở NHIỀU mốc, không chỉ một mốc giữa đoạn.
+
 ### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): lệnh sửa ghi phẳng (không bọc `thayDoi`) bị bỏ qua mà vẫn báo "xong"
 - **Triệu chứng:** Trợ lý AI gửi `{"loai":"suaLop","id":"l4","chuDong":{…}}` để chữ hiện từng từ ⇒ lệnh trả `ok`, AI báo "đã làm", nhưng lớp không đổi gì.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenh.ts` (`apDung`, nhánh `suaLop`/`suaAmPhu`/`datMau`/`datHieuUngNhip`) chỉ đọc `lenh.thayDoi`; thiếu thì coi là `{}` ⇒ thay đổi rỗng, không có lỗi.

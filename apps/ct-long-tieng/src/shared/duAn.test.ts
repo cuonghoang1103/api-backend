@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chiaKhungPhu, chuanHoaDuAn, doanGiu, duAnMoi, kichThuocXuat, tongDai, vietSrt, vungCat } from './duAn';
+import { chiaKhungPhu, chuanHoaDuAn, chuanHoaLop, doanGiu, duAnMoi, kichThuocXuat, tongDai, vietSrt, vungCat } from './duAn';
 
 describe('chuanHoaDuAn', () => {
   it('rác ⇒ dự án mặc định', () => {
@@ -86,7 +86,23 @@ describe('chiaKhungPhu', () => {
   });
   it('phụ đề không đốt ⇒ không chia theo câu', () => {
     const ds = chiaKhungPhu(duAnMoi(), [{ batDau: 1, ketThuc: 2, chu: 'x' }], [], 0, 10);
-    expect(ds).toEqual([{ a: 0, b: 10, khoa: '', lop: [], cauVi: -1, cauGoc: -1 }]);
+    expect(ds).toHaveLength(1);
+    expect(ds[0]).toMatchObject({ a: 0, b: 10, khoa: '', lop: [], cauVi: -1, cauGoc: -1 });
+  });
+  it('lớp chuyển động ⇒ một ảnh mỗi khung trong lúc động, tĩnh thì gộp', () => {
+    const d = duAnMoi();
+    const l = chuanHoaLop({ id: 'a', loai: 'chu', noiDung: 'Xin chào', batDau: 1, ketThuc: 5, hoatHinh: { vao: 'mo', daiVao: 0.5 } }, 0)!;
+    d.lop = [l];
+    const ds = chiaKhungPhu(d, [], [], 0, 6, 10);
+    const dong = ds.filter((x) => x.khoa.includes('@'));
+    expect(dong).toHaveLength(5); // 0,5 s × 10 khung/s
+    expect(new Set(dong.map((x) => x.khoa)).size).toBe(5);
+    expect(dong[2].t).toBeCloseTo(1.2, 5);
+    const tinh = ds.find((x) => x.a === 1.5)!;
+    expect(tinh).toMatchObject({ b: 5, khoa: 'a|-1|-1' });
+    // Chữ động: mỗi từ một khoảng động riêng.
+    d.lop = [chuanHoaLop({ ...l, hoatHinh: undefined, chuDong: { kieu: 'tung-tu', tu: [0, 1, 2], daiTu: 0.2 } }, 0)!];
+    expect(chiaKhungPhu(d, [], [], 0, 6, 10).filter((x) => x.khoa.includes('@'))).toHaveLength(4); // "Xin chào" = 2 từ × 2 khung
   });
 });
 

@@ -96,7 +96,7 @@ describe('lệnh thời gian + cài đặt', () => {
   });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(39);
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(41);
   });
 });
 
@@ -230,5 +230,28 @@ describe('lịch sử', () => {
     expect(apDung(d, { loai: 'datMau', thayDoi: { lut: '../../etc/x.cube' } }).duAn.mau.lut).toBeNull();
     d = apDung(d, { loai: 'datHieuUngNhip', thayDoi: { punch: 0.7, theo: 'beat' } }).duAn;
     expect(d.hieuUngNhip).toMatchObject({ punch: 0.7, theo: 'beat', rung: 0 });
+  });
+
+  it('khung hoá: đặt khoá lấy giá trị đang hiện, kéo cập nhật đúng khoá, xoá hết giữ vị trí đang thấy', () => {
+    let d = duAnMoi(20);
+    const r = apDung(d, { loai: 'themChu', noiDung: 'A', batDau: 2, ketThuc: 8, kieu: { x: 0.2, y: 0.5 } });
+    d = r.duAn;
+    const id = r.idMoi!;
+    d = apDung(d, { loai: 'datKhoa', id, t: 2 }).duAn;
+    d = apDung(d, { loai: 'datKhoa', id, t: 6, thayDoi: { x: 0.8, tiLe: 2, em: 'tuyen' } }).duAn;
+    const l = d.lop[0];
+    expect(l.khoa).toHaveLength(2);
+    expect(l.khoa![0]).toMatchObject({ t: 0, x: 0.2, tiLe: 1 });
+    expect(l.khoa![1]).toMatchObject({ t: 4, x: 0.8, tiLe: 2 });
+    d = apDung(d, { loai: 'datKhoa', id, t: 6.005, thayDoi: { y: 0.3 } }).duAn; // cùng khoá (±1 khung)
+    expect(d.lop[0].khoa).toHaveLength(2);
+    expect(d.lop[0].khoa![1].y).toBe(0.3);
+    d = apDung(d, { loai: 'suaLop', id, thayDoi: { hoatHinh: { vao: 'nhoe', daiVao: 0.4 }, chuDong: { kieu: 'karaoke' } } as never }).duAn;
+    expect(d.lop[0].hoatHinh).toMatchObject({ vao: 'nhoe', ra: 'khong', daiVao: 0.4 });
+    d = apDung(d, { loai: 'suaLop', id, thayDoi: { chuDong: { daiTu: 0.6 } } as never }).duAn; // gộp sâu
+    expect(d.lop[0]).toMatchObject({ chuDong: { kieu: 'karaoke', daiTu: 0.6 } });
+    d = apDung(d, { loai: 'xoaKhoa', id }).duAn;
+    expect(d.lop[0].khoa).toBeUndefined();
+    expect(d.lop[0].x).toBeCloseTo(0.2, 5);
   });
 });

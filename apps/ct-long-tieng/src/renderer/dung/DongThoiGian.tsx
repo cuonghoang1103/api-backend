@@ -339,7 +339,8 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
                 onPointerDown={(e) => keoLop(e, l, 'giua')}
                 data-goi-y={`${TEN_LOP(l)} · ${tgChinhXac(l.batDau)} – ${tgChinhXac(l.ketThuc)}`}
               >
-                <span>{TEN_LOP(l)}</span>
+                <span>{l.loai === 'chu' && l.chuDong ? '✦ ' : l.hoatHinh ? '↗ ' : ''}{l.sauNguoi ? '👤 ' : ''}{TEN_LOP(l)}</span>
+                {l.khoa?.map((k) => <b key={k.t} className="khoa-tl" style={{ left: x(k.t) }} aria-hidden />)}
                 <i className="mep trai" onPointerDown={(e) => keoLop(e, l, 'trai')} />
                 <i className="mep phai" onPointerDown={(e) => keoLop(e, l, 'phai')} />
               </div>

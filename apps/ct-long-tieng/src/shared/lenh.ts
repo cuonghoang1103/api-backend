@@ -12,6 +12,7 @@
  */
 import { daiDung, dungTai, TEN_DUONG_CONG, type DuongCong } from './toc';
 import type { HieuUngNhip, MauToanBai } from './hieuUng';
+import { noiSuy, type KhoaHinh } from './hoatHinh';
 import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, laNguonClip, NHAN_DAN,
@@ -28,6 +29,8 @@ export type Lenh =
   | { loai: 'themHinh'; kieu: KieuHinh; batDau: number; ketThuc?: number; thuocTinh?: PhanLop }
   | { loai: 'themNhan'; kyTu: string; batDau: number; ketThuc?: number; kieu?: PhanLop }
   | { loai: 'suaLop'; id: string; thayDoi: PhanLop }
+  | { loai: 'datKhoa'; id: string; t: number; thayDoi?: Partial<Omit<KhoaHinh, 't'>> }
+  | { loai: 'xoaKhoa'; id: string; t?: number }
   | { loai: 'xoaLop'; id: string }
   | { loai: 'nhanBanLop'; id: string; lech?: number }
   | { loai: 'doiThuTuLop'; id: string; huong: 'len' | 'xuong' | 'tren-cung' | 'duoi-cung' }
@@ -75,7 +78,9 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   themAnh: 'Chèn ảnh/logo đã có trong thư mục tài nguyên (tep = tên do app đặt), tiLe = rộng/cao ảnh; kieu: x, y, rong (0..1 bề rộng khung), doMo, bo.',
   themHinh: 'Chèn hình trang trí: kieu = chu-nhat | tron | khung | gach | mui-ten; thuocTinh: mau, doMoNen, mauVien, day, bo, rong, cao, x, y, xoay.',
   themNhan: 'Chèn nhãn dán emoji (kyTu), kieu: co, x, y, xoay.',
-  suaLop: 'Sửa thuộc tính một lớp theo id (mọi trường của lớp trừ loai/id; batDau/ketThuc để dời thời gian).',
+  suaLop: 'Sửa thuộc tính một lớp theo id (mọi trường của lớp trừ loai/id; batDau/ketThuc để dời thời gian). Thêm: hoatHinh {vao, ra, daiVao, daiRa} (kieu: khong|mo|phong|thu|truot-len|truot-xuong|truot-trai|truot-phai|nhoe|nay|xoay; null = bỏ); sauNguoi true = nằm sau người trong video. Lớp chữ: chuDong {kieu tung-tu|karaoke|go-chu|nay-tu, tu [giây từ đầu lớp của từng từ, rỗng = rải đều], daiTu, mauTu [#màu xoay vòng], nhoe} (null = bỏ), phatSang 0..1, khoi3d 0..1 (chữ khối), phoiCanh −1..1 (nghiêng 3D); font có thể là font kho (Playfair Display, Lora, Anton, Oswald, Montserrat…).',
+  datKhoa: 'Đặt / sửa khung hoá (keyframe) của lớp tại giây dựng t: x, y (0..1), tiLe (phóng, 1 = gốc), xoay (độ), doMo, em (tuyen|vao|ra|vao-ra|nay|giu = đường cong tới khoá sau). Khoá mới lấy giá trị đang hiện ở t rồi đè trường được truyền.',
+  xoaKhoa: 'Xoá khung hoá của lớp tại giây dựng t (bỏ t = xoá mọi khoá).',
   xoaLop: 'Xoá lớp theo id.',
   nhanBanLop: 'Nhân bản lớp; lech = dời bản sao (giây), mặc định ngay sau bản gốc.',
   doiThuTuLop: 'Đưa lớp lên/xuống một bậc hoặc lên trên cùng/xuống dưới cùng (thứ tự vẽ).',
@@ -169,11 +174,41 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       delete thayDoi.loai;
       delete thayDoi.id;
       // Gộp sâu cho vien/nen (sửa một trường không xoá các trường kia).
-      for (const k of ['vien', 'nen'] as const) {
+      for (const k of ['vien', 'nen', 'hoatHinh', 'chuDong'] as const) {
         if (k in cu && typeof thayDoi[k] === 'object' && thayDoi[k]) thayDoi[k] = { ...(cu as unknown as Record<string, object>)[k], ...(thayDoi[k] as object) };
       }
       const l = chuanHoaLop({ ...cu, ...thayDoi, id: cu.id, loai: cu.loai }, i);
       if (!l) return { duAn: d, loi: 'Thay đổi làm lớp không hợp lệ.' };
+      const lop = d.lop.slice();
+      lop[i] = l;
+      return { duAn: { ...d, lop } };
+    }
+    case 'datKhoa': {
+      const i = d.lop.findIndex((l) => l.id === lenh.id);
+      if (i < 0) return { duAn: d, loi: `Không có lớp "${String(lenh.id)}".` };
+      if (!so(lenh.t)) return { duAn: d, loi: 'Thiếu giây t.' };
+      const cu = d.lop[i];
+      const r = Math.max(0, Math.min(cu.ketThuc - cu.batDau, lenh.t - cu.batDau));
+      const ds = cu.khoa ? cu.khoa.slice() : [];
+      const j = ds.findIndex((k) => Math.abs(k.t - r) < 1 / 60);
+      const g = noiSuy(cu, r);
+      const goc: KhoaHinh = j >= 0 ? ds[j] : { t: r, x: g.x, y: g.y, tiLe: g.tiLe, xoay: g.xoay, doMo: g.doMo, em: 'vao-ra' };
+      const moi = { ...goc, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}), t: goc.t };
+      if (j >= 0) ds[j] = moi; else ds.push(moi);
+      const l = chuanHoaLop({ ...cu, khoa: ds }, i);
+      if (!l) return { duAn: d, loi: 'Khoá không hợp lệ.' };
+      const lop = d.lop.slice();
+      lop[i] = l;
+      return { duAn: { ...d, lop } };
+    }
+    case 'xoaKhoa': {
+      const i = d.lop.findIndex((l) => l.id === lenh.id);
+      if (i < 0) return { duAn: d, loi: `Không có lớp "${String(lenh.id)}".` };
+      const cu = d.lop[i];
+      const ds = so(lenh.t) ? (cu.khoa ?? []).filter((k) => Math.abs(k.t - (lenh.t! - cu.batDau)) >= 1 / 60) : [];
+      const l = chuanHoaLop({ ...cu, khoa: ds }, i)!;
+      // Bỏ hết khoá ⇒ lớp đứng ở giá trị khoá cuối cùng đang thấy (không nhảy về chỗ cũ).
+      if (!ds.length && cu.khoa?.length) { const g = noiSuy(cu, (so(lenh.t) ? lenh.t : cu.batDau) - cu.batDau); l.x = g.x; l.y = g.y; l.xoay = g.xoay; l.doMo = g.doMo; }
       const lop = d.lop.slice();
       lop[i] = l;
       return { duAn: { ...d, lop } };

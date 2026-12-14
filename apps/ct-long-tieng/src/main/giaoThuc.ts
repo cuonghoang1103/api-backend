@@ -22,6 +22,7 @@ const MIME: Record<string, string> = {
   srt: 'text/plain; charset=utf-8', vtt: 'text/vtt; charset=utf-8',
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml',
   mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', ogg: 'audio/ogg',
+  ttf: 'font/ttf', otf: 'font/otf', woff2: 'font/woff2',
 };
 
 /** Trả một tệp trên đĩa như máy chủ HTTP tử tế: 200 (cả tệp) / 206 (một khoảng) / 416 (khoảng sai). */
@@ -64,7 +65,7 @@ export const CSP = [
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: ${SCHEME_MEDIA}:`,
   `media-src ${SCHEME_MEDIA}:`,
-  "font-src 'self'",
+  `font-src 'self' ${SCHEME_MEDIA}:`,
   "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",
@@ -116,9 +117,9 @@ export function phucVuMedia(
       return traTep(path.join(thuMucTuLieu(), ten), req.headers.get('range'), { 'Cache-Control': 'max-age=31536000, immutable' });
     }
     if (u.host === 'kho') {
-      // Kho CT Studio (chỉ đọc): ảnh xem trước, sticker, nhạc nghe thử, video lớp phủ — chỉ tệp nằm trong thư mục kho.
+      // Kho CT Studio (chỉ đọc): ảnh xem trước, sticker, nhạc nghe thử, video lớp phủ, font — chỉ tệp nằm trong thư mục kho.
       const rel = u.pathname.split('/').filter(Boolean).map((x) => decodeURIComponent(x)).join('/');
-      if (!/\.(png|jpe?g|webp|gif|svg|mp3|wav|m4a|ogg|mp4|webm)$/i.test(rel)) return new Response('Forbidden', { status: 403 });
+      if (!/\.(png|jpe?g|webp|gif|svg|mp3|wav|m4a|ogg|mp4|webm|ttf|otf|woff2)$/i.test(rel)) return new Response('Forbidden', { status: 403 });
       const p = await tepTrongKho(rel);
       if (!p) return new Response('Not found', { status: 404 });
       return traTep(p, req.headers.get('range'), { 'Cache-Control': 'max-age=3600' });

@@ -8,9 +8,11 @@ import { Icon } from '../Hinh';
 import { useState } from 'react';
 import { daiDung, TEN_DUONG_CONG, type DuongCong } from '../../shared/toc';
 import { CHUYEN_SAN } from '../../shared/hieuUng';
+import { ChuyenDongLop } from './BangChuyenDong';
+import { dangKyFontKho } from './fontKho';
+import { useKho } from './KhoLuoi';
 import { nhipTrenTimeline } from '../../shared/nhip';
 import { CongTac } from './BangCongCu';
-import { useKho } from './KhoLuoi';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import type { TuLieu } from '../../shared/ipc';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
@@ -110,6 +112,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
   duAn: DuAn; lop: Lop | null; clip: Clip | null; am: AmPhu | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; tong: number; thoiLuong: number; khung: number;
   tenNguon: (n: string) => string; tuLieuCua: (c: Clip) => TuLieu | undefined; banCua: (n: string) => { muc: string; ban: 'vi' | 'viGoc' };
 }) {
+  const { kho } = useKho();
   if (am) {
     const s = (thayDoi: Partial<AmPhu>, khoa: string | null = null) => thucHien({ loai: 'suaAmPhu', id: am.id, thayDoi }, khoa);
     return (
@@ -210,6 +213,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
   const sua = (thayDoi: Record<string, unknown>, khoa: string | null = null) => thucHien({ loai: 'suaLop', id: lop.id, thayDoi }, khoa);
   const doi = (truong: string) => (v: number, khoa: string) => sua({ [truong]: v }, khoa);
   const dangHien = lop.batDau <= t && t < lop.ketThuc;
+  const fontKho = kho ? dangKyFontKho(kho.muc) : [];
 
   return (
     <div>
@@ -235,7 +239,10 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
             style={{ fontFamily: `"${lop.font}"` }}
           />
           <label htmlFor="tt-font">Font</label>
-          <select id="tt-font" className="o-nhap" value={lop.font} onChange={(e) => sua({ font: e.target.value })}>{FONT_CHU.map((f) => <option key={f} style={{ fontFamily: f }}>{f}</option>)}</select>
+          <select id="tt-font" className="o-nhap" value={lop.font} onChange={(e) => sua({ font: e.target.value })}>
+            <optgroup label="Máy này">{FONT_CHU.map((f) => <option key={f} style={{ fontFamily: f }}>{f}</option>)}</optgroup>
+            {fontKho.length > 0 && <optgroup label="Kho CT Studio">{fontKho.map((f) => <option key={f} style={{ fontFamily: `"${f}"` }}>{f}</option>)}</optgroup>}
+          </select>
           <Truot nhan="Cỡ" gt={lop.co} min={12} max={300} doi={doi('co')} khoa={`co-${lop.id}`} />
           <label>Màu</label>
           <div className="hang">
@@ -324,6 +331,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
           </span>
         </div>
       </div>
+      <ChuyenDongLop duAn={duAn} lop={lop} t={t} thucHien={thucHien} />
       <p className="goi-y" style={{ padding: '0 12px' }}>Khung ra tỉ lệ {khung.toFixed(2)} — vị trí tính theo khung ra, nên đổi 16:9 ↔ 9:16 lớp vẫn ở đúng chỗ tương đối.</p>
     </div>
   );

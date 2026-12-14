@@ -54,6 +54,18 @@ const MAU_CHU: Array<{ ten: string; noiDung: string; kieu: KieuChu; xem: React.C
   { ten: 'Chữ thường', noiDung: 'Nhập chữ', kieu: { co: 60, dam: false, bong: true }, xem: { textShadow: '0 1px 3px #000' } },
 ];
 
+/** Mẫu chữ ĐỘNG (kinetic) — font kho Playfair/Anton… nạp từ kho CT Studio; không có kho thì rơi về font máy. */
+const MAU_CHU_DONG: Array<{ ten: string; noiDung: string; kieu: KieuChu; xem: React.CSSProperties }> = [
+  { ten: 'Điện ảnh từng từ', noiDung: 'Những ngày\nbình yên', kieu: { font: 'Playfair Display', co: 120, dam: true, bong: false, phatSang: 0.55, chuDong: { kieu: 'tung-tu', tu: [], daiTu: 0.45, mauTu: ['#f5e6c8', '#e9b872', '#ffffff'], nhoe: true }, hoatHinh: { vao: 'khong', ra: 'nhoe', daiVao: 0.4, daiRa: 0.5 } }, xem: { fontFamily: '"Playfair Display", Georgia, serif', fontWeight: 700, fontSize: 15, color: '#f5e6c8', textShadow: '0 0 6px #e9b872' } },
+  { ten: 'Karaoke', noiDung: 'Hát theo lời bài hát', kieu: { co: 72, dam: true, y: 0.84, vien: { bat: true, mau: '#000000', day: 4 }, chuDong: { kieu: 'karaoke', tu: [], daiTu: 0.3, mauTu: ['#ffd27a'], nhoe: false } }, xem: { fontWeight: 700, background: 'linear-gradient(90deg,#ffd27a 55%,#fff 55%)', WebkitBackgroundClip: 'text', color: 'transparent' } },
+  { ten: 'Nảy từng từ', noiDung: 'ĐI THÔI NÀO!', kieu: { font: 'Anton', co: 130, mau: '#ffffff', khoi3d: 0.5, chuDong: { kieu: 'nay-tu', tu: [], daiTu: 0.35, mauTu: ['#ffffff', '#ffe14d'], nhoe: false } }, xem: { fontFamily: 'Anton, Impact, sans-serif', fontSize: 16, color: '#ffe14d', textShadow: '1px 1px 0 #6a5a10' } },
+  { ten: 'Gõ chữ', noiDung: 'Một ngày mới bắt đầu…', kieu: { font: 'Menlo', co: 56, dam: false, nen: { bat: true, mau: '#000000', doMo: 0.55, bo: 8 }, chuDong: { kieu: 'go-chu', tu: [], daiTu: 0.1, mauTu: [], nhoe: false } }, xem: { fontFamily: 'Menlo, monospace', background: 'rgba(0,0,0,.6)', padding: '1px 5px' } },
+  { ten: 'Neon phát sáng', noiDung: 'NIGHT VIBES', kieu: { font: 'Montserrat', co: 110, dam: true, mau: '#5ef2ff', phatSang: 1, bong: false, hoatHinh: { vao: 'nhoe', ra: 'mo', daiVao: 0.6, daiRa: 0.4 } }, xem: { fontFamily: 'Montserrat, sans-serif', fontWeight: 700, color: '#5ef2ff', textShadow: '0 0 8px #5ef2ff' } },
+  { ten: 'Tiêu đề 3D', noiDung: 'HÀNH TRÌNH', kieu: { font: 'Anton', co: 150, mau: '#ffd27a', khoi3d: 1, phoiCanh: 0.45, bong: false, hoatHinh: { vao: 'phong', ra: 'thu', daiVao: 0.5, daiRa: 0.4 } }, xem: { fontFamily: 'Anton, Impact, sans-serif', fontSize: 16, color: '#ffd27a', textShadow: '1px 1px 0 #6b5320, 2px 2px 0 #6b5320', transform: 'perspective(60px) rotateX(18deg)' } },
+  { ten: 'Trượt lên', noiDung: 'Chương 1', kieu: { font: 'Lora', co: 84, dam: true, hoatHinh: { vao: 'truot-len', ra: 'truot-len', daiVao: 0.6, daiRa: 0.5 } }, xem: { fontFamily: 'Lora, Georgia, serif', fontWeight: 700 } },
+  { ten: 'Nhoè vào', noiDung: 'beautiful moments', kieu: { font: 'Playfair Display', nghieng: true, co: 96, dam: false, phatSang: 0.35, hoatHinh: { vao: 'nhoe', ra: 'nhoe', daiVao: 0.8, daiRa: 0.6 } }, xem: { fontFamily: '"Playfair Display", Georgia, serif', fontStyle: 'italic', filter: 'blur(0.4px)' } },
+];
+
 const HINH: Array<[KieuHinh, string, ReactNode]> = [
   ['khung', 'Khung viền', <svg key="k" width="26" height="18" viewBox="0 0 26 18"><rect x="2" y="2" width="22" height="14" rx="3" fill="none" stroke="currentColor" strokeWidth="2" /></svg>],
   ['chu-nhat', 'Khối màu', <svg key="c" width="26" height="18" viewBox="0 0 26 18"><rect x="2" y="2" width="22" height="14" rx="3" fill="currentColor" /></svg>],
@@ -117,6 +129,17 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
             ))}
           </div>
           <span className="goi-y">Phím tắt: T chèn chữ thường tại đầu phát.</span>
+        </div>
+        <h3>Chữ động</h3>
+        <div className="khoi">
+          <span className="goi-y">Từng từ hiện ra, karaoke, nảy, gõ chữ, neon, chữ 3D. Chỉnh nhịp từ (theo beat nhạc), màu, khung hoá ở bảng thuộc tính bên phải.</span>
+          <div className="mau-chu">
+            {MAU_CHU_DONG.map((x) => (
+              <button key={x.ten} data-goi-y={x.ten} onClick={() => chon(thucHien({ loai: 'themChu', noiDung: x.noiDung, batDau: t, ketThuc: den, kieu: x.kieu }))}>
+                <span style={{ fontSize: 13, whiteSpace: 'pre-line', ...x.xem }}>{x.ten}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </>
     );

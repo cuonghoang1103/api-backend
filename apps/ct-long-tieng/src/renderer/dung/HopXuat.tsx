@@ -12,6 +12,7 @@ import { ghiNgayXuat } from '../GoiY';
 import { CongTac } from './BangCongCu';
 import type { ThucHien } from './TrinhDung';
 import { choFont, veLopPhu, type KhoAnh } from './ve';
+import { dangKyFontKho } from './fontKho';
 
 const TEN_GIAI: Record<TienDoXuat['giai'], string> = {
   'chuan-bi': 'Đang chuẩn bị…', 'ma-hoa': 'Đang mã hoá video…', 'anh-bia': 'Đang nhúng ảnh bìa…', xong: 'Xong', loi: 'Lỗi', huy: 'Đã huỷ',
@@ -62,6 +63,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     if (!mo.ok || !mo.phien) { datVeKhung(null); datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return; }
     phien.current = mo.phien;
     try {
+      dangKyFontKho((await window.ctlt.kho()).muc);
       await choFont(duAn);
       const cv = document.createElement('canvas');
       cv.width = rong;
@@ -71,7 +73,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
         if (phien.current !== mo.phien) return;
         const d = ds.find((x) => x.khoa === khoa[i])!;
         c.clearRect(0, 0, rong, cao);
-        veLopPhu(c, duAn, { lop: d.lop, cauVi: d.cauVi >= 0 ? cauVi[d.cauVi].chu : null, cauGoc: d.cauGoc >= 0 ? cauGoc[d.cauGoc].chu : null }, rong, cao, khoAnh);
+        veLopPhu(c, duAn, { t: d.t, lop: d.lop, cauVi: d.cauVi >= 0 ? cauVi[d.cauVi].chu : null, cauGoc: d.cauGoc >= 0 ? cauGoc[d.cauGoc].chu : null }, rong, cao, khoAnh);
         const blob = await new Promise<Blob | null>((res) => cv.toBlob(res, 'image/png'));
         if (!blob) throw new Error('Không vẽ được lớp phủ.');
         const r = await window.ctlt.xuatKhung(mo.phien, i, new Uint8Array(await blob.arrayBuffer()));

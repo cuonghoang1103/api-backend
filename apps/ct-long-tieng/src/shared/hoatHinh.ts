@@ -1,0 +1,207 @@
+/**
+ * Chuyển động của lớp phủ: khung hoá (keyframe) có đường cong nhịp, hiệu ứng vào/ra dựng sẵn, chữ động từng từ
+ * (kinetic / karaoke / gõ chữ). Thuần — dùng chung cho xem trước (canvas) và bản xuất (vẽ từng khung PNG).
+ *
+ * Thời gian trong `khoa[].t` và `chuDong.tu[]` là giây TÍNH TỪ đầu lớp (dời lớp thì chuyển động đi theo).
+ */
+
+export type Em = 'tuyen' | 'vao' | 'ra' | 'vao-ra' | 'nay' | 'giu';
+export const TEN_EM: Record<Em, string> = { tuyen: 'Tuyến tính', vao: 'Chậm vào', ra: 'Chậm ra', 'vao-ra': 'Mượt hai đầu', nay: 'Nảy', giu: 'Giữ (nhảy cóc)' };
+
+export interface KhoaHinh {
+  t: number;
+  x: number;
+  y: number;
+  /** Hệ số phóng (1 = cỡ gốc của lớp). */
+  tiLe: number;
+  xoay: number;
+  doMo: number;
+  /** Đường cong đi TỪ khoá này tới khoá sau. */
+  em: Em;
+}
+
+export type KieuVao = 'khong' | 'mo' | 'phong' | 'thu' | 'truot-len' | 'truot-xuong' | 'truot-trai' | 'truot-phai' | 'nhoe' | 'nay' | 'xoay';
+export const TEN_VAO: Record<KieuVao, string> = {
+  khong: 'Không', mo: 'Hiện dần', phong: 'Phóng to vào', thu: 'Thu nhỏ vào', 'truot-len': 'Trượt lên', 'truot-xuong': 'Trượt xuống',
+  'truot-trai': 'Trượt từ phải', 'truot-phai': 'Trượt từ trái', nhoe: 'Nhoè → nét', nay: 'Nảy', xoay: 'Xoay vào',
+};
+
+export interface HoatHinh {
+  vao: KieuVao;
+  ra: KieuVao;
+  daiVao: number;
+  daiRa: number;
+}
+
+export type KieuChuDong = 'tung-tu' | 'karaoke' | 'go-chu' | 'nay-tu';
+export const TEN_CHU_DONG: Record<KieuChuDong, string> = { 'tung-tu': 'Hiện từng từ', karaoke: 'Karaoke', 'go-chu': 'Gõ chữ', 'nay-tu': 'Nảy từng từ' };
+
+export interface ChuDong {
+  kieu: KieuChuDong;
+  /** Mốc hiện của từng từ (giây từ đầu lớp). Rỗng = rải đều trong 70 % đầu của lớp. */
+  tu: number[];
+  /** Thời gian một từ hiện ra (nhoè → nét). */
+  daiTu: number;
+  /** Màu xoay vòng cho từng từ (rỗng = màu của lớp). */
+  mauTu: string[];
+  /** Từ mới hiện thì nhoè rồi nét dần. */
+  nhoe: boolean;
+}
+
+/** Trạng thái vẽ của lớp ở một giây. */
+export interface TrangThaiHinh {
+  dx: number;
+  dy: number;
+  x: number;
+  y: number;
+  tiLe: number;
+  xoay: number;
+  doMo: number;
+  /** Bán kính nhoè (phần nghìn cạnh ngắn). */
+  nhoe: number;
+}
+
+const kep = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+export function apEm(em: Em, u: number): number {
+  const x = kep(u);
+  switch (em) {
+    case 'vao': return x * x * x;
+    case 'ra': return 1 - (1 - x) ** 3;
+    case 'vao-ra': return x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+    case 'nay': {
+      const c1 = 1.70158;
+      const c3 = c1 + 1;
+      return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2;
+    }
+    case 'giu': return x < 1 ? 0 : 1;
+    default: return x;
+  }
+}
+
+interface CoBan { x: number; y: number; xoay: number; doMo: number; khoa?: KhoaHinh[]; hoatHinh?: HoatHinh; batDau: number; ketThuc: number }
+
+/** Giá trị khung hoá ở giây r (từ đầu lớp). Không có khoá ⇒ giá trị gốc của lớp. */
+export function noiSuy(l: CoBan, r: number): { x: number; y: number; tiLe: number; xoay: number; doMo: number } {
+  const k = l.khoa;
+  if (!k || !k.length) return { x: l.x, y: l.y, tiLe: 1, xoay: l.xoay, doMo: l.doMo };
+  if (r <= k[0].t) return { x: k[0].x, y: k[0].y, tiLe: k[0].tiLe, xoay: k[0].xoay, doMo: k[0].doMo };
+  const cuoi = k[k.length - 1];
+  if (r >= cuoi.t) return { x: cuoi.x, y: cuoi.y, tiLe: cuoi.tiLe, xoay: cuoi.xoay, doMo: cuoi.doMo };
+  let i = 0;
+  while (i < k.length - 2 && r >= k[i + 1].t) i += 1;
+  const a = k[i];
+  const b = k[i + 1];
+  const u = apEm(a.em, (r - a.t) / Math.max(1e-6, b.t - a.t));
+  const m = (p: number, q: number) => p + (q - p) * u;
+  return { x: m(a.x, b.x), y: m(a.y, b.y), tiLe: m(a.tiLe, b.tiLe), xoay: m(a.xoay, b.xoay), doMo: kep(m(a.doMo, b.doMo)) };
+}
+
+/** Ảnh hưởng của hiệu ứng vào/ra: p = 0 (chưa hiện) … 1 (đã hiện hẳn). */
+function hieuUngVao(kieu: KieuVao, p: number): Partial<TrangThaiHinh> & { doMoNhan: number; tiLeNhan: number } {
+  const q = 1 - p;
+  switch (kieu) {
+    case 'mo': return { doMoNhan: apEm('ra', p), tiLeNhan: 1 };
+    case 'phong': return { doMoNhan: apEm('ra', p), tiLeNhan: 0.4 + 0.6 * apEm('ra', p) };
+    case 'thu': return { doMoNhan: apEm('ra', p), tiLeNhan: 1 + 0.8 * apEm('vao', q) };
+    case 'truot-len': return { doMoNhan: apEm('ra', p), tiLeNhan: 1, dy: 0.12 * apEm('vao', q) };
+    case 'truot-xuong': return { doMoNhan: apEm('ra', p), tiLeNhan: 1, dy: -0.12 * apEm('vao', q) };
+    case 'truot-trai': return { doMoNhan: apEm('ra', p), tiLeNhan: 1, dx: 0.25 * apEm('vao', q) };
+    case 'truot-phai': return { doMoNhan: apEm('ra', p), tiLeNhan: 1, dx: -0.25 * apEm('vao', q) };
+    case 'nhoe': return { doMoNhan: apEm('ra', p), tiLeNhan: 1 + 0.08 * q, nhoe: 40 * q };
+    case 'nay': return { doMoNhan: kep(p * 3), tiLeNhan: Math.max(0, apEm('nay', p)) };
+    case 'xoay': return { doMoNhan: apEm('ra', p), tiLeNhan: 0.5 + 0.5 * apEm('ra', p), xoay: -90 * apEm('vao', q) };
+    default: return { doMoNhan: 1, tiLeNhan: 1 };
+  }
+}
+
+/** Trạng thái vẽ của lớp ở giây t (thời gian dựng). */
+export function trangThaiHinh(l: CoBan, t: number): TrangThaiHinh {
+  const r = t - l.batDau;
+  const g = noiSuy(l, r);
+  const s: TrangThaiHinh = { dx: 0, dy: 0, x: g.x, y: g.y, tiLe: g.tiLe, xoay: g.xoay, doMo: g.doMo, nhoe: 0 };
+  const h = l.hoatHinh;
+  if (h) {
+    const dai = l.ketThuc - l.batDau;
+    const ap = (e: ReturnType<typeof hieuUngVao>) => {
+      s.doMo *= e.doMoNhan;
+      s.tiLe *= e.tiLeNhan;
+      s.dx += e.dx ?? 0;
+      s.dy += e.dy ?? 0;
+      s.xoay += e.xoay ?? 0;
+      s.nhoe = Math.max(s.nhoe, e.nhoe ?? 0);
+    };
+    if (h.vao !== 'khong' && r < h.daiVao) ap(hieuUngVao(h.vao, r / Math.max(1e-3, h.daiVao)));
+    if (h.ra !== 'khong' && r > dai - h.daiRa) {
+      const e = hieuUngVao(h.ra, (dai - r) / Math.max(1e-3, h.daiRa));
+      // Ra = vào chạy ngược, nhưng trượt đi tiếp theo cùng hướng thay vì quay lại.
+      ap({ ...e, dx: e.dx !== undefined ? -e.dx : undefined, dy: e.dy !== undefined ? -e.dy : undefined });
+    }
+  }
+  return s;
+}
+
+/** Tách nội dung chữ thành từ (giữ xuống dòng). */
+export function tachTu(noiDung: string): Array<{ tu: string; dong: number }> {
+  const ra: Array<{ tu: string; dong: number }> = [];
+  noiDung.split('\n').forEach((d, i) => { for (const w of d.split(/\s+/).filter(Boolean)) ra.push({ tu: w, dong: i }); });
+  return ra;
+}
+
+/** Mốc hiện của từng từ (giây từ đầu lớp) — theo `tu[]` nếu có đủ, không thì rải đều theo độ dài từ. */
+export function mocTu(cd: ChuDong, soTu: number, daiLop: number, cacTu?: string[]): number[] {
+  if (cd.tu.length >= soTu) return cd.tu.slice(0, soTu);
+  const khung = daiLop * 0.7;
+  if (cacTu && cacTu.length === soTu) {
+    const nang = cacTu.map((w) => 1 + w.length * 0.15);
+    const tong = nang.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    return nang.map((n) => { const v = (acc / tong) * khung; acc += n; return v; });
+  }
+  return Array.from({ length: soTu }, (_, i) => (i / Math.max(1, soTu)) * khung);
+}
+
+/** Trạng thái một từ ở giây r (từ đầu lớp): hien 0..1, nhoè, phóng, đã "hát" (karaoke). */
+export function trangThaiTu(cd: ChuDong, moc: number, mocSau: number | null, r: number): { hien: number; nhoe: number; tiLe: number; daHat: number } {
+  const p = kep((r - moc) / Math.max(0.02, cd.daiTu));
+  if (cd.kieu === 'karaoke') {
+    const ket = mocSau ?? moc + cd.daiTu * 2;
+    return { hien: 1, nhoe: 0, tiLe: 1, daHat: kep((r - moc) / Math.max(0.02, ket - moc)) };
+  }
+  if (cd.kieu === 'go-chu') return { hien: r >= moc ? 1 : 0, nhoe: 0, tiLe: 1, daHat: 1 };
+  if (cd.kieu === 'nay-tu') return { hien: kep(p * 3), nhoe: 0, tiLe: Math.max(0, apEm('nay', p)), daHat: 1 };
+  return { hien: apEm('ra', p), nhoe: cd.nhoe ? 30 * (1 - apEm('ra', p)) : 0, tiLe: 1 + (cd.nhoe ? 0.12 : 0) * (1 - apEm('ra', p)), daHat: 1 };
+}
+
+/**
+ * Các khoảng (giây dựng) lớp đang CHUYỂN ĐỘNG — bản xuất vẽ từng khung trong các khoảng này, ngoài ra một ảnh tĩnh.
+ */
+export function khoangDong(l: CoBan & { chuDong?: ChuDong; noiDung?: string; loai?: string }): Array<[number, number]> {
+  const ra: Array<[number, number]> = [];
+  const a = l.batDau;
+  const b = l.ketThuc;
+  const them = (x: number, y: number) => { const p = Math.max(a, x); const q = Math.min(b, y); if (q - p > 1e-4) ra.push([p, q]); };
+  if (l.khoa && l.khoa.length > 1) them(a + l.khoa[0].t, a + l.khoa[l.khoa.length - 1].t);
+  if (l.hoatHinh) {
+    if (l.hoatHinh.vao !== 'khong') them(a, a + l.hoatHinh.daiVao);
+    if (l.hoatHinh.ra !== 'khong') them(b - l.hoatHinh.daiRa, b);
+  }
+  if (l.chuDong && typeof l.noiDung === 'string') {
+    const tu = tachTu(l.noiDung);
+    const moc = mocTu(l.chuDong, tu.length, b - a, tu.map((x) => x.tu));
+    if (l.chuDong.kieu === 'karaoke') them(a + (moc[0] ?? 0), a + (moc[moc.length - 1] ?? 0) + l.chuDong.daiTu * 2);
+    else if (l.chuDong.kieu === 'go-chu') for (const m of moc) them(a + m, a + m + 0.001);
+    else for (const m of moc) them(a + m, a + m + l.chuDong.daiTu);
+  }
+  ra.sort((p, q) => p[0] - q[0]);
+  const gop: Array<[number, number]> = [];
+  for (const k of ra) {
+    const p = gop[gop.length - 1];
+    if (p && k[0] <= p[1] + 1e-4) p[1] = Math.max(p[1], k[1]);
+    else gop.push([k[0], k[1]]);
+  }
+  return gop;
+}
+
+export const coChuyenDong = (l: { khoa?: KhoaHinh[]; hoatHinh?: HoatHinh; chuDong?: ChuDong }) =>
+  !!((l.khoa && l.khoa.length > 1) || (l.hoatHinh && (l.hoatHinh.vao !== 'khong' || l.hoatHinh.ra !== 'khong')) || l.chuDong);

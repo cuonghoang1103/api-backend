@@ -6,6 +6,7 @@
  * Toạ độ: lớp đặt theo TÂM (x, y ∈ 0..1 của khung); cỡ chữ `co` tính ở khung có CẠNH NGẮN 1080 ⇒ nhân `min(W, H) / 1080` (16:9 và 9:16 cùng cỡ chữ so với bề ngang hẹp).
  */
 import type { CauTg, DuAn, KieuPhuDe, Lop, LopChu } from '../../shared/duAn';
+import { mocTu, tachTu, trangThaiHinh, trangThaiTu } from '../../shared/hoatHinh';
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 export type KhoAnh = Map<string, CanvasImageSource & { width: number; height: number }>;
@@ -63,44 +64,149 @@ export function kichThuocLop(l: Lop, W: number, H: number, anh?: KhoAnh): { w: n
   return { w: px * 1.25, h: px * 1.25 };
 }
 
-function veMotLop(c: Ctx, l: Lop, W: number, H: number, anh: KhoAnh): void {
+/** Màu tối hơn (mặt bên của chữ khối). */
+function toiDi(hex: string, k: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const f = (v: number) => Math.round(v * k);
+  return `rgb(${f((n >> 16) & 255)}, ${f((n >> 8) & 255)}, ${f(n & 255)})`;
+}
+
+/** Vẽ nội dung lớp chữ quanh gốc (0, 0), ở giây r tính từ đầu lớp. */
+function veChu(c: Ctx, l: LopChu, w: number, h: number, s: number, r: number, W: number, H: number): void {
+  const px = l.co * s;
+  if (l.nen.bat && l.nen.doMo > 0) {
+    c.fillStyle = rgba(l.nen.mau, l.nen.doMo);
+    hcnBo(c, -w / 2, -h / 2, w, h, l.nen.bo * s);
+    c.fill();
+  }
+  c.font = fontChu(l, px);
+  c.textBaseline = 'middle';
+  const lh = px * 1.22;
+  const padX = l.nen.bat ? px * 0.4 : 0;
+  const canh = l.canh;
+  const sau = l.khoi3d ? Math.max(1, Math.round(l.khoi3d * px * 0.18)) : 0;
+  const sang = l.phatSang ?? 0;
+  /** Vẽ một mẩu chữ (một dòng hoặc một từ) với viền / khối 3D / bóng / phát sáng. */
+  const mau1 = (chu: string, x: number, y: number, mau: string) => {
+    if (sau) {
+      c.fillStyle = toiDi(mau, 0.42);
+      for (let k = sau; k >= 1; k -= 1) c.fillText(chu, x + k * 0.55, y + k * 0.8);
+    }
+    if (l.vien.bat && l.vien.day > 0) {
+      c.lineJoin = 'round';
+      c.lineWidth = l.vien.day * s * 2;
+      c.strokeStyle = l.vien.mau;
+      c.strokeText(chu, x, y);
+    }
+    if (sang > 0) {
+      c.shadowColor = mau;
+      c.shadowBlur = px * 0.6 * sang;
+      c.fillStyle = mau;
+      c.fillText(chu, x, y);
+      c.shadowBlur = px * 0.25 * sang;
+    } else if (l.bong) {
+      c.shadowColor = 'rgba(0, 0, 0, 0.55)';
+      c.shadowBlur = px * 0.14;
+      c.shadowOffsetY = px * 0.05;
+    }
+    c.fillStyle = mau;
+    c.fillText(chu, x, y);
+    c.shadowColor = 'transparent';
+    c.shadowBlur = 0;
+    c.shadowOffsetY = 0;
+  };
+  const dong = l.noiDung.split('\n');
+  if (!l.chuDong) {
+    const x0 = canh === 'trai' ? -w / 2 + padX : canh === 'phai' ? w / 2 - padX : 0;
+    c.textAlign = canh === 'trai' ? 'left' : canh === 'phai' ? 'right' : 'center';
+    dong.forEach((d, i) => mau1(d, x0, -((dong.length - 1) * lh) / 2 + i * lh, l.mau));
+    return;
+  }
+  // Chữ động: dàn từng từ theo dòng, mỗi từ một trạng thái (hiện / nhoè / phóng / karaoke).
+  const cd = l.chuDong;
+  const tu = tachTu(l.noiDung);
+  const moc = mocTu(cd, tu.length, l.ketThuc - l.batDau, tu.map((x) => x.tu));
+  const cach = c.measureText(' ').width;
+  c.textAlign = 'left';
+  let i = 0;
+  const minWH = Math.min(W, H);
+  dong.forEach((_, di) => {
+    const cacTu: Array<{ tu: string; k: number; rong: number }> = [];
+    while (i < tu.length && tu[i].dong === di) { cacTu.push({ tu: tu[i].tu, k: i, rong: c.measureText(tu[i].tu).width }); i += 1; }
+    const tong = cacTu.reduce((a2, x) => a2 + x.rong, 0) + cach * Math.max(0, cacTu.length - 1);
+    let x = canh === 'trai' ? -w / 2 + padX : canh === 'phai' ? w / 2 - padX - tong : -tong / 2;
+    const y = -((dong.length - 1) * lh) / 2 + di * lh;
+    for (const t of cacTu) {
+      const st = trangThaiTu(cd, moc[t.k], t.k + 1 < moc.length ? moc[t.k + 1] : null, r);
+      const mau = cd.mauTu.length ? cd.mauTu[t.k % cd.mauTu.length] : l.mau;
+      if (st.hien > 0.001) {
+        c.save();
+        const cx = x + t.rong / 2;
+        c.translate(cx, y);
+        if (st.tiLe !== 1) c.scale(st.tiLe, st.tiLe);
+        c.globalAlpha *= st.hien;
+        if (st.nhoe > 0.2) c.filter = `blur(${(st.nhoe / 1000) * minWH}px)`;
+        if (cd.kieu === 'karaoke') {
+          mau1(t.tu, -t.rong / 2, 0, l.mau);
+          if (st.daHat > 0) {
+            c.beginPath();
+            c.rect(-t.rong / 2 - px, -lh, (t.rong + px) * st.daHat + px * (st.daHat >= 1 ? 1 : 0), lh * 2);
+            c.clip();
+            mau1(t.tu, -t.rong / 2, 0, cd.mauTu[0] ?? '#f3c26b');
+          }
+        } else mau1(t.tu, -t.rong / 2, 0, mau);
+        c.restore();
+      }
+      x += t.rong + cach;
+    }
+  });
+}
+
+/** Lớp chữ nghiêng phối cảnh: vẽ ra canvas phụ rồi dàn từng dải ngang co dần (mặt phẳng ngả ra sau). */
+let phu: OffscreenCanvas | null = null;
+function vePhoiCanh(c: Ctx, k: number, w: number, h: number, ve: (c2: OffscreenCanvasRenderingContext2D) => void): void {
+  const bien = Math.max(w, h) * 0.25;
+  const cw = Math.ceil(w + bien * 2);
+  const ch = Math.ceil(h + bien * 2);
+  if (!phu || phu.width < cw || phu.height < ch) phu = new OffscreenCanvas(Math.max(cw, phu?.width ?? 0), Math.max(ch, phu?.height ?? 0));
+  const c2 = phu.getContext('2d')!;
+  c2.setTransform(1, 0, 0, 1, 0, 0);
+  c2.clearRect(0, 0, phu.width, phu.height);
+  c2.translate(cw / 2, ch / 2);
+  ve(c2);
+  const dai = Math.max(1, Math.round(ch / 2));
+  for (let j = 0; j < dai; j += 1) {
+    const y0 = (j / dai) * ch;
+    const u = j / Math.max(1, dai - 1);
+    // k > 0: mép trên xa (hẹp), k < 0: mép dưới xa.
+    const sc = 1 - Math.abs(k) * 0.55 * (k > 0 ? 1 - u : u);
+    const dw = cw * sc;
+    const yy = (y0 - ch / 2) * (1 - Math.abs(k) * 0.25);
+    c.drawImage(phu, 0, y0, cw, ch / dai + 0.5, -dw / 2, yy, dw, (ch / dai) * (1 - Math.abs(k) * 0.25) + 0.5);
+  }
+}
+
+function veMotLop(c: Ctx, l: Lop, W: number, H: number, anh: KhoAnh, t?: number): void {
   const s = Math.min(W, H) / 1080;
   const { w, h } = kichThuocLop(l, W, H, anh);
+  const st = t === undefined ? null : trangThaiHinh(l, t);
   c.save();
-  c.translate(l.x * W, l.y * H);
-  if (l.xoay) c.rotate((l.xoay * Math.PI) / 180);
-  c.globalAlpha = l.doMo;
+  if (st) {
+    c.translate((st.x + st.dx) * W, (st.y + st.dy) * H);
+    if (st.xoay) c.rotate((st.xoay * Math.PI) / 180);
+    if (st.tiLe !== 1) c.scale(st.tiLe, st.tiLe);
+    c.globalAlpha = st.doMo;
+    if (st.nhoe > 0.2) c.filter = `blur(${(st.nhoe / 1000) * Math.min(W, H)}px)`;
+  } else {
+    c.translate(l.x * W, l.y * H);
+    if (l.xoay) c.rotate((l.xoay * Math.PI) / 180);
+    c.globalAlpha = l.doMo;
+  }
+  if (c.globalAlpha <= 0.001) { c.restore(); return; }
   if (l.loai === 'chu') {
-    const px = l.co * s;
-    if (l.nen.bat && l.nen.doMo > 0) {
-      c.fillStyle = rgba(l.nen.mau, l.nen.doMo);
-      hcnBo(c, -w / 2, -h / 2, w, h, l.nen.bo * s);
-      c.fill();
-    }
-    c.font = fontChu(l, px);
-    c.textBaseline = 'middle';
-    const dong = l.noiDung.split('\n');
-    const lh = px * 1.22;
-    const padX = l.nen.bat ? px * 0.4 : 0;
-    const x0 = l.canh === 'trai' ? -w / 2 + padX : l.canh === 'phai' ? w / 2 - padX : 0;
-    c.textAlign = l.canh === 'trai' ? 'left' : l.canh === 'phai' ? 'right' : 'center';
-    dong.forEach((d, i) => {
-      const y = -((dong.length - 1) * lh) / 2 + i * lh;
-      if (l.vien.bat && l.vien.day > 0) {
-        c.lineJoin = 'round';
-        c.lineWidth = l.vien.day * s * 2;
-        c.strokeStyle = l.vien.mau;
-        c.strokeText(d, x0, y);
-      }
-      if (l.bong) {
-        c.shadowColor = 'rgba(0, 0, 0, 0.55)';
-        c.shadowBlur = px * 0.14;
-        c.shadowOffsetY = px * 0.05;
-      }
-      c.fillStyle = l.mau;
-      c.fillText(d, x0, y);
-      c.shadowColor = 'transparent';
-    });
+    const r = (t ?? l.batDau) - l.batDau;
+    if (l.phoiCanh) vePhoiCanh(c, l.phoiCanh, w, h, (c2) => veChu(c2, l, w, h, s, r, W, H));
+    else veChu(c, l, w, h, s, r, W, H);
   } else if (l.loai === 'anh') {
     const img = anh.get(l.tep);
     if (img) {
@@ -214,6 +320,8 @@ function vePhuDe(c: Ctx, k: KieuPhuDe, cauVi: string | null, cauGoc: string | nu
 export interface TrangThaiVe {
   /** Mã các lớp đang hiện, theo thứ tự vẽ của dự án. */
   lop: string[];
+  /** Giây dựng đang vẽ (lớp chuyển động cần). */
+  t?: number;
   cauVi: string | null;
   cauGoc: string | null;
 }
@@ -222,6 +330,7 @@ export interface TrangThaiVe {
 export function trangThaiTai(d: DuAn, t: number, cauVi: CauTg[], cauGoc: CauTg[]): TrangThaiVe {
   const tim = (ds: CauTg[]) => ds.find((c) => c.batDau <= t && t < c.ketThuc)?.chu ?? null;
   return {
+    t,
     lop: d.lop.filter((l) => !l.an && l.batDau <= t && t < l.ketThuc).map((l) => l.id),
     cauVi: d.phuDe.bat && d.phuDe.nguon !== 'goc' ? tim(cauVi) : null,
     cauGoc: d.phuDe.bat && d.phuDe.nguon !== 'vi' ? tim(cauGoc) : null,
@@ -229,10 +338,10 @@ export function trangThaiTai(d: DuAn, t: number, cauVi: CauTg[], cauGoc: CauTg[]
 }
 
 /** Vẽ toàn bộ lớp phủ của một trạng thái lên canvas W×H (đã xoá nền trước đó nếu cần). */
-export function veLopPhu(c: Ctx, d: DuAn, tt: TrangThaiVe, W: number, H: number, anh: KhoAnh): void {
+export function veLopPhu(c: Ctx, d: DuAn, tt: TrangThaiVe, W: number, H: number, anh: KhoAnh, locLop: (l: Lop) => boolean = () => true, coPhuDe = true): void {
   const dang = new Set(tt.lop);
-  for (const l of d.lop) if (dang.has(l.id)) veMotLop(c, l, W, H, anh);
-  vePhuDe(c, d.phuDe, tt.cauVi, tt.cauGoc, W, H);
+  for (const l of d.lop) if (dang.has(l.id) && locLop(l)) veMotLop(c, l, W, H, anh, tt.t);
+  if (coPhuDe) vePhuDe(c, d.phuDe, tt.cauVi, tt.cauGoc, W, H);
 }
 
 /** Bảo đảm font đã nạp trước khi vẽ (canvas không tự chờ @font-face). */

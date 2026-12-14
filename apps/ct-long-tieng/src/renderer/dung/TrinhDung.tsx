@@ -19,6 +19,9 @@ import { BangThuocTinh } from './BangThuocTinh';
 import { useCongCu } from './CongCuAi';
 import { dungTai, tocTai } from '../../shared/toc';
 import { cssXemTruoc } from './xemHieuUng';
+import { noiSuy } from '../../shared/hoatHinh';
+import { useKho } from './KhoLuoi';
+import { dangKyFontKho } from './fontKho';
 import { DongThoiGian } from './DongThoiGian';
 import { HopXuat } from './HopXuat';
 import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
@@ -171,11 +174,6 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const hoanTacF = useCallback(() => { if (lsRef.current) { const x = hoanTac(lsRef.current); lsRef.current = x; datLs(x); } }, []);
   const lamLaiF = useCallback(() => { if (lsRef.current) { const x = lamLai(lsRef.current); lsRef.current = x; datLs(x); } }, []);
 
-  // Cửa cho đợt 2 (khung chat AI / MCP cục bộ) và cho kiểm thử tự động: chạy lệnh có kiểu, đọc dự án.
-  useEffect(() => {
-    (window as unknown as Record<string, unknown>).__ctltDung = { thucHien, duAn: () => lsRef.current?.hienTai, hoanTac: hoanTacF, lamLai: lamLaiF };
-    return () => { delete (window as unknown as Record<string, unknown>).__ctltDung; };
-  }, [thucHien, hoanTacF, lamLaiF]);
 
   // ── Tự lưu (0,7 s sau thay đổi cuối) ──
   const duAnDaLuu = useRef<DuAn | null>(null);
@@ -237,6 +235,13 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     tTua.current = tt;
     datT(tt);
   }, [chuoi, tong, denClip]);
+  // Cửa cho trợ lý AI (MCP cục bộ) và cho kiểm thử tự động: chạy lệnh có kiểu, đọc dự án, tua.
+  const tuaRef = useRef(tua);
+  tuaRef.current = tua;
+  useEffect(() => {
+    (window as unknown as Record<string, unknown>).__ctltDung = { thucHien, duAn: () => lsRef.current?.hienTai, hoanTac: hoanTacF, lamLai: lamLaiF, tua: (T: number) => tuaRef.current(T) };
+    return () => { delete (window as unknown as Record<string, unknown>).__ctltDung; };
+  }, [thucHien, hoanTacF, lamLaiF]);
   // Chuỗi đổi (cắt, xoá, chèn) ⇒ đặt lại đúng clip cho mốc t hiện tại.
   useEffect(() => {
     const vt = viTriTrongChuoi(chuoi, Math.min(t, tong));
@@ -570,7 +575,9 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  useEffect(() => { void choFont(duAn).then(() => datFontXong((n) => n + 1)); }, [duAn]);
+  const { kho } = useKho();
+  useEffect(() => { if (kho) dangKyFontKho(kho.muc); }, [kho]);
+  useEffect(() => { void choFont(duAn).then(() => datFontXong((n) => n + 1)); }, [duAn, kho]);
 
   const R = tiLeKhung(duAn.xuat.khung, cw, ch);
   const fw = Math.max(40, Math.min(kich.w - 28, (kich.h - 28) * R));
@@ -659,7 +666,7 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
           </div>
           <canvas className="phu" ref={canvas} />
           <div className="lop-chon" onPointerDown={(e) => { if (e.target === e.currentTarget) datChon(null); }}>
-            {dang.map((l) => <OChon key={l.id} l={l} fw={fw} fh={fh} khoAnh={khoAnh} chon={l.id === chon} datChon={datChon} thucHien={thucHien} />)}
+            {dang.map((l) => <OChon key={l.id} l={l} fw={fw} fh={fh} khoAnh={khoAnh} chon={l.id === chon} datChon={datChon} thucHien={thucHien} t={t} />)}
           </div>
         </div>
       </div>
@@ -669,10 +676,17 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
 }
 
 /** Ô bao một lớp: bấm để chọn; lớp đang chọn kéo để dời, kéo góc để đổi cỡ. */
-function OChon({ l, fw, fh, khoAnh, chon, datChon, thucHien }: {
-  l: Lop; fw: number; fh: number; khoAnh: KhoAnh; chon: boolean; datChon: (id: string) => void; thucHien: ThucHien;
+function OChon({ l: l0, fw, fh, khoAnh, chon, datChon, thucHien, t }: {
+  l: Lop; fw: number; fh: number; khoAnh: KhoAnh; chon: boolean; datChon: (id: string) => void; thucHien: ThucHien; t: number;
 }) {
-  const { w, h } = kichThuocLop(l, fw, fh, khoAnh);
+  // Lớp có khung hoá: ô chọn đi theo giá trị đang hiện ở t; kéo / co = đặt khoá tại t (auto-key như CapCut).
+  const coKhoa = !!l0.khoa?.length;
+  const g = coKhoa ? noiSuy(l0, t - l0.batDau) : null;
+  const l = g ? { ...l0, x: g.x, y: g.y, xoay: g.xoay } : l0;
+  const tl = g?.tiLe ?? 1;
+  const kt = kichThuocLop(l, fw, fh, khoAnh);
+  const w = kt.w * tl;
+  const h = kt.h * tl;
   const pad = 4;
   const kieu: React.CSSProperties = {
     left: l.x * fw - w / 2 - pad, top: l.y * fh - h / 2 - pad, width: w + pad * 2, height: h + pad * 2,
@@ -691,6 +705,11 @@ function OChon({ l, fw, fh, khoAnh, chon, datChon, thucHien }: {
     const kc0 = Math.hypot(x0 - r.left - tamX, y0 - r.top - tamY) || 1;
     const khoa = `keo-${l.id}-${goc}`;
     const di = (ev: PointerEvent) => {
+      if (coKhoa) {
+        if (goc === 'giua') thucHien({ loai: 'datKhoa', id: cu.id, t, thayDoi: { x: cu.x + (ev.clientX - x0) / fw, y: cu.y + (ev.clientY - y0) / fh } }, khoa);
+        else thucHien({ loai: 'datKhoa', id: cu.id, t, thayDoi: { tiLe: tl * Math.max(0.05, Math.hypot(ev.clientX - r.left - tamX, ev.clientY - r.top - tamY) / kc0) } }, khoa);
+        return;
+      }
       if (goc === 'giua') {
         const nx = cu.x + (ev.clientX - x0) / fw;
         const ny = cu.y + (ev.clientY - y0) / fh;

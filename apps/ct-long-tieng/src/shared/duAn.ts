@@ -14,6 +14,7 @@
  */
 
 import { laDuongKho } from './kho';
+import { khoangDong, type ChuDong, type Em, type HoatHinh, type KhoaHinh, type KieuVao } from './hoatHinh';
 import { MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
 
@@ -40,6 +41,12 @@ interface LopGoc {
   doMo: number;
   xoay: number;
   an: boolean;
+  /** Khung hoá (keyframe) — giây tính từ đầu lớp; có ≥ 2 khoá thì vị trí/cỡ/xoay/độ mờ đi theo khoá. */
+  khoa?: KhoaHinh[];
+  /** Hiệu ứng vào / ra dựng sẵn. */
+  hoatHinh?: HoatHinh;
+  /** Nằm SAU người trong video (tách người trên máy) — chữ sau chủ thể. */
+  sauNguoi?: boolean;
 }
 
 export interface LopChu extends LopGoc {
@@ -54,6 +61,14 @@ export interface LopChu extends LopGoc {
   vien: { bat: boolean; mau: string; day: number };
   nen: { bat: boolean; mau: string; doMo: number; bo: number };
   bong: boolean;
+  /** Chữ động từng từ (kinetic / karaoke / gõ chữ). */
+  chuDong?: ChuDong;
+  /** Phát sáng 0..1 (quầng cùng màu chữ). */
+  phatSang?: number;
+  /** Chữ khối 3D: độ dày 0..1. */
+  khoi3d?: number;
+  /** Nghiêng phối cảnh quanh trục ngang −1..1 (như chữ nằm trên mặt phẳng). */
+  phoiCanh?: number;
 }
 
 export interface LopAnh extends LopGoc {
@@ -225,7 +240,41 @@ const bool = (v: unknown, md: boolean): boolean => (typeof v === 'boolean' ? v :
 const mot = <T extends string>(v: unknown, ds: readonly T[], md: T): T => (ds.includes(v as T) ? (v as T) : md);
 export const laMau = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 const mau = (v: unknown, md: string): string => (laMau(v) ? v.toLowerCase() : md);
-const font = (v: unknown): string => mot(v, FONT_CHU, 'Be Vietnam Pro');
+/** Font: danh sách sẵn có của máy, hoặc tên họ font trong kho CT Studio (renderer nạp tệp .ttf từ kho). */
+const font = (v: unknown): string => (typeof v === 'string' && ((FONT_CHU as readonly string[]).includes(v) || /^[A-Za-z0-9][A-Za-z0-9 ]{0,39}$/.test(v)) ? v : 'Be Vietnam Pro');
+const EM: Em[] = ['tuyen', 'vao', 'ra', 'vao-ra', 'nay', 'giu'];
+const VAO: KieuVao[] = ['khong', 'mo', 'phong', 'thu', 'truot-len', 'truot-xuong', 'truot-trai', 'truot-phai', 'nhoe', 'nay', 'xoay'];
+
+export function chuanHoaKhoa(v: unknown): KhoaHinh[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const ra = v.slice(0, 200).flatMap((x) => {
+    if (typeof x !== 'object' || !x) return [];
+    const o = x as Record<string, unknown>;
+    if (typeof o.t !== 'number' || !Number.isFinite(o.t)) return [];
+    return [{ t: so(o.t, 0, 0, VO_HAN), x: so(o.x, 0.5, -1, 2), y: so(o.y, 0.5, -1, 2), tiLe: so(o.tiLe, 1, 0.01, 20), xoay: so(o.xoay, 0, -3600, 3600), doMo: so(o.doMo, 1, 0, 1), em: mot(o.em, EM, 'vao-ra') }];
+  }).sort((a, b) => a.t - b.t);
+  const gon = ra.filter((k, i) => i === 0 || k.t - ra[i - 1].t > 1e-3);
+  return gon.length ? gon : undefined;
+}
+
+function chuanHoaHoatHinh(v: unknown): HoatHinh | undefined {
+  if (typeof v !== 'object' || !v) return undefined;
+  const o = v as Record<string, unknown>;
+  const h = { vao: mot(o.vao, VAO, 'khong'), ra: mot(o.ra, VAO, 'khong'), daiVao: so(o.daiVao, 0.5, 0.05, 10), daiRa: so(o.daiRa, 0.5, 0.05, 10) };
+  return h.vao === 'khong' && h.ra === 'khong' ? undefined : h;
+}
+
+function chuanHoaChuDong(v: unknown): ChuDong | undefined {
+  if (typeof v !== 'object' || !v) return undefined;
+  const o = v as Record<string, unknown>;
+  return {
+    kieu: mot(o.kieu, ['tung-tu', 'karaoke', 'go-chu', 'nay-tu'] as const, 'tung-tu'),
+    tu: Array.isArray(o.tu) ? o.tu.slice(0, 500).filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0).map((x) => Math.min(VO_HAN, x)) : [],
+    daiTu: so(o.daiTu, 0.35, 0.02, 5),
+    mauTu: Array.isArray(o.mauTu) ? o.mauTu.slice(0, 12).filter((x): x is string => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)) : [],
+    nhoe: bool(o.nhoe, true),
+  };
+}
 /** Tên tệp tài nguyên: chỉ `<hex>.<đuôi ảnh>` do main tự đặt. */
 export const laTenTaiNguyen = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8,64}\.(png|jpe?g|webp|svg)$/i.test(v);
 
@@ -271,6 +320,11 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
     xoay: so(o.xoay, 0, -180, 180),
     an: bool(o.an, false),
   };
+  const khoa = chuanHoaKhoa(o.khoa);
+  if (khoa) goc.khoa = khoa;
+  const hh = chuanHoaHoatHinh(o.hoatHinh);
+  if (hh) goc.hoatHinh = hh;
+  if (o.sauNguoi === true) goc.sauNguoi = true;
   const nen = (typeof o.nen === 'object' && o.nen ? o.nen : {}) as Record<string, unknown>;
   const vien = (typeof o.vien === 'object' && o.vien ? o.vien : {}) as Record<string, unknown>;
   switch (o.loai) {
@@ -287,6 +341,10 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
         vien: { bat: bool(vien.bat, false), mau: mau(vien.mau, '#000000'), day: so(vien.day, 4, 0, 40) },
         nen: { bat: bool(nen.bat, false), mau: mau(nen.mau, '#000000'), doMo: so(nen.doMo, 0.6, 0, 1), bo: so(nen.bo, 12, 0, 200) },
         bong: bool(o.bong, true),
+        ...(chuanHoaChuDong(o.chuDong) ? { chuDong: chuanHoaChuDong(o.chuDong) } : {}),
+        ...(so(o.phatSang, 0, 0, 1) > 0 ? { phatSang: so(o.phatSang, 0, 0, 1) } : {}),
+        ...(so(o.khoi3d, 0, 0, 1) > 0 ? { khoi3d: so(o.khoi3d, 0, 0, 1) } : {}),
+        ...(so(o.phoiCanh, 0, -1, 1) !== 0 ? { phoiCanh: so(o.phoiCanh, 0, -1, 1) } : {}),
       };
     case 'anh':
       if (!laTenTaiNguyen(o.tep)) return null;
@@ -539,6 +597,8 @@ export function vietSrt(ds: CauTg[]): string {
 export interface DoanPhu {
   a: number;
   b: number;
+  /** Giây để vẽ đoạn này (lớp chuyển động cần biết thời điểm). */
+  t: number;
   /** Khoá nội dung — hai đoạn cùng khoá dùng chung một ảnh PNG. '' = không có gì để vẽ. */
   khoa: string;
   lop: string[];
@@ -555,13 +615,27 @@ function chiSoCau(ds: CauTg[], t: number): number {
  * Chia [tu, den] (thời gian nguồn) thành các đoạn liên tiếp mà tập lớp đang hiện + câu phụ đề đốt cứng không đổi.
  * Renderer vẽ mỗi KHOÁ một lần thành PNG; ffmpeg ghép thành một luồng ảnh phủ (concat demuxer) chồng lên video.
  */
-export function chiaKhungPhu(d: Pick<DuAn, 'lop' | 'phuDe'>, cauVi: CauTg[], cauGoc: CauTg[], tu: number, den: number): DoanPhu[] {
-  const lop = d.lop.filter((l) => !l.an && l.ketThuc > tu && l.batDau < den);
-  const dungVi = d.phuDe.bat && d.phuDe.nguon !== 'goc' ? cauVi.filter((c) => c.ketThuc > tu && c.batDau < den) : [];
-  const dungGoc = d.phuDe.bat && d.phuDe.nguon !== 'vi' ? cauGoc.filter((c) => c.ketThuc > tu && c.batDau < den) : [];
+/**
+ * Chia [tu, den] thành các đoạn có cùng nội dung phủ. Lớp đang CHUYỂN ĐỘNG (khoá hình, vào/ra, chữ động) thì chia
+ * theo từng khung `fps` — mỗi khung một ảnh. `locLop` chọn lớp thuộc tầng đang dựng (thường / sau người).
+ */
+export function chiaKhungPhu(
+  d: Pick<DuAn, 'lop' | 'phuDe'>, cauVi: CauTg[], cauGoc: CauTg[], tu: number, den: number,
+  fps = 30, locLop: (l: Lop) => boolean = () => true, coPhuDe = true,
+): DoanPhu[] {
+  const lop = d.lop.filter((l) => !l.an && l.ketThuc > tu && l.batDau < den && locLop(l));
+  const dungVi = coPhuDe && d.phuDe.bat && d.phuDe.nguon !== 'goc' ? cauVi.filter((c) => c.ketThuc > tu && c.batDau < den) : [];
+  const dungGoc = coPhuDe && d.phuDe.bat && d.phuDe.nguon !== 'vi' ? cauGoc.filter((c) => c.ketThuc > tu && c.batDau < den) : [];
   const moc = new Set<number>([tu, den]);
   for (const l of lop) { moc.add(l.batDau); moc.add(l.ketThuc); }
   for (const c of [...dungVi, ...dungGoc]) { moc.add(c.batDau); moc.add(c.ketThuc); }
+  const dong = lop.flatMap((l) => khoangDong(l));
+  const buoc = 1 / Math.max(1, fps);
+  for (const [a, b] of dong) {
+    for (let k = Math.ceil((a - 1e-6) / buoc); k * buoc < b; k += 1) moc.add(Math.round(k * buoc * 1e6) / 1e6);
+    moc.add(a);
+    moc.add(b);
+  }
   const ds = [...moc].filter((t) => t >= tu && t <= den).sort((a, b) => a - b);
   const ra: DoanPhu[] = [];
   for (let i = 0; i < ds.length - 1; i += 1) {
@@ -572,10 +646,11 @@ export function chiaKhungPhu(d: Pick<DuAn, 'lop' | 'phuDe'>, cauVi: CauTg[], cau
     const dangLop = lop.filter((l) => l.batDau <= giua && giua < l.ketThuc).map((l) => l.id);
     const cv = dungVi.length ? chiSoCau(cauVi, giua) : -1;
     const cg = dungGoc.length ? chiSoCau(cauGoc, giua) : -1;
-    const khoa = dangLop.length || cv >= 0 || cg >= 0 ? `${dangLop.join(',')}|${cv}|${cg}` : '';
+    const dongNay = dong.some(([p, q]) => giua >= p && giua < q);
+    const khoa = dangLop.length || cv >= 0 || cg >= 0 ? `${dangLop.join(',')}|${cv}|${cg}${dongNay ? `@${a.toFixed(4)}` : ''}` : '';
     const p = ra[ra.length - 1];
     if (p && p.khoa === khoa) p.b = b;
-    else ra.push({ a, b, khoa, lop: dangLop, cauVi: cv, cauGoc: cg });
+    else ra.push({ a, b, t: dongNay ? a : giua, khoa, lop: dangLop, cauVi: cv, cauGoc: cg });
   }
   return ra;
 }

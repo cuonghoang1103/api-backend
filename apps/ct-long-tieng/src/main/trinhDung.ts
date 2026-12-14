@@ -1,0 +1,288 @@
+/**
+ * Trình dựng — phía main: dự án chỉnh sửa (`du-an-chinh-sua.json` cạnh video), ảnh/logo người dùng chèn
+ * (`<mục>/tai-nguyen/<sha>.<đuôi>`), và XUẤT bằng ffmpeg cục bộ.
+ *
+ * Xuất (renderer vẽ, main mã hoá):
+ *   1. `xuatMo`  — kiểm dự án, mở phiên + thư mục tạm.
+ *   2. `xuatKhung` × N — renderer gửi các ảnh phủ PNG (chữ, logo, hình, phụ đề đốt cứng) đã vẽ ĐÚNG như khung xem.
+ *   3. `xuatChay` — danh sách (khung, độ dài) ⇒ concat demuxer ⇒ overlay lên video ⇒ cắt ⇒ mã hoá ⇒
+ *      `<Tên> [chỉnh sửa].mp4` (ghi `.part` rồi đổi tên — không bao giờ ghi đè bản gốc hay bản xuất cũ).
+ * Mọi đường dẫn do main dựng từ mã mục đã kiểm; renderer không đưa đường dẫn nào.
+ */
+import { spawn, type ChildProcess } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { chuanHoaDuAn, doanGiu, doiPhuDe, kichThuocXuat, laTenTaiNguyen, nguonSangXuat, tiLeKhung, tongDai, vietSrt, vungCat, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type DuAn } from '../shared/duAn';
+import type { ThamSoXuat } from '../shared/lenhXuat';
+import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
+import { docTienDo, dungLenhXuat, vietDsPhu } from '../shared/lenhXuat';
+import { docSrt } from '../shared/srt';
+import { chayFfmpeg, doTep, dsMaHoa, layFfmpeg } from './doVideo';
+import { docPhuDe, duongDanMuc, tepVideoCua } from './thuVien';
+
+// ── Dự án ───────────────────────────────────────────────────────────────────
+
+export async function docDuAn(goc: string, mucId: string): Promise<MoDuAn> {
+  const thuMuc = duongDanMuc(goc, mucId);
+  const video = await tepVideoCua(goc, mucId, 'vi') ?? await tepVideoCua(goc, mucId, 'viGoc');
+  const d = video ? await doTep(video) : { thoiLuong: null, rong: null, cao: null };
+  if (!thuMuc) return { duAn: null, canhBao: null, ...d };
+  let tho: string;
+  try { tho = await fsp.readFile(path.join(thuMuc, TEP_DU_AN), 'utf8'); } catch { return { duAn: null, canhBao: null, ...d }; }
+  try {
+    return { duAn: chuanHoaDuAn(JSON.parse(tho)), canhBao: null, ...d };
+  } catch {
+    return { duAn: null, canhBao: 'Tệp dự án chỉnh sửa bị hỏng — đã mở dự án trống (tệp cũ vẫn giữ nguyên tới khi bạn sửa).', ...d };
+  }
+}
+
+export async function luuDuAn(goc: string, mucId: string, v: unknown): Promise<void> {
+  const thuMuc = duongDanMuc(goc, mucId);
+  if (!thuMuc || !fs.existsSync(thuMuc)) throw new Error('Không tìm thấy mục thư viện.');
+  const d = { ...chuanHoaDuAn(v), capNhat: new Date().toISOString() };
+  const dich = path.join(thuMuc, TEP_DU_AN);
+  const tam = `${dich}.tam`;
+  await fsp.writeFile(tam, JSON.stringify(d, null, 1), 'utf8');
+  await fsp.rename(tam, dich);
+}
+
+// ── Ảnh / logo ──────────────────────────────────────────────────────────────
+
+const MIME_ANH: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+const TRAN_ANH = 25 * 1024 * 1024;
+
+/** Chép ảnh người dùng chọn (đường dẫn từ hộp thoại của main) vào `<mục>/tai-nguyen/<sha>.<đuôi>`. */
+export async function chepAnhVaoMuc(goc: string, mucId: string, nguon: string): Promise<{ tep: string; url: string }> {
+  const thuMuc = duongDanMuc(goc, mucId);
+  if (!thuMuc) throw new Error('Không tìm thấy mục thư viện.');
+  const duoi = path.extname(nguon).slice(1).toLowerCase();
+  if (!MIME_ANH[duoi]) throw new Error('Chỉ nhận ảnh PNG, JPG hoặc WebP.');
+  const st = await fsp.stat(nguon);
+  if (st.size > TRAN_ANH) throw new Error('Ảnh lớn quá 25 MB.');
+  const buf = await fsp.readFile(nguon);
+  if (!laAnhThat(buf, duoi)) throw new Error('Tệp không phải ảnh PNG/JPG/WebP hợp lệ.');
+  const tep = `${crypto.createHash('sha256').update(buf).digest('hex').slice(0, 24)}.${duoi === 'jpeg' ? 'jpg' : duoi}`;
+  const thuMucTn = path.join(thuMuc, THU_MUC_TAI_NGUYEN);
+  await fsp.mkdir(thuMucTn, { recursive: true });
+  await fsp.writeFile(path.join(thuMucTn, tep), buf);
+  return { tep, url: `data:${MIME_ANH[duoi]};base64,${buf.toString('base64')}` };
+}
+
+function laAnhThat(b: Buffer, duoi: string): boolean {
+  if (duoi === 'png') return b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (duoi === 'jpg' || duoi === 'jpeg') return b[0] === 0xff && b[1] === 0xd8;
+  if (duoi === 'webp') return b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP';
+  return false;
+}
+
+/** Ảnh lớp ⇒ data URL (vẽ lên canvas không bị "taint" như URL khác gốc). */
+export async function docAnhLop(goc: string, mucId: string, tep: unknown): Promise<string | null> {
+  const thuMuc = duongDanMuc(goc, mucId);
+  if (!thuMuc || !laTenTaiNguyen(tep)) return null;
+  const p = path.join(thuMuc, THU_MUC_TAI_NGUYEN, tep);
+  try {
+    const buf = await fsp.readFile(p);
+    return `data:${MIME_ANH[path.extname(tep).slice(1).toLowerCase()]};base64,${buf.toString('base64')}`;
+  } catch { return null; }
+}
+
+// ── Xuất ────────────────────────────────────────────────────────────────────
+
+interface Phien {
+  mucId: string;
+  duAn: DuAn;
+  soKhung: number;
+  thuMucTam: string;
+  proc: ChildProcess | null;
+  huy: boolean;
+  ra: string | null;
+}
+
+const phien = new Map<string, Phien>();
+const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+export async function xuatMo(goc: string, mucId: string, c: unknown): Promise<{ ok: boolean; loi?: string; phien?: string }> {
+  const o = (typeof c === 'object' && c ? c : {}) as Partial<CauHinhXuat>;
+  if (!duongDanMuc(goc, mucId)) return { ok: false, loi: 'Không tìm thấy mục thư viện.' };
+  if (!(await layFfmpeg())) return { ok: false, loi: 'Máy này không có ffmpeg — không xuất được video.' };
+  const soKhung = typeof o.soKhung === 'number' && Number.isInteger(o.soKhung) && o.soKhung >= 0 && o.soKhung <= 5000 ? o.soKhung : -1;
+  if (soKhung < 0) return { ok: false, loi: 'Số khung ảnh phủ không hợp lệ.' };
+  if ([...phien.values()].some((p) => p.proc)) return { ok: false, loi: 'Đang có một bản xuất khác chạy — chờ xong hoặc huỷ nó trước.' };
+  const id = crypto.randomUUID();
+  const thuMucTam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-xuat-'));
+  phien.set(id, { mucId, duAn: chuanHoaDuAn(o.duAn), soKhung, thuMucTam, proc: null, huy: false, ra: null });
+  return { ok: true, phien: id };
+}
+
+const tenKhung = (i: number) => `k${String(i).padStart(5, '0')}.png`;
+
+export async function xuatKhung(id: unknown, chiSo: unknown, png: unknown): Promise<KetQuaThaoTac> {
+  const p = typeof id === 'string' ? phien.get(id) : undefined;
+  if (!p || p.proc) return { ok: false, loi: 'Phiên xuất không tồn tại.' };
+  if (typeof chiSo !== 'number' || !Number.isInteger(chiSo) || chiSo < 0 || chiSo >= p.soKhung) return { ok: false, loi: 'Chỉ số khung sai.' };
+  if (!(png instanceof Uint8Array) || png.byteLength > 32 * 1024 * 1024) return { ok: false, loi: 'Khung ảnh không hợp lệ.' };
+  const b = Buffer.from(png.buffer, png.byteOffset, png.byteLength);
+  if (!b.subarray(0, 8).equals(PNG)) return { ok: false, loi: 'Khung ảnh không phải PNG.' };
+  await fsp.writeFile(path.join(p.thuMucTam, tenKhung(chiSo)), b);
+  return { ok: true };
+}
+
+export async function xuatHuy(id: unknown): Promise<void> {
+  const p = typeof id === 'string' ? phien.get(id) : undefined;
+  if (!p) return;
+  p.huy = true;
+  if (p.proc) p.proc.kill('SIGKILL');
+  else await donPhien(id as string);
+}
+
+async function donPhien(id: string): Promise<void> {
+  const p = phien.get(id);
+  if (!p) return;
+  phien.delete(id);
+  await fsp.rm(p.thuMucTam, { recursive: true, force: true });
+  if (p.ra) await fsp.rm(`${p.ra}.part`, { force: true });
+}
+
+/** Tên gốc của mục (tên tệp video bỏ nhãn `[VI…]`). */
+function tenGoc(video: string): string {
+  return path.basename(video, path.extname(video)).replace(/\s*\[VI[^\]]*\]\s*$/i, '').trim() || 'Video';
+}
+
+export async function xuatChay(
+  goc: string,
+  id: unknown,
+  doanVao: unknown,
+  bao: (t: TienDoXuat) => void,
+): Promise<KetQuaThaoTac> {
+  const p = typeof id === 'string' ? phien.get(id) : undefined;
+  if (!p || p.proc) return { ok: false, loi: 'Phiên xuất không tồn tại.' };
+  const ma = id as string;
+  const d = p.duAn;
+  const nguon = d.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi';
+  const video = await tepVideoCua(goc, p.mucId, nguon) ?? await tepVideoCua(goc, p.mucId, nguon === 'vi' ? 'viGoc' : 'vi');
+  if (!video) { await donPhien(ma); return { ok: false, loi: 'Không tìm thấy tệp video của mục này.' }; }
+  const dt = await doTep(video);
+  if (!dt.thoiLuong) { await donPhien(ma); return { ok: false, loi: 'Không đọc được thời lượng video (ffmpeg không mở được tệp).' }; }
+  const giu = doanGiu(d, dt.thoiLuong);
+  if (!giu.length) { await donPhien(ma); return { ok: false, loi: 'Không còn đoạn nào để xuất — kiểm lại cắt đầu/cuối và các đoạn cắt bỏ.' }; }
+  const tong = tongDai(giu);
+
+  // Danh sách khung phủ: phải phủ đúng [giu[0].a, giu.cuối.b].
+  let dsPhu: string | null = null;
+  if (p.soKhung > 0) {
+    const ds = Array.isArray(doanVao) ? doanVao.slice(0, 100_000) : [];
+    const ok = ds.every((x) => x && typeof x === 'object' && Number.isInteger(x.k) && x.k >= 0 && x.k < p.soKhung && typeof x.dai === 'number' && x.dai > 0 && Number.isFinite(x.dai));
+    const can = giu[giu.length - 1].b - giu[0].a;
+    const co = ds.reduce((s: number, x: { dai: number }) => s + (ok ? x.dai : 0), 0);
+    if (!ok || !ds.length || Math.abs(co - can) > 0.05) { await donPhien(ma); return { ok: false, loi: 'Danh sách khung phủ không khớp thời lượng bản dựng.' }; }
+    for (let i = 0; i < p.soKhung; i += 1) {
+      if (!fs.existsSync(path.join(p.thuMucTam, tenKhung(i)))) { await donPhien(ma); return { ok: false, loi: `Thiếu khung ảnh phủ số ${i}.` }; }
+    }
+    dsPhu = path.join(p.thuMucTam, 'phu.txt');
+    await fsp.writeFile(dsPhu, vietDsPhu((ds as Array<{ k: number; dai: number }>).map((x) => ({ tep: path.join(p.thuMucTam, tenKhung(x.k)), dai: x.dai }))));
+  }
+
+  // Phụ đề mềm (đổi thời gian theo phần giữ lại).
+  const phuDeMem: Array<{ duongDan: string; ngonNgu: string; ten: string }> = [];
+  if (d.xuat.kemPhuDeMem) {
+    for (const [loai, ngonNgu, ten] of [['vi', 'vie', 'Tiếng Việt'], ['goc', 'und', 'Phụ đề gốc']] as const) {
+      const s = await docPhuDe(goc, p.mucId, loai).catch(() => null);
+      if (!s) continue;
+      const cau = doiPhuDe(docSrt(s), giu);
+      if (!cau.length) continue;
+      const f = path.join(p.thuMucTam, `${loai}.srt`);
+      await fsp.writeFile(f, vietSrt(cau), 'utf8');
+      phuDeMem.push({ duongDan: f, ngonNgu, ten });
+    }
+  }
+
+  const rN = dt.rong ?? 1920;
+  const cN = dt.cao ?? 1080;
+  const { rong, cao } = kichThuocXuat(d.xuat.chatLuong, d.xuat.khung, rN, cN);
+  const tl = tiLeKhung(d.xuat.khung, rN, cN);
+  let vua: ThamSoXuat['vua'] = { kieu: 'gian' };
+  if (Math.abs(rN / cN - tl) >= 0.01) vua = d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
+  const thuMuc = path.dirname(video);
+  const coSan = new Set(await fsp.readdir(thuMuc));
+  const base = tenGoc(video);
+  let ten = `${base} [chỉnh sửa].mp4`;
+  for (let i = 2; coSan.has(ten) || coSan.has(`${ten}.part`); i += 1) ten = `${base} [chỉnh sửa ${i}].mp4`;
+  const ra = path.join(thuMuc, ten);
+  p.ra = ra;
+
+  const dsMa = await dsMaHoa();
+  if (!dsMa.length) { await donPhien(ma); return { ok: false, loi: 'ffmpeg trên máy này không có bộ mã hoá H.264 (videotoolbox / libx264).' }; }
+
+  const chay = (maHoa: 'h264_videotoolbox' | 'libx264') => new Promise<{ ma: number | null; loi: string; daLam: number }>((resolve) => {
+    void layFfmpeg().then((ff) => {
+      const args = dungLenhXuat({
+        video, amThanh: d.amThanh.ranh === 'tat' ? null : video, amLuong: d.amThanh.amLuong, giu, rong, cao, vua, dsPhu, phuDeMem,
+        maHoa, chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
+      });
+      const proc = spawn(ff!, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+      p.proc = proc;
+      let loi = '';
+      let daLam = 0;
+      let du = '';
+      proc.stdout.on('data', (c: Buffer) => {
+        du += c.toString();
+        const dong = du.split('\n');
+        du = dong.pop() ?? '';
+        for (const x of dong) {
+          const t = docTienDo(x);
+          if (t !== null) {
+            daLam = Math.min(tong, t);
+            bao({ phien: ma, giai: 'ma-hoa', phanTram: Math.min(99, Math.round((daLam / tong) * 100)), daLam, tong, maHoa });
+          }
+        }
+      });
+      proc.stderr.on('data', (c: Buffer) => { loi = (loi + c.toString()).slice(-4000); });
+      proc.on('close', (code) => { p.proc = null; resolve({ ma: code, loi, daLam }); });
+      proc.on('error', (e) => { p.proc = null; resolve({ ma: -1, loi: e.message, daLam }); });
+    });
+  });
+
+  void (async () => {
+    try {
+      bao({ phien: ma, giai: 'ma-hoa', phanTram: 0, daLam: 0, tong, maHoa: dsMa[0] });
+      let kq = await chay(dsMa[0]);
+      // VideoToolbox đôi khi từ chối ngay (máy ảo, phiên không có GPU) ⇒ thử lại bằng libx264.
+      if (kq.ma !== 0 && !p.huy && dsMa[0] === 'h264_videotoolbox' && dsMa.includes('libx264') && kq.daLam < 1) {
+        await fsp.rm(`${ra}.part`, { force: true });
+        kq = await chay('libx264');
+      }
+      if (p.huy) { bao({ phien: ma, giai: 'huy', phanTram: 0, daLam: 0, tong }); await donPhien(ma); return; }
+      if (kq.ma !== 0) {
+        const dongLoi = kq.loi.trim().split('\n').slice(-3).join(' | ');
+        bao({ phien: ma, giai: 'loi', phanTram: 0, daLam: kq.daLam, tong, loi: `ffmpeg lỗi (mã ${kq.ma}): ${dongLoi}` });
+        await donPhien(ma);
+        return;
+      }
+      await fsp.rename(`${ra}.part`, ra);
+      if (d.anhBia.bat) {
+        bao({ phien: ma, giai: 'anh-bia', phanTram: 99, daLam: tong, tong });
+        await ganAnhBia(ra, nguonSangXuat(d.anhBia.t, giu) ?? 0, p.thuMucTam);
+      }
+      p.ra = null; // đã thành tệp thật — dọn phiên không được xoá
+      bao({ phien: ma, giai: 'xong', phanTram: 100, daLam: tong, tong, tep: path.basename(ra) });
+      await donPhien(ma);
+    } catch (e) {
+      bao({ phien: ma, giai: 'loi', phanTram: 0, daLam: 0, tong, loi: (e as Error).message });
+      await donPhien(ma);
+    }
+  })();
+  return { ok: true };
+}
+
+/** Ảnh bìa: chụp khung ở mốc `t` của bản xuất ⇒ `<tên>.jpg` cạnh video + nhúng vào mp4 (attached_pic). */
+async function ganAnhBia(ra: string, t: number, tam: string): Promise<void> {
+  const jpg = ra.replace(/\.mp4$/i, '.jpg');
+  const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, t)), '-i', ra, '-frames:v', '1', '-q:v', '2', jpg], 60_000);
+  if (r1.ma !== 0 || !fs.existsSync(jpg)) return;
+  const tamMp4 = path.join(tam, 'bia.mp4');
+  const r2 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-i', ra, '-i', jpg, '-map', '0', '-map', '1', '-c', 'copy', '-c:v:1', 'mjpeg', '-disposition:v:1', 'attached_pic', '-movflags', '+faststart', '-f', 'mp4', tamMp4], 300_000);
+  if (r2.ma === 0 && fs.existsSync(tamMp4)) await fsp.copyFile(tamMp4, ra);
+}

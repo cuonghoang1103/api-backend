@@ -13,7 +13,7 @@ import { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, session, shell,
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { chuanHoaCaiDat, chuanHoaMayChu, laMaKetNoi, type CaiDat } from '../shared/caiDat';
-import { KENH, kiemId, kiemLink, kiemMucId, kiemTuyChon, type KetQuaThaoTac, type TrangThaiApp } from '../shared/ipc';
+import { KENH, kiemId, kiemLink, kiemMucId, kiemTuyChon, type KetQuaThaoTac, type ThaoTacBoSuuTap, type TrangThaiApp } from '../shared/ipc';
 import type { BaiNhac } from '../shared/hopDong';
 import { laTepNhac, laTepVideo } from '../shared/tenTep';
 import { ApiLongTieng } from './api';
@@ -22,7 +22,10 @@ import { dangKySchemeDacQuyen, phucVuGiaoDien, phucVuMedia, SCHEME_APP } from '.
 import { HangViec } from './hangViec';
 import { capNhatKhay, taoKhay } from './khay';
 import { docCaiDat, docMa, ghiCaiDat, luuMa, luuMaDuoc, xoaMa } from './kho';
-import { docPhuDe, duongDanMuc, quetThuVien } from './thuVien';
+import { anhNhoCua, thuMucAnhNho } from './doVideo';
+import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
+import { docPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
+import * as dung from './trinhDung';
 import { timFfmpeg } from './ytdlp';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
@@ -267,6 +270,93 @@ function dangKyIpc(): void {
     return docPhuDe(hang.thuMucKetQua, m, loai);
   });
 
+  // ── Thư viện: dữ liệu người dùng + ảnh thu nhỏ ──
+  xuLy(KENH.nguoiDung, () => layNguoiDung());
+  xuLy(KENH.luuXem, (id: unknown, viTri: unknown, thoiLuong: unknown) => {
+    const m = kiemMucId(id);
+    if (!m || typeof viTri !== 'number' || typeof thoiLuong !== 'number') return layNguoiDung();
+    return luuXem(m, viTri, thoiLuong);
+  });
+  xuLy(KENH.datDaXem, (id: unknown, da: unknown) => {
+    const m = kiemMucId(id);
+    return m ? datDaXem(m, da === true) : layNguoiDung();
+  });
+  xuLy(KENH.boSuuTap, (t: unknown) => {
+    const o = (typeof t === 'object' && t ? t : {}) as Record<string, unknown>;
+    const id = typeof o.id === 'string' ? o.id : '';
+    const ten = typeof o.ten === 'string' ? o.ten : '';
+    let tt: ThaoTacBoSuuTap | null = null;
+    if (o.loai === 'tao') tt = { loai: 'tao', ten };
+    else if (o.loai === 'doi-ten') tt = { loai: 'doi-ten', id, ten };
+    else if (o.loai === 'xoa') tt = { loai: 'xoa', id };
+    else if (o.loai === 'gan') { const m = kiemMucId(o.mucId); if (m) tt = { loai: 'gan', id, mucId: m, bat: o.bat === true }; }
+    return tt ? thaoTacBoSuuTap(tt) : layNguoiDung();
+  });
+  xuLy(KENH.anhNho, async (id: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return null;
+    const v = await tepVideoCua(hang.thuMucKetQua, m, 'vi') ?? await tepVideoCua(hang.thuMucKetQua, m, 'viGoc');
+    const ten = v ? await anhNhoCua(v) : null;
+    return ten ? `ctlt-media://anh-nho/${ten}` : null;
+  });
+  const ketQuaNhap = async (ds: string[]) => {
+    const { them, boQua } = await nhapVideo(hang.thuMucKetQua, ds);
+    return { ok: them.length > 0, them, ...(boQua.length ? { loi: `Bỏ qua ${boQua.length} tệp (chỉ nhận mp4, mov, m4v, webm, mkv): ${boQua.slice(0, 3).join(', ')}` } : {}) };
+  };
+  xuLy(KENH.nhapChon, async () => {
+    const r = await dialog.showOpenDialog(cuaSo!, {
+      title: 'Nhập video tự quay để dựng',
+      properties: ['openFile', 'multiSelections'],
+      filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv'] }],
+    });
+    if (r.canceled || !r.filePaths.length) return { ok: false, them: [] };
+    return ketQuaNhap(r.filePaths.slice(0, 50));
+  });
+  xuLy(KENH.nhapTha, async (ds: unknown) => {
+    if (!Array.isArray(ds) || ds.length > 50) return { ok: false, them: [], loi: 'Danh sách tệp không hợp lệ.' };
+    return ketQuaNhap(ds.filter((p): p is string => typeof p === 'string' && path.isAbsolute(p)));
+  });
+  xuLy(KENH.hienTep, (id: unknown, ten: unknown) => {
+    const m = kiemMucId(id);
+    const p = m && typeof ten === 'string' ? duongDanTep(hang.thuMucKetQua, m, ten) : null;
+    if (p) shell.showItemInFolder(p);
+  });
+
+  // ── Trình dựng ──
+  xuLy(KENH.docDuAn, async (id: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { duAn: null, canhBao: 'Mã mục không hợp lệ.', rong: null, cao: null, thoiLuong: null };
+    return dung.docDuAn(hang.thuMucKetQua, m);
+  });
+  xuLy(KENH.luuDuAn, (id: unknown, d: unknown) => boc(async () => {
+    const m = kiemMucId(id);
+    if (!m) throw new Error('Mã mục không hợp lệ.');
+    await dung.luuDuAn(hang.thuMucKetQua, m, d);
+  }));
+  xuLy(KENH.chonAnhLop, async (id: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const r = await dialog.showOpenDialog(cuaSo!, {
+      title: 'Chọn logo / ảnh để chèn',
+      properties: ['openFile'],
+      filters: [{ name: 'Ảnh', extensions: ['png', 'jpg', 'jpeg', 'webp'] }],
+    });
+    const p = r.filePaths[0];
+    if (r.canceled || !p) return { ok: false };
+    try { return { ok: true, ...(await dung.chepAnhVaoMuc(hang.thuMucKetQua, m, p)) }; } catch (e) { return { ok: false, loi: (e as Error).message }; }
+  });
+  xuLy(KENH.docAnhLop, (id: unknown, tep: unknown) => {
+    const m = kiemMucId(id);
+    return m ? dung.docAnhLop(hang.thuMucKetQua, m, tep) : null;
+  });
+  xuLy(KENH.xuatMo, (id: unknown, c: unknown) => {
+    const m = kiemMucId(id);
+    return m ? dung.xuatMo(hang.thuMucKetQua, m, c) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.xuatKhung, (ph: unknown, i: unknown, png: unknown) => dung.xuatKhung(ph, i, png));
+  xuLy(KENH.xuatChay, (ph: unknown, ds: unknown) => dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => cuaSo?.webContents.send(KENH.xuatTienDo, t)));
+  xuLy(KENH.xuatHuy, (ph: unknown) => dung.xuatHuy(ph));
+
   xuLy(KENH.luuCaiDat, (p: unknown) => boc(async () => {
     const vao = (typeof p === 'object' && p !== null ? p : {}) as Record<string, unknown>;
     // Thư mục tải CHỈ đổi qua hộp thoại (chonThuMucTai) — renderer không được đặt đường dẫn tuỳ ý.
@@ -329,7 +419,7 @@ void app.whenReady().then(async () => {
     const bai = nhacDaBiet.get(id);
     if (!bai?.nghiThu) return new Response('Not found', { status: 404 });
     return api.layNgheThu(bai.nghiThu, range);
-  });
+  }, thuMucAnhNho);
 
   const thuMucMacDinh = MOCK ? path.join(app.getPath('temp'), 'ctlt-mock-videos') : undefined;
   caiDat = docCaiDat(thuMucMacDinh);

@@ -36,7 +36,7 @@ export function caiDatMacDinh(thuMucVideo: string): CaiDat {
     nhacNen: { loai: 'goc', id: null, amLuong: 0.7 },
     nhacNenTep: null,
     chayCungMay: false,
-    giaoDien: 'he-thong',
+    giaoDien: 'toi',
     mayChu: MAY_CHU_MAC_DINH,
   };
 }

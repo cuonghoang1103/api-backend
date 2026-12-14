@@ -7,8 +7,14 @@
  */
 import type { LoaiKetQua } from './hopDong';
 
+/** Bản xuất của trình dựng: `<Tên> [chỉnh sửa].mp4`, `<Tên> [chỉnh sửa 2].mp4`… */
+export function laBanXuat(ten: string): boolean {
+  return /\[chỉnh sửa(?: \d+)?\]\.mp4$/i.test(ten.normalize('NFC'));
+}
+
 export function doanVaiTro(ten: string): LoaiKetQua | null {
   const t = ten.normalize('NFC').toLowerCase();
+  if (laBanXuat(t)) return null;
   if (t === 'thong-tin.json') return 'thong-tin';
   if (/\.vi(?: \(\d+\))?\.srt$/.test(t) || /\.vi\.srt$/.test(t)) return 'srt-vi';
   if (/\.srt$/.test(t)) return 'srt-goc';

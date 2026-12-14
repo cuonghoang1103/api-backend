@@ -5,7 +5,7 @@
  * không có cách nào đưa một đường dẫn tuỳ ý cho main.
  */
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
-import { KENH, type CtltApi, type TrangThaiApp } from '../shared/ipc';
+import { KENH, type CtltApi, type TienDoXuat, type TrangThaiApp } from '../shared/ipc';
 
 const goi = <T>(kenh: string, ...a: unknown[]) => ipcRenderer.invoke(kenh, ...a) as Promise<T>;
 
@@ -50,6 +50,33 @@ const api: CtltApi = {
   lamMoi: () => goi(KENH.lamMoi),
   dsNhac: () => goi(KENH.dsNhac),
   chonNhacTep: () => goi(KENH.chonNhacTep),
+  nguoiDung: () => goi(KENH.nguoiDung),
+  luuXem: (id, viTri, thoiLuong) => goi(KENH.luuXem, id, viTri, thoiLuong),
+  datDaXem: (id, da) => goi(KENH.datDaXem, id, da),
+  boSuuTap: (t) => goi(KENH.boSuuTap, t),
+  anhNho: (id) => goi(KENH.anhNho, id),
+  hienTep: (id, ten) => goi(KENH.hienTep, id, ten),
+  nhapChon: () => goi(KENH.nhapChon),
+  nhapTha: (tep) => {
+    const ds: string[] = [];
+    for (const f of Array.from(tep ?? []).slice(0, 50)) {
+      try { const p = webUtils.getPathForFile(f); if (p) ds.push(p); } catch { /* không phải tệp trên đĩa */ }
+    }
+    return goi(KENH.nhapTha, ds);
+  },
+  docDuAn: (id) => goi(KENH.docDuAn, id),
+  luuDuAn: (id, d) => goi(KENH.luuDuAn, id, d),
+  chonAnhLop: (id) => goi(KENH.chonAnhLop, id),
+  docAnhLop: (id, tep) => goi(KENH.docAnhLop, id, tep),
+  xuatMo: (id, c) => goi(KENH.xuatMo, id, c),
+  xuatKhung: (ph, i, png) => goi(KENH.xuatKhung, ph, i, png),
+  xuatChay: (ph, ds) => goi(KENH.xuatChay, ph, ds),
+  xuatHuy: (ph) => goi(KENH.xuatHuy, ph),
+  onTienDoXuat: (cb) => {
+    const f = (_e: unknown, t: TienDoXuat) => cb(t);
+    ipcRenderer.on(KENH.xuatTienDo, f);
+    return () => { ipcRenderer.removeListener(KENH.xuatTienDo, f); };
+  },
 };
 
 contextBridge.exposeInMainWorld('ctlt', api);

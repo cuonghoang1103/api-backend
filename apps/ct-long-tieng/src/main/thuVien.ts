@@ -5,8 +5,11 @@
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
+import { TEP_DU_AN } from '../shared/duAn';
 import type { MucThuVien } from '../shared/ipc';
-import { banDoTep, type BanDoTep } from '../shared/thuVien';
+import { lamSachTen, tenKhongTrung, tenThuMucViec, tenTuTep } from '../shared/tenTep';
+import { banDoTep, laBanXuat, type BanDoTep } from '../shared/thuVien';
+import { doTep } from './doVideo';
 
 export const TEP_GHI_CHU = '.ctlt.json';
 
@@ -15,6 +18,43 @@ export interface GhiChuApp {
   tieuDe: string;
   tep: BanDoTep;
   taiLuc: string;
+  /** 'tu-quay' = video người dùng tự nhập để dựng (không qua trạm lồng tiếng). */
+  loai?: 'long-tieng' | 'tu-quay';
+}
+
+/** Đuôi video Chromium phát được — chỉ những loại này mới nhập để dựng. */
+const DUOI_NHAP = /\.(mp4|mov|m4v|webm|mkv)$/i;
+
+/**
+ * Nhập video tự quay (iPhone, Pocket 3, quay màn hình…) vào thư viện để dựng: mỗi tệp thành một mục
+ * `<ngày> <tên>/` chứa bản sao (clone APFS khi cùng ổ — tức thì, không tốn thêm chỗ) + `.ctlt.json` loại tu-quay.
+ */
+export async function nhapVideo(goc: string, dsDuongDan: string[]): Promise<{ them: string[]; boQua: string[] }> {
+  const them: string[] = [];
+  const boQua: string[] = [];
+  await fsp.mkdir(goc, { recursive: true });
+  for (const p of dsDuongDan) {
+    const tenTep = path.basename(p);
+    try {
+      if (!path.isAbsolute(p) || !DUOI_NHAP.test(p)) throw new Error('đuôi');
+      const st = await fsp.stat(p);
+      if (!st.isFile() || st.size === 0) throw new Error('rỗng');
+      const tieuDe = tenTuTep(tenTep);
+      const daCo = new Set(await fsp.readdir(goc));
+      const mucId = tenKhongTrung(tenThuMucViec(new Date(), tieuDe), (t) => daCo.has(t));
+      const thuMuc = path.join(goc, mucId);
+      await fsp.mkdir(thuMuc);
+      const ten = lamSachTen(tenTep);
+      try { await fsp.copyFile(p, path.join(thuMuc, `${ten}.part`), fs.constants.COPYFILE_FICLONE); } catch (e) { await fsp.rm(thuMuc, { recursive: true, force: true }); throw e; }
+      await fsp.rename(path.join(thuMuc, `${ten}.part`), path.join(thuMuc, ten));
+      const ghi: GhiChuApp = { jobId: '', tieuDe, tep: { vi: ten }, taiLuc: new Date().toISOString(), loai: 'tu-quay' };
+      await fsp.writeFile(path.join(thuMuc, TEP_GHI_CHU), JSON.stringify(ghi, null, 1), 'utf8');
+      them.push(mucId);
+    } catch {
+      boQua.push(tenTep);
+    }
+  }
+  return { them, boQua };
 }
 
 /** Đường dẫn TUYỆT ĐỐI của mục — null nếu tên mục cố thoát ra ngoài gốc. */
@@ -52,8 +92,20 @@ async function docMuc(goc: string, mucId: string): Promise<MucThuVien | null> {
   const s = (v: unknown) => (typeof v === 'string' && v.trim() ? v : null);
   const n = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
   let tong = 0;
-  for (const t of ds) { try { tong += (await fsp.stat(path.join(thuMuc, t))).size; } catch { /* bỏ */ } }
+  const co = new Map<string, fs.Stats>();
+  for (const t of ds) { try { const st = await fsp.stat(path.join(thuMuc, t)); co.set(t, st); if (st.isFile()) tong += st.size; } catch { /* bỏ */ } }
   const ngay = /^(\d{4}-\d{2}-\d{2}) /.exec(mucId)?.[1] ?? s(tt.ngay)?.slice(0, 10) ?? '';
+  let taoLuc = 0;
+  try { const st = await fsp.stat(thuMuc); taoLuc = st.birthtimeMs || st.mtimeMs; } catch { /* bỏ */ }
+  if (ngay && !taoLuc) taoLuc = Date.parse(ngay);
+  // Bản xuất mới nhất lên đầu.
+  const banXuat = ds.filter(laBanXuat)
+    .sort((a, b) => (co.get(b)?.mtimeMs ?? 0) - (co.get(a)?.mtimeMs ?? 0))
+    .map((ten) => ({ ten, url: urlMedia(mucId, ten), dungLuong: co.get(ten)?.size ?? 0 }));
+  const bia = banXuat.map((b) => b.ten.replace(/\.mp4$/i, '.jpg')).find((t) => co.has(t)) ?? null;
+  let thoiLuong = n(tt.thoiLuong);
+  const tepXem = bd.vi ?? bd['vi-goc'];
+  if (thoiLuong === null && tepXem) thoiLuong = (await doTep(path.join(thuMuc, tepXem))).thoiLuong;
   return {
     id: mucId,
     tieuDe: ghiChu?.tieuDe ?? s(tt.tenVideo) ?? s(tt.tieuDe) ?? mucId.replace(/^\d{4}-\d{2}-\d{2} /, ''),
@@ -61,13 +113,30 @@ async function docMuc(goc: string, mucId: string): Promise<MucThuVien | null> {
     nguon: s(tt.nguon),
     link: s(tt.link) ?? s(tt.url),
     ngonNgu: s(tt.ngonNgu) ?? s(tt.lang),
-    thoiLuong: n(tt.thoiLuong),
+    thoiLuong,
     vi: bd.vi ? urlMedia(mucId, bd.vi) : null,
     viGoc: bd['vi-goc'] ? urlMedia(mucId, bd['vi-goc']) : null,
     coPhuDeVi: !!bd['srt-vi'],
     coPhuDeGoc: !!bd['srt-goc'],
     tongDungLuong: tong,
+    taoLuc,
+    loai: ghiChu?.loai === 'tu-quay' ? 'tu-quay' : 'long-tieng',
+    daChinhSua: co.has(TEP_DU_AN) || banXuat.length > 0,
+    banXuat,
+    anhBia: bia ? urlMedia(mucId, bia) : null,
   };
+}
+
+/** Đường dẫn tuyệt đối của bản VI / VI + giọng gốc của mục (đã kiểm nằm trong gốc), null nếu không có. */
+export async function tepVideoCua(goc: string, mucId: string, ban: 'vi' | 'viGoc'): Promise<string | null> {
+  const thuMuc = duongDanMuc(goc, mucId);
+  if (!thuMuc) return null;
+  let ds: string[];
+  try { ds = (await fsp.readdir(thuMuc)).filter((t) => !t.endsWith('.part')); } catch { return null; }
+  let ghiChu: GhiChuApp | null = null;
+  try { ghiChu = JSON.parse(await fsp.readFile(path.join(thuMuc, TEP_GHI_CHU), 'utf8')) as GhiChuApp; } catch { /* không có */ }
+  const ten = banDoTep(ds, ghiChu?.tep ?? null)[ban === 'vi' ? 'vi' : 'vi-goc'];
+  return ten ? duongDanTep(goc, mucId, ten) : null;
 }
 
 export async function quetThuVien(goc: string): Promise<MucThuVien[]> {

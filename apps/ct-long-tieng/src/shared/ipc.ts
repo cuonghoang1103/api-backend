@@ -9,7 +9,9 @@
 import type { CaiDat } from './caiDat';
 import type { BaiNhac, NgonNgu, Nhip, TrangThaiMayChu } from './hopDong';
 import { chuanHoaNhacNen } from './caiDat';
+import type { DuAn } from './duAn';
 import type { HienThi, LoaiChip } from './trangThai';
+import type { NguoiDungThuVien } from './thuVienLoc';
 
 export const KENH = {
   layTrangThai: 'ctlt:lay-trang-thai',
@@ -35,6 +37,25 @@ export const KENH = {
   dsNhac: 'ctlt:ds-nhac',
   taiVe: 'ctlt:tai-ve',
   chonNhacTep: 'ctlt:chon-nhac-tep',
+  // Thư viện (đợt 0.2.0)
+  nguoiDung: 'ctlt:nguoi-dung',
+  luuXem: 'ctlt:luu-xem',
+  datDaXem: 'ctlt:dat-da-xem',
+  boSuuTap: 'ctlt:bo-suu-tap',
+  anhNho: 'ctlt:anh-nho',
+  hienTep: 'ctlt:hien-tep',
+  nhapChon: 'ctlt:nhap-chon',
+  nhapTha: 'ctlt:nhap-tha',
+  // Trình dựng
+  docDuAn: 'ctlt:doc-du-an',
+  luuDuAn: 'ctlt:luu-du-an',
+  chonAnhLop: 'ctlt:chon-anh-lop',
+  docAnhLop: 'ctlt:doc-anh-lop',
+  xuatMo: 'ctlt:xuat-mo',
+  xuatKhung: 'ctlt:xuat-khung',
+  xuatChay: 'ctlt:xuat-chay',
+  xuatHuy: 'ctlt:xuat-huy',
+  xuatTienDo: 'ctlt:xuat-tien-do',
 } as const;
 
 export interface TuyChonViec {
@@ -102,6 +123,50 @@ export interface MucThuVien {
   coPhuDeVi: boolean;
   coPhuDeGoc: boolean;
   tongDungLuong: number;
+  /** Mốc tạo thư mục (ms) — để sắp theo ngày tải về. */
+  taoLuc: number;
+  /** Video lồng tiếng (trạm) hay video tự quay nhập vào để dựng. */
+  loai: 'long-tieng' | 'tu-quay';
+  /** Có dự án chỉnh sửa hoặc bản xuất. */
+  daChinhSua: boolean;
+  /** Các bản đã xuất từ trình dựng (`… [chỉnh sửa].mp4`). */
+  banXuat: Array<{ ten: string; url: string; dungLuong: number }>;
+  /** Ảnh bìa của bản xuất mới nhất (nếu có). */
+  anhBia: string | null;
+}
+
+export type ThaoTacBoSuuTap =
+  | { loai: 'tao'; ten: string }
+  | { loai: 'doi-ten'; id: string; ten: string }
+  | { loai: 'xoa'; id: string }
+  | { loai: 'gan'; id: string; mucId: string; bat: boolean };
+
+/** Kết quả mở một mục trong trình dựng. */
+export interface MoDuAn {
+  duAn: DuAn | null;
+  /** Có tệp dự án nhưng hỏng ⇒ đã đọc phần đọc được. */
+  canhBao: string | null;
+  rong: number | null;
+  cao: number | null;
+  thoiLuong: number | null;
+}
+
+export interface CauHinhXuat {
+  duAn: DuAn;
+  /** Số khung ảnh phủ sẽ gửi (k0000.png …). */
+  soKhung: number;
+}
+
+export interface TienDoXuat {
+  phien: string;
+  giai: 'chuan-bi' | 'ma-hoa' | 'anh-bia' | 'xong' | 'loi' | 'huy';
+  phanTram: number;
+  /** Giây đã mã hoá / tổng giây bản xuất. */
+  daLam: number;
+  tong: number;
+  maHoa?: string;
+  tep?: string;
+  loi?: string;
 }
 
 export interface KetQuaThaoTac {
@@ -136,6 +201,30 @@ export interface CtltApi {
   dsNhac(): Promise<{ ok: boolean; loi?: string; ds: BaiNhacHienThi[] }>;
   /** Chọn tệp "Nhạc của tôi" bằng hộp thoại; main nhớ đường dẫn, renderer chỉ nhận tên. */
   chonNhacTep(): Promise<{ ok: boolean; loi?: string; ten?: string }>;
+
+  nguoiDung(): Promise<NguoiDungThuVien>;
+  luuXem(mucId: string, viTri: number, thoiLuong: number): Promise<NguoiDungThuVien>;
+  datDaXem(mucId: string, daXem: boolean): Promise<NguoiDungThuVien>;
+  boSuuTap(t: ThaoTacBoSuuTap): Promise<NguoiDungThuVien>;
+  /** URL ảnh thu nhỏ (`ctlt-media://anh-nho/…`), tạo bằng ffmpeg lần đầu rồi giữ trong bộ đệm. */
+  anhNho(mucId: string): Promise<string | null>;
+  /** Nhập video tự quay vào thư viện để dựng (hộp thoại / kéo thả). Trả mã các mục mới. */
+  nhapChon(): Promise<{ ok: boolean; loi?: string; them: string[] }>;
+  nhapTha(tep: File[]): Promise<{ ok: boolean; loi?: string; them: string[] }>;
+  /** Hiện một tệp của mục trong Finder/Explorer. */
+  hienTep(mucId: string, ten: string): Promise<void>;
+
+  docDuAn(mucId: string): Promise<MoDuAn>;
+  luuDuAn(mucId: string, duAn: DuAn): Promise<KetQuaThaoTac>;
+  /** Chọn ảnh/logo bằng hộp thoại ⇒ main chép vào `<mục>/tai-nguyen/`, trả tên + data URL để vẽ. */
+  chonAnhLop(mucId: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
+  docAnhLop(mucId: string, tep: string): Promise<string | null>;
+  xuatMo(mucId: string, c: CauHinhXuat): Promise<{ ok: boolean; loi?: string; phien?: string }>;
+  xuatKhung(phien: string, chiSo: number, png: Uint8Array): Promise<KetQuaThaoTac>;
+  /** Bắt đầu mã hoá; tiến độ về qua `onTienDoXuat`. `doan` = chuỗi (chỉ số khung, độ dài giây) theo thời gian. */
+  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>): Promise<KetQuaThaoTac>;
+  xuatHuy(phien: string): Promise<void>;
+  onTienDoXuat(cb: (t: TienDoXuat) => void): () => void;
 }
 
 // ── Bộ kiểm đầu vào (main dùng) ───────────────────────────────────────────────

@@ -87,7 +87,11 @@ export function phucVuGiaoDien(thuMucGiaoDien: string): void {
   });
 }
 
-export function phucVuMedia(layGoc: () => string, ngheThu: (id: string, range: string | null) => Promise<Response>): void {
+export function phucVuMedia(
+  layGoc: () => string,
+  ngheThu: (id: string, range: string | null) => Promise<Response>,
+  thuMucAnhNho: () => string,
+): void {
   protocol.handle(SCHEME_MEDIA, async (req) => {
     const u = new URL(req.url);
     if (u.host === 'nghe-thu') {
@@ -95,6 +99,12 @@ export function phucVuMedia(layGoc: () => string, ngheThu: (id: string, range: s
       const id = decodeURIComponent(u.pathname.replace(/^\/+/, ''));
       if (!/^[A-Za-z0-9_.-]{1,64}$/.test(id)) return new Response('Bad request', { status: 400 });
       try { return await ngheThu(id, req.headers.get('range')); } catch { return new Response('Bad gateway', { status: 502 }); }
+    }
+    if (u.host === 'anh-nho') {
+      // Ảnh thu nhỏ do main tạo: tên = sha1 hex, chỉ phục vụ trong thư mục bộ đệm.
+      const ten = decodeURIComponent(u.pathname.replace(/^\/+/, ''));
+      if (!/^[a-f0-9]{40}\.jpg$/.test(ten)) return new Response('Bad request', { status: 400 });
+      return traTep(path.join(thuMucAnhNho(), ten), req.headers.get('range'), { 'Cache-Control': 'max-age=31536000, immutable' });
     }
     if (u.host !== 'thu-vien') return new Response('Not found', { status: 404 });
     const phan = u.pathname.split('/').filter(Boolean).map((s) => decodeURIComponent(s));

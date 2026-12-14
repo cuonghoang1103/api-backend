@@ -72,44 +72,50 @@ export function TrangChu({ s, baoToast, moPhat }: { s: TrangThaiApp; baoToast: (
   const dangChay = s.viec.filter((v) => v.hienThi.dangChay).length;
 
   return (
-    <div className="trang">
-      <h1>Lồng tiếng video</h1>
-      <p className="phu">Dán link hoặc thả video — trạm ở nhà tách giọng, dịch và đọc lại bằng giọng Việt, rồi app tự tải về.</p>
-      {s.loiMang && <div className="bao-mang">Mất kết nối máy chủ: {s.loiMang} — app sẽ tự thử lại.</div>}
+    <div className="lt">
+      <section className="bang nguon" aria-label="Video cần lồng tiếng">
+        <div className="bang-dau"><h2>Video mới</h2><span className="phu">trạm ở nhà tách giọng, dịch, đọc lại bằng giọng Việt</span></div>
+        {s.loiMang && <div className="bao-mang">Mất kết nối máy chủ: {s.loiMang} — app sẽ tự thử lại.</div>}
+        <div className="bang-than">
+          <form className="o-link" onSubmit={(e) => { e.preventDefault(); void guiLink(); }}>
+            <div className="hang-nhap">
+              {Icon.link(16)}
+              <input
+                className="o-nhap"
+                placeholder="Dán link video (YouTube, Bilibili…)"
+                value={link}
+                onChange={(e) => datLink(e.target.value)}
+                spellCheck={false}
+                aria-label="Link video"
+              />
+            </div>
+            <button className="nut chinh lon" disabled={dangGui || !link.trim()}>{Icon.micro(17)} Lồng tiếng link này</button>
+          </form>
 
-      <section className="the">
-        <form className="o-link" onSubmit={(e) => { e.preventDefault(); void guiLink(); }}>
-          <span className="bieu-tuong">{Icon.link(20)}</span>
-          <input
-            className="o-nhap"
-            placeholder="Dán link video (YouTube, Bilibili…)"
-            value={link}
-            onChange={(e) => datLink(e.target.value)}
-            spellCheck={false}
-            aria-label="Link video"
-          />
-          <button className="nut chinh lon" disabled={dangGui || !link.trim()}>{Icon.micro(18)} Lồng tiếng</button>
-        </form>
-        <div className="tuy-chon">
-          <div>
-            <label className="ten">Ngôn ngữ gốc</label>
+          <div className={`vung-tha${keo ? ' dang-keo' : ''}`}>
+            <span className="bieu">{Icon.taiLen(22)}</span>
+            <b>Hoặc thả tệp video vào cửa sổ</b>
+            <span>mp4, mkv, webm, mov… — mỗi tệp thành một việc riêng.</span>
+            <button className="nut nho" onClick={() => void chonTep()}>{Icon.tep(14)} Chọn tệp…</button>
+          </div>
+          {loi && <div className="loi-thanh" role="alert">{loi}<button className="nut trong nho" onClick={() => datLoi(null)}>Đóng</button></div>}
+
+          <div className="duong-ke" />
+          <div className="muc-tc">
+            <span className="nhan">Ngôn ngữ gốc</span>
             <div className="phan-doan" role="group" aria-label="Ngôn ngữ gốc">
               {NGON_NGU.map(([k, t]) => <button key={k} type="button" aria-pressed={lang === k} onClick={() => datLang(k)}>{t}</button>)}
             </div>
           </div>
-          <div>
-            <label className="ten" htmlFor="goc">Giữ giọng gốc nhỏ</label>
+          <div className="muc-tc">
+            <label className="nhan" htmlFor="goc">Giữ giọng gốc nhỏ (bản thứ hai)</label>
             <div className="thanh-truot">
               <input id="goc" type="range" min={0} max={40} step={5} value={Math.round(goc * 100)} onChange={(e) => datGoc(Number(e.target.value) / 100)} />
               <output>{Math.round(goc * 100)}%</output>
             </div>
           </div>
-          <div>
-            <label className="ten" htmlFor="ten-video">Tên video (tuỳ chọn)</label>
-            <input id="ten-video" className="o-nhap" style={{ height: 34 }} placeholder="Để trống = lấy tên gốc" value={tenVideo} onChange={(e) => datTenVideo(e.target.value)} />
-          </div>
-          <div>
-            <label className="ten">Nhịp đọc</label>
+          <div className="muc-tc">
+            <span className="nhan">Nhịp đọc</span>
             <div className="phan-doan" role="group" aria-label="Nhịp đọc">
               <button type="button" aria-pressed={nhip === 'cho-giong'} onClick={() => datNhip('cho-giong')}>Video chờ giọng</button>
               <button type="button" aria-pressed={nhip === 'tang-toc'} onClick={() => datNhip('tang-toc')}>Tăng tốc giọng</button>
@@ -119,34 +125,34 @@ export function TrangChu({ s, baoToast, moPhat }: { s: TrangThaiApp; baoToast: (
             </div>
           </div>
           <NhacNenChon s={s} baoToast={baoToast} />
+          <div className="muc-tc">
+            <label className="nhan" htmlFor="ten-video">Tên video (tuỳ chọn)</label>
+            <input id="ten-video" className="o-nhap" placeholder="Để trống = lấy tên gốc" value={tenVideo} onChange={(e) => datTenVideo(e.target.value)} />
+          </div>
         </div>
       </section>
 
-      <div className={`vung-tha${keo ? ' dang-keo' : ''}`}>
-        <span className="bieu">{Icon.taiLen(22)}</span>
-        <div>
-          <b>Kéo thả video vào đây</b>
-          <span>Một hoặc nhiều tệp mp4, mkv, webm, mov… Mỗi tệp là một việc riêng.</span>
+      <section className="bang" aria-label="Hàng việc">
+        <div className="bang-dau">
+          <h2>Hàng việc</h2>
+          <span className="phu">{s.viec.length ? `${s.viec.length} việc${dangChay ? `, ${dangChay} đang chạy` : ''}` : ''}</span>
+          <span className="gian" />
+          <button className="nut trong nho" onClick={() => void window.ctlt.lamMoi()}>{Icon.thuLai(13)} Làm mới</button>
         </div>
-        <button className="nut" onClick={() => void chonTep()}>{Icon.tep(16)} Chọn tệp…</button>
-      </div>
-      {loi && <div className="loi-thanh" role="alert">{loi}<button className="nut trong nho" onClick={() => datLoi(null)}>Đóng</button></div>}
-
-      <div className="dau-muc">
-        <h2>Hàng việc</h2>
-        <span className="dem">{s.viec.length ? `${s.viec.length} việc${dangChay ? ` · ${dangChay} đang chạy` : ''}` : ''}</span>
-        <button className="nut trong nho" onClick={() => void window.ctlt.lamMoi()}>{Icon.thuLai(14)} Làm mới</button>
-      </div>
-      {s.viec.length === 0 ? (
-        <div className="trong-rong the">
-          <Robot size={72} />
-          <div>Chưa có việc nào. Dán một link ở trên để bắt đầu.</div>
+        <div className="bang-than">
+          {s.viec.length === 0 ? (
+            <div className="trong-rong">
+              <Robot size={64} />
+              <b>Chưa có việc nào</b>
+              <span>Dán một link bên trái — video lồng tiếng xong sẽ tự tải về Thư viện.</span>
+            </div>
+          ) : (
+            <div className="hang-viec">
+              {s.viec.map((v) => <TheViec key={v.id} v={v} baoToast={baoToast} moPhat={moPhat} />)}
+            </div>
+          )}
         </div>
-      ) : (
-        <div className="ds-viec">
-          {s.viec.map((v) => <TheViec key={v.id} v={v} baoToast={baoToast} moPhat={moPhat} />)}
-        </div>
-      )}
+      </section>
       {keo > 0 && <div className="phu-toan-trang">Thả để lồng tiếng {Icon.taiLen(22)}</div>}
     </div>
   );
@@ -194,14 +200,14 @@ function NhacNenChon({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: string) =
   const tenTep = s.caiDat.nhacNenTep?.split(/[\\/]/).pop() ?? null;
 
   return (
-    <div className="cot-doi">
-      <label className="ten">Nhạc nền</label>
+    <div className="muc-tc">
+      <span className="nhan">Nhạc nền</span>
       <div className="phan-doan" role="group" aria-label="Nhạc nền">
         {NHAC.map(([k, t]) => <button key={k} type="button" aria-pressed={n.loai === k} onClick={() => void chonLoai(k)}>{t}</button>)}
       </div>
       {n.loai !== 'khong' && (
-        <div className="thanh-truot" style={{ marginTop: 8 }}>
-          <span className="goi-y" style={{ margin: 0 }}>Âm lượng</span>
+        <div className="thanh-truot">
+          <span className="goi-y">Âm lượng</span>
           <input type="range" min={0} max={100} step={5} value={Math.round(amLuong * 100)} aria-label="Âm lượng nhạc nền"
             onChange={(e) => { const v = Number(e.target.value) / 100; datAmLuong(v); if (audio.current) audio.current.volume = Math.max(0.05, v); }}
             onPointerUp={() => luu({ amLuong })} onKeyUp={() => luu({ amLuong })} />
@@ -255,7 +261,7 @@ function TheViec({ v, baoToast, moPhat }: { v: ViecHienThi; baoToast: (m: string
   };
   const coThanhTienDo = h.dangChay || (h.chip === 'xong' && !v.daTaiVe && h.phanTram !== null);
   return (
-    <article className="the the-viec">
+    <article className="dong-viec">
       <span className="nguon" title={v.nguon === 'link' ? 'Từ link' : 'Từ tệp'}>{v.nguon === 'link' ? Icon.link(18) : Icon.tep(18)}</span>
       <div className="hang-1">
         <span className="tieu-de chon-duoc" title={v.link ?? v.tieuDe}>{v.tieuDe}</span>
@@ -265,7 +271,7 @@ function TheViec({ v, baoToast, moPhat }: { v: ViecHienThi; baoToast: (m: string
         {v.coTheTaiTrenMay && <button className="nut chinh nho" disabled={ban} onClick={() => void lam(() => window.ctlt.taiTrenMay(v.id))}>{Icon.mayTinh(15)} Tải trên máy này</button>}
         {v.coTheTaiVe && <button className="nut chinh nho" disabled={ban} onClick={() => void lam(() => window.ctlt.taiVe(v.id))}>{Icon.taiVe(15)} Tải về</button>}
         {v.coTheThuLai && <button className="nut nho" disabled={ban} onClick={() => void lam(() => window.ctlt.thuLai(v.id))}>{Icon.thuLai(15)} Thử lại</button>}
-        {v.mucThuVien && <button className="nut chinh nho" onClick={() => moPhat(v.mucThuVien!)}>{Icon.phat(14)} Xem</button>}
+        {v.mucThuVien && <button className="nut chinh nho" onClick={() => moPhat(v.mucThuVien!)}>{Icon.phat(13)} Xem</button>}
         {v.daTaiVe && <button className="nut trong nho" title="Mở thư mục" aria-label="Mở thư mục" onClick={() => void window.ctlt.moThuMucViec(v.id)}>{Icon.thuMuc(16)}</button>}
         <button className="nut trong nho nguy" disabled={ban} title={h.dangChay ? 'Huỷ' : 'Xoá khỏi hàng'} aria-label={h.dangChay ? 'Huỷ' : 'Xoá'} onClick={huy}>
           {h.dangChay ? Icon.huy(16) : Icon.xoa(16)}
@@ -276,13 +282,13 @@ function TheViec({ v, baoToast, moPhat }: { v: ViecHienThi; baoToast: (m: string
         <span>Giọng gốc {Math.round(v.goc * 100)}%</span>
         <span>{v.nhip === 'tang-toc' ? 'Tăng tốc giọng' : 'Video chờ giọng'}</span>
         {/* 14/12: việc lỗi/huỷ không có `xong` ⇒ đồng hồ từng chạy mãi ("631:03:24"). Kết thúc mà không có mốc xong ⇒ ẩn. */}
-        {(!h.ketThuc || v.xong) && <span>⏱ {dinhDangThoiLuong(giayDaTroi(v.tao, h.ketThuc ? v.xong : null, bayGio))}</span>}
-        {v.thoiLuong ? <span>Video {dinhDangThoiLuong(v.thoiLuong)}</span> : null}
+        {(!h.ketThuc || v.xong) && <span className="so">{h.ketThuc ? 'Mất' : 'Đã chạy'} {dinhDangThoiLuong(giayDaTroi(v.tao, h.ketThuc ? v.xong : null, bayGio))}</span>}
+        {v.thoiLuong ? <span className="so">Dài {dinhDangThoiLuong(v.thoiLuong)}</span> : null}
       </div>
       {coThanhTienDo && (
         <div className="tien-do">
           <div className="buoc"><span>{h.buoc || '…'}</span><span>{h.phanTram !== null ? `${h.phanTram}%` : ''}</span></div>
-          <div className={`thanh-tien-do${h.phanTram === null ? ' vo-dinh' : ''}`}><i style={{ width: `${h.phanTram ?? 0}%` }} /></div>
+          <div className={`thanh-tien-do${h.phanTram === null ? ' vo-dinh' : ''}${h.chip === 'xong' ? ' xong' : ''}`}><i style={{ width: `${h.phanTram ?? 0}%` }} /></div>
         </div>
       )}
       {h.chip === 'loi' && h.buoc && <div className="loi-chu">{h.buoc}</div>}

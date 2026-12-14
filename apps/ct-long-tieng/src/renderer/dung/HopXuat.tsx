@@ -1,0 +1,169 @@
+/**
+ * Hộp Xuất: chọn chất lượng / phụ đề mềm / ảnh bìa ⇒ vẽ mỗi trạng thái lớp phủ khác nhau thành một PNG (cùng hàm
+ * vẽ với khung xem) ⇒ main ghép bằng ffmpeg cục bộ. Có tiến độ, nút huỷ; bản xuất là tệp MỚI `… [chỉnh sửa].mp4`.
+ */
+import { useEffect, useRef, useState } from 'react';
+import { chiaKhungPhu, doanGiu, kichThuocXuat, tongDai, type CauTg, type DuAn } from '../../shared/duAn';
+import type { TienDoXuat } from '../../shared/ipc';
+import { dinhDangThoiLuong } from '../../shared/tenTep';
+import type { MoPhat } from '../App';
+import { Icon } from '../Hinh';
+import { ghiNgayXuat } from '../GoiY';
+import { CongTac } from './BangCongCu';
+import type { ThucHien } from './TrinhDung';
+import { choFont, veLopPhu, type KhoAnh } from './ve';
+
+const TEN_GIAI: Record<TienDoXuat['giai'], string> = {
+  'chuan-bi': 'Đang chuẩn bị…', 'ma-hoa': 'Đang mã hoá video…', 'anh-bia': 'Đang nhúng ảnh bìa…', xong: 'Xong', loi: 'Lỗi', huy: 'Đã huỷ',
+};
+
+export function HopXuat({ mucId, duAn, thoiLuong, vw, vh, cauVi, cauGoc, khoAnh, dong, moPhat, baoToast, thucHien }: {
+  mucId: string; duAn: DuAn; thoiLuong: number; vw: number; vh: number; cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh;
+  dong: () => void; moPhat: (p: MoPhat) => void; baoToast: (m: string) => void; thucHien: ThucHien;
+}) {
+  const [td, datTd] = useState<TienDoXuat | null>(null);
+  const [veKhung, datVeKhung] = useState<{ da: number; tong: number } | null>(null);
+  const [loi, datLoi] = useState<string | null>(null);
+  const phien = useRef<string | null>(null);
+  const batDauLuc = useRef(0);
+  const [bayGio, datBayGio] = useState(Date.now());
+
+  const giu = doanGiu(duAn, thoiLuong);
+  const { rong, cao } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, vw, vh);
+  const dangChay = (veKhung !== null && !td) || (td !== null && (td.giai === 'chuan-bi' || td.giai === 'ma-hoa' || td.giai === 'anh-bia'));
+
+  useEffect(() => window.ctlt.onTienDoXuat((x) => {
+    if (x.phien !== phien.current) return;
+    datTd(x);
+    if (x.giai === 'xong') ghiNgayXuat();
+  }), []);
+  useEffect(() => {
+    if (!dangChay) return undefined;
+    const h = window.setInterval(() => datBayGio(Date.now()), 500);
+    return () => window.clearInterval(h);
+  }, [dangChay]);
+  useEffect(() => {
+    const phim = (e: KeyboardEvent) => { if (e.key === 'Escape' && !dangChay) dong(); };
+    window.addEventListener('keydown', phim);
+    return () => window.removeEventListener('keydown', phim);
+  }, [dangChay, dong]);
+
+  const xuat = async () => {
+    datLoi(null);
+    datTd(null);
+    if (!giu.length) { datLoi('Không còn đoạn nào để xuất.'); return; }
+    batDauLuc.current = Date.now();
+    const ds = chiaKhungPhu(duAn, cauVi, cauGoc, giu[0].a, giu[giu.length - 1].b);
+    const coPhu = ds.some((d) => d.khoa !== '');
+    const khoa: string[] = [];
+    const chiSo = new Map<string, number>();
+    if (coPhu) for (const d of ds) if (!chiSo.has(d.khoa)) { chiSo.set(d.khoa, khoa.length); khoa.push(d.khoa); }
+    datVeKhung({ da: 0, tong: khoa.length });
+    const mo = await window.ctlt.xuatMo(mucId, { duAn, soKhung: khoa.length });
+    if (!mo.ok || !mo.phien) { datVeKhung(null); datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return; }
+    phien.current = mo.phien;
+    try {
+      await choFont(duAn);
+      const cv = document.createElement('canvas');
+      cv.width = rong;
+      cv.height = cao;
+      const c = cv.getContext('2d')!;
+      for (let i = 0; i < khoa.length; i += 1) {
+        if (phien.current !== mo.phien) return;
+        const d = ds.find((x) => x.khoa === khoa[i])!;
+        c.clearRect(0, 0, rong, cao);
+        veLopPhu(c, duAn, { lop: d.lop, cauVi: d.cauVi >= 0 ? cauVi[d.cauVi].chu : null, cauGoc: d.cauGoc >= 0 ? cauGoc[d.cauGoc].chu : null }, rong, cao, khoAnh);
+        const blob = await new Promise<Blob | null>((res) => cv.toBlob(res, 'image/png'));
+        if (!blob) throw new Error('Không vẽ được lớp phủ.');
+        const r = await window.ctlt.xuatKhung(mo.phien, i, new Uint8Array(await blob.arrayBuffer()));
+        if (!r.ok) throw new Error(r.loi ?? 'Không gửi được khung lớp phủ.');
+        datVeKhung({ da: i + 1, tong: khoa.length });
+      }
+      const r = await window.ctlt.xuatChay(mo.phien, coPhu ? ds.map((d) => ({ k: chiSo.get(d.khoa)!, dai: d.b - d.a })) : []);
+      if (!r.ok) throw new Error(r.loi ?? 'Không bắt đầu được ffmpeg.');
+    } catch (e) {
+      await window.ctlt.xuatHuy(mo.phien);
+      phien.current = null;
+      datVeKhung(null);
+      datLoi((e as Error).message);
+    }
+  };
+
+  const huy = async () => {
+    if (phien.current) await window.ctlt.xuatHuy(phien.current);
+    datTd((x) => (x ? { ...x, giai: 'huy' } : x));
+    datVeKhung(null);
+    phien.current = null;
+  };
+
+  const xemBan = async () => {
+    const ds = await window.ctlt.thuVien();
+    const b = ds.find((m) => m.id === mucId)?.banXuat.find((x) => x.ten === td?.tep);
+    if (b) { dong(); moPhat({ mucId, banXuat: b.url }); } else baoToast('Không tìm thấy bản xuất trong thư viện.');
+  };
+
+  const daChay = Math.max(0, (bayGio - batDauLuc.current) / 1000);
+  const pt = td?.phanTram ?? 0;
+  const conLai = td?.giai === 'ma-hoa' && pt > 3 ? (daChay / pt) * (100 - pt) : null;
+
+  return (
+    <div className="nen-hop" onPointerDown={(e) => { if (e.target === e.currentTarget && !dangChay) dong(); }}>
+      <div className="hop" role="dialog" aria-modal="true" aria-label="Xuất video">
+        <div className="bang-dau">
+          <h2>Xuất video</h2>
+          <span className="gian" />
+          {!dangChay && <button className="nut trong nho vuong" aria-label="Đóng" onClick={dong}>{Icon.dong(14)}</button>}
+        </div>
+
+        {!td && veKhung === null && (
+          <div className="thuoc-tinh">
+            <label>Chất lượng</label>
+            <div className="phan-doan">
+              <button aria-pressed={duAn.xuat.chatLuong === '720p'} onClick={() => thucHien({ loai: 'datXuat', chatLuong: '720p' })}>720p</button>
+              <button aria-pressed={duAn.xuat.chatLuong === '1080p'} onClick={() => thucHien({ loai: 'datXuat', chatLuong: '1080p' })}>1080p</button>
+            </div>
+            <span className="nhan">Kích thước</span><span className="so">{rong}×{cao} · mp4 H.264 + AAC</span>
+            <span className="nhan">Độ dài</span><span className="so">{dinhDangThoiLuong(tongDai(giu))}{giu.length > 1 ? ` · ghép ${giu.length} đoạn` : ''}</span>
+            <span className="nhan">Lớp phủ</span><span>{duAn.lop.filter((l) => !l.an).length} lớp{duAn.phuDe.bat ? ' + phụ đề cứng' : ''}</span>
+            <label>Phụ đề mềm</label>
+            <div className="hang"><CongTac bat={duAn.xuat.kemPhuDeMem} doi={(b) => thucHien({ loai: 'datXuat', kemPhuDeMem: b })} nhan="Kèm phụ đề mềm" /><span className="goi-y">bật/tắt được khi xem</span></div>
+            <label>Ảnh bìa</label>
+            <div className="hang"><CongTac bat={duAn.anhBia.bat} doi={(b) => thucHien({ loai: 'datAnhBia', bat: b })} nhan="Nhúng ảnh bìa" /><span className="goi-y so">khung {dinhDangThoiLuong(duAn.anhBia.t)}</span></div>
+            <span className="goi-y rong">Lưu thành tệp MỚI “… [chỉnh sửa].mp4” cạnh video gốc — video gốc giữ nguyên. Mã hoá trên máy bằng ffmpeg, không gửi đi đâu.</span>
+            {loi && <div className="loi-thanh rong">{loi}</div>}
+          </div>
+        )}
+
+        {(td || veKhung !== null) && (
+          <div className="tien-do-xuat">
+            <b>{td ? TEN_GIAI[td.giai] : `Đang vẽ lớp phủ ${veKhung!.da}/${veKhung!.tong}…`}</b>
+            <div className={`thanh-tien-do${!td && veKhung ? '' : ''}`}><i style={{ width: `${td ? (td.giai === 'xong' ? 100 : pt) : veKhung && veKhung.tong ? (veKhung.da / veKhung.tong) * 5 : 0}%` }} /></div>
+            <div className="so">
+              <span>{td && td.tong ? `${dinhDangThoiLuong(td.daLam)} / ${dinhDangThoiLuong(td.tong)}` : ''}{td?.maHoa ? ` · ${td.maHoa === 'h264_videotoolbox' ? 'mã hoá phần cứng' : 'mã hoá phần mềm'}` : ''}</span>
+              <span>{td?.giai === 'xong' ? `Mất ${dinhDangThoiLuong(daChay)}` : dangChay ? `Đã chạy ${dinhDangThoiLuong(daChay)}${conLai !== null ? ` · còn ~${dinhDangThoiLuong(conLai)}` : ''}` : ''}</span>
+            </div>
+            {td?.giai === 'xong' && <span className="chon-duoc" style={{ overflowWrap: 'anywhere' }}>{td.tep}</span>}
+            {td?.giai === 'loi' && <div className="loi-thanh">{td.loi}</div>}
+            {loi && <div className="loi-thanh">{loi}</div>}
+          </div>
+        )}
+
+        <div className="chan-hop">
+          {dangChay && <button className="nut nguy" onClick={() => void huy()}>{Icon.huy(14)} Huỷ xuất</button>}
+          {!dangChay && td?.giai === 'xong' && (
+            <>
+              <button className="nut" onClick={() => td.tep && void window.ctlt.hienTep(mucId, td.tep)}>{Icon.thuMuc(14)} Hiện trong Finder</button>
+              <button className="nut chinh" onClick={() => void xemBan()}>{Icon.phat(12)} Xem bản xuất</button>
+            </>
+          )}
+          {!dangChay && td?.giai !== 'xong' && (
+            <>
+              <button className="nut trong" onClick={dong}>Đóng</button>
+              <button className="nut xuat" disabled={!giu.length} onClick={() => void xuat()}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : 'Xuất'}</button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

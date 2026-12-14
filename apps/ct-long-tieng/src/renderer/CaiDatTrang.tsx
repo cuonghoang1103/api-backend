@@ -18,11 +18,12 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
   };
 
   return (
-    <div className="trang" style={{ maxWidth: 760 }}>
+    <div className="cd">
+     <div className="cd-noi">
       <h1>Cài đặt</h1>
-      <p className="phu">Thay đổi được lưu ngay.</p>
+      <p className="goi-y" style={{ margin: '-10px 0 0' }}>Thay đổi được lưu ngay.</p>
 
-      <section className="the nhom">
+      <section className="nhom">
         <h2>Lưu video</h2>
         <div className="dong">
           <div className="mo-ta">
@@ -41,7 +42,7 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
         </div>
       </section>
 
-      <section className="the nhom">
+      <section className="nhom">
         <h2>Mặc định cho việc mới</h2>
         <div className="dong">
           <div className="mo-ta"><b>Ngôn ngữ gốc</b></div>
@@ -69,7 +70,7 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
         </div>
       </section>
 
-      <section className="the nhom">
+      <section className="nhom">
         <h2>Ứng dụng</h2>
         <div className="dong">
           <div className="mo-ta"><b>Chạy cùng máy</b><small>Mở ẩn ở khay khi bật máy để tự tải kết quả và báo xong.</small></div>
@@ -85,7 +86,7 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
         </div>
       </section>
 
-      <section className="the nhom">
+      <section className="nhom">
         <h2>Nâng cao</h2>
         <div className="dong">
           <div className="mo-ta">
@@ -98,7 +99,7 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
         </div>
       </section>
 
-      <section className="the nhom">
+      <section className="nhom">
         <h2>Tài khoản</h2>
         <div className="dong">
           <div className="mo-ta">
@@ -112,6 +113,7 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
           <button className="nut nho" onClick={() => void window.ctlt.moTrangWeb()}>{Icon.ngoai(15)} Trang web</button>
         </div>
       </section>
+     </div>
     </div>
   );
 }

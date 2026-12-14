@@ -1,0 +1,192 @@
+/**
+ * Bảng thuộc tính bên phải: lớp đang chọn (mọi ô sửa = lệnh `suaLop`, kéo thanh trượt gộp thành một bước hoàn tác),
+ * hoặc tóm tắt dự án + phím tắt khi chưa chọn gì.
+ */
+import { FONT_CHU, tongDai, type Doan, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
+import { dinhDangThoiLuong } from '../../shared/tenTep';
+import { Icon } from '../Hinh';
+import { CongTac } from './BangCongCu';
+import { tgChinhXac, type ThucHien } from './TrinhDung';
+
+const TEN_LOAI = { chu: 'Chữ', anh: 'Ảnh / logo', hinh: 'Hình', nhan: 'Nhãn dán' } as const;
+const TEN_KHUNG = { goc: 'Tỉ lệ gốc', '16:9': '16:9', '9:16': '9:16 dọc', '1:1': 'Vuông 1:1' } as const;
+
+function Truot({ nhan, gt, min, max, buoc = 1, hs = 1, donVi = '', doi, khoa }: {
+  nhan: string; gt: number; min: number; max: number; buoc?: number; hs?: number; donVi?: string; doi: (v: number, khoa: string) => void; khoa: string;
+}) {
+  return (
+    <>
+      <label>{nhan}</label>
+      <div className="hang">
+        <input type="range" min={min} max={max} step={buoc} value={Math.round((gt * hs) / buoc) * buoc} onChange={(e) => doi(Number(e.target.value) / hs, khoa)} aria-label={nhan} />
+        <output>{Math.round(gt * hs)}{donVi}</output>
+      </div>
+    </>
+  );
+}
+
+function OTg({ nhan, gt, doi }: { nhan: string; gt: number; doi: (v: number) => void }) {
+  return (
+    <>
+      <label>{nhan}</label>
+      <input
+        key={gt}
+        className="o-nhap so"
+        defaultValue={gt.toFixed(1)}
+        inputMode="decimal"
+        aria-label={`${nhan} (giây)`}
+        onBlur={(e) => { const v = Number(e.target.value.replace(',', '.')); if (Number.isFinite(v)) doi(v); }}
+        onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+      />
+    </>
+  );
+}
+
+export function BangThuocTinh({ duAn, lop, t, thucHien, datChon, giu, thoiLuong, khung }: {
+  duAn: DuAn; lop: Lop | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; giu: Doan[]; thoiLuong: number; khung: number;
+}) {
+  if (!lop) {
+    return (
+      <div>
+        <div className="thuoc-tinh">
+          <span className="nhan">Bản dựng</span><span className="so">{dinhDangThoiLuong(tongDai(giu))} / {dinhDangThoiLuong(thoiLuong)} gốc</span>
+          <span className="nhan">Khung</span><span>{TEN_KHUNG[duAn.xuat.khung]} · {duAn.xuat.chatLuong}</span>
+          <span className="nhan">Lớp phủ</span><span>{duAn.lop.length ? `${duAn.lop.length} lớp` : 'Chưa có'}</span>
+          <span className="nhan">Đoạn cắt bỏ</span><span>{duAn.catBo.length || 'Không'}</span>
+          <span className="nhan">Mốc</span><span>{duAn.danhDau.length || 'Không'}</span>
+        </div>
+        <div className="nhom-tt" style={{ borderTop: '1px solid var(--vien-nhat)' }}>
+          <h3>Phím tắt</h3>
+          <dl className="phim-tat" style={{ padding: '8px 12px' }}>
+            {[
+              ['Space', 'Phát / dừng'], ['← →', 'Lùi / tới 1 giây (⇧ 10 giây)'], [', .', 'Từng khung hình'],
+              ['I  O', 'Đặt điểm vào / ra'], ['X', 'Cắt bỏ đoạn vào–ra'], ['Q  W', 'Bắt đầu / kết thúc tại đầu phát'],
+              ['M', 'Đặt mốc'], ['T', 'Chèn chữ'], ['⌘D', 'Nhân bản lớp'], ['⌫', 'Xoá lớp'], ['⌘Z  ⇧⌘Z', 'Hoàn tác / làm lại'],
+            ].map(([k, v]) => <div key={k} style={{ display: 'contents' }}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    );
+  }
+
+  const sua = (thayDoi: Record<string, unknown>, khoa: string | null = null) => thucHien({ loai: 'suaLop', id: lop.id, thayDoi }, khoa);
+  const doi = (truong: string) => (v: number, khoa: string) => sua({ [truong]: v }, khoa);
+  const dangHien = lop.batDau <= t && t < lop.ketThuc;
+
+  return (
+    <div>
+      <div className="thuoc-tinh" style={{ paddingBottom: 4 }}>
+        <span className="nhan">{TEN_LOAI[lop.loai]}</span>
+        <div className="hang" style={{ justifyContent: 'flex-end' }}>
+          <button className="nut trong nho vuong" data-goi-y={lop.an ? 'Hiện lớp' : 'Ẩn lớp'} aria-label={lop.an ? 'Hiện lớp' : 'Ẩn lớp'} onClick={() => sua({ an: !lop.an })}>{lop.an ? Icon.matTat(14) : Icon.mat(14)}</button>
+          <button className="nut trong nho vuong" data-goi-y="Đưa lên trên" aria-label="Đưa lên trên" onClick={() => thucHien({ loai: 'doiThuTuLop', id: lop.id, huong: 'len' })}>{Icon.len(14)}</button>
+          <button className="nut trong nho vuong" data-goi-y="Đưa xuống dưới" aria-label="Đưa xuống dưới" onClick={() => thucHien({ loai: 'doiThuTuLop', id: lop.id, huong: 'xuong' })}>{Icon.xuong(14)}</button>
+          <button className="nut trong nho vuong" data-goi-y="Nhân bản (⌘D)" aria-label="Nhân bản" onClick={() => { const r = thucHien({ loai: 'nhanBanLop', id: lop.id }); if (r.idMoi) datChon(r.idMoi); }}>{Icon.sao(14)}</button>
+          <button className="nut trong nho vuong nguy" data-goi-y="Xoá (⌫)" aria-label="Xoá lớp" onClick={() => { thucHien({ loai: 'xoaLop', id: lop.id }); datChon(null); }}>{Icon.xoa(14)}</button>
+        </div>
+      </div>
+
+      {lop.loai === 'chu' && (
+        <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
+          <textarea
+            className="o-nhap rong"
+            rows={3}
+            value={lop.noiDung}
+            onChange={(e) => sua({ noiDung: e.target.value, ten: e.target.value.split('\n')[0].slice(0, 40) }, `nd-${lop.id}`)}
+            aria-label="Nội dung chữ"
+            style={{ fontFamily: `"${lop.font}"` }}
+          />
+          <label htmlFor="tt-font">Font</label>
+          <select id="tt-font" className="o-nhap" value={lop.font} onChange={(e) => sua({ font: e.target.value })}>{FONT_CHU.map((f) => <option key={f} style={{ fontFamily: f }}>{f}</option>)}</select>
+          <Truot nhan="Cỡ" gt={lop.co} min={12} max={300} doi={doi('co')} khoa={`co-${lop.id}`} />
+          <label>Màu</label>
+          <div className="hang">
+            <input type="color" value={lop.mau} onChange={(e) => sua({ mau: e.target.value }, `mau-${lop.id}`)} aria-label="Màu chữ" />
+            <div className="phan-doan">
+              <button aria-pressed={lop.dam} onClick={() => sua({ dam: !lop.dam })} style={{ fontWeight: 700 }} aria-label="Đậm">B</button>
+              <button aria-pressed={lop.nghieng} onClick={() => sua({ nghieng: !lop.nghieng })} style={{ fontStyle: 'italic' }} aria-label="Nghiêng">I</button>
+            </div>
+          </div>
+          <label>Canh</label>
+          <div className="phan-doan">
+            {([['trai', 'Trái'], ['giua', 'Giữa'], ['phai', 'Phải']] as const).map(([k, v]) => <button key={k} aria-pressed={lop.canh === k} onClick={() => sua({ canh: k })}>{v}</button>)}
+          </div>
+          <label>Viền chữ</label>
+          <div className="hang">
+            <CongTac bat={lop.vien.bat} doi={(b) => sua({ vien: { bat: b } })} nhan="Viền chữ" />
+            {lop.vien.bat && <><input type="color" value={lop.vien.mau} onChange={(e) => sua({ vien: { mau: e.target.value } }, `vm-${lop.id}`)} aria-label="Màu viền" /><input type="range" min={1} max={20} value={lop.vien.day} onChange={(e) => sua({ vien: { day: Number(e.target.value) } }, `vd-${lop.id}`)} aria-label="Độ dày viền" /></>}
+          </div>
+          <label>Nền chữ</label>
+          <div className="hang">
+            <CongTac bat={lop.nen.bat} doi={(b) => sua({ nen: { bat: b } })} nhan="Nền chữ" />
+            {lop.nen.bat && <><input type="color" value={lop.nen.mau} onChange={(e) => sua({ nen: { mau: e.target.value } }, `nm-${lop.id}`)} aria-label="Màu nền" /><input type="range" min={0} max={100} value={Math.round(lop.nen.doMo * 100)} onChange={(e) => sua({ nen: { doMo: Number(e.target.value) / 100 } }, `nd2-${lop.id}`)} aria-label="Độ đục nền" /></>}
+          </div>
+          <label>Đổ bóng</label>
+          <div className="hang"><CongTac bat={lop.bong} doi={(b) => sua({ bong: b })} nhan="Đổ bóng" /></div>
+        </div>
+      )}
+
+      {lop.loai === 'anh' && (
+        <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
+          <Truot nhan="Kích thước" gt={lop.rong} min={2} max={100} hs={100} donVi="%" doi={doi('rong')} khoa={`r-${lop.id}`} />
+          <Truot nhan="Bo góc" gt={lop.bo} min={0} max={200} doi={doi('bo')} khoa={`bo-${lop.id}`} />
+          <label>Vị trí nhanh</label>
+          <div className="phan-doan">
+            {([['↖', 0.12, 0.12], ['↗', 0.88, 0.12], ['↙', 0.12, 0.88], ['↘', 0.88, 0.88], ['•', 0.5, 0.5]] as const).map(([k, x, y]) => (
+              <button key={k} onClick={() => sua({ x: x + (x < 0.5 ? -0.12 + lop.rong / 2 + 0.02 : 0.12 - lop.rong / 2 - 0.02), y })} aria-label={`Đặt ${k}`}>{k}</button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {lop.loai === 'hinh' && (
+        <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
+          <label>Kiểu</label>
+          <select className="o-nhap" value={lop.kieu} onChange={(e) => sua({ kieu: e.target.value as KieuHinh })} aria-label="Kiểu hình">
+            <option value="khung">Khung viền</option><option value="chu-nhat">Khối màu</option><option value="tron">Hình tròn</option><option value="gach">Gạch chân</option><option value="mui-ten">Mũi tên</option>
+          </select>
+          <Truot nhan="Rộng" gt={lop.rong} min={1} max={100} hs={100} donVi="%" doi={doi('rong')} khoa={`r-${lop.id}`} />
+          {lop.kieu !== 'gach' && <Truot nhan="Cao" gt={lop.cao} min={1} max={100} hs={100} donVi="%" doi={doi('cao')} khoa={`c-${lop.id}`} />}
+          {(lop.kieu === 'chu-nhat' || lop.kieu === 'tron' || lop.kieu === 'gach' || lop.kieu === 'mui-ten') && (
+            <><label>Màu</label><div className="hang"><input type="color" value={lop.mau} onChange={(e) => sua({ mau: e.target.value }, `m-${lop.id}`)} aria-label="Màu tô" /></div></>
+          )}
+          {(lop.kieu === 'chu-nhat' || lop.kieu === 'tron') && <Truot nhan="Độ đục nền" gt={lop.doMoNen} min={0} max={100} hs={100} donVi="%" doi={doi('doMoNen')} khoa={`dn-${lop.id}`} />}
+          {(lop.kieu === 'khung' || lop.kieu === 'chu-nhat' || lop.kieu === 'tron') && (
+            <><label>Màu viền</label><div className="hang"><input type="color" value={lop.mauVien} onChange={(e) => sua({ mauVien: e.target.value }, `mv-${lop.id}`)} aria-label="Màu viền" /></div></>
+          )}
+          <Truot nhan={lop.kieu === 'gach' || lop.kieu === 'mui-ten' ? 'Độ dày' : 'Viền dày'} gt={lop.day} min={0} max={60} doi={doi('day')} khoa={`d-${lop.id}`} />
+          {(lop.kieu === 'khung' || lop.kieu === 'chu-nhat') && <Truot nhan="Bo góc" gt={lop.bo} min={0} max={200} doi={doi('bo')} khoa={`bo-${lop.id}`} />}
+        </div>
+      )}
+
+      {lop.loai === 'nhan' && (
+        <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
+          <label>Ký tự</label>
+          <input className="o-nhap" value={lop.kyTu} maxLength={8} onChange={(e) => sua({ kyTu: e.target.value || '⭐' }, `k-${lop.id}`)} aria-label="Ký tự nhãn" />
+          <Truot nhan="Cỡ" gt={lop.co} min={20} max={600} doi={doi('co')} khoa={`co-${lop.id}`} />
+        </div>
+      )}
+
+      <div className="nhom-tt" style={{ borderTop: '1px solid var(--vien-nhat)' }}>
+        <h3>Vị trí và thời gian</h3>
+        <div className="thuoc-tinh">
+          <Truot nhan="Ngang" gt={lop.x} min={-20} max={120} hs={100} donVi="%" doi={doi('x')} khoa={`x-${lop.id}`} />
+          <Truot nhan="Dọc" gt={lop.y} min={-20} max={120} hs={100} donVi="%" doi={doi('y')} khoa={`y-${lop.id}`} />
+          <Truot nhan="Xoay" gt={lop.xoay} min={-180} max={180} donVi="°" doi={doi('xoay')} khoa={`xo-${lop.id}`} />
+          <Truot nhan="Độ đục" gt={lop.doMo} min={0} max={100} hs={100} donVi="%" doi={doi('doMo')} khoa={`dm-${lop.id}`} />
+          <OTg nhan="Hiện từ" gt={lop.batDau} doi={(v) => sua({ batDau: Math.max(0, v), ketThuc: Math.max(v + 0.1, lop.ketThuc) })} />
+          <OTg nhan="Đến" gt={lop.ketThuc} doi={(v) => sua({ ketThuc: Math.max(lop.batDau + 0.1, v) })} />
+          <span className="rong hang" style={{ gap: 6 }}>
+            <button className="nut nho" onClick={() => sua({ batDau: t, ketThuc: Math.max(t + 0.1, lop.ketThuc) })}>Bắt đầu ở đầu phát</button>
+            <button className="nut nho" onClick={() => sua({ ketThuc: Math.max(lop.batDau + 0.1, t) })}>Kết thúc ở đầu phát</button>
+          </span>
+          <span className="rong hang" style={{ gap: 6 }}>
+            <button className="nut trong nho" onClick={() => sua({ batDau: 0, ketThuc: thoiLuong || lop.ketThuc })}>Hiện suốt video</button>
+            {!dangHien && <span className="goi-y">Lớp không hiện ở {tgChinhXac(t)}.</span>}
+          </span>
+        </div>
+      </div>
+      <p className="goi-y" style={{ padding: '0 12px' }}>Khung ra tỉ lệ {khung.toFixed(2)} — vị trí tính theo khung ra, nên đổi 16:9 ↔ 9:16 lớp vẫn ở đúng chỗ tương đối.</p>
+    </div>
+  );
+}

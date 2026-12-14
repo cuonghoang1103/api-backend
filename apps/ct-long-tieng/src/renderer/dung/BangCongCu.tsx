@@ -1,0 +1,349 @@
+/**
+ * Cột công cụ bên trái trình dựng: ray biểu tượng + nội dung từng công cụ. Mọi nút chỉ phát LỆNH (`thucHien`).
+ */
+import type { ReactNode } from 'react';
+import { FONT_CHU, NHAN_DAN, tongDai, type Doan, type DuAn, type KieuHinh, type KhungXuat } from '../../shared/duAn';
+import type { MucThuVien } from '../../shared/ipc';
+import type { Lenh } from '../../shared/lenh';
+import { Icon } from '../Hinh';
+import { tgChinhXac, type ThucHien } from './TrinhDung';
+
+export type TabCongCu =
+  | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'dieu-chinh'
+  | 'khung' | 'cat' | 'bia' | 'mau' | 'ai';
+
+/** Ray công cụ kiểu CapCut. `sapCo` = chỗ đã chừa cho đợt sau (bấm vào thấy kế hoạch, không phải nút chết). */
+const RAY: Array<{ k: TabCongCu; ten: string; ic: (s?: number) => ReactNode; mo: string; sapCo?: boolean }> = [
+  { k: 'media', ten: 'Media', ic: Icon.anh, mo: 'Chèn logo, ảnh từ máy lên video' },
+  { k: 'am-thanh', ten: 'Âm thanh', ic: Icon.loa, mo: 'Chọn rãnh tiếng và âm lượng' },
+  { k: 'chu', ten: 'Chữ', ic: Icon.chu, mo: 'Chèn chữ có sẵn kiểu — phím T' },
+  { k: 'sticker', ten: 'Sticker', ic: Icon.nhan, mo: 'Nhãn dán emoji và hình trang trí (khung, mũi tên…)' },
+  { k: 'phu-de', ten: 'Phụ đề', ic: Icon.phuDe, mo: 'Đốt phụ đề Việt / gốc / song ngữ vào hình' },
+  { k: 'cat', ten: 'Cắt', ic: Icon.keo, mo: 'Cắt đầu/cuối và cắt bỏ đoạn — phím I, O, X, Q, W' },
+  { k: 'khung', ten: 'Khung', ic: Icon.khung, mo: 'Khung xuất 16:9 YouTube, 9:16 TikTok/Reels, 1:1' },
+  { k: 'bia', ten: 'Ảnh bìa', ic: Icon.bia, mo: 'Chọn khung hình làm ảnh bìa nhúng vào mp4' },
+  { k: 'hieu-ung', ten: 'Hiệu ứng', ic: Icon.hieuUng, mo: 'Glitch, zoom, rung, flash… (đợt sau)', sapCo: true },
+  { k: 'chuyen-canh', ten: 'Chuyển cảnh', ic: Icon.chuyenCanh, mo: 'Chuyển cảnh giữa các đoạn (đợt sau)', sapCo: true },
+  { k: 'bo-loc', ten: 'Bộ lọc', ic: Icon.boLoc, mo: 'Bộ màu LUT từ kho (đợt sau)', sapCo: true },
+  { k: 'dieu-chinh', ten: 'Điều chỉnh', ic: Icon.dieuChinh, mo: 'Phơi sáng, tương phản, nhiệt độ màu… (đợt sau)', sapCo: true },
+  { k: 'mau', ten: 'Mẫu', ic: Icon.mauDung, mo: 'Mẫu intro/outro, mẫu chữ động (đợt sau)', sapCo: true },
+  { k: 'ai', ten: 'AI', ic: Icon.ai, mo: 'Tự phụ đề, cắt lặng, khử ồn, xoá phông… (đợt sau)', sapCo: true },
+];
+
+const SAP_CO: Partial<Record<TabCongCu, { tieuDe: string; ds: string[]; dot: string }>> = {
+  'hieu-ung': { tieuDe: 'Hiệu ứng', dot: 'Đợt 3', ds: ['Glitch, zoom vào, rung máy, flash, làm mờ dần', 'Keyframe vị trí / cỡ / xoay / độ mờ cho mọi lớp', 'Chế độ hoà trộn (blend), mặt nạ hình học'] },
+  'chuyen-canh': { tieuDe: 'Chuyển cảnh', dot: 'Đợt 2–3', ds: ['Mờ chéo, trượt, xoá, zoom giữa các đoạn', 'Lấy từ kho GL Transitions miễn phí (ct-studio-kho/chuyen-canh)', 'Kéo thả vào chỗ nối giữa hai đoạn trên timeline'] },
+  'bo-loc': { tieuDe: 'Bộ lọc màu', dot: 'Đợt 3', ds: ['Bộ màu LUT .cube từ kho (ct-studio-kho/mau)', 'Áp cho một đoạn hoặc cả video', 'Độ mạnh 0–100 %'] },
+  'dieu-chinh': { tieuDe: 'Điều chỉnh màu', dot: 'Đợt 3', ds: ['Phơi sáng, tương phản, vùng sáng / vùng tối', 'Nhiệt độ, tint, bão hoà, vibrance', 'Bánh xe màu, đường cong RGB, HSL theo dải', 'Tự cân màu, khớp màu giữa các clip, vignette, grain'] },
+  mau: { tieuDe: 'Mẫu', dot: 'Đợt 2', ds: ['Intro / outro có logo CT dựng sẵn', 'Mẫu chữ động (tiêu đề, tên người, kêu gọi đăng ký)', 'Mẫu dự án: Vlog dọc, Bài giảng EX 16:9, TikTok theo nhạc'] },
+  ai: { tieuDe: 'Công cụ AI', dot: 'Đợt 2+', ds: ['Tự phụ đề bằng Whisper (chạy trên Mac)', 'Cắt khoảng lặng, khử ồn giọng, chuẩn hoá −14 LUFS', 'Tách giọng / nhạc (demucs), bắt nhịp nhạc để cắt theo beat', 'Auto-reframe theo khuôn mặt, xoá phông, chống rung', 'Trợ lý chat ra lệnh dựng (panel Trợ lý AI bên phải)'] },
+};
+
+type KieuChu = Extract<Lenh, { loai: 'themChu' }>['kieu'];
+const MAU_CHU: Array<{ ten: string; noiDung: string; kieu: KieuChu; xem: React.CSSProperties }> = [
+  { ten: 'Tiêu đề', noiDung: 'Tiêu đề video', kieu: { co: 96, dam: true, y: 0.42, vien: { bat: true, mau: '#000000', day: 5 } }, xem: { fontWeight: 700, fontSize: 16, WebkitTextStroke: '0.6px #000' } },
+  { ten: 'Chú thích dưới', noiDung: 'Chú thích', kieu: { co: 52, dam: false, y: 0.86, nen: { bat: true, mau: '#000000', doMo: 0.6, bo: 10 }, bong: false }, xem: { background: 'rgba(0,0,0,.65)', padding: '2px 6px', borderRadius: 3 } },
+  { ten: 'Nhấn mạnh', noiDung: 'QUAN TRỌNG', kieu: { co: 72, dam: true, mau: '#111111', nen: { bat: true, mau: '#f5b94f', doMo: 1, bo: 12 }, bong: false, y: 0.2 }, xem: { background: '#f5b94f', color: '#111', fontWeight: 700, padding: '2px 6px', borderRadius: 3 } },
+  { ten: 'Tên người', noiDung: 'Cường Hoàng\nSinh viên SE', kieu: { co: 44, dam: true, x: 0.22, y: 0.8, canh: 'trai', nen: { bat: true, mau: '#12a9bb', doMo: 0.95, bo: 8 }, bong: false }, xem: { background: '#12a9bb', fontWeight: 600, padding: '2px 6px', borderRadius: 3, textAlign: 'left' } },
+  { ten: 'Viền đậm', noiDung: 'Wow!', kieu: { co: 110, dam: true, mau: '#ffe14d', vien: { bat: true, mau: '#111111', day: 8 } }, xem: { color: '#ffe14d', fontWeight: 800, fontSize: 17, WebkitTextStroke: '1px #111' } },
+  { ten: 'Chữ thường', noiDung: 'Nhập chữ', kieu: { co: 60, dam: false, bong: true }, xem: { textShadow: '0 1px 3px #000' } },
+];
+
+const HINH: Array<[KieuHinh, string, ReactNode]> = [
+  ['khung', 'Khung viền', <svg key="k" width="26" height="18" viewBox="0 0 26 18"><rect x="2" y="2" width="22" height="14" rx="3" fill="none" stroke="currentColor" strokeWidth="2" /></svg>],
+  ['chu-nhat', 'Khối màu', <svg key="c" width="26" height="18" viewBox="0 0 26 18"><rect x="2" y="2" width="22" height="14" rx="3" fill="currentColor" /></svg>],
+  ['tron', 'Hình tròn', <svg key="t" width="26" height="18" viewBox="0 0 26 18"><ellipse cx="13" cy="9" rx="8" ry="7" fill="none" stroke="currentColor" strokeWidth="2" /></svg>],
+  ['gach', 'Gạch chân', <svg key="g" width="26" height="18" viewBox="0 0 26 18"><rect x="2" y="12" width="22" height="4" rx="2" fill="currentColor" /></svg>],
+  ['mui-ten', 'Mũi tên', <svg key="m" width="26" height="18" viewBox="0 0 26 18"><path d="M2 7h14V3l8 6-8 6v-4H2z" fill="currentColor" /></svg>],
+];
+
+const KHUNG: Array<[KhungXuat, string, string]> = [
+  ['goc', 'Giữ tỉ lệ gốc', 'như video nguồn'],
+  ['16:9', 'YouTube 16:9', '1920×1080'],
+  ['9:16', 'TikTok · Reels 9:16', '1080×1920'],
+  ['1:1', 'Vuông 1:1', '1080×1080'],
+];
+
+export function BangCongCu(p: {
+  tab: TabCongCu; datTab: (t: TabCongCu) => void; duAn: DuAn; m: MucThuVien; t: number;
+  io: { vao: number | null; ra: number | null }; datIo: (x: { vao: number | null; ra: number | null }) => void;
+  giu: Doan[]; thoiLuong: number; coPhuDe: boolean; coPhuDeVi: boolean; coPhuDeGoc: boolean;
+  thucHien: ThucHien; datChon: (id: string | null) => void; mucId: string;
+  themAnhVaoKho: (tep: string, img: HTMLImageElement) => void; baoToast: (m: string) => void;
+}) {
+  const { tab, datTab } = p;
+  return (
+    <aside className="cong-cu" aria-label="Công cụ">
+      <nav className="ray-cc" aria-label="Chọn công cụ">
+        {RAY.map((r) => (
+          <button key={r.k} aria-pressed={tab === r.k} className={r.sapCo ? 'sap-co' : undefined} onClick={() => datTab(r.k)} data-goi-y={`${r.ten} — ${r.mo}`} aria-label={r.ten}>
+            {r.ic(18)}<span>{r.ten}</span>
+          </button>
+        ))}
+      </nav>
+      <div className="noi-cc">
+        <NoiDung {...p} />
+      </div>
+    </aside>
+  );
+}
+
+function NoiDung({ tab, duAn, m, t, io, datIo, giu, thoiLuong, coPhuDe, coPhuDeVi, coPhuDeGoc, thucHien, datChon, mucId, themAnhVaoKho, baoToast }: Parameters<typeof BangCongCu>[0]) {
+  const chon = (r: { idMoi?: string }) => { if (r.idMoi) datChon(r.idMoi); };
+  const den = Math.min(thoiLuong || t + 5, t + 5);
+
+  if (tab === 'chu') {
+    return (
+      <>
+        <h3>Chèn chữ</h3>
+        <div className="khoi">
+          <span className="goi-y">Chữ chèn ở đầu phát ({tgChinhXac(t)}), hiện 5 giây. Kéo trên khung xem để đặt chỗ, kéo mép khối trên timeline để đổi thời gian.</span>
+          <div className="mau-chu">
+            {MAU_CHU.map((x) => (
+              <button key={x.ten} data-goi-y={x.ten} onClick={() => chon(thucHien({ loai: 'themChu', noiDung: x.noiDung, batDau: t, ketThuc: den, kieu: x.kieu }))}>
+                <span style={{ fontSize: 13, whiteSpace: 'pre-line', ...x.xem }}>{x.ten}</span>
+              </button>
+            ))}
+          </div>
+          <span className="goi-y">Phím tắt: T chèn chữ thường tại đầu phát.</span>
+        </div>
+      </>
+    );
+  }
+
+  if (tab === 'media') {
+    const chonAnh = async () => {
+      const r = await window.ctlt.chonAnhLop(mucId);
+      if (!r.ok || !r.tep || !r.url) { if (r.loi) baoToast(r.loi); return; }
+      const img = new Image();
+      img.onload = () => {
+        themAnhVaoKho(r.tep!, img);
+        chon(thucHien({ loai: 'themAnh', tep: r.tep!, tiLe: img.naturalWidth / Math.max(1, img.naturalHeight), batDau: duAn.lop.length ? t : 0, ketThuc: duAn.lop.length ? den : thoiLuong || den }));
+      };
+      img.src = r.url;
+    };
+    const daCo = duAn.lop.filter((l) => l.loai === 'anh');
+    return (
+      <>
+        <h3>Logo / ảnh</h3>
+        <div className="khoi">
+          <button className="nut chinh" onClick={() => void chonAnh()}>{Icon.them(14)} Chọn ảnh từ máy…</button>
+          <span className="goi-y">PNG trong suốt hợp làm logo. Ảnh được chép vào thư mục dự án nên video gốc và ảnh gốc không bị đụng tới. Logo đầu tiên mặc định hiện suốt video ở góc trên phải.</span>
+          {daCo.length > 0 && <span className="goi-y">Đang dùng {daCo.length} ảnh — bấm trên timeline hoặc khung xem để sửa.</span>}
+        </div>
+      </>
+    );
+  }
+
+  if (tab === 'sticker') {
+    return (
+      <>
+        <h3>Nhãn dán</h3>
+        <div className="khoi">
+          <div className="luoi-nhan">
+            {NHAN_DAN.map((k) => <button key={k} onClick={() => chon(thucHien({ loai: 'themNhan', kyTu: k, batDau: t, ketThuc: Math.min(thoiLuong || t + 3, t + 3) }))} aria-label={`Nhãn ${k}`}>{k}</button>)}
+          </div>
+        </div>
+        <h3>Hình trang trí</h3>
+        <div className="khoi">
+          <div className="luoi-hinh">
+            {HINH.map(([k, ten, svg]) => (
+              <button key={k} onClick={() => chon(thucHien({ loai: 'themHinh', kieu: k, batDau: t, ketThuc: den, thuocTinh: k === 'gach' ? { rong: 0.3, y: 0.7 } : k === 'mui-ten' ? { rong: 0.18, cao: 0.1 } : {} }))}>
+                {svg}<span>{ten}</span>
+              </button>
+            ))}
+          </div>
+          <span className="goi-y">Khung viền + mũi tên hợp để khoanh chỗ cần chú ý trong video hướng dẫn.</span>
+        </div>
+      </>
+    );
+  }
+
+  if (tab === 'phu-de') {
+    const pd = duAn.phuDe;
+    const dat = (x: Partial<typeof pd>, khoa?: string) => thucHien({ loai: 'datPhuDe', thayDoi: x }, khoa);
+    return (
+      <>
+        <h3>Phụ đề đốt vào hình</h3>
+        {!coPhuDe ? (
+          <div className="khoi"><span className="goi-y">Video này chưa có tệp phụ đề (.srt). Tự tạo phụ đề bằng Whisper sẽ có ở đợt sau.</span></div>
+        ) : (
+          <div className="thuoc-tinh">
+            <label>Đốt phụ đề</label>
+            <div className="hang"><CongTac bat={pd.bat} doi={(b) => dat({ bat: b })} nhan="Đốt phụ đề cứng" /></div>
+            <label>Ngôn ngữ</label>
+            <div className="phan-doan">
+              <button className="viet" disabled={!coPhuDeVi} aria-pressed={pd.nguon === 'vi'} onClick={() => dat({ nguon: 'vi' })}>Việt</button>
+              <button className="goc" disabled={!coPhuDeGoc} aria-pressed={pd.nguon === 'goc'} onClick={() => dat({ nguon: 'goc' })}>Gốc</button>
+              <button disabled={!coPhuDeVi || !coPhuDeGoc} aria-pressed={pd.nguon === 'ca-hai'} onClick={() => dat({ nguon: 'ca-hai' })}>Song ngữ</button>
+            </div>
+            <label>Kiểu</label>
+            <div className="phan-doan">
+              {([['nen', 'Nền đen'], ['vien', 'Viền'], ['bong', 'Bóng']] as const).map(([k, ten]) => <button key={k} aria-pressed={pd.kieu === k} onClick={() => dat({ kieu: k })}>{ten}</button>)}
+            </div>
+            <label>Vị trí</label>
+            <div className="phan-doan">
+              <button aria-pressed={pd.viTri === 'duoi'} onClick={() => dat({ viTri: 'duoi' })}>Dưới</button>
+              <button aria-pressed={pd.viTri === 'tren'} onClick={() => dat({ viTri: 'tren' })}>Trên</button>
+            </div>
+            <label htmlFor="pd-font">Font</label>
+            <select id="pd-font" className="o-nhap" value={pd.font} onChange={(e) => dat({ font: e.target.value })}>{FONT_CHU.map((f) => <option key={f}>{f}</option>)}</select>
+            <label>Cỡ chữ</label>
+            <div className="hang"><input type="range" min={20} max={110} value={pd.co} onChange={(e) => dat({ co: Number(e.target.value) }, 'pd-co')} aria-label="Cỡ phụ đề" /><output>{pd.co}</output></div>
+            <label>Màu Việt</label>
+            <div className="hang"><input type="color" value={pd.mau} onChange={(e) => dat({ mau: e.target.value }, 'pd-mau')} aria-label="Màu phụ đề Việt" /></div>
+            <label>Màu gốc</label>
+            <div className="hang"><input type="color" value={pd.mauGoc} onChange={(e) => dat({ mauGoc: e.target.value }, 'pd-maug')} aria-label="Màu phụ đề gốc" /></div>
+            <span className="goi-y rong">Ngoài phụ đề cứng, bản xuất còn kèm phụ đề mềm bật/tắt được trong trình phát (chỉnh ở hộp Xuất).</span>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  if (tab === 'am-thanh') {
+    const am = duAn.amThanh;
+    const tuQuay = m.loai === 'tu-quay';
+    return (
+      <>
+        <h3>Âm thanh</h3>
+        <div className="thuoc-tinh">
+          <label>Rãnh</label>
+          <div className="phan-doan" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+            <button className="viet" aria-pressed={am.ranh === 'vi'} disabled={!m.vi} onClick={() => thucHien({ loai: 'datAmThanh', ranh: 'vi' })}>{tuQuay ? 'Âm thanh gốc' : 'Chỉ giọng Việt'}</button>
+            {!tuQuay && <button className="goc" aria-pressed={am.ranh === 'viGoc'} disabled={!m.viGoc} onClick={() => thucHien({ loai: 'datAmThanh', ranh: 'viGoc' })}>Việt + giọng gốc</button>}
+            <button aria-pressed={am.ranh === 'tat'} onClick={() => thucHien({ loai: 'datAmThanh', ranh: 'tat' })}>Không tiếng</button>
+          </div>
+          <label>Âm lượng</label>
+          <div className="hang">
+            <input type="range" min={0} max={200} step={5} value={Math.round(am.amLuong * 100)} disabled={am.ranh === 'tat'} onChange={(e) => thucHien({ loai: 'datAmThanh', amLuong: Number(e.target.value) / 100 }, 'am-luong')} aria-label="Âm lượng" />
+            <output>{Math.round(am.amLuong * 100)}%</output>
+          </div>
+          <span className="goi-y rong">Trên 100% chỉ nghe được ở bản xuất (trình xem trước tối đa 100%). Nhạc nền, khử ồn, tách giọng sẽ có ở đợt sau.</span>
+        </div>
+      </>
+    );
+  }
+
+  if (tab === 'cat') {
+    const cuoi = duAn.catCuoi ?? thoiLuong;
+    return (
+      <>
+        <h3>Cắt</h3>
+        <div className="khoi">
+          <div className="thuoc-tinh" style={{ padding: 0 }}>
+            <label>Bắt đầu</label><span className="so">{tgChinhXac(duAn.catDau)}</span>
+            <label>Kết thúc</label><span className="so">{tgChinhXac(cuoi)}</span>
+            <label>Bản dựng dài</label><span className="so">{tgChinhXac(tongDai(giu))}</span>
+          </div>
+          <div className="hang" style={{ display: 'flex', gap: 6 }}>
+            <button className="nut nho" data-goi-y="Bỏ phần trước đầu phát (Q)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'truoc' })}>Bắt đầu từ đây</button>
+            <button className="nut nho" data-goi-y="Bỏ phần sau đầu phát (W)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'sau' })}>Kết thúc ở đây</button>
+          </div>
+          <h3 style={{ padding: '6px 0 0' }}>Cắt bỏ một đoạn giữa</h3>
+          <div className="hang" style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <button className="nut nho" onClick={() => datIo({ ...io, vao: t })} data-goi-y="Điểm vào (I)">Vào {io.vao !== null ? tgChinhXac(io.vao) : '—'}</button>
+            <button className="nut nho" onClick={() => datIo({ ...io, ra: t })} data-goi-y="Điểm ra (O)">Ra {io.ra !== null ? tgChinhXac(io.ra) : '—'}</button>
+          </div>
+          <button className="nut nguy nho" disabled={io.vao === null || io.ra === null} onClick={() => { thucHien({ loai: 'catBoDoan', a: io.vao!, b: io.ra! }); datIo({ vao: null, ra: null }); }}>{Icon.keo(13)} Cắt bỏ đoạn vào–ra (X)</button>
+          {duAn.catBo.length > 0 && (
+            <div className="ds-ban-xuat">
+              {duAn.catBo.map((c) => (
+                <div key={`${c.a}-${c.b}`} className="dong-ban">
+                  <span className="so">{tgChinhXac(c.a)} – {tgChinhXac(c.b)}</span>
+                  <button className="nut trong nho" onClick={() => thucHien({ loai: 'giuLaiDoan', a: c.a, b: c.b })}>Khôi phục</button>
+                </div>
+              ))}
+            </div>
+          )}
+          {duAn.doanCon.length > 0 && (
+            <>
+              <h3 style={{ padding: '6px 0 0' }}>Đoạn con đã lưu</h3>
+              <div className="ds-ban-xuat">
+                {duAn.doanCon.map((d) => (
+                  <div key={d.id} className="dong-ban">
+                    <span data-goi-y={d.ten}>{'★'.repeat(d.sao)}{d.sao ? ' ' : ''}{d.ten}</span>
+                    <small className="so goi-y">{tgChinhXac(d.a)}–{tgChinhXac(d.b)}</small>
+                    <button className="nut trong nho" data-goi-y="Bản dựng = đúng đoạn này" onClick={() => thucHien({ loai: 'dungDoanCon', id: d.id })}>Dùng</button>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+          <button className="nut trong nho" disabled={!duAn.catBo.length && !duAn.catDau && duAn.catCuoi === null} onClick={() => thucHien({ loai: 'datLaiCat' })}>{Icon.thuLai(13)} Dùng lại toàn bộ video</button>
+          <span className="goi-y">Video gốc không bao giờ bị sửa — cắt chỉ áp vào bản xuất. Kéo mép trắng của rãnh video trên timeline cũng cắt được đầu/cuối.</span>
+        </div>
+      </>
+    );
+  }
+
+  if (tab === 'khung') {
+    const x = duAn.xuat;
+    return (
+      <>
+        <h3>Khung hình xuất</h3>
+        <div className="khoi">
+          <div className="phan-doan" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+            {KHUNG.map(([k, ten, phu]) => (
+              <button key={k} aria-pressed={x.khung === k} onClick={() => thucHien({ loai: 'datKhung', khung: k })} style={{ justifyContent: 'space-between' }}>
+                <span>{ten}</span><small className="so" style={{ opacity: 0.7 }}>{phu}</small>
+              </button>
+            ))}
+          </div>
+          {x.khung !== 'goc' && (
+            <div className="thuoc-tinh" style={{ padding: 0 }}>
+              <label>Cách vừa</label>
+              <div className="phan-doan">
+                <button aria-pressed={x.cachVua === 'cat'} onClick={() => thucHien({ loai: 'datKhung', cachVua: 'cat' })}>Cắt cho đầy</button>
+                <button aria-pressed={x.cachVua === 'nen-mo'} onClick={() => thucHien({ loai: 'datKhung', cachVua: 'nen-mo' })}>Nền mờ</button>
+              </div>
+              {x.cachVua === 'cat' && (
+                <>
+                  <label>Trái ↔ phải</label>
+                  <div className="hang"><input type="range" min={0} max={100} value={Math.round(x.reX * 100)} onChange={(e) => thucHien({ loai: 'datKhung', reX: Number(e.target.value) / 100 }, 're-x')} aria-label="Vị trí cắt ngang" /><output>{Math.round(x.reX * 100)}%</output></div>
+                  <label>Trên ↔ dưới</label>
+                  <div className="hang"><input type="range" min={0} max={100} value={Math.round(x.reY * 100)} onChange={(e) => thucHien({ loai: 'datKhung', reY: Number(e.target.value) / 100 }, 're-y')} aria-label="Vị trí cắt dọc" /><output>{Math.round(x.reY * 100)}%</output></div>
+                </>
+              )}
+            </div>
+          )}
+          <span className="goi-y">Đổi khung không làm lệch chữ/logo: vị trí lớp tính theo khung ra. Tự dò khuôn mặt để giữ người trong khung (auto-reframe) sẽ có ở đợt sau.</span>
+        </div>
+      </>
+    );
+  }
+
+  if (tab === 'bia') {
+    const b = duAn.anhBia;
+    return (
+      <>
+        <h3>Ảnh bìa</h3>
+        <div className="khoi">
+          <div className="thuoc-tinh" style={{ padding: 0 }}>
+            <label>Nhúng ảnh bìa</label>
+            <div className="hang"><CongTac bat={b.bat} doi={(v) => thucHien({ loai: 'datAnhBia', bat: v })} nhan="Nhúng ảnh bìa" /></div>
+            <label>Khung hình</label><span className="so">{tgChinhXac(b.t)}</span>
+          </div>
+          <button className="nut nho" onClick={() => thucHien({ loai: 'datAnhBia', bat: true, t })}>{Icon.bia(13)} Lấy khung tại đầu phát</button>
+          <span className="goi-y">Ảnh bìa là khung hình này KÈM chữ/logo đang hiện, được nhúng vào mp4 (Finder, Photos hiện nó) và lưu thêm tệp .jpg cạnh bản xuất để đăng YouTube.</span>
+        </div>
+      </>
+    );
+  }
+
+  const sc = SAP_CO[tab];
+  return (
+    <>
+      <h3>{sc?.tieuDe ?? 'Sắp có'} <span className="the-sap-co">{sc?.dot ?? 'Đợt sau'}</span></h3>
+      <div className="khoi">
+        <span className="goi-y">Chỗ này đã chừa sẵn trong trình dựng. Sẽ có:</span>
+        <ul className="ds-sap-co">{sc?.ds.map((x) => <li key={x}>{x}</li>)}</ul>
+        <span className="goi-y">Mọi công cụ mới đều là LỆNH của trình dựng — hoàn tác được bằng ⌘Z, và trợ lý AI gọi được.</span>
+      </div>
+    </>
+  );
+}
+
+export function CongTac({ bat, doi, nhan }: { bat: boolean; doi: (b: boolean) => void; nhan: string }) {
+  return <button className="cong-tac" role="switch" aria-checked={bat} aria-label={nhan} onClick={() => doi(!bat)} />;
+}

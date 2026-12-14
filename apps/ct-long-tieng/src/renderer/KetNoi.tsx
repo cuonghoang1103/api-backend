@@ -19,7 +19,7 @@ export function KetNoi({ s }: { s: TrangThaiApp }) {
 
   return (
     <div className="ket-noi">
-      <div className="hop the">
+      <div className="hop-kn">
         <Robot size={92} vui />
         <h1>Kết nối CT Lồng Tiếng</h1>
         <p className="phu" style={{ margin: 0 }}>App dùng trạm lồng tiếng ở máy nhà qua trang web. Chỉ cần làm một lần.</p>

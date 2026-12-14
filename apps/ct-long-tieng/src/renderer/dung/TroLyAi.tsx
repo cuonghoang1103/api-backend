@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MO_TA_LENH, type Lenh } from '../../shared/lenh';
 import { Robot } from '../Hinh';
 import type { ThucHien } from './TrinhDung';
+import { datLuotGop } from './troLyCongCu';
 
 type Dong = { vai: 'nguoi' | 'ai' | 'buoc' | 'loi'; chu: string; chiTiet?: string };
 interface PhienChat { phien: string; daCo: boolean; dong: Dong[] }
@@ -15,7 +16,23 @@ const BO_NHO = new Map<string, PhienChat>();
 
 const TEN_CONG_CU: Record<string, string> = {
   doc_du_an: 'Đọc dự án', danh_sach_lenh: 'Xem danh sách lệnh', doc_phu_de: 'Đọc phụ đề', doc_kho: 'Xem kho', thuc_hien_lenh: 'Sửa',
+  danh_sach_video: 'Xem thư viện', doc_loi_video: 'Nghe lời nói', tao_phu_de: 'Chép lời (Whisper)', xem_khung: 'Nhìn khung hình',
+  cat_khoang_lang: 'Cắt khoảng lặng', cat_tu_dem: 'Cắt từ đệm', mo_xuat: 'Mở hộp xuất',
 };
+
+/** Chế độ: sửa theo lời (mặc định) · lên ý tưởng (kịch bản/hook/shot list, không sửa) · dựng nháp trọn từ một câu. */
+const CHE_DO = {
+  sua: { ten: 'Sửa', goiY: 'Ví dụ: chữ “HÀ NỘI” sau người ở giây 2–5, kiểu nảy từng từ', dau: '' },
+  'y-tuong': {
+    ten: 'Lên ý tưởng', goiY: 'Ví dụ: Reel 30 giây giải thích Docker cho người mới, quay ở bàn làm việc',
+    dau: '[CHẾ ĐỘ LÊN Ý TƯỞNG — chưa sửa bản dựng] Xem thư viện/khung/lời nếu liên quan, rồi đưa: 3 hook 3 giây đầu; kịch bản theo cảnh (lời + chữ trên màn hình); shot list (góc máy, khung dọc/ngang, ánh sáng, thời lượng); gợi ý buổi quay tới; phong cách dựng (nhịp cắt, chữ, nhạc, màu, chuyển cảnh). Ý người dùng: ',
+  },
+  'dung-nhap': {
+    ten: 'Dựng từ một câu', goiY: 'Ví dụ: Reel 30 s vui về buổi dạo phố, nhạc sôi động, chữ lớn, cắt theo nhịp',
+    dau: '[CHẾ ĐỘ DỰNG TỪ MỘT CÂU] Tự làm TRỌN bản nháp: xem danh_sach_video, đọc lời / xem khung để chọn đoạn hay, chọn khung xuất, cắt (chenDoan/catKhoangLang), chèn chữ & phụ đề, nhạc nền từ kho (nhỏ dưới giọng), chuyển cảnh, màu — rồi tóm tắt từng bước. Cả lượt là MỘT bước ⌘Z. Ý người dùng: ',
+  },
+} as const;
+type CheDo = keyof typeof CHE_DO;
 
 const GOI_Y = [
   'Thêm tiêu đề "MÙA ĐÔNG" kiểu điện ảnh ở 3 giây đầu, chữ hiện từng từ',
@@ -37,6 +54,7 @@ function moTaBuoc(ten: string, input: unknown): { chu: string; chiTiet?: string 
 }
 
 export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien }) {
+  const [cheDo, datCheDo] = useState<CheDo>(() => { const x = localStorage.getItem('ctlt-tro-ly-che-do'); return x && x in CHE_DO ? x as CheDo : 'sua'; });
   const [chat, datChat] = useState<PhienChat>(() => BO_NHO.get(mucId) ?? { phien: crypto.randomUUID(), daCo: false, dong: [] });
   const [o, datO] = useState('');
   const [dang, datDang] = useState(false);
@@ -73,10 +91,11 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     const c = cau.trim();
     if (!c || dang) return;
     datO('');
-    them({ vai: 'nguoi', chu: c });
+    them({ vai: 'nguoi', chu: cheDo === 'sua' ? c : `${CHE_DO[cheDo].ten}: ${c}` });
     datDang(true);
     const { phien, daCo } = chatRef.current;
-    const r = await window.ctlt.troLyHoi(c, phien, daCo, model || undefined);
+    datLuotGop(`ai-luot-${Date.now()}`);
+    const r = await window.ctlt.troLyHoi(CHE_DO[cheDo].dau + c, phien, daCo, model || undefined).finally(() => datLuotGop(null));
     datDang(false);
     if (r.chuaCo) { datCo({ co: false, viTri: null }); return; }
     if (!r.ok) them({ vai: 'loi', chu: r.loi ?? 'Không xong.' });
@@ -112,6 +131,9 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
         <span className="gian" />
         <button className="nut trong nho" disabled={dang || !chat.dong.length} onClick={moi}>Cuộc mới</button>
       </div>
+      <div className="phan-doan che-do-tro-ly" role="group" aria-label="Chế độ trợ lý">
+        {(Object.keys(CHE_DO) as CheDo[]).map((k) => <button key={k} aria-pressed={cheDo === k} onClick={() => { datCheDo(k); localStorage.setItem('ctlt-tro-ly-che-do', k); }}>{CHE_DO[k].ten}</button>)}
+      </div>
       <div className="dong-chat" ref={cuon}>
         {!chat.dong.length && (
           <div className="trong-rong" style={{ padding: '18px 8px' }}>
@@ -131,7 +153,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
       </div>
       <div className="o-chat">
         <textarea
-          className="o-nhap" rows={2} value={o} placeholder="Ví dụ: chữ “HÀ NỘI” sau người ở giây 2–5, kiểu nảy từng từ" aria-label="Lời nhắn cho trợ lý"
+          className="o-nhap" rows={2} value={o} placeholder={CHE_DO[cheDo].goiY} aria-label="Lời nhắn cho trợ lý"
           onChange={(e) => datO(e.target.value)}
           onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void gui(o); } }}
         />

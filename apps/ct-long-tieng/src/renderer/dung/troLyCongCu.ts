@@ -6,9 +6,15 @@ import type { CauTg, DuAn } from '../../shared/duAn';
 import type { MucKho } from '../../shared/kho';
 import { MO_TA_LENH, type Lenh } from '../../shared/lenh';
 import { tongDaiChuoi } from '../../shared/chuoi';
+import { docSrt } from '../../shared/srt';
 import type { ThucHien } from './TrinhDung';
 
+/** Mã gộp hoàn tác của LƯỢT trợ lý đang chạy: mọi lệnh trong một lượt = MỘT bước ⌘Z. */
+let luotGop: string | null = null;
+export const datLuotGop = (k: string | null): void => { luotGop = k; };
+
 export interface NguCanhTroLy {
+  mucId: string;
   duAn: DuAn;
   thucHien: ThucHien;
   cauVi: CauTg[];
@@ -83,7 +89,7 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
     case 'thuc_hien_lenh': {
       const ds = (Array.isArray(o.lenh) ? o.lenh : [o.lenh]).slice(0, 80);
       if (!ds.length || ds.some((l) => !l || typeof l !== 'object' || typeof (l as { loai?: unknown }).loai !== 'string')) return { loi: 'Mỗi lệnh phải là đối tượng có "loai".' };
-      const gop = `ai-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const gop = luotGop ?? `ai-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const ra = ds.map((l) => {
         if (!((l as Lenh).loai in MO_TA_LENH)) return { loai: (l as Lenh).loai, loi: 'Không có lệnh này.' };
         const truoc = JSON.stringify(n.duAn);
@@ -93,6 +99,59 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       });
       return { ketQua: ra };
     }
+    case 'danh_sach_video': {
+      const ds = await window.ctlt.thuVien();
+      return {
+        ketQua: ds.slice(0, 200).map((m) => ({
+          nguon: m.id === n.mucId ? '' : m.id, ten: m.tieuDe, thoiLuong: m.thoiLuong, ngay: m.ngay, loai: m.loai ?? 'long-tieng',
+          coLoi: m.coPhuDeVi || m.coPhuDeGoc, ...(m.id === n.mucId ? { laVideoChinh: true } : {}),
+        })),
+      };
+    }
+    case 'doc_loi_video': {
+      const nguon = typeof o.nguon === 'string' ? o.nguon : '';
+      const ma = nguon || n.mucId;
+      const tu = typeof o.tu === 'number' ? o.tu : 0;
+      const den = typeof o.den === 'number' ? o.den : Infinity;
+      const srt = (await window.ctlt.docPhuDe(ma, 'vi')) ?? (await window.ctlt.docPhuDe(ma, 'goc'));
+      if (!srt) return { ketQua: `Video "${nguon || 'chính'}" chưa có bản chép lời — gọi tao_phu_de { nguon } rồi đợi ~1 phút.` };
+      return { ketQua: docSrt(srt).filter((c) => c.ketThuc > tu && c.batDau < den).slice(0, 500).map((c) => ({ a: tron(c.batDau), b: tron(c.ketThuc), chu: c.chu })) };
+    }
+    case 'tao_phu_de': {
+      const nguon = typeof o.nguon === 'string' ? o.nguon : '';
+      const r = await window.ctlt.taoPhuDe(nguon || n.mucId, o.ngonNgu === 'en' || o.ngonNgu === 'zh' || o.ngonNgu === 'auto' ? o.ngonNgu : 'vi');
+      return r.ok ? { ketQua: 'Đã bắt đầu chép lời bằng Whisper trên máy (khoảng 1/10 độ dài video). Gọi doc_loi_video sau đó.' } : { loi: r.loi ?? 'Không chạy được.' };
+    }
+    case 'xem_khung': {
+      // Khung THẬT của bản dựng (màu + hiệu ứng + chuyển cảnh, chưa có chữ/sticker) — hoặc khung nguồn của một video thư viện.
+      const ds = (Array.isArray(o.t) ? o.t : [o.t]).filter((x): x is number => typeof x === 'number' && Number.isFinite(x)).slice(0, 6);
+      if (!ds.length) return { loi: 'Cần t: số giây hoặc mảng (tối đa 6).' };
+      const nguon = typeof o.nguon === 'string' ? o.nguon : null;
+      const anh: Array<{ t: number; url: string }> = [];
+      for (const t of ds) {
+        const duAn = nguon === null ? n.duAn : { ...n.duAn, chuoi: [{ id: 'xk', nguon, a: Math.max(0, t), b: Math.max(0, t) + 1, amLuong: 1, tat: false }], lop: [], videoPhu: [] };
+        const r = await window.ctlt.khungMau(n.mucId, duAn as DuAn, nguon === null ? t : 0.05, 'mau');
+        if (r.ok && r.url) anh.push({ t, url: r.url });
+      }
+      if (!anh.length) return { loi: 'Không lấy được khung nào.' };
+      return { ketQua: `${anh.length} khung ${nguon === null ? 'của bản dựng (giây dựng)' : `của nguồn "${nguon || 'video chính'}" (giây nguồn)`}: ${anh.map((x) => tron(x.t)).join(', ')}. Chữ/sticker không có trong ảnh.`, anh: anh.map((x) => x.url) } as { ketQua: unknown };
+    }
+    case 'cat_khoang_lang':
+    case 'cat_tu_dem': {
+      const ds = [...new Set(n.duAn.chuoi.map((c) => c.nguon))];
+      const ban = n.duAn.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi';
+      const r = ten === 'cat_tu_dem'
+        ? await window.ctlt.tuDem(n.mucId, ban, ds)
+        : await window.ctlt.khoangLang(n.mucId, ban, ds, typeof o.nguong === 'number' ? o.nguong : -35, typeof o.toiThieu === 'number' ? o.toiThieu : 0.8);
+      if (!r.ok || !r.khoang) return { loi: r.loi ?? 'Không dò được.' };
+      if (!r.khoang.length) return { ketQua: ten === 'cat_tu_dem' && (r as { thieu?: string[] }).thieu?.length ? 'Chưa có mốc từng từ — gọi tao_phu_de cho các nguồn này trước.' : 'Không có chỗ nào để cắt.' };
+      const truoc = tongDaiChuoi(n.duAn.chuoi);
+      const x = n.thucHien({ loai: 'catKhoangLang', khoang: r.khoang, dem: ten === 'cat_tu_dem' ? 0.03 : 0.15 }, luotGop ?? `ai-${Date.now()}`);
+      return x.loi ? { loi: x.loi } : { ketQua: `Đã cắt ${r.khoang.length} chỗ, bản dựng ${tron(truoc)} → ${tron(tongDaiChuoi(x.duAn.chuoi))} giây.` };
+    }
+    case 'mo_xuat':
+      window.dispatchEvent(new CustomEvent('ctlt-mo-xuat'));
+      return { ketQua: 'Đã mở hộp Xuất video — người dùng chọn chất lượng và bấm Xuất (app không tự ghi tệp thay người dùng).' };
     default:
       return { loi: `Không có công cụ ${ten}.` };
   }

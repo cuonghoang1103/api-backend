@@ -424,7 +424,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   // Trợ lý AI: phục vụ công cụ MCP bằng ngữ cảnh mới nhất (dự án đọc thẳng từ lịch sử ⇒ thấy ngay lệnh vừa chạy).
   const { kho: khoTroLy } = useKho();
   const nguCanhTroLy = useRef<() => NguCanhTroLy | null>(() => null);
-  nguCanhTroLy.current = () => (lsRef.current ? { get duAn() { return lsRef.current!.hienTai; }, thucHien, cauVi, kho: khoTroLy?.muc ?? [], t, tenNguon } : null);
+  useEffect(() => { const f = () => { video.current?.pause(); datMoXuat(true); }; window.addEventListener('ctlt-mo-xuat', f); return () => window.removeEventListener('ctlt-mo-xuat', f); }, []);
+  nguCanhTroLy.current = () => (lsRef.current ? { mucId, get duAn() { return lsRef.current!.hienTai; }, thucHien, cauVi, kho: khoTroLy?.muc ?? [], t, tenNguon } : null);
   useEffect(() => window.ctlt.onTroLyGoi(async (ten, ts) => {
     const n = nguCanhTroLy.current();
     return n ? xuLyCongCuTroLy(ten, ts, n) : { loi: 'Dự án chưa nạp xong.' };

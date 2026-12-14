@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { duAnMoi } from '../../shared/duAn';
 import { lichSuMoi, thucHienLenh, type Lenh } from '../../shared/lenh';
-import { xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { datLuotGop, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
 
 function nguCanh() {
   let ls = lichSuMoi({ ...duAnMoi(), chuoi: [{ id: 'c1', nguon: '', a: 0, b: 10, amLuong: 1, tat: false }] } as never);
   const n: NguCanhTroLy = {
+    mucId: 'm',
     get duAn() { return ls.hienTai; },
     thucHien: (l: Lenh, gop?: string | null) => { const r = thucHienLenh(ls, l, 10, gop ?? null, 1000); ls = r.ls; return r.kq; },
     cauVi: [{ batDau: 1, ketThuc: 2.5, chu: 'xin chào' }],
@@ -38,5 +39,15 @@ describe('công cụ Trợ lý AI', () => {
     expect((ls().hienTai.lop[0] as { chuDong?: { kieu: string } }).chuDong?.kieu).toBe('tung-tu');
     const r2 = await xuLyCongCuTroLy('thuc_hien_lenh', { lenh: { loai: 'suaLop', id, thayDoi: {} } }, n);
     expect(r2.ketQua).toMatchObject([{ ok: true, canhBao: expect.any(String) }]);
+  });
+  it('một LƯỢT trợ lý (nhiều lần gọi công cụ) = MỘT bước ⌘Z', async () => {
+    const { n, ls } = nguCanh();
+    datLuotGop('ai-luot-1');
+    await xuLyCongCuTroLy('thuc_hien_lenh', { lenh: { loai: 'themChu', noiDung: 'A', batDau: 0, ketThuc: 2 } }, n);
+    await xuLyCongCuTroLy('thuc_hien_lenh', { lenh: { loai: 'themChu', noiDung: 'B', batDau: 2, ketThuc: 4 } }, n);
+    await xuLyCongCuTroLy('thuc_hien_lenh', { lenh: { loai: 'datMau', thayDoi: { hat: 0.2 } } }, n);
+    datLuotGop(null);
+    expect(ls().hienTai.lop).toHaveLength(2);
+    expect(ls().truoc).toHaveLength(1);
   });
 });

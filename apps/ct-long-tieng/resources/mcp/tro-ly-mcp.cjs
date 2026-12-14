@@ -42,6 +42,41 @@ const CONG_CU = [
     description: 'Liệt kê tài nguyên trong kho studio có thể dùng (font, nhạc, LUT, lớp phủ, sticker, chuyển cảnh…). loai = font | nhac | lut | lop-phu | sticker | sfx | chuyen-canh (bỏ trống = tóm tắt).',
     inputSchema: { type: 'object', properties: { loai: { type: 'string' } }, additionalProperties: false },
   },
+  {
+    name: 'danh_sach_video',
+    description: 'Liệt kê video trong thư viện của người dùng (nguon = mã dùng trong lệnh chenDoan/themVideoPhu; "" = video chính đang dựng), độ dài, đã có bản chép lời chưa. Dùng để chọn clip / B-roll.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  },
+  {
+    name: 'doc_loi_video',
+    description: 'Bản chép lời (Whisper) của MỘT video nguồn theo GIÂY NGUỒN: [{a, b, chu}]. nguon = mã từ danh_sach_video ("" = video chính). tu/den để lọc. Dùng để chọn đoạn hay, hook, cắt theo câu.',
+    inputSchema: { type: 'object', properties: { nguon: { type: 'string' }, tu: { type: 'number' }, den: { type: 'number' } }, additionalProperties: false },
+  },
+  {
+    name: 'tao_phu_de',
+    description: 'Chép lời một video nguồn bằng Whisper chạy trên máy (chạy nền ~1/10 độ dài). Sau đó đọc bằng doc_loi_video; cũng tạo mốc từng từ cho cat_tu_dem.',
+    inputSchema: { type: 'object', properties: { nguon: { type: 'string' }, ngonNgu: { type: 'string', enum: ['vi', 'en', 'zh', 'auto'] } }, additionalProperties: false },
+  },
+  {
+    name: 'xem_khung',
+    description: 'NHÌN video: trả ảnh khung hình. Không có nguon ⇒ khung THẬT của bản dựng tại giây dựng t (đã áp màu/hiệu ứng/chuyển cảnh, chưa có chữ/sticker). Có nguon ⇒ khung của video nguồn đó tại giây nguồn t. t = số hoặc mảng ≤ 6.',
+    inputSchema: { type: 'object', properties: { t: { anyOf: [{ type: 'number' }, { type: 'array', items: { type: 'number' } }] }, nguon: { type: 'string' } }, required: ['t'], additionalProperties: false },
+  },
+  {
+    name: 'cat_khoang_lang',
+    description: 'Dò và cắt khoảng lặng trong mọi clip của bản dựng (giữ 0,15 s mỗi đầu). nguong dB (mặc định −35), toiThieu giây (mặc định 0,8).',
+    inputSchema: { type: 'object', properties: { nguong: { type: 'number' }, toiThieu: { type: 'number' } }, additionalProperties: false },
+  },
+  {
+    name: 'cat_tu_dem',
+    description: 'Cắt từ đệm (ờ, à, ừm, um…) và chỗ ậm ừ. Cần mốc từng từ — chạy tao_phu_de cho nguồn trước.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  },
+  {
+    name: 'mo_xuat',
+    description: 'Mở hộp Xuất video để người dùng bấm xuất (app không tự ghi tệp thay người dùng).',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  },
 ];
 
 function goiApp(ten, thamSo) {
@@ -74,7 +109,13 @@ async function xuLy(m) {
     if (!CONG_CU.some((c) => c.name === ten)) return { content: [{ type: 'text', text: `Không có công cụ ${ten}.` }], isError: true };
     const kq = await goiApp(ten, (m.params && m.params.arguments) || {});
     const text = typeof kq.ketQua === 'string' ? kq.ketQua : JSON.stringify(kq.ketQua ?? kq, null, 0);
-    return { content: [{ type: 'text', text: (kq.loi ? `LỖI: ${kq.loi}` : text).slice(0, 60000) }], isError: !!kq.loi };
+    const content = [{ type: 'text', text: (kq.loi ? `LỖI: ${kq.loi}` : text).slice(0, 60000) }];
+    // Ảnh khung hình (data URL) ⇒ khối image để mô hình NHÌN được.
+    for (const u of Array.isArray(kq.anh) ? kq.anh.slice(0, 6) : []) {
+      const m = /^data:(image\/(?:jpeg|png|webp));base64,(.+)$/.exec(String(u));
+      if (m) content.push({ type: 'image', mimeType: m[1], data: m[2] });
+    }
+    return { content, isError: !!kq.loi };
   }
   throw Object.assign(new Error(`Không hỗ trợ ${m.method}`), { code: -32601 });
 }

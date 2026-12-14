@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { vietSrt } from '../shared/duAn';
-import { chiaCauPhuDe, docKhoangLang } from '../shared/lamSachTieng';
+import { chiaCauPhuDe, docKhoangLang, timTuDem, type TuNoi } from '../shared/lamSachTieng';
 import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
 import { chayFfmpeg, doTep, layFfmpeg } from './doVideo';
 
@@ -28,9 +28,10 @@ import mlx_whisper
 tep, mo_hinh, ngon_ngu = sys.argv[1], sys.argv[2], sys.argv[3]
 am = np.fromfile(tep, dtype=np.float32)
 kq = mlx_whisper.transcribe(am, path_or_hf_repo=mo_hinh, language=None if ngon_ngu == 'auto' else ngon_ngu,
-                            verbose=False, condition_on_previous_text=False, no_speech_threshold=0.6)
+                            verbose=False, condition_on_previous_text=False, no_speech_threshold=0.6, word_timestamps=True)
 print('@@KQ@@' + json.dumps({'language': kq.get('language'),
-      'segments': [{'start': s['start'], 'end': s['end'], 'text': s['text']} for s in kq.get('segments', [])]}, ensure_ascii=False))
+      'segments': [{'start': s['start'], 'end': s['end'], 'text': s['text']} for s in kq.get('segments', [])],
+      'words': [{'a': w['start'], 'b': w['end'], 'w': w['word']} for s in kq.get('segments', []) for w in s.get('words', [])]}, ensure_ascii=False))
 `;
 
 const dangLam = new Set<string>();
@@ -70,7 +71,7 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       if (r0.ma !== 0 || !fs.existsSync(raw)) throw new Error('Video không có tiếng để nghe.');
       const kb = path.join(tam, 'phu_de.py');
       await fsp.writeFile(kb, KICH_BAN);
-      const ketQua = await new Promise<{ language: string | null; segments: Array<{ start: number; end: number; text: string }> }>((resolve, reject) => {
+      const ketQua = await new Promise<{ language: string | null; segments: Array<{ start: number; end: number; text: string }>; words?: TuNoi[] }>((resolve, reject) => {
         const proc = spawn(pyVenv(), [kb, raw, MO_HINH_WHISPER, ngonNgu], {
           windowsHide: true,
           env: { ...process.env, HF_HOME: path.join(thuMucPy(), 'hf'), HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
@@ -112,6 +113,8 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       const dich = `${goc}.${ma === 'vi' ? 'vi' : ma}.srt`;
       if (fs.existsSync(dich)) await fsp.copyFile(dich, `${dich}.bak`);
       await fsp.writeFile(dich, vietSrt(cau));
+      // Mốc từng từ (cắt từ đệm, phụ đề từng từ) — cạnh phụ đề, cùng mã ngôn ngữ.
+      if (ketQua.words?.length) await fsp.writeFile(dich.replace(/\.srt$/, '.tu.json'), JSON.stringify(ketQua.words.map((w) => ({ a: +w.a.toFixed(3), b: +w.b.toFixed(3), w: w.w }))));
       datViec({ ...v, giai: 'xong', phanTram: 100, chiTiet: `${cau.length} câu (${ma === 'vi' ? 'tiếng Việt' : ma}) ⇒ ${path.basename(dich)}` });
       xong();
     } catch (e) {
@@ -122,4 +125,21 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
     }
   });
   return { ok: true };
+}
+
+/**
+ * Chỗ ngập ngừng của tệp `p` (giây nguồn): đọc mốc từng từ `<tên>.*.tu.json` (do phụ đề tự động ghi) + dò chỗ im ngắn.
+ * `null` = chưa có mốc từ (phải chạy Phụ đề tự động trước).
+ */
+export async function tuDemCua(p: string): Promise<Array<{ a: number; b: number; ly: 'tu' | 'ngap' }> | null> {
+  const goc = path.basename(p).replace(/\.[^./\\]+$/, '');
+  const thuMuc = path.dirname(p);
+  const ds = (await fsp.readdir(thuMuc).catch(() => [] as string[])).filter((f) => f.startsWith(`${goc}.`) && f.endsWith('.tu.json'));
+  if (!ds.length) return null;
+  ds.sort((x, y) => (x.endsWith('.vi.tu.json') ? -1 : 0) - (y.endsWith('.vi.tu.json') ? -1 : 0));
+  let tu: TuNoi[] = [];
+  try { tu = (JSON.parse(await fsp.readFile(path.join(thuMuc, ds[0]), 'utf8')) as TuNoi[]).filter((x) => typeof x.a === 'number' && typeof x.b === 'number' && typeof x.w === 'string'); } catch { return null; }
+  // Đoạn nhỏ hơn mức tiếng nói (−30 dB, từ 0,08 s): thở / đuôi từ / nền — phần còn lại là tiếng to.
+  const r = await chayFfmpeg(['-hide_banner', '-nostdin', '-i', p, '-vn', '-af', 'silencedetect=noise=-30dB:d=0.08', '-f', 'null', '-'], 900_000);
+  return timTuDem(tu, docKhoangLang(r.loi ?? '', (await doTep(p)).thoiLuong));
 }

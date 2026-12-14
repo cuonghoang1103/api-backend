@@ -483,6 +483,19 @@ function LamSachTieng({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn; thucHie
     const x = thucHien({ loai: 'catKhoangLang', khoang: r.khoang, dem: 0.15 });
     if (!x.loi) baoToast(`Đã cắt ${r.khoang.length} khoảng lặng, bớt ${(truoc - tongDai(x.duAn)).toFixed(1)} giây — ⌘Z để hoàn tác.`);
   };
+  const [dangDem, datDangDem] = useState(false);
+  const catDem = async () => {
+    datDangDem(true);
+    const ds = [...new Set(duAn.chuoi.map((c) => c.nguon))];
+    const r = await window.ctlt.tuDem(mucId, am.ranh === 'viGoc' ? 'viGoc' : 'vi', ds);
+    datDangDem(false);
+    if (!r.ok || !r.khoang) { baoToast(r.loi ?? 'Không dò được từ đệm.'); return; }
+    if (!r.khoang.length) { baoToast(r.thieu?.length ? 'Chưa có mốc từng từ — chạy "Phụ đề tự động" (Whisper) cho video này trước.' : 'Không thấy từ đệm / chỗ ậm ừ nào.'); return; }
+    const truoc = tongDai(duAn);
+    const x = thucHien({ loai: 'catKhoangLang', khoang: r.khoang, dem: 0.03 });
+    const nTu = r.khoang.filter((k) => k.ly === 'tu').length;
+    if (!x.loi) baoToast(`Đã cắt ${nTu} từ đệm + ${r.khoang.length - nTu} chỗ ậm ừ, bớt ${(truoc - tongDai(x.duAn)).toFixed(1)} giây — ⌘Z để hoàn tác.${r.thieu?.length ? ` (${r.thieu.length} nguồn chưa có mốc từ.)` : ''}`);
+  };
   return (
     <>
       <h3>Làm sạch tiếng</h3>
@@ -499,7 +512,10 @@ function LamSachTieng({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn; thucHie
         <label>Im từ</label>
         <div className="phan-doan">{[0.5, 0.8, 1.2].map((n) => <button key={n} aria-pressed={toiThieu === n} onClick={() => datToiThieu(n)}>{String(n).replace('.', ',')} s</button>)}</div>
       </div>
-      <button className="nut nho" disabled={dang || am.ranh === 'tat'} onClick={() => void catLang()}>{dang ? 'Đang dò khoảng lặng…' : 'Cắt khoảng lặng'}</button>
+      <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+        <button className="nut nho" disabled={dang || am.ranh === 'tat'} onClick={() => void catLang()}>{dang ? 'Đang dò khoảng lặng…' : 'Cắt khoảng lặng'}</button>
+        <button className="nut nho" disabled={dangDem || am.ranh === 'tat'} onClick={() => void catDem()} data-goi-y="Cắt ờ, à, ừm, um… và chỗ ậm ừ Whisper bỏ qua — cần chạy Phụ đề tự động trước">{dangDem ? 'Đang dò từ đệm…' : 'Cắt từ đệm (ờ, à…)'}</button>
+      </div>
     </>
   );
 }

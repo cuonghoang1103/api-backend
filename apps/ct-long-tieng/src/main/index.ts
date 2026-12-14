@@ -29,7 +29,7 @@ import * as dung from './trinhDung';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docKho, tepTrongKho } from './khoStudio';
 import { nhipCuaTep } from './nhip';
-import { khoangLangCua, taoPhuDe } from './phuDeTuDong';
+import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
@@ -387,6 +387,26 @@ function dangKyIpc(): void {
       } catch (e) { return { ok: false, loi: (e as Error).message }; }
     }
     return { ok: true, khoang };
+  });
+  xuLy(KENH.tuDem, async (id: unknown, ban: unknown, ds: unknown) => {
+    const m = kiemMucId(id);
+    if (!m || !Array.isArray(ds)) return { ok: false, loi: 'Tham số không hợp lệ.' };
+    const khoang: Array<{ nguon: string; a: number; b: number; ly: 'tu' | 'ngap' }> = [];
+    const thieu: string[] = [];
+    for (const n of ds.slice(0, 50)) {
+      if (typeof n !== 'string') continue;
+      const mm = n === '' ? m : kiemMucId(n);
+      if (!mm) continue;
+      const b = n === '' && ban === 'viGoc' ? 'viGoc' : 'vi';
+      const p = await tepVideoCua(hang.thuMucKetQua, mm, b) ?? await tepVideoCua(hang.thuMucKetQua, mm, b === 'vi' ? 'viGoc' : 'vi');
+      if (!p) continue;
+      try {
+        const r = await tuDemCua(p);
+        if (!r) { thieu.push(mm); continue; }
+        for (const k of r) khoang.push({ nguon: n, ...k });
+      } catch (e) { return { ok: false, loi: (e as Error).message }; }
+    }
+    return { ok: true, khoang, thieu };
   });
   xuLy(KENH.theoDoi, async (id: unknown, ng: unknown, ban: unknown, a: unknown, b: unknown, cd: unknown, vung: unknown) => {
     const m = kiemMucId(id);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chiaCauPhuDe, docKhoangLang } from './lamSachTieng';
+import { chiaCauPhuDe, docKhoangLang, laTuDem, timTuDem } from './lamSachTieng';
 
 describe('docKhoangLang', () => {
   it('ghép start/end, khoảng mở ở cuối đóng bằng thời lượng', () => {
@@ -25,5 +25,34 @@ describe('chiaCauPhuDe', () => {
     expect(r[2].chu.startsWith('sau đó')).toBe(true);
     expect(r[1].ketThuc).toBeCloseTo(r[2].batDau, 3);
     expect(r[2].ketThuc).toBe(10);
+  });
+});
+
+describe('timTuDem', () => {
+  it('nhận từ đệm Việt/Anh, không nhận từ thường', () => {
+    for (const w of [' Ờ,', 'à...', 'ừm', 'Um', 'uh', 'hmm', ' ờm,', ' ở,']) expect(laTuDem(w)).toBe(true);
+    for (const w of ['anh', ' ở', 'ạ', 'ừ thì', 'em']) expect(laTuDem(w)).toBe(false);
+  });
+  it('cắt từ đệm + khoảng hở CÓ tiếng (Whisper bỏ qua ậm ừ), bỏ khoảng hở im', () => {
+    const tu = [
+      { a: 0, b: 0.4, w: 'Xin' }, { a: 0.4, b: 0.8, w: 'chào' },
+      { a: 0.9, b: 1.3, w: 'ờ,' },
+      { a: 1.35, b: 1.7, w: 'hôm' }, // hở 1.7 → 2.6 có tiếng (không im) ⇒ ngập
+      { a: 2.6, b: 3, w: 'nay' }, // hở 3 → 4 nhưng im cả ⇒ không cắt (để cắt khoảng lặng lo)
+      { a: 4, b: 4.4, w: 'học' },
+    ];
+    expect(timTuDem(tu, [{ a: 3, b: 4 }])).toEqual([
+      { a: 0.9, b: 1.3, ly: 'tu' },
+      { a: 1.85, b: 2.5, ly: 'ngap' },
+    ]);
+  });
+  it('từ đệm sát khoảng hở ⇒ gộp một đoạn', () => {
+    const tu = [{ a: 0, b: 0.5, w: 'một' }, { a: 0.5, b: 0.9, w: 'ừm' }, { a: 1.5, b: 2, w: 'hai' }];
+    expect(timTuDem(tu, [])).toEqual([{ a: 0.5, b: 1.4, ly: 'tu' }]);
+  });
+  it('khoảng hở chỉ có đuôi từ / hơi thở (nhỏ hơn mức nói) ⇒ KHÔNG cắt', () => {
+    // Đo thật 15/12: "Docker," Whisper ghi tới 0,3 nhưng tiếng thật kéo tới 0,5; 0,5–0,8 chỉ còn −43 dB.
+    const tu = [{ a: 0, b: 0.3, w: 'Docker,' }, { a: 0.82, b: 1, w: 'công' }];
+    expect(timTuDem(tu, [{ a: 0.3, b: 0.4 }, { a: 0.5, b: 0.8 }])).toEqual([]);
   });
 });

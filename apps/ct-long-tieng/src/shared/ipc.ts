@@ -71,6 +71,7 @@ export const KENH = {
   congCuDoi: 'ctlt:cong-cu-doi',
   tachNhac: 'ctlt:tach-nhac',
   khoangLang: 'ctlt:khoang-lang',
+  tuDem: 'ctlt:tu-dem',
   khungMau: 'ctlt:khung-mau',
   theoDoi: 'ctlt:theo-doi',
   bamLop: 'ctlt:bam-lop',
@@ -294,6 +295,8 @@ export interface CtltApi {
   tachNhac(mucId: string, ban: 'vi' | 'viGoc'): Promise<KetQuaThaoTac>;
   /** Dò khoảng lặng của các nguồn clip ('' = video chính của `mucId`, bản `ban`) — giây nguồn. */
   khoangLang(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[], nguong: number, toiThieu: number): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number }> }>;
+  /** Từ đệm (ờ, à…) + chỗ ậm ừ — cần mốc từng từ của Phụ đề tự động; `thieu` = nguồn chưa có mốc từ. */
+  tuDem(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[]): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number; ly: 'tu' | 'ngap' }>; thieu?: string[] }>;
   /** Vision trên máy: theo mặt/người (`mat`, reframe) hoặc bám một vùng (`bam`) trong khúc [a, b] giây nguồn. */
   theoDoi(mucId: string, nguon: string, ban: 'vi' | 'viGoc', a: number, b: number, cheDo: 'mat' | 'bam', vung?: [number, number, number, number]): Promise<{ ok: boolean; loi?: string; mau?: Array<{ t: number; r: [number, number, number, number] | null; c?: number }> }>;
  /** Trợ lý AI: `claude` CÓ SẴN trên máy (tài khoản của người dùng), chỉ dùng công cụ MCP của trình dựng. */

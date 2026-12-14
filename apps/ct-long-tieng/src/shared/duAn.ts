@@ -47,6 +47,44 @@ interface LopGoc {
   hoatHinh?: HoatHinh;
   /** Nằm SAU người trong video (tách người trên máy) — chữ sau chủ thể. */
   sauNguoi?: boolean;
+  /** Mặt nạ hình (trong hộp của lớp) + mềm viền. */
+  matNa?: MatNa;
+  /** Chế độ hoà trộn với video bên dưới (mặc định thường). */
+  hoaTron?: HoaTron;
+}
+
+export type HinhMatNa = 'tron' | 'chu-nhat' | 'ngang' | 'doc';
+export interface MatNa {
+  hinh: HinhMatNa;
+  /** Mềm viền 0..1 (tỉ lệ cạnh ngắn của hộp). */
+  mem: number;
+  /** Đảo: giữ phần NGOÀI hình. */
+  dao: boolean;
+  /** Cỡ hình so với hộp lớp: 0.1..2. */
+  co: number;
+}
+export const TEN_MAT_NA: Record<HinhMatNa, string> = { tron: 'Tròn / elip', 'chu-nhat': 'Chữ nhật bo', ngang: 'Dải ngang', doc: 'Dải dọc' };
+
+export type HoaTron = 'screen' | 'multiply' | 'overlay' | 'soft-light' | 'lighten' | 'darken' | 'add' | 'difference' | 'color-dodge';
+/** Tên hiển thị + tên ở ffmpeg (blend all_mode) + CSS mix-blend-mode / canvas composite. */
+export const HOA_TRON: Record<HoaTron, { ten: string; ff: string; css: string }> = {
+  screen: { ten: 'Sáng lên (screen)', ff: 'screen', css: 'screen' },
+  add: { ten: 'Cộng sáng (add)', ff: 'addition', css: 'plus-lighter' },
+  lighten: { ten: 'Lấy sáng hơn', ff: 'lighten', css: 'lighten' },
+  'color-dodge': { ten: 'Rực màu (dodge)', ff: 'dodge', css: 'color-dodge' },
+  overlay: { ten: 'Chồng (overlay)', ff: 'overlay', css: 'overlay' },
+  'soft-light': { ten: 'Ánh dịu (soft light)', ff: 'softlight', css: 'soft-light' },
+  multiply: { ten: 'Nhân tối (multiply)', ff: 'multiply', css: 'multiply' },
+  darken: { ten: 'Lấy tối hơn', ff: 'darken', css: 'darken' },
+  difference: { ten: 'Hiệu (difference)', ff: 'difference', css: 'difference' },
+};
+
+export function chuanHoaMatNa(v: unknown): MatNa | undefined {
+  if (!v || typeof v !== 'object') return undefined;
+  const o = v as Record<string, unknown>;
+  if (!(typeof o.hinh === 'string' && o.hinh in TEN_MAT_NA)) return undefined;
+  const so2 = (x: unknown, md: number, a: number, b: number) => (typeof x === 'number' && Number.isFinite(x) ? Math.min(b, Math.max(a, x)) : md);
+  return { hinh: o.hinh as HinhMatNa, mem: so2(o.mem, 0.2, 0, 1), dao: o.dao === true, co: so2(o.co, 1, 0.1, 2) };
 }
 
 export interface LopChu extends LopGoc {
@@ -329,6 +367,9 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
   const hh = chuanHoaHoatHinh(o.hoatHinh);
   if (hh) goc.hoatHinh = hh;
   if (o.sauNguoi === true) goc.sauNguoi = true;
+  const mn = chuanHoaMatNa(o.matNa);
+  if (mn) goc.matNa = mn;
+  if (typeof o.hoaTron === 'string' && o.hoaTron in HOA_TRON) goc.hoaTron = o.hoaTron as HoaTron;
   const nen = (typeof o.nen === 'object' && o.nen ? o.nen : {}) as Record<string, unknown>;
   const vien = (typeof o.vien === 'object' && o.vien ? o.vien : {}) as Record<string, unknown>;
   switch (o.loai) {

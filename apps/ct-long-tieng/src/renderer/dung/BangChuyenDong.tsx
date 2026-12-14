@@ -2,7 +2,7 @@
  * Thuộc tính chuyển động của lớp: vào / ra dựng sẵn, khung hoá (keyframe) có đường cong, chữ động từng từ,
  * phát sáng / chữ khối 3D / nghiêng phối cảnh, đặt sau người. Mọi thay đổi là LỆNH (⌘Z được).
  */
-import type { DuAn, Lop } from '../../shared/duAn';
+import { HOA_TRON, TEN_MAT_NA, type DuAn, type HinhMatNa, type HoaTron, type Lop } from '../../shared/duAn';
 import { TEN_CHU_DONG, TEN_EM, TEN_VAO, tachTu, type Em, type KieuChuDong, type KieuVao } from '../../shared/hoatHinh';
 import { useState } from 'react';
 import type { ThucHien } from './TrinhDung';
@@ -101,6 +101,34 @@ export function ChuyenDongLop({ duAn, lop, t, thucHien, mucId }: { duAn: DuAn; l
           <input type="checkbox" checked={!!lop.sauNguoi} aria-label="Đặt lớp sau người" onChange={(e) => sua({ sauNguoi: e.target.checked })} />
           <span className="goi-y">Chữ nằm sau người trong video (tách người trên máy khi xuất).</span>
         </div>
+
+        <label>Hoà trộn</label>
+        <select className="o-nhap" value={lop.hoaTron ?? ''} aria-label="Chế độ hoà trộn" onChange={(e) => sua({ hoaTron: (e.target.value || null) as HoaTron | null })}>
+          <option value="">Thường</option>
+          {(Object.keys(HOA_TRON) as HoaTron[]).map((k) => <option key={k} value={k}>{HOA_TRON[k].ten}</option>)}
+        </select>
+        <label>Mặt nạ</label>
+        <div className="hang" style={{ gap: 6 }}>
+          <select className="o-nhap" value={lop.matNa?.hinh ?? ''} aria-label="Hình mặt nạ" onChange={(e) => sua({ matNa: e.target.value ? { hinh: e.target.value as HinhMatNa, mem: lop.matNa?.mem ?? 0.3, dao: lop.matNa?.dao ?? false, co: lop.matNa?.co ?? 1 } : null })}>
+            <option value="">Không</option>
+            {(Object.keys(TEN_MAT_NA) as HinhMatNa[]).map((k) => <option key={k} value={k}>{TEN_MAT_NA[k]}</option>)}
+          </select>
+          {lop.matNa && <label className="hang" style={{ gap: 4 }}><input type="checkbox" checked={lop.matNa.dao} aria-label="Đảo mặt nạ" onChange={(e) => sua({ matNa: { dao: e.target.checked } })} />Đảo</label>}
+        </div>
+        {lop.matNa && (
+          <>
+            <label>Mềm viền</label>
+            <div className="hang">
+              <input type="range" min={0} max={1} step={0.01} value={lop.matNa.mem} aria-label="Mềm viền mặt nạ" onChange={(e) => sua({ matNa: { mem: Number(e.target.value) } }, `mnm-${lop.id}`)} />
+              <output>{Math.round(lop.matNa.mem * 100)}%</output>
+            </div>
+            <label>Cỡ mặt nạ</label>
+            <div className="hang">
+              <input type="range" min={0.1} max={2} step={0.01} value={lop.matNa.co} aria-label="Cỡ mặt nạ" onChange={(e) => sua({ matNa: { co: Number(e.target.value) } }, `mnc-${lop.id}`)} />
+              <output>{Math.round(lop.matNa.co * 100)}%</output>
+            </div>
+          </>
+        )}
       </div>
 
       {lop.loai === 'chu' && (

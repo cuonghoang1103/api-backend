@@ -5,7 +5,7 @@
  *
  * Toạ độ: lớp đặt theo TÂM (x, y ∈ 0..1 của khung); cỡ chữ `co` tính ở khung có CẠNH NGẮN 1080 ⇒ nhân `min(W, H) / 1080` (16:9 và 9:16 cùng cỡ chữ so với bề ngang hẹp).
  */
-import type { CauTg, DuAn, KieuPhuDe, Lop, LopChu } from '../../shared/duAn';
+import type { CauTg, DuAn, KieuPhuDe, Lop, LopChu, MatNa } from '../../shared/duAn';
 import { mocTu, tachTu, trangThaiHinh, trangThaiTu } from '../../shared/hoatHinh';
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
@@ -186,7 +186,47 @@ function vePhoiCanh(c: Ctx, k: number, w: number, h: number, ve: (c2: OffscreenC
   }
 }
 
+/** Hình mặt nạ trong hệ toạ độ của lớp (đã dời/xoay/phóng), hộp w×h, mềm viền bằng blur. */
+function veHinhMatNa(c: Ctx, m: MatNa, w: number, h: number): void {
+  const mw = w * m.co;
+  const mh = h * m.co;
+  const mem = m.mem * Math.min(mw, mh) * 0.5;
+  if (mem > 0.5) c.filter = `blur(${mem / 2}px)`;
+  c.fillStyle = '#fff';
+  c.beginPath();
+  // Thu vào một nửa độ mềm để viền mềm nằm TRONG hộp (không lấn ra ngoài).
+  const iw = Math.max(1, mw - mem);
+  const ih = Math.max(1, mh - mem);
+  if (m.hinh === 'tron') c.ellipse(0, 0, iw / 2, ih / 2, 0, 0, Math.PI * 2);
+  else if (m.hinh === 'chu-nhat') { hcnBo(c, -iw / 2, -ih / 2, iw, ih, Math.min(iw, ih) * 0.12); }
+  else if (m.hinh === 'ngang') c.rect(-w * 4, -ih / 2, w * 8, ih);
+  else c.rect(-iw / 2, -h * 4, iw, h * 8);
+  c.fill();
+}
+
 function veMotLop(c: Ctx, l: Lop, W: number, H: number, anh: KhoAnh, t?: number): void {
+  if (l.matNa) {
+    // Vẽ lớp ra tấm riêng, khoét bằng mặt nạ (destination-in / -out), rồi dán lại.
+    const tam = new OffscreenCanvas(c.canvas.width, c.canvas.height);
+    const c2 = tam.getContext('2d')!;
+    c2.setTransform(c.getTransform());
+    veMotLop(c2, { ...l, matNa: undefined }, W, H, anh, t);
+    const { w: mw, h: mh } = kichThuocLop(l, W, H, anh);
+    const st0 = t === undefined ? null : trangThaiHinh(l, t);
+    c2.save();
+    c2.globalCompositeOperation = l.matNa.dao ? 'destination-out' : 'destination-in';
+    c2.translate(((st0 ? st0.x + st0.dx : l.x)) * W, ((st0 ? st0.y + st0.dy : l.y)) * H);
+    const xoay = st0 ? st0.xoay : l.xoay;
+    if (xoay) c2.rotate((xoay * Math.PI) / 180);
+    if (st0 && st0.tiLe !== 1) c2.scale(st0.tiLe, st0.tiLe);
+    veHinhMatNa(c2, l.matNa, mw, mh);
+    c2.restore();
+    c.save();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.drawImage(tam, 0, 0);
+    c.restore();
+    return;
+  }
   const s = Math.min(W, H) / 1080;
   const { w, h } = kichThuocLop(l, W, H, anh);
   const st = t === undefined ? null : trangThaiHinh(l, t);

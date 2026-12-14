@@ -3,7 +3,7 @@
  * vẽ với khung xem) ⇒ main ghép bằng ffmpeg cục bộ. Có tiến độ, nút huỷ; bản xuất là tệp MỚI `… [chỉnh sửa].mp4`.
  */
 import { useEffect, useRef, useState } from 'react';
-import { chiaKhungPhu, kichThuocXuat, type CauTg, type DuAn } from '../../shared/duAn';
+import { chiaKhungPhu, kichThuocXuat, type CauTg, type DuAn, type HoaTron } from '../../shared/duAn';
 import type { TienDoXuat } from '../../shared/ipc';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import type { MoPhat } from '../App';
@@ -54,7 +54,10 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     if (!duAn.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return; }
     batDauLuc.current = Date.now();
     // Hai tầng ảnh phủ: thường (trên cùng, kèm phụ đề đốt) và SAU người (lớp đánh dấu "sau người").
-    const ds = chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong, 30, (l) => !l.sauNguoi);
+    const ds = chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong, 30, (l) => !l.sauNguoi && !l.hoaTron);
+    // Mỗi chế độ hoà trộn một tầng riêng (ffmpeg trộn tầng đó với video theo đúng chế độ).
+    const cheHoa = [...new Set(duAn.lop.filter((l) => l.hoaTron && !l.sauNguoi && !l.an && l.batDau < tong).map((l) => l.hoaTron!))];
+    const dsHoa = cheHoa.map((m) => ({ m, ds: chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong, 30, (l) => l.hoaTron === m && !l.sauNguoi, false) }));
     const coSau = duAn.lop.some((l) => l.sauNguoi && !l.an && l.batDau < tong);
     const dsSau = coSau ? chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong, 30, (l) => !!l.sauNguoi, false) : [];
     const coPhu = ds.some((d) => d.khoa !== '');
@@ -62,9 +65,12 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     const khoa: string[] = [];
     const chiSo = new Map<string, number>();
     const nguon = new Map<string, { d: (typeof ds)[number]; sau: boolean }>();
+    const nguonTang = new Map<string, HoaTron>();
     const ghi = (x: typeof ds, sau: boolean) => { for (const d of x) { const k = `${sau ? 's' : 't'}:${d.khoa}`; if (!chiSo.has(k)) { chiSo.set(k, khoa.length); khoa.push(k); nguon.set(k, { d, sau }); } } };
+    const ghiTang = (x: typeof ds, m: HoaTron) => { for (const d of x) { const k = `h-${m}:${d.khoa}`; if (!chiSo.has(k)) { chiSo.set(k, khoa.length); khoa.push(k); nguon.set(k, { d, sau: false }); nguonTang.set(k, m); } } };
     if (coPhu) ghi(ds, false);
     if (coPhuSau) ghi(dsSau, true);
+    for (const h of dsHoa) ghiTang(h.ds, h.m);
     datVeKhung({ da: 0, tong: khoa.length });
     const mo = await window.ctlt.xuatMo(mucId, { duAn, soKhung: khoa.length });
     if (!mo.ok || !mo.phien) { datVeKhung(null); datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return; }
@@ -79,8 +85,10 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
       for (let i = 0; i < khoa.length; i += 1) {
         if (phien.current !== mo.phien) return;
         const { d, sau } = nguon.get(khoa[i])!;
+        const m = nguonTang.get(khoa[i]);
         c.clearRect(0, 0, rong, cao);
-        veLopPhu(c, duAn, { t: d.t, lop: d.lop, cauVi: d.cauVi >= 0 ? cauVi[d.cauVi].chu : null, cauGoc: d.cauGoc >= 0 ? cauGoc[d.cauGoc].chu : null }, rong, cao, khoAnh, (l) => !!l.sauNguoi === sau, !sau);
+        veLopPhu(c, duAn, { t: d.t, lop: d.lop, cauVi: d.cauVi >= 0 ? cauVi[d.cauVi].chu : null, cauGoc: d.cauGoc >= 0 ? cauGoc[d.cauGoc].chu : null }, rong, cao, khoAnh,
+          m ? (l) => l.hoaTron === m && !l.sauNguoi : (l) => !!l.sauNguoi === sau && (sau || !l.hoaTron), !sau && !m);
         const blob = await new Promise<Blob | null>((res) => cv.toBlob(res, 'image/png'));
         if (!blob) throw new Error('Không vẽ được lớp phủ.');
         const r = await window.ctlt.xuatKhung(mo.phien, i, new Uint8Array(await blob.arrayBuffer()));
@@ -91,6 +99,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
         mo.phien,
         coPhu ? ds.map((d) => ({ k: chiSo.get(`t:${d.khoa}`)!, dai: d.b - d.a })) : [],
         coPhuSau ? dsSau.map((d) => ({ k: chiSo.get(`s:${d.khoa}`)!, dai: d.b - d.a })) : [],
+        dsHoa.filter((h) => h.ds.some((d) => d.khoa !== '')).map((h) => ({ che: h.m, doan: h.ds.map((d) => ({ k: chiSo.get(`h-${h.m}:${d.khoa}`)!, dai: d.b - d.a })) })),
       );
       if (!r.ok) throw new Error(r.loi ?? 'Không bắt đầu được ffmpeg.');
     } catch (e) {

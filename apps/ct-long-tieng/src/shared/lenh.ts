@@ -78,7 +78,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   themAnh: 'Chèn ảnh/logo đã có trong thư mục tài nguyên (tep = tên do app đặt), tiLe = rộng/cao ảnh; kieu: x, y, rong (0..1 bề rộng khung), doMo, bo.',
   themHinh: 'Chèn hình trang trí: kieu = chu-nhat | tron | khung | gach | mui-ten; thuocTinh: mau, doMoNen, mauVien, day, bo, rong, cao, x, y, xoay.',
   themNhan: 'Chèn nhãn dán emoji (kyTu), kieu: co, x, y, xoay.',
-  suaLop: 'Sửa thuộc tính một lớp theo id (mọi trường của lớp trừ loai/id; batDau/ketThuc để dời thời gian). Thêm: hoatHinh {vao, ra, daiVao, daiRa} (kieu: khong|mo|phong|thu|truot-len|truot-xuong|truot-trai|truot-phai|nhoe|nay|xoay; null = bỏ); sauNguoi true = nằm sau người trong video. Lớp chữ: chuDong {kieu tung-tu|karaoke|go-chu|nay-tu, tu [giây từ đầu lớp của từng từ, rỗng = rải đều], daiTu, mauTu [#màu xoay vòng], nhoe} (null = bỏ), phatSang 0..1, khoi3d 0..1 (chữ khối), phoiCanh −1..1 (nghiêng 3D); font có thể là font kho (Playfair Display, Lora, Anton, Oswald, Montserrat…).',
+  suaLop: 'Sửa thuộc tính một lớp theo id (mọi trường của lớp trừ loai/id; batDau/ketThuc để dời thời gian). Thêm: hoatHinh {vao, ra, daiVao, daiRa} (kieu: khong|mo|phong|thu|truot-len|truot-xuong|truot-trai|truot-phai|nhoe|nay|xoay; null = bỏ); sauNguoi true = nằm sau người trong video; matNa {hinh tron|chu-nhat|ngang|doc, mem 0..1 (mềm viền), dao (giữ phần ngoài), co 0.1..2} (null = bỏ); hoaTron screen|add|lighten|color-dodge|overlay|soft-light|multiply|darken|difference (hoà trộn với video; null = thường). Lớp chữ: chuDong {kieu tung-tu|karaoke|go-chu|nay-tu, tu [giây từ đầu lớp của từng từ, rỗng = rải đều], daiTu, mauTu [#màu xoay vòng], nhoe} (null = bỏ), phatSang 0..1, khoi3d 0..1 (chữ khối), phoiCanh −1..1 (nghiêng 3D); font có thể là font kho (Playfair Display, Lora, Anton, Oswald, Montserrat…).',
   datKhoa: 'Đặt / sửa khung hoá (keyframe) của lớp tại giây dựng t: x, y (0..1), tiLe (phóng, 1 = gốc), xoay (độ), doMo, em (tuyen|vao|ra|vao-ra|nay|giu = đường cong tới khoá sau). Khoá mới lấy giá trị đang hiện ở t rồi đè trường được truyền.',
   xoaKhoa: 'Xoá khung hoá của lớp tại giây dựng t (bỏ t = xoá mọi khoá).',
   xoaLop: 'Xoá lớp theo id.',
@@ -174,7 +174,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       delete thayDoi.loai;
       delete thayDoi.id;
       // Gộp sâu cho vien/nen (sửa một trường không xoá các trường kia).
-      for (const k of ['vien', 'nen', 'hoatHinh', 'chuDong'] as const) {
+      for (const k of ['vien', 'nen', 'hoatHinh', 'chuDong', 'matNa'] as const) {
         if (k in cu && typeof thayDoi[k] === 'object' && thayDoi[k]) thayDoi[k] = { ...(cu as unknown as Record<string, object>)[k], ...(thayDoi[k] as object) };
       }
       const l = chuanHoaLop({ ...cu, ...thayDoi, id: cu.id, loai: cu.loai }, i);

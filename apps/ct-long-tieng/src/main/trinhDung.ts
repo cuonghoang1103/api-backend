@@ -18,7 +18,7 @@ import path from 'node:path';
 import { batDauClip, cauTheoChuoi, tongDaiChuoi, viTriTrongChuoi } from '../shared/chuoi';
 import { matNguoiAnh, matNguoiVideo, theoDoiVung } from './tachNguoi';
 import { tamTai } from '../shared/reframe';
-import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn } from '../shared/duAn';
+import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, HOA_TRON, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn, type HoaTron } from '../shared/duAn';
 import type { AmPhuXuat, ClipXuat, ThamSoXuat, VuaKhung } from '../shared/lenhXuat';
 import { gomGhiNguon, heSoChuanHoa } from '../shared/kho';
 import { docKho, tepTrongKho } from './khoStudio';
@@ -170,6 +170,7 @@ export async function xuatChay(
   doanVao: unknown,
   bao: (t: TienDoXuat) => void,
   doanSauVao: unknown = [],
+  tangHoaVao: unknown = [],
 ): Promise<KetQuaThaoTac> {
   const p = typeof id === 'string' ? phien.get(id) : undefined;
   if (!p || p.proc) return { ok: false, loi: 'Phiên xuất không tồn tại.' };
@@ -212,13 +213,22 @@ export async function xuatChay(
   };
   let dsPhu: string | null = null;
   let dsPhuSau: string | null = null;
+  const tangHoa: Array<{ ds: string; che: string }> = [];
   if (p.soKhung > 0) {
     for (let i = 0; i < p.soKhung; i += 1) {
       if (!fs.existsSync(path.join(p.thuMucTam, tenKhung(i)))) return huyVoi(`Thiếu khung ảnh phủ số ${i}.`);
     }
     const a = await docDs(doanVao, 'phu.txt');
     const b = await docDs(doanSauVao, 'phu-sau.txt');
-    if (a === false || b === false || (a === null && b === null)) return huyVoi('Danh sách khung phủ không khớp thời lượng bản dựng.');
+    const hoaVao = Array.isArray(tangHoaVao) ? tangHoaVao.slice(0, 9) : [];
+    for (let j = 0; j < hoaVao.length; j += 1) {
+      const h = hoaVao[j] as { che?: unknown; doan?: unknown };
+      const ff = typeof h?.che === 'string' && h.che in HOA_TRON ? HOA_TRON[h.che as HoaTron].ff : null;
+      const f = ff ? await docDs(h.doan, `phu-hoa-${j}.txt`) : false;
+      if (!ff || !f) return huyVoi('Danh sách khung phủ hoà trộn không hợp lệ.');
+      tangHoa.push({ ds: f, che: ff });
+    }
+    if (a === false || b === false || (a === null && b === null && !tangHoa.length)) return huyVoi('Danh sách khung phủ không khớp thời lượng bản dựng.');
     dsPhu = a;
     dsPhuSau = b;
   }
@@ -335,6 +345,7 @@ export async function xuatChay(
         xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null },
         ...(mauXuat ? { mau: mauXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
+        ...(tangHoa.length ? { tangHoa } : {}),
         ...them,
       });
       const proc = spawn(ff!, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -365,7 +376,7 @@ export async function xuatChay(
       if (canTach) {
         giaiHien = 'nen';
         khoang = [0, 30];
-        them = { chiHinh: true, ra: nenTam, dsPhu: null, phuDeMem: [], amPhu: [] };
+        them = { chiHinh: true, ra: nenTam, dsPhu: null, phuDeMem: [], amPhu: [], tangHoa: [] };
         bao({ phien: ma, giai: 'nen', phanTram: 0, daLam: 0, tong, maHoa: dsMa[0] });
         let k1 = await chay(dsMa[0]);
         if (k1.ma !== 0 && !p.huy && dsMa[0] === 'h264_videotoolbox' && dsMa.includes('libx264') && k1.daLam < 1) k1 = await chay('libx264');

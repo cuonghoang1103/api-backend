@@ -259,7 +259,7 @@ export interface CtltApi {
   xuatKhung(phien: string, chiSo: number, png: Uint8Array): Promise<KetQuaThaoTac>;
   /** Bắt đầu mã hoá; tiến độ về qua `onTienDoXuat`. `doan` = chuỗi (chỉ số khung, độ dài giây) theo thời gian. */
   /** `doanSau` = tầng ảnh phủ đặt SAU người (chữ sau chủ thể) — cần tách người khi xuất. */
-  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>, doanSau?: Array<{ k: number; dai: number }>): Promise<KetQuaThaoTac>;
+  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>, doanSau?: Array<{ k: number; dai: number }>, tangHoa?: Array<{ che: string; doan: Array<{ k: number; dai: number }> }>): Promise<KetQuaThaoTac>;
   xuatHuy(phien: string): Promise<void>;
   onTienDoXuat(cb: (t: TienDoXuat) => void): () => void;
   /** Proxy / sóng âm / dải ảnh của bản video `ban` của mục; thiếu thì main tạo nền rồi báo `onTuLieuDoi`. */

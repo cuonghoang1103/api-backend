@@ -147,4 +147,14 @@ describe('vietDsPhu / docTienDo / docDacTinh', () => {
     expect(l).toContain('[vsn][phu]overlay');
     expect(a2.filter((x) => x === '-i')).toHaveLength(7); // 2 clip + phủ + srt + nền + mặt nạ + phủ sau
   });
+
+  it('tầng hoà trộn: trộn cả khung theo chế độ rồi giữ chỗ có hình bằng alpha, trước lớp phủ thường', () => {
+    const a = dungLenhXuat({ ...goc, tangHoa: [{ ds: '/tmp/h0.txt', che: 'screen' }, { ds: '/tmp/h1.txt', che: 'bad mode;' }] });
+    const l = loc(a);
+    expect(a.filter((x) => x === '/tmp/h0.txt')).toHaveLength(1);
+    expect(a).not.toContain('/tmp/h1.txt'); // tên chế độ lạ bị loại (không chèn được vào filtergraph)
+    expect(l).toContain('[hg0][hr0]blend=all_mode=screen[hx0]');
+    expect(l).toContain('[hx0][hm0]alphamerge[hy0]');
+    expect(l.indexOf('[ho0]')).toBeLessThan(l.indexOf('[phu]overlay'));
+  });
 });

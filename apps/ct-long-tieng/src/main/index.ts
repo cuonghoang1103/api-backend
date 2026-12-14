@@ -446,7 +446,7 @@ function dangKyIpc(): void {
     return m ? dung.xuatMo(hang.thuMucKetQua, m, c) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
   xuLy(KENH.xuatKhung, (ph: unknown, i: unknown, png: unknown) => dung.xuatKhung(ph, i, png));
-  xuLy(KENH.xuatChay, (ph: unknown, ds: unknown, dsSau: unknown) => dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => cuaSo?.webContents.send(KENH.xuatTienDo, t), dsSau));
+  xuLy(KENH.xuatChay, (ph: unknown, ds: unknown, dsSau: unknown, hoa: unknown) => dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => cuaSo?.webContents.send(KENH.xuatTienDo, t), dsSau, hoa));
   xuLy(KENH.xuatHuy, (ph: unknown) => dung.xuatHuy(ph));
   let henBaoTuLieu: NodeJS.Timeout | null = null;
   const baoTuLieu = () => {

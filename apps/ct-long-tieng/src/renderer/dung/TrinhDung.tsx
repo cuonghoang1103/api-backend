@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { tamTai } from '../../shared/reframe';
 import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi } from '../../shared/chuoi';
-import { duAnMoi, tiLeKhung, vungCat, type AmPhu, type CauTg, type Clip, type DuAn, type Lop } from '../../shared/duAn';
+import { duAnMoi, HOA_TRON, tiLeKhung, vungCat, type AmPhu, type CauTg, type Clip, type DuAn, type HoaTron, type Lop } from '../../shared/duAn';
 import { heSoChuanHoa } from '../../shared/kho';
 import { urlKho } from './KhoLuoi';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
@@ -568,6 +568,9 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
   const nenMo = useRef<HTMLCanvasElement>(null);
   const [kich, datKich] = useState({ w: 640, h: 360 });
   const [fontXong, datFontXong] = useState(0);
+  const canvasHoa = useRef(new Map<HoaTron, HTMLCanvasElement>());
+  const cheHoaChuoi = [...new Set(duAn.lop.filter((l) => l.hoaTron && !l.sauNguoi).map((l) => l.hoaTron!))].sort().join(',');
+  const cheHoa = useMemo(() => (cheHoaChuoi ? cheHoaChuoi.split(',') as HoaTron[] : []), [cheHoaChuoi]);
   // Người tách ở khung đang dừng (chỉ khi có lớp "sau người" đang hiện) — main chạy Vision trên khung đó.
   const [nguoi, datNguoi] = useState<{ t: number; img: HTMLImageElement } | null>(null);
   const coSauNguoi = duAn.lop.some((l) => l.sauNguoi && !l.an && l.batDau <= t && t < l.ketThuc);
@@ -640,9 +643,19 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
       if (hieuUng.filter) c.filter = hieuUng.filter;
       c.drawImage(ng, 0, 0, W, H);
       c.restore();
-      veLopPhu(c, duAn, tt, W, H, khoAnh, (l) => !l.sauNguoi);
-    } else veLopPhu(c, duAn, tt, W, H, khoAnh);
-  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter]);
+      veLopPhu(c, duAn, tt, W, H, khoAnh, (l) => !l.sauNguoi && !l.hoaTron);
+    } else veLopPhu(c, duAn, tt, W, H, khoAnh, (l) => !l.hoaTron || !!l.sauNguoi);
+    // Lớp hoà trộn: mỗi chế độ một canvas riêng nằm dưới canvas thường, trộn với video bằng CSS mix-blend-mode.
+    for (const m of cheHoa) {
+      const ch2 = canvasHoa.current.get(m);
+      if (!ch2) continue;
+      if (ch2.width !== W) ch2.width = W;
+      if (ch2.height !== H) ch2.height = H;
+      const c2 = ch2.getContext('2d')!;
+      c2.clearRect(0, 0, W, H);
+      veLopPhu(c2, duAn, tt, W, H, khoAnh, (l) => l.hoaTron === m && !l.sauNguoi, false);
+    }
+  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter, cheHoa]);
 
   // Nền mờ: vẽ khung hình hiện tại phóng đầy + làm mờ (chỉ để hiển thị — không đọc pixel nên không lo "taint").
   useEffect(() => {
@@ -698,6 +711,10 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
           {duAn.mau.hat > 0 && <div className="xem-hat" style={{ opacity: duAn.mau.hat * 0.5 }} />}
           {anhMau && !dangPhat && <img className="xem-mau-that" src={anhMau} alt="Khung màu thật" />}
           </div>
+          {cheHoa.map((m) => (
+            <canvas key={m} className="phu" style={{ mixBlendMode: HOA_TRON[m].css as React.CSSProperties['mixBlendMode'] }}
+              ref={(el) => { if (el) canvasHoa.current.set(m, el); else canvasHoa.current.delete(m); }} />
+          ))}
           <canvas className="phu" ref={canvas} />
           <div className="lop-chon" onPointerDown={(e) => { if (e.target === e.currentTarget) datChon(null); }}>
             {dang.map((l) => <OChon key={l.id} l={l} fw={fw} fh={fh} khoAnh={khoAnh} chon={l.id === chon} datChon={datChon} thucHien={thucHien} t={t} />)}

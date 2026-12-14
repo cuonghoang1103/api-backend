@@ -87,6 +87,8 @@ export interface ThamSoXuat {
   nenSan?: string;
   /** Mặt nạ người (video xám, cùng thời gian với hình nền) + lớp phủ đặt SAU người + đoạn xoá phông. */
   tachNguoi?: { mat: string; dsPhuSau: string | null; xoaPhong: Array<{ a: number; b: number; kieu: XoaPhong }> };
+  /** Tầng ảnh phủ có chế độ hoà trộn (mỗi chế độ một danh sách concat; `che` = blend all_mode của ffmpeg). */
+  tangHoa?: Array<{ ds: string; che: string }>;
 }
 
 export type XoaPhong = 'mo' | 'den' | 'trang' | 'xanh';
@@ -162,6 +164,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (t.tachNguoi) { args.push('-i', t.tachNguoi.mat); iSau += 1; }
   const iPhuSau = t.tachNguoi?.dsPhuSau ? iSau : -1;
   if (t.tachNguoi?.dsPhuSau) { args.push('-f', 'concat', '-safe', '0', '-i', t.tachNguoi.dsPhuSau); iSau += 1; }
+  const tangHoa = (t.tangHoa ?? []).filter((x) => /^[a-z]+$/.test(x.che));
+  const iHoa0 = iSau;
+  for (const h of tangHoa) { args.push('-f', 'concat', '-safe', '0', '-i', h.ds); iSau += 1; }
   const tong = bt.reduce((s, x) => s + x.dai, 0);
   const coAmRa = t.coTieng || t.amPhu.length > 0;
 
@@ -323,6 +328,13 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     if (xl.lufs !== null) { loc.push(`${ra}loudnorm=I=${xl.lufs}:TP=-1.5:LRA=11,aresample=48000[aln]`); ra = '[aln]'; }
     nhanAm = ra;
   }
+  tangHoa.forEach((h, j) => {
+    // Hoà trộn: trộn cả khung (RGB phẳng) theo chế độ, rồi chỉ giữ chỗ lớp có hình (alpha của tầng).
+    loc.push(`[${iHoa0 + j}:v]format=rgba,scale=${W}:${H},split=2[hc${j}][ha${j}]`, `[ha${j}]alphaextract[hm${j}]`, `[hc${j}]format=gbrap[hr${j}]`);
+    loc.push(`${nhanHinh}split=2[hv${j}][hb${j}]`, `[hb${j}]format=gbrap[hg${j}]`, `[hg${j}][hr${j}]blend=all_mode=${h.che}[hx${j}]`);
+    loc.push(`[hx${j}][hm${j}]alphamerge[hy${j}]`, `[hv${j}][hy${j}]overlay=format=auto,format=yuv420p[ho${j}]`);
+    nhanHinh = `[ho${j}]`;
+  });
   if (iPhu >= 0) {
     loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H}[phu]`);
     loc.push(`${nhanHinh}[phu]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vra]`);

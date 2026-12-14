@@ -319,10 +319,13 @@ async function chuanBiColab(s: string, jobId: string): Promise<string> {
 /** Bước 1+2 trên Colab: tải âm thanh (AAC) lên ⇒ Demucs + Whisper large-v3 trong MỘT lượt ⇒ kéo về vocals/nền + lời gốc. */
 async function tachNgheColab(s: string, dir: string, vao: string, LAM: string, lang: string, giongGoc: string, nen: string, loiGoc: string) {
   const am = path.join(LAM, 'goc.m4a');
-  await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(vao)} -vn -ac 2 -ar 44100 -c:a aac -b:a 256k ${q(am)}`);
-  await baoTienDo('lam', 'Gửi âm thanh lên máy GPU (Colab)', 12);
-  await colabUp(s, am, `${dir}/goc.m4a`);
-  rmSync(am, { force: true });
+  const coSan = await colabEx(s, `cat ${q(`${dir}/tach-nghe.ma`)} 2>/dev/null | sed 's/^/MA:/'; pgrep -f ${q(`${dir}/tach-nghe.sh`)} >/dev/null && echo DANG-CHAY; true`).catch(() => null);
+  if (!(coSan?.out.match(/^MA:0$/m) || coSan?.out.includes('DANG-CHAY'))) { // trạm khởi động lại ⇒ khỏi tách + gửi lại âm thanh
+    await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(vao)} -vn -ac 2 -ar 44100 -c:a aac -b:a 256k ${q(am)}`);
+    await baoTienDo('lam', 'Gửi âm thanh lên máy GPU (Colab)', 12);
+    await colabUp(s, am, `${dir}/goc.m4a`);
+    rmSync(am, { force: true });
+  }
   await baoTienDo('lam', `Tách giọng gốc + nghe lời (GPU Colab ${s})`, 15);
   const kq = await colabNen(s, dir, 'tach-nghe', `
 ffmpeg -nostdin -loglevel error -y -i goc.m4a -ac 2 -ar 44100 goc.wav
@@ -638,6 +641,8 @@ async function lamViec(n: NhanViec) {
         const d = path.join(GIU_RA, `${new Date().toISOString().slice(0, 10)} ${ten.replace(/[\/\\:*?"<>|]+/g, ' ').trim().slice(0, 120)} (${id8})`);
         mkdirSync(d, { recursive: true });
         for (const f of Object.values(ra.tep)) renameSync(f, path.join(d, path.basename(f)));
+        const sn = path.join(LAM, 'song-ngu.srt');
+        if (existsSync(sn)) renameSync(sn, path.join(d, `${path.basename(ra.tep['srt-vi'] ?? 'video.vi.srt').replace(/\.vi\.srt$/, '')}.song-ngu.srt`));
         log(`   bản lưu ở máy nhà: ${d}`);
       } catch (e) { log(`   (không giữ được bản lưu ở máy nhà: ${String((e as Error).message).slice(0, 160)})`); }
     }
@@ -861,6 +866,7 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
   // Dải giọng Việt theo thời gian RA
   const track = new Int16Array(Math.ceil((T + 2) * SR));
   const srtVi: { a: number; b: number; t: string }[] = [];
+  const srtSongNgu: { a: number; b: number; t: string }[] = []; // 14/12: phụ đề song ngữ (Việt + gốc) theo mốc giọng Việt
   for (const d of kh.dat) {
     let p = pcmCau[d.i]!;
     if (d.tempo > 1.0005) {
@@ -872,6 +878,7 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
     const o = Math.round(d.batDau * SR);
     track.set(p.subarray(0, Math.max(0, track.length - o)), o);
     srtVi.push({ a: d.batDau, b: d.batDau + p.length / SR, t: caus[d.i]!.vi ?? '' });
+    srtSongNgu.push({ a: d.batDau, b: d.batDau + p.length / SR, t: `${caus[d.i]!.vi ?? ''}\n${caus[d.i]!.src}` });
   }
   const tho = path.join(LAM, 'giong-vi.wav');
   ghiWav(tho, track, SR); // không Buffer.concat: video 3 giờ = ~0,5 GB PCM, concat là nhân đôi RAM
@@ -916,6 +923,17 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
   const coDecHinh = (await chay(`ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 ${q(hinh)}`)).out.trim();
   const maHinh = coDecHinh === 'h264' ? '-c:v copy' : await maH264();
 
+  const fSrtVi = path.join(RA, tenRa['srt-vi']);
+  writeFileSync(fSrtVi, dongSrt(srtVi));
+  tep['srt-vi'] = fSrtVi;
+  const fSrtGoc = path.join(RA, tenRa['srt-goc']);
+  writeFileSync(fSrtGoc, dongSrt(caus.map((c) => ({ a: banDo(kh.cuaSo, c.a), b: banDo(kh.cuaSo, c.b), t: c.src }))));
+  tep['srt-goc'] = fSrtGoc;
+  // 14/12: phụ đề song ngữ để học — tệp .srt riêng (giữ ở bản lưu máy nhà) + NHÚNG 3 rãnh phụ đề mềm vào mp4
+  // (Tiếng Việt / gốc / song ngữ): QuickTime, VLC, IINA… bật tắt trong menu phụ đề; không rãnh nào bật sẵn.
+  const fSrtSN = path.join(LAM, 'song-ngu.srt');
+  writeFileSync(fSrtSN, dongSrt(srtSongNgu));
+  const pd: Array<[string, string, string]> = [[fSrtVi, 'vie', 'Tiếng Việt'], [fSrtGoc, lang === 'zh' ? 'chi' : 'eng', `Gốc (${lang})`], [fSrtSN, 'vie', 'Song ngữ Việt + gốc']];
   for (const [loai, coGoc] of ban) {
     const vaoAm: string[] = [`-i ${q(giongVi)}`];
     const loc: string[] = [`[1:a]apad=whole_dur=${T.toFixed(3)},volume=1[v0]`];
@@ -936,15 +954,13 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
     if (coGoc) { vaoAm.push(`-i ${q(gocRa)}`); loc.push(`[${soVao++}:a]volume=${job.goc}[g]`); tron.push('[g]'); }
     loc.push(tron.length ? `[v]${tron.join('')}amix=inputs=${1 + tron.length}:duration=first:normalize=0[a]` : '[v]anull[a]');
     const f = path.join(RA, tenRa[loai]);
-    await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(hinh)} ${vaoAm.join(' ')} -filter_complex ${q(loc.join(';'))} -map 0:v -map "[a]" ${maHinh} -c:a aac -b:a 192k -t ${T.toFixed(3)} -movflags +faststart ${q(f)}`);
+    const soAm = 1 + vaoAm.length;
+    const vaoPd = pd.map(([fp]) => `-i ${q(fp)}`).join(' ');
+    const mapPd = pd.map((_, k) => `-map ${soAm + k}:s`).join(' ');
+    const metaPd = pd.map(([, ng, tieuDe], k) => `-metadata:s:s:${k} language=${ng} -metadata:s:s:${k} title=${q(tieuDe)} -disposition:s:${k} 0`).join(' ');
+    await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(hinh)} ${vaoAm.join(' ')} ${vaoPd} -filter_complex ${q(loc.join(';'))} -map 0:v -map "[a]" ${mapPd} ${maHinh} -c:a aac -b:a 192k -c:s mov_text ${metaPd} -t ${T.toFixed(3)} -movflags +faststart ${q(f)}`);
     tep[loai] = f;
   }
-  const fSrtVi = path.join(RA, tenRa['srt-vi']);
-  writeFileSync(fSrtVi, dongSrt(srtVi));
-  tep['srt-vi'] = fSrtVi;
-  const fSrtGoc = path.join(RA, tenRa['srt-goc']);
-  writeFileSync(fSrtGoc, dongSrt(caus.map((c) => ({ a: banDo(kh.cuaSo, c.a), b: banDo(kh.cuaSo, c.b), t: c.src }))));
-  tep['srt-goc'] = fSrtGoc;
 
   // Điểm từng câu = điểm thấp nhất trong các mẩu; số lần đọc = tổng lượt của các mẩu
   const cauTT = caus.map((c) => {

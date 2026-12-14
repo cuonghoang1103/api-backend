@@ -1,0 +1,125 @@
+/**
+ * Video tự quay: dò khoảng lặng (ffmpeg silencedetect) và phụ đề tự động bằng Whisper chạy TRÊN MÁY
+ * (mlx-whisper — chip Apple; mô hình tải một lần vào `<python-ai>/hf`). Không gửi tiếng đi đâu.
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import { vietSrt } from '../shared/duAn';
+import { chiaCauPhuDe, docKhoangLang } from '../shared/lamSachTieng';
+import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
+import { chayFfmpeg, doTep, layFfmpeg } from './doVideo';
+
+/** Khoảng lặng của tệp `p` (giây nguồn). `nguong` dB (mặc định −35), `toiThieu` giây (mặc định 0,6). */
+export async function khoangLangCua(p: string, nguong = -35, toiThieu = 0.6): Promise<Array<{ a: number; b: number }>> {
+  const n = Math.max(-70, Math.min(-10, nguong));
+  const d = Math.max(0.2, Math.min(5, toiThieu));
+  const r = await chayFfmpeg(['-hide_banner', '-nostdin', '-i', p, '-vn', '-af', `silencedetect=noise=${n}dB:d=${d}`, '-f', 'null', '-'], 900_000);
+  const tl = (await doTep(p)).thoiLuong;
+  return docKhoangLang(r.loi ?? '', tl);
+}
+
+export const MO_HINH_WHISPER = 'mlx-community/whisper-large-v3-turbo';
+
+const KICH_BAN = `
+import sys, json, numpy as np
+import mlx_whisper
+tep, mo_hinh, ngon_ngu = sys.argv[1], sys.argv[2], sys.argv[3]
+am = np.fromfile(tep, dtype=np.float32)
+kq = mlx_whisper.transcribe(am, path_or_hf_repo=mo_hinh, language=None if ngon_ngu == 'auto' else ngon_ngu,
+                            verbose=False, condition_on_previous_text=False, no_speech_threshold=0.6)
+print('@@KQ@@' + json.dumps({'language': kq.get('language'),
+      'segments': [{'start': s['start'], 'end': s['end'], 'text': s['text']} for s in kq.get('segments', [])]}, ensure_ascii=False))
+`;
+
+const dangLam = new Set<string>();
+
+async function coThuMuc(p: string): Promise<number> {
+  let tong = 0;
+  const ds = await fsp.readdir(p, { withFileTypes: true }).catch(() => []);
+  for (const e of ds) {
+    const q = path.join(p, e.name);
+    if (e.isDirectory()) tong += await coThuMuc(q);
+    else if (e.isFile()) tong += (await fsp.stat(q).catch(() => ({ size: 0 }))).size;
+  }
+  return tong;
+}
+
+/**
+ * Tạo phụ đề cho video `tepVideo` ⇒ `<tên video>.vi.srt` (tiếng Việt) hoặc `<tên>.<mã>.srt` (ngôn ngữ khác ⇒ phụ đề gốc)
+ * cạnh video. Tệp cũ cùng tên được giữ lại dạng `.bak`. Chạy nền; tiến độ ở danh sách việc AI.
+ */
+export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh', xong: () => void): Promise<{ ok: boolean; loi?: string }> {
+  if (!(await daCai('phu-de'))) return { ok: false, loi: 'Chưa cài công cụ phụ đề tự động.' };
+  if (process.platform !== 'darwin' || process.arch !== 'arm64') return { ok: false, loi: 'Phụ đề tự động (mlx-whisper) cần máy Mac chip Apple.' };
+  if (dangLam.has(mucId)) return { ok: true };
+  dangLam.add(mucId);
+  const id = `phu-de-${mucId}`;
+  const v = { id, loai: 'phu-de' as const, ten: `Phụ đề tự động — ${mucId.replace(/^\d{4}-\d{2}-\d{2} /, '')}`, phanTram: 0, giai: 'cho' as const, mucId };
+  datViec(v);
+  void hangNangChay(async () => {
+    const tam = path.join(thuMucPy(), `tam-${Date.now()}`);
+    try {
+      await fsp.mkdir(tam, { recursive: true });
+      datViec({ ...v, giai: 'chay', phanTram: 1, chiTiet: 'Lấy tiếng…' });
+      const raw = path.join(tam, 'am.f32');
+      const ff = await layFfmpeg();
+      if (!ff) throw new Error('Không tìm thấy ffmpeg.');
+      const r0 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-i', tepVideo, '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', raw], 600_000);
+      if (r0.ma !== 0 || !fs.existsSync(raw)) throw new Error('Video không có tiếng để nghe.');
+      const kb = path.join(tam, 'phu_de.py');
+      await fsp.writeFile(kb, KICH_BAN);
+      const ketQua = await new Promise<{ language: string | null; segments: Array<{ start: number; end: number; text: string }> }>((resolve, reject) => {
+        const proc = spawn(pyVenv(), [kb, raw, MO_HINH_WHISPER, ngonNgu], {
+          windowsHide: true,
+          env: { ...process.env, HF_HOME: path.join(thuMucPy(), 'hf'), HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
+        });
+        let ra = '';
+        let duoi = '';
+        let taiMoHinh = false;
+        proc.stdout.on('data', (b: Buffer) => { ra += b.toString(); });
+        proc.stderr.on('data', (b: Buffer) => {
+          const s = b.toString();
+          duoi = (duoi + s).slice(-3000);
+          if (/Fetching|Downloading|\.safetensors|\.npz/.test(s)) taiMoHinh = true;
+          const ds = [...s.matchAll(/(\d{1,3})%\|/g)];
+          if (!ds.length) return;
+          const pt = Number(ds[ds.length - 1][1]);
+          if (/frames\/s|frames/.test(s)) { taiMoHinh = false; datViec({ ...v, giai: 'chay', phanTram: 20 + pt * 0.78, chiTiet: 'Đang nghe và chép lời…' }); }
+          else if (taiMoHinh) datViec({ ...v, giai: 'chay', phanTram: 2 + pt * 0.18, chiTiet: 'Tải mô hình Whisper (lần đầu, ~1,6 GB)…' });
+        });
+        // Tải mô hình: huggingface không in tiến độ từng byte ra stderr ⇒ đo thư mục bộ đệm (~1,6 GB khi đủ).
+        const hf = path.join(thuMucPy(), 'hf');
+        const doTai = setInterval(() => {
+          if (!taiMoHinh) return;
+          void coThuMuc(hf).then((b) => {
+            if (taiMoHinh) datViec({ ...v, giai: 'chay', phanTram: 2 + Math.min(17, (b / 1.62e9) * 17), chiTiet: `Tải mô hình Whisper (lần đầu): ${(b / 1e9).toFixed(2).replace('.', ',')} / ~1,6 GB…` });
+          });
+        }, 1500);
+        proc.on('error', (e) => { clearInterval(doTai); reject(e); });
+        proc.on('close', (ma) => {
+          clearInterval(doTai);
+          const i = ra.lastIndexOf('@@KQ@@');
+          if (ma === 0 && i >= 0) { try { resolve(JSON.parse(ra.slice(i + 6))); return; } catch { /* rơi xuống lỗi */ } }
+          reject(new Error(`Whisper lỗi (mã ${ma}): ${duoi.trim().split('\n').slice(-2).join(' | ').slice(-400)}`));
+        });
+      });
+      const cau = chiaCauPhuDe(ketQua.segments);
+      if (!cau.length) throw new Error('Không nghe thấy lời nói nào trong video.');
+      const ma = (ketQua.language ?? (ngonNgu === 'auto' ? 'vi' : ngonNgu)).toLowerCase();
+      const goc = tepVideo.replace(/\.[^./\\]+$/, '');
+      const dich = `${goc}.${ma === 'vi' ? 'vi' : ma}.srt`;
+      if (fs.existsSync(dich)) await fsp.copyFile(dich, `${dich}.bak`);
+      await fsp.writeFile(dich, vietSrt(cau));
+      datViec({ ...v, giai: 'xong', phanTram: 100, chiTiet: `${cau.length} câu (${ma === 'vi' ? 'tiếng Việt' : ma}) ⇒ ${path.basename(dich)}` });
+      xong();
+    } catch (e) {
+      datViec({ ...v, giai: 'loi', loi: (e as Error).message });
+    } finally {
+      dangLam.delete(mucId);
+      await fsp.rm(tam, { recursive: true, force: true }).catch(() => undefined);
+    }
+  });
+  return { ok: true };
+}

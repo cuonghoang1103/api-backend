@@ -8,6 +8,7 @@ import type { Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
 import { tepAnhCua, type MucKho } from '../../shared/kho';
 import { KhoLuoi } from './KhoLuoi';
+import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 
 export type TabCongCu =
@@ -231,9 +232,10 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
     const dat = (x: Partial<typeof pd>, khoa?: string) => thucHien({ loai: 'datPhuDe', thayDoi: x }, khoa);
     return (
       <>
+        <PhuDeTuDong mucId={mucId} coPhuDeVi={coPhuDeVi} baoToast={baoToast} />
         <h3>Phụ đề đốt vào hình</h3>
         {!coPhuDe ? (
-          <div className="khoi"><span className="goi-y">Video này chưa có tệp phụ đề (.srt). Tự tạo phụ đề bằng Whisper sẽ có ở đợt sau.</span></div>
+          <div className="khoi"><span className="goi-y">Video này chưa có tệp phụ đề (.srt) — tạo tự động ở trên.</span></div>
         ) : (
           <div className="thuoc-tinh">
             <label>Đốt phụ đề</label>
@@ -288,6 +290,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
           </div>
           <span className="goi-y rong">Trên 100% chỉ nghe được ở bản xuất (trình xem trước tối đa 100%).</span>
         </div>
+        <LamSachTieng duAn={duAn} thucHien={thucHien} mucId={mucId} baoToast={baoToast} />
         {duAn.amPhu.length > 0 && (
           <>
             <h3>Đang dùng</h3>
@@ -430,6 +433,71 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
         <ul className="ds-sap-co">{sc?.ds.map((x) => <li key={x}>{x}</li>)}</ul>
         <span className="goi-y">Mọi công cụ mới đều là LỆNH của trình dựng — hoàn tác được bằng ⌘Z, và trợ lý AI gọi được.</span>
       </div>
+    </>
+  );
+}
+
+/** Làm sạch tiếng video tự quay: khử ồn, nhạc lùi khi nói, chuẩn hoá −14 LUFS (áp khi xuất) + cắt khoảng lặng. */
+function LamSachTieng({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn; thucHien: ThucHien; mucId: string; baoToast: (m: string) => void }) {
+  const am = duAn.amThanh;
+  const [nguong, datNguong] = useState(-35);
+  const [toiThieu, datToiThieu] = useState(0.8);
+  const [dang, datDang] = useState(false);
+  const catLang = async () => {
+    datDang(true);
+    const ds = [...new Set(duAn.chuoi.map((c) => c.nguon))];
+    const r = await window.ctlt.khoangLang(mucId, am.ranh === 'viGoc' ? 'viGoc' : 'vi', ds, nguong, toiThieu);
+    datDang(false);
+    if (!r.ok || !r.khoang) { baoToast(r.loi ?? 'Không dò được khoảng lặng.'); return; }
+    const truoc = tongDai(duAn);
+    const x = thucHien({ loai: 'catKhoangLang', khoang: r.khoang, dem: 0.15 });
+    if (!x.loi) baoToast(`Đã cắt ${r.khoang.length} khoảng lặng, bớt ${(truoc - tongDai(x.duAn)).toFixed(1)} giây — ⌘Z để hoàn tác.`);
+  };
+  return (
+    <>
+      <h3>Làm sạch tiếng</h3>
+      <div className="thuoc-tinh">
+        <label>Khử ồn</label>
+        <div className="hang"><CongTac bat={am.khuNhieu} doi={(b) => thucHien({ loai: 'datAmThanh', khuNhieu: b })} nhan="Khử ồn tiếng video" /></div>
+        <label>Nhạc lùi khi nói</label>
+        <div className="hang"><CongTac bat={am.giamNhacKhiNoi} doi={(b) => thucHien({ loai: 'datAmThanh', giamNhacKhiNoi: b })} nhan="Nhạc nền lùi khi có tiếng nói" /></div>
+        <label>Chuẩn −14 LUFS</label>
+        <div className="hang"><CongTac bat={am.chuanHoa} doi={(b) => thucHien({ loai: 'datAmThanh', chuanHoa: b })} nhan="Chuẩn hoá độ to −14 LUFS" /></div>
+        <span className="goi-y rong">Ba mục trên áp ở bản xuất. −14 LUFS là độ to YouTube / TikTok dùng — video không bị nền tảng vặn nhỏ.</span>
+        <label>Ngưỡng im</label>
+        <div className="phan-doan">{[-40, -35, -30].map((n) => <button key={n} aria-pressed={nguong === n} onClick={() => datNguong(n)}>{n} dB</button>)}</div>
+        <label>Im từ</label>
+        <div className="phan-doan">{[0.5, 0.8, 1.2].map((n) => <button key={n} aria-pressed={toiThieu === n} onClick={() => datToiThieu(n)}>{String(n).replace('.', ',')} s</button>)}</div>
+      </div>
+      <button className="nut nho" disabled={dang || am.ranh === 'tat'} onClick={() => void catLang()}>{dang ? 'Đang dò khoảng lặng…' : 'Cắt khoảng lặng'}</button>
+    </>
+  );
+}
+
+const tongDai = (d: DuAn) => d.chuoi.reduce((s, c) => s + c.b - c.a, 0);
+
+/** Phụ đề tự động bằng Whisper chạy trên máy (cài lười). */
+function PhuDeTuDong({ mucId, coPhuDeVi, baoToast }: { mucId: string; coPhuDeVi: boolean; baoToast: (m: string) => void }) {
+  const cc = useCongCu();
+  const [nn, datNn] = useState<'auto' | 'vi' | 'en' | 'zh'>('vi');
+  const v = viecCua(cc, (x) => x.loai === 'phu-de' && x.mucId === mucId);
+  const dang = !!v && (v.giai === 'chay' || v.giai === 'cho');
+  return (
+    <>
+      <h3>Phụ đề tự động</h3>
+      <CanGoi goi="phu-de">
+        <div style={{ display: 'grid', gap: 8 }}>
+        <span className="goi-y">Giọng nói trong video</span>
+        <div className="phan-doan" style={{ flexDirection: 'row' }}>{([['vi', 'Việt'], ['en', 'Anh'], ['zh', 'Trung'], ['auto', 'Tự nhận']] as const).map(([k, n]) => <button key={k} aria-pressed={nn === k} onClick={() => datNn(k)}>{n}</button>)}</div>
+        {v && <ThanhViec v={v} />}
+        <button className="nut chinh nho" disabled={dang} onClick={async () => {
+          if (coPhuDeVi && nn !== 'en' && nn !== 'zh' && !window.confirm('Video đã có phụ đề tiếng Việt. Tạo lại sẽ thay tệp đó (bản cũ giữ đuôi .bak). Tiếp tục?')) return;
+          const r = await window.ctlt.taoPhuDe(mucId, nn);
+          if (!r.ok) baoToast(r.loi ?? 'Không tạo được phụ đề.');
+        }}>{dang ? 'Đang tạo phụ đề…' : coPhuDeVi ? 'Tạo lại phụ đề' : 'Tạo phụ đề'}</button>
+        <span className="goi-y">Whisper large-v3-turbo chạy trên chip Apple; lần đầu tải mô hình ~1,6 GB.</span>
+        </div>
+      </CanGoi>
     </>
   );
 }

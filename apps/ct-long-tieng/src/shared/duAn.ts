@@ -159,7 +159,8 @@ export interface DuAn {
   chuoi: Clip[];
   /** Mốc đặt ở màn xem nguồn (giây nguồn của video chính). */
   mocNguon: number[];
-  amThanh: { ranh: RanhAm; amLuong: number };
+  /** khuNhieu = khử ồn tiếng clip; giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói; chuanHoa = cả bản về −14 LUFS. */
+  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean };
   lop: Lop[];
   amPhu: AmPhu[];
   danhDau: DanhDau[];
@@ -180,7 +181,7 @@ export function duAnMoi(thoiLuongChinh = 0): DuAn {
     phienBan: 2,
     chuoi: thoiLuongChinh > 0 ? [{ id: 'c1', nguon: '', a: 0, b: thoiLuongChinh, amLuong: 1, tat: false }] : [],
     mocNguon: [],
-    amThanh: { ranh: 'vi', amLuong: 1 },
+    amThanh: { ranh: 'vi', amLuong: 1, khuNhieu: false, giamNhacKhiNoi: true, chuanHoa: false },
     lop: [],
     amPhu: [],
     danhDau: [],
@@ -381,7 +382,10 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
     mocNguon: Array.isArray(o.mocNguon)
       ? [...new Set(o.mocNguon.slice(0, 2000).filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= VO_HAN))].sort((a, b) => a - b)
       : [],
-    amThanh: { ranh: mot(am.ranh, ['vi', 'viGoc', 'tat'] as const, 'vi'), amLuong: so(am.amLuong, 1, 0, 2) },
+    amThanh: {
+      ranh: mot(am.ranh, ['vi', 'viGoc', 'tat'] as const, 'vi'), amLuong: so(am.amLuong, 1, 0, 2),
+      khuNhieu: bool(am.khuNhieu, false), giamNhacKhiNoi: bool(am.giamNhacKhiNoi, true), chuanHoa: bool(am.chuanHoa, false),
+    },
     lop,
     amPhu: (() => {
       const ds = Array.isArray(o.amPhu) ? o.amPhu.slice(0, 200).map(chuanHoaAmPhu).filter((x): x is AmPhu => !!x) : [];

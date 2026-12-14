@@ -36,6 +36,16 @@ export interface AmPhuXuat {
   heSo: number;
   moVao: number;
   moRa: number;
+  /** Nhạc nền (bị hạ khi có tiếng nói nếu bật) hay hiệu ứng. Thiếu = nhạc. */
+  kieu?: 'nhac' | 'sfx';
+}
+
+/** Xử lý tiếng cuối: khử ồn tiếng clip, hạ nhạc nền khi có tiếng nói, chuẩn hoá độ to cả bản. */
+export interface XuLyAmXuat {
+  khuNhieu: boolean;
+  giamNhacKhiNoi: boolean;
+  /** Độ to đích (LUFS tích hợp), null = giữ nguyên. */
+  lufs: number | null;
 }
 
 export interface ThamSoXuat {
@@ -54,6 +64,7 @@ export interface ThamSoXuat {
   maHoa: 'h264_videotoolbox' | 'libx264';
   chatLuong: '720p' | '1080p';
   ra: string;
+  xuLyAm?: XuLyAmXuat;
 }
 
 const s3 = (n: number) => String(Math.round(n * 1000) / 1000);
@@ -113,7 +124,11 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   });
   loc.push(`${t.clip.map((_, i) => `[v${i}]${t.coTieng ? `[a${i}]` : ''}`).join('')}concat=n=${n}:v=1:a=${t.coTieng ? 1 : 0}[vc]${t.coTieng ? '[ac]' : ''}`);
   if (!t.coTieng && t.amPhu.length) loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(tong)}[ac]`);
-  if (t.amPhu.length) {
+  const xl = t.xuLyAm ?? { khuNhieu: false, giamNhacKhiNoi: false, lufs: null };
+  let nhanAm = '[ac]';
+  if (coAmRa) {
+    // Tiếng clip (giọng): khử ồn băng rộng, bám ồn nền thích nghi.
+    if (t.coTieng && xl.khuNhieu) { loc.push(`[ac]afftdn=nr=12:nf=-40:tn=1[acn]`); nhanAm = '[acn]'; }
     t.amPhu.forEach((m, j) => {
       const dai = s3(m.dai);
       const ms = Math.round(m.batDau * 1000);
@@ -122,7 +137,20 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       if (m.moRa > 0) f += `,afade=t=out:st=${s3(Math.max(0, m.dai - m.moRa))}:d=${s3(Math.min(m.moRa, m.dai))}`;
       loc.push(`${f},adelay=${ms}:all=1[m${j}]`);
     });
-    loc.push(`[ac]${t.amPhu.map((_, j) => `[m${j}]`).join('')}amix=inputs=${t.amPhu.length + 1}:duration=first:normalize=0:dropout_transition=0[am]`);
+    const nhac = t.amPhu.map((m, j) => ({ m, j })).filter((x) => x.m.kieu !== 'sfx');
+    const conLai = t.amPhu.map((m, j) => ({ m, j })).filter((x) => x.m.kieu === 'sfx');
+    const vao: string[] = [];
+    if (t.coTieng && xl.giamNhacKhiNoi && nhac.length) {
+      // Ducking: nhạc nền đi qua máy nén có khoá bằng tiếng nói (sidechain) — nói thì nhạc lùi xuống, ngừng nói thì lên lại.
+      loc.push(`${nhanAm}asplit=2[gn][gk]`);
+      if (nhac.length > 1) loc.push(`${nhac.map((x) => `[m${x.j}]`).join('')}amix=inputs=${nhac.length}:duration=longest:normalize=0[mn]`);
+      loc.push(`${nhac.length > 1 ? '[mn]' : `[m${nhac[0].j}]`}[gk]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400:makeup=1[mnd]`);
+      vao.push('[gn]', '[mnd]', ...conLai.map((x) => `[m${x.j}]`));
+    } else vao.push(nhanAm, ...t.amPhu.map((_, j) => `[m${j}]`));
+    let ra = nhanAm;
+    if (vao.length > 1) { loc.push(`${vao.join('')}amix=inputs=${vao.length}:duration=first:normalize=0:dropout_transition=0[am]`); ra = '[am]'; }
+    if (xl.lufs !== null) { loc.push(`${ra}loudnorm=I=${xl.lufs}:TP=-1.5:LRA=11,aresample=48000[aln]`); ra = '[aln]'; }
+    nhanAm = ra;
   }
   if (iPhu >= 0) {
     loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H}[phu]`);
@@ -130,7 +158,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   } else loc.push('[vc]format=yuv420p[vra]');
   args.push('-filter_complex', loc.join(';'));
   args.push('-map', '[vra]');
-  if (coAmRa) args.push('-map', t.amPhu.length ? '[am]' : '[ac]');
+  if (coAmRa) args.push('-map', nhanAm);
   t.phuDeMem.forEach((_, i) => args.push('-map', `${iSrt0 + i}:s`));
 
   if (t.maHoa === 'h264_videotoolbox') {

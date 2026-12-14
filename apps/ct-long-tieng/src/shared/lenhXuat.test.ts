@@ -67,6 +67,22 @@ describe('dungLenhXuat', () => {
     expect(loc(a)).toContain('[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=1,apad,atrim=duration=10');
     expect(loc(a)).not.toContain('[0:a]');
   });
+  it('xử lý tiếng: khử ồn giọng, nhạc nền lùi khi nói (sidechain), hiệu ứng không bị hạ, chuẩn hoá −14 LUFS', () => {
+    const nhac = { tep: '/kho/n.mp3', a: 0, batDau: 0, dai: 15, lapLai: false, heSo: 0.3, moVao: 0, moRa: 0 };
+    const sfx = { ...nhac, tep: '/kho/s.wav', dai: 1, kieu: 'sfx' as const };
+    const a = dungLenhXuat({ ...goc, amPhu: [nhac, sfx], xuLyAm: { khuNhieu: true, giamNhacKhiNoi: true, lufs: -14 } });
+    const l = loc(a);
+    expect(l).toContain('[ac]afftdn=nr=12:nf=-40:tn=1[acn]');
+    expect(l).toContain('[acn]asplit=2[gn][gk]');
+    expect(l).toContain('[m0][gk]sidechaincompress=');
+    expect(l).toContain('[gn][mnd][m1]amix=inputs=3:duration=first');
+    expect(l).toContain('[am]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aln]');
+    expect(a[a.indexOf('[vra]') + 2]).toBe('[aln]');
+    // Không âm thanh phụ: chỉ khử ồn + chuẩn hoá thẳng trên tiếng clip.
+    const b = dungLenhXuat({ ...goc, xuLyAm: { khuNhieu: false, giamNhacKhiNoi: true, lufs: -14 } });
+    expect(loc(b)).toContain('[ac]loudnorm=I=-14');
+    expect(loc(b)).not.toContain('sidechain');
+  });
   it('chuỗi trống ⇒ báo lỗi rõ', () => {
     expect(() => dungLenhXuat({ ...goc, clip: [] })).toThrow(/trống/);
   });

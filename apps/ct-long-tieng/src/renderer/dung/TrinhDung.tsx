@@ -16,6 +16,7 @@ import type { MoPhat } from '../App';
 import { Icon, Robot } from '../Hinh';
 import { BangCongCu, type TabCongCu } from './BangCongCu';
 import { BangThuocTinh } from './BangThuocTinh';
+import { useCongCu } from './CongCuAi';
 import { DongThoiGian } from './DongThoiGian';
 import { HopXuat } from './HopXuat';
 import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
@@ -318,6 +319,20 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     }
   }, [chonNguon, tong, t, thucHien, mucs, mucId, baoToast]);
   const lamMoiMucs = useCallback(async () => { const ds = await window.ctlt.thuVien(); datMucs(new Map(ds.map((d) => [d.id, d]))); }, []);
+  // Phụ đề tự động xong ⇒ đọc lại phụ đề của nguồn đó (cờ coPhuDe của mục còn cũ nên đọc thẳng).
+  const congCu = useCongCu();
+  const phuDeDaNap = useRef(new Set<string>());
+  useEffect(() => {
+    for (const v of congCu?.viec ?? []) {
+      if (v.loai !== 'phu-de' || v.giai !== 'xong' || !v.mucId || phuDeDaNap.current.has(`${v.id}|${v.chiTiet}`)) continue;
+      phuDeDaNap.current.add(`${v.id}|${v.chiTiet}`);
+      const n = v.mucId === mucId ? '' : v.mucId;
+      void Promise.all([window.ctlt.docPhuDe(v.mucId, 'vi'), window.ctlt.docPhuDe(v.mucId, 'goc')]).then(([vi, goc]) => {
+        datCauCua((c) => ({ ...c, [n]: { vi: vi ? docSrt(vi) : [], goc: goc ? docSrt(goc) : [] } }));
+      });
+      void lamMoiMucs();
+    }
+  }, [congCu, mucId, lamMoiMucs]);
 
   // ── Phím tắt ──
   const tHienThi = t;

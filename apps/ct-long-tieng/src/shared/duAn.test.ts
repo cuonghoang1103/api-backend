@@ -19,7 +19,7 @@ describe('chuanHoaDuAn', () => {
       ],
     });
     expect(d.chuoi).toEqual([{ id: 'c1', nguon: '', a: 0, b: 3, amLuong: 1, tat: false }]);
-    expect(d.amThanh).toEqual({ ranh: 'vi', amLuong: 2 });
+    expect(d.amThanh).toEqual({ ranh: 'vi', amLuong: 2, khuNhieu: false, giamNhacKhiNoi: true, chuanHoa: false });
     expect(d.lop).toHaveLength(2);
     const c = d.lop[0];
     expect(c.loai).toBe('chu');

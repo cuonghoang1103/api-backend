@@ -29,6 +29,7 @@ import * as dung from './trinhDung';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docKho, tepTrongKho } from './khoStudio';
 import { nhipCuaTep } from './nhip';
+import { khoangLangCua, taoPhuDe } from './phuDeTuDong';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 
@@ -364,6 +365,31 @@ function dangKyIpc(): void {
   });
   xuLy(KENH.congCu, () => trangThaiCongCu());
   xuLy(KENH.congCuCai, (g: unknown) => caiGoi(g as 'tach-nhac'));
+  xuLy(KENH.khoangLang, async (id: unknown, ban: unknown, ds: unknown, ng: unknown, tt: unknown) => {
+    const m = kiemMucId(id);
+    if (!m || !Array.isArray(ds)) return { ok: false, loi: 'Tham số không hợp lệ.' };
+    const khoang: Array<{ nguon: string; a: number; b: number }> = [];
+    for (const n of ds.slice(0, 50)) {
+      if (typeof n !== 'string') continue;
+      const mm = n === '' ? m : kiemMucId(n);
+      if (!mm) continue;
+      const b = n === '' && ban === 'viGoc' ? 'viGoc' : 'vi';
+      const p = await tepVideoCua(hang.thuMucKetQua, mm, b) ?? await tepVideoCua(hang.thuMucKetQua, mm, b === 'vi' ? 'viGoc' : 'vi');
+      if (!p) continue;
+      try {
+        for (const k of await khoangLangCua(p, typeof ng === 'number' ? ng : -35, typeof tt === 'number' ? tt : 0.6)) khoang.push({ nguon: n, ...k });
+      } catch (e) { return { ok: false, loi: (e as Error).message }; }
+    }
+    return { ok: true, khoang };
+  });
+  xuLy(KENH.taoPhuDe, async (id: unknown, nn: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const p = await tepVideoCua(hang.thuMucKetQua, m, 'vi') ?? await tepVideoCua(hang.thuMucKetQua, m, 'viGoc');
+    if (!p) return { ok: false, loi: 'Không tìm thấy tệp video.' };
+    const ngonNgu = nn === 'vi' || nn === 'en' || nn === 'zh' ? nn : 'auto';
+    return taoPhuDe(p, m, ngonNgu, () => undefined);
+  });
   xuLy(KENH.tachNhac, async (id: unknown, ban: unknown) => {
     const m = kiemMucId(id);
     if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };

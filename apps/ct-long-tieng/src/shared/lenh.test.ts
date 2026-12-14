@@ -88,14 +88,14 @@ describe('lệnh thời gian + cài đặt', () => {
     expect(apDung(x, { loai: 'suaClip', id: c1.id, amLuong: 5, tat: true }).duAn.chuoi[0]).toMatchObject({ amLuong: 2, tat: true });
   });
   it('âm thanh / khung / phụ đề đi qua chuẩn hoá', () => {
-    expect(apDung(d0, { loai: 'datAmThanh', amLuong: 5 }).duAn.amThanh).toEqual({ ranh: 'vi', amLuong: 2 });
+    expect(apDung(d0, { loai: 'datAmThanh', amLuong: 5 }).duAn.amThanh).toMatchObject({ ranh: 'vi', amLuong: 2 });
     expect(apDung(d0, { loai: 'datKhung', khung: '9:16', reX: 0.2 }).duAn.xuat).toMatchObject({ khung: '9:16', reX: 0.2 });
     expect(apDung(d0, { loai: 'datKhung', khung: '4:3' as never }).duAn.xuat.khung).toBe('goc');
     expect(apDung(d0, { loai: 'datPhuDe', thayDoi: { bat: true, nguon: 'ca-hai' } }).duAn.phuDe).toMatchObject({ bat: true, nguon: 'ca-hai' });
   });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(35);
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(36);
   });
 });
 
@@ -194,5 +194,15 @@ describe('lịch sử', () => {
     // Mốc cắt: 0, 1 (phách mạnh đầu), 2, 3, 4, 5 ⇒ 5 clip; 5 sao trước, rồi 3 sao, xoay vòng; đoạn 0 sao bị bỏ.
     expect(r.chuoi.map((c) => [c.a, c.b])).toEqual([[50, 51], [10, 11], [50, 51], [11, 12], [50, 51]]);
     expect(r.chuoi.every((c) => c.tat)).toBe(true);
+  });
+
+  it('cắt khoảng lặng theo giây nguồn, giữ đệm mỗi đầu, mọi clip cùng nguồn', () => {
+    let d = duAnMoi(100); // một clip 0–100
+    d = apDung(d, { loai: 'datAmThanh', khuNhieu: true, chuanHoa: true }).duAn;
+    expect(d.amThanh).toMatchObject({ khuNhieu: true, chuanHoa: true, giamNhacKhiNoi: true });
+    const r = apDung(d, { loai: 'catKhoangLang', khoang: [{ nguon: '', a: 10, b: 12 }, { nguon: '', a: 50, b: 50.2 }, { nguon: 'khac', a: 0, b: 90 }], dem: 0.25 }, 100).duAn;
+    // 10.25–11.75 bị bỏ (1,5 s); đoạn 0,2 s quá ngắn; nguồn khác không đụng.
+    expect(r.chuoi.map((c) => [c.a, c.b])).toEqual([[0, 10.25], [11.75, 100]]);
+    expect(apDung(d, { loai: 'catKhoangLang', khoang: [{ nguon: '', a: 0, b: 100 }], dem: 0 }).loi).toMatch(/im lặng/);
   });
 });

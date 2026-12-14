@@ -67,6 +67,8 @@ export const KENH = {
   congCuCai: 'ctlt:cong-cu-cai',
   congCuDoi: 'ctlt:cong-cu-doi',
   tachNhac: 'ctlt:tach-nhac',
+  khoangLang: 'ctlt:khoang-lang',
+  taoPhuDe: 'ctlt:tao-phu-de',
   khoVaoMuc: 'ctlt:kho-vao-muc',
 } as const;
 
@@ -268,6 +270,10 @@ export interface CtltApi {
   onCongCuDoi(cb: (t: TrangThaiCongCu) => void): () => void;
   /** Tách giọng/nhạc tiếng của bản video `ban` của mục (chạy nền; xong thì `tuLieu` có `tach`). */
   tachNhac(mucId: string, ban: 'vi' | 'viGoc'): Promise<KetQuaThaoTac>;
+  /** Dò khoảng lặng của các nguồn clip ('' = video chính của `mucId`, bản `ban`) — giây nguồn. */
+  khoangLang(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[], nguong: number, toiThieu: number): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number }> }>;
+  /** Phụ đề tự động bằng Whisper trên máy cho video của mục (chạy nền; xong thì có tệp .srt cạnh video). */
+  taoPhuDe(mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh'): Promise<KetQuaThaoTac>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */
   khoVaoMuc(mucId: string, duongDan: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
   onTuLieuDoi(cb: () => void): () => void;

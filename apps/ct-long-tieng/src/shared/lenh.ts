@@ -55,7 +55,8 @@ export type Lenh =
   | { loai: 'suaAmPhu'; id: string; thayDoi: Partial<Omit<AmPhu, 'id' | 'khoId' | 'tep'>> }
   | { loai: 'xoaAmPhu'; id: string }
   // Âm thanh, phụ đề, khung, xuất
-  | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number }
+  | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean }
+  | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
   | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number }
   | { loai: 'datXuat'; chatLuong?: ChatLuong; kemPhuDeMem?: boolean }
@@ -94,7 +95,8 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   themAmPhu: 'Thêm nhạc nền (kieu nhac) hoặc hiệu ứng âm thanh (kieu sfx) từ kho CT Studio: khoId + tep (đường dẫn trong kho, lấy từ danh sách kho), thoiLuongTep, lufs (doLonLUFS của mục kho), batDau/ketThuc (giây dựng), lapLai, amLuong 0..2 (sau khi đã chuẩn hoá −16 LUFS; nhạc nền nên ~0,3 để không lấn giọng).',
   suaAmPhu: 'Sửa âm thanh phụ theo id: batDau, ketThuc, a (bắt đầu từ giây này của tệp), amLuong, lapLai, moVao/moRa (giây làm to dần/nhỏ dần).',
   xoaAmPhu: 'Xoá âm thanh phụ theo id.',
-  datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng) và âm lượng 0..2.',
+  datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok).',
+  catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
@@ -397,7 +399,28 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       if (!Number.isFinite(thoiLuong)) return { duAn: d, loi: 'Chưa biết độ dài video chính.' };
       return { duAn: { ...d, chuoi: [{ id: 'c1', nguon: '', a: 0, b: thoiLuong, amLuong: 1, tat: false }] } };
     case 'datAmThanh':
-      return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, ...pick(L, ['ranh', 'amLuong']) } }) };
+      return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, ...pick(L, ['ranh', 'amLuong', 'khuNhieu', 'giamNhacKhiNoi', 'chuanHoa']) } }) };
+    case 'catKhoangLang': {
+      const dem = so(lenh.dem) ? Math.max(0, Math.min(1, lenh.dem)) : 0.15;
+      const ds = (Array.isArray(lenh.khoang) ? lenh.khoang : []).filter((k) => k && typeof k.nguon === 'string' && so(k.a) && so(k.b) && k.b - k.a > 2 * dem + 0.1);
+      const cat: Array<[number, number]> = [];
+      let T = 0;
+      for (const c of d.chuoi) {
+        for (const k of ds) {
+          if (k.nguon !== c.nguon) continue;
+          const a = Math.max(c.a, k.a + dem);
+          const b = Math.min(c.b, k.b - dem);
+          if (b - a >= 0.1) cat.push([T + a - c.a, T + b - c.a]);
+        }
+        T += c.b - c.a;
+      }
+      if (!cat.length) return { duAn: d, loi: 'Không có khoảng lặng nào đủ dài để cắt.' };
+      const bo = cat.reduce((s2, [a, b]) => s2 + b - a, 0);
+      if (bo >= T - 0.2) return { duAn: d, loi: 'Cả bản dựng đều im lặng — không cắt.' };
+      let x = d;
+      for (const [a, b] of cat.sort((p, q) => q[0] - p[0])) x = xoaKhoang(x, a, b);
+      return { duAn: x };
+    }
     case 'datPhuDe':
       return { duAn: chuanHoaDuAn({ ...d, phuDe: { ...d.phuDe, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } }) };
     case 'datKhung':

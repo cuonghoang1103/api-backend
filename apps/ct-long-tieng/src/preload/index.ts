@@ -83,6 +83,8 @@ const api: CtltApi = {
     return () => { ipcRenderer.removeListener(KENH.congCuDoi, f); };
   },
   tachNhac: (id, ban) => goi(KENH.tachNhac, id, ban),
+  khoangLang: (id, ban, ds, ng, tt) => goi(KENH.khoangLang, id, ban, ds, ng, tt),
+  taoPhuDe: (id, nn) => goi(KENH.taoPhuDe, id, nn),
   khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),
   onTuLieuDoi: (cb) => {
     const f = () => cb();

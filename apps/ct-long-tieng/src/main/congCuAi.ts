@@ -106,6 +106,7 @@ function chayPip(args: string[], bao: (phanTram: number, chiTiet: string) => voi
   return new Promise((resolve, reject) => {
     const proc = spawn(pyVenv(), ['-m', 'pip', ...args, '--progress-bar', 'raw', '--disable-pip-version-check'], { windowsHide: true });
     let soThu = 0;
+    let soTai = 0;
     let duoi = '';
     let pt = 0;
     const doc = (b: Buffer) => {
@@ -116,7 +117,13 @@ function chayPip(args: string[], bao: (phanTram: number, chiTiet: string) => voi
         const thu = /^(Collecting|Requirement already satisfied:?)\s+(\S+)/.exec(s);
         const tai = /^Progress (\d+) of (\d+)/.exec(s);
         if (thu) { soThu += 1; pt = Math.max(pt, Math.min(40, soThu * 1.2)); bao(pt, `Kiểm tra ${thu[2]}`); }
-        else if (tai) { const x = Number(tai[1]) / Math.max(1, Number(tai[2])); bao(Math.max(pt, 40 + 45 * x), `Đang tải… ${Math.round((Number(tai[2]) / 1e6) * x)} / ${Math.round(Number(tai[2]) / 1e6)} MB`); }
+        else if (tai) {
+          // Mỗi gói tải một thanh riêng ⇒ quy về một thanh chung đi lên dần (không tụt về khi sang gói mới).
+          const x = Number(tai[1]) / Math.max(1, Number(tai[2]));
+          if (Number(tai[1]) === 0) soTai += 1;
+          pt = Math.max(pt, 40 + 45 * (1 - 0.75 ** (Math.max(0, soTai - 1) + x)));
+          bao(pt, `Đang tải gói thứ ${Math.max(1, soTai)}… ${Math.round((Number(tai[2]) / 1e6) * x)} / ${Math.round(Number(tai[2]) / 1e6)} MB`);
+        }
         else if (/^Installing collected packages/.test(s)) { pt = 88; bao(pt, 'Đang cài các gói…'); }
         else if (/^Successfully installed/.test(s)) bao(99, 'Xong.');
       }

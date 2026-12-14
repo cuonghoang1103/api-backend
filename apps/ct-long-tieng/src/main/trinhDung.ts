@@ -229,7 +229,7 @@ export async function xuatChay(
     if (dai < 0.05 || m.amLuong <= 0) continue;
     const tep = await tepTrongKho(m.tep);
     if (!tep) return huyVoi(`Không tìm thấy "${m.ten || m.tep}" trong kho CT Studio (~/Documents/ct-studio-kho) — kho đã đổi hoặc chưa có trên máy này.`);
-    amPhuXuat.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa });
+    amPhuXuat.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu });
   }
   // Ghi nguồn: mọi mục kho đã dùng (ảnh lớp phủ + âm thanh phụ).
   const idKho = [...d.lop.flatMap((l) => (l.loai === 'anh' && l.khoId ? [l.khoId] : [])), ...d.amPhu.map((m) => m.khoId)];
@@ -269,6 +269,7 @@ export async function xuatChay(
       const args = dungLenhXuat({
         clip: clipXuat, amPhu: amPhuXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
         maHoa, chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
+        xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null },
       });
       const proc = spawn(ff!, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
       p.proc = proc;

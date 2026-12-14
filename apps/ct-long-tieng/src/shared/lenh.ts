@@ -40,7 +40,7 @@ export type Lenh =
   | { loai: 'tachXoa'; t: number; phia: 'truoc' | 'sau' }
   | { loai: 'catTai'; t: number }
   | { loai: 'xoaClip'; id: string }
-  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac'; toc?: number; duongCong?: DuongCong; chuyen?: ChuyenCanh | null; chuyenDong?: ChuyenDong | null; xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh' | null }
+  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac'; toc?: number; duongCong?: DuongCong; chuyen?: ChuyenCanh | null; chuyenDong?: ChuyenDong | null; xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh' | null; theo?: Array<[number, number, number]> | null }
   | { loai: 'chuyenCanhTatCa'; kieu: string | null; dai?: number }
   | { loai: 'datMau'; thayDoi: Partial<MauToanBai> }
   | { loai: 'datHieuUngNhip'; thayDoi: Partial<HieuUngNhip> }
@@ -89,7 +89,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   tachXoa: 'Tách tại t rồi xoá phần trước hoặc phần sau.',
   catTai: 'Tách clip ở giây dựng t thành hai clip (phím S / ⌘B).',
   xoaClip: 'Xoá một clip khỏi rãnh video chính theo id; phần sau dồn lên.',
-  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước), toc 0,1–8 (tốc độ), duongCong deu | tang | giam | montage | hero | bullet | nhay-vao | nhay-ra (speed ramp), chuyen {kieu, dai} = chuyển cảnh VÀO clip (kieu: whip-trai, whip-phai, zoom, blur, spin, glitch, flash, den, mo hoặc xfade:<tên xfade ffmpeg>; null = cắt thẳng), chuyenDong zoom-vao | zoom-ra | lia-trai | lia-phai | lia-len | lia-xuong (Ken Burns; null = tắt), xoaPhong mo | den | trang | xanh (xoá phông sau người, null = tắt). Đổi tốc độ làm clip dài/ngắn lại, phần sau dồn theo.',
+  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước), toc 0,1–8 (tốc độ), duongCong deu | tang | giam | montage | hero | bullet | nhay-vao | nhay-ra (speed ramp), chuyen {kieu, dai} = chuyển cảnh VÀO clip (kieu: whip-trai, whip-phai, zoom, blur, spin, glitch, flash, den, mo hoặc xfade:<tên xfade ffmpeg>; null = cắt thẳng), chuyenDong zoom-vao | zoom-ra | lia-trai | lia-phai | lia-len | lia-xuong (Ken Burns; null = tắt), xoaPhong mo | den | trang | xanh (xoá phông sau người, null = tắt), theo [[giây nguồn, cx, cy]…] vệt reframe (thường do công cụ "Tự reframe theo người" đặt; null = bỏ). Đổi tốc độ làm clip dài/ngắn lại, phần sau dồn theo.',
   chuyenCanhTatCa: 'Đặt cùng một chuyển cảnh cho MỌI chỗ nối giữa các clip (kieu null = bỏ hết), dai giây (mặc định 0,5).',
   datMau: 'Màu toàn bài: lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, sang/tuongPhan/baoHoa/nhietDo −1..1, hat (hạt phim) 0..1, toiVien 0..1, lopPhu {tep, ten, cheDo normal|screen|overlay|softlight|multiply|addition|lighten|darken, doMo} hoặc null.',
   datHieuUngNhip: 'Hiệu ứng trên mốc nhịp: theo beat | downbeat; punch (zoom giật), rung, chop (chớp sáng), rgb (tách màu) — mỗi cái 0..1, 0 = tắt. Cần có mốc nhịp (Bắt nhịp nhạc nền trước).',
@@ -319,7 +319,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
         const chuoi2 = x.chuoi.map((y) => (y.id === c.id ? (moi as unknown as typeof c2) : y));
         x = dieuChinhDai({ ...x, chuoi: chuoi2 }, T0 + cu, moiDai - cu);
       }
-      if (lenh.chuyen !== undefined || lenh.chuyenDong !== undefined || lenh.xoaPhong !== undefined) {
+      if (lenh.chuyen !== undefined || lenh.chuyenDong !== undefined || lenh.xoaPhong !== undefined || lenh.theo !== undefined) {
         x = {
           ...x,
           chuoi: x.chuoi.map((y) => {
@@ -328,6 +328,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
             if (lenh.chuyen !== undefined) { const ch = lenh.chuyen ? chuanHoaChuyen(lenh.chuyen) : null; if (ch) z.chuyen = ch; else delete z.chuyen; }
             if (lenh.chuyenDong !== undefined) { if (lenh.chuyenDong) z.chuyenDong = lenh.chuyenDong; else delete z.chuyenDong; }
             if (lenh.xoaPhong !== undefined) { if (lenh.xoaPhong) z.xoaPhong = lenh.xoaPhong; else delete z.xoaPhong; }
+            if (lenh.theo !== undefined) { if (lenh.theo) z.theo = lenh.theo; else delete z.theo; }
             return z as unknown as typeof y;
           }),
         };

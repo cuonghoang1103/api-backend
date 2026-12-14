@@ -32,6 +32,7 @@ import { nhipCuaTep } from './nhip';
 import { khoangLangCua, taoPhuDe } from './phuDeTuDong';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
+import { theoDoiVung } from './tachNguoi';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 const DEV_URL = process.env.CTLT_DEV_URL ?? null;
@@ -381,6 +382,16 @@ function dangKyIpc(): void {
       } catch (e) { return { ok: false, loi: (e as Error).message }; }
     }
     return { ok: true, khoang };
+  });
+  xuLy(KENH.theoDoi, async (id: unknown, ng: unknown, ban: unknown, a: unknown, b: unknown, cd: unknown, vung: unknown) => {
+    const m = kiemMucId(id);
+    const nguon = typeof ng === 'string' && (ng === '' || kiemMucId(ng)) ? ng : null;
+    if (!m || nguon === null || typeof a !== 'number' || typeof b !== 'number' || !(b > a)) return { ok: false, loi: 'Tham số không hợp lệ.' };
+    const banV = ban === 'viGoc' ? 'viGoc' : 'vi';
+    const tep = await tepVideoCua(hang.thuMucKetQua, nguon || m, banV) ?? await tepVideoCua(hang.thuMucKetQua, nguon || m, banV === 'vi' ? 'viGoc' : 'vi');
+    if (!tep) return { ok: false, loi: 'Không tìm thấy video.' };
+    const vg = Array.isArray(vung) && vung.length === 4 && vung.every((x) => typeof x === 'number' && x >= 0 && x <= 1) ? (vung as [number, number, number, number]) : undefined;
+    return theoDoiVung(tep, a, b, cd === 'bam' ? 'bam' : 'mat', vg);
   });
   xuLy(KENH.khungMau, (id: unknown, v: unknown, t: unknown, cd: unknown) => {
     const m = kiemMucId(id);

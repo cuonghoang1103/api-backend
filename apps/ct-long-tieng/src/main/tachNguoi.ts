@@ -97,3 +97,50 @@ export async function matNguoiAnh(bgra: Buffer, w: number, h: number): Promise<B
     p.stdin.end(bgra);
   });
 }
+
+/**
+ * Theo dõi trên khúc [a, b] (giây nguồn) của tệp: `mat` = khuôn mặt / người lớn nhất (reframe), `bam` = bám một vùng
+ * từ khung đầu (chữ/sticker bám vật). Trả mẫu [giây nguồn, khung chuẩn 0..1] — null ở khung không thấy.
+ */
+export async function theoDoiVung(
+  tep: string, a: number, b: number, cheDo: 'mat' | 'bam', vung?: [number, number, number, number],
+): Promise<{ ok: boolean; loi?: string; mau?: Array<{ t: number; r: [number, number, number, number] | null; c?: number }> }> {
+  const tg = await layTachNguoi();
+  if (!tg.p) return { ok: false, loi: tg.loi ?? 'Không có công cụ Vision.' };
+  const ff = await layFfmpeg();
+  if (!ff) return { ok: false, loi: 'Không có ffmpeg.' };
+  const fps = cheDo === 'mat' ? 4 : 15;
+  const dai = Math.max(0.1, Math.min(600, b - a));
+  // Cỡ phân tích nhỏ (cạnh dài 512) — đủ cho mặt/vật, nhanh.
+  const doc = await new Promise<string>((res) => {
+    const p = spawn(ff, ['-hide_banner', '-nostdin', '-i', tep], { stdio: ['ignore', 'ignore', 'pipe'] });
+    let e = '';
+    p.stderr.on('data', (c: Buffer) => { e += c.toString(); });
+    p.on('close', () => res(e));
+    p.on('error', () => res(''));
+  });
+  const k = /Stream #\d+:\d+[^\n]*Video:[^\n]*?\b(\d{2,5})x(\d{2,5})\b/.exec(doc);
+  const rot = /rotation of (-?\d+)/.exec(doc) ?? /rotate\s*:\s*(-?\d+)/.exec(doc);
+  let rN = k ? Number(k[1]) : 1920;
+  let cN = k ? Number(k[2]) : 1080;
+  if (rot && Math.abs(Number(rot[1])) % 180 === 90) [rN, cN] = [cN, rN];
+  const s = 512 / Math.max(rN, cN);
+  const w = Math.max(16, Math.round((rN * s) / 2) * 2);
+  const h = Math.max(16, Math.round((cN * s) / 2) * 2);
+  const giaiMa = spawn(ff, ['-hide_banner', '-nostdin', '-v', 'error', '-ss', String(Math.max(0, a)), '-t', String(dai), '-i', tep, '-vf', `fps=${fps},scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], { stdio: ['ignore', 'pipe', 'ignore'] });
+  const thamSo = cheDo === 'mat' ? ['--mat', String(w), String(h)] : ['--bam', String(w), String(h), ...(vung ?? [0.4, 0.4, 0.2, 0.2]).map((x) => x.toFixed(4))];
+  const v = spawn(tg.p, thamSo, { stdio: ['pipe', 'pipe', 'ignore'] });
+  giaiMa.stdout.pipe(v.stdin);
+  v.stdin.on('error', () => undefined);
+  let ra = '';
+  v.stdout.on('data', (c: Buffer) => { ra += c.toString(); });
+  const m = await new Promise<number | null>((res) => { v.on('close', res); v.on('error', () => res(-1)); });
+  if (m !== 0) return { ok: false, loi: 'Vision không chạy được.' };
+  const mau = ra.split('\n').filter(Boolean).map((d, i) => {
+    const t = a + i / fps;
+    if (d.trim() === '-') return { t, r: null };
+    const so = d.trim().split(/\s+/).map(Number);
+    return { t, r: [so[0], so[1], so[2], so[3]] as [number, number, number, number], ...(so.length > 4 ? { c: so[4] } : {}) };
+  });
+  return { ok: true, mau };
+}

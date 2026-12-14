@@ -85,6 +85,7 @@ const api: CtltApi = {
   tachNhac: (id, ban) => goi(KENH.tachNhac, id, ban),
   khoangLang: (id, ban, ds, ng, tt) => goi(KENH.khoangLang, id, ban, ds, ng, tt),
   taoPhuDe: (id, nn) => goi(KENH.taoPhuDe, id, nn),
+  theoDoi: (id, ng, ban, a, b, cd, vung) => goi(KENH.theoDoi, id, ng, ban, a, b, cd, vung),
   khungMau: (id, d, t, cd) => goi(KENH.khungMau, id, d, t, cd ?? 'mau'),
   khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),
   onTuLieuDoi: (cb) => {

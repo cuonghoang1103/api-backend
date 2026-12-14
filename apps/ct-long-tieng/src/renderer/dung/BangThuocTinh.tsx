@@ -2,6 +2,7 @@
  * Bảng thuộc tính bên phải: lớp đang chọn (mọi ô sửa = lệnh `suaLop`, kéo thanh trượt gộp thành một bước hoàn tác),
  * hoặc tóm tắt dự án + phím tắt khi chưa chọn gì.
  */
+import { lamMuotTheo, rutGon } from '../../shared/reframe';
 import { CHUYEN_DONG, FONT_CHU, TEN_CHUYEN_DONG, type ChuyenDong, type AmPhu, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import { Icon } from '../Hinh';
@@ -108,6 +109,34 @@ function OTg({ nhan, gt, doi }: { nhan: string; gt: number; doi: (v: number) => 
   );
 }
 
+/** Tự reframe theo người: Vision dò mặt/người trên khúc clip ⇒ vệt tâm mượt ⇒ vùng cắt chạy theo khi xuất (9:16 từ ngang…). */
+function NutReframe({ clip, duAn, nguon, thucHien }: { clip: Clip; duAn: DuAn; nguon: { muc: string; ban: 'vi' | 'viGoc' }; thucHien: ThucHien }) {
+  const [dang, datDang] = useState(false);
+  const [bao, datBao] = useState<string | null>(null);
+  const chay = async () => {
+    datDang(true);
+    datBao(null);
+    const r = await window.ctlt.theoDoi(nguon.muc, '', nguon.ban, clip.a, clip.b, 'mat');
+    datDang(false);
+    if (!r.ok || !r.mau) { datBao(r.loi ?? 'Không dò được.'); return; }
+    const theo = lamMuotTheo(r.mau);
+    if (!theo.length) { datBao('Không thấy người/khuôn mặt trong clip này.'); return; }
+    if (duAn.xuat.cachVua !== 'cat') thucHien({ loai: 'datKhung', cachVua: 'cat' }, null);
+    thucHien({ loai: 'suaClip', id: clip.id, theo: rutGon(theo, 240) }, null);
+    const thay = r.mau.filter((m) => m.r).length;
+    datBao(`Đã bám theo người (${thay}/${r.mau.length} khung thấy).`);
+  };
+  return (
+    <>
+      <div className="hang" style={{ gap: 6 }}>
+        <button className="nut nho" disabled={dang} onClick={() => void chay()}>{dang ? 'Đang dò người…' : clip.theo ? 'Dò lại' : 'Tự reframe theo người'}</button>
+        {clip.theo && <button className="nut nho" onClick={() => thucHien({ loai: 'suaClip', id: clip.id, theo: null })}>Bỏ</button>}
+      </div>
+      {bao && <span className="goi-y rong">{bao}</span>}
+    </>
+  );
+}
+
 export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong, thoiLuong, khung, tenNguon, tuLieuCua, banCua }: {
   duAn: DuAn; lop: Lop | null; clip: Clip | null; am: AmPhu | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; tong: number; thoiLuong: number; khung: number;
   tenNguon: (n: string) => string; tuLieuCua: (c: Clip) => TuLieu | undefined; banCua: (n: string) => { muc: string; ban: 'vi' | 'viGoc' };
@@ -167,6 +196,8 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
             <option value="">Không</option>
             {CHUYEN_DONG.map((k) => <option key={k} value={k}>{TEN_CHUYEN_DONG[k]}</option>)}
           </select>
+          <label>Reframe</label>
+          <NutReframe clip={clip} duAn={duAn} nguon={banCua(clip.nguon)} thucHien={thucHien} />
           <label>Xoá phông</label>
           <select className="o-nhap" value={clip.xoaPhong ?? ''} aria-label="Xoá phông sau người" onChange={(e) => thucHien({ loai: 'suaClip', id: clip.id, xoaPhong: (e.target.value || null) as 'mo' | null })}>
             <option value="">Giữ nền</option><option value="mo">Nền mờ</option><option value="den">Nền đen</option><option value="trang">Nền trắng</option><option value="xanh">Phông xanh</option>

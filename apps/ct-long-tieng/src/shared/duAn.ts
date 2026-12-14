@@ -155,6 +155,8 @@ export interface Clip {
   chuyenDong?: ChuyenDong;
   /** Xoá phông (tách người trên máy khi xuất): nền mờ / đen / trắng / phông xanh. */
   xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh';
+  /** Reframe theo người: vệt tâm [giây nguồn, cx, cy] (chuẩn 0..1 của khung nguồn) — vùng cắt chạy theo. */
+  theo?: Array<[number, number, number]>;
 }
 
 /** Chuyển cảnh: `xfade:<tên>` (bộ lọc xfade của ffmpeg) hoặc kiểu dựng sẵn whip/zoom/spin/glitch…; dài 0,1–2 s. */
@@ -395,6 +397,14 @@ export function chuanHoaNhip(v: unknown): HieuUngNhip {
   return { theo: mot(o.theo, ['beat', 'downbeat'] as const, 'downbeat'), punch: so(o.punch, 0, 0, 1), rung: so(o.rung, 0, 0, 1), chop: so(o.chop, 0, 0, 1), rgb: so(o.rgb, 0, 0, 1) };
 }
 
+export function chuanHoaTheo(v: unknown): Array<[number, number, number]> | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const ra = v.slice(0, 4000).filter((x): x is [number, number, number] => Array.isArray(x) && x.length === 3 && x.every((y) => typeof y === 'number' && Number.isFinite(y)))
+    .map((x) => [Math.max(0, x[0]), Math.min(1, Math.max(0, x[1])), Math.min(1, Math.max(0, x[2]))] as [number, number, number])
+    .sort((a, b) => a[0] - b[0]);
+  return ra.length ? ra : undefined;
+}
+
 export function chuanHoaChuyen(v: unknown): ChuyenCanh | null {
   if (typeof v !== 'object' || v === null) return null;
   const o = v as Record<string, unknown>;
@@ -421,6 +431,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(chuanHoaChuyen(o.chuyen) ? { chuyen: chuanHoaChuyen(o.chuyen)! } : {}),
     ...(typeof o.chuyenDong === 'string' && (CHUYEN_DONG as string[]).includes(o.chuyenDong) ? { chuyenDong: o.chuyenDong as ChuyenDong } : {}),
     ...(['mo', 'den', 'trang', 'xanh'].includes(o.xoaPhong as string) ? { xoaPhong: o.xoaPhong as 'mo' } : {}),
+    ...(chuanHoaTheo(o.theo) ? { theo: chuanHoaTheo(o.theo) } : {}),
   };
 }
 

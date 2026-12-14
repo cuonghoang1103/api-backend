@@ -263,6 +263,19 @@ export async function xuatChay(
     if (Math.abs(rN / cN - tl) < 0.01) return { kieu: 'gian' };
     return d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
   };
+  /** Reframe theo người: vệt tâm chuẩn ⇒ góc trên-trái vùng cắt (px, chẵn, kẹp trong khung nguồn). */
+  const vuaTheo = (v: VuaKhung, theo: Array<[number, number, number]> | undefined, rN: number, cN: number): VuaKhung => {
+    if (v.kieu !== 'cat' || !theo?.length) return v;
+    const chan = (x: number) => Math.floor(x / 2) * 2;
+    return {
+      ...v,
+      theo: theo.map(([t, cx, cy]) => ({
+        t,
+        x: chan(Math.min(rN - v.rong, Math.max(0, cx * rN - v.rong / 2))),
+        y: chan(Math.min(cN - v.cao, Math.max(0, cy * cN - v.cao / 2))),
+      })),
+    };
+  };
   const clipXuat: ClipXuat[] = [];
   for (const c of chuoi) {
     const n = tepNguon.get(c.nguon)!;
@@ -273,7 +286,7 @@ export async function xuatChay(
       tepAm = c.amNguon === 'giong' ? t.giong : t.nhac;
     }
     clipXuat.push({
-      tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaCua(n.rong, n.cao),
+      tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaTheo(vuaCua(n.rong, n.cao), c.theo, n.rong, n.cao),
       thoiLuongNguon: n.thoiLuong,
       ...(tepAm ? { tepAm } : {}),
       ...((c.toc ?? 1) !== 1 || c.duongCong ? { buoc: buocToc(c) } : {}),

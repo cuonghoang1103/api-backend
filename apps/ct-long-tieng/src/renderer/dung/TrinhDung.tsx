@@ -4,6 +4,7 @@
  * phím tắt, và (đợt 2) khung chat AI dùng chung một cửa, chung undo/redo.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { tamTai } from '../../shared/reframe';
 import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi } from '../../shared/chuoi';
 import { duAnMoi, tiLeKhung, vungCat, type AmPhu, type CauTg, type Clip, type DuAn, type Lop } from '../../shared/duAn';
 import { heSoChuanHoa } from '../../shared/kho';
@@ -605,6 +606,13 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
   let kieuVideo: React.CSSProperties = { left: 0, top: 0, width: '100%', height: '100%', objectFit: 'fill' };
   if (cheDo === 'cat') {
     const c = vungCat(vw, vh, R, duAn.xuat.reX, duAn.xuat.reY);
+    // Reframe theo người: vùng cắt dời theo vệt tâm của clip đang phát (cùng công thức với bản xuất).
+    const vt = viTriTrongChuoi(duAn.chuoi, t);
+    const tam = vt ? tamTai(duAn.chuoi[vt.i].theo ?? [], vt.tn) : null;
+    if (tam) {
+      c.x = Math.min(vw - c.rong, Math.max(0, tam[0] * vw - c.rong / 2));
+      c.y = Math.min(vh - c.cao, Math.max(0, tam[1] * vh - c.cao / 2));
+    }
     const k = fw / c.rong;
     kieuVideo = { left: -c.x * k, top: -c.y * k, width: vw * k, height: vh * k, objectFit: 'fill' };
   } else if (cheDo === 'nen-mo') {

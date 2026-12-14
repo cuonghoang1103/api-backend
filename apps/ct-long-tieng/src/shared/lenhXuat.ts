@@ -6,9 +6,11 @@
  *   [i:a] 48 kHz stereo → âm lượng clip → đệm/xén đúng độ dài   (không tiếng ⇒ im lặng) ⇒ [a_i]
  *   concat n clip ⇒ [vc][ac] → overlay luồng ảnh phủ (thời gian DỰNG, concat demuxer) → yuv420p
  */
+import { bieuThucTheo, rutGon } from './reframe';
 import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip, locThemChuyen, type HieuUngNhip, type MauToanBai } from './hieuUng';
 
-export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number } | { kieu: 'nen-mo' };
+/** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
+export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number; theo?: Array<{ t: number; x: number; y: number }> } | { kieu: 'nen-mo' };
 
 export interface ClipXuat {
   tep: string;
@@ -110,7 +112,12 @@ const s3 = (n: number) => String(Math.round(n * 1000) / 1000);
 
 /** Chuỗi lọc đưa một luồng hình `vao` vào khung W×H theo `vua`, kết thúc ở nhãn `ra`. */
 export function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: string, hau: string): string[] {
-  if (vua.kieu === 'cat') return [`${vao}crop=${vua.rong}:${vua.cao}:${vua.x}:${vua.y},scale=${W}:${H}:flags=lanczos,setsar=1,${hau}${ra}`];
+  if (vua.kieu === 'cat') {
+    const th = vua.theo?.length ? rutGon(vua.theo, 60) : null;
+    const x = th ? bieuThucTheo(th.map((p) => ({ t: p.t, v: p.x }))) : String(vua.x);
+    const y = th ? bieuThucTheo(th.map((p) => ({ t: p.t, v: p.y }))) : String(vua.y);
+    return [`${vao}crop=${vua.rong}:${vua.cao}:${x}:${y},scale=${W}:${H}:flags=lanczos,setsar=1,${hau}${ra}`];
+  }
   if (vua.kieu === 'nen-mo') {
     const k = ra.slice(1, -1);
     return [
@@ -197,11 +204,14 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     ];
     const daiTong = b.padT + b.tT / b.vT + b.dai + b.tS / b.vS + b.padS;
     if (!t.nenSan) {
+      // Vệt reframe: giây nguồn ⇒ giây của luồng sau khi đổi tốc độ (vùng cắt nằm sau bước tốc độ).
+      const raTai = (u: number) => { let o = 0; for (const p of phan) { if (u <= p.tu) break; o += (Math.min(u, p.den) - p.tu) / p.v; } return o; };
+      const vua: VuaKhung = c.vua.kieu === 'cat' && c.vua.theo?.length ? { ...c.vua, theo: c.vua.theo.map((p) => ({ ...p, t: raTai(p.t - goc) })) } : c.vua;
       const vVao = nhanh(`[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
       const hau = [`fps=${t.fps}`, 'format=yuv420p'];
       if (b.padT > 0.001 || b.padS > 0.001) hau.push(`tpad=start_mode=clone:start_duration=${s3(b.padT)}:stop_mode=clone:stop_duration=${s3(b.padS)}`);
       const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
-      loc.push(...locVua(vVao, c.vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
+      loc.push(...locVua(vVao, vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
     }
     if (t.coTieng && !t.chiHinh) {
       const tail = `volume=${s3(c.amLuong)},apad,atrim=duration=${s3(b.dai)},asetpts=PTS-STARTPTS[a${i}]`;

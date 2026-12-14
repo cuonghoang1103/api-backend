@@ -71,6 +71,11 @@ export const KENH = {
   khungMau: 'ctlt:khung-mau',
   theoDoi: 'ctlt:theo-doi',
   bamLop: 'ctlt:bam-lop',
+  tuDungTrangThai: 'ctlt:tu-dung-trang-thai',
+  tuDungChay: 'ctlt:tu-dung-chay',
+  tuDungHuy: 'ctlt:tu-dung-huy',
+  tuDungDong: 'ctlt:tu-dung-dong',
+  tuDungTep: 'ctlt:tu-dung-tep',
   taoPhuDe: 'ctlt:tao-phu-de',
   khoVaoMuc: 'ctlt:kho-vao-muc',
 } as const;
@@ -278,6 +283,13 @@ export interface CtltApi {
   khoangLang(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[], nguong: number, toiThieu: number): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number }> }>;
   /** Vision trên máy: theo mặt/người (`mat`, reframe) hoặc bám một vùng (`bam`) trong khúc [a, b] giây nguồn. */
   theoDoi(mucId: string, nguon: string, ban: 'vi' | 'viGoc', a: number, b: number, cheDo: 'mat' | 'bam', vung?: [number, number, number, number]): Promise<{ ok: boolean; loi?: string; mau?: Array<{ t: number; r: [number, number, number, number] | null; c?: number }> }>;
+  /** "Tự dựng một lệnh" — gọi công cụ dung-video có sẵn trên máy (dung.sh). */
+  tuDungTrangThai(): Promise<{ co: boolean; daCai: boolean; viTri: string; loi?: string }>;
+  tuDungChay(mucId: string, tc: { khung: 'ca-hai' | 'doc' | 'ngang'; tieuDe?: string; giuLang?: boolean; nhanh?: boolean; ngonNgu?: 'vi' | 'en'; khongPhuDe?: boolean }): Promise<{ ok: boolean; loi?: string; thuMuc?: string; tep?: Array<{ ten: string; duongDan: string; kieu: 'video' | 'phu-de' | 'anh' | 'chu' | 'khac' }> }>;
+  tuDungHuy(mucId: string): Promise<void>;
+  onTuDungDong(cb: (mucId: string, dong: string) => void): () => void;
+  /** Mở / hiện trong Finder / nhập vào thư viện một tệp kết quả tự dựng (chỉ trong thư mục thư viện). */
+  tuDungTep(duongDan: string, viec: 'mo' | 'finder' | 'nhap'): Promise<{ ok: boolean; loi?: string; them?: string[] }>;
   /** Bám vật dưới điểm neo của lớp (từ giây bắt đầu lớp) ⇒ các khoá vị trí theo giây dựng. */
   bamLop(mucId: string, duAn: DuAn, lopId: string): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; x: number; y: number }> }>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */

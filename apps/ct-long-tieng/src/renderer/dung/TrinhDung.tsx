@@ -25,6 +25,7 @@ import { useKho } from './KhoLuoi';
 import { dangKyFontKho } from './fontKho';
 import { DongThoiGian } from './DongThoiGian';
 import { HopXuat } from './HopXuat';
+import { HopTuDung } from './HopTuDung';
 import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
 import { docNgayXuat } from '../GoiY';
 import { KHOA_TOUR, Tour } from './Tour';
@@ -70,6 +71,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [tabPhai, datTabPhai] = useState<'thuoc-tinh' | 'tro-ly'>('thuoc-tinh');
   const [luu, datLuu] = useState<'da-luu' | 'dang-luu' | 'loi' | null>(null);
   const [moXuat, datMoXuat] = useState(false);
+  const [moTuDung, datMoTuDung] = useState(false);
   const [kichVideo, datKichVideo] = useState<{ w: number; h: number } | null>(null);
   const [kichChinh, datKichChinh] = useState<{ w: number; h: number } | null>(null);
   const [tour, datTour] = useState(() => !localStorage.getItem(KHOA_TOUR));
@@ -353,7 +355,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     const phim = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement || el.isContentEditable) return;
-      if (!duAn || moXuat) return;
+      if (!duAn || moXuat || moTuDung) return;
       const cmd = e.metaKey || e.ctrlKey;
       const k = e.key;
       // Đọc thẳng từ <video> — nhấn phím liên tiếp nhanh hơn một lần vẽ lại vẫn cộng dồn đúng.
@@ -437,6 +439,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           </button>
         )}
         <button className="nut nho" onClick={() => moPhat({ mucId })}>{Icon.phat(12)} Xem bản gốc</button>
+        <button className="nut nho" onClick={() => { video.current?.pause(); datMoTuDung(true); }} data-goi-y="Gọi công cụ dung-video trên máy: cắt lặng, phụ đề Whisper, intro/outro, xuất dọc + ngang">✦ Tự dựng</button>
         <button className="nut xuat" onClick={() => { video.current?.pause(); datMoXuat(true); }}>{Icon.xuat(14)} Xuất video</button>
       </div>
 
@@ -495,6 +498,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       />
 
       {tour && <Tour xong={() => datTour(false)} />}
+      {moTuDung && <HopTuDung mucId={mucId} tieuDe={m.tieuDe} dong={() => datMoTuDung(false)} baoToast={baoToast} />}
       {moXuat && (
         <HopXuat
           mucId={mucId} duAn={duAn} tong={tong} vw={cw} vh={ch} cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh}

@@ -33,6 +33,7 @@ import { khoangLangCua, taoPhuDe } from './phuDeTuDong';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
+import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 const DEV_URL = process.env.CTLT_DEV_URL ?? null;
@@ -392,6 +393,32 @@ function dangKyIpc(): void {
     if (!tep) return { ok: false, loi: 'Không tìm thấy video.' };
     const vg = Array.isArray(vung) && vung.length === 4 && vung.every((x) => typeof x === 'number' && x >= 0 && x <= 1) ? (vung as [number, number, number, number]) : undefined;
     return theoDoiVung(tep, a, b, cd === 'bam' ? 'bam' : 'mat', vg);
+  });
+  xuLy(KENH.tuDungTrangThai, () => trangThaiTuDung());
+  xuLy(KENH.tuDungChay, async (id: unknown, tc: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const clip = await tepVideoCua(hang.thuMucKetQua, m, 'vi') ?? await tepVideoCua(hang.thuMucKetQua, m, 'viGoc');
+    if (!clip) return { ok: false, loi: 'Không tìm thấy video.' };
+    const o = (tc && typeof tc === 'object' ? tc : {}) as Record<string, unknown>;
+    return chayTuDung(m, clip, {
+      khung: o.khung === 'doc' || o.khung === 'ngang' ? o.khung : 'ca-hai',
+      tieuDe: typeof o.tieuDe === 'string' ? o.tieuDe : undefined,
+      giuLang: o.giuLang === true, nhanh: o.nhanh === true, ngonNgu: o.ngonNgu === 'vi' ? 'vi' : 'en', khongPhuDe: o.khongPhuDe === true,
+    }, (d) => cuaSo?.webContents.send(KENH.tuDungDong, m, d));
+  });
+  xuLy(KENH.tuDungHuy, (id: unknown) => { const m = kiemMucId(id); if (m) huyTuDung(m); });
+  xuLy(KENH.tuDungTep, async (p: unknown, viec: unknown) => {
+    // Chỉ tệp nằm trong thư mục thư viện (kết quả tự dựng nằm cạnh clip của mục).
+    if (typeof p !== 'string' || !path.isAbsolute(p)) return { ok: false, loi: 'Đường dẫn không hợp lệ.' };
+    const thuc = await fsp.realpath(p).catch(() => null);
+    const goc = await fsp.realpath(hang.thuMucKetQua).catch(() => path.resolve(hang.thuMucKetQua));
+    if (!thuc) return { ok: false, loi: 'Không thấy tệp.' };
+    if (!thuc.startsWith(goc + path.sep)) return { ok: false, loi: 'Tệp nằm ngoài thư viện.' };
+    if (viec === 'finder') { shell.showItemInFolder(thuc); return { ok: true }; }
+    if (viec === 'nhap') { const r = await ketQuaNhap([thuc]); return { ok: r.ok, loi: r.loi, them: r.them }; }
+    const e = await shell.openPath(thuc);
+    return e ? { ok: false, loi: e } : { ok: true };
   });
   xuLy(KENH.bamLop, (id: unknown, v: unknown, lop: unknown) => {
     const m = kiemMucId(id);

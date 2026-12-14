@@ -86,6 +86,15 @@ const api: CtltApi = {
   khoangLang: (id, ban, ds, ng, tt) => goi(KENH.khoangLang, id, ban, ds, ng, tt),
   taoPhuDe: (id, nn) => goi(KENH.taoPhuDe, id, nn),
   bamLop: (id, d, lop) => goi(KENH.bamLop, id, d, lop),
+  tuDungTrangThai: () => goi(KENH.tuDungTrangThai),
+  tuDungChay: (id, tc) => goi(KENH.tuDungChay, id, tc),
+  tuDungHuy: (id) => goi(KENH.tuDungHuy, id),
+  onTuDungDong: (cb) => {
+    const f = (_e: unknown, id: string, d: string) => cb(id, d);
+    ipcRenderer.on(KENH.tuDungDong, f);
+    return () => { ipcRenderer.removeListener(KENH.tuDungDong, f); };
+  },
+  tuDungTep: (p, v) => goi(KENH.tuDungTep, p, v),
   theoDoi: (id, ng, ban, a, b, cd, vung) => goi(KENH.theoDoi, id, ng, ban, a, b, cd, vung),
   khungMau: (id, d, t, cd) => goi(KENH.khungMau, id, d, t, cd ?? 'mau'),
   khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),

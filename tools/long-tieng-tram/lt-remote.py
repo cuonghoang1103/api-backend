@@ -23,8 +23,37 @@ def nap_whisper(ten):
         return WhisperModel(ten, device="cpu", compute_type="int8", cpu_threads=4)
 
 
+_MODEL = None
+
+
 def demucs(vao, ra):
-    subprocess.run([sys.executable, "-m", "demucs", "--two-stems=vocals", "-n", "htdemucs", "-o", ra, vao], check=True)
+    """Demucs htdemucs 2 phần ⇒ <ra>/htdemucs/<tên>/{vocals,no_vocals}.wav.
+    14/12/2026: gọi THẲNG API (không `python -m demucs`): từ torchaudio 2.9 `torchaudio.save` cần torchcodec ⇒ CLI demucs chết
+    ở bước ghi tệp trên Colab (torch 2.14). Đọc bằng ffmpeg, ghi bằng soundfile — không đụng IO của torchaudio."""
+    global _MODEL
+    import numpy as np, soundfile as sf, torch
+    from demucs.apply import apply_model
+    from demucs.pretrained import get_model
+    if _MODEL is None:
+        _MODEL = get_model("htdemucs")
+        _MODEL.eval()
+    sr = _MODEL.samplerate
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", vao, "-f", "f32le", "-ac", "2", "-ar", str(sr), "-"],
+                         capture_output=True, check=True).stdout
+    wav = torch.from_numpy(np.frombuffer(raw, dtype=np.float32).copy().reshape(-1, 2).T)
+    ref = wav.mean(0)
+    mu, sd = ref.mean(), ref.std() + 1e-8
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    with torch.no_grad():
+        out = apply_model(_MODEL, ((wav - mu) / sd)[None], device=dev, split=True, overlap=0.25, shifts=1, progress=False)[0]
+    out = out * sd + mu
+    k = _MODEL.sources.index("vocals")
+    vocals = out[k]
+    nen = out.sum(0) - vocals
+    d = os.path.join(ra, "htdemucs", os.path.splitext(os.path.basename(vao))[0])
+    os.makedirs(d, exist_ok=True)
+    sf.write(os.path.join(d, "vocals.wav"), vocals.T.cpu().numpy(), sr, subtype="PCM_16")
+    sf.write(os.path.join(d, "no_vocals.wav"), nen.T.cpu().numpy(), sr, subtype="PCM_16")
 
 
 if mode == "tach":
@@ -32,7 +61,9 @@ if mode == "tach":
     # ⇒ quá LT_DEMUCS_DOAN_GIAY×1,5 thì cắt đoạn (mặc định 15 phút, cắt PCM nên khớp từng mẫu), tách từng đoạn, nối lại
     # đúng chỗ trạm chờ: <ra>/htdemucs/<tên>/{vocals,no_vocals}.wav. Đoạn đã tách giữ lại ⇒ chạy lại thì làm tiếp.
     import shutil
-    src, ra = sys.argv[2], sys.argv[3]
+    # 14/12: đường TUYỆT ĐỐI — danh sách concat của ffmpeg đọc đường tương đối theo thư mục của chính tệp danh sách
+    # (gọi bằng đường tương đối như trên Colab ⇒ "tach/_doan/tach/_doan/…" ⇒ video > 22,5 phút chết ở bước nối)
+    src, ra = os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3])
     doan = int(os.environ.get("LT_DEMUCS_DOAN_GIAY", "900"))
     dai = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
                                capture_output=True, text=True, check=True).stdout.strip() or 0)

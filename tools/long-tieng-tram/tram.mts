@@ -25,13 +25,30 @@ import {
 
 const HOME = os.homedir();
 const DIR = import.meta.dirname;
-const PHIEN_BAN = 'tram-long-tieng 1.0 (18/11/2026)';
+const PHIEN_BAN = 'tram-long-tieng 1.1 (14/12/2026 · Colab)';
 const API = (process.env.LT_API ?? 'https://cuongthai.com/api/v1').replace(/\/$/, '');
 const TOKEN = process.env.LT_TOKEN ?? process.env.INTERNAL_API_TOKEN ?? '';
-const GPU = process.env.LT_GPU === 'vast7' ? 'vast7' : 'local';
+// 14/12/2026: LT_GPU=vast5 (máy thuê đã trả) từng bị đọc NGẦM thành "local" — mà GPU nhà không có venv Demucs/Whisper
+// ⇒ việc nào cũng chết ở bước 1 sau khi chờ khoá GPU của dây chuyền sản xuất. Giá trị lạ ⇒ báo to, dùng colab.
+const GPU_KHAI = (process.env.LT_GPU ?? 'colab').trim();
+const GPU: 'colab' | 'local' | 'vast7' = GPU_KHAI === 'vast7' || GPU_KHAI === 'local' || GPU_KHAI === 'colab' ? GPU_KHAI : 'colab';
+/** Colab (14/12): mượn máy ct1/ct2 của làn giọng (đã có F5 + Whisper + model cuong8) — xem phần "Colab" bên dưới. */
+const COLAB_MAY = (process.env.LT_COLAB_MAY ?? 'ct1 ct2').split(/\s+/).filter(Boolean);
+/** Colab hỏng ⇒ lùi về GPU nhà (cần venv ~/long-tieng/.venv có demucs + faster_whisper). */
+const LUI_LOCAL = process.env.LT_LUI_LOCAL !== '0';
+/** Cờ ưu tiên cho bộ điều phối làn giọng: có `uu-tien-lt.<máy>` mới (< 15 phút) ⇒ `dieu-colab.sh` thôi giao việc giọng MỚI
+ *  cho máy đó (việc đang chạy vẫn chạy xong) ⇒ GPU dần trống cho việc lồng tiếng. Trạm làm mới cờ ở mỗi nhịp tim, xoá khi xong. */
+const UU_TIEN_DIR = process.env.LT_UU_TIEN_DIR ?? path.join(HOME, 'agent-nha/colab');
+/** Lượt đọc ≥ ngần này mẩu ⇒ chia cho 2 máy Colab chạy song song (L4 nhận phần gấp đôi T4). */
+const MAU_CHIA_DOI = Number(process.env.LT_MAU_CHIA_DOI ?? 40);
 const LAM_GOC = process.env.LT_LAM ?? path.join(HOME, 'long-tieng/lam');
+/** 14/12: giữ một bản kết quả ở máy nhà (R2 xoá sau khi app tải / 7 ngày) — `LT_GIU_RA=0` tắt; tự dọn sau LT_GIU_RA_NGAY ngày. */
+const GIU_RA = process.env.LT_GIU_RA === '0' ? null : (process.env.LT_GIU_RA || path.join(HOME, 'long-tieng/ra'));
+const GIU_RA_NGAY = Number(process.env.LT_GIU_RA_NGAY ?? 14);
 const GIONG = process.env.LT_GIONG_DIR ?? path.join(HOME, 'vbg-dp/giong');
 const YTDLP = process.env.LT_YTDLP ?? 'yt-dlp';
+// 14/12: yt-dlp 2026.x cần runtime JS cho YouTube (thiếu ⇒ "some formats may be missing"); máy nhà có node, không có deno.
+const YTDLP_JS = process.env.LT_YTDLP_JS ?? '--js-runtimes node';
 const CHU_KY_MS = Number(process.env.LT_CHU_KY_GIAY ?? 10) * 1000;
 const SEEDS = [42, 7, 1234, 99]; // seed đầu + tối đa 3 lần đọc lại (cùng dãy với lam-giong.mts)
 /** Lô dịch: ≤ 40 câu VÀ ≤ 2.400 ký tự gốc (video dài: lô đều nhau, model không bỏ sót đuôi). */
@@ -63,13 +80,13 @@ const q = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
 // ─── Việc đang làm (nhịp tim + huỷ) ────────────────────────────────────────
 
 class Huy extends Error { constructor() { super('việc đã bị huỷ / xếp lại trên web'); } }
-interface Ctx { id: string; trangThai: 'tai' | 'lam'; buoc: string; phanTram: number; tenVideo?: string; huy: boolean; con: Set<ChildProcess>; theoDoiTep?: { f: string; tong: number; tu: number; den: number } }
+interface Ctx { uuTien?: Set<string>; id: string; trangThai: 'tai' | 'lam'; buoc: string; phanTram: number; tenVideo?: string; huy: boolean; con: Set<ChildProcess>; theoDoiTep?: { f: string; tong: number; tu: number; den: number } }
 let ctx: Ctx | null = null;
 const kiemHuy = () => { if (ctx?.huy) throw new Huy(); };
 
 // ─── HTTP tới web ──────────────────────────────────────────────────────────
 
-async function api(method: string, p: string, body?: unknown): Promise<{ status: number; data: any }> {
+async function api1(method: string, p: string, body?: unknown): Promise<{ status: number; data: any }> {
   const r = await fetch(`${API}/internal/long-tieng${p}`, {
     method, headers: { 'content-type': 'application/json', 'x-internal-token': TOKEN }, body: body === undefined ? undefined : JSON.stringify(body),
     signal: AbortSignal.timeout(180_000),
@@ -77,8 +94,21 @@ async function api(method: string, p: string, body?: unknown): Promise<{ status:
   if (r.status === 410) throw new Huy();
   if (r.status === 204) return { status: 204, data: null };
   const j: any = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`web ${method} ${p}: HTTP ${r.status} ${j?.message ?? ''}`.trim());
+  if (!r.ok) throw Object.assign(new Error(`web ${method} ${p}: HTTP ${r.status} ${j?.message ?? ''}`.trim()), { status: r.status });
   return { status: r.status, data: j.data };
+}
+/** 14/12/2026: cuongthai.com trả 502 / "fetch failed" vài lần mỗi ngày (log trạm). Một cú 502 đúng lúc báo XONG từng là đủ
+ *  vứt cả việc vào `loi` sau hàng giờ GPU ⇒ lỗi mạng / 5xx thử lại 4 lần (15 → 30 → 60 → 120 s). 4xx/410 không thử lại. */
+async function api(method: string, p: string, body?: unknown): Promise<{ status: number; data: any }> {
+  for (let lan = 0; ; lan++) {
+    try { return await api1(method, p, body); } catch (e) {
+      const st = (e as { status?: number }).status;
+      const tam = e instanceof Huy ? false : st === undefined || st >= 500 || st === 429;
+      if (!tam || lan >= 4 || p === '/nhan') throw e;
+      log(`   (web ${method} ${p} lỗi tạm: ${String((e as Error).message).slice(0, 120)} — thử lại sau ${15 << lan} s)`);
+      await ngu((15 << lan) * 1000);
+    }
+  }
 }
 
 async function baoTienDo(trangThai: Ctx['trangThai'], buoc: string, phanTram: number): Promise<void> {
@@ -93,6 +123,8 @@ async function nhipTim(): Promise<void> {
   if (t && existsSync(t.f)) ctx.phanTram = Math.round(t.tu + (t.den - t.tu) * Math.min(1, statSync(t.f).size / Math.max(1, t.tong)));
   try {
     await api('POST', `/${ctx.id}/tien-do`, { trangThai: ctx.trangThai, buoc: ctx.buoc, phanTram: ctx.phanTram, ...(ctx.tenVideo ? { tenVideo: ctx.tenVideo } : {}) });
+    try { writeFileSync(path.join(LAM_GOC, ctx.id, 'nhip'), String(Date.now())); } catch { /* thư mục đã dọn */ }
+    if (ctx.uuTien) for (const s of ctx.uuTien) { try { writeFileSync(path.join(UU_TIEN_DIR, `uu-tien-lt.${s}`), ctx.id); } catch { /* */ } }
   } catch (e) {
     if (e instanceof Huy) {
       ctx.huy = true;
@@ -147,6 +179,339 @@ async function gpu(cmd: string): Promise<string> {
   }
 }
 
+// ─── Colab (14/12/2026) ────────────────────────────────────────────────────
+// GPU nhà (RTX 3060) chạy dây chuyền giọng 24/7 ⇒ việc lồng tiếng xếp sau khoá `.khoa-gpu` hàng giờ. Colab: mượn máy ct1 (L4) /
+// ct2 (T4) mà `~/agent-nha/colab/dieu-colab.sh` đang thuê cho làn giọng — đã có F5 + faster-whisper + model cuong8 ở /root;
+// L4 24 GB thừa chỗ cạnh 2 khe đọc giọng ⇒ việc lồng tiếng chạy SONG SONG, không xếp hàng (ưu tiên = không phải chờ).
+// Mọi thứ của trạm nằm ở /content/lt/<jobId>/ (không đụng tên xong-*/hong-* ở /content mà bộ điều phối quét).
+// Bẫy đã biết: việc dài trong VM chạy bằng python Popen(start_new_session) — `nohup … &` trong %%bash làm `colab exec` treo;
+// tải lên tệp lớn theo mẩu 64 MB.
+class ColabHong extends Error {}
+const COLAB_PATH = `export PATH="$HOME/.local/bin:$PATH" PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring;`;
+const MAU_UP = 60 * 1024 * 1024;
+
+/** Chạy một ô %%bash ngắn trên máy Colab ⇒ { out, ma } (ma = mã thoát của lệnh cuối). Không trả lời ⇒ ColabHong. */
+async function colabEx(s: string, script: string, giay = 25): Promise<{ out: string; ma: number }> {
+  for (let lan = 0; ; lan++) {
+    const r = await chay(`${COLAB_PATH} timeout -k 5 ${giay + 15} colab exec -s ${s} --timeout ${giay}`,
+      { input: `%%bash\n{\n${script}\n}\necho "__MA=$?"\n`, choPhepMa: true });
+    const m = [...r.out.matchAll(/__MA=(\d+)/g)].pop();
+    if (m) return { out: r.out.slice(0, m.index), ma: Number(m[1]) };
+    if (lan >= 2) throw new ColabHong(`colab exec ${s} không trả lời (mã ${r.code}): ${(r.duoi || r.out).trim().slice(-200)}`);
+    await ngu(10_000);
+  }
+}
+async function colabSong(s: string): Promise<boolean> {
+  const r = await chay(`${COLAB_PATH} timeout -k 10 90 colab sessions </dev/null`, { choPhepMa: true });
+  return new RegExp(`^\\[${s}\\] `, 'm').test(r.out);
+}
+async function colabUp(s: string, local: string, remote: string) {
+  const co = statSync(local).size;
+  const len1 = async (f: string, r: string) => {
+    for (let k = 0; ; k++) {
+      const x = await chay(`${COLAB_PATH} timeout -k 10 600 colab upload -s ${s} ${q(f)} ${q(r)} </dev/null`, { choPhepMa: true });
+      if (x.code === 0) return;
+      if (k >= 2) throw new ColabHong(`colab upload ${path.basename(f)} hỏng: ${x.duoi.trim().slice(-200)}`);
+      await ngu(5000);
+    }
+  };
+  if (co <= MAU_UP) await len1(local, remote);
+  else {
+    const tam = `${local}.manh`; rmSync(tam, { recursive: true, force: true }); mkdirSync(tam);
+    await chay(`split -b 64m -d -a 3 ${q(local)} ${q(`${tam}/m.`)}`);
+    const ds = readdirSync(tam).sort();
+    for (const f of ds) { kiemHuy(); await len1(path.join(tam, f), `${remote}.${f}`); }
+    rmSync(tam, { recursive: true, force: true });
+    await colabEx(s, `cat ${ds.map((f) => q(`${remote}.${f}`)).join(' ')} > ${q(remote)} && rm -f ${ds.map((f) => q(`${remote}.${f}`)).join(' ')}`);
+  }
+  const r = await colabEx(s, `stat -c %s ${q(remote)}`);
+  if (Number(r.out.trim()) !== co) throw new ColabHong(`tải lên ${path.basename(local)} lệch cỡ (${r.out.trim()} ≠ ${co})`);
+}
+async function colabDown(s: string, remote: string, local: string) {
+  const r = await colabEx(s, `stat -c %s ${q(remote)}`);
+  const co = Number(r.out.trim());
+  if (r.ma !== 0 || !co) throw new ColabHong(`trên Colab không có ${remote}`);
+  for (let k = 0; ; k++) {
+    const x = await chay(`${COLAB_PATH} timeout -k 10 900 colab download -s ${s} ${q(remote)} ${q(local + '.part')} </dev/null`, { choPhepMa: true });
+    if (x.code === 0 && existsSync(local + '.part') && statSync(local + '.part').size === co) { renameSync(local + '.part', local); return; }
+    if (k >= 2) throw new ColabHong(`colab download ${path.basename(remote)} hỏng: ${x.duoi.trim().slice(-200)}`);
+    await ngu(5000);
+  }
+}
+/** Đầu mọi kịch bản chạy trong VM (như tho1.sh): thư viện cuDNN của gói nvidia-* cho ctranslate2 (faster-whisper). */
+const COLAB_DAU = `set -eo pipefail
+N=$(python3 -c "import nvidia;print(list(nvidia.__path__)[0])" 2>/dev/null || true); [ -n "$N" ] && export LD_LIBRARY_PATH=$(ls -d $N/*/lib 2>/dev/null | tr "\\n" ":")$LD_LIBRARY_PATH
+export HF_HUB_DISABLE_PROGRESS_BARS=1`;
+
+/** Chạy NỀN một kịch bản trong VM rồi chờ (hỏi mỗi 15 s; nhịp tim lên web vẫn chạy). Trả mã thoát + đuôi log. */
+async function colabNen(s: string, dir: string, tag: string, script: string, o: { gioiHanGiay?: number; moiLan?: (duoi: string) => void; dem?: string } = {}): Promise<{ ma: number; duoi: string }> {
+  // Trạm khởi động lại giữa chừng (14/12): bước trong VM vẫn chạy/đã xong ⇒ đón tiếp, không chạy lại từ đầu.
+  const cu = await colabEx(s, `cat ${q(`${dir}/${tag}.ma`)} 2>/dev/null | sed 's/^/MA:/'; pgrep -f ${q(`${dir}/${tag}.sh`)} >/dev/null && echo DANG-CHAY; true`).catch(() => null);
+  const daXong = cu?.out.match(/^MA:0$/m);
+  if (daXong || cu?.out.includes('DANG-CHAY')) log(`   Colab ${s}: bước ${tag} ${daXong ? 'đã xong từ trước' : 'đang chạy dở'} ⇒ đón tiếp`);
+  if (daXong) return { ma: 0, duoi: '' };
+  if (!cu?.out.includes('DANG-CHAY')) await giaoNen(s, dir, tag, script);
+  return choNen(s, dir, tag, o);
+}
+
+async function giaoNen(s: string, dir: string, tag: string, script: string) {
+  const tamLocal = path.join(os.tmpdir(), `lt-${tag}-${Date.now()}.sh`);
+  writeFileSync(tamLocal, `${COLAB_DAU}\ncd ${q(dir)}\n${script}\n`);
+  await colabUp(s, tamLocal, `${dir}/${tag}.sh`);
+  rmSync(tamLocal, { force: true });
+  await colabEx(s, `rm -f ${q(`${dir}/${tag}.ma`)} ${q(`${dir}/${tag}.log`)}`);
+  const py = `import subprocess\nsubprocess.Popen(['bash','-c',${JSON.stringify(`bash ${dir}/${tag}.sh > ${dir}/${tag}.log 2>&1; echo $? > ${dir}/${tag}.ma.t; mv ${dir}/${tag}.ma.t ${dir}/${tag}.ma`)}],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)\nprint('GIAO-OK')\n`;
+  // 14/12: `colab exec` thỉnh thoảng TREO dù việc đã chạy trong VM (đo: 6 phút, `timeout` gửi TERM bị lờ) ⇒ -k (KILL) +
+  // không tin mỗi chữ GIAO-OK: hỏi thẳng VM xem tệp log của việc đã có chưa.
+  for (let lan = 0; ; lan++) {
+    const g = await chay(`${COLAB_PATH} timeout -k 5 50 colab exec -s ${s} --timeout 35`, { input: py, choPhepMa: true });
+    if (g.out.includes('GIAO-OK')) break;
+    const co = await colabEx(s, `test -e ${q(`${dir}/${tag}.log`)} && echo DA-CHAY; true`).catch(() => ({ out: '', ma: 1 }));
+    if (co.out.includes('DA-CHAY')) { log(`   (colab exec ${s} không trả lời lúc giao ${tag}, nhưng việc đã chạy trong VM)`); break; }
+    if (lan >= 1) throw new ColabHong(`không giao được ${tag} cho ${s}: ${(g.duoi || g.out).trim().slice(-200)}`);
+  }
+}
+
+async function choNen(s: string, dir: string, tag: string, o: { gioiHanGiay?: number; moiLan?: (duoi: string) => void; dem?: string }): Promise<{ ma: number; duoi: string }> {
+  const t0 = Date.now();
+  let hong = 0;
+  for (;;) {
+    await ngu(15_000);
+    kiemHuy();
+    let r: { out: string; ma: number };
+    try { r = await colabEx(s, `cat ${q(`${dir}/${tag}.ma`)} 2>/dev/null | sed 's/^/MA:/'; tail -n 4 ${q(`${dir}/${tag}.log`)} 2>/dev/null;${o.dem ? ` echo "DEM:$(ls ${q(o.dem)} 2>/dev/null | grep -c '\\.wav$')";` : ''} true`); hong = 0; }
+    catch (e) { if (++hong >= 8) throw e; continue; }
+    const m = r.out.match(/^MA:(\d+)/m);
+    const duoi = r.out.replace(/^MA:\d+\n?/m, '').trim();
+    if (m) return { ma: Number(m[1]), duoi };
+    o.moiLan?.(duoi);
+    if (o.gioiHanGiay && Date.now() - t0 > o.gioiHanGiay * 1000) {
+      await colabEx(s, `pkill -f ${q(`${dir}/${tag}.sh`)}; true`).catch(() => {});
+      throw new ColabHong(`${tag} quá ${Math.round(o.gioiHanGiay / 60)} phút trên ${s}`);
+    }
+  }
+}
+
+/** Chọn máy Colab còn sống + đủ VRAM trống (≥ 7 GB). Không có ⇒ null. */
+async function chonColab(bo: Set<string> = new Set()): Promise<string | null> {
+  for (const s of COLAB_MAY) {
+    if (bo.has(s)) continue;
+    try {
+      if (!(await colabSong(s))) continue;
+      const r = await colabEx(s, 'nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1');
+      const trong = Number(r.out.trim());
+      if (r.ma === 0 && trong >= 7000) return s;
+      log(`   Colab ${s}: VRAM trống ${trong} MiB — bỏ qua`);
+    } catch (e) { log(`   Colab ${s} không dùng được: ${String((e as Error).message).slice(0, 160)}`); }
+  }
+  return null;
+}
+
+/** Thư mục việc trên VM + cài một lần những gì máy làn giọng chưa có (demucs; lt-remote.py mới). */
+async function chuanBiColab(s: string, jobId: string): Promise<string> {
+  const dir = `/content/lt/${jobId}`;
+  const r = await colabEx(s, `mkdir -p ${q(dir)} && (python3 -c "import demucs" 2>/dev/null || pip install -q demucs >/dev/null 2>&1) && python3 -c "import demucs, faster_whisper, f5_tts; print('SAN-SANG')"`, 600);
+  if (!r.out.includes('SAN-SANG')) throw new ColabHong(`máy ${s} thiếu demucs/faster_whisper/f5_tts: ${r.out.slice(-200)}`);
+  await colabUp(s, path.join(DIR, 'lt-remote.py'), `${dir}/lt-remote.py`);
+  return dir;
+}
+
+/** Bước 1+2 trên Colab: tải âm thanh (AAC) lên ⇒ Demucs + Whisper large-v3 trong MỘT lượt ⇒ kéo về vocals/nền + lời gốc. */
+async function tachNgheColab(s: string, dir: string, vao: string, LAM: string, lang: string, giongGoc: string, nen: string, loiGoc: string) {
+  const am = path.join(LAM, 'goc.m4a');
+  await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(vao)} -vn -ac 2 -ar 44100 -c:a aac -b:a 256k ${q(am)}`);
+  await baoTienDo('lam', 'Gửi âm thanh lên máy GPU (Colab)', 12);
+  await colabUp(s, am, `${dir}/goc.m4a`);
+  rmSync(am, { force: true });
+  await baoTienDo('lam', `Tách giọng gốc + nghe lời (GPU Colab ${s})`, 15);
+  const kq = await colabNen(s, dir, 'tach-nghe', `
+ffmpeg -nostdin -loglevel error -y -i goc.m4a -ac 2 -ar 44100 goc.wav
+echo "tách giọng…"
+python3 lt-remote.py tach goc.wav tach
+D=tach/htdemucs/goc
+ffmpeg -nostdin -loglevel error -y -i $D/vocals.wav -ac 1 -ar 16000 vocals16.wav
+echo "nghe lời gốc…"
+python3 lt-remote.py nghe vocals16.wav ${q(lang)} loi-goc.json
+ffmpeg -nostdin -loglevel error -y -i $D/vocals.wav -c:a aac -b:a 192k vocals.m4a
+ffmpeg -nostdin -loglevel error -y -i $D/no_vocals.wav -c:a aac -b:a 192k nen.m4a
+rm -rf tach goc.wav goc.m4a vocals16.wav
+echo "TACH-NGHE-XONG"`, {
+    gioiHanGiay: 3 * 3600,
+    moiLan: (d) => { if (ctx && /nghe lời gốc/.test(d) && ctx.phanTram < 25) { ctx.buoc = `Nghe & chép lời gốc (GPU Colab ${s})`; ctx.phanTram = 25; } },
+  });
+  if (kq.ma !== 0) throw new Error(`Colab ${s}: tách/nghe hỏng (mã ${kq.ma}): ${kq.duoi.slice(-300)}`);
+  for (const [r, l] of [['vocals.m4a', giongGoc], ['nen.m4a', nen]] as const) {
+    await colabDown(s, `${dir}/${r}`, `${l}.m4a`);
+    await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(`${l}.m4a`)} -c:a flac ${q(`${l}.tmp.flac`)}`);
+    rmSync(`${l}.m4a`, { force: true });
+  }
+  await colabDown(s, `${dir}/loi-goc.json`, loiGoc + '.part');
+  renameSync(`${giongGoc}.tmp.flac`, giongGoc); renameSync(`${nen}.tmp.flac`, nen); renameSync(loiGoc + '.part', loiGoc);
+  await colabEx(s, `rm -f ${q(`${dir}/vocals.m4a`)} ${q(`${dir}/nen.m4a`)}`).catch(() => {});
+}
+
+/** Một lượt đọc trên Colab: F5 cuong8 đọc + Whisper nghe lại ⇒ các .flac vào AM, trả đường tệp nghe cục bộ.
+ *  `phan` ('' | 'a' | 'b') = phần của lượt khi chia cho 2 máy. */
+async function docLuotColab(s: string, dir: string, vong: number, viecTam: string, AM: string, LAM: string, phan = '',
+  baoDem?: (phan: string, n: number, tong: number) => void): Promise<string> {
+  // đường của ref trên VM: /home/<user>/… ⇒ /root/… (bo.tar của làn giọng chép y cây thư mục nhà)
+  const v = JSON.parse(readFileSync(viecTam, 'utf8'));
+  const soMau = (v.cau as unknown[]).length;
+  v.ref = String(v.ref).replace(HOME + '/', '/root/');
+  const t = `v${vong}${phan}`;
+  const fV = path.join(LAM, `viec-colab-${t}.json`);
+  writeFileSync(fV, JSON.stringify(v));
+  await colabUp(s, fV, `${dir}/viec-${t}.json`);
+  const bao = baoDem ?? ((_p: string, n: number, tong: number) => {
+    if (ctx) { ctx.buoc = `${vong ? 'Đọc lại' : 'Giọng bạn đang đọc'} ${n}/${tong} mẩu (GPU Colab ${s})`; ctx.phanTram = Math.round(50 + (vong ? 8 * vong : 0) + Math.min(1, n / tong) * (vong ? 6 : 26)); }
+  });
+  for (let lan = 0; ; lan++) {
+    const kq = await colabNen(s, dir, `doc-${t}`, `
+rm -rf lo-${t} am-${t}.tar
+cd /root/video-bai-giang
+set +e; python doc.py ${q(`${dir}/viec-${t}.json`)} ${q(`${dir}/lo-${t}`)} 2>&1 | grep -v Warning | tail -3; M=\${PIPESTATUS[0]}; set -e
+[ "$M" = 0 ] || exit $M
+cd ${q(dir)}
+python3 lt-remote.py nghe-vi lo-${t} lo-${t}/nghe.json
+cd lo-${t} && for f in *.wav; do ffmpeg -nostdin -loglevel error -y -i "$f" -c:a flac "\${f%.wav}.flac"; done
+tar cf ../am-${t}.tar *.flac nghe.json
+cd .. && rm -rf lo-${t}`, {
+      gioiHanGiay: 4 * 3600,
+      dem: `${dir}/lo-${t}`,
+      moiLan: (d) => { const m = d.match(/DEM:(\d+)/); if (m && soMau) bao(phan, Number(m[1]), soMau); },
+    });
+    if (kq.ma === 0) break;
+    if (kq.ma === 3 && lan < 20) { log(`   Colab ${s}: VRAM chật (doc.py mã 3) — chờ 30 s`); await ngu(30_000); continue; }
+    throw new Error(`Colab ${s}: F5 đọc hỏng (mã ${kq.ma}): ${kq.duoi.slice(-300)}`);
+  }
+  bao(phan, soMau, soMau);
+  const tar = path.join(LAM, `am-${t}.tar`);
+  await colabDown(s, `${dir}/am-${t}.tar`, tar);
+  const tamX = path.join(LAM, `am-${t}`); rmSync(tamX, { recursive: true, force: true }); mkdirSync(tamX);
+  await chay(`tar xf ${q(tar)} -C ${q(tamX)}`);
+  for (const f of readdirSync(tamX)) if (f.endsWith('.flac')) renameSync(path.join(tamX, f), path.join(AM, f));
+  const fNghe = path.join(LAM, `nghe-${t}.json`);
+  renameSync(path.join(tamX, 'nghe.json'), fNghe);
+  rmSync(tamX, { recursive: true, force: true }); rmSync(tar, { force: true });
+  await colabEx(s, `rm -f ${q(`${dir}/am-${t}.tar`)}`).catch(() => {});
+  return fNghe;
+}
+
+/** Trọng số chia việc theo loại GPU (L4/A100 ≈ 2× T4 với F5). */
+async function trongSoGpu(s: string): Promise<number> {
+  const r = await colabEx(s, 'nvidia-smi --query-gpu=name --format=csv,noheader | head -1').catch(() => null);
+  return /T4/.test(r?.out ?? '') ? 1 : 2;
+}
+
+/** Máy Colab thứ hai cho việc này (chuẩn bị một lần); không có ⇒ null. */
+async function layMayPhu(gj: GpuViec): Promise<{ s: string; dir: string } | null> {
+  if (gj.phu) return gj.phu;
+  if (!gj.c) return null;
+  const s = await chonColab(new Set([gj.c.s, ...gj.daThu]));
+  if (!s) return null;
+  try { gj.phu = { s, dir: await chuanBiColab(s, gj.jobId) }; danhDauUuTien(s); log(`   GPU phụ: Colab ${s} (chia đôi lượt đọc)`); return gj.phu; } catch (e) {
+    if (e instanceof Huy) throw e;
+    log(`   Colab ${s} không làm máy phụ được: ${String((e as Error).message).slice(0, 160)}`); gj.daThu.add(s); return null;
+  }
+}
+
+/** Lượt đọc trên Colab, chia cho 2 máy khi đủ dài. Máy nào rớt giữa chừng ⇒ phần của nó chạy lại trên máy còn lại. */
+async function docLuotSongSong(gj: GpuViec, c: { s: string; dir: string }, vong: number, viecTam: string, AM: string, LAM: string): Promise<string> {
+  const v = JSON.parse(readFileSync(viecTam, 'utf8'));
+  const cau = v.cau as unknown[];
+  const phu = cau.length >= MAU_CHIA_DOI ? await layMayPhu(gj) : null;
+  if (!phu) return docLuotColab(c.s, c.dir, vong, viecTam, AM, LAM);
+  const [wC, wP] = [await trongSoGpu(c.s), await trongSoGpu(phu.s)];
+  const k = Math.max(1, Math.min(cau.length - 1, Math.round((cau.length * wC) / (wC + wP))));
+  const fA = path.join(LAM, `viec-v${vong}a.json`), fB = path.join(LAM, `viec-v${vong}b.json`);
+  writeFileSync(fA, JSON.stringify({ ...v, cau: cau.slice(0, k) }));
+  writeFileSync(fB, JSON.stringify({ ...v, cau: cau.slice(k) }));
+  log(`   chia lượt đọc ${vong + 1}: ${c.s} ${k} mẩu · ${phu.s} ${cau.length - k} mẩu`);
+  const dem: Record<string, number> = { a: 0, b: 0 };
+  const bao = (p: string, n: number) => {
+    dem[p] = n;
+    const tong = dem.a! + dem.b!;
+    if (ctx) { ctx.buoc = `${vong ? 'Đọc lại' : 'Giọng bạn đang đọc'} ${tong}/${cau.length} mẩu (2 máy GPU Colab)`; ctx.phanTram = Math.round(50 + (vong ? 8 * vong : 0) + Math.min(1, tong / cau.length) * (vong ? 6 : 26)); }
+  };
+  const kq = await Promise.allSettled([
+    docLuotColab(c.s, c.dir, vong, fA, AM, LAM, 'a', bao),
+    docLuotColab(phu.s, phu.dir, vong, fB, AM, LAM, 'b', bao),
+  ]);
+  const ds: string[] = [];
+  for (const [i, r] of kq.entries()) {
+    if (r.status === 'fulfilled') { ds.push(r.value); continue; }
+    const e = r.reason;
+    if (e instanceof Huy || !(e instanceof ColabHong)) throw e;
+    // máy của phần này rớt ⇒ chạy lại phần đó trên máy kia
+    const [hong, con, f, p] = i === 0 ? [c, phu, fA, 'a'] : [phu, c, fB, 'b'];
+    log(`   Colab ${hong.s} rớt giữa lượt đọc (${String(e.message).slice(0, 120)}) ⇒ phần ${p} chạy lại trên ${con.s}`);
+    gj.daThu.add(hong.s);
+    if (i === 0) { gj.c = phu; } gj.phu = null;
+    ds.push(await docLuotColab(con.s, con.dir, vong, f, AM, LAM, p, bao));
+  }
+  const gop: Record<string, unknown> = {};
+  for (const f of ds) Object.assign(gop, JSON.parse(readFileSync(f, 'utf8')));
+  const fNghe = path.join(LAM, `nghe-v${vong}.json`);
+  writeFileSync(fNghe, JSON.stringify(gop));
+  return fNghe;
+}
+
+function danhDauUuTien(s: string) {
+  if (!ctx) return;
+  (ctx.uuTien ??= new Set()).add(s);
+  try { writeFileSync(path.join(UU_TIEN_DIR, `uu-tien-lt.${s}`), ctx.id); } catch { /* */ }
+}
+function boUuTien() {
+  for (const s of ctx?.uuTien ?? []) { try { rmSync(path.join(UU_TIEN_DIR, `uu-tien-lt.${s}`), { force: true }); } catch { /* */ } }
+}
+
+interface GpuViec { jobId: string; c: { s: string; dir: string } | null; phu?: { s: string; dir: string } | null; daThu: Set<string>; local: boolean }
+const localSanSang = () => !!MAY.ssh || (existsSync(MAY.pyDemucs) && existsSync(MAY.pyWhisper) && existsSync(MAY.pyF5));
+/** Chạy một bước GPU: Colab trước (đổi máy nếu máy đang dùng chết), hết máy ⇒ GPU nhà (nếu đã cài), không thì báo lỗi rõ ràng. */
+async function voiGpu<T>(gj: GpuViec, ten: string, fColab: (c: { s: string; dir: string }) => Promise<T>, fLocal: () => Promise<T>): Promise<T> {
+  if (GPU === 'colab' && !gj.local) {
+    for (;;) {
+      if (!gj.c) {
+        const s = await chonColab(gj.daThu);
+        if (!s) break;
+        try { gj.c = { s, dir: await chuanBiColab(s, gj.jobId) }; danhDauUuTien(s); log(`   GPU: Colab ${s}`); } catch (e) {
+          if (e instanceof Huy) throw e;
+          log(`   Colab ${s} chưa sẵn sàng: ${String((e as Error).message).slice(0, 200)}`); gj.daThu.add(s); continue;
+        }
+      }
+      try { return await fColab(gj.c); } catch (e) {
+        if (e instanceof Huy || !(e instanceof ColabHong)) throw e;
+        log(`   Colab ${gj.c.s} hỏng giữa bước "${ten}" (${String(e.message).slice(0, 200)}) — đổi máy`);
+        gj.daThu.add(gj.c.s); gj.c = null;
+      }
+    }
+    if (!LUI_LOCAL || !localSanSang()) throw new Error('Không có máy GPU Colab nào dùng được (ct1/ct2 tắt, mất phiên hoặc đầy VRAM) và GPU nhà chưa cài Demucs/Whisper — bấm "Thử lại" sau ít phút.');
+    log(`   không có máy Colab ⇒ bước "${ten}" lùi về GPU nhà`);
+    gj.local = true;
+  }
+  if (!localSanSang()) throw new Error(`GPU nhà chưa cài đủ Python cho trạm (${MAY.pyDemucs} / ${MAY.pyWhisper}) — xem README trạm.`);
+  return fLocal();
+}
+
+// ─── Bộ mã hoá H.264 (14/12/2026) ──────────────────────────────────────────
+// Fedora cài `ffmpeg-free` — KHÔNG có libx264 (bằng sáng chế). Việc thật đầu tiên (18/11) chết ở 82% "Unknown encoder 'libx264'"
+// sau 22 giờ. Dò một lần: libx264 → h264_nvenc (chip mã hoá riêng của card, không ăn CUDA của dây chuyền giọng) → libopenh264.
+let _h264: string | null = null;
+async function maH264(): Promise<string> {
+  if (_h264) return _h264;
+  const thu = [
+    process.env.LT_H264,
+    '-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p',
+    '-c:v h264_nvenc -preset p5 -rc vbr -cq 21 -b:v 0 -pix_fmt yuv420p',
+    '-c:v libopenh264 -b:v 6M -pix_fmt yuv420p',
+  ].filter(Boolean) as string[];
+  for (const t of thu) {
+    const r = await chay(`ffmpeg -nostdin -loglevel error -f lavfi -i testsrc=d=0.3:s=640x360:r=30 ${t} -f null -`, { choPhepMa: true });
+    if (r.code === 0) { _h264 = t; log(`   bộ mã hoá hình: ${t.split(' ')[1]}`); return t; }
+  }
+  throw new Error('ffmpeg máy nhà không có bộ mã hoá H.264 nào chạy được (libx264 / h264_nvenc / libopenh264)');
+}
+
 const doDai = async (f: string) => Number((await chay(`ffprobe -v error -show_entries format=duration -of csv=p=0 ${q(f)}`)).out.trim()) || 0;
 async function fpsCua(f: string): Promise<number> {
   const s = (await chay(`ffprobe -v error -select_streams v:0 -show_entries stream=avg_frame_rate -of csv=p=0 ${q(f)}`, { choPhepMa: true })).out.trim();
@@ -183,10 +548,12 @@ async function lamViec(n: NhanViec) {
   const { job } = n;
   const LAM = path.join(LAM_GOC, job.id);
   mkdirSync(LAM, { recursive: true });
+  writeFileSync(path.join(LAM, 'nhan.json'), JSON.stringify(n)); // trạm khởi động lại ⇒ làm tiếp ngay (xem lamTiepViecDo)
   const R = MAY.ssh ? `${MAY.goc}/${job.id}` : LAM;
   const id8 = job.id.slice(0, 8);
   ctx = { id: job.id, trangThai: 'tai', buoc: 'Trạm đã nhận việc', phanTram: 0, huy: false, con: new Set() };
   const nhip = setInterval(() => { void nhipTim(); }, 60_000);
+  const gj: GpuViec = { jobId: job.id, c: null, daThu: new Set(), local: false };
   log(`▶ việc ${job.id} ${job.url ?? job.tep?.ten ?? ''} · nhịp ${job.nhip} · nhạc ${job.nhacNen.loai} · xuất ${job.banRa ?? 'ca-hai'}`);
   try {
     // ── 0. lấy video + nhạc ──
@@ -197,7 +564,7 @@ async function lamViec(n: NhanViec) {
     const nhacTep = path.join(LAM, 'nhac.bin');
     if (n.nhac && !existsSync(nhacTep)) {
       await baoTienDo('tai', 'Tải nhạc nền', 10);
-      await chay(`curl -fsSL --retry 3 -o ${q(nhacTep + '.part')} ${q(n.nhac.url)}`);
+      await chay(`curl -gfsSL --retry 3 -o ${q(nhacTep + '.part')} ${q(n.nhac.url)}`);
       renameSync(nhacTep + '.part', nhacTep);
     }
     const tongDai = await doDai(vao);
@@ -209,33 +576,37 @@ async function lamViec(n: NhanViec) {
     const remotePy = MAY.ssh ? `${R}/lt-remote.py` : path.join(DIR, 'lt-remote.py');
     if (MAY.ssh) await dayLen(path.join(DIR, 'lt-remote.py'), remotePy);
 
-    // ── 1. tách giọng gốc / nhạc nền ──
+    // ── 1+2. tách giọng gốc / nhạc nền + Whisper chép lời gốc (kèm mốc từng từ) ──
     const giongGoc = path.join(LAM, 'vocals.flac'), nen = path.join(LAM, 'nen.flac');
-    if (!existsSync(nen) || !existsSync(giongGoc)) {
-      await baoTienDo('lam', 'Tách giọng gốc khỏi nhạc nền', 12);
-      const amGoc = path.join(LAM, 'goc.wav');
-      await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(vao)} -vn -ac 2 -ar 44100 ${q(amGoc)}`);
-      await dayLen(amGoc, `${R}/goc.wav`);
-      await gpu(`${MAY.pyDemucs} ${q(remotePy)} tach ${q(`${R}/goc.wav`)} ${q(`${R}/tach`)} >/dev/null`);
-      await mayChay(`cd ${q(`${R}/tach/htdemucs/goc`)} && ffmpeg -nostdin -loglevel error -y -i vocals.wav -c:a flac vocals.flac && ffmpeg -nostdin -loglevel error -y -i no_vocals.wav -c:a flac nen.flac`);
-      await keoVe(`${R}/tach/htdemucs/goc/vocals.flac`, giongGoc + '.part');
-      await keoVe(`${R}/tach/htdemucs/goc/nen.flac`, nen + '.part');
-      renameSync(giongGoc + '.part', giongGoc); renameSync(nen + '.part', nen);
-      rmSync(amGoc, { force: true });
-      await mayChay(`rm -rf ${q(`${R}/tach`)} ${q(`${R}/goc.wav`)}`);
-    }
-
-    // ── 2. Whisper chép lời gốc (kèm mốc từng từ) ──
     const loiGoc = path.join(LAM, 'loi-goc.json');
-    if (!existsSync(loiGoc)) {
-      await baoTienDo('lam', 'Nghe & chép lời gốc', 25);
-      const v16 = path.join(LAM, 'vocals16.wav');
-      await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(giongGoc)} -ac 1 -ar 16000 ${q(v16)}`);
-      await dayLen(v16, `${R}/vocals16.wav`);
-      await gpu(`${MAY.pyWhisper} ${q(remotePy)} nghe ${q(`${R}/vocals16.wav`)} ${q(job.lang)} ${q(`${R}/loi-goc.json`)}`);
-      await keoVe(`${R}/loi-goc.json`, loiGoc + '.part');
-      renameSync(loiGoc + '.part', loiGoc);
-      rmSync(v16, { force: true });
+    const lam12Local = async () => {
+      if (!existsSync(nen) || !existsSync(giongGoc)) {
+        await baoTienDo('lam', 'Tách giọng gốc khỏi nhạc nền', 12);
+        const amGoc = path.join(LAM, 'goc.wav');
+        await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(vao)} -vn -ac 2 -ar 44100 ${q(amGoc)}`);
+        await dayLen(amGoc, `${R}/goc.wav`);
+        await gpu(`${MAY.pyDemucs} ${q(remotePy)} tach ${q(`${R}/goc.wav`)} ${q(`${R}/tach`)} >/dev/null`);
+        await mayChay(`cd ${q(`${R}/tach/htdemucs/goc`)} && ffmpeg -nostdin -loglevel error -y -i vocals.wav -c:a flac vocals.flac && ffmpeg -nostdin -loglevel error -y -i no_vocals.wav -c:a flac nen.flac`);
+        await keoVe(`${R}/tach/htdemucs/goc/vocals.flac`, giongGoc + '.part');
+        await keoVe(`${R}/tach/htdemucs/goc/nen.flac`, nen + '.part');
+        renameSync(giongGoc + '.part', giongGoc); renameSync(nen + '.part', nen);
+        rmSync(amGoc, { force: true });
+        await mayChay(`rm -rf ${q(`${R}/tach`)} ${q(`${R}/goc.wav`)}`);
+      }
+
+      if (!existsSync(loiGoc)) {
+        await baoTienDo('lam', 'Nghe & chép lời gốc', 25);
+        const v16 = path.join(LAM, 'vocals16.wav');
+        await chay(`ffmpeg -nostdin -loglevel error -y -i ${q(giongGoc)} -ac 1 -ar 16000 ${q(v16)}`);
+        await dayLen(v16, `${R}/vocals16.wav`);
+        await gpu(`${MAY.pyWhisper} ${q(remotePy)} nghe ${q(`${R}/vocals16.wav`)} ${q(job.lang)} ${q(`${R}/loi-goc.json`)}`);
+        await keoVe(`${R}/loi-goc.json`, loiGoc + '.part');
+        renameSync(loiGoc + '.part', loiGoc);
+        rmSync(v16, { force: true });
+      }
+    };
+    if (!existsSync(nen) || !existsSync(giongGoc) || !existsSync(loiGoc)) {
+      await voiGpu(gj, 'tách + nghe', (c) => tachNgheColab(c.s, c.dir, vao, LAM, job.lang, giongGoc, nen, loiGoc), lam12Local);
     }
     const goc = JSON.parse(readFileSync(loiGoc, 'utf8')) as { lang: string; seg: Doan[] };
     const caus: CauVi[] = gopCau(goc.seg, goc.lang);
@@ -246,7 +617,7 @@ async function lamViec(n: NhanViec) {
     await buocDich(job.id, LAM, caus, goc.lang, tongDai);
 
     // ── 4. giọng cuong8 đọc + nghe lại chấm điểm ──
-    const doc = await buocDoc(LAM, R, remotePy, id8, caus);
+    const doc = await buocDoc(LAM, R, remotePy, id8, caus, gj);
 
     // ── 5. canh mốc + kéo dài hình + trộn ──
     const ra = await buocTron(LAM, job, n, vao, nen, giongGoc, caus, doc, tongDai, goc.lang, ten);
@@ -258,17 +629,28 @@ async function lamViec(n: NhanViec) {
     for (const t of len.data.tep as { loai: string; url: string; kieu: string }[]) {
       kiemHuy();
       const f = ra.tep[t.loai]!;
-      await chay(`curl -fsS --retry 3 -X PUT -H ${q(`Content-Type: ${t.kieu}`)} -T ${q(f)} ${q(t.url)} -o /dev/null`);
+      await chay(`curl -gfsS --retry 3 -X PUT -H ${q(`Content-Type: ${t.kieu}`)} -T ${q(f)} ${q(t.url)} -o /dev/null`);
     }
     await api('POST', `/${job.id}/xong`, { thoiLuong: ra.thoiLuong, ketQua: ds, tenVideo: ten, buoc: ra.tomTat });
     log(`✓ xong ${job.id}: ${ra.tomTat}`);
+    if (GIU_RA) {
+      try {
+        const d = path.join(GIU_RA, `${new Date().toISOString().slice(0, 10)} ${ten.replace(/[\/\\:*?"<>|]+/g, ' ').trim().slice(0, 120)} (${id8})`);
+        mkdirSync(d, { recursive: true });
+        for (const f of Object.values(ra.tep)) renameSync(f, path.join(d, path.basename(f)));
+        log(`   bản lưu ở máy nhà: ${d}`);
+      } catch (e) { log(`   (không giữ được bản lưu ở máy nhà: ${String((e as Error).message).slice(0, 160)})`); }
+    }
     rmSync(LAM, { recursive: true, force: true });
     if (MAY.ssh) await mayChay(`rm -rf ${q(R)}`, { choPhepMa: true });
+    for (const c of [gj.c, gj.phu]) if (c) await colabEx(c.s, `rm -rf ${q(c.dir)}`).catch(() => {});
   } catch (e) {
     if (e instanceof Huy || ctx.huy) {
       log(`⛔ việc ${job.id} đã huỷ trên web ⇒ dọn`);
       rmSync(LAM, { recursive: true, force: true });
       if (MAY.ssh) await chay(`ssh -q ${MAY.ssh} 'pkill -f ${id8} ; rm -rf ${R}'`, { choPhepMa: true }).catch(() => {});
+      ctx.huy = false;
+      for (const c of [gj.c, gj.phu]) if (c) await colabEx(c.s, `pkill -f ${q(c.dir)}; rm -rf ${q(c.dir)}; true`).catch(() => {});
     } else {
       const loi = String((e as Error)?.message ?? e).slice(-1800);
       log(`✗ lỗi ${job.id}: ${loi}`);
@@ -277,6 +659,7 @@ async function lamViec(n: NhanViec) {
     }
   } finally {
     clearInterval(nhip);
+    boUuTien();
     ctx = null;
   }
 }
@@ -291,7 +674,7 @@ async function layVideo(n: NhanViec, LAM: string): Promise<string> {
     const f = path.join(LAM, 'vao.bin');
     await baoTienDo('tai', 'Tải video lên trạm', 0);
     ctx!.theoDoiTep = { f: f + '.part', tong: n.job.tep?.kichThuoc ?? 1, tu: 0, den: 10 };
-    await chay(`curl -fsSL --retry 3 -o ${q(f + '.part')} ${q(n.vao.url)}`);
+    await chay(`curl -gfsSL --retry 3 -o ${q(f + '.part')} ${q(n.vao.url)}`);
     ctx!.theoDoiTep = undefined;
     renameSync(f + '.part', f);
     writeFileSync(path.join(LAM, 'vao.xong'), '');
@@ -300,7 +683,7 @@ async function layVideo(n: NhanViec, LAM: string): Promise<string> {
   const url = n.job.url!;
   await baoTienDo('tai', 'Tải video từ link', 0);
   // 1080p là đủ học; ưu tiên mp4 H.264 + m4a ⇒ ghép không cần mã hoá lại (như máy chủ cục bộ của bản mẫu)
-  const thamSo = `--no-playlist -f 'bv*[vcodec^=avc1][height<=1080]+ba[ext=m4a]/b[vcodec^=avc1][height<=1080]/bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b' --merge-output-format mp4 --newline --no-part`;
+  const thamSo = `--no-playlist -f 'bv*[vcodec^=avc1][height<=1080]+ba[ext=m4a]/b[vcodec^=avc1][height<=1080]/bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b' --merge-output-format mp4 --newline --no-part ${YTDLP_JS}`;
   let cuoi = '';
   try {
     await chay(`${YTDLP} ${thamSo} --print-to-file '%(title)s' ${q(path.join(LAM, 'tieu-de.txt'))} -o ${q(path.join(LAM, 'vao.%(ext)s'))} ${q(url)}`, {
@@ -392,7 +775,7 @@ interface Mau { id: string; cau: number; t: string; doc: string; nghi: number }
 type BanDocTep = BanDoc & { file: string; nghe: string };
 interface KetQuaDoc { mau: Mau[]; tot: Record<string, BanDocTep>; lan: Record<string, number> }
 
-async function buocDoc(LAM: string, R: string, remotePy: string, id8: string, caus: CauVi[]): Promise<KetQuaDoc> {
+async function buocDoc(LAM: string, R: string, remotePy: string, id8: string, caus: CauVi[], gj: GpuViec): Promise<KetQuaDoc> {
   const AM = path.join(LAM, 'am'); mkdirSync(AM, { recursive: true });
   const fTrang = path.join(LAM, 'doc.json');
   const mau: Mau[] = caus.flatMap((c) => tachCauViet(c.vi ?? '').map((m, k) => ({
@@ -412,19 +795,22 @@ async function buocDoc(LAM: string, R: string, remotePy: string, id8: string, ca
     const ten = `lt-${id8}-v${vong}`;
     const viecTam = path.join(LAM, `viec-v${vong}.json`);
     writeFileSync(viecTam, JSON.stringify({ ref: ref.file, refText: ref.text, nfe: 64, toc: 0.95, ckpt, nhip: 1, cau: can.map((m) => ({ id: `${m.id}-s${seed}`, doc: m.doc, seed })) }));
-    await dayLen(viecTam, `${MAY.vbg}/viec-${ten}.json`);
-    await gpu(`bash -c ${q(`rm -rf lo-${ten} && ${MAY.pyF5} doc.py viec-${ten}.json lo-${ten} >/dev/null 2>&1`)}`);
-    // nghe lại cả lô một lần (nạp Whisper một lần)
-    await gpu(`${MAY.pyWhisper} ${q(remotePy)} nghe-vi ${q(`${MAY.vbg}/lo-${ten}`)} ${q(`${R}/nghe-v${vong}.json`)}`);
-    await mayChay(`cd ${q(`${MAY.vbg}/lo-${ten}`)} && for f in *.wav; do ffmpeg -nostdin -loglevel error -y -i "$f" -c:a flac "\${f%.wav}.flac" || exit 9; done`);
-    if (MAY.ssh) {
-      await chay(`set -o pipefail; ssh -q ${MAY.ssh} ${q(`cd ${MAY.vbg}/lo-${ten} && tar cf - *.flac`)} | tar xf - -C ${q(AM)}`);
-    } else {
-      for (const f of readdirSync(`${MAY.vbg}/lo-${ten}`).filter((x) => x.endsWith('.flac'))) renameSync(`${MAY.vbg}/lo-${ten}/${f}`, path.join(AM, f));
-    }
-    const fNghe = path.join(LAM, `nghe-v${vong}.json`);
-    await keoVe(`${R}/nghe-v${vong}.json`, fNghe);
-    await mayChay(`rm -rf ${q(`${MAY.vbg}/lo-${ten}`)} ${q(`${MAY.vbg}/viec-${ten}.json`)}`, { choPhepMa: true });
+    const fNghe = await voiGpu(gj, `đọc lượt ${vong + 1}`, (c) => docLuotSongSong(gj, c, vong, viecTam, AM, LAM), async () => {
+      await dayLen(viecTam, `${MAY.vbg}/viec-${ten}.json`);
+      await gpu(`bash -c ${q(`rm -rf lo-${ten} && ${MAY.pyF5} doc.py viec-${ten}.json lo-${ten} >/dev/null 2>&1`)}`);
+      // nghe lại cả lô một lần (nạp Whisper một lần)
+      await gpu(`${MAY.pyWhisper} ${q(remotePy)} nghe-vi ${q(`${MAY.vbg}/lo-${ten}`)} ${q(`${R}/nghe-v${vong}.json`)}`);
+      await mayChay(`cd ${q(`${MAY.vbg}/lo-${ten}`)} && for f in *.wav; do ffmpeg -nostdin -loglevel error -y -i "$f" -c:a flac "\${f%.wav}.flac" || exit 9; done`);
+      if (MAY.ssh) {
+        await chay(`set -o pipefail; ssh -q ${MAY.ssh} ${q(`cd ${MAY.vbg}/lo-${ten} && tar cf - *.flac`)} | tar xf - -C ${q(AM)}`);
+      } else {
+        for (const f of readdirSync(`${MAY.vbg}/lo-${ten}`).filter((x) => x.endsWith('.flac'))) renameSync(`${MAY.vbg}/lo-${ten}/${f}`, path.join(AM, f));
+      }
+      const fNghe = path.join(LAM, `nghe-v${vong}.json`);
+      await keoVe(`${R}/nghe-v${vong}.json`, fNghe);
+      await mayChay(`rm -rf ${q(`${MAY.vbg}/lo-${ten}`)} ${q(`${MAY.vbg}/viec-${ten}.json`)}`, { choPhepMa: true });
+      return fNghe;
+    });
     const nghe = JSON.parse(readFileSync(fNghe, 'utf8')) as Record<string, { text: string }>;
     for (const m of can) {
       (trang.daThu[m.id] ??= []).push(seed);
@@ -506,7 +892,7 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
       const L = w.b - w.a;
       const soKhung = Math.max(1, Math.round((L * w.f + w.g) * fps));
       const f = path.join(DV, `${String(k).padStart(4, '0')}.mp4`);
-      await chay(`ffmpeg -nostdin -loglevel error -y -ss ${w.a.toFixed(4)} -t ${L.toFixed(4)} -i ${q(vao)} -an -vf "setpts=${w.f.toFixed(5)}*(PTS-STARTPTS),fps=${fps},tpad=stop_mode=clone:stop_duration=${(w.g + 0.5).toFixed(3)}" -frames:v ${soKhung} -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p ${q(f)}`);
+      await chay(`ffmpeg -nostdin -loglevel error -y -ss ${w.a.toFixed(4)} -t ${L.toFixed(4)} -i ${q(vao)} -an -vf "setpts=${w.f.toFixed(5)}*(PTS-STARTPTS),fps=${fps},tpad=stop_mode=clone:stop_duration=${(w.g + 0.5).toFixed(3)}" -frames:v ${soKhung} ${await maH264()} ${q(f)}`);
       ds.push(`file '${f.replace(/'/g, `'\\''`)}'`);
       if (k % 10 === 0 && ctx) { ctx.buoc = `Kéo dài hình ${k + 1}/${doan.length} đoạn`; ctx.phanTram = 84 + (8 * k) / doan.length; }
     }
@@ -528,7 +914,7 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
   const tep: Record<string, string> = {};
   // 18/11: YouTube hay trả AV1/VP9 ⇒ QuickTime/iPad không hiện hình (user: "chỉ có âm thanh"). Không phải H.264 ⇒ mã hoá lại.
   const coDecHinh = (await chay(`ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 ${q(hinh)}`)).out.trim();
-  const maHinh = coDecHinh === 'h264' ? '-c:v copy' : '-c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p';
+  const maHinh = coDecHinh === 'h264' ? '-c:v copy' : await maH264();
 
   for (const [loai, coGoc] of ban) {
     const vaoAm: string[] = [`-i ${q(giongVi)}`];
@@ -643,10 +1029,26 @@ function wavHeader(bytes: number, sr: number, ch: number): Buffer {
 
 /** Thư mục việc bỏ dở quá 7 ngày (việc đã xoá trên web) ⇒ dọn. */
 function donThuMucCu() {
+  if (GIU_RA && existsSync(GIU_RA)) for (const d of readdirSync(GIU_RA)) {
+    const p = path.join(GIU_RA, d);
+    try { if (Date.now() - statSync(p).mtimeMs > GIU_RA_NGAY * 86400_000) { rmSync(p, { recursive: true, force: true }); log(`dọn bản lưu cũ ${d}`); } } catch { /* bỏ qua */ }
+  }
   if (!existsSync(LAM_GOC)) return;
   for (const d of readdirSync(LAM_GOC)) {
     const p = path.join(LAM_GOC, d);
     try { if (Date.now() - statSync(p).mtimeMs > 7 * 86400_000) { rmSync(p, { recursive: true, force: true }); log(`dọn thư mục cũ ${d}`); } } catch { /* bỏ qua */ }
+  }
+}
+
+/** Trạm vừa khởi động lại (restart / deploy mã mới) mà còn việc dở có nhịp tim < 18 phút ⇒ làm tiếp NGAY từ bước dở.
+ *  Trước 14/12 phải chờ web xếp lại việc sau 20 phút mất nhịp tim. Web đã huỷ việc ⇒ nhịp tim đầu tiên nhận 410 ⇒ dọn. */
+async function lamTiepViecDo() {
+  if (!existsSync(LAM_GOC)) return;
+  for (const d of readdirSync(LAM_GOC)) {
+    const fN = path.join(LAM_GOC, d, 'nhan.json'), fT = path.join(LAM_GOC, d, 'nhip');
+    if (!existsSync(fN) || !existsSync(fT) || Date.now() - statSync(fT).mtimeMs > 18 * 60_000) continue;
+    log(`↻ làm tiếp việc dở ${d} (trạm vừa khởi động lại)`);
+    try { await lamViec(JSON.parse(readFileSync(fN, 'utf8')) as NhanViec); } catch (e) { log(`   làm tiếp ${d} hỏng: ${String((e as Error).message).slice(0, 200)}`); }
   }
 }
 
@@ -656,6 +1058,7 @@ async function main() {
   mkdirSync(LAM_GOC, { recursive: true });
   log(`${PHIEN_BAN} · web ${API} · GPU ${GPU}${MAY.ssh ? ` (${MAY.ssh})` : ` (khoá ${MAY.vbg}/.khoa-gpu)`} · thư mục ${LAM_GOC}`);
   const mot = process.argv.includes('--mot');
+  await lamTiepViecDo();
   let lanDon = 0;
   for (;;) {
     try {

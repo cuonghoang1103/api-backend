@@ -21,7 +21,12 @@ rsync -a --delete --exclude node_modules --exclude lam --exclude .env --exclude 
 cd ~/long-tieng && npm install                    # chỉ tsx (Node ≥ 20.11)
 mkdir -p bin && curl -fsSL -o bin/yt-dlp https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux && chmod +x bin/yt-dlp
 
-# 3. Python cho GPU NHÀ (chỉ khi dùng LT_GPU=local) — venv RIÊNG, không đụng venv sản xuất (f5-train, bot-tele…)
+# 3. Python cho GPU NHÀ (đường LÙI khi Colab không có máy, hoặc LT_GPU=local) — venv RIÊNG, không đụng venv sản xuất.
+#    14/12: cách nhẹ nhất (đang dùng) là venv mượn torch + f5_tts của f5-train qua tệp .pth rồi chỉ cài thêm 2 gói:
+#      $(readlink -f ~/f5-train/.venv/bin/python) -m venv ~/long-tieng/.venv
+#      ~/f5-train/.venv/bin/python -c "import site;print(site.getsitepackages()[0])" > "$(~/long-tieng/.venv/bin/python -c 'import site;print(site.getsitepackages()[0])')/_f5_train_goc.pth"
+#      ~/long-tieng/.venv/bin/pip install faster-whisper demucs
+#    (cách cũ dưới đây cài torch riêng ~3 GB)
 python3 -m venv ~/long-tieng/.venv
 ~/long-tieng/.venv/bin/pip install -U pip
 ~/long-tieng/.venv/bin/pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu124   # chọn bản CUDA hợp driver
@@ -32,7 +37,7 @@ python3 -m venv ~/long-tieng/.venv
 cat > ~/long-tieng/.env <<'EOF'
 LT_API=https://cuongthai.com/api/v1
 LT_TOKEN=<INTERNAL_API_TOKEN của web — lấy trong /opt/cuonghoangdev/.env trên VPS>
-LT_GPU=vast7            # hoặc local
+LT_GPU=colab            # (mặc định) hoặc local / vast7
 EOF
 chmod 600 ~/long-tieng/.env
 
@@ -54,7 +59,13 @@ Cập nhật mã: lặp lại bước 1 rồi `systemctl --user restart vbg-long
 |---|---|---|
 | `LT_TOKEN` | — (bắt buộc) | `INTERNAL_API_TOKEN` của web (header `x-internal-token`) |
 | `LT_API` | `https://cuongthai.com/api/v1` | gốc API |
-| `LT_GPU` | `local` | `vast7` ⇒ Demucs/Whisper/F5 chạy trên máy thuê qua `ssh vast7` (`/root/video-bai-giang/gpu.sh`, `/root/lt-venv`, `/root/f5-train/.venv`); `local` ⇒ GPU nhà dưới `flock ~/video-bai-giang/.khoa-gpu` (chung khoá với dây chuyền video bài giảng) |
+| `LT_GPU` | `colab` | `colab` (14/12) ⇒ Demucs/Whisper/F5 chạy trên máy Colab của làn giọng (`LT_COLAB_MAY`, qua `colab` CLI ở `~/.local/bin`); hết máy ⇒ lùi GPU nhà (`LT_LUI_LOCAL=0` tắt). `local` ⇒ GPU nhà dưới `flock ~/video-bai-giang/.khoa-gpu` (chung khoá với dây chuyền video bài giảng — xếp hàng rất lâu). `vast7` ⇒ máy thuê cũ (đã trả). Giá trị lạ ⇒ `colab` |
+| `LT_COLAB_MAY` | `ct1 ct2` | các phiên Colab được mượn (thứ tự ưu tiên; cần ≥ 7 GB VRAM trống). KHÔNG BAO GIỜ đưa `tr1` (máy huấn luyện của agent khác) |
+| `LT_MAU_CHIA_DOI` | `40` | lượt đọc ≥ ngần này mẩu ⇒ chia cho 2 máy Colab song song (L4 nhận phần gấp đôi T4) |
+| `LT_UU_TIEN_DIR` | `~/agent-nha/colab` | nơi ghi cờ `uu-tien-lt.<máy>` (làm mới mỗi nhịp tim) ⇒ `dieu-colab.sh` thôi giao việc giọng MỚI cho máy đó tới khi việc lồng tiếng xong |
+| `LT_H264` | dò tự động | bộ mã hoá hình (Fedora `ffmpeg-free` không có libx264 ⇒ trạm dò libx264 → h264_nvenc → libopenh264) |
+| `LT_GIU_RA` / `LT_GIU_RA_NGAY` | `~/long-tieng/ra` / `14` | giữ một bản kết quả ở máy nhà (`<ngày> <tên> (<id8>)/`), tự dọn sau N ngày; `0` = tắt |
+| `LT_YTDLP_JS` | `--js-runtimes node` | yt-dlp ≥ 2026.x cần runtime JS cho YouTube |
 | `LT_VAST_HOST` | `vast7` | tên host ssh của máy thuê |
 | `LT_PY_DEMUCS` / `LT_PY_WHISPER` / `LT_PY_F5` | xem `tram.mts` | đổi Python từng việc |
 | `LT_VBG` | `~/video-bai-giang` | thư mục có `doc.py` + `.khoa-gpu` (GPU nhà) |
@@ -84,4 +95,10 @@ Cập nhật mã: lặp lại bước 1 rồi `systemctl --user restart vbg-long
   trước; thiếu câu thì chỉ gửi lại phần thiếu. Demucs tách theo đoạn 15 phút (đỡ RAM); WAV giọng Việt ghi thẳng không nối Buffer;
   ổ không đủ (`dungLuongCan`) ⇒ việc lỗi NGAY với câu "Ổ máy nhà còn X GB… dọn bớt ổ rồi bấm Thử lại". Ưu tiên GPU KHÔNG đổi
   (vẫn chung `flock .khoa-gpu`, video bài giảng giữ ưu tiên).
+- **Colab (14/12):** trạm KHÔNG thuê máy — chỉ mượn máy `dieu-colab.sh` đang giữ. Mỗi việc ở `/content/lt/<jobId>/` trên VM;
+  việc dài chạy nền bằng `subprocess.Popen(start_new_session)`, trạng thái là tệp `<bước>.ma`/`.log` trong VM (không tin
+  `colab exec` trả về — nó thỉnh thoảng treo). Lần đầu trên một máy: `pip install demucs` (~20 s). Đo 14/12: video 2 phút ⇒ ~15 phút
+  (tách+nghe 4 phút, đọc 24 mẩu 7 phút khi L4 đang chạy 2 việc giọng).
+- **Trạm khởi động lại giữa việc** (deploy mã mới…) ⇒ việc có nhịp tim < 18 phút (`lam/<id>/nhip`, `nhan.json`) được làm tiếp NGAY,
+  bước đang chạy trong VM được đón tiếp (không chạy lại).
 - Thử phần thuần: `npm test` (trong thư mục này) hoặc từ repo `npx tsx --test tools/long-tieng-tram/thuatToan.test.ts`.

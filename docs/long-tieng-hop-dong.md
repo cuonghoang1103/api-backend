@@ -59,6 +59,12 @@ Thiếu cấu hình / sai khoá ⇒ 404 (không lộ tuyến).
 
 ## 3. Trạm ở máy nhà (`linux-nha`, user Cuong03dx)
 - Dịch vụ systemd --user `vbg-long-tieng.service` (Restart=always), mã ở `~/long-tieng/` (đồng bộ từ repo `tools/long-tieng-tram/` — cài đặt: README trong thư mục đó).
+- **Cập nhật 14/12/2026 — GPU chạy trên Colab:** `LT_GPU=colab` (mặc định) ⇒ Demucs + Whisper + F5 cuong8 chạy trên máy Colab `ct1`
+  (L4) / `ct2` (T4) mà `~/agent-nha/colab/dieu-colab.sh` thuê cho làn giọng (đã có F5 + faster-whisper + model ở `/root`); lượt đọc dài
+  chia đôi cho 2 máy; cờ `~/agent-nha/colab/uu-tien-lt.<máy>` làm bộ điều phối thôi giao việc giọng MỚI cho máy đó tới khi việc lồng tiếng
+  xong. Không có máy Colab ⇒ lùi GPU nhà (venv `~/long-tieng/.venv`). Trạm khởi động lại giữa việc ⇒ làm tiếp ngay (không chờ 20 phút).
+  Ghép video: bộ mã hoá dò tự động (máy nhà không có libx264 ⇒ `h264_nvenc`). Trạm giữ thêm một bản kết quả ở `~/long-tieng/ra/` 14 ngày.
+  Chi tiết + biến môi trường: `tools/long-tieng-tram/README.md`.
 - Mỗi 10 s `POST /nhan`; chạy 5 bước của `lt.mts` NGAY TRÊN máy nhà: ffmpeg cục bộ; tải link bằng `yt-dlp` (YouTube có thể chặn máy nhà ⇒ thử qua máy GPU thuê nếu có, không vượt chặn — hỏng thì báo lỗi "Hãy tải video trên máy bạn rồi kéo vào app"); GPU: `LT_GPU=vast7` ⇒ ssh như bản mẫu, ngược lại GPU nhà với `flock ~/video-bai-giang/.khoa-gpu` (chung khoá với dây chuyền video bài giảng — *đính chính 18/11: khoá thật nằm ở `~/video-bai-giang/`, không phải `~/vbg-dp/`; `lam-giong.mts` chạy `cd ~/video-bai-giang && flock .khoa-gpu …`*). Dịch qua cổng LLM của web (trạm gọi `POST /api/v1/internal/long-tieng/dich` để backend dịch bằng `gateway.ts`, trạm không giữ khoá LLM).
 - Mỗi bước ghi kết quả vào thư mục việc (`~/long-tieng/lam/<jobId>/`) ⇒ thử lại không làm lại bước đã xong; xong thì xoá thư mục. Nhịp tim mỗi 60 s kể cả lúc chờ GPU; nhận 410 ⇒ giết tiến trình con, dọn, quay lại hàng.
 - Chống vỡ giọng (lỗi lượt chạy thử, `docs/so-loi.md`): đoạn Whisper > 8 s tách theo dấu câu / mốc từng từ trước khi dịch; câu Việt > 130 ký tự tách ở `. ? ! ; :` rồi `,`, đọc từng mẩu, ghép với lặng 0,4 s (sau `. ? ! ; :`) / 0,18 s (sau `,`) như "nhịp C" của video bài giảng. Độ dài dịch mục tiêu 13 ký tự / giây khe (bản mẫu 15).

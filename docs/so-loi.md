@@ -2185,3 +2185,31 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** chờ 120 s sau `colab new` + hàm `dung_mo_coi` dừng mọi `[?] gpu-…`; khởi chạy thợ bằng `subprocess.Popen(start_new_session=True, stdin/stdout tách)`; bỏ qua việc khi `ra/<id>.tgz` đã có. Bản nguồn: `claude-scratch-ae6/colab-cli/` → `linux-nha:~/agent-nha/colab/` (ngoài git).
 - **Ảnh hưởng:** ~2 máy mồ côi vài phút (≈0,3 CU), một tập đọc trùng ~15 phút GPU; không mất dữ liệu.
 - **Bài học:** "READY" của nhà cung cấp ≠ dùng được — luôn thăm dò bằng một lệnh thật; với dịch vụ tính tiền theo giờ, mỗi lần hỏng phải kiểm danh sách máy phía máy chủ chứ không tin trạng thái cục bộ. Hai tiến trình chia nhau một thư mục hàng việc thì "đã xong" phải được đánh dấu ở phía giao, không đợi phía nhận dọn.
+
+### 14/12/2026 — CT Lồng Tiếng: việc thật duy nhất chết ở 82% sau 22 giờ — "Unknown encoder 'libx264'"
+- **Triệu chứng:** từ 18/11 chủ kênh chưa nhận được video lồng tiếng nào; việc `8559def3` (link YouTube tiếng Anh) nằm `loi` ở bước "Canh giọng theo hình" 82%, lỗi `ffmpeg … -c:v libx264 … Unknown encoder 'libx264'`, nhận lúc 18/11 04:44, chết 19/11 02:35.
+- **Nguyên nhân:** `tools/long-tieng-tram/tram.mts` (bước 5 `buocTron`: dựng đoạn hình kéo dài + mã hoá lại hình không phải H.264) gọi cứng `libx264`; máy nhà Fedora cài `ffmpeg-free` (không có libx264 vì bằng sáng chế) — chỉ có `h264_nvenc` / `libopenh264`. Mọi việc có câu Việt dài hơn khe (nhịp `cho-giong`) hoặc video AV1/VP9 đều chết ở đây, SAU khi đã tốn hết phần GPU.
+- **Cách sửa:** `maH264()` dò một lần bằng `testsrc`: libx264 → h264_nvenc (chip mã hoá riêng, không ăn CUDA của làn giọng) → libopenh264 (ép bằng `LT_H264`). Commit cùng mục này.
+- **Ảnh hưởng:** 100% việc lồng tiếng (1/1 việc thật) hỏng; 22 giờ chờ + GPU vast7 bỏ phí; chủ kênh mất niềm tin vào app/web.
+- **Bài học:** công cụ chạy trên máy khác máy dev thì phải thử trọn đường MỘT lần trên đúng máy đó trước khi bàn giao (bản mẫu chạy trên Mac có libx264 nên không lộ); và bước rẻ (ghép video) nên được thử TRƯỚC bước đắt (GPU) — một lệnh ffmpeg thử bộ mã hoá lúc khởi động là đủ.
+
+### 14/12/2026 — CT Lồng Tiếng: trạm "đang chạy" nhưng không thể làm nổi một việc nào từ khi trả máy vast7
+- **Triệu chứng:** `vbg-long-tieng` active, log chỉ có "vòng nhận việc lỗi: 502 / fetch failed"; không ai thấy trạm thật ra đã chết từ bước 1.
+- **Nguyên nhân:** `~/long-tieng/.env` đặt `LT_GPU=vast5` (máy đã trả); `tram.mts` đọc mọi giá trị khác `vast7` thành `local` mà không báo; GPU nhà KHÔNG có venv `~/long-tieng/.venv` (Demucs/Whisper) ⇒ việc nào cũng phải xếp sau khoá `~/video-bai-giang/.khoa-gpu` của dây chuyền giọng (chạy 24/7, GPU 99%) rồi mới chết "mã 127". Thêm: một cú 502 lúc báo `/xong` là vứt cả việc (không thử lại); yt-dlp 2026.10 không có runtime JS cho YouTube.
+- **Cách sửa:** `LT_GPU=colab` (mặc định mới; giá trị lạ ⇒ colab, không âm thầm "local"); GPU nặng chạy trên máy Colab ct1/ct2 của làn giọng (xem mục dưới), hết máy mới lùi GPU nhà; dựng venv lùi `~/long-tieng/.venv` dùng lại torch của `f5-train` qua tệp `.pth` + `pip install faster-whisper demucs`; `api()` thử lại 5xx/mạng 4 lần (15→120 s); yt-dlp lên 2026.12.12 + `--js-runtimes node`.
+- **Ảnh hưởng:** từ khi trả vast7 tới 14/12 mọi việc tạo trên web/app chắc chắn hỏng (hoặc treo hàng giờ trước khi hỏng).
+- **Bài học:** cấu hình trỏ tới máy đã trả phải làm dịch vụ kêu to lúc khởi động (in rõ GPU nào, kiểm Python tồn tại), không im lặng lùi; "service active" ≠ "service làm được việc" — cần một việc thử end-to-end định kỳ.
+
+### 14/12/2026 — CT Lồng Tiếng trên Colab: Demucs CLI chết ở bước ghi tệp + `colab exec` treo dù việc trong VM đã xong
+- **Triệu chứng:** (0) video 27 phút chết ở bước tách giọng `Impossible to open 'tach/_doan/tach/_doan/out/…/vocals.wav'`; (1) `python -m demucs` trên máy Colab (torch 2.14 / torchaudio 2.11) không ghi được wav; (2) trạm đứng ở "Gửi âm thanh lên máy GPU" / chờ giao việc nhiều phút trong khi `tach-nghe.log` trên VM đã báo xong sau 1 phút; `timeout 150 colab exec …` sống quá 6 phút.
+- **Nguyên nhân:** (0) `lt-remote.py tach` (video > 22,5 phút cắt đoạn 15 phút) ghi danh sách concat bằng đường TƯƠNG ĐỐI, mà concat của ffmpeg đọc đường tương đối theo thư mục của tệp danh sách — trước đây trạm luôn truyền đường tuyệt đối nên không lộ; (1) từ torchaudio 2.9, `torchaudio.save` cần torchcodec (không có trên máy làn giọng); (2) client `colab exec` thỉnh thoảng mất kết nối kênh iopub và chờ mãi; `timeout` chỉ gửi TERM, tiến trình python lờ đi; `--timeout 120` (giây không có output) quá dài cho lệnh 1 giây.
+- **Cách sửa:** `lt-remote.py tach` đổi đường vào/ra sang tuyệt đối và gọi thẳng API `demucs.apply.apply_model` (đọc bằng ffmpeg, ghi bằng soundfile); mọi lệnh colab trong `tram.mts` dùng `timeout -k` + `--timeout 25` cho lệnh ngắn, thử lại; giao việc nền mà không thấy `GIAO-OK` thì hỏi VM xem `<tag>.log` đã có chưa thay vì coi là hỏng.
+- **Ảnh hưởng:** lượt thử đầu kẹt ~6 phút phải huỷ, tạo lại việc; không hại làn giọng (exec của bộ điều phối độc lập).
+- **Bài học:** với CLI đám mây hay rớt kết nối, đừng lấy "lệnh trả về" làm sự thật — dùng tệp trạng thái trong VM (`.ma`, `.log`) làm nguồn sự thật và mọi lời gọi phải có trần KILL ngắn.
+
+### 14/12/2026 — CT Lồng Tiếng: video đã dựng xong thì chết ở bước đẩy lên kho — curl hiểu `[VI]` trong tên tệp là "dải URL"
+- **Triệu chứng:** việc "Docker in 100 Seconds" chạy hết 96% rồi lỗi `curl: (3) bad range in URL position 95` ở lệnh `curl -fsS --retry 3 -X PUT … -T '…/ra/Docker in 100 Seconds [VI].mp4' <URL ký sẵn>`.
+- **Nguyên nhân:** `tools/long-tieng-tram/tram.mts` (đẩy kết quả, ~dòng 537) gọi curl không có `-g`; curl mặc định "glob" cả đối số `-T` nên `[VI]` thành biểu thức dải ký tự. Tên tệp `[VI]` / `[VI + giọng gốc 15%]` là chuẩn đặt tên của hợp đồng ⇒ MỌI việc đều chết ở đây (lỗi bị lỗi libx264 phía trước che mất).
+- **Cách sửa:** thêm `-g` (`--globoff`) cho mọi lệnh curl của trạm; bấm "Thử lại" ⇒ trạm làm tiếp từ thư mục việc (không chạy lại GPU), việc xong trong 1 phút. Commit cùng mục này.
+- **Ảnh hưởng:** 100% việc (kể cả khi đã sửa libx264) mất kết quả ở bước cuối.
+- **Bài học:** đường dẫn có `[ ] { } ?` đưa cho curl/glob phải tắt glob; lỗi ở bước sau cùng chỉ lộ khi có một việc thật đi hết đường — thêm việc thử end-to-end ngắn (video 2 phút) sau mỗi lần sửa trạm.

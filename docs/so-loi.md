@@ -2269,3 +2269,25 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `-g` (`--globoff`) cho mọi lệnh curl của trạm; bấm "Thử lại" ⇒ trạm làm tiếp từ thư mục việc (không chạy lại GPU), việc xong trong 1 phút. Commit cùng mục này.
 - **Ảnh hưởng:** 100% việc (kể cả khi đã sửa libx264) mất kết quả ở bước cuối.
 - **Bài học:** đường dẫn có `[ ] { } ?` đưa cho curl/glob phải tắt glob; lỗi ở bước sau cùng chỉ lộ khi có một việc thật đi hết đường — thêm việc thử end-to-end ngắn (video 2 phút) sau mỗi lần sửa trạm.
+
+### 14–15/12/2026 — cuong10 (train giọng trên Colab A100): VM tr1 mất giữa chừng, mất ~1 giờ sinh/chấm vì chỉ sao lưu 2 giờ/lần
+- **Triệu chứng:** 00:54 `colab sessions` không còn `tr1` (A100 thuê 17:24); số dư cho thấy VM mất khoảng 23:20–23:30 (~6 giờ sau khi thuê), khi đang chạy pha sinh/chấm bản tự chưng cất cho cuong10.
+- **Nguyên nhân:** VM Colab bị thu hồi (phía nền tảng, không có báo trước); phía mình: vòng sao lưu `~/cuong10/keo.sh` chạy **2 giờ/lần** (lần cuối 22:24) ⇒ phần làm 22:18→~23:25 nằm trên đĩa VM và mất theo. Ngoài ra bộ đo/điều phối chỉ trỏ cứng tên phiên `tr1`.
+- **Cách sửa:** sao lưu 30 phút/lần; tên phiên đọc từ `~/cuong10/phien` (tt/keo/cho/lay-do/lgdoc-dongbo); `~/cuong10/dung-vm.sh <phiên>` dựng lại VM mới từ bản sao ở linux-nha (EL, cuong8, script, 13.366 bản sinh + 12.062 dòng chấm); thuê lại A100 bằng `thue.sh tr2`. Checkpoint train sẽ lột + kéo về ngay khi có.
+- **Ảnh hưởng:** mất ~1 giờ A100 (~10 CU) công sinh/chấm + thời gian chờ thuê lại; dữ liệu EL/mô hình không ảnh hưởng (bản gốc ở máy nhà).
+- **Bài học:** VM đám mây thuê theo giờ phải coi là có thể biến mất bất kỳ lúc nào: chu kỳ sao lưu ≤30 phút và có sẵn script dựng lại một lệnh TRƯỚC khi cần; không trỏ cứng tên phiên.
+- **Lần 2 (15/12 ~03:50):** VM thay thế `tr2` (A100, thuê 01:09) cũng mất sau ~2 giờ 45 phút, giữa lượt train p2 (~40% epoch 1) ⇒ mất trắng công train vì `keo.sh` chỉ kéo bản sinh/chấm (`sd-ra`), KHÔNG kéo checkpoint hay `/content/do/*`. Sửa: `~/cuong10/keo-ck.sh` (vòng 2 phút) lột mỗi `model_<N>.pt` ngay khi được lưu (mỗi 2.500 bước) ⇒ chia mảnh, kéo song song 4 luồng về `linux-nha:~/cuong10/ck/` + `SHA256SUMS`, kèm mọi `do/*/*.json`. Bài học: thứ gì tốn GPU để làm ra (checkpoint, kết quả đo) phải rời VM ngay khi sinh ra, không chờ chu kỳ chung.
+
+### 15/12/2026 — 98 video bài giảng đã lên R2 mà không lên web suốt ~2 ngày (cầu kéo `thong-tin.json` từ máy nhà đã chết)
+- **Triệu chứng:** từ 13/12 07:43 `xuat/tu-day-r2.mjs` (launchd hằng giờ trên Mac) chỉ báo "không có tập sót"; deploy 15/12 chỉ có 26 video, trong khi máy nhà (`agent-nha/r2`) vẫn đẩy R2 đều tới 01:51 15/12.
+- **Nguyên nhân:** `tu-day-r2.mjs:44` chỉ gắn khi bản `thong-tin.json` TRÊN MAC có `r2Url`; bản đó do `dong-bo-linux.sh` kéo về, mà cầu này đã chết (log dừng 30/11) ⇒ Mac giữ bản cũ `r2Url: null` ⇒ log xanh nhưng không thấy gì. Từ đó chỉ những khoá có người kéo tay (`vong-gan.sh`) mới được gắn.
+- **Cách sửa:** `rsync --include=thong-tin.json` toàn bộ `Videos/CuongThai-KhoaHoc` từ linux-nha rồi chạy `tu-day-r2.mjs` ⇒ gắn 98 video ở 22 khoá, kiểm 223 URL đều HTTP 200 (commit 20eb26782). Thêm bước kéo thông tin (timeout 10 phút) vào `kiem-gio.sh` (scratchpad điều phối) chạy mỗi giờ, kèm cảnh báo ⚠ khi máy nhà có tập `r2Url` mà Mac chưa thấy.
+- **Ảnh hưởng:** người học thiếu 98 video ~2 ngày; không mất dữ liệu.
+- **Bài học:** thông báo "không có gì để làm" cũng phải được kiểm chéo với NGUỒN (máy nhà đã đẩy bao nhiêu) — một vòng tự động phụ thuộc cầu đồng bộ thì phải giám sát chính cái cầu, không chỉ đầu ra của vòng.
+
+### 15/12/2026 — lượt kiểm hằng giờ `kiem-gio.sh` treo 30 phút sau khi tự bật lại làn sửa tràn
+- **Triệu chứng:** lệnh `bash kiem-gio.sh | tail -20` không trả về; tiến trình con `bash chay.sh` (làn sua-tran) vẫn giữ ống.
+- **Nguyên nhân:** dòng tự bật lại `(cd sua-tran && nohup bash chay.sh … &)` — bản thân subshell `( … )` vẫn thừa hưởng stdout là ống của `| tail`, nên `tail` chờ EOF mãi.
+- **Cách sửa:** thêm `>/dev/null 2>&1` cho cả subshell: `( … & ) >/dev/null 2>&1`.
+- **Ảnh hưởng:** mất một lượt kiểm (06:00); làn sửa tràn vẫn chạy đúng.
+- **Bài học:** tiến trình nền bật từ script có ống ra phải tách HẾT fd của chính subshell, không chỉ của lệnh bên trong.

@@ -86,6 +86,21 @@ const api: CtltApi = {
   khoangLang: (id, ban, ds, ng, tt) => goi(KENH.khoangLang, id, ban, ds, ng, tt),
   taoPhuDe: (id, nn) => goi(KENH.taoPhuDe, id, nn),
   bamLop: (id, d, lop) => goi(KENH.bamLop, id, d, lop),
+  troLyCo: () => goi(KENH.troLyCo),
+  troLyHoi: (c, ph, tiep, m) => goi(KENH.troLyHoi, c, ph, tiep, m),
+  troLyHuy: (ph) => goi(KENH.troLyHuy, ph),
+  onTroLySuKien: (cb) => {
+    const f = (_e: unknown, su: unknown) => cb(su);
+    ipcRenderer.on(KENH.troLySuKien, f);
+    return () => { ipcRenderer.removeListener(KENH.troLySuKien, f); };
+  },
+  onTroLyGoi: (cb) => {
+    const f = (_e: unknown, id: string, ten: string, ts: unknown) => {
+      void cb(ten, ts).then((kq) => goi(KENH.troLyTra, id, kq), (e: Error) => goi(KENH.troLyTra, id, { loi: e.message }));
+    };
+    ipcRenderer.on(KENH.troLyGoi, f);
+    return () => { ipcRenderer.removeListener(KENH.troLyGoi, f); };
+  },
   tuDungTrangThai: () => goi(KENH.tuDungTrangThai),
   tuDungChay: (id, tc) => goi(KENH.tuDungChay, id, tc),
   tuDungHuy: (id) => goi(KENH.tuDungHuy, id),

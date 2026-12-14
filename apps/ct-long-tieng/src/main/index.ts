@@ -34,6 +34,8 @@ import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
+import { datGoiRenderer, hoiTroLy, huyTroLy, timClaude } from './troLy';
+import { randomUUID } from 'node:crypto';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 const DEV_URL = process.env.CTLT_DEV_URL ?? null;
@@ -394,6 +396,26 @@ function dangKyIpc(): void {
     const vg = Array.isArray(vung) && vung.length === 4 && vung.every((x) => typeof x === 'number' && x >= 0 && x <= 1) ? (vung as [number, number, number, number]) : undefined;
     return theoDoiVung(tep, a, b, cd === 'bam' ? 'bam' : 'mat', vg);
   });
+  // ── Trợ lý AI (claude có sẵn trên máy + MCP của trình dựng) ──
+  const choTra = new Map<string, (kq: { ketQua?: unknown; loi?: string }) => void>();
+  datGoiRenderer((ten, thamSo) => new Promise((resolve) => {
+    if (!cuaSo || cuaSo.isDestroyed()) { resolve({ loi: 'Cửa sổ app đã đóng.' }); return; }
+    const id = randomUUID();
+    const h = setTimeout(() => { choTra.delete(id); resolve({ loi: 'Trình dựng không trả lời (đã rời trang dựng?).' }); }, 45_000);
+    choTra.set(id, (kq) => { clearTimeout(h); choTra.delete(id); resolve(kq); });
+    cuaSo.webContents.send(KENH.troLyGoi, id, ten, thamSo);
+  }));
+  xuLy(KENH.troLyTra, (id: unknown, kq: unknown) => {
+    if (typeof id === 'string') choTra.get(id)?.((kq && typeof kq === 'object' ? kq : { loi: 'Trả lời lạ.' }) as { ketQua?: unknown; loi?: string });
+  });
+  xuLy(KENH.troLyCo, () => { const p = timClaude(); return { co: !!p, viTri: p }; });
+  xuLy(KENH.troLyHoi, (c: unknown, ph: unknown, tiep: unknown, m: unknown) => {
+    if (typeof c !== 'string' || !c.trim()) return { ok: false, loi: 'Câu hỏi trống.' };
+    if (typeof ph !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ph)) return { ok: false, loi: 'Mã phiên không hợp lệ.' };
+    const model = typeof m === 'string' && /^[a-z0-9.-]{1,40}$/i.test(m) ? m : undefined;
+    return hoiTroLy(c, ph, tiep === true, (su) => cuaSo?.webContents.send(KENH.troLySuKien, su), model);
+  });
+  xuLy(KENH.troLyHuy, (ph: unknown) => { if (typeof ph === 'string') huyTroLy(ph); });
   xuLy(KENH.tuDungTrangThai, () => trangThaiTuDung());
   xuLy(KENH.tuDungChay, async (id: unknown, tc: unknown) => {
     const m = kiemMucId(id);

@@ -1,0 +1,168 @@
+/**
+ * Thẻ "Trợ lý AI": trò chuyện bằng lời với Claude Code CÓ SẴN trên máy (tài khoản Claude của người dùng). Trợ lý
+ * chỉ dùng công cụ MCP của trình dựng ⇒ mọi thay đổi là lệnh (⌘Z được); từng bước nó làm hiện ngay trong khung chat.
+ */
+import { useEffect, useRef, useState } from 'react';
+import { MO_TA_LENH, type Lenh } from '../../shared/lenh';
+import { Robot } from '../Hinh';
+import type { ThucHien } from './TrinhDung';
+
+type Dong = { vai: 'nguoi' | 'ai' | 'buoc' | 'loi'; chu: string; chiTiet?: string };
+interface PhienChat { phien: string; daCo: boolean; dong: Dong[] }
+
+/** Giữ cuộc trò chuyện theo mục khi chuyển thẻ / đóng mở bảng. */
+const BO_NHO = new Map<string, PhienChat>();
+
+const TEN_CONG_CU: Record<string, string> = {
+  doc_du_an: 'Đọc dự án', danh_sach_lenh: 'Xem danh sách lệnh', doc_phu_de: 'Đọc phụ đề', doc_kho: 'Xem kho', thuc_hien_lenh: 'Sửa',
+};
+
+const GOI_Y = [
+  'Thêm tiêu đề "MÙA ĐÔNG" kiểu điện ảnh ở 3 giây đầu, chữ hiện từng từ',
+  'Làm màu ấm kiểu phim, thêm hạt phim và tối viền nhẹ',
+  'Thêm chuyển cảnh whip giữa các clip và rung nhẹ theo nhịp nhạc',
+  'Chèn nhạc nền nhẹ nhàng từ kho, nhỏ hơn giọng nói',
+];
+
+function moTaBuoc(ten: string, input: unknown): { chu: string; chiTiet?: string } {
+  const ngan = ten.replace(/^mcp__ctlt__/, '');
+  const nhan = TEN_CONG_CU[ngan] ?? ngan;
+  if (ngan === 'thuc_hien_lenh') {
+    const l = (input as { lenh?: unknown })?.lenh;
+    const ds = (Array.isArray(l) ? l : [l]).map((x) => (x as { loai?: string })?.loai).filter(Boolean);
+    return { chu: `${nhan}: ${ds.join(', ') || '…'}`, chiTiet: JSON.stringify(l, null, 1).slice(0, 3000) };
+  }
+  if (ngan === 'doc_kho' && (input as { loai?: string })?.loai) return { chu: `${nhan}: ${(input as { loai: string }).loai}` };
+  return { chu: nhan };
+}
+
+export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien }) {
+  const [chat, datChat] = useState<PhienChat>(() => BO_NHO.get(mucId) ?? { phien: crypto.randomUUID(), daCo: false, dong: [] });
+  const [o, datO] = useState('');
+  const [dang, datDang] = useState(false);
+  const [co, datCo] = useState<{ co: boolean; viTri: string | null } | null>(null);
+  const [model, datModel] = useState(() => localStorage.getItem('ctlt-tro-ly-model') ?? '');
+  const cuon = useRef<HTMLDivElement>(null);
+  const chatRef = useRef(chat);
+  chatRef.current = chat;
+
+  useEffect(() => { BO_NHO.set(mucId, chat); }, [mucId, chat]);
+  useEffect(() => { void window.ctlt.troLyCo().then(datCo); }, []);
+  useEffect(() => { cuon.current?.scrollTo(0, cuon.current.scrollHeight); }, [chat.dong.length]);
+  const them = (d: Dong) => datChat((c) => ({ ...c, dong: [...c.dong, d].slice(-400) }));
+
+  useEffect(() => window.ctlt.onTroLySuKien((x) => {
+    const su = x as { type?: string; subtype?: string; session_id?: string; mcp_servers?: Array<{ name: string; status: string }>; message?: { content?: Array<{ type: string; text?: string; name?: string; input?: unknown; is_error?: boolean; content?: unknown }> } };
+    if (su.session_id && su.session_id !== chatRef.current.phien) return;
+    if (su.type === 'system' && su.subtype === 'init') {
+      const mcp = su.mcp_servers?.find((m) => m.name === 'ctlt');
+      if (mcp && mcp.status !== 'connected') them({ vai: 'loi', chu: `Công cụ trình dựng không nối được (${mcp.status}).` });
+      return;
+    }
+    for (const k of su.message?.content ?? []) {
+      if (su.type === 'assistant' && k.type === 'text' && k.text?.trim()) them({ vai: 'ai', chu: k.text.trim() });
+      else if (su.type === 'assistant' && k.type === 'tool_use' && k.name) them({ vai: 'buoc', ...moTaBuoc(k.name, k.input) });
+      else if (su.type === 'user' && k.type === 'tool_result' && k.is_error) {
+        const t = Array.isArray(k.content) ? (k.content as Array<{ text?: string }>).map((c) => c.text ?? '').join(' ') : String(k.content ?? '');
+        them({ vai: 'loi', chu: t.slice(0, 300) });
+      }
+    }
+  }), []);
+
+  const gui = async (cau: string) => {
+    const c = cau.trim();
+    if (!c || dang) return;
+    datO('');
+    them({ vai: 'nguoi', chu: c });
+    datDang(true);
+    const { phien, daCo } = chatRef.current;
+    const r = await window.ctlt.troLyHoi(c, phien, daCo, model || undefined);
+    datDang(false);
+    if (r.chuaCo) { datCo({ co: false, viTri: null }); return; }
+    if (!r.ok) them({ vai: 'loi', chu: r.loi ?? 'Không xong.' });
+    datChat((x) => ({ ...x, daCo: true }));
+  };
+  const moi = () => { if (!dang) datChat({ phien: crypto.randomUUID(), daCo: false, dong: [] }); };
+
+  if (co && !co.co) {
+    return (
+      <div className="tro-ly">
+        <div className="trong-rong" style={{ padding: '22px 16px 10px' }}>
+          <Robot size={54} />
+          <b>Cần Claude Code trên máy này</b>
+          <span className="goi-y">Trợ lý dùng Claude Code bạn cài trên máy, đăng nhập bằng tài khoản Claude của bạn. App không đọc hay lưu token nào và không gọi API trả phí.</span>
+        </div>
+        <ol className="huong-dan-tro-ly">
+          <li>Mở Terminal, cài: <code className="chon-duoc">curl -fsSL https://claude.ai/install.sh | bash</code></li>
+          <li>Gõ <code className="chon-duoc">claude</code> một lần và đăng nhập tài khoản Claude (Pro/Max).</li>
+          <li>Quay lại đây, bấm <b>Thử lại</b>.</li>
+        </ol>
+        <div style={{ padding: '0 16px' }}><button className="nut nho" onClick={() => void window.ctlt.troLyCo().then(datCo)}>Thử lại</button></div>
+        <LenhTrucTiep thucHien={thucHien} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="tro-ly">
+      <div className="dau-tro-ly">
+        <select className="o-nhap" value={model} aria-label="Mô hình" onChange={(e) => { datModel(e.target.value); localStorage.setItem('ctlt-tro-ly-model', e.target.value); }}>
+          <option value="">Mô hình mặc định</option><option value="sonnet">Sonnet (nhanh)</option><option value="opus">Opus (kỹ)</option><option value="haiku">Haiku (rất nhanh)</option>
+        </select>
+        <span className="gian" />
+        <button className="nut trong nho" disabled={dang || !chat.dong.length} onClick={moi}>Cuộc mới</button>
+      </div>
+      <div className="dong-chat" ref={cuon}>
+        {!chat.dong.length && (
+          <div className="trong-rong" style={{ padding: '18px 8px' }}>
+            <Robot size={46} />
+            <span className="goi-y">Nói việc cần làm bằng lời. Trợ lý chỉ dùng lệnh của trình dựng — mọi thứ nó làm đều ⌘Z được.</span>
+            <div className="goi-y-chat">{GOI_Y.map((g) => <button key={g} className="nut trong nho" onClick={() => void gui(g)}>{g}</button>)}</div>
+          </div>
+        )}
+        {chat.dong.map((d, i) => (
+          <div key={i} className={`tin ${d.vai}`}>
+            {d.vai === 'buoc' ? (
+              d.chiTiet ? <details><summary>⚙ {d.chu}</summary><pre className="chon-duoc">{d.chiTiet}</pre></details> : <span>⚙ {d.chu}</span>
+            ) : <span className="chon-duoc">{d.chu}</span>}
+          </div>
+        ))}
+        {dang && <div className="tin buoc"><span className="dang-nghi">Đang làm…</span></div>}
+      </div>
+      <div className="o-chat">
+        <textarea
+          className="o-nhap" rows={2} value={o} placeholder="Ví dụ: chữ “HÀ NỘI” sau người ở giây 2–5, kiểu nảy từng từ" aria-label="Lời nhắn cho trợ lý"
+          onChange={(e) => datO(e.target.value)}
+          onKeyDown={(e) => { e.stopPropagation(); if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); void gui(o); } }}
+        />
+        {dang ? <button className="nut nho" onClick={() => void window.ctlt.troLyHuy(chat.phien)}>Dừng</button> : <button className="nut xuat nho" disabled={!o.trim()} onClick={() => void gui(o)}>Gửi</button>}
+      </div>
+      <LenhTrucTiep thucHien={thucHien} />
+    </div>
+  );
+}
+
+function LenhTrucTiep({ thucHien }: { thucHien: ThucHien }) {
+  const [json, datJson] = useState('{ "loai": "themChu", "noiDung": "Xin chào", "batDau": 0, "ketThuc": 4 }');
+  const [kq, datKq] = useState<string | null>(null);
+  const chay = () => {
+    try {
+      const x = JSON.parse(json) as Lenh | Lenh[];
+      const ds = Array.isArray(x) ? x : [x];
+      const ra = ds.map((l) => (l.loai in MO_TA_LENH ? thucHien(l) : { loi: `Không có lệnh ${String(l.loai)}`, idMoi: undefined }));
+      datKq(ra.map((r, i) => (r.loi ? `#${i + 1} lỗi: ${r.loi}` : `#${i + 1} xong${r.idMoi ? ` (lớp ${r.idMoi})` : ''}`)).join('\n'));
+    } catch (e) {
+      datKq(`JSON sai: ${(e as Error).message}`);
+    }
+  };
+  return (
+    <details className="nhom-tt lenh-truc-tiep">
+      <summary>Chạy lệnh trực tiếp (JSON)</summary>
+      <div className="thuoc-tinh">
+        <textarea className="o-nhap rong" rows={4} spellCheck={false} value={json} onChange={(e) => datJson(e.target.value)} onKeyDown={(e) => e.stopPropagation()} aria-label="Lệnh JSON" style={{ fontSize: 11.5 }} />
+        <div className="rong hang"><button className="nut nho" onClick={chay}>Chạy lệnh</button><span className="goi-y">Một lệnh hoặc một mảng lệnh.</span></div>
+        {kq && <pre className="rong goi-y chon-duoc" style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{kq}</pre>}
+      </div>
+    </details>
+  );
+}

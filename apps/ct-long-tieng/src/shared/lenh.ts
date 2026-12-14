@@ -117,6 +117,16 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
 };
 
+/**
+ * Trường cần đổi của lệnh sửa: `thayDoi`, hoặc — khi người/AI ghi phẳng (`{loai, id, chuDong: …}`) — mọi trường còn
+ * lại trừ loai/id. Trước đây ghi phẳng bị bỏ qua mà lệnh vẫn báo xong (đo 15/12 với Trợ lý AI).
+ */
+function thayDoiCua(lenh: { thayDoi?: unknown }): Record<string, unknown> {
+  if (typeof lenh.thayDoi === 'object' && lenh.thayDoi) return lenh.thayDoi as Record<string, unknown>;
+  const { loai: _l, id: _i, thayDoi: _t, ...con } = lenh as Record<string, unknown>;
+  return con;
+}
+
 export interface KetQuaLenh {
   duAn: DuAn;
   /** Mã lớp vừa tạo (lệnh thêm / nhân bản). */
@@ -170,7 +180,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       const i = d.lop.findIndex((l) => l.id === lenh.id);
       if (i < 0) return { duAn: d, loi: `Không có lớp "${String(lenh.id)}".` };
       const cu = d.lop[i];
-      const thayDoi = { ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } as Record<string, unknown>;
+      const thayDoi = { ...thayDoiCua(lenh) };
       delete thayDoi.loai;
       delete thayDoi.id;
       // Gộp sâu cho vien/nen (sửa một trường không xoá các trường kia).
@@ -233,7 +243,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'suaAmPhu': {
       const i = d.amPhu.findIndex((x) => x.id === lenh.id);
       if (i < 0) return { duAn: d, loi: `Không có âm thanh "${String(lenh.id)}".` };
-      const td = { ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } as Record<string, unknown>;
+      const td = { ...thayDoiCua(lenh) };
       delete td.id; delete td.khoId; delete td.tep;
       const x = chuanHoaAmPhu({ ...d.amPhu[i], ...td }, i);
       if (!x) return { duAn: d, loi: 'Thay đổi không hợp lệ.' };
@@ -503,9 +513,9 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return { duAn: { ...d, chuoi: d.chuoi.map((c, i) => { if (i === 0) return c; const z = { ...c }; if (ch) z.chuyen = ch; else delete z.chuyen; return z; }) } };
     }
     case 'datMau':
-      return { duAn: chuanHoaDuAn({ ...d, mau: { ...d.mau, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } }) };
+      return { duAn: chuanHoaDuAn({ ...d, mau: { ...d.mau, ...thayDoiCua(lenh) } }) };
     case 'datHieuUngNhip':
-      return { duAn: chuanHoaDuAn({ ...d, hieuUngNhip: { ...d.hieuUngNhip, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } }) };
+      return { duAn: chuanHoaDuAn({ ...d, hieuUngNhip: { ...d.hieuUngNhip, ...thayDoiCua(lenh) } }) };
     case 'datXuat':
       return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['chatLuong', 'kemPhuDeMem']) } }) };
     case 'datAnhBia':

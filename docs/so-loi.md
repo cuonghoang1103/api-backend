@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): lệnh sửa ghi phẳng (không bọc `thayDoi`) bị bỏ qua mà vẫn báo "xong"
+- **Triệu chứng:** Trợ lý AI gửi `{"loai":"suaLop","id":"l4","chuDong":{…}}` để chữ hiện từng từ ⇒ lệnh trả `ok`, AI báo "đã làm", nhưng lớp không đổi gì.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenh.ts` (`apDung`, nhánh `suaLop`/`suaAmPhu`/`datMau`/`datHieuUngNhip`) chỉ đọc `lenh.thayDoi`; thiếu thì coi là `{}` ⇒ thay đổi rỗng, không có lỗi.
+- **Cách sửa:** `thayDoiCua()` — thiếu `thayDoi` thì lấy mọi trường còn lại trừ `loai`/`id`; công cụ MCP `thuc_hien_lenh` thêm `canhBao` khi lệnh không làm dự án đổi gì để mô hình tự sửa. Test `troLyCongCu.test.ts`. Commit cùng mục này.
+- **Ảnh hưởng:** chỉ bản thử (ô "Chạy lệnh trực tiếp" và Trợ lý AI); bắt được ở lượt thử thật đầu tiên với `claude -p`.
+- **Bài học:** một lệnh "xong" mà không đổi gì là lỗi câm — API cho máy gọi phải hoặc chấp nhận dạng gần đúng, hoặc báo rõ "không đổi gì"; kiểm KẾT QUẢ trên dữ liệu, đừng tin câu trả lời của AI.
+
 ### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): thanh tiến độ cài công cụ AI tụt lùi / đứng im ở 11 %
 - **Triệu chứng:** cài "Phụ đề tự động" thấy thanh nhảy 78 % → 52 % → 48 % mỗi khi pip sang gói mới; lúc tải mô hình Whisper 1,6 GB thanh đứng im 11 % gần 3 phút như treo.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/main/congCuAi.ts` (`chayPip`) tính % từ `Progress x of y` của TỪNG tệp, không cộng dồn; `main/phuDeTuDong.ts` chỉ đọc tqdm của huggingface — bản hf_xet không in tiến độ từng byte ra stderr.

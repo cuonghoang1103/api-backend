@@ -14,7 +14,7 @@ import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type
 import { docSrt } from '../../shared/srt';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import type { MoPhat } from '../App';
-import { Icon, Robot } from '../Hinh';
+import { Icon } from '../Hinh';
 import { BangCongCu, type TabCongCu } from './BangCongCu';
 import { BangThuocTinh } from './BangThuocTinh';
 import { useCongCu } from './CongCuAi';
@@ -26,6 +26,8 @@ import { dangKyFontKho } from './fontKho';
 import { DongThoiGian } from './DongThoiGian';
 import { HopXuat } from './HopXuat';
 import { HopTuDung } from './HopTuDung';
+import { TroLyAi } from './TroLyAi';
+import { xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
 import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
 import { docNgayXuat } from '../GoiY';
 import { KHOA_TOUR, Tour } from './Tour';
@@ -401,6 +403,15 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   };
   useEffect(() => { localStorage.setItem('td-cao-tl', String(caoTl)); }, [caoTl]);
 
+  // Trợ lý AI: phục vụ công cụ MCP bằng ngữ cảnh mới nhất (dự án đọc thẳng từ lịch sử ⇒ thấy ngay lệnh vừa chạy).
+  const { kho: khoTroLy } = useKho();
+  const nguCanhTroLy = useRef<() => NguCanhTroLy | null>(() => null);
+  nguCanhTroLy.current = () => (lsRef.current ? { get duAn() { return lsRef.current!.hienTai; }, thucHien, cauVi, kho: khoTroLy?.muc ?? [], t, tenNguon } : null);
+  useEffect(() => window.ctlt.onTroLyGoi(async (ten, ts) => {
+    const n = nguCanhTroLy.current();
+    return n ? xuLyCongCuTroLy(ten, ts, n) : { loi: 'Dự án chưa nạp xong.' };
+  }), []);
+
   if (m === undefined || !ls || !duAn) return <div className="trong-rong" style={{ height: '100%' }}>Đang mở dự án…</div>;
   if (m === null || !srcXem) {
     return (
@@ -485,7 +496,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           <div className="bang-than">
             {tabPhai === 'thuoc-tinh'
               ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} am={amChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} tuLieuCua={tuLieuCua} banCua={banCua} />
-              : <TroLyAi thucHien={thucHien} />}
+              : <TroLyAi mucId={mucId} thucHien={thucHien} />}
           </div>
         </aside>
       </div>
@@ -790,41 +801,6 @@ function OChon({ l: l0, fw, fh, khoAnh, chon, datChon, thucHien, t }: {
 }
 
 // ── Trợ lý AI (đợt 2) ───────────────────────────────────────────────────────
-
-function TroLyAi({ thucHien }: { thucHien: ThucHien }) {
-  const [json, datJson] = useState('{ "loai": "themChu", "noiDung": "Xin chào", "batDau": 0, "ketThuc": 4 }');
-  const [kq, datKq] = useState<string | null>(null);
-  const chay = () => {
-    try {
-      const x = JSON.parse(json) as Lenh | Lenh[];
-      const ds = Array.isArray(x) ? x : [x];
-      const ra = ds.map((l) => thucHien(l));
-      datKq(ra.map((r, i) => (r.loi ? `#${i + 1} lỗi: ${r.loi}` : `#${i + 1} xong${r.idMoi ? ` (lớp ${r.idMoi})` : ''}`)).join('\n'));
-    } catch (e) {
-      datKq(`JSON sai: ${(e as Error).message}`);
-    }
-  };
-  return (
-    <div>
-      <div className="trong-rong" style={{ padding: '22px 16px 10px' }}>
-        <Robot size={54} />
-        <b>Trợ lý dựng — sắp có</b>
-        <span className="goi-y">
-          Đợt sau bạn sẽ ra lệnh bằng lời ở đây: "chèn logo góc phải từ giây 5", "cắt 3 giây đầu", "xuất bản 9:16 cho TikTok".
-          Trợ lý dùng đúng các lệnh của trình dựng nên mọi việc nó làm đều hoàn tác được bằng ⌘Z.
-        </span>
-      </div>
-      <div className="nhom-tt" style={{ borderTop: '1px solid var(--vien-nhat)' }}>
-        <h3>Chạy lệnh trực tiếp</h3>
-        <div className="thuoc-tinh">
-          <textarea className="o-nhap rong" rows={5} spellCheck={false} value={json} onChange={(e) => datJson(e.target.value)} aria-label="Lệnh JSON" style={{ fontSize: 11.5 }} />
-          <div className="rong hang"><button className="nut nho" onClick={chay}>Chạy lệnh</button><span className="goi-y">Một lệnh hoặc một mảng lệnh.</span></div>
-          {kq && <pre className="rong goi-y chon-duoc" style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{kq}</pre>}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 // ── Màn chào trình dựng: chuỗi ngày, mẹo hôm nay, dự án gần đây, mẫu bắt đầu nhanh ─────────────────────────
 

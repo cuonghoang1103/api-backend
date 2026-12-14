@@ -1,0 +1,130 @@
+/**
+ * Trợ lý AI của trình dựng: chạy `claude -p --output-format stream-json` CÓ SẴN trên máy người dùng (đăng nhập bằng
+ * tài khoản Claude của họ), CHỈ cho dùng công cụ của MCP "ctlt" (tro-ly-mcp.cjs) — không Bash/đọc/sửa tệp.
+ * MCP chuyển lời gọi về đây qua cầu HTTP 127.0.0.1 có khoá ngẫu nhiên; ở đây chuyển tiếp cho renderer, nơi lớp lệnh
+ * chạy (⌘Z được). App KHÔNG đọc/lưu token nào, và bỏ ANTHROPIC_API_KEY khỏi môi trường của claude để không vô tình
+ * gọi API trả phí.
+ */
+import { randomBytes } from 'node:crypto';
+import { spawn, type ChildProcess } from 'node:child_process';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { app } from 'electron';
+
+const CHO = ['/opt/homebrew/bin', '/usr/local/bin', path.join(os.homedir(), '.local', 'bin'), path.join(os.homedir(), '.claude', 'local'), path.join(os.homedir(), '.npm-global', 'bin'), path.join(os.homedir(), '.bun', 'bin')];
+
+/** Tìm tệp chạy `claude` (app mở từ Finder có PATH rất ngắn ⇒ dò thêm chỗ cài thường gặp). */
+export function timClaude(): string | null {
+  const ten = process.platform === 'win32' ? ['claude.exe', 'claude.cmd'] : ['claude'];
+  const ds = [...(process.env.PATH ?? '').split(path.delimiter), ...CHO, ...(process.platform === 'win32' ? [path.join(os.homedir(), '.local', 'bin')] : [])];
+  for (const d of ds) for (const t of ten) { const p = path.join(d, t); if (d && fs.existsSync(p)) return p; }
+  return null;
+}
+
+type Goi = (ten: string, thamSo: unknown) => Promise<{ ketQua?: unknown; loi?: string }>;
+
+let cau: { url: string; khoa: string; server: http.Server } | null = null;
+let goiRenderer: Goi | null = null;
+
+export function datGoiRenderer(f: Goi): void { goiRenderer = f; }
+
+async function moCau(): Promise<{ url: string; khoa: string }> {
+  if (cau) return cau;
+  const khoa = randomBytes(24).toString('hex');
+  const server = http.createServer((req, res) => {
+    const tra = (ma: number, x: unknown) => { res.writeHead(ma, { 'content-type': 'application/json' }); res.end(JSON.stringify(x)); };
+    if (req.method !== 'POST' || req.url !== '/goi' || req.headers['x-ctlt-khoa'] !== khoa) { tra(403, { loi: 'Không được phép.' }); return; }
+    let s = '';
+    req.setEncoding('utf8');
+    req.on('data', (c: string) => { s += c; if (s.length > 2_000_000) req.destroy(); });
+    req.on('end', () => {
+      let o: { ten?: unknown; thamSo?: unknown };
+      try { o = JSON.parse(s); } catch { tra(400, { loi: 'JSON sai.' }); return; }
+      if (typeof o.ten !== 'string' || !goiRenderer) { tra(400, { loi: 'Trình dựng chưa mở.' }); return; }
+      void goiRenderer(o.ten, o.thamSo).then((kq) => tra(200, kq), (e: Error) => tra(200, { loi: e.message }));
+    });
+  });
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  const ad = server.address();
+  const url = `http://127.0.0.1:${typeof ad === 'object' && ad ? ad.port : 0}`;
+  cau = { url, khoa, server };
+  return cau;
+}
+
+const HUONG_DAN = [
+  'Bạn là trợ lý dựng video trong app CT Lồng Tiếng. Luôn trả lời bằng tiếng Việt có dấu, ngắn gọn.',
+  'Bạn CHỈ thao tác qua các công cụ mcp__ctlt__*: đọc dự án (doc_du_an), xem lệnh (danh_sach_lenh), đọc phụ đề (doc_phu_de), đọc kho (doc_kho), và sửa bằng thuc_hien_lenh.',
+  'Trước khi sửa: đọc dự án và danh sách lệnh nếu chưa đọc trong cuộc trò chuyện này. Thời gian tính bằng GIÂY DỰNG (trên timeline).',
+  'Gom các lệnh liên quan vào MỘT lần thuc_hien_lenh (mảng lệnh) để người dùng ⌘Z một lần là hoàn tác cả bước.',
+  'Không bịa tài nguyên kho: font/nhạc/LUT phải lấy từ doc_kho. Không thể xuất video hay đọc tệp — nếu được yêu cầu, hãy nói người dùng bấm "Xuất video".',
+  'Kết thúc bằng một câu tóm tắt đã làm gì.',
+].join('\n');
+
+const dangChay = new Map<string, ChildProcess>();
+
+export function huyTroLy(phien: string): void { dangChay.get(phien)?.kill('SIGTERM'); }
+
+/**
+ * Một lượt hỏi. `phien` = mã phiên claude (UUID do renderer tạo; lượt đầu --session-id, các lượt sau `tiep` ⇒ --resume).
+ * Mỗi sự kiện stream-json được chuyển nguyên cho renderer qua `bao`.
+ */
+export async function hoiTroLy(cau1: string, phien: string, tiep: boolean, bao: (su: unknown) => void, model?: string): Promise<{ ok: boolean; loi?: string; chuaCo?: boolean; phien?: string }> {
+  const claude = timClaude();
+  if (!claude) return { ok: false, chuaCo: true, loi: 'Chưa có Claude Code trên máy này.' };
+  const { url, khoa } = await moCau();
+  const thu = path.join(app.getPath('userData'), 'tro-ly');
+  await fsp.mkdir(thu, { recursive: true });
+  const mcpJs = path.join(app.getAppPath(), 'resources', 'mcp', 'tro-ly-mcp.cjs').replace(`app.asar${path.sep}`, `app.asar.unpacked${path.sep}`);
+  const cauHinh = path.join(thu, 'mcp.json');
+  await fsp.writeFile(cauHinh, JSON.stringify({
+    mcpServers: { ctlt: { type: 'stdio', command: process.execPath, args: [mcpJs], env: { ELECTRON_RUN_AS_NODE: '1', CTLT_CAU: url, CTLT_KHOA: khoa } } },
+  }), { mode: 0o600 });
+  const id = phien;
+  const args = [
+    '-p', cau1.slice(0, 8000),
+    '--output-format', 'stream-json', '--verbose',
+    '--tools', '',
+    '--mcp-config', cauHinh, '--strict-mcp-config',
+    '--allowedTools', 'mcp__ctlt',
+    '--permission-mode', 'dontAsk',
+    '--disable-slash-commands',
+    '--setting-sources', 'local',
+    '--append-system-prompt', HUONG_DAN,
+    ...(tiep ? ['--resume', id] : ['--session-id', id]),
+    ...(model ? ['--model', model] : []),
+  ];
+  const env: NodeJS.ProcessEnv = { ...process.env, PATH: [path.dirname(claude), ...CHO, process.env.PATH ?? ''].join(path.delimiter) };
+  for (const k of ['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN', 'ELECTRON_RUN_AS_NODE']) delete env[k];
+  const p = spawn(claude, args, { cwd: thu, env, stdio: ['ignore', 'pipe', 'pipe'] });
+  dangChay.set(id, p);
+  let dem = '';
+  let loi = '';
+  let ketQuaLoi: string | null = null;
+  p.stdout.on('data', (c: Buffer) => {
+    dem += c.toString();
+    let i;
+    while ((i = dem.indexOf('\n')) >= 0) {
+      const d = dem.slice(0, i).trim();
+      dem = dem.slice(i + 1);
+      if (!d) continue;
+      try {
+        const su = JSON.parse(d) as { type?: string; is_error?: boolean; result?: string; subtype?: string };
+        if (su.type === 'result' && su.is_error) ketQuaLoi = su.result ?? su.subtype ?? 'Lỗi.';
+        bao(su);
+      } catch { /* dòng không phải JSON */ }
+    }
+  });
+  p.stderr.on('data', (c: Buffer) => { loi = `${loi}${c.toString()}`.slice(-2000); });
+  const ma = await new Promise<number | null>((r) => { p.on('close', r); p.on('error', () => r(-1)); });
+  dangChay.delete(id);
+  if (ma === null) return { ok: false, loi: 'Đã dừng.', phien: id };
+  if (ma !== 0 || ketQuaLoi) {
+    const t = (ketQuaLoi ?? loi.trim().split('\n').slice(-2).join(' ')) || `claude thoát mã ${ma}.`;
+    const chuaDangNhap = /log ?in|auth|credential|API key/i.test(t);
+    return { ok: false, loi: chuaDangNhap ? `Claude Code chưa đăng nhập — mở Terminal, gõ "claude" một lần để đăng nhập. (${t.slice(0, 200)})` : t.slice(0, 400), phien: id };
+  }
+  return { ok: true, phien: id };
+}

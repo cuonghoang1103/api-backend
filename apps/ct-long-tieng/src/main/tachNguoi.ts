@@ -1,0 +1,99 @@
+/**
+ * Tách người khỏi nền TRÊN MÁY (macOS, Apple Vision) — cho chữ sau người, xoá phông, reframe theo người.
+ *
+ * Tệp chạy `ctlt-tach-nguoi` (mã nguồn `native/tachNguoi.swift`):
+ *   - bản cài: dựng sẵn lúc đóng gói ⇒ `resources/bin/` (asarUnpack);
+ *   - chạy từ mã nguồn: tự dịch bằng `swiftc` (Xcode Command Line Tools) vào `<dữ liệu app>/bin/` lần đầu.
+ * Windows / Linux: chưa có (trả lỗi rõ ràng, phần còn lại của bản xuất không bị ảnh hưởng).
+ */
+import { app } from 'electron';
+import { execFile, spawn } from 'node:child_process';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import { layFfmpeg } from './doVideo';
+
+const TEN = 'ctlt-tach-nguoi';
+let tim: Promise<{ p: string | null; loi: string | null }> | null = null;
+
+function nguonSwift(): string | null {
+  for (const p of [path.join(app.getAppPath(), 'native', 'tachNguoi.swift'), path.join(app.getAppPath(), '..', 'native', 'tachNguoi.swift')]) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+/** Đường dẫn tệp chạy tách người (dịch lần đầu nếu cần). */
+export function layTachNguoi(): Promise<{ p: string | null; loi: string | null }> {
+  tim ??= (async () => {
+    if (process.platform !== 'darwin') return { p: null, loi: 'Tách người hiện chỉ có trên macOS (Apple Vision).' };
+    const dongGoi = path.join(app.getAppPath(), 'resources', 'bin', TEN).replace(`app.asar${path.sep}`, `app.asar.unpacked${path.sep}`);
+    if (fs.existsSync(dongGoi)) return { p: dongGoi, loi: null };
+    const ra = path.join(app.getPath('userData'), 'bin', TEN);
+    const src = nguonSwift();
+    if (fs.existsSync(ra) && (!src || fs.statSync(ra).mtimeMs >= fs.statSync(src).mtimeMs)) return { p: ra, loi: null };
+    if (!src) return { p: null, loi: 'Bản cài thiếu công cụ tách người.' };
+    await fsp.mkdir(path.dirname(ra), { recursive: true });
+    const loi = await new Promise<string | null>((res) => {
+      execFile('swiftc', ['-O', '-o', ra, src], { timeout: 180_000 }, (e, _o, se) => res(e ? (se || e.message).slice(-400) : null));
+    });
+    if (loi) { tim = null; return { p: null, loi: `Không dịch được công cụ tách người (cần Xcode Command Line Tools: xcode-select --install). ${loi}` }; }
+    return { p: ra, loi: null };
+  })();
+  return tim;
+}
+
+/** Cỡ mặt nạ: cạnh ngắn ~384 px (đủ mịn sau khi làm mềm, nhanh gấp ~6 lần khung đầy). */
+export function coMat(W: number, H: number): { w: number; h: number } {
+  const s = 384 / Math.min(W, H);
+  const chan = (n: number) => Math.max(16, Math.round(n / 2) * 2);
+  return { w: chan(W * s), h: chan(H * s) };
+}
+
+/**
+ * Mặt nạ người cho cả video `vao` (đã dựng, cùng thời gian với bản xuất) ⇒ `ra` (mkv xám, ffv1).
+ * Ba tiến trình nối ống: ffmpeg giải mã BGRA → Vision → ffmpeg mã hoá.
+ */
+export async function matNguoiVideo(
+  vao: string, ra: string, W: number, H: number, fps: number, tong: number,
+  bao: (daLam: number) => void, dk: { huy: () => boolean; giu: (p: { kill: () => void }) => void },
+): Promise<{ ok: boolean; loi?: string }> {
+  const t = await layTachNguoi();
+  if (!t.p) return { ok: false, loi: t.loi ?? 'Không có công cụ tách người.' };
+  const ff = await layFfmpeg();
+  if (!ff) return { ok: false, loi: 'Không có ffmpeg.' };
+  const { w, h } = coMat(W, H);
+  const giaiMa = spawn(ff, ['-hide_banner', '-nostdin', '-v', 'error', '-i', vao, '-vf', `fps=${fps},scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const vision = spawn(t.p, [String(w), String(h), 'vua'], { stdio: ['pipe', 'pipe', 'pipe'] });
+  const maHoa = spawn(ff, ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', `${w}x${h}`, '-r', String(fps), '-i', '-', '-c:v', 'ffv1', '-pix_fmt', 'gray', ra], { stdio: ['pipe', 'ignore', 'pipe'] });
+  for (const p of [giaiMa, vision, maHoa]) dk.giu(p);
+  giaiMa.stdout.pipe(vision.stdin);
+  vision.stdout.pipe(maHoa.stdin);
+  vision.stdin.on('error', () => undefined);
+  maHoa.stdin.on('error', () => undefined);
+  let loi = '';
+  for (const p of [giaiMa, vision, maHoa]) p.stderr?.on('data', (c: Buffer) => { loi = (loi + c.toString()).slice(-2000); });
+  let soByte = 0;
+  const moiKhung = w * h;
+  vision.stdout.on('data', (c: Buffer) => { soByte += c.length; bao(Math.min(tong, soByte / moiKhung / fps)); });
+  const xong = (p: ReturnType<typeof spawn>) => new Promise<number | null>((res) => { p.on('close', (m) => res(m)); p.on('error', () => res(-1)); });
+  const [m1, m2, m3] = await Promise.all([xong(giaiMa), xong(vision), xong(maHoa)]);
+  if (dk.huy()) return { ok: false, loi: 'Đã huỷ.' };
+  if (m1 !== 0 || m2 !== 0 || m3 !== 0 || !fs.existsSync(ra)) return { ok: false, loi: `Tách người lỗi: ${loi.trim().split('\n').filter((x) => !/^xong /.test(x)).slice(-2).join(' | ') || `mã ${m1}/${m2}/${m3}`}` };
+  return { ok: true };
+}
+
+/** Mặt nạ người của MỘT ảnh BGRA (xem trước khi dừng) ⇒ mảng xám. */
+export async function matNguoiAnh(bgra: Buffer, w: number, h: number): Promise<Buffer | null> {
+  const t = await layTachNguoi();
+  if (!t.p) return null;
+  return new Promise((res) => {
+    const p = spawn(t.p!, [String(w), String(h), 'ky'], { stdio: ['pipe', 'pipe', 'ignore'] });
+    const ds: Buffer[] = [];
+    p.stdout.on('data', (c: Buffer) => ds.push(c));
+    p.on('close', (m) => { const b = Buffer.concat(ds); res(m === 0 && b.length === w * h ? b : null); });
+    p.on('error', () => res(null));
+    p.stdin.on('error', () => undefined);
+    p.stdin.end(bgra);
+  });
+}

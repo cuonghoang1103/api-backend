@@ -70,7 +70,7 @@ const api: CtltApi = {
   docAnhLop: (id, tep) => goi(KENH.docAnhLop, id, tep),
   xuatMo: (id, c) => goi(KENH.xuatMo, id, c),
   xuatKhung: (ph, i, png) => goi(KENH.xuatKhung, ph, i, png),
-  xuatChay: (ph, ds) => goi(KENH.xuatChay, ph, ds),
+  xuatChay: (ph, ds, dsSau) => goi(KENH.xuatChay, ph, ds, dsSau ?? []),
   xuatHuy: (ph) => goi(KENH.xuatHuy, ph),
   tuLieu: (id, ban) => goi(KENH.tuLieu, id, ban),
   kho: () => goi(KENH.kho),
@@ -85,7 +85,7 @@ const api: CtltApi = {
   tachNhac: (id, ban) => goi(KENH.tachNhac, id, ban),
   khoangLang: (id, ban, ds, ng, tt) => goi(KENH.khoangLang, id, ban, ds, ng, tt),
   taoPhuDe: (id, nn) => goi(KENH.taoPhuDe, id, nn),
-  khungMau: (id, d, t) => goi(KENH.khungMau, id, d, t),
+  khungMau: (id, d, t, cd) => goi(KENH.khungMau, id, d, t, cd ?? 'mau'),
   khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),
   onTuLieuDoi: (cb) => {
     const f = () => cb();

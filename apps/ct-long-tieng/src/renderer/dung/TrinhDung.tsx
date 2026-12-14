@@ -457,7 +457,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           duAn={duAn} src={srcXem} video={video} viTriCho={viTriCho} t={t} datT={(tn) => datT(sangDung(tn))} dangPhat={dangPhat} datDangPhat={datDangPhat} khiHetTep={khiHetTep}
           cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh} chon={chon} datChon={datChon} thucHien={thucHien}
           vw={vw} vh={vh} cw={cw} ch={ch} datKichVideo={datKichVideo} hieuUng={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? {} : cssXemTruoc(duAn, t, dauClip)}
-          anhMau={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? khungMau.url : null}
+          anhMau={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? khungMau.url : null} mucId={mucId}
         >
           <button className="nut trong nho vuong" aria-label="Lùi 1 giây" data-goi-y="Lùi 1 s (←)" onClick={() => tua(t - 1)}>{Icon.lui10(16)}</button>
           <button className="nut nho vuong" aria-label={dangPhat ? 'Dừng' : 'Phát'} data-goi-y="Phát / dừng (Space)" onClick={phatDung}>{dangPhat ? Icon.dung(14) : Icon.phat(14)}</button>
@@ -555,8 +555,8 @@ function useAmPhuXemTruoc(ds: AmPhu[], t: number, dangPhat: boolean) {
   useEffect(() => () => { for (const a of the.current.values()) a.pause(); the.current.clear(); }, []);
 }
 
-function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, hieuUng, anhMau, children }: {
-  hieuUng: { filter?: string; transform?: string }; anhMau: string | null;
+function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, hieuUng, anhMau, mucId, children }: {
+  hieuUng: { filter?: string; transform?: string }; anhMau: string | null; mucId: string;
   duAn: DuAn; src: string | null; video: React.RefObject<HTMLVideoElement>; viTriCho: React.MutableRefObject<{ t: number; phat: boolean } | null>;
   t: number; datT: (t: number) => void; dangPhat: boolean; datDangPhat: (b: boolean) => void; khiHetTep: () => void;
   cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh; chon: string | null; datChon: (id: string | null) => void; thucHien: ThucHien;
@@ -567,6 +567,22 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
   const nenMo = useRef<HTMLCanvasElement>(null);
   const [kich, datKich] = useState({ w: 640, h: 360 });
   const [fontXong, datFontXong] = useState(0);
+  // Người tách ở khung đang dừng (chỉ khi có lớp "sau người" đang hiện) — main chạy Vision trên khung đó.
+  const [nguoi, datNguoi] = useState<{ t: number; img: HTMLImageElement } | null>(null);
+  const coSauNguoi = duAn.lop.some((l) => l.sauNguoi && !l.an && l.batDau <= t && t < l.ketThuc);
+  const khoaChuoi = JSON.stringify([duAn.chuoi, duAn.xuat]);
+  useEffect(() => {
+    if (!coSauNguoi || dangPhat) return undefined;
+    const h = window.setTimeout(() => {
+      void window.ctlt.khungMau(mucId, duAn, t, 'nguoi').then((r) => {
+        if (!r.ok || !r.url) return;
+        const img = new Image();
+        img.onload = () => datNguoi({ t, img });
+        img.src = r.url;
+      });
+    }, 250);
+    return () => window.clearTimeout(h);
+  }, [coSauNguoi, dangPhat, t, khoaChuoi, mucId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const el = sanKhau.current;
@@ -607,8 +623,18 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
     if (cv.height !== H) cv.height = H;
     const c = cv.getContext('2d')!;
     c.clearRect(0, 0, W, H);
-    veLopPhu(c, duAn, trangThaiTai(duAn, t, cauVi, cauGoc), W, H, khoAnh);
-  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong]);
+    const tt = trangThaiTai(duAn, t, cauVi, cauGoc);
+    const ng = nguoi && Math.abs(nguoi.t - t) < 0.02 && !dangPhat ? nguoi.img : null;
+    if (ng) {
+      // Chữ SAU người: vẽ lớp "sau người", dán người (tách bằng Vision ở main) lên, rồi tới các lớp thường.
+      veLopPhu(c, duAn, tt, W, H, khoAnh, (l) => !!l.sauNguoi, false);
+      c.save();
+      if (hieuUng.filter) c.filter = hieuUng.filter;
+      c.drawImage(ng, 0, 0, W, H);
+      c.restore();
+      veLopPhu(c, duAn, tt, W, H, khoAnh, (l) => !l.sauNguoi);
+    } else veLopPhu(c, duAn, tt, W, H, khoAnh);
+  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter]);
 
   // Nền mờ: vẽ khung hình hiện tại phóng đầy + làm mờ (chỉ để hiển thị — không đọc pixel nên không lo "taint").
   useEffect(() => {

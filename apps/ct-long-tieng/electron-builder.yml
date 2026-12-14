@@ -31,6 +31,8 @@ files:
 # ffmpeg là tệp chạy — phải nằm NGOÀI asar thì mới spawn được (main tự đổi `app.asar` → `app.asar.unpacked`).
 asarUnpack:
   - node_modules/ffmpeg-static/**
+  # Công cụ tách người (Apple Vision) dựng bởi scripts/dung-native.mjs — tệp chạy phải nằm ngoài asar.
+  - resources/bin/**
 
 # ffmpeg-static chỉ tải nhị phân của MÁY ĐANG DỰNG. Dựng bản macOS x64 trên máy arm64 (hoặc ngược lại) thì móc này
 # thay bằng nhị phân đúng kiến trúc — không có nó, bản x64 mang ffmpeg arm64 và "Tải trên máy này" chết câm trên

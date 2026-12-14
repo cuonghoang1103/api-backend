@@ -174,7 +174,7 @@ export interface CauHinhXuat {
 
 export interface TienDoXuat {
   phien: string;
-  giai: 'chuan-bi' | 'ma-hoa' | 'anh-bia' | 'xong' | 'loi' | 'huy';
+  giai: 'chuan-bi' | 'nen' | 'tach-nguoi' | 'ma-hoa' | 'anh-bia' | 'xong' | 'loi' | 'huy';
   phanTram: number;
   /** Giây đã mã hoá / tổng giây bản xuất. */
   daLam: number;
@@ -256,7 +256,8 @@ export interface CtltApi {
   xuatMo(mucId: string, c: CauHinhXuat): Promise<{ ok: boolean; loi?: string; phien?: string }>;
   xuatKhung(phien: string, chiSo: number, png: Uint8Array): Promise<KetQuaThaoTac>;
   /** Bắt đầu mã hoá; tiến độ về qua `onTienDoXuat`. `doan` = chuỗi (chỉ số khung, độ dài giây) theo thời gian. */
-  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>): Promise<KetQuaThaoTac>;
+  /** `doanSau` = tầng ảnh phủ đặt SAU người (chữ sau chủ thể) — cần tách người khi xuất. */
+  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>, doanSau?: Array<{ k: number; dai: number }>): Promise<KetQuaThaoTac>;
   xuatHuy(phien: string): Promise<void>;
   onTienDoXuat(cb: (t: TienDoXuat) => void): () => void;
   /** Proxy / sóng âm / dải ảnh của bản video `ban` của mục; thiếu thì main tạo nền rồi báo `onTuLieuDoi`. */
@@ -274,7 +275,7 @@ export interface CtltApi {
   /** Dò khoảng lặng của các nguồn clip ('' = video chính của `mucId`, bản `ban`) — giây nguồn. */
   khoangLang(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[], nguong: number, toiThieu: number): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number }> }>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */
-  khungMau(mucId: string, duAn: DuAn, t: number): Promise<{ ok: boolean; loi?: string; url?: string }>;
+  khungMau(mucId: string, duAn: DuAn, t: number, cheDo?: 'mau' | 'nguoi'): Promise<{ ok: boolean; loi?: string; url?: string }>;
   /** Phụ đề tự động bằng Whisper trên máy cho video của mục (chạy nền; xong thì có tệp .srt cạnh video). */
   taoPhuDe(mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh'): Promise<KetQuaThaoTac>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */

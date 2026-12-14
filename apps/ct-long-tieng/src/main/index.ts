@@ -382,9 +382,9 @@ function dangKyIpc(): void {
     }
     return { ok: true, khoang };
   });
-  xuLy(KENH.khungMau, (id: unknown, v: unknown, t: unknown) => {
+  xuLy(KENH.khungMau, (id: unknown, v: unknown, t: unknown, cd: unknown) => {
     const m = kiemMucId(id);
-    return m ? dung.khungMauThat(hang.thuMucKetQua, m, v, t) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+    return m ? dung.khungMauThat(hang.thuMucKetQua, m, v, t, cd === 'nguoi' ? 'nguoi' : 'mau') : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
   xuLy(KENH.taoPhuDe, async (id: unknown, nn: unknown) => {
     const m = kiemMucId(id);
@@ -431,7 +431,7 @@ function dangKyIpc(): void {
     return m ? dung.xuatMo(hang.thuMucKetQua, m, c) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
   xuLy(KENH.xuatKhung, (ph: unknown, i: unknown, png: unknown) => dung.xuatKhung(ph, i, png));
-  xuLy(KENH.xuatChay, (ph: unknown, ds: unknown) => dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => cuaSo?.webContents.send(KENH.xuatTienDo, t)));
+  xuLy(KENH.xuatChay, (ph: unknown, ds: unknown, dsSau: unknown) => dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => cuaSo?.webContents.send(KENH.xuatTienDo, t), dsSau));
   xuLy(KENH.xuatHuy, (ph: unknown) => dung.xuatHuy(ph));
   let henBaoTuLieu: NodeJS.Timeout | null = null;
   const baoTuLieu = () => {

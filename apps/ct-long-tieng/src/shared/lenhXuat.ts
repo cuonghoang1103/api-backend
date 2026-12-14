@@ -79,7 +79,15 @@ export interface ThamSoXuat {
   mau?: { m: MauToanBai; lut: string | null; lopPhu: string | null };
   /** Hiệu ứng theo nhịp + mốc (giây dựng). */
   nhip?: { n: HieuUngNhip; moc: number[] };
+  /** Lượt 1 của bản xuất có tách người: chỉ dựng hình nền đã chỉnh màu (không tiếng, không phủ) ra `ra`. */
+  chiHinh?: boolean;
+  /** Lượt 2: hình nền đã dựng sẵn ở lượt 1 — thay cả chuỗi hình (tiếng vẫn dựng từ clip). */
+  nenSan?: string;
+  /** Mặt nạ người (video xám, cùng thời gian với hình nền) + lớp phủ đặt SAU người + đoạn xoá phông. */
+  tachNguoi?: { mat: string; dsPhuSau: string | null; xoaPhong: Array<{ a: number; b: number; kieu: XoaPhong }> };
 }
+
+export type XoaPhong = 'mo' | 'den' | 'trang' | 'xanh';
 
 /** Thông tin dựng của từng clip: độ dài trên timeline, tay cầm trước/sau cho chuyển cảnh, chỗ thiếu phải giữ khung. */
 export function boTriClip(ds: ClipXuat[]): Array<{ dai: number; d: number; tT: number; tS: number; padT: number; padS: number; vT: number; vS: number }> {
@@ -140,7 +148,13 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     iSau += 1;
   });
   const iLopPhu = t.mau?.lopPhu ? iSau : -1;
-  if (t.mau?.lopPhu) { args.push('-stream_loop', '-1', '-i', t.mau.lopPhu); iSau += 1; }
+  if (t.mau?.lopPhu && !t.nenSan) { args.push('-stream_loop', '-1', '-i', t.mau.lopPhu); iSau += 1; }
+  const iNen = t.nenSan ? iSau : -1;
+  if (t.nenSan) { args.push('-i', t.nenSan); iSau += 1; }
+  const iMat = t.tachNguoi ? iSau : -1;
+  if (t.tachNguoi) { args.push('-i', t.tachNguoi.mat); iSau += 1; }
+  const iPhuSau = t.tachNguoi?.dsPhuSau ? iSau : -1;
+  if (t.tachNguoi?.dsPhuSau) { args.push('-f', 'concat', '-safe', '0', '-i', t.tachNguoi.dsPhuSau); iSau += 1; }
   const tong = bt.reduce((s, x) => s + x.dai, 0);
   const coAmRa = t.coTieng || t.amPhu.length > 0;
 
@@ -182,12 +196,14 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       { tu: c.b - goc, den: c.b - goc + b.tS, v: b.vS },
     ];
     const daiTong = b.padT + b.tT / b.vT + b.dai + b.tS / b.vS + b.padS;
-    const vVao = nhanh(`[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
-    const hau = [`fps=${t.fps}`, 'format=yuv420p'];
-    if (b.padT > 0.001 || b.padS > 0.001) hau.push(`tpad=start_mode=clone:start_duration=${s3(b.padT)}:stop_mode=clone:stop_duration=${s3(b.padS)}`);
-    const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
-    loc.push(...locVua(vVao, c.vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
-    if (t.coTieng) {
+    if (!t.nenSan) {
+      const vVao = nhanh(`[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
+      const hau = [`fps=${t.fps}`, 'format=yuv420p'];
+      if (b.padT > 0.001 || b.padS > 0.001) hau.push(`tpad=start_mode=clone:start_duration=${s3(b.padT)}:stop_mode=clone:stop_duration=${s3(b.padS)}`);
+      const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
+      loc.push(...locVua(vVao, c.vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
+    }
+    if (t.coTieng && !t.chiHinh) {
       const tail = `volume=${s3(c.amLuong)},apad,atrim=duration=${s3(b.dai)},asetpts=PTS-STARTPTS[a${i}]`;
       const pAm = buoc.map((x) => ({ tu: x.a - c.a, den: x.b - c.a, v: x.v }));
       if ((iTach.has(i) || c.coAm) && c.amLuong > 0) {
@@ -204,31 +220,69 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       } else loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(b.dai)}[a${i}]`);
     }
   });
-  // Ghép hình: nối thẳng, hoặc xfade ở chỗ có chuyển cảnh (tay cầm hai bên ⇒ thời lượng không đổi).
-  let cur = '[v0]';
-  let T = 0;
-  const them: string[] = [];
-  for (let i = 1; i < n; i += 1) {
-    T += bt[i - 1].dai;
-    const o = i === n - 1 ? '[vg]' : `[vx${i}]`;
-    const g = t.clip[i].chuyen ? giaiChuyen(t.clip[i].chuyen!.kieu) : null;
-    if (g && bt[i].d > 0) {
-      loc.push(`${cur}[v${i}]xfade=transition=${g.xfade}:duration=${s3(bt[i].d)}:offset=${s3(T - bt[i].d / 2)}${o}`);
-      if (g.them) them.push(...locThemChuyen(g.them, T, bt[i].d));
-    } else loc.push(`${cur}[v${i}]concat=n=2:v=1:a=0${o}`);
-    cur = o;
+  if (t.nenSan) loc.push(`[${iNen}:v]setpts=PTS-STARTPTS,fps=${t.fps},format=yuv420p,trim=duration=${s3(tong)}[vc]`);
+  else {
+    // Ghép hình: nối thẳng, hoặc xfade ở chỗ có chuyển cảnh (tay cầm hai bên ⇒ thời lượng không đổi).
+    let cur = '[v0]';
+    let T = 0;
+    const them: string[] = [];
+    for (let i = 1; i < n; i += 1) {
+      T += bt[i - 1].dai;
+      const o = i === n - 1 ? '[vg]' : `[vx${i}]`;
+      const g = t.clip[i].chuyen ? giaiChuyen(t.clip[i].chuyen!.kieu) : null;
+      if (g && bt[i].d > 0) {
+        loc.push(`${cur}[v${i}]xfade=transition=${g.xfade}:duration=${s3(bt[i].d)}:offset=${s3(T - bt[i].d / 2)}${o}`);
+        if (g.them) them.push(...locThemChuyen(g.them, T, bt[i].d));
+      } else loc.push(`${cur}[v${i}]concat=n=2:v=1:a=0${o}`);
+      cur = o;
+    }
+    if (n === 1) loc.push('[v0]null[vg]');
+    const sau = [...them, ...(t.nhip ? locNhip(t.nhip.n, t.nhip.moc, W, H, t.fps) : [])];
+    loc.push(`[vg]${sau.length ? `${sau.join(',')},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
+    if (t.mau && (!laMauMacDinh(t.mau.m) || t.mau.lut)) {
+      const m = t.mau.m;
+      if (iLopPhu >= 0 && m.lopPhu) {
+        loc.push(...locMau(m, t.mau.lut, '[vh]', '[vm0]'));
+        loc.push(`[${iLopPhu}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${t.fps},format=gbrp[lp]`);
+        loc.push(`[vm0]format=gbrp[vm1]`, `[vm1][lp]blend=all_mode=${BLEND_FFMPEG[m.lopPhu.cheDo]}:all_opacity=${s3(m.lopPhu.doMo)}:shortest=1,format=yuv420p[vc]`);
+      } else loc.push(...locMau(m, t.mau.lut, '[vh]', '[vc]'));
+    } else loc.push('[vh]null[vc]');
   }
-  if (n === 1) loc.push('[v0]null[vg]');
-  const sau = [...them, ...(t.nhip ? locNhip(t.nhip.n, t.nhip.moc, W, H, t.fps) : [])];
-  loc.push(`[vg]${sau.length ? `${sau.join(',')},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
-  if (t.mau && (!laMauMacDinh(t.mau.m) || t.mau.lut)) {
-    const m = t.mau.m;
-    if (iLopPhu >= 0 && m.lopPhu) {
-      loc.push(...locMau(m, t.mau.lut, '[vh]', '[vm0]'));
-      loc.push(`[${iLopPhu}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${t.fps},format=gbrp[lp]`);
-      loc.push(`[vm0]format=gbrp[vm1]`, `[vm1][lp]blend=all_mode=${BLEND_FFMPEG[m.lopPhu.cheDo]}:all_opacity=${s3(m.lopPhu.doMo)}:shortest=1,format=yuv420p[vc]`);
-    } else loc.push(...locMau(m, t.mau.lut, '[vh]', '[vc]'));
-  } else loc.push('[vh]null[vc]');
+  if (t.chiHinh) {
+    args.push('-filter_complex', loc.join(';'), '-map', '[vc]', '-an');
+    if (t.maHoa === 'h264_videotoolbox') args.push('-c:v', 'h264_videotoolbox', '-b:v', '40M');
+    else args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12');
+    args.push('-pix_fmt', 'yuv420p', '-f', 'mp4', t.ra);
+    return args;
+  }
+  let nhanHinh = '[vc]';
+  if (t.tachNguoi) {
+    // Mặt nạ người dùng nhiều chỗ ⇒ tách luồng; cỡ mặt nạ (nhỏ, cho nhanh) phóng về đúng khung ra.
+    const xp = t.tachNguoi.xoaPhong.filter((x) => x.b - x.a > 0.01);
+    const kieu = [...new Set(xp.map((x) => x.kieu))];
+    const soMat = kieu.length + (iPhuSau >= 0 ? 1 : 0);
+    if (soMat > 0) {
+      loc.push(`[${iMat}:v]setpts=PTS-STARTPTS,fps=${t.fps},scale=${W}:${H},format=gray,gblur=sigma=1.2${soMat > 1 ? `,split=${soMat}${Array.from({ length: soMat }, (_, k) => `[mk${k}]`).join('')}` : '[mk0]'}`);
+      let k = 0;
+      kieu.forEach((kp, j) => {
+        const nen = kp === 'mo' ? `[xb${j}]boxblur=luma_radius=${Math.round(Math.min(W, H) / 30)}:luma_power=2[xn${j}]`
+          : `color=c=${kp === 'den' ? 'black' : kp === 'trang' ? 'white' : '0x00b140'}:s=${W}x${H}:r=${t.fps},trim=duration=${s3(tong)}[xn${j}]`;
+        loc.push(`${nhanHinh}split=${kp === 'mo' ? 3 : 2}[xg${j}][xq${j}]${kp === 'mo' ? `[xb${j}]` : ''}`);
+        loc.push(nen);
+        loc.push(`[xq${j}][mk${k}]alphamerge[xng${j}]`, `[xn${j}][xng${j}]overlay=format=auto[xr${j}]`);
+        const en = xp.filter((x) => x.kieu === kp).map((x) => `between(t,${s3(x.a)},${s3(x.b)})`).join('+');
+        loc.push(`[xg${j}][xr${j}]overlay=enable='${en}':format=auto,format=yuv420p[xo${j}]`);
+        nhanHinh = `[xo${j}]`;
+        k += 1;
+      });
+      if (iPhuSau >= 0) {
+        // Chữ SAU người: phủ lên nền, rồi dán lại người (lấy từ chính khung đó qua mặt nạ) lên trên.
+        loc.push(`[${iPhuSau}:v]format=rgba,scale=${W}:${H}[phus]`);
+        loc.push(`${nhanHinh}split=2[sn0][sn1]`, `[sn0][phus]overlay=0:0:eof_action=pass:format=auto[snp]`, `[sn1][mk${k}]alphamerge[sng]`, `[snp][sng]overlay=format=auto,format=yuv420p[vsn]`);
+        nhanHinh = '[vsn]';
+      }
+    }
+  }
   if (t.coTieng) loc.push(`${t.clip.map((_, i) => `[a${i}]`).join('')}concat=n=${n}:v=0:a=1[ac]`);
   if (!t.coTieng && t.amPhu.length) loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(tong)}[ac]`);
   const xl = t.xuLyAm ?? { khuNhieu: false, giamNhacKhiNoi: false, lufs: null };
@@ -261,8 +315,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   }
   if (iPhu >= 0) {
     loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H}[phu]`);
-    loc.push(`[vc][phu]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vra]`);
-  } else loc.push('[vc]format=yuv420p[vra]');
+    loc.push(`${nhanHinh}[phu]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vra]`);
+  } else loc.push(`${nhanHinh}format=yuv420p[vra]`);
   args.push('-filter_complex', loc.join(';'));
   args.push('-map', '[vra]');
   if (coAmRa) args.push('-map', nhanAm);

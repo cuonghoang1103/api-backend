@@ -167,6 +167,10 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
             <option value="">Không</option>
             {CHUYEN_DONG.map((k) => <option key={k} value={k}>{TEN_CHUYEN_DONG[k]}</option>)}
           </select>
+          <label>Xoá phông</label>
+          <select className="o-nhap" value={clip.xoaPhong ?? ''} aria-label="Xoá phông sau người" onChange={(e) => thucHien({ loai: 'suaClip', id: clip.id, xoaPhong: (e.target.value || null) as 'mo' | null })}>
+            <option value="">Giữ nền</option><option value="mo">Nền mờ</option><option value="den">Nền đen</option><option value="trang">Nền trắng</option><option value="xanh">Phông xanh</option>
+          </select>
           {duAn.chuoi[0]?.id !== clip.id && (
             <>
               <label>Chuyển cảnh vào</label>

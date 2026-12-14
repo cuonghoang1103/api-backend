@@ -153,6 +153,8 @@ export interface Clip {
   chuyen?: ChuyenCanh;
   /** Máy quay ảo trên clip (Ken Burns): zoom / lia. */
   chuyenDong?: ChuyenDong;
+  /** Xoá phông (tách người trên máy khi xuất): nền mờ / đen / trắng / phông xanh. */
+  xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh';
 }
 
 /** Chuyển cảnh: `xfade:<tên>` (bộ lọc xfade của ffmpeg) hoặc kiểu dựng sẵn whip/zoom/spin/glitch…; dài 0,1–2 s. */
@@ -418,6 +420,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(typeof o.duongCong === 'string' && o.duongCong in TEN_DUONG_CONG && o.duongCong !== 'deu' ? { duongCong: o.duongCong as DuongCong } : {}),
     ...(chuanHoaChuyen(o.chuyen) ? { chuyen: chuanHoaChuyen(o.chuyen)! } : {}),
     ...(typeof o.chuyenDong === 'string' && (CHUYEN_DONG as string[]).includes(o.chuyenDong) ? { chuyenDong: o.chuyenDong as ChuyenDong } : {}),
+    ...(['mo', 'den', 'trang', 'xanh'].includes(o.xoaPhong as string) ? { xoaPhong: o.xoaPhong as 'mo' } : {}),
   };
 }
 

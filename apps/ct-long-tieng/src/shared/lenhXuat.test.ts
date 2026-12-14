@@ -132,4 +132,19 @@ describe('vietDsPhu / docTienDo / docDacTinh', () => {
     expect(docDacTinh(`${s}\n  Stream #0:1[0x2](und): Audio: aac (LC), 48000 Hz, stereo`).coAm).toBe(true);
     expect(docDacTinh('rác')).toEqual({ thoiLuong: null, rong: null, cao: null, codec: null, coAm: false });
   });
+
+  it('tách người: lượt 1 chỉ hình nền; lượt 2 dùng nền sẵn, xoá phông theo đoạn, chữ sau người dán người lên trên', () => {
+    const a1 = dungLenhXuat({ ...goc, chiHinh: true, dsPhu: null, phuDeMem: [], ra: '/tmp/nen.mp4' });
+    expect(a1).toContain('-an');
+    expect(a1[a1.indexOf('-map') + 1]).toBe('[vc]');
+    expect(a1[a1.length - 1]).toBe('/tmp/nen.mp4');
+    const a2 = dungLenhXuat({ ...goc, nenSan: '/tmp/nen.mp4', tachNguoi: { mat: '/tmp/mat.mkv', dsPhuSau: '/tmp/sau.txt', xoaPhong: [{ a: 3, b: 7, kieu: 'mo' }] } });
+    const l = loc(a2);
+    expect(l).not.toContain('[0:v]'); // chuỗi hình bỏ qua — dùng nền sẵn
+    expect(l).toMatch(/\[\d+:v\]setpts=PTS-STARTPTS,fps=30,format=yuv420p,trim=duration=15\[vc\]/);
+    expect(l).toContain("overlay=enable='between(t,3,7)'");
+    expect(l).toContain('[sn1][mk1]alphamerge[sng]');
+    expect(l).toContain('[vsn][phu]overlay');
+    expect(a2.filter((x) => x === '-i')).toHaveLength(7); // 2 clip + phủ + srt + nền + mặt nạ + phủ sau
+  });
 });

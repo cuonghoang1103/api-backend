@@ -15,7 +15,7 @@ import { choFont, veLopPhu, type KhoAnh } from './ve';
 import { dangKyFontKho } from './fontKho';
 
 const TEN_GIAI: Record<TienDoXuat['giai'], string> = {
-  'chuan-bi': 'Đang chuẩn bị…', 'ma-hoa': 'Đang mã hoá video…', 'anh-bia': 'Đang nhúng ảnh bìa…', xong: 'Xong', loi: 'Lỗi', huy: 'Đã huỷ',
+  'chuan-bi': 'Đang chuẩn bị…', nen: 'Đang dựng hình nền (lượt 1/2)…', 'tach-nguoi': 'Đang tách người khỏi nền (Apple Vision, trên máy)…', 'ma-hoa': 'Đang mã hoá video…', 'anh-bia': 'Đang nhúng ảnh bìa…', xong: 'Xong', loi: 'Lỗi', huy: 'Đã huỷ',
 };
 
 export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong, moPhat, baoToast, thucHien }: {
@@ -30,7 +30,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   const [bayGio, datBayGio] = useState(Date.now());
 
   const { rong, cao } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, vw, vh);
-  const dangChay = (veKhung !== null && !td) || (td !== null && (td.giai === 'chuan-bi' || td.giai === 'ma-hoa' || td.giai === 'anh-bia'));
+  const dangChay = (veKhung !== null && !td) || (td !== null && (td.giai === 'chuan-bi' || td.giai === 'nen' || td.giai === 'tach-nguoi' || td.giai === 'ma-hoa' || td.giai === 'anh-bia'));
 
   useEffect(() => window.ctlt.onTienDoXuat((x) => {
     if (x.phien !== phien.current) return;
@@ -53,11 +53,18 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     datTd(null);
     if (!duAn.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return; }
     batDauLuc.current = Date.now();
-    const ds = chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong);
+    // Hai tầng ảnh phủ: thường (trên cùng, kèm phụ đề đốt) và SAU người (lớp đánh dấu "sau người").
+    const ds = chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong, 30, (l) => !l.sauNguoi);
+    const coSau = duAn.lop.some((l) => l.sauNguoi && !l.an && l.batDau < tong);
+    const dsSau = coSau ? chiaKhungPhu(duAn, cauVi, cauGoc, 0, tong, 30, (l) => !!l.sauNguoi, false) : [];
     const coPhu = ds.some((d) => d.khoa !== '');
+    const coPhuSau = dsSau.some((d) => d.khoa !== '');
     const khoa: string[] = [];
     const chiSo = new Map<string, number>();
-    if (coPhu) for (const d of ds) if (!chiSo.has(d.khoa)) { chiSo.set(d.khoa, khoa.length); khoa.push(d.khoa); }
+    const nguon = new Map<string, { d: (typeof ds)[number]; sau: boolean }>();
+    const ghi = (x: typeof ds, sau: boolean) => { for (const d of x) { const k = `${sau ? 's' : 't'}:${d.khoa}`; if (!chiSo.has(k)) { chiSo.set(k, khoa.length); khoa.push(k); nguon.set(k, { d, sau }); } } };
+    if (coPhu) ghi(ds, false);
+    if (coPhuSau) ghi(dsSau, true);
     datVeKhung({ da: 0, tong: khoa.length });
     const mo = await window.ctlt.xuatMo(mucId, { duAn, soKhung: khoa.length });
     if (!mo.ok || !mo.phien) { datVeKhung(null); datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return; }
@@ -71,16 +78,20 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
       const c = cv.getContext('2d')!;
       for (let i = 0; i < khoa.length; i += 1) {
         if (phien.current !== mo.phien) return;
-        const d = ds.find((x) => x.khoa === khoa[i])!;
+        const { d, sau } = nguon.get(khoa[i])!;
         c.clearRect(0, 0, rong, cao);
-        veLopPhu(c, duAn, { t: d.t, lop: d.lop, cauVi: d.cauVi >= 0 ? cauVi[d.cauVi].chu : null, cauGoc: d.cauGoc >= 0 ? cauGoc[d.cauGoc].chu : null }, rong, cao, khoAnh);
+        veLopPhu(c, duAn, { t: d.t, lop: d.lop, cauVi: d.cauVi >= 0 ? cauVi[d.cauVi].chu : null, cauGoc: d.cauGoc >= 0 ? cauGoc[d.cauGoc].chu : null }, rong, cao, khoAnh, (l) => !!l.sauNguoi === sau, !sau);
         const blob = await new Promise<Blob | null>((res) => cv.toBlob(res, 'image/png'));
         if (!blob) throw new Error('Không vẽ được lớp phủ.');
         const r = await window.ctlt.xuatKhung(mo.phien, i, new Uint8Array(await blob.arrayBuffer()));
         if (!r.ok) throw new Error(r.loi ?? 'Không gửi được khung lớp phủ.');
         datVeKhung({ da: i + 1, tong: khoa.length });
       }
-      const r = await window.ctlt.xuatChay(mo.phien, coPhu ? ds.map((d) => ({ k: chiSo.get(d.khoa)!, dai: d.b - d.a })) : []);
+      const r = await window.ctlt.xuatChay(
+        mo.phien,
+        coPhu ? ds.map((d) => ({ k: chiSo.get(`t:${d.khoa}`)!, dai: d.b - d.a })) : [],
+        coPhuSau ? dsSau.map((d) => ({ k: chiSo.get(`s:${d.khoa}`)!, dai: d.b - d.a })) : [],
+      );
       if (!r.ok) throw new Error(r.loi ?? 'Không bắt đầu được ffmpeg.');
     } catch (e) {
       await window.ctlt.xuatHuy(mo.phien);
@@ -105,7 +116,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
 
   const daChay = Math.max(0, (bayGio - batDauLuc.current) / 1000);
   const pt = td?.phanTram ?? 0;
-  const conLai = td?.giai === 'ma-hoa' && pt > 3 ? (daChay / pt) * (100 - pt) : null;
+  const conLai = (td?.giai === 'ma-hoa' || td?.giai === 'nen' || td?.giai === 'tach-nguoi') && pt > 3 ? (daChay / pt) * (100 - pt) : null;
 
   return (
     <div className="nen-hop" onPointerDown={(e) => { if (e.target === e.currentTarget && !dangChay) dong(); }}>

@@ -28,6 +28,7 @@ import { docPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua
 import * as dung from './trinhDung';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docKho, tepTrongKho } from './khoStudio';
+import { nhipCuaTep } from './nhip';
 import { timFfmpeg } from './ytdlp';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
@@ -348,6 +349,20 @@ function dangKyIpc(): void {
     try { return { ok: true, ...(await dung.chepAnhVaoMuc(hang.thuMucKetQua, m, p)) }; } catch (e) { return { ok: false, loi: (e as Error).message }; }
   });
   xuLy(KENH.kho, () => docKho());
+  xuLy(KENH.nhip, async (n: unknown) => {
+    try {
+      const o = (typeof n === 'object' && n ? n : {}) as Record<string, unknown>;
+      let p: string | null = null;
+      if (typeof o.kho === 'string') p = await tepTrongKho(o.kho);
+      else {
+        const m = kiemMucId(o.mucId);
+        if (m) p = await tepVideoCua(hang.thuMucKetQua, m, o.ban === 'viGoc' ? 'viGoc' : 'vi');
+      }
+      if (!p) return { ok: false, loi: 'Không tìm thấy tệp để bắt nhịp.' };
+      const goiY = typeof o.bpm === 'number' && Number.isFinite(o.bpm) ? o.bpm : null;
+      return { ok: true, ...(await nhipCuaTep(p, goiY)) };
+    } catch (e) { return { ok: false, loi: (e as Error).message }; }
+  });
   xuLy(KENH.khoVaoMuc, async (id: unknown, rel: unknown) => {
     const m = kiemMucId(id);
     if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };

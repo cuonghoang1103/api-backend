@@ -74,6 +74,7 @@ const api: CtltApi = {
   xuatHuy: (ph) => goi(KENH.xuatHuy, ph),
   tuLieu: (id, ban) => goi(KENH.tuLieu, id, ban),
   kho: () => goi(KENH.kho),
+  nhip: (n) => goi(KENH.nhip, n),
   khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),
   onTuLieuDoi: (cb) => {
     const f = () => cb();

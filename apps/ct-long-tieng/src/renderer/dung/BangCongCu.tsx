@@ -359,6 +359,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
               </div>
             </>
           )}
+          <DungTheoNhip duAn={duAn} thucHien={thucHien} mucId={mucId} baoToast={baoToast} />
           <button className="nut trong nho" disabled={nguyenVen} onClick={() => thucHien({ loai: 'datLaiCat' })}>{Icon.thuLai(13)} Dùng lại toàn bộ video</button>
           <span className="goi-y">Video gốc không bao giờ bị sửa — cắt chỉ áp vào bản xuất. Trên timeline: kéo mép một clip để cắt, kéo thân để đổi chỗ, ⌫ xoá clip đang chọn (phần sau dồn lên).</span>
         </div>
@@ -429,6 +430,52 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
         <ul className="ds-sap-co">{sc?.ds.map((x) => <li key={x}>{x}</li>)}</ul>
         <span className="goi-y">Mọi công cụ mới đều là LỆNH của trình dựng — hoàn tác được bằng ⌘Z, và trợ lý AI gọi được.</span>
       </div>
+    </>
+  );
+}
+
+/** Dựng theo nhịp: bắt nhịp (nhạc nền hoặc tiếng video) rồi rải đoạn con có sao lên mỗi N nhịp. */
+function DungTheoNhip({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn; thucHien: ThucHien; mucId: string; baoToast: (m: string) => void }) {
+  const [N, datN] = useState(4);
+  const [sao, datSao] = useState(1);
+  const [tat, datTat] = useState(true);
+  const [dang, datDang] = useState(false);
+  const soNhip = duAn.danhDau.filter((x) => x.loai !== 'tay').length;
+  const coNhac = duAn.amPhu.some((x) => x.kieu === 'nhac');
+  const batTiengVideo = async () => {
+    datDang(true);
+    const r = await window.ctlt.nhip({ mucId, ban: duAn.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi' });
+    datDang(false);
+    if (!r.ok || !r.beat) { baoToast(r.loi ?? 'Không bắt được nhịp.'); return; }
+    // Nhịp theo giây nguồn của video chính ⇒ giây dựng qua từng clip của nó.
+    const sangT = (ds: number[]) => {
+      const ra: number[] = [];
+      let T = 0;
+      for (const c of duAn.chuoi) {
+        if (!c.nguon) for (const b of ds) if (b >= c.a && b < c.b) ra.push(Math.round((T + b - c.a) * 1000) / 1000);
+        T += c.b - c.a;
+      }
+      return ra;
+    };
+    thucHien({ loai: 'datMocNhip', beat: sangT(r.beat), downbeat: sangT(r.downbeat ?? []) });
+    baoToast(`Tiếng video: ${Math.round(r.bpm ?? 0)} BPM, ${r.beat.length} nhịp.`);
+  };
+  return (
+    <>
+      <h3 style={{ padding: '6px 0 0' }}>Dựng theo nhịp nhạc</h3>
+      <span className="goi-y">
+        {soNhip ? `Đã có ${soNhip} mốc nhịp.` : coNhac ? 'Chọn khối nhạc nền trên timeline › “Bắt nhịp”, hoặc:' : 'Thêm nhạc nền ở tab Âm thanh rồi bắt nhịp, hoặc:'}
+      </span>
+      <button className="nut trong nho" disabled={dang} onClick={() => void batTiengVideo()}>{dang ? 'Đang bắt nhịp…' : 'Bắt nhịp tiếng của video'}</button>
+      <div className="thuoc-tinh" style={{ padding: 0 }}>
+        <label>Mỗi clip</label>
+        <div className="phan-doan">{[1, 2, 4, 8].map((n) => <button key={n} aria-pressed={N === n} onClick={() => datN(n)}>{n} nhịp</button>)}</div>
+        <label>Đoạn con từ</label>
+        <div className="phan-doan">{[0, 1, 3].map((n) => <button key={n} aria-pressed={sao === n} onClick={() => datSao(n)}>{n ? `${n}★` : 'mọi đoạn'}</button>)}</div>
+        <label>Tắt tiếng video</label>
+        <div className="hang"><CongTac bat={tat} doi={datTat} nhan="Tắt tiếng video" /></div>
+      </div>
+      <button className="nut chinh nho" disabled={!soNhip} onClick={() => { const r = thucHien({ loai: 'catTheoNhip', moiN: N, saoToiThieu: sao, tatTieng: tat }); if (r.loi) baoToast(r.loi); else baoToast(`Đã rải ${r.duAn.chuoi.length} clip theo nhịp — ⌘Z để hoàn tác.`); }}>Tự cắt theo nhịp</button>
     </>
   );
 }

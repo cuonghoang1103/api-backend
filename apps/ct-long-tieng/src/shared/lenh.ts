@@ -42,6 +42,8 @@ export type Lenh =
   // Mốc đánh dấu (M) — đợt 2: beat/downbeat từ bắt nhịp nhạc cũng là mốc
   | { loai: 'themDanhDau'; t: number; ten?: string; kieu?: 'tay' | 'beat' | 'downbeat' }
   | { loai: 'xoaDanhDau'; t: number; saiSo?: number }
+  | { loai: 'datMocNhip'; beat: number[]; downbeat?: number[] }
+  | { loai: 'catTheoNhip'; moiN?: number; saoToiThieu?: number; den?: number; tatTieng?: boolean }
   // Đoạn con (màn xem nguồn): chọn khúc hay trong clip dài
   | { loai: 'themDoanCon'; a: number; b: number; ten?: string; sao?: number }
   | { loai: 'suaDoanCon'; id: string; ten?: string; sao?: number }
@@ -81,6 +83,8 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   chenDoanCon: 'Như chenDoan nhưng lấy khúc từ đoạn con đã lưu (id).',
   datLaiCat: 'Rãnh video chính trở lại một clip cả video chính (lớp phủ giữ nguyên).',
   themDanhDau: 'Đặt mốc đánh dấu tại t (giây dựng), có thể kèm tên; kieu beat/downbeat dành cho bắt nhịp nhạc.',
+  datMocNhip: 'Thay mọi mốc nhịp (beat/downbeat) bằng danh sách mới (giây dựng) — thường lấy từ bắt nhịp nhạc nền; mốc tay giữ nguyên.',
+  catTheoNhip: 'Tự dựng theo nhịp: rải các đoạn con (sao ≥ saoToiThieu, mặc định 1; nhiều sao trước) lên mỗi moiN beat (mặc định 4, bắt đầu từ phách mạnh đầu tiên) tới giây dựng den (mặc định hết nhạc nền); thay rãnh video chính; tatTieng = tắt tiếng video.',
   xoaDanhDau: 'Xoá mốc gần t nhất trong phạm vi saiSo giây (mặc định 0,25).',
   themDoanCon: 'Lưu đoạn con [a, b] (giây nguồn) — khúc hay trong clip dài, có tên và sao 0..5.',
   suaDoanCon: 'Đổi tên / số sao của đoạn con theo id.',
@@ -298,9 +302,45 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'themDanhDau': {
       if (!so(lenh.t)) return { duAn: d, loi: 'Thiếu mốc t.' };
       if (d.danhDau.length >= 5000) return { duAn: d, loi: 'Quá nhiều mốc.' };
-      const t = kep(lenh.t);
+      const t = Math.max(0, lenh.t); // giây DỰNG — không kẹp theo độ dài video chính
       if (d.danhDau.some((x) => Math.abs(x.t - t) < 0.01)) return { duAn: d, loi: 'Đã có mốc ở đây.' };
       return { duAn: chuanHoaDuAn({ ...d, danhDau: [...d.danhDau, { t, loai: lenh.kieu ?? 'tay', ten: lenh.ten ?? '' }] }) };
+    }
+    case 'datMocNhip': {
+      const bt = (Array.isArray(lenh.beat) ? lenh.beat : []).filter(so).slice(0, 4000);
+      const db = new Set((Array.isArray(lenh.downbeat) ? lenh.downbeat : []).filter(so).map((x) => Math.round(x * 1000)));
+      const tay = d.danhDau.filter((x) => x.loai === 'tay');
+      const moi = bt.filter((t) => !tay.some((x) => Math.abs(x.t - t) < 0.01)).map((t) => ({ t: Math.max(0, t), loai: db.has(Math.round(t * 1000)) ? 'downbeat' as const : 'beat' as const, ten: '' }));
+      return { duAn: chuanHoaDuAn({ ...d, danhDau: [...tay, ...moi] }) };
+    }
+    case 'catTheoNhip': {
+      const moc = d.danhDau.filter((x) => x.loai !== 'tay').sort((a, b) => a.t - b.t);
+      if (moc.length < 2) return { duAn: d, loi: 'Chưa có nhịp — chọn nhạc nền rồi bấm “Bắt nhịp” trước.' };
+      let nguon = d.doanCon.filter((x) => x.sao >= (so(lenh.saoToiThieu) ? lenh.saoToiThieu : 1));
+      if (!nguon.length) nguon = d.doanCon;
+      if (!nguon.length) return { duAn: d, loi: 'Chưa có đoạn con — chọn khúc hay ở màn xem nguồn (I, O rồi ↵) và gắn sao.' };
+      nguon = [...nguon].sort((a, b) => b.sao - a.sao || a.a - b.a);
+      const N = so(lenh.moiN) ? Math.max(1, Math.min(32, Math.round(lenh.moiN))) : 4;
+      const nhac = d.amPhu.filter((x) => x.kieu === 'nhac');
+      const den = so(lenh.den) ? lenh.den : nhac.length ? Math.max(...nhac.map((x) => x.ketThuc)) : tongDaiChuoi(d.chuoi);
+      const i0 = Math.max(0, moc.findIndex((x) => x.loai === 'downbeat'));
+      const cat = [0];
+      for (let i = i0; i < moc.length; i += N) if (moc[i].t > cat[cat.length - 1] + 0.2 && moc[i].t <= den + 0.01) cat.push(moc[i].t);
+      if (cat.length < 2) return { duAn: d, loi: 'Không đủ nhịp trong khoảng cần dựng.' };
+      const lech = new Map<string, number>();
+      const chuoi = [];
+      for (let k = 1; k < cat.length && chuoi.length < 1000; k += 1) {
+        const L = cat[k] - cat[k - 1];
+        const s = nguon[(k - 1) % nguon.length];
+        let off = lech.get(s.id) ?? 0;
+        if (s.a + off + L > s.b + 0.01) off = 0; // hết khúc ⇒ quay lại đầu khúc
+        const a = s.a + off;
+        const b = Math.min(a + L, thoiLuong);
+        if (b - a < 0.05) continue;
+        lech.set(s.id, off + L);
+        chuoi.push({ id: `c${chuoi.length + 1}`, nguon: '', a, b, amLuong: 1, tat: lenh.tatTieng === true });
+      }
+      return { duAn: { ...d, chuoi } };
     }
     case 'xoaDanhDau': {
       if (!so(lenh.t)) return { duAn: d, loi: 'Thiếu mốc t.' };

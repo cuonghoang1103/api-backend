@@ -61,6 +61,7 @@ export const KENH = {
   tuLieu: 'ctlt:tu-lieu',
   tuLieuDoi: 'ctlt:tu-lieu-doi',
   kho: 'ctlt:kho',
+  nhip: 'ctlt:nhip',
   khoVaoMuc: 'ctlt:kho-vao-muc',
 } as const;
 
@@ -250,6 +251,8 @@ export interface CtltApi {
   tuLieu(mucId: string, ban: 'vi' | 'viGoc'): Promise<TuLieu>;
   /** Kho tài nguyên CT Studio trên máy (đọc lười, chỉ đọc). Tệp kho phục vụ ở `ctlt-media://kho/<đường dẫn>`. */
   kho(): Promise<TrangThaiKho>;
+  /** Bắt nhịp: tệp trong kho (`kho`, kèm BPM kho làm gợi ý) hoặc tiếng của video một mục thư viện. */
+  nhip(nguon: { kho: string; bpm?: number | null } | { mucId: string; ban: 'vi' | 'viGoc' }): Promise<{ ok: boolean; loi?: string; bpm?: number; beat?: number[]; downbeat?: number[] }>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */
   khoVaoMuc(mucId: string, duongDan: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
   onTuLieuDoi(cb: () => void): () => void;

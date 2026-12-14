@@ -95,7 +95,7 @@ describe('lệnh thời gian + cài đặt', () => {
   });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(33);
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(35);
   });
 });
 
@@ -178,5 +178,21 @@ describe('lịch sử', () => {
     const cat = apDung(lap, { loai: 'catBoDoan', a: 0, b: 5 }).duAn;
     expect([cat.amPhu[0].batDau, cat.amPhu[0].ketThuc]).toEqual([5, 85]);
     expect(apDung(cat, { loai: 'xoaAmPhu', id: am.id }).duAn.amPhu).toHaveLength(0);
+  });
+
+  it('bắt nhịp ⇒ mốc; tự cắt theo nhịp rải đoạn con có sao mỗi N beat từ phách mạnh', () => {
+    let d = apDung(duAnMoi(100), { loai: 'themDanhDau', t: 150 }).duAn; // giây dựng không bị kẹp theo video chính
+    expect(d.danhDau[0].t).toBe(150);
+    d = apDung(d, { loai: 'datMocNhip', beat: [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5], downbeat: [1, 3] }).duAn;
+    expect(d.danhDau.filter((x) => x.loai === 'downbeat').map((x) => x.t)).toEqual([1, 3]);
+    expect(d.danhDau.some((x) => x.t === 150 && x.loai === 'tay')).toBe(true);
+    expect(apDung(d, { loai: 'catTheoNhip' }).loi).toMatch(/đoạn con/);
+    d = apDung(d, { loai: 'themDoanCon', a: 10, b: 20, sao: 3 }).duAn;
+    d = apDung(d, { loai: 'themDoanCon', a: 50, b: 51, sao: 5 }).duAn;
+    d = apDung(d, { loai: 'themDoanCon', a: 70, b: 80, sao: 0 }).duAn;
+    const r = apDung(d, { loai: 'catTheoNhip', moiN: 2, den: 5, tatTieng: true }, 100).duAn;
+    // Mốc cắt: 0, 1 (phách mạnh đầu), 2, 3, 4, 5 ⇒ 5 clip; 5 sao trước, rồi 3 sao, xoay vòng; đoạn 0 sao bị bỏ.
+    expect(r.chuoi.map((c) => [c.a, c.b])).toEqual([[50, 51], [10, 11], [50, 51], [11, 12], [50, 51]]);
+    expect(r.chuoi.every((c) => c.tat)).toBe(true);
   });
 });

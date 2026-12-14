@@ -5,7 +5,10 @@
 import { FONT_CHU, type AmPhu, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import { Icon } from '../Hinh';
+import { useState } from 'react';
+import { nhipTrenTimeline } from '../../shared/nhip';
 import { CongTac } from './BangCongCu';
+import { useKho } from './KhoLuoi';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
 
 const TEN_LOAI = { chu: 'Chữ', anh: 'Ảnh / logo', hinh: 'Hình', nhan: 'Nhãn dán' } as const;
@@ -20,6 +23,34 @@ function Truot({ nhan, gt, min, max, buoc = 1, hs = 1, donVi = '', doi, khoa }: 
       <div className="hang">
         <input type="range" min={min} max={max} step={buoc} value={Math.round((gt * hs) / buoc) * buoc} onChange={(e) => doi(Number(e.target.value) / hs, khoa)} aria-label={nhan} />
         <output>{Math.round(gt * hs)}{donVi}</output>
+      </div>
+    </>
+  );
+}
+
+/** Bắt nhịp bài nhạc (thuần JS ở main, BPM kho làm gợi ý) ⇒ mốc beat/downbeat trên timeline. */
+function BatNhip({ am, thucHien }: { am: AmPhu; thucHien: ThucHien }) {
+  const { kho } = useKho();
+  const [dang, datDang] = useState(false);
+  const [kq, datKq] = useState<string | null>(null);
+  const bat = async () => {
+    datDang(true);
+    datKq(null);
+    const bpm = kho?.muc.find((m) => m.id === am.khoId)?.bpm ?? null;
+    const r = await window.ctlt.nhip({ kho: am.tep, bpm });
+    datDang(false);
+    if (!r.ok || !r.beat) { datKq(r.loi ?? 'Không bắt được nhịp.'); return; }
+    const beat = nhipTrenTimeline(r.beat, am);
+    const downbeat = nhipTrenTimeline(r.downbeat ?? [], am);
+    const x = thucHien({ loai: 'datMocNhip', beat, downbeat });
+    datKq(x.loi ?? `${Math.round(r.bpm ?? 0)} BPM · ${beat.length} nhịp, ${downbeat.length} phách mạnh — sang Cắt › “Dựng theo nhịp”.`);
+  };
+  return (
+    <>
+      <label>Nhịp</label>
+      <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+        <button className="nut nho" disabled={dang} onClick={() => void bat()}>{dang ? 'Đang bắt nhịp…' : 'Bắt nhịp'}</button>
+        {kq && <span className="goi-y">{kq}</span>}
       </div>
     </>
   );
@@ -60,6 +91,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong,
           <Truot nhan="Nhỏ dần" gt={am.moRa} min={0} max={10} buoc={0.5} donVi=" s" doi={(v, k) => s({ moRa: v }, k)} khoa={`amr-${am.id}`} />
           <label>Lặp lại</label>
           <div className="hang"><CongTac bat={am.lapLai} doi={(b) => s({ lapLai: b })} nhan="Lặp lại" /></div>
+          {am.kieu === 'nhac' && <BatNhip am={am} thucHien={thucHien} />}
           <span className="rong hang" style={{ gap: 6 }}>
             <button className="nut nho" onClick={() => s({ batDau: t, ketThuc: t + (am.ketThuc - am.batDau) })}>Dời tới đầu phát</button>
             <button className="nut trong nho" onClick={() => s({ batDau: 0, ketThuc: tong, lapLai: am.lapLai || am.thoiLuongTep < tong })}>Phủ cả video</button>

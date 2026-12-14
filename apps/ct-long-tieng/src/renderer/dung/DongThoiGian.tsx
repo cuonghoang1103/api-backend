@@ -7,7 +7,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { batDauClip, daiClip } from '../../shared/chuoi';
 import { nguonTai } from '../../shared/toc';
-import type { AmPhu, CauTg, Clip, DuAn, Lop } from '../../shared/duAn';
+import { hetVideoPhu, type AmPhu, type CauTg, type Clip, type DuAn, type Lop, type VideoPhu } from '../../shared/duAn';
 import type { TuLieu } from '../../shared/ipc';
 import { Icon } from '../Hinh';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
@@ -178,6 +178,29 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
     window.addEventListener('pointerup', tha);
   };
 
+  /** Kéo video phủ: thân = dời (hít mốc/chỗ nối), mép trái/phải = đổi khúc dùng của nguồn. */
+  const keoVp = (e: React.PointerEvent, v: VideoPhu, kieu: 'giua' | 'trai' | 'phai') => {
+    e.stopPropagation();
+    e.preventDefault();
+    datChon(v.id);
+    const x0 = e.clientX;
+    const khoa = `vp-${v.id}-${kieu}`;
+    let daDi = false;
+    const di = (ev: PointerEvent) => {
+      if (!daDi && Math.abs(ev.clientX - x0) < 3) return;
+      daDi = true;
+      const d = (ev.clientX - x0) / pps;
+      if (kieu === 'giua') thucHien({ loai: 'suaVideoPhu', id: v.id, thayDoi: { batDau: Math.max(0, hitVao(v.batDau + d, null, ev)) } }, khoa);
+      else if (kieu === 'trai') {
+        const moi = Math.max(v.batDau - v.a, Math.min(hetVideoPhu(v) - 0.1, hitVao(v.batDau + d, null, ev)));
+        thucHien({ loai: 'suaVideoPhu', id: v.id, thayDoi: { batDau: Math.max(0, moi), a: Math.max(0, v.a + (moi - v.batDau)) } }, khoa);
+      } else thucHien({ loai: 'suaVideoPhu', id: v.id, thayDoi: { b: Math.max(v.a + 0.1, v.b + (hitVao(hetVideoPhu(v) + d, null, ev) - hetVideoPhu(v))) } }, khoa);
+    };
+    const tha = () => { window.removeEventListener('pointermove', di); window.removeEventListener('pointerup', tha); };
+    window.addEventListener('pointermove', di);
+    window.addEventListener('pointerup', tha);
+  };
+
   /** Kéo mép clip: đổi khúc dùng của nguồn (phần sau dồn theo). Kéo thân: đổi thứ tự (thả ⇒ một lệnh). */
   const keoClipF = (e: React.PointerEvent, i: number, kieu: 'giua' | 'trai' | 'phai') => {
     e.stopPropagation();
@@ -260,6 +283,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const lopTren = [...duAn.lop].reverse();
   const ranh: Array<{ k: string; ten: string; mau: string; cao?: number }> = [
     ...lopTren.map((l) => ({ k: l.id, ten: TEN_LOP(l), mau: l.loai === 'chu' ? 'var(--clip-chu)' : l.loai === 'anh' ? 'var(--clip-anh)' : 'var(--clip-hinh)' })),
+    ...(duAn.videoPhu.length ? [{ k: 'r-vp', ten: 'Video phủ', mau: 'var(--clip-video)' }] : []),
     { k: 'video', ten: `Video · ${chuoi.length} clip`, mau: 'var(--clip-video)', cao: CAO_VIDEO },
     ...(cauVi.length ? [{ k: 'pd-vi', ten: 'Phụ đề Việt', mau: 'var(--viet)' }] : []),
     ...(cauGoc.length ? [{ k: 'pd-goc', ten: 'Phụ đề gốc', mau: 'var(--goc)' }] : []),
@@ -347,6 +371,24 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
             </div>
           ))}
 
+          {duAn.videoPhu.length > 0 && (
+            <div className="ranh" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
+              {duAn.videoPhu.map((v) => (
+                <div
+                  key={v.id}
+                  className={`khoi-tl video-phu${v.an ? ' an' : ''}`}
+                  aria-selected={v.id === chon}
+                  style={{ left: x(v.batDau), width: Math.max(4, x(hetVideoPhu(v) - v.batDau)) }}
+                  onPointerDown={(e) => keoVp(e, v, 'giua')}
+                  data-goi-y={`${v.ten || 'Video phủ'} · ${tgChinhXac(v.batDau)} – ${tgChinhXac(hetVideoPhu(v))}${v.vua === 'khung' ? ' · khung nhỏ' : ''}${v.khoaMau ? ' · tách phông' : ''}`}
+                >
+                  <span>▣ {v.ten || 'Video phủ'}</span>
+                  <i className="mep trai" onPointerDown={(e) => keoVp(e, v, 'trai')} />
+                  <i className="mep phai" onPointerDown={(e) => keoVp(e, v, 'phai')} />
+                </div>
+              ))}
+            </div>
+          )}
           <div className="ranh ranh-video" style={{ height: CAO_VIDEO }} onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
             {chuoi.map((c, i) => {
               const l = x(dauClip[i]);

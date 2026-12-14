@@ -86,7 +86,7 @@ export function BangCongCu(p: {
   io: { vao: number | null; ra: number | null }; datIo: (x: { vao: number | null; ra: number | null }) => void;
   tong: number; thoiLuong: number; coPhuDe: boolean;
   mucs: Map<string, MucThuVien>; chonNguon: ChonNguon | null; datChonNguon: (x: ChonNguon | null) => void;
-  datNguonVao: (cheDo: 'chen' | 'ghiDe' | 'cuoi', nguon?: ChonNguon | null) => void; lamMoiMucs: () => Promise<void>; coPhuDeVi: boolean; coPhuDeGoc: boolean;
+  datNguonVao: (cheDo: 'chen' | 'ghiDe' | 'cuoi' | 'phu', nguon?: ChonNguon | null) => void; lamMoiMucs: () => Promise<void>; coPhuDeVi: boolean; coPhuDeGoc: boolean;
   thucHien: ThucHien; datChon: (id: string | null) => void; mucId: string;
   themAnhVaoKho: (tep: string, img: HTMLImageElement) => void; baoToast: (m: string) => void; xemMauThat: () => Promise<void>; chon: string | null;
 }) {
@@ -197,6 +197,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
           <div className="hang" style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <button className="nut nho" disabled={!chonNguon} onClick={() => datNguonVao('chen')} data-goi-y="Chèn tại đầu phát (,)">Chèn</button>
             <button className="nut nho" disabled={!chonNguon} onClick={() => datNguonVao('ghiDe')} data-goi-y="Ghi đè từ đầu phát (.)">Ghi đè</button>
+            <button className="nut nho" disabled={!chonNguon} onClick={() => datNguonVao('phu')} data-goi-y="Chồng lên trên tại đầu phát — B-roll / khung nhỏ (PiP) / phông xanh; giọng ở rãnh chính vẫn chạy">Video phủ</button>
             <button className="nut chinh nho" disabled={!chonNguon} onClick={() => datNguonVao('cuoi')}>Thêm cuối</button>
           </div>
         </div>

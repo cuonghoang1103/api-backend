@@ -20,6 +20,7 @@ import { BangThuocTinh } from './BangThuocTinh';
 import { useCongCu } from './CongCuAi';
 import { dungTai, tocTai } from '../../shared/toc';
 import { napAnhDong } from './anhDong';
+import { VideoPhuXem } from './VideoPhuXem';
 import { cssXemTruoc } from './xemHieuUng';
 import { noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
@@ -330,8 +331,19 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   useAmPhuXemTruoc(duAn?.amPhu ?? [], t, dangPhat);
 
   /** Đặt nguồn đang chọn trong bảng Media vào timeline tại đầu phát. */
-  const datNguonVao = useCallback((cheDo: 'chen' | 'ghiDe' | 'cuoi', nguon: ChonNguon | null = chonNguon) => {
+  const datNguonVao = useCallback((cheDo: 'chen' | 'ghiDe' | 'cuoi' | 'phu', nguon: ChonNguon | null = chonNguon) => {
     if (!nguon) { baoToast('Chọn một video hoặc đoạn con trong bảng Media trước (bấm vào nó).'); return; }
+    if (cheDo === 'phu') {
+      // Video phủ (B-roll) tại đầu phát: đoạn con ⇒ đúng khúc đó; cả video ⇒ 4 giây đầu (kéo mép trên timeline để đổi).
+      const dc = nguon.loai === 'doan' ? duAn?.doanCon.find((x) => x.id === nguon.id) : null;
+      const x = nguon.loai === 'muc' ? mucs.get(nguon.id) : null;
+      if (nguon.loai === 'muc' && !x?.thoiLuong) { baoToast('Chưa đo được độ dài video này — thử lại sau giây lát.'); return; }
+      const r = dc
+        ? thucHien({ loai: 'themVideoPhu', nguon: '', a: dc.a, b: dc.b, batDau: t, ten: dc.ten })
+        : thucHien({ loai: 'themVideoPhu', nguon: nguon.id === mucId ? '' : nguon.id, a: 0, b: Math.min(x!.thoiLuong!, 4), batDau: t, ten: x!.tieuDe });
+      if (r.idMoi) datChon(r.idMoi);
+      return;
+    }
     const tt = cheDo === 'cuoi' ? tong : t;
     const che = cheDo === 'ghiDe' ? 'ghiDe' : 'chen';
     if (nguon.loai === 'doan') thucHien({ loai: 'chenDoanCon', id: nguon.id, t: tt, cheDo: che });
@@ -340,7 +352,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       if (!x?.thoiLuong) { baoToast('Chưa đo được độ dài video này — thử lại sau giây lát.'); return; }
       thucHien({ loai: 'chenDoan', nguon: nguon.id === mucId ? '' : nguon.id, a: 0, b: x.thoiLuong, t: tt, cheDo: che });
     }
-  }, [chonNguon, tong, t, thucHien, mucs, mucId, baoToast]);
+  }, [chonNguon, tong, t, thucHien, mucs, mucId, baoToast, duAn]);
   const lamMoiMucs = useCallback(async () => { const ds = await window.ctlt.thuVien(); datMucs(new Map(ds.map((d) => [d.id, d]))); }, []);
   // Phụ đề tự động xong ⇒ đọc lại phụ đề của nguồn đó (cờ coPhuDe của mục còn cũ nên đọc thẳng).
   const congCu = useCongCu();
@@ -389,7 +401,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       else if (k === 'w' || k === 'W') thucHien({ loai: 'tachXoa', t, phia: 'sau' });
       else if (k === 'm' || k === 'M') thucHien({ loai: 'themDanhDau', t });
       else if (k === 't' || k === 'T') { const r = thucHien({ loai: 'themChu', batDau: t, ketThuc: t + 4 }); if (r.idMoi) datChon(r.idMoi); }
-      else if ((k === 'Delete' || k === 'Backspace') && chon) { thucHien(chuoi.some((c) => c.id === chon) ? { loai: 'xoaClip', id: chon } : duAn.amPhu.some((x) => x.id === chon) ? { loai: 'xoaAmPhu', id: chon } : { loai: 'xoaLop', id: chon }); datChon(null); }
+      else if ((k === 'Delete' || k === 'Backspace') && chon) { thucHien(chuoi.some((c) => c.id === chon) ? { loai: 'xoaClip', id: chon } : duAn.amPhu.some((x) => x.id === chon) ? { loai: 'xoaAmPhu', id: chon } : duAn.videoPhu.some((x) => x.id === chon) ? { loai: 'xoaVideoPhu', id: chon } : { loai: 'xoaLop', id: chon }); datChon(null); }
       else if (k === 'Escape') { datChon(null); datIo({ vao: null, ra: null }); }
       else xong = false;
       if (xong) e.preventDefault();
@@ -432,6 +444,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const lopChon = duAn.lop.find((l) => l.id === chon) ?? null;
   const clipChon = chuoi.find((c) => c.id === chon) ?? null;
   const amChon = duAn.amPhu.find((x) => x.id === chon) ?? null;
+  const vpChon = duAn.videoPhu.find((x) => x.id === chon) ?? null;
   const vw = kichVideo?.w ?? 1920;
   const vh = kichVideo?.h ?? 1080;
   const cw = kichChinh?.w ?? vw;
@@ -477,7 +490,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         <KhungXem
           duAn={duAn} src={srcXem} video={video} viTriCho={viTriCho} t={t} datT={(tn) => datT(sangDung(tn))} dangPhat={dangPhat} datDangPhat={datDangPhat} khiHetTep={khiHetTep}
           cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh} chon={chon} datChon={datChon} thucHien={thucHien}
-          vw={vw} vh={vh} cw={cw} ch={ch} datKichVideo={datKichVideo} hieuUng={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? {} : cssXemTruoc(duAn, t, dauClip)}
+          vw={vw} vh={vh} cw={cw} ch={ch} datKichVideo={datKichVideo} srcCua={srcCua} hieuUng={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? {} : cssXemTruoc(duAn, t, dauClip)}
           anhMau={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? khungMau.url : null} mucId={mucId}
         >
           <button className="nut trong nho vuong" aria-label="Lùi 1 giây" data-goi-y="Lùi 1 s (←)" onClick={() => tua(t - 1)}>{Icon.lui10(16)}</button>
@@ -501,7 +514,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           </div>
           <div className="bang-than">
             {tabPhai === 'thuoc-tinh'
-              ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} am={amChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} tuLieuCua={tuLieuCua} banCua={banCua} />
+              ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} am={amChon} vp={vpChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} tuLieuCua={tuLieuCua} banCua={banCua} />
               : <TroLyAi mucId={mucId} thucHien={thucHien} />}
           </div>
         </aside>
@@ -577,8 +590,8 @@ function useAmPhuXemTruoc(ds: AmPhu[], t: number, dangPhat: boolean) {
   useEffect(() => () => { for (const a of the.current.values()) a.pause(); the.current.clear(); }, []);
 }
 
-function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, hieuUng, anhMau, mucId, children }: {
-  hieuUng: { filter?: string; transform?: string }; anhMau: string | null; mucId: string;
+function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, hieuUng, anhMau, mucId, children }: {
+  hieuUng: { filter?: string; transform?: string }; anhMau: string | null; mucId: string; srcCua: (n: string) => string | null;
   duAn: DuAn; src: string | null; video: React.RefObject<HTMLVideoElement>; viTriCho: React.MutableRefObject<{ t: number; phat: boolean } | null>;
   t: number; datT: (t: number) => void; dangPhat: boolean; datDangPhat: (b: boolean) => void; khiHetTep: () => void;
   cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh; chon: string | null; datChon: (id: string | null) => void; thucHien: ThucHien;
@@ -728,6 +741,7 @@ function KhungXem({ duAn, src, video, viTriCho, t, datT, dangPhat, datDangPhat, 
             onSeeked={(e) => { if (!dangPhat) datT(e.currentTarget.currentTime); }}
             onEnded={khiHetTep}
           />
+          {duAn.videoPhu.length > 0 && <VideoPhuXem ds={duAn.videoPhu} srcCua={srcCua} fw={fw} fh={fh} t={t} dangPhat={dangPhat} />}
           {duAn.mau.toiVien > 0 && <div className="xem-toi-vien" style={{ opacity: duAn.mau.toiVien }} />}
           {duAn.mau.hat > 0 && <div className="xem-hat" style={{ opacity: duAn.mau.hat * 0.5 }} />}
           {anhMau && !dangPhat && <img className="xem-mau-that" src={anhMau} alt="Khung màu thật" />}

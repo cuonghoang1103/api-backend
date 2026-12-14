@@ -378,6 +378,19 @@ export async function xuatChay(
     if (!tep) return huyVoi(`Không tìm thấy "${m.ten || m.tep}" trong kho CT Studio (~/Documents/ct-studio-kho) — kho đã đổi hoặc chưa có trên máy này.`);
     amPhuXuat.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu });
   }
+  // Video phủ (B-roll / PiP): tệp của mục nguồn; khúc vượt cuối bản dựng bị xén; có âm lượng ⇒ trộn như âm phụ.
+  const videoPhu: NonNullable<ThamSoXuat['videoPhu']> = [];
+  for (const v of d.videoPhu) {
+    if (v.an || v.batDau >= tong - 0.05) continue;
+    const muc = v.nguon || p.mucId;
+    const tep = await tepVideoCua(goc, muc, 'vi') ?? await tepVideoCua(goc, muc, 'viGoc');
+    if (!tep) return huyVoi(`Không tìm thấy video của video phủ "${v.ten || v.nguon || 'video chính'}".`);
+    const dt = await doTep(tep);
+    const b = Math.min(v.b, dt.thoiLuong ?? v.b, v.a + (tong - v.batDau));
+    if (b - v.a < 0.05) continue;
+    videoPhu.push({ tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau });
+    if (v.amLuong > 0 && dt.coAm !== false) amPhuXuat.push({ tep, a: v.a, batDau: v.batDau, dai: b - v.a, lapLai: false, heSo: v.amLuong, moVao: 0, moRa: 0, kieu: 'sfx' });
+  }
   // Ghi nguồn: mọi mục kho đã dùng (ảnh lớp phủ + âm thanh phụ).
   const kho = await docKho();
   const duongMau = [d.mau.lut, d.mau.lopPhu?.tep].filter(Boolean);
@@ -438,6 +451,7 @@ export async function xuatChay(
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
         ...(tangHoa.length ? { tangHoa } : {}),
         ...(chuyenGL.length ? { chuyenGL } : {}),
+        ...(videoPhu.length ? { videoPhu } : {}),
         ...them,
       });
       const proc = spawn(ff!, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });

@@ -38,6 +38,7 @@ export function tomTatDuAn(n: NguCanhTroLy): unknown {
     }),
     amThanh: d.amThanh,
     amPhu: d.amPhu.map((a) => ({ id: a.id, ten: a.ten, kieu: a.kieu, batDau: a.batDau, ketThuc: a.ketThuc, amLuong: a.amLuong })),
+    videoPhu: d.videoPhu.map((v) => ({ id: v.id, ten: v.ten, nguon: v.nguon, a: v.a, b: v.b, batDau: v.batDau, vua: v.vua, khoaMau: !!v.khoaMau })),
     mau: d.mau,
     hieuUngNhip: d.hieuUngNhip,
     mocNhip: d.danhDau.filter((x) => x.loai !== 'tay').slice(0, 200).map((x) => tron(x.t)),

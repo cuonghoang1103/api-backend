@@ -142,6 +142,62 @@ export interface LopNhan extends LopGoc {
 
 export type Lop = LopChu | LopAnh | LopHinh | LopNhan;
 
+/** Tách màu (chroma key): bỏ những điểm gần `mau`; `nguong` 0..1 (độ gần), `mem` 0..1 (viền mềm). */
+export interface KhoaMau { mau: string; nguong: number; mem: number }
+
+/**
+ * Rãnh VIDEO PHỦ (B-roll / PiP / phông xanh): một khúc [a, b] (giây nguồn) của một video thư viện chồng lên rãnh chính
+ * từ giây dựng `batDau`. Tiếng mặc định tắt — giọng ở rãnh chính vẫn chạy. Nằm dưới chữ/sticker, trên video chính,
+ * và cùng chịu màu toàn bài.
+ */
+export interface VideoPhu {
+  id: string;
+  ten: string;
+  /** '' = video chính, còn lại = mã mục thư viện. */
+  nguon: string;
+  a: number;
+  b: number;
+  batDau: number;
+  /** 'phu' = phủ kín khung (B-roll, cắt cho vừa); 'khung' = khung nhỏ giữ tỉ lệ (PiP), rộng = `rong` × bề rộng khung. */
+  vua: 'phu' | 'khung';
+  x: number;
+  y: number;
+  rong: number;
+  /** Bo góc (px khi cạnh ngắn khung = 1080), chỉ với 'khung'. */
+  bo: number;
+  amLuong: number;
+  khoaMau: KhoaMau | null;
+  an: boolean;
+}
+
+export function chuanHoaVideoPhu(v: unknown, i: number): VideoPhu | null {
+  if (typeof v !== 'object' || v === null) return null;
+  const o = v as Record<string, unknown>;
+  const a = so(o.a, 0, 0, VO_HAN);
+  const b = so(o.b, -1, 0, VO_HAN);
+  if (b - a < 0.1 || typeof o.nguon !== 'string' || o.nguon.length > 300) return null;
+  const k = (typeof o.khoaMau === 'object' && o.khoaMau ? o.khoaMau : null) as Record<string, unknown> | null;
+  return {
+    id: typeof o.id === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(o.id) ? o.id : `vp${i + 1}`,
+    ten: chu(o.ten, '', 80),
+    nguon: o.nguon,
+    a,
+    b,
+    batDau: so(o.batDau, 0, 0, VO_HAN),
+    vua: o.vua === 'khung' ? 'khung' : 'phu',
+    x: so(o.x, 0.5, -0.5, 1.5),
+    y: so(o.y, 0.5, -0.5, 1.5),
+    rong: so(o.rong, 0.4, 0.05, 1),
+    bo: so(o.bo, 0, 0, 300),
+    amLuong: so(o.amLuong, 0, 0, 2),
+    khoaMau: k ? { mau: mau(k.mau, '#00ff00'), nguong: so(k.nguong, 0.25, 0.01, 1), mem: so(k.mem, 0.1, 0, 1) } : null,
+    an: bool(o.an, false),
+  };
+}
+
+/** Giây dựng kết thúc của một video phủ. */
+export const hetVideoPhu = (v: VideoPhu): number => v.batDau + (v.b - v.a);
+
 export interface KieuPhuDe {
   /** Đốt phụ đề cứng vào hình. */
   bat: boolean;
@@ -239,6 +295,7 @@ export interface DuAn {
   amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean };
   lop: Lop[];
   amPhu: AmPhu[];
+  videoPhu: VideoPhu[];
   danhDau: DanhDau[];
   doanCon: DoanCon[];
   phuDe: KieuPhuDe;
@@ -264,6 +321,7 @@ export function duAnMoi(thoiLuongChinh = 0): DuAn {
     amThanh: { ranh: 'vi', amLuong: 1, khuNhieu: false, giamNhacKhiNoi: true, chuanHoa: false },
     lop: [],
     amPhu: [],
+    videoPhu: [],
     danhDau: [],
     doanCon: [],
     phuDe: { bat: false, nguon: 'vi', font: 'Be Vietnam Pro', co: 46, mau: '#ffffff', mauGoc: '#f3c26b', kieu: 'nen', viTri: 'duoi' },
@@ -560,6 +618,11 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
       const ds = Array.isArray(o.amPhu) ? o.amPhu.slice(0, 200).map(chuanHoaAmPhu).filter((x): x is AmPhu => !!x) : [];
       const daCo = new Set<string>();
       return ds.map((x, i) => { let id = x.id; while (daCo.has(id)) id = `am${i + 1}x${daCo.size}`; daCo.add(id); return { ...x, id }; });
+    })(),
+    videoPhu: (() => {
+      const ds = Array.isArray(o.videoPhu) ? o.videoPhu.slice(0, 100).map(chuanHoaVideoPhu).filter((x): x is VideoPhu => !!x) : [];
+      const daCo = new Set<string>();
+      return ds.map((x, i) => { let id = x.id; while (daCo.has(id)) id = `vp${i + 1}x${daCo.size}`; daCo.add(id); return { ...x, id }; });
     })(),
     danhDau,
     doanCon: Array.isArray(o.doanCon)

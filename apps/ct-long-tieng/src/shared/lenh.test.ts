@@ -94,9 +94,19 @@ describe('lệnh thời gian + cài đặt', () => {
     expect(apDung(d0, { loai: 'datKhung', khung: '4:3' as never }).duAn.xuat.khung).toBe('goc');
     expect(apDung(d0, { loai: 'datPhuDe', thayDoi: { bat: true, nguon: 'ca-hai' } }).duAn.phuDe).toMatchObject({ bat: true, nguon: 'ca-hai' });
   });
+  it('video phủ: thêm (PiP mặc định góc phải trên), sửa tách phông gộp từng phần, xoá', () => {
+    const r = apDung(d0, { loai: 'themVideoPhu', nguon: '', a: 2, b: 5, batDau: 1, vua: 'khung' });
+    expect(r.idMoi).toBe('vp1');
+    expect(r.duAn.videoPhu[0]).toMatchObject({ a: 2, b: 5, batDau: 1, vua: 'khung', x: 0.75, y: 0.25, bo: 24, amLuong: 0, khoaMau: null });
+    const r2 = apDung(r.duAn, { loai: 'suaVideoPhu', id: 'vp1', thayDoi: { khoaMau: { nguong: 0.2 } } as never });
+    expect(r2.duAn.videoPhu[0].khoaMau).toEqual({ mau: '#00ff00', nguong: 0.2, mem: 0.1 });
+    expect(apDung(r2.duAn, { loai: 'suaVideoPhu', id: 'vp1', thayDoi: { khoaMau: null } }).duAn.videoPhu[0].khoaMau).toBeNull();
+    expect(apDung(r.duAn, { loai: 'themVideoPhu', nguon: '../x', a: 0, b: 1 }).loi).toBeTruthy();
+    expect(apDung(r.duAn, { loai: 'xoaVideoPhu', id: 'vp1' }).duAn.videoPhu).toHaveLength(0);
+  });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(41);
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(44);
   });
 });
 

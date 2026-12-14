@@ -128,6 +128,19 @@ describe('dungLenhXuat', () => {
     expect(lx).toContain("[vg][gl1]overlay=0:0:eof_action=pass:enable='between(t,9.75,10.233)'[vgl1]");
     expect(lx).toContain('[vgl1]format=yuv420p');
   });
+  it('video phủ: B-roll phủ kín khung, PiP bo góc + phông xanh, đặt đúng giây, trước màu toàn bài', () => {
+    const a = dungLenhXuat({ ...goc, videoPhu: [
+      { tep: '/v/broll.mp4', a: 3, b: 5, batDau: 2, vua: 'phu', x: 0.5, y: 0.5, rong: 1, bo: 0, khoaMau: null },
+      { tep: '/v/pip.mov', a: 0, b: 4, batDau: 6, vua: 'khung', x: 0.75, y: 0.25, rong: 0.4, bo: 24, khoaMau: { mau: '#00ff00', nguong: 0.3, mem: 0.1 } },
+    ] });
+    expect(a.join(' ')).toContain('-ss 3 -t 2 -i /v/broll.mp4 -ss 0 -t 4 -i /v/pip.mov');
+    const l = loc(a);
+    expect(l).toContain('[4:v]setpts=PTS-STARTPTS,fps=30,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,format=yuva420p,setpts=PTS+2/TB[vp0]');
+    expect(l).toContain("[vg][vp0]overlay=x=0:y=0:eof_action=pass:format=auto:enable='between(t,2,4)'[vpo0]");
+    expect(l).toContain('scale=512:-2,setsar=1,format=yuva420p,chromakey=color=0x00ff00:similarity=0.3:blend=0.1,geq=');
+    expect(l).toContain("[vpo0][vp1]overlay=x=960-overlay_w/2:y=180-overlay_h/2:eof_action=pass:format=auto:enable='between(t,6,10)'[vpo1]");
+    expect(l).toContain('[vpo1]format=yuv420p');
+  });
   it('chuỗi trống ⇒ báo lỗi rõ', () => {
     expect(() => dungLenhXuat({ ...goc, clip: [] })).toThrow(/trống/);
   });

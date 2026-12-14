@@ -2,8 +2,9 @@
  * Bảng thuộc tính bên phải: lớp đang chọn (mọi ô sửa = lệnh `suaLop`, kéo thanh trượt gộp thành một bước hoàn tác),
  * hoặc tóm tắt dự án + phím tắt khi chưa chọn gì.
  */
+import { hutMauPhong } from './VideoPhuXem';
 import { lamMuotTheo, rutGon } from '../../shared/reframe';
-import { CHUYEN_DONG, FONT_CHU, TEN_CHUYEN_DONG, type ChuyenDong, type AmPhu, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
+import { CHUYEN_DONG, FONT_CHU, TEN_CHUYEN_DONG, type ChuyenDong, type AmPhu, type VideoPhu, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import { Icon } from '../Hinh';
 import { useState } from 'react';
@@ -137,11 +138,66 @@ function NutReframe({ clip, duAn, nguon, thucHien }: { clip: Clip; duAn: DuAn; n
   );
 }
 
-export function BangThuocTinh({ duAn, lop, clip, am, t, thucHien, datChon, tong, thoiLuong, khung, tenNguon, tuLieuCua, banCua }: {
-  duAn: DuAn; lop: Lop | null; clip: Clip | null; am: AmPhu | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; tong: number; thoiLuong: number; khung: number;
+export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, tong, thoiLuong, khung, tenNguon, tuLieuCua, banCua }: {
+  duAn: DuAn; lop: Lop | null; clip: Clip | null; am: AmPhu | null; vp?: VideoPhu | null; t: number; thucHien: ThucHien; datChon: (id: string | null) => void; tong: number; thoiLuong: number; khung: number;
   tenNguon: (n: string) => string; tuLieuCua: (c: Clip) => TuLieu | undefined; banCua: (n: string) => { muc: string; ban: 'vi' | 'viGoc' };
 }) {
   const { kho } = useKho();
+  if (vp) {
+    const s = (thayDoi: Partial<VideoPhu>, khoa: string | null = null) => thucHien({ loai: 'suaVideoPhu', id: vp.id, thayDoi }, khoa);
+    const goc = (x: number, y: number) => s({ vua: 'khung', x, y });
+    return (
+      <div>
+        <div className="thuoc-tinh">
+          <span className="nhan">Video phủ</span><span>{vp.ten || tenNguon(vp.nguon)}</span>
+          <label>Kiểu</label>
+          <div className="phan-doan">
+            <button aria-pressed={vp.vua === 'phu'} onClick={() => s({ vua: 'phu' })}>Phủ kín (B-roll)</button>
+            <button aria-pressed={vp.vua === 'khung'} onClick={() => s({ vua: 'khung' })}>Khung nhỏ (PiP)</button>
+          </div>
+          <OTg nhan="Bắt đầu" gt={vp.batDau} doi={(v) => s({ batDau: Math.max(0, v) })} />
+          <OTg nhan="Từ giây nguồn" gt={vp.a} doi={(v) => s({ a: Math.max(0, Math.min(vp.b - 0.1, v)) })} />
+          <OTg nhan="Tới giây nguồn" gt={vp.b} doi={(v) => s({ b: Math.max(vp.a + 0.1, v) })} />
+          {vp.vua === 'khung' && (
+            <>
+              <Truot nhan="Cỡ" gt={vp.rong} min={0.1} max={1} buoc={0.01} hs={100} donVi="%" doi={(v, k) => s({ rong: v }, k)} khoa={`vpr-${vp.id}`} />
+              <Truot nhan="Bo góc" gt={vp.bo} min={0} max={120} buoc={2} hs={1} doi={(v, k) => s({ bo: v }, k)} khoa={`vpb-${vp.id}`} />
+              <label>Góc</label>
+              <div className="hang" style={{ gap: 4, flexWrap: 'wrap' }}>
+                <button className="nut trong nho" onClick={() => goc(0.27, 0.2)}>↖</button>
+                <button className="nut trong nho" onClick={() => goc(0.73, 0.2)}>↗</button>
+                <button className="nut trong nho" onClick={() => goc(0.27, 0.8)}>↙</button>
+                <button className="nut trong nho" onClick={() => goc(0.73, 0.8)}>↘</button>
+                <button className="nut trong nho" onClick={() => goc(0.5, 0.5)}>Giữa</button>
+              </div>
+            </>
+          )}
+          <Truot nhan="Âm lượng" gt={vp.amLuong} min={0} max={2} buoc={0.05} hs={100} donVi="%" doi={(v, k) => s({ amLuong: v }, k)} khoa={`vpa-${vp.id}`} />
+          <label>Tách phông</label>
+          <div className="hang"><CongTac bat={!!vp.khoaMau} doi={(b) => s({ khoaMau: b ? { mau: hutMauPhong(vp.id) ?? '#00ff00', nguong: 0.25, mem: 0.1 } : null })} nhan="Tách phông xanh" /><span className="goi-y">phông xanh / xanh dương</span></div>
+          {vp.khoaMau && (
+            <>
+              <label>Màu phông</label>
+              <div className="hang" style={{ gap: 6 }}>
+                <input type="color" value={vp.khoaMau.mau} onChange={(e) => s({ khoaMau: { ...vp.khoaMau!, mau: e.target.value } }, `vpm-${vp.id}`)} aria-label="Màu phông" />
+                <button className="nut trong nho" onClick={() => { const m = hutMauPhong(vp.id); if (m) s({ khoaMau: { ...vp.khoaMau!, mau: m } }); }} data-goi-y="Lấy màu ở 4 góc khung đang hiện (tua tới lúc video phủ đang chạy)">Hút màu phông</button>
+                <button className="nut trong nho" onClick={() => s({ khoaMau: { ...vp.khoaMau!, mau: '#00ff00' } })}>Xanh lá</button>
+                <button className="nut trong nho" onClick={() => s({ khoaMau: { ...vp.khoaMau!, mau: '#0047bb' } })}>Xanh dương</button>
+              </div>
+              <Truot nhan="Độ gần màu" gt={vp.khoaMau.nguong} min={0.01} max={0.5} buoc={0.01} hs={100} doi={(v, k) => s({ khoaMau: { ...vp.khoaMau!, nguong: v } }, k)} khoa={`vpn-${vp.id}`} />
+              <Truot nhan="Mềm viền" gt={vp.khoaMau.mem} min={0} max={0.5} buoc={0.01} hs={100} doi={(v, k) => s({ khoaMau: { ...vp.khoaMau!, mem: v } }, k)} khoa={`vpe-${vp.id}`} />
+            </>
+          )}
+          <span className="rong hang" style={{ gap: 6 }}>
+            <button className="nut nho" onClick={() => s({ batDau: t })}>Dời tới đầu phát</button>
+            <button className="nut trong nho" onClick={() => s({ an: !vp.an })}>{vp.an ? 'Hiện' : 'Ẩn'}</button>
+            <button className="nut nguy nho" onClick={() => { thucHien({ loai: 'xoaVideoPhu', id: vp.id }); datChon(null); }}>{Icon.xoa(12)} Xoá</button>
+          </span>
+        </div>
+        <p className="goi-y" style={{ padding: '0 12px' }}>Video phủ nằm trên video chính, dưới chữ/sticker, và cùng chịu màu toàn bài. Tiếng mặc định tắt — giọng ở rãnh chính vẫn nghe.</p>
+      </div>
+    );
+  }
   if (am) {
     const s = (thayDoi: Partial<AmPhu>, khoa: string | null = null) => thucHien({ loai: 'suaAmPhu', id: am.id, thayDoi }, khoa);
     return (

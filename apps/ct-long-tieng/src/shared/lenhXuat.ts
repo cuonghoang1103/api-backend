@@ -96,6 +96,8 @@ export interface ThamSoXuat {
   layCanh?: Array<{ i: number; raA: string; raB: string }>;
   /** Khung GL đã vẽ (mẫu tên ảnh, đánh số từ 0) phủ lên chỗ nối trước clip i. */
   chuyenGL?: Array<{ i: number; mau: string }>;
+  /** Video phủ (B-roll / PiP / phông xanh) — chồng lên hình chính trước màu toàn bài. */
+  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null }>;
 }
 
 export type XoaPhong = 'mo' | 'den' | 'trang' | 'xanh';
@@ -177,6 +179,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   const gl = t.nenSan || t.layCanh ? [] : (t.chuyenGL ?? []).filter((g) => g.i > 0 && g.i < t.clip.length);
   const iGL = new Map<number, number>();
   for (const g of gl) { args.push('-framerate', String(t.fps), '-start_number', '0', '-i', g.mau); iGL.set(g.i, iSau); iSau += 1; }
+  const vp = t.nenSan || t.layCanh ? [] : (t.videoPhu ?? []).filter((v) => v.b - v.a > 0.05);
+  const iVp0 = iSau;
+  for (const v of vp) { args.push('-ss', s3(v.a), '-t', s3(v.b - v.a), '-i', v.tep); iSau += 1; }
   const tong = bt.reduce((s, x) => s + x.dai, 0);
   const coAmRa = t.coTieng || t.amPhu.length > 0;
 
@@ -295,6 +300,32 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       nhanG = `[vgl${i}]`;
     }
     const sau = [...them, ...(t.nhip ? locNhip(t.nhip.n, t.nhip.moc, W, H, t.fps) : [])];
+    // Video phủ: B-roll phủ kín khung, hoặc khung nhỏ (PiP) có bo góc; phông xanh ⇒ chromakey.
+    vp.forEach((v, j) => {
+      const dai = v.b - v.a;
+      const chuoi: string[] = ['setpts=PTS-STARTPTS', `fps=${t.fps}`];
+      let x = '0';
+      let y = '0';
+      if (v.vua === 'phu') chuoi.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'setsar=1');
+      else {
+        const w = Math.max(2, Math.round((v.rong * W) / 2) * 2);
+        chuoi.push(`scale=${w}:-2`, 'setsar=1');
+        x = `${s3(v.x * W)}-overlay_w/2`;
+        y = `${s3(v.y * H)}-overlay_h/2`;
+      }
+      chuoi.push('format=yuva420p');
+      if (v.khoaMau) chuoi.push(`chromakey=color=0x${v.khoaMau.mau.slice(1)}:similarity=${s3(Math.max(0.01, v.khoaMau.nguong))}:blend=${s3(v.khoaMau.mem)}`);
+      if (v.vua === 'khung' && v.bo > 0) {
+        const r = Math.round((v.bo * Math.min(W, H)) / 1080);
+        const dx = `max(max(${r}-X,X-(W-1-${r})),0)`;
+        const dy = `max(max(${r}-Y,Y-(H-1-${r})),0)`;
+        chuoi.push(`geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='if(lte(${dx}*${dx}+${dy}*${dy},${r * r}),alpha(X,Y),0)'`);
+      }
+      chuoi.push(`setpts=PTS+${s3(v.batDau)}/TB`);
+      loc.push(`[${iVp0 + j}:v]${chuoi.join(',')}[vp${j}]`);
+      loc.push(`${nhanG}[vp${j}]overlay=x=${x}:y=${y}:eof_action=pass:format=auto:enable='between(t,${s3(v.batDau)},${s3(v.batDau + dai)})'[vpo${j}]`);
+      nhanG = `[vpo${j}]`;
+    });
     loc.push(`${nhanG}${sau.length ? `${sau.join(',')},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
     if (t.mau && (!laMauMacDinh(t.mau.m) || t.mau.lut)) {
       const m = t.mau.m;

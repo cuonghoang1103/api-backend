@@ -97,7 +97,7 @@ export default {
     'dk-9-5-nhieu-file': { yt: 'VOyyGX1MOU0', credit: "Docker — Docker Compose to the Rescue for Complex Projects (DockerCon 2023)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-06-nhieu-file-3f7b86f8.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Chương 10 — Compose trong đời thật ── */
-    'dk-10-0-slides': { yt: 'YMBT1NguJJw', credit: "Anton Putra — Docker Compose Tutorial for Beginners (Networks - Volumes - Secrets - Postgres - Letsencrypt)" },
+    'dk-10-0-slides': { yt: 'YMBT1NguJJw', credit: "Anton Putra — Docker Compose Tutorial for Beginners (Networks - Volumes - Secrets - Postgres - Letsencrypt)", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-01-slide-chuong-10-b4aa9e3a.mp4' }, defaultVideoTrack: 'VI'},
     'dk-10-1-ban-ve': { yt: 'SXwC9fSwct8', credit: "TechWorld with Nana — Ultimate Docker Compose Tutorial", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-02-ban-ve-ab88111e.mp4' }, defaultVideoTrack: 'VI'},
     'dk-10-2-tang-du-lieu': { yt: 'aetqo2nkQcA', credit: "Ben Awad — Docker Compose Node.js, Redis, and PostgreSQL", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-03-tang-du-lieu-1827cb3a.mp4' }, defaultVideoTrack: 'VI'},
     'dk-10-3-api-migration': { yt: 'OzU3rh0ROt8', credit: "OpenJS Foundation — Master Production-grade Best Practices to Build your Node.js Docker Images - Liran Tal, Snyk", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-04-api-migration-b3150f03.mp4' }, defaultVideoTrack: 'VI'},

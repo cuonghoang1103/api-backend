@@ -149,6 +149,7 @@ export default {
     'lnx-16-2-deploy-script': { yt: 'BiuQ-sVbWGU', credit: "Web Dev Cody — How do software systems achieve zero downtime on new deploys?", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-03-deploy-script-7018caf6.mp4' }, defaultVideoTrack: 'VI'},
     'lnx-16-3-tu-dong-hoa-giam-sat': { yt: 'n6BuUgkZ5T0', credit: "Learn Linux TV — Automate Your Tasks with systemd Timers: A Step-by-Step Guide", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-04-tu-dong-hoa-giam-sat-ac45438a.mp4' }, defaultVideoTrack: 'VI'},
     'lnx-16-4-su-co-tuan-dau': { yt: '9YFjQdkz9iM', credit: "DevLinux — How to Find Logs and Troubleshoot Common Problems on a Linux Server", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-05-su-co-tuan-dau-b865245d.mp4' }, defaultVideoTrack: 'VI'},
-    'lnx-17-2-bang-tra-nhanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc-tra-cuu/17-02-bang-tra-nhanh-eaf74c9a.mp4' }, defaultVideoTrack: 'VI' },
+    'lnx-17-2-bang-tra-nhanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc-tra-cuu/17-02-bang-tra-nhanh-eaf74c9a.mp4' }, defaultVideoTrack: 'VI'},
+    'lnx-17-3-hoc-lenh-moi-5-phut': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc/17-03-hoc-lenh-moi-5-phut-2096a804.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

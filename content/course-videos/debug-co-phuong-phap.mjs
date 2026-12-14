@@ -69,6 +69,7 @@ export default {
     'dbg-7-3-cham': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-03-cham-a29b37e0.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-10-2-log-de-debug': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/10-production/10-02-log-de-debug-781a1fc2.mp4' }, defaultVideoTrack: 'VI'},
     'dbg-12-1-de-bai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/12-du-an-cuoi/12-01-de-bai-2d19b0d2.mp4' }, defaultVideoTrack: 'VI'},
-    'dbg-9-2-moi-truong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-02-moi-truong-be501edb.mp4' }, defaultVideoTrack: 'VI' },
+    'dbg-9-2-moi-truong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/09-hom-qua-con-chay/09-02-moi-truong-be501edb.mp4' }, defaultVideoTrack: 'VI'},
+    'dbg-7-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/debug-co-phuong-phap/07-co-so-du-lieu/07-05-lab-d8bcadec.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

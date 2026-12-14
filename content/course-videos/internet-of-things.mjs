@@ -28,7 +28,7 @@ export default {
     "iot102-timer-interrupt": { yt: "2kr5A350H7E", credit: "SparkFun Electronics — Level Up Your Arduino Code: Timer Interrupts", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/08-ngat-dinh-thoi/08-03-ngat-dinh-thoi-03a9346e.mp4' }, defaultVideoTrack: 'VI'},
     "iot102-eeprom": { yt: "ShqvATqXA7g", credit: "DroneBot Workshop — Using EEPROM with Arduino - Internal & External", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/09-eeprom/09-01-eeprom-1c85e1bb.mp4' }, defaultVideoTrack: 'VI'},
     "iot102-bao-mat-phong-ve": { yt: "7zWVxrjjIpE", credit: "IBM Technology — Securing Your IoT Devices", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/10-bao-mat-iot/10-02-bao-mat-phong-ve-609d0402.mp4' }, defaultVideoTrack: 'VI'},
-    "iot102-nang-cao": { yt: "xPlN_Tk3VLQ", credit: "DroneBot Workshop — Introduction to ESP32 - Getting Started" },
+    "iot102-nang-cao": { yt: "xPlN_Tk3VLQ", credit: "DroneBot Workshop — Introduction to ESP32 - Getting Started", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/12-nang-cao/12-01-di-tiep-ve-dau-0d999f08.mp4' }, defaultVideoTrack: 'VI'},
     "iot102-flm-b001": { yt: "7FfeYocueH4", credit: "Simplilearn — IoT Crash Course | IoT Course | Internet Of Things | Internet Of Things Full Course | Simplilearn" },
     "iot102-flm-b002": { yt: "qlYYptyx54Q", credit: "Alex in Flatland — How to run an Arduino ATmega328P on a Breadboard and How to Program it using a USB to Serial Adapter" },
     "iot102-flm-b004": { yt: "Fj02iTrWUx0", credit: "Great Learning — Internet Of Things (IoT) In 10 Minutes | What Is IoT And How It Works | Great Learning" },
@@ -49,5 +49,6 @@ export default {
     'iot102-do-an-lap-ke-hoach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-01-do-an-lap-ke-hoach-b2c48413.mp4' }, defaultVideoTrack: 'VI'},
     'iot102-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-03-bo-cong-cu-ide-tinkercad-fritzing-c0508dd6.mp4' }, defaultVideoTrack: 'VI'},
     'iot102-atmega328': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-02-ben-trong-atmega328-506e7356.mp4' }, defaultVideoTrack: 'VI'},
+    'iot102-do-an-bao-ve': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-03-do-an-bao-ve-375c5ce3.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

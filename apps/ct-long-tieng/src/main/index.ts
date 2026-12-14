@@ -26,6 +26,7 @@ import { anhNhoCua, thuMucAnhNho } from './doVideo';
 import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
 import { docPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
 import * as dung from './trinhDung';
+import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { timFfmpeg } from './ytdlp';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
@@ -356,6 +357,17 @@ function dangKyIpc(): void {
   xuLy(KENH.xuatKhung, (ph: unknown, i: unknown, png: unknown) => dung.xuatKhung(ph, i, png));
   xuLy(KENH.xuatChay, (ph: unknown, ds: unknown) => dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => cuaSo?.webContents.send(KENH.xuatTienDo, t)));
   xuLy(KENH.xuatHuy, (ph: unknown) => dung.xuatHuy(ph));
+  let henBaoTuLieu: NodeJS.Timeout | null = null;
+  const baoTuLieu = () => {
+    if (henBaoTuLieu) return;
+    henBaoTuLieu = setTimeout(() => { henBaoTuLieu = null; cuaSo?.webContents.send(KENH.tuLieuDoi); }, 300);
+  };
+  xuLy(KENH.tuLieu, async (id: unknown, ban: unknown) => {
+    const m = kiemMucId(id);
+    const p = m ? await tepVideoCua(hang.thuMucKetQua, m, ban === 'viGoc' ? 'viGoc' : 'vi') ?? await tepVideoCua(hang.thuMucKetQua, m, ban === 'viGoc' ? 'vi' : 'viGoc') : null;
+    if (!p) return { canProxy: false, proxy: null, tienDoProxy: null, songAm: null, daiAnh: null };
+    return layTuLieu(p, baoTuLieu);
+  });
 
   xuLy(KENH.luuCaiDat, (p: unknown) => boc(async () => {
     const vao = (typeof p === 'object' && p !== null ? p : {}) as Record<string, unknown>;
@@ -419,7 +431,7 @@ void app.whenReady().then(async () => {
     const bai = nhacDaBiet.get(id);
     if (!bai?.nghiThu) return new Response('Not found', { status: 404 });
     return api.layNgheThu(bai.nghiThu, range);
-  }, thuMucAnhNho);
+  }, thuMucAnhNho, thuMucTuLieu);
 
   const thuMucMacDinh = MOCK ? path.join(app.getPath('temp'), 'ctlt-mock-videos') : undefined;
   caiDat = docCaiDat(thuMucMacDinh);

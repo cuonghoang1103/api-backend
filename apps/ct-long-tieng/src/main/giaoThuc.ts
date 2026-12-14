@@ -91,6 +91,7 @@ export function phucVuMedia(
   layGoc: () => string,
   ngheThu: (id: string, range: string | null) => Promise<Response>,
   thuMucAnhNho: () => string,
+  thuMucTuLieu: () => string,
 ): void {
   protocol.handle(SCHEME_MEDIA, async (req) => {
     const u = new URL(req.url);
@@ -105,6 +106,12 @@ export function phucVuMedia(
       const ten = decodeURIComponent(u.pathname.replace(/^\/+/, ''));
       if (!/^[a-f0-9]{40}\.jpg$/.test(ten)) return new Response('Bad request', { status: 400 });
       return traTep(path.join(thuMucAnhNho(), ten), req.headers.get('range'), { 'Cache-Control': 'max-age=31536000, immutable' });
+    }
+    if (u.host === 'tu-lieu') {
+      // Proxy / dải ảnh do main tạo (tên = sha1 hex + đuôi cố định), chỉ trong thư mục tư liệu.
+      const ten = decodeURIComponent(u.pathname.replace(/^\/+/, ''));
+      if (!/^[a-f0-9]{40}\.(proxy\.mp4|dai\.jpg)$/.test(ten)) return new Response('Bad request', { status: 400 });
+      return traTep(path.join(thuMucTuLieu(), ten), req.headers.get('range'), { 'Cache-Control': 'max-age=31536000, immutable' });
     }
     if (u.host !== 'thu-vien') return new Response('Not found', { status: 404 });
     const phan = u.pathname.split('/').filter(Boolean).map((s) => decodeURIComponent(s));

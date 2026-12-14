@@ -114,13 +114,16 @@ export function docTienDo(dong: string): number | null {
   return m ? Number(m[1]) / 1e6 : null;
 }
 
-/** Đọc thời lượng + kích thước từ stderr của `ffmpeg -i <tệp>`. */
-export function docDacTinh(stderr: string): { thoiLuong: number | null; rong: number | null; cao: number | null } {
+/** Đọc thời lượng, kích thước, codec hình, có luồng tiếng không — từ stderr của `ffmpeg -i <tệp>`. */
+export function docDacTinh(stderr: string): { thoiLuong: number | null; rong: number | null; cao: number | null; codec: string | null; coAm: boolean } {
   const d = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(stderr);
   const k = /Stream #\d+:\d+[^\n]*Video:[^\n]*?\b(\d{2,5})x(\d{2,5})\b/.exec(stderr);
+  const c = /Stream #\d+:\d+[^\n]*Video:\s*([a-z0-9_]+)/i.exec(stderr);
   return {
     thoiLuong: d ? Number(d[1]) * 3600 + Number(d[2]) * 60 + Number(d[3]) : null,
     rong: k ? Number(k[1]) : null,
     cao: k ? Number(k[2]) : null,
+    codec: c ? c[1].toLowerCase() : null,
+    coAm: /Stream #\d+:\d+[^\n]*Audio:/.test(stderr),
   };
 }

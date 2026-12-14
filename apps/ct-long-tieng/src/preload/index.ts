@@ -72,6 +72,12 @@ const api: CtltApi = {
   xuatKhung: (ph, i, png) => goi(KENH.xuatKhung, ph, i, png),
   xuatChay: (ph, ds) => goi(KENH.xuatChay, ph, ds),
   xuatHuy: (ph) => goi(KENH.xuatHuy, ph),
+  tuLieu: (id, ban) => goi(KENH.tuLieu, id, ban),
+  onTuLieuDoi: (cb) => {
+    const f = () => cb();
+    ipcRenderer.on(KENH.tuLieuDoi, f);
+    return () => { ipcRenderer.removeListener(KENH.tuLieuDoi, f); };
+  },
   onTienDoXuat: (cb) => {
     const f = (_e: unknown, t: TienDoXuat) => cb(t);
     ipcRenderer.on(KENH.xuatTienDo, f);

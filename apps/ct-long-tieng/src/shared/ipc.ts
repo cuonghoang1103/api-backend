@@ -56,6 +56,8 @@ export const KENH = {
   xuatChay: 'ctlt:xuat-chay',
   xuatHuy: 'ctlt:xuat-huy',
   xuatTienDo: 'ctlt:xuat-tien-do',
+  tuLieu: 'ctlt:tu-lieu',
+  tuLieuDoi: 'ctlt:tu-lieu-doi',
 } as const;
 
 export interface TuyChonViec {
@@ -169,6 +171,19 @@ export interface TienDoXuat {
   loi?: string;
 }
 
+/** Tư liệu xem trước của một tệp video (tạo nền, xem `main/tuLieu.ts`). */
+export interface TuLieu {
+  /** Nguồn nặng (4K / HEVC…) ⇒ nên xem trước bằng proxy. */
+  canProxy: boolean;
+  /** URL proxy 720p khi đã có. */
+  proxy: string | null;
+  /** Đang tạo proxy: 0..99. */
+  tienDoProxy: number | null;
+  /** Đỉnh biên độ 0..255 (base64), `tocDo` mẫu/giây. */
+  songAm: { tocDo: number; du: string } | null;
+  daiAnh: { url: string; soAnh: number; cot: number; hang: number; rongO: number; caoO: number; buoc: number } | null;
+}
+
 export interface KetQuaThaoTac {
   ok: boolean;
   loi?: string;
@@ -225,6 +240,9 @@ export interface CtltApi {
   xuatChay(phien: string, doan: Array<{ k: number; dai: number }>): Promise<KetQuaThaoTac>;
   xuatHuy(phien: string): Promise<void>;
   onTienDoXuat(cb: (t: TienDoXuat) => void): () => void;
+  /** Proxy / sóng âm / dải ảnh của bản video `ban` của mục; thiếu thì main tạo nền rồi báo `onTuLieuDoi`. */
+  tuLieu(mucId: string, ban: 'vi' | 'viGoc'): Promise<TuLieu>;
+  onTuLieuDoi(cb: () => void): () => void;
 }
 
 // ── Bộ kiểm đầu vào (main dùng) ───────────────────────────────────────────────

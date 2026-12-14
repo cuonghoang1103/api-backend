@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng 0.2.0 (chưa phát hành): mở trình phát/trình dựng với dự án cũ ⇒ màn hình đen trắng trơn
+- **Triệu chứng:** sau khi thêm trường `doanCon` vào mô hình dự án, mở video đã có `du-an-chinh-sua.json` cũ ⇒ cả cửa sổ trắng/đen trơn, `#goc` rỗng; CDP bắt `TypeError: Cannot read properties of undefined (reading 'length')`.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/TrinhPhat.tsx` và `dung/TrinhDung.tsx` dùng thẳng `r.duAn` từ IPC (`duAn.doanCon.length`) mà không qua `chuanHoaDuAn` — tệp ghi trước khi có trường mới thiếu mảng đó.
+- **Cách sửa:** renderer luôn `chuanHoaDuAn(r.duAn)` khi nạp (trường mới có mặc định); trình dựng mở ở `catDau` thay vì giây 0. Commit 82ce846e6.
+- **Ảnh hưởng:** chỉ bản dựng thử trên máy (chưa phát hành); bắt được khi kiểm màn xem nguồn qua CDP.
+- **Bài học:** thêm trường vào một tệp JSON đã nằm trên đĩa người dùng ⇒ MỌI chỗ đọc phải đi qua hàm chuẩn hoá; lỗi render React không có error boundary là "màn hình trơn không lỗi", phải nghe `Runtime.exceptionThrown` mới thấy.
+
 ### 14/12/2026 — App CT Lồng Tiếng: trình phát không tua được — kéo thanh tiến trình / ±10 s / đổi giọng đều bật về 0:00
 - **Triệu chứng:** trong trình phát, kéo thanh tiến trình, bấm ±10 s, phím ←/→ hay đổi "Chỉ giọng Việt ↔ Giữ giọng gốc" (cần đặt lại vị trí) đều không có tác dụng — video quay về 0:00. Đo trên bản cài qua CDP: `video.seekable` = `[0, 0]`, đặt `currentTime = 60` ⇒ đọc lại `0`.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/main/giaoThuc.ts:70` (cũ) phục vụ `ctlt-media://` bằng `net.fetch(file://…, { headers: req.headers })`. Đo bằng Electron 33.4.11: với `Range: bytes=1000-1999` nó trả đúng 1000 byte nhưng **status 200**, KHÔNG có `Content-Range` / `Content-Length` / `Accept-Ranges` ⇒ Chromium coi nguồn là luồng không tua được. (Chú thích cũ trong tệp còn khẳng định "đi qua net.fetch nên TUA được".)

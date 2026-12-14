@@ -19,7 +19,9 @@ export default {
     "mma301-4-2-notifications": { yt: "cziFOUtXxrQ", credit: "notJust․dev — Expo Push Notifications in React Native (tutorial for beginners) | DEVember Day 14", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/04-luu-tru-thong-bao/04-02-push-notification-aa81fb20.mp4' }, defaultVideoTrack: 'VI'},
     "mma301-5-1-gemini-ai": { yt: "DT9LeR5wvhM", credit: "Omar Magdy — React Native Gemini live API project", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/05-gemini-debug-phat-hanh/05-01-gemini-ai-dcdbb7a0.mp4' }, defaultVideoTrack: 'VI'},
     "mma301-5-2-debug-publish": { yt: "7E6zsRpfT4U", credit: "Expo — Introducing Build and Submit for EAS", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/05-gemini-debug-phat-hanh/05-02-debug-phat-hanh-24b7f3f7.mp4' }, defaultVideoTrack: 'VI'},
-    "mma301-7-1-performance": { yt: "869Bs2YFtTA", credit: "Callstack — {Webinar} How to optimize React Native app performance?" },
+    "mma301-7-1-performance": { yt: "869Bs2YFtTA", credit: "Callstack — {Webinar} How to optimize React Native app performance?", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/07-nang-cao/07-01-hieu-nang-kien-truc-a1e894df.mp4' }, defaultVideoTrack: 'VI'},
     "mma301-7-2-offline-security": { yt: "b7TtH57Nlic", credit: "React Conferences by GitNation — Offline-first in React Native: How to build great offline apps - Josh Warwick" },
+    'mma301-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-clo-4313c2a3.mp4' }, defaultVideoTrack: 'VI' },
+    'mma301-ngan-hang-de-tai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-05-ngan-hang-de-tai-aa4a9470.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

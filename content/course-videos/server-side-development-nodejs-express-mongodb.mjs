@@ -47,5 +47,6 @@ export default {
     'sdn302-goc-13-cors': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G13-cors-ba8c09f7.mp4' }, defaultVideoTrack: 'VI'},
     'sdn302-goc-15-16-baas': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/06-tich-hop-react-trien-khai/G15-16-baas-tron-18cca740.mp4' }, defaultVideoTrack: 'VI'},
     'sdn302-goc-17-19-nestjs-hono': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/08-nestjs-hono-production/G17-19-nest-tron-70c62bca.mp4' }, defaultVideoTrack: 'VI'},
+    'sdn302-final-exam-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/09-cac-bai-thi/09-01-practical-exam-c59064d8.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

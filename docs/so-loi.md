@@ -2171,3 +2171,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** bỏ hẳn cột "Lesson" (19 ô) khỏi 3 bảng — commit 86ef03886.
 - **Ảnh hưởng:** chỉ hiển thị (3 bảng lộ trình JPD113), không mất nội dung.
 - **Bài học:** ô bảng/khối sách-học không phải markdown đầy đủ — chỉ dùng `**`/`==`/`~~`; không đưa mã id nội bộ ra giao diện người học. Soát bằng ảnh chụp trang thật, không chỉ tsc.
+
+### 14/12/2026 — Cổng video: 23 tập k8s/jgc kẹt "chụp ✗" vì THIẾU ảnh slide, bị Gemini "sửa tràn" oan (thu nhỏ chữ) + đường hầm VOICEVOX chết 2 ngày
+- **Triệu chứng:** `cong-agl.log` báo `EncodingError: The source image cannot be decoded … public/bai/<id>/slides/001.webp` cho jgc-0/1/4/5-x và k8s-6/7/8-x; `kiem-gio.sh` tự xếp các tập này vào `sua-tran` ⇒ Gemini giảm `co`/`fontSize` (22→19, 20→17) trong 17 `canh.tsx` dù chẳng có dòng nào tràn. Riêng `vv-ham.log` báo "hầm rơi" 3 lần/phút từ 12/12 07:31 (`No user exists for uid 501`).
+- **Nguyên nhân:** slide deck của các tập k8s chương 6–8 và jgc chưa từng được render ra `video-bai-giang/public/bai/<id>/slides` trên Mac (chỉ k8s 0–4 có, trên linux-nha); `kiem-gio.sh:19` coi MỌI lỗi "chụp:" là tràn; `sua-tran/chay.sh` không phân biệt lỗi môi trường. Vòng `vv-ham.sh` mất ngữ cảnh người dùng (ssh không tra được uid) nên không bao giờ tự lành.
+- **Cách sửa:** render deck bằng `scratchpad/tst/dung-slide-k8s.sh` / `dung-slide-jgc.sh` (bản của `dung-slide.sh` ghi toạ độ vào `khung/k8s|jgc/toado`); khôi phục 17 `canh.tsx` từ `sua-tran/lam/<id>.canh.truoc` (bản Gemini cất `*.canh.gemini-1412`); `kiem-gio.sh` + `sua-tran/chay.sh` bỏ qua lỗi "cannot be decoded / Error loading image" và in `⚠ thiếu slide`; dừng + bật lại `vv-ham.sh` (VOICEVOX 0.26.2 trả lời lại).
+- **Ảnh hưởng:** 23 tập chậm lên hàng giọng ~1 ngày; tốn ~20 lượt Gemini; giọng Nhật VOICEVOX qua Mac không dùng được 12–14/12. Không tập nào đã render mang chữ bị thu nhỏ.
+- **Bài học:** máy tự sửa phải phân loại lỗi (môi trường ≠ nội dung) trước khi giao AI sửa — giao sai loại là AI "sửa" thứ không hỏng. Vòng tự nối lại phải có ngưỡng báo động (cùng một lỗi lặp > N lần ⇒ ⚠ trong kiểm hằng giờ), không ghi log im lặng mãi.

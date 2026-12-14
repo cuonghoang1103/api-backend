@@ -244,7 +244,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const tuaRef = useRef(tua);
   tuaRef.current = tua;
   useEffect(() => {
-    (window as unknown as Record<string, unknown>).__ctltDung = { thucHien, duAn: () => lsRef.current?.hienTai, hoanTac: hoanTacF, lamLai: lamLaiF, tua: (T: number) => tuaRef.current(T) };
+    (window as unknown as Record<string, unknown>).__ctltDung = { thucHien, duAn: () => lsRef.current?.hienTai, hoanTac: hoanTacF, lamLai: lamLaiF, tua: (T: number) => tuaRef.current(T), dauClip: () => (lsRef.current ? batDauClip(lsRef.current.hienTai.chuoi) : []), tong: () => (lsRef.current ? tongDaiChuoi(lsRef.current.hienTai.chuoi) : 0) };
     return () => { delete (window as unknown as Record<string, unknown>).__ctltDung; };
   }, [thucHien, hoanTacF, lamLaiF]);
   // Chuỗi đổi (cắt, xoá, chèn) ⇒ đặt lại đúng clip cho mốc t hiện tại.

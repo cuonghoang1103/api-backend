@@ -7,12 +7,12 @@
 
 export type LoaiKho =
   | 'chuyen-canh' | 'mau' | 'hieu-ung-am-thanh' | 'nhac-nen' | 'sticker-dong' | 'sticker' | 'khung' | 'lop-phu' | 'font'
-  | 'lottie' | 'mo-hinh-3d' | 'preset-motion' | 'mau-du-an';
+  | 'lottie' | 'mo-hinh-3d' | 'preset-motion' | 'mau-du-an' | 'anh-stock';
 
-export const LOAI_KHO: readonly LoaiKho[] = ['chuyen-canh', 'mau', 'hieu-ung-am-thanh', 'nhac-nen', 'sticker-dong', 'sticker', 'khung', 'lop-phu', 'font', 'lottie', 'mo-hinh-3d', 'preset-motion', 'mau-du-an'];
+export const LOAI_KHO: readonly LoaiKho[] = ['chuyen-canh', 'mau', 'hieu-ung-am-thanh', 'nhac-nen', 'sticker-dong', 'sticker', 'khung', 'lop-phu', 'font', 'lottie', 'mo-hinh-3d', 'preset-motion', 'mau-du-an', 'anh-stock'];
 
 /** Đuôi tệp chính bắt buộc của từng loại mới (sai đuôi ⇒ bỏ mục: .lottie zip, .gltf rời… app chưa đọc). */
-const DUOI_BAT_BUOC: Partial<Record<LoaiKho, RegExp>> = { lottie: /\.json$/i, 'mo-hinh-3d': /\.glb$/i, 'preset-motion': /\.json$/i, 'mau-du-an': /\.json$/i };
+const DUOI_BAT_BUOC: Partial<Record<LoaiKho, RegExp>> = { lottie: /\.json$/i, 'mo-hinh-3d': /\.glb$/i, 'preset-motion': /\.json$/i, 'mau-du-an': /\.json$/i, 'anh-stock': /\.(jpe?g|png|webp)$/i };
 
 export interface MucKho {
   id: string;
@@ -138,7 +138,7 @@ export function tepAnhCua(m: MucKho): string | null {
 export function anhXemCua(m: MucKho): string | null {
   if (m.xemTruoc?.anh) return m.xemTruoc.anh;
   if (m.xemTruoc?.canh) return m.xemTruoc.canh;
-  if (m.loai === 'sticker' || m.loai === 'sticker-dong' || m.loai === 'khung') return tepAnhCua(m);
+  if (m.loai === 'sticker' || m.loai === 'sticker-dong' || m.loai === 'khung' || m.loai === 'anh-stock') return tepAnhCua(m);
   return null;
 }
 

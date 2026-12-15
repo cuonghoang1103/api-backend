@@ -2578,3 +2578,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `vatCanDuoi()` gom lớp khác ở dải dưới (mép trên ≥ 0,62, bỏ lớp phủ toàn khung) ⇒ câu trùng ≥ 0,3 s với chúng được đẩy lên trên mép vật cản; chạm nhau một khắc thì giữ chỗ (lần thử đầu đẩy câu 1 lên đè thẻ intro). Test mới trong `songNgu.test.ts`; khung xuất thật 1,5 s / 5 s / 14,8 s sạch.
 - **Ảnh hưởng:** chỉ tính năng mới I5 (chưa phát hành).
 - **Bài học:** lớp tự dựng phải nhìn timeline đã có của tính năng khác (brand, sticker…) — test riêng từng tính năng không thấy; xuất thật một video có ĐỦ thứ bật rồi xem khung hình.
+
+### 15/12/2026 — CT Lồng Tiếng (J1 multicam): commit của phiên khác cuốn nhầm tệp đang stage + 2 dòng của K1 làm HEAD không biên dịch
+- **Triệu chứng:** commit `63979cd7c` (course-videos, phiên khác) mang theo 5 tệp UI multicam mình đang để trong index; trong `TrinhDung.tsx` có cả `import { LookXem }` + `<LookXem …/>` của K1, mà `LookXem.tsx` chưa commit ⇒ HEAD báo lỗi typecheck.
+- **Nguyên nhân:** index là CHUNG cho mọi phiên; mình stage bằng `git diff -U1` lọc hunk theo từ khoá (`/tmp/j1-stage.py`) — hunk `apps/ct-long-tieng/src/renderer/dung/TrinhDung.tsx` (vùng import + KhungXem) gộp dòng K1 sát dòng multicam nên lọt vào blob; tệp nằm trong staging vài phút, phiên khác `git commit` đúng lúc đó.
+- **Cách sửa:** `18195d65c` gỡ 2 dòng LookXem khỏi HEAD (cây làm việc giữ nguyên cho K1), commit phần UI còn lại chồng lên; kiểm typecheck + vitest trên worktree sạch ở HEAD.
+- **Ảnh hưởng:** HEAD `main` cục bộ không biên dịch được trong khoảng giữa hai commit; chưa push, chưa phát hành.
+- **Bài học:** stage và commit trong CÙNG một lệnh, kiểm `git diff --cached --name-only` ngay trước; hunk có dòng không khớp từ khoá ⇒ dùng cặp thay thế trên HEAD (`stage_mine.py`), không áp nguyên hunk; kiểm blob bằng cây dựng từ index, không bằng cây làm việc.

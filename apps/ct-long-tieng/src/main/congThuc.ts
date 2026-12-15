@@ -33,9 +33,13 @@ export async function ghiCongThuc(v: unknown): Promise<CongThucCuaToi[]> {
   return ds;
 }
 
-export async function xuatCongThuc(cuaSo: BrowserWindow | null): Promise<{ ok: boolean; tep?: string; loi?: string; so?: number }> {
+export async function xuatCongThuc(cuaSo: BrowserWindow | null, duongDan?: string): Promise<{ ok: boolean; tep?: string; loi?: string; so?: number }> {
   const { ds } = await docCongThuc();
   if (!ds.length) return { ok: false, loi: 'Chưa có công thức nào để xuất.' };
+  if (duongDan) {
+    await ghiNguyenTu(duongDan, `${JSON.stringify(taoGoiCongThuc(ds), null, 2)}\n`);
+    return { ok: true, tep: duongDan, so: ds.length };
+  }
   const tuyChon = { title: 'Xuất công thức', defaultPath: path.join(app.getPath('documents'), 'cong-thuc-ct-studio.json'), filters: [{ name: 'JSON', extensions: ['json'] }] };
   const r = cuaSo ? await dialog.showSaveDialog(cuaSo, tuyChon) : await dialog.showSaveDialog(tuyChon);
   if (r.canceled || !r.filePath) return { ok: false };

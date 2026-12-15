@@ -33,6 +33,7 @@ const TEN_CONG_CU: Record<string, string> = {
   danh_sach_video: 'Xem thư viện', doc_loi_video: 'Nghe lời nói', tao_phu_de: 'Chép lời (Whisper)', xem_khung: 'Nhìn khung hình',
   cat_khoang_lang: 'Cắt khoảng lặng', cat_tu_dem: 'Cắt từ đệm', mo_xuat: 'Mở hộp xuất',
   chuan_bi_nguon: 'Chuẩn bị nguồn (nhập + chép lời)', de_xuat_dung: 'Bản đề xuất', dung_theo_de_xuat: 'Dựng theo đề xuất', hook_ab: 'Hook 3 giây đầu', cho_xuat_xong: 'Đợi xuất xong',
+  danh_sach_cong_thuc: 'Xem công thức', chay_cong_thuc: 'Chạy công thức',
 };
 
 /** Chế độ: sửa theo lời (mặc định) · lên ý tưởng (kịch bản/hook/shot list, không sửa) · dựng nháp trọn từ một câu. */

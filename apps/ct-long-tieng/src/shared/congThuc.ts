@@ -169,7 +169,18 @@ export function tomTatKetQua(kq: { ketQua?: unknown; loi?: string }): string {
     const o = x as Record<string, unknown>;
     for (const k of ['tomTat', 'bao', 'thongBao', 'ketQua', 'goiY']) if (typeof o[k] === 'string') return (o[k] as string).slice(0, 200);
     if (Array.isArray(o.loi)) return `${o.loi.length} lỗi`;
-    return JSON.stringify(x).slice(0, 160);
+    // Gọn cho người đọc: trường đơn ở cấp 1, rồi trường đơn của đối tượng con (vd cauHinh: khuOn manh, eq giang-bai).
+    const don = (v: unknown): string | null => (typeof v === 'boolean' ? (v ? 'có' : 'không') : typeof v === 'number' ? String(Math.round(v * 100) / 100) : typeof v === 'string' && v.length <= 40 ? v : null);
+    const phan: string[] = [];
+    for (const [k, v] of Object.entries(o)) {
+      const d = don(v);
+      if (d !== null) phan.push(`${k} ${d}`);
+      else if (v && typeof v === 'object' && !Array.isArray(v)) {
+        const con = Object.entries(v as Record<string, unknown>).map(([k2, v2]) => [k2, don(v2)] as const).filter(([, d2]) => d2 !== null && d2 !== 'không').map(([k2, d2]) => `${k2} ${d2}`);
+        if (con.length) phan.push(`${k}: ${con.join(', ')}`);
+      }
+    }
+    return (phan.join(' · ') || JSON.stringify(x)).slice(0, 200);
   }
   return 'xong';
 }

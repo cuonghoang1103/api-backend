@@ -88,7 +88,16 @@ async function doNhanh(p: string): Promise<DoTieng> {
   return { lufs: to.lufs, dinhDb: to.dinhDb, nenDb: e50.length ? Math.round(e50[Math.floor(e50.length * 0.1)] * 10) / 10 : null, rt60: uocLuongRt60(baoDb(pcm, SR, HOP, 0.02), HOP) };
 }
 
-let capCu: string[] = [];
+/** Sổ tên tệp nghe thử đã tạo (sống qua lần mở app) — chỉ xoá đúng tệp của mình, KHÔNG quét `*.giong.m4a` (trùng đuôi với tệp tách giọng demucs). */
+const SO_NGHE = '.lam-sach-nghe.json';
+async function donNgheCu(thu: string, giu: string[]): Promise<void> {
+  let cu: unknown = [];
+  try { cu = JSON.parse(await fsp.readFile(path.join(thu, SO_NGHE), 'utf8')); } catch { /* chưa có */ }
+  for (const t of Array.isArray(cu) ? cu : []) {
+    if (typeof t === 'string' && /^[a-f0-9]{40}\.giong\.m4a$/.test(t) && !giu.includes(t)) await fsp.rm(path.join(thu, t), { force: true });
+  }
+  await fsp.writeFile(path.join(thu, SO_NGHE), JSON.stringify(giu));
+}
 const urlTuLieu = (ten: string) => `ctlt-media://tu-lieu/${ten}`;
 
 /**
@@ -113,9 +122,8 @@ export async function ngheThuLamSach(p: string, a: number, b: number, cauHinh: u
   const r = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(tu), '-t', String(dai), '-i', p, '-vn',
     '-filter_complex', `[0:a]aresample=48000,aformat=channel_layouts=stereo,volume=${vol},asplit=2[g][s];[s]${chuoi}[o]`,
     '-map', '[g]', '-c:a', 'aac', '-b:a', '192k', tGoc, '-map', '[o]', '-c:a', 'aac', '-b:a', '192k', tSach], 180_000);
-  if (r.ma !== 0) return { ok: false, loi: `ffmpeg lỗi khi làm sạch: ${r.loi.trim().split('\n').slice(-2).join(' | ')}` };
-  for (const cu of capCu) void fsp.rm(cu, { force: true });
-  capCu = [tGoc, tSach];
+  if (r.ma !== 0) { await Promise.all([tGoc, tSach].map((t) => fsp.rm(t, { force: true }))); return { ok: false, loi: `ffmpeg lỗi khi làm sạch: ${r.loi.trim().split('\n').slice(-2).join(' | ')}` }; }
+  await donNgheCu(thu, [path.basename(tGoc), path.basename(tSach)]).catch(() => undefined);
   try {
     const [doGoc, doSach] = await Promise.all([doNhanh(tGoc), doNhanh(tSach)]);
     return { ok: true, goc: urlTuLieu(path.basename(tGoc)), sach: urlTuLieu(path.basename(tSach)), doGoc, doSach, a: tu, b: tu + dai, chuoi };

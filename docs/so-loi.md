@@ -2529,3 +2529,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** mọi tệp xuất của bảng Học tiếng Anh vào thư mục con `Học tiếng Anh/` (ghi `.part` rồi đổi tên); thẻ Anki chỉ tô đậm phần chữ, không tô dấu câu (commit I5 bảng Học tiếng Anh). Kiểm lại: TSV đủ 6 cột, `.en.srt` vẫn là nguồn.
 - **Ảnh hưởng:** chỉ tính năng mới I5 (chưa commit, chưa phát hành).
 - **Bài học:** trước khi ghi tệp "phụ" cạnh video, soát luật nhận vai tệp của thư viện (`banDoTep`) — một đuôi quen (`.srt`) ở gốc mục là đầu vào của công cụ khác. Test đơn vị không bắt được; phải chạy chuỗi xuất ⇒ đọc lại trên app thật.
+
+### 15/12/2026 — CT Lồng Tiếng: "Làm sạch tiếng thu" (I3) nén cả bài tụt 7 dB + tệp nghe thử A/B mồ côi sau khi mở lại app
+- **Triệu chứng:** (1) bật đủ bước (khử ồn + khử vang + nén) ⇒ bản nghe thử −35,6 LUFS trong khi gốc −22,5 (tắt khử vang thì −19,8); (2) mỗi lần mở lại app, hai tệp `<sha1>.giong.m4a` của lượt nghe thử trước nằm lại trong `tu-lieu/`.
+- **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/lamSachThu.ts › chuoiLamSach` đặt `speechnorm t=…:c=…` — speechnorm NÉN mọi nửa chu kỳ có đỉnh dưới `t`, mà sau cổng phổ (afftfilt) tín hiệu có rất nhiều nửa chu kỳ nhỏ ⇒ cả bài bị kéo xuống; (2) `src/main/lamSachThu.ts` chỉ nhớ cặp tệp cũ trong biến RAM.
+- **Cách sửa:** (1) bỏ `t`/`c` khỏi speechnorm (đo lại: −18,1 LUFS, nền im −77,9 dBFS) — commit 0e7b0e90f; (2) sổ `tu-lieu/.lam-sach-nghe.json` ghi đúng tên tệp nghe thử của mình, lượt sau xoá theo sổ — KHÔNG quét `*.giong.m4a` vì trùng đuôi tệp tách giọng demucs (commit I3 dọn tệp nghe thử).
+- **Ảnh hưởng:** chỉ tính năng mới I3 (chưa phát hành).
+- **Bài học:** tham số bộ lọc ffmpeg đo được tốt khi đứng một mình có thể hỏng khi đứng SAU bộ lọc khác — đo cả chuỗi bằng ebur128, từng bước bật/tắt. Dọn tệp tạm trong thư mục dùng chung phải theo sổ của mình, đừng theo đuôi tệp.

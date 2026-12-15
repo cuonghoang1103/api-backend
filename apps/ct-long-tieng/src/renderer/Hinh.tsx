@@ -125,5 +125,8 @@ export const Icon = {
   ai: (s?: number) => nen(<><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" /><path d="m8 8.5 2.5 1.75L8 12M12.5 12H16" /></>, s),
   la: (s?: number) => nen(<><path d="M9.5 18h5M10.5 21h3" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" /></>, s),
   lua: (s?: number) => nen(<><rect x="3.5" y="5" width="17" height="15" rx="1.5" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /><path d="m9 14.5 2 2 4-4" /></>, s),
+  nguoi: (s?: number) => nen(<><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></>, s),
+  nhac: (s?: number) => nen(<><path d="M9 18V5.5l11-2V16" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="17.5" cy="16" r="2.5" /></>, s),
+  hoi: (s?: number) => nen(<><circle cx="12" cy="12" r="8.5" /><path d="M9.75 9.5a2.4 2.4 0 0 1 4.6.9c0 1.6-2.35 2.1-2.35 3.6M12 16.75h.01" /></>, s),
   moc: (s?: number) => nen(<path d="M7 4v16M7 4h10l-2.5 3.5L17 11H7" />, s),
 };

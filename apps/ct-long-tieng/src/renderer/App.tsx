@@ -96,12 +96,12 @@ export function App() {
           <span className="vi-tri">{TEN_TRANG[trang]}</span>
         </div>
         <nav className="tab-trang" aria-label="Trang">
-          <button aria-current={trang === 'trang-chu' ? 'page' : undefined} onClick={() => di('trang-chu')} data-goi-y="Lồng tiếng video ⌘1">
+          <button aria-current={trang === 'trang-chu' ? 'page' : undefined} onClick={() => di('trang-chu')} data-goi-y="Lồng tiếng video (⌘1)">
             {Icon.micro(14)} Lồng tiếng {dangChay > 0 && <span className="dem">{dangChay}</span>}
           </button>
-          <button aria-current={trang === 'thu-vien' ? 'page' : undefined} onClick={() => di('thu-vien')} data-goi-y="Thư viện ⌘2">{Icon.thuVien(14)} Thư viện</button>
-          <button aria-current={trang === 'dung' ? 'page' : undefined} onClick={() => di('dung')} data-goi-y="Dựng ⌘3">{Icon.dungPhim(14)} Dựng</button>
-          <button aria-current={trang === 'cai-dat' ? 'page' : undefined} onClick={() => di('cai-dat')} data-goi-y="Cài đặt ⌘,">{Icon.caiDat(14)} Cài đặt</button>
+          <button aria-current={trang === 'thu-vien' ? 'page' : undefined} onClick={() => di('thu-vien')} data-goi-y="Thư viện (⌘2)">{Icon.thuVien(14)} Thư viện</button>
+          <button aria-current={trang === 'dung' ? 'page' : undefined} onClick={() => di('dung')} data-goi-y="Dựng (⌘3)">{Icon.dungPhim(14)} Dựng</button>
+          <button aria-current={trang === 'cai-dat' ? 'page' : undefined} onClick={() => di('cai-dat')} data-goi-y="Cài đặt (⌘,)">{Icon.caiDat(14)} Cài đặt</button>
         </nav>
         <div className="phai-tren">
           {s.loiMang ? (

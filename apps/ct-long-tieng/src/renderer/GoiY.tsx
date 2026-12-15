@@ -39,9 +39,22 @@ export function GoiYRe() {
   if (!goiY) return null;
   return (
     <div className={`bong-goi-y${goiY.duoi ? ' duoi' : ''}`} role="tooltip" style={{ left: goiY.x, top: goiY.y }}>
-      {goiY.chu}
+      {(() => { const { chu, phim } = tachPhimTat(goiY.chu); return <>{chu}{phim.map((k) => <kbd key={k}>{k}</kbd>)}</>; })()}
     </div>
   );
+}
+
+const PHIM = /^[⌘⇧⌥⌃]*(?:[A-Z0-9]|F\d{1,2}|Space|Esc|Enter|Tab|⌫|⌦|←|→|↑|↓|[,.\/\[\]=+-])$/;
+/**
+ * Tách phím tắt ở cuối gợi ý — "Tách clip (S hoặc ⌘B)" ⇒ chữ "Tách clip" + phím [S, ⌘B] — để bong bóng vẽ phím
+ * thành ô <kbd> như Final Cut / Resolve. Ngoặc cuối chứa chữ thường ("giữ ⌥ khi kéo…") thì giữ nguyên làm chữ.
+ */
+export function tachPhimTat(goc: string): { chu: string; phim: string[] } {
+  const m = /\s*\(([^()]{1,30})\)\s*$/.exec(goc);
+  if (!m) return { chu: goc, phim: [] };
+  const phim = m[1].split(/\s+hoặc\s+|,\s+|\s+·\s+|\s+\/\s+/).map((x) => x.trim()).filter(Boolean);
+  if (!phim.length || !phim.every((k) => PHIM.test(k))) return { chu: goc, phim: [] };
+  return { chu: goc.slice(0, m.index), phim };
 }
 
 // ── Chuỗi ngày làm video (lưu trong máy) ───────────────────────────────────

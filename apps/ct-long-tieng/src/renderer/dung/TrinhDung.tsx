@@ -80,7 +80,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [kichVideo, datKichVideo] = useState<{ w: number; h: number } | null>(null);
   const [kichChinh, datKichChinh] = useState<{ w: number; h: number } | null>(null);
   const [tour, datTour] = useState(() => !localStorage.getItem(KHOA_TOUR));
-  const [caoTl, datCaoTl] = useState(() => Number(localStorage.getItem('td-cao-tl')) || 236);
+  const [caoTl, datCaoTl] = useState(() => Number(localStorage.getItem('td-cao-tl')) || 272);
   const video = useRef<HTMLVideoElement>(null);
   const viTriCho = useRef<{ t: number; phat: boolean } | null>(null);
 
@@ -475,14 +475,14 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         <button className="nut trong nho vuong" data-goi-y="Hoàn tác (⌘Z)" aria-label="Hoàn tác" disabled={!ls.truoc.length} onClick={hoanTacF}>{Icon.hoanTac(15)}</button>
         <button className="nut trong nho vuong" data-goi-y="Làm lại (⇧⌘Z)" aria-label="Làm lại" disabled={!ls.sau.length} onClick={lamLaiF}>{Icon.lamLai(15)}</button>
         <span className="duong-ke" style={{ width: 1, height: 18, margin: '0 4px' }} />
-        <button className="nut trong nho vuong" data-goi-y="Hướng dẫn nhanh — xem lại tour 5 bước" aria-label="Hướng dẫn nhanh" onClick={() => datTour(true)}>?</button>
+        <button className="nut trong nho vuong" data-goi-y="Hướng dẫn nhanh — xem lại tour 5 bước" aria-label="Hướng dẫn nhanh" onClick={() => datTour(true)}>{Icon.hoi(15)}</button>
         {Object.values(tuLieu).some((x) => x.canProxy) && (
           <button className="nut trong nho" aria-pressed={dungProxy} onClick={() => datDungProxy(!dungProxy)} data-goi-y="Xem trước bằng bản proxy 720p cho video 4K/HEVC — tua mượt hơn; bản xuất luôn dùng tệp gốc">
             Proxy {dungProxy ? 'bật' : 'tắt'}{tlHien?.tienDoProxy != null ? ` · đang tạo ${tlHien.tienDoProxy}%` : ''}
           </button>
         )}
         <button className="nut nho" onClick={() => moPhat({ mucId })}>{Icon.phat(12)} Xem bản gốc</button>
-        <button className="nut nho" onClick={() => { video.current?.pause(); datMoTuDung(true); }} data-goi-y="Gọi công cụ dung-video trên máy: cắt lặng, phụ đề Whisper, intro/outro, xuất dọc + ngang">✦ Tự dựng</button>
+        <button className="nut nho" onClick={() => { video.current?.pause(); datMoTuDung(true); }} data-goi-y="Gọi công cụ dung-video trên máy: cắt lặng, phụ đề Whisper, intro/outro, xuất dọc + ngang">{Icon.dungPhim(14)} Tự dựng</button>
         <button className="nut xuat" onClick={() => { video.current?.pause(); datMoXuat(true); }}>{Icon.xuat(14)} Xuất video</button>
       </div>
 
@@ -903,50 +903,42 @@ export function ChonVideoDung({ s, moDung, baoToast }: { s: TrangThaiApp; moDung
   );
   return (
     <div className="chao">
-      <div className="chao-noi">
-        <header className="chao-dau">
-          <div>
-            <h1>Hôm nay dựng gì?</h1>
-            <p className="goi-y">Nhập clip tự quay hoặc mở một video trong thư viện. Video gốc không bao giờ bị sửa.</p>
-          </div>
-          <div className={`chuoi-ngay${homNayXong ? ' xong' : ''}`} data-goi-y="Số ngày liên tiếp bạn xuất ít nhất một video">
-            {Icon.lua(18)}
-            <b className="so">{chuoi}</b>
-            <span>{chuoi === 0 ? 'Xuất một video hôm nay để bắt đầu chuỗi' : homNayXong ? 'ngày liên tiếp — hôm nay xong rồi' : 'ngày liên tiếp — xuất hôm nay để giữ chuỗi'}</span>
-          </div>
-        </header>
-
-        <section className="meo-hom-nay">{Icon.la(16)}<div><b>Mẹo hôm nay</b><span>{meoHomNay()}</span></div></section>
-
-        <section>
-          <h2>Bắt đầu nhanh</h2>
-          <div className="luoi-mau">
-            <button className="the-mau trong-mau" onClick={() => void nhap()}>
-              <span className="minh-hoa">{Icon.them(22)}</span>
-              <b>Nhập video</b><span>mp4, mov từ iPhone, Pocket 3, quay màn hình</span>
+      <aside className="chao-trai bang" aria-label="Dự án mới">
+        <div className="bang-dau"><h2>Dự án mới</h2></div>
+        <div className="bang-than">
+          <button className="dong-mau nhap" onClick={() => void nhap()} data-goi-y="Chọn clip trên máy (mp4, mov từ iPhone, Pocket 3, quay màn hình)">
+            <span className="minh-hoa">{Icon.them(14)}</span>
+            <span className="chu-mau"><b>Nhập video…</b><small>Video gốc không bao giờ bị sửa</small></span>
+          </button>
+          <div className="nhan-nhom">Mẫu</div>
+          {(Object.keys(MAU_DU_AN) as MaMau[]).map((k) => (
+            <button key={k} className="dong-mau" onClick={() => void nhap(k)} data-goi-y={`Chọn clip rồi áp mẫu "${MAU_DU_AN[k].ten}" — sửa được hết sau đó`}>
+              <span className={`minh-hoa ${k}`}><i /></span>
+              <span className="chu-mau"><b>{MAU_DU_AN[k].ten}</b><small>{MAU_DU_AN[k].mo}</small></span>
             </button>
-            {(Object.keys(MAU_DU_AN) as MaMau[]).map((k) => (
-              <button key={k} className="the-mau" onClick={() => void nhap(k)} data-goi-y={`Chọn clip rồi áp mẫu "${MAU_DU_AN[k].ten}" — sửa được hết sau đó`}>
-                <span className={`minh-hoa ${k}`}><i /></span>
-                <b>{MAU_DU_AN[k].ten}</b><span>{MAU_DU_AN[k].mo}</span>
-              </button>
-            ))}
-          </div>
-        </section>
+          ))}
+        </div>
+        <dl className="chao-so">
+          <dt>Chuỗi xuất</dt>
+          <dd data-goi-y="Số ngày liên tiếp bạn xuất ít nhất một video">
+            <b className="so">{chuoi} ngày</b>{chuoi === 0 ? ' · xuất một video hôm nay để bắt đầu' : homNayXong ? ' · hôm nay xong' : ' · xuất hôm nay để giữ chuỗi'}
+          </dd>
+          <dt>Mẹo</dt>
+          <dd>{meoHomNay()}</dd>
+        </dl>
+      </aside>
 
+      <section className="chao-phai">
         {ganDay.length > 0 && (
-          <section>
-            <h2>Dự án gần đây</h2>
+          <>
+            <div className="chao-nhom"><h2>Dự án gần đây</h2><span className="dem so">{ganDay.length}</span></div>
             <div className="luoi-tv">{ganDay.map(o)}</div>
-          </section>
+          </>
         )}
-
-        <section>
-          <h2>Mọi video trong thư viện</h2>
-          {ds && !ds.length && <div className="trong-rong"><b>Thư viện còn trống</b><span>Nhập một clip để bắt đầu.</span></div>}
-          <div className="luoi-tv">{tatCa.map(o)}</div>
-        </section>
-      </div>
+        <div className="chao-nhom"><h2>Thư viện</h2><span className="dem so">{ds ? ds.length : ''}</span></div>
+        {ds && !ds.length && <div className="trong-rong"><b>Thư viện còn trống</b><span>Nhập một clip để bắt đầu.</span></div>}
+        <div className="luoi-tv">{tatCa.map(o)}</div>
+      </section>
     </div>
   );
 }

@@ -13,8 +13,9 @@ import { Icon } from '../Hinh';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
 
 const CAO_THUOC = 24;
-const CAO_RANH = 30;
-const CAO_VIDEO = 46;
+/** Rãnh tiếng: đủ cao để sóng âm đọc được. Rãnh lớp phủ 24px đặt ở CSS (.ranh). */
+const CAO_RANH = 40;
+const CAO_VIDEO = 52;
 const BUOC_VACH = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1200];
 const PPS_MAX = 240;
 
@@ -283,11 +284,11 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const lopTren = [...duAn.lop].reverse();
   const ranh: Array<{ k: string; ten: string; mau: string; cao?: number }> = [
     ...lopTren.map((l) => ({ k: l.id, ten: TEN_LOP(l), mau: l.loai === 'chu' ? 'var(--clip-chu)' : l.loai === 'anh' ? 'var(--clip-anh)' : 'var(--clip-hinh)' })),
-    ...(duAn.videoPhu.length ? [{ k: 'r-vp', ten: 'Video phủ', mau: 'var(--clip-video)' }] : []),
+    ...(duAn.videoPhu.length ? [{ k: 'r-vp', ten: 'Video phủ', mau: 'var(--clip-phu)' }] : []),
     { k: 'video', ten: `Video · ${chuoi.length} clip`, mau: 'var(--clip-video)', cao: CAO_VIDEO },
     ...(cauVi.length ? [{ k: 'pd-vi', ten: 'Phụ đề Việt', mau: 'var(--viet)' }] : []),
     ...(cauGoc.length ? [{ k: 'pd-goc', ten: 'Phụ đề gốc', mau: 'var(--goc)' }] : []),
-    { k: 'am', ten: tenAm, mau: duAn.amThanh.ranh === 'tat' ? 'var(--chu-mo)' : 'var(--viet)' },
+    { k: 'am', ten: tenAm, mau: duAn.amThanh.ranh === 'tat' ? 'var(--chu-mo)' : 'var(--viet)', cao: CAO_RANH },
     ...(duAn.amPhu.some((m) => m.kieu === 'nhac') ? [{ k: 'r-nhac', ten: 'Nhạc nền', mau: 'var(--goc)' }] : []),
     ...(duAn.amPhu.some((m) => m.kieu === 'sfx') ? [{ k: 'r-sfx', ten: 'Hiệu ứng âm', mau: 'var(--clip-hinh)' }] : []),
   ];
@@ -305,7 +306,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
         <button className="nut trong nho" disabled={!clipChon || chuoi.length < 2} data-goi-y="Xoá clip đang chọn, phần sau dồn lên (⌫)" onClick={() => { if (clipChon) { thucHien({ loai: 'xoaClip', id: clipChon.id }); datChon(null); } }}>{Icon.xoa(13)} Xoá clip</button>
         <span className="duong-ke" style={{ width: 1, height: 16 }} />
         <button className="nut trong nho" data-goi-y="Đặt mốc (M)" onClick={() => thucHien({ loai: 'themDanhDau', t })}>{Icon.moc(13)} Mốc</button>
-        <button className="nut trong nho" aria-pressed={hit} data-goi-y="Hít vào đầu phát, mốc, chỗ nối clip, mép lớp (giữ ⌥ khi kéo để tạm tắt)" onClick={() => datHit(!hit)} style={hit ? { color: 'var(--nhan)' } : undefined}>Hít</button>
+        <button className="nut trong nho" aria-pressed={hit} data-goi-y="Hít vào đầu phát, mốc, chỗ nối clip, mép lớp (giữ ⌥ khi kéo để tạm tắt)" onClick={() => datHit(!hit)}>Hít</button>
         {io.vao !== null && <span className="goi-y so">Vào {tgChinhXac(io.vao)}{io.ra !== null ? ` · Ra ${tgChinhXac(io.ra)} — X để cắt bỏ` : ' — O đặt điểm ra'}</span>}
         <span className="gian" />
         <div className="zoom">
@@ -363,7 +364,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
                 onPointerDown={(e) => keoLop(e, l, 'giua')}
                 data-goi-y={`${TEN_LOP(l)} · ${tgChinhXac(l.batDau)} – ${tgChinhXac(l.ketThuc)}`}
               >
-                <span>{l.loai === 'chu' && l.chuDong ? '✦ ' : l.hoatHinh ? '↗ ' : ''}{l.sauNguoi ? '👤 ' : ''}{TEN_LOP(l)}</span>
+                {l.loai === 'chu' && l.chuDong ? Icon.chu(11) : l.hoatHinh ? Icon.chuyenCanh(11) : null}{l.sauNguoi ? Icon.nguoi(11) : null}<span>{TEN_LOP(l)}</span>
                 {l.khoa?.map((k) => <b key={k.t} className="khoa-tl" style={{ left: x(k.t) }} aria-hidden />)}
                 <i className="mep trai" onPointerDown={(e) => keoLop(e, l, 'trai')} />
                 <i className="mep phai" onPointerDown={(e) => keoLop(e, l, 'phai')} />
@@ -382,7 +383,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
                   onPointerDown={(e) => keoVp(e, v, 'giua')}
                   data-goi-y={`${v.ten || 'Video phủ'} · ${tgChinhXac(v.batDau)} – ${tgChinhXac(hetVideoPhu(v))}${v.vua === 'khung' ? ' · khung nhỏ' : ''}${v.khoaMau ? ' · tách phông' : ''}`}
                 >
-                  <span>▣ {v.ten || 'Video phủ'}</span>
+                  {Icon.anh(11)}<span>{v.ten || 'Video phủ'}</span>
                   <i className="mep trai" onPointerDown={(e) => keoVp(e, v, 'trai')} />
                   <i className="mep phai" onPointerDown={(e) => keoVp(e, v, 'phai')} />
                 </div>
@@ -431,7 +432,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
                   data-goi-y={`${nhan} · nguồn ${tgChinhXac(c.a)}–${tgChinhXac(c.b)} · kéo để đổi chỗ, kéo mép để cắt`}
                 >
                   <div className="dai-anh">{o}</div>
-                  <span className="ten-clip">{(c.toc ?? 1) !== 1 || c.duongCong ? `${c.duongCong ? '〰 ' : ''}${(c.toc ?? 1).toString().replace('.', ',')}× · ` : ''}{c.chuyen ? '⧉ ' : ''}{nhan}{tl?.tienDoProxy != null ? ` · proxy ${tl.tienDoProxy}%` : ''}</span>
+                  <span className="ten-clip">{c.chuyen ? <span className="the-clip">{Icon.chuyenCanh(10)}</span> : null}{(c.toc ?? 1) !== 1 || c.duongCong ? <span className="the-clip so">{c.duongCong ? 'cong ' : ''}{(c.toc ?? 1).toString().replace('.', ',')}×</span> : null}{nhan}{tl?.tienDoProxy != null ? ` · proxy ${tl.tienDoProxy}%` : ''}</span>
                   <i className="mep trai" onPointerDown={(e) => keoClipF(e, i, 'trai')} />
                   <i className="mep phai" onPointerDown={(e) => keoClipF(e, i, 'phai')} />
                 </div>
@@ -457,7 +458,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
             </div>
           )}
 
-          <div className="ranh ranh-am" onPointerDown={tuaTheoChuot}>
+          <div className="ranh ranh-am" style={{ height: CAO_RANH }} onPointerDown={tuaTheoChuot}>
             {chuoi.map((c, i) => (
               <div key={c.id} className={`khoi-am ${duAn.amThanh.ranh === 'tat' || c.tat ? 'tat' : c.nguon ? 'viet' : duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(dauClip[i]), width: Math.max(4, x(daiClip(c))) }} />
             ))}
@@ -475,7 +476,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
                   onPointerDown={(e) => keoAm(e, m, 'giua')}
                   data-goi-y={`${m.ten} · ${tgChinhXac(m.batDau)} – ${tgChinhXac(m.ketThuc)}${m.lapLai ? ' · lặp' : ''}`}
                 >
-                  <span>{k === 'nhac' ? '♪ ' : '✦ '}{m.ten}</span>
+                  {k === 'nhac' ? Icon.nhac(11) : Icon.loa(11)}<span>{m.ten}</span>
                   <i className="mep trai" onPointerDown={(e) => keoAm(e, m, 'trai')} />
                   <i className="mep phai" onPointerDown={(e) => keoAm(e, m, 'phai')} />
                 </div>

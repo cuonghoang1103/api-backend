@@ -33,6 +33,7 @@ import { HopXuat } from './HopXuat';
 import type { MaPreset } from '../../shared/presetXuat';
 import { HopTuDung } from './HopTuDung';
 import { HopSoatGoi } from './SoatGoiDangBai';
+import { SuaTheoLoi } from './SuaTheoLoi';
 import { TroLyAi } from './TroLyAi';
 import type { BanXuatRieng } from './congCu/g1';
 import { apMauDuAn, datGoiCongCu, datLuotGop, KEO_KHO, layLuotGop, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
@@ -83,7 +84,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [dangPhat, datDangPhat] = useState(false);
   const [io, datIo] = useState<{ vao: number | null; ra: number | null }>({ vao: null, ra: null });
   const [tab, datTab] = useState<TabCongCu>('chu');
-  const [tabPhai, datTabPhai] = useState<'thuoc-tinh' | 'tro-ly'>(() => (localStorage.getItem(KHOA_Y_TUONG)?.includes(`"mucId":${JSON.stringify(mucId)}`) ? 'tro-ly' : 'thuoc-tinh'));
+  const [tabPhai, datTabPhai] = useState<'thuoc-tinh' | 'tro-ly' | 'loi'>(() => (localStorage.getItem(KHOA_Y_TUONG)?.includes(`"mucId":${JSON.stringify(mucId)}`) ? 'tro-ly' : 'thuoc-tinh'));
   const [luu, datLuu] = useState<'da-luu' | 'dang-luu' | 'loi' | null>(null);
   const [moXuat, datMoXuat] = useState(false);
   const [moTuDung, datMoTuDung] = useState(false);
@@ -593,10 +594,11 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
             <div className="phan-doan" role="tablist">
               <button role="tab" aria-pressed={tabPhai === 'thuoc-tinh'} onClick={() => datTabPhai('thuoc-tinh')}>Thuộc tính</button>
               <button role="tab" aria-pressed={tabPhai === 'tro-ly'} onClick={() => datTabPhai('tro-ly')}>{Icon.nhan(13)} Trợ lý AI</button>
+              <button role="tab" aria-pressed={tabPhai === 'loi'} onClick={() => datTabPhai('loi')} data-goi-y="Sửa video bằng cách sửa chữ: bấm từ để tua, chọn rồi Delete để cắt, bỏ câu nói lại">Lời</button>
             </div>
           </div>
           <div className="bang-than">
-            {tabPhai === 'thuoc-tinh'
+            {tabPhai === 'loi' ? <SuaTheoLoi mucId={mucId} duAn={duAn} t={t} tua={tua} thucHien={thucHien} baoToast={baoToast} /> : tabPhai === 'thuoc-tinh'
               ? <BangThuocTinh duAn={duAn} lop={lopChon} clip={clipChon} am={amChon} vp={vpChon} t={t} thucHien={thucHien} datChon={datChon} tong={tong} thoiLuong={thoiLuong} khung={tiLeKhung(duAn.xuat.khung, cw, ch)} tenNguon={tenNguon} tuLieuCua={tuLieuCua} banCua={banCua} />
               : <TroLyAi mucId={mucId} thucHien={thucHien} />}
           </div>

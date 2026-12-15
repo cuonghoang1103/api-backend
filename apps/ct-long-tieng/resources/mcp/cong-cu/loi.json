@@ -1,0 +1,17 @@
+[
+  {
+    "name": "doc_loi",
+    "description": "Đọc LỜI BẢN DỰNG (theo timeline SAU các lần cắt, không phải lời nguồn gốc) dạng \"[chỉ số]từ\" — dùng chỉ số cho xoa_theo_loi {tuChiSo, denChiSo}. Mỗi lần tối đa 800 từ (tu/den để đọc tiếp). Cần mốc từng từ (tao_phu_de) trước.",
+    "inputSchema": { "type": "object", "properties": { "tu": { "type": "number", "description": "chỉ số từ bắt đầu (mặc định 0)" }, "den": { "type": "number" } }, "additionalProperties": false }
+  },
+  {
+    "name": "xoa_theo_loi",
+    "description": "SỬA VIDEO BẰNG CÁCH XOÁ CHỮ: xoá một từ / cụm khỏi lời ⇒ cắt đúng đoạn video tương ứng (nới vào khoảng lặng hai bên để không cụt âm, khớp khung hình), phần sau dồn lên, cả lần là MỘT bước ⌘Z. {tu: \"cụm\", tatCa: true} xoá mọi chỗ; nhiều chỗ mà không tatCa ⇒ trả danh sách (lan, tuChiSo, quanh) để chọn {lan: n}. Hoặc {tuChiSo, denChiSo} (chỉ số từ doc_loi). Gõ không dấu ⇒ so không dấu. Từ đệm ờ/ừm hàng loạt thì dùng cat_tu_dem.",
+    "inputSchema": { "type": "object", "properties": { "tu": { "type": "string", "description": "từ hoặc cụm cần xoá" }, "tatCa": { "type": "boolean" }, "lan": { "type": "number", "description": "chỗ thứ mấy (1 = đầu tiên)" }, "tuChiSo": { "type": "number" }, "denChiSo": { "type": "number" } }, "additionalProperties": false }
+  },
+  {
+    "name": "bo_cau_quay_lai",
+    "description": "BỎ CÂU QUAY LẠI (retake): tìm chỗ người nói vấp rồi nói lại câu vừa nói (câu/cụm lặp liền nhau, giống nhau cao) ⇒ giữ LẦN CUỐI (có kịch bản thì giữ lần khớp kịch bản nhất), xoá các lần trước, cả lượt một bước ⌘Z. chiDeXuat: true ⇒ chỉ liệt kê (id, các lần đọc, lần giữ/xoá, độ tin) để người dùng duyệt; chon: [id…] ⇒ chỉ áp các cụm đó; không gì ⇒ áp tất cả. kichBan: văn bản kịch bản (bỏ trống ⇒ dùng kịch bản đã dán ở bảng Sửa theo lời nếu có). Nên chiDeXuat trước khi áp nếu người dùng chưa nhờ áp luôn.",
+    "inputSchema": { "type": "object", "properties": { "chiDeXuat": { "type": "boolean" }, "chon": { "type": "array", "items": { "type": "string" } }, "kichBan": { "type": "string" } }, "additionalProperties": false }
+  }
+]

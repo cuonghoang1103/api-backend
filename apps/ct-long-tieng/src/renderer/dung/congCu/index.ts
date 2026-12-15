@@ -9,6 +9,7 @@ import { CONG_CU_BRAND } from './brand';
 import { CONG_CU_DONG_BO } from './dongBo';
 import { CONG_CU_HANG_DEM } from './hangDem';
 import { CONG_CU_KHO } from './kho';
+import { CONG_CU_LOI } from './loi';
 import { CONG_CU_G1 } from './g1';
 import { CONG_CU_SOAT } from './soat';
 import { CONG_CU_STOCK } from './stock';
@@ -20,6 +21,7 @@ export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_DONG_BO,
   ...CONG_CU_HANG_DEM,
   ...CONG_CU_KHO,
+  ...CONG_CU_LOI,
   ...CONG_CU_G1,
   ...CONG_CU_SOAT,
   ...CONG_CU_STOCK,

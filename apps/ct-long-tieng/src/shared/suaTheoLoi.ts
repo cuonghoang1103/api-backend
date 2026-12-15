@@ -225,24 +225,26 @@ export function timQuayLai(tu: TuLoi[], o: TuyChonQuayLai = {}): DeXuatQuayLai[]
   let mocSau = 0;
   for (let j = 1; j + 1 < tu.length; j += 1) {
     if (!n[j] || !n[j + 1]) continue;
-    let tot: { i: number; sim: number } | null = null;
+    let tot: { i: number; p: number; sim: number } | null = null;
     for (let i = j - 2; i >= Math.max(mocSau, j - lui); i -= 1) {
       if (tu[j].a - tu[i].a > giay) break;
       if (n[i] !== n[j] || n[i + 1] !== n[j + 1]) continue;
-      const L = j - i;
-      const truoc = n.slice(i, j);
-      const lai = n.slice(j, Math.min(n.length, j + L + 2));
-      const sim = lcs(truoc, lai) / L;
-      const boDo = !KET_CAU.test(tu[j - 1].w);
-      if ((sim >= 0.75 || (boDo && sim >= 0.6)) && (!tot || sim > tot.sim + 1e-9)) tot = { i, sim };
+      // Lần nói lại thường bắt đầu ngay SAU chỗ nghỉ; có 1–2 từ chen trước cặp từ trùng ("… | Ờ nó tự …") thì lần cuối
+      // bắt đầu từ chỗ nghỉ đó (p), không cắt mất từ đầu của nó. Lần trước = [i, p).
+      let p = j;
+      for (let q = j; q >= Math.max(i + 2, j - 2); q -= 1) if (tu[q].a - tu[q - 1].b >= 0.25) { p = q; break; }
+      const L = p - i;
+      const sim = lcs(n.slice(i, p), n.slice(p, Math.min(n.length, j + L + 2))) / L;
+      const boDo = !KET_CAU.test(tu[p - 1].w);
+      // Lần đọc trước phải mở đầu một cụm (đầu bản, sau chỗ nghỉ, sau dấu câu). Bắt đầu GIỮA câu chỉ khi nó bỏ dở và
+      // rất giống — tránh "…thành container. Container chạy…" (đuôi câu trước lặp ở đầu câu sau là cách nói bình thường).
+      const dauCum = i === 0 || tu[i].a - tu[i - 1].b >= 0.25 || /[.,!?;:…]["'”’)]*$/.test(tu[i - 1].w);
+      if (!dauCum && (!boDo || sim < 0.75)) continue;
+      if ((sim >= 0.75 || (boDo && sim >= 0.6)) && (!tot || sim > tot.sim + 1e-9)) tot = { i, p, sim };
     }
     if (tot) {
-      // Lần nói lại thường bắt đầu ngay SAU chỗ nghỉ; có 1–2 từ chen trước cặp từ trùng ("… | Ờ nó tự …") thì lần
-      // cuối bắt đầu từ chỗ nghỉ đó, không cắt mất từ đầu của nó.
-      let p = j;
-      for (let q = j; q >= Math.max(tot.i + 2, j - 2); q -= 1) if (tu[q].a - tu[q - 1].b >= 0.25) { p = q; break; }
-      lanLai.push({ i: tot.i, j: p, sim: tot.sim, nghi: tu[p].a - tu[p - 1].b >= 0.2 });
-      mocSau = p;
+      lanLai.push({ i: tot.i, j: tot.p, sim: tot.sim, nghi: tu[tot.p].a - tu[tot.p - 1].b >= 0.2 });
+      mocSau = tot.p;
     }
   }
 

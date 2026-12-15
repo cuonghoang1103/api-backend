@@ -151,14 +151,14 @@ export async function quetThuVien(goc: string): Promise<MucThuVien[]> {
 }
 
 /** Đường dẫn phụ đề tiếng Việt của mục (null = chưa có). */
-async function tepPhuDeVi(goc: string, mucId: string): Promise<string | null> {
+async function tepPhuDeVi(goc: string, mucId: string, vai: 'srt-vi' | 'srt-goc' = 'srt-vi'): Promise<string | null> {
   const thuMuc = duongDanMuc(goc, mucId);
   if (!thuMuc) return null;
   const ds = await fsp.readdir(thuMuc).catch(() => null);
   if (!ds) return null;
   let ghiChu: GhiChuApp | null = null;
   try { ghiChu = JSON.parse(await fsp.readFile(path.join(thuMuc, TEP_GHI_CHU), 'utf8')) as GhiChuApp; } catch { /* không có */ }
-  const ten = banDoTep(ds, ghiChu?.tep ?? null)['srt-vi'];
+  const ten = banDoTep(ds, ghiChu?.tep ?? null)[vai];
   return ten ? duongDanTep(goc, mucId, ten) : null;
 }
 
@@ -166,7 +166,9 @@ const laTu = (v: unknown): v is Array<{ a: number; b: number; w: string }> => Ar
   && v.every((x) => x && typeof x === 'object' && Number.isFinite((x as { a: number }).a) && Number.isFinite((x as { b: number }).b) && typeof (x as { w: unknown }).w === 'string');
 
 export async function docMocTu(goc: string, mucId: string): Promise<Array<{ a: number; b: number; w: string }> | null> {
-  const p = await tepPhuDeVi(goc, mucId);
+  // Bản tự quay nói tiếng Anh (Whisper ngonNgu en) chỉ có `.en.srt` (vai srt-goc) ⇒ không có phụ đề Việt thì đọc mốc từ
+  // của bản gốc — sửa theo lời / cắt từ đệm / phụ đề động chạy được với video tiếng Anh. Có `.vi.srt` thì giữ như cũ.
+  const p = (await tepPhuDeVi(goc, mucId)) ?? (await tepPhuDeVi(goc, mucId, 'srt-goc'));
   if (!p) return null;
   try { const v: unknown = JSON.parse(await fsp.readFile(p.replace(/\.srt$/i, '.tu.json'), 'utf8')); return laTu(v) ? v : null; } catch { return null; }
 }

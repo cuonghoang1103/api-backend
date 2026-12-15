@@ -149,6 +149,16 @@ describe('timQuayLai — câu quay lại', () => {
     expect(ds[0].giu).toBe(2);
     expect(gopDoan(ds[0].xoa)).toEqual([[0, 8]]);
   });
+  it('đuôi câu trước lặp ở đầu câu sau (nói nối) KHÔNG bị bắt nhầm', () => {
+    const tu = loi(moc('Hôm nay mình nói về Docker Desktop. | Docker Desktop là công cụ đóng gói thành container ảo. Container ảo chạy giống nhau ở mọi máy.', 0, 0.05));
+    expect(timQuayLai(tu)).toHaveLength(0);
+  });
+  it('bản chép thật (Whisper tách "O -Q -E -O"): không lấn sang đuôi câu trước', () => {
+    const tu = loi(moc('Xin chào hôm nay mình nói về O -Q -E -O. | O -Q -E -O là công cụ đóng gói ứng. | O -Q -E -O là công cụ đóng gói ứng dụng thành cơn TN. | Cơn TN chạy giống nhau.', 0, 0.05));
+    const ds = timQuayLai(tu);
+    expect(ds).toHaveLength(1);
+    expect(ds[0].lan.map((l) => l.chu)).toEqual(['O -Q -E -O là công cụ đóng gói ứng.', 'O -Q -E -O là công cụ đóng gói ứng dụng thành cơn TN.']);
+  });
   it('câu song song bình thường KHÔNG bị bắt nhầm', () => {
     const tu = loi(moc('Docker giúp đóng gói ứng dụng. Docker giúp chạy ở mọi nơi. Nó rất nhẹ và nó rất nhanh.'));
     expect(timQuayLai(tu)).toHaveLength(0);

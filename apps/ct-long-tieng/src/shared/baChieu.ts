@@ -11,8 +11,8 @@
  */
 import { laDuongKho } from './kho';
 
-export type ChatLieu3d = 'kim-loai' | 'bong' | 'nhua' | 'neon';
-export const TEN_CHAT_LIEU: Record<ChatLieu3d, string> = { 'kim-loai': 'Kim loại', bong: 'Bóng', nhua: 'Nhựa mờ', neon: 'Neon' };
+export type ChatLieu3d = 'kim-loai' | 'bong' | 'nhua' | 'neon' | 'dat-set';
+export const TEN_CHAT_LIEU: Record<ChatLieu3d, string> = { 'kim-loai': 'Kim loại', bong: 'Bóng', nhua: 'Nhựa mờ', neon: 'Neon', 'dat-set': 'Đất sét' };
 
 export type Dong3d = 'khong' | 'xoay' | 'lac' | 'bay-vao' | 'lat' | 'troi';
 export const TEN_DONG_3D: Record<Dong3d, string> = { khong: 'Đứng yên', xoay: 'Xoay tròn', lac: 'Lắc qua lại', 'bay-vao': 'Bay vào', lat: 'Lật lên', troi: 'Trôi nhẹ' };
@@ -75,7 +75,7 @@ const laTep = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8
 /** Đường dẫn kho của tệp HDRI: tương đối, không `..`, đuôi `.hdr` (Radiance). */
 export const laTepHdri = (v: unknown): v is string => laDuongKho(v) && /\.hdr$/i.test(v);
 
-export const CHAT_LIEU: ChatLieu3d[] = ['kim-loai', 'bong', 'nhua', 'neon'];
+export const CHAT_LIEU: ChatLieu3d[] = ['kim-loai', 'bong', 'nhua', 'neon', 'dat-set'];
 export const DONG_3D: Dong3d[] = ['khong', 'xoay', 'lac', 'bay-vao', 'lat', 'troi'];
 export const KIEU_THI_SAI: KieuThiSai[] = ['zoom', 'lia-ngang', 'lia-doc', 'vong', 'lac'];
 

@@ -7,8 +7,13 @@
  * cùng một mẫu đứng đúng ở 16:9, 9:16 và 1:1.
  */
 
+import { MA_THU_VIEN, taoMauThuVien, type BrandMotion } from './thuVienMotion';
+
 export type MauMotion = 'lower-third' | 'intro' | 'outro' | 'dem-so' | 'gach-dau-dong';
 export const MAU_MOTION: MauMotion[] = ['lower-third', 'intro', 'outro', 'dem-so', 'gach-dau-dong'];
+/** Mọi mã mẫu `themMotion` nhận: 5 mẫu gốc + 24 mẫu thư viện creator (K4, `thuVienMotion.ts`). */
+export const MOI_MA_MOTION: string[] = [...MAU_MOTION, ...MA_THU_VIEN];
+export const laMaMotion = (v: unknown): boolean => typeof v === 'string' && MOI_MA_MOTION.includes(v);
 export const TEN_MOTION: Record<MauMotion, { ten: string; moTa: string; chu: string[] }> = {
   'lower-third': { ten: 'Lower third', moTa: 'Bảng tên góc dưới: tên + chức danh', chu: ['Hoàng Nghĩa Cường', 'Lập trình viên'] },
   intro: { ten: 'Intro', moTa: 'Tiêu đề mở đầu hiện từng từ + dòng phụ', chu: ['Tiêu đề video', 'Dòng giới thiệu ngắn'] },
@@ -18,7 +23,8 @@ export const TEN_MOTION: Record<MauMotion, { ten: string; moTa: string; chu: str
 };
 
 export interface ThamSoMotion {
-  mau: MauMotion;
+  /** Mẫu gốc (`MauMotion`) hoặc mã mẫu thư viện K4 (`td-dap-tu`, `lt-kinh-mo`, `co-khoanh`…). */
+  mau: MauMotion | (string & {});
   batDau: number;
   ketThuc?: number;
   /** Các dòng chữ của mẫu (thiếu = chữ mẫu). Gạch đầu dòng: mỗi phần tử một ý (tối đa 8). */
@@ -34,6 +40,9 @@ export interface ThamSoMotion {
   sau?: string;
   /** Intro: tiêu đề là chữ 3D bay vào (three.js) thay cho chữ hiện từng từ. */
   baChieu?: boolean;
+  /** Mẫu thư viện K4: màu + font của brand kit, điểm cần chỉ của callout (toạ độ khung 0..1). */
+  brand?: BrandMotion;
+  diem?: [number, number];
 }
 
 type LopTho = Record<string, unknown>;
@@ -49,12 +58,13 @@ export function mauChuTren(hex: string): string {
 
 /** Nhóm lớp thô của một mẫu trong khung tỉ lệ R (rộng/cao). Thứ tự = thứ tự vẽ (dưới → trên). */
 export function taoMotion(ts: ThamSoMotion, R: number): LopTho[] {
+  if (!(MAU_MOTION as string[]).includes(ts.mau)) return taoMauThuVien(ts.mau, ts, R);
   const r = so(R) && R > 0.2 && R < 5 ? R : 16 / 9;
   const fx = (px: number) => (px * Math.min(r, 1)) / (1080 * r);
   const fy = (px: number) => (px * Math.min(r, 1)) / 1080;
   const m1 = laMau(ts.mau1) ? ts.mau1 : '#22d3e6';
   const m2 = laMau(ts.mau2) ? ts.mau2 : '#0b1220';
-  const mauSan = TEN_MOTION[ts.mau].chu;
+  const mauSan = TEN_MOTION[ts.mau as MauMotion].chu;
   const dsChu = (Array.isArray(ts.chu) ? ts.chu : []).filter((x): x is string => typeof x === 'string').map((x) => x.trim().slice(0, 200));
   const chu = (i: number) => dsChu[i] || (dsChu.length ? '' : mauSan[i] ?? '');
   const a = so(ts.batDau) ? Math.max(0, ts.batDau) : 0;

@@ -472,12 +472,19 @@ function chuanHoaChuDong(v: unknown): ChuDong | undefined {
   if (typeof v !== 'object' || !v) return undefined;
   const o = v as Record<string, unknown>;
   return {
-    kieu: mot(o.kieu, ['tung-tu', 'karaoke', 'go-chu', 'nay-tu'] as const, 'tung-tu'),
+    kieu: mot(o.kieu, ['tung-tu', 'karaoke', 'go-chu', 'nay-tu', 'pop-tu', 'zoom-tu'] as const, 'tung-tu'),
     tu: Array.isArray(o.tu) ? o.tu.slice(0, 500).filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0).map((x) => Math.min(VO_HAN, x)) : [],
     daiTu: so(o.daiTu, 0.35, 0.02, 5),
     mauTu: Array.isArray(o.mauTu) ? o.mauTu.slice(0, 80).filter((x): x is string => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)) : [],
     nhoe: bool(o.nhoe, true),
+    ...chuanHoaNhanTu(o),
   };
+}
+/** K4 — từ nhấn của chữ động (chỉ số từ, màu, hệ số phóng). */
+function chuanHoaNhanTu(o: Record<string, unknown>): Pick<ChuDong, 'nhan' | 'mauNhan' | 'phongNhan'> {
+  const nhan = Array.isArray(o.nhan) ? [...new Set(o.nhan.slice(0, 500).filter((x): x is number => Number.isInteger(x) && x >= 0 && x < 2000))] : [];
+  if (!nhan.length) return {};
+  return { nhan, ...(laMau(o.mauNhan) ? { mauNhan: o.mauNhan } : {}), phongNhan: so(o.phongNhan, 1.25, 1, 2) };
 }
 /** Tên tệp tài nguyên: chỉ `<hex>.<đuôi ảnh>` do main tự đặt. */
 export const laTenTaiNguyen = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8,64}\.(png|jpe?g|webp|svg|json|glb)$/i.test(v);

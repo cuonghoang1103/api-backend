@@ -18,17 +18,20 @@ import { TabBoLoc, TabChuyenCanh, TabDieuChinh, TabHieuUngNhip } from './BangHie
 import { daiDung, dungTai } from '../../shared/toc';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { ChenMotion } from './Bang3d';
+import { BangMauMotion } from './BangMauMotion';
 import { KhoStock } from './KhoStock';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 import { NutBrandEx } from './NutBrandEx';
 import { NutSoatGoi } from './SoatGoiDangBai';
 import { BangLamSach } from './BangLamSach';
 import { BangMixer } from './BangMixer';
+import { AmThanhTuDong } from './AmThanhTuDong';
 import { CongCuVeHinh } from './BangHinh';
 import { TabLook } from './TabLook';
+import { TabMau } from './TabMau';
 
 export type TabCongCu =
-  | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'look' | 'dieu-chinh'
+  | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'look' | 'mau-lop' | 'dieu-chinh'
   | 'khung' | 'cat' | 'bia' | 'mau' | 'ai';
 
 /** Ray công cụ kiểu CapCut. `sapCo` = chỗ đã chừa cho đợt sau (bấm vào thấy kế hoạch, không phải nút chết). */
@@ -45,6 +48,7 @@ const RAY: Array<{ k: TabCongCu; ten: string; ic: (s?: number) => ReactNode; mo:
   { k: 'chuyen-canh', ten: 'Chuyển cảnh', ic: Icon.chuyenCanh, mo: 'Whip, zoom, xoay, glitch + 58 kiểu xfade từ kho' },
   { k: 'bo-loc', ten: 'Bộ lọc', ic: Icon.boLoc, mo: 'Bộ màu LUT từ kho, độ mạnh 0–100 %' },
   { k: 'look', ten: 'Look', ic: Icon.dungPhim, mo: 'Look điện ảnh 1 chạm: Cinematic, Vlog ấm, Tech tối, Phim… — LUT + hạt + halation + khung đen' },
+  { k: 'mau-lop', ten: 'Màu', ic: Icon.dieuChinh, mo: 'Chỉnh màu nhiều lớp kiểu DaVinci: bánh xe, đường cong, HSL, mặt nạ, khớp màu, kính đo' },
   { k: 'dieu-chinh', ten: 'Điều chỉnh', ic: Icon.dieuChinh, mo: 'Sáng, tương phản, bão hoà, nhiệt độ, hạt phim, tối viền, lớp phủ' },
   { k: 'mau', ten: 'Mẫu', ic: Icon.mauDung, mo: 'Mẫu intro/outro, mẫu chữ động (đợt sau)', sapCo: true },
   { k: 'ai', ten: 'AI', ic: Icon.ai, mo: 'Tự phụ đề, cắt lặng, khử ồn, xoá phông… (đợt sau)', sapCo: true },
@@ -127,6 +131,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
   if (tab === 'bo-loc') return <TabBoLoc duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} xemThu={async (d) => { const r = await window.ctlt.khungMau(mucId, d, t); return r.ok && r.url ? r.url : null; }} />;
   if (tab === 'dieu-chinh') return <TabDieuChinh duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} layKhung={async () => { const r = await window.ctlt.khungMau(mucId, duAn, t); return r.ok && r.url ? r.url : null; }} />;
   if (tab === 'look') return <TabLook duAn={duAn} t={t} chon={idChon} thucHien={thucHien} mucId={mucId} />;
+  if (tab === 'mau-lop') return <TabMau duAn={duAn} t={t} chon={idChon} thucHien={thucHien} mucId={mucId} />;
   if (tab === 'hieu-ung') return <TabHieuUngNhip duAn={duAn} thucHien={thucHien} />;
   const chon = (r: { idMoi?: string }) => { if (r.idMoi) datChon(r.idMoi); };
   const den = Math.min(tong || t + 5, t + 5);
@@ -158,6 +163,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
           </div>
         </div>
         <ChenMotion t={t} tong={tong} thucHien={thucHien} datChon={datChon} />
+        <BangMauMotion duAn={duAn} t={t} mucId={mucId} datChon={datChon} baoToast={baoToast} />
         <h3>Motion dựng sẵn từ kho</h3>
         <div className="khoi">
           <KhoLuoi loai={['preset-motion']} nhanDung="Chèn" dung={(mk) => void goiCongCu('them_tu_kho', { id: mk.id }).then((r) => baoToast(r.loi ?? String(r.ketQua)))} />
@@ -355,6 +361,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
         </div>
         <BangLamSach duAn={duAn} thucHien={thucHien} mucId={mucId} t={t} baoToast={baoToast} />
         <BangMixer duAn={duAn} thucHien={thucHien} mucId={mucId} baoToast={baoToast} />
+        <AmThanhTuDong duAn={duAn} thucHien={thucHien} mucId={mucId} baoToast={baoToast} />
         <LamSachTieng duAn={duAn} thucHien={thucHien} mucId={mucId} baoToast={baoToast} />
         {duAn.amPhu.length > 0 && (
           <>

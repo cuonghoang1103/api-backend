@@ -20,6 +20,9 @@ export const KIEU_CHU_DONG = {
   karaoke: { ten: 'Karaoke (từ đang nói đổi màu)', kieu: 'karaoke' as const, mau: '#ffffff', mauTu: ['#ffe14d'] },
   'tung-tu': { ten: 'Hiện từng từ', kieu: 'tung-tu' as const, mau: '#ffffff', mauTu: [] as string[] },
   'nay-tu': { ten: 'Nảy từng từ (TikTok)', kieu: 'nay-tu' as const, mau: '#ffffff', mauTu: ['#ffffff', '#6ee7ff', '#ffe14d'] },
+  // K4 — caption creator: dựng bằng `lenhCaption` (shared/chuDongLoi.ts — từ khoá tô màu + phóng, 1–3 từ, emoji).
+  hormozi: { ten: 'Hormozi (từ khoá tô màu)', kieu: 'pop-tu' as const, mau: '#ffffff', mauTu: [] as string[] },
+  mrbeast: { ten: 'MrBeast (nảy + emoji)', kieu: 'nay-tu' as const, mau: '#ffffff', mauTu: [] as string[] },
 };
 export type KieuChuDongPD = keyof typeof KIEU_CHU_DONG;
 

@@ -7,7 +7,7 @@
  */
 import type { CauTg, DuAn, KieuPhuDe, Lop, LopChu, MatNa } from '../../shared/duAn';
 import { khungDong } from './anhDong';
-import { mocTu, tachTu, trangThaiHinh, trangThaiTu } from '../../shared/hoatHinh';
+import { mocTu, phongTu, tachTu, trangThaiHinh, trangThaiTu } from '../../shared/hoatHinh';
 import { chuDemSo } from '../../shared/baChieu';
 import { veLopDong } from './lopDong';
 import { veBangDuongMoi, veHinhMoi } from './veHinh';
@@ -56,7 +56,16 @@ export function kichThuocLop(l: Lop, W: number, H: number, anh?: KhoAnh): { w: n
     const px = l.co * s;
     c.font = fontChu(l, px);
     const dong = l.noiDung.split('\n');
-    const rong = Math.max(px * 0.5, ...dong.map((d) => c.measureText(d).width));
+    // Chữ động có từ NHẤN (K4): từ nhấn chiếm chỗ theo cỡ đã phóng ⇒ hộp rộng đúng bằng phần vẽ.
+    const nhan = l.chuDong?.nhan?.length ? l.chuDong : null;
+    const doDong = (d: string, di: number) => {
+      if (!nhan) return c.measureText(d).width;
+      const tu = tachTu(l.noiDung);
+      const cach = c.measureText(' ').width;
+      const cua = tu.map((x, k) => ({ ...x, k })).filter((x) => x.dong === di);
+      return cua.reduce((a2, x) => a2 + c.measureText(x.tu).width * phongTu(nhan, x.k), 0) + cach * Math.max(0, cua.length - 1);
+    };
+    const rong = Math.max(px * 0.5, ...dong.map(doDong));
     const pad = l.nen.bat ? { x: px * 0.4, y: px * 0.2 } : { x: 0, y: 0 };
     return { w: rong + pad.x * 2, h: dong.length * px * 1.22 + pad.y * 2 };
   }
@@ -145,17 +154,19 @@ function veChu(c: Ctx, l: LopChu, w: number, h: number, s: number, r: number, W:
   dong.forEach((_, di) => {
     const cacTu: Array<{ tu: string; k: number; rong: number }> = [];
     while (i < tu.length && tu[i].dong === di) { cacTu.push({ tu: tu[i].tu, k: i, rong: c.measureText(tu[i].tu).width }); i += 1; }
-    const tong = cacTu.reduce((a2, x) => a2 + x.rong, 0) + cach * Math.max(0, cacTu.length - 1);
+    // Từ nhấn (K4) chiếm chỗ theo cỡ đã phóng.
+    const tong = cacTu.reduce((a2, x) => a2 + x.rong * phongTu(cd, x.k), 0) + cach * Math.max(0, cacTu.length - 1);
     let x = canh === 'trai' ? -w / 2 + padX : canh === 'phai' ? w / 2 - padX - tong : -tong / 2;
     const y = -((dong.length - 1) * lh) / 2 + di * lh;
     for (const t of cacTu) {
       const st = trangThaiTu(cd, moc[t.k], t.k + 1 < moc.length ? moc[t.k + 1] : null, r);
-      const mau = cd.mauTu.length ? cd.mauTu[t.k % cd.mauTu.length] : l.mau;
+      const ph = phongTu(cd, t.k);
+      const mau = ph !== 1 && cd.mauNhan ? cd.mauNhan : cd.mauTu.length ? cd.mauTu[t.k % cd.mauTu.length] : l.mau;
       if (st.hien > 0.001) {
         c.save();
-        const cx = x + t.rong / 2;
+        const cx = x + (t.rong * ph) / 2;
         c.translate(cx, y);
-        if (st.tiLe !== 1) c.scale(st.tiLe, st.tiLe);
+        if (st.tiLe * ph !== 1) c.scale(st.tiLe * ph, st.tiLe * ph);
         c.globalAlpha *= st.hien;
         if (st.nhoe > 0.2) c.filter = `blur(${(st.nhoe / 1000) * minWH}px)`;
         if (cd.kieu === 'karaoke') {
@@ -164,12 +175,12 @@ function veChu(c: Ctx, l: LopChu, w: number, h: number, s: number, r: number, W:
             c.beginPath();
             c.rect(-t.rong / 2 - px, -lh, (t.rong + px) * st.daHat + px * (st.daHat >= 1 ? 1 : 0), lh * 2);
             c.clip();
-            mau1(t.tu, -t.rong / 2, 0, cd.mauTu[0] ?? '#f3c26b');
+            mau1(t.tu, -t.rong / 2, 0, ph !== 1 && cd.mauNhan ? cd.mauNhan : cd.mauTu[0] ?? '#f3c26b');
           }
         } else mau1(t.tu, -t.rong / 2, 0, mau);
         c.restore();
       }
-      x += t.rong + cach;
+      x += t.rong * ph + cach;
     }
   });
 }

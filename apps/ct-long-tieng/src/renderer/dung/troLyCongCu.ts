@@ -286,6 +286,8 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
     case 'them_tu_kho':
       return themTuKho(o, n);
     case 'phu_de_dong':
+      // Kiểu caption creator (K4: hormozi / mrbeast) ⇒ công cụ kieu_caption của nhóm motion (congCu/motion.ts).
+      if ((o.kieu === 'hormozi' || o.kieu === 'mrbeast') && CONG_CU_THEM.kieu_caption) return CONG_CU_THEM.kieu_caption(o, n);
       return phuDeDong(o, n);
     case 'kieu_phu_de': {
       const k = typeof o.mau === 'string' ? KIEU_PHU_DE[o.mau] : undefined;

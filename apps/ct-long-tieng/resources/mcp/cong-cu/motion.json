@@ -1,0 +1,56 @@
+[
+  {
+    "name": "mau_motion",
+    "description": "Chèn MẪU MOTION CREATOR (24 mẫu, tự lấy màu + font từ brand kit, tự vừa vùng an toàn của khung 16:9 / 9:16; một ⌘Z gỡ cả mẫu). Gọi KHÔNG có ten ⇒ trả danh sách mẫu theo nhóm. nhom: tieu-de (td-dap-tu, td-gach-chan, td-khung-ve, td-3d-kim-loai, td-3d-neon, td-3d-dat-set — 3D có đèn HDRI) | lower-third (lt-kinh-mo, lt-vach-doc, lt-hai-tang, lt-avatar; chu [tên, chức danh]) | keu-goi (kg-dang-ky, kg-theo-doi, kg-chuong) | hashtag (ht-chip: chu = các #tag; ht-chu-de-go; ht-bang-nghieng) | callout (co-khoanh, co-mui-ten, co-khung-dut, co-tieu-diem — diem [x, y] = chỗ cần chỉ, toạ độ khung 0..1, xem_khung trước) | dem-nguoc (dn-3-2-1: tu = số bắt đầu; dn-tien-do: den = % đích) | outro (ot-cam-on, ot-hen-gap). ten = mã mẫu (hoặc tên tiếng Việt), chu = các dòng chữ của mẫu (thiếu = chữ mẫu), t = giây DỰNG bắt đầu (mặc định đầu phát), dai hoặc ketThuc. Vd bảng tên ở giây 2: {ten:\"lt-kinh-mo\", chu:[\"Cường Hoàng\",\"DevOps\"], t:2}.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nhom": { "type": "string", "enum": ["tieu-de", "lower-third", "keu-goi", "hashtag", "callout", "dem-nguoc", "outro"] },
+        "ten": { "type": "string" },
+        "chu": { "type": "array", "items": { "type": "string" }, "maxItems": 8 },
+        "t": { "type": "number", "minimum": 0 },
+        "dai": { "type": "number", "minimum": 0.5 },
+        "ketThuc": { "type": "number", "minimum": 0 },
+        "diem": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "tu": { "type": "number" },
+        "den": { "type": "number" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "chu_dong_tu_loi",
+    "description": "KINETIC TYPOGRAPHY từ lời nói: biến đoạn lời [tu, den) (giây DỰNG) thành chữ to giữa khung, từng từ hiện đúng nhịp nói theo mốc từng từ của phụ đề tự động. kieu nhay (nảy từng từ) | zoom (từ đập vào) | to-mau (tô màu theo lời). tuKhoa = các từ cần nhấn (màu nhấn brand + phóng to; thiếu ⇒ máy tự chọn). Cần phụ đề đã có mốc từ (tao_phu_de). Dùng cho câu chốt / câu móc, 2–6 giây; đọc doc_phu_de để lấy giây câu.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tu": { "type": "number", "minimum": 0 },
+        "den": { "type": "number", "minimum": 0 },
+        "kieu": { "type": "string", "enum": ["nhay", "zoom", "to-mau"] },
+        "tuKhoa": { "type": "array", "items": { "type": "string" }, "maxItems": 20 }
+      },
+      "required": ["tu", "den"],
+      "additionalProperties": false
+    },
+    "hetGioMs": 60000
+  },
+  {
+    "name": "kieu_caption",
+    "description": "CAPTION KIỂU CREATOR cho cả video (kiểu mới của phụ đề động, thay cụm phụ đề động cũ + tắt phụ đề đốt): kieu hormozi (IN HOA đậm viền đen, 1–3 từ mỗi lần, từ khoá tô vàng + phóng to, từ bật ra đúng lúc nói) | mrbeast (chữ to nảy từng từ, nghiêng so le, từ khoá màu nhấn, emoji theo nghĩa từ khoá — emoji false để tắt, hoặc emoji {\"từ\": \"🐳\"}). tuKhoa = các từ cần nhấn — NÊN tự chọn 1 từ/câu từ doc_phu_de (danh từ/thuật ngữ/số); thiếu ⇒ máy tự chọn theo luật. tu/den (giây dựng) = chỉ một đoạn. y, co ghi đè vị trí / cỡ.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kieu": { "type": "string", "enum": ["hormozi", "mrbeast"] },
+        "tuKhoa": { "type": "array", "items": { "type": "string" }, "maxItems": 200 },
+        "emoji": { "anyOf": [{ "type": "boolean" }, { "type": "object", "additionalProperties": { "type": "string" } }] },
+        "tu": { "type": "number", "minimum": 0 },
+        "den": { "type": "number", "minimum": 0 },
+        "y": { "type": "number" },
+        "co": { "type": "number" }
+      },
+      "required": ["kieu"],
+      "additionalProperties": false
+    },
+    "hetGioMs": 60000
+  }
+]

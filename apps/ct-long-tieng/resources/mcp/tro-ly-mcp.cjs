@@ -135,8 +135,8 @@ const CONG_CU = [
   },
   {
     name: 'phu_de_dong',
-    description: 'Phụ đề động TỪNG TỪ kiểu TikTok/Reels: dựng lớp chữ theo mốc từng từ của phụ đề tự động (khớp cả khi đã cắt / đổi tốc độ), mỗi cụm 3–5 từ một lớp. kieu karaoke | tung-tu | nay-tu; inHoa; nen (tấm nền tối sau chữ — dễ đọc trên B-roll sáng/nhiều chữ); y (0..1), co (cỡ chữ), toiDa (từ/cụm). Thay cụm cũ, tắt phụ đề đốt thường. Nguồn chưa có mốc từ ⇒ gọi tao_phu_de trước.',
-    inputSchema: { type: 'object', properties: { kieu: { type: 'string', enum: ['karaoke', 'tung-tu', 'nay-tu'] }, inHoa: { type: 'boolean' }, nen: { type: 'boolean' }, y: { type: 'number' }, co: { type: 'number' }, toiDa: { type: 'number' } }, additionalProperties: false },
+    description: 'Phụ đề động TỪNG TỪ kiểu TikTok/Reels: dựng lớp chữ theo mốc từng từ của phụ đề tự động (khớp cả khi đã cắt / đổi tốc độ), mỗi cụm 3–5 từ một lớp. kieu karaoke | tung-tu | nay-tu | hormozi (IN HOA viền đen 1–3 từ, từ khoá tô màu + phóng) | mrbeast (chữ to nảy, emoji theo từ khoá; emoji false để tắt) — hai kiểu sau nhận tuKhoa [từ cần nhấn, tự chọn từ lời] (thiếu ⇒ máy tự chọn); inHoa; nen (tấm nền tối sau chữ — dễ đọc trên B-roll sáng/nhiều chữ); y (0..1), co (cỡ chữ), toiDa (từ/cụm). Thay cụm cũ, tắt phụ đề đốt thường. Nguồn chưa có mốc từ ⇒ gọi tao_phu_de trước.',
+    inputSchema: { type: 'object', properties: { kieu: { type: 'string', enum: ['karaoke', 'tung-tu', 'nay-tu', 'hormozi', 'mrbeast'] }, inHoa: { type: 'boolean' }, nen: { type: 'boolean' }, y: { type: 'number' }, co: { type: 'number' }, toiDa: { type: 'number' }, tuKhoa: { type: 'array', items: { type: 'string' } }, emoji: { type: 'boolean' } }, additionalProperties: false },
   },
   {
     name: 'kieu_phu_de',

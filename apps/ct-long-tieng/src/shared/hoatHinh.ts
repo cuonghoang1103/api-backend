@@ -54,8 +54,11 @@ export interface HoatHinh {
   daiRa: number;
 }
 
-export type KieuChuDong = 'tung-tu' | 'karaoke' | 'go-chu' | 'nay-tu';
-export const TEN_CHU_DONG: Record<KieuChuDong, string> = { 'tung-tu': 'Hiện từng từ', karaoke: 'Karaoke', 'go-chu': 'Gõ chữ', 'nay-tu': 'Nảy từng từ' };
+export type KieuChuDong = 'tung-tu' | 'karaoke' | 'go-chu' | 'nay-tu' | 'pop-tu' | 'zoom-tu';
+export const TEN_CHU_DONG: Record<KieuChuDong, string> = {
+  'tung-tu': 'Hiện từng từ', karaoke: 'Karaoke', 'go-chu': 'Gõ chữ', 'nay-tu': 'Nảy từng từ', 'pop-tu': 'Bật từng từ (Hormozi)', 'zoom-tu': 'Đập từng từ (zoom)',
+};
+export const KIEU_CHU_DONG_DS: KieuChuDong[] = ['tung-tu', 'karaoke', 'go-chu', 'nay-tu', 'pop-tu', 'zoom-tu'];
 
 export interface ChuDong {
   kieu: KieuChuDong;
@@ -67,7 +70,18 @@ export interface ChuDong {
   mauTu: string[];
   /** Từ mới hiện thì nhoè rồi nét dần. */
   nhoe: boolean;
+  /**
+   * K4 — chỉ số các từ NHẤN (từ khoá, đếm theo `tachTu`): tô `mauNhan` + phóng `phongNhan` (caption Hormozi /
+   * MrBeast, kinetic typography). Bố cục dòng tính cả phần phóng nên từ nhấn không đè từ bên cạnh.
+   */
+  nhan?: number[];
+  mauNhan?: string;
+  /** Hệ số phóng của từ nhấn 1..2 (thiếu = 1,25). */
+  phongNhan?: number;
 }
+
+/** Từ thứ k có được nhấn không + hệ số phóng của nó. */
+export const phongTu = (cd: Pick<ChuDong, 'nhan' | 'phongNhan'>, k: number): number => (cd.nhan?.includes(k) ? cd.phongNhan ?? 1.25 : 1);
 
 /** Trạng thái vẽ của lớp ở một giây. */
 export interface TrangThaiHinh extends GiaTriLop {
@@ -252,6 +266,10 @@ export function trangThaiTu(cd: ChuDong, moc: number, mocSau: number | null, r: 
   }
   if (cd.kieu === 'go-chu') return { hien: r >= moc ? 1 : 0, nhoe: 0, tiLe: 1, daHat: 1 };
   if (cd.kieu === 'nay-tu') return { hien: kep(p * 3), nhoe: 0, tiLe: Math.max(0, apEm('nay', p)), daHat: 1 };
+  // Bật (Hormozi): bật nhanh từ 55 % lên hơi quá cỡ rồi về đúng cỡ — gọn, không nhoè.
+  if (cd.kieu === 'pop-tu') return { hien: kep(p * 4), nhoe: 0, tiLe: 0.55 + 0.45 * Math.max(0, apEm('nay', p)), daHat: 1 };
+  // Đập (kinetic): từ lao từ cỡ 2,4× xuống đúng cỡ, nhoè nhẹ lúc đầu.
+  if (cd.kieu === 'zoom-tu') return { hien: apEm('ra', kep(p * 1.6)), nhoe: 14 * (1 - apEm('ra', p)), tiLe: 1 + 1.4 * (1 - apEm('ra', p)), daHat: 1 };
   return { hien: apEm('ra', p), nhoe: cd.nhoe ? 30 * (1 - apEm('ra', p)) : 0, tiLe: 1 + (cd.nhoe ? 0.12 : 0) * (1 - apEm('ra', p)), daHat: 1 };
 }
 

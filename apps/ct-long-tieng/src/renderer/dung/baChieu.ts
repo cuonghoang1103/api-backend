@@ -210,6 +210,10 @@ function taoChatLieu(kieu: ChatLieu3d, mau: string, vai: 'mat' | 'canh', map?: T
   else if (kieu === 'neon') {
     const sang = new THREE.Color(mau).multiplyScalar(vai === 'canh' ? 0.38 : 1);
     m = map ? new THREE.MeshBasicMaterial({ map, alphaTest: 0.5 }) : new THREE.MeshStandardMaterial({ color: 0x050505, emissive: sang, emissiveIntensity: 1, roughness: 0.6, metalness: 0, envMapIntensity: 0.15 });
+  } else if (kieu === 'dat-set') {
+    // Đất sét (K4): rất nhám, không kim loại, lớp "sheen" mịn như bề mặt nặn tay; mặt bên tối hơn để khối rõ.
+    const mauDs = new THREE.Color(map ? '#ffffff' : mau).multiplyScalar(vai === 'canh' ? 0.72 : 1);
+    m = new THREE.MeshPhysicalMaterial({ ...co, color: mauDs, metalness: 0, roughness: 0.92, sheen: 0.6, sheenRoughness: 0.8, sheenColor: new THREE.Color('#ffffff'), envMapIntensity: 0.9 });
   } else m = new THREE.MeshStandardMaterial({ ...co, metalness: 0, roughness: 0.82, envMapIntensity: 0.35 });
   if (chatLieu.size > 200) { for (const x of chatLieu.values()) x.dispose(); chatLieu.clear(); }
   chatLieu.set(khoa, m);

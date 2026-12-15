@@ -25,7 +25,7 @@ describe('brand kit', () => {
     const tam = (tc: { doc?: boolean; tiLe?: number }) => lenhApBrand(d, BRAND_MAC_DINH, 60, tc).duAn.lop.find((l) => l.ten.endsWith('tấm lót'))!.rong;
     expect(tam({ tiLe: 9 / 16 })).toBeGreaterThan(tam({ doc: true }) * 1.5);
     // Dọc: chữ bảng tên phóng 1,4× (đo theo cạnh ngắn 1080 nên trên màn hình cao trông bé), nằm dưới logo 0,15.
-    const ten = lenhApBrand(d, BRAND_MAC_DINH, 60, { tiLe: 9 / 16 }).duAn.lop.find((l) => l.loai === 'chu' && l.ten.includes('Lower third') && l.co > 60);
+    const ten = lenhApBrand(d, BRAND_MAC_DINH, 60, { tiLe: 9 / 16 }).duAn.lop.find((l): l is Extract<typeof l, { loai: 'chu' }> => l.loai === 'chu' && l.ten.includes('Lower third') && l.co > 60);
     expect(ten && ten.co >= 80 && ten.y > 0.2 && ten.y < 0.35).toBe(true);
     // Không truyền doc ⇒ vẫn như cũ (khung goc coi là ngang).
     expect(lenhApBrand(d, BRAND_MAC_DINH, 60, {}).duAn.lop.some((l) => l.ten.startsWith(`${TIEN_TO_BRAND}Intro`))).toBe(true);

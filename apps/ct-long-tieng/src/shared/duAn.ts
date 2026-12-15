@@ -330,7 +330,28 @@ export interface DuAn {
   mau: MauToanBai;
   /** Hiệu ứng trên mốc nhịp (punch zoom, rung, chớp, tách RGB). */
   hieuUngNhip: HieuUngNhip;
+  /** Tiếng thay (đồng bộ theo sóng âm): clip của nguồn `nguon` phát tiếng của mục `muc` — điện thoại quay hình + mic rời thu tiếng. */
+  tiengThay?: TiengThay[];
   capNhat: string;
+}
+
+/**
+ * Mọi clip (rãnh chính) của nguồn `nguon` lấy TIẾNG từ mục thư viện `muc` thay cho tiếng của chính video: giây `t` của
+ * nguồn ⇒ giây `lech + toc · t` của tệp tiếng (kết quả "Đồng bộ nguồn", `shared/dongBo.ts`). Âm lượng / tắt tiếng của clip
+ * vẫn áp như thường; clip đang dùng tiếng tách (giọng/nhạc) thì giữ tiếng tách.
+ */
+export interface TiengThay { nguon: string; muc: string; lech: number; toc: number }
+
+export function chuanHoaTiengThay(v: unknown): TiengThay[] {
+  if (!Array.isArray(v)) return [];
+  const ra: TiengThay[] = [];
+  for (const x of v.slice(0, 50)) {
+    if (typeof x !== 'object' || !x) continue;
+    const o = x as Record<string, unknown>;
+    if (!laNguonClip(o.nguon) || !laNguonClip(o.muc) || o.muc === o.nguon || ra.some((r) => r.nguon === o.nguon)) continue;
+    ra.push({ nguon: o.nguon, muc: o.muc, lech: so(o.lech, 0, -3600, 3600), toc: so(o.toc, 1, 0.98, 1.02) });
+  }
+  return ra;
 }
 
 export const FONT_CHU = ['Be Vietnam Pro', 'Helvetica Neue', 'Arial', 'Avenir Next', 'Georgia', 'Times New Roman', 'Futura', 'Menlo', 'Impact'] as const;
@@ -728,6 +749,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
     },
     mau: chuanHoaMau(o.mau),
     hieuUngNhip: chuanHoaNhip(o.hieuUngNhip),
+    ...(() => { const tt = chuanHoaTiengThay(o.tiengThay); return tt.length ? { tiengThay: tt } : {}; })(),
     capNhat: typeof o.capNhat === 'string' && !Number.isNaN(Date.parse(o.capNhat)) ? o.capNhat : md.capNhat,
   };
 }

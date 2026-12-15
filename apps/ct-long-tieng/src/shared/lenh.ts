@@ -17,8 +17,9 @@ import { BA_CHIEU_MAC_DINH, type BaChieu } from './baChieu';
 import { laTepLottie, laTepMoHinh, loiClipMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { MAU_MOTION, taoMotion, type ThamSoMotion } from './motion';
 import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
+import { doanGocMay } from './dongBo';
 import {
-  chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
+  chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
   type ChuyenCanh, type ChuyenDong,
 } from './duAn';
@@ -73,6 +74,8 @@ export type Lenh =
   | { loai: 'themVideoPhu'; nguon: string; a: number; b: number; batDau?: number; vua?: 'phu' | 'khung'; x?: number; y?: number; rong?: number; bo?: number; amLuong?: number; ten?: string; khoaMau?: { mau?: string; nguong?: number; mem?: number } | null; khoId?: string }
   | { loai: 'suaVideoPhu'; id: string; thayDoi: Partial<Omit<VideoPhu, 'id'>> }
   | { loai: 'xoaVideoPhu'; id: string }
+  | { loai: 'dongBoTieng'; nguon: string; muc: string | null; lech?: number; toc?: number }
+  | { loai: 'themGocMay'; nguon: string; muc: string; lech: number; toc?: number; vua?: 'phu' | 'khung'; thoiLuongMuc?: number }
   // Âm thanh, phụ đề, khung, xuất
   | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean; lamRoGiong?: boolean }
   | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
@@ -126,6 +129,8 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   themVideoPhu: 'Chèn VIDEO PHỦ (B-roll / PiP / phông xanh) lên trên rãnh chính: khúc [a, b] (giây nguồn) của nguon (\'\' = video chính, hoặc mã mục thư viện) từ giây dựng batDau. vua phu (phủ kín khung — B-roll, mặc định) | khung (khung nhỏ giữ tỉ lệ — PiP; rong 0..1, x/y tâm 0..1, bo góc px). Tiếng mặc định tắt (amLuong 0..2) nên giọng rãnh chính vẫn nghe. khoaMau {mau #rrggbb, nguong 0..1, mem 0..1} = tách phông xanh. Video STOCK từ kho (thành phố, thiên nhiên…) thì dùng them_tu_kho {id hoặc tim, loai: "video-stock", batDau} — app tự nhập tệp + ghi nguồn.',
   suaVideoPhu: 'Sửa video phủ theo id: a, b, batDau, vua, x, y, rong, bo, amLuong, khoaMau (null = bỏ), an, ten.',
   xoaVideoPhu: 'Xoá video phủ theo id.',
+  dongBoTieng: 'THAY TIẾNG camera bằng tiếng mic rời (sau khi đồng bộ theo sóng âm — công cụ dong_bo_nguon tính lech/toc): mọi clip của nguon (\'\' = video chính, hoặc mã mục) phát tiếng của mục muc (tệp tiếng/video thư viện) tại giây lech + toc·t (t = giây nguồn), tiếng camera tắt; cắt/xoá/đổi tốc độ clip sau đó vẫn khớp. muc null = trả lại tiếng camera.',
+  themGocMay: 'Thêm GÓC MÁY thứ hai đã khớp giờ: với mỗi clip (tốc độ 1) của nguon trên rãnh chính, chèn video phủ của mục muc đúng giờ t_muc = lech + toc·t (lech/toc từ dong_bo_nguon); vua phu (đổi hẳn sang góc 2 — sau đó cắt/xoá bớt video phủ để chỉ hiện góc 2 ở đoạn muốn) | khung (PiP). Tiếng góc 2 tắt. thoiLuongMuc = độ dài video góc 2 (để không chèn phần nó chưa ghi).',
   datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok), lamRoGiong = làm rõ tiếng nói (lọc ù, nâng dải giọng, nén, cân độ to câu).',
   catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
@@ -568,6 +573,37 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'datLaiCat':
       if (!Number.isFinite(thoiLuong)) return { duAn: d, loi: 'Chưa biết độ dài video chính.' };
       return { duAn: { ...d, chuoi: [{ id: 'c1', nguon: '', a: 0, b: thoiLuong, amLuong: 1, tat: false }] } };
+    case 'dongBoTieng': {
+      if (!laNguonClip(lenh.nguon ?? '')) return { duAn: d, loi: 'Nguồn video không hợp lệ.' };
+      const cu = d.tiengThay ?? [];
+      const con = cu.filter((x) => x.nguon !== lenh.nguon);
+      if (lenh.muc === null || lenh.muc === undefined) {
+        if (con.length === cu.length) return { duAn: d, loi: 'Nguồn này đang dùng tiếng của chính nó.' };
+        const { tiengThay: _bo, ...r } = d;
+        return { duAn: con.length ? { ...r, tiengThay: con } : r };
+      }
+      if (!d.chuoi.some((c) => c.nguon === lenh.nguon)) return { duAn: d, loi: 'Rãnh chính không có clip nào của nguồn này.' };
+      const tt = chuanHoaTiengThay([{ nguon: lenh.nguon, muc: lenh.muc, lech: so(lenh.lech) ? lenh.lech : 0, toc: so(lenh.toc) ? lenh.toc : 1 }]);
+      if (!tt.length) return { duAn: d, loi: 'Mục tiếng không hợp lệ (phải là mục thư viện khác nguồn video).' };
+      return { duAn: { ...d, tiengThay: [...con, tt[0]] } };
+    }
+    case 'themGocMay': {
+      if (!laNguonClip(lenh.nguon ?? '') || !laNguonClip(lenh.muc) || lenh.muc === lenh.nguon) return { duAn: d, loi: 'Nguồn không hợp lệ.' };
+      if (!so(lenh.lech)) return { duAn: d, loi: 'Thiếu lech (giây) — chạy dong_bo_nguon trước.' };
+      const toc = so(lenh.toc) ? Math.max(0.98, Math.min(1.02, lenh.toc)) : 1;
+      const { doan, boQua } = doanGocMay(d.chuoi, lenh.nguon, { lech: lenh.lech, toc }, so(lenh.thoiLuongMuc) && lenh.thoiLuongMuc > 0 ? lenh.thoiLuongMuc : Infinity);
+      if (!doan.length) return { duAn: d, loi: `Không có đoạn nào để chèn góc máy${boQua.length ? ` (${boQua.join('; ')})` : ''}.` };
+      if (d.videoPhu.length + doan.length > 100) return { duAn: d, loi: `Cần ${doan.length} video phủ — vượt tối đa 100.` };
+      let r = d;
+      let idMoi: string | undefined;
+      for (const x of doan) {
+        const k = apDung(r, { loai: 'themVideoPhu', nguon: lenh.muc, a: x.a, b: x.b, batDau: x.batDau, vua: lenh.vua ?? 'phu', amLuong: 0, ten: 'Góc 2' });
+        if (k.loi) return { duAn: d, loi: k.loi };
+        r = k.duAn;
+        idMoi ??= k.idMoi;
+      }
+      return { duAn: r, ...(idMoi ? { idMoi } : {}) };
+    }
     case 'datAmThanh':
       return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, ...pick(L, ['ranh', 'amLuong', 'khuNhieu', 'giamNhacKhiNoi', 'chuanHoa', 'lamRoGiong']) } }) };
     case 'catKhoangLang': {

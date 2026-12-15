@@ -173,7 +173,16 @@ export async function docMocTu(goc: string, mucId: string): Promise<Array<{ a: n
   // của bản gốc — sửa theo lời / cắt từ đệm / phụ đề động chạy được với video tiếng Anh. Có `.vi.srt` thì giữ như cũ.
   const p = (await tepPhuDeVi(goc, mucId)) ?? (await tepPhuDeVi(goc, mucId, 'srt-goc'));
   if (!p) return null;
-  try { const v: unknown = JSON.parse(await fsp.readFile(p.replace(/\.srt$/i, '.tu.json'), 'utf8')); return laTu(v) ? v : null; } catch { return null; }
+  try { const v: unknown = JSON.parse(await fsp.readFile(p.replace(/\.srt$/i, '.tu.json'), 'utf8')); if (laTu(v)) return v; } catch { /* thử bản Whisper cạnh video */ }
+  // Mục lồng tiếng: phụ đề Việt là bản dịch ("<tên>.vi.srt") nhưng tao_phu_de ghi bản Whisper theo tên VIDEO
+  // ("<tên> [VI].vi.srt" + ".tu.json") ⇒ trước đây mốc từ không bao giờ được đọc, Trợ lý chờ Whisper mãi (M1, 15/12).
+  const thuMuc = path.dirname(p);
+  const duoi = /\.en\.srt$/i.test(p) ? '.en.tu.json' : '.vi.tu.json';
+  const ds = (await fsp.readdir(thuMuc).catch(() => [] as string[])).filter((x) => x.endsWith(duoi));
+  for (const ten of ds) {
+    try { const v: unknown = JSON.parse(await fsp.readFile(path.join(thuMuc, ten), 'utf8')); if (laTu(v) && v.length) return v; } catch { /* bỏ */ }
+  }
+  return null;
 }
 
 export async function ghiPhuDe(goc: string, mucId: string, srt: unknown, tu: unknown): Promise<{ ok: boolean; loi?: string }> {

@@ -2585,3 +2585,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `18195d65c` gỡ 2 dòng LookXem khỏi HEAD (cây làm việc giữ nguyên cho K1), commit phần UI còn lại chồng lên; kiểm typecheck + vitest trên worktree sạch ở HEAD.
 - **Ảnh hưởng:** HEAD `main` cục bộ không biên dịch được trong khoảng giữa hai commit; chưa push, chưa phát hành.
 - **Bài học:** stage và commit trong CÙNG một lệnh, kiểm `git diff --cached --name-only` ngay trước; hunk có dòng không khớp từ khoá ⇒ dùng cặp thay thế trên HEAD (`stage_mine.py`), không áp nguyên hunk; kiểm blob bằng cây dựng từ index, không bằng cây làm việc.
+
+### 15/12/2026 — CT Lồng Tiếng (M1): Trợ lý chờ Whisper mãi ở mục lồng tiếng — mốc từng từ có trên đĩa mà không bao giờ được đọc
+- **Triệu chứng:** "cắt từ chỗ mình nói 'máy ảo' tới hết câu" trên một mục lồng tiếng ⇒ Trợ lý gọi tao_phu_de, doc_loi lặp lại, rồi trả "đợi Whisper chép xong" — dù Whisper đã chép xong, tệp `.tu.json` nằm ngay trong thư mục.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/thuVien.ts › docMocTu` chỉ đọc `.tu.json` cạnh phụ đề Việt của mục (`<tên>.vi.srt` = bản DỊCH, không có mốc từ); tao_phu_de ghi bản Whisper theo tên VIDEO (`<tên> [VI].vi.srt` + `<tên> [VI].vi.tu.json`) ⇒ hai tên không bao giờ khớp.
+- **Cách sửa:** không có `.tu.json` cạnh phụ đề ⇒ tìm `*.vi.tu.json` (hoặc `*.en.tu.json` với bản gốc tiếng Anh) trong thư mục mục; commit M1 (thuVien.ts).
+- **Ảnh hưởng:** mọi tính năng cần mốc từ (sửa theo lời, cắt từ đệm, phụ đề động, xoa_doan theo lời) trên MỌI mục lồng tiếng — đã có từ trước, chưa ai thấy vì bộ thử dùng mục tự quay.
+- **Bài học:** bộ kiểm AI bằng câu thật trên dữ liệu thật bắt được lỗi đường dẫn mà test đơn vị (dữ liệu giả, tên chuẩn) không thấy — chạy bộ câu trên cả mục lồng tiếng lẫn mục tự quay.

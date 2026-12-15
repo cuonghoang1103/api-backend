@@ -8,6 +8,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { vietSrt } from '../shared/duAn';
 import { chiaCauPhuDe, docKhoangLang, timTuDem, type TuNoi } from '../shared/lamSachTieng';
+import { clipTimestamps, locCauBia, vungAm, type DoanWhisper } from '../shared/locLoiBia';
 import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
 import { chayFfmpeg, doTep, layFfmpeg } from './doVideo';
 
@@ -22,17 +23,47 @@ export async function khoangLangCua(p: string, nguong = -35, toiThieu = 0.6): Pr
 
 export const MO_HINH_WHISPER = 'mlx-community/whisper-large-v3-turbo';
 
+// clip_timestamps (argv[4]) = các vùng có tiếng do VAD năng lượng tìm (locLoiBia.vungAm) ⇒ Whisper không nghe chỗ im;
+// hallucination_silence_threshold bỏ thêm đoạn im > 2 s quanh câu đáng ngờ (cần word_timestamps). Trả số đo độ tin
+// của từng đoạn (no_speech_prob, avg_logprob, compression_ratio, xác suất từng từ) cho bộ lọc câu bịa ở main.
 const KICH_BAN = `
-import sys, json, numpy as np
+import sys, json, math, numpy as np
 import mlx_whisper
+def so(x, md):
+    return float(x) if isinstance(x, (int, float)) and math.isfinite(x) else md
 tep, mo_hinh, ngon_ngu = sys.argv[1], sys.argv[2], sys.argv[3]
+clip = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] else '0'
 am = np.fromfile(tep, dtype=np.float32)
 kq = mlx_whisper.transcribe(am, path_or_hf_repo=mo_hinh, language=None if ngon_ngu == 'auto' else ngon_ngu,
-                            verbose=False, condition_on_previous_text=False, no_speech_threshold=0.6, word_timestamps=True)
+                            verbose=False, condition_on_previous_text=False, no_speech_threshold=0.6, word_timestamps=True,
+                            clip_timestamps=clip, hallucination_silence_threshold=2.0)
 print('@@KQ@@' + json.dumps({'language': kq.get('language'),
-      'segments': [{'start': s['start'], 'end': s['end'], 'text': s['text']} for s in kq.get('segments', [])],
-      'words': [{'a': w['start'], 'b': w['end'], 'w': w['word']} for s in kq.get('segments', []) for w in s.get('words', [])]}, ensure_ascii=False))
+      'segments': [{'start': s['start'], 'end': s['end'], 'text': s['text'], 'no_speech_prob': so(s.get('no_speech_prob'), 0),
+                    'avg_logprob': so(s.get('avg_logprob'), -10), 'compression_ratio': so(s.get('compression_ratio'), 0),
+                    'words': [{'a': w['start'], 'b': w['end'], 'w': w['word'], 'p': so(w.get('probability'), 0)} for w in s.get('words', [])]}
+                   for s in kq.get('segments', [])]}, ensure_ascii=False, allow_nan=False))
 `;
+
+/** RMS từng khung 30 ms của tệp f32le mono 16 kHz — đọc theo luồng (video 1 giờ ≈ 230 MB, không nạp trọn). */
+async function rmsTepF32(p: string, khung = 0.03): Promise<Float64Array> {
+  const n = Math.round(16000 * khung);
+  const ra: number[] = [];
+  let tong = 0;
+  let dem = 0;
+  let du: Buffer = Buffer.alloc(0);
+  for await (const c of fs.createReadStream(p, { highWaterMark: 1 << 20 })) {
+    const b = du.length ? Buffer.concat([du, c as Buffer]) : (c as Buffer);
+    const het = b.length - (b.length % 4);
+    for (let i = 0; i < het; i += 4) {
+      const x = b.readFloatLE(i);
+      tong += x * x;
+      dem += 1;
+      if (dem === n) { ra.push(Math.sqrt(tong / n)); tong = 0; dem = 0; }
+    }
+    du = b.subarray(het);
+  }
+  return Float64Array.from(ra);
+}
 
 const dangLam = new Set<string>();
 
@@ -71,8 +102,11 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       if (r0.ma !== 0 || !fs.existsSync(raw)) throw new Error('Video không có tiếng để nghe.');
       const kb = path.join(tam, 'phu_de.py');
       await fsp.writeFile(kb, KICH_BAN);
-      const ketQua = await new Promise<{ language: string | null; segments: Array<{ start: number; end: number; text: string }>; words?: TuNoi[] }>((resolve, reject) => {
-        const proc = spawn(pyVenv(), [kb, raw, MO_HINH_WHISPER, ngonNgu], {
+      // VAD: chỉ đưa Whisper vùng có tiếng (mỗi vùng nói / nhạc chép riêng) ⇒ không bịa lời ở chỗ im.
+      const { vung } = vungAm(await rmsTepF32(raw));
+      if (!vung.length) throw new Error('Không nghe thấy lời nói nào trong video (toàn im lặng).');
+      const ketQua = await new Promise<{ language: string | null; segments: DoanWhisper[] }>((resolve, reject) => {
+        const proc = spawn(pyVenv(), [kb, raw, MO_HINH_WHISPER, ngonNgu, clipTimestamps(vung)], {
           windowsHide: true,
           env: { ...process.env, HF_HOME: path.join(thuMucPy(), 'hf'), HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
         });
@@ -106,16 +140,20 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
           reject(new Error(`Whisper lỗi (mã ${ma}): ${duoi.trim().split('\n').slice(-2).join(' | ').slice(-400)}`));
         });
       });
-      const cau = chiaCauPhuDe(ketQua.segments);
-      if (!cau.length) throw new Error('Không nghe thấy lời nói nào trong video.');
+      // Bỏ câu Whisper bịa (chỗ im / nhạc / mẫu "Hãy subscribe…") TRƯỚC khi chia câu + ghi mốc từ.
+      const loc = locCauBia(ketQua.segments, vung);
+      if (loc.bo.length) console.log(`[phu-de] bỏ ${loc.bo.length} câu bịa:`, loc.bo.map((x) => `${x.start.toFixed(1)}–${x.end.toFixed(1)} [${x.lyDo}] ${x.text.trim()}`).join(' | '));
+      const tuGiu: TuNoi[] = loc.giu.flatMap((x) => (x.words ?? []).map((w) => ({ a: w.a, b: w.b, w: w.w })));
+      const cau = chiaCauPhuDe(loc.giu);
+      if (!cau.length) throw new Error(loc.bo.length ? `Không nghe thấy lời nói nào trong video (đã bỏ ${loc.bo.length} câu Whisper bịa ở đoạn im / nhạc).` : 'Không nghe thấy lời nói nào trong video.');
       const ma = (ketQua.language ?? (ngonNgu === 'auto' ? 'vi' : ngonNgu)).toLowerCase();
       const goc = tepVideo.replace(/\.[^./\\]+$/, '');
       const dich = `${goc}.${ma === 'vi' ? 'vi' : ma}.srt`;
       if (fs.existsSync(dich)) await fsp.copyFile(dich, `${dich}.bak`);
       await fsp.writeFile(dich, vietSrt(cau));
       // Mốc từng từ (cắt từ đệm, phụ đề từng từ) — cạnh phụ đề, cùng mã ngôn ngữ.
-      if (ketQua.words?.length) await fsp.writeFile(dich.replace(/\.srt$/, '.tu.json'), JSON.stringify(ketQua.words.map((w) => ({ a: +w.a.toFixed(3), b: +w.b.toFixed(3), w: w.w }))));
-      datViec({ ...v, giai: 'xong', phanTram: 100, chiTiet: `${cau.length} câu (${ma === 'vi' ? 'tiếng Việt' : ma}) ⇒ ${path.basename(dich)}` });
+      if (tuGiu.length) await fsp.writeFile(dich.replace(/\.srt$/, '.tu.json'), JSON.stringify(tuGiu.map((w) => ({ a: +w.a.toFixed(3), b: +w.b.toFixed(3), w: w.w }))));
+      datViec({ ...v, giai: 'xong', phanTram: 100, chiTiet: `${cau.length} câu (${ma === 'vi' ? 'tiếng Việt' : ma})${loc.bo.length ? `, bỏ ${loc.bo.length} câu bịa ở đoạn im / nhạc` : ''} ⇒ ${path.basename(dich)}` });
       xong();
     } catch (e) {
       datViec({ ...v, giai: 'loi', loi: (e as Error).message });

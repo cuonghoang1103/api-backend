@@ -8,6 +8,7 @@ import { ThuVien } from './ThuVien';
 import { TrangChu } from './TrangChu';
 import { TrinhDung, ChonVideoDung } from './dung/TrinhDung';
 import { TrinhPhat } from './TrinhPhat';
+import { SU_KIEN_TOAST } from './toast';
 
 export type Trang = 'trang-chu' | 'thu-vien' | 'dung' | 'cai-dat';
 
@@ -43,6 +44,11 @@ export function App() {
   const [mucDung, datMucDung] = useState<string | null>(vt.muc);
   const [dangPhat, datDangPhat] = useState<MoPhat | null>(null);
   const [toast, baoToast] = useToast();
+  useEffect(() => {
+    const nghe = (e: Event) => { const chu = (e as CustomEvent<string>).detail; if (chu) baoToast(chu); };
+    window.addEventListener(SU_KIEN_TOAST, nghe);
+    return () => window.removeEventListener(SU_KIEN_TOAST, nghe);
+  }, [baoToast]);
 
   useEffect(() => {
     void window.ctlt.layTrangThai().then(datS);

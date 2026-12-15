@@ -10,6 +10,7 @@ import { Icon } from '../Hinh';
 import { tgChinhXac } from './TrinhDung';
 
 import { urlKho } from '../cauNoi';
+import { baoToastChung } from '../toast';
 
 export { urlKho };
 
@@ -55,7 +56,7 @@ export function KhoLuoi({ loai, dung, nhanDung = 'Thêm' }: { loai: LoaiKho[]; d
     datDangTai(m.id);
     const r = await window.ctlt.khoTai(m.id);
     datDangTai(null);
-    if (r.ok) lamMoi(); else window.alert(r.loi ?? 'Không tải được.');
+    if (r.ok) lamMoi(); else baoToastChung(`Không tải được "${m.ten}": ${r.loi ?? 'lỗi không rõ'}`);
   };
   const dsNhom = useMemo(() => {
     const dem = new Map<string, number>();

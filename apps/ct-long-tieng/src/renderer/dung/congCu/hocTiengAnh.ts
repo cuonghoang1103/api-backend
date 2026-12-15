@@ -253,14 +253,10 @@ export async function chamPhatAmCC(o: Record<string, unknown>, n: NguCanhTroLy):
 
 /** Kịch bản đang mở / gần nhất của máy nhắc chữ (đợt I2) nếu app có — không có thì null. */
 async function kichBanNhacChu(): Promise<string | null> {
-  const c = window.ctlt as unknown as Record<string, unknown>;
-  const f = c.nhacChuKichBan ?? c.nhacChuDsKichBan;
-  if (typeof f !== 'function') return null;
+  // Kịch bản đang nạp trong máy nhắc chữ (I2). CHỈ đọc trạng thái — nhacChuKichBan là hàm GHI, không gọi.
   try {
-    const v = await (f as () => Promise<unknown>)();
-    const ds = Array.isArray(v) ? v : [v];
-    const x = ds.find((y) => y && typeof y === 'object' && typeof (y as { chu?: unknown }).chu === 'string') as { chu: string } | undefined;
-    return x?.chu.trim() || null;
+    const t = await window.ctlt.nhacChuTrangThai();
+    return t.kichBan?.chu.trim() || null;
   } catch { return null; }
 }
 

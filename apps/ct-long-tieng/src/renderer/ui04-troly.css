@@ -121,6 +121,13 @@ html.ui-04 {
       display: flex; flex-wrap: wrap; gap: 6px;
       &.ngang { flex: none; flex-wrap: nowrap; overflow-x: auto; padding: 6px var(--k3) 0; scrollbar-width: none; }
       &.ngang::-webkit-scrollbar { display: none; }
+      /* Mờ mép phải: dãy chip cuộn ngang trông như "còn nữa" thay vì bị cắt cụt. Mặt nạ chỉ dùng độ mờ (currentColor =
+         đục), không thêm màu; đệm phải 28px để chip cuối khi cuộn hết nằm ngoài vùng mờ. */
+      &.ngang {
+        padding-right: 28px;
+        -webkit-mask-image: linear-gradient(to right, currentColor calc(100% - 28px), transparent);
+        mask-image: linear-gradient(to right, currentColor calc(100% - 28px), transparent);
+      }
     }
     .chip-tl {
       flex: none; height: var(--cao-nut-nho); padding: 0 10px;

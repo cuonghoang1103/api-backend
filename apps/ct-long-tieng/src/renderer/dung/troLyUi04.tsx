@@ -96,7 +96,7 @@ export function TheKetQua({ luot, vung, coDoi, ban, hoanTac, xem, phu }: {
             {Icon.hoanTac(12)} Hoàn tác
           </button>
           {vung && (
-            <button className="nut trong nho" onClick={xem} data-goi-y={vung.toanBai ? 'Tua về đầu để xem' : `Tua tới chỗ vừa sửa (${mmss(vung.a)})`} aria-label="Xem chỗ vừa sửa">
+            <button className="nut trong nho" onClick={xem} data-goi-y={vung.toanBai ? 'Phát từ đầu' : `Phát từ ngay trước chỗ vừa sửa (${mmss(vung.a)})`} aria-label="Xem chỗ vừa sửa">
               {IconTl.xem(13)} {vung.toanBai ? 'Xem từ đầu' : `Xem ${mmss(vung.a)}`}
             </button>
           )}

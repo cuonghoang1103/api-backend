@@ -41,7 +41,7 @@ type Dong = {
   luc?: number; luot?: string; iBuoc?: number;
 };
 /** Lịch sử của trình dựng (TrinhDung đặt `window.__ctltDung` khi mở) — để nút "Hoàn tác công thức" gỡ đúng một bước. */
-const lichSuDung = () => (window as unknown as { __ctltDung?: { duAn: () => unknown; hoanTac: () => void; tua?: (t: number) => void; lichSu?: () => LichSuDoc | null } }).__ctltDung;
+const lichSuDung = () => (window as unknown as { __ctltDung?: { duAn: () => unknown; hoanTac: () => void; tua?: (t: number) => void; phat?: () => void; lichSu?: () => LichSuDoc | null } }).__ctltDung;
 interface PhienChat { phien: string; daCo: boolean; dong: Dong[]; nao?: NaoTroLy; luot?: Record<string, LuotTroLy> }
 
 /** Giữ cuộc trò chuyện theo mục khi chuyển thẻ / đóng mở bảng. */
@@ -194,7 +194,12 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   const xemLuot = (id: string) => {
     const l = chatRef.current.luot?.[id];
     const v = l ? vungThayDoi(l.truoc, l.sau) : null;
-    if (v) lichSuDung()?.tua?.(v.toanBai ? 0 : Math.max(0, v.a - 0.3));
+    if (!v) return;
+    // "Xem" = tua tới ngay trước chỗ vừa sửa RỒI PHÁT (trước chỉ tua, người dùng phải bấm Space mới thấy thay đổi).
+    // Đợi 2 khung để trình phát đổi nguồn clip xong rồi mới phát.
+    const ld = lichSuDung();
+    ld?.tua?.(v.toanBai ? 0 : Math.max(0, v.a - 0.3));
+    requestAnimationFrame(() => requestAnimationFrame(() => ld?.phat?.()));
   };
   const chonChip = (c: ChipGoiY) => {
     datO(c.cau);

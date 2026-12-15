@@ -7,7 +7,7 @@ import { kichThuocXuat, type DuAn } from '../../../shared/duAn';
 import { TIEN_TO_LUOT } from '../../../shared/lenh';
 import { gopThongKe, type ThongKeLab } from '../../../shared/mauLop';
 import {
-  diemCatNhip, lenhApPhongCach, lenhZoomXenKe, moTaPhongCach, PHAN_AP, timPhongCach, type PhanApPC, type PhongCach,
+  diemCatNhip, giayNhipAp, lenhApPhongCach, lenhZoomXenKe, moTaPhongCach, nhipKhongSuyDuoc, PHAN_AP, timPhongCach, type PhanApPC, type PhongCach,
 } from '../../../shared/phongCach';
 import { thongKeClip } from '../khopMau';
 import { layLuotGop, type NguCanhTroLy } from '../troLyCongCu';
@@ -40,7 +40,7 @@ async function layDs(): Promise<PhongCach[]> { return (await window.ctlt.phongCa
 const hoc: XuLyCongCu = async (o) => {
   const anh = Array.isArray(o.anh) ? o.anh.filter((x): x is string => typeof x === 'string') : chu(o.anh) ? [chu(o.anh)] : [];
   const r = await window.ctlt.phongCachHoc({
-    ...(chu(o.mucMau) ? { mucId: chu(o.mucMau) } : {}), ...(chu(o.tep) ? { tep: chu(o.tep).replace(/^~(?=\/)/, '') } : {}),
+    ...(chu(o.mucMau) ? { mucId: chu(o.mucMau) } : {}), ...(chu(o.tep) ? { tep: chu(o.tep) } : {}),
     ...(chu(o.link) ? { link: chu(o.link) } : {}), ...(anh.length ? { anh } : {}), ...(chu(o.moTa) ? { moTa: chu(o.moTa) } : {}),
     ...(chu(o.ten) ? { ten: chu(o.ten).slice(0, 60) } : {}),
   });
@@ -60,16 +60,15 @@ const ap: XuLyCongCu = async (o, n) => {
   const gop = layLuotGop() ?? `${TIEN_TO_LUOT}phong-cach-${Date.now()}`;
   const loi: string[] = [];
   const thongKeDich = phan.includes('mau') && pc.mau && cachMau !== 'look' ? await thongKeDuAn(n) : null;
-  const r = lenhApPhongCach(n.duAn, pc, {
-    thongKeDich, khungDoc: await khungDoc(n.mucId, n.duAn), phan, cachMau,
-    ...(typeof o.manhMau === 'number' ? { manhMau: o.manhMau } : {}),
-  });
   let soLenh = 0;
-  for (const l of r.lenh) { const k = n.thucHien(l, gop); if (k.loi) loi.push(`${l.loai}: ${k.loi}`); else soLenh += 1; }
-  const daLam = [...r.daLam];
+  const daLamNhip: string[] = [];
+  const boQuaNhip: string[] = [];
+  // NHỊP TRƯỚC, rồi mới phần còn lại: chuyển cảnh của preset cần chỗ nối — trước đây tính trên dự án 1 clip TRƯỚC khi
+  // tách ⇒ luôn "dự án chỉ có 1 clip", preset "cắt nhanh + whip" chỉ tách mà không có chuyển cảnh nào (đo thật 16/12).
   if (phan.includes('nhip')) {
-    if (!pc.nhip) r.boQua.push('nhịp: preset không có số đo nhịp');
-    else if (!n.cauVi.length) r.boQua.push('nhịp: chưa có phụ đề / câu nói (tao_phu_de trước) — chỉ tách ở khe giữa hai câu');
+    if (!pc.nhip) boQuaNhip.push(pc.nguon.loai === 'chu' ? 'nhịp: mô tả không nói tới nhịp (nhanh / chậm / nhẹ nhàng…)' : pc.nguon.loai === 'anh' ? 'nhịp: học từ ảnh — không có số đo nhịp' : 'nhịp: preset không có số đo nhịp');
+    else if (nhipKhongSuyDuoc(pc)) boQuaNhip.push('nhịp: mẫu là một cảnh quay liền (không cắt cảnh) — không suy ra được nhịp, giữ nguyên bản dựng');
+    else if (!n.cauVi.length) boQuaNhip.push('nhịp: chưa có phụ đề / câu nói (tao_phu_de trước) — chỉ tách ở khe giữa hai câu');
     else {
       const ts = diemCatNhip(n.duAn, n.cauVi, pc);
       let tach = 0;
@@ -77,10 +76,18 @@ const ap: XuLyCongCu = async (o, n) => {
       let zoom = 0;
       for (const l of lenhZoomXenKe(n.duAn, ts)) { const k = n.thucHien(l, gop); if (!k.loi) zoom += 1; }
       soLenh += tach + zoom;
-      if (tach) daLam.push(`nhịp: tách ${tach} chỗ ở khe giữa câu (~${Math.max(1.2, Math.min(pc.nhip.giayMoiCanh.trungVi, pc.nhip.giayMoiDoiHinh ?? Infinity)).toFixed(1)} s/đoạn), ${zoom} đoạn zoom chậm xen kẽ — không xoá gì`);
-      else r.boQua.push('nhịp: bản dựng đã nhanh bằng mẫu, hoặc không có khe câu phù hợp');
+      if (tach) daLamNhip.push(`nhịp: tách ${tach} chỗ ở khe giữa câu (~${(giayNhipAp(pc) ?? 0).toFixed(1)} s/đoạn), ${zoom} đoạn zoom chậm xen kẽ — không xoá gì`);
+      else boQuaNhip.push('nhịp: bản dựng đã nhanh bằng mẫu, hoặc không có khe câu phù hợp');
     }
   }
+  // n.duAn là getter ⇒ đã gồm các clip vừa tách.
+  const r = lenhApPhongCach(n.duAn, pc, {
+    thongKeDich, khungDoc: await khungDoc(n.mucId, n.duAn), phan, cachMau,
+    ...(typeof o.manhMau === 'number' ? { manhMau: o.manhMau } : {}),
+  });
+  for (const l of r.lenh) { const k = n.thucHien(l, gop); if (k.loi) loi.push(`${l.loai}: ${k.loi}`); else soLenh += 1; }
+  const daLam = [...daLamNhip, ...r.daLam];
+  r.boQua.unshift(...boQuaNhip);
   return { ketQua: {
     preset: pc.ten, soLenh, daLam, boQua: r.boQua, goiY: r.goiY, ...(loi.length ? { loi } : {}),
     ghiChu: soLenh ? 'Một bước ⌘Z bỏ cả lượt áp. Nên xem_khung / tu_kiem để kiểm.' : 'Không có thay đổi nào.',

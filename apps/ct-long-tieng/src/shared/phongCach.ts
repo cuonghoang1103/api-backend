@@ -13,7 +13,7 @@ import type { CauTg, DuAn } from './duAn';
 import type { Lenh } from './lenh';
 import { batDauClip, tongDaiChuoi } from './chuoi';
 import { catCanh } from './hieuVideo';
-import { rgbSangLab, tinhKhopMau, type ThongKeLab } from './mauLop';
+import { rgbSangLab, tinhKhopMau, type KhopLab, type ThongKeLab } from './mauLop';
 import { PRESET_LOOK } from './look';
 import { daiDung } from './toc';
 import type { VungAm } from './locLoiBia';
@@ -494,7 +494,9 @@ export function taoPhongCach(tho: DoThoPhongCach, meta: { ten: string; nguon: Ph
   const { nhip, cat } = tho.laAnh ? { nhip: null, cat: [] as number[] } : doNhip(tho.diem, tho.thoiLuong);
   const ghiChu: string[] = [];
   const mau = gomMau(tho.khung);
-  const phuDe = gomPhuDe(tho.khung, tho.rong, tho.cao);
+  const pd0 = gomPhuDe(tho.khung, tho.rong, tho.cao);
+  // Ảnh tĩnh: không có nhịp đổi chữ (khoảng giữa các ẢNH không phải giây) ⇒ mức câu mặc định 2 s, không suy ra "nảy từ".
+  const phuDe = pd0 && tho.laAnh ? { ...pd0, giayMoiCum: 2 } : pd0;
   if (!phuDe) ghiChu.push('Không thấy phụ đề cháy vào hình (dòng chữ giữa khung đổi liên tục).');
   if (mau?.doHoaToi) ghiChu.push('Mẫu là đồ hoạ nền tối ⇒ khi áp chỉ khớp sắc màu (a/b), không kéo độ sáng cảnh quay theo.');
   if (!tho.laAnh && !tho.am) ghiChu.push('Mẫu không có tiếng.');
@@ -508,20 +510,40 @@ export function taoPhongCach(tho: DoThoPhongCach, meta: { ten: string; nguon: Ph
 
 // ── Mô tả bằng chữ ⇒ preset (từ khoá, không AI) ───────────────────────────────
 
+/**
+ * Tên kiểu creator quen ⇒ từ khoá phong cách (CHỈ mô tả cách dựng — nhịp, kiểu chữ, màu, nhạc — không chép gì của kênh).
+ * Ghép vào SAU mô tả, nên từ khoá người dùng nói rõ ("nhịp chậm") vẫn được xét trước theo thứ tự ưu tiên bên dưới.
+ */
+const thoatRegex = (w: string): string => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const KIEU_QUEN: Array<[string[], string]> = [
+  [['mrbeast', 'mr beast', 'mr. beast'], 'cắt rất nhanh, chữ to in hoa viền, màu tươi sáng, nhạc sôi động, zoom nhanh, sfx'],
+  [['hormozi'], 'nhanh, phụ đề từng từ in hoa giữa viền, nhạc nền'],
+];
+
 /** Ý tưởng bằng lời ("nhịp nhanh, phụ đề vàng in hoa giữa màn hình, màu ấm điện ảnh") ⇒ phần preset đoán được. */
-export function phongCachTuMoTa(moTa: string): Partial<Pick<PhongCach, 'nhip' | 'phuDe' | 'mau' | 'chuyenCanh'>> {
-  const s = moTa.toLowerCase().normalize('NFC');
-  const co = (...w: string[]) => w.some((x) => s.includes(x));
-  const ra: Partial<Pick<PhongCach, 'nhip' | 'phuDe' | 'mau' | 'chuyenCanh'>> = {};
-  const giay = co('rất nhanh', 'dồn dập', 'very fast') ? 0.9 : co('nhanh', 'fast', 'tiktok', 'reels', 'shorts') ? 1.6 : co('chậm', 'thư thả', 'slow', 'điện ảnh', 'cinematic') ? 5 : null;
+export function phongCachTuMoTa(moTa: string): Partial<Pick<PhongCach, 'nhip' | 'phuDe' | 'mau' | 'chuyenCanh' | 'am'>> {
+  let s = moTa.toLowerCase().normalize('NFC');
+  // Khớp NGUYÊN TỪ (không khớp chuỗi con): "to" không khớp "toàn", "sub" không khớp "subscribe", "tối" không khớp "tối giản".
+  const tu = (w: string) => new RegExp(`(?:^|[^\\p{L}\\p{N}])${thoatRegex(w)}(?=$|[^\\p{L}\\p{N}])`, 'u');
+  const co = (...w: string[]) => w.some((x) => tu(x).test(s));
+  // Từ ghép mang nghĩa khác: "tối giản" / "tối ưu" không phải màu tối, "sáng tạo" không phải màu sáng.
+  s = s.replace(/tối (giản|ưu)|sáng (tạo|kiến)/gu, ' ');
+  for (const [ten, them] of KIEU_QUEN) if (co(...ten)) s = `${s}, ${them}`;
+  const ra: Partial<Pick<PhongCach, 'nhip' | 'phuDe' | 'mau' | 'chuyenCanh' | 'am'>> = {};
+  const giay = co('rất nhanh', 'dồn dập', 'very fast', 'siêu nhanh') ? 0.9
+    : co('nhanh', 'fast', 'tiktok', 'reels', 'shorts') ? 1.6
+      : co('chậm', 'thư thả', 'slow', 'điện ảnh', 'cinematic') ? 5
+        : co('nhẹ nhàng', 'thong thả', 'thư giãn', 'chill', 'calm') ? 4 : null;
   if (giay) ra.nhip = { soCanh: 0, giayMoiCanh: { tb: giay, trungVi: giay, p10: giay * 0.6, p90: giay * 1.6 }, catMoiPhut: tron(60 / giay, 1), phanBo: [0, 0, 0, 0, 0], catMoiPhutHook: tron(60 / giay, 1), giayMoiDoiHinh: giay };
-  if (co('phụ đề', 'caption', 'sub')) {
+  // "chữ vàng to" cũng là kiểu chữ trên hình (người dùng ít khi nói "phụ đề"); "không phụ đề" / "không chữ" ⇒ bỏ.
+  const khongChu = co('không phụ đề', 'không có phụ đề', 'không chữ', 'không có chữ', 'no captions', 'no subtitles');
+  if (!khongChu && co('phụ đề', 'caption', 'captions', 'sub', 'subtitle', 'subtitles', 'chữ', 'text')) {
     const mau = co('vàng', 'yellow') ? '#ffd400' : co('xanh lá', 'green') ? '#38e07b' : co('đỏ', 'red') ? '#ff3b3b' : '#ffffff';
     const viTri: PhuDePC['viTri'] = co('giữa', 'center', 'middle') ? 'giua' : co('trên', 'top') ? 'tren' : 'duoi';
     const tungTu = co('từng từ', 'word by word', 'nảy');
     ra.phuDe = {
       co: true, tiLeKhung: 1, viTriY: viTri === 'giua' ? 0.55 : viTri === 'tren' ? 0.18 : 0.8, viTri,
-      coTuongDoi: co('to', 'lớn', 'big') ? 0.07 : co('nhỏ', 'small') ? 0.035 : 0.05,
+      coTuongDoi: co('to', 'lớn', 'big', 'bự') ? 0.07 : co('nhỏ', 'small') ? 0.035 : 0.05,
       tuMoiDong: { tb: tungTu ? 1.5 : 5, toiDa: tungTu ? 3 : 8 }, soDong: 1, inHoa: co('in hoa', 'viết hoa', 'caps', 'uppercase') ? 1 : 0,
       nen: co('nền', 'box', 'background'), vien: co('viền', 'outline') ? true : null, mauChu: mau, mauNen: null, giayMoiCum: tungTu ? 0.4 : 2,
     };
@@ -537,6 +559,18 @@ export function phongCachTuMoTa(moTa: string): Partial<Pick<PhongCach, 'nhip' | 
   if (co('mờ dần', 'dissolve', 'crossfade')) ra.chuyenCanh = { tiLe: { cat: 0, mo: 1, den: 0, flash: 0, nhanh: 0 }, chuDao: 'mo', daiTB: 0.5 };
   else if (co('whip', 'zoom nhanh', 'chuyển cảnh nhanh')) ra.chuyenCanh = { tiLe: { cat: 0, mo: 0, den: 0, flash: 0, nhanh: 1 }, chuDao: 'nhanh', daiTB: 0.3 };
   else if (co('cắt cứng', 'jump cut', 'cắt thẳng')) ra.chuyenCanh = { tiLe: { cat: 1, mo: 0, den: 0, flash: 0, nhanh: 0 }, chuDao: 'cat', daiTB: 0 };
+  // Nhạc: chỉ khi mô tả NÓI tới nhạc. BPM theo tính từ; nền dưới giọng là mức gợi ý (áp chỉ chỉnh khi dự án đã có nhạc).
+  const khongNhac = co('không nhạc', 'không có nhạc', 'no music');
+  if (!khongNhac && co('nhạc', 'music', 'beat', 'edm', 'lofi', 'lo-fi')) {
+    const soi = co('sôi động', 'upbeat', 'năng lượng', 'energetic', 'edm', 'remix', 'dồn dập');
+    const em = co('nhẹ nhàng', 'chill', 'lofi', 'lo-fi', 'acoustic', 'thư giãn', 'êm', 'calm');
+    ra.am = {
+      coNhac: true, tiLeNhac: 0, nhacSoGiongDb: soi ? -14 : em ? -20 : -17, bpm: soi ? 128 : em ? 85 : null,
+      sfxODoiCanh: co('sfx', 'whoosh', 'hiệu ứng âm thanh', 'tiếng động') ? 0.5 : 0,
+    };
+  } else if (co('sfx', 'whoosh', 'hiệu ứng âm thanh')) {
+    ra.am = { coNhac: false, tiLeNhac: 0, nhacSoGiongDb: null, bpm: null, sfxODoiCanh: 0.5 };
+  }
   return ra;
 }
 
@@ -607,7 +641,7 @@ export function chuanHoaPhongCach(v: unknown): PhongCach | null {
     ghiChu: Array.isArray(o.ghiChu) ? o.ghiChu.filter((x): x is string => typeof x === 'string' && GHI_CHU_HOP_LE.some((g) => x.startsWith(g))).slice(0, 8) : [],
   };
 }
-const GHI_CHU_HOP_LE = ['Không thấy phụ đề', 'Mẫu là đồ hoạ', 'Mẫu không có tiếng', 'Học từ mô tả', 'Học từ ảnh', 'Không có Apple Vision'];
+const GHI_CHU_HOP_LE = ['Không thấy phụ đề', 'Mẫu là đồ hoạ', 'Mẫu không có tiếng', 'Học từ mô tả', 'Học từ ảnh', 'Không có Apple Vision', 'Bỏ qua', 'Ảnh khác tỉ lệ'];
 
 export interface GoiPhongCach { dinhDang: typeof DINH_DANG_PHONG_CACH; phienBan: typeof SCHEMA_PHONG_CACH; ds: PhongCach[] }
 export const taoGoiPhongCach = (ds: PhongCach[]): GoiPhongCach => ({ dinhDang: DINH_DANG_PHONG_CACH, phienBan: SCHEMA_PHONG_CACH, ds: ds.slice(0, TRAN_PRESET) });
@@ -660,7 +694,9 @@ export function kieuPhuDeTuPC(p: PhuDePC, khungDoc: boolean): Partial<DuAn['phuD
   const em = p.coTuongDoi / (p.inHoa > 0.8 ? 0.72 : 0.9);
   // Mẫu 1–2 từ/dòng có chữ to được vì mỗi lúc chỉ hiện một cụm; phụ đề của app là CẢ CÂU ⇒ giữ cỡ đó thì 3–4 dòng chữ
   // khổng lồ che nửa khung (đo thật 16/12). Trần 72 cho phụ đề câu; muốn chữ to từng cụm thì dùng phu_de_dong (goiY).
-  const tran = p.tuMoiDong.tb < 3 ? 72 : 140;
+  // Khung DỌC: cạnh ngắn là chiều NGANG (1080) ⇒ cỡ 105 chỉ ~14 ký tự/dòng, một câu thành 5–6 dòng che giữa khung (đo
+  // thật 16/12, preset "chữ vàng to" lên video TikTok). Phụ đề câu trên khung dọc cũng trần 72 (~24 ký tự/dòng).
+  const tran = p.tuMoiDong.tb < 3 || khungDoc ? 72 : 140;
   return {
     co: Math.round(kep(em * 1080, 24, tran)),
     mau: p.mauChu,
@@ -686,8 +722,8 @@ const KIEU_CHUYEN_DU_AN: Record<KieuChuyenPC, string | null> = { cat: null, mo: 
  * ≥ max(1,2 s, min(giây/cảnh, giây/đổi hình) × 0,8), tối đa 40 điểm; clip đang ngắn sẵn (≤ 1,5× trung vị) thì không tách nữa.
  */
 export function diemCatNhip(d: DuAn, cauVi: CauTg[], pc: PhongCach): number[] {
-  if (!pc.nhip || !cauVi.length) return [];
-  const muc = Math.max(1.2, Math.min(pc.nhip.giayMoiCanh.trungVi, pc.nhip.giayMoiDoiHinh ?? Infinity));
+  const muc = giayNhipAp(pc);
+  if (muc === null || !cauVi.length) return [];
   const dau = batDauClip(d.chuoi);
   const clip = d.chuoi.map((c, i) => ({ a: dau[i], b: dau[i] + daiDung(c) }));
   const cau = [...cauVi].sort((x, y) => x.batDau - y.batDau);
@@ -708,12 +744,55 @@ export function diemCatNhip(d: DuAn, cauVi: CauTg[], pc: PhongCach): number[] {
   return ra.slice(0, 40);
 }
 
+/**
+ * Mẫu MỘT cảnh liền (không cắt) và không đổi hình cục bộ ⇒ không có nhịp nào để học: "5,1 s/cảnh" của một clip 5 s chỉ
+ * là độ dài clip. Trước đây vẫn tách bản dựng mỗi ~5 s (đo thật 16/12 với link mp4 5 s một cảnh). Preset từ mô tả
+ * (soCanh 0) không thuộc trường hợp này.
+ */
+export const nhipKhongSuyDuoc = (pc: PhongCach): boolean => !!pc.nhip && pc.nhip.soCanh === 1 && !doiHinhTinDuoc(pc);
+
+/**
+ * Nhịp "đổi hình" (đỉnh thay đổi cục bộ) chỉ là nhịp cảm nhận với video ĐỒ HOẠ (nền tối đứng yên, hình hiện ra liên tục)
+ * hoặc preset từ mô tả. Cảnh quay thật cầm tay: người đi lại / máy rung cũng tạo đỉnh ⇒ "đổi hình ~1,2 s" trong khi
+ * nhịp cắt thật là 5,5 s/cảnh — dùng min(hai số) như trước làm bản dựng bị tách mỗi 1,2 s (đo thật 16/12, link YouTube
+ * 19 s quay tay ⇒ 25 chỗ tách trên video 131 s).
+ */
+const doiHinhTinDuoc = (pc: PhongCach): boolean => !!pc.nhip && pc.nhip.giayMoiDoiHinh !== null && (!!pc.mau?.doHoaToi || pc.nguon.loai === 'chu');
+
+/** Giây / đoạn mục tiêu khi áp nhịp (≥ 1,2 s); null = preset không có nhịp dùng được. */
+export function giayNhipAp(pc: PhongCach): number | null {
+  if (!pc.nhip || nhipKhongSuyDuoc(pc)) return null;
+  const tin = doiHinhTinDuoc(pc);
+  // Mẫu một cảnh liền: "giây/cảnh" = độ dài mẫu (cận dưới, không phải nhịp) ⇒ chỉ tin nhịp đổi hình.
+  const g = pc.nhip.soCanh === 1 ? pc.nhip.giayMoiDoiHinh! : Math.min(pc.nhip.giayMoiCanh.trungVi, tin ? pc.nhip.giayMoiDoiHinh! : Infinity);
+  return Math.max(1.2, g);
+}
+
 /** Sau khi tách: clip mới (bắt đầu đúng một điểm tách) xen kẽ zoom chậm vào — đổi khung mỗi nhịp, không xoá gì. Clip đã có chuyển động riêng giữ nguyên. */
 export function lenhZoomXenKe(d: DuAn, tuGiay: number[]): Lenh[] {
   if (!tuGiay.length) return [];
   const dau = batDauClip(d.chuoi);
   const moi = d.chuoi.filter((_, i) => tuGiay.some((t) => Math.abs(dau[i] - t) < 0.02));
   return moi.filter((c, k) => k % 2 === 0 && !c.chuyenDong).map((c): Lenh => ({ loai: 'suaClip', id: c.id, chuyenDong: 'zoom-vao' }));
+}
+
+/**
+ * Preset từ MÔ TẢ CHỮ: số Lab chỉ là mức gợi ý ("ấm" ⇒ b* +12, không nói độ sáng ⇒ L* 52) ⇒ KHÔNG khớp tuyệt đối theo
+ * thống kê (đo thật 16/12: "vlog màu ấm" lên video trời biển ⇒ độ lệch a/b gợi ý chia độ lệch thật ⇒ bão hoà ×2, trời
+ * XANH HƠN thay vì ấm hơn). Thay vào đó đổi TƯƠNG ĐỐI đúng điều mô tả nói: bão hoà nhân quanh trung bình của bản dựng
+ * (tươi ×1,4 · nhạt ×0,6 · đen trắng ×0,1), nhiệt độ cộng b* (+ ấm / − lạnh), sáng/tối dịch L* nhẹ, tương phản kéo giãn L*
+ * quanh trung bình. Điều mô tả không nói ⇒ giữ nguyên.
+ */
+export function khopTuMoTa(m: MauPC, dich: ThongKeLab): KhopLab {
+  const r3 = (x: number) => Math.round(x * 1000) / 1000;
+  const kS = kep(m.baoHoa / 16, 0.1, 1.4);
+  const kL = kep(m.tuongPhan / 18, 0.8, 1.3);
+  const dichL = m.sang === 52 ? 0 : (m.sang - 52) * 0.5;
+  return {
+    kL: r3(kL), cL: r3(dich.tb[0] * (1 - kL) + dichL),
+    ka: r3(kS), ca: r3(dich.tb[1] * (1 - kS) + m.nhietDo * 0.2),
+    kb: r3(kS), cb: r3(dich.tb[2] * (1 - kS) + m.nhietDo),
+  };
 }
 
 export interface NguCanhApPC {
@@ -738,21 +817,28 @@ export function lenhApPhongCach(d: DuAn, pc: PhongCach, o: NguCanhApPC): { lenh:
   const boQua: string[] = [];
   const goiY: string[] = [];
   const co = (p: PhanApPC) => o.phan.includes(p);
+  // Lý do bỏ qua theo NGUỒN: preset từ mô tả chữ / ảnh thiếu phần nào là vì nguồn không nói tới, không phải "mẫu không có".
+  const thieu = (phan: string, video: string): string => (pc.nguon.loai === 'chu' ? `${phan}: mô tả không nói tới ${phan}` : pc.nguon.loai === 'anh' && (phan === 'âm' || phan === 'chuyển cảnh') ? `${phan}: học từ ảnh — không có số đo ${phan}` : `${phan}: ${video}`);
   if (co('mau')) {
-    if (!pc.mau) boQua.push('màu: preset không có số đo màu');
+    if (!pc.mau) boQua.push(thieu('màu', 'preset không có số đo màu'));
     else {
       const cach = o.cachMau ?? 'khop';
       if ((cach === 'khop' || cach === 'ca-hai') && o.thongKeDich) {
         const ref: ThongKeLab = { ...pc.mau.lab, so: 1 };
-        const x = tinhKhopMau(ref, o.thongKeDich, 'thong-ke');
-        // Đồ hoạ nền tối: chỉ khớp sắc (a/b), giữ nguyên độ sáng cảnh quay.
-        const khop = pc.mau.doHoaToi && x.khop ? { ...x.khop, kL: 1, cL: 0 } : x.khop;
+        const x = pc.nguon.loai === 'chu' ? { khop: khopTuMoTa(pc.mau, o.thongKeDich) } : tinhKhopMau(ref, o.thongKeDich, 'thong-ke');
+        // Đồ hoạ nền tối (ở MẪU hoặc ở BẢN DỰNG): chỉ khớp sắc (a/b), giữ nguyên độ sáng. Bản dựng nền gần đen (L* TB
+        // < 20) mà kéo theo mẫu sáng hơn ⇒ nền đen thành xám bệt (đo thật 16/12: video đồ hoạ L* 7 + mẫu "sáng" ⇒ cL 55;
+        // + mẫu 3 ảnh L* 27 ⇒ kL 1,6 / cL 15, nền đen thành xám đá).
+        const dichToi = o.thongKeDich.tb[0] < 20 && pc.mau.sang > o.thongKeDich.tb[0] + 10;
+        const giuSang = pc.mau.doHoaToi || dichToi;
+        const khop = giuSang && x.khop ? { ...x.khop, kL: 1, cL: 0 } : x.khop;
         const lop = { id: ID_LOP_PHONG_CACH, ten: 'Phong cách · màu', manh: tron(kep(o.manhMau ?? 0.6, 0, 1)), khop };
         const coSan = (d.mauLop ?? []).some((l) => l.id === ID_LOP_PHONG_CACH);
         lenh.push(coSan
           ? { loai: 'lopMau', hanhDong: 'sua', id: ID_LOP_PHONG_CACH, thayDoi: { khop, manh: lop.manh } }
           : { loai: 'lopMau', hanhDong: 'them', lop });
-        daLam.push(`màu: lớp "Phong cách · màu" (khớp Lab${pc.mau.doHoaToi ? ' chỉ sắc a/b' : ''}, mạnh ${lop.manh})`);
+        const cachKhop = pc.nguon.loai === 'chu' ? 'đổi tương đối theo mô tả' : 'khớp Lab';
+        daLam.push(`màu: lớp "Phong cách · màu" (${cachKhop}${giuSang ? ` — ${dichToi ? 'bản dựng là đồ hoạ nền tối' : 'mẫu là đồ hoạ nền tối'}, giữ độ sáng` : ''}, mạnh ${lop.manh})`);
       } else if (cach === 'khop') boQua.push('màu: chưa đo được màu bản dựng');
       if ((cach === 'look' || cach === 'ca-hai') && pc.mau.lookGanNhat) {
         lenh.push({ loai: 'apLook', preset: pc.mau.lookGanNhat.ma, cuongDo: 0.6 });
@@ -765,7 +851,7 @@ export function lenhApPhongCach(d: DuAn, pc: PhongCach, o: NguCanhApPC): { lenh:
     }
   }
   if (co('phuDe')) {
-    if (!pc.phuDe) boQua.push('phụ đề: mẫu không có phụ đề cháy vào hình');
+    if (!pc.phuDe) boQua.push(thieu('phụ đề', 'mẫu không có phụ đề cháy vào hình'));
     else {
       const k = kieuPhuDeTuPC(pc.phuDe, o.khungDoc);
       lenh.push({ loai: 'datPhuDe', thayDoi: k });
@@ -776,7 +862,7 @@ export function lenhApPhongCach(d: DuAn, pc: PhongCach, o: NguCanhApPC): { lenh:
     }
   }
   if (co('chuyenCanh')) {
-    if (!pc.chuyenCanh) boQua.push('chuyển cảnh: mẫu không đo được');
+    if (!pc.chuyenCanh) boQua.push(thieu('chuyển cảnh', 'mẫu không đo được'));
     else if (d.chuoi.length < 2) boQua.push('chuyển cảnh: dự án chỉ có 1 clip');
     else if (d.chuoi.some((c, i) => i > 0 && c.chuyen)) boQua.push('chuyển cảnh: dự án đã có chuyển cảnh của người dùng — giữ nguyên');
     else {
@@ -790,7 +876,7 @@ export function lenhApPhongCach(d: DuAn, pc: PhongCach, o: NguCanhApPC): { lenh:
     }
   }
   if (co('am')) {
-    if (!pc.am) boQua.push('âm: mẫu không có tiếng');
+    if (!pc.am) boQua.push(thieu('âm', 'mẫu không có tiếng'));
     else {
       const coNhac = d.amPhu.some((a) => a.kieu === 'nhac');
       if (coNhac && pc.am.nhacSoGiongDb !== null) {

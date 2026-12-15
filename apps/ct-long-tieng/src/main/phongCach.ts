@@ -33,6 +33,10 @@ const tep = (): string => path.join(app.getPath('userData'), TEP_PHONG_CACH);
 const DUOI_VIDEO = /\.(mp4|mov|m4v|mkv|webm|avi|mts|m2ts|3gp)$/i;
 const DUOI_ANH = /\.(png|jpe?g|webp|heic|bmp|tiff?)$/i;
 const TRAN_GIAY = 20 * 60;
+/** Số ảnh mẫu tối đa một lần học (mỗi ảnh một khung đo). */
+export const TRAN_ANH = 8;
+/** "~/…" (người dùng hay gõ) ⇒ đường dẫn tuyệt đối trong thư mục nhà. */
+export const moRongNha = (p: string, nha: string = os.homedir()): string => (/^~(?=\/|$)/.test(p) ? path.join(nha, p.slice(1)) : p);
 const KHUNG_AM = 0.03;
 /**
  * Lời kêu gọi (đối chiếu xong là bỏ chữ — chỉ giữ cờ có/không). Chỉ CỤM từ: một chữ "SHARE" / "LIKE" của phụ đề nảy
@@ -45,6 +49,15 @@ async function ghiNguyenTu(p: string, s: string): Promise<void> {
   const tam = `${p}.tam`;
   await fsp.writeFile(tam, s, 'utf8');
   await fsp.rename(tam, p);
+}
+
+/** Tên preset mặc định từ mô tả: "Mô tả · <đầu câu>", ≤ 60 ký tự, cắt ở ranh giới từ + "…". */
+export function tenTuMoTa(moTa: string): string {
+  const day = `Mô tả · ${moTa.replace(/\s+/g, ' ').trim()}`;
+  if (day.length <= 60) return day;
+  const cat = day.slice(0, 59);
+  const k = cat.lastIndexOf(' ');
+  return `${(k > 20 ? cat.slice(0, k) : cat).replace(/[\s,.;:·-]+$/u, '')}…`;
 }
 
 export async function docPhongCach(): Promise<{ ds: PhongCach[]; tep: string; canhBao?: string }> {
@@ -223,6 +236,24 @@ async function doTieng(ff: string, p: string): Promise<DoThoPhongCach['am']> {
   return { db, khung: KHUNG_AM, vung: v.vung, bpm };
 }
 
+/**
+ * Nhiều ảnh mẫu: mỗi ảnh một khung đo (t = thứ tự ảnh), gộp lại như các khung của một video ⇒ màu = thống kê chung mọi
+ * ảnh, kiểu chữ = trung vị. Cỡ chữ tương đối tính theo kích thước ảnh ĐẦU ⇒ ảnh khác tỉ lệ được ghi chú.
+ */
+async function doNhieuAnh(ff: string, vis: string | null, ds: string[], rong0: number, cao0: number, ghiChu: string[]): Promise<KhungDoPC[]> {
+  const ra: KhungDoPC[] = [];
+  let lechTiLe = 0;
+  for (const [i, a] of ds.entries()) {
+    const dt = i === 0 ? { rong: rong0, cao: cao0 } : await doTep(a);
+    if (!dt.rong || !dt.cao) { ghiChu.push('Bỏ qua một ảnh không đọc được kích thước.'); continue; }
+    if (Math.abs(dt.rong / dt.cao - rong0 / cao0) > 0.1 * (rong0 / cao0)) lechTiLe += 1;
+    const k = await doKhungMau(ff, vis, a, dt.rong, dt.cao, 0, true);
+    for (const x of k) ra.push({ ...x, t: i });
+  }
+  if (lechTiLe) ghiChu.push(`Ảnh khác tỉ lệ ảnh đầu: ${lechTiLe} — cỡ chữ tương đối có thể lệch.`);
+  return ra;
+}
+
 export interface YeuCauHoc { mucId?: string; tep?: string; link?: string; anh?: string[]; moTa?: string; ten?: string; luu?: boolean }
 
 /** Học phong cách ⇒ preset (lưu nếu `luu !== false`). */
@@ -238,7 +269,9 @@ export async function hocPhongCach(goc: string, y: YeuCauHoc, bao: (s: string) =
       const phan = phongCachTuMoTa(moTa);
       if (!Object.keys(phan).length) return { ok: false, loi: 'Mô tả chưa có từ khoá nhận ra được (nhịp nhanh/chậm, phụ đề vàng/trắng in hoa giữa/dưới, màu ấm/lạnh/điện ảnh, mờ dần/cắt cứng…).' };
       const now = new Date().toISOString();
-      const pc = chuanHoaPhongCach({ schema: SCHEMA_PHONG_CACH, ten: y.ten || 'Từ mô tả', taoLuc: now, suaLuc: now, nguon: { loai: 'chu', ten: '', thoiLuong: null, tiLe: null }, nhip: null, chuyenCanh: null, phuDe: null, mau: null, am: null, cauTruc: null, ...phan, ghiChu: ['Học từ mô tả bằng chữ (từ khoá) — số đo là mức gợi ý, không đo từ video.'] })!;
+      // Tên mặc định = đầu câu mô tả (trước đây mọi preset chữ cùng tên "Từ mô tả" ⇒ tìm theo tên lấy nhầm cái đầu).
+      const tenMd = tenTuMoTa(moTa);
+      const pc = chuanHoaPhongCach({ schema: SCHEMA_PHONG_CACH, ten: y.ten || tenMd, taoLuc: now, suaLuc: now, nguon: { loai: 'chu', ten: '', thoiLuong: null, tiLe: null }, nhip: null, chuyenCanh: null, phuDe: null, mau: null, am: null, cauTruc: null, ...phan, ghiChu: ['Học từ mô tả bằng chữ (từ khoá) — số đo là mức gợi ý, không đo từ video.'] })!;
       return { ok: true, pc: y.luu === false ? pc : await luuPhongCach(pc), doMat };
     }
     const ff = await layFfmpeg();
@@ -247,6 +280,9 @@ export async function hocPhongCach(goc: string, y: YeuCauHoc, bao: (s: string) =
     let loai: PhongCach['nguon']['loai'] = 'video';
     let tenNguon = '';
     let loiL1: DoThoPhongCach['loi'] = null;
+    /** Học từ ảnh: MỌI ảnh hợp lệ (trước đây chỉ ảnh đầu được đo, các ảnh sau bị bỏ im lặng). */
+    let dsAnh: string[] = [];
+    const ghiChuThem: string[] = [];
     if (y.mucId) {
       if (!duongDanMuc(goc, y.mucId)) return { ok: false, loi: `Không có mục "${y.mucId}" trong thư viện.` };
       p = await tepVideoCua(goc, y.mucId, 'vi') ?? await tepVideoCua(goc, y.mucId, 'viGoc');
@@ -260,15 +296,21 @@ export async function hocPhongCach(goc: string, y: YeuCauHoc, bao: (s: string) =
         }
       } catch { loiL1 = null; }
     } else if (y.tep) {
-      if (!path.isAbsolute(y.tep) || !fs.existsSync(y.tep)) return { ok: false, loi: `Không thấy tệp ${y.tep} (cần đường dẫn tuyệt đối).` };
-      if (!DUOI_VIDEO.test(y.tep) && !DUOI_ANH.test(y.tep)) return { ok: false, loi: 'Chỉ nhận tệp video (mp4/mov/mkv/webm…) hoặc ảnh (png/jpg/webp…).' };
-      p = y.tep;
-      loai = DUOI_ANH.test(y.tep) ? 'anh' : 'video';
-      tenNguon = path.basename(y.tep);
+      const t = moRongNha(y.tep);
+      if (!path.isAbsolute(t) || !fs.existsSync(t)) return { ok: false, loi: `Không thấy tệp ${y.tep} (cần đường dẫn tuyệt đối).` };
+      if (!DUOI_VIDEO.test(t) && !DUOI_ANH.test(t)) return { ok: false, loi: 'Chỉ nhận tệp video (mp4/mov/mkv/webm…) hoặc ảnh (png/jpg/webp…).' };
+      p = t;
+      loai = DUOI_ANH.test(t) ? 'anh' : 'video';
+      if (loai === 'anh') dsAnh = [t];
+      tenNguon = path.basename(t);
     } else if (y.anh?.length) {
-      const a = y.anh.find((x) => path.isAbsolute(x) && fs.existsSync(x) && DUOI_ANH.test(x));
-      if (!a) return { ok: false, loi: 'anh: cần đường dẫn tuyệt đối tới ảnh png/jpg/webp có thật.' };
-      p = a; loai = 'anh'; tenNguon = path.basename(a);
+      const ung = y.anh.map((x) => moRongNha(x));
+      const hop = ung.filter((x) => path.isAbsolute(x) && fs.existsSync(x) && DUOI_ANH.test(x));
+      if (!hop.length) return { ok: false, loi: 'anh: cần đường dẫn tuyệt đối tới ảnh png/jpg/webp có thật.' };
+      dsAnh = hop.slice(0, TRAN_ANH);
+      if (hop.length < ung.length) ghiChuThem.push(`Bỏ qua ${ung.length - hop.length} ảnh không đọc được (không tồn tại / không phải png-jpg-webp).`);
+      if (hop.length > TRAN_ANH) ghiChuThem.push(`Bỏ qua ảnh thứ ${TRAN_ANH + 1} trở đi (tối đa ${TRAN_ANH} ảnh).`);
+      p = dsAnh[0]; loai = 'anh'; tenNguon = dsAnh.length > 1 ? `${dsAnh.length} ảnh` : path.basename(dsAnh[0]);
     } else if (y.link) {
       if (!/^https?:\/\//i.test(y.link)) return { ok: false, loi: 'link phải bắt đầu bằng http(s)://' };
       tam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-phong-cach-'));
@@ -293,13 +335,14 @@ export async function hocPhongCach(goc: string, y: YeuCauHoc, bao: (s: string) =
     bao(laAnh ? 'Đo màu + kiểu chữ trên ảnh…' : 'Đo nhịp cắt, màu, phụ đề, âm…');
     const [diem, khung, am] = await Promise.all([
       laAnh ? Promise.resolve([] as DiemDoi[]) : bam('doi-canh', () => diemDoi(ff, p!)),
-      bam('khung', () => doKhungMau(ff, vis.p, p!, dt.rong!, dt.cao!, tong, laAnh)),
+      bam('khung', () => (dsAnh.length > 1 ? doNhieuAnh(ff, vis.p, dsAnh, dt.rong!, dt.cao!, ghiChuThem) : doKhungMau(ff, vis.p, p!, dt.rong!, dt.cao!, tong, laAnh))),
       laAnh ? Promise.resolve(null) : bam('tieng', () => doTieng(ff, p!)),
     ]);
     const tho: DoThoPhongCach = { laAnh, thoiLuong: tong, rong: dt.rong, cao: dt.cao, diem, khung, am, loi: loiL1 };
     const pc = taoPhongCach(tho, { ten: (y.ten ?? '').trim() || `Mẫu · ${tenNguon || 'không tên'}`.slice(0, 60), nguon: loai, tenNguon });
     if (!vis.p) pc.ghiChu.push('Không có Apple Vision ⇒ chưa đo phụ đề (chỉ màu / nhịp / âm).');
-    if (laAnh) pc.ghiChu.push('Học từ ảnh — chỉ có màu + kiểu chữ.');
+    if (laAnh) pc.ghiChu.push(dsAnh.length > 1 ? `Học từ ảnh (${dsAnh.length} ảnh, gộp) — chỉ có màu + kiểu chữ.` : 'Học từ ảnh — chỉ có màu + kiểu chữ.');
+    pc.ghiChu.push(...ghiChuThem);
     return { ok: true, pc: y.luu === false ? pc : await luuPhongCach(pc), doMat };
   } catch (e) {
     return { ok: false, loi: (e as Error).message };

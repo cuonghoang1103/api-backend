@@ -3034,3 +3034,30 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** nút "Lưu" / "Xoá hết", ô đếm "4/30" (title giải thích trần) co được với dấu …, `.gian` ẩn + `margin-left: auto`, khoảng cách 6 px (`ui04-troly.css`); chip loại chuyển xuống dòng meta, tiêu đề mặc định "Lưu tay, không nhãn" / "Sau 1 phút nghỉ sửa" (test `shared/phienBan.test.ts`). Đo lại bằng CDP: 275 ≤ 279 px, scrollWidth = clientWidth. Commit kế sau 5618b4775 trên nhánh polish-pbtay.
 - **Ảnh hưởng:** chỉ giao diện ui-04 của danh sách Phiên bản (chưa phát hành).
 - **Bài học:** khung Trợ lý chỉ ~280 px — mỗi nút thêm vào hàng tiêu đề phải ĐO tổng bề rộng (CDP getBoundingClientRect từng phần tử) trên ảnh thật, không tin test xanh.
+### 16/12/2026 — CT Lồng Tiếng `phong_cach hoc` từ NHIỀU ảnh: chỉ ảnh đầu được đo, ghi chú bị lọc mất
+- **Triệu chứng:** L2THU thử thật (app thử cổng 9498): `hoc {anh:[3 ảnh]}` cho preset y hệt khi chỉ đưa ảnh đầu (L* 62 = ảnh biển, 2 ảnh nền tối bị bỏ im lặng); sửa xong thì dòng "Học từ 3 ảnh…" / "Bỏ 1 ảnh…" vẫn không hiện.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/phongCach.ts › hocPhongCach` dùng `y.anh.find(...)` (một ảnh); `src/shared/phongCach.ts › chuanHoaPhongCach` lọc `ghiChu` theo danh sách tiền tố `GHI_CHU_HOP_LE` nên câu mới không khớp tiền tố bị bỏ.
+- **Cách sửa:** `doNhieuAnh` đo MỌI ảnh hợp lệ (≤ 8, mỗi ảnh một khung, gộp như khung video), ảnh hỏng/khác tỉ lệ ⇒ ghi chú (không lộ tên tệp); thêm tiền tố "Bỏ qua" / "Ảnh khác tỉ lệ"; ảnh tĩnh ⇒ `giayMoiCum` 2 s (không suy "nảy từ"). "~/" mở thành thư mục nhà ở main (renderer từng cắt "~" ⇒ "/Movies/…"). Test `phongCach.test.ts`, `main/phongCachNguon.test.ts`. Nhánh polish-l2thu.
+- **Ảnh hưởng:** đường học từ ảnh từ L2 (53407624d) tới nay; không mất dữ liệu.
+- **Bài học:** tham số mảng mà code chỉ dùng phần tử đầu là lỗi câm — test đơn vị một ảnh không lộ; chuẩn hoá theo danh sách trắng phải được cập nhật cùng lúc với câu chữ mới.
+
+### 16/12/2026 — CT Lồng Tiếng `phong_cach hoc {link}` với tệp .mp4 công khai: "Requested format is not available"
+- **Triệu chứng:** link mp4 trực tiếp (CC0, MDN) ⇒ lỗi yt-dlp `[generic] … Requested format is not available`; link YouTube Shorts thì chạy (42 s lần đầu gồm tải yt-dlp, 20 s lần sau).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/ytdlp.ts › taiBangYtDlp` lọc `[height<=1080]` — trình trích "generic" không khai chiều cao ⇒ mọi định dạng bị loại.
+- **Cách sửa:** `dinhDangYtDlp()` dùng `[height<=?1080]` (nhận định dạng không rõ chiều cao); nền tảng lớn luôn khai chiều cao nên không đổi gì. Test `main/phongCachNguon.test.ts`. Thử lại thật: tải 12,5 s, đo xong, thư mục tạm đã xoá.
+- **Ảnh hưởng:** cả "Lồng tiếng link này" (tải trên máy) với link tệp trực tiếp — trước đây cũng hỏng như vậy.
+- **Bài học:** bộ lọc yt-dlp phải có `?` cho trường có thể thiếu; thử link THẬT nhiều loại (nền tảng + tệp trần), không chỉ YouTube.
+
+### 16/12/2026 — CT Lồng Tiếng `phong_cach` từ MÔ TẢ CHỮ: bỏ sót ý, khớp chuỗi con, màu đi ngược ý
+- **Triệu chứng:** thử thật "kiểu MrBeast: cắt rất nhanh, chữ vàng to, nhạc sôi động" ⇒ chỉ có nhịp (bỏ "chữ vàng to", "nhạc sôi động"); "vlog nhẹ nhàng, màu ấm" ⇒ không nhịp; mọi preset chữ cùng tên "Từ mô tả"; áp báo "mẫu không có tiếng" cho preset chữ; "màu ấm" lên cảnh trời biển làm trời XANH HƠN (bão hoà ×2).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/phongCach.ts › phongCachTuMoTa` chỉ nhận "phụ đề/caption/sub", không có phần âm, khớp `includes` ("to" ⊂ "toàn", "sub" ⊂ "subscribe"); `lenhApPhongCach` khớp Lab TUYỆT ĐỐI theo số gợi ý (độ lệch a/b gợi ý ÷ độ lệch thật ⇒ kẹp ×2).
+- **Cách sửa:** khớp nguyên từ (Unicode), "chữ/text" = kiểu chữ, phần âm (BPM theo tính từ, nền dưới giọng), "nhẹ nhàng/chill" 4 s, tên creator quen ⇒ từ khoá phong cách, "không phụ đề/không nhạc"; tên mặc định "Mô tả · <đầu câu>…"; `khopTuMoTa` đổi TƯƠNG ĐỐI điều được nói (ấm ⇒ b* +12, tươi ×1,4…); lý do bỏ qua theo nguồn. Test `phongCach.test.ts`.
+- **Ảnh hưởng:** preset học từ chữ từ L2; preset đã lưu vẫn đọc được (áp dùng cách mới).
+- **Bài học:** số "gợi ý" từ chữ không phải số ĐO — không được đưa vào phép khớp thống kê như số đo thật; thử bằng đúng câu người dùng sẽ gõ.
+
+### 16/12/2026 — CT Lồng Tiếng `phong_cach ap`: chuyển cảnh luôn bị bỏ, nền đen thành xám, chữ to che khung dọc, tách quá dày
+- **Triệu chứng:** thử thật lên video TikTok 74 s / Docker 131 s: preset "cắt rất nhanh + whip" tách 11 chỗ nhưng "chuyển cảnh: dự án chỉ có 1 clip"; video đồ hoạ nền đen (L* 7) thành xám bệt (cL 55, mẫu 3 ảnh: kL 1,6); phụ đề cỡ 105 trên khung dọc thành 6 dòng giữa hình; mẫu YouTube quay tay 5,5 s/cảnh ⇒ tách mỗi 1,2 s (25 chỗ); mẫu mp4 5 s một cảnh ⇒ tách mỗi 5 s.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/congCu/phongCach.ts › ap` tính `lenhApPhongCach` TRƯỚC khi tách nhịp; `src/shared/phongCach.ts › lenhApPhongCach` chỉ giữ độ sáng khi MẪU tối (không xét bản dựng tối); `kieuPhuDeTuPC` trần 140 không xét khung dọc; `diemCatNhip` lấy min(giây/cảnh, đổi hình) cho cả cảnh quay thật và tin "giây/cảnh" của mẫu một cảnh.
+- **Cách sửa:** nhịp trước, rồi màu/phụ đề/chuyển cảnh trên dự án đã tách (vẫn một khoá lượt); bản dựng L* < 20 + mẫu sáng hơn ⇒ kL 1 / cL 0; khung dọc trần 72; `giayNhipAp` (đổi hình chỉ tin với đồ hoạ nền tối / mô tả) + `nhipKhongSuyDuoc` (mẫu một cảnh ⇒ không tách). Test `phongCach.test.ts`, `renderer/dung/congCu/phongCach.test.ts`. Xuất thử 720p đo ffprobe đúng thời lượng, ảnh ở ~/Documents/ct-studio-anh/giao-dien-0.4/anh-that/phong-cach/.
+- **Ảnh hưởng:** mọi lượt `phong_cach ap` từ L2; một ⌘Z vẫn bỏ cả lượt (đã kiểm lại thật).
+- **Bài học:** test đơn vị áp lên dự án "cảnh quay sáng 1 clip" che hết các ca này — phải áp lên video thật (đồ hoạ nền tối, khung dọc, quay tay) và nhìn khung bản xuất.

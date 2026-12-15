@@ -70,6 +70,17 @@ export function chuanBiYtDlp(baoBuoc: (s: string) => void): Promise<string> {
   return dangChuanBi;
 }
 
+/**
+ * Bộ chọn định dạng yt-dlp: ≤ 1080p, ưu tiên mp4 (+ m4a khi ghép được). `<=?` (không phải `<=`): tệp mp4 TRỰC TIẾP
+ * (trình trích "generic") không khai chiều cao ⇒ `[height<=1080]` loại hết ⇒ "Requested format is not available"
+ * (đo thật 16/12 với một link .mp4 công khai). Nền tảng lớn (YouTube…) luôn khai chiều cao nên không đổi gì với chúng.
+ */
+export function dinhDangYtDlp(coFfmpeg: boolean): string {
+  return coFfmpeg
+    ? 'bv*[height<=?1080][ext=mp4]+ba[ext=m4a]/b[height<=?1080][ext=mp4]/b[height<=?1080]'
+    : 'b[height<=?1080][ext=mp4]/b[height<=?1080]';
+}
+
 /** ffmpeg chạy được: bản gói kèm ⇒ PATH ⇒ null. */
 export async function timFfmpeg(): Promise<string | null> {
   const exe = process.platform === 'win32' ? 'ffmpeg.exe' : 'ffmpeg';
@@ -108,11 +119,8 @@ export async function taiBangYtDlp(
     '--print', 'after_move:CTLTFILE|%(filepath)s',
     '-o', path.join(thuMucTam, '%(id)s.%(ext)s'),
   ];
-  if (ffmpeg) {
-    args.push('-f', 'bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/b[height<=1080]', '--merge-output-format', 'mp4', '--ffmpeg-location', ffmpeg);
-  } else {
-    args.push('-f', 'b[height<=1080][ext=mp4]/b[height<=1080]');
-  }
+  args.push('-f', dinhDangYtDlp(!!ffmpeg));
+  if (ffmpeg) args.push('--merge-output-format', 'mp4', '--ffmpeg-location', ffmpeg);
   args.push('--', link);
 
   return new Promise<KetQuaYtDlp>((resolve, reject) => {

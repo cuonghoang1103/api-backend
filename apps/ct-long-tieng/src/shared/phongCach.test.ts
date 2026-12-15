@@ -4,7 +4,7 @@ import { apDung, type Lenh } from './lenh';
 import type { ThongKeLab } from './mauLop';
 import {
   chuanHoaPhongCach, diemCatNhip, docGoiPhongCach, doKhung, doKieuChu, doNhip, gomAm, gomMau, gomPhuDe, ID_LOP_PHONG_CACH,
-  kieuPhuDeTuPC, lenhApPhongCach, lenhZoomXenKe, phanLoaiChuyen, phongCachTuMoTa, PHAN_AP, SCHEMA_PHONG_CACH, taoGoiPhongCach,
+  giayNhipAp, kieuPhuDeTuPC, lenhApPhongCach, lenhZoomXenKe, nhipKhongSuyDuoc, phanLoaiChuyen, phongCachTuMoTa, PHAN_AP, SCHEMA_PHONG_CACH, taoGoiPhongCach,
   taoPhongCach, giayDoiHinh, type DiemDoi, type DongChuDo, type DoThoPhongCach, type KhungDoPC, type PhongCach,
 } from './phongCach';
 
@@ -59,6 +59,19 @@ describe('đo nhịp cắt', () => {
     expect(cat).toEqual([]);
     expect(nhip!.soCanh).toBe(1);
     expect(nhip!.giayMoiDoiHinh).toBeNull();
+    // …và áp lên bản dựng dài KHÔNG tách theo "giây/cảnh" = độ dài mẫu (đo thật 16/12: link mp4 5 s một cảnh).
+    const pc = taoPhongCach({ ...thoMau(), diem: diemCat(20, []), thoiLuong: 20 }, { ten: 'm', nguon: 'link', tenNguon: 'x' });
+    expect(nhipKhongSuyDuoc(pc)).toBe(true);
+    const cau = Array.from({ length: 13 }, (_, i) => ({ batDau: i * 3 + 0.2, ketThuc: i * 3 + 2.7, chu: `c${i}` }));
+    expect(diemCatNhip(duAnMoi(40), cau, pc)).toEqual([]);
+  });
+  it('nhịp áp: cảnh quay thật dùng giây/cảnh (không dùng "đổi hình" do người đi lại); đồ hoạ nền tối / mô tả mới dùng đổi hình', () => {
+    const goc = taoPhongCach(thoMau(), { ten: 'm', nguon: 'link', tenNguon: 'x' });
+    const that = { ...goc, nhip: { ...goc.nhip!, soCanh: 4, giayMoiCanh: { ...goc.nhip!.giayMoiCanh, trungVi: 5.5 }, giayMoiDoiHinh: 1.2 }, mau: { ...goc.mau!, doHoaToi: false } };
+    expect(giayNhipAp(that)).toBe(5.5);
+    expect(giayNhipAp({ ...that, mau: { ...that.mau, doHoaToi: true } })).toBe(1.2);
+    // Một cảnh liền quay thật, chỉ có "đổi hình" ⇒ không suy ra nhịp.
+    expect(giayNhipAp({ ...that, nhip: { ...that.nhip, soCanh: 1 } })).toBeNull();
   });
   it('đổi hình cục bộ (đồ hoạ trên nền đứng yên) đếm riêng, không tính là cắt cảnh', () => {
     const d = diemCat(20, []).map((x) => ({ ...x, s: [3, 6, 9, 12, 15].some((c) => Math.abs(c - x.t) < 0.05) ? 0.05 : x.s }));
@@ -184,6 +197,11 @@ describe('preset: chỉ số đo, không nội dung gốc', () => {
     expect(s).not.toContain('base64');
     expect(chuanHoaPhongCach({ ...pc, schema: 99 })).toBeNull();
   });
+  it('ghi chú của đường học từ NHIỀU ảnh qua được chuẩn hoá (trước đây bị lọc mất im lặng); chuỗi lạ vẫn bị bỏ', () => {
+    const pc = taoPhongCach(thoMau(), { ten: 'A', nguon: 'anh', tenNguon: '3 ảnh' });
+    const g = ['Học từ ảnh (3 ảnh, gộp) — chỉ có màu + kiểu chữ.', 'Bỏ qua 1 ảnh không đọc được (không tồn tại / không phải png-jpg-webp).', 'Ảnh khác tỉ lệ ảnh đầu: 1 — cỡ chữ tương đối có thể lệch.', 'chữ OCR của mẫu'];
+    expect(chuanHoaPhongCach({ ...pc, ghiChu: g })!.ghiChu).toEqual(g.slice(0, 3));
+  });
   it('gói tệp: ghi ⇒ đọc lại y nguyên; phiên bản mới hơn app ⇒ từ chối', () => {
     const pc = taoPhongCach(thoMau(), { ten: 'A', nguon: 'video', tenNguon: 'a.mp4' });
     const r = docGoiPhongCach(JSON.stringify(taoGoiPhongCach([pc])));
@@ -197,6 +215,25 @@ describe('preset: chỉ số đo, không nội dung gốc', () => {
     expect(p.phuDe).toMatchObject({ viTri: 'giua', mauChu: '#ffd400', inHoa: 1 });
     expect(p.mau).toMatchObject({ nhietDo: 12, khungDen: '2.39' });
     expect(phongCachTuMoTa('không có gì')).toEqual({});
+  });
+  it('mô tả thật (đo trong app 16/12): "chữ vàng to" là kiểu chữ, "nhạc sôi động" ⇒ âm, tên creator ⇒ từ khoá', () => {
+    const b = phongCachTuMoTa('kiểu MrBeast: cắt rất nhanh, chữ vàng to, nhạc sôi động');
+    expect(b.nhip!.giayMoiCanh.trungVi).toBe(0.9);
+    expect(b.phuDe).toMatchObject({ mauChu: '#ffd400', coTuongDoi: 0.07, inHoa: 1, vien: true });
+    expect(b.am).toMatchObject({ coNhac: true, bpm: 128, sfxODoiCanh: 0.5 });
+    expect(b.mau!.baoHoa).toBe(26);
+    expect(b.chuyenCanh!.chuDao).toBe('nhanh');
+    const v = phongCachTuMoTa('phong cách vlog nhẹ nhàng, màu ấm, phụ đề nhỏ');
+    expect(v.nhip!.giayMoiCanh.trungVi).toBe(4);
+    expect(v.phuDe).toMatchObject({ coTuongDoi: 0.035, viTri: 'duoi', mauChu: '#ffffff' });
+    expect(v.mau!.nhietDo).toBe(12);
+    expect(v.am).toBeUndefined();
+  });
+  it('mô tả: khớp NGUYÊN TỪ ("toàn", "subscribe", "tối giản" không kích hoạt "to" / "sub" / "tối"); "không phụ đề" / "không nhạc" ⇒ bỏ', () => {
+    expect(phongCachTuMoTa('nhắc subscribe ở cuối').phuDe).toBeUndefined();
+    expect(phongCachTuMoTa('phụ đề toàn màn hình').phuDe!.coTuongDoi).toBe(0.05);
+    expect(phongCachTuMoTa('giao diện tối giản, màu ấm').mau!.sang).toBe(52);
+    expect(phongCachTuMoTa('nhanh, không phụ đề, không nhạc')).toEqual({ nhip: expect.anything() });
   });
 });
 
@@ -212,6 +249,38 @@ describe('áp preset ⇒ lệnh', () => {
   }
   const chay = (d: DuAn, lenh: Lenh[]) => lenh.reduce((x, l) => { const r = apDung(x, l, 40); expect(r.loi).toBeUndefined(); return r.duAn; }, d);
 
+  it('bỏ qua theo NGUỒN: preset từ mô tả chữ / ảnh nói đúng lý do (không phải "mẫu không có tiếng")', () => {
+    const { d } = duAn();
+    const now = new Date().toISOString();
+    const chu = chuanHoaPhongCach({ schema: SCHEMA_PHONG_CACH, ten: 'c', taoLuc: now, suaLuc: now, nguon: { loai: 'chu', ten: '' }, ...phongCachTuMoTa('nhịp nhanh'), ghiChu: [] })!;
+    const r = lenhApPhongCach(d, chu, { thongKeDich: thongKe(55), khungDoc: false, phan: PHAN_AP });
+    expect(r.boQua).toEqual(expect.arrayContaining(['màu: mô tả không nói tới màu', 'phụ đề: mô tả không nói tới phụ đề', 'âm: mô tả không nói tới âm']));
+    const anh = { ...pc(), nguon: { ...pc().nguon, loai: 'anh' as const }, am: null, chuyenCanh: null };
+    expect(lenhApPhongCach(d, anh, { thongKeDich: thongKe(55), khungDoc: false, phan: ['am', 'chuyenCanh'] }).boQua)
+      .toEqual(['chuyển cảnh: học từ ảnh — không có số đo chuyển cảnh', 'âm: học từ ảnh — không có số đo âm']);
+  });
+  it('màu từ MÔ TẢ: đổi tương đối điều được nói (ấm ⇒ b* tăng, bão hoà giữ ×1), không khớp tuyệt đối theo độ lệch gợi ý', () => {
+    const { d } = duAn();
+    const now = new Date().toISOString();
+    const mk = (m: string) => chuanHoaPhongCach({ schema: SCHEMA_PHONG_CACH, ten: 'c', taoLuc: now, suaLuc: now, nguon: { loai: 'chu', ten: '' }, ...phongCachTuMoTa(m), ghiChu: [] })!;
+    // Bản dựng trời biển: L* 55, a −2, b −20 (xanh), độ lệch a/b thấp.
+    const dich = { ...thongKe(55, -2, -20), lech: [18, 3, 3] as [number, number, number] };
+    const am = lenhApPhongCach(d, mk('vlog màu ấm'), { thongKeDich: dich, khungDoc: false, phan: ['mau'] }).lenh[0] as { lop: { khop: { kL: number; cL: number; ka: number; kb: number; cb: number } } };
+    expect(am.lop.khop).toMatchObject({ kL: 1, cL: 0, ka: 1, kb: 1, cb: 12 });
+    // b' của điểm xanh −30 phải ẤM lên (trước đây −30·2 + … ⇒ xanh hơn).
+    expect(-30 * am.lop.khop.kb + am.lop.khop.cb).toBeGreaterThan(-30);
+    const tuoi = lenhApPhongCach(d, mk('màu tươi sáng'), { thongKeDich: dich, khungDoc: false, phan: ['mau'] }).lenh[0] as { lop: { khop: { ka: number; cL: number } } };
+    expect(tuoi.lop.khop.ka).toBe(1.4);
+    expect(tuoi.lop.khop.cL).toBe(6);
+  });
+  it('mô tả có nhạc sôi động + dự án có nhạc ⇒ nhạc lùi khi nói + cần gạt nhạc theo mức gợi ý', () => {
+    const { d } = duAn();
+    const now = new Date().toISOString();
+    const chu = chuanHoaPhongCach({ schema: SCHEMA_PHONG_CACH, ten: 'c', taoLuc: now, suaLuc: now, nguon: { loai: 'chu', ten: '' }, ...phongCachTuMoTa('nhạc sôi động'), ghiChu: [] })!;
+    const sau = chay(d, lenhApPhongCach(d, chu, { thongKeDich: null, khungDoc: false, phan: ['am'] }).lenh);
+    expect(sau.amThanh.giamNhacKhiNoi).toBe(true);
+    expect(sau.amThanh.mixer?.kenh?.nhac?.amLuong).toBe(-8);
+  });
   it('màu + phụ đề + âm: lệnh hợp lệ, không đụng lớp chữ / clip của người dùng', () => {
     const { d } = duAn();
     const r = lenhApPhongCach(d, pc(), { thongKeDich: thongKe(55, 2, 4), khungDoc: true, phan: PHAN_AP });
@@ -266,5 +335,18 @@ describe('áp preset ⇒ lệnh', () => {
     expect(kieuPhuDeTuPC(p, false)).toMatchObject({ co: 72, kieu: 'vien', viTri: 'duoi' });
     expect(kieuPhuDeTuPC({ ...p, tuMoiDong: { tb: 5, toiDa: 7 } }, false).co).toBe(99);
     expect(kieuPhuDeTuPC({ ...p, nen: true, viTri: 'tren' }, false)).toMatchObject({ kieu: 'nen', viTri: 'tren' });
+    // Khung dọc: phụ đề câu cũng trần 72 (cạnh ngắn là chiều ngang — 99 px thành 5–6 dòng che giữa khung).
+    expect(kieuPhuDeTuPC({ ...p, tuMoiDong: { tb: 5, toiDa: 7 } }, true).co).toBe(72);
+  });
+  it('bản dựng nền gần đen + mẫu sáng ⇒ lớp khớp giữ độ sáng (không kéo nền đen thành xám)', () => {
+    const { d } = duAn();
+    const sau = chay(d, lenhApPhongCach(d, pc(), { thongKeDich: thongKe(7.4, 1, -2), khungDoc: true, phan: ['mau'] }).lenh);
+    const k = sau.mauLop!.find((l) => l.id === ID_LOP_PHONG_CACH)!.khop!;
+    expect([k.kL, k.cL]).toEqual([1, 0]);
+    expect(lenhApPhongCach(d, pc(), { thongKeDich: thongKe(7.4, 1, -2), khungDoc: true, phan: ['mau'] }).daLam[0]).toContain('bản dựng là đồ hoạ nền tối');
+    // Mẫu chỉ hơi sáng hơn (L* 27 — ảnh chụp lẫn đồ hoạ) vẫn phải giữ nền đen.
+    const vua = { ...pc(), mau: { ...pc().mau!, sang: 27.2, lab: { ...pc().mau!.lab, tb: [27.2, -1, -4] as [number, number, number] } } };
+    const k2 = chay(d, lenhApPhongCach(d, vua, { thongKeDich: thongKe(7.4, 1, -2), khungDoc: true, phan: ['mau'] }).lenh).mauLop!.find((l) => l.id === ID_LOP_PHONG_CACH)!.khop!;
+    expect([k2.kL, k2.cL]).toEqual([1, 0]);
   });
 });

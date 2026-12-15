@@ -144,11 +144,13 @@ export function AmThanhTuDong({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn;
             <span className="goi-y rong">{TEN_LOAI_VIDEO[goiY.video.loai]}{goiY.video.doanLoai ? ' (đoán)' : ''} · {goiY.video.catMoiPhut} cắt/phút · muốn {goiY.video.mood.map((m) => TEN_MOOD[m]).join(', ')}, năng lượng {Math.round(goiY.video.nangLuong * 100)}%</span>
             <div className="ds-ban-xuat rong" data-k5-ds-nhac>
               {goiY.ds.map((g) => (
-                <div key={g.tep} className="dong-ban" data-goi-y={`${g.ly.join(' · ')} · ${g.giayPhep}${g.ghiNguon ? ` · ghi nguồn: ${g.ghiNguon}` : ''}`}>
-                  <span className="ten-am">{g.ten}</span>
-                  <small className="so goi-y">{g.bpm ?? '–'} BPM</small>
-                  <button className="nut trong nho" onClick={() => void ngheThu(g)}>Nghe</button>
-                  <button className="nut nho" disabled={!!ban} onClick={() => void datBai(g)} data-k5-dat-nhac>Đặt</button>
+                <div key={g.tep} data-goi-y={`${g.ly.join(' · ')} · ${g.giayPhep}${g.ghiNguon ? ` · ghi nguồn: ${g.ghiNguon}` : ''}`}>
+                  <div className="dong-ban"><span>{g.ten}</span></div>
+                  <div className="dong-ban">
+                    <span className="so goi-y">{g.bpm ?? '–'} BPM · {g.giayPhep}</span>
+                    <button className="nut trong nho" onClick={() => void ngheThu(g)}>Nghe</button>
+                    <button className="nut nho" disabled={!!ban} onClick={() => void datBai(g)} data-k5-dat-nhac>Đặt</button>
+                  </div>
                 </div>
               ))}
             </div>

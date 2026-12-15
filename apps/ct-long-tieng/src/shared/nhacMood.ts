@@ -106,7 +106,9 @@ const nlTo = (nl: number[]): number => { const s = [...nl].sort((a, b) => b - a)
 export function moodCua(m: MucKho, cm: ChiMucNhac | null | undefined): MoodBai {
   const mood = new Set<Mood>(MOOD_NHOM[m.nhom] ?? []);
   for (const t of m.the) for (const [re, md] of MOOD_THE) if (re.test(t.toLowerCase())) mood.add(md);
-  const bpm = cm?.bpm ? (cm.bpmKho ? gapQuangTam(cm.bpm, cm.bpmKho) : cm.bpm) : (m.bpm ?? null);
+  const bpm0 = cm?.bpm ? (cm.bpmKho ? gapQuangTam(cm.bpm, cm.bpmKho) : cm.bpm) : (m.bpm ?? null);
+  // Đưa về khoảng nghe được 60–180 (kho có bài ghi 291 BPM = gấp đôi nhịp thật).
+  const bpm = bpm0 ? (bpm0 >= 180 ? bpm0 / 2 : bpm0 < 60 ? bpm0 * 2 : bpm0) : null;
   const to = cm?.nl.length ? kep((nlTo(cm.nl) + 30) / 20) : kep(((m.doLonLUFS ?? -16) + 26) / 16);
   const nhanh = bpm ? kep((bpm - 70) / 80) : 0.5;
   const sang = cm ? kep((cm.sang - 700) / 2800) : 0.5;

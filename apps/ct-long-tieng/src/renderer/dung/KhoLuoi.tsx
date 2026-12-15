@@ -103,10 +103,15 @@ export function KhoLuoi({ loai, dung, nhanDung = 'Thêm' }: { loai: LoaiKho[]; d
           {ds.slice(0, soHien).map((m) => (
             <div key={m.id} className="dong-am-kho" draggable onDragStart={(e) => { e.dataTransfer.setData(KEO_KHO, m.id); e.dataTransfer.effectAllowed = 'copy'; }}>
               <button className="nut trong nho vuong" aria-label={dangNghe === m.id ? 'Dừng nghe' : 'Nghe thử'} onClick={() => ngheThu(m)}>{dangNghe === m.id ? Icon.dung(12) : Icon.phat(12)}</button>
-              <span className="ten" data-goi-y={`${m.tenVi}${m.bpm ? ` · ${Math.round(m.bpm)} BPM` : ''}${m.yeuCauGhiNguon ? ' · tự ghi nguồn khi xuất' : ''}${m.choPhepPhanPhoiLai ? '' : ' · chỉ dùng trong video xuất, không chép tệp gốc đi'}`}>{m.tenVi}</span>
-              {m.xemTruoc?.anh && <AnhSong rel={m.xemTruoc.anh} />}
-              {laCoSan(m) && <NhanCoSan />}
-              <small className="so">{m.thoiLuong ? tgChinhXac(m.thoiLuong) : ''}</small>
+              {/* Tên một dòng riêng; sóng + "có sẵn" + thời lượng xuống dòng dưới ⇒ khung hẹp vẫn đọc được tên. */}
+              <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
+                <span className="ten" style={{ flex: 'none' }} data-goi-y={`${m.tenVi}${m.bpm ? ` · ${Math.round(m.bpm)} BPM` : ''}${m.yeuCauGhiNguon ? ' · tự ghi nguồn khi xuất' : ''}${m.choPhepPhanPhoiLai ? '' : ' · chỉ dùng trong video xuất, không chép tệp gốc đi'}`}>{m.tenVi}</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+                  {m.xemTruoc?.anh && <AnhSong rel={m.xemTruoc.anh} />}
+                  <small className="so">{m.thoiLuong ? tgChinhXac(m.thoiLuong) : ''}</small>
+                  {laCoSan(m) && !chiCoSan && <NhanCoSan />}
+                </span>
+              </span>
               {m.coTep === false
                 ? <button className="nut trong nho" disabled={dangTai === m.id} onClick={() => void taiVe(m)} data-goi-y="Chưa có trên máy — tải từ nguồn miễn phí của kho">{dangTai === m.id ? 'Đang tải…' : 'Tải về'}</button>
                 : <button className="nut nho" onClick={() => dung(m)}>{nhanDung}</button>}

@@ -2459,3 +2459,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `main/mcpNgoai.ts` (công tắc Cài đặt › Kết nối Claude Code ⇒ cầu 127.0.0.1 + khoá ngẫu nhiên mỗi lần chạy, ghi `userData/mcp-ngoai/cau.json` quyền 600, MCP đọc qua `CTLT_CAU_TEP` mỗi lời gọi, xoá khi thoát); công cụ cấp app `trang_thai_app` / `danh_sach_muc` / `mo_du_an` ở main; preload báo `troLyDangMo` ⇒ chưa mở dự án thì lỗi NGAY; `initialize.instructions` cho Claude ngoài app (`huong-dan-ngoai.txt`); `luotNgoai.ts` gộp lời gọi MCP liền nhau (≤ 90 s) thành một bước ⌘Z; soát chỉ dự án giữ thông số bản đã soát trước. Thử thật bản đóng gói bằng `claude -p --mcp-config --strict-mcp-config`: tiếng cười 13 s (một ⌘Z gỡ cả 5), một câu → TikTok + soát 123 s.
 - **Ảnh hưởng:** mọi ai muốn dùng Claude Code bên ngoài app — trước đây không dùng được.
 - **Bài học:** công cụ cho AI phải thất bại NHANH với câu chỉ đường ("gọi mo_du_an"), không im lặng chờ hết giờ; và một MCP dùng ngoài app phải tự mang lời dặn quy trình (instructions), vì system prompt của Trợ lý trong app không đi theo.
+
+### 15/12/2026 — CT Lồng Tiếng: HDRI cho lớp 3D không có tác dụng vì giao thức kho chặn `.hdr` (403)
+- **Triệu chứng:** gọi `dat_hdri` báo "Đã đặt HDRI…", `baChieu.hdri` được ghi vào dự án, nhưng ảnh chữ 3D không thay đổi gì so với môi trường mặc định. Không có lỗi nào hiện ra, vì `napHdri` hỏng thì lặng lẽ quay về RoomEnvironment.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/giaoThuc.ts` (nhánh `u.host === 'kho'`) chỉ cho một danh sách đuôi tệp cố định (png…glsl), không có `hdr` ⇒ `fetch('ctlt-media://kho/3d/hdri/*.hdr')` trả 403 ⇒ HDRLoader thất bại.
+- **Cách sửa:** thêm `hdr` vào danh sách đuôi được phép của giao thức kho (vẫn chỉ tệp nằm trong thư mục kho). Nằm trong commit 07d421be7.
+- **Ảnh hưởng:** chỉ tính năng HDRI mới (đợt H2), chưa phát hành.
+- **Bài học:** tính năng đọc một LOẠI TỆP MỚI qua `ctlt-media://` thì phải kiểm danh sách đuôi của giao thức trước, và thử bằng `fetch(...).status` chứ không chỉ nhìn thông báo "đã đặt". Đường lùi im lặng phải ghi `console.warn`, không thì lỗi trông như "chạy được nhưng không đẹp hơn".

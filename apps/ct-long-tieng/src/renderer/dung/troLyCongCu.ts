@@ -174,7 +174,10 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
         if (r.ok && r.url) anh.push({ t, url: r.url });
       }
       if (!anh.length) return { loi: 'Không lấy được khung nào.' };
-      return { ketQua: `${anh.length} khung ${nguon === null ? 'của bản dựng (giây dựng)' : `của nguồn "${nguon || 'video chính'}" (giây nguồn)`}: ${anh.map((x) => tron(x.t)).join(', ')}. Chữ/sticker không có trong ảnh.`, anh: anh.map((x) => x.url) } as { ketQua: unknown };
+      // Ảnh lấy ở bước 'mau' (ffmpeg: màu + hiệu ứng) ⇒ KHÔNG có video phủ / B-roll. Nói rõ để AI khỏi tưởng B-roll chưa chèn được.
+      const phu = nguon === null ? (n.duAn.videoPhu ?? []).filter((v) => !v.an && ds.some((t) => t >= v.batDau && t < v.batDau + (v.b - v.a))) : [];
+      const ghiPhu = phu.length ? ` Video phủ / B-roll cũng KHÔNG có trong ảnh — đang phủ ở các giây này: ${phu.map((v) => `"${v.ten ?? v.nguon}" ${tron(v.batDau)}–${tron(v.batDau + v.b - v.a)} s`).join(', ')} (đã nằm trong dự án, bản xuất có).` : '';
+      return { ketQua: `${anh.length} khung ${nguon === null ? 'của bản dựng (giây dựng)' : `của nguồn "${nguon || 'video chính'}" (giây nguồn)`}: ${anh.map((x) => tron(x.t)).join(', ')}. Chữ/sticker không có trong ảnh.${ghiPhu}`, anh: anh.map((x) => x.url) } as { ketQua: unknown };
     }
     case 'cat_khoang_lang':
     case 'cat_tu_dem': {

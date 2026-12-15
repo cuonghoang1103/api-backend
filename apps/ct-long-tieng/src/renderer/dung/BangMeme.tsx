@@ -133,9 +133,14 @@ export function BangMeme({ t, baoToast, chon }: { t: number; baoToast: (m: strin
             data-goi-y={`${m.tenVi}${m.the.length ? ` · ${m.the.join(', ')}` : ''}${m.coTep === false ? ' · tải về khi thêm' : ''} — rê chuột để nghe, kéo lên timeline để đặt đúng chỗ`}
           >
             <span className="so" aria-hidden style={{ width: 12, display: 'inline-flex' }}>{dangNghe === m.id ? Icon.loa(12) : m.coTep === false ? Icon.taiVe(12) : Icon.phat(12)}</span>
-            <span className="ten">{m.tenVi}</span>
-            {m.xemTruoc?.anh && <AnhSong rel={m.xemTruoc.anh} />}
-            <small className="so">{m.thoiLuong ? tgChinhXac(m.thoiLuong) : ''}</small>
+            {/* Tên một dòng; ảnh sóng + thời lượng dòng dưới ⇒ khung hẹp vẫn đọc được tên. */}
+            <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
+              <span className="ten" style={{ flex: 'none' }}>{m.tenVi}</span>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                {m.xemTruoc?.anh && <AnhSong rel={m.xemTruoc.anh} />}
+                <small className="so">{m.thoiLuong ? tgChinhXac(m.thoiLuong) : ''}</small>
+              </span>
+            </span>
             <button
               className="nut trong nho vuong" aria-pressed={yt.co(m.id)} aria-label={yt.co(m.id) ? 'Bỏ yêu thích' : 'Yêu thích'}
               style={yt.co(m.id) ? { color: 'var(--vang)' } : undefined} onClick={() => yt.doi(m.id)}

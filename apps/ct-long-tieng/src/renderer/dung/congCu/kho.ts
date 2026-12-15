@@ -2,7 +2,7 @@
  * Công cụ Trợ lý nhóm KHO (kho lõi + Meme & hài): tìm chỗ vấp để chèn SFX đúng chỗ, ghi nguồn của dự án, tải mục kho.
  * Schema MCP: resources/mcp/cong-cu/kho.json.
  */
-import { choVapTheoChuoi, ghiNguonChoDuAn } from '../../../shared/khoLoi';
+import { canhBaoPhanPhoiLai, choVapTheoChuoi, ghiNguonChoDuAn, mucKhongPhanPhoiLai } from '../../../shared/khoLoi';
 import type { XuLyCongCu } from './index';
 
 export const CONG_CU_KHO: Record<string, XuLyCongCu> = {
@@ -27,7 +27,8 @@ export const CONG_CU_KHO: Record<string, XuLyCongCu> = {
   /** Ghi nguồn cho gói đăng bài: mục kho đang dùng + đoạn văn bản bắt buộc (CC-BY…). */
   async ghi_nguon_du_an(_o, n) {
     const g = ghiNguonChoDuAn(n.duAn, n.kho);
-    return { ketQua: g.muc.length ? g : 'Dự án chưa dùng mục kho nào.' };
+    const canhBao = canhBaoPhanPhoiLai(mucKhongPhanPhoiLai(n.duAn, n.kho));
+    return { ketQua: g.muc.length ? { ...g, ...(canhBao ? { canhBao } : {}) } : 'Dự án chưa dùng mục kho nào.' };
   },
   /** Tải tệp của mục kho không đóng gói (đường tải miễn phí của kho). */
   async tai_kho(o, n) {

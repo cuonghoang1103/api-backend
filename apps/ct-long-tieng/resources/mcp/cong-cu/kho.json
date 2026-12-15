@@ -7,7 +7,7 @@
   },
   {
     "name": "ghi_nguon_du_an",
-    "description": "Ghi nguồn tài nguyên kho dự án đang dùng: muc (giấy phép từng mục) + vanBan = đoạn ghi nguồn BẮT BUỘC (CC-BY…) để dán vào mô tả bài đăng. vanBan rỗng ⇒ không cần ghi gì.",
+    "description": "Ghi nguồn tài nguyên kho dự án đang dùng (gồm B-roll video stock, HDRI): muc (giấy phép từng mục, choPhepPhanPhoiLai) + khongPhanPhoiLai/canhBao = mục chỉ được dùng trong video, KHÔNG được gửi kèm tệp gốc + vanBan = đoạn ghi nguồn BẮT BUỘC (CC-BY…) để dán vào mô tả bài đăng. vanBan rỗng ⇒ không cần ghi gì.",
     "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
   },
   {

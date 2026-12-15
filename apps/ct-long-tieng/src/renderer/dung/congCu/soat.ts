@@ -19,7 +19,7 @@ import {
   dinhGio, lenhSuaSoat, soat, TEN_LOAI_SOAT, type DoBanXuat, type HopChu, type LoiSoat,
 } from '../../../shared/soatBanXuat';
 import { chonKhungDep, chuanHoaChuong, chuanHoaHashtag, gioYoutube, ngatChuThumbnail, tepChuGoi, ungVienChuong, type MauMat, type UngVienKhung } from '../../../shared/goiDangBai';
-import { ghiNguonChoDuAn } from '../../../shared/khoLoi';
+import { canhBaoPhanPhoiLai, ghiNguonChoDuAn, mucKhongPhanPhoiLai } from '../../../shared/khoLoi';
 import { hopPhuDe, kichThuocLop } from '../ve';
 import type { NguCanhTroLy } from '../troLyCongCu';
 import type { XuLyCongCu } from './index';
@@ -331,7 +331,11 @@ export async function ghiGoi(o: Record<string, unknown>, n: NguCanhTroLy): Promi
   }
   const muc = (await window.ctlt.thuVien()).find((m) => m.id === n.mucId);
   // Ghi nguồn BẮT BUỘC của tài nguyên kho (CC-BY…) — nối vào cuối mô tả, như tệp "— ghi nguồn.txt" của bản xuất.
-  const gn = ghiNguonChoDuAn(d, (await window.ctlt.kho()).muc);
+  const khoMuc = (await window.ctlt.kho()).muc;
+  const gn = ghiNguonChoDuAn(d, khoMuc);
+  // Giấy phép không cho mang tệp gốc đi (Mixkit…) ⇒ nhắc: gói chỉ mang video + chữ, đừng kèm tệp âm thanh gốc.
+  const kpp = canhBaoPhanPhoiLai(mucKhongPhanPhoiLai(d, khoMuc));
+  if (kpp) canhBao.push(kpp);
   tep.push(...tepChuGoi({ tieuDe, moTa, hashtag, chuong: ch.chuong, ghiNguon: gn.vanBan }));
   tep.push({
     ten: 'goi-dang-bai.json',

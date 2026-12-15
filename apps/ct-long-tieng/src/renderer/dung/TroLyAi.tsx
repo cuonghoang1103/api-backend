@@ -30,6 +30,8 @@ const vungCua = (l: LuotTroLy): VungSua | null => {
 import { ChipGoiYUi04, DauBuoc, GioTin, IconTl, KhoiDangLam, TheKetQua, useUi04 } from './troLyUi04';
 import { DanhSachPhienBan, IconPb, NutSoSanh, type QuayVe } from './PhienBanTroLy';
 import { boPhienBanDaXoa, gioPhienBan, khoaQuayVe, lenhQuayVe, luuPhienBanLuot } from './phienBanDung';
+import { theoDoiCua } from './phienBanTay';
+import { SU_KIEN_PB_MOI } from './useSuaTayPhienBan';
 
 type Dong = {
   vai: 'nguoi' | 'ai' | 'buoc' | 'loi' | 'tom-tat'; chu: string; chiTiet?: string;
@@ -124,6 +126,12 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   // L4b: danh sách phiên bản theo lượt (mở từ nút ở tiêu đề, chỉ ui-04) + đọc lại khi có bản mới.
   const [moPb, datMoPb] = useState(false);
   const [lamMoiPb, datLamMoiPb] = useState(0);
+  // PBTAY: bản sửa tay / tự lưu mới (trình dựng lưu) ⇒ danh sách đọc lại.
+  useEffect(() => {
+    const f = (e: Event) => { if ((e as CustomEvent<{ mucId?: string }>).detail?.mucId === mucId) datLamMoiPb((x) => x + 1); };
+    window.addEventListener(SU_KIEN_PB_MOI, f);
+    return () => window.removeEventListener(SU_KIEN_PB_MOI, f);
+  }, [mucId]);
 
   useEffect(() => { BO_NHO.set(mucId, chat); }, [mucId, chat]);
   useEffect(() => { void window.ctlt.troLyCo().then(datCo); }, []);
@@ -168,8 +176,11 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   /** L4b: quay về một phiên bản = MỘT lệnh quayVePhienBan (⌘Z được); không xoá phiên bản nào. */
   const quayVePb: QuayVe = (pb) => {
     if (dang) return 'Trợ lý đang làm — đợi xong hoặc bấm Dừng rồi quay về.';
-    const r = thucHien(lenhQuayVe(pb), khoaQuayVe(pb.id));
-    if (r.loi) return r.loi;
+    // PBTAY: còn sửa tay chưa lưu ⇒ tự lưu chúng trước (bộ theo dõi của trình dựng), rồi mốc mới = bản vừa quay về.
+    const lam = () => thucHien(lenhQuayVe(pb), khoaQuayVe(pb.id)).loi ?? null;
+    const td = theoDoiCua(mucId);
+    const loi = td ? td.quayVe(lam) : lam();
+    if (loi) return loi;
     const cau = pb.cau.length > 60 ? `${pb.cau.slice(0, 59)}…` : pb.cau;
     them({ vai: 'tom-tat', chu: `Đã quay về phiên bản ${gioPhienBan(pb.luc)}${cau ? ` (“${cau}”)` : ''}. ⌘Z để trở lại bản trước đó.` });
     return null;
@@ -435,7 +446,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
           <span className="meta">{nao.dung === 'cuongmini' ? 'CuongMini' : 'Claude Code'}</span>
           <span className="gian" />
           <button
-            className="nut trong nho vuong" aria-pressed={moPb} aria-label="Phiên bản theo lượt" data-goi-y="Phiên bản theo lượt AI"
+            className="nut trong nho vuong" aria-pressed={moPb} aria-label="Phiên bản" data-goi-y="Phiên bản đã lưu"
             onClick={() => datMoPb(!moPb)}
           >{IconPb.phienBan(14)}</button>
           <button

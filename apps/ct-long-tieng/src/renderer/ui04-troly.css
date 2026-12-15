@@ -240,3 +240,26 @@ html.ui-04 .tro-ly {
   }
   .pb-bao-loi { color: var(--do); }
 }
+
+/* ── PBTAY (16/12): phiên bản cho sửa tay — nút "Lưu phiên bản" + hàng nhãn, dòng "N sửa tay chưa lưu", chip LOẠI bản.
+   Chip: chữ màu --chu (đạt AA ở cả hai nền), nền + viền nhuộm theo token sẵn có của từng loại. ── */
+html.ui-04 .tro-ly {
+  .pb-dau .pb-nut-luu { gap: 5px; }
+  .pb-luu-tay {
+    display: flex; align-items: center; gap: 6px; margin: 0;
+    .o-nhap { flex: 1; min-width: 0; height: var(--cao-nut-nho); font-size: var(--co-12); }
+    .nut { flex: none; }
+  }
+  .pb-chua-luu { color: var(--chu-phu); }
+  .pb-cau { display: flex; align-items: center; gap: 6px; }
+  .pb-loai {
+    flex: none; display: inline-flex; align-items: center; height: 16px; padding: 0 5px;
+    border-radius: var(--bo-2); border: 1px solid var(--vien); background: var(--mat-3);
+    font-size: var(--co-10); font-weight: 600; line-height: 1; color: var(--chu); letter-spacing: 0.01em;
+  }
+  .pb-loai-ai { background: var(--nhan-nen); border-color: color-mix(in srgb, var(--nhan) 55%, var(--vien-nhat)); }
+  .pb-loai-cong-thuc { background: var(--goc-nen); border-color: color-mix(in srgb, var(--goc) 55%, var(--vien-nhat)); }
+  .pb-loai-sua-tay { background: var(--viet-nen); border-color: color-mix(in srgb, var(--viet) 55%, var(--vien-nhat)); }
+  .pb-loai-tu-luu { background: transparent; border-style: dashed; border-color: color-mix(in srgb, var(--viet) 45%, var(--vien)); color: var(--chu-phu); }
+  .pb-cau-chu { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

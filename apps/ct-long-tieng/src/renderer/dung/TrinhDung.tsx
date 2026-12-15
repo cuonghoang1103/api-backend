@@ -18,7 +18,9 @@ import { useNguonTieng } from './ngheNhuXuat';
 import { NutDongBo } from './HopDongBo';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
 import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type Lenh, type LichSu } from '../../shared/lenh';
-import { demLenhLuot } from './phienBanDung';
+import { demLenhLuot, gioPhienBan } from './phienBanDung';
+import { cauKetQuaLuuTay } from './phienBanTay';
+import { useSuaTayPhienBan } from './useSuaTayPhienBan';
 import { useDuckingTuDong } from './duckingTuDongDung';
 import { docSrt } from '../../shared/srt';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
@@ -175,6 +177,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }, [mucId, baoToast]);
 
   const duAn = ls?.hienTai ?? null;
+  // PBTAY: phiên bản cho sửa tay — đếm lệnh tay, tự lưu điểm mốc (≥ 5 lệnh + nghỉ 60 s / đóng dự án), ⌥⌘S lưu tay.
+  const suaTay = useSuaTayPhienBan(mucId, () => lsRef.current?.hienTai, duAn);
   // Vai tắt (J2) ⇒ dự án HIỆU LỰC cho xem trước / nghe / xuất (cùng hàm với main); timeline vẽ bản gom khối + vai thu gọn.
   const duAnXem = useMemo(() => (duAn ? apVai(duAn) : null), [duAn]);
   const duAnTl = useXemTimeline(duAn);
@@ -256,7 +260,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     if (!cu) return { duAn: null as unknown as DuAn, loi: 'Dự án chưa nạp xong.' };
     const r = thucHienLenh(cu, lenh, thoiLuong || Infinity, khoaGop, performance.now());
     if (r.kq.loi) baoToast(r.kq.loi);
-    else demLenhLuot(khoaGop); // L4b: số lệnh của lượt AI cho phiên bản theo lượt
+    else { demLenhLuot(khoaGop); suaTay.current?.ghiLenh(khoaGop, performance.now()); } // L4b lượt AI · PBTAY sửa tay
     lsRef.current = r.ls;
     datLs(r.ls);
     return r.kq;
@@ -497,6 +501,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       else if (cmd && (k === 'y' || k === 'Y')) lamLaiF();
       else if (cmd && (k === 'd' || k === 'D')) { if (chon && duAn.lop.some((l) => l.id === chon)) { const r = thucHien({ loai: 'nhanBanLop', id: chon }); if (r.idMoi) datChon(r.idMoi); } }
       else if (cmd && (k === 'b' || k === 'B')) thucHien({ loai: 'catTai', t });
+      else if (cmd && e.altKey && e.code === 'KeyS') void suaTay.current?.luuTay('').then((r) => baoToast(cauKetQuaLuuTay(r, gioPhienBan))); // PBTAY ⌥⌘S
       else if (cmd) xong = false;
       else if (k === ' ') phatDung();
       else if (k === 'ArrowLeft') tua(t - (e.altKey ? 1 / 30 : e.shiftKey ? 10 : 1));

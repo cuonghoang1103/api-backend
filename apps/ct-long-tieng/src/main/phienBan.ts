@@ -4,6 +4,9 @@
  * Mọi thao tác ghi của một mục xếp hàng tuần tự (tự lưu + lượt kế tiếp không giẫm mục lục). Mục lục mất / hỏng ⇒ dựng
  * lại từ các tệp bản. Dự án cũ không có `.phien-ban` ⇒ danh sách rỗng, không tạo gì cho tới lượt AI đầu tiên.
  * Logic thuần (tóm tắt, chọn xoá, chuẩn hoá): `shared/phienBan.ts`.
+ * Sửa tay (16/12, PBTAY): nguồn `sua-tay` (người dùng bấm Lưu phiên bản / ⌥⌘S — có nhãn thì lưu cả khi không đổi, làm
+ * dấu trang) và `tu-luu` (điểm mốc tự lưu; `thay` = id bản tự lưu trước ⇒ GỠ bản đó nếu nó vẫn mới nhất, để danh sách
+ * không phình — quyết định ở `idThayTuLuu`). Trần 30 bản / 40 MB áp chung mọi nguồn.
  * Xoá tay (`xoaPhienBan`, 16/12): CHỈ người dùng bấm trong danh sách Phiên bản — không đổi dự án, không vào ⌘Z, AI không
  * có đường gọi. Xoá tệp TRƯỚC rồi ghi mục lục nguyên tử ⇒ chết giữa chừng thì `docMucLuc` vẫn lọc theo tệp còn.
  */
@@ -12,7 +15,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { chuanHoaDuAn } from '../shared/duAn';
 import {
-  chonXoa, chuanHoaMeta, idPhienBan, laIdPhienBan, TEP_MUC_LUC, THU_MUC_PHIEN_BAN, tomTatKhacBiet, TRAN_DUNG_LUONG, TRAN_MOT_BAN,
+  chonXoa, chuanHoaMeta, chuanHoaNguon, idPhienBan, idThayTuLuu, laIdPhienBan, TEP_MUC_LUC, THU_MUC_PHIEN_BAN, tomTatKhacBiet, TRAN_DUNG_LUONG, TRAN_MOT_BAN,
   TRAN_SO_PHIEN_BAN, xepMoiTruoc, type MetaPhienBan, type NguonPhienBan, type PhienBan,
 } from '../shared/phienBan';
 import { ghiTepNguyenTu } from './ghiDuAn';
@@ -57,20 +60,28 @@ async function docMucLuc(tm: string): Promise<MetaPhienBan[]> {
   return xepMoiTruoc(ds);
 }
 
-export interface VaoLuuPhienBan { cau?: unknown; nguon?: unknown; soLenh?: unknown; soBuoc?: unknown; truoc?: unknown; sau?: unknown; luc?: unknown }
+export interface VaoLuuPhienBan {
+  cau?: unknown; nguon?: unknown; soLenh?: unknown; soBuoc?: unknown; truoc?: unknown; sau?: unknown; luc?: unknown;
+  /** Chỉ nguồn `tu-luu`: id bản tự lưu trước đó (thay thế nếu nó vẫn mới nhất). */
+  thay?: unknown;
+  /** Chỉ nguồn `sua-tay`: lưu cả khi dự án không đổi (người dùng đặt nhãn = dấu trang). */
+  choPhepGiong?: unknown;
+}
 
 /** Lưu một bản; trả meta (hoặc `boQua` khi không đổi / quá lớn). Xoá bản cũ vượt trần trong cùng lượt ghi. */
-export function luuPhienBan(goc: string, mucId: string, v: VaoLuuPhienBan): Promise<{ ok: boolean; loi?: string; meta?: MetaPhienBan; boQua?: string; daXoa?: string[] }> {
+export function luuPhienBan(goc: string, mucId: string, v: VaoLuuPhienBan): Promise<{ ok: boolean; loi?: string; meta?: MetaPhienBan; boQua?: string; daXoa?: string[]; daThay?: string }> {
   let tm: string;
   try { tm = thuMucPb(goc, mucId); } catch (e) { return Promise.resolve({ ok: false, loi: (e as Error).message }); }
   return theoMuc(tm, async () => {
     if (typeof v?.truoc !== 'object' || !v.truoc || typeof v.sau !== 'object' || !v.sau) return { ok: false, loi: 'Thiếu dự án trước / sau.' };
     const truoc = chuanHoaDuAn(v.truoc);
     const sau = chuanHoaDuAn(v.sau);
+    const nguon: NguonPhienBan = chuanHoaNguon(v.nguon);
     const boCapNhat = (d: object) => JSON.stringify({ ...d, capNhat: '' });
-    if (boCapNhat(truoc) === boCapNhat(sau)) return { ok: true, boQua: 'Lượt không đổi dự án.' };
+    if (!(nguon === 'sua-tay' && v.choPhepGiong === true) && boCapNhat(truoc) === boCapNhat(sau)) {
+      return { ok: true, boQua: nguon === 'sua-tay' || nguon === 'tu-luu' ? 'Không có thay đổi từ phiên bản gần nhất.' : 'Lượt không đổi dự án.' };
+    }
     const luc = typeof v.luc === 'number' && Number.isFinite(v.luc) ? v.luc : Date.now();
-    const nguon: NguonPhienBan = v.nguon === 'cuongmini' || v.nguon === 'cong-thuc' ? v.nguon : 'ai';
     const so = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? Math.round(x) : 0);
     const meta0 = {
       id: idPhienBan(luc, crypto.randomBytes(4).toString('hex')),
@@ -83,12 +94,16 @@ export function luuPhienBan(goc: string, mucId: string, v: VaoLuuPhienBan): Prom
     const meta: MetaPhienBan = { ...meta0, dungLuong: dl };
     await fsp.mkdir(tm, { recursive: true });
     await ghiTepNguyenTu(path.join(tm, `${meta.id}.json`), noiDung);
-    let ds = [meta, ...(await docMucLuc(tm)).filter((x) => x.id !== meta.id)];
+    const cu = (await docMucLuc(tm)).filter((x) => x.id !== meta.id);
+    // Tự lưu nối tiếp tự lưu (chưa có lượt nào chen vào) ⇒ gỡ bản tự lưu cũ: một điểm mốc cho cả chuỗi sửa tay.
+    const thay = nguon === 'tu-luu' ? idThayTuLuu(cu, v.thay) : null;
+    if (thay) await fsp.rm(path.join(tm, `${thay}.json`), { force: true });
+    let ds = [meta, ...cu.filter((x) => x.id !== thay)];
     const xoa = chonXoa(ds, TRAN_SO_PHIEN_BAN, TRAN_DUNG_LUONG);
     for (const id of xoa) await fsp.rm(path.join(tm, `${id}.json`), { force: true });
     ds = xepMoiTruoc(ds.filter((x) => !xoa.includes(x.id)));
     await ghiTepNguyenTu(path.join(tm, TEP_MUC_LUC), JSON.stringify(ds, null, 1));
-    return { ok: true, meta, ...(xoa.length ? { daXoa: xoa } : {}) };
+    return { ok: true, meta, ...(xoa.length ? { daXoa: xoa } : {}), ...(thay ? { daThay: thay } : {}) };
   });
 }
 

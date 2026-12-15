@@ -11,6 +11,7 @@ import type { DuAn } from '../../shared/duAn';
 import { TIEN_TO_LUOT, type Lenh } from '../../shared/lenh';
 import type { MetaPhienBan, NguonPhienBan, PhienBan } from '../../shared/phienBan';
 import { vungThayDoi } from './troLyBuoc';
+import { theoDoiCua } from './phienBanTay';
 
 // ── Đếm lệnh theo khoá gộp ──
 const DEM = new Map<string, number>();
@@ -35,7 +36,10 @@ export async function luuPhienBanLuot(mucId: string, l: LuotCanLuu): Promise<Met
     cau: l.cau, nguon: l.nguon, soLenh: soLenhLuot(l.khoa), soBuoc: l.soBuoc, truoc: l.truoc, sau: l.sau, luc: Date.now(),
   }).catch((e: unknown) => ({ ok: false as const, loi: (e as Error).message }));
   boDemLuot(l.khoa);
-  return r.ok && 'meta' in r && r.meta ? r.meta : null;
+  const meta = r.ok && 'meta' in r && r.meta ? r.meta : null;
+  // PBTAY: lượt đã thành một phiên bản ⇒ bộ đếm sửa tay đặt mốc mới (chuỗi bản tự lưu đứt, không thay bản trước lượt).
+  if (meta) theoDoiCua(mucId)?.daCoPhienBan(l.sau);
+  return meta;
 }
 
 // ── So sánh trước / sau ──

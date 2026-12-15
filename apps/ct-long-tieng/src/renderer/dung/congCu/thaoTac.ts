@@ -17,7 +17,7 @@ import { boDauThuong, chuanHoaMotCongThuc, idMoi, TOI_DA_CUA_TOI } from '../../.
 import { TIEN_TO_LUOT } from '../../../shared/lenh';
 import type { LuaChonMaHoa } from '../../../shared/lenhXuat';
 import { layLuotGop, type NguCanhTroLy } from '../troLyCongCu';
-import { dongTomTat, motDong, tomTatKhacBiet } from '../../../shared/phienBan';
+import { dongTomTat, loaiPhienBan, motDong, tomTatKhacBiet } from '../../../shared/phienBan';
 import { giaySoSanh } from '../phienBanDung';
 import { vungThayDoi } from '../troLyBuoc';
 import type { XuLyCongCu } from './index';
@@ -150,8 +150,8 @@ async function phienBan(o: Record<string, unknown>, n: NguCanhTroLy): Promise<Ke
     const r = await window.ctlt.phienBanDs(n.mucId);
     return { ketQua: {
       tong: r.ds.length, tran: r.tran.so,
-      ds: r.ds.map((m) => ({ id: m.id, luc: new Date(m.luc).toISOString(), cau: m.cau.slice(0, 160), nguon: m.nguon, soLenh: m.soLenh, tomTat: motDong(m) })),
-      ghiChu: r.ds.length ? `So sánh một bản: thao_tac {hanhDong: "phien_ban", id}. ${QUAY_VE_CHI_NGUOI}` : 'Chưa có phiên bản — mỗi lượt trợ lý có sửa dự án sẽ lưu một bản (trước + sau lượt).',
+      ds: r.ds.map((m) => ({ id: m.id, luc: new Date(m.luc).toISOString(), loai: loaiPhienBan(m.nguon), cau: m.cau.slice(0, 160), nguon: m.nguon, soLenh: m.soLenh, tomTat: motDong(m) })),
+      ghiChu: r.ds.length ? `So sánh một bản: thao_tac {hanhDong: "phien_ban", id}. ${QUAY_VE_CHI_NGUOI}` : 'Chưa có phiên bản — mỗi lượt trợ lý / công thức có sửa dự án lưu một bản (trước + sau lượt); sửa tay lưu khi người dùng bấm Lưu phiên bản (⌥⌘S) hoặc tự lưu điểm mốc (≥ 5 lệnh tay rồi nghỉ 60 s, hoặc khi đóng dự án).',
     } };
   }
   const pb = await window.ctlt.phienBanDoc(n.mucId, id);
@@ -160,7 +160,7 @@ async function phienBan(o: Record<string, unknown>, n: NguCanhTroLy): Promise<Ke
   const { t } = giaySoSanh(pb.truoc, pb.sau);
   const soHienTai = dongTomTat(tomTatKhacBiet(pb.sau, n.duAn));
   return { ketQua: {
-    id: pb.id, luc: new Date(pb.luc).toISOString(), cau: pb.cau, nguon: pb.nguon, soLenh: pb.soLenh, soBuoc: pb.soBuoc,
+    id: pb.id, luc: new Date(pb.luc).toISOString(), loai: loaiPhienBan(pb.nguon), cau: pb.cau, nguon: pb.nguon, soLenh: pb.soLenh, soBuoc: pb.soBuoc,
     khacBiet: dongTomTat(pb.tomTat), chiTiet: pb.tomTat.chiTiet,
     vungSua: v ? { a: tron(v.a), b: tron(v.b), toanBai: v.toanBai } : null,
     giayXem: tron(t),

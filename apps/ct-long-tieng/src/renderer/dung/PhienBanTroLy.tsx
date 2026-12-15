@@ -6,11 +6,21 @@
  *  - Quay về: hỏi xác nhận tại chỗ ⇒ MỘT lệnh `quayVePhienBan` (⌘Z được), không xoá phiên bản nào.
  *  - Xoá (16/12): từng bản (nút thùng rác) hoặc "Xoá tất cả" — hỏi xác nhận tại chỗ, KHÔNG đổi dự án, KHÔNG vào ⌘Z
  *    (không hoàn tác được). Xoá bản đang mở So sánh ⇒ đóng khung đó. AI không có đường gọi (chỉ nút này).
+ *  - Sửa tay (16/12, PBTAY): nút "Lưu phiên bản" (nhãn tuỳ chọn, ⌥⌘S ở trình dựng) + điểm mốc tự lưu; mỗi bản có chip
+ *    LOẠI (Lượt AI / Công thức / Sửa tay / Tự lưu); So sánh / Quay về / Xoá dùng chung. Logic: `phienBanTay.ts`.
  */
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../Hinh';
-import { dongHo, dongTomTat, motDong, type MetaPhienBan, type PhienBan } from '../../shared/phienBan';
+import { dongHo, dongTomTat, loaiPhienBan, motDong, tieuDePhienBan, type MetaPhienBan, type NguonPhienBan, type PhienBan } from '../../shared/phienBan';
 import { cauXacNhanXoa, gioPhienBan, veKhungSoSanh, xoaPhienBanUi, type KhungSoSanh, type MucXoaPb } from './phienBanDung';
+import { cauKetQuaLuuTay, theoDoiCua, type TrangThaiSuaTay } from './phienBanTay';
+
+const laTay = (n: NguonPhienBan) => n === 'sua-tay' || n === 'tu-luu';
+/** Chip loại bản: class theo nhóm để CSS tô (ui04-troly.css). */
+export function ChipLoai({ nguon }: { nguon: NguonPhienBan }) {
+  const nhom = nguon === 'cuongmini' ? 'ai' : nguon;
+  return <span className={`pb-loai pb-loai-${nhom}`}>{loaiPhienBan(nguon)}</span>;
+}
 
 const nen = (con: ReactNode, s = 14) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{con}</svg>
@@ -18,6 +28,8 @@ const nen = (con: ReactNode, s = 14) => (
 export const IconPb = {
   soSanh: (s?: number) => nen(<><rect x="3.5" y="5.5" width="7.5" height="13" rx="1.2" /><rect x="13" y="5.5" width="7.5" height="13" rx="1.2" /></>, s),
   phienBan: (s?: number) => nen(<><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4.5v3.8h3.8" /><path d="M12 8v4.3l2.8 1.7" /></>, s),
+  /** Dấu trang có dấu cộng: lưu một phiên bản. */
+  luu: (s?: number) => nen(<><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" /><path d="M12 7.5v5M9.5 10h5" /></>, s),
 };
 
 /** Quay về: một hàm (TroLyAi) nhận bản đã đọc, trả lỗi nếu có. */
@@ -42,25 +54,27 @@ export function KhungSoSanhPb({ mucId, id, quayVe, dong }: { mucId: string; id: 
   if (!pb) return <div className="pb-so-sanh" aria-busy="true"><p className="pb-meta">Đang mở phiên bản…</p></div>;
   const dong1 = dongTomTat(pb.tomTat);
   return (
-    <div className="pb-so-sanh" role="group" aria-label={`So sánh trước và sau lượt lúc ${gioPhienBan(pb.luc)}`}>
+    <div className="pb-so-sanh" role="group" aria-label={`So sánh trước và sau phiên bản lúc ${gioPhienBan(pb.luc)}`}>
       <div className="pb-hai-khung">
         {(['truoc', 'sau'] as const).map((k) => (
           <figure key={k} className="pb-khung">
-            {khung?.[k] ? <img src={khung[k]!} alt={k === 'truoc' ? 'Khung hình trước lượt' : 'Khung hình sau lượt'} /> : <span className="pb-cho">{khung ? 'Không vẽ được' : 'Đang vẽ…'}</span>}
+            {khung?.[k] ? <img src={khung[k]!} alt={k === 'truoc' ? 'Khung hình trước' : 'Khung hình sau'} /> : <span className="pb-cho">{khung ? 'Không vẽ được' : 'Đang vẽ…'}</span>}
             <figcaption><b>{k === 'truoc' ? 'Trước' : 'Sau'}</b> <span className="so">{dongHo(k === 'truoc' ? pb.tomTat.daiTruoc : pb.tomTat.daiSau)}</span></figcaption>
           </figure>
         ))}
       </div>
       {khung && <p className="pb-meta">{khung.toanBai ? 'Đổi toàn bài — khung' : 'Khung tại chỗ sửa'} ở giây {khung.t.toFixed(1).replace('.', ',')}{khung.loi ? ` · ${khung.loi}` : ''}</p>}
       <ul className="pb-khac" aria-label="Khác biệt">
-        {pb.soLenh > 0 && <li>{pb.soLenh} lệnh · {pb.soBuoc} bước công cụ</li>}
+        {laTay(pb.nguon)
+          ? <li>{pb.soLenh > 0 ? `${pb.soLenh} lệnh sửa tay` : 'Lưu tay'} kể từ phiên bản trước</li>
+          : pb.soLenh > 0 && <li>{pb.soLenh} lệnh · {pb.soBuoc} bước công cụ</li>}
         {dong1.map((x) => <li key={x}>{x}</li>)}
         {pb.tomTat.chiTiet.map((x) => <li key={`c-${x}`} className="pb-chi-tiet">{x}</li>)}
       </ul>
       {bao && <p className="pb-meta" role="status">{bao}</p>}
       {hoi ? (
         <div className="pb-xac-nhan" role="alertdialog" aria-label="Xác nhận quay về phiên bản">
-          <span>Thay bản dựng hiện tại bằng bản sau lượt {gioPhienBan(pb.luc)}? ⌘Z để trở lại.</span>
+          <span>Thay bản dựng hiện tại bằng {laTay(pb.nguon) ? 'phiên bản' : 'bản sau lượt'} {gioPhienBan(pb.luc)}? ⌘Z để trở lại.</span>
           <div className="hang-nut">
             <button className="nut nho" autoFocus onClick={() => { const l = quayVe(pb); datHoi(false); datBao(l ?? 'Đã quay về phiên bản này. ⌘Z để trở lại.'); }}>Quay về</button>
             <button className="nut trong nho" onClick={() => datHoi(false)}>Huỷ</button>
@@ -68,7 +82,7 @@ export function KhungSoSanhPb({ mucId, id, quayVe, dong }: { mucId: string; id: 
         </div>
       ) : (
         <div className="hang-nut">
-          <button className="nut nho" onClick={() => datHoi(true)} data-goi-y="Đưa bản dựng về trạng thái sau lượt này" aria-label="Quay về phiên bản này">
+          <button className="nut nho" onClick={() => datHoi(true)} data-goi-y="Đưa bản dựng về phiên bản này" aria-label="Quay về phiên bản này">
             {Icon.quayLai(12)} Quay về phiên bản này
           </button>
           {dong && <button className="nut trong nho" onClick={dong} aria-label="Đóng so sánh">Đóng</button>}
@@ -106,6 +120,45 @@ function XacNhanXoa({ cau, nhan, ban, xoa, huy }: { cau: string; nhan: string; b
   );
 }
 
+/** Số sửa tay chưa lưu của trình dựng đang mở (cập nhật theo bộ theo dõi). */
+function useTrangThaiSuaTay(mucId: string): TrangThaiSuaTay | null {
+  const [tt, datTt] = useState<TrangThaiSuaTay | null>(() => theoDoiCua(mucId)?.trangThai() ?? null);
+  useEffect(() => {
+    const td = theoDoiCua(mucId);
+    if (!td) { datTt(null); return; }
+    datTt(td.trangThai());
+    return td.nghe(() => datTt(td.trangThai()));
+  }, [mucId]);
+  return tt;
+}
+
+/** Hàng "Lưu phiên bản": nhãn tuỳ chọn, Enter lưu, Esc huỷ. */
+function LuuTay({ mucId, xong, huy }: { mucId: string; xong: (bao: string, loi: boolean) => void; huy: () => void }) {
+  const [nhan, datNhan] = useState('');
+  const [ban, datBan] = useState(false);
+  const o = useRef<HTMLInputElement>(null);
+  useEffect(() => { o.current?.focus(); }, []);
+  const luu = async () => {
+    const td = theoDoiCua(mucId);
+    if (!td) { xong('Mở trình dựng của video này để lưu phiên bản.', true); return; }
+    datBan(true);
+    const r = await td.luuTay(nhan);
+    datBan(false);
+    xong(cauKetQuaLuuTay(r, gioPhienBan), !r.ok);
+  };
+  return (
+    <form className="pb-luu-tay" aria-label="Lưu phiên bản hiện tại" onSubmit={(e) => { e.preventDefault(); if (!ban) void luu(); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); huy(); } }}>
+      <input
+        ref={o} className="o-nhap" value={nhan} maxLength={120} disabled={ban} onChange={(e) => datNhan(e.target.value)}
+        placeholder="Nhãn (tuỳ chọn), vd. Bản gửi duyệt" aria-label="Nhãn phiên bản (tuỳ chọn)"
+      />
+      <button type="submit" className="nut nho" disabled={ban}>{ban ? 'Đang lưu…' : 'Lưu'}</button>
+      <button type="button" className="nut trong nho" disabled={ban} onClick={huy}>Huỷ</button>
+    </form>
+  );
+}
+
 /** Danh sách phiên bản của dự án (mới nhất trước). `lamMoi` đổi ⇒ đọc lại. `daXoa` báo TroLyAi gỡ nút So sánh của bản đã xoá. */
 export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
   mucId: string; lamMoi: number; quayVe: QuayVe; dong: () => void; daXoa?: (ids: string[], conLai: MetaPhienBan[] | null) => void;
@@ -117,6 +170,8 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
   const [dangXoa, datDangXoa] = useState(false);
   const [bao, datBao] = useState<{ chu: string; loi: boolean } | null>(null);
   const [docLai, datDocLai] = useState(0);
+  const [moLuu, datMoLuu] = useState(false);
+  const suaTay = useTrangThaiSuaTay(mucId);
   useEffect(() => {
     let con = true;
     void window.ctlt.phienBanDs(mucId).then((r) => { if (con) { datDs(r.ds); datTran(r.tran); } }).catch(() => { if (con) datDs([]); });
@@ -134,12 +189,17 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
     if (r.daXoa.length || r.ds) daXoa?.(r.daXoa, r.ds);
   };
   return (
-    <section className="pb-danh-sach" aria-label="Phiên bản theo lượt AI">
+    <section className="pb-danh-sach" aria-label="Phiên bản">
       <div className="pb-dau">
         {IconPb.phienBan(14)}
         <b>Phiên bản</b>
         <span className="pb-meta">{ds ? `${ds.length}${tran ? `/${tran.so}` : ''} bản` : ''}</span>
         <span className="gian" />
+        <button
+          className="nut trong nho pb-nut-luu" aria-expanded={moLuu}
+          onClick={() => { datBao(null); datHoiXoa(null); datMoLuu(!moLuu); }}
+          aria-label="Lưu phiên bản hiện tại" data-goi-y="Lưu phiên bản hiện tại (⌥⌘S)"
+        >{IconPb.luu(12)} Lưu phiên bản</button>
         {!!ds?.length && (
           <button
             className="nut trong nho pb-xoa-het" aria-expanded={hoiXoa === '*'} disabled={dangXoa}
@@ -149,6 +209,12 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
         )}
         <button className="nut trong nho vuong" onClick={dong} aria-label="Đóng danh sách phiên bản" data-goi-y="Đóng">{Icon.huy(12)}</button>
       </div>
+      {!!suaTay?.chuaLuu && !moLuu && (
+        <p className="pb-meta pb-chua-luu" role="status">
+          {suaTay.chuaLuu} sửa tay chưa lưu — tự lưu khi đủ 5 lệnh và nghỉ 1 phút, hoặc khi đóng dự án.
+        </p>
+      )}
+      {moLuu && <LuuTay mucId={mucId} huy={() => datMoLuu(false)} xong={(chu, loi) => { datMoLuu(false); datBao({ chu, loi }); }} />}
       {hoiXoa === '*' && !!ds?.length && (
         <XacNhanXoa
           cau={cauXacNhanXoa({ tatCa: true, so: ds.length })} nhan="Xác nhận xoá tất cả phiên bản" ban={dangXoa}
@@ -157,7 +223,7 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
       )}
       {bao && <p className={`pb-meta${bao.loi ? ' pb-bao-loi' : ''}`} role={bao.loi ? 'alert' : 'status'}>{bao.chu}</p>}
       {!ds ? <p className="pb-meta">Đang đọc…</p> : !ds.length ? (
-        <p className="pb-trong">Mỗi lượt trợ lý sửa bản dựng sẽ lưu một phiên bản ở đây.</p>
+        <p className="pb-trong">Lượt trợ lý, công thức và sửa tay đều lưu phiên bản ở đây — bấm Lưu phiên bản để đánh dấu bản hiện tại.</p>
       ) : (
         <ol className="pb-ds">
           {ds.map((m) => (
@@ -165,7 +231,7 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
               <div className="pb-hang">
                 <time className="so" dateTime={new Date(m.luc).toISOString()}>{gioPhienBan(m.luc)}</time>
                 <div className="pb-noi">
-                  <span className="pb-cau" title={m.cau}>{m.cau || (m.nguon === 'cong-thuc' ? 'Công thức' : 'Lượt trợ lý')}</span>
+                  <span className="pb-cau" title={tieuDePhienBan(m)}><ChipLoai nguon={m.nguon} /><span className="pb-cau-chu">{tieuDePhienBan(m)}</span></span>
                   <span className="pb-meta">{motDong(m)}</span>
                 </div>
                 <button className="nut trong nho" aria-expanded={mo === m.id} onClick={() => datMo(mo === m.id ? null : m.id)} aria-label={`So sánh phiên bản ${gioPhienBan(m.luc)}`} data-goi-y="So sánh trước / sau, quay về">

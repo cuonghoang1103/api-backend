@@ -128,6 +128,27 @@ describe('MCP thao_tac {hanhDong: "phien_ban"} — chỉ đọc', () => {
   });
 });
 
+describe('PBTAY — AI thấy loại bản sửa tay, vẫn chỉ đọc', () => {
+  it('danh sách + chi tiết có `loai` (Lượt AI / Sửa tay / Tự lưu); ghi chú bản rỗng nói về sửa tay', async () => {
+    const { n, ls } = nguCanh();
+    const r0 = (await xuLyCongCuTroLy('thao_tac', { hanhDong: 'phien_ban' }, n)).ketQua as { ghiChu: string };
+    expect(r0.ghiChu).toMatch(/sửa tay/);
+    const t = goc();
+    const s = apDung(t, { loai: 'themChu', noiDung: 'TAY', batDau: 1, ketThuc: 2 }).duAn;
+    kho = [
+      { ...pbCua(t, s), id: 'pb-20261216-150000-tay', nguon: 'sua-tay', cau: 'Bản gửi duyệt', luc: 3 },
+      { ...pbCua(t, s), id: 'pb-20261216-140000-tu', nguon: 'tu-luu', cau: '', luc: 2 },
+      { ...pbCua(t, s), luc: 1 },
+    ];
+    const r1 = (await xuLyCongCuTroLy('thao_tac', { hanhDong: 'phien_ban' }, n)).ketQua as { ds: Array<{ loai: string; nguon: string }> };
+    expect(r1.ds.map((x) => [x.loai, x.nguon])).toEqual([['Sửa tay', 'sua-tay'], ['Tự lưu', 'tu-luu'], ['Lượt AI', 'ai']]);
+    const r2 = (await xuLyCongCuTroLy('thao_tac', { hanhDong: 'phien_ban', id: 'pb-20261216-140000-tu' }, n)).ketQua as Record<string, unknown>;
+    expect(r2).toMatchObject({ loai: 'Tự lưu', nguon: 'tu-luu' });
+    expect(goi.filter(([k]) => k === 'luu')).toHaveLength(0); // AI không lưu được phiên bản
+    expect(ls().truoc).toHaveLength(0);
+  });
+});
+
 describe('xoá phiên bản — chỉ nút người dùng', () => {
   const meta = (id: string, luc: number) => { const { truoc: _t, sau: _s, ...m } = { ...pbCua(goc(), goc()), id, luc }; return m; };
   const A = 'pb-20261216-140501-aaa', B = 'pb-20261216-140601-bbb';

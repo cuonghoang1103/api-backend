@@ -602,7 +602,7 @@ export interface CtltApi {
   phongCachDoc(): Promise<{ ds: PhongCach[]; tep: string; canhBao?: string }>;
   phongCachSua(hanhDong: 'xoa' | 'doi-ten', khoa: string, ten?: string): Promise<{ ok: boolean; loi?: string; pc?: PhongCach }>;
   /** L4b: lưu phiên bản của một lượt AI (dự án trước + sau, không media) vào `<mục>/.phien-ban/`; trần 30 bản / 40 MB. */
-  phienBanLuu(mucId: string, b: { cau: string; nguon: import('./phienBan').NguonPhienBan; soLenh: number; soBuoc: number; truoc: DuAn; sau: DuAn; luc?: number }): Promise<{ ok: boolean; loi?: string; meta?: import('./phienBan').MetaPhienBan; boQua?: string; daXoa?: string[] }>;
+  phienBanLuu(mucId: string, b: { cau: string; nguon: import('./phienBan').NguonPhienBan; soLenh: number; soBuoc: number; truoc: DuAn; sau: DuAn; luc?: number; thay?: string; choPhepGiong?: boolean }): Promise<{ ok: boolean; loi?: string; meta?: import('./phienBan').MetaPhienBan; boQua?: string; daXoa?: string[]; daThay?: string }>;
   /** L4b: danh sách phiên bản (mới nhất trước) — dự án chưa có `.phien-ban` ⇒ rỗng. */
   phienBanDs(mucId: string): Promise<{ ds: import('./phienBan').MetaPhienBan[]; tran: { so: number; dungLuong: number }; tongDungLuong: number }>;
   /** L4b: đọc trọn một phiên bản (dự án trước + sau). */

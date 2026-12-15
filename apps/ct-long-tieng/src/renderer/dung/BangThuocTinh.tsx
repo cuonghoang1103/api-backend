@@ -351,7 +351,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
             {[
               ['Space', 'Phát / dừng'], ['← →', 'Lùi / tới 1 giây (⇧ 10 giây, ⌥ một khung)'], ['S  ⌘B', 'Tách clip tại đầu phát'],
               [',  .', 'Chèn / ghi đè mục chọn ở Media'], ['I  O', 'Đặt điểm vào / ra'], ['X', 'Cắt bỏ đoạn vào–ra'], ['Q  W', 'Bắt đầu / kết thúc tại đầu phát'],
-              ['M', 'Đặt mốc'], ['T', 'Chèn chữ'], ['⌘D', 'Nhân bản lớp'], ['⌫', 'Xoá lớp'], ['⌘Z  ⇧⌘Z', 'Hoàn tác / làm lại'],
+              ['M', 'Đặt mốc'], ['T', 'Chèn chữ'], ['⌘D', 'Nhân bản lớp'], ['⌫', 'Xoá lớp'], ['⌘Z  ⇧⌘Z', 'Hoàn tác / làm lại'], ['⌥⌘S', 'Lưu phiên bản'],
             ].map(([k, v]) => <div key={k} style={{ display: 'contents' }}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}
           </dl>
         </div>

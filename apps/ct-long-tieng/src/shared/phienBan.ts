@@ -14,7 +14,34 @@ export const TRAN_SO_PHIEN_BAN = 30;
 export const TRAN_DUNG_LUONG = 40 * 1024 * 1024;
 export const TRAN_MOT_BAN = 8 * 1024 * 1024;
 
-export type NguonPhienBan = 'ai' | 'cuongmini' | 'cong-thuc';
+/**
+ * Nguồn của một bản. `sua-tay` = người dùng bấm "Lưu phiên bản" / ⌥⌘S (nhãn tuỳ chọn ở `cau`); `tu-luu` = điểm mốc sửa
+ * tay tự lưu (≥ 5 lệnh tay rồi nghỉ 60 s, hoặc đóng / chuyển dự án / quay về khi còn sửa tay chưa lưu) — xem
+ * `renderer/dung/phienBanTay.ts`. Dự án cũ chỉ có ba nguồn đầu.
+ */
+export type NguonPhienBan = 'ai' | 'cuongmini' | 'cong-thuc' | 'sua-tay' | 'tu-luu';
+const NGUON: readonly NguonPhienBan[] = ['ai', 'cuongmini', 'cong-thuc', 'sua-tay', 'tu-luu'];
+/** Nguồn lạ / thiếu (dữ liệu không tin, dự án cũ) ⇒ 'ai' như trước. */
+export const chuanHoaNguon = (v: unknown): NguonPhienBan => (NGUON.includes(v as NguonPhienBan) ? (v as NguonPhienBan) : 'ai');
+
+/** Nhãn LOẠI hiện trong danh sách (chip) và trả cho AI: Lượt AI / Công thức / Sửa tay / Tự lưu. */
+export function loaiPhienBan(n: NguonPhienBan): string {
+  return n === 'cong-thuc' ? 'Công thức' : n === 'sua-tay' ? 'Sửa tay' : n === 'tu-luu' ? 'Tự lưu' : 'Lượt AI';
+}
+/** Dòng tiêu đề khi bản không có câu / nhãn. */
+export function tieuDePhienBan(m: Pick<MetaPhienBan, 'cau' | 'nguon'>): string {
+  if (m.cau) return m.cau;
+  return m.nguon === 'cong-thuc' ? 'Công thức' : m.nguon === 'sua-tay' ? 'Sửa tay' : m.nguon === 'tu-luu' ? 'Sửa tay (tự lưu)' : 'Lượt trợ lý';
+}
+
+/**
+ * Bản tự lưu mới THAY bản `thay` (không chồng thêm) khi `thay` vẫn là bản MỚI NHẤT và là bản tự lưu — tức chưa có lượt
+ * AI / công thức / lưu tay nào chen vào sau nó. Trả id cần gỡ, hoặc null (thêm bản mới như thường).
+ */
+export function idThayTuLuu(dsMoiTruoc: readonly Pick<MetaPhienBan, 'id' | 'nguon'>[], thay: unknown): string | null {
+  const dau = dsMoiTruoc[0];
+  return laIdPhienBan(thay) && dau && dau.id === thay && dau.nguon === 'tu-luu' ? thay : null;
+}
 
 export interface DemThayDoi { them: number; xoa: number; sua: number }
 
@@ -180,7 +207,7 @@ export function chuanHoaMeta(v: unknown): MetaPhienBan | null {
     id: o.id,
     luc: soDuong(o.luc),
     cau: typeof o.cau === 'string' ? o.cau.slice(0, 2000) : '',
-    nguon: o.nguon === 'cuongmini' || o.nguon === 'cong-thuc' ? o.nguon : 'ai',
+    nguon: chuanHoaNguon(o.nguon),
     soLenh: Math.round(soDuong(o.soLenh)),
     soBuoc: Math.round(soDuong(o.soBuoc)),
     tomTat: {

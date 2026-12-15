@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (J3 mặt nạ + Roto AI): tải trọng số SAM 2 báo `net::ERR_BLOCKED_BY_CLIENT`; mặt nạ roto có mảng xám trong áo / tóc; tệp cặp stage đè nhau trên APFS
+- **Triệu chứng:** (1) lượt roto đầu tiên dừng ngay với `net::ERR_BLOCKED_BY_CLIENT` dù URL trọng số trả 200 khi thử bằng curl; (2) khung được bấm điểm ra mặt nạ có vùng xám 70–85 % giữa thân vật ⇒ chữ "sau người" lộ mờ qua áo; (3) lúc commit `stage_mine.py` báo "KHÔNG THẤY trong HEAD" cho `main/trinhDung.ts` với một đoạn của `renderer/dung/TrinhDung.tsx`.
+- **Nguyên nhân:** (1) `apps/ct-long-tieng/src/main/roto.ts › layTrongSo` gọi `net.fetch` trên phiên MẶC ĐỊNH, mà `main/index.ts` (`onBeforeRequest`) chặn mọi http(s) của phiên đó; (2) kịch bản Python ghi `sigmoid(logits)` trơn — logit 1–2 ở ruột vật chỉ ra 0,73–0,88; (3) hai tệp cặp `/tmp/j3/pairs/trinhDung.json` và `TrinhDung.json` là MỘT tệp trên APFS (không phân biệt hoa thường) ⇒ tệp sau đè tệp trước.
+- **Cách sửa:** (1) phiên riêng `session.fromPartition('ctlt-tai-sam2')` chỉ cho URL bắt đầu bằng gốc tải của Meta (cùng kiểu `khoStudio.ts › phienTai`); (2) `sigmoid(4 × logits)` — ruột đặc, mép vẫn mềm 1–2 px; (3) dựng lại tệp cặp với tên khác hẳn (`main-trinhDung.json`). Commit c41c702b1.
+- **Ảnh hưởng:** tính năng mới J3 (chưa phát hành) — bắt được ở lượt thử thật đầu tiên trên bản dev; chưa tới người dùng.
+- **Bài học:** main muốn ra mạng thì KHÔNG dùng phiên mặc định (đã khoá) — luôn phiên riêng có danh sách trắng. Xác suất của mô hình phân vùng phải làm dốc trước khi dùng làm alpha. Tên tệp tạm chỉ khác HOA/thường là một tệp trên macOS — đặt tên theo đường dẫn đầy đủ.
+
 ### 15/12/2026 — App CT Lồng Tiếng (K4 mẫu motion): tiêu điểm khung dọc ra elip đứng; caption Hormozi nhấn âm tiết vô nghĩa ("TOÀN", "CHẠY"); tiêu đề dọc chữ bé
 - **Triệu chứng:** (1) mẫu `co-tieu-diem` ở 9:16: vòng sáng + lỗ mặt nạ thành elip đứng; (2) `kieu_caption hormozi` trên "Tự quay nói chuyện" tô vàng "TOÀN", "CHẠY", "DOCKER," (kèm dấu phẩy) — âm tiết lẻ của từ ghép tiếng Việt; (3) thẻ xem trước tiêu đề dài ở khung dọc chữ chỉ ~55 px.
 - **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/thuVienMotion.ts` (co-tieu-diem) đặt lớp tối + vòng theo toạ độ CHUẨN HOÁ (rong = cao = 2 / 0,25) mà mặt nạ `ve.ts › veHinhMatNa` theo tỉ lệ hộp lớp ⇒ khung 1080×1920 ra elip; (2) `chuDongLoi.ts › TU_NOI_BAT` lấy cả khoá emoji (an, toàn, chạy…) làm điểm cộng nhấn; `motionDung.ts` báo từ khoá chưa bỏ dấu câu; (3) tiêu đề một dòng bị `coVua` co theo bề ngang hẹp.

@@ -9,7 +9,7 @@
  *
  * Vị trí là SỐ THỰC theo từ; mỗi khung hình chỉ đổi `transform` (không vẽ lại React), đổi chữ đã đọc theo từng từ.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { cau } from '../cauNoi';
 import { Icon } from '../Hinh';
 import {
@@ -243,6 +243,22 @@ export function CuaSoNhacChu() {
 
   useEffect(() => { document.title = 'Máy nhắc chữ'; }, []);
 
+  // Từng câu: câu dài hơn khung ⇒ thu chữ (tới 50 %) cho vừa câu đang đọc + câu kế, không cắt mép.
+  const tungCau = useRef<HTMLDivElement | null>(null);
+  const ciHien = cauCuaViTri(kb, tuDaDoc);
+  const [coVua, datCoVua] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const el = tungCau.current;
+    if (!el || c.cheDo !== 'cau') return;
+    let co = c.coChu;
+    el.style.setProperty('--nc-co', `${co}px`);
+    while (el.scrollHeight > el.clientHeight + 1 && co > c.coChu * 0.5) {
+      co = Math.round(co * 0.92);
+      el.style.setProperty('--nc-co', `${co}px`);
+    }
+    datCoVua(co === c.coChu ? null : co);
+  }, [ciHien, c.coChu, c.cheDo, c.rong, c.cao, kb]);
+
   if (!s) return <div className="nc-cua" />;
   const ci = cauCuaViTri(kb, tuDaDoc);
   const nghe = s.nghe;
@@ -289,7 +305,7 @@ export function CuaSoNhacChu() {
             </div>
           </>
         ) : (
-          <div className="nc-tung-cau">
+          <div className="nc-tung-cau" ref={tungCau} style={coVua ? { ['--nc-co' as string]: `${coVua}px` } : undefined}>
             <p className="nc-cau-nay">
               {het ? '— hết —' : kb.tu.slice(kb.cau[ci].tuDau, kb.cau[ci].tuCuoi).map((t, j) => {
                 const idx = kb.cau[ci].tuDau + j;

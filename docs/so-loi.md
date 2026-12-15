@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (I2 máy nhắc chữ): bám giọng "đọc trước" câu chưa nói rồi giật lùi; đổi câu trễ thêm ~1 s
+- **Triệu chứng:** phát giọng đọc thử (TTS, 12 câu) vào bám giọng: con trỏ nhảy sang câu kế khi người đọc còn ở câu trước (trễ âm −2 s), rồi lùi lại 4 lần; tiếng Việt đổi câu trễ 2,2 s, chỉ 69 % thời gian hiện đúng câu.
+- **Nguyên nhân:** (1) `apps/ct-long-tieng/src/main/nhacChu.ts` (bản đầu) đưa Whisper `initial_prompt` = đoạn kịch bản QUANH vị trí (cả phía trước) ⇒ mô hình chép luôn chữ của câu chưa đọc ("…then we run docker build…" khi người đọc mới ở "First, we write a Dockerfile"); (2) `renderer/nhacChu/CuaSoNhacChu.tsx` trượt vị trí hiển thị theo hàm mũ ⇒ tiệm cận mãi dưới ranh giới câu, sang câu chậm thêm ~1 s; (3) chép có mốc giờ chậm gấp đôi với tiếng Việt.
+- **Cách sửa:** gợi ý chỉ lấy 24 từ ĐÃ ĐỌC (`CTLT_NHAC_CHU_GOI_Y=quanh|0` để thử lại), trượt tối thiểu 4 từ/giây, `without_timestamps=True` (commit 57e963c83). Đo lại: EN 100 % đúng câu, đổi câu trung vị 0,69 s (tối đa 1,4 s), 0 lần lùi; VI 90 %, 1,44 s (tối đa 2,2 s), 0 lần lùi.
+- **Ảnh hưởng:** tính năng mới I2 (chưa phát hành).
+- **Bài học:** gợi ý (prompt) cho mô hình nhận dạng là DỮ LIỆU nó có thể chép lại — chỉ đưa thứ đã xảy ra, không đưa thứ mình mong nó nghe. Đo độ trễ ở chỗ người dùng NHÌN (con trỏ hiển thị), không ở chỗ mô hình trả chữ.
+
 ### 15/12/2026 — App CT Lồng Tiếng (I6a): xoá chữ theo mốc Whisper cắt vào giữa từ giữ lại; bản tự quay tiếng Anh không có mốc từ
 - **Triệu chứng:** bản thu thử "…thành công nhé." xoá chữ "nhé" ⇒ mép cắt nằm ở 44,67 s, mức tiếng −16 dB (giữa âm "công"); bảng Lời / cat_tu_dem / phụ đề động báo "chưa có mốc từng từ" với video nói tiếng Anh dù Whisper đã chép xong.
 - **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/suaTheoLoi.ts › khoangCat` bản đầu chỉ tin mốc Whisper — đo thật Whisper lệch tới 0,2 s và cho hai từ nói liền CHUNG một mốc (công 44,42–44,70 / nhé 44,70–…, tiếng thật: lặng 44,50–44,56), cộng làm tròn khung về phía từ giữ lại; (2) `src/main/thuVien.ts › docMocTu` chỉ đọc mốc của vai `srt-vi`, bản chép `ngonNgu: en` ghi `noi.en.srt` (vai `srt-goc`).

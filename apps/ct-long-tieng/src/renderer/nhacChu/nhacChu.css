@@ -30,7 +30,7 @@
 /* Vạch đọc: ở 30% chiều cao — gần camera, mắt nhìn sát ống kính. */
 .nc-vach { position: absolute; left: 8px; top: 30%; width: 0; height: 0; transform: translateY(-50%); border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 10px solid var(--nhan); z-index: 1; }
 
-.nc-tung-cau { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0.4em; }
+.nc-tung-cau { height: 100%; display: flex; flex-direction: column; justify-content: safe center; gap: 0.4em; overflow: hidden; padding: 6px 0; }
 .nc-cau-nay { margin: 0; font-size: var(--nc-co); line-height: 1.3; font-weight: 600; text-align: center; }
 .nc-cau-ke { margin: 0; font-size: calc(var(--nc-co) * 0.62); line-height: 1.3; text-align: center; opacity: 0.42; }
 
@@ -53,4 +53,4 @@
 .nc-hop .nc-ghi-chu { font-size: var(--co-11); color: var(--chu-mo); line-height: 1.45; }
 .nc-hop .nc-gan-day { display: flex; flex-direction: column; gap: 2px; }
 .nc-hop .nc-gan-day > div { display: flex; align-items: center; gap: 4px; }
-.nc-hop .nc-gan-day > div > button:first-child { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nc-hop .nc-gan-day > div > button:first-child { flex: 1; justify-content: flex-start; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

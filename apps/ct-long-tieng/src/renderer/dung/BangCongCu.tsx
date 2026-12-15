@@ -327,7 +327,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
             <div className="ds-ban-xuat">
               {duAn.amPhu.map((x) => (
                 <div key={x.id} className="dong-ban">
-                  <span data-goi-y={x.ten}>{x.kieu === 'nhac' ? '♪' : '✦'} {x.ten}</span>
+                  <span data-goi-y={x.ten} className="ten-am">{x.kieu === 'nhac' ? Icon.nhac(12) : Icon.loa(12)} {x.ten}</span>
                   <small className="so goi-y">{tgChinhXac(x.batDau)}–{tgChinhXac(x.ketThuc)}</small>
                   <button className="nut trong nho" onClick={() => datChon(x.id)}>Sửa</button>
                 </div>

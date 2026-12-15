@@ -3,7 +3,8 @@
  * Mọi thay đổi là LỆNH (hoàn tác được, trợ lý AI gọi được). Xem trước gần đúng bằng CSS; LUT xem bằng "Khung màu thật".
  */
 import { MauNangCao } from './MauNangCao';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Icon } from '../Hinh';
 import { batDauClip } from '../../shared/chuoi';
 import type { DuAn } from '../../shared/duAn';
 import { CHUYEN_SAN, type CheDoHoaTron, type MauToanBai } from '../../shared/hieuUng';
@@ -111,7 +112,7 @@ export function TabChuyenCanh({ duAn, t, chon, thucHien, baoToast, mucId }: { du
       <div className="luoi-hu">
         {Object.entries(CHUYEN_SAN).map(([k, v]) => (
           <button key={k} className="o-hu" aria-pressed={hien === k} onClick={() => dat(k)} title={v.ten}>
-            <span className="o-hu-anh">{k.startsWith('whip') ? '💨' : k === 'zoom' ? '🔍' : k === 'spin' ? '🌀' : k === 'glitch' ? '📺' : k === 'flash' ? '⚡' : k === 'den' ? '⬛' : k === 'blur' ? '🌫️' : '◐'}</span>
+            <span className="o-hu-anh">{hinhChuyen(k)}</span>
             <span>{v.ten}</span>
           </button>
         ))}
@@ -127,7 +128,7 @@ export function TabChuyenCanh({ duAn, t, chon, thucHien, baoToast, mucId }: { du
               const anh = m.xemTruoc?.dong ?? m.xemTruoc?.anh;
               return (
                 <button key={m.id} className="o-hu" aria-pressed={hien === k} onClick={() => dat(k)} title={m.tenVi}>
-                  {anh ? <img src={urlKho(anh)} alt="" loading="lazy" /> : <span className="o-hu-anh">✦</span>}
+                  {anh ? <img src={urlKho(anh)} alt="" loading="lazy" /> : <span className="o-hu-anh">{Icon.chuyenCanh(18)}</span>}
                   <span>{m.tenVi.replace(/\s*\(.*\)$/, '')}</span>
                 </button>
               );
@@ -170,7 +171,7 @@ export function TabBoLoc({ duAn, thucHien, xemMauThat }: { duAn: DuAn; thucHien:
         <span className="goi-y">LUT chỉ thấy đúng ở khung này và ở bản xuất.</span>
       </div>
       <div className="luoi-hu">
-        <button className="o-hu" aria-pressed={!m.lut} onClick={() => thucHien({ loai: 'datMau', thayDoi: { lut: null, lutTen: '' } })}><span className="o-hu-anh">∅</span><span>Không lọc</span></button>
+        <button className="o-hu" aria-pressed={!m.lut} onClick={() => thucHien({ loai: 'datMau', thayDoi: { lut: null, lutTen: '' } })}><span className="o-hu-anh">{Icon.huy(18)}</span><span>Không lọc</span></button>
       </div>
       {nhom.map((n) => (
         <div key={n} style={{ display: 'grid', gap: 6 }}>
@@ -230,11 +231,11 @@ export function TabDieuChinh({ duAn, thucHien, xemMauThat, layKhung }: { duAn: D
         </div>
       )}
       <div className="luoi-hu">
-        <button className="o-hu" aria-pressed={!m.lopPhu} onClick={() => dat({ lopPhu: null })}><span className="o-hu-anh">∅</span><span>Không phủ</span></button>
+        <button className="o-hu" aria-pressed={!m.lopPhu} onClick={() => dat({ lopPhu: null })}><span className="o-hu-anh">{Icon.huy(18)}</span><span>Không phủ</span></button>
         {lopPhu.map((x) => (
           <button key={x.id} className="o-hu" aria-pressed={m.lopPhu?.tep === x.duongDan} title={x.tenVi}
             onClick={() => dat({ lopPhu: { tep: x.duongDan!, ten: x.tenVi, cheDo: (x.cheDoHoaTron === 'normal' ? 'normal' : x.cheDoHoaTron ?? 'overlay'), doMo: x.cheDoHoaTron === 'normal' ? 1 : 0.6 } })}>
-            {x.xemTruoc?.anh ? <img src={urlKho(x.xemTruoc.anh)} alt="" loading="lazy" /> : <span className="o-hu-anh">✨</span>}
+            {x.xemTruoc?.anh ? <img src={urlKho(x.xemTruoc.anh)} alt="" loading="lazy" /> : <span className="o-hu-anh">{Icon.anh(18)}</span>}
             <span>{x.tenVi}</span>
           </button>
         ))}
@@ -270,4 +271,21 @@ export function TabHieuUngNhip({ duAn, thucHien }: { duAn: DuAn; thucHien: ThucH
       <span className="goi-y">Tách màu RGB chỉ thấy ở bản xuất; các hiệu ứng khác xem trước gần đúng.</span>
     </>
   );
+}
+
+/** Sơ đồ nhỏ cho chuyển cảnh dựng sẵn: khung A → khung B, nét đơn sắc — thay emoji 💨🔍🌀. */
+function hinhChuyen(k: string) {
+  const ve = (con: ReactNode) => (
+    <svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {con}
+    </svg>
+  );
+  if (k.startsWith('whip')) return ve(<><rect x="4" y="5" width="16" height="14" rx="1" /><path d="M23 9h13M25 12h11M23 15h13" /></>);
+  if (k === 'zoom') return ve(<><rect x="6" y="3" width="28" height="18" rx="1" /><rect x="14" y="8" width="12" height="8" rx="1" /><path d="M6 3l8 5M34 3l-8 5M6 21l8-5M34 21l-8-5" /></>);
+  if (k === 'spin') return ve(<><rect x="12" y="5" width="16" height="14" rx="1" /><path d="M8 12a12 9 0 0 1 21-7" /><path d="M29 2v3.5h-3.5" /></>);
+  if (k === 'glitch') return ve(<><path d="M6 6h18M10 10h24M4 14h20M12 18h22" /></>);
+  if (k === 'flash') return ve(<><rect x="4" y="5" width="14" height="14" rx="1" /><rect x="22" y="5" width="14" height="14" rx="1" fill="currentColor" /></>);
+  if (k === 'den') return ve(<><rect x="4" y="5" width="14" height="14" rx="1" /><rect x="22" y="5" width="14" height="14" rx="1" fill="currentColor" opacity="0.25" /></>);
+  if (k === 'blur') return ve(<><rect x="4" y="5" width="14" height="14" rx="1" /><rect x="22" y="5" width="14" height="14" rx="1" strokeDasharray="1.5 2" /></>);
+  return ve(<><rect x="4" y="5" width="14" height="14" rx="1" /><path d="M20 12h4M22 10l2 2-2 2" /><rect x="26" y="5" width="10" height="14" rx="1" /></>);
 }

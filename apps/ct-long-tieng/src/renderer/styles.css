@@ -867,3 +867,8 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .o-hu[aria-pressed='true'] { border-color: var(--nhan); }
 .o-kho:hover { border-color: var(--chu-mo); background: var(--mat-2); }
 .the-cai-ai { border-radius: var(--bo-1); border-style: solid; border-color: var(--vien-nhat); }
+.o-hu .o-hu-anh { background: var(--nen-sau); color: var(--chu-phu); }
+.o-hu:hover { border-color: var(--chu-mo); }
+.o-hu:hover .o-hu-anh { color: var(--chu); }
+.dong-ban .ten-am { display: inline-flex; align-items: center; gap: 6px; }
+.dong-ban .ten-am svg { color: var(--chu-mo); }

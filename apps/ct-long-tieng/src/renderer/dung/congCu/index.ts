@@ -17,6 +17,7 @@ import { CONG_CU_SOAT } from './soat';
 import { CONG_CU_STOCK } from './stock';
 import { CONG_CU_CONG_THUC } from './congThuc';
 import { CONG_CU_QUAY } from './quay';
+import { CONG_CU_MULTICAM } from './multicam';
 
 export type XuLyCongCu = (o: Record<string, unknown>, n: NguCanhTroLy) => Promise<{ ketQua?: unknown; loi?: string }>;
 
@@ -33,4 +34,5 @@ export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_STOCK,
   ...CONG_CU_CONG_THUC,
   ...CONG_CU_QUAY,
+  ...CONG_CU_MULTICAM,
 };

@@ -1,0 +1,49 @@
+[
+  {
+    "name": "multicam_tao",
+    "description": "Tạo CLIP MULTICAM (kiểu Final Cut/Premiere) từ 2–4 góc máy quay CÙNG LÚC: goc = danh sách nguồn video (mã mục danh_sach_video hoặc tiêu đề; \"\" = video chính). Góc 1 = nguồn đang trên rãnh chính (app tự đưa lên đầu). App khớp giờ từng góc theo SÓNG ÂM (lệch tới ±10 phút, chính xác < 1 khung, bù trôi nhịp), trả độ tin cậy từng góc (tin cậy thấp < 0,35 ⇒ không tạo trừ khi epBuoc: true). tiengChinh = nguồn tiếng cho CẢ BÀI (một góc, hoặc tệp mic rời đã nhập vào Thư viện — tự khớp giờ); bỏ trống = giữ như cũ (tiếng camera góc 1). Đổi góc KHÔNG nhảy tiếng. Sau khi tạo cả bài đang ở góc 1 — cắt góc bằng multicam_chuyen hoặc multicam_tu_dong. Một bước ⌘Z.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "goc": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 4 },
+        "tiengChinh": { "type": "string" },
+        "epBuoc": { "type": "boolean" }
+      },
+      "required": ["goc"],
+      "additionalProperties": false
+    },
+    "hetGioMs": 600000
+  },
+  {
+    "name": "multicam_chuyen",
+    "description": "Cắt góc multicam: doan = [{t, goc}] với t = giây DỰNG (timeline), goc 1..4 — từ t dùng góc đó tới mốc kế (vd cắt theo người đang nói: đọc doc_phu_de rồi chuyển sang góc của người nói mỗi câu). Mặc định THAY toàn bộ điểm chuyển (trước mốc đầu = góc 1); them: true = chèn thêm vào điểm chuyển đang có. Mốc rơi vào clip không phải góc 1 bị bỏ. Trả danh sách đoạn {tu, den, goc}. Xem trước = bản xuất; một bước ⌘Z.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "doan": {
+          "type": "array",
+          "items": { "type": "object", "properties": { "t": { "type": "number" }, "goc": { "type": "integer", "minimum": 1, "maximum": 4 } }, "required": ["t", "goc"], "additionalProperties": false },
+          "maxItems": 2000
+        },
+        "them": { "type": "boolean" }
+      },
+      "required": ["doan"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "multicam_tu_dong",
+    "description": "Tự cắt góc multicam theo NGƯỜI ĐANG NÓI: mỗi 0,5 s chọn góc có tiếng camera to nhất (đã khử chênh độ nhạy từng mic — hợp khi mỗi máy đặt gần một người), đổi góc khi góc mới to hơn ≥ treDb dB (mặc định 3) và đã giữ góc cũ ≥ giu giây (mặc định 2). tu/den = khoảng giây dựng (mặc định cả bài; điểm chuyển ngoài khoảng giữ nguyên). Một bước ⌘Z.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tu": { "type": "number" },
+        "den": { "type": "number" },
+        "giu": { "type": "number" },
+        "treDb": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 120000
+  }
+]

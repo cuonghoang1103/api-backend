@@ -6,6 +6,7 @@ import type { CauTg, DuAn } from '../../shared/duAn';
 import type { MucKho } from '../../shared/kho';
 import { MO_TA_LENH, TIEN_TO_LUOT, type Lenh } from '../../shared/lenh';
 import { tongDaiChuoi } from '../../shared/chuoi';
+import { tomTatMulticam } from '../../shared/multicam';
 import { docSrt } from '../../shared/srt';
 import { nhipTrenTimeline } from '../../shared/nhip';
 import { lamMuotTheo, rutGon } from '../../shared/reframe';
@@ -76,6 +77,7 @@ export function tomTatDuAn(n: NguCanhTroLy): unknown {
     mocNhip: d.danhDau.filter((x) => x.loai !== 'tay').slice(0, 200).map((x) => tron(x.t)),
     mocTay: d.danhDau.filter((x) => x.loai === 'tay').map((x) => ({ t: tron(x.t), ...(x.ten ? { ten: x.ten } : {}) })),
     phuDe: { bat: d.phuDe.bat },
+    ...(d.multicam ? { multicam: tomTatMulticam(d, n.tenNguon) } : {}),
   };
 }
 

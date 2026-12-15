@@ -13,6 +13,20 @@ describe('brand kit', () => {
     expect(lt.length).toBeGreaterThan(0);
     expect(Math.min(...lt.map((l) => l.batDau))).toBeGreaterThanOrEqual(6.3 - 1e-9);
   });
+  it('khung "Tỉ lệ gốc" của clip DỌC (doc: true) ⇒ bỏ intro, bảng tên lên trên, logo chữ ngoài vùng UI TikTok/Reels', () => {
+    const d = { ...duAnMoi(60), xuat: { ...duAnMoi(60).xuat, khung: 'goc' as const } };
+    const r = lenhApBrand(d, BRAND_MAC_DINH, 60, { doc: true });
+    expect(r.duAn.lop.some((l) => l.ten.startsWith(`${TIEN_TO_BRAND}Intro`))).toBe(false);
+    const lt = r.duAn.lop.filter((l) => l.ten.startsWith(`${TIEN_TO_BRAND}Lower third`));
+    expect(Math.max(...lt.map((l) => l.y))).toBeLessThan(0.5);
+    const logo = r.duAn.lop.find((l) => l.loai === 'chu' && l.noiDung === 'cuongthai.com');
+    expect(logo && logo.y > 0.12 && logo.y < 0.8 && logo.x <= 0.85).toBe(true);
+    // Tỉ lệ thật 9:16 ⇒ tấm lót bảng tên đo theo khung dọc (~1,78× phần khung so với đo kiểu 16:9).
+    const tam = (tc: { doc?: boolean; tiLe?: number }) => lenhApBrand(d, BRAND_MAC_DINH, 60, tc).duAn.lop.find((l) => l.ten.endsWith('tấm lót'))!.rong;
+    expect(tam({ tiLe: 9 / 16 })).toBeGreaterThan(tam({ doc: true }) * 1.5);
+    // Không truyền doc ⇒ vẫn như cũ (khung goc coi là ngang).
+    expect(lenhApBrand(d, BRAND_MAC_DINH, 60, {}).duAn.lop.some((l) => l.ten.startsWith(`${TIEN_TO_BRAND}Intro`))).toBe(true);
+  });
   it('chuẩn hoá: rác ⇒ mặc định, sai kiểu bị bỏ, logo không thoát thư mục', () => {
     expect(chuanHoaBrand(null)).toEqual(BRAND_MAC_DINH);
     const b = chuanHoaBrand({ mau: { chinh: '#ABCDEF', nen: 'đỏ' }, logo: { tep: '../x.png' }, phuDe: { kieu: 'khong-co', chuDong: 'karaoke' }, mauDuAn: 'bai-giang', intro: { dai: 99 } });

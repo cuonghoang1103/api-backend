@@ -107,6 +107,10 @@ export interface TuyChonApBrand {
   tieuDe?: string;
   /** Logo ảnh đã chép vào tài nguyên của mục: tên tệp + tỉ lệ rộng/cao. */
   logoAnh?: { tep: string; tiLe: number } | null;
+  /** Bản xuất DỌC thật (khung 9:16, hoặc "Tỉ lệ gốc" với nguồn dọc). Thiếu ⇒ suy từ `xuat.khung === '9:16'`. */
+  doc?: boolean;
+  /** Tỉ lệ rộng/cao của bản xuất thật — mẫu motion (bảng tên, intro, outro) đo cỡ chữ/tấm lót theo nó. */
+  tiLe?: number;
 }
 
 const thayTieuDe = (s: string, t: string) => s.replace(/\{tieuDe\}/g, t).trim();
@@ -138,28 +142,31 @@ export function lenhApBrand(d: DuAn, b: BrandKit, thoiLuong = Infinity, tc: TuyC
   };
   const tong = tongDaiChuoi(x.chuoi);
   const tieuDe = (tc.tieuDe ?? '').trim();
+  // Khung dọc tính theo bản xuất THẬT: "Tỉ lệ gốc" của clip quay dọc cũng là dọc (trước đây bị coi là ngang).
+  const tiLe = typeof tc.tiLe === 'number' && Number.isFinite(tc.tiLe) && tc.tiLe > 0 ? tc.tiLe : undefined;
+  const doc = tc.doc ?? (tiLe !== undefined ? tiLe < 0.77 : x.xuat.khung === '9:16');
   const m1 = b.mau.chinh;
   const m2 = b.mau.nen;
   let sau = 0;
-  if (b.intro.bat && tong >= b.intro.dai + 2 && (b.intro.choDoc || x.xuat.khung !== '9:16')) {
+  if (b.intro.bat && tong >= b.intro.dai + 2 && (b.intro.choDoc || !doc)) {
     const t0 = thayTieuDe(b.intro.tieuDe, tieuDe) || b.ten;
-    chen({ loai: 'themMotion', mau: 'intro', batDau: 0, ketThuc: b.intro.dai, chu: [t0, thayTieuDe(b.intro.phu, tieuDe)].filter(Boolean), mau1: m1, mau2: m2 });
+    chen({ loai: 'themMotion', mau: 'intro', batDau: 0, ketThuc: b.intro.dai, chu: [t0, thayTieuDe(b.intro.phu, tieuDe)].filter(Boolean), mau1: m1, mau2: m2, tiLe });
     sau = b.intro.dai;
   }
   if (b.lowerThird.bat) {
     let a = Math.max(b.lowerThird.batDau, sau + 0.3);
     // Mẫu dự án có sẵn bảng tên / chữ ở cùng dải (vd "Bài giảng" góc dưới) ⇒ hiện bảng tên brand SAU nó, không đè lên.
-    const yLt = x.xuat.khung === '9:16' ? 0.2 : 0.82;
+    const yLt = doc ? 0.2 : 0.82;
     for (let lap = 0; lap < 5; lap += 1) {
       const vuong = x.lop.find((l) => !l.ten.startsWith(TIEN_TO_BRAND) && !l.ten.startsWith('Phụ đề động') && l.loai === 'chu' && Math.abs(l.y - yLt) < 0.12 && l.batDau < a + b.lowerThird.dai && l.ketThuc > a);
       if (!vuong) break;
       a = vuong.ketThuc + 0.3;
     }
     // Khung dọc: phụ đề động nằm ~0,7 chiều cao ⇒ đưa bảng tên lên vùng trên (0,2) cho khỏi chồng chữ.
-    if (tong >= a + 1.5) chen({ loai: 'themMotion', mau: 'lower-third', batDau: a, ketThuc: Math.min(tong, a + b.lowerThird.dai), chu: [b.lowerThird.ten, b.lowerThird.phu].filter(Boolean), mau1: m1, mau2: m2 }, x.xuat.khung === '9:16' ? -0.52 : 0);
+    if (tong >= a + 1.5) chen({ loai: 'themMotion', mau: 'lower-third', batDau: a, ketThuc: Math.min(tong, a + b.lowerThird.dai), chu: [b.lowerThird.ten, b.lowerThird.phu].filter(Boolean), mau1: m1, mau2: m2, tiLe }, doc ? -0.52 : 0);
   }
   if (b.outro.bat && tong >= b.outro.dai + sau + 2) {
-    chen({ loai: 'themMotion', mau: 'outro', batDau: tong - b.outro.dai, ketThuc: tong, chu: [b.outro.loi, b.outro.nut, b.outro.cuoi], mau1: m1, mau2: m2 });
+    chen({ loai: 'themMotion', mau: 'outro', batDau: tong - b.outro.dai, ketThuc: tong, chu: [b.outro.loi, b.outro.nut, b.outro.cuoi], mau1: m1, mau2: m2, tiLe });
   }
   if (b.logo.bat && tong > 0.5) {
     const phai = b.logo.viTri.endsWith('phai');
@@ -168,11 +175,13 @@ export function lenhApBrand(d: DuAn, b: BrandKit, thoiLuong = Infinity, tc: TuyC
     const a = Math.min(sau, Math.max(0, ketThuc - 0.5));
     if (tc.logoAnh && tc.logoAnh.tep) {
       const r = b.logo.rong;
-      chen({ loai: 'themAnh', tep: tc.logoAnh.tep, tiLe: tc.logoAnh.tiLe, batDau: a, ketThuc, kieu: { ten: 'Logo', x: phai ? 1 - r / 2 - 0.03 : r / 2 + 0.03, y: tren ? 0.07 : 0.93, rong: r, doMo: b.logo.doMo } });
+      // Dọc: tránh vùng giao diện TikTok/Reels (trên 12%, dưới 20%, phải 15%).
+      const xA = phai ? (doc ? 0.85 - r / 2 - 0.02 : 1 - r / 2 - 0.03) : r / 2 + (doc ? 0.05 : 0.03);
+      chen({ loai: 'themAnh', tep: tc.logoAnh.tep, tiLe: tc.logoAnh.tiLe, batDau: a, ketThuc, kieu: { ten: 'Logo', x: xA, y: tren ? (doc ? 0.16 : 0.07) : (doc ? 0.76 : 0.93), rong: r, doMo: b.logo.doMo } });
     } else if (b.logo.chu) {
       chen({
         loai: 'themChu', noiDung: b.logo.chu, batDau: a, ketThuc,
-        kieu: { ten: 'Logo chữ', co: 30, dam: true, mau: b.mau.chu, doMo: b.logo.doMo, canh: phai ? 'phai' : 'trai', x: phai ? 0.86 : 0.14, y: tren ? 0.06 : 0.94, bong: true },
+        kieu: { ten: 'Logo chữ', co: 30, dam: true, mau: b.mau.chu, doMo: b.logo.doMo, canh: phai ? 'phai' : 'trai', x: phai ? (doc ? 0.82 : 0.86) : (doc ? 0.08 : 0.14), y: tren ? (doc ? 0.15 : 0.06) : (doc ? 0.77 : 0.94), bong: true },
       });
     }
   }

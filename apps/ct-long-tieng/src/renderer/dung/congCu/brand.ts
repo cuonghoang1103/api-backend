@@ -3,7 +3,9 @@
  * chuỗi lệnh thuần (`lenhApBrand`) phát lại qua `thucHien` với một khoá lượt ⇒ cả brand = MỘT bước ⌘Z.
  */
 import { BRAND_MAC_DINH, lenhApBrand, moTaBrand, suaBrand, TEP_BRAND, type BrandKit } from '../../../shared/brand';
-import type { DuAn } from '../../../shared/duAn';
+import { kichThuocXuat, type DuAn } from '../../../shared/duAn';
+import { lenhSuaSoat } from '../../../shared/soatBanXuat';
+import { chaySoat } from './soat';
 import { TIEN_TO_LUOT } from '../../../shared/lenh';
 import { layLuotGop, type NguCanhTroLy } from '../troLyCongCu';
 import type { XuLyCongCu } from './index';
@@ -22,14 +24,35 @@ async function logoAnh(mucId: string, b: BrandKit): Promise<{ tep: string; tiLe:
   return r.ok && r.tep && r.url ? { tep: r.tep, tiLe: await tiLeAnh(r.url) } : null;
 }
 
+/** Khung xuất thật của dự án: tỉ lệ rộng/cao + có DỌC không (khung 9:16, hoặc "Tỉ lệ gốc" của nguồn quay dọc). */
+async function khungThat(mucId: string, d: DuAn): Promise<{ doc: boolean; tiLe?: number }> {
+  try {
+    const md = await window.ctlt.docDuAn(mucId);
+    const k = kichThuocXuat(d.xuat.chatLuong, d.xuat.khung, md.rong ?? 1920, md.cao ?? 1080);
+    return { doc: k.cao > k.rong * 1.3, tiLe: k.rong / k.cao };
+  } catch { return { doc: d.xuat.khung === '9:16' }; }
+}
+
 /** Áp brand cho dự án đang mở — một bước ⌘Z (hoặc nằm trong lượt Trợ lý đang chạy). */
 export async function apBrand(n: NguCanhTroLy, tieuDe?: string): Promise<{ ketQua?: unknown; loi?: string }> {
   const { brand } = await window.ctlt.brandDoc();
-  const r = lenhApBrand(n.duAn, brand, Infinity, { tieuDe: tieuDe ?? n.tenNguon(''), logoAnh: await logoAnh(n.mucId, brand) });
+  const { doc, tiLe } = await khungThat(n.mucId, n.duAn);
+  const r = lenhApBrand(n.duAn, brand, Infinity, { tieuDe: tieuDe ?? n.tenNguon(''), logoAnh: await logoAnh(n.mucId, brand), doc, tiLe });
   const gop = layLuotGop() ?? `${TIEN_TO_LUOT}brand-${Date.now()}`;
   const loi = [...r.loi];
   for (const l of r.lenh) { const k = n.thucHien(l, gop); if (k.loi) loi.push(`${l.loai}: ${k.loi}`); }
-  return { ketQua: `Đã áp brand kit (${r.lenh.length} lệnh) — ${moTaBrand(brand)}${loi.length ? ` Bỏ qua: ${loi.join('; ')}` : ''} ⌘Z một bước để bỏ.` };
+  // Dọc: đo hộp chữ THẬT của các lớp brand (cùng phép đo với soat_ban_xuat) rồi dời/thu nhỏ lớp nào lấn vùng giao
+  // diện TikTok/Reels — trong CÙNG khoá gộp ⇒ vẫn một bước ⌘Z.
+  let daDoi = 0;
+  if (doc) {
+    const kq = await chaySoat(n, null, true);
+    if (typeof kq !== 'string') {
+      const idBrand = new Set(n.duAn.lop.filter((l) => l.ten.startsWith('Brand · ')).map((l) => l.id));
+      const chon = kq.loi.filter((l) => l.loai === 'vung-an-toan' && l.sua.length && idBrand.has(l.ma.replace(/^vung-/, '')));
+      for (const l of lenhSuaSoat(chon, n.duAn).lenh) { const k = n.thucHien(l, gop); if (!k.loi) daDoi += 1; }
+    }
+  }
+  return { ketQua: `Đã áp brand kit (${r.lenh.length} lệnh${doc ? `, khung dọc${daDoi ? ` — dời ${daDoi} lớp vào vùng an toàn TikTok/Reels` : ''}` : ''}) — ${moTaBrand(brand)}${loi.length ? ` Bỏ qua: ${loi.join('; ')}` : ''} ⌘Z một bước để bỏ.` };
 }
 
 /** Dự án MỚI mở lần đầu: brand bật "tự áp" ⇒ áp thẳng vào dự án đầu (trước khi có lịch sử hoàn tác). */
@@ -37,7 +60,7 @@ export async function brandChoDuAnMoi(mucId: string, d: DuAn, thoiLuong: number,
   try {
     const { brand } = await window.ctlt.brandDoc();
     if (!brand.tuApDuAnMoi) return d;
-    return lenhApBrand(d, brand, thoiLuong || Infinity, { tieuDe, logoAnh: await logoAnh(mucId, brand) }).duAn;
+    return lenhApBrand(d, brand, thoiLuong || Infinity, { tieuDe, logoAnh: await logoAnh(mucId, brand), ...(await khungThat(mucId, d)) }).duAn;
   } catch { return d; }
 }
 

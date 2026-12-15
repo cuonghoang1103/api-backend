@@ -51,7 +51,8 @@ export const lenhSfx = (ds: DeXuatSfx[]): Lenh => ({
  */
 export async function doDoanLoi(mucId: string, duAn: DuAn, cau: CauTg[] = []): Promise<{ doan: Doan[]; nguon: 'do-am' | 'phu-de' | 'khong'; loi?: string }> {
   if (duAn.amThanh.ranh !== 'tat') {
-    const r = await window.ctlt.doAmKenh(mucId, duAn, 0.1);
+    // Chỉ cần kênh giọng ⇒ dựng không nhạc / SFX (nhanh hơn, và kênh giọng không phụ thuộc chúng).
+    const r = await window.ctlt.doAmKenh(mucId, { ...duAn, amPhu: [] }, 0.1);
     const g = r.ok ? r.do?.kenh.giong : null;
     if (g?.theoGiay && g.buoc) return { doan: doanLoiTuDoAm(g.theoGiay, g.buoc), nguon: 'do-am' };
     if (!cau.length) return { doan: [], nguon: 'khong', loi: r.loi ?? 'Không đo được kênh giọng.' };

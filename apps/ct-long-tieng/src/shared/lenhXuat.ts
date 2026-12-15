@@ -609,7 +609,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       let nh = ds[0];
       if (ds.length > 1) { loc.push(`${ds.join('')}amix=inputs=${ds.length}:duration=longest:normalize=0[${ten}b]`); nh = `[${ten}b]`; }
       if (k) { loc.push(`${nh}${k}[${ten}k]`); nh = `[${ten}k]`; }
-      if (tk[id]) { loc.push(`${nh}asplit=2[${ten}x][${ten}t]`); nh = `[${ten}x]`; tach.push([`[${ten}t]`, tk[id]!]); }
+      // K5 — afifo trên nhánh đi tiếp: không có nó, nhánh tách ra tệp (đọc nhanh) + amix + loudnorm (đệm 3 s) + mp4 làm bộ lập
+      // lịch ffmpeg kẹt cứng (0 % CPU, mãi không xong) ngay khi nhạc nền KHÔNG qua sidechain — tức mọi dự án đã ducking keyframe.
+      if (tk[id]) { loc.push(`${nh}asplit=2[${ten}x][${ten}t]`, `[${ten}x]afifo[${ten}f]`); nh = `[${ten}f]`; tach.push([`[${ten}t]`, tk[id]!]); }
       return [nh];
     };
     if (t.coTieng) nhanAm = quaDai([nhanAm], 'giong', 'kg')[0];

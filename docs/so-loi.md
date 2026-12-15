@@ -2696,3 +2696,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
   - Shader xem trước (`xemLook.ts`) đổi theo: luma trung bình khối k×k của nguồn trước LUT, glow `c + doMo·g·(1−c)`, hạt `Sy·255/219`.
 - **Ảnh hưởng:** mọi bản xuất có lutManh<1 từ commit 1211d5d94 đều ra sai độ mạnh LUT. Bản xuất Cinematic trong app: 32,8–40 s ⇒ 15,2–18,1 s (không look 7,9–8,1 s; ~4× ⇒ ~1,9×). Xem trước = xuất: MAE 2,35/255, p95 6. Hạt khớp (std 2,97 vs 2,82 khi chưa nén). Xem trước giữ 30 FPS, 0 khung rơi.
 - **Bài học:** `blend` normal là "trên đè dưới theo opacity". Khi trộn hai nhánh, hỏi "opacity áp vào nhánh nào", và test bằng một giá trị khác 0,5 (0,5 thì đảo vẫn ra như nhau). Đo hiệu năng ffmpeg phải tách từng khâu, vì `scale` chọn flags chính xác có thể tốn hơn cả hiệu ứng. Và tiến trình nền của zsh bị `nice +5` (`bg_nice`), làm số đo sai.
+
+### 15/12/2026 — CT Lồng Tiếng (K5): `do_am` / đo kênh treo mãi (ffmpeg 0 % CPU) khi nhạc nền không qua sidechain
+- **Triệu chứng:** sau khi ducking keyframe (tắt "nhạc lùi khi nói"), `do_am` / `doAmKenh` không bao giờ xong: ffmpeg nằm 0,1 % CPU nhiều phút, ra.mp4 dừng ~0,5 MB, các WAV kênh dừng ở ~18–24 s. Có sidechain thì 3–5 s xong.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts` (`quaDai`, nhánh `tachKenh`): `asplit` rẽ một nhánh ra WAV (tiêu thụ nhanh), nhánh kia vào `amix` → `loudnorm` (đệm 3 s) → mp4 có video x264. Bộ lập lịch ffmpeg kẹt cứng. Tái hiện bằng ffmpeg trần: bỏ loudnorm, hoặc thêm sidechaincompress, hoặc thêm `afifo` sau nhánh đi tiếp thì đều chạy.
+- **Cách sửa:** thêm `[kXx]afifo[kXf]` sau mỗi nhánh tách để đo (chỉ ở chế độ đo; bản xuất thường không đổi đồ thị). `doDoanLoi` của K5 đo kênh giọng với `amPhu: []` (nhanh hơn, không phụ thuộc nhạc). Commit K5 sửa lỗi đo.
+- **Ảnh hưởng:** mọi lần đo mixer (J5) của dự án có nhạc mà tắt "nhạc lùi khi nói" — từ khi có `tachKenh`; K5 ducking làm điều đó mặc định nên lộ ra. Bản xuất thật không dính.
+- **Bài học:** đồ thị ffmpeg nhiều đầu ra có bộ đệm lớn (loudnorm) + nhánh rẽ tiêu thụ nhanh có thể deadlock; khi đồ thị "đứng" (0 % CPU), tái hiện bằng ffmpeg trần rồi bật/tắt từng khâu — và luôn đặt hết giờ cho lệnh đo.

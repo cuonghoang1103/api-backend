@@ -90,8 +90,8 @@ export function AmThanhTuDong({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn;
     <>
       <h3>Âm thanh tự động</h3>
       <div className="thuoc-tinh" data-k5="am-tu-dong">
-        <label data-goi-y="Whoosh ở chuyển cảnh whip/zoom/trượt, impact ở punch zoom và chữ to, riser trước tiêu đề, pop cho sticker, click cho callout">Hiệu ứng</label>
-        <div className="phan-doan" role="group" aria-label="Mức SFX">
+        <label className="rong" data-goi-y="Whoosh ở chuyển cảnh whip/zoom/trượt, impact ở punch zoom và chữ to, riser trước tiêu đề, pop cho sticker, click cho callout">Hiệu ứng theo chuyển cảnh</label>
+        <div className="phan-doan rong" role="group" aria-label="Mức SFX">
           {([1, 2, 3] as MucDoSfx[]).map((m) => <button key={m} aria-pressed={mucDo === m} onClick={() => datMucDo(m)} data-k5-muc={m}>{m === 1 ? 'Ít' : m === 2 ? 'Vừa' : 'Nhiều'}</button>)}
         </div>
         <div className="hang rong" style={{ gap: 6, flexWrap: 'wrap' }}>
@@ -105,7 +105,7 @@ export function AmThanhTuDong({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn;
             {deXuat.map((x) => (
               <div key={x.k} className="dong-ban" data-goi-y={`${x.ly} · ${x.ten} · ${x.giayPhep}`}>
                 <input type="checkbox" checked={!bo.has(x.k)} onChange={(e) => { const b = new Set(bo); if (e.target.checked) b.delete(x.k); else b.add(x.k); datBo(b); }} aria-label={`Chọn SFX ${x.k}`} />
-                <span className="ten-am">{TEN_LOAI_SFX[x.loai]} · {x.ten}</span>
+                <span className="ten-am">{TEN_LOAI_SFX[x.loai]}</span>
                 <small className="so goi-y">{s2(x.t)} s</small>
                 <button className="nut trong nho" onClick={() => { nghe.current?.pause(); const a = new Audio(urlKho(x.tep)); a.volume = Math.min(1, x.amLuong); nghe.current = a; void a.play().catch(() => undefined); }}>Nghe</button>
               </div>

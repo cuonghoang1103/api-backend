@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { TrangThaiApp } from '../shared/ipc';
 import { CaiDatTrang } from './CaiDatTrang';
 import { GoiYRe } from './GoiY';
-import { Icon, Robot } from './Hinh';
+import { DauApp, Icon } from './Hinh';
 import { KetNoi } from './KetNoi';
 import { ThuVien } from './ThuVien';
 import { TrangChu } from './TrangChu';
@@ -63,6 +63,20 @@ export function App() {
     document.documentElement.classList.toggle('mac', s?.heDieuHanh === 'darwin');
   }, [s?.heDieuHanh]);
 
+  const diRef = useRef<(t: Trang) => void>(() => {});
+  // ⌘1 / ⌘2 / ⌘3 / ⌘, — chuyển trang như các app dựng (tooltip của dải trang ghi đúng các phím này).
+  useEffect(() => {
+    const phim = (e: KeyboardEvent) => {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+      const t = ({ '1': 'trang-chu', '2': 'thu-vien', '3': 'dung', ',': 'cai-dat' } as const)[e.key as '1'];
+      if (!t) return;
+      e.preventDefault();
+      diRef.current(t);
+    };
+    window.addEventListener('keydown', phim);
+    return () => window.removeEventListener('keydown', phim);
+  }, []);
+
   const moDung = useCallback((mucId: string) => { location.hash = `#/dung/${encodeURIComponent(mucId)}`; }, []);
 
   if (!s) return null;
@@ -70,22 +84,34 @@ export function App() {
 
   const dangChay = s.viec.filter((v) => v.hienThi.dangChay).length;
   const di = (t: Trang) => { location.hash = t === 'dung' && mucDung ? `#/dung/${encodeURIComponent(mucDung)}` : `#/${t}`; };
+  diRef.current = di;
   const trang = vt.trang;
 
   return (
     <div className="vo">
       <header className="thanh-tren">
-        <Robot size={22} />
-        <span className="ten-app">CT Lồng Tiếng</span>
-        <span className="vi-tri">{TEN_TRANG[trang]}</span>
-        <span className="gian" />
-        {s.loiMang ? (
-          <span className="den-tram loi" title={s.loiMang}><i />Mất kết nối máy chủ — đang thử lại</span>
-        ) : dangChay > 0 ? (
-          <span className="den-tram chay"><i />{dangChay} việc đang lồng tiếng</span>
-        ) : (
-          <span className="den-tram"><i />Trạm sẵn sàng</span>
-        )}
+        <div className="dau-app">
+          <DauApp />
+          <span className="ten-app">CT Lồng Tiếng</span>
+          <span className="vi-tri">{TEN_TRANG[trang]}</span>
+        </div>
+        <nav className="tab-trang" aria-label="Trang">
+          <button aria-current={trang === 'trang-chu' ? 'page' : undefined} onClick={() => di('trang-chu')} data-goi-y="Lồng tiếng video ⌘1">
+            {Icon.micro(14)} Lồng tiếng {dangChay > 0 && <span className="dem">{dangChay}</span>}
+          </button>
+          <button aria-current={trang === 'thu-vien' ? 'page' : undefined} onClick={() => di('thu-vien')} data-goi-y="Thư viện ⌘2">{Icon.thuVien(14)} Thư viện</button>
+          <button aria-current={trang === 'dung' ? 'page' : undefined} onClick={() => di('dung')} data-goi-y="Dựng ⌘3">{Icon.dungPhim(14)} Dựng</button>
+          <button aria-current={trang === 'cai-dat' ? 'page' : undefined} onClick={() => di('cai-dat')} data-goi-y="Cài đặt ⌘,">{Icon.caiDat(14)} Cài đặt</button>
+        </nav>
+        <div className="phai-tren">
+          {s.loiMang ? (
+            <span className="den-tram loi" data-goi-y={s.loiMang}><i />Mất kết nối máy chủ — đang thử lại</span>
+          ) : dangChay > 0 ? (
+            <span className="den-tram chay"><i />{dangChay} việc đang lồng tiếng</span>
+          ) : (
+            <span className="den-tram"><i />Trạm sẵn sàng</span>
+          )}
+        </div>
       </header>
 
       <main className="vung-trang">
@@ -97,21 +123,12 @@ export function App() {
         {trang === 'cai-dat' && <CaiDatTrang s={s} baoToast={baoToast} />}
       </main>
 
-      <nav className="thanh-trang" aria-label="Trang">
-        <div className="trai">
-          Phiên bản {s.phienBan}
-          {s.mock && <span className="chip cho">Chế độ thử</span>}
-        </div>
-        <div className="tab-trang">
-          <button aria-current={trang === 'trang-chu' ? 'page' : undefined} onClick={() => di('trang-chu')}>
-            {Icon.micro(17)} Lồng tiếng {dangChay > 0 && <span className="dem">{dangChay}</span>}
-          </button>
-          <button aria-current={trang === 'thu-vien' ? 'page' : undefined} onClick={() => di('thu-vien')}>{Icon.thuVien(17)} Thư viện</button>
-          <button aria-current={trang === 'dung' ? 'page' : undefined} onClick={() => di('dung')}>{Icon.dungPhim(17)} Dựng</button>
-          <button aria-current={trang === 'cai-dat' ? 'page' : undefined} onClick={() => di('cai-dat')}>{Icon.caiDat(17)} Cài đặt</button>
-        </div>
-        <div className="phai">Chỉ để tự học trên máy này — đừng đăng lại video của người khác.</div>
-      </nav>
+      <footer className="thanh-trang">
+        <span className="so">CT Lồng Tiếng {s.phienBan}</span>
+        {s.mock && <span className="chip cho">Chế độ thử</span>}
+        <span className="gian" />
+        <span className="phai">Chỉ để tự học trên máy này — đừng đăng lại video của người khác.</span>
+      </footer>
 
       {dangPhat && <TrinhPhat mo={dangPhat} dong={() => datDangPhat(null)} moDung={(id) => { datDangPhat(null); moDung(id); }} />}
       {toast && <div className="toast" role="status">{toast}</div>}

@@ -46,66 +46,84 @@ export function Robot({ size = 64, vui = false }: { size?: number; vui?: boolean
   );
 }
 
-const nen = (con: ReactNode, size = 18) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+/**
+ * Bộ biểu tượng của app — vẽ tay một bộ, cùng một luật để nhìn ra "một nhà":
+ *   lưới 24 · nét 1.5 · đầu/khớp tròn · không tô đặc (trừ nút phát/dừng) · không lấp lánh ✨, không đũa thần, không robot.
+ * Cỡ mặc định 16px (panel); 14px trong thanh công cụ dày, 18px ở ray công cụ.
+ */
+const nen = (con: ReactNode, size = 16) => (
+  <svg className="ic" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     {con}
   </svg>
 );
 
+/** Dấu app trên thanh tiêu đề: khung hình + sóng tiếng — "lồng tiếng cho video". Đơn sắc, theo màu chữ. */
+export function DauApp({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+      <rect x="2.5" y="4" width="19" height="16" rx="2.5" />
+      <path d="M7.5 10v4M10.5 8v8M13.5 9.5v5M16.5 11v2" />
+    </svg>
+  );
+}
+
 export const Icon = {
-  micro: (s?: number) => nen(<><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5 11a7 7 0 0 0 14 0M12 18v3" /></>, s),
-  thuVien: (s?: number) => nen(<><rect x="3" y="4" width="18" height="14" rx="2" /><path d="m10 9 5 2.5-5 2.5z" /><path d="M7 21h10" /></>, s),
-  caiDat: (s?: number) => nen(<><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></>, s),
-  link: (s?: number) => nen(<><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" /><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" /></>, s),
+  micro: (s?: number) => nen(<><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></>, s),
+  thuVien: (s?: number) => nen(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 9h18M8 5v4M16 5v4" /></>, s),
+  caiDat: (s?: number) => nen(<><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></>, s),
+  link: (s?: number) => nen(<><path d="M10 14a4.5 4.5 0 0 0 6.4.2l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2" /><path d="M14 10a4.5 4.5 0 0 0-6.4-.2l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" /></>, s),
   tep: (s?: number) => nen(<><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /></>, s),
-  taiLen: (s?: number) => nen(<><path d="M12 15V3M7 8l5-5 5 5" /><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" /></>, s),
-  taiVe: (s?: number) => nen(<><path d="M12 3v12M7 10l5 5 5-5" /><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" /></>, s),
+  taiLen: (s?: number) => nen(<><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" /><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></>, s),
+  taiVe: (s?: number) => nen(<><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></>, s),
   thuMuc: (s?: number) => nen(<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />, s),
-  phat: (s?: number) => nen(<path d="m7 4 13 8-13 8z" />, s),
-  dung: (s?: number) => nen(<><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></>, s),
-  thuLai: (s?: number) => nen(<><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></>, s),
-  xoa: (s?: number) => nen(<><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" /></>, s),
-  huy: (s?: number) => nen(<><circle cx="12" cy="12" r="9" /><path d="m9 9 6 6M15 9l-6 6" /></>, s),
-  dong: (s?: number) => nen(<path d="M6 6l12 12M18 6 6 18" />, s),
-  tim: (s?: number) => nen(<><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>, s),
-  lui10: (s?: number) => nen(<><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /><text x="12" y="15.5" fontSize="7" textAnchor="middle" fill="currentColor" stroke="none">10</text></>, s),
-  toi10: (s?: number) => nen(<><path d="M21 12a9 9 0 1 1-3-6.7L21 8" /><path d="M21 3v5h-5" /><text x="12" y="15.5" fontSize="7" textAnchor="middle" fill="currentColor" stroke="none">10</text></>, s),
+  phat: (s?: number) => nen(<path d="M7.5 5v14l11-7z" fill="currentColor" />, s),
+  dung: (s?: number) => nen(<><rect x="6.5" y="5" width="3.5" height="14" rx="0.75" fill="currentColor" /><rect x="14" y="5" width="3.5" height="14" rx="0.75" fill="currentColor" /></>, s),
+  thuLai: (s?: number) => nen(<><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5" /><path d="M4 4v4.5h4.5" /></>, s),
+  xoa: (s?: number) => nen(<><path d="M4 6.5h16M9 6.5V4.5h6v2M6.5 6.5l1 13h9l1-13" /><path d="M10 10.5v5.5M14 10.5v5.5" /></>, s),
+  huy: (s?: number) => nen(<><circle cx="12" cy="12" r="8.5" /><path d="m9 9 6 6M15 9l-6 6" /></>, s),
+  dong: (s?: number) => nen(<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />, s),
+  tim: (s?: number) => nen(<><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.4-4.4" /></>, s),
+  lui10: (s?: number) => nen(<><path d="M11 7 6 12l5 5" /><path d="M18 7l-5 5 5 5" /></>, s),
+  toi10: (s?: number) => nen(<><path d="M13 7l5 5-5 5" /><path d="M6 7l5 5-5 5" /></>, s),
   toanManHinh: (s?: number) => nen(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />, s),
-  ngoai: (s?: number) => nen(<><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></>, s),
-  mayTinh: (s?: number) => nen(<><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></>, s),
-  dungPhim: (s?: number) => nen(<><path d="M4 20 14.5 9.5" /><path d="m13 6 5 5" /><path d="M16 3l5 5-2.5 2.5-5-5z" /><path d="M5 5h3M6.5 3.5v3M19 15h3M20.5 13.5v3" /></>, s),
-  luoi: (s?: number) => nen(<><rect x="4" y="4" width="7" height="7" rx="1.5" /><rect x="13" y="4" width="7" height="7" rx="1.5" /><rect x="4" y="13" width="7" height="7" rx="1.5" /><rect x="13" y="13" width="7" height="7" rx="1.5" /></>, s),
-  danhSach: (s?: number) => nen(<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />, s),
-  keo: (s?: number) => nen(<><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12" /></>, s),
-  chu: (s?: number) => nen(<path d="M5 6V4.5h14V6M12 4.5V20M9 20h6" />, s),
-  anh: (s?: number) => nen(<><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5-9 9" /></>, s),
-  hinh: (s?: number) => nen(<><rect x="3" y="11" width="9" height="9" rx="1.5" /><circle cx="16.5" cy="7.5" r="4.5" /></>, s),
+  ngoai: (s?: number) => nen(<><path d="M14 4h6v6M20 4l-8.5 8.5" /><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" /></>, s),
+  mayTinh: (s?: number) => nen(<><rect x="3" y="4.5" width="18" height="12" rx="1.5" /><path d="M8.5 20h7M12 16.5V20" /></>, s),
+  /** Trang Dựng: các đoạn so le trên timeline (thay đũa thần lấp lánh). */
+  dungPhim: (s?: number) => nen(<><path d="M3 6.5h9M15 6.5h6M3 12h4M10 12h11M3 17.5h12M18 17.5h3" /></>, s),
+  luoi: (s?: number) => nen(<><rect x="4" y="4" width="6.5" height="6.5" rx="1" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" /></>, s),
+  danhSach: (s?: number) => nen(<path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" />, s),
+  keo: (s?: number) => nen(<><circle cx="6" cy="6.5" r="2.5" /><circle cx="6" cy="17.5" r="2.5" /><path d="M20 4.5 8 15.5M14.2 13.6 20 19.5M8 8.5l3.2 2.9" /></>, s),
+  chu: (s?: number) => nen(<path d="M5 7V5h14v2M12 5v14M9 19h6" />, s),
+  anh: (s?: number) => nen(<><rect x="3" y="4.5" width="18" height="15" rx="1.5" /><circle cx="8.5" cy="9.5" r="1.75" /><path d="m21 15.5-4.5-4.5L7 19.5" /></>, s),
+  hinh: (s?: number) => nen(<><rect x="3.5" y="11" width="9" height="9" rx="1" /><circle cx="16" cy="8" r="4.5" /></>, s),
   nhan: (s?: number) => nen(<><path d="M20 12a8 8 0 1 1-8-8h8z" /><path d="M9 14.5a3.5 3.5 0 0 0 6 0M9.5 10h.01M14.5 10h.01" /></>, s),
-  phuDe: (s?: number) => nen(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M7 15h4M13 15h4M7 11h10" /></>, s),
-  loa: (s?: number) => nen(<><path d="M4 9v6h4l5 4V5L8 9z" /><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></>, s),
-  im: (s?: number) => nen(<><path d="M4 9v6h4l5 4V5L8 9z" /><path d="m17 9 5 5M22 9l-5 5" /></>, s),
-  xuat: (s?: number) => nen(<><path d="M12 15V3M7 8l5-5 5 5" /><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></>, s),
-  hoanTac: (s?: number) => nen(<><path d="M9 14 4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 0 10h-3" /></>, s),
-  lamLai: (s?: number) => nen(<><path d="m15 14 5-5-5-5" /><path d="M20 9H9a5 5 0 0 0 0 10h3" /></>, s),
+  phuDe: (s?: number) => nen(<><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="M7 15h4M13.5 15H17M7 11.5h10" /></>, s),
+  loa: (s?: number) => nen(<><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" /></>, s),
+  im: (s?: number) => nen(<><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path d="m16 9.5 5 5M21 9.5l-5 5" /></>, s),
+  xuat: (s?: number) => nen(<><path d="M12 14V3.5M7.5 8 12 3.5 16.5 8" /><path d="M4 13v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" /></>, s),
+  hoanTac: (s?: number) => nen(<><path d="M9 13.5 4.5 9 9 4.5" /><path d="M4.5 9H15a4.5 4.5 0 0 1 0 9h-3" /></>, s),
+  lamLai: (s?: number) => nen(<><path d="m15 13.5 4.5-4.5L15 4.5" /><path d="M19.5 9H9a4.5 4.5 0 0 0 0 9h3" /></>, s),
   them: (s?: number) => nen(<path d="M12 5v14M5 12h14" />, s),
-  mat: (s?: number) => nen(<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>, s),
-  matTat: (s?: number) => nen(<><path d="M3 3l18 18" /><path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.8 9.8 0 0 0 5.4-1.6" /></>, s),
-  bia: (s?: number) => nen(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 15h18M7 19h4" /></>, s),
-  khung: (s?: number) => nen(<><rect x="7" y="3" width="10" height="18" rx="1.5" /><rect x="2" y="7" width="20" height="10" rx="1.5" /></>, s),
-  the: (s?: number) => nen(<><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="7.5" r="1.5" /></>, s),
-  danhDau: (s?: number) => nen(<path d="M20 6 9 17l-5-5" />, s),
-  ba: (s?: number) => nen(<path d="M5 12h.01M12 12h.01M19 12h.01" />, s),
-  sao: (s?: number) => nen(<><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></>, s),
-  len: (s?: number) => nen(<path d="m6 15 6-6 6 6" />, s),
-  xuong: (s?: number) => nen(<path d="m6 9 6 6 6-6" />, s),
-  quayLai: (s?: number) => nen(<path d="M15 18 9 12l6-6" />, s),
-  hieuUng: (s?: number) => nen(<><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z" /><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8zM5 16l.6 1.4 1.4.6-1.4.6L5 20l-.6-1.4L3 18l1.4-.6z" /></>, s),
-  chuyenCanh: (s?: number) => nen(<><rect x="3" y="6" width="10" height="12" rx="1.5" /><path d="M16 6h3.5A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5H16" /><path d="m9 10 2 2-2 2" /></>, s),
-  boLoc: (s?: number) => nen(<><circle cx="9" cy="9" r="5.5" /><circle cx="15" cy="9" r="5.5" /><circle cx="12" cy="15" r="5.5" /></>, s),
-  dieuChinh: (s?: number) => nen(<><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" /><circle cx="15" cy="6" r="2" /><circle cx="9" cy="12" r="2" /><circle cx="17" cy="18" r="2" /></>, s),
-  mauDung: (s?: number) => nen(<><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 9v12" /></>, s),
-  ai: (s?: number) => nen(<><rect x="4" y="7" width="16" height="12" rx="3" /><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15.5h5" /></>, s),
-  la: (s?: number) => nen(<><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" /></>, s),
-  lua: (s?: number) => nen(<path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1.5 2-2 3.5-2 5-1-1-2-3-2-5-3 2.5-6 6-6 9a7 7 0 0 0 7 7z" />, s),
-  moc: (s?: number) => nen(<><path d="M6 4v16M18 4v16" /><path d="M6 12h12" /></>, s),
+  mat: (s?: number) => nen(<><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="2.75" /></>, s),
+  matTat: (s?: number) => nen(<><path d="M3.5 3.5l17 17" /><path d="M10.6 5.6A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.6 6.6A16 16 0 0 0 2.5 12s3.5 6.5 9.5 6.5a9 9 0 0 0 5-1.5" /></>, s),
+  bia: (s?: number) => nen(<><rect x="4" y="3" width="16" height="18" rx="1.5" /><path d="M4 15h16M7.5 18h5" /></>, s),
+  khung: (s?: number) => nen(<><rect x="7.5" y="3" width="9" height="18" rx="1.25" /><path d="M7.5 7.5H3.5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h4M16.5 7.5h4a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-4" /></>, s),
+  the: (s?: number) => nen(<><path d="M3.5 12V4.5h7.5l9.5 9.5-7 7z" /><circle cx="7.75" cy="8.25" r="1.25" /></>, s),
+  danhDau: (s?: number) => nen(<path d="M19.5 6.5 9.5 16.5 4.5 11.5" />, s),
+  ba: (s?: number) => nen(<path d="M5.5 12h.01M12 12h.01M18.5 12h.01" />, s),
+  sao: (s?: number) => nen(<><rect x="8" y="8" width="12" height="12" rx="1.5" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></>, s),
+  len: (s?: number) => nen(<path d="m6.5 14.5 5.5-5.5 5.5 5.5" />, s),
+  xuong: (s?: number) => nen(<path d="m6.5 9.5 5.5 5.5 5.5-5.5" />, s),
+  quayLai: (s?: number) => nen(<path d="M14.5 17.5 9 12l5.5-5.5" />, s),
+  /** Hiệu ứng: ống kính + quầng (thay lấp lánh ✨). */
+  hieuUng: (s?: number) => nen(<><circle cx="12" cy="12" r="4" /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" /></>, s),
+  chuyenCanh: (s?: number) => nen(<><rect x="3" y="6" width="9" height="12" rx="1.25" /><path d="M15 6h4.75A1.25 1.25 0 0 1 21 7.25v9.5A1.25 1.25 0 0 1 19.75 18H15" strokeDasharray="2 2.4" /><path d="m10 12 4 0M12.5 10l2 2-2 2" /></>, s),
+  boLoc: (s?: number) => nen(<><circle cx="9" cy="9.5" r="5.25" /><circle cx="15" cy="9.5" r="5.25" /><circle cx="12" cy="14.5" r="5.25" /></>, s),
+  dieuChinh: (s?: number) => nen(<><path d="M6 4v4M6 12v8M12 4v10M12 18v2M18 4v2M18 10v10" /><path d="M4 10h4M10 16h4M16 8h4" /></>, s),
+  mauDung: (s?: number) => nen(<><rect x="3" y="4" width="18" height="16" rx="1.5" /><path d="M3 9h18M9 9v11" /></>, s),
+  /** Trợ lý: bong bóng hội thoại có dấu nhắc lệnh (thay mặt robot). */
+  ai: (s?: number) => nen(<><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" /><path d="m8 8.5 2.5 1.75L8 12M12.5 12H16" /></>, s),
+  la: (s?: number) => nen(<><path d="M9.5 18h5M10.5 21h3" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" /></>, s),
+  lua: (s?: number) => nen(<><rect x="3.5" y="5" width="17" height="15" rx="1.5" /><path d="M3.5 9.5h17M8 3v4M16 3v4" /><path d="m9 14.5 2 2 4-4" /></>, s),
+  moc: (s?: number) => nen(<path d="M7 4v16M7 4h10l-2.5 3.5L17 11H7" />, s),
 };

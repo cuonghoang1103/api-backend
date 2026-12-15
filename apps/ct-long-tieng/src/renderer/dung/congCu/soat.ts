@@ -11,6 +11,7 @@
  */
 import { kichThuocXuat, type CauTg, type DuAn } from '../../../shared/duAn';
 import { TIEN_TO_LUOT, type Lenh } from '../../../shared/lenh';
+import { presetTuTenTep, thamSoXuatLai, type ThongSoXuat } from '../../../shared/presetXuat';
 import { batDauClip, tongDaiChuoi, viTriTrongChuoi } from '../../../shared/chuoi';
 import { tuTrenTimeline, type Tu } from '../../../shared/phuDeDong';
 import { dungTai } from '../../../shared/toc';
@@ -29,7 +30,7 @@ const banCua = (d: DuAn, nguon: string): 'vi' | 'viGoc' => (nguon === '' && d.am
 
 // ── Soát ───────────────────────────────────────────────────────────────────────
 
-export interface KetQuaSoat { mucId: string; tep: string | null; luc: number; tong: number; khung: { rong: number; cao: number }; do: DoBanXuat | null; loi: LoiSoat[]; coMocTu: boolean }
+export interface KetQuaSoat { mucId: string; tep: string | null; luc: number; tong: number; khung: { rong: number; cao: number }; do: DoBanXuat | null; loi: LoiSoat[]; coMocTu: boolean; xuat: ThongSoXuat | null }
 /** Kết quả soát gần nhất (bảng Soát + sua_loi_soat dùng chung). */
 export let ketQuaSoat: KetQuaSoat | null = null;
 export const SU_KIEN_SOAT = 'ctlt-soat-doi';
@@ -83,7 +84,9 @@ export async function chaySoat(n: NguCanhTroLy, tep: string | null, chiDuAn = fa
   const doc = H > W * 1.3;
   const duAnSoat: DuAn = { ...d, xuat: { ...d.xuat, khung: doc ? '9:16' : d.xuat.khung === '9:16' ? 'goc' : d.xuat.khung } };
   const loi = soat(doTep, { duAn: duAnSoat, tong, tu, cau: n.cauVi, hop: doHopChu(d, n.cauVi, W, H, tong) }, { rong: W, cao: H });
-  ketQuaSoat = { mucId: n.mucId, tep: doTep?.tep ?? null, luc: Date.now(), tong, khung: { rong: W, cao: H }, do: doTep, loi, coMocTu: !!tu };
+  // Thông số của CHÍNH bản đã soát (preset đọc từ tên tệp) ⇒ xuất lại sau khi sửa ra đúng cỡ/preset đó.
+  const xuat: ThongSoXuat | null = doTep ? { preset: presetTuTenTep(doTep.tep), khung: d.xuat.khung, chatLuong: d.xuat.chatLuong, rong: W, cao: H } : null;
+  ketQuaSoat = { mucId: n.mucId, tep: doTep?.tep ?? null, luc: Date.now(), tong, khung: { rong: W, cao: H }, do: doTep, loi, coMocTu: !!tu, xuat };
   baoDoi();
   return ketQuaSoat;
 }
@@ -154,11 +157,12 @@ let chuoiLucSoat: DuAn['chuoi'] | null = null;
 const suaLoiSoatCC: XuLyCongCu = async (o, n) => {
   const ma = Array.isArray(o.ma) ? o.ma.filter((x): x is string => typeof x === 'string') : null;
   chuoiLucSoat = n.duAn.chuoi;
+  const xuatCu = ketQuaSoat && ketQuaSoat.mucId === n.mucId ? ketQuaSoat.xuat : null;
   const r = await suaLoiSoat(n, ma && ma.length ? ma : null);
   chuoiLucSoat = null;
   if (r.loi || o.tuXuat !== true) return r;
   const m = await tl();
-  const x = await m.xuLyCongCuTroLy('mo_xuat', {}, n);
+  const x = await m.xuLyCongCuTroLy('mo_xuat', thamSoXuatLai(xuatCu, n.duAn.xuat), n);
   return { ketQua: `${String(r.ketQua)} ${x.loi ?? String(x.ketQua)}` };
 };
 

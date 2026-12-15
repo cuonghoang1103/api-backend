@@ -79,8 +79,12 @@ function HopSoat({ mucId, tepDau, tua, baoToast, dong }: { mucId: string; tepDau
     datDaSua(true);
     baoToast(String(r.ketQua).split(' — ')[0]);
   };
-  // Cùng đường mo_xuat của Trợ lý (đặt lại trạng thái xuất AI, xuất theo khung/chất lượng dự án).
-  const xuatLai = () => { dong(); void goiCongCu('mo_xuat', {}).then((r) => { if (r.loi) baoToast(r.loi); }); };
+  // Cùng đường mo_xuat của Trợ lý; bản đã soát xuất theo preset (TikTok, YouTube…) ⇒ xuất lại ĐÚNG preset đó.
+  const xuatLai = () => {
+    const x = ketQuaSoat?.xuat ?? null;
+    dong();
+    void goiCongCu('mo_xuat', x?.preset ? { preset: [x.preset] } : {}).then((r) => { if (r.loi) baoToast(r.loi); });
+  };
   const ds = kq?.loi ?? [];
   const soLoi = ds.filter((x) => x.muc === 'loi').length;
   const suaDuoc = ds.filter((x) => x.sua.length).length;

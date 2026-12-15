@@ -2431,3 +2431,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** phiên riêng `session.fromPartition('ctlt-tai-kho')` với `onBeforeRequest` chỉ cho `laUrlTaiVe` ⇒ mọi bước chuyển hướng bị lọc ngay ở mạng; bỏ phép kiểm `r.url`. Thử thật trên bản đóng gói: tải 6,5 MB ⇒ `goc: 'tai'`, phục vụ 200; URL 404 báo đúng; renderer vẫn bị chặn mạng.
 - **Ảnh hưởng:** mọi mục kho ngoài có `taiVe` (166 mục) không tải được trong app từ khi có tính năng tới bản sửa.
 - **Bài học:** cái khoá mạng của renderer nằm trên phiên mặc định — việc mạng của main phải đi phiên riêng; và thử tính năng tải bằng URL thật trên bản đóng gói, không dừng ở typecheck.
+
+### 15/12/2026 — CT Lồng Tiếng: "Sửa hết" sau khi soát bản TikTok xuất lại sai cỡ (720×1280 khung gốc thay vì 1080×1920)
+- **Triệu chứng:** thử bản cài: `mo_xuat {preset:[tiktok]}` ra `noi [TikTok 9x16].mp4` 1080×1920 ⇒ `soat_ban_xuat` ⇒ `sua_loi_soat {tuXuat:true}` ra `noi [chỉnh sửa 2].mp4` **720×1280** (khung "Tỉ lệ gốc" của dự án). User sẽ nhận bản sai độ phân giải mà không biết. Nút "Xuất lại" trong hộp Soát cũng dính lỗi y hệt.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/congCu/soat.ts › suaLoiSoatCC` gọi `mo_xuat` với `{}`, và `SoatGoiDangBai.tsx › xuatLai` cũng vậy, nên mọi lần xuất lại đều theo cài đặt dự án. Kết quả soát (`KetQuaSoat`) không lưu bản đã soát được xuất bằng preset nào.
+- **Cách sửa:** `KetQuaSoat.xuat: ThongSoXuat` (preset đọc từ tên tệp `[<nhãn>( N)]` bằng `presetTuTenTep`, cộng khung/chất lượng/cỡ lúc soát). Xuất lại dùng `thamSoXuatLai` (preset ⇒ `{preset:[…]}`; không preset ⇒ khung/chất lượng lúc soát). Test `src/shared/presetXuat.test.ts`. Thử lại trên bản cài: xuất lại ra `noi [TikTok 9x16 2].mp4` 1080×1920, −14,3 LUFS, −1,9 dBTP.
+- **Ảnh hưởng:** mọi lượt "Sửa hết → Xuất lại" (cả Trợ lý lẫn nút) trên bản xuất theo preset TikTok/Reels/Shorts/YouTube/Vuông.
+- **Bài học:** "làm lại" phải chép đúng thông số của lần làm trước, không lấy mặc định. Báo cáo kiểm thử phải so cỡ bản mới với bản cũ chứ không chỉ đo âm thanh: mình đã ghi "720×1280" vào báo cáo mà không nhận ra đó là lỗi.

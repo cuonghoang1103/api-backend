@@ -33,3 +33,21 @@ export function canhBaoDoDai(ma: MaPreset, tong: number): string | null {
   const p = PRESET_XUAT[ma];
   return tong > p.toiDa ? `${p.ten}: bản dựng ${Math.round(tong)} giây dài hơn mức ${p.toiDa} giây.` : null;
 }
+
+/** Preset của một bản xuất, đọc từ tên tệp `<tên> [<nhãn>].mp4` / `<tên> [<nhãn> N].mp4` (main đặt tên như vậy). */
+export function presetTuTenTep(tep: string | null | undefined): MaPreset | null {
+  const m = /\[([^\]]+)\]\.mp4$/i.exec(tep ?? '');
+  if (!m) return null;
+  const nhan = m[1].replace(/ \d+$/, '');
+  return (Object.keys(PRESET_XUAT) as MaPreset[]).find((k) => PRESET_XUAT[k].nhan === nhan) ?? null;
+}
+
+/** Thông số xuất của bản đã soát — để "Sửa hết → Xuất lại" ra ĐÚNG preset / khung / chất lượng như bản cũ. */
+export interface ThongSoXuat { preset: MaPreset | null; khung: KhungXuat; chatLuong: ChatLuong; rong: number; cao: number }
+
+/** Tham số `mo_xuat` để xuất lại đúng như bản đã soát (null = chưa soát tệp nào ⇒ theo cài đặt dự án). */
+export function thamSoXuatLai(x: ThongSoXuat | null, hienTai: { khung: KhungXuat; chatLuong: ChatLuong }): Record<string, unknown> {
+  if (!x) return {};
+  if (x.preset) return { preset: [x.preset] };
+  return { ...(x.khung !== hienTai.khung ? { khung: x.khung } : {}), ...(x.chatLuong !== hienTai.chatLuong ? { chatLuong: x.chatLuong } : {}) };
+}

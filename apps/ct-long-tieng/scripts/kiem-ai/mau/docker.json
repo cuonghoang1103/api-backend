@@ -1,0 +1,134 @@
+{
+ "phienBan": 2,
+ "chuoi": [
+  {
+   "id": "c1",
+   "nguon": "",
+   "a": 0,
+   "b": 30,
+   "amLuong": 1,
+   "tat": false
+  },
+  {
+   "id": "c2",
+   "nguon": "",
+   "a": 33,
+   "b": 68,
+   "amLuong": 1,
+   "tat": false
+  },
+  {
+   "id": "c3",
+   "nguon": "",
+   "a": 72,
+   "b": 130.363,
+   "amLuong": 1,
+   "tat": false
+  }
+ ],
+ "mocNguon": [],
+ "amThanh": {
+  "ranh": "vi",
+  "amLuong": 1,
+  "khuNhieu": false,
+  "giamNhacKhiNoi": false,
+  "chuanHoa": false
+ },
+ "lop": [
+  {
+   "id": "l1",
+   "ten": "Tiêu đề",
+   "batDau": 0,
+   "ketThuc": 4,
+   "x": 0.5,
+   "y": 0.18,
+   "rong": 0.5,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "loai": "chu",
+   "noiDung": "Docker trong 100 giây",
+   "font": "Be Vietnam Pro",
+   "co": 84,
+   "mau": "#ffffff",
+   "dam": true,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": true,
+    "mau": "#000000",
+    "day": 5
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": true
+  }
+ ],
+ "amPhu": [
+  {
+   "id": "a1",
+   "khoId": "nhac-nen/lofi-hoc-tap/chill-wave",
+   "tep": "am-thanh/nhac/lofi-hoc-tap/kevin-macleod-chill-wave.mp3",
+   "ten": "Chill Wave — Lofi / học tập",
+   "kieu": "nhac",
+   "batDau": 0,
+   "ketThuc": 123.363,
+   "a": 0,
+   "thoiLuongTep": 240.07,
+   "lapLai": false,
+   "amLuong": 0.3,
+   "lufs": -12,
+   "moVao": 0,
+   "moRa": 0
+  }
+ ],
+ "videoPhu": [],
+ "danhDau": [],
+ "doanCon": [],
+ "phuDe": {
+  "bat": false,
+  "nguon": "vi",
+  "font": "Be Vietnam Pro",
+  "co": 46,
+  "mau": "#ffffff",
+  "mauGoc": "#f3c26b",
+  "kieu": "nen",
+  "viTri": "duoi"
+ },
+ "anhBia": {
+  "bat": false,
+  "t": 3
+ },
+ "xuat": {
+  "chatLuong": "1080p",
+  "kemPhuDeMem": true,
+  "khung": "goc",
+  "cachVua": "cat",
+  "reX": 0.5,
+  "reY": 0.5
+ },
+ "mau": {
+  "lut": null,
+  "lutTen": "",
+  "lutManh": 1,
+  "sang": 0,
+  "tuongPhan": 0,
+  "baoHoa": 0,
+  "nhietDo": 0,
+  "hat": 0,
+  "toiVien": 0,
+  "lopPhu": null
+ },
+ "hieuUngNhip": {
+  "theo": "downbeat",
+  "punch": 0,
+  "rung": 0,
+  "chop": 0,
+  "rgb": 0
+ },
+ "capNhat": "2026-12-15T07:44:47.745Z"
+}

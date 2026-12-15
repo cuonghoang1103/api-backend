@@ -1,0 +1,68 @@
+{
+ "phienBan": 2,
+ "chuoi": [
+  {
+   "id": "c1",
+   "nguon": "",
+   "a": 0,
+   "b": 15.13,
+   "amLuong": 1,
+   "tat": false
+  }
+ ],
+ "mocNguon": [],
+ "amThanh": {
+  "ranh": "vi",
+  "amLuong": 1,
+  "khuNhieu": false,
+  "giamNhacKhiNoi": false,
+  "chuanHoa": false
+ },
+ "lop": [],
+ "amPhu": [],
+ "videoPhu": [],
+ "danhDau": [],
+ "doanCon": [],
+ "phuDe": {
+  "bat": false,
+  "nguon": "vi",
+  "font": "Be Vietnam Pro",
+  "co": 46,
+  "mau": "#ffffff",
+  "mauGoc": "#f3c26b",
+  "kieu": "nen",
+  "viTri": "duoi"
+ },
+ "anhBia": {
+  "bat": false,
+  "t": 3
+ },
+ "xuat": {
+  "chatLuong": "1080p",
+  "kemPhuDeMem": true,
+  "khung": "goc",
+  "cachVua": "cat",
+  "reX": 0.5,
+  "reY": 0.5
+ },
+ "mau": {
+  "lut": null,
+  "lutTen": "",
+  "lutManh": 1,
+  "sang": 0,
+  "tuongPhan": 0,
+  "baoHoa": 0,
+  "nhietDo": 0,
+  "hat": 0,
+  "toiVien": 0,
+  "lopPhu": null
+ },
+ "hieuUngNhip": {
+  "theo": "downbeat",
+  "punch": 0,
+  "rung": 0,
+  "chop": 0,
+  "rgb": 0
+ },
+ "capNhat": "2026-12-15T07:44:48.713Z"
+}

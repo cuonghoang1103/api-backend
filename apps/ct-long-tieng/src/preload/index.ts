@@ -149,6 +149,7 @@ const api: CtltApi = {
   goiDangBaiKhung: (id, ng, ban, tn, w, h, cx, cy, fx, fy) => goi(KENH.goiDangBaiKhung, id, ng, ban, tn, w, h, cx, cy, fx, fy),
   goiDangBaiGhi: (id, tep) => goi(KENH.goiDangBaiGhi, id, tep),
   goiDangBaiMo: (id) => goi(KENH.goiDangBaiMo, id),
+  dongBoNguon: (id, a, b) => goi(KENH.dongBoNguon, id, a, b),
   deXuatDoc: (id) => goi(KENH.deXuatDoc, id),
   deXuatGhi: (id, d) => goi(KENH.deXuatGhi, id, d),
   nhapDuong: (duong) => goi(KENH.nhapDuong, duong),

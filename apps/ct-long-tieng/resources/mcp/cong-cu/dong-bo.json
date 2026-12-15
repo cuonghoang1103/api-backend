@@ -1,0 +1,19 @@
+[
+  {
+    "name": "dong_bo_nguon",
+    "description": "ĐỒNG BỘ THEO SÓNG ÂM: người dùng quay hình bằng điện thoại (tiếng xấu) và thu tiếng bằng Mac/mic rời (tiếng tốt), hoặc quay nhiều góc máy cùng lúc ⇒ khớp giờ tự động bằng tiếng (lệch tới ±10 phút, chính xác < 1 khung, đo cả trôi nhịp đồng hồ hai máy). nguon[0] = nguồn HÌNH (đang có clip trên rãnh chính; \"\" = video chính), các nguồn sau = mã mục thư viện (danh_sach_video) của tệp tiếng mic / video góc khác (nhận cả tiêu đề). Trả mỗi nguồn: lech, toc (t_B = lech + toc·t_A), troiPpm, tinCay 0..1 (mucTinCay cao | vua | thap). thayTieng: true ⇒ clip của nguồn hình phát tiếng của nguồn tiếng (ưu tiên tệp chỉ có tiếng), tiếng camera tắt (lệnh dongBoTieng — một bước ⌘Z; chỉ áp khi tinCay ≥ 0,35 trừ khi epBuoc). gocMay: \"phu\" (đổi hẳn sang góc 2) | \"khung\" (PiP) ⇒ chèn video góc 2 thành video phủ đúng giờ. chinhMs = chỉnh tay độ lệch (ms, dương = nguồn sau muộn hơn). Tệp mic phải được nhập vào Thư viện trước (nút Nhập video nhận m4a/wav/mp3…).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nguon": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 8 },
+        "thayTieng": { "type": "boolean" },
+        "gocMay": { "type": "string", "enum": ["phu", "khung"] },
+        "epBuoc": { "type": "boolean" },
+        "chinhMs": { "type": "number" }
+      },
+      "required": ["nguon"],
+      "additionalProperties": false
+    },
+    "hetGioMs": 300000
+  }
+]

@@ -10,6 +10,7 @@ import { duAnMoi, HOA_TRON, tiLeKhung, vungCat, type CauTg, type Clip, type DuAn
 import { useAmPhuXemTruoc, useTiengTach } from './amXemTruoc';
 import { NutNgheNhuXuat } from './NutNgheNhuXuat';
 import { useNguonTieng } from './ngheNhuXuat';
+import { NutDongBo } from './HopDongBo';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
 import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type Lenh, type LichSu } from '../../shared/lenh';
 import { docSrt } from '../../shared/srt';
@@ -353,7 +354,10 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
   // Clip dùng tiếng đã tách (giọng / nhạc) ⇒ tắt tiếng video, phát tệp tách cùng giây nguồn.
   const tlClipHien = clipHien ? tuLieuCua(clipHien) : undefined;
-  const urlTach = useNguonTieng(clipHien?.amNguon && tlClipHien?.tach ? tlClipHien.tach[clipHien.amNguon] : null, srcXem);
+  // Tiếng thay (I4): clip của nguồn đã đồng bộ với mic rời ⇒ phát tệp mic theo lech/toc, tiếng video tắt (xem trước = bản xuất).
+  const ttHien = clipHien && !clipHien.amNguon ? duAn?.tiengThay?.find((x) => x.nguon === clipHien.nguon) : undefined;
+  const urlThay = ttHien ? (ttHien.muc ? mucs.get(ttHien.muc) : m)?.vi ?? null : null;
+  const urlTach = useNguonTieng(clipHien?.amNguon && tlClipHien?.tach ? tlClipHien.tach[clipHien.amNguon] : urlThay, srcXem);
   // Âm thanh xem trước: âm lượng chung × riêng của clip (trình duyệt trần 100 %).
   useEffect(() => {
     const v = video.current;
@@ -361,7 +365,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     v.muted = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat || !!urlTach;
     v.volume = Math.min(1, duAn.amThanh.amLuong * (clipHien?.amLuong ?? 1));
   }, [duAn, srcXem, clipHien, urlTach]);
-  useTiengTach(urlTach, video, dangPhat, t, duAn && clipHien && !clipHien.tat && duAn.amThanh.ranh !== 'tat' ? Math.min(1, duAn.amThanh.amLuong * clipHien.amLuong) : 0);
+  useTiengTach(urlTach, video, dangPhat, t, duAn && clipHien && !clipHien.tat && duAn.amThanh.ranh !== 'tat' ? Math.min(1, duAn.amThanh.amLuong * clipHien.amLuong) : 0, ttHien && urlTach === urlThay ? ttHien : null);
   // Đổi tệp (VI ↔ VI + gốc, bật/tắt proxy) giữ nguyên vị trí + trạng thái phát.
   const srcCu = useRef<string | null>(null);
   useLayoutEffect(() => {
@@ -547,6 +551,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         )}
         <button className="nut nho" onClick={() => moPhat({ mucId })}>{Icon.phat(12)} Xem bản gốc</button>
         <button className="nut nho" onClick={() => { video.current?.pause(); datMoTuDung(true); }} data-goi-y="Gọi công cụ dung-video trên máy: cắt lặng, phụ đề Whisper, intro/outro, xuất dọc + ngang">{Icon.dungPhim(14)} Tự dựng</button>
+        <NutDongBo mucId={mucId} duAn={duAn} m={m} mucs={mucs} tenNguon={tenNguon} thucHien={thucHien} baoToast={baoToast} viTriNguon={() => (clipHien ? { nguon: clipHien.nguon, t: video.current?.currentTime ?? clipHien.a } : null)} dungPhat={() => video.current?.pause()} />
         <button className="nut xuat" onClick={() => { video.current?.pause(); datMoXuat(true); }}>{Icon.xuat(14)} Xuất video</button>
       </div>
 

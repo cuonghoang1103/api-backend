@@ -76,6 +76,7 @@ export const HUONG_DAN = [
   'MÔ HÌNH 3D nhiều clip hoạt hoạ (Idle/Walk/Run…): them_tu_kho {id, clipHoatHoa: "Run"} (kết quả liệt kê clipHoatHoa); đổi clip sau bằng thuc_hien_lenh suaLop {moHinh: {clip: "Walk"}} (tên hoặc chỉ số; danh sách ở moHinh.dsClip của lớp).',
   'B-ROLL / VIDEO STOCK (thành phố, thiên nhiên, gõ phím…): doc_kho {loai: "video-stock", tim} rồi them_tu_kho {id, batDau, dai?} ⇒ video phủ kín khung, tiếng tắt (hoặc them_tu_kho {tim: "thành phố", loai: "video-stock", batDau}). Ảnh stock: loai anh-stock ⇒ lớp ảnh. Nguồn CC BY tự ghi khi xuất.',
   'ÁNH SÁNG HDRI cho chữ 3D / logo 3D / mô hình .glb: dat_hdri {tim: "studio" | "hoàng hôn" | "đêm"…, lop?, sang?, xoay?} (doc_kho {loai: "hdri"} để xem 20 ảnh 360°); tat true = về mặc định.',
+  'ĐỒNG BỘ NGUỒN (điện thoại quay hình + mic rời thu tiếng, hoặc nhiều góc máy): dong_bo_nguon {nguon: [nguồn hình, tệp mic/góc 2…], thayTieng: true} ⇒ khớp giờ theo sóng âm và dùng tiếng mic thay tiếng camera (một bước ⌘Z); gocMay "phu" | "khung" ⇒ góc 2 thành video phủ đúng giờ. Báo lại độ lệch + độ tin cậy; tin cậy thấp thì KHÔNG ép, nhờ người dùng nghe kiểm ở nút "Đồng bộ nguồn".',
   'Kết thúc bằng một câu tóm tắt đã làm gì.',
 ].join('\n');
 

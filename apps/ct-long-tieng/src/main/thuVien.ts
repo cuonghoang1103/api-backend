@@ -24,8 +24,9 @@ export interface GhiChuApp {
   khoId?: string;
 }
 
-/** Đuôi video Chromium phát được — chỉ những loại này mới nhập để dựng. */
-const DUOI_NHAP = /\.(mp4|mov|m4v|webm|mkv)$/i;
+/** Đuôi video Chromium phát được — chỉ những loại này mới nhập để dựng. Thêm tệp TIẾNG (mic rời / máy ghi âm, I4):
+ * nhập thành mục để đồng bộ theo sóng âm rồi thay tiếng camera (Chromium phát được m4a/mp3/wav/aac/flac/ogg/opus). */
+const DUOI_NHAP = /\.(mp4|mov|m4v|webm|mkv|m4a|mp3|wav|aac|flac|ogg|opus)$/i;
 
 /**
  * Nhập video tự quay (iPhone, Pocket 3, quay màn hình…) vào thư viện để dựng: mỗi tệp thành một mục

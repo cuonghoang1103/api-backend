@@ -310,10 +310,17 @@ async function chuanBiClip(goc: string, p: Phien): Promise<string | {
       if (!t) return ('Có clip dùng tiếng đã tách (giọng/nhạc) nhưng chưa tách xong — đợi việc tách hoặc đổi lại “Tiếng gốc”.');
       tepAm = c.amNguon === 'giong' ? t.giong : t.nhac;
     }
+    // Tiếng thay (I4 — đồng bộ theo sóng âm): tiếng clip lấy từ mục mic rời theo t_mic = lech + toc · t.
+    const tt = !tepAm ? d.tiengThay?.find((x) => x.nguon === c.nguon) : undefined;
+    if (tt) {
+      tepAm = await tepVideoCua(goc, tt.muc || p.mucId, 'vi') ?? await tepVideoCua(goc, tt.muc || p.mucId, 'viGoc') ?? undefined;
+      if (!tepAm) return (`Không tìm thấy tệp tiếng thay "${tt.muc}" (đã xoá khỏi thư viện?) — bỏ thay tiếng hoặc nhập lại tệp mic.`);
+    }
     clipXuat.push({
       tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaTheo(vuaCua(n.rong, n.cao), c.theo, n.rong, n.cao),
       thoiLuongNguon: n.thoiLuong,
       ...(tepAm ? { tepAm } : {}),
+      ...(tt ? { amLech: tt.lech, amToc: tt.toc } : {}),
       ...((c.toc ?? 1) !== 1 || c.duongCong ? { buoc: buocToc(c) } : {}),
       ...(c.chuyen ? { chuyen: c.chuyen } : {}),
       ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),

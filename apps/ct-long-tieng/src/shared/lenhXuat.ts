@@ -25,6 +25,9 @@ export interface ClipXuat {
   vua: VuaKhung;
   /** Tiếng lấy từ tệp khác cùng mốc thời gian (giọng/nhạc đã tách) thay cho tiếng của video. */
   tepAm?: string;
+  /** Tiếng thay (mic rời, đồng bộ theo sóng âm): giây t của nguồn ⇒ giây amLech + amToc · t của `tepAm` (thiếu = 0 / 1). */
+  amLech?: number;
+  amToc?: number;
   /** Đoạn tốc độ (giây nguồn, tuyệt đối) — thiếu = tốc độ 1. */
   buoc?: Array<{ a: number; b: number; v: number }>;
   /** Chuyển cảnh VÀO clip này. */
@@ -215,6 +218,23 @@ export function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: str
   return [`${vao}scale=${W}:${H}:flags=lanczos,setsar=1,${hau}${ra}`];
 }
 
+/**
+ * Đầu vào tiếng thay của clip (I4): tua tới `amLech + amToc·a` của tệp mic, đọc `amToc·(b−a)` giây; `loc` (kết thúc bằng
+ * dấu phẩy, rỗng nếu không cần) = atempo đưa độ dài về đúng (b−a) + adelay khi mic bắt đầu ghi SAU đầu clip (phần đó im).
+ * Không ánh xạ (tiếng tách giọng/nhạc) ⇒ y như cũ: tua tới a, đọc b−a.
+ */
+export function anhXaTiengThay(c: Pick<ClipXuat, 'a' | 'b' | 'amLech' | 'amToc'>): { ss: number; t: number; loc: string } {
+  const lech = c.amLech ?? 0;
+  const toc = c.amToc && c.amToc > 0.5 && c.amToc < 2 ? c.amToc : 1;
+  const dau = lech + toc * c.a;
+  const tre = Math.max(0, -dau);
+  const loc: string[] = [];
+  if (Math.abs(toc - 1) > 1e-7) loc.push(`atempo=${toc.toFixed(7)}`);
+  if (tre > 0.0005) loc.push(`adelay=${Math.round((tre / toc) * 1000)}:all=1`);
+  if (c.amLech === undefined && c.amToc === undefined) return { ss: c.a, t: c.b - c.a, loc: '' };
+  return { ss: Math.max(0, dau), t: Math.max(0.05, toc * (c.b - c.a) - tre + 0.05), loc: loc.length ? `${loc.join(',')},` : '' };
+}
+
 export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (!t.clip.length) throw new Error('Không còn đoạn nào để xuất — rãnh video chính đang trống.');
   const args: string[] = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-progress', 'pipe:1', '-nostats'];
@@ -235,7 +255,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   let iSau = iAm0 + t.amPhu.length;
   t.clip.forEach((c, i) => {
     if (!c.tepAm) return;
-    args.push('-ss', s3(c.a), '-t', s3(c.b - c.a), '-i', c.tepAm);
+    const ax = anhXaTiengThay(c);
+    args.push('-ss', s3(ax.ss), '-t', s3(ax.t), '-i', c.tepAm);
     iTach.set(i, iSau);
     iSau += 1;
   });
@@ -317,13 +338,14 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const pAm = buoc.map((x) => ({ tu: x.a - c.a, den: x.b - c.a, v: x.v }));
       if ((iTach.has(i) || c.coAm) && c.amLuong > 0) {
         const vao = iTach.has(i) ? `[${iTach.get(i)}:a]` : `[${i}:a]`;
+        const ax = iTach.has(i) ? anhXaTiengThay(c).loc : '';
         const lech = iTach.has(i) ? 0 : b.tT;
         const ph = pAm.map((p) => ({ ...p, tu: p.tu + lech, den: p.den + lech }));
         if (ph.length === 1 && ph[0].v === 1) {
           const cat = lech > 1e-4 ? `atrim=start=${s3(lech)},asetpts=PTS-STARTPTS,` : '';
-          loc.push(`${vao}aresample=48000,aformat=channel_layouts=stereo,${cat}${tail}`);
+          loc.push(`${vao}aresample=48000,aformat=channel_layouts=stereo,${ax}${cat}${tail}`);
         } else {
-          loc.push(`${vao}aresample=48000,aformat=channel_layouts=stereo[ar${i}]`);
+          loc.push(`${vao}aresample=48000,aformat=channel_layouts=stereo${ax ? `,${ax.slice(0, -1)}` : ''}[ar${i}]`);
           loc.push(`${nhanh(`[ar${i}]`, c.b - c.a, ph, `a${i}`, true, `[aq${i}]`)}${tail}`);
         }
       } else loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(b.dai)}[a${i}]`);

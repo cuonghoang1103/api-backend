@@ -25,8 +25,11 @@ export function datSan(el: HTMLMediaElement, muon: number, tocNen = 1): void {
   el.dataset.bam = '';
 }
 
-/** Phát tệp tiếng đã tách (giọng / nhạc của clip) bám theo giây NGUỒN + tốc độ của video đang xem. */
-export function useTiengTach(url: string | null, video: React.RefObject<HTMLVideoElement>, dangPhat: boolean, t: number, amLuong: number): void {
+/**
+ * Phát tệp tiếng đã tách (giọng / nhạc của clip) bám theo giây NGUỒN + tốc độ của video đang xem. `anh` (tiếng thay — mic
+ * rời đã đồng bộ, I4): giây t của video ⇒ giây `lech + toc·t` của tệp, tốc độ × toc; trước lúc mic bắt đầu ghi thì im.
+ */
+export function useTiengTach(url: string | null, video: React.RefObject<HTMLVideoElement>, dangPhat: boolean, t: number, amLuong: number, anh: { lech: number; toc: number } | null = null): void {
   const a = useRef<HTMLAudioElement | null>(null);
   // "Nghe như bản xuất" bật/tắt ⇒ thẻ được tạo lại đúng chế độ (qua đồ thị WebAudio / thẻ trần như cũ).
   const nghe = useNgheBat();
@@ -41,12 +44,15 @@ export function useTiengTach(url: string | null, video: React.RefObject<HTMLVide
     const v = video.current;
     datAmLuongThe(au, amLuong);
     if (!v) { if (!au.paused) au.pause(); return; }
-    // Video đang đổi tệp / đang tua ⇒ giây của nó chưa đáng tin: đứng chờ.
-    if (!dangPhat || v.seeking || v.readyState < 2) { datSan(au, v.currentTime, v.playbackRate); return; }
-    if (au.paused) { au.playbackRate = v.playbackRate; const dau = v.currentTime + DAN_PHAT * v.playbackRate; if (Math.abs(au.currentTime - dau) > 0.02) au.currentTime = dau; void au.play().catch(() => undefined); }
+    const lech = anh?.lech ?? 0;
+    const toc = anh?.toc ?? 1;
+    const tep = (tv: number) => lech + toc * tv;
+    // Video đang đổi tệp / đang tua ⇒ giây của nó chưa đáng tin: đứng chờ. Mic chưa ghi tới ⇒ im.
+    if (!dangPhat || v.seeking || v.readyState < 2 || tep(v.currentTime + DAN_PHAT * v.playbackRate) < 0) { datSan(au, Math.max(0, tep(v.currentTime)), v.playbackRate * toc); return; }
+    if (au.paused) { au.playbackRate = v.playbackRate * toc; const dau = tep(v.currentTime + DAN_PHAT * v.playbackRate); if (Math.abs(au.currentTime - dau) > 0.02) au.currentTime = dau; void au.play().catch(() => undefined); }
     // Qua đồ thị "nghe như bản xuất": đi trước đúng độ trễ của đồ thị và bám chặt (đây là tiếng chính, phải khớp hình).
-    else { const tre = treDoThi(au); apBam(au, v.currentTime + tre * v.playbackRate, v.playbackRate, 0, tre > 0); }
-  }, [url, dangPhat, t, amLuong, video, nghe]);
+    else { const tre = treDoThi(au); apBam(au, tep(v.currentTime + tre * v.playbackRate), v.playbackRate * toc, 0, tre > 0 || !!anh); }
+  }, [url, dangPhat, t, amLuong, video, nghe, anh?.lech, anh?.toc]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { if (a.current) boThe(a.current); }, []);
 }
 

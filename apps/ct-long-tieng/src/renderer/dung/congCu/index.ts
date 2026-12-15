@@ -6,6 +6,7 @@
  */
 import type { NguCanhTroLy } from '../troLyCongCu';
 import { CONG_CU_BRAND } from './brand';
+import { CONG_CU_DONG_BO } from './dongBo';
 import { CONG_CU_HANG_DEM } from './hangDem';
 import { CONG_CU_KHO } from './kho';
 import { CONG_CU_G1 } from './g1';
@@ -16,6 +17,7 @@ export type XuLyCongCu = (o: Record<string, unknown>, n: NguCanhTroLy) => Promis
 
 export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_BRAND,
+  ...CONG_CU_DONG_BO,
   ...CONG_CU_HANG_DEM,
   ...CONG_CU_KHO,
   ...CONG_CU_G1,

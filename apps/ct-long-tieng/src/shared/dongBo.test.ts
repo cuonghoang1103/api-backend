@@ -184,3 +184,30 @@ describe('dongBo — lệnh dongBoTieng / themGocMay', async () => {
     expect(apDung(d0, { loai: 'themGocMay', nguon: '', muc: 'goc2', lech: 100, thoiLuongMuc: 50 }).loi).toMatch(/Không có đoạn/);
   });
 });
+
+describe('dongBo — bản xuất phát tiếng thay', async () => {
+  const { anhXaTiengThay, dungLenhXuat } = await import('./lenhXuat');
+  const goc = {
+    clip: [{ tep: '/v/phone.mov', a: 10, b: 20, coAm: true, amLuong: 1, vua: { kieu: 'gian' as const }, tepAm: '/v/mic.wav', amLech: -1.5, amToc: 1.0003 }],
+    amPhu: [], rong: 1280, cao: 720, fps: 30, coTieng: true, dsPhu: null, phuDeMem: [], maHoa: 'libx264' as const, chatLuong: '720p' as const, ra: '/v/x.mp4.part',
+  };
+  it('ánh xạ: tua tới lech + toc·a, đọc toc·(b−a), atempo = toc', () => {
+    const ax = anhXaTiengThay(goc.clip[0]);
+    expect(ax.ss).toBeCloseTo(-1.5 + 1.0003 * 10, 6);
+    expect(ax.t).toBeCloseTo(1.0003 * 10 + 0.05, 6);
+    expect(ax.loc).toBe('atempo=1.0003000,');
+    // Mic bắt đầu ghi SAU đầu clip ⇒ tua 0, chèn im bằng adelay.
+    const muon = anhXaTiengThay({ a: 0, b: 10, amLech: -0.25 });
+    expect(muon).toEqual({ ss: 0, t: 9.8, loc: 'adelay=250:all=1,' });
+    // Tiếng tách thường: y như cũ.
+    expect(anhXaTiengThay({ a: 3, b: 5 })).toEqual({ ss: 3, t: 2, loc: '' });
+  });
+  it('lệnh ffmpeg: đầu vào mic đã tua + chuỗi lọc có atempo, tiếng camera không dùng', () => {
+    const a = dungLenhXuat(goc);
+    const i = a.indexOf('/v/mic.wav');
+    expect(a.slice(i - 5, i + 1)).toEqual(['-ss', '8.503', '-t', '10.053', '-i', '/v/mic.wav']);
+    const l = a[a.indexOf('-filter_complex') + 1];
+    expect(l).toContain('[1:a]aresample=48000,aformat=channel_layouts=stereo,atempo=1.0003000,volume=1,apad,atrim=duration=10');
+    expect(l).not.toContain('[0:a]');
+  });
+});

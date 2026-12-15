@@ -30,6 +30,7 @@ import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docGiayPhepKho, docKho, taiMucKho, tepTrongKho } from './khoStudio';
 import { khoVideoVaoThuVien } from './khoVideo';
 import { nhipCuaTep } from './nhip';
+import { dongBoHaiTep } from './dongBoNguon';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
@@ -350,13 +351,13 @@ function dangKyIpc(): void {
     for (const m of them) {
       void tepVideoCua(hang.thuMucKetQua, m, 'vi').then((p) => (p ? layTuLieu(p, () => baoTuLieuNhap()) : null)).catch(() => undefined);
     }
-    return { ok: them.length > 0, them, ...(boQua.length ? { loi: `Bỏ qua ${boQua.length} tệp (chỉ nhận mp4, mov, m4v, webm, mkv): ${boQua.slice(0, 3).join(', ')}` } : {}) };
+    return { ok: them.length > 0, them, ...(boQua.length ? { loi: `Bỏ qua ${boQua.length} tệp (chỉ nhận video mp4, mov, m4v, webm, mkv hoặc tiếng m4a, mp3, wav, aac, flac, ogg, opus): ${boQua.slice(0, 3).join(', ')}` } : {}) };
   };
   xuLy(KENH.nhapChon, async () => {
     const r = await dialog.showOpenDialog(cuaSo!, {
-      title: 'Nhập video tự quay để dựng',
+      title: 'Nhập video tự quay (hoặc tệp tiếng mic rời) để dựng',
       properties: ['openFile', 'multiSelections'],
-      filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv'] }],
+      filters: [{ name: 'Video', extensions: ['mp4', 'mov', 'm4v', 'webm', 'mkv'] }, { name: 'Tiếng (mic rời)', extensions: ['m4a', 'mp3', 'wav', 'aac', 'flac', 'ogg', 'opus'] }],
     });
     if (r.canceled || !r.filePaths.length) return { ok: false, them: [] };
     return ketQuaNhap(r.filePaths.slice(0, 50));
@@ -612,6 +613,21 @@ function dangKyIpc(): void {
     const m = kiemMucId(id);
     const p = m ? duongDanMuc(hang.thuMucKetQua, m) : null;
     if (p) void fsp.stat(path.join(p, THU_MUC_GOI)).then(() => shell.openPath(path.join(p, THU_MUC_GOI))).catch(() => undefined);
+  });
+  xuLy(KENH.dongBoNguon, async (id: unknown, a: unknown, b: unknown) => {
+    // Đồng bộ theo sóng âm (I4): '' = video chính của mục đang dựng; mỗi nguồn là một mục thư viện (video hoặc tệp tiếng).
+    const m = kiemMucId(id);
+    if (!m || typeof a !== 'string' || typeof b !== 'string') return { ok: false, loi: 'Tham số không hợp lệ.' };
+    const tep = async (n: string) => {
+      const muc = n ? kiemMucId(n) : m;
+      return muc ? (await tepVideoCua(hang.thuMucKetQua, muc, 'vi')) ?? (await tepVideoCua(hang.thuMucKetQua, muc, 'viGoc')) : null;
+    };
+    const [pA, pB] = await Promise.all([tep(a), tep(b)]);
+    if (!pA || !pB) return { ok: false, loi: `Không tìm thấy tệp của nguồn ${!pA ? `"${a || 'video chính'}"` : `"${b}"`}.` };
+    if (pA === pB) return { ok: false, loi: 'Hai nguồn là cùng một tệp.' };
+    try {
+      return { ok: true, kq: await dongBoHaiTep(pA, pB) };
+    } catch (e) { return { ok: false, loi: (e as Error).message }; }
   });
   xuLy(KENH.khoVideoVaoThuVien, (id: unknown) => khoVideoVaoThuVien(hang.thuMucKetQua, id));
   xuLy(KENH.khoVaoMuc, async (id: unknown, rel: unknown) => {

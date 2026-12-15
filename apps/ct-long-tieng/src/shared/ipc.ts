@@ -10,6 +10,7 @@ import type { CaiDat } from './caiDat';
 import type { BaiNhac, NgonNgu, Nhip, TrangThaiMayChu } from './hopDong';
 import { chuanHoaNhacNen } from './caiDat';
 import type { DuAn } from './duAn';
+import type { KetQuaKhop } from './dongBo';
 import type { DeXuatDung } from './deXuat';
 import type { HienThi, LoaiChip } from './trangThai';
 import type { NguoiDungThuVien } from './thuVienLoc';
@@ -32,6 +33,9 @@ export interface TrangThaiHangDemIpc {
   ex: { dang: boolean; buoc: string; thuMuc: string | null; sanPham: Array<{ ma: string; ten: string; tep: string[]; loi?: string }>; loi: string | null };
 }
 import type { DoBanXuat } from './soatBanXuat';
+
+/** Kết quả đồng bộ theo sóng âm của một cặp nguồn (main/dongBoNguon.ts). */
+export type KetQuaDongBoNguon = KetQuaKhop & { thoiLuongA: number; thoiLuongB: number; catBot: boolean; msTinh: number };
 
 export const KENH = {
   layTrangThai: 'ctlt:lay-trang-thai',
@@ -134,6 +138,7 @@ export const KENH = {
   goiDangBaiKhung: 'ctlt:goi-dang-bai-khung',
   goiDangBaiGhi: 'ctlt:goi-dang-bai-ghi',
   goiDangBaiMo: 'ctlt:goi-dang-bai-mo',
+  dongBoNguon: 'ctlt:dong-bo-nguon',
   deXuatDoc: 'ctlt:de-xuat-doc',
   deXuatGhi: 'ctlt:de-xuat-ghi',
   nhapDuong: 'ctlt:nhap-duong',
@@ -430,6 +435,8 @@ export interface CtltApi {
   /** Ghi các tệp của gói vào `<mục>/goi-dang-bai/` (tên tệp đơn, không đường dẫn). */
   goiDangBaiGhi(mucId: string, tep: Array<{ ten: string; du: string | Uint8Array }>): Promise<{ ok: boolean; loi?: string; thuMuc?: string; tep?: string[] }>;
   goiDangBaiMo(mucId: string): Promise<void>;
+  /** Đồng bộ theo sóng âm (I4): nguồn `b` khớp giờ theo nguồn `a` ('' = video chính của mục, hoặc mã mục) ⇒ t_b = lech + toc · t_a. */
+  dongBoNguon(mucId: string, a: string, b: string): Promise<{ ok: boolean; loi?: string; kq?: KetQuaDongBoNguon }>;
   /** Bản đề xuất dựng (G1) lưu cạnh dự án: `de-xuat-dung.json`. Ghi `null` = xoá. */
   deXuatDoc(mucId: string): Promise<DeXuatDung | null>;
   deXuatGhi(mucId: string, deXuat: DeXuatDung | null): Promise<KetQuaThaoTac>;

@@ -11,7 +11,7 @@
  *
  * Đọc lười + bộ đệm theo mtime/cỡ của các kho.json. JSON hỏng (đang ghi dở) ⇒ trả lời nhắn, giữ bản đọc được gần nhất.
  */
-import { app } from 'electron';
+import { app, net } from 'electron';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
@@ -150,7 +150,8 @@ export async function taiMucKho(id: unknown): Promise<{ ok: boolean; loi?: strin
     const tam = `${dich}.part`;
     try {
       await fsp.mkdir(path.dirname(dich), { recursive: true });
-      const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(180_000), headers: { 'User-Agent': 'CT-Studio-app' } });
+      // net.fetch (mạng Chromium, theo proxy hệ thống) — fetch của Node trong main Electron 33 báo "fetch failed" (đo 15/12/2026).
+      const r = await net.fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(180_000), headers: { 'User-Agent': 'CT-Studio-app' } });
       if (!r.ok || !r.body) return { ok: false, loi: `Máy chủ nguồn trả ${r.status}.` };
       if (!laUrlTaiVe(r.url)) return { ok: false, loi: 'Nguồn chuyển hướng ra ngoài danh sách cho phép.' };
       const dai = Number(r.headers.get('content-length') ?? 0);
@@ -158,10 +159,13 @@ export async function taiMucKho(id: unknown): Promise<{ ok: boolean; loi?: strin
       const f = await fsp.open(tam, 'w');
       let n = 0;
       try {
-        for await (const k of r.body as unknown as AsyncIterable<Uint8Array>) {
-          n += k.byteLength;
-          if (n > TRAN_TAI) throw new Error('Tệp quá lớn.');
-          await f.write(k);
+        const doc = r.body.getReader();
+        for (;;) {
+          const { done, value } = await doc.read();
+          if (done) break;
+          n += value.byteLength;
+          if (n > TRAN_TAI) { await doc.cancel(); throw new Error('Tệp quá lớn.'); }
+          await f.write(value);
         }
       } finally { await f.close(); }
       if (n === 0) throw new Error('Tệp rỗng.');

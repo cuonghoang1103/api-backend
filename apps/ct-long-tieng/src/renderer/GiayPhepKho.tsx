@@ -27,14 +27,14 @@ export function GiayPhepKho() {
           <small>
             {!kho ? 'Đang đọc kho…'
               : !kho.coKho ? 'Chưa có kho tài nguyên.'
-                : `${kho.muc.length} mục · kho lõi trong app: ${kho.soMucLoi ? `${kho.soMucLoi} mục` : 'không có'} · kho trên máy: ${kho.thuMuc}`}
+                : `${kho.muc.length} mục · kho lõi trong app: ${kho.soMucLoi ? `${kho.soMucLoi} mục` : 'không có'} · kho trên máy: ${kho.thuMuc}.`}
             {' '}Âm thanh, nhạc, font, sticker, LUT đều miễn phí và hợp pháp. Mục cần ghi nguồn (CC-BY…) được tự ghi khi xuất: tệp “— ghi nguồn.txt” cạnh bản xuất và đoạn ghi nguồn trong gói đăng bài.
           </small>
         </div>
         <button className="nut trong nho" onClick={() => void xemVanBan()}>{moVanBan ? 'Ẩn văn bản' : 'Văn bản giấy phép'}</button>
       </div>
       {moVanBan && (
-        <pre className="goi-y" style={{ whiteSpace: 'pre-wrap', maxHeight: 320, overflow: 'auto', margin: 0, fontSize: 'var(--co-11)' }}>
+        <pre className="goi-y" style={{ whiteSpace: 'pre-wrap', maxHeight: 320, overflow: 'auto', margin: 0, padding: '4px 32px 12px', fontSize: 'var(--co-11)' }}>
           {vanBan ?? 'Không tìm thấy GIAY-PHEP.md trong kho.'}
         </pre>
       )}

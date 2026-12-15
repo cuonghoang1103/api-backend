@@ -70,8 +70,9 @@ export function BangMeme({ t, baoToast, chon }: { t: number; baoToast: (m: strin
   const meme = useMemo(() => (kho?.muc ?? []).filter((m) => laMucMeme(m) && dungDuoc(m)), [kho]);
   const nhom = useMemo(() => {
     const dem = new Map<string, number>();
-    for (const m of meme) dem.set(m.nhom, (dem.get(m.nhom) ?? 0) + 1);
-    return [...dem.entries()].sort((a, b) => b[1] - a[1]);
+    const ten = new Map<string, string>();
+    for (const m of meme) { dem.set(m.nhom, (dem.get(m.nhom) ?? 0) + 1); if (m.nhomVi) ten.set(m.nhom, m.nhomVi); }
+    return [...dem.entries()].sort((a, b) => b[1] - a[1]).map(([k, c]) => [k, c, tenNhomMeme(k, ten.get(k))] as const);
   }, [meme]);
   const ds = useMemo(() => {
     const goc = loc === 'yeu-thich' ? meme.filter((m) => yt.ds.has(m.id)) : loc ? meme.filter((m) => m.nhom === loc) : meme;
@@ -121,7 +122,7 @@ export function BangMeme({ t, baoToast, chon }: { t: number; baoToast: (m: strin
       <div className="phan-doan">
         <button aria-pressed={loc === ''} onClick={() => { datLoc(''); datSoHien(MOI_TRANG); }}>Tất cả</button>
         <button aria-pressed={loc === 'yeu-thich'} onClick={() => { datLoc('yeu-thich'); datSoHien(MOI_TRANG); }}>{sao(true)} Yêu thích ({meme.filter((m) => yt.ds.has(m.id)).length})</button>
-        {nhom.map(([k, c]) => <button key={k} aria-pressed={loc === k} onClick={() => { datLoc(k); datSoHien(MOI_TRANG); }} data-goi-y={`${c} âm thanh`}>{tenNhomMeme(k)}</button>)}
+        {nhom.map(([k, c, ten]) => <button key={k} aria-pressed={loc === k} onClick={() => { datLoc(k); datSoHien(MOI_TRANG); }} data-goi-y={`${c} âm thanh`}>{ten}</button>)}
       </div>
       <div className="ds-am-kho" onMouseLeave={dungNghe}>
         {ds.slice(0, soHien).map((m) => (

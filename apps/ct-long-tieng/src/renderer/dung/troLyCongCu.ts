@@ -96,7 +96,7 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       if (o.loai === 'meme') {
         const tm = typeof o.tim === 'string' ? boDau(o.tim) : '';
         return { ketQua: n.kho.filter((m) => laMucMeme(m) && (!tm || timKho(m, tm))).slice(0, 300).map((m) => ({
-          id: m.id, tenVi: m.tenVi, nhom: tenNhomMeme(m.nhom), the: m.the.slice(0, 6), thoiLuong: m.thoiLuong, ...(m.coTep === false ? { canTai: true } : {}),
+          id: m.id, tenVi: m.tenVi, nhom: tenNhomMeme(m.nhom, m.nhomVi), the: m.the.slice(0, 6), thoiLuong: m.thoiLuong, ...(m.coTep === false ? { canTai: true } : {}),
         })) };
       }
       const MAP: Record<string, string[]> = { font: ['font'], nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], lut: ['mau'], 'lop-phu': ['lop-phu'], sticker: ['sticker', 'sticker-dong'], 'chuyen-canh': ['chuyen-canh'], khung: ['khung'], lottie: ['lottie'], 'mo-hinh-3d': ['mo-hinh-3d'] };

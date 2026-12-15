@@ -56,9 +56,9 @@ export const laMucMeme = (m: MucKho): boolean =>
 export const TEN_NHOM_MEME: Record<string, string> = {
   'meme-boom': 'Boom', 'meme-cuoi': 'Tiếng cười', 'meme-ngai': 'Ngại / im lặng', 'meme-ken-buon': 'Kèn buồn', 'meme-gameshow': 'Gameshow',
   'meme-trong': 'Trống', 'meme-airhorn': 'Còi hơi', 'meme-dia-xuoc': 'Đĩa xước', 'meme-hoat-hinh': 'Hoạt hình', 'meme-dam-tat': 'Đấm / tát',
-  'meme-kiem-duyet': 'Kiểm duyệt (bíp)', 'meme-kich-tinh': 'Kịch tính', 'meme-loi-may': 'Lỗi máy', 'meme-dam-dong': 'Đám đông', 'meme-tim-dong-ho': 'Tim / đồng hồ',
+  'meme-mo-bai': 'Mở bài / ding', 'meme-kiem-duyet': 'Kiểm duyệt (bíp)', 'meme-kich-tinh': 'Kịch tính', 'meme-loi-may': 'Lỗi máy', 'meme-dam-dong': 'Đám đông', 'meme-tim-dong-ho': 'Tim / đồng hồ',
 };
-export const tenNhomMeme = (nhom: string): string => TEN_NHOM_MEME[nhom] ?? nhom.replace(/^meme-/, '').replace(/-/g, ' ');
+export const tenNhomMeme = (nhom: string, nhomVi?: string): string => nhomVi || TEN_NHOM_MEME[nhom] || nhom.replace(/^meme-/, '').replace(/-/g, ' ');
 
 const boDau = (x: string): string => x.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
 
@@ -76,7 +76,7 @@ export function chonMucTheoMoTa(ds: MucKho[], tim: string, loai?: MucKho['loai']
     if (!dungDuoc(m)) continue;
     const ten = boDau(`${m.tenVi} ${m.ten}`);
     const the = m.the.map(boDau);
-    const nhom = boDau(`${m.nhom} ${laMucMeme(m) ? tenNhomMeme(m.nhom) : ''}`);
+    const nhom = boDau(`${m.nhom} ${laMucMeme(m) ? tenNhomMeme(m.nhom, m.nhomVi) : ''}`);
     let d = 0;
     for (const t of tu) {
       if (the.some((x) => x === t || x.split(/\s+/).includes(t))) d += 3;

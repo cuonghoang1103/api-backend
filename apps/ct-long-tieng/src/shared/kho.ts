@@ -46,6 +46,8 @@ export interface MucKho {
   coHoatHinh?: boolean;
   /** Khoá vào bảng `nguon` ở gốc kho.json (trang Giấy phép & ghi nguồn). */
   nguonId?: string;
+  /** Tên Việt của nhóm (kho ghi cho nhóm meme-…). */
+  nhomVi?: string;
   /** URL tải THẲNG tệp (miễn phí, không khoá) cho mục không đóng gói — chỉ https + máy chủ trong danh sách trắng. */
   taiVe?: string;
   /** Cỡ tệp chính (byte) theo kho.json. */
@@ -184,6 +186,7 @@ export function locMucKho(raw: unknown): MucKho[] {
       ...(kich && soDuong(kich.w) && soDuong(kich.h) ? { kich: { w: kich.w as number, h: kich.h as number } } : {}),
       ...(typeof m.coHoatHinh === 'boolean' ? { coHoatHinh: m.coHoatHinh } : {}),
       ...(chuoi(m.nguonId) ? { nguonId: chuoi(m.nguonId).slice(0, 80) } : {}),
+      ...(chuoi(m.nhomVi) ? { nhomVi: chuoi(m.nhomVi).slice(0, 80) } : {}),
       ...(laUrlTaiVe(m.taiVe) ? { taiVe: m.taiVe } : {}),
       ...(soDuong(m.kichThuoc) ? { kichThuoc: m.kichThuoc as number } : {}),
     });

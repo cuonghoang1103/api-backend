@@ -16,8 +16,45 @@ exports.default = async function afterPack(ctx) {
   const nen = ctx.electronPlatformName; // darwin | win32 | linux
   const kt = TEN_KIEN_TRUC[ctx.arch];
   if (kt && !(nen === process.platform && kt === process.arch)) await thayFfmpeg(ctx, nen, kt);
+  chepKhoLoi(ctx, nen);
   if (nen === 'darwin' && process.platform === 'darwin') kyAdHoc(ctx);
 };
+
+const thuMucTaiNguyen = (ctx, nen) => (nen === 'darwin'
+  ? path.join(ctx.appOutDir, `${ctx.packager.appInfo.productFilename}.app`, 'Contents', 'Resources')
+  : path.join(ctx.appOutDir, 'resources'));
+
+/**
+ * KHO LÕI CT Studio ⇒ `Resources/kho-loi/` (app đọc ở src/main/khoStudio.ts, gộp với kho ngoài trên máy). Nguồn:
+ * `CTLT_KHO_LOI_NGUON` hoặc `~/Documents/ct-studio-kho/_loi` — bộ lõi do `_cong-cu/dong_goi_loi.py` của kho dựng (chỉ
+ * mục `duocDongGoiVaoApp: true`), NẰM NGOÀI repo (không commit nhị phân). Làm ở đây chứ không bằng `extraResources`:
+ * electron-builder 25 ghép `from` có macro `${env.HOME}` vào thư mục dự án (đo 15/12/2026: "file source doesn't exist
+ * from=<dự án>//Users/…") nên đường tuyệt đối theo máy không khai được trong yml. Chép TRƯỚC bước ký ad-hoc.
+ * Không có bộ lõi (CI) ⇒ bỏ qua, app vẫn chạy với kho ngoài.
+ */
+function chepKhoLoi(ctx, nen) {
+  const nguon = process.env.CTLT_KHO_LOI_NGUON || path.join(require('node:os').homedir(), 'Documents', 'ct-studio-kho', '_loi');
+  if (!fs.existsSync(path.join(nguon, 'kho.json'))) {
+    console.log(`[after-pack] ⚠ không có kho lõi (${nguon}/kho.json) — bản này KHÔNG kèm kho lõi`);
+    return;
+  }
+  const dich = path.join(thuMucTaiNguyen(ctx, nen), 'kho-loi');
+  fs.rmSync(dich, { recursive: true, force: true });
+  let n = 0;
+  let byte = 0;
+  fs.cpSync(nguon, dich, {
+    recursive: true,
+    dereference: true,
+    filter: (p) => {
+      const ten = path.basename(p);
+      if (ten === '.DS_Store' || ten.endsWith('.part') || ten.endsWith('.tmp')) return false;
+      const st = fs.statSync(p);
+      if (st.isFile()) { n += 1; byte += st.size; }
+      return true;
+    },
+  });
+  console.log(`[after-pack] ✓ kho lõi: ${n} tệp, ${(byte / 1048576).toFixed(1)} MB từ ${nguon}`);
+}
 
 /**
  * Chưa có Developer ID ⇒ electron-builder BỎ ký, để lại bundle mang chữ ký "linker-signed" của Electron đã lệch
@@ -35,9 +72,7 @@ async function thayFfmpeg(ctx, nen, kt) {
   const goiFfmpeg = require(path.join(ctx.packager.projectDir, 'node_modules/ffmpeg-static/package.json'));
   const the = goiFfmpeg['ffmpeg-static']['binary-release-tag'];
   const exe = nen === 'win32' ? 'ffmpeg.exe' : 'ffmpeg';
-  const tai = nen === 'darwin'
-    ? path.join(ctx.appOutDir, `${ctx.packager.appInfo.productFilename}.app`, 'Contents', 'Resources')
-    : path.join(ctx.appOutDir, 'resources');
+  const tai = thuMucTaiNguyen(ctx, nen);
   const dich = path.join(tai, 'app.asar.unpacked', 'node_modules', 'ffmpeg-static', exe);
   if (!fs.existsSync(path.dirname(dich))) throw new Error(`[after-pack] không thấy ${path.dirname(dich)}`);
 

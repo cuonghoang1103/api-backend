@@ -17,6 +17,7 @@ import { laDuongKho } from './kho';
 import { khoangDong, type ChuDong, type Em, type HoatHinh, type KhoaHinh, type KieuVao } from './hoatHinh';
 import { DAI_MAU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type DaiMau, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
+import { chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
@@ -107,6 +108,12 @@ export interface LopChu extends LopGoc {
   khoi3d?: number;
   /** Nghiêng phối cảnh quanh trục ngang −1..1 (như chữ nằm trên mặt phẳng). */
   phoiCanh?: number;
+  /** Chữ 3D THẬT (three.js): khối đùn có chất liệu, ánh sáng, chuyển động. */
+  baChieu?: BaChieu;
+  /** Số chạy từ A tới B (nội dung chữ do đây sinh ra theo thời gian). */
+  demSo?: DemSo;
+  /** x là mép trái / phải của chữ thay vì tâm. */
+  neo?: NeoChu;
 }
 
 export interface LopAnh extends LopGoc {
@@ -120,6 +127,10 @@ export interface LopAnh extends LopGoc {
   khoId?: string;
   /** CHỈ lúc xuất (không lưu): ảnh động nhiều khung ⇒ chia khung phủ theo từng khung hình. */
   dong?: boolean;
+  /** Logo 3D THẬT (three.js): đùn khối từ đường viền ảnh PNG / hình SVG. */
+  baChieu?: BaChieu;
+  /** Parallax 2.5D: bản đồ chiều sâu + máy quay ảo. */
+  thiSai?: ThiSai;
 }
 
 export interface LopHinh extends LopGoc {
@@ -410,6 +421,12 @@ export function chuanHoaAmPhu(v: unknown, i: number): AmPhu | null {
   };
 }
 
+/** 3D / đếm số / neo của lớp chữ; lớp đếm số thì `noiDung` luôn là SỐ CUỐI (tên lớp, ô chọn, bản tĩnh đều đúng). */
+function moRongChuLop(o: Record<string, unknown>, dai: number): ReturnType<typeof moRongChu> & { noiDung?: string } {
+  const m = moRongChu(o);
+  return m.demSo ? { ...m, noiDung: chuDemSo(m.demSo, Infinity, dai) } : m;
+}
+
 export function chuanHoaLop(v: unknown, i: number): Lop | null {
   if (typeof v !== 'object' || v === null) return null;
   const o = v as Record<string, unknown>;
@@ -454,10 +471,11 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
         ...(so(o.phatSang, 0, 0, 1) > 0 ? { phatSang: so(o.phatSang, 0, 0, 1) } : {}),
         ...(so(o.khoi3d, 0, 0, 1) > 0 ? { khoi3d: so(o.khoi3d, 0, 0, 1) } : {}),
         ...(so(o.phoiCanh, 0, -1, 1) !== 0 ? { phoiCanh: so(o.phoiCanh, 0, -1, 1) } : {}),
+        ...moRongChuLop(o, goc.ketThuc - goc.batDau),
       };
     case 'anh':
       if (!laTenTaiNguyen(o.tep)) return null;
-      return { ...goc, loai: 'anh', tep: o.tep, tiLe: so(o.tiLe, 1, 0.05, 20), bo: so(o.bo, 0, 0, 500), ...(typeof o.khoId === 'string' && o.khoId ? { khoId: o.khoId.slice(0, 300) } : {}) };
+      return { ...goc, loai: 'anh', tep: o.tep, tiLe: so(o.tiLe, 1, 0.05, 20), bo: so(o.bo, 0, 0, 500), ...(typeof o.khoId === 'string' && o.khoId ? { khoId: o.khoId.slice(0, 300) } : {}), ...moRongAnh(o) };
     case 'hinh':
       return {
         ...goc, loai: 'hinh',

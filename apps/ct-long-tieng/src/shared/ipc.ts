@@ -54,6 +54,7 @@ export const KENH = {
   luuDuAn: 'ctlt:luu-du-an',
   chonAnhLop: 'ctlt:chon-anh-lop',
   docAnhLop: 'ctlt:doc-anh-lop',
+  taoDoSau: 'ctlt:tao-do-sau',
   xuatMo: 'ctlt:xuat-mo',
   xuatKhung: 'ctlt:xuat-khung',
   xuatCanhGL: 'ctlt:xuat-canh-gl',
@@ -272,6 +273,8 @@ export interface CtltApi {
   /** Chọn ảnh/logo bằng hộp thoại ⇒ main chép vào `<mục>/tai-nguyen/`, trả tên + data URL để vẽ. */
   chonAnhLop(mucId: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
   docAnhLop(mucId: string, tep: string): Promise<string | null>;
+  /** Bản đồ chiều sâu của ảnh lớp (parallax 2.5D): `ai` = Depth Anything V2 trên máy (cần gói do-sau), `nhanh` = tách người + dốc dọc. */
+  taoDoSau(mucId: string, tep: string, cach: 'ai' | 'nhanh'): Promise<{ ok: boolean; loi?: string; tep?: string; cach?: 'ai' | 'tach-nguoi' | 'doc' }>;
   xuatMo(mucId: string, c: CauHinhXuat): Promise<{ ok: boolean; loi?: string; phien?: string }>;
   xuatKhung(phien: string, chiSo: number, png: Uint8Array): Promise<KetQuaThaoTac>;
   /** Chuyển cảnh GL: lấy khung hai bên mỗi chỗ nối GL (đúng như vào xfade). */

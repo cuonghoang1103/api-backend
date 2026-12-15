@@ -2291,3 +2291,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `>/dev/null 2>&1` cho cả subshell: `( … & ) >/dev/null 2>&1`.
 - **Ảnh hưởng:** mất một lượt kiểm (06:00); làn sửa tràn vẫn chạy đúng.
 - **Bài học:** tiến trình nền bật từ script có ống ra phải tách HẾT fd của chính subshell, không chỉ của lệnh bên trong.
+
+### 15/12/2026 — app CT Lồng Tiếng trắng trơn sau khi thêm chữ 3D (three.js kéo opentype từ CDN)
+- **Triệu chứng:** build renderer xong, mở app chỉ thấy nền trắng; dòng đầu `dist/renderer/assets/index-*.js` là `import … from "https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm"`.
+- **Nguyên nhân:** `three/examples/jsm/loaders/TTFLoader.js:5` (three r187) import opentype thẳng từ CDN; `apps/ct-long-tieng/src/renderer/dung/baChieu.ts` nhập TTFLoader tĩnh ⇒ vite giữ nguyên URL ngoài ở gói chính, CSP `script-src 'self'` chặn ⇒ module chính không chạy.
+- **Cách sửa:** bỏ TTFLoader, cài `opentype.js` cục bộ và tự chuyển glyph (`src/renderer/dung/fontTtf.ts`, có test dấu tiếng Việt); `ve.ts › choFont` nạp ĐỘNG `import('./baChieu')` chỉ khi dự án có lớp 3D/parallax (commit "chữ / logo 3D thật bằng three.js…").
+- **Ảnh hưởng:** bản build cục bộ của ba agent trắng ~10 phút; chưa commit, chưa phát hành.
+- **Bài học:** thêm thư viện vào renderer có CSP chặt ⇒ sau `build:renderer` grep `https://` trong `dist/renderer/assets` trước khi báo xong; mô-đun nặng/tuỳ chọn thì nạp động để lỗi của nó không làm sập cả app.

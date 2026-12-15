@@ -8,6 +8,12 @@
 import type { CauTg, DuAn, KieuPhuDe, Lop, LopChu, MatNa } from '../../shared/duAn';
 import { khungDong } from './anhDong';
 import { mocTu, tachTu, trangThaiHinh, trangThaiTu } from '../../shared/hoatHinh';
+import { chuDemSo } from '../../shared/baChieu';
+
+/** Mô-đun three.js (chữ/logo 3D, parallax) nạp ĐỘNG khi dự án có lớp cần — hỏng thì lớp vẽ 2D, app vẫn chạy. */
+let m3d: typeof import('./baChieu') | null = null;
+let nap3d: Promise<void> | null = null;
+const can3d = (d: DuAn) => d.lop.some((l) => (l.loai === 'chu' || l.loai === 'anh') && (l.baChieu || (l.loai === 'anh' && l.thiSai)));
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 export type KhoAnh = Map<string, CanvasImageSource & { width: number; height: number }>;
@@ -205,7 +211,9 @@ function veHinhMatNa(c: Ctx, m: MatNa, w: number, h: number): void {
   c.fill();
 }
 
-function veMotLop(c: Ctx, l: Lop, W: number, H: number, anh: KhoAnh, t?: number): void {
+function veMotLop(c: Ctx, l0: Lop, W: number, H: number, anh: KhoAnh, t?: number): void {
+  // Đếm số: nội dung chữ là con số ở đúng giây đang vẽ.
+  const l: Lop = l0.loai === 'chu' && l0.demSo && t !== undefined ? { ...l0, noiDung: chuDemSo(l0.demSo, t - l0.batDau, l0.ketThuc - l0.batDau) } : l0;
   if (l.matNa) {
     // Vẽ lớp ra tấm riêng, khoét bằng mặt nạ (destination-in / -out), rồi dán lại.
     const tam = new OffscreenCanvas(c.canvas.width, c.canvas.height);
@@ -220,6 +228,7 @@ function veMotLop(c: Ctx, l: Lop, W: number, H: number, anh: KhoAnh, t?: number)
     const xoay = st0 ? st0.xoay : l.xoay;
     if (xoay) c2.rotate((xoay * Math.PI) / 180);
     if (st0 && st0.tiLe !== 1) c2.scale(st0.tiLe, st0.tiLe);
+    if (l.loai === 'chu' && l.neo) c2.translate(l.neo === 'trai' ? mw / 2 : -mw / 2, 0);
     veHinhMatNa(c2, l.matNa, mw, mh);
     c2.restore();
     c.save();
@@ -244,7 +253,17 @@ function veMotLop(c: Ctx, l: Lop, W: number, H: number, anh: KhoAnh, t?: number)
     c.globalAlpha = l.doMo;
   }
   if (c.globalAlpha <= 0.001) { c.restore(); return; }
-  if (l.loai === 'chu') {
+  // Neo mép: x của lớp là mép trái / phải của chữ (mẫu motion thẳng mép dù chữ dài ngắn).
+  if (l.loai === 'chu' && l.neo) c.translate(l.neo === 'trai' ? w / 2 : -w / 2, 0);
+  const r3 = (t ?? l.batDau) - l.batDau;
+  if (l.loai === 'chu' && l.baChieu && m3d?.ve3d(c, l, w, h, l.co * s, r3, anh)) {
+    // chữ 3D thật (three.js) đã vẽ
+  } else if (l.loai === 'anh' && l.thiSai && m3d && anh.get(l.thiSai.tep) && anh.get(l.tep)) {
+    if (l.bo > 0) { hcnBo(c, -w / 2, -h / 2, w, h, l.bo * s); c.clip(); }
+    m3d.veThiSai(c, l, w, h, r3, anh);
+  } else if (l.loai === 'anh' && l.baChieu && m3d?.ve3d(c, l, w, h, 0, r3, anh)) {
+    // logo 3D đã vẽ
+  } else if (l.loai === 'chu') {
     const r = (t ?? l.batDau) - l.batDau;
     if (l.phoiCanh) vePhoiCanh(c, l.phoiCanh, w, h, (c2) => veChu(c2, l, w, h, s, r, W, H));
     else veChu(c, l, w, h, s, r, W, H);
@@ -392,4 +411,9 @@ export async function choFont(d: DuAn): Promise<void> {
   for (const l of d.lop) if (l.loai === 'chu') can.add(fontChu(l, 20));
   can.add(`600 20px "${d.phuDe.font}"`);
   await Promise.all([...can].map((f) => document.fonts.load(f, 'Tiếng Việt ạ').catch(() => [])));
+  // Lớp 3D: nạp đường viền chữ (TTF) trước — vẽ là đồng bộ nên không chờ được lúc vẽ.
+  if (can3d(d)) {
+    await (nap3d ??= import('./baChieu').then((m) => { m3d = m; }).catch(() => { nap3d = null; }));
+    await m3d?.chuanBi3d(d).catch(() => undefined);
+  }
 }

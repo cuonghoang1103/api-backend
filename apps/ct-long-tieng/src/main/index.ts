@@ -33,6 +33,7 @@ import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
+import { taoDoSau } from './doSau';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 import { datGoiRenderer, hoiTroLy, huyTroLy, timClaude } from './troLy';
 import { randomUUID } from 'node:crypto';
@@ -351,7 +352,7 @@ function dangKyIpc(): void {
     const r = await dialog.showOpenDialog(cuaSo!, {
       title: 'Chọn logo / ảnh để chèn',
       properties: ['openFile'],
-      filters: [{ name: 'Ảnh', extensions: ['png', 'jpg', 'jpeg', 'webp'] }],
+      filters: [{ name: 'Ảnh', extensions: ['png', 'jpg', 'jpeg', 'webp', 'svg'] }],
     });
     const p = r.filePaths[0];
     if (r.canceled || !p) return { ok: false };
@@ -512,6 +513,10 @@ function dangKyIpc(): void {
   xuLy(KENH.docAnhLop, (id: unknown, tep: unknown) => {
     const m = kiemMucId(id);
     return m ? dung.docAnhLop(hang.thuMucKetQua, m, tep) : null;
+  });
+  xuLy(KENH.taoDoSau, (id: unknown, tep: unknown, cach: unknown) => {
+    const m = kiemMucId(id);
+    return m ? taoDoSau(hang.thuMucKetQua, m, tep, cach) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
   xuLy(KENH.xuatMo, (id: unknown, c: unknown) => {
     const m = kiemMucId(id);

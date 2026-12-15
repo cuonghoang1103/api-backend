@@ -10,6 +10,7 @@
  * Phía main: tính năng gọi `canMoHinh(id)` (không tải) ⇒ thiếu thì trả `{ thieuMoHinh: [id] }` cho renderer hỏi người dùng.
  */
 import type { GoiAi } from './congCu';
+import { MO_HINH_K3 } from './moHinhK3';
 
 export interface TepMoHinh {
   /** Tên tệp trong `models/<id>/` (không chứa `/`). */
@@ -157,6 +158,7 @@ các thư viện kèm theo (OpenSSL, SQLite, zlib, libffi, XZ, Tcl/Tk…) giữ 
 /** Mọi model app biết. Agent khác thêm nhóm của mình bằng MỘT dòng spread ở đây. */
 export const DANH_SACH_MO_HINH: readonly MoHinhAi[] = [
   ...MO_HINH_LOI,
+  ...MO_HINH_K3,
 ];
 
 export const moHinhTheoId = (id: unknown): MoHinhAi | null => (typeof id === 'string' ? DANH_SACH_MO_HINH.find((m) => m.id === id) ?? null : null);

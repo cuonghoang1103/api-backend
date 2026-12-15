@@ -1,0 +1,78 @@
+[
+  {
+    "name": "bam_theo",
+    "description": "Cho một lớp (chữ / sticker / hình — lop = id) ĐI THEO KHUÔN MẶT hoặc MỘT VẬT trong video, kèm CO GIÃN + XOAY: theo = \"mat\" (mặc định; Apple Vision dò mặt, cỡ theo khoảng cách hai mắt, góc theo độ nghiêng đầu) | \"vat\" (bám vật nằm ngay DƯỚI tâm lớp — đặt lớp lên vật trước). Lớp GIỮ khoảng cách ban đầu với mặt / vật (mũi tên đặt cạnh mặt vẫn ở cạnh mặt). Chạy trên máy, miễn phí. Bám suốt thời gian của lớp trên clip chứa nó; sinh keyframe vị trí / tiLe / xoay sửa tay được (datKhoa, xoaKhoa = bỏ bám). coGian: false / xoay: false để chỉ bám vị trí; muot 0..1 (mặc định 0,5) = độ làm mượt chống rung; ganLop: true = chọn mặt gần lớp nhất (video nhiều người). Trả số khoá + độ rung trước / sau (px).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "lop": {
+          "type": "string"
+        },
+        "theo": {
+          "type": "string",
+          "enum": [
+            "mat",
+            "vat"
+          ]
+        },
+        "coGian": {
+          "type": "boolean"
+        },
+        "xoay": {
+          "type": "boolean"
+        },
+        "muot": {
+          "type": "number"
+        },
+        "ganLop": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "lop"
+      ]
+    },
+    "hetGioMs": 300000
+  },
+  {
+    "name": "lam_net",
+    "description": "LÀM NÉT / KHỬ NHIỄU / SIÊU NÉT video, chạy trên máy, miễn phí. clip = id hoặc mảng id (bỏ trống = clip ở giây t / đầu phát; tatCa: true = mọi clip). khuNhieu 0..1 (video quay tối, nhiễu hạt: 0,3 nhẹ · 0,6 vừa · 1 mạnh), lamNet 0..1 (0,4 vừa đủ, 0,8 gắt) — có tác dụng NGAY ở xem_khung và bản xuất. sieuNet: true = dựng bản SIÊU NÉT AI ×2 (Real-ESRGAN, dùng cho nguồn ≤ 1080p bị mềm / độ phân giải thấp; ~0,6 s/khung 720p, 1,4 s/khung 1080p trên Apple Silicon) — chạy nền có tiến độ, người dùng huỷ được, dựng một lần dùng mãi; mặc định ĐỢI xong (cho: false = bắt đầu rồi trả ngay). sieuNet: false = bỏ. Không tham số = xem tình trạng. Thiếu model ⇒ lỗi kèm cách mở hộp hỏi tải.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
+        },
+        "t": {
+          "type": "number"
+        },
+        "tatCa": {
+          "type": "boolean"
+        },
+        "khuNhieu": {
+          "type": "number"
+        },
+        "lamNet": {
+          "type": "number"
+        },
+        "sieuNet": {
+          "type": "boolean"
+        },
+        "cho": {
+          "type": "boolean"
+        }
+      }
+    },
+    "hetGioMs": 1800000
+  }
+]

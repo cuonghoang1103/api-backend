@@ -10,6 +10,7 @@ import type { DinhDangTieng } from '../../shared/xuatTieng';
 import { GoiYTuZoom } from './TuZoomConTro';
 import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi } from '../../shared/chuoi';
 import { duAnMoi, HOA_TRON, tiLeKhung, vungCat, type CauTg, type Clip, type DuAn, type HoaTron, type Lop } from '../../shared/duAn';
+import { MAU_NEN_XOA_PHONG } from '../../shared/netClip';
 import { useAmPhuXemTruoc, useTiengTach } from './amXemTruoc';
 import { NutNgheNhuXuat } from './NutNgheNhuXuat';
 import { heSoKf } from '../../shared/mixer';
@@ -722,7 +723,10 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
   // Người tách ở khung đang dừng (chỉ khi có lớp "sau người" đang hiện) — main chạy Vision trên khung đó.
   const [nguoi, datNguoi] = useState<{ t: number; img: HTMLImageElement } | null>(null);
   const mnTruoc = useMatNa();
-  const coSauNguoi = duAn.lop.some((l) => l.sauNguoi && !l.an && l.batDau <= t && t < l.ketThuc);
+  // K3 — clip đang dừng có XOÁ PHÔNG ⇒ cũng xin người tách ở khung này để xem trước nền mới (trước đây chỉ thấy ở bản xuất).
+  const xoaPhongT = viTriTrongChuoi(duAn.chuoi, t)?.i ?? -1;
+  const kieuXoaPhong = xoaPhongT >= 0 ? duAn.chuoi[xoaPhongT].xoaPhong ?? null : null;
+  const coSauNguoi = !!kieuXoaPhong || duAn.lop.some((l) => l.sauNguoi && !l.an && l.batDau <= t && t < l.ketThuc);
   // Nhớ theo tham chiếu: chuỗi 200 clip (kèm vệt reframe) mà stringify ở MỖI lần vẽ là hàng trăm KB chữ mỗi khung.
   const khoaChuoi = useMemo(() => JSON.stringify([duAn.chuoi, duAn.xuat]), [duAn.chuoi, duAn.xuat]);
   useEffect(() => {
@@ -789,8 +793,22 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
     c.clearRect(0, 0, W, H);
     const tt = trangThaiTai(duAn, t, cauVi, cauGoc);
     // J3 — vật roto "trước" (MatNaXem cắt sẵn từ khung đang hiện) thay người của Vision — chạy được cả lúc đang phát.
-    const ng = mnTruoc.truoc ?? (nguoi && Math.abs(nguoi.t - t) < 0.02 && !dangPhat ? nguoi.img : null);
+    const ngVision = nguoi && Math.abs(nguoi.t - t) < 0.02 && !dangPhat ? nguoi.img : null;
+    const ng = mnTruoc.truoc ?? ngVision;
     if (ng) {
+      // K3 — xoá phông: nền mới (màu của bản xuất / chính khung đó làm mờ) nằm DƯỚI lớp sau-người và người.
+      if (kieuXoaPhong && ngVision) {
+        c.save();
+        const mauNen = MAU_NEN_XOA_PHONG[kieuXoaPhong];
+        if (mauNen) { c.fillStyle = mauNen; c.fillRect(0, 0, W, H); } else if (video.current) {
+          const px = (v: unknown, md: number) => (typeof v === 'number' ? v * dpr : md);
+          // Nới hình ra 2 lần bán kính mờ để mép khung không bị mờ lẫn vào vùng trống (bản xuất kẹp mép).
+          const rm = Math.round(Math.min(W, H) / 30);
+          c.filter = `blur(${rm}px)`;
+          c.drawImage(video.current, px(kieuVideo.left, 0) - 2 * rm, px(kieuVideo.top, 0) - 2 * rm, px(kieuVideo.width, W) + 4 * rm, px(kieuVideo.height, H) + 4 * rm);
+        }
+        c.restore();
+      }
       // Chữ SAU người: vẽ lớp "sau người", dán người (tách bằng Vision ở main) lên, rồi tới các lớp thường.
       veLopPhu(c, duAn, tt, W, H, khoAnh, (l) => !!l.sauNguoi, false);
       c.save();
@@ -809,7 +827,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
       c2.clearRect(0, 0, W, H);
       veLopPhu(c2, duAn, tt, W, H, khoAnh, (l) => l.hoaTron === m && !l.sauNguoi, false);
     }
-  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter, cheHoa, mnTruoc.truoc, mnTruoc.truoc ? mnTruoc.n : 0]);
+  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter, cheHoa, mnTruoc.truoc, mnTruoc.truoc ? mnTruoc.n : 0, kieuXoaPhong]);
 
   // Nền mờ: vẽ khung hình hiện tại phóng đầy + làm mờ (chỉ để hiển thị — không đọc pixel nên không lo "taint").
   useEffect(() => {

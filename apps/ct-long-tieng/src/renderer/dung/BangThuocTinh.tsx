@@ -23,6 +23,7 @@ import type { TuLieu } from '../../shared/ipc';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
 import { BangTocDo } from './BangTocDo';
 import { BangMatNa } from './BangMatNa';
+import { BamTheoLop, NetCuaClip } from './BangHinhAi';
 
 const TEN_LOAI = { chu: 'Chữ', anh: 'Ảnh / logo', hinh: 'Hình', nhan: 'Nhãn dán' } as const;
 const TEN_KHUNG = { goc: 'Tỉ lệ gốc', '16:9': '16:9', '9:16': '9:16 dọc', '1:1': 'Vuông 1:1' } as const;
@@ -289,6 +290,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
         </div>
         <BangTocDo clip={clip} duAn={duAn} t={t} thucHien={thucHien} />
         <BangMatNa duAn={duAn} doiTuong={clip.id} t={t} thucHien={thucHien} />
+        <NetCuaClip clip={clip} duAn={duAn} mucId={banCua('').muc} thucHien={thucHien} />
         <p className="goi-y" style={{ padding: '0 12px' }}>Đổi “từ / đến” là cắt lại khúc dùng của nguồn — các clip sau tự dồn theo, lớp phủ giữ nguyên vị trí.</p>
       </div>
     );
@@ -441,6 +443,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
       <ThuocTinhHinh lop={lop} t={t} thucHien={thucHien} />
       <ThuocTinhMotion lop={lop} mucId={banCua('').muc} thucHien={thucHien} />
       <ChuyenDongLop duAn={duAn} lop={lop} t={t} thucHien={thucHien} mucId={banCua('').muc} />
+      <BamTheoLop lop={lop} duAn={duAn} mucId={banCua('').muc} thucHien={thucHien} />
       <p className="goi-y" style={{ padding: '0 12px' }}>Khung ra tỉ lệ {khung.toFixed(2)} — vị trí tính theo khung ra, nên đổi 16:9 ↔ 9:16 lớp vẫn ở đúng chỗ tương đối.</p>
     </div>
   );

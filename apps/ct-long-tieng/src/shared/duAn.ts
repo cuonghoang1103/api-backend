@@ -25,6 +25,7 @@ import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLotti
 import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
 import { chuanHoaKfAm, chuanHoaMixer, type DiemAm, type Mixer } from './mixer';
 import { chuanHoaTuZoom, type DiemZoom } from './tuZoom';
+import { chuanHoaNet, type NetClip } from './netClip';
 import { chuanHoaDucking, type CauHinhDucking } from './amTuDong';
 import { chuanHoaMulticam, type Multicam } from './multicam';
 import { chuanHoaCauHinhVai, chuanHoaDsKhoi, chuanHoaNhomMuc, donKhoi, type CauHinhVai, type Khoi } from './vai';
@@ -339,6 +340,8 @@ export interface Clip {
   look?: Look;
   /** Vùng mặt nạ + hiệu ứng trong vùng (J3, `shared/matNaClip.ts`): làm mờ mặt / biển số, chỉnh màu trong vùng, roto vật nằm trước chữ. */
   vungMatNa?: VungMatNa[];
+  /** Làm nét / khử nhiễu / siêu nét AI của clip (K3, `shared/netClip.ts`) — lọc ở cỡ nguồn, xem trước = bản xuất. */
+  net?: NetClip;
 }
 
 /** Chuyển cảnh: `xfade:<tên>` (bộ lọc xfade của ffmpeg) hoặc kiểu dựng sẵn whip/zoom/spin/glitch…; dài 0,1–2 s. */
@@ -735,6 +738,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(chuanHoaTheo(o.theo) ? { theo: chuanHoaTheo(o.theo) } : {}),
     ...(chuanHoaTuZoom(o.tuZoom) ? { tuZoom: chuanHoaTuZoom(o.tuZoom)! } : {}),
     ...(chuanHoaVungMatNa(o.vungMatNa) ? { vungMatNa: chuanHoaVungMatNa(o.vungMatNa)! } : {}),
+    ...(chuanHoaNet(o.net) ? { net: chuanHoaNet(o.net)! } : {}),
     ...chuanHoaNhomMuc(o),
   };
 }

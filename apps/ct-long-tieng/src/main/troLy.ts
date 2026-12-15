@@ -115,6 +115,7 @@ export const HUONG_DAN = [
   'MẶT NẠ + ROTO (J3): "làm mờ mặt / che biển số" ⇒ xem_khung để biết toạ độ rồi lam_mo_vung {t, x, y, rong, cao, kieu: "mo" | "o-vuong" | "den"} (tự bám theo vật tới hết clip). "chỉnh riêng một vùng / cắt video phủ theo hình" ⇒ mat_na {hinh: "chu-nhat" | "elip" | "duong", x, y, rong, cao, hieuUng, mem, khoa: [{t, x, y}]}; thêm hình cộng / trừ / giao vào cùng vùng bằng vung + phep.',
   'CHỮ CHẠY SAU MỘT VẬT / tách riêng một vật (không chỉ người): roto {t, diem: [[x, y]]} (SAM 2 trên máy, điểm bấm vào giữa vật) rồi sua_lop {id, sauNguoi: true} cho lớp chữ; roto {dung: "mo"} = làm mờ đúng dáng vật. Roto báo chưa cài / thiếu model ⇒ trang_thai_mo_hinh {hoiTai: ["sam2.1-tiny"]} mở hộp hỏi tải, nói người dùng bấm Tải; tạm dùng mat_na.',
   'MODEL AI TRÊN MÁY (roto, parallax AI, phụ đề tự động, tách giọng/nhạc): công cụ báo thieuMoHinh ⇒ trang_thai_mo_hinh xem cần gì + dung lượng; app KHÔNG tự tải — hoiTai chỉ mở hộp hỏi, tải khi người dùng bấm.',
+  'HÌNH ẢNH AI TRÊN MÁY (miễn phí): xoá nền KHÔNG cần phông xanh = xoa_phong (viền tóc mức kỹ); chữ SAU LƯNG người = sua_lop {id, sauNguoi: true}; chữ / sticker / mũi tên ĐI THEO MẶT (kèm to nhỏ + nghiêng) = đặt lớp cạnh mặt rồi bam_theo {lop, theo: "mat"} — theo vật = bam_theo {lop, theo: "vat"} (bam_vat cũ chỉ bám vị trí); LÀM NÉT / video quay tối nhiễu hạt = lam_net {lamNet, khuNhieu}; nguồn mềm / độ phân giải thấp = lam_net {sieuNet: true} (Real-ESRGAN ×2, chạy nền vài phút — nói trước cho người dùng).',
   'Kết thúc bằng một câu tóm tắt đã làm gì.',
 ].join('\n');
 

@@ -10,6 +10,10 @@
 //   ctlt-tach-nguoi --mat <rộng> <cao>                 mỗi khung một dòng "x y w h" (khuôn mặt lớn nhất, chuẩn 0..1,
 //                                                      gốc trên-trái; không có mặt thì lấy người; không có gì: "-")
 //   ctlt-tach-nguoi --bam <rộng> <cao> <x> <y> <w> <h>  bám một vùng (khung đầu) qua các khung sau — mỗi khung "x y w h c"
+//   ctlt-tach-nguoi --mat-ky <rộng> <cao> [x y]        bám MỘT khuôn mặt (gần điểm x,y chuẩn 0..1 ở khung đầu; bỏ trống = mặt
+//                                                      lớn nhất) rồi theo đúng mặt đó: mỗi khung "x y w h nghiêng quay c d"
+//                                                      (nghiêng = góc đường nối hai mắt, thuận kim đồng hồ dương; quay = yaw;
+//                                                      radian; d = khoảng cách hai mắt / rộng; "-" khi không thấy mặt)
 let cheDoTheo: String? = CommandLine.arguments.count > 1 && CommandLine.arguments[1].hasPrefix("--") ? CommandLine.arguments[1] : nil
 import CoreImage
 import CoreVideo
@@ -52,6 +56,9 @@ if let che = cheDoTheo {
     guard args.count >= 7, let x = Double(args[3]), let y = Double(args[4]), let w = Double(args[5]), let h = Double(args[6]) else { exit(2) }
     bam = VNDetectedObjectObservation(boundingBox: CGRect(x: x, y: 1 - y - h, width: w, height: h))
   }
+  var tamTruoc: CGPoint? = nil
+  var coTruoc: CGFloat = 0.3
+  if che == "--mat-ky", args.count >= 5, let x = Double(args[3]), let y = Double(args[4]) { tamTruoc = CGPoint(x: x, y: 1 - y); coTruoc = 0.5 }
   while true {
     var d = Data(capacity: n)
     while d.count < n { let p = FileHandle.standardInput.readData(ofLength: n - d.count); if p.isEmpty { break }; d.append(p) }
@@ -59,7 +66,41 @@ if let che = cheDoTheo {
     d.copyBytes(to: &buf, count: n)
     guard let pb = taoPb(&buf) else { FileHandle.standardOutput.write("-\n".data(using: .utf8)!); continue }
     var ra = "-\n"
-    if che == "--bam", let truoc = bam {
+    if che == "--mat-ky" {
+      // K3 — bám mặt kèm cỡ + góc nghiêng: chọn mặt GẦN mặt khung trước nhất (không nhảy sang người đi ngang).
+      let mat = VNDetectFaceLandmarksRequest()
+      try? VNImageRequestHandler(cvPixelBuffer: pb, options: [:]).perform([mat])
+      let ds = mat.results ?? []
+      var chon: VNFaceObservation? = nil
+      if let t = tamTruoc {
+        chon = ds.min(by: { hypot($0.boundingBox.midX - t.x, $0.boundingBox.midY - t.y) < hypot($1.boundingBox.midX - t.x, $1.boundingBox.midY - t.y) })
+        // Mặt gần nhất mà xa hơn 1,5 lần cỡ mặt cũ ⇒ coi như mất dấu ở khung này (không nhảy).
+        if let c = chon, hypot(c.boundingBox.midX - t.x, c.boundingBox.midY - t.y) > 1.5 * coTruoc { chon = nil }
+      } else {
+        chon = ds.max(by: { $0.boundingBox.width * $0.boundingBox.height < $1.boundingBox.width * $1.boundingBox.height })
+      }
+      if let f = chon {
+        tamTruoc = CGPoint(x: f.boundingBox.midX, y: f.boundingBox.midY)
+        coTruoc = max(f.boundingBox.width, f.boundingBox.height)
+        let r = f.boundingBox
+        // Góc nghiêng đo từ ĐƯỜNG NỐI HAI MẮT (px ảnh, gốc trên-trái, thuận kim đồng hồ là dương) — `roll` của Vision nhiễu ±5°
+        // và lệch tới 1,5 lần (đo: xoay ảnh 20° ⇒ báo ~30°). Không có điểm mắt thì lùi về roll. d = khoảng cách hai mắt (chuẩn theo rộng).
+        var goc = -(f.roll?.doubleValue ?? 0)
+        var d = 0.0
+        if let lm = f.landmarks, let tr = lm.leftEye, let ph = lm.rightEye, tr.pointCount > 0, ph.pointCount > 0 {
+          let tb = { (v: VNFaceLandmarkRegion2D) -> CGPoint in
+            let ps = v.pointsInImage(imageSize: CGSize(width: W, height: H))
+            return CGPoint(x: ps.map { $0.x }.reduce(0, +) / CGFloat(ps.count), y: ps.map { $0.y }.reduce(0, +) / CGFloat(ps.count))
+          }
+          let a = tb(tr), b = tb(ph)
+          // Vision: gốc dưới-trái ⇒ đổi dấu y. Hai mắt sắp theo x ảnh để góc nằm trong (−90°, 90°).
+          let (p, q) = a.x <= b.x ? (a, b) : (b, a)
+          goc = Double(atan2(-(q.y - p.y), q.x - p.x))
+          d = Double(hypot(q.x - p.x, q.y - p.y)) / Double(W)
+        }
+        ra = String(format: "%.4f %.4f %.4f %.4f %.4f %.4f %.3f %.4f\n", r.minX, 1 - r.maxY, r.width, r.height, goc, f.yaw?.doubleValue ?? 0, f.confidence, d)
+      }
+    } else if che == "--bam", let truoc = bam {
       let r = VNTrackObjectRequest(detectedObjectObservation: truoc)
       r.trackingLevel = .accurate
       if (try? handler.perform([r], on: pb)) != nil, let o = r.results?.first as? VNDetectedObjectObservation {

@@ -256,7 +256,7 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       if (ten === 'xoa_phong') {
         const kieu = o.kieu === null || o.kieu === 'tat' ? null : o.kieu === 'den' || o.kieu === 'trang' || o.kieu === 'xanh' || o.kieu === 'mo' ? o.kieu : 'mo';
         const kq = ids.map((id) => ({ id, ...n.thucHien({ loai: 'suaClip', id, xoaPhong: kieu }, gop) })).map((r) => ({ clip: r.id, ...(r.loi ? { loi: r.loi } : { ok: true }) }));
-        return { ketQua: { xoaPhong: kieu ?? 'tắt', clip: kq, ghiChu: 'Tách người bằng Apple Vision lúc xuất; xem_khung (bản dựng) chưa thể hiện xoá phông.' } };
+        return { ketQua: { xoaPhong: kieu ?? 'tắt', clip: kq, ghiChu: 'Tách người bằng Apple Vision (trên máy, không cần phông xanh). Khung xem trong app thể hiện nền mới khi DỪNG phát; ảnh của xem_khung thì chưa thể hiện xoá phông.' } };
       }
       if (o.khung === '9:16' || o.khung === '1:1' || o.khung === '16:9') n.thucHien({ loai: 'datKhung', khung: o.khung, cachVua: 'cat' }, gop);
       else if (n.duAn.xuat.cachVua !== 'cat') n.thucHien({ loai: 'datKhung', cachVua: 'cat' }, gop);

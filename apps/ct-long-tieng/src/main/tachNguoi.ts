@@ -43,9 +43,13 @@ export function layTachNguoi(): Promise<{ p: string | null; loi: string | null }
   return tim;
 }
 
-/** Cỡ mặt nạ: cạnh ngắn ~384 px (đủ mịn sau khi làm mềm, nhanh gấp ~6 lần khung đầy). */
+/**
+ * Cỡ mặt nạ: cạnh ngắn 720 px + mức `ky` (K3). Đo trên selfie 1050×1080 (164 khung, máy đang tải 12–17): 384 px mức `vua`
+ * 63 ms/khung nhưng tóc thành một khối mờ; 720 px mức `ky` 66 ms/khung và ra TỪNG LỌN TÓC (mô hình `accurate` của Vision
+ * làm việc ở cỡ lớn — cho nó khung 384 px là bỏ phí). Không phóng quá cỡ khung ra.
+ */
 export function coMat(W: number, H: number): { w: number; h: number } {
-  const s = 384 / Math.min(W, H);
+  const s = Math.min(1, 720 / Math.min(W, H));
   const chan = (n: number) => Math.max(16, Math.round(n / 2) * 2);
   return { w: chan(W * s), h: chan(H * s) };
 }
@@ -64,7 +68,7 @@ export async function matNguoiVideo(
   if (!ff) return { ok: false, loi: 'Không có ffmpeg.' };
   const { w, h } = coMat(W, H);
   const giaiMa = spawn(ff, ['-hide_banner', '-nostdin', '-v', 'error', '-i', vao, '-vf', `fps=${fps},scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
-  const vision = spawn(t.p, [String(w), String(h), 'vua'], { stdio: ['pipe', 'pipe', 'pipe'] });
+  const vision = spawn(t.p, [String(w), String(h), 'ky'], { stdio: ['pipe', 'pipe', 'pipe'] });
   const maHoa = spawn(ff, ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', `${w}x${h}`, '-r', String(fps), '-i', '-', '-c:v', 'ffv1', '-pix_fmt', 'gray', ra], { stdio: ['pipe', 'ignore', 'pipe'] });
   for (const p of [giaiMa, vision, maHoa]) dk.giu(p);
   giaiMa.stdout.pipe(vision.stdin);
@@ -101,10 +105,12 @@ export async function matNguoiAnh(bgra: Buffer, w: number, h: number): Promise<B
 /**
  * Theo dõi trên khúc [a, b] (giây nguồn) của tệp: `mat` = khuôn mặt / người lớn nhất (reframe), `bam` = bám một vùng
  * từ khung đầu (chữ/sticker bám vật). Trả mẫu [giây nguồn, khung chuẩn 0..1] — null ở khung không thấy.
+ * `mat-ky` (K3) = bám MỘT khuôn mặt (gần tâm `vung` ở khung đầu; không có `vung` = mặt lớn nhất) kèm `g` = góc nghiêng
+ * (radian, thuận kim đồng hồ dương, đo từ đường nối hai mắt) và `d` = khoảng cách hai mắt / rộng khung (thước đo cỡ mặt).
  */
 export async function theoDoiVung(
-  tep: string, a: number, b: number, cheDo: 'mat' | 'bam', vung?: [number, number, number, number],
-): Promise<{ ok: boolean; loi?: string; mau?: Array<{ t: number; r: [number, number, number, number] | null; c?: number }> }> {
+  tep: string, a: number, b: number, cheDo: 'mat' | 'bam' | 'mat-ky', vung?: [number, number, number, number],
+): Promise<{ ok: boolean; loi?: string; mau?: Array<{ t: number; r: [number, number, number, number] | null; c?: number; g?: number; d?: number }> }> {
   const tg = await layTachNguoi();
   if (!tg.p) return { ok: false, loi: tg.loi ?? 'Không có công cụ Vision.' };
   const ff = await layFfmpeg();
@@ -128,7 +134,9 @@ export async function theoDoiVung(
   const w = Math.max(16, Math.round((rN * s) / 2) * 2);
   const h = Math.max(16, Math.round((cN * s) / 2) * 2);
   const giaiMa = spawn(ff, ['-hide_banner', '-nostdin', '-v', 'error', '-ss', String(Math.max(0, a)), '-t', String(dai), '-i', tep, '-vf', `fps=${fps},scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], { stdio: ['ignore', 'pipe', 'ignore'] });
-  const thamSo = cheDo === 'mat' ? ['--mat', String(w), String(h)] : ['--bam', String(w), String(h), ...(vung ?? [0.4, 0.4, 0.2, 0.2]).map((x) => x.toFixed(4))];
+  const thamSo = cheDo === 'mat' ? ['--mat', String(w), String(h)]
+    : cheDo === 'mat-ky' ? ['--mat-ky', String(w), String(h), ...(vung ? [(vung[0] + vung[2] / 2).toFixed(4), (vung[1] + vung[3] / 2).toFixed(4)] : [])]
+      : ['--bam', String(w), String(h), ...(vung ?? [0.4, 0.4, 0.2, 0.2]).map((x) => x.toFixed(4))];
   const v = spawn(tg.p, thamSo, { stdio: ['pipe', 'pipe', 'ignore'] });
   giaiMa.stdout.pipe(v.stdin);
   v.stdin.on('error', () => undefined);
@@ -140,6 +148,7 @@ export async function theoDoiVung(
     const t = a + i / fps;
     if (d.trim() === '-') return { t, r: null };
     const so = d.trim().split(/\s+/).map(Number);
+    if (cheDo === 'mat-ky') return { t, r: [so[0], so[1], so[2], so[3]] as [number, number, number, number], g: so[4] || 0, c: so[6] ?? 1, ...(so[7] > 0 ? { d: so[7] } : {}) };
     return { t, r: [so[0], so[1], so[2], so[3]] as [number, number, number, number], ...(so.length > 4 ? { c: so[4] } : {}) };
   });
   return { ok: true, mau };

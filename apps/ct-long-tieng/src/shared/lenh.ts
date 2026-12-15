@@ -31,6 +31,7 @@ import { catTheoKhuc, sinhTuZoom } from './tuZoom';
 import { apVeDan, khoaMoi, loiBieuThuc, thoHinhMoi, type ThuocTinhBt } from './lenhHinh';
 import { apLenhAmTuDong, MO_TA_LENH_AM_TU_DONG, type LenhAmTuDong } from './lenhAmTuDong';
 import { apLenhMatNa, MO_TA_LENH_MAT_NA, type LenhMatNa } from './lenhMatNa';
+import { apLenhHinhAi, MO_TA_LENH_HINH_AI, type LenhHinhAi } from './hinhAi';
 import { apChayNguoc, apDongBang, apTocDo, type LenhChayNguoc, type LenhDongBang, type LenhTocDo } from './lenhToc';
 import { apDatNhoe, apHieuUngTai, apVelocity, laChoTachNhip, MO_TA_LENH_CREATOR, type LenhCreator } from './creator';
 import {
@@ -131,7 +132,9 @@ export type Lenh =
   | { loai: 'datXuat'; chatLuong?: ChatLuong; kemPhuDeMem?: boolean }
   | { loai: 'datAnhBia'; bat?: boolean; t?: number }
   // Mặt nạ trên clip / video phủ (J3, shared/lenhMatNa.ts)
-  | LenhMatNa;
+  | LenhMatNa
+  // K3 — AI hình ảnh (shared/hinhAi.ts): datNet (làm nét / khử nhiễu / siêu nét) · datVetBam (vệt bám kèm cỡ + xoay)
+  | LenhHinhAi;
 
 export type LoaiLenh = Lenh['loai'];
 
@@ -210,6 +213,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
   datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
   ...MO_TA_LENH_MAT_NA,
+  ...MO_TA_LENH_HINH_AI,
   ...MO_TA_LENH_CREATOR,
   tocDo: 'SPEED RAMP (đường cong tốc độ kiểu CapCut/Premiere) cho clip id: preset montage | hero | bullet | jump-cut | flash-vao | flash-ra | tang | giam | nhay-vao | nhay-ra | deu (null = bỏ đường cong); HOẶC diem [[u, tốc độ]…] = đường tự chỉnh (u 0..1 = vị trí trong clip theo thứ tự phát, tốc độ 0,1..8; nội suy mượt kiểu bezier), vd chậm giữa clip [[0,1],[0.4,0.3],[0.6,0.3],[1,1]]; toc = tốc độ gốc nhân với đường cong; giuDai true = tự chỉnh toc để clip GIỮ độ dài cũ; tieng giu (giữ cao độ, mặc định) | tat-nhanh (tắt tiếng đoạn quá nhanh/chậm hoặc đổi gắt) | tat; noiSuy true = slow-mo mượt. Chữ/mốc trong clip dời theo nội dung, phần sau dồn theo.',
   dongBang: 'ĐÓNG BĂNG KHUNG (freeze frame): tách clip tại t (giây DỰNG) và chèn đoạn khung đứng dài dai giây (mặc định 1, tối đa 30); zoom true = zoom chậm vào trong lúc đứng hình; chu = chữ chú thích hiện suốt đoạn đứng; tatNhac true = tắt cả nhạc nền trong đoạn đứng (mặc định nhạc vẫn chạy, tiếng clip im). Phần sau lùi dai giây. Sửa khung đã có: {id, dai?, zoom?}.',
@@ -959,6 +963,9 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'datKhoaMatNa':
     case 'xoaMatNa':
       return apLenhMatNa(d, lenh);
+    case 'datNet':
+    case 'datVetBam':
+      return apLenhHinhAi(d, lenh);
     default:
       return { duAn: d, loi: `Lệnh lạ: ${String((lenh as { loai?: unknown }).loai)}` };
   }

@@ -54,6 +54,8 @@ export interface ClipXuat {
   noiSuy?: boolean;
   /** Tự zoom theo con trỏ (I6b): khoá {giây NGUỒN, z, tâm x/y chuẩn 0..1 của KHUNG RA} — chỉ với vua 'gian' / 'cat'. */
   zoom?: Array<{ t: number; z: number; x: number; y: number }>;
+  /** K3 — chuỗi lọc làm nét / khử nhiễu ở CỠ NGUỒN (`locNet` của shared/netClip.ts), áp ngay sau giải mã. */
+  net?: string;
 }
 
 /** Âm thanh phụ (nhạc nền / hiệu ứng từ kho) trộn lên tiếng của bản dựng. */
@@ -417,7 +419,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const raTai = (u: number) => { let o = 0; for (const p of phan) { if (u <= p.tu) break; o += (Math.min(u, p.den) - p.tu) / p.v; } return o; };
       const vua: VuaKhung = c.vua.kieu === 'cat' && c.vua.theo?.length ? { ...c.vua, theo: c.vua.theo.map((p) => ({ ...p, t: raTai(p.t - goc) })) } : c.vua;
       if (c.hdr) loc.push(`[${i}:v]${tuHdr(c.hdr)}[vhdr${i}]`);
-      const vVao = nhanh(c.hdr ? `[vhdr${i}]` : `[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
+      // K3 — làm nét / khử nhiễu ở cỡ nguồn, trước tốc độ + vừa khung (khung màu thật của xem trước đặt cùng chỗ).
+      if (c.net) loc.push(`${c.hdr ? `[vhdr${i}]` : `[${i}:v]`}${c.net}[vnet${i}]`);
+      const vVao = nhanh(c.net ? `[vnet${i}]` : c.hdr ? `[vhdr${i}]` : `[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
       const cham = (c.buoc ?? []).some((x) => x.v < 0.99);
       const hau = [
         ...(c.onDinh ? ['deshake=rx=24:ry=24:edge=mirror'] : []),

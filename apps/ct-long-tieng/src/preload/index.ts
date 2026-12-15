@@ -116,6 +116,7 @@ const api: CtltApi = {
   rotoKhung: (id, r, tu, so) => goi(KENH.rotoKhung, id, r, tu, so),
   rotoXoa: (id, r) => goi(KENH.rotoXoa, id, r),
   bamMatNa: (id, d, ts) => goi(KENH.bamMatNa, id, d, ts),
+  hinhAi: (id, d, viec, ts) => goi(KENH.hinhAi, id, d, viec, ts),
   troLyCo: () => goi(KENH.troLyCo),
   troLyHoi: (c, ph, tiep, m) => goi(KENH.troLyHoi, c, ph, tiep, m),
   troLyHuy: (ph) => goi(KENH.troLyHuy, ph),

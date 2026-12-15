@@ -11,6 +11,7 @@ import type { BaiNhac, NgonNgu, Nhip, TrangThaiMayChu } from './hopDong';
 import { chuanHoaNhacNen } from './caiDat';
 import type { DuAn } from './duAn';
 import type { YeuCauJ7 } from './tepJ7';
+import type { ViecHinhAi } from './hinhAi';
 import type { KetQuaKhop } from './dongBo';
 import type { DeXuatDung } from './deXuat';
 import type { HocTiengAnh } from './songNgu';
@@ -130,6 +131,7 @@ export const KENH = {
   rotoKhung: 'ctlt:roto-khung',
   rotoXoa: 'ctlt:roto-xoa',
   bamMatNa: 'ctlt:bam-mat-na',
+  hinhAi: 'ctlt:hinh-ai',
   troLyCo: 'ctlt:tro-ly-co',
   troLyHoi: 'ctlt:tro-ly-hoi',
   troLyHuy: 'ctlt:tro-ly-huy',
@@ -526,6 +528,8 @@ export interface CtltApi {
   rotoXoa(mucId: string, id: string): Promise<{ ok: boolean }>;
   /** J3 — bám mặt nạ theo vật (Vision): độ dời theo giây NGUỒN, chuẩn khung ra. */
   bamMatNa(mucId: string, duAn: DuAn, thamSo: { clip: string; t: number; x: number; y: number; rong?: number; cao?: number }): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; dx: number; dy: number }> }>;
+  /** K3 — AI hình ảnh trên máy (main/hinhAi.ts): bám mặt / vật kèm cỡ + xoay, siêu nét Real-ESRGAN (dựng / huỷ / xoá / khung mẫu / tình trạng). */
+  hinhAi<K extends keyof ViecHinhAi>(mucId: string, duAn: DuAn, viec: K, thamSo: ViecHinhAi[K]['vao']): Promise<ViecHinhAi[K]['ra']>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */
   khungMau(mucId: string, duAn: DuAn, t: number, cheDo?: 'mau' | 'nguoi'): Promise<{ ok: boolean; loi?: string; url?: string }>;
   /** Màu toàn bài nướng thành LUT 3D bằng chuỗi ffmpeg của bản xuất (shared/nuongMau.ts) — `du` RGBA Float32 N³, null = không có gì để nướng. */

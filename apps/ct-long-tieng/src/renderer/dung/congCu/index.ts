@@ -31,6 +31,7 @@ import { CONG_CU_MOTION } from './motion';
 import { CONG_CU_MAU_LOP } from './mauLop';
 import { CONG_CU_TOC } from './toc';
 import { CONG_CU_CREATOR } from './creator';
+import { CONG_CU_HINH_AI } from './hinhAi';
 import { CONG_CU_MO_HINH } from './moHinh';
 
 export type XuLyCongCu = (o: Record<string, unknown>, n: NguCanhTroLy) => Promise<{ ketQua?: unknown; loi?: string }>;
@@ -62,5 +63,6 @@ export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_MAU_LOP,
   ...CONG_CU_TOC,
   ...CONG_CU_CREATOR,
+  ...CONG_CU_HINH_AI,
   ...CONG_CU_MO_HINH,
 };

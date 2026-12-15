@@ -34,6 +34,8 @@ import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, coDoiToc, daiDung } from '../shared/toc';
 import { chuoiXuatJ7, coRubberband } from './tepJ7';
+import { tepSieuNetCua } from './hinhAi';
+import { locNet } from '../shared/netClip';
 import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, gopXung, laMauMacDinh, locMau, locThemChuyen, locXungTinh } from '../shared/hieuUng';
 import { cuCuaDuAn, khoangNhoe, mocNhipCua } from '../shared/creator';
 import { locLook, lookCoTacDung, type Look } from '../shared/look';
@@ -324,10 +326,14 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
   };
   const clipXuat: ClipXuat[] = [];
   for (const c of chuoi) {
-    const n = tepNguon.get(c.nguon)!;
+    const nGoc = tepNguon.get(c.nguon)!;
+    // K3 — clip có tệp SIÊU NÉT đã dựng (cùng trục thời gian, hình ×2, tiếng chép nguyên) ⇒ đọc tệp đó; chưa dựng thì đọc nguồn.
+    const sn = await tepSieuNetCua(nGoc.tep, c);
+    const n = sn ? { ...nGoc, tep: sn.tep, rong: sn.rong, cao: sn.cao, hdr: null } : nGoc;
+    const netLoc = locNet(c.net, !!sn);
     let tepAm: string | undefined;
     if (c.amNguon) {
-      const t = await ketQuaTach(n.tep);
+      const t = await ketQuaTach(nGoc.tep);
       if (!t) return ('Có clip dùng tiếng đã tách (giọng/nhạc) nhưng chưa tách xong — đợi việc tách hoặc đổi lại “Tiếng gốc”.');
       tepAm = c.amNguon === 'giong' ? t.giong : t.nhac;
     }
@@ -349,6 +355,7 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
       ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),
       ...(c.onDinh ? { onDinh: true } : {}),
       ...(c.noiSuy ? { noiSuy: true } : {}),
+      ...(netLoc ? { net: netLoc } : {}),
       ...zoomRaKhung(c.tuZoom, vuaCua(n.rong, n.cao), n.rong, n.cao),
     });
   }
@@ -753,8 +760,12 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   const W = Math.round((k.rong * s) / 2) * 2;
   const H = Math.round((k.cao * s) / 2) * 2;
   const tl = tiLeKhung(d.xuat.khung, chinh.rong ?? 1920, chinh.cao ?? 1080);
-  const rN = dt.rong ?? 1920;
-  const cN = dt.cao ?? 1080;
+  // K3 — tệp siêu nét đã dựng của clip (cỡ ×2) + lọc làm nét / khử nhiễu ở cỡ nguồn: đọc + đặt y như bản xuất.
+  const sn = await tepSieuNetCua(tep, c);
+  const tepDoc = sn?.tep ?? tep;
+  const netLoc = locNet(c.net, !!sn);
+  const rN = sn?.rong ?? dt.rong ?? 1920;
+  const cN = sn?.cao ?? dt.cao ?? 1080;
   const vua: VuaKhung = Math.abs(rN / cN - tl) < 0.01 ? { kieu: 'gian' } : d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
   const tamR = vua.kieu === 'cat' && !c.tuZoom ? tamTai(c.theo ?? [], vt.tn) : null;
   if (vua.kieu === 'cat' && tamR) {
@@ -765,7 +776,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
     // Người tách khỏi nền ở khung này (PNG trong suốt) — để xem trước chữ SAU người khi dừng.
     const tamRaw = path.join(os.tmpdir(), `ctlt-ng-${process.pid}-${Date.now()}`);
     try {
-      const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tep, '-filter_complex', locVua('[0:v]', vua, W, H, '[ra]', sangRgb('bgra')).join(';'), '-map', '[ra]', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgra', `${tamRaw}.bgra`], 30_000);
+      const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tepDoc, '-filter_complex', [...(netLoc ? [`[0:v]${netLoc}[vnet]`] : []), ...locVua(netLoc ? '[vnet]' : '[0:v]', vua, W, H, '[ra]', sangRgb('bgra'))].join(';'), '-map', '[ra]', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgra', `${tamRaw}.bgra`], 30_000);
       if (r1.ma !== 0) return { ok: false, loi: 'Không trích được khung.' };
       const mk = await matNguoiAnh(await fsp.readFile(`${tamRaw}.bgra`), W, H);
       if (!mk) return { ok: false, loi: 'Không tách được người (chỉ có trên macOS).' };
@@ -792,6 +803,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
     if (g?.them && g.them !== 'xoay' && g.them !== 'nhieu' && Math.abs(T - dauHu[i]) <= x.chuyen!.dai / 2) huTinh.push(...locThemChuyen(g.them, 0, 1, tyLeHu).map((f) => f.replace(/:enable='[^']*'/, '')));
   });
   const loc = [...locVua('[0:v]', vua, W, H, '[v0]', `${zmLoc ? `${zmLoc},` : ''}${huTinh.length ? `${huTinh.join(',')},` : ''}format=yuv420p`)];
+  if (netLoc) { loc[0] = loc[0].replace('[0:v]', '[vnet]'); loc.unshift(`[0:v]${netLoc}[vnet]`); }
   // J6: lớp chỉnh màu của clip ở giây T (cùng khâu với bản xuất), ngay sau khi vừa khung.
   const ml = await khauMauCuaClip(d, [c]);
   if (typeof ml === 'string') return { ok: false, loi: ml };
@@ -813,7 +825,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   loc[loc.length - 1] = loc[loc.length - 1].replace(/\[ra\]$/, '[rx]');
   loc.push(`[rx]${sangRgb('rgb24')}[ra]`);
   const tam = path.join(os.tmpdir(), `ctlt-mau-${process.pid}-${Date.now()}.jpg`);
-  const args = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tep];
+  const args = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tepDoc];
   if (lopPhu) args.push('-ss', '0.5', '-i', lopPhu);
   args.push('-filter_complex', loc.join(';'), '-map', '[ra]', '-frames:v', '1', '-q:v', '3', tam);
   const r = await chayFfmpeg(args, 30_000);

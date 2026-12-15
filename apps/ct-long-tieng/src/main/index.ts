@@ -49,6 +49,7 @@ import { theoDoiVung } from './tachNguoi';
 import { ghiGoiDangBai, khungThumbnail, soatBanXuat, THU_MUC_GOI } from './soatBanXuat';
 import { taoDoSau } from './doSau';
 import { bamMatNa, rotoChay, rotoKhung, rotoXoa } from './roto';
+import { hinhAiIpc } from './hinhAi';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
 import { datApiCuongMini, hoiCuongMini, huyCuongMini, trangThaiCuongMini } from './troLyCuongMini';
@@ -641,6 +642,10 @@ function dangKyIpc(): void {
   xuLy(KENH.bamMatNa, (id: unknown, v: unknown, ts: unknown) => {
     const m = kiemMucId(id);
     return m ? bamMatNa(hang.thuMucKetQua, m, v, ts) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.hinhAi, (id: unknown, v: unknown, viec: unknown, ts: unknown) => {
+    const m = kiemMucId(id);
+    return m ? hinhAiIpc(hang.thuMucKetQua, m, v, viec, ts) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
   xuLy(KENH.nuongMau, (m: unknown) => {
     return nuongMau(chuanHoaMau(m));

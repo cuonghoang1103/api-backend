@@ -35,7 +35,7 @@ export function ThanhViec({ v }: { v: ViecAi }) {
     <div className="viec-ai">
       <div className="hang" style={{ display: 'flex', justifyContent: 'space-between', gap: 6 }}>
         <span>{v.ten}</span>
-        <small className="so">{v.giai === 'loi' ? 'Lỗi' : v.giai === 'xong' ? 'Xong' : v.giai === 'cho' ? 'Đang chờ' : `${Math.round(v.phanTram)}%`}</small>
+        <small className="so">{v.giai === 'loi' ? 'Lỗi' : v.giai === 'dung' ? 'Đã dừng' : v.giai === 'xong' ? 'Xong' : v.giai === 'cho' ? 'Đang chờ' : `${Math.round(v.phanTram)}%`}</small>
       </div>
       {(v.giai === 'chay' || v.giai === 'cho') && <div className="thanh-tien-do"><i style={{ width: `${Math.max(2, v.phanTram)}%` }} /></div>}
       {v.chiTiet && v.giai !== 'loi' && <small className="goi-y">{v.chiTiet}</small>}

@@ -69,7 +69,7 @@ async function chuanBiNguon(o: Record<string, unknown>, n: NguCanhTroLy): Promis
     const viec = (await window.ctlt.congCu()).viec;
     for (const id of [...cho]) {
       const v = viec.find((x) => x.id === `phu-de-${id}`);
-      if (v?.giai === 'loi') { cho.delete(id); hong.set(id, v.loi ?? 'Chép lời lỗi.'); } else if ((v?.giai === 'xong' || !v) && await coLoi(id)) cho.delete(id);
+      if (v?.giai === 'loi') { cho.delete(id); hong.set(id, v.loi ?? 'Chép lời lỗi.'); } else if (v?.giai === 'dung') { cho.delete(id); hong.set(id, v.chiTiet ?? 'Đã dừng.'); } else if ((v?.giai === 'xong' || !v) && await coLoi(id)) cho.delete(id);
     }
   }
   if (cho.size || hong.size || them.length) window.dispatchEvent(new CustomEvent('ctlt-phu-de-doi'));

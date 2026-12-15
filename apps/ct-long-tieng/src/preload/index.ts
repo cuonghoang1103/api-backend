@@ -137,6 +137,11 @@ const api: CtltApi = {
     void goi(KENH.troLyDangMo, true).catch(() => undefined);
     return () => { ipcRenderer.removeListener(KENH.troLyGoi, f); void goi(KENH.troLyDangMo, false).catch(() => undefined); };
   },
+  onBaoDung: (cb) => {
+    const f = (_e: unknown, cau: unknown) => { if (typeof cau === 'string') cb(cau); };
+    ipcRenderer.on(KENH.baoDung, f);
+    return () => { ipcRenderer.removeListener(KENH.baoDung, f); };
+  },
   onMoDung: (cb) => {
     const f = (_e: unknown, id: string) => cb(id);
     ipcRenderer.on(KENH.moDung, f);

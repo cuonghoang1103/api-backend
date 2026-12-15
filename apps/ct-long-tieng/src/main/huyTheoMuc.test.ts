@@ -1,6 +1,7 @@
 import { spawn } from 'node:child_process';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { chayTheoMuc, doiMucCuaSoChinh, huyViecMuc, kiemHuy, theoMuc } from './huyTheoMuc';
+import { cauDung, chayTheoMuc, datBaoDung, datTimTenMuc, doiMucCuaSoChinh, huyViecMuc, kiemHuy, theoMuc } from './huyTheoMuc';
+import { layCauDung, TEN_VIEC_HUY } from '../shared/huyMuc';
 
 const ngu = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** Tiến trình con "việc nặng" giả: chạy 30 s, in nhịp mỗi 20 ms. */
@@ -29,7 +30,7 @@ describe('CHEO — huỷ việc nặng ở main khi đổi dự án', () => {
       void (async () => {
         p = theoMuc(viecNang());
         await ketThuc(p);
-        try { kiemHuy(); } catch (e) { loiGhi = (e as Error).message; }
+        try { kiemHuy(TEN_VIEC_HUY.roto); } catch (e) { loiGhi = (e as Error).message; }
       })();
       return { ok: true };
     });
@@ -40,7 +41,7 @@ describe('CHEO — huỷ việc nặng ở main khi đổi dự án', () => {
     expect(huyViecMuc('A')).toBe(true);
     expect((await dong).tinHieu).toBe('SIGTERM');
     await ngu(10);
-    expect(loiGhi).toMatch(/^Đã dừng vì bạn chuyển khỏi dự án "A" — không lưu kết quả dở\.$/);
+    expect(loiGhi).toBe('Đã dừng Roto AI vì bạn chuyển sang dự án khác — mở lại dự án "A" để chạy lại.');
   });
 
   it('chỉ huỷ việc của mục cũ; việc ngoài ngữ cảnh (hàng đợi đêm) và mục khác không bị đụng; mở lại mục có bộ điều khiển mới', async () => {
@@ -84,4 +85,53 @@ describe('CHEO — huỷ việc nặng ở main khi đổi dự án', () => {
     vi.advanceTimersByTime(1);
     expect(dkA()).toBe(true);
   });
+
+  it('câu báo: tên dự án người dùng thấy (không mucId); chưa huỷ / ngoài ngữ cảnh ⇒ null (lỗi thật giữ câu cũ)', async () => {
+    datTimTenMuc(async (m) => (m === '2026-12-15 CHEO T' ? 'Vlog Đà Lạt' : null));
+    try {
+      let truoc: string | null = 'x';
+      let sau: string | null = null;
+      const xong = chayTheoMuc('2026-12-15 CHEO T', async () => {
+        truoc = cauDung(TEN_VIEC_HUY.bamTheo);
+        await ngu(50);
+        sau = cauDung(TEN_VIEC_HUY.bamTheo);
+      });
+      await ngu(10);
+      huyViecMuc('2026-12-15 CHEO T');
+      await xong;
+      expect(truoc).toBeNull();
+      expect(sau).toBe('Đã dừng Bám theo vì bạn chuyển sang dự án khác — mở lại dự án "Vlog Đà Lạt" để chạy lại.');
+      expect(cauDung(TEN_VIEC_HUY.bamTheo)).toBeNull();
+      expect(() => kiemHuy(TEN_VIEC_HUY.nhip)).not.toThrow();
+      // Không tra được tên ⇒ bỏ ngày khỏi mã mục.
+      datTimTenMuc(null);
+      const r = await chayTheoMuc('2026-12-15 CHEO U', async () => { huyViecMuc('2026-12-15 CHEO U'); return cauDung(TEN_VIEC_HUY.phuDe); });
+      expect(r).toBe('Đã dừng Phụ đề tự động vì bạn chuyển sang dự án khác — mở lại dự án "CHEO U" để chạy lại.');
+    } finally { datTimTenMuc(null); }
+  });
+
+  it('layCauDung tách câu dù bị bọc tiền tố; câu lỗi thường ⇒ null', () => {
+    const c = 'Đã dừng Roto AI vì bạn chuyển sang dự án khác — mở lại dự án "A" để chạy lại.';
+    expect(layCauDung(`Roto lỗi: ${c}`)).toBe(c);
+    expect(layCauDung('SAM 2 lỗi (mã null): killed')).toBeNull();
+    expect(layCauDung(undefined)).toBeNull();
+  });
+
+  it('báo cửa sổ chính MỘT lần cho mỗi việc bị dừng (kiemHuy + catch cùng gọi cauDung)', async () => {
+    const bao: string[] = [];
+    datBaoDung((c) => bao.push(c));
+    try {
+      await chayTheoMuc('2026-12-15 V', async () => {
+        huyViecMuc('2026-12-15 V');
+        try { kiemHuy(TEN_VIEC_HUY.roto); } catch { /* như site */ }
+        cauDung(TEN_VIEC_HUY.roto);
+        cauDung(TEN_VIEC_HUY.nhip);
+      });
+      expect(bao).toEqual([
+        'Đã dừng Roto AI vì bạn chuyển sang dự án khác — mở lại dự án "V" để chạy lại.',
+        'Đã dừng Bắt nhịp vì bạn chuyển sang dự án khác — mở lại dự án "V" để chạy lại.',
+      ]);
+    } finally { datBaoDung(null); }
+  });
 });
+

@@ -15,7 +15,8 @@ export interface ViecAi {
   loai: 'cai' | 'tach' | 'phu-de' | 'do-sau' | 'roto' | 'sieu-net';
   ten: string;
   phanTram: number;
-  giai: 'cho' | 'chay' | 'xong' | 'loi';
+  /** `dung` = dừng vì người dùng chuyển dự án (main/huyTheoMuc) — câu báo trong `chiTiet`, hiện trung tính, không phải lỗi. */
+  giai: 'cho' | 'chay' | 'xong' | 'loi' | 'dung';
   chiTiet?: string;
   loi?: string;
   /** Khoá tệp nguồn (việc tách / phụ đề) để renderer biết việc thuộc tệp nào. */

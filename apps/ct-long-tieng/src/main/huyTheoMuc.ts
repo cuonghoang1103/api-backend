@@ -8,6 +8,7 @@
  * Việc của cửa sổ ẩn (hàng đợi đêm) và lời gọi ngoài ngữ cảnh không bị đụng.
  */
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { cauDungViec } from '../shared/huyMuc';
 
 interface NguCanh { mucId: string; dk: AbortController }
 interface TienTrinh { kill: (s?: NodeJS.Signals) => boolean; once: (ev: 'exit', f: () => void) => unknown; exitCode: number | null; signalCode: NodeJS.Signals | string | null }
@@ -18,11 +19,22 @@ const als = new AsyncLocalStorage<NguCanh>();
 const dangChay = new Map<string, AbortController>();
 const boNgay = (x: string) => x.replace(/^\d{4}-\d{2}-\d{2} /, '');
 
-export const loiDaHuyMuc = (mucId: string): string => `Đã dừng vì bạn chuyển khỏi dự án "${boNgay(mucId)}" — không lưu kết quả dở.`;
+// Tên dự án NGƯỜI DÙNG THẤY (tiêu đề thư viện), tra một lần khi mục có bộ điều khiển mới — câu báo không dùng mucId.
+let timTen: ((mucId: string) => Promise<string | null>) | null = null;
+const tenMuc = new Map<string, string>();
+export function datTimTenMuc(f: ((mucId: string) => Promise<string | null>) | null): void { timTen = f; }
+// Báo cửa sổ chính (toast trung tính) MỘT lần cho mỗi việc bị dừng — giao diện gọi việc đã đóng theo dự án cũ.
+let baoDung: ((cau: string) => void) | null = null;
+const daBao = new WeakMap<AbortController, Set<string>>();
+export function datBaoDung(f: ((cau: string) => void) | null): void { baoDung = f; }
 
 export function chayTheoMuc<R>(mucId: string, fn: () => R): R {
   let dk = dangChay.get(mucId);
-  if (!dk) { dk = new AbortController(); dangChay.set(mucId, dk); }
+  if (!dk) {
+    dk = new AbortController();
+    dangChay.set(mucId, dk);
+    void timTen?.(mucId).then((t) => { if (t) tenMuc.set(mucId, t); }, () => undefined);
+  }
   return als.run({ mucId, dk }, fn);
 }
 
@@ -35,10 +47,24 @@ export function huyViecMuc(mucId: string): boolean {
   return true;
 }
 
-/** Ngữ cảnh hiện tại đã bị huỷ ⇒ ném lỗi (đặt NGAY TRƯỚC bước ghi kết quả cuối). Ngoài ngữ cảnh: không làm gì. */
-export function kiemHuy(): void {
+/**
+ * Ngữ cảnh hiện tại bị huỷ vì người dùng rời dự án ⇒ câu trung tính "Đã dừng <việc> … mở lại dự án "<tên>" để chạy lại."
+ * Không bị huỷ / ngoài ngữ cảnh ⇒ null (lỗi thật, người dùng tự huỷ: giữ câu sẵn có của chỗ gọi).
+ */
+export function cauDung(tenViec: string): string | null {
   const c = als.getStore();
-  if (c?.dk.signal.aborted) throw new Error(loiDaHuyMuc(c.mucId));
+  if (!c?.dk.signal.aborted) return null;
+  const cau = cauDungViec(tenViec, tenMuc.get(c.mucId) ?? boNgay(c.mucId));
+  let s = daBao.get(c.dk);
+  if (!s) { s = new Set(); daBao.set(c.dk, s); }
+  if (!s.has(tenViec)) { s.add(tenViec); try { baoDung?.(cau); } catch { /* cửa sổ đã đóng */ } }
+  return cau;
+}
+
+/** Bị huỷ ⇒ ném câu của `cauDung` (đặt NGAY TRƯỚC bước ghi kết quả cuối). Ngoài ngữ cảnh: không làm gì. */
+export function kiemHuy(tenViec: string): void {
+  const s = cauDung(tenViec);
+  if (s) throw new Error(s);
 }
 
 /** Gắn tiến trình con vào ngữ cảnh hiện tại: mục bị huỷ ⇒ SIGTERM, 3 s sau còn sống ⇒ SIGKILL. */

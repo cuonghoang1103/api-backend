@@ -9,6 +9,7 @@ import path from 'node:path';
 import { NHIP_TAN_SO, phatHienNhip, type KetQuaNhip } from '../shared/nhip';
 import { khoaTepCua, layFfmpeg } from './doVideo';
 import { kiemHuy, theoMuc } from './huyTheoMuc';
+import { TEN_VIEC_HUY } from '../shared/huyMuc';
 import { thuMucTuLieu } from './tuLieu';
 
 const TRAN_GIAY = 1200;
@@ -33,8 +34,8 @@ export async function nhipCuaTep(p: string, goiYBpm?: number | null): Promise<Ke
       new Uint8Array(ab).set(buf.subarray(0, ab.byteLength));
       resolve(new Float32Array(ab));
     });
-  });
-  kiemHuy(); // bị giết giữa chừng ⇒ PCM cụt: không dò nhịp, không ghi bộ đệm sai
+  }).catch((e: unknown) => { kiemHuy(TEN_VIEC_HUY.nhip); throw e; });
+  kiemHuy(TEN_VIEC_HUY.nhip); // bị giết giữa chừng ⇒ PCM cụt: không dò nhịp, không ghi bộ đệm sai
   const kq = phatHienNhip(pcm, goiYBpm);
   await fsp.mkdir(thuMucTuLieu(), { recursive: true });
   await fsp.writeFile(tep, JSON.stringify(kq));

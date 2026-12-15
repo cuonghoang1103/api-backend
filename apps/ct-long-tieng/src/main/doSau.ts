@@ -18,7 +18,8 @@ import path from 'node:path';
 import { laTenTaiNguyen, THU_MUC_TAI_NGUYEN } from '../shared/duAn';
 import { daCai, datViec, hangNangChay, pyVenv } from './congCuAi';
 import { chayFfmpeg } from './doVideo';
-import { kiemHuy, theoMuc } from './huyTheoMuc';
+import { cauDung, kiemHuy, theoMuc } from './huyTheoMuc';
+import { TEN_VIEC_HUY } from '../shared/huyMuc';
 import { canMoHinh, LoiThieuMoHinh, tepMoHinh } from './moHinh';
 import { matNguoiAnh } from './tachNguoi';
 import { duongDanMuc } from './thuVien';
@@ -148,13 +149,14 @@ export async function taoDoSau(goc: string, mucId: string, tep: unknown, cach: u
     await hangNangChay(() => chayPy([src, tam, tepMoHinh(ID_MO_HINH)], (dong) => {
       if (dong === 'CHAY') datViec({ ...v, phanTram: 40, chiTiet: 'Đang ước lượng xa – gần…' });
     }));
-    kiemHuy();
+    kiemHuy(TEN_VIEC_HUY.doSau);
     await fsp.rename(tam, out);
     datViec({ ...v, phanTram: 100, giai: 'xong', chiTiet: 'Đã có bản đồ chiều sâu.' });
     return { ok: true, tep: ten, cach: 'ai' };
   } catch (e) {
     await fsp.rm(tam, { force: true }).catch(() => undefined);
-    if (ai) datViec({ id: `do-sau-${ten}`, loai: 'do-sau', ten: 'Ước lượng chiều sâu ảnh', phanTram: 0, giai: 'loi', loi: (e as Error).message });
-    return { ok: false, loi: (e as Error).message };
+    const dung = cauDung(TEN_VIEC_HUY.doSau);
+    if (ai) datViec({ id: `do-sau-${ten}`, loai: 'do-sau', ten: 'Ước lượng chiều sâu ảnh', phanTram: 0, ...(dung ? { giai: 'dung' as const, chiTiet: dung } : { giai: 'loi' as const, loi: (e as Error).message }) });
+    return { ok: false, loi: dung ?? (e as Error).message };
   }
 }

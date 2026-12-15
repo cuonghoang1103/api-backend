@@ -24,7 +24,7 @@ import { capNhatKhay, taoKhay } from './khay';
 import { docCaiDat, docMa, ghiCaiDat, luuMa, luuMaDuoc, xoaMa } from './kho';
 import { anhNhoCua, thuMucAnhNho } from './doVideo';
 import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
-import { docMocTu, docPhuDe, ghiPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
+import { docMocTu, docPhuDe, ghiPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua, tieuDeMuc } from './thuVien';
 import * as dung from './trinhDung';
 import { nuongMau } from './nuongMau';
 import { chuanHoaMau } from '../shared/duAn';
@@ -55,7 +55,7 @@ import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
 import { datApiCuongMini, hoiCuongMini, huyCuongMini, trangThaiCuongMini } from './troLyCuongMini';
 import { datMcpNgoai, datTrinhDungMo, donMcpNgoai, khoiTaoMcpNgoai, trangThaiMcpNgoai, xuLyCongCuApp } from './mcpNgoai';
 import { kiemGhiDuAn, loiMucNen, viecNenCua } from './khoaMuc';
-import { chayTheoMuc } from './huyTheoMuc';
+import { chayTheoMuc, datBaoDung, datTimTenMuc } from './huyTheoMuc';
 import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
 import { khoiTaoNhacChu } from './nhacChu';
@@ -490,6 +490,9 @@ function dangKyIpc(): void {
     return xoaMoHinh(id, /^home\s*=\s*(.+)$/m.exec(cfg)?.[1]?.trim() ?? null);
   });
   void nhanChoCu(thuMucPy()).catch(() => undefined);
+  // Câu "Đã dừng <việc> … mở lại dự án <tên>" dùng tên thư viện người dùng thấy, không dùng mucId (CHEO).
+  datTimTenMuc((m) => tieuDeMuc(hang.thuMucKetQua, m));
+  datBaoDung((cau) => { if (cuaSo && !cuaSo.isDestroyed()) cuaSo.webContents.send(KENH.baoDung, cau); });
   xuLy(KENH.khoangLang, async (id: unknown, ban: unknown, ds: unknown, ng: unknown, tt: unknown) => {
     const m = kiemMucId(id);
     if (!m || !Array.isArray(ds)) return { ok: false, loi: 'Tham số không hợp lệ.' };

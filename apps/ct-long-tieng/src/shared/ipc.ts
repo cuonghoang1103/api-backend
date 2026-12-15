@@ -145,6 +145,8 @@ export const KENH = {
   troLyDangMo: 'ctlt:tro-ly-dang-mo',
   /** main → renderer: mở trình dựng của một mục (công cụ mo_du_an của Claude Code ngoài app). */
   moDung: 'ctlt:mo-dung',
+  /** main → cửa sổ chính: việc nặng bị dừng vì đổi dự án (câu trung tính, CHEO). */
+  baoDung: 'ctlt:bao-dung',
   mcpNgoaiTrangThai: 'ctlt:mcp-ngoai-trang-thai',
   mcpNgoaiDat: 'ctlt:mcp-ngoai-dat',
   tuDungTrangThai: 'ctlt:tu-dung-trang-thai',
@@ -492,6 +494,7 @@ export interface CtltApi {
   onTroLyGoi(cb: (ten: string, thamSo: unknown) => Promise<{ ketQua?: unknown; loi?: string }>): () => void;
   /** main yêu cầu mở trình dựng của một mục (Claude Code ngoài app gọi mo_du_an). */
   onMoDung(cb: (mucId: string) => void): () => void;
+  onBaoDung(cb: (cau: string) => void): () => void;
   /** "Kết nối Claude Code": lệnh `claude mcp add` + trạng thái cầu cho Claude Code chạy ngoài app. */
   mcpNgoaiTrangThai(): Promise<TrangThaiMcpNgoaiIpc>;
   mcpNgoaiDat(bat: boolean): Promise<TrangThaiMcpNgoaiIpc>;

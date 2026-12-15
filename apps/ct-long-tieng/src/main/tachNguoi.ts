@@ -12,7 +12,8 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { layFfmpeg } from './doVideo';
-import { theoMuc } from './huyTheoMuc';
+import { cauDung, theoMuc } from './huyTheoMuc';
+import { TEN_VIEC_HUY } from '../shared/huyMuc';
 
 const TEN = 'ctlt-tach-nguoi';
 let tim: Promise<{ p: string | null; loi: string | null }> | null = null;
@@ -144,7 +145,7 @@ export async function theoDoiVung(
   let ra = '';
   v.stdout.on('data', (c: Buffer) => { ra += c.toString(); });
   const m = await new Promise<number | null>((res) => { v.on('close', res); v.on('error', () => res(-1)); });
-  if (m !== 0) return { ok: false, loi: 'Vision không chạy được.' };
+  if (m !== 0) return { ok: false, loi: cauDung(TEN_VIEC_HUY.bamTheo) ?? 'Vision không chạy được.' };
   const mau = ra.split('\n').filter(Boolean).map((d, i) => {
     const t = a + i / fps;
     if (d.trim() === '-') return { t, r: null };

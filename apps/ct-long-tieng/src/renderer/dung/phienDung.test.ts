@@ -164,3 +164,19 @@ describe('CHEO — mucId tuỳ chọn trong lời gọi MCP', () => {
     expect(b.ls().hienTai.lop).toHaveLength(1);
   });
 });
+
+describe('CHEO vòng 3 — việc nặng bị dừng vì đổi dự án', () => {
+  it('lời gọi MCP nhận nguyên câu "Đã dừng <việc> …" thay vì câu chung / "mã null"; lỗi thật sau khi đóng vẫn là câu chung', async () => {
+    const cau = 'Đã dừng Bám theo vì bạn chuyển sang dự án khác — mở lại dự án "Mục A" để chạy lại.';
+    const p1 = taoPhien('2026-12-15 A', () => 'Mục A');
+    const r1 = goiTrongPhien(p1, async () => { p1.dong(); return { loi: `Bám theo lỗi: ${cau}` }; });
+    expect((await r1).loi).toBe(cau);
+    const p2 = taoPhien('2026-12-15 A', () => 'Mục A');
+    const r2 = goiTrongPhien(p2, async () => { p2.dong(); return { loi: 'SAM 2 lỗi (mã null)' }; });
+    expect((await r2).loi).toBe(loiDaChuyen('Mục A'));
+    const p3 = taoPhien('2026-12-15 A', () => 'Mục A');
+    const r3 = goiTrongPhien(p3, async () => { p3.dong(); return { ketQua: { khung: '9:16', clip: [{ clip: 'c1', loi: cau }] } }; });
+    expect((await r3).loi).toBe(cau);
+  });
+});
+

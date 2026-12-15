@@ -13,7 +13,8 @@ import { clipTimestamps, locCauBia, vungAm, type DoanWhisper } from '../shared/l
 import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
 import { canMoHinh, LoiThieuMoHinh } from './moHinh';
 import { chayFfmpeg, doTep, layFfmpeg } from './doVideo';
-import { kiemHuy, theoMuc } from './huyTheoMuc';
+import { cauDung, kiemHuy, theoMuc } from './huyTheoMuc';
+import { TEN_VIEC_HUY } from '../shared/huyMuc';
 
 /** Khoảng lặng của tệp `p` (giây nguồn). `nguong` dB (mặc định −35), `toiThieu` giây (mặc định 0,6). */
 export async function khoangLangCua(p: string, nguong = -35, toiThieu = 0.6): Promise<Array<{ a: number; b: number }>> {
@@ -136,7 +137,7 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       const ma = (ketQua.language ?? (ngonNgu === 'auto' ? 'vi' : ngonNgu)).toLowerCase();
       const goc = tepVideo.replace(/\.[^./\\]+$/, '');
       const dich = `${goc}.${ma === 'vi' ? 'vi' : ma}.srt`;
-      kiemHuy();
+      kiemHuy(TEN_VIEC_HUY.phuDe);
       if (fs.existsSync(dich)) await fsp.copyFile(dich, `${dich}.bak`);
       await fsp.writeFile(dich, vietSrt(cau));
       // Mốc từng từ (cắt từ đệm, phụ đề từng từ) — cạnh phụ đề, cùng mã ngôn ngữ.
@@ -144,7 +145,8 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       datViec({ ...v, giai: 'xong', phanTram: 100, chiTiet: `${cau.length} câu (${ma === 'vi' ? 'tiếng Việt' : ma})${loc.bo.length ? `, bỏ ${loc.bo.length} câu bịa ở đoạn im / nhạc` : ''} ⇒ ${path.basename(dich)}` });
       xong();
     } catch (e) {
-      datViec({ ...v, giai: 'loi', loi: (e as Error).message });
+      const dung = cauDung(TEN_VIEC_HUY.phuDe);
+      datViec(dung ? { ...v, giai: 'dung', chiTiet: dung } : { ...v, giai: 'loi', loi: (e as Error).message });
     } finally {
       dangLam.delete(mucId);
       await fsp.rm(tam, { recursive: true, force: true }).catch(() => undefined);

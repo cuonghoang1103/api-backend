@@ -11,6 +11,8 @@
  * Module thuần (không React, không window) để test được bằng vitest.
  */
 
+import { layCauDung } from '../../shared/huyMuc';
+
 export const loiDaChuyen = (ten: string): string => `Bạn đã chuyển sang dự án khác — lệnh cho dự án "${ten.replace(/^\d{4}-\d{2}-\d{2} /, '')}" đã huỷ.`;
 
 export interface PhienDung {
@@ -39,11 +41,24 @@ export async function goiTrongPhien(phien: PhienDung, chay: () => Promise<KetQua
   if (mucLuot && mucLuot !== phien.mucId) return { loi: loiDaChuyen(tenLuot.get(mucLuot) ?? mucLuot) };
   try {
     const r = await chay();
-    return phien.conMo() ? r : { loi: phien.loi() };
+    // Việc nặng ở main bị dừng vì đổi dự án ⇒ trả nguyên câu "Đã dừng <việc> … để chạy lại." (có tên việc) cho MCP,
+    // kể cả khi công cụ gói lỗi vào ketQua (vd reframe_theo_nguoi: lỗi theo từng clip).
+    return phien.conMo() ? r : { loi: timCauDung(r) ?? phien.loi() };
   } catch (e) {
     if (!phien.conMo()) return { loi: phien.loi() };
     throw e;
   }
+}
+
+/** Câu "Đã dừng … để chạy lại." đầu tiên trong kết quả công cụ (duyệt chuỗi lồng nhau, có giới hạn). */
+function timCauDung(x: unknown, sau = 0): string | null {
+  if (typeof x === 'string') return layCauDung(x);
+  if (!x || typeof x !== 'object' || sau > 5) return null;
+  for (const v of Array.isArray(x) ? x.slice(0, 50) : Object.values(x).slice(0, 50)) {
+    const c = timCauDung(v, sau + 1);
+    if (c) return c;
+  }
+  return null;
 }
 
 /**

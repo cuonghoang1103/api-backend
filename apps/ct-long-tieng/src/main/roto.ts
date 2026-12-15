@@ -25,7 +25,8 @@ import { daiDung } from '../shared/toc';
 import type { ViecAi } from '../shared/congCu';
 import { daCai, datViec, hangNangChay, pyVenv } from './congCuAi';
 import { chayFfmpeg, doTep } from './doVideo';
-import { kiemHuy, theoMuc } from './huyTheoMuc';
+import { cauDung, kiemHuy, theoMuc } from './huyTheoMuc';
+import { TEN_VIEC_HUY } from '../shared/huyMuc';
 import { canMoHinh, LoiThieuMoHinh, tepMoHinh } from './moHinh';
 import { theoDoiVung } from './tachNguoi';
 import { duongDanMuc, tepVideoCua } from './thuVien';
@@ -183,7 +184,7 @@ export async function rotoChay(goc: string, mucId: string, v: unknown, thamSo: u
       const co = (await fsp.readdir(raTam)).filter((x) => x.endsWith('.png')).length;
       if (co !== soKhung) throw new Error(`SAM 2 chỉ ra ${co}/${soKhung} khung mặt nạ.`);
       const meta: RotoMeta = { id, a: Math.round(a * 1000) / 1000, fps, n: soKhung, rN: k.rN, cN: k.cN };
-      kiemHuy();
+      kiemHuy(TEN_VIEC_HUY.roto);
       await fsp.mkdir(path.dirname(ra), { recursive: true });
       await fsp.rename(raTam, ra).catch(async () => { await fsp.cp(raTam, ra, { recursive: true }); });
       const doDuoc = {
@@ -195,8 +196,9 @@ export async function rotoChay(goc: string, mucId: string, v: unknown, thamSo: u
       return { ok: true, roto: meta, do: doDuoc };
     });
   } catch (e) {
-    datViec({ ...viec, giai: 'loi', loi: (e as Error).message });
-    return { ok: false, loi: (e as Error).message };
+    const dung = cauDung(TEN_VIEC_HUY.roto);
+    datViec(dung ? { ...viec, giai: 'dung', chiTiet: dung } : { ...viec, giai: 'loi', loi: (e as Error).message });
+    return { ok: false, loi: dung ?? (e as Error).message };
   } finally {
     await fsp.rm(tam, { recursive: true, force: true }).catch(() => undefined);
   }

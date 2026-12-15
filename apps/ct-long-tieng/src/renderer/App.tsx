@@ -60,8 +60,10 @@ export function App() {
     const khiHash = () => { const x = docHash(); datVt(x); if (x.muc) datMucDung(x.muc); };
     // Claude Code ngoài app gọi mo_du_an ⇒ mở trình dựng của mục đó.
     const bo3 = window.ctlt.onMoDung((id) => { datDangPhat(null); location.hash = `#/dung/${encodeURIComponent(id)}`; });
+    // Việc nặng của dự án cũ bị dừng vì đổi dự án (CHEO) ⇒ toast trung tính "Đã dừng … để chạy lại."
+    const bo4 = window.ctlt.onBaoDung((cau) => baoToast(cau));
     window.addEventListener('hashchange', khiHash);
-    return () => { bo1(); bo2(); bo3(); window.removeEventListener('hashchange', khiHash); };
+    return () => { bo1(); bo2(); bo3(); bo4(); window.removeEventListener('hashchange', khiHash); };
   }, []);
 
   // Giao diện: tối là mặc định của bàn dựng; 'he-thong' để @media quyết định.

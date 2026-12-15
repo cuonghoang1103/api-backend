@@ -78,6 +78,22 @@ export function duongDanTep(goc: string, mucId: string, ten: string): string | n
   return p;
 }
 
+/** Tên mục người dùng thấy — cùng luật `tieuDe` của docMuc nhưng không đo tệp (câu báo huỷ việc của huyTheoMuc). */
+export async function tieuDeMuc(goc: string, mucId: string): Promise<string | null> {
+  const thuMuc = duongDanMuc(goc, mucId);
+  if (!thuMuc) return null;
+  let ds: string[];
+  try { ds = await fsp.readdir(thuMuc); } catch { return null; }
+  let ghiChu: GhiChuApp | null = null;
+  try { ghiChu = JSON.parse(await fsp.readFile(path.join(thuMuc, TEP_GHI_CHU), 'utf8')) as GhiChuApp; } catch { /* không có */ }
+  const s = (v: unknown) => (typeof v === 'string' && v.trim() ? v : null);
+  if (s(ghiChu?.tieuDe)) return ghiChu!.tieuDe;
+  const tep = banDoTep(ds, ghiChu?.tep ?? null)['thong-tin'];
+  let tt: Record<string, unknown> = {};
+  if (tep) { try { tt = JSON.parse(await fsp.readFile(path.join(thuMuc, tep), 'utf8')) as Record<string, unknown>; } catch { /* hỏng */ } }
+  return s(tt.tenVideo) ?? s(tt.tieuDe) ?? mucId.replace(/^\d{4}-\d{2}-\d{2} /, '');
+}
+
 const urlMedia = (mucId: string, ten: string) => `ctlt-media://thu-vien/${encodeURIComponent(mucId)}/${encodeURIComponent(ten)}`;
 
 async function docMuc(goc: string, mucId: string): Promise<MucThuVien | null> {

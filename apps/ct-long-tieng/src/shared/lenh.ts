@@ -32,7 +32,7 @@ import { apVeDan, khoaMoi, loiBieuThuc, thoHinhMoi, type ThuocTinhBt } from './l
 import { apLenhAmTuDong, MO_TA_LENH_AM_TU_DONG, type LenhAmTuDong } from './lenhAmTuDong';
 import { apLenhMatNa, MO_TA_LENH_MAT_NA, type LenhMatNa } from './lenhMatNa';
 import { apChayNguoc, apDongBang, apTocDo, type LenhChayNguoc, type LenhDongBang, type LenhTocDo } from './lenhToc';
-import { apDatNhoe, apHieuUngTai, apVelocity, MO_TA_LENH_CREATOR, type LenhCreator } from './creator';
+import { apDatNhoe, apHieuUngTai, apVelocity, laChoTachNhip, MO_TA_LENH_CREATOR, type LenhCreator } from './creator';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
@@ -158,7 +158,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   catTai: 'Tách clip ở giây dựng t thành hai clip (phím S / ⌘B).',
   xoaClip: 'Xoá một clip khỏi rãnh video chính theo id; phần sau dồn lên.',
   suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước), toc 0,1–8 (tốc độ), duongCong deu | tang | giam | montage | hero | bullet | nhay-vao | nhay-ra (speed ramp), chuyen {kieu, dai} = chuyển cảnh VÀO clip (kieu: whip-trai, whip-phai, whip-len, whip-xuong, zoom, blur, spin, glitch, flash, den, mo hoặc xfade:<tên xfade ffmpeg>; null = cắt thẳng), chuyenDong zoom-vao | zoom-ra | lia-trai | lia-phai | lia-len | lia-xuong (Ken Burns; null = tắt), xoaPhong mo | den | trang | xanh (xoá phông sau người, null = tắt), theo [[giây nguồn, cx, cy]…] vệt reframe (thường do công cụ "Tự reframe theo người" đặt; null = bỏ), onDinh true = chống rung (deshake) khi xuất, noiSuy true = slow-mo mượt (nội suy khung, dùng khi toc < 1). Đổi tốc độ làm clip dài/ngắn lại, phần sau dồn theo.',
-  chuyenCanhTatCa: 'Đặt cùng một chuyển cảnh cho MỌI chỗ nối giữa các clip (kieu null = bỏ hết), dai giây (mặc định 0,5).',
+  chuyenCanhTatCa: 'Đặt cùng một chuyển cảnh cho MỌI chỗ nối giữa các clip (kieu null = bỏ hết), dai giây (mặc định 0,5). Chỗ tách theo nhịp của velocity (liền nguồn) được bỏ qua.',
   datMau: 'Màu toàn bài: lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, sang/tuongPhan/baoHoa/nhietDo −1..1, hat (hạt phim) 0..1, toiVien 0..1, lopPhu {tep, ten, cheDo normal|screen|overlay|softlight|multiply|addition|lighten|darken, doMo} hoặc null; banhXe {toi, trung, sang: [r,g,b] −1..1} (bánh xe màu: vd vùng tối ngả lam [−0.2,0,0.3], vùng sáng ấm [0.2,0.05,−0.2]); duongCong [[vào, ra]…] 0..1 (curves kênh tổng, vd chữ S [[0,0],[0.25,0.18],[0.75,0.84],[1,1]]); hsl {do|vang|xanh-la|lam|xanh-duong|tim: {sac −180..180, bao −1..1, sang −1..1}}; lamMin 0..1 (làm mịn da).',
   datHieuUngNhip: 'Hiệu ứng trên mốc nhịp: theo beat | downbeat; punch (zoom giật), rung, chop (chớp sáng), rgb (tách màu) — mỗi cái 0..1, 0 = tắt; nhoe 0..1 = motion blur (trộn khung), nhoeTatCa true = nhoè cả bài. Cần có mốc nhịp (Bắt nhịp nhạc nền trước).',
   apLook: `LOOK điện ảnh 1 chạm (LUT + hạt phim + halation/bloom + tối viền + quang sai + khung đen): preset ${Object.keys(PRESET_LOOK).join(' | ')} (null hoặc "khong" = bỏ look), cuongDo 0..1 (mặc định 1). clip = id clip ⇒ chỉ clip đó (ghi đè look dự án; preset null ⇒ clip về theo look dự án, "khong" ⇒ clip cố ý không look); thiếu clip ⇒ cả dự án. Sau khi áp vẫn chỉnh từng thông số bằng datLook.`,
@@ -904,7 +904,8 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       if (d.chuoi.length < 2) return { duAn: d, loi: 'Cần ít nhất hai clip mới có chỗ nối.' };
       const ch = lenh.kieu ? chuanHoaChuyen({ kieu: lenh.kieu, dai: so(lenh.dai) ? lenh.dai : 0.5 }) : null;
       if (lenh.kieu && !ch) return { duAn: d, loi: 'Kiểu chuyển cảnh không hợp lệ.' };
-      return { duAn: { ...d, chuoi: d.chuoi.map((c, i) => { if (i === 0) return c; const z = { ...c }; if (ch) z.chuyen = ch; else delete z.chuyen; return z; }) } };
+      // K2 — chỗ tách theo nhịp của velocity (liền nguồn) không phải chỗ cắt nhìn thấy được ⇒ không đặt chuyển cảnh lên đó.
+      return { duAn: { ...d, chuoi: d.chuoi.map((c, i) => { if (i === 0) return c; const z = { ...c }; if (ch && !laChoTachNhip(d.chuoi[i - 1], c)) z.chuyen = ch; else delete z.chuyen; return z; }) } };
     }
     case 'datMau':
       return { duAn: chuanHoaDuAn({ ...d, mau: { ...d.mau, ...thayDoiCua(lenh) } }) };

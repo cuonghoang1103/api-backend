@@ -91,6 +91,11 @@ export function mocVelocity(danhDau: DanhDau[], theo: 'downbeat' | 'beat', moi?:
   return ds.filter((_, i) => i % k === 0);
 }
 
+/** Chỗ nối giữa `truoc` và `c` có phải chỗ TÁCH THEO NHỊP của velocity không: liền nguồn và cả hai khúc đều mang đường cong tự chỉnh. */
+export function laChoTachNhip(truoc: Clip, c: Clip): boolean {
+  return !!truoc.diemToc && !!c.diemToc && !truoc.dongBang && !c.dongBang && truoc.nguon === c.nguon && Math.abs(dauPhat(c) - cuoiPhat(truoc)) <= 0.05;
+}
+
 export function apVelocity(d0: DuAn, L: LenhVelocity, apDung: ApDung): KQ {
   const muc = MUC_VELOCITY[L.manh && L.manh in MUC_VELOCITY ? L.manh : 'vua'];
   // Không chỉ định: phách mạnh; nhạc chậm (hai phách mạnh cách nhau > 2,4 s) thì theo từng nhịp cho đủ dày.

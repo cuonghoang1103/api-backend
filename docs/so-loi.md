@@ -2760,6 +2760,20 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** ~2 phút trên app thử của agent khác (không phải app của user); không lệnh nào chạy khi app đó đang ở mục của họ; số đo của K2 trong khoảng đó bỏ hết, đo lại từ đầu.
 - **Bài học:** "cổng trả lời" không có nghĩa "cổng của mình" — kiểm PID nghe cổng và đọc log khởi động trước lệnh CDP đầu tiên.
 
+### 15/12/2026 — CT Lồng Tiếng (K2): xuất lỗi "Filter settb:default has an unconnected output" khi chỉ vài chỗ nối dùng chuyển cảnh GL
+- **Triệu chứng:** dự án 9 clip, chuyển cảnh `gl:CrossZoom` ở 2 chỗ nối ⇒ bấm xuất báo `ffmpeg lỗi khi lấy khung chuyển cảnh: Filter settb:default has an unconnected output`, không ra tệp.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts` (`dungLenhXuat`, nhánh `layCanh`) dựng luồng hình cho MỌI clip nhưng chỉ nối `[v<i>]` của clip kề chỗ nối GL; clip còn lại bỏ lửng đầu ra. Có sẵn từ khi có chuyển cảnh GL, chỉ lộ khi số clip > số clip kề chỗ nối GL — velocity tách clip theo nhịp làm việc đó thành thường gặp.
+- **Cách sửa:** ở chế độ lấy khung, bỏ qua clip không kề chỗ nối GL (`canhDung`) — khỏi dựng, khỏi giải mã thừa; có test trong `creator.test.ts`. Commit K2 (đợt 2).
+- **Ảnh hưởng:** mọi dự án ≥ 3 clip mà không phải chỗ nối nào cũng dùng chuyển cảnh GL (cả bản đã phát hành có GL). Đo lại: xuất 872 khung, 2 chỗ nối GL vẽ đúng.
+- **Bài học:** test chỉ có đúng 2 clip thì mọi clip đều "kề chỗ nối" — nhánh dựng lệnh ffmpeg phải có ca thử với clip đứng ngoài cuộc; đầu ra bỏ lửng trong `filter_complex` là lỗi cứng chứ không phải cảnh báo.
+
+### 15/12/2026 — CT Lồng Tiếng (K2): lượt AI thật đặt whip lên MỌI chỗ tách theo nhịp sau velocity
+- **Triệu chứng:** câu "làm velocity edit theo nhạc… thêm whip transition giữa các clip" (haiku): 3 clip thành 9 khúc và có 8 chuyển cảnh whip — cả ở chỗ tách theo phách (cùng một cảnh quay liền mạch), hình trượt ngang giữa cảnh.
+- **Nguyên nhân:** model gọi `velocity_theo_nhac` rồi `chuyen_canh {tatCa}`; `apps/ct-long-tieng/src/shared/lenh.ts` (`chuyenCanhTatCa`) coi mọi ranh giới clip là chỗ nối, kể cả ranh giới do velocity vừa tách.
+- **Cách sửa:** `laChoTachNhip` (creator.ts): hai khúc liền nguồn cùng mang đường cong tự chỉnh ⇒ `chuyenCanhTatCa` bỏ qua; velocity chạy lại cũng gỡ chuyển cảnh ở chỗ đó; hướng dẫn trợ lý: gửi `chuyen` ngay trong `velocity_theo_nhac`. Commit K2 (đợt 2).
+- **Ảnh hưởng:** chỉ bản K2 vài giờ chưa phát hành. Chạy lại cùng câu: 9 khúc, whip đúng 2 chỗ nối thật, một bước hoàn tác về 3 clip.
+- **Bài học:** công cụ của mình đúng chưa đủ — phải chạy lượt AI thật, vì model sẽ ghép nó với công cụ cũ theo cách mình không gọi tay; bất biến ("chỗ tách theo nhịp không phải chỗ nối") đặt ở lớp lệnh, không ở lời dặn.
+
 ### 15/12/2026 — CT Lồng Tiếng (CHEO): đổi dự án khi còn việc dở — sửa đổi mất, công cụ báo xong mà không áp, xuất nhầm dự án
 - **Triệu chứng:** (tái hiện trên app dev, mục thử CHEO A/B) sửa A rồi đổi sang B trong < 0,7 s ⇒ A không được lưu; `cat_khoang_lang` trên A, đổi sang B giữa chừng ⇒ trả "Đã cắt 4 chỗ" mà A lẫn B nguyên; `mo_xuat` (WAV) của A, đổi sang B ⇒ tệp `noi [âm thanh].wav` xuất ra trong thư mục B. Sự cố K2/K5 (hai dự án đè chéo) khớp với hai agent cùng lái MỘT app qua CDP: mọi lời gọi MCP đi vào dự án ĐANG mở, không gắn mục.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/TrinhDung.tsx` (remount theo `key={mucDung}`): cleanup tự lưu chỉ `clearTimeout` (bỏ sửa đổi chưa lưu); công cụ giữ ngữ cảnh `n` của trình dựng đã đóng nên `thucHien` áp vào lịch sử chết; sự kiện `ctlt-mo-xuat` (`troLyCongCu.ts › mo_xuat`, `congCu/g1.ts › hook_ab`) phát cho cả cửa sổ nên trình dựng mở sau nhận; lượt Trợ lý trong app (`TroLyAi.tsx`) không gắn mục nên lời gọi sau khi đổi dự án sửa dự án mới. Main `trinhDung.ts › luuDuAn` ghi chung một `<đích>.tam` ⇒ hai lần lưu chồng nhau ENOENT.

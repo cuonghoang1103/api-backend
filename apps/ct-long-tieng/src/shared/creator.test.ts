@@ -6,7 +6,7 @@ import { buocToc, daiDung, nguonTai, tocTai } from './toc';
 import { diemVelocity, khoangNhoe, mocVelocity } from './creator';
 import { gopXung, locNhip, locNhoe, locXung, locXungTinh, soKhungNhoe, xungTai } from './hieuUng';
 import { timChoSfx } from './amTuDong';
-import { gopBuocNgan, NGAN_BUOC } from './lenhXuat';
+import { dungLenhXuat, gopBuocNgan, NGAN_BUOC } from './lenhXuat';
 
 /** Hai clip (20 s + 13 s) và nhạc 120 BPM: nhịp mỗi 0,5 s, phách mạnh mỗi 2 s. */
 function duAnNhac(): DuAn {
@@ -64,6 +64,8 @@ describe('K2 — velocity theo nhịp', () => {
     const lai = apDung(d, { loai: 'velocityNhip', manh: 'manh', chuyen: 'zoom' }).duAn;
     expect(lai.chuoi).toHaveLength(d.chuoi.length);
     expect(lai.chuoi.filter((c) => c.chuyen).map((c) => c.id)).toEqual(['c2']); // chỗ tách theo nhịp không thành chỗ nối
+    // "Chuyển cảnh mọi chỗ nối" gọi sau velocity cũng bỏ qua chỗ tách theo nhịp.
+    expect(apDung(lai, { loai: 'chuyenCanhTatCa', kieu: 'whip-trai' }).duAn.chuoi.filter((c) => c.chuyen).map((c) => c.id)).toEqual(['c2']);
   });
 
   it('chưa có mốc nhịp ⇒ báo lỗi rõ', () => {
@@ -146,5 +148,15 @@ describe('K2 — bản xuất với bước tốc độ ngắn', () => {
     expect(ra(g)).toBeCloseTo(ra(ph), 6);
     expect(g[0].tu).toBe(ph[0].tu);
     expect(g[g.length - 1].den).toBe(ph[ph.length - 1].den);
+  });
+  it('lấy khung chuyển cảnh GL: clip không kề chỗ nối GL không được dựng (đầu ra bỏ lửng ⇒ ffmpeg từ chối)', () => {
+    const k = { tep: '/v/a.mp4', a: 0, b: 4, coAm: false, amLuong: 1, vua: { kieu: 'gian' as const }, thoiLuongNguon: 60 };
+    const clip = [k, { ...k, a: 4, b: 8 }, { ...k, a: 10, b: 14 }, { ...k, a: 20, b: 24, chuyen: { kieu: 'gl:CrossZoom', dai: 0.4 } }];
+    const args = dungLenhXuat({ clip, amPhu: [], rong: 1280, cao: 720, fps: 30, coTieng: false, dsPhu: null, phuDeMem: [], maHoa: 'libx264', chatLuong: '720p', ra: '', layCanh: [{ i: 3, raA: '/t/a%04d.png', raB: '/t/b%04d.png' }] } as never);
+    const l = args[args.indexOf('-filter_complex') + 1];
+    expect(l).toContain('[v2]null[cv2_0]');
+    expect(l).toContain('[v3]null[cv3_0]');
+    expect(l).not.toContain('[v0]');
+    expect(l).not.toContain('[v1]');
   });
 });

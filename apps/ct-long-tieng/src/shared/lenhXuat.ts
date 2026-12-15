@@ -398,7 +398,10 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     loc.push(`${ph.map((_, k) => `[${la}p${k}]`).join('')}concat=n=${ph.length}:v=${laAm ? 0 : 1}:a=${laAm ? 1 : 0}${ra}`);
     return ra;
   };
+  // Lấy khung cho chuyển cảnh GL: chỉ dựng clip kề một chỗ nối GL — clip khác để đầu ra bỏ lửng thì ffmpeg từ chối cả lệnh.
+  const canhDung = t.layCanh ? new Set(t.layCanh.flatMap((x) => (x.i > 0 && x.i < t.clip.length && bt[x.i].d > 0 ? [x.i - 1, x.i] : []))) : null;
   t.clip.forEach((c, i) => {
+    if (canhDung && !canhDung.has(i)) return;
     const b = bt[i];
     const buoc = c.buoc?.length ? c.buoc : [{ a: c.a, b: c.b, v: 1 }];
     const goc = c.a - b.tT; // giây nguồn ứng với giây 0 của đầu vào

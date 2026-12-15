@@ -85,7 +85,7 @@ function HopSoat({ mucId, tepDau, tua, baoToast, dong }: { mucId: string; tepDau
   const soLoi = ds.filter((x) => x.muc === 'loi').length;
   const suaDuoc = ds.filter((x) => x.sua.length).length;
   return (
-    <div className="nen-hop" onMouseDown={(e) => { if (e.target === e.currentTarget && !dang) dong(); }}>
+    <div className="nen-hop" style={{ zIndex: 71 }} onMouseDown={(e) => { if (e.target === e.currentTarget && !dang) dong(); }}>
       <div className="hop" style={{ width: 'min(640px, calc(100vw - 40px))' }} role="dialog" aria-label="Soát trước khi giao">
         <div className="bang-dau">
           <h2>Soát trước khi giao</h2>
@@ -185,7 +185,7 @@ function HopGoi({ mucId, baoToast, dong }: { mucId: string; baoToast: (m: string
     else baoToast('Đã ghi gói đăng bài.');
   };
   return (
-    <div className="nen-hop" onMouseDown={(e) => { if (e.target === e.currentTarget && !dang) dong(); }}>
+    <div className="nen-hop" style={{ zIndex: 71 }} onMouseDown={(e) => { if (e.target === e.currentTarget && !dang) dong(); }}>
       <div className="hop" style={{ width: 'min(720px, calc(100vw - 40px))' }} role="dialog" aria-label="Gói đăng bài">
         <div className="bang-dau">
           <h2>Gói đăng bài</h2>

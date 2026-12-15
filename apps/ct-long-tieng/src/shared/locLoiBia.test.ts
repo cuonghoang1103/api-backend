@@ -32,6 +32,11 @@ describe('VAD năng lượng — vùng có tiếng', () => {
     expect(vung[1].a).toBeLessThan(9.2);
     expect(vung[2].b).toBeCloseTo(20, 0);
     expect(clipTimestamps(vung).split(',')).toHaveLength(6);
+    const { ler } = vungAm(rmsKhung(tao([[5, 'noi'], [4, 'im'], [6, 'nhac'], [5, 'noi']]), SR));
+    expect(ler).toHaveLength(20);
+    expect(Math.min(...ler.slice(0, 4))).toBeGreaterThan(0.3);
+    expect(ler[6]).toBe(-1);
+    expect(Math.max(...ler.slice(10, 14))).toBeLessThan(0.1);
   });
   it('im ngắn (< 1,5 s, ngắt hơi) không cắt vùng; toàn im ⇒ không vùng nào; to đều cả tệp ⇒ một vùng nhạc', () => {
     expect(vungAm(rmsKhung(tao([[3, 'noi'], [1, 'im'], [3, 'noi']]), SR)).vung).toHaveLength(1);
@@ -41,6 +46,8 @@ describe('VAD năng lượng — vùng có tiếng', () => {
   });
 });
 
+/** LER từng ô 1 s của lời nói thật (đo: 0,15–0,5) suốt 45 s. */
+const LER_NOI = Array.from({ length: 45 }, (_, i) => [0.3, 0.42, 0.21, 0.36][i % 4]);
 const d = (start: number, end: number, text: string, x: Partial<DoanWhisper> = {}): DoanWhisper => ({ start, end, text, avg_logprob: -0.15, no_speech_prob: 0, compression_ratio: 1.1, ...x });
 
 describe('Lọc câu Whisper bịa', () => {
@@ -53,19 +60,44 @@ describe('Lọc câu Whisper bịa', () => {
       d(33.84, 39, ' Docker, công cụ đóng gói phần mềm thành container chạy ổn định ở mọi môi trường.'),
     ], VUNG);
     expect(r.giu.map((x) => x.start)).toEqual([0, 9.68, 33.84]);
-    expect(r.bo).toMatchObject([{ lyDo: 'mau-bia' }]);
+    expect(r.bo).toHaveLength(1);
   });
-  it('các mẫu cứng (Việt / Anh / Trung) luôn bỏ, kể cả khi Whisper rất chắc', () => {
-    for (const t of ['Hãy subscribe cho kênh La La School Để không bỏ lỡ những video hấp dẫn', 'Các bạn hãy đăng ký kênh để ủng hộ kênh của mình nhé.', 'Thanks for watching!', 'Subtitles by the Amara.org community', '请不吝点赞 订阅 转发']) {
-      expect(locCauBia([d(1, 4, t)], VUNG).bo[0]?.lyDo).toBe('mau-bia');
+  it('mẫu chữ KHÔNG tự quyết: câu khớp mẫu nằm trên lời nói rõ, Whisper chắc ⇒ GIỮ (người thật vẫn nói vậy)', () => {
+    for (const t of ['Thank you for watching, and see you next time.', 'Thanks for watching!', 'Nếu thích, hãy like, subscribe', 'Cảm ơn các bạn đã theo dõi', 'Nhớ đăng ký kênh để ủng hộ kênh của mình nhé.']) {
+      expect(locCauBia([d(1, 4, t)], VUNG, LER_NOI).giu, t).toHaveLength(1);
     }
   });
-  it('mẫu MỀM: lời kêu gọi thật của người làm YouTube (rõ, trong vùng nói, Whisper chắc) được GIỮ; ở chỗ nhạc / không chắc thì bỏ', () => {
-    expect(locCauBia([d(1, 3.5, 'Nếu thích, hãy like, subscribe')], VUNG).giu).toHaveLength(1);
-    expect(locCauBia([d(5, 6.5, 'Cảm ơn các bạn đã theo dõi')], VUNG).giu).toHaveLength(1);
-    expect(locCauBia([d(22, 25, 'Cảm ơn các bạn đã theo dõi')], VUNG).bo[0].lyDo).toBe('mau-mem');
-    expect(locCauBia([d(1, 1.6, 'Thank you.', { avg_logprob: -0.7 })], VUNG).bo[0].lyDo).toBe('mau-mem');
-    expect(locCauBia([d(11.5, 13.5, 'Hmm', { avg_logprob: -0.9 })], VUNG).bo[0].lyDo).toBe('mau-mem');
+  it('"Thank you for watching…" thật trên vùng có giọng ⇒ giữ; cùng câu đó trên đoạn im ⇒ bỏ', () => {
+    const cau = 'Thank you for watching, and see you next time.';
+    expect(locCauBia([d(1, 4, cau)], VUNG, LER_NOI).giu).toHaveLength(1);
+    expect(locCauBia([d(13, 17, cau)], VUNG, LER_NOI).bo[0].lyDo).toBe('im');
+  });
+  it('mẫu chữ + một tín hiệu yếu (tiếng đều như nhạc, vùng nhạc, Whisper không chắc) ⇒ bỏ — kể cả khi Whisper rất chắc chữ', () => {
+    // Đo thật: "Hãy subscribe cho kênh Ghiền Mì Gõ…" trên nhạc có trống (VAD gọi là "noi") với logprob −0,11, p 0,95.
+    const ghien = 'Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn';
+    expect(locCauBia([d(0, 3.2, ghien, { avg_logprob: -0.11, words: [{ a: 0, b: 1, w: 'Hãy', p: 0.95 }] })], [{ a: 0, b: 4, loai: 'noi' }], [0.12, 0, 0.12, 0.03]).bo[0].lyDo).toBe('mau-bia');
+    expect(locCauBia([d(22, 25, 'Cảm ơn các bạn đã theo dõi')], VUNG).bo[0].lyDo).toBe('mau-bia');
+    expect(locCauBia([d(1, 1.6, 'Thank you.', { avg_logprob: -0.7 })], VUNG).bo).toHaveLength(1);
+    expect(locCauBia([d(11.5, 13.5, 'Hmm', { avg_logprob: -0.9 })], VUNG).bo).toHaveLength(1);
+    // Lượt 2: cùng câu mẫu, một bản trên tiếng gần-lời (LER 0,22, Whisper chắc) nhưng bản sao khác trong tệp đã rơi vào chỗ im ⇒ bỏ cả hai.
+    const haiBan = locCauBia(
+      [d(1, 3, ghien), d(55.16, 58.92, ghien, { avg_logprob: -0.14, words: [{ a: 55.2, b: 55.6, w: 'Hãy', p: 0.97 }] })],
+      [{ a: 55.26, b: 59.37, loai: 'noi' }],
+      [...Array(55).fill(-1), -1, 0.33, 0.12, 0.21],
+    );
+    expect(haiBan.giu).toHaveLength(0);
+    expect(haiBan.bo.map((x) => x.lyDo)).toEqual(['im', 'mau-bia']);
+    // Câu thật "Thank you for watching" nói MỘT lần trên tiếng có lời vẫn giữ dù một câu bịa KHÁC trong tệp bị bỏ.
+    const thank = 'Thank you for watching, and see you next time.';
+    expect(locCauBia([d(1, 3, ghien), d(20, 23, thank, { avg_logprob: -0.2 })], [{ a: 19.5, b: 24, loai: 'noi' }], [...Array(19).fill(-1), 0.3, 0.42, 0.21, 0.36, 0.3]).giu.map((x) => x.text)).toEqual([thank]);
+    // Ồn phố (selfie đo thật: LER 0,09–0,18) — không phải nhạc, VAD gọi là "noi", Whisper chắc ⇒ mẫu + tiếng gần đều ⇒ bỏ.
+    expect(locCauBia([d(0, 4.38, ghien, { avg_logprob: -0.1, words: [{ a: 0, b: 1, w: 'Hãy', p: 0.96 }] })], [{ a: 0, b: 5.46, loai: 'noi' }], [0.09, 0.18, 0.18, 0.09, 0.15]).bo[0].lyDo).toBe('mau-bia');
+    // Cùng câu Ghiền Mì Gõ nhưng âm thanh là lời nói ngắt quãng rõ ⇒ không có bằng chứng ⇒ giữ (không đoán theo chữ).
+    expect(locCauBia([d(0, 3.2, ghien)], [{ a: 0, b: 4, loai: 'noi' }], [0.3, 0.35, 0.4, 0.3]).giu).toHaveLength(1);
+  });
+  it('tiếng đều (LER rất thấp) mà Whisper không chắc ⇒ bỏ dù không khớp mẫu; Whisper rất chắc ⇒ giữ', () => {
+    expect(locCauBia([d(1, 4, 'trời hôm nay đẹp quá', { avg_logprob: -0.4 })], VUNG, [0, 0.02, 0.03, 0.05, 0]).bo[0].lyDo).toBe('nhac');
+    expect(locCauBia([d(1, 4, 'trời hôm nay đẹp quá', { avg_logprob: -0.1, words: [{ a: 1, b: 2, w: 'trời', p: 0.95 }] })], VUNG, [0, 0.02, 0.03, 0.05, 0]).giu).toHaveLength(1);
   });
   it('câu rơi trọn vào chỗ im ⇒ bỏ; nói nhanh không tưởng ⇒ bỏ; trong nhạc mà không chắc ⇒ bỏ; nhạc mà rất chắc (lời hát rõ) ⇒ giữ', () => {
     expect(locCauBia([d(13, 18, 'một câu nào đó')], VUNG).bo[0].lyDo).toBe('im');

@@ -103,7 +103,7 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       const kb = path.join(tam, 'phu_de.py');
       await fsp.writeFile(kb, KICH_BAN);
       // VAD: chỉ đưa Whisper vùng có tiếng (mỗi vùng nói / nhạc chép riêng) ⇒ không bịa lời ở chỗ im.
-      const { vung } = vungAm(await rmsTepF32(raw));
+      const { vung, ler } = vungAm(await rmsTepF32(raw));
       if (!vung.length) throw new Error('Không nghe thấy lời nói nào trong video (toàn im lặng).');
       const ketQua = await new Promise<{ language: string | null; segments: DoanWhisper[] }>((resolve, reject) => {
         const proc = spawn(pyVenv(), [kb, raw, MO_HINH_WHISPER, ngonNgu, clipTimestamps(vung)], {
@@ -141,7 +141,7 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
         });
       });
       // Bỏ câu Whisper bịa (chỗ im / nhạc / mẫu "Hãy subscribe…") TRƯỚC khi chia câu + ghi mốc từ.
-      const loc = locCauBia(ketQua.segments, vung);
+      const loc = locCauBia(ketQua.segments, vung, ler);
       if (loc.bo.length) console.log(`[phu-de] bỏ ${loc.bo.length} câu bịa:`, loc.bo.map((x) => `${x.start.toFixed(1)}–${x.end.toFixed(1)} [${x.lyDo}] ${x.text.trim()}`).join(' | '));
       const tuGiu: TuNoi[] = loc.giu.flatMap((x) => (x.words ?? []).map((w) => ({ a: w.a, b: w.b, w: w.w })));
       const cau = chiaCauPhuDe(loc.giu);

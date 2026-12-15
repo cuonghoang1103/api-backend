@@ -9,7 +9,9 @@ import { dungDuoc } from '../../shared/khoLoi';
 import { Icon } from '../Hinh';
 import { tgChinhXac } from './TrinhDung';
 
-export const urlKho = (rel: string): string => `ctlt-media://kho/${rel.split('/').map(encodeURIComponent).join('/')}`;
+import { urlKho } from '../cauNoi';
+
+export { urlKho };
 
 let hua: Promise<TrangThaiKho> | null = null;
 /** Kho dùng chung cho mọi panel; `lamMoi` đọc lại (kho đang được dựng thêm). */

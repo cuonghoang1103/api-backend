@@ -24,6 +24,7 @@ import type { MucKho } from '../../shared/kho';
 import fontMacDinh from '../fonts/BeVietnamPro-Bold.ttf?url';
 import { doVien, gonVong } from './doVien';
 import { ttfSangTypeface } from './fontTtf';
+import { urlKho } from '../cauNoi';
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 type Anh = CanvasImageSource & { width: number; height: number };
@@ -152,7 +153,6 @@ export function datMoiTruong(bc: BaChieu | undefined): void {
 const font = new Map<string, Font>();
 const dangNap = new Map<string, Promise<void>>();
 let dsKho: Promise<MucKho[]> | null = null;
-const urlKho = (rel: string): string => `ctlt-media://kho/${rel.split('/').map(encodeURIComponent).join('/')}`;
 const khoaFont = (l: Pick<LopChu, 'font' | 'dam'>) => `${l.font}|${l.dam ? 'b' : 'r'}`;
 
 /** Tệp TTF trong kho hợp nhất với họ font + độ đậm của lớp (null ⇒ font đóng kèm). */

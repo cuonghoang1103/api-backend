@@ -12,6 +12,9 @@ describe('cổng gỡ lỗi CDP', () => {
     expect(quyetDinhCongGoLoi({ dongGoi: true, argv: ['x', '--mock'], env: {}, coDangCo: co }).loai).toBe('giu');
     expect(quyetDinhCongGoLoi({ dongGoi: true, argv: ['x'], env: { CTLT_MOCK: '1' }, coDangCo: co }).loai).toBe('giu');
   });
+  it('CTLT_THU_CHAN_GO_LOI=1 (kiểm trên bản đóng gói --mock) ⇒ gỡ như bản thật', () => {
+    expect(quyetDinhCongGoLoi({ dongGoi: true, argv: ['x', '--mock'], env: { CTLT_THU_CHAN_GO_LOI: '1' }, coDangCo: co }).loai).toBe('go');
+  });
   it('env CTLT_DEBUG_PORT hợp lệ ⇒ giữ cờ; không có cờ ⇒ mở đúng cổng env', () => {
     expect(quyetDinhCongGoLoi({ dongGoi: true, argv: ['x'], env: { CTLT_DEBUG_PORT: '9460' }, coDangCo: co }).loai).toBe('giu');
     expect(quyetDinhCongGoLoi({ dongGoi: true, argv: ['x'], env: { CTLT_DEBUG_PORT: '9460' }, coDangCo: [] })).toEqual({ loai: 'mo', cong: '9460' });

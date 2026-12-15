@@ -38,7 +38,8 @@ export function quyetDinhCongGoLoi(b: BoiCanhGoLoi): QuyetDinhGoLoi {
   const cong = congEnv(b.env);
   if (b.coDangCo.length === 0) return cong ? { loai: 'mo', cong } : { loai: 'giu' };
   if (!b.dongGoi || cong) return { loai: 'giu' };
-  if (b.argv.includes('--mock') || b.env.CTLT_MOCK === '1') return { loai: 'giu' };
+  // CTLT_THU_CHAN_GO_LOI=1: chỉ để KIỂM luật này trên bản đóng gói chạy --mock (không giữ cổng nhờ --mock nữa).
+  if ((b.argv.includes('--mock') || b.env.CTLT_MOCK === '1') && b.env.CTLT_THU_CHAN_GO_LOI !== '1') return { loai: 'giu' };
   return { loai: 'go', co: [...b.coDangCo], lyDo: 'Bản đóng gói không mở cổng gỡ lỗi (CDP không có xác thực). Cần thì chạy với CTLT_DEBUG_PORT=<cổng>.' };
 }
 

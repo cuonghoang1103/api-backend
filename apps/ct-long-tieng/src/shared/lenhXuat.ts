@@ -15,6 +15,7 @@ import { chanFfmpeg, chuoiKenhFfmpeg, kenhCua, locKf, MASTER_MAC_DINH, type Diem
 import { gopDoanLook, locLookDoan, type Look } from './look';
 import { locMauLop, type MatNaMau } from './mauLop';
 import { noiLocMau, sangRgb, sangYuv, THE_MAU_709 } from './mau709';
+import { locTangMatNa, type HieuUngVung } from './matNaClip';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
 export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number; theo?: Array<{ t: number; x: number; y: number }> } | { kieu: 'nen-mo' };
@@ -173,7 +174,11 @@ export interface ThamSoXuat {
   /** Khung GL đã vẽ (mẫu tên ảnh, đánh số từ 0) phủ lên chỗ nối trước clip i. */
   chuyenGL?: Array<{ i: number; mau: string }>;
   /** Video phủ (B-roll / PiP / phông xanh) — chồng lên hình chính trước màu toàn bài. */
-  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number } }>;
+  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number }; /** J3 — danh sách concat PNG mặt nạ (alpha): chỉ giữ phần video phủ trong mặt nạ. */ matNa?: string }>;
+  /** J3 — tầng mặt nạ của clip rãnh chính: mỗi tầng một hiệu ứng + danh sách concat PNG (mặt nạ ở kênh alpha, thời gian dựng). Áp TRƯỚC video phủ. */
+  tangMatNa?: Array<{ ds: string; hu: HieuUngVung }>;
+  /** J3 — vật roto đứng TRƯỚC lớp "sau người": mặt nạ (concat PNG alpha) + tầng ảnh phủ sau + các khoảng (giây dựng) có vật. */
+  truoc?: { ds: string; dsPhuSau: string; khoang: Array<{ a: number; b: number }> };
 }
 
 export type XoaPhong = 'mo' | 'den' | 'trang' | 'xanh';
@@ -257,6 +262,15 @@ export function anhXaTiengThay(c: Pick<ClipXuat, 'a' | 'b' | 'amLech' | 'amToc'>
 /** J5 — đầu ra phụ của các kênh tách để đo (WAV float 48 kHz: tín hiệu trước master có thể vượt 0 dBFS). */
 export const doiSoTach = (tach: Array<[string, string]>): string[] => tach.flatMap(([nhan, tep]) => ['-map', nhan, '-vn', '-c:a', 'pcm_f32le', '-f', 'wav', tep]);
 
+/** J3 — dán lại vật roto (lấy từ `goc` qua mặt nạ ở đầu vào `iMat`) lên `nen` ⇒ [vst]. */
+function locDanTruoc(iMat: number, nen: string, goc: string, W: number, H: number): string[] {
+  return [
+    `[${iMat}:v]format=rgba,alphaextract,scale=${W}:${H}:flags=bilinear[trm]`,
+    `${goc}format=yuv444p[trq]`, `[trq][trm]alphamerge[trg]`,
+    `${nen}[trg]overlay=0:0:format=auto:eof_action=pass,format=yuv420p[vst]`,
+  ];
+}
+
 export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (!t.clip.length) throw new Error('Không còn đoạn nào để xuất — rãnh video chính đang trống.');
   // Chỉ tiếng: bỏ mọi đầu vào chỉ phục vụ hình (ảnh phủ, phụ đề mềm, video phủ, tách người, GL…) — tiếng giữ nguyên.
@@ -290,8 +304,12 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (t.nenSan) { args.push('-i', t.nenSan); iSau += 1; }
   const iMat = t.tachNguoi ? iSau : -1;
   if (t.tachNguoi) { args.push('-i', t.tachNguoi.mat); iSau += 1; }
-  const iPhuSau = t.tachNguoi?.dsPhuSau ? iSau : -1;
-  if (t.tachNguoi?.dsPhuSau) { args.push('-f', 'concat', '-safe', '0', '-i', t.tachNguoi.dsPhuSau); iSau += 1; }
+  const coTruoc = !!t.truoc && !t.chiHinh && !t.layCanh;
+  const dsPhuSau = t.tachNguoi?.dsPhuSau ?? (coTruoc ? t.truoc!.dsPhuSau : null);
+  const iPhuSau = dsPhuSau ? iSau : -1;
+  if (dsPhuSau) { args.push('-f', 'concat', '-safe', '0', '-i', dsPhuSau); iSau += 1; }
+  const iTruoc = coTruoc && dsPhuSau ? iSau : -1;
+  if (iTruoc >= 0) { args.push('-f', 'concat', '-safe', '0', '-i', t.truoc!.ds); iSau += 1; }
   const tangHoa = (t.tangHoa ?? []).filter((x) => /^[a-z]+$/.test(x.che));
   const iHoa0 = iSau;
   for (const h of tangHoa) { args.push('-f', 'concat', '-safe', '0', '-i', h.ds); iSau += 1; }
@@ -301,6 +319,12 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   const vp = t.nenSan || t.layCanh ? [] : (t.videoPhu ?? []).filter((v) => v.b - v.a > 0.05);
   const iVp0 = iSau;
   for (const v of vp) { args.push('-ss', s3(v.a), '-t', s3(v.b - v.a), '-i', v.tep); iSau += 1; }
+  // J3 — mặt nạ clip: mỗi tầng hiệu ứng + mỗi video phủ có mặt nạ là một luồng PNG (concat).
+  const tangMn = t.nenSan || t.layCanh ? [] : (t.tangMatNa ?? []);
+  const iMn0 = iSau;
+  for (const m of tangMn) { args.push('-f', 'concat', '-safe', '0', '-i', m.ds); iSau += 1; }
+  const iVpMat = new Map<number, number>();
+  vp.forEach((v, j) => { if (v.matNa) { args.push('-f', 'concat', '-safe', '0', '-i', v.matNa); iVpMat.set(j, iSau); iSau += 1; } });
   const tong = bt.reduce((s, x) => s + x.dai, 0);
   const coAmRa = t.coTieng || t.amPhu.length > 0;
 
@@ -435,6 +459,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       nhanG = `[vgl${i}]`;
     }
     const sau = [...them, ...(t.nhip ? locNhip(t.nhip.n, t.nhip.moc, W, H, t.fps) : [])];
+    // J3 — hiệu ứng trong vùng mặt nạ của clip (làm mờ mặt, tô, chỉnh màu…): trước video phủ ⇒ B-roll / góc máy đè lên không dính.
+    tangMn.forEach((m, j) => { loc.push(...locTangMatNa(m.hu, iMn0 + j, nhanG, `[mno${j}]`, `mn${j}`, W, H, t.fps, tong)); nhanG = `[mno${j}]`; });
     // Video phủ: B-roll phủ kín khung, hoặc khung nhỏ (PiP) có bo góc; phông xanh ⇒ chromakey.
     vp.forEach((v, j) => {
       const dai = v.b - v.a;
@@ -473,8 +499,15 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
         chuoi.push(`setpts=PTS+${s3(v.batDau)}/TB`);
         loc.push(`[${iVp0 + j}:v]${chuoi.join(',')}[vp${j}]`);
       }
+      const kMat = iVpMat.get(j);
+      if (kMat !== undefined) { loc.push(`${nhanG}split=2[vpn${j}][vpq${j}]`); nhanG = `[vpn${j}]`; }
       loc.push(`${nhanG}[vp${j}]overlay=x=${x}:y=${y}:eof_action=pass:format=auto:enable='between(t,${s3(v.batDau)},${s3(v.batDau + dai)})'[vpo${j}]`);
       nhanG = `[vpo${j}]`;
+      if (kMat !== undefined) {
+        // J3 — mặt nạ video phủ: ghép (nền + video phủ) lên nền qua mặt nạ ⇒ chỉ phần trong mặt nạ còn thấy video phủ.
+        loc.push(`[${kMat}:v]format=rgba,alphaextract,scale=${W}:${H}:flags=bilinear[vpk${j}]`, `[vpo${j}]format=yuv444p[vpy${j}]`, `[vpy${j}][vpk${j}]alphamerge[vpl${j}]`, `[vpq${j}][vpl${j}]overlay=0:0:format=auto:eof_action=pass,format=yuv420p[vpz${j}]`);
+        nhanG = `[vpz${j}]`;
+      }
     });
     loc.push(`${nhanG}${sau.length ? `${noiLocMau(sau)},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
     // Look (K1) nằm SAU màu toàn bài: theo từng đoạn clip (look riêng của clip ghi đè look dự án).
@@ -524,10 +557,19 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       if (iPhuSau >= 0) {
         // Chữ SAU người: phủ lên nền, rồi dán lại người (lấy từ chính khung đó qua mặt nạ) lên trên.
         loc.push(`[${iPhuSau}:v]format=rgba,scale=${W}:${H},${sangYuv('yuva420p')}[phus]`);
-        loc.push(`${nhanHinh}split=2[sn0][sn1]`, `[sn0][phus]overlay=0:0:eof_action=pass:format=auto[snp]`, `[sn1][mk${k}]alphamerge[sng]`, `[snp][sng]overlay=format=auto,format=yuv420p[vsn]`);
+        // J3 — trong khoảng có vật roto "trước" thì KHÔNG dán người của Vision (vật roto dán ở khâu sau).
+        const tatVision = iTruoc >= 0 && t.truoc!.khoang.length ? `:enable='not(${t.truoc!.khoang.map((x) => `between(t,${s3(x.a)},${s3(x.b)})`).join('+')})'` : '';
+        loc.push(`${nhanHinh}split=${iTruoc >= 0 ? 3 : 2}[sn0][sn1]${iTruoc >= 0 ? '[sn2]' : ''}`, `[sn0][phus]overlay=0:0:eof_action=pass:format=auto[snp]`, `[sn1][mk${k}]alphamerge[sng]`, `[snp][sng]overlay=format=auto${tatVision},format=yuv420p[vsn]`);
         nhanHinh = '[vsn]';
+        if (iTruoc >= 0) { loc.push(...locDanTruoc(iTruoc, '[vsn]', '[sn2]', W, H)); nhanHinh = '[vst]'; }
       }
     }
+  }
+  if (iTruoc >= 0 && nhanHinh !== '[vst]') {
+    // J3 — chữ SAU vật roto, không cần Apple Vision: phủ tầng "sau" lên hình rồi dán lại vật (lấy từ chính khung đó qua mặt nạ roto).
+    loc.push(`[${iPhuSau}:v]format=rgba,scale=${W}:${H},${sangYuv('yuva420p')}[phus]`);
+    loc.push(`${nhanHinh}split=2[sn0][sn2]`, `[sn0][phus]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vsn]`, ...locDanTruoc(iTruoc, '[vsn]', '[sn2]', W, H));
+    nhanHinh = '[vst]';
   }
   if (t.coTieng) loc.push(`${t.clip.map((_, i) => `[a${i}]`).join('')}concat=n=${n}:v=0:a=1[ac]`);
   if (!t.coTieng && t.amPhu.length) loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(tong)}[ac]`);

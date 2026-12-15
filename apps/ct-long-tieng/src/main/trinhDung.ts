@@ -18,6 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { batDauClip, cauTheoChuoi, tongDaiChuoi, viTriTrongChuoi } from '../shared/chuoi';
 import { matNguoiAnh, matNguoiVideo, theoDoiVung } from './tachNguoi';
+import { chuanHoaHieuUngVung } from '../shared/matNaClip';
 import { tamTai } from '../shared/reframe';
 import { locTuZoom, zoomCuaClip, zoomRaKhung } from '../shared/tuZoom';
 import { laDinhDangTieng, type DinhDangTieng } from '../shared/xuatTieng';
@@ -362,6 +363,7 @@ export async function xuatChay(
   doanSauVao: unknown = [],
   tangHoaVao: unknown = [],
   chonMaHoa: unknown = 'tu-dong',
+  matNaVao: unknown = null,
 ): Promise<KetQuaThaoTac> {
   const p = typeof id === 'string' ? phien.get(id) : undefined;
   if (!p || p.proc) return { ok: false, loi: 'Phiên xuất không tồn tại.' };
@@ -400,9 +402,36 @@ export async function xuatChay(
       if (!ff || !f) return huyVoi('Danh sách khung phủ hoà trộn không hợp lệ.');
       tangHoa.push({ ds: f, che: ff });
     }
-    if (a === false || b === false || (a === null && b === null && !tangHoa.length)) return huyVoi('Danh sách khung phủ không khớp thời lượng bản dựng.');
+    if (a === false || b === false || (a === null && b === null && !tangHoa.length && !matNaVao)) return huyVoi('Danh sách khung phủ không khớp thời lượng bản dựng.');
     dsPhu = a;
     dsPhuSau = b;
+  }
+  // J3 — mặt nạ clip / video phủ: mỗi luồng là một danh sách khung PNG (mặt nạ ở kênh alpha) phủ đúng [0, tổng].
+  const tangMatNa: NonNullable<ThamSoXuat['tangMatNa']> = [];
+  const matNaPhu = new Map<string, string>();
+  let truocXuat: ThamSoXuat['truoc'];
+  let sauCanVision = true;
+  if (matNaVao && typeof matNaVao === 'object' && p.soKhung > 0) {
+    const mn = matNaVao as { tang?: unknown; truoc?: { doan?: unknown; khoang?: unknown; canVision?: unknown }; phu?: unknown };
+    const tang = (Array.isArray(mn.tang) ? mn.tang : []).slice(0, 12) as Array<{ hu?: unknown; doan?: unknown }>;
+    for (let j = 0; j < tang.length; j += 1) {
+      const f = await docDs(tang[j]?.doan, `mat-na-${j}.txt`);
+      if (!f) return huyVoi('Danh sách khung mặt nạ không hợp lệ.');
+      tangMatNa.push({ ds: f, hu: chuanHoaHieuUngVung(tang[j].hu) });
+    }
+    const phu = (Array.isArray(mn.phu) ? mn.phu : []).slice(0, 100) as Array<{ id?: unknown; doan?: unknown }>;
+    for (let j = 0; j < phu.length; j += 1) {
+      const f = typeof phu[j]?.id === 'string' ? await docDs(phu[j].doan, `mat-na-phu-${j}.txt`) : false;
+      if (!f) return huyVoi('Danh sách khung mặt nạ video phủ không hợp lệ.');
+      matNaPhu.set(phu[j].id as string, f);
+    }
+    if (mn.truoc && dsPhuSau) {
+      const f = await docDs(mn.truoc.doan, 'mat-na-truoc.txt');
+      if (!f) return huyVoi('Danh sách khung mặt nạ roto không hợp lệ.');
+      const khoang = (Array.isArray(mn.truoc.khoang) ? mn.truoc.khoang : []).slice(0, 500).filter((x): x is { a: number; b: number } => !!x && typeof x.a === 'number' && typeof x.b === 'number' && Number.isFinite(x.a) && Number.isFinite(x.b) && x.b > x.a);
+      truocXuat = { ds: f, dsPhuSau, khoang };
+      sauCanVision = mn.truoc.canVision !== false;
+    }
   }
 
   // Phụ đề mềm: phụ đề của từng nguồn ⇒ thời gian dựng.
@@ -436,7 +465,7 @@ export async function xuatChay(
     const dt = await doTep(tep);
     const b = Math.min(v.b, dt.thoiLuong ?? v.b, v.a + (tong - v.batDau));
     if (b - v.a < 0.05) continue;
-    videoPhu.push({ tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau, ...(v.hinh ? { hinh: v.hinh } : {}), ...(v.vien ? { vien: v.vien } : {}) });
+    videoPhu.push({ tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau, ...(v.hinh ? { hinh: v.hinh } : {}), ...(v.vien ? { vien: v.vien } : {}), ...(matNaPhu.has(v.id) ? { matNa: matNaPhu.get(v.id)! } : {}) });
     if (v.amLuong > 0 && dt.coAm !== false) amPhuXuat.push({ tep, a: v.a, batDau: v.batDau, dai: b - v.a, lapLai: false, heSo: v.amLuong, moVao: 0, moRa: 0, kieu: 'sfx' });
   }
   // Ghi nguồn: mọi mục kho đã dùng (lớp ảnh/lottie/3D, âm thanh phụ, LUT + lớp phủ) — cùng hàm với gói đăng bài.
@@ -505,7 +534,8 @@ export async function xuatChay(
   // Tách người (chữ sau người / xoá phông): lượt 1 dựng hình nền, rồi Vision làm mặt nạ, lượt 2 ghép.
   const dauClip = batDauClip(chuoi);
   const xoaPhong = chuoi.flatMap((c, i) => (c.xoaPhong ? [{ a: dauClip[i], b: dauClip[i] + daiDung(c), kieu: c.xoaPhong }] : []));
-  const canTach = !!dsPhuSau || xoaPhong.length > 0;
+  // J3 — lớp "sau người" chỉ nằm trên clip đã có vật roto "trước" thì khỏi chạy Vision (một lượt dựng).
+  const canTach = (!!dsPhuSau && sauCanVision) || xoaPhong.length > 0;
   const nenTam = path.join(p.thuMucTam, 'nen.mp4');
   const matTam = path.join(p.thuMucTam, 'mat.mkv');
   let them: Partial<ThamSoXuat> = {};
@@ -530,6 +560,8 @@ export async function xuatChay(
         ...(tangHoa.length ? { tangHoa } : {}),
         ...(chuyenGL.length ? { chuyenGL } : {}),
         ...(videoPhu.length ? { videoPhu } : {}),
+        ...(tangMatNa.length ? { tangMatNa } : {}),
+        ...(truocXuat ? { truoc: truocXuat } : {}),
         ...them,
       });
       const proc = spawn(ff!, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });

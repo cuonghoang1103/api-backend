@@ -107,7 +107,7 @@ export function VideoPhuXem({ ds, srcCua, fw, fh, t, dangPhat }: { ds: VideoPhu[
         const src = srcCua(v.nguon);
         if (!src) return null;
         const hien = v.batDau <= t;
-        return <div key={v.id} style={{ position: 'absolute', inset: 0, visibility: hien ? 'visible' : 'hidden', pointerEvents: 'none' }}><MotVideo v={v} src={src} fw={fw} fh={fh} t={dangPhat ? Math.max(v.batDau - DAN_PHAT, t) : Math.max(v.batDau, t)} dangPhat={dangPhat && t >= v.batDau - DAN_PHAT} /></div>;
+        return <div key={v.id} data-vp={v.id} style={{ position: 'absolute', inset: 0, visibility: hien ? 'visible' : 'hidden', pointerEvents: 'none' }}><MotVideo v={v} src={src} fw={fw} fh={fh} t={dangPhat ? Math.max(v.batDau - DAN_PHAT, t) : Math.max(v.batDau, t)} dangPhat={dangPhat && t >= v.batDau - DAN_PHAT} /></div>;
       })}
     </>
   );

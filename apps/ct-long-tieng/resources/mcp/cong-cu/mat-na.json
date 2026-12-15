@@ -1,0 +1,254 @@
+[
+ {
+  "name": "mat_na",
+  "description": "MẶT NẠ trên CLIP video hoặc VIDEO PHỦ (xem trước = bản xuất). hanhDong: them (mặc định) | sua | xoa | doc. clip = id clip / video phủ (bỏ trống = clip ở đầu phát / giây t). hinh: chu-nhat (bo 0..1 = bo góc) | elip | duong (diem [[x,y],…] ≥ 3 điểm, cong true = mượt). Toạ độ KHUNG RA 0..1 (x,y = tâm; rong, cao; xoay độ). Mỗi VÙNG có một hieuUng áp TRONG vùng: \"mo\" (manh 1..120) | \"o-vuong\" (manh = cỡ ô) | \"mau\" (mau #rrggbb) | {kieu:\"chinh\", sang, tuongPhan, baoHoa (1 = giữ)} | \"truoc\" (vật trong vùng đứng TRƯỚC các lớp sauNguoi); video phủ: vùng = phần được GIỮ (cắt video phủ theo hình). Thêm hình vào vùng có sẵn: vung + phep cong | tru | giao. mem (mềm viền px), no (mở rộng +/thu hẹp − px), dao (đảo), doMo 0..1. khoa: [{t giây DỰNG, x?, y?, rong?, cao?, xoay?, diem?}] = keyframe hình dạng + vị trí (nội suy thẳng). sua: vung (+ hinhId) + trường cần đổi; xoa: vung (+ hinhId), bỏ cả hai = xoá hết mặt nạ của clip. Vd che biển số đứng yên: {hinh:\"chu-nhat\", x:0.62, y:0.71, rong:0.16, cao:0.06, hieuUng:\"o-vuong\"}. Vd vùng sáng di chuyển: {hinh:\"elip\", x:0.3, y:0.4, rong:0.3, cao:0.4, mem:60, hieuUng:{kieu:\"chinh\", sang:1.3, tuongPhan:1, baoHoa:1.1}, khoa:[{t:0, x:0.3}, {t:4, x:0.7}]}. Trả vung + hinh id.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "hanhDong": {
+     "type": "string",
+     "enum": [
+      "them",
+      "sua",
+      "xoa",
+      "doc"
+     ]
+    },
+    "clip": {
+     "type": "string"
+    },
+    "t": {
+     "type": "number"
+    },
+    "hinh": {
+     "type": "string",
+     "enum": [
+      "chu-nhat",
+      "elip",
+      "duong"
+     ]
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "rong": {
+     "type": "number"
+    },
+    "cao": {
+     "type": "number"
+    },
+    "xoay": {
+     "type": "number"
+    },
+    "bo": {
+     "type": "number"
+    },
+    "diem": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "cong": {
+     "type": "boolean"
+    },
+    "vung": {
+     "type": "string"
+    },
+    "hinhId": {
+     "type": "string"
+    },
+    "phep": {
+     "type": "string",
+     "enum": [
+      "cong",
+      "tru",
+      "giao"
+     ]
+    },
+    "hieuUng": {},
+    "manh": {
+     "type": "number"
+    },
+    "mau": {
+     "type": "string"
+    },
+    "mem": {
+     "type": "number"
+    },
+    "no": {
+     "type": "number"
+    },
+    "dao": {
+     "type": "boolean"
+    },
+    "doMo": {
+     "type": "number"
+    },
+    "an": {
+     "type": "boolean"
+    },
+    "ten": {
+     "type": "string"
+    },
+    "khoa": {
+     "type": "array",
+     "items": {
+      "type": "object"
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "lam_mo_vung",
+  "description": "LÀM MỜ MẶT / BIỂN SỐ / MÀN HÌNH trong clip và TỰ BÁM theo vật: đặt vùng (hinh elip mặc định | chu-nhat) tâm x,y cỡ rong,cao (khung ra 0..1) tại giây t (giây DỰNG, mặc định đầu phát) rồi bám vật đó tới hết clip (Apple Vision, trên máy). kieu: mo (mặc định, manh 1..120) | o-vuong (manh = cỡ ô) | den (tô đen). bam false = đứng yên. xem_khung TRƯỚC để biết toạ độ. Vd: {t:1, x:0.5, y:0.3, rong:0.2, cao:0.25, kieu:\"mo\"}. Trả vung, hinh, số khoá bám.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "clip": {
+     "type": "string"
+    },
+    "t": {
+     "type": "number"
+    },
+    "x": {
+     "type": "number"
+    },
+    "y": {
+     "type": "number"
+    },
+    "rong": {
+     "type": "number"
+    },
+    "cao": {
+     "type": "number"
+    },
+    "xoay": {
+     "type": "number"
+    },
+    "hinh": {
+     "type": "string",
+     "enum": [
+      "elip",
+      "chu-nhat"
+     ]
+    },
+    "kieu": {
+     "type": "string",
+     "enum": [
+      "mo",
+      "o-vuong",
+      "den"
+     ]
+    },
+    "manh": {
+     "type": "number"
+    },
+    "mem": {
+     "type": "number"
+    },
+    "bam": {
+     "type": "boolean"
+    },
+    "ten": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  },
+  "hetGioMs": 300000
+ },
+ {
+  "name": "roto",
+  "description": "ROTO AI (SAM 2 chạy trên máy, miễn phí): bấm 1–3 điểm VÀO một vật / người ở giây t ⇒ mặt nạ ôm sát vật và lan theo suốt clip (tối đa 60 s quanh t). diem: [[x, y]] toạ độ khung ra 0..1 (phần tử thứ ba 0 = điểm KHÔNG thuộc vật, để loại nền dính vào). dung: truoc (mặc định — vật đứng TRƯỚC mọi lớp sauNguoi ⇒ chữ chạy SAU vật, không cần là người) | mo | o-vuong | mau | chinh (làm mờ / che / tô / chỉnh màu riêng vật). moHinh: tiny (mặc định) | small (kỹ hơn, chậm hơn). Mất vài chục giây tới vài phút; chưa cài công cụ thì trả lỗi rõ — khi đó dùng mat_na / lam_mo_vung. Vd chữ chạy sau người: roto {t:2, diem:[[0.5,0.55]]} rồi sua_lop {id, sauNguoi:true}. Trả vung, hinh, số khung, tốc độ đo được.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "clip": {
+     "type": "string"
+    },
+    "t": {
+     "type": "number"
+    },
+    "diem": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     }
+    },
+    "dung": {
+     "type": "string",
+     "enum": [
+      "truoc",
+      "mo",
+      "o-vuong",
+      "mau",
+      "chinh"
+     ]
+    },
+    "manh": {
+     "type": "number"
+    },
+    "mau": {
+     "type": "string"
+    },
+    "sang": {
+     "type": "number"
+    },
+    "baoHoa": {
+     "type": "number"
+    },
+    "moHinh": {
+     "type": "string",
+     "enum": [
+      "tiny",
+      "small"
+     ]
+    }
+   },
+   "required": [
+    "diem"
+   ]
+  },
+  "hetGioMs": 900000
+ },
+ {
+  "name": "bam_mat_na",
+  "description": "Bám một hình mặt nạ có sẵn theo vật nằm dưới tâm của nó, từ giây t (giây DỰNG, mặc định đầu phát) tới hết clip — ghi vệt khoá vị trí (Apple Vision, trên máy). Cần clip?, vung, hinhId (xem mat_na {hanhDong:\"doc\"}). Mặt nạ roto đã bám sẵn, không cần.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "clip": {
+     "type": "string"
+    },
+    "t": {
+     "type": "number"
+    },
+    "vung": {
+     "type": "string"
+    },
+    "hinhId": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "vung",
+    "hinhId"
+   ]
+  },
+  "hetGioMs": 300000
+ }
+]

@@ -5,6 +5,7 @@
 import { ChonMaHoa, docLuaChonMaHoa } from './ChonMaHoa';
 import { TEN_MA_HOA, type MaHoaXuat } from '../../shared/lenhXuat';
 import { useEffect, useRef, useState } from 'react';
+import { chuanBiMatNaXuat } from './xuatMatNa';
 import { chiaKhungPhu, kichThuocXuat, type CauTg, type DuAn, type HoaTron } from '../../shared/duAn';
 import type { TienDoXuat } from '../../shared/ipc';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
@@ -120,8 +121,10 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     if (coPhu) ghi(ds, false);
     if (coPhuSau) ghi(dsSau, true);
     for (const h of dsHoa) ghiTang(h.ds, h.m);
+    // J3 — khung mặt nạ clip / video phủ: đánh số nối sau khung ảnh phủ.
+    const mn = chuanBiMatNaXuat(duAn, tong, mucId, vw, vh);
     datVeKhung({ da: 0, tong: khoa.length });
-    const mo = await window.ctlt.xuatMo(mucId, { duAn, soKhung: khoa.length, ...(nhan ? { nhan } : {}) });
+    const mo = await window.ctlt.xuatMo(mucId, { duAn, soKhung: khoa.length + mn.soKhung, ...(nhan ? { nhan } : {}) });
     if (!mo.ok || !mo.phien) { datVeKhung(null); datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return { ok: false, loi: mo.loi ?? 'Không mở được phiên xuất.' }; }
     phien.current = mo.phien;
     const ket = new Promise<KetXuat>((r) => cho.current.set(mo.phien!, r));
@@ -145,6 +148,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
         if (!r.ok) throw new Error(r.loi ?? 'Không gửi được khung lớp phủ.');
         datVeKhung({ da: i + 1, tong: khoa.length });
       }
+      await mn.gui(mo.phien, khoa.length, rong, cao, (da, n) => datVeKhung({ da, tong: n, ten: 'mặt nạ' }), () => phien.current === mo.phien);
       // Chuyển cảnh GL: main lấy khung hai bên chỗ nối, ở đây vẽ shader (cùng hàm với "Xem chuyển cảnh thật").
       if (duAn.chuoi.some((c) => c.chuyen?.kieu.startsWith('gl:'))) {
         await veChuyenGLPhien(mo.phien, (da, n) => datVeKhung({ da, tong: n, ten: 'chuyển cảnh GL' }));
@@ -155,6 +159,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
         coPhuSau ? dsSau.map((d) => ({ k: chiSo.get(`s:${d.khoa}`)!, dai: d.b - d.a })) : [],
         dsHoa.filter((h) => h.ds.some((d) => d.khoa !== '')).map((h) => ({ che: h.m, doan: h.ds.map((d) => ({ k: chiSo.get(`h-${h.m}:${d.khoa}`)!, dai: d.b - d.a })) })),
         docLuaChonMaHoa(),
+        mn.thamSo(khoa.length),
       );
       if (!r.ok) throw new Error(r.loi ?? 'Không bắt đầu được ffmpeg.');
     } catch (e) {

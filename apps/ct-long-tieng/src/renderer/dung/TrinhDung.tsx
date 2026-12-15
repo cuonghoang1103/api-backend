@@ -39,6 +39,9 @@ import { NutQuay } from '../quay/moQuay';
 import { cssXemTruoc } from './xemHieuUng';
 import { LookXem } from './LookXem';
 import { LopVeHinh } from './BangHinh';
+import { LopMatNa } from './BangMatNa';
+import { MatNaXem } from './MatNaXem';
+import { useMatNa } from './matNaStore';
 import { coKhoaBienHinh, noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
 import { dangKyFontKho } from './fontKho';
@@ -678,6 +681,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
   const cheHoa = useMemo(() => (cheHoaChuoi ? cheHoaChuoi.split(',') as HoaTron[] : []), [cheHoaChuoi]);
   // Người tách ở khung đang dừng (chỉ khi có lớp "sau người" đang hiện) — main chạy Vision trên khung đó.
   const [nguoi, datNguoi] = useState<{ t: number; img: HTMLImageElement } | null>(null);
+  const mnTruoc = useMatNa();
   const coSauNguoi = duAn.lop.some((l) => l.sauNguoi && !l.an && l.batDau <= t && t < l.ketThuc);
   // Nhớ theo tham chiếu: chuỗi 200 clip (kèm vệt reframe) mà stringify ở MỖI lần vẽ là hàng trăm KB chữ mỗi khung.
   const khoaChuoi = useMemo(() => JSON.stringify([duAn.chuoi, duAn.xuat]), [duAn.chuoi, duAn.xuat]);
@@ -744,7 +748,8 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
     const c = cv.getContext('2d')!;
     c.clearRect(0, 0, W, H);
     const tt = trangThaiTai(duAn, t, cauVi, cauGoc);
-    const ng = nguoi && Math.abs(nguoi.t - t) < 0.02 && !dangPhat ? nguoi.img : null;
+    // J3 — vật roto "trước" (MatNaXem cắt sẵn từ khung đang hiện) thay người của Vision — chạy được cả lúc đang phát.
+    const ng = mnTruoc.truoc ?? (nguoi && Math.abs(nguoi.t - t) < 0.02 && !dangPhat ? nguoi.img : null);
     if (ng) {
       // Chữ SAU người: vẽ lớp "sau người", dán người (tách bằng Vision ở main) lên, rồi tới các lớp thường.
       veLopPhu(c, duAn, tt, W, H, khoAnh, (l) => !!l.sauNguoi, false);
@@ -764,7 +769,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
       c2.clearRect(0, 0, W, H);
       veLopPhu(c2, duAn, tt, W, H, khoAnh, (l) => l.hoaTron === m && !l.sauNguoi, false);
     }
-  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter, cheHoa]);
+  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter, cheHoa, mnTruoc.truoc, mnTruoc.truoc ? mnTruoc.n : 0]);
 
   // Nền mờ: vẽ khung hình hiện tại phóng đầy + làm mờ (chỉ để hiển thị — không đọc pixel nên không lo "taint").
   useEffect(() => {
@@ -817,6 +822,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
             onEnded={khiHetTep}
           />
           <LookXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} />
+          <MatNaXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} mucId={mucId} />
           {duAn.multicam && <MulticamXem duAn={duAn} srcCua={srcCua} t={t} dangPhat={dangPhat} />}
           {duAn.videoPhu.length > 0 && <VideoPhuXem ds={duAn.videoPhu} srcCua={srcCua} fw={fw} fh={fh} t={t} dangPhat={dangPhat} />}
           {duAn.mau.toiVien > 0 && <div className="xem-toi-vien" style={{ opacity: duAn.mau.toiVien }} />}
@@ -832,6 +838,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
             {dang.map((l) => <OChon key={l.id} l={l} fw={fw} fh={fh} khoAnh={khoAnh} chon={l.id === chon} datChon={datChon} thucHien={thucHien} t={t} />)}
           </div>
           <LopVeHinh duAn={duAn} t={t} fw={fw} fh={fh} chon={chon} datChon={datChon} thucHien={thucHien} />
+          <LopMatNa duAn={duAn} t={t} fw={fw} fh={fh} chon={chon} thucHien={thucHien} mucId={mucId} />
         </div>
       </div>
       <div className="thanh-xem">{children}</div>

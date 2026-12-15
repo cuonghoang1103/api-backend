@@ -19,6 +19,7 @@ import { DAI_MAU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type DaiMau, t
 import { chuanHoaDiemToc, DONG_BANG_MAX, TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DiemToc, type DuongCong, type TiengToc } from './toc';
 import { chuanHoaLook, lookCoTacDung, type Look } from './look';
 import { chuanHoaDsLopMau, type LopMau } from './mauLop';
+import { chuanHoaVungMatNa, type VungMatNa } from './matNaClip';
 import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
 import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
@@ -198,12 +199,14 @@ export interface VideoPhu {
   amLuong: number;
   khoaMau: KhoaMau | null;
   an: boolean;
-  /** Mục kho nguồn (video stock B-roll) — để tự ghi nguồn / kiểm giấy phép khi xuất. */
   /** Hình khung (chỉ với 'khung'): 'tron' = cắt vuông giữa rồi bo TRÒN (camera PiP của bản quay). Thiếu = chữ nhật (bo góc `bo`). */
   hinh?: 'tron';
   /** Viền của khung (chỉ với 'khung'): màu + độ dày px khi cạnh ngắn khung = 1080; nằm TRONG khung. */
   vien?: { mau: string; day: number };
+  /** Mục kho nguồn (video stock B-roll) — để tự ghi nguồn / kiểm giấy phép khi xuất. */
   khoId?: string;
+  /** Mặt nạ (J3, `shared/matNaClip.ts`): chỉ giữ phần video phủ nằm TRONG các vùng. */
+  vungMatNa?: VungMatNa[];
   /** Khối chứa + vai gán riêng (J2). */
   khoi?: string;
   vai?: string;
@@ -231,13 +234,14 @@ export function chuanHoaVideoPhu(v: unknown, i: number): VideoPhu | null {
     amLuong: so(o.amLuong, 0, 0, 2),
     khoaMau: k ? { mau: mau(k.mau, '#00ff00'), nguong: so(k.nguong, 0.25, 0.01, 1), mem: so(k.mem, 0.1, 0, 1) } : null,
     an: bool(o.an, false),
-    ...(typeof o.khoId === 'string' && o.khoId && o.khoId.length <= 300 ? { khoId: o.khoId } : {}),
     ...(o.hinh === 'tron' && o.vua === 'khung' ? { hinh: 'tron' as const } : {}),
     ...(() => {
       const vn = (typeof o.vien === 'object' && o.vien ? o.vien : null) as Record<string, unknown> | null;
       const day = vn ? so(vn.day, 0, 0, 60) : 0;
       return vn && day > 0 && o.vua === 'khung' ? { vien: { mau: mau(vn.mau, '#ffffff'), day } } : {};
     })(),
+    ...(typeof o.khoId === 'string' && o.khoId && o.khoId.length <= 300 ? { khoId: o.khoId } : {}),
+    ...(chuanHoaVungMatNa(o.vungMatNa, true) ? { vungMatNa: chuanHoaVungMatNa(o.vungMatNa, true)! } : {}),
     ...chuanHoaNhomMuc(o),
   };
 }
@@ -327,6 +331,8 @@ export interface Clip {
   mauLop?: LopMau[];
   /** Look RIÊNG của clip (K1) — ghi đè look dự án trên khúc của clip này; look "không tác dụng" = cố ý không look. Thiếu = theo dự án. */
   look?: Look;
+  /** Vùng mặt nạ + hiệu ứng trong vùng (J3, `shared/matNaClip.ts`): làm mờ mặt / biển số, chỉnh màu trong vùng, roto vật nằm trước chữ. */
+  vungMatNa?: VungMatNa[];
 }
 
 /** Chuyển cảnh: `xfade:<tên>` (bộ lọc xfade của ffmpeg) hoặc kiểu dựng sẵn whip/zoom/spin/glitch…; dài 0,1–2 s. */
@@ -714,6 +720,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(chuanHoaDsLopMau(o.mauLop) ? { mauLop: chuanHoaDsLopMau(o.mauLop)! } : {}),
     ...(chuanHoaTheo(o.theo) ? { theo: chuanHoaTheo(o.theo) } : {}),
     ...(chuanHoaTuZoom(o.tuZoom) ? { tuZoom: chuanHoaTuZoom(o.tuZoom)! } : {}),
+    ...(chuanHoaVungMatNa(o.vungMatNa) ? { vungMatNa: chuanHoaVungMatNa(o.vungMatNa)! } : {}),
     ...chuanHoaNhomMuc(o),
   };
 }

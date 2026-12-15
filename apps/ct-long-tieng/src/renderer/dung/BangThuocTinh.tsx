@@ -22,6 +22,7 @@ import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import type { TuLieu } from '../../shared/ipc';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
 import { BangTocDo } from './BangTocDo';
+import { BangMatNa } from './BangMatNa';
 
 const TEN_LOAI = { chu: 'Chữ', anh: 'Ảnh / logo', hinh: 'Hình', nhan: 'Nhãn dán' } as const;
 const TEN_KHUNG = { goc: 'Tỉ lệ gốc', '16:9': '16:9', '9:16': '9:16 dọc', '1:1': 'Vuông 1:1' } as const;
@@ -198,6 +199,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
             <button className="nut nguy nho" onClick={() => { thucHien({ loai: 'xoaVideoPhu', id: vp.id }); datChon(null); }}>{Icon.xoa(12)} Xoá</button>
           </span>
         </div>
+        <BangMatNa duAn={duAn} doiTuong={vp.id} t={t} thucHien={thucHien} />
         <p className="goi-y" style={{ padding: '0 12px' }}>Video phủ nằm trên video chính, dưới chữ/sticker, và cùng chịu màu toàn bài. Tiếng mặc định tắt — giọng ở rãnh chính vẫn nghe.</p>
       </div>
     );
@@ -286,6 +288,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
           </span>
         </div>
         <BangTocDo clip={clip} duAn={duAn} t={t} thucHien={thucHien} />
+        <BangMatNa duAn={duAn} doiTuong={clip.id} t={t} thucHien={thucHien} />
         <p className="goi-y" style={{ padding: '0 12px' }}>Đổi “từ / đến” là cắt lại khúc dùng của nguồn — các clip sau tự dồn theo, lớp phủ giữ nguyên vị trí.</p>
       </div>
     );

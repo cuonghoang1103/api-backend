@@ -45,6 +45,7 @@ import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
 import { ghiGoiDangBai, khungThumbnail, soatBanXuat, THU_MUC_GOI } from './soatBanXuat';
 import { taoDoSau } from './doSau';
+import { bamMatNa, rotoChay, rotoKhung, rotoXoa } from './roto';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
 import { datApiCuongMini, hoiCuongMini, huyCuongMini, trangThaiCuongMini } from './troLyCuongMini';
@@ -597,6 +598,22 @@ function dangKyIpc(): void {
     const m = kiemMucId(id);
     return m ? dung.bamLop(hang.thuMucKetQua, m, v, lop) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
+  xuLy(KENH.rotoChay, (id: unknown, v: unknown, ts: unknown) => {
+    const m = kiemMucId(id);
+    return m ? rotoChay(hang.thuMucKetQua, m, v, ts) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.rotoKhung, (id: unknown, r: unknown, tu: unknown, so: unknown) => {
+    const m = kiemMucId(id);
+    return m ? rotoKhung(hang.thuMucKetQua, m, r, tu, so) : [];
+  });
+  xuLy(KENH.rotoXoa, (id: unknown, r: unknown) => {
+    const m = kiemMucId(id);
+    return m ? rotoXoa(hang.thuMucKetQua, m, r) : { ok: false };
+  });
+  xuLy(KENH.bamMatNa, (id: unknown, v: unknown, ts: unknown) => {
+    const m = kiemMucId(id);
+    return m ? bamMatNa(hang.thuMucKetQua, m, v, ts) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
   xuLy(KENH.khungMau, (id: unknown, v: unknown, t: unknown, cd: unknown) => {
     const m = kiemMucId(id);
     return m ? dung.khungMauThat(hang.thuMucKetQua, m, v, t, cd === 'nguoi' ? 'nguoi' : 'mau') : { ok: false, loi: 'Mã mục không hợp lệ.' };
@@ -743,10 +760,10 @@ function dangKyIpc(): void {
   xuLy(KENH.xuatDocCanh, (ph: unknown, i: unknown, ben: unknown, k: unknown) => dung.xuatDocCanh(ph, i, ben, k));
   xuLy(KENH.xuatKhungCanh, (ph: unknown, i: unknown, k: unknown, png: unknown) => dung.xuatKhungCanh(ph, i, k, png));
   // Tiến độ về ĐÚNG cửa sổ đã bắt đầu xuất (cửa sổ chính, hoặc cửa sổ ẩn của hàng đợi dựng đêm).
-  ipcMain.handle(KENH.xuatChay, (e, ph: unknown, ds: unknown, dsSau: unknown, hoa: unknown, maHoa: unknown) => {
+  ipcMain.handle(KENH.xuatChay, (e, ph: unknown, ds: unknown, dsSau: unknown, hoa: unknown, maHoa: unknown, matNa: unknown) => {
     if (!tuApp(e)) throw new Error('IPC bị từ chối');
     const wc = e.sender;
-    return dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => { if (!wc.isDestroyed()) wc.send(KENH.xuatTienDo, t); }, dsSau, hoa, maHoa);
+    return dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => { if (!wc.isDestroyed()) wc.send(KENH.xuatTienDo, t); }, dsSau, hoa, maHoa, matNa);
   });
   xuLy(KENH.xuatHuy, (ph: unknown) => dung.xuatHuy(ph));
   let henBaoTuLieu: NodeJS.Timeout | null = null;

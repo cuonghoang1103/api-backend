@@ -26,9 +26,10 @@ import { catTuDung, chenCat, chuanHoaCat, chuanHoaMulticam, datGocKhoang, doiGoc
 import { catKhoi, diKhoi, doiTenKhoi, gopKhoi, tachKhoi, thanhVien, xoaKhoi } from './khoi';
 import { batTatVai, datVai, ganVai } from './vai';
 import { catTheoKhuc, sinhTuZoom } from './tuZoom';
-import { apChayNguoc, apDongBang, apTocDo, type LenhChayNguoc, type LenhDongBang, type LenhTocDo } from './lenhToc';
 import { apVeDan, khoaMoi, loiBieuThuc, thoHinhMoi, type ThuocTinhBt } from './lenhHinh';
 import { apLenhAmTuDong, MO_TA_LENH_AM_TU_DONG, type LenhAmTuDong } from './lenhAmTuDong';
+import { apLenhMatNa, MO_TA_LENH_MAT_NA, type LenhMatNa } from './lenhMatNa';
+import { apChayNguoc, apDongBang, apTocDo, type LenhChayNguoc, type LenhDongBang, type LenhTocDo } from './lenhToc';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
@@ -123,7 +124,9 @@ export type Lenh =
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
   | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number }
   | { loai: 'datXuat'; chatLuong?: ChatLuong; kemPhuDeMem?: boolean }
-  | { loai: 'datAnhBia'; bat?: boolean; t?: number };
+  | { loai: 'datAnhBia'; bat?: boolean; t?: number }
+  // Mặt nạ trên clip / video phủ (J3, shared/lenhMatNa.ts)
+  | LenhMatNa;
 
 export type LoaiLenh = Lenh['loai'];
 
@@ -201,6 +204,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
   datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
+  ...MO_TA_LENH_MAT_NA,
   tocDo: 'SPEED RAMP (đường cong tốc độ kiểu CapCut/Premiere) cho clip id: preset montage | hero | bullet | jump-cut | flash-vao | flash-ra | tang | giam | nhay-vao | nhay-ra | deu (null = bỏ đường cong); HOẶC diem [[u, tốc độ]…] = đường tự chỉnh (u 0..1 = vị trí trong clip theo thứ tự phát, tốc độ 0,1..8; nội suy mượt kiểu bezier), vd chậm giữa clip [[0,1],[0.4,0.3],[0.6,0.3],[1,1]]; toc = tốc độ gốc nhân với đường cong; giuDai true = tự chỉnh toc để clip GIỮ độ dài cũ; tieng giu (giữ cao độ, mặc định) | tat-nhanh (tắt tiếng đoạn quá nhanh/chậm hoặc đổi gắt) | tat; noiSuy true = slow-mo mượt. Chữ/mốc trong clip dời theo nội dung, phần sau dồn theo.',
   dongBang: 'ĐÓNG BĂNG KHUNG (freeze frame): tách clip tại t (giây DỰNG) và chèn đoạn khung đứng dài dai giây (mặc định 1, tối đa 30); zoom true = zoom chậm vào trong lúc đứng hình; chu = chữ chú thích hiện suốt đoạn đứng; tatNhac true = tắt cả nhạc nền trong đoạn đứng (mặc định nhạc vẫn chạy, tiếng clip im). Phần sau lùi dai giây. Sửa khung đã có: {id, dai?, zoom?}.',
   chayNguoc: 'CHẠY NGƯỢC (reverse): id = cả clip, hoặc tu/den (giây DỰNG) = một đoạn (tự tách clip; nhiều clip thì đảo cả thứ tự). tieng giu (tiếng chạy ngược) | tat; bo true = trả về chạy xuôi. Thời lượng không đổi. App dựng tệp ngược nền (chia đoạn, không tràn RAM).',
@@ -920,6 +924,11 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'chayNguoc': return apChayNguoc(d, lenh);
     case 'datAnhBia':
       return { duAn: chuanHoaDuAn({ ...d, anhBia: { ...d.anhBia, ...pick(L, ['bat', 't']) } }) };
+    case 'themMatNa':
+    case 'suaMatNa':
+    case 'datKhoaMatNa':
+    case 'xoaMatNa':
+      return apLenhMatNa(d, lenh);
     default:
       return { duAn: d, loi: `Lệnh lạ: ${String((lenh as { loai?: unknown }).loai)}` };
   }

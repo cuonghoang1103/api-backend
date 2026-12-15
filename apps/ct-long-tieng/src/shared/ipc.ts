@@ -119,6 +119,10 @@ export const KENH = {
   tepJ7: 'ctlt:tep-j7',
   theoDoi: 'ctlt:theo-doi',
   bamLop: 'ctlt:bam-lop',
+  rotoChay: 'ctlt:roto-chay',
+  rotoKhung: 'ctlt:roto-khung',
+  rotoXoa: 'ctlt:roto-xoa',
+  bamMatNa: 'ctlt:bam-mat-na',
   troLyCo: 'ctlt:tro-ly-co',
   troLyHoi: 'ctlt:tro-ly-hoi',
   troLyHuy: 'ctlt:tro-ly-huy',
@@ -165,6 +169,11 @@ export const KENH = {
   congThucGhi: 'ctlt:cong-thuc-ghi',
   congThucXuat: 'ctlt:cong-thuc-xuat',
   congThucNhap: 'ctlt:cong-thuc-nhap',
+  hocAnhDoc: 'ctlt:hoc-anh-doc',
+  hocAnhGhi: 'ctlt:hoc-anh-ghi',
+  hocAnhTep: 'ctlt:hoc-anh-tep',
+  hocAnhAsr: 'ctlt:hoc-anh-asr',
+  hocAnhAi: 'ctlt:hoc-anh-ai',
   // Máy nhắc chữ (I2) — xem main/nhacChu.ts.
   nhacChuTrangThai: 'ctlt:nhac-chu-trang-thai',
   nhacChuMo: 'ctlt:nhac-chu-mo',
@@ -179,11 +188,6 @@ export const KENH = {
   nhacChuDoi: 'ctlt:nhac-chu-doi',
   nhacChuLenhToi: 'ctlt:nhac-chu-lenh-toi',
   nhacChuNghe: 'ctlt:nhac-chu-nghe',
-  hocAnhDoc: 'ctlt:hoc-anh-doc',
-  hocAnhGhi: 'ctlt:hoc-anh-ghi',
-  hocAnhTep: 'ctlt:hoc-anh-tep',
-  hocAnhAsr: 'ctlt:hoc-anh-asr',
-  hocAnhAi: 'ctlt:hoc-anh-ai',
   // Quay màn hình + camera + mic (I1)
   quayTrangThai: 'ctlt:quay-trang-thai',
   quayXinQuyen: 'ctlt:quay-xin-quyen',
@@ -419,7 +423,7 @@ export interface CtltApi {
   /** Bắt đầu mã hoá; tiến độ về qua `onTienDoXuat`. `doan` = chuỗi (chỉ số khung, độ dài giây) theo thời gian. */
   /** `doanSau` = tầng ảnh phủ đặt SAU người (chữ sau chủ thể) — cần tách người khi xuất. */
   /** `maHoa`: 'tu-dong' (mặc định — chip mã hoá của máy nếu có) | 'phan-mem' (x264) | 'hevc' (HEVC phần cứng); bộ hỏng thì main tự lùi bộ kế. */
-  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>, doanSau?: Array<{ k: number; dai: number }>, tangHoa?: Array<{ che: string; doan: Array<{ k: number; dai: number }> }>, maHoa?: 'tu-dong' | 'phan-mem' | 'hevc'): Promise<KetQuaThaoTac>;
+  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>, doanSau?: Array<{ k: number; dai: number }>, tangHoa?: Array<{ che: string; doan: Array<{ k: number; dai: number }> }>, maHoa?: 'tu-dong' | 'phan-mem' | 'hevc', matNa?: import('./matNaXuat').MatNaXuatVao): Promise<KetQuaThaoTac>;
   xuatHuy(phien: string): Promise<void>;
   onTienDoXuat(cb: (t: TienDoXuat) => void): () => void;
   /** Proxy / sóng âm / dải ảnh của bản video `ban` của mục; thiếu thì main tạo nền rồi báo `onTuLieuDoi`. */
@@ -497,6 +501,13 @@ export interface CtltApi {
   exHangNgayChay(mucId: string, o: { ngonNgu?: 'vi' | 'en'; tieuDe?: string; boQua?: string[] }): Promise<KetQuaThaoTac>;
   /** Bám vật dưới điểm neo của lớp (từ giây bắt đầu lớp) ⇒ các khoá vị trí theo giây dựng. */
   bamLop(mucId: string, duAn: DuAn, lopId: string): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; x: number; y: number }> }>;
+  /** J3 — Roto AI (SAM 2 trên máy): bấm điểm vào vật ở giây dựng t ⇒ chuỗi mặt nạ cạnh mục; `do` = số đo tốc độ. */
+  rotoChay(mucId: string, duAn: DuAn, thamSo: { clip: string; t: number; diem: number[][]; moHinh?: 'tiny' | 'small' }): Promise<import('./matNaXuat').KetQuaRoto>;
+  /** J3 — đọc `so` khung PNG (L + alpha) của chuỗi roto từ khung `tu`. */
+  rotoKhung(mucId: string, id: string, tu: number, so: number): Promise<Uint8Array[]>;
+  rotoXoa(mucId: string, id: string): Promise<{ ok: boolean }>;
+  /** J3 — bám mặt nạ theo vật (Vision): độ dời theo giây NGUỒN, chuẩn khung ra. */
+  bamMatNa(mucId: string, duAn: DuAn, thamSo: { clip: string; t: number; x: number; y: number; rong?: number; cao?: number }): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; dx: number; dy: number }> }>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */
   khungMau(mucId: string, duAn: DuAn, t: number, cheDo?: 'mau' | 'nguoi'): Promise<{ ok: boolean; loi?: string; url?: string }>;
   /** J7 — dựng (nếu chưa có) tệp chạy ngược / khung đứng của clip ⇒ URL phát (xem `shared/tepJ7.ts`). */

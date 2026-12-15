@@ -59,3 +59,6 @@ export function khoiDongUi04(kho: KhoLuu | null = khoMacDinh(), goc: GocHtml | n
 const dangKy = (f: () => void) => { nghe.add(f); return () => { nghe.delete(f); }; };
 /** Cờ hiện hành, vẽ lại khi Cài đặt đổi cờ. */
 export function useUi04(): boolean { return useSyncExternalStore(dangKy, ui04Bat, ui04Bat); }
+
+// Móc thử (CDP): bật / tắt giao diện 0.4 như công tắc Cài đặt — để chụp ảnh trước / sau.
+if (typeof window !== 'undefined') (window as unknown as Record<string, unknown>).__ctltUi04 = { bat: (b: boolean) => datUi04(b), la: ui04Bat };

@@ -121,6 +121,16 @@ export function BangCongCu(p: {
         ))}
       </nav>
       <div className="noi-cc">
+        {(() => {
+          // UI04: nhãn vùng — "Thư viện" khi đang ở Media, còn lại là tên công cụ (chỉ hiện ở giao diện 0.4).
+          const r = RAY.find((x) => x.k === tab);
+          return (
+            <div className="ui04-dau-vung ui04-chi" aria-hidden>
+              <span className="ui04-nhan-vung">{tab === 'media' ? 'Thư viện' : 'Công cụ'}</span>
+              <b>{tab === 'media' ? 'Media' : r?.ten}</b>
+            </div>
+          );
+        })()}
         <NoiDung {...p} />
       </div>
     </aside>
@@ -210,7 +220,8 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
               </div>
             </>
           )}
-          <h4 className="nhan-nho">Video trong thư viện <button className="nut trong nho" style={{ marginLeft: 'auto' }} onClick={() => void lamMoiMucs()} aria-label="Tải lại danh sách">{Icon.thuLai(12)}</button></h4>
+          <h4 className="nhan-nho">Video trong thư viện <button className="nut trong nho" style={{ marginLeft: 'auto' }} onClick={() => void lamMoiMucs()} aria-label="Tải lại danh sách" data-goi-y="Tải lại danh sách">{Icon.thuLai(12)}</button></h4>
+          {video.length === 0 && duAn.doanCon.length === 0 && <p className="ui04-trong ui04-chi" role="note">Thư viện trống — kéo tệp video vào cửa sổ để bắt đầu.</p>}
           <div className="ds-nguon">
             {video.map((v) => {
               const x: ChonNguon = { loai: 'muc', id: v.id };

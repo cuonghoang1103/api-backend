@@ -114,7 +114,7 @@ export function AmThanhTuDong({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn;
         )}
 
         <label data-goi-y="Keyframe trên nhạc nền: hạ khi có lời (đo độ to kênh giọng), hạ thêm dưới SFX lớn. Xem trước = bản xuất.">Ducking</label>
-        <span className="goi-y">{!coNhac ? 'Chưa có nhạc nền.' : coKf ? 'Nhạc đang có keyframe ducking.' : duAn.amThanh.giamNhacKhiNoi ? 'Đang dùng kiểu cũ (sidechain).' : 'Chưa ducking.'}</span>
+        <span className="goi-y">{!coNhac ? 'Chưa có nhạc nền.' : coKf ? (duAn.amThanh.ducking ? 'Đang ducking — sửa clip / nhạc / SFX là tự dựng lại.' : 'Nhạc đang có keyframe ducking.') : duAn.amThanh.giamNhacKhiNoi ? 'Đang dùng kiểu cũ (sidechain).' : 'Chưa ducking.'}</span>
         {truot('Hạ khi có lời', 'muc', -30, 0, 1, ' dB', 'Nhạc thấp hơn bao nhiêu dB lúc có lời')}
         {truot('Tấn công', 'tanCong', 20, 1000, 10, ' ms', 'Dốc xuống — xong đúng lúc lời bắt đầu')}
         {truot('Nhả', 'nha', 50, 2000, 50, ' ms', 'Dốc trả lên sau khi dứt lời')}

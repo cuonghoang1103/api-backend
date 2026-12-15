@@ -67,7 +67,7 @@ const ducking: XuLyCongCu = async (o, n) => {
     ketQua: {
       cauHinh: cfg, doanLoi: r.doan.length, giayCoLoi: r2(giay), tiLeLoi: r2(giay / Math.max(1, tong)), nguonDo: r.nguon === 'do-am' ? 'đo độ to kênh giọng (ebur128, 0,1 s)' : 'câu phụ đề',
       sfxLon: doanSfxLon(k.duAn ?? n.duAn).length, mau: r.doan.slice(0, 8).map((x) => [r2(x[0]), r2(x[1])]),
-      ghiChu: `Nhạc hạ ${cfg.muc} dB khi có lời (xuống xong đúng lúc lời bắt đầu, dốc ${cfg.tanCong} ms; trả lên trong ${cfg.nha} ms), hạ thêm ${cfg.sfx} dB dưới SFX lớn. Xem trước và bản xuất đọc cùng đường keyframe. Sửa clip / thêm SFX sau đó thì gọi lại ducking.`,
+      ghiChu: `Nhạc hạ ${cfg.muc} dB khi có lời (xuống xong đúng lúc lời bắt đầu, dốc ${cfg.tanCong} ms; trả lên trong ${cfg.nha} ms), hạ thêm ${cfg.sfx} dB dưới SFX lớn. Xem trước và bản xuất đọc cùng đường keyframe. Từ giờ sửa clip / dời nhạc / thêm SFX ⇒ app tự dựng lại ducking (0,8 s sau thay đổi cuối, gộp vào bước ⌘Z đó) — không cần gọi lại; tat: true để tắt.`,
     },
   };
 };

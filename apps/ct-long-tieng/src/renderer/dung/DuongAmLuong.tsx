@@ -3,9 +3,11 @@
  * Khối đang CHỌN: bấm lên đường ⇒ thêm điểm (kéo luôn được), kéo điểm ⇒ đổi mốc / mức (dọc: 0,5 dB mỗi px), bấm đúp hoặc ⌥-bấm điểm ⇒ xoá.
  * Khối không chọn: chỉ vẽ đường (nếu có điểm), không bắt chuột — kéo khối như cũ. Mỗi lần kéo là MỘT bước ⌘Z.
  * Điểm = [giây kể từ đầu khối, dB]; xem trước và bản xuất cùng dùng `shared/mixer.ts` (nội suy tuyến tính theo dB).
+ * K5: nhạc có đường ducking tự động (`kfTu` = AmPhu.kfTuDong) ⇒ vẽ thêm ĐƯỜNG HIỆU LỰC (tay + tự động, đúng thứ nghe được) nét đứt
+ * mờ + tô nhạt phần ducking lấy đi bên dưới đường tay. Chỉ để xem — không bắt chuột; kéo / thêm điểm vẫn chỉ trên đường tay.
  */
 import { useRef, useState } from 'react';
-import { datDiemKf, dbTaiKf, KF_DB_MIN, type DiemAm } from '../../shared/mixer';
+import { congKf, datDiemKf, dbTaiKf, KF_DB_MIN, type DiemAm } from '../../shared/mixer';
 import type { ThucHien } from './TrinhDung';
 
 /** Thang dọc: mép trên +6 dB, mép dưới −30 dB; kéo chạm đáy = −60 dB (coi như tắt). */
@@ -15,13 +17,13 @@ const LE = 3;
 
 const soDb = (d: number) => `${d > 0 ? '+' : ''}${(Math.round(d * 10) / 10).toFixed(1).replace('.', ',').replace('-', '−')} dB`;
 
-export function DuongAmLuong({ id, kf, dai, chon, thucHien }: { id: string; kf: DiemAm[] | undefined; dai: number; chon: boolean; thucHien: ThucHien }) {
+export function DuongAmLuong({ id, kf, kfTu, dai, chon, thucHien }: { id: string; kf: DiemAm[] | undefined; kfTu?: DiemAm[]; dai: number; chon: boolean; thucHien: ThucHien }) {
   const svg = useRef<SVGSVGElement>(null);
   const [kich, datKich] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [keo, datKeo] = useState<{ t: number; db: number } | null>(null);
   const phien = useRef(0);
   const do_ = () => { const r = svg.current?.getBoundingClientRect(); if (r && (Math.abs(r.width - kich.w) > 0.5 || Math.abs(r.height - kich.h) > 0.5)) datKich({ w: r.width, h: r.height }); };
-  if (!kf?.length && !chon) return null;
+  if (!kf?.length && !kfTu?.length && !chon) return null;
 
   const { w, h } = kich;
   const yCua = (db: number) => (db <= DB_DUOI ? h - 1 : LE + ((DB_TREN - Math.min(DB_TREN, db)) / (DB_TREN - DB_DUOI)) * Math.max(1, h - 2 * LE - 1));
@@ -80,6 +82,12 @@ export function DuongAmLuong({ id, kf, dai, chon, thucHien }: { id: string; kf: 
   const ds = kf ?? [];
   const diem = ds.length ? [[0, dbTaiKf(ds, 0)] as DiemAm, ...ds, [dai, dbTaiKf(ds, dai)] as DiemAm] : [[0, 0] as DiemAm, [dai, 0] as DiemAm];
   const duong = diem.map((p, i) => `${i ? 'L' : 'M'}${xCua(p[0]).toFixed(1)} ${yCua(p[1]).toFixed(1)}`).join(' ');
+  // Đường hiệu lực = tay + tự động (cộng dB), lấy mẫu ở mọi mốc của cả hai đường (tổng hai đường gấp khúc là gấp khúc ⇒ đúng tuyệt đối).
+  const hl = kfTu?.length ? congKf(ds, kfTu) ?? [] : [];
+  const mocHl = hl.length ? [...new Set([0, dai, ...ds.map((p) => p[0]), ...hl.map((p) => p[0])].filter((x) => x >= 0 && x <= dai))].sort((a, b) => a - b) : [];
+  const xy = (t: number, db: number) => `${xCua(t).toFixed(1)} ${yCua(db).toFixed(1)}`;
+  const duongHl = mocHl.map((t, i) => `${i ? 'L' : 'M'}${xy(t, dbTaiKf(hl, t))}`).join(' ');
+  const vungHl = mocHl.length ? `${duongHl} ${[...mocHl].reverse().map((t) => `L${xy(t, ds.length ? dbTaiKf(ds, t) : 0)}`).join(' ')} Z` : '';
   return (
     <svg
       ref={(el) => { (svg as React.MutableRefObject<SVGSVGElement | null>).current = el; if (el) do_(); }}
@@ -88,7 +96,13 @@ export function DuongAmLuong({ id, kf, dai, chon, thucHien }: { id: string; kf: 
     >
       {w > 0 && (
         <>
-          <path d={duong} fill="none" stroke="currentColor" strokeWidth={ds.length ? 1.5 : 1} strokeOpacity={ds.length ? 0.95 : 0.45} strokeDasharray={ds.length ? undefined : '3 3'} />
+          {duongHl && (
+            <g className="duong-am-hieu-luc" data-kf-tu-dong={kfTu?.length ?? 0}>
+              <path d={vungHl} fill="currentColor" fillOpacity={0.12} stroke="none" />
+              <path d={duongHl} fill="none" stroke="currentColor" strokeWidth={1} strokeOpacity={0.55} strokeDasharray="1.5 2.5" strokeLinecap="round" />
+            </g>
+          )}
+          {(ds.length > 0 || chon) && <path d={duong} fill="none" stroke="currentColor" strokeWidth={ds.length ? 1.5 : 1} strokeOpacity={ds.length ? 0.95 : 0.45} strokeDasharray={ds.length ? undefined : '3 3'} />}
           {chon && <path d={duong} fill="none" stroke="transparent" strokeWidth={9} style={{ pointerEvents: 'stroke', cursor: 'copy' }} onPointerDown={themDiem}><title>Bấm để thêm điểm âm lượng · kéo điểm để chỉnh · bấm đúp điểm để xoá</title></path>}
           {ds.map((p) => (
             <circle

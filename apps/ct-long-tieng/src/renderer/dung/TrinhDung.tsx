@@ -17,6 +17,7 @@ import { useNguonTieng } from './ngheNhuXuat';
 import { NutDongBo } from './HopDongBo';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
 import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type Lenh, type LichSu } from '../../shared/lenh';
+import { useDuckingTuDong } from './duckingTuDongDung';
 import { docSrt } from '../../shared/srt';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import type { MoPhat } from '../App';
@@ -247,6 +248,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
   const hoanTacF = useCallback(() => { if (lsRef.current) { const x = hoanTac(lsRef.current); lsRef.current = x; datLs(x); } }, []);
   const lamLaiF = useCallback(() => { if (lsRef.current) { const x = lamLai(lsRef.current); lsRef.current = x; datLs(x); } }, []);
+  // K5: ducking đang bật ⇒ sửa clip / nhạc / SFX xong 0,8 s tự dựng lại đường ducking, gộp vào bước ⌘Z vừa làm.
+  useDuckingTuDong({ mucId, ls, lsRef, datLs, conMo: () => phien.current.conMo(), thoiLuong, cauVi });
 
 
   // ── Tự lưu (0,7 s sau thay đổi cuối); đổi dự án / đóng / tải lại khi còn sửa đổi chưa lưu ⇒ LƯU NGAY vào đúng mục này ──

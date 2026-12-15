@@ -25,6 +25,7 @@ import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLotti
 import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
 import { chuanHoaKfAm, chuanHoaMixer, type DiemAm, type Mixer } from './mixer';
 import { chuanHoaTuZoom, type DiemZoom } from './tuZoom';
+import { chuanHoaDucking, type CauHinhDucking } from './amTuDong';
 import { chuanHoaMulticam, type Multicam } from './multicam';
 import { chuanHoaCauHinhVai, chuanHoaDsKhoi, chuanHoaNhomMuc, donKhoi, type CauHinhVai, type Khoi } from './vai';
 import { chuanHoaHinhMoRong, KIEU_HINH, type HinhMoRong } from './hinh';
@@ -386,7 +387,7 @@ export interface DuAn {
   mocNguon: number[];
   /** khuNhieu = khử ồn tiếng clip; giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói; chuanHoa = cả bản về −14 LUFS. */
   /** lamSach = "Làm sạch tiếng thu" (I3, shared/lamSachThu.ts) — bật thì THAY khuNhieu + lamRoGiong ở bản xuất. */
-  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean; lamRoGiong?: boolean; lamSach?: LamSachThu; /** Mixer (J5, shared/mixer.ts): dải kênh giọng / nhạc / hiệu ứng + master. Thiếu = không xử lý gì thêm. */ mixer?: Mixer };
+  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean; lamRoGiong?: boolean; lamSach?: LamSachThu; /** Mixer (J5, shared/mixer.ts): dải kênh giọng / nhạc / hiệu ứng + master. Thiếu = không xử lý gì thêm. */ mixer?: Mixer; /** K5: cấu hình ducking keyframe đang BẬT (lệnh duckingNhac ghi, tat xoá) — có thì sửa clip / nhạc / SFX ⇒ tự chạy lại ducking (`shared/duckingTuDong.ts`). */ ducking?: CauHinhDucking };
   lop: Lop[];
   amPhu: AmPhu[];
   videoPhu: VideoPhu[];
@@ -838,6 +839,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
       ...(am.lamRoGiong === true ? { lamRoGiong: true } : {}),
       ...(chuanHoaLamSach(am.lamSach) ? { lamSach: chuanHoaLamSach(am.lamSach) } : {}),
       ...(chuanHoaMixer(am.mixer) ? { mixer: chuanHoaMixer(am.mixer)! } : {}),
+      ...(am.ducking && typeof am.ducking === 'object' ? { ducking: chuanHoaDucking(am.ducking) } : {}),
     },
     lop,
     amPhu: (() => {

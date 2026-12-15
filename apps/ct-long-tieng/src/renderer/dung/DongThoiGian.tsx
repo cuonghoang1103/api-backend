@@ -563,7 +563,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
           data-goi-y={`${m.ten} · ${tgChinhXac(m.batDau)} – ${tgChinhXac(m.ketThuc)}${m.lapLai ? ' · lặp' : ''}`}
         >
           {kieu === 'nhac' ? Icon.nhac(11) : Icon.loa(11)}<span>{m.ten}</span>
-          <DuongAmLuong id={m.id} kf={m.kfAm} dai={m.ketThuc - m.batDau} chon={m.id === chon} thucHien={(l, k) => S.current.thucHien(l, k)} />
+          <DuongAmLuong id={m.id} kf={m.kfAm} kfTu={m.kfTuDong} dai={m.ketThuc - m.batDau} chon={m.id === chon} thucHien={(l, k) => S.current.thucHien(l, k)} />
           <i className="mep trai" onPointerDown={(e) => keoAm(e, m, 'trai')} />
           <i className="mep phai" onPointerDown={(e) => keoAm(e, m, 'phai')} />
         </div>

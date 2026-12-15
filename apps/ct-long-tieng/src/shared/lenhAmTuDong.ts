@@ -5,6 +5,7 @@
  *   duckingNhac  — keyframe âm lượng ducking cho MỌI nhạc nền từ các đoạn có lời (+ SFX lớn của dự án); tắt bộ ducking sidechain cũ
  *                  (`giamNhacKhiNoi`) để khỏi hạ hai lần. `tat: true` ⇒ bỏ đường ducking, bật lại sidechain. Đường ducking nằm ở
  *                  `kfTuDong` (riêng), CỘNG dB với keyframe tay `kfAm` khi dựng tiếng ⇒ chạy lại / tắt không bao giờ đụng keyframe tay.
+ *                  Cấu hình ghi vào `amThanh.ducking` (tat xoá) ⇒ trình dựng TỰ chạy lại khi sửa clip / nhạc / SFX (`duckingTuDong.ts`).
  *   datNhacNen   — đặt MỘT bài nền với điểm vào / mờ cuối (kết quả `diemVaoRa`), mặc định thay nhạc nền cũ.
  */
 import { chuanHoaAmPhu, chuanHoaDuAn, type AmPhu, type DuAn } from './duAn';
@@ -61,7 +62,8 @@ export function apLenhAmTuDong(d: DuAn, lenh: LenhAmTuDong): KQ {
       if (!nhac.length) return { duAn: d, loi: 'Dự án chưa có nhạc nền để ducking.' };
       if (lenh.tat) {
         const amPhu = d.amPhu.map((a) => { if (a.kieu === 'sfx' || !a.kfTuDong) return a; const { kfTuDong: _bo, ...con } = a; return con; });
-        return { duAn: chuanHoaDuAn({ ...d, amPhu, amThanh: { ...d.amThanh, giamNhacKhiNoi: true } }) };
+        const { ducking: _tat, ...am } = d.amThanh;
+        return { duAn: chuanHoaDuAn({ ...d, amPhu, amThanh: { ...am, giamNhacKhiNoi: true } }) };
       }
       if (!Array.isArray(lenh.loi)) return { duAn: d, loi: 'Cần loi = [[đầu, cuối]…] (giây dựng) — dùng công cụ ducking để đo đoạn có lời.' };
       const loi: Doan[] = gopDoanAm(lenh.loi.filter((x): x is [number, number] => Array.isArray(x) && so(x[0]) && so(x[1])).map((x) => [Math.max(0, x[0]), x[1]] as Doan));
@@ -73,7 +75,7 @@ export function apLenhAmTuDong(d: DuAn, lenh: LenhAmTuDong): KQ {
         const kf = kfDucking(duong, a);
         return kf ? { ...con, kfTuDong: kf } : con;
       });
-      return { duAn: chuanHoaDuAn({ ...d, amPhu, amThanh: { ...d.amThanh, giamNhacKhiNoi: false } }) };
+      return { duAn: chuanHoaDuAn({ ...d, amPhu, amThanh: { ...d.amThanh, giamNhacKhiNoi: false, ducking: cfg } }) };
     }
     case 'datNhacNen': {
       const tong = tongDaiChuoi(d.chuoi);

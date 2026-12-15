@@ -42,8 +42,8 @@ export function useNaoTroLy(coClaude: boolean | null): TrangThaiNao {
 
 export function ChonNaoTroLy({ nao, khoa }: { nao: TrangThaiNao; khoa?: boolean }) {
   const muc: Array<{ id: NaoTroLy; ten: string; co: boolean | null; goiY: string }> = [
-    { id: 'claude', ten: 'Claude Code trên máy', co: nao.coClaude, goiY: 'Chạy Claude Code cài trên máy này, tài khoản Claude của bạn' },
-    { id: 'cuongmini', ten: 'CuongMini (máy chủ)', co: nao.coMayChu, goiY: 'Chạy trên máy chủ cuongthai.com bằng mã kết nối của app — không cần cài gì' },
+    { id: 'claude', ten: 'Claude Code', co: nao.coClaude, goiY: 'Claude Code trên máy này — tài khoản Claude của bạn' },
+    { id: 'cuongmini', ten: 'CuongMini', co: nao.coMayChu, goiY: 'CuongMini trên máy chủ cuongthai.com, dùng mã kết nối của app — không cần cài gì' },
   ];
   return (
     <div className="phan-doan" role="group" aria-label="Bộ não của trợ lý">

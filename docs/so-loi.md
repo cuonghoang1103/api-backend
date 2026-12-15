@@ -2966,3 +2966,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `troLyBuoc.ts › nhanBuoc(ten, bangCu)` = bảng cũ nếu có, không thì `cauDaXong(cauBuoc(ten).chu)` ("Đang tự kiểm bản dựng" ⇒ "Tự kiểm bản dựng"); `moTaBuoc` gọi nó; 2 test.
 - **Ảnh hưởng:** gói 0.4.0 (dựng trước bản sửa) — dòng lịch sử của công cụ mới hiện tên thô; không mất dữ liệu, không đổi hành vi. Bản sau có sửa.
 - **Bài học:** khi đã có bảng "nguồn sự thật" có test phủ, mọi chỗ hiện tên phải đọc từ nó — một bảng cũ song song sẽ âm thầm thiếu dòng mỗi khi thêm công cụ.
+
+### 16/12/2026 — CT Lồng Tiếng (L2, chưa phát hành): `phong_cach hoc {mucId}` bị chặn "trình dựng đang mở dự án khác"; preset làm phụ đề khổng lồ
+- **Triệu chứng:** thử thật cổng 9498: học mẫu từ mục thư viện khác dự án đang mở ⇒ lỗi "Lệnh gửi cho dự án … nhưng trình dựng đang mở …", không đo gì. Sau khi áp preset TikTok (1 từ/dòng), phụ đề câu dài thành 3 dòng chữ cỡ 99 che nửa khung.
+- **Nguyên nhân:** `apps/ct-long-tieng/resources/mcp/cong-cu/phong-cach.json` dùng tham số `mucId` cho MẪU, mà khung Trợ lý coi `mucId` là dự án đích và chặn khi khác; `src/shared/phongCach.ts › kieuPhuDeTuPC` chép nguyên cỡ chữ đo được của mẫu từng cụm sang phụ đề cả câu.
+- **Cách sửa:** đổi tên tham số thành `mucMau` (schema + HUONG_DAN + huong-dan-ngoai); trần cỡ 72 khi mẫu < 3 từ/dòng (chữ to từng cụm ⇒ gợi ý `phu_de_dong`). Test `phongCach.test.ts`. Commit L2 đầu tiên (chưa từng phát hành bản lỗi).
+- **Ảnh hưởng:** chỉ bản đang soạn L2; không ai dùng.
+- **Bài học:** công cụ MCP nhận "một mục khác dự án đang mở" thì KHÔNG đặt tên `mucId` (từ khoá chặn chéo dự án); số đo của mẫu phải dịch theo NGỮ CẢNH đích (cụm 1 từ ≠ cả câu), không chép thẳng.

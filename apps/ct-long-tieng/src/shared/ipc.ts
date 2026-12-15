@@ -49,6 +49,7 @@ import type { DoBanXuat } from './soatBanXuat';
 import type { KetQuaQuay, NguonManHinh, QuyenMay, TienDoQuay, TrangThaiQuayMay } from './quay';
 import type { DinhDangTieng } from './xuatTieng';
 import type { ChiMucVideo } from './hieuVideo';
+import type { PhongCach } from './phongCach';
 
 /** L3: một khung Vision của tự kiểm — hộp [x, y, w, h] chuẩn 0..1 gốc trên-trái. */
 export interface KhungVisionTuKiem { mat: Array<[number, number, number, number]>; nguoi: Array<[number, number, number, number]>; noiBat: [number, number, number, number] | null }
@@ -190,6 +191,10 @@ export const KENH = {
   hieuVideo: 'ctlt:hieu-video',
   // L3 — tự kiểm: Apple Vision trên khung nền của bản nháp (main/tuKiem.ts).
   tuKiemVision: 'ctlt:tu-kiem-vision',
+  // L2 — học theo mẫu: preset phong cách (main/phongCach.ts, userData/phong-cach.json).
+  phongCachHoc: 'ctlt:phong-cach-hoc',
+  phongCachDoc: 'ctlt:phong-cach-doc',
+  phongCachSua: 'ctlt:phong-cach-sua',
   nhapDuong: 'ctlt:nhap-duong',
   // Công thức của tôi (M2) — xem main/congThuc.ts.
   congThucDoc: 'ctlt:cong-thuc-doc',
@@ -587,6 +592,10 @@ export interface CtltApi {
   hieuVideo(mucId: string, o?: { chay?: boolean; cho?: boolean; lamLai?: boolean; chepLoi?: boolean; anh?: boolean }): Promise<KetQuaHieuVideo>;
   /** L3 tự kiểm: mặt / người / vùng nổi bật (Apple Vision) của các khung BGRA W×H (≤ 64) — chuẩn 0..1 gốc trên-trái. */
   tuKiemVision(khung: Uint8Array[], W: number, H: number): Promise<{ ok: boolean; loi?: string; khung?: KhungVisionTuKiem[] }>;
+  /** L2: học phong cách từ mục thư viện / tệp / link / ảnh / mô tả ⇒ preset (chỉ số đo) và lưu. */
+  phongCachHoc(y: { mucId?: string; tep?: string; link?: string; anh?: string[]; moTa?: string; ten?: string }): Promise<{ ok: boolean; loi?: string; pc?: PhongCach; doMat?: Record<string, number> }>;
+  phongCachDoc(): Promise<{ ds: PhongCach[]; tep: string; canhBao?: string }>;
+  phongCachSua(hanhDong: 'xoa' | 'doi-ten', khoa: string, ten?: string): Promise<{ ok: boolean; loi?: string; pc?: PhongCach }>;
   /** Nhập một thư mục cảnh quay (các video ngay trong thư mục) hoặc một tệp video vào thư viện theo đường dẫn. */
   nhapDuong(duong: string): Promise<{ ok: boolean; loi?: string; them: string[] }>;
   /** I5 học tiếng Anh: dữ liệu học `hoc-tieng-anh.json` của mục (null = chưa có). */

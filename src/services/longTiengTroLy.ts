@@ -92,6 +92,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'tim_doan',
   // cong-cu/tu-kiem.json (L3 — vòng tự kiểm sau khi sửa: nháp nhanh + Vision + đo tiếng ⇒ lỗi có mốc + lệnh sửa)
   'tu_kiem',
+  // cong-cu/phong-cach.json (L2 — học theo mẫu: preset phong cách chỉ số đo; hoc / ds / xem / ap / doi_ten / xoa)
+  'phong_cach',
   // cong-cu/ung-dung.json (mo_du_an là `chiNgoai` — chỉ Claude Code ngoài app, Trợ lý trong app không có)
   'trang_thai_app', 'danh_sach_muc',
 ]);

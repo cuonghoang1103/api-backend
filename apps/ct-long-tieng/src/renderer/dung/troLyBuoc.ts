@@ -24,6 +24,7 @@ export const CAU_BUOC: Record<string, string> = {
   hieu_video: 'Đang xem và nghe toàn bộ video', thao_tac: 'Đang thao tác trên bản dựng',
   tim_doan: 'Đang tìm đoạn theo nội dung',
   tu_kiem: 'Đang tự kiểm bản dựng',
+  phong_cach: 'Đang học / áp phong cách mẫu',
   // Nhóm cong-cu/*.json
   sfx_tu_dong: 'Đang thêm âm thanh hiệu ứng', ducking: 'Đang hạ nhạc khi có giọng', chon_nhac: 'Đang chọn nhạc nền',
   doc_brand: 'Đang đọc bộ nhận diện', sua_brand: 'Đang sửa bộ nhận diện', ap_brand: 'Đang áp bộ nhận diện',

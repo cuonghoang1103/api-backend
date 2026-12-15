@@ -40,6 +40,7 @@ import { docConTro } from './tuZoom';
 import { dinhDangTiengCo } from './xuatTieng';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import * as hieu from './hieuVideo';
+import * as phongCach from './phongCach';
 import { visionKhungTuKiem } from './tuKiem';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
@@ -744,6 +745,17 @@ function dangKyIpc(): void {
   xuLy(KENH.viralGhi, async (id: unknown, b: unknown) => { const m = kiemMucId(id); return m ? ghiViral(hang.thuMucKetQua, m, b) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   // L3 — tự kiểm: Vision trên khung nền bản nháp (không đụng tệp, chỉ đọc khung renderer gửi).
   xuLy(KENH.tuKiemVision, (k: unknown, w: unknown, h: unknown) => visionKhungTuKiem(k, w, h));
+  // L2 — học theo mẫu: đo mẫu trên máy ⇒ preset phong cách (chỉ số đo) ở userData/phong-cach.json.
+  xuLy(KENH.phongCachHoc, async (y0: unknown) => {
+    const y = (typeof y0 === 'object' && y0 ? y0 : {}) as Record<string, unknown>;
+    const s = (k: string) => (typeof y[k] === 'string' && (y[k] as string).trim() ? (y[k] as string).trim().slice(0, 2000) : undefined);
+    const m = s('mucId');
+    if (m && !kiemMucId(m)) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const anh = Array.isArray(y.anh) ? y.anh.filter((x): x is string => typeof x === 'string').slice(0, 4) : undefined;
+    return phongCach.hocPhongCach(hang.thuMucKetQua, { mucId: m, tep: s('tep'), link: s('link'), anh, moTa: s('moTa'), ten: s('ten') });
+  });
+  xuLy(KENH.phongCachDoc, () => phongCach.docPhongCach());
+  xuLy(KENH.phongCachSua, (hd: unknown, k: unknown, ten: unknown) => phongCach.suaPhongCach(hd, k, ten));
   // L1 — hiểu video: đọc chỉ mục (bộ đệm theo vân tay tệp), lập nền / đợi lập, kèm contact sheet.
   xuLy(KENH.hieuVideo, async (id: unknown, o0: unknown) => {
     const m = kiemMucId(id);

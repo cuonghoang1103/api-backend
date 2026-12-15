@@ -1,0 +1,26 @@
+[
+  {
+    "name": "phong_cach",
+    "description": "HỌC THEO MẪU (\"công thức phong cách\"): đo một video / ảnh / link tham khảo TRÊN MÁY (ffmpeg + Apple Vision + bắt nhịp, miễn phí) ⇒ preset chỉ gồm SỐ ĐO: nhịp cắt (giây/cảnh, phân bố, nhịp đổi hình), chuyển cảnh (cắt cứng / mờ / qua đen / chớp / whip-zoom), phụ đề (vị trí, cỡ tương đối, từ/dòng, IN HOA, nền/viền, màu chữ), màu (thống kê Lab, sáng, tương phản, bão hoà, nhiệt độ, khung đen, look sẵn có gần nhất), âm (có nhạc, BPM, nền dưới giọng dB, SFX ở chỗ đổi cảnh), cấu trúc (hook giây, chữ lớn đầu, kêu gọi cuối). CHỈ PHÂN TÍCH PHONG CÁCH: không chép đoạn video, khung hình, lời, chữ OCR hay nhạc của mẫu vào dự án; preset không lưu nội dung gốc (link tải về thư mục tạm, đo xong xoá). hanhDong: hoc {mucMau (mã mục thư viện làm mẫu, dùng lại chỉ mục hieu_video nếu có) | tep (đường dẫn tuyệt đối video/ảnh người dùng đưa) | link (tải bằng yt-dlp; nền tảng chặn ⇒ bảo người dùng tải về rồi kéo vào thư viện) | anh [đường dẫn ảnh: khung màu / kiểu chữ] | moTa (mô tả bằng chữ: \"nhịp nhanh, phụ đề vàng in hoa giữa, màu ấm điện ảnh\"), ten?} ~20–60 s một video · ds · xem {id} · ap {id, phan? [mau, phuDe, chuyenCanh, nhip, am] (mặc định tất cả), cachMau? khop (mặc định: lớp màu \"Phong cách · màu\" khớp Lab, mạnh 0,6) | look | ca-hai, manhMau? 0..1} = áp lên dự án ĐANG MỞ bằng lệnh sẵn có, MỘT bước ⌘Z, không xoá / không sửa chữ của người dùng (nhịp = tách clip ở khe giữa câu + zoom chậm xen kẽ; chuyển cảnh chỉ khi dự án chưa có; phụ đề chỉ đổi kiểu, không tự bật) — trả daLam / boQua / goiY (vd phu_de_dong, chon_nhac, sfx_tu_dong) · doi_ten {id, tenMoi} · xoa {id}. Số đo là heuristic, đọc tomTat trước khi áp; video đồ hoạ nền tối chỉ khớp sắc màu, không kéo độ sáng.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "hanhDong": { "type": "string", "enum": ["hoc", "ds", "xem", "ap", "doi_ten", "xoa"] },
+        "mucMau": { "type": "string", "description": "hoc: mã mục thư viện làm mẫu (danh_sach_video). Không dùng mucId — mucId là dự án đang mở." },
+        "tep": { "type": "string", "description": "hoc: đường dẫn tuyệt đối video / ảnh mẫu do người dùng đưa." },
+        "link": { "type": "string", "description": "hoc: link video mẫu (http/https)." },
+        "anh": { "type": "array", "items": { "type": "string" }, "description": "hoc: đường dẫn ảnh mẫu (khung màu / kiểu chữ)." },
+        "moTa": { "type": "string", "description": "hoc: mô tả phong cách bằng chữ." },
+        "ten": { "type": "string", "description": "hoc: tên preset; xem/ap/doi_ten/xoa: tìm theo tên nếu không có id." },
+        "id": { "type": "string" },
+        "tenMoi": { "type": "string" },
+        "phan": { "type": "array", "items": { "type": "string", "enum": ["mau", "phuDe", "chuyenCanh", "nhip", "am"] } },
+        "cachMau": { "type": "string", "enum": ["khop", "look", "ca-hai"] },
+        "manhMau": { "type": "number" }
+      },
+      "required": ["hanhDong"],
+      "additionalProperties": false
+    },
+    "hetGioMs": 900000
+  }
+]

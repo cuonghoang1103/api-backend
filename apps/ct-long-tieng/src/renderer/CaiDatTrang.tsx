@@ -8,6 +8,7 @@ import { BangHangDem } from './BangHangDem';
 import { GiayPhepKho } from './GiayPhepKho';
 import { KetNoiClaudeCode } from './KetNoiClaudeCode';
 import { TrangMoHinh } from './MoHinhAi';
+import { datUi04, useUi04 } from './ui04';
 
 function CongTac({ bat, doi, nhan }: { bat: boolean; doi: (v: boolean) => void; nhan: string }) {
   return <button role="switch" aria-checked={bat} aria-label={nhan} className="cong-tac" onClick={() => doi(!bat)} />;
@@ -15,6 +16,7 @@ function CongTac({ bat, doi, nhan }: { bat: boolean; doi: (v: boolean) => void; 
 
 export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: string) => void }) {
   const c = s.caiDat;
+  const ui04 = useUi04();
   const [mayChu, datMayChu] = useState(c.mayChu);
   const luu = async (p: Partial<CaiDat>, bao?: string) => {
     const r = await window.ctlt.luuCaiDat(p);
@@ -88,6 +90,10 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
               <button key={k} aria-pressed={c.giaoDien === k} onClick={() => void luu({ giaoDien: k })}>{t}</button>
             ))}
           </div>
+        </div>
+        <div className="dong" data-ui04-cong-tac>
+          <div className="mo-ta"><b>Giao diện 0.4</b><small>Khung dựng mới: nhãn vùng, dải kênh trên rãnh tiếng, mixer cạnh timeline. Tắt để về giao diện 0.3.1 — đổi ngay, không cần mở lại app.</small></div>
+          <CongTac nhan="Giao diện 0.4" bat={ui04} doi={(v) => datUi04(v)} />
         </div>
       </section>
 

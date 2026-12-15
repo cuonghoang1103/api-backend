@@ -134,6 +134,40 @@ function noiBus(): void {
   rieng = !!m && masterRieng(ch.mixer);
   if (m && rieng) d.chuan.connect(m).connect(d.loa);
   else { d.chuan.connect(d.chan).connect(d.ra); if (m) d.ra.connect(m).connect(d.loa); else d.ra.connect(d.loa); }
+  noiDauDo(d);
+}
+
+// ── UI04 — điểm đo cho đồng hồ mức (dải kênh trên rãnh tiếng + mixer dock) ─────────────────────────────────────
+// Chỉ tạo khi giao diện 0.4 xin đo (`layDauDo`). Nhánh rẽ vào AnalyserNode (nút "hút" — không ra loa, không đổi tiếng):
+//   giọng = sau dải giọng (đúng chỗ vào trộn) · nhạc = sau lùi (ducking) · hiệu ứng = sau dải hiệu ứng · master = sau chặn đỉnh (loa).
+// `noiBus` gỡ mọi đầu ra của khử ồn / dải kênh ⇒ nối lại điểm đo giọng / hiệu ứng ở cuối `noiBus`.
+export type DiemDo = 'giong' | 'nhac' | 'sfx' | 'master';
+export interface DauDo { l: AnalyserNode; r: AnalyserNode }
+let dauDo: { ctx: AudioContext; tach: Record<DiemDo, ChannelSplitterNode>; do: Record<DiemDo, DauDo> } | null = null;
+function noiDauDo(d: DoThi): void {
+  if (!dauDo || dauDo.ctx !== d.ctx) return;
+  (d.dai.giong ?? d.khu).connect(dauDo.tach.giong);
+  (d.dai.sfx ?? d.vao.sfx).connect(dauDo.tach.sfx);
+}
+/** Điểm đo của đồ thị đang chạy (null = "Nghe như bản xuất" chưa bật / chưa có tiếng nào qua đồ thị). */
+export function layDauDo(): Record<DiemDo, DauDo> | null {
+  if (!dt || !bat) return null;
+  if (!dauDo || dauDo.ctx !== dt.ctx) {
+    const ctx = dt.ctx;
+    const mot = () => {
+      const tach = ctx.createChannelSplitter(2);
+      const l = ctx.createAnalyser(); const r = ctx.createAnalyser();
+      l.fftSize = 2048; r.fftSize = 2048;
+      tach.connect(l, 0); tach.connect(r, 1);
+      return { tach, do: { l, r } };
+    };
+    const g = mot(); const n = mot(); const s = mot(); const m = mot();
+    dauDo = { ctx, tach: { giong: g.tach, nhac: n.tach, sfx: s.tach, master: m.tach }, do: { giong: g.do, nhac: n.do, sfx: s.do, master: m.do } };
+    dt.lui.connect(n.tach);
+    dt.loa.connect(m.tach);
+    noiDauDo(dt);
+  }
+  return dauDo.do;
 }
 let rieng = false;
 let daGui: Partial<Record<KenhDo, string>> = {};

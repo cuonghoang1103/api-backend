@@ -7,7 +7,8 @@ import { lamMuotTheo, rutGon } from '../../shared/reframe';
 import { CHUYEN_DONG, FONT_CHU, TEN_CHUYEN_DONG, type ChuyenDong, type AmPhu, type VideoPhu, type Clip, type DuAn, type KieuHinh, type Lop } from '../../shared/duAn';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import { Icon } from '../Hinh';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import { noiSuy } from '../../shared/hoatHinh';
 import { coDuongCong, daiDung, TEN_DUONG_CONG, type DuongCong } from '../../shared/toc';
 import { CHUYEN_SAN } from '../../shared/hieuUng';
 import { ChuyenDongLop } from './BangChuyenDong';
@@ -28,8 +29,9 @@ import { BamTheoLop, NetCuaClip } from './BangHinhAi';
 const TEN_LOAI = { chu: 'Chữ', anh: 'Ảnh / logo', hinh: 'Hình', nhan: 'Nhãn dán' } as const;
 const TEN_KHUNG = { goc: 'Tỉ lệ gốc', '16:9': '16:9', '9:16': '9:16 dọc', '1:1': 'Vuông 1:1' } as const;
 
-function Truot({ nhan, gt, min, max, buoc = 1, hs = 1, donVi = '', doi, khoa }: {
+function Truot({ nhan, gt, min, max, buoc = 1, hs = 1, donVi = '', doi, khoa, phu }: {
   nhan: string; gt: number; min: number; max: number; buoc?: number; hs?: number; donVi?: string; doi: (v: number, khoa: string) => void; khoa: string;
+  /** UI04: ô thêm cuối hàng (nút khoá hình). */ phu?: ReactNode;
 }) {
   return (
     <>
@@ -37,8 +39,44 @@ function Truot({ nhan, gt, min, max, buoc = 1, hs = 1, donVi = '', doi, khoa }: 
       <div className="hang">
         <input type="range" min={min} max={max} step={buoc} value={Math.round((gt * hs) / buoc) * buoc} onChange={(e) => doi(Number(e.target.value) / hs, khoa)} aria-label={nhan} />
         <output>{Math.round(gt * hs)}{donVi}</output>
+        {phu}
       </div>
     </>
+  );
+}
+
+type TruongKhoa = 'x' | 'y' | 'xoay' | 'doMo';
+/**
+ * UI04 — cột khoá hình: ◇ cạnh từng thuộc tính biến hình. Bấm = đặt khoá tại đầu phát với giá trị đang hiện (lệnh `datKhoa`);
+ * đã có khoá ở đây (◆) = bỏ khoá tại đầu phát (`xoaKhoa`). Lớp không hiện ở đầu phát ⇒ không khoá được.
+ */
+function NutKhoa({ lop, truong, ten, t, thucHien }: { lop: Lop; truong: TruongKhoa; ten: string; t: number; thucHien: ThucHien }) {
+  const r = t - lop.batDau;
+  const trong = lop.batDau <= t && t < lop.ketThuc;
+  const kh = (lop.khoa ?? []).find((k) => Math.abs(k.t - r) < 1 / 60);
+  const co = !!kh && kh[truong] !== undefined;
+  const coKhac = (lop.khoa ?? []).some((k) => k[truong] !== undefined);
+  const hien = (): number => (lop.khoa?.length ? noiSuy(lop, r)[truong] : lop[truong]);
+  return (
+    <button
+      type="button" className={`ui04-kf ui04-chi${coKhac ? ' co-khoa' : ''}`} aria-pressed={co} disabled={!trong}
+      aria-label={co ? `Bỏ khoá hình ${ten} tại đầu phát` : `Khoá hình ${ten} tại đầu phát`}
+      data-goi-y={!trong ? 'Lớp không hiện ở đầu phát' : co ? `Bỏ khoá ${ten} ở đây` : `Khoá ${ten} ở đầu phát`}
+      onClick={() => (co ? thucHien({ loai: 'xoaKhoa', id: lop.id, t }) : thucHien({ loai: 'datKhoa', id: lop.id, t, thayDoi: { [truong]: hien() } }))}
+    >
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden><path d="M5 1 9 5 5 9 1 5z" fill={co ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.2" /></svg>
+    </button>
+  );
+}
+
+/** UI04 — hàng tab của bảng thuộc tính (lọc nhóm bằng CSS dưới html.ui-04; tắt 0.4 ⇒ hàng ẩn, mọi nhóm hiện như cũ). */
+type TabTt = 'tat-ca' | 'noi-dung' | 'bien-doi' | 'hoat-hinh';
+function TabThuocTinh({ tab, datTab, tenNoiDung }: { tab: TabTt; datTab: (t: TabTt) => void; tenNoiDung: string }) {
+  const ds: Array<[TabTt, string]> = [['tat-ca', 'Tất cả'], ['noi-dung', tenNoiDung], ['bien-doi', 'Biến đổi'], ['hoat-hinh', 'Hoạt hình']];
+  return (
+    <div className="ui04-tab-tt ui04-chi" role="tablist" aria-label="Nhóm thuộc tính">
+      {ds.map(([k, ten]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => datTab(k)}>{ten}</button>)}
+    </div>
   );
 }
 
@@ -149,6 +187,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
   tenNguon: (n: string) => string; tuLieuCua: (c: Clip) => TuLieu | undefined; banCua: (n: string) => { muc: string; ban: 'vi' | 'viGoc' };
 }) {
   const { kho } = useKho();
+  const [tabTt, datTabTt] = useState<TabTt>('tat-ca');
   if (vp) {
     const s = (thayDoi: Partial<VideoPhu>, khoa: string | null = null) => thucHien({ loai: 'suaVideoPhu', id: vp.id, thayDoi }, khoa);
     const goc = (x: number, y: number) => s({ vua: 'khung', x, y });
@@ -298,6 +337,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
   if (!lop) {
     return (
       <div>
+        <p className="ui04-trong ui04-chi" role="note">Chọn một clip để chỉnh — bấm khối trên timeline hoặc lớp trên khung xem.</p>
         <div className="thuoc-tinh">
           <span className="nhan">Bản dựng</span><span className="so">{dinhDangThoiLuong(tong)} / {dinhDangThoiLuong(thoiLuong)} gốc</span>
           <span className="nhan">Khung</span><span>{TEN_KHUNG[duAn.xuat.khung]} · {duAn.xuat.chatLuong}</span>
@@ -325,7 +365,8 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
   const fontKho = kho ? dangKyFontKho(kho.muc) : [];
 
   return (
-    <div>
+    <div className="ui04-tt" data-tab={tabTt}>
+      <TabThuocTinh tab={tabTt} datTab={datTabTt} tenNoiDung={lop.loai === 'chu' ? 'Chữ' : lop.loai === 'anh' ? 'Ảnh' : lop.loai === 'hinh' ? 'Hình' : 'Nhãn'} />
       <div className="thuoc-tinh" style={{ paddingBottom: 4 }}>
         <span className="nhan">{lop.loai === 'anh' && lop.lottie ? 'Hoạt hình Lottie' : lop.loai === 'anh' && lop.moHinh ? 'Mô hình 3D' : TEN_LOAI[lop.loai]}</span>
         <div className="hang" style={{ justifyContent: 'flex-end' }}>
@@ -337,6 +378,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
         </div>
       </div>
 
+      <div data-tt-nhom="noi-dung">
       {lop.loai === 'chu' && (
         <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
           <textarea
@@ -421,13 +463,15 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
         </div>
       )}
 
-      <div className="nhom-tt" style={{ borderTop: '1px solid var(--vien-nhat)' }}>
+      </div>
+
+      <div className="nhom-tt" data-tt-nhom="bien-doi" style={{ borderTop: '1px solid var(--vien-nhat)' }}>
         <h3>Vị trí và thời gian</h3>
         <div className="thuoc-tinh">
-          <Truot nhan="Ngang" gt={lop.x} min={-20} max={120} hs={100} donVi="%" doi={doi('x')} khoa={`x-${lop.id}`} />
-          <Truot nhan="Dọc" gt={lop.y} min={-20} max={120} hs={100} donVi="%" doi={doi('y')} khoa={`y-${lop.id}`} />
-          <Truot nhan="Xoay" gt={lop.xoay} min={-180} max={180} donVi="°" doi={doi('xoay')} khoa={`xo-${lop.id}`} />
-          <Truot nhan="Độ đục" gt={lop.doMo} min={0} max={100} hs={100} donVi="%" doi={doi('doMo')} khoa={`dm-${lop.id}`} />
+          <Truot nhan="Ngang" gt={lop.x} min={-20} max={120} hs={100} donVi="%" doi={doi('x')} khoa={`x-${lop.id}`} phu={<NutKhoa lop={lop} truong="x" ten="vị trí ngang" t={t} thucHien={thucHien} />} />
+          <Truot nhan="Dọc" gt={lop.y} min={-20} max={120} hs={100} donVi="%" doi={doi('y')} khoa={`y-${lop.id}`} phu={<NutKhoa lop={lop} truong="y" ten="vị trí dọc" t={t} thucHien={thucHien} />} />
+          <Truot nhan="Xoay" gt={lop.xoay} min={-180} max={180} donVi="°" doi={doi('xoay')} khoa={`xo-${lop.id}`} phu={<NutKhoa lop={lop} truong="xoay" ten="xoay" t={t} thucHien={thucHien} />} />
+          <Truot nhan="Độ đục" gt={lop.doMo} min={0} max={100} hs={100} donVi="%" doi={doi('doMo')} khoa={`dm-${lop.id}`} phu={<NutKhoa lop={lop} truong="doMo" ten="độ đục" t={t} thucHien={thucHien} />} />
           <OTg nhan="Hiện từ" gt={lop.batDau} doi={(v) => sua({ batDau: Math.max(0, v), ketThuc: Math.max(v + 0.1, lop.ketThuc) })} />
           <OTg nhan="Đến" gt={lop.ketThuc} doi={(v) => sua({ ketThuc: Math.max(lop.batDau + 0.1, v) })} />
           <span className="rong hang" style={{ gap: 6 }}>
@@ -440,10 +484,12 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
           </span>
         </div>
       </div>
+      <div data-tt-nhom="hoat-hinh">
       <ThuocTinhHinh lop={lop} t={t} thucHien={thucHien} />
       <ThuocTinhMotion lop={lop} mucId={banCua('').muc} thucHien={thucHien} />
       <ChuyenDongLop duAn={duAn} lop={lop} t={t} thucHien={thucHien} mucId={banCua('').muc} />
       <BamTheoLop lop={lop} duAn={duAn} mucId={banCua('').muc} thucHien={thucHien} />
+      </div>
       <p className="goi-y" style={{ padding: '0 12px' }}>Khung ra tỉ lệ {khung.toFixed(2)} — vị trí tính theo khung ra, nên đổi 16:9 ↔ 9:16 lớp vẫn ở đúng chỗ tương đối.</p>
     </div>
   );

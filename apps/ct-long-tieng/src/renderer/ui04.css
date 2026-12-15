@@ -1,0 +1,177 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════════
+ * GIAO DIỆN 0.4 — KHUNG (UI04-KHUNG, 16/12/2026). Phương án A (Studio tối gọn) + phần âm thanh của B
+ * (dải kênh trên rãnh tiếng, mixer dock cạnh timeline) + "nhìn là hiểu" (nhãn vùng, trạng thái trống, tiêu điểm rõ).
+ *
+ * LỚP ĐẢO NGƯỢC ĐƯỢC: mọi rule dưới `html.ui-04 …`; KHÔNG sửa rule cũ trong styles.css. Bỏ class (Cài đặt › Giao diện 0.4)
+ * ⇒ giao diện 0.3.1 y nguyên. Phần tử chỉ có ở 0.4 mang class `ui04-chi` (ẩn khi tắt) hoặc được dựng theo cờ `useUi04()`.
+ * Token mới = đúng bộ đã duyệt trong README 0.4 (giao-dien-0.4/README.md); còn lại dùng biến sẵn có.
+ * ════════════════════════════════════════════════════════════════════════════════════════════ */
+
+html:not(.ui-04) .ui04-chi { display: none !important; }
+
+html.ui-04 {
+  /* --chu-mo nâng từ #66666e (3,05:1 trên --mat, trượt AA) lên #8b8b94 (5,15:1). Giao diện sáng giữ token sáng của nó vì
+     :root[data-theme='sang'] / [data-theme='he-thong'] (độ ưu tiên 0,2,0) thắng html.ui-04 (0,1,1). */
+  --chu-mo: #8b8b94;
+  --san-khau: #08080a;
+  --meter-an: var(--viet);
+  --meter-canh: var(--goc);
+  --meter-dinh: var(--do);
+  --meter-ray: #050506;
+  --duong-am: #f1f1f3;
+}
+
+/* ── Tiêu điểm bàn phím + rê chuột: thấy rõ ở mọi vùng ── */
+html.ui-04 :focus-visible { outline: 2px solid var(--nhan); outline-offset: 1px; }
+html.ui-04 .cong-cu .ray-cc button:focus-visible,
+html.ui-04 .ui04-tab-tt button:focus-visible,
+html.ui-04 .thuoc-tinh-bang .phan-doan button:focus-visible { outline-offset: -2px; }
+html.ui-04 .nut:not(:disabled):hover { border-color: var(--chu-mo); }
+html.ui-04 .nut.trong:not(:disabled):hover { background: var(--mat-2); color: var(--chu); }
+
+/* ── Nhãn vùng: Thư viện / Khung xem / Dòng thời gian / Thuộc tính / Mixer ── */
+html.ui-04 .ui04-nhan-vung {
+  flex: none; font-size: var(--co-10); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--chu-phu); white-space: nowrap;
+}
+html.ui-04 .ui04-trong {
+  margin: var(--k2) var(--k3); padding: 8px 10px; border: 1px dashed var(--vien); border-radius: var(--bo-1);
+  color: var(--chu-phu); font-size: var(--co-11); line-height: 1.45; background: color-mix(in srgb, var(--nen-sau) 60%, transparent);
+}
+
+/* ── Khung chính (A): cột trái 60 + 228, cột phải 312 ── */
+html.ui-04 .td-giua { grid-template-columns: 288px minmax(0, 1fr) 312px; }
+html.ui-04 .cong-cu { grid-template-columns: 60px minmax(0, 1fr); }
+html.ui-04 .cong-cu .ray-cc button { padding: 7px 0 6px; gap: 2px; }
+html.ui-04 .cong-cu .ray-cc button[aria-pressed='true'] svg { color: var(--nhan); }
+html.ui-04 .cong-cu .ray-cc button span { max-width: 56px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.ui-04 .ui04-dau-vung {
+  position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: var(--k2); height: var(--cao-dau-bang); padding: 0 var(--k3);
+  background: var(--mat); border-bottom: 1px solid var(--vien-nhat);
+}
+html.ui-04 .ui04-dau-vung b { font-size: var(--co-12); font-weight: 600; color: var(--chu); }
+html.ui-04 .cong-cu .noi-cc .ui04-dau-vung + h3 { padding-top: 10px; }
+
+/* Khung xem: hàng đầu 28px (nhãn + khung ra + nguồn), sân khấu tối hơn */
+html.ui-04 .xem-truoc { grid-template-rows: 28px minmax(0, 1fr) auto; background: var(--san-khau); }
+html.ui-04 .dau-xem {
+  display: flex; align-items: center; gap: var(--k2); padding: 0 var(--k2) 0 var(--k3); background: var(--mat); border-bottom: 1px solid var(--vien-nhat);
+  font-size: var(--co-11); color: var(--chu-phu); min-width: 0;
+}
+html.ui-04 .dau-xem .gian { flex: 1; }
+html.ui-04 .dau-xem .phu { white-space: nowrap; }
+html.ui-04 .thanh-xem { height: 36px; }
+html.ui-04 .thanh-xem > .nut:not(.trong) { width: 30px; background: var(--mat-3); }
+html.ui-04 .thanh-xem .tg { min-width: 132px; }
+
+/* Thuộc tính: hàng tab (lọc nhóm) + cột khoá hình */
+html.ui-04 .ui04-tab-tt {
+  position: sticky; top: 0; z-index: 2; display: flex; padding: 0 6px; background: var(--mat); border-bottom: 1px solid var(--vien-nhat);
+}
+html.ui-04 .ui04-tab-tt button {
+  height: 28px; padding: 0 9px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--chu-phu); font-size: var(--co-11); white-space: nowrap;
+}
+html.ui-04 .ui04-tab-tt button:hover { color: var(--chu); }
+html.ui-04 .ui04-tab-tt button[aria-selected='true'] { color: var(--chu); border-bottom-color: var(--nhan); }
+html.ui-04 .ui04-tt[data-tab='noi-dung'] > [data-tt-nhom]:not([data-tt-nhom='noi-dung']),
+html.ui-04 .ui04-tt[data-tab='bien-doi'] > [data-tt-nhom]:not([data-tt-nhom='bien-doi']),
+html.ui-04 .ui04-tt[data-tab='hoat-hinh'] > [data-tt-nhom]:not([data-tt-nhom='hoat-hinh']) { display: none; }
+html.ui-04 .ui04-kf {
+  flex: none; display: grid; place-items: center; width: 18px; height: 18px; margin-left: 2px; padding: 0; border: 0; border-radius: 2px;
+  background: transparent; color: var(--chu-mo);
+}
+html.ui-04 .ui04-kf.co-khoa { color: var(--chu-phu); }
+html.ui-04 .ui04-kf[aria-pressed='true'] { color: var(--nhan); }
+html.ui-04 .ui04-kf:not(:disabled):hover { background: var(--mat-2); color: var(--chu); }
+html.ui-04 .ui04-kf:disabled { opacity: 0.4; }
+
+/* ── Dòng thời gian: cột tên rãnh rộng hơn cho dải kênh; rãnh nhạc / hiệu ứng cao 40 px như rãnh tiếng chính ── */
+html.ui-04 .dong-tg { grid-template-columns: 204px minmax(0, 1fr); }
+html.ui-04 .dong-tg .cong-cu-tl .ui04-nhan-vung { margin: 0 10px 0 4px; }
+html.ui-04 .dau-ranh .ten-ranh.ui04-co-dai { gap: 6px; padding-right: 6px; }
+html.ui-04 .ten-ranh.ui04-co-dai > span:not(.ui04-dai-ranh) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Dải kênh gọn trên MỘT hàng (giữ nguyên chiều cao rãnh của 0.3.1: nhạc / hiệu ứng 24 px, tiếng chính 40 px) */
+html.ui-04 .dau-ranh .ten-ranh .ui04-dai-ranh, html.ui-04 .dau-ranh .ten-ranh .ui04-dai-ranh span { overflow: visible; }
+/* styles.css vẽ mọi <i> trong .ten-ranh thành sọc màu 3 px — trả lại cho lớp che của ống đồng hồ */
+html.ui-04 .dau-ranh .ten-ranh .ui04-ong i { left: 0; right: 0; width: auto; bottom: auto; opacity: 1; border-radius: 0; }
+html.ui-04 .dau-ranh .ten-ranh .ui04-ong { overflow: hidden; }
+html.ui-04 .ui04-dai-ranh { flex: none; align-self: stretch; display: flex; align-items: center; gap: 4px; padding: 3px 0; }
+html.ui-04 .ui04-dai-ranh .hang-gat { display: flex; align-items: center; gap: 3px; }
+html.ui-04 .ui04-dai-ranh .ui04-can-gat { flex: none; width: 44px; }
+html.ui-04 .ui04-dai-ranh .hang-gat output { display: block; flex: none; width: 26px; text-align: right; font-size: var(--co-10); color: var(--chu-phu); font-variant-numeric: tabular-nums; }
+html.ui-04 .ui04-dai-ranh .ui04-ong { height: 100%; }
+
+/* Nút M (tắt tiếng kênh) */
+html.ui-04 .ui04-m {
+  width: 20px; height: 16px; padding: 0; display: grid; place-items: center; border: 1px solid var(--vien); border-radius: 2px;
+  background: var(--mat-2); color: var(--chu-phu); font-size: var(--co-10); font-weight: 600; line-height: 1;
+}
+html.ui-04 .ui04-m:hover { color: var(--chu); border-color: var(--chu-mo); }
+html.ui-04 .ui04-m[aria-pressed='true'] { background: var(--goc); border-color: var(--goc); color: var(--nen); }
+
+/* Cần gạt dB (ngang ở đầu rãnh, dọc ở dock) */
+html.ui-04 .ui04-can-gat { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 14px; margin: 0; background: transparent; }
+html.ui-04 .ui04-can-gat::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--mat-3); }
+html.ui-04 .ui04-can-gat::-webkit-slider-thumb { -webkit-appearance: none; width: 9px; height: 12px; margin-top: -4.5px; border-radius: 2px; background: var(--chu); border: 1px solid var(--nen); }
+html.ui-04 .ui04-can-gat:hover::-webkit-slider-thumb { background: #fff; }
+html.ui-04 .ui04-can-gat.doc { flex: none; writing-mode: vertical-lr; direction: rtl; width: 16px; height: 100%; }
+html.ui-04 .ui04-can-gat.doc::-webkit-slider-runnable-track { width: 3px; height: 100%; }
+html.ui-04 .ui04-can-gat.doc::-webkit-slider-thumb { width: 16px; height: 9px; margin-top: 0; margin-left: -6.5px; }
+
+/* Ống đồng hồ: nền dải màu cố định (−60…−12 an · −12…−3 cảnh báo · −3…0 đỉnh), che từ trên xuống */
+html.ui-04 .ui04-ong {
+  position: relative; display: block; flex: none; width: 5px; height: 100%; overflow: hidden; border-radius: 1px; cursor: pointer;
+  background: linear-gradient(to top, var(--meter-an) 0 80%, var(--meter-canh) 80% 95%, var(--meter-dinh) 95%);
+}
+html.ui-04 .ui04-ong .che-rms, html.ui-04 .ui04-ong .che-dinh { position: absolute; left: 0; right: 0; top: 0; }
+html.ui-04 .ui04-ong .che-rms { background: color-mix(in srgb, var(--meter-ray) 58%, transparent); }
+html.ui-04 .ui04-ong .che-dinh { background: var(--meter-ray); }
+html.ui-04 .ui04-ong .giu { position: absolute; left: 0; right: 0; height: 2px; transform: translateY(50%); background: var(--meter-an); }
+html.ui-04 .ui04-ong .giu.canh { background: var(--meter-canh); }
+html.ui-04 .ui04-ong .giu.dinh { background: var(--meter-dinh); }
+html.ui-04 .ui04-ong.cat::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--meter-dinh); }
+html.ui-04 .ui04-ong.ngang { width: 100%; height: 5px; background: linear-gradient(to right, var(--meter-an) 0 80%, var(--meter-canh) 80% 95%, var(--meter-dinh) 95%); }
+html.ui-04 .ui04-ong.ngang .che-rms, html.ui-04 .ui04-ong.ngang .che-dinh { left: auto; right: 0; top: 0; bottom: 0; }
+
+/* Trạng thái trống của timeline */
+html.ui-04 .ui04-tl-trong {
+  position: sticky; left: 12px; display: inline-flex; align-items: center; box-sizing: border-box; height: 28px; margin: 6px 0; padding: 0 12px;
+  border: 1px dashed var(--vien); border-radius: var(--bo-2); color: var(--chu-phu); font-size: var(--co-11); background: var(--mat); pointer-events: none;
+}
+/* ô đệm cùng chiều cao bên cột tên rãnh ⇒ tên rãnh vẫn thẳng hàng với rãnh */
+html.ui-04 .ui04-tl-trong-dem { height: 40px; }
+
+/* ── Mixer dock (phần âm thanh của B) ── */
+html.ui-04 .ui04-tl-mixer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1px; min-height: 0; background: var(--nen); }
+html.ui-04 .ui04-tl-mixer > .dong-tg { min-width: 0; }
+html.ui-04 .ui04-mixer { width: 280px; display: flex; flex-direction: column; min-height: 0; background: var(--mat); }
+html.ui-04 .ui04-mixer.gon { width: 28px; }
+html.ui-04 .ui04-mixer .nut-mo {
+  flex: 1; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: var(--mat); color: var(--chu-phu); font-size: var(--co-11); font-weight: 600;
+}
+html.ui-04 .ui04-mixer .nut-mo span { writing-mode: vertical-rl; letter-spacing: 0.05em; text-transform: uppercase; }
+html.ui-04 .ui04-mixer .nut-mo:hover { background: var(--mat-2); color: var(--chu); }
+html.ui-04 .ui04-mixer-dau { display: flex; align-items: center; gap: var(--k2); height: 30px; flex: none; padding: 0 4px 0 10px; border-bottom: 1px solid var(--vien-nhat); }
+html.ui-04 .ui04-mixer-dau h2 { margin: 0; font-size: var(--co-10); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--chu-phu); }
+html.ui-04 .ui04-mixer-dau .phu { color: var(--chu-mo); font-size: var(--co-11); white-space: nowrap; }
+html.ui-04 .ui04-mixer-dau .gian { flex: 1; }
+html.ui-04 .ui04-mixer-bao {
+  display: flex; align-items: center; gap: var(--k2); padding: 6px 10px; flex: none; border-bottom: 1px solid var(--vien-nhat);
+  color: var(--chu-phu); font-size: var(--co-11); line-height: 1.35;
+}
+html.ui-04 .ui04-dai-ds { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1px; background: var(--nen); }
+html.ui-04 .ui04-dai {
+  display: grid; grid-template-rows: auto auto minmax(40px, 1fr) auto auto; justify-items: center; row-gap: 3px; min-height: 0; min-width: 0;
+  padding: 6px 4px 6px; background: var(--mat);
+}
+html.ui-04 .ui04-dai h3 { margin: 0; font-size: var(--co-11); font-weight: 600; color: var(--chu); white-space: nowrap; }
+html.ui-04 .ui04-dai.tat h3 { color: var(--chu-mo); text-decoration: line-through; }
+html.ui-04 .ui04-dai .phu {
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--co-10); color: var(--chu-mo);
+  padding: 0 4px; border-radius: 2px; background: var(--nen-sau);
+}
+html.ui-04 .ui04-dai .than { position: relative; display: flex; justify-content: center; gap: 5px; height: 100%; min-height: 0; padding: 4px 18px 4px 0; }
+html.ui-04 .ui04-dai.master .than { gap: 3px; }
+html.ui-04 .ui04-dai > output { font-size: var(--co-11); color: var(--chu); }
+html.ui-04 .ui04-dai.master .phu.so { padding: 0; background: none; color: var(--chu-phu); }
+html.ui-04 .ui04-thuoc-db { position: absolute; right: 0; top: 4px; bottom: 4px; width: 16px; pointer-events: none; }
+html.ui-04 .ui04-thuoc-db i { position: absolute; left: 2px; transform: translateY(50%); font-style: normal; font-size: 9px; line-height: 1; color: var(--chu-mo); font-variant-numeric: tabular-nums; }

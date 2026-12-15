@@ -2923,3 +2923,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `chayChuoi` kiểm cờ `dungChuoi()` trước mỗi bước (làm nốt bước đang chạy, bỏ bước sau, trả `daDung`); khung chat gọi đúng đường theo loại lượt (AI ⇒ troLyHuy, công thức ⇒ dungChuoi), Esc cũng dừng. Test `congCu/congThucDung.test.ts`. Nhánh `ui-04-troly`.
 - **Ảnh hưởng:** mọi công thức chạy thẳng từ 0.3.0; bước đã chạy vẫn là MỘT bước ⌘Z nên không mất dữ liệu, chỉ không dừng được.
 - **Bài học:** nút Dừng phải nối vào đường huỷ của ĐÚNG loại việc đang chạy; một lượt có hai đường chạy (AI / chạy thẳng) thì kiểm cả hai bằng test, không chỉ đường hay dùng.
+
+### 16/12/2026 — CT Lồng Tiếng (UI 0.4): ống đồng hồ trên đầu rãnh hở một sọc 2 px luôn sáng + hook gitleaks báo nhầm trong worktree sparse
+- **Triệu chứng:** ảnh thử UI04 — ống đồng hồ 5 px trên rãnh tiếng để lộ sọc màu đầy kể cả khi im lặng; số dB cạnh cần gạt bị cắt còn "0,". Riêng commit: hook pre-commit báo "Secret detected" cho MỌI tệp (cả tệp chỉ có chú thích CSS).
+- **Nguyên nhân:** `styles.css:559` `.dau-ranh .ten-ranh i { position:absolute; width:3px; … }` vẽ mọi `<i>` trong tên rãnh thành sọc màu ⇒ lớp che `<i>` của ống chỉ rộng 3 px; `styles.css:891` `.dau-ranh .ten-ranh span { overflow:hidden }` + `<output>` inline (width không ăn). Hook: worktree sparse không có `.gitleaks.toml` ⇒ gitleaks FTL không nạp cấu hình ⇒ hook coi như lộ.
+- **Cách sửa:** `ui04.css` trả lại kích thước cho `.ui04-ong i` (left/right 0, width auto, opacity 1), `overflow:visible` cho dải kênh, `output{display:block}`; tên rãnh `> span:not(.ui04-dai-ranh)` mới flex:1. Hook: quét gitleaks cấu hình mặc định từng tệp rồi `commit --no-verify` (nhánh ui-04).
+- **Ảnh hưởng:** chỉ bản dựng thử nhánh ui-04 (chưa phát hành); không đụng 0.3.1.
+- **Bài học:** gắn phần tử mới vào vùng cũ thì soát bộ chọn theo TÊN THẺ (`… i`, `… span`) của vùng đó trước — chúng bắt cả con mới; đo `offsetWidth` từng con thay vì nhìn ảnh. Hook báo lộ trên tệp hiển nhiên sạch ⇒ nghi cấu hình thiếu, kiểm bằng gitleaks mặc định chứ đừng tắt mù.

@@ -19,6 +19,9 @@ import { tgChinhXac, type ThucHien } from './TrinhDung';
 import { DuongAmLuong } from './DuongAmLuong';
 import { HangMulticam, TenRanhMulticam } from './RanhMulticam';
 import { HangKhoi, TenRanhKhoi, ThanhKhoi } from './RanhKhoi';
+import { useUi04 } from '../ui04';
+import { DaiKenhRanh } from './DaiKenh';
+import type { KenhId } from '../../shared/mixer';
 
 const CAO_THUOC = 24;
 /** Rãnh tiếng: đủ cao để sóng âm đọc được. Rãnh lớp phủ 24px đặt ở CSS (.ranh). */
@@ -88,6 +91,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
 }) {
   const cuon = useRef<HTMLDivElement>(null);
   const dau = useRef<HTMLDivElement>(null);
+  const ui04 = useUi04();
   const songCv = useRef<HTMLCanvasElement>(null);
   const [rongNhin, datRongNhin] = useState(800);
   const [caoNhin, datCaoNhin] = useState(300);
@@ -371,13 +375,13 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const soRanhPhu = lopTren.length + (duAn.videoPhu.length ? 1 : 0);
   const gon = gonTay ?? soRanhPhu > 5;
   const doiGon = () => { const v = !gon; datGonTay(v); localStorage.setItem('td-tl-gon', v ? '1' : '0'); };
-  const ranhChinh: Array<{ k: string; ten: string; mau: string; cao?: number }> = [
+  const ranhChinh: Array<{ k: string; ten: string; mau: string; cao?: number; kenh?: KenhId }> = [
     { k: 'video', ten: `Video · ${chuoi.length} clip`, mau: 'var(--clip-video)', cao: CAO_VIDEO },
     ...(cauVi.length ? [{ k: 'pd-vi', ten: 'Phụ đề Việt', mau: 'var(--viet)' }] : []),
     ...(cauGoc.length ? [{ k: 'pd-goc', ten: 'Phụ đề gốc', mau: 'var(--goc)' }] : []),
-    { k: 'am', ten: tenAm, mau: duAn.amThanh.ranh === 'tat' ? 'var(--chu-mo)' : 'var(--viet)', cao: CAO_RANH },
-    ...(duAn.amPhu.some((m) => m.kieu === 'nhac') ? [{ k: 'r-nhac', ten: 'Nhạc nền', mau: 'var(--goc)' }] : []),
-    ...(duAn.amPhu.some((m) => m.kieu === 'sfx') ? [{ k: 'r-sfx', ten: 'Hiệu ứng âm', mau: 'var(--clip-hinh)' }] : []),
+    { k: 'am', ten: tenAm, mau: duAn.amThanh.ranh === 'tat' ? 'var(--chu-mo)' : 'var(--viet)', cao: CAO_RANH, kenh: 'giong' as KenhId },
+    ...(duAn.amPhu.some((m) => m.kieu === 'nhac') ? [{ k: 'r-nhac', ten: 'Nhạc nền', mau: 'var(--goc)', kenh: 'nhac' as KenhId }] : []),
+    ...(duAn.amPhu.some((m) => m.kieu === 'sfx') ? [{ k: 'r-sfx', ten: 'Hiệu ứng âm', mau: 'var(--clip-hinh)', kenh: 'sfx' as KenhId }] : []),
   ];
   // Cột tên rãnh phải cao đúng bằng vùng nhìn của khung cuộn (trừ thanh cuộn ngang) thì nhóm ghim đáy mới thẳng hàng.
   // Chỉ đo lại khi thanh cuộn có thể xuất hiện/biến mất — trước đây đo ở MỌI lần vẽ ⇒ ép tính bố cục 60–120 lần/giây.
@@ -394,6 +398,8 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   // ── Ảo hoá dọc rãnh lớp phủ: chỉ dựng hàng [h0, h1) + hai khối đệm giữ nguyên chiều cao cuộn ──
   const caoPhu = gon ? CAO_PHU_GON : CAO_PHU;
   const nLop = lopTren.length;
+  /** UI04 — chưa có gì trên timeline ngoài video chính (hoặc chưa có cả clip) ⇒ một câu chỉ đường. */
+  const tlTrong = ui04 && (chuoi.length === 0 || (nLop === 0 && !duAn.videoPhu.length && !duAn.amPhu.length));
   const h0 = Math.max(0, Math.min(hang0, nLop) - 3);
   const h1 = Math.min(nLop, Math.max(h0, hang0) + Math.ceil(caoNhin / caoPhu) + 3);
   const trongCua = (a: number, b: number) => b * pps >= winA && a * pps <= winB;
@@ -552,7 +558,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const hangPdGoc = useMemo(() => hangPhuDe(cauGoc, 'goc'), [cauGoc, pps, winA, winB, buoc]);
 
   const hangAmPhu = useMemo(() => (['nhac', 'sfx'] as const).filter((kieu) => duAn.amPhu.some((m) => m.kieu === kieu)).map((kieu) => (
-    <div key={kieu} className="ranh" onPointerDown={(e) => { if (e.target === e.currentTarget) { S.current.datChon(null); tuaTheoChuot(e); } }}>
+    <div key={kieu} className="ranh" data-ranh={`r-${kieu}`} onPointerDown={(e) => { if (e.target === e.currentTarget) { S.current.datChon(null); tuaTheoChuot(e); } }}>
       {duAn.amPhu.filter((m) => m.kieu === kieu).map((m) => (
         <div
           key={m.id}
@@ -574,6 +580,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   return (
     <section className={`dong-tg${gon ? ' gon' : ''}`} aria-label="Dòng thời gian">
       <div className="cong-cu-tl">
+        <span className="ui04-nhan-vung ui04-chi">Dòng thời gian</span>
         <button className="nut trong nho" data-goi-y="Tách clip tại đầu phát (S hoặc ⌘B)" onClick={() => thucHien({ loai: 'catTai', t })}>{Icon.keo(13)} Tách</button>
         <button className="nut trong nho" data-goi-y="Bỏ phần trước đầu phát (Q)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'truoc' })}>Cắt trước</button>
         <button className="nut trong nho" data-goi-y="Bỏ phần sau đầu phát (W)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'sau' })}>Cắt sau</button>
@@ -606,10 +613,12 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
         )}
         <TenRanhMulticam duAn={duAn} />
         <TenRanhKhoi duAn={duAn} />
+        {tlTrong && <div className="ui04-tl-trong-dem" aria-hidden />}
         <div className="nhom-chinh">
           {ranhChinh.map((r) => (
-            <div key={r.k} className="ten-ranh" style={r.cao ? { height: r.cao } : undefined} data-goi-y={r.ten}>
+            <div key={r.k} className={ui04 && r.kenh ? 'ten-ranh ui04-co-dai' : 'ten-ranh'} data-ranh={r.k} style={r.cao ? { height: r.cao } : undefined} data-goi-y={r.ten}>
               <i style={{ background: r.mau }} /><span>{r.ten}</span>
+              {ui04 && r.kenh && <DaiKenhRanh kenh={r.kenh} duAn={duAn} thucHien={thucHien} />}
             </div>
           ))}
         </div>
@@ -634,6 +643,9 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
           </div>
 
           <div className="nhom-phu">
+            {tlTrong && (
+              <div className="ui04-tl-trong" role="note">{chuoi.length === 0 ? 'Kéo clip vào đây để bắt đầu' : 'Kéo clip, chữ hoặc nhạc vào đây để bắt đầu'}</div>
+            )}
             {hangLop}
             {hangVideoPhu}
             <HangMulticam duAn={duAn} pps={pps} tua={tua} thucHien={thucHien} />

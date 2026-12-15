@@ -31,7 +31,7 @@ export function loaiPhienBan(n: NguonPhienBan): string {
 /** Dòng tiêu đề khi bản không có câu / nhãn. */
 export function tieuDePhienBan(m: Pick<MetaPhienBan, 'cau' | 'nguon'>): string {
   if (m.cau) return m.cau;
-  return m.nguon === 'cong-thuc' ? 'Công thức' : m.nguon === 'sua-tay' ? 'Sửa tay' : m.nguon === 'tu-luu' ? 'Sửa tay (tự lưu)' : 'Lượt trợ lý';
+  return m.nguon === 'cong-thuc' ? 'Công thức' : m.nguon === 'sua-tay' ? 'Lưu tay, không nhãn' : m.nguon === 'tu-luu' ? 'Sau 1 phút nghỉ sửa' : 'Lượt trợ lý';
 }
 
 /**

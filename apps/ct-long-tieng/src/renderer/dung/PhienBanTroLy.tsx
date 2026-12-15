@@ -172,6 +172,12 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
   const [docLai, datDocLai] = useState(0);
   const [moLuu, datMoLuu] = useState(false);
   const suaTay = useTrangThaiSuaTay(mucId);
+  // Câu báo thành công tự tắt sau 6 s (không nằm lại gây hiểu nhầm khi có bản mới); câu lỗi giữ tới lần bấm sau.
+  useEffect(() => {
+    if (!bao || bao.loi) return;
+    const h = setTimeout(() => datBao(null), 6000);
+    return () => clearTimeout(h);
+  }, [bao]);
   useEffect(() => {
     let con = true;
     void window.ctlt.phienBanDs(mucId).then((r) => { if (con) { datDs(r.ds); datTran(r.tran); } }).catch(() => { if (con) datDs([]); });
@@ -193,19 +199,19 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
       <div className="pb-dau">
         {IconPb.phienBan(14)}
         <b>Phiên bản</b>
-        <span className="pb-meta">{ds ? `${ds.length}${tran ? `/${tran.so}` : ''} bản` : ''}</span>
+        <span className="pb-meta pb-dem" title={tran ? `Tối đa ${tran.so} bản; đầy thì xoá bản cũ nhất` : undefined}>{ds ? `${ds.length}${tran ? `/${tran.so}` : ' bản'}` : ''}</span>
         <span className="gian" />
         <button
           className="nut trong nho pb-nut-luu" aria-expanded={moLuu}
           onClick={() => { datBao(null); datHoiXoa(null); datMoLuu(!moLuu); }}
           aria-label="Lưu phiên bản hiện tại" data-goi-y="Lưu phiên bản hiện tại (⌥⌘S)"
-        >{IconPb.luu(12)} Lưu phiên bản</button>
+        >{IconPb.luu(12)} Lưu</button>
         {!!ds?.length && (
           <button
             className="nut trong nho pb-xoa-het" aria-expanded={hoiXoa === '*'} disabled={dangXoa}
             onClick={() => { datBao(null); datHoiXoa(hoiXoa === '*' ? null : '*'); }}
             aria-label="Xoá tất cả phiên bản của video này" data-goi-y="Xoá mọi phiên bản (dự án không đổi)"
-          >{Icon.xoa(12)} Xoá tất cả</button>
+          >{Icon.xoa(12)} Xoá hết</button>
         )}
         <button className="nut trong nho vuong" onClick={dong} aria-label="Đóng danh sách phiên bản" data-goi-y="Đóng">{Icon.huy(12)}</button>
       </div>
@@ -223,7 +229,7 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
       )}
       {bao && <p className={`pb-meta${bao.loi ? ' pb-bao-loi' : ''}`} role={bao.loi ? 'alert' : 'status'}>{bao.chu}</p>}
       {!ds ? <p className="pb-meta">Đang đọc…</p> : !ds.length ? (
-        <p className="pb-trong">Lượt trợ lý, công thức và sửa tay đều lưu phiên bản ở đây — bấm Lưu phiên bản để đánh dấu bản hiện tại.</p>
+        <p className="pb-trong">Lượt trợ lý, công thức và sửa tay đều lưu phiên bản ở đây — bấm Lưu (⌥⌘S) để đánh dấu bản hiện tại.</p>
       ) : (
         <ol className="pb-ds">
           {ds.map((m) => (
@@ -231,8 +237,8 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
               <div className="pb-hang">
                 <time className="so" dateTime={new Date(m.luc).toISOString()}>{gioPhienBan(m.luc)}</time>
                 <div className="pb-noi">
-                  <span className="pb-cau" title={tieuDePhienBan(m)}><ChipLoai nguon={m.nguon} /><span className="pb-cau-chu">{tieuDePhienBan(m)}</span></span>
-                  <span className="pb-meta">{motDong(m)}</span>
+                  <span className="pb-cau" title={tieuDePhienBan(m)}>{tieuDePhienBan(m)}</span>
+                  <span className="pb-meta pb-meta-loai"><ChipLoai nguon={m.nguon} /><span className="pb-cau-chu">{motDong(m)}</span></span>
                 </div>
                 <button className="nut trong nho" aria-expanded={mo === m.id} onClick={() => datMo(mo === m.id ? null : m.id)} aria-label={`So sánh phiên bản ${gioPhienBan(m.luc)}`} data-goi-y="So sánh trước / sau, quay về">
                   {IconPb.soSanh(13)} {mo === m.id ? 'Ẩn' : 'So sánh'}

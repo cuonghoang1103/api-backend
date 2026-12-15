@@ -245,13 +245,19 @@ html.ui-04 .tro-ly {
    Chip: chữ màu --chu (đạt AA ở cả hai nền), nền + viền nhuộm theo token sẵn có của từng loại. ── */
 html.ui-04 .tro-ly {
   .pb-dau .pb-nut-luu { gap: 5px; }
+  /* Khung hẹp: tiêu đề + nút không gãy dòng; chỉ ô đếm co lại (cắt …) để nút Đóng luôn trong khung. */
+  .pb-dau { min-width: 0; gap: 6px; }
+  .pb-dau > b, .pb-dau .nut { white-space: nowrap; flex: none; }
+  .pb-dau > .pb-dem { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pb-dau > .gian { display: none; }
+  .pb-dau .pb-nut-luu { margin-left: auto; }
   .pb-luu-tay {
     display: flex; align-items: center; gap: 6px; margin: 0;
     .o-nhap { flex: 1; min-width: 0; height: var(--cao-nut-nho); font-size: var(--co-12); }
     .nut { flex: none; }
   }
   .pb-chua-luu { color: var(--chu-phu); }
-  .pb-cau { display: flex; align-items: center; gap: 6px; }
+  .pb-noi .pb-meta-loai { display: flex; align-items: center; gap: 5px; min-width: 0; }
   .pb-loai {
     flex: none; display: inline-flex; align-items: center; height: 16px; padding: 0 5px;
     border-radius: var(--bo-2); border: 1px solid var(--vien); background: var(--mat-3);

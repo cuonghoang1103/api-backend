@@ -78,8 +78,8 @@ describe('PBTAY — nguồn sửa tay / tự lưu', () => {
     expect(chuanHoaMeta({ id: 'pb-20261216-120000-a', nguon: 'tu-luu' })?.nguon).toBe('tu-luu');
     expect(chuanHoaMeta({ id: 'pb-20261216-120000-a' })?.nguon).toBe('ai'); // mục lục L4b cũ
     expect(['ai', 'cuongmini', 'cong-thuc', 'sua-tay', 'tu-luu'].map((n) => loaiPhienBan(n as never))).toEqual(['Lượt AI', 'Lượt AI', 'Công thức', 'Sửa tay', 'Tự lưu']);
-    expect(tieuDePhienBan({ cau: '', nguon: 'tu-luu' })).toBe('Sửa tay (tự lưu)');
-    expect(tieuDePhienBan({ cau: '', nguon: 'sua-tay' })).toBe('Sửa tay');
+    expect(tieuDePhienBan({ cau: '', nguon: 'tu-luu' })).toBe('Sau 1 phút nghỉ sửa');
+    expect(tieuDePhienBan({ cau: '', nguon: 'sua-tay' })).toBe('Lưu tay, không nhãn');
     expect(tieuDePhienBan({ cau: 'Bản gửi duyệt', nguon: 'sua-tay' })).toBe('Bản gửi duyệt');
   });
 

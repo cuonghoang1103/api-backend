@@ -2938,3 +2938,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** chỉ khi bật giao diện 0.4 ở cửa sổ hẹp (MacBook 13" không phóng to); 0.3.1 tràn nhẹ 20 px ở hàng nút nhưng không có nền đè nên không thấy.
 - **Bài học:** ảnh chụp ở MỘT cỡ cửa sổ không chứng minh bố cục đúng — chụp thêm ở cỡ hẹp nhất hay dùng; con của grid cần `minmax(0,1fr)`/`min-width:0` mới co theo ô.
 
+
+### 16/12/2026 — CT Lồng Tiếng (UI 0.4): ô chat Trợ lý AI bị đẩy khỏi màn hình
+- **Triệu chứng:** mở tab Trợ lý ở cửa sổ 1180×800 (cả 1600×1000) chỉ thấy chế độ + công thức + "Làm cho viral"; ô nhập + nút Gửi nằm dưới đáy, phải cuộn cả bảng phải hoặc bấm thu gọn mới gõ được.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/TroLyAi.tsx` xếp chế độ/công thức/đề xuất/viral/dòng chat/ô nhập liền một cột trong `.bang-than` (`styles.css:181` `overflow-y:auto`); `.dong-chat` (`styles.css:829`) `min-height:240px` ⇒ tổng cao hơn panel, ô nhập là phần tử cuối nên luôn bị cuộn mất.
+- **Cách sửa:** khi bật 0.4 bọc phần trên vào `.ui04-tl-cuon` (một vùng cuộn duy nhất, có tin thì tự cuộn tới tin mới nhất) và chip + ô nhập + Gửi/Dừng + phím tắt vào `.ui04-tl-day` đứng yên ở đáy; `.bang-than:has(> .tro-ly.ui04-tl-khung)` thôi cuộn (`ui04-troly.css`). Tắt 0.4 ⇒ hai lớp bọc là Fragment, DOM y 0.3.1. Đo: textarea 456–505 px trong khung 800 px, 656–705 trong 1000 px.
+- **Ảnh hưởng:** chỉ nhánh UI 0.4 (chưa phát hành); hành vi gửi / nhận / Dừng / Esc không đổi.
+- **Bài học:** panel có nhiều khối cao + một ô nhập thì ô nhập phải nằm NGOÀI vùng cuộn ngay từ thiết kế; soát "thấy được thao tác chính mà không cuộn" ở cỡ cửa sổ nhỏ nhất.
+
+### 16/12/2026 — CT Lồng Tiếng (UI 0.4): nhãn dải mixer bị cắt "Không x…", vạch dB chồng chữ
+- **Triệu chứng:** cửa sổ 1180 px: mỗi dải mixer dock hiện "Không x…" thay vì "Không xử lý"; khi dock có dòng báo đồng hồ, nhãn 0 / −6 / −12 của thước dB chồng lên nhau.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/DaiKenh.tsx` in nguyên tên preset ("Không xử lý", "Giọng podcast", "Nhạc nền dịu") vào dải ~60 px (dock 280 px / 4 dải) với `text-overflow: ellipsis` (`ui04.css` `.ui04-dai .phu`); thước dB đặt nhãn theo % chiều cao nên dải thấp thì 0/−6/−12 cách nhau < cỡ chữ.
+- **Cách sửa:** `dongHoMuc.ts › nhanPresetNgan` rút tên ("Không xử lý" ⇒ "Gốc", bỏ tiền tố trùng tên kênh: "Podcast", "Ấm", "Dịu"), tên đủ ở `title` + `aria-label` (`goiYPreset`); bỏ nhãn −6 ở dock; dòng báo đồng hồ còn một câu "Đồng hồ chỉ đo khi bật “Nghe như bản xuất”." + tooltip vì sao. Đo lại bằng CDP: 0 phần tử chữ bị cắt trong mixer + dải kênh rãnh ở 1180 px. Test: `dongHoMuc.test.ts` (mọi preset ≤ 9 ký tự).
+- **Ảnh hưởng:** chỉ nhánh UI 0.4; tên preset trong bảng Mixer đầy đủ không đổi.
+- **Bài học:** chữ trong cột hẹp cố định phải rút gọn TỪ DỮ LIỆU (có test độ dài), không trông vào dấu … — và luôn kèm tooltip tên đủ.

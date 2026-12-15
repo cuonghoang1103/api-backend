@@ -107,3 +107,30 @@ export function soDb(db: number, le = 1): string {
   const s = (Math.round(db * 10 ** le) / 10 ** le).toFixed(le).replace('.', ',');
   return s.startsWith('-') ? `−${s.slice(1)}` : s;
 }
+
+/**
+ * Nhãn preset GỌN cho dải kênh của mixer dock (mỗi dải chỉ ~60 px ở cửa sổ 1180 px ⇒ "Không xử lý" từng bị cắt thành
+ * "Không x…"). Bỏ tiền tố trùng tên kênh ("Giọng podcast" ⇒ "Podcast", "Nhạc nền dịu" ⇒ "Dịu"); "Không xử lý" ⇒ "Gốc".
+ * Tên đầy đủ luôn có ở `title` + `aria-label` (xem `goiYPreset`).
+ */
+export function nhanPresetNgan(ten: string): string {
+  const t = ten.trim();
+  if (!t || t === 'Không xử lý') return 'Gốc';
+  const bo = t.replace(/^(giọng|nhạc nền|nhạc|hiệu ứng)\s+/iu, '').trim();
+  const r = bo || t;
+  return r.charAt(0).toLocaleUpperCase('vi') + r.slice(1);
+}
+
+/** Câu giải thích đầy đủ của nhãn preset (tooltip + đọc màn hình). */
+export function goiYPreset(tenKenh: string, ten: string): string {
+  const day = ten === 'Không xử lý' ? 'Không xử lý — tiếng gốc, chưa áp preset nào' : `Preset: ${ten}`;
+  return `${tenKenh}: ${day}. Đổi ở Âm thanh › Mixer.`;
+}
+
+/** Ghi chú trên dock khi đồng hồ tắt: một câu ngắn + lời giải thích vì sao (tooltip). */
+export const GHI_CHU_DONG_HO = {
+  ngan: 'Đồng hồ chỉ đo khi bật “Nghe như bản xuất”.',
+  viSao:
+    'Đồng hồ đo đúng tiếng của bản xuất (mixer, làm sạch, chuẩn hoá), lấy từ chế độ “Nghe như bản xuất”. Chế độ này tắt sẵn cho nhẹ máy; '
+    + 'khi tắt, video phát tiếng thô nên không có gì để đo. Bản xuất vẫn luôn áp mixer dù đồng hồ tắt.',
+} as const;

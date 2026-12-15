@@ -3,7 +3,11 @@
  *
  * Điều khiển đi ĐÚNG lệnh sẵn có của mixer J5: `datKenhAm` (cần gạt `amLuong` dB, tắt tiếng `tat`) — cùng khoá gộp ⌘Z với
  * BangMixer (`mixer-<kênh>-gat`), không có đường lưu thứ hai. Chưa có lệnh ⇒ KHÔNG dựng điều khiển: pan, solo, cần gạt master
- * (master chỉ có trần chặn đỉnh + LUFS mục tiêu, chỉnh ở bảng Mixer đầy đủ).
+ * (master chỉ có trần chặn đỉnh + LUFS mục tiêu, chỉnh ở bảng Mixer đầy đủ). UI04-SUA 16/12 cân nhắc thêm lệnh rồi ẨN tiếp:
+ * pan cần tách bus stereo ở cả lenhXuat lẫn đồ thị nghe thử; solo là trạng thái nghe (không thuộc bản xuất); master gain phải
+ * đứng TRƯỚC chặn đỉnh + chuẩn hoá LUFS mà dải kênh J5 đặt cần gạt SAU chặn đỉnh ⇒ làm vội là xem trước ≠ bản xuất.
+ *
+ * Mỗi dải dock chỉ ~60 px ở cửa sổ 1180 px ⇒ nhãn preset dùng tên GỌN (`nhanPresetNgan`), tên đủ ở title + aria-label.
  *
  * Đồng hồ: mức THẬT của đồ thị "Nghe như bản xuất" (dongHoXem.ts) — đỉnh (nhạt) + RMS (đậm) + vạch giữ đỉnh, đỏ từ −3 dBFS,
  * đèn cắt khi chạm 0 dBFS. Đồ thị chưa bật ⇒ dock nói rõ và có nút bật.
@@ -11,7 +15,7 @@
 import { useEffect, useState } from 'react';
 import type { DuAn } from '../../shared/duAn';
 import { DAI_MAC_DINH, MASTER_MAC_DINH, PRESET_KENH, type KenhId } from '../../shared/mixer';
-import { phanTramMuc, soDb, vungMuc, type DongHoKenh } from './dongHoMuc';
+import { GHI_CHU_DONG_HO, goiYPreset, nhanPresetNgan, phanTramMuc, soDb, vungMuc, type DongHoKenh } from './dongHoMuc';
 import { datLaiDongHo, useDongHo, useDongHoLR } from './dongHoXem';
 import { docDongHo } from './mixerDoThi';
 import { datNgheBat, useNgheBat, type DiemDo } from './ngheNhuXuat';
@@ -115,15 +119,19 @@ function DaiDock({ k, duAn, thucHien }: { k: DiemDo; duAn: DuAn; thucHien: ThucH
     const mt = duAn.amThanh.mixer?.master ?? MASTER_MAC_DINH;
     return (
       <section className="ui04-dai master" aria-label="Kênh Master" data-ui04-dock={k}>
-        <h3>Master</h3>
-        <span className="phu" data-goi-y="Trần chặn đỉnh cuối bản — chỉnh ở Âm thanh › Mixer">Trần {soDb(mt.chan.bat ? mt.chan.tran : 0)}</span>
+        <h3 title="Master — tổng cả bản">Master</h3>
+        <span
+          className="phu"
+          title={`Trần chặn đỉnh ${soDb(mt.chan.bat ? mt.chan.tran : 0)} dBFS — chỉnh ở Âm thanh › Mixer`}
+          aria-label={`Trần chặn đỉnh ${soDb(mt.chan.bat ? mt.chan.tran : 0)} dBFS`}
+        >Trần {soDb(mt.chan.bat ? mt.chan.tran : 0)}</span>
         <div className="than">
           <OngDo d={lr.l} nhan="Master trái" onClick={() => datLaiDongHo('master')} />
           <OngDo d={lr.r} nhan="Master phải" onClick={() => datLaiDongHo('master')} />
           <ThuocDb />
         </div>
         <output className="so" data-goi-y="Đỉnh giữ của master (dBFS)">{soDb(so.master.giuDb)}</output>
-        <span className="phu so" data-goi-y="Độ to ngắn hạn 3 s của master (LUFS)">{Number.isFinite(lufs) ? `${soDb(lufs)} LUFS` : 'LUFS —'}</span>
+        <span className="phu so" title="Độ to ngắn hạn 3 s của master (LUFS)">{Number.isFinite(lufs) ? `${soDb(lufs)} LUFS` : 'LUFS —'}</span>
       </section>
     );
   }
@@ -132,8 +140,10 @@ function DaiDock({ k, duAn, thucHien }: { k: DiemDo; duAn: DuAn; thucHien: ThucH
   const preset = dai.preset ? PRESET_KENH.find((p) => p.ma === dai.preset)?.ten ?? dai.preset : duAn.amThanh.mixer?.kenh[kenh] ? 'Tuỳ chỉnh' : 'Không xử lý';
   return (
     <section className={`ui04-dai${dai.tat ? ' tat' : ''}`} aria-label={`Kênh ${TEN_DAI[k]}`} data-ui04-dock={k}>
-      <h3>{TEN_DAI[k]}</h3>
-      <span className="phu" data-goi-y={`Preset của kênh ${TEN_DAI[k]} — đổi ở Âm thanh › Mixer`}>{preset}</span>
+      <h3 title={`Kênh ${TEN_DAI[k]}`}>{TEN_DAI[k]}</h3>
+      <span className="phu" title={goiYPreset(TEN_DAI[k], preset)} aria-label={goiYPreset(TEN_DAI[k], preset)}>
+        {nhanPresetNgan(preset)}
+      </span>
       <div className="than">
         <CanGat kenh={kenh} gt={dai.amLuong} thucHien={thucHien} doc />
         <OngDo d={so[k]} nhan={`Mức ${TEN_DAI[k]}`} onClick={() => datLaiDongHo(k)} />
@@ -163,16 +173,22 @@ export function MixerDock({ duAn, thucHien }: { duAn: DuAn; thucHien: ThucHien }
     <aside className="ui04-mixer" aria-label="Mixer">
       <div className="ui04-mixer-dau">
         <h2>Mixer</h2>
-        <span className="phu">{nghe ? 'Mức thật khi phát' : 'Đồng hồ đang tắt'}</span>
+        <span className="phu" title={nghe ? 'Đồng hồ đo đúng tiếng của bản xuất khi đang phát' : GHI_CHU_DONG_HO.viSao}>{nghe ? 'Mức thật khi phát' : 'Đồng hồ đang tắt'}</span>
         <span className="gian" />
         <button type="button" className="nut trong nho vuong" aria-expanded aria-label="Thu gọn mixer" data-goi-y="Thu gọn mixer" onClick={() => datGon(true)}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
         </button>
       </div>
       {!nghe && (
-        <div className="ui04-mixer-bao">
-          <span>Bật “Nghe như bản xuất” để đo mức và nghe thử M / cần gạt (bản xuất luôn áp).</span>
-          <button type="button" className="nut nho" onClick={() => datNgheBat(true)} data-ui04-bat-nghe>Bật để đo</button>
+        <div className="ui04-mixer-bao" role="note" title={GHI_CHU_DONG_HO.viSao} aria-label={`${GHI_CHU_DONG_HO.ngan} ${GHI_CHU_DONG_HO.viSao}`}>
+          <span className="ic-bao" aria-hidden>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5M12 7.5v.01" /></svg>
+          </span>
+          <span className="chu-bao"><b>{GHI_CHU_DONG_HO.ngan}</b></span>
+          <button
+            type="button" className="nut nho" onClick={() => datNgheBat(true)} data-ui04-bat-nghe
+            title="Bật “Nghe như bản xuất” để đồng hồ chạy" aria-label="Bật “Nghe như bản xuất” để đo mức"
+          >Bật đo</button>
         </div>
       )}
       <div className="ui04-dai-ds">

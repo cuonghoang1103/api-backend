@@ -180,3 +180,17 @@ html.ui-04 .ui04-dai > output { font-size: var(--co-11); color: var(--chu); }
 html.ui-04 .ui04-dai.master .phu.so { padding: 0; background: none; color: var(--chu-phu); }
 html.ui-04 .ui04-thuoc-db { position: absolute; right: 0; top: 4px; bottom: 4px; width: 16px; pointer-events: none; }
 html.ui-04 .ui04-thuoc-db i { position: absolute; left: 2px; transform: translateY(50%); font-style: normal; font-size: 9px; line-height: 1; color: var(--chu-mo); font-variant-numeric: tabular-nums; }
+
+/* ── UI04-SUA 16/12: ghi chú đồng hồ rõ ràng (một câu + vì sao, tooltip đầy đủ) — đọc được ở cửa sổ 1180 px ── */
+html.ui-04 .ui04-mixer-bao { align-items: flex-start; background: color-mix(in srgb, var(--goc) 8%, var(--mat)); }
+html.ui-04 .ui04-mixer-bao .ic-bao { flex: none; display: grid; place-items: center; padding-top: 1px; color: var(--goc); }
+html.ui-04 .ui04-mixer-bao .chu-bao { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+html.ui-04 .ui04-mixer-bao .chu-bao b { font-weight: 600; color: var(--chu); font-size: var(--co-11); line-height: 1.35; }
+html.ui-04 .ui04-mixer-bao { cursor: help; }
+/* Dải dock thấp (cửa sổ 800 px cao) ⇒ vạch −6 chen chồng lên 0 / −12: bỏ nhãn −6, giữ 0 · −12 · −24 · −48 */
+html.ui-04 .ui04-dai .ui04-thuoc-db i:nth-child(2) { display: none; }
+html.ui-04 .ui04-mixer-bao .nut { flex: none; align-self: center; }
+html.ui-04 .ui04-dai .phu { cursor: help; }
+
+/* ── Ray công cụ: mục "sắp có" (Mẫu, AI — chưa làm, chỉ là trang hứa hẹn) ẩn hẳn ở 0.4: không để nút chết. Trợ lý AI ở panel phải. ── */
+html.ui-04 .cong-cu .ray-cc button.sap-co { display: none; }

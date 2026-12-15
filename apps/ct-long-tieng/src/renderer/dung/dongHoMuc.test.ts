@@ -87,3 +87,26 @@ describe('đồng hồ mức — đạn đạo + giữ đỉnh', () => {
     expect(khacDangKe(DONG_HO_IM, DONG_HO_IM)).toBe(false);
   });
 });
+
+describe('nhãn preset gọn của mixer dock (UI04-SUA)', () => {
+  it('rút "Không xử lý" và bỏ tiền tố trùng tên kênh', async () => {
+    const { nhanPresetNgan } = await import('./dongHoMuc');
+    expect(nhanPresetNgan('Không xử lý')).toBe('Gốc');
+    expect(nhanPresetNgan('Giọng podcast')).toBe('Podcast');
+    expect(nhanPresetNgan('Giọng ấm')).toBe('Ấm');
+    expect(nhanPresetNgan('Nhạc nền dịu')).toBe('Dịu');
+    expect(nhanPresetNgan('Tuỳ chỉnh')).toBe('Tuỳ chỉnh');
+    expect(nhanPresetNgan('')).toBe('Gốc');
+  });
+  it('mọi preset có sẵn rút còn ≤ 9 ký tự (vừa dải ~60 px ở 1180 px)', async () => {
+    const { nhanPresetNgan } = await import('./dongHoMuc');
+    const { PRESET_KENH } = await import('../../shared/mixer');
+    for (const p of PRESET_KENH) expect(nhanPresetNgan(p.ten).length).toBeLessThanOrEqual(9);
+  });
+  it('tooltip giữ tên đầy đủ', async () => {
+    const { goiYPreset, GHI_CHU_DONG_HO } = await import('./dongHoMuc');
+    expect(goiYPreset('Giọng', 'Không xử lý')).toContain('Không xử lý');
+    expect(goiYPreset('Nhạc nền', 'Nhạc nền dịu')).toContain('Nhạc nền dịu');
+    expect(GHI_CHU_DONG_HO.ngan.length).toBeLessThanOrEqual(60);
+  });
+});

@@ -15,7 +15,7 @@
 
 import { laDuongKho } from './kho';
 import { khoangDong, type ChuDong, type Em, type HoatHinh, type KhoaHinh, type KieuVao } from './hoatHinh';
-import { DAI_MAU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type DaiMau, type HieuUngNhip, type MauToanBai } from './hieuUng';
+import { DAI_MAU, KIEU_CU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type KieuCu, type DaiMau, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { chuanHoaDiemToc, DONG_BANG_MAX, TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DiemToc, type DuongCong, type TiengToc } from './toc';
 import { chuanHoaLook, lookCoTacDung, type Look } from './look';
 import { chuanHoaDsLopMau, type LopMau } from './mauLop';
@@ -274,6 +274,8 @@ export interface DanhDau {
   t: number;
   loai: 'tay' | 'beat' | 'downbeat';
   ten: string;
+  /** K2 — hiệu ứng nổ ra tại mốc này (punch zoom / rung / chớp / tách màu / glitch), `shared/hieuUng.ts`. */
+  hu?: { kieu: KieuCu; manh: number };
 }
 
 /** Đoạn con (subclip) chọn ở màn xem nguồn: một khúc hay trong clip dài, có tên + sao để lọc. */
@@ -685,7 +687,8 @@ function chuanHoaMauNangCao(o: Record<string, unknown>): Partial<MauToanBai> {
 
 export function chuanHoaNhip(v: unknown): HieuUngNhip {
   const o = (typeof v === 'object' && v ? v : {}) as Record<string, unknown>;
-  return { theo: mot(o.theo, ['beat', 'downbeat'] as const, 'downbeat'), punch: so(o.punch, 0, 0, 1), rung: so(o.rung, 0, 0, 1), chop: so(o.chop, 0, 0, 1), rgb: so(o.rgb, 0, 0, 1) };
+  const nhoe = so(o.nhoe, 0, 0, 1);
+  return { theo: mot(o.theo, ['beat', 'downbeat'] as const, 'downbeat'), punch: so(o.punch, 0, 0, 1), rung: so(o.rung, 0, 0, 1), chop: so(o.chop, 0, 0, 1), rgb: so(o.rgb, 0, 0, 1), ...(nhoe > 0 ? { nhoe, ...(o.nhoeTatCa === true ? { nhoeTatCa: true } : {}) } : {}) };
 }
 
 export function chuanHoaTheo(v: unknown): Array<[number, number, number]> | undefined {
@@ -785,7 +788,8 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
       if (typeof d !== 'object' || d === null) return [];
       const x = d as Record<string, unknown>;
       const t = so(x.t, -1, 0, VO_HAN);
-      return t >= 0 ? [{ t, loai: mot(x.loai, ['tay', 'beat', 'downbeat'] as const, 'tay'), ten: chu(x.ten, '', 80) }] : [];
+      const hu = typeof x.hu === 'object' && x.hu && KIEU_CU.includes((x.hu as { kieu: KieuCu }).kieu) ? { kieu: (x.hu as { kieu: KieuCu }).kieu, manh: so((x.hu as { manh: unknown }).manh, 0.7, 0.05, 1) } : null;
+      return t >= 0 ? [{ t, loai: mot(x.loai, ['tay', 'beat', 'downbeat'] as const, 'tay'), ten: chu(x.ten, '', 80), ...(hu ? { hu } : {}) }] : [];
     })
     : [];
   let tBia = so(bia.t, 3, 0, VO_HAN);

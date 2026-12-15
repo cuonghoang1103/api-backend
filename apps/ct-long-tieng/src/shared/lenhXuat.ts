@@ -9,7 +9,7 @@
 import { bieuThucTheo, rutGon } from './reframe';
 import { locTuZoom } from './tuZoom';
 import { DINH_DANG_TIENG, type DinhDangTieng } from './xuatTieng';
-import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip, locThemChuyen, type HieuUngNhip, type MauToanBai } from './hieuUng';
+import { BLEND_FFMPEG, coXung, giaiChuyen, gopXung, laMauMacDinh, locChuyenDong, locMau, locNhoe, locThemChuyen, locXung, type HieuUngNhip, type MauToanBai, type MocHu } from './hieuUng';
 import { chuoiLamSach, type LamSachThu } from './lamSachThu';
 import { chanFfmpeg, chuoiKenhFfmpeg, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
 import { gopDoanLook, locLookDoan, type Look } from './look';
@@ -158,6 +158,10 @@ export interface ThamSoXuat {
   mauLop?: Array<Array<{ cube: string; matNa: MatNaMau | null }> | null>;
   /** Hiệu ứng theo nhịp + mốc (giây dựng). */
   nhip?: { n: HieuUngNhip; moc: number[] };
+  /** K2 — hiệu ứng đặt tại mốc riêng (punch / rung / chớp / tách màu / glitch), giây dựng. */
+  cu?: MocHu[];
+  /** K2 — motion blur trộn khung: `khoang` = các khoảng giây dựng được nhoè (null = cả bài). */
+  nhoe?: { manh: number; khoang: Array<[number, number]> | null };
   /** Lượt 1 của bản xuất có tách người: chỉ dựng hình nền đã chỉnh màu (không tiếng, không phủ) ra `ra`. */
   chiHinh?: boolean;
   /** Xuất CHỈ TIẾNG (I6b, shared/xuatTieng.ts): bỏ mọi phần hình, cùng chuỗi trộn tiếng / LUFS / chặn đỉnh. */
@@ -203,6 +207,24 @@ export function boTriClip(ds: ClipXuat[]): Array<{ dai: number; d: number; tT: n
 }
 
 const s3 = (n: number) => String(Math.round(n * 1000) / 1000);
+
+/** K2 — bước tốc độ (giây nguồn) ngắn hơn ngần này thì không cắt–nối từng bước được (xem `nhanh` trong dungLenhXuat). */
+export const NGAN_BUOC = 0.2;
+/** Gộp các bước liền nhau thành đoạn ≥ 0,25 s nguồn, tốc độ = quãng nguồn / tổng thời lượng ra (giữ đúng độ dài); tắt tiếng nếu quá nửa đoạn bị tắt. */
+export function gopBuocNgan<T extends { tu: number; den: number; v: number; cam?: boolean }>(ph: T[]): Array<{ tu: number; den: number; v: number; cam?: boolean }> {
+  const ra: Array<{ tu: number; den: number; ra: number; cam: number }> = [];
+  for (const p of ph) {
+    const c = ra[ra.length - 1];
+    const dai = p.den - p.tu;
+    if (c && c.den - c.tu < 0.25 && Math.abs(c.den - p.tu) < 1e-6) { c.den = p.den; c.ra += dai / p.v; if (p.cam) c.cam += dai; }
+    else ra.push({ tu: p.tu, den: p.den, ra: dai / p.v, cam: p.cam ? dai : 0 });
+  }
+  // Đoạn cuối còn ngắn ⇒ nhập vào đoạn trước.
+  if (ra.length > 1 && ra[ra.length - 1].den - ra[ra.length - 1].tu < 0.12 && Math.abs(ra[ra.length - 2].den - ra[ra.length - 1].tu) < 1e-6) {
+    const x = ra.pop()!; const c = ra[ra.length - 1]; c.den = x.den; c.ra += x.ra; c.cam += x.cam;
+  }
+  return ra.map((c) => ({ tu: c.tu, den: c.den, v: Math.max(0.1, Math.min(8, (c.den - c.tu) / c.ra)), ...(c.cam > (c.den - c.tu) / 2 ? { cam: true } : {}) }));
+}
 
 /** Độ trễ (mẫu, ở 48 kHz) mà afftdn thêm vào luồng tiếng. */
 export const TRE_KHU_NHIEU = 1200;
@@ -350,7 +372,21 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       if (cam) ds.push('volume=0');
       return [`${pts}=PTS-STARTPTS`, ...ds].join(',');
     };
-    const ph = phan.filter((p) => p.den - p.tu > 1e-4);
+    let ph = phan.filter((p) => p.den - p.tu > 1e-4);
+    // K2 — bước tốc độ NGẮN (velocity theo nhịp: khúc ~1 s chia 24 bước ⇒ mỗi bước chỉ 1–2 khung). Cắt–nối từng bước làm mất
+    // thời lượng (concat tính độ dài đoạn theo khung cuối, khung chậm bị cụt) ⇒ hình: MỘT setpts từng khúc tuyến tính, đúng
+    // từng khung; tiếng: gộp các bước liền nhau thành đoạn ≥ 0,25 s giữ nguyên tổng thời lượng.
+    if (ph.length > 1 && ph.some((p) => p.den - p.tu < NGAN_BUOC)) {
+      if (!laAm) {
+        let o = 0;
+        const khuc = ph.map((p) => { const x = { ...p, o }; o += (p.den - p.tu) / p.v; return x; });
+        const cuoi = khuc[khuc.length - 1];
+        const bt = khuc.slice(0, -1).reduceRight((sau, k) => `if(lt(T,${s3(k.den)}),${s3(k.o)}+(T-${s3(k.tu)})/${s3(k.v)},${sau})`, `${s3(cuoi.o)}+(T-${s3(cuoi.tu)})/${s3(cuoi.v)}`);
+        loc.push(`${vao}trim=start=${s3(ph[0].tu)}:end=${s3(cuoi.den)},setpts='(${bt})/TB'${ra}`);
+        return ra;
+      }
+      ph = gopBuocNgan(ph);
+    }
     if (ph.length <= 1) {
       const p = ph[0] ?? { tu: 0, den: len, v: 1 };
       if (p.tu < 1e-4 && p.v === 1 && !p.cam) return vao; // cả đầu vào, tốc độ 1 ⇒ khỏi lọc
@@ -461,7 +497,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       loc.push(`${nhanG}[gl${i}]overlay=0:0:eof_action=pass:enable='between(t,${s3(o)},${s3(o + bt[i].d - 0.5 / t.fps)})'[vgl${i}]`);
       nhanG = `[vgl${i}]`;
     }
-    const sau = [...them, ...(t.nhip ? locNhip(t.nhip.n, t.nhip.moc, W, H, t.fps) : [])];
+    const xungHu = gopXung(t.nhip?.n ?? null, t.nhip?.moc ?? [], t.cu ?? []);
+    const sau = [...them, ...(coXung(xungHu) ? locXung(xungHu, W, H, t.fps) : []), ...(t.nhoe ? locNhoe(t.nhoe.manh, t.nhoe.khoang) : [])];
     // J3 — hiệu ứng trong vùng mặt nạ của clip (làm mờ mặt, tô, chỉnh màu…): trước video phủ ⇒ B-roll / góc máy đè lên không dính.
     tangMn.forEach((m, j) => { loc.push(...locTangMatNa(m.hu, iMn0 + j, nhanG, `[mno${j}]`, `mn${j}`, W, H, t.fps, tong)); nhanG = `[mno${j}]`; });
     // Video phủ: B-roll phủ kín khung, hoặc khung nhỏ (PiP) có bo góc; phông xanh ⇒ chromakey.

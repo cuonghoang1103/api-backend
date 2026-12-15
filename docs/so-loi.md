@@ -2745,3 +2745,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đường ducking nằm ở trường riêng `AmPhu.kfTuDong` (chuẩn hoá trong `chuanHoaAmPhu`); chạy lại / tắt chỉ thay / xoá `kfTuDong`. Mức thực = CỘNG dB hai đường (`mixer.ts › congKf/kfHieuLuc`, lấy mẫu đúng tại hợp các mốc nên chính xác), xem trước (`amXemTruoc`) và bản xuất (`trinhDung.amPhuKho`, `xuatVai`) cùng đọc `kfHieuLuc`. Dự án cũ chỉ có `kfAm` ⇒ coi là keyframe tay.
 - **Ảnh hưởng:** chỉ bản K5 chưa phát hành (vài giờ). Đo lại trên app dev: kênh nhạc (tay + ducking) − (chỉ tay) = −8,0 dB ở 248/250 ô 0,1 s; đường tay giữ nguyên (fade-in −27,5 dB ở 0,5 s, −6 dB sau 12 s); tắt ducking ⇒ kfAm y nguyên.
 - **Bài học:** dữ liệu do máy sinh không được chung trường với dữ liệu người chỉnh tay — tách trường rồi cộng lúc dựng, thay vì gắn cờ từng điểm (gắn cờ thì mất ngay khi một phép biến đổi khác map lại mảng điểm).
+
+### 15/12/2026 — CT Lồng Tiếng (K2): velocity theo nhịp xuất ra video 18 s thay vì 33 s (hình cụt, tiếng đủ)
+- **Triệu chứng:** sau `velocity_theo_nhac` (32 khúc ~1 s, mỗi khúc một đường cong J7), bản xuất 1080p có 546 khung (18,2 s) trong khi timeline và tiếng dài 33,1 s; khung thật ở giây 7,5 lệch hẳn nội dung (RMSE 167/255).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts` (`nhanh` trong `dungLenhXuat`) đổi tốc độ bằng cách cắt–`setpts`–`concat` TỪNG bước; khúc 1 s chia 24 bước ⇒ mỗi bước 1–2 khung nguồn, `concat` tính độ dài đoạn theo khung cuối nên bước chậm bị cụt. Lỗi tiềm ẩn của J7 với clip ngắn, K2 là nơi đầu tiên sinh hàng loạt clip như vậy.
+- **Cách sửa:** có bước ngắn hơn 0,2 s nguồn ⇒ hình dùng MỘT `setpts` từng khúc tuyến tính (không cắt–nối), tiếng gộp bước thành đoạn ≥ 0,25 s giữ nguyên tổng thời lượng (`gopBuocNgan`); chỗ tách theo nhịp đặt đúng lưới 30 khung/giây (`creator.ts`). Clip dài giữ đường cũ. Commit K2 (velocity).
+- **Ảnh hưởng:** chỉ bản K2 chưa commit. Đo lại: 872/874 khung (29,07/29,13 s), RMSE khung thật ↔ bản xuất 2,3–2,9/255 ở 7 mốc thường, 6–11 ở mốc đang punch/chớp.
+- **Bài học:** lệnh trả "ok" + timeline đúng độ dài chưa nói gì về bản xuất — luôn đếm khung (`ffprobe nb_frames`) của bản xuất thật; sơ đồ cắt–nối theo đoạn chỉ đúng khi đoạn dài hơn nhiều khung.
+
+### 15/12/2026 — Quy trình (K2): lái nhầm app thử của agent khác qua cổng CDP 9487
+- **Triệu chứng:** lệnh thử của K2 (đổi mục, reload, velocity, xuất) chạy trên app của agent khác; mục "K2 thử" bỗng có cắt khoảng lặng + nhạc do agent kia gọi, bản xuất "xong" nhưng không thấy tệp.
+- **Nguyên nhân:** chọn cổng 9487 cho bản dev mà không kiểm cổng trống; Electron của K2 báo `bind() failed: Address already in use` trong log nhưng vòng chờ `curl /json/version` vẫn xanh vì app của người khác đang nghe cổng đó.
+- **Cách sửa:** báo ngay cho điều phối, tắt app lạc, chuyển sang 9488 sau khi kiểm trống; mọi script lái app của K2 so `lsof -iTCP:<cổng> -sTCP:LISTEN -t` với PID mình bật trước khi gửi lệnh; tạo lại mục thử cho sạch.
+- **Ảnh hưởng:** ~2 phút trên app thử của agent khác (không phải app của user); không lệnh nào chạy khi app đó đang ở mục của họ; số đo của K2 trong khoảng đó bỏ hết, đo lại từ đầu.
+- **Bài học:** "cổng trả lời" không có nghĩa "cổng của mình" — kiểm PID nghe cổng và đọc log khởi động trước lệnh CDP đầu tiên.

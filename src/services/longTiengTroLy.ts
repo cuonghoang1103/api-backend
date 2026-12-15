@@ -77,6 +77,7 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'dat_hdri',
   // cong-cu/toc.json (J7 — speed ramp, đóng băng khung, chạy ngược)
   'toc_do', 'dong_bang', 'chay_nguoc',
+  'velocity_theo_nhac', 'hieu_ung_tai', 'hieu_ung_creator',
   // cong-cu/tu-zoom.json
   'tu_zoom_con_tro',
   // cong-cu/ung-dung.json (mo_du_an là `chiNgoai` — chỉ Claude Code ngoài app, Trợ lý trong app không có)

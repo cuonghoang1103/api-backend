@@ -34,7 +34,8 @@ import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, coDoiToc, daiDung } from '../shared/toc';
 import { chuoiXuatJ7, coRubberband } from './tepJ7';
-import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, laMauMacDinh, locMau } from '../shared/hieuUng';
+import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, gopXung, laMauMacDinh, locMau, locThemChuyen, locXungTinh } from '../shared/hieuUng';
+import { cuCuaDuAn, khoangNhoe, mocNhipCua } from '../shared/creator';
 import { locLook, lookCoTacDung, type Look } from '../shared/look';
 import { locMauLop } from '../shared/mauLop';
 import { khauMauCuaClip } from './mauLopXuat';
@@ -556,6 +557,8 @@ export async function xuatChay(
         ...(lookXuat.some((x) => x) ? { look: lookXuat } : {}),
         ...(mauLopXuat.some((x) => x) ? { mauLop: mauLopXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
+        ...(cuCuaDuAn(d).length ? { cu: cuCuaDuAn(d).filter((x) => x.t < tong) } : {}),
+        ...(d.hieuUngNhip.nhoe ? { nhoe: { manh: d.hieuUngNhip.nhoe, khoang: d.hieuUngNhip.nhoeTatCa ? null : khoangNhoe({ ...d, chuoi }) } } : {}),
         ...(tangHoa.length ? { tangHoa } : {}),
         ...(chuyenGL.length ? { chuyenGL } : {}),
         ...(videoPhu.length ? { videoPhu } : {}),
@@ -779,7 +782,16 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   // Tự zoom (I6b) ở giây này: một khoá tĩnh, cùng bộ lọc với bản xuất.
   const zmT = zoomCuaClip(c, vt.tn);
   const zmLoc = zmT ? locTuZoom(zoomRaKhung([[0, zmT.z, zmT.cx, zmT.cy]], vua, rN, cN).zoom ?? [], W, H) : '';
-  const loc = [...locVua('[0:v]', vua, W, H, '[v0]', `${zmLoc ? `${zmLoc},` : ''}format=yuv420p`)];
+  // K2 — hiệu ứng nhịp / mốc + phần nhoè của chuyển cảnh ở đúng giây T (cùng bảng xung với bản xuất, quy về cỡ khung này).
+  const tyLeHu = Math.min(W, H) / (d.xuat.chatLuong === '720p' ? 720 : 1080);
+  const tongHu = tongDaiChuoi(d.chuoi);
+  const huTinh = locXungTinh(gopXung(coHieuUngNhip(d.hieuUngNhip) ? d.hieuUngNhip : null, mocNhipCua(d, tongHu), cuCuaDuAn(d)), T, W, H, tyLeHu);
+  const dauHu = batDauClip(d.chuoi);
+  d.chuoi.forEach((x, i) => {
+    const g = i > 0 && x.chuyen ? giaiChuyen(x.chuyen.kieu) : null;
+    if (g?.them && g.them !== 'xoay' && g.them !== 'nhieu' && Math.abs(T - dauHu[i]) <= x.chuyen!.dai / 2) huTinh.push(...locThemChuyen(g.them, 0, 1, tyLeHu).map((f) => f.replace(/:enable='[^']*'/, '')));
+  });
+  const loc = [...locVua('[0:v]', vua, W, H, '[v0]', `${zmLoc ? `${zmLoc},` : ''}${huTinh.length ? `${huTinh.join(',')},` : ''}format=yuv420p`)];
   // J6: lớp chỉnh màu của clip ở giây T (cùng khâu với bản xuất), ngay sau khi vừa khung.
   const ml = await khauMauCuaClip(d, [c]);
   if (typeof ml === 'string') return { ok: false, loi: ml };

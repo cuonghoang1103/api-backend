@@ -1,0 +1,60 @@
+[
+  {
+    "name": "velocity_theo_nhac",
+    "description": "VELOCITY EDIT THEO NHỊP NHẠC cho cả timeline (kiểu TikTok/CapCut, MỘT bước ⌘Z): tự lo nhạc (nhac = id nhạc đang có / id kho / mô tả như \"phonk\", \"edm sôi động\"; bỏ trống = nhạc nền đang có, chưa có thì tự chọn bài hợp video) → bắt nhịp → tách clip tại phách và ramp tốc độ từng khúc (chậm đúng phách, vụt nhanh giữa hai phách; độ dài khúc giữ nguyên nên phách không trôi) → punch zoom + chớp sáng ở phách mạnh → chuyển cảnh ở các chỗ nối CÓ SẴN giữa clip → motion blur. manh nhe | vua | manh (mặc định vua); theo downbeat (mặc định) | beat; moi = lấy mỗi mốc thứ n; clip = id hoặc [id…] (mặc định mọi clip); tieng tat-nhanh (mặc định) | giu | tat; punch / flash / rung / rgb 0..1 (mặc định punch 0.6, flash 0.35; 0 = tắt); chuyen = whip | whip phải | whip lên | zoom | spin | glitch | flash (thêm chữ \"liền mạch\" ⇒ bản GL seamless trong kho: \"whip liền mạch\", \"zoom liền mạch\"), null = bỏ, thiếu = giữ nguyên; nhoe 0..1 = motion blur (mặc định 0.5, false = tắt); nguon \"video\" = ramp theo nhịp của tiếng video (không cần nhạc). Vd {manh:\"manh\", chuyen:\"whip\"} · {nhac:\"phonk\", manh:\"vua\", punch:0.8, rgb:0.4, chuyen:\"zoom liền mạch\"}. Sau đó gọi sfx_tu_dong để whoosh / impact tự khớp.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nhac": { "type": "string" },
+        "nguon": { "type": "string", "enum": ["nhac", "video"] },
+        "manh": { "type": "string" },
+        "theo": { "type": "string", "enum": ["downbeat", "beat"] },
+        "moi": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "clip": { "type": ["string", "array"], "items": { "type": "string" } },
+        "tieng": { "type": "string", "enum": ["giu", "tat-nhanh", "tat"] },
+        "punch": { "type": "number", "minimum": 0, "maximum": 1 },
+        "flash": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rung": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rgb": { "type": "number", "minimum": 0, "maximum": 1 },
+        "chuyen": { "type": ["string", "null"] },
+        "daiChuyen": { "type": "number", "minimum": 0.1, "maximum": 2 },
+        "nhoe": { "type": ["number", "boolean"] },
+        "batLai": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 600000
+  },
+  {
+    "name": "hieu_ung_tai",
+    "description": "HIỆU ỨNG NỔ TẠI MỘT MỐC (không cần nhịp): kieu punch (zoom giật) | rung (shake) | flash (chớp sáng) | rgb (tách màu RGB split) | glitch; moc = giây dựng hoặc chữ tự nhiên (5, \"0:05\", \"giây 12\", \"đầu cảnh thứ 2\"), hoặc MẢNG nhiều mốc; bỏ trống = đầu phát; manh 0..1 (mặc định 0.7); xoa true = gỡ hiệu ứng quanh mốc (bỏ kieu = mọi loại). Bản xuất và khung thật (xem_khung) dùng chung một bảng xung. Vd {moc:[\"0:03\",\"0:07\"], kieu:\"glitch\"} · {moc:12, kieu:\"punch\", manh:1}.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "moc": { "type": ["number", "string", "array"], "items": { "type": ["number", "string"] } },
+        "kieu": { "type": "string" },
+        "manh": { "type": "number", "minimum": 0.05, "maximum": 1 },
+        "xoa": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "hieu_ung_creator",
+    "description": "HIỆU ỨNG CREATOR lẻ (một bước ⌘Z, gửi một hay nhiều mục): nhoe 0..1 = MOTION BLUR trộn khung khi xuất (true = 0.5, false/0 = tắt; mặc định chỉ nhoè đoạn chuyển động nhanh — tốc độ ≥ 1,5×, punch / rung, chuyển cảnh — nhoeTatCa true = cả bài, xuất chậm hơn); nhip {punch, rung, flash, rgb 0..1, theo beat|downbeat} = hiệu ứng trên mốc nhịp (cần bat_nhip trước); chuyen = chuyển cảnh cho MỌI chỗ nối hoặc clip (id / [id…]) : whip | whip phải | whip lên | whip xuống | zoom | spin | glitch | flash, thêm \"liền mạch\" ⇒ bản GL seamless trong kho (WhipPan / CrossZoom / WhipSpin), null = bỏ, daiChuyen giây (mặc định 0.4); roSang = LIGHT LEAK phủ cả bài (\"ấm cam\", \"đỏ hồng\", \"vàng nắng\", \"xanh ngọc\", \"cầu vồng\", true = ấm cam; null = bỏ), roSangDoMo 0..1 (mặc định 0.6). Vd {nhoe:0.6, chuyen:\"whip liền mạch\", roSang:\"vàng nắng\"}.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nhoe": { "type": ["number", "boolean"] },
+        "nhoeTatCa": { "type": "boolean" },
+        "nhip": { "type": "object" },
+        "chuyen": { "type": ["string", "null"] },
+        "daiChuyen": { "type": "number", "minimum": 0.1, "maximum": 2 },
+        "clip": { "type": ["string", "array"], "items": { "type": "string" } },
+        "roSang": { "type": ["string", "boolean", "null"] },
+        "roSangDoMo": { "type": "number", "minimum": 0.05, "maximum": 1 }
+      },
+      "additionalProperties": false
+    }
+  }
+]

@@ -15,6 +15,7 @@ import { tepAnhCua, type MucKho } from '../../shared/kho';
 import { KhoLuoi } from './KhoLuoi';
 import { BangMeme } from './BangMeme';
 import { TabBoLoc, TabChuyenCanh, TabDieuChinh, TabHieuUngNhip } from './BangHieuUng';
+import { BangCreator } from './BangCreator';
 import { daiDung, dungTai } from '../../shared/toc';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { ChenMotion } from './Bang3d';
@@ -132,7 +133,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
   if (tab === 'dieu-chinh') return <TabDieuChinh duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} layKhung={async () => { const r = await window.ctlt.khungMau(mucId, duAn, t); return r.ok && r.url ? r.url : null; }} />;
   if (tab === 'look') return <TabLook duAn={duAn} t={t} chon={idChon} thucHien={thucHien} mucId={mucId} />;
   if (tab === 'mau-lop') return <TabMau duAn={duAn} t={t} chon={idChon} thucHien={thucHien} mucId={mucId} />;
-  if (tab === 'hieu-ung') return <TabHieuUngNhip duAn={duAn} thucHien={thucHien} />;
+  if (tab === 'hieu-ung') return <><TabHieuUngNhip duAn={duAn} thucHien={thucHien} /><BangCreator duAn={duAn} thucHien={thucHien} baoToast={baoToast} /></>;
   const chon = (r: { idMoi?: string }) => { if (r.idMoi) datChon(r.idMoi); };
   const den = Math.min(tong || t + 5, t + 5);
 

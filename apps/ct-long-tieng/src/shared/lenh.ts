@@ -32,6 +32,7 @@ import { apVeDan, khoaMoi, loiBieuThuc, thoHinhMoi, type ThuocTinhBt } from './l
 import { apLenhAmTuDong, MO_TA_LENH_AM_TU_DONG, type LenhAmTuDong } from './lenhAmTuDong';
 import { apLenhMatNa, MO_TA_LENH_MAT_NA, type LenhMatNa } from './lenhMatNa';
 import { apChayNguoc, apDongBang, apTocDo, type LenhChayNguoc, type LenhDongBang, type LenhTocDo } from './lenhToc';
+import { apDatNhoe, apHieuUngTai, apVelocity, MO_TA_LENH_CREATOR, type LenhCreator } from './creator';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
@@ -67,6 +68,8 @@ export type Lenh =
   | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac'; toc?: number; duongCong?: DuongCong; chuyen?: ChuyenCanh | null; chuyenDong?: ChuyenDong | null; xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh' | null; theo?: Array<[number, number, number]> | null; onDinh?: boolean; noiSuy?: boolean }
   | { loai: 'chuyenCanhTatCa'; kieu: string | null; dai?: number }
   | LenhTocDo
+  // K2 — hiệu ứng creator (shared/creator.ts): velocityNhip · hieuUngTai · datNhoe
+  | LenhCreator
   | LenhDongBang
   | LenhChayNguoc
   | { loai: 'datMau'; thayDoi: Partial<MauToanBai> }
@@ -154,10 +157,10 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   tachXoa: 'Tách tại t rồi xoá phần trước hoặc phần sau.',
   catTai: 'Tách clip ở giây dựng t thành hai clip (phím S / ⌘B).',
   xoaClip: 'Xoá một clip khỏi rãnh video chính theo id; phần sau dồn lên.',
-  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước), toc 0,1–8 (tốc độ), duongCong deu | tang | giam | montage | hero | bullet | nhay-vao | nhay-ra (speed ramp), chuyen {kieu, dai} = chuyển cảnh VÀO clip (kieu: whip-trai, whip-phai, zoom, blur, spin, glitch, flash, den, mo hoặc xfade:<tên xfade ffmpeg>; null = cắt thẳng), chuyenDong zoom-vao | zoom-ra | lia-trai | lia-phai | lia-len | lia-xuong (Ken Burns; null = tắt), xoaPhong mo | den | trang | xanh (xoá phông sau người, null = tắt), theo [[giây nguồn, cx, cy]…] vệt reframe (thường do công cụ "Tự reframe theo người" đặt; null = bỏ), onDinh true = chống rung (deshake) khi xuất, noiSuy true = slow-mo mượt (nội suy khung, dùng khi toc < 1). Đổi tốc độ làm clip dài/ngắn lại, phần sau dồn theo.',
+  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước), toc 0,1–8 (tốc độ), duongCong deu | tang | giam | montage | hero | bullet | nhay-vao | nhay-ra (speed ramp), chuyen {kieu, dai} = chuyển cảnh VÀO clip (kieu: whip-trai, whip-phai, whip-len, whip-xuong, zoom, blur, spin, glitch, flash, den, mo hoặc xfade:<tên xfade ffmpeg>; null = cắt thẳng), chuyenDong zoom-vao | zoom-ra | lia-trai | lia-phai | lia-len | lia-xuong (Ken Burns; null = tắt), xoaPhong mo | den | trang | xanh (xoá phông sau người, null = tắt), theo [[giây nguồn, cx, cy]…] vệt reframe (thường do công cụ "Tự reframe theo người" đặt; null = bỏ), onDinh true = chống rung (deshake) khi xuất, noiSuy true = slow-mo mượt (nội suy khung, dùng khi toc < 1). Đổi tốc độ làm clip dài/ngắn lại, phần sau dồn theo.',
   chuyenCanhTatCa: 'Đặt cùng một chuyển cảnh cho MỌI chỗ nối giữa các clip (kieu null = bỏ hết), dai giây (mặc định 0,5).',
   datMau: 'Màu toàn bài: lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, sang/tuongPhan/baoHoa/nhietDo −1..1, hat (hạt phim) 0..1, toiVien 0..1, lopPhu {tep, ten, cheDo normal|screen|overlay|softlight|multiply|addition|lighten|darken, doMo} hoặc null; banhXe {toi, trung, sang: [r,g,b] −1..1} (bánh xe màu: vd vùng tối ngả lam [−0.2,0,0.3], vùng sáng ấm [0.2,0.05,−0.2]); duongCong [[vào, ra]…] 0..1 (curves kênh tổng, vd chữ S [[0,0],[0.25,0.18],[0.75,0.84],[1,1]]); hsl {do|vang|xanh-la|lam|xanh-duong|tim: {sac −180..180, bao −1..1, sang −1..1}}; lamMin 0..1 (làm mịn da).',
-  datHieuUngNhip: 'Hiệu ứng trên mốc nhịp: theo beat | downbeat; punch (zoom giật), rung, chop (chớp sáng), rgb (tách màu) — mỗi cái 0..1, 0 = tắt. Cần có mốc nhịp (Bắt nhịp nhạc nền trước).',
+  datHieuUngNhip: 'Hiệu ứng trên mốc nhịp: theo beat | downbeat; punch (zoom giật), rung, chop (chớp sáng), rgb (tách màu) — mỗi cái 0..1, 0 = tắt; nhoe 0..1 = motion blur (trộn khung), nhoeTatCa true = nhoè cả bài. Cần có mốc nhịp (Bắt nhịp nhạc nền trước).',
   apLook: `LOOK điện ảnh 1 chạm (LUT + hạt phim + halation/bloom + tối viền + quang sai + khung đen): preset ${Object.keys(PRESET_LOOK).join(' | ')} (null hoặc "khong" = bỏ look), cuongDo 0..1 (mặc định 1). clip = id clip ⇒ chỉ clip đó (ghi đè look dự án; preset null ⇒ clip về theo look dự án, "khong" ⇒ clip cố ý không look); thiếu clip ⇒ cả dự án. Sau khi áp vẫn chỉnh từng thông số bằng datLook.`,
   lopMau: `CHỈNH MÀU NHIỀU LỚP (node nối tiếp kiểu DaVinci; lớp của clip áp trước rồi tới lớp của dự án, trước look). hanhDong them | sua | xoa | thuTu | xoaHet; clip = id clip (thiếu = cả dự án); id = id lớp. them: mau ${Object.keys(MAU_LOP).join(' | ')} (sang-mat = elip sáng mặt người, ha-nen = tối nền ngoài elip) và/hoặc lop {...}; sua: thayDoi {...}; thuTu: viTri (0 = đầu). Thông số lớp: ten, bat, manh 0..1, lift/gamma/gain/offset [r,g,b,tổng] mỗi số −1..1 (gamma +0,2 ≈ sáng vùng giữa), phoiSang −3..3 stop, tuongPhan −1..1, cong {tong|r|g|b: [[vào,ra]…] 0..1}, sacBao [[sắc 0..1, hệ số 0..2]…], hsl {do|vang|xanh-la|lam|xanh-duong|tim: {sac −180..180, bao −1..1, sang −1..1}}, baoHoa/nhietDo/tint −1..1, lut {tep: đường dẫn .cube kho, manh}, khop {kL,cL,ka,ca,kb,cb} (Lab, do khop_mau tính), matNa {hinh elip|chu-nhat, cx, cy (0..1 khung ra), rx, ry, xoay độ, mem 0..1 (feather), dao true = ngoài hình} hoặc null.`,
   datLook: 'Chỉnh từng thông số look (của dự án, hoặc của clip nếu có clip = id; clip chưa có look riêng thì bắt đầu từ look dự án): lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, hat 0..1 (hạt phim), hatCo 1..4 (cỡ hạt px ở 1080p), quang 0..1 (halation đỏ–cam quanh vùng sáng), bloom 0..1 (quầng sáng trung tính), toiVien 0..1, vienMau 0..1 (quang sai màu ở mép), khungDen "" | "2.39" | "2" | "1.85" (khung đen điện ảnh).',
@@ -207,6 +210,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
   datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
   ...MO_TA_LENH_MAT_NA,
+  ...MO_TA_LENH_CREATOR,
   tocDo: 'SPEED RAMP (đường cong tốc độ kiểu CapCut/Premiere) cho clip id: preset montage | hero | bullet | jump-cut | flash-vao | flash-ra | tang | giam | nhay-vao | nhay-ra | deu (null = bỏ đường cong); HOẶC diem [[u, tốc độ]…] = đường tự chỉnh (u 0..1 = vị trí trong clip theo thứ tự phát, tốc độ 0,1..8; nội suy mượt kiểu bezier), vd chậm giữa clip [[0,1],[0.4,0.3],[0.6,0.3],[1,1]]; toc = tốc độ gốc nhân với đường cong; giuDai true = tự chỉnh toc để clip GIỮ độ dài cũ; tieng giu (giữ cao độ, mặc định) | tat-nhanh (tắt tiếng đoạn quá nhanh/chậm hoặc đổi gắt) | tat; noiSuy true = slow-mo mượt. Chữ/mốc trong clip dời theo nội dung, phần sau dồn theo.',
   dongBang: 'ĐÓNG BĂNG KHUNG (freeze frame): tách clip tại t (giây DỰNG) và chèn đoạn khung đứng dài dai giây (mặc định 1, tối đa 30); zoom true = zoom chậm vào trong lúc đứng hình; chu = chữ chú thích hiện suốt đoạn đứng; tatNhac true = tắt cả nhạc nền trong đoạn đứng (mặc định nhạc vẫn chạy, tiếng clip im). Phần sau lùi dai giây. Sửa khung đã có: {id, dai?, zoom?}.',
   chayNguoc: 'CHẠY NGƯỢC (reverse): id = cả clip, hoặc tu/den (giây DỰNG) = một đoạn (tự tách clip; nhiều clip thì đảo cả thứ tự). tieng giu (tiếng chạy ngược) | tat; bo true = trả về chạy xuôi. Thời lượng không đổi. App dựng tệp ngược nền (chia đoạn, không tràn RAM).',
@@ -942,6 +946,9 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'datXuat':
       return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['chatLuong', 'kemPhuDeMem']) } }) };
     case 'tocDo': return apTocDo(d, lenh);
+    case 'velocityNhip': return apVelocity(d, lenh, apDung as never);
+    case 'hieuUngTai': return apHieuUngTai(d, lenh);
+    case 'datNhoe': return apDatNhoe(d, lenh, apDung as never);
     case 'dongBang': return apDongBang(d, lenh, apDung as never);
     case 'chayNguoc': return apChayNguoc(d, lenh);
     case 'datAnhBia':

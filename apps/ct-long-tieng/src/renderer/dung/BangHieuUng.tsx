@@ -281,7 +281,7 @@ export function TabHieuUngNhip({ duAn, thucHien }: { duAn: DuAn; thucHien: ThucH
         <button className="nut trong nho" onClick={() => dat({ punch: 0.9, rung: 0.6, chop: 0.5, rgb: 0.6 })}>Sôi động</button>
         <button className="nut trong nho" onClick={() => dat({ punch: 0, rung: 0, chop: 0, rgb: 0 })}>Tắt hết</button>
       </div>
-      <span className="goi-y">Tách màu RGB chỉ thấy ở bản xuất; các hiệu ứng khác xem trước gần đúng.</span>
+      <span className="goi-y">Tách màu RGB xem trước gần đúng; khung đúng như bản xuất: “Xem khung màu thật”.</span>
     </>
   );
 }

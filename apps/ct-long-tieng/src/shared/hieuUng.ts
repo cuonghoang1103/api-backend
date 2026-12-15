@@ -8,9 +8,11 @@
 import { noiLocMau, sangRgb, sangYuv } from './mau709';
 
 /** Kiểu chuyển cảnh dựng sẵn (ngoài `xfade:<tên>` lấy thẳng từ kho). */
-export const CHUYEN_SAN: Record<string, { ten: string; xfade: string; them?: 'mo-ngang' | 'xoay' | 'nhieu' | 'mo' }> = {
+export const CHUYEN_SAN: Record<string, { ten: string; xfade: string; them?: 'mo-ngang' | 'mo-doc' | 'xoay' | 'nhieu' | 'mo' }> = {
   'whip-trai': { ten: 'Whip ← (lia nhanh)', xfade: 'slideleft', them: 'mo-ngang' },
   'whip-phai': { ten: 'Whip → (lia nhanh)', xfade: 'slideright', them: 'mo-ngang' },
+  'whip-len': { ten: 'Whip ↑ (lia dọc)', xfade: 'slideup', them: 'mo-doc' },
+  'whip-xuong': { ten: 'Whip ↓ (lia dọc)', xfade: 'slidedown', them: 'mo-doc' },
   zoom: { ten: 'Zoom xuyên', xfade: 'zoomin', them: 'mo' },
   blur: { ten: 'Nhoè', xfade: 'hblur' },
   spin: { ten: 'Xoay', xfade: 'fade', them: 'xoay' },
@@ -28,7 +30,7 @@ export const duongDanGL = (ten: string): string => `chuyen-canh/gl-transitions/g
  * Tên xfade + hiệu ứng thêm của một kiểu chuyển cảnh; null = không hợp lệ. Kiểu GL: xfade `fade` chỉ để giữ đúng
  * thời gian — bản xuất phủ khung GL (renderer vẽ bằng WebGL) lên đúng khoảng đó.
  */
-export function giaiChuyen(kieu: string): { xfade: string; them?: 'mo-ngang' | 'xoay' | 'nhieu' | 'mo'; gl?: string } | null {
+export function giaiChuyen(kieu: string): { xfade: string; them?: 'mo-ngang' | 'mo-doc' | 'xoay' | 'nhieu' | 'mo'; gl?: string } | null {
   if (CHUYEN_SAN[kieu]) return CHUYEN_SAN[kieu];
   const g = /^gl:(.+)$/.exec(kieu);
   if (g) return laTenGL(g[1]) ? { xfade: 'fade', gl: g[1] } : null;
@@ -89,6 +91,10 @@ export interface HieuUngNhip {
   rung: number;
   chop: number;
   rgb: number;
+  /** K2 — motion blur (trộn khung) 0..1; 0 / thiếu = tắt. */
+  nhoe?: number;
+  /** K2 — true = nhoè CẢ bài (chậm hơn); mặc định chỉ đoạn có chuyển động nhanh (tốc độ ≥ 1,5×, punch/rung, chuyển cảnh). */
+  nhoeTatCa?: boolean;
 }
 
 export const NHIP_MAC_DINH: HieuUngNhip = { theo: 'downbeat', punch: 0, rung: 0, chop: 0, rgb: 0 };
@@ -119,12 +125,14 @@ export function locChuyenDong(kieu: string, W: number, H: number, dai: number, f
 }
 
 /** Hiệu ứng thêm quanh chỗ nối (cửa sổ [T − d/2, T + d/2]) áp lên luồng đã ghép. */
-export function locThemChuyen(them: 'mo-ngang' | 'xoay' | 'nhieu' | 'mo', T: number, d: number): string[] {
+export function locThemChuyen(them: 'mo-ngang' | 'mo-doc' | 'xoay' | 'nhieu' | 'mo', T: number, d: number, tyLe = 1): string[] {
+  const px = (n: number) => Math.max(1, Math.round(n * tyLe));
   const a = s3(T - d / 2);
   const b = s3(T + d / 2);
   const bat = `enable='between(t,${a},${b})'`;
-  if (them === 'mo-ngang') return [`avgblur=sizeX=48:sizeY=1:${bat}`];
-  if (them === 'mo') return [`avgblur=sizeX=10:sizeY=10:${bat}`];
+  if (them === 'mo-ngang') return [`avgblur=sizeX=${px(48)}:sizeY=1:${bat}`];
+  if (them === 'mo-doc') return [`avgblur=sizeX=1:sizeY=${px(48)}:${bat}`];
+  if (them === 'mo') return [`avgblur=sizeX=${px(10)}:sizeY=${px(10)}:${bat}`];
   if (them === 'xoay') {
     // Một vòng quanh chỗ nối (ease in-out), phóng to nhẹ để khỏi lộ góc đen.
     const u = `((t-${a})/${s3(d)})`;
@@ -133,24 +141,112 @@ export function locThemChuyen(them: 'mo-ngang' | 'xoay' | 'nhieu' | 'mo', T: num
   return [`rgbashift=rh=14:bh=-14:gv=6:${bat}`, `noise=alls=40:allf=t:${bat}`];
 }
 
+/** K2 — hiệu ứng đặt tại MỘT mốc bất kỳ (mốc đánh dấu có `hu`): punch zoom, rung, chớp sáng, tách màu RGB, glitch. */
+export type KieuCu = 'punch' | 'rung' | 'chop' | 'rgb' | 'glitch';
+export const KIEU_CU: KieuCu[] = ['punch', 'rung', 'chop', 'rgb', 'glitch'];
+export const TEN_KIEU_CU: Record<KieuCu, string> = { punch: 'Punch zoom', rung: 'Rung', chop: 'Chớp sáng', rgb: 'Tách màu RGB', glitch: 'Glitch' };
+export interface MocHu { t: number; kieu: KieuCu; manh: number }
+/** Xung của từng hiệu ứng: [giây dựng, cường độ 0..1]. Mốc nhịp và mốc đặt tay gộp chung MỘT bảng cho bản xuất, khung thật và xem trước. */
+export type XungHu = Record<KieuCu, Array<[number, number]>>;
+/** Độ dài xung (giây) của từng hiệu ứng — dùng chung mọi phía. */
+export const DAI_XUNG: Record<KieuCu, number> = { punch: 0.28, rung: 0.35, chop: 0.18, rgb: 0.12, glitch: 0.2 };
+
+/** Gộp hiệu ứng theo nhịp (mọi mốc cùng cường độ) với các cú đặt tại mốc riêng. Tối đa 400 xung mỗi loại. */
+export function gopXung(n: HieuUngNhip | null, moc: number[], cu: MocHu[] = []): XungHu {
+  const ra: XungHu = { punch: [], rung: [], chop: [], rgb: [], glitch: [] };
+  if (n) for (const k of ['punch', 'rung', 'chop', 'rgb'] as const) if (n[k] > 0) for (const m of moc) ra[k].push([m, n[k]]);
+  for (const c of cu) if (c.manh > 0) ra[c.kieu].push([c.t, Math.min(1, c.manh)]);
+  for (const k of KIEU_CU) ra[k] = ra[k].sort((a, b) => a[0] - b[0]).slice(0, 400);
+  return ra;
+}
+export const coXung = (x: XungHu): boolean => KIEU_CU.some((k) => x[k].length > 0);
+
+/** Nhóm xung theo cường độ (làm tròn 0,001) — giữ thứ tự xuất hiện. */
+function nhomXung(ds: Array<[number, number]>): Array<{ k: number; moc: number[] }> {
+  const ra: Array<{ k: number; moc: number[] }> = [];
+  for (const [t, k0] of ds) {
+    const k = Math.round(k0 * 1000) / 1000;
+    const g = ra.find((x) => x.k === k);
+    if (g) g.moc.push(t); else ra.push({ k, moc: [t] });
+  }
+  return ra;
+}
+
+/** Giá trị xung tại giây T (số): tổng k·(1 − (T − m)/dai) trên các mốc đang chạy — đúng công thức của `bieuThucXung`. */
+export function xungTai(ds: Array<[number, number]>, T: number, dai: number): number {
+  let p = 0;
+  for (const [m, k] of ds) if (T >= m && T <= m + dai) p += k * (1 - (T - m) / dai);
+  return p;
+}
+const dangBat = (ds: Array<[number, number]>, T: number, dai: number): number => ds.reduce((s, [m, k]) => (T >= m && T <= m + dai ? Math.max(s, k) : s), 0);
+
+/** Bảng xung ⇒ bộ lọc ffmpeg trên luồng W×H đã ghép (rỗng nếu không có gì). */
+export function locXung(x: XungHu, W: number, H: number, fps: number): string[] {
+  const ra: string[] = [];
+  if (x.punch.length || x.rung.length) {
+    const pg = nhomXung(x.punch);
+    const z = pg.length ? `1${pg.map((g) => `+${s3(0.16 * g.k)}*(${bieuThucXung(g.moc, DAI_XUNG.punch, 'it')})`).join('')}` : '1.03';
+    const rg = nhomXung(x.rung);
+    const rung = rg.map((g) => `+${s3(28 * g.k)}*sin(it*83)*(${bieuThucXung(g.moc, DAI_XUNG.rung, 'it')})`).join('');
+    const rungY = rg.map((g) => `+${s3(22 * g.k)}*cos(it*71)*(${bieuThucXung(g.moc, DAI_XUNG.rung, 'it')})`).join('');
+    ra.push(`scale=${W * 2}:${H * 2}:flags=bicubic`, `zoompan=z='${z}':x='iw/2-(iw/zoom/2)${rung}':y='ih/2-(ih/zoom/2)${rungY}':d=1:s=${W}x${H}:fps=${fps}`, 'setsar=1');
+  }
+  const cg = nhomXung(x.chop);
+  if (cg.length) ra.push(`eq=brightness='${cg.map((g) => `${s3(0.45 * g.k)}*(${bieuThucXung(g.moc, DAI_XUNG.chop)})`).join('+')}':eval=frame`);
+  const cua = (moc: number[], dai: number) => moc.slice(0, 400).map((m) => `between(t,${s3(m)},${s3(m + dai)})`).join('+');
+  for (const g of nhomXung(x.rgb)) {
+    const k = Math.max(2, Math.round(18 * g.k));
+    ra.push(`rgbashift=rh=${k}:bh=-${k}:enable='${cua(g.moc, DAI_XUNG.rgb)}'`);
+  }
+  for (const g of nhomXung(x.glitch)) {
+    const k = Math.max(4, Math.round(22 * g.k));
+    const bat = `enable='${cua(g.moc, DAI_XUNG.glitch)}'`;
+    ra.push(`rgbashift=rh=${k}:bh=-${k}:gv=${Math.round(k / 2)}:${bat}`, `noise=alls=${Math.round(20 + 30 * g.k)}:allf=t:${bat}`);
+  }
+  return ra;
+}
+
+/**
+ * Cùng bảng xung nhưng cho MỘT khung tĩnh ở giây dựng T ("khung màu thật"): cắt + phóng thay zoompan, số thay biểu thức.
+ * Glitch bỏ lớp nhiễu ngẫu nhiên (không so khung được), giữ phần tách màu.
+ */
+export function locXungTinh(x: XungHu, T: number, W: number, H: number, tyLe = 1): string[] {
+  const ra: string[] = [];
+  const pp = xungTai(x.punch, T, DAI_XUNG.punch);
+  const pr = xungTai(x.rung, T, DAI_XUNG.rung);
+  if (x.punch.length || x.rung.length) {
+    const z = x.punch.length ? 1 + 0.16 * pp : 1.03;
+    const w = Math.round((2 * W) / z);
+    const h = Math.round((2 * H) / z);
+    const cx = Math.round(Math.max(0, Math.min(2 * W - w, W - w / 2 + 28 * tyLe * Math.sin(T * 83) * pr)));
+    const cy = Math.round(Math.max(0, Math.min(2 * H - h, H - h / 2 + 22 * tyLe * Math.cos(T * 71) * pr)));
+    if (z !== 1 || pr) ra.push(`scale=${W * 2}:${H * 2}:flags=bicubic`, `crop=${w}:${h}:${cx}:${cy}`, `scale=${W}:${H}:flags=bicubic`, 'setsar=1');
+  }
+  const pc = xungTai(x.chop, T, DAI_XUNG.chop);
+  if (pc > 0) ra.push(`eq=brightness=${s3(0.45 * pc)}`);
+  const kr = dangBat(x.rgb, T, DAI_XUNG.rgb);
+  if (kr > 0) { const k = Math.max(1, Math.round(Math.max(2, Math.round(18 * kr)) * tyLe)); ra.push(`rgbashift=rh=${k}:bh=-${k}`); }
+  const kg = dangBat(x.glitch, T, DAI_XUNG.glitch);
+  if (kg > 0) { const k = Math.max(1, Math.round(Math.max(4, Math.round(22 * kg)) * tyLe)); ra.push(`rgbashift=rh=${k}:bh=-${k}:gv=${Math.round(k / 2)}`); }
+  return ra;
+}
+
 /** Hiệu ứng theo nhịp lên luồng W×H đã ghép: trả các bộ lọc nối bằng dấu phẩy (rỗng nếu tắt). */
 export function locNhip(n: HieuUngNhip, moc: number[], W: number, H: number, fps: number): string[] {
   if (!coHieuUngNhip(n) || !moc.length) return [];
-  const ra: string[] = [];
-  if (n.punch > 0 || n.rung > 0) {
-    const xung = bieuThucXung(moc, 0.28, 'it');
-    const z = n.punch > 0 ? `1+${s3(0.16 * n.punch)}*(${xung})` : '1.03';
-    const rung = n.rung > 0 ? `+${s3(28 * n.rung)}*sin(it*83)*(${bieuThucXung(moc, 0.35, 'it')})` : '';
-    const rungY = n.rung > 0 ? `+${s3(22 * n.rung)}*cos(it*71)*(${bieuThucXung(moc, 0.35, 'it')})` : '';
-    ra.push(`scale=${W * 2}:${H * 2}:flags=bicubic`, `zoompan=z='${z}':x='iw/2-(iw/zoom/2)${rung}':y='ih/2-(ih/zoom/2)${rungY}':d=1:s=${W}x${H}:fps=${fps}`, 'setsar=1');
-  }
-  if (n.chop > 0) ra.push(`eq=brightness='${s3(0.45 * n.chop)}*(${bieuThucXung(moc, 0.18)})':eval=frame`);
-  if (n.rgb > 0) {
-    const bat = moc.slice(0, 400).map((m) => `between(t,${s3(m)},${s3(m + 0.12)})`).join('+');
-    const k = Math.max(2, Math.round(18 * n.rgb));
-    ra.push(`rgbashift=rh=${k}:bh=-${k}:enable='${bat}'`);
-  }
-  return ra;
+  return locXung(gopXung(n, moc), W, H, fps);
+}
+
+/**
+ * K2 — motion blur kiểu trộn khung (frame blending): `tmix` trộn đều N khung liền nhau. `khoang` = các khoảng giây dựng
+ * được nhoè (null = cả bài). Chỉ nhoè đoạn có chuyển động nhanh ⇒ đoạn nói chuyện vẫn nét và bản xuất không chậm thêm.
+ */
+export const soKhungNhoe = (manh: number): number => (manh > 0 ? Math.max(2, Math.min(6, 2 + Math.round(4 * manh))) : 0);
+export function locNhoe(manh: number, khoang: Array<[number, number]> | null): string[] {
+  const N = soKhungNhoe(manh);
+  if (!N || (khoang && !khoang.length)) return [];
+  const bat = khoang ? `:enable='${khoang.slice(0, 150).map(([a, b]) => `between(t,${s3(a)},${s3(b)})`).join('+')}'` : '';
+  return [`tmix=frames=${N}:weights='${Array(N).fill(1).join(' ')}'${bat}`];
 }
 
 /** Màu toàn bài: các bộ lọc nối tiếp (lut3d qua nhánh hoà trộn khi độ mạnh < 1). `lutTuyetDoi` = đường dẫn tuyệt đối. */

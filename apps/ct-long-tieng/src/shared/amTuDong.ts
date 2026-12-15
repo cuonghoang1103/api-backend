@@ -14,6 +14,7 @@ import { heSoChuanHoa, type MucKho } from './kho';
 import { giaiChuyen } from './hieuUng';
 import { batDauClip, tongDaiChuoi } from './chuoi';
 import { dbTaiKf, type DiemAm } from './mixer';
+import { buocToc, coDuongCong } from './toc';
 
 // ── Phân tích PCM ────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -207,6 +208,23 @@ export function timChoSfx(d: DuAn, mucDo: MucDoSfx = 2): ChoSfx[] {
     const chon: number[] = [];
     for (const m of moc) if (chon.every((t) => Math.abs(t - m.t) >= KHOANG_PUNCH[mucDo])) chon.push(m.t);
     for (const t of chon) ra.push({ loai: 'impact', t, ly: `punch zoom (mốc ${n.theo === 'beat' ? 'nhịp' : 'phách mạnh'})`, nguon: 'hieuUngNhip', manh: kep(0.55 + 0.45 * n.punch), daiMuon: 1 });
+  }
+  // K2 — hiệu ứng đặt tại mốc: punch / rung ⇒ impact, glitch / tách màu ⇒ glitch (chớp sáng không kèm tiếng).
+  for (const x of d.danhDau) {
+    if (!x.hu || x.t < 0.2 || x.t >= tong - 0.3 || x.hu.kieu === 'chop') continue;
+    const glitch = x.hu.kieu === 'glitch' || x.hu.kieu === 'rgb';
+    ra.push({ loai: glitch ? 'glitch' : 'impact', t: x.t, ly: `hiệu ứng ${x.hu.kieu} tại mốc`, nguon: 'hieuUngTai', manh: kep(0.5 + 0.5 * x.hu.manh), daiMuon: glitch ? 0.5 : 1 });
+  }
+  // K2 — speed ramp / velocity: whoosh đặt đỉnh vào lúc clip vụt nhanh nhất (≥ 2×), giãn cách như punch (mức vừa trở lên).
+  if (mucDo >= 2) {
+    const dinh: number[] = [];
+    d.chuoi.forEach((c, i) => {
+      if (c.dongBang || !coDuongCong(c)) return;
+      let T = dau[i]; let tot = 0; let tTot = -1;
+      for (const b of buocToc(c)) { const dai = Math.abs(b.b - b.a) / b.v; if (b.v >= 2 && b.v > tot) { tot = b.v; tTot = T + dai / 2; } T += dai; }
+      if (tTot >= 0.5 && tTot < tong - 0.5 && dinh.every((t) => Math.abs(t - tTot) >= KHOANG_PUNCH[mucDo])) dinh.push(tTot);
+    });
+    for (const t of dinh) ra.push({ loai: 'whoosh', t: r3(t), ly: 'clip vụt nhanh (speed ramp)', nguon: 'tocDo', manh: 0.7, daiMuon: 0.8 });
   }
   // 5. Sticker / nhãn / Lottie ⇒ pop; hình callout ⇒ click.
   let soPop = 0;

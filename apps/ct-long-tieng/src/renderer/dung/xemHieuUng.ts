@@ -1,34 +1,47 @@
 /**
- * Xem trước GẦN ĐÚNG các hiệu ứng hình chỉ có ở bản xuất (ffmpeg): màu toàn bài, hiệu ứng nhịp, chuyển cảnh.
- * Trả `filter` + `transform` CSS cho lớp video ở giây dựng t. LUT không mô phỏng bằng CSS được — dùng "Xem khung màu thật".
+ * Xem trước GẦN ĐÚNG các hiệu ứng hình chỉ có ở bản xuất (ffmpeg): hiệu ứng nhịp, chuyển cảnh.
+ * Trả `filter` + `transform` CSS cho lớp video ở giây dựng t. MÀU TOÀN BÀI không còn ở đây (CSS sepia/saturate lệch bản
+ * xuất ΔE00 4–10): nó đi đường WebGL bằng LUT nướng từ chính chuỗi ffmpeg của bản xuất — xemMauDuAn.ts + LookXem.tsx.
  */
 import type { DuAn } from '../../shared/duAn';
-import { CHUYEN_SAN, giaiChuyen } from '../../shared/hieuUng';
+import { tongDaiChuoi } from '../../shared/chuoi';
+import { cuCuaDuAn, khoangNhoe, mocNhipCua } from '../../shared/creator';
+import { CHUYEN_SAN, coHieuUngNhip, coXung, DAI_XUNG, giaiChuyen, gopXung, xungTai, type XungHu } from '../../shared/hieuUng';
 
-const xung = (moc: number[], t: number, dai: number) => {
-  let p = 0;
-  for (const m of moc) if (t >= m && t < m + dai) p = Math.max(p, 1 - (t - m) / dai);
-  return p;
-};
+/** Bảng xung + khoảng motion blur của dự án, nhớ theo đối tượng dự án (khung nào cũng hỏi). */
+const nhoXung = new WeakMap<DuAn, { xung: XungHu; nhoe: number; khoang: Array<[number, number]> | null } | null>();
+function bangXung(d: DuAn) {
+  let v = nhoXung.get(d);
+  if (v === undefined) {
+    const xung = gopXung(coHieuUngNhip(d.hieuUngNhip) ? d.hieuUngNhip : null, mocNhipCua(d, tongDaiChuoi(d.chuoi)), cuCuaDuAn(d));
+    const nhoe = d.hieuUngNhip.nhoe ?? 0;
+    v = coXung(xung) || nhoe ? { xung, nhoe, khoang: nhoe && !d.hieuUngNhip.nhoeTatCa ? khoangNhoe(d) : null } : null;
+    nhoXung.set(d, v);
+  }
+  return v;
+}
 
 export function cssXemTruoc(d: DuAn, t: number, dauClip: number[]): { filter?: string; transform?: string } {
-  const m = d.mau;
   const loc: string[] = [];
-  if (m.sang) loc.push(`brightness(${1 + m.sang * 0.25})`);
-  if (m.tuongPhan) loc.push(`contrast(${1 + m.tuongPhan * 0.5})`);
-  if (m.baoHoa) loc.push(`saturate(${Math.max(0, 1 + m.baoHoa)})`);
-  if (m.nhietDo > 0) loc.push(`sepia(${m.nhietDo * 0.35})`);
-  if (m.nhietDo < 0) loc.push(`hue-rotate(${m.nhietDo * 12}deg) saturate(${1 + m.nhietDo * 0.15})`);
   let scale = 1;
   let dx = 0;
   let dy = 0;
   let quay = 0;
-  const n = d.hieuUngNhip;
-  if (n.punch || n.rung || n.chop) {
-    const moc = d.danhDau.filter((x) => (n.theo === 'beat' ? x.loai !== 'tay' : x.loai === 'downbeat')).map((x) => x.t);
-    if (n.punch) scale *= 1 + 0.16 * n.punch * xung(moc, t, 0.28);
-    if (n.rung) { const r = xung(moc, t, 0.35); dx += 1.4 * n.rung * Math.sin(t * 83) * r; dy += 1.1 * n.rung * Math.cos(t * 71) * r; }
-    if (n.chop) { const r = xung(moc, t, 0.18); if (r > 0) loc.push(`brightness(${1 + 0.9 * n.chop * r})`); }
+  // Hiệu ứng nhịp + hiệu ứng tại mốc (K2): CÙNG bảng xung với bản xuất (`gopXung`), chỉ khác cách vẽ (CSS thay ffmpeg).
+  const x = bangXung(d);
+  if (x) {
+    const pp = xungTai(x.xung.punch, t, DAI_XUNG.punch);
+    if (pp) scale *= 1 + 0.16 * pp;
+    const pr = xungTai(x.xung.rung, t, DAI_XUNG.rung);
+    if (pr) { dx += 1.4 * Math.sin(t * 83) * pr; dy += 1.1 * Math.cos(t * 71) * pr; }
+    const pc = xungTai(x.xung.chop, t, DAI_XUNG.chop);
+    if (pc > 0) loc.push(`brightness(${1 + 0.9 * pc})`);
+    // Tách màu / glitch: CSS không tách kênh được ⇒ bóng đỏ–lam lệch hai bên cho dễ hình dung (khung thật: "Xem khung màu thật").
+    const pk = Math.max(xungTai(x.xung.rgb, t, DAI_XUNG.rgb), xungTai(x.xung.glitch, t, DAI_XUNG.glitch));
+    if (pk > 0) loc.push(`drop-shadow(${4 * pk}px 0 0 rgba(255,0,60,0.55)) drop-shadow(${-4 * pk}px 0 0 rgba(0,200,255,0.55))`);
+    if (xungTai(x.xung.glitch, t, DAI_XUNG.glitch) > 0) { dx += (Math.random() - 0.5) * 3; loc.push('contrast(1.4)'); }
+    // Motion blur: bản xuất trộn khung (tmix); xem trước nhoè nhẹ ở đúng các khoảng đó.
+    if (x.nhoe && (!x.khoang || x.khoang.some(([a, b]) => t >= a && t <= b))) loc.push(`blur(${(0.6 + 1.8 * x.nhoe).toFixed(2)}px)`);
   }
   // Chuyển cảnh: quanh chỗ nối (±d/2) làm mờ / phóng / xoay / lệch cho dễ hình dung.
   for (let i = 1; i < d.chuoi.length; i += 1) {

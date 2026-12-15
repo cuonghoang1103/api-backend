@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { apDung } from './lenh';
 import { duAnMoi } from './duAn';
 import {
-  chuanHoaHocAnh, cungGoc, dongBoCau, hocAnhMoi, khopTuVung, KIEU_SONG_NGU_MAC_DINH, lenhSongNgu, ngatDong, themTuVung, xuatPhuDeSongNgu, xuatTuVung,
+  chuanHoaHocAnh, cungGoc, dongBoCau, hocAnhMoi, khopTuVung, KIEU_SONG_NGU_MAC_DINH, lenhSongNgu, ngatDong, themTuVung, vatCanDuoi, xuatPhuDeSongNgu, xuatTuVung,
   type CauSongNgu,
 } from './songNgu';
 
@@ -91,3 +91,23 @@ describe('xuất tệp', () => {
     expect(xuatTuVung([{ tu: 'container', nghia: 'x' }], [{ a: 1, b: 2, en: 'Run a container.', vi: 'Chạy.' }], 'anki')).toContain('Run a <b>container</b>.\tChạy.');
   });
 });
+
+describe('né lớp khác ở nửa dưới', () => {
+  it('lower third 3–7 s ⇒ câu trong khoảng đó đẩy lên trên mép lower third; câu ngoài khoảng giữ chỗ cũ', () => {
+    const lop = [
+      { ten: 'Brand · Lower third · tấm lót', loai: 'hinh', batDau: 3, ketThuc: 7, y: 0.8, cao: 0.13 },
+      { ten: 'Brand · Nền mờ', loai: 'hinh', batDau: 0, ketThuc: 2, y: 0.5, cao: 1.02 },
+      { ten: 'Brand · Intro · tên', loai: 'chu', batDau: 0, ketThuc: 2, y: 0.602, co: 40, noiDung: 'Cường' },
+      { ten: 'Song ngữ EN 1', loai: 'chu', batDau: 3, ketThuc: 5, y: 0.85, co: 50, noiDung: 'x' },
+    ];
+    const vc = vatCanDuoi(lop, 16 / 9);
+    expect(vc).toHaveLength(1);
+    expect(vc[0].tren).toBeCloseTo(0.735, 6);
+    const r = lenhSongNgu({ cau: [{ a: 1, b: 3.1, en: 'One.', vi: 'Một.' }, { a: 4, b: 5, en: 'Two.', vi: 'Hai.' }], tu: [], tuVung: [], kieu: KIEU_SONG_NGU_MAC_DINH, tiLe: 16 / 9, vatCan: vc });
+    const y = (ten: string) => ((r.lop.find((l) => l.ten === ten)!.lenh as unknown as { kieu: { y: number } }).kieu.y);
+    expect(y('Song ngữ VI 1')).toBeGreaterThan(0.85);
+    expect(y('Song ngữ VI 2')).toBeLessThan(0.72);
+    expect(y('Song ngữ EN 2')).toBeLessThan(y('Song ngữ VI 2'));
+  });
+});
+

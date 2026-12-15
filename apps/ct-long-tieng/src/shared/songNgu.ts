@@ -180,6 +180,33 @@ export interface DauVaoSongNgu {
   kieu: KieuSongNgu;
   /** Tỉ lệ rộng / cao của khung xuất. */
   tiLe: number;
+  /** Lớp khác đang chiếm nửa dưới khung (lower third, logo…): [a, b] giây dựng, `tren` = mép trên (0–1). */
+  vatCan?: VatCan[];
+}
+
+export interface VatCan { a: number; b: number; tren: number }
+
+/**
+ * Vùng chiếm nửa dưới khung của các lớp KHÁC (không phải lớp song ngữ / thẻ từ) để phụ đề né lên trên.
+ * Chữ không có `cao` ⇒ ước theo cỡ chữ × số dòng.
+ */
+export function vatCanDuoi(lop: ReadonlyArray<Record<string, unknown>>, tiLe: number): VatCan[] {
+  const caoDv = tiLe >= 1 ? 1080 : 1080 / tiLe;
+  const ds: VatCan[] = [];
+  for (const l of lop) {
+    const ten = typeof l.ten === 'string' ? l.ten : '';
+    if (ten.startsWith(TEN_LOP_EN) || ten.startsWith(TEN_LOP_VI) || ten.startsWith(TEN_LOP_THE) || l.an === true) continue;
+    if (l.loai !== 'chu' && l.loai !== 'hinh' && l.loai !== 'anh' && l.loai !== 'sticker') continue;
+    const y = Number(l.y); const a = Number(l.batDau); const b = Number(l.ketThuc);
+    if (!Number.isFinite(y) || !Number.isFinite(a) || !Number.isFinite(b) || y < 0.6) continue;
+    const cao = typeof l.cao === 'number' ? l.cao
+      : l.loai === 'chu' ? ((Number(l.co) || 48) * 1.32 * String(l.noiDung ?? '').split('\n').length) / caoDv : 0.1;
+    if (cao >= 0.8) continue; // lớp phủ toàn khung (nền mờ, khung viền) không phải vật cản
+    // Chỉ dải dưới thật sự (lower third, logo góc dưới). Chữ giữa khung (thẻ intro…) né lên sẽ đè lên chính nó.
+    if (y - cao / 2 < 0.62) continue;
+    ds.push({ a, b, tren: y - cao / 2 });
+  }
+  return ds;
 }
 
 export interface LopSongNgu { ten: string; lenh: Lenh }
@@ -234,8 +261,12 @@ export function lenhSongNgu(v: DauVaoSongNgu): { lop: LopSongNgu[]; soCau: numbe
       yEn = (doc ? 0.13 : 0.06) + hEn / 2;
       yVi = yEn + hEn / 2 + khe + hVi / 2;
     } else {
-      yVi = 1 - le - hVi / 2;
-      yEn = (vi ? yVi - hVi / 2 - khe : 1 - le) - hEn / 2;
+      // Né lớp khác ở nửa dưới (lower third…) trong lúc câu hiện: đáy khối phụ đề đặt trên mép trên của chúng.
+      // Chạm nhau dưới 0,3 s (lower third hiện ngay cuối câu) thì thôi — nhảy chỗ cả câu vì một khắc là tệ hơn.
+      const can = (v.vatCan ?? []).filter((x) => Math.min(x.b, c.b) - Math.max(x.a, c.a) >= 0.3 && x.tren < 1 - le);
+      const day = can.length ? Math.max(0.5, Math.min(...can.map((x) => x.tren)) - 0.015) : 1 - le;
+      yVi = day - hVi / 2;
+      yEn = (vi ? yVi - hVi / 2 - khe : day) - hEn / 2;
     }
     const tuHt = en.split(/\s+/).filter(Boolean);
     const khop = khopTuVung(tuHt, v.tuVung);

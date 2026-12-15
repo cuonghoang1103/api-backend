@@ -18,7 +18,7 @@ import { TIEN_TO_LUOT } from '../../../shared/lenh';
 import { tuTrenTimeline } from '../../../shared/phuDeDong';
 import {
   chuanHoaKieuSongNgu, chuanHoaTuVung, dongBoCau, hocAnhMoi, lenhSongNgu, SU_KIEN_HOC_ANH, TEN_LOP_EN, TEN_LOP_THE, TEN_LOP_VI, themTuVung,
-  xuatPhuDeSongNgu, xuatTuVung, type CauSongNgu, type HocTiengAnh, type NgonXuat, type TuVung,
+  vatCanDuoi, xuatPhuDeSongNgu, xuatTuVung, type CauSongNgu, type HocTiengAnh, type NgonXuat, type TuVung,
 } from '../../../shared/songNgu';
 import { docSrt } from '../../../shared/srt';
 import type { NguCanhTroLy } from '../troLyCongCu';
@@ -86,7 +86,8 @@ async function dungLop(n: NguCanhTroLy, d: HocTiengAnh): Promise<Kq> {
   const tuMap = new Map<string, Array<{ a: number; b: number; w: string }>>();
   for (const x of new Set(n.duAn.chuoi.map((c) => c.nguon))) { const v = await window.ctlt.docMocTu(x || n.mucId); if (v?.length) tuMap.set(x, v); }
   const tu = tuTrenTimeline(n.duAn.chuoi, (x) => tuMap.get(x));
-  const r = lenhSongNgu({ cau, tu, tuVung: d.tuVung, kieu: d.kieu, tiLe: tiLe(n.duAn) });
+  const tk = tiLe(n.duAn);
+  const r = lenhSongNgu({ cau, tu, tuVung: d.tuVung, kieu: d.kieu, tiLe: tk, vatCan: vatCanDuoi(n.duAn.lop as unknown as Array<Record<string, unknown>>, tk) });
   const m = await tl();
   const gop = luotDangChay(m) ?? `${TIEN_TO_LUOT}song-ngu-${Date.now()}`;
   for (const l of n.duAn.lop) if (l.ten.startsWith(TEN_LOP_EN) || l.ten.startsWith(TEN_LOP_VI) || l.ten.startsWith(TEN_LOP_THE)) n.thucHien({ loai: 'xoaLop', id: l.id }, gop);

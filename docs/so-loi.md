@@ -2550,3 +2550,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** (1) bỏ `t`/`c` khỏi speechnorm (đo lại: −18,1 LUFS, nền im −77,9 dBFS) — commit 0e7b0e90f; (2) sổ `tu-lieu/.lam-sach-nghe.json` ghi đúng tên tệp nghe thử của mình, lượt sau xoá theo sổ — KHÔNG quét `*.giong.m4a` vì trùng đuôi tệp tách giọng demucs (commit I3 dọn tệp nghe thử).
 - **Ảnh hưởng:** chỉ tính năng mới I3 (chưa phát hành).
 - **Bài học:** tham số bộ lọc ffmpeg đo được tốt khi đứng một mình có thể hỏng khi đứng SAU bộ lọc khác — đo cả chuỗi bằng ebur128, từng bước bật/tắt. Dọn tệp tạm trong thư mục dùng chung phải theo sổ của mình, đừng theo đuôi tệp.
+
+### 15/12/2026 — CT Lồng Tiếng: phụ đề song ngữ đè lên lower third của bộ nhận diện
+- **Triệu chứng:** xuất video song ngữ có Brand kit ⇒ từ giây 3–7 dòng tiếng Anh nằm chồng lên khối "Cường Hoàng / Lập trình viên" (chữ đè chữ, không đọc được).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/songNgu.ts › lenhSongNgu` đặt khối EN/VI cố định sát đáy khung, không biết tới lớp khác đang chiếm dải dưới cùng lúc.
+- **Cách sửa:** `vatCanDuoi()` gom lớp khác ở dải dưới (mép trên ≥ 0,62, bỏ lớp phủ toàn khung) ⇒ câu trùng ≥ 0,3 s với chúng được đẩy lên trên mép vật cản; chạm nhau một khắc thì giữ chỗ (lần thử đầu đẩy câu 1 lên đè thẻ intro). Test mới trong `songNgu.test.ts`; khung xuất thật 1,5 s / 5 s / 14,8 s sạch.
+- **Ảnh hưởng:** chỉ tính năng mới I5 (chưa phát hành).
+- **Bài học:** lớp tự dựng phải nhìn timeline đã có của tính năng khác (brand, sticker…) — test riêng từng tính năng không thấy; xuất thật một video có ĐỦ thứ bật rồi xem khung hình.

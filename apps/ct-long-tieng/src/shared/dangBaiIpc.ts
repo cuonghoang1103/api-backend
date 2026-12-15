@@ -24,6 +24,7 @@ export const KENH_DANG_BAI = {
   ngat: 'ctlt:dang-bai:ngat',
   launchd: 'ctlt:dang-bai:launchd',
   mcp: 'ctlt:dang-bai:mcp',
+  touchId: 'ctlt:dang-bai:touch-id',
   doi: 'ctlt:dang-bai:doi',
 } as const;
 
@@ -40,6 +41,8 @@ export interface TrangThaiDangBai {
   /** URL phát được (`ctlt-media://`) của từng bài — để xem video ở màn duyệt. */
   url: Record<string, string>;
   mock: boolean;
+  /** Touch ID khi duyệt (tuỳ chọn, mặc định tắt). */
+  touchId: { bat: boolean; coDuoc: boolean };
 }
 
 export interface BanXuatChon { mucId: string; tieuDe: string; tep: string; url: string; luc: number; daTrongHang: boolean }
@@ -57,7 +60,7 @@ export interface DangBaiApi {
   vietAi(ids: string[], model?: string): Promise<Kq & { xong?: number }>;
   dsAnh(id: string): Promise<AnhBiaChon[]>;
   moPhieu(ids: string[]): Promise<{ ma: string; het: number }>;
-  /** Duyệt lô — main chỉ nhận khi có cú bấm/phím THẬT trong cửa sổ vài giây trước. */
+  /** Duyệt lô — main đòi cú bấm/phím thật trong cửa sổ RỒI mở hộp thoại native xác nhận (CDP không bấm được); Huỷ ⇒ không duyệt. */
   duyet(ma: string, ids: string[]): Promise<Kq & { daDuyet?: string[]; tuChoi?: Array<{ id: string; loi: string }> }>;
   dangNgay(ma: string, id: string): Promise<Kq>;
   xepLich(ids: string[], o: { gio: number; phut: number; cachNgay?: number }): Promise<Kq>;
@@ -66,6 +69,7 @@ export interface DangBaiApi {
   ketNoi(nhom: NhomKetNoi): Promise<Kq & { ten?: string }>;
   ngat(nhom: NhomKetNoi): Promise<Kq>;
   launchd(bat: boolean): Promise<Kq>;
+  datTouchId(bat: boolean): Promise<Kq>;
   /** Công cụ MCP hang_dang_bai (xem / them / sua) — KHÔNG duyệt / đăng. */
   mcp(o: unknown): Promise<{ ketQua?: unknown; loi?: string }>;
   onDoi(cb: () => void): () => void;

@@ -30,6 +30,7 @@ export const apiDangBai: DangBaiApi = {
   ketNoi: (nhom) => goi(K.ketNoi, nhom),
   ngat: (nhom) => goi(K.ngat, nhom),
   launchd: (bat) => goi(K.launchd, bat),
+  datTouchId: (bat) => goi(K.touchId, bat),
   mcp: (o) => goi(K.mcp, o),
   onDoi: (cb) => {
     const f = () => cb();

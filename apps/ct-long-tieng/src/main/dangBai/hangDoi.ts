@@ -11,6 +11,7 @@
  *
  * Không nhập electron (test được): mọi thứ cần máy do index.ts cắm vào qua `PhuThuocHang`.
  */
+import { dungXacNhan } from './xacNhan';
 import { randomBytes, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -46,6 +47,7 @@ export class HangDang {
   private phieu = new Map<string, PhieuDuyet>();
   private dangChay: Promise<void> | null = null;
   private dangChayTu = 0;
+  private soLuot = 0;
   private now: () => number;
 
   constructor(private readonly pt: PhuThuocHang) {
@@ -120,16 +122,20 @@ export class HangDang {
     return p;
   }
 
-  private kiemPhieu(ma: string, thaoTacThat: boolean): PhieuDuyet {
-    if (!thaoTacThat) throw new Error('Duyệt phải là cú bấm / phím thật của người trong cửa sổ app.');
+  /**
+   * `xacNhan` = giấy phép một lần do `xacNhan.ts › hoiXacNhan` cấp SAU KHI người bấm nút duyệt trong hộp thoại native
+   * (CDP / script trong trang không bấm được hộp thoại đó). Phiếu `ma` = ảnh chụp băm nội dung lúc mở màn duyệt.
+   */
+  private kiemPhieu(ma: string, xacNhan: unknown): PhieuDuyet {
+    if (!dungXacNhan(xacNhan)) throw new Error('Duyệt phải được xác nhận trong hộp thoại của app (người bấm nút duyệt).');
     const p = this.phieu.get(ma);
     if (!p || p.het < this.now()) throw new Error('Phiếu duyệt hết hạn — mở lại màn duyệt.');
     return p;
   }
 
   /** DUYỆT LÔ (thao tác người). Trả bài đã duyệt + bài bị từ chối kèm lý do. */
-  async duyet(maPhieu: string, ids: string[], thaoTacThat: boolean): Promise<{ daDuyet: string[]; tuChoi: Array<{ id: string; loi: string }> }> {
-    const p = this.kiemPhieu(maPhieu, thaoTacThat);
+  async duyet(maPhieu: string, ids: string[], xacNhan: unknown): Promise<{ daDuyet: string[]; tuChoi: Array<{ id: string; loi: string }> }> {
+    const p = this.kiemPhieu(maPhieu, xacNhan);
     const daDuyet: string[] = [];
     const tuChoi: Array<{ id: string; loi: string }> = [];
     for (const id of ids) {
@@ -148,8 +154,8 @@ export class HangDang {
   }
 
   /** "TỰ ĐĂNG NGAY" (thao tác người, sau hộp xác nhận hiện đủ nội dung) = duyệt + đăng luôn. */
-  async dangNgay(maPhieu: string, id: string, thaoTacThat: boolean): Promise<{ ok: boolean; loi?: string }> {
-    const p = this.kiemPhieu(maPhieu, thaoTacThat);
+  async dangNgay(maPhieu: string, id: string, xacNhan: unknown): Promise<{ ok: boolean; loi?: string }> {
+    const p = this.kiemPhieu(maPhieu, xacNhan);
     const b = this.ds.find((x) => x.id === id);
     if (!b) return { ok: false, loi: 'Không còn trong hàng.' };
     if (!p.bam[id] || p.bam[id] !== bamCaBai(b)) return { ok: false, loi: 'Nội dung đã đổi sau khi mở hộp xác nhận — xem lại.' };
@@ -226,8 +232,8 @@ export class HangDang {
     // Lưới an toàn: một lượt treo quá 30 phút (mạng treo…) không được khoá hẹn giờ mãi mãi.
     if (this.dangChay && this.now() - this.dangChayTu < 30 * PHUT_MS) return this.dangChay;
     if (this.dangChay) this.pt.ghiLog?.('Lượt hẹn giờ trước treo quá 30 phút — mở lượt mới.');
-    const tu = this.now();
-    this.dangChayTu = tu;
+    const so = ++this.soLuot;
+    this.dangChayTu = this.now();
     const luot = (async () => {
       await Promise.resolve();
       try {
@@ -243,7 +249,7 @@ export class HangDang {
           if (!viec) break;
           try { await this.dangMot(viec.id, viec.nt); } catch (e) { this.pt.ghiLog?.(`Lượt hẹn giờ dừng ở ${viec.nt} bài ${viec.id}: ${(e as Error).message.slice(0, 300)}`); break; }
         }
-      } finally { if (this.dangChayTu === tu) this.dangChay = null; }
+      } finally { if (this.soLuot === so) this.dangChay = null; }
     })();
     this.dangChay = luot;
     return luot;

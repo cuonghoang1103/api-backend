@@ -6,12 +6,16 @@ import { KhoBiMat, type MaHoa } from './biMat';
 import { HangDang } from './hangDoi';
 import { HANH_DONG_MCP, xuLyMcpDangBai } from './mcp';
 import { LoiNenTang, type ViecDang } from './nenTang';
+import { BIEN_TU_DUYET_THU, dungHopThoai, hoiXacNhan, type HopThoai } from './xacNhan';
 
 const T0 = new Date(2026, 11, 15, 10, 0).getTime();
 let now = T0;
 let goi: ViecDang[] = [];
 let loiLanDau: LoiNenTang | null = null;
 let thu: string;
+
+/** Giấy duyệt như khi người bấm nút duyệt trong hộp thoại native. */
+const xn = () => hoiXacNhan('duyet', [{ ten: 'x', gio: '', nenTang: [] }], { hoi: async () => 1, mock: false, env: {} });
 
 function taoHang(): HangDang {
   return new HangDang({
@@ -54,9 +58,15 @@ describe('hàng đợi: chặn bài chưa duyệt', () => {
     const h = taoHang();
     const id = await baiDayDu(h);
     const p = h.moPhieu([id]);
-    await expect(h.duyet(p.ma, [id], false)).rejects.toThrow(/thao tác|cú bấm/);
-    await expect(h.duyet('phieu-gia', [id], true)).rejects.toThrow(/Phiếu/);
-    await expect(h.dangNgay(p.ma, id, false)).rejects.toThrow();
+    // Giấy giả (đúng hình dạng nhưng không do hộp thoại cấp) / boolean / thiếu ⇒ từ chối.
+    await expect(h.duyet(p.ma, [id], { loai: 'hop-thoai-native', luc: Date.now() })).rejects.toThrow(/hộp thoại/);
+    await expect(h.duyet(p.ma, [id], true)).rejects.toThrow(/hộp thoại/);
+    await expect(h.duyet('phieu-gia', [id], await xn())).rejects.toThrow(/Phiếu/);
+    await expect(h.dangNgay(p.ma, id, undefined)).rejects.toThrow(/hộp thoại/);
+    // Giấy dùng MỘT lần.
+    const g = await xn();
+    await h.duyet(p.ma, [id], g);
+    await expect(h.duyet(h.moPhieu([id]).ma, [id], g)).rejects.toThrow(/hộp thoại/);
     expect(goi).toHaveLength(0);
   });
   it('nội dung đổi sau khi mở màn duyệt (agent sửa giữa chừng) ⇒ bài đó bị từ chối', async () => {
@@ -64,7 +74,7 @@ describe('hàng đợi: chặn bài chưa duyệt', () => {
     const id = await baiDayDu(h);
     const p = h.moPhieu([id]);
     await h.sua(id, { nenTang: { tiktok: { noiDung: { moTa: 'đổi lén' } } } }, 'ai');
-    const r = await h.duyet(p.ma, [id], true);
+    const r = await h.duyet(p.ma, [id], await xn());
     expect(r.daDuyet).toEqual([]);
     expect(r.tuChoi[0].loi).toMatch(/đã đổi/);
   });
@@ -72,7 +82,7 @@ describe('hàng đợi: chặn bài chưa duyệt', () => {
     const h = taoHang();
     const id = await baiDayDu(h);
     const p = h.moPhieu([id]);
-    expect((await h.duyet(p.ma, [id], true)).daDuyet).toEqual([id]);
+    expect((await h.duyet(p.ma, [id], await xn())).daDuyet).toEqual([id]);
     await h.chay();
     expect(goi.map((v) => v.nt).sort()).toEqual(['facebook', 'youtube']);
     expect(h.lay(id)!.nenTang.youtube.trangThai).toBe('da-len-lich');
@@ -89,7 +99,7 @@ describe('hàng đợi: chặn bài chưa duyệt', () => {
     const h = taoHang();
     const id = await baiDayDu(h);
     const p = h.moPhieu([id]);
-    expect((await h.dangNgay(p.ma, id, true)).ok).toBe(true);
+    expect((await h.dangNgay(p.ma, id, await xn())).ok).toBe(true);
     await h.chay();
     expect(goi.map((v) => v.nt).sort()).toEqual(['cuongthai', 'facebook', 'instagram', 'tiktok', 'youtube']);
     expect(goi.every((v) => v.chienLuoc === 'dang-ngay')).toBe(true);
@@ -98,7 +108,7 @@ describe('hàng đợi: chặn bài chưa duyệt', () => {
     const h = taoHang();
     const id = await baiDayDu(h);
     const p = h.moPhieu([id]);
-    await h.dangNgay(p.ma, id, true);
+    await h.dangNgay(p.ma, id, await xn());
     loiLanDau = new LoiNenTang('quá hạn mức (429)', true, 60_000);
     await h.chay();
     const loi = Object.values(h.lay(id)!.nenTang).find((x) => x.trangThai === 'loi');
@@ -163,7 +173,7 @@ describe('không lộ token', () => {
     const h = taoHang();
     const id = await baiDayDu(h);
     const p = h.moPhieu([id]);
-    await h.dangNgay(p.ma, id, true);
+    await h.dangNgay(p.ma, id, await xn());
     loiLanDau = new LoiNenTang('YouTube: HTTP 401 {"access_token":"ya29.LOT"} Bearer ya29.LOT2', false);
     await h.chay();
     const tho = fs.readFileSync(path.join(thu, 'hang.json'), 'utf8');
@@ -178,8 +188,39 @@ describe('hẹn giờ', () => {
     await h.chay();
     const id = await baiDayDu(h);
     const p = h.moPhieu([id]);
-    await h.duyet(p.ma, [id], true);
+    await h.duyet(p.ma, [id], await xn());
     await h.chay();
     expect(goi.map((v) => v.nt).sort()).toEqual(['facebook', 'youtube']);
+  });
+});
+
+describe('hộp thoại xác nhận native', () => {
+  const muc = [{ ten: 'Docker', gio: '19:30 15/12', nenTang: ['YouTube', 'Facebook Page'] }];
+  it('mặc định chọn Huỷ; nội dung có số bài, giờ, nền tảng; Huỷ ⇒ không cấp giấy', async () => {
+    const h = dungHopThoai('duyet', muc);
+    expect(h.defaultId).toBe(0);
+    expect(h.cancelId).toBe(0);
+    expect(h.buttons).toEqual(['Huỷ', 'Duyệt 1 bài']);
+    expect(h.detail).toContain('Docker — 19:30 15/12 — YouTube, Facebook Page');
+    expect(await hoiXacNhan('duyet', muc, { hoi: async () => 0, mock: false, env: {} })).toBeNull();
+  });
+  it(`${BIEN_TU_DUYET_THU} bị BỎ QUA khi không có --mock (hộp thoại vẫn hỏi người)`, async () => {
+    const hoi: HopThoai[] = [];
+    const r = await hoiXacNhan('duyet', muc, { hoi: async (x) => { hoi.push(x); return 0; }, mock: false, env: { [BIEN_TU_DUYET_THU]: '1' } });
+    expect(hoi).toHaveLength(1);
+    expect(r).toBeNull();
+  });
+  it(`${BIEN_TU_DUYET_THU}=1 chỉ tự trả lời ở --mock`, async () => {
+    let hoi = 0;
+    const r = await hoiXacNhan('dang-ngay', muc, { hoi: async () => { hoi += 1; return 0; }, mock: true, env: { [BIEN_TU_DUYET_THU]: '1' } });
+    expect(hoi).toBe(0);
+    expect(r).not.toBeNull();
+    expect(await hoiXacNhan('duyet', muc, { hoi: async () => 0, mock: true, env: { [BIEN_TU_DUYET_THU]: 'yes' } })).toBeNull();
+  });
+  it('Touch ID bật mà thất bại ⇒ không cấp giấy; máy không có Touch ID ⇒ bỏ qua', async () => {
+    const hong = { bat: true, coDuoc: () => true, hoi: async () => { throw new Error('huỷ'); } };
+    expect(await hoiXacNhan('duyet', muc, { hoi: async () => 1, mock: false, env: {}, touchId: hong })).toBeNull();
+    const khongCo = { bat: true, coDuoc: () => false, hoi: async () => { throw new Error('không gọi'); } };
+    expect(await hoiXacNhan('duyet', muc, { hoi: async () => 1, mock: false, env: {}, touchId: khongCo })).not.toBeNull();
   });
 });

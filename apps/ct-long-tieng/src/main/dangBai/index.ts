@@ -7,14 +7,14 @@
  * (`webContents` 'input-event' — `el.click()` hay lời gọi từ script không sinh sự kiện này) trong 8 giây trước, cộng
  * phiếu duyệt khớp băm nội dung đang hiện. MCP (`mcp`) chỉ có xem / thêm / sửa nháp.
  */
-import { app, safeStorage, shell, type BrowserWindow, type IpcMain, type IpcMainInvokeEvent, type WebContents } from 'electron';
+import { app, BrowserWindow, dialog, safeStorage, shell, systemPreferences, type IpcMain, type IpcMainInvokeEvent, type WebContents } from 'electron';
 import { execFile, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import {
-  canMayBat, chuanHoaNoiDung, docKetQuaAi, laShorts, NEN_TANG, NHAN_LAUNCHD_DANG_BAI, promptVietNhap, taoPlistDangBai, xepLichHangNgay,
+  canMayBat, chuanHoaNoiDung, docKetQuaAi, laShorts, NEN_TANG, TEN_NEN_TANG, NHAN_LAUNCHD_DANG_BAI, promptVietNhap, taoPlistDangBai, xepLichHangNgay,
   type NenTang, type NoiDung, type ThayDoiBai,
 } from '../../shared/dangBai';
 import { KENH_DANG_BAI as K, type AnhBiaChon, type BanXuatChon, type NhomKetNoi, type TrangThaiDangBai } from '../../shared/dangBaiIpc';
@@ -26,6 +26,7 @@ import { laBanXuat } from '../../shared/thuVien';
 import { timClaude } from '../troLy';
 import { KhoBiMat, NHOM_BI_MAT } from './biMat';
 import { HangDang } from './hangDoi';
+import { hoiXacNhan, type MucXacNhan, type PhuThuocXacNhan } from './xacNhan';
 import { xuLyMcpDangBai, type BanXuatThuVien } from './mcp';
 import { dangLen, datGocGia, ketNoi, type CongCuongThai } from './nenTang';
 
@@ -236,6 +237,35 @@ async function vietAiMot(id: string, model: string): Promise<string | null> {
   return r.ok ? null : r.loi ?? 'Không lưu được.';
 }
 
+// ── Hộp thoại xác nhận native + Touch ID (tuỳ chọn, mặc định TẮT) ──
+const tepCaiDat = () => path.join(thuMuc(), 'cai-dat.json');
+function docCaiDat(): { touchId: boolean } {
+  try { const o = JSON.parse(fs.readFileSync(tepCaiDat(), 'utf8')) as { touchId?: unknown }; return { touchId: o.touchId === true }; } catch { return { touchId: false }; }
+}
+async function ghiCaiDat(o: { touchId: boolean }): Promise<void> { await fsp.mkdir(thuMuc(), { recursive: true }); await fsp.writeFile(tepCaiDat(), JSON.stringify(o)); }
+const coTouchId = () => { try { return process.platform === 'darwin' && systemPreferences.canPromptTouchID(); } catch { return false; } };
+
+function mucXacNhan(ids: string[], ngay: boolean): MucXacNhan[] {
+  return ids.map((id) => hang.lay(id)).filter((b): b is NonNullable<typeof b> => !!b).map((b) => ({
+    ten: b.tenHienThi,
+    gio: ngay ? 'NGAY BÂY GIỜ' : b.gioDang === null ? 'chưa có giờ' : new Date(b.gioDang).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', hour12: false }),
+    nenTang: NEN_TANG.filter((nt) => b.nenTang[nt].bat).map((nt) => TEN_NEN_TANG[nt]),
+  }));
+}
+function ptXacNhan(e: IpcMainInvokeEvent): PhuThuocXacNhan {
+  const w = BrowserWindow.fromWebContents(e.sender);
+  return {
+    mock: !!pt?.mock,
+    env: process.env,
+    ghiLog,
+    hoi: async (h) => {
+      const o = { type: 'question' as const, title: h.tieuDe, message: h.message, detail: h.detail, buttons: h.buttons, defaultId: h.defaultId, cancelId: h.cancelId, noLink: true };
+      return (w ? await dialog.showMessageBox(w, o) : await dialog.showMessageBox(o)).response;
+    },
+    touchId: { bat: docCaiDat().touchId, coDuoc: coTouchId, hoi: (ly) => systemPreferences.promptTouchID(ly) },
+  };
+}
+
 // ── launchd ──
 const nhanLaunchd = () => (pt?.mock ? `${NHAN_LAUNCHD_DANG_BAI}.thu` : NHAN_LAUNCHD_DANG_BAI);
 const tepPlist = () => path.join(os.homedir(), 'Library', 'LaunchAgents', `${nhanLaunchd()}.plist`);
@@ -273,6 +303,7 @@ async function trangThai(): Promise<TrangThaiDangBai> {
     canMayBat: canMayBat(ds, Date.now()),
     url,
     mock: !!pt?.mock,
+    touchId: { bat: docCaiDat().touchId, coDuoc: coTouchId() },
   };
 }
 
@@ -337,17 +368,28 @@ export function dangKyIpcDangBai(xuLy: XuLy, ipcMain: IpcMain): void {
   xuLy(K.dsAnh, (id: unknown) => (typeof id === 'string' ? dsAnh(id) : []));
   xuLy(K.moPhieu, (ids: unknown) => { const p = hang.moPhieu((Array.isArray(ids) ? ids : []).filter((x): x is string => typeof x === 'string')); return { ma: p.ma, het: p.het }; });
   // Duyệt / đăng ngay: cần event.sender ⇒ đăng ký trực tiếp, cùng luật kiểm nguồn như xuLy.
+  // Duyệt / đăng ngay: cú bấm thật trong trang CHƯA đủ (CDP giả lập được) ⇒ bước cuối là hộp thoại NATIVE do main mở;
+  // giấy duyệt chỉ cấp khi người bấm nút duyệt trong hộp thoại đó (xacNhan.ts).
   ipcMain.handle(K.duyet, async (e, ma: unknown, ids: unknown) => {
     if (!pt?.laGocApp(e.senderFrame?.url)) throw new Error('IPC bị từ chối');
+    if (!coThaoTacThat(e)) return { ok: false, loi: 'Duyệt phải là cú bấm / phím thật của người trong cửa sổ app.' };
+    const ds = (Array.isArray(ids) ? ids : []).filter((x): x is string => typeof x === 'string');
     try {
-      const r = await hang.duyet(String(ma), (Array.isArray(ids) ? ids : []).filter((x): x is string => typeof x === 'string'), coThaoTacThat(e));
-      return { ok: true, ...r };
+      const xn = await hoiXacNhan('duyet', mucXacNhan(ds, false), ptXacNhan(e));
+      if (!xn) return { ok: false, loi: 'Đã huỷ — chưa duyệt bài nào.' };
+      return { ok: true, ...(await hang.duyet(String(ma), ds, xn)) };
     } catch (er) { return { ok: false, loi: (er as Error).message }; }
   });
   ipcMain.handle(K.dangNgay, async (e, ma: unknown, id: unknown) => {
     if (!pt?.laGocApp(e.senderFrame?.url)) throw new Error('IPC bị từ chối');
-    try { return await hang.dangNgay(String(ma), String(id), coThaoTacThat(e)); } catch (er) { return { ok: false, loi: (er as Error).message }; }
+    if (!coThaoTacThat(e)) return { ok: false, loi: 'Đăng ngay phải là cú bấm / phím thật của người trong cửa sổ app.' };
+    try {
+      const xn = await hoiXacNhan('dang-ngay', mucXacNhan([String(id)], true), ptXacNhan(e));
+      if (!xn) return { ok: false, loi: 'Đã huỷ — chưa đăng.' };
+      return await hang.dangNgay(String(ma), String(id), xn);
+    } catch (er) { return { ok: false, loi: (er as Error).message }; }
   });
+  xuLy(K.touchId, async (bat: unknown) => { await ghiCaiDat({ touchId: bat === true }); baoDoi(); return { ok: true }; });
   xuLy(K.xepLich, async (ids: unknown, o: unknown) => {
     const ds = (Array.isArray(ids) ? ids : []).filter((x): x is string => typeof x === 'string');
     const x = (o && typeof o === 'object' ? o : {}) as Record<string, unknown>;

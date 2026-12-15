@@ -93,6 +93,17 @@ export function TrangDangBai({ baoToast }: { baoToast: (m: string) => void }) {
           </section>
         )}
 
+        <section className="nhom">
+          <h2>Bảo vệ bước duyệt</h2>
+          <div className="dong">
+            <div className="mo-ta"><b>Hộp thoại xác nhận của hệ thống</b><small>Bấm Duyệt / Đăng ngay ⇒ macOS hiện hộp thoại liệt kê số bài, giờ, nền tảng; mặc định là Huỷ. Script hay công cụ gỡ lỗi không bấm được hộp thoại này. Luôn bật.</small></div>
+          </div>
+          <div className="dong">
+            <div className="mo-ta"><b>Thêm Touch ID khi duyệt</b><small>{t.touchId.coDuoc ? 'Sau hộp thoại, hỏi thêm vân tay.' : 'Máy này không có Touch ID — bỏ qua.'}</small></div>
+            <button role="switch" aria-checked={t.touchId.bat} aria-label="Touch ID khi duyệt" className="cong-tac" disabled={!t.touchId.coDuoc} onClick={() => void lam('…', () => window.ctlt.dangBai.datTouchId(!t.touchId.bat), t.touchId.bat ? 'Đã tắt Touch ID khi duyệt.' : 'Đã bật Touch ID khi duyệt.')} />
+          </div>
+        </section>
+
         <KetNoiNenTang t={t} baoToast={baoToast} napLai={() => void nap()} />
       </div>
       {thuVien && <HopThuVien ds={thuVien} dong={() => datThuVien(null)} them={(x) => void lam('Đang thêm…', () => window.ctlt.dangBai.themBanXuat(x), `Đã thêm ${x.length} bản xuất.`).then(() => datThuVien(null))} />}
@@ -269,6 +280,7 @@ function HopDuyet({ ids, ngay, t, dong, baoToast }: { ids: string[]; ngay: boole
             </div>
           ))}
           {loi.map((l) => <div key={l} className="loi-thanh">{l}</div>)}
+          <span className="goi-y">Bấm nút dưới ⇒ hộp thoại của hệ thống hỏi lại lần cuối (mặc định Huỷ).</span>
           <span className="goi-y">{ngay ? 'Bấm "Đăng ngay" = bạn duyệt bài này và app đăng luôn lên các nền tảng đang bật.' : 'Duyệt xong: YouTube / Facebook được tải lên ngay và nền tảng tự đăng đúng giờ; Instagram / TikTok / cuongthai.com đăng lúc tới giờ (cần Mac bật). Sửa gì sau đó ⇒ phải duyệt lại.'}</span>
         </div>
         <div className="chan-hop">

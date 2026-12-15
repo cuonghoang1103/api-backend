@@ -3021,3 +3021,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** làm tròn 6 chữ số THẬP PHÂN (`Math.round(x·1e6)/1e6`) ⇒ đúng 0 / 1 ở hai đầu; test so ffmpeg ↔ xem trước từng mẫu cả hai kênh (`mixerFf.test.ts`, sai khác ≤ −146 dB). Commit MIXER pan/solo/master trên nhánh `polish-mixer`.
 - **Ảnh hưởng:** không — bắt được trước khi commit.
 - **Bài học:** số đi vào chuỗi lệnh (ffmpeg, SQL…) phải làm tròn theo chữ số thập phân, không theo chữ số có nghĩa; luôn test hai đầu mút (0 và 1) của hàm lượng giác.
+
+### 16/12/2026 — CT Lồng Tiếng (tư liệu xem trước, có từ 0.2.x): mục thư viện mới dùng NHẦM proxy / số đo của tệp cũ cùng đường dẫn
+- **Triệu chứng:** J6 báo 15/12: mục thư viện mới tạo cho thấy proxy của một tệp cũ trong userData/tu-lieu, phải tắt proxy mới thử được.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/doVideo.ts › khoaTep` = sha1(đường dẫn + cỡ + mtime). Tệp KHÁC chép vào đúng đường dẫn cũ bằng cách giữ mtime (ditto / cp -p / khôi phục sao lưu / mục tạo lại cùng tên) và trùng cỡ ⇒ trùng khoá ⇒ proxy, sóng âm, dải ảnh và số đo `do-video.json` của tệp trước.
+- **Cách sửa:** thêm inode vào khoá (`src/shared/khoaTep.ts › chuoiKhoaTep`): tệp chép/tạo mới luôn có inode mới, tệp không đổi giữ inode ⇒ không làm lại thừa. Test `khoaTep.test.ts`; thử thật app thử tạo đủ dai/song với khoá mới. Commit polish sau 0.4.1.
+- **Ảnh hưởng:** lần đầu mở sau cập nhật, tư liệu cũ được tạo lại một lần (nền, ưu tiên thấp); bản xuất luôn đọc tệp gốc nên chưa từng sai.
+- **Bài học:** khoá bộ đệm theo tệp phải đổi khi TỆP đổi chứ không chỉ khi siêu dữ liệu đổi — mtime chép giữ được nên không phải dấu vân tay; inode (hoặc băm một phần nội dung) mới phân biệt được tệp thay thế.

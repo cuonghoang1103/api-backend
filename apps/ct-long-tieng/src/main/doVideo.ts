@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
+import { chuoiKhoaTep } from '../shared/khoaTep';
 import { docDacTinh } from '../shared/lenhXuat';
 import { docJson, ghiJson } from './kho';
 import { timFfmpeg } from './ytdlp';
@@ -49,7 +50,7 @@ export interface DacTinh { thoiLuong: number | null; rong: number | null; cao: n
 const TEP_DO = 'do-video.json';
 let boDem: Record<string, DacTinh> | null = null;
 function khoaTepXuat(p: string, st: fs.Stats): string { return khoaTep(p, st); }
-const khoaTep = (p: string, st: fs.Stats) => crypto.createHash('sha1').update(`${p}\u0000${st.size}\u0000${st.mtimeMs}`).digest('hex');
+const khoaTep = (p: string, st: fs.Stats) => crypto.createHash('sha1').update(chuoiKhoaTep(p, st)).digest('hex');
 
 /** Đo một tệp video (có bộ đệm). Hỏng ⇒ toàn null. */
 export async function doTep(p: string): Promise<DacTinh> {

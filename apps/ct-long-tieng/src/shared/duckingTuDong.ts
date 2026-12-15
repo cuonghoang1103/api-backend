@@ -12,13 +12,13 @@
  *    `giamNhacKhiNoi`, `amThanh.ducking`) ⇒ lần ghi của chính nó không đổi chữ ký; thêm vào đó trạng thái do chính nó ghi bị bỏ qua.
  *  - Chỉ dời nhạc / đổi SFX (chữ ký giọng không đổi) ⇒ dùng lại đoạn lời đã đo, không đo lại.
  */
-import type { Clip, DuAn } from './duAn';
+import type { DuAn } from './duAn';
 import { apDung, type LichSu } from './lenh';
 import { doanSfxLon, type Doan } from './amTuDong';
 import { tongDaiChuoi } from './chuoi';
 
 /** Thuộc tính clip chỉ về HÌNH — đổi chúng không làm đổi đoạn có lời. */
-const CHI_HINH: Array<keyof Clip> = ['chuyenDong', 'xoaPhong', 'theo', 'tuZoom', 'onDinh', 'noiSuy', 'mauLop', 'look', 'vungMatNa', 'net'];
+const CHI_HINH: readonly string[] = ['chuyenDong', 'xoaPhong', 'theo', 'tuZoom', 'onDinh', 'noiSuy', 'mauLop', 'look', 'vungMatNa', 'net'];
 
 type Cau = { batDau: number; ketThuc: number };
 

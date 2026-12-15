@@ -2780,3 +2780,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `renderer/dung/phienDung.ts`: phiên gắn mục — lệnh / lời gọi của phiên đã đóng không áp, trả "Bạn đã chuyển sang dự án khác — lệnh cho dự án X đã huỷ"; lượt AI gắn mục, đổi dự án ⇒ dừng lượt + gỡ khoá gộp ⌘Z, lời gọi muộn bị từ chối; tự lưu LƯU NGAY khi đóng / đổi dự án / tải lại; `ctlt-mo-xuat` mang `mucId`. Main `ghiDuAn.ts`: ghi tuần tự theo đích + tệp tạm riêng. Commit 7f0e47a63.
 - **Ảnh hưởng:** mọi bản trước — người dùng đổi dự án lúc AI / công cụ dài (cắt lặng, nhịp, phụ đề, xuất, hook A/B) đang chạy, hoặc ngay sau khi sửa. Thử lại dev + đóng gói: A giữ sửa đổi, công cụ trả lỗi rõ, không còn tệp xuất lạ trong B; đối chứng không đổi dự án vẫn chạy bình thường.
 - **Bài học:** việc async phải mang theo "nó thuộc về cái gì" và kiểm lại lúc áp — remount không huỷ được promise; sự kiện phát cho cả cửa sổ phải mang chủ. Hai agent không được chung một app thử (kiểm PID của cổng CDP trước mỗi lệnh).
+
+### 15/12/2026 — CT Lồng Tiếng (K5): commit ducking tự chạy lại làm HEAD đỏ tsc vì gõ kiểu theo trường `net` chưa commit của K3
+- **Triệu chứng:** 62b777033 xanh trên cây làm việc nhưng worktree sạch của HEAD báo `duckingTuDong.ts(21): Type '"net"' is not assignable to type 'keyof Clip'`.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/duckingTuDong.ts:21` khai danh sách thuộc tính "chỉ về hình" là `Array<keyof Clip>` và liệt kê `net` — trường `Clip.net` (K3) mới nằm ở cây làm việc, chưa vào HEAD.
+- **Cách sửa:** danh sách thành `readonly string[]` (chỉ dùng để `delete` khỏi bản sao khi lập chữ ký, không cần ràng kiểu) — commit sửa ngay sau đó; worktree sạch: tsc web/node 0 lỗi.
+- **Ảnh hưởng:** chỉ HEAD cục bộ giữa hai commit liền nhau, chưa push / phát hành.
+- **Bài học:** mã mới nhắc tới trường của agent khác thì đừng ràng bằng `keyof` — hoặc kiểm worktree sạch TRƯỚC khi commit, không phải sau.

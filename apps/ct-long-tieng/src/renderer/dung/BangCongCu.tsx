@@ -12,6 +12,7 @@ import { TabBoLoc, TabChuyenCanh, TabDieuChinh, TabHieuUngNhip } from './BangHie
 import { daiDung, dungTai } from '../../shared/toc';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
+import { ChenMotion } from './Bang3d';
 
 export type TabCongCu =
   | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'dieu-chinh'
@@ -142,6 +143,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
           </div>
         </div>
       </>
+        <ChenMotion t={t} tong={tong} thucHien={thucHien} datChon={datChon} />
     );
   }
 

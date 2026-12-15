@@ -107,7 +107,7 @@ export function taoMotion(ts: ThamSoMotion, R: number): LopTho[] {
         nen(b, 0.62),
         { ...chuCoBan, ten: `Outro · ${loi.slice(0, 24)}`, noiDung: loi, x: 0.5, y: 0.38, co, batDau: a + 0.1, ketThuc: b, hoatHinh: { vao: 'phong', daiVao: 0.5, ...ra } },
         ...(nut ? [{ ...chuCoBan, ten: `Outro · nút ${nut.slice(0, 20)}`, noiDung: nut, x: 0.5, y: 0.38 + fy(co * 0.9 + 80), co: 50, bong: false, mau: mauChuTren(m1), nen: { bat: true, mau: m1, doMo: 1, bo: 60 }, batDau: a + 0.6, ketThuc: b, hoatHinh: { vao: 'nay', daiVao: 0.6, ...ra } }] : []),
-        ...(cuoi ? [{ ...chuCoBan, ten: `Outro · ${cuoi.slice(0, 24)}`, noiDung: cuoi, x: 0.5, y: 0.38 + fy(co * 0.9 + 200), co: 34, dam: false, batDau: a + 1.1, ketThuc: b, hoatHinh: { vao: 'mo', daiVao: 0.6, ...ra } }] : []),
+        ...(cuoi ? [{ ...chuCoBan, ten: `Outro · ${cuoi.slice(0, 24)}`, noiDung: cuoi, x: 0.5, y: 0.38 + fy(co * 0.9 + 218), co: 34, dam: false, batDau: a + 1.1, ketThuc: b, hoatHinh: { vao: 'mo', daiVao: 0.6, ...ra } }] : []),
       ];
     }
     case 'dem-so': {

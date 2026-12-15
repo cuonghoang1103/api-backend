@@ -200,7 +200,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     return () => window.clearTimeout(h);
   }, [duAn, mucId, baoToast]);
 
-  // ── Ảnh lớp ──
+  // ── Ảnh lớp (kèm bản đồ chiều sâu của lớp parallax) ──
   useEffect(() => {
     if (!duAn) return;
     for (const l of duAn.lop) {
@@ -214,6 +214,10 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         // Sticker động: giải mã đủ khung để khung xem chạy đúng như bản xuất.
         void napAnhDong(tep, u).then((d) => { if (d) datKhoAnh((k) => new Map(k)); });
       });
+      if (l.loai === 'anh' && l.thiSai && !khoAnh.has(l.thiSai.tep)) {
+        const sau = l.thiSai.tep;
+        void window.ctlt.docAnhLop(mucId, sau).then((u) => { if (!u) return; const img = new Image(); img.onload = () => datKhoAnh((k) => new Map(k).set(sau, img)); img.src = u; });
+      }
     }
   }, [duAn, khoAnh, mucId]);
   const themAnhVaoKho = useCallback((tep: string, img: HTMLImageElement) => {
@@ -789,7 +793,7 @@ function OChon({ l: l0, fw, fh, khoAnh, chon, datChon, thucHien, t }: {
   const h = kt.h * tl;
   const pad = 4;
   const kieu: React.CSSProperties = {
-    left: l.x * fw - w / 2 - pad, top: l.y * fh - h / 2 - pad, width: w + pad * 2, height: h + pad * 2,
+    left: l.x * fw - w / 2 - pad + (l.loai === 'chu' && l.neo ? (l.neo === 'trai' ? w / 2 : -w / 2) : 0), top: l.y * fh - h / 2 - pad, width: w + pad * 2, height: h + pad * 2,
     transform: l.xoay ? `rotate(${l.xoay}deg)` : undefined,
   };
   const batDauKeo = (e: React.PointerEvent, goc: 'giua' | 'tl' | 'tr' | 'bl' | 'br') => {

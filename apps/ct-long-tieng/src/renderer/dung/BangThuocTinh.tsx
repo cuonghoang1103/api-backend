@@ -11,6 +11,7 @@ import { useState } from 'react';
 import { daiDung, TEN_DUONG_CONG, type DuongCong } from '../../shared/toc';
 import { CHUYEN_SAN } from '../../shared/hieuUng';
 import { ChuyenDongLop } from './BangChuyenDong';
+import { ThuocTinhMotion } from './Bang3d';
 import { dangKyFontKho } from './fontKho';
 import { useKho } from './KhoLuoi';
 import { nhipTrenTimeline } from '../../shared/nhip';
@@ -430,6 +431,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
           </span>
         </div>
       </div>
+      <ThuocTinhMotion lop={lop} mucId={banCua('').muc} thucHien={thucHien} />
       <ChuyenDongLop duAn={duAn} lop={lop} t={t} thucHien={thucHien} mucId={banCua('').muc} />
       <p className="goi-y" style={{ padding: '0 12px' }}>Khung ra tỉ lệ {khung.toFixed(2)} — vị trí tính theo khung ra, nên đổi 16:9 ↔ 9:16 lớp vẫn ở đúng chỗ tương đối.</p>
     </div>

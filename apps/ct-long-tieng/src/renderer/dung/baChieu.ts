@@ -232,7 +232,7 @@ function khoiAnh(l: LopAnh, img: Anh, bc: BaChieu): Khoi | null {
       if (!kieu || kieu.fill === 'none' || kieu.fill === undefined || kieu.fillOpacity === 0) continue;
       const hinh = SVGLoader.createShapes(p);
       if (!hinh.length) continue;
-      const g = new THREE.ExtrudeGeometry(hinh, { depth: 1, curveSegments: 8, bevelEnabled: false });
+      const g = new THREE.ExtrudeGeometry(hinh, { depth: 1, curveSegments: 28, bevelEnabled: false });
       g.computeBoundingBox();
       hop.union(g.boundingBox!);
       ds.push({ g, mau: `#${p.color.getHexString()}` });

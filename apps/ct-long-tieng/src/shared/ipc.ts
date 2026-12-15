@@ -23,6 +23,7 @@ import type { BrandKit } from './brand';
 import type { CongThucCuaToi } from './congThuc';
 import type { DoTieng, LamSachThu } from './lamSachThu';
 import type { CauHinhHangDem } from './hangDem';
+import type { DangBaiApi } from './dangBaiIpc';
 import type { CaiDatNhacChu, LenhNhacChu, TrangThaiNhacChu } from './nhacChu';
 
 /** Trạng thái hàng đợi dựng đêm + EX hằng ngày cho renderer. */
@@ -552,6 +553,9 @@ export interface CtltApi {
   quayPhimTat(bat: boolean): Promise<{ ok: boolean; phim: string[] }>;
   onQuayPhim(cb: (phim: 'quay' | 'tam-dung') => void): () => void;
   onQuayTienDo(cb: (t: TienDoQuay) => void): () => void;
+
+  /** Lịch đăng bài (đợt N) — hợp đồng ở shared/dangBaiIpc.ts. Không có token nào đi chiều main ⇒ renderer. */
+  dangBai: DangBaiApi;
 }
 
 // ── Bộ kiểm đầu vào (main dùng) ───────────────────────────────────────────────

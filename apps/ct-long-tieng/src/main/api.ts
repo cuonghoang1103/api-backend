@@ -137,6 +137,14 @@ export class ApiLongTieng {
     return res.body;
   }
 
+  // ── Lịch đăng bài (đợt N): đăng lên feed cuongthai.com bằng chính mã kết nối ctlt_ ──
+  async dangBaiTaiLen(o: { loai: 'video' | 'anh'; ten: string; kieu: string; co: number }): Promise<{ url: string; khoa: string }> {
+    return ((await this.goi('POST', '/dang-bai/tai-len', o)) as { data: { url: string; khoa: string } }).data;
+  }
+  async dangBaiTao(o: unknown): Promise<{ id: number; link: string }> {
+    return ((await this.goi('POST', '/dang-bai/bai', o)) as { data: { id: number; link: string } }).data;
+  }
+
   async daTaiLen(id: string): Promise<void> { await this.goi('POST', `/jobs/${encodeURIComponent(id)}/da-tai-len`, {}); }
   async thuLai(id: string): Promise<void> { await this.goi('POST', `/jobs/${encodeURIComponent(id)}/thu-lai`, {}); }
   async xoa(id: string): Promise<void> { await this.goi('DELETE', `/jobs/${encodeURIComponent(id)}`); }

@@ -10,8 +10,9 @@ import { TrinhDung, ChonVideoDung } from './dung/TrinhDung';
 import { TrinhPhat } from './TrinhPhat';
 import { SU_KIEN_TOAST } from './toast';
 import { HopQuay } from './quay/HopQuay';
+import { TrangDangBai } from './dangBai/TrangDangBai';
 
-export type Trang = 'trang-chu' | 'thu-vien' | 'dung' | 'cai-dat';
+export type Trang = 'trang-chu' | 'thu-vien' | 'dung' | 'dang-bai' | 'cai-dat';
 
 /** `#/dung/<mã mục>` mở thẳng trình dựng cho mục đó. */
 function docHash(): { trang: Trang; muc: string | null } {
@@ -20,7 +21,7 @@ function docHash(): { trang: Trang; muc: string | null } {
     const m = h.slice(5);
     return { trang: 'dung', muc: m ? decodeURIComponent(m) : null };
   }
-  return { trang: h === 'thu-vien' || h === 'cai-dat' ? h : 'trang-chu', muc: null };
+  return { trang: h === 'thu-vien' || h === 'cai-dat' || h === 'dang-bai' ? h : 'trang-chu', muc: null };
 }
 
 let henToast: number | undefined;
@@ -37,7 +38,7 @@ export function useToast(): [string | null, (s: string) => void] {
 /** Mở trình phát: một mục thư viện, tuỳ chọn một bản xuất cụ thể. */
 export interface MoPhat { mucId: string; banXuat?: string }
 
-const TEN_TRANG: Record<Trang, string> = { 'trang-chu': 'Lồng tiếng', 'thu-vien': 'Thư viện', dung: 'Dựng', 'cai-dat': 'Cài đặt' };
+const TEN_TRANG: Record<Trang, string> = { 'trang-chu': 'Lồng tiếng', 'thu-vien': 'Thư viện', dung: 'Dựng', 'dang-bai': 'Lịch đăng', 'cai-dat': 'Cài đặt' };
 
 export function App() {
   const [s, datS] = useState<TrangThaiApp | null>(null);
@@ -110,6 +111,7 @@ export function App() {
           </button>
           <button aria-current={trang === 'thu-vien' ? 'page' : undefined} onClick={() => di('thu-vien')} data-goi-y="Thư viện (⌘2)">{Icon.thuVien(14)} Thư viện</button>
           <button aria-current={trang === 'dung' ? 'page' : undefined} onClick={() => di('dung')} data-goi-y="Dựng (⌘3)">{Icon.dungPhim(14)} Dựng</button>
+          <button aria-current={trang === 'dang-bai' ? 'page' : undefined} onClick={() => di('dang-bai')} data-goi-y="Lịch đăng bài — duyệt rồi đăng">{Icon.moc(14)} Lịch đăng</button>
           <button aria-current={trang === 'cai-dat' ? 'page' : undefined} onClick={() => di('cai-dat')} data-goi-y="Cài đặt (⌘,)">{Icon.caiDat(14)} Cài đặt</button>
         </nav>
         <div className="phai-tren">
@@ -129,6 +131,7 @@ export function App() {
         {trang === 'dung' && (mucDung
           ? <TrinhDung key={mucDung} mucId={mucDung} baoToast={baoToast} moPhat={datDangPhat} dong={() => { datMucDung(null); location.hash = '#/dung'; }} />
           : <ChonVideoDung s={s} moDung={moDung} baoToast={baoToast} />)}
+        {trang === 'dang-bai' && <TrangDangBai baoToast={baoToast} />}
         {trang === 'cai-dat' && <CaiDatTrang s={s} baoToast={baoToast} />}
       </main>
 

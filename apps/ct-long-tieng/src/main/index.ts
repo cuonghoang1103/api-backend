@@ -50,10 +50,13 @@ import { khoiTaoNhacChu } from './nhacChu';
 import { docCongThuc, ghiCongThuc, nhapCongThuc, xuatCongThuc } from './congThuc';
 import { randomUUID } from 'node:crypto';
 import * as quay from './quay';
+import { chayDenHanDangBai, chayNenDangBai, dangKyIpcDangBai, khoiTaoDangBai } from './dangBai';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 /** Chế độ NỀN của hàng đợi dựng đêm (launchd gọi): không cửa sổ, không Dock, chạy một lượt rồi thoát. */
 const HANG_DEM = process.argv.includes('--hang-dem');
+/** Chế độ NỀN của lịch đăng bài (launchd gọi, đợt N): đăng bù bài đã duyệt tới giờ rồi thoát. */
+const DANG_BAI_NEN = process.argv.includes('--dang-bai');
 // Không có cửa sổ hiện ⇒ Chromium coi cửa sổ ẩn là nền và hãm timer. Tiến trình nền đã ưu tiên thấp sẵn
 // (taskpolicy -b) nên tắt hãm là an toàn. (canvas.toBlob vẫn chậm vì chờ "lúc rảnh" — vá riêng trong hangDem.ts.)
 if (HANG_DEM) for (const c of ['disable-renderer-backgrounding', 'disable-background-timer-throttling', 'disable-backgrounding-occluded-windows']) app.commandLine.appendSwitch(c);
@@ -783,6 +786,7 @@ let moLaiSauLuot = false;
 app.on('second-instance', (_e, argv) => {
   // launchd gọi lượt đêm trong lúc app đang mở ⇒ app này chạy lượt bằng cửa sổ ẩn, không bật cửa sổ chính lên.
   if (argv.includes('--hang-dem')) { if (sanSang) void chayLuot('launchd'); return; }
+  if (argv.includes('--dang-bai')) { if (sanSang) void chayDenHanDangBai(); return; }
   // Người dùng mở app trong lúc tiến trình nền đang chạy lượt đêm ⇒ xong lượt thì mở lại app bình thường.
   if (HANG_DEM) { moLaiSauLuot = true; return; }
   if (sanSang) moApp();
@@ -821,7 +825,13 @@ void app.whenReady().then(async () => {
     thayDoi: baoThayDoi,
     moTrinhPhat: (mucId) => { moApp(); cuaSo?.webContents.send(KENH.moTrinhPhat, mucId); },
   });
+  khoiTaoDangBai({
+    mock: MOCK, goc: () => hang.thuMucKetQua, cuaSo: () => cuaSo, laGocApp,
+    gocGia: MOCK ? (await (await import('./mock/nenTangGia')).moNenTangGia()).goc : undefined,
+    cuongThai: { coMa: () => api.coMa, xinTaiLen: (o) => api.dangBaiTaiLen(o), taoBai: (o) => api.dangBaiTao(o) },
+  });
   dangKyIpc();
+  dangKyIpcDangBai(xuLy, ipcMain);
   datCheDoThuBrand(MOCK);
   // Máy nhắc chữ (I2): cửa sổ nhắc sát camera + bám giọng + IPC.
   khoiTaoNhacChu({ preload: path.join(__dirname, '../preload/index.cjs'), urlApp: DEV_URL ?? `${SCHEME_APP}://app/index.html`, laGocApp, devTools: !app.isPackaged }, xuLy, ipcMain);
@@ -833,6 +843,13 @@ void app.whenReady().then(async () => {
     goiCongCu: (wc, ten, ts, hetGio) => goiCongCuCua(wc, ten, ts, hetGio),
     mock: MOCK,
   });
+
+  if (DANG_BAI_NEN) {
+    app.dock?.hide();
+    sanSang = true;
+    try { await chayNenDangBai(); } finally { dangThoat = true; app.exit(0); }
+    return;
+  }
 
   if (HANG_DEM) {
     // Tiến trình nền của launchd: một lượt, không giao diện, rồi thoát.

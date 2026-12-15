@@ -9,6 +9,7 @@
  *   • Mã kết nối bắt đầu `ctlt_sai` ⇒ 401 (thử màn hình dán mã sai).
  *   • Kết quả là video 24 s dựng bằng ffmpeg (gradient + tiếng bíp), phụ đề Việt + gốc, `thong-tin.json`.
  */
+import { xuLyCuongThaiGia } from './nenTangGia';
 import http from 'node:http';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -246,6 +247,7 @@ export async function moMayChuGia(thuMucDuLieu: string, ffmpeg: string | null): 
       let body: Record<string, unknown> = {};
       try { body = than ? (JSON.parse(than) as Record<string, unknown>) : {}; } catch { return gui(400, 'JSON hỏng'); }
 
+      if (duong.startsWith('/dang-bai/') && xuLyCuongThaiGia(duong, req.method ?? '', body, String(req.headers.host ?? ''), gui)) return;
       if (duong === '/tro-ly/turn' && req.method === 'POST') {
         if (process.env.CTLT_MOCK_TRO_LY_TAT === '1') return gui(503, 'Trợ lý CuongMini đang tắt — chọn bộ não Claude Code (hoặc Cài đặt › Kết nối Claude Code).');
         return xuLyTroLyGia(body, res);

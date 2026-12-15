@@ -8,6 +8,7 @@ import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import type { TienDoQuay } from '../shared/quay';
 import { KENH, type CtltApi, type TienDoXuat, type TrangThaiApp } from '../shared/ipc';
 import type { LenhNhacChu, TrangThaiNhacChu } from '../shared/nhacChu';
+import { apiDangBai } from './dangBai';
 
 const goi = <T>(kenh: string, ...a: unknown[]) => ipcRenderer.invoke(kenh, ...a) as Promise<T>;
 
@@ -144,6 +145,7 @@ const api: CtltApi = {
   congThucGhi: (ds) => goi(KENH.congThucGhi, ds),
   congThucXuat: () => goi(KENH.congThucXuat),
   congThucNhap: () => goi(KENH.congThucNhap),
+  dangBai: apiDangBai,
   hangDemTrangThai: () => goi(KENH.hangDemTrangThai),
   hangDemDat: (o) => goi(KENH.hangDemDat, o),
   hangDemChayNgay: () => goi(KENH.hangDemChayNgay),

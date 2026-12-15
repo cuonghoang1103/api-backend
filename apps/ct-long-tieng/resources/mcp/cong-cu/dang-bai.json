@@ -1,0 +1,21 @@
+[
+  {
+    "name": "hang_dang_bai",
+    "description": "HÀNG ĐỢI ĐĂNG BÀI (YouTube, Facebook Page, Instagram Reels, TikTok hộp nháp, cuongthai.com). Agent CHỈ chuẩn bị nháp — KHÔNG duyệt, KHÔNG đăng: người dùng tự bấm Duyệt (hoặc Tự đăng ngay) trong app, trang Lịch đăng. hanhDong: xem (mặc định — bài, trạng thái từng nền tảng, link, lỗi, bài cần Mac bật) | them (đưa bản xuất trong thư viện vào hàng: muc = [id mục], tim = từ khoá tên, trongNgay = chỉ bản xuất trong N ngày, gioiHan (mặc định 10), tatCaBan = mọi bản xuất thay vì bản mới nhất mỗi mục; ví dụ {hanhDong:'them', tim:'docker', gioiHan:5}) | sua (sửa nháp một bài: id, gioDang ISO có múi giờ, nenTang: {youtube|facebook|instagram|tiktok|cuongthai: {bat?, tieuDe?, moTa?, hashtag?}}). Mọi lần sửa đưa bài về CHỜ DUYỆT. Luật chữ: xưng 'mình', không khoe số liệu (lượt xem, số khoá, số người…), không nêu mục tiêu cá nhân của chủ kênh (ra trường, xin việc, OJT…).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "hanhDong": { "type": "string", "enum": ["xem", "them", "sua"] },
+        "muc": { "type": "array", "items": { "type": "string" } },
+        "tim": { "type": "string" },
+        "trongNgay": { "type": "number" },
+        "gioiHan": { "type": "integer" },
+        "tatCaBan": { "type": "boolean" },
+        "id": { "type": "string" },
+        "gioDang": { "type": "string" },
+        "nenTang": { "type": "object" }
+      },
+      "additionalProperties": false
+    }
+  }
+]

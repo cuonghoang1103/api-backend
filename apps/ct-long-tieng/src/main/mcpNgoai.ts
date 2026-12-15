@@ -17,6 +17,7 @@ import { app } from 'electron';
 import { kiemMucId, type MucThuVien } from '../shared/ipc';
 import { xuLyCongCuNhacChu } from './nhacChu';
 import { xuLyCongCuCongThuc } from './congThuc';
+import { xuLyCongCuDangBaiApp } from './dangBai';
 
 export interface TrangThaiMcpNgoai {
   bat: boolean;
@@ -185,6 +186,8 @@ export async function xuLyCongCuApp(ten: string, thamSo: unknown, hetGio?: numbe
   }
   const nhacChu = await xuLyCongCuNhacChu(ten, o); // máy nhắc chữ: cấp app, không cần trình dựng
   if (nhacChu) return nhacChu;
+  const dangBai = await xuLyCongCuDangBaiApp(ten, o); // hàng đợi đăng bài: cấp app (xem / thêm / sửa nháp — không duyệt)
+  if (dangBai) return dangBai;
   const congThuc = await xuLyCongCuCongThuc(ten, !!trinhDungMo); // danh_sach_cong_thuc khi chưa mở dự án
   if (congThuc) return congThuc;
   if (!trinhDungMo) return { loi: CHUA_MO };

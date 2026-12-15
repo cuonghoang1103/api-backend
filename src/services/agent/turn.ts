@@ -79,7 +79,7 @@ import { LocLuongGoiY, LUAT_GOI_Y, tachGoiY } from './goiYBuocTiep.js';
 import { stepNhom, type NguonNhom } from './hanMucNhom.js';
 import { dungChoTaiTro, stepTaiTro, type NguonTaiTro } from './taiTroAdmin.js';
 import { ghiNhoLuotDaBo, goiTomTatBangModel } from './tomTatLuotCu.js';
-import { khoiMucLucMcp, parseCapabilities, parseMucLucMcp, parseToolMcp, toolByName, toolsForGateway, type AgentCapability } from './tools.js';
+import { khoiMucLucMcp, parseCapabilities, parseMucLucMcp, parseToolMcp, toolByName, toolsForGateway, type AgentCapability, type ToolMcpNgoai } from './tools.js';
 import { logger } from '../../utils/logger.js';
 import { prisma } from '../../config/database.js';
 
@@ -489,6 +489,13 @@ export interface AgentTurnInput {
    * `tools.ts` để biết vì sao, và vì sao mô tả của chúng bị rào lại.
    */
   toolMcp?: unknown;
+  /**
+   * CT Studio (15/12/2026, `routes/longTiengTroLy.ts`): trợ lý dựng video của app CT Lồng Tiếng. CHỈ route điền (sau
+   * khi đã lọc tool theo danh sách trắng `services/longTiengTroLy.ts`), KHÔNG BAO GIỜ từ thân yêu cầu. Có ⇒ prompt hệ
+   * thống riêng (thay prompt lập trình), model chỉ thấy ĐÚNG bộ tool này (không tool máy chủ, không khả năng nào), và
+   * lời gọi tool ngoài bộ này bị trả lỗi vào hội thoại thay vì phát xuống app.
+   */
+  cheDoRieng?: { system: string; tools: ToolMcpNgoai[] };
   userId: number;
 }
 
@@ -1038,12 +1045,13 @@ export async function runAgentTurn(
   /* Agent phụ: chỉ những khả năng được phép — ĐỌC (mặc định) hoặc thêm SỬA + LỆNH (`phuGhi`). Lọc ở
      MÁY CHỦ: app gửi gì thừa cũng không mời được tool lồng / git ghi / GitHub / trình duyệt. */
   const CHO_PHU = new Set<AgentCapability>(phuGhi ? ['fs_read', 'git_read', 'fs_write', 'shell'] : ['fs_read', 'git_read']);
-  const capabilities: AgentCapability[] = parseCapabilities(input.capabilities).filter((c) => !laPhu || CHO_PHU.has(c));
+  const cheDoRieng = input.cheDoRieng;
+  const capabilities: AgentCapability[] = cheDoRieng ? [] : parseCapabilities(input.capabilities).filter((c) => !laPhu || CHO_PHU.has(c));
   const buocDaDi = demBuocViecNay(messages);
   const mucNoLuc = docMucNoLuc(input.mucNoLuc);
   // Agent phụ KHÔNG được cắm tool MCP: nó chạy không có người ngồi duyệt từng
   // lời gọi, mà duyệt tay là chốt chặn chính của MCP.
-  const toolMcp = laPhu ? [] : parseToolMcp(input.toolMcp);
+  const toolMcp = cheDoRieng ? cheDoRieng.tools : laPhu ? [] : parseToolMcp(input.toolMcp);
   const tenMcp = new Set(toolMcp.map((t) => t.name));
   // Agent phụ có trần RIÊNG và cứng: 10 bước, bất kể người dùng chọn mức nào.
   // Để nó theo mức "Kỹ" thì ba việc phụ × 60 bước = 180 bước cho một câu hỏi.
@@ -1120,13 +1128,13 @@ export async function runAgentTurn(
     : undefined;
   /* Đợt 5: luật CT Work chỉ khi cuộc CÓ tool CT Work (phần ổn định); dòng dự án cạnh HÔM NAY (cuối). */
   /* Đợt 6: mục lục tool MCP chưa nạp — tool ở mục lục cũng tính là "có CT Work". */
-  const mucLucMcp = laPhu ? [] : parseMucLucMcp(input.mcpMucLuc);
+  const mucLucMcp = laPhu || cheDoRieng ? [] : parseMucLucMcp(input.mcpMucLuc);
   const coCtwork = toolMcp.some((t) => t.name.startsWith('mcp__ctwork__')) || mucLucMcp.some((t) => t.name.startsWith('mcp__ctwork__'));
   const dongCtw = coCtwork || input.ctwork ? dongDuAnCtwork(input.ctwork) : '';
   /* `LOI_LAM_VIEC` nối cho MỌI model (27/09/2026) — Opus và GPT nhận cùng một
      bộ luật làm việc. Đặt ở cuối để phần đầu prompt giữ nguyên, đệm tiền tố
      của cổng vẫn trúng. */
-  const system = buildSystemPrompt({
+  const system = cheDoRieng ? cheDoRieng.system : buildSystemPrompt({
     capabilities,
     mucNoLuc,
     /* Con số ĐI THEO prompt, không chép tay vào đó. Chính file này đã cảnh báo
@@ -1146,7 +1154,11 @@ export async function runAgentTurn(
     ...(input.promptPhu ? { promptPhu: input.promptPhu } : {}),
   }) + `\n\n${LOI_LAM_VIEC}${laPhu ? '' : `\n\n${LUAT_GOI_Y}`}${coCtwork ? `\n\n${LUAT_CTWORK}\n\n${LUAT_DAN_DUONG}` : laPhu ? '' : `\n\n${LUAT_CTWORK_CHUA_NOI}`}${mucLucMcp.length ? `\n\n${khoiMucLucMcp(mucLucMcp)}` : ''}\n\n${dongHomNay(input.ngayGio)}${dongCtw ? `\n${dongCtw}` : ''}`;
   /* Đợt 6: `ctwork_huong_dan` chỉ khi cuộc có CT Work (tool hoặc dự án gắn); `nap_tool_mcp` chỉ khi có mục lục. */
-  const tools = toolsForGateway(capabilities, toolMcp)
+  /* CT Studio: đúng bộ tool đã lọc (mô tả do app của mình viết, đã qua danh sách trắng ⇒ không rào như MCP lạ). */
+  const tools = cheDoRieng
+    ? [...toolMcp].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
+      .map((t) => ({ type: 'function' as const, function: { name: t.name, description: t.description, parameters: t.parameters } }))
+    : toolsForGateway(capabilities, toolMcp)
     .filter((t) => (t.function.name !== 'ctwork_huong_dan' || coCtwork || Boolean(input.ctwork)) && (t.function.name !== 'nap_tool_mcp' || mucLucMcp.length > 0));
   /* Đợt 8A: system + tool đi kèm MỌI lời gọi ⇒ tính vào phép so trần (trước chỉ đếm hội thoại). */
   phuPhiKyTu = system.length + JSON.stringify(tools).length;
@@ -1679,8 +1691,9 @@ export async function runAgentTurn(
 
       // ── Chia hai vòng ──
       const conLai = calls.filter((c) => !trung.has(c.id));
-      const vongServer = conLai.filter((c) => toolByName(c.function.name)?.ring === 'server');
-      const vongClient = conLai.filter((c) => toolByName(c.function.name)?.ring !== 'server');
+      /* CT Studio: không có tool máy chủ nào — mọi lời gọi về app (lọc tên ngay dưới). */
+      const vongServer = cheDoRieng ? [] : conLai.filter((c) => toolByName(c.function.name)?.ring === 'server');
+      const vongClient = cheDoRieng ? conLai : conLai.filter((c) => toolByName(c.function.name)?.ring !== 'server');
 
       for (const c of vongServer) {
         const args = docArgs(c.function.arguments);
@@ -1696,7 +1709,10 @@ export async function runAgentTurn(
           // khi app vừa khai báo nó ở lượt NÀY. Model nhớ một tool MCP từ lượt
           // trước rồi gọi lại sau khi người dùng đã rút server ra thì phải bị
           // chặn ở đây, không phải ở app.
-          const t = toolByName(c.function.name) ?? (tenMcp.has(c.function.name) ? true : undefined);
+          /* CT Studio: CHỈ tên trong bộ tool đã lọc — `read_file`/`run_command`… model bịa ra không bao giờ tới app. */
+          const t = cheDoRieng
+            ? (tenMcp.has(c.function.name) ? true : undefined)
+            : toolByName(c.function.name) ?? (tenMcp.has(c.function.name) ? true : undefined);
           if (!t) {
             // Model bịa ra tên tool. Trả lỗi vào hội thoại để nó tự sửa ở lượt
             // sau, thay vì để app nhận một tool nó không biết chạy.

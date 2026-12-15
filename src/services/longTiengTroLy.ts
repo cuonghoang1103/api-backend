@@ -35,6 +35,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'chuan_bi_nguon', 'de_xuat_dung', 'dung_theo_de_xuat', 'hook_ab', 'cho_xuat_xong',
   // cong-cu/hang-dem.json
   'hang_dem', 'ex_hang_ngay',
+  // cong-cu/hinh.json
+  'them_hinh', 'khoanh', 've_dan', 'bieu_thuc',
   // cong-cu/hoc-tieng-anh.json
   'phu_de_song_ngu', 'danh_dau_tu', 'xuat_tu_vung', 'cham_phat_am',
   // cong-cu/kho.json

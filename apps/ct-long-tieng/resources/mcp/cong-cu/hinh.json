@@ -1,0 +1,73 @@
+[
+  {
+    "name": "them_hinh",
+    "description": "LỚP HÌNH kiểu After Effects (xem trước = bản xuất): loai chu-nhat (khối màu, bo góc `bo`) | khung (chỉ viền) | elip | da-giac (soCanh) | sao (soCanh, trong) | duong (đường thẳng tu→den) | mui-ten (đường tu→den, mũi nhọn ở den; muiDuoi true = thêm mũi ở tu) | tu-do (diem [[x,y],…], cong true = mượt, kin true = khép kín). Toạ độ khung 0..1 (góc trên trái = 0,0; góc trên phải ≈ [0.9, 0.1]). batDau (giây DỰNG, mặc định đầu phát), ketThuc hoặc dai (mặc định 4 s). mau #rrggbb (đường/mũi tên/khung: màu nét; khối: màu tô), doMoTo (độ đục tô), vien {mau, day (px ở cạnh ngắn 1080), netDut (độ dài gạch, 0 = liền)}, x/y/rong/cao/xoay/doMo cho hình khối. veDan {tu: giây dựng bắt đầu vẽ, dai: giây vẽ xong, xoaDan?: true} = nét hiện dần như đang vẽ (trim path). bieuThuc {thuocTinh: biểu thức} như công cụ bieu_thuc. Vd mũi tên chỉ vào nút góc trên phải ở giây 3: {loai:\"mui-ten\", tu:[0.6,0.45], den:[0.86,0.14], batDau:3, dai:4, veDan:{tu:3, dai:0.6}}. Trả id + toạ độ; kiểm bằng xem_khung.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "loai": { "type": "string", "enum": ["chu-nhat", "khung", "elip", "da-giac", "sao", "duong", "mui-ten", "tu-do"] },
+        "batDau": { "type": "number", "minimum": 0 },
+        "ketThuc": { "type": "number", "minimum": 0 },
+        "dai": { "type": "number", "minimum": 0.1 },
+        "tu": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "den": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "diem": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }, "maxItems": 400 },
+        "x": { "type": "number" }, "y": { "type": "number" }, "rong": { "type": "number" }, "cao": { "type": "number" },
+        "xoay": { "type": "number" }, "doMo": { "type": "number", "minimum": 0, "maximum": 1 },
+        "mau": { "type": "string" }, "doMoTo": { "type": "number", "minimum": 0, "maximum": 1 },
+        "vien": { "type": "object", "properties": { "mau": { "type": "string" }, "day": { "type": "number" }, "netDut": { "type": "number" } }, "additionalProperties": false },
+        "soCanh": { "type": "integer", "minimum": 3, "maximum": 24 }, "trong": { "type": "number" }, "bo": { "type": "number" },
+        "cong": { "type": "boolean" }, "kin": { "type": "boolean" }, "muiDuoi": { "type": "boolean" },
+        "veDan": { "type": "object", "properties": { "tu": { "type": "number" }, "dai": { "type": "number" }, "xoaDan": { "type": "boolean" } }, "additionalProperties": false },
+        "bieuThuc": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "required": ["loai"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "khoanh",
+    "description": "KHOANH TRÒN một chỗ trong video (đáp án, nút bấm) bằng nét vẽ dần như bút đỏ: x, y = tâm chỗ cần khoanh (toạ độ khung 0..1), rong/cao (mặc định 0.16 × 0.12 của khung), t = giây DỰNG bắt đầu vẽ (mặc định đầu phát), dai = giây hiện (mặc định 3), veDan = giây vẽ xong vòng (mặc định 0.6), mau (mặc định đỏ #ff3b30), day (độ dày, mặc định 8), kieu elip | chu-nhat. Muốn biết toạ độ chỗ cần khoanh: xem_khung trước.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" }, "y": { "type": "number" }, "rong": { "type": "number" }, "cao": { "type": "number" },
+        "t": { "type": "number", "minimum": 0 }, "dai": { "type": "number", "minimum": 0.2 }, "veDan": { "type": "number", "minimum": 0.05 },
+        "mau": { "type": "string" }, "day": { "type": "number" }, "xoay": { "type": "number" },
+        "kieu": { "type": "string", "enum": ["elip", "chu-nhat"] }
+      },
+      "required": ["x", "y"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ve_dan",
+    "description": "VẼ DẦN (trim path) cho một lớp hình có sẵn: id, batDau (giây DỰNG bắt đầu vẽ, mặc định đầu lớp), dai (giây vẽ xong, mặc định 0.6), em (tuyen | vao | ra | vao-ra | nay), xoaDan {batDau, dai} = rút nét đi lúc cuối; bo true = bỏ vẽ dần. Một bước ⌘Z.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" }, "batDau": { "type": "number" }, "dai": { "type": "number" },
+        "em": { "type": "string", "enum": ["tuyen", "vao", "ra", "vao-ra", "nay", "giu"] },
+        "xoaDan": { "type": "object", "properties": { "batDau": { "type": "number" }, "dai": { "type": "number" } }, "additionalProperties": false },
+        "bo": { "type": "boolean" }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "bieu_thuc",
+    "description": "EXPRESSIONS-LITE cho thuộc tính số của MỌI lớp (không phải JS — bộ phân tích riêng): id + thuocTinh (x | y | xoay | doMo | tiLe | rong | cao | day | doMoNen | veTu | veDen) + bieuThuc, hoặc ds {thuocTinh: bieuThuc, …}. Cú pháp: + − * / % ^, ngoặc, time (giây dựng), t (giây từ đầu lớp), value (giá trị sau khung hoá), PI, sin cos tan abs min max clamp(v,a,b) floor ceil round sqrt pow linear(x,x0,x1,y0,y1) ease(…), wiggle(tanSo, bienDo) (rung tất định — xem trước và bản xuất giống hệt), loop(chuKy) (lặp khung hoá), lop(\"id\").x (thuộc tính lớp khác). Đơn vị: x/y/rong/cao theo khung 0..1, xoay độ, doMo 0..1. Vd rung nhẹ: {id:\"l3\", ds:{x:\"wiggle(3, 0.006)\", y:\"wiggle(3, 0.006)\"}}; bám theo lớp khác: {id:\"l4\", thuocTinh:\"x\", bieuThuc:\"lop(\\\"l2\\\").x + 0.1\"}. bieuThuc null/\"\" = bỏ.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "thuocTinh": { "type": "string", "enum": ["x", "y", "xoay", "doMo", "tiLe", "rong", "cao", "day", "doMoNen", "veTu", "veDen"] },
+        "bieuThuc": { "type": ["string", "null"] },
+        "ds": { "type": "object", "additionalProperties": { "type": ["string", "null"] } }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    }
+  }
+]

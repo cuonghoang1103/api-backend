@@ -36,6 +36,7 @@ import { apVai } from '../../shared/vai';
 import { NutQuay } from '../quay/moQuay';
 import { cssXemTruoc } from './xemHieuUng';
 import { LookXem } from './LookXem';
+import { LopVeHinh } from './BangHinh';
 import { coKhoaBienHinh, noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
 import { dangKyFontKho } from './fontKho';
@@ -821,6 +822,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
           <div className="lop-chon" onPointerDown={(e) => { if (e.target === e.currentTarget) datChon(null); }}>
             {dang.map((l) => <OChon key={l.id} l={l} fw={fw} fh={fh} khoAnh={khoAnh} chon={l.id === chon} datChon={datChon} thucHien={thucHien} t={t} />)}
           </div>
+          <LopVeHinh duAn={duAn} t={t} fw={fw} fh={fh} chon={chon} datChon={datChon} thucHien={thucHien} />
         </div>
       </div>
       <div className="thanh-xem">{children}</div>

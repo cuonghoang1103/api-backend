@@ -24,6 +24,7 @@ import { NutBrandEx } from './NutBrandEx';
 import { NutSoatGoi } from './SoatGoiDangBai';
 import { BangLamSach } from './BangLamSach';
 import { BangMixer } from './BangMixer';
+import { CongCuVeHinh } from './BangHinh';
 import { TabLook } from './TabLook';
 
 export type TabCongCu =
@@ -281,6 +282,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
             ))}
           </div>
           <span className="goi-y">Khung viền + mũi tên hợp để khoanh chỗ cần chú ý trong video hướng dẫn.</span>
+          <CongCuVeHinh />
         </div>
       </>
     );

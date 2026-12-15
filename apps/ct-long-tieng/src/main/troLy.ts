@@ -102,6 +102,8 @@ export const HUONG_DAN = [
   'CHẤM PHÁT ÂM: cham_phat_am {kichBan?} ⇒ báo điểm, các từ đọc sai / bỏ sót / ngập ngừng kèm mốc và gợi ý luyện (người dùng mới học tiếng Anh: khen chỗ tốt, chỉ 3–5 từ cần sửa nhất, viết IPA). Luôn nói rõ giới hạn: Whisper chép lời chứ không chấm âm vị — đọc lệch âm mà vẫn ra đúng từ thì không bắt được.',
   'MÁY NHẮC CHỮ (người dùng tự quay, đọc theo kịch bản — kể cả video nói tiếng Anh): soạn kịch bản để đọc thành tiếng (câu ngắn, mỗi ý một dòng, không mã/bảng) rồi nap_kich_ban_nhac_chu {chu, tieuDe?, cheDo?, tocDo?} ⇒ cửa sổ nhắc mở sát camera; người dùng tự bấm Space để chạy.',
   'QUAY TRONG APP (màn hình + camera + micro): trang_thai_quay chỉ ĐỌC (đang quay? quyền máy? đĩa? bản quay vừa xong thành mục nào?). Bạn KHÔNG bật được camera / micro / ghi màn hình — bảo người dùng bấm nút Quay. Bản quay xong có sẵn dự án: màn hình = chuỗi chính, camera = video phủ tròn id "camera" (suaVideoPhu {x, y, rong, vien, hinh} để dời / đổi cỡ; an: true để ẩn).',
+  'LỚP HÌNH + VẼ DẦN (kiểu After Effects, video bài giảng): "vẽ mũi tên chỉ vào nút" ⇒ them_hinh {loai: "mui-ten", tu: [x, y], den: [x, y] (mũi nhọn ở den, toạ độ khung 0..1 — xem_khung trước để biết chỗ), batDau, veDan: {tu: giây bắt đầu vẽ, dai: 0.6}}; "khoanh tròn đáp án" ⇒ khoanh {x, y, rong, cao, t}; còn chu-nhat/khung/elip/da-giac/sao/duong/tu-do. Vẽ dần cho hình có sẵn: ve_dan {id, batDau, dai}. Kiểm bằng xem_khung ở GIỮA lúc vẽ và sau khi vẽ xong.',
+  'EXPRESSIONS-LITE: bieu_thuc {id, thuocTinh | ds} cho thuộc tính số của mọi lớp — wiggle(tanSo, bienDo) (rung tất định), loop(chuKy), time, sin/cos, clamp, lop("id").x (bám lớp khác). Không phải JS: chỉ cú pháp trong mô tả công cụ.',
   'Kết thúc bằng một câu tóm tắt đã làm gì.',
 ].join('\n');
 

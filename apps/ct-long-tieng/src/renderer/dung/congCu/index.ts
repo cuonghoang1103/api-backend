@@ -24,6 +24,7 @@ import { CONG_CU_MIXER } from './mixer';
 import { CONG_CU_TU_ZOOM } from './tuZoom';
 import { CONG_CU_DANG_BAI } from './dangBai';
 import { CONG_CU_LENH_NOI } from './lenhNoi';
+import { CONG_CU_HINH } from './hinh';
 
 export type XuLyCongCu = (o: Record<string, unknown>, n: NguCanhTroLy) => Promise<{ ketQua?: unknown; loi?: string }>;
 
@@ -47,4 +48,5 @@ export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_TU_ZOOM,
   ...CONG_CU_DANG_BAI,
   ...CONG_CU_LENH_NOI,
+  ...CONG_CU_HINH,
 };

@@ -12,6 +12,8 @@ import { daiDung, TEN_DUONG_CONG, type DuongCong } from '../../shared/toc';
 import { CHUYEN_SAN } from '../../shared/hieuUng';
 import { ChuyenDongLop } from './BangChuyenDong';
 import { ThuocTinhMotion } from './Bang3d';
+import { ThuocTinhHinh } from './BangHinh';
+import { KIEU_HINH, TEN_KIEU_HINH } from '../../shared/hinh';
 import { dangKyFontKho } from './fontKho';
 import { useKho } from './KhoLuoi';
 import { nhipTrenTimeline } from '../../shared/nhip';
@@ -388,7 +390,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
         <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
           <label>Kiểu</label>
           <select className="o-nhap" value={lop.kieu} onChange={(e) => sua({ kieu: e.target.value as KieuHinh })} aria-label="Kiểu hình">
-            <option value="khung">Khung viền</option><option value="chu-nhat">Khối màu</option><option value="tron">Hình tròn</option><option value="gach">Gạch chân</option><option value="mui-ten">Mũi tên</option>
+            {KIEU_HINH.map((k) => <option key={k} value={k}>{TEN_KIEU_HINH[k]}</option>)}
           </select>
           <Truot nhan="Rộng" gt={lop.rong} min={1} max={100} hs={100} donVi="%" doi={doi('rong')} khoa={`r-${lop.id}`} />
           {lop.kieu !== 'gach' && <Truot nhan="Cao" gt={lop.cao} min={1} max={100} hs={100} donVi="%" doi={doi('cao')} khoa={`c-${lop.id}`} />}
@@ -431,6 +433,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
           </span>
         </div>
       </div>
+      <ThuocTinhHinh lop={lop} t={t} thucHien={thucHien} />
       <ThuocTinhMotion lop={lop} mucId={banCua('').muc} thucHien={thucHien} />
       <ChuyenDongLop duAn={duAn} lop={lop} t={t} thucHien={thucHien} mucId={banCua('').muc} />
       <p className="goi-y" style={{ padding: '0 12px' }}>Khung ra tỉ lệ {khung.toFixed(2)} — vị trí tính theo khung ra, nên đổi 16:9 ↔ 9:16 lớp vẫn ở đúng chỗ tương đối.</p>

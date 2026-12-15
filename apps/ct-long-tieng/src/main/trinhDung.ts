@@ -438,7 +438,7 @@ export async function xuatChay(
     if (!tm) return huyVoi('Không tìm thấy mục thư viện.');
     return chayXuatTieng({
       p, ma, bao, don: () => donPhien(ma), thuMuc: tm, base: tenGoc(video), tong, clip: clipXuat, amPhu: amPhuXuat, coTieng: d.amThanh.ranh !== 'tat', ghiNguon: ghiNguon || null,
-      xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null, lamRoGiong: !!d.amThanh.lamRoGiong, ...(d.amThanh.lamSach ? { lamSach: d.amThanh.lamSach } : {}) },
+      xuLyAm: xuLyAmCua(d), // J5: cùng dải kênh mixer + LUFS mục tiêu với bản video
     });
   }
 

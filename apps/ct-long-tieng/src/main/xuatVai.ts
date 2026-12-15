@@ -67,7 +67,7 @@ export async function xuatStems(goc: string, mucId: string, duAnVao: unknown, ch
         if (dai < 0.05 || m.amLuong <= 0) continue;
         const tep = await tepTrongKho(m.tep);
         if (!tep) return { ok: false, loi: `Không tìm thấy "${m.ten || m.tep}" trong kho CT Studio.` };
-        amPhu.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu });
+        amPhu.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu, ...(m.kfAm ? { kfAm: m.kfAm } : {}) });
       }
       for (const x of ds.videoPhu) {
         if (x.an || x.amLuong <= 0 || x.batDau >= tong - 0.05) continue;
@@ -84,7 +84,7 @@ export async function xuatStems(goc: string, mucId: string, duAnVao: unknown, ch
       const tep = path.join(thuMuc, `${tenTepVai(ten(v))}.wav`);
       const args = lenhChiTiengWav(dungLenhXuat({
         clip: clipXuat, amPhu, rong: 160, cao: 90, fps: 30, coTieng: coGiong, dsPhu: null, phuDeMem: [], maHoa: 'libx264', chatLuong: '720p', ra: `${tep}.part`,
-        xuLyAm: { khuNhieu: ds.amThanh.khuNhieu, giamNhacKhiNoi: false, lufs: null, lamRoGiong: !!ds.amThanh.lamRoGiong, ...(ds.amThanh.lamSach ? { lamSach: ds.amThanh.lamSach } : {}) },
+        xuLyAm: { khuNhieu: ds.amThanh.khuNhieu, giamNhacKhiNoi: false, lufs: null, lamRoGiong: !!ds.amThanh.lamRoGiong, ...(ds.amThanh.lamSach ? { lamSach: ds.amThanh.lamSach } : {}), ...(ds.amThanh.mixer ? { mixer: ds.amThanh.mixer } : {}) }, // J5: stem đi qua dải kênh của mixer
       }), `${tep}.part`);
       const r = await chayFfmpeg(args, Math.max(120_000, tong * 20_000));
       if (r.ma !== 0) {

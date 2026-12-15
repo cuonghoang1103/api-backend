@@ -28,6 +28,7 @@ export const trangThaiXuatAi: TrangThaiXuatAi = { dang: false, ban: [] };
 /** Mã gộp hoàn tác của LƯỢT trợ lý đang chạy: mọi lệnh trong một lượt = MỘT bước ⌘Z. */
 let luotGop: string | null = null;  // eslint-disable-line prefer-const
 export const datLuotGop = (k: string | null): void => { luotGop = k; };
+export const layLuotGop = (): string | null => luotGop;
 
 /** Bảng/nút của trình dựng gọi chung công cụ của Trợ lý (cùng đường, cùng hoàn tác). TrinhDung đăng ký khi mở. */
 let goiDangKy: ((ten: string, ts: unknown) => Promise<{ ketQua?: unknown; loi?: string }>) | null = null;

@@ -16,6 +16,21 @@ import type { NguoiDungThuVien } from './thuVienLoc';
 
 import type { GoiAi, TrangThaiCongCu } from './congCu';
 import type { TrangThaiKho } from './kho';
+import type { BrandKit } from './brand';
+import type { CauHinhHangDem } from './hangDem';
+
+/** Trạng thái hàng đợi dựng đêm + EX hằng ngày cho renderer. */
+export interface TrangThaiHangDemIpc {
+  bat: boolean;
+  plist: string;
+  cauHinh: CauHinhHangDem;
+  dangChay: boolean;
+  tienDo: string;
+  lanCuoi: { luc: string; soVideo: number; soLoi: number; thuMuc: string | null; ghiChu: string } | null;
+  soVideoCho: number;
+  thuMuc: { vao: string; ra: string; ex: string };
+  ex: { dang: boolean; buoc: string; thuMuc: string | null; sanPham: Array<{ ma: string; ten: string; tep: string[]; loi?: string }>; loi: string | null };
+}
 
 export const KENH = {
   layTrangThai: 'ctlt:lay-trang-thai',
@@ -92,6 +107,16 @@ export const KENH = {
   tuDungHuy: 'ctlt:tu-dung-huy',
   tuDungDong: 'ctlt:tu-dung-dong',
   tuDungTep: 'ctlt:tu-dung-tep',
+  brandDoc: 'ctlt:brand-doc',
+  brandGhi: 'ctlt:brand-ghi',
+  brandChonLogo: 'ctlt:brand-chon-logo',
+  brandLogoVaoMuc: 'ctlt:brand-logo-vao-muc',
+  brandMoThuMuc: 'ctlt:brand-mo-thu-muc',
+  hangDemTrangThai: 'ctlt:hang-dem-trang-thai',
+  hangDemDat: 'ctlt:hang-dem-dat',
+  hangDemChayNgay: 'ctlt:hang-dem-chay-ngay',
+  hangDemMo: 'ctlt:hang-dem-mo',
+  exHangNgayChay: 'ctlt:ex-hang-ngay-chay',
   taoPhuDe: 'ctlt:tao-phu-de',
   khoVaoMuc: 'ctlt:kho-vao-muc',
   deXuatDoc: 'ctlt:de-xuat-doc',
@@ -334,6 +359,18 @@ export interface CtltApi {
   onTuDungDong(cb: (mucId: string, dong: string) => void): () => void;
   /** Mở / hiện trong Finder / nhập vào thư viện một tệp kết quả tự dựng (chỉ trong thư mục thư viện). */
   tuDungTep(duongDan: string, viec: 'mo' | 'finder' | 'nhap'): Promise<{ ok: boolean; loi?: string; them?: string[] }>;
+  /** Brand kit của kênh (G2): đọc / ghi tệp brand.json, chọn logo ảnh, chép logo vào tài nguyên của mục. */
+  brandDoc(): Promise<{ brand: BrandKit; thuMuc: string; canhBao?: string }>;
+  brandGhi(brand: unknown): Promise<{ ok: boolean; loi?: string; brand?: BrandKit }>;
+  brandChonLogo(): Promise<{ ok: boolean; loi?: string; brand?: BrandKit }>;
+  brandLogoVaoMuc(mucId: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
+  brandMoThuMuc(): Promise<void>;
+  /** Hàng đợi dựng đêm (G4) + EX hằng ngày (G7). */
+  hangDemTrangThai(): Promise<TrangThaiHangDemIpc>;
+  hangDemDat(o: { bat?: boolean; cauHinh?: Partial<CauHinhHangDem> }): Promise<KetQuaThaoTac>;
+  hangDemChayNgay(): Promise<{ ok: boolean; loi?: string; cach?: string }>;
+  hangDemMo(noi: 'vao' | 'ra' | 'ex'): Promise<void>;
+  exHangNgayChay(mucId: string, o: { ngonNgu?: 'vi' | 'en'; tieuDe?: string; boQua?: string[] }): Promise<KetQuaThaoTac>;
   /** Bám vật dưới điểm neo của lớp (từ giây bắt đầu lớp) ⇒ các khoá vị trí theo giây dựng. */
   bamLop(mucId: string, duAn: DuAn, lopId: string): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; x: number; y: number }> }>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */

@@ -37,9 +37,13 @@ import { theoDoiVung } from './tachNguoi';
 import { taoDoSau } from './doSau';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 import { datGoiRenderer, hoiTroLy, huyTroLy, timClaude } from './troLy';
+import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
+import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
 import { randomUUID } from 'node:crypto';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
+/** Chế độ NỀN của hàng đợi dựng đêm (launchd gọi): không cửa sổ, không Dock, chạy một lượt rồi thoát. */
+const HANG_DEM = process.argv.includes('--hang-dem');
 const DEV_URL = process.env.CTLT_DEV_URL ?? null;
 const GOC_APP = DEV_URL ? new URL(DEV_URL).origin : `${SCHEME_APP}://app`;
 
@@ -166,6 +170,18 @@ function taoCuaSo(): void {
   w.on('restore', () => hang.hoiNgay());
   w.on('closed', () => { if (cuaSo === w) cuaSo = null; });
   void w.loadURL(DEV_URL ?? `${SCHEME_APP}://app/index.html`);
+}
+
+// ── Gọi công cụ Trợ lý trong một cửa sổ trình dựng (cửa sổ chính hoặc cửa sổ ẩn của hàng đợi dựng đêm) ──
+const choTra = new Map<string, (kq: { ketQua?: unknown; loi?: string }) => void>();
+function goiCongCuCua(wc: Electron.WebContents | null | undefined, ten: string, thamSo: unknown, hetGio = 45_000): Promise<{ ketQua?: unknown; loi?: string }> {
+  return new Promise((resolve) => {
+    if (!wc || wc.isDestroyed()) { resolve({ loi: 'Cửa sổ app đã đóng.' }); return; }
+    const id = randomUUID();
+    const h = setTimeout(() => { choTra.delete(id); resolve({ loi: 'Trình dựng không trả lời (đã rời trang dựng?).' }); }, hetGio);
+    choTra.set(id, (kq) => { clearTimeout(h); choTra.delete(id); resolve(kq); });
+    wc.send(KENH.troLyGoi, id, ten, thamSo);
+  });
 }
 
 // ── IPC ────────────────────────────────────────────────────────────────────
@@ -427,14 +443,7 @@ function dangKyIpc(): void {
     return theoDoiVung(tep, a, b, cd === 'bam' ? 'bam' : 'mat', vg);
   });
   // ── Trợ lý AI (claude có sẵn trên máy + MCP của trình dựng) ──
-  const choTra = new Map<string, (kq: { ketQua?: unknown; loi?: string }) => void>();
-  datGoiRenderer((ten, thamSo, hetGio = 45_000) => new Promise((resolve) => {
-    if (!cuaSo || cuaSo.isDestroyed()) { resolve({ loi: 'Cửa sổ app đã đóng.' }); return; }
-    const id = randomUUID();
-    const h = setTimeout(() => { choTra.delete(id); resolve({ loi: 'Trình dựng không trả lời (đã rời trang dựng?).' }); }, hetGio);
-    choTra.set(id, (kq) => { clearTimeout(h); choTra.delete(id); resolve(kq); });
-    cuaSo.webContents.send(KENH.troLyGoi, id, ten, thamSo);
-  }));
+  datGoiRenderer((ten, thamSo, hetGio) => goiCongCuCua(cuaSo?.webContents, ten, thamSo, hetGio));
   xuLy(KENH.troLyTra, (id: unknown, kq: unknown) => {
     if (typeof id === 'string') choTra.get(id)?.((kq && typeof kq === 'object' ? kq : { loi: 'Trả lời lạ.' }) as { ketQua?: unknown; loi?: string });
   });
@@ -460,6 +469,34 @@ function dangKyIpc(): void {
     }, (d) => cuaSo?.webContents.send(KENH.tuDungDong, m, d));
   });
   xuLy(KENH.tuDungHuy, (id: unknown) => { const m = kiemMucId(id); if (m) huyTuDung(m); });
+  // ── Brand kit (G2) + hàng đợi dựng đêm (G4) + EX hằng ngày (G7) ──
+  xuLy(KENH.brandDoc, () => docBrand());
+  xuLy(KENH.brandGhi, async (b: unknown) => { try { return { ok: true, brand: await ghiBrand(b) }; } catch (e) { return { ok: false, loi: (e as Error).message }; } });
+  xuLy(KENH.brandChonLogo, () => chonLogoBrand(cuaSo));
+  xuLy(KENH.brandLogoVaoMuc, (id: unknown) => { const m = kiemMucId(id); return m ? logoBrandVaoMuc(hang.thuMucKetQua, m) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  xuLy(KENH.brandMoThuMuc, async () => { await docBrand(); await shell.openPath(thuMucBrand()); });
+  xuLy(KENH.hangDemTrangThai, () => trangThaiHangDem());
+  xuLy(KENH.hangDemDat, (o: unknown) => {
+    const x = (o && typeof o === 'object' ? o : {}) as Record<string, unknown>;
+    return datHangDem({ ...(typeof x.bat === 'boolean' ? { bat: x.bat } : {}), ...(x.cauHinh !== undefined ? { cauHinh: x.cauHinh } : {}) });
+  });
+  xuLy(KENH.hangDemChayNgay, () => chayNgayHangDem());
+  xuLy(KENH.hangDemMo, async (noi: unknown) => {
+    const t = await trangThaiHangDem();
+    const p = noi === 'ra' ? t.thuMuc.ra : noi === 'ex' ? t.thuMuc.ex : t.thuMuc.vao;
+    await fsp.mkdir(p, { recursive: true });
+    await shell.openPath(p);
+  });
+  xuLy(KENH.exHangNgayChay, (id: unknown, o: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const x = (o && typeof o === 'object' ? o : {}) as Record<string, unknown>;
+    return chayExHangNgay(m, {
+      ngonNgu: x.ngonNgu === 'vi' ? 'vi' : 'en',
+      ...(typeof x.tieuDe === 'string' ? { tieuDe: x.tieuDe.replace(/[\u0000-\u001f]/g, ' ').slice(0, 120) } : {}),
+      ...(Array.isArray(x.boQua) ? { boQua: x.boQua.filter((v): v is string => typeof v === 'string').slice(0, 4) } : {}),
+    });
+  });
   xuLy(KENH.tuDungTep, async (p: unknown, viec: unknown) => {
     // Chỉ tệp nằm trong thư mục thư viện (kết quả tự dựng nằm cạnh clip của mục).
     if (typeof p !== 'string' || !path.isAbsolute(p)) return { ok: false, loi: 'Đường dẫn không hợp lệ.' };
@@ -565,7 +602,12 @@ function dangKyIpc(): void {
   xuLy(KENH.xuatCanhGL, (ph: unknown) => dung.xuatCanhGL(hang.thuMucKetQua, ph));
   xuLy(KENH.xuatDocCanh, (ph: unknown, i: unknown, ben: unknown, k: unknown) => dung.xuatDocCanh(ph, i, ben, k));
   xuLy(KENH.xuatKhungCanh, (ph: unknown, i: unknown, k: unknown, png: unknown) => dung.xuatKhungCanh(ph, i, k, png));
-  xuLy(KENH.xuatChay, (ph: unknown, ds: unknown, dsSau: unknown, hoa: unknown) => dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => cuaSo?.webContents.send(KENH.xuatTienDo, t), dsSau, hoa));
+  // Tiến độ về ĐÚNG cửa sổ đã bắt đầu xuất (cửa sổ chính, hoặc cửa sổ ẩn của hàng đợi dựng đêm).
+  ipcMain.handle(KENH.xuatChay, (e, ph: unknown, ds: unknown, dsSau: unknown, hoa: unknown) => {
+    if (!tuApp(e)) throw new Error('IPC bị từ chối');
+    const wc = e.sender;
+    return dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => { if (!wc.isDestroyed()) wc.send(KENH.xuatTienDo, t); }, dsSau, hoa);
+  });
   xuLy(KENH.xuatHuy, (ph: unknown) => dung.xuatHuy(ph));
   let henBaoTuLieu: NodeJS.Timeout | null = null;
   const baoTuLieu = () => {
@@ -629,8 +671,15 @@ function khoaPhien(): void {
 // macOS bắn `activate` NGAY lúc mở app — trước khi khởi động xong (IPC chưa đăng ký, máy chủ giả chưa lên). Mở cửa
 // sổ lúc đó là ra một cửa sổ thứ hai không có IPC ("No handler registered"). Chỉ phản hồi khi đã sẵn sàng.
 let sanSang = false;
-app.on('second-instance', () => { if (sanSang) moApp(); });
-app.on('activate', () => { if (sanSang) moApp(); });
+let moLaiSauLuot = false;
+app.on('second-instance', (_e, argv) => {
+  // launchd gọi lượt đêm trong lúc app đang mở ⇒ app này chạy lượt bằng cửa sổ ẩn, không bật cửa sổ chính lên.
+  if (argv.includes('--hang-dem')) { if (sanSang) void chayLuot('launchd'); return; }
+  // Người dùng mở app trong lúc tiến trình nền đang chạy lượt đêm ⇒ xong lượt thì mở lại app bình thường.
+  if (HANG_DEM) { moLaiSauLuot = true; return; }
+  if (sanSang) moApp();
+});
+app.on('activate', () => { if (sanSang && !HANG_DEM) moApp(); });
 app.on('before-quit', () => { dangThoat = true; hang?.dung(); });
 app.on('window-all-closed', () => { /* ở lại khay */ });
 
@@ -663,6 +712,33 @@ void app.whenReady().then(async () => {
     moTrinhPhat: (mucId) => { moApp(); cuaSo?.webContents.send(KENH.moTrinhPhat, mucId); },
   });
   dangKyIpc();
+  datCheDoThuBrand(MOCK);
+  khoiTaoHangDem({
+    goc: () => hang.thuMucKetQua,
+    preload: path.join(__dirname, '../preload/index.cjs'),
+    urlApp: DEV_URL ?? `${SCHEME_APP}://app/index.html`,
+    laGocApp,
+    goiCongCu: (wc, ten, ts, hetGio) => goiCongCuCua(wc, ten, ts, hetGio),
+    mock: MOCK,
+  });
+
+  if (HANG_DEM) {
+    // Tiến trình nền của launchd: một lượt, không giao diện, rồi thoát.
+    app.dock?.hide();
+    sanSang = true;
+    // launchctl kill / tắt máy: thoát ngay (app thường chặn quit để nằm ở khay).
+    for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, () => { dangThoat = true; app.exit(143); });
+    try {
+      const { cauHinh } = await trangThaiHangDem();
+      await batFfmpegNen(cauHinh.luong);
+      await chayLuot('nen');
+    } finally {
+      dangThoat = true;
+      if (moLaiSauLuot) app.relaunch({ args: process.argv.slice(1).filter((a) => a !== '--hang-dem') });
+      app.exit(0);
+    }
+    return;
+  }
 
   if (process.platform === 'darwin') {
     Menu.setApplicationMenu(Menu.buildFromTemplate([

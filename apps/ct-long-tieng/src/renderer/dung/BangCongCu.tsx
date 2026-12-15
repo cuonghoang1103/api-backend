@@ -17,6 +17,7 @@ import { daiDung, dungTai } from '../../shared/toc';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { ChenMotion } from './Bang3d';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
+import { NutBrandEx } from './NutBrandEx';
 
 export type TabCongCu =
   | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'dieu-chinh'
@@ -454,6 +455,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
           <span className="goi-y">Đổi khung không làm lệch chữ/logo: vị trí lớp tính theo khung ra. Giữ người trong khung: bảng thuộc tính của clip → Theo người (reframe).</span>
         </div>
         <MauDuAnBang baoToast={baoToast} />
+        <NutBrandEx baoToast={baoToast} />
       </>
     );
   }

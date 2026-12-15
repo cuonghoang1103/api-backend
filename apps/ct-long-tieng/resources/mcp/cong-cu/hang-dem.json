@@ -1,0 +1,12 @@
+[
+  {
+    "name": "hang_dem",
+    "description": "Hàng đợi DỰNG ĐÊM: người dùng thả video vào ~/Movies/CT-Studio/vao, tiến trình nền (launchd, ưu tiên thấp) chạy lúc gio:phut mỗi đêm — nhập thư viện, chép lời, áp mẫu dự án (+ brand), cắt từ đệm/lặng, phụ đề động, xuất preset ⇒ ~/Movies/CT-Studio/ra/<ngày>/ kèm bao-cao.md/.html. hanhDong: trang-thai (mặc định) | bat | tat | chay-ngay | cau-hinh. Cấu hình kèm theo (với bat hoặc cau-hinh): gio 0..23, phut, mau (theo-brand | reel-ex | vlog-doc | tiktok-xu-huong | youtube-intro | bai-giang), preset (mảng: tiktok | reels | shorts | youtube | vuong), brand true/false, luong (luồng ffmpeg 1..8). CHỈ bật khi người dùng nhờ.",
+    "inputSchema": { "type": "object", "properties": { "hanhDong": { "type": "string", "enum": ["trang-thai", "bat", "tat", "chay-ngay", "cau-hinh"] }, "gio": { "type": "integer" }, "phut": { "type": "integer" }, "mau": { "type": "string" }, "preset": { "type": "array", "items": { "type": "string", "enum": ["tiktok", "reels", "shorts", "youtube", "vuong"] } }, "brand": { "type": "boolean" }, "luong": { "type": "integer" } }, "additionalProperties": false }
+  },
+  {
+    "name": "ex_hang_ngay",
+    "description": "Quy trình video EX hằng ngày — MỘT buổi quay ra 4 sản phẩm từ video ĐANG DỰNG: (1) video EX gắn vào bài của chương (16:9, mẫu bai-giang + brand), (2) YouTube toàn tiếng Anh (gọi dung.sh: intro/outro/watermark, phụ đề EN, .srt, thumbnail, mo-ta.txt), (3) Reel Facebook = câu mở 40–60 s, (4) TikTok = đoạn lỗi cố ý 20–40 s (9:16, mẫu reel-ex + brand). Kết quả ở ~/Movies/CT-Studio/ex-hang-ngay/<ngày>/<tiêu đề>/ + bao-cao.md; mỗi bản nháp còn là một mục thư viện riêng để chỉnh tiếp. KHÔNG đăng gì. Trả ngay; theo dõi bằng hanhDong trang-thai. ngonNgu en (mặc định) | vi; boQua = mảng mã sản phẩm bỏ qua (ex | youtube | reel | tiktok).",
+    "inputSchema": { "type": "object", "properties": { "hanhDong": { "type": "string", "enum": ["chay", "trang-thai"] }, "ngonNgu": { "type": "string", "enum": ["en", "vi"] }, "tieuDe": { "type": "string" }, "boQua": { "type": "array", "items": { "type": "string", "enum": ["ex", "youtube", "reel", "tiktok"] } } }, "additionalProperties": false }
+  }
+]

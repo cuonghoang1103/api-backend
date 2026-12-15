@@ -33,6 +33,7 @@ import { HopTuDung } from './HopTuDung';
 import { TroLyAi } from './TroLyAi';
 import type { BanXuatRieng } from './congCu/g1';
 import { apMauDuAn, datGoiCongCu, KEO_KHO, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { brandChoDuAnMoi } from './congCu/brand';
 import { giayTaiChoTha } from './BangMeme';
 import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
 import { KHOA_Y_TUONG, ThuThachNgay } from './ThuThachNgay';
@@ -117,6 +118,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           if (mm && (mm.nhac || mm.viec?.length || mm.chuyen)) mauConViec.current = cho.mau;
         }
       }
+      if (!moDa.duAn) dau = await brandChoDuAnMoi(mucId, dau, tl, x?.tieuDe); // brand kit tự áp cho dự án mới (công tắc trong brand)
       const l = lichSuMoi(dau);
       const c0 = dau.chuoi[0];
       if (c0) viTriCho.current = { t: c0.a, phat: false };

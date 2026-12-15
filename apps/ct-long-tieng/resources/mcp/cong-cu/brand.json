@@ -1,0 +1,17 @@
+[
+  {
+    "name": "doc_brand",
+    "description": "Đọc BRAND KIT của kênh (tệp ~/Documents/ct-studio-brand/brand.json): tên kênh, font (tieuDe/noiDung), bảng màu (chinh, phu, nhan, chu, nen — #rrggbb), logo (chữ hoặc ảnh logo/<tên>), intro ({tieuDe} = tên video, choDoc: có chèn intro cho video dọc 9:16 không), outro, lower third, kiểu phụ đề (kieu = toi-gian | tiktok-vang | youtube-trang | bai-giang | tieu-de-tren; chuDong = karaoke | tung-tu | nay-tu), mẫu dự án mặc định, tuApDuAnMoi.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  },
+  {
+    "name": "sua_brand",
+    "description": "Sửa brand kit và LƯU vào brand.json (gộp sâu, chỉ cần gửi phần đổi). Ví dụ {\"sua\": {\"mau\": {\"chinh\": \"#22d3e6\"}, \"intro\": {\"bat\": false}, \"lowerThird\": {\"phu\": \"DevOps · cuongthai.com\"}}}. datLai: true = về brand mặc định. Màu phải là #rrggbb; font lấy tên họ font từ doc_kho loai font. Không tự áp vào dự án — gọi ap_brand sau đó.",
+    "inputSchema": { "type": "object", "properties": { "sua": { "type": "object" }, "datLai": { "type": "boolean" } }, "additionalProperties": false }
+  },
+  {
+    "name": "ap_brand",
+    "description": "Áp brand kit vào dự án ĐANG MỞ (một bước ⌘Z): intro (bỏ qua ở khung 9:16 trừ khi intro.choDoc), lower third, outro cuối video, logo chữ/ảnh suốt bài, kiểu + font phụ đề, màu cho phụ đề động. Lớp brand có tên 'Brand · …'; áp lại thì thay lớp brand cũ, không chồng. Nên gọi SAU ap_mau_du_an / đặt khung, để bố cục theo đúng khung. tieuDe = chữ thay cho {tieuDe} ở intro (mặc định tên video).",
+    "inputSchema": { "type": "object", "properties": { "tieuDe": { "type": "string" } }, "additionalProperties": false }
+  }
+]

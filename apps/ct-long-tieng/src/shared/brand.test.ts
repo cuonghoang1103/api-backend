@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import { BRAND_MAC_DINH, chuanHoaBrand, lenhApBrand, suaBrand, TIEN_TO_BRAND } from './brand';
+import { duAnMoi } from './duAn';
+import { apDung } from './lenh';
+
+describe('brand kit', () => {
+  it('chuẩn hoá: rác ⇒ mặc định, sai kiểu bị bỏ, logo không thoát thư mục', () => {
+    expect(chuanHoaBrand(null)).toEqual(BRAND_MAC_DINH);
+    const b = chuanHoaBrand({ mau: { chinh: '#ABCDEF', nen: 'đỏ' }, logo: { tep: '../x.png' }, phuDe: { kieu: 'khong-co', chuDong: 'karaoke' }, mauDuAn: 'bai-giang', intro: { dai: 99 } });
+    expect(b.mau.chinh).toBe('#abcdef');
+    expect(b.mau.nen).toBe(BRAND_MAC_DINH.mau.nen);
+    expect(b.logo.tep).toBeNull();
+    expect(b.phuDe).toEqual({ kieu: BRAND_MAC_DINH.phuDe.kieu, chuDong: 'karaoke' });
+    expect(b.mauDuAn).toBe('bai-giang');
+    expect(b.intro.dai).toBe(10);
+    expect(chuanHoaBrand({ logo: { tep: 'logo/kenh.png' } }).logo.tep).toBe('logo/kenh.png');
+  });
+  it('sửa một phần gộp sâu', () => {
+    const b = suaBrand(BRAND_MAC_DINH, { intro: { bat: false }, mau: { nhan: '#ff0000' } });
+    expect(b.intro).toEqual({ ...BRAND_MAC_DINH.intro, bat: false });
+    expect(b.mau.nhan).toBe('#ff0000');
+    expect(b.mau.chinh).toBe(BRAND_MAC_DINH.mau.chinh);
+  });
+  it('áp: intro + lower third + outro + logo chữ, phát lại cho cùng kết quả, áp lại thì thay chứ không chồng', () => {
+    const d0 = duAnMoi(60);
+    const r = lenhApBrand(d0, BRAND_MAC_DINH, 60, { tieuDe: 'Git chương 1' });
+    expect(r.loi).toEqual([]);
+    const brand = r.duAn.lop.filter((l) => l.ten.startsWith(TIEN_TO_BRAND));
+    expect(brand.length).toBeGreaterThan(6);
+    expect(brand.some((l) => l.loai === 'chu' && l.noiDung === 'Git chương 1')).toBe(true);
+    expect(brand.some((l) => l.loai === 'chu' && l.noiDung === 'cuongthai.com' && l.ketThuc <= 57.01)).toBe(true);
+    // Phát lại từng lệnh trên đúng dự án gốc ⇒ đúng dự án đó (id lớp tất định).
+    let x = d0;
+    for (const l of r.lenh) { const k = apDung(x, l, 60); expect(k.loi).toBeUndefined(); x = k.duAn; }
+    expect(x.lop).toEqual(r.duAn.lop);
+    const lai = lenhApBrand(r.duAn, BRAND_MAC_DINH, 60, { tieuDe: 'Git chương 1' });
+    expect(lai.duAn.lop.filter((l) => l.ten.startsWith(TIEN_TO_BRAND))).toHaveLength(brand.length);
+  });
+  it('video ngắn: bỏ intro/outro không vừa; phụ đề động nhận màu brand; logo ảnh', () => {
+    let d = duAnMoi(4);
+    d = apDung(d, { loai: 'themChu', noiDung: 'xin chào', batDau: 0, kieu: { ten: 'Phụ đề động 1', chuDong: { kieu: 'karaoke', tu: [0], daiTu: 0.1, mauTu: ['#ffffff'], nhoe: false } } }).duAn;
+    d = apDung(d, { loai: 'suaLop', id: 'l1', thayDoi: { ten: 'Phụ đề động 1' } }).duAn;
+    const b = suaBrand(BRAND_MAC_DINH, { phuDe: { chuDong: 'karaoke' }, mau: { nhan: '#123456' } });
+    const r = lenhApBrand(d, b, 4, { logoAnh: { tep: 'abcdef1234.png', tiLe: 2 } });
+    expect(r.duAn.lop.some((l) => l.ten.includes('Intro'))).toBe(false);
+    expect(r.duAn.lop.some((l) => l.ten.includes('Outro'))).toBe(false);
+    expect(r.duAn.lop.some((l) => l.loai === 'anh' && l.ten === `${TIEN_TO_BRAND}Logo`)).toBe(true);
+    const pd = r.duAn.lop.find((l) => l.ten === 'Phụ đề động 1');
+    expect(pd?.loai === 'chu' && pd.chuDong?.mauTu).toEqual(['#123456']);
+    expect(r.duAn.phuDe.mau).toBe('#ffe14d');
+    expect(r.duAn.phuDe.bat).toBe(false);
+  });
+});

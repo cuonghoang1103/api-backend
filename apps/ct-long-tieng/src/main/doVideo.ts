@@ -17,6 +17,8 @@ export const thuMucAnhNho = () => path.join(app.getPath('userData'), 'anh-nho');
 
 let ffmpegPromise: Promise<string | null> | null = null;
 export const layFfmpeg = () => (ffmpegPromise ??= timFfmpeg());
+/** Đổi tệp ffmpeg dùng chung (hàng đợi dựng đêm bọc ffmpeg ít luồng). */
+export const datFfmpeg = (p: string): void => { ffmpegPromise = Promise.resolve(p); };
 
 // Hàng chờ đơn giản: tối đa 2 tiến trình.
 let dangChay = 0;

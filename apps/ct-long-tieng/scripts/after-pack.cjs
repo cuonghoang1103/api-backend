@@ -17,8 +17,24 @@ exports.default = async function afterPack(ctx) {
   const kt = TEN_KIEN_TRUC[ctx.arch];
   if (kt && !(nen === process.platform && kt === process.arch)) await thayFfmpeg(ctx, nen, kt);
   chepKhoLoi(ctx, nen);
+  kiemTachNguoi(ctx, nen);
   if (nen === 'darwin' && process.platform === 'darwin') kyAdHoc(ctx);
 };
+
+/**
+ * Công cụ tách người Apple Vision (`resources/bin/ctlt-tach-nguoi`, dựng bởi `scripts/dung-native.mjs`, NẰM NGOÀI git).
+ * 15/12/2026: bản 0.3.0 dựng bằng `electron-builder --dir` trực tiếp (bỏ qua `npm run dist` ⇒ không chạy dung-native) từ
+ * worktree sạch ⇒ thiếu tệp này ⇒ xoá phông / chữ sau người / bám vật / reframe theo người báo "Bản cài thiếu công cụ
+ * tách người." Chặn ngay lúc đóng gói macOS; cố ý bỏ: CTLT_CHO_PHEP_THIEU_TACH_NGUOI=1.
+ */
+function kiemTachNguoi(ctx, nen) {
+  if (nen !== 'darwin' || process.env.CTLT_CHO_PHEP_THIEU_TACH_NGUOI === '1') return;
+  const p = path.join(thuMucTaiNguyen(ctx, nen), 'app.asar.unpacked', 'resources', 'bin', 'ctlt-tach-nguoi');
+  if (!fs.existsSync(p)) {
+    throw new Error('[after-pack] ✗ thiếu resources/bin/ctlt-tach-nguoi (Apple Vision) — chạy `node scripts/dung-native.mjs` trước electron-builder (npm run dist tự làm), hoặc CTLT_CHO_PHEP_THIEU_TACH_NGUOI=1 nếu cố ý.');
+  }
+  console.log('[after-pack] ✓ có ctlt-tach-nguoi');
+}
 
 const thuMucTaiNguyen = (ctx, nen) => (nen === 'darwin'
   ? path.join(ctx.appOutDir, `${ctx.packager.appInfo.productFilename}.app`, 'Contents', 'Resources')

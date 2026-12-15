@@ -39,7 +39,7 @@ import { ghiGoiDangBai, khungThumbnail, soatBanXuat, THU_MUC_GOI } from './soatB
 import { taoDoSau } from './doSau';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
-import { coCuongMini, datApiCuongMini, hoiCuongMini, huyCuongMini } from './troLyCuongMini';
+import { datApiCuongMini, hoiCuongMini, huyCuongMini, trangThaiCuongMini } from './troLyCuongMini';
 import { datMcpNgoai, datTrinhDungMo, donMcpNgoai, khoiTaoMcpNgoai, trangThaiMcpNgoai, xuLyCongCuApp } from './mcpNgoai';
 import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
@@ -477,7 +477,7 @@ function dangKyIpc(): void {
   });
   xuLy(KENH.troLyHuy, (ph: unknown) => { if (typeof ph === 'string') { huyTroLy(ph); huyCuongMini(ph); } });
   // Bộ não CuongMini (máy chủ): cùng phiên/sự kiện với claude CLI, khác ai giữ vòng lặp (troLyCuongMini.ts).
-  xuLy(KENH.troLyMayChuCo, () => ({ co: coCuongMini() }));
+  xuLy(KENH.troLyMayChuCo, () => trangThaiCuongMini());
   xuLy(KENH.troLyMayChuHoi, (c: unknown, ph: unknown, tiep: unknown) => {
     if (typeof c !== 'string' || !c.trim()) return { ok: false, loi: 'Câu hỏi trống.' };
     if (typeof ph !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(ph)) return { ok: false, loi: 'Mã phiên không hợp lệ.' };

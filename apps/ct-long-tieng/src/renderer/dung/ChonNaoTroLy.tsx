@@ -1,6 +1,7 @@
 /**
  * "Bộ não" của Trợ lý AI: Claude Code trên máy (`claude -p`, tài khoản Claude của người dùng) | CuongMini (máy chủ
- * cuongthai.com, mã kết nối của app). Máy không có claude CLI ⇒ tự chọn CuongMini. App không cầm khoá LLM nào.
+ * cuongthai.com, mã kết nối của app). Chưa chọn ⇒ CuongMini nếu máy chủ có trợ lý và đang bật (rẻ, không cần cài gì),
+ * không thì Claude Code. Người dùng chọn rồi thì theo lựa chọn đó (trừ khi nó không dùng được). App không cầm khoá LLM nào.
  */
 import { useEffect, useState } from 'react';
 
@@ -13,6 +14,8 @@ export interface TrangThaiNao {
   dung: NaoTroLy;
   coClaude: boolean | null;
   coMayChu: boolean | null;
+  /** Lý do CuongMini không dùng được (máy chủ chưa có / admin tắt). */
+  cauMayChu?: string;
   chon(n: NaoTroLy): void;
 }
 
@@ -23,13 +26,16 @@ export function useNaoTroLy(coClaude: boolean | null): TrangThaiNao {
     return x === 'claude' || x === 'cuongmini' ? x : null;
   });
   const [coMayChu, datCoMayChu] = useState<boolean | null>(null);
-  useEffect(() => { void window.ctlt.troLyMayChuCo().then((r) => datCoMayChu(r.co), () => datCoMayChu(false)); }, []);
-  // Người dùng chọn gì thì theo, trừ khi cái đó không có mà cái kia có. Chưa chọn ⇒ Claude Code nếu có, không thì CuongMini.
-  let dung: NaoTroLy = muon ?? (coClaude === false ? 'cuongmini' : 'claude');
+  const [cauMayChu, datCauMayChu] = useState<string | undefined>();
+  useEffect(() => {
+    void window.ctlt.troLyMayChuCo().then((r) => { datCoMayChu(r.co); datCauMayChu(r.cau); }, () => datCoMayChu(false));
+  }, []);
+  // Người dùng chọn gì thì theo, trừ khi cái đó không có mà cái kia có. Chưa chọn ⇒ CuongMini nếu máy chủ có, không thì Claude Code.
+  let dung: NaoTroLy = muon ?? (coMayChu === true || coClaude === false ? 'cuongmini' : 'claude');
   if (dung === 'claude' && coClaude === false && coMayChu) dung = 'cuongmini';
   if (dung === 'cuongmini' && coMayChu === false && coClaude) dung = 'claude';
   return {
-    dung, coClaude, coMayChu,
+    dung, coClaude, coMayChu, ...(cauMayChu ? { cauMayChu } : {}),
     chon: (n) => { datMuon(n); localStorage.setItem(KHOA, n); },
   };
 }
@@ -44,7 +50,7 @@ export function ChonNaoTroLy({ nao, khoa }: { nao: TrangThaiNao; khoa?: boolean 
       {muc.map((m) => (
         <button
           key={m.id} aria-pressed={nao.dung === m.id} disabled={khoa || m.co === false}
-          title={m.co === false ? (m.id === 'claude' ? 'Máy này chưa cài Claude Code' : 'Chưa dán mã kết nối máy chủ (Cài đặt)') : m.goiY}
+          title={m.co === false ? (m.id === 'claude' ? 'Máy này chưa cài Claude Code' : nao.cauMayChu ?? 'Chưa dán mã kết nối máy chủ (Cài đặt)') : m.goiY}
           onClick={() => nao.chon(m.id)}
         >{m.ten}</button>
       ))}

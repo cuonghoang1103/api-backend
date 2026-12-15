@@ -246,7 +246,15 @@ export async function moMayChuGia(thuMucDuLieu: string, ffmpeg: string | null): 
       let body: Record<string, unknown> = {};
       try { body = than ? (JSON.parse(than) as Record<string, unknown>) : {}; } catch { return gui(400, 'JSON hỏng'); }
 
-      if (duong === '/tro-ly/turn' && req.method === 'POST') return xuLyTroLyGia(body, res);
+      if (duong === '/tro-ly/turn' && req.method === 'POST') {
+        if (process.env.CTLT_MOCK_TRO_LY_TAT === '1') return gui(503, 'Trợ lý CuongMini đang tắt — chọn bộ não Claude Code (hoặc Cài đặt › Kết nối Claude Code).');
+        return xuLyTroLyGia(body, res);
+      }
+      if (duong === '/tro-ly/trang-thai' && req.method === 'GET') {
+        if (process.env.CTLT_MOCK_TRO_LY_TAT === '404') return gui(404, 'Không có tuyến');
+        const tat = process.env.CTLT_MOCK_TRO_LY_TAT === '1';
+        return gui(200, tat ? { bat: false, cau: 'Trợ lý CuongMini đang tắt — chọn bộ não Claude Code (hoặc Cài đặt › Kết nối Claude Code).' } : { bat: true });
+      }
 
       if (duong === '/jobs' && req.method === 'GET') return gui(200, ds.map(hien));
       if (duong === '/nhac' && req.method === 'GET') {

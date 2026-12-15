@@ -96,6 +96,20 @@ export class ApiLongTieng {
   }
 
   /**
+   * Máy chủ có Trợ lý CuongMini không và đang bật không (`GET /tro-ly/trang-thai`). 404 ⇒ máy chủ chưa có tuyến
+   * (chưa deploy) ⇒ `coTuyen: false`. Lỗi khác (mất mạng…) ⇒ ném để nơi gọi giữ trạng thái cũ.
+   */
+  async troLyTrangThai(): Promise<{ coTuyen: boolean; bat: boolean; cau?: string }> {
+    try {
+      const d = boc(await this.goi('GET', '/tro-ly/trang-thai')) as { bat?: unknown; cau?: unknown } | null;
+      return { coTuyen: true, bat: d?.bat !== false, ...(typeof d?.cau === 'string' ? { cau: d.cau } : {}) };
+    } catch (e) {
+      if (e instanceof LoiApi && e.maHttp === 404) return { coTuyen: false, bat: false };
+      throw e;
+    }
+  }
+
+  /**
    * Trợ lý CuongMini: MỘT lượt `POST /tro-ly/turn`, trả luồng SSE. Không hết giờ cứng (một lượt model + tool có thể
    * vài chục giây; máy chủ gửi nhịp tim) — huỷ bằng `signal`. Lỗi trước SSE ⇒ `LoiLuot` kèm mã + dữ liệu máy chủ.
    */
@@ -118,7 +132,7 @@ export class ApiLongTieng {
       let json: unknown = null;
       try { json = chu ? JSON.parse(chu) : null; } catch { /* không phải JSON */ }
       const o = (json && typeof json === 'object' ? json : {}) as { code?: unknown; data?: unknown };
-      throw new LoiLuot(res.status === 404 ? 'Máy chủ chưa có Trợ lý CuongMini (chưa cập nhật).' : thongDiepLoi(json, res.status), typeof o.code === 'string' ? o.code : `HTTP_${res.status}`, o.data);
+      throw new LoiLuot(res.status === 404 ? 'Máy chủ chưa có Trợ lý CuongMini (chưa cập nhật) — chọn bộ não Claude Code.' : thongDiepLoi(json, res.status), typeof o.code === 'string' ? o.code : `HTTP_${res.status}`, o.data);
     }
     return res.body;
   }

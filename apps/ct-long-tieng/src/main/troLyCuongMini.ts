@@ -21,6 +21,24 @@ export function datApiCuongMini(a: ApiLongTieng): void { api = a; }
 /** Có dùng được bộ não máy chủ không (đã dán mã kết nối). */
 export function coCuongMini(): boolean { return !!api?.coMa; }
 
+/**
+ * Bộ não CuongMini dùng được không: có mã kết nối + máy chủ có tuyến + admin chưa tắt. Nhớ 60 s; lỗi mạng ⇒ giữ kết
+ * quả cũ (lần đầu: coi như có nếu đã có mã — lỗi thật sẽ hiện ở câu hỏi).
+ */
+let nhoTrangThai: { luc: number; v: { co: boolean; cau?: string } } | null = null;
+export async function trangThaiCuongMini(): Promise<{ co: boolean; cau?: string }> {
+  if (!api?.coMa) return { co: false };
+  if (nhoTrangThai && Date.now() - nhoTrangThai.luc < 60_000) return nhoTrangThai.v;
+  try {
+    const t = await api.troLyTrangThai();
+    const v = !t.coTuyen ? { co: false, cau: 'Máy chủ chưa có Trợ lý CuongMini (chưa cập nhật).' } : t.bat ? { co: true } : { co: false, ...(t.cau ? { cau: t.cau } : {}) };
+    nhoTrangThai = { luc: Date.now(), v };
+    return v;
+  } catch {
+    return nhoTrangThai?.v ?? { co: true };
+  }
+}
+
 // ── Khách MCP tới tro-ly-mcp.cjs (một tiến trình, sống tới khi app thoát) ──
 
 class KhachMcp {

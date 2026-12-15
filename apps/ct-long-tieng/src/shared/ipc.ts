@@ -378,8 +378,11 @@ export interface CtltApi {
   troLyCo(): Promise<{ co: boolean; viTri: string | null }>;
   troLyHoi(cau: string, phien: string, tiep: boolean, model?: string): Promise<{ ok: boolean; loi?: string; chuaCo?: boolean; phien?: string }>;
   troLyHuy(phien: string): Promise<void>;
-  /** Bộ não CuongMini (máy chủ) dùng được không — cần mã kết nối đã lưu. App không bao giờ cầm khoá LLM. */
-  troLyMayChuCo(): Promise<{ co: boolean }>;
+  /**
+   * Bộ não CuongMini (máy chủ) dùng được không — cần mã kết nối đã lưu + máy chủ có tuyến + admin chưa tắt. `cau` = lý do
+   * khi không dùng được (hiện ở ô chọn). App không bao giờ cầm khoá LLM.
+   */
+  troLyMayChuCo(): Promise<{ co: boolean; cau?: string }>;
   /** Một câu hỏi qua CuongMini: sự kiện về `onTroLySuKien` (cùng hình stream-json), huỷ bằng `troLyHuy(phien)`. */
   troLyMayChuHoi(cau: string, phien: string, tiep: boolean): Promise<{ ok: boolean; loi?: string; phien?: string }>;
   onTroLySuKien(cb: (su: unknown) => void): () => void;

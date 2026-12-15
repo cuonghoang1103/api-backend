@@ -2930,3 +2930,11 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `ui04.css` trả lại kích thước cho `.ui04-ong i` (left/right 0, width auto, opacity 1), `overflow:visible` cho dải kênh, `output{display:block}`; tên rãnh `> span:not(.ui04-dai-ranh)` mới flex:1. Hook: quét gitleaks cấu hình mặc định từng tệp rồi `commit --no-verify` (nhánh ui-04).
 - **Ảnh hưởng:** chỉ bản dựng thử nhánh ui-04 (chưa phát hành); không đụng 0.3.1.
 - **Bài học:** gắn phần tử mới vào vùng cũ thì soát bộ chọn theo TÊN THẺ (`… i`, `… span`) của vùng đó trước — chúng bắt cả con mới; đo `offsetWidth` từng con thay vì nhìn ảnh. Hook báo lộ trên tệp hiển nhiên sạch ⇒ nghi cấu hình thiếu, kiểm bằng gitleaks mặc định chứ đừng tắt mù.
+
+### 16/12/2026 — CT Lồng Tiếng (UI 0.4, gộp nhánh): cửa sổ hẹp ~1180 px ⇒ khung xem đè lên tab "Thuộc tính"
+- **Triệu chứng:** ảnh gộp ui-04-gop ở cửa sổ 1180×800: hàng đầu khung xem ("Nguồn 1280 × 720") vẽ đè lên tab cột phải, chỉ còn đọc được "…c tính"; ở 1600 px (ảnh của agent KHUNG) không thấy.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/ui04.css` — `.xem-truoc` là grid một cột kích thước `auto` nên rộng theo nội dung dài nhất (`.thanh-xem` 628 px) trong khi ô cha chỉ 578 px; con tràn ra ngoài, `.dau-xem` có nền nên che cột phải.
+- **Cách sửa:** `.xem-truoc { grid-template-columns: minmax(0,1fr); min-width:0; overflow:hidden }`, `.thanh-xem`/`.dau-xem` co được, chữ phụ có dấu … (nút + timecode không co). Đo lại: `.dau-xem`/`.san-khau`/`.thanh-xem` đều 289–867 khớp ô.
+- **Ảnh hưởng:** chỉ khi bật giao diện 0.4 ở cửa sổ hẹp (MacBook 13" không phóng to); 0.3.1 tràn nhẹ 20 px ở hàng nút nhưng không có nền đè nên không thấy.
+- **Bài học:** ảnh chụp ở MỘT cỡ cửa sổ không chứng minh bố cục đúng — chụp thêm ở cỡ hẹp nhất hay dùng; con của grid cần `minmax(0,1fr)`/`min-width:0` mới co theo ô.
+

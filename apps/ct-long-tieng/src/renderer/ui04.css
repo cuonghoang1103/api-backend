@@ -52,7 +52,12 @@ html.ui-04 .ui04-dau-vung b { font-size: var(--co-12); font-weight: 600; color: 
 html.ui-04 .cong-cu .noi-cc .ui04-dau-vung + h3 { padding-top: 10px; }
 
 /* Khung xem: hàng đầu 28px (nhãn + khung ra + nguồn), sân khấu tối hơn */
-html.ui-04 .xem-truoc { grid-template-rows: 28px minmax(0, 1fr) auto; background: var(--san-khau); }
+html.ui-04 .xem-truoc { grid-template-columns: minmax(0, 1fr); grid-template-rows: 28px minmax(0, 1fr) auto; background: var(--san-khau); min-width: 0; overflow: hidden; }
+/* Cửa sổ hẹp (≈1180 px): hàng nút xem không được đẩy khung xem đè lên cột Thuộc tính — chữ phụ co lại có dấu … */
+html.ui-04 .thanh-xem, html.ui-04 .dau-xem { min-width: 0; overflow: hidden; }
+html.ui-04 .thanh-xem > * { flex-shrink: 1; min-width: 0; }
+html.ui-04 .thanh-xem > .nut, html.ui-04 .thanh-xem .tg { flex-shrink: 0; }
+html.ui-04 .dau-xem .phu { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 html.ui-04 .dau-xem {
   display: flex; align-items: center; gap: var(--k2); padding: 0 var(--k2) 0 var(--k3); background: var(--mat); border-bottom: 1px solid var(--vien-nhat);
   font-size: var(--co-11); color: var(--chu-phu); min-width: 0;

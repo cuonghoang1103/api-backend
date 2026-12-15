@@ -139,11 +139,28 @@ const CONG_CU = [
   },
 ];
 
+// Công cụ bổ sung theo nhóm (đợt G+): resources/mcp/cong-cu/*.json — mỗi tệp một mảng {name, description, inputSchema, hetGioMs?}.
+const HET_GIO_THEM = {};
+try {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const thuMuc = path.join(__dirname, 'cong-cu');
+  for (const f of fs.readdirSync(thuMuc).filter((x) => x.endsWith('.json')).sort()) {
+    try {
+      for (const c of JSON.parse(fs.readFileSync(path.join(thuMuc, f), 'utf8'))) {
+        if (!c || typeof c.name !== 'string' || CONG_CU.some((x) => x.name === c.name)) continue;
+        if (typeof c.hetGioMs === 'number') HET_GIO_THEM[c.name] = c.hetGioMs;
+        CONG_CU.push({ name: c.name, description: String(c.description || ''), inputSchema: c.inputSchema || { type: 'object', properties: {} } });
+      }
+    } catch (e) { process.stderr.write(`[ctlt-mcp] bỏ qua ${f}: ${e.message}\n`); }
+  }
+} catch { /* chưa có thư mục */ }
+
 /** Công cụ chạy lâu (dò người, tự dựng…) ⇒ chờ lâu hơn. */
 const LAU = { reframe_theo_nguoi: 600000, tu_dung: 1800000, bam_vat: 300000, bat_nhip: 180000, xoa_phong: 60000, cat_khoang_lang: 300000, cat_tu_dem: 300000, phu_de_dong: 60000, sua_phu_de: 30000, ap_mau_du_an: 900000, tao_do_sau: 300000 };
 
 function goiApp(ten, thamSo) {
-  const hetGio = LAU[ten] || 60000;
+  const hetGio = LAU[ten] || HET_GIO_THEM[ten] || 60000;
   return new Promise((resolve) => {
     if (!CAU) { resolve({ loi: 'Thiếu cầu nối tới app.' }); return; }
     const u = new URL('/goi', CAU);

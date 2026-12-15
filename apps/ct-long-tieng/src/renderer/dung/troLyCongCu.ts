@@ -15,6 +15,7 @@ import { PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
 import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimeline, type KieuChuDongPD, type Tu } from '../../shared/phuDeDong';
 import { dichLenh, docMauDuAnKho, thayThamChieu, docPresetMotion, MAU_DU_AN, type MaMauDuAn, type MauDuAn } from '../../shared/mauDuAn';
 import { urlKho } from './KhoLuoi';
+import { CONG_CU_THEM } from './congCu';
 import { vietSrt } from '../../shared/duAn';
 import type { ThucHien } from './TrinhDung';
 
@@ -291,6 +292,7 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       return { ketQua: { thuMuc: r.thuMuc, tep: r.tep.map((x) => ({ ten: x.ten, kieu: x.kieu })), ghiChu: `dung-video tạo bản dựng xong riêng (không sửa timeline này).${nhap}` } };
     }
     default:
+      if (Object.prototype.hasOwnProperty.call(CONG_CU_THEM, ten)) return CONG_CU_THEM[ten](o, n);
       return { loi: `Không có công cụ ${ten}.` };
   }
 }

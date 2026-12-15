@@ -1,0 +1,12 @@
+/**
+ * Sổ đăng ký công cụ Trợ lý MỞ RỘNG (đợt G trở đi): mỗi nhóm tính năng một tệp riêng trong thư mục này, xuất
+ * `Record<tên, xuLy>`; gộp ở đây. `xuLyCongCuTroLy` (troLyCongCu.ts) tra sổ này trước khi báo "không có công cụ".
+ * Schema MCP tương ứng: `resources/mcp/cong-cu/<nhóm>.json` (mảng {name, description, inputSchema, hetGioMs?}) —
+ * tro-ly-mcp.cjs tự nạp. Nhiều agent làm song song ⇒ mỗi agent chỉ sửa tệp của nhóm mình + MỘT dòng ở đây.
+ */
+import type { NguCanhTroLy } from '../troLyCongCu';
+
+export type XuLyCongCu = (o: Record<string, unknown>, n: NguCanhTroLy) => Promise<{ ketQua?: unknown; loi?: string }>;
+
+export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
+};

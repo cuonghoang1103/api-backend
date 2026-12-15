@@ -2613,3 +2613,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** mọi con trực tiếp của `.thuoc-tinh` trong HopVai mang class `rong` (`grid-column: 1 / -1`, đúng cách HopMulticam làm) — commit sửa J2 hộp Vai.
 - **Ảnh hưởng:** chỉ bản dựng thử J2 (commit a52671681, chưa phát hành).
 - **Bài học:** dùng lại class bố cục sẵn có thì đọc CSS của nó trước (lưới hay flex); `tsc`/build xanh không bắt được lỗi bố cục — phải chụp ảnh thật.
+
+### 15/12/2026 — CT Lồng Tiếng (N): commit đầu của lịch đăng bài làm đỏ `typecheck` của HEAD
+- **Triệu chứng:** agent điều phối báo HEAD (0511359e3) không qua `npm run typecheck`: `GIO_VANG` thiếu khoá `cuongthai` cho `Record<NenTang, …>`.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/dangBai.ts` thêm `cuongthai` vào `NenTang` (N6) mà quên bảng giờ vàng; tôi chỉ chạy vitest (không kiểu chặt) trước khi commit.
+- **Cách sửa:** thêm `cuongthai: ['20:00']` + trường `ghiChu` — commit fe4c1bc60.
+- **Ảnh hưởng:** HEAD đỏ typecheck vài phút, không lên bản phát hành nào.
+- **Bài học:** đổi kiểu hợp (union) ⇒ chạy `npm run typecheck` trước commit, kể cả khi test xanh; kiểm trên ảnh chụp index (git checkout-index) khi cây làm việc có tệp của agent khác.
+
+### 15/12/2026 — CT Lồng Tiếng (N): bài đã duyệt KHÔNG bao giờ được tải lên — bộ hẹn giờ kẹt vĩnh viễn
+- **Triệu chứng:** chạy bản đóng gói (mock): bấm Duyệt thật xong, YouTube/Facebook đứng "Đã duyệt" mãi; thử lại trả ok nhưng không gì chạy; log không có lỗi.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/dangBai/hangDoi.ts › chay()` viết `this.dangChay = (async () => { … finally { this.dangChay = null } })()` — lượt KHÔNG có việc chạy hết đồng bộ (không gặp `await`), `finally` xoá cờ TRƯỚC khi phép gán đặt lại cờ = một promise đã xong ⇒ mọi lượt sau trả promise đó, không chạy nữa. Thêm: hai lần `luu()` chồng nhau cùng tệp `.tam` ⇒ `rename` ENOENT (thử lại báo lỗi).
+- **Cách sửa:** `await Promise.resolve()` đầu lượt + cờ theo mốc thời gian + lưới 30 phút; `luu()` tuần tự với tên tạm riêng; `fetch` trần 10 phút; hẹn giờ không `unref` — commit sửa N (kèm test hồi quy "lượt rỗng không khoá lượt sau", test cũ fail đúng chỗ).
+- **Ảnh hưởng:** chỉ bản thử N chưa phát hành; nếu lọt ra thì mọi lịch đăng chết câm sau lượt hẹn giờ rỗng đầu tiên.
+- **Bài học:** đừng gán cờ "đang chạy" bằng kết quả của chính async IIFE có `finally` xoá cờ — async chạy đồng bộ tới `await` đầu tiên; test đơn vị gọi `chay()` khi CÓ việc nên không bắt được, phải chạy thật trên bản đóng gói (đã bắt bằng breakpoint qua SIGUSR1 + inspector).

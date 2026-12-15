@@ -39,10 +39,13 @@ export interface PhieuDuyet { ma: string; het: number; bam: Record<string, strin
 /** Băm cả bài (mọi nền tảng) — so phiếu duyệt với hiện tại. */
 const bamCaBai = (b: BaiDang): string => NEN_TANG.map((nt) => bamNenTang(b, nt)).join('.');
 
+const PHUT_MS = 60_000;
+
 export class HangDang {
   private ds: BaiDang[] = [];
   private phieu = new Map<string, PhieuDuyet>();
   private dangChay: Promise<void> | null = null;
+  private dangChayTu = 0;
   private now: () => number;
 
   constructor(private readonly pt: PhuThuocHang) {
@@ -51,11 +54,19 @@ export class HangDang {
   }
 
   private tep(): string { return path.join(this.pt.thuMuc, 'hang.json'); }
-  private async luu(): Promise<void> {
-    await fsp.mkdir(this.pt.thuMuc, { recursive: true });
-    await fsp.writeFile(`${this.tep()}.tam`, JSON.stringify(this.ds, null, 1));
-    await fsp.rename(`${this.tep()}.tam`, this.tep());
-    this.pt.baoDoi?.();
+  private chuoiLuu: Promise<void> = Promise.resolve();
+  private soLuu = 0;
+  /** Ghi tuần tự (một chuỗi) + tên tạm riêng từng lần: hai lần ghi chồng nhau từng làm `rename` ném ENOENT. */
+  private luu(): Promise<void> {
+    const viec = this.chuoiLuu.then(async () => {
+      await fsp.mkdir(this.pt.thuMuc, { recursive: true });
+      const tam = `${this.tep()}.${process.pid}.${++this.soLuu}.tam`;
+      await fsp.writeFile(tam, JSON.stringify(this.ds, null, 1));
+      await fsp.rename(tam, this.tep());
+      this.pt.baoDoi?.();
+    });
+    this.chuoiLuu = viec.catch(() => undefined);
+    return viec;
   }
 
   danhSach(): BaiDang[] { return this.ds.map((b) => structuredClone(b)); }
@@ -212,8 +223,13 @@ export class HangDang {
 
   /** Một lượt hẹn giờ: đánh dấu bài đã-lên-lịch tới giờ là đã đăng; đăng các nền tảng đến lượt — TUẦN TỰ. */
   chay(): Promise<void> {
-    if (this.dangChay) return this.dangChay;
-    this.dangChay = (async () => {
+    // Lưới an toàn: một lượt treo quá 30 phút (mạng treo…) không được khoá hẹn giờ mãi mãi.
+    if (this.dangChay && this.now() - this.dangChayTu < 30 * PHUT_MS) return this.dangChay;
+    if (this.dangChay) this.pt.ghiLog?.('Lượt hẹn giờ trước treo quá 30 phút — mở lượt mới.');
+    const tu = this.now();
+    this.dangChayTu = tu;
+    const luot = (async () => {
+      await Promise.resolve();
       try {
         let doi = false;
         for (const b of this.ds) for (const nt of NEN_TANG) {
@@ -225,11 +241,12 @@ export class HangDang {
           const now = this.now();
           const viec = this.ds.flatMap((b) => NEN_TANG.filter((nt) => denLuot(b, nt, now)).map((nt) => ({ id: b.id, nt })))[0];
           if (!viec) break;
-          await this.dangMot(viec.id, viec.nt);
+          try { await this.dangMot(viec.id, viec.nt); } catch (e) { this.pt.ghiLog?.(`Lượt hẹn giờ dừng ở ${viec.nt} bài ${viec.id}: ${(e as Error).message.slice(0, 300)}`); break; }
         }
-      } finally { this.dangChay = null; }
+      } finally { if (this.dangChayTu === tu) this.dangChay = null; }
     })();
-    return this.dangChay;
+    this.dangChay = luot;
+    return luot;
   }
 
   /** Còn việc nào chờ máy đăng (để tiến trình nền launchd biết có cần chạy). */

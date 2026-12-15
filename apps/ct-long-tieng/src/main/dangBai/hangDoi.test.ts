@@ -134,6 +134,10 @@ describe('MCP hang_dang_bai: không có đường duyệt / đăng', () => {
     ];
     const r = await xuLyMcpDangBai({ hanhDong: 'them', tim: 'docker', gioiHan: 2 }, { hang: h, dsBanXuat: async () => ds });
     expect((r.ketQua as { daThem: Array<{ tep: string }> }).daThem.map((x) => x.tep)).toEqual(['d.mp4', 'b.mp4']);
+    // Cả cụm khớp nguyên văn ⇒ chỉ những mục đó (không kéo theo mọi tên có chữ "n").
+    const ds2 = [{ mucId: 'N thử Clip', tieuDe: 'N thử Clip', tep: 'n.mp4', luc: T0 }, { mucId: 'Thử nói', tieuDe: 'Thử nói', tep: 'x.mp4', luc: T0 + 5 }];
+    const r2 = await xuLyMcpDangBai({ hanhDong: 'them', tim: 'N thử' }, { hang: taoHang(), dsBanXuat: async () => ds2 });
+    expect((r2.ketQua as { daThem: Array<{ tep: string }> }).daThem.map((x) => x.tep)).toEqual(['n.mp4']);
     const id = h.danhSach()[0].id;
     const s = await xuLyMcpDangBai({ hanhDong: 'sua', id, nenTang: { youtube: { tieuDe: 'Docker Compose' } } }, { hang: h, dsBanXuat: async () => ds });
     expect(s.loi).toBeUndefined();
@@ -164,5 +168,18 @@ describe('không lộ token', () => {
     await h.chay();
     const tho = fs.readFileSync(path.join(thu, 'hang.json'), 'utf8');
     expect(tho).not.toContain('ya29.LOT');
+  });
+});
+
+describe('hẹn giờ', () => {
+  it('lượt chạy KHÔNG có việc không khoá các lượt sau (lỗi thật 15/12: dangChay kẹt ở một promise đã xong)', async () => {
+    const h = taoHang();
+    await h.chay(); // hàng rỗng — trước đây finally chạy đồng bộ rồi mới gán dangChay ⇒ kẹt vĩnh viễn
+    await h.chay();
+    const id = await baiDayDu(h);
+    const p = h.moPhieu([id]);
+    await h.duyet(p.ma, [id], true);
+    await h.chay();
+    expect(goi.map((v) => v.nt).sort()).toEqual(['facebook', 'youtube']);
   });
 });

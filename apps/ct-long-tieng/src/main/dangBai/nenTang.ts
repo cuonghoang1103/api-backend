@@ -47,7 +47,8 @@ const giayRetry = (r: Response): number => { const v = Number(r.headers.get('ret
 /** Gọi HTTP, phân loại lỗi: 429 / 5xx / mạng = tạm (lùi), 4xx khác = hỏng (cần người xem). */
 async function goi(url: string, init: RequestInit, tenNt: string): Promise<Response> {
   let r: Response;
-  try { r = await fetch(url, { ...init, redirect: 'manual' }); } catch (e) { throw new LoiNenTang(`${tenNt}: không kết nối được (${(e as Error).message})`, true); }
+  // Trần 10 phút mỗi yêu cầu (khúc tải lên ≤ 10 MB): mạng treo thì thành lỗi tạm, lượt sau thử lại — không treo hàng đợi.
+  try { r = await fetch(url, { signal: AbortSignal.timeout(10 * 60_000), ...init, redirect: 'manual' }); } catch (e) { throw new LoiNenTang(`${tenNt}: không kết nối được (${(e as Error).message})`, true); }
   if (r.ok || r.status === 308 || r.status === 302) return r;
   const chu = (await r.text().catch(() => '')).slice(0, 600);
   if (r.status === 429) throw new LoiNenTang(`${tenNt}: quá hạn mức gọi (429) — app tự lùi rồi thử lại.`, true, giayRetry(r) || 60_000);

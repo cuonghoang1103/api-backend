@@ -7,7 +7,13 @@ import { NEN_TANG, TEN_NEN_TANG, TEN_TRANG_THAI, canMayBat, trangThaiBai, type N
 import type { HangDang } from './hangDoi';
 
 export interface BanXuatThuVien { mucId: string; tieuDe: string; tep: string; luc: number; rong?: number | null; cao?: number | null; thoiLuong?: number | null }
-export interface PhuThuocMcp { hang: HangDang; dsBanXuat: () => Promise<BanXuatThuVien[]>; now?: () => number }
+export interface PhuThuocMcp {
+  hang: HangDang;
+  dsBanXuat: () => Promise<BanXuatThuVien[]>;
+  now?: () => number;
+  /** Thêm có đo kích thước / thời lượng (app thật); thiếu ⇒ `hang.them` với số đo từ thư viện. */
+  them?: (ds: Array<{ mucId: string; tep: string; ten: string }>) => ReturnType<HangDang['them']>;
+}
 
 export const HANH_DONG_MCP = ['xem', 'them', 'sua'] as const;
 const CAM = /duyet|duyệt|approve|dang|đăng|publish|post/i;
@@ -48,7 +54,11 @@ export async function xuLyMcpDangBai(thamSo: unknown, pt: PhuThuocMcp): Promise<
     if (muc.length) ds = ds.filter((x) => muc.includes(x.mucId) || muc.includes(`${x.mucId}/${x.tep}`));
     if (typeof o.tim === 'string' && o.tim.trim()) {
       const tu = boDau(o.tim).split(/\s+/).filter(Boolean);
-      ds = ds.filter((x) => { const s = boDau(`${x.tieuDe} ${x.mucId} ${x.tep}`); return tu.every((t) => s.includes(t)); });
+      const chu = (x: BanXuatThuVien) => boDau(`${x.tieuDe} ${x.mucId} ${x.tep}`);
+      // Cả cụm khớp nguyên văn thì chỉ lấy những mục đó ("N thử" không kéo theo mọi tên có chữ n); không thì mọi từ đều phải có.
+      const cum = tu.join(' ');
+      const nguyenCum = ds.filter((x) => chu(x).includes(cum));
+      ds = nguyenCum.length ? nguyenCum : ds.filter((x) => { const s = chu(x); return tu.every((t) => s.includes(t)); });
     }
     // Mặc định một bản xuất (mới nhất) mỗi mục; tatCaBan ⇒ mọi bản xuất (vd. bản TikTok + bản YouTube).
     ds.sort((a, b) => b.luc - a.luc);
@@ -57,7 +67,9 @@ export async function xuLyMcpDangBai(thamSo: unknown, pt: PhuThuocMcp): Promise<
     const gioiHan = typeof o.gioiHan === 'number' && o.gioiHan > 0 ? Math.min(50, Math.floor(o.gioiHan)) : 10;
     ds = ds.slice(0, gioiHan);
     if (!ds.length) return { loi: 'Không tìm thấy bản xuất nào khớp (cần video đã XUẤT trong thư viện). Thử bỏ bớt "tim" hoặc tăng "trongNgay".' };
-    const r = await pt.hang.them(ds.map((x) => ({ mucId: x.mucId, tep: x.tep, ten: x.tieuDe, rong: x.rong, cao: x.cao, thoiLuong: x.thoiLuong })));
+    const r = pt.them
+      ? await pt.them(ds.map((x) => ({ mucId: x.mucId, tep: x.tep, ten: x.tieuDe })))
+      : await pt.hang.them(ds.map((x) => ({ mucId: x.mucId, tep: x.tep, ten: x.tieuDe, rong: x.rong, cao: x.cao, thoiLuong: x.thoiLuong })));
     return { ketQua: { daThem: r.them.map((b) => ({ id: b.id, ten: b.tenHienThi, tep: b.tep })), boQuaTrung: r.trung, nhac: 'Đã vào hàng ở trạng thái CHỜ DUYỆT. Viết nháp bằng hanhDong "sua", rồi nhắc người dùng duyệt trong app.' } };
   }
 

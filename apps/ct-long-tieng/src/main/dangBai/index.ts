@@ -22,6 +22,7 @@ import { docDacTinh } from '../../shared/lenhXuat';
 import { docBrand } from '../brand';
 import { layFfmpeg } from '../doVideo';
 import { docPhuDe, duongDanMuc, quetThuVien } from '../thuVien';
+import { laBanXuat } from '../../shared/thuVien';
 import { timClaude } from '../troLy';
 import { KhoBiMat, NHOM_BI_MAT } from './biMat';
 import { HangDang } from './hangDoi';
@@ -137,15 +138,19 @@ async function dsBanXuat(): Promise<BanXuatThuVien[]> {
   return ra;
 }
 
-async function themVao(ds: Array<{ mucId: string; tep: string; ten?: string }>): Promise<{ ok: boolean; loi?: string; them?: number; trung?: number }> {
+async function themDo(ds: Array<{ mucId: string; tep: string; ten?: string }>): ReturnType<HangDang['them']> {
   const vao: Parameters<HangDang['them']>[0] = [];
   for (const x of ds.slice(0, 100)) {
     const t = await tepCua(x.mucId, x.tep);
     if (!t) continue;
     vao.push({ mucId: x.mucId, tep: x.tep, ten: x.ten ?? `${x.mucId.replace(/^\d{4}-\d{2}-\d{2}\s+/, '')} · ${x.tep.replace(/\.mp4$/i, '')}`, ...(await doTep(t.p)) });
   }
-  if (!vao.length) return { ok: false, loi: 'Không có bản xuất .mp4 hợp lệ trong thư viện.' };
-  const r = await hang.them(vao);
+  return hang.them(vao);
+}
+
+async function themVao(ds: Array<{ mucId: string; tep: string; ten?: string }>): Promise<{ ok: boolean; loi?: string; them?: number; trung?: number }> {
+  const r = await themDo(ds);
+  if (!r.them.length && !r.trung) return { ok: false, loi: 'Không có bản xuất .mp4 hợp lệ trong thư viện.' };
   return { ok: true, them: r.them.length, trung: r.trung };
 }
 
@@ -167,7 +172,7 @@ async function themTep(dsP: unknown): Promise<{ ok: boolean; loi?: string; them?
       // Kéo cả thư mục: một mục thư viện (các bản xuất trong đó) hoặc thư mục gốc chứa nhiều mục (một cấp).
       for (const e of await fsp.readdir(p, { withFileTypes: true })) {
         if (e.isFile()) await xet(path.join(p, e.name));
-        else if (e.isDirectory() && !e.name.startsWith('.')) for (const f of await fsp.readdir(path.join(p, e.name)).catch(() => [] as string[])) if (/\s\[[^\]]+\]\.mp4$/i.test(f)) await xet(path.join(p, e.name, f));
+        else if (e.isDirectory() && !e.name.startsWith('.')) for (const f of await fsp.readdir(path.join(p, e.name)).catch(() => [] as string[])) if (laBanXuat(f)) await xet(path.join(p, e.name, f));
       }
     } else await xet(p);
   }
@@ -373,16 +378,17 @@ export function dangKyIpcDangBai(xuLy: XuLy, ipcMain: IpcMain): void {
   });
   xuLy(K.ngat, async (nhom: unknown) => { if (laNhom(nhom)) await kho.ngat(nhom); baoDoi(); return { ok: true }; });
   xuLy(K.launchd, (bat: unknown) => datLaunchd(bat === true));
-  xuLy(K.mcp, (o: unknown) => xuLyMcpDangBai(o, { hang, dsBanXuat }));
+  xuLy(K.mcp, (o: unknown) => xuLyMcpDangBai(o, { hang, dsBanXuat, them: themDo }));
   // Hẹn giờ: mỗi 30 s khi app mở.
-  setInterval(() => { void hang.chay(); }, 30_000).unref();
-  setTimeout(() => { void hang.chay(); }, 5000).unref();
+  const luot = () => { hang.chay().catch((e: Error) => ghiLog(`Lượt hẹn giờ lỗi: ${e.message.slice(0, 300)}`)); };
+  setInterval(luot, 30_000);
+  setTimeout(luot, 5000);
 }
 
 /** Công cụ cấp app cho Claude Code ngoài app (không cần trình dựng). */
 export async function xuLyCongCuDangBaiApp(ten: string, o: unknown): Promise<{ ketQua?: unknown; loi?: string } | null> {
   if (ten !== 'hang_dang_bai' || !pt) return null;
-  return xuLyMcpDangBai(o, { hang, dsBanXuat });
+  return xuLyMcpDangBai(o, { hang, dsBanXuat, them: themDo });
 }
 
 /** launchd gọi khi app đang mở (second-instance) ⇒ chạy một lượt ngay. */

@@ -17,21 +17,23 @@ export const TRAN_MOT_BAN = 8 * 1024 * 1024;
 /**
  * Nguồn của một bản. `sua-tay` = người dùng bấm "Lưu phiên bản" / ⌥⌘S (nhãn tuỳ chọn ở `cau`); `tu-luu` = điểm mốc sửa
  * tay tự lưu (≥ 5 lệnh tay rồi nghỉ 60 s, hoặc đóng / chuyển dự án / quay về khi còn sửa tay chưa lưu) — xem
- * `renderer/dung/phienBanTay.ts`. Dự án cũ chỉ có ba nguồn đầu.
+ * `renderer/dung/phienBanTay.ts`. `mcp-ngoai` (PBMCP) = chuỗi lệnh ghi của Claude Code CHẠY NGOÀI app qua MCP, gom theo
+ * khoảng lặng — xem `renderer/dung/phienBanNgoai.ts`. Dự án cũ chỉ có ba nguồn đầu.
  */
-export type NguonPhienBan = 'ai' | 'cuongmini' | 'cong-thuc' | 'sua-tay' | 'tu-luu';
-const NGUON: readonly NguonPhienBan[] = ['ai', 'cuongmini', 'cong-thuc', 'sua-tay', 'tu-luu'];
+export type NguonPhienBan = 'ai' | 'cuongmini' | 'cong-thuc' | 'sua-tay' | 'tu-luu' | 'mcp-ngoai';
+const NGUON: readonly NguonPhienBan[] = ['ai', 'cuongmini', 'cong-thuc', 'sua-tay', 'tu-luu', 'mcp-ngoai'];
 /** Nguồn lạ / thiếu (dữ liệu không tin, dự án cũ) ⇒ 'ai' như trước. */
 export const chuanHoaNguon = (v: unknown): NguonPhienBan => (NGUON.includes(v as NguonPhienBan) ? (v as NguonPhienBan) : 'ai');
 
 /** Nhãn LOẠI hiện trong danh sách (chip) và trả cho AI: Lượt AI / Công thức / Sửa tay / Tự lưu. */
 export function loaiPhienBan(n: NguonPhienBan): string {
-  return n === 'cong-thuc' ? 'Công thức' : n === 'sua-tay' ? 'Sửa tay' : n === 'tu-luu' ? 'Tự lưu' : 'Lượt AI';
+  return n === 'cong-thuc' ? 'Công thức' : n === 'sua-tay' ? 'Sửa tay' : n === 'tu-luu' ? 'Tự lưu' : n === 'mcp-ngoai' ? 'Claude Code' : 'Lượt AI';
 }
 /** Dòng tiêu đề khi bản không có câu / nhãn. */
 export function tieuDePhienBan(m: Pick<MetaPhienBan, 'cau' | 'nguon'>): string {
   if (m.cau) return m.cau;
-  return m.nguon === 'cong-thuc' ? 'Công thức' : m.nguon === 'sua-tay' ? 'Lưu tay, không nhãn' : m.nguon === 'tu-luu' ? 'Sau 1 phút nghỉ sửa' : 'Lượt trợ lý';
+  return m.nguon === 'cong-thuc' ? 'Công thức' : m.nguon === 'sua-tay' ? 'Lưu tay, không nhãn' : m.nguon === 'tu-luu' ? 'Sau 1 phút nghỉ sửa'
+    : m.nguon === 'mcp-ngoai' ? 'Claude Code ngoài app' : 'Lượt trợ lý';
 }
 
 /**
@@ -39,8 +41,20 @@ export function tieuDePhienBan(m: Pick<MetaPhienBan, 'cau' | 'nguon'>): string {
  * AI / công thức / lưu tay nào chen vào sau nó. Trả id cần gỡ, hoặc null (thêm bản mới như thường).
  */
 export function idThayTuLuu(dsMoiTruoc: readonly Pick<MetaPhienBan, 'id' | 'nguon'>[], thay: unknown): string | null {
+  return idThayNoiTiep(dsMoiTruoc, thay, 'tu-luu');
+}
+
+/** Nguồn được phép THAY bản trước cùng nguồn (một chuỗi = một bản): tự lưu sửa tay + chuỗi lệnh của Claude Code ngoài. */
+export const NGUON_THAY_DUOC: ReadonlySet<NguonPhienBan> = new Set(['tu-luu', 'mcp-ngoai']);
+
+/**
+ * Tổng quát của `idThayTuLuu` (PBMCP): bản mới nguồn `nguon` thay bản `thay` khi `thay` vẫn MỚI NHẤT và CÙNG nguồn —
+ * chưa có bản nào khác chen vào. Nguồn không nằm trong `NGUON_THAY_DUOC` ⇒ không bao giờ thay.
+ */
+export function idThayNoiTiep(dsMoiTruoc: readonly Pick<MetaPhienBan, 'id' | 'nguon'>[], thay: unknown, nguon: NguonPhienBan): string | null {
+  if (!NGUON_THAY_DUOC.has(nguon)) return null;
   const dau = dsMoiTruoc[0];
-  return laIdPhienBan(thay) && dau && dau.id === thay && dau.nguon === 'tu-luu' ? thay : null;
+  return laIdPhienBan(thay) && dau && dau.id === thay && dau.nguon === nguon ? thay : null;
 }
 
 export interface DemThayDoi { them: number; xoa: number; sua: number }

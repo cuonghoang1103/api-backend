@@ -29,4 +29,18 @@ describe('gộp ⌘Z lời gọi MCP ngoài app', () => {
     expect(layLuotGop()).toBe('luot:ai-1');
     datLuotGop(null);
   });
+  it('PBMCP batDauGoi: báo đầu + cuối mỗi lời gọi với khoá của chuỗi (cả khi lời gọi lỗi); lượt trong app ⇒ không báo', async () => {
+    const vet: string[] = [];
+    const g = taoGopLuotNgoai(async (ten) => { if (ten === 'hong') throw new Error('x'); vet.push(`chay:${layLuotGop()}`); return {}; },
+      { ...K, batDauGoi: (k, ten) => { vet.push(`dau:${ten}:${k}`); return () => vet.push(`xong:${ten}`); } });
+    await g('thuc_hien_lenh', {});
+    await expect(g('hong', {})).rejects.toThrow('x');
+    expect(vet[0]).toMatch(/^dau:thuc_hien_lenh:luot:mcp-/);
+    expect(vet.slice(1)).toEqual([`chay:${vet[0].split(':').slice(2).join(':')}`, 'xong:thuc_hien_lenh', `dau:hong:${vet[0].split(':').slice(2).join(':')}`, 'xong:hong']);
+    datLuotGop('luot:ai-2');
+    vet.length = 0;
+    await g('thuc_hien_lenh', {});
+    expect(vet).toEqual(['chay:luot:ai-2']);
+    datLuotGop(null);
+  });
 });

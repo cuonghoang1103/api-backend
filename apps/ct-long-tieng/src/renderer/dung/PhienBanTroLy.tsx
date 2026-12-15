@@ -7,7 +7,8 @@
  *  - Xoá (16/12): từng bản (nút thùng rác) hoặc "Xoá tất cả" — hỏi xác nhận tại chỗ, KHÔNG đổi dự án, KHÔNG vào ⌘Z
  *    (không hoàn tác được). Xoá bản đang mở So sánh ⇒ đóng khung đó. AI không có đường gọi (chỉ nút này).
  *  - Sửa tay (16/12, PBTAY): nút "Lưu phiên bản" (nhãn tuỳ chọn, ⌥⌘S ở trình dựng) + điểm mốc tự lưu; mỗi bản có chip
- *    LOẠI (Lượt AI / Công thức / Sửa tay / Tự lưu); So sánh / Quay về / Xoá dùng chung. Logic: `phienBanTay.ts`.
+ *    LOẠI (Lượt AI / Công thức / Sửa tay / Tự lưu / Claude Code); So sánh / Quay về / Xoá dùng chung. Logic: `phienBanTay.ts`,
+ *    chuỗi lệnh ghi của Claude Code ngoài app: `phienBanNgoai.ts`.
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../Hinh';
@@ -18,7 +19,8 @@ import { cauKetQuaLuuTay, theoDoiCua, type TrangThaiSuaTay } from './phienBanTay
 const laTay = (n: NguonPhienBan) => n === 'sua-tay' || n === 'tu-luu';
 /** Chip loại bản: class theo nhóm để CSS tô (ui04-troly.css). */
 export function ChipLoai({ nguon }: { nguon: NguonPhienBan }) {
-  const nhom = nguon === 'cuongmini' ? 'ai' : nguon;
+  // Claude Code ngoài app (PBMCP) cũng là một lượt AI: cùng màu chip, nhãn riêng "Claude Code".
+  const nhom = nguon === 'cuongmini' || nguon === 'mcp-ngoai' ? 'ai' : nguon;
   return <span className={`pb-loai pb-loai-${nhom}`}>{loaiPhienBan(nguon)}</span>;
 }
 

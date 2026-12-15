@@ -15,7 +15,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { chuanHoaDuAn } from '../shared/duAn';
 import {
-  chonXoa, chuanHoaMeta, chuanHoaNguon, idPhienBan, idThayTuLuu, laIdPhienBan, TEP_MUC_LUC, THU_MUC_PHIEN_BAN, tomTatKhacBiet, TRAN_DUNG_LUONG, TRAN_MOT_BAN,
+  chonXoa, chuanHoaMeta, chuanHoaNguon, idPhienBan, idThayNoiTiep, laIdPhienBan, TEP_MUC_LUC, THU_MUC_PHIEN_BAN, tomTatKhacBiet, TRAN_DUNG_LUONG, TRAN_MOT_BAN,
   TRAN_SO_PHIEN_BAN, xepMoiTruoc, type MetaPhienBan, type NguonPhienBan, type PhienBan,
 } from '../shared/phienBan';
 import { ghiTepNguyenTu } from './ghiDuAn';
@@ -62,7 +62,7 @@ async function docMucLuc(tm: string): Promise<MetaPhienBan[]> {
 
 export interface VaoLuuPhienBan {
   cau?: unknown; nguon?: unknown; soLenh?: unknown; soBuoc?: unknown; truoc?: unknown; sau?: unknown; luc?: unknown;
-  /** Chỉ nguồn `tu-luu`: id bản tự lưu trước đó (thay thế nếu nó vẫn mới nhất). */
+  /** Chỉ nguồn `tu-luu` / `mcp-ngoai`: id bản trước đó cùng nguồn (thay thế nếu nó vẫn mới nhất). */
   thay?: unknown;
   /** Chỉ nguồn `sua-tay`: lưu cả khi dự án không đổi (người dùng đặt nhãn = dấu trang). */
   choPhepGiong?: unknown;
@@ -96,7 +96,8 @@ export function luuPhienBan(goc: string, mucId: string, v: VaoLuuPhienBan): Prom
     await ghiTepNguyenTu(path.join(tm, `${meta.id}.json`), noiDung);
     const cu = (await docMucLuc(tm)).filter((x) => x.id !== meta.id);
     // Tự lưu nối tiếp tự lưu (chưa có lượt nào chen vào) ⇒ gỡ bản tự lưu cũ: một điểm mốc cho cả chuỗi sửa tay.
-    const thay = nguon === 'tu-luu' ? idThayTuLuu(cu, v.thay) : null;
+    // PBMCP: chuỗi lệnh của Claude Code ngoài app cũng vậy (bản cập nhật sau mỗi lệnh ghi thay bản trước của chuỗi).
+    const thay = idThayNoiTiep(cu, v.thay, nguon);
     if (thay) await fsp.rm(path.join(tm, `${thay}.json`), { force: true });
     let ds = [meta, ...cu.filter((x) => x.id !== thay)];
     const xoa = chonXoa(ds, TRAN_SO_PHIEN_BAN, TRAN_DUNG_LUONG);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { duAnMoi, type DuAn } from './duAn';
 import { apDung } from './lenh';
-import { chonXoa, chuanHoaMeta, chuanHoaNguon, demDs, dongHo, dongTomTat, idPhienBan, idThayTuLuu, laIdPhienBan, loaiPhienBan, motDong, tieuDePhienBan, tomTatKhacBiet } from './phienBan';
+import { chonXoa, chuanHoaMeta, chuanHoaNguon, demDs, dongHo, dongTomTat, idPhienBan, idThayNoiTiep, idThayTuLuu, laIdPhienBan, loaiPhienBan, motDong, tieuDePhienBan, tomTatKhacBiet } from './phienBan';
 
 const goc = (): DuAn => ({ ...duAnMoi(), chuoi: [{ id: 'c1', nguon: '', a: 0, b: 20, amLuong: 1, tat: false }, { id: 'c2', nguon: '', a: 30, b: 43, amLuong: 1, tat: false }] } as never);
 
@@ -92,5 +92,17 @@ describe('PBTAY — nguồn sửa tay / tự lưu', () => {
     expect(idThayTuLuu([], A)).toBeNull(); // người dùng đã xoá
     expect(idThayTuLuu([{ id: A, nguon: 'tu-luu' }], '../x')).toBeNull();
     expect(idThayTuLuu([{ id: A, nguon: 'tu-luu' }], undefined)).toBeNull();
+  });
+  it('PBMCP idThayNoiTiep: chuỗi Claude Code ngoài thay bản cùng nguồn mới nhất; nguồn khác không bao giờ thay', () => {
+    const A = 'pb-20261216-120000-a';
+    const B = 'pb-20261216-120100-b';
+    expect(idThayNoiTiep([{ id: A, nguon: 'mcp-ngoai' }], A, 'mcp-ngoai')).toBe(A);
+    expect(idThayNoiTiep([{ id: A, nguon: 'tu-luu' }], A, 'mcp-ngoai')).toBeNull(); // khác nguồn
+    expect(idThayNoiTiep([{ id: B, nguon: 'sua-tay' }, { id: A, nguon: 'mcp-ngoai' }], A, 'mcp-ngoai')).toBeNull(); // bản khác chen vào
+    expect(idThayNoiTiep([{ id: A, nguon: 'ai' }], A, 'ai')).toBeNull(); // lượt AI trong app không thay nhau
+    expect(idThayNoiTiep([{ id: A, nguon: 'tu-luu' }], A, 'tu-luu')).toBe(A);
+    expect(chuanHoaNguon('mcp-ngoai')).toBe('mcp-ngoai');
+    expect(loaiPhienBan('mcp-ngoai')).toBe('Claude Code');
+    expect(tieuDePhienBan({ cau: '', nguon: 'mcp-ngoai' })).toBe('Claude Code ngoài app');
   });
 });

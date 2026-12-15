@@ -8,11 +8,19 @@ import { TIEN_TO_LUOT } from '../../shared/lenh';
 
 type Goi = (ten: string, ts: unknown) => Promise<{ ketQua?: unknown; loi?: string }>;
 /** Khoá lượt hiện hành của troLyCongCu (layLuotGop / datLuotGop) — truyền vào để test không phải nạp renderer. */
-export interface KhoaLuot { lay: () => string | null; dat: (k: string | null) => void }
+export interface KhoaLuot {
+  lay: () => string | null;
+  dat: (k: string | null) => void;
+  /**
+   * PBMCP: báo mỗi lời gọi ngoài BẮT ĐẦU (khoá lượt của nó + tên công cụ); hàm trả về được gọi khi lời gọi XONG (kể cả
+   * lỗi). Bộ gom phiên bản (`phienBanNgoai.ts`) dùng cặp này để biết lời gọi nào đã ghi và chụp dự án trước nó.
+   */
+  batDauGoi?: (khoa: string, ten: string) => (() => void) | void;
+}
 
 export const NGHI_MS = 90_000;
 
-export function taoGopLuotNgoai(goi: Goi, { lay: layLuotGop, dat: datLuotGop }: KhoaLuot, bayGio: () => number = Date.now): Goi {
+export function taoGopLuotNgoai(goi: Goi, { lay: layLuotGop, dat: datLuotGop, batDauGoi }: KhoaLuot, bayGio: () => number = Date.now): Goi {
   let khoa: string | null = null;
   let xongLuc = 0;
   let dangChay = 0;
@@ -23,9 +31,12 @@ export function taoGopLuotNgoai(goi: Goi, { lay: layLuotGop, dat: datLuotGop }: 
     const cua = khoa;
     dangChay++;
     datLuotGop(cua);
+    let xongGoi: (() => void) | void = undefined;
+    try { xongGoi = batDauGoi?.(cua, ten); } catch { /* người nghe hỏng không chặn lời gọi */ }
     try {
       return await goi(ten, ts);
     } finally {
+      try { xongGoi?.(); } catch { /* như trên */ }
       dangChay--;
       xongLuc = bayGio();
       if (dangChay === 0 && layLuotGop() === cua) datLuotGop(null);

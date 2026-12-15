@@ -151,7 +151,7 @@ async function phienBan(o: Record<string, unknown>, n: NguCanhTroLy): Promise<Ke
     return { ketQua: {
       tong: r.ds.length, tran: r.tran.so,
       ds: r.ds.map((m) => ({ id: m.id, luc: new Date(m.luc).toISOString(), loai: loaiPhienBan(m.nguon), cau: m.cau.slice(0, 160), nguon: m.nguon, soLenh: m.soLenh, tomTat: motDong(m) })),
-      ghiChu: r.ds.length ? `So sánh một bản: thao_tac {hanhDong: "phien_ban", id}. ${QUAY_VE_CHI_NGUOI}` : 'Chưa có phiên bản — mỗi lượt trợ lý / công thức có sửa dự án lưu một bản (trước + sau lượt); sửa tay lưu khi người dùng bấm Lưu phiên bản (⌥⌘S) hoặc tự lưu điểm mốc (≥ 5 lệnh tay rồi nghỉ 60 s, hoặc khi đóng dự án).',
+      ghiChu: r.ds.length ? `So sánh một bản: thao_tac {hanhDong: "phien_ban", id}. ${QUAY_VE_CHI_NGUOI}` : 'Chưa có phiên bản — mỗi lượt trợ lý / công thức có sửa dự án lưu một bản (trước + sau lượt); sửa tay lưu khi người dùng bấm Lưu phiên bản (⌥⌘S) hoặc tự lưu điểm mốc (≥ 5 lệnh tay rồi nghỉ 60 s, hoặc khi đóng dự án); Claude Code ngoài app (MCP) có sửa ⇒ mỗi chuỗi lời gọi liền nhau (nghỉ ≤ 90 s) là MỘT bản loại "Claude Code".',
     } };
   }
   const pb = await window.ctlt.phienBanDoc(n.mucId, id);

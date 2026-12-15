@@ -64,6 +64,7 @@ import type { BanXuatRieng } from './congCu/g1';
 import { apMauDuAn, datGoiCongCu, datLuotGop, KEO_KHO, layLuotGop, trangThaiXuatAi, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
 import { goiTrongPhien, huyLuotCuaMuc, mucCuaLuot, tachMucId, taoPhien, taoTuLuu, type PhienDung } from './phienDung';
 import { taoGopLuotNgoai } from './luotNgoai';
+import { taoGomPhienBanNgoai } from './phienBanNgoai';
 import { brandChoDuAnMoi } from './congCu/brand';
 import { giayTaiChoTha } from './BangMeme';
 import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
@@ -580,7 +581,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     // Móc thử (CDP): gọi công cụ trợ lý y như MCP gọi.
     (window as unknown as Record<string, unknown>).__ctltTroLy = goiMcp;
     datGoiCongCu(goi);
-    const bo = window.ctlt.onTroLyGoi(taoGopLuotNgoai(goiMcp, { lay: layLuotGop, dat: datLuotGop })); // lời gọi từ MCP: liền nhau ⇒ một bước ⌘Z
+    // PBMCP: chuỗi lời gọi ghi của Claude Code ngoài app ⇒ MỘT phiên bản "Claude Code" (phienBanNgoai.ts).
+    const gomPb = taoGomPhienBanNgoai(mucId, () => lsRef.current?.hienTai);
+    const bo = window.ctlt.onTroLyGoi(taoGopLuotNgoai(goiMcp, { lay: layLuotGop, dat: datLuotGop, batDauGoi: (k, ten) => gomPb.batDauGoi(k, ten) })); // lời gọi từ MCP: liền nhau ⇒ một bước ⌘Z
     // Kéo mục kho (sticker, nhạc, LUT, chuyển cảnh…) thả vào trình dựng ⇒ dùng tại đầu phát.
     const qua = (e: DragEvent) => { if (e.dataTransfer?.types.includes(KEO_KHO)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } };
     const tha = (e: DragEvent) => {
@@ -592,7 +595,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     window.addEventListener('dragover', qua);
     window.addEventListener('drop', tha);
     return () => {
-      bo(); datGoiCongCu(null); window.removeEventListener('dragover', qua); window.removeEventListener('drop', tha); delete (window as unknown as Record<string, unknown>).__ctltTroLy;
+      bo(); void gomPb.dong(); datGoiCongCu(null); window.removeEventListener('dragover', qua); window.removeEventListener('drop', tha); delete (window as unknown as Record<string, unknown>).__ctltTroLy;
       // Lượt Trợ lý trong app đang chạy cho dự án này ⇒ dừng, gỡ khoá gộp ⌘Z của nó (không gộp sang dự án mở sau).
       for (const k of huyLuotCuaMuc(mucId)) if (layLuotGop() === k) datLuotGop(null);
     };

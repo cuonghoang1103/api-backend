@@ -223,6 +223,21 @@ describe('PBTAY — phiên bản sửa tay trên đĩa', () => {
     expect((await dsPhienBan(GOC, MUC)).ds).toHaveLength(6);
   });
 
+  it('PBMCP: chuỗi Claude Code ngoài (mcp-ngoai) kèm `thay` = bản mcp-ngoai mới nhất ⇒ thay; tự lưu chen vào ⇒ thêm mới', async () => {
+    const m1 = await luuPhienBan(GOC, MUC, { nguon: 'mcp-ngoai', cau: 'Claude Code ngoài app: thuc_hien_lenh', soLenh: 1, soBuoc: 1, truoc: truoc(), sau: sauSo(1), luc: 1_000_000 });
+    const m2 = await luuPhienBan(GOC, MUC, { nguon: 'mcp-ngoai', cau: 'Claude Code ngoài app: thuc_hien_lenh, them_tu_kho', soLenh: 3, soBuoc: 2, truoc: truoc(), sau: sauSo(2), luc: 2_000_000, thay: m1.meta!.id });
+    expect(m2.daThay).toBe(m1.meta!.id);
+    const ds = (await dsPhienBan(GOC, MUC)).ds;
+    expect(ds.map((x) => [x.id, x.nguon, x.soLenh])).toEqual([[m2.meta!.id, 'mcp-ngoai', 3]]);
+    expect((await docPhienBan(GOC, MUC, m2.meta!.id))?.truoc.lop).toEqual([]);
+    // tự lưu xen vào ⇒ không thay; tự lưu không bao giờ thay bản mcp-ngoai
+    const t = await luuPhienBan(GOC, MUC, { nguon: 'tu-luu', truoc: sauSo(2), sau: sauSo(3), luc: 3_000_000, thay: m2.meta!.id });
+    expect(t.daThay).toBeUndefined();
+    const m3 = await luuPhienBan(GOC, MUC, { nguon: 'mcp-ngoai', truoc: sauSo(3), sau: sauSo(4), luc: 4_000_000, thay: m2.meta!.id });
+    expect(m3.daThay).toBeUndefined();
+    expect((await dsPhienBan(GOC, MUC)).ds).toHaveLength(3);
+  });
+
   it('trần 30 áp chung mọi nguồn: 20 bản AI + 15 bản lưu tay ⇒ còn 30, xoá 5 bản cũ nhất (bất kể loại)', async () => {
     const t0 = 1_000_000;
     for (let i = 0; i < 35; i++) {

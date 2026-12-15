@@ -243,8 +243,15 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
       <>
         <h3>Từ kho CT Studio</h3>
         <div className="khoi">
-          <KhoLuoi loai={['sticker', 'sticker-dong', 'khung']} dung={(mk) => void dungAnhKho(mk)} />
-          <span className="goi-y">Bấm để chèn tại đầu phát. Mục cần ghi nguồn (OpenMoji, Noto…) được tự ghi vào tệp “ghi nguồn” cạnh bản xuất. Sticker động chuyển động cả trong khung xem lẫn bản xuất.</span>
+          <KhoLuoi
+            loai={['sticker', 'sticker-dong', 'khung', 'lottie', 'mo-hinh-3d']}
+            dung={(mk) => {
+              // Lottie / mô hình 3D đi chung đường với Trợ lý AI và kéo thả (them_tu_kho): cùng lệnh, cùng một bước hoàn tác.
+              if (mk.loai === 'lottie' || mk.loai === 'mo-hinh-3d') void goiCongCu('them_tu_kho', { id: mk.id, batDau: t }).then((r) => { if (r.loi) baoToast(r.loi); else chon((r.ketQua ?? {}) as { idMoi?: string }); });
+              else void dungAnhKho(mk);
+            }}
+          />
+          <span className="goi-y">Bấm để chèn tại đầu phát. Mục cần ghi nguồn (OpenMoji, Noto…) được tự ghi vào tệp “ghi nguồn” cạnh bản xuất. Sticker động, hoạt hình Lottie và mô hình 3D chuyển động cả trong khung xem lẫn bản xuất.</span>
         </div>
         <h3>Nhãn dán</h3>
         <div className="khoi">

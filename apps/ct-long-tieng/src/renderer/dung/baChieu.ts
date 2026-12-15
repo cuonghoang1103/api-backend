@@ -32,7 +32,7 @@ type Anh = CanvasImageSource & { width: number; height: number };
 interface May { r: THREE.WebGLRenderer; cv: HTMLCanvasElement; canh: THREE.Scene; mq: THREE.PerspectiveCamera; canhPhang: THREE.Scene; mqPhang: THREE.OrthographicCamera; tam: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial> }
 let may: May | null | undefined;
 
-function layMay(): May | null {
+export function layMay(): May | null {
   if (may !== undefined) return may;
   try {
     const cv = document.createElement('canvas');
@@ -73,7 +73,7 @@ function layMay(): May | null {
 }
 
 /** Cỡ điểm ảnh vẽ: theo độ phóng của canvas đích, trần 4096 mỗi chiều. */
-function coVe(c: Ctx, rw: number, rh: number): { pw: number; ph: number; k: number } {
+export function coVe(c: Ctx, rw: number, rh: number): { pw: number; ph: number; k: number } {
   const m = c.getTransform();
   const k = Math.max(0.05, Math.hypot(m.a, m.b));
   const giam = Math.min(1, 4096 / (rw * k), 4096 / (rh * k));

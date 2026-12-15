@@ -20,6 +20,7 @@ import { BangThuocTinh } from './BangThuocTinh';
 import { useCongCu } from './CongCuAi';
 import { dungTai, tocTai } from '../../shared/toc';
 import { napAnhDong } from './anhDong';
+import { napLopDong } from './lopDong';
 import { VideoPhuXem } from './VideoPhuXem';
 import { cssXemTruoc } from './xemHieuUng';
 import { noiSuy } from '../../shared/hoatHinh';
@@ -223,6 +224,12 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       }
       if (l.loai !== 'anh' || khoAnh.has(l.tep)) continue;
       const tep = l.tep;
+      if (l.lottie || l.moHinh) {
+        // Lottie / mô hình .glb: nạp trình vẽ + tệp; ô trong kho ảnh chỉ là chỗ giữ (đánh dấu "đã nạp", gọi vẽ lại).
+        datKhoAnh((k) => (k.has(tep) ? k : new Map(k).set(tep, document.createElement('canvas'))));
+        void window.ctlt.docAnhLop(mucId, tep).then((u) => (u ? napLopDong(tep, u) : false)).then((ok) => { if (ok) datKhoAnh((k) => new Map(k)); });
+        continue;
+      }
       void window.ctlt.docAnhLop(mucId, tep).then((u) => {
         if (!u) return;
         const img = new Image();

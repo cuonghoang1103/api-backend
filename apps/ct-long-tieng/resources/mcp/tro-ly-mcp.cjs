@@ -39,7 +39,7 @@ const CONG_CU = [
   },
   {
     name: 'doc_kho',
-    description: 'Liệt kê / TÌM tài nguyên trong kho studio (font, nhạc, LUT, lớp phủ, sticker, chuyển cảnh…). loai = font | nhac | lut | lop-phu | sticker | sfx | chuyen-canh | khung; tim = từ khoá (không dấu cũng được, vd "whoosh", "sôi động", "lofi", "teal"). Bỏ cả hai = tóm tắt. Dùng id với them_tu_kho; chuyển cảnh có kieuChuyen để đặt vào suaClip.chuyen.kieu.',
+    description: 'Liệt kê / TÌM tài nguyên trong kho studio (font, nhạc, LUT, lớp phủ, sticker, chuyển cảnh…). loai = font | nhac | lut | lop-phu | sticker | sfx | chuyen-canh | khung | lottie (hoạt hình Lottie) | mo-hinh-3d (mô hình .glb); tim = từ khoá (không dấu cũng được, vd "whoosh", "sôi động", "lofi", "teal"). Bỏ cả hai = tóm tắt. Dùng id với them_tu_kho; chuyển cảnh có kieuChuyen để đặt vào suaClip.chuyen.kieu.',
     inputSchema: { type: 'object', properties: { loai: { type: 'string' }, tim: { type: 'string' } }, additionalProperties: false },
   },
   {
@@ -104,8 +104,8 @@ const CONG_CU = [
   },
   {
     name: 'them_tu_kho',
-    description: 'Dùng một mục kho theo id (từ doc_kho): nhạc nền/sfx ⇒ âm thanh phụ (batDau, ketThuc, amLuong; nhạc mặc định phủ cả bài, 0,3); sticker/sticker động/khung ⇒ lớp ảnh (batDau, ketThuc, x, y, rong); LUT (loai mau) ⇒ màu cả bài (manh 0..1); lớp phủ ⇒ phủ cả bài (doMo); chuyển cảnh ⇒ clip (id) hoặc mọi chỗ nối (dai); font ⇒ lớp chữ (lop) hoặc mọi lớp chữ. Tự điền độ dài tệp/LUFS/tỉ lệ ảnh.',
-    inputSchema: { type: 'object', properties: { id: { type: 'string' }, batDau: { type: 'number' }, ketThuc: { type: 'number' }, amLuong: { type: 'number' }, x: { type: 'number' }, y: { type: 'number' }, rong: { type: 'number' }, manh: { type: 'number' }, doMo: { type: 'number' }, clip: { type: 'string' }, dai: { type: 'number' }, lop: { type: 'string' } }, required: ['id'], additionalProperties: false },
+    description: 'Dùng một mục kho theo id (từ doc_kho): nhạc nền/sfx ⇒ âm thanh phụ (batDau, ketThuc, amLuong; nhạc mặc định phủ cả bài, 0,3); sticker/sticker động/khung ⇒ lớp ảnh (batDau, ketThuc, x, y, rong); LUT (loai mau) ⇒ màu cả bài (manh 0..1); lớp phủ ⇒ phủ cả bài (doMo); chuyển cảnh ⇒ clip (id) hoặc mọi chỗ nối (dai); font ⇒ lớp chữ (lop) hoặc mọi lớp chữ; lottie ⇒ lớp hoạt hình Lottie (batDau, ketThuc, x, y, rong, tocDo 0.1..5, lap true|false); mo-hinh-3d ⇒ lớp mô hình 3D .glb (batDau, ketThuc, x, y, rong, dong khong|xoay|lac|bay-vao|lat|troi, tocDo + lap cho hoạt hoạ glTF nếu tệp có). Tự điền độ dài tệp/LUFS/tỉ lệ ảnh.',
+    inputSchema: { type: 'object', properties: { id: { type: 'string' }, batDau: { type: 'number' }, ketThuc: { type: 'number' }, amLuong: { type: 'number' }, x: { type: 'number' }, y: { type: 'number' }, rong: { type: 'number' }, manh: { type: 'number' }, doMo: { type: 'number' }, clip: { type: 'string' }, dai: { type: 'number' }, lop: { type: 'string' }, tocDo: { type: 'number' }, lap: { type: 'boolean' }, dong: { type: 'string', enum: ['khong', 'xoay', 'lac', 'bay-vao', 'lat', 'troi'] } }, required: ['id'], additionalProperties: false },
   },
   {
     name: 'tu_dung',

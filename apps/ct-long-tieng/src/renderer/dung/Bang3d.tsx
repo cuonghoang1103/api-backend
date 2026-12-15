@@ -28,7 +28,7 @@ function Truot({ nhan, gt, min, max, buoc = 1, donVi = '', doi }: { nhan: string
 export function ThuocTinh3d({ lop, sua }: { lop: LopChu | LopAnh; sua: Sua }) {
   const bc = lop.baChieu;
   const doi = (x: Partial<BaChieu>, khoa?: string) => sua({ baChieu: x }, khoa ? `${khoa}-${lop.id}` : null);
-  if (lop.loai === 'anh' && lop.thiSai) return null;
+  if (lop.loai === 'anh' && (lop.thiSai || lop.lottie || lop.moHinh)) return null;
   return (
     <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
       <label>{lop.loai === 'chu' ? 'Chữ 3D' : 'Logo 3D'}</label>
@@ -135,6 +135,62 @@ export function ThuocTinhDemSo({ lop, sua }: { lop: LopChu; sua: Sua }) {
   );
 }
 
+/** Lớp hoạt hình Lottie: tốc độ + lặp. */
+export function ThuocTinhLottie({ lop, sua }: { lop: LopAnh; sua: Sua }) {
+  const lt = lop.lottie;
+  if (!lt) return null;
+  return (
+    <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
+      <label>Hoạt hình Lottie</label>
+      <div className="hang">
+        <CongTac bat={lt.lap} doi={(b) => sua({ lottie: { lap: b } })} nhan="Lặp lại" />
+        <span className="goi-y">{lt.lap ? 'lặp suốt thời gian lớp hiện' : 'chạy một lần rồi đứng ở khung cuối'}</span>
+      </div>
+      <Truot nhan="Tốc độ" gt={lt.tocDo} min={0.1} max={4} buoc={0.1} donVi="×" doi={(v) => sua({ lottie: { tocDo: v } }, `ltt-${lop.id}`)} />
+      {lt.dai > 0 && <span className="goi-y rong">Một vòng dài {Math.round((lt.dai / lt.tocDo) * 100) / 100} giây. Khung xem và bản xuất vẽ cùng một khung ở cùng một giây.</span>}
+    </div>
+  );
+}
+
+/** Lớp mô hình 3D (.glb): xoay / lắc theo thời gian + hoạt hoạ glTF của tệp. */
+export function ThuocTinhMoHinh({ lop, sua }: { lop: LopAnh; sua: Sua }) {
+  const mh = lop.moHinh;
+  const bc = lop.baChieu;
+  if (!mh || !bc) return null;
+  const doi = (x: Partial<BaChieu>, khoa?: string) => sua({ baChieu: x }, khoa ? `${khoa}-${lop.id}` : null);
+  return (
+    <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
+      <label htmlFor="tt-dongmh">Xoay 3D</label>
+      <select id="tt-dongmh" className="o-nhap" value={bc.dong} onChange={(e) => doi({ dong: e.target.value as BaChieu['dong'] })}>
+        {DONG_3D.map((k) => <option key={k} value={k}>{TEN_DONG_3D[k]}</option>)}
+      </select>
+      {bc.dong !== 'khong' && <Truot nhan="Tốc độ xoay" gt={bc.tocDo} min={0.2} max={3} buoc={0.1} donVi="×" doi={(v) => doi({ tocDo: v }, 'm3t')} />}
+      <Truot nhan="Ngả dọc" gt={bc.nghiengX} min={-70} max={70} donVi="°" doi={(v) => doi({ nghiengX: v }, 'm3x')} />
+      <Truot nhan="Quay ngang" gt={bc.nghiengY} min={-70} max={70} donVi="°" doi={(v) => doi({ nghiengY: v }, 'm3y')} />
+      {mh.dai > 0 ? (
+        <>
+          <label>Hoạt hoạ của mô hình</label>
+          <div className="hang">
+            <CongTac bat={mh.coHoatHinh} doi={(b) => sua({ moHinh: { coHoatHinh: b } })} nhan="Chạy hoạt hoạ" />
+            <span className="goi-y">{mh.coHoatHinh ? 'đang chạy theo thời gian của lớp' : 'đứng ở tư thế đầu'}</span>
+          </div>
+          {mh.coHoatHinh && (
+            <>
+              <label>Lặp hoạt hoạ</label>
+              <div className="hang">
+                <CongTac bat={mh.lap} doi={(b) => sua({ moHinh: { lap: b } })} nhan="Lặp hoạt hoạ" />
+                <span className="goi-y">{mh.lap ? 'lặp suốt thời gian lớp hiện' : 'chạy một lần rồi đứng ở tư thế cuối'}</span>
+              </div>
+            </>
+          )}
+          {mh.coHoatHinh && <Truot nhan="Tốc độ hoạt hoạ" gt={mh.tocDo} min={0} max={4} buoc={0.1} donVi="×" doi={(v) => sua({ moHinh: { tocDo: v } }, `mht-${lop.id}`)} />}
+        </>
+      ) : <span className="goi-y rong">Mô hình này không có hoạt hoạ riêng — chỉ xoay / lắc theo thời gian.</span>}
+      <span className="goi-y rong">Ánh sáng dùng chung với chữ 3D. Kích thước là cạnh ô vuông chứa mô hình.</span>
+    </div>
+  );
+}
+
 /** Phần 3D / parallax / đếm số của một lớp — một dòng gắn vào BangThuocTinh. */
 export function ThuocTinhMotion({ lop, mucId, thucHien }: { lop: Lop; mucId: string; thucHien: ThucHien }) {
   if (lop.loai !== 'chu' && lop.loai !== 'anh') return null;
@@ -143,7 +199,9 @@ export function ThuocTinhMotion({ lop, mucId, thucHien }: { lop: Lop; mucId: str
     <>
       {lop.loai === 'chu' && <ThuocTinhDemSo lop={lop} sua={sua} />}
       <ThuocTinh3d lop={lop} sua={sua} />
-      {lop.loai === 'anh' && <ThuocTinhThiSai lop={lop} mucId={mucId} sua={sua} />}
+      {lop.loai === 'anh' && lop.lottie && <ThuocTinhLottie lop={lop} sua={sua} />}
+      {lop.loai === 'anh' && lop.moHinh && <ThuocTinhMoHinh lop={lop} sua={sua} />}
+      {lop.loai === 'anh' && !lop.lottie && !lop.moHinh && <ThuocTinhThiSai lop={lop} mucId={mucId} sua={sua} />}
     </>
   );
 }

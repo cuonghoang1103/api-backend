@@ -9,11 +9,13 @@ import type { CauTg, DuAn, KieuPhuDe, Lop, LopChu, MatNa } from '../../shared/du
 import { khungDong } from './anhDong';
 import { mocTu, tachTu, trangThaiHinh, trangThaiTu } from '../../shared/hoatHinh';
 import { chuDemSo } from '../../shared/baChieu';
+import { veLopDong } from './lopDong';
 
 /** Mô-đun three.js (chữ/logo 3D, parallax) nạp ĐỘNG khi dự án có lớp cần — hỏng thì lớp vẽ 2D, app vẫn chạy. */
 let m3d: typeof import('./baChieu') | null = null;
 let nap3d: Promise<void> | null = null;
-const can3d = (d: DuAn) => d.lop.some((l) => (l.loai === 'chu' || l.loai === 'anh') && (l.baChieu || (l.loai === 'anh' && l.thiSai)));
+// Lớp Lottie / mô hình .glb có đường vẽ riêng (`./lopDong`) — không cần mô-đun chữ 3D chỉ vì chúng.
+const can3d = (d: DuAn) => d.lop.some((l) => (l.loai === 'chu' || l.loai === 'anh') && !(l.loai === 'anh' && (l.lottie || l.moHinh)) && (l.baChieu || (l.loai === 'anh' && l.thiSai)));
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 export type KhoAnh = Map<string, CanvasImageSource & { width: number; height: number }>;
@@ -58,7 +60,8 @@ export function kichThuocLop(l: Lop, W: number, H: number, anh?: KhoAnh): { w: n
   }
   if (l.loai === 'anh') {
     const w = l.rong * W;
-    const img = anh?.get(l.tep);
+    // Lottie / mô hình 3D: tỉ lệ ghi trong lớp (ô `anh` của chúng chỉ là chỗ giữ, không phải ảnh thật).
+    const img = l.lottie || l.moHinh ? undefined : anh?.get(l.tep);
     const tl = img && img.width && img.height ? img.width / img.height : l.tiLe;
     return { w, h: w / tl };
   }
@@ -256,7 +259,18 @@ function veMotLop(c: Ctx, l0: Lop, W: number, H: number, anh: KhoAnh, t?: number
   // Neo mép: x của lớp là mép trái / phải của chữ (mẫu motion thẳng mép dù chữ dài ngắn).
   if (l.loai === 'chu' && l.neo) c.translate(l.neo === 'trai' ? w / 2 : -w / 2, 0);
   const r3 = (t ?? l.batDau) - l.batDau;
-  if (l.loai === 'chu' && l.baChieu && m3d?.ve3d(c, l, w, h, l.co * s, r3, anh)) {
+  if (l.loai === 'anh' && (l.lottie || l.moHinh)) {
+    // Hoạt hình Lottie / mô hình .glb: đúng khung / tư thế của giây r3 (cùng hàm cho khung xem và bản xuất).
+    c.save();
+    if (l.lottie && l.bo > 0) { hcnBo(c, -w / 2, -h / 2, w, h, l.bo * s); c.clip(); }
+    const ok = veLopDong(c, l, w, h, r3);
+    c.restore();
+    if (!ok) {
+      c.strokeStyle = 'rgba(255,255,255,0.5)';
+      c.setLineDash([6 * s, 6 * s]);
+      c.strokeRect(-w / 2, -h / 2, w, h);
+    }
+  } else if (l.loai === 'chu' && l.baChieu && m3d?.ve3d(c, l, w, h, l.co * s, r3, anh)) {
     // chữ 3D thật (three.js) đã vẽ
   } else if (l.loai === 'anh' && l.thiSai && m3d && anh.get(l.thiSai.tep) && anh.get(l.tep)) {
     if (l.bo > 0) { hcnBo(c, -w / 2, -h / 2, w, h, l.bo * s); c.clip(); }

@@ -19,6 +19,7 @@ import path from 'node:path';
 import { batDauClip, cauTheoChuoi, tongDaiChuoi, viTriTrongChuoi } from '../shared/chuoi';
 import { matNguoiAnh, matNguoiVideo, theoDoiVung } from './tachNguoi';
 import { tamTai } from '../shared/reframe';
+import { kiemGlb, kiemLottie } from '../shared/lopDong';
 import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, HOA_TRON, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn, type HoaTron } from '../shared/duAn';
 import type { AmPhuXuat, ClipXuat, ThamSoXuat, VuaKhung } from '../shared/lenhXuat';
 import { gomGhiNguon, heSoChuanHoa } from '../shared/kho';
@@ -61,19 +62,32 @@ export async function luuDuAn(goc: string, mucId: string, v: unknown): Promise<v
 
 // ── Ảnh / logo ──────────────────────────────────────────────────────────────
 
-const MIME_ANH: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml' };
+const MIME_ANH: Record<string, string> = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml', json: 'application/json', glb: 'model/gltf-binary' };
 const TRAN_ANH = 25 * 1024 * 1024;
+/** Mô hình .glb (texture nhúng) lớn hơn ảnh — trần riêng. */
+const TRAN_MO_HINH = 80 * 1024 * 1024;
 
-/** Chép ảnh người dùng chọn (đường dẫn từ hộp thoại của main) vào `<mục>/tai-nguyen/<sha>.<đuôi>`. */
+/**
+ * Chép tệp lớp (ảnh người dùng chọn / mục kho: ảnh, Lottie `.json`, mô hình `.glb`) vào `<mục>/tai-nguyen/<sha>.<đuôi>`.
+ * Lottie và .glb được KIỂM trước khi chép (đúng định dạng, không tham chiếu tệp ngoài, không nén app chưa đọc).
+ */
 export async function chepAnhVaoMuc(goc: string, mucId: string, nguon: string): Promise<{ tep: string; url: string }> {
   const thuMuc = duongDanMuc(goc, mucId);
   if (!thuMuc) throw new Error('Không tìm thấy mục thư viện.');
   const duoi = path.extname(nguon).slice(1).toLowerCase();
-  if (!MIME_ANH[duoi]) throw new Error('Chỉ nhận ảnh PNG, JPG, WebP hoặc SVG.');
+  if (!MIME_ANH[duoi]) throw new Error('Chỉ nhận ảnh PNG, JPG, WebP, SVG, hoạt hình Lottie (.json) hoặc mô hình .glb.');
   const st = await fsp.stat(nguon);
-  if (st.size > TRAN_ANH) throw new Error('Ảnh lớn quá 25 MB.');
+  if (duoi === 'glb' ? st.size > TRAN_MO_HINH : st.size > TRAN_ANH) throw new Error(duoi === 'glb' ? 'Mô hình lớn quá 80 MB.' : duoi === 'json' ? 'Tệp Lottie lớn quá 25 MB.' : 'Ảnh lớn quá 25 MB.');
   const buf = await fsp.readFile(nguon);
-  if (!laAnhThat(buf, duoi)) throw new Error('Tệp không phải ảnh PNG/JPG/WebP hợp lệ.');
+  if (duoi === 'json') {
+    let j: unknown;
+    try { j = JSON.parse(buf.toString('utf8')); } catch { throw new Error('Tệp JSON không đọc được.'); }
+    const k = kiemLottie(j);
+    if ('loi' in k) throw new Error(k.loi);
+  } else if (duoi === 'glb') {
+    const k = kiemGlb(buf);
+    if ('loi' in k) throw new Error(k.loi);
+  } else if (!laAnhThat(buf, duoi)) throw new Error('Tệp không phải ảnh PNG/JPG/WebP hợp lệ.');
   const tep = `${crypto.createHash('sha256').update(buf).digest('hex').slice(0, 24)}.${duoi === 'jpeg' ? 'jpg' : duoi}`;
   const thuMucTn = path.join(thuMuc, THU_MUC_TAI_NGUYEN);
   await fsp.mkdir(thuMucTn, { recursive: true });

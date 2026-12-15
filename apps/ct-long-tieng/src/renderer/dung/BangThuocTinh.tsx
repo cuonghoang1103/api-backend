@@ -318,7 +318,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
   return (
     <div>
       <div className="thuoc-tinh" style={{ paddingBottom: 4 }}>
-        <span className="nhan">{TEN_LOAI[lop.loai]}</span>
+        <span className="nhan">{lop.loai === 'anh' && lop.lottie ? 'Hoạt hình Lottie' : lop.loai === 'anh' && lop.moHinh ? 'Mô hình 3D' : TEN_LOAI[lop.loai]}</span>
         <div className="hang" style={{ justifyContent: 'flex-end' }}>
           <button className="nut trong nho vuong" data-goi-y={lop.an ? 'Hiện lớp' : 'Ẩn lớp'} aria-label={lop.an ? 'Hiện lớp' : 'Ẩn lớp'} onClick={() => sua({ an: !lop.an })}>{lop.an ? Icon.matTat(14) : Icon.mat(14)}</button>
           <button className="nut trong nho vuong" data-goi-y="Đưa lên trên" aria-label="Đưa lên trên" onClick={() => thucHien({ loai: 'doiThuTuLop', id: lop.id, huong: 'len' })}>{Icon.len(14)}</button>
@@ -374,7 +374,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
       {lop.loai === 'anh' && (
         <div className="thuoc-tinh" style={{ paddingTop: 4 }}>
           <Truot nhan="Kích thước" gt={lop.rong} min={2} max={100} hs={100} donVi="%" doi={doi('rong')} khoa={`r-${lop.id}`} />
-          <Truot nhan="Bo góc" gt={lop.bo} min={0} max={200} doi={doi('bo')} khoa={`bo-${lop.id}`} />
+          {!lop.moHinh && <Truot nhan="Bo góc" gt={lop.bo} min={0} max={200} doi={doi('bo')} khoa={`bo-${lop.id}`} />}
           <label>Vị trí nhanh</label>
           <div className="phan-doan">
             {([['↖', 0.12, 0.12], ['↗', 0.88, 0.12], ['↙', 0.12, 0.88], ['↘', 0.88, 0.88], ['•', 0.5, 0.5]] as const).map(([k, x, y]) => (

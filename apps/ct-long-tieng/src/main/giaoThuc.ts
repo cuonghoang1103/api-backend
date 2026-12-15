@@ -63,11 +63,12 @@ export const CSP = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: ${SCHEME_MEDIA}:`,
+  // blob: — texture NHÚNG trong mô hình .glb (GLTFLoader tạo blob: từ chính bộ nhớ của trang rồi giải mã); không mở đường ra mạng.
+  `img-src 'self' data: blob: ${SCHEME_MEDIA}:`,
   `media-src ${SCHEME_MEDIA}:`,
   `font-src 'self' ${SCHEME_MEDIA}:`,
   // fetch() đọc tệp kho (shader GL) + ảnh lớp (giải mã sticker động) qua giao thức media của app — vẫn chỉ tệp main cho phép.
-  `connect-src 'self' ${SCHEME_MEDIA}:`,
+  `connect-src 'self' blob: ${SCHEME_MEDIA}:`,
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",

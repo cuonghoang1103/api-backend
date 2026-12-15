@@ -14,6 +14,7 @@ import { daiDung, dungTai, TEN_DUONG_CONG, type DuongCong } from './toc';
 import type { HieuUngNhip, MauToanBai } from './hieuUng';
 import { noiSuy, type KhoaHinh } from './hoatHinh';
 import { BA_CHIEU_MAC_DINH, type BaChieu } from './baChieu';
+import { laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { MAU_MOTION, taoMotion, type ThamSoMotion } from './motion';
 import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import {
@@ -31,6 +32,8 @@ export type Lenh =
   | { loai: 'themHinh'; kieu: KieuHinh; batDau: number; ketThuc?: number; thuocTinh?: PhanLop }
   | { loai: 'themNhan'; kyTu: string; batDau: number; ketThuc?: number; kieu?: PhanLop }
   | { loai: 'themChu3d'; noiDung?: string; batDau: number; ketThuc?: number; kieu?: PhanLop; baChieu?: Partial<BaChieu> }
+  | { loai: 'themLottie'; tep: string; tiLe: number; dai?: number; batDau: number; ketThuc?: number; kieu?: PhanLop; khoId?: string; lottie?: Partial<LopLottie> }
+  | { loai: 'themMoHinh3d'; tep: string; batDau: number; ketThuc?: number; kieu?: PhanLop; khoId?: string; moHinh?: Partial<LopMoHinh>; baChieu?: Partial<BaChieu> }
   | ({ loai: 'themMotion'; tiLe?: number } & ThamSoMotion)
   | { loai: 'suaLop'; id: string; thayDoi: PhanLop }
   | { loai: 'datKhoa'; id: string; t: number; thayDoi?: Partial<Omit<KhoaHinh, 't'>> }
@@ -86,8 +89,10 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   themHinh: 'Chèn hình trang trí: kieu = chu-nhat | tron | khung | gach | mui-ten; thuocTinh: mau, doMoNen, mauVien, day, bo, rong, cao, x, y, xoay.',
   themNhan: 'Chèn nhãn dán emoji (kyTu), kieu: co, x, y, xoay.',
   themChu3d: 'Chèn CHỮ 3D THẬT (khối đùn three.js, có ánh sáng — xuất ra video được): noiDung, batDau/ketThuc (giây dựng), kieu như themChu (font, co, mau #rrggbb, x, y…), baChieu {day 0.02..1 (độ dày), chatLieu kim-loai | bong | nhua | neon, dong khong | xoay | lac | bay-vao | lat | troi (chuyển động), tocDo 0.1..5, nghiengX/nghiengY −80..80 (độ, nghiêng cố định), mauCanh #rrggbb (màu mặt bên)}. Mặc định: kim loại, lắc qua lại. Hợp cho tiêu đề, logo chữ; chữ dài nên để co ≤ 120.',
+  themLottie: 'Chèn lớp HOẠT HÌNH LOTTIE từ tệp .json đã có trong thư mục tài nguyên (tep = tên do app đặt, đuôi .json — thường lấy qua công cụ them_tu_kho với mục kho loại lottie, không tự đặt tên): tiLe = rộng/cao khung Lottie, dai = độ dài một vòng (giây), batDau/ketThuc (giây dựng), kieu: x, y (tâm 0..1), rong (0..1 bề rộng khung), doMo, xoay, bo; lottie {tocDo 0.1..5, lap true|false (false = chạy một lần rồi đứng ở khung cuối)}. Xem trước và bản xuất vẽ đúng cùng khung theo giây. Sửa tiếp bằng suaLop {lottie: {tocDo, lap}}.',
+  themMoHinh3d: 'Chèn lớp MÔ HÌNH 3D glTF từ tệp .glb đã có trong thư mục tài nguyên (tep đuôi .glb — thường lấy qua them_tu_kho với mục kho loại mo-hinh-3d): batDau/ketThuc (giây dựng), kieu: x, y, rong (0..1 — cạnh ô vuông chứa mô hình so với bề rộng khung), doMo, xoay; baChieu {dong khong | xoay | lac | bay-vao | lat | troi (mặc định xoay), tocDo 0.1..5, nghiengX/nghiengY −80..80 (độ)} = xoay / lắc theo thời gian, ánh sáng như chữ 3D; moHinh {coHoatHinh true = chạy hoạt hoạ glTF của tệp theo giây, tocDo 0..5, lap, dai (giây của hoạt hoạ)}. Sửa tiếp bằng suaLop {baChieu: {…}, moHinh: {…}}.',
   themMotion: 'Chèn một MẪU MOTION dựng sẵn (nhóm lớp chữ + hình có sẵn chuyển động, một lần hoàn tác): mau lower-third (bảng tên góc dưới; chu [tên, chức danh]) | intro (tiêu đề hiện từng từ; chu [tiêu đề, dòng phụ]; baChieu true = tiêu đề 3D bay vào) | outro (chu [lời chào, chữ trên nút, dòng cuối]) | dem-so (số chạy từ tu tới den, truoc/sau = ký hiệu trước/sau số như "+", "%", " ₫"; chu [nhãn dưới số]) | gach-dau-dong (chu = các ý, hiện dần từng dòng, tối đa 8). batDau (giây dựng), ketThuc tuỳ chọn, mau1 = màu nhấn, mau2 = màu nền/tấm lót (#rrggbb). Sau khi chèn, từng lớp sửa tiếp bằng suaLop.',
-  suaLop: 'Sửa thuộc tính một lớp theo id (mọi trường của lớp trừ loai/id; batDau/ketThuc để dời thời gian). Thêm: hoatHinh {vao, ra, daiVao, daiRa} (kieu: khong|mo|phong|thu|truot-len|truot-xuong|truot-trai|truot-phai|nhoe|nay|xoay; null = bỏ); sauNguoi true = nằm sau người trong video; matNa {hinh tron|chu-nhat|ngang|doc, mem 0..1 (mềm viền), dao (giữ phần ngoài), co 0.1..2} (null = bỏ); hoaTron screen|add|lighten|color-dodge|overlay|soft-light|multiply|darken|difference (hoà trộn với video; null = thường). Lớp chữ: chuDong {kieu tung-tu|karaoke|go-chu|nay-tu, tu [giây từ đầu lớp của từng từ, rỗng = rải đều], daiTu, mauTu [#màu xoay vòng], nhoe} (null = bỏ), phatSang 0..1, khoi3d 0..1 (chữ khối), phoiCanh −1..1 (nghiêng 3D); font có thể là font kho (Playfair Display, Lora, Anton, Oswald, Montserrat…); baChieu {day, chatLieu kim-loai|bong|nhua|neon, dong khong|xoay|lac|bay-vao|lat|troi, tocDo, nghiengX, nghiengY, mauCanh} = chữ 3D thật (null = về chữ phẳng); demSo {tu, den, thapPhan 0..3, truoc, sau, dai (giây chạy, 0 = 80 % lớp), nhom} = số chạy từ tu tới den (null = bỏ); neo trai | phai = x là mép chữ thay vì tâm (null = tâm). Lớp ảnh: baChieu như trên = logo 3D đùn khối từ viền PNG / hình SVG; thiSai {kieu zoom|lia-ngang|lia-doc|vong|lac, manh 0..1, tocDo} = parallax 2.5D (cần bản đồ chiều sâu — tạo bằng nút "Tạo chiều sâu" ở bảng thuộc tính ảnh; null = tắt).',
+  suaLop: 'Sửa thuộc tính một lớp theo id (mọi trường của lớp trừ loai/id; batDau/ketThuc để dời thời gian). Thêm: hoatHinh {vao, ra, daiVao, daiRa} (kieu: khong|mo|phong|thu|truot-len|truot-xuong|truot-trai|truot-phai|nhoe|nay|xoay; null = bỏ); sauNguoi true = nằm sau người trong video; matNa {hinh tron|chu-nhat|ngang|doc, mem 0..1 (mềm viền), dao (giữ phần ngoài), co 0.1..2} (null = bỏ); hoaTron screen|add|lighten|color-dodge|overlay|soft-light|multiply|darken|difference (hoà trộn với video; null = thường). Lớp chữ: chuDong {kieu tung-tu|karaoke|go-chu|nay-tu, tu [giây từ đầu lớp của từng từ, rỗng = rải đều], daiTu, mauTu [#màu xoay vòng], nhoe} (null = bỏ), phatSang 0..1, khoi3d 0..1 (chữ khối), phoiCanh −1..1 (nghiêng 3D); font có thể là font kho (Playfair Display, Lora, Anton, Oswald, Montserrat…); baChieu {day, chatLieu kim-loai|bong|nhua|neon, dong khong|xoay|lac|bay-vao|lat|troi, tocDo, nghiengX, nghiengY, mauCanh} = chữ 3D thật (null = về chữ phẳng); demSo {tu, den, thapPhan 0..3, truoc, sau, dai (giây chạy, 0 = 80 % lớp), nhom} = số chạy từ tu tới den (null = bỏ); neo trai | phai = x là mép chữ thay vì tâm (null = tâm). Lớp ảnh: baChieu như trên = logo 3D đùn khối từ viền PNG / hình SVG; thiSai {kieu zoom|lia-ngang|lia-doc|vong|lac, manh 0..1, tocDo} = parallax 2.5D (cần bản đồ chiều sâu — tạo bằng nút "Tạo chiều sâu" ở bảng thuộc tính ảnh; null = tắt). Lớp Lottie (tep .json): lottie {tocDo 0.1..5, lap}. Lớp mô hình 3D (tep .glb): baChieu {dong, tocDo, nghiengX, nghiengY} = xoay / lắc, moHinh {coHoatHinh, tocDo 0..5, lap} = hoạt hoạ glTF.',
   datKhoa: 'Đặt / sửa khung hoá (keyframe) của lớp tại giây dựng t: x, y (0..1), tiLe (phóng, 1 = gốc), xoay (độ), doMo, em (tuyen|vao|ra|vao-ra|nay|giu = đường cong tới khoá sau). Khoá mới lấy giá trị đang hiện ở t rồi đè trường được truyền.',
   xoaKhoa: 'Xoá khung hoá của lớp tại giây dựng t (bỏ t = xoá mọi khoá).',
   xoaLop: 'Xoá lớp theo id.',
@@ -190,6 +195,18 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       const bc = { ...BA_CHIEU_MAC_DINH, ...(typeof lenh.baChieu === 'object' && lenh.baChieu ? lenh.baChieu : {}) };
       return themLop(d, { x: 0.5, y: 0.45, co: 150, mau: '#f3c26b', bong: false, ...k, loai: 'chu', noiDung, ten: `3D · ${noiDung.slice(0, 34)}`, baChieu: bc, ...khung(lenh.batDau, lenh.ketThuc) });
     }
+    case 'themLottie': {
+      if (!laTepLottie(lenh.tep)) return { duAn: d, loi: 'themLottie cần tep đuôi .json trong thư mục tài nguyên (dùng them_tu_kho để lấy từ kho).' };
+      const k = (lenh.kieu ?? {}) as Record<string, unknown>;
+      const lt = { ...(typeof lenh.lottie === 'object' && lenh.lottie ? lenh.lottie : {}), ...(so(lenh.dai) ? { dai: lenh.dai } : {}) };
+      return themLop(d, { x: 0.5, y: 0.45, rong: 0.3, ...k, loai: 'anh', tep: lenh.tep, tiLe: so(lenh.tiLe) ? lenh.tiLe : 1, lottie: lt, ten: typeof k.ten === 'string' && k.ten ? k.ten : 'Lottie', ...(typeof lenh.khoId === 'string' ? { khoId: lenh.khoId } : {}), ...khung(lenh.batDau, lenh.ketThuc) });
+    }
+    case 'themMoHinh3d': {
+      if (!laTepMoHinh(lenh.tep)) return { duAn: d, loi: 'themMoHinh3d cần tep đuôi .glb trong thư mục tài nguyên (dùng them_tu_kho để lấy từ kho).' };
+      const k = (lenh.kieu ?? {}) as Record<string, unknown>;
+      const bc = { ...BA_CHIEU_MAC_DINH, dong: 'xoay', ...(typeof lenh.baChieu === 'object' && lenh.baChieu ? lenh.baChieu : {}) };
+      return themLop(d, { x: 0.5, y: 0.5, rong: 0.3, ...k, loai: 'anh', tep: lenh.tep, tiLe: 1, bo: 0, moHinh: typeof lenh.moHinh === 'object' && lenh.moHinh ? lenh.moHinh : {}, baChieu: bc, ten: typeof k.ten === 'string' && k.ten ? k.ten : 'Mô hình 3D', ...(typeof lenh.khoId === 'string' ? { khoId: lenh.khoId } : {}), ...khung(lenh.batDau, lenh.ketThuc) });
+    }
     case 'themMotion': {
       if (!MAU_MOTION.includes(lenh.mau)) return { duAn: d, loi: `Không có mẫu motion "${String(lenh.mau)}" (có: ${MAU_MOTION.join(', ')}).` };
       const R = so(lenh.tiLe) && lenh.tiLe > 0 ? lenh.tiLe : d.xuat.khung === '9:16' ? 9 / 16 : d.xuat.khung === '1:1' ? 1 : 16 / 9;
@@ -215,7 +232,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       delete thayDoi.loai;
       delete thayDoi.id;
       // Gộp sâu cho vien/nen (sửa một trường không xoá các trường kia).
-      for (const k of ['vien', 'nen', 'hoatHinh', 'chuDong', 'matNa', 'baChieu', 'thiSai', 'demSo'] as const) {
+      for (const k of ['vien', 'nen', 'hoatHinh', 'chuDong', 'matNa', 'baChieu', 'thiSai', 'demSo', 'lottie', 'moHinh'] as const) {
         if (k in cu && typeof thayDoi[k] === 'object' && thayDoi[k]) thayDoi[k] = { ...(cu as unknown as Record<string, object>)[k], ...(thayDoi[k] as object) };
       }
       const l = chuanHoaLop({ ...cu, ...thayDoi, id: cu.id, loai: cu.loai }, i);

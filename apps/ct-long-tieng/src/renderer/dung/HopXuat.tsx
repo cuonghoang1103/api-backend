@@ -14,6 +14,7 @@ import type { ThucHien } from './TrinhDung';
 import { choFont, veLopPhu, type KhoAnh } from './ve';
 import { dangKyFontKho } from './fontKho';
 import { laAnhDong, napAnhDong } from './anhDong';
+import { napLopDong } from './lopDong';
 import { veChuyenGLPhien } from './glChuyen';
 import { canhBaoDoDai, PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
 import { trangThaiXuatAi } from './troLyCongCu';
@@ -74,7 +75,9 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     for (const l of duAn.lop) {
       if (l.loai !== 'anh' || l.an) continue;
       const u = await window.ctlt.docAnhLop(mucId, l.tep);
-      if (u) await napAnhDong(l.tep, u);
+      // Lottie / mô hình .glb: nạp xong mới vẽ (vẽ là đồng bộ); chúng tự khai khoảng động qua `khoangDong`.
+      if (u && (l.lottie || l.moHinh)) await napLopDong(l.tep, u);
+      else if (u) await napAnhDong(l.tep, u);
     }
     const duAnGoc = duAn;
     duAn = { ...duAnGoc, lop: duAnGoc.lop.map((l) => (l.loai === 'anh' && laAnhDong(l.tep) ? { ...l, dong: true } : l)) };

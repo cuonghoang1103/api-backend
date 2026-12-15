@@ -17,7 +17,8 @@ import { laDuongKho } from './kho';
 import { khoangDong, type ChuDong, type Em, type HoatHinh, type KhoaHinh, type KieuVao } from './hoatHinh';
 import { DAI_MAU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type DaiMau, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
-import { chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
+import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
+import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
@@ -131,6 +132,10 @@ export interface LopAnh extends LopGoc {
   baChieu?: BaChieu;
   /** Parallax 2.5D: bản đồ chiều sâu + máy quay ảo. */
   thiSai?: ThiSai;
+  /** Hoạt hình Lottie (tệp `.json`): vẽ đúng khung theo giây của lớp. */
+  lottie?: LopLottie;
+  /** Mô hình 3D glTF (tệp `.glb`): xoay / lắc theo `baChieu`, hoạt hoạ glTF theo giây. */
+  moHinh?: LopMoHinh;
 }
 
 export interface LopHinh extends LopGoc {
@@ -393,7 +398,7 @@ function chuanHoaChuDong(v: unknown): ChuDong | undefined {
   };
 }
 /** Tên tệp tài nguyên: chỉ `<hex>.<đuôi ảnh>` do main tự đặt. */
-export const laTenTaiNguyen = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8,64}\.(png|jpe?g|webp|svg)$/i.test(v);
+export const laTenTaiNguyen = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8,64}\.(png|jpe?g|webp|svg|json|glb)$/i.test(v);
 
 const VO_HAN = 24 * 3600;
 
@@ -425,6 +430,13 @@ export function chuanHoaAmPhu(v: unknown, i: number): AmPhu | null {
 function moRongChuLop(o: Record<string, unknown>, dai: number): ReturnType<typeof moRongChu> & { noiDung?: string } {
   const m = moRongChu(o);
   return m.demSo ? { ...m, noiDung: chuDemSo(m.demSo, Infinity, dai) } : m;
+}
+
+/** Trường mở rộng của lớp ảnh theo ĐUÔI TỆP: `.json` = Lottie, `.glb` = mô hình 3D (luôn có tư thế `baChieu`), còn lại = ảnh. */
+function moRongAnhLop(o: Record<string, unknown>, tep: string): { baChieu?: BaChieu; thiSai?: ThiSai; lottie?: LopLottie; moHinh?: LopMoHinh } {
+  if (laTepLottie(tep)) return { lottie: chuanHoaLottie(o.lottie) };
+  if (laTepMoHinh(tep)) return { moHinh: chuanHoaMoHinh(o.moHinh), baChieu: chuanHoaBaChieu(o.baChieu) ?? { ...BA_CHIEU_MAC_DINH, dong: 'xoay' } };
+  return moRongAnh(o);
 }
 
 export function chuanHoaLop(v: unknown, i: number): Lop | null {
@@ -475,7 +487,7 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
       };
     case 'anh':
       if (!laTenTaiNguyen(o.tep)) return null;
-      return { ...goc, loai: 'anh', tep: o.tep, tiLe: so(o.tiLe, 1, 0.05, 20), bo: so(o.bo, 0, 0, 500), ...(typeof o.khoId === 'string' && o.khoId ? { khoId: o.khoId.slice(0, 300) } : {}), ...moRongAnh(o) };
+      return { ...goc, loai: 'anh', tep: o.tep, tiLe: so(o.tiLe, 1, 0.05, 20), bo: so(o.bo, 0, 0, 500), ...(typeof o.khoId === 'string' && o.khoId ? { khoId: o.khoId.slice(0, 300) } : {}), ...moRongAnhLop(o, o.tep) };
     case 'hinh':
       return {
         ...goc, loai: 'hinh',

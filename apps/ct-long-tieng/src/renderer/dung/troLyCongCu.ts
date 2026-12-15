@@ -16,6 +16,7 @@ import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimelin
 import { dichLenh, docMauDuAnKho, thayThamChieu, docPresetMotion, MAU_DU_AN, type MaMauDuAn, type MauDuAn } from '../../shared/mauDuAn';
 import { urlKho } from './KhoLuoi';
 import { CONG_CU_THEM } from './congCu';
+import { napLopDong, thongTinLopDong } from './lopDong';
 import { vietSrt } from '../../shared/duAn';
 import type { ThucHien } from './TrinhDung';
 
@@ -89,13 +90,13 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       return { ketQua: ds.length ? ds : 'Bản dựng chưa có phụ đề (người dùng có thể bấm "Tạo phụ đề tự động" ở thẻ Phụ đề).' };
     }
     case 'doc_kho': {
-      const MAP: Record<string, string[]> = { font: ['font'], nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], lut: ['mau'], 'lop-phu': ['lop-phu'], sticker: ['sticker', 'sticker-dong'], 'chuyen-canh': ['chuyen-canh'], khung: ['khung'] };
+      const MAP: Record<string, string[]> = { font: ['font'], nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], lut: ['mau'], 'lop-phu': ['lop-phu'], sticker: ['sticker', 'sticker-dong'], 'chuyen-canh': ['chuyen-canh'], khung: ['khung'], lottie: ['lottie'], 'mo-hinh-3d': ['mo-hinh-3d'] };
       const loai = typeof o.loai === 'string' ? MAP[o.loai] : null;
       const tim = typeof o.tim === 'string' ? boDau(o.tim) : '';
       if (!loai && !tim) {
         const dem: Record<string, number> = {};
         for (const m of n.kho) dem[m.loai] = (dem[m.loai] ?? 0) + 1;
-        return { ketQua: { soMuc: dem, goiY: 'Gọi lại với loai = font | nhac | sfx | lut | lop-phu | sticker | chuyen-canh | khung.' } };
+        return { ketQua: { soMuc: dem, goiY: 'Gọi lại với loai = font | nhac | sfx | lut | lop-phu | sticker | chuyen-canh | khung | lottie | mo-hinh-3d.' } };
       }
       return {
         ketQua: n.kho.filter((m) => (!loai || loai.includes(m.loai)) && (!tim || timKho(m, tim))).slice(0, 300).map((m) => {
@@ -348,6 +349,33 @@ async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{
         kieu: { x: typeof o.x === 'number' ? o.x : 0.5, y: typeof o.y === 'number' ? o.y : khung ? 0.5 : 0.45, rong: typeof o.rong === 'number' ? o.rong : khung ? 1 : 0.16, ten: m.tenVi },
       }, gop);
       return kq.loi ? { loi: kq.loi } : { ketQua: { ok: true, idMoi: kq.idMoi, ghiChu: 'Lớp ảnh mới — sửa vị trí/hiệu ứng bằng suaLop/datKhoa theo idMoi.' } };
+    }
+    case 'lottie':
+    case 'mo-hinh-3d': {
+      if (!m.duongDan) return { loi: 'Mục kho thiếu tệp.' };
+      const r = await window.ctlt.khoVaoMuc(n.mucId, m.duongDan);
+      if (!r.ok || !r.tep || !r.url) return { loi: r.loi ?? 'Không lấy được tệp từ kho.' };
+      // Nạp ngay để biết kích thước / độ dài thật của tệp (ghi vào lớp ⇒ bản xuất chia khung đúng).
+      if (!(await napLopDong(r.tep, r.url))) return { loi: m.loai === 'lottie' ? 'Không đọc được hoạt hình Lottie này.' : 'Không đọc được mô hình .glb này.' };
+      const tt = thongTinLopDong(r.tep);
+      const kieu = { x: typeof o.x === 'number' ? o.x : 0.5, y: typeof o.y === 'number' ? o.y : 0.5, rong: typeof o.rong === 'number' ? o.rong : 0.3, ten: m.tenVi };
+      if (m.loai === 'lottie') {
+        const dai = tt?.dai || x.thoiLuong || 0;
+        const lap = typeof o.lap === 'boolean' ? o.lap : m.lapLai !== false;
+        const ketThuc = typeof o.ketThuc === 'number' ? o.ketThuc : batDau + Math.max(3, Math.min(dai || 3, 30));
+        const kq = n.thucHien({
+          loai: 'themLottie', tep: r.tep, tiLe: tt ? tt.w / tt.h : m.kich ? m.kich.w / m.kich.h : 1, dai, khoId: m.id, batDau, ketThuc, kieu,
+          lottie: { lap, ...(typeof o.tocDo === 'number' ? { tocDo: o.tocDo } : {}) },
+        }, gop);
+        return kq.loi ? { loi: kq.loi } : { ketQua: { ok: true, idMoi: kq.idMoi, dai: tron(dai), ghiChu: 'Lớp hoạt hình Lottie — sửa tốc độ / lặp bằng suaLop {lottie: {tocDo, lap}}, vị trí / cỡ bằng suaLop {x, y, rong}.' } };
+      }
+      const coHoatHinh = !!tt?.coHoatHinh;
+      const kq = n.thucHien({
+        loai: 'themMoHinh3d', tep: r.tep, khoId: m.id, batDau, ketThuc: typeof o.ketThuc === 'number' ? o.ketThuc : batDau + 5, kieu,
+        moHinh: { coHoatHinh, dai: tt?.dai ?? 0, ...(typeof o.tocDo === 'number' ? { tocDo: o.tocDo } : {}), ...(typeof o.lap === 'boolean' ? { lap: o.lap } : {}) },
+        ...(typeof o.dong === 'string' ? { baChieu: { dong: o.dong as 'xoay' } } : {}),
+      }, gop);
+      return kq.loi ? { loi: kq.loi } : { ketQua: { ok: true, idMoi: kq.idMoi, coHoatHinh, ghiChu: 'Lớp mô hình 3D — xoay / lắc bằng suaLop {baChieu: {dong, tocDo, nghiengX, nghiengY}}, hoạt hoạ glTF bằng suaLop {moHinh: {coHoatHinh, tocDo, lap}}.' } };
     }
     case 'mau': {
       const r = n.thucHien({ loai: 'datMau', thayDoi: { lut: m.duongDan, lutTen: m.tenVi, ...(typeof o.manh === 'number' ? { lutManh: o.manh } : {}) } }, gop);

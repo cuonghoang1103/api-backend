@@ -21,7 +21,7 @@ const MIME: Record<string, string> = {
   mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mkv: 'video/x-matroska',
   srt: 'text/plain; charset=utf-8', vtt: 'text/vtt; charset=utf-8',
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml',
-  mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', ogg: 'audio/ogg',
+  mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', ogg: 'audio/ogg', aac: 'audio/aac', flac: 'audio/flac', opus: 'audio/ogg',
   ttf: 'font/ttf', otf: 'font/otf', woff2: 'font/woff2',
 };
 
@@ -131,7 +131,8 @@ export function phucVuMedia(
     const phan = u.pathname.split('/').filter(Boolean).map((s) => decodeURIComponent(s));
     if (phan.length !== 2) return new Response('Bad request', { status: 400 });
     const p = duongDanTep(layGoc(), phan[0], phan[1]);
-    if (!p || !/\.(mp4|m4v|webm|mkv|mov|srt|vtt|png|jpe?g|webp)$/i.test(p)) return new Response('Forbidden', { status: 403 });
+    // Tệp tiếng mic rời nhập vào thư viện (I4 — đồng bộ theo sóng âm, thay tiếng camera) cũng phát được.
+    if (!p || !/\.(mp4|m4v|webm|mkv|mov|srt|vtt|png|jpe?g|webp|m4a|mp3|wav|aac|flac|ogg|opus)$/i.test(p)) return new Response('Forbidden', { status: 403 });
     return traTep(p, req.headers.get('range'));
   });
 }

@@ -35,8 +35,14 @@ const thuMucTaiNguyen = (ctx, nen) => (nen === 'darwin'
 function chepKhoLoi(ctx, nen) {
   const nguon = process.env.CTLT_KHO_LOI_NGUON || path.join(require('node:os').homedir(), 'Documents', 'ct-studio-kho', '_loi');
   if (!fs.existsSync(path.join(nguon, 'kho.json'))) {
-    console.log(`[after-pack] ⚠ không có kho lõi (${nguon}/kho.json) — bản này KHÔNG kèm kho lõi`);
-    return;
+    const thongBao = `không có kho lõi (${nguon}/kho.json) — bản này KHÔNG kèm kho lõi (Meme & hài, nhạc, SFX… chỉ còn tải theo yêu cầu)`;
+    // Bản thử `--dir` (hoặc cố ý bỏ: CTLT_KHO_LOI_NGUON=/khong-co) ⇒ chỉ nhắc. Bản PHÁT HÀNH (dmg/zip/nsis…) thiếu kho lõi
+    // ⇒ trên CI: cảnh báo nổi trong GitHub Actions (CI không có _loi); trên máy: DỪNG, trừ khi CTLT_CHO_PHEP_THIEU_KHO_LOI=1.
+    const banPhatHanh = (ctx.targets ?? []).some((t) => t && t.name && t.name !== 'dir');
+    const coYBo = process.env.CTLT_KHO_LOI_NGUON === '/khong-co' || process.env.CTLT_CHO_PHEP_THIEU_KHO_LOI === '1';
+    if (!banPhatHanh || coYBo) { console.log(`[after-pack] ⚠ ${thongBao}`); return; }
+    if (process.env.CI) { console.log(`::warning title=CT Studio thiếu kho lõi::${thongBao}`); return; }
+    throw new Error(`[after-pack] ✗ ${thongBao}. Dựng kho lõi (_cong-cu/dong_goi_loi.py) hoặc đặt CTLT_CHO_PHEP_THIEU_KHO_LOI=1 nếu cố ý.`);
   }
   const dich = path.join(thuMucTaiNguyen(ctx, nen), 'kho-loi');
   fs.rmSync(dich, { recursive: true, force: true });

@@ -25,16 +25,44 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'tao_do_sau', 'ap_mau_du_an',
   // cong-cu/brand.json
   'doc_brand', 'sua_brand', 'ap_brand',
+  // cong-cu/cong-thuc.json
+  'danh_sach_cong_thuc', 'chay_cong_thuc',
+  // cong-cu/dang-bai.json
+  'hang_dang_bai',
+  // cong-cu/dong-bo.json
+  'dong_bo_nguon',
   // cong-cu/g1.json
   'chuan_bi_nguon', 'de_xuat_dung', 'dung_theo_de_xuat', 'hook_ab', 'cho_xuat_xong',
   // cong-cu/hang-dem.json
   'hang_dem', 'ex_hang_ngay',
+  // cong-cu/hoc-tieng-anh.json
+  'phu_de_song_ngu', 'danh_dau_tu', 'xuat_tu_vung', 'cham_phat_am',
   // cong-cu/kho.json
   'tim_cho_vap', 'ghi_nguon_du_an', 'tai_kho',
+  // cong-cu/khoi-vai.json
+  'doc_khoi_vai', 'khoi_gop', 'khoi_thao_tac', 'vai_gan', 'vai_bat_tat', 'xuat_stems',
+  // cong-cu/lam-sach.json
+  'lam_sach_tieng', 'doc_lam_sach',
+  // cong-cu/lenh-noi.json
+  'xoa_doan', 'chuyen_canh', 'cat_theo_nhip', 'tim_moc',
+  // cong-cu/loi.json
+  'doc_loi', 'xoa_theo_loi', 'bo_cau_quay_lai',
+  // cong-cu/look.json
+  'doc_look', 'ap_look',
+  // cong-cu/mixer.json
+  'mixer', 'do_am',
+  // cong-cu/multicam.json
+  'multicam_tao', 'multicam_chuyen', 'multicam_tu_dong',
+  // cong-cu/nhac-chu.json
+  'nap_kich_ban_nhac_chu',
+  // cong-cu/quay.json
+  'trang_thai_quay',
   // cong-cu/soat.json
   'soat_ban_xuat', 'sua_loi_soat', 'goi_dang_bai',
   // cong-cu/stock.json
   'dat_hdri',
+  // cong-cu/tu-zoom.json
+  'tu_zoom_con_tro',
   // cong-cu/ung-dung.json (mo_du_an là `chiNgoai` — chỉ Claude Code ngoài app, Trợ lý trong app không có)
   'trang_thai_app', 'danh_sach_muc',
 ]);

@@ -21,9 +21,9 @@ export default {
     'wdp301-5-1-core-feature': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/05-tinh-nang-loi/05-01-tinh-nang-loi-a5f8391b.mp4' }, defaultVideoTrack: 'VI'},
     'wdp301-gioi-thieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-01-gioi-thieu-wdp301-f611ddc6.mp4' }, defaultVideoTrack: 'VI'},
     'wdp301-clo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-03-chuan-dau-ra-clo-6e3c63e2.mp4' }, defaultVideoTrack: 'VI'},
-    'wdp301-d0-7-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-07-bat-dau-tai-day-7b53def9.mp4' }, defaultVideoTrack: 'VI' },
-    'wdp301-d1-5-viet-srs': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-05-viet-srs-dung-thu-giang-vien-cham-1ba68f0e.mp4' }, defaultVideoTrack: 'VI' },
-    'wdp301-d1-6-lap-ke-hoach-iteration': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-06-lap-ke-hoach-iteration-147f786e.mp4' }, defaultVideoTrack: 'VI' },
-    'wdp301-d2-2-thiet-ke-sds-csdl': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-02-thiet-ke-sds-csdl-d0735700.mp4' }, defaultVideoTrack: 'VI' },
+    'wdp301-d0-7-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-07-bat-dau-tai-day-7b53def9.mp4' }, defaultVideoTrack: 'VI'},
+    'wdp301-d1-5-viet-srs': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-05-viet-srs-dung-thu-giang-vien-cham-1ba68f0e.mp4' }, defaultVideoTrack: 'VI'},
+    'wdp301-d1-6-lap-ke-hoach-iteration': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-06-lap-ke-hoach-iteration-147f786e.mp4' }, defaultVideoTrack: 'VI'},
+    'wdp301-d2-2-thiet-ke-sds-csdl': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-02-thiet-ke-sds-csdl-d0735700.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

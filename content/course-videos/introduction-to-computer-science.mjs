@@ -88,6 +88,6 @@ export default {
     'csi104-n4-1-may-tinh-hien-dai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/16-may-tinh-hien-dai-ao-hoa-dam-may-ai/16-01-n4-1-may-tinh-hien-dai-3e1f858d.mp4' }, defaultVideoTrack: 'VI'},
     'csi104-n3-1-duong-ong-bien-dich': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/15-tu-ma-nguon-toi-chuong-trinh-dang-chay/15-01-n3-1-duong-ong-bien-dich-abfbf193.mp4' }, defaultVideoTrack: 'VI'},
     'csi104-8-2-cac-giai-doan': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/08-cong-nghe-phan-mem/08-02-cac-giai-doan-8d3d6467.mp4' }, defaultVideoTrack: 'VI'},
-    'csi104-3-4-phep-dich': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-04-phep-dich-fa967a03.mp4' }, defaultVideoTrack: 'VI' },
+    'csi104-3-4-phep-dich': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-04-phep-dich-fa967a03.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

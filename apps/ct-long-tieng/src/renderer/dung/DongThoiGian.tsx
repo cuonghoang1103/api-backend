@@ -16,6 +16,7 @@ import { hetVideoPhu, type AmPhu, type CauTg, type Clip, type DuAn, type Lop, ty
 import type { TuLieu } from '../../shared/ipc';
 import { Icon } from '../Hinh';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
+import { HangMulticam, TenRanhMulticam } from './RanhMulticam';
 
 const CAO_THUOC = 24;
 /** Rãnh tiếng: đủ cao để sóng âm đọc được. Rãnh lớp phủ 24px đặt ở CSS (.ranh). */
@@ -597,6 +598,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
         {duAn.videoPhu.length > 0 && (
           <div className="ten-ranh phu" data-goi-y="Video phủ"><i style={{ background: 'var(--clip-phu)' }} /><span>Video phủ</span></div>
         )}
+        <TenRanhMulticam duAn={duAn} />
         <div className="nhom-chinh">
           {ranhChinh.map((r) => (
             <div key={r.k} className="ten-ranh" style={r.cao ? { height: r.cao } : undefined} data-goi-y={r.ten}>
@@ -627,6 +629,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
           <div className="nhom-phu">
             {hangLop}
             {hangVideoPhu}
+            <HangMulticam duAn={duAn} pps={pps} tua={tua} thucHien={thucHien} />
           </div>
           <div className="nhom-chinh">
             <div className="ranh ranh-video" style={{ height: CAO_VIDEO }} onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>

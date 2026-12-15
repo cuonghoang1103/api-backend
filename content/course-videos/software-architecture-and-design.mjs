@@ -104,7 +104,7 @@ export default {
     'swd392-6-1-defense': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/06-project-van-dap-on-thi/06-01-checklist-project-van-dap-ee8eab42.mp4' }, defaultVideoTrack: 'VI'},
     'swd392-6-2-exam-question-bank': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/06-project-van-dap-on-thi/06-02-on-thi-ngan-hang-cau-hoi-clo-e546501e.mp4' }, defaultVideoTrack: 'VI'},
     'swd392-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-08-chuan-dau-ra-d3300f03.mp4' }, defaultVideoTrack: 'VI'},
-    'swd392-on-ch5': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-04-on-ch5-thiet-ke-cung-ai-bay-ban-nhap-8b3c47db.mp4' }, defaultVideoTrack: 'VI' },
-    'swd392-cs5-on': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-19-cs5-bai-tap-do-an-phong-van-435ba9e7.mp4' }, defaultVideoTrack: 'VI' },
+    'swd392-on-ch5': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-04-on-ch5-thiet-ke-cung-ai-bay-ban-nhap-8b3c47db.mp4' }, defaultVideoTrack: 'VI'},
+    'swd392-cs5-on': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-19-cs5-bai-tap-do-an-phong-van-435ba9e7.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

@@ -123,7 +123,7 @@ export default {
     'csd201-on-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/11-on-thi-pe-fe/11-01-on-pe-85-phut-bdbe72f3.mp4' }, defaultVideoTrack: 'VI'},
     'csd201-ngan-hang-cau-hoi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/11-on-thi-pe-fe/11-02-ngan-hang-cau-hoi-tron-bc56540f.mp4' }, defaultVideoTrack: 'VI'},
     'csd201-tai-lieu-tham-khao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-tron-3c7902e3.mp4' }, defaultVideoTrack: 'VI'},
-    'csd201-final-exam-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-01-practical-exam-9bde6932.mp4' }, defaultVideoTrack: 'VI' },
-    'csd201-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-02-final-exam-6b4225e0.mp4' }, defaultVideoTrack: 'VI' },
+    'csd201-final-exam-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-01-practical-exam-9bde6932.mp4' }, defaultVideoTrack: 'VI'},
+    'csd201-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/data-structures-and-algorithms/12-thi-cuoi-ky/12-02-final-exam-6b4225e0.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

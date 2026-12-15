@@ -74,6 +74,6 @@ export default {
     'tst-10b-4-du-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-04-du-lieu-4d0f3ccb.mp4' }, defaultVideoTrack: 'VI'},
     'tst-10b-5-newman-ci': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-05-newman-ci-9cad2c04.mp4' }, defaultVideoTrack: 'VI'},
     'tst-10b-6-mock-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-06-mock-cong-cu-e591f0f2.mp4' }, defaultVideoTrack: 'VI'},
-    'tst-10b-7-lab-postman': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman/10b-07-lab-postman-ea70a572.mp4' }, defaultVideoTrack: 'VI' },
+    'tst-10b-7-lab-postman': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-07-lab-postman-c755be88.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

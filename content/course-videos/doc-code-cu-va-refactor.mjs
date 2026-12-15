@@ -55,6 +55,6 @@ export default {
     'lgc-7-3-openrewrite': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-03-openrewrite-b42a8c01.mp4' }, defaultVideoTrack: 'VI'},
     'lgc-7-4-node': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-04-node-a2e964ae.mp4' }, defaultVideoTrack: 'VI'},
     'lgc-8-4-nguoi-viet-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-04-nguoi-viet-cu-0ed8d2b7.mp4' }, defaultVideoTrack: 'VI'},
-    'lgc-5-1-co-ban': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-01-co-ban-958a73ce.mp4' }, defaultVideoTrack: 'VI' },
+    'lgc-5-1-co-ban': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-01-co-ban-958a73ce.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

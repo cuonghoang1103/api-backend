@@ -44,7 +44,7 @@ export default {
     'prn212-flm-b063': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/00-gioi-thieu-mon-hoc/14-06-du-an-nhom-genai-pbl-78022d98.mp4' }, defaultVideoTrack: 'VI'},
     'prn212-2-1-csharp-basics': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/02-lap-trinh-csharp/02-01-csharp-kieu-luong-ngoai-le-6095e347.mp4' }, defaultVideoTrack: 'VI'},
     'prn212-flm-b013': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/04-collections-generics/04-00-session-13-slide-chuong-4-collections-generics-cabcbe13.mp4' }, defaultVideoTrack: 'VI'},
-    'prn212-9-1-files-io': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/09-file-system-io/09-01-tep-luong-system-io-0ad5f62d.mp4' }, defaultVideoTrack: 'VI' },
-    'prn212-10-1-xml-json': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/10-xml-json/10-01-lam-viec-voi-xml-json-16491b1e.mp4' }, defaultVideoTrack: 'VI' },
+    'prn212-9-1-files-io': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/09-file-system-io/09-01-tep-luong-system-io-0ad5f62d.mp4' }, defaultVideoTrack: 'VI'},
+    'prn212-10-1-xml-json': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/prn212-basis-cross-platform-application-programming-with-net/10-xml-json/10-01-lam-viec-voi-xml-json-16491b1e.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

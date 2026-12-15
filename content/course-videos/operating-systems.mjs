@@ -102,6 +102,6 @@ export default {
     'osg202-slide-cs8-3': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-31-slide-cs8-capstone-tron-9fe3e1cf.mp4' }, defaultVideoTrack: 'VI'},
     'osg202-cs8-on': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-32-thuc-hanh-cs8-tron-68304345.mp4' }, defaultVideoTrack: 'VI'},
     'osg202-on-fe-chien-thuat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/15-thi-cuoi-ky-on-fe/15-02-on-fe-chien-thuat-tron-fcc9f9c8.mp4' }, defaultVideoTrack: 'VI'},
-    'osg202-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/15-thi-cuoi-ky-on-fe/15-00-final-exam-ba7cc1fc.mp4' }, defaultVideoTrack: 'VI' },
+    'osg202-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/15-thi-cuoi-ky-on-fe/15-00-final-exam-ba7cc1fc.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

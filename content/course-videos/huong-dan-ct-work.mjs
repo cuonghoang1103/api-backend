@@ -22,13 +22,13 @@ export default {
   lessons: {
     /* ── Phần 1 — Người dùng mới & thành viên nhóm ── */
     'ctw-01-bat-dau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-01-bat-dau-6cb8dece.mp4' }, defaultVideoTrack: 'VI'},
-    'ctw-02-board-hang-ngay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-02-board-hang-ngay-08fb4f11.mp4' }, defaultVideoTrack: 'VI'},
-    'ctw-03-the-viec-chi-tiet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-03-the-viec-chi-tiet-2218a669.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-02-board-hang-ngay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-02-board-hang-ngay-94e263f0.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-03-the-viec-chi-tiet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-03-the-viec-chi-tiet-d6c5e322.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-04-tro-chuyen-docs-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-04-tro-chuyen-docs-hop-47ada212.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 2 — Nhóm trưởng & admin dự án ── */
-    'ctw-05-moi-nhom-phan-quyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-05-moi-nhom-phan-quyen-b663e440.mp4' }, defaultVideoTrack: 'VI'},
-    'ctw-06-backlog-sprint-timeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-06-backlog-sprint-timeline-3fe817cb.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-05-moi-nhom-phan-quyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-05-moi-nhom-phan-quyen-4f87f495.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-06-backlog-sprint-timeline': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-06-backlog-sprint-timeline-0d2ea806.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-07-docs-so-do-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-07-docs-so-do-hop-c5ac3dca.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-08-bao-cao-dong-gop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-08-bao-cao-dong-gop-fa796fad.mp4' }, defaultVideoTrack: 'VI'},
 
@@ -36,10 +36,10 @@ export default {
     'ctw-09-giang-vien-lop-hoc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-afeaf35e.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 4 — Khách hàng (cổng khách) ── */
-    'ctw-10-cong-khach-hang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-db469fcd.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-10-cong-khach-hang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-10fd83d3.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 5 — Nâng cao: AI, agent, tích hợp ── */
     'ctw-11-ai-agent-tich-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-11-ai-agent-tich-hop-b6b82e63.mp4' }, defaultVideoTrack: 'VI'},
-    'ctw-12-app-may-tinh-dien-thoai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-1d07a889.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-12-app-may-tinh-dien-thoai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-93cbc1c3.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

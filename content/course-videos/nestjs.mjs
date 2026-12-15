@@ -88,6 +88,6 @@ export default {
     'nst-11-4-hieu-nang-bao-mat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-04-hieu-nang-bao-mat-7bda937c.mp4' }, defaultVideoTrack: 'VI'},
     'nst-11-6-moc-du-an': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-06-moc-du-an-59565fda.mp4' }, defaultVideoTrack: 'VI'},
     'nst-12-4-hang-doi-realtime': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/12-du-an-cuoi-khoa/12-04-hang-doi-realtime-27a18be9.mp4' }, defaultVideoTrack: 'VI'},
-    'nst-11-2-health': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-02-health-check-tat-em-8e1a34f7.mp4' }, defaultVideoTrack: 'VI' },
+    'nst-11-2-health': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/nestjs/11-production/11-02-health-check-tat-em-8e1a34f7.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

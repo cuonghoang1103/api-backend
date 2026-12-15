@@ -97,9 +97,9 @@ export default {
     'aws-16-4-hieu-nang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-04-thiet-ke-kien-truc-hieu-nang-cao-c030b621.mp4' }, defaultVideoTrack: 'VI'},
     'aws-16-5-chi-phi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-05-thiet-ke-kien-truc-toi-uu-chi-phi-afda2b2a.mp4' }, defaultVideoTrack: 'VI'},
     'aws-16-6-de-thu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-06-de-thu-day-du-va-hoc-gi-tiep-327e3648.mp4' }, defaultVideoTrack: 'VI'},
-    'aws-11-2-terraform': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-02-terraform-co-ban-tren-aws-6729ebf7.mp4' }, defaultVideoTrack: 'VI' },
-    'aws-11-5-lab-11': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-05-lab-11-eb93580f.mp4' }, defaultVideoTrack: 'VI' },
-    'aws-12-4-lab-12': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-04-lab-12-8295400b.mp4' }, defaultVideoTrack: 'VI' },
-    'aws-13-6-lab-13': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-06-lab-13-334d6579.mp4' }, defaultVideoTrack: 'VI' },
+    'aws-11-2-terraform': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-02-terraform-co-ban-tren-aws-6729ebf7.mp4' }, defaultVideoTrack: 'VI'},
+    'aws-11-5-lab-11': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-05-lab-11-eb93580f.mp4' }, defaultVideoTrack: 'VI'},
+    'aws-12-4-lab-12': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-04-lab-12-8295400b.mp4' }, defaultVideoTrack: 'VI'},
+    'aws-13-6-lab-13': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-06-lab-13-334d6579.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

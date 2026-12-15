@@ -48,6 +48,6 @@ export default {
     'sdn302-goc-15-16-baas': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/06-tich-hop-react-trien-khai/G15-16-baas-tron-18cca740.mp4' }, defaultVideoTrack: 'VI'},
     'sdn302-goc-17-19-nestjs-hono': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/08-nestjs-hono-production/G17-19-nest-tron-c72ff875.mp4' }, defaultVideoTrack: 'VI'},
     'sdn302-final-exam-pe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/09-cac-bai-thi/09-01-practical-exam-8b6998cf.mp4' }, defaultVideoTrack: 'VI'},
-    'sdn302-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/09-cac-bai-thi/09-02-final-exam-6e542aa7.mp4' }, defaultVideoTrack: 'VI' },
+    'sdn302-final-exam-fe': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/09-cac-bai-thi/09-02-final-exam-6e542aa7.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

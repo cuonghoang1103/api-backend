@@ -73,9 +73,9 @@ export default {
     'agl-11-4-tinh-huong-kho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-04-tinh-huong-kho-c17a297b.mp4' }, defaultVideoTrack: 'VI'},
     'agl-6-5-thanh-vien': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-05-thanh-vien-tre-im-lang-xung-dot-9c8d17e7.mp4' }, defaultVideoTrack: 'VI'},
     'agl-6-4-tu-xa': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-04-giao-tiep-tu-xa-bat-dong-bo-ed25f258.mp4' }, defaultVideoTrack: 'VI'},
-    'agl-2-2-chia-nho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-02-chia-nho-6390a468.mp4' }, defaultVideoTrack: 'VI' },
-    'agl-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-05-lab-backlog-iteration-1-85807857.mp4' }, defaultVideoTrack: 'VI' },
-    'agl-5-2-adr': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-02-ghi-quyet-dinh-kien-truc-adr-6ba04bb7.mp4' }, defaultVideoTrack: 'VI' },
-    'agl-7-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-05-lab-mot-tuan-voi-bon-vai-73594f0a.mp4' }, defaultVideoTrack: 'VI' },
+    'agl-2-2-chia-nho': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-02-chia-nho-6390a468.mp4' }, defaultVideoTrack: 'VI'},
+    'agl-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-05-lab-backlog-iteration-1-85807857.mp4' }, defaultVideoTrack: 'VI'},
+    'agl-5-2-adr': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-02-ghi-quyet-dinh-kien-truc-adr-6ba04bb7.mp4' }, defaultVideoTrack: 'VI'},
+    'agl-7-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-05-lab-mot-tuan-voi-bon-vai-73594f0a.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

@@ -24,8 +24,11 @@ import { dungTai, tocTai } from '../../shared/toc';
 import { napAnhDong } from './anhDong';
 import { napLopDong } from './lopDong';
 import { VideoPhuXem } from './VideoPhuXem';
+import { LuoiGoc, MulticamXem } from './Multicam';
+import { NutMulticam } from './HopMulticam';
 import { NutQuay } from '../quay/moQuay';
 import { cssXemTruoc } from './xemHieuUng';
+import { LookXem } from './LookXem';
 import { noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
 import { dangKyFontKho } from './fontKho';
@@ -169,7 +172,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
   // Tư liệu (proxy / sóng âm / dải ảnh) của từng nguồn; main báo khi tạo xong ⇒ hỏi lại.
   // Gồm cả nguồn của VIDEO PHỦ (B-roll 4K/HEVC cũng cần proxy để xem trước mượt — trước chỉ nguồn của rãnh chính).
-  const dsNguonTuLieu = useMemo(() => [...new Set([...dsNguon, ...(duAn?.videoPhu ?? []).map((v) => v.nguon)])], [dsNguon, duAn?.videoPhu]);
+  const dsNguonTuLieu = useMemo(() => [...new Set([...dsNguon, ...(duAn?.videoPhu ?? []).map((v) => v.nguon), ...(duAn?.multicam?.goc ?? []).map((g) => g.nguon)])], [dsNguon, duAn?.videoPhu, duAn?.multicam]);
   // Khoá phải PHÂN BIỆT "chưa có nguồn nào" với "một nguồn là video chính" (mã nguồn ''): [''].join() cũng ra '' nên
   // effect nạp tư liệu không chạy lại sau khi dự án nạp xong ⇒ video 4K đã có sẵn proxy vẫn xem bằng tệp gốc, không dải ảnh.
   const khoaTuLieu = `${dsNguonTuLieu.length}\u0000${dsNguonTuLieu.join('\u0000')}`;
@@ -554,6 +557,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         <button className="nut nho" onClick={() => moPhat({ mucId })}>{Icon.phat(12)} Xem bản gốc</button>
         <button className="nut nho" onClick={() => { video.current?.pause(); datMoTuDung(true); }} data-goi-y="Gọi công cụ dung-video trên máy: cắt lặng, phụ đề Whisper, intro/outro, xuất dọc + ngang">{Icon.dungPhim(14)} Tự dựng</button>
         <NutDongBo mucId={mucId} duAn={duAn} m={m} mucs={mucs} tenNguon={tenNguon} thucHien={thucHien} baoToast={baoToast} viTriNguon={() => (clipHien ? { nguon: clipHien.nguon, t: video.current?.currentTime ?? clipHien.a } : null)} dungPhat={() => video.current?.pause()} />
+        <NutMulticam mucId={mucId} duAn={duAn} m={m} mucs={mucs} tenNguon={tenNguon} thucHien={thucHien} baoToast={baoToast} dungPhat={() => video.current?.pause()} />
         <NutQuay chiHinh />
         <button className="nut xuat" onClick={() => { video.current?.pause(); datMoXuat(true); }}>{Icon.xuat(14)} Xuất video</button>
       </div>
@@ -589,6 +593,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           <span className="ghi-chu so">
             {clipHien ? `Clip ${iHien + 1}/${chuoi.length} · ${tenNguon(clipHien.nguon)} @ ${tgChinhXac(video.current?.currentTime ?? clipHien.a)}` : 'Rãnh video trống'}
           </span>
+          {duAn.multicam && <LuoiGoc duAn={duAn} video={video} t={t} dangPhat={dangPhat} thucHien={thucHien} tenNguon={tenNguon} />}
         </KhungXem>
 
         <aside className="bang thuoc-tinh-bang" aria-label="Thuộc tính">
@@ -782,6 +787,8 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
             onSeeked={(e) => { if (!dangPhat) datT(e.currentTarget.currentTime); }}
             onEnded={khiHetTep}
           />
+          <LookXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} />
+          {duAn.multicam && <MulticamXem duAn={duAn} srcCua={srcCua} t={t} dangPhat={dangPhat} />}
           {duAn.videoPhu.length > 0 && <VideoPhuXem ds={duAn.videoPhu} srcCua={srcCua} fw={fw} fh={fh} t={t} dangPhat={dangPhat} />}
           {duAn.mau.toiVien > 0 && <div className="xem-toi-vien" style={{ opacity: duAn.mau.toiVien }} />}
           {duAn.mau.hat > 0 && <div className="xem-hat" style={{ opacity: duAn.mau.hat * 0.5 }} />}

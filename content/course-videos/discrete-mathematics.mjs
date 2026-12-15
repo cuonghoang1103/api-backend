@@ -75,7 +75,7 @@ export default {
     'mad101-d3-2-thuat-toan-ma-gia': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-02-thuat-toan-ma-gia-b9ba8c83.mp4' }, defaultVideoTrack: 'VI'},
     'mad101-chuan-dau-ra': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-8-clo-4c1344fe.mp4' }, defaultVideoTrack: 'VI'},
     'mad101-d0-5-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-05-bat-dau-tai-day-mad101-a1a0b647.mp4' }, defaultVideoTrack: 'VI'},
-    'mad101-tai-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cong-cu-cach-hoc-f67c7ede.mp4' }, defaultVideoTrack: 'VI' },
-    'mad101-d3-3-big-o-omega-theta': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-03-big-o-omega-theta-7cd69e59.mp4' }, defaultVideoTrack: 'VI' },
+    'mad101-tai-lieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cong-cu-cach-hoc-f67c7ede.mp4' }, defaultVideoTrack: 'VI'},
+    'mad101-d3-3-big-o-omega-theta': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-03-big-o-omega-theta-7cd69e59.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

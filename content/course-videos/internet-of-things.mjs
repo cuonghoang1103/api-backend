@@ -49,6 +49,6 @@ export default {
     'iot102-do-an-lap-ke-hoach': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-01-do-an-lap-ke-hoach-b2c48413.mp4' }, defaultVideoTrack: 'VI'},
     'iot102-cong-cu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-03-bo-cong-cu-ide-tinkercad-fritzing-c0508dd6.mp4' }, defaultVideoTrack: 'VI'},
     'iot102-atmega328': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/02-arduino-uno/02-02-ben-trong-atmega328-506e7356.mp4' }, defaultVideoTrack: 'VI'},
-    'iot102-do-an-bao-ve': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-03-do-an-bao-ve-375c5ce3.mp4' }, defaultVideoTrack: 'VI' },
+    'iot102-do-an-bao-ve': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/internet-of-things/11-do-an-cuoi-ky/11-03-do-an-bao-ve-375c5ce3.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

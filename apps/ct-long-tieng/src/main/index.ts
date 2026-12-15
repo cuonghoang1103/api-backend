@@ -342,8 +342,14 @@ function dangKyIpc(): void {
     const ten = v ? await anhNhoCua(v) : null;
     return ten ? `ctlt-media://anh-nho/${ten}` : null;
   });
+  const baoTuLieuNhap = () => { cuaSo?.webContents.send(KENH.tuLieuDoi); };
   const ketQuaNhap = async (ds: string[]) => {
     const { them, boQua } = await nhapVideo(hang.thuMucKetQua, ds);
+    // Vừa nhập xong là làm tư liệu NỀN ngay (proxy 720p cho 4K/HEVC, sóng âm, dải ảnh) — tới lúc mở trình dựng thì đã sẵn,
+    // không phải chờ. Chạy nối đuôi ở ưu tiên thấp (xem tuLieu.ts), không chặn lời đáp này.
+    for (const m of them) {
+      void tepVideoCua(hang.thuMucKetQua, m, 'vi').then((p) => (p ? layTuLieu(p, () => baoTuLieuNhap()) : null)).catch(() => undefined);
+    }
     return { ok: them.length > 0, them, ...(boQua.length ? { loi: `Bỏ qua ${boQua.length} tệp (chỉ nhận mp4, mov, m4v, webm, mkv): ${boQua.slice(0, 3).join(', ')}` } : {}) };
   };
   xuLy(KENH.nhapChon, async () => {
@@ -632,10 +638,10 @@ function dangKyIpc(): void {
   xuLy(KENH.xuatDocCanh, (ph: unknown, i: unknown, ben: unknown, k: unknown) => dung.xuatDocCanh(ph, i, ben, k));
   xuLy(KENH.xuatKhungCanh, (ph: unknown, i: unknown, k: unknown, png: unknown) => dung.xuatKhungCanh(ph, i, k, png));
   // Tiến độ về ĐÚNG cửa sổ đã bắt đầu xuất (cửa sổ chính, hoặc cửa sổ ẩn của hàng đợi dựng đêm).
-  ipcMain.handle(KENH.xuatChay, (e, ph: unknown, ds: unknown, dsSau: unknown, hoa: unknown) => {
+  ipcMain.handle(KENH.xuatChay, (e, ph: unknown, ds: unknown, dsSau: unknown, hoa: unknown, maHoa: unknown) => {
     if (!tuApp(e)) throw new Error('IPC bị từ chối');
     const wc = e.sender;
-    return dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => { if (!wc.isDestroyed()) wc.send(KENH.xuatTienDo, t); }, dsSau, hoa);
+    return dung.xuatChay(hang.thuMucKetQua, ph, ds, (t) => { if (!wc.isDestroyed()) wc.send(KENH.xuatTienDo, t); }, dsSau, hoa, maHoa);
   });
   xuLy(KENH.xuatHuy, (ph: unknown) => dung.xuatHuy(ph));
   let henBaoTuLieu: NodeJS.Timeout | null = null;

@@ -349,7 +349,8 @@ export interface CtltApi {
   xuatKhungCanh(phien: string, i: number, k: number, png: Uint8Array): Promise<KetQuaThaoTac>;
   /** Bắt đầu mã hoá; tiến độ về qua `onTienDoXuat`. `doan` = chuỗi (chỉ số khung, độ dài giây) theo thời gian. */
   /** `doanSau` = tầng ảnh phủ đặt SAU người (chữ sau chủ thể) — cần tách người khi xuất. */
-  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>, doanSau?: Array<{ k: number; dai: number }>, tangHoa?: Array<{ che: string; doan: Array<{ k: number; dai: number }> }>): Promise<KetQuaThaoTac>;
+  /** `maHoa`: 'tu-dong' (mặc định — chip mã hoá của máy nếu có) | 'phan-mem' (x264) | 'hevc' (HEVC phần cứng); bộ hỏng thì main tự lùi bộ kế. */
+  xuatChay(phien: string, doan: Array<{ k: number; dai: number }>, doanSau?: Array<{ k: number; dai: number }>, tangHoa?: Array<{ che: string; doan: Array<{ k: number; dai: number }> }>, maHoa?: 'tu-dong' | 'phan-mem' | 'hevc'): Promise<KetQuaThaoTac>;
   xuatHuy(phien: string): Promise<void>;
   onTienDoXuat(cb: (t: TienDoXuat) => void): () => void;
   /** Proxy / sóng âm / dải ảnh của bản video `ban` của mục; thiếu thì main tạo nền rồi báo `onTuLieuDoi`. */

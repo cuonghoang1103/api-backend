@@ -2,6 +2,8 @@
  * Hộp Xuất: chọn chất lượng / phụ đề mềm / ảnh bìa ⇒ vẽ mỗi trạng thái lớp phủ khác nhau thành một PNG (cùng hàm
  * vẽ với khung xem) ⇒ main ghép bằng ffmpeg cục bộ. Có tiến độ, nút huỷ; bản xuất là tệp MỚI `… [chỉnh sửa].mp4`.
  */
+import { ChonMaHoa, docLuaChonMaHoa } from './ChonMaHoa';
+import { TEN_MA_HOA, type MaHoaXuat } from '../../shared/lenhXuat';
 import { useEffect, useRef, useState } from 'react';
 import { chiaKhungPhu, kichThuocXuat, type CauTg, type DuAn, type HoaTron } from '../../shared/duAn';
 import type { TienDoXuat } from '../../shared/ipc';
@@ -138,6 +140,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
         coPhu ? ds.map((d) => ({ k: chiSo.get(`t:${d.khoa}`)!, dai: d.b - d.a })) : [],
         coPhuSau ? dsSau.map((d) => ({ k: chiSo.get(`s:${d.khoa}`)!, dai: d.b - d.a })) : [],
         dsHoa.filter((h) => h.ds.some((d) => d.khoa !== '')).map((h) => ({ che: h.m, doan: h.ds.map((d) => ({ k: chiSo.get(`h-${h.m}:${d.khoa}`)!, dai: d.b - d.a })) })),
+        docLuaChonMaHoa(),
       );
       if (!r.ok) throw new Error(r.loi ?? 'Không bắt đầu được ffmpeg.');
     } catch (e) {
@@ -240,7 +243,8 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
               <button aria-pressed={duAn.xuat.chatLuong === '720p'} onClick={() => thucHien({ loai: 'datXuat', chatLuong: '720p' })}>720p</button>
               <button aria-pressed={duAn.xuat.chatLuong === '1080p'} onClick={() => thucHien({ loai: 'datXuat', chatLuong: '1080p' })}>1080p</button>
             </div>
-            <span className="nhan">Kích thước</span><span className="so">{rong}×{cao} · mp4 H.264 + AAC</span>
+            <ChonMaHoa />
+            <span className="nhan">Kích thước</span><span className="so">{rong}×{cao} · mp4 + AAC</span>
             <span className="nhan">Độ dài</span><span className="so">{dinhDangThoiLuong(tong)}{duAn.chuoi.length > 1 ? ` · ghép ${duAn.chuoi.length} clip` : ''}</span>
             <span className="nhan">Lớp phủ</span><span>{duAn.lop.filter((l) => !l.an).length} lớp{duAn.phuDe.bat ? ' + phụ đề cứng' : ''}</span>
             <label>Phụ đề mềm</label>
@@ -258,7 +262,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
             <b>{td ? TEN_GIAI[td.giai] : `Đang vẽ ${veKhung!.ten ?? 'lớp phủ'} ${veKhung!.da}/${veKhung!.tong}…`}</b>
             <div className={`thanh-tien-do${!td && veKhung ? '' : ''}`}><i style={{ width: `${td ? (td.giai === 'xong' ? 100 : pt) : veKhung && veKhung.tong ? (veKhung.da / veKhung.tong) * 5 : 0}%` }} /></div>
             <div className="so">
-              <span>{td && td.tong ? `${dinhDangThoiLuong(td.daLam)} / ${dinhDangThoiLuong(td.tong)}` : ''}{td?.maHoa ? ` · ${td.maHoa === 'h264_videotoolbox' ? 'mã hoá phần cứng' : 'mã hoá phần mềm'}` : ''}</span>
+              <span>{td && td.tong ? `${dinhDangThoiLuong(td.daLam)} / ${dinhDangThoiLuong(td.tong)}` : ''}{td?.maHoa ? ` · ${TEN_MA_HOA[td.maHoa as MaHoaXuat] ?? td.maHoa}` : ''}</span>
               <span>{td?.giai === 'xong' ? `Mất ${dinhDangThoiLuong(daChay)}` : dangChay ? `Đã chạy ${dinhDangThoiLuong(daChay)}${conLai !== null ? ` · còn ~${dinhDangThoiLuong(conLai)}` : ''}` : ''}</span>
             </div>
             {td?.giai === 'xong' && <span className="chon-duoc" style={{ overflowWrap: 'anywhere' }}>{td.tep}</span>}

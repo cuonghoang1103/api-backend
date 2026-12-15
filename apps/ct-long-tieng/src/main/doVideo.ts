@@ -89,6 +89,24 @@ export function anhNhoCua(p: string): Promise<string | null> {
   return viec.finally(() => dangTao.delete(p));
 }
 
+/** Mọi bộ mã hoá hình dùng được cho bản XUẤT (thêm HEVC VideoToolbox) — `thuTuMaHoa` của lenhXuat lọc theo danh sách này. */
+let maHoaXuatPromise: Promise<string[]> | null = null;
+export function dsMaHoaXuat(): Promise<string[]> {
+  maHoaXuatPromise ??= layFfmpeg().then((ff) => new Promise((resolve) => {
+    if (!ff) { resolve([]); return; }
+    execFile(ff, ['-hide_banner', '-encoders'], { timeout: 15_000, windowsHide: true, maxBuffer: 8 * 1024 * 1024 }, (_e, out) => {
+      const s = String(out);
+      const mac = process.platform === 'darwin';
+      resolve([
+        ...(mac && /\bh264_videotoolbox\b/.test(s) ? ['h264_videotoolbox'] : []),
+        ...(mac && /\bhevc_videotoolbox\b/.test(s) ? ['hevc_videotoolbox'] : []),
+        ...(/\blibx264\b/.test(s) ? ['libx264'] : []),
+      ]);
+    });
+  }));
+  return maHoaXuatPromise;
+}
+
 /** Bộ mã hoá H.264 ffmpeg này có, theo thứ tự ưu tiên: VideoToolbox trên Mac (nhanh, dùng chip), rồi libx264. */
 let maHoaPromise: Promise<Array<'h264_videotoolbox' | 'libx264'>> | null = null;
 export function dsMaHoa(): Promise<Array<'h264_videotoolbox' | 'libx264'>> {

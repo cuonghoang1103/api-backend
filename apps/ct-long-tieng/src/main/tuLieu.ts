@@ -7,6 +7,7 @@ import { app } from 'electron';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import type { TuLieu } from '../shared/ipc';
 import { docTienDo } from '../shared/lenhXuat';
@@ -97,6 +98,8 @@ async function taoProxy(p: string, dich: string, rong: number, cao: number, dai:
   const tam = `${dich}.part`;
   const chay = (maHoa: 'h264_videotoolbox' | 'libx264') => new Promise<number | null>((resolve) => {
     const proc = spawn(ff, lenhProxy(p, tam, maHoa, rong, cao), { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+    // Việc NỀN: hạ ưu tiên để không tranh CPU với khung xem / bản xuất đang chạy (giải mã 4K HEVC ngốn nhiều nhân).
+    try { if (proc.pid) os.setPriority(proc.pid, os.constants.priority.PRIORITY_LOW); } catch { /* tiến trình đã thoát */ }
     let du = '';
     let lan = 0;
     proc.stdout.on('data', (c: Buffer) => {

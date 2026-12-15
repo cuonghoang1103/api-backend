@@ -66,6 +66,44 @@ export interface XuLyAmXuat {
   lamRoGiong?: boolean;
 }
 
+
+/** Bộ mã hoá hình của bản xuất. `*_videotoolbox` = chip mã hoá của máy Mac (nhanh gấp nhiều lần, quạt không rú). */
+export type MaHoaXuat = 'h264_videotoolbox' | 'libx264' | 'hevc_videotoolbox';
+/** Lựa chọn trong hộp Xuất: tự động (phần cứng nếu có) · phần mềm x264 (tệp nhỏ hơn, chậm hơn) · HEVC phần cứng. */
+export type LuaChonMaHoa = 'tu-dong' | 'phan-mem' | 'hevc';
+export const TEN_MA_HOA: Record<MaHoaXuat, string> = {
+  h264_videotoolbox: 'H.264 · mã hoá phần cứng', libx264: 'H.264 · mã hoá phần mềm', hevc_videotoolbox: 'HEVC · mã hoá phần cứng',
+};
+
+/**
+ * Thứ tự bộ mã hoá sẽ THỬ cho một lựa chọn, lọc theo những gì ffmpeg trên máy có. Bộ đứng sau là đường lùi: bộ trước
+ * hỏng (kể cả hỏng GIỮA CHỪNG — VideoToolbox mất phiên khi máy ngủ / hết bộ nhớ GPU) thì dựng lại từ đầu bằng bộ kế.
+ */
+export function thuTuMaHoa(chon: LuaChonMaHoa, co: readonly string[]): MaHoaXuat[] {
+  const uuTien: MaHoaXuat[] = chon === 'hevc' ? ['hevc_videotoolbox', 'h264_videotoolbox', 'libx264']
+    : chon === 'phan-mem' ? ['libx264', 'h264_videotoolbox'] : ['h264_videotoolbox', 'libx264'];
+  return uuTien.filter((m) => co.includes(m));
+}
+
+/**
+ * Đối số mã hoá hình, chọn để chất lượng NGANG libx264 crf 19 (1080p) / 21 (720p). Đo 15/12/2026, 1080p 60 s, SSIM so
+ * với nguồn (M-series) — clip tự quay | cảnh tĩnh dễ nén:
+ *   libx264 crf 19            3,4 Mbps 0,9962 | 0,56 Mbps 0,9992
+ *   h264_videotoolbox -b 10M  6,3 Mbps 0,9955 | 5,8 Mbps 0,9999   ← bitrate đích: cảnh dễ vẫn ngốn gấp 10 lần
+ *   h264_videotoolbox -q 68   4,5 Mbps 0,9959 | 0,89 Mbps 0,9990  ← đang dùng trên Apple Silicon
+ *   hevc_videotoolbox -q 68   3,9 Mbps 0,9956 | 0,79 Mbps 0,9989
+ * Thời gian mã hoá ngang nhau (~5 s) nhưng VideoToolbox tốn 4,7 giây-CPU so với 31,9 của x264 ⇒ máy không nóng.
+ * `vtQ` (chất lượng cố định `-q:v`) chỉ có trên Apple Silicon; máy Intel dùng bitrate đích như trước.
+ * `hvc1` để QuickTime / iPhone / TikTok nhận tệp HEVC.
+ */
+export function doiSoMaHoa(maHoa: MaHoaXuat, chatLuong: '720p' | '1080p', vtQ = false): string[] {
+  const nho = chatLuong === '720p';
+  const muc = vtQ ? ['-q:v', nho ? '65' : '68'] : null;
+  if (maHoa === 'h264_videotoolbox') return ['-c:v', 'h264_videotoolbox', ...(muc ?? ['-b:v', nho ? '5M' : '10M']), '-profile:v', 'high'];
+  if (maHoa === 'hevc_videotoolbox') return ['-c:v', 'hevc_videotoolbox', ...(muc ?? ['-b:v', nho ? '4M' : '8M']), '-tag:v', 'hvc1'];
+  return ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', nho ? '21' : '19'];
+}
+
 export interface ThamSoXuat {
   clip: ClipXuat[];
   /** Nhạc nền / hiệu ứng âm thanh; bản dựng không tiếng vẫn có nhạc. */
@@ -79,7 +117,9 @@ export interface ThamSoXuat {
   dsPhu: string | null;
   /** Phụ đề mềm kèm theo (thời gian dựng). */
   phuDeMem: Array<{ duongDan: string; ngonNgu: string; ten: string }>;
-  maHoa: 'h264_videotoolbox' | 'libx264';
+  maHoa: MaHoaXuat;
+  /** VideoToolbox mã hoá theo CHẤT LƯỢNG cố định (`-q:v`, chỉ Apple Silicon) thay cho bitrate đích. */
+  vtQ?: boolean;
   chatLuong: '720p' | '1080p';
   ra: string;
   xuLyAm?: XuLyAmXuat;
@@ -103,7 +143,7 @@ export interface ThamSoXuat {
   /** Khung GL đã vẽ (mẫu tên ảnh, đánh số từ 0) phủ lên chỗ nối trước clip i. */
   chuyenGL?: Array<{ i: number; mau: string }>;
   /** Video phủ (B-roll / PiP / phông xanh) — chồng lên hình chính trước màu toàn bài. */
-  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null }>;
+  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number } }>;
 }
 
 export type XoaPhong = 'mo' | 'den' | 'trang' | 'xanh';
@@ -132,6 +172,28 @@ export const TRE_KHU_NHIEU = 1200;
 
 /** Bộ chặn đỉnh cuối chuỗi tiếng: trần −2 dBFS theo mẫu (≈ −1 dBTP sau AAC), nhìn trước 5 ms, có bù trễ. */
 export const CHAN_DINH = 'alimiter=limit=0.794:attack=5:release=50:level=false:latency=true';
+
+/**
+ * Khung TRÒN cho video phủ (đã cắt vuông): alpha = hình tròn nội tiếp, mép khử răng cưa 1 px; `vien` = vành màu dày
+ * `day` px nằm TRONG hình tròn (khớp `border` + `box-sizing: border-box` của khung xem). Toạ độ quy về mặt phẳng sáng
+ * (`X/SW`) để mặt phẳng màu (nửa cỡ) vẽ đúng vành.
+ */
+export function locKhungTron(vien: { mau: string; day: number } | null): string {
+  const d = 'hypot(X/SW-(W-1)/2,Y/SH-(H-1)/2)';
+  const R = '(W/2)';
+  const a = `a='clip((${R}-hypot(X-(W-1)/2,Y-(H-1)/2))*255+128,0,255)*alpha(X,Y)/255'`;
+  if (!vien || vien.day < 0.5) return `geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':${a}`;
+  const n = parseInt(vien.mau.slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  // BT.709 dải hẹp (bản xuất gắn bt709/tv).
+  const Y = Math.round(16 + 0.1826 * r + 0.6142 * g + 0.062 * b);
+  const U = Math.round(128 - 0.1006 * r - 0.3386 * g + 0.4392 * b);
+  const V = Math.round(128 + 0.4392 * r - 0.3989 * g - 0.0403 * b);
+  const trong = `lt(${d},W/2-${s3(vien.day)})`;
+  // Vành: alpha đặc (không theo alpha của video — phông xanh trong vành vẫn có viền).
+  const aV = `a='clip((${R}-hypot(X-(W-1)/2,Y-(H-1)/2))*255+128,0,255)*if(lt(hypot(X-(W-1)/2,Y-(H-1)/2),W/2-${s3(vien.day)}),alpha(X,Y),255)/255'`;
+  return `geq=lum='if(${trong},lum(X,Y),${Y})':cb='if(${trong},cb(X,Y),${U})':cr='if(${trong},cr(X,Y),${V})':${aV}`;
+}
 
 /** Chuỗi lọc đưa một luồng hình `vao` vào khung W×H theo `vua`, kết thúc ở nhãn `ra`. */
 export function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: string, hau: string): string[] {
@@ -326,13 +388,16 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       if (v.vua === 'phu') chuoi.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'setsar=1');
       else {
         const w = Math.max(2, Math.round((v.rong * W) / 2) * 2);
-        chuoi.push(`scale=${w}:-2`, 'setsar=1');
+        // Khung TRÒN (camera PiP): cắt vuông ở giữa trước khi thu nhỏ — khớp `object-fit: cover` của khung xem.
+        if (v.hinh === 'tron') chuoi.push("crop='min(iw,ih)':'min(iw,ih)'", `scale=${w}:${w}`, 'setsar=1');
+        else chuoi.push(`scale=${w}:-2`, 'setsar=1');
         x = `${s3(v.x * W)}-overlay_w/2`;
         y = `${s3(v.y * H)}-overlay_h/2`;
       }
       chuoi.push('format=yuva420p');
       if (v.khoaMau) chuoi.push(`chromakey=color=0x${v.khoaMau.mau.slice(1)}:similarity=${s3(Math.max(0.01, v.khoaMau.nguong))}:blend=${s3(v.khoaMau.mem)}`);
-      if (v.vua === 'khung' && v.bo > 0) {
+      if (v.vua === 'khung' && v.hinh === 'tron') chuoi.push(locKhungTron(v.vien ? { mau: v.vien.mau, day: (v.vien.day * Math.min(W, H)) / 1080 } : null));
+      else if (v.vua === 'khung' && v.bo > 0) {
         const r = Math.round((v.bo * Math.min(W, H)) / 1080);
         const dx = `max(max(${r}-X,X-(W-1-${r})),0)`;
         const dy = `max(max(${r}-Y,Y-(H-1-${r})),0)`;
@@ -355,7 +420,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   }
   if (t.chiHinh) {
     args.push('-filter_complex', loc.join(';'), '-map', '[vc]', '-an');
-    if (t.maHoa === 'h264_videotoolbox') args.push('-c:v', 'h264_videotoolbox', '-b:v', '40M');
+    // Lượt trung gian luôn H.264 (kể cả khi bản cuối là HEVC): chỉ để lượt 2 đọc lại, không tới tay người dùng.
+    if (t.maHoa !== 'libx264') args.push('-c:v', 'h264_videotoolbox', '-b:v', '40M');
     else args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12');
     args.push('-pix_fmt', 'yuv420p', '-f', 'mp4', t.ra);
     return args;
@@ -443,11 +509,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (coAmRa) args.push('-map', nhanAm);
   t.phuDeMem.forEach((_, i) => args.push('-map', `${iSrt0 + i}:s`));
 
-  if (t.maHoa === 'h264_videotoolbox') {
-    args.push('-c:v', 'h264_videotoolbox', '-b:v', t.chatLuong === '720p' ? '5M' : '10M', '-profile:v', 'high');
-  } else {
-    args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', t.chatLuong === '720p' ? '21' : '19');
-  }
+  args.push(...doiSoMaHoa(t.maHoa, t.chatLuong, !!t.vtQ));
   if (coAmRa) args.push('-c:a', 'aac', '-b:a', '192k');
   if (t.phuDeMem.length) {
     args.push('-c:s', 'mov_text');

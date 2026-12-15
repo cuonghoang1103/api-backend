@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { docDacTinh, docTienDo, dungLenhXuat, vietDsPhu, type ThamSoXuat } from './lenhXuat';
+import { docDacTinh, docTienDo, doiSoMaHoa, dungLenhXuat, thuTuMaHoa, vietDsPhu, type ThamSoXuat } from './lenhXuat';
 
 const goc: ThamSoXuat = {
   clip: [
@@ -48,6 +48,26 @@ describe('dungLenhXuat', () => {
   it('videotoolbox dùng bitrate theo chất lượng', () => {
     const a = dungLenhXuat({ ...goc, maHoa: 'h264_videotoolbox', chatLuong: '1080p' });
     expect(a.join(' ')).toContain('-c:v h264_videotoolbox -b:v 10M');
+  });
+  it('HEVC phần cứng: hevc_videotoolbox + thẻ hvc1; lượt trung gian (chiHinh) vẫn H.264', () => {
+    const a = dungLenhXuat({ ...goc, maHoa: 'hevc_videotoolbox', chatLuong: '1080p' }).join(' ');
+    expect(a).toContain('-c:v hevc_videotoolbox -b:v 8M -tag:v hvc1');
+    expect(doiSoMaHoa('hevc_videotoolbox', '720p').join(' ')).toContain('-b:v 4M');
+    // Apple Silicon: chất lượng cố định thay cho bitrate đích (cảnh dễ nén không còn ngốn 10 Mbps).
+    expect(doiSoMaHoa('h264_videotoolbox', '1080p', true).join(' ')).toBe('-c:v h264_videotoolbox -q:v 68 -profile:v high');
+    expect(doiSoMaHoa('hevc_videotoolbox', '720p', true).join(' ')).toBe('-c:v hevc_videotoolbox -q:v 65 -tag:v hvc1');
+    expect(dungLenhXuat({ ...goc, maHoa: 'h264_videotoolbox', vtQ: true }).join(' ')).not.toContain('-b:v 5M');
+    const nen = dungLenhXuat({ ...goc, maHoa: 'hevc_videotoolbox', chiHinh: true }).join(' ');
+    expect(nen).toContain('-c:v h264_videotoolbox -b:v 40M');
+    expect(nen).not.toContain('hevc');
+  });
+  it('chuỗi bộ mã hoá: ưu tiên phần cứng, bộ sau là đường lùi, lọc theo thứ máy có', () => {
+    const du = ['h264_videotoolbox', 'hevc_videotoolbox', 'libx264'];
+    expect(thuTuMaHoa('tu-dong', du)).toEqual(['h264_videotoolbox', 'libx264']);
+    expect(thuTuMaHoa('hevc', du)).toEqual(['hevc_videotoolbox', 'h264_videotoolbox', 'libx264']);
+    expect(thuTuMaHoa('phan-mem', du)).toEqual(['libx264', 'h264_videotoolbox']);
+    expect(thuTuMaHoa('hevc', ['libx264'])).toEqual(['libx264']); // Windows / Linux: không có VideoToolbox
+    expect(thuTuMaHoa('tu-dong', [])).toEqual([]);
   });
   it('nhạc nền từ kho: lặp, chuẩn hoá, mờ dần, đặt đúng giây, trộn không chia nhỏ tiếng; bản không tiếng vẫn có nhạc', () => {
     const am = { tep: '/kho/nhac.mp3', a: 3, batDau: 2.5, dai: 10, lapLai: true, heSo: 0.15, moVao: 1, moRa: 2 };

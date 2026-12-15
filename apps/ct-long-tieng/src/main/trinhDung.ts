@@ -21,7 +21,7 @@ import { matNguoiAnh, matNguoiVideo, theoDoiVung } from './tachNguoi';
 import { tamTai } from '../shared/reframe';
 import { kiemGlb, kiemLottie } from '../shared/lopDong';
 import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, HOA_TRON, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn, type HoaTron } from '../shared/duAn';
-import type { AmPhuXuat, ClipXuat, ThamSoXuat, VuaKhung } from '../shared/lenhXuat';
+import type { AmPhuXuat, ClipXuat, MaHoaXuat, ThamSoXuat, VuaKhung } from '../shared/lenhXuat';
 import { heSoChuanHoa } from '../shared/kho';
 import { ghiNguonChoDuAn } from '../shared/khoLoi';
 import { docKho, tepTrongKho } from './khoStudio';
@@ -29,9 +29,9 @@ import { ketQuaTach } from './congCuAi';
 import { buocToc, daiDung } from '../shared/toc';
 import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, laMauMacDinh, locMau } from '../shared/hieuUng';
 import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
-import { boTriClip, docTienDo, dungLenhXuat, locVua, vietDsPhu } from '../shared/lenhXuat';
+import { boTriClip, docTienDo, dungLenhXuat, locVua, thuTuMaHoa, vietDsPhu } from '../shared/lenhXuat';
 import { docSrt } from '../shared/srt';
-import { chayFfmpeg, doTep, dsMaHoa, layFfmpeg } from './doVideo';
+import { chayFfmpeg, doTep, dsMaHoaXuat, layFfmpeg } from './doVideo';
 import { docPhuDe, duongDanMuc, tepVideoCua } from './thuVien';
 
 // ── Dự án ───────────────────────────────────────────────────────────────────
@@ -114,6 +114,9 @@ export async function docAnhLop(goc: string, mucId: string, tep: unknown): Promi
     return `data:${MIME_ANH[path.extname(tep).slice(1).toLowerCase()]};base64,${buf.toString('base64')}`;
   } catch { return null; }
 }
+
+/** `CTLT_THU_MA_HOA_HONG=<giây>`: giả lập VideoToolbox chết giữa chừng (kiểm thử đường lùi sang x264). Bình thường = null. */
+const GIAY_THU_HONG = process.env.CTLT_THU_MA_HOA_HONG ? Number(process.env.CTLT_THU_MA_HOA_HONG) : null;
 
 // ── Xuất ────────────────────────────────────────────────────────────────────
 
@@ -328,6 +331,7 @@ export async function xuatChay(
   bao: (t: TienDoXuat) => void,
   doanSauVao: unknown = [],
   tangHoaVao: unknown = [],
+  chonMaHoa: unknown = 'tu-dong',
 ): Promise<KetQuaThaoTac> {
   const p = typeof id === 'string' ? phien.get(id) : undefined;
   if (!p || p.proc) return { ok: false, loi: 'Phiên xuất không tồn tại.' };
@@ -407,7 +411,7 @@ export async function xuatChay(
     const dt = await doTep(tep);
     const b = Math.min(v.b, dt.thoiLuong ?? v.b, v.a + (tong - v.batDau));
     if (b - v.a < 0.05) continue;
-    videoPhu.push({ tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau });
+    videoPhu.push({ tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau, ...(v.hinh ? { hinh: v.hinh } : {}), ...(v.vien ? { vien: v.vien } : {}) });
     if (v.amLuong > 0 && dt.coAm !== false) amPhuXuat.push({ tep, a: v.a, batDau: v.batDau, dai: b - v.a, lapLai: false, heSo: v.amLuong, moVao: 0, moRa: 0, kieu: 'sfx' });
   }
   // Ghi nguồn: mọi mục kho đã dùng (lớp ảnh/lottie/3D, âm thanh phụ, LUT + lớp phủ) — cùng hàm với gói đăng bài.
@@ -443,8 +447,22 @@ export async function xuatChay(
   const ra = path.join(thuMuc, ten);
   p.ra = ra;
 
-  const dsMa = await dsMaHoa();
+  // Chuỗi bộ mã hoá sẽ thử theo lựa chọn ở hộp Xuất (tự động / phần mềm / HEVC); bộ sau là đường lùi của bộ trước.
+  const dsMa = thuTuMaHoa(chonMaHoa === 'phan-mem' || chonMaHoa === 'hevc' ? chonMaHoa : 'tu-dong', await dsMaHoaXuat());
   if (!dsMa.length) { await donPhien(ma); return { ok: false, loi: 'ffmpeg trên máy này không có bộ mã hoá H.264 (videotoolbox / libx264).' }; }
+  /** Chạy lần lượt các bộ mã hoá cho tới khi một bộ xong. Bộ phần cứng hỏng ở BẤT KỲ lúc nào (không chỉ giây đầu) ⇒ dựng lại bằng bộ kế. */
+  const chayLui = async (tepDo: string): Promise<{ ma: number | null; loi: string; daLam: number }> => {
+    let kq = { ma: -1 as number | null, loi: '', daLam: 0 };
+    for (let i = 0; i < dsMa.length; i += 1) {
+      if (i > 0) {
+        await fsp.rm(tepDo, { force: true });
+        console.warn(`[xuat] ${dsMa[i - 1]} lỗi ở giây ${kq.daLam.toFixed(1)} (mã ${kq.ma}) ⇒ dựng lại bằng ${dsMa[i]}: ${kq.loi.trim().split('\n').slice(-1)[0] ?? ''}`);
+      }
+      kq = await chay(dsMa[i]);
+      if (kq.ma === 0 || p.huy) break;
+    }
+    return kq;
+  };
 
   // Tách người (chữ sau người / xoá phông): lượt 1 dựng hình nền, rồi Vision làm mặt nạ, lượt 2 ghép.
   const dauClip = batDauClip(chuoi);
@@ -456,11 +474,11 @@ export async function xuatChay(
   let khoang: [number, number] = [0, 99];
   let giaiHien: TienDoXuat['giai'] = 'ma-hoa';
 
-  const chay = (maHoa: 'h264_videotoolbox' | 'libx264') => new Promise<{ ma: number | null; loi: string; daLam: number }>((resolve) => {
+  const chay = (maHoa: MaHoaXuat) => new Promise<{ ma: number | null; loi: string; daLam: number }>((resolve) => {
     void layFfmpeg().then((ff) => {
       const args = dungLenhXuat({
         clip: clipXuat, amPhu: amPhuXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
-        maHoa, chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
+        maHoa, vtQ: process.platform === 'darwin' && process.arch === 'arm64', chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
         xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null, lamRoGiong: !!d.amThanh.lamRoGiong },
         ...(mauXuat ? { mau: mauXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
@@ -482,6 +500,8 @@ export async function xuatChay(
           const t = docTienDo(x);
           if (t !== null) {
             daLam = Math.min(tong, t);
+            // Móc THỬ đường lùi (chỉ khi đặt biến môi trường): giết bộ mã hoá phần cứng ở giây N để kiểm việc dựng lại bằng bộ kế.
+            if (GIAY_THU_HONG !== null && maHoa !== 'libx264' && daLam >= GIAY_THU_HONG) proc.kill('SIGKILL');
             bao({ phien: ma, giai: giaiHien, phanTram: Math.min(99, Math.round(khoang[0] + (daLam / tong) * (khoang[1] - khoang[0]))), daLam, tong, maHoa });
           }
         }
@@ -499,8 +519,7 @@ export async function xuatChay(
         khoang = [0, 30];
         them = { chiHinh: true, ra: nenTam, dsPhu: null, phuDeMem: [], amPhu: [], tangHoa: [] };
         bao({ phien: ma, giai: 'nen', phanTram: 0, daLam: 0, tong, maHoa: dsMa[0] });
-        let k1 = await chay(dsMa[0]);
-        if (k1.ma !== 0 && !p.huy && dsMa[0] === 'h264_videotoolbox' && dsMa.includes('libx264') && k1.daLam < 1) k1 = await chay('libx264');
+        const k1 = await chayLui(nenTam);
         if (p.huy) { bao({ phien: ma, giai: 'huy', phanTram: 0, daLam: 0, tong }); await donPhien(ma); return; }
         if (k1.ma !== 0) throw new Error(`ffmpeg lỗi khi dựng hình nền (mã ${k1.ma}): ${k1.loi.trim().split('\n').slice(-2).join(' | ')}`);
         bao({ phien: ma, giai: 'tach-nguoi', phanTram: 30, daLam: 0, tong });
@@ -514,12 +533,8 @@ export async function xuatChay(
         them = { nenSan: nenTam, tachNguoi: { mat: matTam, dsPhuSau, xoaPhong } };
       }
       bao({ phien: ma, giai: 'ma-hoa', phanTram: khoang[0], daLam: 0, tong, maHoa: dsMa[0] });
-      let kq = await chay(dsMa[0]);
-      // VideoToolbox đôi khi từ chối ngay (máy ảo, phiên không có GPU) ⇒ thử lại bằng libx264.
-      if (kq.ma !== 0 && !p.huy && dsMa[0] === 'h264_videotoolbox' && dsMa.includes('libx264') && kq.daLam < 1) {
-        await fsp.rm(`${ra}.part`, { force: true });
-        kq = await chay('libx264');
-      }
+      // VideoToolbox có thể từ chối ngay (máy ảo, phiên không có GPU) HOẶC chết giữa chừng ⇒ dựng lại bằng bộ kế trong chuỗi.
+      const kq = await chayLui(`${ra}.part`);
       if (p.huy) { bao({ phien: ma, giai: 'huy', phanTram: 0, daLam: 0, tong }); await donPhien(ma); return; }
       if (kq.ma !== 0) {
         const dongLoi = kq.loi.trim().split('\n').slice(-3).join(' | ');

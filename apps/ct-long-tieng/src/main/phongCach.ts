@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {
   chuanHoaPhongCach, docGoiPhongCach, doKhung, doKieuChu, phongCachTuMoTa, SCHEMA_PHONG_CACH, taoGoiPhongCach, taoPhongCach, TEP_PHONG_CACH,
-  timPhongCach, TRAN_PRESET, type DiemDoi, type DongChuDo, type DoThoPhongCach, type Hop4, type KhungDoPC, type PhongCach,
+  tenKhongTrung, timPhongCach, TRAN_PRESET, type DiemDoi, type DongChuDo, type DoThoPhongCach, type Hop4, type KhungDoPC, type PhongCach,
 } from '../shared/phongCach';
 import { rmsKhung, vungAm } from '../shared/locLoiBia';
 import { sangDb } from '../shared/hieuVideo';
@@ -76,6 +76,7 @@ export async function luuPhongCach(v: unknown): Promise<PhongCach> {
   const pc = chuanHoaPhongCach(v);
   if (!pc) throw new Error(`Preset không hợp lệ (cần schema ${SCHEMA_PHONG_CACH}).`);
   const { ds } = await docPhongCach();
+  pc.ten = tenKhongTrung(pc.ten, ds, pc.id);
   const moi = [pc, ...ds.filter((x) => x.id !== pc.id)].slice(0, TRAN_PRESET);
   await ghiDs(moi);
   return pc;
@@ -90,7 +91,7 @@ export async function suaPhongCach(hanhDong: unknown, khoa: unknown, ten: unknow
   if (hanhDong === 'xoa') { await ghiDs(ds.filter((x) => x.id !== pc.id)); return { ok: true, pc }; }
   if (hanhDong === 'doi-ten') {
     if (typeof ten !== 'string' || !ten.trim()) return { ok: false, loi: 'Thiếu tên mới.' };
-    const moi = chuanHoaPhongCach({ ...pc, ten: ten.trim(), suaLuc: new Date().toISOString() })!;
+    const moi = chuanHoaPhongCach({ ...pc, ten: tenKhongTrung(ten, ds, pc.id), suaLuc: new Date().toISOString() })!;
     await ghiDs(ds.map((x) => (x.id === pc.id ? moi : x)));
     return { ok: true, pc: moi };
   }

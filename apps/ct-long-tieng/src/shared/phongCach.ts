@@ -584,6 +584,22 @@ const chuNgan = (v: unknown, n: number, md: string): string => (typeof v === 'st
 const motTrong = <T extends string>(v: unknown, ds: readonly T[], md: T): T => (ds.includes(v as T) ? (v as T) : md);
 const KIEU_CHUYEN: readonly KieuChuyenPC[] = ['cat', 'mo', 'den', 'flash', 'nhanh'];
 
+/**
+ * Tên không trùng trong danh sách preset: học hai lần cùng tên (vd hai mô tả cùng ra "Từ mô tả", hay học lại một link)
+ * ⇒ "Tên (2)", "Tên (3)"… — để người dùng / AI chọn đúng bản khi `ap` / `doi_ten` / `xoa` theo tên.
+ * `boQuaId` = chính preset đang lưu (lưu lại cùng id không tự đổi tên của nó).
+ */
+export function tenKhongTrung(ten: string, ds: ReadonlyArray<{ id: string; ten: string }>, boQuaId?: string): string {
+  const goc = ten.trim().replace(/ \(\d+\)$/, '');
+  const daCo = new Set(ds.filter((x) => x.id !== boQuaId).map((x) => x.ten.trim().toLowerCase()));
+  if (!daCo.has(ten.trim().toLowerCase())) return ten.trim();
+  for (let i = 2; i < 1000; i += 1) {
+    const thu = `${goc} (${i})`;
+    if (!daCo.has(thu.toLowerCase())) return thu;
+  }
+  return `${goc} (${Date.now()})`;
+}
+
 export function chuanHoaPhongCach(v: unknown): PhongCach | null {
   const o = obj(v);
   if (!o || o.schema !== SCHEMA_PHONG_CACH) return null;

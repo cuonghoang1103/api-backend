@@ -3061,3 +3061,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** nhịp trước, rồi màu/phụ đề/chuyển cảnh trên dự án đã tách (vẫn một khoá lượt); bản dựng L* < 20 + mẫu sáng hơn ⇒ kL 1 / cL 0; khung dọc trần 72; `giayNhipAp` (đổi hình chỉ tin với đồ hoạ nền tối / mô tả) + `nhipKhongSuyDuoc` (mẫu một cảnh ⇒ không tách). Test `phongCach.test.ts`, `renderer/dung/congCu/phongCach.test.ts`. Xuất thử 720p đo ffprobe đúng thời lượng, ảnh ở ~/Documents/ct-studio-anh/giao-dien-0.4/anh-that/phong-cach/.
 - **Ảnh hưởng:** mọi lượt `phong_cach ap` từ L2; một ⌘Z vẫn bỏ cả lượt (đã kiểm lại thật).
 - **Bài học:** test đơn vị áp lên dự án "cảnh quay sáng 1 clip" che hết các ca này — phải áp lên video thật (đồ hoạ nền tối, khung dọc, quay tay) và nhìn khung bản xuất.
+
+### 16/12/2026 — CT Lồng Tiếng (L2, sau 0.4.1): học phong cách hai lần cùng tên ⇒ hai preset trùng tên, AI/người dùng chọn nhầm
+- **Triệu chứng:** L2THU thử thật: học lại cùng một link / hai mô tả cùng ra tên mặc định ⇒ danh sách có hai "Mẫu · youtube.com"; `ap` / `doi_ten` / `xoa` theo tên lấy bản đầu tiên tìm thấy.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/phongCach.ts › luuPhongCach` và nhánh `doi-ten` của `suaPhongCach` ghi tên nguyên văn, không đối chiếu danh sách.
+- **Cách sửa:** `tenKhongTrung()` trong `src/shared/phongCach.ts` ⇒ "Tên (2)", "Tên (3)"… (không phân biệt hoa thường; lưu lại chính preset đó không tự đổi tên), áp ở cả lưu lẫn đổi tên; test `phongCach.test.ts`. Commit polish sau 0.4.1.
+- **Ảnh hưởng:** chỉ danh sách preset phong cách; preset trùng tên cũ giữ nguyên tới lần đổi tên kế.
+- **Bài học:** thứ được tra theo TÊN (AI gọi bằng tên) thì tên phải là khoá duy nhất ngay lúc ghi.

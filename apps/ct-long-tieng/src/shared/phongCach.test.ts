@@ -5,7 +5,7 @@ import type { ThongKeLab } from './mauLop';
 import {
   chuanHoaPhongCach, diemCatNhip, docGoiPhongCach, doKhung, doKieuChu, doNhip, gomAm, gomMau, gomPhuDe, ID_LOP_PHONG_CACH,
   giayNhipAp, kieuPhuDeTuPC, lenhApPhongCach, lenhZoomXenKe, nhipKhongSuyDuoc, phanLoaiChuyen, phongCachTuMoTa, PHAN_AP, SCHEMA_PHONG_CACH, taoGoiPhongCach,
-  taoPhongCach, giayDoiHinh, type DiemDoi, type DongChuDo, type DoThoPhongCach, type KhungDoPC, type PhongCach,
+  taoPhongCach, giayDoiHinh, tenKhongTrung, type DiemDoi, type DongChuDo, type DoThoPhongCach, type KhungDoPC, type PhongCach,
 } from './phongCach';
 
 /** Chuỗi điểm đổi khung 10 fps: nền nhiễu nhỏ, gai 1 khung ở mỗi mốc cắt. */
@@ -348,5 +348,17 @@ describe('áp preset ⇒ lệnh', () => {
     const vua = { ...pc(), mau: { ...pc().mau!, sang: 27.2, lab: { ...pc().mau!.lab, tb: [27.2, -1, -4] as [number, number, number] } } };
     const k2 = chay(d, lenhApPhongCach(d, vua, { thongKeDich: thongKe(7.4, 1, -2), khungDoc: true, phan: ['mau'] }).lenh).mauLop!.find((l) => l.id === ID_LOP_PHONG_CACH)!.khop!;
     expect([k2.kL, k2.cL]).toEqual([1, 0]);
+  });
+});
+
+describe('L2 — tên preset không trùng', () => {
+  const ds = [{ id: 'a', ten: 'Từ mô tả' }, { id: 'b', ten: 'Từ mô tả (2)' }, { id: 'c', ten: 'Mẫu · youtube.com' }];
+  it('trùng tên ⇒ thêm số kế tiếp, không phân biệt hoa thường', () => {
+    expect(tenKhongTrung('Từ mô tả', ds)).toBe('Từ mô tả (3)');
+    expect(tenKhongTrung('mẫu · YOUTUBE.com', ds)).toBe('mẫu · YOUTUBE.com (2)');
+  });
+  it('không trùng ⇒ giữ nguyên; lưu lại chính nó (cùng id) ⇒ không tự đổi tên', () => {
+    expect(tenKhongTrung('Vlog ấm', ds)).toBe('Vlog ấm');
+    expect(tenKhongTrung('Mẫu · youtube.com', ds, 'c')).toBe('Mẫu · youtube.com');
   });
 });

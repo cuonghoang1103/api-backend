@@ -1,0 +1,78 @@
+[
+  {
+    "name": "doc_khoi_vai",
+    "description": "Đọc KHỐI (compound clip) và VAI (roles) của bản dựng: cây khối (id k…, tên, khoảng tu–den giây dựng, mã thành viên theo loại clip/lop/videoPhu/amPhu, khối con), danh sách vai (id, tên, bật/tắt, thu gọn, số mục), vai mặc định theo loại, vai đang có tiếng (xuất stems được).",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  },
+  {
+    "name": "khoi_gop",
+    "description": "Gộp nhiều mục thành MỘT KHỐI (compound clip kiểu Final Cut): ids = mã mục (clip rãnh chính, lớp, video phủ, âm phụ — lấy từ doc_du_an) và/hoặc mã khối (lồng khối); HOẶC tu/den = giây dựng: gom mọi mục nằm trọn trong khoảng (mục cắt ngang hai mép được tách trước). Clip rãnh chính trong một khối phải liền nhau. ten = tên khối; trong = mã khối cha (gộp bên trong khối đó); vao = thêm mục vào khối có sẵn. Nội dung không bị chép đi đâu ⇒ xem trước = bản xuất. Trả idMoi = mã khối. Một bước ⌘Z.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ids": { "type": "array", "items": { "type": "string" } },
+        "tu": { "type": "number" },
+        "den": { "type": "number" },
+        "ten": { "type": "string" },
+        "trong": { "type": "string" },
+        "vao": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "khoi_thao_tac",
+    "description": "Thao tác trên một khối như trên một clip: hanhDong = tach (gỡ khối, mọi mục giữ nguyên thời điểm) | doi (dời cả khối tới batDau hoặc thêm dt giây; khối có clip rãnh chính thì cụm clip đổi chỗ trong chuỗi, thành viên phủ đi theo) | cat (lưỡi dao tại t giây dựng — nửa sau thành khối mới) | xoa (bỏ khối cùng mọi thành viên, clip rãnh chính bỏ kiểu ripple) | doiTen (ten). Một bước ⌘Z.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "hanhDong": { "type": "string", "enum": ["tach", "doi", "cat", "xoa", "doiTen"] },
+        "batDau": { "type": "number" },
+        "dt": { "type": "number" },
+        "t": { "type": "number" },
+        "ten": { "type": "string" }
+      },
+      "required": ["id", "hanhDong"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "vai_gan",
+    "description": "Gán VAI cho mục: ids = mã mục hoặc mã khối (⇒ mọi thành viên); vai = mã hoặc tên: thoai (Thoại) | nhac (Nhạc) | hieu-ung (Hiệu ứng) | chu (Chữ) | video (Video) | broll (B-roll) | vai riêng; bỏ vai = về mặc định theo loại (clip rãnh chính ⇒ Thoại — vai TIẾNG của clip; video phủ ⇒ B-roll; lớp chữ ⇒ Chữ; ảnh/hình/nhãn ⇒ Video; nhạc nền ⇒ Nhạc; hiệu ứng âm ⇒ Hiệu ứng).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "vai": { "type": "string" }
+      },
+      "required": ["ids"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "vai_bat_tat",
+    "description": "Bật/tắt một vai: bat false ⇒ mọi mục của vai ẨN (hình) / CÂM (tiếng) ở cả xem trước lẫn bản xuất (clip rãnh chính chỉ câm); thuGon true/false ⇒ gom/mở các mục của vai thành một làn màu trên timeline. Kèm: them {ten, mau 0..7} = thêm vai riêng trước; macDinh {clip|videoPhu|chu|doHoa|nhac|sfx: mã vai | null} = đặt vai mặc định theo loại. Một bước ⌘Z.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "vai": { "type": "string" },
+        "bat": { "type": "boolean" },
+        "thuGon": { "type": "boolean" },
+        "them": { "type": "object", "properties": { "ten": { "type": "string" }, "mau": { "type": "number" } }, "required": ["ten"], "additionalProperties": false },
+        "macDinh": { "type": "object", "additionalProperties": { "type": ["string", "null"] } }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "xuat_stems",
+    "description": "Xuất STEMS theo vai: mỗi vai có tiếng (mặc định mọi vai đang bật và có tiếng; hoặc vai = danh sách mã) ra một tệp WAV 48 kHz trong thư mục '<Tên> [stems]' cạnh video gốc (thoai.wav, nhac.wav, hieu-ung.wav…). Dựng bằng đúng chuỗi trộn tiếng của bản xuất nên khớp mốc từng mẫu; tiếng thô (không chuẩn hoá −14 LUFS, không hạ nhạc khi nói).",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "vai": { "type": "array", "items": { "type": "string" } } },
+      "additionalProperties": false
+    },
+    "hetGioMs": 900000
+  }
+]

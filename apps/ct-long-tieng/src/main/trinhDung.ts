@@ -21,6 +21,7 @@ import { matNguoiAnh, matNguoiVideo, theoDoiVung } from './tachNguoi';
 import { tamTai } from '../shared/reframe';
 import { kiemGlb, kiemLottie } from '../shared/lopDong';
 import { videoPhuMulticam } from '../shared/multicam';
+import { apVai } from '../shared/vai';
 import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, HOA_TRON, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn, type HoaTron } from '../shared/duAn';
 import type { AmPhuXuat, ClipXuat, MaHoaXuat, ThamSoXuat, VuaKhung } from '../shared/lenhXuat';
 import { heSoChuanHoa } from '../shared/kho';
@@ -149,7 +150,8 @@ export async function xuatMo(goc: string, mucId: string, c: unknown): Promise<{ 
   if ([...phien.values()].some((p) => p.proc)) return { ok: false, loi: 'Đang có một bản xuất khác chạy — chờ xong hoặc huỷ nó trước.' };
   const id = crypto.randomUUID();
   const thuMucTam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-xuat-'));
-  phien.set(id, { mucId, duAn: chuanHoaDuAn(o.duAn), soKhung, thuMucTam, proc: null, huy: false, ra: null, ...(laNhanXuat(o.nhan) ? { nhan: o.nhan } : {}) });
+  // Vai tắt (J2, shared/vai.ts) ⇒ ẩn/câm — cùng hàm với xem trước; không vai nào tắt thì giữ nguyên đối tượng.
+  phien.set(id, { mucId, duAn: apVai(chuanHoaDuAn(o.duAn)), soKhung, thuMucTam, proc: null, huy: false, ra: null, ...(laNhanXuat(o.nhan) ? { nhan: o.nhan } : {}) });
   return { ok: true, phien: id };
 }
 
@@ -252,12 +254,12 @@ async function donPhien(id: string): Promise<void> {
 }
 
 /** Tên gốc của mục (tên tệp video bỏ nhãn `[VI…]`). */
-function tenGoc(video: string): string {
+export function tenGoc(video: string): string {
   return path.basename(video, path.extname(video)).replace(/\s*\[VI[^\]]*\]\s*$/i, '').trim() || 'Video';
 }
 
-/** Chuẩn bị clip cho ffmpeg (tệp nguồn, khúc đã kẹp, khung ra, reframe, tốc độ, chuyển cảnh). Chuỗi = lỗi. */
-async function chuanBiClip(goc: string, p: Phien): Promise<string | {
+/** Chuẩn bị clip cho ffmpeg (tệp nguồn, khúc đã kẹp, khung ra, reframe, tốc độ, chuyển cảnh). Chuỗi = lỗi. (Stems J2 dùng lại: `xuatVai.ts`.) */
+export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
   tepNguon: Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>;
   chuoi: DuAn['chuoi']; tong: number; video: string; rong: number; cao: number; clipXuat: ClipXuat[];
 }> {

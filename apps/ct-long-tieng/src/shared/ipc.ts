@@ -86,6 +86,7 @@ export const KENH = {
   docAnhLop: 'ctlt:doc-anh-lop',
   taoDoSau: 'ctlt:tao-do-sau',
   xuatMo: 'ctlt:xuat-mo',
+  xuatStems: 'ctlt:xuat-stems',
   xuatKhung: 'ctlt:xuat-khung',
   xuatCanhGL: 'ctlt:xuat-canh-gl',
   xuatDocCanh: 'ctlt:xuat-doc-canh',
@@ -395,6 +396,8 @@ export interface CtltApi {
   /** Bản đồ chiều sâu của ảnh lớp (parallax 2.5D): `ai` = Depth Anything V2 trên máy (cần gói do-sau), `nhanh` = tách người + dốc dọc. */
   taoDoSau(mucId: string, tep: string, cach: 'ai' | 'nhanh'): Promise<{ ok: boolean; loi?: string; tep?: string; cach?: 'ai' | 'tach-nguoi' | 'doc' }>;
   xuatMo(mucId: string, c: CauHinhXuat): Promise<{ ok: boolean; loi?: string; phien?: string }>;
+  /** Stems theo vai (J2, main/xuatVai.ts): mỗi vai có tiếng ⇒ một WAV trong `<Tên> [stems]/`; vai = danh sách mã (thiếu = mọi vai có tiếng). */
+  xuatStems(mucId: string, duAn: unknown, vai?: string[]): Promise<{ ok: boolean; loi?: string; thuMuc?: string; tep?: Array<{ vai: string; ten: string; tep: string }>; boQua?: string[] }>;
   xuatKhung(phien: string, chiSo: number, png: Uint8Array): Promise<KetQuaThaoTac>;
   /** Chuyển cảnh GL: lấy khung hai bên mỗi chỗ nối GL (đúng như vào xfade). */
   xuatCanhGL(phien: string): Promise<{ ok: boolean; loi?: string; canh?: Array<{ i: number; ten: string; so: number; rong: number; cao: number }> }>;

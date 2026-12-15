@@ -17,6 +17,7 @@ import type { TuLieu } from '../../shared/ipc';
 import { Icon } from '../Hinh';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
 import { HangMulticam, TenRanhMulticam } from './RanhMulticam';
+import { HangKhoi, TenRanhKhoi, ThanhKhoi } from './RanhKhoi';
 
 const CAO_THUOC = 24;
 /** Rãnh tiếng: đủ cao để sóng âm đọc được. Rãnh lớp phủ 24px đặt ở CSS (.ranh). */
@@ -576,6 +577,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
         <span className="duong-ke" style={{ width: 1, height: 16 }} />
         <button className="nut trong nho" data-goi-y="Đặt mốc (M)" onClick={() => thucHien({ loai: 'themDanhDau', t })}>{Icon.moc(13)} Mốc</button>
         <button className="nut trong nho" aria-pressed={hit} data-goi-y="Hít vào đầu phát, mốc, chỗ nối clip, mép lớp (giữ ⌥ khi kéo để tạm tắt)" onClick={() => datHit(!hit)}>Hít</button>
+        <ThanhKhoi duAn={duAn} chon={chon} datChon={datChon} thucHien={thucHien} io={io} t={t} />
         {io.vao !== null && <span className="goi-y so">Vào {tgChinhXac(io.vao)}{io.ra !== null ? ` · Ra ${tgChinhXac(io.ra)} — X để cắt bỏ` : ' — O đặt điểm ra'}</span>}
         <span className="gian" />
         <div className="zoom">
@@ -599,6 +601,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
           <div className="ten-ranh phu" data-goi-y="Video phủ"><i style={{ background: 'var(--clip-phu)' }} /><span>Video phủ</span></div>
         )}
         <TenRanhMulticam duAn={duAn} />
+        <TenRanhKhoi duAn={duAn} />
         <div className="nhom-chinh">
           {ranhChinh.map((r) => (
             <div key={r.k} className="ten-ranh" style={r.cao ? { height: r.cao } : undefined} data-goi-y={r.ten}>
@@ -630,6 +633,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
             {hangLop}
             {hangVideoPhu}
             <HangMulticam duAn={duAn} pps={pps} tua={tua} thucHien={thucHien} />
+            <HangKhoi duAn={duAn} pps={pps} chon={chon} datChon={datChon} tua={tua} thucHien={thucHien} />
           </div>
           <div className="nhom-chinh">
             <div className="ranh ranh-video" style={{ height: CAO_VIDEO }} onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>

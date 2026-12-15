@@ -51,6 +51,7 @@ import { docCongThuc, ghiCongThuc, nhapCongThuc, xuatCongThuc } from './congThuc
 import { randomUUID } from 'node:crypto';
 import * as quay from './quay';
 import { chayDenHanDangBai, chayNenDangBai, dangKyIpcDangBai, khoiTaoDangBai } from './dangBai';
+import { xuatStems } from './xuatVai';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 /** Chế độ NỀN của hàng đợi dựng đêm (launchd gọi): không cửa sổ, không Dock, chạy một lượt rồi thoát. */
@@ -708,6 +709,10 @@ function dangKyIpc(): void {
   xuLy(KENH.xuatMo, (id: unknown, c: unknown) => {
     const m = kiemMucId(id);
     return m ? dung.xuatMo(hang.thuMucKetQua, m, c) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.xuatStems, (id: unknown, d: unknown, vai: unknown) => {
+    const m = kiemMucId(id);
+    return m ? xuatStems(hang.thuMucKetQua, m, d, vai) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
   xuLy(KENH.xuatKhung, (ph: unknown, i: unknown, png: unknown) => dung.xuatKhung(ph, i, png));
   xuLy(KENH.xuatCanhGL, (ph: unknown) => dung.xuatCanhGL(hang.thuMucKetQua, ph));

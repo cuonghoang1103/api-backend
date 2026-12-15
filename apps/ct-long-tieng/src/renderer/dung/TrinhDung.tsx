@@ -26,6 +26,9 @@ import { napLopDong } from './lopDong';
 import { VideoPhuXem } from './VideoPhuXem';
 import { LuoiGoc, MulticamXem } from './Multicam';
 import { NutMulticam } from './HopMulticam';
+import { NutVai } from './HopVai';
+import { useXemTimeline } from './RanhKhoi';
+import { apVai } from '../../shared/vai';
 import { NutQuay } from '../quay/moQuay';
 import { cssXemTruoc } from './xemHieuUng';
 import { LookXem } from './LookXem';
@@ -139,6 +142,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }, [mucId, baoToast]);
 
   const duAn = ls?.hienTai ?? null;
+  // Vai tắt (J2) ⇒ dự án HIỆU LỰC cho xem trước / nghe / xuất (cùng hàm với main); timeline vẽ bản gom khối + vai thu gọn.
+  const duAnXem = useMemo(() => (duAn ? apVai(duAn) : null), [duAn]);
+  const duAnTl = useXemTimeline(duAn);
   const thoiLuong = mo?.thoiLuong ?? m?.thoiLuong ?? 0;
   const chuoi = duAn?.chuoi ?? [];
   const dauClip = useMemo(() => batDauClip(chuoi), [chuoi]);
@@ -369,10 +375,10 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   useEffect(() => {
     const v = video.current;
     if (!v || !duAn) return;
-    v.muted = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat || !!urlTach;
+    v.muted = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat || !!duAnXem?.chuoi[iHien]?.tat || !!urlTach;
     v.volume = Math.min(1, duAn.amThanh.amLuong * (clipHien?.amLuong ?? 1));
-  }, [duAn, srcXem, clipHien, urlTach]);
-  useTiengTach(urlTach, video, dangPhat, t, duAn && clipHien && !clipHien.tat && duAn.amThanh.ranh !== 'tat' ? Math.min(1, duAn.amThanh.amLuong * clipHien.amLuong) : 0, ttHien && urlTach === urlThay ? ttHien : null);
+  }, [duAn, duAnXem, iHien, srcXem, clipHien, urlTach]);
+  useTiengTach(urlTach, video, dangPhat, t, duAn && clipHien && !clipHien.tat && !duAnXem?.chuoi[iHien]?.tat && duAn.amThanh.ranh !== 'tat' ? Math.min(1, duAn.amThanh.amLuong * clipHien.amLuong) : 0, ttHien && urlTach === urlThay ? ttHien : null);
   // Đổi tệp (VI ↔ VI + gốc, bật/tắt proxy) giữ nguyên vị trí + trạng thái phát.
   const srcCu = useRef<string | null>(null);
   useLayoutEffect(() => {
@@ -380,7 +386,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     srcCu.current = srcXem;
   }, [srcXem]);
 
-  useAmPhuXemTruoc(duAn?.amPhu ?? [], t, dangPhat);
+  useAmPhuXemTruoc(duAnXem?.amPhu ?? [], t, dangPhat);
 
   /** Đặt nguồn đang chọn trong bảng Media vào timeline tại đầu phát. */
   const datNguonVao = useCallback((cheDo: 'chen' | 'ghiDe' | 'cuoi' | 'phu', nguon: ChonNguon | null = chonNguon) => {
@@ -560,6 +566,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         <button className="nut nho" onClick={() => { video.current?.pause(); datMoTuDung(true); }} data-goi-y="Gọi công cụ dung-video trên máy: cắt lặng, phụ đề Whisper, intro/outro, xuất dọc + ngang">{Icon.dungPhim(14)} Tự dựng</button>
         <NutDongBo mucId={mucId} duAn={duAn} m={m} mucs={mucs} tenNguon={tenNguon} thucHien={thucHien} baoToast={baoToast} viTriNguon={() => (clipHien ? { nguon: clipHien.nguon, t: video.current?.currentTime ?? clipHien.a } : null)} dungPhat={() => video.current?.pause()} />
         <NutMulticam mucId={mucId} duAn={duAn} m={m} mucs={mucs} tenNguon={tenNguon} thucHien={thucHien} baoToast={baoToast} dungPhat={() => video.current?.pause()} />
+        <NutVai mucId={mucId} duAn={duAn} chon={chon} thucHien={thucHien} baoToast={baoToast} dungPhat={() => video.current?.pause()} />
         <NutQuay chiHinh />
         <button className="nut xuat" onClick={() => { video.current?.pause(); datMoXuat(true); }}>{Icon.xuat(14)} Xuất video</button>
       </div>
@@ -579,7 +586,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         />
 
         <KhungXem
-          duAn={duAn} src={srcXem} video={video} viTriCho={viTriCho} t={t} datT={(tn) => datT(sangDung(tn))} dangPhat={dangPhat} datDangPhat={datDangPhat} khiHetTep={khiHetTep}
+          duAn={duAnXem ?? duAn} src={srcXem} video={video} viTriCho={viTriCho} t={t} datT={(tn) => datT(sangDung(tn))} dangPhat={dangPhat} datDangPhat={datDangPhat} khiHetTep={khiHetTep}
           cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh} chon={chon} datChon={datChon} thucHien={thucHien}
           vw={vw} vh={vh} cw={cw} ch={ch} datKichVideo={datKichVideo} srcCua={srcCua} hieuUng={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? {} : cssXemTruoc(duAn, t, dauClip)}
           anhMau={khungMau && Math.abs(khungMau.t - t) < 0.02 && khungMau.khoa === JSON.stringify(duAn.mau) ? khungMau.url : null} mucId={mucId}
@@ -591,7 +598,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
             <b>{tgChinhXac(t)}</b> <span>/ {dinhDangThoiLuong(tong)}</span>
           </span>
           <span className="gian" />
-          <NutNgheNhuXuat duAn={duAn} mucId={mucId} t={t} dangPhat={dangPhat} />
+          <NutNgheNhuXuat duAn={duAnXem ?? duAn} mucId={mucId} t={t} dangPhat={dangPhat} />
           <span className="ghi-chu so">
             {clipHien ? `Clip ${iHien + 1}/${chuoi.length} · ${tenNguon(clipHien.nguon)} @ ${tgChinhXac(video.current?.currentTime ?? clipHien.a)}` : 'Rãnh video trống'}
           </span>
@@ -617,7 +624,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       <div className="keo-doi" onPointerDown={keoTl} role="separator" aria-orientation="horizontal" aria-label="Kéo đổi chiều cao timeline" />
 
       <DongThoiGian
-        duAn={duAn} tong={tong} t={t} tua={tua} chon={chon} datChon={datChon} thucHien={thucHien}
+        duAn={duAnTl ?? duAn} tong={tong} t={t} tua={tua} chon={chon} datChon={datChon} thucHien={thucHien}
         io={io} cauVi={cauVi} cauGoc={cauGoc} tuLieuCua={tuLieuCua} tenNguon={tenNguon} tenAm={tenAm}
       />
 
@@ -627,7 +634,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       {moXuat && (
         <HopXuat
           key={xuatTuDong?.n ?? 'tay'}
-          mucId={mucId} duAn={duAn} tong={tong} vw={cw} vh={ch} cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh}
+          mucId={mucId} duAn={duAnXem ?? duAn} tong={tong} vw={cw} vh={ch} cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh}
           dong={() => { datMoXuat(false); datXuatTuDong(null); }} moPhat={moPhat} baoToast={baoToast} thucHien={thucHien} tuDong={xuatTuDong}
         />
       )}

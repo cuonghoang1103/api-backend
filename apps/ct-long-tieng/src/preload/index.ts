@@ -75,6 +75,7 @@ const api: CtltApi = {
   docAnhLop: (id, tep) => goi(KENH.docAnhLop, id, tep),
   taoDoSau: (id, tep, cach) => goi(KENH.taoDoSau, id, tep, cach),
   xuatMo: (id, c) => goi(KENH.xuatMo, id, c),
+  xuatStems: (id, d, vai) => goi(KENH.xuatStems, id, d, vai),
   xuatKhung: (ph, i, png) => goi(KENH.xuatKhung, ph, i, png),
   xuatCanhGL: (ph) => goi(KENH.xuatCanhGL, ph),
   xuatDocCanh: (ph, i, ben, k) => goi(KENH.xuatDocCanh, ph, i, ben, k),

@@ -1,0 +1,50 @@
+[
+ {
+  "name": "sfx_tu_dong",
+  "description": "SOUND DESIGN TỰ ĐỘNG — thêm âm thanh cho chuyển cảnh và hiệu ứng: quét bản dựng rồi gắn whoosh vào mỗi chuyển cảnh whip / zoom / trượt (glitch ⇒ tiếng glitch; ĐỈNH âm trùng đúng điểm cắt), impact vào punch zoom (giãn cách theo mức) và lúc chữ to / chữ 3D xuất hiện, riser dâng lên kết thúc đúng lúc khoảnh khắc lớn (tiêu đề / hook), pop cho sticker / nhãn / Lottie, click cho hình callout (mũi tên, khung). Chọn tệp kho theo nhóm + độ dài + độ sạch (đo trên máy), biến thể ngẫu nhiên TẤT ĐỊNH theo seed, một tệp không lặp trong 6 s; âm lượng theo loại, vào kênh Hiệu ứng (sfx) của mixer. Một bước ⌘Z; chạy lại = thay bộ SFX tự động cũ (SFX người dùng tự đặt giữ nguyên, chỗ đã có SFX tự đặt thì bỏ qua). chiDeXuat true = CHỈ trả danh sách {k, loai, t, ly, tep} để người dùng duyệt, rồi gọi lại {chon: [k…]} cùng mucDo + seed. xoa true = xoá hết SFX tự động. Lần đầu đo ~400 tệp SFX mất ~10–20 s.",
+  "hetGioMs": 180000,
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "chiDeXuat": { "type": "boolean", "description": "true = chỉ đề xuất, không sửa dự án" },
+    "mucDo": { "type": ["integer", "string"], "description": "1 | it = ít (chỗ rõ nhất), 2 | vua = vừa (mặc định), 3 | nhieu = nhiều (cả chuyển cảnh mờ chéo, punch dày hơn)" },
+    "seed": { "type": "integer", "description": "Biến thể (mặc định 1); đổi seed = bộ tệp khác, cùng seed = cùng kết quả" },
+    "amLuong": { "type": "number", "description": "Nhân âm lượng mọi SFX 0,2..2 (mặc định 1)" },
+    "loai": { "type": "array", "items": { "type": "string", "enum": ["whoosh", "impact", "riser", "pop", "click", "glitch"] }, "description": "Chỉ những loại này" },
+    "chon": { "type": "array", "items": { "type": "integer" }, "description": "Chỉ đặt các đề xuất có số k này (từ lần chiDeXuat)" },
+    "xoa": { "type": "boolean", "description": "Xoá hết SFX tự động" }
+   }
+  }
+ },
+ {
+  "name": "ducking",
+  "description": "DUCKING NÂNG CAO cho nhạc nền: đo đoạn có lời của bản dựng (dựng riêng tiếng như bản xuất, độ to kênh giọng mỗi 0,1 s; không đo được thì dùng câu phụ đề) rồi viết KEYFRAME âm lượng lên mọi nhạc nền: hạ muc dB khi có lời, dốc xuống tanCong ms và xong ĐÚNG lúc lời bắt đầu (nhìn trước), trả lên trong nha ms sau khi dứt lời, khe ngắn giữa hai câu được gộp (không bơm); hạ THÊM sfx dB dưới SFX lớn (kênh sfx, âm lượng ≥ 0,4, dài ≥ 0,25 s). Tắt \"nhạc lùi khi nói\" kiểu cũ (sidechain) để khỏi hạ hai lần. Xem trước và bản xuất đọc cùng đường keyframe. Một bước ⌘Z; gọi lại sau khi sửa clip / thêm SFX. tat true = bỏ keyframe nhạc, bật lại kiểu cũ. Báo lại số đoạn có lời + cấu hình; muốn số đo thì gọi do_am {buoc: 0.1} xem kênh nhac.",
+  "hetGioMs": 300000,
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "muc": { "type": "number", "description": "dB hạ khi có lời, −30..0 (mặc định −12)" },
+    "tanCong": { "type": "number", "description": "ms dốc xuống (attack) 20..2000, mặc định 250" },
+    "nha": { "type": "number", "description": "ms trả lên (release) 50..3000, mặc định 600" },
+    "sfx": { "type": "number", "description": "dB hạ thêm dưới SFX lớn, −12..0 (mặc định −4)" },
+    "tat": { "type": "boolean" }
+   }
+  }
+ },
+ {
+  "name": "chon_nhac",
+  "description": "CHỌN NHẠC HỢP VIDEO: phân tích bản dựng (độ dài, mật độ cắt / phút, tỉ lệ có lời + từ / phút theo phụ đề, khung dọc; đoán loại video) ⇒ mood + năng lượng + BPM nên dùng; chấm cả kho nhạc nền theo thẻ mood + số đo trên máy (BPM bằng bắt nhịp, độ to, độ sáng phổ — chỉ mục phụ của app, lần đầu ~1–2 phút) ⇒ 3 bài (khác nhau, kèm lý do + giấy phép, CC BY thì có câu ghi nguồn). chon = 1..3 (hoặc tep) ⇒ đặt bài đó thay nhạc nền cũ: điểm vào ở một PHÁCH MẠNH sao cho video phủ khúc hay nhất của bài, mờ cuối bắt đầu đúng phách và hết đúng lúc video hết (bài ngắn hơn video ⇒ lặp). Một bước ⌘Z. Sau đó nên gọi ducking.",
+  "hetGioMs": 300000,
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mood": { "type": ["array", "string"], "items": { "type": "string", "enum": ["vui-tuoi", "thu-gian", "hung-khoi", "hoi-hop", "manh-me", "dien-anh", "cong-nghe", "hai-huoc", "buon", "bi-an"] }, "description": "Mood muốn (thắng phần đoán); phần tử đầu ưu tiên nhất" },
+    "nangLuong": { "type": "number", "description": "0..1 (0 = rất dịu, 1 = rất mạnh)" },
+    "loaiVideo": { "type": "string", "enum": ["bai-giang", "vlog", "reel", "review", "podcast", "hai", "dien-anh", "truyen-cam-hung"] },
+    "seed": { "type": "integer" },
+    "chon": { "type": ["integer", "string"], "description": "1..3 theo danh sách gợi ý (cùng tham số), hoặc tep của bài" },
+    "datNgay": { "type": "boolean", "description": "Đặt luôn bài 1" }
+   }
+  }
+ }
+]

@@ -27,6 +27,7 @@ import { catKhoi, diKhoi, doiTenKhoi, gopKhoi, tachKhoi, thanhVien, xoaKhoi } fr
 import { batTatVai, datVai, ganVai } from './vai';
 import { catTheoKhuc, sinhTuZoom } from './tuZoom';
 import { apVeDan, khoaMoi, loiBieuThuc, thoHinhMoi, type ThuocTinhBt } from './lenhHinh';
+import { apLenhAmTuDong, MO_TA_LENH_AM_TU_DONG, type LenhAmTuDong } from './lenhAmTuDong';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
@@ -112,6 +113,8 @@ export type Lenh =
   | { loai: 'datKenhAm'; kenh: KenhId | 'master'; thayDoi?: Record<string, unknown> }
   | { loai: 'apPresetKenh'; kenh: KenhId; preset: string | null }
   | { loai: 'datKeyframeAm'; id?: string; kenh?: KenhId; diem?: Array<[number, number]> | null; ha?: { tu: number; den: number; db: number; mem?: number } }
+  // K5 — âm thanh tự động (shared/lenhAmTuDong.ts): sfxTuDong · duckingNhac · datNhacNen
+  | LenhAmTuDong
   | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
   | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number }
@@ -188,6 +191,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datKenhAm: 'MIXER — chỉnh một dải kênh: kenh = giong (tiếng rãnh chính: video / lồng tiếng / mic rời) | nhac (mọi nhạc nền) | sfx (hiệu ứng + tiếng video phủ) | master. thayDoi (gộp đè): amLuong (cần gạt dB −60..12), tat, eq {bat, bang:[4 băng {kieu thap|dinh|cao, f Hz, g dB ±24, q}] — phần tử null = giữ nguyên}, nen {bat, nguong dBFS, tiLe, tanCong ms, nha ms, bu dB}, cong {bat, nguong dBFS, giam dB âm, tanCong, nha}, deEss {bat, manh 0..1}, chan {bat, tran dBFS}. Thứ tự xử lý: EQ → nén → cổng ồn → de-esser → chặn đỉnh → cần gạt. master: chan {bat, tran} + lufs (mục tiêu khi chuanHoa bật, mặc định −14). Vd {loai:"datKenhAm", kenh:"giong", thayDoi:{nen:{bat:true, nguong:-22, tiLe:3}}}.',
   apPresetKenh: 'MIXER — áp preset cho kênh: giong-podcast ("Giọng podcast"), giong-am ("Giọng ấm") cho kenh giong; nhac-nen-diu ("Nhạc nền dịu") cho kenh nhac. preset null = đưa dải về mặc định (không xử lý). Vd {loai:"apPresetKenh", kenh:"giong", preset:"giong-podcast"}.',
   datKeyframeAm: 'Keyframe ÂM LƯỢNG (đường rubber-band) của một khối: id = id clip rãnh chính hoặc id âm thanh phụ; hoặc bỏ id và cho kenh = nhac | sfx | giong để áp cho mọi khối của kênh đó nằm trong khoảng. ha {tu, den, db, mem?} = hạ/nâng db dB từ giây DỰNG tu tới den, vào/ra mềm mem giây (mặc định 0,3) — vd hạ nhạc 12 dB trong 3 giây: {loai:"datKeyframeAm", kenh:"nhac", ha:{tu:10, den:13, db:-12}}. diem = [[giây kể từ ĐẦU khối, dB], …] thay cả đường; diem null = xoá đường. Bản xuất theo đúng đường này.',
+  ...MO_TA_LENH_AM_TU_DONG,
   catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
@@ -898,6 +902,10 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       if (moi && moi.preset !== 'khong') z.look = moi; else delete z.look;
       return { duAn: chuanHoaDuAn(z) };
     }
+    case 'sfxTuDong':
+    case 'duckingNhac':
+    case 'datNhacNen':
+      return apLenhAmTuDong(d, lenh);
     case 'datXuat':
       return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['chatLuong', 'kemPhuDeMem']) } }) };
     case 'datAnhBia':

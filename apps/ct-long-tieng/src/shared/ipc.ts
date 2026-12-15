@@ -23,6 +23,8 @@ import type { BrandKit } from './brand';
 import type { CongThucCuaToi } from './congThuc';
 import type { DoTieng, LamSachThu } from './lamSachThu';
 import type { KetQuaDoAm } from './mixerDo';
+import type { ChiMucSfx } from './amTuDong';
+import type { ChiMucNhac } from './nhacMood';
 import type { CauHinhHangDem } from './hangDem';
 import type { DangBaiApi } from './dangBaiIpc';
 import type { CaiDatNhacChu, LenhNhacChu, TrangThaiNhacChu } from './nhacChu';
@@ -111,6 +113,7 @@ export const KENH = {
   lamSachDo: 'ctlt:lam-sach-do',
   lamSachNghe: 'ctlt:lam-sach-nghe',
   doAmKenh: 'ctlt:do-am-kenh',
+  chiMucAmKho: 'ctlt:chi-muc-am-kho',
   khungMau: 'ctlt:khung-mau',
   theoDoi: 'ctlt:theo-doi',
   bamLop: 'ctlt:bam-lop',
@@ -429,6 +432,8 @@ export interface CtltApi {
   nhip(nguon: { kho: string; bpm?: number | null } | { mucId: string; ban: 'vi' | 'viGoc' }): Promise<{ ok: boolean; loi?: string; bpm?: number; beat?: number[]; downbeat?: number[] }>;
   /** J5 mixer — đo ebur128 từng kênh (sau dải kênh) + bản trộn cuối của dự án: dựng riêng phần tiếng như bản xuất, không dựng hình. `buoc` > 0 ⇒ kèm độ to tức thời mỗi `buoc` giây. `banXuat` = số đo ghi lúc xuất gần nhất (do-am.json). */
   doAmKenh(mucId: string, duAn: unknown, buoc?: number): Promise<{ ok: boolean; loi?: string; do?: KetQuaDoAm; banXuat?: KetQuaDoAm | null; tong?: number }>;
+  /** K5 — chỉ mục phụ âm thanh (đỉnh SFX, BPM / độ to / độ sáng nhạc) đo trên máy, cache ở userData; bỏ rels = cả kho loại đó. */
+  chiMucAmKho(loai: 'sfx' | 'nhac', rels?: string[]): Promise<{ ok: boolean; loi?: string; chiMuc?: Record<string, ChiMucSfx | ChiMucNhac>; moi?: number; thieu?: number; giay?: number }>;
   /** Công cụ AI trên máy: Python, gói đã cài, việc đang chạy. */
   congCu(): Promise<TrangThaiCongCu>;
   congCuCai(goi: GoiAi): Promise<KetQuaThaoTac>;

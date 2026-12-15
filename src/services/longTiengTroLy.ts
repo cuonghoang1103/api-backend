@@ -23,6 +23,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'tao_phu_de', 'xem_khung', 'cat_khoang_lang', 'cat_tu_dem', 'mo_xuat', 'trang_thai_xuat', 'bat_nhip',
   'reframe_theo_nguoi', 'xoa_phong', 'bam_vat', 'them_tu_kho', 'tu_dung', 'phu_de_dong', 'kieu_phu_de', 'sua_phu_de',
   'tao_do_sau', 'ap_mau_du_an',
+  // cong-cu/am-tu-dong.json (K5 — sound design tự động)
+  'sfx_tu_dong', 'ducking', 'chon_nhac',
   // cong-cu/brand.json
   'doc_brand', 'sua_brand', 'ap_brand',
   // cong-cu/cong-thuc.json

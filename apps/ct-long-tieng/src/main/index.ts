@@ -26,6 +26,7 @@ import { anhNhoCua, thuMucAnhNho } from './doVideo';
 import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
 import { docMocTu, docPhuDe, ghiPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
 import * as dung from './trinhDung';
+import { chiMucAmKho } from './amTuDong';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docGiayPhepKho, docKho, taiMucKho, tepTrongKho } from './khoStudio';
 import { khoVideoVaoThuVien } from './khoVideo';
@@ -464,6 +465,7 @@ function dangKyIpc(): void {
     return doTiengThu(p, k);
   });
   xuLy(KENH.doAmKenh, (id: unknown, d: unknown, buoc: unknown) => { const m = kiemMucId(id); return m ? dung.doAmDuAn(hang.thuMucKetQua, m, d, buoc) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  xuLy(KENH.chiMucAmKho, (loai: unknown, rels: unknown) => chiMucAmKho(loai, rels));
   xuLy(KENH.lamSachNghe, async (id: unknown, ban: unknown, nguon: unknown, a: unknown, b: unknown, ch: unknown, al: unknown) => {
     const p = await tepNguonAm(id, ban, nguon);
     if (!p) return { ok: false, loi: 'Không tìm thấy tệp của nguồn.' };

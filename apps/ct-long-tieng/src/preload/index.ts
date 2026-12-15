@@ -100,6 +100,7 @@ const api: CtltApi = {
   lamSachDo: (id, ban, nguon, doan) => goi(KENH.lamSachDo, id, ban, nguon, doan),
   lamSachNghe: (id, ban, nguon, a, b, ch, al) => goi(KENH.lamSachNghe, id, ban, nguon, a, b, ch, al),
   doAmKenh: (id, d, buoc) => goi(KENH.doAmKenh, id, d, buoc),
+  chiMucAmKho: (loai, rels) => goi(KENH.chiMucAmKho, loai, rels),
   taoPhuDe: (id, nn) => goi(KENH.taoPhuDe, id, nn),
   bamLop: (id, d, lop) => goi(KENH.bamLop, id, d, lop),
   troLyCo: () => goi(KENH.troLyCo),

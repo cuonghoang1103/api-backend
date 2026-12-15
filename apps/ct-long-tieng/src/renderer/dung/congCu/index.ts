@@ -25,6 +25,7 @@ import { CONG_CU_TU_ZOOM } from './tuZoom';
 import { CONG_CU_DANG_BAI } from './dangBai';
 import { CONG_CU_LENH_NOI } from './lenhNoi';
 import { CONG_CU_HINH } from './hinh';
+import { CONG_CU_AM_TU_DONG } from './amTuDong';
 import { CONG_CU_MOTION } from './motion';
 import { CONG_CU_MAU_LOP } from './mauLop';
 
@@ -51,6 +52,7 @@ export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_DANG_BAI,
   ...CONG_CU_LENH_NOI,
   ...CONG_CU_HINH,
+  ...CONG_CU_AM_TU_DONG,
   ...CONG_CU_MOTION,
   ...CONG_CU_MAU_LOP,
 };

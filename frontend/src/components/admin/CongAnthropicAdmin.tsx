@@ -43,11 +43,17 @@ interface TongQuan {
   bangModel?: ModelCm[];
   tranModel?: Record<string, Record<'pro' | 'key_terminal', Cap>>;
   rambo?: TrangThaiRambo;
+  ctltTroLy?: TrangThaiTroLyCtlt;
   /* 19/10/2026: nhóm CuongMini Classic + chống spam CuongMini Default. */
   bangClassic?: Array<{ id: string; ten: string; model: string; nangLuc: number; tuongDuong: string }>;
   defaultGioiHan?: GioiHanDefault;
   kiemLimit?: { gptWallet: string; gwaiCheck: string; gwaiKey: string };
 }
+/** Trợ lý CuongMini trong app CT Studio (15/12/2026) — mặc định BẬT, trần an toàn $/ngày riêng. */
+interface TrangThaiTroLyCtlt {
+  bat: boolean; nguon: 'env' | 'admin'; tranUsdNgay: number; nguonTran: 'env' | 'admin' | 'mac-dinh'; daDungUsdHomNay: number;
+}
+
 interface TrangThaiRambo {
   bat: boolean; nguon: 'env' | 'admin'; coCauHinh: boolean;
   dangNghi?: boolean;
@@ -140,6 +146,7 @@ export default function CongAnthropicAdmin() {
       <MatKhau loai="invisible" daBat={tq.daBatMatKhauInvisible === true} onXong={nap} />
       <MaGiaHanTien />
       {tq.rambo && <CongTacRambo rambo={tq.rambo} classic={tq.bangClassic ?? []} kiemLimit={tq.kiemLimit} onDoi={(rambo) => setTq({ ...tq, rambo })} />}
+      {tq.ctltTroLy && <TroLyCtStudio tt={tq.ctltTroLy} onDoi={(ctltTroLy) => setTq({ ...tq, ctltTroLy })} />}
       {tq.defaultGioiHan && <ChongSpamDefault gh={tq.defaultGioiHan} onDoi={(defaultGioiHan) => setTq({ ...tq, defaultGioiHan })} />}
       {/* 22/10/2026: CuongMini trong CT Work — tài trợ theo Pro (người / trưởng nhóm) + chuỗi cổng. */}
       <CtWorkAiAdmin />
@@ -502,6 +509,45 @@ function BangModelCm({ models, tran, onXong }: {
         </table>
       </div>
       <button disabled={dang} onClick={luu} className={`${nut} border-neon-violet text-neon-violet`}>Lưu trần theo model / Save caps</button>
+    </The>
+  );
+}
+
+// ─── Trợ lý CuongMini trong app CT Studio (dựng video) — bật/tắt + trần an toàn $/ngày ───
+
+function TroLyCtStudio({ tt, onDoi }: { tt: TrangThaiTroLyCtlt; onDoi: (t: TrangThaiTroLyCtlt) => void }) {
+  const [dang, setDang] = useState(false);
+  const [tran, setTran] = useState(String(tt.tranUsdNgay));
+  const luu = async (than: { bat?: boolean; tranUsdNgay?: number }) => {
+    setDang(true);
+    try { onDoi(await goi<TrangThaiTroLyCtlt>('/ctlt-tro-ly', { method: 'PUT', body: JSON.stringify(than) })); toast.success('Đã lưu. / Saved.'); }
+    catch (e) { toast.error((e as Error).message); } finally { setDang(false); }
+  };
+  return (
+    <The tieuDe="🎬 Trợ lý CuongMini trong app CT Studio"
+      phai={<span className={`px-2 py-0.5 rounded-full text-xs border ${tt.bat ? 'border-green-500/50 text-green-400' : 'border-darkborder text-text-muted'}`}>{tt.bat ? 'BẬT / On' : 'TẮT / Off'}</span>}>
+      <div className="text-text-muted text-xs space-y-1">
+        <p>
+          Bộ não "CuongMini (máy chủ)" của Trợ lý dựng video trong app CT Studio (<code>POST /long-tieng/tro-ly/turn</code>, mã <code>ctlt_</code> của ADMIN).
+          Mặc định BẬT; tắt ⇒ app báo "đang tắt" và người dùng chọn Claude Code trên máy. Trần an toàn tính trên sổ chi phí riêng
+          (dấu <code>ctlt</code>), cả web, theo ngày giờ VN — lượt qua cổng gói trọn ghi 0 $.
+        </p>
+        <p>Hôm nay đã dùng / Used today: <b className="text-text-primary">{tt.daDungUsdHomNay.toFixed(4)} $</b> / {tt.tranUsdNgay} $.</p>
+        {tt.nguon === 'env' && <p className="text-amber-300/90">⚠ Công tắc đang bị env CTLT_TRO_LY_BAT ghi đè. / Forced by env.</p>}
+        {tt.nguonTran === 'env' && <p className="text-amber-300/90">⚠ Trần đang bị env CTLT_TRO_LY_USD_NGAY ghi đè. / Cap forced by env.</p>}
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <label className="flex items-center gap-2 text-xs">
+          <input type="checkbox" disabled={dang || tt.nguon === 'env'} checked={tt.bat} onChange={(e) => luu({ bat: e.target.checked })} />
+          Bật trợ lý CuongMini / Enable
+        </label>
+        <label className="flex items-center gap-2 text-xs">
+          Trần $/ngày / Daily cap
+          <input className={`${o} w-24`} type="number" min={0} max={1000} step={0.5} value={tran} disabled={dang || tt.nguonTran === 'env'} onChange={(e) => setTran(e.target.value)} />
+        </label>
+        <button type="button" className={`${nut} border-sky-500/50 text-sky-300`} disabled={dang || tt.nguonTran === 'env' || tran.trim() === '' || Number(tran) === tt.tranUsdNgay}
+          onClick={() => luu({ tranUsdNgay: Number(tran) })}>Lưu trần / Save cap</button>
+      </div>
     </The>
   );
 }

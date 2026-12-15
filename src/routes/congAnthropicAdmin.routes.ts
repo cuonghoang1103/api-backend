@@ -21,6 +21,7 @@ import { TEN_CONG, bangClassic, bangModel } from '../services/agent/bangModel.js
 import { datGioiHanDefault, docGioiHanDefault, topDefaultHomNay } from '../services/agent/defaultGioiHan.js';
 import { datTranModel, docTranModel } from '../services/agent/tranModel.js';
 import { datCongTacRambo, trangThaiRambo } from '../services/llm/congTacRambo.js';
+import { datCongTacTroLyCtlt, datTranUsdNgay, trangThaiTroLyCtlt } from '../services/longTiengTroLyCongTac.js';
 import { GiaHanLoi, datMaGiaHan, dsYeuCauAdmin, duyetYeuCau, trangThaiMa } from '../services/agent/maGiaHanTien.js';
 import { priceOf, ramboSonic, thuRambo } from '../services/llm/gateway.js';
 import { dsKeyAdmin, dsTranRieng, hanMucNguoiAdmin, mucDungKey, timNguoi, tongQuanDung } from '../services/agent/anthropicChinhHang/thongKe.js';
@@ -74,6 +75,8 @@ router.get('/', boc(async (_req, res) => {
       })),
       tranModel: await docTranModel(),
       rambo: trangThaiRambo(),
+      /* 15/12/2026: Trợ lý CuongMini trong app CT Studio — mặc định BẬT, trần an toàn $/ngày riêng. */
+      ctltTroLy: await trangThaiTroLyCtlt(),
       /* 19/10/2026: nhóm CuongMini Classic (rambo) + chống spam CuongMini Default. */
       bangClassic: bangClassic().map((m) => ({ id: m.id, ten: m.ten, model: m.model, nangLuc: m.nangLuc, tuongDuong: m.tuongDuong })),
       defaultGioiHan: await docGioiHanDefault(),
@@ -328,6 +331,21 @@ router.post('/gia-han-tien/:id', boc(async (req, res) => {
   if (typeof b.dongY !== 'boolean') throw new BadRequestError('Thiếu dongY (true/false).');
   const yeuCau = await duyetYeuCau(adminId(req)!, idTu(req), b.dongY, { quyen: 'admin', ...(typeof b.lyDo === 'string' ? { lyDo: b.lyDo } : {}) });
   res.json({ success: true, data: { yeuCau, ...(await dsYeuCauAdmin()) } });
+}));
+
+// ─── Trợ lý CuongMini của app CT Studio (mặc định BẬT, trần an toàn 5 $/ngày — 15/12/2026) ─────────────
+
+/** Body: { bat?: boolean, tranUsdNgay?: number }. Env `CTLT_TRO_LY_BAT` / `CTLT_TRO_LY_USD_NGAY` (nếu đặt) thắng. */
+router.put('/ctlt-tro-ly', boc(async (req, res) => {
+  const b = (req.body ?? {}) as { bat?: unknown; tranUsdNgay?: unknown };
+  if (b.tranUsdNgay !== undefined) {
+    const usd = Number(b.tranUsdNgay);
+    if (!Number.isFinite(usd) || usd < 0 || usd > 1000) { res.status(400).json({ success: false, message: 'Trần phải từ 0 tới 1000 $/ngày.' }); return; }
+    await datTranUsdNgay(usd);
+  }
+  if (typeof b.bat === 'boolean') await datCongTacTroLyCtlt(b.bat);
+  logger.info('[cong-anthropic] admin đổi Trợ lý CT Studio', { adminId: adminId(req), bat: b.bat, tranUsdNgay: b.tranUsdNgay });
+  res.json({ success: true, data: await trangThaiTroLyCtlt() });
 }));
 
 // ─── Công tắc cổng rambo (mặc định TẮT) ─────────────────────────────

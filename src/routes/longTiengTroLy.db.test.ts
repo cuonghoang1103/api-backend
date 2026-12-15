@@ -5,7 +5,7 @@
  *
  * Phủ: xác thực (không mã 401 · mã sai 401 · JWT người thường 403 · mã ctlt_ của ADMIN 200) · tool lạ khai báo ⇒ 400
  * kèm tên · thân quá lớn ⇒ 413 · SSE: đầu vào tới động cơ (model cm-default, không khả năng, prompt + tool do máy chủ
- * dựng) · lưới thứ hai chặn tool_call ngoài danh sách trắng.
+ * dựng) · lưới thứ hai chặn tool_call ngoài danh sách trắng · công tắc (mặc định bật) + trần $/ngày + GET trang-thai.
  */
 import assert from 'node:assert/strict';
 import type { AddressInfo } from 'node:net';
@@ -148,5 +148,36 @@ describe('Trợ lý CT Studio qua máy chủ (HTTP + DB thật, LLM giả)', { s
     assert.deepEqual(v.cheDoRieng!.tools.map((t) => t.name), ['mcp__ctlt__doc_du_an', 'mcp__ctlt__thuc_hien_lenh']);
     assert.ok(v.cheDoRieng!.system.startsWith('Bạn là CuongMini — trợ lý dựng video'));
     assert.match(v.cheDoRieng!.system, /<huong-dan-app>\nĐọc dự án trước\.\n<\/huong-dan-app>/);
+    assert.equal(v.cheDoRieng!.dauSo, 'ctlt', 'sổ chi phí mang dấu riêng ⇒ trần $/ngày riêng');
+  });
+
+  it('công tắc + trần: mặc định bật · env tắt ⇒ 503 TRO_LY_TAT · trần 0 $ ⇒ 429 · GET trang-thai cho app', async () => {
+    const cu = { bat: process.env.CTLT_TRO_LY_BAT, tran: process.env.CTLT_TRO_LY_USD_NGAY };
+    const trangThai = async () => (await (await fetch(`${base}/api/v1/long-tieng/tro-ly/trang-thai`, { headers: { Authorization: `Bearer ${maAdmin}` } })).json()) as any;
+    try {
+      delete process.env.CTLT_TRO_LY_BAT;
+      const t0 = await trangThai();
+      // Môi trường dev có thể đã có công tắc admin '0' — chỉ khẳng định khi chưa ai đặt.
+      if (!(await prisma.appSetting.findUnique({ where: { key: 'ctlt_tro_ly_bat' } }))) assert.equal(t0.data.bat, true);
+
+      const n = daNhan.length;
+      process.env.CTLT_TRO_LY_BAT = '0';
+      const r = await goi(maAdmin, THAN);
+      assert.equal(r.status, 503);
+      assert.equal(r.json?.code, 'TRO_LY_TAT');
+      assert.match(r.json?.message, /Claude Code/);
+      assert.equal((await trangThai()).data.bat, false);
+      assert.match((await trangThai()).data.cau, /đang tắt/);
+
+      process.env.CTLT_TRO_LY_BAT = '1';
+      process.env.CTLT_TRO_LY_USD_NGAY = '0';
+      const r2 = await goi(maAdmin, THAN);
+      assert.equal(r2.status, 429);
+      assert.equal(r2.json?.code, 'TRO_LY_HET_TRAN_NGAY');
+      assert.equal(daNhan.length, n, 'tắt / hết trần ⇒ động cơ không chạy');
+    } finally {
+      if (cu.bat === undefined) delete process.env.CTLT_TRO_LY_BAT; else process.env.CTLT_TRO_LY_BAT = cu.bat;
+      if (cu.tran === undefined) delete process.env.CTLT_TRO_LY_USD_NGAY; else process.env.CTLT_TRO_LY_USD_NGAY = cu.tran;
+    }
   });
 });

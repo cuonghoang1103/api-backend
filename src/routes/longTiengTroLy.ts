@@ -7,6 +7,8 @@
  *   • model CỐ ĐỊNH CuongMini Default (`cm-default`) — app không chọn được model;
  *   • prompt hệ thống + bộ tool do MÁY CHỦ dựng từ danh sách trắng (`services/longTiengTroLy.ts`);
  *   • tool ngoài danh sách (khai báo hoặc trong lịch sử) ⇒ 400 `TRO_LY_CONG_CU_LA` trước khi mở SSE.
+ *   • mặc định BẬT; env `CTLT_TRO_LY_BAT=0` / công tắc admin (`services/longTiengTroLyCongTac.ts`) tắt ⇒ 503 `TRO_LY_TAT`;
+ *     trần an toàn `CTLT_TRO_LY_USD_NGAY` / admin (mặc định 5 $/ngày) ⇒ 429 `TRO_LY_HET_TRAN_NGAY`. `GET /long-tieng/tro-ly/trang-thai` cho app.
  * Không thêm vào smoke-test của deploy.sh (tuyến POST).
  */
 import type { Request, Response } from 'express';
@@ -20,6 +22,9 @@ import { AgentInputError, type AgentEvent } from '../services/agent/turn.js';
 import {
   LoiThanTroLy, MUC_NO_LUC_TRO_LY, TRAN_THAN_BYTE, dungHeThongTroLy, kiemThanTroLy, layChayLuot, tenTrongDanhSach,
 } from '../services/longTiengTroLy.js';
+import {
+  CAU_TRO_LY_TAT, DAU_SO_TRO_LY, MA_TRO_LY_HET_TRAN, MA_TRO_LY_TAT, daDungUsdHomNay, tranUsdNgay, troLyCtltBat,
+} from '../services/longTiengTroLyCongTac.js';
 
 const KEEPALIVE_MS = 25_000;
 
@@ -28,6 +33,14 @@ export async function xuLyTroLyTurn(req: Request, res: Response): Promise<void> 
   const loi = (status: number, code: string, message: string, data?: unknown) => {
     res.status(status).json({ success: false, code, message, ...(data ? { data } : {}) });
   };
+
+  // ─── 0. Công tắc (mặc định BẬT, admin/env tắt được) + trần $/ngày an toàn riêng ─────
+  if (!(await troLyCtltBat()).bat) { loi(503, MA_TRO_LY_TAT, CAU_TRO_LY_TAT); return; }
+  const tran = (await tranUsdNgay()).usd;
+  if ((await daDungUsdHomNay()) >= tran) {
+    loi(429, MA_TRO_LY_HET_TRAN, `Trợ lý CuongMini đã chạm trần an toàn ${tran} $ hôm nay — dùng Claude Code (Cài đặt › Kết nối Claude Code) hoặc thử lại ngày mai.`);
+    return;
+  }
 
   // ─── 1. Kiểm TRƯỚC khi mở SSE ─────────────────────────────────
   const doDai = Number(req.headers['content-length'] ?? 0);
@@ -84,7 +97,7 @@ export async function xuLyTroLyTurn(req: Request, res: Response): Promise<void> 
         model: MA_DEFAULT,
         mucNoLuc: MUC_NO_LUC_TRO_LY,
         ...(than.ngayGio !== undefined ? { ngayGio: than.ngayGio } : {}),
-        cheDoRieng: { system: dungHeThongTroLy(than.huongDan, than.ngayGio), tools: than.tools },
+        cheDoRieng: { system: dungHeThongTroLy(than.huongDan, than.ngayGio), tools: than.tools, dauSo: DAU_SO_TRO_LY },
         ...(free ? { free: true } : {}),
         userId,
       },
@@ -102,4 +115,10 @@ export async function xuLyTroLyTurn(req: Request, res: Response): Promise<void> 
     if (!daKetThuc && !dungLai.signal.aborted) guiKhung({ type: 'error', error: 'Lượt kết thúc bất thường — thử lại.', code: 'LLM_ERROR' });
     if (!res.writableEnded) res.end();
   }
+}
+
+/** `GET /api/v1/long-tieng/tro-ly/trang-thai` — app hỏi trước để hiện "đang tắt" ở ô chọn bộ não (không lộ chi phí). */
+export async function xuLyTroLyTrangThai(_req: Request, res: Response): Promise<void> {
+  const { bat } = await troLyCtltBat();
+  res.json({ success: true, data: { bat, ...(bat ? {} : { cau: CAU_TRO_LY_TAT }) } });
 }

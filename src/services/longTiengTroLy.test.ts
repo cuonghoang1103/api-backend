@@ -182,3 +182,20 @@ test('chế độ CT Studio: cổng chỉ thấy prompt riêng + tool ctlt; tool
   const traLoiBia = xong.append.find((m) => m.role === 'tool' && m.tool_call_id === 't2') as { content: string } | undefined;
   assert.match(String(traLoiBia?.content), /không có tool tên "read_file"/);
 });
+
+test('công tắc trợ lý CT Studio: env đọc 1/0/true/false, trống ⇒ theo admin; trần USD hợp lệ ≥ 0, lạ ⇒ null (mặc định 5 $)', async () => {
+  const { batTheoEnv, soUsd, TRAN_MAC_DINH_USD } = await import('./longTiengTroLyCongTac.js');
+  assert.equal(batTheoEnv('1'), true);
+  assert.equal(batTheoEnv(' TRUE '), true);
+  assert.equal(batTheoEnv('0'), false);
+  assert.equal(batTheoEnv('false'), false);
+  assert.equal(batTheoEnv(undefined), null);
+  assert.equal(batTheoEnv('co'), null);
+  assert.equal(soUsd('2.5'), 2.5);
+  assert.equal(soUsd('0'), 0);
+  assert.equal(soUsd('-1'), null);
+  assert.equal(soUsd('abc'), null);
+  assert.equal(soUsd(''), null);
+  assert.equal(soUsd(null), null);
+  assert.equal(TRAN_MAC_DINH_USD, 5);
+});

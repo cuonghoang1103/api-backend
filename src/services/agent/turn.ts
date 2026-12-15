@@ -495,7 +495,8 @@ export interface AgentTurnInput {
    * thống riêng (thay prompt lập trình), model chỉ thấy ĐÚNG bộ tool này (không tool máy chủ, không khả năng nào), và
    * lời gọi tool ngoài bộ này bị trả lỗi vào hội thoại thay vì phát xuống app.
    */
-  cheDoRieng?: { system: string; tools: ToolMcpNgoai[] };
+  /** `dauSo`: dấu sổ chi phí riêng (`step` của `interview_llm_call_logs`) — trợ lý CT Studio dùng `ctlt` để có trần $/ngày riêng. */
+  cheDoRieng?: { system: string; tools: ToolMcpNgoai[]; dauSo?: string };
   userId: number;
 }
 
@@ -1006,7 +1007,7 @@ export async function runAgentTurn(
   /** Đợt 6: lượt dùng hạn mức NHÓM ⇒ sổ mang dấu nhóm (đếm trần nhóm + bảng "ai dùng bao nhiêu"). */
   /* Đợt 8A: lượt do ADMIN WEB tài trợ (`taiTroAdmin.ts`) ⇒ sổ `taitro:p<pid>:u<admin>` (người dùng + nhà tài trợ + dự án). */
   const stepSo = input.taiTro ? stepTaiTro(input.taiTro.projectId, input.taiTro.nhaTaiTro.id)
-    : input.nhom ? stepNhom(input.nhom.projectId, input.nhom.chu.id) : undefined;
+    : input.nhom ? stepNhom(input.nhom.projectId, input.nhom.chu.id) : input.cheDoRieng?.dauSo;
   /**
    * Tự bỏ lượt cũ khi chạm trần, thay vì từ chối cả lượt.
    *

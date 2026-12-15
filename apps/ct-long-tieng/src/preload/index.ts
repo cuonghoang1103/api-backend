@@ -6,6 +6,7 @@
  */
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
 import { KENH, type CtltApi, type TienDoXuat, type TrangThaiApp } from '../shared/ipc';
+import type { LenhNhacChu, TrangThaiNhacChu } from '../shared/nhacChu';
 
 const goi = <T>(kenh: string, ...a: unknown[]) => ipcRenderer.invoke(kenh, ...a) as Promise<T>;
 
@@ -164,6 +165,31 @@ const api: CtltApi = {
     const f = () => cb();
     ipcRenderer.on(KENH.tuLieuDoi, f);
     return () => { ipcRenderer.removeListener(KENH.tuLieuDoi, f); };
+  },
+  nhacChuTrangThai: () => goi(KENH.nhacChuTrangThai),
+  nhacChuMo: () => goi(KENH.nhacChuMo),
+  nhacChuDong: () => goi(KENH.nhacChuDong),
+  nhacChuKichBan: (chu, td) => goi(KENH.nhacChuKichBan, chu, td),
+  nhacChuCaiDat: (c) => goi(KENH.nhacChuCaiDat, c),
+  nhacChuLenh: (l) => goi(KENH.nhacChuLenh, l),
+  nhacChuMoTep: () => goi(KENH.nhacChuMoTep),
+  nhacChuGanDay: (id, xoa) => goi(KENH.nhacChuGanDay, id, xoa === true),
+  nhacChuViTri: (v) => goi(KENH.nhacChuViTri, v),
+  nhacChuAm: (am) => goi(KENH.nhacChuAm, am),
+  onNhacChuDoi: (cb) => {
+    const f = (_e: unknown, s: TrangThaiNhacChu) => cb(s);
+    ipcRenderer.on(KENH.nhacChuDoi, f);
+    return () => { ipcRenderer.removeListener(KENH.nhacChuDoi, f); };
+  },
+  onNhacChuLenh: (cb) => {
+    const f = (_e: unknown, l: LenhNhacChu) => cb(l);
+    ipcRenderer.on(KENH.nhacChuLenhToi, f);
+    return () => { ipcRenderer.removeListener(KENH.nhacChuLenhToi, f); };
+  },
+  onNhacChuNghe: (cb) => {
+    const f = (_e: unknown, k: { chu: string; treMs: number; chepMs: number }) => cb(k);
+    ipcRenderer.on(KENH.nhacChuNghe, f);
+    return () => { ipcRenderer.removeListener(KENH.nhacChuNghe, f); };
   },
   onTienDoXuat: (cb) => {
     const f = (_e: unknown, t: TienDoXuat) => cb(t);

@@ -46,6 +46,7 @@ import { datApiCuongMini, hoiCuongMini, huyCuongMini, trangThaiCuongMini } from 
 import { datMcpNgoai, datTrinhDungMo, donMcpNgoai, khoiTaoMcpNgoai, trangThaiMcpNgoai, xuLyCongCuApp } from './mcpNgoai';
 import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
+import { khoiTaoNhacChu } from './nhacChu';
 import { randomUUID } from 'node:crypto';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
@@ -801,6 +802,8 @@ void app.whenReady().then(async () => {
   });
   dangKyIpc();
   datCheDoThuBrand(MOCK);
+  // Máy nhắc chữ (I2): cửa sổ nhắc sát camera + bám giọng + IPC.
+  khoiTaoNhacChu({ preload: path.join(__dirname, '../preload/index.cjs'), urlApp: DEV_URL ?? `${SCHEME_APP}://app/index.html`, laGocApp, devTools: !app.isPackaged }, xuLy, ipcMain);
   khoiTaoHangDem({
     goc: () => hang.thuMucKetQua,
     preload: path.join(__dirname, '../preload/index.cjs'),

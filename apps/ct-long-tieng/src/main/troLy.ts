@@ -81,6 +81,7 @@ export const HUONG_DAN = [
   'LÀM SẠCH TIẾNG THU (tự quay mic laptop / mic rời: ồn quạt, vang phòng): lam_sach_tieng {tu_de_xuat: true, ap_dung: false} ⇒ đo (nền dBFS, LUFS, RT60 ước lượng) + học hồ sơ ồn + nghe thử A/B ⇒ báo số trước/sau, rồi lam_sach_tieng {…mức đã chọn} để áp (một bước ⌘Z); doc_lam_sach đọc trạng thái. Khử vang chỉ GẦN ĐÚNG — nói rõ khi báo. Nhắc người dùng nghe A/B ở thẻ Âm thanh.',
   'VIDEO HỌC TIẾNG ANH (người dùng tự quay nói tiếng Anh để vừa học): phụ đề song ngữ = tao_phu_de {ngonNgu:"en"} ⇒ phu_de_song_ngu {hanhDong:"doc"} ⇒ BẠN dịch sang tiếng Việt tự nhiên, dễ hiểu ⇒ {hanhDong:"ghi", vi:[…]} ⇒ {hanhDong:"dung", kieu?} (kiểu/cỡ riêng dòng Anh / Việt); xuất .srt/.vtt: {hanhDong:"xuat"}. Từ mới: danh_dau_tu {tu, nghia, ipa} (hoặc ds / goiY) ⇒ tô màu + thẻ nghĩa lúc từ được nói; xuat_tu_vung {dinhDang: csv|anki}.',
   'CHẤM PHÁT ÂM: cham_phat_am {kichBan?} ⇒ báo điểm, các từ đọc sai / bỏ sót / ngập ngừng kèm mốc và gợi ý luyện (người dùng mới học tiếng Anh: khen chỗ tốt, chỉ 3–5 từ cần sửa nhất, viết IPA). Luôn nói rõ giới hạn: Whisper chép lời chứ không chấm âm vị — đọc lệch âm mà vẫn ra đúng từ thì không bắt được.',
+  'MÁY NHẮC CHỮ (người dùng tự quay, đọc theo kịch bản — kể cả video nói tiếng Anh): soạn kịch bản để đọc thành tiếng (câu ngắn, mỗi ý một dòng, không mã/bảng) rồi nap_kich_ban_nhac_chu {chu, tieuDe?, cheDo?, tocDo?} ⇒ cửa sổ nhắc mở sát camera; người dùng tự bấm Space để chạy.',
   'Kết thúc bằng một câu tóm tắt đã làm gì.',
 ].join('\n');
 

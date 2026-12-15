@@ -1,0 +1,22 @@
+[
+  {
+    "name": "nap_kich_ban_nhac_chu",
+    "description": "MÁY NHẮC CHỮ (teleprompter) để người dùng TỰ QUAY video nói (bài giảng, video tiếng Anh): nạp kịch bản `chu` (chữ thường hoặc Markdown — tiêu đề / gạch đầu dòng / khối mã được bỏ, tự chia câu) rồi mở cửa sổ nhắc nhỏ luôn-ở-trên dính mép trên giữa màn hình (sát camera MacBook, không lọt vào bản ghi màn hình). Không cần mở trình dựng. Soạn kịch bản để ĐỌC THÀNH TIẾNG: câu ngắn (≤ 20 từ), mỗi ý một dòng, không bảng/mã; video tiếng Anh thì viết tiếng Anh đơn giản. Tuỳ chọn: tieuDe; mo=false để chỉ nạp; cheDo cuon (cuộn liên tục, mặc định) | cau (đọc từng câu); tocDo chữ/phút (40–320, mặc định 140; người mới học tiếng Anh nên 100–120); coChu px (18–120); latGuong (kính teleprompter); ngonNgu tu-nhan | en | vi; bamGiong (nghe mic bằng Whisper trên máy, tự đẩy theo chỗ đang đọc). Trả { soCau, cau[], cuaSoMo }. Người dùng tự bấm Space để chạy — KHÔNG có công cụ bắt đầu quay.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "chu": { "type": "string" },
+        "tieuDe": { "type": "string" },
+        "mo": { "type": "boolean" },
+        "cheDo": { "type": "string", "enum": ["cuon", "cau"] },
+        "tocDo": { "type": "integer" },
+        "coChu": { "type": "integer" },
+        "latGuong": { "type": "boolean" },
+        "ngonNgu": { "type": "string", "enum": ["tu-nhan", "en", "vi"] },
+        "bamGiong": { "type": "boolean" }
+      },
+      "required": ["chu"],
+      "additionalProperties": false
+    }
+  }
+]

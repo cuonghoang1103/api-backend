@@ -4,6 +4,7 @@ import type { LoaiNhacNen, NgonNgu, Nhip } from '../shared/hopDong';
 import { dinhDangThoiLuong } from '../shared/tenTep';
 import { giayDaTroi } from '../shared/trangThai';
 import { Icon } from './Hinh';
+import { NutNhacChu } from './nhacChu/NutNhacChu';
 
 const NGON_NGU: Array<[NgonNgu, string]> = [['auto', 'Tự nhận'], ['zh', 'Tiếng Trung'], ['en', 'Tiếng Anh']];
 const NHAC: Array<[LoaiNhacNen, string]> = [['goc', 'Giữ nhạc gốc'], ['thu-vien', 'Từ thư viện'], ['tep', 'Nhạc của tôi'], ['khong', 'Không nhạc']];
@@ -74,7 +75,7 @@ export function TrangChu({ s, baoToast, moPhat }: { s: TrangThaiApp; baoToast: (
   return (
     <div className="lt">
       <section className="bang nguon" aria-label="Video cần lồng tiếng">
-        <div className="bang-dau"><h2>Video mới</h2><span className="phu">trạm ở nhà tách giọng, dịch, đọc lại bằng giọng Việt</span></div>
+        <div className="bang-dau"><h2>Video mới</h2><span className="phu">trạm ở nhà tách giọng, dịch, đọc lại bằng giọng Việt</span><span className="gian" /><NutNhacChu nho /></div>
         {s.loiMang && <div className="bao-mang">Mất kết nối máy chủ: {s.loiMang} — app sẽ tự thử lại.</div>}
         <div className="bang-than">
           <form className="o-link" onSubmit={(e) => { e.preventDefault(); void guiLink(); }}>

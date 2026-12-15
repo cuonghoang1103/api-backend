@@ -1,0 +1,56 @@
+/* ── Máy nhắc chữ (I2) — chỉ dùng token sẵn có ── */
+
+/* Cửa sổ nhắc */
+.nc-cua { --nc-nen: var(--nen); --nc-chu: var(--tren-nhan); height: 100vh; display: flex; flex-direction: column; background: var(--nc-nen); color: var(--nc-chu); overflow: hidden; }
+.nc-cua[data-tuong-phan='thuong'] { --nc-nen: var(--mat); --nc-chu: var(--chu); }
+.nc-cua[data-tuong-phan='vang'] { --nc-chu: var(--vang); }
+.nc-thanh { flex: none; height: 30px; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 10px; font-size: var(--co-11); color: var(--chu-phu); background: color-mix(in srgb, var(--mat) 92%, transparent); border-bottom: 1px solid var(--vien-nhat); -webkit-app-region: drag; opacity: 1; transition: opacity 160ms linear; }
+.nc-thanh .gian { flex: 1; }
+.nc-thanh button { -webkit-app-region: no-drag; }
+/* Đang chạy: thanh mờ đi cho đỡ rối mắt, rê chuột vào thì hiện. */
+.nc-cua[data-chay='1'] .nc-thanh { opacity: 0.18; }
+.nc-cua[data-chay='1'] .nc-thanh:hover { opacity: 1; }
+.nc-vi-tri { color: var(--chu); font-weight: 600; font-variant-numeric: tabular-nums; }
+.nc-phu { font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nc-den { width: 7px; height: 7px; border-radius: 50%; background: var(--chu-mo); flex: none; }
+.nc-den[data-trang-thai='dang-nghe'] { background: var(--viet); }
+.nc-den[data-trang-thai='dang-nap'] { background: var(--vang); }
+.nc-den[data-trang-thai='loi'] { background: var(--do); }
+.nc-muc-am { width: 40px; height: 3px; background: var(--mat-3); border-radius: 2px; overflow: hidden; flex: none; }
+.nc-muc-am i { display: block; height: 100%; background: var(--viet); }
+
+.nc-than { position: relative; flex: 1; min-height: 0; overflow: hidden; padding: 0 28px; }
+.nc-than[data-guong='1'] { transform: scaleX(-1); }
+.nc-trong { height: 100%; display: grid; place-items: center; text-align: center; color: var(--chu-phu); font-size: var(--co-13); padding: 0 var(--k4); }
+
+.nc-cuon { will-change: transform; }
+.nc-doan { margin: 0 0 0.45em; font-size: var(--nc-co); line-height: 1.32; font-weight: 600; letter-spacing: 0.005em; }
+.nc-doan .da-doc, .nc-cau-nay .da-doc { opacity: 0.36; }
+.nc-ket { opacity: 0.4; text-align: center; font-size: calc(var(--nc-co) * 0.6); padding-bottom: 60vh; }
+/* Vạch đọc: ở 30% chiều cao — gần camera, mắt nhìn sát ống kính. */
+.nc-vach { position: absolute; left: 8px; top: 30%; width: 0; height: 0; transform: translateY(-50%); border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-left: 10px solid var(--nhan); z-index: 1; }
+
+.nc-tung-cau { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0.4em; }
+.nc-cau-nay { margin: 0; font-size: var(--nc-co); line-height: 1.3; font-weight: 600; text-align: center; }
+.nc-cau-ke { margin: 0; font-size: calc(var(--nc-co) * 0.62); line-height: 1.3; text-align: center; opacity: 0.42; }
+
+/* Bảng điều khiển (hộp trong cửa sổ chính) */
+.hop.nc-hop { width: min(980px, calc(100vw - 40px)); display: flex; flex-direction: column; max-height: calc(100vh - 40px); overflow: hidden; }
+.nc-hop .nc-giua { display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: 0; flex: 1; }
+.nc-hop .nc-trai { display: flex; flex-direction: column; gap: var(--k2); padding: var(--k3); min-height: 0; border-right: 1px solid var(--vien-nhat); }
+.nc-hop .nc-phai { display: flex; flex-direction: column; gap: var(--k2); padding: var(--k3); overflow-y: auto; }
+.nc-hop textarea.o-nhap { flex: 1; min-height: 220px; resize: none; padding: 8px 10px; line-height: 1.5; font-size: var(--co-13); user-select: text; height: auto; }
+.nc-hop .nc-dem { font-size: var(--co-11); color: var(--chu-mo); font-variant-numeric: tabular-nums; }
+.nc-hop .nc-ds-cau { max-height: 170px; overflow-y: auto; border: 1px solid var(--vien-nhat); border-radius: var(--bo-2); background: var(--nen-sau); }
+.nc-hop .nc-ds-cau button { display: flex; gap: var(--k2); width: 100%; text-align: left; padding: 4px 8px; border: 0; background: transparent; font-size: var(--co-12); color: var(--chu-phu); }
+.nc-hop .nc-ds-cau button:hover { background: var(--mat-2); }
+.nc-hop .nc-ds-cau button[aria-current='true'] { background: var(--nhan-nen); color: var(--chu); }
+.nc-hop .nc-ds-cau small { color: var(--chu-mo); font-variant-numeric: tabular-nums; flex: none; width: 22px; text-align: right; }
+.nc-hop .nc-o { display: flex; flex-direction: column; gap: 4px; }
+.nc-hop .nc-o > label { font-size: var(--co-11); font-weight: 600; color: var(--chu-phu); display: flex; justify-content: space-between; }
+.nc-hop .nc-o > label span { font-weight: 400; color: var(--chu-mo); font-variant-numeric: tabular-nums; }
+.nc-hop .nc-hang { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.nc-hop .nc-ghi-chu { font-size: var(--co-11); color: var(--chu-mo); line-height: 1.45; }
+.nc-hop .nc-gan-day { display: flex; flex-direction: column; gap: 2px; }
+.nc-hop .nc-gan-day > div { display: flex; align-items: center; gap: 4px; }
+.nc-hop .nc-gan-day > div > button:first-child { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

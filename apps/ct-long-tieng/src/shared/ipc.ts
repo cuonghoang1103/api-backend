@@ -22,6 +22,7 @@ import type { TrangThaiKho } from './kho';
 import type { BrandKit } from './brand';
 import type { DoTieng, LamSachThu } from './lamSachThu';
 import type { CauHinhHangDem } from './hangDem';
+import type { CaiDatNhacChu, LenhNhacChu, TrangThaiNhacChu } from './nhacChu';
 
 /** Trạng thái hàng đợi dựng đêm + EX hằng ngày cho renderer. */
 export interface TrangThaiHangDemIpc {
@@ -147,6 +148,20 @@ export const KENH = {
   deXuatDoc: 'ctlt:de-xuat-doc',
   deXuatGhi: 'ctlt:de-xuat-ghi',
   nhapDuong: 'ctlt:nhap-duong',
+  // Máy nhắc chữ (I2) — xem main/nhacChu.ts.
+  nhacChuTrangThai: 'ctlt:nhac-chu-trang-thai',
+  nhacChuMo: 'ctlt:nhac-chu-mo',
+  nhacChuDong: 'ctlt:nhac-chu-dong',
+  nhacChuKichBan: 'ctlt:nhac-chu-kich-ban',
+  nhacChuCaiDat: 'ctlt:nhac-chu-cai-dat',
+  nhacChuLenh: 'ctlt:nhac-chu-lenh',
+  nhacChuMoTep: 'ctlt:nhac-chu-mo-tep',
+  nhacChuGanDay: 'ctlt:nhac-chu-gan-day',
+  nhacChuViTri: 'ctlt:nhac-chu-vi-tri',
+  nhacChuAm: 'ctlt:nhac-chu-am',
+  nhacChuDoi: 'ctlt:nhac-chu-doi',
+  nhacChuLenhToi: 'ctlt:nhac-chu-lenh-toi',
+  nhacChuNghe: 'ctlt:nhac-chu-nghe',
   hocAnhDoc: 'ctlt:hoc-anh-doc',
   hocAnhGhi: 'ctlt:hoc-anh-ghi',
   hocAnhTep: 'ctlt:hoc-anh-tep',
@@ -466,6 +481,23 @@ export interface CtltApi {
   /** AI bằng Claude Code trên máy: dịch câu / tra từ / gợi ý từ đáng học. */
   hocAnhAi(viec: 'dich' | 'tra-tu' | 'goi-y', duLieu: unknown, model?: string): Promise<{ ok: boolean; loi?: string; ketQua?: unknown; chuaCo?: boolean }>;
   onTuLieuDoi(cb: () => void): () => void;
+  // ── Máy nhắc chữ (I2). Renderer nên gọi qua `renderer/nhacChu/api.ts`, không gọi thẳng. ──
+  nhacChuTrangThai(): Promise<TrangThaiNhacChu>;
+  nhacChuMo(): Promise<KetQuaThaoTac>;
+  nhacChuDong(): Promise<void>;
+  nhacChuKichBan(chu: string, tieuDe?: string): Promise<{ ok: boolean; loi?: string; soCau?: number }>;
+  nhacChuCaiDat(c: Partial<CaiDatNhacChu>): Promise<TrangThaiNhacChu>;
+  nhacChuLenh(l: LenhNhacChu): Promise<void>;
+  nhacChuMoTep(): Promise<{ ok: boolean; chu?: string; ten?: string; loi?: string }>;
+  /** Dùng lại (hoặc `xoa`) một kịch bản gần đây. */
+  nhacChuGanDay(id: string, xoa?: boolean): Promise<KetQuaThaoTac>;
+  /** Chỉ cửa sổ nhắc gọi: báo vị trí đang đọc. */
+  nhacChuViTri(v: { viTriTu: number; cau: number; dangChay: boolean }): Promise<void>;
+  /** Chỉ cửa sổ nhắc gọi: mẩu tiếng mic 16 kHz mono cho bám giọng. */
+  nhacChuAm(am: Float32Array): Promise<void>;
+  onNhacChuDoi(cb: (s: TrangThaiNhacChu) => void): () => void;
+  onNhacChuLenh(cb: (l: LenhNhacChu) => void): () => void;
+  onNhacChuNghe(cb: (k: { chu: string; treMs: number; chepMs: number }) => void): () => void;
 }
 
 // ── Bộ kiểm đầu vào (main dùng) ───────────────────────────────────────────────

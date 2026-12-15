@@ -15,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { app } from 'electron';
 import { kiemMucId, type MucThuVien } from '../shared/ipc';
+import { xuLyCongCuNhacChu } from './nhacChu';
 
 export interface TrangThaiMcpNgoai {
   bat: boolean;
@@ -181,6 +182,8 @@ export async function xuLyCongCuApp(ten: string, thamSo: unknown, hetGio?: numbe
       await new Promise((x) => setTimeout(x, 400));
     }
   }
+  const nhacChu = await xuLyCongCuNhacChu(ten, o); // máy nhắc chữ: cấp app, không cần trình dựng
+  if (nhacChu) return nhacChu;
   if (!trinhDungMo) return { loi: CHUA_MO };
   return pt.goiRenderer(ten, thamSo, hetGio);
 }

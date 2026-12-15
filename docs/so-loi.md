@@ -2815,3 +2815,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** danh sách thành `readonly string[]` (chỉ dùng để `delete` khỏi bản sao khi lập chữ ký, không cần ràng kiểu) — commit sửa ngay sau đó; worktree sạch: tsc web/node 0 lỗi.
 - **Ảnh hưởng:** chỉ HEAD cục bộ giữa hai commit liền nhau, chưa push / phát hành.
 - **Bài học:** mã mới nhắc tới trường của agent khác thì đừng ràng bằng `keyof` — hoặc kiểm worktree sạch TRƯỚC khi commit, không phải sau.
+
+### 15/12/2026 — CT Lồng Tiếng (CHEO): cửa sổ chính và hàng đợi đêm cùng mở một mục — lần lưu sau đè câm bản dựng của bên kia
+- **Triệu chứng:** (tái hiện trên app dev) chạy EX hằng ngày trên mục thử, mở mục "… · EX" vừa tạo trong cửa sổ chính lúc việc đêm đang dựng, sửa một chữ sau khi việc đêm xong ⇒ tiêu đề "CHEO DEM", lower third ở 6,3 s và khung 16:9 việc đêm vừa dựng biến mất khỏi `du-an-chinh-sua.json` (khung về `goc`), không báo gì.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/hangDem.ts › dungMuc` mở cửa sổ ẩn chạy một trình dựng thứ hai trên cùng mục, không có khoá; mỗi trình dựng giữ bản nạp lúc mở và tự lưu nguyên bản ⇒ lần lưu sau thắng. `main/index.ts` lưu mọi `luuDuAn` không phân biệt cửa sổ.
+- **Cách sửa:** `main/khoaMuc.ts`: việc nền đợi cửa sổ chính đóng mục (10 phút, quá thì bỏ qua + báo trong báo cáo), rồi GIỮ mục tới khi xong; mục đang bị giữ ⇒ `docDuAn` trả `chiDoc` (trình dựng mở CHỈ ĐỌC: không áp lệnh, không tự lưu, toast + dòng trạng thái) và main từ chối `luuDuAn` từ cửa sổ chính. Commit a813caf43.
+- **Ảnh hưởng:** mọi bản có hàng đợi đêm / EX hằng ngày (G4/G7) khi người dùng mở mục nháp lúc việc đêm chưa xong. Thử lại: cửa sổ chính hiện "Chỉ đọc — hàng đợi đêm đang xử lý mục này", sửa bị từ chối có lý do, tệp giữ đúng bản việc đêm; xong việc mở lại mục thì sửa và lưu bình thường.
+- **Bài học:** hai trình dựng cùng một tệp là hai người ghi — phải có khoá ở main, nơi duy nhất thấy cả hai. Khi thử bằng CDP, cửa sổ ẩn cũng là một "page": công cụ chọn trang đầu tiên sẽ lái nhầm cửa sổ ẩn (đã gặp: mọi lệnh thử rơi vào cửa sổ của hàng đợi đêm) — đánh dấu cửa sổ chính (`window.name`) rồi chọn theo dấu.

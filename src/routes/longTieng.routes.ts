@@ -13,6 +13,7 @@ import { requireAdmin } from '../middleware/auth.js';
 import { asyncHandler, ForbiddenError, UnauthorizedError } from '../middleware/errorHandler.js';
 import * as lt from '../services/longTieng.service.js';
 import { xuLyTroLyTrangThai, xuLyTroLyTurn } from './longTiengTroLy.js';
+import * as dangBai from '../services/longTiengDangBai.js';
 
 const ok = (res: Response, data: unknown, status = 200) => res.status(status).json({ success: true, data });
 const body = (req: Request) => ((req.body ?? {}) as Record<string, unknown>);
@@ -56,6 +57,9 @@ router.delete('/jobs/:id', asyncHandler(async (req, res) => { ok(res, await lt.x
 // 15/12/2026: Trợ lý AI của app CT Studio chạy bằng CuongMini (SSE) — danh sách trắng tool ở services/longTiengTroLy.ts.
 router.post('/tro-ly/turn', asyncHandler(xuLyTroLyTurn));
 router.get('/tro-ly/trang-thai', asyncHandler(xuLyTroLyTrangThai));
+// Lịch đăng bài của app (đợt N): tải video lên R2 rồi tạo bài VIDEO trên feed — bài đã được người dùng duyệt trong app.
+router.post('/dang-bai/tai-len', asyncHandler(async (req, res) => { ok(res, await dangBai.xinTaiLen(uid(req), body(req))); }));
+router.post('/dang-bai/bai', asyncHandler(async (req, res) => { const r = await dangBai.taoBai(uid(req), body(req)); ok(res, r, r.trung ? 200 : 201); }));
 
 const chiJwt = (_req: Request, res: Response, next: NextFunction) => {
   if (res.locals.quaMa) { next(new ForbiddenError('Mã kết nối app không quản lý được mã kết nối — dùng trang web.')); return; }

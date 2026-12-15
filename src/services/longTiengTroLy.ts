@@ -33,6 +33,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'tim_cho_vap', 'ghi_nguon_du_an', 'tai_kho',
   // cong-cu/soat.json
   'soat_ban_xuat', 'sua_loi_soat', 'goi_dang_bai',
+  // cong-cu/stock.json
+  'dat_hdri',
   // cong-cu/ung-dung.json (mo_du_an là `chiNgoai` — chỉ Claude Code ngoài app, Trợ lý trong app không có)
   'trang_thai_app', 'danh_sach_muc',
 ]);

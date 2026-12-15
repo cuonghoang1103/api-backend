@@ -366,6 +366,9 @@ export interface AmPhu {
   moRa: number;
   /** Keyframe âm lượng (J5): [giây kể từ `batDau`, dB] — đường rubber-band trên timeline. */
   kfAm?: DiemAm[];
+  /** K5 — đường DUCKING TỰ ĐỘNG (cùng hệ toạ độ với kfAm), do lệnh duckingNhac viết / xoá; CỘNG dB với kfAm khi dựng tiếng
+   *  (`kfHieuLuc` ở shared/mixer.ts). Tách riêng để chạy lại / tắt ducking không bao giờ đụng keyframe tay. */
+  kfTuDong?: DiemAm[];
   /** Khối chứa + vai gán riêng (J2). */
   khoi?: string;
   vai?: string;
@@ -534,6 +537,7 @@ export function chuanHoaAmPhu(v: unknown, i: number): AmPhu | null {
     moVao: so(o.moVao, 0, 0, 30),
     moRa: so(o.moRa, 0, 0, 30),
     ...(chuanHoaKfAm(o.kfAm) ? { kfAm: chuanHoaKfAm(o.kfAm)! } : {}),
+    ...(chuanHoaKfAm(o.kfTuDong) ? { kfTuDong: chuanHoaKfAm(o.kfTuDong)! } : {}),
     ...chuanHoaNhomMuc(o),
   };
 }

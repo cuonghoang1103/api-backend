@@ -235,7 +235,10 @@ export async function trangThaiMoHinh(doVenv = false): Promise<TrangThaiMoHinh> 
     const d = dangTai.get(m.id);
     const trenDia = await coThuMuc(thuMucMoHinh(m.id));
     tongTrenDia += trenDia;
-    const co = !d && (await coMoHinh(m.id));
+    const coMoi = !d && (await coMoHinh(m.id));
+    // HT Demucs do demucs tự tải trước đây (bộ đệm HuggingFace chung) ⇒ dùng được, không bắt tải lại.
+    const choCu = !d && !coMoi && m.id === 'htdemucs' && htdemucsCu() ? 'bộ đệm HuggingFace của máy (~/.cache/huggingface)' : undefined;
+    const co = coMoi || !!choCu;
     let daTai = d?.daTai ?? 0;
     let coPhanDo = false;
     if (!d && !co) {
@@ -255,6 +258,7 @@ export async function trangThaiMoHinh(doVenv = false): Promise<TrangThaiMoHinh> 
       ...(loiTai.has(m.id) && !d ? { loi: loiTai.get(m.id) } : {}),
       ...(coPhanDo ? { coPhanDo } : {}),
       goi: m.goi && nguonPy ? { id: m.goi, trangThai: nguonPy.goi(m.goi) } : null,
+      ...(choCu ? { choCu } : {}),
     });
   }
   if (doVenv || !venvDo || Date.now() - venvDo.luc > 120_000) {

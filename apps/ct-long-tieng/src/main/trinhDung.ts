@@ -44,7 +44,7 @@ import { sangRgb } from '../shared/mau709';
 import { docSrt } from '../shared/srt';
 import { chayFfmpeg, doTep, dsMaHoaXuat, layFfmpeg } from './doVideo';
 import { doCacKenh, docDoAm, ghiDoAm, type KetQuaDoAm, type TenKenhDo } from './mixerDo';
-import { mixerCoTacDung } from '../shared/mixer';
+import { kfHieuLuc, mixerCoTacDung } from '../shared/mixer';
 import { docPhuDe, duongDanMuc, tepVideoCua } from './thuVien';
 
 // ── Dự án ───────────────────────────────────────────────────────────────────
@@ -656,7 +656,7 @@ async function amPhuKho(d: DuAn, tong: number): Promise<AmPhuXuat[] | string> {
     if (dai < 0.05 || m.amLuong <= 0) continue;
     const tep = await tepTrongKho(m.tep);
     if (!tep) return `Không tìm thấy "${m.ten || m.tep}" trong kho CT Studio (~/Documents/ct-studio-kho) — kho đã đổi hoặc chưa có trên máy này.`;
-    ra.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu, ...(m.kfAm ? { kfAm: m.kfAm } : {}) });
+    ra.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu, ...(kfHieuLuc(m) ? { kfAm: kfHieuLuc(m) } : {}) });
   }
   return ra;
 }

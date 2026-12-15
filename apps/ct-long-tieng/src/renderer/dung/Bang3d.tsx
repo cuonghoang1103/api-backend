@@ -10,6 +10,7 @@ import { CongTac } from './BangCongCu';
 import { ChonHdri } from './ChonHdri';
 import { ChonClipMoHinh } from './ChonClipMoHinh';
 import { ThanhViec, useCongCu, viecCua } from './CongCuAi';
+import { hoiTaiMoHinh, useMoHinh } from '../MoHinhAi';
 import type { ThucHien } from './TrinhDung';
 
 type Sua = (thayDoi: Record<string, unknown>, khoa?: string | null) => void;
@@ -71,14 +72,16 @@ export function ThuocTinhThiSai({ lop, mucId, sua }: { lop: LopAnh; mucId: strin
   const cc = useCongCu();
   const [ban, datBan] = useState(false);
   const [bao, datBao] = useState<string | null>(null);
-  const coAi = cc?.goi['do-sau'] === 'xong';
+  const mh = useMoHinh();
+  const coAi = cc?.goi['do-sau'] === 'xong' && mh?.ds.find((x) => x.id === 'depth-anything-v2-small')?.tinhTrang === 'co';
   const viecCai = cc ? viecCua(cc, (x) => x.id === 'cai-do-sau') : undefined;
   const viecChay = cc ? viecCua(cc, (x) => x.loai === 'do-sau' && x.giai === 'chay') : undefined;
   if (/\.svg$/i.test(lop.tep)) return null;
   const tao = async (cach: 'ai' | 'nhanh') => {
     datBan(true);
     datBao(null);
-    const r = await window.ctlt.taoDoSau(mucId, lop.tep, cach);
+    let r = await window.ctlt.taoDoSau(mucId, lop.tep, cach);
+    if (!r.ok && r.thieuMoHinh?.length && await hoiTaiMoHinh(r.thieuMoHinh)) r = await window.ctlt.taoDoSau(mucId, lop.tep, cach);
     datBan(false);
     if (!r.ok || !r.tep) { datBao(r.loi ?? 'Không tạo được bản đồ chiều sâu.'); return; }
     datBao(r.cach === 'ai' ? 'Chiều sâu từ mô hình Depth Anything V2 (trên máy).' : r.cach === 'tach-nguoi' ? 'Chiều sâu ước nhanh: người nổi trước nền.' : 'Chiều sâu ước nhanh: dưới gần, trên xa (không thấy người).');
@@ -90,7 +93,7 @@ export function ThuocTinhThiSai({ lop, mucId, sua }: { lop: LopAnh; mucId: strin
       <div className="hang" style={{ flexWrap: 'wrap', gap: 6 }}>
         {coAi
           ? <button className="nut nho" disabled={ban} onClick={() => void tao('ai')}>{ts ? 'Tạo lại chiều sâu (AI)' : 'Tạo chiều sâu (AI)'}</button>
-          : <button className="nut nho" disabled={!cc?.python || cc?.goi['do-sau'] === 'dang-cai'} onClick={() => void window.ctlt.congCuCai('do-sau')}>Cài mô hình chiều sâu (~160 MB)</button>}
+          : <button className="nut nho" disabled={cc?.goi['do-sau'] === 'dang-cai'} onClick={() => void hoiTaiMoHinh(['depth-anything-v2-small'])}>Tải mô hình chiều sâu (~160 MB)</button>}
         <button className="nut nho trong" disabled={ban} onClick={() => void tao('nhanh')}>Ước nhanh</button>
         {ts && <button className="nut nho trong" onClick={() => sua({ thiSai: null })}>Tắt</button>}
       </div>

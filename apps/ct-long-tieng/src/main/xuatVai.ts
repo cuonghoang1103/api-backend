@@ -12,6 +12,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { chuanHoaDuAn, type DuAn } from '../shared/duAn';
 import { heSoChuanHoa } from '../shared/kho';
+import { kfHieuLuc } from '../shared/mixer';
 import { dungLenhXuat, type AmPhuXuat } from '../shared/lenhXuat';
 import { lenhChiTiengWav } from '../shared/lenhStem';
 import { dsVai, duAnStem, tenTepVai, vaiCoTieng } from '../shared/vai';
@@ -67,7 +68,7 @@ export async function xuatStems(goc: string, mucId: string, duAnVao: unknown, ch
         if (dai < 0.05 || m.amLuong <= 0) continue;
         const tep = await tepTrongKho(m.tep);
         if (!tep) return { ok: false, loi: `Không tìm thấy "${m.ten || m.tep}" trong kho CT Studio.` };
-        amPhu.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu, ...(m.kfAm ? { kfAm: m.kfAm } : {}) });
+        amPhu.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu, ...(kfHieuLuc(m) ? { kfAm: kfHieuLuc(m) } : {}) });
       }
       for (const x of ds.videoPhu) {
         if (x.an || x.amLuong <= 0 || x.batDau >= tong - 0.05) continue;

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "trang_thai_mo_hinh",
+    "description": "TRẠNG THÁI MODEL AI chạy trên máy (trình quản lý model): mỗi model (SAM 2.1 tiny/small cho roto, Depth Anything V2 Small cho parallax, Whisper large-v3-turbo cho phụ đề tự động, HT Demucs cho tách giọng/nhạc, Python 3.13 độc lập…) đã có / thiếu / đang tải (tiến độ), dung lượng, thư viện Python cần + trạng thái cài, giấy phép. Gọi khi một công cụ AI báo thiếu model (thieuMoHinh) để nói người dùng cần tải gì. KHÔNG tự tải: hoiTai = [id…] chỉ MỞ hộp hỏi kèm dung lượng trên màn hình, app tải khi và chỉ khi người dùng bấm Tải.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "hoiTai": { "type": "array", "items": { "type": "string" }, "description": "Tuỳ chọn: id model cần dùng (vd [\"sam2.1-tiny\"]) ⇒ mở hộp hỏi tải cho người dùng bấm. Bỏ trống = chỉ đọc trạng thái." }
+      }
+    }
+  }
+]

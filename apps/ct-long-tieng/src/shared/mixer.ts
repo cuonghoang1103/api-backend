@@ -262,6 +262,28 @@ export function dbTaiKf(kf: DiemAm[] | undefined, t: number): number {
 export const heSoKf = (kf: DiemAm[] | undefined, t: number): number => (kf?.length ? Math.pow(10, dbTaiKf(kf, t) / 20) : 1);
 
 /**
+ * K5 — CỘNG hai đường keyframe (dB): đường tay `kfAm` + đường ducking tự động `kfTuDong` của âm thanh phụ. Tổng hai hàm tuyến
+ * tính từng khúc vẫn tuyến tính từng khúc với mốc = hợp hai bộ mốc ⇒ lấy mẫu đúng tại các mốc là CHÍNH XÁC (không xấp xỉ).
+ * Xem trước + bản xuất cùng đọc kết quả này. Không đường nào ⇒ undefined; một đường ⇒ chính nó.
+ */
+export function congKf(a: DiemAm[] | undefined, b: DiemAm[] | undefined): DiemAm[] | undefined {
+  if (!a?.length) return b?.length ? b : undefined;
+  if (!b?.length) return a;
+  const moc = [...new Set([...a, ...b].map((p) => p[0]))].sort((x, y) => x - y);
+  const ra = moc.map((t) => [t, Math.round(Math.max(KF_DB_MIN, Math.min(KF_DB_MAX, dbTaiKf(a, t) + dbTaiKf(b, t))) * 10) / 10] as DiemAm);
+  return ra; // chỉ để dựng tiếng, không lưu ⇒ không cắt trần 200 điểm của chuanHoaKfAm (cắt là mất đuôi đường).
+}
+/** Đường âm lượng THỰC của một âm thanh phụ (keyframe tay + ducking tự động K5). */
+const demHieuLuc = new WeakMap<object, DiemAm[] | undefined>();
+export function kfHieuLuc(m: { kfAm?: DiemAm[]; kfTuDong?: DiemAm[] }): DiemAm[] | undefined {
+  if (!m.kfTuDong?.length) return m.kfAm; // không ducking tự động ⇒ y như trước K5
+  if (demHieuLuc.has(m)) return demHieuLuc.get(m); // xem trước gọi mỗi khung — đối tượng dự án bất biến nên nhớ theo đối tượng
+  const kf = congKf(m.kfAm, m.kfTuDong);
+  demHieuLuc.set(m, kf);
+  return kf;
+}
+
+/**
  * Biểu thức `volume` của ffmpeg (theo `t` = giây của luồng, bắt đầu từ 0 ở đầu khối) cho đường keyframe — TỔNG PHẲNG, không lồng:
  * dB(t) = d0 + Σ (d[i+1] − d[i]) · clip((t − t[i]) / (t[i+1] − t[i]), 0, 1). Dùng: `volume=eval=frame:volume='<biểu thức>'`.
  */

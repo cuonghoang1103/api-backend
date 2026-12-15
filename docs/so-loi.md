@@ -2731,3 +2731,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** trần `amLuong × heSoChuanHoa(lufs) ≤ TRAN_HE_SO (0,5) × nhan` (tệp kho đỉnh −1 dBTP ⇒ đỉnh ≈ −7 dBFS); `doanSfxLon` xét hệ số cuối ≥ 0,3 thay vì `amLuong ≥ 0,4`. Commit e84bc042b.
 - **Ảnh hưởng:** chỉ bản K5 trong vài giờ chưa phát hành. Đo lại: đỉnh kênh sfx −4,7 dBFS, master −2,0 dBFS, bản xuất −14,2 LUFS.
 - **Bài học:** chuẩn hoá LUFS không hợp với âm xung ngắn — với SFX phải chặn theo đỉnh; luôn đo đỉnh kênh sau khi tự đặt âm lượng, đừng tin hệ số "hợp lý" trên giấy.
+
+### 15/12/2026 — CT Lồng Tiếng (K5): chạy lại / tắt ducking xoá mất keyframe âm lượng tay trên nhạc nền
+- **Triệu chứng:** đặt fade-in / hạ tay bằng keyframe trên nhạc, rồi gọi `ducking` (hay `{"tat":true}`): mọi keyframe tay biến mất, chỉ còn đường ducking (hoặc không còn gì).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhAmTuDong.ts` (`duckingNhac`) viết thẳng đường ducking vào `kfAm` — đúng trường của keyframe tay (J5) — và nhánh `tat` xoá `kfAm`.
+- **Cách sửa:** đường ducking nằm ở trường riêng `AmPhu.kfTuDong` (chuẩn hoá trong `chuanHoaAmPhu`); chạy lại / tắt chỉ thay / xoá `kfTuDong`. Mức thực = CỘNG dB hai đường (`mixer.ts › congKf/kfHieuLuc`, lấy mẫu đúng tại hợp các mốc nên chính xác), xem trước (`amXemTruoc`) và bản xuất (`trinhDung.amPhuKho`, `xuatVai`) cùng đọc `kfHieuLuc`. Dự án cũ chỉ có `kfAm` ⇒ coi là keyframe tay.
+- **Ảnh hưởng:** chỉ bản K5 chưa phát hành (vài giờ). Đo lại trên app dev: kênh nhạc (tay + ducking) − (chỉ tay) = −8,0 dB ở 248/250 ô 0,1 s; đường tay giữ nguyên (fade-in −27,5 dB ở 0,5 s, −6 dB sau 12 s); tắt ducking ⇒ kfAm y nguyên.
+- **Bài học:** dữ liệu do máy sinh không được chung trường với dữ liệu người chỉnh tay — tách trường rồi cộng lúc dựng, thay vì gắn cờ từng điểm (gắn cờ thì mất ngay khi một phép biến đổi khác map lại mảng điểm).

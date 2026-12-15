@@ -2,8 +2,8 @@
  * J3 — Roto AI bằng SAM 2 chạy TRÊN MÁY (miễn phí, không gửi video đi đâu) + bám mặt nạ theo vật (Apple Vision).
  *
  * SAM 2 (Meta, giấy phép Apache 2.0 — https://github.com/facebookresearch/sam2): gói pip `sam2` cài vào môi trường
- * Python riêng của app như demucs / whisper (`congCuAi.ts › caiGoi('roto')`); trọng số tải MỘT lần từ máy chủ chính thức
- * của Meta (`dl.fbaipublicfiles.com/segment_anything_2/092824/`) vào `<python-ai>/sam2/`, kèm tệp ghi giấy phép.
+ * Python riêng của app như demucs / whisper (`congCuAi.ts › caiGoi('roto')`); trọng số do TRÌNH QUẢN LÝ MODEL lo
+ * (`moHinh.ts`, mục `sam2.1-tiny` / `sam2.1-small` — tải khi người dùng đồng ý, kiểm sha256, `<dữ liệu app>/models/<id>/`).
  * Bản nhỏ (tiny mặc định, small tuỳ chọn) chạy bằng PyTorch MPS trên Apple Silicon (không có thì CPU).
  *
  * Luồng: người dùng bấm 1–3 điểm vào vật ở một khung ⇒ ffmpeg trích khúc clip thành JPEG (cạnh ngắn ≤ 720) ⇒ SAM 2 tạo
@@ -16,7 +16,6 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { session } from 'electron';
 import { batDauClip, viTriTrongChuoi } from '../shared/chuoi';
 import { chuanHoaDuAn, tiLeKhung, type DuAn } from '../shared/duAn';
 import { hopVideoCuaClip } from '../shared/lenhMatNa';
@@ -24,22 +23,18 @@ import { tenKhungRoto, type RotoMeta } from '../shared/matNaClip';
 import type { KetQuaRoto } from '../shared/matNaXuat';
 import { daiDung } from '../shared/toc';
 import type { ViecAi } from '../shared/congCu';
-import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
+import { daCai, datViec, hangNangChay, pyVenv } from './congCuAi';
 import { chayFfmpeg, doTep } from './doVideo';
+import { canMoHinh, LoiThieuMoHinh, tepMoHinh } from './moHinh';
 import { theoDoiVung } from './tachNguoi';
 import { duongDanMuc, tepVideoCua } from './thuVien';
 
+/** Bản SAM 2.1 ⇒ mục trong trình quản lý model + cấu hình của gói `sam2`. */
 export const MO_HINH_SAM = {
-  tiny: { tep: 'sam2.1_hiera_tiny.pt', cfg: 'configs/sam2.1/sam2.1_hiera_t.yaml', byte: 156_008_466 },
-  small: { tep: 'sam2.1_hiera_small.pt', cfg: 'configs/sam2.1/sam2.1_hiera_s.yaml', byte: 184_416_285 },
+  tiny: { id: 'sam2.1-tiny', cfg: 'configs/sam2.1/sam2.1_hiera_t.yaml' },
+  small: { id: 'sam2.1-small', cfg: 'configs/sam2.1/sam2.1_hiera_s.yaml' },
 } as const;
 export type MoHinhSam = keyof typeof MO_HINH_SAM;
-const GOC_TAI = 'https://dl.fbaipublicfiles.com/segment_anything_2/092824/';
-const GIAY_PHEP = `SAM 2 (Segment Anything Model 2) — Meta Platforms, Inc.
-Mã nguồn + trọng số: giấy phép Apache License 2.0 — https://github.com/facebookresearch/sam2/blob/main/LICENSE
-Trọng số tải từ máy chủ chính thức của Meta: ${GOC_TAI}
-CT Studio chạy mô hình ngay trên máy này; video không được gửi đi đâu.
-`;
 
 const TOI_DA_KHUNG = 450;
 const TOI_DA_GIAY = 60;
@@ -97,42 +92,6 @@ const thuMucRoto = (goc: string, mucId: string, id: string): string | null => {
   return m && laIdRoto(id) ? path.join(m, 'roto', id) : null;
 };
 
-let _phienTai: Electron.Session | null = null;
-/** Phiên mạng riêng chỉ cho tải trọng số từ máy chủ của Meta (phiên mặc định chặn mọi http(s) ⇒ ERR_BLOCKED_BY_CLIENT). */
-function phienTai(): Electron.Session {
-  if (_phienTai) return _phienTai;
-  const p = session.fromPartition('ctlt-tai-sam2');
-  p.webRequest.onBeforeRequest((d, cb) => cb({ cancel: !d.url.startsWith(GOC_TAI) }));
-  return (_phienTai = p);
-}
-
-/** Tải trọng số (nếu chưa có) — kiểm đúng số byte, ghi tệp tạm rồi đổi tên; kèm tệp giấy phép. */
-async function layTrongSo(mh: MoHinhSam, bao: (pt: number, ct: string) => void): Promise<string> {
-  const thuMuc = path.join(thuMucPy(), 'sam2');
-  const p = path.join(thuMuc, MO_HINH_SAM[mh].tep);
-  const st = await fsp.stat(p).catch(() => null);
-  if (st && st.size === MO_HINH_SAM[mh].byte) return p;
-  await fsp.mkdir(thuMuc, { recursive: true });
-  await fsp.writeFile(path.join(thuMuc, 'GIAY-PHEP-SAM2.txt'), GIAY_PHEP, 'utf8');
-  const tam = `${p}.part`;
-  const r = await phienTai().fetch(`${GOC_TAI}${MO_HINH_SAM[mh].tep}`, { headers: { 'User-Agent': 'CT-Studio-app' } });
-  if (!r.ok || !r.body) throw new Error(`Không tải được trọng số SAM 2 (HTTP ${r.status}) — kiểm tra mạng rồi thử lại.`);
-  const ra = fs.createWriteStream(tam);
-  let da = 0;
-  const doc = r.body.getReader();
-  for (;;) {
-    const { done, value } = await doc.read();
-    if (done) break;
-    da += value.length;
-    if (!ra.write(value)) await new Promise<void>((res) => ra.once('drain', () => res()));
-    bao((da / MO_HINH_SAM[mh].byte) * 100, `Tải mô hình SAM 2 ${mh} (lần đầu)… ${Math.round(da / 1e6)} / ${Math.round(MO_HINH_SAM[mh].byte / 1e6)} MB`);
-  }
-  await new Promise<void>((res, rej) => { ra.end(() => res()); ra.on('error', rej); });
-  if (da !== MO_HINH_SAM[mh].byte) { await fsp.rm(tam, { force: true }); throw new Error('Tệp trọng số SAM 2 tải về không đủ byte — thử lại.'); }
-  await fsp.rename(tam, p);
-  return p;
-}
-
 export type { KetQuaRoto } from '../shared/matNaXuat';
 
 /** Thông tin dựng của clip chứa giây dựng T (tệp, cỡ nguồn, tỉ lệ khung ra). */
@@ -160,11 +119,16 @@ async function clipTai(goc: string, mucId: string, d: DuAn, clipId: unknown, T: 
  */
 export async function rotoChay(goc: string, mucId: string, v: unknown, thamSo: unknown): Promise<KetQuaRoto> {
   const o = (typeof thamSo === 'object' && thamSo ? thamSo : {}) as Record<string, unknown>;
-  if (!(await daCai('roto'))) return { ok: false, chuaCai: true, loi: 'Chưa cài công cụ Roto AI (SAM 2) — cài ở mục Công cụ AI (≈ 0,4 GB + mô hình 156 MB), hoặc dùng mặt nạ vẽ tay.' };
+  const mh0: MoHinhSam = o.moHinh === 'small' ? 'small' : 'tiny';
+  if (!(await daCai('roto'))) return { ok: false, chuaCai: true, thieuMoHinh: [MO_HINH_SAM[mh0].id], loi: 'Chưa cài Roto AI: cần thư viện SAM 2 (≈ 0,4 GB, cài một lần) + model SAM 2.1 (156 MB) — bấm Tải ở hộp hỏi hoặc Cài đặt › Model AI; chưa cài thì dùng mặt nạ vẽ tay.' };
   const d = chuanHoaDuAn(v);
   const k = await clipTai(goc, mucId, d, o.clip, o.t);
   if (typeof k === 'string') return { ok: false, loi: k };
-  const mh: MoHinhSam = o.moHinh === 'small' ? 'small' : 'tiny';
+  const mh = mh0;
+  try { await canMoHinh(MO_HINH_SAM[mh].id); } catch (e) {
+    if (e instanceof LoiThieuMoHinh) return { ok: false, loi: e.message, thieuMoHinh: e.ids };
+    throw e;
+  }
   const hop = hopVideoCuaClip(d, k.c, k.tn, k.R, k.rN, k.cN);
   const diem = (Array.isArray(o.diem) ? o.diem : []).slice(0, 8).filter((p): p is number[] => Array.isArray(p) && p.length >= 2 && p.every((x) => typeof x === 'number' && Number.isFinite(x)))
     .map((p) => [(p[0] - hop.x) / hop.w, (p[1] - hop.y) / hop.h, p[2] === 0 ? 0 : 1]);
@@ -184,7 +148,7 @@ export async function rotoChay(goc: string, mucId: string, v: unknown, thamSo: u
   const t0 = Date.now();
   try {
     return await hangNangChay(async (): Promise<KetQuaRoto> => {
-      const ckpt = await layTrongSo(mh, (pt, ct) => datViec({ ...viec, giai: 'chay', phanTram: pt * 0.2, chiTiet: ct }));
+      const ckpt = tepMoHinh(MO_HINH_SAM[mh].id);
       datViec({ ...viec, giai: 'chay', phanTram: 20, chiTiet: 'Trích khung hình…' });
       const khung = path.join(tam, 'khung');
       await fsp.mkdir(khung);

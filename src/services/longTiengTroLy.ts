@@ -41,6 +41,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'them_hinh', 'khoanh', 've_dan', 'bieu_thuc',
   // cong-cu/mat-na.json (J3 — mặt nạ clip, làm mờ vùng, roto SAM 2)
   'mat_na', 'lam_mo_vung', 'roto', 'bam_mat_na',
+  // cong-cu/mo-hinh.json (trình quản lý model AI — chỉ đọc / mở hộp hỏi tải, không tự tải)
+  'trang_thai_mo_hinh',
   // cong-cu/hoc-tieng-anh.json
   'phu_de_song_ngu', 'danh_dau_tu', 'xuat_tu_vung', 'cham_phat_am',
   // cong-cu/kho.json

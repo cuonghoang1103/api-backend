@@ -365,6 +365,8 @@ export interface TuLieu {
 export interface KetQuaThaoTac {
   ok: boolean;
   loi?: string;
+  /** Thiếu model AI (shared/moHinh.ts) ⇒ renderer mở hộp hỏi tải. */
+  thieuMoHinh?: string[];
 }
 
 /** API preload phơi cho renderer (`window.ctlt`). */
@@ -417,7 +419,7 @@ export interface CtltApi {
   chonAnhLop(mucId: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
   docAnhLop(mucId: string, tep: string): Promise<string | null>;
   /** Bản đồ chiều sâu của ảnh lớp (parallax 2.5D): `ai` = Depth Anything V2 trên máy (cần gói do-sau), `nhanh` = tách người + dốc dọc. */
-  taoDoSau(mucId: string, tep: string, cach: 'ai' | 'nhanh'): Promise<{ ok: boolean; loi?: string; tep?: string; cach?: 'ai' | 'tach-nguoi' | 'doc' }>;
+  taoDoSau(mucId: string, tep: string, cach: 'ai' | 'nhanh'): Promise<{ ok: boolean; loi?: string; tep?: string; cach?: 'ai' | 'tach-nguoi' | 'doc'; thieuMoHinh?: string[] }>;
   xuatMo(mucId: string, c: CauHinhXuat): Promise<{ ok: boolean; loi?: string; phien?: string }>;
   /** Stems theo vai (J2, main/xuatVai.ts): mỗi vai có tiếng ⇒ một WAV trong `<Tên> [stems]/`; vai = danh sách mã (thiếu = mọi vai có tiếng). */
   xuatStems(mucId: string, duAn: unknown, vai?: string[]): Promise<{ ok: boolean; loi?: string; thuMuc?: string; tep?: Array<{ vai: string; ten: string; tep: string }>; boQua?: string[] }>;

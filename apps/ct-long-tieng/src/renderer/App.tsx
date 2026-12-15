@@ -10,6 +10,7 @@ import { TrinhDung, ChonVideoDung } from './dung/TrinhDung';
 import { TrinhPhat } from './TrinhPhat';
 import { SU_KIEN_TOAST } from './toast';
 import { HopQuay } from './quay/HopQuay';
+import { HopTaiMoHinh } from './MoHinhAi';
 import { TrangDangBai } from './dangBai/TrangDangBai';
 
 export type Trang = 'trang-chu' | 'thu-vien' | 'dung' | 'dang-bai' | 'cai-dat';
@@ -144,6 +145,7 @@ export function App() {
 
       {dangPhat && <TrinhPhat mo={dangPhat} dong={() => datDangPhat(null)} moDung={(id) => { datDangPhat(null); moDung(id); }} />}
       <HopQuay baoToast={baoToast} />
+      <HopTaiMoHinh />
       {toast && <div className="toast" role="status">{toast}</div>}
       <GoiYRe />
     </div>

@@ -16,6 +16,7 @@ import { GOI_AI } from '../../shared/congCu';
 import { Truot } from './BangHieuUng';
 import { CongTac } from './BangCongCu';
 import { ThanhViec, useCongCu, viecCua } from './CongCuAi';
+import { hoiTaiMoHinh, useMoHinh } from '../MoHinhAi';
 import { datMatNa, useMatNa, type CongCuMatNa } from './matNaStore';
 import type { ThucHien } from './TrinhDung';
 
@@ -29,10 +30,10 @@ const MAC_DINH_HU: Record<KieuHieuUngVung, HieuUngVung> = {
 /** Chạy roto cho các điểm đã bấm rồi gắn thành hình mặt nạ (vùng mới = "vật nằm trước chữ"). Dùng chung cho nút bấm + công cụ Trợ lý. */
 export async function chayRoto(mucId: string, duAn: DuAn, thucHien: ThucHien, p: { clip: string; t: number; diem: number[][]; moHinh?: 'tiny' | 'small'; vung?: string; hieuUng?: HieuUngVung; khoaGop?: string | null }) {
   const r = await window.ctlt.rotoChay(mucId, duAn, { clip: p.clip, t: p.t, diem: p.diem, ...(p.moHinh ? { moHinh: p.moHinh } : {}) });
-  if (!r.ok || !r.roto) return { ok: false as const, loi: r.loi ?? 'Roto lỗi.', chuaCai: !!r.chuaCai };
+  if (!r.ok || !r.roto) return { ok: false as const, loi: r.loi ?? 'Roto lỗi.', chuaCai: !!r.chuaCai, thieuMoHinh: r.thieuMoHinh };
   const k = thucHien({ loai: 'themMatNa', doiTuong: p.clip, ...(p.vung ? { vung: p.vung } : { hieuUng: p.hieuUng ?? { kieu: 'truoc' }, ten: 'Roto' }), hinh: { kieu: 'roto', roto: r.roto, x: 0.5, y: 0.5, rong: 1, cao: 1 } }, p.khoaGop ?? null);
   if (k.loi) { void window.ctlt.rotoXoa(mucId, r.roto.id); return { ok: false as const, loi: k.loi, chuaCai: false }; }
-  return { ok: true as const, id: k.idMoi!, roto: r.roto, do: r.do };
+  return { ok: true as const, id: k.idMoi!, roto: r.roto, do: r.do, thieuMoHinh: undefined };
 }
 
 /** Bám một hình mặt nạ theo vật từ giây dựng t ⇒ ghi vệt khoá vị trí. */
@@ -64,14 +65,19 @@ export function BangMatNa({ duAn, doiTuong, t, thucHien }: { duAn: DuAn; doiTuon
   const chonCongCu = (kieu: CongCuMatNa, vung?: string) => { datLoi(null); datMatNa({ congCu: dangVe?.kieu === kieu && dangVe.vung === vung ? null : { kieu, doiTuong, ...(vung ? { vung } : {}) }, diemRoto: [] }); };
   const suaVung = (v: VungMatNa, p: { hieuUng?: Record<string, unknown>; an?: boolean }, khoa: string | null = null) => thucHien({ loai: 'suaMatNa', doiTuong, vung: v.id, ...p }, khoa);
   const suaHinh = (v: VungMatNa, m: MatNaHinh, thayDoi: Record<string, unknown>, khoa: string | null = null) => thucHien({ loai: 'suaMatNa', doiTuong, vung: v.id, hinh: m.id, thayDoi }, khoa);
-  const coRoto = cc?.goi.roto === 'xong';
+  const mh = useMoHinh();
+  // Roto chạy được khi có cả thư viện SAM 2 lẫn model SAM 2.1 tiny (trình quản lý model).
+  const coRoto = cc?.goi.roto === 'xong' && mh?.ds.find((x) => x.id === 'sam2.1-tiny')?.tinhTrang === 'co';
   const viecCai = viecCua(cc, (x) => x.id === 'cai-roto' && x.giai === 'chay');
   const viecRoto = viecCua(cc, (x) => x.loai === 'roto' && (x.giai === 'chay' || x.giai === 'cho'));
   const roto = async () => {
     if (!dangVe || tn === null) return;
     datBan(true);
     datMatNa({ dangRoto: true });
-    const r = await chayRoto(mucHienTai, duAn, thucHien, { clip: doiTuong, t, diem: tt.diemRoto, ...(dangVe.vung ? { vung: dangVe.vung } : {}) });
+    const p = { clip: doiTuong, t, diem: tt.diemRoto, ...(dangVe.vung ? { vung: dangVe.vung } : {}) };
+    let r = await chayRoto(mucHienTai, duAn, thucHien, p);
+    // Thiếu model / thư viện ⇒ hỏi tải (kèm dung lượng); người dùng đồng ý và tải xong thì chạy lại.
+    if (!r.ok && r.thieuMoHinh?.length && await hoiTaiMoHinh(r.thieuMoHinh)) r = await chayRoto(mucHienTai, duAn, thucHien, p);
     datBan(false);
     datMatNa({ dangRoto: false, ...(r.ok ? { congCu: null, diemRoto: [] } : {}) });
     datLoi(r.ok ? null : r.loi);
@@ -98,8 +104,7 @@ export function BangMatNa({ duAn, doiTuong, t, thucHien }: { duAn: DuAn; doiTuon
             {!coRoto ? (
               <>
                 <span className="goi-y">Chưa cài Roto AI — vẫn dùng được mặt nạ vẽ tay. {GOI_AI.roto.moTa} ({GOI_AI.roto.dungLuong})</span>
-                <span className="hang"><button className="nut nho" disabled={!cc?.python || cc?.goi.roto === 'dang-cai'} onClick={() => void window.ctlt.congCuCai('roto')}>Cài Roto AI (SAM 2)</button></span>
-                {!cc?.python && cc?.pythonLoi && <span className="goi-y">{cc.pythonLoi}</span>}
+                <span className="hang"><button className="nut nho" disabled={cc?.goi.roto === 'dang-cai'} onClick={() => void hoiTaiMoHinh(['sam2.1-tiny'])}>Tải Roto AI (SAM 2)</button></span>
                 {viecCai && <ThanhViec v={viecCai} />}
                 {cc?.loiGoi.roto && <span className="goi-y">{cc.loiGoi.roto}</span>}
               </>

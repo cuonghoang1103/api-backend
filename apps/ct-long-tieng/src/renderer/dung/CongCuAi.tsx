@@ -3,6 +3,8 @@
  */
 import { useEffect, useState } from 'react';
 import { GOI_AI, type GoiAi, type TrangThaiCongCu, type ViecAi } from '../../shared/congCu';
+import { coDe, DANH_SACH_MO_HINH, tongByte } from '../../shared/moHinh';
+import { hoiTaiMoHinh, useMoHinh } from '../MoHinhAi';
 
 let cuoi: TrangThaiCongCu | null = null;
 const nghe = new Set<(t: TrangThaiCongCu) => void>();
@@ -42,14 +44,36 @@ export function ThanhViec({ v }: { v: ViecAi }) {
   );
 }
 
-/** Gói chưa cài ⇒ thẻ giải thích + nút cài (một lần, chạy nền). Đã cài ⇒ `children`. */
+/**
+ * Gói chưa cài HOẶC model mặc định của gói chưa tải (trình quản lý model) ⇒ thẻ giải thích + nút Tải (mở hộp hỏi kèm
+ * dung lượng, tải cả thư viện lẫn model). Đủ cả hai ⇒ `children`.
+ */
 export function CanGoi({ goi, children }: { goi: GoiAi; children: React.ReactNode }) {
   const t = useCongCu();
+  const mh = useMoHinh();
   const [loi, datLoi] = useState<string | null>(null);
-  if (!t) return <span className="goi-y">Đang kiểm tra công cụ AI…</span>;
-  if (t.goi[goi] === 'xong') return <>{children}</>;
+  const moHinh = DANH_SACH_MO_HINH.find((m) => m.goi === goi && m.macDinh);
+  const ttMh = moHinh ? mh?.ds.find((x) => x.id === moHinh.id) : null;
+  if (!t || (moHinh && !mh)) return <span className="goi-y">Đang kiểm tra công cụ AI…</span>;
+  const thieuMh = !!moHinh && ttMh?.tinhTrang !== 'co';
+  if (t.goi[goi] === 'xong' && !thieuMh) return <>{children}</>;
   const g = GOI_AI[goi];
   const v = viecCua(t, (x) => x.id === `cai-${goi}`);
+  if (moHinh) {
+    return (
+      <div className="the-cai-ai">
+        <b>{g.ten}</b>
+        <span className="goi-y">{g.moTa} Chạy hoàn toàn trên máy, miễn phí. Lần đầu cần tải {t.goi[goi] === 'xong' ? '' : `thư viện Python (${g.dungLuong.replace(/ \+ .*$/, '')}) + `}model {moHinh.ten} ({coDe(tongByte(moHinh))}).</span>
+        {t.goi[goi] === 'dang-cai' && v ? <ThanhViec v={v} /> : (
+          <button className="nut chinh nho" disabled={ttMh?.tinhTrang === 'khong-ho-tro'} onClick={() => void hoiTaiMoHinh([moHinh.id])}>
+            {ttMh?.tinhTrang === 'dang-tai' ? 'Đang tải…' : 'Tải công cụ'}
+          </button>
+        )}
+        {ttMh?.tinhTrang === 'khong-ho-tro' && <small className="goi-y">{ttMh.chiTiet}</small>}
+        {t.loiGoi[goi] && t.goi[goi] !== 'dang-cai' && <small className="goi-y" style={{ color: 'var(--do)' }}>{t.loiGoi[goi]}</small>}
+      </div>
+    );
+  }
   return (
     <div className="the-cai-ai">
       <b>{g.ten}</b>

@@ -15,5 +15,7 @@ export interface MatNaXuatVao {
 /** Kết quả một lượt roto (SAM 2): chuỗi mặt nạ + số đo tốc độ. `chuaCai` = chưa cài công cụ ⇒ chỉ dùng mặt nạ tay. */
 export interface KetQuaRoto {
   ok: boolean; loi?: string; chuaCai?: boolean; roto?: RotoMeta;
+  /** Thiếu model (trình quản lý model, shared/moHinh.ts) — renderer mở hộp hỏi tải. */
+  thieuMoHinh?: string[];
   do?: { thietBi: string; moHinh: 'tiny' | 'small'; soKhung: number; giayMoiKhung: number; giayLan: number; giayNap: number; giayTong: number; khungVao: [number, number]; khungRa: [number, number]; dienTich: number };
 }

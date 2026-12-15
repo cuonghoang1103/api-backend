@@ -54,7 +54,7 @@ const ducking: XuLyCongCu = async (o, n) => {
   const gop = gopMoi('ducking');
   if (o.tat === true) {
     const k = n.thucHien({ loai: 'duckingNhac', tat: true }, gop);
-    return k.loi ? { loi: k.loi } : { ketQua: 'Đã bỏ ducking keyframe, bật lại "nhạc lùi khi nói" kiểu cũ (sidechain).' };
+    return k.loi ? { loi: k.loi } : { ketQua: 'Đã bỏ đường ducking tự động (keyframe tay giữ nguyên), bật lại "nhạc lùi khi nói" kiểu cũ (sidechain).' };
   }
   const cfg = chuanHoaDucking({ ...DUCKING_MAC_DINH, ...o });
   const r = await doDoanLoi(n.mucId, n.duAn, n.cauVi);

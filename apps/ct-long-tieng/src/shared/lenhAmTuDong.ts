@@ -3,7 +3,8 @@
  *   sfxTuDong    — đặt danh sách SFX (thường là kết quả `deXuatSfx`) vào kênh sfx; mặc định THAY các SFX tự động cũ (id `tdsfx…`),
  *                  không đụng SFX người dùng tự đặt.
  *   duckingNhac  — keyframe âm lượng ducking cho MỌI nhạc nền từ các đoạn có lời (+ SFX lớn của dự án); tắt bộ ducking sidechain cũ
- *                  (`giamNhacKhiNoi`) để khỏi hạ hai lần. `tat: true` ⇒ bỏ keyframe nhạc, bật lại sidechain.
+ *                  (`giamNhacKhiNoi`) để khỏi hạ hai lần. `tat: true` ⇒ bỏ đường ducking, bật lại sidechain. Đường ducking nằm ở
+ *                  `kfTuDong` (riêng), CỘNG dB với keyframe tay `kfAm` khi dựng tiếng ⇒ chạy lại / tắt không bao giờ đụng keyframe tay.
  *   datNhacNen   — đặt MỘT bài nền với điểm vào / mờ cuối (kết quả `diemVaoRa`), mặc định thay nhạc nền cũ.
  */
 import { chuanHoaAmPhu, chuanHoaDuAn, type AmPhu, type DuAn } from './duAn';
@@ -19,7 +20,7 @@ export type LenhAmTuDong =
 
 export const MO_TA_LENH_AM_TU_DONG: Record<LenhAmTuDong['loai'], string> = {
   sfxTuDong: 'Đặt nhiều SFX một lần (một bước ⌘Z) vào kênh hiệu ứng: dat [{khoId, tep, batDau, a?, ketThuc?, thoiLuongTep, lufs?, amLuong?, moVao?}] — thường lấy từ công cụ sfx_tu_dong; thay (mặc định true) = bỏ các SFX tự động cũ (id tdsfx…) trước, SFX tự đặt giữ nguyên; dat rỗng + thay = xoá hết SFX tự động.',
-  duckingNhac: 'Ducking nâng cao bằng keyframe trên MỌI nhạc nền: loi [[giây dựng đầu, cuối]…] = đoạn có lời (công cụ ducking tự đo); muc dB hạ khi có lời (mặc định −12), tanCong ms (hạ xong đúng lúc lời bắt đầu, mặc định 250), nha ms (trả lên, mặc định 600), sfx dB hạ thêm khi có SFX lớn (mặc định −4). Thay keyframe nhạc cũ + tắt "nhạc lùi khi nói" kiểu cũ. tat true = bỏ keyframe nhạc, bật lại kiểu cũ.',
+  duckingNhac: 'Ducking nâng cao bằng keyframe trên MỌI nhạc nền: loi [[giây dựng đầu, cuối]…] = đoạn có lời (công cụ ducking tự đo); muc dB hạ khi có lời (mặc định −12), tanCong ms (hạ xong đúng lúc lời bắt đầu, mặc định 250), nha ms (trả lên, mặc định 600), sfx dB hạ thêm khi có SFX lớn (mặc định −4). Ghi vào đường ducking tự động riêng (kfTuDong, CỘNG dB với keyframe tay kfAm — keyframe tay giữ nguyên) + tắt "nhạc lùi khi nói" kiểu cũ. tat true = bỏ đường ducking tự động, bật lại kiểu cũ.',
   datNhacNen: 'Đặt một bài nhạc nền từ kho: khoId, tep, thoiLuongTep, lufs?, a = giây trong bài bắt đầu phát (nên là phách mạnh), batDau/ketThuc giây dựng (mặc định cả video), moVao/moRa giây, lapLai, amLuong (mặc định 0,3); thay (mặc định true) = bỏ nhạc nền cũ. Thường lấy từ công cụ chon_nhac.',
 };
 
@@ -59,7 +60,7 @@ export function apLenhAmTuDong(d: DuAn, lenh: LenhAmTuDong): KQ {
       const nhac = d.amPhu.filter((a) => a.kieu !== 'sfx');
       if (!nhac.length) return { duAn: d, loi: 'Dự án chưa có nhạc nền để ducking.' };
       if (lenh.tat) {
-        const amPhu = d.amPhu.map((a) => { if (a.kieu === 'sfx' || !a.kfAm) return a; const { kfAm: _bo, ...con } = a; return con; });
+        const amPhu = d.amPhu.map((a) => { if (a.kieu === 'sfx' || !a.kfTuDong) return a; const { kfTuDong: _bo, ...con } = a; return con; });
         return { duAn: chuanHoaDuAn({ ...d, amPhu, amThanh: { ...d.amThanh, giamNhacKhiNoi: true } }) };
       }
       if (!Array.isArray(lenh.loi)) return { duAn: d, loi: 'Cần loi = [[đầu, cuối]…] (giây dựng) — dùng công cụ ducking để đo đoạn có lời.' };
@@ -68,9 +69,9 @@ export function apLenhAmTuDong(d: DuAn, lenh: LenhAmTuDong): KQ {
       const duong = duongDucking(loi, doanSfxLon(d), cfg, tongDaiChuoi(d.chuoi));
       const amPhu = d.amPhu.map((a) => {
         if (a.kieu === 'sfx') return a;
-        const { kfAm: _bo, ...con } = a;
+        const { kfTuDong: _bo, ...con } = a;
         const kf = kfDucking(duong, a);
-        return kf ? { ...con, kfAm: kf } : con;
+        return kf ? { ...con, kfTuDong: kf } : con;
       });
       return { duAn: chuanHoaDuAn({ ...d, amPhu, amThanh: { ...d.amThanh, giamNhacKhiNoi: false } }) };
     }

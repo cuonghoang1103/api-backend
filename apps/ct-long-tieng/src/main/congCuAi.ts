@@ -16,7 +16,7 @@ import path from 'node:path';
 import type { GoiAi, TrangThaiCongCu, ViecAi } from '../shared/congCu';
 import { GOI_AI } from '../shared/congCu';
 import { chayFfmpeg, khoaTepCua } from './doVideo';
-import { pythonDocLap } from './moHinh';
+import { coMoHinh, htdemucsCu, pythonDocLap, thuMucMoHinh } from './moHinh';
 import { thuMucTuLieu } from './tuLieu';
 
 export const thuMucPy = () => path.join(app.getPath('userData'), 'python-ai');
@@ -167,8 +167,12 @@ export async function ketQuaTach(p: string): Promise<{ giong: string; nhac: stri
 }
 
 /** Xếp hàng tách giọng/nhạc cho tệp `p` (cần gói `tach-nhac`). */
-export async function tachNhac(p: string, ten: string): Promise<{ ok: boolean; loi?: string }> {
-  if (!(await daCai('tach-nhac'))) return { ok: false, loi: 'Chưa cài công cụ tách nhạc.' };
+export async function tachNhac(p: string, ten: string): Promise<{ ok: boolean; loi?: string; thieuMoHinh?: string[] }> {
+  if (!(await daCai('tach-nhac'))) return { ok: false, loi: 'Chưa cài tách giọng / nhạc: cần thư viện demucs (~1 GB) + model HT Demucs (84 MB) — bấm Tải ở hộp hỏi hoặc Cài đặt › Model AI.', thieuMoHinh: ['htdemucs'] };
+  // Model HT Demucs: trình quản lý model (`models/htdemucs`, chạy `--repo` cục bộ). Máy đã có bản demucs tự tải trước đây
+  // (bộ đệm HuggingFace chung) ⇒ chạy như cũ, không bắt tải lại.
+  const coMoi = await coMoHinh('htdemucs');
+  if (!coMoi && !htdemucsCu()) return { ok: false, loi: 'Cần tải model HT Demucs (84 MB) — bấm Tải ở hộp hỏi hoặc Cài đặt › Model AI.', thieuMoHinh: ['htdemucs'] };
   if (await ketQuaTach(p)) return { ok: true };
   const st = await fsp.stat(p);
   const k = khoaTepCua(p, st);
@@ -190,7 +194,8 @@ export async function tachNhac(p: string, ten: string): Promise<{ ok: boolean; l
       const r0 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-i', p, '-vn', '-ac', '2', '-ar', '44100', '-t', '10800', wav], 600_000);
       if (r0.ma !== 0) throw new Error('Không lấy được tiếng từ video (video không có tiếng?).');
       await new Promise<void>((resolve, reject) => {
-        const proc = spawn(pyVenv(), ['-m', 'demucs.separate', '--two-stems', 'vocals', '-n', 'htdemucs', '-d', 'cpu', '-o', tam, '--filename', '{stem}.{ext}', wav], { windowsHide: true });
+        const nguonMh = coMoi ? ['-n', '955717e8', '--repo', thuMucMoHinh('htdemucs')] : ['-n', 'htdemucs'];
+        const proc = spawn(pyVenv(), ['-m', 'demucs.separate', '--two-stems', 'vocals', ...nguonMh, '-d', 'cpu', '-o', tam, '--filename', '{stem}.{ext}', wav], { windowsHide: true, ...(coMoi ? { env: { ...process.env, HF_HUB_OFFLINE: '1' } } : {}) });
         let duoi = '';
         proc.stderr.on('data', (b: Buffer) => {
           duoi = (duoi + b.toString()).slice(-3000);
@@ -200,7 +205,7 @@ export async function tachNhac(p: string, ten: string): Promise<{ ok: boolean; l
         proc.on('error', reject);
         proc.on('close', (ma) => (ma === 0 ? resolve() : reject(new Error(`demucs lỗi (mã ${ma}): ${duoi.trim().split('\n').slice(-2).join(' | ').slice(-400)}`))));
       });
-      const ra = path.join(tam, 'htdemucs');
+      const ra = path.join(tam, coMoi ? '955717e8' : 'htdemucs');
       for (const [stem, duoiTep] of [['vocals', 'giong'], ['no_vocals', 'nhac']] as const) {
         const r = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-i', path.join(ra, `${stem}.wav`), '-c:a', 'aac', '-b:a', '192k', path.join(tam, `${duoiTep}.m4a`)], 600_000);
         if (r.ma !== 0) throw new Error('Không nén được kết quả tách.');

@@ -18,7 +18,7 @@
  },
  {
   "name": "ducking",
-  "description": "DUCKING NÂNG CAO cho nhạc nền: đo đoạn có lời của bản dựng (dựng riêng tiếng như bản xuất, độ to kênh giọng mỗi 0,1 s; không đo được thì dùng câu phụ đề) rồi viết KEYFRAME âm lượng lên mọi nhạc nền: hạ muc dB khi có lời, dốc xuống tanCong ms và xong ĐÚNG lúc lời bắt đầu (nhìn trước), trả lên trong nha ms sau khi dứt lời, khe ngắn giữa hai câu được gộp (không bơm); hạ THÊM sfx dB dưới SFX lớn (kênh sfx, hệ số âm lượng cuối ≥ 0,3, dài ≥ 0,25 s). Tắt \"nhạc lùi khi nói\" kiểu cũ (sidechain) để khỏi hạ hai lần. Xem trước và bản xuất đọc cùng đường keyframe. Một bước ⌘Z; gọi lại sau khi sửa clip / thêm SFX. tat true = bỏ keyframe nhạc, bật lại kiểu cũ. Báo lại số đoạn có lời + cấu hình; muốn số đo thì gọi do_am {buoc: 0.1} xem kênh nhac.",
+  "description": "DUCKING NÂNG CAO cho nhạc nền: đo đoạn có lời của bản dựng (dựng riêng tiếng như bản xuất, độ to kênh giọng mỗi 0,1 s; không đo được thì dùng câu phụ đề) rồi viết ĐƯỜNG DUCKING TỰ ĐỘNG (kfTuDong, riêng — CỘNG dB với keyframe tay kfAm, keyframe tay không bao giờ bị đè) lên mọi nhạc nền: hạ muc dB khi có lời, dốc xuống tanCong ms và xong ĐÚNG lúc lời bắt đầu (nhìn trước), trả lên trong nha ms sau khi dứt lời, khe ngắn giữa hai câu được gộp (không bơm); hạ THÊM sfx dB dưới SFX lớn (kênh sfx, hệ số âm lượng cuối ≥ 0,3, dài ≥ 0,25 s). Tắt \"nhạc lùi khi nói\" kiểu cũ (sidechain) để khỏi hạ hai lần. Xem trước và bản xuất đọc cùng đường keyframe. Một bước ⌘Z; gọi lại sau khi sửa clip / thêm SFX. tat true = bỏ đường ducking tự động (keyframe tay giữ nguyên), bật lại kiểu cũ. Báo lại số đoạn có lời + cấu hình; muốn số đo thì gọi do_am {buoc: 0.1} xem kênh nhac.",
   "hetGioMs": 300000,
   "inputSchema": {
    "type": "object",

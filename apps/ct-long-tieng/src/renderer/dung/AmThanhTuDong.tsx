@@ -28,7 +28,7 @@ export function AmThanhTuDong({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn;
   const nghe = useRef<HTMLAudioElement | null>(null);
   const soTuDong = duAn.amPhu.filter(laSfxTuDong).length;
   const coNhac = duAn.amPhu.some((a) => a.kieu !== 'sfx');
-  const coKf = duAn.amPhu.some((a) => a.kieu !== 'sfx' && a.kfAm?.length);
+  const coKf = duAn.amPhu.some((a) => a.kieu !== 'sfx' && a.kfTuDong?.length);
 
   useEffect(() => () => { nghe.current?.pause(); }, []);
   useEffect(() => { datDeXuat(null); }, [mucDo, seed]);

@@ -7,6 +7,7 @@ import { BangBrand } from './BangBrand';
 import { BangHangDem } from './BangHangDem';
 import { GiayPhepKho } from './GiayPhepKho';
 import { KetNoiClaudeCode } from './KetNoiClaudeCode';
+import { TrangMoHinh } from './MoHinhAi';
 
 function CongTac({ bat, doi, nhan }: { bat: boolean; doi: (v: boolean) => void; nhan: string }) {
   return <button role="switch" aria-checked={bat} aria-label={nhan} className="cong-tac" onClick={() => doi(!bat)} />;
@@ -106,6 +107,7 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
       <BangBrand baoToast={baoToast} />
       <BangHangDem baoToast={baoToast} />
       <KetNoiClaudeCode baoToast={baoToast} />
+      <TrangMoHinh baoToast={baoToast} />
 
       <GiayPhepKho />
 

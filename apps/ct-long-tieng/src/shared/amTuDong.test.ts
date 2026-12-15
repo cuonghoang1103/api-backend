@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { chuanHoaDuAn, duAnMoi, type DuAn } from './duAn';
 import type { MucKho } from './kho';
 import { apDung } from './lenh';
-import { dbTaiKf } from './mixer';
+import { bieuThucKf, dbTaiKf, kfHieuLuc, type DiemAm } from './mixer';
 import {
   AM_TAN_SO, deXuatSfx, doanLoiTuDoAm, duongDucking, DUCKING_MAC_DINH, kfDucking, loaiSfxChuyen, phanTichSfx, timChoSfx, type ChiMucSfx,
 } from './amTuDong';
@@ -167,10 +167,11 @@ describe('K5 — ducking keyframe', () => {
     let d = apDung(duAnThu(), { loai: 'themAmPhu', khoId: 'n', tep: 'am-thanh/nhac/n.mp3', kieu: 'nhac', batDau: 0, ketThuc: 24, thoiLuongTep: 60 }).duAn;
     d = apDung(d, { loai: 'duckingNhac', loi: [[2, 5]], muc: -10 }).duAn;
     expect(d.amThanh.giamNhacKhiNoi).toBe(false);
-    expect(dbTaiKf(d.amPhu[0].kfAm, 3)).toBeCloseTo(-10, 1);
+    expect(dbTaiKf(d.amPhu[0].kfTuDong, 3)).toBeCloseTo(-10, 1);
+    expect(d.amPhu[0].kfAm).toBeUndefined();
     d = apDung(d, { loai: 'duckingNhac', tat: true }).duAn;
     expect(d.amThanh.giamNhacKhiNoi).toBe(true);
-    expect(d.amPhu[0].kfAm).toBeUndefined();
+    expect(d.amPhu[0].kfTuDong).toBeUndefined();
   });
   it('đoạn có lời từ độ to tức thời (khối 0,1 s)', () => {
     const v: Array<number | null> = Array.from({ length: 100 }, (_, i) => (i >= 20 && i < 50 ? -20 : i >= 70 && i < 80 ? -22 : null));
@@ -186,5 +187,47 @@ describe('K5 — punch không dính chuyển cảnh', () => {
     const d = { ...duAnThu(), danhDau: [0.2, 4.3, 6.5, 10.9, 23.5].map((t) => ({ t, loai: 'downbeat' as const, ten: '' })) };
     const punch = timChoSfx(d, 3).filter((x) => x.nguon === 'hieuUngNhip').map((x) => x.t);
     expect(punch).toEqual([10.9]);
+  });
+});
+
+describe('K5 — ducking tự động không đè keyframe tay', () => {
+  const nen = () => apDung(duAnThu(), { loai: 'themAmPhu', khoId: 'n', tep: 'am-thanh/nhac/n.mp3', kieu: 'nhac', batDau: 0, ketThuc: 24, thoiLuongTep: 60 }).duAn;
+  const TAY: DiemAm[] = [[0, -60], [1, 0], [10, 0], [12, -6], [20, -6]]; // fade-in tay + hạ tay 6 dB từ giây 12
+  const datTay = (d: DuAn) => apDung(d, { loai: 'datKeyframeAm', id: d.amPhu[0].id, diem: TAY }).duAn;
+
+  it('tay + tự động → chạy lại ducking → keyframe tay còn nguyên; mức thực = tay + ducking (cộng dB)', () => {
+    let d = datTay(nen());
+    d = apDung(d, { loai: 'duckingNhac', loi: [[2, 5]], muc: -10 }).duAn;
+    expect(d.amPhu[0].kfAm).toEqual(TAY);
+    d = apDung(d, { loai: 'duckingNhac', loi: [[13, 16]], muc: -8 }).duAn; // chạy lại, cấu hình khác
+    expect(d.amPhu[0].kfAm).toEqual(TAY);
+    const hl = kfHieuLuc(d.amPhu[0])!;
+    expect(dbTaiKf(hl, 3)).toBeCloseTo(0, 1); // đoạn lời cũ đã bị thay, không còn hạ
+    expect(dbTaiKf(hl, 14)).toBeCloseTo(-14, 1); // −6 tay + −8 ducking
+    expect(dbTaiKf(hl, 0.5)).toBeCloseTo(-30, 1); // fade-in tay giữ nguyên
+  });
+  it('tắt ducking → chỉ còn keyframe tay', () => {
+    let d = apDung(datTay(nen()), { loai: 'duckingNhac', loi: [[2, 5]] }).duAn;
+    d = apDung(d, { loai: 'duckingNhac', tat: true }).duAn;
+    expect(d.amPhu[0].kfAm).toEqual(TAY);
+    expect(d.amPhu[0].kfTuDong).toBeUndefined();
+    expect(kfHieuLuc(d.amPhu[0])).toEqual(TAY);
+  });
+  it('dự án cũ (chỉ kfAm, không cờ) ⇒ coi là tay: ducking không xoá; chuanHoaDuAn giữ kfTuDong', () => {
+    const d = apDung(datTay(nen()), { loai: 'duckingNhac', loi: [[2, 5]] }).duAn;
+    const lai = chuanHoaDuAn(JSON.parse(JSON.stringify(d)));
+    expect(lai.amPhu[0].kfTuDong).toEqual(d.amPhu[0].kfTuDong);
+    expect(lai.amPhu[0].kfAm).toEqual(TAY);
+  });
+  it('xem trước = bản xuất: cùng kfHieuLuc; biểu thức ffmpeg khớp dbTaiKf tại mọi mốc', () => {
+    const d = apDung(datTay(nen()), { loai: 'duckingNhac', loi: [[2, 5], [13, 16]] }).duAn;
+    const hl = kfHieuLuc(d.amPhu[0])!;
+    expect(kfHieuLuc(d.amPhu[0])).toBe(hl); // nhớ theo đối tượng
+    const e = bieuThucKf(hl)!;
+    for (const t of [0, 0.5, 1.9, 2, 3, 5.3, 12.5, 14, 16.4, 23]) {
+      // eslint-disable-next-line no-new-func
+      const f = new Function('t', 'pow', 'clip', `return ${e.replace(/\\,/g, ',')};`) as (t: number, p: typeof Math.pow, c: (x: number, a: number, b: number) => number) => number;
+      expect(20 * Math.log10(f(t, Math.pow, (x, a, b) => Math.min(b, Math.max(a, x))))).toBeCloseTo(dbTaiKf(hl, t), 1);
+    }
   });
 });

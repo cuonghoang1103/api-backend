@@ -1,6 +1,7 @@
 /**
  * Video tự quay: dò khoảng lặng (ffmpeg silencedetect) và phụ đề tự động bằng Whisper chạy TRÊN MÁY
- * (mlx-whisper — chip Apple; mô hình tải một lần vào `<python-ai>/hf`). Không gửi tiếng đi đâu.
+ * (mlx-whisper — chip Apple; model do trình quản lý model lo: `moHinh.ts`, mục `whisper-large-v3-turbo-mlx`,
+ * `<dữ liệu app>/models/<id>/`). Không gửi tiếng đi đâu, không tải ngầm (HF_HUB_OFFLINE).
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -10,6 +11,7 @@ import { vietSrt } from '../shared/duAn';
 import { chiaCauPhuDe, docKhoangLang, timTuDem, type TuNoi } from '../shared/lamSachTieng';
 import { clipTimestamps, locCauBia, vungAm, type DoanWhisper } from '../shared/locLoiBia';
 import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
+import { canMoHinh, LoiThieuMoHinh } from './moHinh';
 import { chayFfmpeg, doTep, layFfmpeg } from './doVideo';
 
 /** Khoảng lặng của tệp `p` (giây nguồn). `nguong` dB (mặc định −35), `toiThieu` giây (mặc định 0,6). */
@@ -21,7 +23,8 @@ export async function khoangLangCua(p: string, nguong = -35, toiThieu = 0.6): Pr
   return docKhoangLang(r.loi ?? '', tl);
 }
 
-export const MO_HINH_WHISPER = 'mlx-community/whisper-large-v3-turbo';
+/** Mục trong trình quản lý model (bản MLX của whisper-large-v3-turbo, ghim commit). */
+export const MO_HINH_WHISPER = 'whisper-large-v3-turbo-mlx';
 
 // clip_timestamps (argv[4]) = các vùng có tiếng do VAD năng lượng tìm (locLoiBia.vungAm) ⇒ Whisper không nghe chỗ im;
 // hallucination_silence_threshold bỏ thêm đoạn im > 2 s quanh câu đáng ngờ (cần word_timestamps). Trả số đo độ tin
@@ -67,24 +70,18 @@ async function rmsTepF32(p: string, khung = 0.03): Promise<Float64Array> {
 
 const dangLam = new Set<string>();
 
-async function coThuMuc(p: string): Promise<number> {
-  let tong = 0;
-  const ds = await fsp.readdir(p, { withFileTypes: true }).catch(() => []);
-  for (const e of ds) {
-    const q = path.join(p, e.name);
-    if (e.isDirectory()) tong += await coThuMuc(q);
-    else if (e.isFile()) tong += (await fsp.stat(q).catch(() => ({ size: 0 }))).size;
-  }
-  return tong;
-}
-
 /**
  * Tạo phụ đề cho video `tepVideo` ⇒ `<tên video>.vi.srt` (tiếng Việt) hoặc `<tên>.<mã>.srt` (ngôn ngữ khác ⇒ phụ đề gốc)
  * cạnh video. Tệp cũ cùng tên được giữ lại dạng `.bak`. Chạy nền; tiến độ ở danh sách việc AI.
  */
-export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh', xong: () => void): Promise<{ ok: boolean; loi?: string }> {
-  if (!(await daCai('phu-de'))) return { ok: false, loi: 'Chưa cài công cụ phụ đề tự động.' };
+export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh', xong: () => void): Promise<{ ok: boolean; loi?: string; thieuMoHinh?: string[] }> {
   if (process.platform !== 'darwin' || process.arch !== 'arm64') return { ok: false, loi: 'Phụ đề tự động (mlx-whisper) cần máy Mac chip Apple.' };
+  if (!(await daCai('phu-de'))) return { ok: false, loi: 'Chưa cài phụ đề tự động: cần thư viện mlx-whisper (~0,5 GB) + model Whisper large-v3-turbo (1,6 GB) — bấm Tải ở hộp hỏi hoặc Cài đặt › Model AI.', thieuMoHinh: [MO_HINH_WHISPER] };
+  let thuMucMoHinh: string;
+  try { thuMucMoHinh = await canMoHinh(MO_HINH_WHISPER); } catch (e) {
+    if (e instanceof LoiThieuMoHinh) return { ok: false, loi: e.message, thieuMoHinh: e.ids };
+    throw e;
+  }
   if (dangLam.has(mucId)) return { ok: true };
   dangLam.add(mucId);
   const id = `phu-de-${mucId}`;
@@ -106,35 +103,24 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       const { vung, ler } = vungAm(await rmsTepF32(raw));
       if (!vung.length) throw new Error('Không nghe thấy lời nói nào trong video (toàn im lặng).');
       const ketQua = await new Promise<{ language: string | null; segments: DoanWhisper[] }>((resolve, reject) => {
-        const proc = spawn(pyVenv(), [kb, raw, MO_HINH_WHISPER, ngonNgu, clipTimestamps(vung)], {
+        // Model là thư mục cục bộ (config.json + weights.safetensors) ⇒ mlx_whisper nạp thẳng, không gọi HuggingFace.
+        const proc = spawn(pyVenv(), [kb, raw, thuMucMoHinh, ngonNgu, clipTimestamps(vung)], {
           windowsHide: true,
-          env: { ...process.env, HF_HOME: path.join(thuMucPy(), 'hf'), HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
+          env: { ...process.env, HF_HOME: path.join(thuMucPy(), 'hf'), HF_HUB_OFFLINE: '1', HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
         });
         let ra = '';
         let duoi = '';
-        let taiMoHinh = false;
         proc.stdout.on('data', (b: Buffer) => { ra += b.toString(); });
         proc.stderr.on('data', (b: Buffer) => {
           const s = b.toString();
           duoi = (duoi + s).slice(-3000);
-          if (/Fetching|Downloading|\.safetensors|\.npz/.test(s)) taiMoHinh = true;
           const ds = [...s.matchAll(/(\d{1,3})%\|/g)];
           if (!ds.length) return;
           const pt = Number(ds[ds.length - 1][1]);
-          if (/frames\/s|frames/.test(s)) { taiMoHinh = false; datViec({ ...v, giai: 'chay', phanTram: 20 + pt * 0.78, chiTiet: 'Đang nghe và chép lời…' }); }
-          else if (taiMoHinh) datViec({ ...v, giai: 'chay', phanTram: 2 + pt * 0.18, chiTiet: 'Tải mô hình Whisper (lần đầu, ~1,6 GB)…' });
+          if (/frames\/s|frames/.test(s)) datViec({ ...v, giai: 'chay', phanTram: 20 + pt * 0.78, chiTiet: 'Đang nghe và chép lời…' });
         });
-        // Tải mô hình: huggingface không in tiến độ từng byte ra stderr ⇒ đo thư mục bộ đệm (~1,6 GB khi đủ).
-        const hf = path.join(thuMucPy(), 'hf');
-        const doTai = setInterval(() => {
-          if (!taiMoHinh) return;
-          void coThuMuc(hf).then((b) => {
-            if (taiMoHinh) datViec({ ...v, giai: 'chay', phanTram: 2 + Math.min(17, (b / 1.62e9) * 17), chiTiet: `Tải mô hình Whisper (lần đầu): ${(b / 1e9).toFixed(2).replace('.', ',')} / ~1,6 GB…` });
-          });
-        }, 1500);
-        proc.on('error', (e) => { clearInterval(doTai); reject(e); });
+        proc.on('error', (e) => { reject(e); });
         proc.on('close', (ma) => {
-          clearInterval(doTai);
           const i = ra.lastIndexOf('@@KQ@@');
           if (ma === 0 && i >= 0) { try { resolve(JSON.parse(ra.slice(i + 6))); return; } catch { /* rơi xuống lỗi */ } }
           reject(new Error(`Whisper lỗi (mã ${ma}): ${duoi.trim().split('\n').slice(-2).join(' | ').slice(-400)}`));

@@ -2,7 +2,8 @@
  * Bản đồ CHIỀU SÂU của một ảnh tĩnh (cho parallax 2.5D) — chạy TRÊN MÁY, không dịch vụ nào.
  *
  *  - `ai`:    Depth Anything V2 Small (Apache-2.0) dạng ONNX qua onnxruntime trong môi trường Python riêng của app
- *             (gói `do-sau`, cài lười). Mô hình ~99 MB tải một lần từ HuggingFace về `<python-ai>/mo-hinh/`.
+ *             (gói `do-sau`, cài lười). Mô hình ~99 MB do trình quản lý model lo (`moHinh.ts`, mục
+ *             `depth-anything-v2-small`: tải khi người dùng đồng ý, kiểm sha256, `<dữ liệu app>/models/<id>/`).
  *  - `nhanh`: đường lùi không cần cài gì — nền là dốc dọc (dưới gần, trên xa), người (tách bằng Apple Vision,
  *             `ctlt-tach-nguoi`) nổi lên trước. Không có Vision / không thấy người ⇒ chỉ còn dốc dọc.
  *
@@ -15,26 +16,20 @@ import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { laTenTaiNguyen, THU_MUC_TAI_NGUYEN } from '../shared/duAn';
-import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
+import { daCai, datViec, hangNangChay, pyVenv } from './congCuAi';
 import { chayFfmpeg } from './doVideo';
+import { canMoHinh, LoiThieuMoHinh, tepMoHinh } from './moHinh';
 import { matNguoiAnh } from './tachNguoi';
 import { duongDanMuc } from './thuVien';
 
-const URL_MO_HINH = 'https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx';
+const ID_MO_HINH = 'depth-anything-v2-small';
 
 const KICH_BAN = `
-import sys, os, urllib.request
+import sys
 import numpy as np
 from PIL import Image, ImageFilter
 import onnxruntime as ort
-src, out, model, url = sys.argv[1:5]
-if not os.path.exists(model):
-    os.makedirs(os.path.dirname(model), exist_ok=True)
-    tam = model + '.tai'
-    def bao(n, kich, tong):
-        if tong > 0: print('TAI %d' % min(100, n * kich * 100 // tong), flush=True)
-    urllib.request.urlretrieve(url, tam, bao)
-    os.replace(tam, model)
+src, out, model = sys.argv[1:4]
 print('CHAY', flush=True)
 im = Image.open(src).convert('RGB')
 W, H = im.size
@@ -119,7 +114,7 @@ async function nhanh(src: string, out: string): Promise<'tach-nguoi' | 'doc'> {
   }
 }
 
-export interface KetQuaDoSau { ok: boolean; loi?: string; tep?: string; cach?: 'ai' | 'tach-nguoi' | 'doc' }
+export interface KetQuaDoSau { ok: boolean; loi?: string; tep?: string; cach?: 'ai' | 'tach-nguoi' | 'doc'; thieuMoHinh?: string[] }
 
 /** Tạo (hoặc lấy lại) bản đồ chiều sâu của ảnh lớp `tep` trong mục. `cach`: ai (cần gói do-sau) | nhanh. */
 export async function taoDoSau(goc: string, mucId: string, tep: unknown, cach: unknown): Promise<KetQuaDoSau> {
@@ -129,7 +124,13 @@ export async function taoDoSau(goc: string, mucId: string, tep: unknown, cach: u
   const src = path.join(thuMuc, THU_MUC_TAI_NGUYEN, tep);
   if (!fs.existsSync(src)) return { ok: false, loi: 'Không tìm thấy ảnh của lớp.' };
   const ai = cach === 'ai';
-  if (ai && !(await daCai('do-sau'))) return { ok: false, loi: 'Chưa cài mô hình chiều sâu.' };
+  if (ai && !(await daCai('do-sau'))) return { ok: false, loi: 'Chưa cài công cụ chiều sâu (thư viện ~60 MB + model Depth Anything V2 Small 99 MB).', thieuMoHinh: [ID_MO_HINH] };
+  if (ai) {
+    try { await canMoHinh(ID_MO_HINH); } catch (e) {
+      if (e instanceof LoiThieuMoHinh) return { ok: false, loi: e.message, thieuMoHinh: e.ids };
+      throw e;
+    }
+  }
   const ten = `${crypto.createHash('sha256').update(`${tep}|do-sau|${ai ? 'ai' : 'nhanh'}`).digest('hex').slice(0, 24)}.png`;
   const out = path.join(thuMuc, THU_MUC_TAI_NGUYEN, ten);
   if (fs.existsSync(out)) return { ok: true, tep: ten, cach: ai ? 'ai' : 'tach-nguoi' };
@@ -143,10 +144,8 @@ export async function taoDoSau(goc: string, mucId: string, tep: unknown, cach: u
     const id = `do-sau-${ten}`;
     const v = { id, loai: 'do-sau' as const, ten: 'Ước lượng chiều sâu ảnh', phanTram: 1, giai: 'chay' as const };
     datViec(v);
-    await hangNangChay(() => chayPy([src, tam, path.join(thuMucPy(), 'mo-hinh', 'depth-anything-v2-small.onnx'), URL_MO_HINH], (dong) => {
-      const t = /^TAI (\d+)/.exec(dong);
-      if (t) datViec({ ...v, phanTram: 1 + Number(t[1]) * 0.8, chiTiet: `Tải mô hình Depth Anything V2 Small (lần đầu, ~99 MB)… ${t[1]}%` });
-      else if (dong === 'CHAY') datViec({ ...v, phanTram: 85, chiTiet: 'Đang ước lượng xa – gần…' });
+    await hangNangChay(() => chayPy([src, tam, tepMoHinh(ID_MO_HINH)], (dong) => {
+      if (dong === 'CHAY') datViec({ ...v, phanTram: 40, chiTiet: 'Đang ước lượng xa – gần…' });
     }));
     await fsp.rename(tam, out);
     datViec({ ...v, phanTram: 100, giai: 'xong', chiTiet: 'Đã có bản đồ chiều sâu.' });

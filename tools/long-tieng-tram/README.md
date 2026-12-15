@@ -87,6 +87,7 @@ Cập nhật mã: lặp lại bước 1 rồi `systemctl --user restart vbg-long
   theo từng lô, `doc.json` + `am/` theo từng lượt seed). Bấm "Thử lại" trên web ⇒ trạm bỏ qua mọi bước đã có tệp.
 - **Huỷ trên web** ⇒ nhịp tim kế tiếp nhận 410 ⇒ giết tiến trình con, xoá thư mục việc (và thư mục trên vast7).
 - **Âm thanh liền mạch (15/12/2026):** lời gốc gom theo CÂU TRỌN nên giọng không xuống giọng rồi ngừng giữa câu; dải nền / giọng
+- **Nhịp nghỉ theo ngữ pháp (15/12/2026, trạm 1.3):** nghỉ sau câu tính từ cuối giọng câu trước (hết câu 0,38 s · phẩy 0,2 s · chuyển ý 0,6 s). Thiếu chỗ: dịch gọn (`dichGon`, tắt `LT_DICH_GON=0`) → lấn chỗ trống → giãn hình ≤ 8 % → rút nghỉ về 0,3 s → tăng tốc ≤ 1,12× → giữ khung; `thong-tin.json` ghi `chienLuoc` từng câu + `nhipDo`. `LT_AM_TIET_GIAY` (mặc định 3,2) = tốc độ đọc của giọng dùng tính ngân sách dịch; `LT_TOC_DOC` (mặc định 0,95) = tham số tốc độ F5. Đo một bản: `npx tsx do-ban.mts <thư mục kết quả>` (mục `nhip`).
   gốc kéo theo hình là MỘT dải liên tục — đoạn kéo dài (kể cả giữ khung) được time-stretch cho đủ, mọi chỗ nối trộn chéo 30 ms có
   khớp pha, không bao giờ đệm mẫu 0; bản song ngữ hạ giọng gốc xuống ~30 dB dưới giọng Việt khi đang đọc, giữ mức đã chọn ở khoảng
   nghỉ (đổi bằng `LT_GOC_KHI_NOI_DB` hoặc trường `gocKhiNoiDb` của việc; ≤ 0 = tắt, giữ một mức suốt bài như cũ).

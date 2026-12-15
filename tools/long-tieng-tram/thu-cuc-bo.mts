@@ -6,6 +6,7 @@
  * Dùng để so mã cũ ↔ mã mới trên CÙNG đầu vào:
  *   npx tsx thu-cuc-bo.mts --ma <thư mục chứa tram.mts> --lam <thư mục làm> --video goc.mp4 --nen nen.flac --giong-goc vocals.flac \
  *       --loi-goc loi-goc.json --ban-cu thong-tin.json --ten "Docker in 100 Seconds"
+ *   --dich <json {cau:[{a,b,vi}]}> thay --ban-cu (bản dịch soạn tay) · --gon <json {i: vi}> bản gọn soạn tay · --toc-giong <âm tiết/giây của giọng thử>
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,7 +24,7 @@ const goc = JSON.parse(readFileSync(thamSo('loi-goc'), 'utf8')) as { lang: strin
 const caus: Array<{ i: number; a: number; b: number; src: string; vi?: string }> = tt.gopCau(goc.seg, goc.lang);
 
 // Câu Việt của lượt cũ ⇒ các CÂU Việt trọn có mốc thời gian nguồn (chia giờ trong mỗi đoạn cũ theo số ký tự).
-const cu = (JSON.parse(readFileSync(thamSo('ban-cu'), 'utf8')) as { cau: Array<{ a: number; b: number; vi: string }> }).cau;
+const cu = (JSON.parse(readFileSync(thamSo('dich') || thamSo('ban-cu'), 'utf8')) as { cau: Array<{ a: number; b: number; vi: string }> }).cau.filter((c) => c.vi);
 const manh: Array<{ a: number; b: number; t: string }> = [];
 for (const c of cu) {
   const ps = c.vi.split(/(?<=[.!?…])\s+/u).map((x) => x.trim()).filter(Boolean);
@@ -44,6 +45,21 @@ for (const v of cauViet) {
 }
 const coLoi = caus.filter((c) => c.vi);
 coLoi.forEach((c, k) => { c.i = k; });
+// (a) "dịch gọn": mã mới liệt kê câu dự đoán đọc không vừa khe; --gon <json {i: "câu gọn hơn"}> đứng thay lượt gọi /dich (soạn tay).
+if (tt.canDichGon) {
+  const tongDai0 = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path.resolve(thamSo('video'))]).toString().trim());
+  const toc = Number(thamSo('toc-giong', '3.2'));
+  const can = tt.canDichGon(coLoi, tongDai0, toc) as Array<{ i: number; coAmTiet: number; amTiet: number }>;
+  console.log(`dự đoán dài hơn khe (cần dịch gọn): ${can.length}/${coLoi.length} câu`);
+  for (const x of can) console.log(`  [${x.i}] ${x.coAmTiet} → ≤ ${x.amTiet} âm tiết · ${coLoi[x.i]!.src}\n      ${coLoi[x.i]!.vi}`);
+  const fGon = thamSo('gon');
+  if (fGon && existsSync(fGon)) {
+    const gon = JSON.parse(readFileSync(fGon, 'utf8')) as Record<string, string>;
+    let n = 0;
+    for (const [i, vi] of Object.entries(gon)) if (can.some((x) => x.i === Number(i)) && coLoi[Number(i)] && tt.demAmTiet(vi) < tt.demAmTiet(coLoi[Number(i)]!.vi)) { coLoi[Number(i)]!.vi = vi; n++; }
+    console.log(`đã thay ${n}/${can.length} câu cần gọn bằng bản gọn (soạn tay, đứng thay /dich)`);
+  }
+}
 console.log(`${goc.seg.length} đoạn Whisper ⇒ ${caus.length} câu (${coLoi.length} câu có lời Việt) · cắt giữa câu: gốc ${tt.soCatGiuaCau ? tt.soCatGiuaCau(coLoi.map((c) => c.src)) : coLoi.filter((c) => !/[.!?…]$/u.test(c.src.trim())).length}, Việt ${coLoi.filter((c) => !/[.!?…]$/u.test(c.vi!.trim())).length}`);
 
 // Đọc bằng giọng hệ thống (đứng thay cuong8).
@@ -55,7 +71,7 @@ for (const c of coLoi) {
     const id = `c${String(c.i).padStart(4, '0')}-${k}`;
     const f = path.join(LAM, 'am', `${id}.wav`);
     if (!existsSync(f)) {
-      execFileSync('say', ['-v', thamSo('giong', 'Linh'), '-o', `${f}.aiff`, m.t]);
+      execFileSync('say', ['-v', thamSo('giong', 'Linh'), ...(thamSo('toc-say') ? ['-r', thamSo('toc-say')] : []), '-o', `${f}.aiff`, m.t]);
       execFileSync('ffmpeg', ['-nostdin', '-loglevel', 'error', '-y', '-i', `${f}.aiff`, '-ac', '1', '-ar', '24000', f]);
     }
     mau.push({ id, cau: c.i, t: m.t, doc: m.t, nghi: m.nghi });

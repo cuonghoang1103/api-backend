@@ -18,7 +18,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
   banDo, chiaDoan, chuoiAtempo, datChuan, demPhanXa, diemKhop, doDaiKhaNghi, dongSrt, duongBaoGoc, GOC_DUOI_VIET_DB, gopCau, heSoGocKhiNoi, keHoachKeoAm, kheCau, KY_TU_MOI_GIAY,
-  lapKeHoach, LECH_KHOP, locGiongGoc, NOI_CHEO, noiCheoDau, tachCauViet, timLechKhop,
+  lapKeHoach, canDichGon, demAmTiet, doNhip, nganSachDich, nghiSauCau, LECH_KHOP, locGiongGoc, NOI_CHEO, noiCheoDau, tachCauViet, timLechKhop,
   tenKetQua, totHon, banCanDung, chiaLoDich, nguCanhTruoc, mauTuDien, dungLuongCan, type BanDoc, type Cau, type Doan,
 } from './thuatToan.ts';
 
@@ -26,7 +26,7 @@ import {
 
 const HOME = os.homedir();
 const DIR = import.meta.dirname;
-const PHIEN_BAN = 'tram-long-tieng 1.2 (15/12/2026 · câu trọn, nền liền mạch)';
+const PHIEN_BAN = 'tram-long-tieng 1.3 (15/12/2026 · câu trọn, nền liền mạch, nghỉ theo ngữ pháp)';
 const API = (process.env.LT_API ?? 'https://cuongthai.com/api/v1').replace(/\/$/, '');
 const TOKEN = process.env.LT_TOKEN ?? process.env.INTERNAL_API_TOKEN ?? '';
 // 14/12/2026: LT_GPU=vast5 (máy thuê đã trả) từng bị đọc NGẦM thành "local" — mà GPU nhà không có venv Demucs/Whisper
@@ -53,6 +53,10 @@ const YTDLP_JS = process.env.LT_YTDLP_JS ?? '--js-runtimes node';
 const CHU_KY_MS = Number(process.env.LT_CHU_KY_GIAY ?? 10) * 1000;
 const SEEDS = [42, 7, 1234, 99]; // seed đầu + tối đa 3 lần đọc lại (cùng dãy với lam-giong.mts)
 /** Lô dịch: ≤ 40 câu VÀ ≤ 2.400 ký tự gốc (video dài: lô đều nhau, model không bỏ sót đuôi). */
+/** Tốc độ đọc của giọng (âm tiết/giây) dùng tính ngân sách dịch — đo bản 14/12: cuong8 ≈ 3,2. */
+const TOC_GIONG = Number(process.env.LT_AM_TIET_GIAY ?? 3.2);
+/** Tốc độ đọc của F5 (tham số `toc`). 0,95 = nhịp bài giảng (≈ 3,2 âm tiết/giây). Muốn 4,5–5,5 âm tiết/giây phải tăng và NGHE THỬ trên trạm thật. */
+const TOC_DOC = Number(process.env.LT_TOC_DOC ?? 0.95);
 const LO_DICH = { toiDaCau: 40, toiDaKyTu: Number(process.env.LT_LO_DICH_KY_TU ?? 2400) };
 /** Ổ trống tối thiểu trước khi tải video (chưa biết cỡ) — sau khi có video thì đo đúng bằng `dungLuongCan`. */
 const O_TRONG_TOI_THIEU = Number(process.env.LT_O_TRONG_TOI_THIEU_GB ?? 8) * 1e9;
@@ -759,7 +763,12 @@ async function buocDich(jobId: string, LAM: string, caus: CauVi[], lang: string,
     for (let lan = 0; ; lan++) {
       const can = lo.filter((c) => !c.vi);
       if (!can.length) break;
-      const cau = can.map((c) => { const kh = kheCau(caus, c.i, tongDai); return { i: c.i, giay: +kh.toFixed(1), toiDa: Math.round(kh * KY_TU_MOI_GIAY), src: c.src }; });
+      // Ngân sách dịch = khe hình TRỪ khoảng nghỉ sau câu, đổi ra âm tiết theo tốc độ đọc của giọng (15/12: trước đó không chừa chỗ nghỉ).
+      const cau = can.map((c) => {
+        const sau = caus[c.i + 1]?.a ?? tongDai;
+        const ns = nganSachDich(Math.max(0.8, sau - c.a), nghiSauCau(c.src, sau - c.b), TOC_GIONG);
+        return { i: c.i, giay: ns.giay, toiDa: Math.min(ns.toiDa, Math.round(kheCau(caus, c.i, tongDai) * KY_TU_MOI_GIAY)), amTiet: ns.amTiet, src: c.src };
+      });
       try {
         const r = await api('POST', '/dich', { jobId, ngonNgu: lang, cau, truoc, tuDien, choPhepThieu: true });
         for (const d of r.data.ds as { i: number; vi: string }[]) { if (caus[d.i]) { caus[d.i]!.vi = d.vi; cu[d.i] = d.vi; } }
@@ -774,6 +783,39 @@ async function buocDich(jobId: string, LAM: string, caus: CauVi[], lang: string,
       }
     }
   }
+  await dichGon(jobId, f, cu, caus, lang, tongDai, tuDien);
+}
+
+/**
+ * (a) Thiếu chỗ thì dịch GỌN hơn trước, không nén lời: câu nào dự đoán đọc vượt khe (đã trừ phần nghỉ) > 8 % ⇒ xin dịch lại MỘT lượt
+ * với trần âm tiết siết theo khe. Chỉ nhận bản mới khi nó ngắn hơn bản cũ; lỗi thì bỏ qua (bản cũ vẫn dùng được). Tắt: LT_DICH_GON=0.
+ */
+async function dichGon(jobId: string, f: string, cu: Record<number, string>, caus: CauVi[], lang: string, tongDai: number, tuDien: unknown[]) {
+  if (process.env.LT_DICH_GON === '0') return;
+  const fGon = f.replace(/dich\.json$/, 'dich-gon.json');
+  if (existsSync(fGon)) return;
+  const can = canDichGon(caus, tongDai, TOC_GIONG);
+  const ghi: Array<{ i: number; coAmTiet: number; amTiet: number; sauAmTiet: number }> = [];
+  if (can.length) {
+    log(`   ${can.length}/${caus.length} câu Việt dự đoán dài hơn khe ⇒ xin dịch gọn lại`);
+    for (let k = 0; k < can.length; k += 40) {
+      const lo = can.slice(k, k + 40);
+      try {
+        const r = await api('POST', '/dich', { jobId, ngonNgu: lang, cau: lo.map((x) => ({ i: x.i, giay: x.giay, toiDa: x.toiDa, amTiet: x.amTiet, gon: true, src: caus[x.i]!.src })), truoc: nguCanhTruoc(caus, lo[0]!.i, 6), tuDien, choPhepThieu: true });
+        for (const d of r.data.ds as { i: number; vi: string }[]) {
+          const x = lo.find((y) => y.i === d.i);
+          if (!x || !caus[d.i] || !d.vi) continue;
+          const sau = demAmTiet(d.vi);
+          if (sau < x.coAmTiet) { caus[d.i]!.vi = d.vi; cu[d.i] = d.vi; ghi.push({ i: d.i, coAmTiet: x.coAmTiet, amTiet: x.amTiet, sauAmTiet: sau }); }
+        }
+      } catch (e) {
+        if (e instanceof Huy) throw e;
+        log(`   dịch gọn lỗi (${String((e as Error).message).slice(0, 120)}) — giữ bản dịch cũ`);
+      }
+    }
+    writeFileSync(f, JSON.stringify(cu));
+  }
+  writeFileSync(fGon, JSON.stringify(ghi));
 }
 
 // ── 4. đọc + nghe lại + đọc lại câu hỏng ──
@@ -800,7 +842,7 @@ async function buocDoc(LAM: string, R: string, remotePy: string, id8: string, ca
     await baoTienDo('lam', vong === 0 ? `Giọng bạn đang đọc ${mau.length} mẩu` : `Đọc lại ${can.length} mẩu chưa đạt (lượt ${vong + 1})`, 50 + vong * 8);
     const ten = `lt-${id8}-v${vong}`;
     const viecTam = path.join(LAM, `viec-v${vong}.json`);
-    writeFileSync(viecTam, JSON.stringify({ ref: ref.file, refText: ref.text, nfe: 64, toc: 0.95, ckpt, nhip: 1, cau: can.map((m) => ({ id: `${m.id}-s${seed}`, doc: m.doc, seed })) }));
+    writeFileSync(viecTam, JSON.stringify({ ref: ref.file, refText: ref.text, nfe: 64, toc: TOC_DOC, ckpt, nhip: 1, cau: can.map((m) => ({ id: `${m.id}-s${seed}`, doc: m.doc, seed })) }));
     const fNghe = await voiGpu(gj, `đọc lượt ${vong + 1}`, (c) => docLuotSongSong(gj, c, vong, viecTam, AM, LAM), async () => {
       await dayLen(viecTam, `${MAY.vbg}/viec-${ten}.json`);
       await gpu(`bash -c ${q(`rm -rf lo-${ten} && ${MAY.pyF5} doc.py viec-${ten}.json lo-${ten} >/dev/null 2>&1`)}`);
@@ -862,7 +904,8 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
   const fps = await fpsCua(vao);
   const kh = lapKeHoach(caus, pcmCau.map((p) => (p ? p.length / SR : 0)), tongDai, job.nhip, fps);
   const T = banDo(kh.cuaSo, tongDai);
-  log(`   ${kh.dat.length} câu · ${kh.soDocNhanh} câu đọc nhanh · ${kh.cuaSo.length} chỗ kéo dài hình (+${kh.giayKeoDai.toFixed(1)} s) · ${kh.soTre} câu trễ`);
+  const demCl = (x: string) => kh.dat.filter((d) => d.chienLuoc?.includes(x as never)).length;
+  log(`   ${kh.dat.length} câu · vừa ${demCl('vua')} · lấn chỗ trống ${demCl('lan')} · giãn hình ${demCl('gian-hinh')} · rút nghỉ ${demCl('nghi-san')} · tăng tốc ${kh.soDocNhanh} · giữ khung ${demCl('giu-khung')} · kéo dài hình +${kh.giayKeoDai.toFixed(1)} s · ${kh.soTre} câu trễ`);
 
   // Dải giọng Việt theo thời gian RA
   const track = new Int16Array(Math.ceil((T + 2) * SR));
@@ -992,7 +1035,7 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
     return {
       i: c.i, a: c.a, b: c.b, src: c.src, vi: c.vi, manh: ms.length, diem: +diem.toFixed(3), soLanDoc: lan, docLai: lan > ms.length,
       duoiNguong: ms.some((m) => !datChuan(doc.tot[m.id])), ...(khaNghi.length ? { khaNghi } : {}),
-      ...(d ? { batDau: +d.batDau.toFixed(3), tempo: +d.tempo.toFixed(3) } : {}),
+      ...(d ? { batDau: +d.batDau.toFixed(3), tempo: +d.tempo.toFixed(3), ketThuc: +(d.batDau + d.giay).toFixed(3), ...(d.nghi !== undefined ? { nghiSau: +d.nghi.toFixed(2), tre: +(d.tre ?? 0).toFixed(2), chienLuoc: d.chienLuoc } : {}) } : {}),
       ...(ms.some((m) => !datChuan(doc.tot[m.id])) ? { ngheLai: ms.map((m) => doc.tot[m.id]?.nghe ?? '') } : {}),
     };
   });
@@ -1005,7 +1048,7 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
     nguon: job.url ? 'url' : 'tep', link: job.url, tenVideo: ten, ngonNgu: lang,
     thoiLuongGoc: +tongDai.toFixed(3), thoiLuong: +T.toFixed(3), soCau: caus.length, soMauDoc: doc.mau.length,
     nhip: job.nhip, nhacNen: { loai: nhac.loai, ...(nhac.ten ? { ten: nhac.ten } : {}), ...(nhac.id ? { id: nhac.id } : {}), amLuong: nhac.amLuong },
-    giongGoc: job.goc, ...(gocKhiNoi !== null ? { giongGocKhiNoi: +gocKhiNoi.toFixed(4) } : {}), banRa: job.banRa ?? 'ca-hai', soCauDocNhanh: kh.soDocNhanh, soCauTre: kh.soTre, soChoKeoDai: kh.cuaSo.length, giayKeoDai: +kh.giayKeoDai.toFixed(2),
+    giongGoc: job.goc, ...(gocKhiNoi !== null ? { giongGocKhiNoi: +gocKhiNoi.toFixed(4) } : {}), banRa: job.banRa ?? 'ca-hai', soCauDocNhanh: kh.soDocNhanh, nhipDo: doNhip(kh.dat.map((d) => ({ a: d.batDau, b: d.batDau + d.giay, vi: caus[d.i]!.vi ?? '', tempo: d.tempo }))), chienLuoc: Object.fromEntries((['vua', 'lan', 'gian-hinh', 'nghi-san', 'tang-toc', 'giu-khung'] as const).map((x) => [x, kh.dat.filter((d) => d.chienLuoc?.includes(x)).length])), soCauTre: kh.soTre, soChoKeoDai: kh.cuaSo.length, giayKeoDai: +kh.giayKeoDai.toFixed(2),
     soCauDocLai: soDocLai, soCauDuoiNguong: soDuoi, nguongDiem: 0.85, tomTat, cau: cauTT,
   };
   const fTT = path.join(RA, 'thong-tin.json');

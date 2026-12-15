@@ -7,7 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { demLoIm, docMono, mucDb } from './doAm.ts';
-import { soCatGiuaCau } from './thuatToan.ts';
+import { doNhip, soCatGiuaCau } from './thuatToan.ts';
 
 const D = path.resolve(process.argv[2]!);
 const ds = readdirSync(D);
@@ -52,5 +52,13 @@ if (fGoc) {
     duoiTiengViet: +(nangLuong(vi, noi) - nangLuong(dd, noi)).toFixed(1),
     mucOKhoangNghi: nghi.length ? +nangLuong(dd, nghi).toFixed(1) : null, soKhoangNghi: nghi.length,
   };
+}
+// Nhịp: nghỉ ở ranh giới câu (cuối giọng câu trước → đầu giọng câu sau, theo mốc .vi.srt = mốc PCM), tốc độ âm tiết/giây, số câu tăng tốc.
+{
+  const cc = (tt.cau as Array<{ vi: string; batDau?: number; tempo?: number; chienLuoc?: string[] }>).filter((c) => c.vi && c.batDau !== undefined);
+  const cau = cc.slice(0, srt.length).map((c, k) => ({ a: srt[k]![0], b: srt[k]![1], vi: c.vi, tempo: c.tempo }));
+  const dem: Record<string, number> = {};
+  for (const c of cc) for (const x of c.chienLuoc ?? []) dem[x] = (dem[x] ?? 0) + 1;
+  Object.assign(kq, { nhip: doNhip(cau), ...(Object.keys(dem).length ? { chienLuoc: dem } : {}) });
 }
 console.log(JSON.stringify(kq, null, 1));

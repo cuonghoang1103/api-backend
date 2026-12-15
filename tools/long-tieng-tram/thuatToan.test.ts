@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   banDo, chiaDoan, chuoiAtempo, demPhanXa, duongBaoGoc, heSoGocKhiNoi, keHoachKeoAm, locGiongGoc, noiCheoDau, soCatGiuaCau, TRAN_CAU, chuan, datChuan, demTu, diemKhop, doDaiKhaNghi, dongSrt, gopCau, kheCau, lapKeHoach, lcsTiLe, mocSrt,
-  NGHI_CAU, NGHI_PHAY, tachCauViet, tachDoanDai, tenKetQua, totHon, banCanDung, chiaLoDich, nguCanhTruoc, mauTuDien, dungLuongCan, type Cau, type Tu,
+  NGHI_CAU, NGHI_PHAY, NHIP, nghiSauCau, doNhip, nganSachDich, canDichGon, demAmTiet, tachCauViet, tachDoanDai, tenKetQua, totHon, banCanDung, chiaLoDich, nguCanhTruoc, mauTuDien, dungLuongCan, type Cau, type Tu,
 } from './thuatToan.ts';
 
 test('tachDoanDai: đoạn 23,5 s có mốc từ ⇒ các mẩu ≤ 8 s, cắt ở dấu câu, không mất chữ (lỗi lượt chạy thử 18/11)', () => {
@@ -188,28 +188,83 @@ test('kế hoạch tang-toc = bản mẫu: nhanh tới 1,3×, video giữ nguyê
   assert.equal(k.soDocNhanh, 1);
 });
 
-test('kế hoạch cho-giong: nhanh tối đa 1,08×, còn thiếu ⇒ kéo dài hình đúng chỗ, câu sau vẫn khớp hình', () => {
+test('kế hoạch cho-giong: nghỉ theo ngữ pháp; thiếu chỗ ⇒ lấn → giãn hình ≤ 8 % → tăng tốc ≤ 1,12× → giữ khung; ghi chiến lược', () => {
   const k = lapKeHoach(caus, [2, 5, 1], 10, 'cho-giong', 25);
-  assert.ok(k.dat.every((d) => d.tempo <= 1.08 + 1e-9));
-  assert.equal(k.cuaSo.length, 1);
-  const w = k.cuaSo[0]!;
-  assert.equal(w.a, 4);
-  assert.equal(w.b, 7);
-  assert.ok(w.f <= 2);
-  // câu 2 bắt đầu ĐÚNG lúc hình của nó bắt đầu (sau phần kéo dài) và sau khi câu 1 đọc xong
-  const c1 = k.dat[1]!, c2 = k.dat[2]!;
-  assert.ok(c2.batDau >= c1.batDau + c1.giay + 0.1);
-  assert.ok(Math.abs(c2.batDau - banDo(k.cuaSo, 7)) < 1e-9);
+  assert.ok(k.dat.every((d) => d.tempo <= NHIP.tocGiong + 1e-9));
+  assert.ok(k.cuaSo.every((w) => w.f <= NHIP.gianHinh + 1e-9));
+  // không câu nào đè câu trước, và cách nhau ≥ khoảng nghỉ đã định
+  for (let x = 1; x < k.dat.length; x++) { const p = k.dat[x - 1]!, c = k.dat[x]!; assert.ok(c.batDau >= p.batDau + p.giay + p.nghi! - 1e-9); }
+  // câu 1 (5 s trong khe 3 s) phải dùng nhiều biện pháp theo ĐÚNG thứ tự, tăng tốc không đứng trước giãn hình
+  const cl = k.dat[1]!.chienLuoc!;
+  const thuTu = ['lan', 'gian-hinh', 'nghi-san', 'tang-toc', 'giu-khung'];
+  assert.deepEqual(cl, thuTu.filter((x) => cl.includes(x as never)));
+  assert.ok(cl.includes('gian-hinh') && cl.includes('tang-toc'));
   // độ dài ra của cửa sổ là bội số khung hình (ghép đoạn không trôi)
-  const raCua = (w.b - w.a) * w.f + w.g;
-  assert.ok(Math.abs(raCua * 25 - Math.round(raCua * 25)) < 1e-6);
-  assert.ok(Math.abs(k.giayKeoDai - (raCua - 3)) < 1e-9);
-  assert.ok(Math.abs(k.tongRa - (10 + k.giayKeoDai)) < 1e-9);
-  assert.equal(k.soTre, 0);
-  // câu quá dài so với khe ngắn ⇒ chậm tối đa 2× rồi giữ khung
-  const k2 = lapKeHoach([{ i: 0, a: 0, b: 1, src: 'x' }, { i: 1, a: 1, b: 2, src: 'y' }], [6, 0.5], 3, 'cho-giong', 25);
-  assert.equal(k2.cuaSo[0]!.f, 2);
-  assert.ok(k2.cuaSo[0]!.g > 3);
+  for (const w of k.cuaSo) { const ra = (w.b - w.a) * w.f + w.g; assert.ok(Math.abs(ra * 25 - Math.round(ra * 25)) < 1e-6); }
+  assert.ok(Math.abs(k.tongRa - (10 + k.giayKeoDai)) < 0.31);
+  // câu vừa khe ⇒ 'vua', không tăng tốc, đúng mốc hình
+  const v = lapKeHoach([{ i: 0, a: 0, b: 2, src: 'x', vi: 'Xin chào.' }, { i: 1, a: 3, b: 5, src: 'y', vi: 'Tạm biệt.' }], [1.5, 1.5], 6, 'cho-giong', 25);
+  assert.deepEqual(v.dat.map((d) => d.chienLuoc), [['vua'], ['vua']]);
+  assert.equal(v.cuaSo.length, 0);
+  assert.equal(v.soDocNhanh, 0);
+});
+
+test('nhịp: cuối câu nghỉ 300–450 ms, phẩy 120–220 ms, chuyển ý ~600 ms — tính từ cuối giọng, không theo mốc gốc', () => {
+  assert.ok(NHIP.hetCau >= 0.3 && NHIP.hetCau <= 0.45);
+  assert.ok(NHIP.phay >= 0.12 && NHIP.phay <= 0.22);
+  assert.equal(nghiSauCau('Đây là một câu trọn.'), NHIP.hetCau);
+  assert.equal(nghiSauCau('Bạn có biết không?”'), NHIP.hetCau);
+  assert.equal(nghiSauCau('vế đầu của câu,'), NHIP.phay);
+  assert.equal(nghiSauCau('câu bị tách không dấu'), NHIP.phay);
+  assert.equal(nghiSauCau('Hết một ý.', 1.5), NHIP.chuyenY);
+  // Ba câu NỐI SÁT nhau ở nguồn (người gốc nói liền) và câu Việt dài vừa khít khe: bản cũ để cách 0,12 s; nay ≥ 0,38 s.
+  const cs = [0, 1, 2].map((i) => ({ i, a: i * 3, b: i * 3 + 3, src: 'A sentence.', vi: 'Một câu tiếng Việt dài vừa khít khe.' }));
+  const k = lapKeHoach(cs, [2.8, 2.8, 2.8], 9, 'cho-giong', 30);
+  const cau = k.dat.map((d, x) => ({ a: d.batDau, b: d.batDau + d.giay, vi: cs[x]!.vi, tempo: d.tempo }));
+  const n = doNhip(cau);
+  assert.equal(n.soRanhCau, 2);
+  assert.equal(n.ranhCauNghiDuoi200, 0);
+  assert.ok(n.nghiCauTrungVi >= 0.3);
+  assert.equal(n.soTangToc, 0, 'thiếu 0,18 s mỗi câu ⇒ giãn hình (≤ 8 %) là đủ, không tăng tốc giọng');
+  assert.ok(k.dat.slice(0, 2).every((d) => d.chienLuoc!.includes('gian-hinh')));
+});
+
+test('nhịp: câu ngắn mượn chỗ trống của câu kế (lấn) thay vì giãn hình hay tăng tốc', () => {
+  const cs = [{ i: 0, a: 0, b: 2, src: 'A.', vi: 'Câu một hơi dài.' }, { i: 1, a: 2, b: 6, src: 'B.', vi: 'Câu hai ngắn.' }];
+  const k = lapKeHoach(cs, [2.2, 1.5], 6, 'cho-giong', 30);
+  assert.deepEqual(k.dat[0]!.chienLuoc, ['lan']);
+  assert.equal(k.cuaSo.length, 0);
+  assert.equal(k.soDocNhanh, 0);
+  assert.ok(k.dat[1]!.tre! > 0.5 && k.dat[1]!.tre! <= NHIP.treToiDa);
+});
+
+test('dịch gọn: ngân sách = khe trừ phần nghỉ; chỉ câu dự đoán vượt > 8 % mới xin dịch lại', () => {
+  const ns = nganSachDich(5, 0.38, 3.2);
+  assert.equal(ns.amTiet, Math.floor(4.62 * 3.2));
+  assert.equal(ns.toiDa, Math.round(ns.amTiet * 4.4));
+  assert.equal(demAmTiet('Docker là một công cụ, chạy 100 container.'), 10);
+  const cs = [
+    { i: 0, a: 0, b: 3, src: 'x.', vi: 'Một câu rất ngắn.' },
+    { i: 1, a: 3, b: 6, src: 'y.', vi: 'Câu này thì dài hơn hẳn so với khe ba giây của nó nên chắc chắn đọc không kịp đâu.' },
+  ];
+  const can = canDichGon(cs, 6, 3.2);
+  assert.deepEqual(can.map((x) => x.i), [1]);
+  assert.ok(can[0]!.amTiet < can[0]!.coAmTiet);
+});
+
+test('đo nhịp: đếm ranh giới câu nghỉ < 200 ms, phân bố âm tiết/giây, số câu tăng tốc', () => {
+  const n = doNhip([
+    { a: 0, b: 2, vi: 'Một hai ba bốn năm sáu.', tempo: 1 },          // 3 âm tiết/s
+    { a: 2.1, b: 4.1, vi: 'Một hai ba bốn năm sáu,', tempo: 1.08 },   // nghỉ trước 0,1 s (sau câu trọn) ⇒ đếm
+    { a: 4.15, b: 6.15, vi: 'Một hai ba bốn năm sáu bảy tám chín mười mười một mười hai.', tempo: 1 }, // sau dấu phẩy ⇒ không tính là ranh câu
+    { a: 6.6, b: 8.6, vi: 'Một hai ba bốn năm sáu.' },
+  ]);
+  assert.equal(n.soRanhCau, 2);
+  assert.equal(n.ranhCauNghiDuoi200, 1);
+  assert.equal(n.soTangToc, 1);
+  assert.equal(n.tempoLonNhat, 1.08);
+  assert.equal(n.amTietGiay.tong, 4);
+  assert.equal(n.amTietGiay.trongDai, 3);
 });
 
 test('banDo + chiaDoan: đoạn liền nhau phủ kín, ánh xạ tăng dần', () => {

@@ -123,8 +123,87 @@ export const KY_TU_MOI_GIAY = 13;
 
 export interface Manh { t: string; nghi: number }
 /** Lặng ghép giữa hai mẩu — "nhịp C" của video bài giảng (lam-giong.mts): sau . ? ! : ; ⇒ 0,4 s, sau dấu phẩy ⇒ 0,18 s. */
-export const NGHI_CAU = 0.4, NGHI_PHAY = 0.18, NGHI_KHAC = 0.12;
-const nghiSau = (s: string) => (/[.?!:;…]["'”’)\]]*$/u.test(s.trim()) ? NGHI_CAU : /,["'”’)\]]*$/u.test(s.trim()) ? NGHI_PHAY : NGHI_KHAC);
+export const NGHI_CAU = 0.38, NGHI_CHAM_PHAY = 0.2, NGHI_PHAY = 0.18, NGHI_KHAC = 0.12;
+const DONG = `["'”’)\\]]*$`;
+const RE_HET = new RegExp(`[.?!…]${DONG}`, 'u'), RE_CP = new RegExp(`[;:]${DONG}`, 'u'), RE_PHAY = new RegExp(`[,—–-]${DONG}`, 'u');
+/** Nghỉ theo dấu câu tiếng Việt: hết câu 0,38 s · chấm phẩy / hai chấm 0,2 s · phẩy 0,18 s (15/12/2026: trước đó `; :` nghỉ như hết câu). */
+const nghiSau = (s: string) => (RE_HET.test(s.trim()) ? NGHI_CAU : RE_CP.test(s.trim()) ? NGHI_CHAM_PHAY : RE_PHAY.test(s.trim()) ? NGHI_PHAY : NGHI_KHAC);
+
+// ─── Nhịp nghỉ GIỮA các câu theo ngữ pháp tiếng Việt (15/12/2026) ──────────
+/**
+ * Trước 15/12 hai câu liền nhau chỉ cách 0,12–0,15 s bất kể dấu câu (đo bản Docker 14/12: 4/4 chỗ hết câu nghỉ < 200 ms, 18/24 câu bị
+ * đọc nhanh) ⇒ nghe "nói liền một hơi theo nhịp video gốc". Nay nghỉ tính từ CUỐI giọng câu trước tới ĐẦU giọng câu sau:
+ */
+export const NHIP = {
+  /** Sau câu trọn (. ? ! …). */ hetCau: 0.38,
+  /** Câu bị ngắt ở dấu phẩy / chấm phẩy / không dấu (câu quá dài phải tách). */ phay: 0.2,
+  /** Sàn của khoảng nghỉ khi thiếu chỗ: hết câu 0,3 s · phẩy 0,14 s. */ nghiSan: 0.3, phaySan: 0.14,
+  /** Chuyển đoạn / chuyển ý: người nói gốc ngừng ≥ `kheChuyenY` giây sau câu trọn. */ chuyenY: 0.6, kheChuyenY: 1.2,
+  /** Câu được phép bắt đầu trễ tối đa bao nhiêu giây so với hình của nó khi "lấn" sang chỗ trống phía sau. */ treToiDa: 0.8,
+  /** Chiếu chậm hình tối đa 8 %. */ gianHinh: 1.08,
+  /** Tăng tốc giọng — biện pháp CUỐI, tối đa 1,12×. */ tocGiong: 1.12,
+  /** Dải tốc độ đọc đều mong muốn (âm tiết / giây). */ amTietThap: 4.5, amTietCao: 5.5,
+} as const;
+
+/** Khoảng nghỉ sau một câu Việt; `kheGocSau` = người nói gốc ngừng bao lâu sau câu này (giây nguồn). */
+export function nghiSauCau(vi: string, kheGocSau = 0): number {
+  if (!RE_HET.test(vi.trim())) return NHIP.phay;
+  return kheGocSau >= NHIP.kheChuyenY ? NHIP.chuyenY : NHIP.hetCau;
+}
+
+/** Số âm tiết tiếng Việt ≈ số tiếng cách nhau bởi dấu cách (số viết bằng chữ số tính theo từng chữ số). */
+export const demAmTiet = (s: string) => chuan(s).split(' ').filter(Boolean).reduce((n, w) => n + (/^\d+$/.test(w) ? Math.min(6, w.length) : 1), 0);
+
+/** Tốc độ đọc trung vị của giọng (âm tiết / giây, kể cả nghỉ trong câu) — đo bản 14/12: cuong8 ở `toc 0.95` ≈ 3,1–3,3. */
+export const AM_TIET_GIAY_GIONG = 3.2;
+/** Ký tự trung bình cho một âm tiết Việt kể cả dấu cách. */
+export const KY_TU_MOI_AM_TIET = 4.4;
+
+/**
+ * Ngân sách cho bản dịch của một câu: khe hình (giây) TRỪ khoảng nghỉ sau câu, đổi ra âm tiết theo tốc độ đọc của giọng.
+ * `gon` < 1 = lượt dịch lại "gọn hơn" (siết thêm).
+ */
+export function nganSachDich(khe: number, nghi: number, tocGiong = AM_TIET_GIAY_GIONG, gon = 1): { giay: number; amTiet: number; toiDa: number } {
+  const giay = Math.max(0.6, khe - nghi);
+  const amTiet = Math.max(2, Math.floor(giay * tocGiong * gon));
+  return { giay: +giay.toFixed(1), amTiet, toiDa: Math.round(amTiet * KY_TU_MOI_AM_TIET) };
+}
+
+/**
+ * (a) của thứ tự xử lý: câu Việt nào DỰ ĐOÁN đọc không vừa khe (kể cả phần nghỉ) ⇒ xin dịch lại gọn hơn, TRƯỚC khi đọc.
+ * Trả danh sách { i, amTiet (trần mới), toiDa }. Chỉ gọi những câu vượt > `nguong` (mặc định 8 %).
+ */
+export function canDichGon(caus: ReadonlyArray<Cau & { vi?: string }>, tongDai: number, tocGiong = AM_TIET_GIAY_GIONG, nguong = 1.08): Array<{ i: number; coAmTiet: number; amTiet: number; toiDa: number; giay: number }> {
+  const ra: Array<{ i: number; coAmTiet: number; amTiet: number; toiDa: number; giay: number }> = [];
+  caus.forEach((c, k) => {
+    if (!c.vi) return;
+    const sau = caus[k + 1]?.a ?? tongDai;
+    const ns = nganSachDich(sau - c.a, nghiSauCau(c.vi, sau - c.b), tocGiong);
+    const co = demAmTiet(c.vi);
+    if (co > ns.amTiet * nguong) ra.push({ i: c.i, coAmTiet: co, amTiet: ns.amTiet, toiDa: ns.toiDa, giay: ns.giay });
+  });
+  return ra;
+}
+
+export interface SoDoNhip { soRanhCau: number; ranhCauNghiDuoi200: number; nghiCauTrungVi: number; amTietGiay: { p10: number; p50: number; p90: number; trongDai: number; tong: number }; soTangToc: number; tempoLonNhat: number }
+/**
+ * Đo nhịp một bản lồng: `cau[k]` = { a, b (mốc giọng trong bản ra), vi, tempo? }. Ranh giới câu = sau câu kết bằng . ? ! …
+ * Tốc độ đọc = âm tiết / (b − a) (kể cả nghỉ trong câu). `trongDai` = số câu có tốc độ trong ±15 % quanh trung vị (đều hay không).
+ */
+export function doNhip(cau: ReadonlyArray<{ a: number; b: number; vi: string; tempo?: number }>): SoDoNhip {
+  const nghi: number[] = [];
+  for (let k = 0; k + 1 < cau.length; k++) if (RE_HET.test(cau[k]!.vi.trim())) nghi.push(cau[k + 1]!.a - cau[k]!.b);
+  const toc = cau.filter((c) => c.b - c.a > 0.3 && demAmTiet(c.vi) >= 4).map((c) => demAmTiet(c.vi) / (c.b - c.a)).sort((x, y) => x - y);
+  const q = (x: number[], p: number) => (x.length ? x[Math.min(x.length - 1, Math.floor(x.length * p))]! : 0);
+  const sx = [...nghi].sort((x, y) => x - y);
+  const p50 = q(toc, 0.5);
+  const r2 = (x: number) => +x.toFixed(2);
+  return {
+    soRanhCau: nghi.length, ranhCauNghiDuoi200: nghi.filter((x) => x < 0.2 - 1e-3).length, nghiCauTrungVi: r2(q(sx, 0.5)),
+    amTietGiay: { p10: r2(q(toc, 0.1)), p50: r2(p50), p90: r2(q(toc, 0.9)), trongDai: toc.filter((x) => Math.abs(x - p50) <= p50 * 0.15).length, tong: toc.length },
+    soTangToc: cau.filter((c) => (c.tempo ?? 1) > 1.0005).length, tempoLonNhat: r2(Math.max(1, ...cau.map((c) => c.tempo ?? 1))),
+  };
+}
 
 function donMau(manh: string[], tran: number): string[] {
   const ra: string[] = [];
@@ -222,7 +301,9 @@ export const datChuan = (b: BanDoc | undefined) => !!b && !b.khaNghi && b.diem >
 
 /** Đoạn nguồn [a,b) chiếu chậm f lần (≤ 2) rồi giữ khung cuối g giây. */
 export interface CuaSo { a: number; b: number; f: number; g: number }
-export interface DatCau { i: number; batDau: number; tempo: number; giay: number }
+export type ChienLuoc = 'vua' | 'lan' | 'gian-hinh' | 'nghi-san' | 'tang-toc' | 'giu-khung';
+/** `nghi` = nghỉ sau câu (tới đầu giọng câu sau, tối thiểu); `tre` = bắt đầu trễ so với hình của câu; `chienLuoc` = đã làm gì cho vừa. */
+export interface DatCau { i: number; batDau: number; tempo: number; giay: number; nghi?: number; tre?: number; chienLuoc?: ChienLuoc[] }
 export interface KeHoach { dat: DatCau[]; cuaSo: CuaSo[]; tongRa: number; soDocNhanh: number; soTre: number; giayKeoDai: number }
 
 /** Thời điểm nguồn t ⇒ thời điểm trong video ra (sau khi kéo dài các cửa sổ). */
@@ -240,10 +321,11 @@ const lamTronKhung = (t: number, fps: number) => Math.round(t * fps) / fps;
 /**
  * Đặt từng câu Việt (độ dài `giay[i]` đã đọc) lên dòng thời gian.
  *  - `tang-toc` (bản mẫu): đọc nhanh tới 1,3× cho vừa khe; dài nữa thì trễ dồn sang câu sau. Video giữ nguyên.
- *  - `cho-giong`: chỉ nhanh tới 1,08×; còn thiếu thì KÉO DÀI đoạn hình của câu đó (cửa sổ [đầu câu, đầu câu sau)) — chiếu chậm tới 2×,
- *    quá nữa giữ khung cuối. Mốc cửa sổ làm tròn theo khung hình (fps) để ghép từng đoạn không trôi.
+ *  - `cho-giong`: nghỉ sau mỗi câu theo NGỮ PHÁP (`nghiSauCau`), tính từ cuối giọng câu trước; thiếu chỗ thì KHÔNG nén lời trước:
+ *    lấn chỗ trống của câu kế (trễ ≤ 0,8 s) → chiếu chậm hình ≤ 8 % → rút nghỉ về sàn 0,3 s → tăng tốc giọng ≤ 1,12× → giữ khung cuối. Ghi `chienLuoc` từng câu.
+ *    Mốc cửa sổ làm tròn theo khung hình (fps) để ghép từng đoạn không trôi.
  */
-export function lapKeHoach(caus: Cau[], giay: number[], tongDai: number, nhip: 'cho-giong' | 'tang-toc', fps = 30): KeHoach {
+export function lapKeHoach(caus: Array<Cau & { vi?: string }>, giay: number[], tongDai: number, nhip: 'cho-giong' | 'tang-toc', fps = 30): KeHoach {
   const cuaSo: CuaSo[] = [];
   const dat: DatCau[] = [];
   let con = 0, soDocNhanh = 0, soTre = 0;
@@ -262,24 +344,58 @@ export function lapKeHoach(caus: Cau[], giay: number[], tongDai: number, nhip: '
       con = bd + d / tempo + 0.12;
       continue;
     }
+    // ── cho-giong (15/12/2026): nghỉ theo ngữ pháp; thiếu chỗ ⇒ lấn chỗ trống → giãn hình ≤ 8 % → tăng tốc ≤ 1,12× → giữ khung.
     const sau = caus[i + 1]?.a ?? tongDai;
-    const batDau = Math.max(banDo(cuaSo, c.a), con);
-    const choRa = banDo(cuaSo, sau) - batDau - 0.15;
-    const tempo = choRa > 0 && d > choRa ? Math.min(TRAN, d / choRa) : 1;
-    if (tempo > 1) soDocNhanh++;
-    const dd = d / tempo;
-    const can = batDau + dd + 0.15 - banDo(cuaSo, sau);
-    if (can > 0.04) {
-      const a = lamTronKhung(c.a, fps);
-      const b = Math.max(lamTronKhung(sau, fps), a + 1 / fps);
-      const L = b - a;
-      const ra = Math.ceil((L + can) * fps) / fps;
-      const f = Math.min(2, ra / L);
-      cuaSo.push({ a, b, f, g: Math.max(0, ra - L * f) });
+    let nghi = i === caus.length - 1 ? 0.3 : nghiSauCau(c.vi ?? c.src, sau - c.b);
+    const moc = banDo(cuaSo, c.a);
+    const batDau = Math.max(moc, con);
+    const tre = batDau - moc;
+    let thieu = batDau + d + nghi - banDo(cuaSo, sau);
+    const cl: ChienLuoc[] = [];
+    let tempo = 1;
+    if (thieu > 0.02) {
+      // (b) lấn sang chỗ trống của (tối đa 3) câu kế: câu kế bắt đầu trễ nhưng vẫn vừa khe của nó.
+      let du = 0;
+      for (let j = i + 1; j <= i + 3 && j < caus.length; j++) {
+        const dj = giay[j] ?? 0;
+        const sj = caus[j + 1]?.a ?? tongDai;
+        du += Math.max(0, sj - caus[j]!.a - dj - (dj > 0 ? nghiSauCau(caus[j]!.vi ?? caus[j]!.src, sj - caus[j]!.b) : 0));
+      }
+      const lan = Math.min(thieu, du, NHIP.treToiDa);
+      if (lan > 0.02) { cl.push('lan'); thieu -= lan; }
     }
-    if (batDau > banDo(cuaSo, c.a) + 0.05) soTre++;
-    dat.push({ i: c.i, batDau, tempo, giay: dd });
-    con = batDau + dd + 0.12;
+    let them = 0, giu = 0;
+    const a = lamTronKhung(c.a, fps);
+    const b = Math.max(lamTronKhung(sau, fps), a + 1 / fps);
+    const L = b - a;
+    if (thieu > 0.02) {
+      // (c) chiếu chậm hình của câu, tối đa 8 %
+      them = Math.floor(Math.min(thieu + 1 / fps, L * (NHIP.gianHinh - 1)) * fps) / fps;
+      if (them >= 1 / fps - 1e-9) { cl.push('gian-hinh'); thieu -= them; } else them = 0;
+    }
+    if (thieu > 0.02 && nghi > NHIP.nghiSan) {
+      // (c') rút khoảng nghỉ về mức sàn (vẫn trong dải 300–450 ms / 120–220 ms) trước khi đụng tới tốc độ giọng
+      const san = nghi >= NHIP.hetCau ? NHIP.nghiSan : Math.min(nghi, NHIP.phaySan);
+      const rut = Math.min(thieu, nghi - san);
+      if (rut > 0.01) { nghi -= rut; thieu -= rut; cl.push('nghi-san'); }
+    }
+    if (thieu > 0.02) {
+      // (d) tăng tốc giọng, tối đa 1,12×
+      tempo = Math.min(NHIP.tocGiong, d / Math.max(0.2, d - thieu));
+      thieu -= d - d / tempo;
+      cl.push('tang-toc'); soDocNhanh++;
+    }
+    if (thieu > 0.04) {
+      // (e) vẫn thiếu (bản dịch quá dài so với khe): giữ khung cuối — không để hai câu đè nhau.
+      giu = Math.ceil(thieu * fps) / fps;
+      cl.push('giu-khung');
+    }
+    if (them > 0 || giu > 0) cuaSo.push({ a, b, f: (L + them) / L, g: giu });
+    if (!cl.length) cl.push('vua');
+    if (tre > 0.05) soTre++;
+    const dd = d / tempo;
+    dat.push({ i: c.i, batDau, tempo, giay: dd, nghi, tre, chienLuoc: cl });
+    con = batDau + dd + nghi;
   }
   const tongRa = Math.max(banDo(cuaSo, tongDai), ...dat.map((x) => x.batDau + x.giay + 0.3));
   const giayKeoDai = cuaSo.reduce((s, w) => s + (w.b - w.a) * (w.f - 1) + w.g, 0);

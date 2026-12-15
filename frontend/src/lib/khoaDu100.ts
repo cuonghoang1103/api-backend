@@ -31,6 +31,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'postgresql': { mau: 'xanh', ngay: '30/11/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 80 module · quiz 17 chương · PE/FE/PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 15/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '15/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
+  'agile-teamwork': { mau: 'do', ngay: '15/12/2026', ghiChu: '70/70 bài giảng có video giọng mới (đề thi có giờ để sau)' },
   'api-design': { mau: 'do', ngay: '15/12/2026', ghiChu: '77/77 bài giảng có video giọng mới' },
   'authentication': { mau: 'do', ngay: '15/12/2026', ghiChu: '77/77 bài giảng có video giọng mới' },
   'cloud-aws': { mau: 'do', ngay: '15/12/2026', ghiChu: '88/88 bài giảng có video giọng mới' },
@@ -50,6 +51,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'interview-prep': { mau: 'do', ngay: '15/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'introduction-to-databases': { mau: 'do', ngay: '15/12/2026', ghiChu: '91/91 bài giảng có video giọng mới' },
   'java-web-application-development': { mau: 'do', ngay: '15/12/2026', ghiChu: '104/104 bài giảng có video giọng mới' },
+  'log-tu-a-den-z': { mau: 'do', ngay: '15/12/2026', ghiChu: '124/124 bài giảng có video giọng mới' },
   'mathematics-for-engineering': { mau: 'do', ngay: '15/12/2026', ghiChu: '33/33 bài giảng có video giọng mới' },
   'mongodb': { mau: 'do', ngay: '15/12/2026', ghiChu: '66/66 bài giảng có video giọng mới' },
   'nestjs': { mau: 'do', ngay: '15/12/2026', ghiChu: '81/81 bài giảng có video giọng mới' },

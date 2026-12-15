@@ -86,6 +86,7 @@ export default {
     'log-6-4-predicate': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-04-predicate-a825aa4b.mp4' }, defaultVideoTrack: 'VI'},
     'log-7-1-journald-luu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-1-journald-luu-76a387ca.mp4' }, defaultVideoTrack: 'VI'},
     'log-7-2-journalctl-loc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-2-journalctl-loc-399d905a.mp4' }, defaultVideoTrack: 'VI'},
+    'log-7-3-journalctl-xuat': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-3-journalctl-xuat-6b223b9a.mp4' }, defaultVideoTrack: 'VI' },
     'log-7-4-journald-cau-hinh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/07-04-journald-cau-hinh-57cd349d.mp4' }, defaultVideoTrack: 'VI'},
     'log-7-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/07-06-lab-oom-0312-d0b304e2.mp4' }, defaultVideoTrack: 'VI'},
     'log-8-2-rsyslog': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-02-rsyslog-00bd9a11.mp4' }, defaultVideoTrack: 'VI'},

@@ -2599,3 +2599,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** ghim `,format=gbrp` sau MỌI khâu (lut3d, blend độ mạnh, quầng, screen, vignette, lớp hạt, grainmerge); commit look lõi K1. Sau sửa: MAE xem trước ↔ khung xuất (không hạt) 1,77/255, p95 4,3; hạt lệch TB 0,15 vs 0,17.
 - **Ảnh hưởng:** chỉ bản dựng thử của K1 (chưa commit, chưa phát hành).
 - **Bài học:** chuỗi lọc ffmpeg nhiều nhánh phải ghim định dạng ở từng nối, không chỉ đầu chuỗi — "format=X ở đầu" không có nghĩa các khâu sau chạy ở X; kiểm bằng phép đo khung (lớp 128 hằng phải là phép đồng nhất), không bằng đọc chuỗi lọc.
+
+### 15/12/2026 — CT Lồng Tiếng (M1): "tắt phụ đề" / "phụ đề to hơn" / "chữ vàng" báo xong mà không đổi gì
+- **Triệu chứng:** bộ kiểm lệnh tự nhiên: "tắt phụ đề đi" ⇒ Trợ lý gửi lệnh 2 lần, app báo "Lệnh không làm thay đổi gì", phụ đề vẫn bật; "phụ đề to hơn chút" ⇒ 4 lần thử cỡ 60/72 đều không ăn; "thêm chữ vàng" ⇒ chữ trắng ở đáy khung.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenh.ts › apDung case 'datPhuDe'` chỉ đọc `thayDoi`, mô hình ghi phẳng `{loai:'datPhuDe', bat:false}`; `themChu` chỉ đọc thuộc tính trong `kieu` (mô hình ghi `mau:'vàng'`, `y` ở cấp đầu + tên màu); `troLyCongCu.ts › tomTatDuAn` chỉ trả `phuDe.bat` nên mô hình không biết cỡ hiện tại.
+- **Cách sửa:** datPhuDe dùng `thayDoiCua` (nhận ghi phẳng); `congCu/lenhNoi.ts › gomKieuChu` gom thuộc tính kiểu vào `kieu` + đổi tên màu sang mã; doc_du_an trả đủ `phuDe`; MO_TA themChu có ví dụ — commit 37d5ef146.
+- **Ảnh hưởng:** người dùng nhờ Trợ lý đổi phụ đề / thêm chữ màu từ trước tới nay; AI tưởng app hỏng và hỏi lại.
+- **Bài học:** lệnh nhận đối tượng `thayDoi` phải chấp nhận cả dạng ghi phẳng (mô hình hay ghi vậy); tóm tắt dự án cho AI phải có đủ trường mà người dùng hay nhờ chỉnh tương đối ("to hơn", "nhỏ lại").

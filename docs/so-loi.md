@@ -2788,6 +2788,20 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** chỉ bản K2 vài giờ chưa phát hành. Chạy lại cùng câu: 9 khúc, whip đúng 2 chỗ nối thật, một bước hoàn tác về 3 clip.
 - **Bài học:** công cụ của mình đúng chưa đủ — phải chạy lượt AI thật, vì model sẽ ghép nó với công cụ cũ theo cách mình không gọi tay; bất biến ("chỗ tách theo nhịp không phải chỗ nối") đặt ở lớp lệnh, không ở lời dặn.
 
+### 15/12/2026 — CT Lồng Tiếng (K2): velocity mức Mạnh — hình hụt 10 khung so với tiếng (lệch dần 0,33 s)
+- **Triệu chứng:** velocity mức Mạnh (0,35× ↔ 4×, 28 khúc): bản xuất 864 khung trong khi tiếng dài 874 khung; hình sớm dần so với tiếng về cuối bài. Mức Vừa chỉ hụt 2 khung nên lần đo đầu không thấy.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts` (`nhanh`, nhánh bước ngắn của chính K2): sau `setpts` khung nguồn cuối của khúc chạy chậm phải phủ ~3 khung ra nhưng luồng hết ngay tại khung đó ⇒ mỗi khúc hụt 0–2 khung, nối 28 khúc thì cộng dồn.
+- **Cách sửa:** thêm `tpad=stop_mode=clone:stop_duration=0.5` sau `setpts` (phần thừa bị `trim=duration` của clip cắt đúng độ dài). Commit K2 (đợt 3).
+- **Ảnh hưởng:** chỉ bản K2 vài giờ chưa phát hành. Đo lại mức Mạnh: 873/874 khung.
+- **Bài học:** sửa xong một lỗi độ dài thì đo lại ở CẤU HÌNH NẶNG NHẤT (tốc độ chậm nhất, nhiều khúc nhất), không chỉ cấu hình vừa làm lộ lỗi; so số khung hình với số khung tiếng là phép kiểm rẻ nhất cho lệch tiếng.
+
+### 15/12/2026 — Quy trình (K2): commit ef57ff9f2 kéo theo hunk của agent MAU trong xemHieuUng.ts
+- **Triệu chứng:** từ ef57ff9f2 tới 0d146ca08, HEAD mất màu toàn bài ở xem trước (CSS màu trong `cssXemTruoc` bị gỡ khi phần LUT WebGL thay nó chưa vào HEAD).
+- **Nguyên nhân:** K2 `git add` nguyên tệp `apps/ct-long-tieng/src/renderer/dung/xemHieuUng.ts` vì lúc bắt đầu tệp sạch; trong lúc K2 làm, MAU sửa cùng tệp. Trước commit K2 chỉ xem `--cached --name-only` và `--stat`, không đọc nội dung diff.
+- **Cách sửa:** MAU commit phần còn lại (0d146ca08) nên HEAD đủ lại; K2 từ đó chỉ stage bằng cặp (cũ → mới) áp lên HEAD (`stage_mine.py`) cho mọi tệp không do mình tạo.
+- **Ảnh hưởng:** vài chục phút HEAD thiếu màu xem trước; chưa bản nào phát hành từ khoảng đó.
+- **Bài học:** "tệp sạch lúc mình bắt đầu" không có nghĩa "tệp chỉ có sửa đổi của mình lúc commit" — tệp nào không do mình TẠO thì stage theo cặp, và đọc `git diff --cached` cả nội dung.
+
 ### 15/12/2026 — CT Lồng Tiếng (CHEO): đổi dự án khi còn việc dở — sửa đổi mất, công cụ báo xong mà không áp, xuất nhầm dự án
 - **Triệu chứng:** (tái hiện trên app dev, mục thử CHEO A/B) sửa A rồi đổi sang B trong < 0,7 s ⇒ A không được lưu; `cat_khoang_lang` trên A, đổi sang B giữa chừng ⇒ trả "Đã cắt 4 chỗ" mà A lẫn B nguyên; `mo_xuat` (WAV) của A, đổi sang B ⇒ tệp `noi [âm thanh].wav` xuất ra trong thư mục B. Sự cố K2/K5 (hai dự án đè chéo) khớp với hai agent cùng lái MỘT app qua CDP: mọi lời gọi MCP đi vào dự án ĐANG mở, không gắn mục.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/TrinhDung.tsx` (remount theo `key={mucDung}`): cleanup tự lưu chỉ `clearTimeout` (bỏ sửa đổi chưa lưu); công cụ giữ ngữ cảnh `n` của trình dựng đã đóng nên `thucHien` áp vào lịch sử chết; sự kiện `ctlt-mo-xuat` (`troLyCongCu.ts › mo_xuat`, `congCu/g1.ts › hook_ab`) phát cho cả cửa sổ nên trình dựng mở sau nhận; lượt Trợ lý trong app (`TroLyAi.tsx`) không gắn mục nên lời gọi sau khi đổi dự án sửa dự án mới. Main `trinhDung.ts › luuDuAn` ghi chung một `<đích>.tam` ⇒ hai lần lưu chồng nhau ENOENT.

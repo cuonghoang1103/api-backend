@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 16/12/2026 — CT Lồng Tiếng (L4): CuongMini nhận lời dặn HUONG_DAN bị CẮT CỤT ~4.500 ký tự cuối
+- **Triệu chứng:** Trợ lý chạy bằng CuongMini (máy không có Claude Code) không biết các luật cuối danh sách — mặt nạ / roto, model AI trên máy, hình ảnh AI, "kết thúc bằng một câu tóm tắt" — dù đường `claude -p` vẫn làm đúng. Không có lỗi nào hiện ra.
+- **Nguyên nhân:** `src/services/longTiengTroLy.ts › kiemThanTroLy` cắt `huongDan` ở `TRAN_HUONG_DAN = 16_000`, còn `apps/ct-long-tieng/src/main/troLy.ts › HUONG_DAN` đã dài 20.490 ký tự từ đợt J/K (đo 16/12: 21,6k sau L4). Không test nào đối chiếu hai bên.
+- **Cách sửa:** `TRAN_HUONG_DAN = 32_000`; thêm `TRAN_SO_CONG_CU = 128` (tuyến OpenAI từ chối > 128 tool). `longTiengTroLy.test.ts` đọc HUONG_DAN thật của app + mọi `cong-cu/*.json` và chặn: lời dặn > trần, mô tả tool > `TRAN_MO_TA`, schema > `TRAN_SCHEMA`, số tool > 128. Commit L4 (thao_tac). Cần deploy backend mới có hiệu lực.
+- **Ảnh hưởng:** mọi lượt Trợ lý CuongMini từ đợt J/K tới khi deploy bản này; đường `claude -p` không dính.
+- **Bài học:** một chuỗi đi qua hai bên (app soạn, máy chủ cắt) thì test phải đo bằng CHUỖI THẬT của bên kia, không bằng chuỗi giả `'h'.repeat(40000)`. Trần cắt lặng lẽ cần test đối chiếu, vì nó không bao giờ báo lỗi.
+
 ### 15/12/2026 — Giọng bài giảng (cuong10): luật đọc mới qua bộ thử 240 câu nhưng sai trên kịch bản thật — "Hình 5-42" thành "năm đến bốn mươi hai", "12.1 mình" thành "phẩy"
 - **Triệu chứng:** lớp luật đọc đề xuất (`video-bai-giang/giong/luatDocMoi.ts`, trước `chuDocGoc`) đo trên 240 câu khó cho CER 12,8 → 7,5%. Quét toàn bộ 328.474 câu `hien` trong `src/bai/*/kichban.ts` trước khi áp thì thấy 5 kiểu sai: số hình/mã bị đọc thành khoảng ("Hình 5-42", "SP 800-92", "R3-2"; 251/400 lần khớp của luật `khoang-so`), "Bài 12.1 mình"/"HTTP/1.1 mặc định" bị coi là đơn vị "m", tag ảnh "node:22", "postgres:17", "user:1042" bị đọc từng số như cổng, "12:00:" và HH:MM:SS bị luật cổng làm hỏng, cờ "-perm" bị đánh vần.
 - **Nguyên nhân:** `khoang-so` khớp mọi `số-số`; luật thập phân dùng `m\b`, mà `\b` của JS coi chữ có dấu là ranh giới (nên "mình" khớp "m"); luật cổng khớp mọi `chữ:số`; luật giờ loại trừ `:` theo sau nên "12:00:" rơi sang luật cổng; cờ ≤5 chữ luôn bị đánh vần.

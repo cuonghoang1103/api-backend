@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (J4 lớp hình): biểu thức `lop("l2").x` báo "Số sai"; tệp `VeHinh.tsx` làm tsc đỏ TS1149; đường tự do 31 tay nắm che hình
+- **Triệu chứng:** (1) `lop("l2").x + 0.1` ⇒ "Số sai ở vị trí 13"; (2) thêm component `VeHinh.tsx` cạnh `veHinh.ts` ⇒ `tsc` báo TS1149 (tên chỉ khác hoa/thường), Vite trên macOS lúc nạp được lúc không; (3) vẽ tay một đường 31 điểm ⇒ 31 tay nắm chồng nhau che kín hình, bấm trúng hộp bao rất khó.
+- **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/bieuThuc.ts` (tách từ) coi mọi `.` là đầu số thập phân, kể cả `.x` sau dấu ngoặc; (2) APFS không phân biệt hoa/thường ⇒ `./veHinh` và `./VeHinh` là MỘT tệp với hệ thống tệp nhưng hai mô-đun với TS; (3) `src/renderer/dung/BangHinh.tsx` vẽ tay nắm cho mọi điểm.
+- **Cách sửa:** (1) `.` chỉ mở đầu số khi ký tự sau là chữ số (+ test `lop("l2").x`), commit ab115dd0d; (2) đổi component thành `BangHinh.tsx`, commit 66e1750a6; (3) đường > 16 điểm chỉ hiện tay nắm hai đầu, commit 31b738913.
+- **Ảnh hưởng:** tính năng mới J4 (chưa phát hành) — bắt được lúc test/typecheck/thử tay, chưa tới người dùng.
+- **Bài học:** trong một thư mục đừng đặt hai tệp chỉ khác hoa/thường (macOS gộp, Linux/CI tách — lỗi chỉ hiện một phía). Bộ tách từ tự viết phải có test cho mọi ngữ cảnh của một ký tự đa nghĩa (`.` = số thập phân VÀ truy cập trường).
+
 ### 15/12/2026 — App CT Lồng Tiếng (M2): mở dự án chỉ có video chính ⇒ "Bản dựng chưa có phụ đề" dù có .vi.srt; chip / Trợ lý thấy sai
 - **Triệu chứng:** mở mục "Tự quay nói chuyện" (có `noi.vi.srt` + mốc từ): rãnh "Phụ đề Việt" không hiện, `doc_phu_de` trả "chưa có phụ đề", chip "Bỏ ngập ngừng"/"Phụ đề TikTok" rơi về chạy qua AI. Sửa một câu phụ đề (sự kiện `ctlt-phu-de-doi`) thì phụ đề hiện ra.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/TrinhDung.tsx` (khoaNguon) — khoá deps của effect nạp phụ đề là `dsNguon.join('\u0000')`; trước khi dự án nạp `dsNguon = []`, sau đó `['']` (chỉ video chính) — CẢ HAI nối ra `''` ⇒ effect không chạy lại khi chuỗi clip nạp xong.

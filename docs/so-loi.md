@@ -2952,3 +2952,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `dongHoMuc.ts › nhanPresetNgan` rút tên ("Không xử lý" ⇒ "Gốc", bỏ tiền tố trùng tên kênh: "Podcast", "Ấm", "Dịu"), tên đủ ở `title` + `aria-label` (`goiYPreset`); bỏ nhãn −6 ở dock; dòng báo đồng hồ còn một câu "Đồng hồ chỉ đo khi bật “Nghe như bản xuất”." + tooltip vì sao. Đo lại bằng CDP: 0 phần tử chữ bị cắt trong mixer + dải kênh rãnh ở 1180 px. Test: `dongHoMuc.test.ts` (mọi preset ≤ 9 ký tự).
 - **Ảnh hưởng:** chỉ nhánh UI 0.4; tên preset trong bảng Mixer đầy đủ không đổi.
 - **Bài học:** chữ trong cột hẹp cố định phải rút gọn TỪ DỮ LIỆU (có test độ dài), không trông vào dấu … — và luôn kèm tooltip tên đủ.
+
+### 16/12/2026 — CT Lồng Tiếng (L5 tim_doan): bản "60 s hay nhất" mở đoạn giữa câu ("cái gì, ở đâu.")
+- **Triệu chứng:** thử thật trên bài giảng tự quay (lời Whisper), `tim_doan {truyVan: "làm bản 60 s hay nhất"}` trả đoạn 3 bắt đầu "cái gì, ở đâu." — nửa sau của câu "Specific chỉ có ai, cái gì, ở đâu."; nghe như cắt cụt ý.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/timDoan.ts › chuaHetY` — Whisper trả mảnh câu hầu như không chấm câu ⇒ `coDauCau` = false ⇒ chỉ coi là "nói tiếp" khi khe < 0,2 s; mảnh "Specific chỉ có ai," cách mảnh sau 0,38 s nên bị xem là câu trọn, quy hoạch động được phép bỏ nó.
+- **Cách sửa:** mảnh kết bằng `, ; :` (khe < 1,5 s) luôn tính là chưa hết ý ở mọi chế độ ⇒ mảnh sau "cần câu trước" (phạt −0,6 nếu đứng một mình). Commit 30860d858; test `timDoan.test.ts` (fixture chỉ mục thật `ghi-chep.json`).
+- **Ảnh hưởng:** chỉ L5 (vừa thêm, chưa phát hành); tìm theo chủ đề cũng kéo câu sau khi câu khớp kết bằng dấu phẩy.
+- **Bài học:** lời Whisper khác phụ đề dịch — không tin dấu chấm câu, nhưng dấu PHẨY vẫn là tín hiệu "chưa hết ý" đáng tin; thử trên lời chép thật chứ không chỉ trên .srt sạch.

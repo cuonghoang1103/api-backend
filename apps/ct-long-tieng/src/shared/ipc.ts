@@ -50,6 +50,8 @@ import type { KetQuaQuay, NguonManHinh, QuyenMay, TienDoQuay, TrangThaiQuayMay }
 import type { DinhDangTieng } from './xuatTieng';
 import type { ChiMucVideo } from './hieuVideo';
 
+/** L3: một khung Vision của tự kiểm — hộp [x, y, w, h] chuẩn 0..1 gốc trên-trái. */
+export interface KhungVisionTuKiem { mat: Array<[number, number, number, number]>; nguoi: Array<[number, number, number, number]>; noiBat: [number, number, number, number] | null }
 /** L1: kết quả `hieuVideo` — `chiMuc` (còn hạn hoặc vừa lập), `dang` = đang lập (tiến độ), `anh` = contact sheet. */
 export interface KetQuaHieuVideo { ok: boolean; loi?: string; chiMuc?: ChiMucVideo | null; conHan?: boolean; dang?: { phanTram: number; chiTiet?: string } | null; anh?: string | null }
 
@@ -186,6 +188,8 @@ export const KENH = {
   viralGhi: 'ctlt:viral-ghi',
   // L1 — chỉ mục hiểu video (main/hieuVideo.ts).
   hieuVideo: 'ctlt:hieu-video',
+  // L3 — tự kiểm: Apple Vision trên khung nền của bản nháp (main/tuKiem.ts).
+  tuKiemVision: 'ctlt:tu-kiem-vision',
   nhapDuong: 'ctlt:nhap-duong',
   // Công thức của tôi (M2) — xem main/congThuc.ts.
   congThucDoc: 'ctlt:cong-thuc-doc',
@@ -581,6 +585,8 @@ export interface CtltApi {
    * `lamLai` = bỏ bộ đệm, `chepLoi` = chưa có lời thì chạy Whisper (nếu đã cài), `anh` = kèm contact sheet (data URL).
    */
   hieuVideo(mucId: string, o?: { chay?: boolean; cho?: boolean; lamLai?: boolean; chepLoi?: boolean; anh?: boolean }): Promise<KetQuaHieuVideo>;
+  /** L3 tự kiểm: mặt / người / vùng nổi bật (Apple Vision) của các khung BGRA W×H (≤ 64) — chuẩn 0..1 gốc trên-trái. */
+  tuKiemVision(khung: Uint8Array[], W: number, H: number): Promise<{ ok: boolean; loi?: string; khung?: KhungVisionTuKiem[] }>;
   /** Nhập một thư mục cảnh quay (các video ngay trong thư mục) hoặc một tệp video vào thư viện theo đường dẫn. */
   nhapDuong(duong: string): Promise<{ ok: boolean; loi?: string; them: string[] }>;
   /** I5 học tiếng Anh: dữ liệu học `hoc-tieng-anh.json` của mục (null = chưa có). */

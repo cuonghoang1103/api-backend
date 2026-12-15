@@ -40,6 +40,7 @@ import { docConTro } from './tuZoom';
 import { dinhDangTiengCo } from './xuatTieng';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import * as hieu from './hieuVideo';
+import { visionKhungTuKiem } from './tuKiem';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { docViral, ghiViral, taoMucViral } from './viral';
@@ -741,6 +742,8 @@ function dangKyIpc(): void {
   xuLy(KENH.viralTaoMuc, async (id: unknown, h: unknown, c: unknown) => { const m = kiemMucId(id); return m ? taoMucViral(hang.thuMucKetQua, m, h, c) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   xuLy(KENH.viralDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docViral(hang.thuMucKetQua, m) : null; });
   xuLy(KENH.viralGhi, async (id: unknown, b: unknown) => { const m = kiemMucId(id); return m ? ghiViral(hang.thuMucKetQua, m, b) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  // L3 — tự kiểm: Vision trên khung nền bản nháp (không đụng tệp, chỉ đọc khung renderer gửi).
+  xuLy(KENH.tuKiemVision, (k: unknown, w: unknown, h: unknown) => visionKhungTuKiem(k, w, h));
   // L1 — hiểu video: đọc chỉ mục (bộ đệm theo vân tay tệp), lập nền / đợi lập, kèm contact sheet.
   xuLy(KENH.hieuVideo, async (id: unknown, o0: unknown) => {
     const m = kiemMucId(id);

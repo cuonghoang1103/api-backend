@@ -31,6 +31,7 @@ import { HopXuat } from './HopXuat';
 import type { MaPreset } from '../../shared/presetXuat';
 import { HopTuDung } from './HopTuDung';
 import { TroLyAi } from './TroLyAi';
+import type { BanXuatRieng } from './congCu/g1';
 import { apMauDuAn, datGoiCongCu, KEO_KHO, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
 import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
 import { KHOA_Y_TUONG, ThuThachNgay } from './ThuThachNgay';
@@ -449,9 +450,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   // Trợ lý AI: phục vụ công cụ MCP bằng ngữ cảnh mới nhất (dự án đọc thẳng từ lịch sử ⇒ thấy ngay lệnh vừa chạy).
   const { kho: khoTroLy } = useKho();
   const nguCanhTroLy = useRef<() => NguCanhTroLy | null>(() => null);
-  const [xuatTuDong, datXuatTuDong] = useState<{ preset: MaPreset[]; n: number } | null>(null);
+  const [xuatTuDong, datXuatTuDong] = useState<{ preset: MaPreset[]; ban?: BanXuatRieng[]; n: number } | null>(null);
   useEffect(() => {
-    const f = (e: Event) => { const d = (e as CustomEvent<{ tuXuat?: boolean; preset?: MaPreset[] } | null>).detail; video.current?.pause(); datXuatTuDong(d?.tuXuat ? { preset: d.preset ?? [], n: Date.now() } : null); datMoXuat(true); };
+    const f = (e: Event) => { const d = (e as CustomEvent<{ tuXuat?: boolean; preset?: MaPreset[]; ban?: BanXuatRieng[] } | null>).detail; video.current?.pause(); datXuatTuDong(d?.tuXuat ? { preset: d.preset ?? [], ...(d.ban?.length ? { ban: d.ban } : {}), n: Date.now() } : null); datMoXuat(true); };
     window.addEventListener('ctlt-mo-xuat', f);
     return () => window.removeEventListener('ctlt-mo-xuat', f);
   }, []);

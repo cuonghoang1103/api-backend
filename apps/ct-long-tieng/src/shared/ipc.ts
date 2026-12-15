@@ -10,6 +10,7 @@ import type { CaiDat } from './caiDat';
 import type { BaiNhac, NgonNgu, Nhip, TrangThaiMayChu } from './hopDong';
 import { chuanHoaNhacNen } from './caiDat';
 import type { DuAn } from './duAn';
+import type { DeXuatDung } from './deXuat';
 import type { HienThi, LoaiChip } from './trangThai';
 import type { NguoiDungThuVien } from './thuVienLoc';
 
@@ -91,6 +92,9 @@ export const KENH = {
   tuDungTep: 'ctlt:tu-dung-tep',
   taoPhuDe: 'ctlt:tao-phu-de',
   khoVaoMuc: 'ctlt:kho-vao-muc',
+  deXuatDoc: 'ctlt:de-xuat-doc',
+  deXuatGhi: 'ctlt:de-xuat-ghi',
+  nhapDuong: 'ctlt:nhap-duong',
 } as const;
 
 export interface TuyChonViec {
@@ -332,6 +336,11 @@ export interface CtltApi {
   taoPhuDe(mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh'): Promise<KetQuaThaoTac>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */
   khoVaoMuc(mucId: string, duongDan: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
+  /** Bản đề xuất dựng (G1) lưu cạnh dự án: `de-xuat-dung.json`. Ghi `null` = xoá. */
+  deXuatDoc(mucId: string): Promise<DeXuatDung | null>;
+  deXuatGhi(mucId: string, deXuat: DeXuatDung | null): Promise<KetQuaThaoTac>;
+  /** Nhập một thư mục cảnh quay (các video ngay trong thư mục) hoặc một tệp video vào thư viện theo đường dẫn. */
+  nhapDuong(duong: string): Promise<{ ok: boolean; loi?: string; them: string[] }>;
   onTuLieuDoi(cb: () => void): () => void;
 }
 

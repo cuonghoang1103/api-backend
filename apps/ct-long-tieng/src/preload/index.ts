@@ -120,6 +120,9 @@ const api: CtltApi = {
   theoDoi: (id, ng, ban, a, b, cd, vung) => goi(KENH.theoDoi, id, ng, ban, a, b, cd, vung),
   khungMau: (id, d, t, cd) => goi(KENH.khungMau, id, d, t, cd ?? 'mau'),
   khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),
+  deXuatDoc: (id) => goi(KENH.deXuatDoc, id),
+  deXuatGhi: (id, d) => goi(KENH.deXuatGhi, id, d),
+  nhapDuong: (duong) => goi(KENH.nhapDuong, duong),
   onTuLieuDoi: (cb) => {
     const f = () => cb();
     ipcRenderer.on(KENH.tuLieuDoi, f);

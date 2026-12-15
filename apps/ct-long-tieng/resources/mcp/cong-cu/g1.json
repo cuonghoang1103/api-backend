@@ -1,0 +1,742 @@
+[
+ {
+  "name": "chuan_bi_nguon",
+  "hetGioMs": 1800000,
+  "description": "BƯỚC 1 của \"một câu → video\". Chuẩn bị nguồn để dựng: (a) thuMuc = đường dẫn tuyệt đối tới thư mục cảnh quay (hoặc một tệp video) ⇒ nhập mọi video trong đó vào thư viện; (b) nguon = danh sách mã mục thư viện muốn dùng (\"\" = video chính; bỏ cả hai = video chính). Nguồn nào chưa có bản chép lời thì tự chép bằng Whisper trên máy và ĐỢI xong (có thể vài phút). Trả mỗi nguồn: nguon (mã dùng trong lệnh / bản đề xuất), ten, thoiLuong, coMocTu, loi = các dòng \"<giây bắt đầu>-<giây kết thúc> <câu nói>\" theo GIÂY NGUỒN. Đọc lời rồi xem_khung {nguon, t} vài khung để chọn đoạn hay.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "thuMuc": {
+     "type": "string",
+     "description": "Đường dẫn tuyệt đối thư mục cảnh quay / tệp video cần nhập (tuỳ chọn)."
+    },
+    "nguon": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Mã mục thư viện (tối đa 12)."
+    },
+    "ngonNgu": {
+     "type": "string",
+     "enum": [
+      "vi",
+      "en",
+      "zh",
+      "auto"
+     ],
+     "description": "Ngôn ngữ lời nói (mặc định vi)."
+    },
+    "cho": {
+     "type": "boolean",
+     "description": "false = không đợi chép lời xong."
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "de_xuat_dung",
+  "description": "BƯỚC 2. Lưu / đọc / xoá BẢN ĐỀ XUẤT DỰNG của dự án đang mở — KHÔNG sửa timeline. Bạn viết kịch bản theo cảnh (hook, ý chính, kết, kêu gọi) và chọn đoạn hay dựa trên lời nói + khung hình, rồi gọi { deXuat: {...} } để lưu: bản đề xuất hiện trong app cho người dùng duyệt / sửa và bấm \"Dựng theo đề xuất\". Chế độ \"chỉ đề xuất\" DỪNG ở bước này và tóm tắt bản đề xuất cho người dùng. { hanhDong: \"doc\" } đọc bản đang lưu (người dùng có thể đã sửa); { hanhDong: \"xoa\" } xoá.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "hanhDong": {
+     "type": "string",
+     "enum": [
+      "luu",
+      "doc",
+      "xoa"
+     ]
+    },
+    "deXuat": {
+     "type": "object",
+     "description": "Bản đề xuất dựng.",
+     "properties": {
+      "brief": {
+       "type": "string",
+       "description": "Câu yêu cầu của người dùng."
+      },
+      "tieuDe": {
+       "type": "string"
+      },
+      "khung": {
+       "type": "string",
+       "enum": [
+        "9:16",
+        "16:9",
+        "1:1"
+       ],
+       "description": "Khung của bản dựng trên timeline (Reel/TikTok/Shorts = 9:16). Xuất tỉ lệ khác vẫn được sau đó."
+      },
+      "kichBan": {
+       "type": "array",
+       "description": "Kịch bản theo cảnh, đúng thứ tự: hook → ý chính (1–4 cảnh) → kết → kêu gọi.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "vai": {
+          "type": "string",
+          "enum": [
+           "hook",
+           "y-chinh",
+           "ket",
+           "keu-goi"
+          ]
+         },
+         "loi": {
+          "type": "string",
+          "description": "Lời nói / nội dung cảnh."
+         },
+         "chu": {
+          "type": "string",
+          "description": "Chữ trên màn hình (tuỳ chọn)."
+         }
+        },
+        "required": [
+         "vai",
+         "loi"
+        ]
+       }
+      },
+      "doan": {
+       "type": "array",
+       "description": "Các ĐOẠN HAY theo thứ tự xuất hiện trên timeline. Mỗi đoạn cắt ở đầu / cuối câu theo mốc của chuan_bi_nguon / doc_loi_video; tổng độ dài ≈ thời lượng người dùng muốn.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "nguon": {
+          "type": "string",
+          "description": "Mã mục thư viện (từ danh_sach_video / chuan_bi_nguon); \"\" = video chính của dự án."
+         },
+         "a": {
+          "type": "number",
+          "description": "Giây NGUỒN bắt đầu."
+         },
+         "b": {
+          "type": "number",
+          "description": "Giây NGUỒN kết thúc."
+         },
+         "lyDo": {
+          "type": "string",
+          "description": "Vì sao chọn đoạn này (người dùng đọc để duyệt)."
+         },
+         "vai": {
+          "type": "string",
+          "enum": [
+           "hook",
+           "y-chinh",
+           "ket",
+           "keu-goi"
+          ]
+         },
+         "chu": {
+          "type": "string",
+          "description": "Chữ ngắn hiện trên màn hình ở đầu đoạn (tuỳ chọn; đoạn hook = chữ lớn)."
+         }
+        },
+        "required": [
+         "nguon",
+         "a",
+         "b",
+         "lyDo"
+        ]
+       }
+      },
+      "bRoll": {
+       "type": "array",
+       "description": "B-roll phủ HÌNH lên một đoạn (tiếng giữ của đoạn): tai = chỉ số đoạn (từ 0), lech = giây sau đầu đoạn.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "nguon": {
+          "type": "string",
+          "description": "Mã mục thư viện (từ danh_sach_video / chuan_bi_nguon); \"\" = video chính của dự án."
+         },
+         "a": {
+          "type": "number",
+          "description": "Giây NGUỒN bắt đầu."
+         },
+         "b": {
+          "type": "number",
+          "description": "Giây NGUỒN kết thúc."
+         },
+         "tai": {
+          "type": "integer"
+         },
+         "lech": {
+          "type": "number"
+         },
+         "lyDo": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "nguon",
+         "a",
+         "b",
+         "tai"
+        ]
+       }
+      },
+      "nhac": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "description": "Nhạc nền từ kho: khoId (id từ doc_kho loai nhac) hoặc tim (từ khoá, vd \"vui\", \"lofi\"); amLuong 0..1 (mặc định 0,25). Nhạc tự lùi khi có tiếng nói.",
+       "properties": {
+        "khoId": {
+         "type": "string"
+        },
+        "tim": {
+         "type": "string"
+        },
+        "amLuong": {
+         "type": "number"
+        }
+       }
+      },
+      "phuDe": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Phụ đề động từng từ: nay-tu (TikTok, mặc định) | karaoke | tung-tu; null = không."
+      },
+      "chuyen": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "description": "Chuyển cảnh ở chỗ nối giữa các đoạn: kieu (whip-trai, whip-phai, zoom, blur, spin, glitch, flash, den, mo, hoặc kieuChuyen của kho), dai giây. null = cắt thẳng.",
+       "properties": {
+        "kieu": {
+         "type": "string"
+        },
+        "dai": {
+         "type": "number"
+        }
+       }
+      },
+      "mau": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "description": "Màu: lutId (id LUT từ doc_kho loai lut) và / hoặc thayDoi {sang, tuongPhan, baoHoa, nhietDo: −1..1, hat, toiVien: 0..1}.",
+       "properties": {
+        "lutId": {
+         "type": "string"
+        },
+        "thayDoi": {
+         "type": "object"
+        }
+       }
+      },
+      "catTuDem": {
+       "type": "boolean",
+       "description": "Cắt từ đệm ờ/à/ừm (mặc định true; cần mốc từng từ)."
+      },
+      "catLang": {
+       "type": "boolean",
+       "description": "Cắt khoảng lặng dài (mặc định false)."
+      },
+      "xuat": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "youtube",
+         "tiktok",
+         "reels",
+         "shorts",
+         "vuong"
+        ]
+       },
+       "description": "Preset xuất đề nghị, vd [\"youtube\",\"tiktok\",\"vuong\"] = 16:9 + 9:16 + 1:1."
+      },
+      "hook": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "ma": {
+          "type": "string",
+          "description": "A, B, C…"
+         },
+         "chu": {
+          "type": "string",
+          "description": "CHỮ LỚN trên màn hình trong 3 giây đầu (ngắn, ≤ 6 từ)."
+         },
+         "cau": {
+          "type": "string",
+          "description": "Câu hook / ý tưởng của cách mở này (ghi chú cho người dùng so sánh)."
+         },
+         "canh": {
+          "type": "object",
+          "properties": {
+           "nguon": {
+            "type": "string",
+            "description": "Mã mục thư viện (từ danh_sach_video / chuan_bi_nguon); \"\" = video chính của dự án."
+           },
+           "a": {
+            "type": "number",
+            "description": "Giây NGUỒN bắt đầu."
+           },
+           "b": {
+            "type": "number",
+            "description": "Giây NGUỒN kết thúc."
+           }
+          },
+          "required": [
+           "nguon",
+           "a",
+           "b"
+          ],
+          "description": "Cảnh mở lấy từ nguồn (tuỳ chọn): câu đắt giá nhất hoặc hình ấn tượng nhất, dài ≤ dai giây."
+         },
+         "cach": {
+          "type": "string",
+          "enum": [
+           "chen",
+           "phu",
+           "ghiDe",
+           "chu"
+          ],
+          "description": "chen (mặc định khi có canh) = chèn cảnh mở vào ĐẦU, cả bài dồn ra sau; phu = phủ hình cảnh mở lên 3 giây đầu, giữ tiếng bài; ghiDe = thay đúng 3 giây đầu; chu = chỉ chữ lớn."
+         },
+         "ghiChu": {
+          "type": "string"
+         }
+        }
+       },
+       "description": "Tuỳ chọn: 2–3 phương án mở 3 giây đầu (xem hook_ab)."
+      }
+     },
+     "required": [
+      "doan"
+     ]
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "dung_theo_de_xuat",
+  "hetGioMs": 900000,
+  "description": "BƯỚC 3. Dựng bản đề xuất đã lưu (hoặc deXuat truyền thẳng) lên timeline: thay rãnh video chính bằng các đoạn theo thứ tự, đặt khung, cắt từ đệm / khoảng lặng, chữ từng đoạn, B-roll, phụ đề động từng từ, nhạc kho tự lùi khi nói + chuẩn hoá độ to, chuyển cảnh ở chỗ nối đoạn, màu. Lớp / nhạc / video phủ cũ bị gỡ (giuLop = true để giữ). Cả lượt là MỘT bước ⌘Z. xuat = true ⇒ xuất luôn theo preset của bản đề xuất (mặc định youtube + tiktok + vuong = 16:9 + 9:16 + 1:1), hoặc xuat = [preset…]; rồi gọi cho_xuat_xong. Trả vị trí từng đoạn trên timeline (giây dựng) + các báo cáo từng bước — đọc \"bao\" để biết bước nào không làm được.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "deXuat": {
+     "type": "object",
+     "description": "Bản đề xuất dựng.",
+     "properties": {
+      "brief": {
+       "type": "string",
+       "description": "Câu yêu cầu của người dùng."
+      },
+      "tieuDe": {
+       "type": "string"
+      },
+      "khung": {
+       "type": "string",
+       "enum": [
+        "9:16",
+        "16:9",
+        "1:1"
+       ],
+       "description": "Khung của bản dựng trên timeline (Reel/TikTok/Shorts = 9:16). Xuất tỉ lệ khác vẫn được sau đó."
+      },
+      "kichBan": {
+       "type": "array",
+       "description": "Kịch bản theo cảnh, đúng thứ tự: hook → ý chính (1–4 cảnh) → kết → kêu gọi.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "vai": {
+          "type": "string",
+          "enum": [
+           "hook",
+           "y-chinh",
+           "ket",
+           "keu-goi"
+          ]
+         },
+         "loi": {
+          "type": "string",
+          "description": "Lời nói / nội dung cảnh."
+         },
+         "chu": {
+          "type": "string",
+          "description": "Chữ trên màn hình (tuỳ chọn)."
+         }
+        },
+        "required": [
+         "vai",
+         "loi"
+        ]
+       }
+      },
+      "doan": {
+       "type": "array",
+       "description": "Các ĐOẠN HAY theo thứ tự xuất hiện trên timeline. Mỗi đoạn cắt ở đầu / cuối câu theo mốc của chuan_bi_nguon / doc_loi_video; tổng độ dài ≈ thời lượng người dùng muốn.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "nguon": {
+          "type": "string",
+          "description": "Mã mục thư viện (từ danh_sach_video / chuan_bi_nguon); \"\" = video chính của dự án."
+         },
+         "a": {
+          "type": "number",
+          "description": "Giây NGUỒN bắt đầu."
+         },
+         "b": {
+          "type": "number",
+          "description": "Giây NGUỒN kết thúc."
+         },
+         "lyDo": {
+          "type": "string",
+          "description": "Vì sao chọn đoạn này (người dùng đọc để duyệt)."
+         },
+         "vai": {
+          "type": "string",
+          "enum": [
+           "hook",
+           "y-chinh",
+           "ket",
+           "keu-goi"
+          ]
+         },
+         "chu": {
+          "type": "string",
+          "description": "Chữ ngắn hiện trên màn hình ở đầu đoạn (tuỳ chọn; đoạn hook = chữ lớn)."
+         }
+        },
+        "required": [
+         "nguon",
+         "a",
+         "b",
+         "lyDo"
+        ]
+       }
+      },
+      "bRoll": {
+       "type": "array",
+       "description": "B-roll phủ HÌNH lên một đoạn (tiếng giữ của đoạn): tai = chỉ số đoạn (từ 0), lech = giây sau đầu đoạn.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "nguon": {
+          "type": "string",
+          "description": "Mã mục thư viện (từ danh_sach_video / chuan_bi_nguon); \"\" = video chính của dự án."
+         },
+         "a": {
+          "type": "number",
+          "description": "Giây NGUỒN bắt đầu."
+         },
+         "b": {
+          "type": "number",
+          "description": "Giây NGUỒN kết thúc."
+         },
+         "tai": {
+          "type": "integer"
+         },
+         "lech": {
+          "type": "number"
+         },
+         "lyDo": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "nguon",
+         "a",
+         "b",
+         "tai"
+        ]
+       }
+      },
+      "nhac": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "description": "Nhạc nền từ kho: khoId (id từ doc_kho loai nhac) hoặc tim (từ khoá, vd \"vui\", \"lofi\"); amLuong 0..1 (mặc định 0,25). Nhạc tự lùi khi có tiếng nói.",
+       "properties": {
+        "khoId": {
+         "type": "string"
+        },
+        "tim": {
+         "type": "string"
+        },
+        "amLuong": {
+         "type": "number"
+        }
+       }
+      },
+      "phuDe": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Phụ đề động từng từ: nay-tu (TikTok, mặc định) | karaoke | tung-tu; null = không."
+      },
+      "chuyen": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "description": "Chuyển cảnh ở chỗ nối giữa các đoạn: kieu (whip-trai, whip-phai, zoom, blur, spin, glitch, flash, den, mo, hoặc kieuChuyen của kho), dai giây. null = cắt thẳng.",
+       "properties": {
+        "kieu": {
+         "type": "string"
+        },
+        "dai": {
+         "type": "number"
+        }
+       }
+      },
+      "mau": {
+       "type": [
+        "object",
+        "null"
+       ],
+       "description": "Màu: lutId (id LUT từ doc_kho loai lut) và / hoặc thayDoi {sang, tuongPhan, baoHoa, nhietDo: −1..1, hat, toiVien: 0..1}.",
+       "properties": {
+        "lutId": {
+         "type": "string"
+        },
+        "thayDoi": {
+         "type": "object"
+        }
+       }
+      },
+      "catTuDem": {
+       "type": "boolean",
+       "description": "Cắt từ đệm ờ/à/ừm (mặc định true; cần mốc từng từ)."
+      },
+      "catLang": {
+       "type": "boolean",
+       "description": "Cắt khoảng lặng dài (mặc định false)."
+      },
+      "xuat": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "enum": [
+         "youtube",
+         "tiktok",
+         "reels",
+         "shorts",
+         "vuong"
+        ]
+       },
+       "description": "Preset xuất đề nghị, vd [\"youtube\",\"tiktok\",\"vuong\"] = 16:9 + 9:16 + 1:1."
+      },
+      "hook": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "ma": {
+          "type": "string",
+          "description": "A, B, C…"
+         },
+         "chu": {
+          "type": "string",
+          "description": "CHỮ LỚN trên màn hình trong 3 giây đầu (ngắn, ≤ 6 từ)."
+         },
+         "cau": {
+          "type": "string",
+          "description": "Câu hook / ý tưởng của cách mở này (ghi chú cho người dùng so sánh)."
+         },
+         "canh": {
+          "type": "object",
+          "properties": {
+           "nguon": {
+            "type": "string",
+            "description": "Mã mục thư viện (từ danh_sach_video / chuan_bi_nguon); \"\" = video chính của dự án."
+           },
+           "a": {
+            "type": "number",
+            "description": "Giây NGUỒN bắt đầu."
+           },
+           "b": {
+            "type": "number",
+            "description": "Giây NGUỒN kết thúc."
+           }
+          },
+          "required": [
+           "nguon",
+           "a",
+           "b"
+          ],
+          "description": "Cảnh mở lấy từ nguồn (tuỳ chọn): câu đắt giá nhất hoặc hình ấn tượng nhất, dài ≤ dai giây."
+         },
+         "cach": {
+          "type": "string",
+          "enum": [
+           "chen",
+           "phu",
+           "ghiDe",
+           "chu"
+          ],
+          "description": "chen (mặc định khi có canh) = chèn cảnh mở vào ĐẦU, cả bài dồn ra sau; phu = phủ hình cảnh mở lên 3 giây đầu, giữ tiếng bài; ghiDe = thay đúng 3 giây đầu; chu = chỉ chữ lớn."
+         },
+         "ghiChu": {
+          "type": "string"
+         }
+        }
+       },
+       "description": "Tuỳ chọn: 2–3 phương án mở 3 giây đầu (xem hook_ab)."
+      }
+     },
+     "required": [
+      "doan"
+     ]
+    },
+    "xuat": {
+     "description": "true hoặc mảng preset (youtube | tiktok | reels | shorts | vuong).",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     ]
+    },
+    "giuLop": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "hook_ab",
+  "hetGioMs": 120000,
+  "description": "HOOK 3 GIÂY ĐẦU (A/B). Bạn đề xuất 2–3 cách mở khác hẳn nhau (câu hook + cảnh mở + chữ lớn) dựa trên lời nói / khung hình thật, truyền phuongAn ⇒ lưu và hiện trong app. hanhDong: \"luu\" (mặc định) chỉ lưu; \"xuat\" = dựng từng phương án thành BIẾN THỂ trong bộ nhớ (chỉ thay 3 giây đầu: cảnh mở + lớp chữ) rồi xuất mỗi cái một tệp riêng \"… [Hook A].mp4\", \"… [Hook B].mp4\" cạnh video gốc — timeline đang mở không đổi, không nhân bản dự án; \"ap\" + ma = áp một phương án lên timeline (một bước ⌘Z). preset (tiktok | reels | shorts | youtube | vuong) = xuất theo khung preset đó, bỏ = khung của dự án. Sau \"xuat\" gọi cho_xuat_xong rồi báo tên từng tệp kèm chữ hook để người dùng so.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "phuongAn": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "ma": {
+        "type": "string",
+        "description": "A, B, C…"
+       },
+       "chu": {
+        "type": "string",
+        "description": "CHỮ LỚN trên màn hình trong 3 giây đầu (ngắn, ≤ 6 từ)."
+       },
+       "cau": {
+        "type": "string",
+        "description": "Câu hook / ý tưởng của cách mở này (ghi chú cho người dùng so sánh)."
+       },
+       "canh": {
+        "type": "object",
+        "properties": {
+         "nguon": {
+          "type": "string",
+          "description": "Mã mục thư viện (từ danh_sach_video / chuan_bi_nguon); \"\" = video chính của dự án."
+         },
+         "a": {
+          "type": "number",
+          "description": "Giây NGUỒN bắt đầu."
+         },
+         "b": {
+          "type": "number",
+          "description": "Giây NGUỒN kết thúc."
+         }
+        },
+        "required": [
+         "nguon",
+         "a",
+         "b"
+        ],
+        "description": "Cảnh mở lấy từ nguồn (tuỳ chọn): câu đắt giá nhất hoặc hình ấn tượng nhất, dài ≤ dai giây."
+       },
+       "cach": {
+        "type": "string",
+        "enum": [
+         "chen",
+         "phu",
+         "ghiDe",
+         "chu"
+        ],
+        "description": "chen (mặc định khi có canh) = chèn cảnh mở vào ĐẦU, cả bài dồn ra sau; phu = phủ hình cảnh mở lên 3 giây đầu, giữ tiếng bài; ghiDe = thay đúng 3 giây đầu; chu = chỉ chữ lớn."
+       },
+       "ghiChu": {
+        "type": "string"
+       }
+      }
+     },
+     "description": "2–3 phương án (tối đa 5)."
+    },
+    "hanhDong": {
+     "type": "string",
+     "enum": [
+      "luu",
+      "xuat",
+      "ap",
+      "doc"
+     ]
+    },
+    "ma": {
+     "description": "Phương án cần xuất / áp (bỏ = tất cả khi xuất, phương án đầu khi áp).",
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     ]
+    },
+    "dai": {
+     "type": "number",
+     "description": "Độ dài phần hook, giây (mặc định 3, tối đa 8)."
+    },
+    "preset": {
+     "type": "string",
+     "enum": [
+      "tiktok",
+      "reels",
+      "shorts",
+      "youtube",
+      "vuong"
+     ]
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "cho_xuat_xong",
+  "hetGioMs": 1700000,
+  "description": "ĐỢI các bản xuất do trợ lý khởi động (mo_xuat, dung_theo_de_xuat { xuat }, hook_ab { hanhDong: \"xuat\" }) chạy xong rồi trả danh sách: preset / nhãn, giai (xong | loi), tep (tên tệp .mp4 cạnh video gốc), loi. Gọi MỘT lần sau khi bắt đầu xuất thay vì hỏi trang_thai_xuat nhiều lần.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "toiDa": {
+     "type": "number",
+     "description": "Số giây đợi tối đa (mặc định 900)."
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+]

@@ -18,6 +18,7 @@ import { napLopDong } from './lopDong';
 import { veChuyenGLPhien } from './glChuyen';
 import { canhBaoDoDai, PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
 import { trangThaiXuatAi } from './troLyCongCu';
+import type { BanXuatRieng } from './congCu/g1';
 
 type KetXuat = { ok: boolean; tep?: string; loi?: string };
 
@@ -29,7 +30,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   mucId: string; duAn: DuAn; tong: number; vw: number; vh: number; cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh;
   dong: () => void; moPhat: (p: MoPhat) => void; baoToast: (m: string) => void; thucHien: ThucHien;
   /** Trợ lý AI nhờ xuất: chạy ngay khi mở (preset rỗng = theo khung/chất lượng của dự án). */
-  tuDong?: { preset: MaPreset[] } | null;
+  tuDong?: { preset: MaPreset[]; ban?: BanXuatRieng[] } | null;
 }) {
   const [chonPreset, datChonPreset] = useState<MaPreset[]>(tuDong?.preset ?? []);
   const [luot, datLuot] = useState<{ i: number; n: number; ten: string } | null>(null);
@@ -64,7 +65,10 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   }, [dangChay, dong]);
 
   /** Xuất MỘT bản theo `dVao` (khung/chất lượng lấy từ dVao.xuat) — trả khi ffmpeg xong/lỗi/huỷ. */
-  const xuatMot = async (dVao: DuAn, nhan?: string): Promise<KetXuat> => {
+  const chung = { tong, cauVi, cauGoc };
+  const xuatMot = async (dVao: DuAn, nhan?: string, rieng?: BanXuatRieng): Promise<KetXuat> => {
+    // Biến thể (hook A/B…): chuỗi khác bản đang mở ⇒ độ dài + phụ đề trên timeline của riêng nó.
+    const { tong, cauVi, cauGoc } = rieng ?? chung;
     datLoi(null);
     datTd(null);
     if (!dVao.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return { ok: false, loi: 'Không còn đoạn nào để xuất.' }; }
@@ -148,6 +152,17 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
 
   /** Xuất một hoặc nhiều preset liền nhau (không đổi dự án — mỗi bản một khung riêng). */
   const xuat = async (ds: MaPreset[] = chonPreset): Promise<KetXuat[]> => {
+    if (tuDong?.ban?.length) {
+      const ra: KetXuat[] = [];
+      for (const [i, b] of tuDong.ban.entries()) {
+        datLuot({ i, n: tuDong.ban.length, ten: b.nhan });
+        trangThaiXuatAi.ban.push({ preset: b.nhan, giai: 'chuan-bi', phanTram: 0 });
+        ra.push(await xuatMot(b.duAn, b.nhan, b));
+        if (!ra[i].ok) break;
+      }
+      datLuot(null);
+      return ra;
+    }
     if (!ds.length) {
       if (tuDong) trangThaiXuatAi.ban.push({ preset: `${duAn.xuat.khung} ${duAn.xuat.chatLuong}`, giai: 'chuan-bi', phanTram: 0 });
       return [await xuatMot(duAn)];

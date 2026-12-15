@@ -30,6 +30,7 @@ import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docKho, tepTrongKho } from './khoStudio';
 import { nhipCuaTep } from './nhip';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
+import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
@@ -505,6 +506,39 @@ function dangKyIpc(): void {
       const goiY = typeof o.bpm === 'number' && Number.isFinite(o.bpm) ? o.bpm : null;
       return { ok: true, ...(await nhipCuaTep(p, goiY)) };
     } catch (e) { return { ok: false, loi: (e as Error).message }; }
+  });
+  // ── Một câu → video (G1): bản đề xuất dựng + nhập thư mục cảnh quay ──
+  xuLy(KENH.deXuatDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docDeXuat(hang.thuMucKetQua, m) : null; });
+  xuLy(KENH.deXuatGhi, async (id: unknown, d: unknown) => { const m = kiemMucId(id); return m ? ghiDeXuat(hang.thuMucKetQua, m, d) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  xuLy(KENH.nhapDuong, async (duong: unknown) => {
+    const r = await tepCanhQuay(duong);
+    if (!r.ok) return { ok: false, them: [], loi: r.loi };
+    const k = await ketQuaNhap(r.tep);
+    return { ...k, ...(k.loi || r.loi ? { loi: [k.loi, r.loi].filter(Boolean).join(' ') } : {}) };
+  });
+  // ── Soát trước khi giao + gói đăng bài (ffmpeg trên máy) ──
+  xuLy(KENH.soatBanXuat, (id: unknown, ten: unknown) => {
+    const m = kiemMucId(id);
+    return m ? soatBanXuat(hang.thuMucKetQua, m, typeof ten === 'string' ? ten : null) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.goiDangBaiKhung, (id: unknown, ng: unknown, ban: unknown, tn: unknown, w: unknown, h: unknown, cx: unknown, cy: unknown) => {
+    const m = kiemMucId(id);
+    const nguon = typeof ng === 'string' && (ng === '' || kiemMucId(ng)) ? ng : null;
+    const so = (v: unknown, lo: number, hi: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null);
+    const W = so(w, 64, 3840);
+    const H = so(h, 64, 3840);
+    const t = so(tn, 0, 86_400);
+    if (!m || nguon === null || W === null || H === null || t === null) return { ok: false, loi: 'Tham số không hợp lệ.' };
+    return khungThumbnail(hang.thuMucKetQua, m, nguon, ban === 'viGoc' ? 'viGoc' : 'vi', t, Math.round(W / 2) * 2, Math.round(H / 2) * 2, so(cx, 0, 1) ?? 0.5, so(cy, 0, 1) ?? 0.5);
+  });
+  xuLy(KENH.goiDangBaiGhi, (id: unknown, tep: unknown) => {
+    const m = kiemMucId(id);
+    return m ? ghiGoiDangBai(hang.thuMucKetQua, m, tep) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.goiDangBaiMo, (id: unknown) => {
+    const m = kiemMucId(id);
+    const p = m ? duongDanMuc(hang.thuMucKetQua, m) : null;
+    if (p) void fsp.stat(path.join(p, THU_MUC_GOI)).then(() => shell.openPath(path.join(p, THU_MUC_GOI))).catch(() => undefined);
   });
   xuLy(KENH.khoVaoMuc, async (id: unknown, rel: unknown) => {
     const m = kiemMucId(id);

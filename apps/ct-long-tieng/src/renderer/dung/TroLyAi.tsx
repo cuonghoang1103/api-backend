@@ -7,6 +7,7 @@ import { MO_TA_LENH, TIEN_TO_LUOT, type Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
 import type { ThucHien } from './TrinhDung';
 import { datLuotGop } from './troLyCongCu';
+import { DeXuatDung } from './DeXuatDung';
 
 type Dong = { vai: 'nguoi' | 'ai' | 'buoc' | 'loi'; chu: string; chiTiet?: string };
 interface PhienChat { phien: string; daCo: boolean; dong: Dong[] }
@@ -18,6 +19,7 @@ const TEN_CONG_CU: Record<string, string> = {
   doc_du_an: 'Đọc dự án', danh_sach_lenh: 'Xem danh sách lệnh', doc_phu_de: 'Đọc phụ đề', doc_kho: 'Xem kho', thuc_hien_lenh: 'Sửa',
   danh_sach_video: 'Xem thư viện', doc_loi_video: 'Nghe lời nói', tao_phu_de: 'Chép lời (Whisper)', xem_khung: 'Nhìn khung hình',
   cat_khoang_lang: 'Cắt khoảng lặng', cat_tu_dem: 'Cắt từ đệm', mo_xuat: 'Mở hộp xuất',
+  chuan_bi_nguon: 'Chuẩn bị nguồn (nhập + chép lời)', de_xuat_dung: 'Bản đề xuất', dung_theo_de_xuat: 'Dựng theo đề xuất', hook_ab: 'Hook 3 giây đầu', cho_xuat_xong: 'Đợi xuất xong',
 };
 
 /** Chế độ: sửa theo lời (mặc định) · lên ý tưởng (kịch bản/hook/shot list, không sửa) · dựng nháp trọn từ một câu. */
@@ -28,11 +30,19 @@ const CHE_DO = {
     dau: '[CHẾ ĐỘ LÊN Ý TƯỞNG — chưa sửa bản dựng] Xem thư viện/khung/lời nếu liên quan, rồi đưa: 3 hook 3 giây đầu; kịch bản theo cảnh (lời + chữ trên màn hình); shot list (góc máy, khung dọc/ngang, ánh sáng, thời lượng); gợi ý buổi quay tới; phong cách dựng (nhịp cắt, chữ, nhạc, màu, chuyển cảnh). Ý người dùng: ',
   },
   'dung-nhap': {
-    ten: 'Dựng từ một câu', goiY: 'Ví dụ: Reel 30 s vui về buổi dạo phố, nhạc sôi động, chữ lớn, cắt theo nhịp',
-    dau: '[CHẾ ĐỘ DỰNG TỪ MỘT CÂU] Tự làm TRỌN bản nháp: xem danh_sach_video, đọc lời / xem khung để chọn đoạn hay, chọn khung xuất, cắt (chenDoan/catKhoangLang), chèn chữ & phụ đề, nhạc nền từ kho (nhỏ dưới giọng), chuyển cảnh, màu — rồi tóm tắt từng bước. Cả lượt là MỘT bước ⌘Z. Ý người dùng: ',
+    ten: 'Dựng từ một câu', goiY: 'Ví dụ: Reel 45 s giải thích Docker cho người mới, giọng vui (có thể kèm đường dẫn thư mục cảnh quay)',
+    dau: '[CHẾ ĐỘ DỰNG TỪ MỘT CÂU — dựng ngay] Tự làm TRỌN bản dựng: (1) danh_sach_video để chọn nguồn hợp ý rồi chuan_bi_nguon { nguon: [...] } (người dùng đưa thư mục cảnh quay thì truyền thuMuc) — nó chép lời và trả lời nói theo giây nguồn; (2) xem_khung vài khung của nguồn; (3) viết kịch bản theo cảnh (hook, ý chính, kết, kêu gọi), chọn đoạn hay cắt đúng đầu / cuối câu cho vừa thời lượng, chọn nhạc từ doc_kho; (4) de_xuat_dung { deXuat } để lưu; (5) dung_theo_de_xuat để dựng; (6) xem_khung 1–2 khung của bản dựng để kiểm rồi tóm tắt. Cả lượt là MỘT bước ⌘Z. Ý người dùng: ',
+  },
+  hook: {
+    ten: 'Hook A/B', goiY: 'Ví dụ: 3 cách mở khác nhau cho video này, xuất ra để mình so',
+    dau: '[CHẾ ĐỘ HOOK 3 GIÂY ĐẦU] Đọc dự án + lời nói (doc_phu_de / doc_loi_video) và xem_khung vài khung, rồi đề xuất 2–3 cách mở KHÁC HẲN nhau (câu hook + cảnh mở lấy từ nguồn + chữ lớn ≤ 6 từ). Gọi hook_ab { phuongAn: [...], hanhDong: "xuat" } để xuất mỗi phương án một tệp riêng (timeline không đổi), rồi cho_xuat_xong và báo tên từng tệp kèm chữ hook. Ý người dùng: ',
   },
 } as const;
 type CheDo = keyof typeof CHE_DO;
+
+/** Tuỳ chọn của chế độ "Dựng từ một câu": chỉ đề xuất (chưa sửa timeline) · dựng xong xuất luôn 3 tỉ lệ. */
+const DAU_CHI_DE_XUAT = '[CHẾ ĐỘ DỰNG TỪ MỘT CÂU — CHỈ ĐỀ XUẤT, chưa sửa timeline] Làm bước (1)–(4): danh_sach_video rồi chuan_bi_nguon { nguon: [...] } (người dùng đưa thư mục cảnh quay thì truyền thuMuc) để có lời nói theo giây nguồn; xem_khung vài khung; viết kịch bản theo cảnh (hook, ý chính, kết, kêu gọi), chọn đoạn hay (nguồn, a, b, lý do) vừa thời lượng, nhạc từ doc_kho, chữ trên màn hình; lưu bằng de_xuat_dung { deXuat }. DỪNG ở đó — KHÔNG gọi dung_theo_de_xuat, thuc_hien_lenh hay công cụ sửa nào. Tóm tắt bản đề xuất để người dùng duyệt trong app rồi bấm "Dựng theo đề xuất". Ý người dùng: ';
+const DUOI_XUAT_3 = '\n[Dựng xong thì xuất luôn 3 tỉ lệ: dung_theo_de_xuat { xuat: ["youtube","tiktok","vuong"] } rồi cho_xuat_xong, báo tên các tệp.]';
 
 const GOI_Y = [
   'Thêm tiêu đề "MÙA ĐÔNG" kiểu điện ảnh ở 3 giây đầu, chữ hiện từng từ',
@@ -60,6 +70,8 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   const [dang, datDang] = useState(false);
   const [co, datCo] = useState<{ co: boolean; viTri: string | null } | null>(null);
   const [model, datModel] = useState(() => localStorage.getItem('ctlt-tro-ly-model') ?? '');
+  const [chiDeXuat, datChiDeXuat] = useState(() => localStorage.getItem('ctlt-tro-ly-chi-de-xuat') === '1');
+  const [xuat3, datXuat3] = useState(() => localStorage.getItem('ctlt-tro-ly-xuat-3') === '1');
   const cuon = useRef<HTMLDivElement>(null);
   const chatRef = useRef(chat);
   chatRef.current = chat;
@@ -92,11 +104,12 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     const c = cau.trim();
     if (!c || dang) return;
     datO('');
-    them({ vai: 'nguoi', chu: cheDo === 'sua' ? c : `${CHE_DO[cheDo].ten}: ${c}` });
+    const deXuat = cheDo === 'dung-nhap' && chiDeXuat;
+    them({ vai: 'nguoi', chu: cheDo === 'sua' ? c : `${CHE_DO[cheDo].ten}${deXuat ? ' (chỉ đề xuất)' : ''}: ${c}` });
     datDang(true);
     const { phien, daCo } = chatRef.current;
     datLuotGop(`${TIEN_TO_LUOT}ai-${Date.now()}`);
-    const r = await window.ctlt.troLyHoi(CHE_DO[cheDo].dau + c, phien, daCo, model || undefined).finally(() => datLuotGop(null));
+    const r = await window.ctlt.troLyHoi((deXuat ? DAU_CHI_DE_XUAT : CHE_DO[cheDo].dau) + c + (cheDo === 'dung-nhap' && !deXuat && xuat3 ? DUOI_XUAT_3 : ''), phien, daCo, model || undefined).finally(() => datLuotGop(null));
     datDang(false);
     if (r.chuaCo) { datCo({ co: false, viTri: null }); return; }
     if (!r.ok) them({ vai: 'loi', chu: r.loi ?? 'Không xong.' });
@@ -146,6 +159,17 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
       <div className="phan-doan che-do-tro-ly" role="group" aria-label="Chế độ trợ lý">
         {(Object.keys(CHE_DO) as CheDo[]).map((k) => <button key={k} aria-pressed={cheDo === k} onClick={() => { datCheDo(k); localStorage.setItem('ctlt-tro-ly-che-do', k); }}>{CHE_DO[k].ten}</button>)}
       </div>
+      {cheDo === 'dung-nhap' && (
+        <div className="goi-y" style={{ display: 'flex', gap: 12, flexWrap: 'wrap', margin: '0 12px 6px' }}>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }} title="AI chỉ lập bản đề xuất (kịch bản + đoạn + nhạc + chữ) để bạn duyệt; chưa sửa timeline">
+            <input type="checkbox" checked={chiDeXuat} onChange={(e) => { datChiDeXuat(e.target.checked); localStorage.setItem('ctlt-tro-ly-chi-de-xuat', e.target.checked ? '1' : '0'); }} /> Chỉ đề xuất
+          </label>
+          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, opacity: chiDeXuat ? 0.5 : 1 }} title="Dựng xong xuất luôn 16:9 + 9:16 + 1:1">
+            <input type="checkbox" checked={xuat3 && !chiDeXuat} disabled={chiDeXuat} onChange={(e) => { datXuat3(e.target.checked); localStorage.setItem('ctlt-tro-ly-xuat-3', e.target.checked ? '1' : '0'); }} /> Xuất luôn 3 tỉ lệ
+          </label>
+        </div>
+      )}
+      <DeXuatDung mucId={mucId} ban={dang} />
       <div className="dong-chat" ref={cuon}>
         {!chat.dong.length && (
           <div className="trong-rong" style={{ padding: '18px 8px' }}>

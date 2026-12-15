@@ -536,7 +536,9 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .thuoc-tinh-bang dl.phim-tat dt, .thuoc-tinh-bang dl.phim-tat dd { margin: 0; }
 .thuoc-tinh-bang dl.phim-tat dd { color: var(--chu-phu); font-size: var(--co-11); }
 
-.keo-doi { background: var(--mat); cursor: row-resize; }
+.keo-doi { position: relative; background: var(--mat); cursor: row-resize; }
+.keo-doi::after { content: ''; position: absolute; left: 50%; top: 2px; width: 28px; height: 1px; margin-left: -14px; background: var(--vien); box-shadow: 0 2px 0 var(--vien); }
+.keo-doi:hover::after { background: var(--chu-mo); box-shadow: 0 2px 0 var(--chu-mo); }
 .keo-doi:hover, .keo-doi:active { background: var(--mat-3); }
 
 /* ── Timeline ─────────────────────────────────────────────────────────────────────────────────
@@ -559,7 +561,7 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .dau-ranh .ten-ranh[aria-selected='true'] { color: var(--chu); background: var(--mat-3); }
 .cuon-tl { overflow: auto; position: relative; min-width: 0; background: var(--nen-sau); }
 .noi-tl { position: relative; min-height: 100%; }
-.thuoc { position: sticky; top: 0; z-index: 3; height: 24px; background: var(--mat); border-bottom: 1px solid var(--vien-nhat); cursor: pointer; }
+.thuoc { position: sticky; top: 0; z-index: 5; height: 24px; background: var(--mat); border-bottom: 1px solid var(--vien-nhat); cursor: pointer; }
 .thuoc .vach { position: absolute; bottom: 0; height: 4px; width: 1px; background: var(--vien); }
 .thuoc .vach.lon { height: 9px; background: var(--chu-mo); }
 .thuoc .so-tg { position: absolute; top: 3px; font-size: var(--co-10); color: var(--chu-mo); transform: translateX(3px); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -622,7 +624,7 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .song-am.goc { color: var(--goc); }
 
 /* Đầu phát: vạch 1px màu nhấn + đầu ngũ giác trên thước */
-.dau-phat { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--nhan); z-index: 4; pointer-events: none; }
+.dau-phat { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--nhan); z-index: 6; pointer-events: none; }
 .dau-phat::before { content: ''; position: absolute; top: 0; left: -5px; width: 11px; height: 13px; background: var(--nhan); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); }
 .moc-io { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--nhan) 12%, transparent); border-left: 1px solid var(--nhan); border-right: 1px solid var(--nhan); pointer-events: none; z-index: 2; }
 
@@ -872,3 +874,21 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .o-hu:hover .o-hu-anh { color: var(--chu); }
 .dong-ban .ten-am { display: inline-flex; align-items: center; gap: 6px; }
 .dong-ban .ten-am svg { color: var(--chu-mo); }
+
+/* ── Timeline: storyline ghim đáy + lớp phủ gọn (15/12) ──
+ * Nhóm chính (video, phụ đề, tiếng, nhạc) sticky bottom trong cả khung cuộn lẫn cột tên; lớp phủ cuộn phía trên.
+ * .nhom-phu là ngữ cảnh xếp lớp riêng nên khối đang chọn (z 1) không đè lên nhóm ghim. */
+.nhom-phu { position: relative; z-index: 0; }
+.nhom-chinh { position: sticky; bottom: 0; z-index: 2; background: var(--nen-sau); border-top: 1px solid var(--vien); box-shadow: 0 -6px 10px -6px rgba(0, 0, 0, 0.6); }
+.dau-ranh .nhom-chinh { background: var(--mat); }
+.dau-ranh .o-thuoc { position: sticky; top: 0; z-index: 1; background: var(--mat); display: flex; align-items: center; padding: 0 4px; }
+.dau-ranh .ten-ranh span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cho-noi, .vach-dd, .moc-io { z-index: 3; }
+.nut-gon { display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 6px; border: 0; border-radius: var(--bo-1); background: transparent; color: var(--chu-mo); font: 500 var(--co-10) var(--font); cursor: pointer; }
+.nut-gon:hover { background: var(--mat-3); color: var(--chu); }
+.nut-gon:focus-visible { outline: 1px solid var(--nhan); outline-offset: -1px; }
+.nut-gon .so { color: var(--chu-phu); font-variant-numeric: tabular-nums; }
+.dong-tg.gon .ranh-phu, .dong-tg.gon .ten-ranh.phu { height: 15px; }
+.dong-tg.gon .ten-ranh.phu { font-size: var(--co-10); color: var(--chu-mo); }
+.dong-tg.gon .ranh-phu .khoi-tl { top: 1px; bottom: 1px; font-size: var(--co-10); line-height: 12px; }
+.dong-tg.gon .ranh-phu .khoi-tl svg { display: none; }

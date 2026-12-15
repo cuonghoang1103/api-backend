@@ -54,6 +54,8 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const [cuonX, datCuonX] = useState(0);
   const [zoom, datZoom] = useState(0);
   const [hit, datHit] = useState(true);
+  // Lớp phủ gọn: null = tự động (gọn khi > 5 rãnh phủ), true/false = người dùng chọn — nhớ giữa các lần mở.
+  const [gonTay, datGonTay] = useState<boolean | null>(() => { const v = localStorage.getItem('td-tl-gon'); return v === '1' ? true : v === '0' ? false : null; });
   const [keoClip, datKeoClip] = useState<{ id: string; x: number; viTri: number } | null>(null);
   const dai = Math.max(1, tong);
   const chuoi = duAn.chuoi;
@@ -282,9 +284,15 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   }, [chuoi, dauClip, pps, cuonX, rongNhin, dpr, tuLieuCua, duAn.amThanh]);
 
   const lopTren = [...duAn.lop].reverse();
-  const ranh: Array<{ k: string; ten: string; mau: string; cao?: number }> = [
+  // Hai nhóm rãnh, như storyline của Final Cut: lớp phủ cuộn phía trên; video chính + phụ đề + tiếng + nhạc
+  // là nhóm CHÍNH, ghim ở đáy khung cuộn (sticky) nên không bao giờ bị 9 lớp chữ đẩy khuất.
+  const ranhPhu: Array<{ k: string; ten: string; mau: string }> = [
     ...lopTren.map((l) => ({ k: l.id, ten: TEN_LOP(l), mau: l.loai === 'chu' ? 'var(--clip-chu)' : l.loai === 'anh' ? 'var(--clip-anh)' : 'var(--clip-hinh)' })),
     ...(duAn.videoPhu.length ? [{ k: 'r-vp', ten: 'Video phủ', mau: 'var(--clip-phu)' }] : []),
+  ];
+  const gon = gonTay ?? ranhPhu.length > 5;
+  const doiGon = () => { const v = !gon; datGonTay(v); localStorage.setItem('td-tl-gon', v ? '1' : '0'); };
+  const ranhChinh: Array<{ k: string; ten: string; mau: string; cao?: number }> = [
     { k: 'video', ten: `Video · ${chuoi.length} clip`, mau: 'var(--clip-video)', cao: CAO_VIDEO },
     ...(cauVi.length ? [{ k: 'pd-vi', ten: 'Phụ đề Việt', mau: 'var(--viet)' }] : []),
     ...(cauGoc.length ? [{ k: 'pd-goc', ten: 'Phụ đề gốc', mau: 'var(--goc)' }] : []),
@@ -292,13 +300,18 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
     ...(duAn.amPhu.some((m) => m.kieu === 'nhac') ? [{ k: 'r-nhac', ten: 'Nhạc nền', mau: 'var(--goc)' }] : []),
     ...(duAn.amPhu.some((m) => m.kieu === 'sfx') ? [{ k: 'r-sfx', ten: 'Hiệu ứng âm', mau: 'var(--clip-hinh)' }] : []),
   ];
+  // Cột tên rãnh phải cao đúng bằng vùng nhìn của khung cuộn (trừ thanh cuộn ngang) thì nhóm ghim đáy mới thẳng hàng.
+  useLayoutEffect(() => {
+    const c = cuon.current; const d = dau.current;
+    if (c && d) d.style.marginBottom = `${c.offsetHeight - c.clientHeight}px`;
+  });
   const x = (s: number) => s * pps;
   const ioA = io.vao !== null && io.ra !== null ? Math.min(io.vao, io.ra) : null;
   const ioB = io.vao !== null && io.ra !== null ? Math.max(io.vao, io.ra) : null;
   const clipChon = chuoi.find((c) => c.id === chon) ?? null;
 
   return (
-    <section className="dong-tg" aria-label="Dòng thời gian">
+    <section className={`dong-tg${gon ? ' gon' : ''}`} aria-label="Dòng thời gian">
       <div className="cong-cu-tl">
         <button className="nut trong nho" data-goi-y="Tách clip tại đầu phát (S hoặc ⌘B)" onClick={() => thucHien({ loai: 'catTai', t })}>{Icon.keo(13)} Tách</button>
         <button className="nut trong nho" data-goi-y="Bỏ phần trước đầu phát (Q)" onClick={() => thucHien({ loai: 'tachXoa', t, phia: 'truoc' })}>Cắt trước</button>
@@ -318,12 +331,25 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
       </div>
 
       <div className="dau-ranh" ref={dau}>
-        <div className="o-thuoc" />
-        {ranh.map((r) => (
-          <div key={r.k} className="ten-ranh" style={r.cao ? { height: r.cao } : undefined} aria-selected={r.k === chon} onClick={() => { if (duAn.lop.some((l) => l.id === r.k)) datChon(r.k); }} data-goi-y={r.ten}>
-            <i style={{ background: r.mau }} /><span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.ten}</span>
+        <div className="o-thuoc">
+          {ranhPhu.length > 0 && (
+            <button className="nut-gon" aria-pressed={gon} onClick={doiGon} data-goi-y={gon ? 'Mở rộng rãnh lớp phủ' : 'Thu gọn rãnh lớp phủ — nhóm video chính luôn ghim ở dưới'}>
+              <span className="so">{ranhPhu.length}</span> lớp phủ {gon ? Icon.xuong(10) : Icon.len(10)}
+            </button>
+          )}
+        </div>
+        {ranhPhu.map((r) => (
+          <div key={r.k} className="ten-ranh phu" aria-selected={r.k === chon} onClick={() => { if (duAn.lop.some((l) => l.id === r.k)) datChon(r.k); }} data-goi-y={r.ten}>
+            <i style={{ background: r.mau }} /><span>{r.ten}</span>
           </div>
         ))}
+        <div className="nhom-chinh">
+          {ranhChinh.map((r) => (
+            <div key={r.k} className="ten-ranh" style={r.cao ? { height: r.cao } : undefined} data-goi-y={r.ten}>
+              <i style={{ background: r.mau }} /><span>{r.ten}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div
@@ -355,8 +381,9 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
             ))}
           </div>
 
+          <div className="nhom-phu">
           {lopTren.map((l) => (
-            <div key={l.id} className="ranh" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
+            <div key={l.id} className="ranh ranh-phu" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
               <div
                 className={`khoi-tl ${l.loai}${l.an ? ' an' : ''}`}
                 aria-selected={l.id === chon}
@@ -373,7 +400,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
           ))}
 
           {duAn.videoPhu.length > 0 && (
-            <div className="ranh" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
+            <div className="ranh ranh-phu" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
               {duAn.videoPhu.map((v) => (
                 <div
                   key={v.id}
@@ -390,6 +417,8 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
               ))}
             </div>
           )}
+          </div>
+          <div className="nhom-chinh">
           <div className="ranh ranh-video" style={{ height: CAO_VIDEO }} onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
             {chuoi.map((c, i) => {
               const l = x(dauClip[i]);
@@ -483,6 +512,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
               ))}
             </div>
           ))}
+          </div>
 
           {dauClip.slice(1).map((s) => <div key={`n${s}`} className="cho-noi" style={{ left: x(s), top: CAO_THUOC }} />)}
           {ioA !== null && ioB !== null && <div className="moc-io" style={{ left: x(ioA), width: Math.max(1, x(ioB - ioA)), top: CAO_THUOC }} />}

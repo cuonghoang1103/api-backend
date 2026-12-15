@@ -5,6 +5,7 @@
  *  - hiệu ứng theo nhịp (punch zoom, rung, chớp sáng, tách màu RGB) trên các mốc beat,
  *  - màu toàn bài: LUT (kho) + độ mạnh, sáng/tương phản/bão hoà/nhiệt độ, hạt phim, tối viền, lớp phủ kho có hoà trộn.
  */
+import { noiLocMau, sangRgb, sangYuv } from './mau709';
 
 /** Kiểu chuyển cảnh dựng sẵn (ngoài `xfade:<tên>` lấy thẳng từ kho). */
 export const CHUYEN_SAN: Record<string, { ten: string; xfade: string; them?: 'mo-ngang' | 'xoay' | 'nhieu' | 'mo' }> = {
@@ -160,10 +161,11 @@ export function locMau(m: MauToanBai, lutTuyetDoi: string | null, nhan: string, 
   const moi = () => `[mau${(k += 1)}]`;
   if (lutTuyetDoi) {
     const tep = lutTuyetDoi.replace(/\\/g, '/').replace(/:/g, '\\\\:').replace(/'/g, "\\\\'");
-    if (m.lutManh >= 0.999) { const o = moi(); loc.push(`${vao}lut3d=file='${tep}':interp=tetrahedral${o}`); vao = o; }
+    // LUT là phép RGB: vào/ra RGB theo BT.709 tường minh (mau709.ts) — để ffmpeg tự đổi thì ra 601, lệch khung xem.
+    if (m.lutManh >= 0.999) { const o = moi(); loc.push(`${vao}${sangRgb('gbrp')},lut3d=file='${tep}':interp=tetrahedral,${sangYuv()}${o}`); vao = o; }
     else {
       const a = moi(); const b = moi(); const c = moi(); const o = moi();
-      loc.push(`${vao}split=2${a}${b}`, `${b}lut3d=file='${tep}':interp=tetrahedral${c}`, `${a}${c}blend=all_mode=normal:all_opacity=${s3(m.lutManh)}${o}`);
+      loc.push(`${vao}${sangRgb('gbrp')},split=2${a}${b}`, `${b}lut3d=file='${tep}':interp=tetrahedral${c}`, `${a}${c}blend=all_mode=normal:all_opacity=${s3(m.lutManh)},${sangYuv()}${o}`);
       vao = o;
     }
   }
@@ -183,7 +185,7 @@ export function locMau(m: MauToanBai, lutTuyetDoi: string | null, nhan: string, 
     bo.push(`huesaturation=hue=${s3(v.sac)}:saturation=${s3(v.bao)}:intensity=${s3(v.sang * 0.5)}:colors=${DAI_MAU[k].ff}:strength=1`);
   }
   if (m.hat > 0) bo.push(`noise=c0s=${Math.round(4 + m.hat * 26)}:c0f=t+u`);
-  if (bo.length) { const o = moi(); loc.push(`${vao}${bo.join(',')}${o}`); vao = o; }
+  if (bo.length) { const o = moi(); loc.push(`${vao}${noiLocMau(bo)}${o}`); vao = o; }
   loc.push(`${vao}null${ra}`);
   return loc;
 }

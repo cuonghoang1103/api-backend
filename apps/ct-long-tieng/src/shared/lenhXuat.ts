@@ -13,6 +13,7 @@ import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip,
 import { chuoiLamSach, type LamSachThu } from './lamSachThu';
 import { chanFfmpeg, chuoiKenhFfmpeg, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
 import { gopDoanLook, locLookDoan, type Look } from './look';
+import { noiLocMau, sangRgb, sangYuv, THE_MAU_709 } from './mau709';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
 export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number; theo?: Array<{ t: number; x: number; y: number }> } | { kieu: 'nen-mo' };
@@ -208,7 +209,7 @@ export function locMatNaTron(w: number, ra: string): string {
   return `color=c=white:s=${w}x${w}:r=1:d=1,format=gray,geq=lum='clip((W/2-${KC_TAM})*255+128,0,255)'${ra}`;
 }
 export function locVanhTron(w: number, mau: string, day: number, ra: string): string {
-  return `color=c=0x${mau.slice(1)}:s=${w}x${w}:r=1:d=1,format=yuva420p,geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((${KC_TAM}-(W/2-${s3(day)}))*255+128,0,255)*clip((W/2-${KC_TAM})*255+128,0,255)/255'${ra}`;
+  return `color=c=0x${mau.slice(1)}:s=${w}x${w}:r=1:d=1,format=rgb24,${sangYuv('yuva420p')},geq=lum='lum(X,Y)':cb='cb(X,Y)':cr='cr(X,Y)':a='clip((${KC_TAM}-(W/2-${s3(day)}))*255+128,0,255)*clip((W/2-${KC_TAM})*255+128,0,255)/255'${ra}`;
 }
 
 /** Chuỗi lọc đưa một luồng hình `vao` vào khung W×H theo `vua`, kết thúc ở nhãn `ra`. */
@@ -385,7 +386,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const daiTruoc = truoc.padT + truoc.tT / truoc.vT + truoc.dai + truoc.tS / truoc.vS + truoc.padS;
       const a = lay(c.i - 1);
       const b = lay(c.i);
-      loc.push(`${a}trim=start=${s3(daiTruoc - d)},setpts=PTS-STARTPTS[ga${c.i}]`, `${b}trim=duration=${s3(d)},setpts=PTS-STARTPTS[gb${c.i}]`);
+      loc.push(`${a}trim=start=${s3(daiTruoc - d)},setpts=PTS-STARTPTS,${sangRgb('rgb24')}[ga${c.i}]`, `${b}trim=duration=${s3(d)},setpts=PTS-STARTPTS,${sangRgb('rgb24')}[gb${c.i}]`);
       ra.push([`[ga${c.i}]`, c.raA], [`[gb${c.i}]`, c.raB]);
     }
     for (const [i, ds] of dung) loc.push(ds.length > 1 ? `[v${i}]split=${ds.length}${ds.join('')}` : `[v${i}]null${ds[0]}`);
@@ -418,7 +419,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const k = iGL.get(i);
       if (k === undefined || bt[i].d <= 0) continue;
       const o = lech - bt[i].d / 2;
-      loc.push(`[${k}:v]scale=${W}:${H},format=yuv420p,setpts=PTS-STARTPTS+${s3(o)}/TB[gl${i}]`);
+      loc.push(`[${k}:v]scale=${W}:${H}:out_color_matrix=bt709:out_range=tv,format=yuv420p,setpts=PTS-STARTPTS+${s3(o)}/TB[gl${i}]`);
       loc.push(`${nhanG}[gl${i}]overlay=0:0:eof_action=pass:enable='between(t,${s3(o)},${s3(o + bt[i].d - 0.5 / t.fps)})'[vgl${i}]`);
       nhanG = `[vgl${i}]`;
     }
@@ -464,7 +465,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       loc.push(`${nhanG}[vp${j}]overlay=x=${x}:y=${y}:eof_action=pass:format=auto:enable='between(t,${s3(v.batDau)},${s3(v.batDau + dai)})'[vpo${j}]`);
       nhanG = `[vpo${j}]`;
     });
-    loc.push(`${nhanG}${sau.length ? `${sau.join(',')},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
+    loc.push(`${nhanG}${sau.length ? `${noiLocMau(sau)},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
     // Look (K1) nằm SAU màu toàn bài: theo từng đoạn clip (look riêng của clip ghi đè look dự án).
     const doanLk = t.look?.some((x) => x) ? gopDoanLook(t.clip.map((_, i) => ({ dai: bt[i].dai, look: t.look![i]?.look ?? null }))) : [];
     const raMau = doanLk.some((x) => x.look) ? '[vmk]' : '[vc]';
@@ -473,7 +474,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       if (iLopPhu >= 0 && m.lopPhu) {
         loc.push(...locMau(m, t.mau.lut, '[vh]', '[vm0]'));
         loc.push(`[${iLopPhu}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${t.fps},format=gbrp[lp]`);
-        loc.push(`[vm0]format=gbrp[vm1]`, `[vm1][lp]blend=all_mode=${BLEND_FFMPEG[m.lopPhu.cheDo]}:all_opacity=${s3(m.lopPhu.doMo)}:shortest=1,format=yuv420p${raMau}`);
+        loc.push(`[vm0]${sangRgb('gbrp')}[vm1]`, `[vm1][lp]blend=all_mode=${BLEND_FFMPEG[m.lopPhu.cheDo]}:all_opacity=${s3(m.lopPhu.doMo)}:shortest=1,${sangYuv()}${raMau}`);
       } else loc.push(...locMau(m, t.mau.lut, '[vh]', raMau));
     } else loc.push(`[vh]null${raMau}`);
     if (raMau !== '[vc]') {
@@ -486,7 +487,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     // Lượt trung gian luôn H.264 (kể cả khi bản cuối là HEVC): chỉ để lượt 2 đọc lại, không tới tay người dùng.
     if (t.maHoa !== 'libx264') args.push('-c:v', 'h264_videotoolbox', '-b:v', '40M');
     else args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12');
-    args.push('-pix_fmt', 'yuv420p', '-f', 'mp4', t.ra);
+    args.push('-pix_fmt', 'yuv420p', ...THE_MAU_709, '-f', 'mp4', t.ra);
     return args;
   }
   let nhanHinh = '[vc]';
@@ -500,7 +501,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       let k = 0;
       kieu.forEach((kp, j) => {
         const nen = kp === 'mo' ? `[xb${j}]boxblur=luma_radius=${Math.round(Math.min(W, H) / 30)}:luma_power=2[xn${j}]`
-          : `color=c=${kp === 'den' ? 'black' : kp === 'trang' ? 'white' : '0x00b140'}:s=${W}x${H}:r=${t.fps},trim=duration=${s3(tong)}[xn${j}]`;
+          : `color=c=${kp === 'den' ? 'black' : kp === 'trang' ? 'white' : '0x00b140'}:s=${W}x${H}:r=${t.fps},format=rgb24,${sangYuv()},trim=duration=${s3(tong)}[xn${j}]`;
         loc.push(`${nhanHinh}split=${kp === 'mo' ? 3 : 2}[xg${j}][xq${j}]${kp === 'mo' ? `[xb${j}]` : ''}`);
         loc.push(nen);
         loc.push(`[xq${j}][mk${k}]alphamerge[xng${j}]`, `[xn${j}][xng${j}]overlay=format=auto[xr${j}]`);
@@ -511,7 +512,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       });
       if (iPhuSau >= 0) {
         // Chữ SAU người: phủ lên nền, rồi dán lại người (lấy từ chính khung đó qua mặt nạ) lên trên.
-        loc.push(`[${iPhuSau}:v]format=rgba,scale=${W}:${H}[phus]`);
+        loc.push(`[${iPhuSau}:v]format=rgba,scale=${W}:${H}:out_color_matrix=bt709:out_range=tv,format=yuva420p[phus]`);
         loc.push(`${nhanHinh}split=2[sn0][sn1]`, `[sn0][phus]overlay=0:0:eof_action=pass:format=auto[snp]`, `[sn1][mk${k}]alphamerge[sng]`, `[snp][sng]overlay=format=auto,format=yuv420p[vsn]`);
         nhanHinh = '[vsn]';
       }
@@ -589,13 +590,13 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   }
   tangHoa.forEach((h, j) => {
     // Hoà trộn: trộn cả khung (RGB phẳng) theo chế độ, rồi chỉ giữ chỗ lớp có hình (alpha của tầng).
-    loc.push(`[${iHoa0 + j}:v]format=rgba,scale=${W}:${H},split=2[hc${j}][ha${j}]`, `[ha${j}]alphaextract[hm${j}]`, `[hc${j}]format=gbrap[hr${j}]`);
-    loc.push(`${nhanHinh}split=2[hv${j}][hb${j}]`, `[hb${j}]format=gbrap[hg${j}]`, `[hg${j}][hr${j}]blend=all_mode=${h.che}[hx${j}]`);
-    loc.push(`[hx${j}][hm${j}]alphamerge[hy${j}]`, `[hv${j}][hy${j}]overlay=format=auto,format=yuv420p[ho${j}]`);
+    loc.push(`[${iHoa0 + j}:v]format=rgba,scale=${W}:${H},split=2[hc${j}][ha${j}]`, `[ha${j}]alphaextract[hm${j}]`, `[hc${j}]format=gbrp[hr${j}]`);
+    loc.push(`${nhanHinh}split=2[hv${j}][hb${j}]`, `[hb${j}]${sangRgb('gbrp')}[hg${j}]`, `[hg${j}][hr${j}]blend=all_mode=${h.che}[hx${j}]`);
+    loc.push(`[hx${j}][hm${j}]alphamerge,${sangYuv('yuva420p')}[hy${j}]`, `[hv${j}][hy${j}]overlay=format=auto,format=yuv420p[ho${j}]`);
     nhanHinh = `[ho${j}]`;
   });
   if (iPhu >= 0) {
-    loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H}[phu]`);
+    loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H}:out_color_matrix=bt709:out_range=tv,format=yuva420p[phu]`);
     loc.push(`${nhanHinh}[phu]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vra]`);
   } else loc.push(`${nhanHinh}format=yuv420p[vra]`);
   args.push('-filter_complex', loc.join(';'));
@@ -603,7 +604,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (coAmRa) args.push('-map', nhanAm);
   t.phuDeMem.forEach((_, i) => args.push('-map', `${iSrt0 + i}:s`));
 
-  args.push(...doiSoMaHoa(t.maHoa, t.chatLuong, !!t.vtQ));
+  args.push(...doiSoMaHoa(t.maHoa, t.chatLuong, !!t.vtQ), ...THE_MAU_709);
   if (coAmRa) args.push('-c:a', 'aac', '-b:a', '192k');
   if (t.phuDeMem.length) {
     args.push('-c:s', 'mov_text');

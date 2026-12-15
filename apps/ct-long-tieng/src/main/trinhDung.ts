@@ -36,6 +36,7 @@ import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, laMauMacDinh, locMau } from '.
 import { locLook, lookCoTacDung, type Look } from '../shared/look';
 import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
 import { boTriClip, docTienDo, dungLenhXuat, locVua, thuTuMaHoa, vietDsPhu } from '../shared/lenhXuat';
+import { sangRgb } from '../shared/mau709';
 import { docSrt } from '../shared/srt';
 import { chayFfmpeg, doTep, dsMaHoaXuat, layFfmpeg } from './doVideo';
 import { doCacKenh, docDoAm, ghiDoAm, type KetQuaDoAm, type TenKenhDo } from './mixerDo';
@@ -716,7 +717,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
     // Người tách khỏi nền ở khung này (PNG trong suốt) — để xem trước chữ SAU người khi dừng.
     const tamRaw = path.join(os.tmpdir(), `ctlt-ng-${process.pid}-${Date.now()}`);
     try {
-      const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tep, '-filter_complex', locVua('[0:v]', vua, W, H, '[ra]', 'format=bgra').join(';'), '-map', '[ra]', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgra', `${tamRaw}.bgra`], 30_000);
+      const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tep, '-filter_complex', locVua('[0:v]', vua, W, H, '[ra]', sangRgb('bgra')).join(';'), '-map', '[ra]', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgra', `${tamRaw}.bgra`], 30_000);
       if (r1.ma !== 0) return { ok: false, loi: 'Không trích được khung.' };
       const mk = await matNguoiAnh(await fsp.readFile(`${tamRaw}.bgra`), W, H);
       if (!mk) return { ok: false, loi: 'Không tách được người (chỉ có trên macOS).' };
@@ -736,7 +737,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   const loc = [...locVua('[0:v]', vua, W, H, '[v0]', `${zmLoc ? `${zmLoc},` : ''}format=yuv420p`)];
   if (lopPhu && d.mau.lopPhu) {
     loc.push(...locMau(d.mau, lut, '[v0]', '[m0]'));
-    loc.push(`[1:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},format=gbrp[lp]`, '[m0]format=gbrp[m1]', `[m1][lp]blend=all_mode=${BLEND_FFMPEG[d.mau.lopPhu.cheDo]}:all_opacity=${d.mau.lopPhu.doMo}[ra]`);
+    loc.push(`[1:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},format=gbrp[lp]`, `[m0]${sangRgb('gbrp')}[m1]`, `[m1][lp]blend=all_mode=${BLEND_FFMPEG[d.mau.lopPhu.cheDo]}:all_opacity=${d.mau.lopPhu.doMo}[ra]`);
   } else loc.push(...locMau(d.mau, lut, '[v0]', '[ra]'));
   // Look (K1) của clip ở giây T, sau màu toàn bài — cùng hàm với bản xuất. Hạt lấy khung 0 của nguồn nhiễu.
   const lk = await lookCuaClip([c.look ?? d.look]);
@@ -746,6 +747,10 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
     loc[i] = loc[i].replace(/\[ra\]$/, '[rm]');
     loc.push(...locLook(lk[0].look, lk[0].lut, W, H, 30, '[rm]', '[ra]'));
   }
+  // Ra RGB theo BT.709 (hệ màu bản xuất) TRƯỚC khi ghi JPEG: để mjpeg tự đổi yuv420p ⇒ yuvj420p thì dữ liệu 709 bị
+  // trình duyệt đọc theo 601 của JPEG ⇒ "khung màu thật" lệch ΔE ~1,4 (p95 4,7) so với bản xuất.
+  loc[loc.length - 1] = loc[loc.length - 1].replace(/\[ra\]$/, '[rx]');
+  loc.push(`[rx]${sangRgb('rgb24')}[ra]`);
   const tam = path.join(os.tmpdir(), `ctlt-mau-${process.pid}-${Date.now()}.jpg`);
   const args = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tep];
   if (lopPhu) args.push('-ss', '0.5', '-i', lopPhu);

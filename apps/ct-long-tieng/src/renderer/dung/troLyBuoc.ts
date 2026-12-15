@@ -66,6 +66,12 @@ export function tenGon(ten: string): string {
   return ten.replace(/^mcp__[a-z0-9]+__/i, '').replace(/_/g, ' ').trim() || 'bước';
 }
 
+/** Bước đã xong / lỗi / dừng: bỏ chữ "Đang" ("Đang cắt đoạn lặng" ⇒ "Cắt đoạn lặng"). */
+export function cauDaXong(chu: string): string {
+  const r = chu.replace(/^Đang\s+/, '');
+  return r ? r[0].toUpperCase() + r.slice(1) : chu;
+}
+
 /** Câu một bước công cụ (có thể kèm chi tiết JSON cho người muốn xem kỹ). */
 export function cauBuoc(ten: string, input?: unknown): { chu: string; chiTiet?: string } {
   const ngan = ten.replace(/^mcp__ctlt__/, '');

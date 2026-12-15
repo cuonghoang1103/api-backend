@@ -4,7 +4,7 @@ import path from 'node:path';
 import { duAnMoi, type DuAn } from '../../shared/duAn';
 import { ghiLichSu, hoanTac, lamLai, lichSuMoi, TIEN_TO_LUOT, type LichSu } from '../../shared/lenh';
 import {
-  CAU_BUOC, CHIP_CO_DINH, buocCongThuc, cauBuoc, chipTheoNguCanh, chuTienDo, ketThucLuot, kiemHoanTacLuot, loiBuocLuot,
+  CAU_BUOC, CHIP_CO_DINH, buocCongThuc, cauBuoc, cauDaXong, chipTheoNguCanh, chuTienDo, ketThucLuot, kiemHoanTacLuot, loiBuocLuot,
   luotMoi, nguCanhChip, tenGon, themBuocLuot, tienDoLuot, vungThayDoi, xongBuocLuot,
 } from './troLyBuoc';
 
@@ -34,6 +34,11 @@ describe('bảng tên bước (CAU_BUOC)', () => {
   it('ví dụ theo yêu cầu', () => {
     expect(cauBuoc('mcp__ctlt__cat_khoang_lang').chu).toBe('Đang cắt đoạn lặng');
     expect(cauBuoc('tao_phu_de').chu).toBe('Đang thêm phụ đề');
+  });
+  it('bước xong bỏ chữ "Đang"; câu không có "Đang" giữ nguyên', () => {
+    expect(cauDaXong('Đang cắt đoạn lặng')).toBe('Cắt đoạn lặng');
+    expect(cauDaXong('cong cu moi')).toBe('Cong cu moi');
+    expect(cauDaXong('Đang ')).toBe('Đang ');
   });
   it('thiếu tên ⇒ tên gọn, không vỡ', () => {
     expect(cauBuoc('mcp__ctlt__cong_cu_moi_toanh').chu).toBe('cong cu moi toanh');

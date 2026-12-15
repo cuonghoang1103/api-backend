@@ -63,11 +63,13 @@ describe('hàng đợi: chặn bài chưa duyệt', () => {
     await expect(h.duyet(p.ma, [id], true)).rejects.toThrow(/hộp thoại/);
     await expect(h.duyet('phieu-gia', [id], await xn())).rejects.toThrow(/Phiếu/);
     await expect(h.dangNgay(p.ma, id, undefined)).rejects.toThrow(/hộp thoại/);
+    await h.chay();
+    expect(goi).toHaveLength(0);
     // Giấy dùng MỘT lần.
     const g = await xn();
     await h.duyet(p.ma, [id], g);
+    await h.chay(); // chờ lượt nền xong — không thì nó ghi vào `goi` của test sau (test chập chờn)
     await expect(h.duyet(h.moPhieu([id]).ma, [id], g)).rejects.toThrow(/hộp thoại/);
-    expect(goi).toHaveLength(0);
   });
   it('nội dung đổi sau khi mở màn duyệt (agent sửa giữa chừng) ⇒ bài đó bị từ chối', async () => {
     const h = taoHang();

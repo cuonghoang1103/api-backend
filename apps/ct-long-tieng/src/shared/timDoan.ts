@@ -229,6 +229,8 @@ export function chuaHetY(cau: CauNgan[], i: number, dauCau: boolean): boolean {
   const sau = cau[i + 1];
   if (!sau) return false;
   const khe = sau.a - cau[i].b;
+  // Mảnh kết bằng dấu phẩy ("Specific chỉ có ai," | "cái gì, ở đâu.") thì luôn nói tiếp, kể cả khi Whisper không chấm câu.
+  if (/[,;:]["”’)\]]*\s*$/.test(cau[i].chu) && khe < 1.5) return true;
   return dauCau ? !HET_Y.test(cau[i].chu) && khe < 1.5 : khe < 0.2;
 }
 /** Câu i cần câu trước mới hiểu: mở bằng từ nối (khe < 1,5 s) hoặc câu trước chưa hết ý. */
@@ -271,7 +273,8 @@ export function tuKhoaVideo(cm: ChiMucVideo, toiDa = 12): string[] {
   const tf = new Map<string, number>();
   for (const d of docs) for (const x of d) { df.set(x, (df.get(x) ?? 0) + 1); }
   for (const d of docs) for (const x of d) tf.set(x, (tf.get(x) ?? 0) + 1);
-  return [...df.keys()].filter((x) => x.length >= 3 && !DUNG.has(x) && !/^\d+$/.test(x) && (df.get(x) ?? 0) >= 2 && (df.get(x) ?? 0) < docs.length * 0.6)
+  const dfMin = docs.length >= 6 ? 2 : 1;
+  return [...df.keys()].filter((x) => x.length >= 3 && !DUNG.has(x) && !/^\d+$/.test(x) && (df.get(x) ?? 0) >= dfMin && (docs.length < 6 || (df.get(x) ?? 0) < docs.length * 0.6))
     .sort((x, y) => (tf.get(y) ?? 0) * Math.log(docs.length / (df.get(y) ?? 1)) - (tf.get(x) ?? 0) * Math.log(docs.length / (df.get(x) ?? 1)))
     .slice(0, toiDa);
 }

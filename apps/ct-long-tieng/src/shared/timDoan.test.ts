@@ -209,4 +209,13 @@ describe('chỉ mục thật', () => {
       expect(r.doan.some((d) => /subscribe/i.test(d.loi ?? ''))).toBe(false);
     });
   }
+  it('ghi chép: bản 60 s không mở đoạn bằng nửa sau của câu bị phẩy cắt ("cái gì, ở đâu.")', () => {
+    const cm = that('ghi-chep');
+    const r = chonBanHayNhat(cm, 60);
+    for (const d of r.doan) {
+      const j = cm.loi.cau.findIndex((c) => c.a >= d.tu - 0.05);
+      const truoc = cm.loi.cau[j - 1];
+      if (truoc && cm.loi.cau[j].a - truoc.b < 1.5) expect(/,\s*$/.test(truoc.chu), `đoạn ${d.tu} mở sau "${truoc.chu}"`).toBe(false);
+    }
+  });
 });

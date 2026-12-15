@@ -9,8 +9,20 @@ import type { ThucHien } from './TrinhDung';
 import { datLuotGop } from './troLyCongCu';
 import { DeXuatDung } from './DeXuatDung';
 import { ChonNaoTroLy, useNaoTroLy, type NaoTroLy } from './ChonNaoTroLy';
+import { CongThucChat, type CauGui, type ChipCongThuc } from './CongThucChat';
+import { SU_KIEN_BUOC, type BuocDaChay } from './congCu/congThuc';
+import { promptDayDu } from '../../shared/congThuc';
+import { goiCongCu } from './troLyCongCu';
 
-type Dong = { vai: 'nguoi' | 'ai' | 'buoc' | 'loi'; chu: string; chiTiet?: string };
+type Dong = {
+  vai: 'nguoi' | 'ai' | 'buoc' | 'loi' | 'tom-tat'; chu: string; chiTiet?: string;
+  /** Tin người gửi: câu gốc + chế độ (để "Lưu thành công thức"). */
+  goc?: CauGui;
+  /** Tóm tắt công thức: dự án ngay sau khi chạy (nút hoàn tác chỉ bật khi chưa có thay đổi nào sau đó). */
+  sau?: unknown; daHoan?: boolean;
+};
+/** Lịch sử của trình dựng (TrinhDung đặt `window.__ctltDung` khi mở) — để nút "Hoàn tác công thức" gỡ đúng một bước. */
+const lichSuDung = () => (window as unknown as { __ctltDung?: { duAn: () => unknown; hoanTac: () => void } }).__ctltDung;
 interface PhienChat { phien: string; daCo: boolean; dong: Dong[]; nao?: NaoTroLy }
 
 /** Giữ cuộc trò chuyện theo mục khi chuyển thẻ / đóng mở bảng. */
@@ -74,6 +86,9 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   const [model, datModel] = useState(() => localStorage.getItem('ctlt-tro-ly-model') ?? '');
   const [chiDeXuat, datChiDeXuat] = useState(() => localStorage.getItem('ctlt-tro-ly-chi-de-xuat') === '1');
   const [xuat3, datXuat3] = useState(() => localStorage.getItem('ctlt-tro-ly-xuat-3') === '1');
+  const [lamMoiCt, datLamMoiCt] = useState(0);
+  const [cauVuaGui, datCauVuaGui] = useState<CauGui | null>(null);
+  const [yeuCauLuu, datYeuCauLuu] = useState<CauGui | null>(null);
   const cuon = useRef<HTMLDivElement>(null);
   const chatRef = useRef(chat);
   chatRef.current = chat;
@@ -102,12 +117,16 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   }), []);
 
   const gui = (cau: string) => guiCheDo(cau, cheDo);
-  const guiCheDo = async (cau: string, cheDo: CheDo) => {
+  /** `ct` = chạy công thức qua AI: `cau` là lời đầy đủ của công thức, khung chat chỉ hiện tên công thức. */
+  const guiCheDo = async (cau: string, cheDo: CheDo, ct?: { ten: string; tho?: boolean }) => {
     const c = cau.trim();
     if (!c || dang) return;
-    datO('');
-    const deXuat = cheDo === 'dung-nhap' && chiDeXuat;
-    them({ vai: 'nguoi', chu: cheDo === 'sua' ? c : `${CHE_DO[cheDo].ten}${deXuat ? ' (chỉ đề xuất)' : ''}: ${c}` });
+    if (!ct) datO('');
+    const deXuat = !ct && cheDo === 'dung-nhap' && chiDeXuat;
+    const goc = { cau: c, cheDo, n: Date.now() };
+    them(ct ? { vai: 'nguoi', chu: `Công thức: ${ct.ten}` } : { vai: 'nguoi', chu: cheDo === 'sua' ? c : `${CHE_DO[cheDo].ten}${deXuat ? ' (chỉ đề xuất)' : ''}: ${c}`, goc });
+    if (!ct) datCauVuaGui(goc);
+    const truoc = lichSuDung()?.duAn();
     datDang(true);
     let { phien, daCo } = chatRef.current;
     // Đổi bộ não giữa cuộc ⇒ phiên mới cho bộ não kia (lịch sử của hai bên không chung), các dòng chat vẫn giữ.
@@ -119,7 +138,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     }
     const naoLuot = nao.dung;
     datLuotGop(`${TIEN_TO_LUOT}ai-${Date.now()}`);
-    const cauDu = (deXuat ? DAU_CHI_DE_XUAT : CHE_DO[cheDo].dau) + c + (cheDo === 'dung-nhap' && !deXuat && xuat3 ? DUOI_XUAT_3 : '');
+    const cauDu = ct && !ct.tho ? c : (deXuat ? DAU_CHI_DE_XUAT : CHE_DO[cheDo].dau) + c + (cheDo === 'dung-nhap' && !deXuat && xuat3 ? DUOI_XUAT_3 : '');
     const r: { ok: boolean; loi?: string; chuaCo?: boolean } = await (naoLuot === 'cuongmini'
       ? window.ctlt.troLyMayChuHoi(cauDu, phien, daCo)
       : window.ctlt.troLyHoi(cauDu, phien, daCo, model || undefined)).finally(() => datLuotGop(null));
@@ -127,6 +146,44 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     if (r.chuaCo) { datCo({ co: false, viTri: null }); return; }
     if (!r.ok) them({ vai: 'loi', chu: r.loi ?? 'Không xong.' });
     datChat((x) => ({ ...x, daCo: true, nao: naoLuot }));
+    if (ct) themTomTat(ct.ten, r.ok ? 'Trợ lý đã làm xong (tóm tắt ở trên).' : 'Trợ lý dừng giữa chừng.', truoc);
+    datLamMoiCt((x) => x + 1);
+  };
+  /** Dòng tóm tắt sau một công thức + trạng thái nút hoàn tác. */
+  const themTomTat = (ten: string, chu: string, truoc: unknown) => {
+    const sau = lichSuDung()?.duAn();
+    const doi = sau !== undefined && sau !== truoc;
+    them({ vai: 'tom-tat', chu: `Công thức “${ten}”: ${chu}${doi ? ' Cả công thức là MỘT bước ⌘Z.' : ' Bản dựng không đổi.'}`, ...(doi ? { sau } : {}) });
+  };
+  const hoanTacCongThuc = (i: number) => {
+    const d = chatRef.current.dong[i];
+    const ls = lichSuDung();
+    if (!d?.sau || d.daHoan || !ls) return;
+    if (ls.duAn() !== d.sau) { them({ vai: 'loi', chu: 'Đã có thay đổi sau công thức — dùng ⌘Z (Hoàn tác) nhiều lần để lùi tới trước nó.' }); return; }
+    ls.hoanTac();
+    datChat((x) => ({ ...x, dong: x.dong.map((y, j) => (j === i ? { ...y, daHoan: true } : y)) }));
+  };
+  /** Bấm chip công thức: chạy thẳng chuỗi công cụ (không cần AI) hoặc gửi prompt của công thức cho Trợ lý. */
+  const chayCongThuc = async (ct: ChipCongThuc) => {
+    if (dang) return;
+    if (ct.cach !== 'truc-tiep') {
+      await guiCheDo(ct.cuaToi ? ct.prompt : promptDayDu({ ten: ct.ten, prompt: ct.prompt }), ct.cheDo, { ten: ct.ten, tho: ct.cuaToi });
+      return;
+    }
+    them({ vai: 'nguoi', chu: `Công thức: ${ct.ten}` });
+    datDang(true);
+    const truoc = lichSuDung()?.duAn();
+    const nghe = (e: Event) => { const b = (e as CustomEvent<BuocDaChay>).detail; if (b.congThuc === ct.id) them({ vai: b.ok ? 'buoc' : 'loi', chu: `${b.nhan} (${b.i + 1}/${b.tong}): ${b.chu}` }); };
+    window.addEventListener(SU_KIEN_BUOC, nghe);
+    try {
+      const r = await goiCongCu('chay_cong_thuc', { ten: ct.id, cach: 'truc-tiep' });
+      if (r.loi) them({ vai: 'loi', chu: r.loi });
+      else themTomTat(ct.ten, (r.ketQua as { tomTat?: string })?.tomTat?.replace(/^[^:]*: /, '').replace(/ — cả công thức.*$/, '.') ?? 'xong.', truoc);
+    } finally {
+      window.removeEventListener(SU_KIEN_BUOC, nghe);
+      datDang(false);
+      datLamMoiCt((x) => x + 1);
+    }
   };
   const moi = () => { if (!dang) datChat({ phien: crypto.randomUUID(), daCo: false, dong: [] }); };
   // "Nhờ AI gợi ý hôm nay" ở màn chào ⇒ mở đúng dự án, gửi ngay ở chế độ Lên ý tưởng.
@@ -183,6 +240,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
           </label>
         </div>
       )}
+      <CongThucChat ban={dang} coNao={nao.dung === 'claude' ? co?.co === true : nao.coMayChu === true} lamMoi={lamMoiCt} cauVuaGui={cauVuaGui} yeuCauLuu={yeuCauLuu} onChay={(c) => void chayCongThuc(c)} />
       <DeXuatDung mucId={mucId} ban={dang} />
       <div className="dong-chat" ref={cuon}>
         {!chat.dong.length && (
@@ -197,6 +255,8 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
             {d.vai === 'buoc' ? (
               d.chiTiet ? <details><summary>⚙ {d.chu}</summary><pre className="chon-duoc">{d.chiTiet}</pre></details> : <span>⚙ {d.chu}</span>
             ) : <span className="chon-duoc">{d.chu}</span>}
+            {d.vai === 'nguoi' && d.goc && !dang && <div><button className="nut trong nho" style={{ height: 'auto', padding: '2px 4px', marginTop: 2 }} onClick={() => datYeuCauLuu({ ...d.goc!, n: Date.now() })}>Lưu thành công thức</button></div>}
+            {d.vai === 'tom-tat' && d.sau !== undefined && <div><button className="nut nho" style={{ marginTop: 4 }} disabled={d.daHoan || dang} onClick={() => hoanTacCongThuc(i)}>{Icon.hoanTac(12)} {d.daHoan ? 'Đã hoàn tác' : 'Hoàn tác công thức'}</button></div>}
           </div>
         ))}
         {dang && <div className="tin buoc"><span className="dang-nghi">Đang làm…</span></div>}

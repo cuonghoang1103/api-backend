@@ -20,6 +20,7 @@ import type { NguoiDungThuVien } from './thuVienLoc';
 import type { GoiAi, TrangThaiCongCu } from './congCu';
 import type { TrangThaiKho } from './kho';
 import type { BrandKit } from './brand';
+import type { CongThucCuaToi } from './congThuc';
 import type { DoTieng, LamSachThu } from './lamSachThu';
 import type { CauHinhHangDem } from './hangDem';
 import type { CaiDatNhacChu, LenhNhacChu, TrangThaiNhacChu } from './nhacChu';
@@ -149,6 +150,11 @@ export const KENH = {
   deXuatDoc: 'ctlt:de-xuat-doc',
   deXuatGhi: 'ctlt:de-xuat-ghi',
   nhapDuong: 'ctlt:nhap-duong',
+  // Công thức của tôi (M2) — xem main/congThuc.ts.
+  congThucDoc: 'ctlt:cong-thuc-doc',
+  congThucGhi: 'ctlt:cong-thuc-ghi',
+  congThucXuat: 'ctlt:cong-thuc-xuat',
+  congThucNhap: 'ctlt:cong-thuc-nhap',
   // Máy nhắc chữ (I2) — xem main/nhacChu.ts.
   nhacChuTrangThai: 'ctlt:nhac-chu-trang-thai',
   nhacChuMo: 'ctlt:nhac-chu-mo',
@@ -457,6 +463,11 @@ export interface CtltApi {
   brandChonLogo(): Promise<{ ok: boolean; loi?: string; brand?: BrandKit }>;
   brandLogoVaoMuc(mucId: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
   brandMoThuMuc(): Promise<void>;
+  /** "Công thức của tôi" (M2): chip chat do người dùng lưu — userData/cong-thuc.json; xuất / nhập tệp JSON qua hộp thoại. */
+  congThucDoc(): Promise<{ ds: CongThucCuaToi[]; tep: string; canhBao?: string }>;
+  congThucGhi(ds: unknown): Promise<{ ok: boolean; loi?: string; ds?: CongThucCuaToi[] }>;
+  congThucXuat(): Promise<{ ok: boolean; tep?: string; loi?: string; so?: number }>;
+  congThucNhap(): Promise<{ ok: boolean; loi?: string; ds?: CongThucCuaToi[]; them?: number; trung?: number; boQua?: number }>;
   /** Hàng đợi dựng đêm (G4) + EX hằng ngày (G7). */
   hangDemTrangThai(): Promise<TrangThaiHangDemIpc>;
   hangDemDat(o: { bat?: boolean; cauHinh?: Partial<CauHinhHangDem> }): Promise<KetQuaThaoTac>;

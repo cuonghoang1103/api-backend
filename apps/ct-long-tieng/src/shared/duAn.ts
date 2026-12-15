@@ -20,6 +20,7 @@ import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
 import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
 import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
+import { chuanHoaMulticam, type Multicam } from './multicam';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
@@ -344,6 +345,8 @@ export interface DuAn {
   hieuUngNhip: HieuUngNhip;
   /** Tiếng thay (đồng bộ theo sóng âm): clip của nguồn `nguon` phát tiếng của mục `muc` — điện thoại quay hình + mic rời thu tiếng. */
   tiengThay?: TiengThay[];
+  /** Multicam (J1, `shared/multicam.ts`): góc 1 = nguồn rãnh chính, góc 2..4 khớp giờ theo sóng âm + điểm chuyển góc. */
+  multicam?: Multicam;
   capNhat: string;
 }
 
@@ -763,6 +766,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
     mau: chuanHoaMau(o.mau),
     hieuUngNhip: chuanHoaNhip(o.hieuUngNhip),
     ...(() => { const tt = chuanHoaTiengThay(o.tiengThay); return tt.length ? { tiengThay: tt } : {}; })(),
+    ...(() => { const mc = chuanHoaMulticam(o.multicam); return mc ? { multicam: mc } : {}; })(),
     capNhat: typeof o.capNhat === 'string' && !Number.isNaN(Date.parse(o.capNhat)) ? o.capNhat : md.capNhat,
   };
 }

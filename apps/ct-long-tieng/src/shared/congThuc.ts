@@ -160,6 +160,11 @@ export function tomTatKetQua(kq: { ketQua?: unknown; loi?: string }): string {
   if (kq.loi) return kq.loi.slice(0, 200);
   const x = kq.ketQua;
   if (typeof x === 'string') return x.replace(/\s+/g, ' ').slice(0, 200);
+  if (Array.isArray(x) && x.every((l) => l && typeof l === 'object' && 'loai' in l)) {
+    const ds = x as Array<{ loai: string; ok?: boolean; loi?: string }>;
+    const loi = ds.filter((l) => l.loi || l.ok === false);
+    return `${ds.length - loi.length}/${ds.length} lệnh xong (${[...new Set(ds.map((l) => l.loai))].join(', ')})${loi.length ? ` — lỗi: ${loi.map((l) => l.loi ?? l.loai).join('; ')}` : ''}`.slice(0, 200);
+  }
   if (x && typeof x === 'object') {
     const o = x as Record<string, unknown>;
     for (const k of ['tomTat', 'bao', 'thongBao', 'ketQua', 'goiY']) if (typeof o[k] === 'string') return (o[k] as string).slice(0, 200);

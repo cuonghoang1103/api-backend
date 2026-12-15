@@ -141,5 +141,7 @@ describe('so khớp mờ ⇒ đề xuất lưu', () => {
     expect(tomTatKetQua({ loi: 'Hỏng' })).toBe('Hỏng');
     expect(tomTatKetQua({ ketQua: 'Đã cắt 4 chỗ' })).toBe('Đã cắt 4 chỗ');
     expect(tomTatKetQua({ ketQua: { loi: [1, 2] } })).toBe('2 lỗi');
+    expect(tomTatKetQua({ ketQua: [{ loai: 'datMau', ok: true }] })).toBe('1/1 lệnh xong (datMau)');
+    expect(tomTatKetQua({ ketQua: [{ loai: 'xoaLop', loi: 'Không có lớp' }, { loai: 'datMau', ok: true }] })).toMatch(/^1\/2 .*lỗi: Không có lớp/);
   });
 });

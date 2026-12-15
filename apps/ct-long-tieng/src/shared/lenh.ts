@@ -19,6 +19,7 @@ import { laTepLottie, laTepMoHinh, loiClipMoHinh, type LopLottie, type LopMoHinh
 import { MAU_MOTION, taoMotion, type ThamSoMotion } from './motion';
 import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import { doanGocMay } from './dongBo';
+import { catTuDung, chenCat, chuanHoaCat, chuanHoaMulticam, datGocKhoang, doiGocDoan, nguonGoc1Tai } from './multicam';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
@@ -77,6 +78,11 @@ export type Lenh =
   | { loai: 'xoaVideoPhu'; id: string }
   | { loai: 'dongBoTieng'; nguon: string; muc: string | null; lech?: number; toc?: number }
   | { loai: 'themGocMay'; nguon: string; muc: string; lech: number; toc?: number; vua?: 'phu' | 'khung'; thoiLuongMuc?: number }
+  // Multicam (J1, shared/multicam.ts)
+  | { loai: 'taoMulticam'; goc: Array<{ nguon: string; lech?: number; toc?: number; tinCay?: number; dai?: number }>; tieng?: { muc: string; lech?: number; toc?: number } | null; giuCat?: boolean }
+  | { loai: 'chuyenGoc'; t: number; goc: number; den?: number; caDoan?: boolean }
+  | { loai: 'datCatMulticam'; cat?: Array<{ t: number; goc: number }>; catDung?: Array<{ t: number; goc: number }>; them?: boolean }
+  | { loai: 'xoaMulticam' }
   // Âm thanh, phụ đề, khung, xuất
   | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean; lamRoGiong?: boolean; lamSach?: Record<string, unknown> | null }
   | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
@@ -132,6 +138,10 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   xoaVideoPhu: 'Xoá video phủ theo id.',
   dongBoTieng: 'THAY TIẾNG camera bằng tiếng mic rời (sau khi đồng bộ theo sóng âm — công cụ dong_bo_nguon tính lech/toc): mọi clip của nguon (\'\' = video chính, hoặc mã mục) phát tiếng của mục muc (tệp tiếng/video thư viện) tại giây lech + toc·t (t = giây nguồn), tiếng camera tắt; cắt/xoá/đổi tốc độ clip sau đó vẫn khớp. muc null = trả lại tiếng camera.',
   themGocMay: 'Thêm GÓC MÁY thứ hai đã khớp giờ: với mỗi clip (tốc độ 1) của nguon trên rãnh chính, chèn video phủ của mục muc đúng giờ t_muc = lech + toc·t (lech/toc từ dong_bo_nguon); vua phu (đổi hẳn sang góc 2 — sau đó cắt/xoá bớt video phủ để chỉ hiện góc 2 ở đoạn muốn) | khung (PiP). Tiếng góc 2 tắt. thoiLuongMuc = độ dài video góc 2 (để không chèn phần nó chưa ghi).',
+  taoMulticam: 'Tạo CLIP MULTICAM 2–4 góc máy (kiểu Final Cut/Premiere): goc[0].nguon = góc 1 = nguồn đang trên rãnh chính (\'\' = video chính), goc[1..3] = mục thư viện video góc khác kèm lech/toc đã khớp sóng âm (t_góc = lech + toc·t_góc1; công cụ multicam_tao tự khớp), tinCay, dai (giây). tieng {muc, lech, toc} = tiếng chính (mic rời hoặc tiếng một góc) cho cả bản — đổi góc không nhảy tiếng; null = tiếng camera góc 1; bỏ trống = giữ nguyên. giuCat true = giữ điểm chuyển góc cũ. Góc ≠ 1 hiện thành video phủ phủ kín khung đúng giờ (xem trước = bản xuất).',
+  chuyenGoc: 'Multicam: chuyển sang góc goc (1..4) từ giây DỰNG t (tới điểm chuyển kế). den = giây dựng kết thúc ⇒ chỉ đoạn [t, den) dùng góc đó; caDoan true = đổi góc của CẢ đoạn đang chứa t.',
+  datCatMulticam: 'Multicam: đặt danh sách điểm chuyển góc. catDung [{t giây DỰNG, goc 1..4}] (mỗi điểm: từ t dùng góc goc tới điểm kế; thay toàn bộ, them true = chèn thêm) — hoặc cat [{t giây NGUỒN góc 1, goc}] (thay toàn bộ, dạng lưu trong dự án). Danh sách rỗng = cả bài góc 1.',
+  xoaMulticam: 'Gỡ multicam (về một góc; gỡ luôn tiếng chính do multicam đặt).',
   datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok), lamRoGiong = làm rõ tiếng nói (lọc ù, nâng dải giọng, nén, cân độ to câu). lamSach = "Làm sạch tiếng thu" (gộp đè lên cấu hình đang có; null = bỏ): {bat, khuOn, khuVang, tho, nen: "nhe"|"vua"|"manh"|false, eq: "giang-bai"|"nam"|"nu"|"mic-laptop"|false} — bật thì THAY khuNhieu + lamRoGiong ở bản xuất; đo + nghe thử bằng công cụ lam_sach_tieng.',
   catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
@@ -604,6 +614,67 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
         idMoi ??= k.idMoi;
       }
       return { duAn: r, ...(idMoi ? { idMoi } : {}) };
+    }
+    case 'taoMulticam': {
+      const vao = Array.isArray(lenh.goc) ? lenh.goc : [];
+      if (vao.length < 2 || vao.length > 4) return { duAn: d, loi: 'Multicam cần 2–4 góc máy.' };
+      if (!vao.every((g) => g && laNguonClip(g.nguon))) return { duAn: d, loi: 'Nguồn góc máy không hợp lệ.' };
+      if (new Set(vao.map((g) => g.nguon)).size !== vao.length) return { duAn: d, loi: 'Hai góc máy trùng nguồn.' };
+      const ref = vao[0].nguon;
+      if (!d.chuoi.some((c) => c.nguon === ref)) return { duAn: d, loi: `Góc 1 phải là nguồn đang có clip trên rãnh chính${ref ? '' : ' (video chính)'} — chèn nó vào rãnh chính trước.` };
+      if (vao.slice(1).some((g) => !so(g.lech))) return { duAn: d, loi: 'Góc 2..4 cần lech (giây) — khớp sóng âm trước (multicam_tao / dong_bo_nguon).' };
+      const cu = d.multicam;
+      const giu = lenh.giuCat === true && cu && cu.goc.length === vao.length && cu.goc[0].nguon === ref;
+      const mc = chuanHoaMulticam({ goc: vao, cat: giu ? cu.cat : [], tieng: lenh.tieng === undefined ? cu?.tieng ?? null : lenh.tieng?.muc ?? null });
+      if (!mc) return { duAn: d, loi: 'Không tạo được multicam.' };
+      let r: DuAn = { ...d, multicam: mc };
+      if (lenh.tieng === null) r = { ...r, tiengThay: (r.tiengThay ?? []).filter((x) => x.nguon !== ref) };
+      else if (lenh.tieng) {
+        if (lenh.tieng.muc === ref) r = { ...r, tiengThay: (r.tiengThay ?? []).filter((x) => x.nguon !== ref), multicam: { ...mc, tieng: null } };
+        else {
+          const k = apDung(r, { loai: 'dongBoTieng', nguon: ref, muc: lenh.tieng.muc, lech: lenh.tieng.lech ?? 0, toc: lenh.tieng.toc ?? 1 });
+          if (k.loi) return { duAn: d, loi: k.loi };
+          r = k.duAn;
+        }
+      }
+      if (r.tiengThay && !r.tiengThay.length) { const { tiengThay: _b, ...x } = r; r = x; }
+      return { duAn: r };
+    }
+    case 'chuyenGoc': {
+      const mc = d.multicam;
+      if (!mc) return { duAn: d, loi: 'Dự án chưa có multicam — tạo bằng taoMulticam / multicam_tao.' };
+      const g = Math.round(Number(lenh.goc));
+      if (!(g >= 1 && g <= mc.goc.length)) return { duAn: d, loi: `Góc phải từ 1 tới ${mc.goc.length}.` };
+      const s = so(lenh.t) ? nguonGoc1Tai(d, lenh.t) : null;
+      if (s === null) return { duAn: d, loi: 'Đầu phát không nằm trên clip của góc 1 (hoặc clip đã đổi tốc độ).' };
+      let cat;
+      if (so(lenh.den)) {
+        const s1 = nguonGoc1Tai(d, lenh.den - 1e-4);
+        if (s1 === null || s1 <= s) return { duAn: d, loi: 'Khoảng [t, den) phải nằm trong cùng một clip của góc 1.' };
+        cat = datGocKhoang(mc, s, s1 + 1e-4, g);
+      } else cat = lenh.caDoan ? doiGocDoan(mc, s, g) : chenCat(mc, s, g);
+      if (JSON.stringify(cat) === JSON.stringify(mc.cat)) return { duAn: d };
+      return { duAn: { ...d, multicam: { ...mc, cat } } };
+    }
+    case 'datCatMulticam': {
+      const mc = d.multicam;
+      if (!mc) return { duAn: d, loi: 'Dự án chưa có multicam.' };
+      if (Array.isArray(lenh.catDung)) {
+        const ds = lenh.catDung.flatMap((x) => (x && so(x.t) ? [{ t: x.t, goc: Math.round(Number(x.goc)) }] : []));
+        if (ds.some((x) => !(x.goc >= 1 && x.goc <= mc.goc.length))) return { duAn: d, loi: `Góc phải từ 1 tới ${mc.goc.length}.` };
+        const { cat, boQua } = catTuDung(d, ds, lenh.them !== true);
+        if (ds.length && boQua.length === ds.length) return { duAn: d, loi: 'Không mốc nào nằm trên clip của góc 1.' };
+        return { duAn: { ...d, multicam: { ...mc, cat } } };
+      }
+      return { duAn: { ...d, multicam: { ...mc, cat: chuanHoaCat(lenh.cat ?? [], mc.goc.length) } } };
+    }
+    case 'xoaMulticam': {
+      const mc = d.multicam;
+      if (!mc) return { duAn: d, loi: 'Dự án chưa có multicam.' };
+      const { multicam: _b, ...r } = d;
+      const tt = (r.tiengThay ?? []).filter((x) => !(mc.tieng !== null && x.nguon === mc.goc[0].nguon && x.muc === mc.tieng));
+      const { tiengThay: _t, ...r2 } = r;
+      return { duAn: tt.length ? { ...r2, tiengThay: tt } : r2 };
     }
     case 'datAmThanh':
       return { duAn: chuanHoaDuAn({ ...d, amThanh: {

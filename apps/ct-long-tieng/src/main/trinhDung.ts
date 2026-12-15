@@ -20,6 +20,7 @@ import { batDauClip, cauTheoChuoi, tongDaiChuoi, viTriTrongChuoi } from '../shar
 import { matNguoiAnh, matNguoiVideo, theoDoiVung } from './tachNguoi';
 import { tamTai } from '../shared/reframe';
 import { kiemGlb, kiemLottie } from '../shared/lopDong';
+import { videoPhuMulticam } from '../shared/multicam';
 import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, HOA_TRON, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn, type HoaTron } from '../shared/duAn';
 import type { AmPhuXuat, ClipXuat, MaHoaXuat, ThamSoXuat, VuaKhung } from '../shared/lenhXuat';
 import { heSoChuanHoa } from '../shared/kho';
@@ -410,7 +411,8 @@ export async function xuatChay(
   }
   // Video phủ (B-roll / PiP): tệp của mục nguồn; khúc vượt cuối bản dựng bị xén; có âm lượng ⇒ trộn như âm phụ.
   const videoPhu: NonNullable<ThamSoXuat['videoPhu']> = [];
-  for (const v of d.videoPhu) {
+  // Multicam (J1): đoạn góc 2..4 là video phủ phủ kín khung, nằm DƯỚI video phủ người dùng tự thêm.
+  for (const v of [...videoPhuMulticam(d), ...d.videoPhu]) {
     if (v.an || v.batDau >= tong - 0.05) continue;
     const muc = v.nguon || p.mucId;
     const tep = await tepVideoCua(goc, muc, 'vi') ?? await tepVideoCua(goc, muc, 'viGoc');

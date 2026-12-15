@@ -1,0 +1,21 @@
+[
+  {
+    "name": "danh_sach_cong_thuc",
+    "description": "Danh sách CÔNG THỨC (việc dựng hay dùng, đóng gói sẵn — cũng là chip bấm nhanh trên khung chat của app): 12 công thức dựng sẵn (Bỏ ngập ngừng, Phụ đề TikTok, Bản dọc 60s, Cắt theo nhịp nhạc, Làm sạch tiếng, Look điện ảnh, Hook 3 giây, Chèn b-roll, Soát lỗi trước khi đăng, Gói đăng bài, Video bài giảng chuẩn, Reels từ video dài) + \"Công thức của tôi\" người dùng lưu. Mỗi mục: id, ten, moTa, loai (dung-san | cua-toi), chay (chạy được với dự án đang mở không), cach (truc-tiep = app tự chạy chuỗi công cụ, ai = bạn làm theo hướng dẫn), lyDo khi không chạy được. Người dùng nói tên một việc quen (\"bỏ ngập ngừng\", \"làm phụ đề TikTok\", \"công thức X của mình\") ⇒ gọi cái này rồi chay_cong_thuc.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  },
+  {
+    "name": "chay_cong_thuc",
+    "description": "Chạy một công thức theo ten (tên hoặc id từ danh_sach_cong_thuc, không dấu cũng được). cach truc-tiep ⇒ app chạy ngay chuỗi công cụ cố định của công thức, cả công thức MỘT bước ⌘Z, trả daLam [{nhan, ok, chu}] + tomTat. Công thức cần suy nghĩ (chọn đoạn, viết chữ…) hoặc công thức của tôi ⇒ trả huongDan: BẠN làm đúng theo đó bằng các công cụ ctlt rồi tóm tắt. cach = \"ai\" để ép trả huongDan (vd muốn làm kỹ hơn chuỗi cố định), \"truc-tiep\" để chỉ chạy khi chạy thẳng được.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ten": { "type": "string", "description": "Tên hoặc id công thức, vd \"Phụ đề TikTok\" / \"phu-de-tiktok\"." },
+        "cach": { "type": "string", "enum": ["truc-tiep", "ai"] }
+      },
+      "required": ["ten"],
+      "additionalProperties": false
+    },
+    "hetGioMs": 900000
+  }
+]

@@ -47,6 +47,7 @@ import { datMcpNgoai, datTrinhDungMo, donMcpNgoai, khoiTaoMcpNgoai, trangThaiMcp
 import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
 import { khoiTaoNhacChu } from './nhacChu';
+import { docCongThuc, ghiCongThuc, nhapCongThuc, xuatCongThuc } from './congThuc';
 import { randomUUID } from 'node:crypto';
 import * as quay from './quay';
 
@@ -535,6 +536,11 @@ function dangKyIpc(): void {
   xuLy(KENH.brandChonLogo, () => chonLogoBrand(cuaSo));
   xuLy(KENH.brandLogoVaoMuc, (id: unknown) => { const m = kiemMucId(id); return m ? logoBrandVaoMuc(hang.thuMucKetQua, m) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   xuLy(KENH.brandMoThuMuc, async () => { await docBrand(); await shell.openPath(thuMucBrand()); });
+  // ── Công thức của tôi (M2) ── CTLT_CONG_THUC_NHAP = đường dẫn nhập sẵn (chỉ chế độ --mock, để thử tự động không qua hộp thoại).
+  xuLy(KENH.congThucDoc, () => docCongThuc());
+  xuLy(KENH.congThucGhi, async (ds: unknown) => { try { return { ok: true, ds: await ghiCongThuc(ds) }; } catch (e) { return { ok: false, loi: (e as Error).message }; } });
+  xuLy(KENH.congThucXuat, () => xuatCongThuc(cuaSo));
+  xuLy(KENH.congThucNhap, () => nhapCongThuc(cuaSo, MOCK ? process.env.CTLT_CONG_THUC_NHAP || undefined : undefined));
   xuLy(KENH.hangDemTrangThai, () => trangThaiHangDem());
   xuLy(KENH.hangDemDat, (o: unknown) => {
     const x = (o && typeof o === 'object' ? o : {}) as Record<string, unknown>;

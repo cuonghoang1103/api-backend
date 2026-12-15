@@ -3,6 +3,7 @@
  */
 import { DUONG_API, type BaiNhac, type TaoViecRa, type TaoViecVao, type Viec } from '../shared/hopDong';
 import { chuanHoaDanhSach, chuanHoaNhac, chuanHoaTaoViec, chuanHoaViec, boc, thongDiepLoi } from '../shared/chuanHoa';
+import { LoiLuot } from './vongCuongMini';
 
 export class LoiApi extends Error {
   constructor(message: string, public readonly maHttp: number) {
@@ -92,6 +93,34 @@ export class ApiLongTieng {
       headers: { ...(range ? { Range: range } : {}), ...(cungGoc && this.ma ? { Authorization: `Bearer ${this.ma}` } : {}) },
       redirect: 'follow',
     });
+  }
+
+  /**
+   * Trợ lý CuongMini: MỘT lượt `POST /tro-ly/turn`, trả luồng SSE. Không hết giờ cứng (một lượt model + tool có thể
+   * vài chục giây; máy chủ gửi nhịp tim) — huỷ bằng `signal`. Lỗi trước SSE ⇒ `LoiLuot` kèm mã + dữ liệu máy chủ.
+   */
+  async troLyTurn(than: unknown, signal: AbortSignal): Promise<ReadableStream<Uint8Array>> {
+    if (!this.ma) throw new LoiLuot('Chưa kết nối — hãy dán mã kết nối.', 'CHUA_KET_NOI');
+    let res: Response;
+    try {
+      res = await fetch(`${this.mayChu}${DUONG_API}/tro-ly/turn`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${this.ma}`, Accept: 'text/event-stream', 'Content-Type': 'application/json', 'User-Agent': this.tacNhan },
+        body: JSON.stringify(than),
+        signal,
+        redirect: 'error',
+      });
+    } catch {
+      throw new LoiLuot(signal.aborted ? 'Đã dừng.' : 'Không kết nối được máy chủ — kiểm tra mạng.', 'MAT_MANG');
+    }
+    if (!res.ok || !res.body) {
+      const chu = await res.text().catch(() => '');
+      let json: unknown = null;
+      try { json = chu ? JSON.parse(chu) : null; } catch { /* không phải JSON */ }
+      const o = (json && typeof json === 'object' ? json : {}) as { code?: unknown; data?: unknown };
+      throw new LoiLuot(res.status === 404 ? 'Máy chủ chưa có Trợ lý CuongMini (chưa cập nhật).' : thongDiepLoi(json, res.status), typeof o.code === 'string' ? o.code : `HTTP_${res.status}`, o.data);
+    }
+    return res.body;
   }
 
   async daTaiLen(id: string): Promise<void> { await this.goi('POST', `/jobs/${encodeURIComponent(id)}/da-tai-len`, {}); }

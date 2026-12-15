@@ -8,9 +8,10 @@ import { Icon } from '../Hinh';
 import type { ThucHien } from './TrinhDung';
 import { datLuotGop } from './troLyCongCu';
 import { DeXuatDung } from './DeXuatDung';
+import { ChonNaoTroLy, useNaoTroLy, type NaoTroLy } from './ChonNaoTroLy';
 
 type Dong = { vai: 'nguoi' | 'ai' | 'buoc' | 'loi'; chu: string; chiTiet?: string };
-interface PhienChat { phien: string; daCo: boolean; dong: Dong[] }
+interface PhienChat { phien: string; daCo: boolean; dong: Dong[]; nao?: NaoTroLy }
 
 /** Giữ cuộc trò chuyện theo mục khi chuyển thẻ / đóng mở bảng. */
 const BO_NHO = new Map<string, PhienChat>();
@@ -69,6 +70,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   const [o, datO] = useState('');
   const [dang, datDang] = useState(false);
   const [co, datCo] = useState<{ co: boolean; viTri: string | null } | null>(null);
+  const nao = useNaoTroLy(co ? co.co : null);
   const [model, datModel] = useState(() => localStorage.getItem('ctlt-tro-ly-model') ?? '');
   const [chiDeXuat, datChiDeXuat] = useState(() => localStorage.getItem('ctlt-tro-ly-chi-de-xuat') === '1');
   const [xuat3, datXuat3] = useState(() => localStorage.getItem('ctlt-tro-ly-xuat-3') === '1');
@@ -107,18 +109,29 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     const deXuat = cheDo === 'dung-nhap' && chiDeXuat;
     them({ vai: 'nguoi', chu: cheDo === 'sua' ? c : `${CHE_DO[cheDo].ten}${deXuat ? ' (chỉ đề xuất)' : ''}: ${c}` });
     datDang(true);
-    const { phien, daCo } = chatRef.current;
+    let { phien, daCo } = chatRef.current;
+    // Đổi bộ não giữa cuộc ⇒ phiên mới cho bộ não kia (lịch sử của hai bên không chung), các dòng chat vẫn giữ.
+    if (daCo && chatRef.current.nao && chatRef.current.nao !== nao.dung) {
+      phien = crypto.randomUUID();
+      daCo = false;
+      chatRef.current = { ...chatRef.current, phien, daCo };
+      datChat((x) => ({ ...x, phien, daCo: false }));
+    }
+    const naoLuot = nao.dung;
     datLuotGop(`${TIEN_TO_LUOT}ai-${Date.now()}`);
-    const r = await window.ctlt.troLyHoi((deXuat ? DAU_CHI_DE_XUAT : CHE_DO[cheDo].dau) + c + (cheDo === 'dung-nhap' && !deXuat && xuat3 ? DUOI_XUAT_3 : ''), phien, daCo, model || undefined).finally(() => datLuotGop(null));
+    const cauDu = (deXuat ? DAU_CHI_DE_XUAT : CHE_DO[cheDo].dau) + c + (cheDo === 'dung-nhap' && !deXuat && xuat3 ? DUOI_XUAT_3 : '');
+    const r: { ok: boolean; loi?: string; chuaCo?: boolean } = await (naoLuot === 'cuongmini'
+      ? window.ctlt.troLyMayChuHoi(cauDu, phien, daCo)
+      : window.ctlt.troLyHoi(cauDu, phien, daCo, model || undefined)).finally(() => datLuotGop(null));
     datDang(false);
     if (r.chuaCo) { datCo({ co: false, viTri: null }); return; }
     if (!r.ok) them({ vai: 'loi', chu: r.loi ?? 'Không xong.' });
-    datChat((x) => ({ ...x, daCo: true }));
+    datChat((x) => ({ ...x, daCo: true, nao: naoLuot }));
   };
   const moi = () => { if (!dang) datChat({ phien: crypto.randomUUID(), daCo: false, dong: [] }); };
   // "Nhờ AI gợi ý hôm nay" ở màn chào ⇒ mở đúng dự án, gửi ngay ở chế độ Lên ý tưởng.
   useEffect(() => {
-    if (co?.co !== true) return;
+    if (co?.co !== true && !(nao.dung === 'cuongmini' && nao.coMayChu)) return;
     try {
       const v = JSON.parse(localStorage.getItem('ct-studio-y-tuong-cho') ?? 'null') as { mucId?: string; cau?: string } | null;
       if (!v || v.mucId !== mucId || typeof v.cau !== 'string') return;
@@ -126,15 +139,15 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
       datCheDo('y-tuong');
       void guiCheDo(v.cau, 'y-tuong');
     } catch { /* bỏ qua */ }
-  }, [co, mucId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [co, mucId, nao.dung, nao.coMayChu]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (co && !co.co) {
+  if (co && !co.co && nao.coMayChu === false) {
     return (
       <div className="tro-ly">
         <div className="trong-rong" style={{ padding: '22px 16px 10px' }}>
           {Icon.ai(28)}
           <b>Cần Claude Code trên máy này</b>
-          <span className="goi-y">Trợ lý dùng Claude Code bạn cài trên máy, đăng nhập bằng tài khoản Claude của bạn. App không đọc hay lưu token nào và không gọi API trả phí.</span>
+          <span className="goi-y">Trợ lý dùng Claude Code bạn cài trên máy, đăng nhập bằng tài khoản Claude của bạn. App không đọc hay lưu token nào và không gọi API trả phí. Hoặc dán mã kết nối máy chủ (Cài đặt) để dùng CuongMini mà không cần cài gì.</span>
         </div>
         <ol className="huong-dan-tro-ly">
           <li>Mở Terminal, cài: <code className="chon-duoc">curl -fsSL https://claude.ai/install.sh | bash</code></li>
@@ -150,9 +163,10 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   return (
     <div className="tro-ly">
       <div className="dau-tro-ly">
-        <select className="o-nhap" value={model} aria-label="Mô hình" onChange={(e) => { datModel(e.target.value); localStorage.setItem('ctlt-tro-ly-model', e.target.value); }}>
+        <ChonNaoTroLy nao={nao} khoa={dang} />
+        {nao.dung === 'claude' && <select className="o-nhap" value={model} aria-label="Mô hình" onChange={(e) => { datModel(e.target.value); localStorage.setItem('ctlt-tro-ly-model', e.target.value); }}>
           <option value="">Mô hình mặc định</option><option value="sonnet">Sonnet (nhanh)</option><option value="opus">Opus (kỹ)</option><option value="haiku">Haiku (rất nhanh)</option>
-        </select>
+        </select>}
         <span className="gian" />
         <button className="nut trong nho" disabled={dang || !chat.dong.length} onClick={moi}>Cuộc mới</button>
       </div>

@@ -16,6 +16,7 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import type { AddressInfo } from 'node:net';
 import type { LoaiKetQua, NgonNgu, Nhip, TrangThaiMayChu } from '../../shared/hopDong';
+import { xuLyTroLyGia } from './troLyGia';
 
 interface ViecGia {
   id: string;
@@ -244,6 +245,8 @@ export async function moMayChuGia(thuMucDuLieu: string, ffmpeg: string | null): 
     req.on('end', () => {
       let body: Record<string, unknown> = {};
       try { body = than ? (JSON.parse(than) as Record<string, unknown>) : {}; } catch { return gui(400, 'JSON hỏng'); }
+
+      if (duong === '/tro-ly/turn' && req.method === 'POST') return xuLyTroLyGia(body, res);
 
       if (duong === '/jobs' && req.method === 'GET') return gui(200, ds.map(hien));
       if (duong === '/nhac' && req.method === 'GET') {

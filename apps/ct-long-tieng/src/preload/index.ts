@@ -98,6 +98,8 @@ const api: CtltApi = {
   troLyCo: () => goi(KENH.troLyCo),
   troLyHoi: (c, ph, tiep, m) => goi(KENH.troLyHoi, c, ph, tiep, m),
   troLyHuy: (ph) => goi(KENH.troLyHuy, ph),
+  troLyMayChuCo: () => goi(KENH.troLyMayChuCo),
+  troLyMayChuHoi: (c, ph, tiep) => goi(KENH.troLyMayChuHoi, c, ph, tiep),
   onTroLySuKien: (cb) => {
     const f = (_e: unknown, su: unknown) => cb(su);
     ipcRenderer.on(KENH.troLySuKien, f);

@@ -103,6 +103,9 @@ export const KENH = {
   troLySuKien: 'ctlt:tro-ly-su-kien',
   troLyGoi: 'ctlt:tro-ly-goi',
   troLyTra: 'ctlt:tro-ly-tra',
+  /** Trợ lý bằng CuongMini (máy chủ, mã kết nối ctlt_) — cho máy không có Claude Code. */
+  troLyMayChuCo: 'ctlt:tro-ly-may-chu-co',
+  troLyMayChuHoi: 'ctlt:tro-ly-may-chu-hoi',
   /** Renderer báo trình dựng đang phục vụ công cụ (true) / thôi (false) — main biết "đang mở dự án nào". */
   troLyDangMo: 'ctlt:tro-ly-dang-mo',
   /** main → renderer: mở trình dựng của một mục (công cụ mo_du_an của Claude Code ngoài app). */
@@ -375,6 +378,10 @@ export interface CtltApi {
   troLyCo(): Promise<{ co: boolean; viTri: string | null }>;
   troLyHoi(cau: string, phien: string, tiep: boolean, model?: string): Promise<{ ok: boolean; loi?: string; chuaCo?: boolean; phien?: string }>;
   troLyHuy(phien: string): Promise<void>;
+  /** Bộ não CuongMini (máy chủ) dùng được không — cần mã kết nối đã lưu. App không bao giờ cầm khoá LLM. */
+  troLyMayChuCo(): Promise<{ co: boolean }>;
+  /** Một câu hỏi qua CuongMini: sự kiện về `onTroLySuKien` (cùng hình stream-json), huỷ bằng `troLyHuy(phien)`. */
+  troLyMayChuHoi(cau: string, phien: string, tiep: boolean): Promise<{ ok: boolean; loi?: string; phien?: string }>;
   onTroLySuKien(cb: (su: unknown) => void): () => void;
   /** Renderer phục vụ lời gọi công cụ của MCP (chạy lớp lệnh / đọc dự án) — trả bằng hàm trả về. */
   onTroLyGoi(cb: (ten: string, thamSo: unknown) => Promise<{ ketQua?: unknown; loi?: string }>): () => void;

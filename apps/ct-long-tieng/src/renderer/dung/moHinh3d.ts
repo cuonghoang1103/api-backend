@@ -13,7 +13,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { LopAnh } from '../../shared/duAn';
 import { tuThe3d } from '../../shared/baChieu';
 import { giayMoHinh } from '../../shared/lopDong';
-import { coVe, layMay } from './baChieu';
+import { coVe, datMoiTruong, layMay } from './baChieu';
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
@@ -85,6 +85,7 @@ export function veMoHinh(c: Ctx, l: LopAnh, w: number, h: number, r: number): bo
   x.vat.scale.setScalar(canh * 0.8);
   x.vat.rotation.set((tt.rx * Math.PI) / 180, (tt.ry * Math.PI) / 180, 0);
   x.vat.position.set(0, -tt.dy * h, -tt.xa * canh);
+  datMoiTruong(bc); // HDRI của lớp (nếu có) — cùng hàm với chữ 3D ⇒ xem trước = bản xuất
   m.canh.add(x.vat);
   m.r.render(m.canh, m.mq);
   m.canh.remove(x.vat);

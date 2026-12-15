@@ -73,6 +73,8 @@ const HUONG_DAN = [
   'HOOK 3 GIÂY ĐẦU: hook_ab { phuongAn: [2–3 cách mở: chu (chữ lớn), cau, canh {nguon, a, b}], hanhDong: "xuat" } xuất mỗi phương án một tệp "… [Hook A].mp4" cạnh video gốc mà không đổi timeline; hanhDong "ap" + ma để áp một phương án.',
   'TRƯỚC KHI GIAO (sau mo_xuat xong): soat_ban_xuat ⇒ báo lỗi kèm mốc; sua_loi_soat (một bước ⌘Z) ⇒ xuất lại ⇒ soát lại tới khi sạch. Soát thêm chính tả trên mảng chu nó trả.',
   'GÓI ĐĂNG BÀI: goi_dang_bai (du_lieu) ⇒ tự VIẾT 3 tiêu đề, mô tả, hashtag, chương, chữ thumbnail đúng nội dung transcript ⇒ goi_dang_bai {buoc:"ghi"}. Không bao giờ tự đăng.',
+  'B-ROLL / VIDEO STOCK (thành phố, thiên nhiên, gõ phím…): doc_kho {loai: "video-stock", tim} rồi them_tu_kho {id, batDau, dai?} ⇒ video phủ kín khung, tiếng tắt (hoặc them_tu_kho {tim: "thành phố", loai: "video-stock", batDau}). Ảnh stock: loai anh-stock ⇒ lớp ảnh. Nguồn CC BY tự ghi khi xuất.',
+  'ÁNH SÁNG HDRI cho chữ 3D / logo 3D / mô hình .glb: dat_hdri {tim: "studio" | "hoàng hôn" | "đêm"…, lop?, sang?, xoay?} (doc_kho {loai: "hdri"} để xem 20 ảnh 360°); tat true = về mặc định.',
   'Kết thúc bằng một câu tóm tắt đã làm gì.',
 ].join('\n');
 

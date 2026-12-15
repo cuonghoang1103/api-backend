@@ -390,6 +390,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     }
   }, [chonNguon, tong, t, thucHien, mucs, mucId, baoToast, duAn]);
   const lamMoiMucs = useCallback(async () => { const ds = await window.ctlt.thuVien(); datMucs(new Map(ds.map((d) => [d.id, d]))); }, []);
+  // Thư viện vừa có mục mới (B-roll nhập từ video stock của kho — them_tu_kho) ⇒ đọc lại để video phủ tìm thấy nguồn.
+  useEffect(() => { const f = () => void lamMoiMucs(); window.addEventListener('ctlt-thu-vien-doi', f); return () => window.removeEventListener('ctlt-thu-vien-doi', f); }, [lamMoiMucs]);
   // Phụ đề tự động xong ⇒ đọc lại phụ đề của nguồn đó (cờ coPhuDe của mục còn cũ nên đọc thẳng).
   const congCu = useCongCu();
   const phuDeDaNap = useRef(new Set<string>());

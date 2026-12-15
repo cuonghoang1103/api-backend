@@ -184,6 +184,8 @@ export interface VideoPhu {
   amLuong: number;
   khoaMau: KhoaMau | null;
   an: boolean;
+  /** Mục kho nguồn (video stock B-roll) — để tự ghi nguồn / kiểm giấy phép khi xuất. */
+  khoId?: string;
 }
 
 export function chuanHoaVideoPhu(v: unknown, i: number): VideoPhu | null {
@@ -208,6 +210,7 @@ export function chuanHoaVideoPhu(v: unknown, i: number): VideoPhu | null {
     amLuong: so(o.amLuong, 0, 0, 2),
     khoaMau: k ? { mau: mau(k.mau, '#00ff00'), nguong: so(k.nguong, 0.25, 0.01, 1), mem: so(k.mem, 0.1, 0, 1) } : null,
     an: bool(o.an, false),
+    ...(typeof o.khoId === 'string' && o.khoId && o.khoId.length <= 300 ? { khoId: o.khoId } : {}),
   };
 }
 

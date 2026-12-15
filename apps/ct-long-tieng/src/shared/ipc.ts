@@ -120,6 +120,7 @@ export const KENH = {
   exHangNgayChay: 'ctlt:ex-hang-ngay-chay',
   taoPhuDe: 'ctlt:tao-phu-de',
   khoVaoMuc: 'ctlt:kho-vao-muc',
+  khoVideoVaoThuVien: 'ctlt:kho-video-vao-thu-vien',
   soatBanXuat: 'ctlt:soat-ban-xuat',
   goiDangBaiKhung: 'ctlt:goi-dang-bai-khung',
   goiDangBaiGhi: 'ctlt:goi-dang-bai-ghi',
@@ -204,6 +205,8 @@ export interface MucThuVien {
   banXuat: Array<{ ten: string; url: string; dungLuong: number }>;
   /** Ảnh bìa của bản xuất mới nhất (nếu có). */
   anhBia: string | null;
+  /** Mục B-roll nhập từ video stock của kho (ẩn khỏi lưới thư viện, dùng làm nguồn video phủ). */
+  khoId?: string;
 }
 
 export type ThaoTacBoSuuTap =
@@ -384,6 +387,8 @@ export interface CtltApi {
   taoPhuDe(mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh'): Promise<KetQuaThaoTac>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */
   khoVaoMuc(mucId: string, duongDan: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
+  /** Video stock của kho ⇒ mục thư viện B-roll (ẩn, dùng lại theo id kho) để làm video phủ; trả mã mục + độ dài. */
+  khoVideoVaoThuVien(khoId: string): Promise<{ ok: boolean; loi?: string; mucId?: string; thoiLuong?: number | null; rong?: number | null; cao?: number | null; daCo?: boolean }>;
   /** Soát trước khi giao: đo bản xuất `ten` (null = bản mới nhất của mục) bằng ffmpeg trên máy. */
   soatBanXuat(mucId: string, ten: string | null): Promise<{ ok: boolean; loi?: string; do?: DoBanXuat }>;
   /** Gói đăng bài: khung nét của nguồn (giây nguồn) phủ W×H, điểm (cx, cy) đặt ở (fx, fy) của ảnh — nền thumbnail (data URL + cỡ phóng iw×ih, góc cắt x, y). */

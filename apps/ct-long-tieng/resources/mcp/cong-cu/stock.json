@@ -1,0 +1,8 @@
+[
+  {
+    "name": "dat_hdri",
+    "description": "Đặt ÁNH SÁNG MÔI TRƯỜNG HDRI (ảnh 360° Poly Haven trong kho, loại hdri) cho lớp 3D: chữ 3D, logo 3D, mô hình .glb — phản chiếu + chiếu sáng theo cảnh thật (studio, hoàng hôn, đêm thành phố…). id = mục kho (doc_kho {loai:\"hdri\"}) hoặc tim = mô tả; lop = id một lớp (bỏ trống = mọi lớp 3D); sang 0.1..3 (độ sáng, 1 = như ảnh); xoay −180..180 (độ, đổi hướng nguồn sáng); tat true = về môi trường mặc định. Bản xuất khớp khung xem. Một lượt = một bước ⌘Z.",
+    "inputSchema": { "type": "object", "properties": { "id": { "type": "string" }, "tim": { "type": "string" }, "lop": { "type": "string" }, "sang": { "type": "number" }, "xoay": { "type": "number" }, "tat": { "type": "boolean" } }, "additionalProperties": false },
+    "hetGioMs": 240000
+  }
+]

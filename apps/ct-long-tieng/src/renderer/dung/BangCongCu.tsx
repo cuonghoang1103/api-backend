@@ -16,6 +16,7 @@ import { TabBoLoc, TabChuyenCanh, TabDieuChinh, TabHieuUngNhip } from './BangHie
 import { daiDung, dungTai } from '../../shared/toc';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { ChenMotion } from './Bang3d';
+import { KhoStock } from './KhoStock';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 import { NutBrandEx } from './NutBrandEx';
 import { NutSoatGoi } from './SoatGoiDangBai';
@@ -214,6 +215,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
             <button className="nut chinh nho" disabled={!chonNguon} onClick={() => datNguonVao('cuoi')}>Thêm cuối</button>
           </div>
         </div>
+        <KhoStock t={t} baoToast={baoToast} chon={chon} />
         <h3>Logo / ảnh</h3>
         <div className="khoi">
           <button className="nut chinh" onClick={() => void chonAnh()}>{Icon.them(14)} Chọn ảnh từ máy…</button>

@@ -132,6 +132,7 @@ const api: CtltApi = {
   theoDoi: (id, ng, ban, a, b, cd, vung) => goi(KENH.theoDoi, id, ng, ban, a, b, cd, vung),
   khungMau: (id, d, t, cd) => goi(KENH.khungMau, id, d, t, cd ?? 'mau'),
   khoVaoMuc: (id, duong) => goi(KENH.khoVaoMuc, id, duong),
+  khoVideoVaoThuVien: (id) => goi(KENH.khoVideoVaoThuVien, id),
   soatBanXuat: (id, ten) => goi(KENH.soatBanXuat, id, ten),
   goiDangBaiKhung: (id, ng, ban, tn, w, h, cx, cy, fx, fy) => goi(KENH.goiDangBaiKhung, id, ng, ban, tn, w, h, cx, cy, fx, fy),
   goiDangBaiGhi: (id, tep) => goi(KENH.goiDangBaiGhi, id, tep),

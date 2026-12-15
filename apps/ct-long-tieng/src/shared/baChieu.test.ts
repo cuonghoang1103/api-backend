@@ -12,6 +12,21 @@ describe('chuẩn hoá 3D / parallax / đếm số', () => {
     expect(chuanHoaBaChieu(true)?.dong).toBe('lac');
     expect(chuanHoaBaChieu(null)).toBeUndefined();
   });
+  it('baChieu.hdri: chỉ đường dẫn kho .hdr hợp lệ; kẹp độ sáng / góc xoay; suaLop hdri null ⇒ về môi trường mặc định', () => {
+    expect(chuanHoaBaChieu({ hdri: '3d/hdri/studio_small_08_2k.hdr', hdriSang: 9, hdriXoay: -400 }))
+      .toMatchObject({ hdri: '3d/hdri/studio_small_08_2k.hdr', hdriSang: 3, hdriXoay: -180 });
+    for (const xau of ['../x.hdr', '/etc/x.hdr', '3d/hdri/x.exr', 'https://a/x.hdr']) expect(chuanHoaBaChieu({ hdri: xau })?.hdri).toBeUndefined();
+    expect(chuanHoaBaChieu({ hdriSang: 2 })).not.toHaveProperty('hdriSang');
+    let d = duAnMoi(10);
+    d = apDung(d, { loai: 'themChu3d', noiDung: 'HDRI', batDau: 0, baChieu: { hdri: '3d/hdri/a_2k.hdr' } }).duAn;
+    const id = d.lop[0].id;
+    d = apDung(d, { loai: 'suaLop', id, thayDoi: { baChieu: { hdriSang: 1.5 } } }).duAn;
+    expect(d.lop[0].loai === 'chu' && d.lop[0].baChieu).toMatchObject({ hdri: '3d/hdri/a_2k.hdr', hdriSang: 1.5, hdriXoay: 0 });
+    d = apDung(d, { loai: 'suaLop', id, thayDoi: { baChieu: { hdri: null } } }).duAn;
+    expect(d.lop[0].loai === 'chu' && d.lop[0].baChieu).not.toHaveProperty('hdri');
+    expect(chuanHoaDuAn(JSON.parse(JSON.stringify(apDung(duAnMoi(5), { loai: 'themChu3d', noiDung: 'A', batDau: 0, baChieu: { hdri: '3d/hdri/a_2k.hdr', hdriXoay: 90 } }).duAn))).lop[0])
+      .toMatchObject({ baChieu: { hdri: '3d/hdri/a_2k.hdr', hdriXoay: 90 } });
+  });
   it('lớp chữ giữ baChieu / demSo / neo qua chuanHoaLop; lớp đếm số có noiDung = số cuối', () => {
     const l = chuanHoaLop({ loai: 'chu', noiDung: 'x', batDau: 0, ketThuc: 4, neo: 'trai', baChieu: { chatLieu: 'neon', dong: 'bay-vao' }, demSo: { tu: 0, den: 1250000, sau: ' ₫' } }, 0);
     expect(l?.loai).toBe('chu');

@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { duAnMoi } from './duAn';
 import { laUrlTaiVe, locMucKho, locNguonKho, type MucKho } from './kho';
-import { choVapTheoChuoi, chonMucTheoMoTa, dungDuoc, ghiNguonChoDuAn, gopHaiKho, laMucMeme, thongKeNguon } from './khoLoi';
+import { canhBaoPhanPhoiLai, choVapTheoChuoi, chonMucTheoMoTa, dungDuoc, ghiNguonChoDuAn, gopHaiKho, laMucMeme, mucKhongPhanPhoiLai, thongKeNguon } from './khoLoi';
 
 const muc = (id: string, x: Partial<MucKho> = {}): MucKho => ({
   id, loai: 'hieu-ung-am-thanh', nhom: 'whoosh', ten: id, tenVi: id, the: [], duongDan: `am-thanh/${id}.wav`, nguon: '', giayPhep: 'CC0-1.0',
-  yeuCauGhiNguon: false, cauGhiNguon: null, duocDongGoiVaoApp: true, ...x,
+  yeuCauGhiNguon: false, cauGhiNguon: null, duocDongGoiVaoApp: true, choPhepPhanPhoiLai: true, ...x,
 });
 
 describe('gopHaiKho', () => {
@@ -128,6 +128,29 @@ describe('ghiNguonChoDuAn', () => {
     expect(co.vanBan).toContain('Kevin MacLeod');
     expect(co.vanBan).toContain('OpenMoji');
     expect(co.muc.map((m) => m.id).sort()).toEqual(['cuoi', 'lut', 'nhac', 'stk']);
-    expect(ghiNguonChoDuAn(d, kho)).toEqual({ vanBan: '', batBuoc: false, muc: [] });
+    expect(co.khongPhanPhoiLai).toEqual([]);
+    expect(ghiNguonChoDuAn(d, kho)).toEqual({ vanBan: '', batBuoc: false, muc: [], khongPhanPhoiLai: [] });
+  });
+  it('gồm video phủ B-roll từ kho (CC BY) và HDRI của lớp 3D; mục Mixkit đánh dấu không phân phối lại', () => {
+    const kho = [
+      muc('vs', { loai: 'video-stock', duongDan: 'stock/video/a.mp4', yeuCauGhiNguon: true, cauGhiNguon: '"Dark Skies" — Daduxio, CC BY 3.0', giayPhep: 'CC-BY-3.0' }),
+      muc('hd', { loai: 'hdri', duongDan: '3d/hdri/x_2k.hdr' }),
+      muc('mx', { giayPhep: 'LicenseRef-Mixkit', choPhepPhanPhoiLai: false, duocDongGoiVaoApp: false }),
+    ];
+    const d = duAnMoi(10);
+    const x = {
+      ...d,
+      videoPhu: [{ id: 'vp1', khoId: 'vs' } as never],
+      amPhu: [{ id: 'am1', khoId: 'mx', tep: 'am-thanh/mx.wav' } as never],
+      lop: [{ id: 'l1', loai: 'chu', baChieu: { hdri: '3d/hdri/x_2k.hdr' } } as never],
+    };
+    const g = ghiNguonChoDuAn(x, kho);
+    expect(g.vanBan).toContain('Dark Skies');
+    expect(g.muc.map((m) => m.id).sort()).toEqual(['hd', 'mx', 'vs']);
+    expect(g.khongPhanPhoiLai).toEqual(['mx']);
+    const kp = mucKhongPhanPhoiLai(x, kho);
+    expect(kp.map((m) => m.id)).toEqual(['mx']);
+    expect(canhBaoPhanPhoiLai(kp)).toContain('“mx”');
+    expect(canhBaoPhanPhoiLai([])).toBe('');
   });
 });

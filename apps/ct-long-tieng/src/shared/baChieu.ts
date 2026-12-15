@@ -9,6 +9,7 @@
  *
  * Thời gian r luôn là giây tính từ đầu lớp.
  */
+import { laDuongKho } from './kho';
 
 export type ChatLieu3d = 'kim-loai' | 'bong' | 'nhua' | 'neon';
 export const TEN_CHAT_LIEU: Record<ChatLieu3d, string> = { 'kim-loai': 'Kim loại', bong: 'Bóng', nhua: 'Nhựa mờ', neon: 'Neon' };
@@ -28,6 +29,15 @@ export interface BaChieu {
   nghiengY: number;
   /** Màu mặt bên (thiếu = cùng màu mặt trước; logo ảnh: màu trung bình của ảnh). */
   mauCanh?: string;
+  /**
+   * Ánh sáng môi trường HDRI (đường dẫn kho của tệp `.hdr` equirect, loại kho `hdri`) — thay phòng studio dựng sẵn:
+   * phản chiếu + chiếu sáng theo ảnh 360°. Thiếu = môi trường mặc định.
+   */
+  hdri?: string;
+  /** Độ sáng môi trường HDRI 0,1..3 (1 = như ảnh). */
+  hdriSang?: number;
+  /** Xoay môi trường HDRI quanh trục dọc (độ, −180..180) — đổi hướng nguồn sáng chính. */
+  hdriXoay?: number;
 }
 
 export type KieuThiSai = 'zoom' | 'lia-ngang' | 'lia-doc' | 'vong' | 'lac';
@@ -62,6 +72,8 @@ const so = (v: unknown, md: number, a: number, b: number): number => (typeof v =
 const mot = <T extends string>(v: unknown, ds: readonly T[], md: T): T => (ds.includes(v as T) ? (v as T) : md);
 const laMau = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 const laTep = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9]{8,64}\.(png|jpe?g|webp)$/i.test(v);
+/** Đường dẫn kho của tệp HDRI: tương đối, không `..`, đuôi `.hdr` (Radiance). */
+export const laTepHdri = (v: unknown): v is string => laDuongKho(v) && /\.hdr$/i.test(v);
 
 export const CHAT_LIEU: ChatLieu3d[] = ['kim-loai', 'bong', 'nhua', 'neon'];
 export const DONG_3D: Dong3d[] = ['khong', 'xoay', 'lac', 'bay-vao', 'lat', 'troi'];
@@ -81,6 +93,7 @@ export function chuanHoaBaChieu(v: unknown): BaChieu | undefined {
     nghiengX: so(o.nghiengX, 0, -80, 80),
     nghiengY: so(o.nghiengY, 0, -80, 80),
     ...(laMau(o.mauCanh) ? { mauCanh: o.mauCanh.toLowerCase() } : {}),
+    ...(laTepHdri(o.hdri) ? { hdri: o.hdri, hdriSang: so(o.hdriSang, 1, 0.1, 3), hdriXoay: so(o.hdriXoay, 0, -180, 180) } : {}),
   };
 }
 

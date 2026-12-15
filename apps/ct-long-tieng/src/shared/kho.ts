@@ -7,12 +7,12 @@
 
 export type LoaiKho =
   | 'chuyen-canh' | 'mau' | 'hieu-ung-am-thanh' | 'nhac-nen' | 'sticker-dong' | 'sticker' | 'khung' | 'lop-phu' | 'font'
-  | 'lottie' | 'mo-hinh-3d' | 'preset-motion' | 'mau-du-an' | 'anh-stock';
+  | 'lottie' | 'mo-hinh-3d' | 'preset-motion' | 'mau-du-an' | 'anh-stock' | 'video-stock' | 'hdri';
 
-export const LOAI_KHO: readonly LoaiKho[] = ['chuyen-canh', 'mau', 'hieu-ung-am-thanh', 'nhac-nen', 'sticker-dong', 'sticker', 'khung', 'lop-phu', 'font', 'lottie', 'mo-hinh-3d', 'preset-motion', 'mau-du-an', 'anh-stock'];
+export const LOAI_KHO: readonly LoaiKho[] = ['chuyen-canh', 'mau', 'hieu-ung-am-thanh', 'nhac-nen', 'sticker-dong', 'sticker', 'khung', 'lop-phu', 'font', 'lottie', 'mo-hinh-3d', 'preset-motion', 'mau-du-an', 'anh-stock', 'video-stock', 'hdri'];
 
 /** Đuôi tệp chính bắt buộc của từng loại mới (sai đuôi ⇒ bỏ mục: .lottie zip, .gltf rời… app chưa đọc). */
-const DUOI_BAT_BUOC: Partial<Record<LoaiKho, RegExp>> = { lottie: /\.json$/i, 'mo-hinh-3d': /\.glb$/i, 'preset-motion': /\.json$/i, 'mau-du-an': /\.json$/i, 'anh-stock': /\.(jpe?g|png|webp)$/i };
+const DUOI_BAT_BUOC: Partial<Record<LoaiKho, RegExp>> = { lottie: /\.json$/i, 'mo-hinh-3d': /\.glb$/i, 'preset-motion': /\.json$/i, 'mau-du-an': /\.json$/i, 'anh-stock': /\.(jpe?g|png|webp)$/i, 'video-stock': /\.(mp4|m4v|mov|webm)$/i, hdri: /\.hdr$/i };
 
 export interface MucKho {
   id: string;
@@ -30,6 +30,13 @@ export interface MucKho {
   yeuCauGhiNguon: boolean;
   cauGhiNguon: string | null;
   duocDongGoiVaoApp: boolean;
+  /**
+   * Giấy phép cho phép mang TỆP GỐC đi nơi khác (đóng gói / chia sẻ thư mục dự án). false = Mixkit: dùng trong video
+   * xuất ra được, nhưng không được chép tệp gốc ra ngoài. Kho thiếu trường ⇒ true (CC0/CC BY/OFL/MIT đều cho phép).
+   */
+  choPhepPhanPhoiLai: boolean;
+  /** Tác giả (Commons, Poly Haven, Kevin MacLeod…). */
+  tacGia?: string;
   thoiLuong?: number;
   bpm?: number;
   doLonLUFS?: number;
@@ -82,6 +89,8 @@ export interface TrangThaiKho {
   thuMucLoi?: string | null;
   /** Số mục của kho lõi. */
   soMucLoi?: number;
+  /** kho.json của kho lõi mang cờ cấp tệp `laKhoLoi: true` (bộ lõi thật do `dong_goi_loi.py` dựng, không phải bản chép tay). */
+  laKhoLoi?: boolean;
 }
 
 /** Máy chủ được phép tải thẳng tệp kho (ctstudio-kho cam kết: miễn phí, không khoá, không đăng nhập). */
@@ -173,6 +182,8 @@ export function locMucKho(raw: unknown): MucKho[] {
       yeuCauGhiNguon: m.yeuCauGhiNguon === true,
       cauGhiNguon: typeof m.cauGhiNguon === 'string' && m.cauGhiNguon.trim() ? m.cauGhiNguon.trim().slice(0, 1000) : null,
       duocDongGoiVaoApp: m.duocDongGoiVaoApp === true,
+      choPhepPhanPhoiLai: m.choPhepPhanPhoiLai !== false,
+      ...(chuoi(m.tacGia) ? { tacGia: chuoi(m.tacGia).slice(0, 120) } : {}),
       thoiLuong: soDuong(m.thoiLuong),
       bpm: soDuong(m.bpm),
       doLonLUFS: soDuong(m.doLonLUFS),
@@ -206,6 +217,12 @@ export function anhXemCua(m: MucKho): string | null {
   if (m.loai === 'sticker' || m.loai === 'sticker-dong' || m.loai === 'khung' || m.loai === 'anh-stock') return tepAnhCua(m);
   return null;
 }
+
+/**
+ * Mục "có sẵn": nằm trong kho LÕI đóng gói vào app (`duocDongGoiVaoApp`, hoặc đang được phục vụ từ kho lõi) — dùng
+ * được ngay cả khi máy không có kho ngoài, không mạng. (`laKhoLoi` của kho.json là cờ CẤP TỆP của `_loi/kho.json`.)
+ */
+export const laCoSan = (m: Pick<MucKho, 'duocDongGoiVaoApp' | 'goc'>): boolean => m.duocDongGoiVaoApp || m.goc === 'loi';
 
 /** Tìm theo tên Việt/tên gốc/thẻ, bỏ dấu, mọi từ phải khớp. */
 export const boDau = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();

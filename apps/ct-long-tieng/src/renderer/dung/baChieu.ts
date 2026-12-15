@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import { Font } from 'three/examples/jsm/loaders/FontLoader.js';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { HDRLoader } from 'three/examples/jsm/loaders/HDRLoader.js';
 import type { DuAn, LopAnh, LopChu } from '../../shared/duAn';
 import { mayQuayThiSai, tuThe3d, type BaChieu, type ChatLieu3d } from '../../shared/baChieu';
 import type { MucKho } from '../../shared/kho';
@@ -29,7 +30,7 @@ type Anh = CanvasImageSource & { width: number; height: number };
 
 // ── Máy vẽ dùng chung ───────────────────────────────────────────────────────
 
-interface May { r: THREE.WebGLRenderer; cv: HTMLCanvasElement; canh: THREE.Scene; mq: THREE.PerspectiveCamera; canhPhang: THREE.Scene; mqPhang: THREE.OrthographicCamera; tam: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial> }
+interface May { r: THREE.WebGLRenderer; cv: HTMLCanvasElement; canh: THREE.Scene; mq: THREE.PerspectiveCamera; canhPhang: THREE.Scene; mqPhang: THREE.OrthographicCamera; tam: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>; phong: THREE.Texture; den: Array<[THREE.Light, number]> }
 let may: May | null | undefined;
 
 export function layMay(): May | null {
@@ -42,9 +43,11 @@ export function layMay(): May | null {
     r.toneMapping = THREE.NoToneMapping;
     const canh = new THREE.Scene();
     const pm = new THREE.PMREMGenerator(r);
-    canh.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    const phong = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    canh.environment = phong;
     pm.dispose();
-    canh.add(new THREE.HemisphereLight(0xffffff, 0x3a4658, 0.7));
+    const troi = new THREE.HemisphereLight(0xffffff, 0x3a4658, 0.7);
+    canh.add(troi);
     const chinh = new THREE.DirectionalLight(0xffffff, 2.4);
     chinh.position.set(-0.55, 0.8, 1);
     const phu = new THREE.DirectionalLight(0xffffff, 0.7);
@@ -67,7 +70,7 @@ export function layMay(): May | null {
     }));
     const canhPhang = new THREE.Scene();
     canhPhang.add(tam);
-    may = { r, cv, canh, mq: new THREE.PerspectiveCamera(30, 1, 1, 100), canhPhang, mqPhang: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), tam };
+    may = { r, cv, canh, mq: new THREE.PerspectiveCamera(30, 1, 1, 100), canhPhang, mqPhang: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), tam, phong, den: [[troi, 0.7], [chinh, 2.4], [phu, 0.7]] };
   } catch { may = null; }
   return may;
 }
@@ -78,6 +81,70 @@ export function coVe(c: Ctx, rw: number, rh: number): { pw: number; ph: number; 
   const k = Math.max(0.05, Math.hypot(m.a, m.b));
   const giam = Math.min(1, 4096 / (rw * k), 4096 / (rh * k));
   return { pw: Math.max(2, Math.ceil(rw * k * giam)), ph: Math.max(2, Math.ceil(rh * k * giam)), k };
+}
+
+// ── Môi trường HDRI ─────────────────────────────────────────────────────────
+
+/** Môi trường đã lọc PMREM theo đường dẫn kho (null = tệp hỏng / không có ⇒ dùng phòng dựng sẵn). Giữ tối đa 6. */
+const hdri = new Map<string, THREE.Texture | null>();
+const dangNapHdri = new Map<string, Promise<void>>();
+
+async function docHdri(rel: string): Promise<THREE.Texture | null> {
+  const m = layMay();
+  if (!m) return null;
+  // Tệp qua giao thức nội bộ ctlt-media://kho/ (CSP chặn mọi nguồn ngoài) — main tra kho ngoài → bản tải về → kho lõi.
+  const nguon = await new HDRLoader().setDataType(THREE.HalfFloatType).loadAsync(urlKho(rel));
+  nguon.mapping = THREE.EquirectangularReflectionMapping;
+  const pm = new THREE.PMREMGenerator(m.r);
+  const t = pm.fromEquirectangular(nguon).texture;
+  pm.dispose();
+  nguon.dispose();
+  return t;
+}
+
+/**
+ * Nạp HDRI (tệp `.hdr` của kho) thành môi trường PMREM. Máy chưa có tệp mà kho có đường tải miễn phí ⇒ tải về rồi
+ * thử lại một lần (dự án mở ở máy khác vẫn sáng đúng). Hỏng ⇒ ghi null, lớp dùng môi trường mặc định.
+ */
+export function napHdri(rel: string): Promise<void> {
+  if (hdri.has(rel)) return Promise.resolve();
+  let p = dangNapHdri.get(rel);
+  if (!p) {
+    p = (async () => {
+      let t = await docHdri(rel).catch(() => null);
+      if (!t) {
+        const muc = await (dsKho ??= window.ctlt.kho().then((k) => k.muc).catch(() => [] as MucKho[]));
+        const m = muc.find((x) => x.loai === 'hdri' && x.duongDan === rel);
+        if (m && m.coTep === false && m.taiVe && (await window.ctlt.khoTai(m.id).catch(() => ({ ok: false }))).ok) t = await docHdri(rel).catch(() => null);
+      }
+      if (hdri.size >= 6) {
+        const [cu, v] = hdri.entries().next().value as [string, THREE.Texture | null];
+        hdri.delete(cu);
+        v?.dispose();
+      }
+      hdri.set(rel, t);
+    })().finally(() => dangNapHdri.delete(rel));
+    dangNapHdri.set(rel, p);
+  }
+  return p;
+}
+
+/** HDRI của lớp đã nạp xong chưa (true cả khi lớp không dùng HDRI). */
+export const hdriSan = (bc: BaChieu | undefined): boolean => !bc?.hdri || hdri.has(bc.hdri);
+
+/**
+ * Đặt môi trường + đèn của cảnh dùng chung cho MỘT lớp trước khi render: HDRI của lớp (độ sáng, góc xoay) hoặc phòng
+ * dựng sẵn. Dưới HDRI, ảnh 360° là nguồn sáng chính ⇒ ba đèn dựng sẵn giảm còn 30 % (giữ chút viền sáng cho chữ).
+ */
+export function datMoiTruong(bc: BaChieu | undefined): void {
+  const m = layMay();
+  if (!m) return;
+  const t = bc?.hdri ? hdri.get(bc.hdri) ?? null : null;
+  m.canh.environment = t ?? m.phong;
+  m.canh.environmentIntensity = t ? bc?.hdriSang ?? 1 : 1;
+  m.canh.environmentRotation.set(0, t ? ((bc?.hdriXoay ?? 0) * Math.PI) / 180 : 0, 0);
+  const k = t ? 0.3 : 1;
+  for (const [d, goc] of m.den) d.intensity = goc * k;
 }
 
 // ── Font ────────────────────────────────────────────────────────────────────
@@ -120,12 +187,13 @@ function napFont(khoa: string, tep: string | null): Promise<void> {
   return p;
 }
 
-/** Nạp mọi thứ lớp 3D của dự án cần (font) — gọi trước khi vẽ / xuất; xong thì `ve3d` vẽ được ngay. */
+/** Nạp mọi thứ lớp 3D của dự án cần (font, HDRI) — gọi trước khi vẽ / xuất; xong thì `ve3d` vẽ được ngay. */
 export async function chuanBi3d(d: Pick<DuAn, 'lop'>): Promise<void> {
+  const hd = [...new Set(d.lop.flatMap((l) => (l.loai === 'chu' || l.loai === 'anh') && l.baChieu?.hdri && !hdri.has(l.baChieu.hdri) ? [l.baChieu.hdri] : []))];
   const can = d.lop.filter((l): l is LopChu => l.loai === 'chu' && !!l.baChieu && !font.has(khoaFont(l)));
-  if (!can.length) return;
-  const muc = await (dsKho ??= window.ctlt.kho().then((k) => k.muc).catch(() => [] as MucKho[]));
-  await Promise.all(can.map((l) => napFont(khoaFont(l), chonTepFont(muc, l.font, l.dam))));
+  if (!can.length && !hd.length) return;
+  const muc = can.length ? await (dsKho ??= window.ctlt.kho().then((k) => k.muc).catch(() => [] as MucKho[])) : [];
+  await Promise.all([...can.map((l) => napFont(khoaFont(l), chonTepFont(muc, l.font, l.dam))), ...hd.map(napHdri)]);
 }
 
 // ── Chất liệu ───────────────────────────────────────────────────────────────
@@ -344,6 +412,7 @@ export function ve3d(c: Ctx, l: LopChu | LopAnh, w: number, h: number, px: numbe
   vat.scale.setScalar(tiLe);
   vat.rotation.set((tt.rx * Math.PI) / 180, (tt.ry * Math.PI) / 180, 0);
   vat.position.set(0, -tt.dy * h, -tt.xa * lon);
+  datMoiTruong(bc);
   m.canh.add(vat);
   m.r.render(m.canh, m.mq);
   m.canh.remove(vat);

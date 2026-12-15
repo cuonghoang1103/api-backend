@@ -28,6 +28,7 @@ import { docMocTu, docPhuDe, ghiPhuDe, duongDanMuc, duongDanTep, nhapVideo, quet
 import * as dung from './trinhDung';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docGiayPhepKho, docKho, taiMucKho, tepTrongKho } from './khoStudio';
+import { khoVideoVaoThuVien } from './khoVideo';
 import { nhipCuaTep } from './nhip';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
@@ -583,6 +584,7 @@ function dangKyIpc(): void {
     const p = m ? duongDanMuc(hang.thuMucKetQua, m) : null;
     if (p) void fsp.stat(path.join(p, THU_MUC_GOI)).then(() => shell.openPath(path.join(p, THU_MUC_GOI))).catch(() => undefined);
   });
+  xuLy(KENH.khoVideoVaoThuVien, (id: unknown) => khoVideoVaoThuVien(hang.thuMucKetQua, id));
   xuLy(KENH.khoVaoMuc, async (id: unknown, rel: unknown) => {
     const m = kiemMucId(id);
     if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };

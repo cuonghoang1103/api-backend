@@ -10,7 +10,7 @@ import { dungDuoc, laMucMeme, tenNhomMeme } from '../../shared/khoLoi';
 import { Icon } from '../Hinh';
 import { tgChinhXac } from './TrinhDung';
 import { goiCongCu, KEO_KHO } from './troLyCongCu';
-import { urlKho, useKho } from './KhoLuoi';
+import { AnhSong, urlKho, useKho } from './KhoLuoi';
 
 const KHOA_YEU_THICH = 'ctlt-kho-yeu-thich';
 
@@ -134,6 +134,7 @@ export function BangMeme({ t, baoToast, chon }: { t: number; baoToast: (m: strin
           >
             <span className="so" aria-hidden style={{ width: 12, display: 'inline-flex' }}>{dangNghe === m.id ? Icon.loa(12) : m.coTep === false ? Icon.taiVe(12) : Icon.phat(12)}</span>
             <span className="ten">{m.tenVi}</span>
+            {m.xemTruoc?.anh && <AnhSong rel={m.xemTruoc.anh} />}
             <small className="so">{m.thoiLuong ? tgChinhXac(m.thoiLuong) : ''}</small>
             <button
               className="nut trong nho vuong" aria-pressed={yt.co(m.id)} aria-label={yt.co(m.id) ? 'Bỏ yêu thích' : 'Yêu thích'}

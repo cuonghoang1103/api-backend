@@ -127,14 +127,40 @@ export function choVapTheoChuoi(chuoi: Clip[], khoang: Array<{ nguon: string; a:
   return ra.sort((x, y) => x.t - y.t);
 }
 
-/** Id + đường dẫn kho mà dự án đang dùng (lớp ảnh/lottie/3D, âm thanh phụ, LUT + lớp phủ màu). */
-export function idKhoCuaDuAn(d: Pick<DuAn, 'lop' | 'amPhu' | 'mau'>, kho: MucKho[]): string[] {
-  const duongMau = [d.mau.lut, d.mau.lopPhu?.tep].filter(Boolean);
+/** Phần dự án mà việc ghi nguồn / kiểm phân phối lại cần đọc (`videoPhu` tuỳ chọn cho nơi gọi cũ). */
+export type DuAnDungKho = Pick<DuAn, 'lop' | 'amPhu' | 'mau'> & Partial<Pick<DuAn, 'videoPhu'>>;
+
+/**
+ * Id các mục kho dự án đang dùng: lớp ảnh/lottie/3D/ảnh stock (`khoId`), âm thanh phụ, video phủ B-roll từ kho
+ * (`khoId`), LUT + lớp phủ màu (theo đường dẫn), HDRI môi trường của lớp 3D (`baChieu.hdri`, theo đường dẫn).
+ */
+export function idKhoCuaDuAn(d: DuAnDungKho, kho: MucKho[]): string[] {
+  const duong = new Set([d.mau.lut, d.mau.lopPhu?.tep, ...d.lop.map((l) => (l.loai === 'chu' || l.loai === 'anh' ? l.baChieu?.hdri : undefined))].filter((x): x is string => !!x));
   return [...new Set([
     ...d.lop.flatMap((l) => (l.loai === 'anh' && l.khoId ? [l.khoId] : [])),
     ...d.amPhu.map((m) => m.khoId),
-    ...kho.filter((m) => m.duongDan && duongMau.includes(m.duongDan)).map((m) => m.id),
+    ...(d.videoPhu ?? []).flatMap((v) => (v.khoId ? [v.khoId] : [])),
+    ...kho.filter((m) => m.duongDan && duong.has(m.duongDan)).map((m) => m.id),
   ])];
+}
+
+/**
+ * Mục kho dự án đang dùng mà giấy phép KHÔNG cho mang tệp gốc đi (`choPhepPhanPhoiLai: false` — Mixkit). Dùng trong
+ * video xuất ra thì được; chép tệp ra gói / thư mục chia sẻ thì không. Rỗng ⇒ mang đi thoải mái.
+ */
+export function mucKhongPhanPhoiLai(d: DuAnDungKho, kho: MucKho[]): Array<{ id: string; tenVi: string; nguon: string; giayPhep: string }> {
+  const theoId = new Map(kho.map((m) => [m.id, m]));
+  return idKhoCuaDuAn(d, kho).flatMap((id) => {
+    const m = theoId.get(id);
+    return m && !m.choPhepPhanPhoiLai ? [{ id, tenVi: m.tenVi, nguon: m.nguon, giayPhep: m.giayPhep }] : [];
+  });
+}
+
+/** Lời cảnh báo (tiếng Việt, một đoạn) khi dự án mang tệp không được phân phối lại; '' nếu không có. */
+export function canhBaoPhanPhoiLai(ds: Array<{ tenVi: string }>): string {
+  if (!ds.length) return '';
+  const ten = ds.slice(0, 5).map((x) => `“${x.tenVi}”`).join(', ');
+  return `${ds.length} tài nguyên (${ten}${ds.length > 5 ? '…' : ''}) chỉ được dùng TRONG video xuất ra — giấy phép không cho chép tệp gốc đi nơi khác. Không gửi kèm các tệp này khi chia sẻ dự án / gói.`;
 }
 
 export interface GhiNguonDuAn {
@@ -143,36 +169,39 @@ export interface GhiNguonDuAn {
   /** Có mục CC-BY (hoặc giấy phép khác) BẮT BUỘC ghi nguồn. */
   batBuoc: boolean;
   /** Mọi mục kho đang dùng, kể cả không bắt buộc ghi (để hiện bảng giấy phép). */
-  muc: Array<{ id: string; tenVi: string; giayPhep: string; nguon: string; yeuCauGhiNguon: boolean; cauGhiNguon: string | null }>;
+  muc: Array<{ id: string; tenVi: string; giayPhep: string; nguon: string; yeuCauGhiNguon: boolean; cauGhiNguon: string | null; choPhepPhanPhoiLai: boolean }>;
+  /** Mục KHÔNG được mang tệp gốc đi (Mixkit) — gói / chia sẻ dự án không được kèm tệp của chúng. */
+  khongPhanPhoiLai: string[];
 }
 
 /**
  * Ghi nguồn cho gói đăng bài của MỘT dự án: gom câu ghi nguồn của mọi mục kho đang dùng mà giấy phép bắt buộc ghi
  * (CC-BY…). Cùng văn bản với tệp "— ghi nguồn.txt" cạnh bản xuất. Hàm thuần — agent gói đăng bài gọi thẳng.
  */
-export function ghiNguonChoDuAn(duAn: Pick<DuAn, 'lop' | 'amPhu' | 'mau'>, kho: MucKho[]): GhiNguonDuAn {
+export function ghiNguonChoDuAn(duAn: DuAnDungKho, kho: MucKho[]): GhiNguonDuAn {
   const ids = idKhoCuaDuAn(duAn, kho);
   const theoId = new Map(kho.map((m) => [m.id, m]));
   const muc = ids.flatMap((id) => {
     const m = theoId.get(id);
-    return m ? [{ id, tenVi: m.tenVi, giayPhep: m.giayPhep, nguon: m.nguon, yeuCauGhiNguon: m.yeuCauGhiNguon, cauGhiNguon: m.cauGhiNguon }] : [];
+    return m ? [{ id, tenVi: m.tenVi, giayPhep: m.giayPhep, nguon: m.nguon, yeuCauGhiNguon: m.yeuCauGhiNguon, cauGhiNguon: m.cauGhiNguon, choPhepPhanPhoiLai: m.choPhepPhanPhoiLai }] : [];
   });
   const vanBan = gomGhiNguon(kho, ids);
-  return { vanBan, batBuoc: !!vanBan, muc };
+  return { vanBan, batBuoc: !!vanBan, muc, khongPhanPhoiLai: muc.filter((m) => !m.choPhepPhanPhoiLai).map((m) => m.id) };
 }
 
 /** Thống kê theo nguồn cho trang "Giấy phép & ghi nguồn": nguồn nào, bao nhiêu mục, mấy mục trong kho lõi. */
-export function thongKeNguon(kho: MucKho[], nguon: Record<string, NguonKho>): Array<{ id: string; nguon: NguonKho | null; soMuc: number; soLoi: number; giayPhep: string[] }> {
-  const dem = new Map<string, { soMuc: number; soLoi: number; giayPhep: Set<string> }>();
+export function thongKeNguon(kho: MucKho[], nguon: Record<string, NguonKho>): Array<{ id: string; nguon: NguonKho | null; soMuc: number; soLoi: number; giayPhep: string[]; soKhongPhanPhoi: number }> {
+  const dem = new Map<string, { soMuc: number; soLoi: number; giayPhep: Set<string>; soKhongPhanPhoi: number }>();
   for (const m of kho) {
     const k = m.nguonId || '(không rõ)';
-    const x = dem.get(k) ?? { soMuc: 0, soLoi: 0, giayPhep: new Set<string>() };
+    const x = dem.get(k) ?? { soMuc: 0, soLoi: 0, giayPhep: new Set<string>(), soKhongPhanPhoi: 0 };
     x.soMuc += 1;
+    if (!m.choPhepPhanPhoiLai) x.soKhongPhanPhoi += 1;
     if (m.goc === 'loi') x.soLoi += 1;
     if (m.giayPhep) x.giayPhep.add(m.giayPhep);
     dem.set(k, x);
   }
   return [...dem.entries()]
-    .map(([id, x]) => ({ id, nguon: nguon[id] ?? null, soMuc: x.soMuc, soLoi: x.soLoi, giayPhep: [...x.giayPhep] }))
+    .map(([id, x]) => ({ id, nguon: nguon[id] ?? null, soMuc: x.soMuc, soLoi: x.soLoi, giayPhep: [...x.giayPhep], soKhongPhanPhoi: x.soKhongPhanPhoi }))
     .sort((a, b) => b.soMuc - a.soMuc);
 }

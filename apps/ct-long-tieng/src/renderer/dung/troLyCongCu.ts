@@ -16,7 +16,8 @@ import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimelin
 import { dichLenh, docMauDuAnKho, thayThamChieu, docPresetMotion, MAU_DU_AN, type MaMauDuAn, type MauDuAn } from '../../shared/mauDuAn';
 import { urlKho } from './KhoLuoi';
 import { CONG_CU_THEM } from './congCu';
-import { chonMucTheoMoTa, laMucMeme, tenNhomMeme } from '../../shared/khoLoi';
+import { chonMucTheoMoTa, dungDuoc, laMucMeme, tenNhomMeme } from '../../shared/khoLoi';
+import { datHdriChoLop, themAnhStock, themVideoStock } from './congCu/stock';
 import { napLopDong, thongTinLopDong } from './lopDong';
 import { vietSrt } from '../../shared/duAn';
 import type { ThucHien } from './TrinhDung';
@@ -99,16 +100,17 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
           id: m.id, tenVi: m.tenVi, nhom: tenNhomMeme(m.nhom, m.nhomVi), the: m.the.slice(0, 6), thoiLuong: m.thoiLuong, ...(m.coTep === false ? { canTai: true } : {}),
         })) };
       }
-      const MAP: Record<string, string[]> = { font: ['font'], nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], lut: ['mau'], 'lop-phu': ['lop-phu'], sticker: ['sticker', 'sticker-dong'], 'chuyen-canh': ['chuyen-canh'], khung: ['khung'], lottie: ['lottie'], 'mo-hinh-3d': ['mo-hinh-3d'] };
+      const MAP: Record<string, string[]> = { font: ['font'], nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], lut: ['mau'], 'lop-phu': ['lop-phu'], sticker: ['sticker', 'sticker-dong'], 'chuyen-canh': ['chuyen-canh'], khung: ['khung'], lottie: ['lottie'], 'mo-hinh-3d': ['mo-hinh-3d'], 'video-stock': ['video-stock'], 'b-roll': ['video-stock'], 'anh-stock': ['anh-stock'], hdri: ['hdri'] };
       const loai = typeof o.loai === 'string' ? MAP[o.loai] : null;
       const tim = typeof o.tim === 'string' ? boDau(o.tim) : '';
       if (!loai && !tim) {
         const dem: Record<string, number> = {};
         for (const m of n.kho) dem[m.loai] = (dem[m.loai] ?? 0) + 1;
-        return { ketQua: { soMuc: dem, goiY: 'Gọi lại với loai = font | nhac | sfx | lut | lop-phu | sticker | chuyen-canh | khung | lottie | mo-hinh-3d.' } };
+        return { ketQua: { soMuc: dem, goiY: 'Gọi lại với loai = font | nhac | sfx | lut | lop-phu | sticker | chuyen-canh | khung | lottie | mo-hinh-3d | video-stock (B-roll) | anh-stock | hdri.' } };
       }
       return {
-        ketQua: n.kho.filter((m) => (!loai || loai.includes(m.loai)) && (!tim || timKho(m, tim))).slice(0, 300).map((m) => {
+        // Mục chưa có trên máy mà không có đường tải (stock đang tải dở ở kho) ⇒ bỏ, AI chỉ thấy mục dùng được.
+        ketQua: n.kho.filter((m) => (!loai || loai.includes(m.loai)) && dungDuoc(m) && (!tim || timKho(m, tim))).slice(0, 300).map((m) => {
           const x = m as MucKho & Record<string, unknown>;
           const kieu = kieuChuyenKho(m);
           return {
@@ -117,6 +119,9 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
             ...(typeof x.thoiLuong === 'number' ? { thoiLuong: x.thoiLuong } : {}),
             ...(typeof x.doLonLUFS === 'number' ? { lufs: x.doLonLUFS } : {}),
             ...(typeof x.bpm === 'number' ? { bpm: x.bpm } : {}),
+            ...(m.kich ? { kich: `${m.kich.w}×${m.kich.h}` } : {}),
+            ...(m.yeuCauGhiNguon ? { ghiNguon: 'tự ghi khi xuất' } : {}),
+            ...(m.coTep === false ? { canTai: true } : {}),
           };
         }),
       };
@@ -326,7 +331,7 @@ export function kieuChuyenKho(m: MucKho): string | null {
 /** Dùng một mục kho bất kỳ: nhạc/sfx ⇒ âm thanh phụ; sticker/khung ⇒ lớp ảnh; LUT/lớp phủ ⇒ màu toàn bài; chuyển cảnh ⇒ chỗ nối; font ⇒ đổi font lớp chữ. */
 async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQua?: unknown; loi?: string }> {
   // Thiếu id ⇒ tìm theo mô tả (`tim`: "tiếng cười", "boom troll"…), lọc theo `loai` nếu có (cùng tên loại như doc_kho).
-  const LOAI_TIM: Record<string, MucKho['loai'][]> = { nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], meme: ['hieu-ung-am-thanh'], sticker: ['sticker', 'sticker-dong'], lut: ['mau'] };
+  const LOAI_TIM: Record<string, MucKho['loai'][]> = { nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], meme: ['hieu-ung-am-thanh'], sticker: ['sticker', 'sticker-dong'], lut: ['mau'], 'video-stock': ['video-stock'], 'b-roll': ['video-stock'], 'anh-stock': ['anh-stock'], hdri: ['hdri'] };
   const m = n.kho.find((x) => x.id === o.id)
     ?? (typeof o.tim === 'string' && o.tim.trim() ? chonMucTheoMoTa(n.kho, o.tim, typeof o.loai === 'string' ? LOAI_TIM[o.loai] : undefined) ?? undefined : undefined);
   if (!m) return { loi: typeof o.tim === 'string' ? `Không tìm thấy mục kho khớp "${o.tim}" — xem doc_kho (loai meme/sfx/nhac…).` : 'Không có mục kho này — lấy id từ doc_kho, hoặc gửi tim = mô tả.' };
@@ -395,6 +400,9 @@ async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{
       }, gop);
       return kq.loi ? { loi: kq.loi } : { ketQua: { ok: true, idMoi: kq.idMoi, coHoatHinh, ghiChu: 'Lớp mô hình 3D — xoay / lắc bằng suaLop {baChieu: {dong, tocDo, nghiengX, nghiengY}}, hoạt hoạ glTF bằng suaLop {moHinh: {coHoatHinh, tocDo, lap}}.' } };
     }
+    case 'video-stock': return themVideoStock(m, o, n, gop);
+    case 'anh-stock': return themAnhStock(m, o, n, gop);
+    case 'hdri': return datHdriChoLop(m, o, n, gop);
     case 'mau': {
       const r = n.thucHien({ loai: 'datMau', thayDoi: { lut: m.duongDan, lutTen: m.tenVi, ...(typeof o.manh === 'number' ? { lutManh: o.manh } : {}) } }, gop);
       return r.loi ? { loi: r.loi } : { ketQua: `Đã áp LUT "${m.tenVi}" cho cả bài.` };

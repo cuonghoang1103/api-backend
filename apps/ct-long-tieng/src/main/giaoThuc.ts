@@ -121,7 +121,8 @@ export function phucVuMedia(
     if (u.host === 'kho') {
       // Kho CT Studio (chỉ đọc): ảnh xem trước, sticker, nhạc nghe thử, video lớp phủ, font — chỉ tệp nằm trong thư mục kho.
       const rel = u.pathname.split('/').filter(Boolean).map((x) => decodeURIComponent(x)).join('/');
-      if (!/\.(png|jpe?g|webp|gif|svg|mp3|wav|m4a|ogg|mp4|webm|ttf|otf|woff2|glsl)$/i.test(rel)) return new Response('Forbidden', { status: 403 });
+      // .hdr = HDRI môi trường cho lớp 3D (HDRLoader của three.js đọc qua fetch) — đợt H2.
+      if (!/\.(png|jpe?g|webp|gif|svg|mp3|wav|m4a|ogg|mp4|webm|ttf|otf|woff2|glsl|hdr)$/i.test(rel)) return new Response('Forbidden', { status: 403 });
       const p = await tepTrongKho(rel);
       if (!p) return new Response('Not found', { status: 404 });
       return traTep(p, req.headers.get('range'), { 'Cache-Control': 'max-age=3600' });

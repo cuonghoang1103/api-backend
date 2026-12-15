@@ -7,6 +7,7 @@ import { BA_CHIEU_MAC_DINH, CHAT_LIEU, DONG_3D, KIEU_THI_SAI, TEN_CHAT_LIEU, TEN
 import type { Lop, LopAnh, LopChu } from '../../shared/duAn';
 import { MAU_MOTION, TEN_MOTION, type MauMotion } from '../../shared/motion';
 import { CongTac } from './BangCongCu';
+import { ChonHdri } from './ChonHdri';
 import { ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import type { ThucHien } from './TrinhDung';
 
@@ -55,6 +56,7 @@ export function ThuocTinh3d({ lop, sua }: { lop: LopChu | LopAnh; sua: Sua }) {
             <CongTac bat={!!bc.mauCanh} doi={(b) => doi({ mauCanh: b ? (lop.loai === 'chu' ? lop.mau : '#8a93a6') : undefined })} nhan="Màu mặt bên riêng" />
             {bc.mauCanh && <input type="color" value={bc.mauCanh} onChange={(e) => doi({ mauCanh: e.target.value }, 'b3m')} aria-label="Màu mặt bên" />}
           </div>
+          <ChonHdri bc={bc} doi={doi} />
           {lop.loai === 'chu' && <span className="goi-y rong">Font kho CT Studio giữ đúng dáng chữ; font của máy (Arial, Georgia…) dựng bằng Be Vietnam Pro. Viền / nền / chữ động không áp cho chữ 3D.</span>}
         </>
       )}
@@ -186,6 +188,7 @@ export function ThuocTinhMoHinh({ lop, sua }: { lop: LopAnh; sua: Sua }) {
           {mh.coHoatHinh && <Truot nhan="Tốc độ hoạt hoạ" gt={mh.tocDo} min={0} max={4} buoc={0.1} donVi="×" doi={(v) => sua({ moHinh: { tocDo: v } }, `mht-${lop.id}`)} />}
         </>
       ) : <span className="goi-y rong">Mô hình này không có hoạt hoạ riêng — chỉ xoay / lắc theo thời gian.</span>}
+      <ChonHdri bc={bc} doi={doi} />
       <span className="goi-y rong">Ánh sáng dùng chung với chữ 3D. Kích thước là cạnh ô vuông chứa mô hình.</span>
     </div>
   );

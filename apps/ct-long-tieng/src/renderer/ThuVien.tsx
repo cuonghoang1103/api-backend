@@ -59,7 +59,8 @@ export function ThuVien({ s, baoToast, moPhat, moDung }: {
   const [dangNhap, datDangNhap] = useState(false);
 
   const soDaTai = s.viec.filter((v) => v.daTaiVe).length;
-  const taiLai = useCallback(() => { void window.ctlt.thuVien().then(datDs); }, []);
+  // Mục B-roll nhập từ video stock của kho (khoId) chỉ là nguồn của video phủ ⇒ không hiện trong lưới thư viện.
+  const taiLai = useCallback(() => { void window.ctlt.thuVien().then((x) => datDs(x.filter((m) => !m.khoId))); }, []);
   useEffect(() => { taiLai(); }, [taiLai, soDaTai, s.caiDat.thuMucTai]);
   useEffect(() => { void window.ctlt.nguoiDung().then(datNd); }, []);
   useEffect(() => { localStorage.setItem('tv-loc', JSON.stringify({ ...boLoc, tim: '' })); }, [boLoc]);
@@ -79,7 +80,7 @@ export function ThuVien({ s, baoToast, moPhat, moDung }: {
     if (r.them.length) {
       baoToast(`Đã nhập ${r.them.length} video vào thư viện.`);
       const ds2 = await window.ctlt.thuVien();
-      datDs(ds2);
+      datDs(ds2.filter((m) => !m.khoId));
       datChon(r.them[0]);
     }
     if (r.loi) baoToast(r.loi);

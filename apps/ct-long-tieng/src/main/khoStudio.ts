@@ -66,7 +66,7 @@ export async function tepTrongKho(rel: unknown): Promise<string | null> {
   return null;
 }
 
-type BanDoc = { khoa: string; muc: MucKho[]; nguon: Record<string, NguonKho> };
+type BanDoc = { khoa: string; muc: MucKho[]; nguon: Record<string, NguonKho>; laKhoLoi: boolean };
 const dem = new Map<string, BanDoc>();
 
 /** Đọc một kho.json. `null` = không có; `{loi}` = có mà chưa đọc được (giữ bản cũ nếu có). */
@@ -79,7 +79,8 @@ async function docMotKho(thuMuc: string): Promise<BanDoc | { loi: string; cu: Ba
   if (cu?.khoa === khoa) return cu;
   try {
     const raw = JSON.parse(await fsp.readFile(tep, 'utf8'));
-    const ban = { khoa, muc: locMucKho(raw), nguon: locNguonKho(raw) };
+    // `laKhoLoi: true` = cờ CẤP TỆP của _loi/kho.json (bộ lõi do dong_goi_loi.py dựng), không phải của từng mục.
+    const ban = { khoa, muc: locMucKho(raw), nguon: locNguonKho(raw), laKhoLoi: (raw as Record<string, unknown>)?.laKhoLoi === true };
     dem.set(thuMuc, ban);
     return ban;
   } catch {
@@ -109,7 +110,7 @@ export async function docKho(): Promise<TrangThaiKho> {
   return {
     coKho: true, thuMuc, loi: loiNhan, muc: demGop.muc,
     nguon: gopNguon(bLoi?.nguon ?? {}, bNgoai?.nguon ?? {}),
-    thuMucLoi, soMucLoi: bLoi?.muc.length ?? 0,
+    thuMucLoi, soMucLoi: bLoi?.muc.length ?? 0, laKhoLoi: bLoi?.laKhoLoi === true,
   };
 }
 let demGop: { khoa: string; muc: MucKho[] } | null = null;

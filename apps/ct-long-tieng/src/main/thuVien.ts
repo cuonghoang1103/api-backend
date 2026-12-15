@@ -20,6 +20,8 @@ export interface GhiChuApp {
   taiLuc: string;
   /** 'tu-quay' = video người dùng tự nhập để dựng (không qua trạm lồng tiếng). */
   loai?: 'long-tieng' | 'tu-quay';
+  /** Mục nhập từ video STOCK của kho (B-roll cho video phủ) — thư viện ẩn, dùng lại theo id kho. */
+  khoId?: string;
 }
 
 /** Đuôi video Chromium phát được — chỉ những loại này mới nhập để dựng. */
@@ -124,6 +126,7 @@ async function docMuc(goc: string, mucId: string): Promise<MucThuVien | null> {
     daChinhSua: co.has(TEP_DU_AN) || banXuat.length > 0,
     banXuat,
     anhBia: bia ? urlMedia(mucId, bia) : null,
+    ...(typeof ghiChu?.khoId === 'string' && ghiChu.khoId ? { khoId: ghiChu.khoId } : {}),
   };
 }
 

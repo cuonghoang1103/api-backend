@@ -452,7 +452,8 @@ export async function choFont(d: DuAn): Promise<void> {
   can.add(`600 20px "${d.phuDe.font}"`);
   await Promise.all([...can].map((f) => document.fonts.load(f, 'Tiếng Việt ạ').catch(() => [])));
   // Lớp 3D: nạp đường viền chữ (TTF) trước — vẽ là đồng bộ nên không chờ được lúc vẽ.
-  if (can3d(d)) {
+  // HDRI (baChieu.hdri) cũng cần nạp trước — kể cả lớp mô hình 3D (.glb) vốn không qua can3d.
+  if (can3d(d) || d.lop.some((l) => (l.loai === 'chu' || l.loai === 'anh') && !!l.baChieu?.hdri)) {
     await (nap3d ??= import('./baChieu').then((m) => { m3d = m; }).catch(() => { nap3d = null; }));
     await m3d?.chuanBi3d(d).catch(() => undefined);
   }

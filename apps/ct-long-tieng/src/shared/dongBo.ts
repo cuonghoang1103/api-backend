@@ -291,13 +291,17 @@ export function khopSong(a: Float32Array, b: Float32Array, sr: number, tuyChon: 
   for (const i of khop) saiSo = Math.max(saiSo, Math.abs(diem[i].L - (c + d * diem[i].t)));
   let lech = c;
   if (!khop.length) { lech = lechTho; ghiChu.push('Bước mịn không có cửa sổ nào khớp — dùng lệch thô (±10 ms).'); }
-  else if (Math.abs((c + d * tGiua) - lechTho) > 0.08) ghiChu.push(`Lệch mịn khác lệch thô ${(Math.abs(c + d * tGiua - lechTho) * 1000).toFixed(0)} ms.`);
+  // Lệch thô là "trung bình" cả đoạn chồng; có trôi nhịp thì nó nằm đâu đó giữa lệch đầu và lệch cuối của đường thẳng mịn.
+  const l0 = c + d * chong[0];
+  const l1 = c + d * chong[1];
+  const xaTho = Math.max(0, Math.min(l0, l1) - lechTho, lechTho - Math.max(l0, l1));
+  if (khop.length && xaTho > 0.08) ghiChu.push(`Lệch mịn khác lệch thô ${(xaTho * 1000).toFixed(0)} ms.`);
 
   // ── Độ tin cậy ──
   const sTho = Math.min(kep01((tho.z - 5) / 10), kep01((1 - tho.tiSoNhi) / 0.25));
   const tiLeKhop = diem.length ? khop.length / diem.length : 0;
   const sMin = khop.length >= 3 ? tiLeKhop : khop.length ? tiLeKhop * 0.5 : 0;
-  const hopThoMin = khop.length && Math.abs((c + d * tGiua) - lechTho) < 0.08;
+  const hopThoMin = khop.length && xaTho < 0.08;
   let tinCay = khop.length ? (0.35 * sTho + 0.65 * sMin) * (hopThoMin ? 1 : 0.5) : 0.6 * sTho;
   if (sTho < 0.15 && tiLeKhop < 0.5) tinCay = Math.min(tinCay, 0.2);
   tinCay = Math.round(kep01(tinCay) * 100) / 100;

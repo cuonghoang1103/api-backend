@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — CT Lồng Tiếng: trạm 1.3 gửi `amTiet` + `gon` cho `/dich` nhưng backend VỨT hai trường ⇒ "dịch gọn" chỉ dựa vào `toiDa` ký tự
+- **Triệu chứng:** trạm (`tools/long-tieng-tram/tram.mts › buocDich/dichGon`) gửi mỗi câu số âm tiết Việt đích + cờ cần bản gọn; bản dịch gọn vẫn dài như thường (Docker/Fireship thử thật: không đích 28/22/18 âm tiết), không ai đo lại sau khi model trả.
+- **Nguyên nhân:** `src/services/longTieng.service.ts › docCauDich` chỉ đọc `{ i, giay, toiDa, src }` — hai trường mới rơi mất ở cửa đọc, prompt không biết đích âm tiết, và không có vòng kiểm sau khi model trả.
+- **Cách sửa:** (commit cùng mục này) `src/services/longTiengAmTiet.ts`: `demAmTiet` (số đọc thành chữ, viết tắt đánh vần, từ Anh ≈ cụm nguyên âm), `luatAmTiet` (gon ⇒ bắt buộc vừa đích; chỉ amTiet ⇒ gợi ý mềm; không trường nào ⇒ prompt y bản cũ), `rutGonMotLan` (câu gon vượt > 8 % ⇒ hỏi lại ĐÚNG MỘT lần kèm bản trước + số âm tiết, `chonBan` lấy bản gần đích mà không vượt, không có thì bản ngắn hơn). Thử thật gwai: đích 14/12/12 ⇒ 11/10/11; đích 6/5/6 ⇒ 5/5/6.
+- **Ảnh hưởng:** mọi việc lồng tiếng chạy trạm 1.3 (câu Việt dài hơn khe ⇒ phải giãn hình / tăng tốc). Trạm cũ không đổi.
+- **Bài học:** thêm trường vào hợp đồng hai phía thì phải soát CỬA ĐỌC phía nhận — trình đọc "làm sạch" kiểu liệt kê từng khoá nuốt trường mới im lặng, 200 vẫn trả về như thường.
+
 ### 15/12/2026 — App CT Lồng Tiếng (H5): timeline dự án lớn (200 clip, 113 lớp, 30 phút) giật khi phóng to / phát / kéo trên máy chậm
 - **Triệu chứng:** phóng to timeline 53 FPS, khung dài nhất 175 ms (CPU chậm 4×: 8 FPS, 866 ms); lúc phát luồng chính bận 5,1 ms/khung dù không có gì đổi ngoài đầu phát; kéo mép clip ở 4× còn 52 FPS với 36 khung > 50 ms.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/DongThoiGian.tsx`: (1) một `useLayoutEffect` KHÔNG deps đọc `offsetHeight` ở mọi lần vẽ ⇒ ép layout đồng bộ 60–120 lần/giây; (2) mỗi nhịp `t` React đối chiếu lại cả ~2.500 nút (113 hàng lớp + 200 clip + 200 khối âm luôn dựng hết, nhãn chữ của clip là phần đắt nhất khi phóng); (3) mỗi vạch nối clip / mốc / nhịp là một phần tử `z-index: 3` đè lên nhóm ghim sticky + canvas sóng ⇒ Chromium tách ~70 lớp ghép, Layerize 905 ms trong 3 s phát; (4) phóng to vẽ hai lần (đặt `scrollLeft` trong rAF); `TrinhDung.tsx › KhungXem` `JSON.stringify(chuoi)` ở mỗi lần vẽ.

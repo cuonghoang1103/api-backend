@@ -12,7 +12,7 @@ import { thuMucTuLieu } from './tuLieu';
 
 /** Giải mã tối đa chừng này giây mỗi tệp (30 phút ⇒ 14,4 triệu mẫu ≈ 58 MB float). */
 const TRAN_GIAY = 1800;
-const PHIEN_BAN = 1;
+const PHIEN_BAN = 2;
 
 export interface KetQuaDongBoTep extends KetQuaKhop {
   thoiLuongA: number;

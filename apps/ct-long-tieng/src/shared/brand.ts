@@ -156,14 +156,15 @@ export function lenhApBrand(d: DuAn, b: BrandKit, thoiLuong = Infinity, tc: TuyC
   if (b.lowerThird.bat) {
     let a = Math.max(b.lowerThird.batDau, sau + 0.3);
     // Mẫu dự án có sẵn bảng tên / chữ ở cùng dải (vd "Bài giảng" góc dưới) ⇒ hiện bảng tên brand SAU nó, không đè lên.
-    const yLt = doc ? 0.2 : 0.82;
+    const yLt = doc ? 0.27 : 0.82;
     for (let lap = 0; lap < 5; lap += 1) {
       const vuong = x.lop.find((l) => !l.ten.startsWith(TIEN_TO_BRAND) && !l.ten.startsWith('Phụ đề động') && l.loai === 'chu' && Math.abs(l.y - yLt) < 0.12 && l.batDau < a + b.lowerThird.dai && l.ketThuc > a);
       if (!vuong) break;
       a = vuong.ketThuc + 0.3;
     }
-    // Khung dọc: phụ đề động nằm ~0,7 chiều cao ⇒ đưa bảng tên lên vùng trên (0,2) cho khỏi chồng chữ.
-    if (tong >= a + 1.5) chen({ loai: 'themMotion', mau: 'lower-third', batDau: a, ketThuc: Math.min(tong, a + b.lowerThird.dai), chu: [b.lowerThird.ten, b.lowerThird.phu].filter(Boolean), mau1: m1, mau2: m2, tiLe }, doc ? -0.52 : 0);
+    // Khung dọc: phụ đề động nằm ~0,7 chiều cao ⇒ đưa bảng tên lên vùng trên (~0,27: dưới logo góc trên ở 0,15,
+    // trên mặt người thường ở giữa khung) cho khỏi chồng chữ.
+    if (tong >= a + 1.5) chen({ loai: 'themMotion', mau: 'lower-third', batDau: a, ketThuc: Math.min(tong, a + b.lowerThird.dai), chu: [b.lowerThird.ten, b.lowerThird.phu].filter(Boolean), mau1: m1, mau2: m2, tiLe }, doc ? -0.45 : 0);
   }
   if (b.outro.bat && tong >= b.outro.dai + sau + 2) {
     chen({ loai: 'themMotion', mau: 'outro', batDau: tong - b.outro.dai, ketThuc: tong, chu: [b.outro.loi, b.outro.nut, b.outro.cuoi], mau1: m1, mau2: m2, tiLe });

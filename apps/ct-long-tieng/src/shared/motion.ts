@@ -69,18 +69,23 @@ export function taoMotion(ts: ThamSoMotion, R: number): LopTho[] {
   switch (ts.mau) {
     case 'lower-third': {
       const b = ket(5);
-      const le = 80;
+      // Khung DỌC: cỡ chữ đo theo cạnh ngắn (rộng 1080) nên bảng tên trông bé trên màn hình cao ⇒ phóng 1,4 lần
+      // (chữ, tấm lót, lề) — vẫn vừa vùng an toàn TikTok/Reels với tên + chức danh thường gặp.
+      const k = r < 1 ? 1.4 : 1;
+      const le = 80 * k;
       const y = r < 1 ? 0.72 : 0.8;
       const ten = chu(0) || mauSan[0];
       const phu = chu(1);
+      const coTen = Math.round(58 * k);
+      const coPhu = Math.round(34 * k);
       // Bề rộng tấm lót ƯỚC theo số ký tự (chỉ ảnh hưởng mép phải của tấm; chữ thì neo mép trái nên luôn thẳng).
-      const rongPx = Math.max(ten.length * 58 * 0.56, phu.length * 34 * 0.54) + 34 + 56;
-      const cao = phu ? 140 : 100;
+      const rongPx = Math.max(ten.length * coTen * 0.56, phu.length * coPhu * 0.54) + (34 + 56) * k;
+      const cao = (phu ? 140 : 100) * k;
       return [
         { loai: 'hinh', kieu: 'chu-nhat', ten: 'Lower third · tấm lót', x: fx(le + rongPx / 2), y, rong: fx(rongPx), cao: fy(cao), mau: m2, doMoNen: 0.82, day: 0, bo: 10, batDau: a, ketThuc: b, hoatHinh: { vao: 'truot-phai', daiVao: 0.45, ...ra } },
-        { loai: 'hinh', kieu: 'chu-nhat', ten: 'Lower third · vạch', x: fx(le + 5), y, rong: fx(10), cao: fy(cao), mau: m1, doMoNen: 1, day: 0, bo: 4, batDau: a, ketThuc: b, hoatHinh: { vao: 'truot-xuong', daiVao: 0.4, ...ra } },
-        { ...chuCoBan, ten: `Lower third · ${ten.slice(0, 24)}`, noiDung: ten, neo: 'trai', x: fx(le + 34), y: phu ? y - fy(26) : y, co: 58, bong: false, batDau: a + 0.12, ketThuc: b, hoatHinh: { vao: 'truot-phai', daiVao: 0.45, ...ra } },
-        ...(phu ? [{ ...chuCoBan, ten: `Lower third · ${phu.slice(0, 24)}`, noiDung: phu, neo: 'trai', x: fx(le + 34), y: y + fy(34), co: 34, dam: false, bong: false, mau: m1, batDau: a + 0.28, ketThuc: b, hoatHinh: { vao: 'truot-phai', daiVao: 0.45, ...ra } }] : []),
+        { loai: 'hinh', kieu: 'chu-nhat', ten: 'Lower third · vạch', x: fx(le + 5 * k), y, rong: fx(10 * k), cao: fy(cao), mau: m1, doMoNen: 1, day: 0, bo: 4, batDau: a, ketThuc: b, hoatHinh: { vao: 'truot-xuong', daiVao: 0.4, ...ra } },
+        { ...chuCoBan, ten: `Lower third · ${ten.slice(0, 24)}`, noiDung: ten, neo: 'trai', x: fx(le + 34 * k), y: phu ? y - fy(26 * k) : y, co: coTen, bong: false, batDau: a + 0.12, ketThuc: b, hoatHinh: { vao: 'truot-phai', daiVao: 0.45, ...ra } },
+        ...(phu ? [{ ...chuCoBan, ten: `Lower third · ${phu.slice(0, 24)}`, noiDung: phu, neo: 'trai', x: fx(le + 34 * k), y: y + fy(34 * k), co: coPhu, dam: false, bong: false, mau: m1, batDau: a + 0.28, ketThuc: b, hoatHinh: { vao: 'truot-phai', daiVao: 0.45, ...ra } }] : []),
       ];
     }
     case 'intro': {

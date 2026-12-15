@@ -2438,3 +2438,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `KetQuaSoat.xuat: ThongSoXuat` (preset đọc từ tên tệp `[<nhãn>( N)]` bằng `presetTuTenTep`, cộng khung/chất lượng/cỡ lúc soát). Xuất lại dùng `thamSoXuatLai` (preset ⇒ `{preset:[…]}`; không preset ⇒ khung/chất lượng lúc soát). Test `src/shared/presetXuat.test.ts`. Thử lại trên bản cài: xuất lại ra `noi [TikTok 9x16 2].mp4` 1080×1920, −14,3 LUFS, −1,9 dBTP.
 - **Ảnh hưởng:** mọi lượt "Sửa hết → Xuất lại" (cả Trợ lý lẫn nút) trên bản xuất theo preset TikTok/Reels/Shorts/YouTube/Vuông.
 - **Bài học:** "làm lại" phải chép đúng thông số của lần làm trước, không lấy mặc định. Báo cáo kiểm thử phải so cỡ bản mới với bản cũ chứ không chỉ đo âm thanh: mình đã ghi "720×1280" vào báo cáo mà không nhận ra đó là lỗi.
+
+### 15/12/2026 — CT Lồng Tiếng: brand tự áp cho dự án DỌC mới vẫn lấn vùng UI vì đo chữ lúc font chưa nạp
+- **Triệu chứng:** mở lần đầu "selfie_doc" (dự án mới, khung gốc 9:16), brand tự áp xong thì `soat_ban_xuat` vẫn báo 2 LỖI vùng an toàn: logo "cuongthai.com" lấn mép phải, outro "Cảm ơn bạn đã xem" lấn cả hai mép. Lúc đó đã có bước dời lớp brand vào vùng an toàn.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/congCu/brand.ts › brandChoDuAnMoi` đo hộp chữ (`doHopChu` → `ve.ts › kichThuocLop`, `measureText`) ngay lúc nạp dự án, khi "Be Vietnam Pro" chưa được trình duyệt nạp. Canvas đo bằng font thay thế hẹp hơn nên tính thiếu, dời chưa đủ. Font chỉ nạp khi lần đầu được vẽ.
+- **Cách sửa:** `napFontDo(brand)` gọi `document.fonts.load` cho font tiêu đề/nội dung (400 và 700) trước mọi lần đo, ở cả `apBrand` lẫn dự án mới (`doiBrandVaoVungAnToan`). Kèm theo: bảng tên khung dọc phóng 1,4× (`motion.ts`), hạ xuống y≈0,27 cho khỏi đè logo. Sau sửa: dự án dọc mới soát 0 lỗi.
+- **Ảnh hưởng:** mọi phép đo chữ bằng canvas chạy trước lần vẽ đầu tiên (brand tự áp, soát ngay khi mở dự án).
+- **Bài học:** `measureText` trả số "hợp lệ" kể cả khi font chưa có, nên đo chữ để quyết định bố cục phải `await document.fonts.load(...)` trước.

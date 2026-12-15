@@ -4,8 +4,10 @@
  */
 import { BRAND_MAC_DINH, lenhApBrand, moTaBrand, suaBrand, TEP_BRAND, type BrandKit } from '../../../shared/brand';
 import { kichThuocXuat, type DuAn } from '../../../shared/duAn';
-import { lenhSuaSoat } from '../../../shared/soatBanXuat';
-import { chaySoat } from './soat';
+import { lenhSuaSoat, soat } from '../../../shared/soatBanXuat';
+import { tongDaiChuoi } from '../../../shared/chuoi';
+import { apDung } from '../../../shared/lenh';
+import { chaySoat, doHopChu } from './soat';
 import { TIEN_TO_LUOT } from '../../../shared/lenh';
 import { layLuotGop, type NguCanhTroLy } from '../troLyCongCu';
 import type { XuLyCongCu } from './index';
@@ -45,6 +47,7 @@ export async function apBrand(n: NguCanhTroLy, tieuDe?: string): Promise<{ ketQu
   // diện TikTok/Reels — trong CÙNG khoá gộp ⇒ vẫn một bước ⌘Z.
   let daDoi = 0;
   if (doc) {
+    await napFontDo(brand);
     const kq = await chaySoat(n, null, true);
     if (typeof kq !== 'string') {
       const idBrand = new Set(n.duAn.lop.filter((l) => l.ten.startsWith('Brand · ')).map((l) => l.id));
@@ -55,12 +58,35 @@ export async function apBrand(n: NguCanhTroLy, tieuDe?: string): Promise<{ ketQu
   return { ketQua: `Đã áp brand kit (${r.lenh.length} lệnh${doc ? `, khung dọc${daDoi ? ` — dời ${daDoi} lớp vào vùng an toàn TikTok/Reels` : ''}` : ''}) — ${moTaBrand(brand)}${loi.length ? ` Bỏ qua: ${loi.join('; ')}` : ''} ⌘Z một bước để bỏ.` };
 }
 
+/** Đo hộp chữ khi font brand CHƯA nạp ⇒ canvas đo bằng font thay thế (hẹp hơn) ⇒ dời thiếu. Nạp trước khi đo. */
+async function napFontDo(b: BrandKit): Promise<void> {
+  const ho = [...new Set([b.font.tieuDe, b.font.noiDung])];
+  await Promise.all(ho.flatMap((f) => ['400', '700'].map((w) => document.fonts.load(`${w} 48px "${f}"`, 'Cường')))).catch(() => undefined);
+}
+
+/** Khung dọc: đo hộp chữ thật của lớp "Brand · …" theo khung xuất (cạnh ngắn 1080) ⇒ dời/thu nhỏ lớp lấn vùng UI. */
+export function doiBrandVaoVungAnToan(d: DuAn, tiLe: number, thoiLuong: number): DuAn {
+  const W = 1080;
+  const H = Math.round(W / tiLe);
+  const tong = tongDaiChuoi(d.chuoi);
+  const idBrand = new Set(d.lop.filter((l) => l.ten.startsWith('Brand · ')).map((l) => l.id));
+  const loi = soat(null, { duAn: { ...d, xuat: { ...d.xuat, khung: '9:16' } }, tong, tu: null, cau: [], hop: doHopChu(d, [], W, H, tong) }, { rong: W, cao: H })
+    .filter((l) => l.loai === 'vung-an-toan' && l.sua.length && idBrand.has(l.ma.replace(/^vung-/, '')));
+  let x = d;
+  for (const l of lenhSuaSoat(loi, d).lenh) { const r = apDung(x, l, thoiLuong); if (!r.loi) x = r.duAn; }
+  return x;
+}
+
 /** Dự án MỚI mở lần đầu: brand bật "tự áp" ⇒ áp thẳng vào dự án đầu (trước khi có lịch sử hoàn tác). */
 export async function brandChoDuAnMoi(mucId: string, d: DuAn, thoiLuong: number, tieuDe: string | undefined): Promise<DuAn> {
   try {
     const { brand } = await window.ctlt.brandDoc();
     if (!brand.tuApDuAnMoi) return d;
-    return lenhApBrand(d, brand, thoiLuong || Infinity, { tieuDe, logoAnh: await logoAnh(mucId, brand), ...(await khungThat(mucId, d)) }).duAn;
+    const kt = await khungThat(mucId, d);
+    let x = lenhApBrand(d, brand, thoiLuong || Infinity, { tieuDe, logoAnh: await logoAnh(mucId, brand), ...kt }).duAn;
+    // Dọc: dời lớp brand lấn vùng UI TikTok/Reels — cùng phép đo hộp chữ + cùng lệnh sửa với soat_ban_xuat.
+    if (kt.doc && kt.tiLe) { await napFontDo(brand); x = doiBrandVaoVungAnToan(x, kt.tiLe, thoiLuong || Infinity); }
+    return x;
   } catch { return d; }
 }
 

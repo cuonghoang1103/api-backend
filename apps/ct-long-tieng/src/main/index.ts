@@ -41,6 +41,7 @@ import { dinhDangTiengCo } from './xuatTieng';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
+import { docViral, ghiViral, taoMucViral } from './viral';
 import { aiHocAnh, asrChamPhatAm, docHocAnh, ghiHocAnh, ghiTepHocAnh } from './hocTiengAnh';
 import { caiGoi, ngheDoiCongCu, tachNhac, thuMucPy, timPython, trangThaiCongCu, trangThaiGoiCua } from './congCuAi';
 import { huyTaiMoHinh, ngheDoiMoHinh, nhanChoCu, noiPython, taiMoHinhIpc, trangThaiMoHinh, xoaMoHinh } from './moHinh';
@@ -55,6 +56,7 @@ import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
 import { datApiCuongMini, hoiCuongMini, huyCuongMini, trangThaiCuongMini } from './troLyCuongMini';
 import { datMcpNgoai, datTrinhDungMo, donMcpNgoai, khoiTaoMcpNgoai, trangThaiMcpNgoai, xuLyCongCuApp } from './mcpNgoai';
 import { kiemGhiDuAn, loiMucNen, viecNenCua } from './khoaMuc';
+import { chayTheoMuc } from './huyTheoMuc';
 import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
 import { khoiTaoNhacChu } from './nhacChu';
@@ -64,6 +66,7 @@ import * as quay from './quay';
 import { chayDenHanDangBai, chayNenDangBai, dangKyIpcDangBai, khoiTaoDangBai } from './dangBai';
 import { xuatStems } from './xuatVai';
 import { CO_GO_LOI, quyetDinhCongGoLoi } from './congGoLoi';
+import { MA_DAI_THU, anCuaSoThu, laAppThu, tieuDeThu } from './cheDoThu';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 /** Chế độ NỀN của hàng đợi dựng đêm (launchd gọi): không cửa sổ, không Dock, chạy một lượt rồi thoát. */
@@ -105,6 +108,27 @@ app.setPath('userData', MOCK && process.env.CTLT_USER_DATA ? path.resolve(proces
 if (!app.requestSingleInstanceLock()) {
   app.quit();
   process.exit(0);
+}
+
+// App THỬ của agent (cheDoThu.ts): tiêu đề "[THỬ] …" + dải cam ở mọi cửa sổ; CTLT_AN_CUA_SO=1 ⇒ không hiện gì trên
+// màn hình user (không Dock, không khay, cửa sổ trong suốt + không nhận chuột / focus — trang vẫn vẽ, CDP chụp được).
+const LA_THU = laAppThu({ argv: process.argv, env: process.env, userData: app.getPath('userData') });
+const AN_CUA_SO = anCuaSoThu(LA_THU, process.env);
+if (LA_THU) {
+  app.on('browser-window-created', (_e, w) => {
+    w.setTitle(tieuDeThu(w.getTitle()));
+    w.on('page-title-updated', (e, t) => { e.preventDefault(); w.setTitle(tieuDeThu(t)); });
+    w.webContents.on('did-finish-load', () => {
+      if (laGocApp(w.webContents.getURL())) w.webContents.executeJavaScript(MA_DAI_THU).catch(() => undefined);
+    });
+    if (AN_CUA_SO) {
+      w.setOpacity(0);
+      w.setIgnoreMouseEvents(true);
+      w.setFocusable(false);
+      w.setSkipTaskbar(true);
+      w.setHasShadow(false);
+    }
+  });
 }
 
 dangKySchemeDacQuyen();
@@ -231,7 +255,11 @@ function tuApp(e: IpcMainInvokeEvent): boolean {
 function xuLy<A extends unknown[], R>(kenh: string, fn: (...a: A) => Promise<R> | R): void {
   ipcMain.handle(kenh, async (e, ...a: unknown[]) => {
     if (!tuApp(e)) throw new Error('IPC bị từ chối');
-    return fn(...(a as A));
+    // Lời gọi từ trình dựng của cửa sổ chính chạy trong ngữ cảnh mục ⇒ đổi dự án thì việc nặng của mục cũ bị huỷ (CHEO).
+    const m = e.sender === cuaSo?.webContents ? /#\/dung\/([^?#]+)/.exec(e.sender.getURL()) : null;
+    let muc: string | null = null;
+    try { muc = m ? kiemMucId(decodeURIComponent(m[1])) : null; } catch { muc = null; }
+    return muc ? chayTheoMuc(muc, () => fn(...(a as A))) : fn(...(a as A));
   });
 }
 
@@ -693,6 +721,10 @@ function dangKyIpc(): void {
   // ── Một câu → video (G1): bản đề xuất dựng + nhập thư mục cảnh quay ──
   xuLy(KENH.deXuatDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docDeXuat(hang.thuMucKetQua, m) : null; });
   xuLy(KENH.deXuatGhi, async (id: unknown, d: unknown) => { const m = kiemMucId(id); return m ? ghiDeXuat(hang.thuMucKetQua, m, d) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  // K6 — làm cho viral: mục con mỗi nền tảng (clone) + viral.json.
+  xuLy(KENH.viralTaoMuc, async (id: unknown, h: unknown, c: unknown) => { const m = kiemMucId(id); return m ? taoMucViral(hang.thuMucKetQua, m, h, c) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  xuLy(KENH.viralDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docViral(hang.thuMucKetQua, m) : null; });
+  xuLy(KENH.viralGhi, async (id: unknown, b: unknown) => { const m = kiemMucId(id); return m ? ghiViral(hang.thuMucKetQua, m, b) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   // I5 — học tiếng Anh: dữ liệu học, tệp xuất, Whisper chấm phát âm, AI dịch / tra từ.
   xuLy(KENH.hocAnhDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docHocAnh(hang.thuMucKetQua, m) : null; });
   xuLy(KENH.hocAnhGhi, async (id: unknown, d: unknown) => { const m = kiemMucId(id); return m ? ghiHocAnh(hang.thuMucKetQua, m, d) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
@@ -879,6 +911,7 @@ app.on('will-quit', () => { donMcpNgoai(); quay.dongKhiThoat(); });
 app.on('window-all-closed', () => { /* ở lại khay */ });
 
 void app.whenReady().then(async () => {
+  if (AN_CUA_SO) app.dock?.hide();
   khoaPhien();
   phucVuGiaoDien(path.join(__dirname, '../renderer'));
   phucVuMedia(() => hang.thuMucKetQua, async (id, range) => {
@@ -961,7 +994,7 @@ void app.whenReady().then(async () => {
     Menu.setApplicationMenu(null);
   }
 
-  taoKhay(taiNguyen(), moApp, thoat);
+  if (!AN_CUA_SO) taoKhay(taiNguyen(), moApp, thoat);
   taoCuaSo();
   sanSang = true;
   void khoiTaoMcpNgoai({

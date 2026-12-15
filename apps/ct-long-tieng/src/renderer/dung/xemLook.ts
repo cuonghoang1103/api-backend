@@ -12,6 +12,8 @@
 import type { Look, ThamSoLook } from '../../shared/look';
 import { NOISE_LECH_TREN_S, NOISE_SIGMA_TREN_S, thamSoLook } from '../../shared/look';
 import { urlKho } from '../cauNoi';
+import type { LopMau } from '../../shared/mauLop';
+import { MayMauLop } from './xemMauLop';
 
 const VS = `#version 300 es
 void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
@@ -132,6 +134,8 @@ export class MayLook {
   private tLutRong: WebGLTexture;
   /** Đo hiệu năng: số khung đã vẽ + tổng ms CPU của `ve`. */
   do = { khung: 0, ms: 0 };
+  /** Chỉnh màu nhiều lớp (J6) — chạy sau ghép, trước look. */
+  mauLop: MayMauLop | null = null;
 
   constructor(public canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, alpha: false });
@@ -233,7 +237,7 @@ export class MayLook {
   }
 
   /** Vẽ một khung: `W×H` = cỡ khung xuất; `khung` = số thứ tự khung (hạt đổi theo khung). Trả false nếu LUT chưa sẵn. */
-  ve(look: Look, nguon: NguonVe, W: number, H: number, khung: number, khiLutXong: () => void): boolean {
+  ve(look: Look, nguon: NguonVe, W: number, H: number, khung: number, khiLutXong: () => void, lopMau: LopMau[] = []): boolean {
     const t0 = performance.now();
     const gl = this.gl;
     if (this.canvas.width !== W) this.canvas.width = W;
@@ -262,9 +266,10 @@ export class MayLook {
       gl.uniform1i(this.u(pg, 'uCoNen'), nguon.nen ? 1 : 0);
       gl.uniform1i(this.u(pg, 'uCoVid'), coVid ? 1 : 0);
     });
+    const goc = lopMau.length ? (this.mauLop ??= new MayMauLop(gl)).ap(A.t, W, H, lopMau, khiLutXong) : A.t; // J6
     const pm = this.ct.mau;
     this.chay(pm, B, W, H, () => {
-      this.gan(pm, 'uSrc', 0, A.t);
+      this.gan(pm, 'uSrc', 0, goc);
       this.gan(pm, 'uLut', 1, lut?.t ?? this.tLutRong, gl.TEXTURE_3D);
       gl.uniform1f(this.u(pm, 'uLutN'), lut?.n ?? 1);
       gl.uniform1f(this.u(pm, 'uLutManh'), lut ? p.lutManh : 0);
@@ -279,7 +284,7 @@ export class MayLook {
       const q2 = this.bo('q2', Wq, Hq);
       const pt = this.ct.thu;
       this.chay(pt, q1, Wq, Hq, () => {
-        this.gan(pt, 'uSrc', 0, A.t); // quầng lấy từ độ sáng TRƯỚC LUT (như bản xuất)
+        this.gan(pt, 'uSrc', 0, goc); // quầng lấy từ độ sáng TRƯỚC LUT (như bản xuất)
         gl.uniform2f(this.u(pt, 'uWH'), W, H);
         gl.uniform2f(this.u(pt, 'uWHq'), Wq, Hq);
         gl.uniform1f(this.u(pt, 'uNguong'), Math.round(p.glow!.nguong * 255));
@@ -319,6 +324,7 @@ export class MayLook {
     const gl = this.gl;
     for (const x of Object.values(this.tex)) { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.fb); }
     for (const x of this.lut.values()) if (typeof x === 'object') gl.deleteTexture(x.t);
+    this.mauLop?.huy();
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
 }

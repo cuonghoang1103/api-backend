@@ -8,8 +8,10 @@ import { useEffect, useMemo, useRef } from 'react';
 import type { DuAn } from '../../shared/duAn';
 import { kichThuocXuat } from '../../shared/duAn';
 import { viTriTrongChuoi } from '../../shared/chuoi';
-import { lookCoTacDung, thamSoLook, type Look } from '../../shared/look';
+import { LOOK_KHONG, lookCoTacDung, thamSoLook, type Look } from '../../shared/look';
 import { MayLook } from './xemLook';
+import { ChiaMauXem, lopMauTai } from './MauLopXem';
+import { useSoSanhMau } from './xemMauLop';
 
 /** Look hiệu lực ở giây dựng t: look riêng của clip, không thì look dự án. */
 export function lookTai(d: DuAn, t: number): Look | null {
@@ -23,14 +25,20 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
 }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const may = useRef<MayLook | null>(null);
-  const look = lookTai(duAn, t);
-  const khoaLook = look ? JSON.stringify(look) : '';
+  // J6: có lớp chỉnh màu mà không look ⇒ vẫn vẽ qua MayLook với look rỗng (ghép → lớp màu → ra).
+  const lopMau = lopMauTai(duAn, t);
+  const ss = useSoSanhMau();
+  const lookThat = lookTai(duAn, t);
+  const look = lookThat ?? (lopMau.length ? LOOK_KHONG : null);
+  const lopRef = useRef(lopMau);
+  lopRef.current = lopMau;
+  const khoaLook = look ? JSON.stringify([look, lopMau, lopMau.length ? ss : 0]) : '';
   const { rong: W, cao: H } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, cw || 1920, ch || 1080);
   const lookRef = useRef(look);
   lookRef.current = look;
   const tRef = useRef(t);
   tRef.current = t;
-  const bars = useMemo(() => (look ? thamSoLook(look, W, H).bars / H : 0), [khoaLook, W, H]); // eslint-disable-line react-hooks/exhaustive-deps
+  const bars = useMemo(() => (lookThat ? thamSoLook(lookThat, W, H).bars / H : 0), [khoaLook, W, H]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => () => { may.current?.huy(); may.current = null; }, []);
 
@@ -50,7 +58,7 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
       const k = W / Math.max(1, fw);
       const rect = v && v.videoWidth ? { x: v.offsetLeft * k, y: v.offsetTop * k, w: v.offsetWidth * k, h: v.offsetHeight * k } : null;
       const nen = (c.parentElement?.querySelector('canvas.nen-mo') as HTMLCanvasElement | null) ?? null;
-      m.ve(l, { video: v, rect, nen: nen && nen.width > 0 ? nen : null }, W, H, khung, veMot);
+      m.ve(l, { video: v, rect, nen: nen && nen.width > 0 ? nen : null }, W, H, khung, veMot, lopRef.current);
       Object.assign(window, { __ctltLook: m.do, __ctltMayLook: m }); // đo hiệu năng / thử xuất GPU qua CDP
     };
     const v = video.current;
@@ -74,6 +82,7 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
   return (
     <>
       <canvas ref={cv} className="phu" aria-label="Xem trước look" />
+      <ChiaMauXem co={lopMau.length > 0} />
       {bars > 0 && (
         <>
           <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: `${bars * 100}%`, background: 'black', pointerEvents: 'none', zIndex: 1 }} />

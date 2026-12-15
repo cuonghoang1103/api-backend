@@ -1,0 +1,48 @@
+[
+  {
+    "name": "lop_mau",
+    "description": "CHỈNH MÀU NHIỀU LỚP kiểu DaVinci (node nối tiếp; lớp của clip áp trước, rồi lớp dự án, rồi look). hanhDong: doc (mặc định: danh sách mẫu + lớp hiện có) | them | sua | xoa | thuTu | xoaHet. pham_vi \"du-an\" (mặc định) | \"clip\" (clip ở đầu phát) | số thứ tự clip | id clip. them: mau sang-mat (elip mềm sáng mặt người) | ha-nen (tối + bớt bão hoà NGOÀI elip quanh người) | tuong-phan | am | teal-cam | can-bang, và/hoặc lop {...}; sua: id + thayDoi {...}; thuTu: id + viTri (0 = đầu); xoa: id. Thông số lớp: ten, bat, manh 0..1, lift/gamma/gain/offset [r,g,b,tổng] −1..1 (gamma tổng +0,2 ≈ sáng vùng giữa; gain tổng −0,15 ≈ tối vùng sáng), phoiSang −3..3 stop, tuongPhan −1..1, cong {tong|r|g|b: [[vào,ra]…] 0..1}, sacBao [[sắc 0..1, hệ số 0..2]…], hsl {do|vang|xanh-la|lam|xanh-duong|tim: {sac −180..180, bao −1..1, sang −1..1}}, baoHoa/nhietDo/tint −1..1, lut {tep: .cube trong kho, manh}, khop {kL,cL,ka,ca,kb,cb}, matNa {hinh elip|chu-nhat, cx, cy (tâm 0..1 khung ra), rx (theo bề ngang), ry (theo bề cao), xoay độ, mem 0..1 feather, dao true = tác dụng ngoài hình} | null. Mặt người: xem_khung trước để đặt cx/cy/rx/ry. Một lượt = một bước ⌘Z; xem trước WebGL khớp bản xuất.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "hanhDong": { "type": "string", "enum": ["doc", "them", "sua", "xoa", "thuTu", "xoaHet"] },
+        "pham_vi": { "type": ["string", "number"] },
+        "id": { "type": "string" },
+        "mau": { "type": "string" },
+        "lop": { "type": "object" },
+        "thayDoi": { "type": "object" },
+        "viTri": { "type": "number" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "khop_mau",
+    "description": "KHỚP MÀU (color match): tính một lớp \"Khớp màu\" (id khop-mau, sửa tay được) để clip đích giống clip tham chiếu (hoặc ảnh trong kho), đo trên khung bản xuất (3 mốc mỗi clip). tu = clip tham chiếu (số thứ tự | id | \"clip\"); hoặc anh_kho = đường dẫn ảnh trong kho. den = clip đích (mặc định clip ở đầu phát). cach \"thong-ke\" (mặc định: trung bình + độ lệch Lab, hệ số kẹp để không bể màu) | \"histogram\" (khớp phân vị độ sáng thành đường cong có giới hạn độ dốc). manh 0..1. Trả ΔE00 màu trung bình trước/sau + lớp đã tạo. Gọi lại = tính lại, thay lớp cũ. Một bước ⌘Z.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tu": { "type": ["string", "number"] },
+        "anh_kho": { "type": "string" },
+        "den": { "type": ["string", "number"] },
+        "cach": { "type": "string", "enum": ["thong-ke", "histogram"] },
+        "manh": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 180000
+  },
+  {
+    "name": "do_kinh",
+    "description": "KÍNH ĐO màu trên khung bản xuất ở giây t (mặc định đầu phát): loai waveform (luma min/max/TB/p5/p95 %, % điểm cháy / đen kịt) | vectorscope (bão hoà TB, tông da: góc + lệch so với đường da 123°) | histogram (16 ô mỗi kênh R/G/B) | tat-ca (mặc định). Dùng để kiểm sau khi chỉnh màu: luma max > 98 = cháy sáng, min > 8 = đen bị nâng, lệch tông da > ±10° = da sai màu.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "loai": { "type": "string", "enum": ["waveform", "vectorscope", "histogram", "tat-ca"] },
+        "t": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 60000
+  }
+]

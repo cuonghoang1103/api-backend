@@ -13,6 +13,7 @@
 import { daiDung, dungTai, TEN_DUONG_CONG, type DuongCong } from './toc';
 import type { HieuUngNhip, MauToanBai } from './hieuUng';
 import { chuanHoaLook, LOOK_KHONG, lookTuPreset, PRESET_LOOK, type Look } from './look';
+import { apLenhLopMauDs, MAU_LOP, type LenhLopMau, type LopMau } from './mauLop';
 import { noiSuy, type KhoaHinh } from './hoatHinh';
 import { BA_CHIEU_MAC_DINH, type BaChieu } from './baChieu';
 import { chuanHoaLamSach, LS_MAC_DINH } from './lamSachThu';
@@ -63,6 +64,7 @@ export type Lenh =
   | { loai: 'datMau'; thayDoi: Partial<MauToanBai> }
   | { loai: 'datHieuUngNhip'; thayDoi: Partial<HieuUngNhip> }
   | { loai: 'apLook'; preset: string | null; cuongDo?: number; clip?: string }
+  | LenhLopMau
   | { loai: 'datLook'; thayDoi: Partial<Look>; clip?: string }
   | { loai: 'doiThuTuClip'; id: string; viTri: number }
   | { loai: 'chenDoan'; nguon?: string; a: number; b: number; t?: number; cheDo?: 'chen' | 'ghiDe' }
@@ -145,6 +147,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datMau: 'Màu toàn bài: lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, sang/tuongPhan/baoHoa/nhietDo −1..1, hat (hạt phim) 0..1, toiVien 0..1, lopPhu {tep, ten, cheDo normal|screen|overlay|softlight|multiply|addition|lighten|darken, doMo} hoặc null; banhXe {toi, trung, sang: [r,g,b] −1..1} (bánh xe màu: vd vùng tối ngả lam [−0.2,0,0.3], vùng sáng ấm [0.2,0.05,−0.2]); duongCong [[vào, ra]…] 0..1 (curves kênh tổng, vd chữ S [[0,0],[0.25,0.18],[0.75,0.84],[1,1]]); hsl {do|vang|xanh-la|lam|xanh-duong|tim: {sac −180..180, bao −1..1, sang −1..1}}; lamMin 0..1 (làm mịn da).',
   datHieuUngNhip: 'Hiệu ứng trên mốc nhịp: theo beat | downbeat; punch (zoom giật), rung, chop (chớp sáng), rgb (tách màu) — mỗi cái 0..1, 0 = tắt. Cần có mốc nhịp (Bắt nhịp nhạc nền trước).',
   apLook: `LOOK điện ảnh 1 chạm (LUT + hạt phim + halation/bloom + tối viền + quang sai + khung đen): preset ${Object.keys(PRESET_LOOK).join(' | ')} (null hoặc "khong" = bỏ look), cuongDo 0..1 (mặc định 1). clip = id clip ⇒ chỉ clip đó (ghi đè look dự án; preset null ⇒ clip về theo look dự án, "khong" ⇒ clip cố ý không look); thiếu clip ⇒ cả dự án. Sau khi áp vẫn chỉnh từng thông số bằng datLook.`,
+  lopMau: `CHỈNH MÀU NHIỀU LỚP (node nối tiếp kiểu DaVinci; lớp của clip áp trước rồi tới lớp của dự án, trước look). hanhDong them | sua | xoa | thuTu | xoaHet; clip = id clip (thiếu = cả dự án); id = id lớp. them: mau ${Object.keys(MAU_LOP).join(' | ')} (sang-mat = elip sáng mặt người, ha-nen = tối nền ngoài elip) và/hoặc lop {...}; sua: thayDoi {...}; thuTu: viTri (0 = đầu). Thông số lớp: ten, bat, manh 0..1, lift/gamma/gain/offset [r,g,b,tổng] mỗi số −1..1 (gamma +0,2 ≈ sáng vùng giữa), phoiSang −3..3 stop, tuongPhan −1..1, cong {tong|r|g|b: [[vào,ra]…] 0..1}, sacBao [[sắc 0..1, hệ số 0..2]…], hsl {do|vang|xanh-la|lam|xanh-duong|tim: {sac −180..180, bao −1..1, sang −1..1}}, baoHoa/nhietDo/tint −1..1, lut {tep: đường dẫn .cube kho, manh}, khop {kL,cL,ka,ca,kb,cb} (Lab, do khop_mau tính), matNa {hinh elip|chu-nhat, cx, cy (0..1 khung ra), rx, ry, xoay độ, mem 0..1 (feather), dao true = ngoài hình} hoặc null.`,
   datLook: 'Chỉnh từng thông số look (của dự án, hoặc của clip nếu có clip = id; clip chưa có look riêng thì bắt đầu từ look dự án): lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, hat 0..1 (hạt phim), hatCo 1..4 (cỡ hạt px ở 1080p), quang 0..1 (halation đỏ–cam quanh vùng sáng), bloom 0..1 (quầng sáng trung tính), toiVien 0..1, vienMau 0..1 (quang sai màu ở mép), khungDen "" | "2.39" | "2" | "1.85" (khung đen điện ảnh).',
   doiThuTuClip: 'Chuyển clip tới vị trí viTri (0 = đầu chuỗi) trên rãnh video chính.',
   chenDoan: 'Đặt khúc [a, b] (giây nguồn) của nguồn (\'\' = video chính, hoặc mã mục thư viện khác) vào timeline tại giây dựng t (mặc định cuối): cheDo chen (dồn phần sau) | ghiDe (thay đúng đoạn đó).',
@@ -866,6 +869,13 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return { duAn: chuanHoaDuAn({ ...d, mau: { ...d.mau, ...thayDoiCua(lenh) } }) };
     case 'datHieuUngNhip':
       return { duAn: chuanHoaDuAn({ ...d, hieuUngNhip: { ...d.hieuUngNhip, ...thayDoiCua(lenh) } }) };
+    case 'lopMau': {
+      if (lenh.clip !== undefined && !d.chuoi.some((c) => c.id === lenh.clip)) return { duAn: d, loi: `Không có clip "${lenh.clip}".` };
+      const r = apLenhLopMauDs(lenh.clip !== undefined ? d.chuoi.find((c) => c.id === lenh.clip)!.mauLop : d.mauLop, lenh);
+      if (r.loi) return { duAn: d, loi: r.loi };
+      const gan = <T extends { mauLop?: LopMau[] }>(x: T): T => { const z = { ...x }; if (r.ds.length) z.mauLop = r.ds; else delete z.mauLop; return z; };
+      return { duAn: chuanHoaDuAn(lenh.clip !== undefined ? { ...d, chuoi: d.chuoi.map((c) => (c.id === lenh.clip ? gan(c) : c)) } : gan(d)), ...(r.id ? { idMoi: r.id } : {}) };
+    }
     case 'apLook':
     case 'datLook': {
       const ma = lenh.loai === 'apLook' ? lenh.preset : undefined;

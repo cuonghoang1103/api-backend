@@ -34,6 +34,8 @@ import { ketQuaTach } from './congCuAi';
 import { buocToc, daiDung } from '../shared/toc';
 import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, laMauMacDinh, locMau } from '../shared/hieuUng';
 import { locLook, lookCoTacDung, type Look } from '../shared/look';
+import { locMauLop } from '../shared/mauLop';
+import { khauMauCuaClip } from './mauLopXuat';
 import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
 import { boTriClip, docTienDo, dungLenhXuat, locVua, thuTuMaHoa, vietDsPhu } from '../shared/lenhXuat';
 import { sangRgb } from '../shared/mau709';
@@ -200,6 +202,7 @@ export async function xuatCanhGL(goc: string, id: unknown): Promise<{ ok: boolea
   const args = dungLenhXuat({
     clip: cb.clipXuat, amPhu: [], rong: cb.rong, cao: cb.cao, fps: 30, coTieng: false, dsPhu: null, phuDeMem: [],
     maHoa: 'libx264', chatLuong: p.duAn.xuat.chatLuong, ra: '',
+    ...(await (async () => { const m = await khauMauCuaClip(p.duAn, cb.chuoi); return typeof m !== 'string' && m.some((x) => x) ? { mauLop: m } : {}; })()),
     layCanh: ds.map((c) => ({ i: c.i, raA: path.join(p.thuMucTam, `gl${c.i}`, 'a%04d.png'), raB: path.join(p.thuMucTam, `gl${c.i}`, 'b%04d.png') })),
   });
   const kq = await new Promise<{ ma: number | null; loi: string }>((resolve) => {
@@ -463,6 +466,8 @@ export async function xuatChay(
   }
   const lookXuat = await lookCuaClip(chuoi.map((c) => c.look ?? d.look));
   if (typeof lookXuat === 'string') return huyVoi(lookXuat);
+  const mauLopXuat = await khauMauCuaClip(d, chuoi); // J6: lớp chỉnh màu (clip rồi dự án) ⇒ khâu .cube + mặt nạ
+  if (typeof mauLopXuat === 'string') return huyVoi(mauLopXuat);
   const mocNhip = d.danhDau.filter((x) => (d.hieuUngNhip.theo === 'beat' ? x.loai === 'beat' || x.loai === 'downbeat' : x.loai === 'downbeat')).map((x) => x.t).filter((x) => x < tong).sort((a, b) => a - b);
   const thuMuc = duongDanMuc(goc, p.mucId);
   if (!thuMuc) return huyVoi('Không tìm thấy mục thư viện.');
@@ -512,6 +517,7 @@ export async function xuatChay(
         ...(tachKenh ? { tachKenh } : {}),
         ...(mauXuat ? { mau: mauXuat } : {}),
         ...(lookXuat.some((x) => x) ? { look: lookXuat } : {}),
+        ...(mauLopXuat.some((x) => x) ? { mauLop: mauLopXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
         ...(tangHoa.length ? { tangHoa } : {}),
         ...(chuyenGL.length ? { chuyenGL } : {}),
@@ -735,6 +741,10 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   const zmT = zoomCuaClip(c, vt.tn);
   const zmLoc = zmT ? locTuZoom(zoomRaKhung([[0, zmT.z, zmT.cx, zmT.cy]], vua, rN, cN).zoom ?? [], W, H) : '';
   const loc = [...locVua('[0:v]', vua, W, H, '[v0]', `${zmLoc ? `${zmLoc},` : ''}format=yuv420p`)];
+  // J6: lớp chỉnh màu của clip ở giây T (cùng khâu với bản xuất), ngay sau khi vừa khung.
+  const ml = await khauMauCuaClip(d, [c]);
+  if (typeof ml === 'string') return { ok: false, loi: ml };
+  if (ml[0]) { loc[loc.length - 1] = loc[loc.length - 1].replace(/\[v0\]$/, '[vq0]'); loc.push(...locMauLop(ml[0], W, H, 30, '[vq0]', '[v0]')); }
   if (lopPhu && d.mau.lopPhu) {
     loc.push(...locMau(d.mau, lut, '[v0]', '[m0]'));
     loc.push(`[1:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},format=gbrp[lp]`, `[m0]${sangRgb('gbrp')}[m1]`, `[m1][lp]blend=all_mode=${BLEND_FFMPEG[d.mau.lopPhu.cheDo]}:all_opacity=${d.mau.lopPhu.doMo}[ra]`);

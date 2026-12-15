@@ -13,6 +13,7 @@ import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip,
 import { chuoiLamSach, type LamSachThu } from './lamSachThu';
 import { chanFfmpeg, chuoiKenhFfmpeg, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
 import { gopDoanLook, locLookDoan, type Look } from './look';
+import { locMauLop, type MatNaMau } from './mauLop';
 import { noiLocMau, sangRgb, sangYuv, THE_MAU_709 } from './mau709';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
@@ -148,6 +149,8 @@ export interface ThamSoXuat {
   mau?: { m: MauToanBai; lut: string | null; lopPhu: string | null };
   /** Look hiệu lực của TỪNG clip (cùng chỉ số `clip`; null = không look), `lut` = đường dẫn tuyệt đối .cube — K1, shared/look.ts. */
   look?: Array<{ look: Look; lut: string | null } | null>;
+  /** Chỉnh màu nhiều lớp (J6, shared/mauLop.ts) của TỪNG clip: khâu đã nướng (.cube tuyệt đối + mặt nạ hình) — áp ngay trên luồng clip đã vừa khung. */
+  mauLop?: Array<Array<{ cube: string; matNa: MatNaMau | null }> | null>;
   /** Hiệu ứng theo nhịp + mốc (giây dựng). */
   nhip?: { n: HieuUngNhip; moc: number[] };
   /** Lượt 1 của bản xuất có tách người: chỉ dựng hình nền đã chỉnh màu (không tiếng, không phủ) ra `ra`. */
@@ -353,7 +356,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       if (zm) hau.splice(hau.length - 1, 0, zm);
       if (b.padT > 0.001 || b.padS > 0.001) hau.push(`tpad=start_mode=clone:start_duration=${s3(b.padT)}:stop_mode=clone:stop_duration=${s3(b.padS)}`);
       const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
-      loc.push(...locVua(vVao, vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
+      const ml = t.mauLop?.[i];
+      loc.push(...locVua(vVao, vua, W, H, ml?.length ? `[vq${i}]` : `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
+      if (ml?.length) loc.push(...locMauLop(ml, W, H, t.fps, `[vq${i}]`, `[v${i}]`, `${i}_`));
     }
     if (t.coTieng && !t.chiHinh) {
       const kf = locKf(c.kfAm);

@@ -23,7 +23,6 @@ import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 import { NutBrandEx } from './NutBrandEx';
 import { NutSoatGoi } from './SoatGoiDangBai';
 import { BangLamSach } from './BangLamSach';
-import { BangMixer } from './BangMixer';
 import { TabLook } from './TabLook';
 
 export type TabCongCu =
@@ -466,6 +465,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
           )}
           <span className="goi-y">Đổi khung không làm lệch chữ/logo: vị trí lớp tính theo khung ra. Giữ người trong khung: bảng thuộc tính của clip → Theo người (reframe).</span>
         </div>
+        <TuZoomConTro mucId={mucId} duAn={duAn} thucHien={thucHien} baoToast={baoToast} />
         <MauDuAnBang baoToast={baoToast} />
         <NutBrandEx baoToast={baoToast} />
         <NutSoatGoi />

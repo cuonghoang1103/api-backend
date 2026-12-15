@@ -16,6 +16,7 @@ import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimelin
 import { dichLenh, docMauDuAnKho, thayThamChieu, docPresetMotion, MAU_DU_AN, type MaMauDuAn, type MauDuAn } from '../../shared/mauDuAn';
 import { urlKho } from './KhoLuoi';
 import { CONG_CU_THEM } from './congCu';
+import { chonMucTheoMoTa, laMucMeme, tenNhomMeme } from '../../shared/khoLoi';
 import { napLopDong, thongTinLopDong } from './lopDong';
 import { vietSrt } from '../../shared/duAn';
 import type { ThucHien } from './TrinhDung';
@@ -90,6 +91,13 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       return { ketQua: ds.length ? ds : 'Bản dựng chưa có phụ đề (người dùng có thể bấm "Tạo phụ đề tự động" ở thẻ Phụ đề).' };
     }
     case 'doc_kho': {
+      // Bộ "Meme & hài" (nhóm meme-… của kho): tiếng cười, boom, kèn buồn, gameshow… — kèm nhóm để AI chọn đúng kiểu.
+      if (o.loai === 'meme') {
+        const tm = typeof o.tim === 'string' ? boDau(o.tim) : '';
+        return { ketQua: n.kho.filter((m) => laMucMeme(m) && (!tm || timKho(m, tm))).slice(0, 300).map((m) => ({
+          id: m.id, tenVi: m.tenVi, nhom: tenNhomMeme(m.nhom), the: m.the.slice(0, 6), thoiLuong: m.thoiLuong, ...(m.coTep === false ? { canTai: true } : {}),
+        })) };
+      }
       const MAP: Record<string, string[]> = { font: ['font'], nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], lut: ['mau'], 'lop-phu': ['lop-phu'], sticker: ['sticker', 'sticker-dong'], 'chuyen-canh': ['chuyen-canh'], khung: ['khung'], lottie: ['lottie'], 'mo-hinh-3d': ['mo-hinh-3d'] };
       const loai = typeof o.loai === 'string' ? MAP[o.loai] : null;
       const tim = typeof o.tim === 'string' ? boDau(o.tim) : '';
@@ -316,8 +324,17 @@ export function kieuChuyenKho(m: MucKho): string | null {
 
 /** Dùng một mục kho bất kỳ: nhạc/sfx ⇒ âm thanh phụ; sticker/khung ⇒ lớp ảnh; LUT/lớp phủ ⇒ màu toàn bài; chuyển cảnh ⇒ chỗ nối; font ⇒ đổi font lớp chữ. */
 async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQua?: unknown; loi?: string }> {
-  const m = n.kho.find((x) => x.id === o.id);
-  if (!m) return { loi: 'Không có mục kho này — lấy id từ doc_kho.' };
+  // Thiếu id ⇒ tìm theo mô tả (`tim`: "tiếng cười", "boom troll"…), lọc theo `loai` nếu có (cùng tên loại như doc_kho).
+  const LOAI_TIM: Record<string, MucKho['loai'][]> = { nhac: ['nhac-nen'], sfx: ['hieu-ung-am-thanh'], meme: ['hieu-ung-am-thanh'], sticker: ['sticker', 'sticker-dong'], lut: ['mau'] };
+  const m = n.kho.find((x) => x.id === o.id)
+    ?? (typeof o.tim === 'string' && o.tim.trim() ? chonMucTheoMoTa(n.kho, o.tim, typeof o.loai === 'string' ? LOAI_TIM[o.loai] : undefined) ?? undefined : undefined);
+  if (!m) return { loi: typeof o.tim === 'string' ? `Không tìm thấy mục kho khớp "${o.tim}" — xem doc_kho (loai meme/sfx/nhac…).` : 'Không có mục kho này — lấy id từ doc_kho, hoặc gửi tim = mô tả.' };
+  // Mục không đóng gói, chưa có trên máy nhưng có đường tải miễn phí ⇒ tải về trước.
+  if (m.coTep === false) {
+    if (!m.taiVe) return { loi: `"${m.tenVi}" không có trên máy này (chỉ có trong kho của máy dựng kho).` };
+    const r = await window.ctlt.khoTai(m.id);
+    if (!r.ok) return { loi: r.loi ?? 'Không tải được tệp kho.' };
+  }
   const gop = luotGop ?? `ai-${Date.now()}`;
   const tong = tongDaiChuoi(n.duAn.chuoi);
   const batDau = typeof o.batDau === 'number' ? Math.max(0, o.batDau) : 0;
@@ -332,7 +349,7 @@ async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{
         loai: 'themAmPhu', khoId: m.id, tep: m.duongDan, ten: m.tenVi, kieu: nhac ? 'nhac' : 'sfx', batDau, ketThuc, thoiLuongTep: x.thoiLuong,
         lufs: typeof x.doLonLUFS === 'number' ? x.doLonLUFS : null, lapLai: nhac && x.thoiLuong < ketThuc - batDau, amLuong: typeof o.amLuong === 'number' ? o.amLuong : nhac ? 0.3 : 0.8,
       }, gop);
-      return r.loi ? { loi: r.loi } : { ketQua: { ok: true, idMoi: r.idMoi, ghiChu: nhac ? 'Nhạc nền đặt suốt bản dựng (lặp nếu ngắn), tự lùi khi có tiếng nói nếu amThanh.giamNhacKhiNoi.' : 'Đã đặt hiệu ứng âm thanh.' } };
+      return r.loi ? { loi: r.loi } : { ketQua: { ok: true, idMoi: r.idMoi, ghiChu: nhac ? 'Nhạc nền đặt suốt bản dựng (lặp nếu ngắn), tự lùi khi có tiếng nói nếu amThanh.giamNhacKhiNoi.' : `Đã đặt hiệu ứng âm thanh "${m.tenVi}" tại ${tron(batDau)} s.`, id: m.id } };
     }
     case 'sticker':
     case 'sticker-dong':

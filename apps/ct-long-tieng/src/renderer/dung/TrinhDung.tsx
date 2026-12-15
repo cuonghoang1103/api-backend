@@ -33,6 +33,7 @@ import { HopTuDung } from './HopTuDung';
 import { TroLyAi } from './TroLyAi';
 import type { BanXuatRieng } from './congCu/g1';
 import { apMauDuAn, datGoiCongCu, KEO_KHO, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { giayTaiChoTha } from './BangMeme';
 import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
 import { KHOA_Y_TUONG, ThuThachNgay } from './ThuThachNgay';
 import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
@@ -483,7 +484,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       const id = e.dataTransfer?.getData(KEO_KHO);
       if (!id) return;
       e.preventDefault();
-      void goi('them_tu_kho', { id, batDau: nguCanhTroLy.current()?.t ?? 0 }).then((r) => baoToastRef.current(r.loi ?? 'Đã thêm từ kho — ⌘Z để hoàn tác.'));
+      void goi('them_tu_kho', { id, batDau: giayTaiChoTha(e) ?? nguCanhTroLy.current()?.t ?? 0 }).then((r) => baoToastRef.current(r.loi ?? 'Đã thêm từ kho — ⌘Z để hoàn tác.'));
     };
     window.addEventListener('dragover', qua);
     window.addEventListener('drop', tha);

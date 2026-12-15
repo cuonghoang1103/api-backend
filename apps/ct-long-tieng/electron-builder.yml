@@ -28,6 +28,16 @@ files:
   - '!**/*.map'
   - '!node_modules/ffmpeg-static/{README.md,example.js,install.js,ffmpeg.README}'
 
+# KHO LÕI CT Studio (âm thanh meme/hài, SFX, nhạc, LUT, font, sticker, mẫu — chỉ mục `duocDongGoiVaoApp: true`, có
+# giấy phép phân phối lại). Bộ lõi do `_cong-cu/dong_goi_loi.py` của kho dựng ra `~/Documents/ct-studio-kho/_loi/`
+# (NGOÀI repo — không commit tệp nhị phân), cùng schema + đường dẫn tương đối như kho thật. App đọc
+# `Resources/kho-loi/` + gộp với kho ngoài trên máy (src/main/khoStudio.ts). Máy dựng không có `_loi/` (CI) ⇒ bản cài
+# không có kho lõi, app vẫn chạy với kho ngoài. Dựng thử với bộ khác: `-c.extraResources.0.from=/đường/dẫn`.
+extraResources:
+  - from: '${env.HOME}/Documents/ct-studio-kho/_loi'
+    to: kho-loi
+    filter: ['**/*', '!**/.DS_Store', '!**/*.part']
+
 # ffmpeg là tệp chạy — phải nằm NGOÀI asar thì mới spawn được (main tự đổi `app.asar` → `app.asar.unpacked`).
 asarUnpack:
   - node_modules/ffmpeg-static/**

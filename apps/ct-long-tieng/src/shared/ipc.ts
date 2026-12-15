@@ -69,6 +69,8 @@ export const KENH = {
   tuLieu: 'ctlt:tu-lieu',
   tuLieuDoi: 'ctlt:tu-lieu-doi',
   kho: 'ctlt:kho',
+  khoTai: 'ctlt:kho-tai',
+  khoGiayPhep: 'ctlt:kho-giay-phep',
   nhip: 'ctlt:nhip',
   congCu: 'ctlt:cong-cu',
   congCuCai: 'ctlt:cong-cu-cai',
@@ -300,6 +302,10 @@ export interface CtltApi {
   tuLieu(mucId: string, ban: 'vi' | 'viGoc'): Promise<TuLieu>;
   /** Kho tài nguyên CT Studio trên máy (đọc lười, chỉ đọc). Tệp kho phục vụ ở `ctlt-media://kho/<đường dẫn>`. */
   kho(): Promise<TrangThaiKho>;
+  /** Tải tệp của mục kho không đóng gói (URL `taiVe` của kho.json, miễn phí) về dữ liệu app; đã có ⇒ daCo. */
+  khoTai(id: string): Promise<{ ok: boolean; loi?: string; daCo?: boolean }>;
+  /** Văn bản GIAY-PHEP.md của kho (lõi trước, rồi kho ngoài); null nếu không có. */
+  khoGiayPhep(): Promise<string | null>;
   /** Bắt nhịp: tệp trong kho (`kho`, kèm BPM kho làm gợi ý) hoặc tiếng của video một mục thư viện. */
   nhip(nguon: { kho: string; bpm?: number | null } | { mucId: string; ban: 'vi' | 'viGoc' }): Promise<{ ok: boolean; loi?: string; bpm?: number; beat?: number[]; downbeat?: number[] }>;
   /** Công cụ AI trên máy: Python, gói đã cài, việc đang chạy. */

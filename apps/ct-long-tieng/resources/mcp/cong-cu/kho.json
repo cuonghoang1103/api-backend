@@ -1,0 +1,19 @@
+[
+  {
+    "name": "tim_cho_vap",
+    "description": "Tìm CHỖ VẤP của người nói trên bản dựng (từ đệm ờ/ừm/à… + chỗ ngập ngừng), trả mốc t (giây DỰNG) + dai — KHÔNG cắt gì. Dùng khi người dùng muốn chèn hiệu ứng (tiếng cười, boom, kèn buồn…) đúng chỗ họ vấp: gọi tool này rồi them_tu_kho {tim, loai: \"meme\", batDau: t} cho từng chỗ. chiTuDem = true ⇒ chỉ chỗ có từ đệm. Cần mốc từng từ (tao_phu_de) trước.",
+    "inputSchema": { "type": "object", "properties": { "chiTuDem": { "type": "boolean" } }, "additionalProperties": false },
+    "hetGioMs": 300000
+  },
+  {
+    "name": "ghi_nguon_du_an",
+    "description": "Ghi nguồn tài nguyên kho dự án đang dùng: muc (giấy phép từng mục) + vanBan = đoạn ghi nguồn BẮT BUỘC (CC-BY…) để dán vào mô tả bài đăng. vanBan rỗng ⇒ không cần ghi gì.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  },
+  {
+    "name": "tai_kho",
+    "description": "Tải về máy tệp của một mục kho chưa có (canTai trong doc_kho) từ nguồn miễn phí của kho. them_tu_kho cũng tự tải khi cần.",
+    "inputSchema": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"], "additionalProperties": false },
+    "hetGioMs": 240000
+  }
+]

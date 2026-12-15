@@ -22,7 +22,8 @@ import { tamTai } from '../shared/reframe';
 import { kiemGlb, kiemLottie } from '../shared/lopDong';
 import { chuanHoaDuAn, kichThuocXuat, laTenTaiNguyen, tiLeKhung, vietSrt, vungCat, HOA_TRON, TEP_DU_AN, THU_MUC_TAI_NGUYEN, type CauTg, type DuAn, type HoaTron } from '../shared/duAn';
 import type { AmPhuXuat, ClipXuat, ThamSoXuat, VuaKhung } from '../shared/lenhXuat';
-import { gomGhiNguon, heSoChuanHoa } from '../shared/kho';
+import { heSoChuanHoa } from '../shared/kho';
+import { ghiNguonChoDuAn } from '../shared/khoLoi';
 import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, daiDung } from '../shared/toc';
@@ -409,14 +410,9 @@ export async function xuatChay(
     videoPhu.push({ tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau });
     if (v.amLuong > 0 && dt.coAm !== false) amPhuXuat.push({ tep, a: v.a, batDau: v.batDau, dai: b - v.a, lapLai: false, heSo: v.amLuong, moVao: 0, moRa: 0, kieu: 'sfx' });
   }
-  // Ghi nguồn: mọi mục kho đã dùng (ảnh lớp phủ + âm thanh phụ).
+  // Ghi nguồn: mọi mục kho đã dùng (lớp ảnh/lottie/3D, âm thanh phụ, LUT + lớp phủ) — cùng hàm với gói đăng bài.
   const kho = await docKho();
-  const duongMau = [d.mau.lut, d.mau.lopPhu?.tep].filter(Boolean);
-  const idKho = [
-    ...d.lop.flatMap((l) => (l.loai === 'anh' && l.khoId ? [l.khoId] : [])), ...d.amPhu.map((m) => m.khoId),
-    ...kho.muc.filter((m) => m.duongDan && duongMau.includes(m.duongDan)).map((m) => m.id),
-  ];
-  const ghiNguon = idKho.length ? gomGhiNguon(kho.muc, idKho) : '';
+  const ghiNguon = ghiNguonChoDuAn(d, kho.muc).vanBan;
 
   // Chuyển cảnh GL: mọi chỗ nối GL phải có đủ khung renderer đã vẽ (bước xuatCanhGL ⇒ xuatKhungCanh).
   const btGL = boTriClip(clipXuat);

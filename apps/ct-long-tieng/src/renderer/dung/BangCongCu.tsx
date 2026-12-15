@@ -11,6 +11,7 @@ import type { Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
 import { tepAnhCua, type MucKho } from '../../shared/kho';
 import { KhoLuoi } from './KhoLuoi';
+import { BangMeme } from './BangMeme';
 import { TabBoLoc, TabChuyenCanh, TabDieuChinh, TabHieuUngNhip } from './BangHieuUng';
 import { daiDung, dungTai } from '../../shared/toc';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
@@ -353,6 +354,8 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
             </div>
           </>
         )}
+        <h3>Meme &amp; hài</h3>
+        <div className="khoi"><BangMeme t={t} baoToast={baoToast} chon={chon} /></div>
         <h3>Nhạc nền &amp; hiệu ứng từ kho</h3>
         <div className="khoi">
           <KhoLuoi

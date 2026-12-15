@@ -27,7 +27,7 @@ import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
 import { docMocTu, docPhuDe, ghiPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
 import * as dung from './trinhDung';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
-import { docKho, tepTrongKho } from './khoStudio';
+import { docGiayPhepKho, docKho, taiMucKho, tepTrongKho } from './khoStudio';
 import { nhipCuaTep } from './nhip';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
@@ -363,6 +363,8 @@ function dangKyIpc(): void {
     try { return { ok: true, ...(await dung.chepAnhVaoMuc(hang.thuMucKetQua, m, p)) }; } catch (e) { return { ok: false, loi: (e as Error).message }; }
   });
   xuLy(KENH.kho, () => docKho());
+  xuLy(KENH.khoTai, (id: unknown) => taiMucKho(id));
+  xuLy(KENH.khoGiayPhep, () => docGiayPhepKho());
   let henDoiCongCu: NodeJS.Timeout | null = null;
   ngheDoiCongCu(() => {
     if (henDoiCongCu) return;

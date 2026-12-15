@@ -3,6 +3,7 @@ import type { CaiDat, GiaoDien } from '../shared/caiDat';
 import { MAY_CHU_MAC_DINH, type NgonNgu, type Nhip } from '../shared/hopDong';
 import type { TrangThaiApp } from '../shared/ipc';
 import { Icon } from './Hinh';
+import { GiayPhepKho } from './GiayPhepKho';
 
 function CongTac({ bat, doi, nhan }: { bat: boolean; doi: (v: boolean) => void; nhan: string }) {
   return <button role="switch" aria-checked={bat} aria-label={nhan} className="cong-tac" onClick={() => doi(!bat)} />;
@@ -98,6 +99,8 @@ export function CaiDatTrang({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: st
           {c.mayChu !== MAY_CHU_MAC_DINH && <button className="nut trong nho" onClick={() => { datMayChu(MAY_CHU_MAC_DINH); void luu({ mayChu: MAY_CHU_MAC_DINH }); }}>Mặc định</button>}
         </div>
       </section>
+
+      <GiayPhepKho />
 
       <section className="nhom">
         <h2>Tài khoản</h2>

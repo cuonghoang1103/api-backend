@@ -5,6 +5,7 @@
 import { KEO_KHO } from './troLyCongCu';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhXemCua, timKho, type LoaiKho, type MucKho, type TrangThaiKho } from '../../shared/kho';
+import { dungDuoc } from '../../shared/khoLoi';
 import { Icon } from '../Hinh';
 import { tgChinhXac } from './TrinhDung';
 
@@ -40,7 +41,15 @@ export function KhoLuoi({ loai, dung, nhanDung = 'Thêm' }: { loai: LoaiKho[]; d
   useEffect(() => () => { nghe.current?.pause(); }, []);
   useEffect(() => { datNhom(''); datSoHien(MOI_TRANG); }, [loaiChon]);
 
-  const cuaLoai = useMemo(() => (kho?.muc ?? []).filter((m) => m.loai === loaiChon), [kho, loaiChon]);
+  // Mục không có tệp trên máy và không có đường tải ⇒ ẩn (kho ngoài liệt kê nhưng máy này không có).
+  const cuaLoai = useMemo(() => (kho?.muc ?? []).filter((m) => m.loai === loaiChon && dungDuoc(m)), [kho, loaiChon]);
+  const [dangTai, datDangTai] = useState<string | null>(null);
+  const taiVe = async (m: MucKho) => {
+    datDangTai(m.id);
+    const r = await window.ctlt.khoTai(m.id);
+    datDangTai(null);
+    if (r.ok) lamMoi(); else window.alert(r.loi ?? 'Không tải được.');
+  };
   const dsNhom = useMemo(() => {
     const dem = new Map<string, number>();
     for (const m of cuaLoai) dem.set(m.nhom, (dem.get(m.nhom) ?? 0) + 1);
@@ -50,11 +59,11 @@ export function KhoLuoi({ loai, dung, nhanDung = 'Thêm' }: { loai: LoaiKho[]; d
 
   if (!kho) return <span className="goi-y">Đang đọc kho…</span>;
   if (!kho.coKho) {
-    return <span className="goi-y">Chưa có kho tài nguyên trên máy này (cần thư mục <code>~/Documents/ct-studio-kho</code> có <code>kho.json</code>).</span>;
+    return <span className="goi-y">Chưa có kho tài nguyên: bản cài này không kèm kho lõi và máy chưa có thư mục <code>~/Documents/ct-studio-kho</code> (có <code>kho.json</code>).</span>;
   }
   const amThanh = loaiChon === 'nhac-nen' || loaiChon === 'hieu-ung-am-thanh';
   const ngheThu = (m: MucKho) => {
-    if (!m.duongDan) return;
+    if (!m.duongDan || m.coTep === false) return;
     if (dangNghe === m.id) { nghe.current?.pause(); datDangNghe(null); return; }
     nghe.current?.pause();
     const a = new Audio(urlKho(m.duongDan));
@@ -90,13 +99,15 @@ export function KhoLuoi({ loai, dung, nhanDung = 'Thêm' }: { loai: LoaiKho[]; d
               <button className="nut trong nho vuong" aria-label={dangNghe === m.id ? 'Dừng nghe' : 'Nghe thử'} onClick={() => ngheThu(m)}>{dangNghe === m.id ? Icon.dung(12) : Icon.phat(12)}</button>
               <span className="ten" data-goi-y={`${m.tenVi}${m.bpm ? ` · ${Math.round(m.bpm)} BPM` : ''}${m.yeuCauGhiNguon ? ' · tự ghi nguồn khi xuất' : ''}`}>{m.tenVi}</span>
               <small className="so">{m.thoiLuong ? tgChinhXac(m.thoiLuong) : ''}</small>
-              <button className="nut nho" onClick={() => dung(m)}>{nhanDung}</button>
+              {m.coTep === false
+                ? <button className="nut trong nho" disabled={dangTai === m.id} onClick={() => void taiVe(m)} data-goi-y="Chưa có trên máy — tải từ nguồn miễn phí của kho">{dangTai === m.id ? 'Đang tải…' : 'Tải về'}</button>
+                : <button className="nut nho" onClick={() => dung(m)}>{nhanDung}</button>}
             </div>
           ))}
         </div>
       ) : (
         <div className="luoi-kho">
-          {ds.slice(0, soHien).map((m) => <OKho key={m.id} m={m} dung={dung} />)}
+          {ds.slice(0, soHien).map((m) => <OKho key={m.id} m={m} dung={(x) => (x.coTep === false ? void taiVe(x) : dung(x))} />)}
         </div>
       )}
       {ds.length > soHien && <button className="nut trong nho" onClick={() => datSoHien((n) => n + MOI_TRANG)}>Xem thêm ({ds.length - soHien})</button>}

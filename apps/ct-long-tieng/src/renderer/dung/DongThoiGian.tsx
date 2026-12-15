@@ -355,6 +355,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
       <div
         className="cuon-tl"
         ref={cuon}
+        data-pps={pps}
         onScroll={(e) => { datCuonX(e.currentTarget.scrollLeft); if (dau.current) dau.current.scrollTop = e.currentTarget.scrollTop; }}
         onWheel={(e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); doiZoom(zoom - e.deltaY * 0.002); } }}
       >

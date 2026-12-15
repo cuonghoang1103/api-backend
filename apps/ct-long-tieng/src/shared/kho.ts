@@ -44,6 +44,27 @@ export interface MucKho {
   kich?: { w: number; h: number };
   /** Mô hình 3D có hoạt hoạ (glTF animations). */
   coHoatHinh?: boolean;
+  /** Khoá vào bảng `nguon` ở gốc kho.json (trang Giấy phép & ghi nguồn). */
+  nguonId?: string;
+  /** URL tải THẲNG tệp (miễn phí, không khoá) cho mục không đóng gói — chỉ https + máy chủ trong danh sách trắng. */
+  taiVe?: string;
+  /** Cỡ tệp chính (byte) theo kho.json. */
+  kichThuoc?: number;
+  /** Mục lấy từ đâu (main gán khi gộp): kho lõi đóng gói trong app / kho ngoài trên máy / bản đã tải về. */
+  goc?: 'loi' | 'ngoai' | 'tai';
+  /** Tệp chính có thật trên máy (main gán). false + `taiVe` ⇒ tải về khi cần. */
+  coTep?: boolean;
+}
+
+/** Một nguồn trong bảng `nguon` của kho.json. */
+export interface NguonKho {
+  ten: string;
+  url: string | null;
+  giayPhep: string;
+  yeuCauGhiNguon: boolean;
+  cauGhiNguon: string | null;
+  duocDongGoiVaoApp: boolean;
+  ghiChu: string;
 }
 
 export interface TrangThaiKho {
@@ -53,6 +74,44 @@ export interface TrangThaiKho {
   /** Kho có nhưng chưa đọc được (đang dựng dở, JSON hỏng) — lời nhắn cho người dùng. */
   loi: string | null;
   muc: MucKho[];
+  /** Bảng nguồn + giấy phép (gộp kho lõi và kho ngoài). */
+  nguon?: Record<string, NguonKho>;
+  /** Thư mục kho lõi đóng gói trong app (null = bản này không có kho lõi). */
+  thuMucLoi?: string | null;
+  /** Số mục của kho lõi. */
+  soMucLoi?: number;
+}
+
+/** Máy chủ được phép tải thẳng tệp kho (ctstudio-kho cam kết: miễn phí, không khoá, không đăng nhập). */
+export const MAY_TAI_VE = ['incompetech.com', 'dl.polyhaven.org', 'upload.wikimedia.org'] as const;
+export function laUrlTaiVe(v: unknown): v is string {
+  if (typeof v !== 'string' || v.length > 1000) return false;
+  try {
+    const u = new URL(v);
+    if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
+    return MAY_TAI_VE.some((h) => u.hostname === h || u.hostname.endsWith(`.${h}`));
+  } catch { return false; }
+}
+
+/** Bảng `nguon` của kho.json ⇒ dạng sạch (bỏ nguồn sai kiểu). */
+export function locNguonKho(raw: unknown): Record<string, NguonKho> {
+  const o = typeof raw === 'object' && raw ? (raw as Record<string, unknown>).nguon : null;
+  if (typeof o !== 'object' || !o) return {};
+  const ra: Record<string, NguonKho> = {};
+  for (const [k, v] of Object.entries(o as Record<string, unknown>).slice(0, 500)) {
+    if (typeof v !== 'object' || !v || !/^[\w.-]{1,80}$/.test(k)) continue;
+    const x = v as Record<string, unknown>;
+    ra[k] = {
+      ten: chuoi(x.ten, k),
+      url: typeof x.url === 'string' && /^https?:\/\//.test(x.url) ? x.url.slice(0, 500) : null,
+      giayPhep: chuoi(x.giayPhep),
+      yeuCauGhiNguon: x.yeuCauGhiNguon === true,
+      cauGhiNguon: typeof x.cauGhiNguon === 'string' && x.cauGhiNguon.trim() ? x.cauGhiNguon.trim().slice(0, 1000) : null,
+      duocDongGoiVaoApp: x.duocDongGoiVaoApp === true,
+      ghiChu: chuoi(x.ghiChu),
+    };
+  }
+  return ra;
 }
 
 /** Đường dẫn tương đối an toàn trong kho: không tuyệt đối, không `..`, không ký tự điều khiển. */
@@ -124,6 +183,9 @@ export function locMucKho(raw: unknown): MucKho[] {
       ...(typeof m.mau === 'string' ? { mau: m.mau } : {}),
       ...(kich && soDuong(kich.w) && soDuong(kich.h) ? { kich: { w: kich.w as number, h: kich.h as number } } : {}),
       ...(typeof m.coHoatHinh === 'boolean' ? { coHoatHinh: m.coHoatHinh } : {}),
+      ...(chuoi(m.nguonId) ? { nguonId: chuoi(m.nguonId).slice(0, 80) } : {}),
+      ...(laUrlTaiVe(m.taiVe) ? { taiVe: m.taiVe } : {}),
+      ...(soDuong(m.kichThuoc) ? { kichThuoc: m.kichThuoc as number } : {}),
     });
   }
   return ra;

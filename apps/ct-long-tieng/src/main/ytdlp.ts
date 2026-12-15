@@ -103,15 +103,17 @@ export interface KetQuaYtDlp {
   thieuFfmpeg: boolean;
 }
 
-export async function taiBangYtDlp(
-  link: string,
-  thuMucTam: string,
-  baoTienDo: (phanTram: number | null, buoc: string) => void,
-  signal: AbortSignal,
-): Promise<KetQuaYtDlp> {
-  const yt = await chuanBiYtDlp((b) => baoTienDo(null, b));
-  const ffmpeg = await timFfmpeg();
-  await fsp.mkdir(thuMucTam, { recursive: true });
+export interface TuyChonYtDlp {
+  /**
+   * Chỉ tải `toiDaGiay` giây ĐẦU (L2 học phong cách chỉ đo 20 phút đầu — tải trọn một video 2 giờ chỉ để đo là phí
+   * mạng + đĩa). Cần ffmpeg (yt-dlp cắt đoạn bằng ffmpeg); không có ffmpeg ⇒ tải trọn như cũ. Bỏ trống ⇒ trọn video
+   * (đường "Lồng tiếng link này" cần trọn video).
+   */
+  toiDaGiay?: number;
+}
+
+/** Tham số dòng lệnh yt-dlp (thuần ⇒ test được). `ffmpeg` = đường dẫn ffmpeg chạy được hoặc null. */
+export function thamSoYtDlp(link: string, thuMucTam: string, ffmpeg: string | null, tc: TuyChonYtDlp = {}): string[] {
   const args = [
     '--no-playlist', '--newline', '--progress', '--no-simulate', '--no-mtime',
     '--progress-template', 'download:CTLT|%(progress.downloaded_bytes)s|%(progress.total_bytes)s|%(progress.total_bytes_estimate)s',
@@ -121,7 +123,26 @@ export async function taiBangYtDlp(
   ];
   args.push('-f', dinhDangYtDlp(!!ffmpeg));
   if (ffmpeg) args.push('--merge-output-format', 'mp4', '--ffmpeg-location', ffmpeg);
+  const gioiHan = tc.toiDaGiay;
+  if (ffmpeg && typeof gioiHan === 'number' && Number.isFinite(gioiHan) && gioiHan > 0) {
+    // "*0-1200" = khoảng thời gian (dấu * ⇒ giây, không phải tên chương). Video ngắn hơn ⇒ yt-dlp tải trọn, không lỗi.
+    args.push('--download-sections', `*0-${Math.ceil(gioiHan)}`);
+  }
   args.push('--', link);
+  return args;
+}
+
+export async function taiBangYtDlp(
+  link: string,
+  thuMucTam: string,
+  baoTienDo: (phanTram: number | null, buoc: string) => void,
+  signal: AbortSignal,
+  tc: TuyChonYtDlp = {},
+): Promise<KetQuaYtDlp> {
+  const yt = await chuanBiYtDlp((b) => baoTienDo(null, b));
+  const ffmpeg = await timFfmpeg();
+  await fsp.mkdir(thuMucTam, { recursive: true });
+  const args = thamSoYtDlp(link, thuMucTam, ffmpeg, tc);
 
   return new Promise<KetQuaYtDlp>((resolve, reject) => {
     const p = spawn(yt, args, { windowsHide: true });

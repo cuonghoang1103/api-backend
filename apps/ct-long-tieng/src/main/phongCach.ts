@@ -315,11 +315,12 @@ export async function hocPhongCach(goc: string, y: YeuCauHoc, bao: (s: string) =
     } else if (y.link) {
       if (!/^https?:\/\//i.test(y.link)) return { ok: false, loi: 'link phải bắt đầu bằng http(s)://' };
       tam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-phong-cach-'));
-      bao('Tải link bằng yt-dlp (chỉ để đo, xoá ngay sau khi đo)…');
+      bao(`Tải link bằng yt-dlp (chỉ ${TRAN_GIAY / 60} phút đầu, để đo, xoá ngay sau khi đo)…`);
       const dk = new AbortController();
       const hen = setTimeout(() => dk.abort(), 10 * 60_000);
       try {
-        const kq = await bam('tai', () => taiBangYtDlp(y.link!, tam!, () => undefined, dk.signal));
+        // Chỉ đo TRAN_GIAY giây đầu ⇒ chỉ tải chừng đó (video dài 2 giờ không phải tải trọn chỉ để đo).
+        const kq = await bam('tai', () => taiBangYtDlp(y.link!, tam!, () => undefined, dk.signal, { toiDaGiay: TRAN_GIAY }));
         p = kq.duongDan; loai = 'link';
         try { tenNguon = new URL(y.link).hostname; } catch { tenNguon = 'link'; }
       } catch (e) {

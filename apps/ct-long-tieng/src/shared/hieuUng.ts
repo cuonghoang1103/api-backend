@@ -52,7 +52,29 @@ export interface MauToanBai {
   toiVien: number;
   /** Lớp phủ video/ảnh từ kho (hạt phim, rò sáng, VHS…) trộn bằng chế độ hoà trộn. */
   lopPhu: { tep: string; ten: string; cheDo: CheDoHoaTron; doMo: number } | null;
+  /** Bánh xe màu (colorbalance): đẩy màu vùng tối / trung / sáng, mỗi kênh [r, g, b] −1..1. */
+  banhXe?: { toi: [number, number, number]; trung: [number, number, number]; sang: [number, number, number] };
+  /** Đường cong (curves): điểm [vào, ra] 0..1 của kênh tổng, sắp theo vào; thiếu = thẳng. */
+  duongCong?: Array<[number, number]>;
+  /** HSL theo dải màu: mỗi dải {sac −180..180 độ, bao −1..1, sang −1..1}. */
+  hsl?: Partial<Record<DaiMau, { sac: number; bao: number; sang: number }>>;
+  /** Làm mịn da (bilateral giữ cạnh) 0..1. */
+  lamMin?: number;
 }
+
+export type DaiMau = 'do' | 'vang' | 'xanh-la' | 'lam' | 'xanh-duong' | 'tim';
+/** Dải màu ⇒ cờ `colors` của bộ lọc huesaturation. */
+export const DAI_MAU: Record<DaiMau, { ten: string; ff: string }> = {
+  do: { ten: 'Đỏ / da', ff: 'r' }, vang: { ten: 'Vàng', ff: 'y' }, 'xanh-la': { ten: 'Xanh lá', ff: 'g' },
+  lam: { ten: 'Xanh lam (trời)', ff: 'c' }, 'xanh-duong': { ten: 'Xanh dương', ff: 'b' }, tim: { ten: 'Tím / hồng', ff: 'm' },
+};
+/** Đường cong dựng sẵn. */
+export const DUONG_CONG_SAN: Record<string, { ten: string; diem: Array<[number, number]> }> = {
+  'tuong-phan-s': { ten: 'Chữ S (tương phản)', diem: [[0, 0], [0.25, 0.18], [0.75, 0.84], [1, 1]] },
+  'phim-mo': { ten: 'Phim mờ (nâng đen)', diem: [[0, 0.08], [0.5, 0.5], [1, 0.94]] },
+  'sang-trung': { ten: 'Sáng vùng giữa', diem: [[0, 0], [0.5, 0.6], [1, 1]] },
+  'toi-trung': { ten: 'Tối vùng giữa', diem: [[0, 0], [0.5, 0.42], [1, 1]] },
+};
 
 export type CheDoHoaTron = 'normal' | 'screen' | 'overlay' | 'softlight' | 'multiply' | 'addition' | 'lighten' | 'darken';
 
@@ -70,7 +92,8 @@ export interface HieuUngNhip {
 
 export const NHIP_MAC_DINH: HieuUngNhip = { theo: 'downbeat', punch: 0, rung: 0, chop: 0, rgb: 0 };
 
-export const laMauMacDinh = (m: MauToanBai) => !m.lut && !m.sang && !m.tuongPhan && !m.baoHoa && !m.nhietDo && !m.hat && !m.toiVien && !m.lopPhu;
+export const laMauMacDinh = (m: MauToanBai) => !m.lut && !m.sang && !m.tuongPhan && !m.baoHoa && !m.nhietDo && !m.hat && !m.toiVien && !m.lopPhu
+  && !m.lamMin && !m.duongCong?.length && !Object.values(m.hsl ?? {}).some((v) => v && (v.sac || v.bao || v.sang)) && !(m.banhXe && [...m.banhXe.toi, ...m.banhXe.trung, ...m.banhXe.sang].some((x) => x));
 export const coHieuUngNhip = (n: HieuUngNhip) => n.punch > 0 || n.rung > 0 || n.chop > 0 || n.rgb > 0;
 
 const s3 = (n: number) => String(Math.round(n * 1000) / 1000);
@@ -148,6 +171,17 @@ export function locMau(m: MauToanBai, lutTuyetDoi: string | null, nhan: string, 
   if (m.nhietDo) bo.push(`colortemperature=temperature=${Math.round(6500 - m.nhietDo * 3000)}:mix=${s3(Math.min(1, Math.abs(m.nhietDo) * 0.9 + 0.1))}`);
   if (m.sang || m.tuongPhan || m.baoHoa) bo.push(`eq=brightness=${s3(m.sang * 0.25)}:contrast=${s3(1 + m.tuongPhan * 0.5)}:saturation=${s3(1 + m.baoHoa)}`);
   if (m.toiVien > 0) bo.push(`vignette=angle=${s3(0.2 + m.toiVien * 0.6)}`);
+  if ((m.lamMin ?? 0) > 0) bo.push(`bilateral=sigmaS=${s3(0.5 + (m.lamMin ?? 0) * 3.5)}:sigmaR=${s3(0.04 + (m.lamMin ?? 0) * 0.12)}`);
+  const bx = m.banhXe;
+  if (bx && [...bx.toi, ...bx.trung, ...bx.sang].some((x) => Math.abs(x) > 1e-3)) {
+    const k3 = (v: [number, number, number], p: string) => `r${p}=${s3(v[0] * 0.5)}:g${p}=${s3(v[1] * 0.5)}:b${p}=${s3(v[2] * 0.5)}`;
+    bo.push(`colorbalance=${k3(bx.toi, 's')}:${k3(bx.trung, 'm')}:${k3(bx.sang, 'h')}`);
+  }
+  if (m.duongCong && m.duongCong.length >= 2) bo.push(`curves=master='${m.duongCong.map(([a, b]) => `${s3(a)}/${s3(b)}`).join(' ')}'`);
+  for (const [k, v] of Object.entries(m.hsl ?? {}) as Array<[DaiMau, { sac: number; bao: number; sang: number }]>) {
+    if (!v || (!v.sac && !v.bao && !v.sang)) continue;
+    bo.push(`huesaturation=hue=${s3(v.sac)}:saturation=${s3(v.bao)}:intensity=${s3(v.sang * 0.5)}:colors=${DAI_MAU[k].ff}:strength=1`);
+  }
   if (m.hat > 0) bo.push(`noise=c0s=${Math.round(4 + m.hat * 26)}:c0f=t+u`);
   if (bo.length) { const o = moi(); loc.push(`${vao}${bo.join(',')}${o}`); vao = o; }
   loc.push(`${vao}null${ra}`);

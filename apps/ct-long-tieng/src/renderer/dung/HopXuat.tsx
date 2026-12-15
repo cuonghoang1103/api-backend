@@ -15,16 +15,24 @@ import { choFont, veLopPhu, type KhoAnh } from './ve';
 import { dangKyFontKho } from './fontKho';
 import { laAnhDong, napAnhDong } from './anhDong';
 import { veChuyenGLPhien } from './glChuyen';
+import { canhBaoDoDai, PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
+import { trangThaiXuatAi } from './troLyCongCu';
+
+type KetXuat = { ok: boolean; tep?: string; loi?: string };
 
 const TEN_GIAI: Record<TienDoXuat['giai'], string> = {
   'chuan-bi': 'Đang chuẩn bị…', nen: 'Đang dựng hình nền (lượt 1/2)…', 'tach-nguoi': 'Đang tách người khỏi nền (Apple Vision, trên máy)…', 'ma-hoa': 'Đang mã hoá video…', 'anh-bia': 'Đang nhúng ảnh bìa…', xong: 'Xong', loi: 'Lỗi', huy: 'Đã huỷ',
 };
 
-export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, khoAnh, dong, moPhat, baoToast, thucHien }: {
+export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong, moPhat, baoToast, thucHien, tuDong }: {
   mucId: string; duAn: DuAn; tong: number; vw: number; vh: number; cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh;
   dong: () => void; moPhat: (p: MoPhat) => void; baoToast: (m: string) => void; thucHien: ThucHien;
+  /** Trợ lý AI nhờ xuất: chạy ngay khi mở (preset rỗng = theo khung/chất lượng của dự án). */
+  tuDong?: { preset: MaPreset[] } | null;
 }) {
-  let duAn = duAnVao;
+  const [chonPreset, datChonPreset] = useState<MaPreset[]>(tuDong?.preset ?? []);
+  const [luot, datLuot] = useState<{ i: number; n: number; ten: string } | null>(null);
+  const cho = useRef(new Map<string, (k: KetXuat) => void>());
   const [td, datTd] = useState<TienDoXuat | null>(null);
   const [veKhung, datVeKhung] = useState<{ da: number; tong: number; ten?: string } | null>(null);
   const [loi, datLoi] = useState<string | null>(null);
@@ -33,12 +41,15 @@ export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, kho
   const [bayGio, datBayGio] = useState(Date.now());
 
   const { rong, cao } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, vw, vh);
-  const dangChay = (veKhung !== null && !td) || (td !== null && (td.giai === 'chuan-bi' || td.giai === 'nen' || td.giai === 'tach-nguoi' || td.giai === 'ma-hoa' || td.giai === 'anh-bia'));
+  const dangChay = luot !== null || (veKhung !== null && !td) || (td !== null && (td.giai === 'chuan-bi' || td.giai === 'nen' || td.giai === 'tach-nguoi' || td.giai === 'ma-hoa' || td.giai === 'anh-bia'));
 
   useEffect(() => window.ctlt.onTienDoXuat((x) => {
     if (x.phien !== phien.current) return;
     datTd(x);
+    const ai = trangThaiXuatAi.ban[trangThaiXuatAi.ban.length - 1];
+    if (ai && trangThaiXuatAi.dang) Object.assign(ai, { giai: x.giai, phanTram: Math.round(x.phanTram), ...(x.tep ? { tep: x.tep } : {}), ...(x.loi ? { loi: x.loi } : {}) });
     if (x.giai === 'xong') ghiNgayXuat();
+    if (x.giai === 'xong' || x.giai === 'loi' || x.giai === 'huy') { cho.current.get(x.phien)?.({ ok: x.giai === 'xong', tep: x.tep, loi: x.loi ?? (x.giai === 'huy' ? 'Đã huỷ.' : undefined) }); cho.current.delete(x.phien); }
   }), []);
   useEffect(() => {
     if (!dangChay) return undefined;
@@ -51,11 +62,14 @@ export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, kho
     return () => window.removeEventListener('keydown', phim);
   }, [dangChay, dong]);
 
-  const xuat = async () => {
+  /** Xuất MỘT bản theo `dVao` (khung/chất lượng lấy từ dVao.xuat) — trả khi ffmpeg xong/lỗi/huỷ. */
+  const xuatMot = async (dVao: DuAn, nhan?: string): Promise<KetXuat> => {
     datLoi(null);
     datTd(null);
-    if (!duAn.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return; }
+    if (!dVao.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return { ok: false, loi: 'Không còn đoạn nào để xuất.' }; }
     batDauLuc.current = Date.now();
+    let duAn = dVao;
+    const { rong, cao } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, vw, vh);
     // Sticker động: giải mã đủ khung trước, đánh dấu lớp "động" để mỗi khung hình một ảnh phủ.
     for (const l of duAn.lop) {
       if (l.loai !== 'anh' || l.an) continue;
@@ -83,9 +97,10 @@ export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, kho
     if (coPhuSau) ghi(dsSau, true);
     for (const h of dsHoa) ghiTang(h.ds, h.m);
     datVeKhung({ da: 0, tong: khoa.length });
-    const mo = await window.ctlt.xuatMo(mucId, { duAn, soKhung: khoa.length });
-    if (!mo.ok || !mo.phien) { datVeKhung(null); datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return; }
+    const mo = await window.ctlt.xuatMo(mucId, { duAn, soKhung: khoa.length, ...(nhan ? { nhan } : {}) });
+    if (!mo.ok || !mo.phien) { datVeKhung(null); datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return { ok: false, loi: mo.loi ?? 'Không mở được phiên xuất.' }; }
     phien.current = mo.phien;
+    const ket = new Promise<KetXuat>((r) => cho.current.set(mo.phien!, r));
     try {
       dangKyFontKho((await window.ctlt.kho()).muc);
       await choFont(duAn);
@@ -94,7 +109,7 @@ export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, kho
       cv.height = cao;
       const c = cv.getContext('2d')!;
       for (let i = 0; i < khoa.length; i += 1) {
-        if (phien.current !== mo.phien) return;
+        if (phien.current !== mo.phien) return { ok: false, loi: 'Đã huỷ.' };
         const { d, sau } = nguon.get(khoa[i])!;
         const m = nguonTang.get(khoa[i]);
         c.clearRect(0, 0, rong, cao);
@@ -122,8 +137,43 @@ export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, kho
       phien.current = null;
       datVeKhung(null);
       datLoi((e as Error).message);
+      cho.current.delete(mo.phien);
+      return { ok: false, loi: (e as Error).message };
     }
+    return ket;
   };
+
+  /** Xuất một hoặc nhiều preset liền nhau (không đổi dự án — mỗi bản một khung riêng). */
+  const xuat = async (ds: MaPreset[] = chonPreset): Promise<KetXuat[]> => {
+    if (!ds.length) {
+      if (tuDong) trangThaiXuatAi.ban.push({ preset: `${duAn.xuat.khung} ${duAn.xuat.chatLuong}`, giai: 'chuan-bi', phanTram: 0 });
+      return [await xuatMot(duAn)];
+    }
+    const ra: KetXuat[] = [];
+    for (let i = 0; i < ds.length; i += 1) {
+      const p = PRESET_XUAT[ds[i]];
+      datLuot({ i, n: ds.length, ten: p.ten });
+      if (tuDong) trangThaiXuatAi.ban.push({ preset: ds[i], giai: 'chuan-bi', phanTram: 0 });
+      const k = await xuatMot({ ...duAn, xuat: { ...duAn.xuat, khung: p.khung, chatLuong: p.chatLuong, cachVua: duAn.xuat.khung === p.khung ? duAn.xuat.cachVua : 'cat' } }, p.nhan);
+      ra.push(k);
+      if (!k.ok) break;
+    }
+    datLuot(null);
+    return ra;
+  };
+
+  const daTuDong = useRef(false);
+  useEffect(() => {
+    if (!tuDong || daTuDong.current) return;
+    daTuDong.current = true;
+    void xuat(tuDong.preset).then((ds) => {
+      trangThaiXuatAi.dang = false;
+      const loi = ds.find((x) => !x.ok);
+      for (const [i, k] of ds.entries()) { const b = trangThaiXuatAi.ban[i]; if (b) Object.assign(b, { giai: k.ok ? 'xong' : 'loi', ...(k.ok ? { phanTram: 100 } : {}), ...(k.tep ? { tep: k.tep } : {}), ...(k.loi ? { loi: k.loi } : {}) }); }
+      if (!loi) baoToast(`Trợ lý đã xuất xong ${ds.length} bản.`);
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const huy = async () => {
     if (phien.current) await window.ctlt.xuatHuy(phien.current);
@@ -153,6 +203,19 @@ export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, kho
 
         {!td && veKhung === null && (
           <div className="thuoc-tinh">
+            <label>Nền tảng</label>
+            <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+              {(Object.keys(PRESET_XUAT) as MaPreset[]).map((k) => (
+                <button key={k} className="nut nho" aria-pressed={chonPreset.includes(k)} title={PRESET_XUAT[k].goiY}
+                  onClick={() => datChonPreset((x) => (x.includes(k) ? x.filter((y) => y !== k) : [...x, k]))}>{PRESET_XUAT[k].ten}</button>
+              ))}
+            </div>
+            {chonPreset.length > 0 && (
+              <span className="goi-y rong">
+                {chonPreset.length > 1 ? `Xuất ${chonPreset.length} bản liền nhau (mỗi bản một tệp “… [${PRESET_XUAT[chonPreset[0]].nhan}].mp4”…). ` : `${PRESET_XUAT[chonPreset[0]].goiY} `}
+                {chonPreset.map((k) => canhBaoDoDai(k, tong)).filter(Boolean).join(' ')}
+              </span>
+            )}
             <label>Chất lượng</label>
             <div className="phan-doan">
               <button aria-pressed={duAn.xuat.chatLuong === '720p'} onClick={() => thucHien({ loai: 'datXuat', chatLuong: '720p' })}>720p</button>
@@ -172,6 +235,7 @@ export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, kho
 
         {(td || veKhung !== null) && (
           <div className="tien-do-xuat">
+            {luot && <span className="goi-y">Bản {luot.i + 1}/{luot.n}: {luot.ten}</span>}
             <b>{td ? TEN_GIAI[td.giai] : `Đang vẽ ${veKhung!.ten ?? 'lớp phủ'} ${veKhung!.da}/${veKhung!.tong}…`}</b>
             <div className={`thanh-tien-do${!td && veKhung ? '' : ''}`}><i style={{ width: `${td ? (td.giai === 'xong' ? 100 : pt) : veKhung && veKhung.tong ? (veKhung.da / veKhung.tong) * 5 : 0}%` }} /></div>
             <div className="so">
@@ -206,7 +270,7 @@ export function HopXuat({ mucId, duAn: duAnVao, tong, vw, vh, cauVi, cauGoc, kho
           {!dangChay && td?.giai !== 'xong' && (
             <>
               <button className="nut trong" onClick={dong}>Đóng</button>
-              <button className="nut xuat" disabled={!duAn.chuoi.length} onClick={() => void xuat()}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : 'Xuất'}</button>
+              <button className="nut xuat" disabled={!duAn.chuoi.length} onClick={() => void xuat()}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : chonPreset.length > 1 ? `Xuất ${chonPreset.length} bản` : 'Xuất'}</button>
             </>
           )}
         </div>

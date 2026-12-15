@@ -39,8 +39,8 @@ const CONG_CU = [
   },
   {
     name: 'doc_kho',
-    description: 'Liệt kê tài nguyên trong kho studio có thể dùng (font, nhạc, LUT, lớp phủ, sticker, chuyển cảnh…). loai = font | nhac | lut | lop-phu | sticker | sfx | chuyen-canh (bỏ trống = tóm tắt).',
-    inputSchema: { type: 'object', properties: { loai: { type: 'string' } }, additionalProperties: false },
+    description: 'Liệt kê / TÌM tài nguyên trong kho studio (font, nhạc, LUT, lớp phủ, sticker, chuyển cảnh…). loai = font | nhac | lut | lop-phu | sticker | sfx | chuyen-canh | khung; tim = từ khoá (không dấu cũng được, vd "whoosh", "sôi động", "lofi", "teal"). Bỏ cả hai = tóm tắt. Dùng id với them_tu_kho; chuyển cảnh có kieuChuyen để đặt vào suaClip.chuyen.kieu.',
+    inputSchema: { type: 'object', properties: { loai: { type: 'string' }, tim: { type: 'string' } }, additionalProperties: false },
   },
   {
     name: 'danh_sach_video',
@@ -74,17 +74,56 @@ const CONG_CU = [
   },
   {
     name: 'mo_xuat',
-    description: 'Mở hộp Xuất video để người dùng bấm xuất (app không tự ghi tệp thay người dùng).',
+    description: 'XUẤT video thật bằng ffmpeg trên máy (tệp MỚI cạnh video gốc, không ghi đè). preset = tiktok | reels | shorts | youtube | vuong, hoặc mảng để xuất nhiều tỉ lệ một lần (vd ["tiktok","youtube"]). Không preset ⇒ theo khung/chatLuong (có thể truyền khung goc|16:9|9:16|1:1, chatLuong 720p|1080p — đổi luôn cài đặt dự án). tuXuat false ⇒ chỉ mở hộp cho người dùng bấm. Trả ngay; theo dõi bằng trang_thai_xuat.',
+    inputSchema: { type: 'object', properties: { preset: { anyOf: [{ type: 'string', enum: ['tiktok', 'reels', 'shorts', 'youtube', 'vuong'] }, { type: 'array', items: { type: 'string', enum: ['tiktok', 'reels', 'shorts', 'youtube', 'vuong'] } }] }, khung: { type: 'string', enum: ['goc', '16:9', '9:16', '1:1'] }, chatLuong: { type: 'string', enum: ['720p', '1080p'] }, tuXuat: { type: 'boolean' } }, additionalProperties: false },
+  },
+  {
+    name: 'trang_thai_xuat',
+    description: 'Tiến độ các bản xuất do trợ lý khởi động: [{preset, giai (chuan-bi|nen|ma-hoa|xong|loi), phanTram, tep}].',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  },
+  {
+    name: 'bat_nhip',
+    description: 'Bắt nhịp (BPM, beat, downbeat) rồi đặt mốc nhịp lên timeline. Mặc định nhạc nền đầu tiên (hoặc amPhu = id khối nhạc); nguon "video" = tiếng video chính. Sau đó dùng lệnh catTheoNhip / datHieuUngNhip, hoặc đặt cắt/chữ trúng mocNhip (doc_du_an).',
+    inputSchema: { type: 'object', properties: { nguon: { type: 'string', enum: ['nhac', 'video'] }, amPhu: { type: 'string' } }, additionalProperties: false },
+  },
+  {
+    name: 'reframe_theo_nguoi',
+    description: 'Tự reframe theo người (Apple Vision dò mặt/người, vùng cắt chạy theo khi xuất) cho clip (id hoặc mảng id; bỏ trống = mọi clip, tối đa 20). khung 9:16 | 1:1 | 16:9 đổi khung xuất luôn (vd video ngang ⇒ dọc TikTok). Mất vài giây mỗi clip.',
+    inputSchema: { type: 'object', properties: { clip: { anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] }, khung: { type: 'string', enum: ['9:16', '1:1', '16:9'] } }, additionalProperties: false },
+  },
+  {
+    name: 'xoa_phong',
+    description: 'Xoá phông sau người (tách người bằng Apple Vision lúc xuất) cho clip (id/mảng; bỏ trống = mọi clip). kieu mo (nền mờ) | den | trang | xanh (phông xanh) | tat.',
+    inputSchema: { type: 'object', properties: { clip: { anyOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }] }, kieu: { type: 'string', enum: ['mo', 'den', 'trang', 'xanh', 'tat'] } }, additionalProperties: false },
+  },
+  {
+    name: 'bam_vat',
+    description: 'Bám theo vật (motion tracking): lớp (lop = id) đặt lên vật ở giây bắt đầu của lớp ⇒ Vision bám vật dưới tâm lớp ⇒ keyframe vị trí để lớp đi theo vật.',
+    inputSchema: { type: 'object', properties: { lop: { type: 'string' } }, required: ['lop'], additionalProperties: false },
+  },
+  {
+    name: 'them_tu_kho',
+    description: 'Dùng một mục kho theo id (từ doc_kho): nhạc nền/sfx ⇒ âm thanh phụ (batDau, ketThuc, amLuong; nhạc mặc định phủ cả bài, 0,3); sticker/sticker động/khung ⇒ lớp ảnh (batDau, ketThuc, x, y, rong); LUT (loai mau) ⇒ màu cả bài (manh 0..1); lớp phủ ⇒ phủ cả bài (doMo); chuyển cảnh ⇒ clip (id) hoặc mọi chỗ nối (dai); font ⇒ lớp chữ (lop) hoặc mọi lớp chữ. Tự điền độ dài tệp/LUFS/tỉ lệ ảnh.',
+    inputSchema: { type: 'object', properties: { id: { type: 'string' }, batDau: { type: 'number' }, ketThuc: { type: 'number' }, amLuong: { type: 'number' }, x: { type: 'number' }, y: { type: 'number' }, rong: { type: 'number' }, manh: { type: 'number' }, doMo: { type: 'number' }, clip: { type: 'string' }, dai: { type: 'number' }, lop: { type: 'string' } }, required: ['id'], additionalProperties: false },
+  },
+  {
+    name: 'tu_dung',
+    description: 'Chạy công cụ "Tự dựng một lệnh" (dung-video trên máy: chuẩn hoá, cắt lặng, làm sạch tiếng, phụ đề, intro/outro) cho video chính ⇒ ra bản dựng xong RIÊNG (không sửa timeline này). khung ca-hai | doc | ngang, tieuDe, ngonNgu vi|en, nhanh, giuLang, khongPhuDe, nhapThuVien (nhập kết quả vào thư viện). Mất vài phút.',
+    inputSchema: { type: 'object', properties: { khung: { type: 'string', enum: ['ca-hai', 'doc', 'ngang'] }, tieuDe: { type: 'string' }, ngonNgu: { type: 'string', enum: ['vi', 'en'] }, nhanh: { type: 'boolean' }, giuLang: { type: 'boolean' }, khongPhuDe: { type: 'boolean' }, nhapThuVien: { type: 'boolean' } }, additionalProperties: false },
   },
 ];
 
+/** Công cụ chạy lâu (dò người, tự dựng…) ⇒ chờ lâu hơn. */
+const LAU = { reframe_theo_nguoi: 600000, tu_dung: 1800000, bam_vat: 300000, bat_nhip: 180000, xoa_phong: 60000, cat_khoang_lang: 300000, cat_tu_dem: 300000 };
+
 function goiApp(ten, thamSo) {
+  const hetGio = LAU[ten] || 60000;
   return new Promise((resolve) => {
     if (!CAU) { resolve({ loi: 'Thiếu cầu nối tới app.' }); return; }
     const u = new URL('/goi', CAU);
     const body = Buffer.from(JSON.stringify({ ten, thamSo }));
-    const req = http.request(u, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': body.length, 'x-ctlt-khoa': KHOA }, timeout: 60000 }, (res) => {
+    const req = http.request(u, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': body.length, 'x-ctlt-khoa': KHOA }, timeout: hetGio }, (res) => {
       let s = '';
       res.setEncoding('utf8');
       res.on('data', (c) => { s += c; });

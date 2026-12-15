@@ -33,6 +33,10 @@ export interface ClipXuat {
   chuyenDong?: string;
   /** Độ dài tệp nguồn (để biết còn "tay cầm" cho chuyển cảnh không); null = không rõ ⇒ coi như hết. */
   thoiLuongNguon?: number | null;
+  /** Chống rung (deshake). */
+  onDinh?: boolean;
+  /** Nội suy khung (minterpolate) — slow-mo mượt. */
+  noiSuy?: boolean;
 }
 
 /** Âm thanh phụ (nhạc nền / hiệu ứng từ kho) trộn lên tiếng của bản dựng. */
@@ -58,6 +62,8 @@ export interface XuLyAmXuat {
   giamNhacKhiNoi: boolean;
   /** Độ to đích (LUFS tích hợp), null = giữ nguyên. */
   lufs: number | null;
+  /** Làm rõ tiếng nói: lọc ù dưới 80 Hz, nâng dải hiện diện ~3 kHz, nén nhẹ, cân độ to từng câu (speechnorm). */
+  lamRoGiong?: boolean;
 }
 
 export interface ThamSoXuat {
@@ -228,7 +234,12 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const raTai = (u: number) => { let o = 0; for (const p of phan) { if (u <= p.tu) break; o += (Math.min(u, p.den) - p.tu) / p.v; } return o; };
       const vua: VuaKhung = c.vua.kieu === 'cat' && c.vua.theo?.length ? { ...c.vua, theo: c.vua.theo.map((p) => ({ ...p, t: raTai(p.t - goc) })) } : c.vua;
       const vVao = nhanh(`[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
-      const hau = [`fps=${t.fps}`, 'format=yuv420p'];
+      const cham = (c.buoc ?? []).some((x) => x.v < 0.99);
+      const hau = [
+        ...(c.onDinh ? ['deshake=rx=24:ry=24:edge=mirror'] : []),
+        c.noiSuy && cham ? `minterpolate=fps=${t.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1` : `fps=${t.fps}`,
+        'format=yuv420p',
+      ];
       if (b.padT > 0.001 || b.padS > 0.001) hau.push(`tpad=start_mode=clone:start_duration=${s3(b.padT)}:stop_mode=clone:stop_duration=${s3(b.padS)}`);
       const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
       loc.push(...locVua(vVao, vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
@@ -378,6 +389,10 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (coAmRa) {
     // Tiếng clip (giọng): khử ồn băng rộng, bám ồn nền thích nghi.
     if (t.coTieng && xl.khuNhieu) { loc.push(`[ac]afftdn=nr=12:nf=-40:tn=1[acn]`); nhanAm = '[acn]'; }
+    if (t.coTieng && xl.lamRoGiong) {
+      loc.push(`${nhanAm}highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,speechnorm=e=4:r=0.0005:l=1[acr]`);
+      nhanAm = '[acr]';
+    }
     t.amPhu.forEach((m, j) => {
       const dai = s3(m.dai);
       const ms = Math.round(m.batDau * 1000);

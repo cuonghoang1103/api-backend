@@ -9,6 +9,7 @@
  *      `<Tên> [chỉnh sửa].mp4` (ghi `.part` rồi đổi tên — không bao giờ ghi đè bản gốc hay bản xuất cũ).
  * Mọi đường dẫn do main dựng từ mã mục đã kiểm; renderer không đưa đường dẫn nào.
  */
+import { laNhanXuat } from '../shared/presetXuat';
 import { spawn, type ChildProcess } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -103,6 +104,7 @@ export async function docAnhLop(goc: string, mucId: string, tep: unknown): Promi
 
 interface Phien {
   mucId: string;
+  nhan?: string;
   duAn: DuAn;
   soKhung: number;
   thuMucTam: string;
@@ -127,7 +129,7 @@ export async function xuatMo(goc: string, mucId: string, c: unknown): Promise<{ 
   if ([...phien.values()].some((p) => p.proc)) return { ok: false, loi: 'Đang có một bản xuất khác chạy — chờ xong hoặc huỷ nó trước.' };
   const id = crypto.randomUUID();
   const thuMucTam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-xuat-'));
-  phien.set(id, { mucId, duAn: chuanHoaDuAn(o.duAn), soKhung, thuMucTam, proc: null, huy: false, ra: null });
+  phien.set(id, { mucId, duAn: chuanHoaDuAn(o.duAn), soKhung, thuMucTam, proc: null, huy: false, ra: null, ...(laNhanXuat(o.nhan) ? { nhan: o.nhan } : {}) });
   return { ok: true, phien: id };
 }
 
@@ -297,6 +299,8 @@ async function chuanBiClip(goc: string, p: Phien): Promise<string | {
       ...((c.toc ?? 1) !== 1 || c.duongCong ? { buoc: buocToc(c) } : {}),
       ...(c.chuyen ? { chuyen: c.chuyen } : {}),
       ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),
+      ...(c.onDinh ? { onDinh: true } : {}),
+      ...(c.noiSuy ? { noiSuy: true } : {}),
     });
   }
   return { tepNguon, chuoi, tong, video, rong, cao, clipXuat };
@@ -423,8 +427,9 @@ export async function xuatChay(
   if (!thuMuc) return huyVoi('Không tìm thấy mục thư viện.');
   const coSan = new Set(await fsp.readdir(thuMuc));
   const base = tenGoc(video);
-  let ten = `${base} [chỉnh sửa].mp4`;
-  for (let i = 2; coSan.has(ten) || coSan.has(`${ten}.part`); i += 1) ten = `${base} [chỉnh sửa ${i}].mp4`;
+  const nhan = p.nhan ?? 'chỉnh sửa';
+  let ten = `${base} [${nhan}].mp4`;
+  for (let i = 2; coSan.has(ten) || coSan.has(`${ten}.part`); i += 1) ten = `${base} [${nhan} ${i}].mp4`;
   const ra = path.join(thuMuc, ten);
   p.ra = ra;
 
@@ -446,7 +451,7 @@ export async function xuatChay(
       const args = dungLenhXuat({
         clip: clipXuat, amPhu: amPhuXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
         maHoa, chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
-        xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null },
+        xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null, lamRoGiong: !!d.amThanh.lamRoGiong },
         ...(mauXuat ? { mau: mauXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
         ...(tangHoa.length ? { tangHoa } : {}),

@@ -2,6 +2,7 @@
  * Bảng công cụ hình: Chuyển cảnh · Bộ lọc (LUT kho) · Điều chỉnh (màu + hạt + tối viền + lớp phủ kho) · Hiệu ứng nhịp.
  * Mọi thay đổi là LỆNH (hoàn tác được, trợ lý AI gọi được). Xem trước gần đúng bằng CSS; LUT xem bằng "Khung màu thật".
  */
+import { MauNangCao } from './MauNangCao';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { batDauClip } from '../../shared/chuoi';
 import type { DuAn } from '../../shared/duAn';
@@ -11,7 +12,7 @@ import { veChuyenGLPhien } from './glChuyen';
 import { timKho } from '../../shared/kho';
 import type { ThucHien } from './TrinhDung';
 
-function Truot({ nhan, gt, min, max, buoc = 0.05, doi, hs = 100, donVi = '' }: { nhan: string; gt: number; min: number; max: number; buoc?: number; doi: (v: number) => void; hs?: number; donVi?: string }) {
+export function Truot({ nhan, gt, min, max, buoc = 0.05, doi, hs = 100, donVi = '' }: { nhan: string; gt: number; min: number; max: number; buoc?: number; doi: (v: number) => void; hs?: number; donVi?: string }) {
   return (
     <>
       <label>{nhan}</label>
@@ -197,7 +198,7 @@ const MAU_NHANH: Array<{ ten: string; m: Partial<MauToanBai> }> = [
   { ten: 'Về mặc định', m: { sang: 0, tuongPhan: 0, baoHoa: 0, nhietDo: 0, hat: 0, toiVien: 0, lopPhu: null } },
 ];
 
-export function TabDieuChinh({ duAn, thucHien, xemMauThat }: { duAn: DuAn; thucHien: ThucHien; xemMauThat: () => Promise<void> }) {
+export function TabDieuChinh({ duAn, thucHien, xemMauThat, layKhung }: { duAn: DuAn; thucHien: ThucHien; xemMauThat: () => Promise<void>; layKhung?: () => Promise<string | null> }) {
   const { kho } = useKho();
   const m = duAn.mau;
   const dat = (x: Partial<MauToanBai>, khoa?: string) => thucHien({ loai: 'datMau', thayDoi: x }, khoa ?? null);
@@ -217,6 +218,7 @@ export function TabDieuChinh({ duAn, thucHien, xemMauThat }: { duAn: DuAn; thucH
         <Truot nhan="Tối viền" gt={m.toiVien} min={0} max={1} doi={(v) => dat({ toiVien: v }, 'mau-tv')} />
       </div>
       <button className="nut nho" onClick={() => void xemMauThat()}>Xem khung màu thật</button>
+      {layKhung && <MauNangCao duAn={duAn} thucHien={thucHien} layKhung={layKhung} />}
       <h3 style={{ padding: '6px 0 0' }}>Lớp phủ (hạt phim, rò sáng, VHS…)</h3>
       {m.lopPhu && (
         <div className="thuoc-tinh" style={{ padding: 0 }}>

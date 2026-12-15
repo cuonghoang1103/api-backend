@@ -27,6 +27,7 @@ import { useKho } from './KhoLuoi';
 import { dangKyFontKho } from './fontKho';
 import { DongThoiGian } from './DongThoiGian';
 import { HopXuat } from './HopXuat';
+import type { MaPreset } from '../../shared/presetXuat';
 import { HopTuDung } from './HopTuDung';
 import { TroLyAi } from './TroLyAi';
 import { xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
@@ -424,12 +425,23 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   // Trợ lý AI: phục vụ công cụ MCP bằng ngữ cảnh mới nhất (dự án đọc thẳng từ lịch sử ⇒ thấy ngay lệnh vừa chạy).
   const { kho: khoTroLy } = useKho();
   const nguCanhTroLy = useRef<() => NguCanhTroLy | null>(() => null);
-  useEffect(() => { const f = () => { video.current?.pause(); datMoXuat(true); }; window.addEventListener('ctlt-mo-xuat', f); return () => window.removeEventListener('ctlt-mo-xuat', f); }, []);
+  const [xuatTuDong, datXuatTuDong] = useState<{ preset: MaPreset[]; n: number } | null>(null);
+  useEffect(() => {
+    const f = (e: Event) => { const d = (e as CustomEvent<{ tuXuat?: boolean; preset?: MaPreset[] } | null>).detail; video.current?.pause(); datXuatTuDong(d?.tuXuat ? { preset: d.preset ?? [], n: Date.now() } : null); datMoXuat(true); };
+    window.addEventListener('ctlt-mo-xuat', f);
+    return () => window.removeEventListener('ctlt-mo-xuat', f);
+  }, []);
   nguCanhTroLy.current = () => (lsRef.current ? { mucId, get duAn() { return lsRef.current!.hienTai; }, thucHien, cauVi, kho: khoTroLy?.muc ?? [], t, tenNguon } : null);
-  useEffect(() => window.ctlt.onTroLyGoi(async (ten, ts) => {
-    const n = nguCanhTroLy.current();
-    return n ? xuLyCongCuTroLy(ten, ts, n) : { loi: 'Dự án chưa nạp xong.' };
-  }), []);
+  useEffect(() => {
+    const goi = async (ten: string, ts: unknown) => {
+      const n = nguCanhTroLy.current();
+      return n ? xuLyCongCuTroLy(ten, ts, n) : { loi: 'Dự án chưa nạp xong.' };
+    };
+    // Móc thử (CDP): gọi công cụ trợ lý y như MCP gọi.
+    (window as unknown as Record<string, unknown>).__ctltTroLy = goi;
+    const bo = window.ctlt.onTroLyGoi(goi);
+    return () => { bo(); delete (window as unknown as Record<string, unknown>).__ctltTroLy; };
+  }, []);
 
   if (m === undefined || !ls || !duAn) return <div className="trong-rong" style={{ height: '100%' }}>Đang mở dự án…</div>;
   if (m === null || !srcXem) {
@@ -532,8 +544,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       {moTuDung && <HopTuDung mucId={mucId} tieuDe={m.tieuDe} dong={() => datMoTuDung(false)} baoToast={baoToast} />}
       {moXuat && (
         <HopXuat
+          key={xuatTuDong?.n ?? 'tay'}
           mucId={mucId} duAn={duAn} tong={tong} vw={cw} vh={ch} cauVi={cauVi} cauGoc={cauGoc} khoAnh={khoAnh}
-          dong={() => datMoXuat(false)} moPhat={moPhat} baoToast={baoToast} thucHien={thucHien}
+          dong={() => { datMoXuat(false); datXuatTuDong(null); }} moPhat={moPhat} baoToast={baoToast} thucHien={thucHien} tuDong={xuatTuDong}
         />
       )}
     </div>

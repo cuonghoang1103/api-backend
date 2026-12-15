@@ -40,7 +40,7 @@ export type Lenh =
   | { loai: 'tachXoa'; t: number; phia: 'truoc' | 'sau' }
   | { loai: 'catTai'; t: number }
   | { loai: 'xoaClip'; id: string }
-  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac'; toc?: number; duongCong?: DuongCong; chuyen?: ChuyenCanh | null; chuyenDong?: ChuyenDong | null; xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh' | null; theo?: Array<[number, number, number]> | null }
+  | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac'; toc?: number; duongCong?: DuongCong; chuyen?: ChuyenCanh | null; chuyenDong?: ChuyenDong | null; xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh' | null; theo?: Array<[number, number, number]> | null; onDinh?: boolean; noiSuy?: boolean }
   | { loai: 'chuyenCanhTatCa'; kieu: string | null; dai?: number }
   | { loai: 'datMau'; thayDoi: Partial<MauToanBai> }
   | { loai: 'datHieuUngNhip'; thayDoi: Partial<HieuUngNhip> }
@@ -67,7 +67,7 @@ export type Lenh =
   | { loai: 'suaVideoPhu'; id: string; thayDoi: Partial<Omit<VideoPhu, 'id'>> }
   | { loai: 'xoaVideoPhu'; id: string }
   // Âm thanh, phụ đề, khung, xuất
-  | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean }
+  | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean; lamRoGiong?: boolean }
   | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
   | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number }
@@ -92,9 +92,9 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   tachXoa: 'Tách tại t rồi xoá phần trước hoặc phần sau.',
   catTai: 'Tách clip ở giây dựng t thành hai clip (phím S / ⌘B).',
   xoaClip: 'Xoá một clip khỏi rãnh video chính theo id; phần sau dồn lên.',
-  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước), toc 0,1–8 (tốc độ), duongCong deu | tang | giam | montage | hero | bullet | nhay-vao | nhay-ra (speed ramp), chuyen {kieu, dai} = chuyển cảnh VÀO clip (kieu: whip-trai, whip-phai, zoom, blur, spin, glitch, flash, den, mo hoặc xfade:<tên xfade ffmpeg>; null = cắt thẳng), chuyenDong zoom-vao | zoom-ra | lia-trai | lia-phai | lia-len | lia-xuong (Ken Burns; null = tắt), xoaPhong mo | den | trang | xanh (xoá phông sau người, null = tắt), theo [[giây nguồn, cx, cy]…] vệt reframe (thường do công cụ "Tự reframe theo người" đặt; null = bỏ). Đổi tốc độ làm clip dài/ngắn lại, phần sau dồn theo.',
+  suaClip: 'Sửa clip theo id: a/b = khúc dùng trong nguồn (giây nguồn, kéo mép — phần sau dồn theo), amLuong 0..2, tat, amNguon goc | giong | nhac (cần tách giọng/nhạc trước), toc 0,1–8 (tốc độ), duongCong deu | tang | giam | montage | hero | bullet | nhay-vao | nhay-ra (speed ramp), chuyen {kieu, dai} = chuyển cảnh VÀO clip (kieu: whip-trai, whip-phai, zoom, blur, spin, glitch, flash, den, mo hoặc xfade:<tên xfade ffmpeg>; null = cắt thẳng), chuyenDong zoom-vao | zoom-ra | lia-trai | lia-phai | lia-len | lia-xuong (Ken Burns; null = tắt), xoaPhong mo | den | trang | xanh (xoá phông sau người, null = tắt), theo [[giây nguồn, cx, cy]…] vệt reframe (thường do công cụ "Tự reframe theo người" đặt; null = bỏ), onDinh true = chống rung (deshake) khi xuất, noiSuy true = slow-mo mượt (nội suy khung, dùng khi toc < 1). Đổi tốc độ làm clip dài/ngắn lại, phần sau dồn theo.',
   chuyenCanhTatCa: 'Đặt cùng một chuyển cảnh cho MỌI chỗ nối giữa các clip (kieu null = bỏ hết), dai giây (mặc định 0,5).',
-  datMau: 'Màu toàn bài: lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, sang/tuongPhan/baoHoa/nhietDo −1..1, hat (hạt phim) 0..1, toiVien 0..1, lopPhu {tep, ten, cheDo normal|screen|overlay|softlight|multiply|addition|lighten|darken, doMo} hoặc null.',
+  datMau: 'Màu toàn bài: lut (đường dẫn .cube trong kho, null = bỏ), lutTen, lutManh 0..1, sang/tuongPhan/baoHoa/nhietDo −1..1, hat (hạt phim) 0..1, toiVien 0..1, lopPhu {tep, ten, cheDo normal|screen|overlay|softlight|multiply|addition|lighten|darken, doMo} hoặc null; banhXe {toi, trung, sang: [r,g,b] −1..1} (bánh xe màu: vd vùng tối ngả lam [−0.2,0,0.3], vùng sáng ấm [0.2,0.05,−0.2]); duongCong [[vào, ra]…] 0..1 (curves kênh tổng, vd chữ S [[0,0],[0.25,0.18],[0.75,0.84],[1,1]]); hsl {do|vang|xanh-la|lam|xanh-duong|tim: {sac −180..180, bao −1..1, sang −1..1}}; lamMin 0..1 (làm mịn da).',
   datHieuUngNhip: 'Hiệu ứng trên mốc nhịp: theo beat | downbeat; punch (zoom giật), rung, chop (chớp sáng), rgb (tách màu) — mỗi cái 0..1, 0 = tắt. Cần có mốc nhịp (Bắt nhịp nhạc nền trước).',
   doiThuTuClip: 'Chuyển clip tới vị trí viTri (0 = đầu chuỗi) trên rãnh video chính.',
   chenDoan: 'Đặt khúc [a, b] (giây nguồn) của nguồn (\'\' = video chính, hoặc mã mục thư viện khác) vào timeline tại giây dựng t (mặc định cuối): cheDo chen (dồn phần sau) | ghiDe (thay đúng đoạn đó).',
@@ -115,7 +115,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   themVideoPhu: 'Chèn VIDEO PHỦ (B-roll / PiP / phông xanh) lên trên rãnh chính: khúc [a, b] (giây nguồn) của nguon (\'\' = video chính, hoặc mã mục thư viện) từ giây dựng batDau. vua phu (phủ kín khung — B-roll, mặc định) | khung (khung nhỏ giữ tỉ lệ — PiP; rong 0..1, x/y tâm 0..1, bo góc px). Tiếng mặc định tắt (amLuong 0..2) nên giọng rãnh chính vẫn nghe. khoaMau {mau #rrggbb, nguong 0..1, mem 0..1} = tách phông xanh.',
   suaVideoPhu: 'Sửa video phủ theo id: a, b, batDau, vua, x, y, rong, bo, amLuong, khoaMau (null = bỏ), an, ten.',
   xoaVideoPhu: 'Xoá video phủ theo id.',
-  datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok).',
+  datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok), lamRoGiong = làm rõ tiếng nói (lọc ù, nâng dải giọng, nén, cân độ to câu).',
   catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
@@ -366,7 +366,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
         const chuoi2 = x.chuoi.map((y) => (y.id === c.id ? (moi as unknown as typeof c2) : y));
         x = dieuChinhDai({ ...x, chuoi: chuoi2 }, T0 + cu, moiDai - cu);
       }
-      if (lenh.chuyen !== undefined || lenh.chuyenDong !== undefined || lenh.xoaPhong !== undefined || lenh.theo !== undefined) {
+      if (lenh.chuyen !== undefined || lenh.chuyenDong !== undefined || lenh.xoaPhong !== undefined || lenh.theo !== undefined || lenh.onDinh !== undefined || lenh.noiSuy !== undefined) {
         x = {
           ...x,
           chuoi: x.chuoi.map((y) => {
@@ -376,6 +376,8 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
             if (lenh.chuyenDong !== undefined) { if (lenh.chuyenDong) z.chuyenDong = lenh.chuyenDong; else delete z.chuyenDong; }
             if (lenh.xoaPhong !== undefined) { if (lenh.xoaPhong) z.xoaPhong = lenh.xoaPhong; else delete z.xoaPhong; }
             if (lenh.theo !== undefined) { if (lenh.theo) z.theo = lenh.theo; else delete z.theo; }
+            if (lenh.onDinh !== undefined) { if (lenh.onDinh) z.onDinh = true; else delete z.onDinh; }
+            if (lenh.noiSuy !== undefined) { if (lenh.noiSuy) z.noiSuy = true; else delete z.noiSuy; }
             return z as unknown as typeof y;
           }),
         };
@@ -517,7 +519,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       if (!Number.isFinite(thoiLuong)) return { duAn: d, loi: 'Chưa biết độ dài video chính.' };
       return { duAn: { ...d, chuoi: [{ id: 'c1', nguon: '', a: 0, b: thoiLuong, amLuong: 1, tat: false }] } };
     case 'datAmThanh':
-      return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, ...pick(L, ['ranh', 'amLuong', 'khuNhieu', 'giamNhacKhiNoi', 'chuanHoa']) } }) };
+      return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, ...pick(L, ['ranh', 'amLuong', 'khuNhieu', 'giamNhacKhiNoi', 'chuanHoa', 'lamRoGiong']) } }) };
     case 'catKhoangLang': {
       const dem = so(lenh.dem) ? Math.max(0, Math.min(1, lenh.dem)) : 0.15;
       const ds = (Array.isArray(lenh.khoang) ? lenh.khoang : []).filter((k) => k && typeof k.nguon === 'string' && so(k.a) && so(k.b) && k.b - k.a > 2 * dem + 0.1);

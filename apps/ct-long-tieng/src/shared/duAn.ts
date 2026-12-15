@@ -15,7 +15,7 @@
 
 import { laDuongKho } from './kho';
 import { khoangDong, type ChuDong, type Em, type HoatHinh, type KhoaHinh, type KieuVao } from './hoatHinh';
-import { MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type HieuUngNhip, type MauToanBai } from './hieuUng';
+import { DAI_MAU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type DaiMau, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
@@ -253,6 +253,10 @@ export interface Clip {
   xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh';
   /** Reframe theo người: vệt tâm [giây nguồn, cx, cy] (chuẩn 0..1 của khung nguồn) — vùng cắt chạy theo. */
   theo?: Array<[number, number, number]>;
+  /** Chống rung (deshake) khi xuất. */
+  onDinh?: boolean;
+  /** Slow-mo mượt: nội suy khung (minterpolate) khi clip chậm hơn 1×. */
+  noiSuy?: boolean;
 }
 
 /** Chuyển cảnh: `xfade:<tên>` (bộ lọc xfade của ffmpeg) hoặc kiểu dựng sẵn whip/zoom/spin/glitch…; dài 0,1–2 s. */
@@ -292,7 +296,7 @@ export interface DuAn {
   /** Mốc đặt ở màn xem nguồn (giây nguồn của video chính). */
   mocNguon: number[];
   /** khuNhieu = khử ồn tiếng clip; giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói; chuanHoa = cả bản về −14 LUFS. */
-  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean };
+  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean; lamRoGiong?: boolean };
   lop: Lop[];
   amPhu: AmPhu[];
   videoPhu: VideoPhu[];
@@ -490,7 +494,35 @@ export function chuanHoaMau(v: unknown): MauToanBai {
     sang: so(o.sang, 0, -1, 1), tuongPhan: so(o.tuongPhan, 0, -1, 1), baoHoa: so(o.baoHoa, 0, -1, 1), nhietDo: so(o.nhietDo, 0, -1, 1),
     hat: so(o.hat, 0, 0, 1), toiVien: so(o.toiVien, 0, 0, 1),
     lopPhu: lp && laDuongKho(lp.tep) ? { tep: lp.tep as string, ten: chu(lp.ten, '', 80), cheDo: mot(lp.cheDo, CHE_DO, 'overlay'), doMo: so(lp.doMo, 0.5, 0, 1) } : null,
+    ...chuanHoaMauNangCao(o),
   };
+}
+
+/** Phần màu nâng cao (bánh xe, curves, HSL, làm mịn da) — chỉ ghi khi khác mặc định. */
+function chuanHoaMauNangCao(o: Record<string, unknown>): Partial<MauToanBai> {
+  const ra: Partial<MauToanBai> = {};
+  const ba = (v: unknown): [number, number, number] => (Array.isArray(v) ? [so(v[0], 0, -1, 1), so(v[1], 0, -1, 1), so(v[2], 0, -1, 1)] : [0, 0, 0]);
+  const bx = typeof o.banhXe === 'object' && o.banhXe ? o.banhXe as Record<string, unknown> : null;
+  if (bx) { const x = { toi: ba(bx.toi), trung: ba(bx.trung), sang: ba(bx.sang) }; if ([...x.toi, ...x.trung, ...x.sang].some((y) => y)) ra.banhXe = x; }
+  if (Array.isArray(o.duongCong)) {
+    const d = o.duongCong.filter((p): p is [number, number] => Array.isArray(p) && typeof p[0] === 'number' && typeof p[1] === 'number').slice(0, 12)
+      .map(([a, b]) => [so(a, 0, 0, 1), so(b, 0, 0, 1)] as [number, number]).sort((p, q) => p[0] - q[0])
+      .filter((p, i, ds) => i === 0 || p[0] - ds[i - 1][0] > 1e-3);
+    if (d.length >= 2 && !d.every(([a, b]) => Math.abs(a - b) < 1e-3)) ra.duongCong = d;
+  }
+  if (typeof o.hsl === 'object' && o.hsl) {
+    const h: NonNullable<MauToanBai['hsl']> = {};
+    for (const k of Object.keys(DAI_MAU) as DaiMau[]) {
+      const v = (o.hsl as Record<string, unknown>)[k] as Record<string, unknown> | undefined;
+      if (!v || typeof v !== 'object') continue;
+      const x = { sac: so(v.sac, 0, -180, 180), bao: so(v.bao, 0, -1, 1), sang: so(v.sang, 0, -1, 1) };
+      if (x.sac || x.bao || x.sang) h[k] = x;
+    }
+    if (Object.keys(h).length) ra.hsl = h;
+  }
+  const lm = so(o.lamMin, 0, 0, 1);
+  if (lm > 0) ra.lamMin = lm;
+  return ra;
 }
 
 export function chuanHoaNhip(v: unknown): HieuUngNhip {
@@ -532,6 +564,8 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(chuanHoaChuyen(o.chuyen) ? { chuyen: chuanHoaChuyen(o.chuyen)! } : {}),
     ...(typeof o.chuyenDong === 'string' && (CHUYEN_DONG as string[]).includes(o.chuyenDong) ? { chuyenDong: o.chuyenDong as ChuyenDong } : {}),
     ...(['mo', 'den', 'trang', 'xanh'].includes(o.xoaPhong as string) ? { xoaPhong: o.xoaPhong as 'mo' } : {}),
+    ...(o.onDinh === true ? { onDinh: true } : {}),
+    ...(o.noiSuy === true ? { noiSuy: true } : {}),
     ...(chuanHoaTheo(o.theo) ? { theo: chuanHoaTheo(o.theo) } : {}),
   };
 }
@@ -612,6 +646,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
     amThanh: {
       ranh: mot(am.ranh, ['vi', 'viGoc', 'tat'] as const, 'vi'), amLuong: so(am.amLuong, 1, 0, 2),
       khuNhieu: bool(am.khuNhieu, false), giamNhacKhiNoi: bool(am.giamNhacKhiNoi, true), chuanHoa: bool(am.chuanHoa, false),
+      ...(am.lamRoGiong === true ? { lamRoGiong: true } : {}),
     },
     lop,
     amPhu: (() => {

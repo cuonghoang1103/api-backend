@@ -187,6 +187,8 @@ export interface CauHinhXuat {
   duAn: DuAn;
   /** Số khung ảnh phủ sẽ gửi (k0000.png …). */
   soKhung: number;
+  /** Nhãn preset gắn vào tên tệp (`… [TikTok 9x16].mp4`); thiếu = `[chỉnh sửa]`. */
+  nhan?: string;
 }
 
 export interface TienDoXuat {

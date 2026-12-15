@@ -252,6 +252,14 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
             <option value="">Không</option>
             {CHUYEN_DONG.map((k) => <option key={k} value={k}>{TEN_CHUYEN_DONG[k]}</option>)}
           </select>
+          <label>Chống rung</label>
+          <div className="hang"><CongTac bat={!!clip.onDinh} doi={(b) => thucHien({ loai: 'suaClip', id: clip.id, onDinh: b })} nhan="Chống rung khi xuất" /></div>
+          {(clip.toc ?? 1) < 1 || clip.duongCong ? (
+            <>
+              <label>Slow-mo mượt</label>
+              <div className="hang"><CongTac bat={!!clip.noiSuy} doi={(b) => thucHien({ loai: 'suaClip', id: clip.id, noiSuy: b })} nhan="Nội suy khung khi chậm" /><span className="goi-y">nội suy khung, xuất lâu hơn</span></div>
+            </>
+          ) : null}
           <label>Reframe</label>
           <NutReframe clip={clip} duAn={duAn} nguon={banCua(clip.nguon)} thucHien={thucHien} />
           <label>Xoá phông</label>

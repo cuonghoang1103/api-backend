@@ -2390,6 +2390,13 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** chỉ lời gọi qua MCP thật (móc thử CDP gọi thẳng renderer nên không lộ); công cụ vẫn chạy xong nhưng mô hình tưởng hỏng và làm lại.
 - **Bài học:** thời hạn nằm ở nhiều tầng thì phải truyền từ một nguồn; thử công cụ chạy lâu bằng đường MCP thật chứ không chỉ móc thử.
 
+### 15/12/2026 — cuong10: dựng VM không dừng khi tải lên lệch sha ⇒ train trên dữ liệu hỏng, mất ~2 giờ A100
+- **Triệu chứng:** trên VM `tr3` (A100, thuê 06:27), lượt train p2 chết hai lần trước bước 1. Lần một (07:13) lỗi "✗ prepare" vì 2 tệp flac EL "lost sync". Lần hai (08:00) lỗi `PytorchStreamReader failed reading zip archive`. `~/cuong10/ck/` vẫn rỗng tới 08:17.
+- **Nguyên nhân:** `~/cuong10/dung-vm.sh` tải lên song song 4 tệp. Hàm `len` báo **LEN-HONG** cho `cuong8_giong.pt` (cụt đúng 64 MiB) và `el.tar` (một mảnh tải hỏng), nhưng script vẫn giải nén và in GIAI-NEN-OK. `tu-dong-tr3.sh` chỉ kiểm chuỗi đó rồi chạy train luôn. el.tar cụt ⇒ tar bỏ qua một đoạn ⇒ thiếu ~480 dòng EL và có tệp hỏng.
+- **Cách sửa:** `dung-vm.sh` mới — mỗi tệp `len` (so sha256 với bản gốc ở máy nhà) thử tối đa 3 lần; vẫn lệch ⇒ **DUNG-VM-HONG**, dừng, không giải nén. Sau khi giải nén thì so sha cuong8 với bản gốc và quét đọc toàn bộ flac EL. `tu-dong.sh` chỉ chạy train khi có **DUNG-VM-OK**. Riêng tr3 đã tải lại tuần tự bằng `sua-tr3.sh`.
+- **Ảnh hưởng:** ~2 giờ A100 (~19 CU) trôi qua không ra checkpoint nào; bản nghe thử lượt đầu trễ thêm ~2 giờ.
+- **Bài học:** công cụ đã báo lỗi thì script gọi nó phải DỪNG — đừng in "OK" ở bước sau mà bỏ qua mã lỗi ở bước trước. Không bao giờ train trên dữ liệu chưa kiểm sha/đọc thử.
+
 ### 15/12/2026 — CT Lồng Tiếng: trích khung xem trước ném ENOENT qua IPC ở giây vượt cuối tệp
 - **Triệu chứng:** "Gói đăng bài" (Tạo nhanh) treo mãi ở "Đang dò khung có mặt người…"; log main: `Error occurred in handler for 'ctlt:khung-mau': ENOENT … ctlt-mau-*.jpg`.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/main/trinhDung.ts › khungMauThat` đọc tệp ảnh ngay khi ffmpeg trả mã 0 — nhưng ffmpeg trả 0 mà KHÔNG ghi ảnh khi giây tua vượt cuối tệp ⇒ `readFile` ném, promise IPC bị reject. Mốc bù của `goiDangBai.ts › chonKhungDep` lại tính `tong·k/(n+1)` với k tới n+2 ⇒ vượt độ dài video ngắn (6,85 s trên clip 5,48 s).

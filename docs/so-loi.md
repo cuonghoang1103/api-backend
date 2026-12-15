@@ -2959,3 +2959,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** mảnh kết bằng `, ; :` (khe < 1,5 s) luôn tính là chưa hết ý ở mọi chế độ ⇒ mảnh sau "cần câu trước" (phạt −0,6 nếu đứng một mình). Commit 30860d858; test `timDoan.test.ts` (fixture chỉ mục thật `ghi-chep.json`).
 - **Ảnh hưởng:** chỉ L5 (vừa thêm, chưa phát hành); tìm theo chủ đề cũng kéo câu sau khi câu khớp kết bằng dấu phẩy.
 - **Bài học:** lời Whisper khác phụ đề dịch — không tin dấu chấm câu, nhưng dấu PHẨY vẫn là tín hiệu "chưa hết ý" đáng tin; thử trên lời chép thật chứ không chỉ trên .srt sạch.
+
+### 16/12/2026 — CT Lồng Tiếng (0.4.0): lịch sử chat Trợ lý hiện tên lệnh thô ("tu_kiem", "tim_doan") cho công cụ mới
+- **Triệu chứng:** điều phối xem ảnh 1180-03 thấy dòng bước "cat_khoang_lang"; soát thêm thì mọi công cụ thêm sau 0.3.1 (`hieu_video`, `thao_tac`, `tu_kiem`, `tim_doan`) đều hiện tên thô trong lịch sử chat (khối "Đang làm" thì đúng vì đọc CAU_BUOC).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/TroLyAi.tsx › moTaBuoc` lấy nhãn từ bảng cũ `TEN_CONG_CU`, thiếu tên thì rơi về tên lệnh thô (`?? ngan`); bảng mới CAU_BUOC (có test phủ) không được dùng ở đây. (Riêng ảnh 1180-03 là chat bơm giả, nhưng lỗi có thật với 4 công cụ mới.)
+- **Cách sửa:** `troLyBuoc.ts › nhanBuoc(ten, bangCu)` = bảng cũ nếu có, không thì `cauDaXong(cauBuoc(ten).chu)` ("Đang tự kiểm bản dựng" ⇒ "Tự kiểm bản dựng"); `moTaBuoc` gọi nó; 2 test.
+- **Ảnh hưởng:** gói 0.4.0 (dựng trước bản sửa) — dòng lịch sử của công cụ mới hiện tên thô; không mất dữ liệu, không đổi hành vi. Bản sau có sửa.
+- **Bài học:** khi đã có bảng "nguồn sự thật" có test phủ, mọi chỗ hiện tên phải đọc từ nó — một bảng cũ song song sẽ âm thầm thiếu dòng mỗi khi thêm công cụ.

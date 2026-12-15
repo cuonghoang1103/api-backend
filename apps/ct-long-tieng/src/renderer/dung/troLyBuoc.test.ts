@@ -5,7 +5,7 @@ import { duAnMoi, type DuAn } from '../../shared/duAn';
 import { ghiLichSu, hoanTac, lamLai, lichSuMoi, TIEN_TO_LUOT, type LichSu } from '../../shared/lenh';
 import {
   CAU_BUOC, CHIP_CO_DINH, buocCongThuc, cauBuoc, cauDaXong, chipTheoNguCanh, chuTienDo, ketThucLuot, kiemHoanTacLuot, loiBuocLuot,
-  luotMoi, nguCanhChip, tenGon, themBuocLuot, tienDoLuot, vungThayDoi, xongBuocLuot,
+  luotMoi, nguCanhChip, nhanBuoc, tenGon, themBuocLuot, tienDoLuot, vungThayDoi, xongBuocLuot,
 } from './troLyBuoc';
 
 const MCP = path.resolve(__dirname, '../../../resources/mcp');
@@ -222,3 +222,15 @@ describe('chip theo ngữ cảnh', () => {
     expect(nguCanhChip({ ...d, phuDe: { ...d.phuDe, bat: true }, amPhu: [{ kieu: 'nhac' } as DuAn['amPhu'][number]] })).toEqual({ rong: false, coPhuDe: true, coNhac: true });
   });
 });
+
+describe('nhanBuoc (lịch sử chat không hiện tên lệnh thô)', () => {
+  it('ưu tiên bảng tên cũ, rồi tới CAU_BUOC dạng đã xong', () => {
+    expect(nhanBuoc('cat_khoang_lang', { cat_khoang_lang: 'Cắt khoảng lặng' })).toBe('Cắt khoảng lặng');
+    expect(nhanBuoc('mcp__ctlt__tu_kiem')).toBe('Tự kiểm bản dựng');
+    for (const t of ['hieu_video', 'tim_doan', 'tu_kiem', 'thao_tac']) expect(nhanBuoc(t)).not.toMatch(/_/);
+  });
+  it('tên lạ vẫn không vỡ (tên gọn, không có dấu gạch dưới)', () => {
+    expect(nhanBuoc('mcp__ctlt__cong_cu_moi_toanh')).toBe('Cong cu moi toanh');
+  });
+});
+

@@ -17,7 +17,7 @@ import { promptDayDu } from '../../shared/congThuc';
 import { goiCongCu } from './troLyCongCu';
 import type { DuAn } from '../../shared/duAn';
 import {
-  buocCongThuc, cauDaXong, chipTheoNguCanh, ketThucLuot, kiemHoanTacLuot, loiBuocLuot, luotMoi, nguCanhChip, themBuocLuot, vungThayDoi,
+  buocCongThuc, cauDaXong, chipTheoNguCanh, nhanBuoc, ketThucLuot, kiemHoanTacLuot, loiBuocLuot, luotMoi, nguCanhChip, themBuocLuot, vungThayDoi,
   xongBuocLuot, type ChipGoiY, type LichSuDoc, type LuotTroLy, type VungSua,
 } from './troLyBuoc';
 
@@ -84,7 +84,7 @@ const GOI_Y = [
 
 function moTaBuoc(ten: string, input: unknown): { chu: string; chiTiet?: string } {
   const ngan = ten.replace(/^mcp__ctlt__/, '');
-  const nhan = TEN_CONG_CU[ngan] ?? ngan;
+  const nhan = nhanBuoc(ngan, TEN_CONG_CU);
   if (ngan === 'thuc_hien_lenh') {
     const l = (input as { lenh?: unknown })?.lenh;
     const ds = (Array.isArray(l) ? l : [l]).map((x) => (x as { loai?: string })?.loai).filter(Boolean);

@@ -75,6 +75,15 @@ export function cauDaXong(chu: string): string {
   return r ? r[0].toUpperCase() + r.slice(1) : chu;
 }
 
+/**
+ * Nhãn ngắn của một bước trong lịch sử chat: bảng tên cũ (0.3.x) nếu có, không thì câu tiếng Việt của CAU_BUOC ở dạng
+ * đã xong ("Đang tự kiểm bản dựng" ⇒ "Tự kiểm bản dựng") — không bao giờ hiện tên lệnh thô kiểu "tu_kiem".
+ */
+export function nhanBuoc(ten: string, bangCu: Record<string, string> = {}): string {
+  const ngan = ten.replace(/^mcp__ctlt__/, '');
+  return bangCu[ngan] ?? cauDaXong(cauBuoc(ngan).chu);
+}
+
 /** Câu một bước công cụ (có thể kèm chi tiết JSON cho người muốn xem kỹ). */
 export function cauBuoc(ten: string, input?: unknown): { chu: string; chiTiet?: string } {
   const ngan = ten.replace(/^mcp__ctlt__/, '');

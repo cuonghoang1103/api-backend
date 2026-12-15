@@ -41,10 +41,13 @@ export interface DoBanXuat {
   dung: Doan[];
 }
 
-export type LoaiLoiSoat = 'do-lon' | 'dinh-vo' | 'lech-phu-de' | 'vung-an-toan' | 'chong-chu' | 'khung-den' | 'dung-hinh' | 'chinh-ta' | 'im-lang' | 'nhac-che';
+export type LoaiLoiSoat = 'do-lon' | 'dinh-vo' | 'lech-phu-de' | 'vung-an-toan' | 'chong-chu' | 'khung-den' | 'dung-hinh' | 'chinh-ta' | 'im-lang' | 'nhac-che'
+  /** L3 tự kiểm (`shared/tuKiem.ts`): chữ / phụ đề che mặt hoặc vùng nổi bật · chỗ cắt rơi giữa một từ · khung đơn sắc. */
+  | 'che-mat' | 'cat-giua-tu' | 'khung-trong';
 export const TEN_LOAI_SOAT: Record<LoaiLoiSoat, string> = {
   'do-lon': 'Độ lớn tổng', 'dinh-vo': 'Đỉnh tiếng bị vỡ', 'lech-phu-de': 'Phụ đề lệch tiếng', 'vung-an-toan': 'Tràn vùng an toàn', 'chong-chu': 'Chữ chồng chữ',
   'khung-den': 'Khung đen', 'dung-hinh': 'Đứng hình', 'chinh-ta': 'Chính tả', 'im-lang': 'Im lặng quá lâu', 'nhac-che': 'Nhạc che tiếng nói',
+  'che-mat': 'Chữ che mặt', 'cat-giua-tu': 'Cắt giữa từ', 'khung-trong': 'Khung trống',
 };
 
 /** Một thao tác sửa (giây DỰNG). `cat-lang` luôn áp CUỐI cùng (cắt làm dời mọi mốc phía sau). */
@@ -59,7 +62,11 @@ export type SuaSoat =
   | { kieu: 'ne-chong' }
   | { kieu: 'doi-thoi-gian-lop'; id: string; batDau: number; ketThuc: number }
   | { kieu: 'sua-chu-lop'; id: string; noiDung: string }
-  | { kieu: 'sua-phu-de'; t: number; chu: string };
+  | { kieu: 'sua-phu-de'; t: number; chu: string }
+  /** L3: xén / nới đầu–cuối clip (giây NGUỒN) cho khỏi cắt giữa từ. */
+  | { kieu: 'doi-clip'; id: string; a?: number; b?: number }
+  /** L3: đổi chỗ phụ đề đốt (trên / dưới) cho khỏi che mặt. */
+  | { kieu: 'phu-de-vi-tri'; viTri: 'tren' | 'duoi' };
 
 export interface LoiSoat {
   ma: string;
@@ -523,6 +530,8 @@ export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): { lenh: Lenh[]; phuDe: Arr
   const cat: Doan[] = [];
   const lop = new Map<string, Record<string, unknown>>();
   let pdAnToan = false;
+  let pdViTri: 'tren' | 'duoi' | null = null;
+  const clip = new Map<string, { a?: number; b?: number }>();
   let neChong = false;
   let soLoi = 0;
   for (const l of loi) {
@@ -545,6 +554,8 @@ export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): { lenh: Lenh[]; phuDe: Arr
           break;
         }
         case 'sua-phu-de': phuDe.push({ t: s.t, chu: s.chu }); break;
+        case 'phu-de-vi-tri': pdViTri = s.viTri; break;
+        case 'doi-clip': clip.set(s.id, { ...clip.get(s.id), ...(s.a !== undefined ? { a: s.a } : {}), ...(s.b !== undefined ? { b: s.b } : {}) }); break;
       }
     }
   }
@@ -552,8 +563,10 @@ export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): { lenh: Lenh[]; phuDe: Arr
   if ((haNhac.size || am.giamNhacKhiNoi) && !d.amThanh.chuanHoa) am.chuanHoa = true;
   if (am.chuanHoa !== undefined || am.giamNhacKhiNoi !== undefined) lenh.push({ loai: 'datAmThanh', ...am });
   for (const [id, amLuong] of haNhac) lenh.push({ loai: 'suaAmPhu', id, thayDoi: { amLuong } });
-  if (pdAnToan) lenh.push({ loai: 'datPhuDe', thayDoi: { vungAnToan: true } });
+  if (pdAnToan || pdViTri) lenh.push({ loai: 'datPhuDe', thayDoi: { ...(pdAnToan ? { vungAnToan: true } : {}), ...(pdViTri ? { viTri: pdViTri } : {}) } });
   for (const [id, thayDoi] of lop) lenh.push({ loai: 'suaLop', id, thayDoi } as Lenh);
+  // Xén / nới clip (giây nguồn) — trước cắt lặng: khoảng cắt tính theo giây nguồn nên không lệch.
+  for (const [id, x] of clip) if (d.chuoi.some((c) => c.id === id)) lenh.push({ loai: 'suaClip', id, ...x });
   // Né chồng SAU các lệnh dời lớp (nó xếp theo chỗ đã dời).
   if (neChong) lenh.push({ loai: 'datKhung', danLai: true });
   if (cat.length) {

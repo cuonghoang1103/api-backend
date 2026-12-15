@@ -6,6 +6,14 @@
  * không nói ma trận, swscale tự chọn — YUV→RGB theo thẻ của khung (709 nếu nguồn có thẻ, **601** nếu không), còn
  * RGB→YUV LUÔN 601 — và bản ra mất thẻ. `overlay=format=auto` (lớp phủ PNG, có ở MỌI bản xuất) kéo cả khung sang
  * rgba rồi về yuv420p như thế ⇒ bản xuất lệch ΔE00 trung bình 1,6, p95 5,4 (vạch màu 4,6) so với xem trước.
+ *
+ * HIỂN THỊ (điều phối chốt 15/12/2026): KHÔNG ép khung xem sang sRGB. Đích đúng = xem trước trông như chính bản xuất mở
+ * lại trong app / QuickTime. macOS hiện video 709 "sáng lên" so với cùng giá trị RGB vẽ kiểu sRGB (xám 100 ⇒ ~112; thẻ 108
+ * ô: ảnh màn hình vs giá trị giải mã ΔE00 2,4–2,9) — và bản xuất phát lại cũng sáng lên y hệt (đo: ΔE 0), nên ép sRGB
+ * chỉ làm khung xem LỆCH khỏi cái người xem thấy ở trình phát. Đo "khớp bản xuất" bằng GIÁ TRỊ điểm ảnh (canvas
+ * getImageData vs bản xuất giải mã 709 tv); ảnh chụp màn hình chỉ để tham khảo.
+ * Ngoại lệ đã biết: lớp WebGL (màu toàn bài nướng — shared/nuongMau.ts, look K1, lớp màu J6) vẽ ra canvas ⇒ không được
+ * nâng sáng như thẻ <video>: trên màn hình tối hơn bản xuất phát lại ~3–5/255 (ΔE00 1,8–2,5), giá trị điểm ảnh vẫn khớp.
  */
 
 /** Thẻ BT.709 dải giới hạn gắn lên khung — swscale 6.0 đổi YUV⇄RGB theo thẻ của khung cho CẢ hai chiều. */

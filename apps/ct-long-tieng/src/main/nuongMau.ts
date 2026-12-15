@@ -5,7 +5,7 @@
 import { spawn } from 'node:child_process';
 import type { MauToanBai } from '../shared/hieuUng';
 import { anhLuoi, khoaNuong, lenhNuong, lutTuAnh, mauNuongDuoc, N_NUONG } from '../shared/nuongMau';
-import { tepFfmpeg } from './doAm';
+import { layFfmpeg } from './doVideo';
 import { tepTrongKho } from './khoStudio';
 
 export interface KetQuaNuong { ok: boolean; loi?: string; khoa?: string; n?: number; du?: Float32Array | null; ms?: number }
@@ -14,9 +14,9 @@ const dem = new Map<string, Float32Array>();
 const dang = new Map<string, Promise<KetQuaNuong>>();
 let luoi: Buffer | null = null;
 
-function chay(args: string[], vao: Buffer): Promise<Buffer> {
+function chay(ff: string, args: string[], vao: Buffer): Promise<Buffer> {
   return new Promise((res, rej) => {
-    const p = spawn(tepFfmpeg(), args, { stdio: ['pipe', 'pipe', 'pipe'] });
+    const p = spawn(ff, args, { stdio: ['pipe', 'pipe', 'pipe'] });
     const ra: Buffer[] = [];
     let loi = '';
     p.stdout.on('data', (b: Buffer) => ra.push(b));
@@ -42,9 +42,11 @@ export function nuongMau(m: MauToanBai): Promise<KetQuaNuong> {
     try {
       const lut = c.lut ? await tepTrongKho(c.lut) : null;
       if (c.lut && !lut) return { ok: false, loi: `Không tìm thấy bộ màu "${c.lutTen || c.lut}" trong kho.` };
+      const ff = await layFfmpeg(); // bản gói: ffmpeg nằm ở app.asar.unpacked (require('ffmpeg-static') trỏ vào app.asar ⇒ ENOTDIR)
+      if (!ff) return { ok: false, loi: 'Không tìm thấy ffmpeg.' };
       const { args, W, H } = lenhNuong(c, lut);
       luoi ??= anhLuoi();
-      const ra = await chay(args, luoi);
+      const ra = await chay(ff, args, luoi);
       if (ra.length !== W * H * 3) return { ok: false, loi: `Ảnh nướng sai cỡ (${ra.length}).` };
       const du = lutTuAnh(ra);
       dem.set(khoa, du);

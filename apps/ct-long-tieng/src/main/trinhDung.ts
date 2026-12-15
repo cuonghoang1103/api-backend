@@ -29,6 +29,7 @@ import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, daiDung } from '../shared/toc';
 import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, laMauMacDinh, locMau } from '../shared/hieuUng';
+import { locLook, lookCoTacDung, type Look } from '../shared/look';
 import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/ipc';
 import { boTriClip, docTienDo, dungLenhXuat, locVua, thuTuMaHoa, vietDsPhu } from '../shared/lenhXuat';
 import { docSrt } from '../shared/srt';
@@ -445,6 +446,8 @@ export async function xuatChay(
     if (d.mau.lopPhu && !lopPhu) return huyVoi(`Không tìm thấy lớp phủ "${d.mau.lopPhu.ten}" trong kho CT Studio.`);
     mauXuat = { m: d.mau, lut, lopPhu };
   }
+  const lookXuat = await lookCuaClip(chuoi.map((c) => c.look ?? d.look));
+  if (typeof lookXuat === 'string') return huyVoi(lookXuat);
   const mocNhip = d.danhDau.filter((x) => (d.hieuUngNhip.theo === 'beat' ? x.loai === 'beat' || x.loai === 'downbeat' : x.loai === 'downbeat')).map((x) => x.t).filter((x) => x < tong).sort((a, b) => a - b);
   const thuMuc = duongDanMuc(goc, p.mucId);
   if (!thuMuc) return huyVoi('Không tìm thấy mục thư viện.');
@@ -490,6 +493,7 @@ export async function xuatChay(
         maHoa, vtQ: process.platform === 'darwin' && process.arch === 'arm64', chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
         xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null, lamRoGiong: !!d.amThanh.lamRoGiong, ...(d.amThanh.lamSach ? { lamSach: d.amThanh.lamSach } : {}) },
         ...(mauXuat ? { mau: mauXuat } : {}),
+        ...(lookXuat.some((x) => x) ? { look: lookXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
         ...(tangHoa.length ? { tangHoa } : {}),
         ...(chuyenGL.length ? { chuyenGL } : {}),
@@ -578,6 +582,18 @@ async function ganAnhBia(ra: string, t: number, tam: string): Promise<void> {
   if (r2.ma === 0 && fs.existsSync(tamMp4)) await fsp.copyFile(tamMp4, ra);
 }
 
+/** Look hiệu lực từng clip (K1) ⇒ LUT tuyệt đối trong kho; thiếu LUT ⇒ chuỗi lỗi. */
+async function lookCuaClip(ds: Array<Look | undefined>): Promise<Array<{ look: Look; lut: string | null } | null> | string> {
+  const ra: Array<{ look: Look; lut: string | null } | null> = [];
+  for (const l of ds) {
+    if (!lookCoTacDung(l)) { ra.push(null); continue; }
+    const lut = l.lut ? await tepTrongKho(l.lut) : null;
+    if (l.lut && !lut) return `Không tìm thấy LUT của look "${l.lutTen || l.lut}" trong kho CT Studio.`;
+    ra.push({ look: l, lut });
+  }
+  return ra;
+}
+
 /**
  * "Xem khung màu thật": dựng đúng MỘT khung ở giây dựng T với chuỗi màu của bản xuất (LUT kho, chỉnh màu, tối viền,
  * hạt, lớp phủ) — để xem LUT mà CSS không mô phỏng được. Trả data URL JPEG cỡ khung ra (cạnh ngắn 540).
@@ -630,6 +646,14 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
     loc.push(...locMau(d.mau, lut, '[v0]', '[m0]'));
     loc.push(`[1:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},format=gbrp[lp]`, '[m0]format=gbrp[m1]', `[m1][lp]blend=all_mode=${BLEND_FFMPEG[d.mau.lopPhu.cheDo]}:all_opacity=${d.mau.lopPhu.doMo}[ra]`);
   } else loc.push(...locMau(d.mau, lut, '[v0]', '[ra]'));
+  // Look (K1) của clip ở giây T, sau màu toàn bài — cùng hàm với bản xuất. Hạt lấy khung 0 của nguồn nhiễu.
+  const lk = await lookCuaClip([c.look ?? d.look]);
+  if (typeof lk === 'string') return { ok: false, loi: lk };
+  if (lk[0]) {
+    const i = loc.length - 1;
+    loc[i] = loc[i].replace(/\[ra\]$/, '[rm]');
+    loc.push(...locLook(lk[0].look, lk[0].lut, W, H, 30, '[rm]', '[ra]'));
+  }
   const tam = path.join(os.tmpdir(), `ctlt-mau-${process.pid}-${Date.now()}.jpg`);
   const args = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tep];
   if (lopPhu) args.push('-ss', '0.5', '-i', lopPhu);

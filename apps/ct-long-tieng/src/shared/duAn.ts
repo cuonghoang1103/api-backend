@@ -17,6 +17,7 @@ import { laDuongKho } from './kho';
 import { khoangDong, type ChuDong, type Em, type HoatHinh, type KhoaHinh, type KieuVao } from './hoatHinh';
 import { DAI_MAU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type DaiMau, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
+import { chuanHoaLook, lookCoTacDung, type Look } from './look';
 import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
 import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
@@ -290,6 +291,8 @@ export interface Clip {
   onDinh?: boolean;
   /** Slow-mo mượt: nội suy khung (minterpolate) khi clip chậm hơn 1×. */
   noiSuy?: boolean;
+  /** Look RIÊNG của clip (K1) — ghi đè look dự án trên khúc của clip này; look "không tác dụng" = cố ý không look. Thiếu = theo dự án. */
+  look?: Look;
 }
 
 /** Chuyển cảnh: `xfade:<tên>` (bộ lọc xfade của ffmpeg) hoặc kiểu dựng sẵn whip/zoom/spin/glitch…; dài 0,1–2 s. */
@@ -343,6 +346,8 @@ export interface DuAn {
   mau: MauToanBai;
   /** Hiệu ứng trên mốc nhịp (punch zoom, rung, chớp, tách RGB). */
   hieuUngNhip: HieuUngNhip;
+  /** Look điện ảnh toàn bài (K1, shared/look.ts): LUT + hạt + halation/bloom + tối viền + quang sai + khung đen. Thiếu = không. */
+  look?: Look;
   /** Tiếng thay (đồng bộ theo sóng âm): clip của nguồn `nguon` phát tiếng của mục `muc` — điện thoại quay hình + mic rời thu tiếng. */
   tiengThay?: TiengThay[];
   /** Multicam (J1, `shared/multicam.ts`): góc 1 = nguồn rãnh chính, góc 2..4 khớp giờ theo sóng âm + điểm chuyển góc. */
@@ -637,6 +642,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(['mo', 'den', 'trang', 'xanh'].includes(o.xoaPhong as string) ? { xoaPhong: o.xoaPhong as 'mo' } : {}),
     ...(o.onDinh === true ? { onDinh: true } : {}),
     ...(o.noiSuy === true ? { noiSuy: true } : {}),
+    ...(chuanHoaLook(o.look) ? { look: chuanHoaLook(o.look)! } : {}),
     ...(chuanHoaTheo(o.theo) ? { theo: chuanHoaTheo(o.theo) } : {}),
   };
 }
@@ -765,6 +771,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
     },
     mau: chuanHoaMau(o.mau),
     hieuUngNhip: chuanHoaNhip(o.hieuUngNhip),
+    ...(lookCoTacDung(chuanHoaLook(o.look)) ? { look: chuanHoaLook(o.look)! } : {}),
     ...(() => { const tt = chuanHoaTiengThay(o.tiengThay); return tt.length ? { tiengThay: tt } : {}; })(),
     ...(() => { const mc = chuanHoaMulticam(o.multicam); return mc ? { multicam: mc } : {}; })(),
     capNhat: typeof o.capNhat === 'string' && !Number.isNaN(Date.parse(o.capNhat)) ? o.capNhat : md.capNhat,

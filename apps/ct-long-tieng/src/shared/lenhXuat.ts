@@ -9,6 +9,7 @@
 import { bieuThucTheo, rutGon } from './reframe';
 import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip, locThemChuyen, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { chuoiLamSach, type LamSachThu } from './lamSachThu';
+import { gopDoanLook, locLookDoan, type Look } from './look';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
 export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number; theo?: Array<{ t: number; x: number; y: number }> } | { kieu: 'nen-mo' };
@@ -131,6 +132,8 @@ export interface ThamSoXuat {
   xuLyAm?: XuLyAmXuat;
   /** Màu toàn bài (lut/lớp phủ đã là đường dẫn tuyệt đối). */
   mau?: { m: MauToanBai; lut: string | null; lopPhu: string | null };
+  /** Look hiệu lực của TỪNG clip (cùng chỉ số `clip`; null = không look), `lut` = đường dẫn tuyệt đối .cube — K1, shared/look.ts. */
+  look?: Array<{ look: Look; lut: string | null } | null>;
   /** Hiệu ứng theo nhịp + mốc (giây dựng). */
   nhip?: { n: HieuUngNhip; moc: number[] };
   /** Lượt 1 của bản xuất có tách người: chỉ dựng hình nền đã chỉnh màu (không tiếng, không phủ) ra `ra`. */
@@ -438,14 +441,21 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       nhanG = `[vpo${j}]`;
     });
     loc.push(`${nhanG}${sau.length ? `${sau.join(',')},` : ''}format=yuv420p,trim=duration=${s3(tong)}[vh]`);
+    // Look (K1) nằm SAU màu toàn bài: theo từng đoạn clip (look riêng của clip ghi đè look dự án).
+    const doanLk = t.look?.some((x) => x) ? gopDoanLook(t.clip.map((_, i) => ({ dai: bt[i].dai, look: t.look![i]?.look ?? null }))) : [];
+    const raMau = doanLk.some((x) => x.look) ? '[vmk]' : '[vc]';
     if (t.mau && (!laMauMacDinh(t.mau.m) || t.mau.lut)) {
       const m = t.mau.m;
       if (iLopPhu >= 0 && m.lopPhu) {
         loc.push(...locMau(m, t.mau.lut, '[vh]', '[vm0]'));
         loc.push(`[${iLopPhu}:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},fps=${t.fps},format=gbrp[lp]`);
-        loc.push(`[vm0]format=gbrp[vm1]`, `[vm1][lp]blend=all_mode=${BLEND_FFMPEG[m.lopPhu.cheDo]}:all_opacity=${s3(m.lopPhu.doMo)}:shortest=1,format=yuv420p[vc]`);
-      } else loc.push(...locMau(m, t.mau.lut, '[vh]', '[vc]'));
-    } else loc.push('[vh]null[vc]');
+        loc.push(`[vm0]format=gbrp[vm1]`, `[vm1][lp]blend=all_mode=${BLEND_FFMPEG[m.lopPhu.cheDo]}:all_opacity=${s3(m.lopPhu.doMo)}:shortest=1,format=yuv420p${raMau}`);
+      } else loc.push(...locMau(m, t.mau.lut, '[vh]', raMau));
+    } else loc.push(`[vh]null${raMau}`);
+    if (raMau !== '[vc]') {
+      const lutCua = (l: Look | null) => t.look!.find((x) => x && JSON.stringify(x.look) === JSON.stringify(l))?.lut ?? null;
+      loc.push(...locLookDoan(doanLk.map((x) => ({ ...x, lut: lutCua(x.look) })), W, H, t.fps, raMau, '[vc]'));
+    }
   }
   if (t.chiHinh) {
     args.push('-filter_complex', loc.join(';'), '-map', '[vc]', '-an');

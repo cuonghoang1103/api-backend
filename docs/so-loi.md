@@ -2592,3 +2592,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** không có `.tu.json` cạnh phụ đề ⇒ tìm `*.vi.tu.json` (hoặc `*.en.tu.json` với bản gốc tiếng Anh) trong thư mục mục; commit M1 (thuVien.ts).
 - **Ảnh hưởng:** mọi tính năng cần mốc từ (sửa theo lời, cắt từ đệm, phụ đề động, xoa_doan theo lời) trên MỌI mục lồng tiếng — đã có từ trước, chưa ai thấy vì bộ thử dùng mục tự quay.
 - **Bài học:** bộ kiểm AI bằng câu thật trên dữ liệu thật bắt được lỗi đường dẫn mà test đơn vị (dữ liệu giả, tên chuẩn) không thấy — chạy bộ câu trên cả mục lồng tiếng lẫn mục tự quay.
+
+### 15/12/2026 — CT Lồng Tiếng (K1): look điện ảnh — bản xuất có hạt tối hơn xem trước ~2 mức, tối viền lệch màu
+- **Triệu chứng:** đo khung xuất so với khung xem trước (WebGL) của cùng look: bật hạt phim thì cả ảnh tụt trung bình −1,8…−2,4 (thang 255) dù nhiễu có trung bình 128; vùng rìa lệch 2–4 mức ở tối viền.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/look.ts › locLook` chỉ ghi `format=gbrp` ở đầu chuỗi; ffmpeg được quyền đàm phán lại định dạng giữa các khâu nên chọn YUV cho `vignette` + `blend` ⇒ `grainmerge` trừ 128 trên Y giới hạn (128 RGB = Y 126 ⇒ mọi điểm −2), `vignette` nhân cả sắc độ.
+- **Cách sửa:** ghim `,format=gbrp` sau MỌI khâu (lut3d, blend độ mạnh, quầng, screen, vignette, lớp hạt, grainmerge); commit look lõi K1. Sau sửa: MAE xem trước ↔ khung xuất (không hạt) 1,77/255, p95 4,3; hạt lệch TB 0,15 vs 0,17.
+- **Ảnh hưởng:** chỉ bản dựng thử của K1 (chưa commit, chưa phát hành).
+- **Bài học:** chuỗi lọc ffmpeg nhiều nhánh phải ghim định dạng ở từng nối, không chỉ đầu chuỗi — "format=X ở đầu" không có nghĩa các khâu sau chạy ở X; kiểm bằng phép đo khung (lớp 128 hằng phải là phép đồng nhất), không bằng đọc chuỗi lọc.

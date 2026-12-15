@@ -900,3 +900,11 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .o-media .phu { white-space: nowrap; overflow: hidden; }
 .o-media .phu > * { flex: none; }
 .o-media .phu > :last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Màn chào: khối "Thử thách hôm nay" (ThuThachNgay, lớp .thuoc-tinh) đọc cùng một lưới với dl.chao-so ở trên. */
+.chao-trai .thuoc-tinh { flex: none; grid-template-columns: 70px minmax(0, 1fr); gap: 6px 8px; padding: 0 12px 12px; font-size: var(--co-11); color: var(--chu-phu); line-height: 1.45; }
+.chao-trai .thuoc-tinh > .nhan { color: var(--chu-mo); align-self: start; }
+.chao-trai .thuoc-tinh b { color: var(--chu); font-weight: 600; font-size: var(--co-12); }
+.chao-trai .thuoc-tinh .rong { grid-column: 2 / -1; }
+.chao-trai .thuoc-tinh .hang .nut { height: var(--cao-nut-nho); font-size: var(--co-11); }
+.chao-trai .thuoc-tinh .so { color: var(--chu-phu); }
+.chao-trai .chao-so { padding-bottom: 8px; }

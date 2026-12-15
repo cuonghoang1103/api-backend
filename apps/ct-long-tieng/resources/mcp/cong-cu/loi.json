@@ -1,7 +1,7 @@
 [
   {
     "name": "doc_loi",
-    "description": "Đọc LỜI BẢN DỰNG (theo timeline SAU các lần cắt, không phải lời nguồn gốc) dạng \"[chỉ số]từ\" — dùng chỉ số cho xoa_theo_loi {tuChiSo, denChiSo}. Mỗi lần tối đa 800 từ (tu/den để đọc tiếp). Cần mốc từng từ (tao_phu_de) trước.",
+    "description": "Đọc LỜI BẢN DỰNG (theo timeline SAU các lần cắt, không phải lời nguồn gốc) dạng \"[chỉ số]từ\" (\"~\" = mảnh dính liền từ trước, vd O ~-Q ~-E) — dùng chỉ số cho xoa_theo_loi {tuChiSo, denChiSo}. Mỗi lần tối đa 800 từ (tu/den để đọc tiếp). Cần mốc từng từ (tao_phu_de) trước.",
     "inputSchema": { "type": "object", "properties": { "tu": { "type": "number", "description": "chỉ số từ bắt đầu (mặc định 0)" }, "den": { "type": "number" } }, "additionalProperties": false }
   },
   {

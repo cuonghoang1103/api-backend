@@ -10,9 +10,9 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { DuAn } from '../../shared/duAn';
 import type { Tu } from '../../shared/phuDeDong';
-import { banLoi, doanXoaQuayLai, timCum, timQuayLai, type DeXuatQuayLai, type KhucCat, type TuLoi } from '../../shared/suaTheoLoi';
+import { banLoi, doanXoaQuayLai, nangTheoChuoi, timCum, timQuayLai, type DeXuatQuayLai, type KhucCat, type TuLoi } from '../../shared/suaTheoLoi';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
-import { docKichBanLuu, docTuNguon, khoaKichBan, xoaDoanTu } from './congCu/loi';
+import { docKichBanLuu, docSongNguon, docTuNguon, khoaKichBan, xoaDoanTu } from './congCu/loi';
 import type { ThucHien } from './TrinhDung';
 
 const KET_CAU = /[.!?…]["'”’)]*$/;
@@ -58,6 +58,7 @@ const DoanVan = memo(function DoanVan({ tu, d, dang, lo, hi, dau }: { tu: TuLoi[
       : i === dang ? { ...S_TU, background: 'var(--nhan-nen)', color: 'var(--chu)', boxShadow: 'inset 0 -2px 0 var(--nhan)' }
         : m === 2 ? { ...S_TU, background: 'var(--do-nen)', textDecoration: 'line-through' }
           : m === 1 ? { ...S_TU, background: 'var(--goc-nen)' } : S_TU;
+    if (tu[i].dinh && ra[ra.length - 1] === ' ') ra.pop();
     ra.push(<span key={i} data-i={i} style={s}>{tu[i].w}</span>, ' ');
   }
   while (k < d.cat.length) { ra.push(<KhoiCat key={`c${k}`} c={d.cat[k]} />, ' '); k += 1; }
@@ -87,6 +88,18 @@ export function SuaTheoLoi({ mucId, duAn, t, tua, thucHien, baoToast }: {
     return () => { window.removeEventListener('ctlt-phu-de-doi', f); bo?.(); };
   }, []);
 
+  // Sóng âm các nguồn (mép cắt theo lặng thật) — nạp lại khi bộ nguồn đổi / tư liệu vừa tạo xong.
+  const songRef = useRef<Map<string, { tocDo: number; du: Uint8Array }>>(new Map());
+  const duAnRef = useRef(duAn);
+  duAnRef.current = duAn;
+  useEffect(() => {
+    let huy = false;
+    const nap = () => { void docSongNguon(mucId, duAnRef.current).then((m) => { if (!huy) songRef.current = m; }); };
+    nap();
+    const bo = window.ctlt.onTuLieuDoi?.(nap);
+    return () => { huy = true; bo?.(); };
+  }, [mucId, khoaNguon]);
+
   const b = useMemo(() => (tuNguon ? banLoi(duAn.chuoi, (x) => tuNguon.tu.get(x)) : { tu: [], cat: [] }), [duAn.chuoi, tuNguon]);
   const doan = useMemo(() => chiaDoan(b.tu, b.cat), [b]);
 
@@ -115,7 +128,8 @@ export function SuaTheoLoi({ mucId, duAn, t, tua, thucHien, baoToast }: {
 
   const xoa = useCallback((ds: Array<[number, number]>, ten: string) => {
     if (!ds.length) return;
-    const r = xoaDoanTu(duAn, b.tu, ds, thucHien);
+    const song = songRef.current;
+    const r = xoaDoanTu(duAn, b.tu, ds, thucHien, null, song.size ? nangTheoChuoi(duAn.chuoi, (x) => song.get(x)) : undefined);
     if (r.loi) baoToast(r.loi);
     else baoToast(`${ten}: đã cắt ${r.soCho} chỗ (${r.giay.toFixed(2)} s) — ⌘Z để hoàn tác`);
     datChon(null);
@@ -215,19 +229,19 @@ export function SuaTheoLoi({ mucId, duAn, t, tua, thucHien, baoToast }: {
             placeholder="Dán kịch bản (từ máy nhắc chữ) — dùng để căn câu nói lại và chọn lần đọc khớp nhất." aria-label="Kịch bản" />
         )}
         {moQL && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 260, overflowY: 'auto' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 200, overflowY: 'auto' }}>
             {!deXuat.length && <span className="goi-y">Không thấy câu nói lại nào{kichBan.trim() ? ' (đã căn theo kịch bản)' : ''}.</span>}
             {deXuat.length > 0 && (
               <div className="hang" style={{ gap: 6 }}>
-                <span className="goi-y" style={{ flex: 1 }}>Giữ lần được đánh dấu, xoá các lần khác. Bấm một lần đọc để đổi lần giữ.</span>
+                <span className="goi-y" style={{ flex: 1 }}>Bấm một lần đọc để đổi lần giữ.</span>
                 <button className="nut nho" onClick={() => xoa(doanXoaQuayLai(deXuat), 'Bỏ câu nói lại')}>Áp tất cả</button>
               </div>
             )}
             {deXuat.map((d) => (
               <div key={d.id} style={{ border: '1px solid var(--vien-nhat)', borderRadius: 'var(--bo-2)', padding: 6, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                <div className="hang" style={{ gap: 6 }}>
+                <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
                   <button className="nut trong nho" onClick={() => { tua(d.t); cuonTay.current = 0; }}>{dinhDangThoiLuong(d.t)}</button>
-                  <span className="goi-y" style={{ flex: 1 }}>{d.lyDo} · tin {Math.round(d.doTin * 100)}%</span>
+                  <span className="goi-y" style={{ flex: 1, minWidth: 0 }}>{d.lyDo} · tin {Math.round(d.doTin * 100)}%</span>
                   <button className="nut nho" onClick={() => xoa(d.xoa, 'Bỏ câu nói lại')}>Áp</button>
                   <button className="nut trong nho" onClick={() => datBoQua((s) => new Set(s).add(khoaDeXuat(d)))}>Bỏ qua</button>
                 </div>

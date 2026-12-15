@@ -9,7 +9,7 @@ import type { Clip, DuAn } from '../../../shared/duAn';
 import { TIEN_TO_LUOT } from '../../../shared/lenh';
 import { tongDaiChuoi } from '../../../shared/chuoi';
 import type { Tu } from '../../../shared/phuDeDong';
-import { banLoi, doanXoaQuayLai, lenhXoaTu, timCum, timQuayLai, type BanLoi, type DeXuatQuayLai, type TuLoi } from '../../../shared/suaTheoLoi';
+import { banLoi, doanXoaQuayLai, lenhXoaTu, nangTheoChuoi, noiChu, timCum, timQuayLai, type BanLoi, type DeXuatQuayLai, type TuLoi } from '../../../shared/suaTheoLoi';
 import type { NguCanhTroLy } from '../troLyCongCu';
 import type { XuLyCongCu } from './index';
 
@@ -36,16 +36,38 @@ export async function banLoiCua(n: Pick<NguCanhTroLy, 'mucId' | 'duAn'>): Promis
   return { ...banLoi(n.duAn.chuoi, (x) => tu.get(x)), thieu };
 }
 
+/** Sóng âm (tư liệu timeline, 50 mẫu/s) của mọi nguồn trong chuỗi ⇒ độ lớn theo giây dựng, để mép cắt rơi vào lặng THẬT. */
+export async function nangCua(mucId: string, d: DuAn): Promise<((T: number) => number | null) | undefined> {
+  const song = await docSongNguon(mucId, d);
+  return song.size ? nangTheoChuoi(d.chuoi, (x) => song.get(x)) : undefined;
+}
+
+/** Sóng âm theo NGUỒN (không phụ thuộc chuỗi — bảng giữ lại, dựng hàm theo chuỗi lúc xoá). */
+export async function docSongNguon(mucId: string, d: DuAn): Promise<Map<string, { tocDo: number; du: Uint8Array }>> {
+  const song = new Map<string, { tocDo: number; du: Uint8Array }>();
+  for (const x of new Set(d.chuoi.map((c) => c.nguon))) {
+    try {
+      const t = await window.ctlt.tuLieu(x || mucId, x === '' && d.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi');
+      if (!t.songAm) continue;
+      const bin = atob(t.songAm.du);
+      const u = new Uint8Array(bin.length);
+      for (let k = 0; k < bin.length; k += 1) u[k] = bin.charCodeAt(k);
+      song.set(x, { tocDo: t.songAm.tocDo, du: u });
+    } catch { /* thiếu tư liệu ⇒ dùng mốc Whisper */ }
+  }
+  return song;
+}
+
 /** Xoá các đoạn chỉ số từ — MỘT bước ⌘Z (khoá lượt). Trả số giây đã cắt. */
-export function xoaDoanTu(d: DuAn, tu: TuLoi[], doan: Array<[number, number]>, thucHien: NguCanhTroLy['thucHien'], khoa?: string | null): { giay: number; soCho: number; loi?: string } {
-  const { lenh, khoang, giay } = lenhXoaTu(tu, doan, tongDaiChuoi(d.chuoi));
+export function xoaDoanTu(d: DuAn, tu: TuLoi[], doan: Array<[number, number]>, thucHien: NguCanhTroLy['thucHien'], khoa?: string | null, nang?: (T: number) => number | null): { giay: number; soCho: number; loi?: string } {
+  const { lenh, khoang, giay } = lenhXoaTu(tu, doan, tongDaiChuoi(d.chuoi), { nang });
   if (!lenh.length) return { giay: 0, soCho: 0, loi: 'Đoạn chọn quá ngắn để cắt.' };
   const k = khoa ?? `${TIEN_TO_LUOT}loi-${Date.now()}`;
   for (const l of lenh) { const r = thucHien(l, k); if (r.loi) return { giay, soCho: khoang.length, loi: r.loi }; }
   return { giay, soCho: khoang.length };
 }
 
-const chuDoan = (tu: TuLoi[], i: number, j: number) => tu.slice(i, j + 1).map((x) => x.w).join(' ');
+const chuDoan = (tu: TuLoi[], i: number, j: number) => noiChu(tu, i, j);
 const CHUA_CO_TU = (thieu: string[]) => `Chưa có mốc từng từ — gọi tao_phu_de cho: ${thieu.join(', ')} rồi đợi xong.`;
 
 export const CONG_CU_LOI: Record<string, XuLyCongCu> = {
@@ -56,7 +78,7 @@ export const CONG_CU_LOI: Record<string, XuLyCongCu> = {
     const tu = typeof o.tu === 'number' ? Math.max(0, Math.floor(o.tu)) : 0;
     const den = typeof o.den === 'number' ? Math.min(b.tu.length - 1, Math.floor(o.den)) : Math.min(b.tu.length - 1, tu + 799);
     const doan: string[] = [];
-    for (let i = tu; i <= den; i += 1) doan.push(`[${i}]${b.tu[i].w}`);
+    for (let i = tu; i <= den; i += 1) doan.push(`[${i}]${b.tu[i].dinh ? '~' : ''}${b.tu[i].w}`);
     return { ketQua: { soTu: b.tu.length, tu, den, giayDau: b.tu[tu]?.a, loi: doan.join(' '), ...(den < b.tu.length - 1 ? { conNua: `gọi lại với tu: ${den + 1}` } : {}), daCat: b.cat.length } };
   },
 
@@ -79,7 +101,7 @@ export const CONG_CU_LOI: Record<string, XuLyCongCu> = {
       else return { ketQua: { soCho: cho.length, cho: cho.slice(0, 60).map(([i, j], k) => ({ lan: k + 1, t: tron(b.tu[i].a), tuChiSo: i, denChiSo: j, quanh: chuDoan(b.tu, Math.max(0, i - 4), Math.min(b.tu.length - 1, j + 4)) })), goiY: 'Nhiều chỗ: gọi lại với tatCa: true (xoá hết) hoặc lan: <số> / tuChiSo..denChiSo.' } };
     } else return { loi: 'Cần tu: "từ hoặc cụm" (tatCa?: true) hoặc tuChiSo (+ denChiSo).' };
     const truoc = tongDaiChuoi(n.duAn.chuoi);
-    const r = xoaDoanTu(n.duAn, b.tu, doan, n.thucHien, (await tl()).layLuotGop());
+    const r = xoaDoanTu(n.duAn, b.tu, doan, n.thucHien, (await tl()).layLuotGop(), await nangCua(n.mucId, n.duAn));
     if (r.loi) return { loi: r.loi };
     return { ketQua: `Đã cắt ${r.soCho} chỗ (${doan.map(([i, j]) => `"${chuDoan(b.tu, i, j)}"`).slice(0, 8).join(', ')}${doan.length > 8 ? '…' : ''}), bản dựng ${tron(truoc)} → ${tron(tongDaiChuoi(n.duAn.chuoi))} s. Hoàn tác: ⌘Z.` };
   },
@@ -95,7 +117,7 @@ export const CONG_CU_LOI: Record<string, XuLyCongCu> = {
     if (o.chiDeXuat === true) return { ketQua: { soCum: ds.length, coKichBan: !!kichBan, deXuat: ds.map(tomTat), goiY: 'Áp: bo_cau_quay_lai {} (tất cả) hoặc {chon: [id…]}.' } };
     if (Array.isArray(o.chon)) { const c = new Set(o.chon.map(String)); ds = ds.filter((d) => c.has(d.id)); if (!ds.length) return { loi: 'Không id nào khớp — gọi với chiDeXuat: true để xem id.' }; }
     const truoc = tongDaiChuoi(n.duAn.chuoi);
-    const r = xoaDoanTu(n.duAn, b.tu, doanXoaQuayLai(ds), n.thucHien, (await tl()).layLuotGop());
+    const r = xoaDoanTu(n.duAn, b.tu, doanXoaQuayLai(ds), n.thucHien, (await tl()).layLuotGop(), await nangCua(n.mucId, n.duAn));
     if (r.loi) return { loi: r.loi };
     return { ketQua: { daBo: ds.length, giayCat: r.giay, banDung: `${tron(truoc)} → ${tron(tongDaiChuoi(n.duAn.chuoi))} s`, cum: ds.map(tomTat), hoanTac: '⌘Z (một bước)' } };
   },

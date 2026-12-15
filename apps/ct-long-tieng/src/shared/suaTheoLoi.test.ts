@@ -4,7 +4,7 @@ import { duAnMoi } from './duAn';
 import { apDung, lichSuMoi, thucHienLenh, hoanTac, TIEN_TO_LUOT } from './lenh';
 import { tongDaiChuoi } from './chuoi';
 import type { Tu } from './phuDeDong';
-import { banLoi, gopDoan, khoangCat, lenhXoaTu, timCum, timQuayLai, type TuLoi } from './suaTheoLoi';
+import { banLoi, gopDoan, khoangCat, lenhXoaTu, nangTheoChuoi, timCum, timQuayLai, type TuLoi } from './suaTheoLoi';
 
 /** Dựng mốc từ từ một câu: mỗi từ 0,3 s, cách nhau `nghi` (mặc định 0,1 s); "|" = nghỉ 0,8 s. */
 function moc(cau: string, t0 = 0, nghi = 0.1): Tu[] {
@@ -62,7 +62,7 @@ describe('khoangCat — nới theo khoảng lặng, đệm, khớp khung', () =>
     expect(b).toBeGreaterThanOrEqual(tu[2].b);
     expect(b).toBeLessThanOrEqual(tu[3].a - 0.04 + 1e-9);
     // khớp lưới 30 khung/s
-    expect(Math.abs(a * 30 - Math.round(a * 30))).toBeLessThan(0.02); // làm tròn ms
+    expect(Math.abs(a * 30 - Math.round(a * 30))).toBeLessThan(0.02); // khớp khung (làm tròn ms) khi còn trong lặng
     expect(Math.abs(b * 30 - Math.round(b * 30))).toBeLessThan(0.02);
   });
   it('lặng dài ⇒ chỉ giữ tối đa 0,15 s mỗi bên', () => {
@@ -72,6 +72,46 @@ describe('khoangCat — nới theo khoảng lặng, đệm, khớp khung', () =>
   it('từ đầu / cuối bản dựng dùng 0 và tổng làm biên', () => {
     expect(khoangCat(tu, 0, 0, 10)![0]).toBeGreaterThanOrEqual(0);
     expect(khoangCat(tu, 4, 4, 3.2)![1]).toBeLessThanOrEqual(3.2);
+  });
+});
+
+describe('khoangCat theo khoảng lặng THẬT của tiếng (nang)', () => {
+  // Whisper: "công" 0,6–1,0, "nhé" 1,0–1,4 (dính mốc) nhưng tiếng thật: công 0,6–1,12, lặng 1,12–1,22, nhé 1,22–1,5.
+  const tu = loi([{ a: 0, b: 0.5, w: 'thành' }, { a: 0.6, b: 1.0, w: 'công' }, { a: 1.0, b: 1.4, w: 'nhé' }, { a: 1.9, b: 2.2, w: 'Sau' }]);
+  const tieng: Array<[number, number]> = [[0, 0.5], [0.6, 1.12], [1.22, 1.5], [1.9, 2.2]];
+  const nang = (T: number) => (tieng.some(([a, b]) => T >= a && T < b) ? 150 : 3);
+  it('mép đầu nằm trong chỗ lặng thật, không cắt vào đuôi "công"', () => {
+    const [a, b] = khoangCat(tu, 2, 2, 3, { nang })!;
+    expect(a).toBeGreaterThanOrEqual(1.12);
+    expect(a).toBeLessThanOrEqual(1.22);
+    expect(b).toBeGreaterThanOrEqual(1.5);
+    expect(b).toBeLessThanOrEqual(1.9);
+    // không có nang ⇒ mốc Whisper (cắt ngay 1,0 — chính là lỗi cụt âm đo được ở bản thu thử)
+    expect(khoangCat(tu, 2, 2, 3)![0]).toBeLessThan(1.05);
+  });
+  it('Whisper lệch 0,2 s (đo ở bản thu thử "thành công nhé"): vẫn tìm ra chỗ lặng ngắn 60 ms', () => {
+    const w = loi([{ a: 0, b: 0.3, w: 'thành' }, { a: 0.42, b: 0.7, w: 'công' }, { a: 0.7, b: 1.14, w: 'nhé' }, { a: 2, b: 2.3, w: 'Sau' }]);
+    const that: Array<[number, number]> = [[0, 0.22], [0.24, 0.5], [0.56, 1.16], [2, 2.3]];
+    const f = (T: number) => (that.some(([a, b]) => T >= a && T < b) ? 160 : 14);
+    const [a, b] = khoangCat(w, 2, 2, 3, { nang: f })!;
+    expect(a).toBeGreaterThanOrEqual(0.5);
+    expect(a).toBeLessThanOrEqual(0.56);
+    expect(b).toBeGreaterThanOrEqual(1.16);
+  });
+  it('xoá từ cuối bản dựng ⇒ giữ một nhịp lặng sau từ trước, không bỏ sót đuôi từ bị xoá', () => {
+    const tu2 = loi([{ a: 0, b: 0.5, w: 'thành' }, { a: 0.6, b: 1.0, w: 'công' }, { a: 1.0, b: 1.4, w: 'nhé' }]);
+    const [a, b] = khoangCat(tu2, 2, 2, 2, { nang })!;
+    expect(a).toBeGreaterThanOrEqual(1.12);
+    expect(b).toBeGreaterThanOrEqual(1.5);
+  });
+});
+
+describe('nangTheoChuoi', () => {
+  it('giây dựng ⇒ mẫu sóng âm của đúng nguồn qua chỗ cắt', () => {
+    const du = new Uint8Array(500).map((_, k) => k % 256);
+    const f = nangTheoChuoi([clip('c1', 0, 1), clip('c2', 3, 4)], () => ({ tocDo: 50, du }));
+    expect(f(0.5)).toBe(25);
+    expect(f(1.5)).toBe(175); // 3,5 s nguồn
   });
 });
 
@@ -107,6 +147,14 @@ describe('lenhXoaTu — một lần xoá = một bước ⌘Z', () => {
     const { lenh } = lenhXoaTu(tu, [[1, 1]], tongDaiChuoi(d0.chuoi));
     const d1 = apDung(d0, lenh[0]).duAn;
     expect(banLoi(d1.chuoi, () => tuNguon).tu.map((x) => x.w)).toEqual(['một', 'ba', 'bốn']);
+  });
+});
+
+describe('mảnh dính (Whisper tách gạch nối)', () => {
+  it('" O" "-Q" "-E" "-O" ⇒ dinh, tìm "O-Q-E-O" ra cả cụm', () => {
+    const tu = loi([{ a: 0, b: 0.2, w: ' về' }, { a: 0.3, b: 0.4, w: ' O' }, { a: 0.4, b: 0.5, w: '-Q' }, { a: 0.5, b: 0.6, w: '-E' }, { a: 0.6, b: 0.7, w: '-O.' }]);
+    expect(tu.map((x) => !!x.dinh)).toEqual([false, false, true, true, true]);
+    expect(timCum(tu, 'O-Q-E-O')).toEqual([[1, 4]]);
   });
 });
 

@@ -14,9 +14,14 @@ import type { Clip } from './duAn';
 import type { Lenh } from './lenh';
 import type { Tu } from './phuDeDong';
 import { daiDung, dungTai } from './toc';
+import { viTriTrongChuoi } from './chuoi';
 
 /** Một từ còn trên timeline: `i` = chỉ số trong lời bản dựng, a/b = giây DỰNG, na/nb = giây nguồn. */
-export interface TuLoi { i: number; a: number; b: number; w: string; nguon: string; na: number; nb: number }
+export interface TuLoi {
+  i: number; a: number; b: number; w: string; nguon: string; na: number; nb: number;
+  /** Mảnh dính liền từ trước (Whisper tách "O-Q-E-O" thành " O" "-Q" "-E" "-O": mảnh không có dấu cách đầu) — hiện không cách. */
+  dinh?: true;
+}
 /** Khúc đã cắt nằm tại giây dựng T (giữa hai từ còn lại). */
 export interface KhucCat { T: number; truoc: number; tu: Array<{ w: string; na: number; nb: number }>; nguon: string }
 export interface BanLoi { tu: TuLoi[]; cat: KhucCat[] }
@@ -56,9 +61,11 @@ export function banLoi(chuoi: Clip[], tuCua: (nguon: string) => Tu[] | undefined
   chuoi.forEach((c, ci) => {
     if (ci === 0) themCat(c.nguon, -Infinity, c.a, 0);
     const ds = lay(c.nguon);
+    const coCach = ds.some((x) => /^\s/.test(x.w)); // nguồn theo lối Whisper: từ mới có dấu cách đầu
     for (let k = canDuoi(ds, c.a); k < ds.length && (ds[k].a + ds[k].b) / 2 < c.b; k += 1) {
       const x = ds[k];
-      tu.push({ i: tu.length, a: tron(T + dungTai(c, Math.max(c.a, x.a))), b: tron(T + dungTai(c, Math.min(c.b, x.b))), w: x.w.trim(), nguon: c.nguon, na: x.a, nb: x.b });
+      const dinh = coCach && k > 0 && tu.length > 0 && !/^\s/.test(x.w);
+      tu.push({ i: tu.length, a: tron(T + dungTai(c, Math.max(c.a, x.a))), b: tron(T + dungTai(c, Math.min(c.b, x.b))), w: x.w.trim(), nguon: c.nguon, na: x.a, nb: x.b, ...(dinh ? { dinh: true as const } : {}) });
     }
     T += daiDung(c);
     const sau = chuoi[ci + 1];
@@ -68,12 +75,53 @@ export function banLoi(chuoi: Clip[], tuCua: (nguon: string) => Tu[] | undefined
   return { tu, cat };
 }
 
-export interface TuyChonCat { dem?: number; giuToiDa?: number; fps?: number }
+export interface TuyChonCat {
+  /** Lặng tối thiểu giữ sát từ bên cạnh (giây, mặc định 0,04). */
+  dem?: number;
+  /** Lặng tối đa giữ mỗi bên chỗ nối (giây, mặc định 0,15). */
+  giuToiDa?: number;
+  fps?: number;
+  /**
+   * Độ lớn âm (đỉnh 0..255, như sóng âm timeline) tại giây DỰNG T — có thì mép cắt đặt theo KHOẢNG LẶNG THẬT của tiếng
+   * (mốc Whisper lệch ±0,1–0,2 s, hai từ sát nhau thường được Whisper cho chung một mốc).
+   */
+  nang?: (T: number) => number | null;
+}
+
+const BUOC_NANG = 0.02;
 
 /**
- * Từ i..j (chỉ số trong `tu`) ⇒ [a, b] giây dựng cần cắt. Khoảng lặng trước / sau được chia: giữ lại
- * min(nửa khoảng lặng, giuToiDa) sát từ bên cạnh (tối thiểu `dem` nếu lặng đủ) ⇒ chỗ nối còn một nhịp nghỉ tự nhiên và
- * không xén đuôi / đầu âm của từ giữ lại. Mép khớp lưới khung hình về phía AN TOÀN (không ăn vào từ bên cạnh).
+ * Trong cửa sổ [L, R] (giây dựng) tìm đoạn LẶNG thật: các mẫu ≤ đáy + ngưỡng; chọn đoạn liền dài nhất (hoà ⇒ gần `moc`).
+ * Không có dữ liệu ⇒ null.
+ */
+export function doanLang(nang: (T: number) => number | null, L: number, R: number, moc: number): [number, number] | null {
+  if (!(R - L >= BUOC_NANG)) return null;
+  const t: number[] = [];
+  const v: number[] = [];
+  for (let x = L; x <= R + 1e-9; x += BUOC_NANG) { const y = nang(x); if (y == null) return null; t.push(x); v.push(y); }
+  const thap = Math.min(...v);
+  const cao = Math.max(...v);
+  const nguong = thap + Math.max(6, (cao - thap) * 0.15);
+  let tot: [number, number] | null = null;
+  let k = 0;
+  while (k < v.length) {
+    if (v[k] > nguong) { k += 1; continue; }
+    let e = k;
+    while (e + 1 < v.length && v[e + 1] <= nguong) e += 1;
+    const doan: [number, number] = [t[k], t[e] + BUOC_NANG];
+    const dai = doan[1] - doan[0];
+    const kc = Math.abs((doan[0] + doan[1]) / 2 - moc);
+    if (!tot || dai > tot[1] - tot[0] + 1e-9 || (Math.abs(dai - (tot[1] - tot[0])) < 1e-9 && kc < Math.abs((tot[0] + tot[1]) / 2 - moc))) tot = doan;
+    k = e + 1;
+  }
+  return tot;
+}
+
+/**
+ * Từ i..j (chỉ số trong `tu`) ⇒ [a, b] giây dựng cần cắt. Mép cắt nằm trong khoảng lặng giữa từ giữ và từ xoá:
+ * khoảng lặng THẬT của tiếng nếu có `nang`, không thì khoảng hở giữa hai mốc Whisper. Lặng được chia: giữ lại
+ * min(nửa khoảng lặng, giuToiDa) sát từ được giữ (tối thiểu `dem` nếu lặng đủ) ⇒ chỗ nối còn một nhịp nghỉ tự nhiên, không
+ * xén đuôi / đầu âm từ bên cạnh. Mép khớp lưới khung hình về phía phần BỊ XOÁ (a làm tròn lên, b làm tròn xuống).
  */
 export function khoangCat(tu: TuLoi[], i: number, j: number, tong: number, o: TuyChonCat = {}): [number, number] | null {
   const dem = o.dem ?? 0.04;
@@ -84,19 +132,32 @@ export function khoangCat(tu: TuLoi[], i: number, j: number, tong: number, o: Tu
   if (!tu.length || lo > hi) return null;
   const dau = tu[lo];
   const cuoi = tu[hi];
-  const truocB = lo > 0 ? tu[lo - 1].b : 0;
-  const sauA = hi < tu.length - 1 ? tu[hi + 1].a : tong;
-  const g1 = Math.max(0, dau.a - truocB);
-  const g2 = Math.max(0, sauA - cuoi.b);
-  const giu1 = Math.min(g1, Math.max(Math.min(dem, g1), Math.min(g1 / 2, giu)));
-  const giu2 = Math.min(g2, Math.max(Math.min(dem, g2), Math.min(g2 / 2, giu)));
-  let a = Math.min(dau.a, truocB + giu1);
-  let b = Math.max(cuoi.b, sauA - giu2);
-  // Khớp khung: a làm tròn LÊN (không ăn đuôi từ trước) trừ khi vượt đầu từ bị xoá; b làm tròn XUỐNG tương tự.
-  const len = Math.ceil(a * fps - 1e-6) / fps;
-  a = len <= dau.a + 1e-6 && len >= truocB ? len : Math.floor(a * fps + 1e-6) / fps;
-  const xuong = Math.floor(b * fps + 1e-6) / fps;
-  b = xuong >= cuoi.b - 1e-6 && xuong <= sauA ? xuong : Math.ceil(b * fps - 1e-6) / fps;
+  const truoc = lo > 0 ? tu[lo - 1] : null;
+  const sau = hi < tu.length - 1 ? tu[hi + 1] : null;
+  const giuCua = (g: number) => Math.min(g, Math.max(Math.min(dem, g), Math.min(g / 2, giu)));
+  // Lặng phía trước (giữa từ trước và từ đầu bị xoá) và phía sau.
+  let l1: [number, number] = [truoc ? truoc.b : 0, Math.max(truoc ? truoc.b : 0, dau.a)];
+  let l2: [number, number] = [Math.min(cuoi.b, sau ? sau.a : tong), sau ? sau.a : tong];
+  if (o.nang) {
+    // Cửa sổ dò rộng ±0,25 s quanh mốc Whisper (đo bản thu thử: Whisper lệch tới 0,2 s ở hai từ nói liền).
+    const w1L = truoc ? Math.max(truoc.a + 0.3 * (truoc.b - truoc.a), Math.min(truoc.b, dau.a) - 0.25) : Math.max(0, dau.a - 0.6);
+    const w1R = Math.min(dau.a + 0.2, dau.a + 0.5 * (dau.b - dau.a));
+    const r1 = doanLang(o.nang, w1L, Math.max(w1L, w1R), (l1[0] + l1[1]) / 2);
+    if (r1) l1 = r1;
+    const w2L = Math.max(cuoi.b - 0.2, cuoi.a + 0.5 * (cuoi.b - cuoi.a));
+    const w2R = sau ? Math.min(sau.a + 0.3 * (sau.b - sau.a), Math.max(sau.a, cuoi.b) + 0.25) : Math.min(tong, cuoi.b + 0.6);
+    const r2 = doanLang(o.nang, w2L, Math.max(w2L, w2R), (l2[0] + l2[1]) / 2);
+    if (r2) l2 = r2;
+  }
+  let a = truoc ? l1[0] + giuCua(l1[1] - l1[0]) : l1[1] - giuCua(l1[1] - l1[0]);
+  let b = sau ? l2[1] - giuCua(l2[1] - l2[0]) : l2[0] + giuCua(l2[1] - l2[0]);
+  if (b - a < 0.05) { a = Math.min(a, dau.a); b = Math.max(b, cuoi.b); }
+  // Khớp khung về phía phần bị xoá — CHỈ khi mép khớp vẫn nằm trong khoảng lặng (tiếng chính xác quan trọng hơn khung:
+  // làm tròn đẩy mép sang đầu âm của từ bị xoá thì để lẻ mili-giây).
+  const aK = Math.ceil(a * fps - 1e-6) / fps;
+  const bK = Math.floor(b * fps + 1e-6) / fps;
+  if (aK <= l1[1] + 1e-6 && bK - a >= 0.05) a = aK;
+  if (bK >= l2[0] - 1e-6 && b - a >= 0.05) b = bK;
   a = Math.max(0, a);
   b = Math.min(tong, b);
   return b - a >= 0.05 ? [tron(a), tron(b)] : null;
@@ -122,6 +183,25 @@ export function lenhXoaTu(tu: TuLoi[], doan: Array<[number, number]>, tong: numb
   return { lenh, khoang, giay: tron(khoang.reduce((s, [a, b]) => s + b - a, 0), 2) };
 }
 
+/** Ghép chữ các từ i..j (mảnh dính không cách). */
+export function noiChu(tu: TuLoi[], i: number, j: number): string {
+  let s = '';
+  for (let k = Math.max(0, i); k <= Math.min(j, tu.length - 1); k += 1) s += (k > i && !tu[k].dinh ? ' ' : '') + tu[k].w;
+  return s;
+}
+
+/** Sóng âm từng nguồn (đỉnh 0..255, `tocDo` mẫu/giây — như timeline) ⇒ độ lớn theo giây DỰNG (null = chưa có sóng). */
+export function nangTheoChuoi(chuoi: Clip[], songCua: (nguon: string) => { tocDo: number; du: Uint8Array } | null | undefined): (T: number) => number | null {
+  return (T) => {
+    const v = viTriTrongChuoi(chuoi, T);
+    if (!v) return null;
+    const s = songCua(chuoi[v.i].nguon);
+    if (!s) return null;
+    const k = Math.floor(v.tn * s.tocDo);
+    return k >= 0 && k < s.du.length ? s.du[k] : 0;
+  };
+}
+
 // ── Chuẩn hoá chữ ─────────────────────────────────────────────────────────────
 
 const DAU_CAU = /^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu;
@@ -129,7 +209,8 @@ const DAU_CAU = /^[\p{P}\p{S}]+|[\p{P}\p{S}]+$/gu;
 export const chuanTu = (w: string): string => w.normalize('NFC').toLocaleLowerCase('vi').replace(DAU_CAU, '');
 /** Bỏ dấu tiếng Việt (đ ⇒ d). */
 export const khongDau = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
-const tachTu = (s: string): string[] => s.split(/\s+/).map(chuanTu).filter(Boolean);
+/** Tách như Whisper: theo dấu cách và trước gạch nối ("O-Q-E-O" ⇒ O, -Q, -E, -O). */
+const tachTu = (s: string): string[] => s.split(/\s+|(?=-)/).map(chuanTu).filter(Boolean);
 
 /** Mọi chỗ xuất hiện của cụm (đoạn chỉ số từ [i, j]). Cụm gõ không dấu ⇒ so không dấu. */
 export function timCum(tu: Array<{ w: string }>, cum: string): Array<[number, number]> {
@@ -218,7 +299,7 @@ export function timQuayLai(tu: TuLoi[], o: TuyChonQuayLai = {}): DeXuatQuayLai[]
   const giay = o.giayToiDa ?? 15;
   const n = tu.map((x) => chuanTu(x.w));
   const kb = o.kichBan?.trim() ? tachCauKichBan(o.kichBan) : [];
-  const chu = (i: number, j: number) => tu.slice(i, j + 1).map((x) => x.w).join(' ');
+  const chu = (i: number, j: number) => noiChu(tu, i, j);
 
   // (A) các lần "khởi động lại": [i, j) = lần trước, j = chỗ nói lại.
   const lanLai: Array<{ i: number; j: number; sim: number; nghi: boolean }> = [];

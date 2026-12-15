@@ -34,7 +34,8 @@ import { HopTuDung } from './HopTuDung';
 import { HopSoatGoi } from './SoatGoiDangBai';
 import { TroLyAi } from './TroLyAi';
 import type { BanXuatRieng } from './congCu/g1';
-import { apMauDuAn, datGoiCongCu, KEO_KHO, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { apMauDuAn, datGoiCongCu, datLuotGop, KEO_KHO, layLuotGop, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { taoGopLuotNgoai } from './luotNgoai';
 import { brandChoDuAnMoi } from './congCu/brand';
 import { giayTaiChoTha } from './BangMeme';
 import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
@@ -490,7 +491,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     // Móc thử (CDP): gọi công cụ trợ lý y như MCP gọi.
     (window as unknown as Record<string, unknown>).__ctltTroLy = goi;
     datGoiCongCu(goi);
-    const bo = window.ctlt.onTroLyGoi(goi);
+    const bo = window.ctlt.onTroLyGoi(taoGopLuotNgoai(goi, { lay: layLuotGop, dat: datLuotGop })); // lời gọi từ MCP: liền nhau ⇒ một bước ⌘Z
     // Kéo mục kho (sticker, nhạc, LUT, chuyển cảnh…) thả vào trình dựng ⇒ dùng tại đầu phát.
     const qua = (e: DragEvent) => { if (e.dataTransfer?.types.includes(KEO_KHO)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } };
     const tha = (e: DragEvent) => {

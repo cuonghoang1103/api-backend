@@ -7,9 +7,30 @@
  */
 'use strict';
 const http = require('node:http');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 
-const CAU = process.env.CTLT_CAU || '';
-const KHOA = process.env.CTLT_KHOA || '';
+// Trong app (Trợ lý): app truyền thẳng CTLT_CAU + CTLT_KHOA. NGOÀI app (Claude Code ở terminal, "Kết nối Claude Code"
+// trong Cài đặt): đọc {url, khoa} từ tệp cầu mà app ghi lúc chạy (CTLT_CAU_TEP) — đọc lại ở MỖI lời gọi nên app khởi
+// động lại (cổng/khoá mới) vẫn nối được, và khoá không nằm trong cấu hình của claude.
+const CAU_ENV = process.env.CTLT_CAU || '';
+const KHOA_ENV = process.env.CTLT_KHOA || '';
+const NGOAI = !CAU_ENV;
+const TEP_CAU = process.env.CTLT_CAU_TEP || path.join(
+  process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support')
+    : process.platform === 'win32' ? (process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'))
+      : (process.env.XDG_CONFIG_HOME || path.join(os.homedir(), '.config')),
+  'ct-long-tieng', 'mcp-ngoai', 'cau.json');
+const CHUA_MO_APP = 'App CT Studio (CT Lồng Tiếng) chưa mở, hoặc chưa bật "Kết nối Claude Code" trong Cài đặt của app. Hãy mở app CT Studio, rồi gọi danh_sach_muc và mo_du_an { id } (hoặc tự mở một dự án trong app).';
+
+function docCau() {
+  if (!NGOAI) return { url: CAU_ENV, khoa: KHOA_ENV };
+  try {
+    const o = JSON.parse(fs.readFileSync(TEP_CAU, 'utf8'));
+    return o && typeof o.url === 'string' && typeof o.khoa === 'string' ? { url: o.url, khoa: o.khoa } : null;
+  } catch { return null; }
+}
 
 const CONG_CU = [
   {
@@ -142,13 +163,12 @@ const CONG_CU = [
 // Công cụ bổ sung theo nhóm (đợt G+): resources/mcp/cong-cu/*.json — mỗi tệp một mảng {name, description, inputSchema, hetGioMs?}.
 const HET_GIO_THEM = {};
 try {
-  const fs = require('node:fs');
-  const path = require('node:path');
   const thuMuc = path.join(__dirname, 'cong-cu');
   for (const f of fs.readdirSync(thuMuc).filter((x) => x.endsWith('.json')).sort()) {
     try {
       for (const c of JSON.parse(fs.readFileSync(path.join(thuMuc, f), 'utf8'))) {
         if (!c || typeof c.name !== 'string' || CONG_CU.some((x) => x.name === c.name)) continue;
+        if (c.chiNgoai && !NGOAI) continue; // vd mo_du_an: Trợ lý trong app đã ở sẵn trong dự án
         if (typeof c.hetGioMs === 'number') HET_GIO_THEM[c.name] = c.hetGioMs;
         CONG_CU.push({ name: c.name, description: String(c.description || ''), inputSchema: c.inputSchema || { type: 'object', properties: {} } });
       }
@@ -156,33 +176,51 @@ try {
   }
 } catch { /* chưa có thư mục */ }
 
+// Claude Code NGOÀI app không có lời dặn hệ thống của Trợ lý (troLy.ts › HUONG_DAN) ⇒ gửi kèm initialize.instructions.
+let HUONG_DAN_NGOAI = '';
+try { HUONG_DAN_NGOAI = fs.readFileSync(path.join(__dirname, 'huong-dan-ngoai.txt'), 'utf8').trim(); } catch { /* không có tệp */ }
+
 /** Công cụ chạy lâu (dò người, tự dựng…) ⇒ chờ lâu hơn. */
 const LAU = { reframe_theo_nguoi: 600000, tu_dung: 1800000, bam_vat: 300000, bat_nhip: 180000, xoa_phong: 60000, cat_khoang_lang: 300000, cat_tu_dem: 300000, phu_de_dong: 60000, sua_phu_de: 30000, ap_mau_du_an: 900000, tao_do_sau: 300000 };
 
-function goiApp(ten, thamSo) {
-  const hetGio = LAU[ten] || HET_GIO_THEM[ten] || 60000;
+function goiMotLan(cau, ten, thamSo, hetGio) {
   return new Promise((resolve) => {
-    if (!CAU) { resolve({ loi: 'Thiếu cầu nối tới app.' }); return; }
-    const u = new URL('/goi', CAU);
+    let u;
+    try { u = new URL('/goi', cau.url); } catch { resolve({ loi: NGOAI ? CHUA_MO_APP : 'Thiếu cầu nối tới app.' }); return; }
     // Kèm thời hạn của công cụ để app đợi renderer đủ lâu (trước đây app luôn bỏ cuộc sau 45 giây).
     const body = Buffer.from(JSON.stringify({ ten, thamSo, hetGio }));
-    const req = http.request(u, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': body.length, 'x-ctlt-khoa': KHOA }, timeout: hetGio }, (res) => {
+    const req = http.request(u, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': body.length, 'x-ctlt-khoa': cau.khoa }, timeout: hetGio + 15000 }, (res) => {
       let s = '';
       res.setEncoding('utf8');
       res.on('data', (c) => { s += c; });
-      res.on('end', () => { try { resolve(JSON.parse(s)); } catch { resolve({ loi: `Trả lời lạ (${res.statusCode}).` }); } });
+      res.on('end', () => {
+        if (res.statusCode === 403) { resolve({ cam: true, loi: NGOAI ? `Khoá cầu không khớp — app vừa khởi động lại hoặc đã tắt "Kết nối Claude Code". ${CHUA_MO_APP}` : 'Khoá cầu không khớp.' }); return; }
+        try { resolve(JSON.parse(s)); } catch { resolve({ loi: `Trả lời lạ (${res.statusCode}).` }); }
+      });
     });
-    req.on('error', (e) => resolve({ loi: `Không nối được app: ${e.message}` }));
-    req.on('timeout', () => { req.destroy(); resolve({ loi: 'App không trả lời kịp.' }); });
+    req.on('error', (e) => resolve({ loi: NGOAI && /ECONNREFUSED|ECONNRESET|EHOSTUNREACH/.test(String(e.code || e.message)) ? CHUA_MO_APP : `Không nối được app: ${e.message}` }));
+    req.on('timeout', () => { req.destroy(); resolve({ loi: `Công cụ ${ten} chạy quá ${Math.round(hetGio / 60000) || 1} phút mà app chưa trả lời. Việc có thể vẫn đang chạy trong app — xem lại bằng doc_du_an / trang_thai_xuat trước khi gọi lại.` }); });
     req.end(body);
   });
+}
+
+async function goiApp(ten, thamSo) {
+  const hetGio = LAU[ten] || HET_GIO_THEM[ten] || 60000;
+  const cau = docCau();
+  if (!cau) return { loi: NGOAI ? CHUA_MO_APP : 'Thiếu cầu nối tới app.' };
+  const kq = await goiMotLan(cau, ten, thamSo, hetGio);
+  // Khoá cũ (app vừa khởi động lại giữa chừng) ⇒ đọc lại tệp cầu, thử một lần nữa.
+  if (kq.cam && NGOAI) { const c2 = docCau(); if (c2 && c2.khoa !== cau.khoa) return goiMotLan(c2, ten, thamSo, hetGio); }
+  return kq;
 }
 
 function gui(x) { process.stdout.write(`${JSON.stringify(x)}\n`); }
 
 async function xuLy(m) {
   if (m.method === 'initialize') {
-    return { protocolVersion: (m.params && m.params.protocolVersion) || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'ctlt', version: '1.0.0' } };
+    const kq = { protocolVersion: (m.params && m.params.protocolVersion) || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'ctlt', version: '1.0.0' } };
+    if (NGOAI) kq.instructions = HUONG_DAN_NGOAI;
+    return kq;
   }
   if (m.method === 'tools/list') return { tools: CONG_CU };
   if (m.method === 'ping') return {};

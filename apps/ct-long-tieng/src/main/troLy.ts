@@ -31,7 +31,7 @@ let goiRenderer: Goi | null = null;
 
 export function datGoiRenderer(f: Goi): void { goiRenderer = f; }
 
-async function moCau(): Promise<{ url: string; khoa: string }> {
+export async function moCau(): Promise<{ url: string; khoa: string }> {
   if (cau) return cau;
   const khoa = randomBytes(24).toString('hex');
   const server = http.createServer((req, res) => {

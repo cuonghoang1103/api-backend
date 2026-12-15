@@ -103,6 +103,12 @@ export const KENH = {
   troLySuKien: 'ctlt:tro-ly-su-kien',
   troLyGoi: 'ctlt:tro-ly-goi',
   troLyTra: 'ctlt:tro-ly-tra',
+  /** Renderer báo trình dựng đang phục vụ công cụ (true) / thôi (false) — main biết "đang mở dự án nào". */
+  troLyDangMo: 'ctlt:tro-ly-dang-mo',
+  /** main → renderer: mở trình dựng của một mục (công cụ mo_du_an của Claude Code ngoài app). */
+  moDung: 'ctlt:mo-dung',
+  mcpNgoaiTrangThai: 'ctlt:mcp-ngoai-trang-thai',
+  mcpNgoaiDat: 'ctlt:mcp-ngoai-dat',
   tuDungTrangThai: 'ctlt:tu-dung-trang-thai',
   tuDungChay: 'ctlt:tu-dung-chay',
   tuDungHuy: 'ctlt:tu-dung-huy',
@@ -179,6 +185,18 @@ export interface TrangThaiApp {
   loiMang: string | null;
   /** Thư mục kết quả thật: `<thuMucTai>/CT Lồng Tiếng`. */
   thuMucKetQua: string;
+}
+
+/** Cài đặt › Kết nối Claude Code (khoá bí mật KHÔNG bao giờ có ở đây — nằm trong tệp cầu, MCP tự đọc). */
+export interface TrangThaiMcpNgoaiIpc {
+  bat: boolean;
+  lenh: string;
+  cauHinh: string;
+  tepCau: string;
+  mcpJs: string;
+  dungNode: boolean;
+  dangNghe: boolean;
+  canhBao?: string;
 }
 
 export interface MucThuVien {
@@ -360,6 +378,11 @@ export interface CtltApi {
   onTroLySuKien(cb: (su: unknown) => void): () => void;
   /** Renderer phục vụ lời gọi công cụ của MCP (chạy lớp lệnh / đọc dự án) — trả bằng hàm trả về. */
   onTroLyGoi(cb: (ten: string, thamSo: unknown) => Promise<{ ketQua?: unknown; loi?: string }>): () => void;
+  /** main yêu cầu mở trình dựng của một mục (Claude Code ngoài app gọi mo_du_an). */
+  onMoDung(cb: (mucId: string) => void): () => void;
+  /** "Kết nối Claude Code": lệnh `claude mcp add` + trạng thái cầu cho Claude Code chạy ngoài app. */
+  mcpNgoaiTrangThai(): Promise<TrangThaiMcpNgoaiIpc>;
+  mcpNgoaiDat(bat: boolean): Promise<TrangThaiMcpNgoaiIpc>;
   /** "Tự dựng một lệnh" — gọi công cụ dung-video có sẵn trên máy (dung.sh). */
   tuDungTrangThai(): Promise<{ co: boolean; daCai: boolean; viTri: string; loi?: string }>;
   tuDungChay(mucId: string, tc: { khung: 'ca-hai' | 'doc' | 'ngang'; tieuDe?: string; giuLang?: boolean; nhanh?: boolean; ngonNgu?: 'vi' | 'en'; khongPhuDe?: boolean }): Promise<{ ok: boolean; loi?: string; thuMuc?: string; tep?: Array<{ ten: string; duongDan: string; kieu: 'video' | 'phu-de' | 'anh' | 'chu' | 'khac' }> }>;

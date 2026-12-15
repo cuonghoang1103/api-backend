@@ -108,8 +108,18 @@ const api: CtltApi = {
       void cb(ten, ts).then((kq) => goi(KENH.troLyTra, id, kq), (e: Error) => goi(KENH.troLyTra, id, { loi: e.message }));
     };
     ipcRenderer.on(KENH.troLyGoi, f);
-    return () => { ipcRenderer.removeListener(KENH.troLyGoi, f); };
+    // Báo main "trình dựng đang phục vụ công cụ" (main đọc mục đang mở từ URL của khung) — Claude Code ngoài app nhờ
+    // đó biết ngay chưa mở dự án thay vì đợi hết hạn công cụ.
+    void goi(KENH.troLyDangMo, true).catch(() => undefined);
+    return () => { ipcRenderer.removeListener(KENH.troLyGoi, f); void goi(KENH.troLyDangMo, false).catch(() => undefined); };
   },
+  onMoDung: (cb) => {
+    const f = (_e: unknown, id: string) => cb(id);
+    ipcRenderer.on(KENH.moDung, f);
+    return () => { ipcRenderer.removeListener(KENH.moDung, f); };
+  },
+  mcpNgoaiTrangThai: () => goi(KENH.mcpNgoaiTrangThai),
+  mcpNgoaiDat: (bat) => goi(KENH.mcpNgoaiDat, bat),
   tuDungTrangThai: () => goi(KENH.tuDungTrangThai),
   tuDungChay: (id, tc) => goi(KENH.tuDungChay, id, tc),
   tuDungHuy: (id) => goi(KENH.tuDungHuy, id),

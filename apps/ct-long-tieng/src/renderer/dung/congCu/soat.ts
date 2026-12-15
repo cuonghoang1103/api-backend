@@ -85,7 +85,10 @@ export async function chaySoat(n: NguCanhTroLy, tep: string | null, chiDuAn = fa
   const duAnSoat: DuAn = { ...d, xuat: { ...d.xuat, khung: doc ? '9:16' : d.xuat.khung === '9:16' ? 'goc' : d.xuat.khung } };
   const loi = soat(doTep, { duAn: duAnSoat, tong, tu, cau: n.cauVi, hop: doHopChu(d, n.cauVi, W, H, tong) }, { rong: W, cao: H });
   // Thông số của CHÍNH bản đã soát (preset đọc từ tên tệp) ⇒ xuất lại sau khi sửa ra đúng cỡ/preset đó.
-  const xuat: ThongSoXuat | null = doTep ? { preset: presetTuTenTep(doTep.tep), khung: d.xuat.khung, chatLuong: d.xuat.chatLuong, rong: W, cao: H } : null;
+  // Soát CHỈ DỰ ÁN (không đo tệp) giữ thông số của bản đã soát trước đó cùng mục — không thì sua_loi_soat { tuXuat }
+  // rơi về khung/chất lượng dự án (đo 15/12, H3: soát TikTok 1080×1920 → soát chiDuAn → xuất lại ra 9:16 720p).
+  const xuat: ThongSoXuat | null = doTep ? { preset: presetTuTenTep(doTep.tep), khung: d.xuat.khung, chatLuong: d.xuat.chatLuong, rong: W, cao: H }
+    : ketQuaSoat && ketQuaSoat.mucId === n.mucId ? ketQuaSoat.xuat : null;
   ketQuaSoat = { mucId: n.mucId, tep: doTep?.tep ?? null, luc: Date.now(), tong, khung: { rong: W, cao: H }, do: doTep, loi, coMocTu: !!tu, xuat };
   baoDoi();
   return ketQuaSoat;

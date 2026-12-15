@@ -38,7 +38,8 @@ import { theoDoiVung } from './tachNguoi';
 import { ghiGoiDangBai, khungThumbnail, soatBanXuat, THU_MUC_GOI } from './soatBanXuat';
 import { taoDoSau } from './doSau';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
-import { datGoiRenderer, hoiTroLy, huyTroLy, timClaude } from './troLy';
+import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
+import { datMcpNgoai, datTrinhDungMo, donMcpNgoai, khoiTaoMcpNgoai, trangThaiMcpNgoai, xuLyCongCuApp } from './mcpNgoai';
 import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
 import { randomUUID } from 'node:crypto';
@@ -173,7 +174,10 @@ function taoCuaSo(): void {
   // Cửa sổ hiện lại ⇒ hỏi ngay (lúc ẩn mà không có việc chạy thì vòng hỏi đã ngừng).
   w.on('show', () => hang.hoiNgay());
   w.on('restore', () => hang.hoiNgay());
-  w.on('closed', () => { if (cuaSo === w) cuaSo = null; });
+  w.on('closed', () => { if (cuaSo === w) { cuaSo = null; datTrinhDungMo(null); } });
+  // Nạp lại / renderer chết ⇒ trình dựng không còn phục vụ công cụ (không kịp báo qua IPC).
+  w.webContents.on('did-start-navigation', (d) => { if (d.isMainFrame && !d.isSameDocument) datTrinhDungMo(null); });
+  w.webContents.on('render-process-gone', () => datTrinhDungMo(null));
   void w.loadURL(DEV_URL ?? `${SCHEME_APP}://app/index.html`);
 }
 
@@ -448,7 +452,18 @@ function dangKyIpc(): void {
     return theoDoiVung(tep, a, b, cd === 'bam' ? 'bam' : 'mat', vg);
   });
   // ── Trợ lý AI (claude có sẵn trên máy + MCP của trình dựng) ──
-  datGoiRenderer((ten, thamSo, hetGio) => goiCongCuCua(cuaSo?.webContents, ten, thamSo, hetGio));
+  // Công cụ cấp app (danh_sach_muc, mo_du_an, trang_thai_app) ở main; còn lại tới trình dựng của cửa sổ chính.
+  datGoiRenderer((ten, thamSo, hetGio) => xuLyCongCuApp(ten, thamSo, hetGio));
+  // Trình dựng của CỬA SỔ CHÍNH bật/tắt phục vụ công cụ (cửa sổ ẩn của hàng đợi đêm không tính).
+  ipcMain.handle(KENH.troLyDangMo, (e, dang: unknown) => {
+    if (!tuApp(e) || e.sender !== cuaSo?.webContents) return;
+    const m = /#\/dung\/([^?#]+)/.exec(e.sender.getURL());
+    let id: string | null = null;
+    try { id = dang === true && m ? kiemMucId(decodeURIComponent(m[1])) : null; } catch { id = null; }
+    datTrinhDungMo(id);
+  });
+  xuLy(KENH.mcpNgoaiTrangThai, () => trangThaiMcpNgoai());
+  xuLy(KENH.mcpNgoaiDat, (bat: unknown) => datMcpNgoai(bat === true));
   xuLy(KENH.troLyTra, (id: unknown, kq: unknown) => {
     if (typeof id === 'string') choTra.get(id)?.((kq && typeof kq === 'object' ? kq : { loi: 'Trả lời lạ.' }) as { ketQua?: unknown; loi?: string });
   });
@@ -687,6 +702,7 @@ app.on('second-instance', (_e, argv) => {
 });
 app.on('activate', () => { if (sanSang && !HANG_DEM) moApp(); });
 app.on('before-quit', () => { dangThoat = true; hang?.dung(); });
+app.on('will-quit', () => donMcpNgoai());
 app.on('window-all-closed', () => { /* ở lại khay */ });
 
 void app.whenReady().then(async () => {
@@ -759,6 +775,18 @@ void app.whenReady().then(async () => {
   taoKhay(taiNguyen(), moApp, thoat);
   taoCuaSo();
   sanSang = true;
+  void khoiTaoMcpNgoai({
+    moCau,
+    quetThuVien: () => quetThuVien(hang.thuMucKetQua),
+    moDung: (mucId) => {
+      if (!cuaSo) taoCuaSo();
+      if (!cuaSo || cuaSo.webContents.isLoading()) return false;
+      if (!cuaSo.isVisible()) cuaSo.showInactive();
+      cuaSo.webContents.send(KENH.moDung, mucId);
+      return true;
+    },
+    goiRenderer: (ten, thamSo, hetGio) => goiCongCuCua(cuaSo?.webContents, ten, thamSo, hetGio),
+  });
   hang.batDau();
 
   if (process.env.CTLT_KIEM_LUONG && MOCK && !app.isPackaged) {

@@ -49,8 +49,10 @@ export function App() {
     const bo1 = window.ctlt.onCapNhat(datS);
     const bo2 = window.ctlt.onMoTrinhPhat((id) => { location.hash = '#/thu-vien'; datDangPhat({ mucId: id }); });
     const khiHash = () => { const x = docHash(); datVt(x); if (x.muc) datMucDung(x.muc); };
+    // Claude Code ngoài app gọi mo_du_an ⇒ mở trình dựng của mục đó.
+    const bo3 = window.ctlt.onMoDung((id) => { datDangPhat(null); location.hash = `#/dung/${encodeURIComponent(id)}`; });
     window.addEventListener('hashchange', khiHash);
-    return () => { bo1(); bo2(); window.removeEventListener('hashchange', khiHash); };
+    return () => { bo1(); bo2(); bo3(); window.removeEventListener('hashchange', khiHash); };
   }, []);
 
   // Giao diện: tối là mặc định của bàn dựng; 'he-thong' để @media quyết định.

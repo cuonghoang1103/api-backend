@@ -1,0 +1,19 @@
+[
+  {
+    "name": "trang_thai_app",
+    "description": "Kiểm app CT Studio có đang mở không và trình dựng đang mở dự án (mục thư viện) nào: { dangMo: id | null }. Gọi ĐẦU TIÊN khi điều khiển app từ Claude Code bên ngoài; dangMo = null ⇒ danh_sach_muc rồi mo_du_an.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  },
+  {
+    "name": "danh_sach_muc",
+    "description": "Liệt kê các mục (video/dự án) trong thư viện của app: [{ id, ten, ngay, loai, thoiLuong giây, coLoi (đã có bản chép lời), daChinhSua }], mới nhất trước. tim = từ khoá lọc theo tên (không dấu cũng được, vd \"tu dem\", \"docker\"); gioiHan mặc định 50. Dùng id với mo_du_an. Không cần mở dự án trước.",
+    "inputSchema": { "type": "object", "properties": { "tim": { "type": "string" }, "gioiHan": { "type": "number" } }, "additionalProperties": false }
+  },
+  {
+    "name": "mo_du_an",
+    "chiNgoai": true,
+    "description": "Mở trình dựng của một mục thư viện trong app (id = tên thư mục từ danh_sach_muc, vd \"2026-12-15 Thử từ đệm\") và đợi dự án nạp xong (≤ 50 s). Mọi công cụ dựng khác (doc_du_an, thuc_hien_lenh, mo_xuat…) chạy trên dự án ĐANG MỞ — gọi cái này trước. Trả { daMo, ten, tongDai, xuat, soClip, soLop }.",
+    "inputSchema": { "type": "object", "properties": { "id": { "type": "string" } }, "required": ["id"], "additionalProperties": false },
+    "hetGioMs": 60000
+  }
+]

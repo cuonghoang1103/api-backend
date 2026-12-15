@@ -419,7 +419,7 @@ function chuanHoaChuDong(v: unknown): ChuDong | undefined {
     kieu: mot(o.kieu, ['tung-tu', 'karaoke', 'go-chu', 'nay-tu'] as const, 'tung-tu'),
     tu: Array.isArray(o.tu) ? o.tu.slice(0, 500).filter((x): x is number => typeof x === 'number' && Number.isFinite(x) && x >= 0).map((x) => Math.min(VO_HAN, x)) : [],
     daiTu: so(o.daiTu, 0.35, 0.02, 5),
-    mauTu: Array.isArray(o.mauTu) ? o.mauTu.slice(0, 12).filter((x): x is string => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)) : [],
+    mauTu: Array.isArray(o.mauTu) ? o.mauTu.slice(0, 80).filter((x): x is string => typeof x === 'string' && /^#[0-9a-f]{6}$/i.test(x)) : [],
     nhoe: bool(o.nhoe, true),
   };
 }

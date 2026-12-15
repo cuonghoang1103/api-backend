@@ -6,9 +6,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { tamTai } from '../../shared/reframe';
 import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi } from '../../shared/chuoi';
-import { duAnMoi, HOA_TRON, tiLeKhung, vungCat, type AmPhu, type CauTg, type Clip, type DuAn, type HoaTron, type Lop } from '../../shared/duAn';
-import { heSoChuanHoa } from '../../shared/kho';
-import { urlKho } from './KhoLuoi';
+import { duAnMoi, HOA_TRON, tiLeKhung, vungCat, type CauTg, type Clip, type DuAn, type HoaTron, type Lop } from '../../shared/duAn';
+import { useAmPhuXemTruoc, useTiengTach } from './amXemTruoc';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
 import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type Lenh, type LichSu } from '../../shared/lenh';
 import { docSrt } from '../../shared/srt';
@@ -291,10 +290,15 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     if (t > tong) datT(tong);
   }, [chuoi]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /** Giây nguồn của <video> ⇒ giây dựng. */
+  /**
+   * Giây nguồn của <video> ⇒ giây dựng. Đang CHỜ tệp của clip kế nạp (`viTriCho`) thì giây của <video> còn là của tệp cũ — dùng
+   * nó sẽ ra mốc sai (đo thật: đầu phát nhảy tới CUỐI clip kế một khung ⇒ nhạc nền bị tua đi rồi tua lại, nghe khựng ở mọi chỗ
+   * nối sang tệp khác) ⇒ lấy mốc đang chờ.
+   */
   const sangDung = useCallback((tn: number) => {
     const c = chuoi[iClipRef.current];
-    return c ? dauClip[iClipRef.current] + dungTai(c, Math.max(c.a, Math.min(c.b, tn))) : 0;
+    const tt = viTriCho.current ? viTriCho.current.t : tn;
+    return c ? dauClip[iClipRef.current] + dungTai(c, Math.max(c.a, Math.min(c.b, tt))) : 0;
   }, [chuoi, dauClip]);
 
   /** Tệp nguồn phát hết (clip kéo tới cuối tệp) ⇒ sang clip kế; vòng rAF đã dừng vì sự kiện pause đến trước. */
@@ -320,7 +324,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       const v = video.current;
       const i = iClipRef.current;
       const c = chuoi[i];
-      if (v && c) {
+      // Đang chờ tệp của clip này nạp xong: giây của <video> chưa thuộc về nó ⇒ không xét "hết clip", chỉ giữ đầu phát ở mốc chờ.
+      if (v && c && viTriCho.current) datT(sangDung(viTriCho.current.t));
+      else if (v && c) {
         if (v.currentTime >= c.b - 0.02 || v.ended) {
           const j = i + 1;
           if (j >= chuoi.length) { v.pause(); datT(tong); return; }
@@ -606,55 +612,6 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 }
 
 // ── Khung xem ────────────────────────────────────────────────────────────────
-
-/**
- * Nghe thử nhạc nền / hiệu ứng từ kho khi xem trước: mỗi âm thanh phụ một <audio>, bám theo đầu phát (lệch > 0,3 s
- * mới tua lại để khỏi giật). Âm lượng xấp xỉ bản xuất (chuẩn hoá LUFS × âm lượng, trần 100 %); bỏ qua to/nhỏ dần.
- */
-/** Phát tệp tiếng đã tách bám theo giây nguồn của video đang xem (lệch > 0,25 s mới tua). */
-function useTiengTach(url: string | null, video: React.RefObject<HTMLVideoElement>, dangPhat: boolean, t: number, amLuong: number) {
-  const a = useRef<HTMLAudioElement | null>(null);
-  useEffect(() => {
-    if (!url) { a.current?.pause(); return; }
-    if (!a.current || a.current.dataset.url !== url) {
-      a.current?.pause();
-      a.current = new Audio(url);
-      a.current.preload = 'auto';
-      a.current.dataset.url = url;
-    }
-    const au = a.current;
-    const v = video.current;
-    au.volume = amLuong;
-    if (!v || !dangPhat) { if (!au.paused) au.pause(); return; }
-    if (au.paused) { au.currentTime = v.currentTime; void au.play().catch(() => undefined); } else if (Math.abs(au.currentTime - v.currentTime) > 0.25) au.currentTime = v.currentTime;
-  }, [url, dangPhat, t, amLuong, video]);
-  useEffect(() => () => { a.current?.pause(); }, []);
-}
-
-function useAmPhuXemTruoc(ds: AmPhu[], t: number, dangPhat: boolean) {
-  const the = useRef(new Map<string, HTMLAudioElement>());
-  useEffect(() => {
-    const m = the.current;
-    for (const [id, a] of m) if (!ds.some((x) => x.id === id && a.dataset.tep === x.tep)) { a.pause(); m.delete(id); }
-    for (const x of ds) {
-      let a = m.get(x.id);
-      if (!a) {
-        a = new Audio(urlKho(x.tep));
-        a.preload = 'auto';
-        a.dataset.tep = x.tep;
-        m.set(x.id, a);
-      }
-      a.loop = x.lapLai;
-      a.volume = Math.min(1, heSoChuanHoa(x.lufs) * x.amLuong);
-      const trong = t >= x.batDau && t < x.ketThuc;
-      if (!dangPhat || !trong) { if (!a.paused) a.pause(); continue; }
-      let vt = x.a + (t - x.batDau);
-      if (x.lapLai && x.thoiLuongTep > 0.5) vt %= x.thoiLuongTep;
-      if (a.paused) { a.currentTime = vt; void a.play().catch(() => undefined); } else if (Math.abs(a.currentTime - vt) > 0.3) a.currentTime = vt;
-    }
-  }, [ds, t, dangPhat]);
-  useEffect(() => () => { for (const a of the.current.values()) a.pause(); the.current.clear(); }, []);
-}
 
 function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDangPhat, khiHetTep, cauVi, cauGoc, khoAnh, chon, datChon, thucHien, vw, vh, cw, ch, datKichVideo, hieuUng, anhMau, mucId, children }: {
   hieuUng: { filter?: string; transform?: string }; anhMau: string | null; mucId: string; srcCua: (n: string) => string | null;

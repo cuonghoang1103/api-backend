@@ -3,6 +3,8 @@
  * chạy theo đầu phát. Phông xanh xem trước bằng canvas với CÙNG công thức của ffmpeg `chromakey` (khoảng cách sắc độ
  * UV, similarity / blend) ⇒ cái thấy khớp bản xuất.
  */
+import { apBam } from './amXemTruoc';
+import { DAN_PHAT } from '../../shared/bamAm';
 import { useEffect, useRef } from 'react';
 import { hetVideoPhu, type KhoaMau, type VideoPhu } from '../../shared/duAn';
 
@@ -47,11 +49,13 @@ function MotVideo({ v, src, fw, fh, t, dangPhat }: { v: VideoPhu; src: string; f
     const el = ref.current;
     if (!el) return;
     const muon = v.a + (t - v.batDau);
-    if (Math.abs(el.currentTime - muon) > (dangPhat ? 0.3 : 0.03)) el.currentTime = muon;
     el.muted = v.amLuong <= 0;
     el.volume = Math.min(1, v.amLuong);
-    if (dangPhat && el.paused) void el.play().catch(() => undefined);
-    if (!dangPhat && !el.paused) el.pause();
+    // Đang phát: bám đầu phát bằng cách chỉnh tốc độ vài % (đo thật: trước đây hình + tiếng video phủ trễ ~85 ms suốt cả đoạn vì
+    // lệch < 0,3 s thì mặc kệ); dừng: đứng đúng khung.
+    if (!dangPhat) { if (!el.paused) el.pause(); if (Math.abs(el.currentTime - muon) > 0.03) el.currentTime = muon; if (el.playbackRate !== 1) el.playbackRate = 1; el.dataset.bam = ''; return; }
+    if (el.paused) { const dau = Math.max(v.a, muon + DAN_PHAT); if (Math.abs(el.currentTime - dau) > 0.03) el.currentTime = dau; void el.play().catch(() => undefined); }
+    else apBam(el, muon);
   }, [t, dangPhat, v.a, v.batDau, v.amLuong]);
   useEffect(() => {
     if (!v.khoaMau) return undefined;
@@ -98,7 +102,7 @@ export function VideoPhuXem({ ds, srcCua, fw, fh, t, dangPhat }: { ds: VideoPhu[
         const src = srcCua(v.nguon);
         if (!src) return null;
         const hien = v.batDau <= t;
-        return <div key={v.id} style={{ position: 'absolute', inset: 0, visibility: hien ? 'visible' : 'hidden', pointerEvents: 'none' }}><MotVideo v={v} src={src} fw={fw} fh={fh} t={Math.max(v.batDau, t)} dangPhat={dangPhat && hien} /></div>;
+        return <div key={v.id} style={{ position: 'absolute', inset: 0, visibility: hien ? 'visible' : 'hidden', pointerEvents: 'none' }}><MotVideo v={v} src={src} fw={fw} fh={fh} t={dangPhat ? Math.max(v.batDau - DAN_PHAT, t) : Math.max(v.batDau, t)} dangPhat={dangPhat && t >= v.batDau - DAN_PHAT} /></div>;
       })}
     </>
   );

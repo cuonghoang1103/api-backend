@@ -2987,3 +2987,16 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `ngayMucGoc(mucId)` trong `src/shared/viral.ts` lấy tiền tố "YYYY-MM-DD " của mục gốc; `nhanBanMuc` nhận tham số ngày (tính một lần, mặc định hôm nay — EX hằng ngày không đổi); test `viral.test.ts`. Commit polish sau 0.4.1.
 - **Ảnh hưởng:** chỉ thứ tự/nhóm trong thư viện; không mất dữ liệu. Mục con đã tạo giữ tên cũ (dùng lại qua `dungLai`).
 - **Bài học:** tên/khoá suy ra từ "bây giờ" phải tính MỘT lần cho cả lô và bám theo nguồn khi sản phẩm là con của nguồn; smoke chạy qua nửa đêm là dịp lộ loại lỗi này.
+### 16/12/2026 — CT Lồng Tiếng (Soát): bấm "Sửa" lỗi khung đen ngắn (~0,5–0,6 s) không cắt gì
+- **Triệu chứng:** Soát báo "Khung đen 0,6 s" (lỗi, có sửa tự động), bấm Sửa hết vẫn báo đã sửa nhưng bản dựng không đổi; khung đen dài hơn thì cắt xong vẫn còn ~0,5 s đen.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/soatBanXuat.ts › lenhSuaSoat` gom khung đen chung lệnh `catKhoangLang` với đệm cắt lặng `DEM_CAT_LANG` 0,25 s mỗi đầu ⇒ `src/shared/lenh.ts` (case catKhoangLang) lọc bỏ đoạn ≤ 2·0,25 + 0,1 s; đoạn dài thì chừa đúng 0,25 s đen hai đầu. Thêm: mẩu < 0,05 s vắt qua chỗ nối clip bị `xoaKhoang` bỏ qua.
+- **Cách sửa:** `cat-lang` mang `dem` riêng (khung đen = 0, mép làm tròn ra ngoài ms); đệm trừ theo giây dựng TRƯỚC khi gộp với đoạn lặng, lệnh gộp đệm 0; `catKhoangLang` đệm 0 nhận mẩu ≥ 0,02 s và gộp mẩu liền nhau qua chỗ nối trước khi xoá. Test `soatSuaKhungDen.test.ts`. Commit nhánh `polish-soat`.
+- **Ảnh hưởng:** mọi bản có Soát (G3 trở đi): lỗi khung đen ngắn không bao giờ sửa được bằng nút; thử thật: bản xuất sau sửa 0 khung đen (blackdetect + blackframe).
+- **Bài học:** cắt KHUNG HÌNH hỏng khác cắt TIẾNG lặng — đệm "cho tự nhiên" của tiếng là giữ lại đúng phần hỏng của hình; dùng chung một lệnh thì tham số phải theo từng loại đoạn.
+
+### 16/12/2026 — CT Lồng Tiếng (Soát): "Đã sửa N lỗi" đếm cả lệnh bị từ chối
+- **Triệu chứng:** Sửa hết báo "Đã sửa 2 lỗi" trong khi lệnh cắt khung đen bị từ chối ("Không có khoảng lặng nào đủ dài để cắt"); lỗi đó còn biến khỏi danh sách nên người dùng tưởng đã xong.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/congCu/soat.ts › suaLoiSoat` lấy `chon.length` làm số đã sửa và xoá cả `chon` khỏi kết quả soát, bỏ qua `r.loi` của từng lệnh.
+- **Cách sửa:** `lenhSuaSoat` trả `maLenh` (lỗi nào thuộc lệnh nào) + `boQua`; `tomTatSua` chỉ đếm lỗi mà mọi lệnh áp được ⇒ "Đã sửa X/N lỗi, Y lỗi không sửa được: <lý do>", lỗi hỏng ở lại danh sách; 0 lỗi sửa được ⇒ trả `loi`. Áp cả nút giao diện lẫn MCP `sua_loi_soat`. Test `congCu/soat.test.ts`. Commit nhánh `polish-soat`.
+- **Ảnh hưởng:** câu báo sai ở mọi lượt Sửa có lệnh hỏng (cả Trợ lý AI tin lời đó và báo "xong").
+- **Bài học:** câu báo kết quả phải đếm từ KẾT QUẢ từng thao tác, không từ danh sách yêu cầu; công cụ gộp nhiều lệnh cần sổ "lệnh nào sửa lỗi nào" ngay từ lúc dựng lệnh.

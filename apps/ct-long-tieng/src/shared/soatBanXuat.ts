@@ -55,7 +55,8 @@ export type SuaSoat =
   | { kieu: 'chuan-hoa' }
   | { kieu: 'ducking' }
   | { kieu: 'ha-nhac'; id: string; amLuong: number }
-  | { kieu: 'cat-lang'; a: number; b: number }
+  /** Cắt [a, b] (giây dựng), chừa `dem` giây mỗi đầu (mặc định DEM_CAT_LANG; khung đen = 0 — chừa đệm là chừa khung đen). */
+  | { kieu: 'cat-lang'; a: number; b: number; dem?: number }
   | { kieu: 'doi-lop'; id: string; x?: number; y?: number; co?: number }
   | { kieu: 'phu-de-an-toan' }
   /** Dàn lại mẫu motion / caption theo khung + né chồng (lệnh datKhung danLai). */
@@ -448,7 +449,9 @@ function soatHinh(d: DoBanXuat, out: LoiSoat[]): void {
   d.den.filter((x) => x.b - x.a >= 0.2).slice(0, 20).forEach((x, i) => out.push({
     ma: `den-${i}`, loai: 'khung-den', muc: x.b - x.a >= 0.5 ? 'loi' : 'canh-bao', t: tron(x.a), den: tron(x.b),
     moTa: `Khung đen ${so1(x.b - x.a)} s (${dinhGio(x.a)}–${dinhGio(x.b)}).`,
-    cachSua: x.b - x.a >= 0.5 ? 'Cắt đoạn đen (hoặc kiểm chỗ nối / chuyển cảnh).' : 'Kiểm chỗ nối / chuyển cảnh.', sua: x.b - x.a >= 0.5 ? [{ kieu: 'cat-lang', a: tron(x.a, 3), b: tron(x.b, 3) }] : [],
+    cachSua: x.b - x.a >= 0.5 ? 'Cắt đúng đoạn đen, không chừa đệm (hoặc kiểm chỗ nối / chuyển cảnh).' : 'Kiểm chỗ nối / chuyển cảnh.',
+    // Mép làm tròn RA NGOÀI (sàn / trần ms) + đệm 0: chừa đệm như cắt lặng là chừa đúng khung đen, và đoạn ~0,5 s bị bỏ qua.
+    sua: x.b - x.a >= 0.5 ? [{ kieu: 'cat-lang', a: Math.floor(x.a * 1000) / 1000, b: Math.ceil(x.b * 1000) / 1000, dem: 0 }] : [],
   }));
   d.dung.slice(0, 20).forEach((x, i) => out.push({
     ma: `dung-${i}`, loai: 'dung-hinh', muc: 'canh-bao', t: tron(x.a), den: tron(x.b),
@@ -518,16 +521,39 @@ export function khoangNguon(chuoi: Clip[], a: number, b: number): Array<{ nguon:
 /** Đệm giữ lại ở mỗi đầu chỗ cắt lặng (giây) ⇒ còn ~0,5 s nghỉ. */
 export const DEM_CAT_LANG = 0.25;
 
+/** Lệnh sửa dựng từ các lỗi + lỗi nào nằm trong lệnh nào (để đếm đúng lỗi ĐÃ sửa khi có lệnh bị từ chối). */
+export interface LenhSua {
+  lenh: Lenh[];
+  /** maLenh[i] = mã các lỗi lệnh i sửa (lỗi chỉ tính là đã sửa khi MỌI lệnh của nó áp được). */
+  maLenh: string[][];
+  phuDe: Array<{ t: number; chu: string }>;
+  /** maPhuDe[i] = mã lỗi của phuDe[i]. */
+  maPhuDe: string[];
+  /** Lỗi có lệnh sửa nhưng không dựng được lệnh nào (vd khoảng quá ngắn) — kèm lý do ngắn. */
+  boQua: Array<{ ma: string; lyDo: string }>;
+  soLoi: number;
+}
+
 /**
  * Dựng lệnh "sửa hết" từ các lỗi (bỏ trùng). Cắt lặng gom thành MỘT lệnh catKhoangLang đặt CUỐI (cắt dời mốc phía
  * sau). Sửa câu phụ đề (.srt) trả riêng — không nằm trong lớp lệnh.
  */
-export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): { lenh: Lenh[]; phuDe: Array<{ t: number; chu: string }>; soLoi: number } {
+export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): LenhSua {
   const lenh: Lenh[] = [];
+  const maLenh: string[][] = [];
   const phuDe: Array<{ t: number; chu: string }> = [];
+  const maPhuDe: string[] = [];
+  const boQua: Array<{ ma: string; lyDo: string }> = [];
+  const maAm: string[] = [];
+  const maPd: string[] = [];
+  const maNe: string[] = [];
+  const maHa = new Map<string, string[]>();
+  const maLop = new Map<string, string[]>();
+  const maClip = new Map<string, string[]>();
+  const them = (m: Map<string, string[]>, k: string, ma: string) => m.set(k, [...(m.get(k) ?? []), ma]);
   const am: { chuanHoa?: boolean; giamNhacKhiNoi?: boolean } = {};
   const haNhac = new Map<string, number>();
-  const cat: Doan[] = [];
+  const cat: Array<Doan & { ma: string[] }> = [];
   const lop = new Map<string, Record<string, unknown>>();
   let pdAnToan = false;
   let pdViTri: 'tren' | 'duoi' | null = null;
@@ -539,42 +565,76 @@ export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): { lenh: Lenh[]; phuDe: Arr
     soLoi += 1;
     for (const s of l.sua) {
       switch (s.kieu) {
-        case 'chuan-hoa': am.chuanHoa = true; break;
-        case 'ducking': am.giamNhacKhiNoi = true; break;
-        case 'ha-nhac': haNhac.set(s.id, Math.min(haNhac.get(s.id) ?? Infinity, s.amLuong)); break;
-        case 'cat-lang': cat.push({ a: s.a, b: s.b }); break;
-        case 'phu-de-an-toan': pdAnToan = true; break;
-        case 'ne-chong': neChong = true; break;
-        case 'doi-lop': lop.set(s.id, { ...lop.get(s.id), ...(s.x !== undefined ? { x: s.x } : {}), ...(s.y !== undefined ? { y: s.y } : {}), ...(s.co !== undefined ? { co: s.co } : {}) }); break;
-        case 'doi-thoi-gian-lop': lop.set(s.id, { ...lop.get(s.id), batDau: s.batDau, ketThuc: s.ketThuc }); break;
+        case 'chuan-hoa': am.chuanHoa = true; maAm.push(l.ma); break;
+        case 'ducking': am.giamNhacKhiNoi = true; maAm.push(l.ma); break;
+        case 'ha-nhac': haNhac.set(s.id, Math.min(haNhac.get(s.id) ?? Infinity, s.amLuong)); them(maHa, s.id, l.ma); break;
+        case 'cat-lang': {
+          // Đệm áp TRƯỚC khi gộp (theo giây dựng): đoạn đen (đệm 0) chồng đoạn lặng (đệm 0,25) vẫn cắt đúng phần của mỗi bên.
+          const dem = s.dem ?? DEM_CAT_LANG;
+          if (s.b - s.a > 2 * dem + (dem > 0 ? 0.1 : 0.02)) cat.push({ a: s.a + dem, b: s.b - dem, ma: [l.ma] });
+          else boQua.push({ ma: l.ma, lyDo: `đoạn ${so1(s.b - s.a)} s quá ngắn để cắt mà vẫn chừa ${so1(dem)} s mỗi đầu` });
+          break;
+        }
+        case 'phu-de-an-toan': pdAnToan = true; maPd.push(l.ma); break;
+        case 'ne-chong': neChong = true; maNe.push(l.ma); break;
+        case 'doi-lop': lop.set(s.id, { ...lop.get(s.id), ...(s.x !== undefined ? { x: s.x } : {}), ...(s.y !== undefined ? { y: s.y } : {}), ...(s.co !== undefined ? { co: s.co } : {}) }); them(maLop, s.id, l.ma); break;
+        case 'doi-thoi-gian-lop': lop.set(s.id, { ...lop.get(s.id), batDau: s.batDau, ketThuc: s.ketThuc }); them(maLop, s.id, l.ma); break;
         case 'sua-chu-lop': {
+          them(maLop, s.id, l.ma);
           // Tên lớp (nhãn trên timeline) mặc định = nội dung ⇒ đổi theo, khỏi còn nhãn sai chính tả.
           const cu = d.lop.find((x) => x.id === s.id);
           lop.set(s.id, { ...lop.get(s.id), noiDung: s.noiDung, ...(cu && cu.loai === 'chu' && cu.ten === cu.noiDung ? { ten: s.noiDung } : {}) });
           break;
         }
-        case 'sua-phu-de': phuDe.push({ t: s.t, chu: s.chu }); break;
-        case 'phu-de-vi-tri': pdViTri = s.viTri; break;
-        case 'doi-clip': clip.set(s.id, { ...clip.get(s.id), ...(s.a !== undefined ? { a: s.a } : {}), ...(s.b !== undefined ? { b: s.b } : {}) }); break;
+        case 'sua-phu-de': phuDe.push({ t: s.t, chu: s.chu }); maPhuDe.push(l.ma); break;
+        case 'phu-de-vi-tri': pdViTri = s.viTri; maPd.push(l.ma); break;
+        case 'doi-clip': clip.set(s.id, { ...clip.get(s.id), ...(s.a !== undefined ? { a: s.a } : {}), ...(s.b !== undefined ? { b: s.b } : {}) }); them(maClip, s.id, l.ma); break;
       }
     }
   }
   // Hạ nhạc / bật ducking làm tụt độ lớn tổng ⇒ bật luôn chuẩn hoá −14 LUFS, khỏi phải soát–xuất thêm một vòng.
+  const day = (l: Lenh, ma: string[]) => { lenh.push(l); maLenh.push(ma); };
   if ((haNhac.size || am.giamNhacKhiNoi) && !d.amThanh.chuanHoa) am.chuanHoa = true;
-  if (am.chuanHoa !== undefined || am.giamNhacKhiNoi !== undefined) lenh.push({ loai: 'datAmThanh', ...am });
-  for (const [id, amLuong] of haNhac) lenh.push({ loai: 'suaAmPhu', id, thayDoi: { amLuong } });
-  if (pdAnToan || pdViTri) lenh.push({ loai: 'datPhuDe', thayDoi: { ...(pdAnToan ? { vungAnToan: true } : {}), ...(pdViTri ? { viTri: pdViTri } : {}) } });
-  for (const [id, thayDoi] of lop) lenh.push({ loai: 'suaLop', id, thayDoi } as Lenh);
+  if (am.chuanHoa !== undefined || am.giamNhacKhiNoi !== undefined) day({ loai: 'datAmThanh', ...am }, maAm);
+  for (const [id, amLuong] of haNhac) day({ loai: 'suaAmPhu', id, thayDoi: { amLuong } }, maHa.get(id) ?? []);
+  if (pdAnToan || pdViTri) day({ loai: 'datPhuDe', thayDoi: { ...(pdAnToan ? { vungAnToan: true } : {}), ...(pdViTri ? { viTri: pdViTri } : {}) } }, maPd);
+  for (const [id, thayDoi] of lop) day({ loai: 'suaLop', id, thayDoi } as Lenh, maLop.get(id) ?? []);
   // Xén / nới clip (giây nguồn) — trước cắt lặng: khoảng cắt tính theo giây nguồn nên không lệch.
-  for (const [id, x] of clip) if (d.chuoi.some((c) => c.id === id)) lenh.push({ loai: 'suaClip', id, ...x });
-  // Né chồng SAU các lệnh dời lớp (nó xếp theo chỗ đã dời).
-  if (neChong) lenh.push({ loai: 'datKhung', danLai: true });
-  if (cat.length) {
-    // Gộp đoạn chồng nhau (lặng + khung đen trùng chỗ) — cắt hai lần một chỗ là mất thêm hình.
-    const gop: Doan[] = [];
-    for (const x of cat.sort((p, q) => p.a - q.a)) { const p = gop[gop.length - 1]; if (p && x.a <= p.b) p.b = Math.max(p.b, x.b); else gop.push({ ...x }); }
-    const khoang = gop.flatMap((x) => khoangNguon(d.chuoi, x.a, x.b));
-    if (khoang.length) lenh.push({ loai: 'catKhoangLang', khoang, dem: DEM_CAT_LANG });
+  for (const [id, x] of clip) {
+    if (d.chuoi.some((c) => c.id === id)) day({ loai: 'suaClip', id, ...x }, maClip.get(id) ?? []);
+    else for (const ma of maClip.get(id) ?? []) boQua.push({ ma, lyDo: `clip ${id} không còn trong bản dựng` });
   }
-  return { lenh, phuDe, soLoi };
+  // Né chồng SAU các lệnh dời lớp (nó xếp theo chỗ đã dời).
+  if (neChong) day({ loai: 'datKhung', danLai: true }, maNe);
+  if (cat.length) {
+    // Gộp đoạn chồng nhau (lặng + khung đen trùng chỗ) — cắt hai lần một chỗ là mất thêm hình. Đệm đã trừ ở trên ⇒ lệnh đệm 0.
+    const gop: Array<Doan & { ma: string[] }> = [];
+    for (const x of cat.sort((p, q) => p.a - q.a)) {
+      const p = gop[gop.length - 1];
+      if (p && x.a <= p.b) { p.b = Math.max(p.b, x.b); p.ma.push(...x.ma); } else gop.push({ ...x, ma: [...x.ma] });
+    }
+    const khoang = gop.flatMap((x) => khoangNguon(d.chuoi, x.a, x.b));
+    const ma = [...new Set(gop.flatMap((x) => x.ma))];
+    if (khoang.length) day({ loai: 'catKhoangLang', khoang, dem: 0 }, ma);
+    else for (const m of ma) boQua.push({ ma: m, lyDo: 'đoạn cắt nằm ngoài bản dựng' });
+  }
+  return { lenh, maLenh, phuDe, maPhuDe, boQua, soLoi };
+}
+
+/**
+ * Câu báo sau "Sửa": chỉ đếm lỗi mà MỌI lệnh của nó áp được. `hong` = mã lỗi ⇒ lý do không sửa được (lệnh bị từ chối,
+ * bị bỏ qua…). Đủ ⇒ "Đã sửa N lỗi"; thiếu ⇒ "Đã sửa X/N lỗi, Y lỗi không sửa được: <lý do>".
+ */
+export function tomTatSua(chon: LoiSoat[], hong: Map<string, string>): { daSua: LoiSoat[]; khong: LoiSoat[]; cau: string } {
+  const daSua = chon.filter((l) => !hong.has(l.ma));
+  const khong = chon.filter((l) => hong.has(l.ma));
+  if (!khong.length) return { daSua, khong, cau: `Đã sửa ${chon.length} lỗi` };
+  // Lý do không được chứa " — " (giao diện cắt câu ở đó) và gọn: gom lỗi cùng lý do.
+  const theoLyDo = new Map<string, string[]>();
+  for (const l of khong) {
+    const lyDo = (hong.get(l.ma) ?? '').replace(/\s+—\s+/g, ', ').replace(/\.+$/, '').trim() || 'lệnh bị từ chối';
+    theoLyDo.set(lyDo, [...(theoLyDo.get(lyDo) ?? []), TEN_LOAI_SOAT[l.loai].toLowerCase()]);
+  }
+  const ds = [...theoLyDo].slice(0, 3).map(([lyDo, loai]) => `${[...new Set(loai)].join(', ')}: ${lyDo}`);
+  return { daSua, khong, cau: `Đã sửa ${daSua.length}/${chon.length} lỗi, ${khong.length} lỗi không sửa được: ${ds.join('; ')}${theoLyDo.size > 3 ? '; …' : ''}` };
 }

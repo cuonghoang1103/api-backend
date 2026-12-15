@@ -209,7 +209,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   apPresetKenh: 'MIXER — áp preset cho kênh: giong-podcast ("Giọng podcast"), giong-am ("Giọng ấm") cho kenh giong; nhac-nen-diu ("Nhạc nền dịu") cho kenh nhac. preset null = đưa dải về mặc định (không xử lý). Vd {loai:"apPresetKenh", kenh:"giong", preset:"giong-podcast"}.',
   datKeyframeAm: 'Keyframe ÂM LƯỢNG (đường rubber-band) của một khối: id = id clip rãnh chính hoặc id âm thanh phụ; hoặc bỏ id và cho kenh = nhac | sfx | giong để áp cho mọi khối của kênh đó nằm trong khoảng. ha {tu, den, db, mem?} = hạ/nâng db dB từ giây DỰNG tu tới den, vào/ra mềm mem giây (mặc định 0,3) — vd hạ nhạc 12 dB trong 3 giây: {loai:"datKeyframeAm", kenh:"nhac", ha:{tu:10, den:13, db:-12}}. diem = [[giây kể từ ĐẦU khối, dB], …] thay cả đường; diem null = xoá đường. Bản xuất theo đúng đường này.',
   ...MO_TA_LENH_AM_TU_DONG,
-  catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
+  catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên (dem 0 = cắt đúng mép, đoạn ≥ 0,02 s); phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt). Đổi khung ⇒ mẫu motion / caption / chữ động TỰ DỰNG LẠI theo vùng an toàn mới (callout giữ đúng điểm chỉ) và tự né nhau; danLai true = chỉ dàn lại + né chồng ở khung hiện tại.',
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
@@ -877,7 +877,9 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     }
     case 'catKhoangLang': {
       const dem = so(lenh.dem) ? Math.max(0, Math.min(1, lenh.dem)) : 0.15;
-      const ds = (Array.isArray(lenh.khoang) ? lenh.khoang : []).filter((k) => k && typeof k.nguon === 'string' && so(k.a) && so(k.b) && k.b - k.a > 2 * dem + 0.1);
+      // dem 0 = cắt ĐÚNG mép (khung đen của Soát): đoạn ngắn / mẩu vắt qua chỗ nối vẫn phải cắt, không thì còn sót khung đen.
+      const toiThieu = dem > 0 ? 0.1 : 0.02;
+      const ds = (Array.isArray(lenh.khoang) ? lenh.khoang : []).filter((k) => k && typeof k.nguon === 'string' && so(k.a) && so(k.b) && k.b - k.a > 2 * dem + toiThieu);
       const cat: Array<[number, number]> = [];
       let T = 0;
       for (const c of d.chuoi) {
@@ -885,11 +887,14 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
           if (k.nguon !== c.nguon) continue;
           const a = Math.max(c.a, k.a + dem);
           const b = Math.min(c.b, k.b - dem);
-          if (b - a >= 0.1) cat.push([T + dungTai(c, a), T + dungTai(c, b)]);
+          if (b - a >= toiThieu) cat.push([T + dungTai(c, a), T + dungTai(c, b)]);
         }
         T += daiDung(c);
       }
       if (!cat.length) return { duAn: d, loi: 'Không có khoảng lặng nào đủ dài để cắt.' };
+      // Mẩu liền nhau qua chỗ nối clip ⇒ gộp theo giây dựng (xoaKhoang bỏ qua mẩu < 0,05 s ⇒ sót khung đen ở mép clip).
+      cat.sort((p, q) => p[0] - q[0]);
+      for (let i = cat.length - 1; i > 0; i -= 1) if (cat[i][0] <= cat[i - 1][1] + 1e-6) { cat[i - 1][1] = Math.max(cat[i - 1][1], cat[i][1]); cat.splice(i, 1); }
       const bo = cat.reduce((s2, [a, b]) => s2 + b - a, 0);
       if (bo >= T - 0.2) return { duAn: d, loi: 'Cả bản dựng đều im lặng — không cắt.' };
       let x = d;

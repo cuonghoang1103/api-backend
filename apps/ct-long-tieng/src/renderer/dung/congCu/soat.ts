@@ -17,7 +17,7 @@ import { batDauClip, tongDaiChuoi, viTriTrongChuoi } from '../../../shared/chuoi
 import { tuTrenTimeline, type Tu } from '../../../shared/phuDeDong';
 import { dungTai } from '../../../shared/toc';
 import {
-  dinhGio, lenhSuaSoat, soat, soatBoCuc, TEN_LOAI_SOAT, type DoBanXuat, type HopChu, type LoiSoat,
+  dinhGio, lenhSuaSoat, soat, soatBoCuc, TEN_LOAI_SOAT, tomTatSua, type DoBanXuat, type HopChu, type LoiSoat,
 } from '../../../shared/soatBanXuat';
 import { chonKhungDep, chuanHoaChuong, chuanHoaHashtag, gioYoutube, ngatChuThumbnail, tepChuGoi, ungVienChuong, type MauMat, type UngVienKhung } from '../../../shared/goiDangBai';
 import { canhBaoPhanPhoiLai, ghiNguonChoDuAn, mucKhongPhanPhoiLai } from '../../../shared/khoLoi';
@@ -163,32 +163,41 @@ export async function suaLoiSoat(n: NguCanhTroLy, ma: string[] | null): Promise<
   if (!kq) return { loi: 'Chưa soát — gọi soat_ban_xuat trước.' };
   const chon = kq.loi.filter((l) => l.sua.length && (!ma || ma.includes(l.ma)));
   if (!chon.length) return { ketQua: 'Không có lỗi nào sửa tự động được.' };
-  const { lenh, phuDe } = lenhSuaSoat(chon, n.duAn);
+  const { lenh, maLenh, phuDe, maPhuDe, boQua } = lenhSuaSoat(chon, n.duAn);
+  // Mã lỗi ⇒ lý do không sửa được. Chỉ lỗi KHÔNG có ở đây mới được đếm là "đã sửa" (trước 16/12 đếm cả lệnh bị từ chối).
+  const hong = new Map(boQua.map((x) => [x.ma, x.lyDo] as const));
   const m = await tl();
   const gop = m.layLuotGop() ?? `${TIEN_TO_LUOT}soat-${Date.now()}`;
   const ra: string[] = [];
-  for (const l of lenh) {
+  lenh.forEach((l, i) => {
     const r = n.thucHien(l, gop);
     ra.push(`${l.loai}${r.loi ? `: LỖI ${r.loi}` : ''}`);
-  }
+    if (r.loi) for (const ma of maLenh[i] ?? []) if (!hong.has(ma)) hong.set(ma, r.loi);
+  });
   // Phụ đề (.srt): giây dựng ⇒ (nguồn, giây nguồn) theo chuỗi TRƯỚC khi cắt — nên đổi từ chuỗi cũ.
   let pd = '';
   if (phuDe.length) {
     const theoNguon = new Map<string, Array<{ t: number; chu: string }>>();
-    for (const p of phuDe) {
+    const maNguon = new Map<string, string[]>();
+    phuDe.forEach((p, i) => {
       const vt = viTriTrongChuoi(chuoiLucSoat ?? n.duAn.chuoi, p.t);
-      if (!vt) continue;
+      if (!vt) { if (!hong.has(maPhuDe[i])) hong.set(maPhuDe[i], 'câu phụ đề nằm ngoài bản dựng'); return; }
       const c = (chuoiLucSoat ?? n.duAn.chuoi)[vt.i];
       theoNguon.set(c.nguon, [...(theoNguon.get(c.nguon) ?? []), { t: vt.tn, chu: p.chu }]);
-    }
+      maNguon.set(c.nguon, [...(maNguon.get(c.nguon) ?? []), maPhuDe[i]]);
+    });
     for (const [nguon, sua] of theoNguon) {
       const r = await m.xuLyCongCuTroLy('sua_phu_de', { nguon: nguon || n.mucId, sua }, n);
       pd += ` Phụ đề ${nguon || 'video chính'}: ${r.loi ?? String(r.ketQua)}`;
+      if (r.loi) for (const ma of maNguon.get(nguon) ?? []) if (!hong.has(ma)) hong.set(ma, r.loi);
     }
   }
-  ketQuaSoat = { ...kq, loi: kq.loi.filter((l) => !chon.includes(l)) };
+  const t = tomTatSua(chon, hong);
+  // Lỗi không sửa được VẪN nằm trong danh sách (người dùng còn thấy, còn bấm lại được).
+  ketQuaSoat = { ...kq, loi: kq.loi.filter((l) => !t.daSua.includes(l)) };
   baoDoi();
-  return { ketQua: `Đã sửa ${chon.length} lỗi bằng ${lenh.length} lệnh (${ra.join(', ')}) — MỘT bước ⌘Z.${pd} Giờ XUẤT LẠI (mo_xuat) rồi soat_ban_xuat để kiểm.` };
+  if (!t.daSua.length) return { loi: `${t.cau}.` };
+  return { ketQua: `${t.cau} — MỘT bước ⌘Z (${lenh.length} lệnh: ${ra.join(', ')}).${pd} Giờ XUẤT LẠI (mo_xuat) rồi soat_ban_xuat để kiểm.` };
 }
 /** Chuỗi clip lúc soát (mốc của lỗi tính theo chuỗi này). */
 let chuoiLucSoat: DuAn['chuoi'] | null = null;

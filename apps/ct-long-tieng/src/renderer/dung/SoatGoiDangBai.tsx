@@ -77,7 +77,10 @@ function HopSoat({ mucId, tepDau, tua, baoToast, dong }: { mucId: string; tepDau
     datDang(null);
     if (r.loi) { datLoi(r.loi); return; }
     datDaSua(true);
-    baoToast(String(r.ketQua).split(' — ')[0]);
+    // Câu trước " — " = số lỗi ĐÃ sửa thật; có lỗi không sửa được thì nêu luôn lý do trên thanh lỗi.
+    const cau = String(r.ketQua).split(' — ')[0];
+    baoToast(cau);
+    if (cau.includes('không sửa được')) datLoi(cau);
   };
   // Cùng đường mo_xuat của Trợ lý; bản đã soát xuất theo preset (TikTok, YouTube…) ⇒ xuất lại ĐÚNG preset đó.
   const xuatLai = () => {

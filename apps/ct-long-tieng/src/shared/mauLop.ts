@@ -6,7 +6,8 @@
  * kèm MẶT NẠ hình (elip / chữ nhật, feather, đảo). Lớp nối tiếp: lớp của CLIP trước, lớp của DỰ ÁN sau.
  *
  * Xem trước = bản xuất nhờ NƯỚNG: các lớp không mặt nạ liền nhau gộp thành MỘT LUT 3D 33³ (`baLutMau`) — WebGL dùng nó làm
- * texture 3D (song tuyến ba chiều), ffmpeg dùng đúng các số đó ở tệp .cube (`lut3d interp=trilinear`). Lớp có mặt nạ là
+ * texture 3D (song tuyến ba chiều), ffmpeg dùng đúng các số đó ở tệp .cube (`lut3d interp=tetrahedral` — lệch trilinear ≤ 2/255 ở
+ * rất ít điểm, nhanh hơn ~30 %). Lớp có mặt nạ là
  * một khâu riêng: LUT của lớp + mặt nạ xám (công thức `giaTriMatNa` = biểu thức geq `geqMatNa` = GLSL ở xemMauLop.ts) ⇒
  * `maskedmerge`. Đổi YUV⇄RGB theo BT.709 tv bằng thẻ `setparams` như look K1 (mau709.ts).
  */
@@ -516,28 +517,37 @@ const thoat = (p: string) => p.replace(/\\/g, '/').replace(/:/g, '\\\\:').replac
 
 /**
  * Khâu màu (tệp .cube tuyệt đối + mặt nạ) lên luồng W×H (nhãn `vao` ⇒ `ra`, yuv420p). LUT chạy trên RGBA gói (nhanh hơn
- * gbrp ~3×, đo K1); khâu có mặt nạ: mặt nạ xám dựng MỘT khung bằng geq rồi lặp, đổi gbrp bằng mergeplanes (chép mặt phẳng
- * nguyên vẹn) ⇒ maskedmerge(gốc, đã chỉnh, mặt nạ).
+ * gbrp ~3×, đo K1); khâu có mặt nạ: mặt nạ xám dựng MỘT khung bằng geq, đổi gbrp bằng mergeplanes (chép mặt phẳng nguyên
+ * vẹn) rồi mới lặp ⇒ maskedmerge(gốc, đã chỉnh, mặt nạ).
+ *
+ * maskedmerge (ffmpeg 6.0) KHÔNG có `shortest` và chạy tới hết luồng DÀI nhất: mặt nạ lặp vô hạn = treo. Biết `dai` (giây
+ * của luồng vào) ⇒ lặp đủ ceil(dai·fps)+2 khung rồi `trim=duration=dai` cắt phần thừa (khung thừa mang pts sau `dai`).
+ * Không biết ⇒ lặp vô hạn + `blend shortest=1` để cắt theo luồng gốc — đúng nhưng chậm ~3× (đo 1080p: 15,3 s vs 5,8 s).
  */
-export function locMauLop(khau: Array<{ cube: string; matNa: MatNaMau | null }>, W: number, H: number, fps: number, vao: string, ra: string, the = ''): string[] {
+export function locMauLop(khau: Array<{ cube: string; matNa: MatNaMau | null }>, W: number, H: number, fps: number, vao: string, ra: string, the = '', dai?: number): string[] {
   if (!khau.length) return [`${vao}null${ra}`];
   const n = (x: string) => `[ml${the}${x}]`;
-  const lut = (c: string) => `lut3d=file='${thoat(c)}':interp=trilinear`;
+  const lut = (c: string) => `lut3d=file='${thoat(c)}':interp=tetrahedral`; // tứ diện: nhanh hơn trilinear ~30 % (đo 1080p), lệch ≤ 2/255 ở rất ít điểm
   const loc: string[] = [];
+  const biet = typeof dai === 'number' && dai > 0;
+  const soLap = biet ? Math.ceil(dai * fps) + 1 : -1; // loop=k ⇒ k+1 khung
   let cur = vao;
   let dau = `${sangRgb('rgba')},`;
   khau.forEach((k, i) => {
     const o = n(`o${i}`);
     if (!k.matNa) { loc.push(`${cur}${dau}${lut(k.cube)}${o}`); dau = ''; cur = o; return; }
-    // maskedmerge (6.0) không có `shortest` và chạy tới hết luồng DÀI nhất ⇒ mặt nạ lặp vô hạn được "cắt" theo đúng độ dài
-    // luồng gốc bằng blend normal (độ mờ 1 = lấy nguyên mặt nạ) có shortest=1.
+    const matNa = `color=c=black:s=${W}x${H}:r=${fps},format=gray,geq=lum='${geqMatNa(k.matNa, W, H)}',trim=end_frame=1,`
+      + `mergeplanes=map0s=0:map0p=0:map1s=0:map1p=0:map2s=0:map2p=0:format=gbrp,loop=loop=${soLap}:size=1:start=0,setsar=1`;
     loc.push(`${cur}${dau}split=2${n(`a${i}`)}${n(`b${i}`)}`,
-      `${n(`b${i}`)}${lut(k.cube)},format=gbrp,setsar=1${n(`c${i}`)}`,
-      `${n(`a${i}`)}format=gbrp,setsar=1,split=2${n(`d${i}`)}${n(`e${i}`)}`,
-      `color=c=black:s=${W}x${H}:r=${fps},format=gray,geq=lum='${geqMatNa(k.matNa, W, H)}',trim=end_frame=1,loop=loop=-1:size=1:start=0,`
-        + `mergeplanes=map0s=0:map0p=0:map1s=0:map1p=0:map2s=0:map2p=0:format=gbrp,setsar=1${n(`f${i}`)}`,
-      `${n(`f${i}`)}${n(`e${i}`)}blend=all_mode=normal:all_opacity=1:shortest=1,format=gbrp${n(`m${i}`)}`,
-      `${n(`d${i}`)}${n(`c${i}`)}${n(`m${i}`)}maskedmerge,format=rgba${o}`);
+      `${n(`b${i}`)}${lut(k.cube)},format=gbrp,setsar=1${n(`c${i}`)}`);
+    if (biet) {
+      loc.push(`${n(`a${i}`)}format=gbrp,setsar=1${n(`d${i}`)}`, `${matNa}${n(`m${i}`)}`,
+        `${n(`d${i}`)}${n(`c${i}`)}${n(`m${i}`)}maskedmerge,trim=duration=${Math.round(dai * 1e6) / 1e6},format=rgba${o}`);
+    } else {
+      loc.push(`${n(`a${i}`)}format=gbrp,setsar=1,split=2${n(`d${i}`)}${n(`e${i}`)}`, `${matNa}${n(`f${i}`)}`,
+        `${n(`f${i}`)}${n(`e${i}`)}blend=all_mode=normal:all_opacity=1:shortest=1,format=gbrp${n(`m${i}`)}`,
+        `${n(`d${i}`)}${n(`c${i}`)}${n(`m${i}`)}maskedmerge,format=rgba${o}`);
+    }
     dau = '';
     cur = o;
   });

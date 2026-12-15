@@ -141,9 +141,9 @@ export function KinhDoMau() {
         </svg>
       </div>
       <canvas ref={cvH} width={320} height={60} aria-label="Histogram RGB" style={{ width: '100%', borderRadius: 4 }} />
-      <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+      <div className="hang-nut">
         <button className="nut trong nho" onClick={() => ve()}>Đo</button>
-        <label className="hang" style={{ gap: 4 }}><input type="checkbox" checked={!!tuDong} onChange={(e) => datTuDong(e.target.checked)} />Tự cập nhật</label>
+        <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><input type="checkbox" checked={!!tuDong} onChange={(e) => datTuDong(e.target.checked)} />Tự cập nhật</label>
         <span className="goi-y">{ms ? `${ms} ms/lần` : ''}</span>
       </div>
       {so && (

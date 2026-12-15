@@ -388,7 +388,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
       const ml = t.mauLop?.[i];
       loc.push(...locVua(vVao, vua, W, H, ml?.length ? `[vq${i}]` : `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
-      if (ml?.length) loc.push(...locMauLop(ml, W, H, t.fps, `[vq${i}]`, `[v${i}]`, `${i}_`));
+      if (ml?.length) loc.push(...locMauLop(ml, W, H, t.fps, `[vq${i}]`, `[v${i}]`, `${i}_`, Number(s3(daiTong))));
     }
     if (t.coTieng && !t.chiHinh) {
       const kf = locKf(c.kfAm);

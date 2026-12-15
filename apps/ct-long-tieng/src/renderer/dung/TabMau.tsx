@@ -8,6 +8,7 @@ import type { DuAn } from '../../shared/duAn';
 import { viTriTrongChuoi } from '../../shared/chuoi';
 import { DAI_MAU, type DaiMau } from '../../shared/hieuUng';
 import { bangCong, MAT_NA_MAC_DINH, MAU_LOP, type Banh, type Diem, type LopMau, type MatNaMau } from '../../shared/mauLop';
+import { Icon } from '../Hinh';
 import { Truot } from './BangHieuUng';
 import { useKho } from './KhoLuoi';
 import { KinhDoMau } from './KinhDoMau';
@@ -124,22 +125,24 @@ export function TabMau({ duAn, t, chon, thucHien, mucId }: { duAn: DuAn; t: numb
     <>
       <h3>Chỉnh màu nhiều lớp</h3>
       <span className="goi-y">Lớp nối tiếp như node DaVinci: lớp của clip áp trước, rồi lớp của dự án, rồi look. Xem trước bằng GPU dùng chung LUT với bản xuất.</span>
-      <div className="thuoc-tinh" style={{ padding: 0 }}>
-        <label>Áp cho</label>
-        <div className="phan-doan" style={{ flexDirection: 'row' }}>
+      <div className="hang-nut">
+        <span className="goi-y">Áp cho</span>
+        <div className="phan-doan">
           <button aria-pressed={laClip} disabled={!clip} onClick={() => datPhamVi('clip')} data-goi-y="Clip đang chọn (không chọn thì clip ở đầu phát)">{clip ? `Clip ${iClip + 1}` : 'Clip'}</button>
           <button aria-pressed={!laClip} onClick={() => datPhamVi('du-an')}>Cả dự án</button>
         </div>
-        <label>So sánh</label>
-        <div className="phan-doan" style={{ flexDirection: 'row' }}>
+      </div>
+      <div className="hang-nut">
+        <span className="goi-y">So sánh</span>
+        <div className="phan-doan">
           <button aria-pressed={ss.che === 'tat'} onClick={() => soSanhMau.dat({ che: 'tat' })}>Tắt</button>
-          <button aria-pressed={ss.che === 'chia'} onClick={() => soSanhMau.dat({ che: 'chia' })} data-goi-y="Trái = gốc, phải = đã chỉnh — kéo đường chia trên khung xem">Chia đôi</button>
+          <button aria-pressed={ss.che === 'chia'} onClick={() => soSanhMau.dat({ che: 'chia' })} data-goi-y="Trái = gốc, phải = đã chỉnh — kéo đường chia trên khung xem">Chia</button>
           <button aria-pressed={ss.che === 'goc'} onPointerDown={() => soSanhMau.dat({ che: 'goc' })} onPointerUp={() => soSanhMau.dat({ che: 'tat' })} onPointerLeave={() => { if (soSanhMau.lay().che === 'goc') soSanhMau.dat({ che: 'tat' }); }}
             data-goi-y="Bấm giữ để xem bản gốc">Giữ xem gốc</button>
         </div>
       </div>
 
-      <div className="hang" style={{ gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
+      <div className="hang-nut">
         <select className="o-nhap" value={mauMoi} onChange={(e) => datMauMoi(e.target.value)} aria-label="Mẫu lớp">
           {Object.entries(MAU_LOP).map(([k, m]) => <option key={k} value={k} title={m.moTa}>{m.ten}</option>)}
         </select>
@@ -148,14 +151,14 @@ export function TabMau({ duAn, t, chon, thucHien, mucId }: { duAn: DuAn; t: numb
       {ds.length === 0 && <span className="goi-y">{laClip ? `Clip ${iClip + 1}` : 'Dự án'} chưa có lớp chỉnh màu. Hai lớp hay dùng: "Sáng mặt người" và "Hạ nền".</span>}
       <div style={{ display: 'grid', gap: 3 }}>
         {ds.map((l, i) => (
-          <div key={l.id} className="hang" style={{ gap: 4, alignItems: 'center' }}>
+          <div key={l.id} style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr) auto auto auto', gap: 4, alignItems: 'center' }}>
             <input type="checkbox" checked={l.bat} aria-label={`Bật lớp ${l.ten}`} onChange={(e) => thucHien({ loai: 'lopMau', hanhDong: 'sua', id: l.id, thayDoi: { bat: e.target.checked }, ...theo })} />
-            <button className="nut trong nho" aria-pressed={lop?.id === l.id} style={{ flex: 1, justifyContent: 'flex-start' }} onClick={() => datIdLop(l.id)}>
-              {i + 1}. {l.ten}{l.matNa ? ' · mặt nạ' : ''}{l.manh < 0.999 ? ` · ${Math.round(l.manh * 100)} %` : ''}
+            <button className="nut trong nho" aria-pressed={lop?.id === l.id} style={{ justifyContent: 'flex-start', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} onClick={() => datIdLop(l.id)}>
+              {i + 1}. {l.ten}{l.matNa ? ' (mặt nạ)' : ''}{l.manh < 0.999 ? ` · ${Math.round(l.manh * 100)} %` : ''}
             </button>
-            <button className="nut trong nho" disabled={i === 0} aria-label="Lên" onClick={() => thucHien({ loai: 'lopMau', hanhDong: 'thuTu', id: l.id, viTri: i - 1, ...theo })}>↑</button>
-            <button className="nut trong nho" disabled={i === ds.length - 1} aria-label="Xuống" onClick={() => thucHien({ loai: 'lopMau', hanhDong: 'thuTu', id: l.id, viTri: i + 1, ...theo })}>↓</button>
-            <button className="nut trong nho" aria-label="Xoá lớp" onClick={() => thucHien({ loai: 'lopMau', hanhDong: 'xoa', id: l.id, ...theo })}>Xoá</button>
+            <button className="nut trong nho vuong" disabled={i === 0} aria-label="Lên" onClick={() => thucHien({ loai: 'lopMau', hanhDong: 'thuTu', id: l.id, viTri: i - 1, ...theo })}>↑</button>
+            <button className="nut trong nho vuong" disabled={i === ds.length - 1} aria-label="Xuống" onClick={() => thucHien({ loai: 'lopMau', hanhDong: 'thuTu', id: l.id, viTri: i + 1, ...theo })}>↓</button>
+            <button className="nut trong nho vuong" aria-label="Xoá lớp" data-goi-y="Xoá lớp" onClick={() => thucHien({ loai: 'lopMau', hanhDong: 'xoa', id: l.id, ...theo })}>{Icon.xoa(13)}</button>
           </div>
         ))}
       </div>
@@ -166,7 +169,7 @@ export function TabMau({ duAn, t, chon, thucHien, mucId }: { duAn: DuAn; t: numb
           <div className="thuoc-tinh" style={{ padding: 0 }}>
             <Truot nhan="Độ mạnh" gt={lop.manh} min={0} max={1} buoc={0.01} doi={(v) => sua({ manh: v }, 'manh')} donVi="%" />
           </div>
-          <div className="hang" style={{ gap: 4, justifyContent: 'space-between', flexWrap: 'wrap' }}>
+          <div className="hang-nut" style={{ justifyContent: 'space-between' }}>
             {BANH.map((b) => <BanhXeMau key={b.k} ten={b.ten} gt={lop[b.k]} doi={(v) => sua({ [b.k]: v } as Partial<LopMau>, b.k)} />)}
           </div>
           <div className="thuoc-tinh" style={{ padding: 0 }}>
@@ -176,11 +179,11 @@ export function TabMau({ duAn, t, chon, thucHien, mucId }: { duAn: DuAn; t: numb
             <Truot nhan="Nhiệt độ" gt={lop.nhietDo} min={-1} max={1} buoc={0.01} doi={(v) => sua({ nhietDo: v }, 'nd')} />
             <Truot nhan="Tint" gt={lop.tint} min={-1} max={1} buoc={0.01} doi={(v) => sua({ tint: v }, 'tint')} />
             <label>Đường cong</label>
-            <div className="phan-doan" style={{ flexDirection: 'row' }}>
+            <div className="phan-doan">
               {(['tong', 'r', 'g', 'b'] as const).map((k) => <button key={k} aria-pressed={kenh === k} onClick={() => datKenh(k)}>{k === 'tong' ? 'Tổng' : k.toUpperCase()}</button>)}
             </div>
           </div>
-          <div className="hang" style={{ gap: 6, alignItems: 'flex-end' }}>
+          <div className="hang-nut" style={{ alignItems: 'flex-end' }}>
             <SuaCong diem={lop.cong[kenh]} mau={{ tong: '#888', r: '#e33', g: '#3d3', b: '#36f' }[kenh]} doi={(d) => sua({ cong: { ...lop.cong, [kenh]: d } }, `cong-${kenh}`)} />
             <button className="nut trong nho" onClick={() => sua({ cong: { ...lop.cong, [kenh]: [] } })}>Thẳng lại</button>
           </div>
@@ -209,7 +212,7 @@ export function TabMau({ duAn, t, chon, thucHien, mucId }: { duAn: DuAn; t: numb
             </select>
             {lop.lut && <Truot nhan="Độ mạnh LUT" gt={lop.lut.manh} min={0} max={1} buoc={0.01} doi={(v) => sua({ lut: { ...lop.lut!, manh: v } }, 'lut')} donVi="%" />}
             <label>Mặt nạ</label>
-            <div className="phan-doan" style={{ flexDirection: 'row' }}>
+            <div className="phan-doan">
               <button aria-pressed={!lop.matNa} onClick={() => sua({ matNa: null })}>Không</button>
               <button aria-pressed={lop.matNa?.hinh === 'elip'} onClick={() => matNa({ hinh: 'elip' })}>Elip</button>
               <button aria-pressed={lop.matNa?.hinh === 'chu-nhat'} onClick={() => matNa({ hinh: 'chu-nhat' })}>Chữ nhật</button>
@@ -223,9 +226,9 @@ export function TabMau({ duAn, t, chon, thucHien, mucId }: { duAn: DuAn; t: numb
                 <Truot nhan="Xoay" gt={lop.matNa.xoay} min={-180} max={180} buoc={1} hs={1} donVi="°" doi={(v) => matNa({ xoay: v }, 'mxoay')} />
                 <Truot nhan="Feather" gt={lop.matNa.mem} min={0} max={1} buoc={0.01} doi={(v) => matNa({ mem: v }, 'mmem')} donVi="%" />
                 <label>Vùng</label>
-                <div className="phan-doan" style={{ flexDirection: 'row' }}>
-                  <button aria-pressed={!lop.matNa.dao} onClick={() => matNa({ dao: false })}>Trong hình</button>
-                  <button aria-pressed={lop.matNa.dao} onClick={() => matNa({ dao: true })}>Ngoài hình</button>
+                <div className="phan-doan">
+                  <button aria-pressed={!lop.matNa.dao} onClick={() => matNa({ dao: false })}>Trong</button>
+                  <button aria-pressed={lop.matNa.dao} onClick={() => matNa({ dao: true })}>Ngoài</button>
                 </div>
               </>
             )}
@@ -252,14 +255,17 @@ export function TabMau({ duAn, t, chon, thucHien, mucId }: { duAn: DuAn; t: numb
           {anhThamChieu && <option value="__anh">Ảnh · {anhThamChieu.ten}</option>}
         </select>
         <label>Hoặc ảnh</label>
-        <input type="file" accept="image/*" aria-label="Ảnh tham chiếu" onChange={(e) => { const f = e.target.files?.[0]; if (f) datAnhThamChieu({ ten: f.name, url: URL.createObjectURL(f) }); }} />
+        <label className="nut trong nho" style={{ justifySelf: 'start' }}>
+          Chọn ảnh…
+          <input type="file" accept="image/*" aria-label="Ảnh tham chiếu" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) datAnhThamChieu({ ten: f.name, url: URL.createObjectURL(f) }); }} />
+        </label>
         <label>Cách</label>
-        <div className="phan-doan" style={{ flexDirection: 'row' }}>
-          <button aria-pressed={cach === 'thong-ke'} onClick={() => datCach('thong-ke')}>Thống kê Lab</button>
+        <div className="phan-doan">
+          <button aria-pressed={cach === 'thong-ke'} onClick={() => datCach('thong-ke')} data-goi-y="Trung bình + độ lệch trong Lab">Lab</button>
           <button aria-pressed={cach === 'histogram'} onClick={() => datCach('histogram')}>Histogram</button>
         </div>
       </div>
-      <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+      <div className="hang-nut">
         <button className="nut trong nho" disabled={!clip || khop.dang || (!thamChieu && !anhThamChieu)} onClick={() => void chayKhop()}>{khop.dang ? 'Đang đo…' : 'Khớp màu'}</button>
         {khop.kq && <span className="goi-y">{khop.kq}</span>}
         {khop.loi && <span className="goi-y">{khop.loi}</span>}

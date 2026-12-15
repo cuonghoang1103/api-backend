@@ -784,7 +784,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   // J6: lớp chỉnh màu của clip ở giây T (cùng khâu với bản xuất), ngay sau khi vừa khung.
   const ml = await khauMauCuaClip(d, [c]);
   if (typeof ml === 'string') return { ok: false, loi: ml };
-  if (ml[0]) { loc[loc.length - 1] = loc[loc.length - 1].replace(/\[v0\]$/, '[vq0]'); loc.push(...locMauLop(ml[0], W, H, 30, '[vq0]', '[v0]')); }
+  if (ml[0]) { loc[loc.length - 1] = loc[loc.length - 1].replace(/\[v0\]$/, '[vq0]'); loc.push(...locMauLop(ml[0], W, H, 30, '[vq0]', '[v0]', '', 1 / 30)); }
   if (lopPhu && d.mau.lopPhu) {
     loc.push(...locMau(d.mau, lut, '[v0]', '[m0]'));
     loc.push(`[1:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},format=gbrp[lp]`, `[m0]${sangRgb('gbrp')}[m1]`, `[m1][lp]blend=all_mode=${BLEND_FFMPEG[d.mau.lopPhu.cheDo]}:all_opacity=${d.mau.lopPhu.doMo}[ra]`);

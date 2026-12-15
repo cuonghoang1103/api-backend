@@ -62,4 +62,16 @@ describe('J6 bản xuất ⇄ xem trước (ffmpeg thật)', () => {
     console.log(`[J6] xuất ⇄ phép tính xem trước: ΔE00 TB ${(s / n).toFixed(3)}, max ${mx.toFixed(2)}`);
     expect(s / n).toBeLessThan(1);
   });
+
+  it('khâu mặt nạ KẾT THÚC đúng số khung của luồng vào (có / không có độ dài) — maskedmerge 6.0 không có shortest', () => {
+    const tep = path.join(tam, 'dem.cube');
+    fs.writeFileSync(tep, cubeText(baLutMau([chuanHoaLopMau({ ...LOP_MAU_TRONG, ...MAU_LOP['sang-mat'].lop, id: 'a' })!]), 17, 't', BU_FFMPEG));
+    const khau = [{ cube: tep, matNa: MAU_LOP['sang-mat'].lop.matNa! }, { cube: tep, matNa: MAU_LOP['ha-nen'].lop.matNa! }];
+    for (const dai of [1.5, undefined]) {
+      const r = chayFf(['-v', 'error', '-f', 'lavfi', '-i', `testsrc=s=${W}x${H}:r=30:d=1.5,format=yuv420p`, '-filter_complex', locMauLop(khau, W, H, 30, '[0:v]', '[o]', '', dai).join(';'),
+        '-map', '[o]', '-f', 'framecrc', 'pipe:1'], true);
+      expect(r.ma, r.err).toBe(0);
+      expect(String(r.out).trim().split('\n').filter((l) => /^0,/.test(l)).length).toBe(45);
+    }
+  });
 });

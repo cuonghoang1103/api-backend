@@ -456,6 +456,7 @@ function dangKyIpc(): void {
     const k = d && typeof d.a === 'number' && typeof d.b === 'number' && Number.isFinite(d.a) && d.b > d.a ? { a: Math.max(0, d.a), b: Math.min(d.b, d.a + 5) } : null;
     return doTiengThu(p, k);
   });
+  xuLy(KENH.doAmKenh, (id: unknown, d: unknown, buoc: unknown) => { const m = kiemMucId(id); return m ? dung.doAmDuAn(hang.thuMucKetQua, m, d, buoc) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   xuLy(KENH.lamSachNghe, async (id: unknown, ban: unknown, nguon: unknown, a: unknown, b: unknown, ch: unknown, al: unknown) => {
     const p = await tepNguonAm(id, ban, nguon);
     if (!p) return { ok: false, loi: 'Không tìm thấy tệp của nguồn.' };

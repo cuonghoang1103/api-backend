@@ -1,0 +1,59 @@
+[
+ {
+  "name": "mixer",
+  "description": "MIXER của dự án: dải kênh cho ba kênh tiếng + master. kenh: giong (tiếng rãnh chính sau làm sạch: video / lồng tiếng / mic rời) | nhac (mọi nhạc nền, trước ducking) | sfx (hiệu ứng + tiếng video phủ) | master. Mỗi dải: EQ 4 băng → máy nén → cổng ồn → de-esser → chặn đỉnh → cần gạt, từng khối bật/tắt. hanhDong: \"xem\" (mặc định — trả thiết lập từng kênh, đáp tuyến EQ ở 100/250/1k/3,5k/8k Hz, master, danh sách preset) | \"preset\" {kenh, preset: giong-podcast | giong-am | nhac-nen-diu | null = về mặc định} | \"dat\" {kenh, thayDoi} — thayDoi gộp đè: amLuong (dB −60..12), tat, eq {bat, bang: [4 phần tử {kieu thap|dinh|cao, f Hz, g dB, q}; null = giữ băng đó]}, nen {bat, nguong dBFS, tiLe, tanCong ms, nha ms, bu dB}, cong {bat, nguong dBFS, giam dB âm, tanCong, nha}, deEss {bat, manh 0..1}, chan {bat, tran dBFS}; kenh master: {chan: {bat, tran}, lufs (LUFS mục tiêu −24..−9)}. Một bước ⌘Z. Xem trước (\"Nghe như bản xuất\") và bản xuất dùng cùng thuật toán. Sau khi chỉnh nên gọi do_am để báo số đo.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "hanhDong": {
+     "type": "string",
+     "enum": [
+      "xem",
+      "dat",
+      "preset"
+     ]
+    },
+    "kenh": {
+     "type": "string",
+     "enum": [
+      "giong",
+      "nhac",
+      "sfx",
+      "master"
+     ]
+    },
+    "preset": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "giong-podcast | giong-am | nhac-nen-diu | null"
+    },
+    "thayDoi": {
+     "type": "object",
+     "description": "Phần thay đổi của dải kênh (gộp đè)."
+    }
+   }
+  }
+ },
+ {
+  "name": "do_am",
+  "hetGioMs": 300000,
+  "description": "ĐO ÂM như bản xuất: dựng riêng phần tiếng của dự án (không dựng hình) rồi đo bằng ffmpeg ebur128 — LUFS tích hợp, đỉnh thật (dBTP), đỉnh mẫu, LRA của TỪNG kênh (giong / nhac / sfx, đo sau dải kênh của mixer) và của master (bản trộn cuối sau ducking + chuẩn hoá + chặn đỉnh). buoc (giây, 0,1–10) ⇒ kèm theoGio = [[giây dựng, LUFS tức thời]] để kiểm keyframe âm lượng / ducking theo thời gian; tu / den (giây dựng) lọc khoảng của theoGio. Trả thêm số đo ghi lúc xuất gần nhất và số đang hiện trên đồng hồ xem trước (nếu đang bật \"Nghe như bản xuất\"). Mất vài giây tới vài chục giây theo độ dài.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "buoc": {
+     "type": "number",
+     "description": "Bước thời gian (giây) của độ to tức thời; bỏ trống = chỉ số tổng."
+    },
+    "tu": {
+     "type": "number"
+    },
+    "den": {
+     "type": "number"
+    }
+   }
+  }
+ }
+]

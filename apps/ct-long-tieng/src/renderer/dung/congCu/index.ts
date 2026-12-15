@@ -20,6 +20,7 @@ import { CONG_CU_CONG_THUC } from './congThuc';
 import { CONG_CU_QUAY } from './quay';
 import { CONG_CU_MULTICAM } from './multicam';
 import { CONG_CU_KHOI_VAI } from './khoiVai';
+import { CONG_CU_MIXER } from './mixer';
 import { CONG_CU_TU_ZOOM } from './tuZoom';
 import { CONG_CU_DANG_BAI } from './dangBai';
 import { CONG_CU_LENH_NOI } from './lenhNoi';
@@ -42,6 +43,7 @@ export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_QUAY,
   ...CONG_CU_MULTICAM,
   ...CONG_CU_KHOI_VAI,
+  ...CONG_CU_MIXER,
   ...CONG_CU_TU_ZOOM,
   ...CONG_CU_DANG_BAI,
   ...CONG_CU_LENH_NOI,

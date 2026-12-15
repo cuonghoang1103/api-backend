@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import type { AmPhu } from '../../shared/duAn';
 import { bamTheo, DAN_PHAT, heSoMo, lechVong } from '../../shared/bamAm';
 import { heSoChuanHoa } from '../../shared/kho';
+import { heSoKf } from '../../shared/mixer';
 import { urlKho } from './KhoLuoi';
 import { boThe, datAmLuongThe, dungChe, taoThe, treDoThi, useNgheBat } from './ngheNhuXuat';
 
@@ -72,7 +73,7 @@ export function useAmPhuXemTruoc(ds: AmPhu[], t: number, dangPhat: boolean): voi
       }
       const chuKy = x.lapLai && x.thoiLuongTep > 0.5 ? x.thoiLuongTep : 0;
       a.loop = x.lapLai;
-      datAmLuongThe(a, heSoChuanHoa(x.lufs) * x.amLuong * heSoMo(Math.max(t, x.batDau), x.batDau, x.ketThuc, x.moVao, x.moRa));
+      datAmLuongThe(a, heSoChuanHoa(x.lufs) * x.amLuong * heSoMo(Math.max(t, x.batDau), x.batDau, x.ketThuc, x.moVao, x.moRa) * heSoKf(x.kfAm, Math.max(0, t - x.batDau)));
       // Gọi play() sớm DAN_PHAT giây để tiếng ra đúng mốc (xem DAN_PHAT).
       const trong = t >= x.batDau - (dangPhat ? DAN_PHAT : 0) && t < x.ketThuc;
       const taiTep = (T: number) => { const v = x.a + (T - x.batDau); return chuKy ? ((v % chuKy) + chuKy) % chuKy : v; };

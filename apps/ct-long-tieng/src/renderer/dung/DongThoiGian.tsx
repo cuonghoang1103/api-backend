@@ -16,6 +16,7 @@ import { hetVideoPhu, type AmPhu, type CauTg, type Clip, type DuAn, type Lop, ty
 import type { TuLieu } from '../../shared/ipc';
 import { Icon } from '../Hinh';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
+import { DuongAmLuong } from './DuongAmLuong';
 import { HangMulticam, TenRanhMulticam } from './RanhMulticam';
 import { HangKhoi, TenRanhKhoi, ThanhKhoi } from './RanhKhoi';
 
@@ -534,8 +535,10 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
 
   const ranhAm = duAn.amThanh.ranh;
   const khoiAm = useMemo(() => chuoi.slice(c0, c1).map((c, k0) => (
-    <div key={c.id} className={`khoi-am ${ranhAm === 'tat' || c.tat ? 'tat' : c.nguon ? 'viet' : ranhAm === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(dauClip[c0 + k0]), width: Math.max(4, x(daiClip(c))) }} />
-  )), [chuoi, dauClip, c0, c1, pps, ranhAm]);
+    <div key={c.id} className={`khoi-am ${ranhAm === 'tat' || c.tat ? 'tat' : c.nguon ? 'viet' : ranhAm === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(dauClip[c0 + k0]), width: Math.max(4, x(daiClip(c))) }}>
+      <DuongAmLuong id={c.id} kf={c.kfAm} dai={daiClip(c)} chon={c.id === chon} thucHien={(l, k) => S.current.thucHien(l, k)} />
+    </div>
+  )), [chuoi, dauClip, c0, c1, pps, ranhAm, chon]);
   const choNoi = useMemo(() => <VachGop lop="noi" ds={dauClip.slice(Math.max(1, c0), c1 + 1).map((sg) => x(sg))} tu={winA} den={winB} />, [dauClip, c0, c1, pps, winA, winB]);
 
   const hangPhuDe = (ds: CauTg[], lop: 'viet' | 'goc') => (ds.length > 0 ? (
@@ -560,6 +563,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
           data-goi-y={`${m.ten} · ${tgChinhXac(m.batDau)} – ${tgChinhXac(m.ketThuc)}${m.lapLai ? ' · lặp' : ''}`}
         >
           {kieu === 'nhac' ? Icon.nhac(11) : Icon.loa(11)}<span>{m.ten}</span>
+          <DuongAmLuong id={m.id} kf={m.kfAm} dai={m.ketThuc - m.batDau} chon={m.id === chon} thucHien={(l, k) => S.current.thucHien(l, k)} />
           <i className="mep trai" onPointerDown={(e) => keoAm(e, m, 'trai')} />
           <i className="mep phai" onPointerDown={(e) => keoAm(e, m, 'phai')} />
         </div>

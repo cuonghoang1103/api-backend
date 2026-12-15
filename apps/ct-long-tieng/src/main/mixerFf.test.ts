@@ -108,5 +108,5 @@ describe('J5 mixer — xem trước (mixerDsp) so với ffmpeg', () => {
       expect(Math.abs(do_ - dapTuyenEq(k.eq.bang, f))).toBeLessThan(0.2);
     }
   });
-  it('ghi số đo', () => { fs.writeFileSync('/tmp/j5/mixer-ff.txt', ghi.join('\n')); expect(ghi.length).toBeGreaterThan(5); });
+  it('ghi số đo', () => { fs.writeFileSync(path.join(os.tmpdir(), 'ctlt-mixer-ff.txt'), ghi.join('\n')); expect(ghi.length).toBeGreaterThan(5); });
 });

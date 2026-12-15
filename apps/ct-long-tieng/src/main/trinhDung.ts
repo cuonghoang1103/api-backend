@@ -38,6 +38,8 @@ import type { CauHinhXuat, KetQuaThaoTac, MoDuAn, TienDoXuat } from '../shared/i
 import { boTriClip, docTienDo, dungLenhXuat, locVua, thuTuMaHoa, vietDsPhu } from '../shared/lenhXuat';
 import { docSrt } from '../shared/srt';
 import { chayFfmpeg, doTep, dsMaHoaXuat, layFfmpeg } from './doVideo';
+import { doCacKenh, docDoAm, ghiDoAm, type KetQuaDoAm, type TenKenhDo } from './mixerDo';
+import { mixerCoTacDung } from '../shared/mixer';
 import { docPhuDe, duongDanMuc, tepVideoCua } from './thuVien';
 
 // ── Dự án ───────────────────────────────────────────────────────────────────
@@ -328,6 +330,7 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
     clipXuat.push({
       tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: c.tuZoom ? vuaCua(n.rong, n.cao) : vuaTheo(vuaCua(n.rong, n.cao), c.theo, n.rong, n.cao),
       thoiLuongNguon: n.thoiLuong,
+      ...(c.kfAm ? { kfAm: c.kfAm } : {}),
       ...(tepAm ? { tepAm } : {}),
       ...(tt ? { amLech: tt.lech, amToc: tt.toc } : {}),
       ...((c.toc ?? 1) !== 1 || c.duongCong ? { buoc: buocToc(c) } : {}),
@@ -411,13 +414,7 @@ export async function xuatChay(
 
   // Âm thanh phụ từ kho: tệp phải còn trong kho; khúc vượt cuối bản dựng bị xén.
   const amPhuXuat: AmPhuXuat[] = [];
-  for (const m of d.amPhu) {
-    const dai = Math.min(m.ketThuc, tong) - m.batDau;
-    if (dai < 0.05 || m.amLuong <= 0) continue;
-    const tep = await tepTrongKho(m.tep);
-    if (!tep) return huyVoi(`Không tìm thấy "${m.ten || m.tep}" trong kho CT Studio (~/Documents/ct-studio-kho) — kho đã đổi hoặc chưa có trên máy này.`);
-    amPhuXuat.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu });
-  }
+  { const r = await amPhuKho(d, tong); if (typeof r === 'string') return huyVoi(r); amPhuXuat.push(...r); }
   // Video phủ (B-roll / PiP): tệp của mục nguồn; khúc vượt cuối bản dựng bị xén; có âm lượng ⇒ trộn như âm phụ.
   const videoPhu: NonNullable<ThamSoXuat['videoPhu']> = [];
   // Multicam (J1): đoạn góc 2..4 là video phủ phủ kín khung, nằm DƯỚI video phủ người dùng tự thêm.
@@ -503,12 +500,15 @@ export async function xuatChay(
   let khoang: [number, number] = [0, 99];
   let giaiHien: TienDoXuat['giai'] = 'ma-hoa';
 
+  // J5 — dự án có mixer ⇒ bản xuất tách thêm từng kênh (sau dải kênh) + bản trộn cuối ra WAV tạm để đo ebur128 rồi ghi do-am.json.
+  const tachKenh = mixerCoTacDung(d.amThanh.mixer) ? Object.fromEntries((['giong', 'nhac', 'sfx', 'master'] as const).map((k) => [k, path.join(p.thuMucTam, `kenh-${k}.wav`)])) as Record<TenKenhDo, string> : null;
   const chay = (maHoa: MaHoaXuat) => new Promise<{ ma: number | null; loi: string; daLam: number }>((resolve) => {
     void layFfmpeg().then((ff) => {
       const args = dungLenhXuat({
         clip: clipXuat, amPhu: amPhuXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
         maHoa, vtQ: process.platform === 'darwin' && process.arch === 'arm64', chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
-        xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null, lamRoGiong: !!d.amThanh.lamRoGiong, ...(d.amThanh.lamSach ? { lamSach: d.amThanh.lamSach } : {}) },
+        xuLyAm: xuLyAmCua(d),
+        ...(tachKenh ? { tachKenh } : {}),
         ...(mauXuat ? { mau: mauXuat } : {}),
         ...(lookXuat.some((x) => x) ? { look: lookXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
@@ -573,6 +573,7 @@ export async function xuatChay(
         return;
       }
       await fsp.rename(`${ra}.part`, ra);
+      if (tachKenh) await ghiDoAm(thuMuc, { ...(await doCacKenh(tachKenh, d.amThanh.chuanHoa ? d.amThanh.mixer?.master.lufs ?? -14 : null)), tep: path.basename(ra) }).catch(() => undefined);
       if (d.anhBia.bat) {
         bao({ phien: ma, giai: 'anh-bia', phanTram: 99, daLam: tong, tong });
         await ganAnhBia(ra, Math.min(d.anhBia.t, Math.max(0, tong - 0.1)), p.thuMucTam);
@@ -587,6 +588,74 @@ export async function xuatChay(
     }
   })();
   return { ok: true };
+}
+
+/** Xử lý tiếng của bản xuất theo dự án — MỘT chỗ cho bản video, bản chỉ tiếng, stems và phép đo (J5: kèm mixer + LUFS mục tiêu của master). */
+export function xuLyAmCua(d: DuAn): NonNullable<ThamSoXuat['xuLyAm']> {
+  const am = d.amThanh;
+  return {
+    khuNhieu: am.khuNhieu, giamNhacKhiNoi: am.giamNhacKhiNoi, lufs: am.chuanHoa ? am.mixer?.master.lufs ?? -14 : null, lamRoGiong: !!am.lamRoGiong,
+    ...(am.lamSach ? { lamSach: am.lamSach } : {}),
+    ...(am.mixer ? { mixer: am.mixer } : {}),
+  };
+}
+
+/** Âm thanh phụ từ kho ⇒ tham số xuất: tệp phải còn trong kho; khúc vượt cuối bản dựng bị xén. Chuỗi = lỗi. */
+async function amPhuKho(d: DuAn, tong: number): Promise<AmPhuXuat[] | string> {
+  const ra: AmPhuXuat[] = [];
+  for (const m of d.amPhu) {
+    const dai = Math.min(m.ketThuc, tong) - m.batDau;
+    if (dai < 0.05 || m.amLuong <= 0) continue;
+    const tep = await tepTrongKho(m.tep);
+    if (!tep) return `Không tìm thấy "${m.ten || m.tep}" trong kho CT Studio (~/Documents/ct-studio-kho) — kho đã đổi hoặc chưa có trên máy này.`;
+    ra.push({ tep, a: m.a, batDau: m.batDau, dai, lapLai: m.lapLai, heSo: heSoChuanHoa(m.lufs) * m.amLuong, moVao: m.moVao, moRa: m.moRa, kieu: m.kieu, ...(m.kfAm ? { kfAm: m.kfAm } : {}) });
+  }
+  return ra;
+}
+
+/**
+ * J5 — công cụ `do_am`: dựng RIÊNG PHẦN TIẾNG của dự án `v` (cùng `dungLenhXuat`, cùng dải kênh / ducking / chuẩn hoá / chặn đỉnh
+ * như bản xuất; hình thay bằng một nền đen 64×36 dựng sẵn nên không giải mã video) rồi đo ebur128 từng kênh sau dải kênh +
+ * bản trộn cuối. `buoc` > 0 ⇒ kèm độ to tức thời mỗi `buoc` giây. Kèm số đo của bản xuất gần nhất (do-am.json) nếu có.
+ */
+export async function doAmDuAn(goc: string, mucId: string, v: unknown, buoc: unknown = 0): Promise<{ ok: boolean; loi?: string; do?: KetQuaDoAm; banXuat?: KetQuaDoAm | null; tong?: number }> {
+  const thuMuc = duongDanMuc(goc, mucId);
+  const ff = await layFfmpeg();
+  if (!thuMuc || !ff) return { ok: false, loi: !thuMuc ? 'Không tìm thấy mục thư viện.' : 'Máy này không có ffmpeg.' };
+  const d = chuanHoaDuAn(v);
+  const tam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-do-am-'));
+  try {
+    const cb = await chuanBiClip(goc, { mucId, duAn: d, soKhung: 0, thuMucTam: tam, proc: null, huy: false, ra: null });
+    if (typeof cb === 'string') return { ok: false, loi: cb };
+    const amPhu = await amPhuKho(d, cb.tong);
+    if (typeof amPhu === 'string') return { ok: false, loi: amPhu };
+    // Tiếng của video phủ (B-roll / góc máy) trộn như hiệu ứng — cùng quy tắc với xuatChay.
+    for (const vp of [...videoPhuMulticam(d), ...d.videoPhu]) {
+      if (vp.an || vp.amLuong <= 0 || vp.batDau >= cb.tong - 0.05) continue;
+      const tep = await tepVideoCua(goc, vp.nguon || mucId, 'vi') ?? await tepVideoCua(goc, vp.nguon || mucId, 'viGoc');
+      if (!tep) continue;
+      const dt = await doTep(tep);
+      const b = Math.min(vp.b, dt.thoiLuong ?? vp.b, vp.a + (cb.tong - vp.batDau));
+      if (b - vp.a >= 0.05 && dt.coAm !== false) amPhu.push({ tep, a: vp.a, batDau: vp.batDau, dai: b - vp.a, lapLai: false, heSo: vp.amLuong, moVao: 0, moRa: 0, kieu: 'sfx' });
+    }
+    const coTieng = d.amThanh.ranh !== 'tat';
+    if (!coTieng && !amPhu.length) return { ok: false, loi: 'Bản dựng không có tiếng (rãnh âm thanh đang tắt, không nhạc nền) — không có gì để đo.' };
+    const nen = path.join(tam, 'nen.mp4');
+    const rn = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-f', 'lavfi', '-i', `color=c=black:s=64x36:r=30:d=${Math.ceil(cb.tong + 1)}`, '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', nen], 120_000);
+    if (rn.ma !== 0) return { ok: false, loi: `Không dựng được nền đo: ${rn.loi.trim().split('\n').slice(-1)[0]}` };
+    const tach = Object.fromEntries((['giong', 'nhac', 'sfx', 'master'] as const).map((k) => [k, path.join(tam, `kenh-${k}.wav`)])) as Record<TenKenhDo, string>;
+    const args = dungLenhXuat({
+      clip: cb.clipXuat.map((c) => ({ tep: c.tep, a: c.a, b: c.b, coAm: c.coAm, amLuong: c.amLuong, vua: { kieu: 'gian' as const }, ...(c.tepAm ? { tepAm: c.tepAm } : {}), ...(c.amLech !== undefined ? { amLech: c.amLech } : {}), ...(c.amToc !== undefined ? { amToc: c.amToc } : {}), ...(c.buoc ? { buoc: c.buoc } : {}), ...(c.kfAm ? { kfAm: c.kfAm } : {}) })),
+      amPhu, rong: 64, cao: 36, fps: 30, coTieng, dsPhu: null, phuDeMem: [], maHoa: 'libx264', chatLuong: '720p', ra: path.join(tam, 'ra.mp4'),
+      xuLyAm: xuLyAmCua(d), nenSan: nen, tachKenh: tach,
+    });
+    const r = await chayFfmpeg(args, 30 * 60_000);
+    if (r.ma !== 0) return { ok: false, loi: `ffmpeg lỗi khi dựng tiếng để đo: ${r.loi.trim().split('\n').slice(-2).join(' | ')}` };
+    const kq = await doCacKenh(tach, d.amThanh.chuanHoa ? d.amThanh.mixer?.master.lufs ?? -14 : null, typeof buoc === 'number' && buoc > 0 ? Math.max(0.1, Math.min(10, buoc)) : 0);
+    return { ok: true, do: kq, banXuat: await docDoAm(thuMuc), tong: Math.round(cb.tong * 100) / 100 };
+  } finally {
+    await fsp.rm(tam, { recursive: true, force: true }).catch(() => undefined);
+  }
 }
 
 /** Ảnh bìa: chụp khung ở mốc `t` của bản xuất ⇒ `<tên>.jpg` cạnh video + nhúng vào mp4 (attached_pic). */

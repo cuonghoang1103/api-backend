@@ -11,10 +11,12 @@
  * gốc của AudioContext (~5 ms).
  */
 import { useSyncExternalStore } from 'react';
-import { baoTheoMau, buChuanHoa, buTuDongMayNen, CHAN, giamNhac, KHU_ON, khuOn, SoDoTo, tuDb } from '../../shared/ngheXuat';
+import { baoTheoMau, buChuanHoa, buTuDongMayNen, CHAN, giamNhac, KHU_ON, khuOn, LUFS_XUAT, SoDoTo, tuDb } from '../../shared/ngheXuat';
+import type { Mixer } from '../../shared/mixer';
+import { daiCuaNut, ghiDo, KENH_DO, masterRieng, napWorklet, taoNutDai, type KenhDo } from './mixerDoThi';
 
 export type VaiAm = 'giong' | 'nhac' | 'sfx';
-export interface CauHinhNghe { khuNhieu: boolean; giamNhac: boolean; chuanHoa: boolean; lamRo: boolean; khoa: string; mucId: string }
+export interface CauHinhNghe { khuNhieu: boolean; giamNhac: boolean; chuanHoa: boolean; lamRo: boolean; khoa: string; mucId: string; /** Mixer của dự án (J5) — dải kênh ba bus + master. */ mixer?: Mixer | null }
 export interface TrangThaiNghe { bat: boolean; chay: boolean; giongDb: number; nhacDb: number; khuDb: number; buDb: number; lufs: number | null; daNghe: number; treMs: number }
 
 const KHOA_BAT = 'ctlt-nghe-nhu-xuat';
@@ -52,6 +54,8 @@ interface DoThi {
   khu: GainNode; lui: GainNode; tron: GainNode; chuan: GainNode;
   doGiong: AnalyserNode; doL: AnalyserNode; doR: AnalyserNode;
   loa: GainNode; ra: GainNode;
+  /** J5 — bộ chặn cũ (DynamicsCompressor) + nút dải kênh của mixer (có sau khi nạp xong AudioWorklet). */
+  chan: DynamicsCompressorNode; dai: Partial<Record<KenhDo, AudioWorkletNode>>;
 }
 let dt: DoThi | null = null;
 const the = new Map<HTMLMediaElement, { nguon: MediaElementAudioSourceNode; g: GainNode }>();
@@ -93,15 +97,58 @@ function dung(): DoThi {
   const ra = g(); ra.gain.value = tuDb(-buTuDongMayNen(CHAN.nguongDb, CHAN.tiLe));
   const loa = g();
   for (const n of [vao.giong, vao.nhac, vao.sfx, tron]) { n.channelCount = 2; n.channelCountMode = 'explicit'; }
-  khu.connect(tron); khu.connect(doGiong);
-  vao.nhac.connect(lui).connect(tron);
-  vao.sfx.connect(tron);
-  tron.connect(chuan).connect(chan).connect(ra).connect(loa).connect(ctx.destination);
+  lui.connect(tron);
+  tron.connect(chuan);
+  loa.connect(ctx.destination);
   tron.connect(k1).connect(k2).connect(tach);
   tach.connect(doL, 0); tach.connect(doR, 1);
-  dt = { ctx, vao, thongCao, eq1, eq2, nen, buNen, khu, lui, tron, chuan, doGiong, doL, doR, loa, ra };
+  dt = { ctx, vao, thongCao, eq1, eq2, nen, buNen, khu, lui, tron, chuan, doGiong, doL, doR, loa, ra, chan, dai: {} };
   noiGiong();
+  noiBus();
+  // J5 — nạp xong AudioWorklet thì cắm dải kênh + đồng hồ vào ba bus và master (chưa nạp / lỗi ⇒ đồ thị y như cũ).
+  void napWorklet(ctx).then((ok) => {
+    if (!ok || !dt || dt.ctx !== ctx) return;
+    for (const id of KENH_DO) dt.dai[id] = taoNutDai(ctx, (kh) => ghiDo(id, kh));
+    daGui = {};
+    noiBus();
+    guiDai();
+  });
   return dt;
+}
+
+/**
+ * Nối ba bus + master (J5). Không có nút dải ⇒ đúng các đường nối cũ:
+ *   khử ồn ─[dải giọng]─┬─ trộn      nhạc ─[dải nhạc]─ lùi ─ trộn      hiệu ứng ─[dải hiệu ứng]─ trộn
+ *                       └─ đo bao (khoá ducking = giọng SAU dải, như bản xuất)
+ *   bù LUFS ─ chặn đỉnh cũ ─ ra ─[đồng hồ master]─ loa      (master có trần riêng: bù LUFS ─[chặn đỉnh worklet + đồng hồ]─ loa)
+ */
+function noiBus(): void {
+  if (!dt) return;
+  const d = dt;
+  for (const n of [d.khu, d.vao.nhac, d.vao.sfx, d.chuan, d.chan, d.ra, ...Object.values(d.dai)]) n.disconnect();
+  const g = d.dai.giong;
+  if (g) { d.khu.connect(g); g.connect(d.tron); g.connect(d.doGiong); } else { d.khu.connect(d.tron); d.khu.connect(d.doGiong); }
+  if (d.dai.nhac) d.vao.nhac.connect(d.dai.nhac).connect(d.lui); else d.vao.nhac.connect(d.lui);
+  if (d.dai.sfx) d.vao.sfx.connect(d.dai.sfx).connect(d.tron); else d.vao.sfx.connect(d.tron);
+  const m = d.dai.master;
+  rieng = !!m && masterRieng(ch.mixer);
+  if (m && rieng) d.chuan.connect(m).connect(d.loa);
+  else { d.chuan.connect(d.chan).connect(d.ra); if (m) d.ra.connect(m).connect(d.loa); else d.ra.connect(d.loa); }
+}
+let rieng = false;
+let daGui: Partial<Record<KenhDo, string>> = {};
+/** Gửi dải kênh hiện hành xuống từng nút (chỉ khi đổi — dựng lại bộ xử lý là đặt lại trạng thái lọc). */
+function guiDai(): void {
+  if (!dt) return;
+  for (const id of KENH_DO) {
+    const n = dt.dai[id];
+    if (!n) continue;
+    const dai = daiCuaNut(ch.mixer, id);
+    const k = JSON.stringify(dai);
+    if (daGui[id] === k) continue;
+    daGui[id] = k;
+    n.port.postMessage({ kieu: 'dai', dai });
+  }
 }
 
 /** Nối lại nhánh giọng theo cấu hình: chỉ chèn nút nào đang dùng (không dùng ⇒ đi thẳng, không thêm trễ). */
@@ -140,6 +187,8 @@ export function datCauHinhNghe(c: CauHinhNghe): void {
   ch = c;
   if (doiTron) { so.xoa(); docDuPhong(); tt.lufs = duPhong; tt.daNghe = 0; }
   if (doiNoi) noiGiong();
+  if (dt && rieng !== (!!dt.dai.master && masterRieng(ch.mixer))) noiBus();
+  guiDai();
 }
 /** Đầu phát (giây dựng) + đang phát hay dừng — để ghi sổ độ to theo đúng chỗ đang nghe. */
 export function datDauPhatNghe(t: number, phat: boolean): void { tDung = t; dangPhat = phat; }
@@ -181,7 +230,7 @@ function nhip(): void {
       if (l !== null) { tt.lufs = l; if (so.daNghe >= 3 && Math.round(so.daNghe * 10) % 20 === 0) ghiDuPhong(l); }
     }
   }
-  const buMoi = ch.chuanHoa ? buChuanHoa(tt.lufs, duPhong) : 0;
+  const buMoi = ch.chuanHoa ? buChuanHoa(tt.lufs, duPhong, ch.mixer?.master.lufs ?? LUFS_XUAT) : 0;
   buHien += (buMoi - buHien) * (1 - Math.exp(-CHU_KY / 0.25));
   d.chuan.gain.setTargetAtTime(tuDb(buHien), now, 0.01);
 
@@ -236,15 +285,15 @@ export function trangThaiNghe(): TrangThaiNghe { return { ...tt, bat }; }
 function thu(giay: number, diem: 'tat' | 'nhac' = 'tat', camLoa = false): Promise<string> {
   const d = dung();
   const dich = d.ctx.createMediaStreamDestination();
-  const tu = diem === 'nhac' ? d.lui : d.ra;
+  const tu = diem === 'nhac' ? d.lui : d.loa; // loa = sau bộ chặn đỉnh (cũ hoặc của mixer)
   tu.connect(dich);
-  if (camLoa) d.loa.gain.value = 0;
+  if (camLoa) d.loa.disconnect(d.ctx.destination);
   const mr = new MediaRecorder(dich.stream, { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 256000 });
   const manh: Blob[] = [];
   mr.ondataavailable = (ev) => { if (ev.data.size) manh.push(ev.data); };
   return new Promise((xong) => {
     mr.onstop = () => {
-      tu.disconnect(dich); d.loa.gain.value = 1;
+      tu.disconnect(dich); if (camLoa) d.loa.connect(d.ctx.destination);
       const fr = new FileReader();
       fr.onload = () => xong(String(fr.result).split(',')[1] ?? '');
       fr.readAsDataURL(new Blob(manh, { type: 'audio/webm' }));

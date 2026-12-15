@@ -12,6 +12,7 @@ import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi 
 import { duAnMoi, HOA_TRON, tiLeKhung, vungCat, type CauTg, type Clip, type DuAn, type HoaTron, type Lop } from '../../shared/duAn';
 import { useAmPhuXemTruoc, useTiengTach } from './amXemTruoc';
 import { NutNgheNhuXuat } from './NutNgheNhuXuat';
+import { heSoKf } from '../../shared/mixer';
 import { useNguonTieng } from './ngheNhuXuat';
 import { NutDongBo } from './HopDongBo';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
@@ -374,14 +375,16 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const ttHien = clipHien && !clipHien.amNguon ? duAn?.tiengThay?.find((x) => x.nguon === clipHien.nguon) : undefined;
   const urlThay = ttHien ? (ttHien.muc ? mucs.get(ttHien.muc) : m)?.vi ?? null : null;
   const urlTach = useNguonTieng(clipHien?.amNguon && tlClipHien?.tach ? tlClipHien.tach[clipHien.amNguon] : urlThay, srcXem);
+  // Keyframe âm lượng của clip (J5): hệ số tại đầu phát — cùng hàm nội suy với bản xuất.
+  const kfHien = clipHien?.kfAm ? heSoKf(clipHien.kfAm, Math.max(0, t - (dauClip[iHien] ?? 0))) : 1;
   // Âm thanh xem trước: âm lượng chung × riêng của clip (trình duyệt trần 100 %).
   useEffect(() => {
     const v = video.current;
     if (!v || !duAn) return;
     v.muted = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat || !!duAnXem?.chuoi[iHien]?.tat || !!urlTach;
-    v.volume = Math.min(1, duAn.amThanh.amLuong * (clipHien?.amLuong ?? 1));
-  }, [duAn, duAnXem, iHien, srcXem, clipHien, urlTach]);
-  useTiengTach(urlTach, video, dangPhat, t, duAn && clipHien && !clipHien.tat && !duAnXem?.chuoi[iHien]?.tat && duAn.amThanh.ranh !== 'tat' ? Math.min(1, duAn.amThanh.amLuong * clipHien.amLuong) : 0, ttHien && urlTach === urlThay ? ttHien : null);
+    v.volume = Math.min(1, duAn.amThanh.amLuong * (clipHien?.amLuong ?? 1) * kfHien);
+  }, [duAn, duAnXem, iHien, srcXem, clipHien, urlTach, kfHien]);
+  useTiengTach(urlTach, video, dangPhat, t, duAn && clipHien && !clipHien.tat && !duAnXem?.chuoi[iHien]?.tat && duAn.amThanh.ranh !== 'tat' ? Math.min(1, duAn.amThanh.amLuong * clipHien.amLuong * kfHien) : 0, ttHien && urlTach === urlThay ? ttHien : null);
   // Đổi tệp (VI ↔ VI + gốc, bật/tắt proxy) giữ nguyên vị trí + trạng thái phát.
   const srcCu = useRef<string | null>(null);
   useLayoutEffect(() => {

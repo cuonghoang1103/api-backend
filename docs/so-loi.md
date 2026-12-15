@@ -2829,3 +2829,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `main/huyTheoMuc.ts`: IPC từ trình dựng cửa sổ chính chạy trong ngữ cảnh mục (AsyncLocalStorage); `datTrinhDungMo` rời mục ⇒ sau 1,5 s (chống StrictMode) SIGTERM rồi SIGKILL các tiến trình `theoMuc(spawn(...))`; `kiemHuy()` trước bước ghi cuối ⇒ không tệp dở / bộ đệm từ PCM cụt. Commit 6e186857a.
 - **Ảnh hưởng:** mọi bản có các công cụ nặng ở trình dựng. Thử lại trên app dev: rời mục giữa lúc theo dõi vật ⇒ `ctlt-tach-nguoi` bị giết, lời gọi trả lỗi sau 4,9 s, không còn tiến trình con.
 - **Bài học:** huỷ phải theo tới TIẾN TRÌNH CON — chặn kết quả ở renderer không làm CPU/tệp ngừng. Việc tách rời (`void hangNangChay(...)`) sống lâu hơn lời gọi IPC ⇒ bộ huỷ phải theo mục, không theo từng lời gọi; và giết rồi vẫn phải kiểm trước khi ghi, vì nhiều lối "close" coi đầu ra cụt là thành công (nhip.ts).
+
+### 15/12/2026 — CT Lồng Tiếng (điều phối): commit "app thử" kéo theo hunk K6 + CHEO trong main/index.ts — HEAD dựng hỏng
+- **Triệu chứng:** sau f91ca474a, `npm run build` ở worktree sạch: `Could not resolve "./viral" from "src/main/index.ts"` (cả `./huyTheoMuc` chưa có trong HEAD).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/index.ts` — kiểm `git diff` thấy tệp sạch lúc bắt đầu sửa (18:00), rồi `git add` cả tệp lúc commit (18:05); giữa hai lúc K6 (import viral + 3 IPC) và CHEO (chayTheoMuc trong `xuLy`) đã thêm hunk chưa commit.
+- **Cách sửa:** 4cc1931e8 dựng blob = bản cha + riêng khối app thử (không đụng cây làm việc) ⇒ HEAD dựng lại được; báo K6/CHEO tự commit phần mình bằng stage_mine (CHEO đã commit ở 6e186857a).
+- **Ảnh hưởng:** HEAD hỏng ~5 phút, chưa ai dựng từ đó; không mất mã (cây làm việc nguyên).
+- **Bài học:** "tệp sạch lúc bắt đầu" không có nghĩa "sạch lúc commit" khi nhiều agent cùng sửa — tệp dùng chung (index.ts, duAn.ts, lenh.ts…) LUÔN stage_mine, và xem `git diff --cached HEAD` ngay trước `git commit`. Đã thêm vào brief chung.

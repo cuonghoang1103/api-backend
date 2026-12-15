@@ -40,6 +40,7 @@ import { apVai } from '../../shared/vai';
 import { NutQuay } from '../quay/moQuay';
 import { cssXemTruoc } from './xemHieuUng';
 import { LookXem } from './LookXem';
+import { nguoiTheoMau, veToiVien } from './nguoiMau';
 import { LopVeHinh } from './BangHinh';
 import { LopMatNa } from './BangMatNa';
 import { MatNaXem } from './MatNaXem';
@@ -726,6 +727,17 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
   // Người tách ở khung đang dừng (chỉ khi có lớp "sau người" đang hiện) — main chạy Vision trên khung đó.
   const [nguoi, datNguoi] = useState<{ t: number; img: HTMLImageElement } | null>(null);
   const mnTruoc = useMatNa();
+  // MAU — canvas LookXem vừa vẽ (khung đã qua J6 → màu toàn bài → look): người / vật "trước" lấy điểm màu từ đây.
+  const lookCv = useRef<HTMLCanvasElement | null>(null);
+  const lookNg = useRef<{ img: HTMLImageElement; cv: HTMLCanvasElement } | null>(null);
+  const tamNguoi = useRef<HTMLCanvasElement | null>(null);
+  const canLook = useRef(false);
+  const [lookN, datLookN] = useState(0);
+  const khiVeLook = useCallback((cv: HTMLCanvasElement, ng: { img: HTMLImageElement; cv: HTMLCanvasElement } | null) => {
+    lookCv.current = cv;
+    lookNg.current = ng;
+    if (canLook.current) datLookN((n) => n + 1); // chỉ vẽ lại lớp phủ khi đang dán người (tránh render thừa mỗi khung)
+  }, []);
   // K3 — clip đang dừng có XOÁ PHÔNG ⇒ cũng xin người tách ở khung này để xem trước nền mới (trước đây chỉ thấy ở bản xuất).
   const xoaPhongT = viTriTrongChuoi(duAn.chuoi, t)?.i ?? -1;
   const kieuXoaPhong = xoaPhongT >= 0 ? duAn.chuoi[xoaPhongT].xoaPhong ?? null : null;
@@ -797,13 +809,28 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
     const tt = trangThaiTai(duAn, t, cauVi, cauGoc);
     // J3 — vật roto "trước" (MatNaXem cắt sẵn từ khung đang hiện) thay người của Vision — chạy được cả lúc đang phát.
     const ngVision = nguoi && Math.abs(nguoi.t - t) < 0.02 && !dangPhat ? nguoi.img : null;
-    const ng = mnTruoc.truoc ?? ngVision;
+    const ng0 = mnTruoc.truoc ?? ngVision;
+    canLook.current = !!ng0 && !dangPhat;
+    // Canvas LookXem còn trong khung (không có màu/J6/look thì nó bị gỡ ⇒ dán người gốc như cũ — dự án cũ không đổi).
+    const lk = lookCv.current?.isConnected && lookCv.current.width > 0 ? lookCv.current : null;
+    // Người của Vision: LookXem đã vẽ CHÍNH khung đó (PNG từ main, đúng giây ffmpeg) qua chuỗi màu ⇒ khớp viền tuyệt đối.
+    // Vật roto "trước" cắt từ khung video đang hiện ⇒ lấy màu từ canvas LookXem (cùng khung). Chưa sẵn ⇒ tạm canvas LookXem.
+    const lkNg = lk && ngVision && !mnTruoc.truoc && lookNg.current?.img === ngVision ? lookNg.current.cv : null;
+    const ngMau = lkNg ?? lk;
+    const ng = ng0 && ngMau ? nguoiTheoMau(ng0, ngMau, W, H, (tamNguoi.current ??= document.createElement('canvas')), duAn.mau.toiVien) : ng0;
     if (ng) {
       // K3 — xoá phông: nền mới (màu của bản xuất / chính khung đó làm mờ) nằm DƯỚI lớp sau-người và người.
       if (kieuXoaPhong && ngVision) {
         c.save();
         const mauNen = MAU_NEN_XOA_PHONG[kieuXoaPhong];
-        if (mauNen) { c.fillStyle = mauNen; c.fillRect(0, 0, W, H); } else if (video.current) {
+        if (mauNen) { c.fillStyle = mauNen; c.fillRect(0, 0, W, H); } else if (ngMau) {
+          // Nền mờ = khung ĐÃ chỉnh màu làm mờ (bản xuất boxblur trên [vc] sau chuỗi màu), nới mép như dưới.
+          const rm = Math.round(Math.min(W, H) / 30);
+          c.filter = `blur(${rm}px)`;
+          c.drawImage(ngMau, -2 * rm, -2 * rm, W + 4 * rm, H + 4 * rm);
+          c.filter = 'none';
+          veToiVien(c, W, H, duAn.mau.toiVien);
+        } else if (video.current) {
           const px = (v: unknown, md: number) => (typeof v === 'number' ? v * dpr : md);
           // Nới hình ra 2 lần bán kính mờ để mép khung không bị mờ lẫn vào vùng trống (bản xuất kẹp mép).
           const rm = Math.round(Math.min(W, H) / 30);
@@ -830,7 +857,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
       c2.clearRect(0, 0, W, H);
       veLopPhu(c2, duAn, tt, W, H, khoAnh, (l) => l.hoaTron === m && !l.sauNguoi, false);
     }
-  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter, cheHoa, mnTruoc.truoc, mnTruoc.truoc ? mnTruoc.n : 0, kieuXoaPhong]);
+  }, [duAn, t, fw, fh, dpr, cauVi, cauGoc, khoAnh, fontXong, nguoi, dangPhat, hieuUng.filter, cheHoa, mnTruoc.truoc, mnTruoc.truoc ? mnTruoc.n : 0, kieuXoaPhong, lookN]);
 
   // Nền mờ: vẽ khung hình hiện tại phóng đầy + làm mờ (chỉ để hiển thị — không đọc pixel nên không lo "taint").
   useEffect(() => {
@@ -882,7 +909,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
             onSeeked={(e) => { if (!dangPhat) datT(e.currentTarget.currentTime); }}
             onEnded={khiHetTep}
           />
-          <LookXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} />
+          <LookXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} nguoi={coSauNguoi && !dangPhat && nguoi && Math.abs(nguoi.t - t) < 0.02 ? nguoi.img : null} khiVe={khiVeLook} />
           <MatNaXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} mucId={mucId} />
           {duAn.multicam && <MulticamXem duAn={duAn} srcCua={srcCua} t={t} dangPhat={dangPhat} />}
           {duAn.videoPhu.length > 0 && <VideoPhuXem ds={duAn.videoPhu} srcCua={srcCua} fw={fw} fh={fh} t={t} dangPhat={dangPhat} />}

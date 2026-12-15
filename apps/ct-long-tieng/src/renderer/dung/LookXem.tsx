@@ -21,8 +21,12 @@ export function lookTai(d: DuAn, t: number): Look | null {
   return lookCoTacDung(l) ? l : null;
 }
 
-export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
+export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch, nguoi, khiVe }: {
   duAn: DuAn; t: number; dangPhat: boolean; video: React.RefObject<HTMLVideoElement>; fw: number; fh: number; cw: number; ch: number;
+  /** MAU — khung người tách (PNG cả khung, RGB dưới alpha 0 còn nguyên) ⇒ vẽ thêm qua CÙNG chuỗi màu, ra canvas riêng. */
+  nguoi?: HTMLImageElement | null;
+  /** MAU — báo mỗi lần vẽ xong một khung: canvas khung xem + (nếu có `nguoi`) canvas khung người đã chỉnh màu. */
+  khiVe?: (cv: HTMLCanvasElement, nguoi: { img: HTMLImageElement; cv: HTMLCanvasElement } | null) => void;
 }) {
   const cv = useRef<HTMLCanvasElement>(null);
   const may = useRef<MayLook | null>(null);
@@ -43,9 +47,14 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
   lookRef.current = look;
   const tRef = useRef(t);
   tRef.current = t;
+  const khiVeRef = useRef(khiVe);
+  khiVeRef.current = khiVe;
+  const nguoiRef = useRef(nguoi ?? null);
+  nguoiRef.current = nguoi ?? null;
+  const mayNg = useRef<MayLook | null>(null);
   const bars = useMemo(() => (lookThat ? thamSoLook(lookThat, W, H).bars / H : 0), [khoaLook, W, H]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => () => { may.current?.huy(); may.current = null; }, []);
+  useEffect(() => () => { may.current?.huy(); may.current = null; mayNg.current?.huy(); mayNg.current = null; }, []);
 
   useEffect(() => {
     const c = cv.current;
@@ -65,6 +74,17 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
       const nen = (c.parentElement?.querySelector('canvas.nen-mo') as HTMLCanvasElement | null) ?? null;
       m.ve(l, { video: v, rect, nen: nen && nen.width > 0 ? nen : null }, W, H, khung, veMot, lopRef.current, mauRef.current);
       Object.assign(window, { __ctltLook: m.do, __ctltMayLook: m }); // đo hiệu năng / thử xuất GPU qua CDP
+      // MAU — người tách: cùng look / J6 / màu toàn bài / số khung (hạt trùng mẫu với nền), cả khung (rect = khung ra).
+      const ng = nguoiRef.current;
+      let veNg: { img: HTMLImageElement; cv: HTMLCanvasElement } | null = null;
+      if (ng && ng.complete && ng.naturalWidth) {
+        try {
+          mayNg.current ??= new MayLook(document.createElement('canvas'));
+          mayNg.current.ve(l, { video: ng, rect: { x: 0, y: 0, w: W, h: H }, nen: null }, W, H, khung, veMot, lopRef.current, mauRef.current);
+          veNg = { img: ng, cv: mayNg.current.canvas };
+        } catch (e) { console.warn('[look] người:', (e as Error).message); }
+      }
+      khiVeRef.current?.(c, veNg);
     };
     const v = video.current;
     if (dangPhat && v && 'requestVideoFrameCallback' in v) {
@@ -81,7 +101,7 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
     v?.addEventListener('loadeddata', lai);
     const h2 = window.setTimeout(lai, 120);
     return () => { dung = true; window.clearTimeout(h2); v?.removeEventListener('seeked', lai); v?.removeEventListener('loadeddata', lai); };
-  }, [khoaLook, dangPhat, dangPhat ? 0 : t, W, H, fw, fh, video]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [khoaLook, dangPhat, dangPhat ? 0 : t, W, H, fw, fh, video, nguoi]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!look) return null;
   return (

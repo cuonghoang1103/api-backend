@@ -122,7 +122,8 @@ void main() {
 
 type Tex = { t: WebGLTexture; fb: WebGLFramebuffer; w: number; h: number };
 
-export interface NguonVe { video: HTMLVideoElement | null; rect: { x: number; y: number; w: number; h: number } | null; nen: HTMLCanvasElement | null }
+/** `video` có thể là ẢNH (MAU: khung người tách ở main — đi đúng chuỗi màu như video, xem nguoiMau.ts). */
+export interface NguonVe { video: HTMLVideoElement | HTMLImageElement | null; rect: { x: number; y: number; w: number; h: number } | null; nen: HTMLCanvasElement | null }
 
 /** Bộ vẽ look trên một canvas (WebGL2). */
 export class MayLook {
@@ -249,7 +250,7 @@ export class MayLook {
     const p: ThamSoLook = thamSoLook(look, W, H);
     const lut = look.lut && p.lutManh > 0 ? this.napLut(look.lut, khiLutXong) : null;
     const v = nguon.video;
-    const coVid = !!(v && v.readyState >= 2 && v.videoWidth && nguon.rect);
+    const coVid = !!(v && (v instanceof HTMLImageElement ? v.complete && v.naturalWidth : v.readyState >= 2 && v.videoWidth) && nguon.rect);
     if (coVid) {
       gl.bindTexture(gl.TEXTURE_2D, this.tVid);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v!);

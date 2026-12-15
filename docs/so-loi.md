@@ -2663,6 +2663,13 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Ảnh hưởng:** mọi bản xuất trước đây đều lệch màu bão hoà. Rõ nhất với nguồn có thẻ 709 (iPhone, OBS) và khi có LUT/look/chỉnh màu RGB trên nguồn không thẻ. Xám không đổi nên khó thấy bằng mắt. Sau khi sửa: Chromium phát bản xuất trùng từng điểm với khung xem (ΔE 0). Đường VideoToolbox/HEVC giữ nguyên.
 - **Bài học:** ffmpeg 6.0 KHÔNG tự đàm phán hệ màu. Mọi chỗ YUV⇄RGB (kể cả bộ chuyển tự chèn của overlay/blend/lut) phải ghim ma trận + range, và tệp ra phải có thẻ. Đo bằng thẻ màu + ΔE, đừng tin SSIM: thang xám đúng 100 % mà màu vẫn lệch.
 
+### 15/12/2026 — CT Lồng Tiếng (MAU): bản xuất có chỉnh màu/LUT chậm hơn 63 % sau bản sửa màu
+- **Triệu chứng:** đo 33 s 1080p VideoToolbox (min 3 lượt): không look 3,0 s như cũ, nhưng màu toàn bài LUT+nhiệt độ+bão hoà+đường cong 11,2 ⇒ 18,2 s.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/mau709.ts` (bản 1aafc941e) đổi YUV⇄RGB bằng `scale=in_color_matrix…:flags=accurate_rnd+full_chroma_int` — đường chậm của swscale; và `hieuUng.ts › locMau` chạy lut3d trên gbrp phẳng (rgba nhanh hơn ~1,6×). Look của K1 lại dùng `setparams` riêng ⇒ app có HAI cách đổi màu.
+- **Cách sửa:** một hàm duy nhất `doiMau(f)` = `setparams` 709 tv + `format=f` (rgb24 đi qua rgba vì đi thẳng lệch −1,2/255). lenhXuat, locMau (LUT trên rgba, gbrp chỉ ở nhánh blend), look.ts, khung GL, khung màu thật đều gọi nó. Đo lại: LUT 11,45 s, Cinematic 10,0 s (trước MAU 24,4 s), không look 3,06 s; ΔE00 thẻ màu 0,15 (rgba) / 0,11 (gbrp). Commit 9bb082d76.
+- **Ảnh hưởng:** chỉ tốc độ bản xuất có chỉnh màu trong khoảng giữa hai commit; màu đúng ở cả hai.
+- **Bài học:** sửa màu xong phải đo cả THỜI GIAN xuất thật (min 3 lượt, trước/sau) — phép thử vi mô 10 s trước đó không lộ chênh lệch. Đo nhanh ở cấp lệnh ffmpeg (dựng args từ `git archive` hai commit) thay vì đo trong app khi máy đang tải nặng.
+
 ### 15/12/2026 — CT Lồng Tiếng (K1): look với "độ mạnh LUT" < 1 ra NGƯỢC (gốc·m + LUT·(1−m)); look làm bản xuất chậm 4×
 - **Triệu chứng:** đặt `lutManh` 0,3 thì bản xuất gần như toàn LUT, còn 0,7 lại gần như gốc. Xem trước (WebGL) thì đúng chiều. Ngoài ra, xuất 33 s 1080p có look Cinematic mất 32,8–40 s, so với 7,7–9,3 s khi không look (~4×).
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/look.ts` (`locLook`, nhánh lutManh<1) đặt nguồn làm đầu vào TRÊN của `blend=all_mode=normal:all_opacity=m`. Bộ lọc này tính `trên·m + dưới·(1−m)`, nên m áp vào gốc chứ không áp vào LUT. Về tốc độ: ffmpeg 6.0 chạy cả đồ thị trên một luồng, và look đi gbrp suốt. Đo riêng từng khâu (giây trên 33 s): `lut3d` trên gbrp +5,0; `vignette` +6,0 (không chia lát); halation gblur toàn khung +5,6; hạt `noise` từng khung trên gbrp +1,1.

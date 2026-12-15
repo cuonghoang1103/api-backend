@@ -1,50 +1,8 @@
 /**
- * Hình vẽ dùng chung: con robot CuongMini (chép bản vẽ từ `frontend/src/components/cuongmini/CuongMiniRobot.tsx`,
- * bản tĩnh + tai nghe — "đang nghe để lồng tiếng") và bộ biểu tượng nét mảnh.
+ * Hình vẽ dùng chung: dấu app (DauApp) và bộ biểu tượng nét mảnh. Con robot tím cũ đã bỏ (15/12/2026) —
+ * giao diện công cụ dựng không dùng linh vật.
  */
 import type { ReactNode } from 'react';
-
-export function Robot({ size = 64, vui = false }: { size?: number; vui?: boolean }) {
-  return (
-    <svg className="robot" width={size} height={Math.round(size * 0.98)} viewBox="0 0 168 165" aria-hidden>
-      <g>
-        <rect x="62" y="130" width="19" height="20" rx="9.5" fill="#8b9bf5" />
-        <rect x="87" y="130" width="19" height="20" rx="9.5" fill="#8b9bf5" />
-      </g>
-      <g>
-        <rect x="52" y="103" width="64" height="36" rx="17" fill="#6b7cf0" />
-        <rect x="62" y="111" width="44" height="21" rx="8" fill="#1b2142" />
-        <path d="M70 117 l5 4 l-5 4" stroke="#7fe6c9" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <rect x="80" y="123" width="14" height="3" rx="1.5" fill="#7fe6c9" />
-      </g>
-      <g className="robot-dau">
-        <path d="M30 62 a26 26 0 0 1 20 -32 a30 30 0 0 1 30 -18 a30 30 0 0 1 30 16 a26 26 0 0 1 26 30 a24 24 0 0 1 -12 34 h-84 a24 24 0 0 1 -10 -30 z" fill="#8b9bf5" />
-        <path d="M42 46 a20 20 0 0 1 17 -18 a22 22 0 0 1 15 4" stroke="#b9c4ff" strokeWidth="5.5" strokeLinecap="round" fill="none" opacity="0.55" />
-        {/* Tai nghe */}
-        <path d="M30 70 a54 54 0 0 1 108 0" stroke="#3d4aa8" strokeWidth="6" fill="none" strokeLinecap="round" />
-        <rect x="22" y="62" width="16" height="30" rx="8" fill="#3d4aa8" />
-        <rect x="130" y="62" width="16" height="30" rx="8" fill="#3d4aa8" />
-        <rect x="40" y="50" width="88" height="54" rx="20" fill="#1b2142" />
-        <rect x="40" y="50" width="88" height="54" rx="20" fill="none" stroke="#3d4aa8" strokeWidth="3" />
-        {vui ? (
-          <>
-            <path d="M54 82 Q65 66 76 82" stroke="#7fe6c9" strokeWidth="6" strokeLinecap="round" fill="none" />
-            <path d="M92 82 Q103 66 114 82" stroke="#7fe6c9" strokeWidth="6" strokeLinecap="round" fill="none" />
-          </>
-        ) : (
-          <>
-            <path className="robot-mat" d="M54 74 h22 a2.5 2.5 0 0 1 2.5 2.5 v4 a13.5 13.5 0 0 1 -27 0 v-4 a2.5 2.5 0 0 1 2.5 -2.5 z" fill="#7fe6c9" />
-            <path className="robot-mat" d="M92 74 h22 a2.5 2.5 0 0 1 2.5 2.5 v4 a13.5 13.5 0 0 1 -27 0 v-4 a2.5 2.5 0 0 1 2.5 -2.5 z" fill="#7fe6c9" />
-          </>
-        )}
-      </g>
-      <g>
-        <rect x="36" y="104" width="18" height="31" rx="9" fill="#8b9bf5" />
-        <rect x="114" y="104" width="18" height="31" rx="9" fill="#8b9bf5" />
-      </g>
-    </svg>
-  );
-}
 
 /**
  * Bộ biểu tượng của app — vẽ tay một bộ, cùng một luật để nhìn ra "một nhà":

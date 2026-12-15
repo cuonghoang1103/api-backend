@@ -14,13 +14,10 @@ import { fileURLToPath } from 'node:url';
 const goc = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const svgIcon = fs.readFileSync(path.join(goc, 'build/icon.svg'), 'utf8');
 
-// Khay macOS: chỉ hình bóng đầu robot + tai nghe, một màu (macOS tự tô theo sáng/tối).
-const svgKhay = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <path d="M10 34 a22 22 0 0 1 44 0" stroke="#000" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <rect x="6" y="30" width="9" height="16" rx="4.5" fill="#000"/>
-  <rect x="49" y="30" width="9" height="16" rx="4.5" fill="#000"/>
-  <path fill-rule="evenodd" fill="#000" d="M18 24 h28 a8 8 0 0 1 8 8 v14 a8 8 0 0 1 -8 8 h-28 a8 8 0 0 1 -8 -8 v-14 a8 8 0 0 1 8 -8 z
-    M22 36 q4 -6 8 0 v1 h-8 z M34 36 q4 -6 8 0 v1 h-8 z"/>
+// Khay macOS: cùng hình khung + vạch sóng của biểu tượng, một màu đen (macOS tự tô theo sáng/tối).
+const svgKhay = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-linecap="round">
+  <rect x="2.5" y="4" width="19" height="16" rx="2.5" stroke-width="2"/>
+  <path d="M7.5 10v4M10.5 8v8M13.5 9.5v5M16.5 11v2" stroke-width="2.2"/>
 </svg>`;
 const svgKhayMau = svgIcon;
 

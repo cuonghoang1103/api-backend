@@ -689,19 +689,24 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .ket-noi .canh-bao { margin-top: 14px; font-size: var(--co-12); color: var(--goc); background: var(--goc-nen); padding: 8px 12px; border-radius: var(--bo-1); text-align: left; }
 .ket-noi .loi-thanh { margin-top: 10px; }
 
-.robot-mat { transform-box: fill-box; transform-origin: center; animation: chop 4.6s infinite; }
-@keyframes chop { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
 @media (prefers-reduced-motion: reduce) {
-  .robot-mat, .chip.chay::before, .thanh-tien-do.vo-dinh > i, .den-tram.chay i { animation: none; }
+  .chip.chay::before, .thanh-tien-do.vo-dinh > i, .den-tram.chay i { animation: none; }
 }
 
 .toast { position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%); z-index: 90; background: var(--mat-3); color: var(--chu); padding: 7px 12px; border-radius: var(--bo-2); box-shadow: var(--bong-noi); font-size: var(--co-12); max-width: 80vw; }
 
+/* Cửa sổ hẹp (≤ 1100px): co cột bên theo cùng tỉ lệ với bản rộng, giữ khung xem / lưới làm phần giãn. */
 @media (max-width: 1100px) {
-  .lt { grid-template-columns: 340px minmax(0, 1fr); }
-  .tv { grid-template-columns: 180px minmax(0, 1fr) 260px; }
-  .td-giua { grid-template-columns: 220px minmax(0, 1fr) 256px; }
-  .thanh-trang .phai { display: none; }
+  .lt { grid-template-columns: 320px minmax(0, 1fr); }
+  .tv { grid-template-columns: 176px minmax(0, 1fr) 256px; }
+  .tv.khong-chon { grid-template-columns: 176px minmax(0, 1fr); }
+  .td-giua { grid-template-columns: 232px minmax(0, 1fr) 256px; }
+  .cong-cu { grid-template-columns: 48px minmax(0, 1fr); }
+  .dong-tg { grid-template-columns: 112px minmax(0, 1fr); }
+  .chao { grid-template-columns: 256px minmax(0, 1fr); }
+  .luoi-tv, .chao .luoi-tv { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .thanh-tren .vi-tri, .thanh-trang .phai { display: none; }
+  .dong-tg .cong-cu-tl .zoom input { width: 72px; }
 }
 
 .phu-toan-trang { position: fixed; inset: 8px; z-index: 80; display: grid; place-items: center; border: 2px dashed var(--nhan); border-radius: var(--bo-3); background: rgba(15, 15, 16, 0.82); color: var(--chu); font-size: 16px; font-weight: 600; pointer-events: none; }
@@ -892,3 +897,6 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .dong-tg.gon .ten-ranh.phu { font-size: var(--co-10); color: var(--chu-mo); }
 .dong-tg.gon .ranh-phu .khoi-tl { top: 1px; bottom: 1px; font-size: var(--co-10); line-height: 12px; }
 .dong-tg.gon .ranh-phu .khoi-tl svg { display: none; }
+.o-media .phu { white-space: nowrap; overflow: hidden; }
+.o-media .phu > * { flex: none; }
+.o-media .phu > :last-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { TrangThaiApp } from '../shared/ipc';
-import { Icon, Robot } from './Hinh';
+import { DauApp, Icon } from './Hinh';
 
 /** Lần đầu mở app: dán mã kết nối `ctlt_…` tạo ở trang web /long-tieng. */
 export function KetNoi({ s }: { s: TrangThaiApp }) {
@@ -20,7 +20,7 @@ export function KetNoi({ s }: { s: TrangThaiApp }) {
   return (
     <div className="ket-noi">
       <div className="hop-kn">
-        <Robot size={92} vui />
+        <span className="dau-kn"><DauApp size={28} /></span>
         <h1>Kết nối CT Lồng Tiếng</h1>
         <p className="phu" style={{ margin: 0 }}>App dùng trạm lồng tiếng ở máy nhà qua trang web. Chỉ cần làm một lần.</p>
         <ol>

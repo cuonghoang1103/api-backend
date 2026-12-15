@@ -840,3 +840,30 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .xem-gl canvas { width: 100%; max-height: 260px; object-fit: contain; border-radius: var(--bo-2); background: #000; }
 .che-do-tro-ly { margin: 0 12px 6px; }
 .khoi-clip .ten-clip .the-clip { display: inline-flex; align-items: center; gap: 2px; height: 12px; margin: 1px 4px 0 0; padding: 0 3px; border-radius: 2px; background: rgba(0, 0, 0, 0.35); vertical-align: top; line-height: 12px; }
+
+/* ── Tinh chỉnh đợt giao diện (15/12) ── */
+.bang-dau .phu { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lt .muc-tc .phan-doan { display: flex; flex-wrap: nowrap; }
+.lt .muc-tc .phan-doan button { flex: 1 1 auto; justify-content: center; padding: 0 6px; }
+.dong-viec .loi-chu { background: transparent; border-radius: 0; padding: 2px 0 2px 8px; box-shadow: inset 2px 0 0 var(--do); }
+.ket-noi .dau-kn { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: var(--bo-2); background: var(--nen-sau); color: var(--chu-phu); }
+.ket-noi .hop-kn { border-radius: var(--bo-3); }
+.ket-noi h1 { font-size: var(--co-15); }
+/* Trợ lý: tin người = khối giếng canh phải, vuông góc; tin AI = chữ trơn */
+.tro-ly .tin.nguoi { border-radius: var(--bo-2); background: var(--mat-3); }
+.tro-ly .dau-tro-ly { padding: var(--k2) var(--k3) 6px; }
+.tro-ly .goi-y-chat .nut { justify-content: flex-start; border: 1px solid var(--vien-nhat); }
+.tro-ly .o-chat { background: var(--mat); }
+.trong-rong .goi-y { max-width: 260px; }
+/* Trình phát: luôn tối như màn chiếu; dùng cùng ray thanh trượt mảnh */
+.dieu-khien-tp { background: #141416; border-top: 1px solid #222225; }
+.thanh-tua .ray { height: 3px; top: 10px; border-radius: 0; }
+.thanh-tua:hover .ray { top: 9px; height: 5px; }
+.thanh-tua .num { width: 11px; height: 11px; margin-left: -5.5px; top: 5.5px; border-radius: 2px; box-shadow: none; }
+.bang-nguon { background: #161618; }
+.the-doan { border-radius: var(--bo-1); }
+/* Kho + hiệu ứng: ô lưới vuông vức */
+.o-kho, .o-hu { border-radius: var(--bo-1); }
+.o-hu[aria-pressed='true'] { border-color: var(--nhan); }
+.o-kho:hover { border-color: var(--chu-mo); background: var(--mat-2); }
+.the-cai-ai { border-radius: var(--bo-1); border-style: solid; border-color: var(--vien-nhat); }

@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { MO_TA_LENH, type Lenh } from '../../shared/lenh';
-import { Robot } from '../Hinh';
+import { Icon } from '../Hinh';
 import type { ThucHien } from './TrinhDung';
 import { datLuotGop } from './troLyCongCu';
 
@@ -107,7 +107,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     return (
       <div className="tro-ly">
         <div className="trong-rong" style={{ padding: '22px 16px 10px' }}>
-          <Robot size={54} />
+          {Icon.ai(28)}
           <b>Cần Claude Code trên máy này</b>
           <span className="goi-y">Trợ lý dùng Claude Code bạn cài trên máy, đăng nhập bằng tài khoản Claude của bạn. App không đọc hay lưu token nào và không gọi API trả phí.</span>
         </div>
@@ -137,7 +137,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
       <div className="dong-chat" ref={cuon}>
         {!chat.dong.length && (
           <div className="trong-rong" style={{ padding: '18px 8px' }}>
-            <Robot size={46} />
+            {Icon.ai(24)}
             <span className="goi-y">Nói việc cần làm bằng lời. Trợ lý chỉ dùng lệnh của trình dựng — mọi thứ nó làm đều ⌘Z được.</span>
             <div className="goi-y-chat">{GOI_Y.map((g) => <button key={g} className="nut trong nho" onClick={() => void gui(g)}>{g}</button>)}</div>
           </div>

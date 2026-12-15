@@ -3,7 +3,7 @@ import type { BaiNhacHienThi, TrangThaiApp, TuyChonViec, ViecHienThi } from '../
 import type { LoaiNhacNen, NgonNgu, Nhip } from '../shared/hopDong';
 import { dinhDangThoiLuong } from '../shared/tenTep';
 import { giayDaTroi } from '../shared/trangThai';
-import { Icon, Robot } from './Hinh';
+import { Icon } from './Hinh';
 
 const NGON_NGU: Array<[NgonNgu, string]> = [['auto', 'Tự nhận'], ['zh', 'Tiếng Trung'], ['en', 'Tiếng Anh']];
 const NHAC: Array<[LoaiNhacNen, string]> = [['goc', 'Giữ nhạc gốc'], ['thu-vien', 'Từ thư viện'], ['tep', 'Nhạc của tôi'], ['khong', 'Không nhạc']];
@@ -142,7 +142,7 @@ export function TrangChu({ s, baoToast, moPhat }: { s: TrangThaiApp; baoToast: (
         <div className="bang-than">
           {s.viec.length === 0 ? (
             <div className="trong-rong">
-              <Robot size={64} />
+              {Icon.micro(28)}
               <b>Chưa có việc nào</b>
               <span>Dán một link bên trái — video lồng tiếng xong sẽ tự tải về Thư viện.</span>
             </div>

@@ -9,7 +9,7 @@ import type { MucThuVien, ThaoTacBoSuuTap, TrangThaiApp } from '../shared/ipc';
 import { dinhDangDungLuong, dinhDangThoiLuong } from '../shared/tenTep';
 import { demKhay, locVaSap, nguoiDungRong, trangThaiXem, type BoLoc, type NguoiDungThuVien, type SapXep } from '../shared/thuVienLoc';
 import type { MoPhat } from './App';
-import { Icon, Robot } from './Hinh';
+import { Icon } from './Hinh';
 
 const NHAN_NG: Record<string, string> = { zh: 'ZH', en: 'EN' };
 const TEN_NG: Record<string, string> = { zh: 'Tiếng Trung', en: 'Tiếng Anh' };
@@ -166,7 +166,7 @@ export function ThuVien({ s, baoToast, moPhat, moDung }: {
         <div className="bang-than">
           {ds && ds.length === 0 && (
             <div className="trong-rong">
-              <Robot size={64} />
+              {Icon.thuVien(28)}
               <b>Thư viện còn trống</b>
               <span>Video lồng tiếng xong sẽ tự về đây. Muốn dựng video tự quay: thả tệp mp4/mov vào trang này.</span>
               <button className="nut" onClick={() => void nhap(() => window.ctlt.nhapChon())}>{Icon.them(14)} Nhập video</button>

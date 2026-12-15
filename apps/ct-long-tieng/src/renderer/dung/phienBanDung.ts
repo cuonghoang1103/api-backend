@@ -91,3 +91,45 @@ export function gioPhienBan(luc: number, bayGio = Date.now()): string {
   const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   return d.toDateString() === n.toDateString() ? hm : `${d.getDate()}/${d.getMonth() + 1} ${hm}`;
 }
+
+// ── Xoá phiên bản (16/12) — CHỈ nút của người dùng trong danh sách; không đổi dự án, không vào lịch sử ⌘Z ──
+export type MucXoaPb = { id: string; luc: number } | { tatCa: true; so: number };
+
+/** Câu xác nhận ngay trong khung (nói rõ: dự án không đổi, KHÔNG hoàn tác được). */
+export function cauXacNhanXoa(m: MucXoaPb, bayGio = Date.now()): string {
+  return 'tatCa' in m
+    ? `Xoá cả ${m.so} phiên bản của video này? Bản dựng hiện tại không đổi; không hoàn tác được.`
+    : `Xoá phiên bản ${gioPhienBan(m.luc, bayGio)}? Bản dựng hiện tại không đổi; không hoàn tác được.`;
+}
+
+export interface KqXoaPb { ok: boolean; bao: string; daXoa: string[]; ds: MetaPhienBan[] | null }
+
+/** Gọi máy xoá; lỗi IPC / IO ⇒ một câu tiếng Việt, `ds` = danh sách mới máy trả (null nếu không có ⇒ đọc lại). */
+export async function xoaPhienBanUi(mucId: string, m: MucXoaPb): Promise<KqXoaPb> {
+  const r = await window.ctlt.phienBanXoa(mucId, 'tatCa' in m ? { tatCa: true } : { id: m.id })
+    .catch((e: unknown) => ({ ok: false, loi: `Không xoá được: ${(e as Error).message}`, daXoa: [] as string[], ds: null }));
+  const bao = r.ok
+    ? ('tatCa' in m ? (r.daXoa.length ? `Đã xoá ${r.daXoa.length} phiên bản.` : 'Không còn phiên bản nào để xoá.') : `Đã xoá phiên bản ${gioPhienBan(m.luc)}.`)
+    : r.loi ?? 'Không xoá được phiên bản.';
+  return { ok: r.ok, bao, daXoa: r.daXoa ?? [], ds: Array.isArray(r.ds) ? r.ds : null };
+}
+
+/**
+ * Sau khi xoá: bỏ mã phiên bản đã mất khỏi các lượt chat (nút So sánh trên thẻ kết quả biến mất thay vì mở ra "không đọc
+ * được"). `conLai` = danh sách sau xoá (null ⇒ chỉ dựa vào `daXoa`). Trả CHÍNH đối tượng cũ khi không lượt nào đổi.
+ */
+export function boPhienBanDaXoa<L extends { phienBan?: string }>(luot: Record<string, L> | undefined, daXoa: readonly string[], conLai: readonly MetaPhienBan[] | null): Record<string, L> | undefined {
+  if (!luot) return luot;
+  const xoa = new Set(daXoa);
+  const con = conLai ? new Set(conLai.map((x) => x.id)) : null;
+  let doi = false;
+  const moi: Record<string, L> = {};
+  for (const [k, l] of Object.entries(luot)) {
+    if (l.phienBan && (xoa.has(l.phienBan) || (con && !con.has(l.phienBan)))) {
+      const { phienBan: _bo, ...x } = l;
+      moi[k] = x as L;
+      doi = true;
+    } else moi[k] = l;
+  }
+  return doi ? moi : luot;
+}

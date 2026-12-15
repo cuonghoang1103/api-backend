@@ -4,11 +4,13 @@
  *  - NutSoSanh: nút "So sánh" trên thẻ kết quả lượt ⇒ khung trước/sau tại chỗ sửa + danh sách khác biệt.
  *  - DanhSachPhienBan: mọi bản của dự án (mới nhất trước), mỗi bản So sánh / Quay về.
  *  - Quay về: hỏi xác nhận tại chỗ ⇒ MỘT lệnh `quayVePhienBan` (⌘Z được), không xoá phiên bản nào.
+ *  - Xoá (16/12): từng bản (nút thùng rác) hoặc "Xoá tất cả" — hỏi xác nhận tại chỗ, KHÔNG đổi dự án, KHÔNG vào ⌘Z
+ *    (không hoàn tác được). Xoá bản đang mở So sánh ⇒ đóng khung đó. AI không có đường gọi (chỉ nút này).
  */
 import { useEffect, useState, type ReactNode } from 'react';
 import { Icon } from '../Hinh';
 import { dongHo, dongTomTat, motDong, type MetaPhienBan, type PhienBan } from '../../shared/phienBan';
-import { gioPhienBan, veKhungSoSanh, type KhungSoSanh } from './phienBanDung';
+import { cauXacNhanXoa, gioPhienBan, veKhungSoSanh, xoaPhienBanUi, type KhungSoSanh, type MucXoaPb } from './phienBanDung';
 
 const nen = (con: ReactNode, s = 14) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{con}</svg>
@@ -91,16 +93,46 @@ export function NutSoSanh({ mucId, id, quayVe }: { mucId: string; id: string; qu
   );
 }
 
-/** Danh sách phiên bản của dự án (mới nhất trước). `lamMoi` đổi ⇒ đọc lại. */
-export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong }: { mucId: string; lamMoi: number; quayVe: QuayVe; dong: () => void }) {
+/** Hộp xác nhận xoá ngay trong khung (như Quay về). */
+function XacNhanXoa({ cau, nhan, ban, xoa, huy }: { cau: string; nhan: string; ban: boolean; xoa: () => void; huy: () => void }) {
+  return (
+    <div className="pb-xac-nhan pb-xoa" role="alertdialog" aria-label={nhan} onKeyDown={(e) => { if (e.key === 'Escape') { e.stopPropagation(); huy(); } }}>
+      <span>{cau}</span>
+      <div className="hang-nut">
+        <button className="nut nguy nho" autoFocus disabled={ban} onClick={xoa}>{Icon.xoa(12)} {ban ? 'Đang xoá…' : 'Xoá'}</button>
+        <button className="nut trong nho" disabled={ban} onClick={huy}>Huỷ</button>
+      </div>
+    </div>
+  );
+}
+
+/** Danh sách phiên bản của dự án (mới nhất trước). `lamMoi` đổi ⇒ đọc lại. `daXoa` báo TroLyAi gỡ nút So sánh của bản đã xoá. */
+export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong, daXoa }: {
+  mucId: string; lamMoi: number; quayVe: QuayVe; dong: () => void; daXoa?: (ids: string[], conLai: MetaPhienBan[] | null) => void;
+}) {
   const [ds, datDs] = useState<MetaPhienBan[] | null>(null);
   const [tran, datTran] = useState<{ so: number; dungLuong: number } | null>(null);
   const [mo, datMo] = useState<string | null>(null);
+  const [hoiXoa, datHoiXoa] = useState<string | null>(null); // id, hoặc '*' = tất cả
+  const [dangXoa, datDangXoa] = useState(false);
+  const [bao, datBao] = useState<{ chu: string; loi: boolean } | null>(null);
+  const [docLai, datDocLai] = useState(0);
   useEffect(() => {
     let con = true;
     void window.ctlt.phienBanDs(mucId).then((r) => { if (con) { datDs(r.ds); datTran(r.tran); } }).catch(() => { if (con) datDs([]); });
     return () => { con = false; };
-  }, [mucId, lamMoi]);
+  }, [mucId, lamMoi, docLai]);
+  const xoa = async (m: MucXoaPb) => {
+    datDangXoa(true);
+    const r = await xoaPhienBanUi(mucId, m);
+    datDangXoa(false);
+    datHoiXoa(null);
+    datBao({ chu: r.bao, loi: !r.ok });
+    if (r.ds) datDs(r.ds); else datDocLai((x) => x + 1);
+    // Bản đang mở So sánh đã mất ⇒ đóng khung đó gọn gàng.
+    if (mo && (r.daXoa.includes(mo) || (r.ds && !r.ds.some((x) => x.id === mo)))) datMo(null);
+    if (r.daXoa.length || r.ds) daXoa?.(r.daXoa, r.ds);
+  };
   return (
     <section className="pb-danh-sach" aria-label="Phiên bản theo lượt AI">
       <div className="pb-dau">
@@ -108,8 +140,22 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong }: { mucId: strin
         <b>Phiên bản</b>
         <span className="pb-meta">{ds ? `${ds.length}${tran ? `/${tran.so}` : ''} bản` : ''}</span>
         <span className="gian" />
+        {!!ds?.length && (
+          <button
+            className="nut trong nho pb-xoa-het" aria-expanded={hoiXoa === '*'} disabled={dangXoa}
+            onClick={() => { datBao(null); datHoiXoa(hoiXoa === '*' ? null : '*'); }}
+            aria-label="Xoá tất cả phiên bản của video này" data-goi-y="Xoá mọi phiên bản (dự án không đổi)"
+          >{Icon.xoa(12)} Xoá tất cả</button>
+        )}
         <button className="nut trong nho vuong" onClick={dong} aria-label="Đóng danh sách phiên bản" data-goi-y="Đóng">{Icon.huy(12)}</button>
       </div>
+      {hoiXoa === '*' && !!ds?.length && (
+        <XacNhanXoa
+          cau={cauXacNhanXoa({ tatCa: true, so: ds.length })} nhan="Xác nhận xoá tất cả phiên bản" ban={dangXoa}
+          xoa={() => void xoa({ tatCa: true, so: ds.length })} huy={() => datHoiXoa(null)}
+        />
+      )}
+      {bao && <p className={`pb-meta${bao.loi ? ' pb-bao-loi' : ''}`} role={bao.loi ? 'alert' : 'status'}>{bao.chu}</p>}
       {!ds ? <p className="pb-meta">Đang đọc…</p> : !ds.length ? (
         <p className="pb-trong">Mỗi lượt trợ lý sửa bản dựng sẽ lưu một phiên bản ở đây.</p>
       ) : (
@@ -125,7 +171,18 @@ export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong }: { mucId: strin
                 <button className="nut trong nho" aria-expanded={mo === m.id} onClick={() => datMo(mo === m.id ? null : m.id)} aria-label={`So sánh phiên bản ${gioPhienBan(m.luc)}`} data-goi-y="So sánh trước / sau, quay về">
                   {IconPb.soSanh(13)} {mo === m.id ? 'Ẩn' : 'So sánh'}
                 </button>
+                <button
+                  className="nut trong nho vuong pb-nut-xoa" aria-expanded={hoiXoa === m.id} disabled={dangXoa}
+                  onClick={() => { datBao(null); datHoiXoa(hoiXoa === m.id ? null : m.id); }}
+                  aria-label={`Xoá phiên bản ${gioPhienBan(m.luc)}`} data-goi-y="Xoá phiên bản này"
+                >{Icon.xoa(13)}</button>
               </div>
+              {hoiXoa === m.id && (
+                <XacNhanXoa
+                  cau={cauXacNhanXoa({ id: m.id, luc: m.luc })} nhan={`Xác nhận xoá phiên bản ${gioPhienBan(m.luc)}`} ban={dangXoa}
+                  xoa={() => void xoa({ id: m.id, luc: m.luc })} huy={() => datHoiXoa(null)}
+                />
+              )}
               {mo === m.id && <KhungSoSanhPb mucId={mucId} id={m.id} quayVe={quayVe} dong={() => datMo(null)} />}
             </li>
           ))}

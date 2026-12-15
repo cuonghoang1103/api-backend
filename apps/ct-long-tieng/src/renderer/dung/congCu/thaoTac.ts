@@ -139,9 +139,12 @@ async function hienTep(o: Record<string, unknown>, n: NguCanhTroLy): Promise<Ket
 }
 
 const QUAY_VE_CHI_NGUOI = 'Quay về một phiên bản thay CẢ dự án ⇒ chỉ người dùng bấm "Quay về phiên bản này" (nút đồng hồ ở tiêu đề khung Trợ lý, hoặc So sánh trên thẻ kết quả lượt; có hỏi xác nhận, ⌘Z được). Bạn chỉ đề xuất bản nào (giờ + câu yêu cầu); gỡ lượt vừa rồi thì nhắc ⌘Z.';
+const XOA_CHI_NGUOI = 'Xoá phiên bản (một bản hoặc tất cả) CHỈ người dùng bấm trong danh sách Phiên bản (nút đồng hồ ở tiêu đề khung Trợ lý; có hỏi xác nhận, không hoàn tác được). Bạn không xoá được phiên bản — nếu người dùng muốn dọn, chỉ cho họ nút đó.';
 
 /** L4b: liệt kê phiên bản theo lượt AI, hoặc so sánh một bản {id} — chỉ đọc. */
 async function phienBan(o: Record<string, unknown>, n: NguCanhTroLy): Promise<KetQua> {
+  // Chỉ đọc: mọi tham số kiểu xoá đều bị từ chối TRƯỚC khi chạm máy (công cụ này không có đường gọi kênh xoá phiên bản của máy).
+  if (['xoa', 'xoaTatCa', 'tatCa', 'xoaHet'].some((k) => o[k] !== undefined)) return { loi: XOA_CHI_NGUOI };
   const id = typeof o.id === 'string' ? o.id.trim() : '';
   if (!id) {
     const r = await window.ctlt.phienBanDs(n.mucId);
@@ -176,7 +179,8 @@ const thaoTac: XuLyCongCu = async (o, n) => {
     case 'ma_hoa': return maHoa(o);
     case 'hien_tep': return hienTep(o, n);
     case 'phien_ban': return phienBan(o, n);
-    default: return { loi: `hanhDong = ${HANH_DONG_THAO_TAC.join(' | ')}. Thao tác sửa dự án (chữ, cắt, màu, âm…) đi qua thuc_hien_lenh.` };
+    default:
+      if (typeof hd === 'string' && /xoa|xo[aá]|delete|remove/i.test(hd) && /phien|ban|version/i.test(hd)) return { loi: XOA_CHI_NGUOI }; return { loi: `hanhDong = ${HANH_DONG_THAO_TAC.join(' | ')}. Thao tác sửa dự án (chữ, cắt, màu, âm…) đi qua thuc_hien_lenh.` };
   }
 };
 

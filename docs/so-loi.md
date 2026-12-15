@@ -3000,3 +3000,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `lenhSuaSoat` trả `maLenh` (lỗi nào thuộc lệnh nào) + `boQua`; `tomTatSua` chỉ đếm lỗi mà mọi lệnh áp được ⇒ "Đã sửa X/N lỗi, Y lỗi không sửa được: <lý do>", lỗi hỏng ở lại danh sách; 0 lỗi sửa được ⇒ trả `loi`. Áp cả nút giao diện lẫn MCP `sua_loi_soat`. Test `congCu/soat.test.ts`. Commit nhánh `polish-soat`.
 - **Ảnh hưởng:** câu báo sai ở mọi lượt Sửa có lệnh hỏng (cả Trợ lý AI tin lời đó và báo "xong").
 - **Bài học:** câu báo kết quả phải đếm từ KẾT QUẢ từng thao tác, không từ danh sách yêu cầu; công cụ gộp nhiều lệnh cần sổ "lệnh nào sửa lỗi nào" ngay từ lúc dựng lệnh.
+
+### 16/12/2026 — CT Lồng Tiếng (xoá phiên bản, chưa phát hành): xoá bản CUỐI khi tệp đã mất ngoài app ⇒ `muc-luc.json` cũ nằm lại trên đĩa
+- **Triệu chứng:** thử thật cổng 9497: mở danh sách Phiên bản (1 bản), xoá tay tệp `pb-*.json` bằng Finder, bấm Xoá ⇒ app báo đúng "không còn trên đĩa", danh sách rỗng, nhưng `.phien-ban/muc-luc.json` vẫn còn và vẫn ghi bản đã mất.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/phienBan.ts › xoaPhienBan` chỉ gỡ mục lục khi `tep.length || daXoa.length` — tệp mất từ trước ⇒ cả hai = 0 ⇒ bỏ qua bước dọn mục lục.
+- **Cách sửa:** hết bản ⇒ LUÔN `rm -f muc-luc.json` + `rmdir` (an toàn cả khi thư mục chưa có); test "bản CUỐI mất ngoài app" trong `phienBan.test.ts`. Sửa trong cùng commit thêm tính năng xoá phiên bản.
+- **Ảnh hưởng:** chỉ bản đang soạn; danh sách hiển thị vẫn đúng (đọc lọc theo tệp còn), chỉ đĩa nói sai.
+- **Bài học:** nhánh "không có gì để xoá" vẫn phải đưa trạng thái đĩa về đúng; test đơn vị đã có ca "tệp mất" nhưng còn bản khác nên không lộ — thử thật đúng ca biên (bản cuối) mới thấy.

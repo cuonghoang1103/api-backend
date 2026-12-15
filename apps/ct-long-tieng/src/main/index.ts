@@ -765,6 +765,11 @@ function dangKyIpc(): void {
   });
   xuLy(KENH.phienBanDs, async (id: unknown) => { const m = kiemMucId(id); return m ? phienBan.dsPhienBan(hang.thuMucKetQua, m) : { ds: [], tran: { so: 0, dungLuong: 0 }, tongDungLuong: 0 }; });
   xuLy(KENH.phienBanDoc, async (id: unknown, pb: unknown) => { const m = kiemMucId(id); return m ? phienBan.docPhienBan(hang.thuMucKetQua, m, pb) : null; });
+  xuLy(KENH.phienBanXoa, async (id: unknown, muc: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.', daXoa: [], ds: [], tongDungLuong: 0 };
+    try { return await phienBan.xoaPhienBan(hang.thuMucKetQua, m, muc); } catch (e) { return { ok: false, loi: (e as Error).message, daXoa: [], ds: [], tongDungLuong: 0 }; }
+  });
   // L1 — hiểu video: đọc chỉ mục (bộ đệm theo vân tay tệp), lập nền / đợi lập, kèm contact sheet.
   xuLy(KENH.hieuVideo, async (id: unknown, o0: unknown) => {
     const m = kiemMucId(id);

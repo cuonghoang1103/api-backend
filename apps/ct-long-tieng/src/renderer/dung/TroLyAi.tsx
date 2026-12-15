@@ -29,7 +29,7 @@ const vungCua = (l: LuotTroLy): VungSua | null => {
 };
 import { ChipGoiYUi04, DauBuoc, GioTin, IconTl, KhoiDangLam, TheKetQua, useUi04 } from './troLyUi04';
 import { DanhSachPhienBan, IconPb, NutSoSanh, type QuayVe } from './PhienBanTroLy';
-import { gioPhienBan, khoaQuayVe, lenhQuayVe, luuPhienBanLuot } from './phienBanDung';
+import { boPhienBanDaXoa, gioPhienBan, khoaQuayVe, lenhQuayVe, luuPhienBanLuot } from './phienBanDung';
 
 type Dong = {
   vai: 'nguoi' | 'ai' | 'buoc' | 'loi' | 'tom-tat'; chu: string; chiTiet?: string;
@@ -440,7 +440,12 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
           >{gon ? IconTl.moRong(14) : IconTl.thuGon(14)}</button>
         </div>
       )}
-      {ui04 && moPb && <DanhSachPhienBan mucId={mucId} lamMoi={lamMoiPb} quayVe={quayVePb} dong={() => datMoPb(false)} />}
+      {ui04 && moPb && (
+        <DanhSachPhienBan
+          mucId={mucId} lamMoi={lamMoiPb} quayVe={quayVePb} dong={() => datMoPb(false)}
+          daXoa={(ids, con) => datChat((c) => { const l = boPhienBanDaXoa(c.luot, ids, con); return l === c.luot ? c : { ...c, luot: l }; })}
+        />
+      )}
       <Cuon {...(ui04 ? { className: 'ui04-tl-cuon', ref: cuonUi04 } : {})}>
       <div className="dau-tro-ly">
         <ChonNaoTroLy nao={nao} khoa={dang} />

@@ -198,6 +198,7 @@ const api: CtltApi = {
   phienBanLuu: (id, b) => goi(KENH.phienBanLuu, id, b),
   phienBanDs: (id) => goi(KENH.phienBanDs, id),
   phienBanDoc: (id, pb) => goi(KENH.phienBanDoc, id, pb),
+  phienBanXoa: (id, muc) => goi(KENH.phienBanXoa, id, muc),
   nhapDuong: (duong) => goi(KENH.nhapDuong, duong),
   hocAnhDoc: (id) => goi(KENH.hocAnhDoc, id),
   hocAnhGhi: (id, d) => goi(KENH.hocAnhGhi, id, d),

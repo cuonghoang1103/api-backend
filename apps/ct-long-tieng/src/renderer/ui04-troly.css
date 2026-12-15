@@ -221,4 +221,15 @@ html.ui-04 .tro-ly {
     border: 1px solid color-mix(in srgb, var(--goc) 45%, var(--vien-nhat)); border-radius: var(--bo-3); background: var(--goc-nen);
     font-size: var(--co-12); color: var(--chu);
   }
+  /* Xoá phiên bản (16/12): nút thùng rác mờ tới khi trỏ / focus; hộp xác nhận viền đỏ (token --do sẵn có). */
+  .pb-dau .pb-xoa-het { gap: 5px; color: var(--chu-phu); }
+  .pb-dau .pb-xoa-het:hover:not(:disabled), .pb-dau .pb-xoa-het:focus-visible, .pb-dau .pb-xoa-het[aria-expanded="true"] { color: var(--do); }
+  .pb-hang .pb-nut-xoa { color: var(--chu-mo); }
+  .pb-hang .pb-nut-xoa:hover:not(:disabled), .pb-hang .pb-nut-xoa:focus-visible, .pb-hang .pb-nut-xoa[aria-expanded="true"] { color: var(--do); background: var(--do-nen); }
+  .pb-xac-nhan.pb-xoa {
+    border-color: color-mix(in srgb, var(--do) 50%, var(--vien-nhat)); background: var(--do-nen);
+    .hang-nut { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hang-nut .nut { gap: 5px; }
+  }
+  .pb-bao-loi { color: var(--do); }
 }

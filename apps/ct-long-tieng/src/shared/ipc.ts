@@ -199,6 +199,7 @@ export const KENH = {
   phienBanLuu: 'ctlt:phien-ban-luu',
   phienBanDs: 'ctlt:phien-ban-ds',
   phienBanDoc: 'ctlt:phien-ban-doc',
+  phienBanXoa: 'ctlt:phien-ban-xoa',
   nhapDuong: 'ctlt:nhap-duong',
   // Công thức của tôi (M2) — xem main/congThuc.ts.
   congThucDoc: 'ctlt:cong-thuc-doc',
@@ -606,6 +607,8 @@ export interface CtltApi {
   phienBanDs(mucId: string): Promise<{ ds: import('./phienBan').MetaPhienBan[]; tran: { so: number; dungLuong: number }; tongDungLuong: number }>;
   /** L4b: đọc trọn một phiên bản (dự án trước + sau). */
   phienBanDoc(mucId: string, id: string): Promise<import('./phienBan').PhienBan | null>;
+  /** Xoá một phiên bản ({id}) hoặc mọi bản của mục ({tatCa: true}) — CHỈ nút của người dùng (AI không có đường gọi); không đổi dự án, không vào ⌘Z. */
+  phienBanXoa(mucId: string, muc: { id: string } | { tatCa: true }): Promise<{ ok: boolean; loi?: string; daXoa: string[]; ds: import('./phienBan').MetaPhienBan[]; tongDungLuong: number }>;
   /** Nhập một thư mục cảnh quay (các video ngay trong thư mục) hoặc một tệp video vào thư viện theo đường dẫn. */
   nhapDuong(duong: string): Promise<{ ok: boolean; loi?: string; them: string[] }>;
   /** I5 học tiếng Anh: dữ liệu học `hoc-tieng-anh.json` của mục (null = chưa có). */

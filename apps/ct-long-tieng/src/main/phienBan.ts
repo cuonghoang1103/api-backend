@@ -4,6 +4,8 @@
  * Mọi thao tác ghi của một mục xếp hàng tuần tự (tự lưu + lượt kế tiếp không giẫm mục lục). Mục lục mất / hỏng ⇒ dựng
  * lại từ các tệp bản. Dự án cũ không có `.phien-ban` ⇒ danh sách rỗng, không tạo gì cho tới lượt AI đầu tiên.
  * Logic thuần (tóm tắt, chọn xoá, chuẩn hoá): `shared/phienBan.ts`.
+ * Xoá tay (`xoaPhienBan`, 16/12): CHỈ người dùng bấm trong danh sách Phiên bản — không đổi dự án, không vào ⌘Z, AI không
+ * có đường gọi. Xoá tệp TRƯỚC rồi ghi mục lục nguyên tử ⇒ chết giữa chừng thì `docMucLuc` vẫn lọc theo tệp còn.
  */
 import crypto from 'node:crypto';
 import fsp from 'node:fs/promises';
@@ -111,4 +113,59 @@ export async function docPhienBan(goc: string, mucId: string, id: unknown): Prom
     if (!m || typeof o.truoc !== 'object' || !o.truoc || typeof o.sau !== 'object' || !o.sau) return null;
     return { ...m, truoc: chuanHoaDuAn(o.truoc), sau: chuanHoaDuAn(o.sau) };
   } catch { return null; }
+}
+
+export interface KetQuaXoaPhienBan { ok: boolean; loi?: string; daXoa: string[]; ds: MetaPhienBan[]; tongDungLuong: number }
+
+const maLoi = (e: unknown): string | undefined => (e as NodeJS.ErrnoException | undefined)?.code;
+const tong = (ds: MetaPhienBan[]) => ds.reduce((s, x) => s + x.dungLuong, 0);
+
+/**
+ * Xoá MỘT bản (`{id}`) hoặc mọi bản của mục (`{tatCa: true}`). Đi qua hàng đợi theo mục (không giẫm lượt lưu đang chạy).
+ * Tệp đã mất ⇒ báo một câu, mục lục vẫn được ghi lại cho đúng; lỗi IO ⇒ giữ bản đó trong mục lục (tệp còn trên đĩa).
+ * Hết bản ⇒ gỡ `muc-luc.json` + thư mục `.phien-ban` (nếu trống) — dự án trở lại như chưa từng có phiên bản.
+ */
+export function xoaPhienBan(goc: string, mucId: string, muc: unknown): Promise<KetQuaXoaPhienBan> {
+  const hong = (loi: string): KetQuaXoaPhienBan => ({ ok: false, loi, daXoa: [], ds: [], tongDungLuong: 0 });
+  let tm: string;
+  try { tm = thuMucPb(goc, mucId); } catch (e) { return Promise.resolve(hong((e as Error).message)); }
+  const o = (typeof muc === 'object' && muc ? muc : {}) as Record<string, unknown>;
+  const tatCa = o.tatCa === true;
+  if (!tatCa && !laIdPhienBan(o.id)) return Promise.resolve(hong('Mã phiên bản không hợp lệ.'));
+  return theoMuc(tm, async () => {
+    let tep: string[];
+    try { tep = (await fsp.readdir(tm)).filter((t) => t.endsWith('.json') && laIdPhienBan(t.slice(0, -5))).map((t) => t.slice(0, -5)); } catch (e) {
+      if (maLoi(e) !== 'ENOENT') return hong(`Không đọc được thư mục phiên bản: ${(e as Error).message}`);
+      tep = [];
+    }
+    const canXoa = tatCa ? tep : [o.id as string];
+    const daXoa: string[] = [];
+    let mat = 0;
+    const loiIo: string[] = [];
+    for (const id of canXoa) {
+      try { await fsp.rm(path.join(tm, `${id}.json`)); daXoa.push(id); } catch (e) {
+        if (maLoi(e) === 'ENOENT') mat++;
+        else loiIo.push((e as Error).message);
+      }
+    }
+    // Mục lục: đọc lại (đã lọc theo tệp còn trên đĩa) rồi ghi nguyên tử; hết bản ⇒ gỡ mục lục + thư mục trống.
+    const ds = await docMucLuc(tm);
+    let loiMl: string | null = null;
+    try {
+      if (ds.length) await ghiTepNguyenTu(path.join(tm, TEP_MUC_LUC), JSON.stringify(ds, null, 1));
+      else {
+        // Kể cả khi tệp bản đã mất từ trước (tep rỗng): mục lục cũ còn ghi bản đó ⇒ phải gỡ, không thì đĩa nói sai.
+        await fsp.rm(path.join(tm, TEP_MUC_LUC), { force: true });
+        await fsp.rmdir(tm).catch(() => undefined); // còn tệp lạ (tệp tạm…) ⇒ để nguyên thư mục
+      }
+    } catch (e) { loiMl = (e as Error).message; }
+    const kq = { daXoa, ds, tongDungLuong: tong(ds) };
+    if (loiIo.length) {
+      const dau = tatCa ? `Đã xoá ${daXoa.length}/${canXoa.length} phiên bản; ${loiIo.length} tệp không xoá được` : 'Không xoá được phiên bản này';
+      return { ok: false, loi: `${dau} (${loiIo[0]}).`, ...kq };
+    }
+    if (!tatCa && mat) return { ok: false, loi: 'Phiên bản này không còn trên đĩa (đã bị xoá trước đó) — danh sách đã cập nhật.', ...kq };
+    if (loiMl) return { ok: false, loi: `Đã xoá tệp nhưng chưa ghi được mục lục (${loiMl}) — lần mở sau app tự dựng lại.`, ...kq };
+    return { ok: true, ...kq };
+  });
 }

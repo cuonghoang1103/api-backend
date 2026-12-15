@@ -41,6 +41,7 @@ import { dinhDangTiengCo } from './xuatTieng';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import * as hieu from './hieuVideo';
 import * as phongCach from './phongCach';
+import * as phienBan from './phienBan';
 import { visionKhungTuKiem } from './tuKiem';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
@@ -756,6 +757,14 @@ function dangKyIpc(): void {
   });
   xuLy(KENH.phongCachDoc, () => phongCach.docPhongCach());
   xuLy(KENH.phongCachSua, (hd: unknown, k: unknown, ten: unknown) => phongCach.suaPhongCach(hd, k, ten));
+  // L4b — phiên bản theo lượt AI: JSON dự án trước + sau ở <mục>/.phien-ban/ (không media), trần 30 bản / 40 MB.
+  xuLy(KENH.phienBanLuu, async (id: unknown, b: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    try { return await phienBan.luuPhienBan(hang.thuMucKetQua, m, (typeof b === 'object' && b ? b : {}) as phienBan.VaoLuuPhienBan); } catch (e) { return { ok: false, loi: (e as Error).message }; }
+  });
+  xuLy(KENH.phienBanDs, async (id: unknown) => { const m = kiemMucId(id); return m ? phienBan.dsPhienBan(hang.thuMucKetQua, m) : { ds: [], tran: { so: 0, dungLuong: 0 }, tongDungLuong: 0 }; });
+  xuLy(KENH.phienBanDoc, async (id: unknown, pb: unknown) => { const m = kiemMucId(id); return m ? phienBan.docPhienBan(hang.thuMucKetQua, m, pb) : null; });
   // L1 — hiểu video: đọc chỉ mục (bộ đệm theo vân tay tệp), lập nền / đợi lập, kèm contact sheet.
   xuLy(KENH.hieuVideo, async (id: unknown, o0: unknown) => {
     const m = kiemMucId(id);

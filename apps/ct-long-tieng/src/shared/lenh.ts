@@ -131,6 +131,8 @@ export type Lenh =
   | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number; danLai?: boolean }
   | { loai: 'datXuat'; chatLuong?: ChatLuong; kemPhuDeMem?: boolean }
   | { loai: 'datAnhBia'; bat?: boolean; t?: number }
+  // L4b — quay về một phiên bản theo lượt AI (shared/phienBan.ts): THAY cả dự án, một bước ⌘Z; chỉ người dùng bấm.
+  | { loai: 'quayVePhienBan'; duAn: unknown; id?: string }
   // Mặt nạ trên clip / video phủ (J3, shared/lenhMatNa.ts)
   | LenhMatNa
   // K3 — AI hình ảnh (shared/hinhAi.ts): datNet (làm nét / khử nhiễu / siêu nét) · datVetBam (vệt bám kèm cỡ + xoay)
@@ -212,6 +214,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt). Đổi khung ⇒ mẫu motion / caption / chữ động TỰ DỰNG LẠI theo vùng an toàn mới (callout giữ đúng điểm chỉ) và tự né nhau; danLai true = chỉ dàn lại + né chồng ở khung hiện tại.',
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
   datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
+  quayVePhienBan: 'CHỈ NGƯỜI DÙNG (nút "Quay về" ở danh sách phiên bản của khung Trợ lý) — AI gọi sẽ bị từ chối. Thay cả dự án bằng một phiên bản đã lưu; một bước ⌘Z.',
   ...MO_TA_LENH_MAT_NA,
   ...MO_TA_LENH_HINH_AI,
   ...MO_TA_LENH_CREATOR,
@@ -958,6 +961,10 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'chayNguoc': return apChayNguoc(d, lenh);
     case 'datAnhBia':
       return { duAn: chuanHoaDuAn({ ...d, anhBia: { ...d.anhBia, ...pick(L, ['bat', 't']) } }) };
+    case 'quayVePhienBan': {
+      if (typeof lenh.duAn !== 'object' || lenh.duAn === null || !Array.isArray((lenh.duAn as { chuoi?: unknown }).chuoi)) return { duAn: d, loi: 'Thiếu dự án của phiên bản.' };
+      return { duAn: chuanHoaDuAn(lenh.duAn, Number.isFinite(thoiLuong) ? thoiLuong : 0) };
+    }
     case 'themMatNa':
     case 'suaMatNa':
     case 'datKhoaMatNa':

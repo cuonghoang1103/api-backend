@@ -195,6 +195,10 @@ export const KENH = {
   phongCachHoc: 'ctlt:phong-cach-hoc',
   phongCachDoc: 'ctlt:phong-cach-doc',
   phongCachSua: 'ctlt:phong-cach-sua',
+  // L4b — phiên bản theo lượt AI (main/phienBan.ts, <mục>/.phien-ban/).
+  phienBanLuu: 'ctlt:phien-ban-luu',
+  phienBanDs: 'ctlt:phien-ban-ds',
+  phienBanDoc: 'ctlt:phien-ban-doc',
   nhapDuong: 'ctlt:nhap-duong',
   // Công thức của tôi (M2) — xem main/congThuc.ts.
   congThucDoc: 'ctlt:cong-thuc-doc',
@@ -596,6 +600,12 @@ export interface CtltApi {
   phongCachHoc(y: { mucId?: string; tep?: string; link?: string; anh?: string[]; moTa?: string; ten?: string }): Promise<{ ok: boolean; loi?: string; pc?: PhongCach; doMat?: Record<string, number> }>;
   phongCachDoc(): Promise<{ ds: PhongCach[]; tep: string; canhBao?: string }>;
   phongCachSua(hanhDong: 'xoa' | 'doi-ten', khoa: string, ten?: string): Promise<{ ok: boolean; loi?: string; pc?: PhongCach }>;
+  /** L4b: lưu phiên bản của một lượt AI (dự án trước + sau, không media) vào `<mục>/.phien-ban/`; trần 30 bản / 40 MB. */
+  phienBanLuu(mucId: string, b: { cau: string; nguon: import('./phienBan').NguonPhienBan; soLenh: number; soBuoc: number; truoc: DuAn; sau: DuAn; luc?: number }): Promise<{ ok: boolean; loi?: string; meta?: import('./phienBan').MetaPhienBan; boQua?: string; daXoa?: string[] }>;
+  /** L4b: danh sách phiên bản (mới nhất trước) — dự án chưa có `.phien-ban` ⇒ rỗng. */
+  phienBanDs(mucId: string): Promise<{ ds: import('./phienBan').MetaPhienBan[]; tran: { so: number; dungLuong: number }; tongDungLuong: number }>;
+  /** L4b: đọc trọn một phiên bản (dự án trước + sau). */
+  phienBanDoc(mucId: string, id: string): Promise<import('./phienBan').PhienBan | null>;
   /** Nhập một thư mục cảnh quay (các video ngay trong thư mục) hoặc một tệp video vào thư viện theo đường dẫn. */
   nhapDuong(duong: string): Promise<{ ok: boolean; loi?: string; them: string[] }>;
   /** I5 học tiếng Anh: dữ liệu học `hoc-tieng-anh.json` của mục (null = chưa có). */

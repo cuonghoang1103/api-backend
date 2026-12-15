@@ -4,6 +4,7 @@
  */
 import type { CauTg, Clip, DuAn } from './duAn';
 import { daiDung, dungTai, nguonTai } from './toc';
+import { catKf } from './mixer';
 
 /** Thời lượng clip trên timeline (tính cả tốc độ / đường cong). */
 export const daiClip = (c: Pick<Clip, 'a' | 'b' | 'toc' | 'duongCong'>) => daiDung(c);
@@ -53,6 +54,12 @@ export function tachChuoiTai(ch: Clip[], T: number): { chuoi: Clip[]; tach: bool
   const trai: Clip = { ...c, b: v.tn };
   const phai: Clip = { ...c, id: taoIdClip(ch), a: v.tn };
   delete phai.chuyen; // chuyển cảnh VÀO thuộc nửa trái
+  if (c.kfAm) {
+    // Keyframe âm lượng (J5) tính từ đầu clip trên timeline ⇒ nửa phải dời mốc, hai nửa giữ đúng mức ở chỗ cắt.
+    const [kT, kP] = catKf(c.kfAm, dungTai(c, v.tn));
+    if (kT) trai.kfAm = kT; else delete trai.kfAm;
+    if (kP) phai.kfAm = kP; else delete phai.kfAm;
+  }
   if (c.duongCong) {
     // Đường cong phủ cả clip — tách ra thì mỗi nửa giữ tốc độ trung bình của chính nó ⇒ tổng độ dài không đổi.
     const x = dungTai(c, v.tn);

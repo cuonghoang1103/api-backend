@@ -16,6 +16,7 @@ import { chuanHoaLook, LOOK_KHONG, lookTuPreset, PRESET_LOOK, type Look } from '
 import { noiSuy, type KhoaHinh } from './hoatHinh';
 import { BA_CHIEU_MAC_DINH, type BaChieu } from './baChieu';
 import { chuanHoaLamSach, LS_MAC_DINH } from './lamSachThu';
+import { apPreset, chuanHoaKfAm, KENH, kfHaDoan, suaKenh, type DiemAm, type KenhId } from './mixer';
 import { laTepLottie, laTepMoHinh, loiClipMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { MAU_MOTION, taoMotion, type ThamSoMotion } from './motion';
 import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
@@ -99,6 +100,9 @@ export type Lenh =
   | { loai: 'datVai'; them?: { ten: string; mau?: number }; doiTen?: { id: string; ten: string }; xoa?: string; macDinh?: Record<string, string | null> }
   // Âm thanh, phụ đề, khung, xuất
   | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean; lamRoGiong?: boolean; lamSach?: Record<string, unknown> | null }
+  | { loai: 'datKenhAm'; kenh: KenhId | 'master'; thayDoi?: Record<string, unknown> }
+  | { loai: 'apPresetKenh'; kenh: KenhId; preset: string | null }
+  | { loai: 'datKeyframeAm'; id?: string; kenh?: KenhId; diem?: Array<[number, number]> | null; ha?: { tu: number; den: number; db: number; mem?: number } }
   | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
   | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number }
@@ -167,6 +171,9 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   batTatVai: 'Bật/tắt một vai: bat false = mọi mục của vai ẨN (hình) / CÂM (tiếng) ở cả xem trước lẫn bản xuất (clip rãnh chính chỉ câm, hình vẫn hiện); thuGon true/false = gom/mở các mục của vai thành một làn màu trên timeline.',
   datVai: 'Quản lý vai: them {ten, mau 0..7} = thêm vai riêng (idMoi = mã); doiTen {id, ten}; xoa = mã vai riêng (mục đang mang vai đó về mặc định); macDinh {clip|videoPhu|chu|doHoa|nhac|sfx: mã vai | null} = vai mặc định theo loại mục.',
   datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok), lamRoGiong = làm rõ tiếng nói (lọc ù, nâng dải giọng, nén, cân độ to câu). lamSach = "Làm sạch tiếng thu" (gộp đè lên cấu hình đang có; null = bỏ): {bat, khuOn, khuVang, tho, nen: "nhe"|"vua"|"manh"|false, eq: "giang-bai"|"nam"|"nu"|"mic-laptop"|false} — bật thì THAY khuNhieu + lamRoGiong ở bản xuất; đo + nghe thử bằng công cụ lam_sach_tieng.',
+  datKenhAm: 'MIXER — chỉnh một dải kênh: kenh = giong (tiếng rãnh chính: video / lồng tiếng / mic rời) | nhac (mọi nhạc nền) | sfx (hiệu ứng + tiếng video phủ) | master. thayDoi (gộp đè): amLuong (cần gạt dB −60..12), tat, eq {bat, bang:[4 băng {kieu thap|dinh|cao, f Hz, g dB ±24, q}] — phần tử null = giữ nguyên}, nen {bat, nguong dBFS, tiLe, tanCong ms, nha ms, bu dB}, cong {bat, nguong dBFS, giam dB âm, tanCong, nha}, deEss {bat, manh 0..1}, chan {bat, tran dBFS}. Thứ tự xử lý: EQ → nén → cổng ồn → de-esser → chặn đỉnh → cần gạt. master: chan {bat, tran} + lufs (mục tiêu khi chuanHoa bật, mặc định −14). Vd {loai:"datKenhAm", kenh:"giong", thayDoi:{nen:{bat:true, nguong:-22, tiLe:3}}}.',
+  apPresetKenh: 'MIXER — áp preset cho kênh: giong-podcast ("Giọng podcast"), giong-am ("Giọng ấm") cho kenh giong; nhac-nen-diu ("Nhạc nền dịu") cho kenh nhac. preset null = đưa dải về mặc định (không xử lý). Vd {loai:"apPresetKenh", kenh:"giong", preset:"giong-podcast"}.',
+  datKeyframeAm: 'Keyframe ÂM LƯỢNG (đường rubber-band) của một khối: id = id clip rãnh chính hoặc id âm thanh phụ; hoặc bỏ id và cho kenh = nhac | sfx | giong để áp cho mọi khối của kênh đó nằm trong khoảng. ha {tu, den, db, mem?} = hạ/nâng db dB từ giây DỰNG tu tới den, vào/ra mềm mem giây (mặc định 0,3) — vd hạ nhạc 12 dB trong 3 giây: {loai:"datKeyframeAm", kenh:"nhac", ha:{tu:10, den:13, db:-12}}. diem = [[giây kể từ ĐẦU khối, dB], …] thay cả đường; diem null = xoá đường. Bản xuất theo đúng đường này.',
   catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
@@ -719,6 +726,57 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
         ...d.amThanh, ...pick(L, ['ranh', 'amLuong', 'khuNhieu', 'giamNhacKhiNoi', 'chuanHoa', 'lamRoGiong']),
         ...(lenh.lamSach === null ? { lamSach: undefined } : lenh.lamSach !== undefined ? { lamSach: chuanHoaLamSach(lenh.lamSach, d.amThanh.lamSach ?? LS_MAC_DINH) } : {}),
       } }) };
+    case 'datKenhAm': {
+      const kenh = L.kenh;
+      if (kenh !== 'master' && !KENH.includes(kenh as KenhId)) return { duAn: d, loi: 'kenh phải là giong | nhac | sfx | master.' };
+      const td = thayDoiCua(lenh as { thayDoi?: unknown });
+      delete td.kenh;
+      if (!Object.keys(td).length) return { duAn: d, loi: 'Thiếu thayDoi.' };
+      return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, mixer: suaKenh(d.amThanh.mixer, kenh as KenhId | 'master', td) } }) };
+    }
+    case 'apPresetKenh': {
+      if (!KENH.includes(L.kenh as KenhId)) return { duAn: d, loi: 'kenh phải là giong | nhac | sfx.' };
+      const r = apPreset(d.amThanh.mixer, L.kenh as KenhId, L.preset === null || L.preset === undefined ? null : String(L.preset));
+      if (r.loi) return { duAn: d, loi: r.loi };
+      return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, mixer: r.mixer } }) };
+    }
+    case 'datKeyframeAm': {
+      const dau: number[] = [];
+      { let s = 0; for (const c of d.chuoi) { dau.push(s); s += daiDung(c); } }
+      const laClip = typeof L.id === 'string' && d.chuoi.some((c) => c.id === L.id);
+      const laAm = typeof L.id === 'string' && d.amPhu.some((m) => m.id === L.id);
+      if (typeof L.id === 'string' && !laClip && !laAm) return { duAn: d, loi: `Không có clip hay âm thanh "${L.id}".` };
+      if (typeof L.id !== 'string' && !KENH.includes(L.kenh as KenhId)) return { duAn: d, loi: 'Cần id (clip / âm thanh phụ) hoặc kenh = giong | nhac | sfx.' };
+      const ha = typeof L.ha === 'object' && L.ha ? L.ha as { tu?: unknown; den?: unknown; db?: unknown; mem?: unknown } : null;
+      if (ha && !(so(ha.tu) && so(ha.den) && so(ha.db) && ha.den > ha.tu)) return { duAn: d, loi: 'ha cần {tu, den, db} với den > tu (giây DỰNG).' };
+      if (!ha && L.diem === undefined) return { duAn: d, loi: 'Cần diem (đường mới, null = xoá) hoặc ha {tu, den, db}.' };
+      if (!ha && typeof L.id !== 'string') return { duAn: d, loi: 'diem cần id của một khối.' };
+      let dem = 0;
+      // Đường mới của khối bắt đầu ở giây dựng `bd`, dài `dai`: `ha` chỉ áp khi khoảng chạm khối.
+      const moi = (kf: DiemAm[] | undefined, bd: number, dai: number): DiemAm[] | undefined | null => {
+        if (!ha) { dem += 1; return chuanHoaKfAm(L.diem); }
+        const a = Math.max(0, (ha.tu as number) - bd); const b = Math.min(dai, (ha.den as number) - bd);
+        if (b - a < 0.05) return null;
+        dem += 1;
+        return kfHaDoan(kf, a, b, ha.db as number, so(ha.mem) ? ha.mem : 0.3);
+      };
+      const chuoi = d.chuoi.map((c, i) => {
+        if (!(laClip ? c.id === L.id : typeof L.id !== 'string' && L.kenh === 'giong')) return c;
+        const k = moi(c.kfAm, dau[i], daiDung(c));
+        if (k === null) return c;
+        const { kfAm: _bo, ...con } = c;
+        return k ? { ...con, kfAm: k } : con;
+      });
+      const amPhu = d.amPhu.map((m) => {
+        if (!(laAm ? m.id === L.id : typeof L.id !== 'string' && (L.kenh === 'sfx' ? m.kieu === 'sfx' : L.kenh === 'nhac' && m.kieu !== 'sfx'))) return m;
+        const k = moi(m.kfAm, m.batDau, m.ketThuc - m.batDau);
+        if (k === null) return m;
+        const { kfAm: _bo, ...con } = m;
+        return k ? { ...con, kfAm: k } : con;
+      });
+      if (!dem) return { duAn: d, loi: 'Không có khối nào của kênh này nằm trong khoảng đã cho.' };
+      return { duAn: chuanHoaDuAn({ ...d, chuoi, amPhu }) };
+    }
     case 'catKhoangLang': {
       const dem = so(lenh.dem) ? Math.max(0, Math.min(1, lenh.dem)) : 0.15;
       const ds = (Array.isArray(lenh.khoang) ? lenh.khoang : []).filter((k) => k && typeof k.nguon === 'string' && so(k.a) && so(k.b) && k.b - k.a > 2 * dem + 0.1);

@@ -21,6 +21,7 @@ import { chuanHoaLook, lookCoTacDung, type Look } from './look';
 import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
 import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
+import { chuanHoaKfAm, chuanHoaMixer, type DiemAm, type Mixer } from './mixer';
 import { chuanHoaMulticam, type Multicam } from './multicam';
 import { chuanHoaCauHinhVai, chuanHoaDsKhoi, chuanHoaNhomMuc, donKhoi, type CauHinhVai, type Khoi } from './vai';
 
@@ -299,6 +300,8 @@ export interface Clip {
   onDinh?: boolean;
   /** Slow-mo mượt: nội suy khung (minterpolate) khi clip chậm hơn 1×. */
   noiSuy?: boolean;
+  /** Keyframe âm lượng (J5, shared/mixer.ts): [giây kể từ ĐẦU clip trên timeline, dB] — nhân thêm vào âm lượng clip. */
+  kfAm?: DiemAm[];
   /** Khối chứa + vai TIẾNG gán riêng (J2; mặc định Thoại). */
   khoi?: string;
   vai?: string;
@@ -335,6 +338,8 @@ export interface AmPhu {
   lufs: number | null;
   moVao: number;
   moRa: number;
+  /** Keyframe âm lượng (J5): [giây kể từ `batDau`, dB] — đường rubber-band trên timeline. */
+  kfAm?: DiemAm[];
   /** Khối chứa + vai gán riêng (J2). */
   khoi?: string;
   vai?: string;
@@ -347,7 +352,7 @@ export interface DuAn {
   mocNguon: number[];
   /** khuNhieu = khử ồn tiếng clip; giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói; chuanHoa = cả bản về −14 LUFS. */
   /** lamSach = "Làm sạch tiếng thu" (I3, shared/lamSachThu.ts) — bật thì THAY khuNhieu + lamRoGiong ở bản xuất. */
-  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean; lamRoGiong?: boolean; lamSach?: LamSachThu };
+  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean; lamRoGiong?: boolean; lamSach?: LamSachThu; /** Mixer (J5, shared/mixer.ts): dải kênh giọng / nhạc / hiệu ứng + master. Thiếu = không xử lý gì thêm. */ mixer?: Mixer };
   lop: Lop[];
   amPhu: AmPhu[];
   videoPhu: VideoPhu[];
@@ -487,6 +492,7 @@ export function chuanHoaAmPhu(v: unknown, i: number): AmPhu | null {
     lufs: typeof o.lufs === 'number' && Number.isFinite(o.lufs) ? Math.max(-70, Math.min(0, o.lufs)) : null,
     moVao: so(o.moVao, 0, 0, 30),
     moRa: so(o.moRa, 0, 0, 30),
+    ...(chuanHoaKfAm(o.kfAm) ? { kfAm: chuanHoaKfAm(o.kfAm)! } : {}),
     ...chuanHoaNhomMuc(o),
   };
 }
@@ -662,6 +668,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(['mo', 'den', 'trang', 'xanh'].includes(o.xoaPhong as string) ? { xoaPhong: o.xoaPhong as 'mo' } : {}),
     ...(o.onDinh === true ? { onDinh: true } : {}),
     ...(o.noiSuy === true ? { noiSuy: true } : {}),
+    ...(chuanHoaKfAm(o.kfAm) ? { kfAm: chuanHoaKfAm(o.kfAm)! } : {}),
     ...(chuanHoaLook(o.look) ? { look: chuanHoaLook(o.look)! } : {}),
     ...(chuanHoaTheo(o.theo) ? { theo: chuanHoaTheo(o.theo) } : {}),
     ...chuanHoaNhomMuc(o),
@@ -746,6 +753,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
       khuNhieu: bool(am.khuNhieu, false), giamNhacKhiNoi: bool(am.giamNhacKhiNoi, true), chuanHoa: bool(am.chuanHoa, false),
       ...(am.lamRoGiong === true ? { lamRoGiong: true } : {}),
       ...(chuanHoaLamSach(am.lamSach) ? { lamSach: chuanHoaLamSach(am.lamSach) } : {}),
+      ...(chuanHoaMixer(am.mixer) ? { mixer: chuanHoaMixer(am.mixer)! } : {}),
     },
     lop,
     amPhu: (() => {

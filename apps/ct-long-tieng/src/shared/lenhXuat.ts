@@ -9,6 +9,7 @@
 import { bieuThucTheo, rutGon } from './reframe';
 import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip, locThemChuyen, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { chuoiLamSach, type LamSachThu } from './lamSachThu';
+import { chanFfmpeg, chuoiKenhFfmpeg, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
 import { gopDoanLook, locLookDoan, type Look } from './look';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
@@ -23,6 +24,8 @@ export interface ClipXuat {
   coAm: boolean;
   /** Âm lượng cuối cùng của clip (chung × riêng), 0 = tắt. */
   amLuong: number;
+  /** Keyframe âm lượng (J5): [giây kể từ đầu clip trên timeline, dB]. */
+  kfAm?: DiemAm[];
   /** Cách đưa nguồn này vào khung ra (mỗi clip có thể khác tỉ lệ). */
   vua: VuaKhung;
   /** Tiếng lấy từ tệp khác cùng mốc thời gian (giọng/nhạc đã tách) thay cho tiếng của video. */
@@ -59,6 +62,8 @@ export interface AmPhuXuat {
   moRa: number;
   /** Nhạc nền (bị hạ khi có tiếng nói nếu bật) hay hiệu ứng. Thiếu = nhạc. */
   kieu?: 'nhac' | 'sfx';
+  /** Keyframe âm lượng (J5): [giây kể từ đầu khối, dB]. */
+  kfAm?: DiemAm[];
 }
 
 /** Xử lý tiếng cuối: khử ồn tiếng clip, hạ nhạc nền khi có tiếng nói, chuẩn hoá độ to cả bản. */
@@ -71,6 +76,8 @@ export interface XuLyAmXuat {
   lamRoGiong?: boolean;
   /** "Làm sạch tiếng thu" (I3): có bước nào bật thì THAY khuNhieu + lamRoGiong — đúng chuỗi đã nghe thử A/B. */
   lamSach?: LamSachThu;
+  /** Mixer (J5, shared/mixer.ts): dải kênh giọng (sau làm sạch) / nhạc (trước ducking) / hiệu ứng + chặn đỉnh master. Thiếu = như cũ. */
+  mixer?: Mixer;
 }
 
 
@@ -130,6 +137,8 @@ export interface ThamSoXuat {
   chatLuong: '720p' | '1080p';
   ra: string;
   xuLyAm?: XuLyAmXuat;
+  /** J5 — tách thêm từng kênh SAU dải kênh (và bản trộn cuối) ra tệp WAV float để đo ebur128; kênh không có tiếng thì không có tệp. */
+  tachKenh?: Partial<Record<KenhId | 'master', string>>;
   /** Màu toàn bài (lut/lớp phủ đã là đường dẫn tuyệt đối). */
   mau?: { m: MauToanBai; lut: string | null; lopPhu: string | null };
   /** Look hiệu lực của TỪNG clip (cùng chỉ số `clip`; null = không look), `lut` = đường dẫn tuyệt đối .cube — K1, shared/look.ts. */
@@ -233,6 +242,9 @@ export function anhXaTiengThay(c: Pick<ClipXuat, 'a' | 'b' | 'amLech' | 'amToc'>
   return { ss: Math.max(0, dau), t: Math.max(0.05, toc * (c.b - c.a) - tre + 0.05), loc: loc.length ? `${loc.join(',')},` : '' };
 }
 
+/** J5 — đầu ra phụ của các kênh tách để đo (WAV float 48 kHz: tín hiệu trước master có thể vượt 0 dBFS). */
+export const doiSoTach = (tach: Array<[string, string]>): string[] => tach.flatMap(([nhan, tep]) => ['-map', nhan, '-vn', '-c:a', 'pcm_f32le', '-f', 'wav', tep]);
+
 export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (!t.clip.length) throw new Error('Không còn đoạn nào để xuất — rãnh video chính đang trống.');
   const args: string[] = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-progress', 'pipe:1', '-nostats'];
@@ -332,7 +344,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       loc.push(...locVua(vVao, vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
     }
     if (t.coTieng && !t.chiHinh) {
-      const tail = `volume=${s3(c.amLuong)},apad,atrim=duration=${s3(b.dai)},asetpts=PTS-STARTPTS[a${i}]`;
+      const kf = locKf(c.kfAm);
+      const tail = `volume=${s3(c.amLuong)},apad,atrim=duration=${s3(b.dai)},asetpts=PTS-STARTPTS${kf ? `,${kf}` : ''}[a${i}]`;
       const pAm = buoc.map((x) => ({ tu: x.a - c.a, den: x.b - c.a, v: x.v }));
       if ((iTach.has(i) || c.coAm) && c.amLuong > 0) {
         const vao = iTach.has(i) ? `[${iTach.get(i)}:a]` : `[${i}:a]`;
@@ -496,6 +509,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (t.coTieng) loc.push(`${t.clip.map((_, i) => `[a${i}]`).join('')}concat=n=${n}:v=0:a=1[ac]`);
   if (!t.coTieng && t.amPhu.length) loc.push(`anullsrc=r=48000:cl=stereo,atrim=duration=${s3(tong)}[ac]`);
   const xl = t.xuLyAm ?? { khuNhieu: false, giamNhacKhiNoi: false, lufs: null };
+  /** J5 — [nhãn, tệp WAV] của các kênh tách ra để đo. */
+  const tach: Array<[string, string]> = [];
   let nhanAm = '[ac]';
   if (coAmRa) {
     // Tiếng clip (giọng): khử ồn băng rộng, bám ồn nền thích nghi.
@@ -511,6 +526,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const dai = s3(m.dai);
       const ms = Math.round(m.batDau * 1000);
       let f = `[${iAm0 + j}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start=${s3(m.a)},asetpts=PTS-STARTPTS,atrim=duration=${dai},volume=${s3(m.heSo)}`;
+      if (locKf(m.kfAm)) f += `,${locKf(m.kfAm)}`;
       if (m.moVao > 0) f += `,afade=t=in:d=${s3(Math.min(m.moVao, m.dai))}`;
       if (m.moRa > 0) f += `,afade=t=out:st=${s3(Math.max(0, m.dai - m.moRa))}:d=${s3(Math.min(m.moRa, m.dai))}`;
       loc.push(`${f},adelay=${ms}:all=1[m${j}]`);
@@ -518,20 +534,41 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     const nhac = t.amPhu.map((m, j) => ({ m, j })).filter((x) => x.m.kieu !== 'sfx');
     const conLai = t.amPhu.map((m, j) => ({ m, j })).filter((x) => x.m.kieu === 'sfx');
     const vao: string[] = [];
+    // J5 — MIXER: mỗi bus (giọng sau làm sạch · nhạc TRƯỚC khi lùi theo lời · hiệu ứng) qua dải kênh của nó; `tachKenh` thì rẽ
+    // thêm một nhánh ra tệp để đo. Kênh không có dải + không tách ⇒ nhãn giữ nguyên, bộ lọc y như trước J5.
+    const mx = xl.mixer;
+    const tk = t.tachKenh ?? {};
+    const quaDai = (ds: string[], id: KenhId, ten: string): string[] => {
+      const k = chuoiKenhFfmpeg(kenhCua(mx, id));
+      if (!ds.length || (!k && !tk[id])) return ds;
+      let nh = ds[0];
+      if (ds.length > 1) { loc.push(`${ds.join('')}amix=inputs=${ds.length}:duration=longest:normalize=0[${ten}b]`); nh = `[${ten}b]`; }
+      if (k) { loc.push(`${nh}${k}[${ten}k]`); nh = `[${ten}k]`; }
+      if (tk[id]) { loc.push(`${nh}asplit=2[${ten}x][${ten}t]`); nh = `[${ten}x]`; tach.push([`[${ten}t]`, tk[id]!]); }
+      return [nh];
+    };
+    if (t.coTieng) nhanAm = quaDai([nhanAm], 'giong', 'kg')[0];
+    const nhanNhac = quaDai(nhac.map((x) => `[m${x.j}]`), 'nhac', 'kn');
+    const nhanSfx = quaDai(conLai.map((x) => `[m${x.j}]`), 'sfx', 'ks');
+    const doiBus = nhanNhac.length !== nhac.length || nhanSfx.length !== conLai.length || nhanNhac.some((x, i) => x !== `[m${nhac[i].j}]`) || nhanSfx.some((x, i) => x !== `[m${conLai[i].j}]`);
     if (t.coTieng && xl.giamNhacKhiNoi && nhac.length) {
       // Ducking: nhạc nền đi qua máy nén có khoá bằng tiếng nói (sidechain) — nói thì nhạc lùi xuống, ngừng nói thì lên lại.
       loc.push(`${nhanAm}asplit=2[gn][gk]`);
-      if (nhac.length > 1) loc.push(`${nhac.map((x) => `[m${x.j}]`).join('')}amix=inputs=${nhac.length}:duration=longest:normalize=0[mn]`);
-      loc.push(`${nhac.length > 1 ? '[mn]' : `[m${nhac[0].j}]`}[gk]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400:makeup=1[mnd]`);
-      vao.push('[gn]', '[mnd]', ...conLai.map((x) => `[m${x.j}]`));
-    } else vao.push(nhanAm, ...t.amPhu.map((_, j) => `[m${j}]`));
+      if (nhanNhac.length > 1) loc.push(`${nhanNhac.join('')}amix=inputs=${nhanNhac.length}:duration=longest:normalize=0[mn]`);
+      loc.push(`${nhanNhac.length > 1 ? '[mn]' : nhanNhac[0]}[gk]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=400:makeup=1[mnd]`);
+      vao.push('[gn]', '[mnd]', ...nhanSfx);
+    } else if (doiBus) vao.push(nhanAm, ...nhanNhac, ...nhanSfx);
+    else vao.push(nhanAm, ...t.amPhu.map((_, j) => `[m${j}]`));
     let ra = nhanAm;
     if (vao.length > 1) { loc.push(`${vao.join('')}amix=inputs=${vao.length}:duration=first:normalize=0:dropout_transition=0[am]`); ra = '[am]'; }
     if (xl.lufs !== null) { loc.push(`${ra}loudnorm=I=${xl.lufs}:TP=-1.5:LRA=11,aresample=48000[aln]`); ra = '[aln]'; }
     // Chặn đỉnh LUÔN có: amix cộng thẳng (normalize=0) nên giọng + nhạc + SFX, hoặc clip tăng âm lượng > 100 %, vượt 0 dBFS
     // ⇒ AAC cắt cụt đỉnh (rè, vỡ). Dưới ngưỡng thì bộ chặn không đụng tới tiếng; latency=1 để mốc tiếng không dời.
-    loc.push(`${ra}${CHAN_DINH}[alm]`);
-    ra = '[alm]';
+    // J5 — master của mixer: trần khác mặc định ⇒ alimiter theo trần đó; tắt hẳn ⇒ bỏ bộ chặn. Không có mixer ⇒ CHAN_DINH như cũ.
+    const mt = mx?.master ?? MASTER_MAC_DINH;
+    const chan = mt.chan.bat === MASTER_MAC_DINH.chan.bat && mt.chan.tran === MASTER_MAC_DINH.chan.tran ? CHAN_DINH : mt.chan.bat ? chanFfmpeg(mt.chan.tran) : null;
+    if (chan) { loc.push(`${ra}${chan}[alm]`); ra = '[alm]'; }
+    if (tk.master) { loc.push(`${ra}asplit=2[almx][almt]`); ra = '[almx]'; tach.push(['[almt]', tk.master]); }
     nhanAm = ra;
   }
   tangHoa.forEach((h, j) => {
@@ -557,6 +594,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     t.phuDeMem.forEach((p, i) => args.push(`-metadata:s:s:${i}`, `language=${p.ngonNgu}`, `-metadata:s:s:${i}`, `title=${p.ten}`));
   }
   args.push('-movflags', '+faststart', '-f', 'mp4', t.ra);
+  args.push(...doiSoTach(tach));
   return args;
 }
 

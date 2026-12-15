@@ -4,7 +4,7 @@
  */
 import type { CauTg, DuAn } from '../../shared/duAn';
 import type { MucKho } from '../../shared/kho';
-import { MO_TA_LENH, type Lenh } from '../../shared/lenh';
+import { MO_TA_LENH, TIEN_TO_LUOT, type Lenh } from '../../shared/lenh';
 import { tongDaiChuoi } from '../../shared/chuoi';
 import { docSrt } from '../../shared/srt';
 import { nhipTrenTimeline } from '../../shared/nhip';
@@ -421,7 +421,7 @@ async function suaPhuDe(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ 
 /** Áp mẫu dự án: lệnh + nhạc kho theo từ khoá + việc trên máy + chuyển cảnh (cả lượt một bước ⌘Z). */
 export async function apMauDuAn(ma: MaMauDuAn, n: NguCanhTroLy, boLenh = false): Promise<string[]> {
   const m = MAU_DU_AN[ma];
-  const gop = luotGop ?? `mau-${Date.now()}`;
+  const gop = luotGop ?? `${TIEN_TO_LUOT}mau-${Date.now()}`;
   const cu = luotGop;
   luotGop = gop;
   const bao: string[] = [];

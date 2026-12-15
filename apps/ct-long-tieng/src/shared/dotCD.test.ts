@@ -39,3 +39,18 @@ describe('mẫu dự án + thử thách', () => {
     expect(t).toMatchObject({ tuanNay: 2, thangNay: 3, tong: 4, ngayDaiNhat: 3 });
   });
 });
+
+describe('một lượt AI = một bước ⌘Z', () => {
+  it('khoá luot: gộp cả khi các lệnh cách nhau rất lâu; khoá thường vẫn theo cửa sổ 800 ms', async () => {
+    const { ghiLichSu, hoanTac, lichSuMoi, TIEN_TO_LUOT } = await import('./lenh');
+    const d0 = duAnMoi(10);
+    let ls = lichSuMoi(d0);
+    const k = `${TIEN_TO_LUOT}ai-1`;
+    for (let i = 0; i < 5; i += 1) ls = ghiLichSu(ls, apDung(ls.hienTai, { loai: 'datMau', thayDoi: { hat: (i + 1) / 10 } }, 10).duAn, k, i * 60_000);
+    expect(ls.truoc).toHaveLength(1);
+    expect(hoanTac(ls).hienTai).toBe(d0);
+    let l2 = lichSuMoi(d0);
+    for (let i = 0; i < 3; i += 1) l2 = ghiLichSu(l2, apDung(l2.hienTai, { loai: 'datMau', thayDoi: { hat: (i + 1) / 10 } }, 10).duAn, 'keo', i * 5000);
+    expect(l2.truoc).toHaveLength(3);
+  });
+});

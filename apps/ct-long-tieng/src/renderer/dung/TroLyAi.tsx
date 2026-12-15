@@ -3,7 +3,7 @@
  * chỉ dùng công cụ MCP của trình dựng ⇒ mọi thay đổi là lệnh (⌘Z được); từng bước nó làm hiện ngay trong khung chat.
  */
 import { useEffect, useRef, useState } from 'react';
-import { MO_TA_LENH, type Lenh } from '../../shared/lenh';
+import { MO_TA_LENH, TIEN_TO_LUOT, type Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
 import type { ThucHien } from './TrinhDung';
 import { datLuotGop } from './troLyCongCu';
@@ -95,7 +95,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     them({ vai: 'nguoi', chu: cheDo === 'sua' ? c : `${CHE_DO[cheDo].ten}: ${c}` });
     datDang(true);
     const { phien, daCo } = chatRef.current;
-    datLuotGop(`ai-luot-${Date.now()}`);
+    datLuotGop(`${TIEN_TO_LUOT}ai-${Date.now()}`);
     const r = await window.ctlt.troLyHoi(CHE_DO[cheDo].dau + c, phien, daCo, model || undefined).finally(() => datLuotGop(null));
     datDang(false);
     if (r.chuaCo) { datCo({ co: false, viTri: null }); return; }

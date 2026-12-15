@@ -2305,3 +2305,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** sau mỗi `themChu` gọi `suaLop { ten: 'Phụ đề động i' }` theo `idMoi` (cùng khoá gộp ⇒ vẫn một bước ⌘Z); `ketThuc = max(b, min(cụm kế.a, b + 0,4))`. Đo lại: dựng hai lần vẫn 34 lớp, 0 chỗ chồng (commit "phụ đề động từng từ, mẫu dự án theo thể loại…").
 - **Ảnh hưởng:** chỉ bản đang soạn trên máy (chưa commit, chưa phát hành).
 - **Bài học:** muốn nhận diện lớp do công cụ sinh ra thì gắn dấu bằng một trường mình chắc chắn ghi được (đọc lại sau khi tạo), đừng tin tham số tuỳ chọn mà lệnh có thể lặng lẽ bỏ qua.
+
+### 15/12/2026 — app CT Lồng Tiếng: một lượt "Dựng từ một câu" của Trợ lý AI cần ~6 lần ⌘Z thay vì một
+- **Triệu chứng:** sonnet dựng xong bản nháp 4 clip (+ chữ, nhạc, màu, chuyển cảnh, reframe); ⌘Z một lần chỉ gỡ lệnh cuối, phải bấm 6 lần mới về video gốc.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenh.ts › ghiLichSu` chỉ gộp các lệnh cùng khoá nếu cách nhau ≤ 800 ms (cửa sổ dành cho kéo thanh trượt); các lệnh trong một lượt AI cách nhau hàng chục giây (model đọc khung, chép lời…) nên mỗi lệnh thành một bước. Test cũ chỉ đo các lệnh bắn liền nhau nên không thấy.
+- **Cách sửa:** khoá lượt mang tiền tố `TIEN_TO_LUOT = 'luot:'` (TroLyAi + áp mẫu dự án) ⇒ gộp không giới hạn thời gian; khoá thường giữ cửa sổ 800 ms. Test `dotCD.test.ts` (5 lệnh cách nhau 1 phút ⇒ 1 bước); đo lại bằng lượt sonnet thật (commit "một lượt AI = một bước ⌘Z…").
+- **Ảnh hưởng:** chỉ bản đang soạn trên máy; chưa phát hành.
+- **Bài học:** đo hành vi "một bước hoàn tác" bằng lượt chạy THẬT có khoảng nghỉ thật — test dựng lệnh liên tiếp trong cùng mili giây không chạm tới điều kiện thời gian.

@@ -614,9 +614,14 @@ export function lichSuMoi(d: DuAn): LichSu {
 }
 
 /** Ghi trạng thái mới. Cùng `khoaGop` trong vòng `cuaSoGop` ms ⇒ thay bước cuối thay vì thêm bước. */
+/** Khoá gộp của cả một LƯỢT (Trợ lý AI, áp mẫu): gộp mọi lệnh cùng khoá thành MỘT bước ⌘Z, không giới hạn thời gian
+ *  giữa hai lệnh (một lượt AI có thể dài vài phút, các lệnh cách nhau hàng chục giây). */
+export const TIEN_TO_LUOT = 'luot:';
+
 export function ghiLichSu(ls: LichSu, moi: DuAn, khoaGop: string | null, luc: number, cuaSoGop = 800): LichSu {
   if (moi === ls.hienTai) return ls;
-  const gop = !!khoaGop && !!ls.gop && ls.gop.khoa === khoaGop && luc - ls.gop.luc <= cuaSoGop && ls.truoc.length > 0;
+  const cuaSo = khoaGop?.startsWith(TIEN_TO_LUOT) ? Infinity : cuaSoGop;
+  const gop = !!khoaGop && !!ls.gop && ls.gop.khoa === khoaGop && luc - ls.gop.luc <= cuaSo && ls.truoc.length > 0;
   const truoc = gop ? ls.truoc : [...ls.truoc, ls.hienTai].slice(-TRAN_LICH_SU);
   return { hienTai: moi, truoc, sau: [], gop: khoaGop ? { khoa: khoaGop, luc } : null };
 }

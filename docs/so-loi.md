@@ -2717,3 +2717,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `locMauLop(…, dai)`: mặt nạ dựng 1 khung, `mergeplanes` chạy TRƯỚC `loop`, lặp đủ ceil(dai·fps)+2 khung, rồi `trim=duration=dai` sau maskedmerge. lenhXuat truyền `daiTong`, còn khung màu thật truyền 1/30. Không biết độ dài thì vẫn lùi về `blend shortest`. LUT dùng `interp=tetrahedral` (nhanh hơn ~30 %, lệch trilinear ≤ 2/255). Có test đếm khung ở mauLopFf.test.ts.
 - **Ảnh hưởng:** chỉ phần J6 mới (chưa phát hành). Xuất 12 s, 1080p, có 2 lớp mặt nạ + 1 LUT: 13–17 s ⇒ 6,8–7,4 s. Không lớp: 2,5 s. 3 lớp không mặt nạ (gộp 1 LUT): 3,6–4,8 s.
 - **Bài học:** bộ lọc ffmpeg nhiều đầu vào (framesync) phải được kiểm thử với một đầu vào VÔ HẠN, vì chỗ thiếu `shortest` chỉ lộ ra như thế. Nguồn tĩnh nên dựng một lần rồi lặp, với số khung đã biết. Đo hiệu năng bằng thời gian CPU (`getrusage`) vì máy đang chịu tải (load 30–118) làm thời gian thực dao động 2×.
+
+### 15/12/2026 — CT Lồng Tiếng (K5): pop / click tự động vượt 0 dBFS (RMS 20 ms +1,4 dBFS) trước bộ chặn đỉnh
+- **Triệu chứng:** đo kênh sfx (`CTLT_GIU_DO_AM`) sau `sfx_tu_dong`: pop ở 12 s đạt +1,4 dBFS RMS 20 ms, trong khi whoosh / impact −10…−22 dB.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/amTuDong.ts` (`deXuatSfx`) đặt `amLuong` theo loại nhưng giữ `lufs` của kho; tệp rất ngắn có LUFS tích phân thấp ⇒ `heSoChuanHoa` nâng tới +20 dB (×10) ⇒ hệ số cuối ×4,5–5.
+- **Cách sửa:** trần `amLuong × heSoChuanHoa(lufs) ≤ TRAN_HE_SO (0,5) × nhan` (tệp kho đỉnh −1 dBTP ⇒ đỉnh ≈ −7 dBFS); `doanSfxLon` xét hệ số cuối ≥ 0,3 thay vì `amLuong ≥ 0,4`. Commit e84bc042b.
+- **Ảnh hưởng:** chỉ bản K5 trong vài giờ chưa phát hành. Đo lại: đỉnh kênh sfx −4,7 dBFS, master −2,0 dBFS, bản xuất −14,2 LUFS.
+- **Bài học:** chuẩn hoá LUFS không hợp với âm xung ngắn — với SFX phải chặn theo đỉnh; luôn đo đỉnh kênh sau khi tự đặt âm lượng, đừng tin hệ số "hợp lý" trên giấy.

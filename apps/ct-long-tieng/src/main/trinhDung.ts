@@ -33,9 +33,10 @@ import { ghiNguonChoDuAn } from '../shared/khoLoi';
 import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, coDoiToc, daiDung } from '../shared/toc';
-import { cuaSoKhungXuat } from '../shared/khungXuat';
+import { cuaSoKhungXuat, locCuaSo, mocTuaXuat, oKhungDau } from '../shared/khungXuat';
 import { chuoiXuatJ7, coRubberband } from './tepJ7';
 import { tepSieuNetCua } from './hinhAi';
+import { lechKhungDau } from './khungDau';
 import { locNet } from '../shared/netClip';
 import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, gopXung, laMauMacDinh, locMau, locThemChuyen, locXungTinh } from '../shared/hieuUng';
 import { cuCuaDuAn, khoangNhoe, mocNhipCua } from '../shared/creator';
@@ -775,17 +776,21 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   }
   // MAU — đọc ĐÚNG khung bản xuất hiện ở giây T (shared/khungXuat.ts): cửa sổ ngắn kết thúc ở mép ô khung 1/30, lấy khung
   // CUỐI. Clip đổi tốc độ / ngược / đóng băng / có chuyển cảnh vào (tay cầm dời gốc lưới) ⇒ giữ `-ss tn` như cũ.
-  const cs = !coDoiToc(c) && !c.nguoc && !c.dongBang && !(vt.i > 0 && c.chuyen) ? cuaSoKhungXuat(c.a, vt.tn) : null;
+  // LECHKHUNG — lưới khung của bản xuất bắt đầu ở khung nguồn ĐẦU TIÊN sau mốc tua (`n0`), và mép cửa sổ chặn bằng trim
+  // (`-t` đo từ khung đầu đọc được ⇒ lọt khung sau mép).
+  const coCs = !coDoiToc(c) && !c.nguoc && !c.dongBang && !(vt.i > 0 && c.chuyen);
+  const cs = coCs ? cuaSoKhungXuat(c.a, vt.tn, { n0: oKhungDau(await lechKhungDau(tepDoc, c.a)), moc: mocTuaXuat(c.a) }) : null;
   const docKhung = (dung: boolean) => (dung && cs ? ['-ss', cs.ss.toFixed(6), '-t', cs.dai.toFixed(6)] : ['-ss', String(Math.max(0, vt.tn))]);
+  const quaCuaSo = (ds: string[], dung: boolean) => (dung && cs ? [`[0:v]${locCuaSo(cs)}[vcs]`, ...ds.map((x) => x.replace('[0:v]', '[vcs]'))] : ds);
   if (cheDo === 'nguoi') {
     // Người tách khỏi nền ở khung này (PNG trong suốt) — để xem trước chữ SAU người khi dừng.
     const tamRaw = path.join(os.tmpdir(), `ctlt-ng-${process.pid}-${Date.now()}`);
     try {
-      const locNg = [...(netLoc ? [`[0:v]${netLoc}[vnet]`] : []), ...locVua(netLoc ? '[vnet]' : '[0:v]', vua, W, H, '[ra]', sangRgb('bgra'))].join(';');
+      const locNg = [...(netLoc ? [`[0:v]${netLoc}[vnet]`] : []), ...locVua(netLoc ? '[vnet]' : '[0:v]', vua, W, H, '[ra]', sangRgb('bgra'))];
       // Cửa sổ khung bản xuất: ra vài khung liền ⇒ giữ khung CUỐI; cửa sổ rỗng (nguồn thưa khung) ⇒ lùi về `-ss tn`.
       let khung: Buffer | null = null;
       for (const dung of cs ? [true, false] : [false]) {
-        const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', ...docKhung(dung), '-i', tepDoc, '-filter_complex', locNg, '-map', '[ra]', ...(dung ? ['-fps_mode', 'passthrough'] : ['-frames:v', '1']), '-f', 'rawvideo', '-pix_fmt', 'bgra', `${tamRaw}.bgra`], 30_000);
+        const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', ...docKhung(dung), '-i', tepDoc, '-filter_complex', quaCuaSo(locNg, dung).join(';'), '-map', '[ra]', ...(dung ? ['-fps_mode', 'passthrough'] : ['-frames:v', '1']), '-f', 'rawvideo', '-pix_fmt', 'bgra', `${tamRaw}.bgra`], 30_000);
         const b = r1.ma === 0 ? await fsp.readFile(`${tamRaw}.bgra`).catch(() => null) : null;
         if (b && b.length >= W * H * 4) { khung = b.subarray(b.length - W * H * 4); break; }
       }
@@ -844,7 +849,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   const lenh = (dung: boolean) => {
     const a = ['-hide_banner', '-nostdin', '-y', '-v', 'error', ...docKhung(dung), '-i', tepDoc];
     if (lopPhu) a.push('-ss', '0.5', '-i', lopPhu);
-    a.push('-filter_complex', loc.join(';'), '-map', '[ra]', ...(dung && cs ? ['-t', (cs.dai + 1 / 30).toFixed(6), '-fps_mode', 'passthrough', '-update', '1'] : ['-frames:v', '1']), '-q:v', '3', tam);
+    a.push('-filter_complex', quaCuaSo(loc, dung).join(';'), '-map', '[ra]', ...(dung && cs ? ['-t', (cs.dai + 1 / 30).toFixed(6), '-fps_mode', 'passthrough', '-update', '1'] : ['-frames:v', '1']), '-q:v', '3', tam);
     return a;
   };
   let r = await chayFfmpeg(lenh(true), 30_000);

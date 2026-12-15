@@ -18,7 +18,7 @@ import { cuCuaDuAn, mocNhipCua } from '../shared/creator';
 import { chuanHoaDuAn, kichThuocXuat, type DuAn } from '../shared/duAn';
 import { BLEND_FFMPEG, coHieuUngNhip, giaiChuyen, gopXung, locMau, locNhoe, locThemChuyen, locXungTinh } from '../shared/hieuUng';
 import { keHoachKhung, khungPhuTai, mauNhoe, oKhung, videoPhuTai, FPS_NHAP, type BenNhap, type MauNhap } from '../shared/khungNhap';
-import { cuaSoKhungXuat } from '../shared/khungXuat';
+import { cuaSoKhungXuat, locCuaSo, mocTuaXuat, oKhungDau } from '../shared/khungXuat';
 import { locVideoPhu, locVua, type VuaKhung } from '../shared/lenhXuat';
 import { locLook } from '../shared/look';
 import { noiLocMau, sangRgb, sangYuv } from '../shared/mau709';
@@ -27,6 +27,7 @@ import { tamTai } from '../shared/reframe';
 import { tongDaiChuoi } from '../shared/chuoi';
 import { locTuZoom, zoomCuaClip, zoomRaKhung } from '../shared/tuZoom';
 import { chayFfmpeg, doTep } from './doVideo';
+import { lechKhungDau } from './khungDau';
 import { tepTrongKho } from './khoStudio';
 import { khauMauCuaClip } from './mauLopXuat';
 import { tepVideoCua } from './thuVien';
@@ -53,24 +54,6 @@ export interface KetQuaKhungNhap {
 }
 
 interface Dau { args: string[] }
-
-const boDemDau = new Map<string, number>();
-/**
- * Lệch (giây) của khung nguồn ĐẦU TIÊN sau khi tua `-ss goc` (khung có pts ≥ goc). `fps` của bản xuất đặt lưới khung theo
- * khung đầu đó (rồi `setpts=PTS-STARTPTS` dời về 0) ⇒ khung n của luồng clip = ô lưới n + round(lệch·30), không phải n.
- * Bỏ qua thì lệch MỘT khung ở mọi clip mà mốc a rơi quá nửa khung sau một khung nguồn (đo 16/12: nền đang mờ dần lệch 10 mức sáng).
- */
-async function lechKhungDau(tep: string, goc: number): Promise<number> {
-  const k = `${tep}|${goc.toFixed(4)}`;
-  const c = boDemDau.get(k);
-  if (c !== undefined) return c;
-  const r = await chayFfmpeg(['-hide_banner', '-nostdin', '-v', 'info', '-ss', goc.toFixed(6), '-t', '0.2', '-i', tep, '-map', '0:v:0', '-vf', 'showinfo', '-frames:v', '1', '-f', 'null', '-'], 20_000);
-  const m = /pts_time:\s*(-?[\d.]+)/.exec(r.loi);
-  const v = m ? Math.max(0, Number(m[1])) : 0;
-  if (boDemDau.size > 500) boDemDau.clear();
-  boDemDau.set(k, v);
-  return v;
-}
 
 /**
  * Khung nháp phần VIDEO ở giây dựng T (JPEG data URL, cỡ cạnh ngắn 540, RGB BT.709 như khung màu thật).
@@ -139,11 +122,11 @@ export async function khungNhapThat(goc: string, mucId: string, v: unknown, T: u
           const tep = await tepVideoCua(goc, x.nguon || mucId, 'vi') ?? await tepVideoCua(goc, x.nguon || mucId, 'viGoc');
           if (!tep) { ghiChu.push(`không tìm thấy video phủ "${x.ten || x.nguon}"`); continue; }
           // Chuỗi video phủ của bản xuất: `-ss a`, setpts=PTS-STARTPTS rồi fps ⇒ lưới khung tính từ khung nguồn đầu tiên.
-          const dauPhu = cua ? x.a + await lechKhungDau(tep, x.a) : x.a;
+          const dauPhu = cua ? mocTuaXuat(x.a) + await lechKhungDau(tep, x.a) : x.a;
           const tn = khungPhuTai({ a: dauPhu, batDau: x.batDau }, m.T);
           const cs = cua ? cuaSoKhungXuat(dauPhu, tn) : null;
           const iv = them([...(cs ? ['-ss', cs.ss.toFixed(6), '-t', cs.dai.toFixed(6)] : ['-ss', s3(tn), '-t', '0.5']), '-i', tep]);
-          loc.push(`[${iv}:v]${cs ? 'reverse,' : ''}trim=end_frame=1,setpts=PTS-STARTPTS[vi${j}_${q}]`);
+          loc.push(`[${iv}:v]${cs ? `${locCuaSo(cs)},reverse,` : ''}trim=end_frame=1,setpts=PTS-STARTPTS[vi${j}_${q}]`);
           let kMat: number | undefined;
           if (x.vungMatNa?.some((y) => !y.an)) {
             const png = phu.matNa?.[x.id];
@@ -224,11 +207,14 @@ async function benClip(d: DuAn, cb: ChuanBi, ben: BenNhap, W: number, H: number,
   }
   const zmT = zoomCuaClip(c, ben.tn);
   const zm = zmT ? locTuZoom(zoomRaKhung([[0, zmT.z, zmT.cx, zmT.cy]], vua, rN, cN).zoom ?? [], W, H) : '';
-  const m0 = cua && ben.goc !== null ? Math.round((await lechKhungDau(cx.tep, ben.goc)) * FPS_NHAP) / FPS_NHAP : 0;
-  const cs = cua && ben.goc !== null ? cuaSoKhungXuat(ben.goc, Math.min(ben.tn + m0, cx.b + 30)) : null;
+  const n0 = cua && ben.goc !== null ? oKhungDau(await lechKhungDau(cx.tep, ben.goc), FPS_NHAP) : 0;
+  const cs = cua && ben.goc !== null ? cuaSoKhungXuat(ben.goc, Math.min(ben.tn, cx.b + 30), { n0, moc: mocTuaXuat(ben.goc), fps: FPS_NHAP }) : null;
   const i = them([...(cs ? ['-ss', cs.ss.toFixed(6), '-t', cs.dai.toFixed(6)] : ['-ss', s3(Math.max(0, ben.tn)), '-t', '0.5']), '-i', cx.tep]);
-  const vao = cx.net ? `[n${the}]` : `[${i}:v]`;
-  if (cx.net) loc.push(`[${i}:v]${cx.net}${vao}`);
+  // Mép cửa sổ chặn bằng trim (giờ tính từ -ss): `-t` đo từ khung đầu đọc được nên lọt khung sau mép (LECHKHUNG).
+  if (cs) loc.push(`[${i}:v]${locCuaSo(cs)}[c${the}]`);
+  const vaoGoc = cs ? `[c${the}]` : `[${i}:v]`;
+  const vao = cx.net ? `[n${the}]` : vaoGoc;
+  if (cx.net) loc.push(`${vaoGoc}${cx.net}${vao}`);
   const ml = await khauMauCuaClip(d, [c]);
   const coMl = typeof ml !== 'string' && !!ml[0]?.length;
   loc.push(...locVua(vao, vua, W, H, coMl ? `[q${the}]` : `[w${the}]`, `${zm ? `${zm},` : ''}format=yuv420p`));

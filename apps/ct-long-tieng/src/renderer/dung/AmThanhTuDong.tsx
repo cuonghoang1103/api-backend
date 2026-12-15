@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { DuAn } from '../../shared/duAn';
 import { tongDaiChuoi } from '../../shared/chuoi';
 import { DUCKING_MAC_DINH, laSfxTuDong, TEN_LOAI_SFX, type CauHinhDucking, type DeXuatSfx, type MucDoSfx } from '../../shared/amTuDong';
+import { laDuckingCu030 } from '../../shared/lenhAmTuDong';
 import { DS_MOOD, diemVaoRa, TEN_LOAI_VIDEO, TEN_MOOD, type GoiYNhac, type LoaiVideo, type Mood, type PhanTichVideo } from '../../shared/nhacMood';
 import { damBaoTep, deXuatSfxDuAn, doDoanLoi, goiYNhacDuAn, layChiMuc, lenhDatNhac, lenhSfx } from './amTuDongDung';
 import { urlKho, useKho } from './KhoLuoi';
@@ -28,7 +29,8 @@ export function AmThanhTuDong({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn;
   const nghe = useRef<HTMLAudioElement | null>(null);
   const soTuDong = duAn.amPhu.filter(laSfxTuDong).length;
   const coNhac = duAn.amPhu.some((a) => a.kieu !== 'sfx');
-  const coKf = duAn.amPhu.some((a) => a.kieu !== 'sfx' && a.kfTuDong?.length);
+  // Dự án 0.3.0 đã ducking (đường nằm trong kfAm) cũng hiện nút tắt — lệnh tat gỡ được đường cũ đó.
+  const coKf = duAn.amPhu.some((a) => a.kieu !== 'sfx' && a.kfTuDong?.length) || laDuckingCu030(duAn);
 
   useEffect(() => () => { nghe.current?.pause(); }, []);
   useEffect(() => { datDeXuat(null); }, [mucDo, seed]);

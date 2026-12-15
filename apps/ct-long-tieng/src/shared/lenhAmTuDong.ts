@@ -11,6 +11,7 @@
 import { chuanHoaAmPhu, chuanHoaDuAn, type AmPhu, type DuAn } from './duAn';
 import { tongDaiChuoi } from './chuoi';
 import { chuanHoaDucking, doanSfxLon, duongDucking, gopDoanAm, kfDucking, laSfxTuDong, TIEN_TO_SFX_TU_DONG, type Doan } from './amTuDong';
+import type { DiemAm } from './mixer';
 
 export interface SfxDat { khoId: string; tep: string; ten?: string; batDau: number; a?: number; ketThuc?: number; thoiLuongTep: number; lufs?: number | null; amLuong?: number; moVao?: number }
 
@@ -27,6 +28,30 @@ export const MO_TA_LENH_AM_TU_DONG: Record<LenhAmTuDong['loai'], string> = {
 
 const so = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 type KQ = { duAn: DuAn; loi?: string; idMoi?: string };
+
+/** Dạng mức của đường ducking 0.3.0: mọi mức ≤ 0, có mức âm, các mức âm ⊆ {m, s, m+s} (lời / SFX lớn / cả hai) — bỏ hai đầu
+ *  (kfDucking lấy giá trị đường TẠI đầu / cuối khối, có thể rơi giữa dốc). */
+function dangDucking(kf: DiemAm[]): boolean {
+  const giua = kf.length > 2 ? kf.slice(1, -1) : kf;
+  if (kf.some((p) => p[1] > 0.05)) return false;
+  const am = [...new Set(giua.map((p) => Math.round(p[1] * 10) / 10).filter((v) => v < -0.05))].sort((x, y) => y - x);
+  if (!am.length || am.length > 3) return false;
+  return am.length < 3 || Math.abs(am[0] + am[1] - am[2]) < 0.15;
+}
+
+/**
+ * CHUYEN — dự án tạo bằng 0.3.0: `duckingNhac` khi đó ghi đường ducking THẲNG vào `kfAm` của nhạc (+ tắt giamNhacKhiNoi),
+ * chưa có `amThanh.ducking` / `kfTuDong`. Ở 0.3.1 chạy lại hay `tat` mà coi đường đó là keyframe tay thì nhạc bị hạ HAI lần
+ * (−20 dB thay vì −10; tắt thì còn −10 + sidechain bật lại). Nhận đúng dấu vết đó ⇒ lần chạy lại / tắt THAY đường cũ, như
+ * chính 0.3.0 vẫn làm. Dự án 0.3.1 luôn có `ducking` khi đang ducking, và tắt ducking thì bật lại giamNhacKhiNoi ⇒ không lọt.
+ */
+export function laDuckingCu030(d: DuAn): boolean {
+  if (d.amThanh.ducking || d.amThanh.giamNhacKhiNoi !== false) return false;
+  const nhac = d.amPhu.filter((a) => a.kieu !== 'sfx');
+  if (nhac.some((a) => a.kfTuDong?.length)) return false;
+  const co = nhac.filter((a) => a.kfAm?.length);
+  return co.length > 0 && co.every((a) => dangDucking(a.kfAm!));
+}
 
 function idMoi(co: Set<string>, tienTo: string): string {
   let n = 1;
@@ -60,8 +85,11 @@ export function apLenhAmTuDong(d: DuAn, lenh: LenhAmTuDong): KQ {
     case 'duckingNhac': {
       const nhac = d.amPhu.filter((a) => a.kieu !== 'sfx');
       if (!nhac.length) return { duAn: d, loi: 'Dự án chưa có nhạc nền để ducking.' };
+      // Đường ducking 0.3.0 nằm trong kfAm ⇒ bỏ cùng lúc với đường tự động (laDuckingCu030).
+      const cu030 = laDuckingCu030(d);
+      const boKfCu = (a: AmPhu): AmPhu => { if (!cu030 || !a.kfAm) return a; const { kfAm: _cu, ...con } = a; return con; };
       if (lenh.tat) {
-        const amPhu = d.amPhu.map((a) => { if (a.kieu === 'sfx' || !a.kfTuDong) return a; const { kfTuDong: _bo, ...con } = a; return con; });
+        const amPhu = d.amPhu.map((a) => { if (a.kieu === 'sfx') return a; const b = boKfCu(a); if (!b.kfTuDong) return b; const { kfTuDong: _bo, ...con } = b; return con; });
         const { ducking: _tat, ...am } = d.amThanh;
         return { duAn: chuanHoaDuAn({ ...d, amPhu, amThanh: { ...am, giamNhacKhiNoi: true } }) };
       }
@@ -71,7 +99,7 @@ export function apLenhAmTuDong(d: DuAn, lenh: LenhAmTuDong): KQ {
       const duong = duongDucking(loi, doanSfxLon(d), cfg, tongDaiChuoi(d.chuoi));
       const amPhu = d.amPhu.map((a) => {
         if (a.kieu === 'sfx') return a;
-        const { kfTuDong: _bo, ...con } = a;
+        const { kfTuDong: _bo, ...con } = boKfCu(a);
         const kf = kfDucking(duong, a);
         return kf ? { ...con, kfTuDong: kf } : con;
       });

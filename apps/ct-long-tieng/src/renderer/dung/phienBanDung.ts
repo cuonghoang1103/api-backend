@@ -2,8 +2,8 @@
  * L4b — phần renderer của PHIÊN BẢN THEO LƯỢT AI (không React ⇒ test bằng vitest):
  *  - đếm số lệnh lớp lệnh mỗi lượt đã áp (TrinhDung.thucHien gọi `demLenhLuot(khoa)` khi lệnh có khoá gộp và không lỗi);
  *  - lưu bản khi lượt kết thúc có đổi dự án (`luuPhienBanLuot` ⇒ window.ctlt.phienBanLuu);
- *  - chọn giây so sánh + vẽ khung trước/sau bằng đường khung màu thật sẵn có (`window.ctlt.khungMau`, cùng chuỗi ffmpeg
- *    của bản xuất — như Viral / khớp màu);
+ *  - chọn giây so sánh + vẽ khung trước/sau bằng đường khung ĐẦY ĐỦ sẵn có (`tu_kiem {action: "khung"}` của L3: màu thật
+ *    + chữ / lớp hình / ảnh / phụ đề vẽ bằng hàm của bản xuất);
  *  - lệnh "Quay về phiên bản này" (`lenhQuayVe`): MỘT lệnh `quayVePhienBan` qua thucHien ⇒ apDung + ghiLichSu ⇒ ⌘Z được.
  */
 import { tongDaiChuoi } from '../../shared/chuoi';
@@ -54,14 +54,27 @@ export function giaySoSanh(truoc: DuAn, sau: DuAn): { t: number; toanBai: boolea
 
 export interface KhungSoSanh { t: number; toanBai: boolean; truoc: string | null; sau: string | null; loi?: string }
 
-/** Vẽ khung trước + sau tại cùng một giây (khung màu thật như bản xuất). */
+/**
+ * Vẽ khung trước + sau tại cùng một giây bằng đường khung ĐẦY ĐỦ sẵn có: `tu_kiem {action: "khung"}` (L3 — khung màu thật
+ * + B-roll + chữ / lớp hình / ảnh / phụ đề vẽ bằng hàm của bản xuất) chạy trên dự án của từng bên, chỉ đọc. Lỗi ⇒ lùi về
+ * khung màu (`window.ctlt.khungMau`, không có chữ).
+ */
 export async function veKhungSoSanh(mucId: string, pb: Pick<PhienBan, 'truoc' | 'sau'>): Promise<KhungSoSanh> {
   const { t, toanBai } = giaySoSanh(pb.truoc, pb.sau);
+  const { CONG_CU_THEM } = await import('./congCu');
+  const { goiCongCu } = await import('./troLyCongCu');
+  const pd = await goiCongCu('doc_phu_de', { tu: 0, den: 1e6 }).catch(() => ({ ketQua: undefined }));
+  const cauVi = Array.isArray(pd.ketQua) ? (pd.ketQua as Array<{ a: number; b: number; chu: string }>).map((c) => ({ batDau: c.a, ketThuc: c.b, chu: c.chu })) : [];
   const ve = async (d: DuAn): Promise<{ url: string | null; loi?: string }> => {
-    const r = await window.ctlt.khungMau(mucId, d, t).catch((e: unknown) => ({ ok: false, loi: (e as Error).message, url: undefined }));
-    return r.ok && r.url ? { url: r.url } : { url: null, loi: r.loi ?? 'Không vẽ được khung.' };
+    const n = { mucId, duAn: d, cauVi, kho: [], t, tenNguon: () => '', thucHien: () => ({ duAn: d, loi: 'Chỉ đọc.' }) };
+    const r = await CONG_CU_THEM.tu_kiem?.({ action: 'khung', t: [t] }, n).catch((e: unknown) => ({ loi: (e as Error).message }));
+    const url = (r as { anh?: string[] } | undefined)?.anh?.[0];
+    if (url) return { url };
+    const m = await window.ctlt.khungMau(mucId, d, t).catch((e: unknown) => ({ ok: false, loi: (e as Error).message, url: undefined }));
+    return m.ok && m.url ? { url: m.url, loi: 'Khung chưa có chữ / lớp phủ.' } : { url: null, loi: m.loi ?? r?.loi ?? 'Không vẽ được khung.' };
   };
-  const [a, b] = await Promise.all([ve(pb.truoc), ve(pb.sau)]);
+  const a = await ve(pb.truoc);
+  const b = await ve(pb.sau);
   const loi = a.loi ?? b.loi;
   return { t, toanBai, truoc: a.url, sau: b.url, ...(loi ? { loi } : {}) };
 }

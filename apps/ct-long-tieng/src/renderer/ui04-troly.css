@@ -168,7 +168,8 @@ html.ui-04 .tro-ly {
   .pb-meta { margin: 0; font-size: var(--co-11); color: var(--chu-mo); font-variant-numeric: tabular-nums; }
   .pb-danh-sach {
     flex: none; display: flex; flex-direction: column; gap: 6px;
-    max-height: 46%; overflow-y: auto; overscroll-behavior: contain;
+    max-height: 58%; overflow-y: auto; overscroll-behavior: contain;
+    &:has(.pb-ds > li.mo) { max-height: 76%; }
     padding: var(--k2) var(--k3); background: var(--mat); border-bottom: 1px solid var(--vien-nhat);
   }
   .pb-dau {

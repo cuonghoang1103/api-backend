@@ -9,7 +9,6 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Icon } from '../Hinh';
 import { dongHo, dongTomTat, motDong, type MetaPhienBan, type PhienBan } from '../../shared/phienBan';
 import { gioPhienBan, veKhungSoSanh, type KhungSoSanh } from './phienBanDung';
-import { mmss } from './troLyBuoc';
 
 const nen = (con: ReactNode, s = 14) => (
   <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{con}</svg>
@@ -50,7 +49,7 @@ export function KhungSoSanhPb({ mucId, id, quayVe, dong }: { mucId: string; id: 
           </figure>
         ))}
       </div>
-      {khung && <p className="pb-meta">{khung.toanBai ? 'Đổi toàn bài — khung' : 'Khung tại chỗ sửa'} {mmss(khung.t)}{khung.loi ? ` · ${khung.loi}` : ''}</p>}
+      {khung && <p className="pb-meta">{khung.toanBai ? 'Đổi toàn bài — khung' : 'Khung tại chỗ sửa'} ở giây {khung.t.toFixed(1).replace('.', ',')}{khung.loi ? ` · ${khung.loi}` : ''}</p>}
       <ul className="pb-khac" aria-label="Khác biệt">
         {pb.soLenh > 0 && <li>{pb.soLenh} lệnh · {pb.soBuoc} bước công cụ</li>}
         {dong1.map((x) => <li key={x}>{x}</li>)}

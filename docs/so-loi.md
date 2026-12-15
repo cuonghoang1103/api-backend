@@ -2973,3 +2973,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đổi tên tham số thành `mucMau` (schema + HUONG_DAN + huong-dan-ngoai); trần cỡ 72 khi mẫu < 3 từ/dòng (chữ to từng cụm ⇒ gợi ý `phu_de_dong`). Test `phongCach.test.ts`. Commit L2 đầu tiên (chưa từng phát hành bản lỗi).
 - **Ảnh hưởng:** chỉ bản đang soạn L2; không ai dùng.
 - **Bài học:** công cụ MCP nhận "một mục khác dự án đang mở" thì KHÔNG đặt tên `mucId` (từ khoá chặn chéo dự án); số đo của mẫu phải dịch theo NGỮ CẢNH đích (cụm 1 từ ≠ cả câu), không chép thẳng.
+
+### 16/12/2026 — CT Lồng Tiếng (L4b, chưa phát hành): "So sánh" phiên bản hiện hai khung Trước/Sau GIỐNG HỆT dù lượt đã thêm chữ
+- **Triệu chứng:** thử thật cổng 9497: lượt "Làm bản TikTok nhiều bước" thêm chữ "TIKTOK 30S" ở 0–3 s, bấm So sánh ⇒ cả hai ảnh chỉ có nền video, không thấy chữ nào; danh sách khác biệt thì đúng.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/phienBanDung.ts › veKhungSoSanh` gọi `window.ctlt.khungMau` — chặng ffmpeg 'mau' chỉ vẽ màu/video, CHƯA có chữ/sticker/lớp phủ (đúng như chú thích của `xem_khung`), nên mọi lượt chỉ sửa lớp phủ cho hai khung trùng nhau.
+- **Cách sửa:** vẽ bằng đường khung ĐẦY ĐỦ sẵn có `tu_kiem {action:"khung"}` (L3: màu thật + B-roll + chữ/hình/ảnh/phụ đề bằng `veLopPhu` của bản xuất) trên dự án từng bên; lỗi mới lùi về `khungMau` kèm ghi chú "chưa có chữ". Nhãn giây đổi sang "ở giây 0,5". Commit sửa L4b.
+- **Ảnh hưởng:** chỉ bản đang soạn L4b; chưa ai dùng.
+- **Bài học:** ảnh "trước/sau" phải đi qua đường vẽ có ĐỦ thứ mà lượt có thể đổi; kiểm bằng một lượt chỉ sửa lớp phủ — test đơn vị (khungMau bị mock) không bắt được.

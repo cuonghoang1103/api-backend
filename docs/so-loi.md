@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (I6a): xoá chữ theo mốc Whisper cắt vào giữa từ giữ lại; bản tự quay tiếng Anh không có mốc từ
+- **Triệu chứng:** bản thu thử "…thành công nhé." xoá chữ "nhé" ⇒ mép cắt nằm ở 44,67 s, mức tiếng −16 dB (giữa âm "công"); bảng Lời / cat_tu_dem / phụ đề động báo "chưa có mốc từng từ" với video nói tiếng Anh dù Whisper đã chép xong.
+- **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/suaTheoLoi.ts › khoangCat` bản đầu chỉ tin mốc Whisper — đo thật Whisper lệch tới 0,2 s và cho hai từ nói liền CHUNG một mốc (công 44,42–44,70 / nhé 44,70–…, tiếng thật: lặng 44,50–44,56), cộng làm tròn khung về phía từ giữ lại; (2) `src/main/thuVien.ts › docMocTu` chỉ đọc mốc của vai `srt-vi`, bản chép `ngonNgu: en` ghi `noi.en.srt` (vai `srt-goc`).
+- **Cách sửa:** mép cắt dò khoảng lặng THẬT trên sóng âm timeline (50 mẫu/s) trong ±0,25 s quanh mốc Whisper, chỉ khớp khung khi mép vẫn trong lặng; `docMocTu` lùi về mốc của bản gốc khi mục không có phụ đề Việt (commit 9a81a9a99, a70109302). Đo lại: 18/18 mép cắt (VI + EN) nằm trong lặng ≤ −43 dB, mối nối bản xuất 0,48–0,62 s lặng.
+- **Ảnh hưởng:** tính năng mới (chưa phát hành) + mọi công cụ đọc mốc từ với video tiếng Anh tự quay.
+- **Bài học:** mốc từ của Whisper đủ để BIẾT chữ nào ở đâu, không đủ để CẮT — mép cắt phải nhìn tiếng thật; và đo chỗ cắt bằng mức dB hai bên mép, đừng tin "đúng chỉ số từ".
+
 ### 15/12/2026 — CT Lồng Tiếng: trạm 1.3 gửi `amTiet` + `gon` cho `/dich` nhưng backend VỨT hai trường ⇒ "dịch gọn" chỉ dựa vào `toiDa` ký tự
 - **Triệu chứng:** trạm (`tools/long-tieng-tram/tram.mts › buocDich/dichGon`) gửi mỗi câu số âm tiết Việt đích + cờ cần bản gọn; bản dịch gọn vẫn dài như thường (Docker/Fireship thử thật: không đích 28/22/18 âm tiết), không ai đo lại sau khi model trả.
 - **Nguyên nhân:** `src/services/longTieng.service.ts › docCauDich` chỉ đọc `{ i, giay, toiDa, src }` — hai trường mới rơi mất ở cửa đọc, prompt không biết đích âm tiết, và không có vòng kiểm sau khi model trả.

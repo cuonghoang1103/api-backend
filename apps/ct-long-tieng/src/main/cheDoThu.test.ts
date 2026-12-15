@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { anCuaSoThu, laAppThu, laThuMucTam, tieuDeThu, MA_DAI_THU, CHU_DAI_THU } from './cheDoThu';
+import { anCuaSoThu, laAppThu, laThuMucTam, thuMucStudioThu, tieuDeThu, MA_DAI_THU, CHU_DAI_THU } from './cheDoThu';
 
 const tmp = '/var/folders/ab/xyz/T';
 
@@ -32,5 +32,15 @@ describe('chế độ app thử của agent', () => {
     expect(MA_DAI_THU).toContain('pointer-events:none');
     expect(MA_DAI_THU).toContain('var(--vang');
     expect(MA_DAI_THU).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+  });
+});
+
+describe('app thử không dùng ~/Movies/CT-Studio thật', () => {
+  it('chế độ thử ⇒ CT-Studio nằm trong userData tạm', () => {
+    expect(thuMucStudioThu(true, {}, '/tmp/x-ud')).toBe('/tmp/x-ud/ct-studio');
+  });
+  it('app thật hoặc đã đặt CTLT_STUDIO_DIR ⇒ giữ nguyên', () => {
+    expect(thuMucStudioThu(false, {}, '/Users/u/Library/Application Support/ct-long-tieng')).toBeNull();
+    expect(thuMucStudioThu(true, { CTLT_STUDIO_DIR: '/tmp/khac' }, '/tmp/x-ud')).toBeNull();
   });
 });

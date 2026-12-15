@@ -3007,3 +3007,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** hết bản ⇒ LUÔN `rm -f muc-luc.json` + `rmdir` (an toàn cả khi thư mục chưa có); test "bản CUỐI mất ngoài app" trong `phienBan.test.ts`. Sửa trong cùng commit thêm tính năng xoá phiên bản.
 - **Ảnh hưởng:** chỉ bản đang soạn; danh sách hiển thị vẫn đúng (đọc lọc theo tệp còn), chỉ đĩa nói sai.
 - **Bài học:** nhánh "không có gì để xoá" vẫn phải đưa trạng thái đĩa về đúng; test đơn vị đã có ca "tệp mất" nhưng còn bản khác nên không lộ — thử thật đúng ca biên (bản cuối) mới thấy.
+
+### 16/12/2026 — CT Lồng Tiếng (app thử của agent): app thử chạy `--mock` vẫn trỏ thư mục CT-Studio THẬT ~/Movies/CT-Studio
+- **Triệu chứng:** soát hàng polish: `hangDemTrangThai()` của app thử (userData /tmp) báo vao/ra/ex nằm ở ~/Movies/CT-Studio — mọi lượt thử hàng đợi dựng đêm / EX hằng ngày sẽ tạo và đọc thư mục thật của user (chưa xảy ra: thư mục đó chưa tồn tại).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/hangDem.ts › thuMucStudio` chỉ đọc `CTLT_STUDIO_DIR`, mặc định `~/Movies/CT-Studio`; chế độ thử (`cheDoThu.ts`) chỉ lo cửa sổ/tiêu đề, không lo đường dẫn.
+- **Cách sửa:** `thuMucStudioThu()` trong `src/main/cheDoThu.ts` + `index.ts` đặt `CTLT_STUDIO_DIR = <userData>/ct-studio` khi là app thử và chưa ai đặt biến; test `cheDoThu.test.ts`. Thử thật: app thử báo `/tmp/stu-ud/ct-studio/{vao,ra,ex-hang-ngay}`.
+- **Ảnh hưởng:** chỉ app thử của agent; bản phát hành không đổi (vẫn ~/Movies/CT-Studio).
+- **Bài học:** "chế độ thử" phải cô lập cả ĐƯỜNG DẪN mặc định ngoài userData (Movies, LaunchAgents…), không chỉ cửa sổ — rà mọi `os.homedir()` khi thêm chế độ thử.

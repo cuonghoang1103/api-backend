@@ -70,7 +70,7 @@ import * as quay from './quay';
 import { chayDenHanDangBai, chayNenDangBai, dangKyIpcDangBai, khoiTaoDangBai } from './dangBai';
 import { xuatStems } from './xuatVai';
 import { CO_GO_LOI, quyetDinhCongGoLoi } from './congGoLoi';
-import { MA_DAI_THU, anCuaSoThu, laAppThu, tieuDeThu } from './cheDoThu';
+import { MA_DAI_THU, anCuaSoThu, laAppThu, thuMucStudioThu, tieuDeThu } from './cheDoThu';
 import { kiemDuongDanNhap } from './duongDanNhap';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
@@ -119,6 +119,9 @@ if (!app.requestSingleInstanceLock()) {
 // màn hình user (không Dock, không khay, cửa sổ trong suốt + không nhận chuột / focus — trang vẫn vẽ, CDP chụp được).
 const LA_THU = laAppThu({ argv: process.argv, env: process.env, userData: app.getPath('userData') });
 const AN_CUA_SO = anCuaSoThu(LA_THU, process.env);
+// App thử không đụng ~/Movies/CT-Studio thật của user (hàng đợi dựng đêm / EX hằng ngày đọc-ghi ở đó).
+const STUDIO_THU = thuMucStudioThu(LA_THU, process.env, app.getPath('userData'));
+if (STUDIO_THU) process.env.CTLT_STUDIO_DIR = STUDIO_THU;
 if (LA_THU) {
   app.on('browser-window-created', (_e, w) => {
     w.setTitle(tieuDeThu(w.getTitle()));

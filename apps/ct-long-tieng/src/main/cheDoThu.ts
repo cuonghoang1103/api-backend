@@ -34,6 +34,16 @@ export function anCuaSoThu(laThu: boolean, env: NodeJS.ProcessEnv): boolean {
   return laThu && env.CTLT_AN_CUA_SO === '1';
 }
 
+/**
+ * Thư mục "CT-Studio" (hàng đợi dựng đêm vao/ra, EX hằng ngày) của app THỬ: mặc định của app là ~/Movies/CT-Studio — app
+ * thử mà dùng nó là tạo/đọc thư mục THẬT của user. Ở chế độ thử (và chưa ai đặt CTLT_STUDIO_DIR) ⇒ đặt vào userData tạm.
+ * Trả null = giữ nguyên (app thật, hoặc đã đặt sẵn biến).
+ */
+export function thuMucStudioThu(laThu: boolean, env: NodeJS.ProcessEnv, userData: string): string | null {
+  if (!laThu || env.CTLT_STUDIO_DIR) return null;
+  return path.join(userData, 'ct-studio');
+}
+
 export function tieuDeThu(t: string): string {
   return t.startsWith(TIEN_TO_THU) ? t : `${TIEN_TO_THU}${t}`;
 }

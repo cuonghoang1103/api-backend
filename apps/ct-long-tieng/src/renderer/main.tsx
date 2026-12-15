@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { CuaSoNhacChu } from './nhacChu/CuaSoNhacChu';
 import './styles.css';
+import './ui04.css';
+import { khoiDongUi04 } from './ui04';
+
+khoiDongUi04();
 
 createRoot(document.getElementById('goc')!).render(
   <StrictMode>

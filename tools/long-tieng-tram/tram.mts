@@ -17,7 +17,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  banDo, chiaDoan, datChuan, diemKhop, doDaiKhaNghi, dongSrt, gopCau, kheCau, KY_TU_MOI_GIAY, lapKeHoach, tachCauViet,
+  banDo, chiaDoan, chuoiAtempo, datChuan, demPhanXa, diemKhop, doDaiKhaNghi, dongSrt, duongBaoGoc, GOC_DUOI_VIET_DB, gopCau, heSoGocKhiNoi, keHoachKeoAm, kheCau, KY_TU_MOI_GIAY,
+  lapKeHoach, LECH_KHOP, locGiongGoc, NOI_CHEO, noiCheoDau, tachCauViet, timLechKhop,
   tenKetQua, totHon, banCanDung, chiaLoDich, nguCanhTruoc, mauTuDien, dungLuongCan, type BanDoc, type Cau, type Doan,
 } from './thuatToan.ts';
 
@@ -25,7 +26,7 @@ import {
 
 const HOME = os.homedir();
 const DIR = import.meta.dirname;
-const PHIEN_BAN = 'tram-long-tieng 1.1 (14/12/2026 · Colab)';
+const PHIEN_BAN = 'tram-long-tieng 1.2 (15/12/2026 · câu trọn, nền liền mạch)';
 const API = (process.env.LT_API ?? 'https://cuongthai.com/api/v1').replace(/\/$/, '');
 const TOKEN = process.env.LT_TOKEN ?? process.env.INTERNAL_API_TOKEN ?? '';
 // 14/12/2026: LT_GPU=vast5 (máy thuê đã trả) từng bị đọc NGẦM thành "local" — mà GPU nhà không có venv Demucs/Whisper
@@ -614,7 +615,7 @@ async function lamViec(n: NhanViec) {
     const goc = JSON.parse(readFileSync(loiGoc, 'utf8')) as { lang: string; seg: Doan[] };
     const caus: CauVi[] = gopCau(goc.seg, goc.lang);
     if (!caus.length) throw new Error('Whisper không nghe ra lời nào trong video (video không có lời nói?)');
-    log(`   ngôn ngữ ${goc.lang} · ${goc.seg.length} đoạn ⇒ ${caus.length} câu (đoạn > 8 s đã tách)`);
+    log(`   ngôn ngữ ${goc.lang} · ${goc.seg.length} đoạn ⇒ ${caus.length} câu (gom theo câu trọn; câu > 15 s mới tách)`);
 
     // ── 3. dịch (qua web — trạm không giữ khoá LLM) ──
     await buocDich(job.id, LAM, caus, goc.lang, tongDai);
@@ -934,6 +935,18 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
   const fSrtSN = path.join(LAM, 'song-ngu.srt');
   writeFileSync(fSrtSN, dongSrt(srtSongNgu));
   const pd: Array<[string, string, string]> = [[fSrtVi, 'vie', 'Tiếng Việt'], [fSrtGoc, lang === 'zh' ? 'chi' : 'eng', `Gốc (${lang})`], [fSrtSN, 'vie', 'Song ngữ Việt + gốc']];
+  // Đường bao giọng gốc (chỉ bản song ngữ): đo độ to dải giọng gốc một lần rồi tính hệ số "khi có tiếng Việt".
+  let baoGoc: string | null = null;
+  let gocKhiNoi: number | null = null;
+  if (ban.some(([, coGoc]) => coGoc) && job.goc > 0) {
+    const duoiDb = Number((job as { gocKhiNoiDb?: unknown }).gocKhiNoiDb ?? process.env.LT_GOC_KHI_NOI_DB ?? GOC_DUOI_VIET_DB);
+    if (Number.isFinite(duoiDb) && duoiDb > 0) {
+      gocKhiNoi = heSoGocKhiNoi(await doLufs(gocRa), job.goc, duoiDb);
+      baoGoc = path.join(LAM, 'bao-goc.wav');
+      ghiWavFloat(baoGoc, duongBaoGoc(kh.dat, T, job.goc, gocKhiNoi), 1000);
+      log(`   giọng gốc: ${Math.round(job.goc * 100)} % ở khoảng nghỉ · ×${gocKhiNoi.toFixed(4)} khi có tiếng Việt (dưới giọng Việt ${duoiDb} dB)`);
+    }
+  }
   for (const [loai, coGoc] of ban) {
     const vaoAm: string[] = [`-i ${q(giongVi)}`];
     const loc: string[] = [`[1:a]apad=whole_dur=${T.toFixed(3)},volume=1[v0]`];
@@ -951,7 +964,14 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
     } else {
       loc.push('[v0]anull[v]');
     }
-    if (coGoc) { vaoAm.push(`-i ${q(gocRa)}`); loc.push(`[${soVao++}:a]volume=${job.goc}[g]`); tron.push('[g]'); }
+    if (coGoc) {
+      // 15/12: giọng gốc giữ mức job.goc ở KHOẢNG NGHỈ, còn khi giọng Việt đang đọc thì lùi xuống ~30 dB dưới giọng Việt
+      // (trước đây 15 % suốt bài ⇒ tiếng Anh nghe rõ dưới tiếng Việt 2/3 thời lượng, rối tai).
+      vaoAm.push(`-i ${q(gocRa)}`);
+      const iGoc = soVao++;
+      if (baoGoc) { vaoAm.push(`-i ${q(baoGoc)}`); loc.push(...locGiongGoc(iGoc, soVao++, job.goc)); } else loc.push(...locGiongGoc(iGoc, null, job.goc));
+      tron.push('[g]');
+    }
     loc.push(tron.length ? `[v]${tron.join('')}amix=inputs=${1 + tron.length}:duration=first:normalize=0[a]` : '[v]anull[a]');
     const f = path.join(RA, tenRa[loai]);
     const soAm = 1 + vaoAm.length;
@@ -985,7 +1005,7 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
     nguon: job.url ? 'url' : 'tep', link: job.url, tenVideo: ten, ngonNgu: lang,
     thoiLuongGoc: +tongDai.toFixed(3), thoiLuong: +T.toFixed(3), soCau: caus.length, soMauDoc: doc.mau.length,
     nhip: job.nhip, nhacNen: { loai: nhac.loai, ...(nhac.ten ? { ten: nhac.ten } : {}), ...(nhac.id ? { id: nhac.id } : {}), amLuong: nhac.amLuong },
-    giongGoc: job.goc, banRa: job.banRa ?? 'ca-hai', soCauDocNhanh: kh.soDocNhanh, soCauTre: kh.soTre, soChoKeoDai: kh.cuaSo.length, giayKeoDai: +kh.giayKeoDai.toFixed(2),
+    giongGoc: job.goc, ...(gocKhiNoi !== null ? { giongGocKhiNoi: +gocKhiNoi.toFixed(4) } : {}), banRa: job.banRa ?? 'ca-hai', soCauDocNhanh: kh.soDocNhanh, soCauTre: kh.soTre, soChoKeoDai: kh.cuaSo.length, giayKeoDai: +kh.giayKeoDai.toFixed(2),
     soCauDocLai: soDocLai, soCauDuoiNguong: soDuoi, nguongDiem: 0.85, tomTat, cau: cauTT,
   };
   const fTT = path.join(RA, 'thong-tin.json');
@@ -994,25 +1014,53 @@ async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: str
   return { tep, thoiLuong: T, tomTat };
 }
 
-/** Kéo dải âm (nhạc nền / giọng gốc) theo đúng các đoạn của hình: đoạn chậm ⇒ atempo, phần giữ khung ⇒ lặng. */
+/**
+ * Kéo dải âm (nhạc nền / giọng gốc) theo đúng các đoạn của hình — MỘT dải liên tục, không có mẫu 0 do ghép (15/12/2026).
+ * Mỗi đoạn kéo bằng atempo cho đủ đúng độ dài hình của nó (kể cả phần giữ khung — trước đây để LẶNG), lấy dư 30 ms để TRỘN CHÉO
+ * với đoạn sau; đoạn hụt (cuối tệp, atempo trả thiếu) đệm bằng phản xạ chính đuôi của nó. Xem `keHoachKeoAm` (thuatToan.ts).
+ */
 async function keoAm(src: string, doan: ReturnType<typeof chiaDoan>, ra: string, fps: number): Promise<string> {
+  const SRA = 44100, KENH = 2;
+  const nc = Math.round(NOI_CHEO * SRA), lechMax = Math.round(LECH_KHOP * SRA);
   const raw = ra + '.raw';
   writeFileSync(raw, Buffer.alloc(0));
-  for (const w of doan) {
+  let duoi: Int16Array | null = null;
+  for (const d of keHoachKeoAm(doan, fps, SRA)) {
     kiemHuy();
-    const L = w.b - w.a;
-    const raL = Math.max(1, Math.round((L * w.f + w.g) * fps)) / fps;
-    const can = Math.round(raL * 44100) * 4; // s16 stereo
     const tam = ra + '.doan';
-    await chay(`ffmpeg -nostdin -loglevel error -y -ss ${w.a.toFixed(4)} -t ${L.toFixed(4)} -i ${q(src)} ${w.f > 1.0001 ? `-af atempo=${(1 / w.f).toFixed(5)}` : ''} -ac 2 -ar 44100 -f s16le ${q(tam)}`);
-    let b = readFileSync(tam);
-    b = b.length >= can ? b.subarray(0, can) : Buffer.concat([b, Buffer.alloc(can - b.length)]);
-    appendFileSync(raw, b);
+    const af = chuoiAtempo(d.tempo);
+    await chay(`ffmpeg -nostdin -loglevel error -y -ss ${d.ss.toFixed(4)} -t ${d.t.toFixed(4)} -i ${q(src)} ${af ? `-af ${af}` : ''} -ac ${KENH} -ar ${SRA} -f s16le ${q(tam)}`);
+    const bb = readFileSync(tam);
+    // bản sao riêng (Buffer của fs có thể lệch căn 2 byte) rồi đưa về đúng số khung cần + phần dư nối chéo
+    let pcm = demPhanXa(new Int16Array(bb.buffer.slice(bb.byteOffset, bb.byteOffset + (bb.byteLength & ~1))), d.mau + nc + lechMax, KENH);
+    if (duoi) {
+      pcm = pcm.subarray(timLechKhop(duoi, pcm, nc, lechMax, KENH) * KENH); // dời vài ms cho khớp pha với đuôi đoạn trước
+      noiCheoDau(duoi, pcm, nc, KENH);
+    }
+    const chinh = pcm.subarray(0, d.mau * KENH);
+    appendFileSync(raw, Buffer.from(chinh.buffer, chinh.byteOffset, chinh.byteLength));
+    duoi = pcm.slice(d.mau * KENH);
     rmSync(tam, { force: true });
   }
-  await chay(`ffmpeg -nostdin -loglevel error -y -f s16le -ar 44100 -ac 2 -i ${q(raw)} -c:a flac ${q(ra)}`);
+  await chay(`ffmpeg -nostdin -loglevel error -y -f s16le -ar ${SRA} -ac ${KENH} -i ${q(raw)} -c:a flac ${q(ra)}`);
   rmSync(raw, { force: true });
   return ra;
+}
+
+/** Ghi WAV mono float 32-bit (đường bao âm lượng). */
+function ghiWavFloat(f: string, pcm: Float32Array, sr: number) {
+  const dau = Buffer.alloc(44);
+  const n = pcm.byteLength;
+  dau.write('RIFF', 0); dau.writeUInt32LE(36 + n, 4); dau.write('WAVEfmt ', 8); dau.writeUInt32LE(16, 16); dau.writeUInt16LE(3, 20); dau.writeUInt16LE(1, 22);
+  dau.writeUInt32LE(sr, 24); dau.writeUInt32LE(sr * 4, 28); dau.writeUInt16LE(4, 32); dau.writeUInt16LE(32, 34); dau.write('data', 36); dau.writeUInt32LE(n, 40);
+  writeFileSync(f, Buffer.concat([dau, Buffer.from(pcm.buffer, pcm.byteOffset, n)]));
+}
+
+/** Độ to tích hợp (LUFS) của một tệp tiếng; NaN nếu không đo được (tệp lặng). */
+async function doLufs(f: string): Promise<number> {
+  const r = await chay(`ffmpeg -nostdin -hide_banner -i ${q(f)} -af ebur128 -f null - 2>&1 | tail -12`, { choPhepMa: true });
+  const m = /I:\s*(-?[\d.]+)\s*LUFS/.exec(r.out + r.duoi);
+  return m ? Number(m[1]) : NaN;
 }
 
 /** Ghi WAV mono 16-bit: đầu tệp rồi THẲNG vùng nhớ của mảng (không nối thành một Buffer mới — video dài đỡ ~0,5 GB RAM). */

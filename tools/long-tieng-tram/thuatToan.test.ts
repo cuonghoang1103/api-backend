@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  banDo, chiaDoan, chuan, datChuan, demTu, diemKhop, doDaiKhaNghi, dongSrt, gopCau, kheCau, lapKeHoach, lcsTiLe, mocSrt,
+  banDo, chiaDoan, chuoiAtempo, demPhanXa, duongBaoGoc, heSoGocKhiNoi, keHoachKeoAm, locGiongGoc, noiCheoDau, soCatGiuaCau, TRAN_CAU, chuan, datChuan, demTu, diemKhop, doDaiKhaNghi, dongSrt, gopCau, kheCau, lapKeHoach, lcsTiLe, mocSrt,
   NGHI_CAU, NGHI_PHAY, tachCauViet, tachDoanDai, tenKetQua, totHon, banCanDung, chiaLoDich, nguCanhTruoc, mauTuDien, dungLuongCan, type Cau, type Tu,
 } from './thuatToan.ts';
 
@@ -28,13 +28,100 @@ test('tachDoanDai: không có dấu câu ⇒ cắt ở khoảng lặng dài nh�
   assert.deepEqual(tachDoanDai({ a: 0, b: 5, t: 'ngắn' }, 'en'), [{ a: 0, b: 5, t: 'ngắn' }]);
 });
 
-test('gopCau: gộp đoạn sát nhau chưa hết câu, trần 8 s; khe tối thiểu 0,8 s', () => {
+test('gopCau: gom thành câu trọn theo dấu hết câu + khe lặng ≥ 0,8 s; khe tối thiểu 0,8 s', () => {
   const caus = gopCau([
-    { a: 0, b: 1, t: 'hello' }, { a: 1.2, b: 2, t: 'world.' }, { a: 2.1, b: 3, t: 'next' }, { a: 5, b: 6, t: 'far' },
+    { a: 0, b: 1, t: 'hello' }, { a: 1.2, b: 2, t: 'world.' }, { a: 2.1, b: 3, t: 'Next' }, { a: 5, b: 6, t: 'far' },
   ], 'en');
-  assert.deepEqual(caus.map((c) => c.src), ['hello world.', 'next', 'far']);
+  assert.deepEqual(caus.map((c) => c.src), ['hello world.', 'Next', 'far']);
   assert.equal(kheCau(caus, 1, 10), 5 - 2.1 - 0.15);
   assert.equal(kheCau([{ i: 0, a: 9.5, b: 9.9, src: 'x' }], 0, 9.9), 0.8);
+});
+
+test('gopCau: đoạn Whisper ngắt GIỮA câu (lỗi thật "Docker in 100 Seconds" 14/12) ⇒ câu ra không còn bị cắt giữa câu', () => {
+  // Đúng kiểu Whisper trả: đoạn theo hơi thở, câu kết thúc ở GIỮA đoạn. Mỗi từ 0,3 s, liền nhau.
+  const doanChu = [
+    'Docker, a tool that can package software into containers that run reliably in any environment.',
+    "But what is a container and why do you need one? Let's imagine you built an app with COBOL. You want to share this app with your friend, but he has an",
+    'entirely different system. The problem becomes, how do we replicate the environment our software',
+    'needs on any machine? One way to package an app is with a virtual machine, where the hardware is',
+    'simulated, then installed with the required OS and dependencies. This allows us to run multiple',
+    'apps on the same infrastructure. However, because each VM is running its own operating system,',
+    'they tend to be bulky and slow.',
+  ];
+  let t = 0;
+  const doan = doanChu.map((chu) => {
+    const w: Tu[] = chu.split(' ').map((x) => { const a = t; t += 0.3; return { a, b: a + 0.28, t: x }; });
+    return { a: w[0]!.a, b: w.at(-1)!.b, t: chu, w };
+  });
+  assert.equal(soCatGiuaCau(doanChu), 5, 'đầu vào: 5/7 đoạn Whisper bị cắt giữa câu');
+  const caus = gopCau(doan, 'en');
+  assert.equal(soCatGiuaCau(caus.map((c) => c.src)), 0, `còn câu cắt giữa: ${JSON.stringify(caus.map((c) => c.src))}`);
+  assert.equal(caus.map((c) => c.src).join(' '), doanChu.join(' '), 'không mất / lặp chữ');
+  assert.ok(caus.every((c) => c.b - c.a <= TRAN_CAU + 1e-6));
+  assert.ok(caus.every((c, k) => c.i === k && (k === 0 || c.a >= caus[k - 1]!.b - 1e-9)), 'mốc tăng dần, không chồng');
+  // Không có mốc từ: vẫn tách được ở dấu hết câu bên trong đoạn (giờ chia theo ký tự).
+  const khongTu = gopCau(doan.map(({ a, b, t: chu }) => ({ a, b, t: chu })), 'en');
+  assert.equal(soCatGiuaCau(khongTu.map((c) => c.src)), 0);
+  assert.equal(khongTu.map((c) => c.src).join(' '), doanChu.join(' '));
+});
+
+test('gopCau: không ngắt ở chữ viết tắt (U.S. army), ngắt ở khe lặng dài, câu > 15 s mới chia (ở dấu phẩy)', () => {
+  const tu = (ds: string[], a0: number, buoc = 0.4): Tu[] => ds.map((x, k) => ({ a: a0 + k * buoc, b: a0 + k * buoc + 0.35, t: x }));
+  const w1 = tu('The U.S. army uses it. Done'.split(' '), 0);
+  const c1 = gopCau([{ a: 0, b: 3, t: '', w: w1 }], 'en');
+  assert.deepEqual(c1.map((c) => c.src), ['The U.S. army uses it.', 'Done']);
+  const w2 = [...tu(['no', 'punctuation', 'here'], 0), ...tu(['after', 'a', 'pause'], 3)];
+  assert.deepEqual(gopCau([{ a: 0, b: 5, t: '', w: w2 }], 'en').map((c) => c.src), ['no punctuation here', 'after a pause']);
+  const dai = Array.from({ length: 60 }, (_, k) => (k % 10 === 9 ? `w${k},` : `w${k}`));
+  dai[59] = 'end.';
+  const c3 = gopCau([{ a: 0, b: 24, t: '', w: tu(dai, 0) }], 'en');
+  assert.ok(c3.length >= 2 && c3.every((c) => c.b - c.a <= TRAN_CAU + 1e-6));
+  assert.ok(c3.slice(0, -1).every((c) => c.src.endsWith(',')), 'chia ở dấu phẩy');
+});
+
+test('keHoachKeoAm: mốc mẫu cộng dồn khớp hình, đoạn kéo dài (kể cả giữ khung) kéo cho ĐỦ chứ không để lặng', () => {
+  const doan = chiaDoan([{ a: 12.6, b: 16.6, f: 1.2, g: 0 }, { a: 30, b: 31, f: 2, g: 0.5 }], 40);
+  const kh = keHoachKeoAm(doan, 30, 44100);
+  assert.equal(kh.length, 5);
+  kh.forEach((d, k) => { if (k) assert.equal(d.dau, kh[k - 1]!.dau + kh[k - 1]!.mau, 'các đoạn liền nhau, không hở mẫu nào'); });
+  const tong = kh.at(-1)!.dau + kh.at(-1)!.mau;
+  assert.ok(Math.abs(tong / 44100 - banDo([{ a: 12.6, b: 16.6, f: 1.2, g: 0 }, { a: 30, b: 31, f: 2, g: 0.5 }], 40)) < 1 / 30 + 1e-6);
+  assert.equal(kh[0]!.tempo, 1);
+  assert.ok(Math.abs(kh[1]!.tempo - 1 / 1.2) < 0.01);
+  assert.ok(Math.abs(kh[3]!.tempo - 1 / 2.5) < 0.01, 'giữ khung 0,5 s ⇒ kéo 2,5 lần, không chèn lặng');
+  assert.ok(kh.every((d) => d.t > (doan[kh.indexOf(d)]!.b - doan[kh.indexOf(d)]!.a)), 'có phần dư để nối chéo');
+  assert.equal(chuoiAtempo(1), '');
+  assert.equal(chuoiAtempo(0.4), 'atempo=0.5,atempo=0.80000');
+  assert.equal(chuoiAtempo(0.83333), 'atempo=0.83333');
+});
+
+test('demPhanXa + noiCheoDau: hụt thì đệm bằng đuôi chạy ngược (không mẫu 0), nối chéo đi từ đoạn trước sang đoạn sau', () => {
+  const p = Int16Array.from([10, 11, 20, 21, 30, 31]); // 3 khung stereo
+  assert.deepEqual([...demPhanXa(p, 2)], [10, 11, 20, 21]);
+  assert.deepEqual([...demPhanXa(p, 5)], [10, 11, 20, 21, 30, 31, 30, 31, 20, 21]);
+  assert.ok(!demPhanXa(p, 12).some((x) => x === 0), 'đệm dài hơn cả nguồn vẫn không có mẫu 0');
+  const truoc = Int16Array.from([1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]);
+  const sau = new Int16Array(12);
+  noiCheoDau(truoc, sau, 4);
+  assert.ok(sau[0]! > sau[2]! && sau[2]! > sau[4]! && sau[4]! > sau[6]! && sau[6]! > 0, 'giảm dần từ mức đoạn trước');
+  assert.equal(sau[8], 0);
+});
+
+test('giọng gốc: −30 dB dưới giọng Việt khi đang đọc, mức đặt ở khoảng nghỉ, chuyển mượt', () => {
+  // dải giọng gốc −20 LUFS, giọng Việt −16 ⇒ cần −46 LUFS ⇒ hệ số 10^(−26/20) ≈ 0,0501
+  assert.ok(Math.abs(heSoGocKhiNoi(-20, 0.15) - 0.0501) < 0.0005);
+  assert.equal(heSoGocKhiNoi(-60, 0.15), 0.15, 'không bao giờ to hơn mức lúc nghỉ');
+  assert.equal(heSoGocKhiNoi(-20, 0.15, 20), 0.15, 'chỉnh còn −20 dB ⇒ 0,158 > mức nghỉ ⇒ chặn ở mức nghỉ');
+  const bao = duongBaoGoc([{ batDau: 1, giay: 2 }, { batDau: 3.3, giay: 1 }], 6, 0.15, 0.05, 1000);
+  assert.equal(bao.length, 6000);
+  assert.ok(Math.abs(bao[500]! - 0.15) < 1e-6, 'trước câu: mức nghỉ');
+  assert.ok(Math.abs(bao[2000]! - 0.05) < 1e-6 && Math.abs(bao[960]! - 0.05) < 1e-6, 'trong câu (lùi trước 50 ms): mức khi nói');
+  assert.ok(bao[900]! > 0.05 && bao[900]! < 0.15, 'dốc chuyển 80 ms');
+  assert.ok(bao[3200]! > 0.05 && bao[3200]! < 0.149, 'khe ngắn giữa hai câu: không kịp lên lại hẳn');
+  assert.ok(Math.abs(bao[5000]! - 0.15) < 1e-6);
+  for (let i = 1; i < bao.length; i++) assert.ok(Math.abs(bao[i]! - bao[i - 1]!) < 0.004, 'không có bước nhảy');
+  assert.deepEqual(locGiongGoc(3, null, 0.15), ['[3:a]volume=0.15[g]']);
+  assert.ok(locGiongGoc(3, 4, 0.15).join(';').includes('[g0][gb]amultiply[g]'));
 });
 
 test('tachCauViet: ≤ 130 ký tự giữ nguyên; dài ⇒ tách ở . ? ! ; : trước, rồi dấu phẩy; lặng 0,4 / 0,18 s', () => {

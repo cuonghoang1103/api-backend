@@ -6,7 +6,10 @@ Nhận việc lồng tiếng từ `cuongthai.com` (hợp đồng: `docs/long-tie
 | Tệp | Việc |
 |---|---|
 | `tram.mts` | vòng nhận việc + 5 bước, nhịp tim 60 s, dừng khi web báo 410 |
-| `thuatToan.ts` (+ `.test.ts`) | phần thuần: tách đoạn > 8 s, tách câu Việt > 130 ký tự, chấm điểm bản đọc, kế hoạch nhịp `cho-giong`/`tang-toc` |
+| `thuatToan.ts` (+ `.test.ts`) | phần thuần: gom lời gốc thành CÂU TRỌN (dấu hết câu + khe lặng ≥ 0,8 s; câu > 15 s mới chia), tách câu Việt > 130 ký tự, chấm điểm bản đọc, kế hoạch nhịp `cho-giong`/`tang-toc`, kế hoạch kéo dải nền + nối chéo, đường bao giọng gốc |
+| `amThanh.test.ts` + `doAm.ts` | test ĐO trên tệp thật (cần ffmpeg): dải nền kéo theo hình có 0 lỗ im ≥ 2 ms, chỗ nối không sụt mức; giọng gốc ~30 dB dưới giọng Việt khi đang đọc |
+| `do-ban.mts` | đo một bản đã xuất: lỗ im trong nền, số đoạn cắt giữa câu, mức giọng gốc so giọng Việt, LUFS — `npx tsx do-ban.mts <thư mục kết quả>` |
+| `thu-cuc-bo.mts` | chạy thử bước canh giọng + trộn ngay trên máy (không nhận việc, giọng hệ thống đứng thay cuong8) để so mã cũ ↔ mới |
 | `lt-remote.py` | phần chạy bằng Python có GPU: `tach` (Demucs), `nghe` (Whisper large-v3 + mốc từ), `nghe-vi` (chấm bản đọc) |
 | `vbg-long-tieng.service` | systemd --user |
 
@@ -83,7 +86,11 @@ Cập nhật mã: lặp lại bước 1 rồi `systemctl --user restart vbg-long
 - **Tiếp tục thay vì làm lại:** mỗi bước ghi tệp vào `lam/<jobId>/` (`vao.*`, `vocals.flac`/`nen.flac`, `loi-goc.json`, `dich.json`
   theo từng lô, `doc.json` + `am/` theo từng lượt seed). Bấm "Thử lại" trên web ⇒ trạm bỏ qua mọi bước đã có tệp.
 - **Huỷ trên web** ⇒ nhịp tim kế tiếp nhận 410 ⇒ giết tiến trình con, xoá thư mục việc (và thư mục trên vast7).
-- **Chống giọng vỡ:** đoạn Whisper > 8 s tách trước khi dịch; câu Việt > 130 ký tự tách trước khi đọc; mọi mẩu được nghe lại
+- **Âm thanh liền mạch (15/12/2026):** lời gốc gom theo CÂU TRỌN nên giọng không xuống giọng rồi ngừng giữa câu; dải nền / giọng
+  gốc kéo theo hình là MỘT dải liên tục — đoạn kéo dài (kể cả giữ khung) được time-stretch cho đủ, mọi chỗ nối trộn chéo 30 ms có
+  khớp pha, không bao giờ đệm mẫu 0; bản song ngữ hạ giọng gốc xuống ~30 dB dưới giọng Việt khi đang đọc, giữ mức đã chọn ở khoảng
+  nghỉ (đổi bằng `LT_GOC_KHI_NOI_DB` hoặc trường `gocKhiNoiDb` của việc; ≤ 0 = tắt, giữ một mức suốt bài như cũ).
+- **Chống giọng vỡ:** câu gốc > 15 s chia ở dấu câu trước khi dịch; câu Việt > 130 ký tự tách trước khi đọc; mọi mẩu được nghe lại
   (`nghe-vi`), điểm < 0,85 hoặc độ dài vô lý ⇒ đọc lại seed 7 → 1234 → 99, giữ bản tốt nhất. Điểm từng câu nằm trong `thong-tin.json`,
   dòng tóm tắt hiện ở cột "bước" của việc trên web.
 - **Nhịp `cho-giong`** (mặc định): đọc nhanh tối đa 1,08×, câu dài hơn khe thì đoạn hình đó chiếu chậm (≤ 2×) rồi giữ khung —
@@ -101,4 +108,4 @@ Cập nhật mã: lặp lại bước 1 rồi `systemctl --user restart vbg-long
   (tách+nghe 4 phút, đọc 24 mẩu 7 phút khi L4 đang chạy 2 việc giọng).
 - **Trạm khởi động lại giữa việc** (deploy mã mới…) ⇒ việc có nhịp tim < 18 phút (`lam/<id>/nhip`, `nhan.json`) được làm tiếp NGAY,
   bước đang chạy trong VM được đón tiếp (không chạy lại).
-- Thử phần thuần: `npm test` (trong thư mục này) hoặc từ repo `npx tsx --test tools/long-tieng-tram/thuatToan.test.ts`.
+- Thử phần thuần: `npm test` (trong thư mục này) hoặc từ repo `npx tsx --test tools/long-tieng-tram/thuatToan.test.ts tools/long-tieng-tram/amThanh.test.ts`.

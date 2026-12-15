@@ -7,7 +7,7 @@
   "scripts": {
     "tram": "tsx tram.mts",
     "mot": "tsx tram.mts --mot",
-    "test": "tsx --test thuatToan.test.ts"
+    "test": "tsx --test thuatToan.test.ts amThanh.test.ts"
   },
   "devDependencies": {
     "tsx": "4.22.4"

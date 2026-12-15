@@ -64,16 +64,54 @@ export function tachDoanDai(d: Doan, lang: string, tran = 8): Doan[] {
   return ra;
 }
 
-/** Gộp đoạn ngắn thành câu (khe ≤ 0,35 s, câu ≤ tran giây, đoạn trước chưa hết câu) — như bản mẫu, trần 9 s ⇒ 8 s. */
-export function gopCau(doan: Doan[], lang: string, tran = 8): Cau[] {
-  const ra: Cau[] = [];
-  for (const s0 of doan) for (const s of tachDoanDai(s0, lang, tran)) {
-    const p = ra.at(-1);
-    if (p && s.a - p.b <= 0.35 && s.b - p.a <= tran && !DAU_CAU.test(p.src)) { p.b = s.b; p.src = noi(lang, p.src, s.t); }
-    else ra.push({ i: ra.length, a: s.a, b: s.b, src: s.t.trim() });
+/** Dấu HẾT CÂU thật (không tính ; : — sau chúng câu còn tiếp). */
+const HET_CAU = /[。！？.!?…]["'”’)）\]]*$/u;
+/** Trần độ dài một câu (giây nguồn). Câu Việt dài đã có `tachCauViet` chia mẩu ≤ 130 ký tự trước khi đọc nên không cần trần 8 s nữa. */
+export const TRAN_CAU = 15;
+/** Người nói ngừng lâu hơn mức này ⇒ coi như hết ý, đóng câu dù chưa gặp dấu. */
+export const KHE_NGAT_CAU = 0.8;
+
+/**
+ * Gom lời gốc thành CÂU TRỌN theo dấu câu + khoảng lặng (15/12/2026).
+ *
+ * LỖI THẬT 14/12 ("Docker in 100 Seconds"): bản cũ gộp theo ĐOẠN của Whisper với trần 8 s. Whisper ngắt đoạn theo hơi thở chứ
+ * không theo câu ("…but he has an" | "entirely different system. The problem…") ⇒ 19/24 đoạn bị cắt GIỮA câu: giọng Việt xuống
+ * giọng rồi ngừng giữa câu, có chỗ lặng 2 s giữa câu (đoạn nguồn 5,4 s mà câu Việt chỉ 3 s).
+ *
+ * Nay: đơn vị nhỏ nhất là TỪ (có mốc từng từ) — đoạn không có mốc từ thì tách chữ ở dấu hết câu, chia giờ theo số ký tự. Đóng câu
+ * khi đơn vị kết bằng . ? ! … (và đơn vị sau không bắt đầu bằng chữ thường: tránh "U.S. army", "e.g. this") hoặc khi khe lặng tới
+ * đơn vị sau ≥ 0,8 s. Câu dài hơn `tran` giây mới bị chia, ở dấu câu/phẩy/khe lặng (tachDoanDai).
+ */
+export function gopCau(doan: Doan[], lang: string, tran = TRAN_CAU): Cau[] {
+  const dv: Tu[] = [];
+  for (const d of doan) {
+    const w = (d.w ?? []).filter((x) => x.t.trim());
+    if (w.length >= 2) { for (const x of w) dv.push({ a: x.a, b: x.b, t: x.t.trim() }); continue; }
+    const chu = d.t.trim();
+    if (!chu) continue;
+    const manh = chu.split(/(?<=[。！？.!?…]["'”’)）\]]*)(?=\s|$|[^\s.!?…"'”’)）\]])/u).map((x) => x.trim()).filter(Boolean);
+    const tong = manh.reduce((n, x) => n + x.length, 0) || 1;
+    let a = d.a;
+    manh.forEach((m, k) => { const b = k === manh.length - 1 ? d.b : a + ((d.b - d.a) * m.length) / tong; dv.push({ a, b, t: m }); a = b; });
   }
+  const ra: Cau[] = [];
+  const xa = (ds: Tu[]) => {
+    if (!ds.length) return;
+    const ca: Doan = { a: ds[0]!.a, b: ds.at(-1)!.b, t: ds.map((x) => x.t).join(lang === 'zh' ? '' : ' ').replace(/\s+/g, ' ').trim(), w: ds };
+    for (const m of tachDoanDai(ca, lang, tran)) if (m.t.trim()) ra.push({ i: ra.length, a: m.a, b: m.b, src: m.t.trim() });
+  };
+  let cur: Tu[] = [];
+  dv.forEach((x, k) => {
+    cur.push(x);
+    const sau = dv[k + 1];
+    const hetCau = HET_CAU.test(x.t) && (!sau || !/^\p{Ll}/u.test(sau.t));
+    if (!sau || hetCau || sau.a - x.b >= KHE_NGAT_CAU) { xa(cur); cur = []; }
+  });
   return ra;
 }
+
+/** Số câu KHÔNG kết bằng dấu hết câu (đo "cắt giữa câu") — dùng cho test + báo cáo. */
+export const soCatGiuaCau = (ds: ReadonlyArray<string>) => ds.filter((t) => !HET_CAU.test(t.trim())).length;
 
 /** Khe thời gian của câu i (tới đầu câu sau, chừa 0,15 s), tối thiểu 0,8 s — như bản mẫu. */
 export const kheCau = (caus: Cau[], i: number, tongDai: number) => Math.max(0.8, (caus[i + 1]?.a ?? tongDai) - caus[i]!.a - 0.15);
@@ -362,4 +400,144 @@ export function mauTuDien(caus: ReadonlyArray<{ src: string }>, toiDaKyTu = 12_0
 export function dungLuongCan(giay: number, byteVideo: number): number {
   const gio = Math.max(0, giay) / 3600;
   return Math.round(3 * Math.max(0, byteVideo) + gio * 2.3e9 + 2e9);
+}
+
+// ─── Dải âm (nhạc nền / giọng gốc) kéo theo hình — 15/12/2026 ──────────────
+
+/** Độ dài nối chéo giữa hai đoạn âm (giây). Mọi chỗ nối của dải nền đều được trộn chéo, không bao giờ nối cứng. */
+export const NOI_CHEO = 0.03;
+/** Dời tối đa đoạn sau bao nhiêu giây để khớp pha trước khi trộn chéo. */
+export const LECH_KHOP = 0.012;
+
+/** Một đoạn của dải âm ra: lấy nguồn từ `ss` dài `t` giây (đã gồm phần dư để nối chéo), kéo `tempo` lần (≤ 1 = chậm lại). */
+export interface DoanAm { ss: number; t: number; tempo: number; dau: number; mau: number }
+
+/**
+ * Kế hoạch kéo dải âm theo đúng các đoạn hình. Khác bản cũ (LỖI THẬT 14/12: đoạn hụt thì đệm số 0, phần giữ khung để LẶNG ⇒ nền
+ * có lỗ im 4–16 ms ở mỗi chỗ kéo dài, nghe "tách"): mỗi đoạn được kéo cho ĐỦ đúng độ dài hình của nó (kể cả phần giữ khung),
+ * mốc tính CỘNG DỒN theo mẫu (không trôi), và lấy dư `noiCheo` giây để trộn chéo với đoạn sau.
+ */
+export function keHoachKeoAm(doan: CuaSo[], fps: number, sr = 44100, noiCheo = NOI_CHEO): DoanAm[] {
+  const ra: DoanAm[] = [];
+  let tRa = 0;
+  for (const w of doan) {
+    const L = w.b - w.a;
+    const raL = Math.max(1, Math.round((L * w.f + w.g) * fps)) / fps;
+    const dau = Math.round(tRa * sr);
+    tRa += raL;
+    const mau = Math.round(tRa * sr) - dau;
+    // Đoạn thường (không kéo): giữ nguyên tốc độ, lệch dưới một khung do làm tròn thì cắt / đệm phản xạ.
+    const tempo = w.f <= 1.0001 && w.g <= 1e-6 ? 1 : Math.min(1, L / raL);
+    ra.push({ ss: w.a, t: L + (noiCheo + 0.15) * tempo, tempo, dau, mau });
+  }
+  return ra;
+}
+
+/** Chuỗi lọc atempo cho hệ số bất kỳ (mỗi atempo chỉ nhận 0,5–2 ⇒ xâu chuỗi). '' nếu không đổi tốc độ. */
+export function chuoiAtempo(tempo: number): string {
+  if (Math.abs(tempo - 1) < 1e-4) return '';
+  const ds: string[] = [];
+  let x = tempo;
+  while (x < 0.5) { ds.push('atempo=0.5'); x /= 0.5; }
+  while (x > 2) { ds.push('atempo=2'); x /= 2; }
+  if (Math.abs(x - 1) > 1e-4) ds.push(`atempo=${x.toFixed(5)}`);
+  return ds.join(',');
+}
+
+/**
+ * Đưa PCM xen kênh về đúng `can` khung: dài thì cắt, HỤT thì đệm bằng chính đuôi của nó chạy ngược (phản xạ) — liền mạch ở chỗ
+ * nối và không sinh mẫu 0. Chỉ khi nguồn rỗng mới đành để lặng.
+ */
+export function demPhanXa(pcm: Int16Array, can: number, kenh = 2): Int16Array {
+  const co = Math.floor(pcm.length / kenh);
+  if (co >= can) return pcm.subarray(0, can * kenh);
+  const ra = new Int16Array(can * kenh);
+  ra.set(pcm.subarray(0, co * kenh));
+  if (!co) return ra;
+  for (let i = co; i < can; i++) {
+    // phản xạ qua lại: co-1, co-2, …, 0, 1, 2, …
+    const k = (i - co) % (2 * co);
+    const tu = k < co ? co - 1 - k : k - co;
+    for (let c = 0; c < kenh; c++) ra[i * kenh + c] = pcm[tu * kenh + c]!;
+  }
+  return ra;
+}
+
+/** Trộn chéo (đều công suất) `n` khung đầu của `doan` với `duoiTruoc` (phần dư của đoạn trước, cùng n khung) — sửa tại chỗ. */
+export function noiCheoDau(duoiTruoc: Int16Array, doan: Int16Array, n: number, kenh = 2): void {
+  const m = Math.min(n, Math.floor(duoiTruoc.length / kenh), Math.floor(doan.length / kenh));
+  for (let i = 0; i < m; i++) {
+    const u = (i + 0.5) / m;
+    // Hai bên là CÙNG nội dung (tương quan) ⇒ trộn tuyến tính giữ mức; không dùng cos/sin (cộng công suất làm gồ +3 dB).
+    for (let c = 0; c < kenh; c++) doan[i * kenh + c] = Math.round(duoiTruoc[i * kenh + c]! * (1 - u) + doan[i * kenh + c]! * u);
+  }
+}
+
+/**
+ * Tìm độ lệch (khung, 0…maxLech) của `doan` sao cho đầu của nó KHỚP PHA nhất với `duoiTruoc` (tương quan chuẩn hoá trên `n` khung).
+ * Hai đoạn kéo bằng atempo riêng nên pha ở chỗ nối lệch nhau; trộn chéo hai sóng lệch pha làm hụt mức (đo: −6 dB với tiếng thuần).
+ * Dời đoạn sau vài ms cho khớp pha rồi mới trộn (kiểu WSOLA) — nền nhạc lệch ≤ 12 ms không ai nghe ra.
+ */
+export function timLechKhop(duoiTruoc: Int16Array, doan: Int16Array, n: number, maxLech: number, kenh = 2): number {
+  const m = Math.min(n, Math.floor(duoiTruoc.length / kenh));
+  const toiDa = Math.min(maxLech, Math.floor(doan.length / kenh) - m);
+  if (m < 8 || toiDa <= 0) return 0;
+  const mono = (x: Int16Array, i: number) => { let v = 0; for (let c = 0; c < kenh; c++) v += x[i * kenh + c]!; return v; };
+  const a = new Float64Array(m);
+  let ea = 0;
+  for (let i = 0; i < m; i++) { a[i] = mono(duoiTruoc, i); ea += a[i]! * a[i]!; }
+  if (ea <= 0) return 0;
+  let tot = 0, diem = -Infinity;
+  for (let k = 0; k <= toiDa; k++) {
+    let ab = 0, eb = 0;
+    for (let i = 0; i < m; i += 2) { const b = mono(doan, k + i); ab += a[i]! * b; eb += b * b; }
+    const d = eb > 0 ? ab / Math.sqrt(eb) : -Infinity;
+    if (d > diem) { diem = d; tot = k; }
+  }
+  return tot;
+}
+
+// ─── Giọng gốc dưới giọng Việt (bản [VI + giọng gốc]) ──────────────────────
+
+/** Giọng gốc phải nằm dưới giọng Việt bao nhiêu dB KHI đang có tiếng Việt (mặc định; chỉnh bằng job.gocKhiNoiDb / LT_GOC_KHI_NOI_DB). */
+export const GOC_DUOI_VIET_DB = 30;
+
+/** Hệ số (tuyến tính) cho giọng gốc trong lúc có tiếng Việt: đưa nó xuống `duoiDb` dB dưới giọng Việt, không vượt mức lúc nghỉ. */
+export function heSoGocKhiNoi(lufsGoc: number, tran: number, duoiDb = GOC_DUOI_VIET_DB, lufsViet = -16): number {
+  if (!Number.isFinite(lufsGoc)) return Math.min(tran, 0.03);
+  return Math.max(0, Math.min(tran, 10 ** ((lufsViet - duoiDb - lufsGoc) / 20)));
+}
+
+/**
+ * Đường bao âm lượng của giọng gốc theo thời gian RA (mỗi mẫu = 1/`sr` giây): `nghi` ở khoảng nghỉ, `khiNoi` trong lúc giọng
+ * Việt đang đọc (lùi trước 0,05 s, giữ thêm 0,12 s sau câu), chuyển mượt `doc` giây hai đầu (cos nâng) để không nghe "bơm".
+ */
+export function duongBaoGoc(dat: ReadonlyArray<{ batDau: number; giay: number }>, T: number, nghi: number, khiNoi: number, sr = 1000, doc = 0.08): Float32Array {
+  const n = Math.max(1, Math.ceil(T * sr));
+  const ra = new Float32Array(n).fill(nghi);
+  const nd = Math.max(1, Math.round(doc * sr));
+  for (const d of dat) {
+    if (!(d.giay > 0)) continue;
+    const a = Math.round((d.batDau - 0.05) * sr), b = Math.round((d.batDau + d.giay + 0.12) * sr);
+    for (let i = Math.max(0, a - nd); i < Math.min(n, b + nd); i++) {
+      const xa = i < a ? a - i : i >= b ? i - b + 1 : 0;
+      const u = xa >= nd ? 1 : 0.5 - 0.5 * Math.cos((Math.PI * xa) / nd); // 0 = trong câu, 1 = ngoài hẳn
+      const v = khiNoi + (nghi - khiNoi) * u;
+      if (v < ra[i]!) ra[i] = v;
+    }
+  }
+  return ra;
+}
+
+/**
+ * Lọc ffmpeg cho giọng gốc: có đường bao (đầu vào `iBao`, mono, tần số thấp) ⇒ nhân từng mẫu (amultiply); không ⇒ âm lượng cố định.
+ * Đường bao lên stereo bằng `pan` (KHÔNG dùng aformat: mono→stereo của swr hạ mỗi tai 3 dB).
+ */
+export function locGiongGoc(iGoc: number, iBao: number | null, goc: number): string[] {
+  if (iBao === null) return [`[${iGoc}:a]volume=${goc}[g]`];
+  return [
+    `[${iBao}:a]aresample=44100,pan=stereo|c0=c0|c1=c0,aformat=sample_fmts=fltp[gb]`,
+    `[${iGoc}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo[g0]`,
+    '[g0][gb]amultiply[g]',
+  ];
 }

@@ -2333,3 +2333,24 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** sau afftdn thêm `atrim=start_sample=1200,asetpts=PTS-STARTPTS,apad=whole_dur=<tổng>` (hằng `TRE_KHU_NHIEU`); test `src/main/amThanhXuat.test.ts` đo mốc beep ≤ 15 ms (cùng commit trên).
 - **Ảnh hưởng:** bản xuất có bật khử ồn lệch tiếng gần một khung hình; nhỏ nhưng cộng với lệch khác thì thấy được.
 - **Bài học:** bộ lọc âm nào cũng phải đo độ trễ bằng tín hiệu có mốc (beep) trước khi cho vào chuỗi — "lọc chạy không lỗi" không có nghĩa là không dời thời gian.
+
+### 15/12/2026 — trạm lồng tiếng: nền nhạc có "lỗ" im 4–16 ms ở mỗi chỗ kéo dài hình (nghe tách/khựng)
+- **Triệu chứng:** user báo "âm thanh đang lỗi"; đo bản [VI] "Docker in 100 Seconds" thấy 7 chuỗi mẫu 0 tuyệt đối dài 2–16 ms ngay trước đầu câu, bản CI/CD 27 phút có 49 lỗ.
+- **Nguyên nhân:** `tools/long-tieng-tram/tram.mts › keoAm` cắt dải nền thành từng đoạn theo hình, kéo từng đoạn bằng atempo rồi nối cứng; atempo trả thiếu mẫu ⇒ đệm `Buffer.alloc` (số 0), phần giữ khung thì cố ý để LẶNG.
+- **Cách sửa:** mỗi đoạn kéo cho đủ độ dài hình (kể cả giữ khung), lấy dư 30 ms và trộn chéo có khớp pha với đoạn sau, hụt thì đệm phản xạ (`keHoachKeoAm`/`demPhanXa`/`timLechKhop`/`noiCheoDau` trong `thuatToan.ts`); test `amThanh.test.ts` đếm lỗ im ≥ 2 ms = 0. Chạy lại Docker trên Mac: mã cũ 9 lỗ ⇒ mã mới 0 (commit "trạm lồng tiếng: nền liền mạch…").
+- **Ảnh hưởng:** mọi bản lồng tiếng nhịp `cho-giong` có kéo dài hình từ khi có tính năng; trạm ở máy nhà CHƯA tráo mã mới (chờ user quyết).
+- **Bài học:** ghép âm theo đoạn thì không bao giờ được đệm số 0 hay nối cứng — và phải có phép đo "chuỗi mẫu 0 giữa hai bên có tiếng" trên tệp ra, tai người soát video dài không bắt hết.
+
+### 15/12/2026 — trạm lồng tiếng: giọng Việt xuống giọng rồi ngừng GIỮA câu (19/24 đoạn), có chỗ lặng 2 s giữa câu
+- **Triệu chứng:** phụ đề vi của "Docker in 100 Seconds": "…nhưng anh ấy có" | "hệ thống hoàn toàn khác. Vấn đề: …cần" | "trên mọi máy?…"; khoảng lặng 61,1–63,1 s nằm giữa một câu.
+- **Nguyên nhân:** `tools/long-tieng-tram/thuatToan.ts › gopCau` gộp theo ĐOẠN của Whisper với trần 8 s; Whisper ngắt đoạn theo hơi thở chứ không theo câu, hai đoạn 4–5 s không gộp được ⇒ mỗi đoạn dịch + đọc riêng.
+- **Cách sửa:** gom ở mức TỪ (mốc từng từ có sẵn): đóng câu ở . ? ! … (không ngắt sau chữ viết tắt) hoặc khe lặng ≥ 0,8 s; chỉ chia câu > 15 s, ở dấu phẩy. Test bằng đúng lời Docker: 5/7 đoạn cắt giữa câu ⇒ 0; chạy lại thật (Whisper trên Mac): 6/24 ⇒ 0/28 (cùng commit).
+- **Ảnh hưởng:** mọi video có người nói liền hơi; nghe như đọc vấp. Bản dịch cũng kém vì mô hình nhận từng nửa câu.
+- **Bài học:** đơn vị để dịch + đọc phải là CÂU, không phải đoạn của bộ nhận dạng; kiểm bằng số "đoạn không kết bằng dấu hết câu" ngay trong thong-tin.json.
+
+### 15/12/2026 — trạm lồng tiếng: bản [VI + giọng gốc 15%] nghe rõ tiếng Anh chồng dưới tiếng Việt suốt bài
+- **Triệu chứng:** tách hiệu hai bản ([VI + gốc] − [VI]) thấy giọng gốc có mặt dưới giọng Việt 86/130 s, chỉ thấp hơn 19,6 dB ⇒ hai thứ tiếng chen nhau, rối tai.
+- **Nguyên nhân:** `tools/long-tieng-tram/tram.mts › buocTron` trộn giọng gốc bằng một `volume=${job.goc}` cố định suốt bài.
+- **Cách sửa:** đường bao theo mốc câu Việt (`duongBaoGoc`): giữ mức đã chọn ở khoảng nghỉ, khi giọng Việt đang đọc hạ xuống 30 dB dưới giọng Việt (`heSoGocKhiNoi`, đo LUFS dải giọng gốc), dốc 80 ms, nhân bằng `amultiply`; chỉnh bằng `LT_GOC_KHI_NOI_DB` / `gocKhiNoiDb`. Đo lại: 20,3 ⇒ 29,0 dB dưới giọng Việt, khoảng nghỉ giữ −36,7 dB (cùng commit).
+- **Ảnh hưởng:** mọi bản song ngữ; không hỏng tệp nhưng là thứ người nghe gọi là "âm thanh lỗi".
+- **Bài học:** "trộn ở X %" phải nghĩ theo người nghe — lúc có lời chính thì tiếng phụ phải lùi hẳn; đo bằng hiệu hai bản chứ đừng nghe đoán.

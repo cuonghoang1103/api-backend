@@ -51,7 +51,7 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
       const rect = v && v.videoWidth ? { x: v.offsetLeft * k, y: v.offsetTop * k, w: v.offsetWidth * k, h: v.offsetHeight * k } : null;
       const nen = (c.parentElement?.querySelector('canvas.nen-mo') as HTMLCanvasElement | null) ?? null;
       m.ve(l, { video: v, rect, nen: nen && nen.width > 0 ? nen : null }, W, H, khung, veMot);
-      (window as unknown as { __ctltLook?: unknown }).__ctltLook = m.do;
+      Object.assign(window, { __ctltLook: m.do, __ctltMayLook: m }); // đo hiệu năng / thử xuất GPU qua CDP
     };
     const v = video.current;
     if (dangPhat && v && 'requestVideoFrameCallback' in v) {

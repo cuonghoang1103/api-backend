@@ -2655,3 +2655,16 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `src/shared/mau709.ts`: `sangRgb` / `sangYuv` (scale ghim `bt709`/`tv` + `accurate_rnd+full_chroma_int`), `noiLocMau` (chèn đổi miền tường minh) và `THE_MAU_709`. Lớp phủ đổi sang yuva420p theo 709 TRƯỚC overlay, nên khung chính không rời YUV. Bản ra gắn `-colorspace/-color_primaries/-color_trc bt709 -color_range tv`. Khung màu thật ra RGB theo 709 trước khi ghi JPEG. Test đo thật: `src/main/mauXuat.test.ts`. Commit MAU "màu bản xuất = xem trước".
 - **Ảnh hưởng:** mọi bản xuất trước đây đều lệch màu bão hoà. Rõ nhất với nguồn có thẻ 709 (iPhone, OBS) và khi có LUT/look/chỉnh màu RGB trên nguồn không thẻ. Xám không đổi nên khó thấy bằng mắt. Sau khi sửa: Chromium phát bản xuất trùng từng điểm với khung xem (ΔE 0). Đường VideoToolbox/HEVC giữ nguyên.
 - **Bài học:** ffmpeg 6.0 KHÔNG tự đàm phán hệ màu. Mọi chỗ YUV⇄RGB (kể cả bộ chuyển tự chèn của overlay/blend/lut) phải ghim ma trận + range, và tệp ra phải có thẻ. Đo bằng thẻ màu + ΔE, đừng tin SSIM: thang xám đúng 100 % mà màu vẫn lệch.
+
+### 15/12/2026 — CT Lồng Tiếng (K1): look với "độ mạnh LUT" < 1 ra NGƯỢC (gốc·m + LUT·(1−m)); look làm bản xuất chậm 4×
+- **Triệu chứng:** đặt `lutManh` 0,3 thì bản xuất gần như toàn LUT, còn 0,7 lại gần như gốc. Xem trước (WebGL) thì đúng chiều. Ngoài ra, xuất 33 s 1080p có look Cinematic mất 32,8–40 s, so với 7,7–9,3 s khi không look (~4×).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/look.ts` (`locLook`, nhánh lutManh<1) đặt nguồn làm đầu vào TRÊN của `blend=all_mode=normal:all_opacity=m`. Bộ lọc này tính `trên·m + dưới·(1−m)`, nên m áp vào gốc chứ không áp vào LUT. Về tốc độ: ffmpeg 6.0 chạy cả đồ thị trên một luồng, và look đi gbrp suốt. Đo riêng từng khâu (giây trên 33 s): `lut3d` trên gbrp +5,0; `vignette` +6,0 (không chia lát); halation gblur toàn khung +5,6; hạt `noise` từng khung trên gbrp +1,1.
+- **Cách sửa:** nhánh LUT nay làm đầu vào trên, có test regex khoá thứ tự. Phần tốc độ:
+  - LUT chạy trên rgba.
+  - Halation lấy luma ở 1/8 độ phân giải, xong phóng lên.
+  - Tối viền dùng mặt nạ tĩnh (một khung rồi `loop`) nhân `blend=multiply`.
+  - Hạt là tấm yuv420p lặp 1 s, ghép `grainmerge` trên Y.
+  - Đổi YUV⇄RGB ghim 709 bằng THẺ (`setparams`), không qua `scale …accurate_rnd+full_chroma_int`. Cách này ra cùng ma trận (YUV ra khớp từng điểm) nhưng 1080p 17,0 s ⇒ 8,5 s.
+  - Shader xem trước (`xemLook.ts`) đổi theo: luma trung bình khối k×k của nguồn trước LUT, glow `c + doMo·g·(1−c)`, hạt `Sy·255/219`.
+- **Ảnh hưởng:** mọi bản xuất có lutManh<1 từ commit 1211d5d94 đều ra sai độ mạnh LUT. Bản xuất Cinematic trong app: 32,8–40 s ⇒ 15,2–18,1 s (không look 7,9–8,1 s; ~4× ⇒ ~1,9×). Xem trước = xuất: MAE 2,35/255, p95 6. Hạt khớp (std 2,97 vs 2,82 khi chưa nén). Xem trước giữ 30 FPS, 0 khung rơi.
+- **Bài học:** `blend` normal là "trên đè dưới theo opacity". Khi trộn hai nhánh, hỏi "opacity áp vào nhánh nào", và test bằng một giá trị khác 0,5 (0,5 thì đảo vẫn ra như nhau). Đo hiệu năng ffmpeg phải tách từng khâu, vì `scale` chọn flags chính xác có thể tốn hơn cả hiệu ứng. Và tiến trình nền của zsh bị `nice +5` (`bg_nice`), làm số đo sai.

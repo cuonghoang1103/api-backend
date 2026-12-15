@@ -2,9 +2,10 @@
  * Xem trước LOOK (K1) bằng WebGL2 — CÙNG tham số với bản xuất (`thamSoLook` ở shared/look.ts), dựng lại từng khâu của
  * chuỗi ffmpeg trong shader để khung xem ≈ khung xuất:
  *   ghép (nền mờ + video đúng vị trí) → LUT 3D (độ mạnh) + quang sai (kênh đỏ lấy ở toạ độ phóng to quanh tâm, như
- *   extractplanes+scale+crop) → [quầng: thu 1/4 hộp 4×4 (scale area) → cắt ngưỡng (lutrgb) → Gauss ngang/dọc (gblur)
- *   → nhuộm (colorchannelmixer) → phóng song tuyến → screen] → tối viền (công thức cos⁴ của `vignette`) → hạt (Gauss
- *   σ = 0,57·S theo khung ở lưới Wg×Hg, phóng song tuyến, grainmerge) → khung đen.
+ *   extractplanes+scale+crop) → [quầng: độ sáng Rec.709 của ĐẦU VÀO (trước LUT) thu 1/8 hộp (scale area) → cắt ngưỡng
+ *   ×mx (lut) → Gauss ngang/dọc (gblur) → phóng song tuyến → screen với độ mờ từng kênh doMo] → tối viền (cos⁴ của
+ *   `vignette`, bản xuất dùng mặt nạ tĩnh × multiply) → hạt (Gauss σ = 0,57·Sy·255/219 theo khung ở lưới Wg×Hg, phóng
+ *   song tuyến; bản xuất cộng trên Y) → khung đen.
  * Hạt là ngẫu nhiên nên chỉ khớp THỐNG KÊ (độ lệch chuẩn, cỡ hạt), không khớp từng điểm.
  * Mọi bộ đệm giữ "hàng 0 = mép TRÊN ảnh"; chỉ lượt cuối lật ra canvas.
  */
@@ -50,15 +51,16 @@ void main() {
 
 const FS_THU = `#version 300 es
 precision highp float;
-uniform sampler2D uSrc; uniform vec2 uWH; uniform vec2 uWHq; uniform float uNguong;
+uniform sampler2D uSrc; uniform vec2 uWH; uniform vec2 uWHq; uniform float uNguong; uniform float uMx;
 out vec4 o;
+float y709(vec2 p) { return dot(texture(uSrc, p / uWH).rgb, vec3(0.2126, 0.7152, 0.0722)); }
 void main() {
-  vec2 k = uWH / uWHq; vec2 tam = gl_FragCoord.xy * k; // tâm khối k×k (px ảnh gốc)
-  vec2 d = k / 4.0;
-  vec3 s = texture(uSrc, (tam + vec2(-d.x, -d.y)) / uWH).rgb + texture(uSrc, (tam + vec2(d.x, -d.y)) / uWH).rgb
-         + texture(uSrc, (tam + vec2(-d.x, d.y)) / uWH).rgb + texture(uSrc, (tam + vec2(d.x, d.y)) / uWH).rgb;
-  vec3 v = floor(s / 4.0 * 255.0 + 0.5);
-  o = vec4(clamp((v - uNguong) * (255.0 / (255.0 - uNguong)), 0.0, 255.0) / 255.0, 1.0);
+  // Trung bình hộp k×k (scale=area) của độ sáng ĐẦU VÀO: 4×4 mẫu song tuyến, mỗi mẫu = 2×2 điểm (k = 8 ⇒ đủ 64 điểm).
+  vec2 k = uWH / uWHq; vec2 goc = (gl_FragCoord.xy - 0.5) * k;
+  float s = 0.0;
+  for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) s += y709(goc + (vec2(float(i), float(j)) * 2.0 + 1.0) * k / 8.0);
+  float v = floor(s / 16.0 * 255.0 + 0.5);
+  o = vec4(vec3(clamp((v - uNguong) * (255.0 / (255.0 - uNguong)) * uMx, 0.0, 255.0) / 255.0), 1.0);
 }`;
 
 const FS_NHOE = `#version 300 es
@@ -103,7 +105,7 @@ void main() {
   vec2 px = vec2(gl_FragCoord.x - 0.5, uWH.y - gl_FragCoord.y + 0.5 - 1.0); // lật: canvas hàng 0 = dưới
   vec2 uv = (px + 0.5) / uWH;
   vec3 c = texture(uSrc, uv).rgb;
-  if (uCoQuang == 1) { vec3 g = clamp(texture(uQuang, uv).rgb * uMauQuang, 0.0, 1.0); c = 1.0 - (1.0 - c) * (1.0 - g); }
+  if (uCoQuang == 1) { float g = texture(uQuang, uv).r; c = c + uMauQuang * g * (1.0 - c); } // screen, độ mờ từng kênh = doMo
   if (uGoc > 0.0) {
     vec2 xy = trunc(px - uWH / 2.0); float dmax = length(uWH / 2.0); float dn = length(xy) / dmax;
     float k = dn > 1.0 ? 0.0 : pow(cos(uGoc * dn), 4.0);
@@ -277,10 +279,11 @@ export class MayLook {
       const q2 = this.bo('q2', Wq, Hq);
       const pt = this.ct.thu;
       this.chay(pt, q1, Wq, Hq, () => {
-        this.gan(pt, 'uSrc', 0, B.t);
+        this.gan(pt, 'uSrc', 0, A.t); // quầng lấy từ độ sáng TRƯỚC LUT (như bản xuất)
         gl.uniform2f(this.u(pt, 'uWH'), W, H);
         gl.uniform2f(this.u(pt, 'uWHq'), Wq, Hq);
         gl.uniform1f(this.u(pt, 'uNguong'), Math.round(p.glow!.nguong * 255));
+        gl.uniform1f(this.u(pt, 'uMx'), p.glow!.mx);
       });
       const pn = this.ct.nhoe;
       for (const [tu, den, h] of [[q1, q2, [1, 0]], [q2, q1, [0, 1]]] as const) {
@@ -299,10 +302,10 @@ export class MayLook {
       this.gan(pc, 'uQuang', 1, Q ? Q.t : B.t);
       gl.uniform2f(this.u(pc, 'uWH'), W, H);
       gl.uniform1i(this.u(pc, 'uCoQuang'), Q ? 1 : 0);
-      if (p.glow) gl.uniform3f(this.u(pc, 'uMauQuang'), ...p.glow.mau);
+      if (p.glow) gl.uniform3f(this.u(pc, 'uMauQuang'), ...p.glow.doMo);
       gl.uniform1f(this.u(pc, 'uGoc'), p.vignette);
       gl.uniform1i(this.u(pc, 'uHat'), p.hat ? 1 : 0);
-      gl.uniform1f(this.u(pc, 'uS'), p.hat?.S ?? 0);
+      gl.uniform1f(this.u(pc, 'uS'), p.hat ? (p.hat.Sy * 255) / 219 : 0); // bản xuất cộng Sy trên Y ⇒ RGB nhận Sy·255/219
       gl.uniform2f(this.u(pc, 'uWHg'), p.hat?.Wg ?? W, p.hat?.Hg ?? H);
       gl.uniform1f(this.u(pc, 'uKhung'), khung % 100000);
       gl.uniform1f(this.u(pc, 'uBars'), p.bars);

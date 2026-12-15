@@ -119,12 +119,14 @@ export interface ThamSoLook {
   lutManh: number;
   /** Quang sai: kênh R phóng lên Wr×Hr (song tuyến) rồi cắt lại W×H từ (ox, oy). */
   ca: { Wr: number; Hr: number; ox: number; oy: number } | null;
-  /** Quầng sáng ở lưới 1/4: ngưỡng (0..1), sigma (px của lưới 1/4), hệ số nhuộm [r, g, b]. */
-  glow: { Wq: number; Hq: number; nguong: number; sigma: number; mau: [number, number, number] } | null;
+  /** Quầng sáng: độ sáng (Rec.709) của đầu vào thu về lưới 1/8, cắt ngưỡng (0..1) ×mx, Gauss sigma (px lưới 1/8), phóng lại;
+   *  cộng kiểu screen với độ mờ từng kênh doMo = mau / mx (mx = max(1, max mau) để độ mờ ≤ 1). */
+  glow: { Wq: number; Hq: number; nguong: number; sigma: number; mau: [number, number, number]; mx: number; doMo: [number, number, number] } | null;
   /** Góc `vignette` của ffmpeg (0 = tắt). */
   vignette: number;
-  /** Hạt: cường độ S của `noise` (mức 8-bit), lưới Wg×Hg phóng song tuyến lên W×H. */
-  hat: { S: number; Wg: number; Hg: number } | null;
+  /** Hạt: cường độ S tương đương trên RGB (mức 8-bit); bản xuất cộng trên Y với `noise=c0s=Sy` (Sy = S·219/255 ⇒ RGB
+   *  nhận Sy·255/219), lưới Wg×Hg phóng song tuyến lên W×H. */
+  hat: { S: number; Sy: number; Wg: number; Hg: number } | null;
   /** Bề cao mỗi dải đen trên/dưới (px, chẵn). */
   bars: number;
 }
@@ -138,14 +140,19 @@ export function thamSoLook(l: Look, W: number, H: number): ThamSoLook {
     return { Wr, Hr, ox: Math.floor((Wr - W) / 2), oy: Math.floor((Hr - H) / 2) };
   })() : null;
   const g = Math.max(l.quang, l.bloom);
-  const glow = g > 0.001 ? {
-    Wq: Math.max(2, Math.round(W / 4)), Hq: Math.max(2, Math.round(H / 4)),
-    nguong: 0.6, sigma: Math.round(4.5 * k * 100) / 100,
-    mau: [0.75 * l.bloom + 1.25 * l.quang, 0.75 * l.bloom + 0.42 * l.quang, 0.75 * l.bloom + 0.2 * l.quang].map((x) => Math.min(2, Math.round(x * 1000) / 1000)) as [number, number, number],
-  } : null;
+  const glow = g > 0.001 ? (() => {
+    const mau = [0.75 * l.bloom + 1.25 * l.quang, 0.75 * l.bloom + 0.42 * l.quang, 0.75 * l.bloom + 0.2 * l.quang].map((x) => Math.min(2, Math.round(x * 1000) / 1000)) as [number, number, number];
+    const mx = Math.max(1, ...mau);
+    return {
+      Wq: Math.max(2, Math.round(W / 8)), Hq: Math.max(2, Math.round(H / 8)),
+      nguong: 0.6, sigma: Math.round(2.25 * k * 100) / 100, mau, mx,
+      doMo: mau.map((x) => Math.round((x / mx) * 1000) / 1000) as [number, number, number],
+    };
+  })() : null;
   const S = Math.round(l.hat * 36);
   const co = l.hatCo * k;
-  const hat = S >= 1 ? (co <= 1.05 ? { S, Wg: W, Hg: H } : { S, Wg: Math.max(2, Math.round(W / co)), Hg: Math.max(2, Math.round(H / co)) }) : null;
+  const Sy = Math.max(1, Math.round((S * 219) / 255));
+  const hat = S >= 1 ? (co <= 1.05 ? { S, Sy, Wg: W, Hg: H } : { S, Sy, Wg: Math.max(2, Math.round(W / co)), Hg: Math.max(2, Math.round(H / co)) }) : null;
   const tl = l.khungDen ? KHUNG_DEN[l.khungDen].tiLe : 0;
   const bars = tl && W / H < tl - 1e-3 ? Math.round((H - W / tl) / 4) * 2 : 0;
   return { W, H, lutManh: l.lut ? l.lutManh : 0, ca, glow, vignette: l.toiVien > 0.001 ? Math.round(l.toiVien * 1.1 * 1000) / 1000 : 0, hat, bars };
@@ -159,23 +166,45 @@ export const thoatTepLoc = (p: string) => p.replace(/\\/g, '/').replace(/:/g, '\
 /**
  * Look lên một luồng hình W×H (nhãn `vao` ⇒ `ra`, yuv420p). `lutTuyetDoi` = đường dẫn tuyệt đối của .cube (null = bỏ LUT).
  * `the` làm nhãn trung gian không trùng khi có nhiều đoạn look.
+ *
+ * Tối ưu 15/12/2026 (đo 33 s 1080p videotoolbox, ffmpeg 6.0: Cinematic 23,4 s ⇒ 7,8 s; không look 3,0 s):
+ * - LUT chạy trên RGBA gói (lut3d trên gbrp phẳng chậm gấp ~3), một lần đổi RGB.
+ * - Quầng tính từ độ sáng Y của ĐẦU VÀO (một mặt phẳng xám, thu 1/8, gblur ở lưới nhỏ, phóng xám), nhuộm bằng độ mờ
+ *   từng kênh của `blend=screen` (A + o·g·(1 − A) = screen với g nhuộm) — không phóng 3 mặt phẳng.
+ * - Tối viền = mặt nạ tĩnh dựng MỘT lần (vignette trên khung trắng, lặp) × `blend=multiply` (vignette mỗi khung tốn ~6 s).
+ * - Hạt cộng trên Y (yuv420p, sắc độ giữ nguyên), tấm nhiễu 1 s dựng sẵn rồi lặp (≤ 1080p; lớn hơn thì lặp ở lưới hạt + phóng).
+ * MỌI nối giữa các khâu RGB ghim `format=gbrp`: không ghim thì ffmpeg được quyền đàm phán sang YUV ⇒ lệch xem trước.
  */
 export function locLook(l: Look, lutTuyetDoi: string | null, W: number, H: number, fps: number, vao: string, ra: string, the = ''): string[] {
   const p = thamSoLook(l, W, H);
   const n = (x: string) => `[lk${the}${x}]`;
-  const loc: string[] = [];
-  let cur = n('a');
-  // MỌI nối giữa các khâu ghim `format=gbrp`: không ghim thì ffmpeg được quyền đàm phán vignette / blend sang YUV
-  // (rẻ hơn với nó) ⇒ grainmerge trừ 128 trên Y giới hạn (mọi điểm tối đi ~2), vignette nhân cả sắc độ — lệch xem trước.
   const G = ',format=gbrp';
-  loc.push(`${vao}format=gbrp,setsar=1${cur}`);
+  // Đổi YUV⇄RGB theo BT.709 giới hạn (khớp Chromium giải mã khung xem). Để ffmpeg tự đổi thì theo THẺ của khung — nguồn
+  // không thẻ ⇒ 601, khung RGB mất thẻ ⇒ ra 601 (lệch ΔE00 TB 1,6, đo của agent MAU — shared/mau709.ts). Ghim bằng THẺ
+  // (setparams) thay vì `scale=in/out_color_matrix…:flags=accurate_rnd+full_chroma_int`: cùng ma trận (ra YUV: khớp từng
+  // điểm, MAE 0), vào RGB khác ≤ 0,33/255 TB 0,002 (cách nội suy sắc độ) — nhưng 1080p Cinematic 17,0 s ⇒ 8 s.
+  const THE709 = 'setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv';
+  const RGB = (f: string) => `${THE709},format=${f}`;
+  const YUV = `${THE709},format=yuv420p`;
+  const XAM_GBRP = 'mergeplanes=map0s=0:map0p=0:map1s=0:map1p=0:map2s=0:map2p=0:format=gbrp';
+  const loc: string[] = [];
+  let src = vao;
+  if (p.glow) {
+    const { Wq, Hq, nguong, sigma, mx } = p.glow;
+    const T = Math.round(nguong * 255);
+    loc.push(`${vao}format=yuv420p,split=2${n('m')}${n('y')}`,
+      `${n('y')}extractplanes=y,scale=${Wq}:${Hq}:flags=area,lut=c0='clip(((val-16)*${s3(255 / 219)}-${T})*${s3((255 / (255 - T)) * mx)},0,255)',`
+      + `gblur=sigma=${s3(sigma)}:steps=3,scale=${W}:${H}:flags=bilinear,${XAM_GBRP},setsar=1${G}${n('q')}`);
+    src = n('m');
+  }
+  let cur = n('l');
   if (lutTuyetDoi && p.lutManh > 0.001) {
     const lut = `lut3d=file='${thoatTepLoc(lutTuyetDoi)}':interp=tetrahedral`;
-    const o = n('l');
-    if (p.lutManh >= 0.999) loc.push(`${cur}${lut}${G}${o}`);
-    else loc.push(`${cur}split=2${n('l1')}${n('l2')}`, `${n('l2')}${lut}${G}${n('l3')}`, `${n('l1')}${n('l3')}blend=all_mode=normal:all_opacity=${s3(p.lutManh)}${G}${o}`);
-    cur = o;
-  }
+    if (p.lutManh >= 0.999) loc.push(`${src}${RGB('rgba')},${lut}${G},setsar=1${cur}`);
+    // blend normal: ra = TRÊN·o + DƯỚI·(1 − o) ⇒ bản LUT phải ở TRÊN (mix(gốc, lut, độ mạnh) như xem trước).
+    else loc.push(`${src}${RGB('rgba')},split=2${n('l1')}${n('l2')}`, `${n('l2')}${lut}${G},setsar=1${n('l3')}`, `${n('l1')}format=gbrp,setsar=1${n('l4')}`,
+      `${n('l3')}${n('l4')}blend=all_mode=normal:all_opacity=${s3(p.lutManh)}${G}${cur}`);
+  } else loc.push(`${src}${RGB('gbrp')},setsar=1${cur}`);
   if (p.ca) {
     const { Wr, Hr, ox, oy } = p.ca;
     loc.push(`${cur}split=2${n('c1')}${n('c2')}`,
@@ -184,25 +213,25 @@ export function locLook(l: Look, lutTuyetDoi: string | null, W: number, H: numbe
     cur = n('c');
   }
   if (p.glow) {
-    const { Wq, Hq, nguong, sigma, mau } = p.glow;
-    const T = Math.round(nguong * 255);
-    const nguongExpr = `'clip((val-${T})*${s3(255 / (255 - T))},0,255)'`;
-    loc.push(`${cur}split=2${n('g1')}${n('g2')}`,
-      `${n('g2')}scale=${Wq}:${Hq}:flags=area,lutrgb=r=${nguongExpr}:g=${nguongExpr}:b=${nguongExpr},gblur=sigma=${s3(sigma)}:steps=3,`
-      + `colorchannelmixer=rr=${s3(mau[0])}:gg=${s3(mau[1])}:bb=${s3(mau[2])},scale=${W}:${H}:flags=bilinear,setsar=1${G}${n('g3')}`,
-      `${n('g1')}${n('g3')}blend=all_mode=screen${G}${n('g')}`);
+    const o = p.glow.doMo; // [r, g, b]; gbrp: c0 = G, c1 = B, c2 = R
+    loc.push(`${cur}${n('q')}blend=all_mode=screen:c0_opacity=${s3(o[1])}:c1_opacity=${s3(o[2])}:c2_opacity=${s3(o[0])}${G}${n('g')}`);
     cur = n('g');
   }
-  if (p.vignette > 0) { loc.push(`${cur}vignette=angle=${s3(p.vignette)}${G}${n('v')}`); cur = n('v'); }
-  if (p.hat) {
-    const { S, Wg, Hg } = p.hat;
-    loc.push(`color=c=black:s=${Wg}x${Hg}:r=${fps},format=gray,lut=c0=128,noise=c0s=${S}:c0f=t${Wg !== W || Hg !== H ? `,scale=${W}:${H}:flags=bilinear` : ''},`
-      + `mergeplanes=map0s=0:map0p=0:map1s=0:map1p=0:map2s=0:map2p=0:format=gbrp,setsar=1${G}${n('h1')}`,
-      `${cur}${n('h1')}blend=all_mode=grainmerge:shortest=1${G}${n('h')}`);
-    cur = n('h');
+  if (p.vignette > 0) {
+    loc.push(`color=c=white:s=${W}x${H}:r=${fps}${G},vignette=angle=${s3(p.vignette)}:dither=0${G},trim=end_frame=1,loop=loop=-1:size=1:start=0,setsar=1${n('vm')}`,
+      `${cur}${n('vm')}blend=all_mode=multiply:shortest=1${G}${n('v')}`);
+    cur = n('v');
   }
   const bars = p.bars > 0 ? `,fillborders=top=${p.bars}:bottom=${p.bars}:mode=fixed:color=black` : '';
-  loc.push(`${cur}format=yuv420p${bars}${ra}`);
+  if (!p.hat) { loc.push(`${cur}${YUV}${bars}${ra}`); return loc; }
+  const { Sy, Wg, Hg } = p.hat;
+  const phong = Wg !== W || Hg !== H ? `,scale=${W}:${H}:flags=bilinear` : '';
+  const soKhung = Math.max(1, Math.round(fps));
+  const nho = W * H <= 1920 * 1088;
+  loc.push(`${cur}${YUV},setsar=1${n('y4')}`,
+    `color=c=black:s=${Wg}x${Hg}:r=${fps},format=yuv420p,lut=y=128:u=128:v=128,noise=c0s=${Sy}:c0f=t,trim=end_frame=${soKhung}`
+      + (nho ? `${phong},loop=loop=-1:size=${soKhung}:start=0` : `,loop=loop=-1:size=${soKhung}:start=0${phong}`) + `,setsar=1${n('h1')}`,
+    `${n('y4')}${n('h1')}blend=c0_mode=grainmerge:c1_mode=normal:c2_mode=normal:shortest=1,format=yuv420p${bars}${ra}`);
   return loc;
 }
 

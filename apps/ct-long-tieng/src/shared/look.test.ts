@@ -42,7 +42,7 @@ describe('look — tham số vật lý', () => {
     const a = thamSoLook(l, 1920, 1080);
     const b = thamSoLook(l, 960, 540);
     expect(b.glow!.sigma).toBeCloseTo(a.glow!.sigma / 2, 2);
-    expect(b.glow!.Wq).toBe(240);
+    expect(b.glow!.Wq).toBe(120);
     expect(a.hat!.Wg).toBe(Math.round(1920 / 2.2));
     expect(a.ca!.Wr).toBeGreaterThan(1920);
   });
@@ -52,10 +52,16 @@ describe('look — chuỗi lọc ffmpeg', () => {
   it('đủ các khâu, nhãn vào/ra đúng', () => {
     const loc = locLook({ ...lookTuPreset('cinematic')!, vienMau: 0.2 }, '/k/mau/look-cinematic-teal-cam.cube', 1920, 1080, 30, '[vk]', '[vc]');
     const s = loc.join(';');
-    expect(s.startsWith('[vk]format=gbrp')).toBe(true);
+    expect(s.startsWith('[vk]format=yuv420p,split=2')).toBe(true);
+    expect(s).toContain('setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,format=rgba,lut3d=');
+    expect(s).toMatch(/range=tv,format=yuv420p/);
     expect(s).toContain("lut3d=file='/k/mau/look-cinematic-teal-cam.cube'");
     for (const x of ['extractplanes=r', 'gblur=', 'blend=all_mode=screen', 'vignette=angle=', 'noise=c0s=', 'grainmerge', 'fillborders=top=138:bottom=138']) expect(s).toContain(x);
     expect(loc[loc.length - 1].endsWith('[vc]')).toBe(true);
+    // Độ mạnh LUT < 1: blend normal = TRÊN·o + DƯỚI·(1 − o) ⇒ nhánh LUT phải là đầu vào TRÊN.
+    const m = locLook({ ...lookTuPreset('cinematic')!, lutManh: 0.3 }, '/k/a.cube', 1920, 1080, 30, '[vk]', '[vc]').join(';');
+    expect(m).toMatch(/\[lkl3\]\[lkl4\]blend=all_mode=normal:all_opacity=0\.3/);
+    expect(m).toMatch(/\[lkl2\]lut3d=/);
   });
   it('nhiều đoạn ⇒ split/trim/concat, đoạn không look để nguyên', () => {
     const l = lookTuPreset('tech-toi')!;

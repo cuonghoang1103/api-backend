@@ -122,6 +122,7 @@ export const KENH = {
   doAmKenh: 'ctlt:do-am-kenh',
   chiMucAmKho: 'ctlt:chi-muc-am-kho',
   khungMau: 'ctlt:khung-mau',
+  nuongMau: 'ctlt:nuong-mau',
   tepJ7: 'ctlt:tep-j7',
   theoDoi: 'ctlt:theo-doi',
   bamLop: 'ctlt:bam-lop',
@@ -525,6 +526,8 @@ export interface CtltApi {
   bamMatNa(mucId: string, duAn: DuAn, thamSo: { clip: string; t: number; x: number; y: number; rong?: number; cao?: number }): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; dx: number; dy: number }> }>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */
   khungMau(mucId: string, duAn: DuAn, t: number, cheDo?: 'mau' | 'nguoi'): Promise<{ ok: boolean; loi?: string; url?: string }>;
+  /** Màu toàn bài nướng thành LUT 3D bằng chuỗi ffmpeg của bản xuất (shared/nuongMau.ts) — `du` RGBA Float32 N³, null = không có gì để nướng. */
+  nuongMau(mau: DuAn['mau']): Promise<{ ok: boolean; loi?: string; khoa?: string; n?: number; du?: Float32Array | null; ms?: number }>;
   /** J7 — dựng (nếu chưa có) tệp chạy ngược / khung đứng của clip ⇒ URL phát (xem `shared/tepJ7.ts`). */
   tepJ7(mucId: string, y: YeuCauJ7): Promise<{ ok: boolean; loi?: string; url?: string }>;
   /** Phụ đề tự động bằng Whisper trên máy cho video của mục (chạy nền; xong thì có tệp .srt cạnh video). */

@@ -6,6 +6,7 @@
  *   ×mx (lut) → Gauss ngang/dọc (gblur) → phóng song tuyến → screen với độ mờ từng kênh doMo] → tối viền (cos⁴ của
  *   `vignette`, bản xuất dùng mặt nạ tĩnh × multiply) → hạt (Gauss σ = 0,57·Sy·255/219 theo khung ở lưới Wg×Hg, phóng
  *   song tuyến; bản xuất cộng trên Y) → khung đen.
+ * Trước look: lớp màu J6 (xemMauLop.ts) rồi MÀU TOÀN BÀI (LUT nướng từ chuỗi `locMau` của bản xuất — xemMauDuAn.ts).
  * Hạt là ngẫu nhiên nên chỉ khớp THỐNG KÊ (độ lệch chuẩn, cỡ hạt), không khớp từng điểm.
  * Mọi bộ đệm giữ "hàng 0 = mép TRÊN ảnh"; chỉ lượt cuối lật ra canvas.
  */
@@ -14,6 +15,7 @@ import { NOISE_LECH_TREN_S, NOISE_SIGMA_TREN_S, thamSoLook } from '../../shared/
 import { urlKho } from '../cauNoi';
 import type { LopMau } from '../../shared/mauLop';
 import { MayMauLop } from './xemMauLop';
+import type { LutNuong } from './xemMauDuAn';
 
 const VS = `#version 300 es
 void main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
@@ -136,6 +138,8 @@ export class MayLook {
   do = { khung: 0, ms: 0 };
   /** Chỉnh màu nhiều lớp (J6) — chạy sau ghép, trước look. */
   mauLop: MayMauLop | null = null;
+  /** Màu toàn bài nướng sẵn (sau J6, trước look) — nạp lại khi khoá đổi. */
+  private duAn: { khoa: string; t: WebGLTexture; n: number } | null = null;
 
   constructor(public canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { premultipliedAlpha: false, preserveDrawingBuffer: true, antialias: false, alpha: false });
@@ -237,7 +241,7 @@ export class MayLook {
   }
 
   /** Vẽ một khung: `W×H` = cỡ khung xuất; `khung` = số thứ tự khung (hạt đổi theo khung). Trả false nếu LUT chưa sẵn. */
-  ve(look: Look, nguon: NguonVe, W: number, H: number, khung: number, khiLutXong: () => void, lopMau: LopMau[] = []): boolean {
+  ve(look: Look, nguon: NguonVe, W: number, H: number, khung: number, khiLutXong: () => void, lopMau: LopMau[] = [], mauDuAn: LutNuong | null = null): boolean {
     const t0 = performance.now();
     const gl = this.gl;
     if (this.canvas.width !== W) this.canvas.width = W;
@@ -266,8 +270,22 @@ export class MayLook {
       gl.uniform1i(this.u(pg, 'uCoNen'), nguon.nen ? 1 : 0);
       gl.uniform1i(this.u(pg, 'uCoVid'), coVid ? 1 : 0);
     });
-    const goc = lopMau.length ? (this.mauLop ??= new MayMauLop(gl)).ap(A.t, W, H, lopMau, khiLutXong) : A.t; // J6
+    let goc = lopMau.length ? (this.mauLop ??= new MayMauLop(gl)).ap(A.t, W, H, lopMau, khiLutXong) : A.t; // J6
     const pm = this.ct.mau;
+    const ld = mauDuAn ? this.lutDuAn(mauDuAn) : null;
+    if (ld) { // màu toàn bài: cùng chương trình LUT, độ mạnh 1, không quang sai
+      const D = this.bo('duAn', W, H);
+      const src = goc;
+      this.chay(pm, D, W, H, () => {
+        this.gan(pm, 'uSrc', 0, src);
+        this.gan(pm, 'uLut', 1, ld.t, gl.TEXTURE_3D);
+        gl.uniform1f(this.u(pm, 'uLutN'), ld.n);
+        gl.uniform1f(this.u(pm, 'uLutManh'), 1);
+        gl.uniform2f(this.u(pm, 'uWH'), W, H);
+        gl.uniform1i(this.u(pm, 'uCa'), 0);
+      });
+      goc = D.t;
+    }
     this.chay(pm, B, W, H, () => {
       this.gan(pm, 'uSrc', 0, goc);
       this.gan(pm, 'uLut', 1, lut?.t ?? this.tLutRong, gl.TEXTURE_3D);
@@ -320,8 +338,23 @@ export class MayLook {
     return !(look.lut && p.lutManh > 0 && !lut);
   }
 
+  /** Nạp (hoặc dùng lại) LUT màu toàn bài theo khoá. */
+  private lutDuAn(l: LutNuong): { t: WebGLTexture; n: number } {
+    if (this.duAn?.khoa === l.khoa) return this.duAn;
+    const gl = this.gl;
+    const t = this.duAn?.t ?? gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_3D, t);
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) gl.texParameteri(gl.TEXTURE_3D, w, gl.CLAMP_TO_EDGE);
+    gl.texImage3D(gl.TEXTURE_3D, 0, gl.RGBA16F, l.n, l.n, l.n, 0, gl.RGBA, gl.FLOAT, l.du);
+    this.duAn = { khoa: l.khoa, t, n: l.n };
+    return this.duAn;
+  }
+
   huy(): void {
     const gl = this.gl;
+    if (this.duAn) gl.deleteTexture(this.duAn.t);
     for (const x of Object.values(this.tex)) { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.fb); }
     for (const x of this.lut.values()) if (typeof x === 'object') gl.deleteTexture(x.t);
     this.mauLop?.huy();

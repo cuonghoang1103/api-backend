@@ -1,7 +1,7 @@
 /**
  * Lớp xem trước LOOK (K1) trên khung xem: canvas WebGL2 cỡ khung XUẤT (1080p…), vẽ lại video chính (+ nền mờ) qua đúng
- * các khâu của bản xuất (xemLook.ts). Nằm ngay trên thẻ <video> trong `.lop-hinh` ⇒ vẫn chịu CSS màu toàn bài / hiệu
- * ứng nhịp như video. Khung đen vẽ thêm một lần bằng hai dải trên cùng (đè cả video phủ B-roll, như bản xuất).
+ * các khâu của bản xuất (xemLook.ts). Nằm ngay trên thẻ <video> trong `.lop-hinh` ⇒ vẫn chịu CSS hiệu ứng nhịp như video.
+ * Cũng là đường vẽ MÀU TOÀN BÀI (LUT nướng, xemMauDuAn.ts) và lớp màu J6 — có một trong ba là canvas này bật. Khung đen vẽ thêm một lần bằng hai dải trên cùng (đè cả video phủ B-roll, như bản xuất).
  * Khi phát: vẽ theo từng khung video mới (requestVideoFrameCallback). Đo FPS: `window.__ctltLook`.
  */
 import { useEffect, useMemo, useRef } from 'react';
@@ -12,6 +12,7 @@ import { LOOK_KHONG, lookCoTacDung, thamSoLook, type Look } from '../../shared/l
 import { MayLook } from './xemLook';
 import { ChiaMauXem, lopMauTai } from './MauLopXem';
 import { useSoSanhMau } from './xemMauLop';
+import { useMauNuong } from './xemMauDuAn';
 
 /** Look hiệu lực ở giây dựng t: look riêng của clip, không thì look dự án. */
 export function lookTai(d: DuAn, t: number): Look | null {
@@ -29,10 +30,14 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
   const lopMau = lopMauTai(duAn, t);
   const ss = useSoSanhMau();
   const lookThat = lookTai(duAn, t);
-  const look = lookThat ?? (lopMau.length ? LOOK_KHONG : null);
+  // Màu toàn bài (duAn.mau): LUT nướng bằng chuỗi ffmpeg của bản xuất — vẽ sau J6, trước look (xemMauDuAn.ts).
+  const mauDuAn = useMauNuong(duAn.mau);
+  const look = lookThat ?? (lopMau.length || mauDuAn ? LOOK_KHONG : null);
   const lopRef = useRef(lopMau);
   lopRef.current = lopMau;
-  const khoaLook = look ? JSON.stringify([look, lopMau, lopMau.length ? ss : 0]) : '';
+  const mauRef = useRef(mauDuAn);
+  mauRef.current = mauDuAn;
+  const khoaLook = look ? JSON.stringify([look, lopMau, lopMau.length ? ss : 0, mauDuAn?.khoa ?? '']) : '';
   const { rong: W, cao: H } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, cw || 1920, ch || 1080);
   const lookRef = useRef(look);
   lookRef.current = look;
@@ -58,7 +63,7 @@ export function LookXem({ duAn, t, dangPhat, video, fw, fh, cw, ch }: {
       const k = W / Math.max(1, fw);
       const rect = v && v.videoWidth ? { x: v.offsetLeft * k, y: v.offsetTop * k, w: v.offsetWidth * k, h: v.offsetHeight * k } : null;
       const nen = (c.parentElement?.querySelector('canvas.nen-mo') as HTMLCanvasElement | null) ?? null;
-      m.ve(l, { video: v, rect, nen: nen && nen.width > 0 ? nen : null }, W, H, khung, veMot, lopRef.current);
+      m.ve(l, { video: v, rect, nen: nen && nen.width > 0 ? nen : null }, W, H, khung, veMot, lopRef.current, mauRef.current);
       Object.assign(window, { __ctltLook: m.do, __ctltMayLook: m }); // đo hiệu năng / thử xuất GPU qua CDP
     };
     const v = video.current;

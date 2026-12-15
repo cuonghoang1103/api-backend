@@ -2606,3 +2606,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** datPhuDe dùng `thayDoiCua` (nhận ghi phẳng); `congCu/lenhNoi.ts › gomKieuChu` gom thuộc tính kiểu vào `kieu` + đổi tên màu sang mã; doc_du_an trả đủ `phuDe`; MO_TA themChu có ví dụ — commit 37d5ef146.
 - **Ảnh hưởng:** người dùng nhờ Trợ lý đổi phụ đề / thêm chữ màu từ trước tới nay; AI tưởng app hỏng và hỏi lại.
 - **Bài học:** lệnh nhận đối tượng `thayDoi` phải chấp nhận cả dạng ghi phẳng (mô hình hay ghi vậy); tóm tắt dự án cho AI phải có đủ trường mà người dùng hay nhờ chỉnh tương đối ("to hơn", "nhỏ lại").
+
+### 15/12/2026 — CT Lồng Tiếng (J2): hộp "Vai" vỡ bố cục — chữ gợi ý bóp thành cột hẹp, hàng vai chồng lên nhau
+- **Triệu chứng:** chụp hộp Vai trong app dev: đoạn giải thích chiếm cột trái 88 px rồi xuống hàng từng chữ, các hàng "Nhạc / Hiệu ứng / Chữ" đè lên nhau, ô "Thu gọn" lệch sang cột khác.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/HopVai.tsx` đặt các hàng trực tiếp trong `.thuoc-tinh`, mà `.thuoc-tinh` (styles.css:247) là LƯỚI 2 cột `88px | 1fr` (nhãn | giá trị) — mỗi hàng bị xếp vào một ô.
+- **Cách sửa:** mọi con trực tiếp của `.thuoc-tinh` trong HopVai mang class `rong` (`grid-column: 1 / -1`, đúng cách HopMulticam làm) — commit sửa J2 hộp Vai.
+- **Ảnh hưởng:** chỉ bản dựng thử J2 (commit a52671681, chưa phát hành).
+- **Bài học:** dùng lại class bố cục sẵn có thì đọc CSS của nó trước (lưới hay flex); `tsc`/build xanh không bắt được lỗi bố cục — phải chụp ảnh thật.

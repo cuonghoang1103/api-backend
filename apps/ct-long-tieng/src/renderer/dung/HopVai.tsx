@@ -89,9 +89,9 @@ function HopVai({ mucId, duAn, chon, thucHien, baoToast, dong }: Props & { dong:
           <button className="nut trong nho vuong" aria-label="Đóng" onClick={dong}>{Icon.dong(14)}</button>
         </div>
         <div className="thuoc-tinh">
-          <span className="goi-y">Tắt một vai ⇒ mọi mục của vai đó ẩn (hình) hoặc câm (tiếng) ở cả xem trước lẫn bản xuất. Clip rãnh chính mang vai TIẾNG (mặc định Thoại): tắt chỉ câm, hình vẫn hiện.</span>
+          <span className="goi-y rong">Tắt một vai ⇒ mọi mục của vai đó ẩn (hình) hoặc câm (tiếng) ở cả xem trước lẫn bản xuất. Clip rãnh chính mang vai TIẾNG (mặc định Thoại): tắt chỉ câm, hình vẫn hiện.</span>
           {ds.map((v) => (
-            <div key={v.id} className="hang" style={{ gap: 8 }}>
+            <div key={v.id} className="hang rong" style={{ gap: 8 }}>
               <i style={{ width: 10, height: 10, borderRadius: 2, background: mauCuaVai(v), flex: 'none' }} />
               <span style={{ minWidth: 90 }}>{v.ten}</span>
               <span className="goi-y so" style={{ minWidth: 48 }}>{dem.get(v.id) ?? 0} mục</span>
@@ -103,7 +103,7 @@ function HopVai({ mucId, duAn, chon, thucHien, baoToast, dong }: Props & { dong:
               )}
             </div>
           ))}
-          <div className="hang">
+          <div className="hang rong">
             <input className="o-nhap" placeholder="Tên vai mới (vd: Phỏng vấn)" value={tenMoi} maxLength={40} onChange={(e) => datTenMoi(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && tenMoi.trim()) { const r = thucHien({ loai: 'datVai', them: { ten: tenMoi.trim() } }); if (!r.loi) datTenMoi(''); } }} />
             <button className="nut trong nho" disabled={!tenMoi.trim()} onClick={() => { const r = thucHien({ loai: 'datVai', them: { ten: tenMoi.trim(), mau: (duAn.vai?.rieng.length ?? 0) % MAU_VAI.length } }); if (!r.loi) datTenMoi(''); }}>{Icon.them(12)} Thêm vai</button>
@@ -111,7 +111,7 @@ function HopVai({ mucId, duAn, chon, thucHien, baoToast, dong }: Props & { dong:
         </div>
         {vaiChon && (
           <div className="thuoc-tinh">
-            <div className="hang">
+            <div className="hang rong">
               <span>Gán vai cho {vaiChon.ten}</span>
               <span className="gian" />
               <select value={vaiChon.vai} onChange={(e) => thucHien({ loai: 'ganVai', ids: [chon!], vai: e.target.value || null })}>
@@ -123,8 +123,8 @@ function HopVai({ mucId, duAn, chon, thucHien, baoToast, dong }: Props & { dong:
           </div>
         )}
         <div className="thuoc-tinh">
-          <span className="goi-y">Vai mặc định theo loại mục</span>
-          <div className="hang" style={{ flexWrap: 'wrap', gap: '6px 14px' }}>
+          <span className="goi-y rong">Vai mặc định theo loại mục</span>
+          <div className="hang rong" style={{ flexWrap: 'wrap', gap: '6px 14px' }}>
             {LOAI_MUC_VAI.map((loai) => (
               <label key={loai} className="hang">
                 {TEN_LOAI_MUC[loai]}
@@ -136,16 +136,16 @@ function HopVai({ mucId, duAn, chon, thucHien, baoToast, dong }: Props & { dong:
           </div>
         </div>
         <div className="thuoc-tinh">
-          <span className="goi-y">Xuất stems: mỗi vai có tiếng một tệp WAV 48 kHz (tiếng thô — không chuẩn hoá độ to, không hạ nhạc khi nói), thời lượng bằng bản dựng.</span>
-          <div className="hang" style={{ flexWrap: 'wrap', gap: '4px 12px' }}>
-            {coTieng.length === 0 && <span className="goi-y">Không vai nào đang có tiếng.</span>}
+          <span className="goi-y rong">Xuất stems: mỗi vai có tiếng một tệp WAV 48 kHz (tiếng thô — không chuẩn hoá độ to, không hạ nhạc khi nói), thời lượng bằng bản dựng.</span>
+          <div className="hang rong" style={{ flexWrap: 'wrap', gap: '4px 12px' }}>
+            {coTieng.length === 0 && <span className="goi-y rong">Không vai nào đang có tiếng.</span>}
             {coTieng.map((v) => (
               <label key={v} className="hang"><input type="checkbox" checked={stem.includes(v)} onChange={(e) => datChonStem(e.target.checked ? [...stem, v] : stem.filter((x) => x !== v))} />{ds.find((x) => x.id === v)?.ten ?? v}</label>
             ))}
           </div>
-          {loi && <div className="loi-thanh">{loi}</div>}
+          {loi && <div className="loi-thanh rong">{loi}</div>}
           {ketQua && (
-            <div className="goi-y">
+            <div className="goi-y rong">
               {ketQua.tep.map((x) => <div key={x.tep}>{x.ten}: {x.tep}</div>)}
             </div>
           )}

@@ -49,6 +49,8 @@ import { coKhoaBienHinh, noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
 import { dangKyFontKho } from './fontKho';
 import { DongThoiGian } from './DongThoiGian';
+import { MixerDock } from './DaiKenh';
+import { useUi04 } from '../ui04';
 import { HopXuat } from './HopXuat';
 import type { MaPreset } from '../../shared/presetXuat';
 import { HopTuDung } from './HopTuDung';
@@ -113,6 +115,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [kichChinh, datKichChinh] = useState<{ w: number; h: number } | null>(null);
   const [tour, datTour] = useState(() => !localStorage.getItem(KHOA_TOUR));
   const [caoTl, datCaoTl] = useState(() => Number(localStorage.getItem('td-cao-tl')) || 272);
+  const ui04 = useUi04();
   const video = useRef<HTMLVideoElement>(null);
   const viTriCho = useRef<{ t: number; phat: boolean } | null>(null);
   // Phiên của lần mở này (CHEO): đóng khi đổi dự án / rời trình dựng ⇒ việc dở của dự án này không áp vào đâu nữa.
@@ -687,10 +690,16 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
       <div className="keo-doi" onPointerDown={keoTl} role="separator" aria-orientation="horizontal" aria-label="Kéo đổi chiều cao timeline" />
 
-      <DongThoiGian
-        duAn={duAnTl ?? duAn} tong={tong} t={t} tua={tua} chon={chon} datChon={datChon} thucHien={thucHien}
-        io={io} cauVi={cauVi} cauGoc={cauGoc} tuLieuCua={tuLieuCua} tenNguon={tenNguon} tenAm={tenAm}
-      />
+      {(() => {
+        const tl = (
+          <DongThoiGian
+            duAn={duAnTl ?? duAn} tong={tong} t={t} tua={tua} chon={chon} datChon={datChon} thucHien={thucHien}
+            io={io} cauVi={cauVi} cauGoc={cauGoc} tuLieuCua={tuLieuCua} tenNguon={tenNguon} tenAm={tenAm}
+          />
+        );
+        // UI04: timeline + mixer dock cạnh nhau (dock thu gọn được, không đè lên timeline). Tắt ⇒ đúng như 0.3.1.
+        return ui04 ? <div className="ui04-tl-mixer">{tl}<MixerDock duAn={duAn} thucHien={thucHien} /></div> : tl;
+      })()}
 
       {tour && <Tour xong={() => datTour(false)} />}
       <HopSoatGoi mucId={mucId} tua={tua} baoToast={baoToast} />
@@ -892,6 +901,12 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
 
   return (
     <section className="xem-truoc" aria-label="Khung xem">
+      <div className="dau-xem ui04-chi">
+        <span className="ui04-nhan-vung">Khung xem</span>
+        <span className="phu so" data-goi-y="Khung ra của bản xuất">{duAn.xuat.khung === 'goc' ? 'Tỉ lệ gốc' : duAn.xuat.khung} · {duAn.xuat.chatLuong}</span>
+        <span className="gian" />
+        <span className="phu so" data-goi-y="Độ phân giải video nguồn đang xem">Nguồn {vw} × {vh}</span>
+      </div>
       <div className="san-khau" ref={sanKhau} onPointerDown={(e) => { if (e.target === e.currentTarget) datChon(null); }}>
         <div className="khung-ra" style={{ width: fw, height: fh }}>
           <div className="lop-hinh" style={{ position: 'absolute', inset: 0, overflow: 'hidden', ...hieuUng }}>

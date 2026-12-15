@@ -41,6 +41,8 @@ export interface DangNenTang {
   chienLuoc?: ChienLuoc;
   loi?: string;
   link?: string;
+  /** Ghi chú sau khi đăng (ảnh bìa chưa đặt được, TikTok vào hộp nháp…). */
+  ghiChu?: string;
   /** Mã video / bài trên nền tảng (YouTube videoId, FB video id, IG media id, TikTok publish_id). */
   maTuXa?: string;
   soLanThu: number;
@@ -145,6 +147,7 @@ export function chuanHoaHangDang(v: unknown): BaiDang[] {
         ...(typeof p.loi === 'string' ? { loi: p.loi.slice(0, 500) } : {}),
         ...(typeof p.link === 'string' && /^https:\/\//.test(p.link) ? { link: p.link.slice(0, 300) } : {}),
         ...(typeof p.maTuXa === 'string' ? { maTuXa: p.maTuXa.slice(0, 120) } : {}),
+        ...(typeof p.ghiChu === 'string' ? { ghiChu: p.ghiChu.slice(0, 400) } : {}),
         soLanThu: so(p.soLanThu) ?? 0,
         ...(so(p.thuLaiSau) !== null ? { thuLaiSau: so(p.thuLaiSau)! } : {}),
         capNhat: so(p.capNhat) ?? 0,
@@ -178,11 +181,11 @@ export const CHUYEN_HOP_LE: Record<TrangThaiDang, TrangThaiDang[]> = {
   loi: ['dang-dang', 'cho-duyet', 'da-duyet'],
 };
 
-export function chuyen(p: DangNenTang, den: TrangThaiDang, now: number, them: Partial<Pick<DangNenTang, 'loi' | 'link' | 'maTuXa' | 'chienLuoc' | 'thuLaiSau' | 'tienDo'>> = {}): DangNenTang {
+export function chuyen(p: DangNenTang, den: TrangThaiDang, now: number, them: Partial<Pick<DangNenTang, 'loi' | 'link' | 'maTuXa' | 'chienLuoc' | 'thuLaiSau' | 'tienDo' | 'ghiChu' | 'soLanThu'>> = {}): DangNenTang {
   if (!CHUYEN_HOP_LE[p.trangThai].includes(den)) throw new Error(`Không chuyển được "${TEN_TRANG_THAI[p.trangThai]}" ⇒ "${TEN_TRANG_THAI[den]}".`);
   const ra: DangNenTang = { ...p, trangThai: den, capNhat: now, ...them };
   if (den !== 'loi') { delete ra.loi; delete ra.thuLaiSau; }
-  if (den === 'loi') ra.soLanThu = p.soLanThu + 1;
+  if (den === 'loi' && them.soLanThu === undefined) ra.soLanThu = p.soLanThu + 1;
   if (den === 'cho-duyet') ra.duyet = null;
   if (den !== 'dang-dang') delete ra.tienDo;
   return ra;
@@ -389,6 +392,7 @@ export const GIO_VANG: Record<NenTang, { gio: string[]; ly: string }> = {
   facebook: { gio: ['11:30', '20:00'], ly: 'Giờ lướt nghỉ trưa và tối.' },
   instagram: { gio: ['11:30', '19:00', '21:30'], ly: 'Nghỉ trưa, tối và trước khi ngủ.' },
   tiktok: { gio: ['12:00', '19:30', '22:00'], ly: 'Nghỉ trưa, tối và khuya.' },
+  cuongthai: { gio: ['20:00'], ly: 'Trang cá nhân — đăng cùng giờ với bài chính.' },
 };
 
 // ── Giọng thương hiệu ──

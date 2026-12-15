@@ -28,6 +28,7 @@ import { LuoiGoc, MulticamXem } from './Multicam';
 import { NutMulticam } from './HopMulticam';
 import { NutQuay } from '../quay/moQuay';
 import { cssXemTruoc } from './xemHieuUng';
+import { LookXem } from './LookXem';
 import { noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
 import { dangKyFontKho } from './fontKho';
@@ -788,6 +789,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
             onSeeked={(e) => { if (!dangPhat) datT(e.currentTarget.currentTime); }}
             onEnded={khiHetTep}
           />
+          <LookXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} />
           {duAn.multicam && <MulticamXem duAn={duAn} srcCua={srcCua} t={t} dangPhat={dangPhat} />}
           {duAn.videoPhu.length > 0 && <VideoPhuXem ds={duAn.videoPhu} srcCua={srcCua} fw={fw} fh={fh} t={t} dangPhat={dangPhat} />}
           {duAn.mau.toiVien > 0 && <div className="xem-toi-vien" style={{ opacity: duAn.mau.toiVien }} />}

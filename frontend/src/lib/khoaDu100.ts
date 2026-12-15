@@ -12,6 +12,8 @@
  * 30/11/2026 gỡ 13 khoá từng xanh nhưng còn giọng cũ: introduction-to-databases, web-foundations, git,
  * data-structures-and-algorithms, object-oriented-programming, front-end-web-development-with-react, software-testing,
  * software-requirements, authentication, operating-systems, nodejs, server-side-development-nodejs-express-mongodb, typescript.
+ * 15/12/2026 soát lại: 45 khoá đỏ (đủ video giọng mới). GỠ web-development-project (thêm 13 bài nội dung chưa video). Chưa gắn:
+ * discrete-mathematics (31 bài chương 1–8 chưa video), multiplatform-mobile-app-development (10), programming-fundamentals (9.0a).
  */
 export type MauDone = 'xanh' | 'do';
 
@@ -27,16 +29,52 @@ export interface KhoaDu100 {
 export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   // ── 🟢 XONG 100% (giọng mới nhất) ──
   'postgresql': { mau: 'xanh', ngay: '30/11/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 80 module · quiz 17 chương · PE/FE/PT' },
-  // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề ──
-  'nextjs': { mau: 'do', ngay: '30/11/2026', ghiChu: '103/103 bài có video giọng mới' },
-  'socket-io': { mau: 'do', ngay: '30/11/2026', ghiChu: '56/56 bài có video giọng mới' },
-  'tailwind-css': { mau: 'do', ngay: '30/11/2026', ghiChu: '56/56 bài có video giọng mới' },
-  'object-storage': { mau: 'do', ngay: '30/11/2026', ghiChu: '30/30 bài có video giọng mới' },
-  'nwc204-computer-networking': { mau: 'do', ngay: '30/11/2026', ghiChu: 'NWC204 · 47/47 bài giảng có video giọng mới' },
-  'mathematics-for-engineering': { mau: 'do', ngay: '30/11/2026', ghiChu: 'MAE101 · 31/31 bài giảng có video giọng mới' },
-  'web-development-project': { mau: 'do', ngay: '30/11/2026', ghiChu: 'WDP301 · 13/13 bài giảng có video giọng mới' },
-  'csi106-introduction-to-computer-science': { mau: 'do', ngay: '01/12/2026', ghiChu: 'CSI106 · 31/31 bài giảng có video giọng mới' },
-  'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '01/12/2026', ghiChu: 'PRN212 · 18/18 bài giảng có video giọng mới' },
+  // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 15/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
+  'academic-skills-for-university-success': { mau: 'do', ngay: '15/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
+  'api-design': { mau: 'do', ngay: '15/12/2026', ghiChu: '77/77 bài giảng có video giọng mới' },
+  'authentication': { mau: 'do', ngay: '15/12/2026', ghiChu: '77/77 bài giảng có video giọng mới' },
+  'cloud-aws': { mau: 'do', ngay: '15/12/2026', ghiChu: '88/88 bài giảng có video giọng mới' },
+  'communication-and-in-group-working-skills': { mau: 'do', ngay: '15/12/2026', ghiChu: '31/31 bài giảng có video giọng mới' },
+  'computer-organization-and-architecture': { mau: 'do', ngay: '15/12/2026', ghiChu: '65/65 bài giảng có video giọng mới' },
+  'csi106-introduction-to-computer-science': { mau: 'do', ngay: '15/12/2026', ghiChu: '32/32 bài giảng có video giọng mới' },
+  'data-structures-and-algorithms': { mau: 'do', ngay: '15/12/2026', ghiChu: '110/110 bài giảng có video giọng mới' },
+  'debug-co-phuong-phap': { mau: 'do', ngay: '15/12/2026', ghiChu: '63/63 bài giảng có video giọng mới' },
+  'deploy-vps': { mau: 'do', ngay: '15/12/2026', ghiChu: '88/88 bài giảng có video giọng mới' },
+  'doc-code-cu-va-refactor': { mau: 'do', ngay: '15/12/2026', ghiChu: '49/49 bài giảng có video giọng mới' },
+  'docker': { mau: 'do', ngay: '15/12/2026', ghiChu: '98/98 bài giảng có video giọng mới' },
+  'dsa-interview': { mau: 'do', ngay: '15/12/2026', ghiChu: '54/54 bài giảng có video giọng mới' },
+  'front-end-web-development-with-react': { mau: 'do', ngay: '15/12/2026', ghiChu: '44/44 bài giảng có video giọng mới' },
+  'git': { mau: 'do', ngay: '15/12/2026', ghiChu: '102/102 bài giảng có video giọng mới' },
+  'github-actions': { mau: 'do', ngay: '15/12/2026', ghiChu: '89/89 bài giảng có video giọng mới' },
+  'internet-of-things': { mau: 'do', ngay: '15/12/2026', ghiChu: '37/37 bài giảng có video giọng mới' },
+  'interview-prep': { mau: 'do', ngay: '15/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
+  'introduction-to-databases': { mau: 'do', ngay: '15/12/2026', ghiChu: '91/91 bài giảng có video giọng mới' },
+  'java-web-application-development': { mau: 'do', ngay: '15/12/2026', ghiChu: '104/104 bài giảng có video giọng mới' },
+  'mathematics-for-engineering': { mau: 'do', ngay: '15/12/2026', ghiChu: '33/33 bài giảng có video giọng mới' },
+  'mongodb': { mau: 'do', ngay: '15/12/2026', ghiChu: '66/66 bài giảng có video giọng mới' },
+  'nestjs': { mau: 'do', ngay: '15/12/2026', ghiChu: '81/81 bài giảng có video giọng mới' },
+  'networking-for-developers': { mau: 'do', ngay: '15/12/2026', ghiChu: '80/80 bài giảng có video giọng mới' },
+  'nextjs': { mau: 'do', ngay: '15/12/2026', ghiChu: '103/103 bài giảng có video giọng mới' },
+  'nginx': { mau: 'do', ngay: '15/12/2026', ghiChu: '60/60 bài giảng có video giọng mới' },
+  'nodejs': { mau: 'do', ngay: '15/12/2026', ghiChu: '96/96 bài giảng có video giọng mới' },
+  'nwc204-computer-networking': { mau: 'do', ngay: '15/12/2026', ghiChu: '47/47 bài giảng có video giọng mới' },
+  'object-oriented-programming': { mau: 'do', ngay: '15/12/2026', ghiChu: '92/92 bài giảng có video giọng mới' },
+  'object-storage': { mau: 'do', ngay: '15/12/2026', ghiChu: '29/29 bài giảng có video giọng mới' },
+  'observability-monitoring': { mau: 'do', ngay: '15/12/2026', ghiChu: '59/59 bài giảng có video giọng mới' },
+  'operating-systems-for-developers': { mau: 'do', ngay: '15/12/2026', ghiChu: '100/100 bài giảng có video giọng mới' },
+  'prn212-basis-cross-platform-application-programming-with-net': { mau: 'do', ngay: '15/12/2026', ghiChu: '21/21 bài giảng có video giọng mới' },
+  'react': { mau: 'do', ngay: '15/12/2026', ghiChu: '78/78 bài giảng có video giọng mới' },
+  'redis': { mau: 'do', ngay: '15/12/2026', ghiChu: '65/65 bài giảng có video giọng mới' },
+  'server-side-development-nodejs-express-mongodb': { mau: 'do', ngay: '15/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
+  'socket-io': { mau: 'do', ngay: '15/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
+  'software-architecture-and-design': { mau: 'do', ngay: '15/12/2026', ghiChu: '96/96 bài giảng có video giọng mới' },
+  'software-development-project': { mau: 'do', ngay: '15/12/2026', ghiChu: '66/66 bài giảng có video giọng mới' },
+  'software-requirements': { mau: 'do', ngay: '15/12/2026', ghiChu: '132/132 bài giảng có video giọng mới' },
+  'spring-boot': { mau: 'do', ngay: '15/12/2026', ghiChu: '122/122 bài giảng có video giọng mới' },
+  'tailwind-css': { mau: 'do', ngay: '15/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
+  'testing': { mau: 'do', ngay: '15/12/2026', ghiChu: '68/68 bài giảng có video giọng mới' },
+  'typescript': { mau: 'do', ngay: '15/12/2026', ghiChu: '86/86 bài giảng có video giọng mới' },
+  'web-foundations': { mau: 'do', ngay: '15/12/2026', ghiChu: '92/92 bài giảng có video giọng mới' },
 });
 
 export function khoaDu100(slug: string | null | undefined): KhoaDu100 | null {

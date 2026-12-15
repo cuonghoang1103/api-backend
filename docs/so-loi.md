@@ -2916,3 +2916,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `xong(ok: boolean)`; danh sách người chờ `choXong` theo mục — ghi nhận MỌI lời gọi (kể cả gọi trùng), báo `true` khi ghi xong srt, `false` khi lỗi / bị dừng (CHEO). Người gọi cũ (`() => undefined`) không đổi. Commit L1 (feat hiểu video).
 - **Ảnh hưởng:** chỉ người ĐỢI `xong` (L1 mới; hàng đêm và IPC trước đây truyền hàm rỗng nên chưa lộ). Không đổi kết quả phụ đề.
 - **Bài học:** hàm nhận callback hoàn tất phải gọi nó ở MỌI nhánh kết thúc (thành công, lỗi, huỷ, gộp vào việc đang chạy) — "chỉ gọi khi thành công" là hẹn treo cho người gọi sau này.
+
+### 16/12/2026 — CT Lồng Tiếng (UI04-TROLY): nút "Dừng" của khung Trợ lý KHÔNG dừng được công thức chạy thẳng
+- **Triệu chứng:** bấm chip công thức chạy thẳng (vd "Bỏ ngập ngừng", "Cắt theo nhịp nhạc") rồi bấm "Dừng" ⇒ không có gì xảy ra, chuỗi chạy tới bước cuối; nút trông như hoạt động.
+- **Nguyên nhân:** `renderer/dung/TroLyAi.tsx` — nút Dừng luôn gọi `window.ctlt.troLyHuy(phien)` (chỉ giết `claude -p` / huỷ CuongMini); chuỗi công thức chạy trong renderer (`congCu/congThuc.ts › chayChuoi`) không có đường huỷ nào.
+- **Cách sửa:** `chayChuoi` kiểm cờ `dungChuoi()` trước mỗi bước (làm nốt bước đang chạy, bỏ bước sau, trả `daDung`); khung chat gọi đúng đường theo loại lượt (AI ⇒ troLyHuy, công thức ⇒ dungChuoi), Esc cũng dừng. Test `congCu/congThucDung.test.ts`. Nhánh `ui-04-troly`.
+- **Ảnh hưởng:** mọi công thức chạy thẳng từ 0.3.0; bước đã chạy vẫn là MỘT bước ⌘Z nên không mất dữ liệu, chỉ không dừng được.
+- **Bài học:** nút Dừng phải nối vào đường huỷ của ĐÚNG loại việc đang chạy; một lượt có hai đường chạy (AI / chạy thẳng) thì kiểm cả hai bằng test, không chỉ đường hay dùng.

@@ -52,16 +52,23 @@ export async function dsCoTinhTrang(n: NguCanhTroLy, coNao: boolean): Promise<Co
   return [...CONG_THUC_SAN, ...(await docCuaToi())].map((c) => ({ ...c, ...kiemCongThuc(c, nc) }));
 }
 
+/** Nút Dừng của khung chat (UI04-TROLY): chuỗi đang chạy làm nốt bước hiện tại rồi bỏ các bước sau. */
+let yeuCauDung = false;
+export const dungChuoi = (): void => { yeuCauDung = true; };
+
 /** Chạy chuỗi công cụ của công thức ngay trong renderer. Cả chuỗi chung MỘT khoá lượt ⇒ một bước ⌘Z. */
-export async function chayChuoi(ct: CongThuc, n: NguCanhTroLy): Promise<{ daLam: Array<{ nhan: string; ok: boolean; chu: string }>; soLoi: number }> {
+export async function chayChuoi(ct: CongThuc, n: NguCanhTroLy): Promise<{ daLam: Array<{ nhan: string; ok: boolean; chu: string }>; soLoi: number; daDung?: boolean }> {
+  yeuCauDung = false;
   const { xuLyCongCuTroLy, layLuotGop, datLuotGop } = await tl();
   const tuDat = !layLuotGop();
   const khoa = layLuotGop() ?? `${TIEN_TO_LUOT}ct-${ct.id}-${Date.now()}`;
   if (tuDat) datLuotGop(khoa);
   const daLam: Array<{ nhan: string; ok: boolean; chu: string }> = [];
+  let daDung = false;
   try {
     const ds = ct.buoc ?? [];
     for (const [i, b] of ds.entries()) {
+      if (yeuCauDung) { daDung = true; break; }
       // Bước sau dùng khoá lượt của bước trước (công cụ có thể tự đặt/xoá khoá riêng) ⇒ đặt lại trước mỗi bước.
       if (tuDat) datLuotGop(khoa);
       const r = await xuLyCongCuTroLy(b.cong, b.thamSo ?? {}, n);
@@ -71,8 +78,9 @@ export async function chayChuoi(ct: CongThuc, n: NguCanhTroLy): Promise<{ daLam:
     }
   } finally {
     if (tuDat && layLuotGop() === khoa) datLuotGop(null);
+    yeuCauDung = false;
   }
-  return { daLam, soLoi: daLam.filter((x) => !x.ok).length };
+  return { daLam, soLoi: daLam.filter((x) => !x.ok).length, ...(daDung ? { daDung } : {}) };
 }
 
 const danhSach: XuLyCongCu = async (o, n) => {
@@ -96,10 +104,11 @@ const chay: XuLyCongCu = async (o, n) => {
   if (!k.chay) return { loi: `Công thức "${ct.ten}" chưa chạy được: ${k.lyDo}` };
   const muon = o.cach === 'ai' ? 'ai' : o.cach === 'truc-tiep' ? 'truc-tiep' : null;
   if (k.cach === 'truc-tiep' && muon !== 'ai') {
-    const { daLam, soLoi } = await chayChuoi(ct, n);
+    const { daLam, soLoi, daDung } = await chayChuoi(ct, n);
+    const tong = ct.buoc?.length ?? daLam.length;
     return { ketQua: {
-      congThuc: ct.ten, cach: 'truc-tiep', daLam,
-      tomTat: `${ct.ten}: ${daLam.filter((x) => x.ok).length}/${daLam.length} bước xong${soLoi ? `, ${soLoi} lỗi` : ''} — cả công thức là MỘT bước ⌘Z.`,
+      congThuc: ct.ten, cach: 'truc-tiep', daLam, ...(daDung ? { daDung: true } : {}),
+      tomTat: `${ct.ten}: ${daLam.filter((x) => x.ok).length}/${daDung ? tong : daLam.length} bước xong${soLoi ? `, ${soLoi} lỗi` : ''}${daDung ? ', đã dừng theo yêu cầu' : ''} — cả công thức là MỘT bước ⌘Z.`,
     } };
   }
   if (muon === 'truc-tiep') return { loi: `Công thức "${ct.ten}" không chạy thẳng được (cần AI${ct.dieuKien?.canPhuDe ? ' hoặc phụ đề' : ''}) — gọi lại không kèm cach.` };

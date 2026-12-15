@@ -1,0 +1,148 @@
+/*
+ * UI04-TROLY — khung Trợ lý AI theo ngôn ngữ thiết kế 0.4 (phương án A: tối, bảng chia rõ, mật độ cao mà đọc được).
+ * MỌI rule nằm dưới `html.ui-04` ⇒ bỏ class là khung Trợ lý y như 0.3.1. Chỉ dùng token sẵn có của styles.css
+ * (+ --chu-mo nâng lên #8b8b94 như README 0.4 đã duyệt). Không màu mới.
+ */
+@keyframes ui04-tl-quay { to { transform: rotate(360deg); } }
+@keyframes ui04-tl-chay { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+
+html.ui-04 {
+  .tro-ly {
+    height: 100%;
+    min-height: 0;
+
+    /* Nhãn vùng + nút thu gọn */
+    .tieu-de-tro-ly {
+      flex: none; display: flex; align-items: center; gap: var(--k2);
+      height: var(--cao-dau-bang); padding: 0 var(--k3);
+      border-bottom: 1px solid var(--vien-nhat);
+      font-size: var(--co-13); color: var(--chu);
+      svg { color: var(--chu-phu); flex: none; }
+      b { font-weight: 600; }
+      .meta { font-size: var(--co-11); color: var(--chu-mo); }
+      .gian { flex: 1; }
+    }
+    .dau-tro-ly { padding: var(--k2) var(--k3) 6px; }
+
+    /* Dòng chat: cao hết phần còn lại, không giới hạn 52vh như 0.3.1 khi đã thu gọn */
+    .dong-chat { gap: var(--k2); padding: var(--k2) var(--k3) var(--k3); scroll-padding-bottom: var(--k3); }
+    &.gon .dong-chat { max-height: none; flex: 1 1 auto; min-height: 320px; }
+
+    /* Bong bóng: người dùng phải, nền --mat-3; trợ lý trái, nền --mat-2; rộng tối đa ~ 60 ký tự */
+    .tin { line-height: 1.55; max-width: 100%; }
+    .tin.nguoi, .tin.ai {
+      display: flex; flex-direction: column; gap: 2px;
+      max-width: min(88%, 60ch); padding: 7px 10px;
+      font-size: var(--co-12); color: var(--chu);
+    }
+    .tin.nguoi { align-self: flex-end; background: var(--mat-3); border-radius: var(--bo-3) var(--bo-3) 2px var(--bo-3); }
+    .tin.ai { align-self: flex-start; background: var(--mat-2); border-radius: var(--bo-3) var(--bo-3) var(--bo-3) 2px; border-left: 2px solid var(--nhan); }
+    .chan-tin { display: flex; align-items: center; justify-content: flex-end; gap: var(--k2); white-space: normal; }
+    .tin.ai .chan-tin { justify-content: flex-start; }
+    .gio-tin { font-size: var(--co-10); color: var(--chu-mo); font-variant-numeric: tabular-nums; }
+    .nut-chu {
+      border: 0; background: none; padding: 0; cursor: pointer;
+      font: inherit; font-size: var(--co-11); color: var(--chu-phu); text-decoration: underline; text-underline-offset: 2px;
+      &:hover { color: var(--chu); }
+    }
+
+    /* Bước công cụ: dòng gọn có dấu trạng thái, các bước liền nhau thành một danh sách có đường nối */
+    .tin.buoc, .tin.loi {
+      display: flex; align-items: flex-start; gap: var(--k2);
+      font-size: var(--co-11); color: var(--chu-phu); white-space: normal;
+      padding: 3px 0 3px 2px; margin-left: 2px;
+    }
+    .tin.buoc + .tin.buoc { margin-top: -6px; }
+    .tin.buoc.dang { color: var(--chu); }
+    .tin.buoc details { min-width: 0; }
+    .tin.buoc summary { list-style: none; }
+    .tin.buoc summary::-webkit-details-marker { display: none; }
+    .tin.buoc summary::after { content: ' · chi tiết'; color: var(--chu-mo); }
+    .tin.buoc details[open] summary::after { content: ' · ẩn'; }
+    .tin.loi { color: var(--do); }
+    .tin.tom-tat { font-size: var(--co-11); color: var(--chu-phu); white-space: normal; }
+
+    .dau-buoc {
+      flex: none; display: inline-grid; place-items: center; width: 16px; height: 16px; margin-top: 1px;
+      border-radius: 50%; border: 1px solid var(--vien);
+      &.xong { color: var(--viet); border-color: color-mix(in srgb, var(--viet) 55%, transparent); background: var(--viet-nen); }
+      &.loi { color: var(--do); border-color: color-mix(in srgb, var(--do) 55%, transparent); background: var(--do-nen); }
+      &.dung { color: var(--goc); border-color: color-mix(in srgb, var(--goc) 55%, transparent); background: var(--goc-nen); }
+      &.dang { border-color: var(--vien); }
+      .quay {
+        width: 10px; height: 10px; border-radius: 50%;
+        border: 1.5px solid var(--vien); border-top-color: var(--nhan);
+        animation: ui04-tl-quay 0.9s linear infinite;
+      }
+    }
+
+    /* Khối "Trợ lý đang làm" — dính đáy khung chat */
+    .khoi-dang-lam {
+      position: sticky; bottom: 0; z-index: 1;
+      display: flex; flex-direction: column; gap: 6px;
+      margin-top: var(--k1); padding: var(--k2) var(--k3);
+      background: var(--mat-2); border: 1px solid var(--vien); border-radius: var(--bo-3);
+      box-shadow: 0 -8px 16px var(--mat);
+      .hang-dau { display: flex; align-items: center; gap: var(--k2); font-size: var(--co-12); white-space: nowrap; }
+      .hang-dau b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+      .tien-do { font-size: var(--co-11); color: var(--chu-phu); font-variant-numeric: tabular-nums; }
+      .gian { flex: 1; }
+      .viec-dang { font-size: var(--co-12); color: var(--chu); padding-left: 24px; overflow-wrap: anywhere; }
+      .nut-dung { gap: 5px; svg { color: var(--do); } }
+      .nut-dung:hover:not(:disabled) { border-color: var(--do); }
+    }
+    .tl-thanh {
+      position: relative; height: 3px; border-radius: 2px; overflow: hidden; background: var(--nen-sau);
+      span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--nhan); transition: width 0.25s var(--ease-ra); }
+      &.chay span { width: 35%; animation: ui04-tl-chay 1.4s var(--ease-ra) infinite; }
+    }
+
+    /* Thẻ kết quả lượt */
+    .the-ket-qua {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: var(--k2) var(--k3); border: 1px solid var(--vien-nhat); border-radius: var(--bo-3);
+      background: var(--mat);
+      .hang-dau { display: flex; align-items: center; gap: var(--k2); font-size: var(--co-12); flex-wrap: wrap; }
+      .meta { font-size: var(--co-11); color: var(--chu-mo); font-variant-numeric: tabular-nums; }
+      .hang-nut { display: flex; gap: 6px; flex-wrap: wrap; }
+      .hang-nut .nut { gap: 5px; }
+      &.dung { border-color: color-mix(in srgb, var(--goc) 40%, var(--vien-nhat)); }
+      &.loi { border-color: color-mix(in srgb, var(--do) 40%, var(--vien-nhat)); }
+      &.da-hoan { opacity: 0.85; }
+    }
+
+    /* Trạng thái trống + chip */
+    .trong-ui04 {
+      display: flex; flex-direction: column; gap: var(--k3);
+      padding: var(--k4) 2px var(--k2);
+      .huong-dan { margin: 0; font-size: var(--co-12); color: var(--chu-phu); line-height: 1.5; }
+    }
+    .chip-goi-y {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      &.ngang { flex: none; flex-wrap: nowrap; overflow-x: auto; padding: 6px var(--k3) 0; scrollbar-width: none; }
+      &.ngang::-webkit-scrollbar { display: none; }
+    }
+    .chip-tl {
+      flex: none; height: var(--cao-nut-nho); padding: 0 10px;
+      border: 1px solid var(--vien); border-radius: 999px; background: var(--mat-2);
+      font: inherit; font-size: var(--co-11); color: var(--chu); cursor: pointer; white-space: nowrap;
+      transition: background var(--nhanh), border-color var(--nhanh);
+      &:hover { background: var(--mat-3); border-color: var(--chu-mo); }
+      &:focus-visible { outline: 1px solid var(--nhan); outline-offset: 1px; border-color: var(--nhan); }
+    }
+
+    /* Ô nhập */
+    .o-chat { flex: none; padding: var(--k2) var(--k3); }
+    .o-chat textarea { line-height: 1.45; min-height: 44px; }
+    .o-chat textarea:focus-visible { outline: 1px solid var(--nhan); outline-offset: 0; }
+    .phim-tro-ly { flex: none; padding: 0 var(--k3) 6px; font-size: var(--co-10); color: var(--chu-mo); background: var(--mat); }
+
+    .nut:focus-visible, .nut-chu:focus-visible { outline: 1px solid var(--nhan); outline-offset: 1px; }
+  }
+}
+
+/* --chu-mo 0.4 (README: 5,15:1 trên --mat) chỉ cho khung Trợ lý, chỉ giao diện tối. */
+html.ui-04:not([data-theme='sang']) .tro-ly { --chu-mo: #8b8b94; }
+@media (prefers-reduced-motion: reduce) {
+  html.ui-04 .tro-ly .dau-buoc .quay, html.ui-04 .tro-ly .tl-thanh.chay span { animation: none; }
+}

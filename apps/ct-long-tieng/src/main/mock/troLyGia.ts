@@ -6,13 +6,64 @@
  * Kịch bản: câu mới ⇒ gọi doc_du_an · có kết quả doc_du_an ⇒ nếu câu hỏi nhắc "chữ" thì thuc_hien_lenh themChu
  * "CuongMini" 0–3 s, không thì trả lời độ dài + số clip · có kết quả thuc_hien_lenh ⇒ báo đã thêm. Câu có "lỗi máy chủ"
  * ⇒ khung error. Tool khai báo phải mang tên ctlt (không có ⇒ 400 như máy chủ thật).
+ *
+ * Kịch bản NHIỀU BƯỚC (UI04-TROLY, chụp khối "đang làm" / Dừng / Hoàn tác): câu có "TikTok" hoặc "nhiều bước" ⇒ chuỗi
+ * doc_du_an → doc_phu_de → doc_kho {nhac} → thuc_hien_lenh themChu ×2 → tóm tắt; mỗi khung trả về sau ~1,8 s (đủ để
+ * thấy tiến độ và bấm Dừng — Dừng huỷ fetch như máy chủ thật). Chỉ công cụ đọc + themChu: không đụng tệp, không gọi mạng.
  */
 import type http from 'node:http';
 import { randomUUID } from 'node:crypto';
 
 type Tin = { role?: string; content?: unknown; tool_calls?: Array<{ id: string; function: { name: string } }>; tool_call_id?: string };
 
+/** Chuỗi bước của kịch bản nhiều bước (bước sau chạy khi bước trước đã có kết quả). */
+const CHUOI_NHIEU_BUOC: Array<{ ten: string; args: Record<string, unknown>; loi: string }> = [
+  { ten: 'doc_du_an', args: {}, loi: '[CuongMini giả] Mình xem dự án trước.' },
+  { ten: 'doc_phu_de', args: {}, loi: 'Đọc lời để chọn đoạn hay.' },
+  { ten: 'doc_kho', args: { loai: 'nhac' }, loi: 'Tìm nhạc nền hợp nhịp.' },
+  { ten: 'thuc_hien_lenh', args: { lenh: { loai: 'themChu', noiDung: 'TIKTOK 30S', batDau: 0, ketThuc: 3 } }, loi: 'Thêm hook chữ lớn 3 giây đầu.' },
+  { ten: 'thuc_hien_lenh', args: { lenh: { loai: 'themChu', noiDung: 'Theo dõi để xem tiếp', batDau: 4, ketThuc: 7 } }, loi: 'Thêm lời kêu gọi.' },
+];
+const TRE_NHIEU_BUOC_MS = Number(process.env.CTLT_MOCK_TRO_LY_TRE ?? 1800);
+
 export function xuLyTroLyGia(body: Record<string, unknown>, res: http.ServerResponse): void {
+  const tinX = (Array.isArray(body.messages) ? body.messages : []) as Tin[];
+  const cauX = String([...tinX].reverse().find((m) => m.role === 'user')?.content ?? '');
+  if (/tiktok|nhiều bước/i.test(cauX) && tinX.length && Array.isArray(body.tools) && body.tools.length) {
+    const h = setTimeout(() => xuLyNhieuBuoc(tinX, res), TRE_NHIEU_BUOC_MS);
+    res.on('close', () => clearTimeout(h)); // Dừng ⇒ app huỷ fetch ⇒ không gửi gì nữa
+    return;
+  }
+  xuLyMotBuoc(body, res);
+}
+
+function xuLyNhieuBuoc(tin: Tin[], res: http.ServerResponse): void {
+  if (res.destroyed || res.writableEnded) return;
+  res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' });
+  const gui = (e: unknown) => res.write(`data: ${JSON.stringify(e)}\n\n`);
+  const xong = (append: unknown[], stop: string) => {
+    gui({ type: 'done', append, stop, usage: { inputTokens: 0, outputTokens: 0, costUsd: 0 }, quota: { daDung: 0, tran: 1, phanTram: 0, hoiLucNao: null }, nguCanh: { kyTu: 0, tran: 1, phanTram: 0, soLuotDaBo: 0 } });
+    res.end();
+  };
+  gui({ type: 'start', model: 'CuongMini (máy chủ giả)', buoc: 0, tranBuoc: 60 });
+  // Số bước đã chạy = số kết quả công cụ kể từ câu người dùng cuối.
+  let iNguoi = -1;
+  tin.forEach((m, i) => { if (m.role === 'user') iNguoi = i; });
+  const daChay = tin.slice(iNguoi + 1).filter((m) => m.role === 'tool').length;
+  const b = CHUOI_NHIEU_BUOC[daChay];
+  if (!b) {
+    const chu = '[CuongMini giả] Xong bản TikTok nháp: thêm hook "TIKTOK 30S" ở 0–3 s và lời kêu gọi ở 4–7 s. Cả lượt là một bước ⌘Z.';
+    gui({ type: 'text', delta: chu });
+    xong([{ role: 'assistant', content: chu }], 'end');
+    return;
+  }
+  const id = `gia_${randomUUID().slice(0, 8)}`;
+  gui({ type: 'text', delta: b.loi });
+  gui({ type: 'tool_call', id, name: `mcp__ctlt__${b.ten}`, args: b.args });
+  xong([{ role: 'assistant', content: b.loi, tool_calls: [{ id, type: 'function', function: { name: `mcp__ctlt__${b.ten}`, arguments: JSON.stringify(b.args) } }] }], 'tool_calls');
+}
+
+function xuLyMotBuoc(body: Record<string, unknown>, res: http.ServerResponse): void {
   const tin = (Array.isArray(body.messages) ? body.messages : []) as Tin[];
   const tools = (Array.isArray(body.tools) ? body.tools : []) as Array<{ name?: string }>;
   if (!tin.length || !tools.length) {

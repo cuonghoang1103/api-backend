@@ -72,7 +72,7 @@ export type Lenh =
   | { loai: 'themAmPhu'; khoId: string; tep: string; ten?: string; kieu?: 'nhac' | 'sfx'; batDau: number; ketThuc?: number; thoiLuongTep: number; lufs?: number | null; lapLai?: boolean; amLuong?: number }
   | { loai: 'suaAmPhu'; id: string; thayDoi: Partial<Omit<AmPhu, 'id' | 'khoId' | 'tep'>> }
   | { loai: 'xoaAmPhu'; id: string }
-  | { loai: 'themVideoPhu'; nguon: string; a: number; b: number; batDau?: number; vua?: 'phu' | 'khung'; x?: number; y?: number; rong?: number; bo?: number; amLuong?: number; ten?: string; khoaMau?: { mau?: string; nguong?: number; mem?: number } | null; khoId?: string }
+  | { loai: 'themVideoPhu'; nguon: string; a: number; b: number; batDau?: number; vua?: 'phu' | 'khung'; x?: number; y?: number; rong?: number; bo?: number; amLuong?: number; ten?: string; khoaMau?: { mau?: string; nguong?: number; mem?: number } | null; khoId?: string; hinh?: 'tron'; vien?: { mau?: string; day?: number } | null }
   | { loai: 'suaVideoPhu'; id: string; thayDoi: Partial<Omit<VideoPhu, 'id'>> }
   | { loai: 'xoaVideoPhu'; id: string }
   | { loai: 'dongBoTieng'; nguon: string; muc: string | null; lech?: number; toc?: number }
@@ -127,8 +127,8 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   themAmPhu: 'Thêm nhạc nền (kieu nhac) hoặc hiệu ứng âm thanh (kieu sfx) từ kho CT Studio: khoId + tep (đường dẫn trong kho, lấy từ danh sách kho), thoiLuongTep, lufs (doLonLUFS của mục kho), batDau/ketThuc (giây dựng), lapLai, amLuong 0..2 (sau khi đã chuẩn hoá −16 LUFS; nhạc nền nên ~0,3 để không lấn giọng).',
   suaAmPhu: 'Sửa âm thanh phụ theo id: batDau, ketThuc, a (bắt đầu từ giây này của tệp), amLuong, lapLai, moVao/moRa (giây làm to dần/nhỏ dần).',
   xoaAmPhu: 'Xoá âm thanh phụ theo id.',
-  themVideoPhu: 'Chèn VIDEO PHỦ (B-roll / PiP / phông xanh) lên trên rãnh chính: khúc [a, b] (giây nguồn) của nguon (\'\' = video chính, hoặc mã mục thư viện) từ giây dựng batDau. vua phu (phủ kín khung — B-roll, mặc định) | khung (khung nhỏ giữ tỉ lệ — PiP; rong 0..1, x/y tâm 0..1, bo góc px). Tiếng mặc định tắt (amLuong 0..2) nên giọng rãnh chính vẫn nghe. khoaMau {mau #rrggbb, nguong 0..1, mem 0..1} = tách phông xanh. Video STOCK từ kho (thành phố, thiên nhiên…) thì dùng them_tu_kho {id hoặc tim, loai: "video-stock", batDau} — app tự nhập tệp + ghi nguồn.',
-  suaVideoPhu: 'Sửa video phủ theo id: a, b, batDau, vua, x, y, rong, bo, amLuong, khoaMau (null = bỏ), an, ten.',
+  themVideoPhu: 'Chèn VIDEO PHỦ (B-roll / PiP / phông xanh) lên trên rãnh chính: khúc [a, b] (giây nguồn) của nguon (\'\' = video chính, hoặc mã mục thư viện) từ giây dựng batDau. vua phu (phủ kín khung — B-roll, mặc định) | khung (khung nhỏ giữ tỉ lệ — PiP; rong 0..1, x/y tâm 0..1, bo góc px; hinh "tron" = khung TRÒN kiểu camera bản quay, vien {mau, day px} = viền). Tiếng mặc định tắt (amLuong 0..2) nên giọng rãnh chính vẫn nghe. khoaMau {mau #rrggbb, nguong 0..1, mem 0..1} = tách phông xanh. Video STOCK từ kho (thành phố, thiên nhiên…) thì dùng them_tu_kho {id hoặc tim, loai: "video-stock", batDau} — app tự nhập tệp + ghi nguồn.',
+  suaVideoPhu: 'Sửa video phủ theo id: a, b, batDau, vua, x, y, rong, bo, amLuong, khoaMau (null = bỏ), an, ten, hinh ("tron" | null = chữ nhật), vien ({mau, day} | null = bỏ viền).',
   xoaVideoPhu: 'Xoá video phủ theo id.',
   dongBoTieng: 'THAY TIẾNG camera bằng tiếng mic rời (sau khi đồng bộ theo sóng âm — công cụ dong_bo_nguon tính lech/toc): mọi clip của nguon (\'\' = video chính, hoặc mã mục) phát tiếng của mục muc (tệp tiếng/video thư viện) tại giây lech + toc·t (t = giây nguồn), tiếng camera tắt; cắt/xoá/đổi tốc độ clip sau đó vẫn khớp. muc null = trả lại tiếng camera.',
   themGocMay: 'Thêm GÓC MÁY thứ hai đã khớp giờ: với mỗi clip (tốc độ 1) của nguon trên rãnh chính, chèn video phủ của mục muc đúng giờ t_muc = lech + toc·t (lech/toc từ dong_bo_nguon); vua phu (đổi hẳn sang góc 2 — sau đó cắt/xoá bớt video phủ để chỉ hiện góc 2 ở đoạn muốn) | khung (PiP). Tiếng góc 2 tắt. thoiLuongMuc = độ dài video góc 2 (để không chèn phần nó chưa ghi).',
@@ -322,7 +322,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       const x = chuanHoaVideoPhu({
         id: `vp${n}`, ten: lenh.ten ?? '', nguon: lenh.nguon, a: lenh.a, b: lenh.b, batDau: so(lenh.batDau) ? lenh.batDau : 0,
         vua: lenh.vua ?? 'phu', x: lenh.x ?? (lenh.vua === 'khung' ? 0.75 : 0.5), y: lenh.y ?? (lenh.vua === 'khung' ? 0.25 : 0.5),
-        rong: lenh.rong ?? 0.4, bo: lenh.bo ?? (lenh.vua === 'khung' ? 24 : 0), amLuong: lenh.amLuong ?? 0, khoaMau: lenh.khoaMau ?? null, ...(typeof lenh.khoId === 'string' ? { khoId: lenh.khoId } : {}),
+        rong: lenh.rong ?? 0.4, bo: lenh.bo ?? (lenh.vua === 'khung' ? 24 : 0), amLuong: lenh.amLuong ?? 0, khoaMau: lenh.khoaMau ?? null, ...(typeof lenh.khoId === 'string' ? { khoId: lenh.khoId } : {}), hinh: lenh.hinh, vien: lenh.vien,
       }, d.videoPhu.length);
       if (!x) return { duAn: d, loi: 'Khúc video không hợp lệ (cần a < b).' };
       return { duAn: { ...d, videoPhu: [...d.videoPhu, x] }, idMoi: x.id };

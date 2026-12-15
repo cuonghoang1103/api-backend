@@ -186,6 +186,10 @@ export interface VideoPhu {
   khoaMau: KhoaMau | null;
   an: boolean;
   /** Mục kho nguồn (video stock B-roll) — để tự ghi nguồn / kiểm giấy phép khi xuất. */
+  /** Hình khung (chỉ với 'khung'): 'tron' = cắt vuông giữa rồi bo TRÒN (camera PiP của bản quay). Thiếu = chữ nhật (bo góc `bo`). */
+  hinh?: 'tron';
+  /** Viền của khung (chỉ với 'khung'): màu + độ dày px khi cạnh ngắn khung = 1080; nằm TRONG khung. */
+  vien?: { mau: string; day: number };
   khoId?: string;
 }
 
@@ -212,6 +216,12 @@ export function chuanHoaVideoPhu(v: unknown, i: number): VideoPhu | null {
     khoaMau: k ? { mau: mau(k.mau, '#00ff00'), nguong: so(k.nguong, 0.25, 0.01, 1), mem: so(k.mem, 0.1, 0, 1) } : null,
     an: bool(o.an, false),
     ...(typeof o.khoId === 'string' && o.khoId && o.khoId.length <= 300 ? { khoId: o.khoId } : {}),
+    ...(o.hinh === 'tron' && o.vua === 'khung' ? { hinh: 'tron' as const } : {}),
+    ...(() => {
+      const vn = (typeof o.vien === 'object' && o.vien ? o.vien : null) as Record<string, unknown> | null;
+      const day = vn ? so(vn.day, 0, 0, 60) : 0;
+      return vn && day > 0 && o.vua === 'khung' ? { vien: { mau: mau(vn.mau, '#ffffff'), day } } : {};
+    })(),
   };
 }
 

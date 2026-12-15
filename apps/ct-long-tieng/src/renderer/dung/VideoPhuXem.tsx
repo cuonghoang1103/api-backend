@@ -84,7 +84,12 @@ function MotVideo({ v, src, fw, fh, t, dangPhat }: { v: VideoPhu; src: string; f
   }, [v.khoaMau]);
   const kieu: React.CSSProperties = v.vua === 'phu'
     ? { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }
-    : { position: 'absolute', left: v.x * fw, top: v.y * fh, width: v.rong * fw, transform: 'translate(-50%, -50%)', borderRadius: (v.bo * Math.min(fw, fh)) / 1080 };
+    : {
+      position: 'absolute', left: v.x * fw, top: v.y * fh, width: v.rong * fw, transform: 'translate(-50%, -50%)', borderRadius: (v.bo * Math.min(fw, fh)) / 1080,
+      // Khung TRÒN (camera PiP của bản quay): vuông, cắt giữa, viền nằm trong khung — cùng hình với bản xuất (locKhungTron).
+      ...(v.hinh === 'tron' ? { height: v.rong * fw, objectFit: 'cover' as const, borderRadius: '50%' } : {}),
+      ...(v.vien ? { boxSizing: 'border-box' as const, border: `${(v.vien.day * Math.min(fw, fh)) / 1080}px solid ${v.vien.mau}` } : {}),
+    };
   return (
     <>
       <video ref={ref} data-vp={v.id} src={src} muted playsInline preload="auto" style={{ ...kieu, ...(v.khoaMau ? { opacity: 0 } : {}) }} />

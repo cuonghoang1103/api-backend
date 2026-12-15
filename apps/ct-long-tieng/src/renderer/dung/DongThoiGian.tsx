@@ -3,10 +3,15 @@
  * clip (dải ảnh thu nhỏ, kéo mép = đổi khúc dùng, kéo thân = đổi thứ tự), rãnh phụ đề, rãnh âm thanh có sóng âm.
  * Điểm kéo "hít" vào đầu phát, mốc, mép lớp, chỗ nối clip (giữ ⌥ để tắt). Mọi thay đổi là LỆNH — kéo liên tục chỉ
  * một bước hoàn tác. Dải ảnh + sóng âm chỉ vẽ phần đang nhìn thấy (video 30 phút phóng to vẫn nhẹ).
+ *
+ * HIỆU NĂNG (đợt H5 — dự án 200 clip + 100 lớp): mỗi nhóm rãnh là một khối JSX `useMemo` KHÔNG phụ thuộc đầu phát
+ * `t`, nên lúc phát / kéo đầu phát (60–120 lần/giây) React chỉ dời đúng một vạch. Rãnh lớp phủ được ẢO HOÁ theo
+ * chiều dọc (chỉ dựng hàng đang thấy) và mọi khối ngoài cửa sổ ngang (lượng tử 256 px) bị bỏ qua. Tay kéo đọc số
+ * liệu sống qua `S.current` — nhờ vậy JSX đã nhớ không bao giờ cầm closure cũ.
  */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { batDauClip, daiClip } from '../../shared/chuoi';
-import { nguonTai } from '../../shared/toc';
+import { buocToc, nguonTai } from '../../shared/toc';
 import { hetVideoPhu, type AmPhu, type CauTg, type Clip, type DuAn, type Lop, type VideoPhu } from '../../shared/duAn';
 import type { TuLieu } from '../../shared/ipc';
 import { Icon } from '../Hinh';
@@ -18,6 +23,37 @@ const CAO_RANH = 40;
 const CAO_VIDEO = 52;
 const BUOC_VACH = [0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 1200];
 const PPS_MAX = 240;
+/** Cao một rãnh lớp phủ (px): thường / gọn — khớp `.ranh` và `.dong-tg.gon .ranh-phu` trong CSS. */
+const CAO_PHU = 24;
+const CAO_PHU_GON = 15;
+/** Cửa sổ ngang dựng khối được lượng tử theo bước này ⇒ cuộn trong một bước không dựng lại gì. */
+const O_CUON = 256;
+/** Clip hẹp hơn mức này (px) không dựng chữ nhãn: 200 clip × dàn chữ có dấu ba chấm là phần đắt nhất mỗi nấc phóng. */
+const RONG_CO_NHAN = 36;
+
+/** Giây dựng (tính từ đầu clip) ⇒ giây nguồn, không cấp phát mỗi lần gọi (vòng vẽ sóng âm gọi theo từng px). */
+function taoNguonTai(c: Clip): (x: number) => number {
+  const bt = buocToc(c);
+  if (bt.length === 1) { const { a, v } = bt[0]; const b = c.b; return (x) => Math.min(b, a + Math.max(0, x) * v); }
+  return (x) => nguonTai(c, x);
+}
+/** N vạch dọc 1px trong MỘT phần tử (nền nhiều lớp) — xem ghi chú `.vach-gop` trong CSS. `ds` = toạ độ px nội dung. */
+function VachGop({ lop, ds, tu, den }: { lop: string; ds: number[]; tu: number; den: number }) {
+  const trong = ds.filter((v) => v >= tu && v <= den);
+  if (!trong.length) return null;
+  return (
+    <div
+      className={`vach-gop ${lop}`}
+      style={{
+        left: tu, width: den - tu + 1,
+        backgroundImage: trong.map(() => 'linear-gradient(var(--mau-vach), var(--mau-vach))').join(','),
+        backgroundPosition: trong.map((v) => `${Math.round(v - tu)}px 0`).join(','),
+      }}
+    />
+  );
+}
+/** Màu sóng âm theo class + giao diện (getComputedStyle ép tính lại style — không gọi mỗi lần vẽ). */
+const boMauSong = new Map<string, string>();
 
 const tenVach = (s: number, buoc: number) => {
   const m = Math.floor(s / 60);
@@ -51,21 +87,31 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const dau = useRef<HTMLDivElement>(null);
   const songCv = useRef<HTMLCanvasElement>(null);
   const [rongNhin, datRongNhin] = useState(800);
+  const [caoNhin, datCaoNhin] = useState(300);
   const [cuonX, datCuonX] = useState(0);
+  /** Hàng lớp phủ đầu tiên đang thấy (ảo hoá dọc) — chỉ đổi khi cuộn qua một hàng. */
+  const [hang0, datHang0] = useState(0);
+  /** Vị trí cuộn chờ áp sau khi đổi mức phóng (áp trong layout effect ⇒ một lần vẽ, không giật). */
+  const cuonCho = useRef<number | null>(null);
   const [zoom, datZoom] = useState(0);
   const [hit, datHit] = useState(true);
   // Lớp phủ gọn: null = tự động (gọn khi > 5 rãnh phủ), true/false = người dùng chọn — nhớ giữa các lần mở.
   const [gonTay, datGonTay] = useState<boolean | null>(() => { const v = localStorage.getItem('td-tl-gon'); return v === '1' ? true : v === '0' ? false : null; });
   const [keoClip, datKeoClip] = useState<{ id: string; x: number; viTri: number } | null>(null);
   const dai = Math.max(1, tong);
-  const chuoi = duAn.chuoi;
-  const dauClip = useMemo(() => batDauClip(chuoi), [chuoi]);
 
   useLayoutEffect(() => {
     const el = cuon.current;
     if (!el) return undefined;
-    const ro = new ResizeObserver(() => datRongNhin(el.clientWidth));
+    const do_ = () => {
+      datRongNhin(el.clientWidth);
+      datCaoNhin(el.clientHeight);
+      // Cột tên rãnh phải cao đúng bằng vùng nhìn của khung cuộn (trừ thanh cuộn ngang) thì nhóm ghim đáy mới thẳng hàng.
+      if (dau.current) dau.current.style.marginBottom = `${el.offsetHeight - el.clientHeight}px`;
+    };
+    const ro = new ResizeObserver(do_);
     ro.observe(el);
+    do_();
     return () => ro.disconnect();
   }, []);
 
@@ -73,49 +119,72 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const pps = ppsVua * Math.pow(Math.max(1, PPS_MAX / ppsVua), zoom);
   const rongTong = dai * pps + 24;
   const buoc = BUOC_VACH.find((b) => b * pps >= 72) ?? 1200;
-  const t0 = Math.max(0, cuonX / pps - buoc);
-  const t1 = (cuonX + rongNhin) / pps + buoc;
+  // Cửa sổ ngang (px nội dung) được dựng: vùng nhìn nới mỗi bên ≥ 1 bước, lượng tử theo O_CUON.
+  const winA = Math.max(0, Math.floor(cuonX / O_CUON) * O_CUON - O_CUON);
+  const winB = Math.floor(cuonX / O_CUON) * O_CUON + Math.ceil(rongNhin / O_CUON) * O_CUON + 2 * O_CUON;
+  const t0 = Math.max(0, winA / pps - buoc);
+  const t1 = winB / pps + buoc;
+  const chuoi0 = duAn.chuoi;
+  const dauClip0 = useMemo(() => batDauClip(chuoi0), [chuoi0]);
+  const moc = useMemo(() => [0, dai, ...dauClip0, ...duAn.danhDau.map((d) => d.t)], [dauClip0, duAn.danhDau, dai]);
+  // Số liệu SỐNG cho tay kéo: JSX đã nhớ (useMemo) giữ hàm cũ, nhưng hàm luôn đọc giá trị mới nhất ở đây.
+  const S = useRef({ t, pps, hit, moc, lop: duAn.lop, chuoi: chuoi0, dauClip: dauClip0, dai, tua, thucHien, datChon });
+  S.current = { t, pps, hit, moc, lop: duAn.lop, chuoi: chuoi0, dauClip: dauClip0, dai, tua, thucHien, datChon };
+  // Đổi mức phóng: áp vị trí cuộn mới TRƯỚC khi vẽ (trước đây chờ rAF ⇒ mỗi nấc phóng vẽ hai lần, lần đầu lệch chỗ).
+  useLayoutEffect(() => {
+    const el = cuon.current;
+    if (el && cuonCho.current !== null) { el.scrollLeft = cuonCho.current; cuonCho.current = null; }
+  }, [pps]);
 
   useEffect(() => {
+    // So với số đã nhớ (cuonX, rongNhin) chứ không đọc DOM: đọc scrollLeft/clientWidth ở mỗi nhịp đầu phát là ép trình
+    // duyệt tính lại bố cục 60–120 lần/giây.
     const el = cuon.current;
-    if (!el) return;
+    if (!el || cuonCho.current !== null) return;
     const x = t * pps;
-    if (x < el.scrollLeft || x > el.scrollLeft + el.clientWidth - 20) el.scrollLeft = Math.max(0, x - el.clientWidth * 0.15);
-  }, [t, pps]);
+    if (x < cuonX || x > cuonX + rongNhin - 20) el.scrollLeft = Math.max(0, x - rongNhin * 0.15);
+  }, [t, pps]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const chuoi = chuoi0;
+  const dauClip = dauClip0;
   const doiZoom = (z: number) => {
     const el = cuon.current;
     const zz = Math.max(0, Math.min(1, z));
+    if (zz === zoom) return;
     const ppsMoi = ppsVua * Math.pow(Math.max(1, PPS_MAX / ppsVua), zz);
     datZoom(zz);
-    if (el) requestAnimationFrame(() => { el.scrollLeft = Math.max(0, t * ppsMoi - (t * pps - el.scrollLeft)); });
+    if (el) {
+      // Giữ đầu phát đứng yên trên màn hình; đặt luôn `cuonX` để lượt vẽ đầu tiên đã đúng cửa sổ.
+      const moi = Math.round(Math.max(0, Math.min(dai * ppsMoi + 24 - el.clientWidth, t * ppsMoi - (t * pps - el.scrollLeft))));
+      cuonCho.current = moi;
+      datCuonX(moi);
+    }
   };
-
-  const moc = useMemo(() => [0, dai, ...dauClip, ...duAn.danhDau.map((d) => d.t)], [dauClip, duAn.danhDau, dai]);
 
   /** Hít `x` (giây dựng) vào mốc gần nhất trong 8 px. */
   const hitVao = (x: number, boQua: string | null, ev: PointerEvent) => {
-    if (!hit || ev.altKey) return x;
-    const nguong = 8 / pps;
+    const s = S.current;
+    if (!s.hit || ev.altKey) return x;
+    const nguong = 8 / s.pps;
     let tot = x;
     let kc = nguong;
     const xet = (m: number) => { const d = Math.abs(m - x); if (d < kc) { kc = d; tot = m; } };
-    xet(t);
-    for (const m of moc) xet(m);
-    for (const l of duAn.lop) if (l.id !== boQua) { xet(l.batDau); xet(l.ketThuc); }
+    xet(s.t);
+    for (const m of s.moc) xet(m);
+    for (const l of s.lop) if (l.id !== boQua) { xet(l.batDau); xet(l.ketThuc); }
     return tot;
   };
 
   const xTuChuot = (cx: number) => {
     const el = cuon.current!;
     const r = el.getBoundingClientRect();
-    return (cx - r.left + el.scrollLeft) / pps;
+    return (cx - r.left + el.scrollLeft) / S.current.pps;
   };
 
   const tuaTheoChuot = (e: React.PointerEvent) => {
-    const tg = (cx: number) => Math.max(0, Math.min(dai, xTuChuot(cx)));
-    tua(tg(e.clientX));
-    const di = (ev: PointerEvent) => tua(tg(ev.clientX));
+    const tg = (cx: number) => Math.max(0, Math.min(S.current.dai, xTuChuot(cx)));
+    S.current.tua(tg(e.clientX));
+    const di = (ev: PointerEvent) => S.current.tua(tg(ev.clientX));
     const tha = () => { window.removeEventListener('pointermove', di); window.removeEventListener('pointerup', tha); };
     window.addEventListener('pointermove', di);
     window.addEventListener('pointerup', tha);
@@ -124,6 +193,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const keoLop = (e: React.PointerEvent, l: Lop, kieu: 'giua' | 'trai' | 'phai') => {
     e.stopPropagation();
     e.preventDefault();
+    const { datChon, thucHien, pps } = S.current;
     datChon(l.id);
     const x0 = e.clientX;
     const { batDau: a0, ketThuc: b0 } = l;
@@ -157,6 +227,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const keoAm = (e: React.PointerEvent, m: AmPhu, kieu: 'giua' | 'trai' | 'phai') => {
     e.stopPropagation();
     e.preventDefault();
+    const { datChon, thucHien, pps } = S.current;
     datChon(m.id);
     const x0 = e.clientX;
     const khoa = `am-${m.id}-${kieu}`;
@@ -185,6 +256,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const keoVp = (e: React.PointerEvent, v: VideoPhu, kieu: 'giua' | 'trai' | 'phai') => {
     e.stopPropagation();
     e.preventDefault();
+    const { datChon, thucHien, pps } = S.current;
     datChon(v.id);
     const x0 = e.clientX;
     const khoa = `vp-${v.id}-${kieu}`;
@@ -208,6 +280,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
   const keoClipF = (e: React.PointerEvent, i: number, kieu: 'giua' | 'trai' | 'phai') => {
     e.stopPropagation();
     e.preventDefault();
+    const { datChon, thucHien, pps, chuoi, dauClip, dai, tua } = S.current;
     const c = chuoi[i];
     datChon(c.id);
     const x0 = e.clientX;
@@ -257,40 +330,43 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
     const g = cv.getContext('2d')!;
     g.clearRect(0, 0, W, H);
     if (duAn.amThanh.ranh === 'tat') return;
-    const mauSong = getComputedStyle(cv).color || '#5fdc9f';
+    const khoaMau = `${cv.className}|${document.documentElement.dataset.theme ?? ''}`;
+    let mauSong = boMauSong.get(khoaMau);
+    if (!mauSong) { mauSong = getComputedStyle(cv).color || '#5fdc9f'; boMauSong.set(khoaMau, mauSong); }
     g.fillStyle = mauSong;
     const giua = H / 2;
-    chuoi.forEach((c, i) => {
-      const s = songAmCua(tuLieuCua(c));
+    for (let i = 0; i < chuoi.length; i += 1) {
+      const c = chuoi[i];
       const x0 = dauClip[i] * pps - cuonX;
-      const x1 = x0 + daiClip(c) * pps;
-      if (x1 < 0 || x0 > rongNhin) return;
+      if (x0 > rongNhin) break;
+      const x1 = (i + 1 < chuoi.length ? dauClip[i + 1] : dai) * pps - cuonX;
+      if (x1 < 0) continue;
+      const s = songAmCua(tuLieuCua(c));
       if (!s || c.tat) {
         g.globalAlpha = 0.25;
         g.fillRect(Math.max(0, x0) * dpr, giua - dpr / 2, (Math.min(rongNhin, x1) - Math.max(0, x0)) * dpr, dpr);
         g.globalAlpha = 1;
-        return;
+        continue;
       }
       const hs = Math.min(1, duAn.amThanh.amLuong * c.amLuong);
+      const nt = taoNguonTai(c);
+      let tb = nt((Math.max(0, Math.floor(x0)) - x0) / pps);
       for (let px = Math.max(0, Math.floor(x0)); px < Math.min(rongNhin, x1); px += 1) {
-        const ta = nguonTai(c, (px - x0) / pps);
-        const tb = nguonTai(c, (px + 1 - x0) / pps);
+        const ta = tb;
+        tb = nt((px + 1 - x0) / pps);
         let dinh = 0;
         for (let k = Math.floor(ta * s.tocDo); k <= Math.floor(tb * s.tocDo) && k < s.du.length; k += 1) if (s.du[k] > dinh) dinh = s.du[k];
         const h = Math.max(dpr, (dinh / 255) * hs * (H - 4 * dpr));
         g.fillRect(px * dpr, giua - h / 2, Math.max(1, dpr * 0.8), h);
       }
-    });
-  }, [chuoi, dauClip, pps, cuonX, rongNhin, dpr, tuLieuCua, duAn.amThanh]);
+    }
+  }, [chuoi, dauClip, dai, pps, cuonX, rongNhin, dpr, tuLieuCua, duAn.amThanh]);
 
-  const lopTren = [...duAn.lop].reverse();
+  const lopTren = useMemo(() => [...duAn.lop].reverse(), [duAn.lop]);
   // Hai nhóm rãnh, như storyline của Final Cut: lớp phủ cuộn phía trên; video chính + phụ đề + tiếng + nhạc
   // là nhóm CHÍNH, ghim ở đáy khung cuộn (sticky) nên không bao giờ bị 9 lớp chữ đẩy khuất.
-  const ranhPhu: Array<{ k: string; ten: string; mau: string }> = [
-    ...lopTren.map((l) => ({ k: l.id, ten: TEN_LOP(l), mau: l.loai === 'chu' ? 'var(--clip-chu)' : l.loai === 'anh' ? 'var(--clip-anh)' : 'var(--clip-hinh)' })),
-    ...(duAn.videoPhu.length ? [{ k: 'r-vp', ten: 'Video phủ', mau: 'var(--clip-phu)' }] : []),
-  ];
-  const gon = gonTay ?? ranhPhu.length > 5;
+  const soRanhPhu = lopTren.length + (duAn.videoPhu.length ? 1 : 0);
+  const gon = gonTay ?? soRanhPhu > 5;
   const doiGon = () => { const v = !gon; datGonTay(v); localStorage.setItem('td-tl-gon', v ? '1' : '0'); };
   const ranhChinh: Array<{ k: string; ten: string; mau: string; cao?: number }> = [
     { k: 'video', ten: `Video · ${chuoi.length} clip`, mau: 'var(--clip-video)', cao: CAO_VIDEO },
@@ -301,14 +377,193 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
     ...(duAn.amPhu.some((m) => m.kieu === 'sfx') ? [{ k: 'r-sfx', ten: 'Hiệu ứng âm', mau: 'var(--clip-hinh)' }] : []),
   ];
   // Cột tên rãnh phải cao đúng bằng vùng nhìn của khung cuộn (trừ thanh cuộn ngang) thì nhóm ghim đáy mới thẳng hàng.
+  // Chỉ đo lại khi thanh cuộn có thể xuất hiện/biến mất — trước đây đo ở MỌI lần vẽ ⇒ ép tính bố cục 60–120 lần/giây.
+  const coCuonNgang = rongTong > rongNhin + 1;
   useLayoutEffect(() => {
     const c = cuon.current; const d = dau.current;
     if (c && d) d.style.marginBottom = `${c.offsetHeight - c.clientHeight}px`;
-  });
+  }, [coCuonNgang, gon, soRanhPhu, ranhChinh.length]);
   const x = (s: number) => s * pps;
   const ioA = io.vao !== null && io.ra !== null ? Math.min(io.vao, io.ra) : null;
   const ioB = io.vao !== null && io.ra !== null ? Math.max(io.vao, io.ra) : null;
   const clipChon = chuoi.find((c) => c.id === chon) ?? null;
+
+  // ── Ảo hoá dọc rãnh lớp phủ: chỉ dựng hàng [h0, h1) + hai khối đệm giữ nguyên chiều cao cuộn ──
+  const caoPhu = gon ? CAO_PHU_GON : CAO_PHU;
+  const nLop = lopTren.length;
+  const h0 = Math.max(0, Math.min(hang0, nLop) - 3);
+  const h1 = Math.min(nLop, Math.max(h0, hang0) + Math.ceil(caoNhin / caoPhu) + 3);
+  const trongCua = (a: number, b: number) => b * pps >= winA && a * pps <= winB;
+  // Lưu ý cho các useMemo dưới đây: tay kéo (keoLop, tuaTheoChuot…) đọc S.current nên KHÔNG cần nằm trong danh sách phụ thuộc.
+  const tenLopPhu = useMemo(() => (
+    <>
+      {h0 > 0 && <div style={{ height: h0 * caoPhu }} />}
+      {lopTren.slice(h0, h1).map((l) => (
+        <div key={l.id} className="ten-ranh phu" aria-selected={l.id === chon} onClick={() => S.current.datChon(l.id)} data-goi-y={TEN_LOP(l)}>
+          <i style={{ background: l.loai === 'chu' ? 'var(--clip-chu)' : l.loai === 'anh' ? 'var(--clip-anh)' : 'var(--clip-hinh)' }} /><span>{TEN_LOP(l)}</span>
+        </div>
+      ))}
+      {h1 < nLop && <div style={{ height: (nLop - h1) * caoPhu }} />}
+    </>
+  ), [lopTren, h0, h1, caoPhu, chon]);
+
+  const hangLop = useMemo(() => (
+    <>
+      {h0 > 0 && <div style={{ height: h0 * caoPhu }} />}
+      {lopTren.slice(h0, h1).map((l) => (
+        <div key={l.id} className="ranh ranh-phu" onPointerDown={(e) => { if (e.target === e.currentTarget) { S.current.datChon(null); tuaTheoChuot(e); } }}>
+          {trongCua(l.batDau, l.ketThuc) && (
+            <div
+              className={`khoi-tl ${l.loai}${l.an ? ' an' : ''}`}
+              aria-selected={l.id === chon}
+              style={{ left: x(l.batDau), width: Math.max(4, x(l.ketThuc - l.batDau)) }}
+              onPointerDown={(e) => keoLop(e, l, 'giua')}
+              data-goi-y={`${TEN_LOP(l)} · ${tgChinhXac(l.batDau)} – ${tgChinhXac(l.ketThuc)}`}
+            >
+              {l.loai === 'chu' && l.chuDong ? Icon.chu(11) : l.hoatHinh ? Icon.chuyenCanh(11) : null}{l.sauNguoi ? Icon.nguoi(11) : null}<span>{TEN_LOP(l)}</span>
+              {l.khoa?.map((kh) => <b key={kh.t} className="khoa-tl" style={{ left: x(kh.t) }} aria-hidden />)}
+              <i className="mep trai" onPointerDown={(e) => keoLop(e, l, 'trai')} />
+              <i className="mep phai" onPointerDown={(e) => keoLop(e, l, 'phai')} />
+            </div>
+          )}
+        </div>
+      ))}
+      {h1 < nLop && <div style={{ height: (nLop - h1) * caoPhu }} />}
+    </>
+  ), [lopTren, h0, h1, caoPhu, chon, pps, winA, winB]);
+
+  const hangVideoPhu = useMemo(() => (duAn.videoPhu.length > 0 ? (
+    <div className="ranh ranh-phu" onPointerDown={(e) => { if (e.target === e.currentTarget) { S.current.datChon(null); tuaTheoChuot(e); } }}>
+      {duAn.videoPhu.map((v) => (
+        <div
+          key={v.id}
+          className={`khoi-tl video-phu${v.an ? ' an' : ''}`}
+          aria-selected={v.id === chon}
+          style={{ left: x(v.batDau), width: Math.max(4, x(hetVideoPhu(v) - v.batDau)) }}
+          onPointerDown={(e) => keoVp(e, v, 'giua')}
+          data-goi-y={`${v.ten || 'Video phủ'} · ${tgChinhXac(v.batDau)} – ${tgChinhXac(hetVideoPhu(v))}${v.vua === 'khung' ? ' · khung nhỏ' : ''}${v.khoaMau ? ' · tách phông' : ''}`}
+        >
+          {Icon.anh(11)}<span>{v.ten || 'Video phủ'}</span>
+          <i className="mep trai" onPointerDown={(e) => keoVp(e, v, 'trai')} />
+          <i className="mep phai" onPointerDown={(e) => keoVp(e, v, 'phai')} />
+        </div>
+      ))}
+    </div>
+  ) : null), [duAn.videoPhu, chon, pps]);
+
+  const vachThuoc = useMemo(() => {
+    const ra: React.ReactNode[] = [];
+    for (let sg = Math.floor(t0 / buoc) * buoc; sg <= Math.min(dai, t1); sg += buoc) {
+      ra.push(<span key={`v${sg}`} className="vach lon" style={{ left: x(sg) }} />, <span key={`s${sg}`} className="so-tg" style={{ left: x(sg) }}>{tenVach(sg, buoc)}</span>);
+      const nho = buoc / 5;
+      if (nho * pps >= 8) for (let n = 1; n < 5; n += 1) ra.push(<span key={`n${sg}-${n}`} className="vach" style={{ left: x(sg + n * nho) }} />);
+    }
+    return ra;
+  }, [buoc, pps, winA, winB, dai]);
+
+  const mocThuoc = useMemo(() => duAn.danhDau.map((d) => (
+    <span
+      key={d.t}
+      className={`moc-dd ${d.loai}`}
+      style={{ left: x(d.t) }}
+      data-goi-y={`${d.ten || (d.loai === 'tay' ? 'Mốc' : d.loai === 'downbeat' ? 'Phách mạnh' : 'Nhịp')} ${tgChinhXac(d.t)} — nhấp đúp để xoá`}
+      onPointerDown={(e) => { e.stopPropagation(); S.current.tua(d.t); }}
+      onDoubleClick={(e) => { e.stopPropagation(); S.current.thucHien({ loai: 'xoaDanhDau', t: d.t, saiSo: 0.001 }); }}
+    />
+  )), [duAn.danhDau, pps]);
+  const vachMoc = useMemo(() => (['tay', 'beat', 'downbeat'] as const).map((loai) => (
+    <VachGop key={loai} lop={loai} ds={duAn.danhDau.filter((d) => d.loai === loai).map((d) => x(d.t))} tu={winA} den={winB} />
+  )), [duAn.danhDau, pps, winA, winB]);
+
+  // Clip trong cửa sổ ngang: [c0, c1). `dauClip` tăng dần ⇒ dò một lượt, dừng khi qua mép phải.
+  let c0 = 0;
+  while (c0 < chuoi.length - 1 && dauClip[c0 + 1] * pps < winA - 50) c0 += 1;
+  let c1 = c0;
+  while (c1 < chuoi.length && dauClip[c1] * pps <= winB + 50) c1 += 1;
+  const idDangKeo = keoClip?.id ?? null;
+  const khoiClip = useMemo(() => chuoi.slice(c0, c1).map((c, k0) => {
+    const i = c0 + k0;
+    const l = x(dauClip[i]);
+    const w = Math.max(6, x(daiClip(c)));
+    const tl = tuLieuCua(c);
+    const da = tl?.daiAnh;
+    // Dải ảnh: ô cao bằng rãnh, chỉ dựng ô trong cửa sổ ngang.
+    const o: React.ReactNode[] = [];
+    if (da) {
+      const caoO = CAO_VIDEO - 8;
+      const rongO = (da.rongO / da.caoO) * caoO;
+      const k0o = Math.max(0, Math.floor((winA - l) / rongO));
+      const k1o = Math.min(Math.ceil(w / rongO), Math.ceil((winB - l) / rongO) + 1);
+      const nt = taoNguonTai(c);
+      for (let k = k0o; k < k1o; k += 1) {
+        const tn = nt(((k + 0.5) * rongO) / pps);
+        const n = Math.min(da.soAnh - 1, Math.max(0, Math.floor(tn / da.buoc)));
+        o.push(
+          <span
+            key={k}
+            className="o-dai"
+            style={{
+              left: k * rongO, width: rongO, height: caoO,
+              backgroundImage: `url("${da.url}")`,
+              backgroundSize: `${da.cot * rongO}px ${da.hang * caoO}px`,
+              backgroundPosition: `${-(n % da.cot) * rongO}px ${-Math.floor(n / da.cot) * caoO}px`,
+            }}
+          />,
+        );
+      }
+    }
+    const nhan = c.nguon ? tenNguon(c.nguon) : 'Video chính';
+    return (
+      <div
+        key={c.id}
+        className={`khoi-clip${c.nguon ? ' khac' : ''}${idDangKeo === c.id ? ' dang-keo' : ''}`}
+        aria-selected={c.id === chon}
+        style={{ left: l, width: w }}
+        onPointerDown={(e) => keoClipF(e, i, 'giua')}
+        data-goi-y={`${nhan} · nguồn ${tgChinhXac(c.a)}–${tgChinhXac(c.b)} · kéo để đổi chỗ, kéo mép để cắt`}
+      >
+        <div className="dai-anh">{o}</div>
+        <span className="ten-clip">{w < RONG_CO_NHAN ? null : <>{c.chuyen ? <span className="the-clip">{Icon.chuyenCanh(10)}</span> : null}{(c.toc ?? 1) !== 1 || c.duongCong ? <span className="the-clip so">{c.duongCong ? 'cong ' : ''}{(c.toc ?? 1).toString().replace('.', ',')}×</span> : null}{nhan}{tl?.tienDoProxy != null ? ` · proxy ${tl.tienDoProxy}%` : ''}</>}</span>
+        <i className="mep trai" onPointerDown={(e) => keoClipF(e, i, 'trai')} />
+        <i className="mep phai" onPointerDown={(e) => keoClipF(e, i, 'phai')} />
+      </div>
+    );
+  }), [chuoi, dauClip, c0, c1, pps, winA, winB, chon, idDangKeo, tuLieuCua, tenNguon]);
+
+  const ranhAm = duAn.amThanh.ranh;
+  const khoiAm = useMemo(() => chuoi.slice(c0, c1).map((c, k0) => (
+    <div key={c.id} className={`khoi-am ${ranhAm === 'tat' || c.tat ? 'tat' : c.nguon ? 'viet' : ranhAm === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(dauClip[c0 + k0]), width: Math.max(4, x(daiClip(c))) }} />
+  )), [chuoi, dauClip, c0, c1, pps, ranhAm]);
+  const choNoi = useMemo(() => <VachGop lop="noi" ds={dauClip.slice(Math.max(1, c0), c1 + 1).map((sg) => x(sg))} tu={winA} den={winB} />, [dauClip, c0, c1, pps, winA, winB]);
+
+  const hangPhuDe = (ds: CauTg[], lop: 'viet' | 'goc') => (ds.length > 0 ? (
+    <div className="ranh" onPointerDown={tuaTheoChuot}>
+      {ds.filter((c) => c.ketThuc >= t0 && c.batDau <= t1).map((c) => (
+        <div key={`${c.batDau}-${c.ketThuc}`} className={`cau-tl ${lop}`} style={{ left: x(c.batDau), width: Math.max(2, x(c.ketThuc - c.batDau) - 1) }} data-goi-y={c.chu}>{c.chu}</div>
+      ))}
+    </div>
+  ) : null);
+  const hangPdVi = useMemo(() => hangPhuDe(cauVi, 'viet'), [cauVi, pps, winA, winB, buoc]);
+  const hangPdGoc = useMemo(() => hangPhuDe(cauGoc, 'goc'), [cauGoc, pps, winA, winB, buoc]);
+
+  const hangAmPhu = useMemo(() => (['nhac', 'sfx'] as const).filter((kieu) => duAn.amPhu.some((m) => m.kieu === kieu)).map((kieu) => (
+    <div key={kieu} className="ranh" onPointerDown={(e) => { if (e.target === e.currentTarget) { S.current.datChon(null); tuaTheoChuot(e); } }}>
+      {duAn.amPhu.filter((m) => m.kieu === kieu).map((m) => (
+        <div
+          key={m.id}
+          className={`khoi-tl am-phu ${kieu}`}
+          aria-selected={m.id === chon}
+          style={{ left: x(m.batDau), width: Math.max(4, x(m.ketThuc - m.batDau)) }}
+          onPointerDown={(e) => keoAm(e, m, 'giua')}
+          data-goi-y={`${m.ten} · ${tgChinhXac(m.batDau)} – ${tgChinhXac(m.ketThuc)}${m.lapLai ? ' · lặp' : ''}`}
+        >
+          {kieu === 'nhac' ? Icon.nhac(11) : Icon.loa(11)}<span>{m.ten}</span>
+          <i className="mep trai" onPointerDown={(e) => keoAm(e, m, 'trai')} />
+          <i className="mep phai" onPointerDown={(e) => keoAm(e, m, 'phai')} />
+        </div>
+      ))}
+    </div>
+  )), [duAn.amPhu, chon, pps]);
 
   return (
     <section className={`dong-tg${gon ? ' gon' : ''}`} aria-label="Dòng thời gian">
@@ -332,17 +587,16 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
 
       <div className="dau-ranh" ref={dau}>
         <div className="o-thuoc">
-          {ranhPhu.length > 0 && (
+          {soRanhPhu > 0 && (
             <button className="nut-gon" aria-pressed={gon} onClick={doiGon} data-goi-y={gon ? 'Mở rộng rãnh lớp phủ' : 'Thu gọn rãnh lớp phủ — nhóm video chính luôn ghim ở dưới'}>
-              <span className="so">{ranhPhu.length}</span> lớp phủ {gon ? Icon.xuong(10) : Icon.len(10)}
+              <span className="so">{soRanhPhu}</span> lớp phủ {gon ? Icon.xuong(10) : Icon.len(10)}
             </button>
           )}
         </div>
-        {ranhPhu.map((r) => (
-          <div key={r.k} className="ten-ranh phu" aria-selected={r.k === chon} onClick={() => { if (duAn.lop.some((l) => l.id === r.k)) datChon(r.k); }} data-goi-y={r.ten}>
-            <i style={{ background: r.mau }} /><span>{r.ten}</span>
-          </div>
-        ))}
+        {tenLopPhu}
+        {duAn.videoPhu.length > 0 && (
+          <div className="ten-ranh phu" data-goi-y="Video phủ"><i style={{ background: 'var(--clip-phu)' }} /><span>Video phủ</span></div>
+        )}
         <div className="nhom-chinh">
           {ranhChinh.map((r) => (
             <div key={r.k} className="ten-ranh" style={r.cao ? { height: r.cao } : undefined} data-goi-y={r.ten}>
@@ -356,170 +610,45 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
         className="cuon-tl"
         ref={cuon}
         data-pps={pps}
-        onScroll={(e) => { datCuonX(e.currentTarget.scrollLeft); if (dau.current) dau.current.scrollTop = e.currentTarget.scrollTop; }}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          datCuonX(el.scrollLeft);
+          datHang0(Math.floor(el.scrollTop / caoPhu));
+          if (dau.current) dau.current.scrollTop = el.scrollTop;
+        }}
         onWheel={(e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); doiZoom(zoom - e.deltaY * 0.002); } }}
       >
         <div className="noi-tl" style={{ width: rongTong }}>
           <div className="thuoc" onPointerDown={tuaTheoChuot}>
-            {(() => {
-              const ra = [];
-              for (let s = Math.floor(t0 / buoc) * buoc; s <= Math.min(dai, t1); s += buoc) {
-                ra.push(<span key={`v${s}`} className="vach lon" style={{ left: x(s) }} />, <span key={`s${s}`} className="so-tg" style={{ left: x(s) }}>{tenVach(s, buoc)}</span>);
-                const nho = buoc / 5;
-                if (nho * pps >= 8) for (let k = 1; k < 5; k += 1) ra.push(<span key={`n${s}-${k}`} className="vach" style={{ left: x(s + k * nho) }} />);
-              }
-              return ra;
-            })()}
-            {duAn.danhDau.map((d) => (
-              <span
-                key={d.t}
-                className={`moc-dd ${d.loai}`}
-                style={{ left: x(d.t) }}
-                data-goi-y={`${d.ten || (d.loai === 'tay' ? 'Mốc' : d.loai === 'downbeat' ? 'Phách mạnh' : 'Nhịp')} ${tgChinhXac(d.t)} — nhấp đúp để xoá`}
-                onPointerDown={(e) => { e.stopPropagation(); tua(d.t); }}
-                onDoubleClick={(e) => { e.stopPropagation(); thucHien({ loai: 'xoaDanhDau', t: d.t, saiSo: 0.001 }); }}
-              />
-            ))}
+            {vachThuoc}
+            {mocThuoc}
           </div>
 
           <div className="nhom-phu">
-          {lopTren.map((l) => (
-            <div key={l.id} className="ranh ranh-phu" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
-              <div
-                className={`khoi-tl ${l.loai}${l.an ? ' an' : ''}`}
-                aria-selected={l.id === chon}
-                style={{ left: x(l.batDau), width: Math.max(4, x(l.ketThuc - l.batDau)) }}
-                onPointerDown={(e) => keoLop(e, l, 'giua')}
-                data-goi-y={`${TEN_LOP(l)} · ${tgChinhXac(l.batDau)} – ${tgChinhXac(l.ketThuc)}`}
-              >
-                {l.loai === 'chu' && l.chuDong ? Icon.chu(11) : l.hoatHinh ? Icon.chuyenCanh(11) : null}{l.sauNguoi ? Icon.nguoi(11) : null}<span>{TEN_LOP(l)}</span>
-                {l.khoa?.map((k) => <b key={k.t} className="khoa-tl" style={{ left: x(k.t) }} aria-hidden />)}
-                <i className="mep trai" onPointerDown={(e) => keoLop(e, l, 'trai')} />
-                <i className="mep phai" onPointerDown={(e) => keoLop(e, l, 'phai')} />
-              </div>
-            </div>
-          ))}
-
-          {duAn.videoPhu.length > 0 && (
-            <div className="ranh ranh-phu" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
-              {duAn.videoPhu.map((v) => (
-                <div
-                  key={v.id}
-                  className={`khoi-tl video-phu${v.an ? ' an' : ''}`}
-                  aria-selected={v.id === chon}
-                  style={{ left: x(v.batDau), width: Math.max(4, x(hetVideoPhu(v) - v.batDau)) }}
-                  onPointerDown={(e) => keoVp(e, v, 'giua')}
-                  data-goi-y={`${v.ten || 'Video phủ'} · ${tgChinhXac(v.batDau)} – ${tgChinhXac(hetVideoPhu(v))}${v.vua === 'khung' ? ' · khung nhỏ' : ''}${v.khoaMau ? ' · tách phông' : ''}`}
-                >
-                  {Icon.anh(11)}<span>{v.ten || 'Video phủ'}</span>
-                  <i className="mep trai" onPointerDown={(e) => keoVp(e, v, 'trai')} />
-                  <i className="mep phai" onPointerDown={(e) => keoVp(e, v, 'phai')} />
-                </div>
-              ))}
-            </div>
-          )}
+            {hangLop}
+            {hangVideoPhu}
           </div>
           <div className="nhom-chinh">
-          <div className="ranh ranh-video" style={{ height: CAO_VIDEO }} onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
-            {chuoi.map((c, i) => {
-              const l = x(dauClip[i]);
-              const w = Math.max(6, x(daiClip(c)));
-              if (l + w < cuonX - 50 || l > cuonX + rongNhin + 50) return null;
-              const tl = tuLieuCua(c);
-              const da = tl?.daiAnh;
-              // Dải ảnh: ô cao bằng rãnh, chỉ dựng ô trong vùng nhìn.
-              const o: React.ReactNode[] = [];
-              if (da) {
-                const caoO = CAO_VIDEO - 8;
-                const rongO = (da.rongO / da.caoO) * caoO;
-                const k0 = Math.max(0, Math.floor((cuonX - l) / rongO));
-                const k1 = Math.min(Math.ceil(w / rongO), Math.ceil((cuonX + rongNhin - l) / rongO) + 1);
-                for (let k = k0; k < k1; k += 1) {
-                  const tn = nguonTai(c, ((k + 0.5) * rongO) / pps);
-                  const n = Math.min(da.soAnh - 1, Math.max(0, Math.floor(tn / da.buoc)));
-                  o.push(
-                    <span
-                      key={k}
-                      className="o-dai"
-                      style={{
-                        left: k * rongO, width: rongO, height: caoO,
-                        backgroundImage: `url("${da.url}")`,
-                        backgroundSize: `${da.cot * rongO}px ${da.hang * caoO}px`,
-                        backgroundPosition: `${-(n % da.cot) * rongO}px ${-Math.floor(n / da.cot) * caoO}px`,
-                      }}
-                    />,
-                  );
-                }
-              }
-              const nhan = c.nguon ? tenNguon(c.nguon) : 'Video chính';
-              return (
-                <div
-                  key={c.id}
-                  className={`khoi-clip${c.nguon ? ' khac' : ''}${keoClip?.id === c.id ? ' dang-keo' : ''}`}
-                  aria-selected={c.id === chon}
-                  style={{ left: l, width: w }}
-                  onPointerDown={(e) => keoClipF(e, i, 'giua')}
-                  data-goi-y={`${nhan} · nguồn ${tgChinhXac(c.a)}–${tgChinhXac(c.b)} · kéo để đổi chỗ, kéo mép để cắt`}
-                >
-                  <div className="dai-anh">{o}</div>
-                  <span className="ten-clip">{c.chuyen ? <span className="the-clip">{Icon.chuyenCanh(10)}</span> : null}{(c.toc ?? 1) !== 1 || c.duongCong ? <span className="the-clip so">{c.duongCong ? 'cong ' : ''}{(c.toc ?? 1).toString().replace('.', ',')}×</span> : null}{nhan}{tl?.tienDoProxy != null ? ` · proxy ${tl.tienDoProxy}%` : ''}</span>
-                  <i className="mep trai" onPointerDown={(e) => keoClipF(e, i, 'trai')} />
-                  <i className="mep phai" onPointerDown={(e) => keoClipF(e, i, 'phai')} />
-                </div>
-              );
-            })}
-            {keoClip && (
-              <div className="cho-tha" style={{ left: x(keoClip.viTri < chuoi.length ? dauClip[keoClip.viTri] : dai) }} />
-            )}
+            <div className="ranh ranh-video" style={{ height: CAO_VIDEO }} onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
+              {khoiClip}
+              {keoClip && (
+                <div className="cho-tha" style={{ left: x(keoClip.viTri < chuoi.length ? dauClip[keoClip.viTri] : dai) }} />
+              )}
+            </div>
+            {hangPdVi}
+            {hangPdGoc}
+            <div className="ranh ranh-am" style={{ height: CAO_RANH }} onPointerDown={tuaTheoChuot}>
+              {khoiAm}
+              <canvas className={`song-am ${duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} ref={songCv} style={{ left: cuonX, width: rongNhin, height: CAO_RANH }} />
+            </div>
+            {hangAmPhu}
           </div>
 
-          {cauVi.length > 0 && (
-            <div className="ranh" onPointerDown={tuaTheoChuot}>
-              {cauVi.filter((c) => c.ketThuc >= t0 && c.batDau <= t1).map((c, i) => (
-                <div key={i} className="cau-tl viet" style={{ left: x(c.batDau), width: Math.max(2, x(c.ketThuc - c.batDau) - 1) }} data-goi-y={c.chu}>{c.chu}</div>
-              ))}
-            </div>
-          )}
-          {cauGoc.length > 0 && (
-            <div className="ranh" onPointerDown={tuaTheoChuot}>
-              {cauGoc.filter((c) => c.ketThuc >= t0 && c.batDau <= t1).map((c, i) => (
-                <div key={i} className="cau-tl goc" style={{ left: x(c.batDau), width: Math.max(2, x(c.ketThuc - c.batDau) - 1) }} data-goi-y={c.chu}>{c.chu}</div>
-              ))}
-            </div>
-          )}
-
-          <div className="ranh ranh-am" style={{ height: CAO_RANH }} onPointerDown={tuaTheoChuot}>
-            {chuoi.map((c, i) => (
-              <div key={c.id} className={`khoi-am ${duAn.amThanh.ranh === 'tat' || c.tat ? 'tat' : c.nguon ? 'viet' : duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} style={{ left: x(dauClip[i]), width: Math.max(4, x(daiClip(c))) }} />
-            ))}
-            <canvas className={`song-am ${duAn.amThanh.ranh === 'viGoc' ? 'goc' : 'viet'}`} ref={songCv} style={{ left: cuonX, width: rongNhin, height: CAO_RANH }} />
-          </div>
-
-          {(['nhac', 'sfx'] as const).filter((k) => duAn.amPhu.some((m) => m.kieu === k)).map((k) => (
-            <div key={k} className="ranh" onPointerDown={(e) => { if (e.target === e.currentTarget) { datChon(null); tuaTheoChuot(e); } }}>
-              {duAn.amPhu.filter((m) => m.kieu === k).map((m) => (
-                <div
-                  key={m.id}
-                  className={`khoi-tl am-phu ${k}`}
-                  aria-selected={m.id === chon}
-                  style={{ left: x(m.batDau), width: Math.max(4, x(m.ketThuc - m.batDau)) }}
-                  onPointerDown={(e) => keoAm(e, m, 'giua')}
-                  data-goi-y={`${m.ten} · ${tgChinhXac(m.batDau)} – ${tgChinhXac(m.ketThuc)}${m.lapLai ? ' · lặp' : ''}`}
-                >
-                  {k === 'nhac' ? Icon.nhac(11) : Icon.loa(11)}<span>{m.ten}</span>
-                  <i className="mep trai" onPointerDown={(e) => keoAm(e, m, 'trai')} />
-                  <i className="mep phai" onPointerDown={(e) => keoAm(e, m, 'phai')} />
-                </div>
-              ))}
-            </div>
-          ))}
-          </div>
-
-          {dauClip.slice(1).map((s) => <div key={`n${s}`} className="cho-noi" style={{ left: x(s), top: CAO_THUOC }} />)}
+          {choNoi}
           {ioA !== null && ioB !== null && <div className="moc-io" style={{ left: x(ioA), width: Math.max(1, x(ioB - ioA)), top: CAO_THUOC }} />}
           {io.vao !== null && io.ra === null && <div className="moc-io" style={{ left: x(io.vao), width: 1, top: CAO_THUOC }} />}
-          {duAn.danhDau.map((d) => <div key={`l${d.t}`} className={`vach-dd ${d.loai}`} style={{ left: x(d.t) }} />)}
-          <div className="dau-phat" style={{ left: x(t) }} />
+          {vachMoc}
+          <div className="dau-phat" style={{ transform: `translateX(${x(t)}px)` }} />
         </div>
       </div>
     </section>

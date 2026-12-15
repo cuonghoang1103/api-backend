@@ -167,7 +167,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   // Tư liệu (proxy / sóng âm / dải ảnh) của từng nguồn; main báo khi tạo xong ⇒ hỏi lại.
   // Gồm cả nguồn của VIDEO PHỦ (B-roll 4K/HEVC cũng cần proxy để xem trước mượt — trước chỉ nguồn của rãnh chính).
   const dsNguonTuLieu = useMemo(() => [...new Set([...dsNguon, ...(duAn?.videoPhu ?? []).map((v) => v.nguon)])], [dsNguon, duAn?.videoPhu]);
-  const khoaTuLieu = dsNguonTuLieu.join('\u0000');
+  // Khoá phải PHÂN BIỆT "chưa có nguồn nào" với "một nguồn là video chính" (mã nguồn ''): [''].join() cũng ra '' nên
+  // effect nạp tư liệu không chạy lại sau khi dự án nạp xong ⇒ video 4K đã có sẵn proxy vẫn xem bằng tệp gốc, không dải ảnh.
+  const khoaTuLieu = `${dsNguonTuLieu.length}\u0000${dsNguonTuLieu.join('\u0000')}`;
   const napTuLieu = useCallback(() => {
     for (const n of dsNguonTuLieu) {
       const { muc, ban } = banCua(n);
@@ -637,7 +639,8 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
   // Người tách ở khung đang dừng (chỉ khi có lớp "sau người" đang hiện) — main chạy Vision trên khung đó.
   const [nguoi, datNguoi] = useState<{ t: number; img: HTMLImageElement } | null>(null);
   const coSauNguoi = duAn.lop.some((l) => l.sauNguoi && !l.an && l.batDau <= t && t < l.ketThuc);
-  const khoaChuoi = JSON.stringify([duAn.chuoi, duAn.xuat]);
+  // Nhớ theo tham chiếu: chuỗi 200 clip (kèm vệt reframe) mà stringify ở MỖI lần vẽ là hàng trăm KB chữ mỗi khung.
+  const khoaChuoi = useMemo(() => JSON.stringify([duAn.chuoi, duAn.xuat]), [duAn.chuoi, duAn.xuat]);
   useEffect(() => {
     if (!coSauNguoi || dangPhat) return undefined;
     const h = window.setTimeout(() => {

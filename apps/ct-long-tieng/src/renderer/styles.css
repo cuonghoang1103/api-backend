@@ -624,7 +624,8 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .song-am.goc { color: var(--goc); }
 
 /* Đầu phát: vạch 1px màu nhấn + đầu ngũ giác trên thước */
-.dau-phat { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--nhan); z-index: 6; pointer-events: none; }
+/* Đầu phát dời bằng transform trên lớp ghép riêng: đổi `left` 60–120 lần/giây bắt vẽ lại cả timeline (đo: ~35 % luồng chính lúc phát). */
+.dau-phat { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; margin-left: -0.5px; background: var(--nhan); z-index: 6; pointer-events: none; will-change: transform; }
 .dau-phat::before { content: ''; position: absolute; top: 0; left: -5px; width: 11px; height: 13px; background: var(--nhan); clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%); }
 .moc-io { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--nhan) 12%, transparent); border-left: 1px solid var(--nhan); border-right: 1px solid var(--nhan); pointer-events: none; z-index: 2; }
 
@@ -889,6 +890,14 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 .dau-ranh .o-thuoc { position: sticky; top: 0; z-index: 1; background: var(--mat); display: flex; align-items: center; padding: 0 4px; }
 .dau-ranh .ten-ranh span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cho-noi, .vach-dd, .moc-io { z-index: 3; }
+/* Vạch dọc GỘP (chỗ nối clip, mốc, nhịp): một phần tử vẽ N vạch bằng N nền 1px. Trước đây mỗi vạch là một phần tử
+ * z-index 3 nằm đè lên nhóm ghim + canvas sóng âm ⇒ trình duyệt tách mỗi vạch thành một lớp ghép (200 clip = 70+ lớp,
+ * Layerize ~2,5 ms mỗi khung lúc phát). */
+.vach-gop { position: absolute; top: 24px; bottom: 0; pointer-events: none; z-index: 3; background-repeat: no-repeat; background-size: 1px 100%; }
+.vach-gop.noi { --mau-vach: rgba(255, 255, 255, 0.1); }
+.vach-gop.tay { --mau-vach: color-mix(in srgb, var(--goc) 45%, transparent); }
+.vach-gop.beat { --mau-vach: color-mix(in srgb, var(--viet) 9%, transparent); }
+.vach-gop.downbeat { --mau-vach: color-mix(in srgb, var(--viet) 18%, transparent); }
 .nut-gon { display: inline-flex; align-items: center; gap: 4px; height: 18px; padding: 0 6px; border: 0; border-radius: var(--bo-1); background: transparent; color: var(--chu-mo); font: 500 var(--co-10) var(--font); cursor: pointer; }
 .nut-gon:hover { background: var(--mat-3); color: var(--chu); }
 .nut-gon:focus-visible { outline: 1px solid var(--nhan); outline-offset: -1px; }

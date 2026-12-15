@@ -9,6 +9,8 @@ import { PRESET_XUAT, type MaPreset } from '../shared/presetXuat';
 import { CongTac } from './dung/BangCongCu';
 import { Icon } from './Hinh';
 
+const NHAN_NGAN: Record<MaPreset, string> = { tiktok: 'TikTok', reels: 'Reels', shorts: 'Shorts', youtube: 'YouTube', vuong: 'Vuông' };
+
 export function BangHangDem({ baoToast }: { baoToast: (m: string) => void }) {
   const [t, datT] = useState<TrangThaiHangDemIpc | null>(null);
   const [dang, datDang] = useState(false);
@@ -51,7 +53,7 @@ export function BangHangDem({ baoToast }: { baoToast: (m: string) => void }) {
         </select>
         <div className="phan-doan">
           {(Object.keys(PRESET_XUAT) as MaPreset[]).map((k) => (
-            <button key={k} aria-pressed={c.preset.includes(k)} onClick={() => { const ds = c.preset.includes(k) ? c.preset.filter((x) => x !== k) : [...c.preset, k]; if (ds.length) void dat({ cauHinh: { preset: ds } }); }}>{PRESET_XUAT[k].ten.split(' ')[0]}</button>
+            <button key={k} aria-pressed={c.preset.includes(k)} data-goi-y={PRESET_XUAT[k].ten} onClick={() => { const ds = c.preset.includes(k) ? c.preset.filter((x) => x !== k) : [...c.preset, k]; if (ds.length) void dat({ cauHinh: { preset: ds } }); }}>{NHAN_NGAN[k]}</button>
           ))}
         </div>
       </div>

@@ -6,7 +6,7 @@ import { apDung } from './lenh';
 describe('brand kit', () => {
   it('bảng tên của mẫu (Bài giảng, góc dưới 0–6 s) ⇒ lower third brand hiện sau, không đè', () => {
     let d = duAnMoi(60);
-    d = apDung(d, { loai: 'themChu', noiDung: 'Cường Hoàng\nBài giảng', batDau: 0, ketThuc: 6, kieu: { co: 44, x: 0.2, y: 0.82 } }, { tong: 60 }).duAn;
+    d = apDung(d, { loai: 'themChu', noiDung: 'Cường Hoàng\nBài giảng', batDau: 0, ketThuc: 6, kieu: { co: 44, x: 0.2, y: 0.82 } }, 60).duAn;
     d = { ...d, xuat: { ...d.xuat, khung: '16:9' } };
     const r = lenhApBrand(d, BRAND_MAC_DINH, 60, {});
     const lt = r.duAn.lop.filter((l) => l.ten.startsWith(`${TIEN_TO_BRAND}Lower third`));

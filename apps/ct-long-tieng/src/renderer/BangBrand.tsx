@@ -10,6 +10,7 @@ import { KIEU_CHU_DONG, KIEU_PHU_DE, type KieuChuDongPD } from '../shared/phuDeD
 import { CongTac } from './dung/BangCongCu';
 import { Icon } from './Hinh';
 
+const GOC: Array<[BrandKit['logo']['viTri'], string]> = [['tren-phai', 'Trên phải'], ['tren-trai', 'Trên trái'], ['duoi-phai', 'Dưới phải'], ['duoi-trai', 'Dưới trái']];
 const MAU: Array<[keyof BrandKit['mau'], string]> = [['chinh', 'Chính'], ['phu', 'Phụ'], ['nhan', 'Nhấn'], ['chu', 'Chữ'], ['nen', 'Nền']];
 
 export function BangBrand({ baoToast }: { baoToast: (m: string) => void }) {
@@ -60,7 +61,7 @@ export function BangBrand({ baoToast }: { baoToast: (m: string) => void }) {
         <div className="mo-ta"><b>Bảng màu</b><small>Chính = màu nhấn của motion; Nền = tấm lót; Nhấn = từ đang nói ở phụ đề động.</small></div>
         <div className="hang" style={{ gap: 8 }}>
           {MAU.map(([k, t]) => (
-            <label key={k} className="hang" style={{ gap: 4 }} data-goi-y={t}>
+            <label key={k} className="hang" style={{ gap: 6 }} data-goi-y={t}>
               <input type="color" value={b.mau[k]} aria-label={`Màu ${t}`} onChange={(e) => void sua({ mau: { [k]: e.target.value } })} />
               <small>{t}</small>
             </label>
@@ -73,8 +74,11 @@ export function BangBrand({ baoToast }: { baoToast: (m: string) => void }) {
         {chu(b.font.noiDung, (v) => void sua({ font: { noiDung: v } }), 'Font nội dung', 160)}
       </div>
       <div className="dong">
-        <div className="mo-ta"><b>Logo</b><small>{b.logo.tep ? `Ảnh ${b.logo.tep}` : `Logo chữ "${b.logo.chu}"`} · góc {b.logo.viTri.replace('-', ' ')}</small></div>
+        <div className="mo-ta"><b>Logo</b><small>{b.logo.tep ? `Ảnh ${b.logo.tep}` : `Logo chữ "${b.logo.chu}"`}</small></div>
         {!b.logo.tep && chu(b.logo.chu, (v) => void sua({ logo: { chu: v } }), 'Logo chữ', 150)}
+        <select className="o-nhap" style={{ width: 110, height: 30 }} value={b.logo.viTri} aria-label="Góc logo" onChange={(e) => void sua({ logo: { viTri: e.target.value } })}>
+          {GOC.map(([k, t]) => <option key={k} value={k}>{t}</option>)}
+        </select>
         <button className="nut trong nho" onClick={() => void window.ctlt.brandChonLogo().then((r) => { if (r.brand) datB(r.brand); else if (r.loi) baoToast(r.loi); })}>Chọn ảnh…</button>
         {b.logo.tep && <button className="nut trong nho" onClick={() => void sua({ logo: { tep: null } })}>Dùng chữ</button>}
         <CongTac nhan="Bật logo" bat={b.logo.bat} doi={(v) => void sua({ logo: { bat: v } })} />

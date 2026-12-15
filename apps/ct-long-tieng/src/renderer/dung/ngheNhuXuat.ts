@@ -20,6 +20,8 @@ export interface TrangThaiNghe { bat: boolean; chay: boolean; giongDb: number; n
 const KHOA_BAT = 'ctlt-nghe-nhu-xuat';
 const KHOA_DO = 'ctlt-nghe-do-to';
 const CHU_KY = 0.01;
+/** Q của bộ thông cao WebAudio tính bằng dB: −3 dB = Butterworth (phẳng). Đặt 0,707 là thành +0,7 dB ⇒ gồ lên quanh tần số cắt (đo thật: giọng to thêm 0,6 dB). */
+const Q_PHANG = -3.01;
 
 let bat = (() => { try { return localStorage.getItem(KHOA_BAT) === '1'; } catch { return false; } })();
 const nghe = new Set<() => void>();
@@ -72,7 +74,7 @@ function dung(): DoThi {
   const ctx = new AudioContext({ latencyHint: 'interactive', sampleRate: 48000 });
   const g = () => ctx.createGain();
   const vao = { giong: g(), nhac: g(), sfx: g() };
-  const thongCao = ctx.createBiquadFilter(); thongCao.type = 'highpass'; thongCao.Q.value = 0.707;
+  const thongCao = ctx.createBiquadFilter(); thongCao.type = 'highpass'; thongCao.Q.value = Q_PHANG;
   const eq1 = ctx.createBiquadFilter(); eq1.type = 'peaking'; eq1.frequency.value = 250; eq1.Q.value = 1;
   const eq2 = ctx.createBiquadFilter(); eq2.type = 'peaking'; eq2.frequency.value = 3200; eq2.Q.value = 1.2;
   // Làm rõ giọng (gần đúng): acompressor threshold=-20dB ratio=3 makeup=2 (+6 dB) — trừ phần nút WebAudio tự bù.
@@ -82,7 +84,7 @@ function dung(): DoThi {
   const doGiong = ctx.createAnalyser(); doGiong.fftSize = 512;
   // Lọc K (BS.1770): kệ cao +4 dB quanh 1,7 kHz rồi thông cao 38 Hz; đo riêng hai kênh.
   const k1 = ctx.createBiquadFilter(); k1.type = 'highshelf'; k1.frequency.value = 1681; k1.gain.value = 4;
-  const k2 = ctx.createBiquadFilter(); k2.type = 'highpass'; k2.frequency.value = 38; k2.Q.value = 0.5;
+  const k2 = ctx.createBiquadFilter(); k2.type = 'highpass'; k2.frequency.value = 38; k2.Q.value = -6;
   const tach = ctx.createChannelSplitter(2);
   const doL = ctx.createAnalyser(); doL.fftSize = 4096;
   const doR = ctx.createAnalyser(); doR.fftSize = 4096;
@@ -251,4 +253,5 @@ function thu(giay: number, diem: 'tat' | 'nhac' = 'tat', camLoa = false): Promis
     window.setTimeout(() => mr.stop(), giay * 1000);
   });
 }
-(window as unknown as Record<string, unknown>).__ctltNghe = { trangThai: trangThaiNghe, bat: datNgheBat, thu, soThe: () => the.size, the: () => [...the.keys()] };
+// Test chạy ở node (không có window) cũng nạp module này qua amXemTruoc / TrinhDung.
+if (typeof window !== 'undefined') (window as unknown as Record<string, unknown>).__ctltNghe = { trangThai: trangThaiNghe, bat: datNgheBat, thu, soThe: () => the.size, the: () => [...the.keys()] };

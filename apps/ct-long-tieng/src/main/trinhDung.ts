@@ -652,6 +652,9 @@ export async function doAmDuAn(goc: string, mucId: string, v: unknown, buoc: unk
     const r = await chayFfmpeg(args, 30 * 60_000);
     if (r.ma !== 0) return { ok: false, loi: `ffmpeg lỗi khi dựng tiếng để đo: ${r.loi.trim().split('\n').slice(-2).join(' | ')}` };
     const kq = await doCacKenh(tach, d.amThanh.chuanHoa ? d.amThanh.mixer?.master.lufs ?? -14 : null, typeof buoc === 'number' && buoc > 0 ? Math.max(0.1, Math.min(10, buoc)) : 0);
+    // Đo đối chiếu bằng máy: CTLT_GIU_DO_AM=<thư mục> ⇒ giữ lại WAV từng kênh (bình thường xoá cùng thư mục tạm).
+    const giu = process.env.CTLT_GIU_DO_AM;
+    if (giu) for (const k of Object.keys(tach) as TenKenhDo[]) await fsp.copyFile(tach[k], path.join(giu, `kenh-${k}.wav`)).catch(() => undefined);
     return { ok: true, do: kq, banXuat: await docDoAm(thuMuc), tong: Math.round(cb.tong * 100) / 100 };
   } finally {
     await fsp.rm(tam, { recursive: true, force: true }).catch(() => undefined);

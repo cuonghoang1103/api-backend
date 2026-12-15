@@ -23,17 +23,18 @@ const TEN_BANG = ['Thấp', 'Trung thấp', 'Trung cao', 'Cao'];
 function ThanhDo({ id, so }: { id: KenhDo; so: SoDongHo }) {
   const pt = (d: number) => `${Math.max(0, Math.min(100, ((d + 48) / 48) * 100))}%`;
   const nong = so.dinhGiuDb > -1;
+  // Bảng công cụ hẹp ⇒ tên + số một dòng, thanh đỉnh một dòng riêng chiếm hết bề ngang.
   return (
-    <>
-      <label>{TEN_NGAN[id]}</label>
-      <div className="hang" data-mixer-do={id}>
-        <span style={{ position: 'relative', flex: 1, height: 6, borderRadius: 2, background: 'var(--nen-sau)', border: '1px solid var(--vien-nhat)', overflow: 'hidden' }}>
-          <i style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: pt(so.dinhDb), background: so.dinhDb > -3 ? 'var(--goc)' : 'var(--viet)' }} />
-          {Number.isFinite(so.dinhGiuDb) && <i style={{ position: 'absolute', top: 0, bottom: 0, left: pt(so.dinhGiuDb), width: 1, background: nong ? 'var(--goc)' : 'var(--chu)' }} />}
-        </span>
-        <output style={{ minWidth: 118 }} data-goi-y="Đỉnh giữ (dBFS) · LUFS tức thời 400 ms (M) · ngắn hạn 3 s (S)">{s1(so.dinhGiuDb)} · M {s1(so.mLufs)} · S {s1(so.sLufs)}</output>
+    <div className="rong" data-mixer-do={id} data-goi-y="Đỉnh giữ (dBFS) · LUFS tức thời 400 ms (M) · ngắn hạn 3 s (S)">
+      <div className="hang" style={{ justifyContent: 'space-between' }}>
+        <span className="nhan" style={{ color: 'var(--chu-phu)', fontSize: 'var(--co-11)' }}>{TEN_NGAN[id]}</span>
+        <output style={{ minWidth: 0, whiteSpace: 'nowrap' }}>{s1(so.dinhGiuDb)} · M {s1(so.mLufs)} · S {s1(so.sLufs)}</output>
       </div>
-    </>
+      <span style={{ position: 'relative', display: 'block', height: 5, marginTop: 2, borderRadius: 2, background: 'var(--nen-sau)', border: '1px solid var(--vien-nhat)', overflow: 'hidden' }}>
+        <i style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: pt(so.dinhDb), background: so.dinhDb > -3 ? 'var(--goc)' : 'var(--viet)' }} />
+        {Number.isFinite(so.dinhGiuDb) && <i style={{ position: 'absolute', top: 0, bottom: 0, left: pt(so.dinhGiuDb), width: 1, background: nong ? 'var(--goc)' : 'var(--chu)' }} />}
+      </span>
+    </div>
   );
 }
 
@@ -139,7 +140,7 @@ export function BangMixer({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn; thu
           <>
             <label>Preset</label>
             <div className="hang">
-              <select value={dai.preset ?? ''} aria-label="Preset kênh" data-mixer-preset onChange={(e) => { const r = thucHien({ loai: 'apPresetKenh', kenh: kenh as KenhId, preset: e.target.value || null }); if (r.loi) baoToast(r.loi); }}>
+              <select style={{ minWidth: 0, width: '100%' }} value={dai.preset ?? ''} aria-label="Preset kênh" data-mixer-preset onChange={(e) => { const r = thucHien({ loai: 'apPresetKenh', kenh: kenh as KenhId, preset: e.target.value || null }); if (r.loi) baoToast(r.loi); }}>
                 <option value="">{mx?.kenh[kenh as KenhId] && !dai.preset ? 'Tuỳ chỉnh (chọn để đặt lại)' : 'Không'}</option>
                 {PRESET_KENH.map((p) => <option key={p.ma} value={p.ma}>{p.ten}{p.hopVoi.includes(kenh as KenhId) ? '' : ' (kênh khác)'}</option>)}
               </select>
@@ -153,12 +154,17 @@ export function BangMixer({ duAn, thucHien, mucId, baoToast }: { duAn: DuAn; thu
             {dai.eq.bang.map((b, i) => {
               const sua = (td: Record<string, number>, khoa: string) => dat(kenh, { eq: { bat: true, bang: dai.eq.bang.map((_, j) => (j === i ? td : null)) } }, `eq${i}${khoa}`);
               return (
-                <div key={i} className="rong hang" style={{ gap: 4 }} data-mixer-bang={i}>
-                  <span className="nhan" style={{ width: 62, flex: 'none', color: 'var(--chu-phu)', fontSize: 'var(--co-11)' }}>{TEN_BANG[i]}</span>
-                  <input type="range" min={-18} max={18} step={0.5} value={b.g} disabled={!dai.eq.bat} onChange={(e) => sua({ g: Number(e.target.value) }, 'g')} aria-label={`Băng ${TEN_BANG[i]} — độ lợi`} />
-                  <output style={{ minWidth: 34 }}>{s1(b.g)}</output>
-                  <input className="o-so" style={{ width: 52 }} type="number" min={20} max={20000} step={10} value={b.f} disabled={!dai.eq.bat} onChange={(e) => sua({ f: Number(e.target.value) }, 'f')} aria-label={`Băng ${TEN_BANG[i]} — tần số Hz`} data-goi-y="Tần số (Hz)" />
-                  <input className="o-so" style={{ width: 40 }} type="number" min={0.1} max={10} step={0.1} value={b.q} disabled={!dai.eq.bat} onChange={(e) => sua({ q: Number(e.target.value) }, 'q')} aria-label={`Băng ${TEN_BANG[i]} — Q`} data-goi-y="Q (độ hẹp)" />
+                <div key={i} className="rong" data-mixer-bang={i}>
+                  <div className="hang" style={{ gap: 4 }}>
+                    <span className="nhan" style={{ width: 62, flex: 'none', color: 'var(--chu-phu)', fontSize: 'var(--co-11)' }}>{TEN_BANG[i]}</span>
+                    <input type="range" min={-18} max={18} step={0.5} value={b.g} disabled={!dai.eq.bat} onChange={(e) => sua({ g: Number(e.target.value) }, 'g')} aria-label={`Băng ${TEN_BANG[i]} — độ lợi`} />
+                    <output>{s1(b.g)} dB</output>
+                  </div>
+                  <div className="hang" style={{ gap: 4, justifyContent: 'flex-end' }}>
+                    <input className="o-so" style={{ width: 58 }} type="number" min={20} max={20000} step={10} value={b.f} disabled={!dai.eq.bat} onChange={(e) => sua({ f: Number(e.target.value) }, 'f')} aria-label={`Băng ${TEN_BANG[i]} — tần số Hz`} data-goi-y="Tần số (Hz)" />
+                    <span className="goi-y">Hz · Q</span>
+                    <input className="o-so" style={{ width: 52 }} type="number" min={0.1} max={10} step={0.1} value={b.q} disabled={!dai.eq.bat} onChange={(e) => sua({ q: Number(e.target.value) }, 'q')} aria-label={`Băng ${TEN_BANG[i]} — Q`} data-goi-y="Q (độ hẹp)" />
+                  </div>
                 </div>
               );
             })}

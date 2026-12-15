@@ -4,7 +4,7 @@
  * `ffmpeg ebur128` với bản xuất. Không có giao diện; chỉ gắn `window.__ctltMixer`.
  *   renderOffline({ giong?, nhac?, sfx?: url, mixer, tu?, dai?, heSo?: {giong?, nhac?, sfx?}, lay?: 'master' | kênh })
  */
-import { chuanHoaMixer, type KenhId, type Mixer } from '../../shared/mixer';
+import { chuanHoaMixer, DAI_MAC_DINH, MASTER_MAC_DINH, type KenhId, type Mixer } from '../../shared/mixer';
 import { SR_MIXER } from '../../shared/mixerDsp';
 import { daiCuaNut, docDongHo, KENH_DO, napWorklet, taoNutDai, type KenhDo } from './mixerDoThi';
 
@@ -49,16 +49,14 @@ async function renderOffline(p: ThamSo): Promise<{ ok: boolean; loi?: string; wa
       if (!buf) continue;
       const s = ctx.createBufferSource(); s.buffer = buf;
       const g = ctx.createGain(); g.gain.value = p.heSo?.[k] ?? 1;
-      const d = taoNutDai(ctx); d.port.postMessage({ kieu: 'dai', dai: daiCuaNut(mixer, k) });
+      const d = taoNutDai(ctx, undefined, daiCuaNut(mixer, k));
       nut[k] = d;
       s.connect(g).connect(d).connect(tron);
       s.start(0, tu);
     }
-    const m = taoNutDai(ctx);
     // Master ngoại tuyến luôn chặn đỉnh bằng worklet theo trần của mixer (trực tiếp: trần mặc định đi DynamicsCompressor cũ).
-    const mt = mixer?.master ?? { chan: { bat: true, tran: -2 }, lufs: -14 };
-    const daiM = daiCuaNut({ kenh: {}, master: { ...mt, chan: { ...mt.chan, tran: mt.chan.tran === -2 ? -2.0001 : mt.chan.tran } } }, 'master');
-    m.port.postMessage({ kieu: 'dai', dai: mt.chan.bat ? daiM : null });
+    const mt = mixer?.master ?? MASTER_MAC_DINH;
+    const m = taoNutDai(ctx, undefined, mt.chan.bat ? { ...DAI_MAC_DINH, chan: mt.chan } : null);
     nut.master = m;
     tron.connect(m).connect(ctx.destination);
     const lay = p.lay && p.lay !== 'master' ? nut[p.lay] : null;

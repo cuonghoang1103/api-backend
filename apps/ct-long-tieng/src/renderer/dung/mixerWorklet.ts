@@ -1,14 +1,14 @@
 /**
  * J5 — AudioWorklet của MỘT dải kênh mixer trong khung xem trước: chạy `BoXuLyKenh` (cùng thuật toán với các bộ lọc ffmpeg của
  * bản xuất — shared/mixerDsp.ts) rồi đo đỉnh + năng lượng lọc K theo khối 100 ms gửi về luồng chính (đồng hồ).
- * Tin nhắn vào: {kieu: 'dai', dai: DaiKenh | null} (null = cho qua nguyên vẹn, chỉ đo).
+ * Tin nhắn vào: {kieu: 'dai', dai: DaiKenh | null} (null = cho qua nguyên vẹn, chỉ đo); dải ban đầu: processorOptions.dai.
  * Tệp này được Vite đóng thành một script riêng (`?worker&url`) và nạp bằng `audioWorklet.addModule`.
  */
 import { BoXuLyKenh, DongHo } from '../../shared/mixerDsp';
 import type { DaiKenh } from '../../shared/mixer';
 
 declare const sampleRate: number;
-declare class AudioWorkletProcessor { readonly port: MessagePort; constructor(); }
+declare class AudioWorkletProcessor { readonly port: MessagePort; constructor(o?: unknown); }
 declare function registerProcessor(ten: string, lop: unknown): void;
 
 class DaiKenhXuLy extends AudioWorkletProcessor {
@@ -16,8 +16,10 @@ class DaiKenhXuLy extends AudioWorkletProcessor {
   private dh = new DongHo(sampleRate);
   private L = new Float32Array(128);
   private R = new Float32Array(128);
-  constructor() {
+  constructor(o?: { processorOptions?: { dai?: DaiKenh | null } }) {
     super();
+    // Dải ban đầu đi qua processorOptions: dựng ngoại tuyến chạy nhanh hơn thời gian thật, tin nhắn tới sau khi đã dựng xong.
+    if (o?.processorOptions?.dai) this.bo = new BoXuLyKenh(o.processorOptions.dai, sampleRate);
     this.port.onmessage = (e: MessageEvent) => {
       const d = e.data as { kieu?: string; dai?: DaiKenh | null } | null;
       if (d?.kieu === 'dai') this.bo = new BoXuLyKenh(d.dai ?? null, sampleRate);

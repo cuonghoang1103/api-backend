@@ -2627,3 +2627,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `await Promise.resolve()` đầu lượt + cờ theo mốc thời gian + lưới 30 phút; `luu()` tuần tự với tên tạm riêng; `fetch` trần 10 phút; hẹn giờ không `unref` — commit sửa N (kèm test hồi quy "lượt rỗng không khoá lượt sau", test cũ fail đúng chỗ).
 - **Ảnh hưởng:** chỉ bản thử N chưa phát hành; nếu lọt ra thì mọi lịch đăng chết câm sau lượt hẹn giờ rỗng đầu tiên.
 - **Bài học:** đừng gán cờ "đang chạy" bằng kết quả của chính async IIFE có `finally` xoá cờ — async chạy đồng bộ tới `await` đầu tiên; test đơn vị gọi `chay()` khi CÓ việc nên không bắt được, phải chạy thật trên bản đóng gói (đã bắt bằng breakpoint qua SIGUSR1 + inspector).
+
+### 15/12/2026 — CT Lồng Tiếng (J5 mixer): dải kênh nhạc "không có tác dụng" khi dựng ngoại tuyến + preset "Giọng podcast" làm giọng NHỎ đi
+- **Triệu chứng:** đối chiếu xem trước ↔ bản xuất: kênh giọng khớp 0,0 LU nhưng kênh nhạc lệch 8,4 LU (−16,1 so với −24,5 LUFS) — bản dựng OfflineAudioContext ra nhạc chưa qua dải kênh; và preset "Giọng podcast" đo ebur128 hạ giọng −16,5 → −19,2 LUFS.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/mixerWorklet.ts` nhận dải kênh bằng `port.postMessage` SAU khi tạo nút — OfflineAudioContext dựng nhanh hơn thời gian thật nên tin nhắn tới khi đã dựng xong (nút đầu kịp, nút sau trễ); preset trong `src/shared/mixer.ts` đặt bù máy nén 4 dB cho mức nén ~7 dB.
+- **Cách sửa:** dải ban đầu đi qua `processorOptions` của AudioWorkletNode (`mixerDoThi.ts › taoNutDai`), tin nhắn chỉ dùng khi đổi lúc đang chạy; bù của "Giọng podcast" 4 → 7 dB, "Giọng ấm" 2 → 3,5 dB (đo lại: −16,3 LUFS) — commit J5 "mixer — sửa sau khi đo".
+- **Ảnh hưởng:** chỉ bản thử J5 chưa phát hành; đồ thị trực tiếp không dính (tin nhắn tới trong vài ms), nhưng phép đối chiếu sẽ báo sai.
+- **Bài học:** cấu hình ban đầu của AudioWorklet phải đi qua `processorOptions`, không qua tin nhắn; preset âm thanh phải ĐO LUFS trước/sau trên tiếng thật rồi mới chốt số, không chọn theo cảm giác.

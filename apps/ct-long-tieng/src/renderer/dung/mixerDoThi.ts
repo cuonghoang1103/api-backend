@@ -3,7 +3,7 @@
  * Đồ thị trực tiếp nằm ở `ngheNhuXuat.ts` (cắm các nút này vào ba bus + master); bản dựng ngoại tuyến để đo đối chiếu ở
  * `mixerDoiChieu.ts`.
  */
-import { DAI_MAC_DINH, kenhCua, lufsCuaKhoi, MASTER_MAC_DINH, type DaiKenh, type KenhId, type Mixer } from '../../shared/mixer';
+import { DAI_MAC_DINH, kenhCua, lufsCuaKhoi, type DaiKenh, type KenhId, type Mixer } from '../../shared/mixer';
 import type { KhoiDo } from '../../shared/mixerDsp';
 
 export type KenhDo = KenhId | 'master';
@@ -21,18 +21,18 @@ export function napWorklet(ctx: BaseAudioContext): Promise<boolean> {
 }
 
 /** Nút dải kênh (stereo vào, stereo ra). Gọi sau khi `napWorklet` xong. */
-export function taoNutDai(ctx: BaseAudioContext, khiDo?: (kh: KhoiDo[]) => void): AudioWorkletNode {
-  const n = new AudioWorkletNode(ctx, 'ctlt-dai-kenh', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit' });
+export function taoNutDai(ctx: BaseAudioContext, khiDo?: (kh: KhoiDo[]) => void, dai: DaiKenh | null = null): AudioWorkletNode {
+  const n = new AudioWorkletNode(ctx, 'ctlt-dai-kenh', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2, channelCountMode: 'explicit', processorOptions: { dai } });
   if (khiDo) n.port.onmessage = (e: MessageEvent) => { const d = e.data as { kieu?: string; khoi?: KhoiDo[] } | null; if (d?.kieu === 'do' && d.khoi) khiDo(d.khoi); };
   return n;
 }
 
-/** Master của mixer có khác đường cũ không (khác ⇒ bộ chặn đỉnh chạy trong worklet theo trần riêng). */
-export const masterRieng = (m: Mixer | null | undefined): boolean => !!m && (m.master.chan.bat !== MASTER_MAC_DINH.chan.bat || m.master.chan.tran !== MASTER_MAC_DINH.chan.tran);
+/** Dự án có mixer ⇒ master đi bộ chặn đỉnh của worklet (đúng trần, cùng thuật toán bản xuất); chưa có mixer ⇒ đường cũ (DynamicsCompressor). */
+export const masterRieng = (m: Mixer | null | undefined): boolean => !!m;
 
 /** Dải gửi cho nút của kênh `id` (null = cho qua, chỉ đo). */
 export function daiCuaNut(m: Mixer | null | undefined, id: KenhDo): DaiKenh | null {
-  if (id === 'master') return masterRieng(m) ? { ...DAI_MAC_DINH, chan: m!.master.chan } : null;
+  if (id === 'master') return m && m.master.chan.bat ? { ...DAI_MAC_DINH, chan: m.master.chan } : null;
   return kenhCua(m, id);
 }
 

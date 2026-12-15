@@ -40,7 +40,7 @@ describe('mixer — mô hình', () => {
     expect(vt.every((x) => x >= 0)).toBe(true);
     expect([...vt].sort((a, b) => a - b)).toEqual(vt);
     expect(s).toContain('lowshelf=f=90:t=q:w=0.71:g=-6');
-    expect(s).toContain('acompressor=threshold=0.0794328:ratio=3:attack=8:release=120:makeup=1.58489');
+    expect(s).toContain('acompressor=threshold=0.0794328:ratio=3:attack=8:release=120:makeup=2.23872');
     expect(chuoiKenhFfmpeg(chuanHoaDai({ amLuong: -3 }))).toBe('volume=-3dB');
     expect(chuoiKenhFfmpeg(chuanHoaDai({ tat: true, nen: true }))).toBe('volume=0');
     expect(chanFfmpeg(-6)).toBe('alimiter=limit=0.501187:attack=5:release=50:level=false:latency=true');

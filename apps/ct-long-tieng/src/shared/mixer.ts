@@ -84,7 +84,7 @@ export const PRESET_KENH: PresetKenh[] = [
     dai: {
       amLuong: 0, tat: false,
       eq: { bat: true, bang: [bang('thap', 90, -6, 0.71), bang('dinh', 250, -2, 1), bang('dinh', 3500, 3, 1.2), bang('cao', 10000, 2, 0.71)] },
-      nen: { bat: true, nguong: -22, tiLe: 3, tanCong: 8, nha: 120, bu: 4 },
+      nen: { bat: true, nguong: -22, tiLe: 3, tanCong: 8, nha: 120, bu: 7 },
       cong: { bat: true, nguong: -50, giam: -12, tanCong: 5, nha: 180 },
       deEss: { bat: true, manh: 0.35 },
       chan: { bat: true, tran: -1.5 },
@@ -96,7 +96,7 @@ export const PRESET_KENH: PresetKenh[] = [
     dai: {
       amLuong: 0, tat: false,
       eq: { bat: true, bang: [bang('thap', 150, 3, 0.71), bang('dinh', 400, -1.5, 1), bang('dinh', 3000, 1, 1), bang('cao', 9000, -2, 0.71)] },
-      nen: { bat: true, nguong: -20, tiLe: 2.5, tanCong: 12, nha: 160, bu: 2 },
+      nen: { bat: true, nguong: -20, tiLe: 2.5, tanCong: 12, nha: 160, bu: 3.5 },
       cong: { ...DAI_MAC_DINH.cong },
       deEss: { bat: true, manh: 0.25 },
       chan: { bat: true, tran: -1.5 },

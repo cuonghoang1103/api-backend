@@ -1,6 +1,6 @@
 /**
  * J5 — đường ÂM LƯỢNG kiểu rubber-band vẽ trên một khối ở timeline (clip rãnh chính ở rãnh tiếng, nhạc nền, hiệu ứng).
- * Khối đang CHỌN: bấm lên đường ⇒ thêm điểm (kéo luôn được), kéo điểm ⇒ đổi mốc / mức, bấm đúp hoặc ⌥-bấm điểm ⇒ xoá.
+ * Khối đang CHỌN: bấm lên đường ⇒ thêm điểm (kéo luôn được), kéo điểm ⇒ đổi mốc / mức (dọc: 0,5 dB mỗi px), bấm đúp hoặc ⌥-bấm điểm ⇒ xoá.
  * Khối không chọn: chỉ vẽ đường (nếu có điểm), không bắt chuột — kéo khối như cũ. Mỗi lần kéo là MỘT bước ⌘Z.
  * Điểm = [giây kể từ đầu khối, dB]; xem trước và bản xuất cùng dùng `shared/mixer.ts` (nội suy tuyến tính theo dB).
  */
@@ -43,11 +43,18 @@ export function DuongAmLuong({ id, kf, dai, chon, thucHien }: { id: string; kf: 
     const con = goc.filter((p) => Math.abs(p[0] - t0) > 1e-6);
     const truoc = Math.max(0, ...con.filter((p) => p[0] < t0).map((p) => p[0] + 0.02));
     const sau = Math.min(dai, ...con.filter((p) => p[0] > t0).map((p) => p[0] - 0.02));
+    // Nhích dưới 3 px chưa tính là kéo: bấm thêm điểm / bấm vào điểm không làm nó nhảy theo vị trí chuột.
+    const x0 = e.clientX; const y0 = e.clientY; let daKeo = false;
+    const db0 = dbTaiKf(goc, t0);
     const di = (ev: PointerEvent) => {
-      const c = tuChuot(ev);
-      const t = Math.max(truoc, Math.min(sau, c.t));
-      datKeo({ t, db: c.db });
-      ghi(datDiemKf(con, t, c.db));
+      if (!daKeo && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 3) return;
+      daKeo = true;
+      // Mức đổi TƯƠNG ĐỐI theo quãng kéo dọc, tối đa 0,5 dB mỗi px: rãnh tiếng chỉ cao ~20 px, bám tuyệt đối theo chuột thì 1 px = 3 dB.
+      const buocDb = Math.min(0.5, (DB_TREN - DB_DUOI) / Math.max(1, kich.h - 2 * LE - 1));
+      const db = Math.round(Math.max(KF_DB_MIN, Math.min(DB_TREN, db0 + (y0 - ev.clientY) * buocDb)) * 2) / 2;
+      const t = Math.max(truoc, Math.min(sau, tuChuot(ev).t));
+      datKeo({ t, db });
+      ghi(datDiemKf(con, t, db));
     };
     const tha = () => { window.removeEventListener('pointermove', di); window.removeEventListener('pointerup', tha); datKeo(null); };
     window.addEventListener('pointermove', di);
@@ -55,13 +62,12 @@ export function DuongAmLuong({ id, kf, dai, chon, thucHien }: { id: string; kf: 
   };
   const themDiem = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
-    const c = tuChuot(e);
-    // Điểm đầu tiên: giữ mức đang có ở hai đầu khối để chỗ khác không đổi âm lượng.
+    // Điểm mới nằm ĐÚNG trên đường đang có (bấm không làm đổi âm lượng); muốn đổi mức thì kéo tiếp.
     const goc = kf?.length ? kf : [];
-    const moi = datDiemKf(goc, c.t, goc.length ? c.db : c.db);
+    const c = { t: tuChuot(e).t, db: Math.round(dbTaiKf(goc, tuChuot(e).t) * 2) / 2 };
+    const moi = datDiemKf(goc, c.t, c.db);
     phien.current += 1;
     ghi(moi);
-    datKeo(c);
     batDauKeo(e, moi, c.t);
   };
   const xoaDiem = (e: React.SyntheticEvent, t: number) => {

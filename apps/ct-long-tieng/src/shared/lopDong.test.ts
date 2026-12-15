@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chuanHoaLottie, chuanHoaMoHinh, giayMoHinh, khoangDongLopDong, khungLottie, kiemGlb, kiemLottie, lamSachLottie } from './lopDong';
+import { chonClipMoHinh, chuanHoaLottie, chuanHoaMoHinh, giayMoHinh, khoangDongLopDong, khungLottie, kiemGlb, kiemLottie, lamSachLottie } from './lopDong';
 import { chiaKhungPhu, chuanHoaLop, duAnMoi } from './duAn';
 import { apDung } from './lenh';
 
@@ -127,5 +127,42 @@ describe('Lớp Lottie / mô hình trong dự án', () => {
     expect(chiaKhungPhu(m, [], [], 0, 2).filter((x) => x.khoa).length).toBe(60);
     m = apDung(m, { loai: 'suaLop', id: m.lop[0].id, thayDoi: { baChieu: { dong: 'khong' } } }).duAn;
     expect(chiaKhungPhu(m, [], [], 0, 2).filter((x) => x.khoa).length).toBe(1);
+  });
+});
+
+describe('Mô hình 3D — chọn clip hoạt hoạ', () => {
+  const DS = [{ ten: 'Idle', dai: 2 }, { ten: 'Walk', dai: 1.2 }, { ten: 'Run', dai: 0.8 }, { ten: 'TPose', dai: 0 }];
+  it('chonClipMoHinh: tên (cả không phân biệt hoa thường), chỉ số, mặc định = clip đầu dài > 0', () => {
+    expect(chonClipMoHinh(undefined, DS)).toBe(0);
+    expect(chonClipMoHinh('Run', DS)).toBe(2);
+    expect(chonClipMoHinh('walk', DS)).toBe(1);
+    expect(chonClipMoHinh(1, DS)).toBe(1);
+    expect(chonClipMoHinh('khong-co', DS)).toBe(0);
+    expect(chonClipMoHinh(9, DS)).toBe(0);
+    expect(chonClipMoHinh(undefined, [{ ten: 'Rest', dai: 0 }, { ten: 'Spin', dai: 3 }])).toBe(1);
+    expect(chonClipMoHinh(undefined, [])).toBe(-1);
+  });
+  it('chuẩn hoá: dai luôn là độ dài clip đang chọn; chọn clip khi chưa biết danh sách ⇒ dai 0 (động suốt lớp)', () => {
+    expect(chuanHoaMoHinh({ coHoatHinh: true, dai: 2, dsClip: DS, clip: 'Run' })).toMatchObject({ clip: 'Run', dai: 0.8 });
+    expect(chuanHoaMoHinh({ coHoatHinh: true, dai: 9, dsClip: DS })).toMatchObject({ dai: 2 });
+    expect(chuanHoaMoHinh({ coHoatHinh: true, dai: 2, clip: 'Run' })).toMatchObject({ clip: 'Run', dai: 0 });
+    expect(chuanHoaMoHinh({ clip: '  ', dsClip: [] })).not.toHaveProperty('clip');
+    expect(chuanHoaMoHinh({ clip: -1 })).not.toHaveProperty('clip');
+    expect(chuanHoaMoHinh({ dsClip: Array.from({ length: 200 }, (_, i) => ({ ten: `c${i}`, dai: 1 })) }).dsClip).toHaveLength(64);
+  });
+  it('suaLop {moHinh: {clip}} đổi clip + độ dài; clip không có ⇒ lỗi kèm danh sách; null ⇒ về mặc định; khoảng động theo clip mới', () => {
+    const a = apDung(duAnMoi(20), { loai: 'themMoHinh3d', tep: 'abcdef0123456789.glb', batDau: 0, ketThuc: 6, moHinh: { coHoatHinh: true, lap: false, dsClip: DS } });
+    expect(a.duAn.lop[0]).toMatchObject({ moHinh: { dai: 2 } });
+    const b = apDung(a.duAn, { loai: 'suaLop', id: a.idMoi!, thayDoi: { moHinh: { clip: 'Run' } } });
+    expect(b.loi).toBeUndefined();
+    const l = b.duAn.lop[0] as { moHinh: { clip: string; dai: number; lap: boolean; tocDo: number; coHoatHinh: boolean } };
+    expect(l.moHinh).toMatchObject({ clip: 'Run', dai: 0.8, lap: false });
+    expect(khoangDongLopDong({ batDau: 0, ketThuc: 6, moHinh: l.moHinh })).toEqual([[0, 0.8]]);
+    const sai = apDung(b.duAn, { loai: 'suaLop', id: a.idMoi!, thayDoi: { moHinh: { clip: 'Jump' } } });
+    expect(sai.loi).toMatch(/không có clip hoạt hoạ "Jump".*"Run"/);
+    expect(apDung(duAnMoi(20), { loai: 'themMoHinh3d', tep: 'abcdef0123456789.glb', batDau: 0, moHinh: { dsClip: DS, clip: 7 } }).loi).toMatch(/clip hoạt hoạ "7"/);
+    const c = apDung(b.duAn, { loai: 'suaLop', id: a.idMoi!, thayDoi: { moHinh: { clip: null } } }).duAn.lop[0] as unknown as { moHinh: Record<string, unknown> };
+    expect(c.moHinh).not.toHaveProperty('clip');
+    expect(c.moHinh.dai).toBe(2);
   });
 });

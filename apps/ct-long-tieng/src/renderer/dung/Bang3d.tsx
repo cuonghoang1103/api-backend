@@ -8,6 +8,7 @@ import type { Lop, LopAnh, LopChu } from '../../shared/duAn';
 import { MAU_MOTION, TEN_MOTION, type MauMotion } from '../../shared/motion';
 import { CongTac } from './BangCongCu';
 import { ChonHdri } from './ChonHdri';
+import { ChonClipMoHinh } from './ChonClipMoHinh';
 import { ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import type { ThucHien } from './TrinhDung';
 
@@ -169,6 +170,7 @@ export function ThuocTinhMoHinh({ lop, sua }: { lop: LopAnh; sua: Sua }) {
       {bc.dong !== 'khong' && <Truot nhan="Tốc độ xoay" gt={bc.tocDo} min={0.2} max={3} buoc={0.1} donVi="×" doi={(v) => doi({ tocDo: v }, 'm3t')} />}
       <Truot nhan="Ngả dọc" gt={bc.nghiengX} min={-70} max={70} donVi="°" doi={(v) => doi({ nghiengX: v }, 'm3x')} />
       <Truot nhan="Quay ngang" gt={bc.nghiengY} min={-70} max={70} donVi="°" doi={(v) => doi({ nghiengY: v }, 'm3y')} />
+      <ChonClipMoHinh lop={lop} sua={sua} />
       {mh.dai > 0 ? (
         <>
           <label>Hoạt hoạ của mô hình</label>

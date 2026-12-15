@@ -12,18 +12,33 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { LopAnh } from '../../shared/duAn';
 import { tuThe3d } from '../../shared/baChieu';
-import { giayMoHinh } from '../../shared/lopDong';
+import { chonClipMoHinh, giayMoHinh, TOI_DA_CLIP, type ClipMoHinh } from '../../shared/lopDong';
 import { coVe, datMoiTruong, layMay } from './baChieu';
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
-interface MoHinh { vat: THREE.Group; tron: THREE.AnimationMixer | null; dong: THREE.AnimationAction | null; dai: number }
+interface MoHinh {
+  vat: THREE.Group;
+  tron: THREE.AnimationMixer | null;
+  /** Mọi clip của tệp (thứ tự trong tệp) + action tạo lười; `dangChay` = chỉ số clip đang gắn vào mixer. */
+  clips: THREE.AnimationClip[];
+  actions: Array<THREE.AnimationAction | null>;
+  dangChay: number;
+  ds: ClipMoHinh[];
+}
 const kho = new Map<string, MoHinh>();
 
 /** Đọc `.glb` từ bộ nhớ (texture nhúng giải mã qua blob: của chính trang). Trả thông tin hoạt hoạ, null nếu hỏng. */
-export async function napMoHinh(tep: string, buf: ArrayBuffer): Promise<{ dai: number; coHoatHinh: boolean } | null> {
+export interface ThongTinMoHinh { dai: number; coHoatHinh: boolean; dsClip: ClipMoHinh[] }
+
+const thongTin = (x: MoHinh): ThongTinMoHinh => {
+  const i = chonClipMoHinh(undefined, x.ds);
+  return { dai: i >= 0 ? x.ds[i].dai : 0, coHoatHinh: i >= 0, dsClip: x.ds };
+};
+
+export async function napMoHinh(tep: string, buf: ArrayBuffer): Promise<ThongTinMoHinh | null> {
   const co = kho.get(tep);
-  if (co) return { dai: co.dai, coHoatHinh: !!co.dong };
+  if (co) return thongTin(co);
   if (!layMay()) return null;
   const g = await new GLTFLoader().parseAsync(buf, '');
   const canh = g.scene;
@@ -39,19 +54,28 @@ export async function napMoHinh(tep: string, buf: ArrayBuffer): Promise<{ dai: n
   canh.traverse((o) => { o.frustumCulled = false; });
   const vat = new THREE.Group();
   vat.add(canh);
-  let tron: THREE.AnimationMixer | null = null;
-  let dong: THREE.AnimationAction | null = null;
-  let dai = 0;
-  const clip = g.animations.find((a) => a.duration > 0);
-  if (clip) {
-    tron = new THREE.AnimationMixer(canh);
-    dong = tron.clipAction(clip);
-    dong.setLoop(THREE.LoopRepeat, Infinity);
-    dong.play();
-    dai = clip.duration;
+  const clips = g.animations.slice(0, TOI_DA_CLIP);
+  const ds = clips.map((a, i) => ({ ten: a.name || `Clip ${i + 1}`, dai: a.duration > 0 ? a.duration : 0 }));
+  const x: MoHinh = { vat, tron: ds.some((c) => c.dai > 0) ? new THREE.AnimationMixer(canh) : null, clips, actions: clips.map(() => null), dangChay: -1, ds };
+  kho.set(tep, x);
+  return thongTin(x);
+}
+
+/**
+ * Gắn clip `i` vào mixer (chỉ MỘT clip chạy): dừng clip cũ ⇒ three.js trả các xương clip cũ đụng về tư thế gốc,
+ * nên đổi clip không để lại tư thế lai. Hai lớp cùng tệp khác clip vẫn đúng vì mỗi lần vẽ gắn lại clip của lớp đó.
+ */
+function ganClip(x: MoHinh, i: number): THREE.AnimationAction | null {
+  if (!x.tron || i < 0 || i >= x.clips.length) return null;
+  if (x.dangChay !== i) {
+    const cu = x.dangChay >= 0 ? x.actions[x.dangChay] : null;
+    cu?.stop();
+    let a = x.actions[i];
+    if (!a) { a = x.tron.clipAction(x.clips[i]); a.setLoop(THREE.LoopRepeat, Infinity); x.actions[i] = a; }
+    a.play();
+    x.dangChay = i;
   }
-  kho.set(tep, { vat, tron, dong, dai });
-  return { dai, coHoatHinh: !!dong };
+  return x.actions[i];
 }
 
 /** Vẽ mô hình quanh gốc (0, 0), hộp lớp w×h, ở giây r của lớp. Trả false nếu chưa nạp / WebGL hỏng. */
@@ -62,11 +86,15 @@ export function veMoHinh(c: Ctx, l: LopAnh, w: number, h: number, r: number): bo
   if (!x || !m || !bc || !l.moHinh) return false;
   const tt = tuThe3d(bc, r);
   if (tt.doMo <= 0.001) return true;
-  if (x.tron && x.dong) {
+  // Clip theo lớp (tên / chỉ số; trống = clip đầu có độ dài) — độ dài lấy từ TỆP, không tin trường dai đã ghi.
+  const ci = chonClipMoHinh(l.moHinh.clip, x.ds);
+  const dong = ci >= 0 && x.ds[ci].dai > 0 ? ganClip(x, ci) : null;
+  if (!dong && x.dangChay >= 0) { x.actions[x.dangChay]?.stop(); x.dangChay = -1; }
+  if (x.tron && dong) {
     // Đặt tư thế theo giây (tất định): bật lại action rồi setTime — không cộng dồn delta như khi phát thật.
-    x.dong.enabled = true;
-    x.dong.paused = false;
-    x.tron.setTime(giayMoHinh(l.moHinh, r));
+    dong.enabled = true;
+    dong.paused = false;
+    x.tron.setTime(giayMoHinh({ ...l.moHinh, dai: x.ds[ci].dai }, r));
   }
   const canh = Math.min(w, h);
   // Vùng vẽ rộng hơn hộp: mô hình xoay quét một khối cầu đường kính √3 × cạnh, đầu gần máy quay to ra.

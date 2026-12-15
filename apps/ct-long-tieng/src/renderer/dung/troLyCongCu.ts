@@ -18,7 +18,7 @@ import { urlKho } from './KhoLuoi';
 import { CONG_CU_THEM } from './congCu';
 import { chonMucTheoMoTa, dungDuoc, laMucMeme, tenNhomMeme } from '../../shared/khoLoi';
 import { datHdriChoLop, themAnhStock, themVideoStock } from './congCu/stock';
-import { napLopDong, thongTinLopDong } from './lopDong';
+import { boSungClipMoHinh, napLopDong, thongTinLopDong } from './lopDong';
 import { vietSrt } from '../../shared/duAn';
 import type { ThucHien } from './TrinhDung';
 
@@ -133,7 +133,7 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       const ra = ds.map((l) => {
         if (!((l as Lenh).loai in MO_TA_LENH)) return { loai: (l as Lenh).loai, loi: 'Không có lệnh này.' };
         const truoc = JSON.stringify(n.duAn);
-        const r = n.thucHien(l as Lenh, gop);
+        const r = n.thucHien(boSungClipMoHinh(l as Lenh, n.duAn), gop);
         const khongDoi = !r.loi && JSON.stringify(r.duAn) === truoc;
         return { loai: (l as Lenh).loai, ...(r.loi ? { loi: r.loi } : khongDoi ? { ok: true, canhBao: 'Lệnh không làm thay đổi gì — kiểm tra lại tham số.' } : { ok: true }), ...(r.idMoi ? { idMoi: r.idMoi } : {}) };
       });
@@ -393,12 +393,21 @@ async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{
         return kq.loi ? { loi: kq.loi } : { ketQua: { ok: true, idMoi: kq.idMoi, dai: tron(dai), ghiChu: 'Lớp hoạt hình Lottie — sửa tốc độ / lặp bằng suaLop {lottie: {tocDo, lap}}, vị trí / cỡ bằng suaLop {x, y, rong}.' } };
       }
       const coHoatHinh = !!tt?.coHoatHinh;
+      const clip = typeof o.clipHoatHoa === 'string' || typeof o.clipHoatHoa === 'number' ? o.clipHoatHoa : undefined;
       const kq = n.thucHien({
         loai: 'themMoHinh3d', tep: r.tep, khoId: m.id, batDau, ketThuc: typeof o.ketThuc === 'number' ? o.ketThuc : batDau + 5, kieu,
-        moHinh: { coHoatHinh, dai: tt?.dai ?? 0, ...(typeof o.tocDo === 'number' ? { tocDo: o.tocDo } : {}), ...(typeof o.lap === 'boolean' ? { lap: o.lap } : {}) },
+        moHinh: {
+          coHoatHinh, dai: tt?.dai ?? 0, ...(tt?.dsClip?.length ? { dsClip: tt.dsClip } : {}), ...(clip !== undefined ? { clip } : {}),
+          ...(typeof o.tocDo === 'number' ? { tocDo: o.tocDo } : {}), ...(typeof o.lap === 'boolean' ? { lap: o.lap } : {}),
+        },
         ...(typeof o.dong === 'string' ? { baChieu: { dong: o.dong as 'xoay' } } : {}),
       }, gop);
-      return kq.loi ? { loi: kq.loi } : { ketQua: { ok: true, idMoi: kq.idMoi, coHoatHinh, ghiChu: 'Lớp mô hình 3D — xoay / lắc bằng suaLop {baChieu: {dong, tocDo, nghiengX, nghiengY}}, hoạt hoạ glTF bằng suaLop {moHinh: {coHoatHinh, tocDo, lap}}.' } };
+      return kq.loi ? { loi: kq.loi } : {
+        ketQua: {
+          ok: true, idMoi: kq.idMoi, coHoatHinh, ...(tt?.dsClip?.length ? { clipHoatHoa: tt.dsClip.map((c, i) => ({ chiSo: i, ten: c.ten, dai: tron(c.dai) })) } : {}),
+          ghiChu: 'Lớp mô hình 3D — xoay / lắc bằng suaLop {baChieu: {dong, tocDo, nghiengX, nghiengY}}, hoạt hoạ glTF bằng suaLop {moHinh: {coHoatHinh, clip (tên hoặc chỉ số trong clipHoatHoa), tocDo, lap}}.',
+        },
+      };
     }
     case 'video-stock': return themVideoStock(m, o, n, gop);
     case 'anh-stock': return themAnhStock(m, o, n, gop);

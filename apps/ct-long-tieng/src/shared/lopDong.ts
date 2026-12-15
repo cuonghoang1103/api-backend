@@ -23,9 +23,18 @@ export interface LopMoHinh {
   /** Hệ số tốc độ hoạt hoạ 0..5 (0 = đứng ở tư thế đầu). */
   tocDo: number;
   lap: boolean;
-  /** Độ dài hoạt hoạ đầu tiên (giây); 0 = chưa biết. */
+  /** Độ dài clip hoạt hoạ đang chọn (giây); 0 = chưa biết (coi như động suốt lớp). */
   dai: number;
+  /**
+   * Clip hoạt hoạ đang chạy: TÊN clip trong tệp (vd "Run") hoặc CHỈ SỐ (0 = clip đầu của tệp). Bỏ trống = clip đầu
+   * tiên có độ dài > 0 (cách cũ). Tên / chỉ số không có trong tệp ⇒ cũng về clip mặc định.
+   */
+  clip?: string | number;
+  /** Danh sách clip của tệp theo thứ tự trong tệp (app ghi lúc chèn) — để chọn clip và biết độ dài từng clip. */
+  dsClip?: ClipMoHinh[];
 }
+
+export interface ClipMoHinh { ten: string; dai: number }
 
 export const laTepLottie = (tep: unknown): tep is string => typeof tep === 'string' && /\.json$/i.test(tep);
 export const laTepMoHinh = (tep: unknown): tep is string => typeof tep === 'string' && /\.glb$/i.test(tep);
@@ -41,9 +50,67 @@ export function chuanHoaLottie(v: unknown): LopLottie {
   return { tocDo: so(o.tocDo, 1, 0.1, 5), lap: o.lap !== false, dai: so(o.dai, 0, 0, 3600) };
 }
 
+/** Tối đa số clip ghi vào lớp (tệp game có thể có hàng trăm — đủ cho chọn trong bảng / AI). */
+export const TOI_DA_CLIP = 64;
+
+function chuanHoaDsClip(v: unknown): ClipMoHinh[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const ra: ClipMoHinh[] = [];
+  for (const x of v.slice(0, TOI_DA_CLIP)) {
+    const o = (typeof x === 'object' && x ? x : {}) as Record<string, unknown>;
+    ra.push({ ten: typeof o.ten === 'string' ? o.ten.slice(0, 120) : '', dai: so(o.dai, 0, 0, 3600) });
+  }
+  return ra.length ? ra : undefined;
+}
+
+function chuanHoaClip(v: unknown): string | number | undefined {
+  if (typeof v === 'number' && Number.isInteger(v) && v >= 0 && v < 1000) return v;
+  if (typeof v === 'string' && v.trim()) return v.trim().slice(0, 120);
+  return undefined;
+}
+
+/**
+ * Chỉ số clip (trong `ds`, thứ tự của tệp) mà `clip` chọn: số ⇒ đúng chỉ số; chữ ⇒ trùng tên (rồi trùng không phân
+ * biệt hoa thường); không chọn / không có ⇒ clip đầu tiên dài > 0. −1 nếu tệp không có clip nào chạy được.
+ */
+export function chonClipMoHinh(clip: string | number | undefined, ds: ReadonlyArray<ClipMoHinh>): number {
+  if (typeof clip === 'number' && clip >= 0 && clip < ds.length) return clip;
+  if (typeof clip === 'string') {
+    const i = ds.findIndex((c) => c.ten === clip);
+    if (i >= 0) return i;
+    const t = clip.toLowerCase();
+    const j = ds.findIndex((c) => c.ten.toLowerCase() === t);
+    if (j >= 0) return j;
+  }
+  return ds.findIndex((c) => c.dai > 0);
+}
+
+/** Clip được chọn KHÔNG có trong danh sách clip đã biết của tệp ⇒ lời báo (kèm các clip có); không thì null. */
+export function loiClipMoHinh(mh: { clip?: unknown; dsClip?: unknown }): string | null {
+  const c = chuanHoaClip(mh.clip);
+  const ds = chuanHoaDsClip(mh.dsClip);
+  if (c === undefined || !ds) return null;
+  const co = typeof c === 'number' ? c < ds.length : ds.some((x) => x.ten.toLowerCase() === c.toLowerCase());
+  if (co) return null;
+  return `Mô hình không có clip hoạt hoạ "${c}" (có: ${ds.map((x, i) => `${i} "${x.ten || 'không tên'}" ${Math.round(x.dai * 100) / 100}s`).join(', ')}).`;
+}
+
 export function chuanHoaMoHinh(v: unknown): LopMoHinh {
   const o = (typeof v === 'object' && v ? v : {}) as Record<string, unknown>;
-  return { coHoatHinh: o.coHoatHinh === true, tocDo: so(o.tocDo, 1, 0, 5), lap: o.lap !== false, dai: so(o.dai, 0, 0, 3600) };
+  const ra: LopMoHinh = { coHoatHinh: o.coHoatHinh === true, tocDo: so(o.tocDo, 1, 0, 5), lap: o.lap !== false, dai: so(o.dai, 0, 0, 3600) };
+  const clip = chuanHoaClip(o.clip);
+  const ds = chuanHoaDsClip(o.dsClip);
+  if (clip !== undefined) ra.clip = clip;
+  if (ds) {
+    ra.dsClip = ds;
+    // Độ dài luôn là của CLIP ĐANG CHỌN ⇒ đổi clip thì bản xuất chia khung động đúng độ dài mới.
+    const i = chonClipMoHinh(clip, ds);
+    ra.dai = i >= 0 ? ds[i].dai : 0;
+  } else if (clip !== undefined) {
+    // Chọn clip mà chưa biết danh sách ⇒ chưa biết độ dài: 0 = coi như động suốt lớp (xuất an toàn, không đứng sớm).
+    ra.dai = 0;
+  }
+  return ra;
 }
 
 /** Giây TRONG hoạt hình (độ dài `dai`) ở giây r của lớp: lặp ⇒ quay vòng, không lặp ⇒ dừng ngay trước mốc cuối. */

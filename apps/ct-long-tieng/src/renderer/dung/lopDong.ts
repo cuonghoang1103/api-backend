@@ -9,8 +9,9 @@
  * Vẽ là hàm của GIÂY (`khungLottie`, `giayMoHinh`, `tuThe3d` ở shared) — không đồng hồ thật — nên khung xem và bản xuất
  * ra cùng một hình ở cùng một giây. Thuần web (canvas / WebGL): không gọi API của Node / Electron.
  */
-import type { LopAnh } from '../../shared/duAn';
-import { khungLottie, lamSachLottie, kiemLottie } from '../../shared/lopDong';
+import type { DuAn, LopAnh } from '../../shared/duAn';
+import type { Lenh } from '../../shared/lenh';
+import { khungLottie, lamSachLottie, kiemLottie, type ClipMoHinh } from '../../shared/lopDong';
 
 type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
 
@@ -27,7 +28,7 @@ interface TrinhLottie { loadAnimation: (o: Record<string, unknown>) => HoatHinhL
 interface Lot { anim: HoatHinhLottie; cv: HTMLCanvasElement; w: number; h: number; fr: number; tong: number; dai: number }
 
 const lot = new Map<string, Lot | null>();
-const mh = new Map<string, { dai: number; coHoatHinh: boolean } | null>();
+const mh = new Map<string, { dai: number; coHoatHinh: boolean; dsClip: ClipMoHinh[] } | null>();
 const dangNap = new Map<string, Promise<boolean>>();
 let mMoHinh: typeof import('./moHinh3d') | null = null;
 
@@ -89,11 +90,11 @@ export function napLopDong(tep: string, url: string): Promise<boolean> {
 }
 
 /** Thông tin tệp đã nạp (để ghi vào lớp lúc chèn): Lottie ⇒ kích thước + độ dài; mô hình ⇒ có hoạt hoạ + độ dài. */
-export function thongTinLopDong(tep: string): { w: number; h: number; dai: number; coHoatHinh: boolean } | null {
+export function thongTinLopDong(tep: string): { w: number; h: number; dai: number; coHoatHinh: boolean; dsClip?: ClipMoHinh[] } | null {
   const l = lot.get(tep);
   if (l) return { w: l.w, h: l.h, dai: l.dai, coHoatHinh: true };
   const m = mh.get(tep);
-  return m ? { w: 1, h: 1, dai: m.dai, coHoatHinh: m.coHoatHinh } : null;
+  return m ? { w: 1, h: 1, dai: m.dai, coHoatHinh: m.coHoatHinh, dsClip: m.dsClip } : null;
 }
 
 /** Lớp Lottie / mô hình đã nạp xong (vẽ được)? */
@@ -120,4 +121,27 @@ export function veLopDong(c: Ctx, l: LopAnh, w: number, h: number, r: number): b
   }
   if (l.moHinh && l.baChieu && mMoHinh) return mMoHinh.veMoHinh(c, l, w, h, r);
   return false;
+}
+
+/**
+ * Lệnh AI (thuc_hien_lenh) đụng tới clip hoạt hoạ của lớp mô hình mà lớp / lệnh CHƯA mang danh sách clip ⇒ bổ sung
+ * `dsClip` từ tệp đã nạp, để lớp biết độ dài clip đã chọn (bản xuất chia khung động đúng) và tên sai bị báo lỗi.
+ */
+export function boSungClipMoHinh(l: Lenh, d: DuAn): Lenh {
+  if (l.loai === 'themMoHinh3d') {
+    const ds = mh.get(l.tep)?.dsClip;
+    const cu = (typeof l.moHinh === 'object' && l.moHinh ? l.moHinh : {});
+    if (!ds?.length || cu.dsClip) return l;
+    return { ...l, moHinh: { coHoatHinh: ds.some((c) => c.dai > 0), ...cu, dsClip: ds } };
+  }
+  if (l.loai !== 'suaLop') return l;
+  const lop = d.lop.find((x) => x.id === l.id);
+  if (!lop || lop.loai !== 'anh' || !lop.moHinh || lop.moHinh.dsClip) return l;
+  const ds = mh.get(lop.tep)?.dsClip;
+  if (!ds?.length) return l;
+  const coThayDoi = typeof l.thayDoi === 'object' && l.thayDoi;
+  const td = (coThayDoi ? l.thayDoi : l) as { moHinh?: unknown };
+  if (typeof td.moHinh !== 'object' || !td.moHinh) return l;
+  const moHinh = { ...(td.moHinh as object), dsClip: ds };
+  return coThayDoi ? { ...l, thayDoi: { ...l.thayDoi, moHinh } } : ({ ...l, moHinh } as unknown as Lenh);
 }

@@ -9,14 +9,15 @@
  *                    hashtag / chương ra `<mục>/goi-dang-bai/`. KHÔNG tự đăng.
  * troLyCongCu nạp ĐỘNG (nó nhập sổ đăng ký ⇒ nhập tĩnh thành vòng lúc khởi tạo).
  */
-import { kichThuocXuat, type CauTg, type DuAn } from '../../../shared/duAn';
+import { kichThuocXuat, type CauTg, type DuAn, type KhungXuat } from '../../../shared/duAn';
+import { danLaiTheoKhung } from '../../../shared/danKhung';
 import { TIEN_TO_LUOT, type Lenh } from '../../../shared/lenh';
 import { presetTuTenTep, thamSoXuatLai, type ThongSoXuat } from '../../../shared/presetXuat';
 import { batDauClip, tongDaiChuoi, viTriTrongChuoi } from '../../../shared/chuoi';
 import { tuTrenTimeline, type Tu } from '../../../shared/phuDeDong';
 import { dungTai } from '../../../shared/toc';
 import {
-  dinhGio, lenhSuaSoat, soat, TEN_LOAI_SOAT, type DoBanXuat, type HopChu, type LoiSoat,
+  dinhGio, lenhSuaSoat, soat, soatBoCuc, TEN_LOAI_SOAT, type DoBanXuat, type HopChu, type LoiSoat,
 } from '../../../shared/soatBanXuat';
 import { chonKhungDep, chuanHoaChuong, chuanHoaHashtag, gioYoutube, ngatChuThumbnail, tepChuGoi, ungVienChuong, type MauMat, type UngVienKhung } from '../../../shared/goiDangBai';
 import { canhBaoPhanPhoiLai, ghiNguonChoDuAn, mucKhongPhanPhoiLai } from '../../../shared/khoLoi';
@@ -65,8 +66,16 @@ export function doHopChu(d: DuAn, cauVi: CauTg[], W: number, H: number, tong: nu
   return ra;
 }
 
-/** Chạy soát: `tep` = tên bản xuất (null = mới nhất), `chiDuAn` ⇒ bỏ phần đo tệp (chỉ chữ, vùng an toàn, lặng theo từ…). */
-export async function chaySoat(n: NguCanhTroLy, tep: string | null, chiDuAn = false): Promise<KetQuaSoat | string> {
+const KHUNG_SOAT: KhungXuat[] = ['16:9', '9:16', '1:1', 'goc'];
+const doiKhung = (d: DuAn, k: KhungXuat): DuAn => (d.xuat.khung === k ? d
+  : danLaiTheoKhung({ ...d, xuat: { ...d.xuat, khung: k, cachVua: 'cat' } }, { dungLai: true }).duAn);
+
+/**
+ * Chạy soát: `tep` = tên bản xuất (null = mới nhất), `chiDuAn` ⇒ bỏ phần đo tệp (chỉ chữ, vùng an toàn, lặng theo từ…).
+ * `dsKhung` = các khung SẼ XUẤT thêm (K4b): mỗi khung soát bố cục (vùng UI nền tảng + chữ chồng chữ) trên bản đã tự dàn
+ * lại cho khung đó; thiếu ⇒ dự án có mẫu motion / caption tự dàn ở 16:9 hoặc 9:16 thì soát thêm khung kia.
+ */
+export async function chaySoat(n: NguCanhTroLy, tep: string | null, chiDuAn = false, dsKhung?: KhungXuat[]): Promise<KetQuaSoat | string> {
   const d = n.duAn;
   const tong = tongDaiChuoi(d.chuoi);
   let doTep: DoBanXuat | null = null;
@@ -82,8 +91,32 @@ export async function chaySoat(n: NguCanhTroLy, tep: string | null, chiDuAn = fa
   const H = doTep?.cao ?? kx.cao;
   const tu = await tuTimeline(n);
   const doc = H > W * 1.3;
-  const duAnSoat: DuAn = { ...d, xuat: { ...d.xuat, khung: doc ? '9:16' : d.xuat.khung === '9:16' ? 'goc' : d.xuat.khung } };
-  const loi = soat(doTep, { duAn: duAnSoat, tong, tu, cau: n.cauVi, hop: doHopChu(d, n.cauVi, W, H, tong) }, { rong: W, cao: H });
+  // Khung của CHÍNH bản đo: khác khung đang dựng (xuất theo preset) ⇒ đo hộp trên bản đã tự dàn lại như lúc xuất.
+  const rTep = W / H;
+  const khungTep: KhungXuat = doc ? '9:16' : Math.abs(rTep - 1) < 0.03 ? '1:1' : Math.abs(rTep - 16 / 9) < 0.03 && d.xuat.khung !== 'goc' ? '16:9' : d.xuat.khung;
+  const dTep = doiKhung(d, khungTep);
+  const duAnSoat: DuAn = { ...dTep, xuat: { ...dTep.xuat, khung: doc ? '9:16' : dTep.xuat.khung === '9:16' ? 'goc' : dTep.xuat.khung } };
+  const loi = soat(doTep, { duAn: duAnSoat, tong, tu, cau: n.cauVi, hop: doHopChu(dTep, n.cauVi, W, H, tong) }, { rong: W, cao: H });
+  if (khungTep !== d.xuat.khung) {
+    // Lệnh sửa bố cục áp lên khung ĐANG DỰNG — với bản khác khung thì không đúng chỗ ⇒ chỉ báo + hướng dẫn.
+    for (const l of loi) if (l.loai === 'vung-an-toan' || l.loai === 'chong-chu') { l.sua = []; l.cachSua += ` (Bản ${khungTep} khác khung đang dựng ${d.xuat.khung}: datKhung ${khungTep} rồi soát lại để sửa tự động.)`; }
+  }
+  // Các khung sẽ xuất thêm: chỉ phần bố cục, mã lỗi + mô tả gắn tên khung.
+  const coDanLai = d.lop.some((l) => l.danLai);
+  const them = (dsKhung ?? (coDanLai && (d.xuat.khung === '16:9' || d.xuat.khung === '9:16') ? [d.xuat.khung === '16:9' ? '9:16' : '16:9'] as KhungXuat[] : []))
+    .filter((k, i, a) => KHUNG_SOAT.includes(k) && k !== khungTep && a.indexOf(k) === i);
+  for (const k of them) {
+    const dk = doiKhung(d, k);
+    const kk = kichThuocXuat(d.xuat.chatLuong, k, md.rong ?? 1920, md.cao ?? 1080);
+    for (const l of soatBoCuc({ duAn: dk, tong, tu, cau: n.cauVi, hop: doHopChu(dk, n.cauVi, kk.rong, kk.cao, tong) }, { rong: kk.rong, cao: kk.cao })) {
+      loi.push({
+        ...l, ma: `${k}:${l.ma}`, moTa: `[Bản ${k}] ${l.moTa}`,
+        // Bản khung khác tự dàn lại + né chồng lúc xuất; còn lỗi ⇒ chỗ trống không đủ — cần người quyết.
+        sua: [], cachSua: `${l.cachSua} (Bản ${k}: mẫu motion / caption tự dàn khi xuất; còn lỗi ⇒ datKhung ${k} rồi sửa tay hoặc rút gọn chữ.)`,
+      });
+    }
+  }
+  loi.sort((p, q) => (p.muc === q.muc ? (p.t ?? -1) - (q.t ?? -1) : p.muc === 'loi' ? -1 : 1));
   // Thông số của CHÍNH bản đã soát (preset đọc từ tên tệp) ⇒ xuất lại sau khi sửa ra đúng cỡ/preset đó.
   // Soát CHỈ DỰ ÁN (không đo tệp) giữ thông số của bản đã soát trước đó cùng mục — không thì sua_loi_soat { tuXuat }
   // rơi về khung/chất lượng dự án (đo 15/12, H3: soát TikTok 1080×1920 → soát chiDuAn → xuất lại ra 9:16 720p).
@@ -100,7 +133,8 @@ const gonLoi = (l: LoiSoat) => ({
 });
 
 const soatBanXuat: XuLyCongCu = async (o, n) => {
-  const r = await chaySoat(n, typeof o.tep === 'string' && o.tep ? o.tep : null, o.chiDuAn === true);
+  const dsKhung = Array.isArray(o.khung) ? o.khung.filter((k): k is KhungXuat => typeof k === 'string' && KHUNG_SOAT.includes(k as KhungXuat)) : undefined;
+  const r = await chaySoat(n, typeof o.tep === 'string' && o.tep ? o.tep : null, o.chiDuAn === true, dsKhung);
   if (typeof r === 'string') return { loi: r };
   const soLoi = r.loi.filter((x) => x.muc === 'loi').length;
   // Toàn bộ chữ người xem sẽ đọc — để model soát thêm chính tả/ngữ nghĩa mà luật cục bộ không bắt được.

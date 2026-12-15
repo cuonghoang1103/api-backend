@@ -13,7 +13,9 @@
  */
 import type { Lenh } from './lenh';
 import { gomCum, type Tu } from './phuDeDong';
-import { rongChuUoc, vungAnToan, BRAND_MOTION_MAC_DINH, type BrandMotion } from './thuVienMotion';
+import { rongChuUoc, BRAND_MOTION_MAC_DINH, type BrandMotion } from './thuVienMotion';
+import { rongGiuaAnToan } from './vungNenTang';
+import type { DanLai } from './danLai';
 
 export type KieuCaption = 'hormozi' | 'mrbeast';
 export const KIEU_CAPTION: Record<KieuCaption, { ten: string; moTa: string }> = {
@@ -109,23 +111,31 @@ export interface TuyChonCaption {
   co?: number;
   mauNhan?: string;
   font?: string;
+  /** Tỉ lệ video nguồn (ghi vào neo dàn lại — khung "Tỉ lệ gốc"). */
+  rGoc?: number;
 }
 
 const laMau = (v: unknown): v is string => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v);
 const tron3 = (x: number) => Math.max(0, Math.round(x * 1000) / 1000);
 
-/** Cỡ chữ lớn nhất ≤ coMax để dòng (có từ nhấn phóng `ph`) vừa `tiLe` bề rộng vùng an toàn. */
-function coVuaDong(R: number, ds: string[], nhan: Set<number>, ph: number, coMax: number, tiLe = 0.92): number {
-  const v = vungAnToan(R);
-  const rongPx = (v.x1 - v.x0) * (R >= 1 ? 1080 * R : 1080);
+/** Cỡ chữ lớn nhất ≤ coMax để dòng (có từ nhấn phóng `ph`) CĂN GIỮA vừa `tiLe` bề rộng vùng an toàn. */
+export function coVuaDong(R: number, ds: string[], nhan: Set<number>, ph: number, coMax: number, tiLe = 0.92): number {
+  const rongPx = rongGiuaAnToan(R) * (R >= 1 ? 1080 * R : 1080);
   const w1 = ds.reduce((s, w, i) => s + rongChuUoc(w, 1) * (nhan.has(i) ? ph : 1), 0) + 0.3 * Math.max(0, ds.length - 1);
   return Math.max(28, Math.min(coMax, Math.floor((rongPx * tiLe) / Math.max(1e-6, w1))));
 }
 
+/** Cỡ tối đa + vị trí dọc mặc định của caption / chữ động — dùng khi chèn VÀ khi dàn lại theo khung mới. */
+export const coMaxCaption = (kieu: string, R: number): number => (kieu === 'hormozi' ? (R < 0.8 ? 96 : 78) : (R < 0.8 ? 124 : 100));
+export const yCaption = (R: number): number => (R < 0.8 ? 0.68 : 0.8);
+export const phongCaption = (kieu: string): number => (kieu === 'hormozi' ? 1.3 : 1.4);
+export const coMaxKinetic = (R: number): number => (R < 0.8 ? 170 : 150);
+export const yKinetic = (R: number): number => (R < 0.8 ? 0.42 : 0.45);
+export const TI_LE_KINETIC = 0.9;
+
 /** Caption kiểu Hormozi / MrBeast từ mốc từng từ (giây dựng) ⇒ lệnh themChu, tên lớp `Phụ đề động N`. */
 export function lenhCaption(tu: Tu[], kieu: KieuCaption, o: TuyChonCaption = {}): Lenh[] {
   const R = typeof o.R === 'number' && o.R > 0.2 && o.R < 5 ? o.R : 16 / 9;
-  const doc = R < 0.8;
   const hz = kieu === 'hormozi';
   const cumTu = gomCum(tu, hz ? 3 : 2);
   // Chỉ số toàn cục ⇒ chọn từ khoá một lượt trên cả bài.
@@ -135,7 +145,7 @@ export function lenhCaption(tu: Tu[], kieu: KieuCaption, o: TuyChonCaption = {})
   const nhanToan = new Set(chonTuKhoa(phang.map((x) => x.w), cumChiSo, o.tuKhoa));
   const bangEmoji = typeof o.emoji === 'object' && o.emoji ? Object.fromEntries(Object.entries(o.emoji).map(([a, b]) => [chuanTu(a), String(b).slice(0, 8)])) : null;
   const coEmoji = !hz && o.emoji !== false;
-  const ph = hz ? 1.3 : 1.4;
+  const ph = phongCaption(kieu);
   const mauNhan = laMau(o.mauNhan) ? o.mauNhan : hz ? '#ffe14d' : '#ffd400';
   const font = typeof o.font === 'string' && /^[A-Za-z0-9][A-Za-z0-9 ]{0,39}$/.test(o.font) ? o.font : hz ? 'Montserrat' : 'Bangers';
   return cumTu.map((cum, i) => {
@@ -152,12 +162,13 @@ export function lenhCaption(tu: Tu[], kieu: KieuCaption, o: TuyChonCaption = {})
       const e = j !== undefined ? (bangEmoji?.[chuanTu(cum[j].w)] ?? emojiCho(cum[j].w)) : null;
       if (e) { ds.push(e); moc.push(moc[j] + 0.08); }
     }
-    const coMax = typeof o.co === 'number' ? o.co : hz ? (doc ? 96 : 78) : (doc ? 124 : 100);
+    const coMax = typeof o.co === 'number' ? o.co : coMaxCaption(kieu, R);
     const co = coVuaDong(R, ds, nhan, ph, coMax);
+    const danLai: DanLai = { nhom: 'caption', loai: 'caption', ma: kieu, i, r: R, ...(o.rGoc ? { rGoc: o.rGoc } : {}), ts: { ...(typeof o.y === 'number' ? { y: o.y } : {}), ...(typeof o.co === 'number' ? { co: o.co } : {}) } };
     return {
       loai: 'themChu', noiDung: ds.join(' '), batDau: dau, ketThuc,
       kieu: {
-        ten: `Phụ đề động ${i + 1}`, font, co, dam: true, mau: '#ffffff', y: typeof o.y === 'number' ? o.y : doc ? 0.68 : 0.8,
+        ten: `Phụ đề động ${i + 1}`, font, co, dam: true, mau: '#ffffff', y: typeof o.y === 'number' ? o.y : yCaption(R), danLai,
         vien: { bat: true, mau: '#000000', day: hz ? 8 : 11 }, bong: true,
         ...(hz ? {} : { xoay: i % 2 ? 3 : -3 }),
         chuDong: { kieu: hz ? 'pop-tu' : 'nay-tu', tu: moc, daiTu: hz ? 0.16 : 0.26, mauTu: [], nhoe: false, nhan: [...nhan], mauNhan, phongNhan: ph },
@@ -172,6 +183,7 @@ export interface TuyChonKinetic {
   tuKhoa?: string[];
   /** Tối đa số từ mỗi lần hiện (1..4, mặc định 2 — chữ to hơn). */
   toiDa?: number;
+  rGoc?: number;
 }
 
 /**
@@ -180,7 +192,6 @@ export interface TuyChonKinetic {
  */
 export function lenhChuDongTuLoi(tu: Tu[], tuGiay: number, denGiay: number, kieu: KieuKinetic, o: TuyChonKinetic = {}): Lenh[] {
   const R = typeof o.R === 'number' && o.R > 0.2 && o.R < 5 ? o.R : 16 / 9;
-  const doc = R < 0.8;
   const trong = tu.filter((x) => x.a >= tuGiay - 0.05 && x.a < denGiay);
   if (!trong.length) return [];
   const cumTu = gomCum(trong, Math.max(1, Math.min(4, Math.round(o.toiDa ?? 2))));
@@ -203,11 +214,12 @@ export function lenhChuDongTuLoi(tu: Tu[], tuGiay: number, denGiay: number, kieu
     const ds = cum.map((x) => x.w.trim().toLocaleUpperCase('vi'));
     const nhan = new Set<number>();
     cumChiSo[i].forEach((g, j) => { if (nhanToan.has(g)) nhan.add(j); });
-    const co = coVuaDong(R, ds, nhan, ph, doc ? 170 : 150, 0.9);
+    const co = coVuaDong(R, ds, nhan, ph, coMaxKinetic(R), TI_LE_KINETIC);
+    const danLai: DanLai = { nhom: `kin-${Math.round(tuGiay * 100)}`, loai: 'kinetic', ma: kieu, i, r: R, ...(o.rGoc ? { rGoc: o.rGoc } : {}) };
     return {
       loai: 'themChu', noiDung: ds.join(' '), batDau: dau, ketThuc,
       kieu: {
-        ten: `Chữ động · ${ds.join(' ').slice(0, 30)}`, font, co, dam: true, mau: mChu, y: doc ? 0.42 : 0.45, x: 0.5,
+        ten: `Chữ động · ${ds.join(' ').slice(0, 30)}`, font, co, dam: true, mau: mChu, y: yKinetic(R), x: 0.5, danLai,
         vien: { bat: true, mau: '#000000', day: 6 }, bong: true,
         hoatHinh: { vao: 'khong', ra: 'mo', daiVao: 0.1, daiRa: 0.12 },
         chuDong: {

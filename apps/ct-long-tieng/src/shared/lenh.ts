@@ -20,6 +20,8 @@ import { chuanHoaLamSach, LS_MAC_DINH } from './lamSachThu';
 import { apPreset, chuanHoaKfAm, KENH, kfHaDoan, suaKenh, type DiemAm, type KenhId } from './mixer';
 import { laTepLottie, laTepMoHinh, loiClipMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { laMaMotion, MOI_MA_MOTION, taoMotion, type ThamSoMotion } from './motion';
+import { timMauThuVien } from './thuVienMotion';
+import { danLaiTheoKhung, khungSangNguon, neChong, rGocCuaDuAn } from './danKhung';
 import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import { doanGocMay } from './dongBo';
 import { catTuDung, chenCat, chuanHoaCat, chuanHoaMulticam, datGocKhoang, doiGocDoan, nguonGoc1Tai } from './multicam';
@@ -47,7 +49,7 @@ export type Lenh =
   | { loai: 'themChu3d'; noiDung?: string; batDau: number; ketThuc?: number; kieu?: PhanLop; baChieu?: Partial<BaChieu> }
   | { loai: 'themLottie'; tep: string; tiLe: number; dai?: number; batDau: number; ketThuc?: number; kieu?: PhanLop; khoId?: string; lottie?: Partial<LopLottie> }
   | { loai: 'themMoHinh3d'; tep: string; batDau: number; ketThuc?: number; kieu?: PhanLop; khoId?: string; moHinh?: Partial<LopMoHinh>; baChieu?: Partial<BaChieu> }
-  | ({ loai: 'themMotion'; tiLe?: number } & ThamSoMotion)
+  | ({ loai: 'themMotion'; tiLe?: number; rGoc?: number } & ThamSoMotion)
   | { loai: 'suaLop'; id: string; thayDoi: PhanLop }
   | { loai: 'datKhoa'; id: string; t: number; thayDoi?: Partial<Omit<KhoaHinh, 't'>> }
   | { loai: 'xoaKhoa'; id: string; t?: number }
@@ -122,7 +124,7 @@ export type Lenh =
   | LenhAmTuDong
   | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
-  | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number }
+  | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number; danLai?: boolean }
   | { loai: 'datXuat'; chatLuong?: ChatLuong; kemPhuDeMem?: boolean }
   | { loai: 'datAnhBia'; bat?: boolean; t?: number }
   // Mặt nạ trên clip / video phủ (J3, shared/lenhMatNa.ts)
@@ -201,7 +203,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   ...MO_TA_LENH_AM_TU_DONG,
   catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
-  datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
+  datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt). Đổi khung ⇒ mẫu motion / caption / chữ động TỰ DỰNG LẠI theo vùng an toàn mới (callout giữ đúng điểm chỉ) và tự né nhau; danLai true = chỉ dàn lại + né chồng ở khung hiện tại.',
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
   datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
   ...MO_TA_LENH_MAT_NA,
@@ -288,15 +290,28 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'themMotion': {
       if (!laMaMotion(lenh.mau)) return { duAn: d, loi: `Không có mẫu motion "${String(lenh.mau)}" (có: ${MOI_MA_MOTION.join(', ')}).` };
       const R = so(lenh.tiLe) && lenh.tiLe > 0 ? lenh.tiLe : d.xuat.khung === '9:16' ? 9 / 16 : d.xuat.khung === '1:1' ? 1 : 16 / 9;
+      // K4b — mẫu thư viện: mọi lớp mang neo dàn lại (mã mẫu + tham số + tỉ lệ) ⇒ đổi khung dựng lại, không kéo giãn.
+      const tv = timMauThuVien(lenh.mau);
+      const rGoc = so(lenh.rGoc) && lenh.rGoc > 0.2 && lenh.rGoc < 5 ? lenh.rGoc : rGocCuaDuAn(d);
+      const diem: [number, number] | undefined = Array.isArray(lenh.diem) && so(lenh.diem[0]) && so(lenh.diem[1]) ? [lenh.diem[0], lenh.diem[1]] : undefined;
+      const nhom = `m${1 + Math.max(0, ...d.lop.map((l) => Number(/^m(\d+)$/.exec(l.danLai?.nhom ?? '')?.[1] ?? 0)))}`;
+      const ts = tv ? {
+        ...pick(L, ['batDau', 'ketThuc', 'chu', 'mau1', 'mau2', 'tu', 'den', 'brand']),
+        ...(diem ? { diem, ...(rGoc ? { diemNguon: khungSangNguon(diem, d.xuat, R, rGoc) } : {}) } : {}),
+      } : undefined;
       let x = d;
       let dau: string | undefined;
-      for (const tho of taoMotion(lenh, R)) {
-        const kq = themLop(x, tho);
+      for (const [i, tho] of taoMotion(lenh, R).entries()) {
+        const kq = themLop(x, tv ? { ...tho, danLai: { nhom, loai: 'mau', ma: lenh.mau, i, r: R, ...(rGoc ? { rGoc } : {}), ts } } : tho);
         if (kq.loi) return { duAn: d, loi: kq.loi };
         x = kq.duAn;
+        const moi = x.lop[x.lop.length - 1];
+        if (moi.danLai && moi.loai === 'chu') x = { ...x, lop: [...x.lop.slice(0, -1), { ...moi, danLai: { ...moi.danLai, nd: moi.noiDung } }] };
         dau ??= kq.idMoi;
       }
-      return dau ? { duAn: x, idMoi: dau } : { duAn: d, loi: 'Mẫu motion không sinh ra lớp nào.' };
+      if (!dau) return { duAn: d, loi: 'Mẫu motion không sinh ra lớp nào.' };
+      // Né caption / mẫu khác đang hiện cùng lúc (mẫu mới ưu tiên thấp hơn caption + lớp tự đặt).
+      return { duAn: tv ? neChong(x, R).duAn : x, idMoi: dau };
     }
     case 'themNhan': {
       const ky = typeof lenh.kyTu === 'string' && lenh.kyTu ? lenh.kyTu : NHAN_DAN[0];
@@ -872,8 +887,15 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     }
     case 'datPhuDe':
       return { duAn: chuanHoaDuAn({ ...d, phuDe: { ...d.phuDe, ...thayDoiCua(lenh) } }) }; // ghi phẳng {loai, bat:false} cũng áp dụng (M1)
-    case 'datKhung':
-      return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['khung', 'cachVua', 'reX', 'reY']) } }) };
+    case 'datKhung': {
+      const d2 = chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['khung', 'cachVua', 'reX', 'reY']) } });
+      // K4b — đổi khung ⇒ mẫu motion / caption / chữ động dựng lại theo vùng an toàn mới + né chồng; đổi vùng cắt ⇒
+      // callout chỉ lại đúng điểm trên video. danLai true (khung không đổi) = chỉ dàn lại + né chồng ngay.
+      const doiKhung = d2.xuat.khung !== d.xuat.khung;
+      const doiCat = d2.xuat.cachVua !== d.xuat.cachVua || d2.xuat.reX !== d.xuat.reX || d2.xuat.reY !== d.xuat.reY;
+      if (!doiKhung && !doiCat && lenh.danLai !== true) return { duAn: d2 };
+      return { duAn: danLaiTheoKhung(d2, { dungLai: doiCat }).duAn };
+    }
     case 'chuyenCanhTatCa': {
       if (d.chuoi.length < 2) return { duAn: d, loi: 'Cần ít nhất hai clip mới có chỗ nối.' };
       const ch = lenh.kieu ? chuanHoaChuyen({ kieu: lenh.kieu, dai: so(lenh.dai) ? lenh.dai : 0.5 }) : null;

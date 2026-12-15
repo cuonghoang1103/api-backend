@@ -63,6 +63,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'mixer', 'do_am',
   // cong-cu/motion.json (K4 — mẫu motion creator, caption Hormozi/MrBeast, kinetic từ lời)
   'mau_motion', 'chu_dong_tu_loi', 'kieu_caption',
+  // K4b — tự dàn lại mẫu motion / caption theo khung + né chồng
+  'dan_lai_khung',
   // cong-cu/multicam.json
   'multicam_tao', 'multicam_chuyen', 'multicam_tu_dong',
   // cong-cu/nhac-chu.json

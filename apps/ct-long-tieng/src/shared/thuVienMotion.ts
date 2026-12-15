@@ -13,6 +13,7 @@
  *
  * THUẦN: không DOM. Nút "Đăng ký / Theo dõi / chuông" chỉ là HÌNH + CHỮ tự dựng, không dùng logo của nền tảng nào.
  */
+import { rongGiuaAnToan, vungAnToanTiLe, type Vung } from './vungNenTang';
 import type { BaChieu, ChatLieu3d } from './baChieu';
 
 export type NhomMauMotion = 'tieu-de' | 'lower-third' | 'keu-goi' | 'hashtag' | 'callout' | 'dem-nguoc' | 'outro';
@@ -68,17 +69,17 @@ const laFont = (v: unknown): v is string => typeof v === 'string' && /^[A-Za-z0-
 const so = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const kep = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-/** Vùng an toàn (toạ độ khung 0..1) theo tỉ lệ rộng/cao. */
-export function vungAnToan(R: number): { x0: number; x1: number; y0: number; y1: number } {
-  if (R < 0.8) return { x0: 0.06, x1: 0.88, y0: 0.1, y1: 0.8 };
-  if (R < 1.2) return { x0: 0.06, x1: 0.94, y0: 0.07, y1: 0.9 };
-  return { x0: 0.05, x1: 0.95, y0: 0.06, y1: 0.94 };
-}
+/** Vùng an toàn (toạ độ khung 0..1) theo tỉ lệ rộng/cao — bảng chung `vungNenTang.ts` (cùng số với Soát). */
+export const vungAnToan = (R: number): Vung => vungAnToanTiLe(R);
 
-/** Bề rộng ƯỚC của dòng chữ theo px ở khung 1080 (chữ đậm; IN HOA rộng hơn — đo Be Vietnam Pro Bold ≈ 0,55–0,62 em, lấy dư). Dùng để chọn cỡ chữ vừa vùng an toàn. */
+/**
+ * Bề rộng ƯỚC của dòng chữ theo px ở khung 1080 — dùng để chọn cỡ chữ vừa vùng an toàn. Đo thật (canvas trong app,
+ * 15/12): Montserrat 800 IN HOA 0,78–0,80 em/ký tự ("CÔNG CỤ ĐÓNG" 848 px ở cỡ 100), Be Vietnam Pro 800 0,76; thường
+ * 0,55–0,60. Hệ số IN HOA cũ 0,66 hụt ~15 % ⇒ caption Hormozi khung dọc lấn cột nút TikTok (K4b).
+ */
 export const rongChuUoc = (s: string, co: number): number => {
   let w = 0;
-  for (const ch of s) w += /[A-ZĐÀ-Ỹ0-9]/.test(ch) && ch === ch.toUpperCase() && ch !== ch.toLowerCase() ? 0.66 : /\s/.test(ch) ? 0.3 : /[\u{1F300}-\u{1FAFF}☀-➿]/u.test(ch) ? 1.25 : 0.6;
+  for (const ch of s) w += /[A-ZĐÀ-Ỹ0-9]/.test(ch) && ch === ch.toUpperCase() && ch !== ch.toLowerCase() ? 0.8 : /\s/.test(ch) ? 0.3 : /[\u{1F300}-\u{1FAFF}☀-➿]/u.test(ch) ? 1.25 : 0.6;
   return w * co;
 };
 
@@ -602,7 +603,8 @@ export function taoMauThuVien(ma: string, ts: ThamSoThuVien, R: number): LopTho[
   const fx = (px: number) => (px * Math.min(r, 1)) / (1080 * r);
   const fy = (px: number) => (px * Math.min(r, 1)) / 1080;
   const v = vungAnToan(r);
-  const rongPx = (v.x1 - v.x0) * (r >= 1 ? 1080 * r : 1080);
+  // Khối căn giữa khung ⇒ bề rộng ĐỐI XỨNG quanh 0,5 (vùng dọc lệch phải vì cột nút của app).
+  const rongPx = rongGiuaAnToan(r) * (r >= 1 ? 1080 * r : 1080);
   const caoPx = (v.y1 - v.y0) * (r >= 1 ? 1080 : 1080 / r);
   const bm = ts.brand?.mau ?? {};
   const bf = ts.brand?.font ?? {};

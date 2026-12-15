@@ -52,5 +52,18 @@
       "additionalProperties": false
     },
     "hetGioMs": 60000
+  },
+  {
+    "name": "dan_lai_khung",
+    "description": "TỰ DÀN LẠI mẫu motion / caption Hormozi-MrBeast / chữ động theo khung + vùng an toàn TikTok/Reels/Shorts (tránh 12% trên, 20% dưới, cột nút 15% phải), rồi NÉ CHỒNG theo thứ tự ưu tiên (lớp tự đặt + caption + callout giữ chỗ; chữ động; lower third / tiến độ / hashtag / đăng ký; tiêu đề / outro dời lên/xuống chỗ trống). Mẫu được DỰNG LẠI ở tỉ lệ mới (không kéo giãn; tiêu điểm vẫn tròn, callout chỉ đúng điểm trên video). khung = một khung ⇒ đổi khung bản xuất (như datKhung) + dàn lại; bỏ trống ⇒ dàn lại + né chồng ở khung hiện tại. chiXem = true ⇒ KHÔNG đổi gì, báo trước cho từng khung trong mảng khung (vd [\"16:9\",\"9:16\"]): nhóm dời, lớp không còn chỗ, cặp chữ còn chồng. Đổi khung bằng datKhung / mo_xuat khung / xuất nhiều preset cũng tự dàn lại — công cụ này để xem / ép dàn lại.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "khung": { "oneOf": [ { "type": "string", "enum": ["16:9", "9:16", "1:1", "goc"] }, { "type": "array", "items": { "type": "string", "enum": ["16:9", "9:16", "1:1", "goc"] } } ] },
+        "chiXem": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 30000
   }
 ]

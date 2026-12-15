@@ -29,6 +29,7 @@ import { chuanHoaMulticam, type Multicam } from './multicam';
 import { chuanHoaCauHinhVai, chuanHoaDsKhoi, chuanHoaNhomMuc, donKhoi, type CauHinhVai, type Khoi } from './vai';
 import { chuanHoaHinhMoRong, KIEU_HINH, type HinhMoRong } from './hinh';
 import { chuanHoaBieuThuc, type BieuThuc } from './bieuThuc';
+import { chuanHoaDanLai, type DanLai } from './danLai';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
@@ -68,6 +69,8 @@ interface LopGoc {
   vai?: string;
   /** Biểu thức số theo thuộc tính (J4, `shared/bieuThuc.ts`): wiggle / loop / time / lop("id").x… — không eval JS. */
   bieuThuc?: BieuThuc;
+  /** K4b — neo dàn lại của lớp sinh từ mẫu motion / caption / chữ động (`danLai.ts`): đổi khung ⇒ dựng lại, không kéo giãn. */
+  danLai?: DanLai;
 }
 
 export type HinhMatNa = 'tron' | 'chu-nhat' | 'ngang' | 'doc';
@@ -566,7 +569,8 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
     ketThuc: Math.max(batDau + 0.1, so(o.ketThuc, batDau + 5, 0, VO_HAN)),
     x: so(o.x, 0.5, -0.5, 1.5),
     y: so(o.y, 0.5, -0.5, 1.5),
-    rong: so(o.rong, 0.2, 0.01, 2),
+    // Trần 4 (không phải 2): lớp tối VUÔNG theo pixel của tiêu điểm cần cạnh dài 2× cạnh dài khung = 3,56 ở trục ngắn (K4b).
+    rong: so(o.rong, 0.2, 0.01, 4),
     doMo: so(o.doMo, 1, 0, 1),
     xoay: so(o.xoay, 0, -180, 180),
     an: bool(o.an, false),
@@ -581,6 +585,8 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
   if (typeof o.hoaTron === 'string' && o.hoaTron in HOA_TRON) goc.hoaTron = o.hoaTron as HoaTron;
   const bt = chuanHoaBieuThuc(o.bieuThuc);
   if (bt) goc.bieuThuc = bt;
+  const dl = chuanHoaDanLai(o.danLai);
+  if (dl) goc.danLai = dl;
   Object.assign(goc, chuanHoaNhomMuc(o));
   const nen = (typeof o.nen === 'object' && o.nen ? o.nen : {}) as Record<string, unknown>;
   const vien = (typeof o.vien === 'object' && o.vien ? o.vien : {}) as Record<string, unknown>;
@@ -612,7 +618,7 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
       return {
         ...goc, loai: 'hinh',
         kieu,
-        cao: so(o.cao, 0.2, 0.005, 2),
+        cao: so(o.cao, 0.2, 0.005, 4),
         mau: mau(o.mau, '#22d3e6'),
         doMoNen: so(o.doMoNen, 1, 0, 1),
         mauVien: mau(o.mauVien, '#22d3e6'),

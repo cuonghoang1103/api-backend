@@ -12,6 +12,7 @@ import { chuDemSo } from '../../shared/baChieu';
 import { veLopDong } from './lopDong';
 import { veBangDuongMoi, veHinhMoi } from './veHinh';
 import type { TrangThaiHinh } from '../../shared/hoatHinh';
+import { rongGiuaAnToan, VUNG_UI_DOC_CHUNG } from '../../shared/vungNenTang';
 
 /** Mô-đun three.js (chữ/logo 3D, parallax) nạp ĐỘNG khi dự án có lớp cần — hỏng thì lớp vẽ 2D, app vẫn chạy. */
 let m3d: typeof import('./baChieu') | null = null;
@@ -377,7 +378,8 @@ function ngatDong(c: Ctx, chu: string, rongMax: number): string[] {
 
 /**
  * Bố trí phụ đề đốt (dòng đã ngắt + mép trên): cùng một chỗ cho vẽ và cho đo hộp (Soát trước khi giao).
- * `vungAnToan` ⇒ khung dọc giữ trong vùng an toàn TikTok/Reels (dưới 22 %, trên 13 %, rộng ≤ 70 % giữa khung).
+ * `vungAnToan` ⇒ khung dọc giữ trong vùng an toàn TikTok/Reels/Shorts — bảng chung `vungNenTang.ts` (+ đệm 1–2 %: dưới 22 %,
+ * trên 13 %, rộng ≤ 70 % giữa khung).
  */
 function boTriPhuDe(c: Ctx, k: KieuPhuDe, cauVi: string | null, cauGoc: string | null, W: number, H: number): { dong: Array<{ chu: string; px: number; mau: string }>; y: number; tongCao: number } | null {
   const s = Math.min(W, H) / 1080;
@@ -388,14 +390,14 @@ function boTriPhuDe(c: Ctx, k: KieuPhuDe, cauVi: string | null, cauGoc: string |
   if (!khoi.length) return null;
   if (k.viTri === 'tren') khoi.reverse();
   const anToan = !!k.vungAnToan && H > W * 1.3;
-  const rongMax = W * (anToan ? 0.7 : 0.86);
+  const rongMax = W * (anToan ? rongGiuaAnToan(W / H) : 0.86);
   const dong: Array<{ chu: string; px: number; mau: string }> = [];
   for (const b of khoi) {
     c.font = `600 ${b.px}px "${k.font}", "Be Vietnam Pro", sans-serif`;
     for (const d of ngatDong(c, b.chu, rongMax)) dong.push({ chu: d, px: b.px, mau: b.mau });
   }
   const tongCao = dong.reduce((t, d) => t + d.px * 1.28, 0);
-  const y = k.viTri === 'tren' ? H * (anToan ? 0.13 : 0.06) : H * (anToan ? 0.78 : 0.94) - tongCao;
+  const y = k.viTri === 'tren' ? H * (anToan ? VUNG_UI_DOC_CHUNG.tren + 0.01 : 0.06) : H * (anToan ? 1 - VUNG_UI_DOC_CHUNG.duoi - 0.02 : 0.94) - tongCao;
   return { dong, y, tongCao };
 }
 

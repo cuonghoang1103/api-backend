@@ -25,6 +25,7 @@ import type { BanXuatRieng } from './congCu/g1';
 import { moSoat } from './SoatGoiDangBai';
 import { ChonXuatTieng } from './ChonXuatTieng';
 import { DINH_DANG_TIENG, laTepTieng, type DinhDangTieng } from '../../shared/xuatTieng';
+import { danLaiTheoKhung } from '../../shared/danKhung';
 
 type KetXuat = { ok: boolean; tep?: string; loi?: string };
 
@@ -74,6 +75,8 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
 
   /** Xuất MỘT bản theo `dVao` (khung/chất lượng lấy từ dVao.xuat) — trả khi ffmpeg xong/lỗi/huỷ. */
   const chung = { tong, cauVi, cauGoc };
+  // K4b — khung đang dựng: bản xuất khác khung (nhiều tỉ lệ / hook theo preset) ⇒ mẫu motion + caption dựng lại theo khung đó.
+  const khungDangDung = duAn.xuat;
   const xuatMot = async (dVao: DuAn, nhan?: string, rieng?: BanXuatRieng, chiTieng?: DinhDangTieng): Promise<KetXuat> => {
     // Biến thể (hook A/B…): chuỗi khác bản đang mở ⇒ độ dài + phụ đề trên timeline của riêng nó.
     const { tong, cauVi, cauGoc } = rieng ?? chung;
@@ -91,7 +94,8 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
       if (!r.ok) { phien.current = null; cho.current.delete(mo.phien); datLoi(r.loi ?? 'Không bắt đầu được ffmpeg.'); return { ok: false, loi: r.loi ?? 'Không bắt đầu được ffmpeg.' }; }
       return ket;
     }
-    let duAn = dVao;
+    const khacKhung = dVao.xuat.khung !== khungDangDung.khung || dVao.xuat.cachVua !== khungDangDung.cachVua;
+    let duAn = khacKhung ? danLaiTheoKhung(dVao, { dungLai: true }).duAn : dVao;
     const { rong, cao } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, vw, vh);
     // Sticker động: giải mã đủ khung trước, đánh dấu lớp "động" để mỗi khung hình một ảnh phủ.
     for (const l of duAn.lop) {

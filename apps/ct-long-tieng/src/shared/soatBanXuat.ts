@@ -9,13 +9,15 @@ import type { Lenh } from './lenh';
 import type { Tu } from './phuDeDong';
 import { daiDung, nguonTai } from './toc';
 import { apSuaChinhTa, soatChinhTa, type LoiChinhTa } from './chinhTa';
+import { VUNG_UI_DOC_CHUNG } from './vungNenTang';
+import { laLopNen, TEN_UU_TIEN, uuTienLop } from './danKhung';
 
 export const LUFS_DICH = -14;
 export const LUFS_DUNG_SAI = 1;
 export const TRAN_TRUE_PEAK = -1;
 export const LANG_TOI_DA = 1.5;
-/** Vùng UI của TikTok / Reels / Shorts trên khung 9:16 (phần khung bị che). */
-export const VUNG_UI_DOC = { tren: 0.12, duoi: 0.2, phai: 0.15, trai: 0.04 } as const;
+/** Vùng UI của TikTok / Reels / Shorts trên khung 9:16 (phần khung bị che) — bảng chung `vungNenTang.ts`. */
+export const VUNG_UI_DOC = VUNG_UI_DOC_CHUNG;
 
 export interface Doan { a: number; b: number }
 /** Một khung đo 100 ms của ebur128: t (giây cuối khung), M = độ lớn tức thời (LUFS, cửa sổ 400 ms), tp/sp = đỉnh thật / đỉnh mẫu lớn nhất các kênh trong khung (dBFS). */
@@ -39,9 +41,9 @@ export interface DoBanXuat {
   dung: Doan[];
 }
 
-export type LoaiLoiSoat = 'do-lon' | 'dinh-vo' | 'lech-phu-de' | 'vung-an-toan' | 'khung-den' | 'dung-hinh' | 'chinh-ta' | 'im-lang' | 'nhac-che';
+export type LoaiLoiSoat = 'do-lon' | 'dinh-vo' | 'lech-phu-de' | 'vung-an-toan' | 'chong-chu' | 'khung-den' | 'dung-hinh' | 'chinh-ta' | 'im-lang' | 'nhac-che';
 export const TEN_LOAI_SOAT: Record<LoaiLoiSoat, string> = {
-  'do-lon': 'Độ lớn tổng', 'dinh-vo': 'Đỉnh tiếng bị vỡ', 'lech-phu-de': 'Phụ đề lệch tiếng', 'vung-an-toan': 'Tràn vùng an toàn',
+  'do-lon': 'Độ lớn tổng', 'dinh-vo': 'Đỉnh tiếng bị vỡ', 'lech-phu-de': 'Phụ đề lệch tiếng', 'vung-an-toan': 'Tràn vùng an toàn', 'chong-chu': 'Chữ chồng chữ',
   'khung-den': 'Khung đen', 'dung-hinh': 'Đứng hình', 'chinh-ta': 'Chính tả', 'im-lang': 'Im lặng quá lâu', 'nhac-che': 'Nhạc che tiếng nói',
 };
 
@@ -53,6 +55,8 @@ export type SuaSoat =
   | { kieu: 'cat-lang'; a: number; b: number }
   | { kieu: 'doi-lop'; id: string; x?: number; y?: number; co?: number }
   | { kieu: 'phu-de-an-toan' }
+  /** Dàn lại mẫu motion / caption theo khung + né chồng (lệnh datKhung danLai). */
+  | { kieu: 'ne-chong' }
   | { kieu: 'doi-thoi-gian-lop'; id: string; batDau: number; ketThuc: number }
   | { kieu: 'sua-chu-lop'; id: string; noiDung: string }
   | { kieu: 'sua-phu-de'; t: number; chu: string };
@@ -383,6 +387,56 @@ function soatVung(dl: DuLieuSoat, rong: number, cao: number, out: LoiSoat[]): vo
   }
 }
 
+/**
+ * Chữ chồng chữ (K4b): hai lớp chữ cùng lúc trên màn hình mà hộp (đo bằng hàm vẽ) giao nhau. Bỏ cặp cùng một mẫu
+ * (xếp sát cố ý) và lớp nền phủ khung. Có lớp mẫu / caption ⇒ sửa = né chồng tự động; hai lớp tự đặt ⇒ dời lớp ưu
+ * tiên thấp hơn lên / xuống chỗ trống gần nhất trong vùng an toàn.
+ */
+function soatChong(dl: DuLieuSoat, rong: number, cao: number, out: LoiSoat[]): void {
+  const v = vungAnToan(dl.duAn.xuat.khung, rong, cao);
+  const lop = new Map(dl.duAn.lop.map((l) => [l.id, l]));
+  const ds = dl.hop.filter((h) => h.id !== 'phu-de' && h.b > 0 && h.a < dl.tong && lop.has(h.id) && !laLopNen(lop.get(h.id)!));
+  const e = 0.004;
+  let dem = 0;
+  for (let i = 0; i < ds.length && dem < 30; i += 1) for (let j = i + 1; j < ds.length && dem < 30; j += 1) {
+    const p = ds[i];
+    const q = ds[j];
+    const lp = lop.get(p.id)!;
+    const lq = lop.get(q.id)!;
+    if (lp.danLai && lq.danLai && lp.danLai.nhom === lq.danLai.nhom) continue;
+    const a = Math.max(p.a, q.a);
+    const b = Math.min(p.b, q.b);
+    if (b - a < 0.05) continue;
+    if (!(p.x0 < q.x1 - e && q.x0 < p.x1 - e && p.y0 < q.y1 - e && q.y0 < p.y1 - e)) continue;
+    // Lớp phải nhường = ưu tiên thấp hơn (số lớn hơn); bằng nhau ⇒ lớp vào sau.
+    const [nhuong, giu, lN] = uuTienLop(lq) > uuTienLop(lp) || (uuTienLop(lq) === uuTienLop(lp) && q.a >= p.a) ? [q, p, lq] : [p, q, lp];
+    const sua: SuaSoat[] = [];
+    // Né chồng tự động chỉ dời khối ưu tiên ≥ 2 (chữ động, mẫu) — lớp tự đặt / caption / callout ⇒ dời đúng lớp đó.
+    if (lN.danLai && uuTienLop(lN) >= 2) sua.push({ kieu: 'ne-chong' });
+    else if (!nhuong.coKhoa && typeof nhuong.y === 'number') {
+      const ung = [giu.y0 - 0.01 - nhuong.y1, giu.y1 + 0.01 - nhuong.y0].filter((dy) => nhuong.y0 + dy >= v.y0 && nhuong.y1 + dy <= v.y1).sort((x, y) => Math.abs(x) - Math.abs(y));
+      if (ung.length) sua.push({ kieu: 'doi-lop', id: nhuong.id, y: tron(nhuong.y + ung[0], 4) });
+    }
+    dem += 1;
+    out.push({
+      ma: `chong-chu-${p.id}-${q.id}`, loai: 'chong-chu', muc: 'loi', t: tron(a), den: tron(Math.min(dl.tong, b)),
+      moTa: `Lớp “${p.ten}” đè lên “${q.ten}” (${dinhGio(a)}–${dinhGio(b)}) — hai khối chữ cùng lúc chồng nhau.`,
+      cachSua: sua[0]?.kieu === 'ne-chong'
+        ? `Né chồng tự động: khối ưu tiên thấp (“${lN.ten}” — ${TEN_UU_TIEN[Math.min(4, uuTienLop(lN))]}) dời lên / xuống chỗ trống gần nhất trong vùng an toàn.`
+        : sua.length ? `Dời “${nhuong.ten}” ${(sua[0] as { y: number }).y < (nhuong.y ?? 0) ? 'lên' : 'xuống'} tránh “${giu.ten}”.` : 'Không còn chỗ trống trong vùng an toàn — rút gọn chữ hoặc đổi thời gian một lớp.',
+      sua,
+    });
+  }
+}
+
+/** Chỉ phần bố cục (vùng an toàn + chữ chồng chữ) — Soát chạy thêm cho từng KHUNG KHÁC sẽ xuất. */
+export function soatBoCuc(dl: DuLieuSoat, khungXuat: { rong: number; cao: number }): LoiSoat[] {
+  const out: LoiSoat[] = [];
+  soatVung(dl, khungXuat.rong, khungXuat.cao, out);
+  soatChong(dl, khungXuat.rong, khungXuat.cao, out);
+  return out;
+}
+
 function soatHinh(d: DoBanXuat, out: LoiSoat[]): void {
   d.den.filter((x) => x.b - x.a >= 0.2).slice(0, 20).forEach((x, i) => out.push({
     ma: `den-${i}`, loai: 'khung-den', muc: x.b - x.a >= 0.5 ? 'loi' : 'canh-bao', t: tron(x.a), den: tron(x.b),
@@ -435,6 +489,7 @@ export function soat(d: DoBanXuat | null, dl: DuLieuSoat, khungXuat: { rong: num
   soatNhacChe(d, dl, out);
   soatLechPhuDe(dl, out);
   soatVung(dl, khungXuat.rong, khungXuat.cao, out);
+  soatChong(dl, khungXuat.rong, khungXuat.cao, out);
   soatChu(dl, out);
   return out.sort((p, q) => (p.muc === q.muc ? (p.t ?? -1) - (q.t ?? -1) : p.muc === 'loi' ? -1 : 1));
 }
@@ -468,6 +523,7 @@ export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): { lenh: Lenh[]; phuDe: Arr
   const cat: Doan[] = [];
   const lop = new Map<string, Record<string, unknown>>();
   let pdAnToan = false;
+  let neChong = false;
   let soLoi = 0;
   for (const l of loi) {
     if (!l.sua.length) continue;
@@ -479,6 +535,7 @@ export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): { lenh: Lenh[]; phuDe: Arr
         case 'ha-nhac': haNhac.set(s.id, Math.min(haNhac.get(s.id) ?? Infinity, s.amLuong)); break;
         case 'cat-lang': cat.push({ a: s.a, b: s.b }); break;
         case 'phu-de-an-toan': pdAnToan = true; break;
+        case 'ne-chong': neChong = true; break;
         case 'doi-lop': lop.set(s.id, { ...lop.get(s.id), ...(s.x !== undefined ? { x: s.x } : {}), ...(s.y !== undefined ? { y: s.y } : {}), ...(s.co !== undefined ? { co: s.co } : {}) }); break;
         case 'doi-thoi-gian-lop': lop.set(s.id, { ...lop.get(s.id), batDau: s.batDau, ketThuc: s.ketThuc }); break;
         case 'sua-chu-lop': {
@@ -497,6 +554,8 @@ export function lenhSuaSoat(loi: LoiSoat[], d: DuAn): { lenh: Lenh[]; phuDe: Arr
   for (const [id, amLuong] of haNhac) lenh.push({ loai: 'suaAmPhu', id, thayDoi: { amLuong } });
   if (pdAnToan) lenh.push({ loai: 'datPhuDe', thayDoi: { vungAnToan: true } });
   for (const [id, thayDoi] of lop) lenh.push({ loai: 'suaLop', id, thayDoi } as Lenh);
+  // Né chồng SAU các lệnh dời lớp (nó xếp theo chỗ đã dời).
+  if (neChong) lenh.push({ loai: 'datKhung', danLai: true });
   if (cat.length) {
     // Gộp đoạn chồng nhau (lặng + khung đen trùng chỗ) — cắt hai lần một chỗ là mất thêm hình.
     const gop: Doan[] = [];

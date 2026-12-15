@@ -8,6 +8,8 @@ import { KIEU_KINETIC, laKieuCaption, type KieuKinetic } from '../../../shared/c
 import { TIEN_TO_LUOT } from '../../../shared/lenh';
 import { layLuotGop } from '../troLyCongCu';
 import { chenMauMotion, dungCaption, dungKinetic, timMau } from '../motionDung';
+import { capChong, danLaiTheoKhung, rGocCuaDuAn, tiLeCuaKhung } from '../../../shared/danKhung';
+import type { DuAn, KhungXuat } from '../../../shared/duAn';
 import type { XuLyCongCu } from './index';
 
 const so = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -58,7 +60,39 @@ const kieuCaption: XuLyCongCu = async (o, n) => {
   return { ketQua: `Đã dựng caption ${o.kieu === 'hormozi' ? 'Hormozi' : 'MrBeast'}: ${r.soCum} cụm từ ${r.soTu} từ; từ khoá nhấn: ${r.tuKhoa.slice(0, 30).join(', ') || '(không có)'}${r.thieu.length ? `; nguồn chưa có mốc từ: ${r.thieu.join(', ')}` : ''}. Phụ đề đốt thường đã tắt.` };
 };
 
+const KHUNG: KhungXuat[] = ['16:9', '9:16', '1:1', 'goc'];
+const gio = (x: number) => `${Math.floor(x / 60)}:${(x % 60).toFixed(1).padStart(4, '0')}`;
+/** Báo cáo bố cục một bản: nhóm đã dời, lớp không còn chỗ, cặp chữ còn chồng (hộp ước). */
+function baoBoCuc(d: DuAn, kq: ReturnType<typeof danLaiTheoKhung>) {
+  const R = tiLeCuaKhung(d.xuat.khung, rGocCuaDuAn(d)) ?? 16 / 9;
+  const chong = capChong(kq.duAn, R);
+  return {
+    khung: d.xuat.khung, nhomDungLai: kq.soNhom,
+    daDoi: kq.doi.map((x) => `${x.ten} ${x.dy > 0 ? 'xuống' : 'lên'} ${Math.round(Math.abs(x.dy) * 100)}% khung`),
+    ...(kq.conChong.length ? { khongConCho: kq.conChong } : {}),
+    conChong: chong.slice(0, 12).map((c) => `${gio(c.t)}–${gio(c.den)}: “${c.a.ten}” × “${c.b.ten}”`),
+  };
+}
+
+/** K4b — dàn lại mẫu motion / caption theo khung + né chồng; chiXem ⇒ chỉ báo trước cho từng khung, không đổi gì. */
+const danLaiKhung: XuLyCongCu = async (o, n) => {
+  const ds = (Array.isArray(o.khung) ? o.khung : typeof o.khung === 'string' ? [o.khung] : []).filter((k): k is KhungXuat => KHUNG.includes(k as KhungXuat));
+  if (o.chiXem === true) {
+    const cac = ds.length ? ds : [n.duAn.xuat.khung];
+    return { ketQua: { banXem: cac.map((k) => { const d = { ...n.duAn, xuat: { ...n.duAn.xuat, khung: k } }; return baoBoCuc(d, danLaiTheoKhung(d, { dungLai: true })); }), ghiChu: 'Chỉ xem — dự án KHÔNG đổi. Bản xuất nhiều tỉ lệ tự dàn lại như trên.' } };
+  }
+  if (ds.length > 1) return { loi: 'Đổi khung chỉ nhận MỘT khung (chiXem true để xem nhiều khung).' };
+  const truoc = n.duAn;
+  const r = n.thucHien(ds[0] && ds[0] !== truoc.xuat.khung ? { loai: 'datKhung', khung: ds[0] } : { loai: 'datKhung', danLai: true }, khoaLuot('dan-lai'));
+  if (r.loi) return { loi: r.loi };
+  // Số nhóm đã dựng lại = nhóm có tỉ lệ neo đổi so với trước lệnh (datKhung đã dàn xong, lượt đo sau không dựng nữa).
+  const rCu = new Map(truoc.lop.filter((l) => l.danLai).map((l) => [l.id, l.danLai!.r]));
+  const doiR = new Set(r.duAn.lop.filter((l) => l.danLai && rCu.has(l.id) && Math.abs(rCu.get(l.id)! - l.danLai.r) > 1e-3).map((l) => l.danLai!.nhom));
+  return { ketQua: { ...baoBoCuc(r.duAn, { ...danLaiTheoKhung(r.duAn, { neChong: true }), soNhom: doiR.size }), ghiChu: 'Một ⌘Z hoàn tác. Còn chồng ⇒ rút gọn chữ / đổi thời gian một lớp, hoặc soat_ban_xuat để sửa.' } };
+};
+
 export const CONG_CU_MOTION: Record<string, XuLyCongCu> = {
+  dan_lai_khung: danLaiKhung,
   mau_motion: mauMotion,
   chu_dong_tu_loi: chuDongTuLoi,
   kieu_caption: kieuCaption,

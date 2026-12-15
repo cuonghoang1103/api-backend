@@ -154,12 +154,24 @@ export function TabChuyenCanh({ duAn, t, chon, thucHien, baoToast, mucId }: { du
   );
 }
 
-export function TabBoLoc({ duAn, thucHien, xemMauThat }: { duAn: DuAn; thucHien: ThucHien; xemMauThat: () => Promise<void> }) {
+export function TabBoLoc({ duAn, thucHien, xemMauThat, xemThu }: { duAn: DuAn; thucHien: ThucHien; xemMauThat: () => Promise<void>; xemThu?: (d: DuAn) => Promise<string | null> }) {
   const { kho } = useKho();
   const m = duAn.mau;
   const lut = (kho?.muc ?? []).filter((x) => x.loai === 'mau' && x.duongDan);
   const nhom = [...new Set(lut.map((x) => x.nhom))];
   const [dang, datDang] = useState(false);
+  // Ảnh mẫu từng LUT dựng trên CHÍNH khung đang xem (ffmpeg, khớp bản xuất) — dựng lần lượt, lấp dần.
+  const [mauThat, datMauThat] = useState<Record<string, string>>({});
+  const [dangMau, datDangMau] = useState(false);
+  const dungMauThat = async () => {
+    if (!xemThu) return;
+    datDangMau(true);
+    for (const x of lut) {
+      const u = await xemThu({ ...duAn, mau: { ...duAn.mau, lut: x.duongDan, lutTen: x.tenVi, lutManh: 1 } });
+      if (u) datMauThat((o) => ({ ...o, [x.id]: u }));
+    }
+    datDangMau(false);
+  };
   return (
     <>
       <h3>Bộ lọc màu (LUT)</h3>
@@ -169,6 +181,7 @@ export function TabBoLoc({ duAn, thucHien, xemMauThat }: { duAn: DuAn; thucHien:
       <div style={{ display: 'grid', gap: 4 }}>
         <button className="nut nho" style={{ justifySelf: 'start' }} disabled={dang} onClick={async () => { datDang(true); await xemMauThat(); datDang(false); }}>{dang ? 'Đang dựng khung…' : 'Xem khung màu thật'}</button>
         <span className="goi-y">LUT chỉ thấy đúng ở khung này và ở bản xuất.</span>
+        {xemThu && <button className="nut trong nho" style={{ justifySelf: 'start' }} disabled={dangMau || !lut.length} onClick={() => void dungMauThat()}>{dangMau ? `Đang dựng ảnh mẫu… ${Object.keys(mauThat).length}/${lut.length}` : 'Ảnh mẫu trên video của mình'}</button>}
       </div>
       <div className="luoi-hu">
         <button className="o-hu" aria-pressed={!m.lut} onClick={() => thucHien({ loai: 'datMau', thayDoi: { lut: null, lutTen: '' } })}><span className="o-hu-anh">{Icon.huy(18)}</span><span>Không lọc</span></button>
@@ -179,7 +192,7 @@ export function TabBoLoc({ duAn, thucHien, xemMauThat }: { duAn: DuAn; thucHien:
           <div className="luoi-hu">
             {lut.filter((x) => x.nhom === n).map((x) => (
               <button key={x.id} className="o-hu" aria-pressed={m.lut === x.duongDan} onClick={() => thucHien({ loai: 'datMau', thayDoi: { lut: x.duongDan, lutTen: x.tenVi } })} title={x.tenVi}>
-                {x.xemTruoc?.canh ? <img src={urlKho(x.xemTruoc.canh)} alt="" loading="lazy" /> : <span className="o-hu-anh">🎨</span>}
+                {mauThat[x.id] ? <img src={mauThat[x.id]} alt="" /> : x.xemTruoc?.canh ? <img src={urlKho(x.xemTruoc.canh)} alt="" loading="lazy" /> : <span className="o-hu-anh">{Icon.anh(18)}</span>}
                 <span>{x.tenVi}</span>
               </button>
             ))}

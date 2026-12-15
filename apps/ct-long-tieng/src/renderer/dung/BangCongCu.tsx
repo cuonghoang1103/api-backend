@@ -113,7 +113,7 @@ export function BangCongCu(p: {
 
 function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon, datChonNguon, datNguonVao, lamMoiMucs, coPhuDe, coPhuDeVi, coPhuDeGoc, thucHien, datChon, mucId, themAnhVaoKho, baoToast, xemMauThat, chon: idChon }: Parameters<typeof BangCongCu>[0]) {
   if (tab === 'chuyen-canh') return <TabChuyenCanh duAn={duAn} t={t} chon={idChon} thucHien={thucHien} baoToast={baoToast} mucId={mucId} />;
-  if (tab === 'bo-loc') return <TabBoLoc duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} />;
+  if (tab === 'bo-loc') return <TabBoLoc duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} xemThu={async (d) => { const r = await window.ctlt.khungMau(mucId, d, t); return r.ok && r.url ? r.url : null; }} />;
   if (tab === 'dieu-chinh') return <TabDieuChinh duAn={duAn} thucHien={thucHien} xemMauThat={xemMauThat} layKhung={async () => { const r = await window.ctlt.khungMau(mucId, duAn, t); return r.ok && r.url ? r.url : null; }} />;
   if (tab === 'hieu-ung') return <TabHieuUngNhip duAn={duAn} thucHien={thucHien} />;
   const chon = (r: { idMoi?: string }) => { if (r.idMoi) datChon(r.idMoi); };

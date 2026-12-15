@@ -36,7 +36,7 @@ import { apVai } from '../../shared/vai';
 import { NutQuay } from '../quay/moQuay';
 import { cssXemTruoc } from './xemHieuUng';
 import { LookXem } from './LookXem';
-import { noiSuy } from '../../shared/hoatHinh';
+import { coKhoaBienHinh, noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
 import { dangKyFontKho } from './fontKho';
 import { DongThoiGian } from './DongThoiGian';
@@ -833,7 +833,7 @@ function OChon({ l: l0, fw, fh, khoAnh, chon, datChon, thucHien, t }: {
   l: Lop; fw: number; fh: number; khoAnh: KhoAnh; chon: boolean; datChon: (id: string) => void; thucHien: ThucHien; t: number;
 }) {
   // Lớp có khung hoá: ô chọn đi theo giá trị đang hiện ở t; kéo / co = đặt khoá tại t (auto-key như CapCut).
-  const coKhoa = !!l0.khoa?.length;
+  const coKhoa = coKhoaBienHinh(l0);
   const g = coKhoa ? noiSuy(l0, t - l0.batDau) : null;
   const l = g ? { ...l0, x: g.x, y: g.y, xoay: g.xoay } : l0;
   const tl = g?.tiLe ?? 1;

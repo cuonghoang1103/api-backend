@@ -25,12 +25,14 @@ import { chuanHoaKfAm, chuanHoaMixer, type DiemAm, type Mixer } from './mixer';
 import { chuanHoaTuZoom, type DiemZoom } from './tuZoom';
 import { chuanHoaMulticam, type Multicam } from './multicam';
 import { chuanHoaCauHinhVai, chuanHoaDsKhoi, chuanHoaNhomMuc, donKhoi, type CauHinhVai, type Khoi } from './vai';
+import { chuanHoaHinhMoRong, KIEU_HINH, type HinhMoRong } from './hinh';
+import { chuanHoaBieuThuc, type BieuThuc } from './bieuThuc';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
 
 export type LoaiLop = 'chu' | 'anh' | 'hinh' | 'nhan';
-export type KieuHinh = 'chu-nhat' | 'tron' | 'khung' | 'gach' | 'mui-ten';
+export type KieuHinh = 'chu-nhat' | 'tron' | 'khung' | 'gach' | 'mui-ten' | 'da-giac' | 'sao' | 'duong' | 'tu-do';
 export type RanhAm = 'vi' | 'viGoc' | 'tat';
 export type ChatLuong = '720p' | '1080p';
 /** Khung bản xuất: giữ tỉ lệ nguồn, hoặc theo nền tảng (YouTube 16:9, Reels/TikTok 9:16, vuông 1:1). */
@@ -62,6 +64,8 @@ interface LopGoc {
   /** Khối (compound, J2 — `shared/khoi.ts`) chứa lớp này, và vai (role) gán riêng (`shared/vai.ts`). */
   khoi?: string;
   vai?: string;
+  /** Biểu thức số theo thuộc tính (J4, `shared/bieuThuc.ts`): wiggle / loop / time / lop("id").x… — không eval JS. */
+  bieuThuc?: BieuThuc;
 }
 
 export type HinhMatNa = 'tron' | 'chu-nhat' | 'ngang' | 'doc';
@@ -147,7 +151,7 @@ export interface LopAnh extends LopGoc {
   moHinh?: LopMoHinh;
 }
 
-export interface LopHinh extends LopGoc {
+export interface LopHinh extends LopGoc, HinhMoRong {
   loai: 'hinh';
   kieu: KieuHinh;
   /** Chiều cao / chiều cao khung. */
@@ -445,7 +449,13 @@ export function chuanHoaKhoa(v: unknown): KhoaHinh[] | undefined {
     if (typeof x !== 'object' || !x) return [];
     const o = x as Record<string, unknown>;
     if (typeof o.t !== 'number' || !Number.isFinite(o.t)) return [];
-    return [{ t: so(o.t, 0, 0, VO_HAN), x: so(o.x, 0.5, -1, 2), y: so(o.y, 0.5, -1, 2), tiLe: so(o.tiLe, 1, 0.01, 20), xoay: so(o.xoay, 0, -3600, 3600), doMo: so(o.doMo, 1, 0, 1), em: mot(o.em, EM, 'vao-ra') }];
+    // Mỗi trường số tuỳ chọn (J4): khoá chỉ vẽ dần thì không khung hoá vị trí. Khoá không có trường nào ⇒ đủ trường biến hình như cũ.
+    const gioiHan: Record<string, [number, number, number]> = { x: [0.5, -1, 2], y: [0.5, -1, 2], tiLe: [1, 0.01, 20], xoay: [0, -3600, 3600], doMo: [1, 0, 1], rong: [0.2, 0.01, 2], cao: [0.2, 0.005, 2], day: [6, 0, 80], doMoNen: [1, 0, 1], veTu: [0, 0, 1], veDen: [1, 0, 1] };
+    const coTruong = Object.keys(gioiHan).filter((f) => typeof o[f] === 'number' && Number.isFinite(o[f]));
+    const ds = coTruong.length ? coTruong : ['x', 'y', 'tiLe', 'xoay', 'doMo'];
+    const k: KhoaHinh = { t: so(o.t, 0, 0, VO_HAN), em: mot(o.em, EM, 'vao-ra') };
+    for (const f of ds) (k as unknown as Record<string, number>)[f] = so(o[f], ...gioiHan[f]);
+    return [k];
   }).sort((a, b) => a.t - b.t);
   const gon = ra.filter((k, i) => i === 0 || k.t - ra[i - 1].t > 1e-3);
   return gon.length ? gon : undefined;
@@ -537,6 +547,8 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
   const mn = chuanHoaMatNa(o.matNa);
   if (mn) goc.matNa = mn;
   if (typeof o.hoaTron === 'string' && o.hoaTron in HOA_TRON) goc.hoaTron = o.hoaTron as HoaTron;
+  const bt = chuanHoaBieuThuc(o.bieuThuc);
+  if (bt) goc.bieuThuc = bt;
   Object.assign(goc, chuanHoaNhomMuc(o));
   const nen = (typeof o.nen === 'object' && o.nen ? o.nen : {}) as Record<string, unknown>;
   const vien = (typeof o.vien === 'object' && o.vien ? o.vien : {}) as Record<string, unknown>;
@@ -563,17 +575,20 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
     case 'anh':
       if (!laTenTaiNguyen(o.tep)) return null;
       return { ...goc, loai: 'anh', tep: o.tep, tiLe: so(o.tiLe, 1, 0.05, 20), bo: so(o.bo, 0, 0, 500), ...(typeof o.khoId === 'string' && o.khoId ? { khoId: o.khoId.slice(0, 300) } : {}), ...moRongAnhLop(o, o.tep) };
-    case 'hinh':
+    case 'hinh': {
+      const kieu = mot(o.kieu, KIEU_HINH, 'khung');
       return {
         ...goc, loai: 'hinh',
-        kieu: mot(o.kieu, ['chu-nhat', 'tron', 'khung', 'gach', 'mui-ten'] as const, 'khung'),
+        kieu,
         cao: so(o.cao, 0.2, 0.005, 2),
         mau: mau(o.mau, '#22d3e6'),
         doMoNen: so(o.doMoNen, 1, 0, 1),
         mauVien: mau(o.mauVien, '#22d3e6'),
         day: so(o.day, 6, 0, 80),
         bo: so(o.bo, 12, 0, 500),
+        ...chuanHoaHinhMoRong(o, kieu),
       };
+    }
     case 'nhan': {
       const k = chu(o.kyTu, '⭐', 16);
       return { ...goc, loai: 'nhan', kyTu: k || '⭐', co: so(o.co, 120, 12, 800) };

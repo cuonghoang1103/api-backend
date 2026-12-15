@@ -6,21 +6,40 @@
  */
 import { khoangDongMoRong, type BaChieu, type DemSo, type ThiSai } from './baChieu';
 import { khoangDongLopDong, type LopLottie, type LopMoHinh } from './lopDong';
+import { bamChuoi, phuThuocThoiGian, tinhBieuThuc, type BieuThuc, type ThuocTinhBt } from './bieuThuc';
 
 export type Em = 'tuyen' | 'vao' | 'ra' | 'vao-ra' | 'nay' | 'giu';
 export const TEN_EM: Record<Em, string> = { tuyen: 'Tuyến tính', vao: 'Chậm vào', ra: 'Chậm ra', 'vao-ra': 'Mượt hai đầu', nay: 'Nảy', giu: 'Giữ (nhảy cóc)' };
 
 export interface KhoaHinh {
   t: number;
-  x: number;
-  y: number;
+  /**
+   * Trường biến hình. Khoá cũ luôn có đủ; khoá chỉ dùng cho thuộc tính khác (vd vẽ dần của lớp hình, J4) có thể
+   * bỏ trống ⇒ thuộc tính đó không bị khung hoá (mỗi trường nội suy riêng theo những khoá CÓ nó).
+   */
+  x?: number;
+  y?: number;
   /** Hệ số phóng (1 = cỡ gốc của lớp). */
-  tiLe: number;
-  xoay: number;
-  doMo: number;
+  tiLe?: number;
+  xoay?: number;
+  doMo?: number;
+  /** J4 — khung hoá thuộc tính số của lớp hình: cỡ hộp, độ dày nét, độ đục tô, vẽ dần (trim path 0..1). */
+  rong?: number;
+  cao?: number;
+  day?: number;
+  doMoNen?: number;
+  veTu?: number;
+  veDen?: number;
   /** Đường cong đi TỪ khoá này tới khoá sau. */
   em: Em;
 }
+
+/** Các trường số khung hoá được (thứ tự = thứ tự hiện trong bảng). */
+export const TRUONG_KHOA = ['x', 'y', 'tiLe', 'xoay', 'doMo', 'rong', 'cao', 'day', 'doMoNen', 'veTu', 'veDen'] as const;
+export type TruongKhoa = (typeof TRUONG_KHOA)[number];
+export const TRUONG_BIEN_HINH = ['x', 'y', 'tiLe', 'xoay', 'doMo'] as const;
+/** Lớp có khung hoá VỊ TRÍ / cỡ / xoay / độ mờ (kéo trên khung xem ⇒ đặt khoá thay vì sửa lớp). */
+export const coKhoaBienHinh = (l: { khoa?: KhoaHinh[] }) => !!l.khoa?.some((k) => TRUONG_BIEN_HINH.some((f) => k[f] !== undefined));
 
 export type KieuVao = 'khong' | 'mo' | 'phong' | 'thu' | 'truot-len' | 'truot-xuong' | 'truot-trai' | 'truot-phai' | 'nhoe' | 'nay' | 'xoay';
 export const TEN_VAO: Record<KieuVao, string> = {
@@ -51,14 +70,9 @@ export interface ChuDong {
 }
 
 /** Trạng thái vẽ của lớp ở một giây. */
-export interface TrangThaiHinh {
+export interface TrangThaiHinh extends GiaTriLop {
   dx: number;
   dy: number;
-  x: number;
-  y: number;
-  tiLe: number;
-  xoay: number;
-  doMo: number;
   /** Bán kính nhoè (phần nghìn cạnh ngắn). */
   nhoe: number;
 }
@@ -81,22 +95,88 @@ export function apEm(em: Em, u: number): number {
   }
 }
 
-interface CoBan { x: number; y: number; xoay: number; doMo: number; khoa?: KhoaHinh[]; hoatHinh?: HoatHinh; batDau: number; ketThuc: number }
+interface CoBan {
+  x: number; y: number; xoay: number; doMo: number; khoa?: KhoaHinh[]; hoatHinh?: HoatHinh; batDau: number; ketThuc: number;
+  id?: string; rong?: number; cao?: number; day?: number; doMoNen?: number; veDan?: { tu: number; den: number }; bieuThuc?: BieuThuc;
+}
+
+/** Giá trị các thuộc tính số của lớp ở một giây (trường phụ chỉ có khi lớp có thuộc tính đó). */
+export interface GiaTriLop {
+  x: number; y: number; tiLe: number; xoay: number; doMo: number;
+  rong?: number; cao?: number; day?: number; doMoNen?: number; veTu?: number; veDen?: number;
+}
+
+function giaTriGoc(l: CoBan): GiaTriLop {
+  const g: GiaTriLop = { x: l.x, y: l.y, tiLe: 1, xoay: l.xoay, doMo: l.doMo };
+  if (typeof l.rong === 'number') g.rong = l.rong;
+  if (typeof l.cao === 'number') g.cao = l.cao;
+  if (typeof l.day === 'number') g.day = l.day;
+  if (typeof l.doMoNen === 'number') g.doMoNen = l.doMoNen;
+  if (l.veDan) { g.veTu = l.veDan.tu; g.veDen = l.veDan.den; }
+  return g;
+}
+
+/** Nội suy MỘT trường theo các khoá có trường đó; không khoá nào có ⇒ `goc`. */
+function noiSuyTruong(k: KhoaHinh[], f: TruongKhoa, r: number, goc: number): number {
+  const ds = k.filter((x) => x[f] !== undefined);
+  if (!ds.length) return goc;
+  if (r <= ds[0].t) return ds[0][f]!;
+  const cuoi = ds[ds.length - 1];
+  if (r >= cuoi.t) return cuoi[f]!;
+  let i = 0;
+  while (i < ds.length - 2 && r >= ds[i + 1].t) i += 1;
+  const a = ds[i];
+  const b = ds[i + 1];
+  const u = apEm(a.em, (r - a.t) / Math.max(1e-6, b.t - a.t));
+  return a[f]! + (b[f]! - a[f]!) * u;
+}
 
 /** Giá trị khung hoá ở giây r (từ đầu lớp). Không có khoá ⇒ giá trị gốc của lớp. */
-export function noiSuy(l: CoBan, r: number): { x: number; y: number; tiLe: number; xoay: number; doMo: number } {
+export function noiSuy(l: CoBan, r: number): GiaTriLop {
+  const g = giaTriGoc(l);
   const k = l.khoa;
-  if (!k || !k.length) return { x: l.x, y: l.y, tiLe: 1, xoay: l.xoay, doMo: l.doMo };
-  if (r <= k[0].t) return { x: k[0].x, y: k[0].y, tiLe: k[0].tiLe, xoay: k[0].xoay, doMo: k[0].doMo };
-  const cuoi = k[k.length - 1];
-  if (r >= cuoi.t) return { x: cuoi.x, y: cuoi.y, tiLe: cuoi.tiLe, xoay: cuoi.xoay, doMo: cuoi.doMo };
-  let i = 0;
-  while (i < k.length - 2 && r >= k[i + 1].t) i += 1;
-  const a = k[i];
-  const b = k[i + 1];
-  const u = apEm(a.em, (r - a.t) / Math.max(1e-6, b.t - a.t));
-  const m = (p: number, q: number) => p + (q - p) * u;
-  return { x: m(a.x, b.x), y: m(a.y, b.y), tiLe: m(a.tiLe, b.tiLe), xoay: m(a.xoay, b.xoay), doMo: kep(m(a.doMo, b.doMo)) };
+  if (!k || !k.length) return g;
+  for (const f of TRUONG_KHOA) {
+    const goc = f === 'veTu' ? g.veTu ?? 0 : f === 'veDen' ? g.veDen ?? 1 : g[f];
+    if (goc === undefined && !k.some((x) => x[f] !== undefined)) continue;
+    g[f] = noiSuyTruong(k, f, r, goc ?? 0);
+  }
+  g.doMo = kep(g.doMo);
+  return g;
+}
+
+/**
+ * Giá trị thuộc tính ở giây dựng t: khung hoá rồi BIỂU THỨC (J4, `shared/bieuThuc.ts`) — `value` trong biểu thức là
+ * giá trị sau khung hoá. `dsLop` cho `lop("id").x`; `sau` chặn vòng tham chiếu (lớp A theo B theo A…).
+ */
+export function giaTriLop(l: CoBan, t: number, dsLop?: readonly CoBan[], sau = 0): GiaTriLop {
+  const r = t - l.batDau;
+  const g = noiSuy(l, r);
+  const bt = l.bieuThuc;
+  if (!bt || sau > 3) return g;
+  const id = l.id ?? '';
+  for (const f of Object.keys(bt) as ThuocTinhBt[]) {
+    const s = bt[f];
+    const value = f === 'veTu' ? g.veTu ?? 0 : f === 'veDen' ? g.veDen ?? 1 : g[f];
+    if (!s || value === undefined) continue;
+    g[f] = tinhBieuThuc(s, {
+      time: t, t: r, value, seed: bamChuoi(`${id}:${f}`),
+      khungHoa: (rr) => { const v = noiSuy(l, rr)[f]; return v ?? value; },
+      lop: (idKhac, ten) => {
+        const o = dsLop?.find((x) => x.id === idKhac);
+        if (!o) return 0;
+        if (ten === 'batDau') return o.batDau;
+        if (ten === 'ketThuc') return o.ketThuc;
+        const v = (o === l ? noiSuy(o, r) : giaTriLop(o, t, dsLop, sau + 1))[ten as TruongKhoa];
+        return v ?? (ten === 'veDen' ? 1 : 0);
+      },
+    });
+  }
+  g.doMo = kep(g.doMo);
+  if (g.veTu !== undefined) g.veTu = kep(g.veTu);
+  if (g.veDen !== undefined) g.veDen = kep(g.veDen);
+  if (g.tiLe <= 0) g.tiLe = 0.001;
+  return g;
 }
 
 /** Ảnh hưởng của hiệu ứng vào/ra: p = 0 (chưa hiện) … 1 (đã hiện hẳn). */
@@ -118,10 +198,10 @@ function hieuUngVao(kieu: KieuVao, p: number): Partial<TrangThaiHinh> & { doMoNh
 }
 
 /** Trạng thái vẽ của lớp ở giây t (thời gian dựng). */
-export function trangThaiHinh(l: CoBan, t: number): TrangThaiHinh {
+export function trangThaiHinh(l: CoBan, t: number, dsLop?: readonly CoBan[]): TrangThaiHinh {
   const r = t - l.batDau;
-  const g = noiSuy(l, r);
-  const s: TrangThaiHinh = { dx: 0, dy: 0, x: g.x, y: g.y, tiLe: g.tiLe, xoay: g.xoay, doMo: g.doMo, nhoe: 0 };
+  const g = giaTriLop(l, t, dsLop);
+  const s: TrangThaiHinh = { ...g, dx: 0, dy: 0, nhoe: 0 };
   const h = l.hoatHinh;
   if (h) {
     const dai = l.ketThuc - l.batDau;
@@ -187,6 +267,8 @@ export function khoangDong(l: CoBan & { chuDong?: ChuDong; noiDung?: string; loa
   for (const [x, y] of khoangDongMoRong(l)) them(x, y); // 3D xoay / parallax / đếm số
   for (const [x, y] of khoangDongLopDong(l)) them(x, y); // hoạt hình Lottie / hoạt hoạ glTF
   if (l.khoa && l.khoa.length > 1) them(a + l.khoa[0].t, a + l.khoa[l.khoa.length - 1].t);
+  // Biểu thức theo thời gian (wiggle, loop, time, lop()) ⇒ đổi suốt thời gian hiện.
+  if (l.bieuThuc && Object.values(l.bieuThuc).some((x) => typeof x === 'string' && phuThuocThoiGian(x))) them(a, b);
   if (l.hoatHinh) {
     if (l.hoatHinh.vao !== 'khong') them(a, a + l.hoatHinh.daiVao);
     if (l.hoatHinh.ra !== 'khong') them(b - l.hoatHinh.daiRa, b);
@@ -208,5 +290,5 @@ export function khoangDong(l: CoBan & { chuDong?: ChuDong; noiDung?: string; loa
   return gop;
 }
 
-export const coChuyenDong = (l: { khoa?: KhoaHinh[]; hoatHinh?: HoatHinh; chuDong?: ChuDong }) =>
-  !!((l.khoa && l.khoa.length > 1) || (l.hoatHinh && (l.hoatHinh.vao !== 'khong' || l.hoatHinh.ra !== 'khong')) || l.chuDong);
+export const coChuyenDong = (l: { khoa?: KhoaHinh[]; hoatHinh?: HoatHinh; chuDong?: ChuDong; bieuThuc?: BieuThuc }) =>
+  !!((l.khoa && l.khoa.length > 1) || (l.bieuThuc && Object.keys(l.bieuThuc).length) || (l.hoatHinh && (l.hoatHinh.vao !== 'khong' || l.hoatHinh.ra !== 'khong')) || l.chuDong);

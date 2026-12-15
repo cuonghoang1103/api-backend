@@ -75,18 +75,18 @@ export function ChuyenDongLop({ duAn, lop, t, thucHien, mucId }: { duAn: DuAn; l
           <>
             <label>Phóng</label>
             <div className="hang">
-              <input type="range" min={0.1} max={4} step={0.01} value={khoaTai.tiLe} aria-label="Phóng tại khoá" onChange={(e) => thucHien({ loai: 'datKhoa', id: lop.id, t, thayDoi: { tiLe: Number(e.target.value) } }, `kt-${lop.id}`)} />
-              <output>{Math.round(khoaTai.tiLe * 100)}%</output>
+              <input type="range" min={0.1} max={4} step={0.01} value={khoaTai.tiLe ?? 1} aria-label="Phóng tại khoá" onChange={(e) => thucHien({ loai: 'datKhoa', id: lop.id, t, thayDoi: { tiLe: Number(e.target.value) } }, `kt-${lop.id}`)} />
+              <output>{Math.round((khoaTai.tiLe ?? 1) * 100)}%</output>
             </div>
             <label>Xoay</label>
             <div className="hang">
-              <input type="range" min={-360} max={360} step={1} value={khoaTai.xoay} aria-label="Xoay tại khoá" onChange={(e) => thucHien({ loai: 'datKhoa', id: lop.id, t, thayDoi: { xoay: Number(e.target.value) } }, `kx-${lop.id}`)} />
-              <output>{Math.round(khoaTai.xoay)}°</output>
+              <input type="range" min={-360} max={360} step={1} value={khoaTai.xoay ?? 0} aria-label="Xoay tại khoá" onChange={(e) => thucHien({ loai: 'datKhoa', id: lop.id, t, thayDoi: { xoay: Number(e.target.value) } }, `kx-${lop.id}`)} />
+              <output>{Math.round(khoaTai.xoay ?? 0)}°</output>
             </div>
             <label>Độ đục</label>
             <div className="hang">
-              <input type="range" min={0} max={1} step={0.01} value={khoaTai.doMo} aria-label="Độ đục tại khoá" onChange={(e) => thucHien({ loai: 'datKhoa', id: lop.id, t, thayDoi: { doMo: Number(e.target.value) } }, `km-${lop.id}`)} />
-              <output>{Math.round(khoaTai.doMo * 100)}%</output>
+              <input type="range" min={0} max={1} step={0.01} value={khoaTai.doMo ?? 1} aria-label="Độ đục tại khoá" onChange={(e) => thucHien({ loai: 'datKhoa', id: lop.id, t, thayDoi: { doMo: Number(e.target.value) } }, `km-${lop.id}`)} />
+              <output>{Math.round((khoaTai.doMo ?? 1) * 100)}%</output>
             </div>
             <label>Đường cong</label>
             <select className="o-nhap" value={khoaTai.em} aria-label="Đường cong tới khoá sau" onChange={(e) => thucHien({ loai: 'datKhoa', id: lop.id, t, thayDoi: { em: e.target.value as Em } })}>

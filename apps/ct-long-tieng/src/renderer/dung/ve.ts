@@ -10,6 +10,8 @@ import { khungDong } from './anhDong';
 import { mocTu, tachTu, trangThaiHinh, trangThaiTu } from '../../shared/hoatHinh';
 import { chuDemSo } from '../../shared/baChieu';
 import { veLopDong } from './lopDong';
+import { veBangDuongMoi, veHinhMoi } from './veHinh';
+import type { TrangThaiHinh } from '../../shared/hoatHinh';
 
 /** Mô-đun three.js (chữ/logo 3D, parallax) nạp ĐỘNG khi dự án có lớp cần — hỏng thì lớp vẽ 2D, app vẫn chạy. */
 let m3d: typeof import('./baChieu') | null = null;
@@ -214,17 +216,31 @@ function veHinhMatNa(c: Ctx, m: MatNa, w: number, h: number): void {
   c.fill();
 }
 
-function veMotLop(c: Ctx, l0: Lop, W: number, H: number, anh: KhoAnh, t?: number): void {
+/** Lớp mang giá trị ĐANG HIỆN của cỡ hộp / nét / tô / vẽ dần (khung hoá + biểu thức, J4) — để vẽ và đo hộp. */
+function lopHieuDung(l: Lop, st: TrangThaiHinh | null): Lop {
+  if (!st) return l;
+  if (l.loai === 'anh') return st.rong === undefined || st.rong === l.rong ? l : { ...l, rong: Math.max(0.001, st.rong) };
+  if (l.loai !== 'hinh') return l;
+  const coVe = st.veTu !== undefined || st.veDen !== undefined;
+  return {
+    ...l, rong: Math.max(0.001, st.rong ?? l.rong), cao: Math.max(0.001, st.cao ?? l.cao), day: Math.max(0, st.day ?? l.day), doMoNen: Math.min(1, Math.max(0, st.doMoNen ?? l.doMoNen)),
+    veDan: coVe ? { tu: st.veTu ?? 0, den: st.veDen ?? 1 } : l.veDan,
+  };
+}
+
+function veMotLop(c: Ctx, l0: Lop, W: number, H: number, anh: KhoAnh, t?: number, dsLop?: readonly Lop[]): void {
   // Đếm số: nội dung chữ là con số ở đúng giây đang vẽ.
   const l: Lop = l0.loai === 'chu' && l0.demSo && t !== undefined ? { ...l0, noiDung: chuDemSo(l0.demSo, t - l0.batDau, l0.ketThuc - l0.batDau) } : l0;
+  const st = t === undefined ? null : trangThaiHinh(l, t, dsLop);
+  const le = lopHieuDung(l, st);
   if (l.matNa) {
     // Vẽ lớp ra tấm riêng, khoét bằng mặt nạ (destination-in / -out), rồi dán lại.
     const tam = new OffscreenCanvas(c.canvas.width, c.canvas.height);
     const c2 = tam.getContext('2d')!;
     c2.setTransform(c.getTransform());
-    veMotLop(c2, { ...l, matNa: undefined }, W, H, anh, t);
-    const { w: mw, h: mh } = kichThuocLop(l, W, H, anh);
-    const st0 = t === undefined ? null : trangThaiHinh(l, t);
+    veMotLop(c2, { ...l, matNa: undefined }, W, H, anh, t, dsLop);
+    const { w: mw, h: mh } = kichThuocLop(le, W, H, anh);
+    const st0 = st;
     c2.save();
     c2.globalCompositeOperation = l.matNa.dao ? 'destination-out' : 'destination-in';
     c2.translate(((st0 ? st0.x + st0.dx : l.x)) * W, ((st0 ? st0.y + st0.dy : l.y)) * H);
@@ -241,8 +257,7 @@ function veMotLop(c: Ctx, l0: Lop, W: number, H: number, anh: KhoAnh, t?: number
     return;
   }
   const s = Math.min(W, H) / 1080;
-  const { w, h } = kichThuocLop(l, W, H, anh);
-  const st = t === undefined ? null : trangThaiHinh(l, t);
+  const { w, h } = kichThuocLop(le, W, H, anh);
   c.save();
   if (st) {
     c.translate((st.x + st.dx) * W, (st.y + st.dy) * H);
@@ -292,7 +307,10 @@ function veMotLop(c: Ctx, l0: Lop, W: number, H: number, anh: KhoAnh, t?: number
       c.setLineDash([6 * s, 6 * s]);
       c.strokeRect(-w / 2, -h / 2, w, h);
     }
-  } else if (l.loai === 'hinh') {
+  } else if (le.loai === 'hinh' && veBangDuongMoi(le)) {
+    veHinhMoi(c, le, w, h, s);
+  } else if (le.loai === 'hinh') {
+    const l = le;
     const day = l.day * s;
     if (l.kieu === 'chu-nhat' || l.kieu === 'khung') {
       hcnBo(c, -w / 2 + day / 2, -h / 2 + day / 2, w - day, h - day, l.bo * s);
@@ -323,7 +341,7 @@ function veMotLop(c: Ctx, l0: Lop, W: number, H: number, anh: KhoAnh, t?: number
       c.fillStyle = l.mau;
       c.fill();
     }
-  } else {
+  } else if (l.loai === 'nhan') {
     c.font = `${l.co * s}px ${FONT_EMOJI}`;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
@@ -441,7 +459,7 @@ export function trangThaiTai(d: DuAn, t: number, cauVi: CauTg[], cauGoc: CauTg[]
 /** Vẽ toàn bộ lớp phủ của một trạng thái lên canvas W×H (đã xoá nền trước đó nếu cần). */
 export function veLopPhu(c: Ctx, d: DuAn, tt: TrangThaiVe, W: number, H: number, anh: KhoAnh, locLop: (l: Lop) => boolean = () => true, coPhuDe = true): void {
   const dang = new Set(tt.lop);
-  for (const l of d.lop) if (dang.has(l.id) && locLop(l)) veMotLop(c, l, W, H, anh, tt.t);
+  for (const l of d.lop) if (dang.has(l.id) && locLop(l)) veMotLop(c, l, W, H, anh, tt.t, d.lop);
   if (coPhuDe) vePhuDe(c, d.phuDe, tt.cauVi, tt.cauGoc, W, H);
 }
 

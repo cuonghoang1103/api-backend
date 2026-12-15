@@ -25,6 +25,7 @@ import { catTuDung, chenCat, chuanHoaCat, chuanHoaMulticam, datGocKhoang, doiGoc
 import { catKhoi, diKhoi, doiTenKhoi, gopKhoi, tachKhoi, thanhVien, xoaKhoi } from './khoi';
 import { batTatVai, datVai, ganVai } from './vai';
 import { catTheoKhuc, sinhTuZoom } from './tuZoom';
+import { apVeDan, khoaMoi, loiBieuThuc, thoHinhMoi, type ThuocTinhBt } from './lenhHinh';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
@@ -37,7 +38,7 @@ export type Lenh =
   // Lớp phủ
   | { loai: 'themChu'; noiDung?: string; batDau: number; ketThuc?: number; kieu?: PhanLop }
   | { loai: 'themAnh'; tep: string; tiLe: number; batDau: number; ketThuc?: number; kieu?: PhanLop; khoId?: string }
-  | { loai: 'themHinh'; kieu: KieuHinh; batDau: number; ketThuc?: number; thuocTinh?: PhanLop }
+  | { loai: 'themHinh'; kieu: KieuHinh; batDau: number; ketThuc?: number; thuocTinh?: PhanLop; tu?: [number, number]; den?: [number, number]; diemKhung?: Array<[number, number]> }
   | { loai: 'themNhan'; kyTu: string; batDau: number; ketThuc?: number; kieu?: PhanLop }
   | { loai: 'themChu3d'; noiDung?: string; batDau: number; ketThuc?: number; kieu?: PhanLop; baChieu?: Partial<BaChieu> }
   | { loai: 'themLottie'; tep: string; tiLe: number; dai?: number; batDau: number; ketThuc?: number; kieu?: PhanLop; khoId?: string; lottie?: Partial<LopLottie> }
@@ -46,6 +47,8 @@ export type Lenh =
   | { loai: 'suaLop'; id: string; thayDoi: PhanLop }
   | { loai: 'datKhoa'; id: string; t: number; thayDoi?: Partial<Omit<KhoaHinh, 't'>> }
   | { loai: 'xoaKhoa'; id: string; t?: number }
+  | { loai: 'veDanHinh'; id: string; batDau?: number; dai?: number; em?: KhoaHinh['em']; xoaDan?: { batDau?: number; dai?: number } | null; bo?: boolean }
+  | { loai: 'datBieuThuc'; id: string; thuocTinh: ThuocTinhBt; bieuThuc: string | null }
   | { loai: 'xoaLop'; id: string }
   | { loai: 'nhanBanLop'; id: string; lech?: number }
   | { loai: 'doiThuTuLop'; id: string; huong: 'len' | 'xuong' | 'tren-cung' | 'duoi-cung' }
@@ -118,14 +121,16 @@ export type LoaiLenh = Lenh['loai'];
 export const MO_TA_LENH: Record<LoaiLenh, string> = {
   themChu: 'Chèn chữ (noiDung) hiện từ batDau tới ketThuc (giây DỰNG); MỌI thuộc tính kiểu nằm TRONG kieu: font, co (px khi cạnh ngắn của khung = 1080), mau #rrggbb, dam, nghieng, canh, vien{bat,mau,day}, nen{bat,mau,doMo,bo}, bong, x/y (tâm, 0..1; giữa màn hình = 0.5/0.5), doMo. Vd {loai:"themChu", noiDung:"Docker", batDau:5, ketThuc:8, kieu:{mau:"#ffe14d", x:0.5, y:0.5, co:96}}.',
   themAnh: 'Chèn ảnh/logo đã có trong thư mục tài nguyên (tep = tên do app đặt), tiLe = rộng/cao ảnh; kieu: x, y, rong (0..1 bề rộng khung), doMo, bo.',
-  themHinh: 'Chèn hình trang trí: kieu = chu-nhat | tron | khung | gach | mui-ten; thuocTinh: mau, doMoNen, mauVien, day, bo, rong, cao, x, y, xoay.',
+  themHinh: 'Chèn LỚP HÌNH: kieu = chu-nhat (khối màu bo góc `bo`) | khung (chỉ viền) | tron (elip) | da-giac | sao | duong (đường thẳng / mũi tên) | tu-do (đường tự do) | gach | mui-ten (mũi tên khối). Đường / mũi tên: tu [x, y] + den [x, y] (toạ độ khung 0..1); tự do: diemKhung [[x, y], …]. thuocTinh: mau (tô) + doMoNen (độ đục tô), mauVien + day (nét, px ở cạnh ngắn 1080), netDut (độ dài gạch, 0 = liền), bo, rong, cao, x, y, xoay, doMo; duong/tu-do: muiDau (mũi tên ở điểm cuối), muiDuoi (ở điểm đầu); tu-do: cong (mượt), kin (khép kín); da-giac/sao: soCanh 3..24, sao: trong 0.1..0.95; veDan {tu, den} 0..1 = chỉ hiện một phần nét. Vd mũi tên: {loai:"themHinh", kieu:"duong", batDau:3, ketThuc:7, tu:[0.6,0.5], den:[0.88,0.15], thuocTinh:{mauVien:"#ffd400", day:10, muiDau:true}}.',
   themNhan: 'Chèn nhãn dán emoji (kyTu), kieu: co, x, y, xoay.',
   themChu3d: 'Chèn CHỮ 3D THẬT (khối đùn three.js, có ánh sáng — xuất ra video được): noiDung, batDau/ketThuc (giây dựng), kieu như themChu (font, co, mau #rrggbb, x, y…), baChieu {day 0.02..1 (độ dày), chatLieu kim-loai | bong | nhua | neon, dong khong | xoay | lac | bay-vao | lat | troi (chuyển động), tocDo 0.1..5, nghiengX/nghiengY −80..80 (độ, nghiêng cố định), mauCanh #rrggbb (màu mặt bên), hdri (ánh sáng môi trường 360°: đường dẫn tep của mục kho loại hdri — doc_kho {loai:"hdri"}; hoặc dùng công cụ dat_hdri), hdriSang 0.1..3, hdriXoay −180..180 (độ)}. Mặc định: kim loại, lắc qua lại. Hợp cho tiêu đề, logo chữ; chữ dài nên để co ≤ 120.',
   themLottie: 'Chèn lớp HOẠT HÌNH LOTTIE từ tệp .json đã có trong thư mục tài nguyên (tep = tên do app đặt, đuôi .json — thường lấy qua công cụ them_tu_kho với mục kho loại lottie, không tự đặt tên): tiLe = rộng/cao khung Lottie, dai = độ dài một vòng (giây), batDau/ketThuc (giây dựng), kieu: x, y (tâm 0..1), rong (0..1 bề rộng khung), doMo, xoay, bo; lottie {tocDo 0.1..5, lap true|false (false = chạy một lần rồi đứng ở khung cuối)}. Xem trước và bản xuất vẽ đúng cùng khung theo giây. Sửa tiếp bằng suaLop {lottie: {tocDo, lap}}.',
   themMoHinh3d: 'Chèn lớp MÔ HÌNH 3D glTF từ tệp .glb đã có trong thư mục tài nguyên (tep đuôi .glb — thường lấy qua them_tu_kho với mục kho loại mo-hinh-3d): batDau/ketThuc (giây dựng), kieu: x, y, rong (0..1 — cạnh ô vuông chứa mô hình so với bề rộng khung), doMo, xoay; baChieu {dong khong | xoay | lac | bay-vao | lat | troi (mặc định xoay), tocDo 0.1..5, nghiengX/nghiengY −80..80 (độ)} = xoay / lắc theo thời gian, ánh sáng như chữ 3D; moHinh {coHoatHinh true = chạy hoạt hoạ glTF của tệp theo giây, clip = TÊN clip (vd "Run") hoặc chỉ số 0.. (bỏ trống = clip đầu có độ dài; danh sách ở moHinh.dsClip của lớp), tocDo 0..5, lap, dai (giây của clip — app tự điền theo clip)}. Sửa tiếp bằng suaLop {baChieu: {…}, moHinh: {…}}.',
   themMotion: 'Chèn một MẪU MOTION dựng sẵn (nhóm lớp chữ + hình có sẵn chuyển động, một lần hoàn tác): mau lower-third (bảng tên góc dưới; chu [tên, chức danh]) | intro (tiêu đề hiện từng từ; chu [tiêu đề, dòng phụ]; baChieu true = tiêu đề 3D bay vào) | outro (chu [lời chào, chữ trên nút, dòng cuối]) | dem-so (số chạy từ tu tới den, truoc/sau = ký hiệu trước/sau số như "+", "%", " ₫"; chu [nhãn dưới số]) | gach-dau-dong (chu = các ý, hiện dần từng dòng, tối đa 8). batDau (giây dựng), ketThuc tuỳ chọn, mau1 = màu nhấn, mau2 = màu nền/tấm lót (#rrggbb). Sau khi chèn, từng lớp sửa tiếp bằng suaLop.',
   suaLop: 'Sửa thuộc tính một lớp theo id (mọi trường của lớp trừ loai/id; batDau/ketThuc để dời thời gian). Thêm: hoatHinh {vao, ra, daiVao, daiRa} (kieu: khong|mo|phong|thu|truot-len|truot-xuong|truot-trai|truot-phai|nhoe|nay|xoay; null = bỏ); sauNguoi true = nằm sau người trong video; matNa {hinh tron|chu-nhat|ngang|doc, mem 0..1 (mềm viền), dao (giữ phần ngoài), co 0.1..2} (null = bỏ); hoaTron screen|add|lighten|color-dodge|overlay|soft-light|multiply|darken|difference (hoà trộn với video; null = thường). Lớp chữ: chuDong {kieu tung-tu|karaoke|go-chu|nay-tu, tu [giây từ đầu lớp của từng từ, rỗng = rải đều], daiTu, mauTu [#màu xoay vòng], nhoe} (null = bỏ), phatSang 0..1, khoi3d 0..1 (chữ khối), phoiCanh −1..1 (nghiêng 3D); font có thể là font kho (Playfair Display, Lora, Anton, Oswald, Montserrat…); baChieu {day, chatLieu kim-loai|bong|nhua|neon, dong khong|xoay|lac|bay-vao|lat|troi, tocDo, nghiengX, nghiengY, mauCanh, hdri (đường dẫn kho .hdr — ánh sáng/phản chiếu môi trường HDRI; null = môi trường mặc định), hdriSang 0.1..3, hdriXoay −180..180} = chữ 3D thật (null = về chữ phẳng); demSo {tu, den, thapPhan 0..3, truoc, sau, dai (giây chạy, 0 = 80 % lớp), nhom} = số chạy từ tu tới den (null = bỏ); neo trai | phai = x là mép chữ thay vì tâm (null = tâm). Lớp ảnh: baChieu như trên = logo 3D đùn khối từ viền PNG / hình SVG; thiSai {kieu zoom|lia-ngang|lia-doc|vong|lac, manh 0..1, tocDo} = parallax 2.5D (cần bản đồ chiều sâu — tạo bằng nút "Tạo chiều sâu" ở bảng thuộc tính ảnh; null = tắt). Lớp Lottie (tep .json): lottie {tocDo 0.1..5, lap}. Lớp mô hình 3D (tep .glb): baChieu {dong, tocDo, nghiengX, nghiengY} = xoay / lắc, moHinh {coHoatHinh, clip (tên hoặc chỉ số clip trong moHinh.dsClip; null = clip mặc định), tocDo 0..5, lap} = hoạt hoạ glTF.',
-  datKhoa: 'Đặt / sửa khung hoá (keyframe) của lớp tại giây dựng t: x, y (0..1), tiLe (phóng, 1 = gốc), xoay (độ), doMo, em (tuyen|vao|ra|vao-ra|nay|giu = đường cong tới khoá sau). Khoá mới lấy giá trị đang hiện ở t rồi đè trường được truyền.',
+  datKhoa: 'Đặt / sửa khung hoá (keyframe) của lớp tại giây dựng t: x, y (0..1), tiLe (phóng, 1 = gốc), xoay (độ), doMo, em (tuyen|vao|ra|vao-ra|nay|giu = đường cong tới khoá sau); lớp hình thêm rong, cao, day, doMoNen, veTu, veDen (vẽ dần 0..1). Mỗi trường khung hoá riêng; khoá mới lấy giá trị đang hiện ở t rồi đè trường được truyền.',
+  veDanHinh: 'VẼ DẦN (trim path) cho lớp hình — nét hiện dần như đang vẽ (mũi tên chỉ vào nút, khoanh tròn đáp án): id, batDau (giây DỰNG bắt đầu vẽ, mặc định đầu lớp), dai (giây vẽ xong, mặc định 0.6), em (đường cong, mặc định vao-ra); xoaDan {batDau, dai} = rút nét đi lúc cuối; bo true = bỏ vẽ dần. Vd {loai:"veDanHinh", id:"l3", batDau:3, dai:0.6}.',
+  datBieuThuc: 'BIỂU THỨC cho một thuộc tính số của lớp (kiểu After Effects, KHÔNG phải JS): thuocTinh x | y | xoay | doMo | tiLe | rong | cao | day | doMoNen | veTu | veDen; bieuThuc dùng + − * / % ^, ngoặc, time (giây dựng), t (giây từ đầu lớp), value (giá trị sau khung hoá), PI, sin cos tan abs min max clamp(v,a,b) floor ceil round sqrt pow linear(x,x0,x1,y0,y1) ease(…), wiggle(tanSo, bienDo) (rung ngẫu nhiên tất định, vd x: "wiggle(2, 0.01)"), loop(chuKy) (lặp chuyển động khung hoá), lop("id").x (thuộc tính lớp khác: x y xoay doMo tiLe rong cao day doMoNen veTu veDen batDau ketThuc). Đơn vị: x/y/rong/cao theo khung 0..1, xoay độ, doMo 0..1. bieuThuc null = bỏ. Vd {loai:"datBieuThuc", id:"l2", thuocTinh:"xoay", bieuThuc:"sin(time*3)*10"}.',
   xoaKhoa: 'Xoá khung hoá của lớp tại giây dựng t (bỏ t = xoá mọi khoá).',
   xoaLop: 'Xoá lớp theo id.',
   nhanBanLop: 'Nhân bản lớp; lech = dời bản sao (giây), mặc định ngay sau bản gốc.',
@@ -241,7 +246,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'themAnh':
       return themLop(d, { x: 0.86, y: 0.14, rong: 0.16, ...(lenh.kieu ?? {}), loai: 'anh', tep: lenh.tep, tiLe: lenh.tiLe, ten: typeof lenh.kieu?.ten === 'string' && lenh.kieu.ten ? lenh.kieu.ten : 'Logo', ...(typeof lenh.khoId === 'string' ? { khoId: lenh.khoId } : {}), ...khung(lenh.batDau, lenh.ketThuc) });
     case 'themHinh':
-      return themLop(d, { rong: 0.3, cao: 0.2, ...(lenh.thuocTinh ?? {}), loai: 'hinh', kieu: lenh.kieu, ten: TEN_HINH[lenh.kieu] ?? 'Hình', ...khung(lenh.batDau, lenh.ketThuc) });
+      return themLop(d, { ...thoHinhMoi(lenh), ...khung(lenh.batDau, lenh.ketThuc) });
     case 'themChu3d': {
       const k = (lenh.kieu ?? {}) as Record<string, unknown>;
       const noiDung = typeof lenh.noiDung === 'string' && lenh.noiDung.trim() ? lenh.noiDung : 'CHỮ 3D';
@@ -287,7 +292,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       delete thayDoi.loai;
       delete thayDoi.id;
       // Gộp sâu cho vien/nen (sửa một trường không xoá các trường kia).
-      for (const k of ['vien', 'nen', 'hoatHinh', 'chuDong', 'matNa', 'baChieu', 'thiSai', 'demSo', 'lottie', 'moHinh'] as const) {
+      for (const k of ['vien', 'nen', 'hoatHinh', 'chuDong', 'matNa', 'baChieu', 'thiSai', 'demSo', 'lottie', 'moHinh', 'veDan', 'bieuThuc'] as const) {
         if (k in cu && typeof thayDoi[k] === 'object' && thayDoi[k]) thayDoi[k] = { ...(cu as unknown as Record<string, object>)[k], ...(thayDoi[k] as object) };
       }
       // Chọn clip hoạt hoạ glTF không có trong tệp ⇒ báo kèm danh sách clip (AI chọn lại), không lặng lẽ về clip đầu.
@@ -310,9 +315,9 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       const r = Math.max(0, Math.min(cu.ketThuc - cu.batDau, lenh.t - cu.batDau));
       const ds = cu.khoa ? cu.khoa.slice() : [];
       const j = ds.findIndex((k) => Math.abs(k.t - r) < 1 / 60);
-      const g = noiSuy(cu, r);
-      const goc: KhoaHinh = j >= 0 ? ds[j] : { t: r, x: g.x, y: g.y, tiLe: g.tiLe, xoay: g.xoay, doMo: g.doMo, em: 'vao-ra' };
-      const moi = { ...goc, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}), t: goc.t };
+      const td = typeof lenh.thayDoi === 'object' && lenh.thayDoi ? (lenh.thayDoi as Record<string, unknown>) : {};
+      const goc: KhoaHinh = j >= 0 ? ds[j] : khoaMoi(cu, r, td);
+      const moi = { ...goc, ...td, t: goc.t };
       if (j >= 0) ds[j] = moi; else ds.push(moi);
       const l = chuanHoaLop({ ...cu, khoa: ds }, i);
       if (!l) return { duAn: d, loi: 'Khoá không hợp lệ.' };
@@ -328,6 +333,27 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       const l = chuanHoaLop({ ...cu, khoa: ds }, i)!;
       // Bỏ hết khoá ⇒ lớp đứng ở giá trị khoá cuối cùng đang thấy (không nhảy về chỗ cũ).
       if (!ds.length && cu.khoa?.length) { const g = noiSuy(cu, (so(lenh.t) ? lenh.t : cu.batDau) - cu.batDau); l.x = g.x; l.y = g.y; l.xoay = g.xoay; l.doMo = g.doMo; }
+      const lop = d.lop.slice();
+      lop[i] = l;
+      return { duAn: { ...d, lop } };
+    }
+    case 'veDanHinh':
+    case 'datBieuThuc': {
+      const i = d.lop.findIndex((l) => l.id === lenh.id);
+      if (i < 0) return { duAn: d, loi: `Không có lớp "${String(lenh.id)}".` };
+      const cu = d.lop[i];
+      let tho: Record<string, unknown>;
+      if (lenh.loai === 'veDanHinh') {
+        const r = apVeDan(cu, lenh);
+        if (typeof r === 'string') return { duAn: d, loi: r };
+        tho = { ...cu, khoa: r.khoa, veDan: r.veDan };
+      } else {
+        const loi = loiBieuThuc(lenh.thuocTinh, lenh.bieuThuc, d.lop);
+        if (loi) return { duAn: d, loi };
+        tho = { ...cu, bieuThuc: { ...(cu.bieuThuc ?? {}), [lenh.thuocTinh]: lenh.bieuThuc || undefined } };
+      }
+      const l = chuanHoaLop(tho, i);
+      if (!l) return { duAn: d, loi: 'Lớp không hợp lệ.' };
       const lop = d.lop.slice();
       lop[i] = l;
       return { duAn: { ...d, lop } };
@@ -870,8 +896,6 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return { duAn: d, loi: `Lệnh lạ: ${String((lenh as { loai?: unknown }).loai)}` };
   }
 }
-
-const TEN_HINH: Record<string, string> = { 'chu-nhat': 'Khối màu', tron: 'Hình tròn', khung: 'Khung viền', gach: 'Gạch chân', 'mui-ten': 'Mũi tên' };
 
 function pick(o: Record<string, unknown>, k: string[]): Record<string, unknown> {
   const r: Record<string, unknown> = {};

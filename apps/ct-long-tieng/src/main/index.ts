@@ -41,6 +41,7 @@ import { dinhDangTiengCo } from './xuatTieng';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
+import { docViral, ghiViral, taoMucViral } from './viral';
 import { aiHocAnh, asrChamPhatAm, docHocAnh, ghiHocAnh, ghiTepHocAnh } from './hocTiengAnh';
 import { caiGoi, ngheDoiCongCu, tachNhac, thuMucPy, timPython, trangThaiCongCu, trangThaiGoiCua } from './congCuAi';
 import { huyTaiMoHinh, ngheDoiMoHinh, nhanChoCu, noiPython, taiMoHinhIpc, trangThaiMoHinh, xoaMoHinh } from './moHinh';
@@ -723,6 +724,10 @@ function dangKyIpc(): void {
   // ── Một câu → video (G1): bản đề xuất dựng + nhập thư mục cảnh quay ──
   xuLy(KENH.deXuatDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docDeXuat(hang.thuMucKetQua, m) : null; });
   xuLy(KENH.deXuatGhi, async (id: unknown, d: unknown) => { const m = kiemMucId(id); return m ? ghiDeXuat(hang.thuMucKetQua, m, d) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  // K6 — làm cho viral: mục con mỗi nền tảng (clone) + viral.json.
+  xuLy(KENH.viralTaoMuc, async (id: unknown, h: unknown, c: unknown) => { const m = kiemMucId(id); return m ? taoMucViral(hang.thuMucKetQua, m, h, c) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  xuLy(KENH.viralDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docViral(hang.thuMucKetQua, m) : null; });
+  xuLy(KENH.viralGhi, async (id: unknown, b: unknown) => { const m = kiemMucId(id); return m ? ghiViral(hang.thuMucKetQua, m, b) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   // I5 — học tiếng Anh: dữ liệu học, tệp xuất, Whisper chấm phát âm, AI dịch / tra từ.
   xuLy(KENH.hocAnhDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docHocAnh(hang.thuMucKetQua, m) : null; });
   xuLy(KENH.hocAnhGhi, async (id: unknown, d: unknown) => { const m = kiemMucId(id); return m ? ghiHocAnh(hang.thuMucKetQua, m, d) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });

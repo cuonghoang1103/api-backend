@@ -14,6 +14,7 @@ import type { YeuCauJ7 } from './tepJ7';
 import type { ViecHinhAi } from './hinhAi';
 import type { KetQuaKhop } from './dongBo';
 import type { DeXuatDung } from './deXuat';
+import type { BoViral } from './viral';
 import type { HocTiengAnh } from './songNgu';
 import type { TuAsr } from './chamPhatAm';
 import type { HienThi, LoaiChip } from './trangThai';
@@ -174,6 +175,10 @@ export const KENH = {
   dongBoNguon: 'ctlt:dong-bo-nguon',
   deXuatDoc: 'ctlt:de-xuat-doc',
   deXuatGhi: 'ctlt:de-xuat-ghi',
+  // K6 — làm cho viral: mục con mỗi nền tảng + viral.json (main/viral.ts).
+  viralTaoMuc: 'ctlt:viral-tao-muc',
+  viralDoc: 'ctlt:viral-doc',
+  viralGhi: 'ctlt:viral-ghi',
   nhapDuong: 'ctlt:nhap-duong',
   // Công thức của tôi (M2) — xem main/congThuc.ts.
   congThucDoc: 'ctlt:cong-thuc-doc',
@@ -557,6 +562,11 @@ export interface CtltApi {
   /** Bản đề xuất dựng (G1) lưu cạnh dự án: `de-xuat-dung.json`. Ghi `null` = xoá. */
   deXuatDoc(mucId: string): Promise<DeXuatDung | null>;
   deXuatGhi(mucId: string, deXuat: DeXuatDung | null): Promise<KetQuaThaoTac>;
+  /** K6: mục thư viện CON của một phiên bản viral (clone APFS mục gốc; `dungLai` = mục con cũ còn tồn tại thì dùng lại). */
+  viralTaoMuc(mucId: string, hauTo: string, dungLai: string | null): Promise<{ ok: boolean; loi?: string; mucId?: string; moi?: boolean }>;
+  /** K6: bộ 3 phiên bản viral của mục (`viral.json`); ghi `null` = xoá tệp (mục con giữ nguyên). */
+  viralDoc(mucId: string): Promise<BoViral | null>;
+  viralGhi(mucId: string, bo: BoViral | null): Promise<KetQuaThaoTac>;
   /** Nhập một thư mục cảnh quay (các video ngay trong thư mục) hoặc một tệp video vào thư viện theo đường dẫn. */
   nhapDuong(duong: string): Promise<{ ok: boolean; loi?: string; them: string[] }>;
   /** I5 học tiếng Anh: dữ liệu học `hoc-tieng-anh.json` của mục (null = chưa có). */

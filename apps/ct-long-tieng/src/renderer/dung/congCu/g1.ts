@@ -23,7 +23,7 @@ import type { NguCanhTroLy } from '../troLyCongCu';
 import type { XuLyCongCu } from './index';
 
 /** Một bản xuất của biến thể (hook A/B): dự án riêng + độ dài + phụ đề trên timeline của riêng nó. */
-export interface BanXuatRieng { nhan: string; duAn: DuAn; tong: number; cauVi: CauTg[]; cauGoc: CauTg[] }
+export interface BanXuatRieng { nhan: string; duAn: DuAn; tong: number; cauVi: CauTg[]; cauGoc: CauTg[]; /** K6: xuất vào mục con (cùng video gốc) thay vì mục đang mở. */ mucId?: string }
 
 /** Báo cho bảng "Bản đề xuất" trong app đọc lại. */
 const baoDoi = (): void => { window.dispatchEvent(new CustomEvent(SU_KIEN_DE_XUAT)); };

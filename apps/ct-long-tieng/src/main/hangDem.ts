@@ -432,7 +432,7 @@ let trangThaiEx: TrangThaiEx = { dang: false, buoc: '', thuMuc: null, sanPham: [
 export const layTrangThaiEx = (): TrangThaiEx => trangThaiEx;
 
 /** Mục thư viện mới là BẢN SAO (clone APFS) của mục nguồn — kèm phụ đề + mốc từ, để mỗi sản phẩm là một dự án riêng. */
-async function nhanBanMuc(goc: string, mucId: string, hauTo: string): Promise<string> {
+export async function nhanBanMuc(goc: string, mucId: string, hauTo: string): Promise<string> {
   const nguon = duongDanMuc(goc, mucId);
   if (!nguon) throw new Error('Mục không hợp lệ.');
   const clip = await tepVideoCua(goc, mucId, 'vi');

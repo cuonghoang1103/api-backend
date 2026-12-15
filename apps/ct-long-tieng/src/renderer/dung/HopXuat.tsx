@@ -48,6 +48,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   const [veKhung, datVeKhung] = useState<{ da: number; tong: number; ten?: string } | null>(null);
   const [loi, datLoi] = useState<string | null>(null);
   const phien = useRef<string | null>(null);
+  const mucVuaXuat = useRef(mucId);
   const batDauLuc = useRef(0);
   const [bayGio, datBayGio] = useState(Date.now());
 
@@ -80,13 +81,16 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   const xuatMot = async (dVao: DuAn, nhan?: string, rieng?: BanXuatRieng, chiTieng?: DinhDangTieng): Promise<KetXuat> => {
     // Biến thể (hook A/B…): chuỗi khác bản đang mở ⇒ độ dài + phụ đề trên timeline của riêng nó.
     const { tong, cauVi, cauGoc } = rieng ?? chung;
+    // K6: biến thể là MỤC CON (cùng video gốc, clone) ⇒ tệp ra + tài nguyên lớp đọc ở thư mục mục con.
+    const muc = rieng?.mucId ?? mucId;
+    mucVuaXuat.current = muc;
     datLoi(null);
     datTd(null);
     if (!dVao.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return { ok: false, loi: 'Không còn đoạn nào để xuất.' }; }
     batDauLuc.current = Date.now();
     if (chiTieng) {
       // Chỉ tiếng (I6b): không vẽ ảnh phủ — main dựng đúng chuỗi trộn tiếng của bản video rồi mã hoá m4a/mp3/wav.
-      const mo = await window.ctlt.xuatMo(mucId, { duAn: dVao, soKhung: 0, chiTieng });
+      const mo = await window.ctlt.xuatMo(muc, { duAn: dVao, soKhung: 0, chiTieng });
       if (!mo.ok || !mo.phien) { datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return { ok: false, loi: mo.loi ?? 'Không mở được phiên xuất.' }; }
       phien.current = mo.phien;
       const ket = new Promise<KetXuat>((r) => cho.current.set(mo.phien!, r));
@@ -100,7 +104,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     // Sticker động: giải mã đủ khung trước, đánh dấu lớp "động" để mỗi khung hình một ảnh phủ.
     for (const l of duAn.lop) {
       if (l.loai !== 'anh' || l.an) continue;
-      const u = await window.ctlt.docAnhLop(mucId, l.tep);
+      const u = await window.ctlt.docAnhLop(muc, l.tep);
       // Lottie / mô hình .glb: nạp xong mới vẽ (vẽ là đồng bộ); chúng tự khai khoảng động qua `khoangDong`.
       if (u && (l.lottie || l.moHinh)) await napLopDong(l.tep, u);
       else if (u) await napAnhDong(l.tep, u);
@@ -126,9 +130,9 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     if (coPhuSau) ghi(dsSau, true);
     for (const h of dsHoa) ghiTang(h.ds, h.m);
     // J3 — khung mặt nạ clip / video phủ: đánh số nối sau khung ảnh phủ.
-    const mn = chuanBiMatNaXuat(duAn, tong, mucId, vw, vh);
+    const mn = chuanBiMatNaXuat(duAn, tong, muc, vw, vh);
     datVeKhung({ da: 0, tong: khoa.length });
-    const mo = await window.ctlt.xuatMo(mucId, { duAn, soKhung: khoa.length + mn.soKhung, ...(nhan ? { nhan } : {}) });
+    const mo = await window.ctlt.xuatMo(muc, { duAn, soKhung: khoa.length + mn.soKhung, ...(nhan ? { nhan } : {}) });
     if (!mo.ok || !mo.phien) { datVeKhung(null); datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return { ok: false, loi: mo.loi ?? 'Không mở được phiên xuất.' }; }
     phien.current = mo.phien;
     const ket = new Promise<KetXuat>((r) => cho.current.set(mo.phien!, r));
@@ -238,8 +242,8 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
 
   const xemBan = async () => {
     const ds = await window.ctlt.thuVien();
-    const b = ds.find((m) => m.id === mucId)?.banXuat.find((x) => x.ten === td?.tep);
-    if (b) { dong(); moPhat({ mucId, banXuat: b.url }); } else baoToast('Không tìm thấy bản xuất trong thư viện.');
+    const b = ds.find((m) => m.id === mucVuaXuat.current)?.banXuat.find((x) => x.ten === td?.tep);
+    if (b) { dong(); moPhat({ mucId: mucVuaXuat.current, banXuat: b.url }); } else baoToast('Không tìm thấy bản xuất trong thư viện.');
   };
 
   const daChay = Math.max(0, (bayGio - batDauLuc.current) / 1000);

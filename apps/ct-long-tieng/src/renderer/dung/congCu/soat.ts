@@ -36,6 +36,8 @@ export interface KetQuaSoat { mucId: string; tep: string | null; luc: number; to
 export let ketQuaSoat: KetQuaSoat | null = null;
 export const SU_KIEN_SOAT = 'ctlt-soat-doi';
 const baoDoi = () => window.dispatchEvent(new CustomEvent(SU_KIEN_SOAT));
+/** Trả lại kết quả soát (K6 soát bản viral của mục con xong thì khôi phục kết quả của dự án đang mở). */
+export function datKetQuaSoat(x: KetQuaSoat | null): void { ketQuaSoat = x; baoDoi(); }
 
 /** Mốc từng từ của mọi nguồn trong chuỗi ⇒ giây dựng (null nếu không nguồn nào có). */
 async function tuTimeline(n: NguCanhTroLy): Promise<Tu[] | null> {

@@ -9,6 +9,7 @@ import type { ThucHien } from './TrinhDung';
 import { datLuotGop, layLuotGop } from './troLyCongCu';
 import { boLuot, ganLuot } from './phienDung';
 import { DeXuatDung } from './DeXuatDung';
+import { BangViral } from './BangViral';
 import { ChonNaoTroLy, useNaoTroLy, type NaoTroLy } from './ChonNaoTroLy';
 import { CongThucChat, type CauGui, type ChipCongThuc } from './CongThucChat';
 import { SU_KIEN_BUOC, type BuocDaChay } from './congCu/congThuc';
@@ -247,6 +248,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
       )}
       <CongThucChat ban={dang} coNao={nao.dung === 'claude' ? co?.co === true : nao.coMayChu === true} lamMoi={lamMoiCt} cauVuaGui={cauVuaGui} yeuCauLuu={yeuCauLuu} onChay={(c) => void chayCongThuc(c)} />
       <DeXuatDung mucId={mucId} ban={dang} />
+      <BangViral mucId={mucId} ban={dang} />
       <div className="dong-chat" ref={cuon}>
         {!chat.dong.length && (
           <div className="trong-rong" style={{ padding: '18px 8px' }}>

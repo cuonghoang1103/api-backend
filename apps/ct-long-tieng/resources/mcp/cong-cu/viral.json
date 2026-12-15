@@ -1,0 +1,27 @@
+[
+  {
+    "name": "lam_viral",
+    "description": "LÀM CHO VIRAL MỘT CHẠM (\"làm video này viral\", \"cho 3 bản TikTok / Reels / Shorts\"): từ bản dựng đang mở dựng 3 PHIÊN BẢN, mỗi bản là một MỤC THƯ VIỆN CON (bản sao clone, \"… · Viral TikTok\") — bản dựng gốc KHÔNG đổi, không có bước ⌘Z. Mỗi bản tự làm: 9:16 reframe theo người, cắt khoảng lặng + từ đệm, rút về độ dài hợp nền tảng (bỏ câu yếu), HOOK 3 giây (câu mạnh nhất theo lời chèn lên đầu + chữ lớn), punch zoom ở chỗ nhảy cắt, B-roll kho theo từ khoá lời, caption theo nền tảng (TikTok Hormozi, Reels MrBeast, Shorts karaoke), nhạc + SFX + ducking + −14 LUFS, vùng an toàn + né chồng, soát + sửa tự động; kèm ĐIỂM GIỮ CHÂN ƯỚC LƯỢNG (heuristic, công thức trả về trong congThuc — KHÔNG phải dự đoán chính xác, nói rõ với người dùng). hanhDong: tao (mặc định) | doc (xem bộ đang có) | xuat (ma = [tiktok|reels|shorts], bỏ trống = cả 3: xuất vào thư mục mục con, soát tệp, lỗi sửa được thì sửa + xuất lại một lần) | hang_dang (ma: đưa bản đã xuất — chưa xuất thì xuất trước — vào HÀNG ĐỢI ĐĂNG BÀI ở trạng thái CHỜ DUYỆT; KHÔNG BAO GIỜ tự duyệt / đăng) | xoa. Muốn AI chọn hook: gọi {chiDeXuat: true} (trả lời có mốc + câu hook ứng viên chấm heuristic, CHƯA dựng) rồi gọi lại với hook: [{a, b (giây nguồn video chính, ≤ 3,2 s), chu (≤ 6 từ, chữ lớn), cau}] (thứ tự = TikTok, Reels, Shorts) + tieuDe / moTa / hashtag (chuỗi chung hoặc {tiktok, reels, shorts}; xưng \"mình\", không khoe số liệu). Bỏ trống = máy chọn theo heuristic (câu hỏi, con số, từ gây tò mò). mucDo nhe | vua | manh = độ gắt khi cắt (lặng ≥ 0,9 / 0,6 / 0,4 s; vừa + mạnh cắt cả từ đệm). xuat true (khi tao) = dựng xong xuất luôn cả bản đã dựng.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "hanhDong": { "type": "string", "enum": ["tao", "doc", "xuat", "hang_dang", "xoa"] },
+        "nenTang": { "type": "array", "items": { "type": "string", "enum": ["tiktok", "reels", "shorts"] } },
+        "mucDo": { "type": "string", "enum": ["nhe", "vua", "manh"] },
+        "chiDeXuat": { "type": "boolean" },
+        "hook": {
+          "type": "array", "maxItems": 3,
+          "items": { "type": "object", "properties": { "a": { "type": "number" }, "b": { "type": "number" }, "chu": { "type": "string" }, "cau": { "type": "string" } } }
+        },
+        "tieuDe": { "type": ["string", "object"] },
+        "moTa": { "type": ["string", "object"] },
+        "hashtag": { "type": ["array", "object"] },
+        "ma": { "oneOf": [{ "type": "string", "enum": ["tiktok", "reels", "shorts"] }, { "type": "array", "items": { "type": "string", "enum": ["tiktok", "reels", "shorts"] } }] },
+        "xuat": { "type": "boolean" },
+        "suaTuDong": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 1500000
+  }
+]

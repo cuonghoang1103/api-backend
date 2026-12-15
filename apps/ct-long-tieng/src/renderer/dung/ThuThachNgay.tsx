@@ -30,7 +30,7 @@ export function ThuThachNgay({ moDung, mucGanNhat }: { moDung: (id: string) => v
       <span className="goi-y rong">{cd.goiY}</span>
       <div className="hang rong" style={{ gap: 6, flexWrap: 'wrap' }}>
         <button className="nut trong nho" onClick={() => datLech((x) => x + 1)}>Chủ đề khác</button>
-        <button className="nut nho" disabled={!mucGanNhat} onClick={nhoAi} data-goi-y="Mở dự án gần nhất, Trợ lý AI ở chế độ Lên ý tưởng">Nhờ AI gợi ý hôm nay</button>
+        <button className="nut nho" disabled={!mucGanNhat} onClick={nhoAi} data-goi-y="Mở dự án gần nhất, Trợ lý AI ở chế độ Lên ý tưởng">Gợi ý bằng AI</button>
       </div>
       <span className="nhan">Đã làm</span>
       <span className="so">{tk.tuanNay} ngày tuần này · {tk.thangNay} ngày tháng này · {tk.banTong} bản xuất · dài nhất {tk.ngayDaiNhat} ngày</span>

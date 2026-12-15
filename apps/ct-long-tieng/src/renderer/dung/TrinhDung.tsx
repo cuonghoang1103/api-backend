@@ -30,6 +30,7 @@ import { DongThoiGian } from './DongThoiGian';
 import { HopXuat } from './HopXuat';
 import type { MaPreset } from '../../shared/presetXuat';
 import { HopTuDung } from './HopTuDung';
+import { HopSoatGoi } from './SoatGoiDangBai';
 import { TroLyAi } from './TroLyAi';
 import type { BanXuatRieng } from './congCu/g1';
 import { apMauDuAn, datGoiCongCu, KEO_KHO, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
@@ -591,6 +592,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       />
 
       {tour && <Tour xong={() => datTour(false)} />}
+      <HopSoatGoi mucId={mucId} tua={tua} baoToast={baoToast} />
       {moTuDung && <HopTuDung mucId={mucId} tieuDe={m.tieuDe} dong={() => datMoTuDung(false)} baoToast={baoToast} />}
       {moXuat && (
         <HopXuat

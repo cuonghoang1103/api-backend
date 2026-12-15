@@ -31,6 +31,7 @@ export interface TrangThaiHangDemIpc {
   thuMuc: { vao: string; ra: string; ex: string };
   ex: { dang: boolean; buoc: string; thuMuc: string | null; sanPham: Array<{ ma: string; ten: string; tep: string[]; loi?: string }>; loi: string | null };
 }
+import type { DoBanXuat } from './soatBanXuat';
 
 export const KENH = {
   layTrangThai: 'ctlt:lay-trang-thai',
@@ -119,6 +120,10 @@ export const KENH = {
   exHangNgayChay: 'ctlt:ex-hang-ngay-chay',
   taoPhuDe: 'ctlt:tao-phu-de',
   khoVaoMuc: 'ctlt:kho-vao-muc',
+  soatBanXuat: 'ctlt:soat-ban-xuat',
+  goiDangBaiKhung: 'ctlt:goi-dang-bai-khung',
+  goiDangBaiGhi: 'ctlt:goi-dang-bai-ghi',
+  goiDangBaiMo: 'ctlt:goi-dang-bai-mo',
   deXuatDoc: 'ctlt:de-xuat-doc',
   deXuatGhi: 'ctlt:de-xuat-ghi',
   nhapDuong: 'ctlt:nhap-duong',
@@ -379,6 +384,13 @@ export interface CtltApi {
   taoPhuDe(mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh'): Promise<KetQuaThaoTac>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */
   khoVaoMuc(mucId: string, duongDan: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
+  /** Soát trước khi giao: đo bản xuất `ten` (null = bản mới nhất của mục) bằng ffmpeg trên máy. */
+  soatBanXuat(mucId: string, ten: string | null): Promise<{ ok: boolean; loi?: string; do?: DoBanXuat }>;
+  /** Gói đăng bài: khung nét của nguồn (giây nguồn) phủ W×H, điểm (cx, cy) đặt ở (fx, fy) của ảnh — nền thumbnail (data URL + cỡ phóng iw×ih, góc cắt x, y). */
+  goiDangBaiKhung(mucId: string, nguon: string, ban: 'vi' | 'viGoc', tn: number, W: number, H: number, cx: number, cy: number, fx: number, fy: number): Promise<{ ok: boolean; loi?: string; url?: string; iw?: number; ih?: number; x?: number; y?: number }>;
+  /** Ghi các tệp của gói vào `<mục>/goi-dang-bai/` (tên tệp đơn, không đường dẫn). */
+  goiDangBaiGhi(mucId: string, tep: Array<{ ten: string; du: string | Uint8Array }>): Promise<{ ok: boolean; loi?: string; thuMuc?: string; tep?: string[] }>;
+  goiDangBaiMo(mucId: string): Promise<void>;
   /** Bản đề xuất dựng (G1) lưu cạnh dự án: `de-xuat-dung.json`. Ghi `null` = xoá. */
   deXuatDoc(mucId: string): Promise<DeXuatDung | null>;
   deXuatGhi(mucId: string, deXuat: DeXuatDung | null): Promise<KetQuaThaoTac>;

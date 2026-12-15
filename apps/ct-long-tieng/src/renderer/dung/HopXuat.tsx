@@ -19,6 +19,7 @@ import { veChuyenGLPhien } from './glChuyen';
 import { canhBaoDoDai, PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
 import { trangThaiXuatAi } from './troLyCongCu';
 import type { BanXuatRieng } from './congCu/g1';
+import { moSoat } from './SoatGoiDangBai';
 
 type KetXuat = { ok: boolean; tep?: string; loi?: string };
 
@@ -282,6 +283,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
           {!dangChay && td?.giai === 'xong' && (
             <>
               <button className="nut" onClick={() => td.tep && void window.ctlt.hienTep(mucId, td.tep)}>{Icon.thuMuc(14)} Hiện trong Finder</button>
+              <button className="nut" onClick={() => { const ten = td.tep?.split('/').pop(); dong(); moSoat(ten); }}>Soát trước khi giao</button>
               <button className="nut chinh" onClick={() => void xemBan()}>{Icon.phat(12)} Xem bản xuất</button>
             </>
           )}

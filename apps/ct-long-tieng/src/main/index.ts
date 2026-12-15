@@ -34,6 +34,7 @@ import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
+import { ghiGoiDangBai, khungThumbnail, soatBanXuat, THU_MUC_GOI } from './soatBanXuat';
 import { taoDoSau } from './doSau';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 import { datGoiRenderer, hoiTroLy, huyTroLy, timClaude } from './troLy';
@@ -560,7 +561,7 @@ function dangKyIpc(): void {
     const m = kiemMucId(id);
     return m ? soatBanXuat(hang.thuMucKetQua, m, typeof ten === 'string' ? ten : null) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
-  xuLy(KENH.goiDangBaiKhung, (id: unknown, ng: unknown, ban: unknown, tn: unknown, w: unknown, h: unknown, cx: unknown, cy: unknown) => {
+  xuLy(KENH.goiDangBaiKhung, (id: unknown, ng: unknown, ban: unknown, tn: unknown, w: unknown, h: unknown, cx: unknown, cy: unknown, fx: unknown, fy: unknown) => {
     const m = kiemMucId(id);
     const nguon = typeof ng === 'string' && (ng === '' || kiemMucId(ng)) ? ng : null;
     const so = (v: unknown, lo: number, hi: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null);
@@ -568,7 +569,7 @@ function dangKyIpc(): void {
     const H = so(h, 64, 3840);
     const t = so(tn, 0, 86_400);
     if (!m || nguon === null || W === null || H === null || t === null) return { ok: false, loi: 'Tham số không hợp lệ.' };
-    return khungThumbnail(hang.thuMucKetQua, m, nguon, ban === 'viGoc' ? 'viGoc' : 'vi', t, Math.round(W / 2) * 2, Math.round(H / 2) * 2, so(cx, 0, 1) ?? 0.5, so(cy, 0, 1) ?? 0.5);
+    return khungThumbnail(hang.thuMucKetQua, m, nguon, ban === 'viGoc' ? 'viGoc' : 'vi', t, Math.round(W / 2) * 2, Math.round(H / 2) * 2, so(cx, 0, 1) ?? 0.5, so(cy, 0, 1) ?? 0.5, so(fx, 0, 1) ?? 0.5, so(fy, 0, 1) ?? 0.5);
   });
   xuLy(KENH.goiDangBaiGhi, (id: unknown, tep: unknown) => {
     const m = kiemMucId(id);

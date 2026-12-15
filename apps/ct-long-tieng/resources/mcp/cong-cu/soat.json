@@ -1,0 +1,28 @@
+[
+ {
+  "name": "soat_ban_xuat",
+  "hetGioMs": 600000,
+  "description": "SOÁT TRƯỚC KHI GIAO một bản xuất (.mp4, đo bằng ffmpeg trên máy) + dự án. Bắt: độ lớn tổng lệch −14 LUFS quá ±1 LU; đỉnh thật > −1 dBTP / clipping; phụ đề (đốt hoặc phụ đề động) lệch so với mốc từng từ Whisper; chữ / phụ đề tràn vùng an toàn TikTok/Reels (9:16: che 12% trên, 20% dưới, 15% phải — hộp chữ đo theo khung xuất); khung đen / đứng hình; chính tả tiếng Việt (dấu sai chỗ, ký tự lặp, từ IT sai); im lặng > 1,5 s; nhạc che tiếng nói / chưa bật ducking. Mỗi lỗi: luc (mốc), muc (LỖI | cảnh báo), moTa, cachSua, suaDuoc. Trả thêm mảng chu (mọi chữ + phụ đề người xem đọc) để bạn soát thêm chính tả. tep = tên bản xuất (bỏ trống = bản mới nhất của mục); chiDuAn = true ⇒ không đo tệp, chỉ soát dự án.",
+  "inputSchema": { "type": "object", "properties": { "tep": { "type": "string" }, "chiDuAn": { "type": "boolean" } }, "additionalProperties": false }
+ },
+ {
+  "name": "sua_loi_soat",
+  "hetGioMs": 120000,
+  "description": "\"Sửa hết\" các lỗi của lần soat_ban_xuat gần nhất mà sửa tự động được: bật chuẩn hoá −14 LUFS (giới hạn đỉnh), bật giảm nhạc khi nói + hạ nhạc, cắt đoạn lặng (giữ 0,5 s nghỉ) / đoạn khung đen, dời (+ thu) lớp chữ vào vùng an toàn, phụ đề đốt vào vùng an toàn, dời phụ đề động khớp mốc từ, sửa chữ theo gợi ý chính tả (lớp chữ; câu .srt ghi lại có .bak). Cả lượt MỘT bước ⌘Z. ma = mảng mã lỗi chỉ sửa mấy lỗi này (bỏ trống = tất cả). tuXuat = true ⇒ xuất lại luôn (theo khung/chất lượng dự án). Sau đó gọi soat_ban_xuat lần nữa để xác nhận sạch.",
+  "inputSchema": { "type": "object", "properties": { "ma": { "type": "array", "items": { "type": "string" } }, "tuXuat": { "type": "boolean" } }, "additionalProperties": false }
+ },
+ {
+  "name": "goi_dang_bai",
+  "hetGioMs": 300000,
+  "description": "GÓI ĐĂNG BÀI (không tự đăng — chỉ ghi ra <thư mục mục>/goi-dang-bai/). Hai bước: (1) buoc du_lieu (mặc định) ⇒ transcript theo giây dựng, ứng viên chương (chỗ nối clip, nghỉ dài), 3 khung đẹp có mặt người (dò bằng Vision) kèm ảnh để bạn nhìn, và hướng dẫn viết; (2) bạn VIẾT chữ rồi gọi buoc ghi với tieuDe (3 phương án), moTa, hashtag[], chuong [{t giây, ten}] (≥ 3, mốc đầu 0, cách ≥ 10 s; bỏ nếu video ngắn), thumbnail [{chu 2–5 từ, chuPhu?, t? giây dựng}] (3 phương án), reels? ⇒ app vẽ thumbnail 1280×720 (+ 1080×1920 nếu reels) chữ lớn tương phản cao đặt tránh mặt, ghi tieu-de.txt, mo-ta-youtube.txt (kèm chương + hashtag + ghi nguồn kho bắt buộc), chu-thich-tiktok-reels.txt, hashtag.txt, chuong-youtube.txt, goi-dang-bai.json.",
+  "inputSchema": { "type": "object", "properties": {
+   "buoc": { "type": "string", "enum": ["du_lieu", "ghi"] },
+   "tieuDe": { "type": "array", "items": { "type": "string" } },
+   "moTa": { "type": "string" },
+   "hashtag": { "type": "array", "items": { "type": "string" } },
+   "chuong": { "type": "array", "items": { "type": "object", "properties": { "t": { "type": "number" }, "ten": { "type": "string" } }, "required": ["t", "ten"] } },
+   "thumbnail": { "type": "array", "items": { "type": "object", "properties": { "chu": { "type": "string" }, "chuPhu": { "type": "string" }, "t": { "type": "number" } }, "required": ["chu"] } },
+   "reels": { "type": "boolean" }
+  }, "additionalProperties": false }
+ }
+]

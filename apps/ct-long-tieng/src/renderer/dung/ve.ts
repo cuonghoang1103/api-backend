@@ -346,23 +346,49 @@ function ngatDong(c: Ctx, chu: string, rongMax: number): string[] {
   return ra;
 }
 
-function vePhuDe(c: Ctx, k: KieuPhuDe, cauVi: string | null, cauGoc: string | null, W: number, H: number): void {
+/**
+ * Bố trí phụ đề đốt (dòng đã ngắt + mép trên): cùng một chỗ cho vẽ và cho đo hộp (Soát trước khi giao).
+ * `vungAnToan` ⇒ khung dọc giữ trong vùng an toàn TikTok/Reels (dưới 22 %, trên 13 %, rộng ≤ 70 % giữa khung).
+ */
+function boTriPhuDe(c: Ctx, k: KieuPhuDe, cauVi: string | null, cauGoc: string | null, W: number, H: number): { dong: Array<{ chu: string; px: number; mau: string }>; y: number; tongCao: number } | null {
   const s = Math.min(W, H) / 1080;
   const khoi: Array<{ chu: string; px: number; mau: string }> = [];
   // Phụ đề gốc nhỏ hơn, nằm phía ngoài (trên khi ở dưới; dưới khi ở trên) — mắt đọc tiếng Việt trước.
   if (cauGoc) khoi.push({ chu: cauGoc, px: k.co * s * 0.78, mau: k.mauGoc });
   if (cauVi) khoi.push({ chu: cauVi, px: k.co * s, mau: k.mau });
-  if (!khoi.length) return;
+  if (!khoi.length) return null;
   if (k.viTri === 'tren') khoi.reverse();
-  const rongMax = W * 0.86;
+  const anToan = !!k.vungAnToan && H > W * 1.3;
+  const rongMax = W * (anToan ? 0.7 : 0.86);
   const dong: Array<{ chu: string; px: number; mau: string }> = [];
   for (const b of khoi) {
     c.font = `600 ${b.px}px "${k.font}", "Be Vietnam Pro", sans-serif`;
     for (const d of ngatDong(c, b.chu, rongMax)) dong.push({ chu: d, px: b.px, mau: b.mau });
   }
+  const tongCao = dong.reduce((t, d) => t + d.px * 1.28, 0);
+  const y = k.viTri === 'tren' ? H * (anToan ? 0.13 : 0.06) : H * (anToan ? 0.78 : 0.94) - tongCao;
+  return { dong, y, tongCao };
+}
+
+/** Hộp (px) phụ đề đốt của một câu trên khung W×H — null khi không có chữ. */
+export function hopPhuDe(k: KieuPhuDe, cauVi: string | null, cauGoc: string | null, W: number, H: number): { x0: number; y0: number; x1: number; y1: number } | null {
+  const c = doCtx();
+  const b = boTriPhuDe(c, k, cauVi, cauGoc, W, H);
+  if (!b) return null;
+  let rong = 0;
+  for (const d of b.dong) {
+    c.font = `600 ${d.px}px "${k.font}", "Be Vietnam Pro", sans-serif`;
+    rong = Math.max(rong, c.measureText(d.chu).width + (k.kieu === 'nen' ? d.px * 0.7 : d.px * 0.16));
+  }
+  return { x0: W / 2 - rong / 2, x1: W / 2 + rong / 2, y0: b.y, y1: b.y + b.tongCao };
+}
+
+function vePhuDe(c: Ctx, k: KieuPhuDe, cauVi: string | null, cauGoc: string | null, W: number, H: number): void {
+  const bt = boTriPhuDe(c, k, cauVi, cauGoc, W, H);
+  if (!bt) return;
+  const { dong } = bt;
   const lh = (px: number) => px * 1.28;
-  const tongCao = dong.reduce((t, d) => t + lh(d.px), 0);
-  let y = k.viTri === 'tren' ? H * 0.06 : H * 0.94 - tongCao;
+  let { y } = bt;
   c.save();
   c.textAlign = 'center';
   c.textBaseline = 'middle';

@@ -2361,3 +2361,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** MCP gửi kèm `hetGio` của công cụ trong thân lời gọi, `src/main/troLy.ts` kẹp 5 s–30 phút rồi chuyển cho cầu main dùng thay số 45 s (commit "thời hạn theo từng công cụ").
 - **Ảnh hưởng:** chỉ lời gọi qua MCP thật (móc thử CDP gọi thẳng renderer nên không lộ); công cụ vẫn chạy xong nhưng mô hình tưởng hỏng và làm lại.
 - **Bài học:** thời hạn nằm ở nhiều tầng thì phải truyền từ một nguồn; thử công cụ chạy lâu bằng đường MCP thật chứ không chỉ móc thử.
+
+### 15/12/2026 — CT Lồng Tiếng: trích khung xem trước ném ENOENT qua IPC ở giây vượt cuối tệp
+- **Triệu chứng:** "Gói đăng bài" (Tạo nhanh) treo mãi ở "Đang dò khung có mặt người…"; log main: `Error occurred in handler for 'ctlt:khung-mau': ENOENT … ctlt-mau-*.jpg`.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/trinhDung.ts › khungMauThat` đọc tệp ảnh ngay khi ffmpeg trả mã 0 — nhưng ffmpeg trả 0 mà KHÔNG ghi ảnh khi giây tua vượt cuối tệp ⇒ `readFile` ném, promise IPC bị reject. Mốc bù của `goiDangBai.ts › chonKhungDep` lại tính `tong·k/(n+1)` với k tới n+2 ⇒ vượt độ dài video ngắn (6,85 s trên clip 5,48 s).
+- **Cách sửa:** `khungMauThat` bắt lỗi đọc ⇒ trả `{ok:false, loi}`; mốc bù chỉ lấy phân số trong (0, 1) và nới khoảng cách cho video ngắn; công cụ `goi_dang_bai` bỏ qua ảnh xem trước hỏng, hộp Gói đăng bài luôn tắt trạng thái bận khi lỗi (commit G3+G5 "soát trước khi giao + gói đăng bài").
+- **Ảnh hưởng:** mọi chỗ gọi `khungMau` ở giây sát/qua cuối clip (Trợ lý `khung_mau`, gói đăng bài) nhận exception thay vì lỗi đọc được; hộp treo, không báo gì.
+- **Bài học:** ffmpeg mã 0 không có nghĩa là có tệp ra — luôn kiểm tệp ra; mốc tự sinh phải kẹp trong độ dài bản dựng và test với video NGẮN.

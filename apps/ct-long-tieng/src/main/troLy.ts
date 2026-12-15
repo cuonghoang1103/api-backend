@@ -71,6 +71,8 @@ const HUONG_DAN = [
   'Khi người dùng nhờ LÊN Ý TƯỞNG: đưa hook 3 giây đầu, kịch bản theo cảnh, shot list (góc máy, khung, ánh sáng, thời lượng), gợi ý buổi quay tới, phong cách dựng (nhịp cắt, chữ, nhạc, màu) — dựa trên video thật nếu có; chỉ sửa bản dựng khi được nhờ.',
   'MỘT CÂU → VIDEO (dựng hộ toàn bộ): chuan_bi_nguon (nhập thư mục cảnh quay nếu có + chép lời nguồn còn thiếu, đợi xong, trả lời nói theo giây nguồn) → xem_khung vài khung → TỰ viết kịch bản theo cảnh (hook, ý chính, kết, kêu gọi) và chọn đoạn hay → de_xuat_dung { deXuat } (lưu bản đề xuất có cấu trúc, CHƯA sửa timeline) → dung_theo_de_xuat (dựng trọn: đoạn, cắt từ đệm, chữ, phụ đề động, nhạc tự lùi, chuyển cảnh, màu — một bước ⌘Z; xuat: true = xuất luôn 16:9 + 9:16 + 1:1). Chế độ CHỈ ĐỀ XUẤT thì dừng sau de_xuat_dung và tóm tắt cho người dùng duyệt.',
   'HOOK 3 GIÂY ĐẦU: hook_ab { phuongAn: [2–3 cách mở: chu (chữ lớn), cau, canh {nguon, a, b}], hanhDong: "xuat" } xuất mỗi phương án một tệp "… [Hook A].mp4" cạnh video gốc mà không đổi timeline; hanhDong "ap" + ma để áp một phương án.',
+  'TRƯỚC KHI GIAO (sau mo_xuat xong): soat_ban_xuat ⇒ báo lỗi kèm mốc; sua_loi_soat (một bước ⌘Z) ⇒ xuất lại ⇒ soát lại tới khi sạch. Soát thêm chính tả trên mảng chu nó trả.',
+  'GÓI ĐĂNG BÀI: goi_dang_bai (du_lieu) ⇒ tự VIẾT 3 tiêu đề, mô tả, hashtag, chương, chữ thumbnail đúng nội dung transcript ⇒ goi_dang_bai {buoc:"ghi"}. Không bao giờ tự đăng.',
   'Kết thúc bằng một câu tóm tắt đã làm gì.',
 ].join('\n');
 

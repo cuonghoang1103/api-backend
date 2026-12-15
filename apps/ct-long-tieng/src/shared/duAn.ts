@@ -224,6 +224,8 @@ export interface KieuPhuDe {
   mauGoc: string;
   kieu: 'nen' | 'vien' | 'bong';
   viTri: 'duoi' | 'tren';
+  /** Giữ phụ đề trong vùng an toàn của TikTok/Reels (khung dọc: tránh 12 % trên, 20 % dưới, 15 % phải). */
+  vungAnToan?: boolean;
 }
 
 /**
@@ -710,6 +712,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
       mauGoc: mau(pd.mauGoc, md.phuDe.mauGoc),
       kieu: mot(pd.kieu, ['nen', 'vien', 'bong'] as const, 'nen'),
       viTri: mot(pd.viTri, ['duoi', 'tren'] as const, 'duoi'),
+      ...(pd.vungAnToan === true ? { vungAnToan: true } : {}),
     },
     anhBia: { bat: bool(bia.bat, false), t: tBia },
     xuat: {

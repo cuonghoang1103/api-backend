@@ -18,6 +18,7 @@ import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { ChenMotion } from './Bang3d';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 import { NutBrandEx } from './NutBrandEx';
+import { NutSoatGoi } from './SoatGoiDangBai';
 
 export type TabCongCu =
   | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'dieu-chinh'
@@ -456,6 +457,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
         </div>
         <MauDuAnBang baoToast={baoToast} />
         <NutBrandEx baoToast={baoToast} />
+        <NutSoatGoi />
       </>
     );
   }

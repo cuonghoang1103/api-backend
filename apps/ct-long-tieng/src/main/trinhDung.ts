@@ -613,7 +613,10 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   const r = await chayFfmpeg(args, 30_000);
   try {
     if (r.ma !== 0) return { ok: false, loi: `ffmpeg: ${r.loi.trim().split('\n').slice(-1)[0] ?? 'lỗi'}` };
-    return { ok: true, url: `data:image/jpeg;base64,${(await fsp.readFile(tam)).toString('base64')}` };
+    // ffmpeg trả 0 mà KHÔNG ghi ảnh khi giây tua vượt cuối tệp ⇒ báo lỗi thay vì ném ENOENT qua IPC.
+    const anh = await fsp.readFile(tam).catch(() => null);
+    if (!anh) return { ok: false, loi: `Không có khung ở giây ${vt.tn.toFixed(2)} (vượt cuối tệp?).` };
+    return { ok: true, url: `data:image/jpeg;base64,${anh.toString('base64')}` };
   } finally { await fsp.rm(tam, { force: true }); }
 }
 

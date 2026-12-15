@@ -6,7 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { MO_TA_LENH, TIEN_TO_LUOT, type Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
 import type { ThucHien } from './TrinhDung';
-import { datLuotGop } from './troLyCongCu';
+import { datLuotGop, layLuotGop } from './troLyCongCu';
+import { boLuot, ganLuot } from './phienDung';
 import { DeXuatDung } from './DeXuatDung';
 import { ChonNaoTroLy, useNaoTroLy, type NaoTroLy } from './ChonNaoTroLy';
 import { CongThucChat, type CauGui, type ChipCongThuc } from './CongThucChat';
@@ -138,11 +139,14 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
       datChat((x) => ({ ...x, phien, daCo: false }));
     }
     const naoLuot = nao.dung;
-    datLuotGop(`${TIEN_TO_LUOT}ai-${Date.now()}`);
+    // Lượt gắn với mục lúc bắt đầu (CHEO): đổi dự án giữa chừng ⇒ trình dựng dừng lượt, lời gọi muộn của nó bị từ chối.
+    const khoaLuot = `${TIEN_TO_LUOT}ai-${Date.now()}`;
+    datLuotGop(khoaLuot);
+    ganLuot(khoaLuot, mucId, () => void window.ctlt.troLyHuy(phien));
     const cauDu = ct && !ct.tho ? c : (deXuat ? DAU_CHI_DE_XUAT : CHE_DO[cheDo].dau) + c + (cheDo === 'dung-nhap' && !deXuat && xuat3 ? DUOI_XUAT_3 : '');
     const r: { ok: boolean; loi?: string; chuaCo?: boolean } = await (naoLuot === 'cuongmini'
       ? window.ctlt.troLyMayChuHoi(cauDu, phien, daCo)
-      : window.ctlt.troLyHoi(cauDu, phien, daCo, model || undefined)).finally(() => datLuotGop(null));
+      : window.ctlt.troLyHoi(cauDu, phien, daCo, model || undefined)).finally(() => { boLuot(khoaLuot); if (layLuotGop() === khoaLuot) datLuotGop(null); });
     datDang(false);
     if (r.chuaCo) { datCo({ co: false, viTri: null }); return; }
     if (!r.ok) them({ vai: 'loi', chu: r.loi ?? 'Không xong.' });

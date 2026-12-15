@@ -46,6 +46,7 @@ import { chayFfmpeg, doTep, dsMaHoaXuat, layFfmpeg } from './doVideo';
 import { doCacKenh, docDoAm, ghiDoAm, type KetQuaDoAm, type TenKenhDo } from './mixerDo';
 import { kfHieuLuc, mixerCoTacDung } from '../shared/mixer';
 import { docPhuDe, duongDanMuc, tepVideoCua } from './thuVien';
+import { ghiTepNguyenTu } from './ghiDuAn';
 
 // ── Dự án ───────────────────────────────────────────────────────────────────
 
@@ -68,10 +69,7 @@ export async function luuDuAn(goc: string, mucId: string, v: unknown): Promise<v
   const thuMuc = duongDanMuc(goc, mucId);
   if (!thuMuc || !fs.existsSync(thuMuc)) throw new Error('Không tìm thấy mục thư viện.');
   const d = { ...chuanHoaDuAn(v), capNhat: new Date().toISOString() };
-  const dich = path.join(thuMuc, TEP_DU_AN);
-  const tam = `${dich}.tam`;
-  await fsp.writeFile(tam, JSON.stringify(d, null, 1), 'utf8');
-  await fsp.rename(tam, dich);
+  await ghiTepNguyenTu(path.join(thuMuc, TEP_DU_AN), JSON.stringify(d, null, 1));
 }
 
 // ── Ảnh / logo ──────────────────────────────────────────────────────────────

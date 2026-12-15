@@ -53,7 +53,8 @@ import { HopSoatGoi } from './SoatGoiDangBai';
 import { SuaTheoLoi } from './SuaTheoLoi';
 import { TroLyAi } from './TroLyAi';
 import type { BanXuatRieng } from './congCu/g1';
-import { apMauDuAn, datGoiCongCu, datLuotGop, KEO_KHO, layLuotGop, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { apMauDuAn, datGoiCongCu, datLuotGop, KEO_KHO, layLuotGop, trangThaiXuatAi, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { goiTrongPhien, huyLuotCuaMuc, mucCuaLuot, taoPhien, taoTuLuu, type PhienDung } from './phienDung';
 import { taoGopLuotNgoai } from './luotNgoai';
 import { brandChoDuAnMoi } from './congCu/brand';
 import { giayTaiChoTha } from './BangMeme';
@@ -111,6 +112,15 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [caoTl, datCaoTl] = useState(() => Number(localStorage.getItem('td-cao-tl')) || 272);
   const video = useRef<HTMLVideoElement>(null);
   const viTriCho = useRef<{ t: number; phat: boolean } | null>(null);
+  // Phiên của lần mở này (CHEO): đóng khi đổi dự án / rời trình dựng ⇒ việc dở của dự án này không áp vào đâu nữa.
+  const tenMuc = useRef(mucId);
+  const phien = useRef<PhienDung>(taoPhien(mucId));
+  const daBaoHuy = useRef(false);
+  useEffect(() => {
+    const p = taoPhien(mucId, () => tenMuc.current);
+    phien.current = p;
+    return () => p.dong();
+  }, [mucId]);
 
   // ── Nạp ──
   useEffect(() => {
@@ -120,6 +130,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       if (huy) return;
       const x = ds.find((d) => d.id === mucId) ?? null;
       datM(x);
+      if (x?.tieuDe) tenMuc.current = x.tieuDe;
       datMucs(new Map(ds.map((d) => [d.id, d])));
       datMo(moDa);
       if (moDa.canhBao) baoToast(moDa.canhBao);
@@ -221,6 +232,11 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
   const thucHien: ThucHien = useCallback((lenh, khoaGop = null) => {
     const cu = lsRef.current;
+    if (!phien.current.conMo()) {
+      // Lệnh muộn của công cụ / lượt AI bắt đầu trước khi đổi dự án: không áp (trình dựng này đã đóng, đã lưu).
+      if (!daBaoHuy.current) { daBaoHuy.current = true; baoToast(phien.current.loi()); }
+      return { duAn: cu?.hienTai ?? (null as unknown as DuAn), loi: phien.current.loi() };
+    }
     if (!cu) return { duAn: null as unknown as DuAn, loi: 'Dự án chưa nạp xong.' };
     const r = thucHienLenh(cu, lenh, thoiLuong || Infinity, khoaGop, performance.now());
     if (r.kq.loi) baoToast(r.kq.loi);
@@ -233,22 +249,20 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const lamLaiF = useCallback(() => { if (lsRef.current) { const x = lamLai(lsRef.current); lsRef.current = x; datLs(x); } }, []);
 
 
-  // ── Tự lưu (0,7 s sau thay đổi cuối) ──
-  const duAnDaLuu = useRef<DuAn | null>(null);
-  useEffect(() => {
-    if (!duAn) return undefined;
-    if (!duAnDaLuu.current) { duAnDaLuu.current = duAn; return undefined; }
-    if (duAnDaLuu.current === duAn) return undefined;
+  // ── Tự lưu (0,7 s sau thay đổi cuối); đổi dự án / đóng / tải lại khi còn sửa đổi chưa lưu ⇒ LƯU NGAY vào đúng mục này ──
+  const [tuLuu] = useState(() => taoTuLuu<DuAn>((d) => {
     datLuu('dang-luu');
-    const h = window.setTimeout(() => {
-      void window.ctlt.luuDuAn(mucId, duAn).then((r) => {
-        duAnDaLuu.current = duAn;
-        datLuu(r.ok ? 'da-luu' : 'loi');
-        if (!r.ok && r.loi) baoToast(r.loi);
-      });
-    }, 700);
-    return () => window.clearTimeout(h);
-  }, [duAn, mucId, baoToast]);
+    void window.ctlt.luuDuAn(mucId, d).then((r) => {
+      datLuu(r.ok ? 'da-luu' : 'loi');
+      if (!r.ok && r.loi) baoToast(r.loi);
+    });
+  }));
+  useEffect(() => { if (duAn && tuLuu.doi(duAn)) datLuu('dang-luu'); }, [duAn, tuLuu]);
+  useEffect(() => {
+    const xa = () => { tuLuu.xaNgay(); };
+    window.addEventListener('beforeunload', xa);
+    return () => { window.removeEventListener('beforeunload', xa); xa(); };
+  }, [tuLuu]);
 
   // ── Ảnh lớp (kèm bản đồ chiều sâu của lớp parallax) ──
   useEffect(() => {
@@ -505,10 +519,14 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const nguCanhTroLy = useRef<() => NguCanhTroLy | null>(() => null);
   const [xuatTuDong, datXuatTuDong] = useState<{ preset: MaPreset[]; ban?: BanXuatRieng[]; tieng?: DinhDangTieng; n: number } | null>(null);
   useEffect(() => {
-    const f = (e: Event) => { const d = (e as CustomEvent<{ tuXuat?: boolean; preset?: MaPreset[]; ban?: BanXuatRieng[]; tieng?: DinhDangTieng } | null>).detail; video.current?.pause(); datXuatTuDong(d?.tuXuat ? { preset: d.preset ?? [], ...(d.ban?.length ? { ban: d.ban } : {}), ...(d.tieng ? { tieng: d.tieng } : {}), n: Date.now() } : null); datMoXuat(true); };
+    const f = (e: Event) => {
+      const d = (e as CustomEvent<{ mucId?: string; tuXuat?: boolean; preset?: MaPreset[]; ban?: BanXuatRieng[]; tieng?: DinhDangTieng } | null>).detail;
+      // Lệnh xuất của dự án KHÁC (công cụ bắt đầu trước khi đổi dự án) ⇒ không xuất dự án đang mở.
+      if (d?.mucId && d.mucId !== mucId) { if (d.tuXuat) trangThaiXuatAi.dang = false; return; }
+      video.current?.pause(); datXuatTuDong(d?.tuXuat ? { preset: d.preset ?? [], ...(d.ban?.length ? { ban: d.ban } : {}), ...(d.tieng ? { tieng: d.tieng } : {}), n: Date.now() } : null); datMoXuat(true); };
     window.addEventListener('ctlt-mo-xuat', f);
     return () => window.removeEventListener('ctlt-mo-xuat', f);
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   nguCanhTroLy.current = () => (lsRef.current ? { mucId, get duAn() { return lsRef.current!.hienTai; }, thucHien, cauVi, kho: khoTroLy?.muc ?? [], t, tenNguon } : null);
   const baoToastRef = useRef(baoToast);
   baoToastRef.current = baoToast;
@@ -522,14 +540,20 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     void apMauDuAn(ma, n, true).then((bao) => baoToastRef.current(bao.join(' · ')));
   }, [duAn]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
+    // Mỗi lời gọi gắn với phiên (mục) lúc bắt đầu: đổi dự án giữa chừng ⇒ không áp, trả lỗi rõ (phienDung.ts).
     const goi = async (ten: string, ts: unknown) => {
       const n = nguCanhTroLy.current();
-      return n ? xuLyCongCuTroLy(ten, ts, n) : { loi: 'Dự án chưa nạp xong.' };
+      return n ? goiTrongPhien(phien.current, () => xuLyCongCuTroLy(ten, ts, n)) : { loi: 'Dự án chưa nạp xong.' };
+    };
+    // Lời gọi từ MCP: thêm chốt "lượt Trợ lý trong app của dự án khác" (lượt hỏi cho X không được sửa Y).
+    const goiMcp = async (ten: string, ts: unknown) => {
+      const n = nguCanhTroLy.current();
+      return n ? goiTrongPhien(phien.current, () => xuLyCongCuTroLy(ten, ts, n), () => mucCuaLuot(layLuotGop())) : { loi: 'Dự án chưa nạp xong.' };
     };
     // Móc thử (CDP): gọi công cụ trợ lý y như MCP gọi.
-    (window as unknown as Record<string, unknown>).__ctltTroLy = goi;
+    (window as unknown as Record<string, unknown>).__ctltTroLy = goiMcp;
     datGoiCongCu(goi);
-    const bo = window.ctlt.onTroLyGoi(taoGopLuotNgoai(goi, { lay: layLuotGop, dat: datLuotGop })); // lời gọi từ MCP: liền nhau ⇒ một bước ⌘Z
+    const bo = window.ctlt.onTroLyGoi(taoGopLuotNgoai(goiMcp, { lay: layLuotGop, dat: datLuotGop })); // lời gọi từ MCP: liền nhau ⇒ một bước ⌘Z
     // Kéo mục kho (sticker, nhạc, LUT, chuyển cảnh…) thả vào trình dựng ⇒ dùng tại đầu phát.
     const qua = (e: DragEvent) => { if (e.dataTransfer?.types.includes(KEO_KHO)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } };
     const tha = (e: DragEvent) => {
@@ -540,8 +564,12 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     };
     window.addEventListener('dragover', qua);
     window.addEventListener('drop', tha);
-    return () => { bo(); datGoiCongCu(null); window.removeEventListener('dragover', qua); window.removeEventListener('drop', tha); delete (window as unknown as Record<string, unknown>).__ctltTroLy; };
-  }, []);
+    return () => {
+      bo(); datGoiCongCu(null); window.removeEventListener('dragover', qua); window.removeEventListener('drop', tha); delete (window as unknown as Record<string, unknown>).__ctltTroLy;
+      // Lượt Trợ lý trong app đang chạy cho dự án này ⇒ dừng, gỡ khoá gộp ⌘Z của nó (không gộp sang dự án mở sau).
+      for (const k of huyLuotCuaMuc(mucId)) if (layLuotGop() === k) datLuotGop(null);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (m === undefined || !ls || !duAn) return <div className="trong-rong" style={{ height: '100%' }}>Đang mở dự án…</div>;
   if (m === null || !srcXem) {

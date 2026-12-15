@@ -290,7 +290,7 @@ async function hookAb(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ke
   }
   m.trangThaiXuatAi.dang = true;
   m.trangThaiXuatAi.ban = [];
-  window.dispatchEvent(new CustomEvent('ctlt-mo-xuat', { detail: { tuXuat: true, preset: [], ban } }));
+  window.dispatchEvent(new CustomEvent('ctlt-mo-xuat', { detail: { mucId: n.mucId, tuXuat: true, preset: [], ban } }));
   return {
     ketQua: {
       dangXuat: ban.map((b) => `… [${b.nhan}].mp4 (${tron(b.tong)} s)`),

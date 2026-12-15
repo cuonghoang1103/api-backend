@@ -216,7 +216,7 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       const tuXuat = o.tuXuat !== false;
       if (tuXuat && trangThaiXuatAi.dang) return { loi: 'Đang có bản xuất chạy — gọi trang_thai_xuat.' };
       if (tuXuat) { trangThaiXuatAi.dang = true; trangThaiXuatAi.ban = []; }
-      window.dispatchEvent(new CustomEvent('ctlt-mo-xuat', { detail: tuXuat ? { tuXuat: true, preset: ds, ...(tieng ? { tieng } : {}) } : null }));
+      window.dispatchEvent(new CustomEvent('ctlt-mo-xuat', { detail: { mucId: n.mucId, ...(tuXuat ? { tuXuat: true, preset: ds, ...(tieng ? { tieng } : {}) } : {}) } }));
       return { ketQua: tuXuat
         ? `Đã bắt đầu xuất ${[...(tieng ? [`âm thanh ${DINH_DANG_TIENG[tieng].ten}`] : []), ...ds.map((x) => PRESET_XUAT[x].ten)].join(' + ') || `khung ${n.duAn.xuat.khung} ${n.duAn.xuat.chatLuong}`} — bản xuất là tệp MỚI cạnh video gốc. Gọi trang_thai_xuat để theo dõi (thường 1–3 phút cho video ngắn).`
         : 'Đã mở hộp Xuất video để người dùng bấm.' };

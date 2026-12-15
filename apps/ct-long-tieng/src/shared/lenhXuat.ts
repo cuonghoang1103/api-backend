@@ -37,8 +37,8 @@ export interface ClipXuat {
   /** Tiếng thay (mic rời, đồng bộ theo sóng âm): giây t của nguồn ⇒ giây amLech + amToc · t của `tepAm` (thiếu = 0 / 1). */
   amLech?: number;
   amToc?: number;
-  /** Đoạn tốc độ (giây nguồn, tuyệt đối) — thiếu = tốc độ 1. */
-  buoc?: Array<{ a: number; b: number; v: number }>;
+  /** Đoạn tốc độ (giây nguồn, tuyệt đối) — thiếu = tốc độ 1. `cam` = đoạn tắt tiếng (J7 — tắt tiếng khi đổi tốc độ nhanh). */
+  buoc?: Array<{ a: number; b: number; v: number; cam?: boolean }>;
   /** Chuyển cảnh VÀO clip này. */
   chuyen?: { kieu: string; dai: number };
   /** Máy quay ảo (Ken Burns). */
@@ -140,6 +140,8 @@ export interface ThamSoXuat {
   maHoa: MaHoaXuat;
   /** VideoToolbox mã hoá theo CHẤT LƯỢNG cố định (`-q:v`, chỉ Apple Silicon) thay cho bitrate đích. */
   vtQ?: boolean;
+  /** J7 — ffmpeg có bộ lọc rubberband ⇒ đổi tốc độ tiếng bằng rubberband (giữ cao độ, ít "ọc ạch" hơn atempo nối tiếp). */
+  rubberband?: boolean;
   chatLuong: '720p' | '1080p';
   ra: string;
   xuLyAm?: XuLyAmXuat;
@@ -305,28 +307,32 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   const W = t.rong;
   const H = t.cao;
   const loc: string[] = [];
-  const nhanh = (vao: string, len: number, phan: Array<{ tu: number; den: number; v: number }>, la: string, laAm: boolean, ra: string): string => {
+  const nhanh = (vao: string, len: number, phan: Array<{ tu: number; den: number; v: number; cam?: boolean }>, la: string, laAm: boolean, ra: string): string => {
     // Chia một luồng (giây đầu vào) thành các đoạn tốc độ không đổi rồi nối lại; một đoạn tốc độ 1 ⇒ chỉ trim.
     const tr = laAm ? 'atrim' : 'trim';
     const pts = laAm ? 'asetpts' : 'setpts';
-    const tempo = (v: number) => {
+    const tempo = (v: number, cam?: boolean) => {
       if (!laAm) return `${pts}=(PTS-STARTPTS)/${s3(v)}`;
       const ds: string[] = [];
       let x = v;
-      while (x < 0.5) { ds.push('atempo=0.5'); x /= 0.5; }
-      while (x > 2) { ds.push('atempo=2'); x /= 2; }
-      if (Math.abs(x - 1) > 1e-4) ds.push(`atempo=${s3(x)}`);
+      if (t.rubberband && Math.abs(v - 1) > 1e-4) ds.push(`rubberband=tempo=${s3(v)}:pitchq=quality`);
+      else {
+        while (x < 0.5) { ds.push('atempo=0.5'); x /= 0.5; }
+        while (x > 2) { ds.push('atempo=2'); x /= 2; }
+        if (Math.abs(x - 1) > 1e-4) ds.push(`atempo=${s3(x)}`);
+      }
+      if (cam) ds.push('volume=0');
       return [`${pts}=PTS-STARTPTS`, ...ds].join(',');
     };
     const ph = phan.filter((p) => p.den - p.tu > 1e-4);
     if (ph.length <= 1) {
       const p = ph[0] ?? { tu: 0, den: len, v: 1 };
-      if (p.tu < 1e-4 && p.v === 1) return vao; // cả đầu vào, tốc độ 1 ⇒ khỏi lọc
-      loc.push(`${vao}${tr}=start=${s3(p.tu)}:end=${s3(p.den)},${tempo(p.v)}${ra}`);
+      if (p.tu < 1e-4 && p.v === 1 && !p.cam) return vao; // cả đầu vào, tốc độ 1 ⇒ khỏi lọc
+      loc.push(`${vao}${tr}=start=${s3(p.tu)}:end=${s3(p.den)},${tempo(p.v, p.cam)}${ra}`);
       return ra;
     }
     loc.push(`${vao}${laAm ? 'asplit' : 'split'}=${ph.length}${ph.map((_, k) => `[${la}s${k}]`).join('')}`);
-    ph.forEach((p, k) => loc.push(`[${la}s${k}]${tr}=start=${s3(p.tu)}:end=${s3(p.den)},${tempo(p.v)}[${la}p${k}]`));
+    ph.forEach((p, k) => loc.push(`[${la}s${k}]${tr}=start=${s3(p.tu)}:end=${s3(p.den)},${tempo(p.v, p.cam)}[${la}p${k}]`));
     loc.push(`${ph.map((_, k) => `[${la}p${k}]`).join('')}concat=n=${ph.length}:v=${laAm ? 0 : 1}:a=${laAm ? 1 : 0}${ra}`);
     return ra;
   };
@@ -363,13 +369,13 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     if (t.coTieng && !t.chiHinh) {
       const kf = locKf(c.kfAm);
       const tail = `volume=${s3(c.amLuong)},apad,atrim=duration=${s3(b.dai)},asetpts=PTS-STARTPTS${kf ? `,${kf}` : ''}[a${i}]`;
-      const pAm = buoc.map((x) => ({ tu: x.a - c.a, den: x.b - c.a, v: x.v }));
+      const pAm = buoc.map((x) => ({ tu: x.a - c.a, den: x.b - c.a, v: x.v, ...(x.cam ? { cam: true } : {}) }));
       if ((iTach.has(i) || c.coAm) && c.amLuong > 0) {
         const vao = iTach.has(i) ? `[${iTach.get(i)}:a]` : `[${i}:a]`;
         const ax = iTach.has(i) ? anhXaTiengThay(c).loc : '';
         const lech = iTach.has(i) ? 0 : b.tT;
         const ph = pAm.map((p) => ({ ...p, tu: p.tu + lech, den: p.den + lech }));
-        if (ph.length === 1 && ph[0].v === 1) {
+        if (ph.length === 1 && ph[0].v === 1 && !ph[0].cam) {
           const cat = lech > 1e-4 ? `atrim=start=${s3(lech)},asetpts=PTS-STARTPTS,` : '';
           loc.push(`${vao}aresample=48000,aformat=channel_layouts=stereo,${ax}${cat}${tail}`);
         } else {

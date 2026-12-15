@@ -3,11 +3,11 @@
  * T = giây trên timeline (0 = đầu bản xuất); mỗi clip chiếm [batDau(i), batDau(i) + (b − a)].
  */
 import type { CauTg, Clip, DuAn } from './duAn';
-import { daiDung, dungTai, nguonTai } from './toc';
+import { catKhuc, cuoiPhat, daiDung, dauPhat, dungTai, nguonTai } from './toc';
 import { catKf } from './mixer';
 
 /** Thời lượng clip trên timeline (tính cả tốc độ / đường cong). */
-export const daiClip = (c: Pick<Clip, 'a' | 'b' | 'toc' | 'duongCong'>) => daiDung(c);
+export const daiClip = (c: Pick<Clip, 'a' | 'b' | 'toc' | 'duongCong' | 'diemToc' | 'cuaSo' | 'nguoc' | 'dongBang'>) => daiDung(c);
 
 export function tongDaiChuoi(ch: Clip[]): number {
   let s = 0;
@@ -34,7 +34,7 @@ export function viTriTrongChuoi(ch: Clip[], T: number): { i: number; tn: number 
     s += dai;
   }
   const i = ch.length - 1;
-  return { i, tn: ch[i].b };
+  return { i, tn: cuoiPhat(ch[i]) };
 }
 
 /** Mã clip mới không trùng: `c<n>`. */
@@ -50,9 +50,20 @@ export function tachChuoiTai(ch: Clip[], T: number): { chuoi: Clip[]; tach: bool
   const v = viTriTrongChuoi(ch, T);
   if (!v) return { chuoi: ch, tach: false };
   const c = ch[v.i];
+  if (c.dongBang) {
+    // Đóng băng khung (J7): tách theo thời lượng — hai nửa cùng một khung.
+    let s = 0;
+    for (let k = 0; k < v.i; k += 1) s += daiDung(ch[k]);
+    const x = Math.max(0, T) - s;
+    if (x < 0.05 || c.dongBang - x < 0.05) return { chuoi: ch, tach: false };
+    const phaiD: Clip = { ...c, id: taoIdClip(ch), dongBang: c.dongBang - x };
+    delete phaiD.chuyen;
+    return { chuoi: [...ch.slice(0, v.i), { ...c, dongBang: x }, phaiD, ...ch.slice(v.i + 1)], tach: true };
+  }
   if (v.tn - c.a < 0.05 || c.b - v.tn < 0.05) return { chuoi: ch, tach: false };
-  const trai: Clip = { ...c, b: v.tn };
-  const phai: Clip = { ...c, id: taoIdClip(ch), a: v.tn };
+  // Clip ngược (J7): nửa trái (phát trước) là phần nguồn [tn, b]. Đường cong giữ nguyên qua cửa sổ `cuaSo` (catKhuc).
+  const trai: Clip = catKhuc(c, dauPhat(c), v.tn);
+  const phai: Clip = { ...catKhuc(c, v.tn, cuoiPhat(c)), id: taoIdClip(ch) };
   delete phai.chuyen; // chuyển cảnh VÀO thuộc nửa trái
   if (c.kfAm) {
     // Keyframe âm lượng (J5) tính từ đầu clip trên timeline ⇒ nửa phải dời mốc, hai nửa giữ đúng mức ở chỗ cắt.
@@ -60,26 +71,11 @@ export function tachChuoiTai(ch: Clip[], T: number): { chuoi: Clip[]; tach: bool
     if (kT) trai.kfAm = kT; else delete trai.kfAm;
     if (kP) phai.kfAm = kP; else delete phai.kfAm;
   }
-  if (c.duongCong) {
-    // Đường cong phủ cả clip — tách ra thì mỗi nửa giữ tốc độ trung bình của chính nó ⇒ tổng độ dài không đổi.
-    const x = dungTai(c, v.tn);
-    delete trai.duongCong;
-    delete phai.duongCong;
-    trai.toc = Math.min(8, Math.max(0.1, (v.tn - c.a) / Math.max(1e-3, x)));
-    phai.toc = Math.min(8, Math.max(0.1, (c.b - v.tn) / Math.max(1e-3, daiDung(c) - x)));
-  }
   return { chuoi: [...ch.slice(0, v.i), trai, phai, ...ch.slice(v.i + 1)], tach: true };
 }
 
-/** Khúc nguồn [na, nb] của clip c; clip có đường cong ⇒ khúc lấy tốc độ trung bình của chính nó (giữ đúng độ dài dựng). */
-function khucCua(c: Clip, na: number, nb: number): Clip {
-  const k: Clip = { ...c, a: na, b: nb };
-  if (c.duongCong) {
-    delete k.duongCong;
-    k.toc = Math.min(8, Math.max(0.1, (nb - na) / Math.max(1e-3, dungTai(c, nb) - dungTai(c, na))));
-  }
-  return k;
-}
+/** Khúc của clip c từ giây nguồn na (đầu phát khúc) tới nb (cuối) — giữ đường cong + chiều chạy (J7, `catKhuc`). */
+const khucCua = (c: Clip, na: number, nb: number): Clip => catKhuc(c, na, nb);
 
 /** Bỏ khoảng [a, b] (T) khỏi chuỗi, phần sau dồn lên (ripple). */
 function boKhoangChuoi(ch: Clip[], a: number, b: number): Clip[] {
@@ -90,10 +86,10 @@ function boKhoangChuoi(ch: Clip[], a: number, b: number): Clip[] {
     const e = s + daiDung(c);
     if (e <= a + 1e-6 || s >= b - 1e-6) ra.push(c);
     else {
-      if (a - s >= 0.05) ra.push(khucCua(c, c.a, nguonTai(c, a - s)));
+      if (a - s >= 0.05) ra.push(c.dongBang ? { ...c, dongBang: a - s } : khucCua(c, dauPhat(c), nguonTai(c, a - s)));
       if (e - b >= 0.05) {
         const giuId = !(a - s >= 0.05);
-        const k = khucCua(c, nguonTai(c, b - s), c.b);
+        const k = c.dongBang ? { ...c, dongBang: e - b } : khucCua(c, nguonTai(c, b - s), cuoiPhat(c));
         if (!giuId) delete k.chuyen;
         ra.push({ ...k, id: giuId ? c.id : taoIdClip([...ch, ...ra], (them += 1)) });
       }
@@ -199,10 +195,14 @@ export function cauTheoChuoi(ch: Clip[], cauCua: (nguon: string) => CauTg[] | un
   const ra: CauTg[] = [];
   let truoc = 0;
   for (const c of ch) {
-    for (const x of cauCua(c.nguon) ?? []) {
+    // Đóng băng khung (J7): không có lời. Clip ngược: câu vẫn hiện đúng khúc của nó (mốc đảo chiều).
+    for (const x of c.dongBang ? [] : cauCua(c.nguon) ?? []) {
       const a = Math.max(x.batDau, c.a);
       const b = Math.min(x.ketThuc, c.b);
-      if (b - a >= 0.05) ra.push({ batDau: truoc + dungTai(c, a), ketThuc: truoc + dungTai(c, b), chu: x.chu });
+      if (b - a < 0.05) continue;
+      const ta = truoc + dungTai(c, a);
+      const tb = truoc + dungTai(c, b);
+      ra.push({ batDau: Math.min(ta, tb), ketThuc: Math.max(ta, tb), chu: x.chu });
     }
     truoc += daiDung(c);
   }

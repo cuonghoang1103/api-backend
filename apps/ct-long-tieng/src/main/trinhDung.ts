@@ -31,7 +31,8 @@ import { heSoChuanHoa } from '../shared/kho';
 import { ghiNguonChoDuAn } from '../shared/khoLoi';
 import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
-import { buocToc, daiDung } from '../shared/toc';
+import { buocToc, coDoiToc, daiDung } from '../shared/toc';
+import { chuoiXuatJ7, coRubberband } from './tepJ7';
 import { BLEND_FFMPEG, giaiChuyen, coHieuUngNhip, laMauMacDinh, locMau } from '../shared/hieuUng';
 import { locLook, lookCoTacDung, type Look } from '../shared/look';
 import { locMauLop } from '../shared/mauLop';
@@ -274,10 +275,15 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
   tepNguon: Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>;
   chuoi: DuAn['chuoi']; tong: number; video: string; rong: number; cao: number; clipXuat: ClipXuat[];
 }> {
-  const d = p.duAn;
+  // Clip chạy ngược / đóng băng (J7) ⇒ clip phát xuôi trên tệp dựng sẵn — CHUNG tệp với xem trước.
+  const j7 = await chuoiXuatJ7(goc, p.mucId, p.duAn);
+  if (typeof j7 === 'string') return j7;
+  const d = j7.tep.size ? { ...p.duAn, chuoi: j7.chuoi } : p.duAn;
   // Tệp của từng nguồn: '' = video chính (bản theo rãnh âm thanh đã chọn), còn lại = mục thư viện khác.
-  const tepNguon = new Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>();
-  for (const nguon of new Set(d.chuoi.map((c) => c.nguon))) {
+  const tepNguon = new Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>(j7.tep);
+  // Nguồn của dự án GỐC cũng nạp: clip J7 đã đổi sang tệp dựng sẵn, nhưng tên/khung bản xuất vẫn theo video chính ('').
+  for (const nguon of new Set([...p.duAn.chuoi.map((c) => c.nguon), ...d.chuoi.map((c) => c.nguon)])) {
+    if (tepNguon.has(nguon)) continue;
     const muc = nguon || p.mucId;
     const ban = nguon === '' && d.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi';
     const tep = await tepVideoCua(goc, muc, ban) ?? await tepVideoCua(goc, muc, ban === 'vi' ? 'viGoc' : 'vi');
@@ -337,7 +343,7 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
       ...(c.kfAm ? { kfAm: c.kfAm } : {}),
       ...(tepAm ? { tepAm } : {}),
       ...(tt ? { amLech: tt.lech, amToc: tt.toc } : {}),
-      ...((c.toc ?? 1) !== 1 || c.duongCong ? { buoc: buocToc(c) } : {}),
+      ...(coDoiToc(c) || c.tiengToc ? { buoc: buocToc(c) } : {}),
       ...(c.chuyen ? { chuyen: c.chuyen } : {}),
       ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),
       ...(c.onDinh ? { onDinh: true } : {}),
@@ -508,9 +514,11 @@ export async function xuatChay(
 
   // J5 — dự án có mixer ⇒ bản xuất tách thêm từng kênh (sau dải kênh) + bản trộn cuối ra WAV tạm để đo ebur128 rồi ghi do-am.json.
   const tachKenh = mixerCoTacDung(d.amThanh.mixer) ? Object.fromEntries((['giong', 'nhac', 'sfx', 'master'] as const).map((k) => [k, path.join(p.thuMucTam, `kenh-${k}.wav`)])) as Record<TenKenhDo, string> : null;
+  const rb = await coRubberband();
   const chay = (maHoa: MaHoaXuat) => new Promise<{ ma: number | null; loi: string; daLam: number }>((resolve) => {
     void layFfmpeg().then((ff) => {
       const args = dungLenhXuat({
+        ...(rb ? { rubberband: true } : {}),
         clip: clipXuat, amPhu: amPhuXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
         maHoa, vtQ: process.platform === 'darwin' && process.arch === 'arm64', chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
         xuLyAm: xuLyAmCua(d),

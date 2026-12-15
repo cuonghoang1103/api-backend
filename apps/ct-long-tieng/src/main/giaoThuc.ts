@@ -115,7 +115,7 @@ export function phucVuMedia(
     if (u.host === 'tu-lieu') {
       // Proxy / dải ảnh do main tạo (tên = sha1 hex + đuôi cố định), chỉ trong thư mục tư liệu.
       const ten = decodeURIComponent(u.pathname.replace(/^\/+/, ''));
-      if (!/^[a-f0-9]{40}\.(proxy\.mp4|dai\.jpg|giong\.m4a|nhac\.m4a)$/.test(ten)) return new Response('Bad request', { status: 400 });
+      if (!/^[a-f0-9]{40}\.(proxy\.mp4|dai\.jpg|giong\.m4a|nhac\.m4a|nguoc\.mov|dung\.mp4)$/.test(ten)) return new Response('Bad request', { status: 400 });
       return traTep(path.join(thuMucTuLieu(), ten), req.headers.get('range'), { 'Cache-Control': 'max-age=31536000, immutable' });
     }
     if (u.host === 'kho') {

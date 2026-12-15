@@ -16,7 +16,7 @@
 import { laDuongKho } from './kho';
 import { khoangDong, type ChuDong, type Em, type HoatHinh, type KhoaHinh, type KieuVao } from './hoatHinh';
 import { DAI_MAU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type DaiMau, type HieuUngNhip, type MauToanBai } from './hieuUng';
-import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
+import { chuanHoaDiemToc, DONG_BANG_MAX, TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DiemToc, type DuongCong, type TiengToc } from './toc';
 import { chuanHoaLook, lookCoTacDung, type Look } from './look';
 import { chuanHoaDsLopMau, type LopMau } from './mauLop';
 import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
@@ -294,6 +294,16 @@ export interface Clip {
   /** Tốc độ (0,1–8; thiếu = 1) và đường cong tốc độ (speed ramp). */
   toc?: number;
   duongCong?: DuongCong;
+  /** J7 — đường cong tốc độ TỰ CHỈNH [[u 0..1 theo thứ tự phát, hệ số 0,1..8]…] (thắng `duongCong`), `shared/toc.ts`. */
+  diemToc?: DiemToc[];
+  /** J7 — clip là khúc [u0, u1] của đường cong mẹ (sau khi tách) ⇒ ramp không bị là phẳng. */
+  cuaSo?: [number, number];
+  /** J7 — tiếng khi đổi tốc độ: giữ cao độ (mặc định) · tắt đoạn đổi nhanh · tắt hẳn. */
+  tiengToc?: TiengToc;
+  /** J7 — chạy ngược; {a, b} = khúc nguồn của TỆP NGƯỢC đã dựng (tách clip ngược thì hai nửa dùng chung tệp). */
+  nguoc?: { a: number; b: number };
+  /** J7 — đóng băng khung: khung tại giây nguồn `a` đứng yên ngần này giây (0,1–30). */
+  dongBang?: number;
   /** Chuyển cảnh VÀO clip này từ clip trước (thiếu = cắt thẳng). */
   chuyen?: ChuyenCanh;
   /** Máy quay ảo trên clip (Ken Burns): zoom / lia. */
@@ -693,6 +703,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(o.amNguon === 'giong' || o.amNguon === 'nhac' ? { amNguon: o.amNguon } : {}),
     ...(typeof o.toc === 'number' && Number.isFinite(o.toc) && o.toc !== 1 ? { toc: Math.max(TOC_MIN, Math.min(TOC_MAX, o.toc)) } : {}),
     ...(typeof o.duongCong === 'string' && o.duongCong in TEN_DUONG_CONG && o.duongCong !== 'deu' ? { duongCong: o.duongCong as DuongCong } : {}),
+    ...chuanHoaJ7(o, a, b),
     ...(chuanHoaChuyen(o.chuyen) ? { chuyen: chuanHoaChuyen(o.chuyen)! } : {}),
     ...(typeof o.chuyenDong === 'string' && (CHUYEN_DONG as string[]).includes(o.chuyenDong) ? { chuyenDong: o.chuyenDong as ChuyenDong } : {}),
     ...(['mo', 'den', 'trang', 'xanh'].includes(o.xoaPhong as string) ? { xoaPhong: o.xoaPhong as 'mo' } : {}),
@@ -705,6 +716,26 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(chuanHoaTuZoom(o.tuZoom) ? { tuZoom: chuanHoaTuZoom(o.tuZoom)! } : {}),
     ...chuanHoaNhomMuc(o),
   };
+}
+
+/** Trường J7 của clip (đường cong tự chỉnh, cửa sổ, tiếng khi đổi tốc độ, chạy ngược, đóng băng). */
+function chuanHoaJ7(o: Record<string, unknown>, a: number, b: number): Partial<Clip> {
+  const ra: Partial<Clip> = {};
+  const db = typeof o.dongBang === 'number' && Number.isFinite(o.dongBang) && o.dongBang >= 0.05 ? Math.min(DONG_BANG_MAX, o.dongBang) : 0;
+  if (db) { ra.dongBang = Math.round(db * 1000) / 1000; return ra; }
+  const dt = chuanHoaDiemToc(o.diemToc);
+  if (dt && !dt.every((p) => Math.abs(p[1] - 1) < 1e-3)) ra.diemToc = dt;
+  if (Array.isArray(o.cuaSo) && typeof o.cuaSo[0] === 'number' && typeof o.cuaSo[1] === 'number') {
+    const u0 = Math.max(0, Math.min(1, o.cuaSo[0]));
+    const u1 = Math.max(0, Math.min(1, o.cuaSo[1]));
+    if (u1 - u0 > 1e-6 && (u0 > 1e-6 || u1 < 1 - 1e-6)) ra.cuaSo = [u0, u1];
+  }
+  if (o.tiengToc === 'tat-nhanh' || o.tiengToc === 'tat') ra.tiengToc = o.tiengToc;
+  const ng = (typeof o.nguoc === 'object' && o.nguoc ? o.nguoc : null) as Record<string, unknown> | null;
+  if (ng && typeof ng.a === 'number' && typeof ng.b === 'number' && Number.isFinite(ng.a) && Number.isFinite(ng.b) && ng.b - ng.a >= 0.05) {
+    ra.nguoc = { a: Math.max(0, ng.a), b: ng.b };
+  } else if (o.nguoc === true) ra.nguoc = { a, b };
+  return ra;
 }
 
 /** Giây nguồn (v1) ⇒ giây dựng: rơi vào phần đã cắt thì về đầu đoạn giữ kế tiếp. */

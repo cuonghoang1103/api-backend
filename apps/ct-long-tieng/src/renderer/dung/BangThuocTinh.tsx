@@ -8,7 +8,7 @@ import { CHUYEN_DONG, FONT_CHU, TEN_CHUYEN_DONG, type ChuyenDong, type AmPhu, ty
 import { dinhDangThoiLuong } from '../../shared/tenTep';
 import { Icon } from '../Hinh';
 import { useState } from 'react';
-import { daiDung, TEN_DUONG_CONG, type DuongCong } from '../../shared/toc';
+import { coDuongCong, daiDung, TEN_DUONG_CONG, type DuongCong } from '../../shared/toc';
 import { CHUYEN_SAN } from '../../shared/hieuUng';
 import { ChuyenDongLop } from './BangChuyenDong';
 import { ThuocTinhMotion } from './Bang3d';
@@ -21,6 +21,7 @@ import { CongTac } from './BangCongCu';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import type { TuLieu } from '../../shared/ipc';
 import { tgChinhXac, type ThucHien } from './TrinhDung';
+import { BangTocDo } from './BangTocDo';
 
 const TEN_LOAI = { chu: 'Chữ', anh: 'Ảnh / logo', hinh: 'Hình', nhan: 'Nhãn dán' } as const;
 const TEN_KHUNG = { goc: 'Tỉ lệ gốc', '16:9': '16:9', '9:16': '9:16 dọc', '1:1': 'Vuông 1:1' } as const;
@@ -232,7 +233,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
       <div>
         <div className="thuoc-tinh">
           <span className="nhan">Clip</span><span>{tenNguon(clip.nguon)}</span>
-          <span className="nhan">Dài</span><span className="so">{tgChinhXac(daiDung(clip))}{(clip.toc ?? 1) !== 1 || clip.duongCong ? ` (nguồn ${tgChinhXac(clip.b - clip.a)})` : ""}</span>
+          <span className="nhan">Dài</span><span className="so">{tgChinhXac(daiDung(clip))}{(clip.toc ?? 1) !== 1 || coDuongCong(clip) ? ` (nguồn ${tgChinhXac(clip.b - clip.a)})` : ""}</span>
           <OTg nhan="Từ giây nguồn" gt={clip.a} doi={(v) => s({ a: Math.max(0, v) })} />
           <OTg nhan="Đến giây nguồn" gt={clip.b} doi={(v) => s({ b: Math.max(clip.a + 0.1, v) })} />
           <Truot nhan="Âm lượng clip" gt={clip.amLuong} min={0} max={200} buoc={5} hs={100} donVi="%" doi={(v, k) => s({ amLuong: v }, k)} khoa={`al-${clip.id}`} />
@@ -257,7 +258,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
           </select>
           <label>Chống rung</label>
           <div className="hang"><CongTac bat={!!clip.onDinh} doi={(b) => thucHien({ loai: 'suaClip', id: clip.id, onDinh: b })} nhan="Chống rung khi xuất" /></div>
-          {(clip.toc ?? 1) < 1 || clip.duongCong ? (
+          {(clip.toc ?? 1) < 1 || coDuongCong(clip) ? (
             <>
               <label>Slow-mo mượt</label>
               <div className="hang"><CongTac bat={!!clip.noiSuy} doi={(b) => thucHien({ loai: 'suaClip', id: clip.id, noiSuy: b })} nhan="Nội suy khung khi chậm" /><span className="goi-y">nội suy khung, xuất lâu hơn</span></div>
@@ -284,6 +285,7 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
             <button className="nut nguy nho" disabled={duAn.chuoi.length < 2} onClick={() => { thucHien({ loai: 'xoaClip', id: clip.id }); datChon(null); }}>{Icon.xoa(12)} Xoá clip</button>
           </span>
         </div>
+        <BangTocDo clip={clip} duAn={duAn} t={t} thucHien={thucHien} />
         <p className="goi-y" style={{ padding: '0 12px' }}>Đổi “từ / đến” là cắt lại khúc dùng của nguồn — các clip sau tự dồn theo, lớp phủ giữ nguyên vị trí.</p>
       </div>
     );

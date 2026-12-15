@@ -27,6 +27,8 @@ import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
 import { docMocTu, docPhuDe, ghiPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
 import * as dung from './trinhDung';
 import { chiMucAmKho } from './amTuDong';
+import { dungTepJ7 } from './tepJ7';
+import { kiemYeuCauJ7 } from '../shared/tepJ7';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docGiayPhepKho, docKho, taiMucKho, tepTrongKho } from './khoStudio';
 import { khoVideoVaoThuVien } from './khoVideo';
@@ -598,6 +600,13 @@ function dangKyIpc(): void {
   xuLy(KENH.khungMau, (id: unknown, v: unknown, t: unknown, cd: unknown) => {
     const m = kiemMucId(id);
     return m ? dung.khungMauThat(hang.thuMucKetQua, m, v, t, cd === 'nguoi' ? 'nguoi' : 'mau') : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.tepJ7, async (id: unknown, y: unknown) => {
+    const m = kiemMucId(id);
+    const yc = kiemYeuCauJ7(y);
+    if (!m || !yc) return { ok: false, loi: 'Yêu cầu tệp J7 không hợp lệ.' };
+    const r = await dungTepJ7(hang.thuMucKetQua, m, yc);
+    return r.ok ? { ok: true, url: r.url } : r;
   });
   xuLy(KENH.taoPhuDe, async (id: unknown, nn: unknown) => {
     const m = kiemMucId(id);

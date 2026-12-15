@@ -39,9 +39,11 @@ describe('thời gian dựng của chuỗi clip', () => {
     const truoc = tongDaiChuoi([c]);
     const r = tachChuoiTai([c], truoc * 0.4);
     expect(r.tach).toBe(true);
-    expect(tongDaiChuoi(r.chuoi)).toBeCloseTo(truoc, 1);
+    expect(tongDaiChuoi(r.chuoi)).toBeCloseTo(truoc, 9);
     expect(r.chuoi[0].chuyen).toBeDefined();
     expect(r.chuoi[1].chuyen).toBeUndefined();
-    expect(r.chuoi.every((x) => !x.duongCong)).toBe(true);
+    // J7: hai nửa GIỮ đường cong (cửa sổ của đường mẹ), không còn bị là phẳng thành tốc độ trung bình.
+    expect(r.chuoi.every((x) => x.duongCong === 'bullet' && x.cuaSo)).toBe(true);
+    expect(r.chuoi[0].cuaSo![1]).toBeCloseTo(r.chuoi[1].cuaSo![0], 9);
   });
 });

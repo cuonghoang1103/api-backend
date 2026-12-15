@@ -26,6 +26,7 @@ import { catTuDung, chenCat, chuanHoaCat, chuanHoaMulticam, datGocKhoang, doiGoc
 import { catKhoi, diKhoi, doiTenKhoi, gopKhoi, tachKhoi, thanhVien, xoaKhoi } from './khoi';
 import { batTatVai, datVai, ganVai } from './vai';
 import { catTheoKhuc, sinhTuZoom } from './tuZoom';
+import { apChayNguoc, apDongBang, apTocDo, type LenhChayNguoc, type LenhDongBang, type LenhTocDo } from './lenhToc';
 import { apVeDan, khoaMoi, loiBieuThuc, thoHinhMoi, type ThuocTinhBt } from './lenhHinh';
 import { apLenhAmTuDong, MO_TA_LENH_AM_TU_DONG, type LenhAmTuDong } from './lenhAmTuDong';
 import {
@@ -62,6 +63,9 @@ export type Lenh =
   | { loai: 'xoaClip'; id: string }
   | { loai: 'suaClip'; id: string; a?: number; b?: number; amLuong?: number; tat?: boolean; amNguon?: 'goc' | 'giong' | 'nhac'; toc?: number; duongCong?: DuongCong; chuyen?: ChuyenCanh | null; chuyenDong?: ChuyenDong | null; xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh' | null; theo?: Array<[number, number, number]> | null; onDinh?: boolean; noiSuy?: boolean }
   | { loai: 'chuyenCanhTatCa'; kieu: string | null; dai?: number }
+  | LenhTocDo
+  | LenhDongBang
+  | LenhChayNguoc
   | { loai: 'datMau'; thayDoi: Partial<MauToanBai> }
   | { loai: 'datHieuUngNhip'; thayDoi: Partial<HieuUngNhip> }
   | { loai: 'apLook'; preset: string | null; cuongDo?: number; clip?: string }
@@ -197,6 +201,9 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
   datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
+  tocDo: 'SPEED RAMP (đường cong tốc độ kiểu CapCut/Premiere) cho clip id: preset montage | hero | bullet | jump-cut | flash-vao | flash-ra | tang | giam | nhay-vao | nhay-ra | deu (null = bỏ đường cong); HOẶC diem [[u, tốc độ]…] = đường tự chỉnh (u 0..1 = vị trí trong clip theo thứ tự phát, tốc độ 0,1..8; nội suy mượt kiểu bezier), vd chậm giữa clip [[0,1],[0.4,0.3],[0.6,0.3],[1,1]]; toc = tốc độ gốc nhân với đường cong; giuDai true = tự chỉnh toc để clip GIỮ độ dài cũ; tieng giu (giữ cao độ, mặc định) | tat-nhanh (tắt tiếng đoạn quá nhanh/chậm hoặc đổi gắt) | tat; noiSuy true = slow-mo mượt. Chữ/mốc trong clip dời theo nội dung, phần sau dồn theo.',
+  dongBang: 'ĐÓNG BĂNG KHUNG (freeze frame): tách clip tại t (giây DỰNG) và chèn đoạn khung đứng dài dai giây (mặc định 1, tối đa 30); zoom true = zoom chậm vào trong lúc đứng hình; chu = chữ chú thích hiện suốt đoạn đứng; tatNhac true = tắt cả nhạc nền trong đoạn đứng (mặc định nhạc vẫn chạy, tiếng clip im). Phần sau lùi dai giây. Sửa khung đã có: {id, dai?, zoom?}.',
+  chayNguoc: 'CHẠY NGƯỢC (reverse): id = cả clip, hoặc tu/den (giây DỰNG) = một đoạn (tự tách clip; nhiều clip thì đảo cả thứ tự). tieng giu (tiếng chạy ngược) | tat; bo true = trả về chạy xuôi. Thời lượng không đổi. App dựng tệp ngược nền (chia đoạn, không tràn RAM).',
 };
 
 /**
@@ -494,7 +501,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
         const c2 = x.chuoi.find((y) => y.id === c.id)!;
         const moi = { ...c2 } as Record<string, unknown>;
         if (so(lenh.toc)) { if (Math.abs(lenh.toc - 1) < 1e-3) delete moi.toc; else moi.toc = Math.max(0.1, Math.min(8, lenh.toc)); }
-        if (lenh.duongCong !== undefined) { if (lenh.duongCong === 'deu' || !(lenh.duongCong in TEN_DUONG_CONG)) delete moi.duongCong; else moi.duongCong = lenh.duongCong; }
+        if (lenh.duongCong !== undefined) { delete moi.diemToc; delete moi.cuaSo; if (lenh.duongCong === 'deu' || !(lenh.duongCong in TEN_DUONG_CONG)) delete moi.duongCong; else moi.duongCong = lenh.duongCong; }
         const i = x.chuoi.findIndex((y) => y.id === c.id);
         const T0 = x.chuoi.slice(0, i).reduce((s2, y) => s2 + daiDung(y), 0);
         const cu = daiDung(c2);
@@ -908,6 +915,9 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return apLenhAmTuDong(d, lenh);
     case 'datXuat':
       return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['chatLuong', 'kemPhuDeMem']) } }) };
+    case 'tocDo': return apTocDo(d, lenh);
+    case 'dongBang': return apDongBang(d, lenh, apDung as never);
+    case 'chayNguoc': return apChayNguoc(d, lenh);
     case 'datAnhBia':
       return { duAn: chuanHoaDuAn({ ...d, anhBia: { ...d.anhBia, ...pick(L, ['bat', 't']) } }) };
     default:

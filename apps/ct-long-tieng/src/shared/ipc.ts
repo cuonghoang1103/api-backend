@@ -10,6 +10,7 @@ import type { CaiDat } from './caiDat';
 import type { BaiNhac, NgonNgu, Nhip, TrangThaiMayChu } from './hopDong';
 import { chuanHoaNhacNen } from './caiDat';
 import type { DuAn } from './duAn';
+import type { YeuCauJ7 } from './tepJ7';
 import type { KetQuaKhop } from './dongBo';
 import type { DeXuatDung } from './deXuat';
 import type { HocTiengAnh } from './songNgu';
@@ -115,6 +116,7 @@ export const KENH = {
   doAmKenh: 'ctlt:do-am-kenh',
   chiMucAmKho: 'ctlt:chi-muc-am-kho',
   khungMau: 'ctlt:khung-mau',
+  tepJ7: 'ctlt:tep-j7',
   theoDoi: 'ctlt:theo-doi',
   bamLop: 'ctlt:bam-lop',
   troLyCo: 'ctlt:tro-ly-co',
@@ -497,6 +499,8 @@ export interface CtltApi {
   bamLop(mucId: string, duAn: DuAn, lopId: string): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; x: number; y: number }> }>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */
   khungMau(mucId: string, duAn: DuAn, t: number, cheDo?: 'mau' | 'nguoi'): Promise<{ ok: boolean; loi?: string; url?: string }>;
+  /** J7 — dựng (nếu chưa có) tệp chạy ngược / khung đứng của clip ⇒ URL phát (xem `shared/tepJ7.ts`). */
+  tepJ7(mucId: string, y: YeuCauJ7): Promise<{ ok: boolean; loi?: string; url?: string }>;
   /** Phụ đề tự động bằng Whisper trên máy cho video của mục (chạy nền; xong thì có tệp .srt cạnh video). */
   taoPhuDe(mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh'): Promise<KetQuaThaoTac>;
   /** Chép một ảnh trong kho (sticker/khung) vào tài nguyên của dự án ⇒ dùng như ảnh lớp phủ. */

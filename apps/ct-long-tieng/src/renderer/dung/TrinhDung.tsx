@@ -24,7 +24,9 @@ import { Icon } from '../Hinh';
 import { BangCongCu, type TabCongCu } from './BangCongCu';
 import { BangThuocTinh } from './BangThuocTinh';
 import { useCongCu } from './CongCuAi';
-import { dungTai, tocTai } from '../../shared/toc';
+import { camTai, dungTai, tocTai } from '../../shared/toc';
+import { TIEN_TO_J7 } from '../../shared/tepJ7';
+import { srcJ7, useChuoiPhat } from './tocXem';
 import { napAnhDong } from './anhDong';
 import { napLopDong } from './lopDong';
 import { VideoPhuXem } from './VideoPhuXem';
@@ -151,10 +153,12 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const duAnXem = useMemo(() => (duAn ? apVai(duAn) : null), [duAn]);
   const duAnTl = useXemTimeline(duAn);
   const thoiLuong = mo?.thoiLuong ?? m?.thoiLuong ?? 0;
-  const chuoi = duAn?.chuoi ?? [];
+  const chuoiGoc = duAn?.chuoi ?? [];
+  // J7: clip chạy ngược / đóng băng khung phát trên tệp dựng sẵn — CHUNG tệp với bản xuất (tocXem.ts).
+  const chuoi = useChuoiPhat(chuoiGoc, mucId, duAn?.amThanh.ranh ?? 'vi');
   const dauClip = useMemo(() => batDauClip(chuoi), [chuoi]);
   const tong = useMemo(() => tongDaiChuoi(chuoi), [chuoi]);
-  const dsNguon = useMemo(() => nguonCuaChuoi(chuoi), [chuoi]);
+  const dsNguon = useMemo(() => nguonCuaChuoi(chuoiGoc), [chuoiGoc]);
   const ranh = duAn?.amThanh.ranh ?? 'vi';
   /** Mục thư viện + bản video (vi / viGoc) của một nguồn clip. */
   const banCua = useCallback((nguon: string): { muc: string; ban: 'vi' | 'viGoc' } => ({ muc: nguon || mucId, ban: nguon === '' && ranh === 'viGoc' ? 'viGoc' : 'vi' }), [mucId, ranh]);
@@ -180,8 +184,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }, [khoaNguon, mucs, m, lanPD]); // eslint-disable-line react-hooks/exhaustive-deps
   // Phụ đề vừa sửa (Trợ lý / bảng Phụ đề) ⇒ đọc lại.
   useEffect(() => { const f = () => { datCauCua({}); datLanPD((x) => x + 1); }; window.addEventListener('ctlt-phu-de-doi', f); return () => window.removeEventListener('ctlt-phu-de-doi', f); }, []);
-  const cauVi = useMemo(() => cauTheoChuoi(chuoi, (n) => cauCua[n]?.vi), [chuoi, cauCua]);
-  const cauGoc = useMemo(() => cauTheoChuoi(chuoi, (n) => cauCua[n]?.goc), [chuoi, cauCua]);
+  const cauVi = useMemo(() => cauTheoChuoi(chuoiGoc, (n) => cauCua[n]?.vi), [chuoiGoc, cauCua]);
+  const cauGoc = useMemo(() => cauTheoChuoi(chuoiGoc, (n) => cauCua[n]?.goc), [chuoiGoc, cauCua]);
 
   // Tư liệu (proxy / sóng âm / dải ảnh) của từng nguồn; main báo khi tạo xong ⇒ hỏi lại.
   // Gồm cả nguồn của VIDEO PHỦ (B-roll 4K/HEVC cũng cần proxy để xem trước mượt — trước chỉ nguồn của rãnh chính).
@@ -202,6 +206,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
   /** URL xem trước của nguồn: proxy (nếu bật + đã có) hoặc tệp gốc. */
   const srcCua = useCallback((nguon: string): string | null => {
+    if (nguon.startsWith(TIEN_TO_J7)) return srcJ7(nguon);
     const x = nguon ? mucs.get(nguon) : m;
     if (!x) return null;
     const { muc, ban } = banCua(nguon);
@@ -274,6 +279,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }, []);
 
   // ── Phát / tua (thời gian DỰNG; một <video> đổi nguồn khi sang clip của tệp khác) ──
+  /** Lý do tắt tiếng KHÔNG theo tốc độ (rãnh tắt, clip tắt, tiếng tách) — đoạn tốc độ của J7 cộng thêm lúc phát. */
+  const tatGoc = useRef(false);
   const iHien = Math.min(iClip, Math.max(0, chuoi.length - 1));
   const clipHien = chuoi[iHien] ?? null;
   const srcXem = clipHien ? srcCua(clipHien.nguon) : null;
@@ -362,6 +369,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         // Tốc độ / đường cong của clip ⇒ playbackRate theo đoạn tốc độ hiện tại.
         const cc = chuoi[iClipRef.current];
         if (cc) { const r = tocTai(cc, v.currentTime); if (Math.abs(v.playbackRate - r) > 0.001) v.playbackRate = r; }
+        if (cc?.tiengToc) { const m = tatGoc.current || camTai(cc, v.currentTime); if (v.muted !== m) v.muted = m; }
         datT(sangDung(v.currentTime));
       }
       h = requestAnimationFrame(buoc);
@@ -382,7 +390,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   useEffect(() => {
     const v = video.current;
     if (!v || !duAn) return;
-    v.muted = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat || !!duAnXem?.chuoi[iHien]?.tat || !!urlTach;
+    tatGoc.current = duAn.amThanh.ranh === 'tat' || !!clipHien?.tat || !!duAnXem?.chuoi[iHien]?.tat || !!urlTach;
+    v.muted = tatGoc.current || (!!clipHien?.tiengToc && camTai(clipHien, v.currentTime));
     v.volume = Math.min(1, duAn.amThanh.amLuong * (clipHien?.amLuong ?? 1) * kfHien);
   }, [duAn, duAnXem, iHien, srcXem, clipHien, urlTach, kfHien]);
   useTiengTach(urlTach, video, dangPhat, t, duAn && clipHien && !clipHien.tat && !duAnXem?.chuoi[iHien]?.tat && duAn.amThanh.ranh !== 'tat' ? Math.min(1, duAn.amThanh.amLuong * clipHien.amLuong * kfHien) : 0, ttHien && urlTach === urlThay ? ttHien : null);
@@ -543,7 +552,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }
 
   const lopChon = duAn.lop.find((l) => l.id === chon) ?? null;
-  const clipChon = chuoi.find((c) => c.id === chon) ?? null;
+  const clipChon = chuoiGoc.find((c) => c.id === chon) ?? null;
   const amChon = duAn.amPhu.find((x) => x.id === chon) ?? null;
   const vpChon = duAn.videoPhu.find((x) => x.id === chon) ?? null;
   const vw = kichVideo?.w ?? 1920;
@@ -607,7 +616,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           <span className="gian" />
           <NutNgheNhuXuat duAn={duAnXem ?? duAn} mucId={mucId} t={t} dangPhat={dangPhat} />
           <span className="ghi-chu so">
-            {clipHien ? `Clip ${iHien + 1}/${chuoi.length} · ${tenNguon(clipHien.nguon)} @ ${tgChinhXac(video.current?.currentTime ?? clipHien.a)}` : 'Rãnh video trống'}
+            {clipHien ? `Clip ${iHien + 1}/${chuoi.length} · ${tenNguon(chuoiGoc[iHien]?.nguon ?? clipHien.nguon)} @ ${tgChinhXac(video.current?.currentTime ?? clipHien.a)}` : 'Rãnh video trống'}
           </span>
           {duAn.multicam && <LuoiGoc duAn={duAn} video={video} t={t} dangPhat={dangPhat} thucHien={thucHien} tenNguon={tenNguon} />}
         </KhungXem>

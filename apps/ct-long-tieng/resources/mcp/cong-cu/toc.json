@@ -1,0 +1,57 @@
+[
+  {
+    "name": "toc_do",
+    "description": "SPEED RAMP (đường cong tốc độ kiểu CapCut/Premiere, xem trước = bản xuất). Chọn chỗ: clip (id), HOẶC doan/tu/den (giây dựng hoặc chữ tự nhiên: \"từ 3 tới 5\", \"0:03–0:05\", \"cảnh thứ 2\", \"2 giây cuối\" — app tự tách clip), HOẶC moc (vd 3, \"giây 3\", \"0:03\") = đoạn dai giây (mặc định 2) quanh mốc; bỏ trống = clip ở đầu phát. preset: montage | hero | bullet | jump-cut | flash-vao (Flash in) | flash-ra (Flash out) | tang | giam | nhay-vao | nhay-ra | deu (bỏ). HOẶC diem [[t, tốc độ]…] = đường tự chỉnh (t 0..1 = vị trí trong đoạn; t > 1 = giây tính từ đầu đoạn; tốc độ 0,1..8), vd chậm ở giữa [[0,1],[0.4,0.3],[0.6,0.3],[1,1]]. toc = tốc độ gốc nhân với đường cong; giuDai true = giữ nguyên độ dài đoạn; tieng giu (giữ cao độ) | tat-nhanh (tắt tiếng đoạn quá nhanh/chậm) | tat; noiSuy true = slow-mo mượt. Vd {moc:3, preset:\"hero\"} · {clip:\"c2\", diem:[[0,1],[0.5,0.25],[1,1]], tieng:\"tat-nhanh\"}. Trả bảng clip theo giây dựng.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": { "type": "string" },
+        "doan": { "type": "string" },
+        "tu": { "type": ["number", "string"] },
+        "den": { "type": ["number", "string"] },
+        "moc": { "type": ["number", "string"] },
+        "dai": { "type": "number", "minimum": 0.3 },
+        "preset": { "type": ["string", "null"] },
+        "diem": { "type": "array", "items": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }, "maxItems": 16 },
+        "toc": { "type": "number", "minimum": 0.1, "maximum": 8 },
+        "giuDai": { "type": "boolean" },
+        "tieng": { "type": "string", "enum": ["giu", "tat-nhanh", "tat"] },
+        "noiSuy": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "dong_bang",
+    "description": "ĐÓNG BĂNG KHUNG (freeze frame): tách clip tại moc (giây dựng hoặc chữ: 5, \"0:05\", \"1p05\", \"cuối cảnh thứ 2\"; bỏ trống = đầu phát) và chèn đoạn khung đứng dai giây (mặc định 1, tối đa 30). zoom true = zoom chậm vào lúc đứng hình; chu = chữ chú thích hiện suốt đoạn đứng; tatNhac true = tắt cả nhạc nền trong đoạn đứng (mặc định nhạc vẫn chạy, tiếng clip im). Phần sau lùi dai giây. Chờ app dựng xong khung đứng rồi mới trả. Vd {moc:\"0:05\", dai:1, zoom:true}.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "moc": { "type": ["number", "string"] },
+        "dai": { "type": "number", "minimum": 0.1, "maximum": 30 },
+        "zoom": { "type": "boolean" },
+        "chu": { "type": "string" },
+        "tatNhac": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 180000
+  },
+  {
+    "name": "chay_nguoc",
+    "description": "CHẠY NGƯỢC (reverse): clip (id) = cả clip, HOẶC doan/tu/den (giây dựng hoặc chữ: \"2 giây cuối\", \"từ 10 tới 14\", \"cảnh thứ 3\") = một đoạn (app tự tách; nhiều clip thì đảo cả thứ tự); bỏ trống = clip ở đầu phát. tieng giu (tiếng chạy ngược) | tat; bo true = trả về chạy xuôi. Thời lượng không đổi. App dựng tệp ngược theo từng đoạn ngắn (không tràn RAM) và chờ xong mới trả — clip dài cần vài chục giây. Vd {doan:\"2 giây cuối\", tieng:\"tat\"}.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clip": { "type": "string" },
+        "doan": { "type": "string" },
+        "tu": { "type": ["number", "string"] },
+        "den": { "type": ["number", "string"] },
+        "tieng": { "type": "string", "enum": ["giu", "tat"] },
+        "bo": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 900000
+  }
+]

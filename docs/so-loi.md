@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (J7 tốc độ): khung đóng băng biến mất khi lưu; xuất hỏng "No such filter: rubberband"; bản xuất mang tên tệp tạm; kéo điểm đường cong nhảy loạn
+- **Triệu chứng:** (1) `dongBang` chèn xong thấy trên timeline, xuất báo "Danh sách khung phủ không khớp thời lượng" và mở lại dự án thì khung đứng mất; (2) xuất clip đổi tốc độ ⇒ `No such filter: 'rubberband'` dù đã dò; (3) clip đầu chạy ngược ⇒ bản xuất tên `be7c…nguoc [chỉnh sửa].mp4`; (4) kéo điểm giữa đường cong lên mà tốc độ lúc lên lúc xuống.
+- **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/lenhToc.ts › apDongBang` đặt `b = a + 0.05`, mà `5.05 − 5 = 0.0499…` < sàn 0,05 của `chuanHoaClip` (`duAn.ts`) ⇒ clip bị bỏ ở lần chuẩn hoá; (2) `src/main/tepJ7.ts › coRubberband` dùng `ffmpeg -h filter=rubberband` — "Unknown filter" in ra STDOUT và thoát 0; (3) `src/main/trinhDung.ts › chuanBiClip` lấy tên/khung theo `tepNguon.get('')`, mà mọi clip '' đã đổi sang tệp dựng sẵn `@j7:` nên '' không được nạp; (4) `BangThuocTinh.tsx` ẩn hàng "Slow-mo mượt" khi `duongCong` bị thay bằng `diemToc` ⇒ bảng co 37 px giữa lúc kéo.
+- **Cách sửa:** (1) `b = a + 0.1` + test "khung đứng sống qua chuẩn hoá"; (2) chạy thử thật 0,1 s `-af rubberband=…` và xét mã thoát; (3) nạp cả nguồn của dự án gốc; (4) điều kiện dùng `coDuongCong(clip)` (commit cùng mục này).
+- **Ảnh hưởng:** tính năng mới J7 (chưa phát hành) — bắt được lúc thử thật trong app dev, chưa tới người dùng.
+- **Bài học:** so số thực với sàn đúng bằng hiệu đã cộng (`a + 0.05` vs `>= 0.05`) là bẫy — cách xa sàn một khoảng rõ. Dò tính năng của công cụ CLI bằng cách CHẠY nó, không đọc chữ trợ giúp. Hàng giao diện ẩn/hiện theo dữ liệu đang kéo sẽ làm toạ độ chuột trượt.
+
 ### 15/12/2026 — App CT Lồng Tiếng (J4 lớp hình): biểu thức `lop("l2").x` báo "Số sai"; tệp `VeHinh.tsx` làm tsc đỏ TS1149; đường tự do 31 tay nắm che hình
 - **Triệu chứng:** (1) `lop("l2").x + 0.1` ⇒ "Số sai ở vị trí 13"; (2) thêm component `VeHinh.tsx` cạnh `veHinh.ts` ⇒ `tsc` báo TS1149 (tên chỉ khác hoa/thường), Vite trên macOS lúc nạp được lúc không; (3) vẽ tay một đường 31 điểm ⇒ 31 tay nắm chồng nhau che kín hình, bấm trúng hộp bao rất khó.
 - **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/bieuThuc.ts` (tách từ) coi mọi `.` là đầu số thập phân, kể cả `.x` sau dấu ngoặc; (2) APFS không phân biệt hoa/thường ⇒ `./veHinh` và `./VeHinh` là MỘT tệp với hệ thống tệp nhưng hai mô-đun với TS; (3) `src/renderer/dung/BangHinh.tsx` vẽ tay nắm cho mọi điểm.

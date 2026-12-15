@@ -28,6 +28,7 @@ import { CONG_CU_HINH } from './hinh';
 import { CONG_CU_AM_TU_DONG } from './amTuDong';
 import { CONG_CU_MOTION } from './motion';
 import { CONG_CU_MAU_LOP } from './mauLop';
+import { CONG_CU_TOC } from './toc';
 
 export type XuLyCongCu = (o: Record<string, unknown>, n: NguCanhTroLy) => Promise<{ ketQua?: unknown; loi?: string }>;
 
@@ -55,4 +56,5 @@ export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_AM_TU_DONG,
   ...CONG_CU_MOTION,
   ...CONG_CU_MAU_LOP,
+  ...CONG_CU_TOC,
 };

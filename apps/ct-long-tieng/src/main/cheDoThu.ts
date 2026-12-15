@@ -38,7 +38,7 @@ export function tieuDeThu(t: string): string {
   return t.startsWith(TIEN_TO_THU) ? t : `${TIEN_TO_THU}${t}`;
 }
 
-/** Mã chèn vào trang: dải cam cố định trên cùng, không chặn chuột (chỉ là nhãn). Màu = token `--vang` có sẵn. */
+/** Mã chèn vào trang: dải cam cố định trên cùng, không chặn chuột (chỉ là nhãn), app lùi xuống 20px. Màu = token `--vang` có sẵn. */
 export const MA_DAI_THU = `(() => {
   if (document.getElementById('ctlt-dai-thu')) return;
   const d = document.createElement('div');
@@ -48,4 +48,9 @@ export const MA_DAI_THU = `(() => {
     + 'background:var(--vang,orange);color:black;font:600 12px system-ui,sans-serif;text-align:center;'
     + 'pointer-events:none;letter-spacing:.02em;opacity:.95');
   document.documentElement.appendChild(d);
+  // Đẩy cả app xuống dưới dải (vỏ app cao 100% theo body) ⇒ dải không che thanh trên trong ảnh chụp của agent.
+  const st = document.createElement('style');
+  st.id = 'ctlt-dai-thu-css';
+  st.textContent = 'body{box-sizing:border-box;padding-top:20px}';
+  document.head.appendChild(st);
 })();`;

@@ -2902,3 +2902,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thiếu mốc từ + có câu ⇒ `datPhuDe PHU_DE_DOC` (nền, cỡ 58, dưới, `vungAnToan`), rồi `lenhNeLowerThird` dời CẢ nhóm lower third lên trên dải phụ đề, trước `dan_lai_khung`; không câu nào ⇒ `canhBaoThieuMocTu` nói "CHƯA có phụ đề" + cách tạo (tao_phu_de / Cài đặt › Model AI). "Chữ" bỏ lớp `TIEN_TO_BRAND`. `boTriPhuDe` ngắt theo bề rộng trừ lề khung (`leNgang`). 4 test mới ở `shared/viral.test.ts`.
 - **Ảnh hưởng:** mọi bản viral từ mục lồng tiếng chưa có Whisper (trường hợp phổ biến nhất) ⇒ video dọc câm chữ; điểm giữ chân phóng đại. Phụ đề đốt kiểu nền + vùng an toàn trên khung dọc (mọi dự án) có thể chạm cột nút phải với câu dài.
 - **Bài học:** đường lùi phải TẠO ra thứ nó hứa, và câu báo phải sinh từ việc đã làm chứ không viết sẵn. Một điểm đo "chữ trên màn hình" phải loại chữ trang trí (watermark) theo danh tính lớp, không theo loại lớp. Smoke bằng TRÍCH KHUNG từ tệp xuất, không đọc log bước.
+
+### 16/12/2026 — CT Lồng Tiếng (UI04-TROLY): nút "Dừng" của khung Trợ lý KHÔNG dừng được công thức chạy thẳng
+- **Triệu chứng:** bấm chip công thức chạy thẳng (vd "Bỏ ngập ngừng", "Cắt theo nhịp nhạc") rồi bấm "Dừng" ⇒ không có gì xảy ra, chuỗi chạy tới bước cuối; nút trông như hoạt động.
+- **Nguyên nhân:** `renderer/dung/TroLyAi.tsx` — nút Dừng luôn gọi `window.ctlt.troLyHuy(phien)` (chỉ giết `claude -p` / huỷ CuongMini); chuỗi công thức chạy trong renderer (`congCu/congThuc.ts › chayChuoi`) không có đường huỷ nào.
+- **Cách sửa:** `chayChuoi` kiểm cờ `dungChuoi()` trước mỗi bước (làm nốt bước đang chạy, bỏ bước sau, trả `daDung`); khung chat gọi đúng đường theo loại lượt (AI ⇒ troLyHuy, công thức ⇒ dungChuoi), Esc cũng dừng. Test `congCu/congThucDung.test.ts`. Nhánh `ui-04-troly`.
+- **Ảnh hưởng:** mọi công thức chạy thẳng từ 0.3.0; bước đã chạy vẫn là MỘT bước ⌘Z nên không mất dữ liệu, chỉ không dừng được.
+- **Bài học:** nút Dừng phải nối vào đường huỷ của ĐÚNG loại việc đang chạy; một lượt có hai đường chạy (AI / chạy thẳng) thì kiểm cả hai bằng test, không chỉ đường hay dùng.

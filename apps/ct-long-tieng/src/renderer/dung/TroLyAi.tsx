@@ -123,7 +123,10 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   useEffect(() => { BO_NHO.set(mucId, chat); }, [mucId, chat]);
   useEffect(() => { void window.ctlt.troLyCo().then(datCo); }, []);
   useEffect(() => { cuon.current?.scrollTo(0, cuon.current.scrollHeight); }, [chat.dong.length]);
-  const them = (d: Dong) => datChat((c) => ({ ...c, dong: [...c.dong, { luc: Date.now(), ...(luotRef.current ? { luot: luotRef.current } : {}), ...d }].slice(-400) }));
+  const them = (d: Dong) => {
+    const luot = luotRef.current; // đọc NGAY (updater chạy muộn, lúc đó lượt có thể đã kết thúc)
+    datChat((c) => ({ ...c, dong: [...c.dong, { luc: Date.now(), ...(luot ? { luot } : {}), ...d }].slice(-400) }));
+  };
   /** Sửa bản ghi một lượt (UI04). */
   const capLuot = (id: string, f: (l: LuotTroLy) => LuotTroLy) => datChat((c) => (c.luot?.[id] ? { ...c, luot: { ...c.luot, [id]: f(c.luot[id]) } } : c));
   const batDauLuot = (id: string, khoa: string, truoc: unknown, loai: 'ai' | 'cong-thuc') => {
@@ -154,7 +157,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     const ls = lichSuDung();
     if (!l || !ls) return;
     const k = kiemHoanTacLuot(ls.lichSu?.() ?? null, l);
-    if (!k.ok) { if (k.ly !== 'da-hoan') them({ vai: 'loi', chu: k.chu, luot: id }); return; }
+    if (!k.ok) { if (k.ly !== 'da-hoan') them({ vai: 'loi', chu: k.chu }); return; }
     ls.hoanTac();
     capLuot(id, (x) => ({ ...x, daHoan: true }));
   };
@@ -170,10 +173,20 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   // Chip theo ngữ cảnh: đọc dự án đang mở (không có sự kiện đổi dự án ở đây ⇒ dò nhẹ mỗi giây khi đang hiện chip).
   useEffect(() => {
     if (!ui04 || dang) return undefined;
-    const doc = () => datNcChip((cu) => { const m = nguCanhChip(lichSuDung()?.duAn() as DuAn | undefined); return JSON.stringify(m) === JSON.stringify(cu) ? cu : m; });
-    doc();
-    const h = setInterval(doc, 1000);
-    return () => clearInterval(h);
+    let con = true;
+    let duAnCu: unknown;
+    const doc = async () => {
+      const d = lichSuDung()?.duAn() as DuAn | undefined;
+      if (d === duAnCu) return;
+      duAnCu = d;
+      const r = d ? await goiCongCu('doc_phu_de', { tu: 0, den: 1e6 }).catch(() => ({ ketQua: undefined })) : { ketQua: undefined };
+      if (!con) return;
+      const m = nguCanhChip(d, Array.isArray(r.ketQua) && r.ketQua.length > 0);
+      datNcChip((cu) => (JSON.stringify(m) === JSON.stringify(cu) ? cu : m));
+    };
+    void doc();
+    const h = setInterval(() => void doc(), 1000);
+    return () => { con = false; clearInterval(h); };
   }, [ui04, dang]);
 
   useEffect(() => window.ctlt.onTroLySuKien((x) => {
@@ -333,7 +346,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   /** Một dòng chat kiểu 0.4 (+ thẻ kết quả sau dòng cuối của lượt đã xong). */
   const dongUi04 = (d: Dong, i: number) => {
     const l = d.luot ? chat.luot?.[d.luot] : undefined;
-    let noi: JSX.Element;
+    let noi: JSX.Element | null;
     if (d.vai === 'nguoi') {
       noi = (
         <div className="tin nguoi" aria-label="Bạn">
@@ -357,7 +370,8 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
         </div>
       );
     } else if (d.vai === 'loi') {
-      noi = <div className="tin loi" role="alert"><DauBuoc tt="loi" /><span className="chon-duoc">{d.chu}</span></div>;
+      // Người dùng bấm Dừng ⇒ thẻ kết quả đã nói "Đã dừng ở bước …", bỏ dòng lỗi "Đã dừng." trùng ý.
+      noi = l?.ketQua === 'dung' && /^Đã dừng/.test(d.chu) ? null : <div className="tin loi" role="alert"><DauBuoc tt="loi" /><span className="chon-duoc">{d.chu}</span></div>;
     } else {
       noi = <div className="tin tom-tat"><span className="chon-duoc">{d.chu}</span></div>;
     }

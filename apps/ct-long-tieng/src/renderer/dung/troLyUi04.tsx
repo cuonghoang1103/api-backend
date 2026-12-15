@@ -53,7 +53,7 @@ export function KhoiDangLam({ luot, dung, dangDung }: { luot: LuotTroLy | null; 
     <div className="khoi-dang-lam" role="status" aria-live="polite" aria-label="Trợ lý đang làm">
       <div className="hang-dau">
         <span className="dau-buoc dang"><span className="quay" /></span>
-        <b>{dangDung ? 'Đang dừng…' : 'Trợ lý đang làm'}</b>
+        <b>{dangDung ? 'Đang dừng…' : 'Đang làm'}</b>
         <span className="tien-do so">{chuTienDo(td)}{td.phanTram !== undefined ? ` · ${td.phanTram}%` : ''}</span>
         <span className="gian" />
         <button className="nut nho nut-dung" onClick={dung} disabled={dangDung} data-goi-y="Dừng trợ lý (Esc)" aria-label="Dừng trợ lý (Esc)">
@@ -61,7 +61,7 @@ export function KhoiDangLam({ luot, dung, dangDung }: { luot: LuotTroLy | null; 
         </button>
       </div>
       {td.dangLam && <div className="viec-dang">{td.dangLam}</div>}
-      <div className={`thanh-tien-do${td.phanTram === undefined ? ' chay' : ''}`} aria-hidden="true">
+      <div className={`tl-thanh${td.phanTram === undefined ? ' chay' : ''}`} aria-hidden="true">
         <span style={td.phanTram !== undefined ? { width: `${Math.max(4, td.phanTram)}%` } : undefined} />
       </div>
     </div>
@@ -111,7 +111,7 @@ export function ChipGoiYUi04({ ds, chon, ngang }: { ds: ChipGoiY[]; chon: (c: Ch
   return (
     <div className={`chip-goi-y${ngang ? ' ngang' : ''}`} role="list" aria-label="Câu lệnh mẫu">
       {ds.map((c) => (
-        <button key={c.nhan} role="listitem" className="chip" onClick={() => chon(c)} aria-label={`Điền câu mẫu: ${c.nhan}`}>{c.nhan}</button>
+        <button key={c.nhan} role="listitem" className="chip-tl" onClick={() => chon(c)} aria-label={`Điền câu mẫu: ${c.nhan}`}>{c.nhan}</button>
       ))}
     </div>
   );

@@ -13,7 +13,7 @@ html.ui-04 {
 
     /* Nhãn vùng + nút thu gọn */
     .tieu-de-tro-ly {
-      display: flex; align-items: center; gap: var(--k2);
+      flex: none; display: flex; align-items: center; gap: var(--k2);
       height: var(--cao-dau-bang); padding: 0 var(--k3);
       border-bottom: 1px solid var(--vien-nhat);
       font-size: var(--co-13); color: var(--chu);
@@ -83,14 +83,15 @@ html.ui-04 {
       margin-top: var(--k1); padding: var(--k2) var(--k3);
       background: var(--mat-2); border: 1px solid var(--vien); border-radius: var(--bo-3);
       box-shadow: 0 -8px 16px var(--mat);
-      .hang-dau { display: flex; align-items: center; gap: var(--k2); font-size: var(--co-12); }
+      .hang-dau { display: flex; align-items: center; gap: var(--k2); font-size: var(--co-12); white-space: nowrap; }
+      .hang-dau b { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
       .tien-do { font-size: var(--co-11); color: var(--chu-phu); font-variant-numeric: tabular-nums; }
       .gian { flex: 1; }
       .viec-dang { font-size: var(--co-12); color: var(--chu); padding-left: 24px; overflow-wrap: anywhere; }
       .nut-dung { gap: 5px; svg { color: var(--do); } }
       .nut-dung:hover:not(:disabled) { border-color: var(--do); }
     }
-    .thanh-tien-do {
+    .tl-thanh {
       position: relative; height: 3px; border-radius: 2px; overflow: hidden; background: var(--nen-sau);
       span { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--nhan); transition: width 0.25s var(--ease-ra); }
       &.chay span { width: 35%; animation: ui04-tl-chay 1.4s var(--ease-ra) infinite; }
@@ -118,10 +119,10 @@ html.ui-04 {
     }
     .chip-goi-y {
       display: flex; flex-wrap: wrap; gap: 6px;
-      &.ngang { flex-wrap: nowrap; overflow-x: auto; padding: 6px var(--k3) 0; scrollbar-width: none; }
+      &.ngang { flex: none; flex-wrap: nowrap; overflow-x: auto; padding: 6px var(--k3) 0; scrollbar-width: none; }
       &.ngang::-webkit-scrollbar { display: none; }
     }
-    .chip {
+    .chip-tl {
       flex: none; height: var(--cao-nut-nho); padding: 0 10px;
       border: 1px solid var(--vien); border-radius: 999px; background: var(--mat-2);
       font: inherit; font-size: var(--co-11); color: var(--chu); cursor: pointer; white-space: nowrap;
@@ -131,10 +132,10 @@ html.ui-04 {
     }
 
     /* Ô nhập */
-    .o-chat { padding: var(--k2) var(--k3); }
+    .o-chat { flex: none; padding: var(--k2) var(--k3); }
     .o-chat textarea { line-height: 1.45; min-height: 44px; }
     .o-chat textarea:focus-visible { outline: 1px solid var(--nhan); outline-offset: 0; }
-    .phim-tro-ly { padding: 0 var(--k3) 6px; font-size: var(--co-10); color: var(--chu-mo); background: var(--mat); }
+    .phim-tro-ly { flex: none; padding: 0 var(--k3) 6px; font-size: var(--co-10); color: var(--chu-mo); background: var(--mat); }
 
     .nut:focus-visible, .nut-chu:focus-visible { outline: 1px solid var(--nhan); outline-offset: 1px; }
   }
@@ -142,3 +143,6 @@ html.ui-04 {
 
 /* --chu-mo 0.4 (README: 5,15:1 trên --mat) chỉ cho khung Trợ lý, chỉ giao diện tối. */
 html.ui-04:not([data-theme='sang']) .tro-ly { --chu-mo: #8b8b94; }
+@media (prefers-reduced-motion: reduce) {
+  html.ui-04 .tro-ly .dau-buoc .quay, html.ui-04 .tro-ly .tl-thanh.chay span { animation: none; }
+}

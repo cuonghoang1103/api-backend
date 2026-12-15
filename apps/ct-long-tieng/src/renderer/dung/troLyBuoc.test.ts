@@ -217,6 +217,8 @@ describe('chip theo ngữ cảnh', () => {
     expect(ten({ rong: false, coPhuDe: false, coNhac: true })).toContain('Cắt theo nhịp nhạc');
     expect(ten({ rong: false, coPhuDe: false, coNhac: true })).not.toContain('Chèn nhạc nền nhẹ');
     const d = duAnMoi(30);
+    expect(nguCanhChip(d, true).coPhuDe).toBe(true);
+    expect(nguCanhChip(d).coPhuDe).toBe(false);
     expect(nguCanhChip({ ...d, phuDe: { ...d.phuDe, bat: true }, amPhu: [{ kieu: 'nhac' } as DuAn['amPhu'][number]] })).toEqual({ rong: false, coPhuDe: true, coNhac: true });
   });
 });

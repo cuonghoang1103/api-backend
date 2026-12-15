@@ -238,11 +238,12 @@ export const CHIP_CO_DINH: ChipGoiY[] = [
 
 export interface NguCanhChip { rong: boolean; coPhuDe: boolean; coNhac: boolean }
 
-export function nguCanhChip(d: DuAn | null | undefined): NguCanhChip {
+/** `coLoiPhuDe` = bản dựng đã có câu phụ đề (rãnh Phụ đề, đọc qua doc_phu_de) — chưa đốt vào hình vẫn tính là có. */
+export function nguCanhChip(d: DuAn | null | undefined, coLoiPhuDe = false): NguCanhChip {
   if (!d) return { rong: true, coPhuDe: false, coNhac: false };
   return {
     rong: !d.chuoi?.length || tongDaiChuoi(d.chuoi) <= 0,
-    coPhuDe: !!d.phuDe?.bat,
+    coPhuDe: coLoiPhuDe || !!d.phuDe?.bat,
     coNhac: (d.amPhu ?? []).some((a) => a.kieu === 'nhac'),
   };
 }

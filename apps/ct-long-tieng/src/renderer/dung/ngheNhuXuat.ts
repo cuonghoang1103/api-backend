@@ -12,7 +12,7 @@
  */
 import { useSyncExternalStore } from 'react';
 import { baoTheoMau, buChuanHoa, buTuDongMayNen, CHAN, giamNhac, KHU_ON, khuOn, LUFS_XUAT, SoDoTo, tuDb } from '../../shared/ngheXuat';
-import type { Mixer } from '../../shared/mixer';
+import { gatMaster, type Mixer } from '../../shared/mixer';
 import { daiCuaNut, ghiDo, KENH_DO, masterRieng, napWorklet, taoNutDai, type KenhDo } from './mixerDoThi';
 
 export type VaiAm = 'giong' | 'nhac' | 'sfx';
@@ -266,7 +266,11 @@ function nhip(): void {
   }
   const buMoi = ch.chuanHoa ? buChuanHoa(tt.lufs, duPhong, ch.mixer?.master.lufs ?? LUFS_XUAT) : 0;
   buHien += (buMoi - buHien) * (1 - Math.exp(-CHU_KY / 0.25));
-  d.chuan.gain.setTargetAtTime(tuDb(buHien), now, 0.01);
+  // MIXER-PSM — cần gạt master: bản xuất đặt `volume` TRƯỚC loudnorm + chặn đỉnh. Chuẩn hoá bật ⇒ loudnorm kéo về đúng LUFS mục
+  // tiêu nên cần gạt không đổi độ to cuối (bù ở đây đo trên bản trộn TRƯỚC cần gạt ⇒ không cộng thêm); tắt ⇒ cộng thẳng vào nút
+  // `chuan`, nút này đứng ngay trước bộ chặn đỉnh (cũ hoặc của mixer) — đúng vị trí bản xuất.
+  const gat = ch.chuanHoa ? 0 : gatMaster(ch.mixer);
+  d.chuan.gain.setTargetAtTime(tuDb(buHien + gat), now, 0.01);
 
   tt.giongDb = mucGiong; tt.nhacDb = luiHien; tt.khuDb = khuHien; tt.buDb = buHien; tt.daNghe = so.daNghe;
   tt.treMs = Math.round((d.ctx.baseLatency + 0.006) * 1000);

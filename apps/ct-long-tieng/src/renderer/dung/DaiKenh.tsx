@@ -1,11 +1,10 @@
 /**
  * UI04 (phần âm thanh của phương án B) — dải kênh trên đầu rãnh tiếng + mixer dock cạnh timeline.
  *
- * Điều khiển đi ĐÚNG lệnh sẵn có của mixer J5: `datKenhAm` (cần gạt `amLuong` dB, tắt tiếng `tat`) — cùng khoá gộp ⌘Z với
- * BangMixer (`mixer-<kênh>-gat`), không có đường lưu thứ hai. Chưa có lệnh ⇒ KHÔNG dựng điều khiển: pan, solo, cần gạt master
- * (master chỉ có trần chặn đỉnh + LUFS mục tiêu, chỉnh ở bảng Mixer đầy đủ). UI04-SUA 16/12 cân nhắc thêm lệnh rồi ẨN tiếp:
- * pan cần tách bus stereo ở cả lenhXuat lẫn đồ thị nghe thử; solo là trạng thái nghe (không thuộc bản xuất); master gain phải
- * đứng TRƯỚC chặn đỉnh + chuẩn hoá LUFS mà dải kênh J5 đặt cần gạt SAU chặn đỉnh ⇒ làm vội là xem trước ≠ bản xuất.
+ * Điều khiển đi ĐÚNG lệnh sẵn có của mixer J5: `datKenhAm` (cần gạt `amLuong` dB, tắt tiếng `tat`, `pan`, `solo`; kenh 'master'
+ * ⇒ cần gạt master `amLuong`) — cùng khoá gộp ⌘Z với BangMixer (`mixer-<kênh>-gat` / `-pan`): kéo cả đường = MỘT bước ⌘Z.
+ * MIXER-PSM 16/12: pan (bus stereo, `shared/mixer.ts › heSoPan`), solo (dải không solo im ở CẢ nghe lẫn xuất — `kenhCua`) và
+ * cần gạt master (TRƯỚC chuẩn hoá LUFS + chặn đỉnh) đều chạy cùng một mô tả ở xem trước và bản xuất.
  *
  * Mỗi dải dock chỉ ~60 px ở cửa sổ 1180 px ⇒ nhãn preset dùng tên GỌN (`nhanPresetNgan`), tên đủ ở title + aria-label.
  *
@@ -14,8 +13,8 @@
  */
 import { useEffect, useState } from 'react';
 import type { DuAn } from '../../shared/duAn';
-import { DAI_MAC_DINH, MASTER_MAC_DINH, PRESET_KENH, type KenhId } from '../../shared/mixer';
-import { GHI_CHU_DONG_HO, goiYPreset, nhanPresetNgan, phanTramMuc, soDb, vungMuc, type DongHoKenh } from './dongHoMuc';
+import { coSolo, DAI_MAC_DINH, daiCoTacDung, MASTER_MAC_DINH, PRESET_KENH, type KenhId } from '../../shared/mixer';
+import { GHI_CHU_DONG_HO, goiYPreset, moTaPan, nhanPan, nhanPresetNgan, phanTramMuc, soDb, soDbGon, vungMuc, type DongHoKenh } from './dongHoMuc';
 import { datLaiDongHo, useDongHo, useDongHoLR } from './dongHoXem';
 import { docDongHo } from './mixerDoThi';
 import { datNgheBat, useNgheBat, type DiemDo } from './ngheNhuXuat';
@@ -53,16 +52,16 @@ function useDai(duAn: DuAn, kenh: KenhId) {
   return dai;
 }
 
-const datKenh = (thucHien: ThucHien, kenh: KenhId, thayDoi: Record<string, unknown>, khoa?: string) =>
+const datKenh = (thucHien: ThucHien, kenh: KenhId | 'master', thayDoi: Record<string, unknown>, khoa?: string) =>
   thucHien({ loai: 'datKenhAm', kenh, thayDoi }, khoa ? `mixer-${kenh}-${khoa}` : null);
 
-/** Cần gạt dB (−60…+12, bước 0,5; nhấp đúp = 0 dB). */
-function CanGat({ kenh, gt, thucHien, doc = false }: { kenh: KenhId; gt: number; thucHien: ThucHien; doc?: boolean }) {
+/** Cần gạt dB (−60…+12, bước 0,5; nhấp đúp = 0 dB). Master: đứng trước chuẩn hoá LUFS + chặn đỉnh. */
+function CanGat({ kenh, gt, thucHien, doc = false, them = '' }: { kenh: KenhId | 'master'; gt: number; thucHien: ThucHien; doc?: boolean; them?: string }) {
   return (
     <input
       className={`ui04-can-gat${doc ? ' doc' : ''}`} type="range" min={-60} max={12} step={0.5} value={gt}
       aria-label={`Cần gạt ${TEN_DAI[kenh]} (dB)`} aria-valuetext={`${soDb(gt)} dB`}
-      data-goi-y={`Cần gạt ${TEN_DAI[kenh]}: ${soDb(gt)} dB — nhấp đúp về 0`}
+      data-goi-y={`Cần gạt ${TEN_DAI[kenh]}: ${soDb(gt)} dB — nhấp đúp về 0${them}`}
       onChange={(e) => datKenh(thucHien, kenh, { amLuong: Number(e.target.value) }, 'gat')}
       onDoubleClick={() => datKenh(thucHien, kenh, { amLuong: 0 })}
       onPointerDown={(e) => e.stopPropagation()}
@@ -78,6 +77,35 @@ function NutM({ kenh, tat, thucHien }: { kenh: KenhId; tat: boolean; thucHien: T
       onClick={(e) => { e.stopPropagation(); datKenh(thucHien, kenh, { tat: !tat }); }}
       onPointerDown={(e) => e.stopPropagation()}
     >M</button>
+  );
+}
+
+/** Nút S (solo): nhiều dải solo cùng lúc được; có dải solo ⇒ dải không solo im khi nghe lẫn khi xuất. */
+function NutS({ kenh, solo, thucHien }: { kenh: KenhId; solo: boolean; thucHien: ThucHien }) {
+  return (
+    <button
+      type="button" className="ui04-m ui04-s" aria-pressed={solo} aria-label={`Solo ${TEN_DAI[kenh]}`}
+      data-goi-y={solo ? `Đang solo ${TEN_DAI[kenh]} — bấm để bỏ` : `Solo ${TEN_DAI[kenh]}: chỉ nghe/xuất các dải solo`}
+      onClick={(e) => { e.stopPropagation(); datKenh(thucHien, kenh, { solo: !solo }); }}
+      onPointerDown={(e) => e.stopPropagation()}
+    >S</button>
+  );
+}
+
+/** Pan −100 (trái) … +100 (phải), bước 1; nhấp đúp về giữa. Kéo cả đường = một bước ⌘Z. */
+function NutPan({ kenh, pan, thucHien }: { kenh: KenhId; pan: number; thucHien: ThucHien }) {
+  return (
+    <span className="ui04-pan">
+      <output aria-hidden>{nhanPan(pan)}</output>
+      <input
+        className="ui04-can-gat" type="range" min={-100} max={100} step={1} value={pan}
+        aria-label={`Pan ${TEN_DAI[kenh]}`} aria-valuetext={moTaPan(pan)}
+        data-goi-y={`Pan ${TEN_DAI[kenh]}: ${moTaPan(pan)} — nhấp đúp về giữa`}
+        onChange={(e) => datKenh(thucHien, kenh, { pan: Number(e.target.value) }, 'pan')}
+        onDoubleClick={() => datKenh(thucHien, kenh, { pan: 0 })}
+        onPointerDown={(e) => e.stopPropagation()}
+      />
+    </span>
   );
 }
 
@@ -117,6 +145,8 @@ function DaiDock({ k, duAn, thucHien }: { k: DiemDo; duAn: DuAn; thucHien: ThucH
   }, [laMaster]);
   if (laMaster) {
     const mt = duAn.amThanh.mixer?.master ?? MASTER_MAC_DINH;
+    const gat = mt.amLuong ?? 0;
+    const chuanHoa = duAn.amThanh.chuanHoa;
     return (
       <section className="ui04-dai master" aria-label="Kênh Master" data-ui04-dock={k}>
         <h3 title="Master — tổng cả bản">Master</h3>
@@ -124,23 +154,31 @@ function DaiDock({ k, duAn, thucHien }: { k: DiemDo; duAn: DuAn; thucHien: ThucH
           className="phu"
           title={`Trần chặn đỉnh ${soDb(mt.chan.bat ? mt.chan.tran : 0)} dBFS — chỉnh ở Âm thanh › Mixer`}
           aria-label={`Trần chặn đỉnh ${soDb(mt.chan.bat ? mt.chan.tran : 0)} dBFS`}
-        >Trần {soDb(mt.chan.bat ? mt.chan.tran : 0)}</span>
+        >Trần {soDbGon(mt.chan.bat ? mt.chan.tran : 0)}</span>
         <div className="than">
+          <CanGat kenh="master" gt={gat} thucHien={thucHien} doc them={chuanHoa ? ' · đang chuẩn hoá LUFS nên độ to cuối theo LUFS mục tiêu' : ' · đứng trước chặn đỉnh'} />
           <OngDo d={lr.l} nhan="Master trái" onClick={() => datLaiDongHo('master')} />
           <OngDo d={lr.r} nhan="Master phải" onClick={() => datLaiDongHo('master')} />
           <ThuocDb />
         </div>
-        <output className="so" data-goi-y="Đỉnh giữ của master (dBFS)">{soDb(so.master.giuDb)}</output>
-        <span className="phu so" title="Độ to ngắn hạn 3 s của master (LUFS)">{Number.isFinite(lufs) ? `${soDb(lufs)} LUFS` : 'LUFS —'}</span>
+        <output className="so" data-goi-y={`Cần gạt master ${soDb(gat)} dB · đỉnh giữ ${soDb(so.master.giuDb)} dBFS`}>{soDb(gat)}</output>
+        {/* Dải ~62 px ở 1180 px: số và đơn vị xuống hai dòng (trước là "−23,2 LUFS" sát mép); câu đủ ở tooltip. */}
+        <span
+          className="phu so ui04-lufs" title={`Độ to ngắn hạn 3 s của master: ${Number.isFinite(lufs) ? `${soDb(lufs)} LUFS` : 'chưa đo (đang dừng)'}`}
+          aria-label={`Độ to master ${Number.isFinite(lufs) ? `${soDb(lufs)} LUFS` : 'chưa đo'}`}
+        ><b>{Number.isFinite(lufs) ? soDb(lufs) : '—'}</b><i>LUFS</i></span>
       </section>
     );
   }
   const kenh = k as KenhId;
   const dai = duAn.amThanh.mixer?.kenh[kenh] ?? DAI_MAC_DINH;
-  const preset = dai.preset ? PRESET_KENH.find((p) => p.ma === dai.preset)?.ten ?? dai.preset : duAn.amThanh.mixer?.kenh[kenh] ? 'Tuỳ chỉnh' : 'Không xử lý';
+  // Nhãn nói về phần XỬ LÝ (EQ / nén / …): chỉ kéo cần gạt, pan, M, S thì vẫn là "Gốc".
+  const xuLy = daiCoTacDung({ ...dai, amLuong: 0, tat: false, pan: 0 });
+  const preset = dai.preset ? PRESET_KENH.find((p) => p.ma === dai.preset)?.ten ?? dai.preset : xuLy ? 'Tuỳ chỉnh' : 'Không xử lý';
+  const imSolo = coSolo(duAn.amThanh.mixer) && !dai.solo;
   return (
-    <section className={`ui04-dai${dai.tat ? ' tat' : ''}`} aria-label={`Kênh ${TEN_DAI[k]}`} data-ui04-dock={k}>
-      <h3 title={`Kênh ${TEN_DAI[k]}`}>{TEN_DAI[k]}</h3>
+    <section className={`ui04-dai${dai.tat ? ' tat' : ''}${imSolo ? ' im-solo' : ''}`} aria-label={`Kênh ${TEN_DAI[k]}${imSolo ? ' (im vì dải khác đang solo)' : ''}`} data-ui04-dock={k}>
+      <h3 title={imSolo ? `Kênh ${TEN_DAI[k]} — đang im vì dải khác solo` : `Kênh ${TEN_DAI[k]}`}>{TEN_DAI[k]}</h3>
       <span className="phu" title={goiYPreset(TEN_DAI[k], preset)} aria-label={goiYPreset(TEN_DAI[k], preset)}>
         {nhanPresetNgan(preset)}
       </span>
@@ -150,7 +188,11 @@ function DaiDock({ k, duAn, thucHien }: { k: DiemDo; duAn: DuAn; thucHien: ThucH
         <ThuocDb />
       </div>
       <output className="so">{soDb(dai.amLuong)}</output>
-      <NutM kenh={kenh} tat={dai.tat} thucHien={thucHien} />
+      <NutPan kenh={kenh} pan={dai.pan ?? 0} thucHien={thucHien} />
+      <span className="ui04-ms">
+        <NutM kenh={kenh} tat={dai.tat} thucHien={thucHien} />
+        <NutS kenh={kenh} solo={!!dai.solo} thucHien={thucHien} />
+      </span>
     </section>
   );
 }

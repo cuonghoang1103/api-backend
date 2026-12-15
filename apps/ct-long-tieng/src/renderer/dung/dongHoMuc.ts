@@ -134,3 +134,17 @@ export const GHI_CHU_DONG_HO = {
     'Đồng hồ đo đúng tiếng của bản xuất (mixer, làm sạch, chuẩn hoá), lấy từ chế độ “Nghe như bản xuất”. Chế độ này tắt sẵn cho nhẹ máy; '
     + 'khi tắt, video phát tiếng thô nên không có gì để đo. Bản xuất vẫn luôn áp mixer dù đồng hồ tắt.',
 } as const;
+
+/** Số dB gọn cho nhãn chật: bỏ ",0" ở số chẵn ("−2,0" ⇒ "−2", "−1,5" giữ). */
+export const soDbGon = (db: number): string => soDb(db).replace(/,0$/, '');
+
+/** MIXER-PSM — nhãn gọn của pan: 0 ⇒ "Giữa", −40 ⇒ "T40", +100 ⇒ "P100" (trái / phải). */
+export function nhanPan(pan: number | undefined): string {
+  const p = Math.round(pan ?? 0);
+  return !p ? 'Giữa' : p < 0 ? `T${-p}` : `P${p}`;
+}
+/** Câu đầy đủ của pan (tooltip + đọc màn hình). */
+export function moTaPan(pan: number | undefined): string {
+  const p = Math.round(pan ?? 0);
+  return !p ? 'giữa' : p <= -100 ? 'trái hẳn' : p >= 100 ? 'phải hẳn' : p < 0 ? `lệch trái ${-p}` : `lệch phải ${p}`;
+}

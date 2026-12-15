@@ -4,7 +4,7 @@
  * `ffmpeg ebur128` với bản xuất. Không có giao diện; chỉ gắn `window.__ctltMixer`.
  *   renderOffline({ giong?, nhac?, sfx?: url, mixer, tu?, dai?, heSo?: {giong?, nhac?, sfx?}, lay?: 'master' | kênh })
  */
-import { chuanHoaMixer, DAI_MAC_DINH, MASTER_MAC_DINH, type KenhId, type Mixer } from '../../shared/mixer';
+import { chuanHoaMixer, DAI_MAC_DINH, gatMaster, MASTER_MAC_DINH, type KenhId, type Mixer } from '../../shared/mixer';
 import { SR_MIXER } from '../../shared/mixerDsp';
 import { daiCuaNut, docDongHo, KENH_DO, napWorklet, taoNutDai, type KenhDo } from './mixerDoThi';
 
@@ -58,6 +58,8 @@ async function renderOffline(p: ThamSo): Promise<{ ok: boolean; loi?: string; wa
     const mt = mixer?.master ?? MASTER_MAC_DINH;
     const m = taoNutDai(ctx, undefined, mt.chan.bat ? { ...DAI_MAC_DINH, chan: mt.chan } : null);
     nut.master = m;
+    // Cần gạt master đứng TRƯỚC bộ chặn đỉnh (như bản xuất khi chuẩn hoá tắt).
+    tron.gain.value = Math.pow(10, gatMaster(mixer) / 20);
     tron.connect(m).connect(ctx.destination);
     const lay = p.lay && p.lay !== 'master' ? nut[p.lay] : null;
     if (lay) { tron.disconnect(); m.disconnect(); lay.disconnect(); lay.connect(ctx.destination); }

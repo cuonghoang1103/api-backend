@@ -5,30 +5,31 @@
  *           và của bản trộn cuối; `buoc` > 0 ⇒ kèm độ to tức thời theo thời gian; kèm số đang hiện trên đồng hồ xem trước.
  */
 import { TIEN_TO_LUOT } from '../../../shared/lenh';
-import { DAI_MAC_DINH, KENH, MASTER_MAC_DINH, PRESET_KENH, TEN_KENH, type DaiKenh, type KenhId } from '../../../shared/mixer';
+import { coSolo, DAI_MAC_DINH, KENH, MASTER_MAC_DINH, PRESET_KENH, TEN_KENH, type DaiKenh, type KenhId, type Mixer } from '../../../shared/mixer';
 import { dapTuyenEq } from '../../../shared/mixerDsp';
 import { layLuotGop } from '../troLyCongCu';
 import { docDongHo, KENH_DO, type KenhDo } from '../mixerDoThi';
 import { ngheBat as ngheDangBat } from '../ngheNhuXuat';
 import type { XuLyCongCu } from './index';
 
-const GHI_CHU = 'Kênh: giong = tiếng rãnh chính sau làm sạch (video / lồng tiếng / mic rời), nhac = mọi nhạc nền (trước ducking), sfx = hiệu ứng + tiếng video phủ. Thứ tự: EQ → nén → cổng ồn → de-esser → chặn đỉnh → cần gạt. Xem trước (bật "Nghe như bản xuất") chạy cùng thuật toán với bộ lọc ffmpeg của bản xuất.';
+const GHI_CHU = 'Kênh: giong = tiếng rãnh chính sau làm sạch (video / lồng tiếng / mic rời), nhac = mọi nhạc nền (trước ducking), sfx = hiệu ứng + tiếng video phủ. Thứ tự: EQ → nén → cổng ồn → de-esser → chặn đỉnh → cần gạt → pan (−100 trái … +100 phải, kiểu cân bằng). Solo: có kênh solo ⇒ kênh không solo im (imViSolo: true). Master: cần gạt amLuong đứng trước chuẩn hoá LUFS + chặn đỉnh. Xem trước (bật "Nghe như bản xuất") chạy cùng thuật toán với bộ lọc ffmpeg của bản xuất.';
 const r1 = (x: number | null | undefined) => (x === null || x === undefined || !Number.isFinite(x) ? null : Math.round(x * 10) / 10);
 const laKenh = (x: unknown): x is KenhId | 'master' => x === 'master' || KENH.includes(x as KenhId);
 
 function tomTatDai(d: DaiKenh) {
   return {
-    preset: d.preset ?? null, amLuong: d.amLuong, tat: d.tat,
+    preset: d.preset ?? null, amLuong: d.amLuong, tat: d.tat, pan: d.pan ?? 0, solo: !!d.solo,
     eq: d.eq.bat ? { bang: d.eq.bang, dapTuyenDb: Object.fromEntries([100, 250, 1000, 3500, 8000].map((f) => [f, r1(dapTuyenEq(d.eq.bang, f))])) } : false,
     nen: d.nen.bat ? d.nen : false, cong: d.cong.bat ? d.cong : false, deEss: d.deEss.bat ? d.deEss : false, chan: d.chan.bat ? d.chan : false,
   };
 }
-function xem(n: { duAn: { amThanh: { mixer?: { kenh: Partial<Record<KenhId, DaiKenh>>; master: typeof MASTER_MAC_DINH }; chuanHoa: boolean } } }) {
+function xem(n: { duAn: { amThanh: { mixer?: Mixer; chuanHoa: boolean } } }) {
   const mx = n.duAn.amThanh.mixer;
+  const solo = coSolo(mx);
   return {
     coMixer: !!mx,
-    kenh: Object.fromEntries(KENH.map((k) => [k, { ten: TEN_KENH[k], ...tomTatDai(mx?.kenh[k] ?? DAI_MAC_DINH), macDinh: !mx?.kenh[k] }])),
-    master: { ...(mx?.master ?? MASTER_MAC_DINH), chuanHoa: n.duAn.amThanh.chuanHoa },
+    kenh: Object.fromEntries(KENH.map((k) => [k, { ten: TEN_KENH[k], ...tomTatDai(mx?.kenh[k] ?? DAI_MAC_DINH), macDinh: !mx?.kenh[k], ...(solo && !mx?.kenh[k]?.solo ? { imViSolo: true } : {}) }])),
+    master: { amLuong: 0, ...(mx?.master ?? MASTER_MAC_DINH), chuanHoa: n.duAn.amThanh.chuanHoa },
     preset: PRESET_KENH.map((p) => ({ ma: p.ma, ten: p.ten, hopVoi: p.hopVoi, moTa: p.moTa })),
     ghiChu: GHI_CHU,
   };
@@ -45,7 +46,7 @@ const mixer: XuLyCongCu = async (o, n) => {
   }
   if (hd === 'dat') {
     if (!laKenh(o.kenh)) return { loi: 'kenh phải là giong | nhac | sfx | master.' };
-    if (!o.thayDoi || typeof o.thayDoi !== 'object') return { loi: 'Thiếu thayDoi (vd {amLuong: -3} hoặc {nen: {bat: true, nguong: -20, tiLe: 3}}).' };
+    if (!o.thayDoi || typeof o.thayDoi !== 'object') return { loi: 'Thiếu thayDoi (vd {amLuong: -3}, {pan: -100}, {solo: true} hoặc {nen: {bat: true, nguong: -20, tiLe: 3}}; master: {amLuong: -6}).' };
     const k = n.thucHien({ loai: 'datKenhAm', kenh: o.kenh, thayDoi: o.thayDoi as Record<string, unknown> }, gop);
     return k.loi ? { loi: k.loi } : { ketQua: { daAp: true, ...xem({ duAn: k.duAn ?? n.duAn }) } };
   }

@@ -1,7 +1,7 @@
 [
  {
   "name": "mixer",
-  "description": "MIXER của dự án: dải kênh cho ba kênh tiếng + master. kenh: giong (tiếng rãnh chính sau làm sạch: video / lồng tiếng / mic rời) | nhac (mọi nhạc nền, trước ducking) | sfx (hiệu ứng + tiếng video phủ) | master. Mỗi dải: EQ 4 băng → máy nén → cổng ồn → de-esser → chặn đỉnh → cần gạt, từng khối bật/tắt. hanhDong: \"xem\" (mặc định — trả thiết lập từng kênh, đáp tuyến EQ ở 100/250/1k/3,5k/8k Hz, master, danh sách preset) | \"preset\" {kenh, preset: giong-podcast | giong-am | nhac-nen-diu | null = về mặc định} | \"dat\" {kenh, thayDoi} — thayDoi gộp đè: amLuong (dB −60..12), tat, eq {bat, bang: [4 phần tử {kieu thap|dinh|cao, f Hz, g dB, q}; null = giữ băng đó]}, nen {bat, nguong dBFS, tiLe, tanCong ms, nha ms, bu dB}, cong {bat, nguong dBFS, giam dB âm, tanCong, nha}, deEss {bat, manh 0..1}, chan {bat, tran dBFS}; kenh master: {chan: {bat, tran}, lufs (LUFS mục tiêu −24..−9)}. Một bước ⌘Z. Xem trước (\"Nghe như bản xuất\") và bản xuất dùng cùng thuật toán. Sau khi chỉnh nên gọi do_am để báo số đo.",
+  "description": "MIXER của dự án: dải kênh cho ba kênh tiếng + master. kenh: giong (tiếng rãnh chính sau làm sạch: video / lồng tiếng / mic rời) | nhac (mọi nhạc nền, trước ducking) | sfx (hiệu ứng + tiếng video phủ) | master. Mỗi dải: EQ 4 băng → máy nén → cổng ồn → de-esser → chặn đỉnh → cần gạt → pan, từng khối bật/tắt. hanhDong: \"xem\" (mặc định — trả thiết lập từng kênh, đáp tuyến EQ ở 100/250/1k/3,5k/8k Hz, master, danh sách preset) | \"preset\" {kenh, preset: giong-podcast | giong-am | nhac-nen-diu | null = về mặc định} | \"dat\" {kenh, thayDoi} — thayDoi gộp đè: amLuong (dB −60..12), tat, eq {bat, bang: [4 phần tử {kieu thap|dinh|cao, f Hz, g dB, q}; null = giữ băng đó]}, nen {bat, nguong dBFS, tiLe, tanCong ms, nha ms, bu dB}, cong {bat, nguong dBFS, giam dB âm, tanCong, nha}, deEss {bat, manh 0..1}, chan {bat, tran dBFS}, pan (−100 trái hẳn … 0 giữa … +100 phải hẳn; kiểu cân bằng, không bao giờ tăng mức), solo (true ⇒ các kênh KHÔNG solo im cả khi nghe lẫn khi xuất; nhiều kênh solo cùng lúc được; false = bỏ solo); kenh master: {amLuong (cần gạt master dB −60..12, đứng TRƯỚC chuẩn hoá LUFS + chặn đỉnh — khi chuanHoa bật thì độ to cuối vẫn theo LUFS mục tiêu), chan: {bat, tran}, lufs (LUFS mục tiêu −24..−9)}. Một bước ⌘Z. Xem trước (\"Nghe như bản xuất\") và bản xuất dùng cùng thuật toán. Sau khi chỉnh nên gọi do_am để báo số đo.",
   "inputSchema": {
    "type": "object",
    "properties": {
@@ -31,7 +31,7 @@
     },
     "thayDoi": {
      "type": "object",
-     "description": "Phần thay đổi của dải kênh (gộp đè)."
+     "description": "Phần thay đổi của dải kênh (gộp đè), vd {\"pan\": -100}, {\"solo\": true}; kenh master: {\"amLuong\": -6}."
     }
    }
   }

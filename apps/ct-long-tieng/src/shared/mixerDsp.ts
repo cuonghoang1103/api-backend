@@ -12,7 +12,7 @@
  *                   trần / tấn công / nhả. Dưới trần thì hai bên giống hệt; lúc đang chặn thì khác nhau (đo ở mixerFf.test.ts).
  * Số đo so với ffmpeg 6.0 ghi ở `main/mixerFf.test.ts`.
  */
-import type { BangEq, DaiKenh } from './mixer';
+import { heSoPan, type BangEq, type DaiKenh } from './mixer';
 
 export const SR_MIXER = 48000;
 const tuDb = (d: number): number => Math.pow(10, d / 20);
@@ -282,7 +282,7 @@ export class DongHo {
   }
 }
 
-/** Cả dải kênh: EQ → máy nén → cổng ồn → de-esser → chặn đỉnh → cần gạt. Xử lý tại chỗ hai kênh L/R cùng độ dài. */
+/** Cả dải kênh: EQ → máy nén → cổng ồn → de-esser → chặn đỉnh → cần gạt → pan (`heSoPan`, chung với bản xuất). Xử lý tại chỗ hai kênh L/R cùng độ dài. */
 export class BoXuLyKenh {
   private eq: Bq[] = [];
   private nen: MayNen | null = null;
@@ -290,6 +290,7 @@ export class BoXuLyKenh {
   private de: DeEss | null = null;
   private chan: ChanDinh | null = null;
   private gat = 1;
+  private gL = 1; private gR = 1;
   constructor(k: DaiKenh | null, sr = SR_MIXER) {
     if (!k) return;
     if (k.eq.bat) this.eq = k.eq.bang.filter((b) => Math.abs(b.g) >= 0.05).map((b) => new Bq(heSoBang(b, sr)));
@@ -298,6 +299,7 @@ export class BoXuLyKenh {
     if (k.deEss.bat && k.deEss.manh > 0) this.de = new DeEss(k.deEss, sr);
     if (k.chan.bat) this.chan = new ChanDinh(k.chan.tran, sr);
     this.gat = k.tat ? 0 : tuDb(k.amLuong);
+    [this.gL, this.gR] = heSoPan(k.pan);
   }
   /** Độ trễ (mẫu) dải thêm vào — chỉ bộ chặn đỉnh nhìn trước. */
   get doTre(): number { return this.chan ? this.chan.doTre : 0; }
@@ -307,6 +309,7 @@ export class BoXuLyKenh {
     this.cong?.chay(L, R);
     if (this.de) { this.de.chay(0, L); this.de.chay(1, R); }
     this.chan?.chay(L, R);
-    if (this.gat !== 1) for (let i = 0; i < L.length; i += 1) { L[i] *= this.gat; R[i] *= this.gat; }
+    const gL = this.gat * this.gL; const gR = this.gat * this.gR;
+    if (gL !== 1 || gR !== 1) for (let i = 0; i < L.length; i += 1) { L[i] *= gL; R[i] *= gR; }
   }
 }

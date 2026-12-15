@@ -108,5 +108,15 @@ describe('J5 mixer — xem trước (mixerDsp) so với ffmpeg', () => {
       expect(Math.abs(do_ - dapTuyenEq(k.eq.bang, f))).toBeLessThan(0.2);
     }
   });
+  it('MIXER-PSM pan (−60, cần gạt −3 dB) + trái hẳn: ffmpeg `pan` khớp từng mẫu cả HAI kênh', () => {
+    for (const k of [dai({ pan: -60, amLuong: -3 }), dai({ pan: -100 }), dai({ pan: 35, nen: { bat: true } })]) {
+      const ff = quaFfmpeg(loi, chuoiKenhFfmpeg(k)!); const ts = quaTs(loi, k);
+      const l = soSanh(ff, ts);
+      const r = soSanh({ L: ff.R }, { L: ts.R });
+      ghi.push(`Pan ${k.pan}: trái sai ${l.sai.toFixed(1)} dB · phải ${Number.isFinite(r.sai) ? r.sai.toFixed(1) : '—'} dB`);
+      expect(l.sai).toBeLessThan(-80);
+      if (k.pan === -100) { let p = 0; for (const v of ff.R) p = Math.max(p, Math.abs(v)); expect(p).toBe(0); } else expect(r.sai).toBeLessThan(-80);
+    }
+  });
   it('ghi số đo', () => { fs.writeFileSync(path.join(os.tmpdir(), 'ctlt-mixer-ff.txt'), ghi.join('\n')); expect(ghi.length).toBeGreaterThan(5); });
 });

@@ -194,3 +194,18 @@ html.ui-04 .ui04-dai .phu { cursor: help; }
 
 /* ── Ray công cụ: mục "sắp có" (Mẫu, AI — chưa làm, chỉ là trang hứa hẹn) ẩn hẳn ở 0.4: không để nút chết. Trợ lý AI ở panel phải. ── */
 html.ui-04 .cong-cu .ray-cc button.sap-co { display: none; }
+
+/* ── MIXER-PSM 16/12: pan · solo · cần gạt master trong dock (dải ~62 px ở cửa sổ 1180 px) ── */
+html.ui-04 .ui04-dai { grid-template-rows: auto auto minmax(40px, 1fr) auto auto auto; }
+html.ui-04 .ui04-pan { display: flex; align-items: center; gap: 3px; width: 100%; min-width: 0; }
+html.ui-04 .ui04-pan output { flex: none; width: 26px; font-size: var(--co-10); color: var(--chu-phu); font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap; }
+html.ui-04 .ui04-pan .ui04-can-gat { position: relative; }
+html.ui-04 .ui04-pan .ui04-can-gat::-webkit-slider-runnable-track { background: linear-gradient(to right, var(--mat-3) 0 calc(50% - 1px), var(--chu-mo) calc(50% - 1px) calc(50% + 1px), var(--mat-3) calc(50% + 1px)); }
+html.ui-04 .ui04-ms { display: flex; gap: 3px; }
+html.ui-04 .ui04-s[aria-pressed='true'] { background: var(--meter-canh); border-color: var(--meter-canh); color: var(--nen); }
+html.ui-04 .ui04-m:focus-visible, html.ui-04 .ui04-can-gat:focus-visible { outline: 2px solid var(--goc); outline-offset: 1px; }
+html.ui-04 .ui04-dai.im-solo h3 { color: var(--chu-mo); }
+html.ui-04 .ui04-dai.im-solo .ui04-ong { opacity: 0.45; }
+html.ui-04 .ui04-dai.master .ui04-lufs { display: flex; flex-direction: column; align-items: center; line-height: 1.15; grid-row: span 2; }
+html.ui-04 .ui04-dai.master .ui04-lufs b { font-weight: 500; color: var(--chu-phu); }
+html.ui-04 .ui04-dai.master .ui04-lufs i { font-style: normal; font-size: var(--co-10); color: var(--chu-mo); }

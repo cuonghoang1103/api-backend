@@ -11,7 +11,7 @@ import { locTuZoom } from './tuZoom';
 import { DINH_DANG_TIENG, type DinhDangTieng } from './xuatTieng';
 import { BLEND_FFMPEG, coXung, giaiChuyen, gopXung, laMauMacDinh, locChuyenDong, locMau, locNhoe, locThemChuyen, locXung, type HieuUngNhip, type MauToanBai, type MocHu } from './hieuUng';
 import { chuoiLamSach, type LamSachThu } from './lamSachThu';
-import { chanFfmpeg, chuoiKenhFfmpeg, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
+import { chanFfmpeg, chuoiKenhFfmpeg, gatMaster, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
 import { gopDoanLook, locLookDoan, type Look } from './look';
 import { locMauLop, type MatNaMau } from './mauLop';
 import { noiLocMau, sangRgb, sangYuv, THE_MAU_709, tuHdr, hdrTuLog, type KieuHdr } from './mau709';
@@ -676,6 +676,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     else vao.push(nhanAm, ...t.amPhu.map((_, j) => `[m${j}]`));
     let ra = nhanAm;
     if (vao.length > 1) { loc.push(`${vao.join('')}amix=inputs=${vao.length}:duration=first:normalize=0:dropout_transition=0[am]`); ra = '[am]'; }
+    // MIXER-PSM — cần gạt master đứng TRƯỚC chuẩn hoá LUFS + chặn đỉnh (xem trước: `ngheNhuXuat › nhip`, cùng vị trí).
+    const gm = gatMaster(mx);
+    if (Math.abs(gm) >= 0.05) { loc.push(`${ra}volume=${Math.round(gm * 100) / 100}dB[amg]`); ra = '[amg]'; }
     if (xl.lufs !== null) { loc.push(`${ra}loudnorm=I=${xl.lufs}:TP=-1.5:LRA=11,aresample=48000[aln]`); ra = '[aln]'; }
     // Chặn đỉnh LUÔN có: amix cộng thẳng (normalize=0) nên giọng + nhạc + SFX, hoặc clip tăng âm lượng > 100 %, vượt 0 dBFS
     // ⇒ AAC cắt cụt đỉnh (rè, vỡ). Dưới ngưỡng thì bộ chặn không đụng tới tiếng; latency=1 để mốc tiếng không dời.

@@ -3014,3 +3014,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `thuMucStudioThu()` trong `src/main/cheDoThu.ts` + `index.ts` đặt `CTLT_STUDIO_DIR = <userData>/ct-studio` khi là app thử và chưa ai đặt biến; test `cheDoThu.test.ts`. Thử thật: app thử báo `/tmp/stu-ud/ct-studio/{vao,ra,ex-hang-ngay}`.
 - **Ảnh hưởng:** chỉ app thử của agent; bản phát hành không đổi (vẫn ~/Movies/CT-Studio).
 - **Bài học:** "chế độ thử" phải cô lập cả ĐƯỜNG DẪN mặc định ngoài userData (Movies, LaunchAgents…), không chỉ cửa sổ — rà mọi `os.homedir()` khi thêm chế độ thử.
+
+### 16/12/2026 — CT Lồng Tiếng (MIXER pan/solo/master, chưa phát hành): hệ số pan "trái hẳn" ra `8.65956e-17*c0` trong chuỗi ffmpeg
+- **Triệu chứng:** test mới `mixerPanSolo.test.ts` đỏ: `heSoPan(100)` trả `[8.65956e-17, 1]` thay vì `[0, 1]` ⇒ bộ lọc bản xuất sẽ là `pan=stereo|c0=8.65956e-17*c0|…` (ký hiệu mũ trong biểu thức pan của ffmpeg — dễ hỏng, và "phải hẳn" không còn im tuyệt đối).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/mixer.ts › heSoPan` làm tròn bằng `toPrecision(6)` (6 chữ số CÓ NGHĨA): √2·cos(π/2) = 8,66e-17 vẫn giữ nguyên 6 chữ số có nghĩa.
+- **Cách sửa:** làm tròn 6 chữ số THẬP PHÂN (`Math.round(x·1e6)/1e6`) ⇒ đúng 0 / 1 ở hai đầu; test so ffmpeg ↔ xem trước từng mẫu cả hai kênh (`mixerFf.test.ts`, sai khác ≤ −146 dB). Commit MIXER pan/solo/master trên nhánh `polish-mixer`.
+- **Ảnh hưởng:** không — bắt được trước khi commit.
+- **Bài học:** số đi vào chuỗi lệnh (ffmpeg, SQL…) phải làm tròn theo chữ số thập phân, không theo chữ số có nghĩa; luôn test hai đầu mút (0 và 1) của hàm lượng giác.

@@ -110,3 +110,24 @@ describe('nhãn preset gọn của mixer dock (UI04-SUA)', () => {
     expect(GHI_CHU_DONG_HO.ngan.length).toBeLessThanOrEqual(60);
   });
 });
+
+describe('MIXER-PSM — nhãn pan', () => {
+  it('giữa / trái / phải, làm tròn', async () => {
+    const { nhanPan, moTaPan } = await import('./dongHoMuc');
+    expect(nhanPan(undefined)).toBe('Giữa');
+    expect(nhanPan(0.3)).toBe('Giữa');
+    expect(nhanPan(-40)).toBe('T40');
+    expect(nhanPan(100)).toBe('P100');
+    expect(moTaPan(-100)).toBe('trái hẳn');
+    expect(moTaPan(25)).toBe('lệch phải 25');
+  });
+});
+
+describe('MIXER-PSM — số dB gọn', () => {
+  it('bỏ ",0", giữ phần lẻ khác 0', async () => {
+    const { soDbGon } = await import('./dongHoMuc');
+    expect(soDbGon(-2)).toBe('−2');
+    expect(soDbGon(-1.5)).toBe('−1,5');
+    expect(soDbGon(0)).toBe('0');
+  });
+});

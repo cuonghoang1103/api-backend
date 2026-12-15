@@ -8,8 +8,15 @@
  *           tách, mic rời đã đồng bộ (tiengThay — cũng là "tiếng chính" của multicam);
  *   nhac  — mọi nhạc nền (amPhu kieu 'nhac'), TRƯỚC khi lùi theo lời (ducking);
  *   sfx   — hiệu ứng âm (amPhu kieu 'sfx') + tiếng của video phủ.
- * Thứ tự trong dải: EQ 4 băng → máy nén → cổng ồn → de-esser → chặn đỉnh → cần gạt. Master: chuẩn hoá về LUFS mục tiêu (khi
- * `amThanh.chuanHoa` bật) → chặn đỉnh.
+ * Thứ tự trong dải: EQ 4 băng → máy nén → cổng ồn → de-esser → chặn đỉnh → cần gạt → pan. Master: cần gạt master → chuẩn hoá
+ * về LUFS mục tiêu (khi `amThanh.chuanHoa` bật) → chặn đỉnh.
+ *
+ * MIXER-PSM 16/12 — pan / solo / cần gạt master (cả ba đều TUỲ CHỌN trong tệp: giá trị mặc định KHÔNG được ghi ra, nên dự án cũ
+ * mở lên y nguyên, chuẩn hoá lại không thêm trường nào):
+ *   • pan  −100 (trái hẳn) … +100 (phải hẳn), kiểu CÂN BẰNG đẳng công suất trên bus stereo (`heSoPan`): không bao giờ tăng mức,
+ *          vặn về một phía thì phía kia nhỏ dần; nguồn mono (hai kênh giống nhau) ⇒ dịch chuyển như pan thường.
+ *   • solo — có ≥ 1 dải solo ⇒ các dải KHÔNG solo im (như tắt tiếng) ở CẢ xem trước lẫn bản xuất (`kenhCua` áp sẵn).
+ *   • master.amLuong (dB) đứng TRƯỚC chuẩn hoá LUFS + chặn đỉnh ⇒ khi chuẩn hoá bật, độ to cuối vẫn do LUFS mục tiêu quyết định.
  *
  * KHÔNG có `amThanh.mixer` (hoặc dải trung tính) ⇒ không thêm bộ lọc nào: bản xuất y như trước J5.
  *
@@ -39,12 +46,18 @@ export interface DaiKenh {
   chan: { bat: boolean; tran: number };
   /** Mã preset vừa áp (chỉ để hiện tên; sửa tay bất kỳ thông số nào thì bỏ). */
   preset?: string;
+  /** Pan −100 (trái) … +100 (phải); thiếu = 0 (giữa). Chỉ ghi khi khác 0. */
+  pan?: number;
+  /** Solo: có dải solo ⇒ dải không solo im. Chỉ ghi khi bật. */
+  solo?: boolean;
 }
 
 export interface Master {
   chan: { bat: boolean; tran: number };
   /** LUFS mục tiêu của cả bản (dùng khi `amThanh.chuanHoa` bật). */
   lufs: number;
+  /** Cần gạt master (dB −60…+12), đứng TRƯỚC chuẩn hoá LUFS + chặn đỉnh; thiếu = 0. Chỉ ghi khi khác 0. */
+  amLuong?: number;
 }
 
 export interface Mixer {
@@ -144,6 +157,8 @@ export function chuanHoaDai(x: unknown, nen: DaiKenh = DAI_MAC_DINH): DaiKenh {
   const eq = khoi(o.eq); const n = khoi(o.nen); const c = khoi(o.cong); const d = khoi(o.deEss); const ch = khoi(o.chan);
   const dsBang = Array.isArray(eq.bang) ? eq.bang : [];
   const preset = o.preset === null ? undefined : typeof o.preset === 'string' && timPreset(o.preset) ? timPreset(o.preset)!.ma : (o.preset === undefined ? nen.preset : undefined);
+  const pan = Math.round(so(o.pan, nen.pan ?? 0, -100, 100, 1));
+  const solo = bool(o.solo, nen.solo ?? false);
   return {
     amLuong: so(o.amLuong, nen.amLuong, -60, 12, 10),
     tat: bool(o.tat, nen.tat),
@@ -153,13 +168,16 @@ export function chuanHoaDai(x: unknown, nen: DaiKenh = DAI_MAC_DINH): DaiKenh {
     deEss: { bat: bool(d.bat, nen.deEss.bat), manh: so(d.manh, nen.deEss.manh, 0, 1) },
     chan: { bat: bool(ch.bat, nen.chan.bat), tran: so(ch.tran, nen.chan.tran, -24, 0, 10) },
     ...(preset ? { preset } : {}),
+    ...(pan ? { pan } : {}),
+    ...(solo ? { solo: true } : {}),
   };
 }
 
 export function chuanHoaMaster(x: unknown, nen: Master = MASTER_MAC_DINH): Master {
   const o = obj(x);
   const ch = khoi(o.chan);
-  return { chan: { bat: bool(ch.bat, nen.chan.bat), tran: so(ch.tran, nen.chan.tran, -12, 0, 10) }, lufs: so(o.lufs, nen.lufs, -30, -8, 10) };
+  const amLuong = so(o.amLuong, nen.amLuong ?? 0, -60, 12, 10);
+  return { chan: { bat: bool(ch.bat, nen.chan.bat), tran: so(ch.tran, nen.chan.tran, -12, 0, 10) }, lufs: so(o.lufs, nen.lufs, -30, -8, 10), ...(Math.abs(amLuong) >= 0.05 ? { amLuong } : {}) };
 }
 
 /** Dữ liệu bất kỳ ⇒ mixer hợp lệ; không phải object ⇒ undefined (dự án không có mixer). */
@@ -172,24 +190,39 @@ export function chuanHoaMixer(x: unknown): Mixer | undefined {
   return { kenh, master: chuanHoaMaster(o.master) };
 }
 
-/** Dải có làm gì không (trung tính ⇒ bản xuất / xem trước không thêm gì). */
+/** Dải có làm gì không (trung tính ⇒ bản xuất / xem trước không thêm gì). Solo KHÔNG tính ở đây (nó tác động lên dải KHÁC — `kenhCua`). */
 export function daiCoTacDung(k: DaiKenh | undefined | null): k is DaiKenh {
   if (!k) return false;
-  return k.tat || Math.abs(k.amLuong) >= 0.05 || (k.eq.bat && k.eq.bang.some((b) => Math.abs(b.g) >= 0.05)) || k.nen.bat || k.cong.bat || (k.deEss.bat && k.deEss.manh > 0) || k.chan.bat;
+  return k.tat || Math.abs(k.amLuong) >= 0.05 || (k.eq.bat && k.eq.bang.some((b) => Math.abs(b.g) >= 0.05)) || k.nen.bat || k.cong.bat || (k.deEss.bat && k.deEss.manh > 0) || k.chan.bat || Math.abs(k.pan ?? 0) >= 0.5;
 }
-export const kenhCua = (m: Mixer | undefined | null, id: KenhId): DaiKenh | null => (m && daiCoTacDung(m.kenh[id]) ? m.kenh[id]! : null);
+/** Có dải nào đang solo không. */
+export const coSolo = (m: Mixer | undefined | null): boolean => !!m && KENH.some((id) => !!m.kenh[id]?.solo);
+/**
+ * Dải HIỆU LỰC của kênh — bản xuất (`lenhXuat`) và xem trước (`mixerDoThi › daiCuaNut`) cùng đọc hàm này, nên solo áp giống
+ * nhau ở hai phía: có dải solo mà kênh này không solo ⇒ dải của nó với `tat = true` (im). Trung tính ⇒ null.
+ */
+export function kenhCua(m: Mixer | undefined | null, id: KenhId): DaiKenh | null {
+  if (!m) return null;
+  const k = m.kenh[id];
+  if (coSolo(m) && !k?.solo) return { ...(k ?? DAI_MAC_DINH), tat: true };
+  return daiCoTacDung(k) ? k : null;
+}
 export const masterCua = (m: Mixer | undefined | null): Master => m?.master ?? MASTER_MAC_DINH;
+/** Cần gạt master (dB) — 0 khi không có mixer / không đặt. */
+export const gatMaster = (m: Mixer | undefined | null): number => m?.master.amLuong ?? 0;
 /** Mixer có đổi gì so với đường cũ không. */
 export const mixerCoTacDung = (m: Mixer | undefined | null): m is Mixer =>
-  !!m && (KENH.some((id) => daiCoTacDung(m.kenh[id])) || JSON.stringify(m.master) !== JSON.stringify(MASTER_MAC_DINH));
+  !!m && (KENH.some((id) => kenhCua(m, id) !== null) || JSON.stringify(m.master) !== JSON.stringify(MASTER_MAC_DINH));
 
-/** Áp preset lên một kênh (thay cả dải, giữ `tat`). `null` ⇒ dải về mặc định. */
+/** Áp preset lên một kênh (thay cả dải, giữ `tat` / `pan` / `solo`). `null` ⇒ dải về mặc định. */
 export function apPreset(m: Mixer | undefined, kenh: KenhId, preset: string | null): { mixer: Mixer; loi?: string } {
   const goc: Mixer = m ? { kenh: { ...m.kenh }, master: m.master } : { kenh: {}, master: MASTER_MAC_DINH };
   if (preset === null) { delete goc.kenh[kenh]; return { mixer: goc }; }
   const p = timPreset(preset);
   if (!p) return { mixer: goc, loi: `Không có preset "${preset}". Có: ${PRESET_KENH.map((x) => `${x.ma} (${x.ten})`).join(', ')}.` };
-  goc.kenh[kenh] = { ...saoDai(p.dai), tat: goc.kenh[kenh]?.tat ?? false, preset: p.ma };
+  const cu = goc.kenh[kenh];
+  // Preset thay phần XỬ LÝ; vị trí trong bản trộn (tắt tiếng / pan / solo) giữ nguyên.
+  goc.kenh[kenh] = { ...saoDai(p.dai), tat: cu?.tat ?? false, preset: p.ma, ...(cu?.pan ? { pan: cu.pan } : {}), ...(cu?.solo ? { solo: true } : {}) };
   return { mixer: goc };
 }
 
@@ -198,7 +231,7 @@ export function suaKenh(m: Mixer | undefined, kenh: KenhId | 'master', thayDoi: 
   const goc: Mixer = m ? { kenh: { ...m.kenh }, master: m.master } : { kenh: {}, master: MASTER_MAC_DINH };
   if (kenh === 'master') return { ...goc, master: chuanHoaMaster(thayDoi, goc.master) };
   const td = obj(thayDoi);
-  const chiCanGat = Object.keys(td).every((x) => x === 'amLuong' || x === 'tat');
+  const chiCanGat = Object.keys(td).every((x) => x === 'amLuong' || x === 'tat' || x === 'pan' || x === 'solo');
   goc.kenh[kenh] = chuanHoaDai({ ...td, ...(chiCanGat ? {} : { preset: null }) }, goc.kenh[kenh] ?? DAI_MAC_DINH);
   return goc;
 }
@@ -212,6 +245,26 @@ const LOC_BANG: Record<KieuBang, string> = { thap: 'lowshelf', dinh: 'equalizer'
 /** Chặn đỉnh `alimiter` trần `tran` dBFS (nhìn trước 5 ms, có bù trễ, không tự nâng mức). */
 export const chanFfmpeg = (tran: number): string => `alimiter=limit=${lin(Math.max(-24, Math.min(0, tran)))}:attack=5:release=50:level=false:latency=true`;
 
+/**
+ * Hệ số pan [trái, phải] cho pan −100…+100 — kiểu cân bằng đẳng công suất: x = (pan/100 + 1)/2, trái = min(1, √2·cos(x·π/2)),
+ * phải = min(1, √2·sin(x·π/2)). Giữa = [1, 1] (không đổi gì), trái hẳn = [1, 0], phải hẳn = [0, 1], −50 ⇒ phải ≈ 0,541 (−5,3 dB).
+ * Bản xuất (`pan=stereo|c0=gL*c0|c1=gR*c1`) và xem trước (`mixerDsp › BoXuLyKenh`) dùng CHUNG hàm này.
+ */
+export function heSoPan(pan: number | undefined): [number, number] {
+  const p = Math.max(-100, Math.min(100, Math.round(pan ?? 0)));
+  if (!p) return [1, 1];
+  const x = ((p / 100 + 1) / 2) * (Math.PI / 2);
+  // làm tròn 6 chữ số THẬP PHÂN (không phải 6 chữ số có nghĩa): cos(π/2) = 6e-17 thành "8.65956e-17*c0" trong chuỗi ffmpeg.
+  const g = (v: number) => Math.max(0, Math.min(1, Math.round(Math.SQRT2 * v * 1e6) / 1e6));
+  return [g(Math.cos(x)), g(Math.sin(x))];
+}
+/** Bộ lọc pan của ffmpeg (null khi ở giữa). Ép stereo trước: bus nào lỡ là mono cũng có đủ c0/c1. */
+export function panFfmpeg(pan: number | undefined): string | null {
+  const [l, r] = heSoPan(pan);
+  if (l === 1 && r === 1) return null;
+  return `aformat=channel_layouts=stereo,pan=stereo|c0=${l}*c0|c1=${r}*c1`;
+}
+
 /** CHUỖI LỌC của một dải kênh (tuyến tính, một vào một ra). Dải trung tính ⇒ null. */
 export function chuoiKenhFfmpeg(k: DaiKenh | undefined | null): string | null {
   if (!daiCoTacDung(k)) return null;
@@ -223,6 +276,8 @@ export function chuoiKenhFfmpeg(k: DaiKenh | undefined | null): string | null {
   if (k.deEss.bat && k.deEss.manh > 0) f.push(`deesser=i=${g2(k.deEss.manh)}:m=0.5:f=0.5:s=o`);
   if (k.chan.bat) f.push(chanFfmpeg(k.chan.tran));
   if (Math.abs(k.amLuong) >= 0.05) f.push(`volume=${g2(k.amLuong)}dB`);
+  const pan = panFfmpeg(k.pan);
+  if (pan) f.push(pan);
   return f.length ? f.join(',') : null;
 }
 

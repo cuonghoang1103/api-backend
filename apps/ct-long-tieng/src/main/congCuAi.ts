@@ -16,6 +16,7 @@ import path from 'node:path';
 import type { GoiAi, TrangThaiCongCu, ViecAi } from '../shared/congCu';
 import { GOI_AI } from '../shared/congCu';
 import { chayFfmpeg, khoaTepCua } from './doVideo';
+import { pythonDocLap } from './moHinh';
 import { thuMucTuLieu } from './tuLieu';
 
 export const thuMucPy = () => path.join(app.getPath('userData'), 'python-ai');
@@ -35,21 +36,36 @@ function chay(f: string, args: string[], hetGio = 20_000): Promise<{ ma: number;
   });
 }
 
-/** Tìm Python 3.10–3.13 trên máy (ưu tiên bản mới nhất có wheel torch/mlx). */
-function timPython(): Promise<{ p: string | null; loi: string | null }> {
-  return (pythonHeThong ??= (async () => {
+/**
+ * Tìm Python 3.10–3.13 trên máy (ưu tiên bản mới nhất có wheel torch/mlx); không có thì Python độc lập do trình quản lý
+ * model tải (`models/python-3.13`, python-build-standalone). Không thấy ⇒ không nhớ kết quả (tải xong là nhận ngay).
+ */
+export function timPython(): Promise<{ p: string | null; loi: string | null }> {
+  const lan = (pythonHeThong ??= (async () => {
     const ung = ['3.13', '3.12', '3.11', '3.10'].flatMap((v) => [
       `/opt/homebrew/bin/python${v}`, `/usr/local/bin/python${v}`, `/Library/Frameworks/Python.framework/Versions/${v}/bin/python${v}`,
     ]);
     ung.push('/usr/bin/python3', '/opt/homebrew/bin/python3', '/usr/local/bin/python3');
+    // Thử: CTLT_PY_BO_HE_THONG=1 (chỉ --mock) giả máy không có Python ⇒ đi đường Python độc lập.
+    if (process.argv.includes('--mock') && process.env.CTLT_PY_BO_HE_THONG === '1') ung.length = 0;
+    ung.push(pythonDocLap());
     for (const p of ung) {
       if (!fs.existsSync(p)) continue;
       const r = await chay(p, ['-c', 'import sys,venv;print("%d.%d"%sys.version_info[:2])']);
       const m = /^3\.(\d+)/.exec(r.ra.trim());
       if (r.ma === 0 && m && Number(m[1]) >= 10 && Number(m[1]) <= 13) return { p, loi: null };
     }
-    return { p: null, loi: 'Chưa có Python 3.10–3.13 trên máy. Cài bằng Homebrew: brew install python@3.13 (bản 3.14 chưa có thư viện AI).' };
+    return { p: null, loi: 'Máy chưa có Python 3.10–3.13 (công cụ AI chạy bằng Python). Bấm tải "Python 3.13 độc lập" (23 MB) ở Cài đặt › Model AI — hoặc tự cài: brew install python@3.13.' };
   })());
+  void lan.then((r) => { if (!r.p && pythonHeThong === lan) pythonHeThong = null; });
+  return lan;
+}
+
+/** Trạng thái cài gói (đồng bộ) — cho trình quản lý model. */
+export function trangThaiGoiCua(g: GoiAi): 'chua' | 'dang-cai' | 'xong' | 'loi' {
+  if (trangThaiGoi.get(g) === 'dang-cai') return 'dang-cai';
+  if (fs.existsSync(path.join(thuMucPy(), `.xong-${g}`)) && fs.existsSync(pyVenv())) return 'xong';
+  return trangThaiGoi.get(g) === 'loi' ? 'loi' : 'chua';
 }
 
 export async function daCai(goi: GoiAi): Promise<boolean> {

@@ -19,6 +19,7 @@ import type { HienThi, LoaiChip } from './trangThai';
 import type { NguoiDungThuVien } from './thuVienLoc';
 
 import type { GoiAi, TrangThaiCongCu } from './congCu';
+import type { TrangThaiMoHinh } from './moHinh';
 import type { TrangThaiKho } from './kho';
 import type { BrandKit } from './brand';
 import type { CongThucCuaToi } from './congThuc';
@@ -108,6 +109,11 @@ export const KENH = {
   congCu: 'ctlt:cong-cu',
   congCuCai: 'ctlt:cong-cu-cai',
   congCuDoi: 'ctlt:cong-cu-doi',
+  moHinh: 'ctlt:mo-hinh',
+  moHinhTai: 'ctlt:mo-hinh-tai',
+  moHinhHuy: 'ctlt:mo-hinh-huy',
+  moHinhXoa: 'ctlt:mo-hinh-xoa',
+  moHinhDoi: 'ctlt:mo-hinh-doi',
   tachNhac: 'ctlt:tach-nhac',
   khoangLang: 'ctlt:khoang-lang',
   tuDem: 'ctlt:tu-dem',
@@ -444,6 +450,13 @@ export interface CtltApi {
   congCu(): Promise<TrangThaiCongCu>;
   congCuCai(goi: GoiAi): Promise<KetQuaThaoTac>;
   onCongCuDoi(cb: (t: TrangThaiCongCu) => void): () => void;
+  /** Trình quản lý model AI (shared/moHinh.ts): trạng thái từng model, dung lượng, Python. `doVenv` = đo lại thư viện Python. */
+  moHinh(doVenv?: boolean): Promise<TrangThaiMoHinh>;
+  /** Tải model (người dùng ĐÃ đồng ý) — chờ tới khi xong / lỗi / huỷ. Có phần dở ⇒ tải tiếp. */
+  moHinhTai(id: string): Promise<{ ok: boolean; loi?: string; huy?: boolean }>;
+  moHinhHuy(id: string): Promise<{ ok: boolean }>;
+  moHinhXoa(id: string): Promise<{ ok: boolean; loi?: string }>;
+  onMoHinhDoi(cb: (t: TrangThaiMoHinh) => void): () => void;
   /** Tách giọng/nhạc tiếng của bản video `ban` của mục (chạy nền; xong thì `tuLieu` có `tach`). */
   tachNhac(mucId: string, ban: 'vi' | 'viGoc'): Promise<KetQuaThaoTac>;
   /** Dò khoảng lặng của các nguồn clip ('' = video chính của `mucId`, bản `ban`) — giây nguồn. */

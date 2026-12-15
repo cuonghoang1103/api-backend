@@ -94,6 +94,15 @@ const api: CtltApi = {
     ipcRenderer.on(KENH.congCuDoi, f);
     return () => { ipcRenderer.removeListener(KENH.congCuDoi, f); };
   },
+  moHinh: (doVenv) => goi(KENH.moHinh, !!doVenv),
+  moHinhTai: (id) => goi(KENH.moHinhTai, id),
+  moHinhHuy: (id) => goi(KENH.moHinhHuy, id),
+  moHinhXoa: (id) => goi(KENH.moHinhXoa, id),
+  onMoHinhDoi: (cb) => {
+    const f = (_: unknown, t: Parameters<typeof cb>[0]) => cb(t);
+    ipcRenderer.on(KENH.moHinhDoi, f);
+    return () => { ipcRenderer.removeListener(KENH.moHinhDoi, f); };
+  },
   tachNhac: (id, ban) => goi(KENH.tachNhac, id, ban),
   khoangLang: (id, ban, ds, ng, tt) => goi(KENH.khoangLang, id, ban, ds, ng, tt),
   tuDem: (id, ban, ds) => goi(KENH.tuDem, id, ban, ds),

@@ -40,7 +40,8 @@ import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { aiHocAnh, asrChamPhatAm, docHocAnh, ghiHocAnh, ghiTepHocAnh } from './hocTiengAnh';
-import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
+import { caiGoi, ngheDoiCongCu, tachNhac, thuMucPy, timPython, trangThaiCongCu, trangThaiGoiCua } from './congCuAi';
+import { huyTaiMoHinh, ngheDoiMoHinh, nhanChoCu, noiPython, taiMoHinhIpc, trangThaiMoHinh, xoaMoHinh } from './moHinh';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
 import { ghiGoiDangBai, khungThumbnail, soatBanXuat, THU_MUC_GOI } from './soatBanXuat';
@@ -434,6 +435,21 @@ function dangKyIpc(): void {
   });
   xuLy(KENH.congCu, () => trangThaiCongCu());
   xuLy(KENH.congCuCai, (g: unknown) => caiGoi(g as 'tach-nhac'));
+  // Trình quản lý model AI (moHinh.ts) — tải chỉ khi renderer gọi moHinhTai (người dùng đã bấm đồng ý).
+  noiPython({ python: timPython, goi: trangThaiGoiCua, venv: thuMucPy });
+  let henDoiMoHinh: NodeJS.Timeout | null = null;
+  ngheDoiMoHinh(() => {
+    if (henDoiMoHinh) return;
+    henDoiMoHinh = setTimeout(() => { henDoiMoHinh = null; void trangThaiMoHinh().then((t) => cuaSo?.webContents.send(KENH.moHinhDoi, t)); }, 250);
+  });
+  xuLy(KENH.moHinh, (doVenv: unknown) => trangThaiMoHinh(doVenv === true));
+  xuLy(KENH.moHinhTai, (id: unknown) => taiMoHinhIpc(id));
+  xuLy(KENH.moHinhHuy, (id: unknown) => huyTaiMoHinh(id));
+  xuLy(KENH.moHinhXoa, async (id: unknown) => {
+    const cfg = await fsp.readFile(path.join(thuMucPy(), 'pyvenv.cfg'), 'utf8').catch(() => '');
+    return xoaMoHinh(id, /^home\s*=\s*(.+)$/m.exec(cfg)?.[1]?.trim() ?? null);
+  });
+  void nhanChoCu(thuMucPy()).catch(() => undefined);
   xuLy(KENH.khoangLang, async (id: unknown, ban: unknown, ds: unknown, ng: unknown, tt: unknown) => {
     const m = kiemMucId(id);
     if (!m || !Array.isArray(ds)) return { ok: false, loi: 'Tham số không hợp lệ.' };

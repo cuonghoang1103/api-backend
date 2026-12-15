@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { layFfmpeg } from './doVideo';
+import { theoMuc } from './huyTheoMuc';
 
 const TEN = 'ctlt-tach-nguoi';
 let tim: Promise<{ p: string | null; loi: string | null }> | null = null;
@@ -133,11 +134,11 @@ export async function theoDoiVung(
   const s = 512 / Math.max(rN, cN);
   const w = Math.max(16, Math.round((rN * s) / 2) * 2);
   const h = Math.max(16, Math.round((cN * s) / 2) * 2);
-  const giaiMa = spawn(ff, ['-hide_banner', '-nostdin', '-v', 'error', '-ss', String(Math.max(0, a)), '-t', String(dai), '-i', tep, '-vf', `fps=${fps},scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], { stdio: ['ignore', 'pipe', 'ignore'] });
+  const giaiMa = theoMuc(spawn(ff, ['-hide_banner', '-nostdin', '-v', 'error', '-ss', String(Math.max(0, a)), '-t', String(dai), '-i', tep, '-vf', `fps=${fps},scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], { stdio: ['ignore', 'pipe', 'ignore'] }));
   const thamSo = cheDo === 'mat' ? ['--mat', String(w), String(h)]
     : cheDo === 'mat-ky' ? ['--mat-ky', String(w), String(h), ...(vung ? [(vung[0] + vung[2] / 2).toFixed(4), (vung[1] + vung[3] / 2).toFixed(4)] : [])]
       : ['--bam', String(w), String(h), ...(vung ?? [0.4, 0.4, 0.2, 0.2]).map((x) => x.toFixed(4))];
-  const v = spawn(tg.p, thamSo, { stdio: ['pipe', 'pipe', 'ignore'] });
+  const v = theoMuc(spawn(tg.p, thamSo, { stdio: ['pipe', 'pipe', 'ignore'] }));
   giaiMa.stdout.pipe(v.stdin);
   v.stdin.on('error', () => undefined);
   let ra = '';

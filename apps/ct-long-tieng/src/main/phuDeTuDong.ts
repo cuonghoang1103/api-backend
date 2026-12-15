@@ -13,6 +13,7 @@ import { clipTimestamps, locCauBia, vungAm, type DoanWhisper } from '../shared/l
 import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
 import { canMoHinh, LoiThieuMoHinh } from './moHinh';
 import { chayFfmpeg, doTep, layFfmpeg } from './doVideo';
+import { kiemHuy, theoMuc } from './huyTheoMuc';
 
 /** Khoảng lặng của tệp `p` (giây nguồn). `nguong` dB (mặc định −35), `toiThieu` giây (mặc định 0,6). */
 export async function khoangLangCua(p: string, nguong = -35, toiThieu = 0.6): Promise<Array<{ a: number; b: number }>> {
@@ -95,7 +96,7 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       const raw = path.join(tam, 'am.f32');
       const ff = await layFfmpeg();
       if (!ff) throw new Error('Không tìm thấy ffmpeg.');
-      const r0 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-i', tepVideo, '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', raw], 600_000);
+      const r0 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-i', tepVideo, '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', raw], 600_000, true);
       if (r0.ma !== 0 || !fs.existsSync(raw)) throw new Error('Video không có tiếng để nghe.');
       const kb = path.join(tam, 'phu_de.py');
       await fsp.writeFile(kb, KICH_BAN);
@@ -104,10 +105,10 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       if (!vung.length) throw new Error('Không nghe thấy lời nói nào trong video (toàn im lặng).');
       const ketQua = await new Promise<{ language: string | null; segments: DoanWhisper[] }>((resolve, reject) => {
         // Model là thư mục cục bộ (config.json + weights.safetensors) ⇒ mlx_whisper nạp thẳng, không gọi HuggingFace.
-        const proc = spawn(pyVenv(), [kb, raw, thuMucMoHinh, ngonNgu, clipTimestamps(vung)], {
+        const proc = theoMuc(spawn(pyVenv(), [kb, raw, thuMucMoHinh, ngonNgu, clipTimestamps(vung)], {
           windowsHide: true,
           env: { ...process.env, HF_HOME: path.join(thuMucPy(), 'hf'), HF_HUB_OFFLINE: '1', HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
-        });
+        }));
         let ra = '';
         let duoi = '';
         proc.stdout.on('data', (b: Buffer) => { ra += b.toString(); });
@@ -135,6 +136,7 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       const ma = (ketQua.language ?? (ngonNgu === 'auto' ? 'vi' : ngonNgu)).toLowerCase();
       const goc = tepVideo.replace(/\.[^./\\]+$/, '');
       const dich = `${goc}.${ma === 'vi' ? 'vi' : ma}.srt`;
+      kiemHuy();
       if (fs.existsSync(dich)) await fsp.copyFile(dich, `${dich}.bak`);
       await fsp.writeFile(dich, vietSrt(cau));
       // Mốc từng từ (cắt từ đệm, phụ đề từng từ) — cạnh phụ đề, cùng mã ngôn ngữ.

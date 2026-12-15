@@ -55,6 +55,7 @@ import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
 import { datApiCuongMini, hoiCuongMini, huyCuongMini, trangThaiCuongMini } from './troLyCuongMini';
 import { datMcpNgoai, datTrinhDungMo, donMcpNgoai, khoiTaoMcpNgoai, trangThaiMcpNgoai, xuLyCongCuApp } from './mcpNgoai';
 import { kiemGhiDuAn, loiMucNen, viecNenCua } from './khoaMuc';
+import { chayTheoMuc } from './huyTheoMuc';
 import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
 import { khoiTaoNhacChu } from './nhacChu';
@@ -253,7 +254,11 @@ function tuApp(e: IpcMainInvokeEvent): boolean {
 function xuLy<A extends unknown[], R>(kenh: string, fn: (...a: A) => Promise<R> | R): void {
   ipcMain.handle(kenh, async (e, ...a: unknown[]) => {
     if (!tuApp(e)) throw new Error('IPC bị từ chối');
-    return fn(...(a as A));
+    // Lời gọi từ trình dựng của cửa sổ chính chạy trong ngữ cảnh mục ⇒ đổi dự án thì việc nặng của mục cũ bị huỷ (CHEO).
+    const m = e.sender === cuaSo?.webContents ? /#\/dung\/([^?#]+)/.exec(e.sender.getURL()) : null;
+    let muc: string | null = null;
+    try { muc = m ? kiemMucId(decodeURIComponent(m[1])) : null; } catch { muc = null; }
+    return muc ? chayTheoMuc(muc, () => fn(...(a as A))) : fn(...(a as A));
   });
 }
 

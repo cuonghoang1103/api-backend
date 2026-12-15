@@ -18,6 +18,7 @@ import path from 'node:path';
 import { laTenTaiNguyen, THU_MUC_TAI_NGUYEN } from '../shared/duAn';
 import { daCai, datViec, hangNangChay, pyVenv } from './congCuAi';
 import { chayFfmpeg } from './doVideo';
+import { kiemHuy, theoMuc } from './huyTheoMuc';
 import { canMoHinh, LoiThieuMoHinh, tepMoHinh } from './moHinh';
 import { matNguoiAnh } from './tachNguoi';
 import { duongDanMuc } from './thuVien';
@@ -50,7 +51,7 @@ print('XONG', flush=True)
 
 function chayPy(args: string[], bao: (dong: string) => void): Promise<void> {
   return new Promise((resolve, reject) => {
-    const p = spawn(pyVenv(), ['-c', KICH_BAN, ...args], { windowsHide: true });
+    const p = theoMuc(spawn(pyVenv(), ['-c', KICH_BAN, ...args], { windowsHide: true }));
     let duoi = '';
     p.stdout.on('data', (b: Buffer) => { for (const d of b.toString().split(/\r?\n/)) if (d.trim()) bao(d.trim()); });
     p.stderr.on('data', (b: Buffer) => { duoi = (duoi + b.toString()).slice(-2000); });
@@ -147,6 +148,7 @@ export async function taoDoSau(goc: string, mucId: string, tep: unknown, cach: u
     await hangNangChay(() => chayPy([src, tam, tepMoHinh(ID_MO_HINH)], (dong) => {
       if (dong === 'CHAY') datViec({ ...v, phanTram: 40, chiTiet: 'Đang ước lượng xa – gần…' });
     }));
+    kiemHuy();
     await fsp.rename(tam, out);
     datViec({ ...v, phanTram: 100, giai: 'xong', chiTiet: 'Đã có bản đồ chiều sâu.' });
     return { ok: true, tep: ten, cach: 'ai' };

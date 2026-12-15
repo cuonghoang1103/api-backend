@@ -5,6 +5,7 @@
  */
 import { app } from 'electron';
 import { execFile } from 'node:child_process';
+import { theoMuc } from './huyTheoMuc';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -31,13 +32,15 @@ async function trongHang<T>(fn: () => Promise<T>): Promise<T> {
 
 export const khoaTepCua = khoaTepXuat;
 
-export function chayFfmpeg(args: string[], hetGio = 60_000): Promise<{ ma: number; loi: string }> {
+/** `huyDuoc` = việc nặng của trình dựng: người dùng đổi dự án ⇒ giết ffmpeg (huyTheoMuc). Xuất video KHÔNG bật. */
+export function chayFfmpeg(args: string[], hetGio = 60_000, huyDuoc = false): Promise<{ ma: number; loi: string }> {
   return layFfmpeg().then((ff) => new Promise((resolve) => {
     if (!ff) { resolve({ ma: -1, loi: 'Không tìm thấy ffmpeg' }); return; }
-    execFile(ff, args, { timeout: hetGio, windowsHide: true, maxBuffer: 8 * 1024 * 1024 }, (err, _out, stderr) => {
+    const p = execFile(ff, args, { timeout: hetGio, windowsHide: true, maxBuffer: 8 * 1024 * 1024 }, (err, _out, stderr) => {
       const code = (err as { code?: unknown } | null)?.code;
       resolve({ ma: err ? (typeof code === 'number' ? code : 1) : 0, loi: String(stderr) });
     });
+    if (huyDuoc) theoMuc(p);
   }));
 }
 

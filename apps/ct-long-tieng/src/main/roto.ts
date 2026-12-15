@@ -25,6 +25,7 @@ import { daiDung } from '../shared/toc';
 import type { ViecAi } from '../shared/congCu';
 import { daCai, datViec, hangNangChay, pyVenv } from './congCuAi';
 import { chayFfmpeg, doTep } from './doVideo';
+import { kiemHuy, theoMuc } from './huyTheoMuc';
 import { canMoHinh, LoiThieuMoHinh, tepMoHinh } from './moHinh';
 import { theoDoiVung } from './tachNguoi';
 import { duongDanMuc, tepVideoCua } from './thuVien';
@@ -152,7 +153,7 @@ export async function rotoChay(goc: string, mucId: string, v: unknown, thamSo: u
       datViec({ ...viec, giai: 'chay', phanTram: 20, chiTiet: 'Trích khung hình…' });
       const khung = path.join(tam, 'khung');
       await fsp.mkdir(khung);
-      const r0 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(a), '-t', String(b - a), '-i', k.tep, '-vf', `fps=${fps},scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'`, '-q:v', '3', '-start_number', '0', path.join(khung, '%05d.jpg')], 600_000);
+      const r0 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(a), '-t', String(b - a), '-i', k.tep, '-vf', `fps=${fps},scale='if(gt(iw,ih),-2,720)':'if(gt(iw,ih),720,-2)'`, '-q:v', '3', '-start_number', '0', path.join(khung, '%05d.jpg')], 600_000, true);
       const soKhung = r0.ma === 0 ? (await fsp.readdir(khung)).filter((x) => x.endsWith('.jpg')).length : 0;
       if (!soKhung) throw new Error(`Không trích được khung hình: ${r0.loi.trim().split('\n').slice(-1)[0] ?? ''}`);
       const i0 = Math.max(0, Math.min(soKhung - 1, Math.round((k.tn - a) * fps)));
@@ -160,7 +161,7 @@ export async function rotoChay(goc: string, mucId: string, v: unknown, thamSo: u
       const kq = await new Promise<Record<string, unknown>>((resolve, reject) => {
         const kb = path.join(tam, 'roto_sam2.py');
         fs.writeFileSync(kb, KICH_BAN);
-        const proc = spawn(pyVenv(), [kb, JSON.stringify({ cfg: MO_HINH_SAM[mh].cfg, ckpt, khung, ra: raTam, diem, i0, canhNgan: 540, ...(process.env.CTLT_ROTO_THIET_BI ? { thietBi: process.env.CTLT_ROTO_THIET_BI } : {}) })], { windowsHide: true, env: { ...process.env, PYTORCH_ENABLE_MPS_FALLBACK: '1' } });
+        const proc = theoMuc(spawn(pyVenv(), [kb, JSON.stringify({ cfg: MO_HINH_SAM[mh].cfg, ckpt, khung, ra: raTam, diem, i0, canhNgan: 540, ...(process.env.CTLT_ROTO_THIET_BI ? { thietBi: process.env.CTLT_ROTO_THIET_BI } : {}) })], { windowsHide: true, env: { ...process.env, PYTORCH_ENABLE_MPS_FALLBACK: '1' } }));
         let duoi = '';
         let xong: Record<string, unknown> | null = null;
         let du = '';
@@ -182,6 +183,7 @@ export async function rotoChay(goc: string, mucId: string, v: unknown, thamSo: u
       const co = (await fsp.readdir(raTam)).filter((x) => x.endsWith('.png')).length;
       if (co !== soKhung) throw new Error(`SAM 2 chỉ ra ${co}/${soKhung} khung mặt nạ.`);
       const meta: RotoMeta = { id, a: Math.round(a * 1000) / 1000, fps, n: soKhung, rN: k.rN, cN: k.cN };
+      kiemHuy();
       await fsp.mkdir(path.dirname(ra), { recursive: true });
       await fsp.rename(raTam, ra).catch(async () => { await fsp.cp(raTam, ra, { recursive: true }); });
       const doDuoc = {

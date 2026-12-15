@@ -18,6 +18,7 @@ import { kiemMucId, type MucThuVien } from '../shared/ipc';
 import { xuLyCongCuNhacChu } from './nhacChu';
 import { xuLyCongCuCongThuc } from './congThuc';
 import { xuLyCongCuDangBaiApp } from './dangBai';
+import { doiMucCuaSoChinh } from './huyTheoMuc';
 
 export interface TrangThaiMcpNgoai {
   bat: boolean;
@@ -61,6 +62,7 @@ export const layTrinhDungMo = (): string | null => trinhDungMo;
 
 export function datTrinhDungMo(mucId: string | null): void {
   trinhDungMo = mucId;
+  doiMucCuaSoChinh(mucId); // rời mục ⇒ huỷ việc nặng ở main của mục cũ (CHEO)
   const ds = doiMo;
   doiMo = [];
   for (const f of ds) f(mucId);

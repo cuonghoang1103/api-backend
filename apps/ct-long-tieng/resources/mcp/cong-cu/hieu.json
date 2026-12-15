@@ -1,0 +1,21 @@
+[
+  {
+    "name": "hieu_video",
+    "description": "HIỂU VIDEO trước khi sửa (rẻ token): chỉ mục lập TRÊN MÁY lúc nhập (ffmpeg + Apple Vision + Whisper nếu đã cài), có bộ đệm. Trả câu tóm tắt, mốc là GIÂY NGUỒN. mucDo: tom-tat (mặc định — tổng quan + ≤ 12 cảnh + highlight dự đoán) | canh (từng cảnh: số người, cận/trung/toàn, chữ trên màn hình OCR, nhãn Vision, chuyển động) | loi (từng câu + tốc độ nói, dB, cao độ, từ nhấn giọng; ngập ngừng: từ đệm / lặp / ngừng) | am-thanh (vùng giọng / nhạc, lặng, đỉnh âm lượng, BPM, sàn ồn) | day-du. tu / den (giây hoặc \"0:45\") lọc khoảng. anh: true = kèm contact sheet (lưới khung có timecode, ~2k token) thay vì gọi xem_khung nhiều lần. nguon = mã mục của nguồn phụ (bỏ trống = video chính). Chưa có chỉ mục ⇒ tự lập (cho: false = không đợi). Highlight là HEURISTIC (âm lượng, giọng lên cao, từ khoá, cười, đổi cảnh dày) — không phải dự đoán lượt xem. Chưa có tách người nói.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mucDo": { "type": "string", "enum": ["tom-tat", "canh", "loi", "am-thanh", "day-du"] },
+        "tu": { "type": ["number", "string"] },
+        "den": { "type": ["number", "string"] },
+        "anh": { "type": "boolean" },
+        "nguon": { "type": "string" },
+        "cho": { "type": "boolean" },
+        "lamLai": { "type": "boolean" },
+        "chepLoi": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 1200000
+  }
+]

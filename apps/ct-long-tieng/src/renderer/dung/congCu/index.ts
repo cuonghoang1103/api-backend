@@ -34,6 +34,7 @@ import { CONG_CU_CREATOR } from './creator';
 import { CONG_CU_HINH_AI } from './hinhAi';
 import { CONG_CU_MO_HINH } from './moHinh';
 import { CONG_CU_VIRAL } from './viral';
+import { CONG_CU_HIEU } from './hieu';
 
 export type XuLyCongCu = (o: Record<string, unknown>, n: NguCanhTroLy) => Promise<{ ketQua?: unknown; loi?: string }>;
 
@@ -67,4 +68,5 @@ export const CONG_CU_THEM: Record<string, XuLyCongCu> = {
   ...CONG_CU_HINH_AI,
   ...CONG_CU_MO_HINH,
   ...CONG_CU_VIRAL,
+  ...CONG_CU_HIEU,
 };

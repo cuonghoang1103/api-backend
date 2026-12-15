@@ -12,7 +12,7 @@ export const GOI_AI: Record<GoiAi, { ten: string; moTa: string; pip: string[]; d
 
 export interface ViecAi {
   id: string;
-  loai: 'cai' | 'tach' | 'phu-de' | 'do-sau' | 'roto' | 'sieu-net';
+  loai: 'cai' | 'tach' | 'phu-de' | 'do-sau' | 'roto' | 'sieu-net' | 'hieu';
   ten: string;
   phanTram: number;
   /** `dung` = dừng vì người dùng chuyển dự án (main/huyTheoMuc) — câu báo trong `chiTiet`, hiện trung tính, không phải lỗi. */

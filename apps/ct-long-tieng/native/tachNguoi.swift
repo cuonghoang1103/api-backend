@@ -14,8 +14,15 @@
 //                                                      lớn nhất) rồi theo đúng mặt đó: mỗi khung "x y w h nghiêng quay c d"
 //                                                      (nghiêng = góc đường nối hai mắt, thuận kim đồng hồ dương; quay = yaw;
 //                                                      radian; d = khoảng cách hai mắt / rộng; "-" khi không thấy mặt)
+//   ctlt-tach-nguoi --hieu <rộng> <cao> [ocr 1|0]          L1 hiểu video: mỗi khung MỘT dòng JSON {m: mặt [[x y w h]],
+//                                                      n: người, c: nhãn phân loại [[tên, độ tin]], o: chữ OCR [[chữ, tin,
+//                                                      [x y w h]]], s: vùng nổi bật [x y w h] | null, d: động vật số lượng}
+//   ctlt-tach-nguoi --luoi <rộng> <cao> <cột> <ra.jpg> <nhãn…>   L1 contact sheet: đọc N khung BGRA (N = số nhãn), xếp lưới,
+//                                                      in nhãn (timecode) góc trên-trái từng ô, ghi JPEG
 let cheDoTheo: String? = CommandLine.arguments.count > 1 && CommandLine.arguments[1].hasPrefix("--") ? CommandLine.arguments[1] : nil
 import CoreImage
+import CoreText
+import ImageIO
 import CoreVideo
 import Foundation
 import Vision
@@ -45,6 +52,105 @@ func taoPb(_ buf: inout [UInt8]) -> CVPixelBuffer? {
 func dong(_ r: CGRect, _ c: Float? = nil) -> String {
   let s = String(format: "%.4f %.4f %.4f %.4f", r.minX, 1 - r.maxY, r.width, r.height)
   return c == nil ? s + "\n" : s + String(format: " %.3f\n", c!)
+}
+
+// ── L1: hiểu khung (mặt / người / nhãn / chữ / nổi bật) + contact sheet ────────────────────────────────────────
+func docKhung(_ n: Int) -> Data? {
+  var d = Data(capacity: n)
+  while d.count < n { let p = FileHandle.standardInput.readData(ofLength: n - d.count); if p.isEmpty { break }; d.append(p) }
+  return d.count < n ? nil : d
+}
+func hop(_ r: CGRect) -> [Double] { [Double(r.minX), Double(1 - r.maxY), Double(r.width), Double(r.height)].map { ($0 * 1000).rounded() / 1000 } }
+
+if cheDoTheo == "--hieu" {
+  let n = W * H * 4
+  var buf = [UInt8](repeating: 0, count: n)
+  let coOcr = !(args.count > 3 && args[3] == "0")
+  var ngonNguOcr: [String] = ["en-US"]
+  let thuOcr = VNRecognizeTextRequest()
+  thuOcr.recognitionLevel = .accurate
+  if let ds = try? thuOcr.supportedRecognitionLanguages() {
+    let vi = ds.filter { $0.hasPrefix("vi") }
+    ngonNguOcr = vi + ["en-US"]
+  }
+  while let d = docKhung(n) {
+    d.copyBytes(to: &buf, count: n)
+    guard let pb = taoPb(&buf) else { FileHandle.standardOutput.write("{}\n".data(using: .utf8)!); continue }
+    let mat = VNDetectFaceRectanglesRequest()
+    let nguoi = VNDetectHumanRectanglesRequest()
+    nguoi.upperBodyOnly = false
+    let loai = VNClassifyImageRequest()
+    let noi = VNGenerateAttentionBasedSaliencyImageRequest()
+    let dv = VNRecognizeAnimalsRequest()
+    var ds: [VNRequest] = [mat, nguoi, loai, noi, dv]
+    let chu = VNRecognizeTextRequest()
+    if coOcr {
+      chu.recognitionLevel = .accurate
+      chu.recognitionLanguages = ngonNguOcr
+      chu.usesLanguageCorrection = true
+      chu.minimumTextHeight = 0.025
+      ds.append(chu)
+    }
+    try? VNImageRequestHandler(cvPixelBuffer: pb, options: [:]).perform(ds)
+    var o: [String: Any] = [:]
+    o["m"] = (mat.results ?? []).filter { $0.confidence > 0.5 }.map { hop($0.boundingBox) }
+    o["n"] = (nguoi.results ?? []).filter { $0.confidence > 0.5 }.map { hop($0.boundingBox) }
+    o["c"] = (loai.results ?? []).filter { $0.confidence >= 0.25 }.prefix(6).map { [$0.identifier, ((Double($0.confidence) * 100).rounded()) / 100] as [Any] }
+    o["d"] = (dv.results ?? []).count
+    if let s = noi.results?.first?.salientObjects?.max(by: { $0.confidence < $1.confidence }) { o["s"] = hop(s.boundingBox) } else { o["s"] = NSNull() }
+    if coOcr {
+      o["o"] = (chu.results ?? []).compactMap { r -> [Any]? in
+        guard let c = r.topCandidates(1).first, c.confidence >= 0.4 else { return nil }
+        return [c.string, ((Double(c.confidence) * 100).rounded()) / 100, hop(r.boundingBox)]
+      }
+    }
+    let j = (try? JSONSerialization.data(withJSONObject: o)) ?? "{}".data(using: .utf8)!
+    FileHandle.standardOutput.write(j)
+    FileHandle.standardOutput.write("\n".data(using: .utf8)!)
+  }
+  exit(0)
+}
+
+if cheDoTheo == "--luoi" {
+  guard args.count >= 6, let cot = Int(args[3]), cot > 0 else { exit(2) }
+  let raTep = args[4]
+  let nhan = Array(args[5...])
+  let hang = (nhan.count + cot - 1) / cot
+  let gian = 4
+  let CW = cot * W + (cot + 1) * gian, CH = hang * H + (hang + 1) * gian
+  let rgb = CGColorSpaceCreateDeviceRGB()
+  guard let ctx = CGContext(data: nil, width: CW, height: CH, bitsPerComponent: 8, bytesPerRow: CW * 4, space: rgb,
+                            bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else { exit(3) }
+  ctx.setFillColor(CGColor(red: 0.08, green: 0.08, blue: 0.1, alpha: 1))
+  ctx.fill(CGRect(x: 0, y: 0, width: CW, height: CH))
+  let n = W * H * 4
+  let co = max(11.0, Double(H) * 0.085)
+  let font = CTFontCreateWithName("Helvetica-Bold" as CFString, co, nil)
+  for (i, ten) in nhan.enumerated() {
+    guard let d = docKhung(n) else { break }
+    let x = gian + (i % cot) * (W + gian)
+    let yTren = gian + (i / cot) * (H + gian)
+    let y = CH - yTren - H  // CG gốc dưới-trái
+    if let prov = CGDataProvider(data: d as CFData),
+       let img = CGImage(width: W, height: H, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: W * 4, space: rgb,
+                         bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue),
+                         provider: prov, decode: nil, shouldInterpolate: true, intent: .defaultIntent) {
+      ctx.draw(img, in: CGRect(x: x, y: y, width: W, height: H))
+    }
+    let thuocTinh: [NSAttributedString.Key: Any] = [NSAttributedString.Key(kCTFontAttributeName as String): font,
+                                                    NSAttributedString.Key(kCTForegroundColorAttributeName as String): CGColor(red: 1, green: 1, blue: 1, alpha: 1)]
+    let dong = CTLineCreateWithAttributedString(NSAttributedString(string: ten, attributes: thuocTinh))
+    let b = CTLineGetBoundsWithOptions(dong, [])
+    let pad = co * 0.3
+    ctx.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 0.72))
+    ctx.fill(CGRect(x: Double(x), y: Double(y + H) - co - 2 * pad, width: b.width + 2 * pad, height: co + 2 * pad))
+    ctx.textPosition = CGPoint(x: Double(x) + pad, y: Double(y + H) - co - pad + co * 0.22)
+    CTLineDraw(dong, ctx)
+  }
+  guard let anh = ctx.makeImage(),
+        let dich = CGImageDestinationCreateWithURL(URL(fileURLWithPath: raTep) as CFURL, "public.jpeg" as CFString, 1, nil) else { exit(4) }
+  CGImageDestinationAddImage(dich, anh, [kCGImageDestinationLossyCompressionQuality: 0.72] as CFDictionary)
+  exit(CGImageDestinationFinalize(dich) ? 0 : 5)
 }
 
 if let che = cheDoTheo {

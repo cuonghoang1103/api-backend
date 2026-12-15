@@ -71,12 +71,14 @@ async function rmsTepF32(p: string, khung = 0.03): Promise<Float64Array> {
 }
 
 const dangLam = new Set<string>();
+// Người chờ kết quả (L1 hiểu video chờ lời xong mới phân tích): gọi trùng khi đang chạy vẫn được báo.
+const choXong = new Map<string, Array<(ok: boolean) => void>>();
 
 /**
  * Tạo phụ đề cho video `tepVideo` ⇒ `<tên video>.vi.srt` (tiếng Việt) hoặc `<tên>.<mã>.srt` (ngôn ngữ khác ⇒ phụ đề gốc)
  * cạnh video. Tệp cũ cùng tên được giữ lại dạng `.bak`. Chạy nền; tiến độ ở danh sách việc AI.
  */
-export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh', xong: () => void): Promise<{ ok: boolean; loi?: string; thieuMoHinh?: string[] }> {
+export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' | 'vi' | 'en' | 'zh', xong: (ok: boolean) => void): Promise<{ ok: boolean; loi?: string; thieuMoHinh?: string[] }> {
   if (process.platform !== 'darwin' || process.arch !== 'arm64') return { ok: false, loi: 'Phụ đề tự động (mlx-whisper) cần máy Mac chip Apple.' };
   if (!(await daCai('phu-de'))) return { ok: false, loi: 'Chưa cài phụ đề tự động: cần thư viện mlx-whisper (~0,5 GB) + model Whisper large-v3-turbo (1,6 GB) — bấm Tải ở hộp hỏi hoặc Cài đặt › Model AI.', thieuMoHinh: [MO_HINH_WHISPER] };
   let thuMucMoHinh: string;
@@ -84,8 +86,10 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
     if (e instanceof LoiThieuMoHinh) return { ok: false, loi: e.message, thieuMoHinh: e.ids };
     throw e;
   }
+  choXong.set(mucId, [...(choXong.get(mucId) ?? []), xong]);
   if (dangLam.has(mucId)) return { ok: true };
   dangLam.add(mucId);
+  const baoXong = (ok: boolean) => { const ds = choXong.get(mucId) ?? []; choXong.delete(mucId); for (const f of ds) { try { f(ok); } catch { /* bỏ */ } } };
   const id = `phu-de-${mucId}`;
   const v = { id, loai: 'phu-de' as const, ten: `Phụ đề tự động — ${mucId.replace(/^\d{4}-\d{2}-\d{2} /, '')}`, phanTram: 0, giai: 'cho' as const, mucId };
   datViec(v);
@@ -143,10 +147,11 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       // Mốc từng từ (cắt từ đệm, phụ đề từng từ) — cạnh phụ đề, cùng mã ngôn ngữ.
       if (tuGiu.length) await fsp.writeFile(dich.replace(/\.srt$/, '.tu.json'), JSON.stringify(tuGiu.map((w) => ({ a: +w.a.toFixed(3), b: +w.b.toFixed(3), w: w.w }))));
       datViec({ ...v, giai: 'xong', phanTram: 100, chiTiet: `${cau.length} câu (${ma === 'vi' ? 'tiếng Việt' : ma})${loc.bo.length ? `, bỏ ${loc.bo.length} câu bịa ở đoạn im / nhạc` : ''} ⇒ ${path.basename(dich)}` });
-      xong();
+      baoXong(true);
     } catch (e) {
       const dung = cauDung(TEN_VIEC_HUY.phuDe);
       datViec(dung ? { ...v, giai: 'dung', chiTiet: dung } : { ...v, giai: 'loi', loi: (e as Error).message });
+      baoXong(false);
     } finally {
       dangLam.delete(mucId);
       await fsp.rm(tam, { recursive: true, force: true }).catch(() => undefined);

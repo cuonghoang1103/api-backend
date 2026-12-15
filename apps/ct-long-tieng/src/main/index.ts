@@ -39,6 +39,7 @@ import { dongBoHaiTep } from './dongBoNguon';
 import { docConTro } from './tuZoom';
 import { dinhDangTiengCo } from './xuatTieng';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
+import * as hieu from './hieuVideo';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { docViral, ghiViral, taoMucViral } from './viral';
@@ -405,6 +406,8 @@ function dangKyIpc(): void {
     // không phải chờ. Chạy nối đuôi ở ưu tiên thấp (xem tuLieu.ts), không chặn lời đáp này.
     for (const m of them) {
       void tepVideoCua(hang.thuMucKetQua, m, 'vi').then((p) => (p ? layTuLieu(p, () => baoTuLieuNhap()) : null)).catch(() => undefined);
+      // L1: lập chỉ mục hiểu video nền ngay khi nhập (Whisper chỉ khi đã cài; một chỉ mục một lúc).
+      void hieu.lapChiMuc(hang.thuMucKetQua, m, { chepLoi: true }).catch(() => undefined);
     }
     return { ok: them.length > 0, them, ...(boQua.length ? { loi: `Bỏ qua ${boQua.length} tệp (chỉ nhận video mp4, mov, m4v, webm, mkv hoặc tiếng m4a, mp3, wav, aac, flac, ogg, opus): ${boQua.slice(0, 3).join(', ')}` } : {}) };
   };
@@ -728,6 +731,23 @@ function dangKyIpc(): void {
   xuLy(KENH.viralTaoMuc, async (id: unknown, h: unknown, c: unknown) => { const m = kiemMucId(id); return m ? taoMucViral(hang.thuMucKetQua, m, h, c) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   xuLy(KENH.viralDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docViral(hang.thuMucKetQua, m) : null; });
   xuLy(KENH.viralGhi, async (id: unknown, b: unknown) => { const m = kiemMucId(id); return m ? ghiViral(hang.thuMucKetQua, m, b) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  // L1 — hiểu video: đọc chỉ mục (bộ đệm theo vân tay tệp), lập nền / đợi lập, kèm contact sheet.
+  xuLy(KENH.hieuVideo, async (id: unknown, o0: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const o = (typeof o0 === 'object' && o0 ? o0 : {}) as Record<string, unknown>;
+    try {
+      const co = await hieu.chiMucCo(hang.thuMucKetQua, m);
+      let cm = co.conHan && o.lamLai !== true ? co.cm : null;
+      if (!cm && (o.chay === true || o.cho === true)) {
+        const viec = hieu.lapChiMuc(hang.thuMucKetQua, m, { chepLoi: o.chepLoi !== false, lamLai: o.lamLai === true });
+        if (o.cho === true) cm = await viec; else void viec.catch(() => undefined);
+      }
+      const dang = cm ? null : (await hieu.chiMucCo(hang.thuMucKetQua, m)).dang;
+      const anh = cm && o.anh === true ? await hieu.anhLuoi(hang.thuMucKetQua, m) : null;
+      return { ok: true, chiMuc: cm ?? co.cm, conHan: !!cm, dang: dang ? { phanTram: Math.round(dang.phanTram), chiTiet: dang.chiTiet } : null, anh };
+    } catch (e) { return { ok: false, loi: (e as Error).message }; }
+  });
   // I5 — học tiếng Anh: dữ liệu học, tệp xuất, Whisper chấm phát âm, AI dịch / tra từ.
   xuLy(KENH.hocAnhDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docHocAnh(hang.thuMucKetQua, m) : null; });
   xuLy(KENH.hocAnhGhi, async (id: unknown, d: unknown) => { const m = kiemMucId(id); return m ? ghiHocAnh(hang.thuMucKetQua, m, d) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });

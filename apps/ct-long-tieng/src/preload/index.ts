@@ -189,6 +189,7 @@ const api: CtltApi = {
   viralTaoMuc: (id, h, c) => goi(KENH.viralTaoMuc, id, h, c),
   viralDoc: (id) => goi(KENH.viralDoc, id),
   viralGhi: (id, b) => goi(KENH.viralGhi, id, b),
+  hieuVideo: (id, o) => goi(KENH.hieuVideo, id, o),
   nhapDuong: (duong) => goi(KENH.nhapDuong, duong),
   hocAnhDoc: (id) => goi(KENH.hocAnhDoc, id),
   hocAnhGhi: (id, d) => goi(KENH.hocAnhGhi, id, d),

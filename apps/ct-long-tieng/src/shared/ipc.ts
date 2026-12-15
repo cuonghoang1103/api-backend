@@ -48,6 +48,10 @@ export interface TrangThaiHangDemIpc {
 import type { DoBanXuat } from './soatBanXuat';
 import type { KetQuaQuay, NguonManHinh, QuyenMay, TienDoQuay, TrangThaiQuayMay } from './quay';
 import type { DinhDangTieng } from './xuatTieng';
+import type { ChiMucVideo } from './hieuVideo';
+
+/** L1: kết quả `hieuVideo` — `chiMuc` (còn hạn hoặc vừa lập), `dang` = đang lập (tiến độ), `anh` = contact sheet. */
+export interface KetQuaHieuVideo { ok: boolean; loi?: string; chiMuc?: ChiMucVideo | null; conHan?: boolean; dang?: { phanTram: number; chiTiet?: string } | null; anh?: string | null }
 
 /** Kết quả đồng bộ theo sóng âm của một cặp nguồn (main/dongBoNguon.ts). */
 export type KetQuaDongBoNguon = KetQuaKhop & { thoiLuongA: number; thoiLuongB: number; catBot: boolean; msTinh: number };
@@ -179,6 +183,8 @@ export const KENH = {
   viralTaoMuc: 'ctlt:viral-tao-muc',
   viralDoc: 'ctlt:viral-doc',
   viralGhi: 'ctlt:viral-ghi',
+  // L1 — chỉ mục hiểu video (main/hieuVideo.ts).
+  hieuVideo: 'ctlt:hieu-video',
   nhapDuong: 'ctlt:nhap-duong',
   // Công thức của tôi (M2) — xem main/congThuc.ts.
   congThucDoc: 'ctlt:cong-thuc-doc',
@@ -567,6 +573,11 @@ export interface CtltApi {
   /** K6: bộ 3 phiên bản viral của mục (`viral.json`); ghi `null` = xoá tệp (mục con giữ nguyên). */
   viralDoc(mucId: string): Promise<BoViral | null>;
   viralGhi(mucId: string, bo: BoViral | null): Promise<KetQuaThaoTac>;
+  /**
+   * L1: chỉ mục hiểu video của mục (`hieu-video.json`). `chay` = lập nếu chưa có / hết hạn (nền), `cho` = đợi lập xong,
+   * `lamLai` = bỏ bộ đệm, `chepLoi` = chưa có lời thì chạy Whisper (nếu đã cài), `anh` = kèm contact sheet (data URL).
+   */
+  hieuVideo(mucId: string, o?: { chay?: boolean; cho?: boolean; lamLai?: boolean; chepLoi?: boolean; anh?: boolean }): Promise<KetQuaHieuVideo>;
   /** Nhập một thư mục cảnh quay (các video ngay trong thư mục) hoặc một tệp video vào thư viện theo đường dẫn. */
   nhapDuong(duong: string): Promise<{ ok: boolean; loi?: string; them: string[] }>;
   /** I5 học tiếng Anh: dữ liệu học `hoc-tieng-anh.json` của mục (null = chưa có). */

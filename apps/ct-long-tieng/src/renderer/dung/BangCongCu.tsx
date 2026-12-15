@@ -4,6 +4,7 @@
 import { PhuDeNangCao } from './PhuDeNangCao';
 import { TuZoomConTro } from './TuZoomConTro';
 import { HocTiengAnh } from './HocTiengAnh';
+import { TrangThaiHieu } from './TrangThaiHieu';
 import { goiCongCu } from './troLyCongCu';
 import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -301,6 +302,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
     return (
       <>
         <PhuDeTuDong mucId={mucId} coPhuDeVi={coPhuDeVi} baoToast={baoToast} />
+        <TrangThaiHieu mucId={mucId} />
         <PhuDeNangCao duAn={duAn} mucId={mucId} baoToast={baoToast} />
         <HocTiengAnh duAn={duAn} mucId={mucId} baoToast={baoToast} />
         <h3>Phụ đề đốt vào hình</h3>

@@ -84,6 +84,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'tu_zoom_con_tro',
   // cong-cu/viral.json (K6 — làm cho viral một chạm: 3 bản TikTok / Reels / Shorts + điểm ước lượng)
   'lam_viral',
+  // cong-cu/hieu.json (L1 — chỉ mục hiểu video: cảnh, lời, âm, highlight dự đoán)
+  'hieu_video',
   // cong-cu/ung-dung.json (mo_du_an là `chiNgoai` — chỉ Claude Code ngoài app, Trợ lý trong app không có)
   'trang_thai_app', 'danh_sach_muc',
 ]);

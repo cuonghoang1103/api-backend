@@ -8,6 +8,7 @@ export const TEN_VIEC_HUY = {
   roto: 'Roto AI',
   doSau: 'Độ sâu AI',
   bamTheo: 'Bám theo',
+  hieu: 'Hiểu video',
 } as const;
 
 export const cauDungViec = (tenViec: string, tenDuAn: string): string =>

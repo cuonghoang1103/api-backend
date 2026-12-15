@@ -1,0 +1,137 @@
+/**
+ * L4b — giao diện PHIÊN BẢN THEO LƯỢT AI trong khung Trợ lý (CHỈ khi bật ui-04; TroLyAi chỉ gắn các mảnh này ở nhánh
+ * ui04 ⇒ tắt lớp là 0.3.1 y nguyên). Style: `src/renderer/ui04-troly.css` (mọi rule dưới html.ui-04).
+ *  - NutSoSanh: nút "So sánh" trên thẻ kết quả lượt ⇒ khung trước/sau tại chỗ sửa + danh sách khác biệt.
+ *  - DanhSachPhienBan: mọi bản của dự án (mới nhất trước), mỗi bản So sánh / Quay về.
+ *  - Quay về: hỏi xác nhận tại chỗ ⇒ MỘT lệnh `quayVePhienBan` (⌘Z được), không xoá phiên bản nào.
+ */
+import { useEffect, useState, type ReactNode } from 'react';
+import { Icon } from '../Hinh';
+import { dongHo, dongTomTat, motDong, type MetaPhienBan, type PhienBan } from '../../shared/phienBan';
+import { gioPhienBan, veKhungSoSanh, type KhungSoSanh } from './phienBanDung';
+import { mmss } from './troLyBuoc';
+
+const nen = (con: ReactNode, s = 14) => (
+  <svg width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{con}</svg>
+);
+export const IconPb = {
+  soSanh: (s?: number) => nen(<><rect x="3.5" y="5.5" width="7.5" height="13" rx="1.2" /><rect x="13" y="5.5" width="7.5" height="13" rx="1.2" /></>, s),
+  phienBan: (s?: number) => nen(<><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4.5v3.8h3.8" /><path d="M12 8v4.3l2.8 1.7" /></>, s),
+};
+
+/** Quay về: một hàm (TroLyAi) nhận bản đã đọc, trả lỗi nếu có. */
+export type QuayVe = (pb: PhienBan) => string | null;
+
+/** Khung so sánh một phiên bản: hai khung hình cùng giây + khác biệt + Quay về (có xác nhận). */
+export function KhungSoSanhPb({ mucId, id, quayVe, dong }: { mucId: string; id: string; quayVe: QuayVe; dong?: () => void }) {
+  const [pb, datPb] = useState<PhienBan | null | 'loi'>(null);
+  const [khung, datKhung] = useState<KhungSoSanh | null>(null);
+  const [hoi, datHoi] = useState(false);
+  const [bao, datBao] = useState<string | null>(null);
+  useEffect(() => {
+    let con = true;
+    void window.ctlt.phienBanDoc(mucId, id).then((x) => {
+      if (!con) return;
+      datPb(x ?? 'loi');
+      if (x) void veKhungSoSanh(mucId, x).then((k) => { if (con) datKhung(k); });
+    });
+    return () => { con = false; };
+  }, [mucId, id]);
+  if (pb === 'loi') return <div className="pb-so-sanh"><p className="pb-meta">Không đọc được phiên bản này (tệp đã bị xoá hoặc hỏng).</p></div>;
+  if (!pb) return <div className="pb-so-sanh" aria-busy="true"><p className="pb-meta">Đang mở phiên bản…</p></div>;
+  const dong1 = dongTomTat(pb.tomTat);
+  return (
+    <div className="pb-so-sanh" role="group" aria-label={`So sánh trước và sau lượt lúc ${gioPhienBan(pb.luc)}`}>
+      <div className="pb-hai-khung">
+        {(['truoc', 'sau'] as const).map((k) => (
+          <figure key={k} className="pb-khung">
+            {khung?.[k] ? <img src={khung[k]!} alt={k === 'truoc' ? 'Khung hình trước lượt' : 'Khung hình sau lượt'} /> : <span className="pb-cho">{khung ? 'Không vẽ được' : 'Đang vẽ…'}</span>}
+            <figcaption><b>{k === 'truoc' ? 'Trước' : 'Sau'}</b> <span className="so">{dongHo(k === 'truoc' ? pb.tomTat.daiTruoc : pb.tomTat.daiSau)}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      {khung && <p className="pb-meta">{khung.toanBai ? 'Đổi toàn bài — khung' : 'Khung tại chỗ sửa'} {mmss(khung.t)}{khung.loi ? ` · ${khung.loi}` : ''}</p>}
+      <ul className="pb-khac" aria-label="Khác biệt">
+        {pb.soLenh > 0 && <li>{pb.soLenh} lệnh · {pb.soBuoc} bước công cụ</li>}
+        {dong1.map((x) => <li key={x}>{x}</li>)}
+        {pb.tomTat.chiTiet.map((x) => <li key={`c-${x}`} className="pb-chi-tiet">{x}</li>)}
+      </ul>
+      {bao && <p className="pb-meta" role="status">{bao}</p>}
+      {hoi ? (
+        <div className="pb-xac-nhan" role="alertdialog" aria-label="Xác nhận quay về phiên bản">
+          <span>Thay bản dựng hiện tại bằng bản sau lượt {gioPhienBan(pb.luc)}? ⌘Z để trở lại.</span>
+          <div className="hang-nut">
+            <button className="nut nho" autoFocus onClick={() => { const l = quayVe(pb); datHoi(false); datBao(l ?? 'Đã quay về phiên bản này. ⌘Z để trở lại.'); }}>Quay về</button>
+            <button className="nut trong nho" onClick={() => datHoi(false)}>Huỷ</button>
+          </div>
+        </div>
+      ) : (
+        <div className="hang-nut">
+          <button className="nut nho" onClick={() => datHoi(true)} data-goi-y="Đưa bản dựng về trạng thái sau lượt này" aria-label="Quay về phiên bản này">
+            {Icon.quayLai(12)} Quay về phiên bản này
+          </button>
+          {dong && <button className="nut trong nho" onClick={dong} aria-label="Đóng so sánh">Đóng</button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Nút "So sánh" (thẻ kết quả lượt) + khung so sánh mở ngay dưới. */
+export function NutSoSanh({ mucId, id, quayVe }: { mucId: string; id: string; quayVe: QuayVe }) {
+  const [mo, datMo] = useState(false);
+  return (
+    <>
+      <div className="hang-nut">
+        <button className="nut trong nho" aria-expanded={mo} onClick={() => datMo(!mo)} data-goi-y="Xem trước / sau lượt này" aria-label="So sánh trước và sau lượt này">
+          {IconPb.soSanh(13)} {mo ? 'Ẩn so sánh' : 'So sánh'}
+        </button>
+      </div>
+      {mo && <KhungSoSanhPb mucId={mucId} id={id} quayVe={quayVe} />}
+    </>
+  );
+}
+
+/** Danh sách phiên bản của dự án (mới nhất trước). `lamMoi` đổi ⇒ đọc lại. */
+export function DanhSachPhienBan({ mucId, lamMoi, quayVe, dong }: { mucId: string; lamMoi: number; quayVe: QuayVe; dong: () => void }) {
+  const [ds, datDs] = useState<MetaPhienBan[] | null>(null);
+  const [tran, datTran] = useState<{ so: number; dungLuong: number } | null>(null);
+  const [mo, datMo] = useState<string | null>(null);
+  useEffect(() => {
+    let con = true;
+    void window.ctlt.phienBanDs(mucId).then((r) => { if (con) { datDs(r.ds); datTran(r.tran); } }).catch(() => { if (con) datDs([]); });
+    return () => { con = false; };
+  }, [mucId, lamMoi]);
+  return (
+    <section className="pb-danh-sach" aria-label="Phiên bản theo lượt AI">
+      <div className="pb-dau">
+        {IconPb.phienBan(14)}
+        <b>Phiên bản</b>
+        <span className="pb-meta">{ds ? `${ds.length}${tran ? `/${tran.so}` : ''} bản` : ''}</span>
+        <span className="gian" />
+        <button className="nut trong nho vuong" onClick={dong} aria-label="Đóng danh sách phiên bản" data-goi-y="Đóng">{Icon.huy(12)}</button>
+      </div>
+      {!ds ? <p className="pb-meta">Đang đọc…</p> : !ds.length ? (
+        <p className="pb-trong">Mỗi lượt trợ lý sửa bản dựng sẽ lưu một phiên bản ở đây.</p>
+      ) : (
+        <ol className="pb-ds">
+          {ds.map((m) => (
+            <li key={m.id} className={mo === m.id ? 'mo' : ''}>
+              <div className="pb-hang">
+                <time className="so" dateTime={new Date(m.luc).toISOString()}>{gioPhienBan(m.luc)}</time>
+                <div className="pb-noi">
+                  <span className="pb-cau" title={m.cau}>{m.cau || (m.nguon === 'cong-thuc' ? 'Công thức' : 'Lượt trợ lý')}</span>
+                  <span className="pb-meta">{motDong(m)}</span>
+                </div>
+                <button className="nut trong nho" aria-expanded={mo === m.id} onClick={() => datMo(mo === m.id ? null : m.id)} aria-label={`So sánh phiên bản ${gioPhienBan(m.luc)}`} data-goi-y="So sánh trước / sau, quay về">
+                  {IconPb.soSanh(13)} {mo === m.id ? 'Ẩn' : 'So sánh'}
+                </button>
+              </div>
+              {mo === m.id && <KhungSoSanhPb mucId={mucId} id={m.id} quayVe={quayVe} dong={() => datMo(null)} />}
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
+  );
+}

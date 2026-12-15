@@ -69,8 +69,10 @@ export function KhoiDangLam({ luot, dung, dangDung }: { luot: LuotTroLy | null; 
 }
 
 /** Thẻ kết quả cuối một lượt: tình trạng + Hoàn tác lượt + Xem chỗ sửa. */
-export function TheKetQua({ luot, vung, coDoi, ban, hoanTac, xem }: {
+export function TheKetQua({ luot, vung, coDoi, ban, hoanTac, xem, phu }: {
   luot: LuotTroLy; vung: VungSua | null; coDoi: boolean; ban: boolean; hoanTac: () => void; xem: () => void;
+  /** L4b: nút So sánh + khung trước/sau (PhienBanTroLy.tsx) khi lượt đã lưu phiên bản. */
+  phu?: ReactNode;
 }) {
   const n = luot.buoc.length;
   const giay = luot.ketThuc ? Math.max(1, Math.round((luot.ketThuc - luot.batDau) / 1000)) : 0;
@@ -102,6 +104,7 @@ export function TheKetQua({ luot, vung, coDoi, ban, hoanTac, xem }: {
       ) : (
         <div className="meta">Bản dựng không đổi.</div>
       )}
+      {phu}
     </div>
   );
 }

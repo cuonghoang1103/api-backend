@@ -18,6 +18,7 @@ import { useNguonTieng } from './ngheNhuXuat';
 import { NutDongBo } from './HopDongBo';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
 import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type Lenh, type LichSu } from '../../shared/lenh';
+import { demLenhLuot } from './phienBanDung';
 import { useDuckingTuDong } from './duckingTuDongDung';
 import { docSrt } from '../../shared/srt';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
@@ -255,6 +256,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     if (!cu) return { duAn: null as unknown as DuAn, loi: 'Dự án chưa nạp xong.' };
     const r = thucHienLenh(cu, lenh, thoiLuong || Infinity, khoaGop, performance.now());
     if (r.kq.loi) baoToast(r.kq.loi);
+    else demLenhLuot(khoaGop); // L4b: số lệnh của lượt AI cho phiên bản theo lượt
     lsRef.current = r.ls;
     datLs(r.ls);
     return r.kq;

@@ -22,6 +22,8 @@ Tool mới nên gộp vào `hanhDong` của tool sẵn có.
 | Thao tác | MCP | Tên | Ghi chú |
 |---|---|---|---|
 | ⌘Z hoàn tác / ⇧⌘Z, ⌘Y làm lại | Thiếu | — | Để đợt "undo theo lượt" (cả lượt AI đã là MỘT bước ⌘Z; AI tự hoàn tác giữa lượt sẽ đụng khoá gộp `luot:`). Hướng dẫn: nhắc người dùng bấm ⌘Z |
+| Trợ lý: Phiên bản theo lượt — danh sách, So sánh trước/sau (L4b) | Mới | thao_tac `phien_ban` {id?} | Chỉ đọc: liệt kê bản (`<mục>/.phien-ban/`), so sánh một bản (khác biệt, vùng sửa, giây xem_khung, so với hiện tại) |
+| Trợ lý: Quay về phiên bản này (L4b) | Cố ý không | lệnh:quayVePhienBan (bị chặn với AI) | Thay CẢ dự án ⇒ chỉ người dùng bấm, có xác nhận; ⌘Z được. `thuc_hien_lenh` từ chối, `danh_sach_lenh` ẩn |
 | ⌘D nhân bản lớp | Có | lệnh:nhanBanLop | |
 | ⌘B / S tách clip tại đầu phát | Có | lệnh:catTai | |
 | Space phát / dừng | Thiếu | — | Phát thật trên màn hình người dùng; AI xem bằng `xem_khung` / `hieu_video`. Ít giá trị, để sau |

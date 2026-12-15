@@ -120,6 +120,9 @@ export interface LuotTroLy {
   tong?: number;
   ketQua?: KetQuaLuot;
   daHoan?: boolean;
+  /** L4b: câu yêu cầu (lưu vào phiên bản) + mã phiên bản đã lưu khi lượt xong có đổi dự án (nút So sánh). */
+  cau?: string;
+  phienBan?: string;
 }
 
 export const luotMoi = (id: string, khoa: string, truoc: DuAn | undefined, luc: number, tong?: number): LuotTroLy =>

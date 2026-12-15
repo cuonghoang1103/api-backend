@@ -8,6 +8,8 @@
  *  - luu_cong_thuc    lưu "Công thức của tôi" (nút Lưu ở khung chat) — không ghi đè tên đã có.
  *  - ma_hoa           bộ mã hoá hình cho các lần xuất sau trên máy này (hộp Xuất › Mã hoá).
  *  - hien_tep         mở Finder tại tệp xuất của dự án (nút "Hiện trong Finder").
+ *  - phien_ban        L4b: CHỈ ĐỌC — liệt kê phiên bản theo lượt AI / so sánh một bản {id} (khác biệt, vùng sửa, giây để
+ *                     xem_khung, so với hiện tại). Quay về phiên bản thay cả dự án ⇒ CHỈ người dùng bấm (có xác nhận).
  * Schema MCP: resources/mcp/cong-cu/thao-tac.json. Bảng đối chiếu thao tác ↔ công cụ: docs/mcp-doi-chieu.md.
  */
 import { tongDaiChuoi } from '../../../shared/chuoi';
@@ -15,13 +17,16 @@ import { boDauThuong, chuanHoaMotCongThuc, idMoi, TOI_DA_CUA_TOI } from '../../.
 import { TIEN_TO_LUOT } from '../../../shared/lenh';
 import type { LuaChonMaHoa } from '../../../shared/lenhXuat';
 import { layLuotGop, type NguCanhTroLy } from '../troLyCongCu';
+import { dongTomTat, motDong, tomTatKhacBiet } from '../../../shared/phienBan';
+import { giaySoSanh } from '../phienBanDung';
+import { vungThayDoi } from '../troLyBuoc';
 import type { XuLyCongCu } from './index';
 
 type KetQua = { ketQua?: unknown; loi?: string };
 const so = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const tron = (x: number): number => Math.round(x * 1000) / 1000;
 
-export const HANH_DONG_THAO_TAC = ['tua', 'tach_giong_nhac', 'nhap_anh', 'luu_cong_thuc', 'ma_hoa', 'hien_tep'] as const;
+export const HANH_DONG_THAO_TAC = ['tua', 'tach_giong_nhac', 'nhap_anh', 'luu_cong_thuc', 'ma_hoa', 'hien_tep', 'phien_ban'] as const;
 export type HanhDongThaoTac = typeof HANH_DONG_THAO_TAC[number];
 
 /** Cùng khoá với `ChonMaHoa.tsx` (hộp Xuất đọc khi xuất) — `thaoTac.test.ts` đối chiếu để hai bên không lệch. */
@@ -133,6 +138,34 @@ async function hienTep(o: Record<string, unknown>, n: NguCanhTroLy): Promise<Ket
   return { ketQua: { ok: true, ghiChu: `Đã mở Finder tại "${ten}" (nếu tệp có trong thư mục dự án).` } };
 }
 
+const QUAY_VE_CHI_NGUOI = 'Quay về một phiên bản thay CẢ dự án ⇒ chỉ người dùng bấm "Quay về phiên bản này" (nút đồng hồ ở tiêu đề khung Trợ lý, hoặc So sánh trên thẻ kết quả lượt; có hỏi xác nhận, ⌘Z được). Bạn chỉ đề xuất bản nào (giờ + câu yêu cầu); gỡ lượt vừa rồi thì nhắc ⌘Z.';
+
+/** L4b: liệt kê phiên bản theo lượt AI, hoặc so sánh một bản {id} — chỉ đọc. */
+async function phienBan(o: Record<string, unknown>, n: NguCanhTroLy): Promise<KetQua> {
+  const id = typeof o.id === 'string' ? o.id.trim() : '';
+  if (!id) {
+    const r = await window.ctlt.phienBanDs(n.mucId);
+    return { ketQua: {
+      tong: r.ds.length, tran: r.tran.so,
+      ds: r.ds.map((m) => ({ id: m.id, luc: new Date(m.luc).toISOString(), cau: m.cau.slice(0, 160), nguon: m.nguon, soLenh: m.soLenh, tomTat: motDong(m) })),
+      ghiChu: r.ds.length ? `So sánh một bản: thao_tac {hanhDong: "phien_ban", id}. ${QUAY_VE_CHI_NGUOI}` : 'Chưa có phiên bản — mỗi lượt trợ lý có sửa dự án sẽ lưu một bản (trước + sau lượt).',
+    } };
+  }
+  const pb = await window.ctlt.phienBanDoc(n.mucId, id);
+  if (!pb) return { loi: `Không có phiên bản "${id}" — lấy id từ thao_tac {hanhDong: "phien_ban"}.` };
+  const v = vungThayDoi(pb.truoc, pb.sau);
+  const { t } = giaySoSanh(pb.truoc, pb.sau);
+  const soHienTai = dongTomTat(tomTatKhacBiet(pb.sau, n.duAn));
+  return { ketQua: {
+    id: pb.id, luc: new Date(pb.luc).toISOString(), cau: pb.cau, nguon: pb.nguon, soLenh: pb.soLenh, soBuoc: pb.soBuoc,
+    khacBiet: dongTomTat(pb.tomTat), chiTiet: pb.tomTat.chiTiet,
+    vungSua: v ? { a: tron(v.a), b: tron(v.b), toanBai: v.toanBai } : null,
+    giayXem: tron(t),
+    soVoiHienTai: soHienTai[0] === 'Không khác biệt đáng kể' ? 'Bản dựng hiện tại giống bản SAU lượt này.' : soHienTai,
+    huongDan: `Xem hình: xem_khung tại giây ${tron(t)} (bản hiện tại). ${QUAY_VE_CHI_NGUOI}`,
+  } };
+}
+
 const thaoTac: XuLyCongCu = async (o, n) => {
   const hd = o.hanhDong;
   switch (hd as HanhDongThaoTac) {
@@ -142,6 +175,7 @@ const thaoTac: XuLyCongCu = async (o, n) => {
     case 'luu_cong_thuc': return luuCongThuc(o);
     case 'ma_hoa': return maHoa(o);
     case 'hien_tep': return hienTep(o, n);
+    case 'phien_ban': return phienBan(o, n);
     default: return { loi: `hanhDong = ${HANH_DONG_THAO_TAC.join(' | ')}. Thao tác sửa dự án (chữ, cắt, màu, âm…) đi qua thuc_hien_lenh.` };
   }
 };

@@ -28,6 +28,8 @@ const vungCua = (l: LuotTroLy): VungSua | null => {
   return VUNG.get(l) ?? null;
 };
 import { ChipGoiYUi04, DauBuoc, GioTin, IconTl, KhoiDangLam, TheKetQua, useUi04 } from './troLyUi04';
+import { DanhSachPhienBan, IconPb, NutSoSanh, type QuayVe } from './PhienBanTroLy';
+import { gioPhienBan, khoaQuayVe, lenhQuayVe, luuPhienBanLuot } from './phienBanDung';
 
 type Dong = {
   vai: 'nguoi' | 'ai' | 'buoc' | 'loi' | 'tom-tat'; chu: string; chiTiet?: string;
@@ -119,6 +121,9 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   const [gon, datGon] = useState(() => localStorage.getItem('ctlt-tro-ly-gon') === '1');
   const [ncChip, datNcChip] = useState(() => nguCanhChip(lichSuDung()?.duAn() as DuAn | undefined));
   const oNhap = useRef<HTMLTextAreaElement>(null);
+  // L4b: danh sách phiên bản theo lượt (mở từ nút ở tiêu đề, chỉ ui-04) + đọc lại khi có bản mới.
+  const [moPb, datMoPb] = useState(false);
+  const [lamMoiPb, datLamMoiPb] = useState(0);
 
   useEffect(() => { BO_NHO.set(mucId, chat); }, [mucId, chat]);
   useEffect(() => { void window.ctlt.troLyCo().then(datCo); }, []);
@@ -135,20 +140,39 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
   };
   /** Sửa bản ghi một lượt (UI04). */
   const capLuot = (id: string, f: (l: LuotTroLy) => LuotTroLy) => datChat((c) => (c.luot?.[id] ? { ...c, luot: { ...c.luot, [id]: f(c.luot[id]) } } : c));
-  const batDauLuot = (id: string, khoa: string, truoc: unknown, loai: 'ai' | 'cong-thuc') => {
+  const batDauLuot = (id: string, khoa: string, truoc: unknown, loai: 'ai' | 'cong-thuc', cau = '') => {
     luotRef.current = id;
     loaiChayRef.current = loai;
     daBamDungRef.current = false;
     datDaBamDung(false);
     datChat((c) => {
       const cu = Object.entries(c.luot ?? {}).slice(-29); // giữ 30 lượt gần nhất (mỗi lượt cầm 2 tham chiếu dự án)
-      return { ...c, luot: { ...Object.fromEntries(cu), [id]: luotMoi(id, khoa, truoc as DuAn | undefined, Date.now()) } };
+      return { ...c, luot: { ...Object.fromEntries(cu), [id]: { ...luotMoi(id, khoa, truoc as DuAn | undefined, Date.now()), ...(cau ? { cau } : {}) } } };
     });
   };
   const ketThucLuotNay = (id: string, kq: 'xong' | 'loi', khoa?: string) => {
     if (luotRef.current === id) luotRef.current = null;
     const sau = lichSuDung()?.duAn() as DuAn | undefined;
     capLuot(id, (l) => ({ ...ketThucLuot(l, daBamDungRef.current ? 'dung' : kq, Date.now(), sau), ...(khoa ? { khoa } : {}) }));
+    // L4b: lượt có đổi dự án ⇒ lưu một phiên bản (JSON trước + sau ở <mục>/.phien-ban/), gắn mã vào lượt cho nút So sánh.
+    const l0 = chatRef.current.luot?.[id];
+    if (l0?.truoc && sau && sau !== l0.truoc) {
+      const nguon = loaiChayRef.current === 'cong-thuc' ? 'cong-thuc' : nao.dung === 'cuongmini' ? 'cuongmini' : 'ai';
+      void luuPhienBanLuot(mucId, { khoa: khoa ?? l0.khoa, cau: l0.cau ?? '', nguon, soBuoc: l0.buoc.length, truoc: l0.truoc, sau }).then((m) => {
+        if (!m) return;
+        capLuot(id, (x) => ({ ...x, phienBan: m.id }));
+        datLamMoiPb((x) => x + 1);
+      });
+    }
+  };
+  /** L4b: quay về một phiên bản = MỘT lệnh quayVePhienBan (⌘Z được); không xoá phiên bản nào. */
+  const quayVePb: QuayVe = (pb) => {
+    if (dang) return 'Trợ lý đang làm — đợi xong hoặc bấm Dừng rồi quay về.';
+    const r = thucHien(lenhQuayVe(pb), khoaQuayVe(pb.id));
+    if (r.loi) return r.loi;
+    const cau = pb.cau.length > 60 ? `${pb.cau.slice(0, 59)}…` : pb.cau;
+    them({ vai: 'tom-tat', chu: `Đã quay về phiên bản ${gioPhienBan(pb.luc)}${cau ? ` (“${cau}”)` : ''}. ⌘Z để trở lại bản trước đó.` });
+    return null;
   };
   /** Dừng THẬT: lượt AI ⇒ huỷ claude -p / CuongMini của phiên; công thức chạy thẳng ⇒ bỏ các bước còn lại. */
   const dung = () => {
@@ -233,7 +257,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     const truoc = lichSuDung()?.duAn();
     // Khoá gộp ⌘Z của lượt = mã lượt (UI04: khối "đang làm", Hoàn tác theo lượt).
     const khoaLuot = `${TIEN_TO_LUOT}ai-${Date.now()}`;
-    batDauLuot(khoaLuot, khoaLuot, truoc, 'ai');
+    batDauLuot(khoaLuot, khoaLuot, truoc, 'ai', ct ? `Công thức: ${ct.ten}` : c);
     them(ct ? { vai: 'nguoi', chu: `Công thức: ${ct.ten}` } : { vai: 'nguoi', chu: cheDo === 'sua' ? c : `${CHE_DO[cheDo].ten}${deXuat ? ' (chỉ đề xuất)' : ''}: ${c}`, goc });
     if (!ct) datCauVuaGui(goc);
     datDang(true);
@@ -284,7 +308,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     }
     const truoc = lichSuDung()?.duAn();
     const idLuot = `ct-tl-${ct.id}-${Date.now()}`;
-    batDauLuot(idLuot, '', truoc, 'cong-thuc');
+    batDauLuot(idLuot, '', truoc, 'cong-thuc', `Công thức: ${ct.ten}`);
     them({ vai: 'nguoi', chu: `Công thức: ${ct.ten}` });
     datDang(true);
     let coLoi = false;
@@ -385,6 +409,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
       <TheKetQua
         luot={l} vung={vungCua(l)} coDoi={l.truoc !== undefined && l.sau !== undefined && l.truoc !== l.sau} ban={dang}
         hoanTac={() => hoanTacLuot(l.id)} xem={() => xemLuot(l.id)}
+        phu={l.phienBan ? <NutSoSanh mucId={mucId} id={l.phienBan} quayVe={quayVePb} /> : null}
       />
     ) : null;
     return <Fragment key={i}>{noi}{ketQua}</Fragment>;
@@ -405,12 +430,17 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
           <span className="meta">{nao.dung === 'cuongmini' ? 'CuongMini' : 'Claude Code'}</span>
           <span className="gian" />
           <button
+            className="nut trong nho vuong" aria-pressed={moPb} aria-label="Phiên bản theo lượt" data-goi-y="Phiên bản theo lượt AI"
+            onClick={() => datMoPb(!moPb)}
+          >{IconPb.phienBan(14)}</button>
+          <button
             className="nut trong nho vuong" aria-pressed={gon} aria-label={gon ? 'Mở rộng trợ lý' : 'Thu gọn trợ lý'}
             data-goi-y={gon ? 'Hiện công thức và chế độ' : 'Chỉ giữ khung chat'}
             onClick={() => { datGon(!gon); localStorage.setItem('ctlt-tro-ly-gon', gon ? '0' : '1'); }}
           >{gon ? IconTl.moRong(14) : IconTl.thuGon(14)}</button>
         </div>
       )}
+      {ui04 && moPb && <DanhSachPhienBan mucId={mucId} lamMoi={lamMoiPb} quayVe={quayVePb} dong={() => datMoPb(false)} />}
       <Cuon {...(ui04 ? { className: 'ui04-tl-cuon', ref: cuonUi04 } : {})}>
       <div className="dau-tro-ly">
         <ChonNaoTroLy nao={nao} khoa={dang} />

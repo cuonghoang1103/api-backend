@@ -1,0 +1,80 @@
+/**
+ * L4b — phần renderer của PHIÊN BẢN THEO LƯỢT AI (không React ⇒ test bằng vitest):
+ *  - đếm số lệnh lớp lệnh mỗi lượt đã áp (TrinhDung.thucHien gọi `demLenhLuot(khoa)` khi lệnh có khoá gộp và không lỗi);
+ *  - lưu bản khi lượt kết thúc có đổi dự án (`luuPhienBanLuot` ⇒ window.ctlt.phienBanLuu);
+ *  - chọn giây so sánh + vẽ khung trước/sau bằng đường khung màu thật sẵn có (`window.ctlt.khungMau`, cùng chuỗi ffmpeg
+ *    của bản xuất — như Viral / khớp màu);
+ *  - lệnh "Quay về phiên bản này" (`lenhQuayVe`): MỘT lệnh `quayVePhienBan` qua thucHien ⇒ apDung + ghiLichSu ⇒ ⌘Z được.
+ */
+import { tongDaiChuoi } from '../../shared/chuoi';
+import type { DuAn } from '../../shared/duAn';
+import { TIEN_TO_LUOT, type Lenh } from '../../shared/lenh';
+import type { MetaPhienBan, NguonPhienBan, PhienBan } from '../../shared/phienBan';
+import { vungThayDoi } from './troLyBuoc';
+
+// ── Đếm lệnh theo khoá gộp ──
+const DEM = new Map<string, number>();
+const TRAN_KHOA = 200;
+
+/** Chỉ đếm khoá LƯỢT (`luot:…`) — kéo / gõ tay không cần đếm. */
+export function demLenhLuot(khoa: string | null | undefined): void {
+  if (!khoa?.startsWith(TIEN_TO_LUOT)) return;
+  DEM.set(khoa, (DEM.get(khoa) ?? 0) + 1);
+  if (DEM.size > TRAN_KHOA) DEM.delete(DEM.keys().next().value as string);
+}
+export const soLenhLuot = (khoa: string | null | undefined): number => (khoa ? DEM.get(khoa) ?? 0 : 0);
+export const boDemLuot = (khoa: string): void => { DEM.delete(khoa); };
+
+// ── Lưu bản khi lượt xong ──
+export interface LuotCanLuu { khoa: string; cau: string; nguon: NguonPhienBan; soBuoc: number; truoc?: DuAn; sau?: DuAn }
+
+/** Lượt có đổi dự án ⇒ lưu một bản; không đổi / thiếu dữ liệu ⇒ null (không gọi máy). */
+export async function luuPhienBanLuot(mucId: string, l: LuotCanLuu): Promise<MetaPhienBan | null> {
+  if (!l.truoc || !l.sau || l.truoc === l.sau) return null;
+  const r = await window.ctlt.phienBanLuu(mucId, {
+    cau: l.cau, nguon: l.nguon, soLenh: soLenhLuot(l.khoa), soBuoc: l.soBuoc, truoc: l.truoc, sau: l.sau, luc: Date.now(),
+  }).catch((e: unknown) => ({ ok: false as const, loi: (e as Error).message }));
+  boDemLuot(l.khoa);
+  return r.ok && 'meta' in r && r.meta ? r.meta : null;
+}
+
+// ── So sánh trước / sau ──
+
+/** Giây để chụp khung so sánh: giữa vùng sửa (kẹp trong cả hai bản); đổi toàn bài ⇒ 1/3 bản dựng sau. */
+export function giaySoSanh(truoc: DuAn, sau: DuAn): { t: number; toanBai: boolean } {
+  const v = vungThayDoi(truoc, sau);
+  const dt = tongDaiChuoi(truoc.chuoi);
+  const ds = tongDaiChuoi(sau.chuoi);
+  const kep = (t: number, d: number) => Math.max(0, Math.min(t, Math.max(0, d - 0.05)));
+  if (!v || v.toanBai) return { t: kep(ds / 3, ds), toanBai: true };
+  // Lớp ngắn: lấy điểm giữa; vùng dài: lấy 0,5 s sau điểm đầu (chỗ thay đổi bắt đầu thấy được).
+  const t = v.b - v.a <= 2 ? (v.a + v.b) / 2 : v.a + 0.5;
+  return { t: kep(t, Math.min(dt || ds, ds || dt) || ds), toanBai: false };
+}
+
+export interface KhungSoSanh { t: number; toanBai: boolean; truoc: string | null; sau: string | null; loi?: string }
+
+/** Vẽ khung trước + sau tại cùng một giây (khung màu thật như bản xuất). */
+export async function veKhungSoSanh(mucId: string, pb: Pick<PhienBan, 'truoc' | 'sau'>): Promise<KhungSoSanh> {
+  const { t, toanBai } = giaySoSanh(pb.truoc, pb.sau);
+  const ve = async (d: DuAn): Promise<{ url: string | null; loi?: string }> => {
+    const r = await window.ctlt.khungMau(mucId, d, t).catch((e: unknown) => ({ ok: false, loi: (e as Error).message, url: undefined }));
+    return r.ok && r.url ? { url: r.url } : { url: null, loi: r.loi ?? 'Không vẽ được khung.' };
+  };
+  const [a, b] = await Promise.all([ve(pb.truoc), ve(pb.sau)]);
+  const loi = a.loi ?? b.loi;
+  return { t, toanBai, truoc: a.url, sau: b.url, ...(loi ? { loi } : {}) };
+}
+
+/** Lệnh quay về: thay dự án bằng trạng thái SAU lượt của phiên bản. */
+export const lenhQuayVe = (pb: Pick<PhienBan, 'id' | 'sau'>): Lenh => ({ loai: 'quayVePhienBan', duAn: pb.sau, id: pb.id });
+/** Khoá ⌘Z riêng (không gộp với lệnh tay trước đó). */
+export const khoaQuayVe = (id: string): string => `phien-ban:${id}:${Date.now()}`;
+
+/** "14:05" hôm nay, "15/12 14:05" ngày khác. */
+export function gioPhienBan(luc: number, bayGio = Date.now()): string {
+  const d = new Date(luc);
+  const n = new Date(bayGio);
+  const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  return d.toDateString() === n.toDateString() ? hm : `${d.getDate()}/${d.getMonth() + 1} ${hm}`;
+}

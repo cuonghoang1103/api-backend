@@ -54,6 +54,8 @@ export interface NguCanhTroLy {
 }
 
 const tron = (n: number) => Math.round(n * 1000) / 1000;
+/** Lệnh chỉ người dùng được ra (AI / MCP / công thức gọi ⇒ từ chối): quay về phiên bản thay CẢ dự án (L4b). */
+export const LENH_CHI_NGUOI: ReadonlySet<string> = new Set(['quayVePhienBan']);
 
 /** Bản tóm gọn của dự án cho mô hình đọc (bỏ mảng dài: vệt reframe, khoá dày…). */
 export function tomTatDuAn(n: NguCanhTroLy): unknown {
@@ -94,7 +96,8 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
     case 'doc_du_an':
       return { ketQua: tomTatDuAn(n) };
     case 'danh_sach_lenh':
-      return { ketQua: MO_TA_LENH };
+      // quayVePhienBan (L4b) chỉ người dùng bấm ⇒ không mời AI dùng.
+      return { ketQua: Object.fromEntries(Object.entries(MO_TA_LENH).filter(([k]) => !LENH_CHI_NGUOI.has(k))) };
     case 'doc_phu_de': {
       const tu = typeof o.tu === 'number' ? o.tu : 0;
       const den = typeof o.den === 'number' ? o.den : Infinity;
@@ -143,6 +146,7 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       const gop = luotGop ?? `ai-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const ra = ds.map((l) => {
         if (!((l as Lenh).loai in MO_TA_LENH)) return { loai: (l as Lenh).loai, loi: 'Không có lệnh này.' };
+        if (LENH_CHI_NGUOI.has((l as Lenh).loai)) return { loai: (l as Lenh).loai, loi: 'Quay về phiên bản chỉ người dùng làm (nút "Quay về" ở danh sách Phiên bản của khung Trợ lý, có hỏi xác nhận). Hãy chỉ cho họ bản nào (giờ / mã từ thao_tac {hanhDong:"phien_ban"}); muốn gỡ lượt vừa rồi thì nhắc ⌘Z.' };
         const truoc = JSON.stringify(n.duAn);
         const r = n.thucHien(boSungClipMoHinh(l as Lenh, n.duAn), gop);
         const khongDoi = !r.loi && JSON.stringify(r.duAn) === truoc;

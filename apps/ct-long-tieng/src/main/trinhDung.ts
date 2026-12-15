@@ -19,6 +19,9 @@ import path from 'node:path';
 import { batDauClip, cauTheoChuoi, tongDaiChuoi, viTriTrongChuoi } from '../shared/chuoi';
 import { matNguoiAnh, matNguoiVideo, theoDoiVung } from './tachNguoi';
 import { tamTai } from '../shared/reframe';
+import { locTuZoom, zoomCuaClip, zoomRaKhung } from '../shared/tuZoom';
+import { laDinhDangTieng, type DinhDangTieng } from '../shared/xuatTieng';
+import { chayXuatTieng } from './xuatTieng';
 import { kiemGlb, kiemLottie } from '../shared/lopDong';
 import { videoPhuMulticam } from '../shared/multicam';
 import { apVai } from '../shared/vai';
@@ -136,6 +139,8 @@ interface Phien {
   ra: string | null;
   /** Chuyển cảnh GL đã lấy khung (chỉ số clip đã kẹp, tên shader, số khung). */
   gl?: Array<{ i: number; ten: string; so: number }>;
+  /** Xuất CHỈ TIẾNG (I6b, main/xuatTieng.ts) — định dạng tệp ra. */
+  chiTieng?: DinhDangTieng;
 }
 
 const phien = new Map<string, Phien>();
@@ -151,7 +156,7 @@ export async function xuatMo(goc: string, mucId: string, c: unknown): Promise<{ 
   const id = crypto.randomUUID();
   const thuMucTam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-xuat-'));
   // Vai tắt (J2, shared/vai.ts) ⇒ ẩn/câm — cùng hàm với xem trước; không vai nào tắt thì giữ nguyên đối tượng.
-  phien.set(id, { mucId, duAn: apVai(chuanHoaDuAn(o.duAn)), soKhung, thuMucTam, proc: null, huy: false, ra: null, ...(laNhanXuat(o.nhan) ? { nhan: o.nhan } : {}) });
+  phien.set(id, { mucId, duAn: apVai(chuanHoaDuAn(o.duAn)), soKhung, thuMucTam, proc: null, huy: false, ra: null, ...(laNhanXuat(o.nhan) ? { nhan: o.nhan } : {}), ...(laDinhDangTieng(o.chiTieng) ? { chiTieng: o.chiTieng } : {}) });
   return { ok: true, phien: id };
 }
 
@@ -321,7 +326,7 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
       if (!tepAm) return (`Không tìm thấy tệp tiếng thay "${tt.muc}" (đã xoá khỏi thư viện?) — bỏ thay tiếng hoặc nhập lại tệp mic.`);
     }
     clipXuat.push({
-      tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: vuaTheo(vuaCua(n.rong, n.cao), c.theo, n.rong, n.cao),
+      tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: c.tuZoom ? vuaCua(n.rong, n.cao) : vuaTheo(vuaCua(n.rong, n.cao), c.theo, n.rong, n.cao),
       thoiLuongNguon: n.thoiLuong,
       ...(tepAm ? { tepAm } : {}),
       ...(tt ? { amLech: tt.lech, amToc: tt.toc } : {}),
@@ -330,6 +335,7 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
       ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),
       ...(c.onDinh ? { onDinh: true } : {}),
       ...(c.noiSuy ? { noiSuy: true } : {}),
+      ...zoomRaKhung(c.tuZoom, vuaCua(n.rong, n.cao), n.rong, n.cao),
     });
   }
   return { tepNguon, chuoi, tong, video, rong, cao, clipXuat };
@@ -429,6 +435,15 @@ export async function xuatChay(
   // Ghi nguồn: mọi mục kho đã dùng (lớp ảnh/lottie/3D, âm thanh phụ, LUT + lớp phủ) — cùng hàm với gói đăng bài.
   const kho = await docKho();
   const ghiNguon = ghiNguonChoDuAn(d, kho.muc).vanBan;
+  if (p.chiTieng) {
+    // Chỉ tiếng (I6b): cùng clip + âm phụ + xử lý tiếng như bản video; bỏ mọi phần hình.
+    const tm = duongDanMuc(goc, p.mucId);
+    if (!tm) return huyVoi('Không tìm thấy mục thư viện.');
+    return chayXuatTieng({
+      p, ma, bao, don: () => donPhien(ma), thuMuc: tm, base: tenGoc(video), tong, clip: clipXuat, amPhu: amPhuXuat, coTieng: d.amThanh.ranh !== 'tat', ghiNguon: ghiNguon || null,
+      xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null, lamRoGiong: !!d.amThanh.lamRoGiong, ...(d.amThanh.lamSach ? { lamSach: d.amThanh.lamSach } : {}) },
+    });
+  }
 
   // Chuyển cảnh GL: mọi chỗ nối GL phải có đủ khung renderer đã vẽ (bước xuatCanhGL ⇒ xuatKhungCanh).
   const btGL = boTriClip(clipXuat);
@@ -620,7 +635,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   const rN = dt.rong ?? 1920;
   const cN = dt.cao ?? 1080;
   const vua: VuaKhung = Math.abs(rN / cN - tl) < 0.01 ? { kieu: 'gian' } : d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
-  const tamR = vua.kieu === 'cat' ? tamTai(c.theo ?? [], vt.tn) : null;
+  const tamR = vua.kieu === 'cat' && !c.tuZoom ? tamTai(c.theo ?? [], vt.tn) : null;
   if (vua.kieu === 'cat' && tamR) {
     vua.x = Math.floor(Math.min(rN - vua.rong, Math.max(0, tamR[0] * rN - vua.rong / 2)) / 2) * 2;
     vua.y = Math.floor(Math.min(cN - vua.cao, Math.max(0, tamR[1] * cN - vua.cao / 2)) / 2) * 2;
@@ -643,7 +658,10 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   }
   const lut = d.mau.lut ? await tepTrongKho(d.mau.lut) : null;
   const lopPhu = d.mau.lopPhu ? await tepTrongKho(d.mau.lopPhu.tep) : null;
-  const loc = [...locVua('[0:v]', vua, W, H, '[v0]', 'format=yuv420p')];
+  // Tự zoom (I6b) ở giây này: một khoá tĩnh, cùng bộ lọc với bản xuất.
+  const zmT = zoomCuaClip(c, vt.tn);
+  const zmLoc = zmT ? locTuZoom(zoomRaKhung([[0, zmT.z, zmT.cx, zmT.cy]], vua, rN, cN).zoom ?? [], W, H) : '';
+  const loc = [...locVua('[0:v]', vua, W, H, '[v0]', `${zmLoc ? `${zmLoc},` : ''}format=yuv420p`)];
   if (lopPhu && d.mau.lopPhu) {
     loc.push(...locMau(d.mau, lut, '[v0]', '[m0]'));
     loc.push(`[1:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},format=gbrp[lp]`, '[m0]format=gbrp[m1]', `[m1][lp]blend=all_mode=${BLEND_FFMPEG[d.mau.lopPhu.cheDo]}:all_opacity=${d.mau.lopPhu.doMo}[ra]`);

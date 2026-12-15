@@ -22,6 +22,7 @@ import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, typ
 import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
 import { chuanHoaKfAm, chuanHoaMixer, type DiemAm, type Mixer } from './mixer';
+import { chuanHoaTuZoom, type DiemZoom } from './tuZoom';
 import { chuanHoaMulticam, type Multicam } from './multicam';
 import { chuanHoaCauHinhVai, chuanHoaDsKhoi, chuanHoaNhomMuc, donKhoi, type CauHinhVai, type Khoi } from './vai';
 
@@ -296,6 +297,8 @@ export interface Clip {
   xoaPhong?: 'mo' | 'den' | 'trang' | 'xanh';
   /** Reframe theo người: vệt tâm [giây nguồn, cx, cy] (chuẩn 0..1 của khung nguồn) — vùng cắt chạy theo. */
   theo?: Array<[number, number, number]>;
+  /** Tự zoom theo con trỏ (I6b, `shared/tuZoom.ts`): khoá [giây nguồn, z, cx, cy] — có thì `theo` không dùng. */
+  tuZoom?: DiemZoom[];
   /** Chống rung (deshake) khi xuất. */
   onDinh?: boolean;
   /** Slow-mo mượt: nội suy khung (minterpolate) khi clip chậm hơn 1×. */
@@ -671,6 +674,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(chuanHoaKfAm(o.kfAm) ? { kfAm: chuanHoaKfAm(o.kfAm)! } : {}),
     ...(chuanHoaLook(o.look) ? { look: chuanHoaLook(o.look)! } : {}),
     ...(chuanHoaTheo(o.theo) ? { theo: chuanHoaTheo(o.theo) } : {}),
+    ...(chuanHoaTuZoom(o.tuZoom) ? { tuZoom: chuanHoaTuZoom(o.tuZoom)! } : {}),
     ...chuanHoaNhomMuc(o),
   };
 }

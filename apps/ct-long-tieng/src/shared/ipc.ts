@@ -40,6 +40,7 @@ export interface TrangThaiHangDemIpc {
 }
 import type { DoBanXuat } from './soatBanXuat';
 import type { KetQuaQuay, NguonManHinh, QuyenMay, TienDoQuay, TrangThaiQuayMay } from './quay';
+import type { DinhDangTieng } from './xuatTieng';
 
 /** Kết quả đồng bộ theo sóng âm của một cặp nguồn (main/dongBoNguon.ts). */
 export type KetQuaDongBoNguon = KetQuaKhop & { thoiLuongA: number; thoiLuongB: number; catBot: boolean; msTinh: number };
@@ -191,6 +192,9 @@ export const KENH = {
   quayPhimTat: 'ctlt:quay-phim-tat',
   quayPhim: 'ctlt:quay-phim',
   quayTienDo: 'ctlt:quay-tien-do',
+  // Tự zoom theo con trỏ + xuất chỉ tiếng (I6b)
+  docConTro: 'ctlt:doc-con-tro',
+  dinhDangTieng: 'ctlt:dinh-dang-tieng',
 } as const;
 
 export interface TuyChonViec {
@@ -306,6 +310,8 @@ export interface CauHinhXuat {
   soKhung: number;
   /** Nhãn preset gắn vào tên tệp (`… [TikTok 9x16].mp4`); thiếu = `[chỉnh sửa]`. */
   nhan?: string;
+  /** Xuất CHỈ TIẾNG (I6b): m4a | mp3 | wav — bỏ phần hình, cùng chuỗi trộn tiếng + LUFS. */
+  chiTieng?: DinhDangTieng;
 }
 
 export interface TienDoXuat {
@@ -556,6 +562,12 @@ export interface CtltApi {
   quayPhimTat(bat: boolean): Promise<{ ok: boolean; phim: string[] }>;
   onQuayPhim(cb: (phim: 'quay' | 'tam-dung') => void): () => void;
   onQuayTienDo(cb: (t: TienDoQuay) => void): () => void;
+
+  // ── Tự zoom theo con trỏ + xuất chỉ tiếng (I6b)
+  /** Rãnh con trỏ của bản quay (`<mục>/quay/con-tro.json`), đã đổi sang toạ độ + giây của video chính. */
+  docConTro(mucId: string): Promise<{ ok: boolean; loi?: string; mau?: Array<[number, number, number]> }>;
+  /** Định dạng xuất chỉ tiếng ffmpeg trên máy này làm được (mp3 cần libmp3lame). */
+  dinhDangTieng(): Promise<DinhDangTieng[]>;
 
   /** Lịch đăng bài (đợt N) — hợp đồng ở shared/dangBaiIpc.ts. Không có token nào đi chiều main ⇒ renderer. */
   dangBai: DangBaiApi;

@@ -174,6 +174,8 @@ const api: CtltApi = {
     ipcRenderer.on(KENH.tuLieuDoi, f);
     return () => { ipcRenderer.removeListener(KENH.tuLieuDoi, f); };
   },
+  docConTro: (id) => goi(KENH.docConTro, id),
+  dinhDangTieng: () => goi(KENH.dinhDangTieng),
   quayTrangThai: () => goi(KENH.quayTrangThai),
   quayXinQuyen: (loai) => goi(KENH.quayXinQuyen, loai),
   quayMoCaiDatQuyen: (loai) => goi(KENH.quayMoCaiDatQuyen, loai),

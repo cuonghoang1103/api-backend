@@ -7,6 +7,8 @@
  *   concat n clip ⇒ [vc][ac] → overlay luồng ảnh phủ (thời gian DỰNG, concat demuxer) → yuv420p
  */
 import { bieuThucTheo, rutGon } from './reframe';
+import { locTuZoom } from './tuZoom';
+import { DINH_DANG_TIENG, type DinhDangTieng } from './xuatTieng';
 import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip, locThemChuyen, type HieuUngNhip, type MauToanBai } from './hieuUng';
 import { chuoiLamSach, type LamSachThu } from './lamSachThu';
 import { chanFfmpeg, chuoiKenhFfmpeg, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
@@ -45,6 +47,8 @@ export interface ClipXuat {
   onDinh?: boolean;
   /** Nội suy khung (minterpolate) — slow-mo mượt. */
   noiSuy?: boolean;
+  /** Tự zoom theo con trỏ (I6b): khoá {giây NGUỒN, z, tâm x/y chuẩn 0..1 của KHUNG RA} — chỉ với vua 'gian' / 'cat'. */
+  zoom?: Array<{ t: number; z: number; x: number; y: number }>;
 }
 
 /** Âm thanh phụ (nhạc nền / hiệu ứng từ kho) trộn lên tiếng của bản dựng. */
@@ -147,6 +151,8 @@ export interface ThamSoXuat {
   nhip?: { n: HieuUngNhip; moc: number[] };
   /** Lượt 1 của bản xuất có tách người: chỉ dựng hình nền đã chỉnh màu (không tiếng, không phủ) ra `ra`. */
   chiHinh?: boolean;
+  /** Xuất CHỈ TIẾNG (I6b, shared/xuatTieng.ts): bỏ mọi phần hình, cùng chuỗi trộn tiếng / LUFS / chặn đỉnh. */
+  chiTieng?: DinhDangTieng;
   /** Lượt 2: hình nền đã dựng sẵn ở lượt 1 — thay cả chuỗi hình (tiếng vẫn dựng từ clip). */
   nenSan?: string;
   /** Mặt nạ người (video xám, cùng thời gian với hình nền) + lớp phủ đặt SAU người + đoạn xoá phông. */
@@ -247,6 +253,8 @@ export const doiSoTach = (tach: Array<[string, string]>): string[] => tach.flatM
 
 export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (!t.clip.length) throw new Error('Không còn đoạn nào để xuất — rãnh video chính đang trống.');
+  // Chỉ tiếng: bỏ mọi đầu vào chỉ phục vụ hình (ảnh phủ, phụ đề mềm, video phủ, tách người, GL…) — tiếng giữ nguyên.
+  if (t.chiTieng) t = { clip: t.clip, amPhu: t.amPhu, rong: 2, cao: 2, fps: t.fps, coTieng: t.coTieng, dsPhu: null, phuDeMem: [], maHoa: t.maHoa, chatLuong: t.chatLuong, ra: t.ra, chiTieng: t.chiTieng, ...(t.xuLyAm ? { xuLyAm: t.xuLyAm } : {}) };
   const args: string[] = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-progress', 'pipe:1', '-nostats'];
   const bt = boTriClip(t.clip);
   t.clip.forEach((c, i) => args.push('-ss', s3(c.a - bt[i].tT), '-t', s3(c.b - c.a + bt[i].tT + bt[i].tS), '-i', c.tep));
@@ -328,7 +336,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       { tu: c.b - goc, den: c.b - goc + b.tS, v: b.vS },
     ];
     const daiTong = b.padT + b.tT / b.vT + b.dai + b.tS / b.vS + b.padS;
-    if (!t.nenSan) {
+    if (!t.nenSan && !t.chiTieng) {
       // Vệt reframe: giây nguồn ⇒ giây của luồng sau khi đổi tốc độ (vùng cắt nằm sau bước tốc độ).
       const raTai = (u: number) => { let o = 0; for (const p of phan) { if (u <= p.tu) break; o += (Math.min(u, p.den) - p.tu) / p.v; } return o; };
       const vua: VuaKhung = c.vua.kieu === 'cat' && c.vua.theo?.length ? { ...c.vua, theo: c.vua.theo.map((p) => ({ ...p, t: raTai(p.t - goc) })) } : c.vua;
@@ -339,6 +347,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
         c.noiSuy && cham ? `minterpolate=fps=${t.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1` : `fps=${t.fps}`,
         'format=yuv420p',
       ];
+      // Tự zoom (I6b): SAU fps (khung đều — bản quay VFR đứng yên lâu vẫn có khung để zoom chạy), giờ của luồng như vệt reframe.
+      const zm = c.zoom?.length && c.vua.kieu !== 'nen-mo' ? locTuZoom(c.zoom.map((p) => ({ ...p, t: raTai(p.t - goc) })), W, H) : '';
+      if (zm) hau.splice(hau.length - 1, 0, zm);
       if (b.padT > 0.001 || b.padS > 0.001) hau.push(`tpad=start_mode=clone:start_duration=${s3(b.padT)}:stop_mode=clone:stop_duration=${s3(b.padS)}`);
       const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
       loc.push(...locVua(vVao, vua, W, H, `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
@@ -383,7 +394,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     return args;
   }
   if (t.nenSan) loc.push(`[${iNen}:v]setpts=PTS-STARTPTS,fps=${t.fps},format=yuv420p,trim=duration=${s3(tong)}[vc]`);
-  else {
+  else if (!t.chiTieng) {
     // Ghép hình: nối thẳng, hoặc xfade ở chỗ có chuyển cảnh (tay cầm hai bên ⇒ thời lượng không đổi).
     let cur = '[v0]';
     let T = 0;
@@ -570,6 +581,11 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     if (chan) { loc.push(`${ra}${chan}[alm]`); ra = '[alm]'; }
     if (tk.master) { loc.push(`${ra}asplit=2[almx][almt]`); ra = '[almx]'; tach.push(['[almt]', tk.master]); }
     nhanAm = ra;
+  }
+  if (t.chiTieng) {
+    if (!coAmRa) throw new Error('Bản dựng không có tiếng (rãnh âm thanh đang tắt, không nhạc nền) — không có gì để xuất.');
+    args.push('-filter_complex', loc.join(';'), '-map', nhanAm, '-vn', ...DINH_DANG_TIENG[t.chiTieng].doiSo, t.ra);
+    return args;
   }
   tangHoa.forEach((h, j) => {
     // Hoà trộn: trộn cả khung (RGB phẳng) theo chế độ, rồi chỉ giữ chỗ lớp có hình (alpha của tầng).

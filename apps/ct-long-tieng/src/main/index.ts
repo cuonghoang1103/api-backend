@@ -31,6 +31,8 @@ import { docGiayPhepKho, docKho, taiMucKho, tepTrongKho } from './khoStudio';
 import { khoVideoVaoThuVien } from './khoVideo';
 import { nhipCuaTep } from './nhip';
 import { dongBoHaiTep } from './dongBoNguon';
+import { docConTro } from './tuZoom';
+import { dinhDangTiengCo } from './xuatTieng';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
@@ -634,6 +636,9 @@ function dangKyIpc(): void {
   // ── Quay (I1) ──
   const baoQuay = (t: unknown) => { if (cuaSo && !cuaSo.isDestroyed()) cuaSo.webContents.send(KENH.quayTienDo, t); };
   xuLy(KENH.quayTrangThai, () => quay.trangThai(hang.thuMucKetQua));
+  // ── Tự zoom theo con trỏ + xuất chỉ tiếng (I6b) ──
+  xuLy(KENH.docConTro, (id: unknown) => { const m = kiemMucId(id); return m ? docConTro(hang.thuMucKetQua, m) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  xuLy(KENH.dinhDangTieng, () => dinhDangTiengCo());
   xuLy(KENH.quayXinQuyen, (loai: unknown) => quay.xinQuyen(loai));
   xuLy(KENH.quayMoCaiDatQuyen, (loai: unknown) => quay.moCaiDatQuyen(loai));
   xuLy(KENH.quayNguon, () => quay.dsNguon());

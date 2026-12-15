@@ -1,0 +1,14 @@
+[
+  {
+    "name": "tu_zoom_con_tro",
+    "description": "TỰ ZOOM THEO CON TRỎ (kiểu Screen Studio) cho video QUAY MÀN HÌNH bằng hộp Quay của app (mục có quay/con-tro.json): con trỏ dừng / đi chậm trong một vùng ≥ 1 s ⇒ zoom vào quanh con trỏ (mucDo 1.2–3, mặc định 2), chuyển sang chỗ gần (nghỉ < 2 s) ⇒ giữ zoom và lia theo, đi xa ⇒ zoom ra; chuyển động mượt (ease in-out), khung không lộ ra ngoài ảnh. toiDa = số lượt zoom tối đa (mặc định 30, giữ các lượt dài nhất). Áp cho mọi clip của video chính, một bước ⌘Z; gọi lại = thay kết quả cũ. Trả các lượt theo giây DỰNG. Bỏ: thuc_hien_lenh {loai: \"xoaTuZoom\"}. Bản quay một CỬA SỔ (không phải cả màn hình) thì không dùng được.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mucDo": { "type": "number", "minimum": 1.2, "maximum": 3 },
+        "toiDa": { "type": "integer", "minimum": 1, "maximum": 100 }
+      },
+      "additionalProperties": false
+    }
+  }
+]

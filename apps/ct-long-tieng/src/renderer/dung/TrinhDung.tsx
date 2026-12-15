@@ -5,6 +5,9 @@
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { tamTai } from '../../shared/reframe';
+import { vungSauZoom, zoomCuaClip } from '../../shared/tuZoom';
+import type { DinhDangTieng } from '../../shared/xuatTieng';
+import { GoiYTuZoom } from './TuZoomConTro';
 import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi } from '../../shared/chuoi';
 import { duAnMoi, HOA_TRON, tiLeKhung, vungCat, type CauTg, type Clip, type DuAn, type HoaTron, type Lop } from '../../shared/duAn';
 import { useAmPhuXemTruoc, useTiengTach } from './amXemTruoc';
@@ -484,9 +487,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   // Trợ lý AI: phục vụ công cụ MCP bằng ngữ cảnh mới nhất (dự án đọc thẳng từ lịch sử ⇒ thấy ngay lệnh vừa chạy).
   const { kho: khoTroLy } = useKho();
   const nguCanhTroLy = useRef<() => NguCanhTroLy | null>(() => null);
-  const [xuatTuDong, datXuatTuDong] = useState<{ preset: MaPreset[]; ban?: BanXuatRieng[]; n: number } | null>(null);
+  const [xuatTuDong, datXuatTuDong] = useState<{ preset: MaPreset[]; ban?: BanXuatRieng[]; tieng?: DinhDangTieng; n: number } | null>(null);
   useEffect(() => {
-    const f = (e: Event) => { const d = (e as CustomEvent<{ tuXuat?: boolean; preset?: MaPreset[]; ban?: BanXuatRieng[] } | null>).detail; video.current?.pause(); datXuatTuDong(d?.tuXuat ? { preset: d.preset ?? [], ...(d.ban?.length ? { ban: d.ban } : {}), n: Date.now() } : null); datMoXuat(true); };
+    const f = (e: Event) => { const d = (e as CustomEvent<{ tuXuat?: boolean; preset?: MaPreset[]; ban?: BanXuatRieng[]; tieng?: DinhDangTieng } | null>).detail; video.current?.pause(); datXuatTuDong(d?.tuXuat ? { preset: d.preset ?? [], ...(d.ban?.length ? { ban: d.ban } : {}), ...(d.tieng ? { tieng: d.tieng } : {}), n: Date.now() } : null); datMoXuat(true); };
     window.addEventListener('ctlt-mo-xuat', f);
     return () => window.removeEventListener('ctlt-mo-xuat', f);
   }, []);
@@ -630,6 +633,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
       {tour && <Tour xong={() => datTour(false)} />}
       <HopSoatGoi mucId={mucId} tua={tua} baoToast={baoToast} />
+      <GoiYTuZoom mucId={mucId} duAn={duAn} thucHien={thucHien} baoToast={baoToast} />
       {moTuDung && <HopTuDung mucId={mucId} tieuDe={m.tieuDe} dong={() => datMoTuDung(false)} baoToast={baoToast} />}
       {moXuat && (
         <HopXuat
@@ -696,15 +700,18 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
 
   // Đặt video trong khung ra: giãn thẳng / cắt theo vùng / vừa khung trên nền mờ.
   let kieuVideo: React.CSSProperties = { left: 0, top: 0, width: '100%', height: '100%', objectFit: 'fill' };
-  if (cheDo === 'cat') {
-    const c = vungCat(vw, vh, R, duAn.xuat.reX, duAn.xuat.reY);
+  // Tự zoom theo con trỏ (I6b): cùng khoá + đường cong với bản xuất (shared/tuZoom.ts); nền mờ thì không zoom.
+  const vt = viTriTrongChuoi(duAn.chuoi, t);
+  const zm = vt && cheDo !== 'nen-mo' ? zoomCuaClip(duAn.chuoi[vt.i], vt.tn) : null;
+  if (cheDo === 'cat' || zm) {
+    let c = cheDo === 'cat' ? vungCat(vw, vh, R, duAn.xuat.reX, duAn.xuat.reY) : { x: 0, y: 0, rong: vw, cao: vh };
     // Reframe theo người: vùng cắt dời theo vệt tâm của clip đang phát (cùng công thức với bản xuất).
-    const vt = viTriTrongChuoi(duAn.chuoi, t);
-    const tam = vt ? tamTai(duAn.chuoi[vt.i].theo ?? [], vt.tn) : null;
+    const tam = vt && cheDo === 'cat' && !duAn.chuoi[vt.i].tuZoom ? tamTai(duAn.chuoi[vt.i].theo ?? [], vt.tn) : null;
     if (tam) {
       c.x = Math.min(vw - c.rong, Math.max(0, tam[0] * vw - c.rong / 2));
       c.y = Math.min(vh - c.cao, Math.max(0, tam[1] * vh - c.cao / 2));
     }
+    if (zm) c = vungSauZoom(c, vw, vh, zm);
     const k = fw / c.rong;
     kieuVideo = { left: -c.x * k, top: -c.y * k, width: vw * k, height: vh * k, objectFit: 'fill' };
   } else if (cheDo === 'nen-mo') {

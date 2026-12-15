@@ -220,4 +220,20 @@ describe('vietDsPhu / docTienDo / docDacTinh', () => {
     expect(l).toContain('[hx0][hm0]alphamerge[hy0]');
     expect(l.indexOf('[ho0]')).toBeLessThan(l.indexOf('[phu]overlay'));
   });
+  it('chiTieng (I6b): chỉ map tiếng đã trộn + chuẩn LUFS, không hình, không phủ, đúng bộ mã hoá', () => {
+    const nhac = { tep: '/k/nhac.mp3', a: 0, batDau: 0, dai: 15, lapLai: true, heSo: 0.5, moVao: 0, moRa: 0, kieu: 'nhac' as const };
+    for (const [dd, ma, f] of [['m4a', 'aac', 'ipod'], ['mp3', 'libmp3lame', 'mp3'], ['wav', 'pcm_s16le', 'wav']] as const) {
+      const a = dungLenhXuat({ ...goc, dsPhu: '/tmp/ds.txt', amPhu: [nhac], xuLyAm: { khuNhieu: false, giamNhacKhiNoi: true, lufs: -14 }, ra: `/v/a [âm thanh].${dd}.part`, chiTieng: dd });
+      const l = loc(a);
+      expect(l).toContain('loudnorm=I=-14');
+      expect(l).toContain('[a0][a1]concat=n=2:v=0:a=1[ac]');
+      expect(l).not.toMatch(/concat=n=2:v=1|overlay|scale=|\[vg\]/);
+      expect(a).not.toContain('/tmp/ds.txt');
+      expect(a).toContain('-vn');
+      expect(a[a.indexOf('-c:a') + 1]).toBe(ma);
+      expect(a.slice(-3)).toEqual(['-f', f, `/v/a [âm thanh].${dd}.part`]);
+      expect(a.filter((x) => x === '-map')).toHaveLength(1);
+    }
+    expect(() => dungLenhXuat({ ...goc, coTieng: false, chiTieng: 'm4a' })).toThrow(/không có tiếng/);
+  });
 });

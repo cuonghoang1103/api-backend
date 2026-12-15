@@ -13,6 +13,8 @@ import { lamMuotTheo, rutGon } from '../../shared/reframe';
 import { daiDung, dungTai } from '../../shared/toc';
 import { tepAnhCua } from '../../shared/kho';
 import { PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
+import { DINH_DANG_TIENG, laDinhDangTieng, PRESET_TIENG } from '../../shared/xuatTieng';
+import { tomTatTuZoom } from '../../shared/tuZoom';
 import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimeline, type KieuChuDongPD, type Tu } from '../../shared/phuDeDong';
 import { dichLenh, docMauDuAnKho, thayThamChieu, docPresetMotion, MAU_DU_AN, type MaMauDuAn, type MauDuAn } from '../../shared/mauDuAn';
 import { urlKho } from './KhoLuoi';
@@ -64,7 +66,7 @@ export function tomTatDuAn(n: NguCanhTroLy): unknown {
       id: c.id, nguon: c.nguon || '(video chính)', tenNguon: n.tenNguon(c.nguon), a: c.a, b: c.b,
       ...(c.toc && c.toc !== 1 ? { toc: c.toc } : {}), ...(c.duongCong ? { duongCong: c.duongCong } : {}),
       ...(c.chuyen ? { chuyen: c.chuyen } : {}), ...(c.chuyenDong ? { chuyenDong: c.chuyenDong } : {}),
-      ...(c.xoaPhong ? { xoaPhong: c.xoaPhong } : {}), ...(c.theo ? { reframeTheoNguoi: true } : {}), ...(c.tat ? { tat: true } : {}),
+      ...(c.xoaPhong ? { xoaPhong: c.xoaPhong } : {}), ...(c.theo ? { reframeTheoNguoi: true } : {}), ...(c.tuZoom ? { tuZoomConTro: `${tomTatTuZoom(c.tuZoom).length} lượt` } : {}), ...(c.tat ? { tat: true } : {}),
     })),
     lop: d.lop.map((l) => {
       const { khoa, ...con } = l as typeof l & { khoa?: unknown[] };
@@ -201,17 +203,22 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
       return x.loi ? { loi: x.loi } : { ketQua: `Đã cắt ${r.khoang.length} chỗ, bản dựng ${tron(truoc)} → ${tron(tongDaiChuoi(x.duAn.chuoi))} giây.` };
     }
     case 'mo_xuat': {
-      const ds = (Array.isArray(o.preset) ? o.preset : o.preset ? [o.preset] : []).filter((x): x is MaPreset => typeof x === 'string' && x in PRESET_XUAT).slice(0, 5);
-      if ((Array.isArray(o.preset) ? o.preset.length : o.preset ? 1 : 0) !== ds.length) return { loi: `Preset không hợp lệ. Có: ${Object.keys(PRESET_XUAT).join(', ')}.` };
+      // Preset "am_thanh" (I6b) = bản CHỈ TIẾNG (m4a/mp3/wav) — xuất trước các bản video nếu có cả hai.
+      const vaoP = Array.isArray(o.preset) ? o.preset : o.preset ? [o.preset] : [];
+      const tieng = vaoP.includes(PRESET_TIENG) ? (laDinhDangTieng(o.dinhDangTieng) ? o.dinhDangTieng : 'm4a') : undefined;
+      if (o.dinhDangTieng !== undefined && !laDinhDangTieng(o.dinhDangTieng)) return { loi: `dinhDangTieng phải là ${Object.keys(DINH_DANG_TIENG).join(' | ')}.` };
+      if (tieng && !(await window.ctlt.dinhDangTieng()).includes(tieng)) return { loi: `ffmpeg trên máy này không xuất được ${DINH_DANG_TIENG[tieng].ten} — chọn m4a hoặc wav.` };
+      const ds = vaoP.filter((x): x is MaPreset => typeof x === 'string' && x in PRESET_XUAT).slice(0, 5);
+      if (vaoP.filter((x) => x !== PRESET_TIENG).length !== ds.length) return { loi: `Preset không hợp lệ. Có: ${[...Object.keys(PRESET_XUAT), PRESET_TIENG].join(', ')}.` };
       const gop = luotGop ?? `ai-${Date.now()}`;
       if (o.khung === 'goc' || o.khung === '16:9' || o.khung === '9:16' || o.khung === '1:1') n.thucHien({ loai: 'datKhung', khung: o.khung }, gop);
       if (o.chatLuong === '720p' || o.chatLuong === '1080p') n.thucHien({ loai: 'datXuat', chatLuong: o.chatLuong }, gop);
       const tuXuat = o.tuXuat !== false;
       if (tuXuat && trangThaiXuatAi.dang) return { loi: 'Đang có bản xuất chạy — gọi trang_thai_xuat.' };
       if (tuXuat) { trangThaiXuatAi.dang = true; trangThaiXuatAi.ban = []; }
-      window.dispatchEvent(new CustomEvent('ctlt-mo-xuat', { detail: tuXuat ? { tuXuat: true, preset: ds } : null }));
+      window.dispatchEvent(new CustomEvent('ctlt-mo-xuat', { detail: tuXuat ? { tuXuat: true, preset: ds, ...(tieng ? { tieng } : {}) } : null }));
       return { ketQua: tuXuat
-        ? `Đã bắt đầu xuất ${ds.length ? ds.map((x) => PRESET_XUAT[x].ten).join(' + ') : `khung ${n.duAn.xuat.khung} ${n.duAn.xuat.chatLuong}`} — bản xuất là tệp MỚI cạnh video gốc. Gọi trang_thai_xuat để theo dõi (thường 1–3 phút cho video ngắn).`
+        ? `Đã bắt đầu xuất ${[...(tieng ? [`âm thanh ${DINH_DANG_TIENG[tieng].ten}`] : []), ...ds.map((x) => PRESET_XUAT[x].ten)].join(' + ') || `khung ${n.duAn.xuat.khung} ${n.duAn.xuat.chatLuong}`} — bản xuất là tệp MỚI cạnh video gốc. Gọi trang_thai_xuat để theo dõi (thường 1–3 phút cho video ngắn).`
         : 'Đã mở hộp Xuất video để người dùng bấm.' };
     }
     case 'trang_thai_xuat':

@@ -22,6 +22,8 @@ import { canhBaoDoDai, PRESET_XUAT, type MaPreset } from '../../shared/presetXua
 import { trangThaiXuatAi } from './troLyCongCu';
 import type { BanXuatRieng } from './congCu/g1';
 import { moSoat } from './SoatGoiDangBai';
+import { ChonXuatTieng } from './ChonXuatTieng';
+import { DINH_DANG_TIENG, laTepTieng, type DinhDangTieng } from '../../shared/xuatTieng';
 
 type KetXuat = { ok: boolean; tep?: string; loi?: string };
 
@@ -33,9 +35,11 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   mucId: string; duAn: DuAn; tong: number; vw: number; vh: number; cauVi: CauTg[]; cauGoc: CauTg[]; khoAnh: KhoAnh;
   dong: () => void; moPhat: (p: MoPhat) => void; baoToast: (m: string) => void; thucHien: ThucHien;
   /** Trợ lý AI nhờ xuất: chạy ngay khi mở (preset rỗng = theo khung/chất lượng của dự án). */
-  tuDong?: { preset: MaPreset[]; ban?: BanXuatRieng[] } | null;
+  tuDong?: { preset: MaPreset[]; ban?: BanXuatRieng[]; tieng?: DinhDangTieng } | null;
 }) {
   const [chonPreset, datChonPreset] = useState<MaPreset[]>(tuDong?.preset ?? []);
+  /** Xuất CHỈ TIẾNG (I6b): định dạng đang chọn, null = không. */
+  const [chonTieng, datChonTieng] = useState<DinhDangTieng | null>(tuDong?.tieng ?? null);
   const [luot, datLuot] = useState<{ i: number; n: number; ten: string } | null>(null);
   const cho = useRef(new Map<string, (k: KetXuat) => void>());
   const [td, datTd] = useState<TienDoXuat | null>(null);
@@ -69,13 +73,23 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
 
   /** Xuất MỘT bản theo `dVao` (khung/chất lượng lấy từ dVao.xuat) — trả khi ffmpeg xong/lỗi/huỷ. */
   const chung = { tong, cauVi, cauGoc };
-  const xuatMot = async (dVao: DuAn, nhan?: string, rieng?: BanXuatRieng): Promise<KetXuat> => {
+  const xuatMot = async (dVao: DuAn, nhan?: string, rieng?: BanXuatRieng, chiTieng?: DinhDangTieng): Promise<KetXuat> => {
     // Biến thể (hook A/B…): chuỗi khác bản đang mở ⇒ độ dài + phụ đề trên timeline của riêng nó.
     const { tong, cauVi, cauGoc } = rieng ?? chung;
     datLoi(null);
     datTd(null);
     if (!dVao.chuoi.length || tong < 0.05) { datLoi('Không còn đoạn nào để xuất.'); return { ok: false, loi: 'Không còn đoạn nào để xuất.' }; }
     batDauLuc.current = Date.now();
+    if (chiTieng) {
+      // Chỉ tiếng (I6b): không vẽ ảnh phủ — main dựng đúng chuỗi trộn tiếng của bản video rồi mã hoá m4a/mp3/wav.
+      const mo = await window.ctlt.xuatMo(mucId, { duAn: dVao, soKhung: 0, chiTieng });
+      if (!mo.ok || !mo.phien) { datLoi(mo.loi ?? 'Không mở được phiên xuất.'); return { ok: false, loi: mo.loi ?? 'Không mở được phiên xuất.' }; }
+      phien.current = mo.phien;
+      const ket = new Promise<KetXuat>((r) => cho.current.set(mo.phien!, r));
+      const r = await window.ctlt.xuatChay(mo.phien, []);
+      if (!r.ok) { phien.current = null; cho.current.delete(mo.phien); datLoi(r.loi ?? 'Không bắt đầu được ffmpeg.'); return { ok: false, loi: r.loi ?? 'Không bắt đầu được ffmpeg.' }; }
+      return ket;
+    }
     let duAn = dVao;
     const { rong, cao } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, vw, vh);
     // Sticker động: giải mã đủ khung trước, đánh dấu lớp "động" để mỗi khung hình một ảnh phủ.
@@ -155,7 +169,16 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   };
 
   /** Xuất một hoặc nhiều preset liền nhau (không đổi dự án — mỗi bản một khung riêng). */
-  const xuat = async (ds: MaPreset[] = chonPreset): Promise<KetXuat[]> => {
+  const xuat = async (ds: MaPreset[] = chonPreset, tieng: DinhDangTieng | null = chonTieng): Promise<KetXuat[]> => {
+    if (tieng) {
+      // Bản chỉ tiếng đi trước; chỉ có nó ⇒ không xuất thêm bản video theo cài đặt dự án.
+      if (tuDong) trangThaiXuatAi.ban.push({ preset: `am_thanh ${tieng}`, giai: 'chuan-bi', phanTram: 0 });
+      datLuot(ds.length ? { i: 0, n: ds.length + 1, ten: `Âm thanh ${DINH_DANG_TIENG[tieng].ten}` } : null);
+      const k = await xuatMot(duAn, undefined, undefined, tieng);
+      if (!k.ok || !ds.length) { datLuot(null); return [k]; }
+      const sau = await xuat(ds, null);
+      return [k, ...sau];
+    }
     if (tuDong?.ban?.length) {
       const ra: KetXuat[] = [];
       for (const [i, b] of tuDong.ban.entries()) {
@@ -188,7 +211,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   useEffect(() => {
     if (!tuDong || daTuDong.current) return;
     daTuDong.current = true;
-    void xuat(tuDong.preset).then((ds) => {
+    void xuat(tuDong.preset, tuDong.tieng ?? null).then((ds) => {
       trangThaiXuatAi.dang = false;
       const loi = ds.find((x) => !x.ok);
       for (const [i, k] of ds.entries()) { const b = trangThaiXuatAi.ban[i]; if (b) Object.assign(b, { giai: k.ok ? 'xong' : 'loi', ...(k.ok ? { phanTram: 100 } : {}), ...(k.tep ? { tep: k.tep } : {}), ...(k.loi ? { loi: k.loi } : {}) }); }
@@ -244,6 +267,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
               <button aria-pressed={duAn.xuat.chatLuong === '1080p'} onClick={() => thucHien({ loai: 'datXuat', chatLuong: '1080p' })}>1080p</button>
             </div>
             <ChonMaHoa />
+            <ChonXuatTieng chon={chonTieng} dat={datChonTieng} coVideo={chonPreset.length > 0} />
             <span className="nhan">Kích thước</span><span className="so">{rong}×{cao} · mp4 + AAC</span>
             <span className="nhan">Độ dài</span><span className="so">{dinhDangThoiLuong(tong)}{duAn.chuoi.length > 1 ? ` · ghép ${duAn.chuoi.length} clip` : ''}</span>
             <span className="nhan">Lớp phủ</span><span>{duAn.lop.filter((l) => !l.an).length} lớp{duAn.phuDe.bat ? ' + phụ đề cứng' : ''}</span>
@@ -287,14 +311,14 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
           {!dangChay && td?.giai === 'xong' && (
             <>
               <button className="nut" onClick={() => td.tep && void window.ctlt.hienTep(mucId, td.tep)}>{Icon.thuMuc(14)} Hiện trong Finder</button>
-              <button className="nut" onClick={() => { const ten = td.tep?.split('/').pop(); dong(); moSoat(ten); }}>Soát trước khi giao</button>
-              <button className="nut chinh" onClick={() => void xemBan()}>{Icon.phat(12)} Xem bản xuất</button>
+              {!laTepTieng(td.tep) && <button className="nut" onClick={() => { const ten = td.tep?.split('/').pop(); dong(); moSoat(ten); }}>Soát trước khi giao</button>}
+              {!laTepTieng(td.tep) && <button className="nut chinh" onClick={() => void xemBan()}>{Icon.phat(12)} Xem bản xuất</button>}
             </>
           )}
           {!dangChay && td?.giai !== 'xong' && (
             <>
               <button className="nut trong" onClick={dong}>Đóng</button>
-              <button className="nut xuat" disabled={!duAn.chuoi.length} onClick={() => void xuat()}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : chonPreset.length > 1 ? `Xuất ${chonPreset.length} bản` : 'Xuất'}</button>
+              <button className="nut xuat" disabled={!duAn.chuoi.length} onClick={() => void xuat()}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : chonTieng && !chonPreset.length ? 'Xuất âm thanh' : chonPreset.length + (chonTieng ? 1 : 0) > 1 ? `Xuất ${chonPreset.length + (chonTieng ? 1 : 0)} bản` : 'Xuất'}</button>
             </>
           )}
         </div>

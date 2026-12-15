@@ -24,6 +24,7 @@ import { doanGocMay } from './dongBo';
 import { catTuDung, chenCat, chuanHoaCat, chuanHoaMulticam, datGocKhoang, doiGocDoan, nguonGoc1Tai } from './multicam';
 import { catKhoi, diKhoi, doiTenKhoi, gopKhoi, tachKhoi, thanhVien, xoaKhoi } from './khoi';
 import { batTatVai, datVai, ganVai } from './vai';
+import { catTheoKhuc, sinhTuZoom } from './tuZoom';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
@@ -98,6 +99,9 @@ export type Lenh =
   | { loai: 'ganVai'; ids: string[]; vai: string | null }
   | { loai: 'batTatVai'; vai: string; bat?: boolean; thuGon?: boolean }
   | { loai: 'datVai'; them?: { ten: string; mau?: number }; doiTen?: { id: string; ten: string }; xoa?: string; macDinh?: Record<string, string | null> }
+  // Tự zoom theo con trỏ (I6b, shared/tuZoom.ts)
+  | { loai: 'tuZoomTheoConTro'; mau: Array<[number, number, number]>; mucDo?: number; toiDa?: number; clip?: string }
+  | { loai: 'xoaTuZoom'; clip?: string }
   // Âm thanh, phụ đề, khung, xuất
   | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean; lamRoGiong?: boolean; lamSach?: Record<string, unknown> | null }
   | { loai: 'datKenhAm'; kenh: KenhId | 'master'; thayDoi?: Record<string, unknown> }
@@ -170,6 +174,8 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   ganVai: 'Gán VAI (role) cho mục: ids = mã mục hoặc mã khối (⇒ mọi thành viên); vai = mã hoặc tên vai: thoai (Thoại) | nhac (Nhạc) | hieu-ung (Hiệu ứng) | chu (Chữ) | video (Video) | broll (B-roll) | vai riêng đã thêm; null = về vai mặc định theo loại (clip rãnh chính ⇒ Thoại — vai TIẾNG của clip, video phủ ⇒ B-roll, lớp chữ ⇒ Chữ, ảnh/hình/nhãn ⇒ Video, nhạc nền ⇒ Nhạc, hiệu ứng âm ⇒ Hiệu ứng).',
   batTatVai: 'Bật/tắt một vai: bat false = mọi mục của vai ẨN (hình) / CÂM (tiếng) ở cả xem trước lẫn bản xuất (clip rãnh chính chỉ câm, hình vẫn hiện); thuGon true/false = gom/mở các mục của vai thành một làn màu trên timeline.',
   datVai: 'Quản lý vai: them {ten, mau 0..7} = thêm vai riêng (idMoi = mã); doiTen {id, ten}; xoa = mã vai riêng (mục đang mang vai đó về mặc định); macDinh {clip|videoPhu|chu|doHoa|nhac|sfx: mã vai | null} = vai mặc định theo loại mục.',
+  tuZoomTheoConTro: 'TỰ ZOOM THEO CON TRỎ (kiểu Screen Studio) cho video quay màn hình: mau = rãnh con trỏ [[giây NGUỒN, x, y]…] (x, y 0..1 theo khung video chính — công cụ tu_zoom_con_tro tự đọc từ bản quay). Con trỏ dừng / đi chậm trong một vùng ≥ 1 s ⇒ zoom vào (mucDo 1.2–3, mặc định 2), các chỗ dừng cách nhau < 2 s ⇒ giữ zoom và lia, xa hơn ⇒ zoom ra; toiDa = số lượt zoom tối đa (mặc định 30). Áp cho mọi clip của video chính (hoặc clip = id); bỏ reframe theo người của các clip đó. Chạy lại = thay kết quả cũ.',
+  xoaTuZoom: 'Bỏ tự zoom theo con trỏ (của mọi clip, hoặc clip = id).',
   datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok), lamRoGiong = làm rõ tiếng nói (lọc ù, nâng dải giọng, nén, cân độ to câu). lamSach = "Làm sạch tiếng thu" (gộp đè lên cấu hình đang có; null = bỏ): {bat, khuOn, khuVang, tho, nen: "nhe"|"vua"|"manh"|false, eq: "giang-bai"|"nam"|"nu"|"mic-laptop"|false} — bật thì THAY khuNhieu + lamRoGiong ở bản xuất; đo + nghe thử bằng công cụ lam_sach_tieng.',
   datKenhAm: 'MIXER — chỉnh một dải kênh: kenh = giong (tiếng rãnh chính: video / lồng tiếng / mic rời) | nhac (mọi nhạc nền) | sfx (hiệu ứng + tiếng video phủ) | master. thayDoi (gộp đè): amLuong (cần gạt dB −60..12), tat, eq {bat, bang:[4 băng {kieu thap|dinh|cao, f Hz, g dB ±24, q}] — phần tử null = giữ nguyên}, nen {bat, nguong dBFS, tiLe, tanCong ms, nha ms, bu dB}, cong {bat, nguong dBFS, giam dB âm, tanCong, nha}, deEss {bat, manh 0..1}, chan {bat, tran dBFS}. Thứ tự xử lý: EQ → nén → cổng ồn → de-esser → chặn đỉnh → cần gạt. master: chan {bat, tran} + lufs (mục tiêu khi chuanHoa bật, mặc định −14). Vd {loai:"datKenhAm", kenh:"giong", thayDoi:{nen:{bat:true, nguong:-22, tiLe:3}}}.',
   apPresetKenh: 'MIXER — áp preset cho kênh: giong-podcast ("Giọng podcast"), giong-am ("Giọng ấm") cho kenh giong; nhac-nen-diu ("Nhạc nền dịu") cho kenh nhac. preset null = đưa dải về mặc định (không xử lý). Vd {loai:"apPresetKenh", kenh:"giong", preset:"giong-podcast"}.',
@@ -698,6 +704,28 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
         return { duAn: { ...d, multicam: { ...mc, cat } } };
       }
       return { duAn: { ...d, multicam: { ...mc, cat: chuanHoaCat(lenh.cat ?? [], mc.goc.length) } } };
+    }
+    case 'tuZoomTheoConTro': {
+      const diem = sinhTuZoom(Array.isArray(lenh.mau) ? lenh.mau : [], { mucDo: lenh.mucDo, toiDa: lenh.toiDa });
+      if (!diem.length) return { duAn: d, loi: 'Không thấy chỗ nào con trỏ dừng ≥ 1 giây trong khung — không có gì để zoom.' };
+      const nhan = d.chuoi.filter((c) => (lenh.clip ? c.id === lenh.clip : c.nguon === ''));
+      if (!nhan.length) return { duAn: d, loi: lenh.clip ? `Không có clip "${lenh.clip}".` : 'Rãnh chính không có clip nào của video chính (bản quay).' };
+      const ids = new Set(nhan.map((c) => c.id));
+      return {
+        duAn: chuanHoaDuAn({
+          ...d,
+          chuoi: d.chuoi.map((c) => {
+            if (!ids.has(c.id)) return c;
+            const { theo: _t, tuZoom: _z, ...r } = c;
+            const k = catTheoKhuc(diem, c.a, c.b);
+            return k.length ? { ...r, tuZoom: k } : r;
+          }),
+        }),
+      };
+    }
+    case 'xoaTuZoom': {
+      if (!d.chuoi.some((c) => c.tuZoom && (!lenh.clip || c.id === lenh.clip))) return { duAn: d, loi: 'Không clip nào đang tự zoom.' };
+      return { duAn: { ...d, chuoi: d.chuoi.map((c) => { if (!c.tuZoom || (lenh.clip && c.id !== lenh.clip)) return c; const { tuZoom: _z, ...r } = c; return r; }) } };
     }
     case 'gopKhoi': return gopKhoi(d, lenh);
     case 'tachKhoi': return tachKhoi(d, lenh.id);

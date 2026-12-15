@@ -95,8 +95,8 @@ const CONG_CU = [
   },
   {
     name: 'mo_xuat',
-    description: 'XUẤT video thật bằng ffmpeg trên máy (tệp MỚI cạnh video gốc, không ghi đè). preset = tiktok | reels | shorts | youtube | vuong, hoặc mảng để xuất nhiều tỉ lệ một lần (vd ["tiktok","youtube"]). Không preset ⇒ theo khung/chatLuong (có thể truyền khung goc|16:9|9:16|1:1, chatLuong 720p|1080p — đổi luôn cài đặt dự án). tuXuat false ⇒ chỉ mở hộp cho người dùng bấm. Trả ngay; theo dõi bằng trang_thai_xuat.',
-    inputSchema: { type: 'object', properties: { preset: { anyOf: [{ type: 'string', enum: ['tiktok', 'reels', 'shorts', 'youtube', 'vuong'] }, { type: 'array', items: { type: 'string', enum: ['tiktok', 'reels', 'shorts', 'youtube', 'vuong'] } }] }, khung: { type: 'string', enum: ['goc', '16:9', '9:16', '1:1'] }, chatLuong: { type: 'string', enum: ['720p', '1080p'] }, tuXuat: { type: 'boolean' } }, additionalProperties: false },
+    description: 'XUẤT video thật bằng ffmpeg trên máy (tệp MỚI cạnh video gốc, không ghi đè). preset = tiktok | reels | shorts | youtube | vuong, hoặc mảng để xuất nhiều tỉ lệ một lần (vd ["tiktok","youtube"]); "am_thanh" = bản CHỈ TIẾNG cho podcast (dinhDangTieng m4a mặc định | mp3 | wav; cùng trộn tiếng + chuẩn LUFS như bản video). Không preset ⇒ theo khung/chatLuong (có thể truyền khung goc|16:9|9:16|1:1, chatLuong 720p|1080p — đổi luôn cài đặt dự án). tuXuat false ⇒ chỉ mở hộp cho người dùng bấm. Trả ngay; theo dõi bằng trang_thai_xuat.',
+    inputSchema: { type: 'object', properties: { preset: { anyOf: [{ type: 'string', enum: ['tiktok', 'reels', 'shorts', 'youtube', 'vuong', 'am_thanh'] }, { type: 'array', items: { type: 'string', enum: ['tiktok', 'reels', 'shorts', 'youtube', 'vuong', 'am_thanh'] } }] }, dinhDangTieng: { type: 'string', enum: ['m4a', 'mp3', 'wav'] }, khung: { type: 'string', enum: ['goc', '16:9', '9:16', '1:1'] }, chatLuong: { type: 'string', enum: ['720p', '1080p'] }, tuXuat: { type: 'boolean' } }, additionalProperties: false },
   },
   {
     name: 'trang_thai_xuat',

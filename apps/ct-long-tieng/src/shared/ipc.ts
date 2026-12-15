@@ -132,6 +132,7 @@ export const KENH = {
   doAmKenh: 'ctlt:do-am-kenh',
   chiMucAmKho: 'ctlt:chi-muc-am-kho',
   khungMau: 'ctlt:khung-mau',
+  giayXemKhung: 'ctlt:giay-xem-khung',
   nuongMau: 'ctlt:nuong-mau',
   tepJ7: 'ctlt:tep-j7',
   theoDoi: 'ctlt:theo-doi',
@@ -565,6 +566,8 @@ export interface CtltApi {
   hinhAi<K extends keyof ViecHinhAi>(mucId: string, duAn: DuAn, viec: K, thamSo: ViecHinhAi[K]['vao']): Promise<ViecHinhAi[K]['ra']>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */
   khungMau(mucId: string, duAn: DuAn, t: number, cheDo?: 'mau' | 'nguoi'): Promise<{ ok: boolean; loi?: string; url?: string }>;
+  /** LECHKHUNG — giây nguồn để tua <video> khung xem khi DỪNG ở giây dựng t ⇒ hiện đúng khung bản xuất (main/khungXem.ts). */
+  giayXemKhung(mucId: string, duAn: Pick<DuAn, 'chuoi' | 'amThanh'>, t: number): Promise<{ ok: boolean; loi?: string; tn?: number }>;
   /** Màu toàn bài nướng thành LUT 3D bằng chuỗi ffmpeg của bản xuất (shared/nuongMau.ts) — `du` RGBA Float32 N³, null = không có gì để nướng. */
   nuongMau(mau: DuAn['mau']): Promise<{ ok: boolean; loi?: string; khoa?: string; n?: number; du?: Float32Array | null; ms?: number }>;
   /** J7 — dựng (nếu chưa có) tệp chạy ngược / khung đứng của clip ⇒ URL phát (xem `shared/tepJ7.ts`). */

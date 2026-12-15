@@ -73,6 +73,7 @@ import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
 import { docNgayXuat } from '../GoiY';
 import { KHOA_TOUR, Tour } from './Tour';
 import { kichThuocLop, trangThaiTai, veLopPhu, choFont, type KhoAnh } from './ve';
+import { giayDungTuMoc, useKhopKhungXem } from './khopKhungXem';
 
 export type ThucHien = (lenh: Lenh, khoaGop?: string | null) => KetQuaLenh;
 /** Thứ đang chọn trong bảng Media để chèn/ghi đè vào timeline (phím , và .). */
@@ -178,6 +179,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }, [mucId, baoToast]);
 
   const duAn = ls?.hienTai ?? null;
+  // LECHKHUNG: dừng ⇒ <video> tua tới đúng khung bản xuất ở giây t (khopKhungXem.ts).
+  const mocXem = useKhopKhungXem(mucId, duAn, t, dangPhat, video, viTriCho);
   // PBTAY: phiên bản cho sửa tay — đếm lệnh tay, tự lưu điểm mốc (≥ 5 lệnh + nghỉ 60 s / đóng dự án), ⌥⌘S lưu tay.
   const suaTay = useSuaTayPhienBan(mucId, () => lsRef.current?.hienTai, duAn);
   // Vai tắt (J2) ⇒ dự án HIỆU LỰC cho xem trước / nghe / xuất (cùng hàm với main); timeline vẽ bản gom khối + vai thu gọn.
@@ -370,6 +373,8 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const sangDung = useCallback((tn: number) => {
     const c = chuoi[iClipRef.current];
     const tt = viTriCho.current ? viTriCho.current.t : tn;
+    const tMoc = viTriCho.current ? null : giayDungTuMoc(mocXem.current, tn);
+    if (tMoc !== null) return tMoc;
     return c ? dauClip[iClipRef.current] + dungTai(c, Math.max(c.a, Math.min(c.b, tt))) : 0;
   }, [chuoi, dauClip]);
 

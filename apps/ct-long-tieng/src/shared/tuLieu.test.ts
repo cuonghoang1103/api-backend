@@ -14,6 +14,14 @@ describe('tư liệu xem trước', () => {
     expect(a.slice(a.indexOf('-hwaccel'), a.indexOf('-hwaccel') + 2)).toEqual(['-hwaccel', 'videotoolbox']);
     expect(lenhProxy('/v', '/p', 'libx264', 1080, 1920)).toContain('scale=720:-2:flags=bicubic,format=yuv420p');
   });
+  it('LECHKHUNG — proxy giữ nguyên pts của nguồn (không ép lưới CFR từ 0) cho cả hai bộ mã hoá', () => {
+    for (const ma of ['h264_videotoolbox', 'libx264'] as const) {
+      const a = lenhProxy('/v.mov', '/p.mp4', ma, 3840, 2160);
+      expect(a.slice(a.indexOf('-fps_mode'), a.indexOf('-fps_mode') + 2)).toEqual(['-fps_mode', 'passthrough']);
+      expect(a.slice(a.indexOf('-enc_time_base:v'), a.indexOf('-enc_time_base:v') + 2)).toEqual(['-enc_time_base:v', '-1']); // '-1' = time base của nguồn, chạy cả ffmpeg-static 6.0 lẫn 8.x
+      expect(a.indexOf('-fps_mode')).toBeLessThan(a.indexOf('/p.mp4'));
+    }
+  });
   it('sóng âm: đỉnh mỗi khoảng, im lặng = 0, đầy thang = 255', () => {
     const pcm = new Int16Array(480);
     pcm[10] = -32768;

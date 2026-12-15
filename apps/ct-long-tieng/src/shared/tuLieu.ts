@@ -16,12 +16,17 @@ export function canProxy(d: DacTinhNguon): boolean {
   return dai > 2200 || (!!d.codec && CODEC_NANG.has(d.codec));
 }
 
-/** Đối số ffmpeg tạo proxy 720p (cạnh ngắn 720), GOP ngắn để tua nhanh, âm AAC giữ nguyên thời gian. */
+/**
+ * Đối số ffmpeg tạo proxy 720p (cạnh ngắn 720), GOP ngắn để tua nhanh, âm AAC giữ nguyên thời gian.
+ * LECHKHUNG — GIỮ NGUYÊN pts từng khung của nguồn (`-fps_mode passthrough` + time base của nguồn — `-1`, ffmpeg-static 6.0 chưa hiểu `demux`): mặc định mp4 ép CFR
+ * đặt lại khung lên lưới k/fps từ 0 ⇒ Pocket 3 (khung đầu ở 0,033 s) xem trước sớm hơn bản xuất (đọc tệp GỐC) đúng một khung,
+ * iPhone VFR lệch theo từng khung. Proxy cũ (lưới CFR) đổi tên khoá ở `main/tuLieu.ts` để dựng lại.
+ */
 export function lenhProxy(vao: string, ra: string, maHoa: 'h264_videotoolbox' | 'libx264', rong: number, cao: number): string[] {
   const vf = rong >= cao ? 'scale=-2:720:flags=bicubic' : 'scale=720:-2:flags=bicubic';
   const args = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-progress', 'pipe:1', '-nostats'];
   if (maHoa === 'h264_videotoolbox') args.push('-hwaccel', 'videotoolbox');
-  args.push('-i', vao, '-map', '0:v:0', '-map', '0:a:0?', '-vf', `${vf},format=yuv420p`);
+  args.push('-i', vao, '-map', '0:v:0', '-map', '0:a:0?', '-vf', `${vf},format=yuv420p`, '-fps_mode', 'passthrough', '-enc_time_base:v', '-1');
   if (maHoa === 'h264_videotoolbox') args.push('-c:v', 'h264_videotoolbox', '-b:v', '3M', '-g', '15', '-profile:v', 'main');
   else args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-g', '15');
   args.push('-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-f', 'mp4', ra);

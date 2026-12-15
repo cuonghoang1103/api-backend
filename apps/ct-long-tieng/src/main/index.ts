@@ -26,6 +26,7 @@ import { anhNhoCua, thuMucAnhNho } from './doVideo';
 import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
 import { docMocTu, docPhuDe, ghiPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua, tieuDeMuc } from './thuVien';
 import * as dung from './trinhDung';
+import { giayXemKhung } from './khungXem';
 import { nuongMau } from './nuongMau';
 import { chuanHoaMau } from '../shared/duAn';
 import { chiMucAmKho } from './amTuDong';
@@ -704,6 +705,10 @@ function dangKyIpc(): void {
   xuLy(KENH.khungMau, (id: unknown, v: unknown, t: unknown, cd: unknown) => {
     const m = kiemMucId(id);
     return m ? dung.khungMauThat(hang.thuMucKetQua, m, v, t, cd === 'nguoi' ? 'nguoi' : 'mau') : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.giayXemKhung, (id: unknown, v: unknown, t: unknown) => {
+    const m = kiemMucId(id);
+    return m ? giayXemKhung(hang.thuMucKetQua, m, v, t) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
   xuLy(KENH.tepJ7, async (id: unknown, y: unknown) => {
     const m = kiemMucId(id);

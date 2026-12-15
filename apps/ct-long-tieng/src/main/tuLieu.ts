@@ -5,6 +5,7 @@
  */
 import { app } from 'electron';
 import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
@@ -26,14 +27,16 @@ export async function layTuLieu(p: string, xong: () => void): Promise<TuLieu> {
   try { st = await fsp.stat(p); } catch { return { canProxy: false, proxy: null, tienDoProxy: null, songAm: null, daiAnh: null }; }
   const k = khoaTepCua(p, st);
   const goc = thuMucTuLieu();
-  const tepProxy = path.join(goc, `${k}.proxy.mp4`);
+  // LECHKHUNG — proxy giữ pts nguồn (`lenhProxy`) mang khoá MỚI: proxy cũ (lưới CFR, lệch bản xuất một khung) tự dựng lại.
+  const kp = crypto.createHash('sha1').update(`${k}|proxy-pts`).digest('hex');
+  const tepProxy = path.join(goc, `${kp}.proxy.mp4`);
   const tepSong = path.join(goc, `${k}.song.bin`);
   const tepDai = path.join(goc, `${k}.dai.jpg`);
   const tepDaiJson = path.join(goc, `${k}.dai.json`);
   const d = await doTep(p);
   const can = canProxy(d);
   const ra: TuLieu = { canProxy: can, proxy: null, tienDoProxy: null, songAm: null, daiAnh: null };
-  if (can && fs.existsSync(tepProxy)) ra.proxy = `ctlt-media://tu-lieu/${k}.proxy.mp4`;
+  if (can && fs.existsSync(tepProxy)) ra.proxy = `ctlt-media://tu-lieu/${kp}.proxy.mp4`;
   if (fs.existsSync(tepSong)) ra.songAm = { tocDo: SONG_AM_TOC_DO, du: (await fsp.readFile(tepSong)).toString('base64') };
   if (fs.existsSync(tepDai) && fs.existsSync(tepDaiJson)) {
     try { ra.daiAnh = { ...(JSON.parse(await fsp.readFile(tepDaiJson, 'utf8')) as DaiAnh), url: `ctlt-media://tu-lieu/${k}.dai.jpg` }; } catch { /* tạo lại */ }
@@ -67,6 +70,7 @@ export async function layTuLieu(p: string, xong: () => void): Promise<TuLieu> {
         try {
           await cho;
           await taoProxy(p, tepProxy, d.rong ?? 1920, d.cao ?? 1080, d.thoiLuong!, (pt) => { tienDoProxy.set(k, pt); xong(); });
+          if (fs.existsSync(tepProxy)) await fsp.rm(path.join(goc, `${k}.proxy.mp4`), { force: true }); // proxy lưới CFR cũ
         } finally { tienDoProxy.delete(k); mo(); xong(); }
       }
     })().finally(() => dangLam.delete(k));

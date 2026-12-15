@@ -2,7 +2,7 @@
  * Thẻ "Trợ lý AI": trò chuyện bằng lời với Claude Code CÓ SẴN trên máy (tài khoản Claude của người dùng). Trợ lý
  * chỉ dùng công cụ MCP của trình dựng ⇒ mọi thay đổi là lệnh (⌘Z được); từng bước nó làm hiện ngay trong khung chat.
  */
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState, type ElementType } from 'react';
 import { MO_TA_LENH, TIEN_TO_LUOT, type Lenh } from '../../shared/lenh';
 import { Icon } from '../Hinh';
 import type { ThucHien } from './TrinhDung';
@@ -122,7 +122,13 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
 
   useEffect(() => { BO_NHO.set(mucId, chat); }, [mucId, chat]);
   useEffect(() => { void window.ctlt.troLyCo().then(datCo); }, []);
-  useEffect(() => { cuon.current?.scrollTo(0, cuon.current.scrollHeight); }, [chat.dong.length]);
+  // UI04: cả vùng trên (chế độ, công thức, lịch sử) là MỘT vùng cuộn, ô nhập dính đáy ⇒ cuộn vùng đó tới tin mới nhất.
+  const cuonUi04 = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    cuon.current?.scrollTo(0, cuon.current.scrollHeight);
+    // Chưa có tin ⇒ để vùng trên ở ĐẦU (thấy chế độ / công thức); có tin ⇒ cuộn tới tin mới nhất ngay trên ô nhập.
+    if (chat.dong.length) cuonUi04.current?.scrollTo(0, cuonUi04.current.scrollHeight);
+  }, [chat.dong.length]);
   const them = (d: Dong) => {
     const luot = luotRef.current; // đọc NGAY (updater chạy muộn, lúc đó lượt có thể đã kết thúc)
     datChat((c) => ({ ...c, dong: [...c.dong, { luc: Date.now(), ...(luot ? { luot } : {}), ...d }].slice(-400) }));
@@ -384,9 +390,12 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     return <Fragment key={i}>{noi}{ketQua}</Fragment>;
   };
 
+  // UI04: ô nhập + Gửi/Dừng luôn thấy được — vùng trên cuộn riêng, vùng đáy cố định. Tắt ⇒ Fragment, cây DOM y 0.3.1.
+  const Cuon: ElementType = ui04 ? 'div' : Fragment;
+  const Day: ElementType = ui04 ? 'div' : Fragment;
   return (
     <div
-      className={`tro-ly${anPhu ? ' gon' : ''}`} role="region" aria-label="Trợ lý AI"
+      className={`tro-ly${anPhu ? ' gon' : ''}${ui04 ? ' ui04-tl-khung' : ''}`} role="region" aria-label="Trợ lý AI"
       onKeyDown={ui04 ? (e) => { if (e.key === 'Escape' && dang) { e.preventDefault(); dung(); } } : undefined}
     >
       {ui04 && (
@@ -402,6 +411,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
           >{gon ? IconTl.moRong(14) : IconTl.thuGon(14)}</button>
         </div>
       )}
+      <Cuon {...(ui04 ? { className: 'ui04-tl-cuon', ref: cuonUi04 } : {})}>
       <div className="dau-tro-ly">
         <ChonNaoTroLy nao={nao} khoa={dang} />
         {nao.dung === 'claude' && <select className="o-nhap" value={model} aria-label="Mô hình" onChange={(e) => { datModel(e.target.value); localStorage.setItem('ctlt-tro-ly-model', e.target.value); }}>
@@ -455,6 +465,9 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
         {dang && !ui04 && <div className="tin buoc"><span className="dang-nghi">Đang làm…</span></div>}
         {dang && ui04 && <KhoiDangLam luot={luotDang} dung={dung} dangDung={daBamDung} />}
       </div>
+      {ui04 && !anPhu && <LenhTrucTiep thucHien={thucHien} />}
+      </Cuon>
+      <Day {...(ui04 ? { className: 'ui04-tl-day' } : {})}>
       {ui04 && !dang && chat.dong.length > 0 && !o.trim() && <ChipGoiYUi04 ngang ds={chipTheoNguCanh(ncChip)} chon={chonChip} />}
       <div className="o-chat">
         <textarea
@@ -471,7 +484,8 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
           : <button className="nut xuat nho" disabled={!o.trim()} onClick={() => void gui(o)} {...(ui04 ? { 'data-goi-y': 'Gửi (Enter)', 'aria-label': 'Gửi cho trợ lý (Enter)' } : {})}>Gửi</button>}
       </div>
       {ui04 && <div className="phim-tro-ly" aria-hidden="true">Enter gửi · Shift+Enter xuống dòng{dang ? ' · Esc dừng' : ''}</div>}
-      {!anPhu && <LenhTrucTiep thucHien={thucHien} />}
+      </Day>
+      {!ui04 && !anPhu && <LenhTrucTiep thucHien={thucHien} />}
     </div>
   );
 }

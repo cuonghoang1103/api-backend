@@ -146,3 +146,18 @@ html.ui-04:not([data-theme='sang']) .tro-ly { --chu-mo: #8b8b94; }
 @media (prefers-reduced-motion: reduce) {
   html.ui-04 .tro-ly .dau-buoc .quay, html.ui-04 .tro-ly .tl-thanh.chay span { animation: none; }
 }
+
+/* ── Ô nhập LUÔN thấy được (UI04-SUA 16/12): tab Trợ lý không để cả bảng phải cuộn nữa. Vùng trên (chế độ, công thức,
+   đề xuất, viral, lịch sử chat, lệnh trực tiếp) là MỘT vùng cuộn; vùng đáy (chip gợi ý + ô nhập + Gửi/Dừng + phím tắt)
+   đứng yên ở đáy panel. Chỉ áp khi TroLyAi đang vẽ kiểu 0.4 (class ui04-tl-khung). ── */
+html.ui-04 .bang-than:has(> .tro-ly.ui04-tl-khung) { display: flex; flex-direction: column; overflow: hidden; padding-bottom: 0; }
+html.ui-04 .tro-ly.ui04-tl-khung { flex: 1 1 auto; height: auto; min-height: 0; overflow: hidden; }
+html.ui-04 .tro-ly .ui04-tl-cuon {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column;
+}
+html.ui-04 .tro-ly .ui04-tl-cuon .dong-chat { flex: 1 0 auto; max-height: none; min-height: 96px; overflow: visible; }
+html.ui-04 .tro-ly.gon .ui04-tl-cuon .dong-chat { min-height: 0; }
+html.ui-04 .tro-ly .ui04-tl-day { flex: none; background: var(--mat); border-top: 1px solid var(--vien-nhat); }
+html.ui-04 .tro-ly .ui04-tl-day .o-chat { border-top: 0; }
+html.ui-04 .tro-ly .ui04-tl-day .o-chat textarea { max-height: 30vh; }

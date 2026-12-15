@@ -56,7 +56,7 @@ describe('dungLenhXuat', () => {
     const l = loc(a);
     expect(l).toContain('[4:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start=3,asetpts=PTS-STARTPTS,atrim=duration=10,volume=0.15,afade=t=in:d=1,afade=t=out:st=8:d=2,adelay=2500:all=1[m0]');
     expect(l).toContain('[ac][m0]amix=inputs=2:duration=first:normalize=0');
-    expect(a[a.indexOf('[vra]') + 2]).toBe('[am]');
+    expect(a[a.indexOf('[vra]') + 2]).toBe('[alm]');
     const b = dungLenhXuat({ ...goc, coTieng: false, amPhu: [{ ...am, lapLai: false }] });
     expect(loc(b)).toContain('anullsrc=r=48000:cl=stereo,atrim=duration=15[ac]');
     expect(b).toContain('-c:a');
@@ -73,12 +73,12 @@ describe('dungLenhXuat', () => {
     const sfx = { ...nhac, tep: '/kho/s.wav', dai: 1, kieu: 'sfx' as const };
     const a = dungLenhXuat({ ...goc, amPhu: [nhac, sfx], xuLyAm: { khuNhieu: true, giamNhacKhiNoi: true, lufs: -14 } });
     const l = loc(a);
-    expect(l).toContain('[ac]afftdn=nr=12:nf=-40:tn=1[acn]');
+    expect(l).toContain('[ac]afftdn=nr=12:nf=-40:tn=1,atrim=start_sample=1200,asetpts=PTS-STARTPTS,apad=whole_dur=15[acn]'); // bù 25 ms trễ của afftdn
     expect(l).toContain('[acn]asplit=2[gn][gk]');
     expect(l).toContain('[m0][gk]sidechaincompress=');
     expect(l).toContain('[gn][mnd][m1]amix=inputs=3:duration=first');
     expect(l).toContain('[am]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[aln]');
-    expect(a[a.indexOf('[vra]') + 2]).toBe('[aln]');
+    expect(a[a.indexOf('[vra]') + 2]).toBe('[alm]');
     // Không âm thanh phụ: chỉ khử ồn + chuẩn hoá thẳng trên tiếng clip.
     const b = dungLenhXuat({ ...goc, xuLyAm: { khuNhieu: false, giamNhacKhiNoi: true, lufs: -14 } });
     expect(loc(b)).toContain('[ac]loudnorm=I=-14');

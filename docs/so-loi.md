@@ -2312,3 +2312,17 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** khoá lượt mang tiền tố `TIEN_TO_LUOT = 'luot:'` (TroLyAi + áp mẫu dự án) ⇒ gộp không giới hạn thời gian; khoá thường giữ cửa sổ 800 ms. Test `dotCD.test.ts` (5 lệnh cách nhau 1 phút ⇒ 1 bước); đo lại bằng lượt sonnet thật (commit "một lượt AI = một bước ⌘Z…").
 - **Ảnh hưởng:** chỉ bản đang soạn trên máy; chưa phát hành.
 - **Bài học:** đo hành vi "một bước hoàn tác" bằng lượt chạy THẬT có khoảng nghỉ thật — test dựng lệnh liên tiếp trong cùng mili giây không chạm tới điều kiện thời gian.
+
+### 15/12/2026 — app CT Lồng Tiếng: bản xuất VỠ TIẾNG (rè) khi trộn giọng + nhạc + SFX hoặc tăng âm lượng clip > 100 %
+- **Triệu chứng:** đo bản xuất thử (giọng ×2, nhạc ×3, SFX ×2,5, tắt "chuẩn hoá") ra true peak **+1,9 dBTP** — đỉnh bị AAC cắt cụt, nghe rè ở chỗ to.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts › dungLenhXuat` trộn bằng `amix … normalize=0` (cộng thẳng) rồi đưa thẳng vào AAC; chỉ khi bật "chuẩn hoá" (mặc định TẮT) mới có `loudnorm TP=-1.5` giữ đỉnh.
+- **Cách sửa:** cuối chuỗi tiếng LUÔN có `alimiter=limit=0.794:attack=5:release=50:level=false:latency=true` (hằng `CHAN_DINH`); đo lại −1,x dBTP, mốc beep không dời (commit "kiểm âm thanh bản xuất bằng số đo…").
+- **Ảnh hưởng:** mọi bản xuất từ trình dựng có nhạc/SFX to hoặc clip tăng âm lượng; bản lồng tiếng từ trạm không dính.
+- **Bài học:** trộn cộng thẳng thì PHẢI có bộ chặn đỉnh cuối chuỗi, không phụ thuộc một công tắc tuỳ chọn; test âm thanh phải ĐO tệp ra (ebur128 true peak), so chuỗi lọc không thấy được.
+
+### 15/12/2026 — app CT Lồng Tiếng: bật "Khử ồn" thì tiếng bản xuất trễ 25 ms so với hình
+- **Triệu chứng:** clip thử có beep + chớp trắng cùng mốc, xuất với khử ồn: beep ở 1,025 s thay vì 1,000 s (mọi mốc đều +25 ms).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts` dùng `afftdn=nr=12:nf=-40:tn=1`; bộ lọc này trả tiếng trễ đúng 1200 mẫu ở 48 kHz và không tự bù (đo ở ffmpeg 6.0 đi kèm app lẫn 8.1 của máy).
+- **Cách sửa:** sau afftdn thêm `atrim=start_sample=1200,asetpts=PTS-STARTPTS,apad=whole_dur=<tổng>` (hằng `TRE_KHU_NHIEU`); test `src/main/amThanhXuat.test.ts` đo mốc beep ≤ 15 ms (cùng commit trên).
+- **Ảnh hưởng:** bản xuất có bật khử ồn lệch tiếng gần một khung hình; nhỏ nhưng cộng với lệch khác thì thấy được.
+- **Bài học:** bộ lọc âm nào cũng phải đo độ trễ bằng tín hiệu có mốc (beep) trước khi cho vào chuỗi — "lọc chạy không lỗi" không có nghĩa là không dời thời gian.

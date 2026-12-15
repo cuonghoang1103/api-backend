@@ -127,6 +127,12 @@ export function boTriClip(ds: ClipXuat[]): Array<{ dai: number; d: number; tT: n
 
 const s3 = (n: number) => String(Math.round(n * 1000) / 1000);
 
+/** Độ trễ (mẫu, ở 48 kHz) mà afftdn thêm vào luồng tiếng. */
+export const TRE_KHU_NHIEU = 1200;
+
+/** Bộ chặn đỉnh cuối chuỗi tiếng: trần −2 dBFS theo mẫu (≈ −1 dBTP sau AAC), nhìn trước 5 ms, có bù trễ. */
+export const CHAN_DINH = 'alimiter=limit=0.794:attack=5:release=50:level=false:latency=true';
+
 /** Chuỗi lọc đưa một luồng hình `vao` vào khung W×H theo `vua`, kết thúc ở nhãn `ra`. */
 export function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: string, hau: string): string[] {
   if (vua.kieu === 'cat') {
@@ -388,7 +394,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   let nhanAm = '[ac]';
   if (coAmRa) {
     // Tiếng clip (giọng): khử ồn băng rộng, bám ồn nền thích nghi.
-    if (t.coTieng && xl.khuNhieu) { loc.push(`[ac]afftdn=nr=12:nf=-40:tn=1[acn]`); nhanAm = '[acn]'; }
+    // afftdn trả tiếng TRỄ đúng 1200 mẫu (25 ms ở 48 kHz, đo được ở cả ffmpeg 6.0 lẫn 8.1) ⇒ xén bù, rồi đệm lại cho đủ dài.
+    if (t.coTieng && xl.khuNhieu) { loc.push(`[ac]afftdn=nr=12:nf=-40:tn=1,atrim=start_sample=${TRE_KHU_NHIEU},asetpts=PTS-STARTPTS,apad=whole_dur=${s3(tong)}[acn]`); nhanAm = '[acn]'; }
     if (t.coTieng && xl.lamRoGiong) {
       loc.push(`${nhanAm}highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,speechnorm=e=4:r=0.0005:l=1[acr]`);
       nhanAm = '[acr]';
@@ -414,6 +421,10 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     let ra = nhanAm;
     if (vao.length > 1) { loc.push(`${vao.join('')}amix=inputs=${vao.length}:duration=first:normalize=0:dropout_transition=0[am]`); ra = '[am]'; }
     if (xl.lufs !== null) { loc.push(`${ra}loudnorm=I=${xl.lufs}:TP=-1.5:LRA=11,aresample=48000[aln]`); ra = '[aln]'; }
+    // Chặn đỉnh LUÔN có: amix cộng thẳng (normalize=0) nên giọng + nhạc + SFX, hoặc clip tăng âm lượng > 100 %, vượt 0 dBFS
+    // ⇒ AAC cắt cụt đỉnh (rè, vỡ). Dưới ngưỡng thì bộ chặn không đụng tới tiếng; latency=1 để mốc tiếng không dời.
+    loc.push(`${ra}${CHAN_DINH}[alm]`);
+    ra = '[alm]';
     nhanAm = ra;
   }
   tangHoa.forEach((h, j) => {

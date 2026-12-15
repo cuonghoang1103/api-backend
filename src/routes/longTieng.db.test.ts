@@ -375,6 +375,34 @@ describe('CT Lồng Tiếng (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
     await web(admin, 'DELETE', `/jobs/${id}`);
   });
 
+  it('dịch gọn (trạm 1.3): câu gon vượt đích > 8 % ⇒ hỏi lại MỘT lần chỉ câu đó, lấy bản không vượt; trạm cũ không đổi', async () => {
+    const id = (await web(admin, 'POST', '/jobs', { url: 'https://x.y/gon' })).data.job.id as string;
+    await nhanDung(id);
+    const luot: Array<Array<{ i: number; amTiet?: number; gon?: boolean; hienTai?: number }>> = [];
+    const dai = 'một hai ba bốn năm sáu bảy tám chín mười mười một mười hai';
+    lt._chiDeKiemThu.datGoiDich(async (_u, _n, c) => {
+      luot.push(c.map((x) => ({ i: x.i, amTiet: x.amTiet, gon: x.gon, hienTai: x.hienTai })));
+      return new Map(c.map((x) => [x.i, luot.length === 1 ? dai : 'gọn vừa đủ']));
+    });
+    const cau = [
+      { i: 0, giay: 2, toiDa: 26, amTiet: 6, gon: true, src: 'a' },
+      { i: 1, giay: 2, toiDa: 26, amTiet: 6, src: 'b' },
+    ];
+    const r = await tram('POST', '/dich', { jobId: id, ngonNgu: 'en', cau, choPhepThieu: true });
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.data.ds, [{ i: 0, vi: 'gọn vừa đủ' }, { i: 1, vi: dai }], 'chỉ câu gon được rút; câu gợi ý mềm giữ nguyên');
+    assert.equal(luot.length, 2);
+    assert.deepEqual(luot[0], [{ i: 0, amTiet: 6, gon: true, hienTai: undefined }, { i: 1, amTiet: 6, gon: undefined, hienTai: undefined }]);
+    assert.deepEqual(luot[1], [{ i: 0, amTiet: 6, gon: true, hienTai: 14 }]);
+
+    luot.length = 0;
+    const r2 = await tram('POST', '/dich', { jobId: id, ngonNgu: 'en', cau: cau.map(({ amTiet: _a, gon: _g, ...x }) => x), choPhepThieu: true });
+    assert.deepEqual(r2.data.ds, [{ i: 0, vi: dai }, { i: 1, vi: dai }]);
+    assert.equal(luot.length, 1, 'trạm cũ (không amTiet/gon) ⇒ không gọi lại');
+    lt._chiDeKiemThu.datGoiDich(null);
+    await web(admin, 'DELETE', `/jobs/${id}`);
+  });
+
   it('chuỗi cổng dịch (giả lập cổng): gwai 400 có/không format ⇒ chính hãng JSON hỏng ⇒ modelapi; trần chính hãng đọc sổ thật', async () => {
     const id = (await web(admin, 'POST', '/jobs', { url: 'https://x.y/chuoi' })).data.job.id as string;
     await nhanDung(id);

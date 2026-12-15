@@ -20,6 +20,7 @@ import {
 import { AppError, BadRequestError, ConflictError, NotFoundError } from '../middleware/errorHandler.js';
 import { checkTokenQuota } from './interview/llm/index.js';
 import { logger } from '../utils/logger.js';
+import { docTruongGon, luatAmTiet, rutGonMotLan, type CauDichGon } from './longTiengAmTiet.js';
 
 // ─── Hằng số ───────────────────────────────────────────────────────────────
 
@@ -492,7 +493,8 @@ export async function baoLoi(id: string, body: Record<string, unknown>): Promise
 // Video dài (1–3 giờ, 18/11): trạm soạn TỪ ĐIỂN riêng cho việc (một lượt, từ mẫu gọn của cả bản chép — `POST /tu-dien`),
 // lưu ở thư mục việc rồi gửi kèm MỌI lô; mỗi lô mang ~6 câu Việt liền trước làm ngữ cảnh; lô chia theo SỐ KÝ TỰ.
 
-export interface CauDich { i: number; giay: number; toiDa: number; src: string }
+// Trạm 1.3 (15/12): mỗi câu thêm `amTiet` (âm tiết Việt đích) + `gon` (cần bản gọn) — luật + vòng rút gọn ở `longTiengAmTiet.ts`.
+export type CauDich = CauDichGon;
 export interface MucTuDien { goc: string; vi: string; ghiChu?: string }
 const TRAN_CAU_MOT_LO = 60;
 const TRAN_MUC_TU_DIEN = 150;
@@ -554,7 +556,7 @@ export function promptDich(ngonNgu: string, cau: CauDich[], truoc: string, tuDie
   return `Bạn lồng tiếng Việt cho video kiến thức kỹ thuật (${tenNgu(ngonNgu)}) để một sinh viên Việt tự học.
 Dịch MỖI câu sang tiếng Việt NÓI tự nhiên, dễ hiểu, đúng thuật ngữ. Giữ nguyên thuật ngữ/tên riêng tiếng Anh quen dùng (CPU, RAM, PCIe, chipset, BIOS, VRM, M.2, USB, API, Docker…); tên tiếng Trung của sản phẩm thì dùng tên tiếng Anh nếu biết.
 ĐỘ DÀI là bắt buộc: "toiDa" = số ký tự tối đa để đọc kịp trong "giay" giây với nhịp nói bình thường — ngắn gọn hơn bản gốc nếu cần, bỏ từ đệm, nhưng không bỏ ý chính. Không thêm giải thích.
-${td}Ngữ cảnh — các câu tiếng Việt liền trước (chỉ để nối mạch, KHÔNG dịch lại):
+${luatAmTiet(cau)}${td}Ngữ cảnh — các câu tiếng Việt liền trước (chỉ để nối mạch, KHÔNG dịch lại):
 ${truoc || '(đầu video)'}
 Trả về DUY NHẤT JSON: {"ds":[{"i":số,"vi":"…"}]} đủ ${cau.length} câu, đúng các "i" dưới đây.
 ${JSON.stringify(cau)}`;
@@ -576,7 +578,7 @@ function docCauDich(v: unknown): CauDich[] {
     const o = (x ?? {}) as Record<string, unknown>;
     const i = Number(o.i);
     if (!Number.isInteger(i) || i < 0) throw new BadRequestError('Mỗi câu cần "i" là số nguyên ≥ 0.');
-    return { i, giay: Math.max(0, Number(o.giay) || 0), toiDa: Math.max(4, Math.round(Number(o.toiDa) || 0)), src: chuoi(o.src, 1500) };
+    return { i, giay: Math.max(0, Number(o.giay) || 0), toiDa: Math.max(4, Math.round(Number(o.toiDa) || 0)), src: chuoi(o.src, 1500), ...docTruongGon(o) };
   });
 }
 
@@ -609,6 +611,7 @@ export const _chiDeKiemThu = { datGoiDich: (fn: typeof goiDich | null) => { goiD
  * Dịch một lô. Body: `{ jobId, ngonNgu, cau, truoc (chuỗi | mảng câu Việt), tuDien?, choPhepThieu? }`.
  * Model sót câu ⇒ hỏi lại ĐÚNG phần thiếu một lần. Vẫn thiếu: `choPhepThieu` (trạm mới) ⇒ 200 `{ ds, thieu }` để trạm chỉ
  * gửi lại phần thiếu; không (trạm cũ) ⇒ 502 `LT_DICH_THIEU`.
+ * Mỗi câu `{ i, giay, toiDa, src, amTiet?, gon? }` (trạm 1.3): `gon` ⇒ bản gọn vừa `amTiet`, vượt > 8 % ⇒ hỏi lại một lần.
  */
 export async function dich(body: Record<string, unknown>): Promise<{ ds: Array<{ i: number; vi: string }>; thieu?: number[] }> {
   const v = await dangChayOTram(String(body.jobId ?? ''));
@@ -632,6 +635,9 @@ export async function dich(body: Record<string, unknown>): Promise<{ ds: Array<{
   if (conThieu.length && (!body.choPhepThieu || !ra.size)) {
     throw new AppError(`Model bỏ sót ${conThieu.length} câu (${conThieu.slice(0, 8).join(', ')}) — thử lại lô này.`, 502, 'LT_DICH_THIEU');
   }
+  // Câu `gon` (trạm 1.3) vượt đích âm tiết > 8 % ⇒ hỏi lại ĐÚNG MỘT lần chỉ các câu đó, lấy bản gần đích mà không vượt.
+  const gon = await rutGonMotLan(cau, ra, (c) => goiDichImpl(v.userId, ngonNgu, c, truoc, tuDien, v.id));
+  if (gon.soVuot) logger.info(`[lt-dich] rút gọn ${v.id.slice(0, 8)}: ${gon.soVuot} câu vượt đích, gọi lại ${gon.soLanGoiLai} lần — ${gon.chiTiet.map((x) => `#${x.i} ${x.truoc}→${x.sau}/${x.amTiet}`).join(', ')}`);
   await prisma.longTiengViec.update({ where: { id: v.id }, data: { nhipTim: new Date() } });
   const ds = cau.filter((c) => ra.has(c.i)).map((c) => ({ i: c.i, vi: ra.get(c.i)! }));
   return conThieu.length ? { ds, thieu: conThieu } : { ds };

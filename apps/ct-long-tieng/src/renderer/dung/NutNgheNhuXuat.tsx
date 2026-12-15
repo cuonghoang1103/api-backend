@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import type { DuAn } from '../../shared/duAn';
 import { khoaTron } from '../../shared/ngheXuat';
+import { coLamSach } from '../../shared/lamSachThu';
 import { Icon } from '../Hinh';
 import { datCauHinhNghe, datDauPhatNghe, datNgheBat, trangThaiNghe, useNgheBat, type TrangThaiNghe } from './ngheNhuXuat';
 
@@ -15,9 +16,11 @@ export function NutNgheNhuXuat({ duAn, mucId, t, dangPhat }: { duAn: DuAn; mucId
   const bat = useNgheBat();
   const am = duAn.amThanh;
   const khoa = khoaTron(duAn);
+  const sach = coLamSach(am.lamSach);
   useEffect(() => {
-    datCauHinhNghe({ khuNhieu: am.khuNhieu, giamNhac: am.giamNhacKhiNoi, chuanHoa: am.chuanHoa, lamRo: !!am.lamRoGiong, khoa, mucId });
-  }, [am.khuNhieu, am.giamNhacKhiNoi, am.chuanHoa, am.lamRoGiong, khoa, mucId]);
+    // "Làm sạch tiếng thu" bật ⇒ bản xuất bỏ khử ồn / làm rõ cũ (thay bằng chuỗi của nó, không mô phỏng được ở đây — nghe A/B).
+    datCauHinhNghe({ khuNhieu: am.khuNhieu && !sach, giamNhac: am.giamNhacKhiNoi, chuanHoa: am.chuanHoa, lamRo: !!am.lamRoGiong && !sach, khoa, mucId });
+  }, [am.khuNhieu, am.giamNhacKhiNoi, am.chuanHoa, am.lamRoGiong, sach, khoa, mucId]);
   useEffect(() => { datDauPhatNghe(t, dangPhat); }, [t, dangPhat]);
 
   // Số đo chạy (nhạc đang lùi bao nhiêu, đang bù bao nhiêu) — chỉ đọc khi bật.
@@ -28,7 +31,8 @@ export function NutNgheNhuXuat({ duAn, mucId, t, dangPhat }: { duAn: DuAn; mucId
     return () => window.clearInterval(h);
   }, [bat]);
 
-  const dang = [am.giamNhacKhiNoi && 'nhạc lùi khi có lời', am.khuNhieu && 'khử ồn', am.lamRoGiong && 'làm rõ tiếng nói', am.chuanHoa && 'chuẩn hoá −14 LUFS', 'chặn đỉnh'].filter(Boolean).join(' · ');
+  const dang = [am.giamNhacKhiNoi && 'nhạc lùi khi có lời', am.khuNhieu && !sach && 'khử ồn', am.lamRoGiong && !sach && 'làm rõ tiếng nói', am.chuanHoa && 'chuẩn hoá −14 LUFS', 'chặn đỉnh'].filter(Boolean).join(' · ')
+    + (sach ? ' (chưa gồm "Làm sạch tiếng thu" — nghe bằng A/B ở thẻ Âm thanh)' : '');
   const goiY = bat
     ? `Đang nghe gần đúng như bản xuất: ${dang}. Bấm để về tiếng xem trước thường.`
     : `Nghe gần đúng như bản xuất (${dang}) — bật tắt từng xử lý ở thẻ Âm thanh.`;

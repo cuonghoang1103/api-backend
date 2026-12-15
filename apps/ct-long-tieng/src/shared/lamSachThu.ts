@@ -116,10 +116,10 @@ export const CONG_PHO: Record<MucLs, { t: number; k: number; san: number; w: num
   manh: { t: 0.5, k: 1, san: 0.1, w: 2048 },
 };
 const THO: Record<MucLs, { duoi: number; ha: number }> = { nhe: { duoi: 32, ha: 6 }, vua: { duoi: 28, ha: 10 }, manh: { duoi: 24, ha: 14 } };
-const NEN: Record<MucLs, { lech: number; tiLe: number; e: number; c: number }> = {
-  nhe: { lech: 2, tiLe: 2, e: 2, c: 2 },
-  vua: { lech: -2, tiLe: 3, e: 3, c: 3 },
-  manh: { lech: -6, tiLe: 4, e: 5, c: 4 },
+const NEN: Record<MucLs, { lech: number; tiLe: number; e: number }> = {
+  nhe: { lech: 2, tiLe: 2, e: 2 },
+  vua: { lech: -2, tiLe: 3, e: 3 },
+  manh: { lech: -6, tiLe: 4, e: 5 },
 };
 export const EQ: Record<PresetEq, string> = {
   // Giảng bài: lọc ù, bớt đục 250 Hz, nâng dải hiện diện 3,2 kHz (rõ chữ), chút "không khí" 10 kHz.
@@ -166,7 +166,8 @@ export function chuoiLamSach(c: LamSachThu, tong: number): string | null {
   if (c.nen.bat) {
     const p = NEN[c.nen.muc];
     f.push(`acompressor=threshold=${lin(L + p.lech)}:ratio=${p.tiLe}:attack=5:release=120:knee=2.5:makeup=1`);
-    f.push(`speechnorm=p=0.5:e=${p.e}:c=${p.c}:t=${lin(L - 20)}:r=0.0005:f=0.001:l=1`);
+    // KHÔNG đặt t/c: speechnorm nén mọi nửa chu kỳ dưới t ⇒ sau cổng phổ (nhiều nửa chu kỳ nhỏ) cả bài tụt 7 dB (đo 15/12).
+    f.push(`speechnorm=p=0.5:e=${p.e}:r=0.0005:f=0.001:l=1`);
   }
   if (xen) f.push(`apad=whole_dur=${f2(Math.max(0.01, tong))}`);
   return f.length ? f.join(',') : null;
@@ -274,8 +275,8 @@ export interface DoTieng {
 }
 
 /**
- * Đề xuất mức theo phép đo: tiếng/ồn (lufs − nền) < 25 dB ⇒ khử ồn mạnh, < 35 vừa, < 45 nhẹ, còn lại tắt; RT60 > 0,7 ⇒ khử vang
- * mạnh, > 0,5 vừa, > 0,42 nhẹ; EQ giảng bài; nén vừa; cổng thở nhẹ khi đã khử ồn.
+ * Đề xuất mức theo phép đo: tiếng/ồn (lufs − nền) < 25 dB ⇒ khử ồn mạnh, < 35 vừa, < 45 nhẹ, còn lại tắt; RT60 > 0,9 ⇒ khử vang
+ * mạnh (mức mạnh làm mỏng tiếng yếu nên chỉ khi rất vang), > 0,55 vừa, > 0,42 nhẹ; EQ giảng bài; nén vừa; cổng thở nhẹ khi đã khử ồn.
  */
 export function deXuatLamSach(d: DoTieng): { cauHinh: LamSachThu; lyDo: string[] } {
   const lyDo: string[] = [];
@@ -291,7 +292,7 @@ export function deXuatLamSach(d: DoTieng): { cauHinh: LamSachThu; lyDo: string[]
   }
   if (d.rt60 === null) lyDo.push('Không ước lượng được độ vang ⇒ để khử vang tắt.');
   else if (d.rt60 > 0.42) {
-    const muc: MucLs = d.rt60 > 0.7 ? 'manh' : d.rt60 > 0.5 ? 'vua' : 'nhe';
+    const muc: MucLs = d.rt60 > 0.9 ? 'manh' : d.rt60 > 0.55 ? 'vua' : 'nhe';
     c.khuVang = { bat: true, muc };
     lyDo.push(`RT60 ước lượng ${d.rt60.toFixed(2)} s ⇒ khử vang ${TEN_MUC[muc].toLowerCase()} (gần đúng).`);
   } else lyDo.push(`RT60 ước lượng ${d.rt60.toFixed(2)} s — phòng khô ⇒ không khử vang.`);

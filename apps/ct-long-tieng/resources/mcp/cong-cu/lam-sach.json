@@ -1,0 +1,32 @@
+[
+ {
+  "name": "lam_sach_tieng",
+  "hetGioMs": 300000,
+  "description": "LÀM SẠCH TIẾNG THU (video tự quay bằng mic laptop / mic rời trong phòng thường). Đo tiếng nguồn (ồn nền dBFS, LUFS, đỉnh, RT60 ước lượng — thô: tiếng khô ~0,3–0,4 s, >0,6 s là phòng vang) + HỌC HỒ SƠ ỒN từ đoạn im dài nhất (hoặc doan_im {a,b} giây nguồn), đặt các bước rồi NGHE THỬ A/B một đoạn 15 s quanh đầu phát (dựng bằng ffmpeg, trả số đo gốc/đã làm sạch + chênh lệch), rồi áp vào dự án (một bước ⌘Z). Bước: khu_on (afftdn theo hồ sơ ồn), khu_vang (GẦN ĐÚNG — cổng phổ cắt đuôi vang), tho (cổng tiếng thở nhẹ), nen (nén + speechnorm cân câu): \"nhe\"|\"vua\"|\"manh\"|false; eq: \"giang-bai\"|\"nam\"|\"nu\"|\"mic-laptop\"|false. tu_de_xuat=true ⇒ chọn mức theo phép đo (lời−nền <25 dB khử ồn mạnh, <35 vừa, <45 nhẹ; RT60 >0,9 khử vang mạnh, >0,55 vừa, >0,42 nhẹ). nghe_thu=false bỏ nghe thử; ap_dung=false chỉ đo + nghe thử (để đề xuất cho người dùng trước); tat=true tắt. Bản xuất dùng đúng chuỗi đã nghe; bật thì thay khuNhieu + lamRoGiong của datAmThanh. Chuẩn −14 LUFS vẫn là datAmThanh.chuanHoa (nên bật kèm khi dùng nen).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "do": { "type": "boolean", "description": "Đo lại + học ồn (mặc định: đo khi chưa có số đo / hồ sơ ồn)." },
+    "doan_im": { "type": "object", "properties": { "a": { "type": "number" }, "b": { "type": "number" } }, "description": "Đoạn im (giây NGUỒN) để học hồ sơ ồn; bỏ trống = tự tìm." },
+    "nguon": { "type": "string", "description": "Nguồn clip ('' = video chính); bỏ trống = nguồn của clip ở đầu phát." },
+    "tu_de_xuat": { "type": "boolean" },
+    "khu_on": { "enum": ["nhe", "vua", "manh", false] },
+    "khu_vang": { "enum": ["nhe", "vua", "manh", false] },
+    "tho": { "enum": ["nhe", "vua", "manh", false] },
+    "nen": { "enum": ["nhe", "vua", "manh", false] },
+    "eq": { "enum": ["giang-bai", "nam", "nu", "mic-laptop", false] },
+    "nghe_thu": { "type": "boolean", "description": "Mặc định true." },
+    "tu": { "type": "number", "description": "Giây nguồn bắt đầu đoạn nghe thử (bỏ trống = đầu phát)." },
+    "dai": { "type": "number", "description": "Độ dài đoạn nghe thử 4–30 s (mặc định 15)." },
+    "ap_dung": { "type": "boolean", "description": "Mặc định true." },
+    "tat": { "type": "boolean" }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "doc_lam_sach",
+  "description": "Đọc trạng thái \"Làm sạch tiếng thu\": cấu hình đang áp ở dự án, phép đo gần nhất (ồn nền, LUFS, đỉnh, RT60 ước lượng, đã học ồn chưa), bản nghe thử A/B gần nhất (số đo gốc/đã làm sạch + chênh lệch) và lý do đề xuất theo phép đo.",
+  "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+ }
+]

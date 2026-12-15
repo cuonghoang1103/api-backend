@@ -94,7 +94,8 @@ describe('uocLuongRt60 + timDoanIm', () => {
 
 describe('deXuatLamSach', () => {
   it('ồn nhiều + vang ⇒ khử ồn mạnh, khử vang mạnh; sạch + khô ⇒ không khử', () => {
-    const a = deXuatLamSach({ lufs: -22, nenDb: -45, dinhDb: -3, rt60: 0.85, hoSo: HO_SO });
+    const a = deXuatLamSach({ lufs: -22, nenDb: -45, dinhDb: -3, rt60: 0.95, hoSo: HO_SO });
+    expect(deXuatLamSach({ lufs: -22, nenDb: -60, dinhDb: -3, rt60: 0.85 }).cauHinh.khuVang).toEqual({ bat: true, muc: 'vua' });
     expect(a.cauHinh.khuOn).toEqual({ bat: true, muc: 'manh' });
     expect(a.cauHinh.khuVang).toEqual({ bat: true, muc: 'manh' });
     expect(a.cauHinh.hoSo).toHaveLength(15);

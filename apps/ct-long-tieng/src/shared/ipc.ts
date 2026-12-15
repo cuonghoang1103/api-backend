@@ -20,6 +20,7 @@ import type { NguoiDungThuVien } from './thuVienLoc';
 import type { GoiAi, TrangThaiCongCu } from './congCu';
 import type { TrangThaiKho } from './kho';
 import type { BrandKit } from './brand';
+import type { DoTieng, LamSachThu } from './lamSachThu';
 import type { CauHinhHangDem } from './hangDem';
 
 /** Trạng thái hàng đợi dựng đêm + EX hằng ngày cho renderer. */
@@ -100,6 +101,8 @@ export const KENH = {
   tachNhac: 'ctlt:tach-nhac',
   khoangLang: 'ctlt:khoang-lang',
   tuDem: 'ctlt:tu-dem',
+  lamSachDo: 'ctlt:lam-sach-do',
+  lamSachNghe: 'ctlt:lam-sach-nghe',
   khungMau: 'ctlt:khung-mau',
   theoDoi: 'ctlt:theo-doi',
   bamLop: 'ctlt:bam-lop',
@@ -385,6 +388,10 @@ export interface CtltApi {
   khoangLang(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[], nguong: number, toiThieu: number): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number }> }>;
   /** Từ đệm (ờ, à…) + chỗ ậm ừ — cần mốc từng từ của Phụ đề tự động; `thieu` = nguồn chưa có mốc từ. */
   tuDem(mucId: string, ban: 'vi' | 'viGoc', dsNguon: string[]): Promise<{ ok: boolean; loi?: string; khoang?: Array<{ nguon: string; a: number; b: number; ly: 'tu' | 'ngap' }>; thieu?: string[] }>;
+  /** Làm sạch tiếng thu (I3): đo tiếng của nguồn (ồn nền, LUFS, đỉnh, RT60 ước lượng) + học hồ sơ ồn từ đoạn im (`doan` hoặc tự tìm). */
+  lamSachDo(mucId: string, ban: 'vi' | 'viGoc', nguon: string, doan?: { a: number; b: number } | null): Promise<{ ok: boolean; loi?: string; do?: DoTieng }>;
+  /** Nghe thử A/B: đoạn [a, b] giây nguồn của `nguon` ⇒ hai tệp tạm (gốc / đã làm sạch theo `cauHinh`) + số đo cả hai. */
+  lamSachNghe(mucId: string, ban: 'vi' | 'viGoc', nguon: string, a: number, b: number, cauHinh: LamSachThu, amLuong: number): Promise<{ ok: boolean; loi?: string; goc?: string; sach?: string; doGoc?: DoTieng; doSach?: DoTieng; a?: number; b?: number; chuoi?: string }>;
   /** Vision trên máy: theo mặt/người (`mat`, reframe) hoặc bám một vùng (`bam`) trong khúc [a, b] giây nguồn. */
   theoDoi(mucId: string, nguon: string, ban: 'vi' | 'viGoc', a: number, b: number, cheDo: 'mat' | 'bam', vung?: [number, number, number, number]): Promise<{ ok: boolean; loi?: string; mau?: Array<{ t: number; r: [number, number, number, number] | null; c?: number }> }>;
  /** Trợ lý AI: `claude` CÓ SẴN trên máy (tài khoản của người dùng), chỉ dùng công cụ MCP của trình dựng. */

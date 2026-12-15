@@ -32,6 +32,7 @@ import { khoVideoVaoThuVien } from './khoVideo';
 import { nhipCuaTep } from './nhip';
 import { dongBoHaiTep } from './dongBoNguon';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
+import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { aiHocAnh, asrChamPhatAm, docHocAnh, ghiHocAnh, ghiTepHocAnh } from './hocTiengAnh';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
@@ -429,6 +430,27 @@ function dangKyIpc(): void {
       } catch (e) { return { ok: false, loi: (e as Error).message }; }
     }
     return { ok: true, khoang };
+  });
+  // ── Làm sạch tiếng thu (I3): '' = video chính của mục; còn lại là mã mục thư viện của nguồn clip ──
+  const tepNguonAm = async (id: unknown, ban: unknown, nguon: unknown): Promise<string | null> => {
+    const m = kiemMucId(id);
+    if (!m || typeof nguon !== 'string') return null;
+    const mm = nguon === '' ? m : kiemMucId(nguon);
+    if (!mm) return null;
+    const b = nguon === '' && ban === 'viGoc' ? 'viGoc' : 'vi';
+    return (await tepVideoCua(hang.thuMucKetQua, mm, b)) ?? (await tepVideoCua(hang.thuMucKetQua, mm, b === 'vi' ? 'viGoc' : 'vi'));
+  };
+  xuLy(KENH.lamSachDo, async (id: unknown, ban: unknown, nguon: unknown, doan: unknown) => {
+    const p = await tepNguonAm(id, ban, nguon);
+    if (!p) return { ok: false, loi: 'Không tìm thấy tệp của nguồn.' };
+    const d = doan as { a?: unknown; b?: unknown } | null | undefined;
+    const k = d && typeof d.a === 'number' && typeof d.b === 'number' && Number.isFinite(d.a) && d.b > d.a ? { a: Math.max(0, d.a), b: Math.min(d.b, d.a + 5) } : null;
+    return doTiengThu(p, k);
+  });
+  xuLy(KENH.lamSachNghe, async (id: unknown, ban: unknown, nguon: unknown, a: unknown, b: unknown, ch: unknown, al: unknown) => {
+    const p = await tepNguonAm(id, ban, nguon);
+    if (!p) return { ok: false, loi: 'Không tìm thấy tệp của nguồn.' };
+    return ngheThuLamSach(p, Number(a), Number(b), ch, typeof al === 'number' ? al : 1);
   });
   xuLy(KENH.tuDem, async (id: unknown, ban: unknown, ds: unknown) => {
     const m = kiemMucId(id);

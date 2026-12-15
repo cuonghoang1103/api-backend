@@ -21,6 +21,7 @@ import { KhoStock } from './KhoStock';
 import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 import { NutBrandEx } from './NutBrandEx';
 import { NutSoatGoi } from './SoatGoiDangBai';
+import { BangLamSach } from './BangLamSach';
 
 export type TabCongCu =
   | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'dieu-chinh'
@@ -345,6 +346,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
           </div>
           <span className="goi-y rong">Trên 100% chỉ nghe được ở bản xuất (trình xem trước tối đa 100%).</span>
         </div>
+        <BangLamSach duAn={duAn} thucHien={thucHien} mucId={mucId} t={t} baoToast={baoToast} />
         <LamSachTieng duAn={duAn} thucHien={thucHien} mucId={mucId} baoToast={baoToast} />
         {duAn.amPhu.length > 0 && (
           <>

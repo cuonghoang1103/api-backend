@@ -1,0 +1,16 @@
+{
+  "thuMucTai": "/Users/thu/Movies/CT Lồng Tiếng",
+  "tuTaiVe": true,
+  "ngonNgu": "auto",
+  "goc": 0.15,
+  "nhip": "cho-giong",
+  "nhacNen": {
+    "loai": "goc",
+    "id": null,
+    "amLuong": 0.7
+  },
+  "nhacNenTep": null,
+  "chayCungMay": false,
+  "giaoDien": "toi",
+  "mayChu": "https://cuongthai.com"
+}

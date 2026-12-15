@@ -1,0 +1,12 @@
+{
+ "cauHinh": {
+  "gio": 2,
+  "phut": 30,
+  "mau": "theo-brand",
+  "preset": [
+   "reels"
+  ],
+  "brand": true,
+  "luong": 2
+ }
+}

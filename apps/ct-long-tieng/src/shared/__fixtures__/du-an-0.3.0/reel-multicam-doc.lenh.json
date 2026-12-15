@@ -1,0 +1,156 @@
+{
+ "moTa": "Reel 9:16: multicam 2 góc + tiếng chính mic rời, chuyển góc, tự zoom theo con trỏ, chuyển cảnh mọi chỗ nối, nhạc nền đặt bằng datNhacNen, SFX tự động, keyframe kênh nhạc, catTheoNhip không dùng.",
+ "thoiLuong": 60,
+ "lenh": [
+  {
+   "loai": "catTai",
+   "t": 20
+  },
+  {
+   "loai": "taoMulticam",
+   "goc": [
+    {
+     "nguon": ""
+    },
+    {
+     "nguon": "goc-2",
+     "lech": 0.8,
+     "toc": 1,
+     "tinCay": 0.9,
+     "dai": 58
+    }
+   ],
+   "tieng": {
+    "muc": "mic-roi",
+    "lech": 1.25,
+    "toc": 1
+   }
+  },
+  {
+   "loai": "chuyenGoc",
+   "t": 5,
+   "goc": 2,
+   "den": 12
+  },
+  {
+   "loai": "chuyenGoc",
+   "t": 30,
+   "goc": 2
+  },
+  {
+   "loai": "tuZoomTheoConTro",
+   "mau": [
+    [
+     1,
+     0.2,
+     0.2
+    ],
+    [
+     2,
+     0.21,
+     0.2
+    ],
+    [
+     3,
+     0.2,
+     0.21
+    ],
+    [
+     4,
+     0.2,
+     0.2
+    ],
+    [
+     8,
+     0.8,
+     0.7
+    ],
+    [
+     9,
+     0.8,
+     0.71
+    ],
+    [
+     10,
+     0.81,
+     0.7
+    ],
+    [
+     11,
+     0.8,
+     0.7
+    ]
+   ],
+   "mucDo": 2,
+   "clip": "c1"
+  },
+  {
+   "loai": "chuyenCanhTatCa",
+   "kieu": "zoom",
+   "dai": 0.3
+  },
+  {
+   "loai": "datNhacNen",
+   "khoId": "nhac-edm",
+   "tep": "nhac/edm.mp3",
+   "thoiLuongTep": 90,
+   "lufs": -12,
+   "a": 4.2,
+   "moVao": 0.5,
+   "moRa": 2,
+   "amLuong": 0.35
+  },
+  {
+   "loai": "sfxTuDong",
+   "dat": [
+    {
+     "khoId": "sfx-pop",
+     "tep": "sfx/pop.wav",
+     "batDau": 5,
+     "thoiLuongTep": 0.3,
+     "lufs": -15,
+     "amLuong": 0.5
+    },
+    {
+     "khoId": "sfx-whoosh",
+     "tep": "sfx/whoosh.wav",
+     "batDau": 19.6,
+     "thoiLuongTep": 0.8,
+     "amLuong": 0.55
+    }
+   ]
+  },
+  {
+   "loai": "datKeyframeAm",
+   "kenh": "nhac",
+   "ha": {
+    "tu": 10,
+    "den": 13,
+    "db": -12
+   }
+  },
+  {
+   "loai": "themChu",
+   "noiDung": "Theo dõi để xem tiếp",
+   "batDau": 50,
+   "ketThuc": 55,
+   "kieu": {
+    "y": 0.8,
+    "co": 64
+   }
+  },
+  {
+   "loai": "datKhung",
+   "khung": "9:16",
+   "cachVua": "cat",
+   "reX": 0.4,
+   "reY": 0.5
+  },
+  {
+   "loai": "datAmThanh",
+   "giamNhacKhiNoi": true,
+   "lamRoGiong": true,
+   "khuNhieu": true
+  }
+ ]
+}

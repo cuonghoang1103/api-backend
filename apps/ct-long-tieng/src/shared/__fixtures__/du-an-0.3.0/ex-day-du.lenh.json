@@ -1,0 +1,739 @@
+{
+ "moTa": "Bài EX 16:9 dùng gần như MỌI tính năng 0.3.0: cắt/tách/tốc độ/ramp/chuyển cảnh/Ken Burns/xoá phông/reframe/ổn định, chèn đoạn nguồn khác, chữ (chữ động, 3D, đếm số, neo, mặt nạ, hoà trộn, sau người, keyframe, biểu thức), ảnh (parallax, logo 3D), hình (vẽ dần, tự do, sao), nhãn, Lottie, glTF, motion (lower-third, tiêu đề 3D, callout), nhạc + SFX + kfAm + ducking keyframe 0.3.0, video phủ PiP tròn + phông xanh, tiếng thay mic rời, làm sạch tiếng, mixer + preset, look + lớp màu (dự án + clip), màu toàn bài (LUT, bánh xe, curves, HSL), nhịp + mốc, phụ đề, khung 16:9 nền mờ, ảnh bìa, đoạn con, mốc nguồn, khối + vai.",
+ "thoiLuong": 60,
+ "lenh": [
+  {
+   "loai": "catTai",
+   "t": 10
+  },
+  {
+   "loai": "catTai",
+   "t": 25
+  },
+  {
+   "loai": "catTai",
+   "t": 40
+  },
+  {
+   "loai": "catBoDoan",
+   "a": 50,
+   "b": 53
+  },
+  {
+   "loai": "suaClip",
+   "id": "c2",
+   "toc": 1.5,
+   "duongCong": "hero",
+   "chuyen": {
+    "kieu": "whip-trai",
+    "dai": 0.4
+   },
+   "chuyenDong": "zoom-vao"
+  },
+  {
+   "loai": "suaClip",
+   "id": "c3",
+   "xoaPhong": "mo",
+   "theo": [
+    [
+     0,
+     0.4,
+     0.5
+    ],
+    [
+     3,
+     0.6,
+     0.5
+    ],
+    [
+     6,
+     0.5,
+     0.45
+    ]
+   ],
+   "onDinh": true,
+   "noiSuy": true,
+   "chuyen": {
+    "kieu": "xfade:fade",
+    "dai": 0.5
+   }
+  },
+  {
+   "loai": "suaClip",
+   "id": "c4",
+   "amLuong": 0.8,
+   "toc": 2
+  },
+  {
+   "loai": "suaClip",
+   "id": "c10",
+   "amNguon": "giong"
+  },
+  {
+   "loai": "suaClip",
+   "id": "c2",
+   "tat": true
+  },
+  {
+   "loai": "chenDoan",
+   "nguon": "muc-khac",
+   "a": 2,
+   "b": 6,
+   "t": 10,
+   "cheDo": "chen"
+  },
+  {
+   "loai": "datKeyframeAm",
+   "id": "c1",
+   "diem": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     -6
+    ],
+    [
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "loai": "themDoanCon",
+   "a": 12,
+   "b": 18,
+   "ten": "Khúc hay",
+   "sao": 4
+  },
+  {
+   "loai": "datMocNguon",
+   "t": 15
+  },
+  {
+   "loai": "themDanhDau",
+   "t": 3,
+   "ten": "Mở bài"
+  },
+  {
+   "loai": "datMocNhip",
+   "beat": [
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4
+   ],
+   "downbeat": [
+    1,
+    3,
+    5,
+    7
+   ]
+  },
+  {
+   "loai": "datHieuUngNhip",
+   "thayDoi": {
+    "theo": "downbeat",
+    "punch": 0.5,
+    "rung": 0.2,
+    "chop": 0.1,
+    "rgb": 0.3
+   }
+  },
+  {
+   "loai": "themChu",
+   "noiDung": "Docker là gì?",
+   "batDau": 1,
+   "ketThuc": 6,
+   "kieu": {
+    "mau": "#ffe14d",
+    "x": 0.5,
+    "y": 0.3,
+    "co": 96,
+    "vien": {
+     "bat": true,
+     "mau": "#000000",
+     "day": 4
+    },
+    "nen": {
+     "bat": true,
+     "mau": "#111111",
+     "doMo": 0.6,
+     "bo": 12
+    },
+    "bong": true
+   }
+  },
+  {
+   "loai": "suaLop",
+   "id": "l1",
+   "thayDoi": {
+    "chuDong": {
+     "kieu": "karaoke",
+     "tu": [
+      0,
+      0.4,
+      0.8
+     ],
+     "daiTu": 0.3,
+     "mauTu": [
+      "#ff0000",
+      "#00ff00"
+     ]
+    },
+    "phatSang": 0.4,
+    "khoi3d": 0.3,
+    "phoiCanh": 0.2,
+    "hoatHinh": {
+     "vao": "truot-len",
+     "ra": "mo",
+     "daiVao": 0.5,
+     "daiRa": 0.4
+    },
+    "matNa": {
+     "hinh": "tron",
+     "mem": 0.3,
+     "dao": false,
+     "co": 1.2
+    },
+    "hoaTron": "screen"
+   }
+  },
+  {
+   "loai": "datKhoa",
+   "id": "l1",
+   "t": 1,
+   "thayDoi": {
+    "x": 0.3,
+    "em": "vao-ra"
+   }
+  },
+  {
+   "loai": "datKhoa",
+   "id": "l1",
+   "t": 4,
+   "thayDoi": {
+    "x": 0.7,
+    "tiLe": 1.3
+   }
+  },
+  {
+   "loai": "datBieuThuc",
+   "id": "l1",
+   "thuocTinh": "xoay",
+   "bieuThuc": "sin(time*3)*10"
+  },
+  {
+   "loai": "themChu",
+   "noiDung": "0",
+   "batDau": 6,
+   "ketThuc": 10,
+   "kieu": {
+    "x": 0.1,
+    "y": 0.8
+   }
+  },
+  {
+   "loai": "suaLop",
+   "id": "l2",
+   "thayDoi": {
+    "demSo": {
+     "tu": 0,
+     "den": 1500,
+     "thapPhan": 0,
+     "truoc": "+",
+     "sau": " người",
+     "dai": 2,
+     "nhom": true
+    },
+    "neo": "trai",
+    "sauNguoi": true
+   }
+  },
+  {
+   "loai": "themChu3d",
+   "noiDung": "CT",
+   "batDau": 2,
+   "ketThuc": 5,
+   "kieu": {
+    "co": 120
+   },
+   "baChieu": {
+    "chatLieu": "neon",
+    "dong": "xoay",
+    "tocDo": 1.5,
+    "mauCanh": "#3366ff"
+   }
+  },
+  {
+   "loai": "themAnh",
+   "tep": "a1b2c3d4e5f60718.png",
+   "tiLe": 1.5,
+   "batDau": 0,
+   "ketThuc": 8,
+   "kieu": {
+    "x": 0.85,
+    "y": 0.15,
+    "rong": 0.15,
+    "bo": 8
+   },
+   "khoId": "logo-ct"
+  },
+  {
+   "loai": "suaLop",
+   "id": "l4",
+   "thayDoi": {
+    "thiSai": {
+     "kieu": "zoom",
+     "manh": 0.5,
+     "tocDo": 1
+    }
+   }
+  },
+  {
+   "loai": "themAnh",
+   "tep": "b1b2c3d4e5f60718.svg",
+   "tiLe": 1,
+   "batDau": 8,
+   "ketThuc": 12,
+   "kieu": {
+    "rong": 0.3
+   }
+  },
+  {
+   "loai": "suaLop",
+   "id": "l5",
+   "thayDoi": {
+    "baChieu": {
+     "day": 0.3,
+     "chatLieu": "kim-loai",
+     "dong": "lac"
+    }
+   }
+  },
+  {
+   "loai": "themHinh",
+   "kieu": "duong",
+   "batDau": 3,
+   "ketThuc": 7,
+   "tu": [
+    0.6,
+    0.5
+   ],
+   "den": [
+    0.88,
+    0.15
+   ],
+   "thuocTinh": {
+    "mauVien": "#ffd400",
+    "day": 10,
+    "muiDau": true
+   }
+  },
+  {
+   "loai": "veDanHinh",
+   "id": "l6",
+   "batDau": 3,
+   "dai": 0.6,
+   "xoaDan": {
+    "batDau": 6,
+    "dai": 0.5
+   }
+  },
+  {
+   "loai": "themHinh",
+   "kieu": "tu-do",
+   "batDau": 4,
+   "ketThuc": 9,
+   "diemKhung": [
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.2,
+     0.3
+    ],
+    [
+     0.35,
+     0.2
+    ],
+    [
+     0.3,
+     0.05
+    ]
+   ],
+   "thuocTinh": {
+    "cong": true,
+    "kin": true,
+    "mau": "#ff0055",
+    "doMoNen": 0.4
+   }
+  },
+  {
+   "loai": "themHinh",
+   "kieu": "sao",
+   "batDau": 5,
+   "ketThuc": 9,
+   "thuocTinh": {
+    "soCanh": 7,
+    "trong": 0.45,
+    "netDut": 6,
+    "xoay": 15
+   }
+  },
+  {
+   "loai": "themNhan",
+   "kyTu": "🔥",
+   "batDau": 2,
+   "ketThuc": 4,
+   "kieu": {
+    "co": 120,
+    "x": 0.2,
+    "y": 0.2,
+    "xoay": -10
+   }
+  },
+  {
+   "loai": "themLottie",
+   "tep": "0123456789abcdef.json",
+   "tiLe": 1,
+   "dai": 2,
+   "batDau": 9,
+   "ketThuc": 12,
+   "kieu": {
+    "x": 0.8,
+    "y": 0.8,
+    "rong": 0.2
+   },
+   "lottie": {
+    "tocDo": 1.5,
+    "lap": false
+   }
+  },
+  {
+   "loai": "themMoHinh3d",
+   "tep": "0123456789abcdef.glb",
+   "batDau": 12,
+   "ketThuc": 16,
+   "kieu": {
+    "rong": 0.35
+   },
+   "moHinh": {
+    "coHoatHinh": true,
+    "clip": "Run",
+    "tocDo": 1,
+    "lap": true
+   },
+   "baChieu": {
+    "dong": "xoay",
+    "tocDo": 0.8
+   }
+  },
+  {
+   "loai": "themMotion",
+   "mau": "lower-third",
+   "batDau": 14,
+   "chu": [
+    "Cường Hoàng",
+    "Dev"
+   ],
+   "mau1": "#22d3e6"
+  },
+  {
+   "loai": "themMotion",
+   "mau": "td-3d-neon",
+   "batDau": 20,
+   "chu": [
+    "Docker",
+    "trong 60 giây"
+   ]
+  },
+  {
+   "loai": "themMotion",
+   "mau": "co-tieu-diem",
+   "batDau": 24,
+   "diem": [
+    0.4,
+    0.6
+   ],
+   "chu": [
+    "Nút này"
+   ]
+  },
+  {
+   "loai": "themAmPhu",
+   "khoId": "nhac-lofi",
+   "tep": "nhac/lofi-chill.mp3",
+   "ten": "Lofi chill",
+   "kieu": "nhac",
+   "batDau": 0,
+   "ketThuc": 45,
+   "thoiLuongTep": 120,
+   "lufs": -18,
+   "lapLai": true,
+   "amLuong": 0.3
+  },
+  {
+   "loai": "themAmPhu",
+   "khoId": "sfx-whoosh",
+   "tep": "sfx/whoosh.wav",
+   "ten": "Whoosh",
+   "kieu": "sfx",
+   "batDau": 9.8,
+   "thoiLuongTep": 0.8,
+   "lufs": -14,
+   "amLuong": 0.6
+  },
+  {
+   "loai": "suaAmPhu",
+   "id": "am1",
+   "thayDoi": {
+    "moVao": 1,
+    "moRa": 2,
+    "a": 4
+   }
+  },
+  {
+   "loai": "datKeyframeAm",
+   "id": "am2",
+   "diem": [
+    [
+     0,
+     0
+    ],
+    [
+     0.4,
+     -3
+    ]
+   ]
+  },
+  {
+   "loai": "duckingNhac",
+   "loi": [
+    [
+     2,
+     8
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     26,
+     33
+    ]
+   ],
+   "muc": -10
+  },
+  {
+   "loai": "themVideoPhu",
+   "nguon": "goc-2",
+   "a": 5,
+   "b": 15,
+   "batDau": 4,
+   "vua": "khung",
+   "x": 0.8,
+   "y": 0.75,
+   "rong": 0.25,
+   "bo": 0,
+   "hinh": "tron",
+   "vien": {
+    "mau": "#ffffff",
+    "day": 6
+   },
+   "ten": "Camera"
+  },
+  {
+   "loai": "themVideoPhu",
+   "nguon": "muc-khac",
+   "a": 0,
+   "b": 6,
+   "batDau": 30,
+   "vua": "phu",
+   "khoaMau": {
+    "mau": "#00ff00",
+    "nguong": 0.3,
+    "mem": 0.1
+   },
+   "amLuong": 0.5
+  },
+  {
+   "loai": "dongBoTieng",
+   "nguon": "",
+   "muc": "mic-roi",
+   "lech": 1.25,
+   "toc": 1.0002
+  },
+  {
+   "loai": "datAmThanh",
+   "chuanHoa": true,
+   "lamSach": {
+    "bat": true,
+    "khuOn": 0.5,
+    "nen": "vua",
+    "eq": "giang-bai"
+   }
+  },
+  {
+   "loai": "datKenhAm",
+   "kenh": "giong",
+   "thayDoi": {
+    "amLuong": 2,
+    "eq": {
+     "bat": true
+    },
+    "nen": {
+     "bat": true,
+     "nguong": -20,
+     "tiLe": 3
+    }
+   }
+  },
+  {
+   "loai": "apPresetKenh",
+   "kenh": "nhac",
+   "preset": "nhac-nen-diu"
+  },
+  {
+   "loai": "datKenhAm",
+   "kenh": "master",
+   "thayDoi": {
+    "lufs": -16,
+    "chan": {
+     "bat": true,
+     "tran": -1.5
+    }
+   }
+  },
+  {
+   "loai": "apLook",
+   "preset": "cinematic",
+   "cuongDo": 0.8
+  },
+  {
+   "loai": "apLook",
+   "preset": "vlog-am",
+   "clip": "c1"
+  },
+  {
+   "loai": "lopMau",
+   "hanhDong": "them",
+   "mau": "tuong-phan"
+  },
+  {
+   "loai": "lopMau",
+   "hanhDong": "them",
+   "mau": "sang-mat",
+   "clip": "c2"
+  },
+  {
+   "loai": "datMau",
+   "thayDoi": {
+    "lut": "lut/teal-orange.cube",
+    "lutTen": "Teal Orange",
+    "lutManh": 0.7,
+    "sang": 0.1,
+    "tuongPhan": 0.15,
+    "baoHoa": -0.1,
+    "nhietDo": 0.05,
+    "hat": 0.1,
+    "toiVien": 0.2,
+    "banhXe": {
+     "toi": [
+      -0.2,
+      0,
+      0.3
+     ],
+     "trung": [
+      0,
+      0,
+      0
+     ],
+     "sang": [
+      0.2,
+      0.05,
+      -0.2
+     ]
+    },
+    "duongCong": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.18
+     ],
+     [
+      0.75,
+      0.84
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "hsl": {
+     "lam": {
+      "sac": 10,
+      "bao": 0.2,
+      "sang": 0
+     }
+    },
+    "lamMin": 0.3
+   }
+  },
+  {
+   "loai": "datPhuDe",
+   "thayDoi": {
+    "bat": true,
+    "nguon": "ca-hai",
+    "co": 52,
+    "kieu": "vien",
+    "viTri": "duoi"
+   }
+  },
+  {
+   "loai": "datKhung",
+   "khung": "16:9",
+   "cachVua": "nen-mo"
+  },
+  {
+   "loai": "datXuat",
+   "chatLuong": "720p",
+   "kemPhuDeMem": false
+  },
+  {
+   "loai": "datAnhBia",
+   "bat": true,
+   "t": 5
+  },
+  {
+   "loai": "datVai",
+   "them": {
+    "ten": "Đồ hoạ riêng",
+    "mau": 3
+   }
+  },
+  {
+   "loai": "ganVai",
+   "ids": [
+    "l6"
+   ],
+   "vai": "do-hoa-rieng"
+  },
+  {
+   "loai": "gopKhoi",
+   "ids": [
+    "l1",
+    "l2"
+   ],
+   "ten": "Tiêu đề mở bài"
+  }
+ ]
+}

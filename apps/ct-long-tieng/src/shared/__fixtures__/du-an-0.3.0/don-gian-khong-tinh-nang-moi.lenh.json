@@ -1,0 +1,42 @@
+{
+ "moTa": "Dự án \"thường\" (cắt, chữ, nhạc, phụ đề) — không dùng tính năng nào của 0.3.1 — để so lệnh ffmpeg 0.3.0 với HEAD.",
+ "thoiLuong": 60,
+ "lenh": [
+  {
+   "loai": "catDauCuoi",
+   "dau": 2,
+   "cuoi": 50
+  },
+  {
+   "loai": "catTai",
+   "t": 15
+  },
+  {
+   "loai": "catBoDoan",
+   "a": 20,
+   "b": 24
+  },
+  {
+   "loai": "themChu",
+   "noiDung": "Xin chào",
+   "batDau": 0.5,
+   "ketThuc": 4
+  },
+  {
+   "loai": "themAmPhu",
+   "khoId": "nhac-lofi",
+   "tep": "nhac/lofi-chill.mp3",
+   "kieu": "nhac",
+   "batDau": 0,
+   "thoiLuongTep": 120,
+   "lufs": -18,
+   "amLuong": 0.25
+  },
+  {
+   "loai": "datPhuDe",
+   "thayDoi": {
+    "bat": true
+   }
+  }
+ ]
+}

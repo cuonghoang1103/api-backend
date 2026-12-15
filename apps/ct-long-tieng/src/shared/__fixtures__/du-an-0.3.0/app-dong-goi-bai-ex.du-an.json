@@ -1,0 +1,1055 @@
+{
+ "phienBan": 2,
+ "chuoi": [
+  {
+   "id": "c1",
+   "nguon": "",
+   "a": 0,
+   "b": 5,
+   "amLuong": 1,
+   "tat": false,
+   "mauLop": [
+    {
+     "id": "lm1",
+     "ten": "Sáng mặt người",
+     "bat": true,
+     "manh": 1,
+     "lift": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "gamma": [
+      0,
+      0,
+      0,
+      0.18
+     ],
+     "gain": [
+      0,
+      0,
+      0,
+      0.1
+     ],
+     "offset": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "phoiSang": 0,
+     "tuongPhan": 0,
+     "cong": {
+      "tong": [],
+      "r": [],
+      "g": [],
+      "b": []
+     },
+     "sacBao": [],
+     "hsl": {},
+     "baoHoa": 0,
+     "nhietDo": 0.08,
+     "tint": 0,
+     "lut": null,
+     "khop": null,
+     "matNa": {
+      "hinh": "elip",
+      "cx": 0.5,
+      "cy": 0.42,
+      "rx": 0.22,
+      "ry": 0.34,
+      "xoay": 0,
+      "mem": 0.35,
+      "dao": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "nguon": "",
+   "a": 5,
+   "b": 12,
+   "amLuong": 1,
+   "tat": false,
+   "toc": 1.5,
+   "duongCong": "hero",
+   "chuyen": {
+    "kieu": "whip-trai",
+    "dai": 0.4
+   },
+   "chuyenDong": "zoom-vao"
+  },
+  {
+   "id": "c3",
+   "nguon": "",
+   "a": 12,
+   "b": 20,
+   "amLuong": 1,
+   "tat": false,
+   "chuyen": {
+    "kieu": "xfade:fade",
+    "dai": 0.5
+   }
+  }
+ ],
+ "mocNguon": [],
+ "amThanh": {
+  "ranh": "vi",
+  "amLuong": 1,
+  "khuNhieu": false,
+  "giamNhacKhiNoi": false,
+  "chuanHoa": false,
+  "mixer": {
+   "kenh": {
+    "giong": {
+     "amLuong": 1.5,
+     "tat": false,
+     "eq": {
+      "bat": false,
+      "bang": [
+       {
+        "kieu": "thap",
+        "f": 100,
+        "g": 0,
+        "q": 0.71
+       },
+       {
+        "kieu": "dinh",
+        "f": 400,
+        "g": 0,
+        "q": 1
+       },
+       {
+        "kieu": "dinh",
+        "f": 3000,
+        "g": 0,
+        "q": 1
+       },
+       {
+        "kieu": "cao",
+        "f": 8000,
+        "g": 0,
+        "q": 0.71
+       }
+      ]
+     },
+     "nen": {
+      "bat": false,
+      "nguong": -20,
+      "tiLe": 3,
+      "tanCong": 10,
+      "nha": 120,
+      "bu": 0
+     },
+     "cong": {
+      "bat": false,
+      "nguong": -50,
+      "giam": -18,
+      "tanCong": 5,
+      "nha": 150
+     },
+     "deEss": {
+      "bat": false,
+      "manh": 0.4
+     },
+     "chan": {
+      "bat": false,
+      "tran": -1
+     }
+    }
+   },
+   "master": {
+    "chan": {
+     "bat": true,
+     "tran": -2
+    },
+    "lufs": -14
+   }
+  }
+ },
+ "lop": [
+  {
+   "id": "l1",
+   "ten": "Brand · Nền mờ",
+   "batDau": 0,
+   "ketThuc": 2.5,
+   "x": 0.5,
+   "y": 0.5,
+   "rong": 1.02,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "mo",
+    "ra": "mo",
+    "daiVao": 0.4,
+    "daiRa": 0.4
+   },
+   "loai": "hinh",
+   "kieu": "chu-nhat",
+   "cao": 1.02,
+   "mau": "#111113",
+   "doMoNen": 0.55,
+   "mauVien": "#22d3e6",
+   "day": 0,
+   "bo": 0
+  },
+  {
+   "id": "l2",
+   "ten": "Brand · Intro · Bai EX thu CHUYEN",
+   "batDau": 0.1,
+   "ketThuc": 2.5,
+   "x": 0.5,
+   "y": 0.45,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "khong",
+    "ra": "mo",
+    "daiVao": 0.4,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "Bai EX thu CHUYEN",
+   "font": "Be Vietnam Pro",
+   "co": 120,
+   "mau": "#ffffff",
+   "dam": true,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": true,
+   "chuDong": {
+    "kieu": "tung-tu",
+    "tu": [],
+    "daiTu": 0.4,
+    "mauTu": [],
+    "nhoe": true
+   }
+  },
+  {
+   "id": "l3",
+   "ten": "Brand · Intro · gạch",
+   "batDau": 0.3,
+   "ketThuc": 2.5,
+   "x": 0.5,
+   "y": 0.5444444444444445,
+   "rong": 0.13541666666666666,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "khoa": [
+    {
+     "t": 0,
+     "em": "ra",
+     "x": 0.5,
+     "y": 0.5444444444444445,
+     "tiLe": 0.02,
+     "xoay": 0,
+     "doMo": 1
+    },
+    {
+     "t": 0.7,
+     "em": "ra",
+     "x": 0.5,
+     "y": 0.5444444444444445,
+     "tiLe": 1,
+     "xoay": 0,
+     "doMo": 1
+    }
+   ],
+   "hoatHinh": {
+    "vao": "khong",
+    "ra": "mo",
+    "daiVao": 0.4,
+    "daiRa": 0.4
+   },
+   "loai": "hinh",
+   "kieu": "gach",
+   "cao": 0.2,
+   "mau": "#4b8ef0",
+   "doMoNen": 1,
+   "mauVien": "#22d3e6",
+   "day": 8,
+   "bo": 12
+  },
+  {
+   "id": "l4",
+   "ten": "Brand · Intro · Cường Hoàng · cuongthai.",
+   "batDau": 0.8,
+   "ketThuc": 2.5,
+   "x": 0.5,
+   "y": 0.6018518518518519,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-len",
+    "ra": "mo",
+    "daiVao": 0.5,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "Cường Hoàng · cuongthai.com",
+   "font": "Be Vietnam Pro",
+   "co": 42,
+   "mau": "#ffffff",
+   "dam": false,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": true
+  },
+  {
+   "id": "l5",
+   "ten": "Brand · Lower third · tấm lót",
+   "batDau": 3,
+   "ketThuc": 7,
+   "x": 0.20854166666666668,
+   "y": 0.8,
+   "rong": 0.33375000000000005,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-phai",
+    "ra": "mo",
+    "daiVao": 0.45,
+    "daiRa": 0.4
+   },
+   "loai": "hinh",
+   "kieu": "chu-nhat",
+   "cao": 0.12962962962962962,
+   "mau": "#111113",
+   "doMoNen": 0.82,
+   "mauVien": "#22d3e6",
+   "day": 0,
+   "bo": 10
+  },
+  {
+   "id": "l6",
+   "ten": "Brand · Lower third · vạch",
+   "batDau": 3,
+   "ketThuc": 7,
+   "x": 0.044270833333333336,
+   "y": 0.8,
+   "rong": 0.01,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-xuong",
+    "ra": "mo",
+    "daiVao": 0.4,
+    "daiRa": 0.4
+   },
+   "loai": "hinh",
+   "kieu": "chu-nhat",
+   "cao": 0.12962962962962962,
+   "mau": "#4b8ef0",
+   "doMoNen": 1,
+   "mauVien": "#22d3e6",
+   "day": 0,
+   "bo": 4
+  },
+  {
+   "id": "l7",
+   "ten": "Brand · Lower third · Cường Hoàng",
+   "batDau": 3.12,
+   "ketThuc": 7,
+   "x": 0.059375,
+   "y": 0.775925925925926,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-phai",
+    "ra": "mo",
+    "daiVao": 0.45,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "Cường Hoàng",
+   "font": "Be Vietnam Pro",
+   "co": 58,
+   "mau": "#ffffff",
+   "dam": true,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": false,
+   "neo": "trai"
+  },
+  {
+   "id": "l8",
+   "ten": "Brand · Lower third · Lập trình viên · cuongth",
+   "batDau": 3.2800000000000002,
+   "ketThuc": 7,
+   "x": 0.059375,
+   "y": 0.8314814814814815,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-phai",
+    "ra": "mo",
+    "daiVao": 0.45,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "Lập trình viên · cuongthai.com",
+   "font": "Be Vietnam Pro",
+   "co": 34,
+   "mau": "#4b8ef0",
+   "dam": false,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": false,
+   "neo": "trai"
+  },
+  {
+   "id": "l9",
+   "ten": "Brand · Nền mờ",
+   "batDau": 15.662020745261234,
+   "ketThuc": 18.662020745261234,
+   "x": 0.5,
+   "y": 0.5,
+   "rong": 1.02,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "mo",
+    "ra": "mo",
+    "daiVao": 0.4,
+    "daiRa": 0.4
+   },
+   "loai": "hinh",
+   "kieu": "chu-nhat",
+   "cao": 1.02,
+   "mau": "#111113",
+   "doMoNen": 0.62,
+   "mauVien": "#22d3e6",
+   "day": 0,
+   "bo": 0
+  },
+  {
+   "id": "l10",
+   "ten": "Brand · Outro · Cảm ơn bạn đã xem",
+   "batDau": 15.762020745261236,
+   "ketThuc": 18.662020745261234,
+   "x": 0.5,
+   "y": 0.38,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "phong",
+    "ra": "mo",
+    "daiVao": 0.5,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "Cảm ơn bạn đã xem",
+   "font": "Be Vietnam Pro",
+   "co": 92,
+   "mau": "#ffffff",
+   "dam": true,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": true
+  },
+  {
+   "id": "l11",
+   "ten": "Brand · Outro · nút cuongthai.com",
+   "batDau": 16.262020745261236,
+   "ketThuc": 18.662020745261234,
+   "x": 0.5,
+   "y": 0.5307407407407407,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "nay",
+    "ra": "mo",
+    "daiVao": 0.6,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "cuongthai.com",
+   "font": "Be Vietnam Pro",
+   "co": 50,
+   "mau": "#ffffff",
+   "dam": true,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": true,
+    "mau": "#4b8ef0",
+    "doMo": 1,
+    "bo": 60
+   },
+   "bong": false
+  },
+  {
+   "id": "l12",
+   "ten": "Brand · Outro · Hẹn gặp ở video sau",
+   "batDau": 16.762020745261236,
+   "ketThuc": 18.662020745261234,
+   "x": 0.5,
+   "y": 0.6585185185185185,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "mo",
+    "ra": "mo",
+    "daiVao": 0.6,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "Hẹn gặp ở video sau",
+   "font": "Be Vietnam Pro",
+   "co": 34,
+   "mau": "#ffffff",
+   "dam": false,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": true
+  },
+  {
+   "id": "l13",
+   "ten": "Brand · cuongthai.com",
+   "batDau": 2.5,
+   "ketThuc": 15.662020745261234,
+   "x": 0.86,
+   "y": 0.06,
+   "rong": 0.2,
+   "doMo": 0.85,
+   "xoay": 0,
+   "an": false,
+   "loai": "chu",
+   "noiDung": "cuongthai.com",
+   "font": "Be Vietnam Pro",
+   "co": 30,
+   "mau": "#ffffff",
+   "dam": true,
+   "nghieng": false,
+   "canh": "phai",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": true
+  },
+  {
+   "id": "l14",
+   "ten": "CHUYEN 0.3.0 → 0.3.1",
+   "batDau": 0.5,
+   "ketThuc": 4.5,
+   "x": 0.5,
+   "y": 0.25,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "khoa": [
+    {
+     "t": 0,
+     "em": "vao-ra",
+     "x": 0.35,
+     "y": 0.25,
+     "tiLe": 1,
+     "xoay": 0,
+     "doMo": 1
+    },
+    {
+     "t": 3,
+     "em": "vao-ra",
+     "x": 0.65,
+     "y": 0.25,
+     "tiLe": 1,
+     "xoay": 0,
+     "doMo": 1
+    }
+   ],
+   "hoatHinh": {
+    "vao": "truot-len",
+    "ra": "mo",
+    "daiVao": 0.5,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "CHUYEN 0.3.0 → 0.3.1",
+   "font": "Be Vietnam Pro",
+   "co": 84,
+   "mau": "#ffe14d",
+   "dam": true,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": true,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": true,
+   "chuDong": {
+    "kieu": "tung-tu",
+    "tu": [],
+    "daiTu": 0.35,
+    "mauTu": [],
+    "nhoe": true
+   }
+  },
+  {
+   "id": "l15",
+   "ten": "Đường / mũi tên",
+   "batDau": 2,
+   "ketThuc": 6,
+   "x": 0.725,
+   "y": 0.375,
+   "rong": 0.25,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "khoa": [
+    {
+     "t": 0,
+     "em": "vao-ra",
+     "veDen": 0
+    },
+    {
+     "t": 0.6,
+     "em": "vao-ra",
+     "veDen": 1
+    }
+   ],
+   "loai": "hinh",
+   "kieu": "duong",
+   "cao": 0.35,
+   "mau": "#22d3e6",
+   "doMoNen": 1,
+   "mauVien": "#ffd400",
+   "day": 10,
+   "bo": 12,
+   "diem": [
+    [
+     -0.5,
+     0.5
+    ],
+    [
+     0.5,
+     -0.5
+    ]
+   ],
+   "muiDau": true
+  },
+  {
+   "id": "l16",
+   "ten": "Nhãn 🔥",
+   "batDau": 6,
+   "ketThuc": 9,
+   "x": 0.15,
+   "y": 0.2,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "loai": "nhan",
+   "kyTu": "🔥",
+   "co": 140
+  },
+  {
+   "id": "l17",
+   "ten": "Lower third · tấm lót",
+   "batDau": 7,
+   "ketThuc": 12,
+   "x": 0.16072916666666667,
+   "y": 0.8,
+   "rong": 0.23812500000000003,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-phai",
+    "ra": "mo",
+    "daiVao": 0.45,
+    "daiRa": 0.4
+   },
+   "loai": "hinh",
+   "kieu": "chu-nhat",
+   "cao": 0.12962962962962962,
+   "mau": "#0b1220",
+   "doMoNen": 0.82,
+   "mauVien": "#22d3e6",
+   "day": 0,
+   "bo": 10
+  },
+  {
+   "id": "l18",
+   "ten": "Lower third · vạch",
+   "batDau": 7,
+   "ketThuc": 12,
+   "x": 0.044270833333333336,
+   "y": 0.8,
+   "rong": 0.01,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-xuong",
+    "ra": "mo",
+    "daiVao": 0.4,
+    "daiRa": 0.4
+   },
+   "loai": "hinh",
+   "kieu": "chu-nhat",
+   "cao": 0.12962962962962962,
+   "mau": "#22d3e6",
+   "doMoNen": 1,
+   "mauVien": "#22d3e6",
+   "day": 0,
+   "bo": 4
+  },
+  {
+   "id": "l19",
+   "ten": "Lower third · Cường Hoàng",
+   "batDau": 7.12,
+   "ketThuc": 12,
+   "x": 0.059375,
+   "y": 0.775925925925926,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-phai",
+    "ra": "mo",
+    "daiVao": 0.45,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "Cường Hoàng",
+   "font": "Be Vietnam Pro",
+   "co": 58,
+   "mau": "#ffffff",
+   "dam": true,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": false,
+   "neo": "trai"
+  },
+  {
+   "id": "l20",
+   "ten": "Lower third · Thử chuyển đổi 0.3.0",
+   "batDau": 7.28,
+   "ketThuc": 12,
+   "x": 0.059375,
+   "y": 0.8314814814814815,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "hoatHinh": {
+    "vao": "truot-phai",
+    "ra": "mo",
+    "daiVao": 0.45,
+    "daiRa": 0.4
+   },
+   "loai": "chu",
+   "noiDung": "Thử chuyển đổi 0.3.0",
+   "font": "Be Vietnam Pro",
+   "co": 34,
+   "mau": "#22d3e6",
+   "dam": false,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": false,
+   "neo": "trai"
+  }
+ ],
+ "amPhu": [
+  {
+   "id": "am1",
+   "khoId": "nhac-nen/soi-dong/sports-highlights",
+   "tep": "am-thanh/nhac/soi-dong/mixkit-51-sports-highlights.mp3",
+   "ten": "Sports Highlights",
+   "kieu": "nhac",
+   "batDau": 0,
+   "ketThuc": 96.36,
+   "a": 0,
+   "thoiLuongTep": 96.36,
+   "lapLai": false,
+   "amLuong": 0.3,
+   "lufs": -9.8,
+   "moVao": 0,
+   "moRa": 2,
+   "kfAm": [
+    [
+     0,
+     0
+    ],
+    [
+     0.75,
+     0
+    ],
+    [
+     1,
+     -10
+    ],
+    [
+     4.5,
+     -10
+    ],
+    [
+     5.1,
+     0
+    ],
+    [
+     5.11,
+     -4
+    ],
+    [
+     6.7,
+     -4
+    ],
+    [
+     7.3,
+     0
+    ],
+    [
+     7.32,
+     -10
+    ],
+    [
+     11,
+     -10
+    ],
+    [
+     11.6,
+     0
+    ],
+    [
+     96.36,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "am2",
+   "khoId": "hieu-ung-am-thanh/whoosh/air-woosh",
+   "tep": "am-thanh/hieu-ung/whoosh/mixkit-1489-air-woosh.wav",
+   "ten": "Air woosh",
+   "kieu": "sfx",
+   "batDau": 4.8,
+   "ketThuc": 6.699999999999999,
+   "a": 0,
+   "thoiLuongTep": 1.9,
+   "lapLai": false,
+   "amLuong": 0.6,
+   "lufs": -17.1,
+   "moVao": 0,
+   "moRa": 0
+  }
+ ],
+ "videoPhu": [
+  {
+   "id": "vp1",
+   "ten": "Góc máy 2",
+   "nguon": "2026-12-15 Goc may 2 CHUYEN",
+   "a": 1,
+   "b": 8,
+   "batDau": 9,
+   "vua": "khung",
+   "x": 0.8,
+   "y": 0.72,
+   "rong": 0.28,
+   "bo": 24,
+   "amLuong": 0,
+   "khoaMau": null,
+   "an": false,
+   "hinh": "tron",
+   "vien": {
+    "mau": "#ffffff",
+    "day": 6
+   }
+  }
+ ],
+ "danhDau": [
+  {
+   "t": 2,
+   "loai": "tay",
+   "ten": "Mốc thử"
+  }
+ ],
+ "doanCon": [],
+ "phuDe": {
+  "bat": false,
+  "nguon": "vi",
+  "font": "Be Vietnam Pro",
+  "co": 58,
+  "mau": "#ffe14d",
+  "mauGoc": "#f3c26b",
+  "kieu": "vien",
+  "viTri": "duoi"
+ },
+ "anhBia": {
+  "bat": true,
+  "t": 3
+ },
+ "xuat": {
+  "chatLuong": "1080p",
+  "kemPhuDeMem": true,
+  "khung": "16:9",
+  "cachVua": "cat",
+  "reX": 0.5,
+  "reY": 0.5
+ },
+ "mau": {
+  "lut": null,
+  "lutTen": "",
+  "lutManh": 1,
+  "sang": 0,
+  "tuongPhan": 0,
+  "baoHoa": 0,
+  "nhietDo": 0,
+  "hat": 0,
+  "toiVien": 0,
+  "lopPhu": null
+ },
+ "hieuUngNhip": {
+  "theo": "downbeat",
+  "punch": 0,
+  "rung": 0,
+  "chop": 0,
+  "rgb": 0
+ },
+ "look": {
+  "preset": "cinematic",
+  "cuongDo": 0.7,
+  "lut": "mau/look-cinematic-teal-cam.cube",
+  "lutTen": "Look điện ảnh teal–cam",
+  "lutManh": 0.7,
+  "hat": 0.154,
+  "hatCo": 1.5,
+  "quang": 0.28,
+  "bloom": 0.105,
+  "toiVien": 0.21,
+  "vienMau": 0,
+  "khungDen": "2.39"
+ },
+ "capNhat": "2026-12-15T11:16:16.798Z"
+}

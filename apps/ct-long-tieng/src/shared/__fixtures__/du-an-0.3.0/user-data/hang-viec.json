@@ -1,0 +1,37 @@
+{
+  "lt101": {
+    "daBao": true,
+    "thuMuc": "/tmp/chuyen-tv-030/CT Lồng Tiếng/2026-12-15 Rust cho người mới — quản lý bộ nhớ",
+    "banDo": {
+      "vi": "Rust cho người mới — quản lý bộ nhớ [VI].mp4",
+      "vi-goc": "Rust cho người mới — quản lý bộ nhớ [VI + giọng gốc 15%].mp4",
+      "srt-vi": "Rust cho người mới — quản lý bộ nhớ.vi.srt",
+      "srt-goc": "Rust cho người mới — quản lý bộ nhớ.zh.srt",
+      "thong-tin": "thong-tin.json"
+    },
+    "daTaiVe": true,
+    "chuaBaoTaiVe": false
+  },
+  "lt102": {
+    "daBao": true,
+    "thuMuc": "/tmp/chuyen-tv-030/CT Lồng Tiếng/2026-12-15 Docker Compose thực chiến",
+    "banDo": {
+      "vi": "Docker Compose thực chiến [VI].mp4",
+      "vi-goc": "Docker Compose thực chiến [VI + giọng gốc 20%].mp4",
+      "srt-vi": "Docker Compose thực chiến.vi.srt",
+      "srt-goc": "Docker Compose thực chiến.en.srt",
+      "thong-tin": "thong-tin.json"
+    },
+    "daTaiVe": true,
+    "chuaBaoTaiVe": false
+  },
+  "lt103": {
+    "theoDoi": true
+  },
+  "lt104": {
+    "daBao": true
+  },
+  "lt105": {
+    "theoDoi": true
+  }
+}

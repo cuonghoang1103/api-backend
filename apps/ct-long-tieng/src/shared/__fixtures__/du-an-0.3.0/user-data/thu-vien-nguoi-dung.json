@@ -1,0 +1,24 @@
+{
+  "xem": {
+    "muc-chinh": {
+      "viTri": 12.5,
+      "thoiLuong": 60,
+      "daXem": false,
+      "capNhat": "2026-12-15T11:13:35.978Z"
+    },
+    "muc-khac": {
+      "viTri": 0,
+      "thoiLuong": 0,
+      "daXem": true,
+      "capNhat": "2026-12-15T11:13:35.978Z"
+    }
+  },
+  "boSuuTap": [
+    {
+      "id": "bai-ex",
+      "ten": "Bài EX",
+      "mau": "#22d3e6"
+    }
+  ],
+  "gan": {}
+}

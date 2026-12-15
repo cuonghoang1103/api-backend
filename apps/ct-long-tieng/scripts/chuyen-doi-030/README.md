@@ -1,0 +1,3 @@
+Fixture `src/shared/__fixtures__/du-an-0.3.0/` sinh bằng CHÍNH mã 0.3.0 (commit `996482a11`) qua `sinh.test.ts` (dự án + lệnh ffmpeg + userData); `app-dong-goi-*.du-an.json` và `user-data/hang-viec.json` do bản đóng gói 0.3.0 lưu thật khi thử đầu-cuối.
+Sinh lại: `git worktree add --detach /tmp/wt030 996482a11 && ln -s "$PWD/node_modules" /tmp/wt030/apps/ct-long-tieng/node_modules && CTLT_SRC_030=/tmp/wt030/apps/ct-long-tieng/src npx vitest run --config scripts/chuyen-doi-030/vitest.config.mts` (rồi `git worktree remove /tmp/wt030`).
+Test dùng chúng: `src/shared/duAn.chuyenDoi030.test.ts`, `src/main/xuatChuyenDoi030.test.ts`, `src/main/docDuLieu030.test.ts` (chạy trong `npm test`).

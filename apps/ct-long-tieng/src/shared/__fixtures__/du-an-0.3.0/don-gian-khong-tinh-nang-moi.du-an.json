@@ -1,0 +1,134 @@
+{
+ "phienBan": 2,
+ "chuoi": [
+  {
+   "id": "c1",
+   "nguon": "",
+   "a": 2,
+   "b": 17,
+   "amLuong": 1,
+   "tat": false
+  },
+  {
+   "id": "c2",
+   "nguon": "",
+   "a": 17,
+   "b": 22,
+   "amLuong": 1,
+   "tat": false
+  },
+  {
+   "id": "c6",
+   "nguon": "",
+   "a": 26,
+   "b": 50,
+   "amLuong": 1,
+   "tat": false
+  }
+ ],
+ "mocNguon": [],
+ "amThanh": {
+  "ranh": "vi",
+  "amLuong": 1,
+  "khuNhieu": false,
+  "giamNhacKhiNoi": true,
+  "chuanHoa": false
+ },
+ "lop": [
+  {
+   "id": "l1",
+   "ten": "Xin chào",
+   "batDau": 0.5,
+   "ketThuc": 4,
+   "x": 0.5,
+   "y": 0.82,
+   "rong": 0.2,
+   "doMo": 1,
+   "xoay": 0,
+   "an": false,
+   "loai": "chu",
+   "noiDung": "Xin chào",
+   "font": "Be Vietnam Pro",
+   "co": 64,
+   "mau": "#ffffff",
+   "dam": true,
+   "nghieng": false,
+   "canh": "giua",
+   "vien": {
+    "bat": false,
+    "mau": "#000000",
+    "day": 4
+   },
+   "nen": {
+    "bat": false,
+    "mau": "#000000",
+    "doMo": 0.6,
+    "bo": 12
+   },
+   "bong": true
+  }
+ ],
+ "amPhu": [
+  {
+   "id": "am1",
+   "khoId": "nhac-lofi",
+   "tep": "nhac/lofi-chill.mp3",
+   "ten": "",
+   "kieu": "nhac",
+   "batDau": 0,
+   "ketThuc": 120,
+   "a": 0,
+   "thoiLuongTep": 120,
+   "lapLai": false,
+   "amLuong": 0.25,
+   "lufs": -18,
+   "moVao": 0,
+   "moRa": 2
+  }
+ ],
+ "videoPhu": [],
+ "danhDau": [],
+ "doanCon": [],
+ "phuDe": {
+  "bat": true,
+  "nguon": "vi",
+  "font": "Be Vietnam Pro",
+  "co": 46,
+  "mau": "#ffffff",
+  "mauGoc": "#f3c26b",
+  "kieu": "nen",
+  "viTri": "duoi"
+ },
+ "anhBia": {
+  "bat": false,
+  "t": 1
+ },
+ "xuat": {
+  "chatLuong": "1080p",
+  "kemPhuDeMem": true,
+  "khung": "goc",
+  "cachVua": "cat",
+  "reX": 0.5,
+  "reY": 0.5
+ },
+ "mau": {
+  "lut": null,
+  "lutTen": "",
+  "lutManh": 1,
+  "sang": 0,
+  "tuongPhan": 0,
+  "baoHoa": 0,
+  "nhietDo": 0,
+  "hat": 0,
+  "toiVien": 0,
+  "lopPhu": null
+ },
+ "hieuUngNhip": {
+  "theo": "downbeat",
+  "punch": 0,
+  "rung": 0,
+  "chop": 0,
+  "rgb": 0
+ },
+ "capNhat": "2026-12-15T09:00:00.000Z"
+}

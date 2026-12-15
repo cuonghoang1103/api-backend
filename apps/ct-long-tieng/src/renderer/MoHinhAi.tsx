@@ -6,12 +6,13 @@
  *    Python của tính năng ⇒ trả true khi đã sẵn sàng. Tính năng gặp `thieuMoHinh` thì gọi hàm này rồi chạy lại.
  *    Không có gì tải khi người dùng chưa bấm.
  *  - `TrangMoHinh`: mục "Model AI" trong Cài đặt — danh sách, trạng thái, dung lượng, tải / tải tiếp / huỷ / xoá, giấy phép.
- *  - `HopTaiMoHinh`: gắn MỘT lần ở App.
+ *  - `HopTaiMoHinh`: gắn MỘT lần ở App. Xếp hàng sau tour / hộp khác đang mở (renderer/hangHop.ts).
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GOI_AI, type GoiAi, type TrangThaiCongCu } from '../shared/congCu';
 import { coDe, DANH_SACH_MO_HINH, moHinhTheoId, tongByte, type TrangThaiMoHinh, type TrangThaiMotMoHinh } from '../shared/moHinh';
 import { useCongCu } from './dung/CongCuAi';
+import { useToiLuot } from './hangHop';
 
 let cuoi: TrangThaiMoHinh | null = null;
 const nghe = new Set<(t: TrangThaiMoHinh) => void>();
@@ -75,7 +76,10 @@ export function HopTaiMoHinh() {
   const mh = useMoHinh();
   const cc = useCongCu();
   useEffect(() => { const f = (x: YeuCau | null) => { datY(x); datBuoc('hoi'); datLoi(null); }; ngheHop.add(f); return () => { ngheHop.delete(f); }; }, []);
-  if (!y || !mh) return null;
+  // Nhường tour lần đầu và mọi hộp đang mở: chờ tới lượt, ẩn đi khi hộp khác bật lên (việc tải vẫn chạy).
+  const goc = useRef<HTMLDivElement>(null);
+  const toiLuot = useToiLuot(!!y, goc);
+  if (!y || !mh || !toiLuot) return null;
   const viec = canLam(y.ids, mh, cc);
   const chinh = moHinhTheoId(y.ids[0])!;
   const tt = (id: string) => mh.ds.find((x) => x.id === id);
@@ -107,7 +111,7 @@ export function HopTaiMoHinh() {
   };
 
   return (
-    <div className="nen-hop" onMouseDown={(e) => { if (e.target === e.currentTarget && buoc !== 'dang') y.xong(false); }}>
+    <div ref={goc} className="nen-hop" onMouseDown={(e) => { if (e.target === e.currentTarget && buoc !== 'dang') y.xong(false); }}>
       <div className="hop" role="dialog" aria-modal="true" aria-label="Tải model AI">
         <div className="bang-dau"><h2>Cần tải để dùng {chinh.ten}</h2></div>
         <div className="ds-tu-dung">

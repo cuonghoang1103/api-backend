@@ -22,6 +22,7 @@ import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, typ
 import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
 import { chuanHoaMulticam, type Multicam } from './multicam';
+import { chuanHoaCauHinhVai, chuanHoaDsKhoi, chuanHoaNhomMuc, donKhoi, type CauHinhVai, type Khoi } from './vai';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
@@ -56,6 +57,9 @@ interface LopGoc {
   matNa?: MatNa;
   /** Chế độ hoà trộn với video bên dưới (mặc định thường). */
   hoaTron?: HoaTron;
+  /** Khối (compound, J2 — `shared/khoi.ts`) chứa lớp này, và vai (role) gán riêng (`shared/vai.ts`). */
+  khoi?: string;
+  vai?: string;
 }
 
 export type HinhMatNa = 'tron' | 'chu-nhat' | 'ngang' | 'doc';
@@ -193,6 +197,9 @@ export interface VideoPhu {
   /** Viền của khung (chỉ với 'khung'): màu + độ dày px khi cạnh ngắn khung = 1080; nằm TRONG khung. */
   vien?: { mau: string; day: number };
   khoId?: string;
+  /** Khối chứa + vai gán riêng (J2). */
+  khoi?: string;
+  vai?: string;
 }
 
 export function chuanHoaVideoPhu(v: unknown, i: number): VideoPhu | null {
@@ -224,6 +231,7 @@ export function chuanHoaVideoPhu(v: unknown, i: number): VideoPhu | null {
       const day = vn ? so(vn.day, 0, 0, 60) : 0;
       return vn && day > 0 && o.vua === 'khung' ? { vien: { mau: mau(vn.mau, '#ffffff'), day } } : {};
     })(),
+    ...chuanHoaNhomMuc(o),
   };
 }
 
@@ -291,6 +299,9 @@ export interface Clip {
   onDinh?: boolean;
   /** Slow-mo mượt: nội suy khung (minterpolate) khi clip chậm hơn 1×. */
   noiSuy?: boolean;
+  /** Khối chứa + vai TIẾNG gán riêng (J2; mặc định Thoại). */
+  khoi?: string;
+  vai?: string;
   /** Look RIÊNG của clip (K1) — ghi đè look dự án trên khúc của clip này; look "không tác dụng" = cố ý không look. Thiếu = theo dự án. */
   look?: Look;
 }
@@ -324,6 +335,9 @@ export interface AmPhu {
   lufs: number | null;
   moVao: number;
   moRa: number;
+  /** Khối chứa + vai gán riêng (J2). */
+  khoi?: string;
+  vai?: string;
 }
 
 export interface DuAn {
@@ -352,6 +366,10 @@ export interface DuAn {
   tiengThay?: TiengThay[];
   /** Multicam (J1, `shared/multicam.ts`): góc 1 = nguồn rãnh chính, góc 2..4 khớp giờ theo sóng âm + điểm chuyển góc. */
   multicam?: Multicam;
+  /** Khối (compound clip, J2): định nghĩa tên + lồng nhau; thành viên là mục mang `khoi` = id. Xem `shared/khoi.ts`. */
+  khoi?: Khoi[];
+  /** Vai (roles, J2): vai riêng, vai tắt / thu gọn, vai mặc định theo loại mục. Xem `shared/vai.ts`. */
+  vai?: CauHinhVai;
   capNhat: string;
 }
 
@@ -469,6 +487,7 @@ export function chuanHoaAmPhu(v: unknown, i: number): AmPhu | null {
     lufs: typeof o.lufs === 'number' && Number.isFinite(o.lufs) ? Math.max(-70, Math.min(0, o.lufs)) : null,
     moVao: so(o.moVao, 0, 0, 30),
     moRa: so(o.moRa, 0, 0, 30),
+    ...chuanHoaNhomMuc(o),
   };
 }
 
@@ -509,6 +528,7 @@ export function chuanHoaLop(v: unknown, i: number): Lop | null {
   const mn = chuanHoaMatNa(o.matNa);
   if (mn) goc.matNa = mn;
   if (typeof o.hoaTron === 'string' && o.hoaTron in HOA_TRON) goc.hoaTron = o.hoaTron as HoaTron;
+  Object.assign(goc, chuanHoaNhomMuc(o));
   const nen = (typeof o.nen === 'object' && o.nen ? o.nen : {}) as Record<string, unknown>;
   const vien = (typeof o.vien === 'object' && o.vien ? o.vien : {}) as Record<string, unknown>;
   switch (o.loai) {
@@ -644,6 +664,7 @@ function chuanHoaClip(v: unknown, i: number): Clip | null {
     ...(o.noiSuy === true ? { noiSuy: true } : {}),
     ...(chuanHoaLook(o.look) ? { look: chuanHoaLook(o.look)! } : {}),
     ...(chuanHoaTheo(o.theo) ? { theo: chuanHoaTheo(o.theo) } : {}),
+    ...chuanHoaNhomMuc(o),
   };
 }
 
@@ -714,7 +735,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
   }
   const tDanh = new Set<number>();
   danhDau = danhDau.sort((a, b) => a.t - b.t).filter((d) => { const k = Math.round(d.t * 100); if (tDanh.has(k)) return false; tDanh.add(k); return true; });
-  return {
+  return donKhoi({
     phienBan: 2,
     chuoi,
     mocNguon: Array.isArray(o.mocNguon)
@@ -774,8 +795,10 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
     ...(lookCoTacDung(chuanHoaLook(o.look)) ? { look: chuanHoaLook(o.look)! } : {}),
     ...(() => { const tt = chuanHoaTiengThay(o.tiengThay); return tt.length ? { tiengThay: tt } : {}; })(),
     ...(() => { const mc = chuanHoaMulticam(o.multicam); return mc ? { multicam: mc } : {}; })(),
+    ...(() => { const k = chuanHoaDsKhoi(o.khoi); return k.length ? { khoi: k } : {}; })(),
+    ...(() => { const v = chuanHoaCauHinhVai(o.vai); return v ? { vai: v } : {}; })(),
     capNhat: typeof o.capNhat === 'string' && !Number.isNaN(Date.parse(o.capNhat)) ? o.capNhat : md.capNhat,
-  };
+  });
 }
 
 // ── Thời gian: phần giữ lại, ánh xạ nguồn ⇄ bản xuất ────────────────────────────

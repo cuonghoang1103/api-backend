@@ -21,6 +21,8 @@ import { MAU_MOTION, taoMotion, type ThamSoMotion } from './motion';
 import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import { doanGocMay } from './dongBo';
 import { catTuDung, chenCat, chuanHoaCat, chuanHoaMulticam, datGocKhoang, doiGocDoan, nguonGoc1Tai } from './multicam';
+import { catKhoi, diKhoi, doiTenKhoi, gopKhoi, tachKhoi, thanhVien, xoaKhoi } from './khoi';
+import { batTatVai, datVai, ganVai } from './vai';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
   type AmPhu, type VideoPhu, type DuAn, type KhungXuat, type CachVua, type KieuHinh, type KieuPhuDe, type Lop, type RanhAm, type ChatLuong,
@@ -86,6 +88,15 @@ export type Lenh =
   | { loai: 'chuyenGoc'; t: number; goc: number; den?: number; caDoan?: boolean }
   | { loai: 'datCatMulticam'; cat?: Array<{ t: number; goc: number }>; catDung?: Array<{ t: number; goc: number }>; them?: boolean }
   | { loai: 'xoaMulticam' }
+  // Khối (compound clip) + vai (roles) — J2, shared/khoi.ts + shared/vai.ts
+  | { loai: 'gopKhoi'; ids?: string[]; tu?: number; den?: number; cat?: boolean; ten?: string; trong?: string; vao?: string }
+  | { loai: 'tachKhoi'; id: string }
+  | { loai: 'suaKhoi'; id: string; batDau?: number; dt?: number; ten?: string }
+  | { loai: 'catKhoi'; id: string; t: number }
+  | { loai: 'xoaKhoi'; id: string }
+  | { loai: 'ganVai'; ids: string[]; vai: string | null }
+  | { loai: 'batTatVai'; vai: string; bat?: boolean; thuGon?: boolean }
+  | { loai: 'datVai'; them?: { ten: string; mau?: number }; doiTen?: { id: string; ten: string }; xoa?: string; macDinh?: Record<string, string | null> }
   // Âm thanh, phụ đề, khung, xuất
   | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean; lamRoGiong?: boolean; lamSach?: Record<string, unknown> | null }
   | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
@@ -147,6 +158,14 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   chuyenGoc: 'Multicam: chuyển sang góc goc (1..4) từ giây DỰNG t (tới điểm chuyển kế). den = giây dựng kết thúc ⇒ chỉ đoạn [t, den) dùng góc đó; caDoan true = đổi góc của CẢ đoạn đang chứa t.',
   datCatMulticam: 'Multicam: đặt danh sách điểm chuyển góc. catDung [{t giây DỰNG, goc 1..4}] (mỗi điểm: từ t dùng góc goc tới điểm kế; thay toàn bộ, them true = chèn thêm) — hoặc cat [{t giây NGUỒN góc 1, goc}] (thay toàn bộ, dạng lưu trong dự án). Danh sách rỗng = cả bài góc 1.',
   xoaMulticam: 'Gỡ multicam (về một góc; gỡ luôn tiếng chính do multicam đặt).',
+  gopKhoi: 'Gộp nhiều mục thành MỘT KHỐI (compound clip kiểu Final Cut): ids = mã mục (clip rãnh chính c…, lớp l…, video phủ vp…, âm phụ am…) và/hoặc mã khối k… (lồng khối); HOẶC tu/den (giây dựng) = gom mọi mục nằm trọn trong khoảng, cat (mặc định true) tách trước các mục cắt ngang hai mép. Clip rãnh chính trong khối phải liền nhau. ten = tên khối; trong = khối đang mở (gộp bên trong nó); vao = mã khối có sẵn để THÊM mục vào. Trả idMoi = mã khối. Nội dung không bị chép đi đâu ⇒ xem trước = bản xuất.',
+  tachKhoi: 'Tách khối id: gỡ khối, các mục trả về như cũ ĐÚNG thời điểm (khối con lên một bậc).',
+  suaKhoi: 'Sửa khối id: batDau (giây dựng mới) hoặc dt (dời thêm, giây) = DỜI cả khối — khối có clip rãnh chính thì cụm clip đổi chỗ trong chuỗi (chèn vào chỗ nối gần nhất), lớp/video phủ/âm thành viên đi theo; ten = đổi tên.',
+  catKhoi: 'Cắt khối id tại giây dựng t (lưỡi dao): mọi thành viên cắt ngang t bị tách, phần sau t thành khối mới (idMoi).',
+  xoaKhoi: 'Xoá khối id cùng mọi thành viên; clip rãnh chính bị bỏ theo kiểu ripple (phần sau dồn lên).',
+  ganVai: 'Gán VAI (role) cho mục: ids = mã mục hoặc mã khối (⇒ mọi thành viên); vai = mã hoặc tên vai: thoai (Thoại) | nhac (Nhạc) | hieu-ung (Hiệu ứng) | chu (Chữ) | video (Video) | broll (B-roll) | vai riêng đã thêm; null = về vai mặc định theo loại (clip rãnh chính ⇒ Thoại — vai TIẾNG của clip, video phủ ⇒ B-roll, lớp chữ ⇒ Chữ, ảnh/hình/nhãn ⇒ Video, nhạc nền ⇒ Nhạc, hiệu ứng âm ⇒ Hiệu ứng).',
+  batTatVai: 'Bật/tắt một vai: bat false = mọi mục của vai ẨN (hình) / CÂM (tiếng) ở cả xem trước lẫn bản xuất (clip rãnh chính chỉ câm, hình vẫn hiện); thuGon true/false = gom/mở các mục của vai thành một làn màu trên timeline.',
+  datVai: 'Quản lý vai: them {ten, mau 0..7} = thêm vai riêng (idMoi = mã); doiTen {id, ten}; xoa = mã vai riêng (mục đang mang vai đó về mặc định); macDinh {clip|videoPhu|chu|doHoa|nhac|sfx: mã vai | null} = vai mặc định theo loại mục.',
   datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok), lamRoGiong = làm rõ tiếng nói (lọc ù, nâng dải giọng, nén, cân độ to câu). lamSach = "Làm sạch tiếng thu" (gộp đè lên cấu hình đang có; null = bỏ): {bat, khuOn, khuVang, tho, nen: "nhe"|"vua"|"manh"|false, eq: "giang-bai"|"nam"|"nu"|"mic-laptop"|false} — bật thì THAY khuNhieu + lamRoGiong ở bản xuất; đo + nghe thử bằng công cụ lam_sach_tieng.',
   catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
@@ -673,6 +692,20 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       }
       return { duAn: { ...d, multicam: { ...mc, cat: chuanHoaCat(lenh.cat ?? [], mc.goc.length) } } };
     }
+    case 'gopKhoi': return gopKhoi(d, lenh);
+    case 'tachKhoi': return tachKhoi(d, lenh.id);
+    case 'suaKhoi': {
+      if (lenh.batDau === undefined && lenh.dt === undefined && lenh.ten === undefined) return { duAn: d, loi: 'Cần batDau, dt hoặc ten.' };
+      let r: KetQuaLenh = { duAn: d };
+      if (typeof lenh.ten === 'string') { r = doiTenKhoi(d, lenh.id, lenh.ten); if (r.loi) return r; }
+      if (lenh.batDau !== undefined || lenh.dt !== undefined) { const k = diKhoi(r.duAn, lenh.id, { batDau: lenh.batDau, dt: lenh.dt }); if (k.loi) return k; r = { duAn: k.duAn }; }
+      return r;
+    }
+    case 'catKhoi': return so(lenh.t) ? catKhoi(d, lenh.id, lenh.t) : { duAn: d, loi: 'Thiếu giây t.' };
+    case 'xoaKhoi': return xoaKhoi(d, lenh.id);
+    case 'ganVai': return ganVai(d, lenh.ids, lenh.vai, (id) => (d.khoi?.some((k) => k.id === id) ? Object.values(thanhVien(d, id)).flat() : null));
+    case 'batTatVai': return batTatVai(d, lenh.vai, lenh.bat, lenh.thuGon);
+    case 'datVai': return datVai(d, lenh);
     case 'xoaMulticam': {
       const mc = d.multicam;
       if (!mc) return { duAn: d, loi: 'Dự án chưa có multicam.' };

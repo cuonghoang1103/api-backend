@@ -11,6 +11,7 @@
  * `maskedmerge`. Đổi YUV⇄RGB theo BT.709 tv bằng thẻ `setparams` như look K1 (mau709.ts).
  */
 import { DAI_MAU, type DaiMau } from './hieuUng';
+import { sangRgb, sangYuv } from './mau709';
 
 export type Diem = [number, number];
 
@@ -512,7 +513,6 @@ export function geqMatNa(m: MatNaMau, W: number, H: number): string {
 // ── Chuỗi lọc ffmpeg ──────────────────────────────────────────────────────────
 
 const thoat = (p: string) => p.replace(/\\/g, '/').replace(/:/g, '\\\\:').replace(/'/g, "\\\\'");
-const THE709 = 'setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv';
 
 /**
  * Khâu màu (tệp .cube tuyệt đối + mặt nạ) lên luồng W×H (nhãn `vao` ⇒ `ra`, yuv420p). LUT chạy trên RGBA gói (nhanh hơn
@@ -525,7 +525,7 @@ export function locMauLop(khau: Array<{ cube: string; matNa: MatNaMau | null }>,
   const lut = (c: string) => `lut3d=file='${thoat(c)}':interp=trilinear`;
   const loc: string[] = [];
   let cur = vao;
-  let dau = `${THE709},format=rgba,`;
+  let dau = `${sangRgb('rgba')},`;
   khau.forEach((k, i) => {
     const o = n(`o${i}`);
     if (!k.matNa) { loc.push(`${cur}${dau}${lut(k.cube)}${o}`); dau = ''; cur = o; return; }
@@ -541,7 +541,7 @@ export function locMauLop(khau: Array<{ cube: string; matNa: MatNaMau | null }>,
     dau = '';
     cur = o;
   });
-  loc.push(`${cur}${THE709},format=yuv420p${ra}`);
+  loc.push(`${cur}${sangYuv()}${ra}`);
   return loc;
 }
 

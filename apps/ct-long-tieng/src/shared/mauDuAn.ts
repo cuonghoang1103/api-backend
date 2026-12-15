@@ -76,3 +76,54 @@ export const MAU_DU_AN: Record<MaMauDuAn, MauDuAn> = {
     ],
   },
 };
+
+// ── Tệp kho: mẫu dự án / preset motion dạng JSON (loai "mau-du-an" / "preset-motion") ──
+
+const VIEC_HOP_LE = new Set(['phu-de-dong', 'cat-khoang-lang', 'cat-tu-dem', 'bat-nhip']);
+const laLenhTho = (x: unknown): x is Lenh => !!x && typeof x === 'object' && typeof (x as { loai?: unknown }).loai === 'string';
+
+/** {phienBan:1, lenh:[…]} ⇒ danh sách lệnh (tối đa 200; lệnh sai kiểu bị bỏ — apDung sẽ từ chối lệnh sai nội dung). */
+export function docPresetMotion(j: unknown): Lenh[] | null {
+  if (!j || typeof j !== 'object') return null;
+  const o = j as Record<string, unknown>;
+  if (o.phienBan !== 1 || !Array.isArray(o.lenh)) return null;
+  const ds = o.lenh.filter(laLenhTho).slice(0, 200);
+  return ds.length ? ds : null;
+}
+
+/** Thay tham chiếu "$i" (idMoi của lệnh thứ i trong cùng tệp) ở các trường id / lop / lopId. Không có ⇒ giữ nguyên chuỗi. */
+export function thayThamChieu(l: Lenh, idMoi: Array<string | undefined>): Lenh {
+  const x = { ...(l as Record<string, unknown>) };
+  for (const k of ['id', 'lop', 'lopId']) {
+    const v = x[k];
+    const m = typeof v === 'string' ? /^\$(\d{1,3})$/.exec(v) : null;
+    if (m && idMoi[Number(m[1])]) x[k] = idMoi[Number(m[1])];
+  }
+  return x as unknown as Lenh;
+}
+
+/** Dời các lệnh có batDau/ketThuc (tương đối từ 0) tới giây t0 trên timeline. */
+export function dichLenh(ds: Lenh[], t0: number): Lenh[] {
+  return ds.map((l) => {
+    const x = { ...(l as Record<string, unknown>) };
+    if (typeof x.batDau === 'number') x.batDau = x.batDau + t0;
+    if (typeof x.ketThuc === 'number') x.ketThuc = x.ketThuc + t0;
+    if (x.loai === 'datKhoa' && typeof x.t === 'number') x.t = x.t + t0; // khoá hình tính theo giây dựng
+    return x as unknown as Lenh;
+  });
+}
+
+export function docMauDuAnKho(j: unknown): MauDuAn | null {
+  const lenh = docPresetMotion(j);
+  if (!lenh) return null;
+  const o = j as Record<string, unknown>;
+  const s = (v: unknown, md: string) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 200) : md);
+  const nh = o.nhac && typeof o.nhac === 'object' ? o.nhac as Record<string, unknown> : null;
+  const ch = o.chuyen && typeof o.chuyen === 'object' ? o.chuyen as Record<string, unknown> : null;
+  return {
+    ten: s(o.ten, 'Mẫu từ kho'), mo: s(o.mo, ''), lenh,
+    ...(nh && typeof nh.tim === 'string' ? { nhac: { tim: nh.tim.slice(0, 60), amLuong: typeof nh.amLuong === 'number' ? Math.min(1, Math.max(0, nh.amLuong)) : 0.3 } } : {}),
+    ...(Array.isArray(o.viec) ? { viec: o.viec.filter((v): v is NonNullable<MauDuAn['viec']>[number] => typeof v === 'string' && VIEC_HOP_LE.has(v)) } : {}),
+    ...(ch && typeof ch.kieu === 'string' ? { chuyen: { kieu: ch.kieu, dai: typeof ch.dai === 'number' ? ch.dai : 0.4 } } : {}),
+  };
+}

@@ -25,6 +25,7 @@ export function useKho(): { kho: TrangThaiKho | null; lamMoi: () => void } {
 const TEN_LOAI: Record<LoaiKho, string> = {
   sticker: 'Sticker', 'sticker-dong': 'Sticker động', khung: 'Khung', 'nhac-nen': 'Nhạc nền', 'hieu-ung-am-thanh': 'Hiệu ứng âm',
   'chuyen-canh': 'Chuyển cảnh', mau: 'Bộ màu', 'lop-phu': 'Lớp phủ', font: 'Font',
+  lottie: 'Hoạt hình Lottie', 'mo-hinh-3d': 'Mô hình 3D', 'preset-motion': 'Motion dựng sẵn', 'mau-du-an': 'Mẫu dự án',
 };
 const MOI_TRANG = 96;
 

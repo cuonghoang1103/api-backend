@@ -13,7 +13,8 @@ import { daiDung, dungTai } from '../../shared/toc';
 import { tepAnhCua } from '../../shared/kho';
 import { PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
 import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimeline, type KieuChuDongPD, type Tu } from '../../shared/phuDeDong';
-import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
+import { dichLenh, docMauDuAnKho, thayThamChieu, docPresetMotion, MAU_DU_AN, type MaMauDuAn, type MauDuAn } from '../../shared/mauDuAn';
+import { urlKho } from './KhoLuoi';
 import { vietSrt } from '../../shared/duAn';
 import type { ThucHien } from './TrinhDung';
 
@@ -371,6 +372,28 @@ async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{
       for (const id of ids) n.thucHien({ loai: 'suaLop', id, thayDoi: { font: ho } }, gop);
       return { ketQua: `Đã đổi font "${ho}" cho ${ids.length} lớp chữ.` };
     }
+    case 'preset-motion': {
+      const j = await docJsonKho(m);
+      const ds = docPresetMotion(j);
+      if (!ds) return { loi: 'Tệp preset motion không đúng định dạng {phienBan:1, lenh:[…]}.' };
+      const t0 = typeof o.batDau === 'number' ? batDau : n.t;
+      const cu = luotGop; luotGop = luotGop ?? `${TIEN_TO_LUOT}kho-${Date.now()}`;
+      const loi: string[] = [];
+      const idMoi: Array<string | undefined> = [];
+      try {
+        for (const l of dichLenh(ds, t0)) {
+          const r = n.thucHien(thayThamChieu(l, idMoi), luotGop);
+          idMoi.push(r.idMoi);
+          if (r.loi) loi.push(`${l.loai}: ${r.loi}`);
+        }
+      } finally { luotGop = cu; }
+      return { ketQua: `Đã chèn motion "${m.tenVi}" tại ${t0.toFixed(1)} s (${ds.length - loi.length}/${ds.length} lệnh).${loi.length ? ` Lỗi: ${loi.join('; ')}` : ''}` };
+    }
+    case 'mau-du-an': {
+      const md = docMauDuAnKho(await docJsonKho(m));
+      if (!md) return { loi: 'Tệp mẫu dự án không đúng định dạng {phienBan:1, lenh:[…]}.' };
+      return { ketQua: await apMau(md, n) };
+    }
     default:
       return { loi: `Loại kho ${m.loai} chưa dùng trực tiếp được.` };
   }
@@ -420,7 +443,15 @@ async function suaPhuDe(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ 
 
 /** Áp mẫu dự án: lệnh + nhạc kho theo từ khoá + việc trên máy + chuyển cảnh (cả lượt một bước ⌘Z). */
 export async function apMauDuAn(ma: MaMauDuAn, n: NguCanhTroLy, boLenh = false): Promise<string[]> {
-  const m = MAU_DU_AN[ma];
+  return apMau(MAU_DU_AN[ma], n, boLenh);
+}
+
+async function docJsonKho(m: MucKho): Promise<unknown> {
+  if (!m.duongDan) return null;
+  try { const r = await fetch(urlKho(m.duongDan)); return r.ok ? await r.json() : null; } catch { return null; }
+}
+
+async function apMau(m: MauDuAn, n: NguCanhTroLy, boLenh = false): Promise<string[]> {
   const gop = luotGop ?? `${TIEN_TO_LUOT}mau-${Date.now()}`;
   const cu = luotGop;
   luotGop = gop;

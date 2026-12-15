@@ -2,6 +2,8 @@
  * Cột công cụ bên trái trình dựng: ray biểu tượng + nội dung từng công cụ. Mọi nút chỉ phát LỆNH (`thucHien`).
  */
 import { PhuDeNangCao } from './PhuDeNangCao';
+import { goiCongCu } from './troLyCongCu';
+import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
 import { useEffect, useState, type ReactNode } from 'react';
 import { FONT_CHU, NHAN_DAN, type DuAn, type KieuHinh, type KhungXuat } from '../../shared/duAn';
 import type { MucThuVien } from '../../shared/ipc';
@@ -144,6 +146,11 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
           </div>
         </div>
         <ChenMotion t={t} tong={tong} thucHien={thucHien} datChon={datChon} />
+        <h3>Motion dựng sẵn từ kho</h3>
+        <div className="khoi">
+          <KhoLuoi loai={['preset-motion']} nhanDung="Chèn" dung={(mk) => void goiCongCu('them_tu_kho', { id: mk.id }).then((r) => baoToast(r.loi ?? String(r.ketQua)))} />
+          <span className="goi-y">Chèn tại đầu phát, cả bộ lớp là một bước ⌘Z. Kéo thả vào khung xem cũng được.</span>
+        </div>
       </>
     );
   }
@@ -434,8 +441,9 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
               )}
             </div>
           )}
-          <span className="goi-y">Đổi khung không làm lệch chữ/logo: vị trí lớp tính theo khung ra. Tự dò khuôn mặt để giữ người trong khung (auto-reframe) sẽ có ở đợt sau.</span>
+          <span className="goi-y">Đổi khung không làm lệch chữ/logo: vị trí lớp tính theo khung ra. Giữ người trong khung: bảng thuộc tính của clip → Theo người (reframe).</span>
         </div>
+        <MauDuAnBang baoToast={baoToast} />
       </>
     );
   }
@@ -608,4 +616,30 @@ function AnhNho({ mucId }: { mucId: string }) {
 
 export function CongTac({ bat, doi, nhan }: { bat: boolean; doi: (b: boolean) => void; nhan: string }) {
   return <button className="cong-tac" role="switch" aria-checked={bat} aria-label={nhan} onClick={() => doi(!bat)} />;
+}
+
+/** Áp mẫu dự án (dựng sẵn + từ kho) cho dự án ĐANG mở — cả mẫu là một bước ⌘Z. */
+function MauDuAnBang({ baoToast }: { baoToast: (m: string) => void }) {
+  const [dang, datDang] = useState<string | null>(null);
+  const chay = async (ten: string, ts: unknown, nhan: string) => {
+    datDang(nhan);
+    const r = await goiCongCu(ten, ts);
+    datDang(null);
+    baoToast(r.loi ?? (Array.isArray(r.ketQua) ? r.ketQua.join(' · ') : String(r.ketQua)));
+  };
+  return (
+    <>
+      <h3>Mẫu dự án</h3>
+      <div className="khoi">
+        <span className="goi-y">Áp cả gói: khung, chữ, màu, âm thanh, nhạc kho và việc trên máy (cắt từ đệm, phụ đề động…). Một bước ⌘Z để bỏ.</span>
+        <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+          {(Object.keys(MAU_DU_AN) as MaMauDuAn[]).map((k) => (
+            <button key={k} className="nut trong nho" disabled={!!dang} data-goi-y={MAU_DU_AN[k].mo} onClick={() => void chay('ap_mau_du_an', { mau: k }, MAU_DU_AN[k].ten)}>{MAU_DU_AN[k].ten}</button>
+          ))}
+        </div>
+        <KhoLuoi loai={['mau-du-an']} nhanDung="Áp" dung={(mk) => void chay('them_tu_kho', { id: mk.id }, mk.tenVi)} />
+        {dang && <span className="goi-y">Đang áp: {dang}…</span>}
+      </div>
+    </>
+  );
 }

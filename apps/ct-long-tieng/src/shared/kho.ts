@@ -6,9 +6,13 @@
  */
 
 export type LoaiKho =
-  | 'chuyen-canh' | 'mau' | 'hieu-ung-am-thanh' | 'nhac-nen' | 'sticker-dong' | 'sticker' | 'khung' | 'lop-phu' | 'font';
+  | 'chuyen-canh' | 'mau' | 'hieu-ung-am-thanh' | 'nhac-nen' | 'sticker-dong' | 'sticker' | 'khung' | 'lop-phu' | 'font'
+  | 'lottie' | 'mo-hinh-3d' | 'preset-motion' | 'mau-du-an';
 
-export const LOAI_KHO: readonly LoaiKho[] = ['chuyen-canh', 'mau', 'hieu-ung-am-thanh', 'nhac-nen', 'sticker-dong', 'sticker', 'khung', 'lop-phu', 'font'];
+export const LOAI_KHO: readonly LoaiKho[] = ['chuyen-canh', 'mau', 'hieu-ung-am-thanh', 'nhac-nen', 'sticker-dong', 'sticker', 'khung', 'lop-phu', 'font', 'lottie', 'mo-hinh-3d', 'preset-motion', 'mau-du-an'];
+
+/** Đuôi tệp chính bắt buộc của từng loại mới (sai đuôi ⇒ bỏ mục: .lottie zip, .gltf rời… app chưa đọc). */
+const DUOI_BAT_BUOC: Partial<Record<LoaiKho, RegExp>> = { lottie: /\.json$/i, 'mo-hinh-3d': /\.glb$/i, 'preset-motion': /\.json$/i, 'mau-du-an': /\.json$/i };
 
 export interface MucKho {
   id: string;
@@ -36,6 +40,10 @@ export interface MucKho {
   lapLai?: boolean;
   hoFont?: string;
   mau?: string;
+  /** Lottie: kích thước khung gốc. */
+  kich?: { w: number; h: number };
+  /** Mô hình 3D có hoạt hoạ (glTF animations). */
+  coHoatHinh?: boolean;
 }
 
 export interface TrangThaiKho {
@@ -79,6 +87,9 @@ export function locMucKho(raw: unknown): MucKho[] {
     if (duongDan === undefined) continue;
     const ff = typeof m.ffmpeg === 'object' && m.ffmpeg ? (m.ffmpeg as Record<string, unknown>) : null;
     if (duongDan === null && !(ff && typeof ff.transition === 'string')) continue; // không tệp, không filter ⇒ vô dụng
+    const duoi = DUOI_BAT_BUOC[loai];
+    if (duoi && !(duongDan && duoi.test(duongDan))) continue;
+    const kich = typeof m.kich === 'object' && m.kich ? (m.kich as Record<string, unknown>) : null;
     const hoFont = chuoi(m.hoFont) || undefined;
     if (loai === 'font' && ((hoFont && biLoai.has(hoFont)) || [...biLoai].some((b) => chuoi(m.ten).startsWith(b)))) continue;
     const xt = typeof m.xemTruoc === 'object' && m.xemTruoc ? (m.xemTruoc as Record<string, unknown>) : {};
@@ -111,6 +122,8 @@ export function locMucKho(raw: unknown): MucKho[] {
       ...(typeof m.lapLai === 'boolean' ? { lapLai: m.lapLai } : {}),
       ...(hoFont ? { hoFont } : {}),
       ...(typeof m.mau === 'string' ? { mau: m.mau } : {}),
+      ...(kich && soDuong(kich.w) && soDuong(kich.h) ? { kich: { w: kich.w as number, h: kich.h as number } } : {}),
+      ...(typeof m.coHoatHinh === 'boolean' ? { coHoatHinh: m.coHoatHinh } : {}),
     });
   }
   return ra;

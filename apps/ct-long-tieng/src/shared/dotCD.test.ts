@@ -54,3 +54,25 @@ describe('một lượt AI = một bước ⌘Z', () => {
     expect(l2.truoc).toHaveLength(3);
   });
 });
+
+describe('tệp kho: preset motion / mẫu dự án', () => {
+  it('đọc, dời thời gian, thay $i, áp sạch', async () => {
+    const { docPresetMotion, dichLenh, thayThamChieu, docMauDuAnKho } = await import('./mauDuAn');
+    expect(docPresetMotion({ lenh: [] })).toBeNull();
+    const ds = docPresetMotion({ phienBan: 1, lenh: [
+      { loai: 'themChu', noiDung: 'Chào', batDau: 0, ketThuc: 2 },
+      { loai: 'datKhoa', id: '$0', t: 0.5, tiLe: 1.4 },
+      { khong: 'phai lenh' },
+    ] })!;
+    expect(ds).toHaveLength(2);
+    let d = duAnMoi(20);
+    const idMoi: Array<string | undefined> = [];
+    for (const l of dichLenh(ds, 5)) { const r = apDung(d, thayThamChieu(l, idMoi), 20); expect(r.loi).toBeUndefined(); d = r.duAn; idMoi.push(r.idMoi); }
+    const l0 = d.lop[0];
+    expect([l0.batDau, l0.ketThuc]).toEqual([5, 7]);
+    expect(l0.khoa?.[0]?.t ?? (l0 as { khoa?: Array<{ t: number }> }).khoa?.[0]?.t).toBeDefined();
+    const md = docMauDuAnKho({ phienBan: 1, ten: 'Vlog', lenh: [{ loai: 'datKhung', khung: '9:16' }], viec: ['cat-tu-dem', 'xoa-o-cung'], nhac: { tim: 'lofi', amLuong: 3 } })!;
+    expect(md.viec).toEqual(['cat-tu-dem']);
+    expect(md.nhac?.amLuong).toBe(1);
+  });
+});

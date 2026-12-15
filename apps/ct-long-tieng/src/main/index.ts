@@ -54,6 +54,7 @@ import { randomUUID } from 'node:crypto';
 import * as quay from './quay';
 import { chayDenHanDangBai, chayNenDangBai, dangKyIpcDangBai, khoiTaoDangBai } from './dangBai';
 import { xuatStems } from './xuatVai';
+import { CO_GO_LOI, quyetDinhCongGoLoi } from './congGoLoi';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 /** Chế độ NỀN của hàng đợi dựng đêm (launchd gọi): không cửa sổ, không Dock, chạy một lượt rồi thoát. */
@@ -63,6 +64,12 @@ const DANG_BAI_NEN = process.argv.includes('--dang-bai');
 // Không có cửa sổ hiện ⇒ Chromium coi cửa sổ ẩn là nền và hãm timer. Tiến trình nền đã ưu tiên thấp sẵn
 // (taskpolicy -b) nên tắt hãm là an toàn. (canvas.toBlob vẫn chậm vì chờ "lúc rảnh" — vá riêng trong hangDem.ts.)
 if (HANG_DEM) for (const c of ['disable-renderer-backgrounding', 'disable-background-timer-throttling', 'disable-backgrounding-occluded-windows']) app.commandLine.appendSwitch(c);
+// Cổng gỡ lỗi CDP: bản đóng gói không mở trừ khi cố ý (--mock / CTLT_DEBUG_PORT) — xem congGoLoi.ts.
+{
+  const q = quyetDinhCongGoLoi({ dongGoi: app.isPackaged, argv: process.argv, env: process.env, coDangCo: CO_GO_LOI.filter((c) => app.commandLine.hasSwitch(c)) });
+  if (q.loai === 'go') { for (const c of q.co) app.commandLine.removeSwitch(c); console.warn(`[ctlt] ${q.lyDo}`); }
+  else if (q.loai === 'mo') app.commandLine.appendSwitch('remote-debugging-port', q.cong);
+}
 const DEV_URL = process.env.CTLT_DEV_URL ?? null;
 const GOC_APP = DEV_URL ? new URL(DEV_URL).origin : `${SCHEME_APP}://app`;
 

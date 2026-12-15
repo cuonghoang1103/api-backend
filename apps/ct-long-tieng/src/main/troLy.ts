@@ -13,6 +13,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { app } from 'electron';
+import { hostHopLe } from './congGoLoi';
 
 const CHO = ['/opt/homebrew/bin', '/usr/local/bin', path.join(os.homedir(), '.local', 'bin'), path.join(os.homedir(), '.claude', 'local'), path.join(os.homedir(), '.npm-global', 'bin'), path.join(os.homedir(), '.bun', 'bin')];
 
@@ -34,9 +35,11 @@ export function datGoiRenderer(f: Goi): void { goiRenderer = f; }
 export async function moCau(): Promise<{ url: string; khoa: string }> {
   if (cau) return cau;
   const khoa = randomBytes(24).toString('hex');
+  let congCau = 0;
   const server = http.createServer((req, res) => {
     const tra = (ma: number, x: unknown) => { res.writeHead(ma, { 'content-type': 'application/json' }); res.end(JSON.stringify(x)); };
-    if (req.method !== 'POST' || req.url !== '/goi' || req.headers['x-ctlt-khoa'] !== khoa) { tra(403, { loi: 'Không được phép.' }); return; }
+    // Host phải đúng 127.0.0.1:<cổng> — chặn DNS rebinding (trang web độc trỏ tên miền của nó về 127.0.0.1).
+    if (req.method !== 'POST' || req.url !== '/goi' || req.headers['x-ctlt-khoa'] !== khoa || !hostHopLe(req.headers.host, congCau)) { tra(403, { loi: 'Không được phép.' }); return; }
     let s = '';
     req.setEncoding('utf8');
     req.on('data', (c: string) => { s += c; if (s.length > 2_000_000) req.destroy(); });
@@ -51,7 +54,8 @@ export async function moCau(): Promise<{ url: string; khoa: string }> {
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
   const ad = server.address();
-  const url = `http://127.0.0.1:${typeof ad === 'object' && ad ? ad.port : 0}`;
+  congCau = typeof ad === 'object' && ad ? ad.port : 0;
+  const url = `http://127.0.0.1:${congCau}`;
   cau = { url, khoa, server };
   return cau;
 }

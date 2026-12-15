@@ -45,10 +45,10 @@ const CONG_CU = [
   },
   {
     name: 'thuc_hien_lenh',
-    description: 'Chạy một lệnh hoặc một mảng lệnh của trình dựng (JSON đúng như danh_sach_lenh mô tả, có trường "loai"). Mỗi lần gọi = một bước hoàn tác. Trả kết quả từng lệnh (lỗi / id lớp mới).',
+    description: 'Chạy một lệnh hoặc một mảng lệnh của trình dựng (JSON đúng như danh_sach_lenh mô tả, có trường "loai"). Mỗi lần gọi = một bước hoàn tác. Trả kết quả từng lệnh (lỗi / id lớp mới). Thời gian = giây TRÊN TIMELINE ĐANG XEM (số, hoặc chuỗi "1:05" / "1p05"). Xoá một khoảng liền > 10 s (catBoDoan / catDauCuoi / tachXoa / xoaClip) ⇒ trả canXacNhan + ma, CHƯA làm gì: nhắc lại khoảng cho người dùng, chờ họ đồng ý (tin nhắn sau) rồi gọi lại kèm xacNhan.',
     inputSchema: {
       type: 'object',
-      properties: { lenh: { description: 'Một lệnh {loai, ...} hoặc mảng lệnh.', anyOf: [{ type: 'object' }, { type: 'array', items: { type: 'object' } }] } },
+      properties: { lenh: { description: 'Một lệnh {loai, ...} hoặc mảng lệnh.', anyOf: [{ type: 'object' }, { type: 'array', items: { type: 'object' } }] }, xacNhan: { type: 'string', description: 'Mã xác nhận xoá dài — chỉ sau khi người dùng đã đồng ý.' } },
       required: ['lenh'],
       additionalProperties: false,
     },
@@ -126,7 +126,7 @@ const CONG_CU = [
   {
     name: 'them_tu_kho',
     description: 'Dùng một mục kho theo id (từ doc_kho): nhạc nền/sfx ⇒ âm thanh phụ (batDau, ketThuc, amLuong; nhạc mặc định phủ cả bài, 0,3); sticker/sticker động/khung ⇒ lớp ảnh (batDau, ketThuc, x, y, rong); LUT (loai mau) ⇒ màu cả bài (manh 0..1); lớp phủ ⇒ phủ cả bài (doMo); chuyển cảnh ⇒ clip (id) hoặc mọi chỗ nối (dai); font ⇒ lớp chữ (lop) hoặc mọi lớp chữ; lottie ⇒ lớp hoạt hình Lottie (batDau, ketThuc, x, y, rong, tocDo 0.1..5, lap true|false); mo-hinh-3d ⇒ lớp mô hình 3D .glb (batDau, ketThuc, x, y, rong, dong khong|xoay|lac|bay-vao|lat|troi, tocDo + lap cho hoạt hoạ glTF nếu tệp có, clipHoatHoa = tên clip (vd "Run") hoặc chỉ số 0.. khi tệp có nhiều clip — kết quả trả danh sách clipHoatHoa để đổi sau bằng suaLop {moHinh: {clip}}). Tự điền độ dài tệp/LUFS/tỉ lệ ảnh. video-stock ⇒ VIDEO PHỦ B-roll phủ kín khung, tiếng tắt (batDau, dai mặc định ≤ 5 s hoặc ketThuc, a = giây bắt đầu trong tệp, vua khung = PiP); anh-stock ⇒ lớp ảnh (batDau, ketThuc, x, y, rong); hdri ⇒ ánh sáng môi trường cho lớp 3D (lop hoặc mọi lớp 3D; sang, xoay). Không biết id ⇒ gửi tim = mô tả (vd "tiếng cười", "boom troll", "kèn buồn", "thành phố") + loai meme|sfx|nhac|sticker|lut|video-stock|anh-stock|hdri: app tự chọn mục khớp nhất (và tự tải nếu mục cần tải). Nguồn CC BY tự ghi khi xuất.',
-    inputSchema: { type: 'object', properties: { id: { type: 'string' }, batDau: { type: 'number' }, ketThuc: { type: 'number' }, amLuong: { type: 'number' }, x: { type: 'number' }, y: { type: 'number' }, rong: { type: 'number' }, manh: { type: 'number' }, doMo: { type: 'number' }, clip: { type: 'string' }, dai: { type: 'number' }, lop: { type: 'string' }, tocDo: { type: 'number' }, lap: { type: 'boolean' }, dong: { type: 'string', enum: ['khong', 'xoay', 'lac', 'bay-vao', 'lat', 'troi'] }, clipHoatHoa: { type: ['string', 'number'] }, tim: { type: 'string' }, loai: { type: 'string' }, a: { type: 'number' }, vua: { type: 'string', enum: ['phu', 'khung'] }, sang: { type: 'number' }, xoay: { type: 'number' } }, additionalProperties: false },
+    inputSchema: { type: 'object', properties: { id: { type: 'string' }, batDau: { type: ['number', 'string'], description: 'Giây dựng hoặc "0:45" / "1p05".' }, ketThuc: { type: ['number', 'string'] }, amLuong: { type: 'number' }, x: { type: 'number' }, y: { type: 'number' }, rong: { type: 'number' }, manh: { type: 'number' }, doMo: { type: 'number' }, clip: { type: 'string' }, dai: { type: 'number' }, lop: { type: 'string' }, tocDo: { type: 'number' }, lap: { type: 'boolean' }, dong: { type: 'string', enum: ['khong', 'xoay', 'lac', 'bay-vao', 'lat', 'troi'] }, clipHoatHoa: { type: ['string', 'number'] }, tim: { type: 'string' }, loai: { type: 'string' }, a: { type: 'number' }, vua: { type: 'string', enum: ['phu', 'khung'] }, sang: { type: 'number' }, xoay: { type: 'number' } }, additionalProperties: false },
   },
   {
     name: 'tu_dung',

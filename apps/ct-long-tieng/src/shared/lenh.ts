@@ -108,7 +108,7 @@ export type Lenh =
 export type LoaiLenh = Lenh['loai'];
 
 export const MO_TA_LENH: Record<LoaiLenh, string> = {
-  themChu: 'Chèn chữ (noiDung) hiện từ batDau tới ketThuc (giây DỰNG); kieu: font, co (px khi cạnh ngắn của khung = 1080), mau #rrggbb, dam, nghieng, canh, vien{bat,mau,day}, nen{bat,mau,doMo,bo}, bong, x/y (tâm, 0..1), doMo.',
+  themChu: 'Chèn chữ (noiDung) hiện từ batDau tới ketThuc (giây DỰNG); MỌI thuộc tính kiểu nằm TRONG kieu: font, co (px khi cạnh ngắn của khung = 1080), mau #rrggbb, dam, nghieng, canh, vien{bat,mau,day}, nen{bat,mau,doMo,bo}, bong, x/y (tâm, 0..1; giữa màn hình = 0.5/0.5), doMo. Vd {loai:"themChu", noiDung:"Docker", batDau:5, ketThuc:8, kieu:{mau:"#ffe14d", x:0.5, y:0.5, co:96}}.',
   themAnh: 'Chèn ảnh/logo đã có trong thư mục tài nguyên (tep = tên do app đặt), tiLe = rộng/cao ảnh; kieu: x, y, rong (0..1 bề rộng khung), doMo, bo.',
   themHinh: 'Chèn hình trang trí: kieu = chu-nhat | tron | khung | gach | mui-ten; thuocTinh: mau, doMoNen, mauVien, day, bo, rong, cao, x, y, xoay.',
   themNhan: 'Chèn nhãn dán emoji (kyTu), kieu: co, x, y, xoay.',
@@ -741,7 +741,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return { duAn: x };
     }
     case 'datPhuDe':
-      return { duAn: chuanHoaDuAn({ ...d, phuDe: { ...d.phuDe, ...(typeof lenh.thayDoi === 'object' && lenh.thayDoi ? lenh.thayDoi : {}) } }) };
+      return { duAn: chuanHoaDuAn({ ...d, phuDe: { ...d.phuDe, ...thayDoiCua(lenh) } }) }; // ghi phẳng {loai, bat:false} cũng áp dụng (M1)
     case 'datKhung':
       return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['khung', 'cachVua', 'reX', 'reY']) } }) };
     case 'chuyenCanhTatCa': {

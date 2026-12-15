@@ -1,0 +1,45 @@
+[
+  {
+    "name": "xoa_doan",
+    "description": "XOÁ một khoảng của bản dựng theo lời người dùng — mọi mốc là giây TRÊN TIMELINE ĐANG XEM (sau các lần cắt). Đóng khoảng trống (phần sau dồn lên), nhạc nền chạy LIỀN qua chỗ cắt, chữ/SFX/mốc dời theo; một bước ⌘Z. Nhận chữ: doan = \"từ 23 tới 32\" | \"0:23–0:32\" | \"1p05 đến 1p10\" | \"cảnh thứ 2\" | \"5 giây đầu\" | \"3s cuối\" | \"từ chỗ mình nói 'Docker' tới hết câu\" | \"câu có chữ 'X'\"; hoặc tu/den (số giây hoặc chuỗi: \"1:05\", \"1 phút 5 giây\", \"1m5s\", \"phút 1 giây 5\", \"cảnh thứ 3\", \"chỗ nói 'X'\", \"hết câu\", \"hết\"). Khoảng > 10 s: công cụ KHÔNG xoá mà trả canXacNhan + ma + lời trong khoảng ⇒ nhắc lại cho người dùng (mm:ss–mm:ss + nội dung) rồi DỪNG lượt; khi họ đồng ý ở tin nhắn sau thì gọi lại y nguyên kèm xacNhan = ma. Trả daXoa, lời đã xoá, tổng trước → sau.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "doan": { "type": "string", "description": "Cả khoảng bằng lời, vd \"từ 23s đến 32s\", \"cảnh thứ 2\", \"5 giây đầu\"." },
+        "tu": { "type": ["number", "string"], "description": "Mốc đầu (giây dựng hoặc chuỗi thời gian)." },
+        "den": { "type": ["number", "string"], "description": "Mốc cuối (giây dựng hoặc chuỗi thời gian, \"hết câu\", \"hết\")." },
+        "xacNhan": { "type": "string", "description": "Mã xác nhận từ lần gọi trước — CHỈ truyền sau khi người dùng đã đồng ý." }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "chuyen_canh",
+    "description": "Đặt / đổi / bỏ CHUYỂN CẢNH ở một chỗ cắt. luc = mốc gần chỗ cắt (\"1:05\", 65, \"chỗ cắt thứ 2\") — tìm chỗ cắt trong ±2 s; BỎ luc (hoặc luc = \"đó\") khi người dùng nói \"chuyển cảnh đó / này\" ⇒ chỗ cắt vừa đặt chuyển cảnh trong cuộc này, hoặc chỗ DUY NHẤT đang có chuyển cảnh, hoặc chỗ cắt gần đầu phát. kieu bằng lời cũng được: whip (= whip-trai) | whip phải | zoom | zoom nhanh (0,3 s) | mo (mờ chéo/fade) | den (qua đen) | flash (chớp trắng) | glitch | spin (xoay) | blur (nhoè) | \"bo\" = cắt thẳng; hoặc kieuChuyen của kho (xfade:…/gl:…). Bỏ kieu = giữ kiểu cũ, chỉ đổi dai. dai 0,1–2 s. tatCa true = MỌI chỗ cắt (\"chuyển cảnh nào cũng…\"). Không có chỗ cắt gần luc ⇒ báo lỗi kèm danh sách chỗ cắt; taoCat true = tách clip tại luc rồi đặt chuyển cảnh.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "luc": { "type": ["number", "string"] },
+        "kieu": { "type": ["string", "null"] },
+        "dai": { "type": "number" },
+        "tatCa": { "type": "boolean" },
+        "taoCat": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "cat_theo_nhip",
+    "description": "CẮT CẢNH THEO NHỊP nhạc: tách clip tại mỗi moiN nhịp (mặc định 4; \"mỗi 2 nhịp đổi 1 cảnh\" ⇒ moiN 2), bắt đầu từ phách mạnh đầu tiên, trong khoảng tu–den (giây dựng hoặc chuỗi; mặc định cả bài). Cần mốc nhịp: gọi bat_nhip trước. Bản dựng chỉ một nguồn video ⇒ xen kẽ zoom vào / ra để mỗi chỗ cắt thấy đổi khung (doiCanh false = chỉ tách). Không đổi độ dài bản dựng.",
+    "inputSchema": {
+      "type": "object",
+      "properties": { "moiN": { "type": "number" }, "tu": { "type": ["number", "string"] }, "den": { "type": ["number", "string"] }, "doiCanh": { "type": "boolean" } },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "tim_moc",
+    "description": "Chỉ ĐỌC: một câu thời gian của người dùng ⇒ giây dựng trên timeline đang xem + lời nói trong / quanh đó. Vd \"1p05\", \"cảnh thứ 3\", \"từ chỗ mình nói 'Docker' tới hết câu\", \"5 giây đầu\". Dùng để kiểm trước khi sửa hoặc để nhắc lại cho người dùng.",
+    "inputSchema": { "type": "object", "properties": { "cau": { "type": "string" } }, "required": ["cau"], "additionalProperties": false }
+  }
+]

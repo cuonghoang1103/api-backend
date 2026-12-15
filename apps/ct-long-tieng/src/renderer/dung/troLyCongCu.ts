@@ -17,6 +17,7 @@ import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimelin
 import { dichLenh, docMauDuAnKho, thayThamChieu, docPresetMotion, MAU_DU_AN, type MaMauDuAn, type MauDuAn } from '../../shared/mauDuAn';
 import { urlKho } from './KhoLuoi';
 import { CONG_CU_THEM } from './congCu';
+import { chuanHoaThoiGianThamSo, kiemXoaDaiLenh } from './congCu/lenhNoi';
 import { chonMucTheoMoTa, dungDuoc, laMucMeme, tenNhomMeme } from '../../shared/khoLoi';
 import { datHdriChoLop, themAnhStock, themVideoStock } from './congCu/stock';
 import { boSungClipMoHinh, napLopDong, thongTinLopDong } from './lopDong';
@@ -76,13 +77,16 @@ export function tomTatDuAn(n: NguCanhTroLy): unknown {
     hieuUngNhip: d.hieuUngNhip,
     mocNhip: d.danhDau.filter((x) => x.loai !== 'tay').slice(0, 200).map((x) => tron(x.t)),
     mocTay: d.danhDau.filter((x) => x.loai === 'tay').map((x) => ({ t: tron(x.t), ...(x.ten ? { ten: x.ten } : {}) })),
-    phuDe: { bat: d.phuDe.bat },
+    phuDe: d.phuDe, // đủ trường (co, mau, kieu, viTri…) — trước chỉ có bat ⇒ "to hơn chút" không biết cỡ hiện tại (M1)
     ...(d.multicam ? { multicam: tomTatMulticam(d, n.tenNguon) } : {}),
   };
 }
 
 export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTroLy): Promise<{ ketQua?: unknown; loi?: string }> {
-  const o = (thamSo && typeof thamSo === 'object' ? thamSo : {}) as Record<string, unknown>;
+  // Thời gian dạng chữ ("1:05", "1p05", "45s"…) ⇒ giây; chuỗi không hiểu ⇒ báo lỗi rõ thay vì lệnh lặng lẽ sai (M4).
+  const tg = chuanHoaThoiGianThamSo(ten, (thamSo && typeof thamSo === 'object' ? thamSo : {}) as Record<string, unknown>);
+  if ('loi' in tg) return { loi: tg.loi };
+  const o = tg.o;
   switch (ten) {
     case 'doc_du_an':
       return { ketQua: tomTatDuAn(n) };
@@ -131,6 +135,8 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
     case 'thuc_hien_lenh': {
       const ds = (Array.isArray(o.lenh) ? o.lenh : [o.lenh]).slice(0, 80);
       if (!ds.length || ds.some((l) => !l || typeof l !== 'object' || typeof (l as { loai?: unknown }).loai !== 'string')) return { loi: 'Mỗi lệnh phải là đối tượng có "loai".' };
+      const canXacNhan = await kiemXoaDaiLenh(ds as Lenh[], n, o.xacNhan); // xoá một khoảng liền > 10 s ⇒ hỏi người dùng trước (M1)
+      if (canXacNhan) return canXacNhan;
       const gop = luotGop ?? `ai-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
       const ra = ds.map((l) => {
         if (!((l as Lenh).loai in MO_TA_LENH)) return { loai: (l as Lenh).loai, loi: 'Không có lệnh này.' };

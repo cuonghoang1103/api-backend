@@ -3,7 +3,7 @@ import { duAnMoi } from './duAn';
 import { apDung } from './lenh';
 import { TIEN_TO_BRAND } from './brand';
 import {
-  cachChuViral, canhBaoThieuMocTu, lenhNeLowerThird, PHU_DE_DOC, chamCauHook, chonCauBo, chonHook, chuanHoaBoViral, chuDangDuPhong, chuHook, diemGiuChan, doBanDung, doPhu, tuKhoaBRoll, type SoLieuBan,
+  cachChuViral, canhBaoThieuMocTu, lenhNeLowerThird, PHU_DE_DOC, chamCauHook, chonCauBo, chonHook, chuanHoaBoViral, chuDangDuPhong, ngayMucGoc, chuHook, diemGiuChan, doBanDung, doPhu, tuKhoaBRoll, type SoLieuBan,
 } from './viral';
 
 describe('K6 viral — chấm câu hook', () => {
@@ -148,3 +148,16 @@ describe('K6 viral — chữ khi thiếu mốc từng từ (smoke 0.3.1: bản T
   });
 });
 
+
+describe('K6 viral — ngày của mục con theo mục gốc (không tách đôi qua nửa đêm)', () => {
+  it('lấy tiền tố ngày của mục gốc', () => {
+    expect(ngayMucGoc('2026-12-15 Docker Compose thực chiến')).toBe('2026-12-15');
+    expect(ngayMucGoc('2026-12-15 Docker Compose thực chiến (2)')).toBe('2026-12-15');
+  });
+  it('mục không có / sai tiền tố ngày ⇒ null (dùng ngày hôm nay)', () => {
+    expect(ngayMucGoc('Docker Compose')).toBeNull();
+    expect(ngayMucGoc('2026-12-15')).toBeNull();
+    expect(ngayMucGoc('2026-13-40 Sai ngày')).toBeNull();
+    expect(ngayMucGoc('1999-01-01 Quá cũ')).toBeNull();
+  });
+});

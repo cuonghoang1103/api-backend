@@ -2980,3 +2980,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** vẽ bằng đường khung ĐẦY ĐỦ sẵn có `tu_kiem {action:"khung"}` (L3: màu thật + B-roll + chữ/hình/ảnh/phụ đề bằng `veLopPhu` của bản xuất) trên dự án từng bên; lỗi mới lùi về `khungMau` kèm ghi chú "chưa có chữ". Nhãn giây đổi sang "ở giây 0,5". Commit sửa L4b.
 - **Ảnh hưởng:** chỉ bản đang soạn L4b; chưa ai dùng.
 - **Bài học:** ảnh "trước/sau" phải đi qua đường vẽ có ĐỦ thứ mà lượt có thể đổi; kiểm bằng một lượt chỉ sửa lớp phủ — test đơn vị (khungMau bị mock) không bắt được.
+
+### 16/12/2026 — CT Lồng Tiếng (K6, có trong 0.3.1 → 0.4.1): bản "Làm cho viral" mang ngày khác mục gốc, tách khỏi mục gốc trong thư viện
+- **Triệu chứng:** smoke 0.4.1 lúc 02:31 ngày 16/12: mục gốc "2026-12-15 Docker Compose thực chiến" ⇒ 3 mục con "2026-12-16 … · Viral TikTok/Reels/Shorts", nằm xa mục gốc; lượt chạy vắt qua nửa đêm có thể ra 2 bản ngày 15 + 1 bản ngày 16.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/hangDem.ts › nhanBanMuc` đặt tiền tố bằng `tenNgay(new Date())` (ngày LÚC TẠO, gọi hai nơi), và `src/main/viral.ts › taoMucViral` không truyền ngày của mục gốc.
+- **Cách sửa:** `ngayMucGoc(mucId)` trong `src/shared/viral.ts` lấy tiền tố "YYYY-MM-DD " của mục gốc; `nhanBanMuc` nhận tham số ngày (tính một lần, mặc định hôm nay — EX hằng ngày không đổi); test `viral.test.ts`. Commit polish sau 0.4.1.
+- **Ảnh hưởng:** chỉ thứ tự/nhóm trong thư viện; không mất dữ liệu. Mục con đã tạo giữ tên cũ (dùng lại qua `dungLai`).
+- **Bài học:** tên/khoá suy ra từ "bây giờ" phải tính MỘT lần cho cả lô và bám theo nguồn khi sản phẩm là con của nguồn; smoke chạy qua nửa đêm là dịp lộ loại lỗi này.

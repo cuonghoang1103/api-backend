@@ -294,6 +294,19 @@ const laSo = (v: unknown): v is number => typeof v === 'number' && Number.isFini
 const chuoi = (v: unknown, toiDa: number): string => (typeof v === 'string' ? v.slice(0, toiDa) : '');
 const dsChuoi = (v: unknown, n: number, toiDa: number): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string').slice(0, n).map((x) => x.slice(0, toiDa)) : []);
 /** Mã mục thư viện hợp lệ (tên thư mục, không có / hay ..). */
+/**
+ * Ngày đặt ở đầu tên mục con của bản viral: lấy NGÀY CỦA MỤC GỐC (tiền tố "YYYY-MM-DD ") để 3 bản nằm cạnh mục gốc trong
+ * thư viện và không bị tách đôi khi lượt dựng chạy qua nửa đêm (trước đây mỗi bản lấy ngày lúc tạo ⇒ gốc 15/12, bản
+ * viral 16/12, hoặc 2 bản 15/12 + 1 bản 16/12). Mục gốc không có tiền tố ngày ⇒ null (dùng ngày hôm nay như cũ).
+ */
+export function ngayMucGoc(mucId: string): string | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2}) /.exec(mucId);
+  if (!m) return null;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31 || y < 2000) return null;
+  return `${m[1]}-${m[2]}-${m[3]}`;
+}
+
 export const laMaMuc = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length < 240 && !/[\\/]|^\.\.?$/.test(v);
 
 function chuanHoaHookViral(v: unknown): HookViral | null {

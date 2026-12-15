@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { THU_MUC_TAI_NGUYEN } from '../shared/duAn';
-import { chuanHoaBoViral, laMaMuc, TEP_VIRAL, type BoViral } from '../shared/viral';
+import { chuanHoaBoViral, laMaMuc, ngayMucGoc, TEP_VIRAL, type BoViral } from '../shared/viral';
 import { nhanBanMuc } from './hangDem';
 import { duongDanMuc } from './thuVien';
 
@@ -46,7 +46,7 @@ export async function taoMucViral(goc: string, mucId: string, hauTo: unknown, du
       const p = duongDanMuc(goc, dungLai);
       if (p && fs.existsSync(p)) { await chepNot(p); return { ok: true, mucId: dungLai, moi: false }; }
     }
-    const id = await nhanBanMuc(goc, mucId, hauTo);
+    const id = await nhanBanMuc(goc, mucId, hauTo, ngayMucGoc(mucId));
     const p = duongDanMuc(goc, id);
     if (p) await chepNot(p);
     return { ok: true, mucId: id, moi: true };

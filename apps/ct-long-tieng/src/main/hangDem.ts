@@ -432,7 +432,7 @@ let trangThaiEx: TrangThaiEx = { dang: false, buoc: '', thuMuc: null, sanPham: [
 export const layTrangThaiEx = (): TrangThaiEx => trangThaiEx;
 
 /** Mục thư viện mới là BẢN SAO (clone APFS) của mục nguồn — kèm phụ đề + mốc từ, để mỗi sản phẩm là một dự án riêng. */
-export async function nhanBanMuc(goc: string, mucId: string, hauTo: string): Promise<string> {
+export async function nhanBanMuc(goc: string, mucId: string, hauTo: string, ngay?: string | null): Promise<string> {
   const nguon = duongDanMuc(goc, mucId);
   if (!nguon) throw new Error('Mục không hợp lệ.');
   const clip = await tepVideoCua(goc, mucId, 'vi');
@@ -441,8 +441,10 @@ export async function nhanBanMuc(goc: string, mucId: string, hauTo: string): Pro
   try { ghi = JSON.parse(await fsp.readFile(path.join(nguon, TEP_GHI_CHU), 'utf8')) as GhiChuApp; } catch { /* không có */ }
   const tieuDe = `${ghi?.tieuDe ?? mucId.replace(/^\d{4}-\d{2}-\d{2} /, '')} · ${hauTo}`;
   const daCo = new Set(await fsp.readdir(goc));
-  let id = tenAnToan(`${tenNgay(new Date())} ${tieuDe}`);
-  for (let i = 2; daCo.has(id); i += 1) id = tenAnToan(`${tenNgay(new Date())} ${tieuDe} ${i}`);
+  // Ngày tính MỘT lần (trước đây gọi new Date() hai nơi ⇒ qua nửa đêm giữa chừng thì tên đổi ngày).
+  const n = ngay ?? tenNgay(new Date());
+  let id = tenAnToan(`${n} ${tieuDe}`);
+  for (let i = 2; daCo.has(id); i += 1) id = tenAnToan(`${n} ${tieuDe} ${i}`);
   const dich = path.join(goc, id);
   await fsp.mkdir(dich);
   const base = path.basename(clip).replace(/\.[^.]+$/, '');

@@ -114,7 +114,7 @@ function TheBai({ b, url, chon, doiChon, moSua, dangSua, baoToast, napLai, dangN
         </div>
         <span className={`chip ${CHIP[tt]}`}>{TEN_TRANG_THAI[tt]}</span>
         <button className="nut trong nho" onClick={moSua}>{dangSua ? 'Đóng' : 'Sửa'}</button>
-        <button className="nut nho" onClick={dangNgay} data-goi-y="Xem đủ nội dung rồi xác nhận — cú bấm xác nhận chính là bước duyệt">Tự đăng ngay…</button>
+        {NEN_TANG.some((nt) => b.nenTang[nt].bat && ['cho-duyet', 'da-duyet', 'loi'].includes(b.nenTang[nt].trangThai)) && <button className="nut nho" onClick={dangNgay} data-goi-y="Xem đủ nội dung rồi xác nhận — cú bấm xác nhận chính là bước duyệt">Tự đăng ngay…</button>}
         <button className="nut trong nho vuong" aria-label="Xoá khỏi hàng" onClick={() => void window.ctlt.dangBai.xoa(b.id).then((r) => { if (!r.ok) baoToast(r.loi ?? 'Không xoá được.'); napLai(); })}>{Icon.xoa(13)}</button>
       </div>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', paddingLeft: 26 }}>

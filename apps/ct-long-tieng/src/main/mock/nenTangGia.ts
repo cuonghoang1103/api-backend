@@ -38,7 +38,7 @@ export async function moNenTangGia(): Promise<{ goc: string; dong: () => void }>
           const q = new URLSearchParams();
           for (const phan of than.toString('latin1').split(`--${ranh}`)) {
             const m = /name="([^"]+)"(?:; filename="[^"]*")?\r\n(?:[^\r\n]+\r\n)*\r\n([\s\S]*)\r\n$/.exec(phan);
-            if (m) q.set(m[1], /filename=/.test(phan) ? `__tep:${Buffer.byteLength(m[2], 'latin1')}` : m[2]);
+            if (m) q.set(m[1], /filename=/.test(phan) ? `__tep:${Buffer.byteLength(m[2], 'latin1')}` : Buffer.from(m[2], 'latin1').toString('utf8'));
           }
           return q;
         }

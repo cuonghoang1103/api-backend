@@ -419,7 +419,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const k = iGL.get(i);
       if (k === undefined || bt[i].d <= 0) continue;
       const o = lech - bt[i].d / 2;
-      loc.push(`[${k}:v]scale=${W}:${H}:out_color_matrix=bt709:out_range=tv,format=yuv420p,setpts=PTS-STARTPTS+${s3(o)}/TB[gl${i}]`);
+      loc.push(`[${k}:v]scale=${W}:${H},${sangYuv()},setpts=PTS-STARTPTS+${s3(o)}/TB[gl${i}]`);
       loc.push(`${nhanG}[gl${i}]overlay=0:0:eof_action=pass:enable='between(t,${s3(o)},${s3(o + bt[i].d - 0.5 / t.fps)})'[vgl${i}]`);
       nhanG = `[vgl${i}]`;
     }
@@ -512,7 +512,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       });
       if (iPhuSau >= 0) {
         // Chữ SAU người: phủ lên nền, rồi dán lại người (lấy từ chính khung đó qua mặt nạ) lên trên.
-        loc.push(`[${iPhuSau}:v]format=rgba,scale=${W}:${H}:out_color_matrix=bt709:out_range=tv,format=yuva420p[phus]`);
+        loc.push(`[${iPhuSau}:v]format=rgba,scale=${W}:${H},${sangYuv('yuva420p')}[phus]`);
         loc.push(`${nhanHinh}split=2[sn0][sn1]`, `[sn0][phus]overlay=0:0:eof_action=pass:format=auto[snp]`, `[sn1][mk${k}]alphamerge[sng]`, `[snp][sng]overlay=format=auto,format=yuv420p[vsn]`);
         nhanHinh = '[vsn]';
       }
@@ -596,7 +596,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     nhanHinh = `[ho${j}]`;
   });
   if (iPhu >= 0) {
-    loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H}:out_color_matrix=bt709:out_range=tv,format=yuva420p[phu]`);
+    loc.push(`[${iPhu}:v]format=rgba,scale=${W}:${H},${sangYuv('yuva420p')}[phu]`);
     loc.push(`${nhanHinh}[phu]overlay=0:0:eof_action=pass:format=auto,format=yuv420p[vra]`);
   } else loc.push(`${nhanHinh}format=yuv420p[vra]`);
   args.push('-filter_complex', loc.join(';'));

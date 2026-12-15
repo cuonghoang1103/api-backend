@@ -92,6 +92,17 @@ describe('màu bản xuất khớp khung xem (BT.709, đo thật bằng ffmpeg)'
     expect(d.max).toBeLessThan(3);
   });
 
+  it('LUT đồng nhất (lut3d trên rgba; nhánh trộn 50 % qua gbrp) vẫn không đổi màu', () => {
+    const n = 17;
+    const dong = ['LUT_3D_SIZE 17'];
+    for (let b = 0; b < n; b += 1) for (let g = 0; g < n; g += 1) for (let r = 0; r < n; r += 1) dong.push(`${r / (n - 1)} ${g / (n - 1)} ${b / (n - 1)}`);
+    fs.writeFileSync(f('dong-nhat.cube'), `${dong.join('\n')}\n`);
+    for (const lutManh of [1, 0.5]) {
+      xuat('khong-the.mp4', `lut${lutManh}.mp4`, { mau: { m: { ...MAU_MAC_DINH, lut: 'x', lutManh }, lut: f('dong-nhat.cube'), lopPhu: null } });
+      expect(doDeltaE(f(`lut${lutManh}.mp4`)).tb).toBeLessThan(1);
+    }
+  });
+
   it('chỉnh màu có khâu RGB (đường cong đồng nhất + bánh xe 0) vẫn không đổi màu', () => {
     const m = { ...MAU_MAC_DINH, duongCong: [[0, 0], [1, 1]] as Array<[number, number]>, tuongPhan: 0.0001 };
     xuat('khong-the.mp4', 'ra3.mp4', { mau: { m, lut: null, lopPhu: null } });
@@ -101,9 +112,10 @@ describe('màu bản xuất khớp khung xem (BT.709, đo thật bằng ffmpeg)'
 });
 
 describe('noiLocMau — chèn đổi miền 709 tường minh', () => {
-  it('RGB rồi YUV rồi RGB: mỗi lần đổi miền có scale 709; kết thúc về YUV', () => {
+  it('RGB rồi YUV rồi RGB: mỗi lần đổi miền gắn thẻ 709 rồi đổi định dạng (rgba cho bộ lọc màu); kết thúc về YUV', () => {
+    const T = 'setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv';
     expect(noiLocMau(['colortemperature=temperature=5000', 'eq=contrast=1.2', 'curves=master=0/0 1/1']))
-      .toBe('scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=gbrp,colortemperature=temperature=5000,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,eq=contrast=1.2,scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=gbrp,curves=master=0/0 1/1,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p');
+      .toBe(`${T},format=rgba,colortemperature=temperature=5000,${T},format=yuv420p,eq=contrast=1.2,${T},format=rgba,curves=master=0/0 1/1,${T},format=yuv420p`);
   });
   it('chỉ bộ lọc YUV / trung tính ⇒ không chèn gì', () => {
     expect(noiLocMau(['eq=brightness=0.1', 'vignette=angle=0.5'])).toBe('eq=brightness=0.1,vignette=angle=0.5');

@@ -8,17 +8,28 @@
  * rgba rồi về yuv420p như thế ⇒ bản xuất lệch ΔE00 trung bình 1,6, p95 5,4 (vạch màu 4,6) so với xem trước.
  */
 
+/** Thẻ BT.709 dải giới hạn gắn lên khung — swscale 6.0 đổi YUV⇄RGB theo thẻ của khung cho CẢ hai chiều. */
+export const THE709 = 'setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv';
+
 /**
- * YUV (709, tv) ⇒ RGB: đặt NGAY TRƯỚC khâu cần RGB, vd `${RGB709},format=gbrp`. Đầu vào đã là RGB thì vô hại.
- * `accurate_rnd+full_chroma_int`: thiếu thì đường rgb24/rgba của swscale 6.0 lệch −1/255 mọi kênh (đo: ΔE00 0,46 ⇒ 0,11).
+ * CÁCH DUY NHẤT trong app để đổi YUV ⇄ RGB (bản xuất, màu toàn bài, look, chuyển cảnh GL, khung màu thật): gắn thẻ 709 tv
+ * rồi `format=f`. Đích RGB hay YUV đều được; đầu vào cùng miền thì chỉ là gắn thẻ.
+ *
+ * Đo 15/12/2026 (ffmpeg-static 6.0, thẻ màu, ΔE00 so với gốc; 15 s 1080p, LUT 33³, máy tải ~14):
+ * - setparams (cách này): giá trị RGB 0,15 (rgba) / 0,11 (gbrp); RGB→YUV khớp `out_color_matrix=bt709` từng điểm.
+ *   LUT trên rgba 2,15 s (không ghim: 2,36 s).
+ * - `scale=in_color_matrix…:flags=accurate_rnd+full_chroma_int`: 0,11 nhưng LUT 3,37 s (+57 %); cờ `accurate_rnd` một
+ *   mình còn TỆ hơn trên rgba (0,46, lệch −1/255).
+ * - rgb24 đi thẳng lệch −1,2/255 (0,46) ⇒ đi qua rgba (0,15) rồi gói lại — không tốn gì đáng kể (chỉ dùng cho khung lẻ).
+ * - lut3d / bộ lọc RGB chạy trên rgba nhanh hơn gbrp phẳng ~1,6× ⇒ chỉ dùng gbrp khi khâu sau bắt buộc (blend).
  */
-export const RGB709 = 'scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int';
-/** RGB ⇒ YUV (709, tv): đặt trước `format=yuv420p` sau khâu RGB. Đầu vào đã là YUV tv thì vô hại. */
-export const YUV709 = 'scale=out_color_matrix=bt709:out_range=tv';
-/** Sang RGB định dạng `f` (gbrp, rgba, rgb24…) theo BT.709. */
-export const sangRgb = (f: string): string => `${RGB709},format=${f}`;
-/** Về YUV định dạng `f` (mặc định yuv420p) theo BT.709 dải giới hạn. */
-export const sangYuv = (f = 'yuv420p'): string => `${YUV709},format=${f}`;
+export function doiMau(f: string): string {
+  return f === 'rgb24' ? `${THE709},format=rgba,format=rgb24` : `${THE709},format=${f}`;
+}
+/** Sang RGB (đọc rõ ở chỗ gọi): rgba cho bộ lọc màu, gbrp khi cần `blend`, rgb24 cho khung lẻ. */
+export const sangRgb = (f: string): string => doiMau(f);
+/** Về YUV (mặc định yuv420p; yuva420p cho lớp có alpha). */
+export const sangYuv = (f = 'yuv420p'): string => doiMau(f);
 
 /** Thẻ màu ghi vào tệp ra (VUI H.264/HEVC + hộp colr) — không có thì trình phát đoán, mỗi nơi một kiểu. */
 export const THE_MAU_709: readonly string[] = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
@@ -38,7 +49,7 @@ export function noiLocMau(boLoc: string[]): string {
   let mien: 'rgb' | 'yuv' = 'yuv';
   for (const b of boLoc) {
     const can = MIEN[b.split('=')[0]];
-    if (can === 'rgb' && mien === 'yuv') { ra.push(sangRgb('gbrp')); mien = 'rgb'; }
+    if (can === 'rgb' && mien === 'yuv') { ra.push(sangRgb('rgba')); mien = 'rgb'; }
     else if (can === 'yuv' && mien === 'rgb') { ra.push(sangYuv()); mien = 'yuv'; }
     ra.push(b);
   }

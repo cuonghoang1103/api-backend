@@ -162,10 +162,11 @@ export function locMau(m: MauToanBai, lutTuyetDoi: string | null, nhan: string, 
   if (lutTuyetDoi) {
     const tep = lutTuyetDoi.replace(/\\/g, '/').replace(/:/g, '\\\\:').replace(/'/g, "\\\\'");
     // LUT là phép RGB: vào/ra RGB theo BT.709 tường minh (mau709.ts) — để ffmpeg tự đổi thì ra 601, lệch khung xem.
-    if (m.lutManh >= 0.999) { const o = moi(); loc.push(`${vao}${sangRgb('gbrp')},lut3d=file='${tep}':interp=tetrahedral,${sangYuv()}${o}`); vao = o; }
+    // lut3d trên rgba (nhanh hơn gbrp phẳng ~1,6×); blend chỉ nhận RGB phẳng ⇒ nhánh trộn đổi rgba→gbrp (RGB⇄RGB, không ma trận).
+    if (m.lutManh >= 0.999) { const o = moi(); loc.push(`${vao}${sangRgb('rgba')},lut3d=file='${tep}':interp=tetrahedral,${sangYuv()}${o}`); vao = o; }
     else {
-      const a = moi(); const b = moi(); const c = moi(); const o = moi();
-      loc.push(`${vao}${sangRgb('gbrp')},split=2${a}${b}`, `${b}lut3d=file='${tep}':interp=tetrahedral${c}`, `${a}${c}blend=all_mode=normal:all_opacity=${s3(m.lutManh)},${sangYuv()}${o}`);
+      const a = moi(); const b = moi(); const c = moi(); const d = moi(); const o = moi();
+      loc.push(`${vao}${sangRgb('rgba')},split=2${a}${b}`, `${b}lut3d=file='${tep}':interp=tetrahedral,format=gbrp${c}`, `${a}format=gbrp${d}`, `${d}${c}blend=all_mode=normal:all_opacity=${s3(m.lutManh)},${sangYuv()}${o}`);
       vao = o;
     }
   }

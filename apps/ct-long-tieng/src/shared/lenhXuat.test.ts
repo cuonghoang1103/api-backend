@@ -136,15 +136,15 @@ describe('dungLenhXuat', () => {
     const lay = dungLenhXuat({ ...goc, clip: c, coTieng: false, dsPhu: null, phuDeMem: [], layCanh: [{ i: 1, raA: '/t/a%04d.png', raB: '/t/b%04d.png' }] });
     const l = loc(lay);
     expect(l).toContain('[v0]null[cv0_0]');
-    expect(l).toContain('[cv0_0]trim=start=9.75,setpts=PTS-STARTPTS,scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=rgb24[ga1]'); // luồng 10,25 s (kèm tay cầm 0,25) ⇒ đuôi 0,5 s
-    expect(l).toContain('[cv1_0]trim=duration=0.5,setpts=PTS-STARTPTS,scale=in_color_matrix=bt709:in_range=tv:flags=accurate_rnd+full_chroma_int,format=rgb24[gb1]');
+    expect(l).toContain('[cv0_0]trim=start=9.75,setpts=PTS-STARTPTS,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,format=rgba,format=rgb24[ga1]'); // luồng 10,25 s (kèm tay cầm 0,25) ⇒ đuôi 0,5 s
+    expect(l).toContain('[cv1_0]trim=duration=0.5,setpts=PTS-STARTPTS,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,format=rgba,format=rgb24[gb1]');
     expect(lay.slice(-10)).toEqual(['-map', '[gb1]', '-an', '-f', 'image2', '-start_number', '0', '-pix_fmt', 'rgb24', '/t/b%04d.png']);
     expect(lay).not.toContain('-c:v');
     const xuat = dungLenhXuat({ ...goc, clip: c, chuyenGL: [{ i: 1, mau: '/t/g%04d.png' }] });
     const lx = loc(xuat);
     expect(xuat.join(' ')).toContain('-framerate 30 -start_number 0 -i /t/g%04d.png');
     expect(lx).toContain('xfade=transition=fade:duration=0.5:offset=9.75[vg]');
-    expect(lx).toMatch(/\[4:v\]scale=1280:720:out_color_matrix=bt709:out_range=tv,format=yuv420p,setpts=PTS-STARTPTS\+9\.75\/TB\[gl1\]/);
+    expect(lx).toMatch(/\[4:v\]scale=1280:720,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,format=yuv420p,setpts=PTS-STARTPTS\+9\.75\/TB\[gl1\]/);
     expect(lx).toContain("[vg][gl1]overlay=0:0:eof_action=pass:enable='between(t,9.75,10.233)'[vgl1]");
     expect(lx).toContain('[vgl1]format=yuv420p');
   });
@@ -217,7 +217,7 @@ describe('vietDsPhu / docTienDo / docDacTinh', () => {
     expect(a.filter((x) => x === '/tmp/h0.txt')).toHaveLength(1);
     expect(a).not.toContain('/tmp/h1.txt'); // tên chế độ lạ bị loại (không chèn được vào filtergraph)
     expect(l).toContain('[hg0][hr0]blend=all_mode=screen[hx0]');
-    expect(l).toContain('[hx0][hm0]alphamerge,scale=out_color_matrix=bt709:out_range=tv,format=yuva420p[hy0]');
+    expect(l).toContain('[hx0][hm0]alphamerge,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,format=yuva420p[hy0]');
     expect(l.indexOf('[ho0]')).toBeLessThan(l.indexOf('[phu]overlay'));
   });
   it('chiTieng (I6b): chỉ map tiếng đã trộn + chuẩn LUFS, không hình, không phủ, đúng bộ mã hoá', () => {

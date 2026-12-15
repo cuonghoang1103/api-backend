@@ -11,6 +11,7 @@
  * (cos⁴ của ffmpeg `vignette`) → hạt (nhiễu Gauss theo khung ở lưới thô, phóng song tuyến, grainmerge) → yuv420p → khung đen.
  * Look nằm SAU màu toàn bài (`mau`) và TRƯỚC chữ/sticker/phụ đề (chữ không bị hạt, vẫn đè lên khung đen được).
  */
+import { sangRgb, sangYuv } from './mau709';
 
 export type KhungDen = '' | '2.39' | '2' | '1.85';
 export const KHUNG_DEN: Record<Exclude<KhungDen, ''>, { ten: string; tiLe: number }> = {
@@ -179,13 +180,10 @@ export function locLook(l: Look, lutTuyetDoi: string | null, W: number, H: numbe
   const p = thamSoLook(l, W, H);
   const n = (x: string) => `[lk${the}${x}]`;
   const G = ',format=gbrp';
-  // Đổi YUV⇄RGB theo BT.709 giới hạn (khớp Chromium giải mã khung xem). Để ffmpeg tự đổi thì theo THẺ của khung — nguồn
-  // không thẻ ⇒ 601, khung RGB mất thẻ ⇒ ra 601 (lệch ΔE00 TB 1,6, đo của agent MAU — shared/mau709.ts). Ghim bằng THẺ
-  // (setparams) thay vì `scale=in/out_color_matrix…:flags=accurate_rnd+full_chroma_int`: cùng ma trận (ra YUV: khớp từng
-  // điểm, MAE 0), vào RGB khác ≤ 0,33/255 TB 0,002 (cách nội suy sắc độ) — nhưng 1080p Cinematic 17,0 s ⇒ 8 s.
-  const THE709 = 'setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv';
-  const RGB = (f: string) => `${THE709},format=${f}`;
-  const YUV = `${THE709},format=yuv420p`;
+  // Đổi YUV⇄RGB: cách DUY NHẤT của app (`mau709.ts › doiMau`, ghim BT.709 tv bằng thẻ — khớp Chromium giải mã khung xem).
+  // Để ffmpeg tự đổi thì nguồn không thẻ ⇒ 601 (lệch ΔE00 TB 1,6). Thẻ thay vì scale có cờ: Cinematic 1080p 17,0 s ⇒ 8 s.
+  const RGB = sangRgb;
+  const YUV = sangYuv();
   const XAM_GBRP = 'mergeplanes=map0s=0:map0p=0:map1s=0:map1p=0:map2s=0:map2p=0:format=gbrp';
   const loc: string[] = [];
   let src = vao;

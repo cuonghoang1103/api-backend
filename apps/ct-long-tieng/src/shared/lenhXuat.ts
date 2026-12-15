@@ -457,12 +457,28 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   return args;
 }
 
-/** Dòng concat cho luồng ảnh phủ. Mục cuối lặp lại (concat demuxer bỏ qua `duration` của tệp cuối). */
+/**
+ * Dòng concat cho luồng ảnh phủ. Mục cuối lặp lại (concat demuxer bỏ qua `duration` của tệp cuối).
+ *
+ * Độ dài ghi tới MICRO giây và tính từ mốc CỘNG DỒN (không làm tròn từng mục): một khung 1/30 s ghi "0.033" là hụt
+ * 0,33 ms mỗi khung ⇒ lớp động (sticker động, chữ 3D, Lottie, mô hình 3D) chạy nhanh dần, lệch 1 khung sau ~3 giây.
+ * Mọi mốc đổi ảnh đặt SỚM 2 ms: mốc 4,266667 (làm tròn lên của 128/30) mà đúng hẹn thì khung 128 vẫn lấy ảnh cũ.
+ * `option framerate 1000`: không có thì mỗi ảnh mở ở 25 khung/giây ⇒ mốc thời gian của cả luồng bị lượng tử 1/25 s —
+ * ở bản xuất 30 khung/giây cứ 6 khung thì một ảnh bị bỏ và ảnh trước đứng 2 khung (đo bằng ffmpeg 6.0, 15/12/2026).
+ */
 export function vietDsPhu(ds: Array<{ tep: string; dai: number }>): string {
   const dong = ['ffconcat version 1.0'];
   const q = (p: string) => `'${p.replace(/'/g, "'\\''")}'`;
-  for (const d of ds) dong.push(`file ${q(d.tep)}`, `duration ${s3(Math.max(0.001, d.dai))}`);
-  if (ds.length) dong.push(`file ${q(ds[ds.length - 1].tep)}`);
+  const SOM = 2000;
+  let tong = 0;
+  let da = 0;
+  ds.forEach((d, i) => {
+    tong += Math.max(0.001, d.dai);
+    const den = Math.max(da + 1000, Math.round(tong * 1e6) - (i < ds.length - 1 ? SOM : 0));
+    dong.push(`file ${q(d.tep)}`, 'option framerate 1000', `duration ${String((den - da) / 1e6)}`);
+    da = den;
+  });
+  if (ds.length) dong.push(`file ${q(ds[ds.length - 1].tep)}`, 'option framerate 1000');
   return `${dong.join('\n')}\n`;
 }
 

@@ -149,8 +149,21 @@ describe('dungLenhXuat', () => {
 describe('vietDsPhu / docTienDo / docDacTinh', () => {
   it('danh sách concat lặp mục cuối, thoát dấu nháy', () => {
     expect(vietDsPhu([{ tep: "/t/k0.png", dai: 2 }, { tep: "/t/it's.png", dai: 1.5 }])).toBe(
-      "ffconcat version 1.0\nfile '/t/k0.png'\nduration 2\nfile '/t/it'\\''s.png'\nduration 1.5\nfile '/t/it'\\''s.png'\n",
+      "ffconcat version 1.0\nfile '/t/k0.png'\noption framerate 1000\nduration 1.998\nfile '/t/it'\\''s.png'\noption framerate 1000\nduration 1.502\nfile '/t/it'\\''s.png'\noption framerate 1000\n",
     );
+  });
+  it('khung 1/30 s không trôi: mốc đổi ảnh thứ k nằm ngay TRƯỚC k/30 (≤ 2,5 ms), không bao giờ sau', () => {
+    const buoc = 1 / 30;
+    // Mốc như `chiaKhungPhu` sinh ra: k/30 làm tròn 1e-6.
+    const moc = Array.from({ length: 901 }, (_, k) => Math.round(k * buoc * 1e6) / 1e6);
+    const ds = moc.slice(1).map((b, i) => ({ tep: `/t/k${i}.png`, dai: b - moc[i] }));
+    const dai = vietDsPhu(ds).split('\n').filter((d) => d.startsWith('duration ')).map((d) => Number(d.slice(9)));
+    let t = 0;
+    for (let k = 1; k < 900; k += 1) {
+      t += dai[k - 1];
+      expect(t).toBeLessThanOrEqual(k / 30);
+      expect(k / 30 - t).toBeLessThan(0.0025);
+    }
   });
   it('đọc tiến độ', () => {
     expect(docTienDo('out_time_us=12500000')).toBe(12.5);

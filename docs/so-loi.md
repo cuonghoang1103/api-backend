@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): lớp phủ ĐỘNG trong bản xuất chạy nhanh dần và giật (lệch khung so với xem trước)
+- **Triệu chứng:** dự án có Lottie + mô hình .glb + sticker động: bản xuất 30 khung/giây ở 2,5 s khớp khung xem (PSNR 33,5) nhưng ở 4,2 s phải lùi một khung mới khớp (khung 125: 33,2; khung 126: 25,9); sửa xong phần trôi thì đo tiếp thấy cứ 6 khung có một ảnh phủ bị bỏ, ảnh trước đứng 2 khung.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts` `vietDsPhu` — (1) `duration` ghi 3 chữ số ⇒ khung 1/30 s thành `0.033`, hụt 0,33 ms mỗi khung, cộng dồn ~1 khung sau 3 giây; (2) danh sách concat không khai `option framerate` ⇒ ffmpeg mở mỗi PNG ở 25 khung/giây, mốc thời gian cả luồng bị lượng tử 1/25 s.
+- **Cách sửa:** `duration` tính theo mốc cộng dồn tới micro giây, mốc đổi ảnh sớm 2 ms (khỏi rơi sau mốc khung vì làm tròn); mỗi tệp thêm `option framerate 1000`. Test "khung 1/30 s không trôi" trong `lenhXuat.test.ts`. Đo lại ở 2,5 / 4,2 / 7,3 s: đúng khung n = t×30 (PSNR 33,0–33,4; khung liền kề 24,7–26,1). Commit cùng mục này.
+- **Ảnh hưởng:** mọi bản xuất có lớp phủ chuyển động (sticker động, chữ động, chữ 3D, đếm số, Lottie, mô hình 3D) từ khi có khung phủ động trong 0.3 (chưa phát hành); lớp tĩnh không bị.
+- **Bài học:** "xem trước khớp bản xuất" phải ĐO bằng khung hình ở nhiều mốc và so cả khung liền kề (n−1, n, n+1), không nhìn một mốc; danh sách concat ảnh cho ffmpeg phải khai nhịp khung, đừng tin mặc định 25.
+
 ### 15/12/2026 — App CT Lồng Tiếng 0.3: xuất video "đứng" ở bước vẽ lớp phủ khi cửa sổ bị thu nhỏ / ẩn
 - **Triệu chứng:** bấm Xuất rồi chuyển sang app khác / thu nhỏ cửa sổ ⇒ "Đang vẽ lớp phủ x/y…" nhích rất chậm, đồng hồ "Đã chạy" vẫn chạy (lần trước thấy đứng ~0:20). Đo: dự án 6 s có sticker động (160 khung phủ) mất **3:16** khi cửa sổ ẩn, **0:10** khi hiện.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/main/index.ts` (BrowserWindow) để mặc định `backgroundThrottling: true` — Chromium hãm trang bị ẩn, mà bước vẽ khung phủ / chuyển cảnh GL (canvas → PNG → IPC) chạy trong renderer.

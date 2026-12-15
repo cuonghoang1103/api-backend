@@ -2354,3 +2354,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đường bao theo mốc câu Việt (`duongBaoGoc`): giữ mức đã chọn ở khoảng nghỉ, khi giọng Việt đang đọc hạ xuống 30 dB dưới giọng Việt (`heSoGocKhiNoi`, đo LUFS dải giọng gốc), dốc 80 ms, nhân bằng `amultiply`; chỉnh bằng `LT_GOC_KHI_NOI_DB` / `gocKhiNoiDb`. Đo lại: 20,3 ⇒ 29,0 dB dưới giọng Việt, khoảng nghỉ giữ −36,7 dB (cùng commit).
 - **Ảnh hưởng:** mọi bản song ngữ; không hỏng tệp nhưng là thứ người nghe gọi là "âm thanh lỗi".
 - **Bài học:** "trộn ở X %" phải nghĩ theo người nghe — lúc có lời chính thì tiếng phụ phải lùi hẳn; đo bằng hiệu hai bản chứ đừng nghe đoán.
+
+### 15/12/2026 — app CT Lồng Tiếng: công cụ Trợ lý chạy quá 45 giây báo "Trình dựng không trả lời" dù vẫn đang chạy
+- **Triệu chứng:** lượt Trợ lý thật (claude CLI) gọi `cho_xuat_xong` nhận `LỖI: Trình dựng không trả lời (đã rời trang dựng?)` sau 45 s trong khi bản xuất vẫn chạy; cùng số phận với mọi công cụ lâu (dò người, chép lời, tự dựng).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/index.ts` (cầu main → renderer của `datGoiRenderer`) đặt cứng 45 000 ms cho MỌI công cụ, còn MCP `resources/mcp/tro-ly-mcp.cjs › LAU` cho tới 30 phút — hai thời hạn không biết nhau.
+- **Cách sửa:** MCP gửi kèm `hetGio` của công cụ trong thân lời gọi, `src/main/troLy.ts` kẹp 5 s–30 phút rồi chuyển cho cầu main dùng thay số 45 s (commit "thời hạn theo từng công cụ").
+- **Ảnh hưởng:** chỉ lời gọi qua MCP thật (móc thử CDP gọi thẳng renderer nên không lộ); công cụ vẫn chạy xong nhưng mô hình tưởng hỏng và làm lại.
+- **Bài học:** thời hạn nằm ở nhiều tầng thì phải truyền từ một nguồn; thử công cụ chạy lâu bằng đường MCP thật chứ không chỉ móc thử.

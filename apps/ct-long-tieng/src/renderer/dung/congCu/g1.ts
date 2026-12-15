@@ -17,7 +17,7 @@ import { cauTheoChuoi, tongDaiChuoi } from '../../../shared/chuoi';
 import { docSrt } from '../../../shared/srt';
 import { PRESET_XUAT, type MaPreset } from '../../../shared/presetXuat';
 import {
-  chuanHoaDeXuat, chuanHoaDsHook, daiDeXuat, dungHook, khoangCuaDoan, kieuChuHook, nhanHook, SU_KIEN_DE_XUAT, type DeXuatDung, type HookDeXuat,
+  chuanHoaDeXuat, chuanHoaDsHook, daiDeXuat, dungHook, khoangCuaDoan, kieuChuHook, kyTuMoiDong, nhanHook, xuongDong, SU_KIEN_DE_XUAT, type DeXuatDung, type HookDeXuat,
 } from '../../../shared/deXuat';
 import type { NguCanhTroLy } from '../troLyCongCu';
 import type { XuLyCongCu } from './index';
@@ -184,10 +184,8 @@ async function dungTheoDeXuat(o: Record<string, unknown>, n: NguCanhTroLy): Prom
       const k = khoang[i];
       if (!x.chu || !k) continue;
       const hook = x.vai === 'hook';
-      const r = lam({
-        loai: 'themChu', noiDung: x.chu, batDau: k.batDau + (i > 0 ? 0.1 : 0), ketThuc: Math.min(k.ketThuc, k.batDau + (hook ? 3 : 4)),
-        kieu: hook ? kieuChuHook(d.khung) : { co: doc ? 66 : 56, dam: true, mau: '#ffffff', x: 0.5, y: doc ? 0.16 : 0.13, nen: { bat: true, mau: '#000000', doMo: 0.55, bo: 14 }, bong: false, hoatHinh: { vao: 'truot-len', ra: 'mo', daiVao: 0.3, daiRa: 0.25 } },
-      });
+      const kieu = hook ? kieuChuHook(d.khung) : { co: doc ? 66 : 56, dam: true, mau: '#ffffff', x: 0.5, y: doc ? 0.16 : 0.13, nen: { bat: true, mau: '#000000', doMo: 0.55, bo: 14 }, bong: false, hoatHinh: { vao: 'truot-len', ra: 'mo', daiVao: 0.3, daiRa: 0.25 } };
+      const r = lam({ loai: 'themChu', noiDung: xuongDong(x.chu, kyTuMoiDong(kieu.co as number)), batDau: k.batDau + (i > 0 ? 0.1 : 0), ketThuc: Math.min(k.ketThuc, k.batDau + (hook ? 3 : 4)), kieu });
       if (r.idMoi) lam({ loai: 'suaLop', id: r.idMoi, thayDoi: { ten: `Chữ đoạn ${i + 1}` } });
     }
     // 7 — B-roll phủ hình lên đoạn (tiếng tắt, giọng rãnh chính vẫn nghe).

@@ -6,7 +6,7 @@
  * lệnh của lớp lệnh (một bước ⌘Z). Tệp này chỉ có phần THUẦN: chuẩn hoá dữ liệu không tin, tính đoạn nằm ở đâu trên
  * timeline sau khi cắt, và dựng một phương án hook thành chuỗi lệnh.
  */
-import type { Clip } from './duAn';
+import type { Clip, DuAn } from './duAn';
 import { daiDung } from './toc';
 import type { KetQuaLenh, Lenh } from './lenh';
 import { PRESET_XUAT, type MaPreset } from './presetXuat';
@@ -171,6 +171,23 @@ export function khoangCuaDoan(chuoi: Clip[], doan: Array<{ nguon: string; a: num
 
 export const TEN_LOP_HOOK = 'Hook ';
 
+/**
+ * Ngắt dòng chữ trên màn hình để không tràn khung (lớp chữ không tự xuống dòng): mỗi dòng tối đa `toiDa` ký tự,
+ * ngắt ở khoảng trắng, tối đa 3 dòng. Chữ đã có xuống dòng thì giữ nguyên.
+ */
+export function xuongDong(chuVao: string, toiDa: number): string {
+  if (chuVao.includes('\n')) return chuVao;
+  const dong: string[] = [];
+  for (const tu of chuVao.trim().split(/\s+/)) {
+    const cuoi = dong[dong.length - 1];
+    if (cuoi !== undefined && ([...cuoi].length + 1 + [...tu].length <= toiDa || dong.length >= 3)) dong[dong.length - 1] = `${cuoi} ${tu}`;
+    else dong.push(tu);
+  }
+  return dong.join('\n');
+}
+/** Số ký tự mỗi dòng vừa bề ngang 1080 (chữ đậm in hoa ≈ 0,66 × cỡ mỗi ký tự, chừa lề 8%). */
+export const kyTuMoiDong = (co: number): number => Math.max(6, Math.floor((1080 * 0.84) / (co * 0.66)));
+
 /** Kiểu chữ lớn của hook (cỡ tính khi cạnh ngắn khung = 1080). */
 export function kieuChuHook(khung: string): Record<string, unknown> {
   const doc = khung === '9:16';
@@ -191,7 +208,7 @@ export function kieuChuHook(khung: string): Record<string, unknown> {
  * `duAn` đọc trạng thái mới nhất (lệnh trước đã áp). Trả các lỗi gặp phải.
  */
 export function dungHook(
-  h: HookDeXuat, dai: number, duAn: () => { lop: Array<{ id: string; ten: string }>; videoPhu: Array<{ id: string; ten?: string }>; chuoi: Clip[]; xuat: { khung: string } },
+  h: HookDeXuat, dai: number, duAn: () => DuAn,
   chay: (l: Lenh) => KetQuaLenh,
 ): string[] {
   const loi: string[] = [];
@@ -213,7 +230,14 @@ export function dungHook(
     }
   }
   if (h.chu) {
-    const r = lam({ loai: 'themChu', noiDung: h.chu, batDau: 0, ketThuc: Math.max(1, daiMo), kieu: kieuChuHook(duAn().xuat.khung) });
+    const kieu = kieuChuHook(duAn().xuat.khung);
+    // Chữ sẵn có ở đầu bài nằm cùng vùng với chữ hook (tiêu đề đoạn mở…) ⇒ lùi ra sau phần hook cho khỏi đè nhau.
+    for (const l of duAn().lop) {
+      if (l.loai !== 'chu' || l.an || l.batDau >= daiMo - 0.05 || Math.abs(l.y - (kieu.y as number)) > 0.2 || l.ten.startsWith('Phụ đề động')) continue;
+      if (l.ketThuc - daiMo < 0.6) lam({ loai: 'xoaLop', id: l.id });
+      else lam({ loai: 'suaLop', id: l.id, thayDoi: { batDau: daiMo } });
+    }
+    const r = lam({ loai: 'themChu', noiDung: xuongDong(h.chu, kyTuMoiDong(kieu.co as number)), batDau: 0, ketThuc: Math.max(1, daiMo), kieu });
     if (r.idMoi) lam({ loai: 'suaLop', id: r.idMoi, thayDoi: { ten: `${TEN_LOP_HOOK}${h.ma}` } });
   }
   return loi;

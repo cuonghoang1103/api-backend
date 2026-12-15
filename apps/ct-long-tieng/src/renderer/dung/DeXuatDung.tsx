@@ -16,6 +16,9 @@ export function DeXuatDung({ mucId, ban }: { mucId: string; ban: boolean }) {
   const [ten, datTen] = useState<Record<string, string>>({});
   const [dang, datDang] = useState<string | null>(null);
   const [bao, datBao] = useState<{ loi: boolean; chu: string } | null>(null);
+  // Bản mới (chưa dựng) thì mở sẵn để duyệt; đã dựng thì gập lại nhường chỗ cho khung chat.
+  const [mo, datMo] = useState(true);
+  useEffect(() => { if (d) datMo(!d.daDung || !d.doan.length); }, [d?.taoLuc, d?.daDung]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const doc = useCallback(() => { void window.ctlt.deXuatDoc(mucId).then(datD); }, [mucId]);
   useEffect(() => {
@@ -70,7 +73,7 @@ export function DeXuatDung({ mucId, ban }: { mucId: string; ban: boolean }) {
   ].filter(Boolean).join(' · ');
 
   return (
-    <details className="nhom-tt de-xuat-dung" open style={{ margin: '0 0 6px' }}>
+    <details className="nhom-tt de-xuat-dung" open={mo} onToggle={(e) => datMo((e.target as HTMLDetailsElement).open)} style={{ margin: '0 0 6px' }}>
       <summary style={{ padding: '8px 12px', cursor: 'pointer', fontSize: 'var(--co-12)' }}>
         <b>Bản đề xuất</b> <span className="goi-y">{d.doan.length ? `${d.doan.length} đoạn · ${giay(tong)} · ${d.khung}` : `${d.hook.length} phương án hook`}{d.daDung ? ' · đã dựng' : ''}</span>
       </summary>

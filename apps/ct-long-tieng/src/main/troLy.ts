@@ -24,7 +24,7 @@ export function timClaude(): string | null {
   return null;
 }
 
-type Goi = (ten: string, thamSo: unknown) => Promise<{ ketQua?: unknown; loi?: string }>;
+type Goi = (ten: string, thamSo: unknown, hetGio?: number) => Promise<{ ketQua?: unknown; loi?: string }>;
 
 let cau: { url: string; khoa: string; server: http.Server } | null = null;
 let goiRenderer: Goi | null = null;
@@ -41,10 +41,12 @@ async function moCau(): Promise<{ url: string; khoa: string }> {
     req.setEncoding('utf8');
     req.on('data', (c: string) => { s += c; if (s.length > 2_000_000) req.destroy(); });
     req.on('end', () => {
-      let o: { ten?: unknown; thamSo?: unknown };
+      let o: { ten?: unknown; thamSo?: unknown; hetGio?: unknown };
       try { o = JSON.parse(s); } catch { tra(400, { loi: 'JSON sai.' }); return; }
       if (typeof o.ten !== 'string' || !goiRenderer) { tra(400, { loi: 'Trình dựng chưa mở.' }); return; }
-      void goiRenderer(o.ten, o.thamSo).then((kq) => tra(200, kq), (e: Error) => tra(200, { loi: e.message }));
+      // Thời hạn do MCP gửi theo từng công cụ (chép lời, dò người, đợi xuất… chạy nhiều phút).
+      const hetGio = typeof o.hetGio === 'number' && Number.isFinite(o.hetGio) ? Math.max(5_000, Math.min(1_800_000, o.hetGio)) : undefined;
+      void goiRenderer(o.ten, o.thamSo, hetGio).then((kq) => tra(200, kq), (e: Error) => tra(200, { loi: e.message }));
     });
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));

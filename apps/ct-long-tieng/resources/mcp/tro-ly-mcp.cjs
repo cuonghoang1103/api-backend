@@ -164,7 +164,8 @@ function goiApp(ten, thamSo) {
   return new Promise((resolve) => {
     if (!CAU) { resolve({ loi: 'Thiếu cầu nối tới app.' }); return; }
     const u = new URL('/goi', CAU);
-    const body = Buffer.from(JSON.stringify({ ten, thamSo }));
+    // Kèm thời hạn của công cụ để app đợi renderer đủ lâu (trước đây app luôn bỏ cuộc sau 45 giây).
+    const body = Buffer.from(JSON.stringify({ ten, thamSo, hetGio }));
     const req = http.request(u, { method: 'POST', headers: { 'content-type': 'application/json', 'content-length': body.length, 'x-ctlt-khoa': KHOA }, timeout: hetGio }, (res) => {
       let s = '';
       res.setEncoding('utf8');

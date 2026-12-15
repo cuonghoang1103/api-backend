@@ -428,10 +428,10 @@ function dangKyIpc(): void {
   });
   // ── Trợ lý AI (claude có sẵn trên máy + MCP của trình dựng) ──
   const choTra = new Map<string, (kq: { ketQua?: unknown; loi?: string }) => void>();
-  datGoiRenderer((ten, thamSo) => new Promise((resolve) => {
+  datGoiRenderer((ten, thamSo, hetGio = 45_000) => new Promise((resolve) => {
     if (!cuaSo || cuaSo.isDestroyed()) { resolve({ loi: 'Cửa sổ app đã đóng.' }); return; }
     const id = randomUUID();
-    const h = setTimeout(() => { choTra.delete(id); resolve({ loi: 'Trình dựng không trả lời (đã rời trang dựng?).' }); }, 45_000);
+    const h = setTimeout(() => { choTra.delete(id); resolve({ loi: 'Trình dựng không trả lời (đã rời trang dựng?).' }); }, hetGio);
     choTra.set(id, (kq) => { clearTimeout(h); choTra.delete(id); resolve(kq); });
     cuaSo.webContents.send(KENH.troLyGoi, id, ten, thamSo);
   }));

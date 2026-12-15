@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chuanHoaDeXuat, chuanHoaDsHook, daiDeXuat, dungHook, khoangCuaDoan, nhanHook, type HookDeXuat } from './deXuat';
+import { chuanHoaDeXuat, chuanHoaDsHook, daiDeXuat, dungHook, khoangCuaDoan, kyTuMoiDong, nhanHook, xuongDong, type HookDeXuat } from './deXuat';
 import { duAnMoi, type Clip, type DuAn } from './duAn';
 import { apDung, ghiLichSu, hoanTac, TIEN_TO_LUOT, type Lenh, type LichSu } from './lenh';
 import { tongDaiChuoi } from './chuoi';
@@ -79,7 +79,7 @@ describe('hook 3 giây đầu (G6)', () => {
     const cu = d.lop.find((l) => l.ten === 'Tiêu đề')!;
     expect(cu.batDau).toBeCloseTo(4);
     const hook = d.lop.find((l) => l.ten === 'Hook A')!;
-    expect(hook).toMatchObject({ batDau: 0, ketThuc: 3, loai: 'chu', noiDung: 'ĐỪNG CÀI DOCKER' });
+    expect(hook).toMatchObject({ batDau: 0, ketThuc: 3, loai: 'chu', noiDung: 'ĐỪNG CÀI\nDOCKER' });
     // Bản gốc không bị sửa tại chỗ (biến thể để xuất, timeline đang mở giữ nguyên).
     expect(tongDaiChuoi(d0.chuoi)).toBe(60);
     expect(d0.lop).toHaveLength(1);
@@ -92,6 +92,22 @@ describe('hook 3 giây đầu (G6)', () => {
     const b = chay(a.d, { ma: 'B', cau: '', chu: 'HAI' });
     expect(b.d.videoPhu).toHaveLength(0);
     expect(b.d.lop.filter((l) => l.ten.startsWith('Hook ')).map((l) => l.ten)).toEqual(['Hook B']);
+  });
+  it('chữ dài tự ngắt dòng cho vừa khung (tối đa 3 dòng), chữ ngắn giữ nguyên', () => {
+    expect(xuongDong('Docker là gì?', 20)).toBe('Docker là gì?');
+    expect(xuongDong('Container gọn hơn? Follow nhé!', 20)).toBe('Container gọn hơn?\nFollow nhé!');
+    expect(xuongDong('một hai ba bốn năm sáu bảy tám chín mười', 8).split('\n')).toHaveLength(3);
+    expect(xuongDong('đã\nngắt', 3)).toBe('đã\nngắt');
+    expect(kyTuMoiDong(118)).toBe(11);
+  });
+  it('chữ sẵn có ở đầu bài cùng vùng với chữ hook ⇒ lùi ra sau phần hook (ngắn quá thì bỏ)', () => {
+    let d = duAnMoi(60);
+    d = apDung(d, { loai: 'themChu', noiDung: 'Mở bài', batDau: 0, ketThuc: 5, kieu: { y: 0.3 } }, 60).duAn;
+    d = apDung(d, { loai: 'themChu', noiDung: 'Ngắn', batDau: 0, ketThuc: 3.2, kieu: { y: 0.3 } }, 60).duAn;
+    d = apDung(d, { loai: 'themChu', noiDung: 'Dưới', batDau: 0, ketThuc: 5, kieu: { y: 0.8 } }, 60).duAn;
+    const r = chay(d, { ma: 'C', cau: '', chu: 'HOOK' });
+    expect(r.loi).toEqual([]);
+    expect(r.d.lop.map((l) => [l.ten, l.batDau])).toEqual([['Mở bài', 3], ['Dưới', 0], ['Hook C', 0]]);
   });
   it('nhãn tệp hợp lệ với main', () => {
     expect(nhanHook('A')).toBe('Hook A');

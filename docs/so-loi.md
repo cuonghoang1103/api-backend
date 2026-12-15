@@ -2417,3 +2417,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** renderer `congCu/brand.ts › khungThat` tính khung xuất thật (`kichThuocXuat` + cỡ nguồn), truyền `doc` + `tiLe` cho `lenhApBrand`, `tiLe` đi tiếp vào cả ba mẫu motion. Logo trên khung dọc nằm trong vùng an toàn. Sau khi áp lên khung dọc, đo hộp chữ thật của lớp "Brand · …" (cùng phép đo `soat_ban_xuat`) và dời/thu nhỏ lớp lấn vùng UI trong CÙNG khoá gộp (một bước ⌘Z). Có test `brand.test.ts`. Sau sửa: soát dự án 0 lỗi.
 - **Ảnh hưởng:** mọi video quay dọc dùng brand kit (cả tự áp cho dự án mới, cả hàng đợi dựng đêm). Reels/TikTok bị nút UI che logo/bảng tên.
 - **Bài học:** "khung dọc" là tính chất của BẢN XUẤT, không phải của một giá trị cài đặt. Hai nhóm tính năng làm song song (brand ↔ soát) chỉ lộ lỗi khi chạy NỐI nhau trên dữ liệu thật — luôn chạy soát sau mọi lệnh tự động đặt chữ.
+
+### 15/12/2026 — CT Lồng Tiếng: "Tải về" mục kho báo ERR_BLOCKED_BY_CLIENT rồi "chuyển hướng ra ngoài danh sách" dù URL hợp lệ
+- **Triệu chứng:** bản đóng gói, `khoTai("…carefree")` (incompetech, curl trả 200) báo `net::ERR_BLOCKED_BY_CLIENT`; đổi phiên xong lại báo "Nguồn chuyển hướng ra ngoài danh sách cho phép".
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/khoStudio.ts › taiMucKho` gọi `net.fetch` = phiên MẶC ĐỊNH, mà `main/index.ts › khoaPhien` chặn mọi http(s) của phiên đó (khoá renderer); `Response.url` của fetch Electron trên phiên riêng không mang URL cuối ⇒ phép kiểm sau-chuyển-hướng luôn trượt.
+- **Cách sửa:** phiên riêng `session.fromPartition('ctlt-tai-kho')` với `onBeforeRequest` chỉ cho `laUrlTaiVe` ⇒ mọi bước chuyển hướng bị lọc ngay ở mạng; bỏ phép kiểm `r.url`. Thử thật trên bản đóng gói: tải 6,5 MB ⇒ `goc: 'tai'`, phục vụ 200; URL 404 báo đúng; renderer vẫn bị chặn mạng.
+- **Ảnh hưởng:** mọi mục kho ngoài có `taiVe` (166 mục) không tải được trong app từ khi có tính năng tới bản sửa.
+- **Bài học:** cái khoá mạng của renderer nằm trên phiên mặc định — việc mạng của main phải đi phiên riêng; và thử tính năng tải bằng URL thật trên bản đóng gói, không dừng ở typecheck.

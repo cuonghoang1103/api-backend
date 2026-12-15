@@ -11,7 +11,7 @@
  *
  * Đọc lười + bộ đệm theo mtime/cỡ của các kho.json. JSON hỏng (đang ghi dở) ⇒ trả lời nhắn, giữ bản đọc được gần nhất.
  */
-import { app, net } from 'electron';
+import { app, session } from 'electron';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
@@ -132,6 +132,15 @@ const TRAN_TAI = 300 * 1024 * 1024;
  * Tải tệp của một mục kho không đóng gói về `<userData>/kho-tai/<duongDan>`. Chỉ URL `taiVe` của CHÍNH kho.json
  * (https + máy chủ trong danh sách trắng) — renderer chỉ đưa id. Ghi `.part` rồi đổi tên; trần 300 MB.
  */
+let _phienTai: Electron.Session | null = null;
+/** Phiên mạng riêng cho việc tải mục kho: chỉ cho https tới máy trong danh sách trắng (`laUrlTaiVe`). */
+function phienTai(): Electron.Session {
+  if (_phienTai) return _phienTai;
+  const p = session.fromPartition('ctlt-tai-kho');
+  p.webRequest.onBeforeRequest((d, cb) => cb({ cancel: !laUrlTaiVe(d.url) }));
+  return (_phienTai = p);
+}
+
 export async function taiMucKho(id: unknown): Promise<{ ok: boolean; loi?: string; daCo?: boolean }> {
   if (typeof id !== 'string' || !id || id.length > 300) return { ok: false, loi: 'Mã mục không hợp lệ.' };
   const kho = await docKho();
@@ -150,10 +159,13 @@ export async function taiMucKho(id: unknown): Promise<{ ok: boolean; loi?: strin
     const tam = `${dich}.part`;
     try {
       await fsp.mkdir(path.dirname(dich), { recursive: true });
-      // net.fetch (mạng Chromium, theo proxy hệ thống) — fetch của Node trong main Electron 33 báo "fetch failed" (đo 15/12/2026).
-      const r = await net.fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(180_000), headers: { 'User-Agent': 'CT-Studio-app' } });
+      // Mạng Chromium (theo proxy hệ thống) — fetch của Node trong main Electron 33 báo "fetch failed". PHẢI là phiên RIÊNG:
+      // phiên mặc định có onBeforeRequest chặn mọi http(s) của renderer (khoaPhien) ⇒ net.fetch bị ERR_BLOCKED_BY_CLIENT.
+      // Mọi bước (kể cả chuyển hướng) đi qua bộ lọc của phiên ⇒ ra ngoài danh sách trắng là bị huỷ ngay tại mạng
+      // (Response.url của net.fetch có thể rỗng nên không kiểm sau được).
+      const r = await phienTai().fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(180_000), headers: { 'User-Agent': 'CT-Studio-app' } })
+        .catch((e: Error) => { throw /BLOCKED_BY_CLIENT/.test(e.message) ? new Error('Nguồn chuyển hướng ra ngoài danh sách cho phép.') : e; });
       if (!r.ok || !r.body) return { ok: false, loi: `Máy chủ nguồn trả ${r.status}.` };
-      if (!laUrlTaiVe(r.url)) return { ok: false, loi: 'Nguồn chuyển hướng ra ngoài danh sách cho phép.' };
       const dai = Number(r.headers.get('content-length') ?? 0);
       if (dai > TRAN_TAI) return { ok: false, loi: 'Tệp quá lớn.' };
       const f = await fsp.open(tam, 'w');

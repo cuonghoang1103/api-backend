@@ -82,6 +82,7 @@ export const HUONG_DAN = [
   'VIDEO HỌC TIẾNG ANH (người dùng tự quay nói tiếng Anh để vừa học): phụ đề song ngữ = tao_phu_de {ngonNgu:"en"} ⇒ phu_de_song_ngu {hanhDong:"doc"} ⇒ BẠN dịch sang tiếng Việt tự nhiên, dễ hiểu ⇒ {hanhDong:"ghi", vi:[…]} ⇒ {hanhDong:"dung", kieu?} (kiểu/cỡ riêng dòng Anh / Việt); xuất .srt/.vtt: {hanhDong:"xuat"}. Từ mới: danh_dau_tu {tu, nghia, ipa} (hoặc ds / goiY) ⇒ tô màu + thẻ nghĩa lúc từ được nói; xuat_tu_vung {dinhDang: csv|anki}.',
   'CHẤM PHÁT ÂM: cham_phat_am {kichBan?} ⇒ báo điểm, các từ đọc sai / bỏ sót / ngập ngừng kèm mốc và gợi ý luyện (người dùng mới học tiếng Anh: khen chỗ tốt, chỉ 3–5 từ cần sửa nhất, viết IPA). Luôn nói rõ giới hạn: Whisper chép lời chứ không chấm âm vị — đọc lệch âm mà vẫn ra đúng từ thì không bắt được.',
   'MÁY NHẮC CHỮ (người dùng tự quay, đọc theo kịch bản — kể cả video nói tiếng Anh): soạn kịch bản để đọc thành tiếng (câu ngắn, mỗi ý một dòng, không mã/bảng) rồi nap_kich_ban_nhac_chu {chu, tieuDe?, cheDo?, tocDo?} ⇒ cửa sổ nhắc mở sát camera; người dùng tự bấm Space để chạy.',
+  'QUAY TRONG APP (màn hình + camera + micro): trang_thai_quay chỉ ĐỌC (đang quay? quyền máy? đĩa? bản quay vừa xong thành mục nào?). Bạn KHÔNG bật được camera / micro / ghi màn hình — bảo người dùng bấm nút Quay. Bản quay xong có sẵn dự án: màn hình = chuỗi chính, camera = video phủ tròn id "camera" (suaVideoPhu {x, y, rong, vien, hinh} để dời / đổi cỡ; an: true để ẩn).',
   'Kết thúc bằng một câu tóm tắt đã làm gì.',
 ].join('\n');
 

@@ -70,6 +70,9 @@ mac:
   notarize: false
   extendInfo:
     CFBundleDisplayName: CT Lồng Tiếng
+    # Trang Quay (I1): macOS giết app ngay lần đầu mở camera / micro nếu thiếu hai dòng mô tả này.
+    NSCameraUsageDescription: CT Lồng Tiếng dùng camera để quay hình bạn (khung tròn góc màn hình) khi bạn bấm Quay.
+    NSMicrophoneUsageDescription: CT Lồng Tiếng dùng micro để thu giọng bạn khi bạn bấm Quay và khi máy nhắc chữ bám theo giọng đọc.
 
 dmg:
   title: '${productName} ${version}'

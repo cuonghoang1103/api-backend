@@ -24,6 +24,7 @@ import { dungTai, tocTai } from '../../shared/toc';
 import { napAnhDong } from './anhDong';
 import { napLopDong } from './lopDong';
 import { VideoPhuXem } from './VideoPhuXem';
+import { NutQuay } from '../quay/moQuay';
 import { cssXemTruoc } from './xemHieuUng';
 import { noiSuy } from '../../shared/hoatHinh';
 import { useKho } from './KhoLuoi';
@@ -553,6 +554,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         <button className="nut nho" onClick={() => moPhat({ mucId })}>{Icon.phat(12)} Xem bản gốc</button>
         <button className="nut nho" onClick={() => { video.current?.pause(); datMoTuDung(true); }} data-goi-y="Gọi công cụ dung-video trên máy: cắt lặng, phụ đề Whisper, intro/outro, xuất dọc + ngang">{Icon.dungPhim(14)} Tự dựng</button>
         <NutDongBo mucId={mucId} duAn={duAn} m={m} mucs={mucs} tenNguon={tenNguon} thucHien={thucHien} baoToast={baoToast} viTriNguon={() => (clipHien ? { nguon: clipHien.nguon, t: video.current?.currentTime ?? clipHien.a } : null)} dungPhat={() => video.current?.pause()} />
+        <NutQuay chiHinh />
         <button className="nut xuat" onClick={() => { video.current?.pause(); datMoXuat(true); }}>{Icon.xuat(14)} Xuất video</button>
       </div>
 

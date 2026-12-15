@@ -48,6 +48,7 @@ import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, t
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
 import { khoiTaoNhacChu } from './nhacChu';
 import { randomUUID } from 'node:crypto';
+import * as quay from './quay';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 /** Chế độ NỀN của hàng đợi dựng đêm (launchd gọi): không cửa sổ, không Dock, chạy một lượt rồi thoát. */
@@ -620,6 +621,20 @@ function dangKyIpc(): void {
     return asrChamPhatAm(p, m, typeof tu === 'number' ? tu : undefined, typeof den === 'number' ? den : undefined);
   });
   xuLy(KENH.hocAnhAi, (viec: unknown, d: unknown, model: unknown) => aiHocAnh(viec, d, model));
+  // ── Quay (I1) ──
+  const baoQuay = (t: unknown) => { if (cuaSo && !cuaSo.isDestroyed()) cuaSo.webContents.send(KENH.quayTienDo, t); };
+  xuLy(KENH.quayTrangThai, () => quay.trangThai(hang.thuMucKetQua));
+  xuLy(KENH.quayXinQuyen, (loai: unknown) => quay.xinQuyen(loai));
+  xuLy(KENH.quayMoCaiDatQuyen, (loai: unknown) => quay.moCaiDatQuyen(loai));
+  xuLy(KENH.quayNguon, () => quay.dsNguon());
+  xuLy(KENH.quayChonNguon, (id: unknown) => quay.chonNguon(id));
+  xuLy(KENH.quayMo, (o: unknown) => quay.mo(hang.thuMucKetQua, o));
+  xuLy(KENH.quayGhi, (ph: unknown, ranh: unknown, mau: unknown) => quay.ghi(ph, ranh, mau));
+  xuLy(KENH.quayMoc, (ph: unknown, su: unknown, o: unknown) => quay.moc(ph, su, o));
+  xuLy(KENH.quayXong, (ph: unknown, o: unknown) => quay.xong(hang.thuMucKetQua, ph, o, baoQuay));
+  xuLy(KENH.quayHuy, (ph: unknown) => quay.huy(hang.thuMucKetQua, ph));
+  xuLy(KENH.quayKhoiPhuc, (ph: unknown) => quay.khoiPhuc(hang.thuMucKetQua, ph, baoQuay));
+  xuLy(KENH.quayPhimTat, (bat: unknown) => quay.datPhimTat(bat, (phim) => { if (cuaSo && !cuaSo.isDestroyed()) cuaSo.webContents.send(KENH.quayPhim, phim); }));
   xuLy(KENH.nhapDuong, async (duong: unknown) => {
     const r = await tepCanhQuay(duong);
     if (!r.ok) return { ok: false, them: [], loi: r.loi };
@@ -747,8 +762,8 @@ function dangKyIpc(): void {
 
 function khoaPhien(): void {
   // Chỉ cho đúng một quyền: toàn màn hình của trình phát.
-  session.defaultSession.setPermissionRequestHandler((_wc, quyen, cb) => cb(quyen === 'fullscreen'));
-  session.defaultSession.setPermissionCheckHandler((_wc, quyen) => quyen === 'fullscreen');
+  // + camera / mic / ghi màn hình CHỈ cho giao diện của app (hộp Quay — xem main/quay.ts).
+  quay.caiQuyenQuay(session.defaultSession, laGocApp);
   // Renderer không tự gọi mạng (main làm hết) ⇒ chặn mọi yêu cầu http(s) đi ra từ trang, trừ dev server.
   session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*'] }, (d, cb) => {
     cb({ cancel: !(DEV_URL && d.url.startsWith(GOC_APP)) });
@@ -768,7 +783,7 @@ app.on('second-instance', (_e, argv) => {
 });
 app.on('activate', () => { if (sanSang && !HANG_DEM) moApp(); });
 app.on('before-quit', () => { dangThoat = true; hang?.dung(); });
-app.on('will-quit', () => donMcpNgoai());
+app.on('will-quit', () => { donMcpNgoai(); quay.dongKhiThoat(); });
 app.on('window-all-closed', () => { /* ở lại khay */ });
 
 void app.whenReady().then(async () => {

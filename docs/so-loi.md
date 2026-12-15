@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (I1 Quay): bản quay 30 s không micro ghép ra tệp dài 7 phút 58 s; tiếng lệch hình 48 ms; hộp Quay treo vì micro không trả lời
+- **Triệu chứng:** (1) quay màn hình + camera, không micro, 30 s ⇒ `<tên>.mp4` dài 7:58 (hình 30 s rồi đứng); (2) đo bằng chớp trắng + bíp mỗi giây: tiếng sớm hơn hình 48 ms; (3) mở hộp Quay: camera và micro đều ở "Không dùng", không báo lỗi gì.
+- **Nguyên nhân:** (1) `apps/ct-long-tieng/src/shared/quay.ts › lenhGhepChinh` dùng `anullsrc` vô hạn + `-shortest` với hình `-c:v copy` ⇒ ffmpeg đệm tiếng im chạy quá xa trước khi biết hình đã hết; (2) `src/renderer/quay/boGhi.ts › taoMay` lấy độ lệch khởi động ở `MediaRecorder.onstart` (≈ 100 ms với hình = trễ khởi tạo bộ mã hoá, không phải lúc khung đầu vào tệp); (3) `getUserMedia({audio})` TREO vô hạn trên máy thử (macOS chưa cấp micro cho tiến trình; Chromium xếp hàng nên lần xin camera sau đó cũng kẹt) và `HopQuay.tsx` xin micro TRƯỚC camera.
+- **Cách sửa:** (commit cùng mục này) (1) đo độ dài thật của tệp hình (`doDaiThat`, đọc hết gói) rồi `-t` cho tiếng im; (2) độ lệch = lúc KHUNG ĐẦU tới sau `start()` (`khungDau`, MediaStreamTrackProcessor), tiếng = 0 ⇒ đo lại −5 ms (±10), bản xuất −8 ms; (3) xin camera trước, micro sau, micro chờ tối đa 10 s rồi báo "Micro không trả lời…", nhớ lựa chọn "không thu tiếng".
+- **Ảnh hưởng:** tính năng mới I1 (chưa phát hành).
+- **Bài học:** `-shortest` không cắt đúng khi một rãnh chép nguyên và rãnh kia là nguồn vô hạn — cho nguồn vô hạn độ dài tường minh. Mốc "đã bắt đầu" của API (onstart) không phải mốc dữ liệu đầu tiên — đồng bộ phải đo ở DỮ LIỆU, và nghiệm thu bằng tín hiệu đo được (chớp + bíp), không bằng số tự khai.
+
 ### 15/12/2026 — App CT Lồng Tiếng (I2 máy nhắc chữ): bám giọng "đọc trước" câu chưa nói rồi giật lùi; đổi câu trễ thêm ~1 s
 - **Triệu chứng:** phát giọng đọc thử (TTS, 12 câu) vào bám giọng: con trỏ nhảy sang câu kế khi người đọc còn ở câu trước (trễ âm −2 s), rồi lùi lại 4 lần; tiếng Việt đổi câu trễ 2,2 s, chỉ 69 % thời gian hiện đúng câu.
 - **Nguyên nhân:** (1) `apps/ct-long-tieng/src/main/nhacChu.ts` (bản đầu) đưa Whisper `initial_prompt` = đoạn kịch bản QUANH vị trí (cả phía trước) ⇒ mô hình chép luôn chữ của câu chưa đọc ("…then we run docker build…" khi người đọc mới ở "First, we write a Dockerfile"); (2) `renderer/nhacChu/CuaSoNhacChu.tsx` trượt vị trí hiển thị theo hàm mũ ⇒ tiệm cận mãi dưới ranh giới câu, sang câu chậm thêm ~1 s; (3) chép có mốc giờ chậm gấp đôi với tiếng Việt.

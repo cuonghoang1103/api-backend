@@ -1,0 +1,7 @@
+[
+  {
+    "name": "trang_thai_quay",
+    "description": "CHỈ ĐỌC — trạng thái hộp Quay (quay màn hình + camera + micro ngay trong app): hộp đang mở không, giai (san-sang | dem-nguoc | dang-quay | tam-dung | dang-ghep | xong | loi), số giây đã quay, nguồn đang bật (màn hình / camera / micro), vùng cắt, byte đã ghi + độ lệch khởi động từng rãnh, mục thư viện vừa tạo, quyền máy (ghi màn hình / camera / micro: duoc | chua-hoi | tu-choi), đĩa trống (GB), các bản quay dở chờ khôi phục. Trợ lý KHÔNG có công cụ bật camera / micro / ghi màn hình hay bấm Quay — chỉ người dùng làm trong hộp Quay; dùng công cụ này để hướng dẫn họ (thiếu quyền, đĩa đầy…) và để biết bản quay vừa xong thành mục nào rồi dựng tiếp.",
+    "inputSchema": { "type": "object", "properties": {}, "additionalProperties": false }
+  }
+]

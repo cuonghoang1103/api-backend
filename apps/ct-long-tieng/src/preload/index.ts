@@ -5,6 +5,7 @@
  * không có cách nào đưa một đường dẫn tuỳ ý cho main.
  */
 import { contextBridge, ipcRenderer, webUtils } from 'electron';
+import type { TienDoQuay } from '../shared/quay';
 import { KENH, type CtltApi, type TienDoXuat, type TrangThaiApp } from '../shared/ipc';
 import type { LenhNhacChu, TrangThaiNhacChu } from '../shared/nhacChu';
 
@@ -165,6 +166,28 @@ const api: CtltApi = {
     const f = () => cb();
     ipcRenderer.on(KENH.tuLieuDoi, f);
     return () => { ipcRenderer.removeListener(KENH.tuLieuDoi, f); };
+  },
+  quayTrangThai: () => goi(KENH.quayTrangThai),
+  quayXinQuyen: (loai) => goi(KENH.quayXinQuyen, loai),
+  quayMoCaiDatQuyen: (loai) => goi(KENH.quayMoCaiDatQuyen, loai),
+  quayNguon: () => goi(KENH.quayNguon),
+  quayChonNguon: (id) => goi(KENH.quayChonNguon, id),
+  quayMo: (o) => goi(KENH.quayMo, o),
+  quayGhi: (phien, ranh, mau) => goi(KENH.quayGhi, phien, ranh, mau),
+  quayMoc: (phien, su, o) => goi(KENH.quayMoc, phien, su, o),
+  quayXong: (phien, o) => goi(KENH.quayXong, phien, o),
+  quayHuy: (phien) => goi(KENH.quayHuy, phien),
+  quayKhoiPhuc: (phien) => goi(KENH.quayKhoiPhuc, phien),
+  quayPhimTat: (bat) => goi(KENH.quayPhimTat, bat),
+  onQuayPhim: (cb) => {
+    const f = (_e: unknown, phim: 'quay' | 'tam-dung') => cb(phim);
+    ipcRenderer.on(KENH.quayPhim, f);
+    return () => { ipcRenderer.removeListener(KENH.quayPhim, f); };
+  },
+  onQuayTienDo: (cb) => {
+    const f = (_e: unknown, t: TienDoQuay) => cb(t);
+    ipcRenderer.on(KENH.quayTienDo, f);
+    return () => { ipcRenderer.removeListener(KENH.quayTienDo, f); };
   },
   nhacChuTrangThai: () => goi(KENH.nhacChuTrangThai),
   nhacChuMo: () => goi(KENH.nhacChuMo),

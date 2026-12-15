@@ -22,6 +22,8 @@ export interface GhiChuApp {
   loai?: 'long-tieng' | 'tu-quay';
   /** Mục nhập từ video STOCK của kho (B-roll cho video phủ) — thư viện ẩn, dùng lại theo id kho. */
   khoId?: string;
+  /** Mục PHỤ của một bản quay (rãnh camera làm video phủ) — thư viện ẩn như mục kho; giá trị = mã mục bản quay. */
+  phuCua?: string;
 }
 
 /** Đuôi video Chromium phát được — chỉ những loại này mới nhập để dựng. Thêm tệp TIẾNG (mic rời / máy ghi âm, I4):
@@ -127,7 +129,8 @@ async function docMuc(goc: string, mucId: string): Promise<MucThuVien | null> {
     daChinhSua: co.has(TEP_DU_AN) || banXuat.length > 0,
     banXuat,
     anhBia: bia ? urlMedia(mucId, bia) : null,
-    ...(typeof ghiChu?.khoId === 'string' && ghiChu.khoId ? { khoId: ghiChu.khoId } : {}),
+    // `khoId` của MucThuVien = "ẩn khỏi lưới, chỉ làm nguồn video phủ": mục kho, hoặc rãnh camera của bản quay (`quay:<mục chính>`).
+    ...(typeof ghiChu?.khoId === 'string' && ghiChu.khoId ? { khoId: ghiChu.khoId } : typeof ghiChu?.phuCua === 'string' && ghiChu.phuCua ? { khoId: `quay:${ghiChu.phuCua}` } : {}),
   };
 }
 

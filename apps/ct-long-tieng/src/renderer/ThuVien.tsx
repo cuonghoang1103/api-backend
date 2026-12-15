@@ -4,6 +4,7 @@
  * Gán bộ sưu tập: kéo thẻ video thả vào khay, hoặc chuột phải ⇒ menu, hoặc nút trong bảng thuộc tính.
  * Thả tệp video từ Finder vào trang này ⇒ NHẬP để dựng (không gửi trạm lồng tiếng).
  */
+import { NutQuay } from './quay/moQuay';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { MucThuVien, ThaoTacBoSuuTap, TrangThaiApp } from '../shared/ipc';
 import { dinhDangDungLuong, dinhDangThoiLuong } from '../shared/tenTep';
@@ -62,6 +63,8 @@ export function ThuVien({ s, baoToast, moPhat, moDung }: {
   // Mục B-roll nhập từ video stock của kho (khoId) chỉ là nguồn của video phủ ⇒ không hiện trong lưới thư viện.
   const taiLai = useCallback(() => { void window.ctlt.thuVien().then((x) => datDs(x.filter((m) => !m.khoId))); }, []);
   useEffect(() => { taiLai(); }, [taiLai, soDaTai, s.caiDat.thuMucTai]);
+  // Bản quay mới (hộp Quay) ⇒ đọc lại thư viện.
+  useEffect(() => { window.addEventListener('ctlt-thu-vien-doi', taiLai); return () => window.removeEventListener('ctlt-thu-vien-doi', taiLai); }, [taiLai]);
   useEffect(() => { void window.ctlt.nguoiDung().then(datNd); }, []);
   useEffect(() => { localStorage.setItem('tv-loc', JSON.stringify({ ...boLoc, tim: '' })); }, [boLoc]);
   useEffect(() => { localStorage.setItem('tv-kieu', kieu); }, [kieu]);
@@ -159,6 +162,7 @@ export function ThuVien({ s, baoToast, moPhat, moDung }: {
           </div>
           <span className="dem-ket-qua">{ds ? `${loc.length}/${ds.length} video` : ''}</span>
           <span style={{ flex: 1 }} />
+          <NutQuay />
           <button className="nut" disabled={dangNhap} onClick={() => void nhap(() => window.ctlt.nhapChon())} data-goi-y="Nhập video tự quay (iPhone, Pocket 3, quay màn hình…) để dựng">
             {Icon.them(14)} {dangNhap ? 'Đang nhập…' : 'Nhập video'}
           </button>

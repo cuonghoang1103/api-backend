@@ -37,6 +37,7 @@ export interface TrangThaiHangDemIpc {
   ex: { dang: boolean; buoc: string; thuMuc: string | null; sanPham: Array<{ ma: string; ten: string; tep: string[]; loi?: string }>; loi: string | null };
 }
 import type { DoBanXuat } from './soatBanXuat';
+import type { KetQuaQuay, NguonManHinh, QuyenMay, TienDoQuay, TrangThaiQuayMay } from './quay';
 
 /** Kết quả đồng bộ theo sóng âm của một cặp nguồn (main/dongBoNguon.ts). */
 export type KetQuaDongBoNguon = KetQuaKhop & { thoiLuongA: number; thoiLuongB: number; catBot: boolean; msTinh: number };
@@ -167,6 +168,21 @@ export const KENH = {
   hocAnhTep: 'ctlt:hoc-anh-tep',
   hocAnhAsr: 'ctlt:hoc-anh-asr',
   hocAnhAi: 'ctlt:hoc-anh-ai',
+  // Quay màn hình + camera + mic (I1)
+  quayTrangThai: 'ctlt:quay-trang-thai',
+  quayXinQuyen: 'ctlt:quay-xin-quyen',
+  quayMoCaiDatQuyen: 'ctlt:quay-mo-cai-dat-quyen',
+  quayNguon: 'ctlt:quay-nguon',
+  quayChonNguon: 'ctlt:quay-chon-nguon',
+  quayMo: 'ctlt:quay-mo',
+  quayGhi: 'ctlt:quay-ghi',
+  quayMoc: 'ctlt:quay-moc',
+  quayXong: 'ctlt:quay-xong',
+  quayHuy: 'ctlt:quay-huy',
+  quayKhoiPhuc: 'ctlt:quay-khoi-phuc',
+  quayPhimTat: 'ctlt:quay-phim-tat',
+  quayPhim: 'ctlt:quay-phim',
+  quayTienDo: 'ctlt:quay-tien-do',
 } as const;
 
 export interface TuyChonViec {
@@ -498,6 +514,33 @@ export interface CtltApi {
   onNhacChuDoi(cb: (s: TrangThaiNhacChu) => void): () => void;
   onNhacChuLenh(cb: (l: LenhNhacChu) => void): () => void;
   onNhacChuNghe(cb: (k: { chu: string; treMs: number; chepMs: number }) => void): () => void;
+
+  // ── Quay (I1): màn hình + camera + mic ngay trong app. Hình/tiếng do renderer bắt (getDisplayMedia / getUserMedia +
+  // MediaRecorder), main chỉ ghi tệp + ghép. Bản iPad: cài các hàm này bằng ReplayKit / AVCaptureSession.
+  /** Quyền máy (ghi màn hình / camera / mic), đĩa trống, phiên quay dở của lần trước. */
+  quayTrangThai(): Promise<TrangThaiQuayMay>;
+  /** Hỏi quyền camera / mic của hệ điều hành (hộp thoại hệ thống). */
+  quayXinQuyen(loai: 'camera' | 'mic'): Promise<QuyenMay>;
+  /** Mở trang quyền trong System Settings (Ghi màn hình phải tự bật ở đó). */
+  quayMoCaiDatQuyen(loai: 'man-hinh' | 'camera' | 'mic'): Promise<void>;
+  /** Màn hình + cửa sổ đang mở (có ảnh nhỏ). */
+  quayNguon(): Promise<{ ok: boolean; loi?: string; ds: NguonManHinh[] }>;
+  /** Chốt nguồn cho lần `getDisplayMedia` kế tiếp của renderer (hết hạn 60 s). */
+  quayChonNguon(id: string): Promise<boolean>;
+  quayMo(o: { tieuDe?: string; vung?: number[] | null; nguon?: { id: string; ten: string; loai: 'man-hinh' | 'cua-so'; khung: NguonManHinh['khung'] } | null }): Promise<{ ok: boolean; loi?: string; phien?: string }>;
+  /** Ghi nối một mẩu (~1 s) của một rãnh ra tệp. */
+  quayGhi(phien: string, ranh: 'manHinh' | 'camera' | 'mic', mau: Uint8Array): Promise<{ ok: boolean; loi?: string; daGhi?: number }>;
+  /** Mốc: bat-dau (kèm {ranh: {manHinh|camera|mic: {mime, lech ms, rong, cao}}, vung}) | tam-dung | tiep. */
+  quayMoc(phien: string, su: 'bat-dau' | 'tam-dung' | 'tiep', o?: unknown): Promise<KetQuaThaoTac>;
+  /** Dừng ⇒ ghép thành mục thư viện + dự án dựng (camera = video phủ tròn). Tiến độ qua `onQuayTienDo`. */
+  quayXong(phien: string, o: { dai: number; vung?: number[] | null; tieuDe?: string; nhacChu?: { tu: number; tieuDe: string; kichBan: string; moc: Array<{ cau: number; chu: string; giay: number }> } | null }): Promise<KetQuaQuay>;
+  quayHuy(phien: string): Promise<void>;
+  /** Ghép một phiên quay dở (app chết giữa chừng). */
+  quayKhoiPhuc(phien: string): Promise<KetQuaQuay>;
+  /** Bật / tắt phím tắt toàn máy ⌥⌘R (quay / dừng) và ⌥⌘P (tạm dừng) — chỉ bật khi hộp Quay đang mở. */
+  quayPhimTat(bat: boolean): Promise<{ ok: boolean; phim: string[] }>;
+  onQuayPhim(cb: (phim: 'quay' | 'tam-dung') => void): () => void;
+  onQuayTienDo(cb: (t: TienDoQuay) => void): () => void;
 }
 
 // ── Bộ kiểm đầu vào (main dùng) ───────────────────────────────────────────────

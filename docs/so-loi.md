@@ -2522,3 +2522,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** (1) cho `m4a|mp3|wav|aac|flac|ogg|opus` + MIME (commit I4 giaoThuc); (2) đo khoảng cách từ lệch thô tới ĐOẠN [lệch đầu, lệch cuối] của đường mịn, tăng phiên bản bộ nhớ kết quả (0b7e1e2dd). Đo lại: 0,69; thẻ tiếng bám video lệch 3–5 ms.
 - **Ảnh hưởng:** chỉ tính năng mới I4 (chưa phát hành).
 - **Bài học:** thêm loại tệp mới vào thư viện thì soát MỌI chỗ phục vụ tệp đó (nhập, đọc metadata, giao thức media, xuất) — test đơn vị của lõi không chạm giao thức; kiểm bằng phát thật trên app, đọc `media.error`. Ngưỡng "hai phép đo phải gần nhau" phải tính đúng mô hình (có trôi thì so với đoạn, không so với điểm).
+
+### 15/12/2026 — CT Lồng Tiếng: phụ đề song ngữ xuất ra bị thư viện đọc lại làm phụ đề nguồn (câu "EN VI" dính nhau trong thẻ Anki)
+- **Triệu chứng:** xuất `.srt` song ngữ rồi xuất danh sách từ Anki ⇒ cột "Câu ví dụ" chứa cả câu Anh lẫn câu Việt, cột "Câu ví dụ (Việt)" rỗng; từ vựng còn bị tô đậm trong câu tiếng Việt.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/thuVien.ts:20` (`banDoTep`) coi MỌI `.srt` ở gốc mục (trừ `.vi.srt`) là `srt-goc`; bản nháp I5 `src/main/hocTiengAnh.ts › ghiTepHocAnh` ghi `<tên> [song ngữ].srt` ngay gốc mục ⇒ `docPhuDe(id,'goc')` đọc nó thay `.en.srt`, mỗi câu thành "EN\nVI".
+- **Cách sửa:** mọi tệp xuất của bảng Học tiếng Anh vào thư mục con `Học tiếng Anh/` (ghi `.part` rồi đổi tên); thẻ Anki chỉ tô đậm phần chữ, không tô dấu câu (commit I5 bảng Học tiếng Anh). Kiểm lại: TSV đủ 6 cột, `.en.srt` vẫn là nguồn.
+- **Ảnh hưởng:** chỉ tính năng mới I5 (chưa commit, chưa phát hành).
+- **Bài học:** trước khi ghi tệp "phụ" cạnh video, soát luật nhận vai tệp của thư viện (`banDoTep`) — một đuôi quen (`.srt`) ở gốc mục là đầu vào của công cụ khác. Test đơn vị không bắt được; phải chạy chuỗi xuất ⇒ đọc lại trên app thật.

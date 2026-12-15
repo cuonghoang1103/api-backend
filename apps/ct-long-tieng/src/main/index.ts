@@ -33,6 +33,7 @@ import { nhipCuaTep } from './nhip';
 import { dongBoHaiTep } from './dongBoNguon';
 import { khoangLangCua, taoPhuDe, tuDemCua } from './phuDeTuDong';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
+import { aiHocAnh, asrChamPhatAm, docHocAnh, ghiHocAnh, ghiTepHocAnh } from './hocTiengAnh';
 import { caiGoi, ngheDoiCongCu, tachNhac, trangThaiCongCu } from './congCuAi';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
@@ -584,6 +585,18 @@ function dangKyIpc(): void {
   // ── Một câu → video (G1): bản đề xuất dựng + nhập thư mục cảnh quay ──
   xuLy(KENH.deXuatDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docDeXuat(hang.thuMucKetQua, m) : null; });
   xuLy(KENH.deXuatGhi, async (id: unknown, d: unknown) => { const m = kiemMucId(id); return m ? ghiDeXuat(hang.thuMucKetQua, m, d) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  // I5 — học tiếng Anh: dữ liệu học, tệp xuất, Whisper chấm phát âm, AI dịch / tra từ.
+  xuLy(KENH.hocAnhDoc, async (id: unknown) => { const m = kiemMucId(id); return m ? docHocAnh(hang.thuMucKetQua, m) : null; });
+  xuLy(KENH.hocAnhGhi, async (id: unknown, d: unknown) => { const m = kiemMucId(id); return m ? ghiHocAnh(hang.thuMucKetQua, m, d) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  xuLy(KENH.hocAnhTep, async (id: unknown, ten: unknown, nd: unknown) => { const m = kiemMucId(id); return m ? ghiTepHocAnh(hang.thuMucKetQua, m, ten, nd) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
+  xuLy(KENH.hocAnhAsr, async (id: unknown, tu: unknown, den: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const p = await tepVideoCua(hang.thuMucKetQua, m, 'vi') ?? await tepVideoCua(hang.thuMucKetQua, m, 'viGoc');
+    if (!p) return { ok: false, loi: 'Không tìm thấy tệp video.' };
+    return asrChamPhatAm(p, m, typeof tu === 'number' ? tu : undefined, typeof den === 'number' ? den : undefined);
+  });
+  xuLy(KENH.hocAnhAi, (viec: unknown, d: unknown, model: unknown) => aiHocAnh(viec, d, model));
   xuLy(KENH.nhapDuong, async (duong: unknown) => {
     const r = await tepCanhQuay(duong);
     if (!r.ok) return { ok: false, them: [], loi: r.loi };

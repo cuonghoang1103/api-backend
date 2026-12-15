@@ -25,6 +25,10 @@ describe('chuẩn hoá từ', () => {
 });
 
 describe('căn hàng', () => {
+  it('từ ghép Whisper tách đôi, một nửa không chắc ⇒ không báo "nghi"', () => {
+    const k = chamPhatAm('Write a Dockerfile.', [{ a: 0, b: 0.3, w: 'Write', p: 0.99 }, { a: 0.3, b: 0.4, w: 'a', p: 0.99 }, { a: 0.4, b: 0.7, w: 'Docker', p: 0.45 }, { a: 0.7, b: 1, w: 'file.', p: 0.95 }]);
+    expect(k.tu.map((x) => x.loai)).toEqual(['dung', 'dung', 'dung']);
+  });
   it('ghép 2↔1 và thay từ gần giống', () => {
     const b = canHang(['write', 'a', 'dockerfile'], ['write', 'a', 'docker', 'file']);
     expect(b.map((x) => x.k)).toEqual(['khop', 'khop', 'khop']);

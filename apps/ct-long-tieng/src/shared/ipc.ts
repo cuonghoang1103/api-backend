@@ -12,6 +12,8 @@ import { chuanHoaNhacNen } from './caiDat';
 import type { DuAn } from './duAn';
 import type { KetQuaKhop } from './dongBo';
 import type { DeXuatDung } from './deXuat';
+import type { HocTiengAnh } from './songNgu';
+import type { TuAsr } from './chamPhatAm';
 import type { HienThi, LoaiChip } from './trangThai';
 import type { NguoiDungThuVien } from './thuVienLoc';
 
@@ -142,6 +144,11 @@ export const KENH = {
   deXuatDoc: 'ctlt:de-xuat-doc',
   deXuatGhi: 'ctlt:de-xuat-ghi',
   nhapDuong: 'ctlt:nhap-duong',
+  hocAnhDoc: 'ctlt:hoc-anh-doc',
+  hocAnhGhi: 'ctlt:hoc-anh-ghi',
+  hocAnhTep: 'ctlt:hoc-anh-tep',
+  hocAnhAsr: 'ctlt:hoc-anh-asr',
+  hocAnhAi: 'ctlt:hoc-anh-ai',
 } as const;
 
 export interface TuyChonViec {
@@ -442,6 +449,15 @@ export interface CtltApi {
   deXuatGhi(mucId: string, deXuat: DeXuatDung | null): Promise<KetQuaThaoTac>;
   /** Nhập một thư mục cảnh quay (các video ngay trong thư mục) hoặc một tệp video vào thư viện theo đường dẫn. */
   nhapDuong(duong: string): Promise<{ ok: boolean; loi?: string; them: string[] }>;
+  /** I5 học tiếng Anh: dữ liệu học `hoc-tieng-anh.json` của mục (null = chưa có). */
+  hocAnhDoc(mucId: string): Promise<HocTiengAnh | null>;
+  hocAnhGhi(mucId: string, d: HocTiengAnh): Promise<KetQuaThaoTac>;
+  /** Ghi tệp xuất (.srt .vtt .csv .tsv .txt) vào thư mục mục. */
+  hocAnhTep(mucId: string, ten: string, noiDung: string): Promise<{ ok: boolean; loi?: string; duong?: string; ten?: string }>;
+  /** Whisper chép bản thu để chấm phát âm (không prompt, temperature 0; giây nguồn; nhớ đệm). */
+  hocAnhAsr(mucId: string, tu?: number, den?: number): Promise<{ ok: boolean; loi?: string; tu?: TuAsr[]; daNho?: boolean }>;
+  /** AI bằng Claude Code trên máy: dịch câu / tra từ / gợi ý từ đáng học. */
+  hocAnhAi(viec: 'dich' | 'tra-tu' | 'goi-y', duLieu: unknown, model?: string): Promise<{ ok: boolean; loi?: string; ketQua?: unknown; chuaCo?: boolean }>;
   onTuLieuDoi(cb: () => void): () => void;
 }
 

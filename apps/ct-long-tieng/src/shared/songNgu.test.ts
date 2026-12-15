@@ -48,13 +48,13 @@ describe('lớp song ngữ', () => {
     const r = lenhSongNgu({ cau: CAU, tu, tuVung: TV, kieu: KIEU_SONG_NGU_MAC_DINH, tiLe: 16 / 9 });
     expect(r.soCau).toBe(2);
     expect(r.lop.map((x) => x.ten)).toEqual(['Song ngữ EN 1', 'Song ngữ VI 1', 'Song ngữ EN 2', 'Song ngữ VI 2', 'Từ mới 1', 'Từ mới 2']);
-    const en1 = r.lop[0].lenh as { kieu: { co: number; y: number; chuDong: { mauTu: string[] } } };
-    const vi1 = r.lop[1].lenh as { kieu: { co: number; y: number } };
+    const en1 = r.lop[0].lenh as unknown as { kieu: { co: number; y: number; chuDong: { mauTu: string[] } } };
+    const vi1 = r.lop[1].lenh as unknown as { kieu: { co: number; y: number } };
     expect(en1.kieu.co).toBe(50);
     expect(vi1.kieu.co).toBe(38);
     expect(en1.kieu.y).toBeLessThan(vi1.kieu.y);
     expect(en1.kieu.chuDong.mauTu).toEqual(['#ffffff', '#ffe14d', '#ffffff', '#ffffff']);
-    const the = r.lop.filter((x) => x.ten.startsWith('Từ mới')).map((x) => x.lenh as { noiDung: string; batDau: number });
+    const the = r.lop.filter((x) => x.ten.startsWith('Từ mới')).map((x) => x.lenh as unknown as { noiDung: string; batDau: number });
     expect(the.map((x) => x.batDau)).toEqual([1.4, 3.7]);
     expect(the[1].noiDung).toBe('deploy  /dɪˈplɔɪ/\ntriển khai');
     // Áp được thật vào dự án.
@@ -69,7 +69,7 @@ describe('lớp song ngữ', () => {
   });
   it('khung dọc: dòng Việt chừa vùng nút TikTok, câu dài ngắt dòng', () => {
     const r = lenhSongNgu({ cau: [{ a: 0, b: 2, en: 'This is a rather long English sentence that must wrap onto two lines', vi: '' }], tu: [], tuVung: [], kieu: { ...KIEU_SONG_NGU_MAC_DINH, the: 'tat' }, tiLe: 9 / 16 });
-    const l = r.lop[0].lenh as { noiDung: string; kieu: { y: number } };
+    const l = r.lop[0].lenh as unknown as { noiDung: string; kieu: { y: number } };
     expect(l.noiDung.split('\n').length).toBe(2);
     expect(l.kieu.y).toBeLessThan(0.8);
     expect(ngatDong('a b c d e f', 3, 2)).toBe('a b\nc d e f');
@@ -88,5 +88,6 @@ describe('xuất tệp', () => {
     const a = xuatTuVung(TV, CAU, 'anki');
     expect(a.split('\n')[0]).toBe('#separator:tab');
     expect(a).toContain('package\t\tđóng gói\tDocker <b>packages</b> your application.\t');
+    expect(xuatTuVung([{ tu: 'container', nghia: 'x' }], [{ a: 1, b: 2, en: 'Run a container.', vi: 'Chạy.' }], 'anki')).toContain('Run a <b>container</b>.\tChạy.');
   });
 });

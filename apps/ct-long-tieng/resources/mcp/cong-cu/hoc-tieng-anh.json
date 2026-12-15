@@ -1,0 +1,207 @@
+[
+ {
+  "name": "phu_de_song_ngu",
+  "hetGioMs": 600000,
+  "description": "PHỤ ĐỀ SONG NGỮ EN/VI cho video nói tiếng Anh (cần phụ đề tiếng Anh: tao_phu_de {ngonNgu:\"en\"}). hanhDong: \"doc\" ⇒ các câu {i, a, b (giây nguồn), en, vi} + tuVung + kieu; \"ghi\" + vi: [\"câu 0\", …] hoặc [{i, vi}] ⇒ lưu bản dịch TIẾNG VIỆT do BẠN dịch (tự nhiên, ngắn, dễ hiểu cho người mới học; giữ đúng số câu); \"dich\" ⇒ app tự nhờ Claude Code trên máy dịch các câu còn thiếu (tatCa: true = dịch lại hết); \"dung\" ⇒ dựng lớp chữ \"Song ngữ EN n\" (câu Anh, từ vựng tô màu) + \"Song ngữ VI n\" (bản dịch ngay dưới) + thẻ \"Từ mới n\" bật lên lúc từ được nói — xem trước = bản xuất, một bước ⌘Z, tắt phụ đề đốt thường; \"xoa\" ⇒ gỡ các lớp đó; \"xuat\" + dinhDang srt|vtt + ngon ca-hai|en|vi ⇒ ghi tệp phụ đề (mốc theo bản dựng) cạnh video. kieu (kèm bất kỳ hành động nào) đổi font/cỡ/màu riêng từng dòng. ghi/kieu khi đã có lớp song ngữ ⇒ tự dựng lại.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "hanhDong": {
+     "type": "string",
+     "enum": [
+      "doc",
+      "ghi",
+      "dich",
+      "dung",
+      "xoa",
+      "xuat"
+     ]
+    },
+    "vi": {
+     "type": "array",
+     "items": {},
+     "description": "Bản dịch: mảng chuỗi theo thứ tự câu, hoặc [{i, vi}]."
+    },
+    "kieu": {
+     "type": "object",
+     "description": "Kiểu từng dòng (lưu vào dự án): fontEn, coEn (16..140, px khi cạnh ngắn = 1080), mauEn #rrggbb, fontVi, coVi (14..120), mauVi, mauTuMoi (màu tô từ vựng + thẻ từ), kieu nen|vien|bong, viTri duoi|tren, the lan-dau|moi-lan|tat (thẻ từ mới), hienVi (false = chỉ dòng Anh).",
+     "properties": {
+      "fontEn": {
+       "type": "string"
+      },
+      "coEn": {
+       "type": "number"
+      },
+      "mauEn": {
+       "type": "string"
+      },
+      "fontVi": {
+       "type": "string"
+      },
+      "coVi": {
+       "type": "number"
+      },
+      "mauVi": {
+       "type": "string"
+      },
+      "mauTuMoi": {
+       "type": "string"
+      },
+      "kieu": {
+       "type": "string",
+       "enum": [
+        "nen",
+        "vien",
+        "bong"
+       ]
+      },
+      "viTri": {
+       "type": "string",
+       "enum": [
+        "duoi",
+        "tren"
+       ]
+      },
+      "the": {
+       "type": "string",
+       "enum": [
+        "lan-dau",
+        "moi-lan",
+        "tat"
+       ]
+      },
+      "hienVi": {
+       "type": "boolean"
+      }
+     }
+    },
+    "dinhDang": {
+     "type": "string",
+     "enum": [
+      "srt",
+      "vtt"
+     ]
+    },
+    "ngon": {
+     "type": "string",
+     "enum": [
+      "ca-hai",
+      "en",
+      "vi"
+     ]
+    },
+    "tatCa": {
+     "type": "boolean"
+    },
+    "ngCanh": {
+     "type": "string",
+     "description": "Chủ đề video (giúp dịch thuật ngữ)."
+    },
+    "dung": {
+     "type": "boolean",
+     "description": "false = chỉ lưu, không dựng lại lớp."
+    },
+    "nguon": {
+     "type": "string",
+     "description": "Mã mục thư viện (bỏ = video chính)."
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "danh_dau_tu",
+  "hetGioMs": 300000,
+  "description": "ĐÁNH DẤU TỪ VỰNG MỚI của dự án: {tu, nghia, ipa?} (tu = từ / cụm như trong lời; nghia = nghĩa tiếng Việt ngắn đúng ngữ cảnh; ipa = phiên âm IPA kiểu Mỹ, không dấu /) hoặc ds: [{tu, nghia, ipa}] nhiều từ một lần; {tu, xoa: true} để bỏ; {goiY: 8} = nhờ AI chọn 8 từ đáng học trong lời. Bỏ trống nghia ⇒ app tự tra. Từ khớp cả dạng biến đổi (deploy ~ deployed/deploying). Khi đã có lớp song ngữ thì tự dựng lại: từ được tô màu trong câu tiếng Anh + thẻ 'từ /IPA/ — nghĩa' bật lên đúng lúc từ được nói.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "tu": {
+     "type": "string"
+    },
+    "nghia": {
+     "type": "string"
+    },
+    "ipa": {
+     "type": "string"
+    },
+    "xoa": {
+     "type": "boolean"
+    },
+    "ds": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "tu": {
+        "type": "string"
+       },
+       "nghia": {
+        "type": "string"
+       },
+       "ipa": {
+        "type": "string"
+       },
+       "xoa": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "tu"
+      ]
+     }
+    },
+    "goiY": {
+     "type": "number"
+    },
+    "dung": {
+     "type": "boolean"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "xuat_tu_vung",
+  "description": "XUẤT DANH SÁCH TỪ VỰNG của dự án ra tệp cạnh video: dinhDang \"csv\" (Excel/Sheets) hoặc \"anki\" (TSV có chỉ thị cột, Anki › Import nhận ngay). Mỗi dòng: từ, IPA, nghĩa, câu ví dụ trong video (+ bản dịch), mốc thời gian (theo bản dựng).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "dinhDang": {
+     "type": "string",
+     "enum": [
+      "csv",
+      "anki"
+     ]
+    }
+   },
+   "required": [
+    "dinhDang"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "cham_phat_am",
+  "hetGioMs": 1200000,
+  "description": "CHẤM PHÁT ÂM bản tự quay đọc kịch bản tiếng Anh: Whisper trên máy chép lời bản thu (không prompt, temperature 0 — không 'sửa hộ' theo kịch bản), căn hàng theo từ với kichBan (bỏ qua chữ hoa / dấu câu / số viết bằng chữ) ⇒ điểm % cả bài + từng câu, danh sách từ đọc sai (nghe thành từ khác), bỏ sót, 'nghi' (Whisper không chắc), ngập ngừng (um/uh), lặp, thừa — kèm mốc giây để nghe lại. Bỏ kichBan = dùng kịch bản lần chấm trước / máy nhắc chữ. tu/den (giây nguồn) = chỉ chấm một khúc. GIỚI HẠN phải nói với người dùng: Whisper là máy chép lời, đọc lệch âm mà vẫn ra đúng từ (trọng âm, âm cuối nhẹ) thường không bị bắt. Kết quả hiện tô màu ở bảng Phụ đề › Học tiếng Anh.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "kichBan": {
+     "type": "string"
+    },
+    "tu": {
+     "type": "number"
+    },
+    "den": {
+     "type": "number"
+    },
+    "nguon": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
+ }
+]

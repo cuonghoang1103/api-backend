@@ -2,6 +2,7 @@
  * Cột công cụ bên trái trình dựng: ray biểu tượng + nội dung từng công cụ. Mọi nút chỉ phát LỆNH (`thucHien`).
  */
 import { PhuDeNangCao } from './PhuDeNangCao';
+import { HocTiengAnh } from './HocTiengAnh';
 import { goiCongCu } from './troLyCongCu';
 import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -286,6 +287,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
       <>
         <PhuDeTuDong mucId={mucId} coPhuDeVi={coPhuDeVi} baoToast={baoToast} />
         <PhuDeNangCao duAn={duAn} mucId={mucId} baoToast={baoToast} />
+        <HocTiengAnh duAn={duAn} mucId={mucId} baoToast={baoToast} />
         <h3>Phụ đề đốt vào hình</h3>
         {!coPhuDe ? (
           <div className="khoi"><span className="goi-y">Video này chưa có tệp phụ đề (.srt) — tạo tự động ở trên.</span></div>

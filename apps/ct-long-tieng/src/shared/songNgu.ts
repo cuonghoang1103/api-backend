@@ -352,7 +352,11 @@ const html = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
 function toDam(cauEn: string, t: TuVung): string {
   const tu = cauEn.split(/\s+/).filter(Boolean);
   const khop = khopTuVung(tu, [t]);
-  return tu.map((w, i) => (khop[i] === 0 ? `<b>${html(w)}</b>` : html(w))).join(' ');
+  return tu.map((w, i) => {
+    if (khop[i] !== 0) return html(w);
+    const m = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u.exec(w);
+    return m ? `${html(m[1])}<b>${html(m[2])}</b>${html(m[3])}` : `<b>${html(w)}</b>`;
+  }).join(' ');
 }
 
 /**

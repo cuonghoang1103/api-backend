@@ -261,7 +261,7 @@ export function chamPhatAm(kichBan: string, asr: TuAsr[], nguongNghi = NGUONG_NG
   const buoc = canHang(tokS.map((x) => x.chuan), tokH.map((x) => x.chuan));
 
   // Gom kết quả từng token về từ hiển thị.
-  const trangThai = tu.map(() => ({ khop: 0, thay: 0, thieu: 0, nghe: [] as number[] }));
+  const trangThai = tu.map(() => ({ khop: 0, thay: 0, thieu: 0, gop: false, nghe: [] as number[] }));
   const chen: ChenCham[] = [];
   let tuTruoc = -1;
   for (const b of buoc) {
@@ -281,7 +281,7 @@ export function chamPhatAm(kichBan: string, asr: TuAsr[], nguongNghi = NGUONG_NG
     const cacTu = [...new Set(b.s.map((i) => tokS[i].tu))];
     for (const k of cacTu) {
       const st = trangThai[k];
-      if (b.k === 'khop') st.khop += 1;
+      if (b.k === 'khop') { st.khop += 1; if (b.h.length > 1) st.gop = true; }
       else if (b.k === 'thay') st.thay += 1;
       else st.thieu += 1;
       if (b.k !== 'thieu') for (const j of b.h) if (!st.nghe.includes(tokH[j].asr)) st.nghe.push(tokH[j].asr);
@@ -295,7 +295,8 @@ export function chamPhatAm(kichBan: string, asr: TuAsr[], nguongNghi = NGUONG_NG
       t.a = Math.min(...nghe.map((x) => x.a));
       t.b = Math.max(...nghe.map((x) => x.b));
       const ps = nghe.map((x) => x.p).filter((p): p is number => typeof p === 'number');
-      if (ps.length) t.p = Math.round(Math.min(...ps) * 1000) / 1000;
+      // Từ ghép Whisper tách đôi ("Docker" + "file"): xác suất thấp phản ánh chỗ NGẮT TỪ, không phải phát âm ⇒ lấy trung bình.
+      if (ps.length) t.p = Math.round((st.gop ? ps.reduce((x, y) => x + y, 0) / ps.length : Math.min(...ps)) * 1000) / 1000;
     }
     if (st.thay) { t.loai = 'sai'; t.nghe = nghe.map((x) => gon(x.w)).join(' '); }
     else if (st.thieu && !st.khop) t.loai = 'thieu';

@@ -14,21 +14,6 @@
  * getImageData vs bản xuất giải mã 709 tv); ảnh chụp màn hình chỉ để tham khảo.
  * Ngoại lệ đã biết: lớp WebGL (màu toàn bài nướng — shared/nuongMau.ts, look K1, lớp màu J6) vẽ ra canvas ⇒ không được
  * nâng sáng như thẻ <video>: trên màn hình tối hơn bản xuất phát lại ~3–5/255 (ΔE00 1,8–2,5), giá trị điểm ảnh vẫn khớp.
- *
- * Thử cho canvas hiện "như video" (15/12/2026, app đóng gói, thẻ 108 ô, ΔE00 MÀN HÌNH so với thẻ <video> của nguồn):
- *   canvas WebGL srgb (đường đang dùng) 1,92 · drawingBufferColorSpace display-p3 2,04 · + unpackColorSpace display-p3 1,93 ·
- *   rec2100-hlg / rec2100-pq / srgb-linear: Chromium từ chối · VideoFrame(canvas) → MediaStreamTrackGenerator → <video> 1,90 ·
- *   VideoFrame từ RGBX gắn thẻ 709 1,92 · VideoFrame I420 709 tv (giống hệt khung giải mã) 1,90 ·
- *   canvas → VideoEncoder H.264 phần cứng → VideoDecoder phần cứng → generator → <video>: 0 theo ô, 0,28 từng điểm ảnh.
- * ⇒ macOS CHỈ nâng sáng khung do BỘ GIẢI MÃ PHẦN CỨNG sinh ra, không phải mọi thứ đi qua thẻ <video>.
- * Chọn KHÔNG dùng đường mã hoá→giải mã khi phát (điều phối, phương án B): chênh ~1,9 gần như không thấy, còn đường kia trễ
- * ~1 khung (trung vị 12,4 ms, p95 15,2 ms ở 1080p30), renderer +6 % CPU, và vệt nén làm người dùng đánh giá sai chi tiết /
- * độ nét đúng lúc đang chỉnh màu. Làm lại: VideoEncoder {codec 'avc1.640028', 1920×1080, bitrate 20e6, framerate 30,
- * hardwareAcceleration 'prefer-hardware', latencyMode 'realtime', avc.format 'annexb'}, khung khoá mỗi 60 khung;
- * VideoDecoder.configure({...metadata.decoderConfig, hardwareAcceleration 'prefer-hardware'}) ⇒ wr.write(khung) của
- * MediaStreamTrackGenerator({kind 'video'}) ⇒ video.srcObject; canvas để opacity 0 (vẫn đọc điểm ảnh được). Script thử ở
- * /tmp/mau/t3/thu3*.js (tạm, sẽ bị xoá). Biến thể chỉ áp lúc DỪNG (HEVC gần lossless, công tắc mặc định tắt) nằm trong
- * danh sách polish ưu tiên thấp.
  */
 
 /** Thẻ BT.709 dải giới hạn gắn lên khung — swscale 6.0 đổi YUV⇄RGB theo thẻ của khung cho CẢ hai chiều. */

@@ -34,6 +34,8 @@ import { datFfmpeg, doTep, layFfmpeg } from './doVideo';
 import { taoPhuDe } from './phuDeTuDong';
 import { docPhuDe, duongDanMuc, nhapVideo, TEP_GHI_CHU, tepVideoCua, type GhiChuApp } from './thuVien';
 import { chayTuDung, trangThaiTuDung } from './tuDung';
+import { choMucRanh, giuMucNen, loiMucDangMo } from './khoaMuc';
+import { layTrinhDungMo } from './mcpNgoai';
 
 type KetQuaCong = { ketQua?: unknown; loi?: string };
 export interface MoiTruongHangDem {
@@ -234,7 +236,11 @@ export async function dungMuc(mucId: string, o: { mau: MaMauDuAn; preset: MaPres
   if (!mt) throw new Error('Hàng đợi chưa khởi tạo.');
   const m = mt;
   const kq: KetQuaDungMuc = { tep: [], daiTruoc: 0, daiSau: 0, buoc: [], loi: [] };
-  const w = await moCuaSoAn(mucId);
+  // Khoá mục (CHEO): cửa sổ chính đang mở mục ⇒ đợi đóng (hết hạn thì bỏ qua); chạy thì GIỮ mục ⇒ cửa sổ chính chỉ đọc.
+  if (!(await choMucRanh(mucId, layTrinhDungMo))) throw new Error(loiMucDangMo());
+  const tha = giuMucNen(mucId, 'dựng nháp');
+  let w: BrowserWindow;
+  try { w = await moCuaSoAn(mucId); } catch (e) { tha(); throw e; }
   const goi = (ten: string, ts: unknown, hetGio = 600_000) => m.goiCongCu(w.webContents, ten, ts, hetGio);
   try {
     const tong = async () => { const r = await goi('doc_du_an', {}); return Number((r.ketQua as { tongDai?: number } | undefined)?.tongDai) || 0; };
@@ -277,6 +283,7 @@ export async function dungMuc(mucId: string, o: { mau: MaMauDuAn; preset: MaPres
   } finally {
     await ngu(1500); // tự lưu dự án (0,7 s sau thay đổi cuối)
     w.destroy();
+    tha();
   }
   return kq;
 }

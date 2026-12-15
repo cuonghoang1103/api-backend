@@ -320,6 +320,8 @@ export interface MoDuAn {
   rong: number | null;
   cao: number | null;
   thoiLuong: number | null;
+  /** Việc nền (hàng đợi đêm / EX) đang giữ mục ⇒ cửa sổ chính mở CHỈ ĐỌC, kèm câu báo người dùng (CHEO). */
+  chiDoc?: string | null;
 }
 
 export interface CauHinhXuat {

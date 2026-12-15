@@ -117,6 +117,10 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const tenMuc = useRef(mucId);
   const phien = useRef<PhienDung>(taoPhien(mucId));
   const daBaoHuy = useRef(false);
+  // Việc nền (hàng đợi đêm) đang giữ mục ⇒ mở CHỈ ĐỌC: không áp lệnh, không tự lưu (main cũng từ chối lưu).
+  const chiDoc = useRef<string | null>(null);
+  const [chiDocChu, datChiDocChu] = useState<string | null>(null);
+  const daBaoChiDoc = useRef(false);
   useEffect(() => {
     const p = taoPhien(mucId, () => tenMuc.current);
     phien.current = p;
@@ -135,6 +139,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       datMucs(new Map(ds.map((d) => [d.id, d])));
       datMo(moDa);
       if (moDa.canhBao) baoToast(moDa.canhBao);
+      if (moDa.chiDoc) { chiDoc.current = moDa.chiDoc; datChiDocChu(moDa.chiDoc); baoToast(moDa.chiDoc); }
       const { chuanHoaDuAn } = await import('../../shared/duAn');
       const tl = moDa.thoiLuong ?? x?.thoiLuong ?? 0;
       let dau = moDa.duAn ? chuanHoaDuAn(moDa.duAn, tl) : duAnMoi(tl);
@@ -149,7 +154,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
           for (const lenh of MAU_DU_AN[cho.mau]?.lenh ?? []) dau = apDung(dau, lenh, moDa.thoiLuong ?? Infinity).duAn;
           // Phần cần máy (nhạc kho, cắt lặng/từ đệm, phụ đề động, nhịp, chuyển cảnh) chạy sau khi trình dựng sẵn sàng.
           const mm = MAU_DU_AN[cho.mau];
-          if (mm && (mm.nhac || mm.viec?.length || mm.chuyen)) mauConViec.current = cho.mau;
+          if (mm && (mm.nhac || mm.viec?.length || mm.chuyen) && !moDa.chiDoc) mauConViec.current = cho.mau;
         }
       }
       if (!moDa.duAn) dau = await brandChoDuAnMoi(mucId, dau, tl, x?.tieuDe); // brand kit tự áp cho dự án mới (công tắc trong brand)
@@ -238,6 +243,10 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       if (!daBaoHuy.current) { daBaoHuy.current = true; baoToast(phien.current.loi()); }
       return { duAn: cu?.hienTai ?? (null as unknown as DuAn), loi: phien.current.loi() };
     }
+    if (chiDoc.current) {
+      if (!daBaoChiDoc.current) { daBaoChiDoc.current = true; baoToast(chiDoc.current); }
+      return { duAn: cu?.hienTai ?? (null as unknown as DuAn), loi: chiDoc.current };
+    }
     if (!cu) return { duAn: null as unknown as DuAn, loi: 'Dự án chưa nạp xong.' };
     const r = thucHienLenh(cu, lenh, thoiLuong || Infinity, khoaGop, performance.now());
     if (r.kq.loi) baoToast(r.kq.loi);
@@ -260,7 +269,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       if (!r.ok && r.loi) baoToast(r.loi);
     });
   }));
-  useEffect(() => { if (duAn && tuLuu.doi(duAn)) datLuu('dang-luu'); }, [duAn, tuLuu]);
+  useEffect(() => { if (duAn && !chiDoc.current && tuLuu.doi(duAn)) datLuu('dang-luu'); }, [duAn, tuLuu]);
   useEffect(() => {
     const xa = () => { tuLuu.xaNgay(); };
     window.addEventListener('beforeunload', xa);
@@ -601,7 +610,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       <div className="td-tren">
         <button className="nut trong nho" onClick={dong} data-goi-y="Chọn video khác">{Icon.quayLai(14)} Video</button>
         <span className="ten" data-goi-y={m.tieuDe}>{m.tieuDe}</span>
-        <span className="trang-thai-luu">{luu === 'dang-luu' ? 'Đang lưu…' : luu === 'loi' ? 'Chưa lưu được' : luu === 'da-luu' ? 'Đã lưu dự án' : ''}</span>
+        <span className="trang-thai-luu" data-goi-y={chiDocChu ?? undefined}>{chiDocChu ? 'Chỉ đọc — hàng đợi đêm đang xử lý mục này' : luu === 'dang-luu' ? 'Đang lưu…' : luu === 'loi' ? 'Chưa lưu được' : luu === 'da-luu' ? 'Đã lưu dự án' : ''}</span>
         <span className="gian" />
         <button className="nut trong nho vuong" data-goi-y="Hoàn tác (⌘Z)" aria-label="Hoàn tác" disabled={!ls.truoc.length} onClick={hoanTacF}>{Icon.hoanTac(15)}</button>
         <button className="nut trong nho vuong" data-goi-y="Làm lại (⇧⌘Z)" aria-label="Làm lại" disabled={!ls.sau.length} onClick={lamLaiF}>{Icon.lamLai(15)}</button>

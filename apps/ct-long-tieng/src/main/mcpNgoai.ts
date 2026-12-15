@@ -56,6 +56,9 @@ let pt: PhuThuocMcpNgoai | null = null;
 let trinhDungMo: string | null = null;
 let doiMo: Array<(id: string | null) => void> = [];
 
+/** Mục cửa sổ chính đang mở trong trình dựng (khoá mục của hàng đợi đêm đọc). */
+export const layTrinhDungMo = (): string | null => trinhDungMo;
+
 export function datTrinhDungMo(mucId: string | null): void {
   trinhDungMo = mucId;
   const ds = doiMo;

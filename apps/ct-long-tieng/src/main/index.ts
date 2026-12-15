@@ -53,6 +53,7 @@ import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
 import { datApiCuongMini, hoiCuongMini, huyCuongMini, trangThaiCuongMini } from './troLyCuongMini';
 import { datMcpNgoai, datTrinhDungMo, donMcpNgoai, khoiTaoMcpNgoai, trangThaiMcpNgoai, xuLyCongCuApp } from './mcpNgoai';
+import { kiemGhiDuAn, loiMucNen, viecNenCua } from './khoaMuc';
 import { chonLogoBrand, datCheDoThuBrand, docBrand, ghiBrand, logoBrandVaoMuc, thuMucBrand } from './brand';
 import { batFfmpegNen, chayExHangNgay, chayLuot, chayNgayHangDem, datHangDem, khoiTaoHangDem, trangThaiHangDem } from './hangDem';
 import { khoiTaoNhacChu } from './nhacChu';
@@ -398,16 +399,25 @@ function dangKyIpc(): void {
   });
 
   // ── Trình dựng ──
-  xuLy(KENH.docDuAn, async (id: unknown) => {
+  // Cửa sổ chính mở / lưu mục mà việc nền (hàng đợi đêm, EX) đang giữ ⇒ chỉ đọc + từ chối lưu (khoaMuc.ts, CHEO).
+  ipcMain.handle(KENH.docDuAn, async (e, id: unknown) => {
+    if (!tuApp(e)) throw new Error('IPC bị từ chối');
     const m = kiemMucId(id);
     if (!m) return { duAn: null, canhBao: 'Mã mục không hợp lệ.', rong: null, cao: null, thoiLuong: null };
-    return dung.docDuAn(hang.thuMucKetQua, m);
+    const r = await dung.docDuAn(hang.thuMucKetQua, m);
+    const nen = e.sender === cuaSo?.webContents ? viecNenCua(m) : null;
+    return nen ? { ...r, chiDoc: loiMucNen(nen) } : r;
   });
-  xuLy(KENH.luuDuAn, (id: unknown, d: unknown) => boc(async () => {
-    const m = kiemMucId(id);
-    if (!m) throw new Error('Mã mục không hợp lệ.');
-    await dung.luuDuAn(hang.thuMucKetQua, m, d);
-  }));
+  ipcMain.handle(KENH.luuDuAn, async (e, id: unknown, d: unknown) => {
+    if (!tuApp(e)) throw new Error('IPC bị từ chối');
+    return boc(async () => {
+      const m = kiemMucId(id);
+      if (!m) throw new Error('Mã mục không hợp lệ.');
+      const chan = kiemGhiDuAn(m, e.sender === cuaSo?.webContents);
+      if (chan) throw new Error(chan);
+      await dung.luuDuAn(hang.thuMucKetQua, m, d);
+    });
+  });
   xuLy(KENH.chonAnhLop, async (id: unknown) => {
     const m = kiemMucId(id);
     if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };

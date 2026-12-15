@@ -157,13 +157,16 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const cauGoc = useMemo(() => cauTheoChuoi(chuoi, (n) => cauCua[n]?.goc), [chuoi, cauCua]);
 
   // Tư liệu (proxy / sóng âm / dải ảnh) của từng nguồn; main báo khi tạo xong ⇒ hỏi lại.
+  // Gồm cả nguồn của VIDEO PHỦ (B-roll 4K/HEVC cũng cần proxy để xem trước mượt — trước chỉ nguồn của rãnh chính).
+  const dsNguonTuLieu = useMemo(() => [...new Set([...dsNguon, ...(duAn?.videoPhu ?? []).map((v) => v.nguon)])], [dsNguon, duAn?.videoPhu]);
+  const khoaTuLieu = dsNguonTuLieu.join('\u0000');
   const napTuLieu = useCallback(() => {
-    for (const n of dsNguon) {
+    for (const n of dsNguonTuLieu) {
       const { muc, ban } = banCua(n);
       void window.ctlt.tuLieu(muc, ban).then((tl) => datTuLieu((x) => ({ ...x, [`${muc}|${ban}`]: tl })));
     }
-  }, [dsNguon, banCua]);
-  useEffect(() => { napTuLieu(); }, [khoaNguon, ranh]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dsNguonTuLieu, banCua]);
+  useEffect(() => { napTuLieu(); }, [khoaTuLieu, ranh]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => window.ctlt.onTuLieuDoi(napTuLieu), [napTuLieu]);
   const tuLieuCua = useCallback((c: Clip) => { const { muc, ban } = banCua(c.nguon); return tuLieu[`${muc}|${ban}`]; }, [banCua, tuLieu]);
   useEffect(() => { localStorage.setItem('td-proxy', dungProxy ? '1' : '0'); }, [dungProxy]);

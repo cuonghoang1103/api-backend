@@ -148,7 +148,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const banCua = useCallback((nguon: string): { muc: string; ban: 'vi' | 'viGoc' } => ({ muc: nguon || mucId, ban: nguon === '' && ranh === 'viGoc' ? 'viGoc' : 'vi' }), [mucId, ranh]);
 
   // Phụ đề của từng nguồn (nạp một lần) ⇒ phụ đề theo thời gian dựng.
-  const khoaNguon = dsNguon.join('\u0000');
+  // Kèm số nguồn: [] và [''] (chỉ video chính) cùng nối ra '' ⇒ trước đây effect không chạy lại khi chuỗi clip nạp xong
+  // ⇒ mở dự án là "chưa có phụ đề" (Trợ lý, chip công thức, phụ đề đốt) tới khi có gì đó đọc lại phụ đề.
+  const khoaNguon = `${dsNguon.length}:${dsNguon.join('\u0000')}`;
   const [lanPD, datLanPD] = useState(0);
   useEffect(() => {
     let huy = false;

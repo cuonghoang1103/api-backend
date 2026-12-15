@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (M2): mở dự án chỉ có video chính ⇒ "Bản dựng chưa có phụ đề" dù có .vi.srt; chip / Trợ lý thấy sai
+- **Triệu chứng:** mở mục "Tự quay nói chuyện" (có `noi.vi.srt` + mốc từ): rãnh "Phụ đề Việt" không hiện, `doc_phu_de` trả "chưa có phụ đề", chip "Bỏ ngập ngừng"/"Phụ đề TikTok" rơi về chạy qua AI. Sửa một câu phụ đề (sự kiện `ctlt-phu-de-doi`) thì phụ đề hiện ra.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/TrinhDung.tsx` (khoaNguon) — khoá deps của effect nạp phụ đề là `dsNguon.join('\u0000')`; trước khi dự án nạp `dsNguon = []`, sau đó `['']` (chỉ video chính) — CẢ HAI nối ra `''` ⇒ effect không chạy lại khi chuỗi clip nạp xong.
+- **Cách sửa:** khoá kèm số nguồn: `${dsNguon.length}:${dsNguon.join('\u0000')}` (commit cùng mục này). Đo lại: mở dự án ⇒ `doc_phu_de` trả 9 câu ngay, chip chạy thẳng.
+- **Ảnh hưởng:** mọi dự án một nguồn (video chính, chưa cắt sang nguồn khác) — phụ đề đốt / phụ đề động / Trợ lý đọc lời đều thấy rỗng tới khi có gì đọc lại phụ đề; dự án nhiều nguồn không dính.
+- **Bài học:** khoá deps tự ghép bằng `join` phải phân biệt được mảng rỗng với mảng một phần tử rỗng (và `['a\u0000b']` với `['a','b']`) — kèm độ dài, hoặc `JSON.stringify`.
+
 ### 15/12/2026 — Video Dekiru giọng cuong8 (51 tập) dựng xong 06–07/12 mà một tuần không lên R2; web vẫn phát giọng cũ, Bài 8–10 không có video
 - **Triệu chứng:** soát 15/12: 51 tập `tieng-nhat-dekiru/…` có `video.mp4` (giọng cuong8, dựng 06–07/12) nhưng `r2Url: null`. `videos.ts` vẫn trỏ 29 bản giọng cũ của Bài 1–7, còn Bài 8–10 (22 tập) chưa từng có video trên trang Dekiru. Kỳ thi JPD113 vào 19/12.
 - **Nguyên nhân:** vòng tự đẩy của máy nhà `~/agent-nha/r2/tu-day-r2-nha.mjs` chỉ quét khoá có `content/course-videos/<thư mục>.mjs` và **bỏ qua câm** khoá không có map. Thư mục `tieng-nhat-dekiru` không có map: video Nhật gắn web bằng `xuat/gan-sach.mts`, đọc `neo`/`academy` trong thong-tin.json để ghi `videos.ts` + `elementary-japanese-1-a11/a12.mjs`. Lúc dựng lại, `r2Url` bị đặt về `null` nên không còn gì nhắc tới các tập này.

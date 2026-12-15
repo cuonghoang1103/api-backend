@@ -381,7 +381,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
     ...(cauGoc.length ? [{ k: 'pd-goc', ten: 'Phụ đề gốc', mau: 'var(--goc)' }] : []),
     { k: 'am', ten: tenAm, mau: duAn.amThanh.ranh === 'tat' ? 'var(--chu-mo)' : 'var(--viet)', cao: CAO_RANH, kenh: 'giong' as KenhId },
     ...(duAn.amPhu.some((m) => m.kieu === 'nhac') ? [{ k: 'r-nhac', ten: 'Nhạc nền', mau: 'var(--goc)', kenh: 'nhac' as KenhId }] : []),
-    ...(duAn.amPhu.some((m) => m.kieu === 'sfx') ? [{ k: 'r-sfx', ten: 'Hiệu ứng âm', mau: 'var(--clip-hinh)', kenh: 'sfx' as KenhId }] : []),
+    ...(duAn.amPhu.some((m) => m.kieu === 'sfx') ? [{ k: 'r-sfx', ten: ui04 ? 'Hiệu ứng' : 'Hiệu ứng âm', mau: 'var(--clip-hinh)', kenh: 'sfx' as KenhId }] : []),
   ];
   // Cột tên rãnh phải cao đúng bằng vùng nhìn của khung cuộn (trừ thanh cuộn ngang) thì nhóm ghim đáy mới thẳng hàng.
   // Chỉ đo lại khi thanh cuộn có thể xuất hiện/biến mất — trước đây đo ở MỌI lần vẽ ⇒ ép tính bố cục 60–120 lần/giây.
@@ -618,7 +618,7 @@ export function DongThoiGian({ duAn, tong, t, tua, chon, datChon, thucHien, io, 
           {ranhChinh.map((r) => (
             <div key={r.k} className={ui04 && r.kenh ? 'ten-ranh ui04-co-dai' : 'ten-ranh'} data-ranh={r.k} style={r.cao ? { height: r.cao } : undefined} data-goi-y={r.ten}>
               <i style={{ background: r.mau }} /><span>{r.ten}</span>
-              {ui04 && r.kenh && <DaiKenhRanh kenh={r.kenh} duAn={duAn} thucHien={thucHien} />}
+              {ui04 && r.kenh && <DaiKenhRanh kenh={r.kenh} duAn={duAn} thucHien={thucHien} coSolo={ranhChinh.filter((x) => x.kenh).length > 1} />}
             </div>
           ))}
         </div>

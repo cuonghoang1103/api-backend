@@ -110,12 +110,14 @@ function NutPan({ kenh, pan, thucHien }: { kenh: KenhId; pan: number; thucHien: 
 }
 
 /** Dải kênh gọn ở đầu rãnh tiếng: M · cần gạt · số dB · đồng hồ dọc. */
-export function DaiKenhRanh({ kenh, duAn, thucHien }: { kenh: KenhId; duAn: DuAn; thucHien: ThucHien }) {
+/** `coSolo` = timeline có ≥ 2 rãnh tiếng (một rãnh thì solo vô nghĩa ⇒ ẩn S, giữ chỗ cho tên rãnh). Dải đang solo vẫn hiện S để bỏ. */
+export function DaiKenhRanh({ kenh, duAn, thucHien, coSolo: coNutS = true }: { kenh: KenhId; duAn: DuAn; thucHien: ThucHien; coSolo?: boolean }) {
   const dai = useDai(duAn, kenh);
   const so = useDongHo();
   return (
     <span className="ui04-dai-ranh" data-ui04-dai={kenh}>
       <NutM kenh={kenh} tat={dai.tat} thucHien={thucHien} />
+      {(coNutS || dai.solo) && <NutS kenh={kenh} solo={!!dai.solo} thucHien={thucHien} />}
       <span className="hang-gat">
         <CanGat kenh={kenh} gt={dai.amLuong} thucHien={thucHien} />
         <output className="so">{soDb(dai.amLuong)}</output>

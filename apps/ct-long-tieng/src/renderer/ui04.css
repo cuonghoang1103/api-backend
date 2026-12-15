@@ -99,9 +99,9 @@ html.ui-04 .dau-ranh .ten-ranh .ui04-dai-ranh, html.ui-04 .dau-ranh .ten-ranh .u
 /* styles.css vẽ mọi <i> trong .ten-ranh thành sọc màu 3 px — trả lại cho lớp che của ống đồng hồ */
 html.ui-04 .dau-ranh .ten-ranh .ui04-ong i { left: 0; right: 0; width: auto; bottom: auto; opacity: 1; border-radius: 0; }
 html.ui-04 .dau-ranh .ten-ranh .ui04-ong { overflow: hidden; }
-html.ui-04 .ui04-dai-ranh { flex: none; align-self: stretch; display: flex; align-items: center; gap: 4px; padding: 3px 0; }
+html.ui-04 .ui04-dai-ranh { flex: none; align-self: stretch; display: flex; align-items: center; gap: 3px; padding: 3px 0; }
 html.ui-04 .ui04-dai-ranh .hang-gat { display: flex; align-items: center; gap: 3px; }
-html.ui-04 .ui04-dai-ranh .ui04-can-gat { flex: none; width: 44px; }
+html.ui-04 .ui04-dai-ranh .ui04-can-gat { flex: none; width: 38px; } /* 44 → 38 + khe 3px: chừa chỗ nút S mà tên rãnh "Giọng Việt" không bị cắt ở 1180 px */
 html.ui-04 .ui04-dai-ranh .hang-gat output { display: block; flex: none; width: 26px; text-align: right; font-size: var(--co-10); color: var(--chu-phu); font-variant-numeric: tabular-nums; }
 html.ui-04 .ui04-dai-ranh .ui04-ong { height: 100%; }
 

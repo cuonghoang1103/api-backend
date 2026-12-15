@@ -8,6 +8,8 @@ import { tamTai } from '../../shared/reframe';
 import { batDauClip, cauTheoChuoi, nguonCuaChuoi, tongDaiChuoi, viTriTrongChuoi } from '../../shared/chuoi';
 import { duAnMoi, HOA_TRON, tiLeKhung, vungCat, type CauTg, type Clip, type DuAn, type HoaTron, type Lop } from '../../shared/duAn';
 import { useAmPhuXemTruoc, useTiengTach } from './amXemTruoc';
+import { NutNgheNhuXuat } from './NutNgheNhuXuat';
+import { useNguonTieng } from './ngheNhuXuat';
 import type { MoDuAn, MucThuVien, TrangThaiApp, TuLieu } from '../../shared/ipc';
 import { apDung, lichSuMoi, hoanTac, lamLai, thucHienLenh, type KetQuaLenh, type Lenh, type LichSu } from '../../shared/lenh';
 import { docSrt } from '../../shared/srt';
@@ -348,7 +350,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
   // Clip dùng tiếng đã tách (giọng / nhạc) ⇒ tắt tiếng video, phát tệp tách cùng giây nguồn.
   const tlClipHien = clipHien ? tuLieuCua(clipHien) : undefined;
-  const urlTach = clipHien?.amNguon && tlClipHien?.tach ? tlClipHien.tach[clipHien.amNguon] : null;
+  const urlTach = useNguonTieng(clipHien?.amNguon && tlClipHien?.tach ? tlClipHien.tach[clipHien.amNguon] : null, srcXem);
   // Âm thanh xem trước: âm lượng chung × riêng của clip (trình duyệt trần 100 %).
   useEffect(() => {
     const v = video.current;
@@ -572,6 +574,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
             <b>{tgChinhXac(t)}</b> <span>/ {dinhDangThoiLuong(tong)}</span>
           </span>
           <span className="gian" />
+          <NutNgheNhuXuat duAn={duAn} mucId={mucId} t={t} dangPhat={dangPhat} />
           <span className="ghi-chu so">
             {clipHien ? `Clip ${iHien + 1}/${chuoi.length} · ${tenNguon(clipHien.nguon)} @ ${tgChinhXac(video.current?.currentTime ?? clipHien.a)}` : 'Rãnh video trống'}
           </span>

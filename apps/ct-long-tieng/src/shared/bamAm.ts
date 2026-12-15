@@ -15,6 +15,9 @@ export const BAM = {
   toiDa: 0.08,
 } as const;
 
+/** Ngưỡng chặt hơn cho tiếng chính của clip khi nó phát ở thẻ riêng (xem `bamTheo › chat`). */
+export const BAM_CHAT = { batDau: 0.018, ketThuc: 0.005 } as const;
+
 /**
  * Từ lúc gọi play() tới lúc loa thật sự kêu mất ~60–90 ms (đo trên máy này: hiệu ứng 1 giây trễ ~90 ms dù đã đứng sẵn đúng chỗ).
  * ⇒ gọi play() SỚM chừng này trước mốc (hoặc, khi bấm phát giữa chừng, bắt đầu ở vị trí đi trước chừng này).
@@ -27,10 +30,11 @@ export interface KetQuaBam { tua: boolean; toc: number; dangChinh: boolean }
  * `lech` = vị trí hiện tại − vị trí mong muốn (giây; dương = đang chạy trước). `tocNen` = tốc độ phát đúng ra của phần tử.
  * `dangChinh` = lượt trước có đang chỉnh không (để có vùng trễ, khỏi bật tắt liên tục quanh ngưỡng).
  */
-export function bamTheo(lech: number, tocNen = 1, dangChinh = false): KetQuaBam {
+export function bamTheo(lech: number, tocNen = 1, dangChinh = false, chat = false): KetQuaBam {
   const d = Math.abs(lech);
   if (!Number.isFinite(lech) || d > BAM.tua) return { tua: true, toc: tocNen, dangChinh: false };
-  if (d > BAM.batDau || (dangChinh && d > BAM.ketThuc)) {
+  // `chat` = tiếng CHÍNH của clip đi qua đồ thị "nghe như bản xuất" (thẻ video câm, tiếng phát ở thẻ riêng): giữ khớp hình ≤ 20 ms.
+  if (d > (chat ? BAM_CHAT.batDau : BAM.batDau) || (dangChinh && d > (chat ? BAM_CHAT.ketThuc : BAM.ketThuc))) {
     // Khớp lại trong khoảng 1–1,5 giây: lệch ≥ 53 ms ⇒ ±8 %; lệch nhỏ ⇒ tối thiểu ±3 %.
     const c = Math.min(BAM.toiDa, Math.max(0.03, d * 1.5));
     return { tua: false, toc: tocNen * (1 - Math.sign(lech) * c), dangChinh: true };

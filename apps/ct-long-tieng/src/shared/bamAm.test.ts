@@ -47,4 +47,13 @@ describe('bám tiếng phụ khi xem trước', () => {
     expect(heSoMo(1, 2, 12, 0, 0)).toBe(0);
     expect(heSoMo(2.5, 2, 3, 5, 0)).toBeCloseTo(0.5, 6); // mờ vào dài hơn cả đoạn ⇒ theo độ dài đoạn
   });
+  it('chế độ chặt (tiếng chính qua đồ thị "nghe như bản xuất"): lệch 25 ms đã chỉnh, khớp tới 5 ms; mặc định thì chưa đụng', () => {
+    expect(bamTheo(0.025).dangChinh).toBe(false);
+    const r = bamTheo(0.025, 1, false, true);
+    expect(r.dangChinh).toBe(true);
+    expect(r.toc).toBeLessThan(1);
+    expect(bamTheo(0.008, 1, true, true).dangChinh).toBe(true);
+    expect(bamTheo(0.004, 1, true, true).dangChinh).toBe(false);
+    expect(bamTheo(0.015, 1, false, true).dangChinh).toBe(false);
+  });
 });

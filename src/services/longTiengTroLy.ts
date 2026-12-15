@@ -88,6 +88,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'hieu_video',
   // cong-cu/thao-tac.json (L4 — thao tác app ngoài lớp lệnh: tua, tách giọng/nhạc, chèn ảnh theo đường dẫn, lưu công thức…)
   'thao_tac',
+  // cong-cu/tim-doan.json (L5 — hỏi bằng lời trên chỉ mục L1: tìm đoạn theo nội dung / chữ OCR, chỗ nói hỏng, bản N giây hay nhất)
+  'tim_doan',
   // cong-cu/ung-dung.json (mo_du_an là `chiNgoai` — chỉ Claude Code ngoài app, Trợ lý trong app không có)
   'trang_thai_app', 'danh_sach_muc',
 ]);

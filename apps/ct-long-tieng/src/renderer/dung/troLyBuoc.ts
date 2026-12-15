@@ -22,6 +22,7 @@ export const CAU_BUOC: Record<string, string> = {
   phu_de_dong: 'Đang làm phụ đề động', kieu_phu_de: 'Đang đổi kiểu phụ đề', sua_phu_de: 'Đang sửa phụ đề',
   tao_do_sau: 'Đang tạo chiều sâu', ap_mau_du_an: 'Đang áp mẫu dự án',
   hieu_video: 'Đang xem và nghe toàn bộ video', thao_tac: 'Đang thao tác trên bản dựng',
+  tim_doan: 'Đang tìm đoạn theo nội dung',
   // Nhóm cong-cu/*.json
   sfx_tu_dong: 'Đang thêm âm thanh hiệu ứng', ducking: 'Đang hạ nhạc khi có giọng', chon_nhac: 'Đang chọn nhạc nền',
   doc_brand: 'Đang đọc bộ nhận diện', sua_brand: 'Đang sửa bộ nhận diện', ap_brand: 'Đang áp bộ nhận diện',

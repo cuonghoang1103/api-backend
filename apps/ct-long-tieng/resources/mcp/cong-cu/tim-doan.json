@@ -1,0 +1,19 @@
+[
+  {
+    "name": "tim_doan",
+    "description": "HỎI BẰNG LỜI trên chỉ mục hiểu video (cục bộ, miễn phí, không sửa dự án) ⇒ danh sách ĐOẠN TRỌN Ý (giây NGUỒN, điểm, lý do, trích lời / chữ OCR); mép đoạn nằm ở khe giữa câu nên không cắt giữa từ. Gọi TRƯỚC khi cắt theo nội dung. truyVan = câu của người dùng nguyên văn (Việt hoặc Anh), vd \"cắt đoạn nói về Docker\", \"chỗ nào tôi nói hỏng\", \"làm bản 60 s hay nhất\", \"đoạn có chữ 'docker compose up' trên màn hình\", \"chỗ tôi cười\". action tự đoán từ câu; ép bằng action: tim (theo chủ đề: lời + OCR, có từ đồng nghĩa nhỏ) | chu (chữ trên màn hình, cụm trong ngoặc khớp nguyên văn) | noi_hong (từ đệm / lặp / ngừng / từ Whisper không chắc / câu nói lại — kèm mốc chính xác từng chỗ) | cuoi (chỉ thấy cười có trong lời chép) | hay_nhat (bản giay giây hay nhất: highlight + câu trọn ý, tổng = giay ± 2 s, bỏ câu kêu gọi like/subscribe) | mo_dau | ket. toiDa = số đoạn (mặc định 5). nguon = mã mục nguồn khác trên rãnh chính (bỏ trống = video chính). Kết quả có dòng doan = [[tu, den], …] để cắt bằng thuc_hien_lenh (chenDoan / themDoanCon / catBoDoan — đổi sang giây dựng nếu bản dựng đã cắt). Tìm bằng từ khoá (BM25), không hiểu câu diễn ý không trùng chữ nào — không thấy thì nó trả từ khoá có trong video để hỏi lại.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "truyVan": { "type": "string" },
+        "action": { "type": "string", "enum": ["tim", "chu", "noi_hong", "cuoi", "hay_nhat", "mo_dau", "ket"] },
+        "giay": { "type": ["number", "string"] },
+        "toiDa": { "type": "number" },
+        "nguon": { "type": "string" },
+        "cho": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "hetGioMs": 1200000
+  }
+]

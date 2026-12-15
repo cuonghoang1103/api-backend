@@ -200,7 +200,7 @@ export function TrangMoHinh({ baoToast }: { baoToast: (m: string) => void }) {
               <b>{m.ten}</b>
               <small>{m.mucDich}</small>
               <small>
-                {NHAN_TINH_TRANG[t.tinhTrang]} · {t.tinhTrang === 'co' ? coDe(t.trenDia) : coDe(t.tong)}
+                {t.choCu ? `Dùng bản có sẵn ở ${t.choCu}` : `${NHAN_TINH_TRANG[t.tinhTrang]} · ${t.tinhTrang === 'co' ? coDe(t.trenDia) : coDe(t.tong)}`}
                 {t.coPhanDo && t.tinhTrang !== 'dang-tai' ? ` · đã tải dở ${coDe(t.daTai)}` : ''}
                 {t.goi ? ` · thư viện Python: ${goi === 'xong' ? 'đã cài' : goi === 'dang-cai' ? 'đang cài' : 'chưa cài'}` : ''}
                 {' · '}{m.giayPhep.ten}
@@ -222,7 +222,6 @@ export function TrangMoHinh({ baoToast }: { baoToast: (m: string) => void }) {
             {t.goi && goi !== 'xong' && goi !== 'dang-cai' && t.tinhTrang === 'co' && (
               <button className="nut nho" disabled={!mh.python.duongDan} onClick={() => void window.ctlt.congCuCai(t.goi!.id)}>Cài thư viện</button>
             )}
-            {t.choCu && <small className="goi-y">dùng bản có sẵn ở {t.choCu}</small>}
             {((t.tinhTrang === 'co' && !t.choCu) || (t.coPhanDo && t.tinhTrang !== 'dang-tai')) && (
               <button className="nut nho nguy" onClick={() => void xoa(m.id)}>Xoá</button>
             )}

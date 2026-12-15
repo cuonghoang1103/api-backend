@@ -27,7 +27,7 @@ export function loiMangDeHieu(e: unknown, host: string): LoiTai {
   if (/NAME_NOT_RESOLVED|ENOTFOUND|EAI_AGAIN|INTERNET_DISCONNECTED|NETWORK_CHANGED|ADDRESS_UNREACHABLE|ENETUNREACH/i.test(m)) {
     return new LoiTai(`Không có mạng hoặc không tìm thấy máy chủ ${host}. Kiểm tra Internet rồi bấm Tải tiếp — phần đã tải được giữ lại.`, 'mang');
   }
-  if (/TIMED_OUT|ETIMEDOUT|CONNECTION_(RESET|CLOSED|REFUSED|ABORTED|FAILED)|ECONNRESET|ECONNREFUSED|socket|terminated|fetch failed|ERR_FAILED|chập chờn/i.test(m)) {
+  if (/TIMED_OUT|ETIMEDOUT|CONNECTION_(RESET|CLOSED|REFUSED|ABORTED|FAILED)|CONTENT_LENGTH_MISMATCH|INCOMPLETE_CHUNKED_ENCODING|EMPTY_RESPONSE|HTTP2_PROTOCOL_ERROR|ECONNRESET|ECONNREFUSED|socket|terminated|fetch failed|ERR_FAILED|chập chờn/i.test(m)) {
     return new LoiTai(`Mạng bị ngắt khi tải từ ${host}. Bấm Tải tiếp để tải nốt — phần đã tải được giữ lại.`, 'mang');
   }
   if (/BLOCKED/i.test(m)) return new LoiTai(`App chặn địa chỉ tải ${host} (không nằm trong danh sách nguồn chính thức).`, 'may-chu');

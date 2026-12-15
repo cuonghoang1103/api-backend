@@ -8,6 +8,7 @@ import type { KetQuaCham, TuCham } from '../../shared/chamPhatAm';
 import { khopTuVung, SU_KIEN_HOC_ANH, TEN_LOP_EN, type CheDoThe, type HocTiengAnh, type KieuSongNgu } from '../../shared/songNgu';
 import { docHocAnhMuc } from './congCu/hocTiengAnh';
 import { goiCongCu } from './troLyCongCu';
+import { hoiTaiMoHinh } from '../MoHinhAi';
 
 const tg = (x?: number) => (x === undefined ? '' : `${Math.floor(x / 60)}:${(x % 60).toFixed(1).padStart(4, '0')}`);
 
@@ -81,7 +82,11 @@ export function HocTiengAnh({ duAn, mucId, baoToast }: { duAn: DuAn; mucId: stri
           {!coEn && (
             <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
               <span className="goi-y">Chưa có phụ đề tiếng Anh. Whisper trên máy chép lời kèm mốc từng từ.</span>
-              <button className="nut chinh nho" disabled={!!dang} onClick={() => void window.ctlt.taoPhuDe(mucId, 'en').then((r) => baoToast(r.ok ? 'Đang chép lời tiếng Anh — xem tiến độ ở danh sách việc AI.' : r.loi ?? 'Không chạy được.'))}>Tạo phụ đề tiếng Anh</button>
+              <button className="nut chinh nho" disabled={!!dang} onClick={async () => {
+                let r = await window.ctlt.taoPhuDe(mucId, 'en');
+                if (!r.ok && r.thieuMoHinh?.length && await hoiTaiMoHinh(r.thieuMoHinh)) r = await window.ctlt.taoPhuDe(mucId, 'en');
+                baoToast(r.ok ? 'Đang chép lời tiếng Anh — xem tiến độ ở danh sách việc AI.' : r.loi ?? 'Không chạy được.');
+              }}>Tạo phụ đề tiếng Anh</button>
             </div>
           )}
           <div className="phan-doan" role="tablist">

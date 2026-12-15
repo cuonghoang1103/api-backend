@@ -104,7 +104,15 @@ export async function caiGoi(goi: GoiAi): Promise<{ ok: boolean; loi?: string }>
         if (r.ma !== 0) throw new Error(`Không tạo được venv: ${r.ra.slice(-300)}`);
       }
       await chayPip(['install', '--upgrade', 'pip'], (pt, ct) => datViec({ ...v, phanTram: 2 + pt * 0.08, chiTiet: ct }));
-      await chayPip(['install', ...GOI_AI[goi].pip], (pt, ct) => datViec({ ...v, phanTram: 10 + pt * 0.88, chiTiet: ct }));
+      // sam2 chỉ có bản mã nguồn và khai torch là phụ thuộc DỰNG ⇒ pip mặc định tải + cài torch (~140 MB nén, ~400 MB giải)
+      // thêm một lần vào môi trường dựng tạm. Cài torch trước rồi dựng sam2 không cô lập ⇒ chỉ một bản torch.
+      const buoc = GOI_AI[goi].pip.includes('sam2')
+        ? [['install', 'torch', 'setuptools', 'wheel', ...GOI_AI[goi].pip.filter((x) => x !== 'sam2')], ['install', '--no-build-isolation', 'sam2']]
+        : [['install', ...GOI_AI[goi].pip]];
+      for (let i = 0; i < buoc.length; i += 1) {
+        const tu = 10 + (88 * i) / buoc.length;
+        await chayPip(buoc[i], (pt, ct) => datViec({ ...v, phanTram: tu + (pt * 0.88) / buoc.length, chiTiet: ct }));
+      }
       await fsp.writeFile(path.join(thuMucPy(), `.xong-${goi}`), new Date().toISOString());
       trangThaiGoi.delete(goi);
       datViec({ ...v, phanTram: 100, giai: 'xong', chiTiet: 'Đã cài xong.' });
@@ -120,7 +128,7 @@ export async function caiGoi(goi: GoiAi): Promise<{ ok: boolean; loi?: string }>
 /** pip với `--progress-bar raw` ⇒ đếm gói đã tải/cài để ra phần trăm thô. */
 function chayPip(args: string[], bao: (phanTram: number, chiTiet: string) => void): Promise<void> {
   return new Promise((resolve, reject) => {
-    const proc = spawn(pyVenv(), ['-m', 'pip', ...args, '--progress-bar', 'raw', '--disable-pip-version-check'], { windowsHide: true });
+    const proc = spawn(pyVenv(), ['-m', 'pip', ...args, '--progress-bar', 'raw', '--disable-pip-version-check'], { windowsHide: true, env: { ...process.env, SAM2_BUILD_CUDA: '0' } });
     let soThu = 0;
     let soTai = 0;
     let duoi = '';
@@ -140,6 +148,8 @@ function chayPip(args: string[], bao: (phanTram: number, chiTiet: string) => voi
           pt = Math.max(pt, 40 + 45 * (1 - 0.75 ** (Math.max(0, soTai - 1) + x)));
           bao(pt, `Đang tải gói thứ ${Math.max(1, soTai)}… ${Math.round((Number(tai[2]) / 1e6) * x)} / ${Math.round(Number(tai[2]) / 1e6)} MB`);
         }
+        else if (/^Installing build dependencies/.test(s)) bao(pt, 'Chuẩn bị công cụ dựng gói (lần đầu tải thêm torch, có thể vài phút)…');
+        else if (/^Building wheels? for|^Getting requirements to build|Preparing metadata/.test(s)) bao(pt, 'Đang dựng gói từ mã nguồn (lần đầu vài phút)…');
         else if (/^Installing collected packages/.test(s)) { pt = 88; bao(pt, 'Đang cài các gói…'); }
         else if (/^Successfully installed/.test(s)) bao(99, 'Xong.');
       }

@@ -382,7 +382,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
         const khuc = ph.map((p) => { const x = { ...p, o }; o += (p.den - p.tu) / p.v; return x; });
         const cuoi = khuc[khuc.length - 1];
         const bt = khuc.slice(0, -1).reduceRight((sau, k) => `if(lt(T,${s3(k.den)}),${s3(k.o)}+(T-${s3(k.tu)})/${s3(k.v)},${sau})`, `${s3(cuoi.o)}+(T-${s3(cuoi.tu)})/${s3(cuoi.v)}`);
-        loc.push(`${vao}trim=start=${s3(ph[0].tu)}:end=${s3(cuoi.den)},setpts='(${bt})/TB'${ra}`);
+        // Khung cuối giữ thêm (tpad): đuôi khúc chạy chậm, một khung nguồn phải phủ vài khung ra — thiếu thì mỗi khúc hụt 1–2 khung và hình lệch dần khỏi tiếng. Phần thừa bị trim=duration ở sau cắt đúng độ dài.
+        loc.push(`${vao}trim=start=${s3(ph[0].tu)}:end=${s3(cuoi.den)},setpts='(${bt})/TB',tpad=stop_mode=clone:stop_duration=0.5${ra}`);
         return ra;
       }
       ph = gopBuocNgan(ph);

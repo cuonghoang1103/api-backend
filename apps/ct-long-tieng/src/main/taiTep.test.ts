@@ -97,5 +97,6 @@ describe('taiTep', () => {
     expect((e as Error).message).toMatch(/Không có mạng hoặc không tìm thấy máy chủ khong-co-may-chu\.invalid/);
     expect(loiMangDeHieu(new Error('net::ERR_INTERNET_DISCONNECTED'), 'x').message).toMatch(/Không có mạng/);
     expect(loiMangDeHieu(new Error('net::ERR_CONNECTION_RESET'), 'x').message).toMatch(/Mạng bị ngắt/);
+    expect(loiMangDeHieu(new Error('net::ERR_CONTENT_LENGTH_MISMATCH'), 'x').message).toMatch(/Mạng bị ngắt/);
   });
 });

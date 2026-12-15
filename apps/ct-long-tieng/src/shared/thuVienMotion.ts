@@ -75,10 +75,10 @@ export function vungAnToan(R: number): { x0: number; x1: number; y0: number; y1:
   return { x0: 0.05, x1: 0.95, y0: 0.06, y1: 0.94 };
 }
 
-/** Bề rộng ƯỚC của dòng chữ theo px ở khung 1080 (chữ đậm; IN HOA rộng hơn). Dùng để chọn cỡ chữ vừa vùng an toàn. */
+/** Bề rộng ƯỚC của dòng chữ theo px ở khung 1080 (chữ đậm; IN HOA rộng hơn — đo Be Vietnam Pro Bold ≈ 0,55–0,62 em, lấy dư). Dùng để chọn cỡ chữ vừa vùng an toàn. */
 export const rongChuUoc = (s: string, co: number): number => {
   let w = 0;
-  for (const ch of s) w += /[A-ZĐÀ-Ỹ0-9]/.test(ch) && ch === ch.toUpperCase() && ch !== ch.toLowerCase() ? 0.7 : /\s/.test(ch) ? 0.3 : /[\u{1F300}-\u{1FAFF}☀-➿]/u.test(ch) ? 1.25 : 0.6;
+  for (const ch of s) w += /[A-ZĐÀ-Ỹ0-9]/.test(ch) && ch === ch.toUpperCase() && ch !== ch.toLowerCase() ? 0.66 : /\s/.test(ch) ? 0.3 : /[\u{1F300}-\u{1FAFF}☀-➿]/u.test(ch) ? 1.25 : 0.6;
   return w * co;
 };
 
@@ -94,6 +94,8 @@ interface Ctx {
   tenKenh: string;
   /** Cỡ chữ lớn nhất ≤ coMax mà dòng `s` vừa `tiLe` bề rộng vùng an toàn. */
   coVua: (s: string, coMax: number, tiLe?: number) => number;
+  /** Khung DỌC: tiêu đề dài ngắt thành 2 dòng cân nhau (chữ to hơn hẳn so với một dòng dài). */
+  ngat: (s: string) => string;
   diem: [number, number];
   ts: ThamSoThuVien;
 }
@@ -151,14 +153,14 @@ export const THU_VIEN_MOTION: MauThuVien[] = [
     ma: 'td-dap-tu', nhom: 'tieu-de', ten: 'Đập từng từ', moTa: 'Tiêu đề IN HOA đập vào từng từ, từ cuối tô màu nhấn + dòng phụ', chu: ['Docker trong 60 giây', 'Hiểu container từ số 0'], dai: 4,
     tao: (c) => {
       const b = c.ket(4);
-      const t = tieuDeIn(c.chu(0));
+      const t = c.ngat(tieuDeIn(c.chu(0)));
       const phu = c.chu(1);
       const co = c.coVua(t, c.doc ? 140 : 150, 0.82);
       const soTu = t.split(/\s+/).filter(Boolean).length;
       const y = c.doc ? 0.42 : 0.45;
       return [
         chuTD(c, { ten: `Tiêu đề · ${t.slice(0, 24)}`, noiDung: t, x: 0.5, y, co, vien: { bat: true, mau: '#000000', day: 5 }, batDau: c.a, ketThuc: b, chuDong: { kieu: 'zoom-tu', tu: mocDeu(t, 0.22), daiTu: 0.28, mauTu: [], nhoe: false, nhan: [soTu - 1], mauNhan: c.m.nhan, phongNhan: 1 }, hoatHinh: vaoRa('khong') }),
-        ...(phu ? [chuND(c, { ten: `Tiêu đề · ${phu.slice(0, 24)}`, noiDung: phu, x: 0.5, y: y + c.fy(co * 0.7 + 56), co: c.coVua(phu, 46), batDau: c.a + 0.25 * soTu + 0.2, ketThuc: b, hoatHinh: vaoRa('truot-len', 0.5) })] : []),
+        ...(phu ? [chuND(c, { ten: `Tiêu đề · ${phu.slice(0, 24)}`, noiDung: phu, x: 0.5, y: y + c.fy(co * 0.61 * soDong(t) + 50), co: c.coVua(phu, 46), batDau: c.a + 0.25 * soTu + 0.2, ketThuc: b, hoatHinh: vaoRa('truot-len', 0.5) })] : []),
       ];
     },
   },
@@ -166,12 +168,12 @@ export const THU_VIEN_MOTION: MauThuVien[] = [
     ma: 'td-gach-chan', nhom: 'tieu-de', ten: 'Gạch chân vẽ dần', moTa: 'Tiêu đề trượt lên, nét gạch chân màu nhấn tự vẽ ra dưới chữ', chu: ['Tối ưu Dockerfile', 'Ảnh nhẹ hơn 10 lần'], dai: 4,
     tao: (c) => {
       const b = c.ket(4);
-      const t = c.chu(0);
+      const t = c.ngat(c.chu(0));
       const phu = c.chu(1);
       const co = c.coVua(t, c.doc ? 120 : 130, 0.85);
       const y = c.doc ? 0.42 : 0.44;
-      const rong = Math.min(rongChuUoc(t, co) * 0.62 / 0.6, c.rongPx * 0.85);
-      const yg = y + c.fy(co * 0.62);
+      const rong = Math.min(Math.max(...t.split('\n').map((d) => rongChuUoc(d, co))), c.rongPx * 0.85);
+      const yg = y + c.fy(co * 0.61 * soDong(t));
       return [
         chuTD(c, { ten: `Tiêu đề · ${t.slice(0, 24)}`, noiDung: t, x: 0.5, y, co, batDau: c.a, ketThuc: b, hoatHinh: vaoRa('truot-len', 0.55) }),
         hinh({ kieu: 'duong', ten: 'Tiêu đề · gạch chân', x: 0.5, y: yg, rong: c.fx(rong), cao: c.fy(30), diem: [[-0.5, 0.3], [-0.15, -0.1], [0.2, 0.15], [0.5, -0.3]], mau: c.m.nhan, mauVien: c.m.nhan, doMoNen: 0, day: 12, batDau: c.a + 0.35, ketThuc: b, khoa: veDan(0.6), hoatHinh: { vao: 'khong', daiVao: 0.3, ...ra } }),
@@ -184,11 +186,11 @@ export const THU_VIEN_MOTION: MauThuVien[] = [
     tao: (c) => {
       const b = c.ket(4.5);
       const nhan = c.chu(0);
-      const t = c.chu(1) || c.chu(0);
+      const t = c.ngat(c.chu(1) || c.chu(0));
       const co = c.coVua(t, c.doc ? 104 : 116, 0.78);
       const y = c.doc ? 0.44 : 0.47;
-      const rong = Math.min(rongChuUoc(t, co) + 120, c.rongPx * 0.95);
-      const cao = co * 1.25 + 80;
+      const rong = Math.min(Math.max(...t.split('\n').map((d) => rongChuUoc(d, co))) + 120, c.rongPx * 0.95);
+      const cao = co * 1.22 * soDong(t) + 80;
       return [
         hinh({ kieu: 'khung', ten: 'Tiêu đề · khung', x: 0.5, y, rong: c.fx(rong), cao: c.fy(cao), mau: c.m.chinh, mauVien: c.m.chinh, doMoNen: 0, day: 6, bo: 6, batDau: c.a, ketThuc: b, khoa: veDan(0.9), hoatHinh: { vao: 'khong', daiVao: 0.3, ...ra } }),
         ...(nhan && c.chu(1) ? [chuTD(c, { ten: `Tiêu đề · ${nhan.slice(0, 20)}`, noiDung: nhan, x: 0.5, y: y - c.fy(cao / 2), co: 36, mau: c.m.chu, bong: false, nen: { bat: true, mau: c.m.chinh, doMo: 1, bo: 8 }, batDau: c.a + 0.6, ketThuc: b, hoatHinh: vaoRa('phong', 0.35) })] : []),
@@ -462,13 +464,16 @@ export const THU_VIEN_MOTION: MauThuVien[] = [
       const [px, py] = c.diem;
       const t = c.chu(0);
       const co = c.coVua(t, c.doc ? 46 : 40, 0.6);
-      const dKhung = 2; // lớp tối phủ 2× khung ⇒ điểm ở đâu cũng phủ kín
+      // Lớp tối VUÔNG theo pixel (cạnh = 2× cạnh dài của khung) ⇒ mặt nạ tròn ra tròn thật ở cả 16:9 lẫn 9:16
+      // (mặt nạ theo tỉ lệ hộp lớp — hộp chuẩn hoá 2×2 ở khung dọc là elip đứng).
+      const daiPx = Math.max(1 / c.fx(1), 1 / c.fy(1));
+      const canh = 2 * daiPx;
       const lo = c.doc ? 300 : 280; // đường kính vùng sáng (px ở khung 1080)
-      const coMat = kep(Math.max(c.fx(lo), c.fy(lo)) / dKhung, 0.1, 2);
+      const coMat = kep(lo / canh, 0.02, 1);
       return [
-        hinh({ kieu: 'chu-nhat', ten: 'Nền · tiêu điểm', x: px, y: py, rong: dKhung, cao: dKhung, mau: '#000000', doMoNen: 0.62, batDau: c.a, ketThuc: b, matNa: { hinh: 'tron', mem: 0.25, dao: true, co: coMat }, hoatHinh: vaoRa('mo', 0.4) }),
-        hinh({ kieu: 'tron', ten: 'Callout · vòng sáng', x: px, y: py, rong: dKhung * coMat * 0.92, cao: dKhung * coMat * 0.92, mau: c.m.nhan, mauVien: c.m.nhan, doMoNen: 0, day: 5, batDau: c.a + 0.2, ketThuc: b, khoa: veDan(0.6), hoatHinh: { vao: 'khong', daiVao: 0.2, ...ra } }),
-        ...(t ? [chuTD(c, { ten: `Callout · ${t.slice(0, 24)}`, noiDung: t, x: kepX(c, px, rongChuUoc(t, co)), y: kep(py + dKhung * coMat * 0.5 + c.fy(co), c.v.y0 + c.fy(co), c.v.y1 - c.fy(co)), co, batDau: c.a + 0.5, ketThuc: b, hoatHinh: vaoRa('truot-len', 0.4) })] : []),
+        hinh({ kieu: 'chu-nhat', ten: 'Nền · tiêu điểm', x: px, y: py, rong: c.fx(canh), cao: c.fy(canh), mau: '#000000', doMoNen: 0.62, batDau: c.a, ketThuc: b, matNa: { hinh: 'tron', mem: 0.25, dao: true, co: coMat }, hoatHinh: vaoRa('mo', 0.4) }),
+        hinh({ kieu: 'tron', ten: 'Callout · vòng sáng', x: px, y: py, rong: c.fx(lo * 0.92), cao: c.fy(lo * 0.92), mau: c.m.nhan, mauVien: c.m.nhan, doMoNen: 0, day: 5, batDau: c.a + 0.2, ketThuc: b, khoa: veDan(0.6), hoatHinh: { vao: 'khong', daiVao: 0.2, ...ra } }),
+        ...(t ? [chuTD(c, { ten: `Callout · ${t.slice(0, 24)}`, noiDung: t, x: kepX(c, px, rongChuUoc(t, co)), y: kep(py + c.fy(lo / 2 + co), c.v.y0 + c.fy(co), c.v.y1 - c.fy(co)), co, batDau: c.a + 0.5, ketThuc: b, hoatHinh: vaoRa('truot-len', 0.4) })] : []),
       ];
     },
   },
@@ -569,6 +574,20 @@ function mauChuTrenNen(hex: string): string {
   const sang = (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
   return sang > 0.62 ? '#0b1220' : '#ffffff';
 }
+/** Ngắt chuỗi thành 2 dòng ở chỗ cân bề rộng nhất (≥ 3 từ và > 12 ký tự; đã có xuống dòng thì giữ). */
+export function ngatHaiDong(s: string): string {
+  const w = s.split(/\s+/).filter(Boolean);
+  if (s.includes('\n') || w.length < 3 || s.length <= 12) return s;
+  let tot = 1;
+  let lech = Infinity;
+  for (let i = 1; i < w.length; i += 1) {
+    const d = Math.abs(rongChuUoc(w.slice(0, i).join(' '), 1) - rongChuUoc(w.slice(i).join(' '), 1));
+    if (d < lech) { lech = d; tot = i; }
+  }
+  return `${w.slice(0, tot).join(' ')}\n${w.slice(tot).join(' ')}`;
+}
+const soDong = (s: string) => s.split('\n').length;
+
 /** Tâm x của khối rộng `wPx` (px ở 1080) quanh `x` nhưng không lọt ra ngoài vùng an toàn. */
 function kepX(c: Ctx, x: number, wPx: number): number {
   const nua = c.fx(wPx / 2);
@@ -604,7 +623,8 @@ export function taoMauThuVien(ma: string, ts: ThamSoThuVien, R: number): LopTho[
     r, doc: r < 0.8, a, fx, fy, v, rongPx, caoPx, m, f, diem, ts, tenKenh,
     ket: (md) => (so(ts.ketThuc) && ts.ketThuc > a + 0.5 ? ts.ketThuc : a + md),
     chu: (i) => dsChu[i] ?? (dsChu.length ? '' : mau.chu[i] ?? ''),
-    coVua: (s, coMax, tiLe = 0.9) => Math.max(20, Math.min(coMax, Math.floor((rongPx * tiLe) / Math.max(1e-6, rongChuUoc(s || 'M', 1))))),
+    coVua: (s, coMax, tiLe = 0.9) => Math.max(20, Math.min(coMax, Math.floor((rongPx * tiLe) / Math.max(1e-6, ...(s || 'M').split('\n').map((d) => rongChuUoc(d || 'M', 1)))))),
+    ngat: (s) => (r < 0.8 ? ngatHaiDong(s) : s),
   };
   return mau.tao(c);
 }

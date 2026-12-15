@@ -85,7 +85,7 @@ export async function dungCaption(mucId: string, d: DuAn, thucHien: ThucHien, ki
     if (r.idMoi) thucHien({ loai: 'suaLop', id: r.idMoi, thayDoi: { ten: (l as Lenh & { kieu: { ten: string } }).kieu.ten } } as Lenh, khoa);
     const k = l as Lenh & { noiDung: string; kieu: { chuDong: { nhan: number[] } } };
     const w = k.noiDung.split(/\s+/);
-    for (const i of k.kieu.chuDong.nhan) if (w[i]) daNhan.push(w[i]);
+    for (const i of k.kieu.chuDong.nhan) if (w[i]) daNhan.push(w[i].replace(/[^\p{L}\p{N}]+$/u, ""));
   }
   if (d.phuDe.bat) thucHien({ loai: 'datPhuDe', thayDoi: { bat: false } } as Lenh, khoa);
   return { soCum: lenh.length, soTu: ds.length, tuKhoa: daNhan, thieu };

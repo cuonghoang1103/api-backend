@@ -54,7 +54,12 @@ const EMOJI_TU: Record<string, string> = {
   wow: '🤯', sốc: '😱', bất: '😮', ngờ: '😮', vui: '😄', buồn: '😢', yêu: '❤️', thích: '❤️', love: '❤️',
   mục: '🎯', tiêu: '🎯', thắng: '🏆', top: '🏆', số: '🔢', một: '1️⃣', hai: '2️⃣', ba: '3️⃣',
 };
-const TU_NOI_BAT = new Set([...Object.keys(EMOJI_TU), 'quan', 'trọng', 'nhất', 'luôn', 'không', 'bao', 'giờ', 'tuyệt', 'đối', 'cực', 'siêu', 'never', 'always', 'secret', 'best', 'worst']);
+/** Từ đáng nhấn (điểm cộng) — CHỈ từ tự mang nghĩa; âm tiết ghép (an, toàn, lập, trình, máy…) chỉ dùng cho emoji. */
+const TU_NOI_BAT = new Set([
+  'docker', 'container', 'containers', 'image', 'kubernetes', 'k8s', 'linux', 'python', 'git', 'code', 'server', 'cloud', 'web', 'api',
+  'lỗi', 'bug', 'sai', 'nhanh', 'chậm', 'tiền', 'free', 'money', 'triệu', 'tỷ', 'hacker', 'mẹo', 'idea', 'tip', 'wow', 'sốc', 'hot',
+  'nhất', 'tuyệt', 'cực', 'siêu', 'never', 'always', 'secret', 'best', 'worst',
+]);
 
 /** Emoji cho một từ (null nếu không có trong bảng). */
 export function emojiCho(w: string): string | null {
@@ -165,7 +170,7 @@ export interface TuyChonKinetic {
   R?: number;
   brand?: BrandMotion;
   tuKhoa?: string[];
-  /** Tối đa số từ mỗi lần hiện (1..4, mặc định 3). */
+  /** Tối đa số từ mỗi lần hiện (1..4, mặc định 2 — chữ to hơn). */
   toiDa?: number;
 }
 
@@ -178,7 +183,7 @@ export function lenhChuDongTuLoi(tu: Tu[], tuGiay: number, denGiay: number, kieu
   const doc = R < 0.8;
   const trong = tu.filter((x) => x.a >= tuGiay - 0.05 && x.a < denGiay);
   if (!trong.length) return [];
-  const cumTu = gomCum(trong, Math.max(1, Math.min(4, Math.round(o.toiDa ?? 3))));
+  const cumTu = gomCum(trong, Math.max(1, Math.min(4, Math.round(o.toiDa ?? 2))));
   let k = 0;
   const cumChiSo = cumTu.map((c) => c.map(() => k++));
   const nhanToan = new Set(chonTuKhoa(cumTu.flat().map((x) => x.w), cumChiSo, o.tuKhoa));
@@ -198,7 +203,7 @@ export function lenhChuDongTuLoi(tu: Tu[], tuGiay: number, denGiay: number, kieu
     const ds = cum.map((x) => x.w.trim().toLocaleUpperCase('vi'));
     const nhan = new Set<number>();
     cumChiSo[i].forEach((g, j) => { if (nhanToan.has(g)) nhan.add(j); });
-    const co = coVuaDong(R, ds, nhan, ph, doc ? 150 : 140, 0.86);
+    const co = coVuaDong(R, ds, nhan, ph, doc ? 170 : 150, 0.9);
     return {
       loai: 'themChu', noiDung: ds.join(' '), batDau: dau, ketThuc,
       kieu: {

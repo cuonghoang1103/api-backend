@@ -43,6 +43,7 @@ import * as hieu from './hieuVideo';
 import * as phongCach from './phongCach';
 import * as phienBan from './phienBan';
 import { visionKhungTuKiem } from './tuKiem';
+import { khungNhapThat } from './khungNhap';
 import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { docViral, ghiViral, taoMucViral } from './viral';
@@ -749,6 +750,10 @@ function dangKyIpc(): void {
   xuLy(KENH.viralGhi, async (id: unknown, b: unknown) => { const m = kiemMucId(id); return m ? ghiViral(hang.thuMucKetQua, m, b) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   // L3 — tự kiểm: Vision trên khung nền bản nháp (không đụng tệp, chỉ đọc khung renderer gửi).
   xuLy(KENH.tuKiemVision, (k: unknown, w: unknown, h: unknown) => visionKhungTuKiem(k, w, h));
+  xuLy(KENH.khungNhap, (id: unknown, v: unknown, t: unknown, phu: unknown) => {
+    const m = kiemMucId(id);
+    return m ? khungNhapThat(hang.thuMucKetQua, m, v, t, phu) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
   // L2 — học theo mẫu: đo mẫu trên máy ⇒ preset phong cách (chỉ số đo) ở userData/phong-cach.json.
   xuLy(KENH.phongCachHoc, async (y0: unknown) => {
     const y = (typeof y0 === 'object' && y0 ? y0 : {}) as Record<string, unknown>;

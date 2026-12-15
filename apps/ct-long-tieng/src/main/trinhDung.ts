@@ -729,7 +729,7 @@ async function ganAnhBia(ra: string, t: number, tam: string): Promise<void> {
 }
 
 /** Look hiệu lực từng clip (K1) ⇒ LUT tuyệt đối trong kho; thiếu LUT ⇒ chuỗi lỗi. */
-async function lookCuaClip(ds: Array<Look | undefined>): Promise<Array<{ look: Look; lut: string | null } | null> | string> {
+export async function lookCuaClip(ds: Array<Look | undefined>): Promise<Array<{ look: Look; lut: string | null } | null> | string> {
   const ra: Array<{ look: Look; lut: string | null } | null> = [];
   for (const l of ds) {
     if (!lookCoTacDung(l)) { ra.push(null); continue; }

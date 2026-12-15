@@ -7,12 +7,19 @@
  *    luật `shared/tuKiem.ts` + soát dự án sẵn có (`chaySoat` chỉ dự án: vùng an toàn, chồng chữ, chính tả, lệch phụ đề,
  *    im lặng theo từ). Lỗi gộp vào kết quả Soát ⇒ `sua_loi_soat` áp luôn (một bước ⌘Z). Đếm vòng theo lượt AI.
  *  - action "khung": ảnh khung ĐẦY ĐỦ (có chữ, lớp hình, ảnh, phụ đề, B-roll) ở ≤ 6 mốc — thứ `xem_khung` chưa vẽ.
+ *
+ * KHUNGDU (16/12): mốc nằm GIỮA chuyển cảnh, có video phủ (PiP / khung tròn / phông xanh / mặt nạ / góc máy multicam) hoặc
+ * có motion blur ⇒ phần video lấy từ `window.ctlt.khungNhap` (main/khungNhap.ts — xfade + video phủ + tmix + màu + look
+ * bằng chính bộ lọc của bản xuất; chuyển cảnh GL vẽ bằng shader như bản xuất). Mốc khác giữ khung màu thật một clip.
  *  - action "bao_cao": câu báo cáo cuối lượt ("Đã kiểm X vòng, còn Y lỗi không tự sửa được vì …").
  *
- * CHƯA vẽ (nói thật): phần TRỘN hai clip trong chuyển cảnh (mốc kiểm né chỗ nối), motion blur theo tốc độ, rò sáng động,
- * video phủ dạng khung nhỏ (PiP) và góc máy multicam, lớp "sau người" vẽ như lớp thường.
+ * CHƯA vẽ (nói thật): rò sáng / lớp phủ màu động (lấy một khung tĩnh), lớp "sau người" + xoá phông + mặt nạ hiệu ứng của
+ * clip (J3 tầng) vẽ như không có, Ken Burns của clip.
  */
-import { kichThuocXuat, type CauTg, type DuAn, type Lop } from '../../../shared/duAn';
+import { kichThuocXuat, tiLeKhung, type CauTg, type DuAn, type Lop } from '../../../shared/duAn';
+import { canKhungNhap, videoPhuTai } from '../../../shared/khungNhap';
+import { hopRotoCua, vungCuaLuong } from '../../../shared/lenhMatNa';
+import { khungRoto } from '../../../shared/matNaClip';
 import { tongDaiChuoi } from '../../../shared/chuoi';
 import { tuTrenTimeline, type Tu } from '../../../shared/phuDeDong';
 import { dinhGio, lenhSuaSoat, TEN_LOAI_SOAT, type HopChu, type LoiSoat } from '../../../shared/soatBanXuat';
@@ -70,8 +77,81 @@ async function napKhoAnh(n: NguCanhTroLy): Promise<KhoAnh> {
 
 interface KhungNhap { T: number; cv: HTMLCanvasElement; nen: HTMLCanvasElement; W: number; H: number; loi?: string }
 
-/** Khung NỀN ở giây dựng T: khung màu thật + video phủ kín khung (B-roll) đang hiện. */
-async function khungNen(n: NguCanhTroLy, T: number): Promise<{ cv: HTMLCanvasElement; W: number; H: number } | string> {
+/** Mặt nạ J3 của video phủ đang hiện ở T (PNG khung đầy đủ, alpha = vùng giữ) — CÙNG bộ vẽ với bản xuất (`xuatMatNa.ts`). */
+async function matNaPhuTai(n: NguCanhTroLy, T: number): Promise<Record<string, Uint8Array> | undefined> {
+  const ds = videoPhuTai(n.duAn, T).filter((v) => v.vungMatNa?.some((x) => !x.an));
+  if (!ds.length) return undefined;
+  const [{ MayMatNa }, { khoRotoCua }] = await Promise.all([import('../veMatNa'), import('../khoRoto')]);
+  const md = await window.ctlt.docDuAn(n.mucId);
+  const R = tiLeKhung(n.duAn.xuat.khung, md.rong ?? 1920, md.cao ?? 1080);
+  const w = R >= 1 ? 960 : Math.round(960 * R);
+  const h = Math.round(w / R);
+  const may = new MayMatNa();
+  const kho = khoRotoCua(n.mucId);
+  const ra: Record<string, Uint8Array> = {};
+  for (const v of ds) {
+    const x = vungCuaLuong(n.duAn, { loai: 'phu', id: v.id }, T);
+    if (!x) continue;
+    for (const m of x.vung.flatMap((y) => y.matNa)) { if (!m.roto) continue; const k = khungRoto(m.roto, x.tn); if (k >= 0) await kho.nap(m.roto, k, 8); }
+    const cv = document.createElement('canvas');
+    may.veTang(x.vung, x.tn, w, h, hopRotoCua(n.duAn, null, x.vung, x.tn, R), kho, cv);
+    const b = await new Promise<Blob | null>((res) => cv.toBlob(res, 'image/png'));
+    if (b) ra[v.id] = new Uint8Array(await b.arrayBuffer());
+  }
+  return ra;
+}
+
+/** Chuyển cảnh GL: vẽ shader trên hai bên chỗ nối main đưa (cùng `VeGL` với bản xuất); lỗi ⇒ null (main vẽ như mờ chéo). */
+async function veCanhGL(ds: Array<{ ten: string; p: number; a: string; b: string }>): Promise<Array<Uint8Array | null>> {
+  const { VeGL, taiShaderGL } = await import('../glChuyen');
+  // data: URL qua <img> (CSP chặn fetch data:); lật dọc ngay lúc tạo vì UNPACK_FLIP_Y_WEBGL không áp cho ImageBitmap.
+  const anh = async (u: string) => { const im = await napAnh(u); if (!im) throw new Error('Không giải mã được khung chỗ nối.'); return createImageBitmap(im, { imageOrientation: 'flipY' }); };
+  const ra: Array<Uint8Array | null> = [];
+  for (const c of ds) {
+    let v: InstanceType<typeof VeGL> | null = null;
+    try {
+      const [a, b] = await Promise.all([anh(c.a), anh(c.b)]);
+      v = new VeGL(a.width, a.height);
+      v.nap(await taiShaderGL(c.ten));
+      v.ve(a, b, c.p);
+      a.close();
+      b.close();
+      ra.push(new Uint8Array(await (await v.png()).arrayBuffer()));
+    } catch { ra.push(null); } finally { v?.huy(); }
+  }
+  return ra;
+}
+
+/** Khung nháp đủ phần video ở T (main/khungNhap.ts); chuỗi = lỗi (để lùi về khung một clip). */
+async function khungNhapDu(n: NguCanhTroLy, T: number): Promise<{ cv: HTMLCanvasElement; W: number; H: number; ghiChu: string[] } | string> {
+  const matNa = await matNaPhuTai(n, T).catch(() => undefined);
+  let r = await window.ctlt.khungNhap(n.mucId, n.duAn, T, matNa ? { matNa } : {});
+  if (r.ok && r.canhGL?.length) r = await window.ctlt.khungNhap(n.mucId, n.duAn, T, { ...(matNa ? { matNa } : {}), gl: await veCanhGL(r.canhGL) });
+  if (!r.ok || !r.url) return r.loi ?? 'Không dựng được khung nháp.';
+  const im = await napAnh(r.url);
+  if (!im) return 'Không giải mã được khung nháp.';
+  const cv = document.createElement('canvas');
+  cv.width = im.naturalWidth;
+  cv.height = im.naturalHeight;
+  cv.getContext('2d')!.drawImage(im, 0, 0);
+  return { cv, W: cv.width, H: cv.height, ghiChu: r.ghiChu ?? [] };
+}
+
+/** Ghi chú của một lượt gọi (số khung đi đường nháp đủ, phần vẽ gần đúng, lùi đường cũ) — gom để báo trong kết quả. */
+interface GhiNhap { so: number; ghi: Set<string> }
+const ghiMoi = (): GhiNhap => ({ so: 0, ghi: new Set() });
+const cauGhi = (g: GhiNhap): string => (g.so ? ` ${g.so} khung có trộn chuyển cảnh / video phủ / motion blur dựng bằng bộ lọc của bản xuất.` : '') + (g.ghi.size ? ` Gần đúng: ${[...g.ghi].slice(0, 4).join('; ')}.` : '');
+
+/**
+ * Khung NỀN ở giây dựng T. Giữa chuyển cảnh / có video phủ / có motion blur ⇒ khung nháp đủ (`khungNhapDu`); còn lại (hoặc
+ * đường đó lỗi) ⇒ khung màu thật một clip + B-roll phủ kín như trước.
+ */
+async function khungNen(n: NguCanhTroLy, T: number, gc: GhiNhap): Promise<{ cv: HTMLCanvasElement; W: number; H: number } | string> {
+  if (canKhungNhap(n.duAn, T).length) {
+    const x = await khungNhapDu(n, T).catch((e: unknown) => (e as Error).message);
+    if (typeof x !== 'string') { gc.so += 1; x.ghiChu.forEach((g) => gc.ghi.add(g)); return x; }
+    gc.ghi.add(`khung nháp đủ lỗi ở ${dinhGio(T)} (${x.slice(0, 120)}) ⇒ lùi về khung một clip, thiếu trộn chuyển cảnh / PiP`);
+  }
   const r = await window.ctlt.khungMau(n.mucId, n.duAn, T, 'mau');
   if (!r.ok || !r.url) return r.loi ?? 'Không lấy được khung.';
   const im = await napAnh(r.url);
@@ -94,8 +174,8 @@ async function khungNen(n: NguCanhTroLy, T: number): Promise<{ cv: HTMLCanvasEle
 const cauTai = (ds: CauTg[], T: number): string | null => ds.find((c) => c.batDau <= T && T < c.ketThuc)?.chu ?? null;
 
 /** Khung đầy đủ = nền + lớp phủ (chữ, hình, ảnh, phụ đề) vẽ bằng hàm của bản xuất. */
-async function khungDayDu(n: NguCanhTroLy, T: number, kho: KhoAnh): Promise<KhungNhap> {
-  const nen = await khungNen(n, T);
+async function khungDayDu(n: NguCanhTroLy, T: number, kho: KhoAnh, gc: GhiNhap): Promise<KhungNhap> {
+  const nen = await khungNen(n, T, gc);
   if (typeof nen === 'string') { const cv = document.createElement('canvas'); return { T, cv, nen: cv, W: 0, H: 0, loi: nen }; }
   const cv = document.createElement('canvas');
   cv.width = nen.W;
@@ -275,7 +355,8 @@ async function kiem(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQ
   dangKyFontKho((await window.ctlt.kho()).muc);
   await choFont(d);
   const kho = await bam('anhLop', () => napKhoAnh(n));
-  const khung = await bam('khung', () => songSong(moc, SONG_SONG, (T) => khungDayDu(n, T, kho)));
+  const gc = ghiMoi();
+  const khung = await bam('khung', () => songSong(moc, SONG_SONG, (T) => khungDayDu(n, T, kho, gc)));
   const ok = khung.filter((k) => k.W > 0);
   // Vision trên khung NỀN (chữ chưa phủ — chữ che kín mặt thì Vision không còn thấy mặt).
   let vis: Array<{ mat: Hop4[]; noiBat: Hop4 | null }> = ok.map(() => ({ mat: [], noiBat: null }));
@@ -326,7 +407,7 @@ async function kiem(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQ
 
   const soLoi = tatCa.filter((x) => x.muc === 'loi').length;
   const dong: string[] = [
-    `Tự kiểm vòng ${tt.vong}/${tt.toiDa} — bản dựng ${tron(tong, 1)} s${tu > 0 || den < tong ? ` (khoảng ${dinhGio(tu)}–${dinhGio(den)})` : ''}, ${ok.length}/${moc.length} khung nháp ${ok[0] ? `${ok[0].W}×${ok[0].H}` : ''}, ${vis.reduce((t, v) => t + (v.mat.length ? 1 : 0), 0)} khung thấy mặt; ${am ? 'tiếng đo từng kênh 0,5 s' : 'không đo được tiếng'}; ${tuTL ? 'có' : 'CHƯA có'} mốc từ. Mất ${doMat.tong} s.`,
+    `Tự kiểm vòng ${tt.vong}/${tt.toiDa} — bản dựng ${tron(tong, 1)} s${tu > 0 || den < tong ? ` (khoảng ${dinhGio(tu)}–${dinhGio(den)})` : ''}, ${ok.length}/${moc.length} khung nháp ${ok[0] ? `${ok[0].W}×${ok[0].H}` : ''}, ${vis.reduce((t, v) => t + (v.mat.length ? 1 : 0), 0)} khung thấy mặt; ${am ? 'tiếng đo từng kênh 0,5 s' : 'không đo được tiếng'}; ${tuTL ? 'có' : 'CHƯA có'} mốc từ. Mất ${doMat.tong} s.${cauGhi(gc)}`,
     `${soLoi} lỗi, ${tatCa.length - soLoi} cảnh báo; ${tatCa.filter((x) => x.sua.length).length} mục sửa tự động được.`,
   ];
   if (ghiChuVis) dong.push(ghiChuVis);
@@ -352,11 +433,12 @@ async function xemKhung(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ 
   await choFont(n.duAn);
   const kho = await napKhoAnh(n);
   const tong = tongDaiChuoi(n.duAn.chuoi);
-  const khung = await songSong(ds.map((t) => Math.min(Math.max(0, t), Math.max(0, tong - 0.05))), SONG_SONG, (T) => khungDayDu(n, T, kho));
+  const gc = ghiMoi();
+  const khung = await songSong(ds.map((t) => Math.min(Math.max(0, t), Math.max(0, tong - 0.05))), SONG_SONG, (T) => khungDayDu(n, T, kho, gc));
   const ok = khung.filter((k) => k.W > 0);
   if (!ok.length) return { loi: khung[0]?.loi ?? 'Không lấy được khung nào.' };
   return {
-    ketQua: `${ok.length} khung ĐẦY ĐỦ của bản dựng (giây dựng ${ok.map((k) => tron(k.T)).join(', ')}): màu thật + B-roll phủ kín + chữ, lớp hình, ảnh, phụ đề vẽ bằng hàm của bản xuất. Chưa có: phần trộn chuyển cảnh, motion blur, rò sáng động, PiP.`,
+    ketQua: `${ok.length} khung ĐẦY ĐỦ của bản dựng (giây dựng ${ok.map((k) => tron(k.T)).join(', ')}): màu thật + video phủ (B-roll, PiP, khung tròn, mặt nạ) + trộn chuyển cảnh + motion blur + chữ, lớp hình, ảnh, phụ đề vẽ bằng hàm của bản xuất.${cauGhi(gc)} Chưa có: rò sáng / lớp phủ động (khung tĩnh), lớp sau người / xoá phông, Ken Burns.`,
     anh: ok.map((k) => k.cv.toDataURL('image/jpeg', 0.8)),
   } as { ketQua: unknown };
 }

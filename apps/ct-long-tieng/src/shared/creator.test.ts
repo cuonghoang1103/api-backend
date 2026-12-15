@@ -4,7 +4,7 @@ import { apDung } from './lenh';
 import { batDauClip, tongDaiChuoi } from './chuoi';
 import { buocToc, daiDung, nguonTai, tocTai } from './toc';
 import { diemVelocity, khoangNhoe, mocVelocity } from './creator';
-import { gopXung, locNhip, locNhoe, locXung, locXungTinh, soKhungNhoe, xungTai } from './hieuUng';
+import { gopXung, locNhip, locNhoe, locNhoeDoThi, locXung, locXungTinh, soKhungNhoe, xungTai } from './hieuUng';
 import { timChoSfx } from './amTuDong';
 import { dungLenhXuat, gopBuocNgan, NGAN_BUOC } from './lenhXuat';
 
@@ -109,9 +109,13 @@ describe('K2 — hiệu ứng tại mốc + motion blur', () => {
 
   it('motion blur: số khung theo độ mạnh, chỉ bật ở đoạn nhanh / punch / chuyển cảnh', () => {
     expect([0, 0.25, 0.5, 1].map(soKhungNhoe)).toEqual([0, 3, 4, 6]);
-    expect(locNhoe(0.5, null)).toEqual(["tmix=frames=4:weights='1 1 1 1'"]);
-    expect(locNhoe(0.5, [[1, 2], [3, 3.5]])).toEqual(["tmix=frames=4:weights='1 1 1 1':enable='between(t,1,2)+between(t,3,3.5)'"]);
-    expect(locNhoe(0.5, [])).toEqual([]);
+    expect(locNhoe(0.5)).toEqual(["tmix=frames=4:weights='1 1 1 1'"]);
+    expect(locNhoeDoThi(0.5, null, '[a]', '[b]')).toEqual(["[a]tmix=frames=4:weights='1 1 1 1'[b]"]);
+    // KHUNGDU: không dùng enable của tmix (lệch 1–2 khung + mất khung) ⇒ nhánh tmix chồng lên đúng các khoảng.
+    expect(locNhoeDoThi(0.5, [[1, 2], [3, 3.5]], '[a]', '[b]')).toEqual([
+      '[a]split=2[b_g][b_p]', "[b_p]tmix=frames=4:weights='1 1 1 1'[b_t]", "[b_g][b_t]overlay=0:0:format=auto:enable='between(t,1,2)+between(t,3,3.5)'[b]",
+    ]);
+    expect(locNhoeDoThi(0.5, [], '[a]', '[b]')).toEqual(['[a]null[b]']);
     const d = apDung(duAnNhac(), { loai: 'velocityNhip', manh: 'vua', chuyen: 'zoom' }).duAn;
     const kh = khoangNhoe(d);
     expect(kh.length).toBeGreaterThan(8);

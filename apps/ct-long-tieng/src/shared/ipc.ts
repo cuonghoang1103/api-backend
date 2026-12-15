@@ -191,6 +191,8 @@ export const KENH = {
   hieuVideo: 'ctlt:hieu-video',
   // L3 — tự kiểm: Apple Vision trên khung nền của bản nháp (main/tuKiem.ts).
   tuKiemVision: 'ctlt:tu-kiem-vision',
+  // KHUNGDU — khung nháp đủ phần video (chuyển cảnh, video phủ / PiP, motion blur) cho tự kiểm + So sánh (main/khungNhap.ts).
+  khungNhap: 'ctlt:khung-nhap',
   // L2 — học theo mẫu: preset phong cách (main/phongCach.ts, userData/phong-cach.json).
   phongCachHoc: 'ctlt:phong-cach-hoc',
   phongCachDoc: 'ctlt:phong-cach-doc',
@@ -597,6 +599,11 @@ export interface CtltApi {
   hieuVideo(mucId: string, o?: { chay?: boolean; cho?: boolean; lamLai?: boolean; chepLoi?: boolean; anh?: boolean }): Promise<KetQuaHieuVideo>;
   /** L3 tự kiểm: mặt / người / vùng nổi bật (Apple Vision) của các khung BGRA W×H (≤ 64) — chuẩn 0..1 gốc trên-trái. */
   tuKiemVision(khung: Uint8Array[], W: number, H: number): Promise<{ ok: boolean; loi?: string; khung?: KhungVisionTuKiem[] }>;
+  /**
+   * KHUNGDU: khung nháp phần VIDEO ở giây dựng t bằng bộ lọc của bản xuất (trộn chuyển cảnh, video phủ / PiP, motion blur, màu,
+   * look) — JPEG cạnh ngắn 540. Chuyển cảnh GL ⇒ lượt đầu trả `canhGL` (hai bên chỗ nối) để renderer vẽ shader rồi gọi lại kèm `gl`.
+   */
+  khungNhap(mucId: string, duAn: DuAn, t: number, phu?: { matNa?: Record<string, Uint8Array>; gl?: Array<Uint8Array | null> }): Promise<{ ok: boolean; loi?: string; url?: string; canhGL?: Array<{ j: number; ten: string; p: number; a: string; b: string }>; ghiChu?: string[] }>;
   /** L2: học phong cách từ mục thư viện / tệp / link / ảnh / mô tả ⇒ preset (chỉ số đo) và lưu. */
   phongCachHoc(y: { mucId?: string; tep?: string; link?: string; anh?: string[]; moTa?: string; ten?: string }): Promise<{ ok: boolean; loi?: string; pc?: PhongCach; doMat?: Record<string, number> }>;
   phongCachDoc(): Promise<{ ds: PhongCach[]; tep: string; canhBao?: string }>;

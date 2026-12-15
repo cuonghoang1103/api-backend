@@ -238,15 +238,28 @@ export function locNhip(n: HieuUngNhip, moc: number[], W: number, H: number, fps
 }
 
 /**
- * K2 — motion blur kiểu trộn khung (frame blending): `tmix` trộn đều N khung liền nhau. `khoang` = các khoảng giây dựng
- * được nhoè (null = cả bài). Chỉ nhoè đoạn có chuyển động nhanh ⇒ đoạn nói chuyện vẫn nét và bản xuất không chậm thêm.
+ * K2 — motion blur kiểu trộn khung (frame blending): `tmix` trộn đều N khung liền nhau (khung ra = trung bình khung đó và
+ * N − 1 khung TRƯỚC). Bộ lọc trong chuỗi thẳng — cả bài, hoặc trên các khung đã chọn sẵn (khung nháp, `main/khungNhap.ts`).
  */
 export const soKhungNhoe = (manh: number): number => (manh > 0 ? Math.max(2, Math.min(6, 2 + Math.round(4 * manh))) : 0);
-export function locNhoe(manh: number, khoang: Array<[number, number]> | null): string[] {
+export function locNhoe(manh: number): string[] {
   const N = soKhungNhoe(manh);
-  if (!N || (khoang && !khoang.length)) return [];
-  const bat = khoang ? `:enable='${khoang.slice(0, 150).map(([a, b]) => `between(t,${s3(a)},${s3(b)})`).join('+')}'` : '';
-  return [`tmix=frames=${N}:weights='${Array(N).fill(1).join(' ')}'${bat}`];
+  return N ? [`tmix=frames=${N}:weights='${Array(N).fill(1).join(' ')}'`] : [];
+}
+
+/**
+ * Motion blur của bản xuất (đồ thị `vao` ⇒ `ra`). `khoang` = các khoảng giây dựng được nhoè (null = cả bài) — chỉ nhoè đoạn
+ * chuyển động nhanh ⇒ đoạn nói chuyện vẫn nét. Có khoảng ⇒ tmix ở NHÁNH PHỤ rồi chồng lên đúng các khoảng (overlay enable),
+ * KHÔNG dùng `enable` của chính tmix: ffmpeg giữ hàng khung của tmix cả lúc tắt ⇒ ngoài khoảng hình chậm 1–2 khung so với
+ * tiếng và mất khung (KHUNGDU đo 16/12: bản xuất 119,4 s nhoè chuyển cảnh ⇒ khung k = khung k−2, thiếu 1 khung).
+ */
+export function locNhoeDoThi(manh: number, khoang: Array<[number, number]> | null, vao: string, ra: string): string[] {
+  const tm = locNhoe(manh);
+  if (!tm.length || (khoang && !khoang.length)) return [`${vao}null${ra}`];
+  if (!khoang) return [`${vao}${tm[0]}${ra}`];
+  const k = ra.slice(1, -1);
+  const bat = khoang.slice(0, 150).map(([a, b]) => `between(t,${s3(a)},${s3(b)})`).join('+');
+  return [`${vao}split=2[${k}_g][${k}_p]`, `[${k}_p]${tm[0]}[${k}_t]`, `[${k}_g][${k}_t]overlay=0:0:format=auto:enable='${bat}'${ra}`];
 }
 
 /** Màu toàn bài: các bộ lọc nối tiếp (lut3d qua nhánh hoà trộn khi độ mạnh < 1). `lutTuyetDoi` = đường dẫn tuyệt đối. */

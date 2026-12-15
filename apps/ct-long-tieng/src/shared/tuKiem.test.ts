@@ -24,7 +24,7 @@ const hopChu = (d: DuAn, y0: number, y1: number): HopChu => {
 };
 
 describe('chọn mốc khung', () => {
-  it('lưới đều + mốc lớp chữ, né chuyển cảnh, không vượt trần', () => {
+  it('lưới đều + mốc lớp chữ + một mốc giữa chuyển cảnh, không vượt trần', () => {
     let d = duAnThu();
     d = apDung(d, { loai: 'catTai', t: 10 }, 20).duAn;
     d = apDung(d, { loai: 'suaClip', id: d.chuoi[1].id, chuyen: { kieu: 'mo', dai: 1 } }, 20).duAn;
@@ -32,7 +32,8 @@ describe('chọn mốc khung', () => {
     expect(ds.length).toBeGreaterThan(5);
     expect(ds.length).toBeLessThanOrEqual(TRAN_KHUNG);
     expect(ds.some((t) => Math.abs(t - 2.3) < 0.01)).toBe(true); // 0,3 s sau khi lớp chữ hiện
-    expect(ds.every((t) => Math.abs(t - 10) > 0.55)).toBe(true); // né ±0,55 s quanh chuyển cảnh
+    // KHUNGDU: khung nháp có trộn chuyển cảnh ⇒ có đúng một mốc giữa chỗ nối (lệch nhẹ sau mốc nối), không né nữa.
+    expect(ds.filter((t) => Math.abs(t - 10) < 0.25)).toEqual([10.2]);
     expect([...ds].sort((p, q) => p - q)).toEqual(ds);
     expect(chonMocKiem(d, 4, 6).every((t) => t >= 4 && t < 6)).toBe(true);
   });

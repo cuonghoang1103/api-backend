@@ -14,6 +14,7 @@ import type { Clip, DuAn } from './duAn';
 import type { Tu } from './phuDeDong';
 import { batDauClip, tongDaiChuoi } from './chuoi';
 import { daiDung } from './toc';
+import { giuaChuyenCanh } from './khungNhap';
 import { dinhGio, LANG_TOI_DA, vungAnToan, type HopChu, type LoiSoat, type SuaSoat } from './soatBanXuat';
 
 /** Hộp chuẩn 0..1 gốc trên-trái: [x, y, w, h] (như Vision `--hieu`). */
@@ -34,29 +35,24 @@ export const TRAN_KHUNG = 36;
 
 /**
  * Mốc (giây dựng) để lấy khung nháp: lưới đều (≥ 2 s một khung) + 0,3 s sau khi mỗi lớp chữ hiện (mỗi lớp được nhìn
- * ít nhất một lần) — né ±(nửa chuyển cảnh + 0,05 s) quanh mỗi chỗ nối có chuyển cảnh (khung màu thật chưa trộn hai
- * clip). Trả mảng tăng dần, ≤ `toiDa`.
+ * ít nhất một lần) + một mốc giữa mỗi chuyển cảnh (khung nháp có trộn hai clip — `shared/khungNhap.ts`). Trả mảng tăng
+ * dần, ≤ `toiDa`.
  */
 export function chonMocKiem(d: DuAn, tu = 0, den = Infinity, toiDa = TRAN_KHUNG): number[] {
   const tong = tongDaiChuoi(d.chuoi);
   const a = Math.max(0, tu);
   const b = Math.min(tong, den);
   if (b - a < 0.2) return [];
-  const dau = batDauClip(d.chuoi);
-  const ne = d.chuoi.map((c, i) => (i > 0 && c.chuyen ? { a: dau[i] - c.chuyen.dai / 2 - 0.05, b: dau[i] + c.chuyen.dai / 2 + 0.05 } : null)).filter((x): x is { a: number; b: number } => !!x);
-  const datNe = (t: number): number => {
-    const k = ne.find((x) => t > x.a && t < x.b);
-    if (!k) return t;
-    const sau = k.b + 0.02;
-    return sau < b ? sau : Math.max(a, k.a - 0.02);
-  };
+  // KHUNGDU (16/12): khung nháp đã vẽ phần trộn chuyển cảnh ⇒ không né chỗ nối nữa, còn THÊM một mốc giữa mỗi chuyển cảnh
+  // (khung đen / chữ che giữa lúc trộn). Mốc giữa chuyển cảnh được giữ trước khi lọc mốc sát nhau.
+  const giua = giuaChuyenCanh(d, a, b).slice(0, Math.floor(toiDa / 6));
   const lopMoc = d.lop.filter((l) => l.loai === 'chu' && !l.an && l.batDau < b && l.ketThuc > a).map((l) => Math.min(l.ketThuc - 0.05, Math.max(a, l.batDau) + 0.3));
-  const soLuoi = Math.max(2, Math.min(toiDa - Math.min(lopMoc.length, Math.floor(toiDa / 3)), Math.ceil((b - a) / 2)));
+  const soLuoi = Math.max(2, Math.min(toiDa - giua.length - Math.min(lopMoc.length, Math.floor(toiDa / 3)), Math.ceil((b - a) / 2)));
   const buoc = (b - a) / soLuoi;
   const luoi = Array.from({ length: soLuoi }, (_, i) => a + buoc * (i + 0.5));
-  const ds = [...luoi, ...lopMoc.slice(0, Math.floor(toiDa / 3))].map(datNe).filter((t) => t >= a && t < b).sort((p, q) => p - q);
+  const ds = [...luoi, ...lopMoc.slice(0, Math.floor(toiDa / 3))].filter((t) => t >= a && t < b && !giua.some((g) => Math.abs(g - t) < 0.25));
   const ra: number[] = [];
-  for (const t of ds) if (!ra.length || t - ra[ra.length - 1] >= 0.25) ra.push(tron(t, 3));
+  for (const t of [...ds, ...giua].sort((p, q) => p - q)) if (!ra.length || t - ra[ra.length - 1] >= 0.25 || giua.includes(t)) ra.push(tron(t, 3));
   return ra.slice(0, toiDa);
 }
 

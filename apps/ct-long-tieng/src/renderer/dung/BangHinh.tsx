@@ -124,7 +124,11 @@ export function LopVeHinh({ duAn, t, fw, fh, chon, datChon, thucHien }: {
   const lc = duAn.lop.find((l): l is LopHinh => l.id === chon && l.loai === 'hinh' && laKieuDuong(l.kieu) && !!l.diem && !l.an && l.batDau <= t && t < l.ketThuc);
   const tayNam = lc ? (() => {
     const { g, a, rong, cao } = bienDoi(lc, t);
-    return (lc.diem ?? []).map((d, i) => {
+    const ds0 = lc.diem ?? [];
+    // Đường tự do vẽ tay nhiều điểm: chỉ tay nắm hai đầu (đỡ rối), còn lại sửa bằng vẽ lại.
+    const chiSo = ds0.length > 16 ? [0, ds0.length - 1] : ds0.map((_, i) => i);
+    return chiSo.map((i) => {
+      const d = ds0[i];
       const lx = d[0] * rong * fw * g.tiLe, ly = d[1] * cao * fh * g.tiLe;
       return { i, x: g.x * fw + lx * Math.cos(a) - ly * Math.sin(a), y: g.y * fh + lx * Math.sin(a) + ly * Math.cos(a) };
     });
@@ -173,7 +177,7 @@ export function LopVeHinh({ duAn, t, fw, fh, chon, datChon, thucHien }: {
         <div className="hop-chon" style={{ inset: 0, border: 'none', boxShadow: 'none', cursor: 'default', pointerEvents: 'none' }}>
           {tayNam.map((p) => (
             <span key={p.i} className="tay" style={{ left: p.x - 5, top: p.y - 5, cursor: 'move', pointerEvents: 'auto' }} onPointerDown={(e) => keoDiem(e, p.i)}
-              data-goi-y={p.i === 0 ? 'Điểm đầu (đuôi)' : p.i === tayNam.length - 1 ? 'Điểm cuối (mũi)' : `Điểm ${p.i + 1}`} />
+              data-goi-y={p.i === 0 ? 'Điểm đầu (đuôi)' : p.i === (lc?.diem?.length ?? 0) - 1 ? 'Điểm cuối (mũi)' : `Điểm ${p.i + 1}`} />
           ))}
         </div>
       )}

@@ -486,7 +486,7 @@ export async function xuatChay(
       const args = dungLenhXuat({
         clip: clipXuat, amPhu: amPhuXuat, rong, cao, fps: 30, coTieng: d.amThanh.ranh !== 'tat', dsPhu, phuDeMem,
         maHoa, vtQ: process.platform === 'darwin' && process.arch === 'arm64', chatLuong: d.xuat.chatLuong, ra: `${ra}.part`,
-        xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null, lamRoGiong: !!d.amThanh.lamRoGiong },
+        xuLyAm: { khuNhieu: d.amThanh.khuNhieu, giamNhacKhiNoi: d.amThanh.giamNhacKhiNoi, lufs: d.amThanh.chuanHoa ? -14 : null, lamRoGiong: !!d.amThanh.lamRoGiong, ...(d.amThanh.lamSach ? { lamSach: d.amThanh.lamSach } : {}) },
         ...(mauXuat ? { mau: mauXuat } : {}),
         ...(coHieuUngNhip(d.hieuUngNhip) && mocNhip.length ? { nhip: { n: d.hieuUngNhip, moc: mocNhip } } : {}),
         ...(tangHoa.length ? { tangHoa } : {}),

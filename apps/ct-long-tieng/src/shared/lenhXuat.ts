@@ -8,6 +8,7 @@
  */
 import { bieuThucTheo, rutGon } from './reframe';
 import { BLEND_FFMPEG, giaiChuyen, laMauMacDinh, locChuyenDong, locMau, locNhip, locThemChuyen, type HieuUngNhip, type MauToanBai } from './hieuUng';
+import { chuoiLamSach, type LamSachThu } from './lamSachThu';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
 export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number; theo?: Array<{ t: number; x: number; y: number }> } | { kieu: 'nen-mo' };
@@ -67,6 +68,8 @@ export interface XuLyAmXuat {
   lufs: number | null;
   /** Làm rõ tiếng nói: lọc ù dưới 80 Hz, nâng dải hiện diện ~3 kHz, nén nhẹ, cân độ to từng câu (speechnorm). */
   lamRoGiong?: boolean;
+  /** "Làm sạch tiếng thu" (I3): có bước nào bật thì THAY khuNhieu + lamRoGiong — đúng chuỗi đã nghe thử A/B. */
+  lamSach?: LamSachThu;
 }
 
 
@@ -483,8 +486,10 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   if (coAmRa) {
     // Tiếng clip (giọng): khử ồn băng rộng, bám ồn nền thích nghi.
     // afftdn trả tiếng TRỄ đúng 1200 mẫu (25 ms ở 48 kHz, đo được ở cả ffmpeg 6.0 lẫn 8.1) ⇒ xén bù, rồi đệm lại cho đủ dài.
-    if (t.coTieng && xl.khuNhieu) { loc.push(`[ac]afftdn=nr=12:nf=-40:tn=1,atrim=start_sample=${TRE_KHU_NHIEU},asetpts=PTS-STARTPTS,apad=whole_dur=${s3(tong)}[acn]`); nhanAm = '[acn]'; }
-    if (t.coTieng && xl.lamRoGiong) {
+    const sach = t.coTieng && xl.lamSach ? chuoiLamSach(xl.lamSach, tong) : null;
+    if (sach) { loc.push(`[ac]${sach}[acs]`); nhanAm = '[acs]'; }
+    if (!sach && t.coTieng && xl.khuNhieu) { loc.push(`[ac]afftdn=nr=12:nf=-40:tn=1,atrim=start_sample=${TRE_KHU_NHIEU},asetpts=PTS-STARTPTS,apad=whole_dur=${s3(tong)}[acn]`); nhanAm = '[acn]'; }
+    if (!sach && t.coTieng && xl.lamRoGiong) {
       loc.push(`${nhanAm}highpass=f=80,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,speechnorm=e=4:r=0.0005:l=1[acr]`);
       nhanAm = '[acr]';
     }

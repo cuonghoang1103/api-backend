@@ -14,6 +14,7 @@ import { daiDung, dungTai, TEN_DUONG_CONG, type DuongCong } from './toc';
 import type { HieuUngNhip, MauToanBai } from './hieuUng';
 import { noiSuy, type KhoaHinh } from './hoatHinh';
 import { BA_CHIEU_MAC_DINH, type BaChieu } from './baChieu';
+import { chuanHoaLamSach, LS_MAC_DINH } from './lamSachThu';
 import { laTepLottie, laTepMoHinh, loiClipMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
 import { MAU_MOTION, taoMotion, type ThamSoMotion } from './motion';
 import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
@@ -77,7 +78,7 @@ export type Lenh =
   | { loai: 'dongBoTieng'; nguon: string; muc: string | null; lech?: number; toc?: number }
   | { loai: 'themGocMay'; nguon: string; muc: string; lech: number; toc?: number; vua?: 'phu' | 'khung'; thoiLuongMuc?: number }
   // Âm thanh, phụ đề, khung, xuất
-  | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean; lamRoGiong?: boolean }
+  | { loai: 'datAmThanh'; ranh?: RanhAm; amLuong?: number; khuNhieu?: boolean; giamNhacKhiNoi?: boolean; chuanHoa?: boolean; lamRoGiong?: boolean; lamSach?: Record<string, unknown> | null }
   | { loai: 'catKhoangLang'; khoang: Array<{ nguon: string; a: number; b: number }>; dem?: number }
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
   | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number }
@@ -131,7 +132,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   xoaVideoPhu: 'Xoá video phủ theo id.',
   dongBoTieng: 'THAY TIẾNG camera bằng tiếng mic rời (sau khi đồng bộ theo sóng âm — công cụ dong_bo_nguon tính lech/toc): mọi clip của nguon (\'\' = video chính, hoặc mã mục) phát tiếng của mục muc (tệp tiếng/video thư viện) tại giây lech + toc·t (t = giây nguồn), tiếng camera tắt; cắt/xoá/đổi tốc độ clip sau đó vẫn khớp. muc null = trả lại tiếng camera.',
   themGocMay: 'Thêm GÓC MÁY thứ hai đã khớp giờ: với mỗi clip (tốc độ 1) của nguon trên rãnh chính, chèn video phủ của mục muc đúng giờ t_muc = lech + toc·t (lech/toc từ dong_bo_nguon); vua phu (đổi hẳn sang góc 2 — sau đó cắt/xoá bớt video phủ để chỉ hiện góc 2 ở đoạn muốn) | khung (PiP). Tiếng góc 2 tắt. thoiLuongMuc = độ dài video góc 2 (để không chèn phần nó chưa ghi).',
-  datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok), lamRoGiong = làm rõ tiếng nói (lọc ù, nâng dải giọng, nén, cân độ to câu).',
+  datAmThanh: 'Chọn rãnh âm thanh (vi = chỉ giọng Việt / video gốc, viGoc = Việt + giọng gốc, tat = không tiếng), âm lượng 0..2; khuNhieu = khử ồn tiếng clip, giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói, chuanHoa = chuẩn hoá cả bản về −14 LUFS (chuẩn YouTube/TikTok), lamRoGiong = làm rõ tiếng nói (lọc ù, nâng dải giọng, nén, cân độ to câu). lamSach = "Làm sạch tiếng thu" (gộp đè lên cấu hình đang có; null = bỏ): {bat, khuOn, khuVang, tho, nen: "nhe"|"vua"|"manh"|false, eq: "giang-bai"|"nam"|"nu"|"mic-laptop"|false} — bật thì THAY khuNhieu + lamRoGiong ở bản xuất; đo + nghe thử bằng công cụ lam_sach_tieng.',
   catKhoangLang: 'Cắt bỏ khoảng lặng: khoang = các đoạn im (giây NGUỒN, theo mã nguồn clip; lấy từ dò khoảng lặng), giữ lại dem giây (mặc định 0,15) ở mỗi đầu cho tự nhiên; phần sau dồn lên.',
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt).',
@@ -605,7 +606,10 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return { duAn: r, ...(idMoi ? { idMoi } : {}) };
     }
     case 'datAmThanh':
-      return { duAn: chuanHoaDuAn({ ...d, amThanh: { ...d.amThanh, ...pick(L, ['ranh', 'amLuong', 'khuNhieu', 'giamNhacKhiNoi', 'chuanHoa', 'lamRoGiong']) } }) };
+      return { duAn: chuanHoaDuAn({ ...d, amThanh: {
+        ...d.amThanh, ...pick(L, ['ranh', 'amLuong', 'khuNhieu', 'giamNhacKhiNoi', 'chuanHoa', 'lamRoGiong']),
+        ...(lenh.lamSach === null ? { lamSach: undefined } : lenh.lamSach !== undefined ? { lamSach: chuanHoaLamSach(lenh.lamSach, d.amThanh.lamSach ?? LS_MAC_DINH) } : {}),
+      } }) };
     case 'catKhoangLang': {
       const dem = so(lenh.dem) ? Math.max(0, Math.min(1, lenh.dem)) : 0.15;
       const ds = (Array.isArray(lenh.khoang) ? lenh.khoang : []).filter((k) => k && typeof k.nguon === 'string' && so(k.a) && so(k.b) && k.b - k.a > 2 * dem + 0.1);

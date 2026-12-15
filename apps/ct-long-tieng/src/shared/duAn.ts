@@ -19,6 +19,7 @@ import { DAI_MAU, MAU_MAC_DINH, NHIP_MAC_DINH, type CheDoHoaTron, type DaiMau, t
 import { TEN_DUONG_CONG, TOC_MAX, TOC_MIN, type DuongCong } from './toc';
 import { BA_CHIEU_MAC_DINH, chuanHoaBaChieu, chuDemSo, moRongAnh, moRongChu, type BaChieu, type DemSo, type NeoChu, type ThiSai } from './baChieu';
 import { chuanHoaLottie, chuanHoaMoHinh, laTepLottie, laTepMoHinh, type LopLottie, type LopMoHinh } from './lopDong';
+import { chuanHoaLamSach, type LamSachThu } from './lamSachThu';
 
 export const TEP_DU_AN = 'du-an-chinh-sua.json';
 export const THU_MUC_TAI_NGUYEN = 'tai-nguyen';
@@ -317,7 +318,8 @@ export interface DuAn {
   /** Mốc đặt ở màn xem nguồn (giây nguồn của video chính). */
   mocNguon: number[];
   /** khuNhieu = khử ồn tiếng clip; giamNhacKhiNoi = nhạc nền tự lùi khi có tiếng nói; chuanHoa = cả bản về −14 LUFS. */
-  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean; lamRoGiong?: boolean };
+  /** lamSach = "Làm sạch tiếng thu" (I3, shared/lamSachThu.ts) — bật thì THAY khuNhieu + lamRoGiong ở bản xuất. */
+  amThanh: { ranh: RanhAm; amLuong: number; khuNhieu: boolean; giamNhacKhiNoi: boolean; chuanHoa: boolean; lamRoGiong?: boolean; lamSach?: LamSachThu };
   lop: Lop[];
   amPhu: AmPhu[];
   videoPhu: VideoPhu[];
@@ -703,6 +705,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
       ranh: mot(am.ranh, ['vi', 'viGoc', 'tat'] as const, 'vi'), amLuong: so(am.amLuong, 1, 0, 2),
       khuNhieu: bool(am.khuNhieu, false), giamNhacKhiNoi: bool(am.giamNhacKhiNoi, true), chuanHoa: bool(am.chuanHoa, false),
       ...(am.lamRoGiong === true ? { lamRoGiong: true } : {}),
+      ...(chuanHoaLamSach(am.lamSach) ? { lamSach: chuanHoaLamSach(am.lamSach) } : {}),
     },
     lop,
     amPhu: (() => {

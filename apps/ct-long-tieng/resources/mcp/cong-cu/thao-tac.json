@@ -1,0 +1,29 @@
+[
+  {
+    "name": "thao_tac",
+    "description": "THAO TÁC APP không phải lệnh dự án (sửa dự án = thuc_hien_lenh). hanhDong: tua {t} = đưa ĐẦU PHÁT tới giây dựng t (\"1:05\" được) để người dùng xem ngay chỗ đó, không đổi dự án | tach_giong_nhac {nguon?} = tách giọng / nhạc nền bằng Demucs trên máy (chạy nền vài phút; gọi lại để xem tiến độ; xong thì suaClip {id, amNguon: \"giong\" | \"nhac\" | \"goc\"}) | nhap_anh {duongDan, batDau?, ketThuc?, dai?, suotVideo?, x?, y?, rong?, ten?} = chép ảnh / logo PNG JPG WebP SVG, hoạt hình Lottie .json hoặc mô hình .glb từ ĐƯỜNG DẪN TUYỆT ĐỐI người dùng nói rõ (không đoán, không dò thư mục; thiếu thì hỏi) vào dự án rồi chèn lớp — một bước ⌘Z; ảnh mặc định ở góc trên phải như logo (x 0.86, y 0.14, rong 0.16), từ đầu phát 4 s, suotVideo true = cả video | luu_cong_thuc {ten, prompt, cheDo?} = lưu \"Công thức của tôi\" để chạy lại bằng chay_cong_thuc (không ghi đè tên đã có) | ma_hoa {ma: tu-dong | phan-mem | hevc} = bộ mã hoá cho các lần xuất sau trên máy này | hien_tep {ten} = mở Finder tại tệp xuất (tên từ trang_thai_xuat).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "hanhDong": { "type": "string", "enum": ["tua", "tach_giong_nhac", "nhap_anh", "luu_cong_thuc", "ma_hoa", "hien_tep"] },
+        "t": { "type": ["number", "string"], "description": "tua: giây dựng (số hoặc \"1:05\")." },
+        "nguon": { "type": "string", "description": "tach_giong_nhac: mã nguồn (bỏ trống = video chính)." },
+        "duongDan": { "type": "string", "description": "nhap_anh: đường dẫn tuyệt đối hoặc ~/… do người dùng đưa." },
+        "batDau": { "type": ["number", "string"] },
+        "ketThuc": { "type": ["number", "string"] },
+        "dai": { "type": "number" },
+        "suotVideo": { "type": "boolean" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "rong": { "type": "number" },
+        "ten": { "type": "string", "description": "nhap_anh: tên lớp; luu_cong_thuc: tên công thức (≤ 40 ký tự); hien_tep: tên tệp xuất." },
+        "prompt": { "type": "string", "description": "luu_cong_thuc: câu nhờ đầy đủ sẽ chạy lại (≤ 4000 ký tự)." },
+        "cheDo": { "type": "string", "enum": ["sua", "y-tuong", "dung-nhap", "hook"] },
+        "ma": { "type": "string", "enum": ["tu-dong", "phan-mem", "hevc"] }
+      },
+      "required": ["hanhDong"],
+      "additionalProperties": false
+    },
+    "hetGioMs": 60000
+  }
+]

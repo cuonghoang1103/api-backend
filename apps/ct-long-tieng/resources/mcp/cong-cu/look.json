@@ -6,7 +6,7 @@
   },
   {
     "name": "ap_look",
-    "description": "Áp LOOK điện ảnh 1 chạm (LUT kho + hạt phim động + halation/bloom + tối viền + quang sai màu + khung đen letterbox): preset cinematic | vlog-am | tech-toi | phim-am | phim-lanh | moody | bac-au | den-trang; null = bỏ look (với clip: về theo look dự án); \"khong\" = cố ý không look (clip ghi đè look dự án); \"giu\" = giữ preset, chỉ chỉnh thayDoi. cuongDo 0..1 (mặc định 1). pham_vi \"du-an\" (mặc định) | \"clip\" (clip ở đầu phát) | id clip. thayDoi (tuỳ chọn, áp sau preset): {lut, lutManh, hat 0..1, hatCo 1..4, quang 0..1 (halation), bloom 0..1, toiVien 0..1, vienMau 0..1 (quang sai), khungDen \"\"|\"2.39\"|\"2\"|\"1.85\"}. Xem trước khớp bản xuất; chữ/phụ đề không bị hạt. Một lượt = một bước ⌘Z. Khung dọc thường nên khungDen \"\".",
+    "description": "Áp LOOK điện ảnh 1 chạm (LUT kho + hạt phim động + halation/bloom + tối viền + quang sai màu + khung đen letterbox): preset cinematic | vlog-am | tech-toi | phim-am | phim-lanh | moody | bac-au | den-trang; null = bỏ look (với clip: về theo look dự án); \"khong\" = cố ý không look (clip ghi đè look dự án); \"giu\" = giữ preset, chỉ chỉnh thayDoi. cuongDo 0..1 (mặc định 1). pham_vi \"du-an\" (mặc định) | \"clip\" (clip ở đầu phát) | id clip. thayDoi (tuỳ chọn, áp sau preset): {lut, lutManh, hat 0..1, hatCo 1..4, quang 0..1 (halation), bloom 0..1, toiVien 0..1, vienMau 0..1 (quang sai), khungDen \"\"|\"2.39\"|\"2\"|\"1.85\"}. Xem trước khớp bản xuất; chữ/phụ đề không bị hạt. Một lượt = một bước ⌘Z. Khung dọc thường nên khungDen \"\". Nhờ chung chung (\"cho đẹp\", \"chuyên nghiệp\") ⇒ đưa 2–3 preset đánh số cho người dùng chọn trước khi áp.",
     "inputSchema": {
       "type": "object",
       "properties": {

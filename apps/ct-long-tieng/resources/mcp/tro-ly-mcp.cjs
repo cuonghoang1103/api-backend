@@ -95,7 +95,7 @@ const CONG_CU = [
   },
   {
     name: 'mo_xuat',
-    description: 'XUẤT video thật bằng ffmpeg trên máy (tệp MỚI cạnh video gốc, không ghi đè). preset = tiktok | reels | shorts | youtube | vuong, hoặc mảng để xuất nhiều tỉ lệ một lần (vd ["tiktok","youtube"]); "am_thanh" = bản CHỈ TIẾNG cho podcast (dinhDangTieng m4a mặc định | mp3 | wav; cùng trộn tiếng + chuẩn LUFS như bản video). Không preset ⇒ theo khung/chatLuong (có thể truyền khung goc|16:9|9:16|1:1, chatLuong 720p|1080p — đổi luôn cài đặt dự án). tuXuat false ⇒ chỉ mở hộp cho người dùng bấm. Trả ngay; theo dõi bằng trang_thai_xuat.',
+    description: 'XUẤT video thật bằng ffmpeg trên máy (tệp MỚI cạnh video gốc, không ghi đè). preset = tiktok | reels | shorts | youtube | vuong, hoặc mảng để xuất nhiều tỉ lệ một lần (vd ["tiktok","youtube"]); "am_thanh" = bản CHỈ TIẾNG cho podcast (dinhDangTieng m4a mặc định | mp3 | wav; cùng trộn tiếng + chuẩn LUFS như bản video). Không preset ⇒ theo khung/chatLuong (có thể truyền khung goc|16:9|9:16|1:1, chatLuong 720p|1080p — đổi luôn cài đặt dự án). tuXuat false ⇒ chỉ mở hộp cho người dùng bấm. Trả ngay; theo dõi bằng trang_thai_xuat. Người dùng chưa nói nền tảng / khung ("xuất để đăng") mà dự án chưa đặt khung ⇒ hỏi lại kèm 2–3 phương án đánh số (vd 1) TikTok 9:16 2) YouTube 16:9 3) cả hai) trước khi xuất.',
     inputSchema: { type: 'object', properties: { preset: { anyOf: [{ type: 'string', enum: ['tiktok', 'reels', 'shorts', 'youtube', 'vuong', 'am_thanh'] }, { type: 'array', items: { type: 'string', enum: ['tiktok', 'reels', 'shorts', 'youtube', 'vuong', 'am_thanh'] } }] }, dinhDangTieng: { type: 'string', enum: ['m4a', 'mp3', 'wav'] }, khung: { type: 'string', enum: ['goc', '16:9', '9:16', '1:1'] }, chatLuong: { type: 'string', enum: ['720p', '1080p'] }, tuXuat: { type: 'boolean' } }, additionalProperties: false },
   },
   {
@@ -130,7 +130,7 @@ const CONG_CU = [
   },
   {
     name: 'tu_dung',
-    description: 'Chạy công cụ "Tự dựng một lệnh" (dung-video trên máy: chuẩn hoá, cắt lặng, làm sạch tiếng, phụ đề, intro/outro) cho video chính ⇒ ra bản dựng xong RIÊNG (không sửa timeline này). khung ca-hai | doc | ngang, tieuDe, ngonNgu vi|en, nhanh, giuLang, khongPhuDe, nhapThuVien (nhập kết quả vào thư viện). Mất vài phút.',
+    description: 'Chạy công cụ "Tự dựng một lệnh" (dung-video trên máy: chuẩn hoá, cắt lặng, làm sạch tiếng, phụ đề, intro/outro) cho video chính ⇒ ra bản dựng xong RIÊNG (không sửa timeline này). khung ca-hai | doc | ngang, tieuDe, ngonNgu vi|en, nhanh, giuLang, khongPhuDe, nhapThuVien (nhập kết quả vào thư viện). Mất vài phút. Chưa rõ độ dài / nền tảng / phong cách ⇒ hỏi lại bằng 2–3 phương án đánh số trước khi dựng.',
     inputSchema: { type: 'object', properties: { khung: { type: 'string', enum: ['ca-hai', 'doc', 'ngang'] }, tieuDe: { type: 'string' }, ngonNgu: { type: 'string', enum: ['vi', 'en'] }, nhanh: { type: 'boolean' }, giuLang: { type: 'boolean' }, khongPhuDe: { type: 'boolean' }, nhapThuVien: { type: 'boolean' } }, additionalProperties: false },
   },
   {

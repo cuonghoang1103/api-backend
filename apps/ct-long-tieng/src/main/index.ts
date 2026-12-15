@@ -68,6 +68,7 @@ import { chayDenHanDangBai, chayNenDangBai, dangKyIpcDangBai, khoiTaoDangBai } f
 import { xuatStems } from './xuatVai';
 import { CO_GO_LOI, quyetDinhCongGoLoi } from './congGoLoi';
 import { MA_DAI_THU, anCuaSoThu, laAppThu, tieuDeThu } from './cheDoThu';
+import { kiemDuongDanNhap } from './duongDanNhap';
 
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 /** Chế độ NỀN của hàng đợi dựng đêm (launchd gọi): không cửa sổ, không Dock, chạy một lượt rồi thoát. */
@@ -461,6 +462,15 @@ function dangKyIpc(): void {
     const p = r.filePaths[0];
     if (r.canceled || !p) return { ok: false };
     try { return { ok: true, ...(await dung.chepAnhVaoMuc(hang.thuMucKetQua, m, p)) }; } catch (e) { return { ok: false, loi: (e as Error).message }; }
+  });
+  // L4: Trợ lý / Claude Code chèn ảnh / logo / Lottie / .glb theo ĐƯỜNG DẪN người dùng đưa (không hộp chọn tệp).
+  // kiemDuongDanNhap chặn đường dẫn tương đối / ẩn / không phải tệp; chepAnhVaoMuc kiểm đuôi + nội dung thật + cỡ.
+  xuLy(KENH.anhTuDuongDan, async (id: unknown, duongDan: unknown) => {
+    const m = kiemMucId(id);
+    if (!m) return { ok: false, loi: 'Mã mục không hợp lệ.' };
+    const k = await kiemDuongDanNhap(duongDan);
+    if ('loi' in k) return { ok: false, loi: k.loi };
+    try { return { ok: true, ...(await dung.chepAnhVaoMuc(hang.thuMucKetQua, m, k.p)) }; } catch (e) { return { ok: false, loi: (e as Error).message }; }
   });
   xuLy(KENH.kho, () => docKho());
   xuLy(KENH.khoTai, (id: unknown) => taiMucKho(id));

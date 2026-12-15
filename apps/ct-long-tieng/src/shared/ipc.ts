@@ -95,6 +95,7 @@ export const KENH = {
   docDuAn: 'ctlt:doc-du-an',
   luuDuAn: 'ctlt:luu-du-an',
   chonAnhLop: 'ctlt:chon-anh-lop',
+  anhTuDuongDan: 'ctlt:anh-tu-duong-dan',
   docAnhLop: 'ctlt:doc-anh-lop',
   taoDoSau: 'ctlt:tao-do-sau',
   xuatMo: 'ctlt:xuat-mo',
@@ -435,6 +436,8 @@ export interface CtltApi {
   luuDuAn(mucId: string, duAn: DuAn): Promise<KetQuaThaoTac>;
   /** Chọn ảnh/logo bằng hộp thoại ⇒ main chép vào `<mục>/tai-nguyen/`, trả tên + data URL để vẽ. */
   chonAnhLop(mucId: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
+  /** Như chonAnhLop nhưng theo ĐƯỜNG DẪN (Trợ lý / Claude Code: `thao_tac {hanhDong: "nhap_anh"}`) — main kiểm đường dẫn (main/duongDanNhap.ts). */
+  anhTuDuongDan(mucId: string, duongDan: string): Promise<{ ok: boolean; loi?: string; tep?: string; url?: string }>;
   docAnhLop(mucId: string, tep: string): Promise<string | null>;
   /** Bản đồ chiều sâu của ảnh lớp (parallax 2.5D): `ai` = Depth Anything V2 trên máy (cần gói do-sau), `nhanh` = tách người + dốc dọc. */
   taoDoSau(mucId: string, tep: string, cach: 'ai' | 'nhanh'): Promise<{ ok: boolean; loi?: string; tep?: string; cach?: 'ai' | 'tach-nguoi' | 'doc'; thieuMoHinh?: string[] }>;

@@ -37,7 +37,7 @@
  },
  {
   "name": "de_xuat_dung",
-  "description": "BƯỚC 2. Lưu / đọc / xoá BẢN ĐỀ XUẤT DỰNG của dự án đang mở — KHÔNG sửa timeline. Bạn viết kịch bản theo cảnh (hook, ý chính, kết, kêu gọi) và chọn đoạn hay dựa trên lời nói + khung hình, rồi gọi { deXuat: {...} } để lưu: bản đề xuất hiện trong app cho người dùng duyệt / sửa và bấm \"Dựng theo đề xuất\". Chế độ \"chỉ đề xuất\" DỪNG ở bước này và tóm tắt bản đề xuất cho người dùng. { hanhDong: \"doc\" } đọc bản đang lưu (người dùng có thể đã sửa); { hanhDong: \"xoa\" } xoá.",
+  "description": "BƯỚC 2. Lưu / đọc / xoá BẢN ĐỀ XUẤT DỰNG của dự án đang mở — KHÔNG sửa timeline. Bạn viết kịch bản theo cảnh (hook, ý chính, kết, kêu gọi) và chọn đoạn hay dựa trên lời nói + khung hình, rồi gọi { deXuat: {...} } để lưu: bản đề xuất hiện trong app cho người dùng duyệt / sửa và bấm \"Dựng theo đề xuất\". Chế độ \"chỉ đề xuất\" DỪNG ở bước này và tóm tắt bản đề xuất cho người dùng. { hanhDong: \"doc\" } đọc bản đang lưu (người dùng có thể đã sửa); { hanhDong: \"xoa\" } xoá. Người dùng chưa nói độ dài / nền tảng / phong cách mà không suy ra chắc ⇒ hỏi lại kèm 2–3 phương án đánh số TRƯỚC khi đề xuất.",
   "inputSchema": {
    "type": "object",
    "properties": {

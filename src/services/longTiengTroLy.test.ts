@@ -14,8 +14,9 @@ import { fileURLToPath } from 'node:url';
 import { prisma } from '../config/database.js';
 import { runAgentTurn, type AgentEvent } from './agent/turn.js';
 import {
-  CONG_CU_TRO_LY, LoiThanTroLy, TRAN_MO_TA, dungHeThongTroLy, kiemThanTroLy, tenTrongDanhSach,
+  CONG_CU_TRO_LY, LoiThanTroLy, TRAN_HUONG_DAN, TRAN_MO_TA, TRAN_SCHEMA, TRAN_SO_CONG_CU, dungHeThongTroLy, kiemThanTroLy, tenTrongDanhSach,
 } from './longTiengTroLy.js';
+import vm from 'node:vm';
 
 delete process.env.GWAI_BASE_URL; delete process.env.GWAI_API_KEY;
 
@@ -43,6 +44,35 @@ test('danh sách trắng KHỚP đúng bộ tool app khai (thêm tool ở app �
   assert.deepEqual(thieu, [], `tool của app CHƯA có trong danh sách trắng: ${thieu.join(', ')}`);
   assert.deepEqual(thua, [], `danh sách trắng có tên app KHÔNG còn khai: ${thua.join(', ')}`);
   assert.equal(new Set(CONG_CU_TRO_LY).size, CONG_CU_TRO_LY.length, 'trùng tên');
+});
+
+/** Mọi tool app khai (gốc + cong-cu/*.json, trừ chiNgoai) kèm mô tả + schema — để kiểm trần mô tả / schema / số lượng. */
+function congCuDayDuCuaApp(): Array<{ name: string; description: string; inputSchema: unknown }> {
+  const thuMuc = path.join(MCP, 'cong-cu');
+  const ds: Array<{ name: string; description: string; inputSchema: unknown; chiNgoai?: boolean }> = [];
+  for (const f of fs.readdirSync(thuMuc).filter((x) => x.endsWith('.json')).sort()) ds.push(...JSON.parse(fs.readFileSync(path.join(thuMuc, f), 'utf8')));
+  return ds.filter((c) => !c.chiNgoai);
+}
+
+test('L4 — trần: số tool ≤ TRAN_SO_CONG_CU (tuyến OpenAI), mô tả ≤ TRAN_MO_TA, schema ≤ TRAN_SCHEMA (vượt là bị cắt / từ chối lặng lẽ)', { skip: !fs.existsSync(MCP) && 'không có mã app' }, () => {
+  assert.ok(tenCongCuCuaApp().length <= TRAN_SO_CONG_CU, `app khai ${tenCongCuCuaApp().length} tool > ${TRAN_SO_CONG_CU} — gộp tool mới vào hanhDong của tool sẵn có`);
+  assert.ok(CONG_CU_TRO_LY.length <= TRAN_SO_CONG_CU);
+  for (const c of congCuDayDuCuaApp()) {
+    assert.ok(c.description.length <= TRAN_MO_TA, `mô tả ${c.name} dài ${c.description.length} > ${TRAN_MO_TA}`);
+    assert.ok(JSON.stringify(c.inputSchema).length <= TRAN_SCHEMA, `schema ${c.name} quá lớn`);
+  }
+});
+
+test('L4 — HUONG_DAN của app không vượt TRAN_HUONG_DAN (trước đây 21,6k > 16k ⇒ CuongMini mất đuôi lời dặn)', { skip: !fs.existsSync(MCP) && 'không có mã app' }, () => {
+  const src = fs.readFileSync(path.join(GOC, 'apps/ct-long-tieng/src/main/troLy.ts'), 'utf8');
+  const a = src.indexOf('export const HUONG_DAN = [');
+  const b = src.indexOf("].join('\\n')", a);
+  assert.ok(a > 0 && b > a, 'không tìm thấy HUONG_DAN trong troLy.ts');
+  const ds = vm.runInNewContext(src.slice(a + 'export const HUONG_DAN = '.length, b + 1)) as string[];
+  const hd = ds.join('\n');
+  assert.ok(hd.length > 4000, `đọc HUONG_DAN ra quá ngắn (${hd.length}) — khuôn đọc hỏng?`);
+  assert.ok(hd.length <= TRAN_HUONG_DAN, `HUONG_DAN dài ${hd.length} > TRAN_HUONG_DAN ${TRAN_HUONG_DAN}`);
+  assert.match(hd, /HỎI TRƯỚC KHI SỬA LỚN/);
 });
 
 test('tenTrongDanhSach: nhận tên ngắn + tên mcp__ctlt__, từ chối mọi thứ khác', () => {
@@ -90,7 +120,7 @@ test('kiemThanTroLy: thiếu messages/tools, quá nhiều tin ⇒ lỗi đúng m
   });
   assert.deepEqual(ok.tools.map((t) => t.name), ['mcp__ctlt__doc_du_an', 'mcp__ctlt__xem_khung'], 'trùng tên bị gộp');
   assert.equal(ok.tools[0]!.description.length, TRAN_MO_TA);
-  assert.equal(ok.huongDan.length, 16_000);
+  assert.equal(ok.huongDan.length, TRAN_HUONG_DAN);
 });
 
 test('prompt: luật của máy chủ đứng TRƯỚC hướng dẫn của app (được rào), dòng HÔM NAY ở cuối', () => {

@@ -86,6 +86,8 @@ export const CONG_CU_TRO_LY: readonly string[] = Object.freeze([
   'lam_viral',
   // cong-cu/hieu.json (L1 — chỉ mục hiểu video: cảnh, lời, âm, highlight dự đoán)
   'hieu_video',
+  // cong-cu/thao-tac.json (L4 — thao tác app ngoài lớp lệnh: tua, tách giọng/nhạc, chèn ảnh theo đường dẫn, lưu công thức…)
+  'thao_tac',
   // cong-cu/ung-dung.json (mo_du_an là `chiNgoai` — chỉ Claude Code ngoài app, Trợ lý trong app không có)
   'trang_thai_app', 'danh_sach_muc',
 ]);
@@ -108,7 +110,13 @@ export const TRAN_THAN_BYTE = 9_000_000;
 export const TRAN_SO_TIN = 600;
 export const TRAN_MO_TA = 2_000;
 export const TRAN_SCHEMA = 16_000;
-export const TRAN_HUONG_DAN = 16_000;
+/**
+ * HUONG_DAN của app (`apps/ct-long-tieng/src/main/troLy.ts`) đã vượt 16.000 ký tự từ đợt K (16/12/2026 đo 21,6k) ⇒ trần
+ * cũ CẮT CỤT phần đuôi (màu nhiều lớp, mặt nạ, roto, model AI…) mà không báo. `longTiengTroLy.test.ts` đối chiếu độ dài thật.
+ */
+export const TRAN_HUONG_DAN = 32_000;
+/** Trần số tool một lượt: tuyến OpenAI (bậc lùi cuối `gpt-6-sol`) từ chối > 128 tools ⇒ app thêm tool phải gộp vào `hanhDong`. */
+export const TRAN_SO_CONG_CU = 128;
 /** Mức nỗ lực của lượt ⇒ trần bước MỘT việc (60 lời gọi tool) — dựng trọn từ một câu cần cỡ 20–40. */
 export const MUC_NO_LUC_TRO_LY = 'cao';
 
@@ -136,7 +144,7 @@ export function kiemThanTroLy(raw: unknown): ThanTroLy {
   if (b.messages.length > TRAN_SO_TIN) throw new LoiThanTroLy(`Hội thoại quá dài (${b.messages.length} tin) — bấm "Cuộc mới".`, 'TRO_LY_QUA_DAI', 413);
 
   if (!Array.isArray(b.tools) || b.tools.length === 0) throw new LoiThanTroLy('Thiếu "tools".', 'TRO_LY_THIEU_CONG_CU');
-  if (b.tools.length > CONG_CU_TRO_LY.length) throw new LoiThanTroLy('Quá nhiều công cụ.', 'TRO_LY_CONG_CU_LA');
+  if (b.tools.length > Math.min(CONG_CU_TRO_LY.length, TRAN_SO_CONG_CU)) throw new LoiThanTroLy('Quá nhiều công cụ.', 'TRO_LY_CONG_CU_LA');
   const tools: ToolMcpNgoai[] = [];
   const la: string[] = [];
   const daCo = new Set<string>();

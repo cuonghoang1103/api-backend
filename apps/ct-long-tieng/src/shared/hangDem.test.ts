@@ -54,6 +54,13 @@ describe('EX hằng ngày: chọn đoạn Reel / TikTok', () => {
     expect(tiktok.b).toBeLessThanOrEqual(33);
     expect(tiktok.b - tiktok.a).toBeGreaterThanOrEqual(20);
   });
+  it('từ lỗi tiếng Việt phải đứng riêng: "mô phỏng" không phải "hỏng"', () => {
+    const ds = cau([[0.5, 8, 'Phần cứng được mô phỏng, rồi cài OS.'], [8.5, 20, 'Giờ mình cố ý gõ sai tên ảnh.'], [21, 32, 'Docker báo lỗi pull access denied.']]);
+    const { tiktok } = chonDoanEx(ds, 33);
+    expect(tiktok.ly).toContain('cố ý');
+    expect(tiktok.ly).not.toContain('mô phỏng');
+    expect(chonDoanEx(cau([[0.5, 8, 'Máy ảo mô phỏng phần cứng.'], [9, 30, 'Saigon nắng.']]), 33).tiktok.ly).not.toContain('lỗi cố ý');
+  });
   it('không có lời ⇒ theo thời gian', () => {
     const { reel, tiktok } = chonDoanEx([], 100);
     expect(reel).toMatchObject({ a: 0, b: 60 });

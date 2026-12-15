@@ -45,6 +45,9 @@ import { randomUUID } from 'node:crypto';
 const MOCK = process.argv.includes('--mock') || process.env.CTLT_MOCK === '1';
 /** Chế độ NỀN của hàng đợi dựng đêm (launchd gọi): không cửa sổ, không Dock, chạy một lượt rồi thoát. */
 const HANG_DEM = process.argv.includes('--hang-dem');
+// Không có cửa sổ hiện ⇒ Chromium coi cửa sổ ẩn là nền và hãm timer. Tiến trình nền đã ưu tiên thấp sẵn
+// (taskpolicy -b) nên tắt hãm là an toàn. (canvas.toBlob vẫn chậm vì chờ "lúc rảnh" — vá riêng trong hangDem.ts.)
+if (HANG_DEM) for (const c of ['disable-renderer-backgrounding', 'disable-background-timer-throttling', 'disable-backgrounding-occluded-windows']) app.commandLine.appendSwitch(c);
 const DEV_URL = process.env.CTLT_DEV_URL ?? null;
 const GOC_APP = DEV_URL ? new URL(DEV_URL).origin : `${SCHEME_APP}://app`;
 

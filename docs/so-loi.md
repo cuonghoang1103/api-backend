@@ -5,6 +5,34 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (G4 hàng đợi dựng đêm): lượt nền chạy bằng launchd treo vĩnh viễn ở "Nhập thư viện"
+- **Triệu chứng:** `launchctl kickstart` lượt đêm: log dừng ở "g4-thu-dem.mp4: Nhập thư viện", CPU 0 %, không lỗi; cùng lệnh `--hang-dem` gõ từ terminal thì chạy hết. `sample` cho thấy luồng kẹt trong `__open_nocancel` (opendir).
+- **Nguyên nhân:** thư viện thử nằm trong `~/Documents` — macOS (TCC) chặn tiến trình do launchd mở mà chưa được cấp quyền "Tệp và Thư mục": `open()` treo chờ hộp thoại cho phép (lúc 1 giờ sáng không ai bấm). Chạy từ terminal thì quyền đi theo app terminal nên không lộ. `apps/ct-long-tieng/src/main/hangDem.ts` `luot()` đọc thư viện / kho / brand mà không có hạn giờ.
+- **Cách sửa:** trước khi đụng video, `thuTruyCap()` đọc thử thư viện, thư mục brand, kho ngoài với hạn 20 s (EPERM/EACCES cũng tính là không vào được) ⇒ ghi báo cáo "macOS chưa cho tiến trình nền đọc …, mở app một lần và bấm Cho phép" rồi thoát 0, video để nguyên trong `vao`. Thêm bắt SIGTERM ở chế độ nền (app thường chặn quit để nằm khay ⇒ `launchctl kill TERM` không giết được). Commit cùng mục này.
+- **Ảnh hưởng:** hàng đợi dựng đêm (mới, chưa phát hành) khi thư viện/kho nằm trong thư mục được bảo vệ (Documents/Desktop/Downloads) và app chưa từng được cấp quyền; bản đóng gói được cấp quyền khi mở tay thì launchd dùng chung quyền đó.
+- **Bài học:** việc chạy nền KHÔNG được thử bằng terminal rồi coi là xong — thử đúng đường launchd; mọi I/O tới thư mục người dùng trong tiến trình không người trông phải có hạn giờ và lời báo rõ.
+
+### 15/12/2026 — App CT Lồng Tiếng (G4): bản xuất trong cửa sổ ẩn của tiến trình nền vẽ lớp phủ ~1 khung/giây (14 s video ⇒ ~6 phút chỉ để vẽ)
+- **Triệu chứng:** lượt đêm `--hang-dem` (không có cửa sổ nào hiện) đứng lâu ở "Đang vẽ lớp phủ 4/337…", CPU renderer ~0 %; cùng mục đó chạy bằng nút "Chạy ngay" trong app đang mở thì xuất xong 15 s.
+- **Nguyên nhân:** `HopXuat.tsx` mã hoá khung phủ bằng `canvas.toBlob`, mà Chromium mã hoá toBlob vào "lúc rảnh" giữa các khung hình — cửa sổ ẩn không vẽ khung nào ⇒ chỉ còn nhịp rảnh dài ~1 s. Cờ `disable-renderer-backgrounding` / `…-timer-throttling` / `…-occluded-windows` KHÔNG đủ (đo lại vẫn 6/337 sau 10 s).
+- **Cách sửa:** riêng cửa sổ ẩn của hàng đợi (`apps/ct-long-tieng/src/main/hangDem.ts` `moCuaSoAn`): sau `loadURL` thay `HTMLCanvasElement.prototype.toBlob` bằng mã hoá đồng bộ qua `toDataURL` (cùng PNG). Đo lại: khung 4 s của bản nền so bản trong app SSIM 0,995; cả lượt 330 s khi máy đang bận ffmpeg 500 % của phiên khác (nền ưu tiên thấp nhường máy, đúng ý). Không đụng mã xuất dùng chung. Commit cùng mục này.
+- **Ảnh hưởng:** chỉ tiến trình nền của hàng đợi dựng đêm / EX hằng ngày (mới, chưa phát hành).
+- **Bài học:** "cửa sổ ẩn" không phải "cửa sổ bị hãm timer" — có API (toBlob, rAF) phụ thuộc vào việc trang có VẼ hay không; đo bằng con số khung/giây ở hai chế độ rồi mới chọn cách vá.
+
+### 15/12/2026 — App CT Lồng Tiếng (G7 EX hằng ngày): TikTok "đoạn lỗi cố ý" chọn nhầm câu "phần cứng được mô phỏng"
+- **Triệu chứng:** báo cáo EX ghi `TikTok: đoạn lỗi cố ý: "phần cứng được mô phỏng, rồi kai OS và dependencies cần thiế"` — câu đó không có lỗi nào, và trích dẫn cắt giữa chữ.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/hangDem.ts` `TU_LOI` khớp tiếng Việt không có ranh giới từ: "hỏng" nằm trong "mô **phỏng**" (tương tự "sai" trong "Saigon"); trích dẫn dùng `slice(0, 60)` thô.
+- **Cách sửa:** từ tiếng Việt bọc `(?<![\p{L}\p{M}])…(?![\p{L}\p{M}])` cờ `u`; trích dẫn cắt ở ranh giới từ + "…". Test mới trong `hangDem.test.ts` ("mô phỏng" / "Saigon" không phải lỗi). Kèm sửa cùng lượt: báo cáo in `[object Object]` cho kết quả lệnh cắt (giờ in `loai: ok`), dung.sh để thư mục `noi_xong` trong mục thư viện (giờ chạy trên bản clone ở thư mục tạm rồi xoá). Commit cùng mục này.
+- **Ảnh hưởng:** EX hằng ngày (mới, chưa phát hành) với bản quay tiếng Việt.
+- **Bài học:** `\b` của JS không hiểu chữ có dấu — so khớp từ tiếng Việt phải tự dựng ranh giới Unicode; chạy thử trên bản quay thật mới lộ, test chữ Anh không bắt được.
+
+### 15/12/2026 — App CT Lồng Tiếng: tiến độ xuất chỉ gửi về cửa sổ chính ⇒ xuất từ cửa sổ khác không bao giờ "xong"
+- **Triệu chứng:** (lộ ra khi dựng hàng đợi đêm) cửa sổ ẩn gọi `xuatChay` thì ffmpeg chạy xong nhưng cửa sổ đó không nhận "xong", bản xuất treo ở "Đang mã hoá".
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/index.ts` handler `KENH.xuatChay` gửi `xuatTienDo` cứng tới `cuaSo` (cửa sổ chính), không tới cửa sổ đã gọi.
+- **Cách sửa:** `ipcMain.handle` lấy `e.sender` (vẫn kiểm `tuApp(e)`) và gửi tiến độ về đúng webContents đó. Đã sửa trong commit 17518f90a (G2/G4/G7).
+- **Ảnh hưởng:** chỉ khi có hơn một cửa sổ trình dựng; cửa sổ chính không đổi hành vi.
+- **Bài học:** sự kiện trả lời một yêu cầu IPC phải đi về `e.sender`, đừng giả định chỉ có một cửa sổ.
+
 ### 15/12/2026 — App CT Lồng Tiếng 0.3 (chưa phát hành): lớp phủ ĐỘNG trong bản xuất chạy nhanh dần và giật (lệch khung so với xem trước)
 - **Triệu chứng:** dự án có Lottie + mô hình .glb + sticker động: bản xuất 30 khung/giây ở 2,5 s khớp khung xem (PSNR 33,5) nhưng ở 4,2 s phải lùi một khung mới khớp (khung 125: 33,2; khung 126: 25,9); sửa xong phần trôi thì đo tiếp thấy cứ 6 khung có một ảnh phủ bị bỏ, ảnh trước đứng 2 khung.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenhXuat.ts` `vietDsPhu` — (1) `duration` ghi 3 chữ số ⇒ khung 1/30 s thành `0.033`, hụt 0,33 ms mỗi khung, cộng dồn ~1 khung sau 3 giây; (2) danh sách concat không khai `option framerate` ⇒ ffmpeg mở mỗi PNG ở 25 khung/giây, mốc thời gian cả luồng bị lượng tử 1/25 s.

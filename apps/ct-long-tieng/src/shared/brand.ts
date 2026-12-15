@@ -147,7 +147,14 @@ export function lenhApBrand(d: DuAn, b: BrandKit, thoiLuong = Infinity, tc: TuyC
     sau = b.intro.dai;
   }
   if (b.lowerThird.bat) {
-    const a = Math.max(b.lowerThird.batDau, sau + 0.3);
+    let a = Math.max(b.lowerThird.batDau, sau + 0.3);
+    // Mẫu dự án có sẵn bảng tên / chữ ở cùng dải (vd "Bài giảng" góc dưới) ⇒ hiện bảng tên brand SAU nó, không đè lên.
+    const yLt = x.xuat.khung === '9:16' ? 0.2 : 0.82;
+    for (let lap = 0; lap < 5; lap += 1) {
+      const vuong = x.lop.find((l) => !l.ten.startsWith(TIEN_TO_BRAND) && !l.ten.startsWith('Phụ đề động') && l.loai === 'chu' && Math.abs(l.y - yLt) < 0.12 && l.batDau < a + b.lowerThird.dai && l.ketThuc > a);
+      if (!vuong) break;
+      a = vuong.ketThuc + 0.3;
+    }
     // Khung dọc: phụ đề động nằm ~0,7 chiều cao ⇒ đưa bảng tên lên vùng trên (0,2) cho khỏi chồng chữ.
     if (tong >= a + 1.5) chen({ loai: 'themMotion', mau: 'lower-third', batDau: a, ketThuc: Math.min(tong, a + b.lowerThird.dai), chu: [b.lowerThird.ten, b.lowerThird.phu].filter(Boolean), mau1: m1, mau2: m2 }, x.xuat.khung === '9:16' ? -0.52 : 0);
   }

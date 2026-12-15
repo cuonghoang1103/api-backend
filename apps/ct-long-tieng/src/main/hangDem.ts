@@ -184,6 +184,21 @@ async function moCuaSoAn(mucId: string): Promise<BrowserWindow> {
   w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   w.webContents.on('will-navigate', (e, url) => { if (!m.laGocApp(url)) e.preventDefault(); });
   await w.loadURL(`${m.urlApp}#/dung/${encodeURIComponent(mucId)}`);
+  // Cửa sổ ẩn của tiến trình nền không có khung hình nào được vẽ ⇒ Chromium không có "lúc rảnh", mà canvas.toBlob
+  // mã hoá PNG đúng vào lúc rảnh: đo thật ~1 khung lớp phủ/giây (14 s video = 6 phút). Riêng cửa sổ này: mã hoá
+  // đồng bộ bằng toDataURL (kết quả từng byte như nhau), không đụng mã xuất dùng chung.
+  await w.webContents.executeJavaScript(`(() => {
+    const P = HTMLCanvasElement.prototype;
+    if (P.__ctltNen) return;
+    P.__ctltNen = true;
+    P.toBlob = function (cb, type, q) {
+      const u = this.toDataURL(type, q);
+      const b = atob(u.slice(u.indexOf(',') + 1));
+      const a = new Uint8Array(b.length);
+      for (let i = 0; i < b.length; i += 1) a[i] = b.charCodeAt(i);
+      Promise.resolve().then(() => cb(new Blob([a], { type: type || 'image/png' })));
+    };
+  })()`);
   // Trình dựng chỉ mở khi app đã kết nối tài khoản (giống mở tay) — chưa kết nối thì báo rõ, không đợi mãi.
   let sanSang = false;
   for (let i = 0; i < 24 && !sanSang; i += 1) {
@@ -205,7 +220,12 @@ async function moCuaSoAn(mucId: string): Promise<BrowserWindow> {
   return w;
 }
 
-const chuoiKq = (r: KetQuaCong): string => r.loi ?? (Array.isArray(r.ketQua) ? r.ketQua.join(' · ') : typeof r.ketQua === 'string' ? r.ketQua : 'xong');
+const motKq = (x: unknown): string => {
+  if (typeof x === 'string') return x;
+  if (x && typeof x === 'object') { const o = x as { loai?: unknown; loi?: unknown; ketQua?: unknown }; return [o.loai, o.loi ?? (typeof o.ketQua === 'string' ? o.ketQua : 'ok')].filter((v) => typeof v === 'string').join(': '); }
+  return String(x);
+};
+const chuoiKq = (r: KetQuaCong): string => r.loi ?? (Array.isArray(r.ketQua) ? r.ketQua.map(motKq).join(' · ') : typeof r.ketQua === 'string' ? r.ketQua : 'xong');
 
 export interface KetQuaDungMuc { tep: Array<{ preset: string; duong: string }>; daiTruoc: number; daiSau: number; buoc: string[]; loi: string[] }
 
@@ -471,12 +491,20 @@ async function exHangNgay(mucId: string, o: { ngonNgu?: 'vi' | 'en'; tieuDe?: st
         bao('YouTube EN: dung.sh (intro/outro/watermark, phụ đề EN)…');
         const tt = trangThaiTuDung();
         if (!tt.daCai) throw new Error(tt.loi ?? 'Chưa có dung.sh.');
-        const r = await chayTuDung(`ex-${mucId}`, clip, { khung: 'ngang', tieuDe, ngonNgu, nhanh: true }, (dongLog) => bao(`dung.sh: ${dongLog.slice(0, 80)}`));
-        if (!r.ok || !r.tep) throw new Error(r.loi ?? 'dung.sh không xong.');
-        x.buoc.push(`dung.sh --ngang --ngon-ngu ${ngonNgu} --model small ⇒ ${r.thuMuc}`);
-        for (const t of r.tep) if (t.kieu !== 'khac') x.tep.push(await chepVao(t.duongDan, path.join(thuMuc, sp.thuMuc, t.ten)));
-        const v = r.tep.find((t) => t.kieu === 'video');
-        if (v) x.daiSau = (await doTep(v.duongDan)).thoiLuong ?? undefined;
+        // dung.sh ghi <thư mục clip>/<tên>_xong/ ⇒ chạy trên bản clone ở thư mục tạm, không để rác trong mục thư viện.
+        const tam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-ex-'));
+        try {
+          const ban = path.join(tam, path.basename(clip));
+          await fsp.copyFile(clip, ban, fs.constants.COPYFILE_FICLONE);
+          const r = await chayTuDung(`ex-${mucId}`, ban, { khung: 'ngang', tieuDe, ngonNgu, nhanh: true }, (dongLog) => bao(`dung.sh: ${dongLog.slice(0, 80)}`));
+          if (!r.ok || !r.tep) throw new Error(r.loi ?? 'dung.sh không xong.');
+          x.buoc.push(`dung.sh --ngang --ngon-ngu ${ngonNgu} --model small (chạy trên bản sao tạm, xong thì xoá)`);
+          for (const t of r.tep) if (t.kieu !== 'khac') x.tep.push(await chepVao(t.duongDan, path.join(thuMuc, sp.thuMuc, t.ten)));
+          const v = r.tep.find((t) => t.kieu === 'video');
+          if (v) x.daiSau = (await doTep(v.duongDan)).thoiLuong ?? undefined;
+        } finally {
+          await fsp.rm(tam, { recursive: true, force: true }).catch(() => undefined);
+        }
       } else {
         const d = sp.ma === 'reel' ? doan.reel : sp.ma === 'tiktok' ? doan.tiktok : undefined;
         bao(`${sp.thuMuc}: tạo bản nháp…`);

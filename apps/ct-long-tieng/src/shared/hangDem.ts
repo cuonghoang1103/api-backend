@@ -101,7 +101,8 @@ export const SAN_PHAM_EX: SanPhamEx[] = [
 export interface DoanEx { a: number; b: number; ly: string }
 
 /** Câu báo hiệu đoạn "lỗi cố ý" của phiếu quay (EN + VI). */
-const TU_LOI = /\b(mistake|wrong|error|oops|leak(ed|ing)?|bug|fail(ed|s)?|don'?t do this|on purpose|ambiguous|unknown)\b|lỗi|sai|cố ý|nhầm|hỏng/i;
+// Từ tiếng Việt phải đứng riêng: "hỏng" nằm trong "mô phỏng", "sai" trong "saigon" (đo thật: chọn nhầm câu "phần cứng được mô phỏng").
+const TU_LOI = /\b(mistake|wrong|error|oops|leak(ed|ing)?|bug|fail(ed|s)?|don'?t do this|on purpose|ambiguous|unknown)\b|(?<![\p{L}\p{M}])(lỗi|sai|cố ý|nhầm|hỏng)(?![\p{L}\p{M}])/iu;
 
 const tron = (n: number) => Math.round(n * 100) / 100;
 
@@ -135,7 +136,8 @@ export function chonDoanEx(cau: CauTg[], tong: number): { reel: DoanEx; tiktok: 
   const ung = ds.map((c, i) => ({ c, i })).filter((x) => TU_LOI.test(x.c.chu));
   const ngoai = ung.find((x) => x.c.batDau >= reel.b - 1) ?? ung[0];
   let i = ngoai ? ngoai.i : ds.findIndex((c) => c.batDau >= reel.b);
-  let ly = ngoai ? `đoạn lỗi cố ý: "${ngoai.c.chu.trim().slice(0, 60)}"` : 'đoạn kế sau câu mở';
+  const trich = (c: string) => { const x = c.trim().replace(/\s+/g, ' '); return x.length <= 60 ? x : `${x.slice(0, 60).replace(/\s+\S*$/, '')}…`; };
+  let ly = ngoai ? `đoạn lỗi cố ý: "${trich(ngoai.c.chu)}"` : 'đoạn kế sau câu mở';
   if (i < 0) { i = 0; ly = 'video ngắn — lấy từ đầu'; }
   let t = gom(ds, i, tong, 20, 40);
   // Chưa đủ 20 s ⇒ lùi thêm câu phía trước (vẫn ≤ 40 s).

@@ -33,6 +33,7 @@ import { ghiNguonChoDuAn } from '../shared/khoLoi';
 import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, coDoiToc, daiDung } from '../shared/toc';
+import { cuaSoKhungXuat } from '../shared/khungXuat';
 import { chuoiXuatJ7, coRubberband } from './tepJ7';
 import { tepSieuNetCua } from './hinhAi';
 import { locNet } from '../shared/netClip';
@@ -772,13 +773,25 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
     vua.x = Math.floor(Math.min(rN - vua.rong, Math.max(0, tamR[0] * rN - vua.rong / 2)) / 2) * 2;
     vua.y = Math.floor(Math.min(cN - vua.cao, Math.max(0, tamR[1] * cN - vua.cao / 2)) / 2) * 2;
   }
+  // MAU — đọc ĐÚNG khung bản xuất hiện ở giây T (shared/khungXuat.ts): cửa sổ ngắn kết thúc ở mép ô khung 1/30, lấy khung
+  // CUỐI. Clip đổi tốc độ / ngược / đóng băng / có chuyển cảnh vào (tay cầm dời gốc lưới) ⇒ giữ `-ss tn` như cũ.
+  const cs = !coDoiToc(c) && !c.nguoc && !c.dongBang && !(vt.i > 0 && c.chuyen) ? cuaSoKhungXuat(c.a, vt.tn) : null;
+  const docKhung = (dung: boolean) => (dung && cs ? ['-ss', cs.ss.toFixed(6), '-t', cs.dai.toFixed(6)] : ['-ss', String(Math.max(0, vt.tn))]);
   if (cheDo === 'nguoi') {
     // Người tách khỏi nền ở khung này (PNG trong suốt) — để xem trước chữ SAU người khi dừng.
     const tamRaw = path.join(os.tmpdir(), `ctlt-ng-${process.pid}-${Date.now()}`);
     try {
-      const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tepDoc, '-filter_complex', [...(netLoc ? [`[0:v]${netLoc}[vnet]`] : []), ...locVua(netLoc ? '[vnet]' : '[0:v]', vua, W, H, '[ra]', sangRgb('bgra'))].join(';'), '-map', '[ra]', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgra', `${tamRaw}.bgra`], 30_000);
-      if (r1.ma !== 0) return { ok: false, loi: 'Không trích được khung.' };
-      const mk = await matNguoiAnh(await fsp.readFile(`${tamRaw}.bgra`), W, H);
+      const locNg = [...(netLoc ? [`[0:v]${netLoc}[vnet]`] : []), ...locVua(netLoc ? '[vnet]' : '[0:v]', vua, W, H, '[ra]', sangRgb('bgra'))].join(';');
+      // Cửa sổ khung bản xuất: ra vài khung liền ⇒ giữ khung CUỐI; cửa sổ rỗng (nguồn thưa khung) ⇒ lùi về `-ss tn`.
+      let khung: Buffer | null = null;
+      for (const dung of cs ? [true, false] : [false]) {
+        const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', ...docKhung(dung), '-i', tepDoc, '-filter_complex', locNg, '-map', '[ra]', ...(dung ? ['-fps_mode', 'passthrough'] : ['-frames:v', '1']), '-f', 'rawvideo', '-pix_fmt', 'bgra', `${tamRaw}.bgra`], 30_000);
+        const b = r1.ma === 0 ? await fsp.readFile(`${tamRaw}.bgra`).catch(() => null) : null;
+        if (b && b.length >= W * H * 4) { khung = b.subarray(b.length - W * H * 4); break; }
+      }
+      if (!khung) return { ok: false, loi: 'Không trích được khung.' };
+      await fsp.writeFile(`${tamRaw}.bgra`, khung);
+      const mk = await matNguoiAnh(khung, W, H);
       if (!mk) return { ok: false, loi: 'Không tách được người (chỉ có trên macOS).' };
       await fsp.writeFile(`${tamRaw}.gray`, mk);
       const r2 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', `${W}x${H}`, '-i', `${tamRaw}.bgra`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', `${W}x${H}`, '-i', `${tamRaw}.gray`, '-filter_complex', '[1:v]gblur=sigma=1[m];[0:v][m]alphamerge,format=rgba[ra]', '-map', '[ra]', '-frames:v', '1', `${tamRaw}.png`], 30_000);
@@ -807,7 +820,7 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   // J6: lớp chỉnh màu của clip ở giây T (cùng khâu với bản xuất), ngay sau khi vừa khung.
   const ml = await khauMauCuaClip(d, [c]);
   if (typeof ml === 'string') return { ok: false, loi: ml };
-  if (ml[0]) { loc[loc.length - 1] = loc[loc.length - 1].replace(/\[v0\]$/, '[vq0]'); loc.push(...locMauLop(ml[0], W, H, 30, '[vq0]', '[v0]', '', 1 / 30)); }
+  if (ml[0]) { loc[loc.length - 1] = loc[loc.length - 1].replace(/\[v0\]$/, '[vq0]'); loc.push(...locMauLop(ml[0], W, H, 30, '[vq0]', '[v0]', '', (cs?.dai ?? 0) + 1 / 30)); } // đủ dài cho cả cửa sổ khung
   if (lopPhu && d.mau.lopPhu) {
     loc.push(...locMau(d.mau, lut, '[v0]', '[m0]'));
     loc.push(`[1:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},format=gbrp[lp]`, `[m0]${sangRgb('gbrp')}[m1]`, `[m1][lp]blend=all_mode=${BLEND_FFMPEG[d.mau.lopPhu.cheDo]}:all_opacity=${d.mau.lopPhu.doMo}[ra]`);
@@ -825,10 +838,17 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   loc[loc.length - 1] = loc[loc.length - 1].replace(/\[ra\]$/, '[rx]');
   loc.push(`[rx]${sangRgb('rgb24')}[ra]`);
   const tam = path.join(os.tmpdir(), `ctlt-mau-${process.pid}-${Date.now()}.jpg`);
-  const args = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, vt.tn)), '-i', tepDoc];
-  if (lopPhu) args.push('-ss', '0.5', '-i', lopPhu);
-  args.push('-filter_complex', loc.join(';'), '-map', '[ra]', '-frames:v', '1', '-q:v', '3', tam);
-  const r = await chayFfmpeg(args, 30_000);
+  // Cửa sổ khung bản xuất (MAU): `-update 1` ghi đè ⇒ ảnh = khung CUỐI của cửa sổ. `-t` ra chặn lớp phủ video chạy tiếp —
+  // phải dư một khung (`-t` = dai thì ffmpeg bỏ khung cuối vì khung đó kéo dài quá mốc); `-fps_mode passthrough` vì ảnh
+  // JPEG mặc định đi lưới 25 khung/s.
+  const lenh = (dung: boolean) => {
+    const a = ['-hide_banner', '-nostdin', '-y', '-v', 'error', ...docKhung(dung), '-i', tepDoc];
+    if (lopPhu) a.push('-ss', '0.5', '-i', lopPhu);
+    a.push('-filter_complex', loc.join(';'), '-map', '[ra]', ...(dung && cs ? ['-t', (cs.dai + 1 / 30).toFixed(6), '-fps_mode', 'passthrough', '-update', '1'] : ['-frames:v', '1']), '-q:v', '3', tam);
+    return a;
+  };
+  let r = await chayFfmpeg(lenh(true), 30_000);
+  if (cs && (r.ma !== 0 || !fs.existsSync(tam))) r = await chayFfmpeg(lenh(false), 30_000);
   try {
     if (r.ma !== 0) return { ok: false, loi: `ffmpeg: ${r.loi.trim().split('\n').slice(-1)[0] ?? 'lỗi'}` };
     // ffmpeg trả 0 mà KHÔNG ghi ảnh khi giây tua vượt cuối tệp ⇒ báo lỗi thay vì ném ENOENT qua IPC.

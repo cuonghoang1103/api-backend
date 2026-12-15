@@ -191,9 +191,9 @@ describe('vietDsPhu / docTienDo / docDacTinh', () => {
   });
   it('đọc thời lượng + kích thước', () => {
     const s = '  Duration: 00:27:25.03, start: 0.000000, bitrate: 841 kb/s\n  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 700 kb/s, 30 fps';
-    expect(docDacTinh(s)).toEqual({ thoiLuong: 1645.03, rong: 1920, cao: 1080, codec: 'h264', coAm: false });
+    expect(docDacTinh(s)).toEqual({ thoiLuong: 1645.03, rong: 1920, cao: 1080, codec: 'h264', coAm: false, hdr: null });
     expect(docDacTinh(`${s}\n  Stream #0:1[0x2](und): Audio: aac (LC), 48000 Hz, stereo`).coAm).toBe(true);
-    expect(docDacTinh('rác')).toEqual({ thoiLuong: null, rong: null, cao: null, codec: null, coAm: false });
+    expect(docDacTinh('rác')).toEqual({ thoiLuong: null, rong: null, cao: null, codec: null, coAm: false, hdr: null });
   });
 
   it('tách người: lượt 1 chỉ hình nền; lượt 2 dùng nền sẵn, xoá phông theo đoạn, chữ sau người dán người lên trên', () => {

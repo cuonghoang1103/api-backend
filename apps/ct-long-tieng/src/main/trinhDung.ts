@@ -281,7 +281,7 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
   if (typeof j7 === 'string') return j7;
   const d = j7.tep.size ? { ...p.duAn, chuoi: j7.chuoi } : p.duAn;
   // Tệp của từng nguồn: '' = video chính (bản theo rãnh âm thanh đã chọn), còn lại = mục thư viện khác.
-  const tepNguon = new Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>(j7.tep);
+  const tepNguon = new Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean; hdr?: 'hlg' | 'pq' | null }>(j7.tep);
   // Nguồn của dự án GỐC cũng nạp: clip J7 đã đổi sang tệp dựng sẵn, nhưng tên/khung bản xuất vẫn theo video chính ('').
   for (const nguon of new Set([...p.duAn.chuoi.map((c) => c.nguon), ...d.chuoi.map((c) => c.nguon)])) {
     if (tepNguon.has(nguon)) continue;
@@ -291,7 +291,7 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
     if (!tep) return (nguon ? `Không tìm thấy video của clip "${nguon}" (đã xoá khỏi thư viện?).` : 'Không tìm thấy tệp video của mục này.');
     const dt = await doTep(tep);
     if (!dt.thoiLuong) return (`Không đọc được video ${path.basename(tep)} (ffmpeg không mở được tệp).`);
-    tepNguon.set(nguon, { tep, thoiLuong: dt.thoiLuong, rong: dt.rong ?? 1920, cao: dt.cao ?? 1080, coAm: dt.coAm !== false });
+    tepNguon.set(nguon, { tep, thoiLuong: dt.thoiLuong, rong: dt.rong ?? 1920, cao: dt.cao ?? 1080, coAm: dt.coAm !== false, hdr: dt.hdr ?? null });
   }
   // Kẹp khúc của từng clip theo độ dài thật của nguồn (dự án v1 "tới hết" mang mốc rất lớn).
   const chuoi = d.chuoi.flatMap((c) => {
@@ -341,6 +341,7 @@ export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
     clipXuat.push({
       tep: n.tep, a: c.a, b: c.b, coAm: n.coAm, amLuong: c.tat ? 0 : d.amThanh.amLuong * c.amLuong, vua: c.tuZoom ? vuaCua(n.rong, n.cao) : vuaTheo(vuaCua(n.rong, n.cao), c.theo, n.rong, n.cao),
       thoiLuongNguon: n.thoiLuong,
+      ...(n.hdr ? { hdr: n.hdr } : {}),
       ...(c.kfAm ? { kfAm: c.kfAm } : {}),
       ...(tepAm ? { tepAm } : {}),
       ...(tt ? { amLech: tt.lech, amToc: tt.toc } : {}),

@@ -10,7 +10,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { dungLenhXuat, vietDsPhu, type ClipXuat, type ThamSoXuat } from '../shared/lenhXuat';
 import { MAU_MAC_DINH } from '../shared/hieuUng';
-import { noiLocMau } from '../shared/mau709';
+import { hdrTuLog, noiLocMau } from '../shared/mau709';
 import { chayFf } from './doAm';
 
 const W = 384;
@@ -66,8 +66,8 @@ beforeAll(() => {
 }, 60_000);
 afterAll(() => { if (tm) fs.rmSync(tm, { recursive: true, force: true }); });
 
-function xuat(nguon: string, ra: string, them: Partial<ThamSoXuat> = {}): string[] {
-  const clip: ClipXuat = { tep: f(nguon), a: 0, b: 3, coAm: false, amLuong: 1, vua: { kieu: 'gian' }, thoiLuongNguon: 3 };
+function xuat(nguon: string, ra: string, them: Partial<ThamSoXuat> = {}, hdr?: ClipXuat['hdr']): string[] {
+  const clip: ClipXuat = { tep: f(nguon), a: 0, b: 3, coAm: false, amLuong: 1, vua: { kieu: 'gian' }, thoiLuongNguon: 3, ...(hdr ? { hdr } : {}) };
   const args = dungLenhXuat({ clip: [clip], amPhu: [], rong: W, cao: H, fps: 30, coTieng: false, dsPhu: f('phu.txt'), phuDeMem: [], maHoa: 'libx264', chatLuong: '720p', ra: f(ra), ...them });
   const r = chayFf(args);
   expect(r.ma, r.err).toBe(0);
@@ -101,6 +101,21 @@ describe('màu bản xuất khớp khung xem (BT.709, đo thật bằng ffmpeg)'
       xuat('khong-the.mp4', `lut${lutManh}.mp4`, { mau: { m: { ...MAU_MAC_DINH, lut: 'x', lutManh }, lut: f('dong-nhat.cube'), lopPhu: null } });
       expect(doDeltaE(f(`lut${lutManh}.mp4`)).tb).toBeLessThan(1);
     }
+  });
+
+  it('nguồn HDR HLG/BT.2020 (iPhone) ⇒ đổi về SDR 709 ở đầu vào; thiếu bước này màu lệch hẳn', () => {
+    // Thẻ màu SDR ⇒ HLG/2020 10-bit (trắng 203 nit) — như video iPhone HDR.
+    const r = chayFf(['-y', '-v', 'error', '-i', f('co-the.mp4'), '-vf',
+      'zscale=transferin=709:primariesin=709:matrixin=709:rangein=limited:transfer=arib-std-b67:primaries=2020:matrix=2020_ncl:range=limited:npl=203,format=yuv420p10le',
+      '-c:v', 'libx265', '-x265-params', 'log-level=error:crf=6', '-colorspace', 'bt2020nc', '-color_primaries', 'bt2020', '-color_trc', 'arib-std-b67', '-color_range', 'tv', f('hlg.mp4')]);
+    expect(r.ma, r.err).toBe(0);
+    const log = chayFf(['-hide_banner', '-i', f('hlg.mp4')]).err;
+    expect(hdrTuLog(log)).toBe('hlg');
+    expect(hdrTuLog(chayFf(['-hide_banner', '-i', f('co-the.mp4')]).err)).toBe(null);
+    xuat('hlg.mp4', 'hlg-cu.mp4');
+    xuat('hlg.mp4', 'hlg-moi.mp4', {}, 'hlg');
+    expect(doDeltaE(f('hlg-cu.mp4')).tb).toBeGreaterThan(3);
+    expect(doDeltaE(f('hlg-moi.mp4')).tb).toBeLessThan(1.5);
   });
 
   it('chỉnh màu có khâu RGB (đường cong đồng nhất + bánh xe 0) vẫn không đổi màu', () => {

@@ -41,7 +41,7 @@ export function chayFfmpeg(args: string[], hetGio = 60_000): Promise<{ ma: numbe
   }));
 }
 
-export interface DacTinh { thoiLuong: number | null; rong: number | null; cao: number | null; codec?: string | null; coAm?: boolean }
+export interface DacTinh { thoiLuong: number | null; rong: number | null; cao: number | null; codec?: string | null; coAm?: boolean; hdr?: 'hlg' | 'pq' | null }
 
 const TEP_DO = 'do-video.json';
 let boDem: Record<string, DacTinh> | null = null;
@@ -51,10 +51,10 @@ const khoaTep = (p: string, st: fs.Stats) => crypto.createHash('sha1').update(`$
 /** Đo một tệp video (có bộ đệm). Hỏng ⇒ toàn null. */
 export async function doTep(p: string): Promise<DacTinh> {
   let st: fs.Stats;
-  try { st = await fsp.stat(p); } catch { return { thoiLuong: null, rong: null, cao: null, codec: null, coAm: false }; }
+  try { st = await fsp.stat(p); } catch { return { thoiLuong: null, rong: null, cao: null, codec: null, coAm: false, hdr: null }; }
   boDem ??= docJson<Record<string, DacTinh>>(TEP_DO) ?? {};
   const k = khoaTep(p, st);
-  if (boDem[k] && boDem[k].codec !== undefined) return boDem[k]; // mục đo từ bản cũ (chưa có codec) ⇒ đo lại
+  if (boDem[k] && boDem[k].codec !== undefined && boDem[k].hdr !== undefined) return boDem[k]; // mục đo từ bản cũ (chưa có codec / hdr) ⇒ đo lại
   const r = await trongHang(() => chayFfmpeg(['-hide_banner', '-nostdin', '-i', p], 20_000));
   const d = docDacTinh(r.loi);
   if (d.thoiLuong !== null) {

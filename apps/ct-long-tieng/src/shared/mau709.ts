@@ -31,6 +31,30 @@ export const sangRgb = (f: string): string => doiMau(f);
 /** Về YUV (mặc định yuv420p; yuva420p cho lớp có alpha). */
 export const sangYuv = (f = 'yuv420p'): string => doiMau(f);
 
+/** Nguồn HDR: HLG (iPhone, Pocket 3 chế độ HLG) hay PQ (HDR10 / Dolby Vision 8.1). */
+export type KieuHdr = 'hlg' | 'pq';
+
+/**
+ * HDR (BT.2020) ⇒ SDR BT.709 tv, đặt ngay sau đầu vào của clip — mọi khâu sau (màu, look, chữ) đều là SDR 709 như clip
+ * thường. Trắng tham chiếu 203 nit (BT.2408, quy ước Apple) = trắng SDR; phần sáng hơn bị cắt.
+ * Đo 15/12/2026 (thẻ màu đổi sang HLG/2020 10-bit rồi xuất lại): không đổi gì (cũ: bản xuất mang số HLG/2020 mà gắn
+ * thẻ 709) ΔE00 6,7 so với thẻ SDR, 7,7 so với xem trước (Chromium tự đổi HLG ⇒ SDR); qua hàm này 0,18 / 1,98.
+ * `tonemap=hable` tối hơn hẳn (ΔE 11–13); ra hàm truyền sRGB thay 709 lệch 1,7 / 3,5.
+ */
+export function tuHdr(k: KieuHdr): string {
+  const tin = k === 'hlg' ? 'arib-std-b67' : 'smpte2084';
+  return `zscale=transferin=${tin}:primariesin=2020:matrixin=2020_ncl:rangein=limited`
+    + ':transfer=709:primaries=709:matrix=709:range=limited:npl=203,format=yuv420p';
+}
+
+/** Đọc kiểu HDR từ dòng luồng video ffmpeg in ra, vd `yuv420p10le(tv, bt2020nc/bt2020/arib-std-b67)`. */
+export function hdrTuLog(stderr: string): KieuHdr | null {
+  const dong = /Stream #\d+:\d+[^\n]*Video:[^\n]*/.exec(stderr)?.[0] ?? '';
+  if (/arib-std-b67/.test(dong)) return 'hlg';
+  if (/smpte2084/.test(dong)) return 'pq';
+  return null;
+}
+
 /** Thẻ màu ghi vào tệp ra (VUI H.264/HEVC + hộp colr) — không có thì trình phát đoán, mỗi nơi một kiểu. */
 export const THE_MAU_709: readonly string[] = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
 

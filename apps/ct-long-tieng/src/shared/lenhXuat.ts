@@ -14,7 +14,7 @@ import { chuoiLamSach, type LamSachThu } from './lamSachThu';
 import { chanFfmpeg, chuoiKenhFfmpeg, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
 import { gopDoanLook, locLookDoan, type Look } from './look';
 import { locMauLop, type MatNaMau } from './mauLop';
-import { noiLocMau, sangRgb, sangYuv, THE_MAU_709 } from './mau709';
+import { noiLocMau, sangRgb, sangYuv, THE_MAU_709, tuHdr, hdrTuLog, type KieuHdr } from './mau709';
 import { locTangMatNa, type HieuUngVung } from './matNaClip';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
@@ -22,6 +22,8 @@ export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; r
 
 export interface ClipXuat {
   tep: string;
+  /** Nguồn HDR (HLG/PQ, BT.2020) ⇒ đổi sang SDR 709 ngay đầu vào (`mau709.ts › tuHdr`). */
+  hdr?: KieuHdr | null;
   /** Khúc dùng (giây nguồn). */
   a: number;
   b: number;
@@ -374,7 +376,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       // Vệt reframe: giây nguồn ⇒ giây của luồng sau khi đổi tốc độ (vùng cắt nằm sau bước tốc độ).
       const raTai = (u: number) => { let o = 0; for (const p of phan) { if (u <= p.tu) break; o += (Math.min(u, p.den) - p.tu) / p.v; } return o; };
       const vua: VuaKhung = c.vua.kieu === 'cat' && c.vua.theo?.length ? { ...c.vua, theo: c.vua.theo.map((p) => ({ ...p, t: raTai(p.t - goc) })) } : c.vua;
-      const vVao = nhanh(`[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
+      if (c.hdr) loc.push(`[${i}:v]${tuHdr(c.hdr)}[vhdr${i}]`);
+      const vVao = nhanh(c.hdr ? `[vhdr${i}]` : `[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
       const cham = (c.buoc ?? []).some((x) => x.v < 0.99);
       const hau = [
         ...(c.onDinh ? ['deshake=rx=24:ry=24:edge=mirror'] : []),
@@ -702,7 +705,7 @@ export function docTienDo(dong: string): number | null {
 }
 
 /** Đọc thời lượng, kích thước, codec hình, có luồng tiếng không — từ stderr của `ffmpeg -i <tệp>`. */
-export function docDacTinh(stderr: string): { thoiLuong: number | null; rong: number | null; cao: number | null; codec: string | null; coAm: boolean } {
+export function docDacTinh(stderr: string): { thoiLuong: number | null; rong: number | null; cao: number | null; codec: string | null; coAm: boolean; hdr: KieuHdr | null } {
   const d = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(stderr);
   const k = /Stream #\d+:\d+[^\n]*Video:[^\n]*?\b(\d{2,5})x(\d{2,5})\b/.exec(stderr);
   const c = /Stream #\d+:\d+[^\n]*Video:\s*([a-z0-9_]+)/i.exec(stderr);
@@ -712,5 +715,6 @@ export function docDacTinh(stderr: string): { thoiLuong: number | null; rong: nu
     cao: k ? Number(k[2]) : null,
     codec: c ? c[1].toLowerCase() : null,
     coAm: /Stream #\d+:\d+[^\n]*Audio:/.test(stderr),
+    hdr: hdrTuLog(stderr),
   };
 }

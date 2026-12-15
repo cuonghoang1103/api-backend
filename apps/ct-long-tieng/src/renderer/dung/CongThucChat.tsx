@@ -169,7 +169,7 @@ export function CongThucChat({ ban, coNao, lamMoi, cauVuaGui, yeuCauLuu, onChay 
               onDragEnd={() => { keo.current = null; datKeoToi(null); }}
               style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '3px 0', borderTop: keoToi === i ? '2px solid var(--nhan)' : '2px solid transparent', cursor: 'grab' }}
             >
-              <span aria-hidden style={{ color: 'var(--chu-mo)' }}>{Icon.keo(12)}</span>
+              <span aria-hidden style={{ color: 'var(--chu-mo)' }}>{Icon.danhSach(12)}</span>
               <span style={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: 'var(--co-12)' }} title={c.prompt}>{c.ten}</span>
               <button className="nut trong nho vuong" aria-label={`Lên: ${c.ten}`} disabled={i === 0} onClick={() => void luuDs(doiCho(cuaToi, i, i - 1))}>{Icon.len(11)}</button>
               <button className="nut trong nho vuong" aria-label={`Xuống: ${c.ten}`} disabled={i === cuaToi.length - 1} onClick={() => void luuDs(doiCho(cuaToi, i, i + 1))}>{Icon.xuong(11)}</button>

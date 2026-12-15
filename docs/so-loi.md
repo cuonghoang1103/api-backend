@@ -2298,3 +2298,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** bỏ TTFLoader, cài `opentype.js` cục bộ và tự chuyển glyph (`src/renderer/dung/fontTtf.ts`, có test dấu tiếng Việt); `ve.ts › choFont` nạp ĐỘNG `import('./baChieu')` chỉ khi dự án có lớp 3D/parallax (commit "chữ / logo 3D thật bằng three.js…").
 - **Ảnh hưởng:** bản build cục bộ của ba agent trắng ~10 phút; chưa commit, chưa phát hành.
 - **Bài học:** thêm thư viện vào renderer có CSP chặt ⇒ sau `build:renderer` grep `https://` trong `dist/renderer/assets` trước khi báo xong; mô-đun nặng/tuỳ chọn thì nạp động để lỗi của nó không làm sập cả app.
+
+### 15/12/2026 — app CT Lồng Tiếng: "Phụ đề động" dựng lại lần hai bị nhân đôi (34 → 68 lớp chữ chồng nhau)
+- **Triệu chứng:** gọi công cụ `phu_de_dong` lần hai (đổi kiểu karaoke → nảy từng từ), lớp phụ đề động cũ không bị xoá; ngoài ra cụm sau đè cụm trước 0,05 s.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/lenh.ts:181` (`themChu`) luôn đặt `ten = noiDung.slice(0, 40)`, bỏ qua `kieu.ten` ⇒ bộ lọc `ten.startsWith('Phụ đề động')` trong `troLyCongCu.ts › phuDeDong` không tìm thấy lớp nào; `phuDeDong.ts › lenhPhuDeDong` lấy `ketThuc = max(b + 0,05, …)` nên vượt sang cụm kế.
+- **Cách sửa:** sau mỗi `themChu` gọi `suaLop { ten: 'Phụ đề động i' }` theo `idMoi` (cùng khoá gộp ⇒ vẫn một bước ⌘Z); `ketThuc = max(b, min(cụm kế.a, b + 0,4))`. Đo lại: dựng hai lần vẫn 34 lớp, 0 chỗ chồng (commit "phụ đề động từng từ, mẫu dự án theo thể loại…").
+- **Ảnh hưởng:** chỉ bản đang soạn trên máy (chưa commit, chưa phát hành).
+- **Bài học:** muốn nhận diện lớp do công cụ sinh ra thì gắn dấu bằng một trường mình chắc chắn ghi được (đọc lại sau khi tạo), đừng tin tham số tuỳ chọn mà lệnh có thể lặng lẽ bỏ qua.

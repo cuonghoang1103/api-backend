@@ -30,7 +30,9 @@ import { HopXuat } from './HopXuat';
 import type { MaPreset } from '../../shared/presetXuat';
 import { HopTuDung } from './HopTuDung';
 import { TroLyAi } from './TroLyAi';
-import { xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { apMauDuAn, datGoiCongCu, KEO_KHO, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
+import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
+import { KHOA_Y_TUONG, ThuThachNgay } from './ThuThachNgay';
 import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
 import { docNgayXuat } from '../GoiY';
 import { KHOA_TOUR, Tour } from './Tour';
@@ -73,7 +75,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const [dangPhat, datDangPhat] = useState(false);
   const [io, datIo] = useState<{ vao: number | null; ra: number | null }>({ vao: null, ra: null });
   const [tab, datTab] = useState<TabCongCu>('chu');
-  const [tabPhai, datTabPhai] = useState<'thuoc-tinh' | 'tro-ly'>('thuoc-tinh');
+  const [tabPhai, datTabPhai] = useState<'thuoc-tinh' | 'tro-ly'>(() => (localStorage.getItem(KHOA_Y_TUONG)?.includes(`"mucId":${JSON.stringify(mucId)}`) ? 'tro-ly' : 'thuoc-tinh'));
   const [luu, datLuu] = useState<'da-luu' | 'dang-luu' | 'loi' | null>(null);
   const [moXuat, datMoXuat] = useState(false);
   const [moTuDung, datMoTuDung] = useState(false);
@@ -105,7 +107,12 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       const cho = docMauCho();
       if (cho && cho.mucId === mucId) {
         localStorage.removeItem(KHOA_MAU_CHO);
-        if (!moDa.duAn) for (const lenh of MAU_DU_AN[cho.mau]?.lenh ?? []) dau = apDung(dau, lenh, moDa.thoiLuong ?? Infinity).duAn;
+        if (!moDa.duAn) {
+          for (const lenh of MAU_DU_AN[cho.mau]?.lenh ?? []) dau = apDung(dau, lenh, moDa.thoiLuong ?? Infinity).duAn;
+          // Phần cần máy (nhạc kho, cắt lặng/từ đệm, phụ đề động, nhịp, chuyển cảnh) chạy sau khi trình dựng sẵn sàng.
+          const mm = MAU_DU_AN[cho.mau];
+          if (mm && (mm.nhac || mm.viec?.length || mm.chuyen)) mauConViec.current = cho.mau;
+        }
       }
       const l = lichSuMoi(dau);
       const c0 = dau.chuoi[0];
@@ -129,6 +136,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
 
   // Phụ đề của từng nguồn (nạp một lần) ⇒ phụ đề theo thời gian dựng.
   const khoaNguon = dsNguon.join('\u0000');
+  const [lanPD, datLanPD] = useState(0);
   useEffect(() => {
     let huy = false;
     for (const n of dsNguon) {
@@ -142,7 +150,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       ]).then(([vi, goc]) => { if (!huy) datCauCua((c) => ({ ...c, [n]: { vi: vi ? docSrt(vi) : [], goc: goc ? docSrt(goc) : [] } })); });
     }
     return () => { huy = true; };
-  }, [khoaNguon, mucs, m]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [khoaNguon, mucs, m, lanPD]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Phụ đề vừa sửa (Trợ lý / bảng Phụ đề) ⇒ đọc lại.
+  useEffect(() => { const f = () => { datCauCua({}); datLanPD((x) => x + 1); }; window.addEventListener('ctlt-phu-de-doi', f); return () => window.removeEventListener('ctlt-phu-de-doi', f); }, []);
   const cauVi = useMemo(() => cauTheoChuoi(chuoi, (n) => cauCua[n]?.vi), [chuoi, cauCua]);
   const cauGoc = useMemo(() => cauTheoChuoi(chuoi, (n) => cauCua[n]?.goc), [chuoi, cauCua]);
 
@@ -204,6 +214,10 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   useEffect(() => {
     if (!duAn) return;
     for (const l of duAn.lop) {
+      if (l.loai === 'anh' && l.thiSai && !khoAnh.has(l.thiSai.tep)) {
+        const sau = l.thiSai.tep;
+        void window.ctlt.docAnhLop(mucId, sau).then((u) => { if (!u) return; const img = new Image(); img.onload = () => datKhoAnh((k) => new Map(k).set(sau, img)); img.src = u; });
+      }
       if (l.loai !== 'anh' || khoAnh.has(l.tep)) continue;
       const tep = l.tep;
       void window.ctlt.docAnhLop(mucId, tep).then((u) => {
@@ -214,10 +228,6 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
         // Sticker động: giải mã đủ khung để khung xem chạy đúng như bản xuất.
         void napAnhDong(tep, u).then((d) => { if (d) datKhoAnh((k) => new Map(k)); });
       });
-      if (l.loai === 'anh' && l.thiSai && !khoAnh.has(l.thiSai.tep)) {
-        const sau = l.thiSai.tep;
-        void window.ctlt.docAnhLop(mucId, sau).then((u) => { if (!u) return; const img = new Image(); img.onload = () => datKhoAnh((k) => new Map(k).set(sau, img)); img.src = u; });
-      }
     }
   }, [duAn, khoAnh, mucId]);
   const themAnhVaoKho = useCallback((tep: string, img: HTMLImageElement) => {
@@ -436,6 +446,17 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     return () => window.removeEventListener('ctlt-mo-xuat', f);
   }, []);
   nguCanhTroLy.current = () => (lsRef.current ? { mucId, get duAn() { return lsRef.current!.hienTai; }, thucHien, cauVi, kho: khoTroLy?.muc ?? [], t, tenNguon } : null);
+  const baoToastRef = useRef(baoToast);
+  baoToastRef.current = baoToast;
+  const mauConViec = useRef<MaMau | null>(null);
+  useEffect(() => {
+    const ma = mauConViec.current;
+    const n = duAn ? nguCanhTroLy.current() : null;
+    if (!ma || !n) return;
+    mauConViec.current = null;
+    baoToastRef.current(`Đang hoàn tất mẫu "${MAU_DU_AN[ma].ten}"…`);
+    void apMauDuAn(ma, n, true).then((bao) => baoToastRef.current(bao.join(' · ')));
+  }, [duAn]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     const goi = async (ten: string, ts: unknown) => {
       const n = nguCanhTroLy.current();
@@ -443,8 +464,19 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     };
     // Móc thử (CDP): gọi công cụ trợ lý y như MCP gọi.
     (window as unknown as Record<string, unknown>).__ctltTroLy = goi;
+    datGoiCongCu(goi);
     const bo = window.ctlt.onTroLyGoi(goi);
-    return () => { bo(); delete (window as unknown as Record<string, unknown>).__ctltTroLy; };
+    // Kéo mục kho (sticker, nhạc, LUT, chuyển cảnh…) thả vào trình dựng ⇒ dùng tại đầu phát.
+    const qua = (e: DragEvent) => { if (e.dataTransfer?.types.includes(KEO_KHO)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } };
+    const tha = (e: DragEvent) => {
+      const id = e.dataTransfer?.getData(KEO_KHO);
+      if (!id) return;
+      e.preventDefault();
+      void goi('them_tu_kho', { id, batDau: nguCanhTroLy.current()?.t ?? 0 }).then((r) => baoToastRef.current(r.loi ?? 'Đã thêm từ kho — ⌘Z để hoàn tác.'));
+    };
+    window.addEventListener('dragover', qua);
+    window.addEventListener('drop', tha);
+    return () => { bo(); datGoiCongCu(null); window.removeEventListener('dragover', qua); window.removeEventListener('drop', tha); delete (window as unknown as Record<string, unknown>).__ctltTroLy; };
   }, []);
 
   if (m === undefined || !ls || !duAn) return <div className="trong-rong" style={{ height: '100%' }}>Đang mở dự án…</div>;
@@ -843,31 +875,9 @@ function OChon({ l: l0, fw, fh, khoAnh, chon, datChon, thucHien, t }: {
 // ── Màn chào trình dựng: chuỗi ngày, mẹo hôm nay, dự án gần đây, mẫu bắt đầu nhanh ─────────────────────────
 
 const KHOA_MAU_CHO = 'ct-studio-mau-cho';
-type MaMau = 'vlog-doc' | 'bai-giang' | 'tiktok-nhac';
-const MAU_DU_AN: Record<MaMau, { ten: string; mo: string; lenh: Lenh[] }> = {
-  'vlog-doc': {
-    ten: 'Vlog dọc 9:16', mo: 'Clip iPhone / Pocket 3 ⇒ Reels, TikTok. Khung dọc, tiêu đề 3 giây đầu.',
-    lenh: [
-      { loai: 'datKhung', khung: '9:16', cachVua: 'cat' },
-      { loai: 'themChu', noiDung: 'Một ngày của mình', batDau: 0, ketThuc: 3, kieu: { co: 92, dam: true, y: 0.2, vien: { bat: true, mau: '#000000', day: 6 } } },
-    ],
-  },
-  'bai-giang': {
-    ten: 'Bài giảng EX 16:9', mo: 'YouTube ngang 1080p, thẻ tên người 6 giây đầu, phụ đề mềm.',
-    lenh: [
-      { loai: 'datKhung', khung: '16:9', cachVua: 'nen-mo' },
-      { loai: 'datXuat', chatLuong: '1080p', kemPhuDeMem: true },
-      { loai: 'themChu', noiDung: 'Cường Hoàng\nBài giảng', batDau: 0, ketThuc: 6, kieu: { co: 44, dam: true, x: 0.2, y: 0.82, canh: 'trai', nen: { bat: true, mau: '#12a9bb', doMo: 0.95, bo: 8 }, bong: false } },
-    ],
-  },
-  'tiktok-nhac': {
-    ten: 'TikTok theo nhạc', mo: 'Khung dọc + chữ móc câu. Cắt theo nhịp nhạc tự động: đợt sau.',
-    lenh: [
-      { loai: 'datKhung', khung: '9:16', cachVua: 'nen-mo' },
-      { loai: 'themChu', noiDung: 'Đợi tới cuối nhé 👀', batDau: 0, ketThuc: 2.5, kieu: { co: 84, dam: true, mau: '#ffe14d', y: 0.18, vien: { bat: true, mau: '#111111', day: 7 } } },
-    ],
-  },
-};
+type MaMau = MaMauDuAn;
+/** Hình minh hoạ (CSS sẵn có) cho từng mẫu. */
+const MINH_HOA: Record<MaMau, string> = { 'vlog-doc': 'vlog-doc', 'reel-ex': 'vlog-doc', 'tiktok-xu-huong': 'tiktok-nhac', 'youtube-intro': 'bai-giang', 'bai-giang': 'bai-giang' };
 
 function docMauCho(): { mucId: string; mau: MaMau } | null {
   try {
@@ -917,11 +927,12 @@ export function ChonVideoDung({ s, moDung, baoToast }: { s: TrangThaiApp; moDung
           <div className="nhan-nhom">Mẫu</div>
           {(Object.keys(MAU_DU_AN) as MaMau[]).map((k) => (
             <button key={k} className="dong-mau" onClick={() => void nhap(k)} data-goi-y={`Chọn clip rồi áp mẫu "${MAU_DU_AN[k].ten}" — sửa được hết sau đó`}>
-              <span className={`minh-hoa ${k}`}><i /></span>
+              <span className={`minh-hoa ${MINH_HOA[k]}`}><i /></span>
               <span className="chu-mau"><b>{MAU_DU_AN[k].ten}</b><small>{MAU_DU_AN[k].mo}</small></span>
             </button>
           ))}
         </div>
+        <div style={{ marginTop: 'auto' }}>
         <dl className="chao-so">
           <dt>Chuỗi xuất</dt>
           <dd data-goi-y="Số ngày liên tiếp bạn xuất ít nhất một video">
@@ -930,6 +941,8 @@ export function ChonVideoDung({ s, moDung, baoToast }: { s: TrangThaiApp; moDung
           <dt>Mẹo</dt>
           <dd>{meoHomNay()}</dd>
         </dl>
+        <ThuThachNgay moDung={moDung} mucGanNhat={ganDay[0]?.id ?? tatCa[0]?.id ?? null} />
+        </div>
       </aside>
 
       <section className="chao-phai">

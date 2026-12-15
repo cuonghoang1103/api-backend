@@ -146,6 +146,37 @@ export async function quetThuVien(goc: string): Promise<MucThuVien[]> {
   return ds.filter((m): m is MucThuVien => !!m).sort((a, b) => (a.id < b.id ? 1 : -1));
 }
 
+/** Đường dẫn phụ đề tiếng Việt của mục (null = chưa có). */
+async function tepPhuDeVi(goc: string, mucId: string): Promise<string | null> {
+  const thuMuc = duongDanMuc(goc, mucId);
+  if (!thuMuc) return null;
+  const ds = await fsp.readdir(thuMuc).catch(() => null);
+  if (!ds) return null;
+  let ghiChu: GhiChuApp | null = null;
+  try { ghiChu = JSON.parse(await fsp.readFile(path.join(thuMuc, TEP_GHI_CHU), 'utf8')) as GhiChuApp; } catch { /* không có */ }
+  const ten = banDoTep(ds, ghiChu?.tep ?? null)['srt-vi'];
+  return ten ? duongDanTep(goc, mucId, ten) : null;
+}
+
+const laTu = (v: unknown): v is Array<{ a: number; b: number; w: string }> => Array.isArray(v) && v.length <= 50_000
+  && v.every((x) => x && typeof x === 'object' && Number.isFinite((x as { a: number }).a) && Number.isFinite((x as { b: number }).b) && typeof (x as { w: unknown }).w === 'string');
+
+export async function docMocTu(goc: string, mucId: string): Promise<Array<{ a: number; b: number; w: string }> | null> {
+  const p = await tepPhuDeVi(goc, mucId);
+  if (!p) return null;
+  try { const v: unknown = JSON.parse(await fsp.readFile(p.replace(/\.srt$/i, '.tu.json'), 'utf8')); return laTu(v) ? v : null; } catch { return null; }
+}
+
+export async function ghiPhuDe(goc: string, mucId: string, srt: unknown, tu: unknown): Promise<{ ok: boolean; loi?: string }> {
+  if (typeof srt !== 'string' || srt.length > 5_000_000 || !/-->/.test(srt)) return { ok: false, loi: 'Phụ đề không hợp lệ.' };
+  const p = await tepPhuDeVi(goc, mucId);
+  if (!p) return { ok: false, loi: 'Mục chưa có phụ đề tiếng Việt.' };
+  if (!fs.existsSync(`${p}.bak`)) await fsp.copyFile(p, `${p}.bak`).catch(() => undefined);
+  await fsp.writeFile(p, srt, 'utf8');
+  if (laTu(tu)) await fsp.writeFile(p.replace(/\.srt$/i, '.tu.json'), JSON.stringify(tu));
+  return { ok: true };
+}
+
 export async function docPhuDe(goc: string, mucId: string, loai: 'vi' | 'goc'): Promise<string | null> {
   const thuMuc = duongDanMuc(goc, mucId);
   if (!thuMuc) return null;

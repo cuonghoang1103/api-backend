@@ -1,6 +1,7 @@
 /**
  * Cột công cụ bên trái trình dựng: ray biểu tượng + nội dung từng công cụ. Mọi nút chỉ phát LỆNH (`thucHien`).
  */
+import { PhuDeNangCao } from './PhuDeNangCao';
 import { useEffect, useState, type ReactNode } from 'react';
 import { FONT_CHU, NHAN_DAN, type DuAn, type KieuHinh, type KhungXuat } from '../../shared/duAn';
 import type { MucThuVien } from '../../shared/ipc';
@@ -11,8 +12,8 @@ import { KhoLuoi } from './KhoLuoi';
 import { TabBoLoc, TabChuyenCanh, TabDieuChinh, TabHieuUngNhip } from './BangHieuUng';
 import { daiDung, dungTai } from '../../shared/toc';
 import { CanGoi, ThanhViec, useCongCu, viecCua } from './CongCuAi';
-import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 import { ChenMotion } from './Bang3d';
+import { tgChinhXac, type ChonNguon, type ThucHien } from './TrinhDung';
 
 export type TabCongCu =
   | 'media' | 'am-thanh' | 'chu' | 'sticker' | 'phu-de' | 'hieu-ung' | 'chuyen-canh' | 'bo-loc' | 'dieu-chinh'
@@ -142,8 +143,8 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
             ))}
           </div>
         </div>
-      </>
         <ChenMotion t={t} tong={tong} thucHien={thucHien} datChon={datChon} />
+      </>
     );
   }
 
@@ -265,6 +266,7 @@ function NoiDung({ tab, duAn, m, t, io, datIo, tong, thoiLuong, mucs, chonNguon,
     return (
       <>
         <PhuDeTuDong mucId={mucId} coPhuDeVi={coPhuDeVi} baoToast={baoToast} />
+        <PhuDeNangCao duAn={duAn} mucId={mucId} baoToast={baoToast} />
         <h3>Phụ đề đốt vào hình</h3>
         {!coPhuDe ? (
           <div className="khoi"><span className="goi-y">Video này chưa có tệp phụ đề (.srt) — tạo tự động ở trên.</span></div>

@@ -12,6 +12,9 @@ import { lamMuotTheo, rutGon } from '../../shared/reframe';
 import { daiDung, dungTai } from '../../shared/toc';
 import { tepAnhCua } from '../../shared/kho';
 import { PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
+import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimeline, type KieuChuDongPD, type Tu } from '../../shared/phuDeDong';
+import { MAU_DU_AN, type MaMauDuAn } from '../../shared/mauDuAn';
+import { vietSrt } from '../../shared/duAn';
 import type { ThucHien } from './TrinhDung';
 
 /** Trạng thái bản xuất do trợ lý khởi động (HopXuat ghi vào, công cụ trang_thai_xuat đọc). */
@@ -19,8 +22,16 @@ export interface TrangThaiXuatAi { dang: boolean; ban: Array<{ preset: string; g
 export const trangThaiXuatAi: TrangThaiXuatAi = { dang: false, ban: [] };
 
 /** Mã gộp hoàn tác của LƯỢT trợ lý đang chạy: mọi lệnh trong một lượt = MỘT bước ⌘Z. */
-let luotGop: string | null = null;
+let luotGop: string | null = null;  // eslint-disable-line prefer-const
 export const datLuotGop = (k: string | null): void => { luotGop = k; };
+
+/** Bảng/nút của trình dựng gọi chung công cụ của Trợ lý (cùng đường, cùng hoàn tác). TrinhDung đăng ký khi mở. */
+let goiDangKy: ((ten: string, ts: unknown) => Promise<{ ketQua?: unknown; loi?: string }>) | null = null;
+export const datGoiCongCu = (f: typeof goiDangKy): void => { goiDangKy = f; };
+export const goiCongCu = (ten: string, ts: unknown = {}): Promise<{ ketQua?: unknown; loi?: string }> =>
+  (goiDangKy ? goiDangKy(ten, ts) : Promise.resolve({ loi: 'Trình dựng chưa mở.' }));
+/** Kiểu dữ liệu kéo thả mục kho (id). */
+export const KEO_KHO = 'application/x-ctlt-kho';
 
 export interface NguCanhTroLy {
   mucId: string;
@@ -239,6 +250,31 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
     }
     case 'them_tu_kho':
       return themTuKho(o, n);
+    case 'phu_de_dong':
+      return phuDeDong(o, n);
+    case 'kieu_phu_de': {
+      const k = typeof o.mau === 'string' ? KIEU_PHU_DE[o.mau] : undefined;
+      if (!k) return { loi: `Mẫu phụ đề: ${Object.keys(KIEU_PHU_DE).join(', ')}.` };
+      const r = n.thucHien({ loai: 'datPhuDe', thayDoi: { ...k.phuDe, bat: true } }, luotGop ?? `ai-${Date.now()}`);
+      return r.loi ? { loi: r.loi } : { ketQua: `Đã bật phụ đề đốt kiểu "${k.ten}".` };
+    }
+    case 'sua_phu_de':
+      return suaPhuDe(o, n);
+    case 'tao_do_sau': {
+      // Parallax 2.5D: bản đồ chiều sâu tính trên máy cho một lớp ảnh ⇒ suaLop thiSai.
+      const l = n.duAn.lop.find((x) => x.id === o.id);
+      if (!l || l.loai !== 'anh') return { loi: 'Cần id của một lớp ảnh.' };
+      const r = await window.ctlt.taoDoSau(n.mucId, l.tep, o.cach === 'ai' ? 'ai' : 'nhanh');
+      if (!r.ok || !r.tep) return { loi: r.loi ?? 'Không tạo được bản đồ chiều sâu.' };
+      const kieu = typeof o.kieu === 'string' ? o.kieu : 'zoom';
+      const k = n.thucHien({ loai: 'suaLop', id: l.id, thayDoi: { thiSai: { tep: r.tep, kieu, manh: typeof o.manh === 'number' ? o.manh : 0.5, tocDo: 1 } } } as Lenh, luotGop ?? `ai-${Date.now()}`);
+      return k.loi ? { loi: k.loi } : { ketQua: `Đã bật parallax (${kieu}, chiều sâu: ${r.cach}).` };
+    }
+    case 'ap_mau_du_an': {
+      const ma = o.mau as MaMauDuAn;
+      if (!(ma in MAU_DU_AN)) return { loi: `Mẫu: ${Object.keys(MAU_DU_AN).join(', ')}.` };
+      return { ketQua: await apMauDuAn(ma, n) };
+    }
     case 'tu_dung': {
       const tt = await window.ctlt.tuDungTrangThai();
       if (!tt.daCai) return { loi: tt.loi ?? `Chưa có công cụ dung-video ở ${tt.viTri}.` };
@@ -338,4 +374,70 @@ async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{
     default:
       return { loi: `Loại kho ${m.loai} chưa dùng trực tiếp được.` };
   }
+}
+
+/** Phụ đề động từng từ: mốc từng từ của mọi nguồn trong bản dựng ⇒ lớp chữ karaoke/từng từ/nảy (xoá lớp phụ đề động cũ). */
+async function phuDeDong(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQua?: unknown; loi?: string }> {
+  const kieu = (typeof o.kieu === 'string' && o.kieu in KIEU_CHU_DONG ? o.kieu : 'karaoke') as KieuChuDongPD;
+  const nguon = [...new Set(n.duAn.chuoi.map((c) => c.nguon))];
+  const tu = new Map<string, Tu[]>();
+  const thieu: string[] = [];
+  for (const x of nguon) { const v = await window.ctlt.docMocTu(x || n.mucId); if (v?.length) tu.set(x, v); else thieu.push(x || '(video chính)'); }
+  const ds = tuTrenTimeline(n.duAn.chuoi, (x) => tu.get(x));
+  if (!ds.length) return { loi: `Chưa có mốc từng từ — gọi tao_phu_de cho: ${thieu.join(', ')} rồi đợi xong.` };
+  const gop = luotGop ?? `ai-${Date.now()}`;
+  for (const l of n.duAn.lop) if (l.ten.startsWith('Phụ đề động')) n.thucHien({ loai: 'xoaLop', id: l.id }, gop);
+  const doc = n.duAn.xuat.khung === '9:16';
+  const lenh = lenhPhuDeDong(ds, kieu, { y: typeof o.y === 'number' ? o.y : doc ? 0.7 : 0.82, co: typeof o.co === 'number' ? o.co : doc ? 88 : 60, inHoa: o.inHoa === true, nen: o.nen === true, toiDa: typeof o.toiDa === 'number' ? o.toiDa : doc ? 3 : 5 });
+  lenh.forEach((l, i) => { const r = n.thucHien(l, gop); if (r.idMoi) n.thucHien({ loai: 'suaLop', id: r.idMoi, thayDoi: { ten: `Phụ đề động ${i + 1}` } }, gop); });
+  if (n.duAn.phuDe.bat) n.thucHien({ loai: 'datPhuDe', thayDoi: { bat: false } }, gop);
+  return { ketQua: `Đã dựng ${lenh.length} cụm phụ đề động (${KIEU_CHU_DONG[kieu].ten}) từ ${ds.length} từ${thieu.length ? `; nguồn chưa có mốc từ: ${thieu.join(', ')}` : ''}. Phụ đề đốt thường đã tắt để khỏi trùng.` };
+}
+
+/** Sửa chữ phụ đề của một nguồn: [{t (giây nguồn trong câu), chu}] ⇒ ghi lại .srt (+ mốc từng từ). */
+async function suaPhuDe(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQua?: unknown; loi?: string }> {
+  const ma = typeof o.nguon === 'string' && o.nguon ? o.nguon : n.mucId;
+  const sua = (Array.isArray(o.sua) ? o.sua : []).filter((x): x is { t: number; chu: string } => !!x && typeof x.t === 'number' && typeof x.chu === 'string').slice(0, 200);
+  if (!sua.length) return { loi: 'Cần sua: [{t: giây nguồn nằm trong câu, chu: câu mới}].' };
+  const srt = await window.ctlt.docPhuDe(ma, 'vi');
+  if (!srt) return { loi: 'Nguồn chưa có phụ đề tiếng Việt.' };
+  const cau = docSrt(srt).map((c) => ({ ...c }));
+  let tu = await window.ctlt.docMocTu(ma);
+  let dem = 0;
+  for (const s of sua) {
+    const c = cau.find((x) => x.batDau <= s.t && s.t < x.ketThuc);
+    if (!c) continue;
+    c.chu = s.chu.trim();
+    if (tu) tu = suaTuTrongCau(tu, c.batDau, c.ketThuc, c.chu);
+    dem += 1;
+  }
+  if (!dem) return { loi: 'Không câu nào chứa các mốc t đã cho.' };
+  const r = await window.ctlt.ghiPhuDe(ma, vietSrt(cau), tu);
+  if (!r.ok) return { loi: r.loi ?? 'Không ghi được.' };
+  window.dispatchEvent(new CustomEvent('ctlt-phu-de-doi'));
+  return { ketQua: `Đã sửa ${dem} câu (bản cũ giữ đuôi .bak).` };
+}
+
+/** Áp mẫu dự án: lệnh + nhạc kho theo từ khoá + việc trên máy + chuyển cảnh (cả lượt một bước ⌘Z). */
+export async function apMauDuAn(ma: MaMauDuAn, n: NguCanhTroLy, boLenh = false): Promise<string[]> {
+  const m = MAU_DU_AN[ma];
+  const gop = luotGop ?? `mau-${Date.now()}`;
+  const cu = luotGop;
+  luotGop = gop;
+  const bao: string[] = [];
+  try {
+    if (!boLenh) for (const l of m.lenh) { const r = n.thucHien(l, gop); if (r.loi) bao.push(`${l.loai}: ${r.loi}`); }
+    if (m.nhac && !n.duAn.amPhu.some((a) => a.kieu === 'nhac')) {
+      const tim = boDau(m.nhac.tim);
+      const nhac = n.kho.find((x) => x.loai === 'nhac-nen' && timKho(x, tim));
+      if (nhac) { const r = await themTuKho({ id: nhac.id, amLuong: m.nhac.amLuong }, n); bao.push(r.loi ?? `Nhạc: ${nhac.tenVi}`); }
+    }
+    for (const v of m.viec ?? []) {
+      const ten = { 'cat-tu-dem': 'cat_tu_dem', 'cat-khoang-lang': 'cat_khoang_lang', 'phu-de-dong': 'phu_de_dong', 'bat-nhip': 'bat_nhip' }[v];
+      const r = await xuLyCongCuTroLy(ten, v === 'phu-de-dong' ? { kieu: 'nay-tu', nen: true } : {}, n);
+      bao.push(`${v}: ${r.loi ?? (typeof r.ketQua === 'string' ? r.ketQua : 'xong')}`);
+    }
+    if (m.chuyen && n.duAn.chuoi.length > 1) n.thucHien({ loai: 'chuyenCanhTatCa', kieu: m.chuyen.kieu, dai: m.chuyen.dai }, gop);
+  } finally { luotGop = cu; }
+  return [`Đã áp mẫu "${m.ten}".`, ...bao];
 }

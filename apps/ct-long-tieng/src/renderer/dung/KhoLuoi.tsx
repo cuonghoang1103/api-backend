@@ -2,6 +2,7 @@
  * Duyệt kho tài nguyên CT Studio (`~/Documents/ct-studio-kho`) — lưới ảnh (sticker, sticker động, khung) hoặc danh
  * sách âm thanh (nhạc nền, hiệu ứng) có nghe thử. Kho đọc lười một lần mỗi phiên (main giữ bộ đệm theo mtime).
  */
+import { KEO_KHO } from './troLyCongCu';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhXemCua, timKho, type LoaiKho, type MucKho, type TrangThaiKho } from '../../shared/kho';
 import { Icon } from '../Hinh';
@@ -84,7 +85,7 @@ export function KhoLuoi({ loai, dung, nhanDung = 'Thêm' }: { loai: LoaiKho[]; d
       {amThanh ? (
         <div className="ds-am-kho">
           {ds.slice(0, soHien).map((m) => (
-            <div key={m.id} className="dong-am-kho">
+            <div key={m.id} className="dong-am-kho" draggable onDragStart={(e) => { e.dataTransfer.setData(KEO_KHO, m.id); e.dataTransfer.effectAllowed = 'copy'; }}>
               <button className="nut trong nho vuong" aria-label={dangNghe === m.id ? 'Dừng nghe' : 'Nghe thử'} onClick={() => ngheThu(m)}>{dangNghe === m.id ? Icon.dung(12) : Icon.phat(12)}</button>
               <span className="ten" data-goi-y={`${m.tenVi}${m.bpm ? ` · ${Math.round(m.bpm)} BPM` : ''}${m.yeuCauGhiNguon ? ' · tự ghi nguồn khi xuất' : ''}`}>{m.tenVi}</span>
               <small className="so">{m.thoiLuong ? tgChinhXac(m.thoiLuong) : ''}</small>
@@ -110,6 +111,8 @@ function OKho({ m, dung }: { m: MucKho; dung: (m: MucKho) => void }) {
   return (
     <button
       className="o-kho"
+      draggable
+      onDragStart={(e) => { e.dataTransfer.setData(KEO_KHO, m.id); e.dataTransfer.effectAllowed = 'copy'; }}
       onClick={() => dung(m)}
       onMouseEnter={() => datRe(true)}
       onMouseLeave={() => datRe(false)}

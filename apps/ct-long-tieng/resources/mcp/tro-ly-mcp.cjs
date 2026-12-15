@@ -112,10 +112,35 @@ const CONG_CU = [
     description: 'Chạy công cụ "Tự dựng một lệnh" (dung-video trên máy: chuẩn hoá, cắt lặng, làm sạch tiếng, phụ đề, intro/outro) cho video chính ⇒ ra bản dựng xong RIÊNG (không sửa timeline này). khung ca-hai | doc | ngang, tieuDe, ngonNgu vi|en, nhanh, giuLang, khongPhuDe, nhapThuVien (nhập kết quả vào thư viện). Mất vài phút.',
     inputSchema: { type: 'object', properties: { khung: { type: 'string', enum: ['ca-hai', 'doc', 'ngang'] }, tieuDe: { type: 'string' }, ngonNgu: { type: 'string', enum: ['vi', 'en'] }, nhanh: { type: 'boolean' }, giuLang: { type: 'boolean' }, khongPhuDe: { type: 'boolean' }, nhapThuVien: { type: 'boolean' } }, additionalProperties: false },
   },
+  {
+    name: 'phu_de_dong',
+    description: 'Phụ đề động TỪNG TỪ kiểu TikTok/Reels: dựng lớp chữ theo mốc từng từ của phụ đề tự động (khớp cả khi đã cắt / đổi tốc độ), mỗi cụm 3–5 từ một lớp. kieu karaoke | tung-tu | nay-tu; inHoa; nen (tấm nền tối sau chữ — dễ đọc trên B-roll sáng/nhiều chữ); y (0..1), co (cỡ chữ), toiDa (từ/cụm). Thay cụm cũ, tắt phụ đề đốt thường. Nguồn chưa có mốc từ ⇒ gọi tao_phu_de trước.',
+    inputSchema: { type: 'object', properties: { kieu: { type: 'string', enum: ['karaoke', 'tung-tu', 'nay-tu'] }, inHoa: { type: 'boolean' }, nen: { type: 'boolean' }, y: { type: 'number' }, co: { type: 'number' }, toiDa: { type: 'number' } }, additionalProperties: false },
+  },
+  {
+    name: 'kieu_phu_de',
+    description: 'Áp mẫu kiểu phụ đề đốt vào hình: toi-gian | tiktok-vang | youtube-trang | bai-giang (song ngữ) | tieu-de-tren.',
+    inputSchema: { type: 'object', properties: { mau: { type: 'string', enum: ['toi-gian', 'tiktok-vang', 'youtube-trang', 'bai-giang', 'tieu-de-tren'] } }, required: ['mau'], additionalProperties: false },
+  },
+  {
+    name: 'sua_phu_de',
+    description: 'Sửa chữ phụ đề tiếng Việt (Whisper nghe nhầm tên riêng/thuật ngữ): sua = [{t: giây NGUỒN nằm trong câu, chu: câu mới}], nguon = mã nguồn (bỏ trống = video chính). Ghi lại .srt + mốc từng từ, bản cũ giữ .bak.',
+    inputSchema: { type: 'object', properties: { nguon: { type: 'string' }, sua: { type: 'array', items: { type: 'object', properties: { t: { type: 'number' }, chu: { type: 'string' } }, required: ['t', 'chu'] } } }, required: ['sua'], additionalProperties: false },
+  },
+  {
+    name: 'tao_do_sau',
+    description: 'Parallax 2.5D cho một LỚP ẢNH: tính bản đồ chiều sâu trên máy (cach nhanh = tách người, vài trăm ms | ai = Depth Anything, cần gói do-sau) rồi bật thiSai {kieu zoom|lia-ngang|lia-doc|vong|lac, manh 0..1}. Thêm ảnh trước bằng them_tu_kho / thuc_hien_lenh themAnh.',
+    inputSchema: { type: 'object', properties: { id: { type: 'string' }, cach: { type: 'string', enum: ['nhanh', 'ai'] }, kieu: { type: 'string', enum: ['zoom', 'lia-ngang', 'lia-doc', 'vong', 'lac'] }, manh: { type: 'number' } }, required: ['id'], additionalProperties: false },
+  },
+  {
+    name: 'ap_mau_du_an',
+    description: 'Áp mẫu dự án theo thể loại (một bước ⌘Z): vlog-doc | reel-ex (cắt lặng + từ đệm, phụ đề động, giọng rõ, nhạc lofi tự lùi) | tiktok-xu-huong (nhịp + punch) | youtube-intro | bai-giang. Gồm khung, chữ, màu, âm thanh, nhạc kho, việc trên máy và chuyển cảnh.',
+    inputSchema: { type: 'object', properties: { mau: { type: 'string', enum: ['vlog-doc', 'reel-ex', 'tiktok-xu-huong', 'youtube-intro', 'bai-giang'] } }, required: ['mau'], additionalProperties: false },
+  },
 ];
 
 /** Công cụ chạy lâu (dò người, tự dựng…) ⇒ chờ lâu hơn. */
-const LAU = { reframe_theo_nguoi: 600000, tu_dung: 1800000, bam_vat: 300000, bat_nhip: 180000, xoa_phong: 60000, cat_khoang_lang: 300000, cat_tu_dem: 300000 };
+const LAU = { reframe_theo_nguoi: 600000, tu_dung: 1800000, bam_vat: 300000, bat_nhip: 180000, xoa_phong: 60000, cat_khoang_lang: 300000, cat_tu_dem: 300000, phu_de_dong: 60000, sua_phu_de: 30000, ap_mau_du_an: 900000, tao_do_sau: 300000 };
 
 function goiApp(ten, thamSo) {
   const hetGio = LAU[ten] || 60000;

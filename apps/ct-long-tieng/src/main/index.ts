@@ -24,7 +24,7 @@ import { capNhatKhay, taoKhay } from './khay';
 import { docCaiDat, docMa, ghiCaiDat, luuMa, luuMaDuoc, xoaMa } from './kho';
 import { anhNhoCua, thuMucAnhNho } from './doVideo';
 import { datDaXem, layNguoiDung, luuXem, thaoTacBoSuuTap } from './nguoiDung';
-import { docPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
+import { docMocTu, docPhuDe, ghiPhuDe, duongDanMuc, duongDanTep, nhapVideo, quetThuVien, tepVideoCua } from './thuVien';
 import * as dung from './trinhDung';
 import { layTuLieu, thuMucTuLieu } from './tuLieu';
 import { docKho, tepTrongKho } from './khoStudio';
@@ -282,6 +282,9 @@ function dangKyIpc(): void {
     if (!m || (loai !== 'vi' && loai !== 'goc')) return null;
     return docPhuDe(hang.thuMucKetQua, m, loai);
   });
+
+  xuLy(KENH.docMocTu, async (id: unknown) => { const m = kiemMucId(id); return m ? docMocTu(hang.thuMucKetQua, m) : null; });
+  xuLy(KENH.ghiPhuDe, async (id: unknown, srt: unknown, tu: unknown) => { const m = kiemMucId(id); return m ? ghiPhuDe(hang.thuMucKetQua, m, srt, tu) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
 
   // ── Thư viện: dữ liệu người dùng + ảnh thu nhỏ ──
   xuLy(KENH.nguoiDung, () => layNguoiDung());

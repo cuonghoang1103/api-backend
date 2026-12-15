@@ -65,7 +65,17 @@ const KHOA_CHUOI = 'ct-studio-ngay-xuat';
 export function ghiNgayXuat(d = new Date()): void {
   const ds = docNgayXuat();
   const n = ngayCucBo(d);
+  const so = docSoBan();
+  so[n] = (so[n] ?? 0) + 1;
+  localStorage.setItem(KHOA_SO_BAN, JSON.stringify(so));
   if (!ds.includes(n)) localStorage.setItem(KHOA_CHUOI, JSON.stringify([...ds, n].slice(-400)));
+}
+
+const KHOA_SO_BAN = 'ct-studio-so-ban-xuat';
+
+/** Số bản xuất theo ngày (thống kê). */
+export function docSoBan(): Record<string, number> {
+  try { const v = JSON.parse(localStorage.getItem(KHOA_SO_BAN) ?? '{}'); return v && typeof v === 'object' ? v as Record<string, number> : {}; } catch { return {}; }
 }
 
 export function docNgayXuat(): string[] {

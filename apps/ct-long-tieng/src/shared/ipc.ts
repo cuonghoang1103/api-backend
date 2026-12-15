@@ -32,6 +32,8 @@ export const KENH = {
   thuVien: 'ctlt:thu-vien',
   moThuMucMuc: 'ctlt:mo-thu-muc-muc',
   docPhuDe: 'ctlt:doc-phu-de',
+  docMocTu: 'ctlt:doc-moc-tu',
+  ghiPhuDe: 'ctlt:ghi-phu-de',
   luuCaiDat: 'ctlt:luu-cai-dat',
   chonThuMucTai: 'ctlt:chon-thu-muc-tai',
   moThuMucTai: 'ctlt:mo-thu-muc-tai',
@@ -248,6 +250,10 @@ export interface CtltApi {
   thuVien(): Promise<MucThuVien[]>;
   moThuMucMuc(id: string): Promise<void>;
   docPhuDe(id: string, loai: 'vi' | 'goc'): Promise<string | null>;
+  /** Mốc từng từ (Whisper) của phụ đề tiếng Việt: [{a, b, w}] giây nguồn; null = chưa có. */
+  docMocTu(id: string): Promise<Array<{ a: number; b: number; w: string }> | null>;
+  /** Ghi lại phụ đề tiếng Việt đã sửa (giữ bản cũ đuôi .bak một lần); kèm mốc từng từ đã sửa chữ nếu có. */
+  ghiPhuDe(id: string, srt: string, tu?: Array<{ a: number; b: number; w: string }> | null): Promise<KetQuaThaoTac>;
   luuCaiDat(p: Partial<CaiDat>): Promise<KetQuaThaoTac>;
   chonThuMucTai(): Promise<KetQuaThaoTac>;
   moThuMucTai(): Promise<void>;

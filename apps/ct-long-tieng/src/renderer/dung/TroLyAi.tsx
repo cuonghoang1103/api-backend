@@ -87,7 +87,8 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     }
   }), []);
 
-  const gui = async (cau: string) => {
+  const gui = (cau: string) => guiCheDo(cau, cheDo);
+  const guiCheDo = async (cau: string, cheDo: CheDo) => {
     const c = cau.trim();
     if (!c || dang) return;
     datO('');
@@ -102,6 +103,17 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     datChat((x) => ({ ...x, daCo: true }));
   };
   const moi = () => { if (!dang) datChat({ phien: crypto.randomUUID(), daCo: false, dong: [] }); };
+  // "Nhờ AI gợi ý hôm nay" ở màn chào ⇒ mở đúng dự án, gửi ngay ở chế độ Lên ý tưởng.
+  useEffect(() => {
+    if (co?.co !== true) return;
+    try {
+      const v = JSON.parse(localStorage.getItem('ct-studio-y-tuong-cho') ?? 'null') as { mucId?: string; cau?: string } | null;
+      if (!v || v.mucId !== mucId || typeof v.cau !== 'string') return;
+      localStorage.removeItem('ct-studio-y-tuong-cho');
+      datCheDo('y-tuong');
+      void guiCheDo(v.cau, 'y-tuong');
+    } catch { /* bỏ qua */ }
+  }, [co, mucId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (co && !co.co) {
     return (

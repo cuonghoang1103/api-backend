@@ -15,6 +15,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import type { GoiAi, TrangThaiCongCu, ViecAi } from '../shared/congCu';
 import { GOI_AI } from '../shared/congCu';
+import { lenhCaiKhoa, loiPipDeHieu, moiTruongPip, TEP_PIP } from '../shared/khoaPip';
 import { chayFfmpeg, khoaTepCua } from './doVideo';
 import { coMoHinh, htdemucsCu, pythonDocLap, thuMucMoHinh } from './moHinh';
 import { thuMucTuLieu } from './tuLieu';
@@ -103,15 +104,12 @@ export async function caiGoi(goi: GoiAi): Promise<{ ok: boolean; loi?: string }>
         const r = await chay(py.p!, ['-m', 'venv', thuMucPy()], 120_000);
         if (r.ma !== 0) throw new Error(`Không tạo được venv: ${r.ra.slice(-300)}`);
       }
-      await chayPip(['install', '--upgrade', 'pip'], (pt, ct) => datViec({ ...v, phanTram: 2 + pt * 0.08, chiTiet: ct }));
-      // sam2 chỉ có bản mã nguồn và khai torch là phụ thuộc DỰNG ⇒ pip mặc định tải + cài torch (~140 MB nén, ~400 MB giải)
-      // thêm một lần vào môi trường dựng tạm. Cài torch trước rồi dựng sam2 không cô lập ⇒ chỉ một bản torch.
-      const buoc = GOI_AI[goi].pip.includes('sam2')
-        ? [['install', 'torch', 'setuptools', 'wheel', ...GOI_AI[goi].pip.filter((x) => x !== 'sam2')], ['install', '--no-build-isolation', 'sam2']]
-        : [['install', ...GOI_AI[goi].pip]];
+      // Gói GHIM phiên bản + sha256 (resources/python-khoa, shared/khoaPip.ts): nâng pip đã ghim → wheel → gói chỉ có
+      // mã nguồn (sam2…) dựng không cô lập bằng setuptools / torch vừa cài (không tải torch lần hai vào môi trường dựng tạm).
+      const buoc = lenhCaiKhoa(await chepKhoa(goi));
       for (let i = 0; i < buoc.length; i += 1) {
-        const tu = 10 + (88 * i) / buoc.length;
-        await chayPip(buoc[i], (pt, ct) => datViec({ ...v, phanTram: tu + (pt * 0.88) / buoc.length, chiTiet: ct }));
+        const tu = 2 + (96 * i) / buoc.length;
+        await chayPip(buoc[i], (pt, ct) => datViec({ ...v, phanTram: tu + (pt * 0.96) / buoc.length, chiTiet: ct }));
       }
       await fsp.writeFile(path.join(thuMucPy(), `.xong-${goi}`), new Date().toISOString());
       trangThaiGoi.delete(goi);
@@ -125,10 +123,33 @@ export async function caiGoi(goi: GoiAi): Promise<{ ok: boolean; loi?: string }>
   return { ok: true };
 }
 
+/** Thư mục tệp khoá gói. Thử (chỉ `--mock`): `CTLT_KHOA_PIP_THU=<thư mục>` thay bộ khoá đóng gói (vd. bộ có hash sai). */
+function thuMucKhoa(): string {
+  const thu = (process.argv.includes('--mock') || process.env.CTLT_MOCK === '1') ? process.env.CTLT_KHOA_PIP_THU : '';
+  return thu || path.join(app.getAppPath(), 'resources', 'python-khoa');
+}
+
+/** Chép tệp khoá của một gói ra venv (pip không đọc được bên trong app.asar). Thiếu khoá ⇒ không cài gói chưa ghim. */
+async function chepKhoa(goi: GoiAi): Promise<{ pip: string; banDung: string; nguon: string | null }> {
+  const dich = path.join(thuMucPy(), '.khoa');
+  await fsp.mkdir(dich, { recursive: true });
+  const chep = async (ten: string, batBuoc: boolean): Promise<string | null> => {
+    const van = await fsp.readFile(path.join(thuMucKhoa(), ten), 'utf8').catch(() => null);
+    if (van === null) {
+      if (batBuoc) throw new Error(`Bản app thiếu danh sách gói ghim cho "${GOI_AI[goi].ten}" (${ten}) nên không cài gói chưa ghim. Báo người làm app.`);
+      return null;
+    }
+    await fsp.writeFile(path.join(dich, ten), van);
+    return path.join(dich, ten);
+  };
+  return { pip: (await chep(TEP_PIP, true))!, banDung: (await chep(`${goi}.txt`, true))!, nguon: await chep(`${goi}.nguon.txt`, false) };
+}
+
 /** pip với `--progress-bar raw` ⇒ đếm gói đã tải/cài để ra phần trăm thô. */
 function chayPip(args: string[], bao: (phanTram: number, chiTiet: string) => void): Promise<void> {
   return new Promise((resolve, reject) => {
-    const proc = spawn(pyVenv(), ['-m', 'pip', ...args, '--progress-bar', 'raw', '--disable-pip-version-check'], { windowsHide: true, env: { ...process.env, SAM2_BUILD_CUDA: '0' } });
+    const mt = moiTruongPip(app.getPath('userData'), thuMucPy(), process.env);
+    const proc = spawn(pyVenv(), ['-m', 'pip', ...args, '--progress-bar', 'raw', '--disable-pip-version-check'], { windowsHide: true, cwd: mt.cwd, env: mt.env });
     let soThu = 0;
     let soTai = 0;
     let duoi = '';
@@ -148,7 +169,6 @@ function chayPip(args: string[], bao: (phanTram: number, chiTiet: string) => voi
           pt = Math.max(pt, 40 + 45 * (1 - 0.75 ** (Math.max(0, soTai - 1) + x)));
           bao(pt, `Đang tải gói thứ ${Math.max(1, soTai)}… ${Math.round((Number(tai[2]) / 1e6) * x)} / ${Math.round(Number(tai[2]) / 1e6)} MB`);
         }
-        else if (/^Installing build dependencies/.test(s)) bao(pt, 'Chuẩn bị công cụ dựng gói (lần đầu tải thêm torch, có thể vài phút)…');
         else if (/^Building wheels? for|^Getting requirements to build|Preparing metadata/.test(s)) bao(pt, 'Đang dựng gói từ mã nguồn (lần đầu vài phút)…');
         else if (/^Installing collected packages/.test(s)) { pt = 88; bao(pt, 'Đang cài các gói…'); }
         else if (/^Successfully installed/.test(s)) bao(99, 'Xong.');
@@ -157,7 +177,7 @@ function chayPip(args: string[], bao: (phanTram: number, chiTiet: string) => voi
     proc.stdout.on('data', doc);
     proc.stderr.on('data', doc);
     proc.on('error', reject);
-    proc.on('close', (ma) => (ma === 0 ? resolve() : reject(new Error(`pip lỗi (mã ${ma}): ${duoi.trim().split('\n').slice(-3).join(' | ')}`))));
+    proc.on('close', (ma) => (ma === 0 ? resolve() : reject(new Error(loiPipDeHieu(duoi) ?? `pip lỗi (mã ${ma}): ${duoi.trim().split('\n').slice(-3).join(' | ')}`))));
   });
 }
 

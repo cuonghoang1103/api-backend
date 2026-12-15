@@ -1,0 +1,20 @@
+# Nguồn sự thật của các gói Python app cài vào venv riêng (python-ai). Mỗi extra = một GoiAi (shared/congCu.ts).
+# Sửa danh sách ⇒ chạy lại: python3 scripts/khoa-pip.py   (cần uv: pip install uv)
+# MỘT lần giải chung cho mọi gói ⇒ các gói dùng chung (torch, numpy…) cùng phiên bản dù cài gói nào trước.
+[project]
+name = "ctlt-python-ai"
+version = "0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+roto = ["sam2", "torchvision", "pillow", "setuptools", "wheel"]
+tach-nhac = ["demucs", "soundfile"]
+do-sau = ["onnxruntime", "numpy", "pillow"]
+phu-de = ["mlx-whisper"]
+sieu-net = ["torch", "numpy"]
+pip = ["pip"]
+
+[tool.uv]
+environments = ["sys_platform == 'darwin' and platform_machine == 'arm64'"]
+package = false

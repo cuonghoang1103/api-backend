@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 15/12/2026 — App CT Lồng Tiếng (MODEL): hộp hỏi tải model nằm DƯỚI tour hướng dẫn lần đầu; thư viện Python cài không ghim phiên bản / hash
+- **Triệu chứng:** (1) bản đóng gói chạy lần đầu, Trợ lý (hay nút Roto) mở hộp "Cần tải để dùng SAM 2.1 tiny" trong lúc tour 1/5 đang mở ⇒ hai lớp phủ chồng nhau, tour (z-index 95) che hộp tải (70), phải bấm "Bỏ qua" mới thấy; (2) `caiGoi` chạy `pip install sam2 torchvision pillow` trần: phiên bản trôi theo ngày cài, không kiểm sha256, và lúc dựng sam2 pip tự tải công cụ dựng chưa ghim.
+- **Nguyên nhân:** (1) `renderer/MoHinhAi.tsx › HopTaiMoHinh` hiện ngay khi có yêu cầu, không biết hộp nào đang mở; (2) `main/congCuAi.ts › caiGoi` lấy danh sách gói thẳng từ `GOI_AI[goi].pip`.
+- **Cách sửa:** (1) `renderer/hangHop.ts › useToiLuot`: hộp tải nhường mọi `.tour` / `.nen-hop` / `[role=dialog][aria-modal]` khác (theo dõi DOM), ẩn khi hộp khác bật lên và hiện lại khi nó đóng ⇒ không bao giờ hai hộp chồng nhau; (2) `resources/python-khoa/<gói>.txt` (uv lock một lần chung, macOS arm64, Python 3.10+) + `scripts/khoa-pip.py`; cài `--require-hashes --no-deps`, wheel `--only-binary :all:`, gói chỉ mã nguồn (sam2, iopath, antlr4) `--no-build-isolation`; sai hash ⇒ câu tiếng Việt, không cài gì (`shared/khoaPip.ts › loiPipDeHieu`). Commit cùng mục này.
+- **Ảnh hưởng:** tính năng chưa phát hành; người dùng lần đầu phải tự đóng tour mới thấy hộp tải.
+- **Bài học:** hộp bật lên không do người bấm (Trợ lý, sự kiện nền) phải xếp hàng sau hộp đang mở. Cài phụ thuộc lúc chạy trên máy người dùng phải ghim cả phiên bản lẫn hash, kể cả công cụ dựng gói mã nguồn.
+
 ### 15/12/2026 — CT Lồng Tiếng (MAU): màu toàn bài ở xem trước không khớp bản xuất (LUT không hiện, bão hoà / nhiệt độ lệch)
 - **Triệu chứng:** đặt LUT cho cả bài ⇒ khung xem không đổi gì, bản xuất đổi hẳn (thẻ 108 ô, màn hình vs bản xuất ΔE00 9,85); bão hoà 0,3 + nhiệt độ 0,3 lệch 4,05 — CSS đổi hình 1,97, ffmpeg đổi 2,85.
 - **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/xemHieuUng.ts › cssXemTruoc` mô phỏng `locMau` (`shared/hieuUng.ts:253`) bằng CSS brightness/contrast/saturate/sepia/hue-rotate — khác công thức `eq`/`colortemperature`/`curves`, và CSS không có LUT 3D.

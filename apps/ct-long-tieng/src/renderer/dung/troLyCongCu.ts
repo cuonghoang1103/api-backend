@@ -59,6 +59,7 @@ const tron = (n: number) => Math.round(n * 1000) / 1000;
 export function tomTatDuAn(n: NguCanhTroLy): unknown {
   const d = n.duAn;
   return {
+    mucId: n.mucId, // gửi kèm ở các lời gọi sau ⇒ app từ chối nếu người dùng đã đổi dự án (CHEO)
     tongDai: tron(tongDaiChuoi(d.chuoi)),
     dauPhat: tron(n.t),
     xuat: d.xuat,

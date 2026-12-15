@@ -46,6 +46,21 @@ export async function goiTrongPhien(phien: PhienDung, chay: () => Promise<KetQua
   }
 }
 
+/**
+ * `mucId` tuỳ chọn trong tham số công cụ MCP: tách ra (công cụ không thấy nó); lệch mục đang mở ⇒ lỗi rõ, không chạy.
+ * Không có `mucId` ⇒ giữ hành vi cũ (lệnh vào dự án đang mở) để Claude Code ngoài app không gãy.
+ */
+export function tachMucId(ts: unknown, mucDangMo: string, tenDangMo?: string): { ts: unknown; loi?: string } {
+  if (!ts || typeof ts !== 'object' || Array.isArray(ts) || !('mucId' in ts)) return { ts };
+  const { mucId, ...con } = ts as Record<string, unknown>;
+  if (mucId === undefined || mucId === null || mucId === '' || mucId === mucDangMo) return { ts: con };
+  const bo = (x: string) => x.replace(/^\d{4}-\d{2}-\d{2} /, '');
+  return {
+    ts: con,
+    loi: `Lệnh gửi cho dự án "${bo(String(mucId))}" nhưng trình dựng đang mở "${bo(tenDangMo || mucDangMo)}" — đã huỷ, không sửa gì. Người dùng vừa đổi dự án: hỏi lại họ, hoặc mo_du_an đúng mục rồi gọi lại.`,
+  };
+}
+
 // ── Lượt Trợ lý trong app gắn với mục lúc bắt đầu ──
 
 const luotCuaMuc = new Map<string, { muc: string; huy?: () => void }>();

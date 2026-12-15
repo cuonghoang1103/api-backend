@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { duAnMoi, type DuAn } from '../../shared/duAn';
 import { lichSuMoi, thucHienLenh, type Lenh } from '../../shared/lenh';
-import { boLuot, ganLuot, goiTrongPhien, huyLuotCuaMuc, loiDaChuyen, mucCuaLuot, taoPhien, taoTuLuu } from './phienDung';
+import { boLuot, ganLuot, goiTrongPhien, huyLuotCuaMuc, loiDaChuyen, mucCuaLuot, tachMucId, taoPhien, taoTuLuu } from './phienDung';
 import { xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
 
 /** Đồng hồ giả: hẹn / bỏ hẹn / chạy tới mốc. */
@@ -139,5 +139,28 @@ describe('CHEO — đổi dự án khi còn việc dở', () => {
     expect(b.ls().hienTai.lop).toHaveLength(0);
     dh.toi(2000);
     expect(dia.get('A')?.lop).toHaveLength(1);
+  });
+});
+
+describe('CHEO — mucId tuỳ chọn trong lời gọi MCP', () => {
+  it('khớp / không có ⇒ chạy, mucId bị tách khỏi tham số; lệch ⇒ lỗi rõ, không chạy', () => {
+    expect(tachMucId({ a: 1 }, '2026-12-15 A')).toEqual({ ts: { a: 1 } });
+    expect(tachMucId(undefined, 'A')).toEqual({ ts: undefined });
+    expect(tachMucId({ a: 1, mucId: '2026-12-15 A' }, '2026-12-15 A')).toEqual({ ts: { a: 1 } });
+    expect(tachMucId({ a: 1, mucId: '' }, 'A')).toEqual({ ts: { a: 1 } });
+    const r = tachMucId({ a: 1, mucId: '2026-12-15 K2 thử' }, '2026-12-15 K5 thử', 'K5 thử');
+    expect(r.ts).toEqual({ a: 1 });
+    expect(r.loi).toMatch(/^Lệnh gửi cho dự án "K2 thử" nhưng trình dựng đang mở "K5 thử" — đã huỷ/);
+  });
+  it('lời gọi lệch mục qua đường MCP không sửa dự án đang mở; doc_du_an trả mucId để gửi kèm', async () => {
+    const dh = dongHo();
+    const dia = new Map<string, DuAn>();
+    const b = trinhDung('B', dia, dh);
+    const goiMcp = (ts: Record<string, unknown>) => { const t = tachMucId(ts, 'B'); return t.loi ? Promise.resolve({ loi: t.loi }) : b.goi('thuc_hien_lenh', t.ts); };
+    expect(((await b.goi('doc_du_an', {})).ketQua as { mucId: string }).mucId).toBe('B');
+    expect((await goiMcp({ mucId: 'A', lenh: { loai: 'themChu', noiDung: 'CUA-A', batDau: 0, ketThuc: 1 } })).loi).toMatch(/đã huỷ/);
+    expect(b.ls().hienTai.lop).toHaveLength(0);
+    expect((await goiMcp({ mucId: 'B', lenh: { loai: 'themChu', noiDung: 'CUA-B', batDau: 0, ketThuc: 1 } })).loi).toBeUndefined();
+    expect(b.ls().hienTai.lop).toHaveLength(1);
   });
 });

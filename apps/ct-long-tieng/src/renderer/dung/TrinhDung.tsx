@@ -56,7 +56,7 @@ import { SuaTheoLoi } from './SuaTheoLoi';
 import { TroLyAi } from './TroLyAi';
 import type { BanXuatRieng } from './congCu/g1';
 import { apMauDuAn, datGoiCongCu, datLuotGop, KEO_KHO, layLuotGop, trangThaiXuatAi, xuLyCongCuTroLy, type NguCanhTroLy } from './troLyCongCu';
-import { goiTrongPhien, huyLuotCuaMuc, mucCuaLuot, taoPhien, taoTuLuu, type PhienDung } from './phienDung';
+import { goiTrongPhien, huyLuotCuaMuc, mucCuaLuot, tachMucId, taoPhien, taoTuLuu, type PhienDung } from './phienDung';
 import { taoGopLuotNgoai } from './luotNgoai';
 import { brandChoDuAnMoi } from './congCu/brand';
 import { giayTaiChoTha } from './BangMeme';
@@ -559,7 +559,10 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
       return n ? goiTrongPhien(phien.current, () => xuLyCongCuTroLy(ten, ts, n)) : { loi: 'Dự án chưa nạp xong.' };
     };
     // Lời gọi từ MCP: thêm chốt "lượt Trợ lý trong app của dự án khác" (lượt hỏi cho X không được sửa Y).
-    const goiMcp = async (ten: string, ts: unknown) => {
+    const goiMcp = async (ten: string, tsVao: unknown) => {
+      // mucId tuỳ chọn (MCP): lệch dự án đang mở ⇒ từ chối, không chạy; không có ⇒ như cũ.
+      const { ts, loi } = tachMucId(tsVao, mucId, tenMuc.current);
+      if (loi) return { loi };
       const n = nguCanhTroLy.current();
       return n ? goiTrongPhien(phien.current, () => xuLyCongCuTroLy(ten, ts, n), () => mucCuaLuot(layLuotGop())) : { loi: 'Dự án chưa nạp xong.' };
     };

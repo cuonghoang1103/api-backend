@@ -176,6 +176,17 @@ try {
   }
 } catch { /* chưa có thư mục */ }
 
+// mucId TUỲ CHỌN cho mọi công cụ tới trình dựng (CHEO): có ⇒ app kiểm trình dựng đang mở đúng mục đó, lệch thì từ chối.
+// Trợ lý trong app: app truyền CTLT_MUC_ID = mục đang mở lúc hỏi ⇒ tự gắn vào lời gọi chưa có mucId.
+const MUC_ENV = process.env.CTLT_MUC_ID || '';
+const KHONG_MUC = new Set(['trang_thai_app', 'danh_sach_muc', 'mo_du_an']);
+for (const c of CONG_CU) {
+  const s = c.inputSchema;
+  if (KHONG_MUC.has(c.name) || !s || s.type !== 'object') continue;
+  s.properties = s.properties || {};
+  if (!s.properties.mucId) s.properties.mucId = { type: 'string', description: 'Tuỳ chọn — mã mục (dự án) lệnh này dành cho, lấy từ doc_du_an. Có thì app kiểm trình dựng đang mở đúng mục đó; người dùng đã đổi dự án ⇒ từ chối, không sửa gì.' };
+}
+
 // Claude Code NGOÀI app không có lời dặn hệ thống của Trợ lý (troLy.ts › HUONG_DAN) ⇒ gửi kèm initialize.instructions.
 let HUONG_DAN_NGOAI = '';
 try { HUONG_DAN_NGOAI = fs.readFileSync(path.join(__dirname, 'huong-dan-ngoai.txt'), 'utf8').trim(); } catch { /* không có tệp */ }
@@ -227,7 +238,9 @@ async function xuLy(m) {
   if (m.method === 'tools/call') {
     const ten = m.params && m.params.name;
     if (!CONG_CU.some((c) => c.name === ten)) return { content: [{ type: 'text', text: `Không có công cụ ${ten}.` }], isError: true };
-    const kq = await goiApp(ten, (m.params && m.params.arguments) || {});
+    const thamSo = { ...((m.params && m.params.arguments) || {}) };
+    if (MUC_ENV && !KHONG_MUC.has(ten) && thamSo.mucId === undefined) thamSo.mucId = MUC_ENV;
+    const kq = await goiApp(ten, thamSo);
     const text = typeof kq.ketQua === 'string' ? kq.ketQua : JSON.stringify(kq.ketQua ?? kq, null, 0);
     const content = [{ type: 'text', text: (kq.loi ? `LỖI: ${kq.loi}` : text).slice(0, 60000) }];
     // Ảnh khung hình (data URL) ⇒ khối image để mô hình NHÌN được.

@@ -13,6 +13,7 @@ import path from 'node:path';
 import { app } from 'electron';
 import type { ApiLongTieng } from './api';
 import { HUONG_DAN, moCau } from './troLy';
+import { layTrinhDungMo } from './mcpNgoai';
 import { chayCauHoi, docSse, tuKetQuaMcp, type CongCuMcp, type TinCuongMini } from './vongCuongMini';
 
 let api: ApiLongTieng | null = null;
@@ -135,12 +136,14 @@ export async function hoiCuongMini(cau: string, phien: string, tiep: boolean, ba
   dangChay.set(phien, dk);
   try {
     const congCu = await mcp.dsCongCu();
+    // Lượt gắn với mục đang mở lúc hỏi (CHEO): mọi lời gọi mang mucId ⇒ đổi dự án giữa lượt thì app từ chối.
+    const muc = layTrinhDungMo();
     if (!congCu.length) return { ok: false, loi: 'Không nạp được công cụ của trình dựng.', phien };
     const kq = await chayCauHoi({
       hoiThoai: hoiThoai.get(phien)!, cau: cau.slice(0, 8000), congCu, huongDan: HUONG_DAN, phien, signal: dk.signal, ngayGio: ngayGio(),
       pt: {
         goiLuot: async (than, nhan, signal) => docSse(await a.troLyTurn(than, signal), nhan),
-        goiCongCu: (ten, thamSo) => mcp.goiCongCu(ten, thamSo),
+        goiCongCu: (ten, thamSo) => mcp.goiCongCu(ten, muc && thamSo.mucId === undefined ? { ...thamSo, mucId: muc } : thamSo),
         bao,
       },
     });

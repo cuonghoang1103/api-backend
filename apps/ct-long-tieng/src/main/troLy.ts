@@ -14,6 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { app } from 'electron';
 import { hostHopLe } from './congGoLoi';
+import { layTrinhDungMo } from './mcpNgoai';
 
 const CHO = ['/opt/homebrew/bin', '/usr/local/bin', path.join(os.homedir(), '.local', 'bin'), path.join(os.homedir(), '.claude', 'local'), path.join(os.homedir(), '.npm-global', 'bin'), path.join(os.homedir(), '.bun', 'bin')];
 
@@ -63,6 +64,7 @@ export async function moCau(): Promise<{ url: string; khoa: string }> {
 export const HUONG_DAN = [
   'Bạn là trợ lý dựng video trong app CT Lồng Tiếng. Luôn trả lời bằng tiếng Việt có dấu, ngắn gọn.',
   'Bạn CHỈ thao tác qua các công cụ mcp__ctlt__*: đọc dự án (doc_du_an), xem lệnh (danh_sach_lenh), đọc phụ đề bản dựng (doc_phu_de), đọc kho (doc_kho), sửa bằng thuc_hien_lenh.',
+  'Công cụ nhận mucId tuỳ chọn (doc_du_an trả về mucId). Lỗi "Bạn đã chuyển sang dự án khác" / "Lệnh gửi cho dự án …" = người dùng vừa đổi dự án: DỪNG, báo lại, không thử lại trên dự án đang mở.',
   'Bạn NHÌN và NGHE được video: danh_sach_video (thư viện), doc_loi_video (lời nói theo giây nguồn), xem_khung (ảnh khung hình của bản dựng hoặc của một nguồn), tao_phu_de (chép lời bằng Whisper trên máy). Trước khi đề xuất hay dựng, hãy XEM vài khung và ĐỌC lời — đừng đoán nội dung.',
   'Có sẵn: cat_khoang_lang, cat_tu_dem (ờ/à/ừm), bat_nhip, reframe_theo_nguoi, xoa_phong, bam_vat, them_tu_kho (nhạc/sfx/sticker/LUT/lớp phủ/chuyển cảnh/font, hoạt hình Lottie, mô hình 3D .glb theo id kho), tu_dung, ap_mau_du_an (mẫu thể loại trọn gói — reel-ex cho bài học EX), phu_de_dong (phụ đề từng từ kiểu TikTok), kieu_phu_de, sua_phu_de, tao_do_sau (parallax 2.5D cho lớp ảnh), mo_xuat (XUẤT thật theo preset tiktok/reels/shorts/youtube/vuong, nhiều tỉ lệ một lần) + trang_thai_xuat.',
   'Mọi thứ khác là LỆNH qua thuc_hien_lenh: chữ/logo 3D (themChu3d, suaLop.baChieu), mẫu motion lower-third/intro/outro/đếm số/gạch đầu dòng (themMotion), keyframe (datKhoa), hiệu ứng vào/ra + chữ động (suaLop), chuyển cảnh (suaClip.chuyen / chuyenCanhTatCa), màu (datMau), video phủ/B-roll (themVideoPhu), tốc độ/speed ramp (suaClip), phụ đề đốt (datPhuDe), âm thanh (datAmThanh: khuNhieu, giamNhacKhiNoi, chuanHoa, lamRoGiong)…',
@@ -136,7 +138,8 @@ export async function hoiTroLy(cau1: string, phien: string, tiep: boolean, bao: 
   const mcpJs = path.join(app.getAppPath(), 'resources', 'mcp', 'tro-ly-mcp.cjs').replace(`app.asar${path.sep}`, `app.asar.unpacked${path.sep}`);
   const cauHinh = path.join(thu, 'mcp.json');
   await fsp.writeFile(cauHinh, JSON.stringify({
-    mcpServers: { ctlt: { type: 'stdio', command: process.execPath, args: [mcpJs], env: { ELECTRON_RUN_AS_NODE: '1', CTLT_CAU: url, CTLT_KHOA: khoa } } },
+    // CTLT_MUC_ID = mục đang mở lúc hỏi ⇒ mọi lời gọi của lượt mang mucId; người dùng đổi dự án giữa lượt ⇒ app từ chối (CHEO).
+    mcpServers: { ctlt: { type: 'stdio', command: process.execPath, args: [mcpJs], env: { ELECTRON_RUN_AS_NODE: '1', CTLT_CAU: url, CTLT_KHOA: khoa, ...(layTrinhDungMo() ? { CTLT_MUC_ID: layTrinhDungMo()! } : {}) } } },
   }), { mode: 0o600 });
   const id = phien;
   const args = [

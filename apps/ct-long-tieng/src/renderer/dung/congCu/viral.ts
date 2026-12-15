@@ -24,13 +24,15 @@ import { dungHook } from '../../../shared/deXuat';
 import { chonMucTheoMoTa } from '../../../shared/khoLoi';
 import { NEN_TANG, type NenTang } from '../../../shared/dangBai';
 import {
-  chonCauBo, chonHook, chuDangDuPhong, chuHook, chamCauHook, diemGiuChan, doBanDung, tuKhoaBRoll, CONG_THUC_DIEM, DS_NEN_TANG_VIRAL, MUC_DO_VIRAL,
+  cachChuViral, canhBaoThieuMocTu, lenhNeLowerThird, PHU_DE_DOC, chonCauBo, chonHook, chuDangDuPhong, chuHook, chamCauHook, diemGiuChan, doBanDung, tuKhoaBRoll, CONG_THUC_DIEM, DS_NEN_TANG_VIRAL, MUC_DO_VIRAL,
   NEN_TANG_VIRAL, NHAN_DIEM, SU_KIEN_VIRAL, type BanViral, type BoViral, type HookViral, type MucDoViral, type NenTangViral,
 } from '../../../shared/viral';
 import type { NguCanhTroLy } from '../troLyCongCu';
 import { chaySoat, datKetQuaSoat, ketQuaSoat, suaLoiSoat } from './soat';
 import type { LoiSoat } from '../../../shared/soatBanXuat';
 import { themVideoStock } from './stock';
+import { hopPhuDe } from '../ve';
+import { vungAnToanTiLe } from '../../../shared/vungNenTang';
 import type { BanXuatRieng } from './g1';
 import type { XuLyCongCu } from './index';
 
@@ -210,7 +212,22 @@ async function dungBan(n: NguCanhTroLy, nt: NenTangViral, i: number, nen: DuAn, 
   buoc.push(`B-roll theo từ khoá lời: ${await chenBRoll(c, nt, Math.max(3.5, hetHook + 0.5))}`);
   // 5 — Caption theo nền tảng.
   bao(`${cfg.ten}: caption…`);
-  buoc.push(`Caption ${cfg.caption.ten}: ${tomKq(await cong(cfg.caption.cong, cfg.caption.cong === 'phu_de_dong' ? { kieu: cfg.caption.kieu, nen: true } : { kieu: cfg.caption.kieu }, c))}`);
+  // Có mốc từng từ ⇒ caption theo từ của nền tảng. Không có (mục lồng tiếng chỉ có .srt, chưa tải Whisper) hoặc caption
+  // hỏng ⇒ ĐỐT phụ đề câu vào hình (PHU_DE_DOC) — TikTok không hiện phụ đề mềm, không có chữ là mất người xem tắt tiếng.
+  const coMocTu = c.duAn.chuoi.some((x) => !x.tat && (nl.tu.get(x.nguon)?.length ?? 0) > 0);
+  const cach = cachChuViral(coMocTu, c.cauVi.length);
+  const rc = cach === 'caption' ? await cong(cfg.caption.cong, cfg.caption.cong === 'phu_de_dong' ? { kieu: cfg.caption.kieu, nen: true } : { kieu: cfg.caption.kieu }, c) : null;
+  if (rc) buoc.push(`Caption ${cfg.caption.ten}: ${tomKq(rc)}`);
+  if ((cach === 'phu-de' || rc?.loi) && c.cauVi.length) {
+    const r = c.thucHien({ loai: 'datPhuDe', thayDoi: PHU_DE_DOC });
+    buoc.push(`Phụ đề câu đốt vào hình (chưa có mốc từng từ nên chưa có caption theo từ): ${r.loi ? `LỖI ${r.loi}` : `${c.cauVi.length} câu, chữ có nền, trong vùng an toàn`}`);
+    // Lower third (brand) ở góc dưới đè dải phụ đề ⇒ dời cả nhóm lên trên dải, trước dan_lai_khung / soát.
+    const W = 1080, H = 1920;
+    const tren = Math.min(...c.cauVi.map((x) => hopPhuDe(c.duAn.phuDe, x.chu, null, W, H)?.y0 ?? H)) / H;
+    const ne = r.loi || tren >= 1 ? [] : lenhNeLowerThird(c.duAn, c.cauVi, tren, W / H, vungAnToanTiLe(W / H).y0);
+    for (const l of ne) c.thucHien(l);
+    if (ne.length) buoc.push(`Dời lower third lên trên dải phụ đề (${ne.length} lớp, giữ nguyên nhóm).`);
+  } else if (cach === 'khong') buoc.push('Chưa có phụ đề nào — bản này không có chữ lời nói (tạo phụ đề bằng tao_phu_de rồi làm lại).');
   // 6 — Âm thanh: nhạc (mỗi bản một bài) + SFX + ducking + chuẩn hoá −14 LUFS.
   bao(`${cfg.ten}: nhạc + SFX…`);
   buoc.push(`Nhạc: ${tomKq(await cong('chon_nhac', { datNgay: true, seed: i + 1 }, c))}`);
@@ -332,7 +349,7 @@ async function tao(o: Record<string, unknown>, n: NguCanhTroLy): Promise<KetQua>
     ketQua: {
       daDung: ban.length, giayDung: giay, nhanDiem: NHAN_DIEM, congThuc: CONG_THUC_DIEM, ban: (await window.ctlt.viralDoc(n.mucId))?.ban.filter((b) => ban.some((x) => x.ma === b.ma)).map(tomBan) ?? ban.map(tomBan),
       ...(loi.length ? { loi } : {}), ...(xuat ? { xuat: xuat.loi ?? xuat.ketQua } : {}),
-      ...(thieuMocTu ? { canhBao: `Chưa có mốc từng từ nên 3 bản dùng phụ đề thường, CHƯA có caption theo từng từ và chưa cắt từ đệm (${thieuMocTu}). Có mốc từ rồi gọi lại lam_viral là đủ.` } : {}),
+      ...(thieuMocTu ? { canhBao: canhBaoThieuMocTu(n.cauVi.length, thieuMocTu) } : {}),
       ghiChu: `Bản dựng gốc KHÔNG đổi — mỗi phiên bản là một mục con trong thư viện ("… · Viral TikTok"…), xem ở thẻ Trợ lý AI › Làm cho viral. Điểm là ƯỚC LƯỢNG heuristic (công thức ở congThuc), không phải dự đoán chính xác. ${o.xuat === true ? '' : 'Người dùng chọn bản rồi bấm Xuất / Đưa vào hàng đăng (hoặc lam_viral {hanhDong: "xuat" | "hang_dang", ma}).'} KHÔNG tự đăng: hàng đợi chờ người dùng bấm Duyệt.`,
     },
   };

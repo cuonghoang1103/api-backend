@@ -7,7 +7,9 @@
  *  - ĐIỂM GIỮ CHÂN ƯỚC LƯỢNG (heuristic): công thức cố định, ghi rõ từng thành phần — KHÔNG phải mô hình dự đoán.
  *  - Rút gọn theo độ dài nền tảng (bỏ câu yếu nhất), từ khoá ⇒ thẻ B-roll của kho, tiêu đề / hashtag dự phòng.
  */
-import type { CauTg, DuAn } from './duAn';
+import type { CauTg, DuAn, KieuPhuDe } from './duAn';
+import type { Lenh } from './lenh';
+import { TIEN_TO_BRAND } from './brand';
 import type { MaPreset } from './presetXuat';
 import type { NenTang } from './dangBai';
 
@@ -175,7 +177,9 @@ export function doBanDung(d: DuAn, tu: Array<{ a: number; b: number; w: string }
     for (let i = 1; i < xep.length; i += 1) { const h = xep[i].a - xep[i - 1].b; if (h > 0.4) giayLang += h; }
     giayLang += Math.max(0, tong - xep[xep.length - 1].b - 0.6);
   }
-  const chu = d.lop.filter((l) => l.loai === 'chu' && !l.an && l.batDau < tong).map((l) => [l.batDau, l.ketThuc] as [number, number]);
+  // Chữ NỘI DUNG: caption, hook, chữ người dùng + phụ đề đốt. Lớp brand (watermark "Brand · cuongthai.com", intro/outro,
+  // lower third — nhận theo tiền tố TIEN_TO_BRAND mà brand.ts dùng làm danh tính lớp) không phải chữ người xem đọc lời.
+  const chu = d.lop.filter((l) => l.loai === 'chu' && !l.an && l.batDau < tong && !l.ten.startsWith(TIEN_TO_BRAND)).map((l) => [l.batDau, l.ketThuc] as [number, number]);
   if (d.phuDe.bat) for (const c of cau) chu.push([c.batDau, c.ketThuc]);
   const loi3 = cau.filter((c) => c.batDau < 3).map((c) => c.chu).join(' ');
   const hookLop = d.lop.filter((l) => l.loai === 'chu' && !l.an && l.batDau < 1 && l.ketThuc > 0.5 && l.ten.startsWith('Hook ')).map((l) => (l.loai === 'chu' ? l.noiDung : '')).join(' ');
@@ -328,4 +332,52 @@ export function chuanHoaBoViral(v: unknown): BoViral | null {
   }
   if (!ban.length) return null;
   return { phienBan: 1, taoLuc: chuoi(o.taoLuc, 40) || new Date().toISOString(), mucDo: o.mucDo === 'nhe' || o.mucDo === 'manh' ? o.mucDo : 'vua', nguonHook: o.nguonHook === 'ai' ? 'ai' : 'heuristic', ban };
+}
+
+// ── Chữ trên màn hình khi thiếu mốc từng từ ─────────────────────────────────────
+
+/** Phụ đề đốt cho khung dọc khi KHÔNG làm được caption theo từng từ: chữ to có nền (đọc được trên điện thoại, nền nào cũng
+ * rõ), ở dưới, trong vùng an toàn TikTok/Reels/Shorts. Soát dự án sau dan_lai_khung dời lớp chữ nào chồng lên dải này. */
+export const PHU_DE_DOC: Partial<KieuPhuDe> = { bat: true, nguon: 'vi', co: 58, kieu: 'nen', viTri: 'duoi', vungAnToan: true };
+
+/** Chữ cho bản viral: `caption` (có mốc từng từ), `phu-de` (chỉ có câu .srt ⇒ phụ đề đốt), `khong` (không có lời nào). */
+export function cachChuViral(coMocTu: boolean, soCau: number): 'caption' | 'phu-de' | 'khong' {
+  return coMocTu ? 'caption' : soCau > 0 ? 'phu-de' : 'khong';
+}
+
+/** Cảnh báo NÓI THẬT khi thiếu mốc từ: có câu ⇒ đã đốt phụ đề câu; không có câu ⇒ CHƯA có phụ đề + cách tạo. */
+export function canhBaoThieuMocTu(soCau: number, lyDo: string): string {
+  return soCau > 0
+    ? `Chưa có mốc từng từ (${lyDo}) ⇒ 3 bản đốt PHỤ ĐỀ CÂU từ tệp .srt vào hình (chữ có nền, trong vùng an toàn), chưa có caption nảy theo từng từ và chưa cắt từ đệm. Có mốc từ (tao_phu_de, hoặc tải Whisper ở Cài đặt › Model AI) rồi gọi lại lam_viral để có caption theo từ.`
+    : `Video CHƯA có phụ đề nào (${lyDo}) ⇒ 3 bản không có chữ lời nói. Tạo phụ đề: tao_phu_de (cần model Whisper — tải ở Cài đặt › Model AI), xong gọi lại lam_viral.`;
+}
+
+/** Nhóm LOWER THIRD (mẫu motion `Lower third · …`, kể cả bản brand `Brand · Lower third · …`) chồng lên dải phụ đề đốt
+ * ⇒ dời CẢ NHÓM lên trên dải phụ đề cùng một độ dời (tấm lót + vạch + tên + chức danh đi chung). Soát chỉ dời từng
+ * LỚP CHỮ ⇒ trước đây tên bay lên đỉnh khung còn tấm lót nằm lại đè phụ đề (smoke 0.3.1). `pdTren` = mép trên dải
+ * phụ đề (phân số khung), `R` = rộng/cao khung, `yMin` = mép trên vùng an toàn. Nhóm có keyframe ⇒ không đụng. */
+export function lenhNeLowerThird(d: DuAn, cau: CauTg[], pdTren: number, R: number, yMin: number): Lenh[] {
+  const laLt = (ten: string) => (ten.startsWith(TIEN_TO_BRAND) ? ten.slice(TIEN_TO_BRAND.length) : ten).startsWith('Lower third · ');
+  const nhom = new Map<number, DuAn['lop']>();
+  for (const l of d.lop) {
+    if (l.an || !laLt(l.ten)) continue;
+    const k = Math.round(l.ketThuc * 100);
+    nhom.set(k, [...(nhom.get(k) ?? []), l]);
+  }
+  const ra: Lenh[] = [];
+  const le = 0.015;
+  for (const ds of nhom.values()) {
+    if (ds.some((l) => (l.khoa?.length ?? 0) >= 2)) continue;
+    const a = Math.min(...ds.map((l) => l.batDau));
+    const b = Math.max(...ds.map((l) => l.ketThuc));
+    if (!cau.some((c) => c.batDau < b && c.ketThuc > a)) continue;
+    const nua = (l: DuAn['lop'][number]) => (l.loai === 'hinh' ? l.cao / 2 : l.loai === 'chu' ? (l.co * 0.64 * Math.min(1, R)) / 1080 : 0);
+    const y0 = Math.min(...ds.map((l) => l.y - nua(l)));
+    const y1 = Math.max(...ds.map((l) => l.y + nua(l)));
+    if (y1 <= pdTren - le + 0.002) continue;
+    const dy = Math.max(yMin - y0, pdTren - le - y1);
+    if (dy > -0.002) continue;
+    for (const l of ds) ra.push({ loai: 'suaLop', id: l.id, thayDoi: { y: Math.round((l.y + dy) * 10000) / 10000 } });
+  }
+  return ra;
 }

@@ -381,6 +381,9 @@ function ngatDong(c: Ctx, chu: string, rongMax: number): string[] {
  * `vungAnToan` ⇒ khung dọc giữ trong vùng an toàn TikTok/Reels/Shorts — bảng chung `vungNenTang.ts` (+ đệm 1–2 %: dưới 22 %,
  * trên 13 %, rộng ≤ 70 % giữa khung).
  */
+/** Lề ngang (tổng hai bên, px) của khung chữ phụ đề quanh dòng chữ: nền có lề 0,35·px mỗi bên; viền / bóng tính 0,16·px. */
+const leNgang = (kieu: KieuPhuDe['kieu'], px: number): number => (kieu === 'nen' ? px * 0.7 : px * 0.16);
+
 function boTriPhuDe(c: Ctx, k: KieuPhuDe, cauVi: string | null, cauGoc: string | null, W: number, H: number): { dong: Array<{ chu: string; px: number; mau: string }>; y: number; tongCao: number } | null {
   const s = Math.min(W, H) / 1080;
   const khoi: Array<{ chu: string; px: number; mau: string }> = [];
@@ -394,7 +397,8 @@ function boTriPhuDe(c: Ctx, k: KieuPhuDe, cauVi: string | null, cauGoc: string |
   const dong: Array<{ chu: string; px: number; mau: string }> = [];
   for (const b of khoi) {
     c.font = `600 ${b.px}px "${k.font}", "Be Vietnam Pro", sans-serif`;
-    for (const d of ngatDong(c, b.chu, rongMax)) dong.push({ chu: d, px: b.px, mau: b.mau });
+    // Ngắt theo bề rộng CẢ khung chữ (nền / viền thêm lề hai bên — đúng số `hopPhuDe` đo) ⇒ hộp nằm trong vùng an toàn.
+    for (const d of ngatDong(c, b.chu, Math.max(b.px * 2, rongMax - leNgang(k.kieu, b.px)))) dong.push({ chu: d, px: b.px, mau: b.mau });
   }
   const tongCao = dong.reduce((t, d) => t + d.px * 1.28, 0);
   const y = k.viTri === 'tren' ? H * (anToan ? VUNG_UI_DOC_CHUNG.tren + 0.01 : 0.06) : H * (anToan ? 1 - VUNG_UI_DOC_CHUNG.duoi - 0.02 : 0.94) - tongCao;
@@ -409,7 +413,7 @@ export function hopPhuDe(k: KieuPhuDe, cauVi: string | null, cauGoc: string | nu
   let rong = 0;
   for (const d of b.dong) {
     c.font = `600 ${d.px}px "${k.font}", "Be Vietnam Pro", sans-serif`;
-    rong = Math.max(rong, c.measureText(d.chu).width + (k.kieu === 'nen' ? d.px * 0.7 : d.px * 0.16));
+    rong = Math.max(rong, c.measureText(d.chu).width + leNgang(k.kieu, d.px));
   }
   return { x0: W / 2 - rong / 2, x1: W / 2 + rong / 2, y0: b.y, y1: b.y + b.tongCao };
 }

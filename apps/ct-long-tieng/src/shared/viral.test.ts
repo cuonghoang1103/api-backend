@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { duAnMoi } from './duAn';
+import { apDung } from './lenh';
+import { TIEN_TO_BRAND } from './brand';
 import {
-  chamCauHook, chonCauBo, chonHook, chuanHoaBoViral, chuDangDuPhong, chuHook, diemGiuChan, doBanDung, doPhu, tuKhoaBRoll, type SoLieuBan,
+  cachChuViral, canhBaoThieuMocTu, lenhNeLowerThird, PHU_DE_DOC, chamCauHook, chonCauBo, chonHook, chuanHoaBoViral, chuDangDuPhong, chuHook, diemGiuChan, doBanDung, doPhu, tuKhoaBRoll, type SoLieuBan,
 } from './viral';
 
 describe('K6 viral — chấm câu hook', () => {
@@ -100,3 +102,49 @@ describe('K6 viral — rút gọn, B-roll, chữ đăng, lưu', () => {
     expect(chuanHoaBoViral({ ban: [] })).toBeNull();
   });
 });
+
+describe('K6 viral — chữ khi thiếu mốc từng từ (smoke 0.3.1: bản TikTok không có chữ nào)', () => {
+  const cau = [{ batDau: 0, ketThuc: 6, chu: 'Docker Compose là gì?' }, { batDau: 6, ketThuc: 20, chu: 'Một tệp chạy cả hệ thống.' }];
+  it('có câu .srt mà không có mốc từ ⇒ đốt phụ đề câu: bật, trong vùng an toàn', () => {
+    expect(cachChuViral(false, cau.length)).toBe('phu-de');
+    expect(cachChuViral(true, cau.length)).toBe('caption');
+    expect(cachChuViral(false, 0)).toBe('khong');
+    const r = apDung(duAnMoi(20), { loai: 'datPhuDe', thayDoi: PHU_DE_DOC }, 20);
+    expect(r.loi).toBeUndefined();
+    expect(r.duAn.phuDe.bat).toBe(true);
+    expect(r.duAn.phuDe.vungAnToan).toBe(true);
+    expect(r.duAn.phuDe.kieu).toBe('nen');
+    expect(r.duAn.phuDe.co).toBeGreaterThan(46);
+  });
+  it('cảnh báo nói thật: có câu ⇒ đã đốt phụ đề; không câu ⇒ "chưa có phụ đề", không hứa phụ đề thường', () => {
+    expect(canhBaoThieuMocTu(2, 'chưa tải Whisper')).toMatch(/đốt PHỤ ĐỀ CÂU/);
+    const khong = canhBaoThieuMocTu(0, 'chưa tải Whisper');
+    expect(khong).toMatch(/CHƯA có phụ đề/);
+    expect(khong).not.toMatch(/phụ đề thường|đốt PHỤ ĐỀ/);
+    expect(khong).toMatch(/Model AI/);
+  });
+  it('điểm "Chữ" không tính watermark / lớp brand; tính phụ đề đốt', () => {
+    let d = apDung(duAnMoi(20), { loai: 'themChu', noiDung: 'cuongthai.com', batDau: 0, ketThuc: 20 }, 20).duAn;
+    d = apDung(d, { loai: 'suaLop', id: d.lop[0].id, thayDoi: { ten: `${TIEN_TO_BRAND}cuongthai.com` } }, 20).duAn;
+    expect(doBanDung(d, [], cau, 20).tiLeChu).toBe(0);
+    const coPd = apDung(d, { loai: 'datPhuDe', thayDoi: PHU_DE_DOC }, 20).duAn;
+    expect(doBanDung(coPd, [], cau, 20).tiLeChu).toBeCloseTo(1, 2);
+    const nguoiDung = apDung(duAnMoi(20), { loai: 'themChu', noiDung: 'VÌ SAO?', batDau: 0, ketThuc: 10 }, 20).duAn;
+    expect(doBanDung(nguoiDung, [], cau, 20).tiLeChu).toBeCloseTo(0.5, 2);
+  });
+  it('lower third đè dải phụ đề ⇒ dời CẢ NHÓM (tấm lót + vạch + chữ) cùng một độ dời, lên trên dải', () => {
+    let d = apDung(duAnMoi(20), { loai: 'datKhung', khung: '9:16', cachVua: 'cat' }, 20).duAn;
+    d = apDung(d, { loai: 'themMotion', mau: 'lower-third', batDau: 6, ketThuc: 10, chu: ['Cường Hoàng', 'Lập trình viên'] }, 20).duAn;
+    d = { ...d, lop: d.lop.map((l) => ({ ...l, ten: `${TIEN_TO_BRAND}${l.ten}`, y: l.y + (0.8 - d.lop[0].y) })) };
+    const lenh = lenhNeLowerThird(d, cau, 0.7, 9 / 16, 0.12);
+    expect(lenh.length).toBe(d.lop.length);
+    const dy = new Set(lenh.map((l) => (l.loai === 'suaLop' ? Math.round(((l.thayDoi.y as number) - d.lop.find((x) => x.id === l.id)!.y) * 1000) : NaN)));
+    expect(dy.size).toBe(1);
+    let sau = d;
+    for (const l of lenh) sau = apDung(sau, l, 20).duAn;
+    const tamLot = sau.lop.find((l) => l.ten.endsWith('tấm lót'))!;
+    expect(tamLot.loai === 'hinh' && tamLot.y + tamLot.cao / 2).toBeLessThanOrEqual(0.7);
+    expect(lenhNeLowerThird(sau, cau, 0.7, 9 / 16, 0.12)).toEqual([]);
+  });
+});
+

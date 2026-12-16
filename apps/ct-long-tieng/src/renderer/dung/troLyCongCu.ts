@@ -204,7 +204,13 @@ export async function xuLyCongCuTroLy(ten: string, thamSo: unknown, n: NguCanhTr
         ? await window.ctlt.tuDem(n.mucId, ban, ds)
         : await window.ctlt.khoangLang(n.mucId, ban, ds, typeof o.nguong === 'number' ? o.nguong : -35, typeof o.toiThieu === 'number' ? o.toiThieu : 0.8);
       if (!r.ok || !r.khoang) return { loi: r.loi ?? 'Không dò được.' };
-      if (!r.khoang.length) return { ketQua: ten === 'cat_tu_dem' && (r as { thieu?: string[] }).thieu?.length ? 'Chưa có mốc từng từ — gọi tao_phu_de cho các nguồn này trước.' : 'Không có chỗ nào để cắt.' };
+      if (!r.khoang.length) {
+        const thieuTu = ten === 'cat_tu_dem' ? (r as { thieu?: string[] }).thieu ?? [] : [];
+        if (!thieuTu.length) return { ketQua: 'Không có chỗ nào để cắt.' };
+        // LOI043: nguồn có phụ đề theo câu ⇒ nói rõ vì sao KHÔNG cắt (mốc ước lượng lệch vài trăm ms ⇒ cắt "ờ" dễ cụt chữ).
+        const coCau = (await docMocTuCacNguon(n.mucId, thieuTu)).uoc.length > 0;
+        return { ketQua: coCau ? 'Nguồn chỉ có phụ đề theo câu, chưa có mốc từng từ Whisper ⇒ KHÔNG cắt từ đệm theo mốc ước lượng (lệch vài trăm ms, dễ cụt chữ). Cần cắt từ đệm: tao_phu_de rồi gọi lại; cắt lặng dài: cat_khoang_lang.' : 'Chưa có mốc từng từ — gọi tao_phu_de cho các nguồn này trước.' };
+      }
       const truoc = tongDaiChuoi(n.duAn.chuoi);
       const x = n.thucHien({ loai: 'catKhoangLang', khoang: r.khoang, dem: ten === 'cat_tu_dem' ? 0.03 : 0.15 }, luotGop ?? `ai-${Date.now()}`);
       return x.loi ? { loi: x.loi } : { ketQua: `Đã cắt ${r.khoang.length} chỗ, bản dựng ${tron(truoc)} → ${tron(tongDaiChuoi(x.duAn.chuoi))} giây.` };

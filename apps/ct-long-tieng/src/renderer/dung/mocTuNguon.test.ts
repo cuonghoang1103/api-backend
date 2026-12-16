@@ -106,3 +106,15 @@ describe('công cụ theo lời trên mục chỉ có phụ đề câu (trước
     expect((await xuLyCongCuTroLy('doc_loi', {}, nguCanh())).loi).toMatch(/tao_phu_de/);
   });
 });
+
+describe('cat_tu_dem trên mục chỉ có phụ đề câu', () => {
+  it('không cắt theo mốc ước lượng, nói rõ lý do (không lỗi)', async () => {
+    const c = datCtlt({ vi: SRT });
+    (c as unknown as { tuDem: unknown }).tuDem = vi.fn(async () => ({ ok: true, khoang: [], thieu: ['m-loi043'] }));
+    const n = nguCanh();
+    const r = await xuLyCongCuTroLy('cat_tu_dem', {}, n);
+    expect(r.loi).toBeUndefined();
+    expect(String(r.ketQua)).toMatch(/KHÔNG cắt từ đệm theo mốc ước lượng/);
+    expect(n.duAn.chuoi.reduce((s, x) => s + x.b - x.a, 0)).toBe(12);
+  });
+});

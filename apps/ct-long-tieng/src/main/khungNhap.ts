@@ -28,6 +28,7 @@ import { tongDaiChuoi } from '../shared/chuoi';
 import { locTuZoom, zoomCuaClip, zoomRaKhung } from '../shared/tuZoom';
 import { chayFfmpeg, doTep } from './doVideo';
 import { lechKhungDau } from './khungDau';
+import { hanNguon } from '../shared/khungChuoi';
 import { tepTrongKho } from './khoStudio';
 import { khauMauCuaClip } from './mauLopXuat';
 import { tepVideoCua } from './thuVien';
@@ -208,8 +209,11 @@ async function benClip(d: DuAn, cb: ChuanBi, ben: BenNhap, W: number, H: number,
   }
   const zmT = zoomCuaClip(c, ben.tn);
   const zm = zmT ? locTuZoom(zoomRaKhung([[0, zmT.z, zmT.cx, zmT.cy]], vua, rN, cN).zoom ?? [], W, H) : '';
-  const n0 = cua && ben.goc !== null ? oKhungDau(await lechKhungDau(cx.tep, ben.goc), FPS_NHAP) : 0;
-  const cs = cua && ben.goc !== null ? cuaSoKhungXuat(ben.goc, Math.min(ben.tn, cx.b + 30), { n0, moc: mocTuaXuat(ben.goc), fps: FPS_NHAP }) : null;
+  const d0 = cua && ben.goc !== null ? await lechKhungDau(cx.tep, ben.goc) : 0;
+  const n0 = oKhungDau(d0, FPS_NHAP);
+  // KHUNG043 — clip tốc độ không đổi: ô khung + tốc độ (lưới tính từ khung đầu q0 = mốc + d0).
+  const tuyToc = ben.v !== undefined && ben.o !== undefined ? { o: ben.o, v: ben.v, d0, han: hanNguon(cx, ben.v, mocTuaXuat(ben.goc ?? cx.a), d0) } : {};
+  const cs = cua && ben.goc !== null ? cuaSoKhungXuat(ben.goc, Math.min(ben.tn, cx.b + 30), { n0, moc: mocTuaXuat(ben.goc), fps: FPS_NHAP, ...tuyToc }) : null;
   const i = them([...(cs ? ['-ss', cs.ss.toFixed(6), '-t', cs.dai.toFixed(6)] : ['-ss', s3(Math.max(0, ben.tn)), '-t', '0.5']), '-i', cx.tep]);
   // Mép cửa sổ chặn bằng trim (giờ tính từ -ss): `-t` đo từ khung đầu đọc được nên lọt khung sau mép (LECHKHUNG).
   if (cs) loc.push(`[${i}:v]${locCuaSo(cs)}[c${the}]`);

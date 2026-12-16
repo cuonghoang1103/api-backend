@@ -10,6 +10,7 @@ import { khoangNhoe } from './creator';
 import type { DuAn } from './duAn';
 import { giaiChuyen, soKhungNhoe } from './hieuUng';
 import { boTriClip, type ClipXuat } from './lenhXuat';
+import { oDauClip, oKhungChuoi } from './khungXuat';
 import { videoPhuMulticam } from './multicam';
 import { buocToc, coDoiToc, daiDung } from './toc';
 
@@ -24,7 +25,11 @@ export const oKhung = (T: number, fps = FPS_NHAP): number => Math.max(0, Math.fl
  * tua `-ss a − tay cầm`, rồi `fps` làm tròn) ⇒ cửa sổ đọc `cuaSoKhungXuat(goc, tn)` lấy đúng khung bản xuất; null = clip
  * đổi tốc độ ⇒ đọc `-ss tn` như khung màu thật.
  */
-export interface BenNhap { i: number; tn: number; goc: number | null }
+export interface BenNhap {
+  i: number; tn: number; goc: number | null;
+  /** KHUNG043 — clip tốc độ KHÔNG ĐỔI ≠ 1 (không tay cầm): ô khung trong luồng clip + tốc độ ⇒ `cuaSoKhungXuat({ o, v, d0 })`. */
+  o?: number; v?: number;
+}
 
 export type MauNhap =
   | { loai: 'mot'; T: number; ben: BenNhap }
@@ -78,7 +83,12 @@ export function keHoachKhung(cx: CxToiThieu[], T: number, fps = FPS_NHAP): MauNh
     else if (x > b.dai) tn = Math.min(c.b + b.tS, c.b + (x - b.dai) * b.vS);
     else tn = nguonTrongClip(c, Math.min(x, Math.max(0, b.dai - EPS)));
     // Ô khung trong luồng của clip: khung n của luồng (giây n/fps kể từ đầu luồng, gồm đệm + tay cầm trước).
-    if (!coTay(c)) return { i, tn, goc: null };
+    if (!coTay(c)) {
+      // KHUNG043 — tốc độ không đổi, không tay cầm: luồng bắt đầu ở ô lưới oDauClip(đầu clip) của cả bài.
+      const v = c.buoc?.length && c.buoc.every((y) => Math.abs(y.v - c.buoc![0].v) < 1e-9) ? c.buoc[0].v : null;
+      if (v === null || b.tT > 0 || b.padT > 0) return { i, tn, goc: null };
+      return { i, tn, goc: c.a, o: Math.max(0, Math.round(Tk * fps) - oDauClip(dau[i], fps)), v };
+    }
     const dauLuong = dau[i] - (b.padT + b.tT / b.vT);
     const n = Math.round((Tk - dauLuong) * fps);
     const goc = c.a - b.tT;
@@ -100,8 +110,9 @@ export function keHoachKhung(cx: CxToiThieu[], T: number, fps = FPS_NHAP): MauNh
       ...(g.gl ? { gl: { ten: g.gl, k: Math.min(so - 1, Math.floor(u * fps + EPS)), so } } : {}),
     };
   }
-  let i = dau.findIndex((x, k) => Tk < x + bt[k].dai - EPS);
-  if (i < 0) i = cx.length - 1;
+  // KHUNG043 — clip theo Ô KHUNG của bản xuất (mép clip nằm trên lưới của cả bài), không theo giây dựng: sát mép clip, bản
+  // xuất có thể đang hiện clip kề bên.
+  const i = oKhungChuoi(bt.map((x) => x.dai), Tk, fps)?.i ?? cx.length - 1;
   return { loai: 'mot', T: Tk, ben: benTai(i, Tk - dau[i]) };
 }
 

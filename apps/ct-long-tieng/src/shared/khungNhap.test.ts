@@ -70,11 +70,25 @@ describe('keHoachKhung — khung bản xuất ở giây dựng T', () => {
     expect(keHoachKhung(haiClip('gl:Cube'), 19.5)).toMatchObject({ gl: { k: 0 } });
   });
 
-  it('clip đổi tốc độ ⇒ goc null (đọc -ss như khung màu thật)', () => {
+  it('clip tốc độ KHÔNG ĐỔI ⇒ ô khung + tốc độ (KHUNG043); đường cong (nhiều tốc độ) ⇒ goc null (đọc -ss như khung màu thật)', () => {
     const k = keHoachKhung([{ a: 0, b: 10, buoc: [{ a: 0, b: 10, v: 2 }] }], 2);
-    expect(k).toMatchObject({ loai: 'mot', ben: { goc: null } });
+    expect(k).toMatchObject({ loai: 'mot', ben: { goc: 0, o: 60, v: 2 } });
     gan((k as Extract<typeof k, { loai: 'mot' }>).ben.tn, 4);
+    const cong = keHoachKhung([{ a: 0, b: 10, buoc: [{ a: 0, b: 5, v: 2 }, { a: 5, b: 10, v: 0.5 }] }], 2);
+    expect(cong).toMatchObject({ loai: 'mot', ben: { goc: null } });
     expect(keHoachKhung([], 1)).toBeNull();
+  });
+
+  it('chuỗi nối thẳng: clip theo Ô KHUNG của bản xuất — sát mép clip bản xuất đã/chưa sang clip kề (KHUNG043)', () => {
+    // 4 clip 1,01 s: mép clip trên lưới cả bài ở ô 0 / 30 / 61 / 91 (không phải 30,3 / 60,6 / 90,9).
+    const cx = [{ a: 2, b: 3.01 }, { a: 5, b: 6.01 }, { a: 8, b: 9.01 }, { a: 11, b: 12.01 }];
+    const ben = (T: number) => (keHoachKhung(cx, T) as Extract<ReturnType<typeof keHoachKhung>, { loai: 'mot' }>).ben;
+    expect(ben(1.005).i).toBe(1); // giây dựng còn ở clip 1 nhưng ô 30 đã là khung đầu clip 2
+    gan(ben(1.005).tn, 5);
+    expect(ben(2.025).i).toBe(1); // giây dựng đã sang clip 3 (2,02) nhưng ô 60 vẫn là khung cuối clip 2
+    expect(ben(2.034).i).toBe(2);
+    expect(ben(3.0).i).toBe(2); // ô 90 vẫn của clip 3 (mép clip 4 ở ô 91)
+    expect(ben(3.034).i).toBe(3);
   });
 
   it('ô khung: floor(T·30), chịu sai số dấu phẩy động', () => {

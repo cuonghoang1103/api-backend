@@ -39,6 +39,63 @@ export interface TuyCuaSo {
   fps?: number;
   /** Độ dài cửa sổ đọc (giây). */
   D?: number;
+  /**
+   * KHUNG043 — ô khung trong luồng clip (0 = khung đầu clip) đã biết sẵn (`oKhungChuoi`): bỏ qua `tn`. Chuỗi clip nối thẳng
+   * thì ô khung của clip thứ 2 trở đi KHÔNG suy được từ giây nguồn (mép clip bản xuất nằm trên lưới khung của cả bài).
+   */
+  o?: number;
+  /** KHUNG043 — tốc độ KHÔNG ĐỔI của clip (≠ 1 ⇒ cần `o` + `d0`). */
+  v?: number;
+  /** Lệch (giây) của khung nguồn đầu tiên sau mốc tua (`lechKhungDau`) — clip đổi tốc độ đặt lưới khung theo chính khung đó. */
+  d0?: number;
+  /** Giới hạn giây nguồn: luồng clip của bản xuất không có khung ≥ han (`khungChuoi.ts › hanNguon`). */
+  han?: number;
+}
+
+/**
+ * Mép phải (giây nguồn) của ô khung bản xuất: khung bản xuất = khung nguồn CUỐI có pts < mép.
+ * - Tốc độ 1: `fps` đặt lưới theo khung đầu sau mốc tua (ô n0) ⇒ g + (m + n0 + ½)/fps.
+ * - Tốc độ v ≠ 1 (KHUNG043, đo bằng bản xuất thật): `trim,setpts=(PTS-STARTPTS)/v` ĐƯA khung đầu q0 về 0 TRƯỚC `fps` ⇒ lưới
+ *   tính từ chính q0, mỗi ô dài v/fps giây nguồn ⇒ q0 + v·(m + ½)/fps.
+ */
+export function mepKhungXuat(a: number, tn: number, tuy: TuyCuaSo = {}): number {
+  const fps = tuy.fps ?? 30;
+  const g = tuy.moc ?? a;
+  const v = tuy.v ?? 1;
+  const m = tuy.o ?? oTai(a, tn, fps);
+  const mep = Math.abs(v - 1) > 1e-9 ? g + Math.max(0, tuy.d0 ?? 0) + (v * (m + 0.5)) / fps : g + (m + (tuy.n0 ?? 0) + 0.5) / fps;
+  return tuy.han === undefined ? mep : Math.min(mep, tuy.han);
+}
+
+/**
+ * KHUNG043 — mép clip của bản xuất nằm trên LƯỚI KHUNG CỦA CẢ BÀI: clip bắt đầu ở giây dựng S chiếm từ ô `oDauClip(S)`
+ * (`lenhXuat` cắt luồng mỗi clip đúng K_{i+1} − K_i khung). Trước đây mỗi clip tự làm tròn số khung của mình ⇒ 4 clip
+ * 1,01 s ra hình 4,00 s, tiếng 4,04 s, clip thứ 4 trôi gần một khung khỏi tiếng và khỏi khung xem.
+ */
+export const oDauClip = (S: number, fps = 30): number => lamTron(S * fps);
+
+/** Số khung bản xuất của mỗi clip trong chuỗi nối thẳng có độ dài timeline `dai` (tổng = `oDauClip(tổng)`). */
+export function soKhungClip(dai: number[], fps = 30): number[] {
+  let s = 0;
+  return dai.map((d) => { const k0 = oDauClip(s, fps); s += d; return oDauClip(s, fps) - k0; });
+}
+
+/**
+ * Ô khung bản xuất ở giây dựng T ⇒ clip `i` + ô `m` trong luồng của clip (chuỗi nối thẳng). Ô của T: floor(T·fps) (dung sai
+ * như `oTai`); clip là clip có ô đó — có thể KHÁC clip mà timeline đặt T vào khi T rơi trong nửa khung quanh mép clip.
+ */
+export function oKhungChuoi(dai: number[], T: number, fps = 30): { i: number; m: number } | null {
+  if (!dai.length) return null;
+  const N = soKhungClip(dai, fps);
+  const tong = N.reduce((x, y) => x + y, 0);
+  const k = Math.min(Math.max(0, Math.floor(T * fps + 1e-3)), Math.max(0, tong - 1));
+  let K = 0;
+  let chon: { i: number; m: number } | null = null;
+  for (let i = 0; i < N.length; i += 1) {
+    if (N[i] > 0 && k >= K) chon = { i, m: k - K };
+    K += N[i];
+  }
+  return chon ?? { i: 0, m: 0 };
 }
 
 /**
@@ -46,11 +103,9 @@ export interface TuyCuaSo {
  * xuất ở ô chứa giây nguồn `tn` (clip bắt đầu ở giây nguồn `a`).
  */
 export function cuaSoKhungXuat(a: number, tn: number, tuy: TuyCuaSo = {}): { ss: number; dai: number } {
-  const fps = tuy.fps ?? 30;
   const g = tuy.moc ?? a;
-  const n = oTai(a, tn, fps) + (tuy.n0 ?? 0);
-  const het = g + (n + 0.5) / fps;
-  const ss = Math.max(g, het - (tuy.D ?? 0.1));
+  const het = mepKhungXuat(a, tn, tuy);
+  const ss = Math.max(g, het - (tuy.D ?? 0.1) * Math.max(1, tuy.v ?? 1));
   return { ss, dai: het - ss };
 }
 
@@ -62,9 +117,8 @@ export const locCuaSo = (cs: { dai: number }): string => `trim=end=${Math.max(0,
  * mép cửa sổ của bản xuất là ra đúng khung bản xuất (không cần biết pts từng khung). Cần nguồn giữ nguyên pts (proxy
  * `-fps_mode passthrough`, xem `tuLieu.ts › lenhProxy`).
  */
-export function giayXemKhungXuat(a: number, tn: number, n0: number, fps = 30): number {
-  const n = oTai(a, tn, fps) + n0;
-  return mocTuaXuat(a) + (n + 0.5) / fps - CHAN_MEP;
+export function giayXemKhungXuat(a: number, tn: number, n0: number, fps = 30, tuy: Omit<TuyCuaSo, 'n0' | 'fps' | 'moc'> = {}): number {
+  return mepKhungXuat(a, tn, { ...tuy, n0, fps, moc: mocTuaXuat(a) }) - CHAN_MEP;
 }
 
 /** Khung bản xuất chọn (pts tuyệt đối) trong danh sách pts nguồn — mô phỏng `-ss s3(a)` + `fps` + STARTPTS; để test. */

@@ -34,6 +34,7 @@ import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, coDoiToc, daiDung } from '../shared/toc';
 import { cuaSoKhungXuat, locCuaSo, mocTuaXuat, oKhungDau } from '../shared/khungXuat';
+import { hanNguon, khungXuatO } from '../shared/khungChuoi';
 import { chuoiXuatJ7, coRubberband } from './tepJ7';
 import { tepSieuNetCua } from './hinhAi';
 import { lechKhungDau } from './khungDau';
@@ -749,8 +750,12 @@ export async function lookCuaClip(ds: Array<Look | undefined>): Promise<Array<{ 
 export async function khungMauThat(goc: string, mucId: string, v: unknown, T: unknown, cheDo: 'mau' | 'nguoi' = 'mau'): Promise<{ ok: boolean; loi?: string; url?: string }> {
   if (typeof T !== 'number' || !Number.isFinite(T)) return { ok: false, loi: 'Thiếu giây.' };
   const d = chuanHoaDuAn(v);
-  const vt = viTriTrongChuoi(d.chuoi, T);
-  if (!vt) return { ok: false, loi: 'Bản dựng trống.' };
+  const vt0 = viTriTrongChuoi(d.chuoi, T);
+  if (!vt0) return { ok: false, loi: 'Bản dựng trống.' };
+  // KHUNG043 — clip + ô khung trên lưới của cả bài (clip 2+ của chuỗi nối thẳng, tốc độ không đổi); sát mép clip bản xuất có
+  // thể đang hiện clip kề ⇒ dựng khung của clip đó (reframe / zoom / màu của nó, ở giây nguồn giữa ô).
+  const kx = khungXuatO(d.chuoi, T);
+  const vt = kx && kx.i !== vt0.i ? { i: kx.i, tn: Math.min(d.chuoi[kx.i].b, d.chuoi[kx.i].a + ((kx.m + 0.5) * kx.v) / 30) } : vt0;
   const c = d.chuoi[vt.i];
   const ban = c.nguon === '' && d.amThanh.ranh === 'viGoc' ? 'viGoc' : 'vi';
   const tep = await tepVideoCua(goc, c.nguon || mucId, ban) ?? await tepVideoCua(goc, c.nguon || mucId, ban === 'vi' ? 'viGoc' : 'vi');
@@ -782,8 +787,9 @@ export async function khungMauThat(goc: string, mucId: string, v: unknown, T: un
   // CUỐI. Clip đổi tốc độ / ngược / đóng băng / có chuyển cảnh vào (tay cầm dời gốc lưới) ⇒ giữ `-ss tn` như cũ.
   // LECHKHUNG — lưới khung của bản xuất bắt đầu ở khung nguồn ĐẦU TIÊN sau mốc tua (`n0`), và mép cửa sổ chặn bằng trim
   // (`-t` đo từ khung đầu đọc được ⇒ lọt khung sau mép).
-  const coCs = !coDoiToc(c) && !c.nguoc && !c.dongBang && !(vt.i > 0 && c.chuyen);
-  const cs = coCs ? cuaSoKhungXuat(c.a, vt.tn, { n0: oKhungDau(await lechKhungDau(tepDoc, c.a)), moc: mocTuaXuat(c.a) }) : null;
+  // KHUNG043 — ô khung lấy trên lưới của cả bài (`khungXuatO`); clip đổi tốc độ KHÔNG ĐỔI: lưới tính từ khung đầu q0, ô dài v/30.
+  const d0 = kx ? await lechKhungDau(tepDoc, c.a) : 0;
+  const cs = kx ? cuaSoKhungXuat(c.a, vt.tn, { o: kx.m, v: kx.v, d0, n0: oKhungDau(d0), moc: mocTuaXuat(c.a), han: hanNguon(c, kx.v, mocTuaXuat(c.a), d0) }) : null;
   const docKhung = (dung: boolean) => (dung && cs ? ['-ss', cs.ss.toFixed(6), '-t', cs.dai.toFixed(6)] : ['-ss', String(Math.max(0, vt.tn))]);
   const quaCuaSo = (ds: string[], dung: boolean) => (dung && cs ? [`[0:v]${locCuaSo(cs)}[vcs]`, ...ds.map((x) => x.replace('[0:v]', '[vcs]'))] : ds);
   if (cheDo === 'nguoi') {

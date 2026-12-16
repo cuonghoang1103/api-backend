@@ -11,6 +11,8 @@
  *   3. `afifo` chèn sau nhánh tách kênh trước `amix` (8b51cd08a K5 — đo kênh không treo); bỏ `afifo` rồi so.
  *   4. Bước tốc độ / tay cầm chuyển cảnh: `split` + nhiều `trim` + `concat` ⇒ MỘT `trim` + `setpts` từng khúc + `tpad` giữ khung cuối
  *      (7b3fbb67e J7, 20b6819bc K2) — quy cả hai về (đầu, cuối, danh sách tốc độ) rồi so.
+ *   5. Luồng hình mỗi clip cắt theo SỐ KHUNG trên lưới cả bài thay vì `trim=duration` (KHUNG043: `tpad` giữ khung cuối +
+ *      `trim=end_frame`) — áp cho CẢ hai nhóm dự án; quy cả hai về `CAT_KHUNG` rồi so.
  *   Mọi chuỗi còn lại (đầu vào, -ss/-t, màu, look, video phủ, phụ đề, tiếng, mixer, LUFS, mã hoá) phải giống hệt.
  * - Máy có rubberband thì clip đổi tốc độ đi rubberband thay atempo (J7, có chủ ý) — phép so đặt "không rubberband" như 0.3.0.
  */
@@ -57,6 +59,8 @@ const TM = path.join(__dirname, '../shared/__fixtures__/du-an-0.3.0');
 const doc = <T>(f: string): T => JSON.parse(fs.readFileSync(path.join(TM, f), 'utf8'));
 
 const laFc = (s: string) => s.includes(';') && s.includes('[');
+/** (5) KHUNG043 — cắt luồng clip theo độ dài ⇒ theo số khung trên lưới cả bài. */
+const chuanKhung = (a: string[]) => a.map((x) => (laFc(x) ? x.replace(/,(?:trim=duration=[\d.]+|tpad=stop_mode=clone:stop=2,trim=end_frame=\d+),setpts=PTS-STARTPTS,settb=AVTB/g, ',CAT_KHUNG,setpts=PTS-STARTPTS,settb=AVTB') : x));
 
 /** Quy filter_complex về dạng chuẩn theo đúng 4 thay đổi có chủ ý ở đầu tệp. */
 function chuanFc(fc: string): string[] {
@@ -92,7 +96,7 @@ function chuanFc(fc: string): string[] {
   return [...ds, ...[...buoc.entries()].sort().map(([k, v]) => `BUOC ${k}: ${v}`)];
 }
 
-function chuanLuot(a: string[]): string[] { return a.flatMap((x) => (laFc(x) ? chuanFc(x) : [x])); }
+function chuanLuot(a: string[]): string[] { return chuanKhung(a).flatMap((x) => (laFc(x) ? chuanFc(x) : [x])); }
 
 describe('lệnh ffmpeg bản xuất: dự án 0.3.0 dựng ở HEAD = 0.3.0 dựng', async () => {
   const td = await import('./trinhDung') as unknown as ModTrinhDung;
@@ -106,7 +110,8 @@ describe('lệnh ffmpeg bản xuất: dự án 0.3.0 dựng ở HEAD = 0.3.0 d�
 
   it.each(['don-gian-khong-tinh-nang-moi', 'moi-tao-trong'])('%s — giống HỆT từng đối số', async (ten) => {
     const { moi, cu } = await xuat(ten);
-    expect(moi).toEqual(cu);
+    expect(moi.map(chuanKhung)).toEqual(cu.map(chuanKhung));
+    expect(moi.flat().some((x) => /trim=end_frame=\d+,setpts=PTS-STARTPTS,settb=AVTB/.test(x))).toBe(true);
   });
 
   it.each(['ex-day-du', 'reel-multicam-doc'])('%s — giống sau khi quy về dạng chuẩn các thay đổi có chủ ý', async (ten) => {

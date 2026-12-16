@@ -6,14 +6,31 @@
  *
  * Giây nguồn đó có thể lệch giây của t tới ~1,5 khung ⇒ trả kèm `moc` (giây nguồn đã tua ⇒ giây dựng t) để `sangDung`
  * đổi ngược đúng t (sự kiện seeked / phím ⌥← → đọc giờ từ `<video>`), không để đầu phát trôi theo.
+ *
+ * KHUNG043 — ở nửa khung quanh mép clip, bản xuất có thể đang hiện clip KỀ BÊN (cùng tệp) ⇒ `<video>` đứng ở giây nguồn của
+ * clip đó, ngoài khúc của clip timeline. Bấm phát từ đó thì vòng phát (đọc giờ trong khúc clip timeline) chạy sai khúc ⇒ lúc
+ * bắt đầu phát trả `<video>` về giây nguồn của clip timeline (`giayPhatTuMoc`).
  */
 import { useEffect, useRef, type MutableRefObject, type RefObject } from 'react';
-import type { DuAn } from '../../shared/duAn';
+import { viTriTrongChuoi } from '../../shared/chuoi';
+import type { Clip, DuAn } from '../../shared/duAn';
 
 export interface MocXem { tn: number; T: number }
 
 /** Giây nguồn `tn` của `<video>` là chỗ đã tua cho khung xem ⇒ giây dựng tương ứng; null = không phải. */
 export const giayDungTuMoc = (moc: MocXem | null, tn: number): number | null => (moc && Math.abs(tn - moc.tn) < 1e-5 ? moc.T : null);
+
+/**
+ * Bắt đầu phát khi `<video>` đang đứng ở chỗ đã tua cho khung xem: giây nguồn ngoài khúc [a, b) của clip timeline (khung của
+ * clip kề) ⇒ giây nguồn của T trong clip timeline; còn lại null (phát tiếp tại chỗ — lệch ~1 khung trong cùng khúc là vô hại).
+ */
+export function giayPhatTuMoc(moc: MocXem | null, tn: number, chuoi: Clip[]): number | null {
+  if (giayDungTuMoc(moc, tn) === null) return null;
+  const vt = viTriTrongChuoi(chuoi, moc!.T);
+  if (!vt) return null;
+  const c = chuoi[vt.i];
+  return tn < Math.min(c.a, c.b) - 1e-6 || tn >= Math.max(c.a, c.b) - 1e-6 ? vt.tn : null;
+}
 
 export function useKhopKhungXem(
   mucId: string, duAn: DuAn | null, t: number, dangPhat: boolean,
@@ -35,5 +52,17 @@ export function useKhopKhungXem(
     }, 60);
     return () => { huy = true; window.clearTimeout(h); };
   }, [mucId, chuoi, amThanh, t, dangPhat, video, viTriCho]);
+  useEffect(() => {
+    if (!chuoi) return undefined;
+    // 'play' không nổi bọt ⇒ nghe ở pha bắt (capture) của document: thẻ <video> có thể gắn sau hook này.
+    const khiPhat = (e: Event) => {
+      const v = video.current;
+      if (!v || e.target !== v) return;
+      const tn = giayPhatTuMoc(moc.current, v.currentTime, chuoi);
+      if (tn !== null) v.currentTime = tn;
+    };
+    document.addEventListener('play', khiPhat, true);
+    return () => document.removeEventListener('play', khiPhat, true);
+  }, [video, chuoi]);
   return moc;
 }

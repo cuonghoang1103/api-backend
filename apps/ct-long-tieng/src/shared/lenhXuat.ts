@@ -16,6 +16,7 @@ import { gopDoanLook, locLookDoan, type Look } from './look';
 import { locMauLop, type MatNaMau } from './mauLop';
 import { noiLocMau, sangRgb, sangYuv, THE_MAU_709, hdrTuLog, locVaoNguon, maTranXem, theMauTuLog, type KieuHdr, type MaTranNguon } from './mau709';
 import { locTangMatNa, type HieuUngVung } from './matNaClip';
+import { oDauClip } from './khungXuat';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
 export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number; theo?: Array<{ t: number; x: number; y: number }> } | { kieu: 'nen-mo' };
@@ -461,6 +462,10 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
   };
   // Lấy khung cho chuyển cảnh GL: chỉ dựng clip kề một chỗ nối GL — clip khác để đầu ra bỏ lửng thì ffmpeg từ chối cả lệnh.
   const canhDung = t.layCanh ? new Set(t.layCanh.flatMap((x) => (x.i > 0 && x.i < t.clip.length && bt[x.i].d > 0 ? [x.i - 1, x.i] : []))) : null;
+  // KHUNG043 — giây dựng đầu mỗi clip (cộng dồn độ dài): luồng hình của clip cắt đúng số khung giữa hai mốc trên LƯỚI KHUNG
+  // CỦA CẢ BÀI (oDauClip). Trước đây `trim=duration` để `fps` tự làm tròn số khung TỪNG clip ⇒ 4 clip 1,01 s ra hình 4,00 s,
+  // tiếng 4,04 s: từ clip thứ 2 hình trôi dần khỏi tiếng (cắt khoảng lặng trăm clip ⇒ trôi cả giây) và khỏi khung xem.
+  const dauT = bt.map((_, i) => bt.slice(0, i).reduce((s, x) => s + x.dai, 0));
   t.clip.forEach((c, i) => {
     if (canhDung && !canhDung.has(i)) return;
     const b = bt[i];
@@ -494,7 +499,10 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       if (b.padT > 0.001 || b.padS > 0.001) hau.push(`tpad=start_mode=clone:start_duration=${s3(b.padT)}:stop_mode=clone:stop_duration=${s3(b.padS)}`);
       const kb = c.chuyenDong ? `,${locChuyenDong(c.chuyenDong, W, H, daiTong, t.fps)},format=yuv420p` : '';
       const ml = t.mauLop?.[i];
-      loc.push(...locVua(vVao, vua, W, H, ml?.length ? `[vq${i}]` : `[v${i}]`, `${hau.join(',')}${kb},trim=duration=${s3(daiTong)},setpts=PTS-STARTPTS,settb=AVTB`));
+      // Số khung = ô lưới cuối − ô lưới đầu của luồng (tính cả tay cầm/đệm của chuyển cảnh); `fps` có thể ra thiếu một khung
+      // (nó làm tròn theo độ dài riêng của clip) ⇒ lặp khung cuối rồi cắt đúng số khung.
+      const soKhung = Math.max(1, oDauClip(dauT[i] + b.dai + b.tS / b.vS + b.padS, t.fps) - oDauClip(dauT[i] - b.padT - b.tT / b.vT, t.fps));
+      loc.push(...locVua(vVao, vua, W, H, ml?.length ? `[vq${i}]` : `[v${i}]`, `${hau.join(',')}${kb},tpad=stop_mode=clone:stop=2,trim=end_frame=${soKhung},setpts=PTS-STARTPTS,settb=AVTB`));
       if (ml?.length) loc.push(...locMauLop(ml, W, H, t.fps, `[vq${i}]`, `[v${i}]`, `${i}_`, Number(s3(daiTong))));
     }
     if (t.coTieng && !t.chiHinh) {

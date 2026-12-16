@@ -25,5 +25,7 @@ export default {
     'wdp301-d1-5-viet-srs': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-05-viet-srs-dung-thu-giang-vien-cham-1ba68f0e.mp4' }, defaultVideoTrack: 'VI'},
     'wdp301-d1-6-lap-ke-hoach-iteration': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-06-lap-ke-hoach-iteration-147f786e.mp4' }, defaultVideoTrack: 'VI'},
     'wdp301-d2-2-thiet-ke-sds-csdl': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-02-thiet-ke-sds-csdl-d0735700.mp4' }, defaultVideoTrack: 'VI'},
+    'wdp301-d2-3-thiet-ke-rest-api': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-03-thiet-ke-rest-api-4b4cc052.mp4' }, defaultVideoTrack: 'VI'},
+    'wdp301-d1-3-lap-nhom-moi-truong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-03-lap-nhom-moi-truong-b5dee9c0.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

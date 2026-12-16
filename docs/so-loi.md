@@ -3136,3 +3136,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `.tp:fullscreen { grid-template-rows: minmax(0,1fr) auto; }`. Vào bản 0.4.4.
 - **Ảnh hưởng:** mọi lần xem toàn màn hình trong trình phát từ khi ẩn thanh đầu lúc fullscreen; không ảnh hưởng bản xuất/dựng.
 - **Bài học:** `display:none` một con của lưới có `grid-template-rows` cố định ⇒ phải khai lại lưới cho trạng thái đó (hoặc đặt `grid-row` tường minh cho từng con).
+
+### 2026-12-17 — Hàng giọng Colab: tập "thiếu 1 câu" bị xuất lại Colab vô hạn (adp-5-3 36 lần)
+- **Triệu chứng:** `~/agent-nha/colab/xuat-nhan.log` lặp `adp-5-3 ✗ thiếu (148/149) ⇒ bỏ, để luồng nhà đọc` rồi ngay sau đó `adp-5-3 ⇒ Colab` — 36 lượt cho adp-5-3, k8s-0-3 cũng vậy; máy ct1 tốn CU đọc lại cùng một tập cả ngày.
+- **Nguyên nhân:** `linux-nha:~/agent-nha/colab/xuat-nhan.sh` nhánh "thiếu" (lượt đầu) chỉ chuyển việc sang het-han/ + gỡ khoá, KHÔNG để lại dấu nào ⇒ vòng xuất cùng lượt thấy tập chưa có `xong/`, chưa khoá ⇒ chộp xuất lại; 148 câu Colab đã đọc bị vứt.
+- **Cách sửa:** nhánh thiếu lượt đầu chép các cặp wav+json đã đọc vào `giong/cache/` rồi `touch xong/<id>.json` (luồng nhà đọc nốt câu thiếu, không xuất lại). Bản cũ `xuat-nhan.sh.bak-1712`; unit `colab-xuat-nhan` chạy lại với `COLAB_MAX=12`.
+- **Ảnh hưởng:** tập có ≥1 câu Colab đọc hỏng không bao giờ xong qua Colab, chiếm khe ct1/ct2 (chậm cả lồng tiếng chung máy) cho tới khi luồng nhà tình cờ giành được khoá.
+- **Bài học:** nhánh "bỏ, để nơi khác làm" phải để lại DẤU mà vòng chọn việc kiểm — gỡ khoá mà không đánh dấu = mời chính mình chộp lại.

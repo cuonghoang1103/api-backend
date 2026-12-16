@@ -712,6 +712,8 @@ kbd { display: inline-block; min-width: 16px; font: 500 var(--co-10) / 15px var(
 
 .phu-toan-trang { position: fixed; inset: 8px; z-index: 80; display: grid; place-items: center; border: 2px dashed var(--nhan); border-radius: var(--bo-3); background: rgba(15, 15, 16, 0.82); color: var(--chu); font-size: 16px; font-weight: 600; pointer-events: none; }
 .tp:fullscreen .dau { display: none; }
+/* 16/12: ẩn hàng đầu 40px thì phải bỏ luôn dòng lưới của nó — không thì khung xem rơi vào dòng 40px (video bẹp 1 vệt) */
+.tp:fullscreen { grid-template-rows: minmax(0, 1fr) auto; }
 .tp .goi-y { color: #a3a3aa; }
 
 /* ── Gợi ý rê chuột (một bộ cho cả app) ── */

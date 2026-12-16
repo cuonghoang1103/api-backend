@@ -3129,3 +3129,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `deshake=rx=32:ry=32:edge=mirror` (đã chạy thật: 24 ⇒ rc=1, 16/32 ⇒ rc=0); test khoá rx/ry chia hết cho 16. Vào bản 0.4.3.
 - **Ảnh hưởng:** mọi bản xuất có clip bật chống rung (thủ công hoặc AI đặt `onDinh`) từ 0.3.0 tới 0.4.2.
 - **Bài học:** test "chuỗi lệnh chứa X" không chứng minh ffmpeg nhận lệnh — tham số bộ lọc mới phải chạy ffmpeg thật ít nhất một lần (hoặc test gọi ffmpeg trên khung lavfi ngắn).
+
+### 2026-12-16 — CT Lồng Tiếng: bấm Toàn màn hình ở trình phát ⇒ video bẹp thành một vệt 40 px trên đầu, phần dưới trống đen
+- **Triệu chứng:** trình phát (Thư viện → Xem) bấm nút ⛶ / phím F / nhấp đúp ⇒ chỉ còn dải phụ đề + thanh điều khiển ở trên, video gần như biến mất, nửa dưới màn hình trống (user chụp 16/12, bản 0.4.3).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/styles.css` — `.tp` là lưới `grid-template-rows: 40px minmax(0,1fr) auto`, khi toàn màn hình `.tp:fullscreen .dau { display:none }` ẩn hàng đầu nhưng KHÔNG đổi lưới ⇒ phần tử con dồn lên: `.khung-xem` rơi vào dòng 40 px, thanh điều khiển chiếm dòng 1fr.
+- **Cách sửa:** thêm `.tp:fullscreen { grid-template-rows: minmax(0,1fr) auto; }`. Vào bản 0.4.4.
+- **Ảnh hưởng:** mọi lần xem toàn màn hình trong trình phát từ khi ẩn thanh đầu lúc fullscreen; không ảnh hưởng bản xuất/dựng.
+- **Bài học:** `display:none` một con của lưới có `grid-template-rows` cố định ⇒ phải khai lại lưới cho trạng thái đó (hoặc đặt `grid-row` tường minh cho từng con).

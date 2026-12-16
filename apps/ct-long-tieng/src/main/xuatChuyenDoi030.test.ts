@@ -13,6 +13,7 @@
  *      (7b3fbb67e J7, 20b6819bc K2) — quy cả hai về (đầu, cuối, danh sách tốc độ) rồi so.
  *   5. Luồng hình mỗi clip cắt theo SỐ KHUNG trên lưới cả bài thay vì `trim=duration` (KHUNG043: `tpad` giữ khung cuối +
  *      `trim=end_frame`) — áp cho CẢ hai nhóm dự án; quy cả hai về `CAT_KHUNG` rồi so.
+ *   6. Chống rung `deshake=rx=24:ry=24` ⇒ `rx=32:ry=32` (0.4.3 — ffmpeg bắt bội số của 16, 24 làm hỏng cả bản xuất); quy về `rx=*:ry=*`.
  *   Mọi chuỗi còn lại (đầu vào, -ss/-t, màu, look, video phủ, phụ đề, tiếng, mixer, LUFS, mã hoá) phải giống hệt.
  * - Máy có rubberband thì clip đổi tốc độ đi rubberband thay atempo (J7, có chủ ý) — phép so đặt "không rubberband" như 0.3.0.
  */
@@ -64,7 +65,7 @@ const chuanKhung = (a: string[]) => a.map((x) => (laFc(x) ? x.replace(/,(?:trim=
 
 /** Quy filter_complex về dạng chuẩn theo đúng 4 thay đổi có chủ ý ở đầu tệp. */
 function chuanFc(fc: string): string[] {
-  let ds = fc.split(';').map((x) => x.replace(/interp=(trilinear|tetrahedral)/g, 'interp=*'));
+  let ds = fc.split(';').map((x) => x.replace(/interp=(trilinear|tetrahedral)/g, 'interp=*').replace(/deshake=rx=(?:24|32):ry=(?:24|32)/g, 'deshake=rx=*:ry=*'));
   // (3) afifo: [x]afifo[y] ⇒ bỏ, đổi [y] thành [x]
   for (;;) {
     const i = ds.findIndex((x) => /^\[[^\]]+\]afifo\[[^\]]+\]$/.test(x));

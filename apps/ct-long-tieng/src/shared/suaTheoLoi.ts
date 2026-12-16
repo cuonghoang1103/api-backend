@@ -86,6 +86,8 @@ export interface TuyChonCat {
    * (mốc Whisper lệch ±0,1–0,2 s, hai từ sát nhau thường được Whisper cho chung một mốc).
    */
   nang?: (T: number) => number | null;
+  /** Độ lệch tối đa của mốc từ so với tiếng thật (giây, mặc định 0,25 — Whisper). Mốc ƯỚC LƯỢNG từ .srt (LOI043) ⇒ 0,5. */
+  lechMoc?: number;
 }
 
 const BUOC_NANG = 0.02;
@@ -140,12 +142,15 @@ export function khoangCat(tu: TuLoi[], i: number, j: number, tong: number, o: Tu
   let l2: [number, number] = [Math.min(cuoi.b, sau ? sau.a : tong), sau ? sau.a : tong];
   if (o.nang) {
     // Cửa sổ dò rộng ±0,25 s quanh mốc Whisper (đo bản thu thử: Whisper lệch tới 0,2 s ở hai từ nói liền).
-    const w1L = truoc ? Math.max(truoc.a + 0.3 * (truoc.b - truoc.a), Math.min(truoc.b, dau.a) - 0.25) : Math.max(0, dau.a - 0.6);
-    const w1R = Math.min(dau.a + 0.2, dau.a + 0.5 * (dau.b - dau.a));
+    // Mốc ước lượng (lechMoc > 0,25): dò sâu tới nửa từ bên cạnh thay vì 30 % (mép từ ước lượng chỉ là chia đều).
+    const lech = Math.max(0.25, Math.min(1, o.lechMoc ?? 0.25));
+    const phan = lech > 0.25 ? 0.5 : 0.3;
+    const w1L = truoc ? Math.max(truoc.a + phan * (truoc.b - truoc.a), Math.min(truoc.b, dau.a) - lech) : Math.max(0, dau.a - 0.6);
+    const w1R = Math.min(dau.a + lech - 0.05, dau.a + 0.5 * (dau.b - dau.a));
     const r1 = doanLang(o.nang, w1L, Math.max(w1L, w1R), (l1[0] + l1[1]) / 2);
     if (r1) l1 = r1;
-    const w2L = Math.max(cuoi.b - 0.2, cuoi.a + 0.5 * (cuoi.b - cuoi.a));
-    const w2R = sau ? Math.min(sau.a + 0.3 * (sau.b - sau.a), Math.max(sau.a, cuoi.b) + 0.25) : Math.min(tong, cuoi.b + 0.6);
+    const w2L = Math.max(cuoi.b - (lech - 0.05), cuoi.a + 0.5 * (cuoi.b - cuoi.a));
+    const w2R = sau ? Math.min(sau.a + phan * (sau.b - sau.a), Math.max(sau.a, cuoi.b) + lech) : Math.min(tong, cuoi.b + 0.6);
     const r2 = doanLang(o.nang, w2L, Math.max(w2L, w2R), (l2[0] + l2[1]) / 2);
     if (r2) l2 = r2;
   }

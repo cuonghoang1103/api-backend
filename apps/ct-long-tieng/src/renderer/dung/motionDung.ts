@@ -9,6 +9,7 @@ import type { KetQuaLenh, Lenh } from '../../shared/lenh';
 import { tuTrenTimeline, type Tu } from '../../shared/phuDeDong';
 import { BRAND_MOTION_MAC_DINH, timMauThuVien, THU_VIEN_MOTION, type BrandMotion, type MauThuVien } from '../../shared/thuVienMotion';
 import { lenhCaption, lenhChuDongTuLoi, type KieuCaption, type KieuKinetic } from '../../shared/chuDongLoi';
+import { docMocTuCacNguon } from './mocTuNguon';
 
 type ThucHien = (lenh: Lenh, khoaGop?: string | null) => KetQuaLenh;
 
@@ -41,15 +42,10 @@ export async function tiLeNguon(mucId: string): Promise<number | undefined> {
 }
 
 /** Mốc từng từ của mọi nguồn trong bản dựng ⇒ từ trên timeline (giây dựng). */
-export async function tuCuaDuAn(mucId: string, d: DuAn): Promise<{ tu: Tu[]; thieu: string[] }> {
-  const nguon = [...new Set(d.chuoi.map((c) => c.nguon))];
-  const bang = new Map<string, Tu[]>();
-  const thieu: string[] = [];
-  for (const x of nguon) {
-    const v = await window.ctlt.docMocTu(x || mucId).catch(() => null);
-    if (v?.length) bang.set(x, v); else thieu.push(x || '(video chính)');
-  }
-  return { tu: tuTrenTimeline(d.chuoi, (x) => bang.get(x)), thieu };
+export async function tuCuaDuAn(mucId: string, d: DuAn): Promise<{ tu: Tu[]; thieu: string[]; uoc: string[] }> {
+  // LOI043: nguồn chỉ có phụ đề theo câu ⇒ mốc ước lượng (uoc) — caption / chữ động vẫn dựng được.
+  const { tu: bang, thieu, uoc } = await docMocTuCacNguon(mucId, d.chuoi.map((c) => c.nguon));
+  return { tu: tuTrenTimeline(d.chuoi, (x) => bang.get(x)), thieu, uoc };
 }
 
 const bo = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
@@ -79,16 +75,16 @@ export async function chenMauMotion(mucId: string, d: DuAn, thucHien: ThucHien, 
 }
 
 /** Caption Hormozi / MrBeast cho cả bản dựng (hoặc đoạn [tu, den)) — thay cụm phụ đề động cũ, tắt phụ đề đốt. */
-export async function dungCaption(mucId: string, d: DuAn, thucHien: ThucHien, kieu: KieuCaption, o: { tuKhoa?: string[]; emoji?: boolean | Record<string, string>; y?: number; co?: number; tu?: number; den?: number; mauNhan?: string }, khoa: string): Promise<{ soCum: number; soTu: number; tuKhoa: string[]; thieu: string[]; loi?: string }> {
-  const [{ tu, thieu }, R, rGoc] = await Promise.all([tuCuaDuAn(mucId, d), tiLeXuat(mucId, d), tiLeNguon(mucId)]);
+export async function dungCaption(mucId: string, d: DuAn, thucHien: ThucHien, kieu: KieuCaption, o: { tuKhoa?: string[]; emoji?: boolean | Record<string, string>; y?: number; co?: number; tu?: number; den?: number; mauNhan?: string }, khoa: string): Promise<{ soCum: number; soTu: number; tuKhoa: string[]; thieu: string[]; uoc: string[]; loi?: string }> {
+  const [{ tu, thieu, uoc }, R, rGoc] = await Promise.all([tuCuaDuAn(mucId, d), tiLeXuat(mucId, d), tiLeNguon(mucId)]);
   const ds = tu.filter((x) => (typeof o.tu !== 'number' || x.a >= o.tu - 0.05) && (typeof o.den !== 'number' || x.a < o.den));
-  if (!ds.length) return { soCum: 0, soTu: 0, tuKhoa: [], thieu, loi: `Chưa có mốc từng từ — gọi tao_phu_de cho: ${thieu.join(', ') || '(video chính)'} rồi đợi xong.` };
+  if (!ds.length) return { soCum: 0, soTu: 0, tuKhoa: [], thieu, uoc, loi: `Chưa có lời (cả mốc từng từ lẫn phụ đề) — gọi tao_phu_de cho: ${thieu.join(', ') || '(video chính)'} rồi đợi xong.` };
   for (const l of d.lop) if (l.ten.startsWith('Phụ đề động')) thucHien({ loai: 'xoaLop', id: l.id }, khoa);
   const lenh = lenhCaption(ds, kieu, { R, rGoc, tuKhoa: o.tuKhoa, emoji: o.emoji, y: o.y, co: o.co, mauNhan: o.mauNhan });
   const daNhan: string[] = [];
   for (const l of lenh) {
     const r = thucHien(l, khoa);
-    if (r.loi) return { soCum: 0, soTu: ds.length, tuKhoa: daNhan, thieu, loi: r.loi };
+    if (r.loi) return { soCum: 0, soTu: ds.length, tuKhoa: daNhan, thieu, uoc, loi: r.loi };
     // themChu đặt tên lớp theo chữ ⇒ đổi về `Phụ đề động N` (để lần dựng sau thay đúng cụm cũ).
     if (r.idMoi) thucHien({ loai: 'suaLop', id: r.idMoi, thayDoi: { ten: (l as Lenh & { kieu: { ten: string } }).kieu.ten } } as Lenh, khoa);
     const k = l as Lenh & { noiDung: string; kieu: { chuDong: { nhan: number[] } } };
@@ -98,13 +94,13 @@ export async function dungCaption(mucId: string, d: DuAn, thucHien: ThucHien, ki
   if (d.phuDe.bat) thucHien({ loai: 'datPhuDe', thayDoi: { bat: false } } as Lenh, khoa);
   // Caption giữ chỗ (ưu tiên cao) ⇒ mẫu đang hiện cùng lúc (tiến độ, bảng tên…) tự dời tránh.
   thucHien({ loai: 'datKhung', danLai: true }, khoa);
-  return { soCum: lenh.length, soTu: ds.length, tuKhoa: daNhan, thieu };
+  return { soCum: lenh.length, soTu: ds.length, tuKhoa: daNhan, thieu, uoc };
 }
 
 /** Kinetic typography cho đoạn lời [tu, den) giây dựng. */
 export async function dungKinetic(mucId: string, d: DuAn, thucHien: ThucHien, tuGiay: number, denGiay: number, kieu: KieuKinetic, o: { tuKhoa?: string[] }, khoa: string): Promise<{ ids: string[]; chu: string; loi?: string }> {
   const [{ tu, thieu }, R, brand, rGoc] = await Promise.all([tuCuaDuAn(mucId, d), tiLeXuat(mucId, d), brandMotion(), tiLeNguon(mucId)]);
-  if (!tu.length) return { ids: [], chu: '', loi: `Chưa có mốc từng từ — gọi tao_phu_de cho: ${thieu.join(', ') || '(video chính)'} rồi đợi xong.` };
+  if (!tu.length) return { ids: [], chu: '', loi: `Chưa có lời (cả mốc từng từ lẫn phụ đề) — gọi tao_phu_de cho: ${thieu.join(', ') || '(video chính)'} rồi đợi xong.` };
   const lenh = lenhChuDongTuLoi(tu, tuGiay, denGiay, kieu, { R, rGoc, brand, tuKhoa: o.tuKhoa });
   if (!lenh.length) return { ids: [], chu: '', loi: `Không có từ nào nói trong ${tuGiay.toFixed(1)}–${denGiay.toFixed(1)} s.` };
   const ids: string[] = [];

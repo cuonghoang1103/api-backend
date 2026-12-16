@@ -12,7 +12,7 @@ import type { DuAn } from '../../shared/duAn';
 import type { Tu } from '../../shared/phuDeDong';
 import { banLoi, doanXoaQuayLai, nangTheoChuoi, timCum, timQuayLai, type DeXuatQuayLai, type KhucCat, type TuLoi } from '../../shared/suaTheoLoi';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
-import { docKichBanLuu, docSongNguon, docTuNguon, khoaKichBan, xoaDoanTu } from './congCu/loi';
+import { docKichBanLuu, docSongNguon, docTuNguon, khoaKichBan, LECH_MOC_UOC, xoaDoanTu } from './congCu/loi';
 import type { ThucHien } from './TrinhDung';
 
 const KET_CAU = /[.!?…]["'”’)]*$/;
@@ -71,7 +71,7 @@ export function SuaTheoLoi({ mucId, duAn, t, tua, thucHien, baoToast }: {
   mucId: string; duAn: DuAn; t: number; tua: (T: number) => void; thucHien: ThucHien; baoToast: (m: string) => void;
 }) {
   // ── Mốc từ của các nguồn ──
-  const [tuNguon, datTuNguon] = useState<{ tu: Map<string, Tu[]>; thieu: string[] } | null>(null);
+  const [tuNguon, datTuNguon] = useState<{ tu: Map<string, Tu[]>; thieu: string[]; uoc: string[] } | null>(null);
   const khoaNguon = useMemo(() => [...new Set(duAn.chuoi.map((c) => c.nguon))].sort().join('|'), [duAn.chuoi]);
   const chuoiRef = useRef(duAn.chuoi);
   chuoiRef.current = duAn.chuoi;
@@ -129,11 +129,11 @@ export function SuaTheoLoi({ mucId, duAn, t, tua, thucHien, baoToast }: {
   const xoa = useCallback((ds: Array<[number, number]>, ten: string) => {
     if (!ds.length) return;
     const song = songRef.current;
-    const r = xoaDoanTu(duAn, b.tu, ds, thucHien, null, song.size ? nangTheoChuoi(duAn.chuoi, (x) => song.get(x)) : undefined);
+    const r = xoaDoanTu(duAn, b.tu, ds, thucHien, null, song.size ? nangTheoChuoi(duAn.chuoi, (x) => song.get(x)) : undefined, tuNguon?.uoc.length ? LECH_MOC_UOC : undefined);
     if (r.loi) baoToast(r.loi);
     else baoToast(`${ten}: đã cắt ${r.soCho} chỗ (${r.giay.toFixed(2)} s) — ⌘Z để hoàn tác`);
     datChon(null);
-  }, [duAn, b.tu, thucHien, baoToast]);
+  }, [duAn, b.tu, thucHien, baoToast, tuNguon]);
 
   useEffect(() => {
     const len = () => { keo.current = null; };
@@ -224,6 +224,7 @@ export function SuaTheoLoi({ mucId, duAn, t, tua, thucHien, baoToast }: {
           <span style={{ flex: 1 }} />
           {chon && <button className="nut nguy nho" onClick={() => xoa([[lo, hi]], 'Xoá đoạn chọn')}>Xoá {hi - lo + 1} từ</button>}
         </div>
+        {tuNguon.uoc.length > 0 && <span className="goi-y">Mốc từng từ là ước lượng từ phụ đề theo câu — cắt có thể lệch vài trăm ms. Cần chính xác: chạy “Tự phụ đề” (Whisper) cho video này.</span>}
         {moKB && (
           <textarea className="o-nhap" rows={4} style={{ resize: 'vertical', width: '100%' }} value={kichBan} onChange={(e) => datKichBan(e.target.value)}
             placeholder="Dán kịch bản (từ máy nhắc chữ) — dùng để căn câu nói lại và chọn lần đọc khớp nhất." aria-label="Kịch bản" />

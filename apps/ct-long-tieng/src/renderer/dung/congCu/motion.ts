@@ -11,6 +11,7 @@ import { chenMauMotion, dungCaption, dungKinetic, timMau } from '../motionDung';
 import { capChong, danLaiTheoKhung, rGocCuaDuAn, tiLeCuaKhung } from '../../../shared/danKhung';
 import type { DuAn, KhungXuat } from '../../../shared/duAn';
 import type { XuLyCongCu } from './index';
+import { CAU_UOC_LUONG } from '../../../shared/mocTuUoc';
 
 const so = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const dsChu = (v: unknown): string[] | undefined => {
@@ -57,7 +58,7 @@ const kieuCaption: XuLyCongCu = async (o, n) => {
     tuKhoa: dsChu(o.tuKhoa), emoji, ...(so(o.y) ? { y: o.y } : {}), ...(so(o.co) ? { co: o.co } : {}), ...(so(o.tu) ? { tu: o.tu } : {}), ...(so(o.den) ? { den: o.den } : {}),
   }, khoaLuot(`caption-${o.kieu}`));
   if (r.loi) return { loi: r.loi };
-  return { ketQua: `Đã dựng caption ${o.kieu === 'hormozi' ? 'Hormozi' : 'MrBeast'}: ${r.soCum} cụm từ ${r.soTu} từ; từ khoá nhấn: ${r.tuKhoa.slice(0, 30).join(', ') || '(không có)'}${r.thieu.length ? `; nguồn chưa có mốc từ: ${r.thieu.join(', ')}` : ''}. Phụ đề đốt thường đã tắt.` };
+  return { ketQua: `Đã dựng caption ${o.kieu === 'hormozi' ? 'Hormozi' : 'MrBeast'}: ${r.soCum} cụm từ ${r.soTu} từ; từ khoá nhấn: ${r.tuKhoa.slice(0, 30).join(', ') || '(không có)'}${r.thieu.length ? `; nguồn chưa có lời: ${r.thieu.join(', ')}` : ''}. Phụ đề đốt thường đã tắt.${r.uoc.length ? ` ${CAU_UOC_LUONG.replace('cắt theo từ', 'chữ nảy theo từ')}` : ''}` };
 };
 
 const KHUNG: KhungXuat[] = ['16:9', '9:16', '1:1', 'goc'];

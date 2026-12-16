@@ -15,7 +15,7 @@ import { tepAnhCua } from '../../shared/kho';
 import { PRESET_XUAT, type MaPreset } from '../../shared/presetXuat';
 import { DINH_DANG_TIENG, laDinhDangTieng, PRESET_TIENG } from '../../shared/xuatTieng';
 import { tomTatTuZoom } from '../../shared/tuZoom';
-import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimeline, type KieuChuDongPD, type Tu } from '../../shared/phuDeDong';
+import { KIEU_CHU_DONG, KIEU_PHU_DE, lenhPhuDeDong, suaTuTrongCau, tuTrenTimeline, type KieuChuDongPD } from '../../shared/phuDeDong';
 import { dichLenh, docMauDuAnKho, thayThamChieu, docPresetMotion, MAU_DU_AN, type MaMauDuAn, type MauDuAn } from '../../shared/mauDuAn';
 import { urlKho } from './KhoLuoi';
 import { CONG_CU_THEM } from './congCu';
@@ -25,6 +25,8 @@ import { datHdriChoLop, themAnhStock, themVideoStock } from './congCu/stock';
 import { boSungClipMoHinh, napLopDong, thongTinLopDong } from './lopDong';
 import { vietSrt } from '../../shared/duAn';
 import type { ThucHien } from './TrinhDung';
+import { docMocTuCacNguon } from './mocTuNguon';
+import { CAU_UOC_LUONG } from '../../shared/mocTuUoc';
 
 /** Trạng thái bản xuất do trợ lý khởi động (HopXuat ghi vào, công cụ trang_thai_xuat đọc). */
 export interface TrangThaiXuatAi { dang: boolean; ban: Array<{ preset: string; giai: string; phanTram: number; tep?: string; loi?: string }>; }
@@ -493,18 +495,17 @@ async function themTuKho(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{
 async function phuDeDong(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQua?: unknown; loi?: string }> {
   const kieu = (typeof o.kieu === 'string' && o.kieu in KIEU_CHU_DONG ? o.kieu : 'karaoke') as KieuChuDongPD;
   const nguon = [...new Set(n.duAn.chuoi.map((c) => c.nguon))];
-  const tu = new Map<string, Tu[]>();
-  const thieu: string[] = [];
-  for (const x of nguon) { const v = await window.ctlt.docMocTu(x || n.mucId); if (v?.length) tu.set(x, v); else thieu.push(x || '(video chính)'); }
+  // LOI043: nguồn chỉ có phụ đề theo câu (mục lồng tiếng) ⇒ mốc ước lượng, vẫn dựng được (báo rõ, không lỗi).
+  const { tu, thieu, uoc } = await docMocTuCacNguon(n.mucId, nguon);
   const ds = tuTrenTimeline(n.duAn.chuoi, (x) => tu.get(x));
-  if (!ds.length) return { loi: `Chưa có mốc từng từ — gọi tao_phu_de cho: ${thieu.join(', ')} rồi đợi xong.` };
+  if (!ds.length) return { loi: `Chưa có lời (cả mốc từng từ lẫn phụ đề) — gọi tao_phu_de cho: ${thieu.join(', ') || '(video chính)'} rồi đợi xong.` };
   const gop = luotGop ?? `ai-${Date.now()}`;
   for (const l of n.duAn.lop) if (l.ten.startsWith('Phụ đề động')) n.thucHien({ loai: 'xoaLop', id: l.id }, gop);
   const doc = n.duAn.xuat.khung === '9:16';
   const lenh = lenhPhuDeDong(ds, kieu, { y: typeof o.y === 'number' ? o.y : doc ? 0.7 : 0.82, co: typeof o.co === 'number' ? o.co : doc ? 88 : 60, inHoa: o.inHoa === true, nen: o.nen === true, toiDa: typeof o.toiDa === 'number' ? o.toiDa : doc ? 3 : 5 });
   lenh.forEach((l, i) => { const r = n.thucHien(l, gop); if (r.idMoi) n.thucHien({ loai: 'suaLop', id: r.idMoi, thayDoi: { ten: `Phụ đề động ${i + 1}` } }, gop); });
   if (n.duAn.phuDe.bat) n.thucHien({ loai: 'datPhuDe', thayDoi: { bat: false } }, gop);
-  return { ketQua: `Đã dựng ${lenh.length} cụm phụ đề động (${KIEU_CHU_DONG[kieu].ten}) từ ${ds.length} từ${thieu.length ? `; nguồn chưa có mốc từ: ${thieu.join(', ')}` : ''}. Phụ đề đốt thường đã tắt để khỏi trùng.` };
+  return { ketQua: `Đã dựng ${lenh.length} cụm phụ đề động (${KIEU_CHU_DONG[kieu].ten}) từ ${ds.length} từ${thieu.length ? `; nguồn chưa có lời: ${thieu.join(', ')}` : ''}. Phụ đề đốt thường đã tắt để khỏi trùng.${uoc.length ? ` ${CAU_UOC_LUONG.replace('cắt theo từ', 'chữ nảy theo từ')}` : ''}` };
 }
 
 /** Sửa chữ phụ đề của một nguồn: [{t (giây nguồn trong câu), chu}] ⇒ ghi lại .srt (+ mốc từng từ). */

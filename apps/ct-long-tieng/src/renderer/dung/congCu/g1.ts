@@ -54,34 +54,28 @@ async function chuanBiNguon(o: Record<string, unknown>, n: NguCanhTroLy): Promis
   const la = ids.filter((x) => !tv.some((m) => m.id === x));
   if (la.length) return { loi: `Không có trong thư viện: ${la.join(', ')} — lấy mã từ danh_sach_video.` };
   if (ids.length > 12) return { loi: 'Tối đa 12 nguồn mỗi lần gọi.' };
-  const ngonNguXin = o.ngonNgu === 'en' || o.ngonNgu === 'zh' || o.ngonNgu === 'auto' || o.ngonNgu === 'vi' ? o.ngonNgu : null;
-  // Chép lời nguồn còn thiếu (Whisper trên máy, chạy lần lượt) rồi đợi xong.
+  const ngonNgu = o.ngonNgu === 'en' || o.ngonNgu === 'zh' || o.ngonNgu === 'auto' ? o.ngonNgu : 'vi';
+  // Chép lời nguồn CHƯA có lời nào (Whisper trên máy, chạy lần lượt) rồi đợi xong. Nguồn đã có .srt (mục lồng tiếng: phụ
+  // đề dịch / sửa tay) mà thiếu mốc từng từ thì KHÔNG chạy Whisper — taoPhuDe ghi `<tên>.<mã dò được>.srt`, sẽ đè .vi.srt
+  // của người dùng hoặc sinh mốc từ tiếng Anh lệch lời Việt (LOI043) ⇒ các công cụ theo lời dùng mốc ƯỚC LƯỢNG từ .srt.
   const coLoi = async (id: string): Promise<boolean> => !!(await window.ctlt.docPhuDe(id, 'vi')) || !!(await window.ctlt.docPhuDe(id, 'goc'));
-  const coMocThat = async (id: string): Promise<boolean> => !!(await window.ctlt.docMocTu(id))?.length;
-  // LOI043: nguồn CÓ phụ đề theo câu (mục lồng tiếng: .srt bản dịch) nhưng KHÔNG có mốc từng từ ⇒ trước đây coi là "đủ",
-  // không chạy Whisper ⇒ doc_loi / xoa_theo_loi / phụ đề động ngay sau đó báo "Chưa có mốc từng từ". Nay chạy Whisper để
-  // lấy mốc THẬT (ngôn ngữ tự dò — phụ đề sẵn có thể là bản dịch); Whisper không có / lỗi ⇒ vẫn dùng được: mốc ƯỚC LƯỢNG.
-  const cho = new Map<string, 'loi' | 'moc'>();
+  const cho = new Set<string>();
   const hong = new Map<string, string>();
-  const khongMoc = new Map<string, string>();
   for (const id of ids) {
-    const daCoLoi = await coLoi(id);
-    if (daCoLoi && await coMocThat(id)) continue;
-    const r = await window.ctlt.taoPhuDe(id, ngonNguXin ?? (daCoLoi ? 'auto' : 'vi'));
-    if (r.ok) cho.set(id, daCoLoi ? 'moc' : 'loi');
-    else (daCoLoi ? khongMoc : hong).set(id, r.loi ?? 'Không chép lời được.');
+    if (await coLoi(id)) continue;
+    const r = await window.ctlt.taoPhuDe(id, ngonNgu);
+    if (r.ok) cho.add(id); else hong.set(id, r.loi ?? 'Không chép lời được.');
   }
   const han = Date.now() + (typeof o.choToiDa === 'number' ? Math.max(10, Math.min(1500, o.choToiDa)) : 900) * 1000;
   while (cho.size && o.cho !== false && Date.now() < han) {
     await ngu(2500);
     const viec = (await window.ctlt.congCu()).viec;
-    for (const [id, can] of [...cho]) {
+    for (const id of [...cho]) {
       const v = viec.find((x) => x.id === `phu-de-${id}`);
-      const loiViec = v?.giai === 'loi' ? v.loi ?? 'Chép lời lỗi.' : v?.giai === 'dung' ? v.chiTiet ?? 'Đã dừng.' : null;
-      if (loiViec) { cho.delete(id); (can === 'moc' ? khongMoc : hong).set(id, loiViec); } else if ((v?.giai === 'xong' || !v) && await (can === 'moc' ? coMocThat(id) : coLoi(id))) cho.delete(id);
+      if (v?.giai === 'loi') { cho.delete(id); hong.set(id, v.loi ?? 'Chép lời lỗi.'); } else if (v?.giai === 'dung') { cho.delete(id); hong.set(id, v.chiTiet ?? 'Đã dừng.'); } else if ((v?.giai === 'xong' || !v) && await coLoi(id)) cho.delete(id);
     }
   }
-  if (cho.size || hong.size || khongMoc.size || them.length) window.dispatchEvent(new CustomEvent('ctlt-phu-de-doi'));
+  if (cho.size || hong.size || them.length) window.dispatchEvent(new CustomEvent('ctlt-phu-de-doi'));
   const ra: unknown[] = [];
   for (const id of ids) {
     const m = tv.find((x) => x.id === id)!;
@@ -91,7 +85,7 @@ async function chuanBiNguon(o: Record<string, unknown>, n: NguCanhTroLy): Promis
     ra.push({
       nguon: maLenh(id, n), ten: m.tieuDe, thoiLuong: m.thoiLuong, coMocTu: !!tu?.length,
       mocTu: tu?.length ? 'whisper' : uoc ? 'uoc-luong' : 'khong',
-      ...(uoc ? { ghiChuMocTu: `${CAU_UOC_LUONG}${cho.get(id) === 'moc' ? ' (Whisper đang chạy nền — gọi lại chuan_bi_nguon sau để có mốc thật.)' : khongMoc.has(id) ? ` (Whisper: ${khongMoc.get(id)})` : ''}` } : {}),
+      ...(uoc ? { ghiChuMocTu: CAU_UOC_LUONG } : {}),
       ...(srt ? { loi: docSrt(srt).slice(0, 400).map((c) => `${tron(c.batDau)}-${tron(c.ketThuc)} ${c.chu}`) }
         : { loi: [], ghiChu: cho.has(id) ? 'Đang chép lời, chưa xong — gọi lại chuan_bi_nguon sau.' : hong.get(id) ?? 'Chưa có lời (video không có tiếng nói?) — dùng xem_khung để chọn cảnh.' }),
     });

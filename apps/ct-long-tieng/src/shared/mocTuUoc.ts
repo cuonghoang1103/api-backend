@@ -11,7 +11,7 @@
 import type { Tu } from './phuDeDong';
 
 /** Câu báo kèm kết quả khi mốc từ là ước lượng (không phải lỗi). */
-export const CAU_UOC_LUONG = 'Mốc từng từ là ước lượng từ phụ đề theo câu — cắt theo từ có thể lệch vài trăm ms. Cần mốc thật: tao_phu_de (Whisper trên máy) cho nguồn này.';
+export const CAU_UOC_LUONG = 'Mốc từng từ là ước lượng từ phụ đề theo câu — cắt theo từ có thể lệch vài trăm ms. Muốn mốc thật: "Tạo phụ đề" (Whisper, tao_phu_de) cho nguồn này — LƯU Ý việc đó sẽ thay phụ đề đang có (bản cũ giữ đuôi .bak).';
 
 /** Nghỉ sau dấu câu, tính theo "âm tiết". */
 const NGHI_PHAY = 0.6;

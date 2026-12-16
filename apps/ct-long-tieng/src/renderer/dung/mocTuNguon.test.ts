@@ -118,3 +118,26 @@ describe('cat_tu_dem trên mục chỉ có phụ đề câu', () => {
     expect(n.duAn.chuoi.reduce((s, x) => s + x.b - x.a, 0)).toBe(12);
   });
 });
+
+describe('chuan_bi_nguon trên nguồn ĐÃ có .srt mà thiếu mốc từ', () => {
+  it('KHÔNG chạy Whisper (sẽ đè phụ đề người dùng) — trả mocTu uoc-luong + cách lấy mốc thật', async () => {
+    const c = datCtlt({ vi: SRT });
+    const taoPhuDe = vi.fn(async () => ({ ok: true }));
+    Object.assign(c, { taoPhuDe, thuVien: vi.fn(async () => [{ id: 'm-loi043', tieuDe: 'Docker', thoiLuong: 131 }]), congCu: vi.fn(async () => ({ viec: [] })) });
+    const r = await xuLyCongCuTroLy('chuan_bi_nguon', {}, nguCanh());
+    expect(r.loi).toBeUndefined();
+    expect(taoPhuDe).not.toHaveBeenCalled();
+    const x = (r.ketQua as { nguon: Array<Record<string, unknown>> }).nguon[0];
+    expect(x.mocTu).toBe('uoc-luong');
+    expect(x.coMocTu).toBe(false);
+    expect(String(x.ghiChuMocTu)).toMatch(/thay phụ đề đang có/);
+  });
+  it('nguồn CHƯA có lời ⇒ vẫn chạy Whisper như cũ, ngôn ngữ mặc định vi', async () => {
+    const c = datCtlt({});
+    const taoPhuDe = vi.fn(async () => ({ ok: false, loi: 'thiếu model' }));
+    Object.assign(c, { taoPhuDe, thuVien: vi.fn(async () => [{ id: 'm-loi043', tieuDe: 'Docker', thoiLuong: 131 }]), congCu: vi.fn(async () => ({ viec: [] })) });
+    const r = await xuLyCongCuTroLy('chuan_bi_nguon', {}, nguCanh());
+    expect(taoPhuDe).toHaveBeenCalledWith('m-loi043', 'vi');
+    expect((r.ketQua as { nguon: Array<Record<string, unknown>> }).nguon[0].mocTu).toBe('khong');
+  });
+});

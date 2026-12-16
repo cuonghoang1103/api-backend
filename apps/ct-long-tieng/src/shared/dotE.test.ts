@@ -20,6 +20,11 @@ describe('đợt E — tiếng nói, chống rung, slow-mo', () => {
   it('chống rung + nội suy chỉ khi chậm', () => {
     const l = loc(dungLenhXuat({ ...goc, clip: [{ ...goc.clip[0], onDinh: true, noiSuy: true, buoc: [{ a: 0, b: 10, v: 0.5 }] }] }));
     expect(l).toContain('deshake');
+    // ffmpeg từ chối rx/ry không chia hết cho 16 ("rx must be a multiple of 16") ⇒ cả bản xuất thất bại.
+    const m = /deshake=rx=(\d+):ry=(\d+)/.exec(l);
+    expect(m).not.toBeNull();
+    expect(Number(m![1]) % 16).toBe(0);
+    expect(Number(m![2]) % 16).toBe(0);
     expect(l).toContain('minterpolate=fps=30');
     const l2 = loc(dungLenhXuat({ ...goc, clip: [{ ...goc.clip[0], noiSuy: true }] }));
     expect(l2).not.toContain('minterpolate');

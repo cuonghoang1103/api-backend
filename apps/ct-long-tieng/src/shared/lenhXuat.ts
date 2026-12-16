@@ -489,7 +489,8 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const vVao = nhanh(c.net ? `[vnet${i}]` : vaoMau ? `[vhdr${i}]` : `[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
       const cham = (c.buoc ?? []).some((x) => x.v < 0.99);
       const hau = [
-        ...(c.onDinh ? ['deshake=rx=24:ry=24:edge=mirror'] : []),
+        // rx/ry của deshake PHẢI là bội số của 16 (ffmpeg 6.0 + 8.1 từ chối 24 ⇒ cả bản xuất hỏng) — 32 ≈ biên độ cũ, rộng hơn chút.
+        ...(c.onDinh ? ['deshake=rx=32:ry=32:edge=mirror'] : []),
         c.noiSuy && cham ? `minterpolate=fps=${t.fps}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1` : `fps=${t.fps}`,
         'format=yuv420p',
       ];

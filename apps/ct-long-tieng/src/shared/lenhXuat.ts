@@ -14,7 +14,7 @@ import { chuoiLamSach, type LamSachThu } from './lamSachThu';
 import { chanFfmpeg, chuoiKenhFfmpeg, gatMaster, kenhCua, locKf, MASTER_MAC_DINH, type DiemAm, type KenhId, type Mixer } from './mixer';
 import { gopDoanLook, locLookDoan, type Look } from './look';
 import { locMauLop, type MatNaMau } from './mauLop';
-import { noiLocMau, sangRgb, sangYuv, THE_MAU_709, tuHdr, hdrTuLog, type KieuHdr } from './mau709';
+import { noiLocMau, sangRgb, sangYuv, THE_MAU_709, hdrTuLog, locVaoNguon, maTranXem, theMauTuLog, type KieuHdr, type MaTranNguon } from './mau709';
 import { locTangMatNa, type HieuUngVung } from './matNaClip';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
@@ -24,6 +24,8 @@ export interface ClipXuat {
   tep: string;
   /** Nguồn HDR (HLG/PQ, BT.2020) ⇒ đổi sang SDR 709 ngay đầu vào (`mau709.ts › tuHdr`). */
   hdr?: KieuHdr | null;
+  /** Ma trận khung xem dùng cho nguồn này (`mau709.ts › maTranXem`); '601' ⇒ đổi sang 709 ngay đầu vào. Thiếu = 709. */
+  maTran?: MaTranNguon | null;
   /** Khúc dùng (giây nguồn). */
   a: number;
   b: number;
@@ -182,7 +184,7 @@ export interface ThamSoXuat {
   /** Khung GL đã vẽ (mẫu tên ảnh, đánh số từ 0) phủ lên chỗ nối trước clip i. */
   chuyenGL?: Array<{ i: number; mau: string }>;
   /** Video phủ (B-roll / PiP / phông xanh) — chồng lên hình chính trước màu toàn bài. */
-  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number }; /** J3 — danh sách concat PNG mặt nạ (alpha): chỉ giữ phần video phủ trong mặt nạ. */ matNa?: string }>;
+  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number }; /** J3 — danh sách concat PNG mặt nạ (alpha): chỉ giữ phần video phủ trong mặt nạ. */ matNa?: string; /** Nguồn HDR / ma trận 601 ⇒ đổi về 709 ngay đầu vào như clip chính (`locVaoNguon`). */ hdr?: KieuHdr | null; maTran?: MaTranNguon | null }>;
   /** J3 — tầng mặt nạ của clip rãnh chính: mỗi tầng một hiệu ứng + danh sách concat PNG (mặt nạ ở kênh alpha, thời gian dựng). Áp TRƯỚC video phủ. */
   tangMatNa?: Array<{ ds: string; hu: HieuUngVung }>;
   /** J3 — vật roto đứng TRƯỚC lớp "sau người": mặt nạ (concat PNG alpha) + tầng ảnh phủ sau + các khoảng (giây dựng) có vật. */
@@ -277,7 +279,8 @@ export function locVideoPhu(v: NonNullable<ThamSoXuat['videoPhu']>[number], j: n
   const loc: string[] = [];
   let nhanG = nhanVao;
   const dai = v.b - v.a;
-  const chuoi: string[] = ['setpts=PTS-STARTPTS', `fps=${fps}`];
+  const vaoMau = locVaoNguon(v);
+  const chuoi: string[] = [...(vaoMau ? [vaoMau] : []), 'setpts=PTS-STARTPTS', `fps=${fps}`];
   let x = '0';
   let y = '0';
   if (v.vua === 'phu') chuoi.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'setsar=1');
@@ -473,10 +476,12 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       // Vệt reframe: giây nguồn ⇒ giây của luồng sau khi đổi tốc độ (vùng cắt nằm sau bước tốc độ).
       const raTai = (u: number) => { let o = 0; for (const p of phan) { if (u <= p.tu) break; o += (Math.min(u, p.den) - p.tu) / p.v; } return o; };
       const vua: VuaKhung = c.vua.kieu === 'cat' && c.vua.theo?.length ? { ...c.vua, theo: c.vua.theo.map((p) => ({ ...p, t: raTai(p.t - goc) })) } : c.vua;
-      if (c.hdr) loc.push(`[${i}:v]${tuHdr(c.hdr)}[vhdr${i}]`);
+      // HDR / ma trận 601 (nguồn SD thiếu thẻ…) ⇒ YUV 709 tv ngay đầu vào — đúng giả định khung xem (`mau709.ts › maTranXem`).
+      const vaoMau = locVaoNguon(c);
+      if (vaoMau) loc.push(`[${i}:v]${vaoMau}[vhdr${i}]`);
       // K3 — làm nét / khử nhiễu ở cỡ nguồn, trước tốc độ + vừa khung (khung màu thật của xem trước đặt cùng chỗ).
-      if (c.net) loc.push(`${c.hdr ? `[vhdr${i}]` : `[${i}:v]`}${c.net}[vnet${i}]`);
-      const vVao = nhanh(c.net ? `[vnet${i}]` : c.hdr ? `[vhdr${i}]` : `[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
+      if (c.net) loc.push(`${vaoMau ? `[vhdr${i}]` : `[${i}:v]`}${c.net}[vnet${i}]`);
+      const vVao = nhanh(c.net ? `[vnet${i}]` : vaoMau ? `[vhdr${i}]` : `[${i}:v]`, c.b - goc + b.tS, phan, `v${i}`, false, `[vt${i}]`);
       const cham = (c.buoc ?? []).some((x) => x.v < 0.99);
       const hau = [
         ...(c.onDinh ? ['deshake=rx=24:ry=24:edge=mirror'] : []),
@@ -768,7 +773,7 @@ export function docTienDo(dong: string): number | null {
 }
 
 /** Đọc thời lượng, kích thước, codec hình, có luồng tiếng không — từ stderr của `ffmpeg -i <tệp>`. */
-export function docDacTinh(stderr: string): { thoiLuong: number | null; rong: number | null; cao: number | null; codec: string | null; coAm: boolean; hdr: KieuHdr | null } {
+export function docDacTinh(stderr: string): { thoiLuong: number | null; rong: number | null; cao: number | null; codec: string | null; coAm: boolean; hdr: KieuHdr | null; maTran: MaTranNguon } {
   const d = /Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/.exec(stderr);
   const k = /Stream #\d+:\d+[^\n]*Video:[^\n]*?\b(\d{2,5})x(\d{2,5})\b/.exec(stderr);
   const c = /Stream #\d+:\d+[^\n]*Video:\s*([a-z0-9_]+)/i.exec(stderr);
@@ -779,5 +784,6 @@ export function docDacTinh(stderr: string): { thoiLuong: number | null; rong: nu
     codec: c ? c[1].toLowerCase() : null,
     coAm: /Stream #\d+:\d+[^\n]*Audio:/.test(stderr),
     hdr: hdrTuLog(stderr),
+    maTran: maTranXem(theMauTuLog(stderr), k ? Number(k[2]) : null),
   };
 }

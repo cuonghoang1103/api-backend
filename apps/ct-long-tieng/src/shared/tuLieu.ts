@@ -5,6 +5,8 @@
  *  - DẢI ẢNH: ảnh thu nhỏ đều nhau ghép thành một lưới JPG (một tệp, một lần tải) để vẽ trên rãnh video.
  */
 
+import { THE_MAU_709, TU_601 } from './mau709';
+
 export interface DacTinhNguon { rong: number | null; cao: number | null; codec?: string | null; thoiLuong: number | null }
 
 /** Codec Chromium giải mã chậm/không được hoặc tốn máy khi tua ⇒ cần proxy. */
@@ -22,13 +24,16 @@ export function canProxy(d: DacTinhNguon): boolean {
  * đặt lại khung lên lưới k/fps từ 0 ⇒ Pocket 3 (khung đầu ở 0,033 s) xem trước sớm hơn bản xuất (đọc tệp GỐC) đúng một khung,
  * iPhone VFR lệch theo từng khung. Proxy cũ (lưới CFR) đổi tên khoá ở `main/tuLieu.ts` để dựng lại.
  */
-export function lenhProxy(vao: string, ra: string, maHoa: 'h264_videotoolbox' | 'libx264', rong: number, cao: number): string[] {
-  const vf = rong >= cao ? 'scale=-2:720:flags=bicubic' : 'scale=720:-2:flags=bicubic';
+export function lenhProxy(vao: string, ra: string, maHoa: 'h264_videotoolbox' | 'libx264', rong: number, cao: number, ma601 = false): string[] {
+  // MAU043 — nguồn khung xem đọc theo 601 (SD thiếu thẻ ⇒ proxy 720 dòng mà không thẻ thì Chromium lại đoán 709) ⇒ đổi
+  // sang 709 + gắn thẻ 709 đủ ba, proxy hiện đúng màu nguồn. HDR giữ nguyên thẻ của nguồn (Chromium tự đổi như với tệp gốc).
+  const vf = `${rong >= cao ? 'scale=-2:720:flags=bicubic' : 'scale=720:-2:flags=bicubic'},${ma601 ? TU_601 : 'format=yuv420p'}`;
   const args = ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-progress', 'pipe:1', '-nostats'];
   if (maHoa === 'h264_videotoolbox') args.push('-hwaccel', 'videotoolbox');
-  args.push('-i', vao, '-map', '0:v:0', '-map', '0:a:0?', '-vf', `${vf},format=yuv420p`, '-fps_mode', 'passthrough', '-enc_time_base:v', '-1');
+  args.push('-i', vao, '-map', '0:v:0', '-map', '0:a:0?', '-vf', vf, '-fps_mode', 'passthrough', '-enc_time_base:v', '-1');
   if (maHoa === 'h264_videotoolbox') args.push('-c:v', 'h264_videotoolbox', '-b:v', '3M', '-g', '15', '-profile:v', 'main');
   else args.push('-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26', '-g', '15');
+  if (ma601) args.push(...THE_MAU_709);
   args.push('-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', '-f', 'mp4', ra);
   return args;
 }

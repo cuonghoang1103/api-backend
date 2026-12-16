@@ -1,6 +1,8 @@
 /**
  * Hệ màu làm việc của bản xuất: BT.709, dải giới hạn (tv) — đúng cách Chromium giải mã video HD ở khung xem
  * (kể cả tệp không gắn thẻ màu) và cách trình phát/YouTube đọc tệp 1080p.
+ * Nguồn mà khung xem đọc theo 601 (SD < 720 dòng thiếu thẻ, hoặc gắn đủ thẻ 601) đổi sang 709 NGAY đầu vào
+ * (`maTranXem` + `locVaoNguon`, MAU043) — mọi khâu sau vẫn chỉ biết 709.
  *
  * Vì sao phải ghim (đo 15/12/2026, thẻ màu SMPTE + xám + da, ffmpeg-static 6.0): mỗi lần đồ thị lọc đổi YUV ⇄ RGB mà
  * không nói ma trận, swscale tự chọn — YUV→RGB theo thẻ của khung (709 nếu nguồn có thẻ, **601** nếu không), còn
@@ -76,6 +78,48 @@ export function hdrTuLog(stderr: string): KieuHdr | null {
   if (/arib-std-b67/.test(dong)) return 'hlg';
   if (/smpte2084/.test(dong)) return 'pq';
   return null;
+}
+
+/** Ma trận YUV ⇒ RGB mà KHUNG XEM (Chromium) dùng cho một nguồn SDR. */
+export type MaTranNguon = '601' | '709';
+
+/**
+ * Thẻ màu của luồng video đọc từ dòng ffmpeg in ra: `yuv420p(tv, bt709, …)` (cả 3 thẻ cùng giá trị),
+ * `yuv420p(tv, smpte170m/bt709/iec61966-2-1, …)` (ma trận/primaries/trc), `yuv420p(tv, progressive)` (không thẻ).
+ * `du` = cả ma trận, primaries lẫn hàm truyền đều được ghi (không cái nào "unknown").
+ */
+export function theMauTuLog(stderr: string): { maTran: string | null; du: boolean } {
+  const dong = /Stream #\d+:\d+[^\n]*Video:[^\n]*/.exec(stderr)?.[0] ?? '';
+  const ngoac = /,\s*[a-z0-9_]+\(([^)]*)\)/i.exec(dong.slice(dong.indexOf('Video:')))?.[1] ?? ''; // ngoặc ngay sau tên pix_fmt
+  const ten = ngoac.split(',').map((x) => x.trim()).find((x) => /^[a-z0-9-]+(?:\/[a-z0-9-]+\/[a-z0-9.-]+)?$/i.test(x) && !/^(tv|pc|progressive|top|bottom|left|topleft|center|unknown)$/.test(x) && !/first$/.test(x));
+  if (!ten) return { maTran: null, du: false };
+  const p = ten.split('/');
+  if (p.length === 1) return { maTran: p[0], du: true };
+  return { maTran: p[0] === 'unknown' ? null : p[0], du: !p.includes('unknown') };
+}
+
+/**
+ * Chromium giải mã khung xem theo ma trận nào (đo 16/12/2026 trong app, <video> → canvas srgb, ΔE2000 = 0 với giải mã
+ * ffmpeg theo ma trận đó, H.264 lẫn HEVC): ĐỦ 3 thẻ (ma trận + primaries + hàm truyền) ⇒ theo thẻ ma trận; THIẾU bất kỳ
+ * thẻ nào (kể cả có thẻ ma trận mà primaries "unknown") ⇒ đoán theo CHIỀU CAO hiện: < 720 ⇒ 601, ≥ 720 ⇒ 709 (640×718 ⇒ 601,
+ * 640×720 ⇒ 709, 576×1024 dọc ⇒ 709, 1280×576 ⇒ 601). VideoToolbox / QuickTime đoán cùng kiểu SD ⇒ 601.
+ * Đây là GIẢ ĐỊNH DUY NHẤT của app cho nguồn thiếu thẻ — xem trước, khung mẫu, proxy, bản xuất đều đi theo nó.
+ */
+export function maTranXem(the: { maTran: string | null; du: boolean }, cao: number | null): MaTranNguon {
+  if (the.du && the.maTran) return the.maTran === 'smpte170m' || the.maTran === 'bt470bg' ? '601' : '709';
+  return (cao ?? 1080) < 720 ? '601' : '709';
+}
+
+/** YUV 601 tv ⇒ YUV 709 tv (chỉ đổi ma trận, giữ primaries / hàm truyền như Chromium) — ΔE2000 0,02–0,04 so với giải mã 601. */
+export const TU_601 = 'zscale=matrixin=170m:matrix=709:range=limited,format=yuv420p';
+
+/**
+ * Bộ lọc đặt NGAY SAU đầu vào của một nguồn để mọi khâu sau làm việc trên YUV 709 tv: HDR ⇒ `tuHdr`, ma trận 601 ⇒ `TU_601`,
+ * còn lại '' (đã là 709). Một chỗ cho bản xuất, khung màu thật, khung nháp, tệp J7, proxy, siêu nét.
+ */
+export function locVaoNguon(n: { hdr?: KieuHdr | null; maTran?: MaTranNguon | null }): string {
+  if (n.hdr) return tuHdr(n.hdr);
+  return n.maTran === '601' ? TU_601 : '';
 }
 
 /** Thẻ màu ghi vào tệp ra (VUI H.264/HEVC + hộp colr) — không có thì trình phát đoán, mỗi nơi một kiểu. */

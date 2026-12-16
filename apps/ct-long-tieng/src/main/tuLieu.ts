@@ -28,12 +28,14 @@ export async function layTuLieu(p: string, xong: () => void): Promise<TuLieu> {
   const k = khoaTepCua(p, st);
   const goc = thuMucTuLieu();
   // LECHKHUNG — proxy giữ pts nguồn (`lenhProxy`) mang khoá MỚI: proxy cũ (lưới CFR, lệch bản xuất một khung) tự dựng lại.
-  const kp = crypto.createHash('sha1').update(`${k}|proxy-pts`).digest('hex');
+  const d = await doTep(p);
+  // MAU043 — proxy của nguồn ma trận 601 đổi sang 709 (`lenhProxy`) ⇒ khoá riêng, proxy cũ (lệch màu) tự dựng lại.
+  const ma601 = d.maTran === '601' && !d.hdr;
+  const kp = crypto.createHash('sha1').update(`${k}|proxy-pts${ma601 ? '|709' : ''}`).digest('hex');
   const tepProxy = path.join(goc, `${kp}.proxy.mp4`);
   const tepSong = path.join(goc, `${k}.song.bin`);
   const tepDai = path.join(goc, `${k}.dai.jpg`);
   const tepDaiJson = path.join(goc, `${k}.dai.json`);
-  const d = await doTep(p);
   const can = canProxy(d);
   const ra: TuLieu = { canProxy: can, proxy: null, tienDoProxy: null, songAm: null, daiAnh: null };
   if (can && fs.existsSync(tepProxy)) ra.proxy = `ctlt-media://tu-lieu/${kp}.proxy.mp4`;
@@ -69,8 +71,9 @@ export async function layTuLieu(p: string, xong: () => void): Promise<TuLieu> {
         hangProxy = new Promise<void>((r) => { mo = r; });
         try {
           await cho;
-          await taoProxy(p, tepProxy, d.rong ?? 1920, d.cao ?? 1080, d.thoiLuong!, (pt) => { tienDoProxy.set(k, pt); xong(); });
+          await taoProxy(p, tepProxy, d.rong ?? 1920, d.cao ?? 1080, d.thoiLuong!, ma601, (pt) => { tienDoProxy.set(k, pt); xong(); });
           if (fs.existsSync(tepProxy)) await fsp.rm(path.join(goc, `${k}.proxy.mp4`), { force: true }); // proxy lưới CFR cũ
+          if (ma601 && fs.existsSync(tepProxy)) await fsp.rm(path.join(goc, `${crypto.createHash('sha1').update(`${k}|proxy-pts`).digest('hex')}.proxy.mp4`), { force: true }); // proxy lệch màu cũ
         } finally { tienDoProxy.delete(k); mo(); xong(); }
       }
     })().finally(() => dangLam.delete(k));
@@ -95,13 +98,13 @@ async function taoSongAm(p: string, dich: string): Promise<void> {
   await fsp.rename(tam, dich);
 }
 
-async function taoProxy(p: string, dich: string, rong: number, cao: number, dai: number, bao: (pt: number) => void): Promise<void> {
+async function taoProxy(p: string, dich: string, rong: number, cao: number, dai: number, ma601: boolean, bao: (pt: number) => void): Promise<void> {
   const ff = await layFfmpeg();
   const ma = (await dsMaHoa())[0];
   if (!ff || !ma) return;
   const tam = `${dich}.part`;
   const chay = (maHoa: 'h264_videotoolbox' | 'libx264') => new Promise<number | null>((resolve) => {
-    const proc = spawn(ff, lenhProxy(p, tam, maHoa, rong, cao), { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
+    const proc = spawn(ff, lenhProxy(p, tam, maHoa, rong, cao, ma601), { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
     // Việc NỀN: hạ ưu tiên để không tranh CPU với khung xem / bản xuất đang chạy (giải mã 4K HEVC ngốn nhiều nhân).
     try { if (proc.pid) os.setPriority(proc.pid, os.constants.priority.PRIORITY_LOW); } catch { /* tiến trình đã thoát */ }
     let du = '';

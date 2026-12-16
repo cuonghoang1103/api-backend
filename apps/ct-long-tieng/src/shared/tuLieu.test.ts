@@ -14,6 +14,14 @@ describe('tư liệu xem trước', () => {
     expect(a.slice(a.indexOf('-hwaccel'), a.indexOf('-hwaccel') + 2)).toEqual(['-hwaccel', 'videotoolbox']);
     expect(lenhProxy('/v', '/p', 'libx264', 1080, 1920)).toContain('scale=720:-2:flags=bicubic,format=yuv420p');
   });
+  it('MAU043 — nguồn ma trận 601 ⇒ proxy đổi sang 709 + thẻ 709 đủ ba; nguồn khác giữ nguyên lệnh cũ', () => {
+    const a = lenhProxy('/v.mov', '/p.mp4', 'h264_videotoolbox', 640, 480, true);
+    expect(a).toContain('scale=-2:720:flags=bicubic,zscale=matrixin=170m:matrix=709:range=limited,format=yuv420p');
+    expect(a.join(' ')).toContain('-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv');
+    expect(a.indexOf('-colorspace')).toBeLessThan(a.indexOf('/p.mp4'));
+    const b = lenhProxy('/v.mov', '/p.mp4', 'h264_videotoolbox', 3840, 2160);
+    expect(b.join(' ')).not.toMatch(/zscale|-colorspace/);
+  });
   it('LECHKHUNG — proxy giữ nguyên pts của nguồn (không ép lưới CFR từ 0) cho cả hai bộ mã hoá', () => {
     for (const ma of ['h264_videotoolbox', 'libx264'] as const) {
       const a = lenhProxy('/v.mov', '/p.mp4', ma, 3840, 2160);

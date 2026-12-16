@@ -21,7 +21,7 @@ import { keHoachKhung, khungPhuTai, mauNhoe, oKhung, videoPhuTai, FPS_NHAP, type
 import { cuaSoKhungXuat, locCuaSo, mocTuaXuat, oKhungDau } from '../shared/khungXuat';
 import { locVideoPhu, locVua, type VuaKhung } from '../shared/lenhXuat';
 import { locLook } from '../shared/look';
-import { noiLocMau, sangRgb, sangYuv } from '../shared/mau709';
+import { locVaoNguon, noiLocMau, sangRgb, sangYuv } from '../shared/mau709';
 import { locMauLop } from '../shared/mauLop';
 import { tamTai } from '../shared/reframe';
 import { tongDaiChuoi } from '../shared/chuoi';
@@ -136,7 +136,8 @@ export async function khungNhapThat(goc: string, mucId: string, v: unknown, T: u
               kMat = them(['-i', f]);
             } else ghiChu.push(`mặt nạ của video phủ "${x.ten || x.id}" chưa vẽ`);
           }
-          const r = locVideoPhu({ tep, a: 0, b: 1e6, batDau: 0, vua: x.vua, x: x.x, y: x.y, rong: x.rong, bo: x.bo, khoaMau: x.khoaMau, ...(x.hinh ? { hinh: x.hinh } : {}), ...(x.vien ? { vien: x.vien } : {}) },
+          const dtp = await doTep(tep);
+          const r = locVideoPhu({ tep, a: 0, b: 1e6, batDau: 0, vua: x.vua, x: x.x, y: x.y, rong: x.rong, bo: x.bo, khoaMau: x.khoaMau, ...(x.hinh ? { hinh: x.hinh } : {}), ...(x.vien ? { vien: x.vien } : {}), ...(dtp.hdr ? { hdr: dtp.hdr } : {}), ...(dtp.maTran === '601' ? { maTran: dtp.maTran } : {}) },
             j * 100 + q, `[vi${j}_${q}]`, nhan, W, H, FPS_NHAP, kMat);
           loc.push(...r.loc);
           nhan = r.ra;
@@ -212,7 +213,11 @@ async function benClip(d: DuAn, cb: ChuanBi, ben: BenNhap, W: number, H: number,
   const i = them([...(cs ? ['-ss', cs.ss.toFixed(6), '-t', cs.dai.toFixed(6)] : ['-ss', s3(Math.max(0, ben.tn)), '-t', '0.5']), '-i', cx.tep]);
   // Mép cửa sổ chặn bằng trim (giờ tính từ -ss): `-t` đo từ khung đầu đọc được nên lọt khung sau mép (LECHKHUNG).
   if (cs) loc.push(`[${i}:v]${locCuaSo(cs)}[c${the}]`);
-  const vaoGoc = cs ? `[c${the}]` : `[${i}:v]`;
+  const vaoCs = cs ? `[c${the}]` : `[${i}:v]`;
+  // HDR / ma trận 601 ⇒ YUV 709 ngay sau đầu vào, như clip của bản xuất (`locVaoNguon`).
+  const vaoMau = locVaoNguon(cx);
+  const vaoGoc = vaoMau ? `[m${the}]` : vaoCs;
+  if (vaoMau) loc.push(`${vaoCs}${vaoMau}${vaoGoc}`);
   const vao = cx.net ? `[n${the}]` : vaoGoc;
   if (cx.net) loc.push(`${vaoGoc}${cx.net}${vao}`);
   const ml = await khauMauCuaClip(d, [c]);

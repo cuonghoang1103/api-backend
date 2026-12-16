@@ -22,7 +22,7 @@ import type { ViecAi } from '../shared/congCu';
 import { chuanHoaDuAn, tiLeKhung, type Clip, type DuAn } from '../shared/duAn';
 import { mucKhuCuaSieuNet, vetThanhKhoa, type KetQuaBamTheo, type KetQuaKhungSieuNet, type KetQuaSieuNet, type MauBam, type TinhTrangSieuNet } from '../shared/hinhAi';
 import { hopVideoCuaClip } from '../shared/lenhMatNa';
-import { sangRgb, sangYuv, THE_MAU_709, tuHdr } from '../shared/mau709';
+import { locVaoNguon, sangRgb, sangYuv, THE_MAU_709 } from '../shared/mau709';
 import { ID_SIEU_NET } from '../shared/moHinhK3';
 import { daiDung, dungTai } from '../shared/toc';
 import { daCai, datViec, hangNangChay, pyVenv } from './congCuAi';
@@ -34,7 +34,7 @@ import { thuMucTuLieu } from './tuLieu';
 
 // ── Clip đang xét ──────────────────────────────────────────────────────────────
 
-interface ClipXet { c: Clip; i: number; tn: number; dau: number; tep: string; rN: number; cN: number; R: number; hdr: 'hlg' | 'pq' | null; thoiLuong: number; coAm: boolean }
+interface ClipXet { c: Clip; i: number; tn: number; dau: number; tep: string; rN: number; cN: number; R: number; hdr: 'hlg' | 'pq' | null; maTran?: '601' | '709'; thoiLuong: number; coAm: boolean }
 
 async function clipTai(goc: string, mucId: string, d: DuAn, clipId: unknown, T: unknown): Promise<string | ClipXet> {
   let i = typeof clipId === 'string' && clipId ? d.chuoi.findIndex((c) => c.id === clipId) : -1;
@@ -58,7 +58,7 @@ async function clipTai(goc: string, mucId: string, d: DuAn, clipId: unknown, T: 
   const chinhTep = await tepVideoCua(goc, mucId, ban) ?? tep;
   const chinh = chinhTep === tep ? dt : await doTep(chinhTep);
   return {
-    c, i, tn, dau: dauDs[i], tep, rN: dt.rong ?? 1920, cN: dt.cao ?? 1080, hdr: dt.hdr ?? null, thoiLuong: dt.thoiLuong ?? c.b, coAm: dt.coAm !== false,
+    c, i, tn, dau: dauDs[i], tep, rN: dt.rong ?? 1920, cN: dt.cao ?? 1080, hdr: dt.hdr ?? null, maTran: dt.maTran, thoiLuong: dt.thoiLuong ?? c.b, coAm: dt.coAm !== false,
     R: tiLeKhung(d.xuat.khung, chinh.rong ?? 1920, chinh.cao ?? 1080),
   };
 }
@@ -291,7 +291,7 @@ export async function dungSieuNet(goc: string, mucId: string, v: unknown, thamSo
         await fsp.writeFile(kb, KICH_BAN);
         datViec({ ...vz, giai: 'chay', phanTram: 1, chiTiet: 'Nạp mô hình…' });
         const coso = ['-hide_banner', '-nostdin', '-v', 'error'];
-        const giaiMa = spawn(ff, [...coso, '-i', k.tep, '-map', '0:v:0', '-vf', `${k.hdr ? `${tuHdr(k.hdr)},` : ''}fps=${kc.fps},${sangRgb('rgb24')}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
+        const giaiMa = spawn(ff, [...coso, '-i', k.tep, '-map', '0:v:0', '-vf', `${locVaoNguon(k) ? `${locVaoNguon(k)},` : ''}fps=${kc.fps},${sangRgb('rgb24')}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
         const py = spawn(pyVenv(), [kb, JSON.stringify({ ...ss, w: kc.w, h: kc.h, n, i0, i1, dn, ...(process.env.CTLT_SIEU_NET_THIET_BI ? { thietBi: process.env.CTLT_SIEU_NET_THIET_BI } : {}) })], { stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PYTORCH_ENABLE_MPS_FALLBACK: '1' } });
         // Tiếng chép nguyên từ nguồn (mov nhận cả AAC lẫn PCM) ⇒ clip đổi sang tệp này không mất / lệch tiếng.
         const maHoa = spawn(ff, [...coso, '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${kc.w * 2}x${kc.h * 2}`, '-r', kc.fps, '-i', '-', '-i', k.tep,
@@ -388,7 +388,7 @@ export async function khungSieuNet(goc: string, mucId: string, v: unknown, thamS
   const tam = await fsp.mkdtemp(path.join(os.tmpdir(), 'ctlt-sieu-net-'));
   try {
     const tho = path.join(tam, 'vao.rgb');
-    const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, k.tn)), '-i', k.tep, '-map', '0:v:0', '-frames:v', '1', '-vf', `${k.hdr ? `${tuHdr(k.hdr)},` : ''}${sangRgb('rgb24')}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', tho], 30_000);
+    const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-ss', String(Math.max(0, k.tn)), '-i', k.tep, '-map', '0:v:0', '-frames:v', '1', '-vf', `${locVaoNguon(k) ? `${locVaoNguon(k)},` : ''}${sangRgb('rgb24')}`, '-f', 'rawvideo', '-pix_fmt', 'rgb24', tho], 30_000);
     if (r1.ma !== 0 || !fs.existsSync(tho)) return { ok: false, loi: 'Không trích được khung.' };
     const kb = path.join(tam, 'sieu_net.py');
     await fsp.writeFile(kb, KICH_BAN);

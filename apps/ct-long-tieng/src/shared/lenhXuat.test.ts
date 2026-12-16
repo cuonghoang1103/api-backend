@@ -166,6 +166,33 @@ describe('dungLenhXuat', () => {
   });
 });
 
+describe('MAU043 — nguồn ma trận 601 (SD thiếu thẻ…) đổi sang 709 ngay đầu vào', () => {
+  const T601 = 'zscale=matrixin=170m:matrix=709:range=limited,format=yuv420p';
+  it('clip 601 ⇒ [i:v] qua zscale trước mọi khâu; clip 709 / không ghi ⇒ lệnh y như cũ', () => {
+    const cu = loc(dungLenhXuat(goc));
+    expect(cu).not.toContain('zscale');
+    const c601 = { ...goc, clip: goc.clip.map((c, i) => (i === 1 ? { ...c, maTran: '601' as const } : c)) };
+    const l = loc(dungLenhXuat(c601));
+    expect(l).toContain(`[1:v]${T601}[vhdr1]`);
+    expect(l.split(';').filter((x) => x.startsWith('[0:v]')).join(';')).not.toContain('zscale');
+    expect(loc(dungLenhXuat({ ...goc, clip: goc.clip.map((c) => ({ ...c, maTran: '709' as const })) }))).toBe(cu);
+  });
+  it('HDR thắng ma trận; làm nét K3 đọc luồng đã đổi', () => {
+    const l = loc(dungLenhXuat({ ...goc, clip: [{ ...goc.clip[0], maTran: '601', net: 'unsharp=5:5:0.8' }] }));
+    expect(l).toContain(`[0:v]${T601}[vhdr0]`);
+    expect(l).toContain('[vhdr0]unsharp=5:5:0.8[vnet0]');
+    const h = loc(dungLenhXuat({ ...goc, clip: [{ ...goc.clip[0], maTran: '601', hdr: 'hlg' }] }));
+    expect(h).toContain('[0:v]zscale=transferin=arib-std-b67');
+    expect(h).not.toContain('matrixin=170m');
+  });
+  it('video phủ 601 ⇒ đổi đầu chuỗi của nó', () => {
+    const vp = { tep: '/b.mp4', a: 0, b: 2, batDau: 1, vua: 'phu' as const, x: 0.5, y: 0.5, rong: 1, bo: 0, khoaMau: null };
+    const l = loc(dungLenhXuat({ ...goc, videoPhu: [{ ...vp, maTran: '601' }] }));
+    expect(l).toMatch(new RegExp(`\\[\\d+:v\\]${T601.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},setpts=PTS-STARTPTS`));
+    expect(loc(dungLenhXuat({ ...goc, videoPhu: [vp] }))).not.toContain('zscale');
+  });
+});
+
 describe('vietDsPhu / docTienDo / docDacTinh', () => {
   it('danh sách concat lặp mục cuối, thoát dấu nháy', () => {
     expect(vietDsPhu([{ tep: "/t/k0.png", dai: 2 }, { tep: "/t/it's.png", dai: 1.5 }])).toBe(
@@ -191,9 +218,9 @@ describe('vietDsPhu / docTienDo / docDacTinh', () => {
   });
   it('đọc thời lượng + kích thước', () => {
     const s = '  Duration: 00:27:25.03, start: 0.000000, bitrate: 841 kb/s\n  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], 700 kb/s, 30 fps';
-    expect(docDacTinh(s)).toEqual({ thoiLuong: 1645.03, rong: 1920, cao: 1080, codec: 'h264', coAm: false, hdr: null });
+    expect(docDacTinh(s)).toEqual({ thoiLuong: 1645.03, rong: 1920, cao: 1080, codec: 'h264', coAm: false, hdr: null, maTran: '709' });
     expect(docDacTinh(`${s}\n  Stream #0:1[0x2](und): Audio: aac (LC), 48000 Hz, stereo`).coAm).toBe(true);
-    expect(docDacTinh('rác')).toEqual({ thoiLuong: null, rong: null, cao: null, codec: null, coAm: false, hdr: null });
+    expect(docDacTinh('rác')).toEqual({ thoiLuong: null, rong: null, cao: null, codec: null, coAm: false, hdr: null, maTran: '709' });
   });
 
   it('tách người: lượt 1 chỉ hình nền; lượt 2 dùng nền sẵn, xoá phông theo đoạn, chữ sau người dán người lên trên', () => {

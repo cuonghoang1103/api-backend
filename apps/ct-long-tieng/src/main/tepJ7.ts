@@ -13,7 +13,7 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { chiaDoan, clipTrenTep, DAI_TEP_DONG, doanNguoc, khoaJ7, yeuCauJ7, type YeuCauJ7 } from '../shared/tepJ7';
 import type { Clip, DuAn } from '../shared/duAn';
-import { THE_MAU_709 } from '../shared/mau709';
+import { locVaoNguon, THE_MAU_709 } from '../shared/mau709';
 import { chayFfmpeg, doTep, khoaTepCua } from './doVideo';
 import { tepVideoCua } from './thuVien';
 import { thuMucTuLieu } from './tuLieu';
@@ -47,10 +47,13 @@ async function lamTepJ7(goc: string, mucId: string, y: YeuCauJ7): Promise<KetQua
   const nguon = await tepVideoCua(goc, muc, y.ban) ?? await tepVideoCua(goc, muc, y.ban === 'vi' ? 'viGoc' : 'vi');
   if (!nguon) return { ok: false, loi: `Không tìm thấy video của nguồn "${y.nguon || '(video chính)'}".` };
   const st = await fsp.stat(nguon);
-  const k = crypto.createHash('sha1').update(`${khoaTepCua(nguon, st)}\u0000${khoaJ7(y)}\u0000j7v2`).digest('hex');
+  const dt = await doTep(nguon);
+  // Tệp J7 mang thẻ 709 (MA_HOA) ⇒ nguồn HDR / ma trận 601 phải đổi về 709 ngay đầu vào (`locVaoNguon`), như bản xuất.
+  // Khoá chỉ đổi với nguồn cần đổi ⇒ tệp đã dựng của nguồn 709 giữ nguyên, tệp lệch màu cũ tự dựng lại.
+  const vaoMau = locVaoNguon(dt);
+  const k = crypto.createHash('sha1').update(`${khoaTepCua(nguon, st)}\u0000${khoaJ7(y)}\u0000j7v2${vaoMau ? `\u0000${vaoMau}` : ''}`).digest('hex');
   const ten = `${k}.${y.loai === 'nguoc' ? 'nguoc.mov' : 'dung.mp4'}`;
   const dich = path.join(thuMucTuLieu(), ten);
-  const dt = await doTep(nguon);
   const rong = dt.rong ?? 1920;
   const cao = dt.cao ?? 1080;
   const xong = (): KetQuaTepJ7 => ({
@@ -67,7 +70,7 @@ async function lamTepJ7(goc: string, mucId: string, y: YeuCauJ7): Promise<KetQua
     const { fps } = await docLuong(nguon);
     const vao = Math.max(0, (Math.floor(y.t * fps + 1e-6) - 0.5) / fps);
     const r = await chayFfmpeg([...coso, '-ss', String(vao), '-i', nguon, '-map', '0:v:0', '-an',
-      '-vf', `trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=${DAI_TEP_DONG},fps=30,format=yuv420p`,
+      '-vf', `${vaoMau ? `${vaoMau},` : ''}trim=end_frame=1,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=${DAI_TEP_DONG},fps=30,format=yuv420p`,
       '-t', String(DAI_TEP_DONG), ...MA_HOA, '-crf', '10', '-tune', 'stillimage', '-movflags', '+faststart', tam], 120_000);
     if (r.ma !== 0 || !fs.existsSync(tam)) { await fsp.rm(tam, { force: true }); return { ok: false, loi: `Không dựng được khung đứng: ${r.loi.trim().split('\n').pop() ?? ''}` }; }
     await fsp.rename(tam, dich);
@@ -90,7 +93,7 @@ async function lamTepJ7(goc: string, mucId: string, y: YeuCauJ7): Promise<KetQua
       const r = await chayFfmpeg([...coso, '-ss', String(Math.max(0, p.ss - 0.5 / fps)), '-t', String(p.dai), '-i', nguon,
         ...(coAm ? ['-ss', String(p.ss), '-t', String(p.dai), '-i', nguon] : []),
         '-map', '0:v:0', ...(coAm ? ['-map', '1:a:0'] : []),
-        '-vf', `setpts=PTS-STARTPTS,fps=${fps},reverse,format=yuv420p`, '-frames:v', String(soKhung), ...MA_HOA,
+        '-vf', `${vaoMau ? `${vaoMau},` : ''}setpts=PTS-STARTPTS,fps=${fps},reverse,format=yuv420p`, '-frames:v', String(soKhung), ...MA_HOA,
         ...(coAm ? ['-af', 'aresample=48000,areverse', '-c:a', 'pcm_s16le', '-ac', '2'] : []),
         ra], 15 * 60_000);
       if (r.ma !== 0) return { ok: false, loi: `Dựng đoạn ngược ${i + 1}/${ds.length} hỏng: ${r.loi.trim().split('\n').pop() ?? ''}` };

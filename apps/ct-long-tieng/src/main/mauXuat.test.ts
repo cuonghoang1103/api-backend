@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { dungLenhXuat, vietDsPhu, type ClipXuat, type ThamSoXuat } from '../shared/lenhXuat';
+import { docDacTinh, dungLenhXuat, vietDsPhu, type ClipXuat, type ThamSoXuat } from '../shared/lenhXuat';
 import { MAU_MAC_DINH } from '../shared/hieuUng';
 import { hdrTuLog, noiLocMau } from '../shared/mau709';
 import { chayFf } from './doAm';
@@ -60,14 +60,16 @@ beforeAll(() => {
   expect(chayFf([...vao, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', f('co-the.mp4')]).ma).toBe(0);
   // Không thẻ ma trận (như Pocket 3 / bản quay màn hình): ghi đè VUI về "không rõ".
   expect(chayFf(['-y', '-v', 'error', '-i', f('co-the.mp4'), '-c', 'copy', '-bsf:v', 'h264_metadata=colour_primaries=2:transfer_characteristics=2:matrix_coefficients=2', f('khong-the.mp4')]).ma).toBe(0);
+  // MAU043 — nguồn SD thiếu thẻ mã hoá theo 601 (máy quay cũ, ffmpeg lavfi testsrc…): Chromium đọc nó theo 601.
+  expect(chayFf([...vao.map((x) => (x.startsWith('scale=out_color_matrix') ? 'scale=out_color_matrix=bt601:out_range=tv,format=yuv420p' : x)), f('sd-601.mp4')]).ma).toBe(0);
   // Lớp phủ PNG trong suốt cỡ khung — mọi bản xuất thật đều có luồng này.
   expect(chayFf(['-y', '-v', 'error', '-f', 'lavfi', '-i', `color=c=black@0:s=${W}x${H},format=rgba`, '-frames:v', '1', f('phu.png')]).ma).toBe(0);
   fs.writeFileSync(f('phu.txt'), vietDsPhu([{ tep: f('phu.png'), dai: 3 }]));
 }, 60_000);
 afterAll(() => { if (tm) fs.rmSync(tm, { recursive: true, force: true }); });
 
-function xuat(nguon: string, ra: string, them: Partial<ThamSoXuat> = {}, hdr?: ClipXuat['hdr']): string[] {
-  const clip: ClipXuat = { tep: f(nguon), a: 0, b: 3, coAm: false, amLuong: 1, vua: { kieu: 'gian' }, thoiLuongNguon: 3, ...(hdr ? { hdr } : {}) };
+function xuat(nguon: string, ra: string, them: Partial<ThamSoXuat> = {}, hdr?: ClipXuat['hdr'], maTran?: ClipXuat['maTran']): string[] {
+  const clip: ClipXuat = { tep: f(nguon), a: 0, b: 3, coAm: false, amLuong: 1, vua: { kieu: 'gian' }, thoiLuongNguon: 3, ...(hdr ? { hdr } : {}), ...(maTran ? { maTran } : {}) };
   const args = dungLenhXuat({ clip: [clip], amPhu: [], rong: W, cao: H, fps: 30, coTieng: false, dsPhu: f('phu.txt'), phuDeMem: [], maHoa: 'libx264', chatLuong: '720p', ra: f(ra), ...them });
   const r = chayFf(args);
   expect(r.ma, r.err).toBe(0);
@@ -85,11 +87,25 @@ describe('màu bản xuất khớp khung xem (BT.709, đo thật bằng ffmpeg)'
     expect(p.err).toMatch(/yuv420p\(tv, bt709/);
   });
 
-  it('nguồn KHÔNG thẻ ⇒ coi như 709 giống Chromium (ΔE76 TB < 1)', () => {
+  it('clip không ghi ma trận (nguồn HD thiếu thẻ ⇒ Chromium đoán 709) ⇒ đi thẳng 709 (ΔE76 TB < 1)', () => {
     xuat('khong-the.mp4', 'ra2.mp4');
     const d = doDeltaE(f('ra2.mp4'));
     expect(d.tb).toBeLessThan(1);
     expect(d.max).toBeLessThan(3);
+  });
+
+  it('MAU043 — nguồn SD thiếu thẻ: đo ⇒ 601 (như Chromium), bản xuất đổi sang 709 giữ màu; thiếu bước đổi thì lệch hẳn', () => {
+    const dt = docDacTinh(chayFf(['-hide_banner', '-i', f('sd-601.mp4')]).err);
+    expect(dt.maTran).toBe('601');
+    xuat('sd-601.mp4', 'sd-cu.mp4');
+    xuat('sd-601.mp4', 'sd-moi.mp4', {}, undefined, dt.maTran);
+    expect(doDeltaE(f('sd-cu.mp4')).tb).toBeGreaterThan(2);
+    const d = doDeltaE(f('sd-moi.mp4'));
+    expect(d.tb).toBeLessThan(1);
+    expect(d.max).toBeLessThan(3);
+    // Có chỉnh màu (khâu RGB): đổi ma trận xảy ra TRƯỚC, khâu RGB vẫn ghim 709.
+    xuat('sd-601.mp4', 'sd-mau.mp4', { mau: { m: { ...MAU_MAC_DINH, duongCong: [[0, 0], [1, 1]], tuongPhan: 0.0001 }, lut: null, lopPhu: null } }, undefined, '601');
+    expect(doDeltaE(f('sd-mau.mp4')).tb).toBeLessThan(1);
   });
 
   it('LUT đồng nhất (lut3d trên rgba; nhánh trộn 50 % qua gbrp) vẫn không đổi màu', () => {

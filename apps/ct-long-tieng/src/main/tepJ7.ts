@@ -11,7 +11,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { chiaDoan, clipTrenTep, DAI_TEP_DONG, doanNguoc, khoaJ7, yeuCauJ7, type YeuCauJ7 } from '../shared/tepJ7';
+import { chiaDoan, clipTrenTep, DAI_TEP_DONG, doanNguoc, khoaJ7, TIEN_TO_J7, yeuCauJ7, yeuCauTuKhoa, type YeuCauJ7 } from '../shared/tepJ7';
 import type { Clip, DuAn } from '../shared/duAn';
 import { locVaoNguon, THE_MAU_709 } from '../shared/mau709';
 import { chayFfmpeg, doTep, khoaTepCua } from './doVideo';
@@ -128,6 +128,22 @@ export async function chuoiXuatJ7(goc: string, mucId: string, d: DuAn): Promise<
     chuoi.push(m);
   }
   return { chuoi, tep };
+}
+
+/**
+ * KHUNG047 — chuỗi để TÍNH KHUNG bản xuất (khung xem khi dừng, khung màu thật): clip ngược / đóng băng ⇒ clip phát xuôi trên
+ * tệp J7 (như bản xuất), kèm hàm tìm tệp của nguồn `@j7:<khoá>` (renderer có thể gửi sẵn chuỗi PHÁT đã đổi). Tệp chưa có
+ * thì dựng (chung lượt với renderer — `dungTepJ7` gộp lời gọi trùng); lỗi ⇒ null (nơi gọi giữ cách cũ).
+ */
+export function chuoiTinhKhung(chuoi: Clip[], banCua: (nguon: string) => 'vi' | 'viGoc'): Clip[] {
+  return chuoi.map((c) => { const y = yeuCauJ7(c, banCua(c.nguon)); return y ? clipTrenTep(c, y) : c; });
+}
+export async function tepNguonJ7(goc: string, mucId: string, nguon: string): Promise<string | null> {
+  if (!nguon.startsWith(TIEN_TO_J7)) return null;
+  const y = yeuCauTuKhoa(nguon.slice(TIEN_TO_J7.length));
+  if (!y) return null;
+  const r = await dungTepJ7(goc, mucId, y);
+  return r.ok ? r.tep : null;
 }
 
 let rubberband: Promise<boolean> | null = null;

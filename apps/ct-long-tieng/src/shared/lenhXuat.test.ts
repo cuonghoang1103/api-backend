@@ -143,9 +143,11 @@ describe('dungLenhXuat', () => {
     const xuat = dungLenhXuat({ ...goc, clip: c, chuyenGL: [{ i: 1, mau: '/t/g%04d.png' }] });
     const lx = loc(xuat);
     expect(xuat.join(' ')).toContain('-framerate 30 -start_number 0 -i /t/g%04d.png');
-    expect(lx).toContain('xfade=transition=fade:duration=0.5:offset=9.75[vg]');
-    expect(lx).toMatch(/\[4:v\]scale=1280:720,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,format=yuv420p,setpts=PTS-STARTPTS\+9\.75\/TB\[gl1\]/);
-    expect(lx).toContain("[vg][gl1]overlay=0:0:eof_action=pass:enable='between(t,9.75,10.233)'[vgl1]");
+    // KHUNG047: offset đúng mép ô lưới (nối − d/2 = 9,75 s = ô 292,5 ⇒ ô 293 = 9,7667 s, làm tròn mili giây XUỐNG) — cùng ô
+    // xfade vẫn trộn từ trước (khung đầu có pts ≥ 9,75), giờ ghi rõ để clip sau không trễ khi phần lẻ < ½.
+    expect(lx).toContain('xfade=transition=fade:duration=0.5:offset=9.766[vg]');
+    expect(lx).toMatch(/\[4:v\]scale=1280:720,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv,format=yuv420p,setpts=PTS-STARTPTS\+9\.766\/TB\[gl1\]/);
+    expect(lx).toContain("[vg][gl1]overlay=0:0:eof_action=pass:enable='between(t,9.766,10.249)'[vgl1]");
     expect(lx).toContain('[vgl1]format=yuv420p');
   });
   it('video phủ: B-roll phủ kín khung, PiP bo góc + phông xanh, đặt đúng giây, trước màu toàn bài', () => {

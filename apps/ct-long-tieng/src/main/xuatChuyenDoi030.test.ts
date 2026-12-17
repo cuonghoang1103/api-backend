@@ -14,9 +14,13 @@
  *   5. Luồng hình mỗi clip cắt theo SỐ KHUNG trên lưới cả bài thay vì `trim=duration` (KHUNG043: `tpad` giữ khung cuối +
  *      `trim=end_frame`) — áp cho CẢ hai nhóm dự án; quy cả hai về `CAT_KHUNG` rồi so.
  *   6. Chống rung `deshake=rx=24:ry=24` ⇒ `rx=32:ry=32` (0.4.3 — ffmpeg bắt bội số của 16, 24 làm hỏng cả bản xuất); quy về `rx=*:ry=*`.
+ *   7. KHUNG047 (0.4.7): (a) đoạn tốc độ liền nhau CÙNG tốc độ gộp làm một (tay cầm của clip tốc độ 1 ⇒ không lọc gì, đọc thẳng
+ *      `[N:v]`); (b) offset của xfade đặt đúng mép ô lưới cả bài (`offsetXfade` — trước đó lệch lưới làm clip sau chuyển cảnh
+ *      vào trễ một khung). Quy (a) về danh sách tốc độ đã gộp + bỏ BUOC toàn tốc độ 1 từ 0; (b) quy offset cũ qua `offsetXfade`.
  *   Mọi chuỗi còn lại (đầu vào, -ss/-t, màu, look, video phủ, phụ đề, tiếng, mixer, LUFS, mã hoá) phải giống hệt.
  * - Máy có rubberband thì clip đổi tốc độ đi rubberband thay atempo (J7, có chủ ý) — phép so đặt "không rubberband" như 0.3.0.
  */
+import { offsetXfade } from '../shared/khungXuat';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -94,6 +98,15 @@ function chuanFc(fc: string): string[] {
     buoc.set(`vt${nguon}`, `[${nguon}:v] ${tg[0][1]}→${tg[tg.length - 1][2]} v=${tg.map((y) => y[3]).join(',')}`);
     ds = ds.filter((x) => x !== s && x !== concat && !trim.includes(x));
   }
+  // (7a) gộp tốc độ liền nhau bằng nhau; BUOC toàn tốc độ 1 từ 0 ⇒ đọc thẳng đầu vào ([vtN] ⇒ [N:v])
+  for (const [k, v] of [...buoc.entries()]) {
+    const m = /^\[(\d+):v\] ([\d.]+)→([\d.]+) v=(.*)$/.exec(v)!;
+    const ds2 = m[4].split(',').filter((x, i, a) => i === 0 || x !== a[i - 1]);
+    if (m[2] === '0' && ds2.length === 1 && ds2[0] === '1') { buoc.delete(k); ds = ds.map((x) => x.split(`[${k}]`).join(`[${m[1]}:v]`)); }
+    else buoc.set(k, `[${m[1]}:v] ${m[2]}→${m[3]} v=${ds2.join(',')}`);
+  }
+  // (7b) offset xfade ⇒ mép ô lưới
+  ds = ds.map((x) => x.replace(/(xfade=transition=[a-z]+:duration=[\d.]+:offset=)([\d.]+)/, (_, a: string, o: string) => `${a}${offsetXfade(Number(o))}`));
   return [...ds, ...[...buoc.entries()].sort().map(([k, v]) => `BUOC ${k}: ${v}`)];
 }
 

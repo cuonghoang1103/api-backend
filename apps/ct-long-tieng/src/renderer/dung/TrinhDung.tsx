@@ -179,8 +179,6 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   }, [mucId, baoToast]);
 
   const duAn = ls?.hienTai ?? null;
-  // LECHKHUNG: dừng ⇒ <video> tua tới đúng khung bản xuất ở giây t (khopKhungXem.ts).
-  const mocXem = useKhopKhungXem(mucId, duAn, t, dangPhat, video, viTriCho);
   // PBTAY: phiên bản cho sửa tay — đếm lệnh tay, tự lưu điểm mốc (≥ 5 lệnh + nghỉ 60 s / đóng dự án), ⌥⌘S lưu tay.
   const suaTay = useSuaTayPhienBan(mucId, () => lsRef.current?.hienTai, duAn);
   // Vai tắt (J2) ⇒ dự án HIỆU LỰC cho xem trước / nghe / xuất (cùng hàm với main); timeline vẽ bản gom khối + vai thu gọn.
@@ -190,6 +188,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
   const chuoiGoc = duAn?.chuoi ?? [];
   // J7: clip chạy ngược / đóng băng khung phát trên tệp dựng sẵn — CHUNG tệp với bản xuất (tocXem.ts).
   const chuoi = useChuoiPhat(chuoiGoc, mucId, duAn?.amThanh.ranh ?? 'vi');
+  // LECHKHUNG: dừng ⇒ <video> tua tới đúng khung bản xuất ở giây t (khopKhungXem.ts). KHUNG047: gửi chuỗi PHÁT (clip ngược /
+  // đóng băng đã đổi sang tệp J7 mà <video> đang mở) — chuỗi thô làm khung xem của clip ngược tua nhầm sang giây nguồn xuôi.
+  const mocXem = useKhopKhungXem(mucId, duAn ? chuoi : undefined, duAn?.amThanh, t, dangPhat, video, viTriCho);
   const dauClip = useMemo(() => batDauClip(chuoi), [chuoi]);
   const tong = useMemo(() => tongDaiChuoi(chuoi), [chuoi]);
   const dsNguon = useMemo(() => nguonCuaChuoi(chuoiGoc), [chuoiGoc]);

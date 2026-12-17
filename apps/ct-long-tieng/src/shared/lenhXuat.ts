@@ -16,7 +16,7 @@ import { gopDoanLook, locLookDoan, type Look } from './look';
 import { locMauLop, type MatNaMau } from './mauLop';
 import { noiLocMau, sangRgb, sangYuv, THE_MAU_709, hdrTuLog, locVaoNguon, maTranXem, theMauTuLog, type KieuHdr, type MaTranNguon } from './mau709';
 import { locTangMatNa, type HieuUngVung } from './matNaClip';
-import { oDauClip } from './khungXuat';
+import { luongHinh, oDauClip, offsetXfade } from './khungXuat';
 
 /** `theo`: vùng cắt chạy theo thời gian (giây NGUỒN, toạ độ px góc trên-trái vùng cắt) — reframe theo người. */
 export type VuaKhung = { kieu: 'gian' } | { kieu: 'cat'; x: number; y: number; rong: number; cao: number; theo?: Array<{ t: number; x: number; y: number }> } | { kieu: 'nen-mo' };
@@ -433,20 +433,27 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       if (cam) ds.push('volume=0');
       return [`${pts}=PTS-STARTPTS`, ...ds].join(',');
     };
+    // KHUNG047 — HÌNH đi theo `luongHinh` (dùng chung với mô hình khung xem / khung màu thật / khung nháp): nhiều đoạn ⇒
+    // LUÔN một setpts tuyến tính từng khúc (trước 0.4.7 chỉ khi có bước < 0,2 s; đoạn dài thì cắt–nối concat ⇒ mỗi chỗ đổi tốc
+    // độ hụt/thừa tới một khung, khung xem không thể khớp).
+    if (!laAm) {
+      const lh = luongHinh(phan, len);
+      if (lh.kieu === 'tron') return vao;
+      if (lh.kieu === 'mot') { loc.push(`${vao}trim=start=${s3(lh.tu)}:end=${s3(lh.den)},${tempo(lh.v)}${ra}`); return ra; }
+      const k = lh.khuc;
+      const cuoi = k[k.length - 1];
+      const bt = k.slice(0, -1).reduceRight((sau, x) => `if(lt(T,${s3(x.den)}),${s3(x.o)}+(T-${s3(x.tu)})/${s3(x.v)},${sau})`, `${s3(cuoi.o)}+(T-${s3(cuoi.tu)})/${s3(cuoi.v)}`);
+      // Khung cuối giữ thêm (tpad): đuôi khúc chạy chậm, một khung nguồn phải phủ vài khung ra — thiếu thì mỗi khúc hụt 1–2 khung và hình lệch dần khỏi tiếng. Phần thừa bị trim=end_frame ở sau cắt đúng số khung.
+      // +1 µs: setpts CẮT phần lẻ (D2TS) ⇒ khung rơi ĐÚNG mép nửa ô (nguồn 30 fps đều, mốc tròn) bị đẩy về ô trước hay ô sau
+      // tuỳ sai số dấu phẩy động; đẩy nhẹ lên ⇒ luôn thuộc ô SAU, như `fps` làm với luồng không qua setpts (đo: 2 ô lệch ⇒ 0).
+      loc.push(`${vao}trim=start=${s3(k[0].tu)}:end=${s3(cuoi.den)},setpts='(${bt}+0.000001)/TB',tpad=stop_mode=clone:stop_duration=0.5${ra}`);
+      return ra;
+    }
     let ph = phan.filter((p) => p.den - p.tu > 1e-4);
     // K2 — bước tốc độ NGẮN (velocity theo nhịp: khúc ~1 s chia 24 bước ⇒ mỗi bước chỉ 1–2 khung). Cắt–nối từng bước làm mất
-    // thời lượng (concat tính độ dài đoạn theo khung cuối, khung chậm bị cụt) ⇒ hình: MỘT setpts từng khúc tuyến tính, đúng
-    // từng khung; tiếng: gộp các bước liền nhau thành đoạn ≥ 0,25 s giữ nguyên tổng thời lượng.
+    // thời lượng (concat tính độ dài đoạn theo khung cuối, khung chậm bị cụt) ⇒ tiếng: gộp các bước liền nhau thành đoạn
+    // ≥ 0,25 s giữ nguyên tổng thời lượng (hình đã rẽ ở trên: setpts từng khúc).
     if (ph.length > 1 && ph.some((p) => p.den - p.tu < NGAN_BUOC)) {
-      if (!laAm) {
-        let o = 0;
-        const khuc = ph.map((p) => { const x = { ...p, o }; o += (p.den - p.tu) / p.v; return x; });
-        const cuoi = khuc[khuc.length - 1];
-        const bt = khuc.slice(0, -1).reduceRight((sau, k) => `if(lt(T,${s3(k.den)}),${s3(k.o)}+(T-${s3(k.tu)})/${s3(k.v)},${sau})`, `${s3(cuoi.o)}+(T-${s3(cuoi.tu)})/${s3(cuoi.v)}`);
-        // Khung cuối giữ thêm (tpad): đuôi khúc chạy chậm, một khung nguồn phải phủ vài khung ra — thiếu thì mỗi khúc hụt 1–2 khung và hình lệch dần khỏi tiếng. Phần thừa bị trim=duration ở sau cắt đúng độ dài.
-        loc.push(`${vao}trim=start=${s3(ph[0].tu)}:end=${s3(cuoi.den)},setpts='(${bt})/TB',tpad=stop_mode=clone:stop_duration=0.5${ra}`);
-        return ra;
-      }
       ph = gopBuocNgan(ph);
     }
     if (ph.length <= 1) {
@@ -556,7 +563,10 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       const o = i === n - 1 ? '[vg]' : `[vx${i}]`;
       const g = t.clip[i].chuyen ? giaiChuyen(t.clip[i].chuyen!.kieu) : null;
       if (g && bt[i].d > 0) {
-        loc.push(`${cur}[v${i}]xfade=transition=${g.xfade}:duration=${s3(bt[i].d)}:offset=${s3(T - bt[i].d / 2)}${o}`);
+        // KHUNG047 — offset ĐÚNG MÉP Ô của lưới cả bài (ô oDauClip(nối − d/2), nơi luồng clip bắt đầu — số khung của luồng tính
+        // từ ô đó). xfade bắt đầu trộn ở khung đầu tiên có pts ≥ offset ⇒ offset lệch lưới (vd 54,3 ô) làm luồng clip vào trễ
+        // MỘT ô và mọi clip sau nó trễ theo, khung cuối bài bị trim cắt mất (đo: clip sau chuyển cảnh 1,81 s lệch +1 khung).
+        loc.push(`${cur}[v${i}]xfade=transition=${g.xfade}:duration=${s3(bt[i].d)}:offset=${offsetXfade(T - bt[i].d / 2, t.fps)}${o}`);
         if (g.them) them.push(...locThemChuyen(g.them, T, bt[i].d));
       } else loc.push(`${cur}[v${i}]concat=n=2:v=1:a=0${o}`);
       cur = o;
@@ -569,7 +579,7 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
       lech += bt[i - 1].dai;
       const k = iGL.get(i);
       if (k === undefined || bt[i].d <= 0) continue;
-      const o = lech - bt[i].d / 2;
+      const o = offsetXfade(lech - bt[i].d / 2, t.fps); // cùng mốc với offset của xfade (KHUNG047)
       loc.push(`[${k}:v]scale=${W}:${H},${sangYuv()},setpts=PTS-STARTPTS+${s3(o)}/TB[gl${i}]`);
       loc.push(`${nhanG}[gl${i}]overlay=0:0:eof_action=pass:enable='between(t,${s3(o)},${s3(o + bt[i].d - 0.5 / t.fps)})'[vgl${i}]`);
       nhanG = `[vgl${i}]`;

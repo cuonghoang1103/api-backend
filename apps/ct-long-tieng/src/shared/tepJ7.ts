@@ -38,6 +38,17 @@ export function yeuCauJ7(c: Clip, ban: 'vi' | 'viGoc'): YeuCauJ7 | null {
 
 export const khoaJ7 = (y: YeuCauJ7): string => (y.loai === 'nguoc' ? `nguoc|${y.ban}|${y.nguon}|${y.a}|${y.b}` : `dong|${y.ban}|${y.nguon}|${y.t}`);
 
+/**
+ * Ngược của `khoaJ7` (nguồn `@j7:<khoá>` trong chuỗi PHÁT renderer gửi cho main — khung xem khi dừng): null = không phải
+ * khoá J7 hợp lệ. Tên mục có thể chứa "|" ⇒ tách số từ HAI ĐẦU.
+ */
+export function yeuCauTuKhoa(khoa: string): YeuCauJ7 | null {
+  const p = khoa.split('|');
+  if (p[0] === 'nguoc' && p.length >= 5) return kiemYeuCauJ7({ loai: 'nguoc', ban: p[1], nguon: p.slice(2, -2).join('|'), a: Number(p[p.length - 2]), b: Number(p[p.length - 1]) });
+  if (p[0] === 'dong' && p.length >= 4) return kiemYeuCauJ7({ loai: 'dong', ban: p[1], nguon: p.slice(2, -1).join('|'), t: Number(p[p.length - 1]) });
+  return null;
+}
+
 /** Đổi giây nguồn của các vệt (reframe / tự zoom) sang giây của tệp; `moc` có ⇒ khung đứng: một điểm gần mốc nhất ở giây 0. */
 function doiVet<T extends number[]>(ds: T[] | undefined, f: (t: number) => number, moc?: number): T[] | undefined {
   if (!ds?.length) return undefined;

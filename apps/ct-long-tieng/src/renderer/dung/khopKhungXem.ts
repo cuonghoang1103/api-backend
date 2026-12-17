@@ -33,12 +33,10 @@ export function giayPhatTuMoc(moc: MocXem | null, tn: number, chuoi: Clip[]): nu
 }
 
 export function useKhopKhungXem(
-  mucId: string, duAn: DuAn | null, t: number, dangPhat: boolean,
+  mucId: string, chuoi: Clip[] | undefined, amThanh: DuAn['amThanh'] | undefined, t: number, dangPhat: boolean,
   video: RefObject<HTMLVideoElement>, viTriCho: MutableRefObject<{ t: number; phat: boolean } | null>,
 ): MutableRefObject<MocXem | null> {
   const moc = useRef<MocXem | null>(null);
-  const chuoi = duAn?.chuoi;
-  const amThanh = duAn?.amThanh;
   useEffect(() => {
     if (dangPhat || !chuoi || !amThanh || !window.ctlt.giayXemKhung) return undefined;
     let huy = false;

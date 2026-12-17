@@ -50,6 +50,79 @@ export interface TuyCuaSo {
   d0?: number;
   /** Giới hạn giây nguồn: luồng clip của bản xuất không có khung ≥ han (`khungChuoi.ts › hanNguon`). */
   han?: number;
+  /**
+   * KHUNG047 — luồng hình của clip theo đúng nhánh tốc độ bản xuất dựng (`luongHinh`): có ⇒ mép tính bằng mô hình chung
+   * (đường cong tốc độ, tay cầm chuyển cảnh…), `o` là ô trong LUỒNG (gồm tay cầm), `moc`/`d0` là của mốc tua đầu luồng.
+   */
+  luong?: LuongHinh;
+}
+
+/**
+ * KHUNG047 — luồng HÌNH của clip sau bước tốc độ (`lenhXuat › nhanh`), nói bằng giờ T của đầu vào (giây kể từ mốc tua `-ss`)
+ * và giờ u của luồng ngay trước `fps`:
+ * - `tron`: cả đầu vào, tốc độ 1, không lọc ⇒ u = T.
+ * - `mot` : `trim` + `setpts=(PTS-STARTPTS)/v` ⇒ u = (T − T₀)/v, T₀ = khung đầu đọc được (≥ tu).
+ * - `khuc`: nhiều đoạn tốc độ (đường cong, tay cầm chuyển cảnh khác tốc độ) ⇒ MỘT `setpts` tuyến tính từng khúc, không
+ *   STARTPTS: u = o + (T − tu)/v trong khúc [tu, den). Bản xuất trước 0.4.7 cắt–nối (concat) các đoạn ≥ 0,2 s — concat tính
+ *   độ dài đoạn theo khung cuối ⇒ mỗi chỗ đổi tốc độ hụt/thừa tới một khung, không mô hình được.
+ */
+export type LuongHinh =
+  | { kieu: 'tron' }
+  | { kieu: 'mot'; tu: number; den: number; v: number }
+  | { kieu: 'khuc'; khuc: Array<{ tu: number; den: number; v: number; o: number }> };
+
+/** Đoạn (giây đầu vào) ⇒ luồng hình — CÙNG một quyết định cho bản xuất (`lenhXuat › nhanh`) và mô hình khung. */
+export function luongHinh(phan: Array<{ tu: number; den: number; v: number; cam?: boolean }>, len: number): LuongHinh {
+  // Số làm tròn mili giây NGAY Ở ĐÂY: bộ lọc của bản xuất ghi đúng các số này (s3) ⇒ mô hình và ffmpeg cùng một phép tính.
+  const r3 = (x: number) => Math.round(x * 1000) / 1000;
+  const ph: Array<{ tu: number; den: number; v: number; cam?: boolean }> = [];
+  for (const p of phan) {
+    if (p.den - p.tu <= 1e-4) continue;
+    const x = { ...p, tu: r3(p.tu), den: r3(p.den), v: r3(p.v) };
+    const truoc = ph[ph.length - 1];
+    // Đoạn liền nhau CÙNG tốc độ (tay cầm chuyển cảnh của clip tốc độ không đổi) ⇒ một đoạn: hình y hệt, lệnh gọn như cũ.
+    if (truoc && truoc.v === x.v && !!truoc.cam === !!x.cam && Math.abs(truoc.den - x.tu) < 1e-6) truoc.den = x.den;
+    else ph.push(x);
+  }
+  if (ph.length <= 1) {
+    const p = ph[0] ?? { tu: 0, den: len, v: 1 };
+    if (p.tu < 1e-4 && p.v === 1 && !p.cam) return { kieu: 'tron' };
+    return { kieu: 'mot', tu: p.tu, den: p.den, v: p.v };
+  }
+  let o = 0;
+  return { kieu: 'khuc', khuc: ph.map((p) => { const x = { tu: p.tu, den: p.den, v: p.v, o: r3(o) }; o += (p.den - p.tu) / p.v; return x; }) };
+}
+
+/** Khúc chứa giờ đầu vào T (ngoài hai đầu ⇒ khúc đầu / cuối, kéo dài thẳng). */
+const khucT = (k: Array<{ tu: number; den: number; v: number; o: number }>, T: number) => k.find((x) => T < x.den) ?? k[k.length - 1];
+const khucU = (k: Array<{ tu: number; den: number; v: number; o: number }>, u: number) => k.find((x) => u < x.o + (x.den - x.tu) / x.v) ?? k[k.length - 1];
+
+/** u (giây luồng trước `fps`) của khung có giờ đầu vào T; `T0` = giờ khung đầu đọc được. */
+export function uLuong(l: LuongHinh, T: number, T0: number): number {
+  if (l.kieu === 'tron') return T;
+  if (l.kieu === 'mot') return (T - T0) / l.v;
+  const x = khucT(l.khuc, T);
+  return x.o + (T - x.tu) / x.v;
+}
+/** Ngược của `uLuong`. */
+export function tLuong(l: LuongHinh, u: number, T0: number): number {
+  if (l.kieu === 'tron') return u;
+  if (l.kieu === 'mot') return T0 + u * l.v;
+  const x = khucU(l.khuc, u);
+  return x.tu + (u - x.o) * x.v;
+}
+/** Tốc độ lớn nhất của luồng (cửa sổ đọc phải phủ đủ một ô khung nguồn). */
+export const tocMaxLuong = (l: LuongHinh): number => (l.kieu === 'tron' ? 1 : l.kieu === 'mot' ? l.v : Math.max(...l.khuc.map((x) => x.v)));
+/** Giới hạn giờ đầu vào: `tron` ⇒ `-t len` đo từ khung đầu (T0 + len); còn lại ⇒ `trim=end=den`. */
+export const hanLuong = (l: LuongHinh, T0: number, len: number): number => (l.kieu === 'tron' ? T0 + len : l.kieu === 'mot' ? l.den : l.khuc[l.khuc.length - 1].den);
+
+/**
+ * Mép (giờ ĐẦU VÀO) của ô m của luồng clip: `fps` đặt ô đầu ở round(u(T0)·fps) (lưới tuyệt đối của u — `mot` có STARTPTS ⇒ 0)
+ * và ô k lấy khung cuối có round(u·fps) ≤ k ⇒ u < (k + ½)/fps ⇒ mép = T của u = (k0 + m + ½)/fps.
+ */
+export function mepLuong(l: LuongHinh, m: number, T0: number, fps = 30): number {
+  const k0 = l.kieu === 'mot' ? 0 : lamTron(uLuong(l, T0, T0) * fps);
+  return tLuong(l, (k0 + m + 0.5) / fps, T0);
 }
 
 /**
@@ -63,6 +136,11 @@ export function mepKhungXuat(a: number, tn: number, tuy: TuyCuaSo = {}): number 
   const g = tuy.moc ?? a;
   const v = tuy.v ?? 1;
   const m = tuy.o ?? oTai(a, tn, fps);
+  if (tuy.luong) {
+    const T0 = Math.max(0, tuy.d0 ?? 0);
+    const mepL = g + mepLuong(tuy.luong, m, tuy.luong.kieu === 'mot' ? Math.max(T0, tuy.luong.tu) : T0, fps);
+    return tuy.han === undefined ? mepL : Math.min(mepL, tuy.han);
+  }
   const mep = Math.abs(v - 1) > 1e-9 ? g + Math.max(0, tuy.d0 ?? 0) + (v * (m + 0.5)) / fps : g + (m + (tuy.n0 ?? 0) + 0.5) / fps;
   return tuy.han === undefined ? mep : Math.min(mep, tuy.han);
 }
@@ -73,6 +151,13 @@ export function mepKhungXuat(a: number, tn: number, tuy: TuyCuaSo = {}): number 
  * 1,01 s ra hình 4,00 s, tiếng 4,04 s, clip thứ 4 trôi gần một khung khỏi tiếng và khỏi khung xem.
  */
 export const oDauClip = (S: number, fps = 30): number => lamTron(S * fps);
+
+/**
+ * KHUNG047 — offset (giây) ghi cho xfade ở chỗ nối có mốc `nua` = nối − d/2: ĐÚNG MÉP ô oDauClip(nua). xfade bắt đầu trộn ở
+ * khung đầu tiên có pts ≥ offset ⇒ làm tròn mili giây XUỐNG (s3 làm tròn gần nhất có thể vượt mép: 38/30 = 1,26667 ⇒ 1,267
+ * ⇒ trộn từ ô 39).
+ */
+export const offsetXfade = (nua: number, fps = 30): number => Math.floor((oDauClip(nua, fps) * 1000) / fps + 1e-6) / 1000;
 
 /** Số khung bản xuất của mỗi clip trong chuỗi nối thẳng có độ dài timeline `dai` (tổng = `oDauClip(tổng)`). */
 export function soKhungClip(dai: number[], fps = 30): number[] {
@@ -105,7 +190,7 @@ export function oKhungChuoi(dai: number[], T: number, fps = 30): { i: number; m:
 export function cuaSoKhungXuat(a: number, tn: number, tuy: TuyCuaSo = {}): { ss: number; dai: number } {
   const g = tuy.moc ?? a;
   const het = mepKhungXuat(a, tn, tuy);
-  const ss = Math.max(g, het - (tuy.D ?? 0.1) * Math.max(1, tuy.v ?? 1));
+  const ss = Math.max(g, het - (tuy.D ?? 0.1) * Math.max(1, tuy.luong ? tocMaxLuong(tuy.luong) : tuy.v ?? 1));
   return { ss, dai: het - ss };
 }
 

@@ -118,7 +118,7 @@ describe('KHUNG043 — chuỗi clip nối thẳng: bản xuất THẬT cắt mé
 
 describe('KHUNG043 — khungXuatO trên Clip của dự án', () => {
   const clip = (a: number, b: number, them: Partial<Clip> = {}): Clip => ({ id: `c${a}`, nguon: '', a, b, amLuong: 1, tat: false, ...them }) as Clip;
-  it('tốc độ không đổi ⇒ mô hình được; đường cong / ngược / đóng băng / chuyển cảnh vào ⇒ null (giữ cách cũ)', () => {
+  it('tốc độ không đổi / đường cong / chuyển cảnh vào ⇒ mô hình được (KHUNG047); ngược / đóng băng THÔ ⇒ null (đổi sang tệp J7 trước)', () => {
     expect(tocKhongDoi(clip(0, 2))).toBe(1);
     expect(tocKhongDoi(clip(0, 2, { toc: 0.5 }))).toBe(0.5);
     expect(tocKhongDoi(clip(0, 2, { toc: 2, duongCong: 'hero' }))).toBeNull();
@@ -126,7 +126,8 @@ describe('KHUNG043 — khungXuatO trên Clip của dự án', () => {
     expect(tocKhongDoi(clip(0, 0.1, { dongBang: 1 }))).toBeNull();
     const ch = [clip(2, 3.01), clip(5, 6.01, { toc: 2 }), clip(8, 9.01, { chuyen: { kieu: 'xfade:fade', dai: 0.4 } }), clip(11, 12.01)];
     expect(khungXuatO(ch, 1.005)).toEqual({ i: 1, m: 0, v: 2, so: 15 }); // clip 2 dài 0,505 s ⇒ ô 30..44
-    expect(khungXuatO(ch, 1.6)).toBeNull(); // clip 3 có chuyển cảnh vào
+    expect(khungXuatO(ch, 1.6)).toMatchObject({ i: 2, v: 1 }); // clip 3 có chuyển cảnh vào: luồng gồm tay cầm (khungXuatLuong.test)
+    expect(khungXuatO([clip(0, 2, { nguoc: { a: 0, b: 2 } })], 0.5)).toBeNull();
     expect(khungXuatO(ch, 2.6)).toMatchObject({ i: 3, v: 1 }); // clip sau chuyển cảnh vẫn trên lưới
   });
 });

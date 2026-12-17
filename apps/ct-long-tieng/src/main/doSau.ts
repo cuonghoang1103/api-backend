@@ -105,7 +105,7 @@ async function nhanh(src: string, out: string): Promise<'tach-nguoi' | 'doc'> {
     const H = Number(m[2]);
     const bgra = await fsp.readFile(`${tam}.bgra`);
     if (bgra.length !== W * H * 4) throw new Error('Ảnh giải mã sai cỡ.');
-    const mat = await matNguoiAnh(bgra, W, H).catch(() => null);
+    const mat = await matNguoiAnh(bgra, W, H, false).catch(() => null); // chiều sâu: MỌI người là tiền cảnh
     const coNguoi = !!mat && mat.some((v) => v > 128);
     await fsp.writeFile(`${tam}.gray`, doSauTuMat(coNguoi ? mat : null, W, H));
     const r1 = await chayFfmpeg(['-hide_banner', '-nostdin', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', `${W}x${H}`, '-i', `${tam}.gray`, '-frames:v', '1', '-f', 'image2', '-c:v', 'png', out], 30_000);

@@ -33,7 +33,7 @@ import { ghiNguonChoDuAn } from '../shared/khoLoi';
 import { docKho, tepTrongKho } from './khoStudio';
 import { ketQuaTach } from './congCuAi';
 import { buocToc, coDoiToc, daiDung, nguonTai } from '../shared/toc';
-import { cuaSoKhungXuat, locCuaSo } from '../shared/khungXuat';
+import { cuaSoKhungXuat, locCuaSo, oDauClip } from '../shared/khungXuat';
 import { khungXuatO, luongKhungXuat, tuyLuong } from '../shared/khungChuoi';
 import { chuoiTinhKhung, chuoiXuatJ7, coRubberband } from './tepJ7';
 import { tepCuaClip } from './khungXem';
@@ -616,7 +616,9 @@ export async function xuatChay(
         bao({ phien: ma, giai: 'tach-nguoi', phanTram: 30, daLam: 0, tong });
         const km = await matNguoiVideo(nenTam, matTam, rong, cao, 30, tong,
           (x) => bao({ phien: ma, giai: 'tach-nguoi', phanTram: Math.round(30 + (x / tong) * 30), daLam: x, tong }),
-          { huy: () => p.huy, giu: (pr) => { p.phu = [...(p.phu ?? []), pr]; } });
+          { huy: () => p.huy, giu: (pr) => { p.phu = [...(p.phu ?? []), pr]; } },
+          // MATNGUOI047: mốc nối clip ⇒ ô cắt cảnh, bộ bám người chính chọn lại đúng khung đó (không đoán sau 1/3 s).
+          dauClip.slice(1).map((s) => oDauClip(s, 30)));
         if (p.huy) { bao({ phien: ma, giai: 'huy', phanTram: 0, daLam: 0, tong }); await donPhien(ma); return; }
         if (!km.ok) throw new Error(km.loi ?? 'Tách người lỗi.');
         giaiHien = 'ma-hoa';

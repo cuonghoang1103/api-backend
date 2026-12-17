@@ -57,12 +57,22 @@ export function coMat(W: number, H: number): { w: number; h: number } {
 }
 
 /**
+ * Đối số chế độ người (MATNGUOI047): `chinh` = chỉ người chính (+ người ngang cỡ ở đầu cảnh), bám theo thời gian — người đi
+ * ngang không vào mặt nạ (macOS 14+, máy cũ hơn = mọi người như trước); `tat-ca` = mọi người. `oCat` = số thứ tự khung nơi
+ * timeline cắt cảnh ⇒ chọn lại người chính đúng khung đó.
+ */
+export function thamSoNguoi(chiChinh: boolean, oCat: number[] = []): string[] {
+  const c = [...new Set(oCat.filter((k) => Number.isInteger(k) && k > 0))].sort((a, b) => a - b);
+  return [chiChinh ? 'chinh' : 'tat-ca', ...(c.length ? [c.join(',')] : [])];
+}
+
+/**
  * Mặt nạ người cho cả video `vao` (đã dựng, cùng thời gian với bản xuất) ⇒ `ra` (mkv xám, ffv1).
- * Ba tiến trình nối ống: ffmpeg giải mã BGRA → Vision → ffmpeg mã hoá.
+ * Ba tiến trình nối ống: ffmpeg giải mã BGRA → Vision → ffmpeg mã hoá. `oCat`: khung cắt cảnh của timeline (xem `thamSoNguoi`).
  */
 export async function matNguoiVideo(
   vao: string, ra: string, W: number, H: number, fps: number, tong: number,
-  bao: (daLam: number) => void, dk: { huy: () => boolean; giu: (p: { kill: () => void }) => void },
+  bao: (daLam: number) => void, dk: { huy: () => boolean; giu: (p: { kill: () => void }) => void }, oCat: number[] = [],
 ): Promise<{ ok: boolean; loi?: string }> {
   const t = await layTachNguoi();
   if (!t.p) return { ok: false, loi: t.loi ?? 'Không có công cụ tách người.' };
@@ -70,7 +80,7 @@ export async function matNguoiVideo(
   if (!ff) return { ok: false, loi: 'Không có ffmpeg.' };
   const { w, h } = coMat(W, H);
   const giaiMa = spawn(ff, ['-hide_banner', '-nostdin', '-v', 'error', '-i', vao, '-vf', `fps=${fps},scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'bgra', '-'], { stdio: ['ignore', 'pipe', 'pipe'] });
-  const vision = spawn(t.p, [String(w), String(h), 'ky'], { stdio: ['pipe', 'pipe', 'pipe'] });
+  const vision = spawn(t.p, [String(w), String(h), 'ky', ...thamSoNguoi(true, oCat)], { stdio: ['pipe', 'pipe', 'pipe'] });
   const maHoa = spawn(ff, ['-hide_banner', '-nostdin', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', `${w}x${h}`, '-r', String(fps), '-i', '-', '-c:v', 'ffv1', '-pix_fmt', 'gray', ra], { stdio: ['pipe', 'ignore', 'pipe'] });
   for (const p of [giaiMa, vision, maHoa]) dk.giu(p);
   giaiMa.stdout.pipe(vision.stdin);
@@ -89,12 +99,15 @@ export async function matNguoiVideo(
   return { ok: true };
 }
 
-/** Mặt nạ người của MỘT ảnh BGRA (xem trước khi dừng) ⇒ mảng xám. */
-export async function matNguoiAnh(bgra: Buffer, w: number, h: number): Promise<Buffer | null> {
+/**
+ * Mặt nạ người của MỘT ảnh BGRA (xem trước khi dừng) ⇒ mảng xám. `chiChinh` mặc định = như bản xuất (người chính); bản đồ
+ * chiều sâu của ảnh (doSau) cần MỌI người ⇒ false.
+ */
+export async function matNguoiAnh(bgra: Buffer, w: number, h: number, chiChinh = true): Promise<Buffer | null> {
   const t = await layTachNguoi();
   if (!t.p) return null;
   return new Promise((res) => {
-    const p = spawn(t.p!, [String(w), String(h), 'ky'], { stdio: ['pipe', 'pipe', 'ignore'] });
+    const p = spawn(t.p!, [String(w), String(h), 'ky', ...thamSoNguoi(chiChinh)], { stdio: ['pipe', 'pipe', 'ignore'] });
     const ds: Buffer[] = [];
     p.stdout.on('data', (c: Buffer) => ds.push(c));
     p.on('close', (m) => { const b = Buffer.concat(ds); res(m === 0 && b.length === w * h ? b : null); });

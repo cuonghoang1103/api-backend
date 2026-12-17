@@ -3178,3 +3178,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `shared/tuKiem.ts › cauMocTu(coThat, soUoc)` — ba trường hợp: có mốc thật / chỉ có mốc ƯỚC LƯỢNG (nói rõ không dùng để soát theo từ, nhắc tao_phu_de THAY phụ đề, giữ .bak) / chưa có gì; im lặng ghi đúng nguồn đo. Soát theo từ vẫn chỉ dùng mốc thật (đúng chủ ý). Test `tuKiem.test.ts`. Commit "TUKIEM047", bản 0.4.7.
 - **Ảnh hưởng:** báo cáo tu_kiem của mọi mục lồng tiếng (chỉ có .srt); Trợ lý có thể đã gọi tao_phu_de ghi đè phụ đề dịch (còn bản .bak).
 - **Bài học:** câu báo "chưa có X" phải phân biệt "không có" với "có bản thay thế kém hơn" — và gợi ý sửa phải nói tác dụng phụ của nó.
+
+### 2026-12-17 — App CT Lồng Tiếng: app THỬ của agent bật hộp hỏi mật khẩu Keychain lên màn hình user và đứng im
+- **Triệu chứng:** chạy bản đóng gói ở chế độ thử (`--mock`, userData /tmp, `CTLT_AN_CUA_SO=1`) ⇒ app không mở được cửa sổ / CDP không trả lời; `SecurityAgent` (hộp "CT Long Tieng muốn dùng khoá … trong Keychain") hiện trên màn hình user dù cửa sổ app đã ẩn.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/main/kho.ts:49` (`luuMaDuoc` → `safeStorage.isEncryptionAvailable`) + `dangBai/index.ts:318`: khoá "CT Long Tieng Safe Storage" theo TÊN app, không theo userData ⇒ bản thử ký ad-hoc đọc mục Keychain của app THẬT ⇒ macOS hỏi; luồng chính chờ trả lời (`sample`: SecKeychainFindGenericPassword).
+- **Cách sửa:** `cheDoThu.dungKeychain(laThu)` — chế độ thử: mã kết nối/bí mật đăng bài chỉ giữ trong RAM, không gọi `safeStorage`; `index.ts` thêm `--use-mock-keychain` cho Chromium. Test `cheDoThu.test.ts`. Commit "KEYCHAIN047", bản 0.4.7.
+- **Ảnh hưởng:** mọi lượt thử app đóng gói của agent từ khi có `cheDoThu` (15/12) — mỗi lượt có thể để lại một hộp Keychain trên màn hình user; app thật không đổi.
+- **Bài học:** "ẩn cửa sổ" không ẩn được hộp của HỆ THỐNG — chế độ thử phải tránh mọi API có thể bật hộp hệ thống (Keychain, quyền camera/mic, thông báo), không chỉ giấu cửa sổ của mình.

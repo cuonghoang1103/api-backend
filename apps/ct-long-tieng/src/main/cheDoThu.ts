@@ -64,3 +64,14 @@ export const MA_DAI_THU = `(() => {
   st.textContent = 'body{box-sizing:border-box;padding-top:20px}';
   document.head.appendChild(st);
 })();`;
+
+/**
+ * App thử KHÔNG được đụng Keychain (17/12/2026): khoá mã hoá "CT Long Tieng Safe Storage" đặt theo TÊN app, không theo
+ * userData ⇒ bản thử (ký ad-hoc, chữ ký khác bản user đang cài) đọc đúng mục Keychain của app THẬT ⇒ macOS bật hộp hỏi
+ * mật khẩu Keychain (SecurityAgent) lên màn hình user — CTLT_AN_CUA_SO không che được hộp hệ thống — và luồng chính của app
+ * thử đứng im chờ trả lời (đo: `sample` thấy SecKeychainFindGenericPassword từ `safeStorage`). Ở chế độ thử: mã kết nối chỉ
+ * giữ trong RAM (kho.ts) + Chromium dùng Keychain giả (`--use-mock-keychain`).
+ */
+export function dungKeychain(laThu: boolean): boolean {
+  return !laThu;
+}

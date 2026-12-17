@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { anCuaSoThu, laAppThu, laThuMucTam, thuMucStudioThu, tieuDeThu, MA_DAI_THU, CHU_DAI_THU } from './cheDoThu';
+import { anCuaSoThu, dungKeychain, laAppThu, laThuMucTam, thuMucStudioThu, tieuDeThu, MA_DAI_THU, CHU_DAI_THU } from './cheDoThu';
 
 const tmp = '/var/folders/ab/xyz/T';
 
@@ -42,5 +42,14 @@ describe('app thử không dùng ~/Movies/CT-Studio thật', () => {
   it('app thật hoặc đã đặt CTLT_STUDIO_DIR ⇒ giữ nguyên', () => {
     expect(thuMucStudioThu(false, {}, '/Users/u/Library/Application Support/ct-long-tieng')).toBeNull();
     expect(thuMucStudioThu(true, { CTLT_STUDIO_DIR: '/tmp/khac' }, '/tmp/x-ud')).toBeNull();
+  });
+});
+
+describe('dungKeychain (17/12)', () => {
+  it('app thử không bao giờ đụng Keychain thật; app thật thì có', () => {
+    const tmp = '/var/folders/ab/T';
+    expect(dungKeychain(laAppThu({ argv: ['x'], env: {}, userData: '/tmp/ctlt-smoke/ud', tmp }))).toBe(false);
+    expect(dungKeychain(laAppThu({ argv: ['x', '--mock'], env: {}, userData: '/Users/u/Library/Application Support/ct-long-tieng-mock', tmp }))).toBe(false);
+    expect(dungKeychain(laAppThu({ argv: ['/Applications/CT Long Tieng.app/Contents/MacOS/CT Long Tieng'], env: {}, userData: '/Users/u/Library/Application Support/ct-long-tieng', tmp }))).toBe(true);
   });
 });

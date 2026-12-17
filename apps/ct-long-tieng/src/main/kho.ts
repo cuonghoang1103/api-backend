@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { caiDatMacDinh, chuanHoaCaiDat, type CaiDat } from '../shared/caiDat';
+import { dungKeychain, laAppThu } from './cheDoThu';
 
 const tep = (ten: string) => path.join(app.getPath('userData'), ten);
 
@@ -46,6 +47,8 @@ const TEP_MA = 'ma-ket-noi.bin';
 let maTrongRam: string | null = null;
 
 export function luuMaDuoc(): boolean {
+  // App thử (userData tạm / --mock) không đụng Keychain thật của user (cheDoThu.dungKeychain) ⇒ mã chỉ trong RAM.
+  if (!dungKeychain(laAppThu({ argv: process.argv, env: process.env, userData: app.getPath('userData') }))) return false;
   try { return safeStorage.isEncryptionAvailable(); } catch { return false; }
 }
 

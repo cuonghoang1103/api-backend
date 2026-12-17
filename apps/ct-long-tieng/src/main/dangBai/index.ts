@@ -8,6 +8,7 @@
  * phiếu duyệt khớp băm nội dung đang hiện. MCP (`mcp`) chỉ có xem / thêm / sửa nháp.
  */
 import { app, BrowserWindow, dialog, safeStorage, shell, systemPreferences, type IpcMain, type IpcMainInvokeEvent, type WebContents } from 'electron';
+import { dungKeychain, laAppThu } from '../cheDoThu';
 import { execFile, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
@@ -315,7 +316,8 @@ const chuoi = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice
 export function khoiTaoDangBai(p: PhuThuocDangBai): void {
   pt = p;
   kho = new KhoBiMat(thuMuc(), {
-    coDuoc: () => { try { return safeStorage.isEncryptionAvailable(); } catch { return false; } },
+    // App thử không đụng Keychain thật của user (cheDoThu.dungKeychain) ⇒ coi như không mã hoá được.
+    coDuoc: () => { if (!dungKeychain(laAppThu({ argv: process.argv, env: process.env, userData: app.getPath('userData') }))) return false; try { return safeStorage.isEncryptionAvailable(); } catch { return false; } },
     ma: (s) => safeStorage.encryptString(s),
     giai: (b) => safeStorage.decryptString(b),
   });

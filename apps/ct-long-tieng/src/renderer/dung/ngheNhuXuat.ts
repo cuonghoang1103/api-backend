@@ -13,6 +13,7 @@
 import { useSyncExternalStore } from 'react';
 import { baoTheoMau, buChuanHoa, buTuDongMayNen, CHAN, giamNhac, KHU_ON, khuOn, LUFS_XUAT, SoDoTo, tuDb } from '../../shared/ngheXuat';
 import { gatMaster, type Mixer } from '../../shared/mixer';
+import { noiCoBuMono } from './buMono';
 import { daiCuaNut, ghiDo, KENH_DO, masterRieng, napWorklet, taoNutDai, type KenhDo } from './mixerDoThi';
 
 export type VaiAm = 'giong' | 'nhac' | 'sfx';
@@ -58,7 +59,7 @@ interface DoThi {
   chan: DynamicsCompressorNode; dai: Partial<Record<KenhDo, AudioWorkletNode>>;
 }
 let dt: DoThi | null = null;
-const the = new Map<HTMLMediaElement, { nguon: MediaElementAudioSourceNode; g: GainNode }>();
+const the = new Map<HTMLMediaElement, { nguon: MediaElementAudioSourceNode; g: GainNode; bu: AudioNode[] }>();
 let ch: CauHinhNghe = { khuNhieu: false, giamNhac: false, chuanHoa: false, lamRo: false, khoa: '', mucId: '' };
 const so = new SoDoTo(0.1);
 let duPhong: number | null = null;
@@ -289,8 +290,10 @@ export function taoThe(url: string, vai: VaiAm): HTMLAudioElement {
     const d = dung();
     const nguon = d.ctx.createMediaElementSource(a);
     const gn = d.ctx.createGain();
-    nguon.connect(gn).connect(d.vao[vai]);
-    the.set(a, { nguon, g: gn });
+    nguon.connect(gn);
+    // Nguồn mono: bản xuất (ffmpeg aformat stereo) ra mỗi tai −3 dB, WebAudio chép nguyên ⇒ bù cho khớp (buMono.ts).
+    const bu = noiCoBuMono(d.ctx, gn, d.vao[vai]) as AudioNode[];
+    the.set(a, { nguon, g: gn, bu });
     if (d.ctx.state !== 'running') void d.ctx.resume().catch(() => undefined);
     chayDo();
   } catch { a.dataset.che = ''; }
@@ -304,6 +307,7 @@ export function boThe(a: HTMLMediaElement): void {
   const x = the.get(a);
   if (!x) return;
   x.nguon.disconnect(); x.g.disconnect();
+  for (const n of x.bu) n.disconnect();
   the.delete(a);
   if (!the.size) dungDo();
 }

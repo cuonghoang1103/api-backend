@@ -3150,3 +3150,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** neo `.khung-xem > video { position:absolute; inset:0 }` (khung đã `position:relative`, các lớp phủ phụ đề/thông báo đều absolute và đứng sau trong DOM nên vẫn nằm trên). Bản 0.4.5.
 - **Ảnh hưởng:** mọi video dọc (Shorts/TikTok) xem trong app đều bị cắt từ trước tới nay.
 - **Bài học:** `height:100%` trong phần tử lưới/flex không có ô kích thước xác định = `auto`; thử trình phát với CẢ video dọc lẫn ngang, đừng chỉ một loại.
+
+### 2026-12-17 — App CT Lồng Tiếng: "Nghe như bản xuất" to hơn bản xuất ~3 dB khi nguồn mono
+- **Triệu chứng:** bật "Nghe như bản xuất" trong tab Dựng, giọng lồng tiếng (mono) nghe to hơn tệp xuất ra khoảng 3 dB; nguồn stereo thì khớp.
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/dung/ngheNhuXuat.ts:296` (taoThe) nối nguồn thẳng vào bus `channelCount 2 explicit` — WebAudio up-mix mono ⇒ stereo kiểu speakers CHÉP nguyên (L=R=M, 0 dB/tai), còn bản xuất `lenhXuat.ts:520/670` đi `aformat=channel_layouts=stereo` ⇒ ffmpeg ra mỗi tai √½ (−3,01 dB).
+- **Cách sửa:** `renderer/dung/buMono.ts` — nhánh nút gốc tự dò mono theo mẫu (speakers − discrete ⇒ kênh phải ≠ 0 chỉ khi mono) rồi trừ (1−√½); `mixerDoiChieu` nhân √½ cho buffer 1 kênh. Test `buMono.test.ts` đo đối chiếu ffmpeg (≤ 0,1 dB) + đo Chromium thật −7,45 dB = ffmpeg. Commit "Nghe như bản xuất … bù luật pan √½", bản 0.4.7.
+- **Ảnh hưởng:** mọi lần nghe thử bằng "Nghe như bản xuất" với tiếng mono (giọng lồng tiếng, mic) từ khi có tính năng; chế độ thẻ trần (tắt "Nghe như bản xuất") vẫn phát mono 0 dB/tai như trình duyệt — không đọc được số kênh của thẻ <audio>.
+- **Bài học:** hai bộ trộn khác nhau (WebAudio ↔ swresample) có luật up-mix khác nhau; "nghe như xuất" phải đo bằng tín hiệu mono VÀ stereo, không chỉ stereo.

@@ -6,6 +6,7 @@
  */
 import { chuanHoaMixer, DAI_MAC_DINH, gatMaster, MASTER_MAC_DINH, type KenhId, type Mixer } from '../../shared/mixer';
 import { SR_MIXER } from '../../shared/mixerDsp';
+import { HE_SO_MONO } from './buMono';
 import { daiCuaNut, docDongHo, KENH_DO, napWorklet, taoNutDai, type KenhDo } from './mixerDoThi';
 
 interface ThamSo { giong?: string; nhac?: string; sfx?: string; mixer?: unknown; tu?: number; dai?: number; heSo?: Partial<Record<KenhId, number>>; lay?: KenhDo }
@@ -48,7 +49,8 @@ async function renderOffline(p: ThamSo): Promise<{ ok: boolean; loi?: string; wa
       const buf = bo[k];
       if (!buf) continue;
       const s = ctx.createBufferSource(); s.buffer = buf;
-      const g = ctx.createGain(); g.gain.value = p.heSo?.[k] ?? 1;
+      // Tệp mono: bản xuất (aformat stereo) ra mỗi tai √½ — WebAudio up-mix chép nguyên ⇒ bù như khung xem trực tiếp (buMono).
+      const g = ctx.createGain(); g.gain.value = (p.heSo?.[k] ?? 1) * (buf.numberOfChannels === 1 ? HE_SO_MONO : 1);
       const d = taoNutDai(ctx, undefined, daiCuaNut(mixer, k));
       nut[k] = d;
       s.connect(g).connect(d).connect(tron);

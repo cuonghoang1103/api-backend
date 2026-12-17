@@ -308,8 +308,26 @@ export function loiNhacLanGiong(am: DuLieuAm, tu: Tu[] | null, d: DuAn): LoiSoat
   return out;
 }
 
+/**
+ * Câu báo về mốc từ của tu_kiem (TUKIEM047). Soát theo từ (cắt giữa từ, lệch phụ đề, im lặng theo từ) chỉ dùng mốc Whisper
+ * THẬT; mục lồng tiếng thường chỉ có phụ đề theo câu ⇒ các công cụ theo lời dùng mốc ƯỚC LƯỢNG (`mocTuNguon`). Trước đây
+ * tu_kiem báo "CHƯA có mốc từ" + "gọi tao_phu_de để có" cả khi đã có mốc ước lượng — mà tao_phu_de THAY phụ đề đang có.
+ * `soUoc` = số nguồn chỉ có phụ đề theo câu (mốc ước lượng).
+ */
+export function cauMocTu(coThat: boolean, soUoc: number): { tomTat: string; goiY: string | null; imLang: string } {
+  if (coThat) return { tomTat: 'có mốc từ', goiY: null, imLang: 'chưa có mốc từ' };
+  if (soUoc > 0) {
+    return {
+      tomTat: 'chỉ có mốc từ ƯỚC LƯỢNG (từ phụ đề theo câu)',
+      goiY: 'Chỉ có mốc từ ước lượng (chia theo âm tiết từ phụ đề theo câu, lệch vài trăm ms) ⇒ không dùng để soát cắt giữa từ / lệch phụ đề; im lặng đo theo tiếng. Cần soát theo từ: tao_phu_de (LƯU Ý: THAY phụ đề đang có, bản cũ giữ .bak).',
+      imLang: 'chỉ có mốc từ ước lượng',
+    };
+  }
+  return { tomTat: 'CHƯA có mốc từ', goiY: 'Chưa có mốc từng từ ⇒ không soát được cắt giữa từ / lệch phụ đề; im lặng đo theo tiếng. Gọi tao_phu_de để có.', imLang: 'chưa có mốc từ' };
+}
+
 /** Im lặng dài theo kênh master (dùng khi CHƯA có mốc từ — có mốc từ thì `soat()` đã bắt theo từ). */
-export function loiImLangAm(am: DuLieuAm, tong: number): LoiSoat[] {
+export function loiImLangAm(am: DuLieuAm, tong: number, ghiChu = 'chưa có mốc từ'): LoiSoat[] {
   const m = am.master ?? [];
   const doan: Array<{ a: number; b: number }> = [];
   m.forEach((x, i) => {
@@ -324,7 +342,7 @@ export function loiImLangAm(am: DuLieuAm, tong: number): LoiSoat[] {
     const cuoi = b >= tong - am.buoc;
     return {
       ma: `tk-lang-${i}`, loai: 'im-lang' as const, muc: cuoi ? 'canh-bao' as const : 'loi' as const, t: tron(x.a), den: tron(b),
-      moTa: `Im lặng ${so1(b - x.a)} s (${dinhGio(x.a)}–${dinhGio(b)}, đo trên tiếng bản dựng — chưa có mốc từ).`,
+      moTa: `Im lặng ${so1(b - x.a)} s (${dinhGio(x.a)}–${dinhGio(b)}, đo trên tiếng bản dựng — ${ghiChu}).`,
       cachSua: 'Cắt bớt, giữ khoảng nghỉ 0,5 s.', sua: [{ kieu: 'cat-lang' as const, a: tron(x.a, 3), b: tron(b, 3) }],
     };
   });

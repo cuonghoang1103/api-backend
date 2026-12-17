@@ -24,7 +24,7 @@ import { tongDaiChuoi } from '../../../shared/chuoi';
 import { tuTrenTimeline, type Tu } from '../../../shared/phuDeDong';
 import { dinhGio, lenhSuaSoat, TEN_LOAI_SOAT, type HopChu, type LoiSoat } from '../../../shared/soatBanXuat';
 import {
-  baoCaoVong, chonMocKiem, doSang, doThiAmChu, ketLuanVong, loiCatGiuaTu, loiCheMat, loiImLangAm, loiKhungTrong, loiNhacLanGiong,
+  baoCaoVong, cauMocTu, chonMocKiem, doSang, doThiAmChu, ketLuanVong, loiCatGiuaTu, loiCheMat, loiImLangAm, loiKhungTrong, loiNhacLanGiong,
   noiMat, phanCheMat, NGUONG_CHE_MAT, vongMoi, type DuLieuAm, type Hop4, type KhungDo, type ThanhVienCum, type TrangThaiVong,
 } from '../../../shared/tuKiem';
 import { docGiay } from '../../../shared/thoiGianNoi';
@@ -33,6 +33,7 @@ import { dangKyFontKho } from '../fontKho';
 import { napAnhDong } from '../anhDong';
 import { napLopDong } from '../lopDong';
 import type { NguCanhTroLy } from '../troLyCongCu';
+import { docMocTuCacNguon } from '../mocTuNguon';
 import { chaySoat, datKetQuaSoat, doHopChu, ketQuaSoat } from './soat';
 import type { XuLyCongCu } from './index';
 
@@ -380,6 +381,9 @@ async function kiem(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQ
   // Mốc từ + soát dự án sẵn có (vùng an toàn, chồng chữ, chính tả, lệch phụ đề, im lặng theo từ…).
   const tuNguon = await tuCacNguon(d, n.mucId);
   const tuTL = tuNguon.size ? tuTrenTimeline(d.chuoi, (x) => tuNguon.get(x)) : null;
+  // Không có mốc thật ⇒ xem nguồn có phụ đề theo câu (mốc ước lượng) để báo đúng, không bảo "chưa có" (TUKIEM047).
+  const soUoc = tuTL ? 0 : (await docMocTuCacNguon(n.mucId, d.chuoi.map((c) => c.nguon)).catch(() => ({ uoc: [] as string[] }))).uoc.length;
+  const mt = cauMocTu(!!tuTL, soUoc);
   const s = await bam('soatDuAn', () => chaySoat(n, null, true));
   const loiDuAn = typeof s === 'string' ? [] : s.loi;
   const rAm = await viecAm;
@@ -390,7 +394,7 @@ async function kiem(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQ
     ...loiCheMat(khungDo, d, kx, buoc, cumLop(d, kx.rong, kx.cao)),
     ...loiCatGiuaTu(d.chuoi, (x) => tuNguon.get(x)),
     ...(am ? loiNhacLanGiong(am, tuTL, d) : []),
-    ...(am && !tuTL ? loiImLangAm(am, tong) : []),
+    ...(am && !tuTL ? loiImLangAm(am, tong, mt.imLang) : []),
     ...loiKhungTrong(khungDo, d, buoc),
   ];
   // Bỏ trùng với soát dự án: đã đo được nhạc lấn giọng thì bỏ cảnh báo "ducking đang tắt" chung chung.
@@ -407,11 +411,11 @@ async function kiem(o: Record<string, unknown>, n: NguCanhTroLy): Promise<{ ketQ
 
   const soLoi = tatCa.filter((x) => x.muc === 'loi').length;
   const dong: string[] = [
-    `Tự kiểm vòng ${tt.vong}/${tt.toiDa} — bản dựng ${tron(tong, 1)} s${tu > 0 || den < tong ? ` (khoảng ${dinhGio(tu)}–${dinhGio(den)})` : ''}, ${ok.length}/${moc.length} khung nháp ${ok[0] ? `${ok[0].W}×${ok[0].H}` : ''}, ${vis.reduce((t, v) => t + (v.mat.length ? 1 : 0), 0)} khung thấy mặt; ${am ? 'tiếng đo từng kênh 0,5 s' : 'không đo được tiếng'}; ${tuTL ? 'có' : 'CHƯA có'} mốc từ. Mất ${doMat.tong} s.${cauGhi(gc)}`,
+    `Tự kiểm vòng ${tt.vong}/${tt.toiDa} — bản dựng ${tron(tong, 1)} s${tu > 0 || den < tong ? ` (khoảng ${dinhGio(tu)}–${dinhGio(den)})` : ''}, ${ok.length}/${moc.length} khung nháp ${ok[0] ? `${ok[0].W}×${ok[0].H}` : ''}, ${vis.reduce((t, v) => t + (v.mat.length ? 1 : 0), 0)} khung thấy mặt; ${am ? 'tiếng đo từng kênh 0,5 s' : 'không đo được tiếng'}; ${mt.tomTat}. Mất ${doMat.tong} s.${cauGhi(gc)}`,
     `${soLoi} lỗi, ${tatCa.length - soLoi} cảnh báo; ${tatCa.filter((x) => x.sua.length).length} mục sửa tự động được.`,
   ];
   if (ghiChuVis) dong.push(ghiChuVis);
-  if (!tuTL) dong.push('Chưa có mốc từng từ ⇒ không soát được cắt giữa từ / lệch phụ đề; im lặng đo theo tiếng. Gọi tao_phu_de để có.');
+  if (mt.goiY) dong.push(mt.goiY);
   const loiDong = tatCa.map((l) => gonLoi(l, d));
   let dai = dong.join('\n').length;
   let i = 0;

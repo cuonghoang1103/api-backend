@@ -4,7 +4,7 @@ import { apDung } from './lenh';
 import { lenhSuaSoat, type HopChu, type LoiSoat } from './soatBanXuat';
 import {
   baoCaoVong, chenhGiongNhac, chonMocKiem, doSang, doThiAmChu, ducUocLuong, ketLuanVong, loiCatGiuaTu, loiCheMat,
-  loiImLangAm, loiKhungTrong, loiNhacLanGiong, noiMat, phanCheMat, TRAN_KHUNG, vongMoi, type DuLieuAm, type KhungDo,
+  cauMocTu, loiImLangAm, loiKhungTrong, loiNhacLanGiong, noiMat, phanCheMat, TRAN_KHUNG, vongMoi, type DuLieuAm, type KhungDo,
 } from './tuKiem';
 
 /** Dự án 9:16 20 s: một clip, chữ giữa khung 2–8 s, nhạc nền, phụ đề đốt. */
@@ -160,6 +160,16 @@ describe('âm thanh', () => {
     const tu = [{ a: 4, b: 5, w: 'a' }];
     expect(chenhGiongNhac(am(-20, -21), tu, false).every((x) => x.t > 4 && x.t < 5.4)).toBe(true);
     expect(doThiAmChu(am(-20, -30), false, 20)).toMatch(/^0:00 —\/-30 · /);
+  });
+
+  it('TUKIEM047: có mốc ước lượng (phụ đề theo câu) ⇒ không báo "CHƯA có mốc từ", nhắc tao_phu_de THAY phụ đề', () => {
+    expect(cauMocTu(true, 2)).toMatchObject({ tomTat: 'có mốc từ', goiY: null });
+    const u = cauMocTu(false, 1);
+    expect(u.tomTat).toMatch(/ƯỚC LƯỢNG/);
+    expect(u.tomTat).not.toMatch(/CHƯA/);
+    expect(u.goiY).toMatch(/THAY phụ đề/);
+    expect(loiImLangAm(am(-20, -70), 20, u.imLang)[0].moTa).toMatch(/chỉ có mốc từ ước lượng\)/);
+    expect(cauMocTu(false, 0)).toMatchObject({ tomTat: 'CHƯA có mốc từ' });
   });
 
   it('im lặng dài theo master (khi chưa có mốc từ)', () => {

@@ -11,6 +11,7 @@
  * Chống "giọng vỡ" (lỗi lượt chạy thử 18/11 — docs/so-loi.md): đoạn Whisper > 8 s tách trước khi dịch; câu Việt > 130 ký tự tách
  * trước khi đọc; MỌI mẩu đọc xong được Whisper nghe lại + chấm điểm, < 0,85 hoặc độ dài vô lý ⇒ đọc lại bằng seed khác (tối đa 3 lần).
  */
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, statfsSync, writeFileSync, appendFileSync, copyFileSync, openSync, writeSync, closeSync } from 'node:fs';
 import os from 'node:os';
@@ -26,7 +27,12 @@ import {
 
 const HOME = os.homedir();
 const DIR = import.meta.dirname;
-const PHIEN_BAN = 'tram-long-tieng 1.3 (15/12/2026 · câu trọn, nền liền mạch, nghỉ theo ngữ pháp)';
+const PHIEN_BAN = 'tram-long-tieng 1.4 (17/12/2026 · song song; 1.3 câu trọn, nền liền mạch, nghỉ theo ngữ pháp)';
+/** 17/12/2026 — làm SONG SONG tối đa LT_SONG_SONG việc (mặc định 2). Bước GPU (tách+nghe, đọc giọng) vẫn qua cổng
+ *  LT_GPU_SONG_SONG (mặc định 1) ⇒ tải GPU Colab / GPU nhà y như trước; cái được là phần CPU/mạng của việc sau (tải video,
+ *  dịch qua web, kéo hình + trộn + mã hoá, đẩy kết quả) chạy chồng lên bước đọc giọng của việc trước. LT_SONG_SONG=1 = như cũ. */
+const SONG_SONG = Math.max(1, Math.floor(Number(process.env.LT_SONG_SONG ?? 2)) || 1);
+const GPU_SONG_SONG = Math.max(1, Math.floor(Number(process.env.LT_GPU_SONG_SONG ?? 1)) || 1);
 const API = (process.env.LT_API ?? 'https://cuongthai.com/api/v1').replace(/\/$/, '');
 const TOKEN = process.env.LT_TOKEN ?? process.env.INTERNAL_API_TOKEN ?? '';
 // 14/12/2026: LT_GPU=vast5 (máy thuê đã trả) từng bị đọc NGẦM thành "local" — mà GPU nhà không có venv Demucs/Whisper
@@ -86,8 +92,11 @@ const q = (s: string) => `'${s.replace(/'/g, `'\\''`)}'`;
 
 class Huy extends Error { constructor() { super('việc đã bị huỷ / xếp lại trên web'); } }
 interface Ctx { uuTien?: Set<string>; id: string; trangThai: 'tai' | 'lam'; buoc: string; phanTram: number; tenVideo?: string; huy: boolean; con: Set<ChildProcess>; theoDoiTep?: { f: string; tong: number; tu: number; den: number } }
-let ctx: Ctx | null = null;
-const kiemHuy = () => { if (ctx?.huy) throw new Huy(); };
+// Mỗi việc một Ctx, gắn theo luồng async (AsyncLocalStorage) ⇒ hai việc chạy song song không giẫm tiến độ / huỷ / tiến trình con.
+const viecHien = new AsyncLocalStorage<Ctx>();
+const dangLam = new Set<Ctx>();
+const layCtx = (): Ctx | null => viecHien.getStore() ?? null;
+const kiemHuy = () => { if (layCtx()?.huy) throw new Huy(); };
 
 // ─── HTTP tới web ──────────────────────────────────────────────────────────
 
@@ -117,12 +126,13 @@ async function api(method: string, p: string, body?: unknown): Promise<{ status:
 }
 
 async function baoTienDo(trangThai: Ctx['trangThai'], buoc: string, phanTram: number): Promise<void> {
+  const ctx = layCtx();
   if (!ctx) return;
   Object.assign(ctx, { trangThai, buoc, phanTram: Math.round(phanTram) });
   log(`   ${ctx.phanTram}% ${buoc}`);
-  await nhipTim();
+  await nhipTim(ctx);
 }
-async function nhipTim(): Promise<void> {
+async function nhipTim(ctx: Ctx | null = layCtx()): Promise<void> {
   if (!ctx || ctx.huy) return;
   const t = ctx.theoDoiTep;
   if (t && existsSync(t.f)) ctx.phanTram = Math.round(t.tu + (t.den - t.tu) * Math.min(1, statSync(t.f).size / Math.max(1, t.tong)));
@@ -142,6 +152,7 @@ async function nhipTim(): Promise<void> {
 // ─── Chạy lệnh (KHÔNG chặn vòng sự kiện ⇒ nhịp tim vẫn chạy khi chờ GPU) ───
 
 async function chay(cmd: string, o: { input?: string; choPhepMa?: boolean; moiDong?: (l: string) => void } = {}): Promise<{ out: string; code: number; duoi: string }> {
+  const ctx = layCtx();
   kiemHuy();
   return new Promise((ok, hong) => {
     const p = spawn('bash', ['-c', cmd], { detached: true, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -323,6 +334,7 @@ async function chuanBiColab(s: string, jobId: string): Promise<string> {
 
 /** Bước 1+2 trên Colab: tải âm thanh (AAC) lên ⇒ Demucs + Whisper large-v3 trong MỘT lượt ⇒ kéo về vocals/nền + lời gốc. */
 async function tachNgheColab(s: string, dir: string, vao: string, LAM: string, lang: string, giongGoc: string, nen: string, loiGoc: string) {
+  const ctx = layCtx();
   const am = path.join(LAM, 'goc.m4a');
   const coSan = await colabEx(s, `cat ${q(`${dir}/tach-nghe.ma`)} 2>/dev/null | sed 's/^/MA:/'; pgrep -f ${q(`${dir}/tach-nghe.sh`)} >/dev/null && echo DANG-CHAY; true`).catch(() => null);
   if (!(coSan?.out.match(/^MA:0$/m) || coSan?.out.includes('DANG-CHAY'))) { // trạm khởi động lại ⇒ khỏi tách + gửi lại âm thanh
@@ -362,6 +374,7 @@ echo "TACH-NGHE-XONG"`, {
  *  `phan` ('' | 'a' | 'b') = phần của lượt khi chia cho 2 máy. */
 async function docLuotColab(s: string, dir: string, vong: number, viecTam: string, AM: string, LAM: string, phan = '',
   baoDem?: (phan: string, n: number, tong: number) => void): Promise<string> {
+  const ctx = layCtx();
   // đường của ref trên VM: /home/<user>/… ⇒ /root/… (bo.tar của làn giọng chép y cây thư mục nhà)
   const v = JSON.parse(readFileSync(viecTam, 'utf8'));
   const soMau = (v.cau as unknown[]).length;
@@ -425,6 +438,7 @@ async function layMayPhu(gj: GpuViec): Promise<{ s: string; dir: string } | null
 
 /** Lượt đọc trên Colab, chia cho 2 máy khi đủ dài. Máy nào rớt giữa chừng ⇒ phần của nó chạy lại trên máy còn lại. */
 async function docLuotSongSong(gj: GpuViec, c: { s: string; dir: string }, vong: number, viecTam: string, AM: string, LAM: string): Promise<string> {
+  const ctx = layCtx();
   const v = JSON.parse(readFileSync(viecTam, 'utf8'));
   const cau = v.cau as unknown[];
   const phu = cau.length >= MAU_CHIA_DOI ? await layMayPhu(gj) : null;
@@ -465,18 +479,39 @@ async function docLuotSongSong(gj: GpuViec, c: { s: string; dir: string }, vong:
 }
 
 function danhDauUuTien(s: string) {
+  const ctx = layCtx();
   if (!ctx) return;
   (ctx.uuTien ??= new Set()).add(s);
   try { writeFileSync(path.join(UU_TIEN_DIR, `uu-tien-lt.${s}`), ctx.id); } catch { /* */ }
 }
-function boUuTien() {
-  for (const s of ctx?.uuTien ?? []) { try { rmSync(path.join(UU_TIEN_DIR, `uu-tien-lt.${s}`), { force: true }); } catch { /* */ } }
+function boUuTien(ctx: Ctx) {
+  // Hai việc có thể cùng đánh dấu một máy: chỉ gỡ dấu khi máy đó không còn việc nào khác của trạm đang giữ.
+  for (const s of ctx.uuTien ?? []) {
+    const khac = [...dangLam].find((c) => c !== ctx && c.uuTien?.has(s));
+    try { if (khac) writeFileSync(path.join(UU_TIEN_DIR, `uu-tien-lt.${s}`), khac.id); else rmSync(path.join(UU_TIEN_DIR, `uu-tien-lt.${s}`), { force: true }); } catch { /* */ }
+  }
 }
 
 interface GpuViec { jobId: string; c: { s: string; dir: string } | null; phu?: { s: string; dir: string } | null; daThu: Set<string>; local: boolean }
 const localSanSang = () => !!MAY.ssh || (existsSync(MAY.pyDemucs) && existsSync(MAY.pyWhisper) && existsSync(MAY.pyF5));
 /** Chạy một bước GPU: Colab trước (đổi máy nếu máy đang dùng chết), hết máy ⇒ GPU nhà (nếu đã cài), không thì báo lỗi rõ ràng. */
+let gpuDangDung = 0;
+/** Cổng GPU của trạm (LT_GPU_SONG_SONG): việc kia đang tách/đọc ⇒ chờ (báo lên web), huỷ được khi chờ. */
+async function quaCongGpu<T>(ten: string, f: () => Promise<T>): Promise<T> {
+  if (gpuDangDung >= GPU_SONG_SONG) {
+    const ctx = layCtx();
+    const cu = ctx ? { buoc: ctx.buoc, phanTram: ctx.phanTram } : null;
+    if (ctx) await baoTienDo('lam', `Chờ máy GPU (việc khác đang dùng) — bước kế: ${ten}`, ctx.phanTram);
+    while (gpuDangDung >= GPU_SONG_SONG) { kiemHuy(); await ngu(2000); }
+    if (ctx && cu) Object.assign(ctx, cu);
+  }
+  gpuDangDung++;
+  try { return await f(); } finally { gpuDangDung--; }
+}
 async function voiGpu<T>(gj: GpuViec, ten: string, fColab: (c: { s: string; dir: string }) => Promise<T>, fLocal: () => Promise<T>): Promise<T> {
+  return quaCongGpu(ten, () => voiGpu1(gj, ten, fColab, fLocal));
+}
+async function voiGpu1<T>(gj: GpuViec, ten: string, fColab: (c: { s: string; dir: string }) => Promise<T>, fLocal: () => Promise<T>): Promise<T> {
   if (GPU === 'colab' && !gj.local) {
     for (;;) {
       if (!gj.c) {
@@ -553,14 +588,18 @@ interface NhanViec {
 type CauVi = Cau & { vi?: string };
 
 async function lamViec(n: NhanViec) {
+  const ctx: Ctx = { id: n.job.id, trangThai: 'tai', buoc: 'Trạm đã nhận việc', phanTram: 0, huy: false, con: new Set() };
+  dangLam.add(ctx);
+  try { await viecHien.run(ctx, () => lamViec1(n, ctx)); } finally { dangLam.delete(ctx); }
+}
+async function lamViec1(n: NhanViec, ctx: Ctx) {
   const { job } = n;
   const LAM = path.join(LAM_GOC, job.id);
   mkdirSync(LAM, { recursive: true });
   writeFileSync(path.join(LAM, 'nhan.json'), JSON.stringify(n)); // trạm khởi động lại ⇒ làm tiếp ngay (xem lamTiepViecDo)
   const R = MAY.ssh ? `${MAY.goc}/${job.id}` : LAM;
   const id8 = job.id.slice(0, 8);
-  ctx = { id: job.id, trangThai: 'tai', buoc: 'Trạm đã nhận việc', phanTram: 0, huy: false, con: new Set() };
-  const nhip = setInterval(() => { void nhipTim(); }, 60_000);
+  const nhip = setInterval(() => { void nhipTim(ctx); }, 60_000);
   const gj: GpuViec = { jobId: job.id, c: null, daThu: new Set(), local: false };
   log(`▶ việc ${job.id} ${job.url ?? job.tep?.ten ?? ''} · nhịp ${job.nhip} · nhạc ${job.nhacNen.loai} · xuất ${job.banRa ?? 'ca-hai'}`);
   try {
@@ -669,8 +708,7 @@ async function lamViec(n: NhanViec) {
     }
   } finally {
     clearInterval(nhip);
-    boUuTien();
-    ctx = null;
+    boUuTien(ctx);
   }
 }
 
@@ -678,6 +716,7 @@ const KIEU: Record<string, string> = { vi: 'video/mp4', 'vi-goc': 'video/mp4', '
 
 // ── 0. lấy video ──
 async function layVideo(n: NhanViec, LAM: string): Promise<string> {
+  const ctx = layCtx();
   const co = readdirSync(LAM).find((f) => /^vao\.(mp4|mkv|webm|mov|m4v|avi|flv|ts)$/i.test(f) || f === 'vao.bin');
   if (co && existsSync(path.join(LAM, 'vao.xong'))) return path.join(LAM, co);
   if (n.vao) {
@@ -882,6 +921,7 @@ async function buocDoc(LAM: string, R: string, remotePy: string, id8: string, ca
 // ── 5. canh mốc + trộn ──
 async function buocTron(LAM: string, job: NhanViec['job'], n: NhanViec, vao: string, nen: string, giongGoc: string, caus: CauVi[], doc: KetQuaDoc,
   tongDai: number, lang: string, ten: string) {
+  const ctx = layCtx();
   await baoTienDo('lam', 'Canh giọng theo hình', 82);
   const CANH = path.join(LAM, 'canh'); rmSync(CANH, { recursive: true, force: true }); mkdirSync(CANH);
   // Ghép các mẩu của mỗi câu (cắt lặng đầu/cuối, chèn lặng nhịp C) ⇒ PCM mono 24 kHz
@@ -1149,13 +1189,22 @@ function donThuMucCu() {
 
 /** Trạm vừa khởi động lại (restart / deploy mã mới) mà còn việc dở có nhịp tim < 18 phút ⇒ làm tiếp NGAY từ bước dở.
  *  Trước 14/12 phải chờ web xếp lại việc sau 20 phút mất nhịp tim. Web đã huỷ việc ⇒ nhịp tim đầu tiên nhận 410 ⇒ dọn. */
+const dangChay = new Set<Promise<void>>();
+/** Chạy một việc trong bể (không chờ). */
+function batDauViec(n: NhanViec, nhan = '') {
+  const p: Promise<void> = lamViec(n).catch((e) => log(`   việc ${n.job.id}${nhan} hỏng: ${String((e as Error)?.message ?? e).slice(0, 200)}`))
+    .finally(() => { dangChay.delete(p); });
+  dangChay.add(p);
+}
+
 async function lamTiepViecDo() {
   if (!existsSync(LAM_GOC)) return;
   for (const d of readdirSync(LAM_GOC)) {
     const fN = path.join(LAM_GOC, d, 'nhan.json'), fT = path.join(LAM_GOC, d, 'nhip');
     if (!existsSync(fN) || !existsSync(fT) || Date.now() - statSync(fT).mtimeMs > 18 * 60_000) continue;
+    while (dangChay.size >= SONG_SONG) await Promise.race(dangChay);
     log(`↻ làm tiếp việc dở ${d} (trạm vừa khởi động lại)`);
-    try { await lamViec(JSON.parse(readFileSync(fN, 'utf8')) as NhanViec); } catch (e) { log(`   làm tiếp ${d} hỏng: ${String((e as Error).message).slice(0, 200)}`); }
+    try { batDauViec(JSON.parse(readFileSync(fN, 'utf8')) as NhanViec, ' (làm tiếp)'); } catch (e) { log(`   làm tiếp ${d} hỏng: ${String((e as Error).message).slice(0, 200)}`); }
   }
 }
 
@@ -1163,17 +1212,25 @@ async function main() {
   if (!TOKEN) { console.error('Thiếu LT_TOKEN (= INTERNAL_API_TOKEN của web). Xem README.md.'); process.exit(2); }
   await napPhienAm();
   mkdirSync(LAM_GOC, { recursive: true });
-  log(`${PHIEN_BAN} · web ${API} · GPU ${GPU}${MAY.ssh ? ` (${MAY.ssh})` : ` (khoá ${MAY.vbg}/.khoa-gpu)`} · thư mục ${LAM_GOC}`);
+  log(`${PHIEN_BAN} · web ${API} · GPU ${GPU}${MAY.ssh ? ` (${MAY.ssh})` : ` (khoá ${MAY.vbg}/.khoa-gpu)`} · thư mục ${LAM_GOC} · song song ${SONG_SONG} việc (GPU ${GPU_SONG_SONG})`);
   const mot = process.argv.includes('--mot');
   await lamTiepViecDo();
   let lanDon = 0;
   for (;;) {
     try {
-      if (Date.now() - lanDon > 6 * 3600_000) { donThuMucCu(); lanDon = Date.now(); }
+      // Bể đầy ⇒ chờ một việc xong (hoặc tối đa một chu kỳ) rồi mới hỏi web việc mới.
+      if (dangChay.size >= SONG_SONG) { await Promise.race([...dangChay, ngu(CHU_KY_MS)]); continue; }
+      // Dọn thư mục cũ chỉ khi trạm rảnh (không đụng thư mục việc đang chạy).
+      if (!dangChay.size && Date.now() - lanDon > 6 * 3600_000) { donThuMucCu(); lanDon = Date.now(); }
       const r = await api('POST', '/nhan');
-      if (r.status === 204 || !r.data) { if (mot) { log('không có việc'); return; } await ngu(CHU_KY_MS); continue; }
-      await lamViec(r.data as NhanViec);
-      if (mot) return;
+      if (r.status === 204 || !r.data) {
+        if (mot) { if (!dangChay.size) log('không có việc'); await Promise.all(dangChay); return; }
+        await ngu(CHU_KY_MS); continue;
+      }
+      batDauViec(r.data as NhanViec);
+      if (mot) { await Promise.all(dangChay); return; }
+      // Việc vừa nhận cần vài giây để vào bước tải ⇒ không giành tiếp ngay lập tức.
+      await ngu(Math.min(CHU_KY_MS, 5000));
     } catch (e) {
       log(`vòng nhận việc lỗi: ${String((e as Error)?.message ?? e).slice(0, 300)} — thử lại sau 30 s`);
       if (mot) process.exit(1);
@@ -1185,11 +1242,11 @@ async function main() {
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
   for (const sig of ['SIGTERM', 'SIGINT'] as const) process.on(sig, () => {
     log(`nhận ${sig} — dừng (việc đang làm sẽ được web xếp lại sau 20 phút, trạm làm tiếp từ bước dở)`);
-    for (const c of ctx?.con ?? []) { try { process.kill(-c.pid!, 'SIGTERM'); } catch { /* */ } }
+    for (const v of dangLam) for (const c of v.con) { try { process.kill(-c.pid!, 'SIGTERM'); } catch { /* */ } }
     process.exit(0);
   });
   await main();
 }
 
 /** Cho phép thử khâu trộn ngoài vòng chính (không gọi web/GPU). */
-export const _chiDeThu = { buocTron, keoAm };
+export const _chiDeThu = { buocTron, keoAm, quaCongGpu, viecHien, layCtx, baoTienDo, kiemHuy, Huy };

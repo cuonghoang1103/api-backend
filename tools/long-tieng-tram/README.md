@@ -64,6 +64,8 @@ Cập nhật mã: lặp lại bước 1 rồi `systemctl --user restart vbg-long
 | `LT_API` | `https://cuongthai.com/api/v1` | gốc API |
 | `LT_GPU` | `colab` | `colab` (14/12) ⇒ Demucs/Whisper/F5 chạy trên máy Colab của làn giọng (`LT_COLAB_MAY`, qua `colab` CLI ở `~/.local/bin`); hết máy ⇒ lùi GPU nhà (`LT_LUI_LOCAL=0` tắt). `local` ⇒ GPU nhà dưới `flock ~/video-bai-giang/.khoa-gpu` (chung khoá với dây chuyền video bài giảng — xếp hàng rất lâu). `vast7` ⇒ máy thuê cũ (đã trả). Giá trị lạ ⇒ `colab` |
 | `LT_COLAB_MAY` | `ct1 ct2` | các phiên Colab được mượn (thứ tự ưu tiên; cần ≥ 7 GB VRAM trống). KHÔNG BAO GIỜ đưa `tr1` (máy huấn luyện của agent khác) |
+| `LT_SONG_SONG` | `2` | (17/12) số việc trạm làm CÙNG LÚC — tải video / dịch / kéo hình + trộn / đẩy kết quả của việc sau chạy chồng lên bước đọc giọng của việc trước. `1` = tuần tự như cũ |
+| `LT_GPU_SONG_SONG` | `1` | số bước GPU (tách+nghe, đọc giọng) chạy cùng lúc giữa các việc; việc chờ hiện "Chờ máy GPU (việc khác đang dùng)" trên web. Giữ `1` trừ khi đã đo đủ VRAM Colab cho 2 việc |
 | `LT_MAU_CHIA_DOI` | `40` | lượt đọc ≥ ngần này mẩu ⇒ chia cho 2 máy Colab song song (L4 nhận phần gấp đôi T4) |
 | `LT_UU_TIEN_DIR` | `~/agent-nha/colab` | nơi ghi cờ `uu-tien-lt.<máy>` (làm mới mỗi nhịp tim) ⇒ `dieu-colab.sh` thôi giao việc giọng MỚI cho máy đó tới khi việc lồng tiếng xong |
 | `LT_H264` | dò tự động | bộ mã hoá hình (Fedora `ffmpeg-free` không có libx264 ⇒ trạm dò libx264 → h264_nvenc → libopenh264) |

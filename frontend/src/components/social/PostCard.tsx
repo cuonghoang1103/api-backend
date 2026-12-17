@@ -1369,6 +1369,13 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
           <YouTubeEmbed url={post.youtubeUrl} />
         )}
 
+        {/* Facebook embed (17/12/2026) — bài/Reels/video của TRANG Facebook công khai dán trong nội dung
+            ⇒ khung nhúng chính thức (plugins/post.php|video.php). Chỉ tải iframe khi người xem bấm
+            (iframe Facebook đặt cookie theo dõi — không ép mọi người đọc feed nạp nó). */}
+        {!post.youtubeUrl && timLinkFacebook(safeContent) && (
+          <FacebookEmbed url={timLinkFacebook(safeContent)!} />
+        )}
+
         {/* Action bar — placed BELOW the post content (after the
             image / YouTube embed) so it doesn't overlay the media.
             The previous overlay design blocked carousel swipe gestures
@@ -4260,6 +4267,65 @@ function YouTubeEmbed({ url }: { url: string }) {
           loading="lazy"
         />
       </div>
+    </div>
+  );
+}
+
+// ─── Facebook Embed ─────────────────────────────────────────────────────
+
+/** Link đầu tiên trỏ tới một bài/Reel/video Facebook cụ thể (không nhận link trang chủ/hồ sơ trơn). */
+export function timLinkFacebook(text: string): string | null {
+  if (!text) return null;
+  const re = /https?:\/\/(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.watch)\/[^\s<>"')]+/gi;
+  for (const m of text.match(re) || []) {
+    const u = m.replace(/[.,!?…]+$/, '');
+    if (/fb\.watch\/[A-Za-z0-9_-]+/i.test(u)) return u;
+    if (/\/(posts|videos|reel|reels|photos|permalink\.php|story\.php|share\/[prv])\b|\/photo\/?\?fbid=|[?&](story_fbid|fbid|v)=/i.test(u)) return u;
+  }
+  return null;
+}
+
+function FacebookEmbed({ url }: { url: string }) {
+  const [mo, datMo] = useState(false);
+  const laVideo = /\/(videos|reel|reels|share\/[rv])\b|fb\.watch|[?&]v=/i.test(url);
+  const goc = laVideo ? 'https://www.facebook.com/plugins/video.php' : 'https://www.facebook.com/plugins/post.php';
+  const src = `${goc}?href=${encodeURIComponent(url)}&show_text=true&width=500`;
+  return (
+    <div
+      className="mt-3 overflow-hidden rounded-2xl"
+      style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-light)' }}
+    >
+      {mo ? (
+        <div className="flex justify-center bg-white">
+          <iframe
+            src={src}
+            title="Bài viết Facebook"
+            width={500}
+            height={laVideo ? 720 : 640}
+            style={{ border: 'none', overflow: 'hidden', maxWidth: '100%' }}
+            scrolling="no"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => datMo(true)}
+          className="flex w-full items-center gap-3 p-3 text-left transition-opacity hover:opacity-90"
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white" style={{ background: '#1877F2' }}>f</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+              {laVideo ? 'Xem video / Reels trên Facebook' : 'Xem bài viết trên Facebook'}
+            </span>
+            <span className="block truncate text-xs" style={{ color: 'var(--text-secondary)' }}>
+              Bấm để tải khung Facebook · {url.replace(/^https?:\/\/(www\.)?/, '')}
+            </span>
+          </span>
+        </button>
+      )}
     </div>
   );
 }

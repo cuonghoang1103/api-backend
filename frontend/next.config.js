@@ -337,6 +337,8 @@ const nextConfig = {
               // 11/10/2026: + www.canva.com, canva.com — nút "Xem trước" inline của CT Work Resources
               // (ResourcesView): nhúng thiết kế Canva ngay trong trang. YouTube/Figma/Drive/Docs/Vimeo/Loom/
               // CodeSandbox mà nút này dùng đều đã có sẵn ở trên, chỉ Canva là thiếu.
+              // 17/12/2026: + www.facebook.com — nhúng bài/Reels của trang Facebook trong feed (PostCard
+              // FacebookEmbed, chỉ dạng iframe plugins/post.php|video.php, KHÔNG nạp SDK JS; khung chỉ tải khi người xem bấm).
               // Đây là DANH SÁCH ĐÓNG, cố ý: `frame-src` mở rộng nghĩa là mọi
               // trang trong danh sách được nhúng vào bất cứ đâu trên web này,
               // nên mỗi mục là một quyết định chứ không phải một tiện nghi.
@@ -344,7 +346,7 @@ const nextConfig = {
               // thẻ xem trước (bookmark) — xem NoteEmbed.tsx. Nếu để nó vẫn vẽ
               // iframe thì CSP chặn ÂM THẦM: khung trắng, không báo lỗi, và
               // người dùng tưởng tính năng hỏng.
-              "frame-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com https://media.cuongthai.com https://e8105049f41b90209104afb5911d84b2.r2.cloudflarestorage.com https://cuongthai-media-storage.e8105049f41b90209104afb5911d84b2.r2.cloudflarestorage.com https://*.r2.dev https://player.vimeo.com https://www.figma.com https://embed.figma.com https://docs.google.com https://www.google.com https://codesandbox.io https://codepen.io https://www.loom.com https://open.spotify.com https://miro.com https://drive.google.com https://onedrive.live.com https://*.sharepoint.com https://www.canva.com https://canva.com",
+              "frame-src 'self' blob: https://www.youtube.com https://www.youtube-nocookie.com https://challenges.cloudflare.com https://media.cuongthai.com https://e8105049f41b90209104afb5911d84b2.r2.cloudflarestorage.com https://cuongthai-media-storage.e8105049f41b90209104afb5911d84b2.r2.cloudflarestorage.com https://*.r2.dev https://player.vimeo.com https://www.figma.com https://embed.figma.com https://docs.google.com https://www.google.com https://codesandbox.io https://codepen.io https://www.loom.com https://open.spotify.com https://miro.com https://drive.google.com https://onedrive.live.com https://*.sharepoint.com https://www.canva.com https://canva.com https://www.facebook.com",
               // `media-src` controls <audio>/<video> elements and
               // the Web Audio API. R2 music tracks are streamed
               // directly from the CDN (no backend hop), so the

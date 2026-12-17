@@ -3143,3 +3143,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** nhánh thiếu lượt đầu chép các cặp wav+json đã đọc vào `giong/cache/` rồi `touch xong/<id>.json` (luồng nhà đọc nốt câu thiếu, không xuất lại). Bản cũ `xuat-nhan.sh.bak-1712`; unit `colab-xuat-nhan` chạy lại với `COLAB_MAX=12`.
 - **Ảnh hưởng:** tập có ≥1 câu Colab đọc hỏng không bao giờ xong qua Colab, chiếm khe ct1/ct2 (chậm cả lồng tiếng chung máy) cho tới khi luồng nhà tình cờ giành được khoá.
 - **Bài học:** nhánh "bỏ, để nơi khác làm" phải để lại DẤU mà vòng chọn việc kiểm — gỡ khoá mà không đánh dấu = mời chính mình chộp lại.
+
+### 2026-12-17 — App CT Lồng Tiếng: video dọc hiện thành "ngang, che hết nội dung" trong trình phát
+- **Triệu chứng:** lồng tiếng một video dọc (480×854) xong, bấm Xem ⇒ trình phát chỉ hiện một dải ngang ở giữa khung hình phóng to tràn bề ngang, mất phần trên/dưới; tệp xuất ra vẫn đúng dọc (ffprobe 480×854, SAR 1:1).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/renderer/styles.css:432` — `.khung-xem` là lưới `place-items:center`, video là phần tử lưới với `height:100%`; ô lưới tự co theo nội dung nên % chiều cao không phân giải ⇒ video cao theo bề ngang (2380 px ngang ⇒ ~4200 px cao), `overflow:hidden` cắt mất. Video ngang không lộ vì cao theo bề ngang vẫn vừa khung.
+- **Cách sửa:** neo `.khung-xem > video { position:absolute; inset:0 }` (khung đã `position:relative`, các lớp phủ phụ đề/thông báo đều absolute và đứng sau trong DOM nên vẫn nằm trên). Bản 0.4.5.
+- **Ảnh hưởng:** mọi video dọc (Shorts/TikTok) xem trong app đều bị cắt từ trước tới nay.
+- **Bài học:** `height:100%` trong phần tử lưới/flex không có ô kích thước xác định = `auto`; thử trình phát với CẢ video dọc lẫn ngang, đừng chỉ một loại.

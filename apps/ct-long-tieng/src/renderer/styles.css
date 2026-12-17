@@ -429,7 +429,8 @@ input[type='range']:active::-webkit-slider-thumb { background: var(--nhan); }
 .tp .nut.trong { background: transparent; border-color: transparent; color: #c4c4ca; }
 .tp .nut.trong:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .khung-xem { position: relative; min-height: 0; display: grid; place-items: center; background: #000; overflow: hidden; }
-.khung-xem video { width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+/* 17/12: video phải neo absolute vào khung — để trong ô lưới, height:100% không phân giải (ô auto) ⇒ video dọc cao theo bề ngang, overflow cắt mất trên/dưới (thành "ngang che hết") */
+.khung-xem > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
 .khung-xem:fullscreen .dieu-khien-tp { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); opacity: 0; transition: opacity 0.2s; }
 .khung-xem:fullscreen:hover .dieu-khien-tp, .khung-xem:fullscreen .dieu-khien-tp:focus-within { opacity: 1; }
 .phu-de { position: absolute; left: 50%; transform: translateX(-50%); bottom: 6%; width: min(90%, 1100px); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; text-align: center; }

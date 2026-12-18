@@ -54,6 +54,9 @@ export default {
     'jvc-2-2-string-ben-trong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/02-data-types-string-and-immutability/02-02-string-ben-trong-e74faa2a.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-7-3-nang-cap-java': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/07-java-8-to-27-versions-modules-and-upgrad/07-03-nang-cap-java-bd41c7a6.mp4' }, defaultVideoTrack: 'VI'},
     'jvc-13-4-coding-dac-trung-java': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/13-java-core-interviews/13-04-coding-dac-trung-java-07bcc3f2.mp4' }, defaultVideoTrack: 'VI'},
-    'jvc-14-2-ctcache-lam-mau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/14-capstone-project-ctcache/14-02-ctcache-lam-mau-b11805d1.mp4' }, defaultVideoTrack: 'VI' },
+    'jvc-14-2-ctcache-lam-mau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/14-capstone-project-ctcache/14-02-ctcache-lam-mau-b11805d1.mp4' }, defaultVideoTrack: 'VI'},
+    'jvc-3-4-concurrenthashmap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/03-collections-from-the-inside/03-04-concurrenthashmap-da39a3ee.mp4' }, defaultVideoTrack: 'VI' },
+    'jvc-7-1-tung-phien-ban': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/07-java-8-to-27-versions-modules-and-upgrad/07-01-tung-phien-ban-e76224b1.mp4' }, defaultVideoTrack: 'VI' },
+    'jvc-8-4-lock-aqs': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/java-core-chuyen-sau/08-concurrency-1-threads-the-memory-model-a/08-04-lock-aqs-4631cbfb.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

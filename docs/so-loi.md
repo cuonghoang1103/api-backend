@@ -3185,3 +3185,24 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `cheDoThu.dungKeychain(laThu)` — chế độ thử: mã kết nối/bí mật đăng bài chỉ giữ trong RAM, không gọi `safeStorage`; `index.ts` thêm `--use-mock-keychain` cho Chromium. Test `cheDoThu.test.ts`. Commit "KEYCHAIN047", bản 0.4.7.
 - **Ảnh hưởng:** mọi lượt thử app đóng gói của agent từ khi có `cheDoThu` (15/12) — mỗi lượt có thể để lại một hộp Keychain trên màn hình user; app thật không đổi.
 - **Bài học:** "ẩn cửa sổ" không ẩn được hộp của HỆ THỐNG — chế độ thử phải tránh mọi API có thể bật hộp hệ thống (Keychain, quyền camera/mic, thông báo), không chỉ giấu cửa sổ của mình.
+
+### 18/12/2026 — Mất điện máy nhà ⇒ vòng đẩy R2 chết câm 17 giờ (R2NHA1812)
+- **Triệu chứng:** máy dựng xong ~50 video 17–18/12 nhưng 27 tập không lên R2/web; kiểm hằng giờ vẫn "không cảnh báo".
+- **Nguyên nhân:** `linux-nha:~/khoi-phuc/khoi-phuc.sh` chỉ bật lại unit làn + tmux `giam-sat`; tmux `r2-nha` (`~/agent-nha/r2/vong.sh`) và unit tạm `colab-xuat-nhan` (systemd-run) mất khi máy khởi động lại 17/12 20:14. `kiem-gio.sh` không kiểm `r2-nha`.
+- **Cách sửa:** bật lại tmux `r2-nha` 18/12 13:31 (27 tập sót đang đẩy); `khoi-phuc.sh` (+ bản .bak-1812) bật lại `r2-nha` + `colab-xuat-nhan` lúc khởi động; `kiem-gio.sh` báo ⚠ khi `r2-nha` chết.
+- **Ảnh hưởng:** video Kubernetes/Azure DevOps/Performance/Java Core… trễ lên web ~17 giờ; không mất dữ liệu.
+- **Bài học:** tiến trình dài chạy bằng tmux/systemd-run (không phải unit enabled) phải có trong kịch bản khởi động lại VÀ trong phép kiểm hằng giờ — "máy đang dựng" không có nghĩa là "video đang lên web".
+
+### 18/12/2026 — 6 bài Kubernetes LOI render vì slide chỉ có ở Mac (K8SSLIDE1812)
+- **Triệu chứng:** k8s-4-3, 4-4, 5-1…5-4 LOI 2 lần (17/12 và 18/12), log `Error loading image … /public/bai/k8s-5-1/slides/001.webp 404`.
+- **Nguyên nhân:** slide của 6 bài nằm ở Mac `~/Documents/video-bai-giang/public/bai/<id>/slides` nhưng chưa từng chép sang `linux-nha:~/vbg-dp/public/bai/<id>/`; bước bù slide ở `dieu-phoi-linux/render.sh:96-100` chỉ lấy từ `/mnt/kioxia/mac-public-bai/<id>` (không có bản của 6 bài này).
+- **Cách sửa:** rsync `slides/` từ Mac sang máy nhà, gỡ dòng LOI trong `hang-render-swt-xong.txt` + rmdir `render-khoa/<id>` ⇒ render lại.
+- **Ảnh hưởng:** 6 bài Kubernetes chưa có video trên web thêm ~1 ngày.
+- **Bài học:** LOI lặp lại cùng một lỗi thì đọc dòng lỗi gốc (404 tài nguyên), đừng gỡ LOI cho chạy lại mù — lần thử lại đầu tiên mất thêm ~2 giờ máy.
+
+### 18/12/2026 — Danh sách "1663 video web giọng cũ" thổi phồng 16 lần: lẫn URL cũ trong lesson-transcripts + ngày R2 là UTC (GIONGCU1812)
+- **Triệu chứng:** `r2-don-1812/web-giong-cu.txt` liệt 1663 khoá R2 "đang tham chiếu, lên R2 < 16/11" ⇒ tưởng phải lồng lại cả nghìn tập; xác minh thật chỉ 103 video đang phát còn giọng cũ (43 trong danh sách + 60 ngoài danh sách: Dekiru `videos.ts` 59, pjw-3-4).
+- **Nguyên nhân:** (1) danh sách lấy MỌI chuỗi `videos/bai-giang/…mp4` trong repo, 1620 khoá chỉ nằm trong `content/lesson-transcripts/*.json` / `lesson-commands` (URL cũ — `scripts/phu-de-video-rieng-seed.mjs` chỉ áp khi URL khớp `video_url_vi`, không phát); URL phát thật ở `content/course-videos/*.mjs` + `dekiru/videos.ts` + `components/work/help/videos.ts`. (2) `r2-ds.tsv` ghi NGÀY theo UTC ⇒ video lên R2 17/11 00:00–07:00 (+07, giọng cuong8) bị tính "16/11". (3) Dekiru không có trong course-videos nên lọt khỏi danh sách.
+- **Cách sửa:** `r2-don-1812/long-lai/xac-minh.py` (chạy trên máy nhà): giờ R2 chính xác `rclone lsf --use-server-modtime`, bằng chứng giọng = lượt đọc cuối trong `giong/lam-giong-<id>.log` TRƯỚC giờ lên R2 (dòng `model : …cuongX_giong.pt`), xét từng phần của bản `-tron`; kết quả `giong-cu-xac-minh.tsv` + `TIEN-DO-LONG-LAI.md`.
+- **Ảnh hưởng:** không có video nào bị đổi; tránh xếp ~1.600 tập đọc giọng vô ích. Phụ: 1620 URL cũ trong lesson-transcripts nghĩa là phụ đề/mục lục của các bài đó đang lệch URL ⇒ không được seed.
+- **Bài học:** "video đang phát" phải lấy từ đúng tệp bản đồ phát (course-videos/videos.ts), không grep cả repo; giọng của một video phải đo bằng log đọc giọng so với GIỜ lên R2 (cùng múi giờ), không bằng ngày lên R2.

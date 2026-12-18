@@ -33,6 +33,9 @@ export default {
     'mma301-d0-7-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/00-gioi-thieu-mon-hoc/00-07-bat-dau-tai-day-0a7c4a7a.mp4' }, defaultVideoTrack: 'VI'},
     'mma301-d1-3-react-native-chay-the-nao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-03-react-native-chay-the-nao-ae4c8fdf.mp4' }, defaultVideoTrack: 'VI'},
     'mma301-d1-5-virtual-dom-render': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-05-virtual-dom-render-83bf2453.mp4' }, defaultVideoTrack: 'VI'},
-    'mma301-d3-3-usestate-usereducer': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-03-usestate-usereducer-634b7668.mp4' }, defaultVideoTrack: 'VI' },
+    'mma301-d3-3-usestate-usereducer': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-03-usestate-usereducer-634b7668.mp4' }, defaultVideoTrack: 'VI'},
+    'mma301-d2-4-textinput-form': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/02-dieu-huong-nhap-lieu/02-04-textinput-ban-phim-form-0f1b5143.mp4' }, defaultVideoTrack: 'VI'},
+    'mma301-d3-6-flatlist-sectionlist': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/03-state-danh-sach/03-06-flatlist-sectionlist-6f1dfc33.mp4' }, defaultVideoTrack: 'VI'},
+    'mma301-d1-4-moi-truong-expo': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/multiplatform-mobile-app-development/01-nen-tang-rn-styling/01-04-moi-truong-expo-11e21039.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

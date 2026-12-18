@@ -101,6 +101,7 @@ export default {
     'mas291-d9-6-hai-ty-le-di-sau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/22-suy-luan-hai-mau/22-06-hai-ty-le-di-sau-509c100d.mp4' }, defaultVideoTrack: 'VI'},
     'mas291-d6-4-clt-di-sau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/19-phan-phoi-mau-clt/19-04-clt-di-sau-250c1d88.mp4' }, defaultVideoTrack: 'VI'},
     'mas291-d7-5-ci-ty-le': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/20-khoang-tin-cay/20-05-ci-ty-le-8986f1d5.mp4' }, defaultVideoTrack: 'VI'},
-    'mas291-d11-2-computer-project-a-z': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/24-computer-project/24-02-computer-project-a-z-299d3fba.mp4' }, defaultVideoTrack: 'VI' },
+    'mas291-d11-2-computer-project-a-z': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/24-computer-project/24-02-computer-project-a-z-299d3fba.mp4' }, defaultVideoTrack: 'VI'},
+    'mas291-d2-3-khong-gian-mau-bien-co': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/statistics-and-probability/15-xac-suat/15-03-khong-gian-mau-bien-co-0983139b.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

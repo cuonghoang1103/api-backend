@@ -112,7 +112,7 @@ export default {
     "prf192-8-workshop3": { yt: "Lk-b45vrT8U", credit: "Bro Code — C array of structs 🏫" },
 
     // Chapter 9 — chuỗi
-    "prf192-9-0a-slides-chuoi-nhap-xuat": { yt: "90gFFdzuZMw", credit: "Engineer Man — Working with character arrays and \"strings\" in C" },
+    "prf192-9-0a-slides-chuoi-nhap-xuat": { yt: "90gFFdzuZMw", credit: "Engineer Man — Working with character arrays and \"strings\" in C", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-01-slide-chuoi-nhap-xuat-221d26fc.mp4' }, defaultVideoTrack: 'VI'},
     "prf192-9-0b-slides-string-h-mang-chuoi": { yt: "e7SACGE9hKw", credit: "Bro Code — Arrays of strings in C explained! 🧵", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-02-slide-string-h-mang-chuoi-5d4f825c.mp4' }, defaultVideoTrack: 'VI'},
     "prf192-9-workshop4": { yt: "heJ56FVFrZ4", credit: "Portfolio Courses — Counting the Vowels in a String | C Programming Example", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-05-workshop4-52cfbfd9.mp4' }, defaultVideoTrack: 'VI'},
 

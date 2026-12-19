@@ -3213,3 +3213,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `r2-don-1812/long-lai/xac-minh.py` (chạy trên máy nhà): giờ R2 chính xác `rclone lsf --use-server-modtime`, bằng chứng giọng = lượt đọc cuối trong `giong/lam-giong-<id>.log` TRƯỚC giờ lên R2 (dòng `model : …cuongX_giong.pt`), xét từng phần của bản `-tron`; kết quả `giong-cu-xac-minh.tsv` + `TIEN-DO-LONG-LAI.md`.
 - **Ảnh hưởng:** không có video nào bị đổi; tránh xếp ~1.600 tập đọc giọng vô ích. Phụ: 1620 URL cũ trong lesson-transcripts nghĩa là phụ đề/mục lục của các bài đó đang lệch URL ⇒ không được seed.
 - **Bài học:** "video đang phát" phải lấy từ đúng tệp bản đồ phát (course-videos/videos.ts), không grep cả repo; giọng của một video phải đo bằng log đọc giọng so với GIỜ lên R2 (cùng múi giờ), không bằng ngày lên R2.
+
+### 19/12/2026 — fer-q15-1 kẹt LOI giọng từ 06/12 vì Chatterbox chết OOM trả mã 1 (FERQ15OOM1912)
+- **Triệu chứng:** video chữa quiz FER202 A3 phần 1 vẫn phát giọng cũ sau cả đợt lồng lại; hàng giọng ghi LOI từ 06/12 và không ai chạy lại.
+- **Nguyên nhân:** `video-bai-giang/giong/lam-giong.mts:479-483` chỉ thử lại khi tiến trình Python thoát mã 3 hoặc 255; Chatterbox hết VRAM ở câu tiếng Anh thoát mã 1 ⇒ LOI vĩnh viễn. Kèm: `xuat/ghep-phan.mts` đòi các phần cùng `slugWeb`, nên 7 bản tron FE/PE18 (phần có slugWeb riêng) phải ghép trên bản sao tạm (`~/agent-nha/fer-1912/ghep-fer.sh`).
+- **Cách sửa:** xếp lại hàng giọng (lần này qua, 59 câu cuong8), render, đẩy R2; ghép lại 7 bản tron; gắn đích danh 28 URL bằng `gan-fer.mjs` (vi: 164 → 164). Mã retry CHƯA sửa.
+- **Ảnh hưởng:** 28 video chữa đề FER202 phát giọng cũ tới đợt deploy 19/12.
+- **Bài học:** lỗi tài nguyên tạm thời (OOM) cũng phải được thử lại; một danh sách LOI không ai đọc lại là nơi việc chết câm.

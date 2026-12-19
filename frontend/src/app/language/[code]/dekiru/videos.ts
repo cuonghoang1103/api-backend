@@ -27,12 +27,12 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "s113-b1-03-truong-nghe": {
     "dau-bai": [
-      { id: "jp-s113-b1-03", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-03-truong-hoc-nghe-nghiep-no-d21d4d9e.mp4", tieuDe: "Trường học, nghề nghiệp và trợ từ no: sinh viên của trường nào", thoiLuongGiay: 518 },
+      { id: "jp-s113-b1-03", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-03-truong-hoc-nghe-nghiep-no-0c359b83.mp4", tieuDe: "Trường học, nghề nghiệp và trợ từ no: sinh viên của trường nào", thoiLuongGiay: 530 },
     ],
   },
   "s113-b1-04-tuoi-ngay-sinh": {
     "dau-bai": [
-      { id: "jp-s113-b1-04", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-04-tuoi-thang-ngay-sinh-nhat-caf3d97b.mp4", tieuDe: "Tuổi, tháng, ngày và hỏi sinh nhật", thoiLuongGiay: 620 },
+      { id: "jp-s113-b1-04", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-04-tuoi-thang-ngay-sinh-nhat-c078bbee.mp4", tieuDe: "Tuổi, tháng, ngày và hỏi sinh nhật", thoiLuongGiay: 631 },
     ],
   },
   "s113-b1-05-so-thich": {
@@ -42,7 +42,7 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "s113-b1-06-tong-hop-noi-han": {
     "dau-bai": [
-      { id: "jp-s113-b1-06", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-06-tu-gioi-thieu-day-du-khuon-thi-noi-3054d574.mp4", tieuDe: "Tự giới thiệu đầy đủ bảy câu và khuôn đề thi nói Bài 1", thoiLuongGiay: 596 },
+      { id: "jp-s113-b1-06", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/03-bai-1/03-06-tu-gioi-thieu-day-du-khuon-thi-noi-37aebda7.mp4", tieuDe: "Tự giới thiệu đầy đủ bảy câu và khuôn đề thi nói Bài 1", thoiLuongGiay: 602 },
     ],
   },
   "s113-b2-01-noi-chon-toa-nha": {
@@ -62,7 +62,7 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "s113-b2-04-sieu-thi-mua-do": {
     "dau-bai": [
-      { id: "jp-s113-b2-04", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-04-sieu-thi-wo-kudasai-dem-tsu-fbc85980.mp4", tieuDe: "Mua đồ ở siêu thị: cho tôi ~ và cách đếm tsu", thoiLuongGiay: 464 },
+      { id: "jp-s113-b2-04", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/04-bai-2/04-04-sieu-thi-wo-kudasai-dem-tsu-a729eda6.mp4", tieuDe: "Mua đồ ở siêu thị: cho tôi ~ và cách đếm tsu", thoiLuongGiay: 491 },
     ],
   },
   "s113-b2-05-nha-hang-goi-mon": {
@@ -107,20 +107,20 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "s113-b3-07-on-bai-3-thi-noi-lesson-3": {
     "dau-bai": [
-      { id: "jp-s113-b3-07", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-58ec7b29.mp4", tieuDe: "Ôn Bài 3 và luyện thi nói JPD113: khuôn đề, cách chấm, 10 dạng câu hỏi", thoiLuongGiay: 534 },
+      { id: "jp-s113-b3-07", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/05-bai-3/05-07-on-bai-3-luyen-thi-noi-jpd113-68af7282.mp4", tieuDe: "Ôn Bài 3 và luyện thi nói JPD113: khuôn đề, cách chấm, 10 dạng câu hỏi", thoiLuongGiay: 531 },
     ],
   },
   "b4-hoi-thoai": {
     "dau-bai": [
-      { id: "jp-b4-0", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-01-hoi-thoai-que-ban-o-dau-8492d09e.mp4", tieuDe: "Hội thoại Bài 4: quê bạn ở đâu, là nơi thế nào", thoiLuongGiay: 707 },
+      { id: "jp-b4-0", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-01-hoi-thoai-que-ban-o-dau-553f59c1.mp4", tieuDe: "Hội thoại Bài 4: quê bạn ở đâu, là nơi thế nào", thoiLuongGiay: 734 },
     ],
   },
   "b4-tu-vung": {
     "dau-bai": [
-      { id: "jp-b4-tv1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-02-tu-vung-huong-tau-xe-canh-vat-f40d7ac6.mp4", tieuDe: "Từ vựng Bài 4 (1): phương hướng, tàu xe, cảnh vật", thoiLuongGiay: 568 },
+      { id: "jp-b4-tv1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-02-tu-vung-huong-tau-xe-canh-vat-a64c4161.mp4", tieuDe: "Từ vựng Bài 4 (1): phương hướng, tàu xe, cảnh vật", thoiLuongGiay: 593 },
     ],
     "#5. Tính từ đuôi い": [
-      { id: "jp-b4-tv2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-03-tu-vung-tinh-tu-thoi-tiet-mui-vi-cd6664b4.mp4", tieuDe: "Từ vựng Bài 4 (2): tính từ, thời tiết, mùi vị", thoiLuongGiay: 635 },
+      { id: "jp-b4-tv2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-03-tu-vung-tinh-tu-thoi-tiet-mui-vi-1e132f38.mp4", tieuDe: "Từ vựng Bài 4 (2): tính từ, thời tiết, mùi vị", thoiLuongGiay: 663 },
     ],
   },
   "b4-ngu-phap": {
@@ -131,7 +131,7 @@ export const VIDEO_NEO: VideoNeoMap = {
       { id: "jp-b4-p1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-0cf9e971.mp4", tieuDe: "Điểm 24–27: tả nơi chốn, tính từ trước danh từ, mùa, rất – hơi – không lắm", thoiLuongGiay: 668 },
     ],
     "#ポイント 28": [
-      { id: "jp-b4-p2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-06-diem-28-31-co-gi-o-dau-bao-lau-7cac9d25.mp4", tieuDe: "Điểm 28–31: ở đâu có gì, nằm ở đâu, đi bao lâu, bằng gì", thoiLuongGiay: 679 },
+      { id: "jp-b4-p2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-06-diem-28-31-co-gi-o-dau-bao-lau-0aa2a34a.mp4", tieuDe: "Điểm 28–31: ở đâu có gì, nằm ở đâu, đi bao lâu, bằng gì", thoiLuongGiay: 704 },
     ],
     "#ポイント 32": [
       { id: "jp-b4-p3", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-07-diem-32-36-the-nao-va-nhung-nhi-9784eabe.mp4", tieuDe: "Điểm 32–36: như thế nào, thấy sao, và, nhưng, nhỉ", thoiLuongGiay: 583 },
@@ -139,25 +139,25 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "b4-han-lop": {
     "dau-bai": [
-      { id: "jp-b4-kj", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-08-chu-han-lop-bai-4-c24d5f47.mp4", tieuDe: "Chữ Hán của lớp Bài 4: Đông, Kinh, Quốc, Khu, Thị, Danh, Tiền, Nam, Nữ", thoiLuongGiay: 552 },
+      { id: "jp-b4-kj", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-08-chu-han-lop-bai-4-670d6898.mp4", tieuDe: "Chữ Hán của lớp Bài 4: Đông, Kinh, Quốc, Khu, Thị, Danh, Tiền, Nam, Nữ", thoiLuongGiay: 600 },
     ],
   },
   "b4-noi": {
     "dau-bai": [
-      { id: "jp-b4-noi", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-09-noi-gioi-thieu-que-toi-cau-thi-dcb60b03.mp4", tieuDe: "Luyện nói: giới thiệu quê tôi và câu hỏi thi Bài 4", thoiLuongGiay: 488 },
+      { id: "jp-b4-noi", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-09-noi-gioi-thieu-que-toi-cau-thi-7ddc9687.mp4", tieuDe: "Luyện nói: giới thiệu quê tôi và câu hỏi thi Bài 4", thoiLuongGiay: 499 },
     ],
   },
   "b5-hoi-thoai": {
     "dau-bai": [
-      { id: "jp-b5-0", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-01-hoi-thoai-cuoi-tuan-da-lam-gi-580d9160.mp4", tieuDe: "Hội thoại Bài 5: cuối tuần đã làm gì, thấy thế nào, kỳ nghỉ tới", thoiLuongGiay: 741 },
+      { id: "jp-b5-0", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-01-hoi-thoai-cuoi-tuan-da-lam-gi-9365e05f.mp4", tieuDe: "Hội thoại Bài 5: cuối tuần đã làm gì, thấy thế nào, kỳ nghỉ tới", thoiLuongGiay: 778 },
     ],
   },
   "b5-tu-vung": {
     "dau-bai": [
-      { id: "jp-b5-tv1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-02-tu-vung-thoi-gian-noi-chon-viec-lam-9b9b05a2.mp4", tieuDe: "Từ vựng Bài 5 (1): thời gian, nơi chốn, người đi cùng, việc làm", thoiLuongGiay: 702 },
+      { id: "jp-b5-tv1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-02-tu-vung-thoi-gian-noi-chon-viec-lam-ba3570ba.mp4", tieuDe: "Từ vựng Bài 5 (1): thời gian, nơi chốn, người đi cùng, việc làm", thoiLuongGiay: 746 },
     ],
     "#4. Đồ vật": [
-      { id: "jp-b5-tv2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-03-tu-vung-do-vat-cam-tuong-thich-muon-3fc0b338.mp4", tieuDe: "Từ vựng Bài 5 (2): đồ vật, tính từ cảm tưởng, thích – muốn – tại sao", thoiLuongGiay: 544 },
+      { id: "jp-b5-tv2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-03-tu-vung-do-vat-cam-tuong-thich-muon-d8e2a91c.mp4", tieuDe: "Từ vựng Bài 5 (2): đồ vật, tính từ cảm tưởng, thích – muốn – tại sao", thoiLuongGiay: 583 },
     ],
   },
   "b5-ngu-phap": {
@@ -171,7 +171,7 @@ export const VIDEO_NEO: VideoNeoMap = {
       { id: "jp-b5-p2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-06-diem-39-43-thich-muon-di-de-lam-65654606.mp4", tieuDe: "Điểm 39–43: thích, muốn có, muốn làm, đi để làm gì", thoiLuongGiay: 737 },
     ],
     "#ポイント 44": [
-      { id: "jp-b5-p3", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-07-diem-44-47-tai-sao-sau-do-voi-ai-c2873e27.mp4", tieuDe: "Điểm 44–47: tại sao, sau đó, với ai, vì… nên + tổng hợp trợ từ", thoiLuongGiay: 674 },
+      { id: "jp-b5-p3", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-07-diem-44-47-tai-sao-sau-do-voi-ai-4f4434ee.mp4", tieuDe: "Điểm 44–47: tại sao, sau đó, với ai, vì… nên + tổng hợp trợ từ", thoiLuongGiay: 699 },
     ],
   },
   "b5-han-lop": {
@@ -181,20 +181,20 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "b5-noi": {
     "dau-bai": [
-      { id: "jp-b5-noi", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-09-noi-cuoi-tuan-cua-toi-cau-thi-f56a851c.mp4", tieuDe: "Luyện nói: cuối tuần của tôi và câu hỏi thi Bài 5", thoiLuongGiay: 649 },
+      { id: "jp-b5-noi", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-09-noi-cuoi-tuan-cua-toi-cau-thi-e9295d0f.mp4", tieuDe: "Luyện nói: cuối tuần của tôi và câu hỏi thi Bài 5", thoiLuongGiay: 664 },
     ],
   },
   "b6-hoi-thoai": {
     "dau-bai": [
-      { id: "jp-b6-0", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-01-hoi-thoai-ru-di-choi-chon-cho-hen-gap-ab077f83.mp4", tieuDe: "Hội thoại Bài 6: rủ đi chơi, chọn chỗ, hẹn gặp", thoiLuongGiay: 747 },
+      { id: "jp-b6-0", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-01-hoi-thoai-ru-di-choi-chon-cho-hen-gap-4f8010f8.mp4", tieuDe: "Hội thoại Bài 6: rủ đi chơi, chọn chỗ, hẹn gặp", thoiLuongGiay: 780 },
     ],
   },
   "b6-tu-vung": {
     "dau-bai": [
-      { id: "jp-b6-tv1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-02-tu-vung-thoi-gian-giai-tri-do-an-dd6d242b.mp4", tieuDe: "Từ vựng Bài 6 (1): kế hoạch, giải trí, đồ vật, ăn uống", thoiLuongGiay: 683 },
+      { id: "jp-b6-tv1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-02-tu-vung-thoi-gian-giai-tri-do-an-92c9fc7d.mp4", tieuDe: "Từ vựng Bài 6 (1): kế hoạch, giải trí, đồ vật, ăn uống", thoiLuongGiay: 719 },
     ],
     "#E. Tính từ & từ so sánh": [
-      { id: "jp-b6-tv2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-03-tu-vung-so-sanh-pho-tu-cau-giao-tiep-f77c105d.mp4", tieuDe: "Từ vựng Bài 6 (2): so sánh, phó từ, câu giao tiếp, 8 câu mẫu", thoiLuongGiay: 639 },
+      { id: "jp-b6-tv2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-03-tu-vung-so-sanh-pho-tu-cau-giao-tiep-fdf83742.mp4", tieuDe: "Từ vựng Bài 6 (2): so sánh, phó từ, câu giao tiếp, 8 câu mẫu", thoiLuongGiay: 676 },
     ],
   },
   "b6-ngu-phap": {
@@ -213,25 +213,25 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "b6-han-lop": {
     "dau-bai": [
-      { id: "jp-b6-kj", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-08-chu-han-lop-bai-6-b3240daf.mp4", tieuDe: "Chữ Hán của lớp Bài 6: Lai, Quy, Hội, Xã, Văn, Độc, Thư, Kim, Thoại", thoiLuongGiay: 705 },
+      { id: "jp-b6-kj", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-08-chu-han-lop-bai-6-cabeee7a.mp4", tieuDe: "Chữ Hán của lớp Bài 6: Lai, Quy, Hội, Xã, Văn, Độc, Thư, Kim, Thoại", thoiLuongGiay: 768 },
     ],
   },
   "b6-noi": {
     "dau-bai": [
-      { id: "jp-b6-noi", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-09-noi-ru-chon-hen-cau-thi-a328508a.mp4", tieuDe: "Luyện nói: rủ, chọn, hẹn và câu hỏi thi Bài 6", thoiLuongGiay: 657 },
+      { id: "jp-b6-noi", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-09-noi-ru-chon-hen-cau-thi-a5ac3dd5.mp4", tieuDe: "Luyện nói: rủ, chọn, hẹn và câu hỏi thi Bài 6", thoiLuongGiay: 666 },
     ],
   },
   "b7-hoi-thoai": {
     "dau-bai": [
-      { id: "jp-b7-0", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-01-hoi-thoai-hoi-duong-chuan-bi-tiec-eb8e8e4c.mp4", tieuDe: "Hội thoại Bài 7: hỏi đường, chuẩn bị tiệc, vui tiệc", thoiLuongGiay: 794 },
+      { id: "jp-b7-0", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-01-hoi-thoai-hoi-duong-chuan-bi-tiec-651be1a2.mp4", tieuDe: "Hội thoại Bài 7: hỏi đường, chuẩn bị tiệc, vui tiệc", thoiLuongGiay: 839 },
     ],
   },
   "b7-tu-vung": {
     "dau-bai": [
-      { id: "jp-b7-tv1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-02-tu-vung-vi-tri-duong-pho-bep-3602d8a8.mp4", tieuDe: "Từ vựng Bài 7 (1): vị trí, đường phố, gọi điện, nhà bếp", thoiLuongGiay: 692 },
+      { id: "jp-b7-tv1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-02-tu-vung-vi-tri-duong-pho-bep-e20238c7.mp4", tieuDe: "Từ vựng Bài 7 (1): vị trí, đường phố, gọi điện, nhà bếp", thoiLuongGiay: 726 },
     ],
     "#E.": [
-      { id: "jp-b7-tv2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-03-tu-vung-dong-tu-chuan-bi-tiec-o-bua-tiec-3f7b8663.mp4", tieuDe: "Từ vựng Bài 7 (2): động từ chuẩn bị tiệc, ở bữa tiệc, 5 câu mẫu", thoiLuongGiay: 701 },
+      { id: "jp-b7-tv2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-03-tu-vung-dong-tu-chuan-bi-tiec-o-bua-tiec-4876b145.mp4", tieuDe: "Từ vựng Bài 7 (2): động từ chuẩn bị tiệc, ở bữa tiệc, 5 câu mẫu", thoiLuongGiay: 736 },
     ],
   },
   "b7-ngu-phap": {
@@ -248,7 +248,7 @@ export const VIDEO_NEO: VideoNeoMap = {
       { id: "jp-b7-p3", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-07-diem-64-65-dang-lam-de-toi-giup-c934cac8.mp4", tieuDe: "Điểm 64–65: đang làm gì, để tôi giúp nhé", thoiLuongGiay: 539 },
     ],
     "#ポイント 67": [
-      { id: "jp-b7-p4", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-08-diem-67-70-con-het-ai-cai-nao-c63937e9.mp4", tieuDe: "Điểm 67–70: còn hay hết, ai làm, cái nào", thoiLuongGiay: 597 },
+      { id: "jp-b7-p4", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-08-diem-67-70-con-het-ai-cai-nao-1bff6cab.mp4", tieuDe: "Điểm 67–70: còn hay hết, ai làm, cái nào", thoiLuongGiay: 632 },
     ],
   },
   "chia-dong-tu": {
@@ -258,133 +258,133 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "b7-han-lop": {
     "dau-bai": [
-      { id: "jp-b7-kj", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-09-chu-han-lop-bai-7-2eccd47f.mp4", tieuDe: "Chữ Hán của lớp Bài 7: Ngôn, Bối, Điền, Lực, Môn, Tự, Nhục, Liệu, Lý, Dã, Bán, Đại, Tiểu", thoiLuongGiay: 795 },
+      { id: "jp-b7-kj", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-09-chu-han-lop-bai-7-6b342c17.mp4", tieuDe: "Chữ Hán của lớp Bài 7: Ngôn, Bối, Điền, Lực, Môn, Tự, Nhục, Liệu, Lý, Dã, Bán, Đại, Tiểu", thoiLuongGiay: 861 },
     ],
   },
   "b7-noi": {
     "dau-bai": [
-      { id: "jp-b7-noi", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-10-noi-vi-tri-dang-lam-nho-va-cau-thi-90417811.mp4", tieuDe: "Luyện nói: vị trí, đang làm gì, nhờ vả và câu hỏi thi Bài 7", thoiLuongGiay: 644 },
+      { id: "jp-b7-noi", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-10-noi-vi-tri-dang-lam-nho-va-cau-thi-bfc829c0.mp4", tieuDe: "Luyện nói: vị trí, đang làm gì, nhờ vả và câu hỏi thi Bài 7", thoiLuongGiay: 652 },
     ],
   },
   "slot-01-l4-1-vi-tri-thoi-gian-di-duong": {
     "dau-bai": [
-      { id: "jp-s45-s01", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/01-slot-01-que-o-dau-di-mat-bao-lau-f3206666.mp4", tieuDe: "Slot 1: quê bạn ở đâu, đi mất bao lâu", thoiLuongGiay: 748 },
+      { id: "jp-s45-s01", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/01-slot-01-que-o-dau-di-mat-bao-lau-c16cc762.mp4", tieuDe: "Slot 1: quê bạn ở đâu, đi mất bao lâu", thoiLuongGiay: 775 },
     ],
   },
   "slot-02-l4-2-tinh-tu-kanji-4": {
     "dau-bai": [
-      { id: "jp-s45-s02", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/02-slot-02-tinh-tu-i-na-va-9-chu-han-04179880.mp4", tieuDe: "Slot 2: tính từ đuôi i, đuôi na và 9 chữ Hán Bài 4", thoiLuongGiay: 856 },
+      { id: "jp-s45-s02", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/02-slot-02-tinh-tu-i-na-va-9-chu-han-37ffb2c1.mp4", tieuDe: "Slot 2: tính từ đuôi i, đuôi na và 9 chữ Hán Bài 4", thoiLuongGiay: 900 },
     ],
   },
   "slot-03-l4-2-tiep-l4-3-aru-soshite-ga-thoi-tiet": {
     "dau-bai": [
-      { id: "jp-s45-s03", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/03-slot-03-co-gi-o-do-va-thoi-tiet-eb12001c.mp4", tieuDe: "Slot 3: ở đó có gì, và, nhưng, thời tiết", thoiLuongGiay: 762 },
+      { id: "jp-s45-s03", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/03-slot-03-co-gi-o-do-va-thoi-tiet-563ae067.mp4", tieuDe: "Slot 3: ở đó có gì, và, nhưng, thời tiết", thoiLuongGiay: 804 },
     ],
   },
   "slot-04-l4-3-tiep-on-tap-b4": {
     "dau-bai": [
-      { id: "jp-s45-s04", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/04-slot-04-tong-on-bai-4-thoi-tiet-do-an-0dc4112f.mp4", tieuDe: "Slot 4: tổng ôn Bài 4 — thời tiết, vị giác, món ăn", thoiLuongGiay: 583 },
+      { id: "jp-s45-s04", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/04-slot-04-tong-on-bai-4-thoi-tiet-do-an-b2145412.mp4", tieuDe: "Slot 4: tổng ôn Bài 4 — thời tiết, vị giác, món ăn", thoiLuongGiay: 607 },
     ],
   },
   "slot-09-kanji-5-on-tap-l5-chua-b5": {
     "dau-bai": [
-      { id: "jp-s45-s09", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/05-slot-09-on-chu-han-5-va-tong-on-bai-5-6f5bf0ed.mp4", tieuDe: "Slot 9: ôn chữ Hán Bài 5 và tổng ôn ngữ pháp Bài 5", thoiLuongGiay: 460 },
+      { id: "jp-s45-s09", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/05-slot-09-on-chu-han-5-va-tong-on-bai-5-83fe91ca.mp4", tieuDe: "Slot 9: ôn chữ Hán Bài 5 và tổng ôn ngữ pháp Bài 5", thoiLuongGiay: 465 },
     ],
   },
   "bt-b45-tu-vung-ngu-phap-dap-an": {
     "#A. BT từ vựng Bài 4": [
-      { id: "jp-s45-bt1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/06-chua-bt-tu-vung-ngu-phap-bai-4-d099b938.mp4", tieuDe: "Chữa bài tập của cô: từ vựng và ngữ pháp Bài 4", thoiLuongGiay: 664 },
+      { id: "jp-s45-bt1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/06-chua-bt-tu-vung-ngu-phap-bai-4-6ab2f65c.mp4", tieuDe: "Chữa bài tập của cô: từ vựng và ngữ pháp Bài 4", thoiLuongGiay: 694 },
     ],
     "#C. BT từ vựng Bài 5": [
-      { id: "jp-s45-bt2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/07-chua-bt-tu-vung-ngu-phap-bai-5-69344994.mp4", tieuDe: "Chữa bài tập của cô: từ vựng và ngữ pháp Bài 5", thoiLuongGiay: 664 },
+      { id: "jp-s45-bt2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/07-chua-bt-tu-vung-ngu-phap-bai-5-75a41378.mp4", tieuDe: "Chữa bài tập của cô: từ vựng và ngữ pháp Bài 5", thoiLuongGiay: 706 },
     ],
   },
   "on-giua-ky-b4-5-dap-an": {
     "#PHẦN TRẮC NGHIỆM — I. Chữ Hán": [
-      { id: "jp-s45-gk1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/08-on-giua-ky-trac-nghiem-chu-han-ngu-phap-b2965546.mp4", tieuDe: "Ôn giữa kỳ B4–5: phần trắc nghiệm chữ Hán và ngữ pháp", thoiLuongGiay: 714 },
+      { id: "jp-s45-gk1", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/08-on-giua-ky-trac-nghiem-chu-han-ngu-phap-c0071a3a.mp4", tieuDe: "Ôn giữa kỳ B4–5: phần trắc nghiệm chữ Hán và ngữ pháp", thoiLuongGiay: 755 },
     ],
     "#PHẦN VIẾT — I. Điền trợ từ": [
-      { id: "jp-s45-gk2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/09-on-giua-ky-phan-viet-va-kanji-mid-e8bd7776.mp4", tieuDe: "Ôn giữa kỳ B4–5: phần viết và đọc Kanji Mid", thoiLuongGiay: 577 },
+      { id: "jp-s45-gk2", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09a-slide-lop-b4-5/09-on-giua-ky-phan-viet-va-kanji-mid-05b46546.mp4", tieuDe: "Ôn giữa kỳ B4–5: phần viết và đọc Kanji Mid", thoiLuongGiay: 608 },
     ],
   },
   "slot-10-on-kanji5-l6-1": {
     "dau-bai": [
-      { id: "jp-s67-s10", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/01-slot-10-on-han-tu-5-roi-ban-di-choi-23779dd5.mp4", tieuDe: "Slot 10: chữ Hán Bài 5 và rủ bạn đi chơi", thoiLuongGiay: 646 },
+      { id: "jp-s67-s10", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/01-slot-10-on-han-tu-5-roi-ban-di-choi-f13edd38.mp4", tieuDe: "Slot 10: chữ Hán Bài 5 và rủ bạn đi chơi", thoiLuongGiay: 665 },
     ],
   },
   "slot-11-test1-l6-1-tiep": {
     "dau-bai": [
-      { id: "jp-s67-s11", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/02-slot-11-su-kien-de-ga-arimasu-va-dem-ve-ac16fc3c.mp4", tieuDe: "Slot 11: sự kiện, phân biệt ni và de, đếm vé", thoiLuongGiay: 456 },
+      { id: "jp-s67-s11", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/02-slot-11-su-kien-de-ga-arimasu-va-dem-ve-50502727.mp4", tieuDe: "Slot 11: sự kiện, phân biệt ni và de, đếm vé", thoiLuongGiay: 484 },
     ],
   },
   "slot-12-l6-2-docchi": {
     "dau-bai": [
-      { id: "jp-s67-s12", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/03-slot-12-so-sanh-nhat-hon-hoi-chon-a41102a2.mp4", tieuDe: "Slot 12: so sánh nhất, hơn, chọn một trong hai", thoiLuongGiay: 425 },
+      { id: "jp-s67-s12", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/03-slot-12-so-sanh-nhat-hon-hoi-chon-01d51acb.mp4", tieuDe: "Slot 12: so sánh nhất, hơn, chọn một trong hai", thoiLuongGiay: 455 },
     ],
   },
   "slot-13-l6-3-yakusoku": {
     "dau-bai": [
-      { id: "jp-s67-s13", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/04-slot-13-hen-ngay-gio-mou-mada-yo-ne-b327cc96.mp4", tieuDe: "Slot 13: hẹn ngày giờ với mou, mada, yo, ne", thoiLuongGiay: 469 },
+      { id: "jp-s67-s13", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/04-slot-13-hen-ngay-gio-mou-mada-yo-ne-81d48af7.mp4", tieuDe: "Slot 13: hẹn ngày giờ với mou, mada, yo, ne", thoiLuongGiay: 501 },
     ],
   },
   "slot-15-on-kanji6-l7-1": {
     "dau-bai": [
-      { id: "jp-s67-s15", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/05-slot-15-vi-tri-arimasu-imasu-va-hoi-duong-ea701aa2.mp4", tieuDe: "Slot 15: vị trí, arimasu và imasu, hỏi đường", thoiLuongGiay: 494 },
+      { id: "jp-s67-s15", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/05-slot-15-vi-tri-arimasu-imasu-va-hoi-duong-bd04f787.mp4", tieuDe: "Slot 15: vị trí, arimasu và imasu, hỏi đường", thoiLuongGiay: 525 },
     ],
   },
   "slot-16-l7-2-chuan-bi-tiec": {
     "dau-bai": [
-      { id: "jp-s67-s16", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/06-slot-16-nhom-dong-tu-the-te-kudasai-de-0deb5bb2.mp4", tieuDe: "Slot 16: nhóm động từ, thể te, te kudasai và trợ từ de", thoiLuongGiay: 498 },
+      { id: "jp-s67-s16", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/06-slot-16-nhom-dong-tu-the-te-kudasai-de-00f1bf84.mp4", tieuDe: "Slot 16: nhóm động từ, thể te, te kudasai và trợ từ de", thoiLuongGiay: 536 },
     ],
   },
   "slot-17-l7-2-tiep-kanji7": {
     "dau-bai": [
-      { id: "jp-s67-s17", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/07-slot-17-cach-lam-dono-dore-chu-han-bai-7-fb80210d.mp4", tieuDe: "Slot 17: cách làm, dono và dore, chữ Hán Bài 7", thoiLuongGiay: 455 },
+      { id: "jp-s67-s17", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/07-slot-17-cach-lam-dono-dore-chu-han-bai-7-ced2b83b.mp4", tieuDe: "Slot 17: cách làm, dono và dore, chữ Hán Bài 7", thoiLuongGiay: 497 },
     ],
   },
   "slot-18-l7-3-tiec": {
     "dau-bai": [
-      { id: "jp-s67-s18", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/08-slot-18-dang-lam-gi-de-toi-giup-ai-lam-con-het-561177ae.mp4", tieuDe: "Slot 18: đang làm gì, để tôi giúp, ai làm, còn hay hết", thoiLuongGiay: 422 },
+      { id: "jp-s67-s18", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/08-slot-18-dang-lam-gi-de-toi-giup-ai-lam-con-het-0e874d53.mp4", tieuDe: "Slot 18: đang làm gì, để tôi giúp, ai làm, còn hay hết", thoiLuongGiay: 455 },
     ],
   },
   "slide-tong-hop-b6": {
     "dau-bai": [
-      { id: "jp-s67-on6", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/09-on-thi-bai-6-13-diem-chu-han-trac-nghiem-1aead5e3.mp4", tieuDe: "Ôn kiểm tra Bài 6: 13 điểm, chữ Hán, trắc nghiệm", thoiLuongGiay: 447 },
+      { id: "jp-s67-on6", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/09-on-thi-bai-6-13-diem-chu-han-trac-nghiem-459f08af.mp4", tieuDe: "Ôn kiểm tra Bài 6: 13 điểm, chữ Hán, trắc nghiệm", thoiLuongGiay: 466 },
     ],
   },
   "slot-14-kanji6-on-l6-chua-b6": {
     "#Phần 2": [
-      { id: "jp-s67-on6", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/09-on-thi-bai-6-13-diem-chu-han-trac-nghiem-1aead5e3.mp4", tieuDe: "Ôn kiểm tra Bài 6: 13 điểm, chữ Hán, trắc nghiệm", thoiLuongGiay: 447 },
+      { id: "jp-s67-on6", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/09-on-thi-bai-6-13-diem-chu-han-trac-nghiem-459f08af.mp4", tieuDe: "Ôn kiểm tra Bài 6: 13 điểm, chữ Hán, trắc nghiệm", thoiLuongGiay: 466 },
     ],
   },
   "slide-tong-hop-b7": {
     "dau-bai": [
-      { id: "jp-s67-on7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/10-on-thi-bai-7-the-te-11-diem-chu-han-b4df6b40.mp4", tieuDe: "Ôn kiểm tra Bài 7: thể te, 11 điểm, chữ Hán", thoiLuongGiay: 503 },
+      { id: "jp-s67-on7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/10-on-thi-bai-7-the-te-11-diem-chu-han-1e65d22f.mp4", tieuDe: "Ôn kiểm tra Bài 7: thể te, 11 điểm, chữ Hán", thoiLuongGiay: 539 },
     ],
   },
   "chia-the-te-bt-bai-7": {
     "dau-bai": [
-      { id: "jp-s67-on7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/10-on-thi-bai-7-the-te-11-diem-chu-han-b4df6b40.mp4", tieuDe: "Ôn kiểm tra Bài 7: thể te, 11 điểm, chữ Hán", thoiLuongGiay: 503 },
-      { id: "jp-s67-bttete", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/13-chua-bai-tap-chia-the-te-49-dong-tu-a3eebb18.mp4", tieuDe: "Chữa bài chia thể te: cách làm 49 động từ", thoiLuongGiay: 273 },
+      { id: "jp-s67-on7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/10-on-thi-bai-7-the-te-11-diem-chu-han-1e65d22f.mp4", tieuDe: "Ôn kiểm tra Bài 7: thể te, 11 điểm, chữ Hán", thoiLuongGiay: 539 },
+      { id: "jp-s67-bttete", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/13-chua-bai-tap-chia-the-te-49-dong-tu-1d87db1a.mp4", tieuDe: "Chữa bài chia thể te: cách làm 49 động từ", thoiLuongGiay: 292 },
     ],
   },
   "slot-19-on-kanji7-on-l7-chua-bt7": {
     "#Phần 2": [
-      { id: "jp-s67-on7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/10-on-thi-bai-7-the-te-11-diem-chu-han-b4df6b40.mp4", tieuDe: "Ôn kiểm tra Bài 7: thể te, 11 điểm, chữ Hán", thoiLuongGiay: 503 },
+      { id: "jp-s67-on7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/10-on-thi-bai-7-the-te-11-diem-chu-han-1e65d22f.mp4", tieuDe: "Ôn kiểm tra Bài 7: thể te, 11 điểm, chữ Hán", thoiLuongGiay: 539 },
     ],
   },
   "bt-tu-vung-ngu-phap-b6-7": {
     "#A. BT Từ vựng Bài 6": [
-      { id: "jp-s67-bt6", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/11-chua-bai-tap-bai-6-tu-vung-va-ngu-phap-6aecf8a2.mp4", tieuDe: "Chữa bài tập Bài 6: cách làm từng dạng và đáp án", thoiLuongGiay: 378 },
+      { id: "jp-s67-bt6", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/11-chua-bai-tap-bai-6-tu-vung-va-ngu-phap-7c4e7a0b.mp4", tieuDe: "Chữa bài tập Bài 6: cách làm từng dạng và đáp án", thoiLuongGiay: 402 },
     ],
     "#B. BT Ngữ pháp Bài 6": [
-      { id: "jp-s67-bt6", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/11-chua-bai-tap-bai-6-tu-vung-va-ngu-phap-6aecf8a2.mp4", tieuDe: "Chữa bài tập Bài 6: cách làm từng dạng và đáp án", thoiLuongGiay: 378 },
+      { id: "jp-s67-bt6", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/11-chua-bai-tap-bai-6-tu-vung-va-ngu-phap-7c4e7a0b.mp4", tieuDe: "Chữa bài tập Bài 6: cách làm từng dạng và đáp án", thoiLuongGiay: 402 },
     ],
     "#C. BT Từ vựng Bài 7": [
-      { id: "jp-s67-bt7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/12-chua-bai-tap-bai-7-tu-vung-va-ngu-phap-0c1d918b.mp4", tieuDe: "Chữa bài tập Bài 7: cách làm từng dạng và đáp án", thoiLuongGiay: 329 },
+      { id: "jp-s67-bt7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/12-chua-bai-tap-bai-7-tu-vung-va-ngu-phap-298fa595.mp4", tieuDe: "Chữa bài tập Bài 7: cách làm từng dạng và đáp án", thoiLuongGiay: 339 },
     ],
     "#D. BT Ngữ pháp Bài 7": [
-      { id: "jp-s67-bt7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/12-chua-bai-tap-bai-7-tu-vung-va-ngu-phap-0c1d918b.mp4", tieuDe: "Chữa bài tập Bài 7: cách làm từng dạng và đáp án", thoiLuongGiay: 329 },
+      { id: "jp-s67-bt7", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09b-slide-lop-b6-7/12-chua-bai-tap-bai-7-tu-vung-va-ngu-phap-298fa595.mp4", tieuDe: "Chữa bài tập Bài 7: cách làm từng dạng và đáp án", thoiLuongGiay: 339 },
     ],
   },
   "b8-hoi-thoai": {
@@ -457,49 +457,49 @@ export const VIDEO_NEO: VideoNeoMap = {
   },
   "cuoi-ky-cau-truc": {
     "dau-bai": [
-      { id: "jp-ck-01", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-01-de-cuoi-ky-co-gi-diem-va-chien-luoc-6685bd86.mp4", tieuDe: "Đề cuối kỳ có gì? Bản đồ bài thi viết, thi nói và chiến lược từng phần", thoiLuongGiay: 567 },
+      { id: "jp-ck-01", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-01-de-cuoi-ky-co-gi-diem-va-chien-luoc-32a515d5.mp4", tieuDe: "Đề cuối kỳ có gì? Bản đồ bài thi viết, thi nói và chiến lược từng phần", thoiLuongGiay: 571 },
     ],
   },
   "cuoi-ky-ngu-phap": {
     "#E.": [
-      { id: "jp-ck-02", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-02-tro-tu-nhin-dong-tu-chon-nhan-67d41466.mp4", tieuDe: "Trợ từ: nhìn động từ cuối câu để chọn nhãn dán đúng", thoiLuongGiay: 459 },
+      { id: "jp-ck-02", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-02-tro-tu-nhin-dong-tu-chon-nhan-84515128.mp4", tieuDe: "Trợ từ: nhìn động từ cuối câu để chọn nhãn dán đúng", thoiLuongGiay: 487 },
     ],
     "#F.": [
-      { id: "jp-ck-03", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-03-tu-de-hoi-nhin-cau-tra-loi-209e61bc.mp4", tieuDe: "Từ để hỏi: nhìn câu trả lời để đoán câu hỏi", thoiLuongGiay: 415 },
+      { id: "jp-ck-03", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-03-tu-de-hoi-nhin-cau-tra-loi-1a6eb5c7.mp4", tieuDe: "Từ để hỏi: nhìn câu trả lời để đoán câu hỏi", thoiLuongGiay: 426 },
     ],
     "#A2.": [
-      { id: "jp-ck-10", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-10-bang-chia-tinh-tu-va-qua-khu-0f7bd171.mp4", tieuDe: "Bảng chia tính từ và quá khứ: mô phỏng máy chia bốn dạng", thoiLuongGiay: 386 },
+      { id: "jp-ck-10", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-10-bang-chia-tinh-tu-va-qua-khu-092f4060.mp4", tieuDe: "Bảng chia tính từ và quá khứ: mô phỏng máy chia bốn dạng", thoiLuongGiay: 413 },
     ],
   },
   "cuoi-ky-chia-dong-tu": {
     "dau-bai": [
-      { id: "jp-ck-04", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-04-chia-dong-tu-ba-buoc-4f2ebbc2.mp4", tieuDe: "Chia động từ: ba bước — nhận nhóm, đổi đuôi, kiểm bằng bài hát", thoiLuongGiay: 405 },
+      { id: "jp-ck-04", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-04-chia-dong-tu-ba-buoc-b64b3248.mp4", tieuDe: "Chia động từ: ba bước — nhận nhóm, đổi đuôi, kiểm bằng bài hát", thoiLuongGiay: 443 },
     ],
   },
   "cuoi-ky-chu-han": {
     "dau-bai": [
-      { id: "jp-ck-05", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-05-chu-han-bai-4-7-va-chu-nhieu-54753290.mp4", tieuDe: "Chữ Hán Bài 4–7: học theo từ và phân biệt chữ na ná", thoiLuongGiay: 464 },
+      { id: "jp-ck-05", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-05-chu-han-bai-4-7-va-chu-nhieu-7da75c24.mp4", tieuDe: "Chữ Hán Bài 4–7: học theo từ và phân biệt chữ na ná", thoiLuongGiay: 493 },
     ],
   },
   "cuoi-ky-noi": {
     "#4. Câu hỏi KHÔNG tranh": [
-      { id: "jp-ck-06", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-06-thi-noi-hoi-dap-khong-tranh-ef64bdd9.mp4", tieuDe: "Thi nói: hỏi đáp không tranh — khung trả lời cho Bài 4 đến Bài 7", thoiLuongGiay: 459 },
+      { id: "jp-ck-06", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-06-thi-noi-hoi-dap-khong-tranh-038b28e0.mp4", tieuDe: "Thi nói: hỏi đáp không tranh — khung trả lời cho Bài 4 đến Bài 7", thoiLuongGiay: 471 },
     ],
     "#5. Câu hỏi CÓ tranh": [
-      { id: "jp-ck-07", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-07-thi-noi-cau-hoi-co-tranh-ad12eabc.mp4", tieuDe: "Thi nói: câu hỏi có tranh — sáu bức tranh luyện", thoiLuongGiay: 395 },
+      { id: "jp-ck-07", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-07-thi-noi-cau-hoi-co-tranh-c8a952a6.mp4", tieuDe: "Thi nói: câu hỏi có tranh — sáu bức tranh luyện", thoiLuongGiay: 405 },
     ],
     "#6. Reading": [
-      { id: "jp-ck-08", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-08-thi-noi-doc-to-45-diem-ce171b5b.mp4", tieuDe: "Thi nói: đọc to 45 điểm — 20 giây chuẩn bị và ba quy tắc đọc", thoiLuongGiay: 354 },
+      { id: "jp-ck-08", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-08-thi-noi-doc-to-45-diem-5a41337a.mp4", tieuDe: "Thi nói: đọc to 45 điểm — 20 giây chuẩn bị và ba quy tắc đọc", thoiLuongGiay: 368 },
     ],
   },
   "cuoi-ky-de-luyen": {
     "dau-bai": [
-      { id: "jp-ck-09", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-09-chua-de-luyen-chon-chia-doc-hieu-dich-84484a5b.mp4", tieuDe: "Chữa đề luyện cuối kỳ: chọn đáp án, chia từ, đọc hiểu, dịch", thoiLuongGiay: 425 },
+      { id: "jp-ck-09", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-09-chua-de-luyen-chon-chia-doc-hieu-dich-f025b567.mp4", tieuDe: "Chữa đề luyện cuối kỳ: chọn đáp án, chia từ, đọc hiểu, dịch", thoiLuongGiay: 434 },
     ],
   },
   "cuoi-ky-nghe": {
     "dau-bai": [
-      { id: "jp-ck-11", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-11-luyen-nghe-4-bay-kinh-dien-4a6d3a35.mp4", tieuDe: "Luyện nghe: cách nghe, số giờ hay nghe sai và bốn bẫy kinh điển", thoiLuongGiay: 348 },
+      { id: "jp-ck-11", src: "https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/11-on-cuoi-ky-jpd123/11-11-luyen-nghe-4-bay-kinh-dien-a090bafc.mp4", tieuDe: "Luyện nghe: cách nghe, số giờ hay nghe sai và bốn bẫy kinh điển", thoiLuongGiay: 366 },
     ],
   },
   "b10-tu-vung": {

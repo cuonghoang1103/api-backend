@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 19/12/2026 — Đợt lồng lại cuong8: 3 video dựng lại xong nhưng vòng đẩy ghi "(đã có sẵn)" với URL giọng cũ (jp-ck-01, jp-ck-03, pjw-3-4)
+- **Triệu chứng:** `~/agent-nha/long-lai-1812/da-day.txt` ghi `jp-ck-01 …-6685bd86.mp4 (đã có sẵn)`. Đó đúng là URL đang phát trên web (giọng cũ), dù `video.mp4` đã dựng lại lúc 18/12 23:24. jp-ck-03 và pjw-3-4 cũng vậy. Nếu gắn web theo da-day.txt thì 3 bài này vẫn phát bản cũ mà mọi số đếm đều báo xong.
+- **Nguyên nhân:** `day-long-lai.sh` dòng 16 coi là "đã lên" khi thong-tin.json có `r2Url` và `video.mp4` KHÔNG mới hơn thong-tin.json. Ba tập này được dựng lại mà `r2Url` cũ không bị đặt về null, còn thong-tin.json được ghi ngay sau `video.mp4` (lệch 1 phút). Vì vậy phép so mtime cho kết quả "đã có", trong khi `r2Goc` (mtime bản gốc lúc tải lên) không khớp `video.mp4`.
+- **Cách sửa:** soát cả 60 tập Dekiru theo `r2Goc` = mtime `video.mp4` và URL ≠ link đang ở `videos.ts`; đẩy tay 3 tập lệch bằng `len-r2.mts` (nó so `r2Goc` nên tải lên bản mới, mã băm mới), rồi mới chạy `gan-sach`/`gan-web`. Script của đợt chưa sửa: dòng 16 phải so `r2Goc` với mtime `video.mp4` thay cho `-nt`. Commit cùng mục này.
+- **Ảnh hưởng:** 3 bài (ôn cuối kỳ JPD123 11-01, 11-03 và PRJ301 JSTL Core) suýt bị tính "đã lồng lại" mà vẫn giọng cũ.
+- **Bài học:** "đã lên R2" phải kiểm bằng dấu của chính lần tải (`r2Goc` khớp bản gốc, URL khác link cũ), không bằng thứ tự mtime của hai tệp mà một bước khác có thể ghi lại bất cứ lúc nào.
+
 ### 16/12/2026 — CT Lồng Tiếng (L4): CuongMini nhận lời dặn HUONG_DAN bị CẮT CỤT ~4.500 ký tự cuối
 - **Triệu chứng:** Trợ lý chạy bằng CuongMini (máy không có Claude Code) không biết các luật cuối danh sách — mặt nạ / roto, model AI trên máy, hình ảnh AI, "kết thúc bằng một câu tóm tắt" — dù đường `claude -p` vẫn làm đúng. Không có lỗi nào hiện ra.
 - **Nguyên nhân:** `src/services/longTiengTroLy.ts › kiemThanTroLy` cắt `huongDan` ở `TRAN_HUONG_DAN = 16_000`, còn `apps/ct-long-tieng/src/main/troLy.ts › HUONG_DAN` đã dài 20.490 ký tự từ đợt J/K (đo 16/12: 21,6k sau L4). Không test nào đối chiếu hai bên.

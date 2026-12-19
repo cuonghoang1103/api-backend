@@ -92,7 +92,7 @@ export default {
     'osg202-cs3-on': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-11-thuc-hanh-cs3-tron-6da72c7f.mp4' }, defaultVideoTrack: 'VI'},
     'osg202-cs4-on': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-15-thuc-hanh-cs4-tron-44bb5512.mp4' }, defaultVideoTrack: 'VI'},
     'osg202-slide-cs5-1': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-17-slide-cs5-bo-nho-server-tron-080a22c5.mp4' }, defaultVideoTrack: 'VI'},
-    'osg202-slide-cs5-2': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-18-slide-cs5-heap-jvm-node-tron-805f2bc8.mp4' }, defaultVideoTrack: 'VI'},
+    'osg202-slide-cs5-2': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-18-slide-cs5-heap-jvm-node-tron-86c523dc.mp4' }, defaultVideoTrack: 'VI'},
     'osg202-cs5-on': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-19-thuc-hanh-cs5-tron-2d2ff3f7.mp4' }, defaultVideoTrack: 'VI'},
     'osg202-slide-cs6-2': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-22-slide-cs6-cgroup-overlay-tron-d1945706.mp4' }, defaultVideoTrack: 'VI'},
     'osg202-cs6-on': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/operating-systems/14-chuyen-sau-hdh-trong-backend/14-23-thuc-hanh-cs6-tron-e76a96b7.mp4' }, defaultVideoTrack: 'VI'},

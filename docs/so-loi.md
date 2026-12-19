@@ -3220,3 +3220,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** xếp lại hàng giọng (lần này qua, 59 câu cuong8), render, đẩy R2; ghép lại 7 bản tron; gắn đích danh 28 URL bằng `gan-fer.mjs` (vi: 164 → 164). Mã retry CHƯA sửa.
 - **Ảnh hưởng:** 28 video chữa đề FER202 phát giọng cũ tới đợt deploy 19/12.
 - **Bài học:** lỗi tài nguyên tạm thời (OOM) cũng phải được thử lại; một danh sách LOI không ai đọc lại là nơi việc chết câm.
+
+### 19/12/2026 — Deploy làm ĐẦY ĐĨA VPS ⇒ Postgres PANIC ~30 phút, mọi seed nội dung lỗi (VPSDAY1912)
+- **Triệu chứng:** deploy a24b8b9f8 (28 video FER202) báo XONG, smoke 103 route xanh, nhưng log có `✗ Seed lỗi`, `ENOSPC: no space left on device, mkdir '/tmp/tsx-1001'`, `PrismaClientInitializationError`; Postgres log 18:50–19:20 (+07) lặp `PANIC: could not write to file "pg_logical/replorigin_checkpoint.tmp": No space left on device` rồi recovery. 28 URL FER không vào DB.
+- **Nguyên nhân:** đĩa VPS 49G chỉ còn vài GB; kéo ảnh backend+frontend mới (~6,3G) khi ảnh cũ còn ⇒ chạm 0. Chỗ ăn đĩa: `/opt/cuonghoangdev/backups` 13G = 31 bản dump/ngày (`scripts/backup-cron.sh` giữ 30 ngày, mỗi bản ~460MB và tăng dần).
+- **Cách sửa:** chép 21 bản cũ nhất sang Drive `CuongThai-KhoaHoc/vps-db-backup-cu-1912` (sha256 + rclone check 21/21) rồi xoá khỏi VPS (đĩa 4,3G ⇒ 13G trống); hạ giữ bản 30 ⇒ 10 ngày (`backup-cron.sh`, vẫn giữ ≥7 bản, bản nào cũng đã đẩy R2 `cuongthai-db-backups`); deploy lại để seed.
+- **Ảnh hưởng:** web có thể lỗi tải dữ liệu ~30 phút tối 19/12; không mất dữ liệu (Postgres tự recovery, có dump 02:00 + R2).
+- **Bài học:** dump DB tăng tuyến tính mà đĩa thì cố định — trần giữ bản phải tính theo dung lượng, không theo ngày; và deploy nên chặn TRƯỚC khi kéo ảnh nếu đĩa VPS < ~8G (`deploy-nha.sh` chưa có chốt này).

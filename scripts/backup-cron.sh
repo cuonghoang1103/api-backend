@@ -65,9 +65,9 @@ if [ -n "$BK_BUCKET" ]; then
   docker exec cuonghoangdev_backend sh -c 'rm -f /tmp/dbbackup.sql.gz /app/backup-r2-upload.mjs' 2>/dev/null || true
 fi
 
-# 4. dọn bản > 30 ngày — CHỈ sau khi bản mới đã qua nghiệm thu, và luôn giữ ít nhất 7 bản mới nhất
+# 4. dọn bản > 10 ngày (19/12: 30⇒10, đĩa VPS 49G đầy khi deploy) — CHỈ sau khi bản mới đã qua nghiệm thu, và luôn giữ ít nhất 7 bản mới nhất
 rm -f "$DIR"/.dang-ghi-*.sql.gz
 ls -t "$DIR"/*_backup.sql.gz | tail -n +8 | while read -r cu; do
-  [ -n "$(find "$cu" -mtime +30 2>/dev/null)" ] && rm -f "$cu" && echo "[$(date)] xoá bản cũ $cu"
+  [ -n "$(find "$cu" -mtime +10 2>/dev/null)" ] && rm -f "$cu" && echo "[$(date)] xoá bản cũ $cu"
 done
 exit 0

@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import AcademyBackground from '@/components/academy/AcademyBackground';
 import AcademyOnboarding from '@/components/academy/AcademyOnboarding';
 import { SafeImage } from '@/components/ui/SafeImage';
+import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 import HuyHieuDu100 from '@/components/ui/HuyHieuDu100';
 import { useSemesters, useCoursesBySemesters } from '@/hooks/useAcademyQueries';
 import { useAcademyProfile } from '@/hooks/useAcademyProfile';
@@ -454,16 +455,19 @@ export default function AcademyPage() {
                           className={cn('group rounded-2xl border bg-[var(--bg-glass)] hover:border-neon-violet/40 transition overflow-hidden', isProject ? 'border-emerald-500/40' : isOld ? 'border-amber-500/40' : 'border-[var(--border-color)]')}
                         >
                           <div className="aspect-video bg-gradient-to-br from-neon-indigo/20 via-neon-violet/10 to-transparent flex items-center justify-center overflow-hidden relative">
-                            {course.thumbnailUrl ? (
-                              <SafeImage
-                                src={course.thumbnailUrl}
-                                alt={pickLang(course.title, locale)}
-                                label={pickLang(course.title, locale)}
-                                className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
-                              />
-                            ) : (
-                              <PlayCircle className="w-12 h-12 text-text-secondary group-hover:scale-110 transition-transform relative z-10" />
-                            )}
+                            {/* Thiếu/hỏng ảnh ⇒ bìa dựng bằng CSS mang mã + tên (ANHWEB2012). */}
+                            <SafeImage
+                              src={course.thumbnailUrl || undefined}
+                              alt={pickLang(course.title, locale)}
+                              className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+                              fallback={
+                                <BiaDuPhong
+                                  ten={pickLang(course.title, locale).split(/[:—(]/)[0]!.trim()}
+                                  nhan={course.courseCode}
+                                  className="absolute inset-0 h-full w-full"
+                                />
+                              }
+                            />
                             <HuyHieuDu100 slug={course.slug} className="absolute top-2 right-2 z-10" />
                             {isProject && (
                               <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-emerald-500/90 text-black text-[11px] font-bold shadow" title="Dự án gợi ý cho kỳ thực tập — không phải môn trong giáo trình">

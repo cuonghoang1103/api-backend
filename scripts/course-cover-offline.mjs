@@ -113,6 +113,22 @@ const KHOA = [
   ['nhung-iot-chuyen-sau', 'chip-iot', '22D3EE', 'Embedded & IoT In Depth', 'Electronics · ESP32/STM32 · Embedded C · IoT'],
   // 06/12/2026 — khoá "Vận hành hệ thống triệu người dùng"; logo tự vẽ (scripts/icons/server-pulse.svg: tủ máy chủ + nhịp tim), không dùng logo hãng.
   ['van-hanh-he-thong-lon', 'server-pulse', '2DD4BF', 'Operating at Scale', 'SLOs · Peaks · Zero-downtime · DR'],
+  // 21/12/2026 (sổ lỗi ANHWEB2012) — 10 khoá spec đã khai thumbnailUrl `course-covers/<slug>.png` nhưng ảnh CHƯA TỪNG được
+  // dựng/đẩy (van-hanh-he-thong-lon ở trên cũng vậy). Logo hãng chép từ gói simple-icons vào scripts/icons/ (pytorch, gitlab,
+  // opencv, mongodb, nestjs); AWS/Azure bị gỡ khỏi simple-icons ⇒ dùng icon chung tự vẽ (cloud, devops-loop), không dùng logo hãng.
+  // Ảnh đẩy ở khoá MỚI images/course-covers/v2-2012/<slug>.png (course-cover-upload.mjs --tien-to) — URL cũ đã bị GET lúc còn 404.
+  ['xay-llm-tu-so-0', 'pytorch', 'EE4C2C', 'Small LLM from Scratch', 'Tokenizer · Transformer · SFT · DPO'],
+  ['phong-van-big-tech', 'briefcase', 'A78BFA', 'Big Tech Interviews', 'Coding · System Design · Behavioral'],
+  ['kubernetes-admin-cka', 'kubernetes', '326CE5', 'Kubernetes CKA', 'Cluster Admin · etcd · Troubleshooting'],
+  ['jenkins-gitlab-ci', 'gitlab', 'FC6D26', 'Jenkins & GitLab CI', 'Jenkinsfile · Runners · Pipelines'],
+  ['computer-vision-ocr', 'opencv', '7B61FF', 'Computer Vision & OCR', 'OpenCV · Detection · OCR · Metrics'],
+  ['azure-devops', 'devops-loop', '3A96DD', 'Azure & Azure DevOps', 'For AWS learners · AKS · Pipelines'],
+  ['aws-devops-pro', 'cloud', 'FF9900', 'AWS DevOps in Depth', 'CodePipeline · CloudFormation · CloudOps'],
+  ['ai-da-phuong-thuc', 'multimodal', 'F472B6', 'Multimodal AI', 'Speech · Images · Video'],
+  ['mongodb', 'mongodb', '47A248', 'MongoDB', 'Schema · Aggregation · Replica Sets'],
+  ['nestjs', 'nestjs', 'E0234E', 'NestJS', 'Structured Node.js Backends'],
+  // khoá riêng ADMIN_ONLY (không có trong API công khai — bắt được nhờ `kiem-anh-web.mjs --noi-dung`); logo tự vẽ scripts/icons/level-up.svg.
+  ['nang-cap-ban-than', 'level-up', 'FBBF24', 'Level Up Yourself', 'Discipline · Confidence · Clear Speech'],
 ];
 
 const esc = (s) => String(s)

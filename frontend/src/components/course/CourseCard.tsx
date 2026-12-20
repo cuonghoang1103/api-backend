@@ -7,6 +7,7 @@ import type { Course } from '@/types';
 import { useTranslation } from '@/context/LocaleContext';
 import { pickLang } from '@/lib/utils';
 import { AnhDaiDien } from '@/components/ui/AnhDaiDien';
+import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 import { useCartStore } from '@/store/cartStore';
 import { COURSE_PAYMENT_ENABLED } from '@/lib/featureFlags';
 import { toast } from 'sonner';
@@ -66,9 +67,18 @@ export default function CourseCard({ course }: { course: Course }) {
       <article className="[--text-muted:#65686d] [.theme-dark_&]:[--text-muted:#8a8d91] relative flex h-full flex-col overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--border-color)_70%,transparent)] bg-[var(--bg-card)] shadow-[0_1px_2px_rgba(15,23,42,0.06),0_1px_3px_rgba(15,23,42,0.08)] [.theme-dark_&]:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_1px_2px_rgba(0,0,0,0.3)] transition-all duration-300 ease-out group-hover:-translate-y-1.5 group-hover:border-neon-violet/40 group-hover:shadow-[0_18px_40px_-16px_rgba(15,23,42,0.22),0_10px_30px_-12px_rgba(139,92,246,0.35)] [.theme-dark_&]:group-hover:shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_18px_40px_-14px_rgba(0,0,0,0.7),0_10px_30px_-12px_rgba(139,92,246,0.45)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
         {/* Ảnh bìa 16:9 */}
         <div className="relative aspect-video overflow-hidden bg-gradient-to-br from-neon-indigo/30 via-[var(--bg-primary)] to-neon-violet/20">
-          {!anhLoi && (
+          {/* Thiếu/hỏng ảnh ⇒ bìa dựng bằng CSS (ANHWEB2012). Trước đây rơi về ảnh images.unsplash.com — CSP img-src
+              không cho miền đó nên cũng vỡ nốt, còn lại ô gradient trống. */}
+          {(!course.thumbnailUrl || anhLoi) && (
+            <BiaDuPhong
+              ten={pickLang(course.title, locale).split(/[:—(]/)[0]!.trim()}
+              nhan={course.courseCode ?? null}
+              className="absolute inset-0 h-full w-full"
+            />
+          )}
+          {!anhLoi && course.thumbnailUrl && (
             <img
-              src={course.thumbnailUrl || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800'}
+              src={course.thumbnailUrl}
               alt={course.title}
               loading="lazy"
               decoding="async"

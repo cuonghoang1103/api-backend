@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import HuyHieuDu100 from '@/components/ui/HuyHieuDu100';
+import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 import Link from 'next/link';
 import { BookOpen, CheckCircle2, Clock, Hourglass, Layers, Sparkles } from 'lucide-react';
 import type { MonChuongTrinh } from '@/types';
@@ -9,22 +10,24 @@ import { pickLang } from '@/lib/utils';
 import type { BoChu, NgonNgu } from './chu';
 import s from './chuongTrinh.module.css';
 
-/** Ảnh bìa khoá — ảnh hỏng thì về một ô mực trơn mang mã/chữ đầu (không ảnh stock). Ảnh là trang trí: tên khoá nằm
- *  ngay dưới trong cùng liên kết, nên `alt=""` để trình đọc màn hình không đọc tên hai lần. */
+/** Ảnh bìa khoá — thiếu hoặc hỏng (404) thì về `BiaDuPhong` (bìa dựng bằng CSS cùng kiểu ảnh bìa thật, mang mã + tên
+ *  ngắn), không bao giờ ô vỡ. Ảnh là trang trí: tên khoá nằm ngay dưới trong cùng liên kết, nên `alt=""`.
+ *  Ảnh lỗi TRƯỚC khi React gắn onError (HTML dựng sẵn ở server) ⇒ kiểm lại sau khi gắn (ANHWEB2012, như KhuNoiBat). */
 export function AnhBia({ m, ten, className }: { m: Pick<MonChuongTrinh, 'thumbnailUrl' | 'courseCode'>; ten: string; className?: string }) {
   const [hong, setHong] = useState(false);
+  const anh = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    setHong(false);
+    const el = anh.current;
+    if (el && el.complete && el.naturalWidth === 0) setHong(true);
+  }, [m.thumbnailUrl]);
   if (!m.thumbnailUrl || hong) {
-    return (
-      <div className={`flex items-center justify-center bg-[var(--k-thumb)] text-white ${className ?? ''}`} aria-hidden>
-        <span className="line-clamp-2 px-3 text-center font-heading text-sm font-semibold leading-tight">
-          {m.courseCode || ten.split(/[:—(]/)[0]!.trim()}
-        </span>
-      </div>
-    );
+    return <BiaDuPhong ten={ten.split(/[:—(]/)[0]!.trim() || ten} nhan={m.courseCode} className={className} />;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      ref={anh}
       src={m.thumbnailUrl}
       alt=""
       loading="lazy"

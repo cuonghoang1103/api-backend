@@ -5,6 +5,8 @@ import { Calendar, Eye, Download, Clock, Package } from 'lucide-react';
 import { getServerApiBaseUrl } from '@/lib/server-api';
 import type { Post } from '@/types';
 import PostActions from './PostActions';
+import { SafeImage } from '@/components/ui/SafeImage';
+import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 import PostBody from './PostBody';
 import PostComments from './PostComments';
 import { OG_SITE, ogImageOr } from '@/lib/og/pickImage'; // UX-D
@@ -223,8 +225,13 @@ export default async function BlogPostPage({ params }: PageProps) {
         <div className="relative mb-8 aspect-[3/1] w-full overflow-hidden rounded-2xl border border-darkborder">
           {post.thumbnailUrl ? (
             <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={post.thumbnailUrl} alt={post.title} className="absolute inset-0 h-full w-full object-cover" />
+              {/* Ảnh hỏng (404) ⇒ bìa dựng bằng CSS thay ô vỡ (ANHWEB2012). */}
+              <SafeImage
+                src={post.thumbnailUrl}
+                alt={post.title}
+                className="absolute inset-0 h-full w-full object-cover"
+                fallback={<BiaDuPhong ten={post.title} nhan="Blog" className="absolute inset-0 h-full w-full" />}
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/30 to-transparent" />
             </>
           ) : (

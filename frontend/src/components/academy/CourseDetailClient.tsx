@@ -17,6 +17,7 @@ import type { Course, CourseReview } from '@/types';
 import { toast } from 'sonner';
 import Link from 'next/link';
 import { SafeImage } from '@/components/ui/SafeImage';
+import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 import Curriculum from '@/components/academy/Curriculum';
 import Reviews from '@/components/academy/Reviews';
 import CourseCard from '@/components/academy/CourseCard';
@@ -307,6 +308,7 @@ export default function CourseDetailClient({ slug }: CourseDetailClientProps) {
                         alt={course.title}
                         label={course.title}
                         className="w-full h-full object-cover"
+                        fallback={<BiaDuPhong ten={pickLang(course.title, locale).split(/[:—(]/)[0]!.trim()} nhan={course.courseCode} className="w-full h-full" />}
                       />
                       <div className="absolute inset-0 bg-[var(--bg-surface)] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                         <div className="w-16 h-16 rounded-full bg-[var(--bg-surface-active)] backdrop-blur-sm flex items-center justify-center">
@@ -410,6 +412,7 @@ export default function CourseDetailClient({ slug }: CourseDetailClientProps) {
                       alt={course.title}
                       label={course.title}
                       className="w-full h-full object-cover"
+                      fallback={<BiaDuPhong ten={pickLang(course.title, locale).split(/[:—(]/)[0]!.trim()} nhan={course.courseCode} className="w-full h-full" />}
                     />
                   </div>
                 )}

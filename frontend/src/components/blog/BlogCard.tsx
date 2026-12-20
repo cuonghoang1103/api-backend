@@ -5,6 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, Eye, Calendar, ArrowRight, Zap, Bot, Cpu, Download, MessageSquare, Tag } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import type { Post, PostCard } from '@/types';
+import { SafeImage } from '@/components/ui/SafeImage';
+import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 
 const C = {
   primary: '#a855f7',
@@ -258,7 +260,12 @@ export default function BlogCard({ post, index = 0, variant = 'default', onCardC
           <article className="flex gap-4 p-3 rounded-xl hover:bg-darkcard/60 transition-all duration-200 group">
             <div className="relative w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden">
               {post.thumbnailUrl ? (
-                <img src={post.thumbnailUrl} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                <SafeImage
+                  src={post.thumbnailUrl}
+                  alt={post.title}
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  fallback={<BiaDuPhong ten={post.title} nhan="Blog" className="w-full h-full" />}
+                />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center">
                   <span className="text-white/50 text-xs font-bold">CH</span>
@@ -302,13 +309,12 @@ export default function BlogCard({ post, index = 0, variant = 'default', onCardC
         {/* ── Thumbnail Image ── */}
         {post.thumbnailUrl && (
           <div className="relative overflow-hidden" style={{ height: '180px' }}>
-            <img
+            {/* Ảnh hỏng ⇒ bìa dựng bằng CSS thay vì ô trống (ANHWEB2012 — 2 bài 06/2026 mất ảnh trên R2). */}
+            <SafeImage
               src={post.thumbnailUrl}
               alt={post.title}
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              onError={(e) => {
-                (e.target as HTMLImageElement).style.display = 'none';
-              }}
+              fallback={<BiaDuPhong ten={post.title} nhan="Blog" className="w-full h-full" />}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-darkbg/80 to-transparent" />
           </div>

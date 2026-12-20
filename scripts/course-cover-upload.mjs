@@ -25,6 +25,8 @@
  *   docker exec cuonghoangdev_backend node scripts/course-cover-upload.mjs
  *   docker exec cuonghoangdev_backend node scripts/course-cover-upload.mjs --slug redis
  *   docker exec cuonghoangdev_backend node scripts/course-cover-upload.mjs --dry
+ *   # từ máy local (khoá R2 thật trong .env), tiền tố mới, không ghi đè:
+ *   node --env-file=.env scripts/course-cover-upload.mjs --slug nestjs --tien-to images/course-covers/v2-2012/
  */
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
@@ -37,6 +39,10 @@ const has = (f) => args.includes(f);
 const ONLY = val('--slug', null);
 const DRY = has('--dry');
 const XOA_RAC = has('--xoa-rac');
+// --tien-to <khoá>/ (21/12/2026, ANHWEB2012): đẩy vào tiền tố MỚI thay vì `images/course-covers/` — dùng khi URL cũ đã bị
+// GET lúc còn 404 (biên Cloudflare có thể đã nhớ 404). Có --tien-to thì KHÔNG BAO GIỜ ghi đè: HeadObject trước, có rồi ⇒ bỏ qua.
+const TIEN_TO = (val('--tien-to', 'images/course-covers/') || '').replace(/^\/+/, '').replace(/\/?$/, '/');
+const KHONG_DE = has('--tien-to');
 const DIR = val('--dir', fileURLToPath(new URL('./covers', import.meta.url)));
 
 if (!existsSync(DIR)) {
@@ -90,10 +96,16 @@ if (XOA_RAC && !DRY) {
 let ok = 0, loi = 0;
 for (const f of files.sort()) {
   const slug = f.replace(/\.png$/, '');
-  const key = `images/course-covers/${f}`;
+  const key = `${TIEN_TO}${f}`;
   const body = readFileSync(path.join(DIR, f));
   if (DRY) { console.log(`DRY ${slug.padEnd(26)} ${(body.length / 1024).toFixed(1)} KB → ${key}`); ok++; continue; }
   try {
+    if (KHONG_DE) {
+      const { HeadObjectCommand } = await import('@aws-sdk/client-s3');
+      const co = await s3.send(new HeadObjectCommand({ Bucket: process.env.R2_BUCKET_NAME, Key: key }))
+        .then(() => true, (e) => { if (e?.$metadata?.httpStatusCode === 404 || e?.name === 'NotFound') return false; throw e; });
+      if (co) { console.log(`= ${slug.padEnd(26)} đã có ${key} — không ghi đè`); ok++; continue; }
+    }
     await s3.send(new PutObjectCommand({
       Bucket: process.env.R2_BUCKET_NAME,
       Key: key,
@@ -111,5 +123,5 @@ for (const f of files.sort()) {
 
 const base = (process.env.R2_PUBLIC_URL || '').replace(/\/$/, '');
 console.log(`\n${ok} ảnh đã đẩy · ${loi} lỗi`);
-if (ok && base) console.log(`Kiểm: ${base}/images/course-covers/redis.png`);
+if (ok && base) console.log(`Kiểm (SAU khi đẩy): ${base}/${TIEN_TO}${files[0]}`);
 process.exit(loi > 0 ? 1 : 0);

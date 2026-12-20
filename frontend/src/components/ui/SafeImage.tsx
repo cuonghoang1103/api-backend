@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ImgHTMLAttributes, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ImgHTMLAttributes, type ReactNode } from 'react';
 
 /**
  * SafeImage — `<img>` with built-in broken-state fallback.
@@ -30,6 +30,15 @@ export interface SafeImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>
 
 export function SafeImage({ src, alt, fallback, label, className, ...rest }: SafeImageProps) {
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  // Ảnh 404 TRƯỚC khi React hydrate thì onError đã bắn xong lúc chưa có ai nghe ⇒ ô vỡ mãi (ANHWEB2012).
+  // Kiểm lại sau khi gắn: tải xong mà naturalWidth = 0 nghĩa là hỏng.
+  useEffect(() => {
+    setFailed(false);
+    const el = imgRef.current;
+    // SVG không khai kích thước có thể báo naturalWidth = 0 dù hiển thị được ⇒ bỏ qua SVG.
+    if (el && el.complete && el.naturalWidth === 0 && !/\.svg(\?|#|$)/i.test(el.currentSrc || el.src)) setFailed(true);
+  }, [src]);
 
   if (failed || !src) {
     return (
@@ -40,6 +49,7 @@ export function SafeImage({ src, alt, fallback, label, className, ...rest }: Saf
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      ref={imgRef}
       src={src}
       alt={alt ?? ''}
       className={className}

@@ -51,6 +51,17 @@ import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { withSimulation } from './lib/simulation-block.mjs';
 import { inKetQuaKiem, kiemDuAn, layDuAn, moiBai, vanTayDuAn } from './lib/du-an.mjs';
+import { readFileSync } from 'node:fs';
+
+/* Bản đồ ảnh bìa content/courses/covers.json (slug → URL) — 21/12/2026, sổ lỗi ANHWEB2012.
+   11 khoá spec khai `thumbnailUrl: …/course-covers/<slug>.png?v=1` mà tệp CHƯA TỪNG lên R2 ⇒ thẻ /courses hiện ô chữ.
+   Ảnh vẽ lại nằm ở khoá MỚI (images/course-covers/v2-2012/…). Bản đồ THẮNG spec: nó chỉ chứa URL đã kiểm là 200 (chạy
+   `node scripts/kiem-anh-web.mjs`), còn spec có thể đang bị phiên khác sửa dở. Đổi ảnh một khoá có mục trong bản đồ
+   ⇒ sửa BẢN ĐỒ (hoặc xoá mục rồi sửa spec), không thì spec mới bị lờ đi — seed in dòng "⚠ covers.json thắng spec". */
+let COVER_MAP = {};
+try {
+  COVER_MAP = JSON.parse(readFileSync(new URL('../content/courses/covers.json', import.meta.url), 'utf8'));
+} catch { /* không có bản đồ vẫn chạy, chỉ mất phần ghi đè */ }
 
 const prisma = new PrismaClient();
 const args = process.argv.slice(2);
@@ -137,12 +148,18 @@ const courseData = {
   requirements: c.requirements ?? null,
   // `documents: [{ title, url, mo_ta, loai, nhom }]` (có cấu trúc, 28/11/2026) ⇒ JSON vào cùng cột; web đọc bằng docTaiLieuKhoa().
   documentsNote: Array.isArray(c.documents) && c.documents.length ? JSON.stringify(c.documents) : (c.documentsNote ?? null),
-  thumbnailUrl: c.thumbnailUrl ?? null,
   level: c.level ?? 'BEGINNER', language: c.language ?? 'Vietnamese',
   accessType: 'FREE', isFree: true, price: 0,
   isFeatured: c.isFeatured ?? false,
   status: c.status ?? 'PUBLISHED', isPublished: (c.status ?? 'PUBLISHED') === 'PUBLISHED',
 };
+// Ảnh bìa: bản đồ covers.json → spec. CHỈ đặt khi CÓ giá trị — cả hai trống thì BỎ HẲN trường khỏi bản patch để GIỮ
+// bìa đang có trong CSDL (ảnh admin tải lên qua giao diện). Trước 21/12/2026 đặt thẳng `c.thumbnailUrl ?? null` nên mỗi
+// deploy xoá bìa của khoá không khai về null — cùng lỗi Academy đã sửa 13/09 (academy-seed-course.mjs).
+const coverMap = COVER_MAP[cslug];
+if (coverMap && c.thumbnailUrl && coverMap !== c.thumbnailUrl) console.log(`  ⚠ covers.json thắng spec: ${coverMap} (spec: ${c.thumbnailUrl})`);
+const cover = coverMap ?? c.thumbnailUrl;
+if (cover) courseData.thumbnailUrl = cover;
 if (!course) {
   console.log(`  + course "${c.title}" /${cslug} [${courseData.status}]`);
   if (APPLY) course = await prisma.course.create({

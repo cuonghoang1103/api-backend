@@ -15,6 +15,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, Flame, Gift, GraduationCap, Sparkles, Star, type LucideIcon } from 'lucide-react';
 import { Tabs } from '@/components/ui/Tabs';
+import { BiaDuPhong } from '@/components/ui/BiaDuPhong';
 import { cn } from '@/lib/utils';
 import type { LoaiHuyHieu, MucNoiBat, TabNoiBat } from './chonNoiBat';
 
@@ -252,7 +253,7 @@ function TheNoiBat({ m, chu }: { m: MucNoiBat; chu: ChuNoiBat }) {
   );
 }
 
-/** Ảnh bìa; thiếu hoặc lỗi (404) ⇒ ô màu token có mã/tên ngắn — không bao giờ ô vỡ. */
+/** Ảnh bìa; thiếu hoặc lỗi (404) ⇒ `BiaDuPhong` mang mã + tên ngắn — không bao giờ ô vỡ. */
 function AnhNoiBat({ m }: { m: MucNoiBat }) {
   const [hong, setHong] = useState(false);
   const anh = useRef<HTMLImageElement>(null);
@@ -262,11 +263,9 @@ function AnhNoiBat({ m }: { m: MucNoiBat }) {
     if (el && el.complete && el.naturalWidth === 0) setHong(true);
   }, []);
   if (!m.anh || hong) {
-    return (
-      <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-ct-accent-soft px-6">
-        <span className="line-clamp-2 text-center font-ct-heading text-ct-h2 font-bold text-ct-accent-text">{m.chuThay}</span>
-      </div>
-    );
+    // Bìa dựng bằng CSS cùng kiểu ảnh bìa thật (ANHWEB2012) thay ô màu trơn.
+    const tenNgan = m.ten.split('|||')[0]!.split(/[:—(]/)[0]!.trim() || m.chuThay;
+    return <BiaDuPhong ten={tenNgan} nhan={m.chuThay !== tenNgan ? m.chuThay : null} className="absolute inset-0" />;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element

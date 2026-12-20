@@ -128,12 +128,9 @@ export function ThanhHocKyDesktop({
                       <span
                         aria-hidden="true"
                         className={cn(
-                          'grid h-[22px] w-[22px] shrink-0 place-items-center rounded-ct-xs border text-ct-caption tabular-nums',
-                          xongHet
-                            ? 'border-transparent bg-ct-success-bg text-ct-success'
-                            : active
-                              ? 'border-ct-accent text-ct-accent-text'
-                              : 'border-ct-border-strong text-ct-text-3',
+                          // 21/12/2026: số kỳ trơn (không ô vuông viền) — kiểu mục lục sách.
+                          'inline-flex w-[22px] shrink-0 justify-end text-ct-xs font-semibold tabular-nums',
+                          xongHet ? 'text-ct-success' : active ? 'text-ct-accent-text' : 'text-ct-text-3',
                         )}
                       >
                         {xongHet ? <Check size={14} aria-hidden="true" /> : k.so}

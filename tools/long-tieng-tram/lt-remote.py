@@ -26,6 +26,18 @@ def nap_whisper(ten):
 _MODEL = None
 
 
+def doc_am(tep):
+    """Đọc âm thanh bằng ffmpeg ⇒ numpy float32 mono 16 kHz (đúng định dạng faster-whisper cần).
+    21/12/2026: KHÔNG để faster-whisper tự giải mã — `faster_whisper.audio.decode_audio` của bản < 1.1 gọi
+    `av.open(..., metadata_errors="ignore")`, PyAV ≥ 14 đã bỏ tham số đó ⇒ việc lồng tiếng chết với
+    `TypeError: open() got an unexpected keyword argument 'metadata_errors'` (pip nâng PyAV mà giữ faster-whisper cũ).
+    Đọc bằng ffmpeg (trạm đã bắt buộc có) thì không phụ thuộc phiên bản PyAV / faster-whisper nữa."""
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", tep, "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                       capture_output=True, check=True)
+    return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+
+
 def demucs(vao, ra):
     """Demucs htdemucs 2 phần ⇒ <ra>/htdemucs/<tên>/{vocals,no_vocals}.wav.
     14/12/2026: gọi THẲNG API (không `python -m demucs`): từ torchaudio 2.9 `torchaudio.save` cần torchcodec ⇒ CLI demucs chết
@@ -97,7 +109,7 @@ elif mode == "nghe":
     src, lang, ra = sys.argv[2], sys.argv[3], sys.argv[4]
     m = nap_whisper("large-v3")
     goi_y = {"zh": "以下是普通话的句子，使用简体中文和标点。", "en": "The following is a technical explanation."}.get(lang)
-    segs, info = m.transcribe(src, language=None if lang == "auto" else lang, vad_filter=True, beam_size=5,
+    segs, info = m.transcribe(doc_am(src), language=None if lang == "auto" else lang, vad_filter=True, beam_size=5,
                               initial_prompt=goi_y, condition_on_previous_text=False, word_timestamps=True)
     seg = []
     for s in segs:
@@ -114,7 +126,7 @@ elif mode == "nghe-vi":
     for f in sorted(os.listdir(d)):
         if not f.endswith(".wav"):
             continue
-        segs, _ = m.transcribe(os.path.join(d, f), language="vi", beam_size=5, condition_on_previous_text=False)
+        segs, _ = m.transcribe(doc_am(os.path.join(d, f)), language="vi", beam_size=5, condition_on_previous_text=False)
         kq[f[:-4]] = {"text": " ".join(s.text.strip() for s in segs).strip()}
     json.dump(kq, open(ra, "w"), ensure_ascii=False)
     print(f"nghe-vi xong: {len(kq)} tệp")

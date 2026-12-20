@@ -1,2 +1,180 @@
-// Bài mở đầu khoá online-payments — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Thanh toán online — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Cổng Việt Nam chỉ nêu điều có trong tài liệu chính thức của cổng; pháp lý ghi trung tính, trỏ nguồn chính thức.
+ */
+export default {
+  'pay-0-8-bat-dau-tai-day': {
+    description: 'Thanh toán online là gì bằng hình ảnh người trung gian giữ tiền hộ, lịch sử từ thẻ tín dụng, PayPal, PCI DSS 2004, Stripe 2011 tới QR chuyển khoản ở Việt Nam, các bên trong một giao dịch, và bài học vụ Target 2013.',
+    en: {
+      lead: 'Welcome. "Add a payment button" sounds like an afternoon of work. In practice it is where backends lose money quietly: a callback arrives twice, a customer pays but the order stays "pending", a refund is issued twice. This lesson explains how money moves online, who the players are, and why one famous breach changed the rules for every developer who touches a card.',
+      picture: { body: '<p>Imagine buying a second-hand phone from a stranger in another city. You do not want to send money first; they do not want to ship first. So you use a <strong>trusted middleman</strong>: you hand the money to them, they tell the seller "the money has arrived", the seller ships, and the middleman passes the money on later — minus a small fee. If something goes wrong, the middleman handles the complaint.</p><p>An online payment works the same way. The payment gateway, the banks and the card network are a chain of middlemen. Your server’s job is to ask for a payment, then <em>wait for a trustworthy message</em> that says "paid" — and only then deliver what was bought.</p>' },
+      oneLine: 'an online payment is a conversation between your server and a chain of trusted middlemen (gateway, banks, card network) that ends with a signed message saying the money moved — and your system must act on that message exactly once.',
+      what: '<p>Credit cards spread from the 1950s onward, and when shopping moved to the web, sites needed a way to accept them. <strong>PayPal</strong> appeared at the end of the 1990s and let people pay with an email address instead of typing card numbers everywhere. As card theft grew, the major card brands created a shared security standard, <strong>PCI DSS 1.0</strong>, in <strong>2004</strong>; today it is maintained by the PCI Security Standards Council and version 4.0 is current. <strong>Stripe</strong> launched publicly in <strong>2011</strong> with a developer-first API that made card payments a few lines of code. In Vietnam, e-wallets (MoMo, ZaloPay), gateways such as VNPay and instant interbank transfers by <strong>VietQR</strong> code made paying by phone everyday.</p><p>The lesson every payment developer learns comes from breaches. In <strong>2013</strong>, attackers broke into the US retailer <strong>Target</strong> and stole data of about 40 million payment cards from its point-of-sale systems. The modern answer is simple to state: <em>never let card numbers touch your servers</em>. Hosted checkout pages and tokenization keep you out of most of PCI DSS scope — Chapter 9.</p>',
+      neighbors: [
+        { k: 'Bank transfer / VietQR', v: 'The buyer pushes money to your account; you must match it to an order yourself (by memo or a bank notification). Cheap, but no automatic callback by default.' },
+        { k: 'Payment gateway (VNPay, Stripe)', v: 'Collects the payment for you across cards, wallets and banks, then calls your server back with a signed result.' },
+        { k: 'E-wallet (MoMo, ZaloPay)', v: 'Money already sits in an account inside an app; the user approves in the app and the wallet notifies you.' },
+        { k: 'Accounting / invoicing', v: 'Records revenue and taxes after the fact. Payments move money; accounting explains it. Chapter 6 connects them.' },
+        { k: 'Blockchain payments', v: 'No bank to reverse a transfer — and no refunds or chargebacks either. A different trust model (see Blockchain Fundamentals).' },
+      ],
+      realWorld: [
+        { name: 'Stripe', v: 'Payment Intents model a payment as a state machine (requires action, processing, succeeded…) — the same idea you build in Chapter 1.', src: 'https://docs.stripe.com/payments/payment-intents' },
+        { name: 'VNPay', v: 'The sandbox documents a signed payment URL, a Return URL for the browser and an IPN URL for server-to-server confirmation.', src: 'https://sandbox.vnpayment.vn/apis/' },
+        { name: 'MoMo', v: 'The developer docs describe creating a payment request with a signature and receiving the result on your IPN URL.', src: 'https://developers.momo.vn/' },
+        { name: 'PCI Security Standards Council', v: 'Publishes PCI DSS, the security standard for anyone who stores, processes or transmits card data.', src: 'https://www.pcisecuritystandards.org/' },
+        { name: 'This website', v: 'cuongthai.com sells Pro membership through VietQR bank transfers matched to orders — the starting point of the capstone, which adds a gateway, a ledger and reconciliation.' },
+      ],
+      outcomes: [
+        'Draw and explain the money flow of a card payment and an e-wallet payment.',
+        'Integrate VietQR, VNPay, MoMo, ZaloPay and Stripe on their sandboxes.',
+        'Verify signatures and handle webhooks idempotently, even when late, duplicated or out of order.',
+        'Design a payment state machine and a double-entry ledger, and reconcile automatically against statements.',
+        'Handle refunds, subscriptions, renewals and reminders; keep PCI DSS scope as small as possible.',
+        'Recognise common fraud, and know which Vietnamese rules to check before selling online.',
+      ],
+      terms: [
+        { k: 'Gateway', v: 'Service that collects payments for a merchant and reports results.' },
+        { k: 'Issuer / acquirer', v: 'The buyer’s bank that issued the card / the merchant’s bank that receives the money.' },
+        { k: 'Authorize / capture / settle', v: 'Reserve the money / take it / move it between banks.' },
+        { k: 'Webhook / IPN', v: 'A server-to-server message from the gateway announcing a payment result.' },
+        { k: 'Idempotency', v: 'Processing the same message twice has the same effect as processing it once.' },
+        { k: 'PCI DSS', v: 'The card industry’s data security standard.' },
+      ],
+      summary: [
+        'A payment is a chain of middlemen ending in a signed "paid" message your system must act on exactly once.',
+        'From cards and PayPal to PCI DSS (2004), Stripe (2011) and QR transfers in Vietnam, the tools changed; the trust problem did not.',
+        'Target 2013 is why the rule is: card numbers never touch your servers.',
+      ],
+      next: '"Start here" part 2 — what you can do after this course, and how to study it.',
+    },
+    vi: {
+      lead: 'Chào bạn. "Gắn nút thanh toán" nghe như việc của một buổi chiều. Thực tế đây là chỗ backend âm thầm mất tiền nhất: callback tới hai lần, khách đã trả mà đơn vẫn "chờ", hoàn tiền bị làm hai lần. Bài này giải thích tiền chạy trên mạng thế nào, có những bên nào tham gia, và vì sao một vụ lộ dữ liệu nổi tiếng đã đổi luật cho mọi lập trình viên chạm tới thẻ.',
+      picture: { body: '<p>Hãy tưởng tượng bạn mua một chiếc điện thoại cũ của người lạ ở tỉnh khác. Bạn không muốn chuyển tiền trước; người bán không muốn gửi hàng trước. Vậy hai bên dùng một <strong>người trung gian đáng tin</strong>: bạn đưa tiền cho người đó, người đó báo người bán "tiền đã về", người bán gửi hàng, rồi trung gian chuyển tiền sau — trừ một khoản phí nhỏ. Có trục trặc thì trung gian xử lý khiếu nại.</p><p>Thanh toán online chạy y như vậy. Cổng thanh toán, các ngân hàng và tổ chức thẻ là một chuỗi trung gian. Việc của server bạn là yêu cầu thanh toán, rồi <em>chờ một tin nhắn đáng tin</em> báo "đã trả" — và chỉ khi đó mới giao thứ khách đã mua.</p>' },
+      oneLine: 'thanh toán online là cuộc nói chuyện giữa server của bạn và một chuỗi trung gian đáng tin (cổng, ngân hàng, tổ chức thẻ), kết thúc bằng một tin nhắn có chữ ký báo tiền đã chuyển — và hệ thống của bạn phải xử lý tin đó đúng một lần.',
+      what: '<p>Thẻ tín dụng phổ biến dần từ thập niên 1950, và khi mua sắm lên web, các trang cần cách nhận thẻ. <strong>PayPal</strong> xuất hiện cuối thập niên 1990, cho người ta trả tiền bằng địa chỉ email thay vì gõ số thẻ khắp nơi. Khi trộm thẻ tăng, các tổ chức thẻ lớn cùng lập ra một chuẩn bảo mật chung, <strong>PCI DSS 1.0</strong>, năm <strong>2004</strong>; nay chuẩn do Hội đồng Tiêu chuẩn Bảo mật PCI (PCI SSC) duy trì và bản 4.0 đang hiện hành. <strong>Stripe</strong> ra mắt công khai năm <strong>2011</strong> với API dành cho lập trình viên, biến thanh toán thẻ thành vài dòng code. Ở Việt Nam, ví điện tử (MoMo, ZaloPay), cổng như VNPay và chuyển khoản liên ngân hàng tức thời bằng mã <strong>VietQR</strong> đã biến trả tiền bằng điện thoại thành chuyện hằng ngày.</p><p>Bài học mà lập trình viên thanh toán nào cũng phải thuộc đến từ các vụ lộ dữ liệu. Năm <strong>2013</strong>, kẻ tấn công xâm nhập hãng bán lẻ Mỹ <strong>Target</strong> và lấy cắp dữ liệu khoảng 40 triệu thẻ thanh toán từ hệ thống máy bán hàng tại quầy. Câu trả lời hiện đại nói ra thì đơn giản: <em>không bao giờ để số thẻ chạm vào server của bạn</em>. Trang thanh toán do cổng lưu trữ và tokenization giúp bạn nằm ngoài phần lớn phạm vi PCI DSS — Chương 9.</p>',
+      neighbors: [
+        { k: 'Chuyển khoản / VietQR', v: 'Người mua tự đẩy tiền vào tài khoản của bạn; bạn phải tự khớp với đơn (theo nội dung chuyển khoản hoặc thông báo ngân hàng). Rẻ, nhưng mặc định không có callback tự động.' },
+        { k: 'Cổng thanh toán (VNPay, Stripe)', v: 'Thu tiền hộ bạn qua thẻ, ví, ngân hàng, rồi gọi lại server của bạn với kết quả có chữ ký.' },
+        { k: 'Ví điện tử (MoMo, ZaloPay)', v: 'Tiền đã nằm sẵn trong tài khoản của ứng dụng; người dùng bấm duyệt trong app và ví báo cho bạn.' },
+        { k: 'Kế toán / hoá đơn', v: 'Ghi nhận doanh thu và thuế sau khi tiền đã chạy. Thanh toán chuyển tiền; kế toán giải thích tiền. Chương 6 nối hai phần này.' },
+        { k: 'Thanh toán bằng blockchain', v: 'Không có ngân hàng đảo giao dịch — nhưng cũng không có hoàn tiền hay chargeback. Một mô hình niềm tin khác (xem Blockchain Fundamentals).' },
+      ],
+      realWorld: [
+        { name: 'Stripe', v: 'Payment Intents mô hình hoá một lần thanh toán thành máy trạng thái (cần xác thực, đang xử lý, thành công…) — đúng ý tưởng bạn dựng ở Chương 1.', src: 'https://docs.stripe.com/payments/payment-intents' },
+        { name: 'VNPay', v: 'Tài liệu sandbox mô tả URL thanh toán có chữ ký, Return URL cho trình duyệt và IPN URL để xác nhận giữa hai server.', src: 'https://sandbox.vnpayment.vn/apis/' },
+        { name: 'MoMo', v: 'Tài liệu cho lập trình viên mô tả cách tạo yêu cầu thanh toán có chữ ký và nhận kết quả ở IPN URL của bạn.', src: 'https://developers.momo.vn/' },
+        { name: 'PCI Security Standards Council', v: 'Nơi công bố PCI DSS, chuẩn bảo mật cho mọi bên lưu, xử lý hoặc truyền dữ liệu thẻ.', src: 'https://www.pcisecuritystandards.org/' },
+        { name: 'Chính trang web này', v: 'cuongthai.com bán gói Pro qua chuyển khoản VietQR rồi khớp với đơn — điểm xuất phát của dự án cuối khoá, nơi bạn thêm cổng thanh toán, sổ cái và đối soát.' },
+      ],
+      outcomes: [
+        'Vẽ và giải thích luồng tiền của một giao dịch thẻ và một giao dịch ví điện tử.',
+        'Tích hợp VietQR, VNPay, MoMo, ZaloPay và Stripe trên sandbox của từng bên.',
+        'Xác thực chữ ký và xử lý webhook idempotent, kể cả khi tới trễ, trùng hay sai thứ tự.',
+        'Thiết kế máy trạng thái thanh toán và sổ cái kép, đối soát tự động với sao kê.',
+        'Làm hoàn tiền, gói định kỳ, gia hạn và nhắc hạn; giữ phạm vi PCI DSS nhỏ nhất có thể.',
+        'Nhận diện gian lận thường gặp, và biết cần kiểm những quy định nào trước khi bán hàng online tại Việt Nam.',
+      ],
+      terms: [
+        { k: 'Cổng thanh toán (gateway)', v: 'Dịch vụ thu tiền hộ người bán và báo kết quả.' },
+        { k: 'Issuer / acquirer', v: 'Ngân hàng phát hành thẻ cho người mua / ngân hàng nhận tiền cho người bán.' },
+        { k: 'Authorize / capture / settle', v: 'Giữ chỗ tiền / lấy tiền / chuyển tiền giữa các ngân hàng.' },
+        { k: 'Webhook / IPN', v: 'Tin nhắn từ server cổng tới server bạn báo kết quả thanh toán.' },
+        { k: 'Idempotency', v: 'Xử lý cùng một tin hai lần cho kết quả như xử lý một lần.' },
+        { k: 'PCI DSS', v: 'Chuẩn bảo mật dữ liệu của ngành thẻ.' },
+      ],
+      summary: [
+        'Thanh toán là chuỗi trung gian, kết thúc bằng tin "đã trả" có chữ ký mà hệ thống phải xử lý đúng một lần.',
+        'Từ thẻ, PayPal tới PCI DSS (2004), Stripe (2011) và chuyển khoản QR ở Việt Nam, công cụ đổi; bài toán niềm tin thì không.',
+        'Vụ Target 2013 là lý do có luật: số thẻ không bao giờ chạm vào server của bạn.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, và học khoá này thế nào.',
+    },
+  },
+  'pay-0-9-bat-dau-hoc-xong': {
+    description: 'Thiếu thiết kế thanh toán đúng thì hỏng gì, khi nào không cần tự tích hợp, cần nền gì, vị trí backend fintech/TMĐT, bản đồ khoá và lộ trình api-design + postgresql + background-jobs → khoá này → solo-product.',
+    en: {
+      lead: 'Part 1 showed how money moves. This part shows what breaks when payment code is written casually, when you should not build it yourself, what to learn first, the jobs it leads to, and how to study the course.',
+      withoutIt: [
+        { title: 'Paid, but the order is still pending.', body: 'The customer closes the browser before the return page loads, so your code never hears "paid". The fix is to trust the server-to-server message (IPN/webhook), not the browser redirect — Chapters 3 and 5.' },
+        { title: 'Delivered twice, refunded twice.', body: 'Gateways retry webhooks until you answer, so the same event can arrive several times and in any order. Without idempotent handlers and an event table, you grant Pro twice or refund twice — Chapter 5.' },
+        { title: 'Money that nobody can explain.', body: 'Fees, partial refunds and payouts mean the amount in your bank never equals the sum of your orders. Without a ledger and daily reconciliation, missing money is found months later, if ever — Chapter 6.' },
+      ],
+      whenNot: '<p>You do <strong>not</strong> need to build your own payment integration when a hosted solution already fits: a payment link, a store builder with payments built in, or a marketplace that collects for you. For a very small project, a VietQR transfer matched by hand — exactly how cuongthai.com started — is perfectly reasonable. Custom integration pays off when volume grows, when you need automatic activation, subscriptions or several gateways, or when manual matching starts making mistakes. And before selling at all, check the current Vietnamese rules on e-commerce websites, invoices and tax on official sources (Chapter 11 lists them, written neutrally; rules change often).</p>',
+      prereq: [
+        { href: '/courses/api-design', title: 'API & System Design', why: 'Idempotency keys for POST (Chapter 5) and webhook design (Chapter 10) are used everywhere here.' },
+        { href: '/courses/postgresql', title: 'PostgreSQL', why: 'Transactions and constraints keep orders and the ledger consistent.' },
+        { href: '/courses/background-jobs', title: 'Queues & Background Jobs', why: 'Webhooks are processed, retried and reconciled in background jobs.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'Labs use an Express starter app (a Spring Boot version is also provided).' },
+      ],
+      jobs: '<p>Payment skills are wanted by <strong>e-commerce and fintech backend</strong> teams, by companies selling subscriptions (SaaS, education, media), and by agencies that add payments to client sites. Typical tasks: integrating a new gateway, fixing reconciliation gaps, building refunds and subscriptions, and passing a security review. Interviewers like to ask: "how do you make sure a customer is charged once?", "what if the webhook never arrives?", and "why store money as integers?". The skill also pays off if you build your own product — the next step in the path is Solo Product.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Do the chapters in order; the starter app gains a state machine, then gateways, then webhooks, then a ledger.',
+        'Use only sandbox accounts and test cards — never real cards or real money (lesson 0.1).',
+        'For each gateway, draw the sequence diagram before writing code, then compare it with what your logs show.',
+        'Test the nasty cases on purpose: duplicate, late and missing webhooks, timeouts and partial refunds.',
+      ],
+      related: [
+        { href: '/courses/solo-product', title: 'Solo Product', why: 'After: pricing, plans and actually selling something you built.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Alongside Chapter 9: protecting the checkout page and secrets.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'Alongside Chapter 11: customer data and payment records.' },
+        { href: '/courses/system-design', title: 'System Design in Practice', why: 'Alongside Chapter 6: ledgers and wallets at the design level.' },
+      ],
+      projects: [
+        'Pro plan payments for a site like cuongthai.com: plans, orders, ledger, entitlements, two gateways (the capstone).',
+        'A webhook inbox service that verifies signatures, stores every event once and replays them safely.',
+        'A daily reconciliation job that compares the ledger with a gateway report and flags differences.',
+        'A subscription system with trial, renewal reminders, grace period and cancellation.',
+        'A VietQR checkout that generates a QR per order and confirms transfers by memo automatically.',
+      ],
+      summary: [
+        'Careless payment code leaves paid orders pending, delivers twice and loses track of money.',
+        'Learn API Design, PostgreSQL and Background Jobs first; continue with Solo Product.',
+        'The course goes from flows and state machines through gateways, webhooks, ledgers, refunds, subscriptions, security, fraud and law.',
+      ],
+      next: 'Lesson 0.1 — the lab: sandbox accounts, a tunnel for webhooks and the starter app.',
+    },
+    vi: {
+      lead: 'Phần 1 cho thấy tiền chạy thế nào. Phần này chỉ ra cái gì hỏng khi viết code thanh toán qua loa, khi nào không nên tự làm, cần học gì trước, nghề nào đang cần, và học khoá này ra sao.',
+      withoutIt: [
+        { title: 'Đã trả tiền mà đơn vẫn "chờ".', body: 'Khách đóng trình duyệt trước khi trang trả về tải xong, nên code của bạn không bao giờ nghe được "đã trả". Cách sửa là tin tin nhắn giữa hai server (IPN/webhook), không tin lần chuyển hướng của trình duyệt — Chương 3 và 5.' },
+        { title: 'Giao hai lần, hoàn tiền hai lần.', body: 'Cổng gửi lại webhook tới khi bạn trả lời, nên cùng một sự kiện có thể tới nhiều lần, theo bất kỳ thứ tự nào. Không có xử lý idempotent và bảng sự kiện thì bạn kích hoạt Pro hai lần hoặc hoàn tiền hai lần — Chương 5.' },
+        { title: 'Tiền không ai giải thích được.', body: 'Phí, hoàn một phần và các đợt chuyển tiền về khiến số tiền trong ngân hàng không bao giờ bằng tổng các đơn. Không có sổ cái và đối soát hằng ngày thì tiền thiếu chỉ được phát hiện sau nhiều tháng, hoặc không bao giờ — Chương 6.' },
+      ],
+      whenNot: '<p>Bạn <strong>không</strong> cần tự tích hợp thanh toán khi đã có giải pháp dựng sẵn vừa đủ: link thanh toán, công cụ dựng cửa hàng có sẵn thanh toán, hoặc sàn thu tiền hộ. Với dự án rất nhỏ, chuyển khoản VietQR rồi khớp bằng tay — đúng như cuongthai.com lúc đầu — là hoàn toàn hợp lý. Tự tích hợp chỉ đáng khi lượng đơn tăng, khi cần kích hoạt tự động, gói định kỳ hay nhiều cổng, hoặc khi khớp tay bắt đầu sai. Và trước khi bán bất cứ thứ gì, hãy kiểm quy định hiện hành của Việt Nam về website TMĐT, hoá đơn và thuế trên nguồn chính thức (Chương 11 liệt kê, ghi trung tính; quy định thay đổi thường xuyên).</p>',
+      prereq: [
+        { href: '/courses/api-design', title: 'API & System Design', why: 'Idempotency key cho POST (Chương 5) và thiết kế webhook (Chương 10) được dùng khắp khoá này.' },
+        { href: '/courses/postgresql', title: 'PostgreSQL', why: 'Giao dịch và ràng buộc giữ cho đơn hàng và sổ cái luôn khớp.' },
+        { href: '/courses/background-jobs', title: 'Queues & Background Jobs', why: 'Webhook được xử lý, thử lại và đối soát trong job chạy nền.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'Lab dùng ứng dụng khởi đầu Express (có kèm bản Spring Boot).' },
+      ],
+      jobs: '<p>Kỹ năng thanh toán được cần ở các nhóm <strong>backend TMĐT và fintech</strong>, ở công ty bán gói thuê bao (SaaS, giáo dục, nội dung), và ở công ty dịch vụ gắn thanh toán cho website khách hàng. Việc thường gặp: tích hợp cổng mới, sửa chỗ đối soát lệch, làm hoàn tiền và gói định kỳ, qua được buổi soát bảo mật. Người phỏng vấn hay hỏi: "làm sao đảm bảo khách chỉ bị trừ tiền một lần?", "nếu webhook không bao giờ tới thì sao?", "vì sao lưu tiền bằng số nguyên?". Kỹ năng này còn đáng giá khi bạn tự làm sản phẩm — bước tiếp theo trong lộ trình là Solo Product.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Học theo thứ tự chương; ứng dụng khởi đầu lần lượt có máy trạng thái, rồi cổng, rồi webhook, rồi sổ cái.',
+        'Chỉ dùng tài khoản sandbox và thẻ thử — không bao giờ dùng thẻ hay tiền thật (bài 0.1).',
+        'Với mỗi cổng, vẽ sơ đồ tuần tự trước khi viết code, rồi so với những gì log ghi lại.',
+        'Cố ý thử các ca khó: webhook trùng, trễ, mất, hết thời gian chờ và hoàn tiền một phần.',
+      ],
+      related: [
+        { href: '/courses/solo-product', title: 'Solo Product', why: 'Học sau: định giá, thiết kế gói và thật sự bán thứ mình làm ra.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Học kèm Chương 9: bảo vệ trang thanh toán và bí mật.' },
+        { href: '/courses/privacy-data-law', title: 'Luật bảo vệ dữ liệu', why: 'Học kèm Chương 11: dữ liệu khách hàng và hồ sơ thanh toán.' },
+        { href: '/courses/system-design', title: 'System Design in Practice', why: 'Học kèm Chương 6: sổ cái và ví ở mức thiết kế.' },
+      ],
+      projects: [
+        'Thanh toán gói Pro cho một website giống cuongthai.com: gói, đơn, sổ cái, quyền lợi, hai cổng (dự án cuối khoá).',
+        'Dịch vụ "hộp thư webhook": kiểm chữ ký, lưu mỗi sự kiện đúng một lần và phát lại an toàn.',
+        'Job đối soát hằng ngày so sổ cái với báo cáo của cổng và đánh dấu chỗ lệch.',
+        'Hệ thống gói thuê bao có dùng thử, nhắc gia hạn, thời gian ân hạn và huỷ gói.',
+        'Trang thanh toán VietQR sinh mã QR cho từng đơn và tự xác nhận chuyển khoản theo nội dung.',
+      ],
+      summary: [
+        'Code thanh toán qua loa làm đơn đã trả vẫn "chờ", giao hai lần và mất dấu tiền.',
+        'Học trước API Design, PostgreSQL và Background Jobs; học tiếp Solo Product.',
+        'Khoá đi từ luồng và máy trạng thái qua cổng, webhook, sổ cái, hoàn tiền, gói định kỳ, bảo mật, gian lận tới pháp lý.',
+      ],
+      next: 'Bài 0.1 — phòng lab: tài khoản sandbox, đường hầm nhận webhook và ứng dụng khởi đầu.',
+    },
+  },
+};

@@ -1,2 +1,194 @@
-// Bài mở đầu khoá rag-vector-search — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá RAG, Embeddings & Vector Search — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng sự kiện kiểm được ở nguồn chính thống (bài báo arXiv, repo/tài liệu của chính dự án); không có số đo nào tự đặt ra.
+ */
+export default {
+  'rag-0-8-bat-dau-tai-day': {
+    description: 'RAG là gì bằng hình ảnh thi được mở tài liệu, vì sao "dán cả kho vào prompt" hết tác dụng, lịch sử từ tìm kiếm cổ điển tới bài báo RAG 2020, và hệ thống thật đang dùng pgvector, FAISS.',
+    en: {
+      lead: 'Welcome. You already know how to call an LLM from code (the LLM Apps course). The next question every real product hits is: <em>how do I make it answer from MY documents</em> — the company handbook, the course notes, last week’s tickets — and not from whatever it half-remembers? This lesson explains, without code yet, what RAG is, where it came from, and why the obvious shortcut stops working.',
+      picture: { body: '<p>Think of two kinds of exam. In a <strong>closed-book exam</strong> the student answers from memory: fluent, confident, and sometimes wrong in ways that sound right. In an <strong>open-book exam</strong> the student first flips to the right pages, reads them, and then writes the answer — and can even write "see page 42" next to it.</p><p>An LLM on its own is the closed-book student: it only knows what was in its training data, up to a cut-off date, and it never saw your private files. <strong>RAG</strong> turns it into the open-book student. Before the model answers, your code <em>searches</em> your documents, picks the few passages that matter, and puts them into the prompt with the question. The model writes from those passages and cites them.</p>' },
+      oneLine: 'RAG (Retrieval-Augmented Generation) means: first retrieve the passages of your own data that are relevant to the question, then let the LLM generate an answer grounded in those passages — no retraining of the model needed.',
+      what: '<p>Searching text is old. Classic search engines rank documents by matching words; the <strong>BM25</strong> ranking formula from the 1990s still powers many of them, including the full-text search of Elasticsearch. What changed is <strong>embeddings</strong>: in 2013 Google researchers published <strong>word2vec</strong>, which turns words into vectors so that similar meanings sit close together; later models do the same for whole sentences and paragraphs. Searching "by meaning" became a nearest-neighbour search over vectors, and fast approximate indexes such as <strong>HNSW</strong> (paper published 2016) made it practical for millions of chunks.</p><p>The name <strong>RAG</strong> comes from a 2020 paper by Lewis et al. at Facebook AI Research, "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (arXiv 2005.11401), which joined a retriever and a text generator into one system. When ChatGPT arrived at the end of 2022 and companies wanted chatbots over their own documents, this pattern became the default way to do it.</p>',
+      neighbors: [
+        { k: 'Pasting everything into the prompt', v: 'Works for a few pages. But the context window has a limit, you pay for every token on every question, and research ("Lost in the Middle", 2023) found models use information in the middle of a very long prompt less reliably. RAG sends only the few passages that matter.' },
+        { k: 'Fine-tuning', v: 'Changes the model’s weights to teach it a style, format or skill. It is a poor way to store facts that change weekly, and it cannot cite a source. RAG keeps facts outside the model, where you can update or delete them.' },
+        { k: 'Keyword search (full-text)', v: 'Finds exact words fast — great for error codes, names, product IDs. Vector search finds meaning ("refund" ≈ "money back"). This course combines both: hybrid search.' },
+        { k: 'Vector database', v: 'Just the storage-and-search part of RAG. This course uses <code>pgvector</code> inside the PostgreSQL you already know; dedicated databases (Qdrant, Milvus, Weaviate) are compared in Chapter 3.' },
+      ],
+      realWorld: [
+        { name: 'pgvector', v: 'Open-source PostgreSQL extension that adds a vector column type, distance operators and HNSW/IVFFlat indexes — the store used throughout this course.', src: 'https://github.com/pgvector/pgvector' },
+        { name: 'Meta — FAISS', v: 'Meta’s open-source library for fast similarity search over large sets of vectors; many vector databases borrow its ideas.', src: 'https://github.com/facebookresearch/faiss' },
+        { name: 'Anthropic — Contextual Retrieval', v: 'A public write-up of a RAG technique (adding context to each chunk before embedding, combined with BM25 and reranking) — the same building blocks as Chapters 2, 5 and 6.', src: 'https://www.anthropic.com/news/contextual-retrieval' },
+        { name: 'Supabase — AI & Vectors', v: 'A hosted Postgres platform that documents building semantic search and RAG on pgvector, showing that "vectors in Postgres" is a mainstream production choice.', src: 'https://supabase.com/docs/guides/ai' },
+        { name: 'This website', v: 'cuongthai.com runs PostgreSQL with the pgvector extension on its own server, so the labs here use the same kind of stack a real site uses — not a toy in-memory list.' },
+      ],
+      outcomes: [
+        'Explain embeddings and RAG in plain words, and say when RAG is the wrong tool.',
+        'Choose an embedding model by cost and quality, and pick a similarity measure (cosine, dot product).',
+        'Chunk documents so meaning is not cut in half, and attach metadata to every chunk.',
+        'Install pgvector, choose between HNSW and IVFFlat, and query it from Prisma and raw SQL.',
+        'Build hybrid search (vector + PostgreSQL full-text) and rerank the results with a cross-encoder.',
+        'Make the LLM cite its sources, detect unsupported claims, and measure quality with a golden question set (recall@k, LLM-as-judge).',
+      ],
+      terms: [
+        { k: 'Embedding', v: 'A list of numbers (a vector) that represents the meaning of a text; similar meanings give nearby vectors.' },
+        { k: 'Chunk', v: 'A small piece of a document (a few paragraphs) that is embedded and retrieved on its own.' },
+        { k: 'Retrieval', v: 'Finding the chunks most relevant to a question, before the LLM writes anything.' },
+        { k: 'Grounding', v: 'Making an answer rely only on the retrieved sources, ideally with citations.' },
+        { k: 'Context window', v: 'The maximum amount of text (in tokens) a model can read in one request.' },
+        { k: 'ANN index (HNSW, IVFFlat)', v: 'A data structure that finds approximately nearest vectors fast, instead of comparing against every row.' },
+      ],
+      summary: [
+        'RAG turns the LLM into an open-book student: search your data first, then answer from what was found, with citations.',
+        'Pasting everything into the prompt is expensive and gets less reliable as it grows; fine-tuning is for behaviour, not changing facts.',
+        'The name comes from Lewis et al. 2020; embeddings (word2vec 2013) and HNSW (2016) made semantic search practical. pgvector puts it inside PostgreSQL.',
+      ],
+      next: '"Start here" part 2 — RAG versus fine-tuning, what goes wrong without grounding, and the map of the whole course.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn đã biết gọi LLM từ code (khoá LLM Apps). Câu hỏi tiếp theo mà sản phẩm thật nào cũng gặp là: <em>làm sao để nó trả lời dựa trên tài liệu CỦA MÌNH</em> — sổ tay công ty, ghi chú môn học, ticket tuần trước — chứ không phải dựa trên những gì nó nhớ lơ mơ? Bài này giải thích, chưa cần code, RAG là gì, từ đâu ra, và vì sao cách tắt hiển nhiên nhất lại hết tác dụng.',
+      picture: { body: '<p>Hãy nghĩ tới hai kiểu thi. Thi <strong>đóng tài liệu</strong>: sinh viên trả lời theo trí nhớ — trôi chảy, tự tin, và đôi khi sai mà nghe vẫn rất có lý. Thi <strong>mở tài liệu</strong>: sinh viên lật tới đúng trang, đọc, rồi mới viết câu trả lời — còn ghi được "xem trang 42" bên cạnh.</p><p>LLM đứng một mình là sinh viên thi đóng tài liệu: nó chỉ biết những gì có trong dữ liệu huấn luyện, tới một mốc thời gian, và chưa bao giờ thấy tệp riêng của bạn. <strong>RAG</strong> biến nó thành sinh viên thi mở tài liệu. Trước khi model trả lời, code của bạn <em>tìm</em> trong tài liệu, chọn vài đoạn liên quan, rồi đặt chúng vào prompt cùng câu hỏi. Model viết dựa trên các đoạn đó và trích nguồn.</p>' },
+      oneLine: 'RAG (Retrieval-Augmented Generation) nghĩa là: trước hết lấy ra những đoạn dữ liệu của chính bạn liên quan tới câu hỏi, rồi để LLM sinh câu trả lời bám vào các đoạn đó — không cần huấn luyện lại model.',
+      what: '<p>Tìm kiếm văn bản thì đã có từ lâu. Máy tìm kiếm cổ điển xếp hạng tài liệu theo từ khớp; công thức xếp hạng <strong>BM25</strong> từ thập niên 1990 vẫn chạy trong rất nhiều hệ thống, kể cả full-text search của Elasticsearch. Điều thay đổi là <strong>embedding</strong>: năm 2013 các nhà nghiên cứu Google công bố <strong>word2vec</strong>, biến từ thành vector sao cho nghĩa gần nhau thì nằm gần nhau; các model sau làm điều tương tự cho cả câu, cả đoạn văn. Tìm "theo nghĩa" trở thành bài toán tìm hàng xóm gần nhất trên vector, và các index xấp xỉ nhanh như <strong>HNSW</strong> (bài báo công bố 2016) giúp làm được với hàng triệu đoạn.</p><p>Cái tên <strong>RAG</strong> đến từ bài báo năm 2020 của Lewis và cộng sự ở Facebook AI Research, "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks" (arXiv 2005.11401), ghép một bộ truy xuất với một bộ sinh văn bản thành một hệ. Khi ChatGPT ra mắt cuối năm 2022 và các công ty muốn có chatbot trên tài liệu riêng, mẫu này trở thành cách làm mặc định.</p>',
+      neighbors: [
+        { k: 'Dán hết vào prompt', v: 'Được với vài trang. Nhưng context window có giới hạn, bạn trả tiền cho mọi token ở mọi câu hỏi, và nghiên cứu ("Lost in the Middle", 2023) cho thấy model dùng thông tin nằm giữa một prompt rất dài kém tin cậy hơn. RAG chỉ gửi vài đoạn thật sự liên quan.' },
+        { k: 'Fine-tune', v: 'Đổi trọng số model để dạy nó một văn phong, định dạng hay kỹ năng. Đó là cách tồi để chứa những sự kiện thay đổi hằng tuần, và nó không trích được nguồn. RAG giữ sự kiện bên ngoài model, nơi bạn sửa hay xoá được.' },
+        { k: 'Tìm theo từ khoá (full-text)', v: 'Tìm đúng từ, rất nhanh — hợp với mã lỗi, tên riêng, mã sản phẩm. Vector search tìm theo nghĩa ("hoàn tiền" ≈ "trả lại tiền"). Khoá này kết hợp cả hai: tìm kiếm lai.' },
+        { k: 'Vector database', v: 'Chỉ là phần lưu và tìm của RAG. Khoá này dùng <code>pgvector</code> ngay trong PostgreSQL bạn đã học; các database chuyên dụng (Qdrant, Milvus, Weaviate) được so sánh ở Chương 3.' },
+      ],
+      realWorld: [
+        { name: 'pgvector', v: 'Extension mã nguồn mở cho PostgreSQL, thêm kiểu cột vector, toán tử khoảng cách và index HNSW/IVFFlat — kho dùng suốt khoá này.', src: 'https://github.com/pgvector/pgvector' },
+        { name: 'Meta — FAISS', v: 'Thư viện mã nguồn mở của Meta để tìm kiếm tương đồng nhanh trên tập vector lớn; nhiều vector database mượn ý tưởng từ đây.', src: 'https://github.com/facebookresearch/faiss' },
+        { name: 'Anthropic — Contextual Retrieval', v: 'Bài viết công khai về một kỹ thuật RAG (thêm ngữ cảnh cho từng đoạn trước khi nhúng, kết hợp BM25 và rerank) — đúng những viên gạch của Chương 2, 5 và 6.', src: 'https://www.anthropic.com/news/contextual-retrieval' },
+        { name: 'Supabase — AI & Vectors', v: 'Nền tảng Postgres có sẵn, có tài liệu dựng semantic search và RAG trên pgvector — cho thấy "vector trong Postgres" là lựa chọn phổ biến trên production.', src: 'https://supabase.com/docs/guides/ai' },
+        { name: 'Chính trang web này', v: 'cuongthai.com chạy PostgreSQL có extension pgvector trên máy chủ của mình, nên lab ở đây dùng đúng kiểu hạ tầng một trang thật đang dùng — không phải một danh sách đồ chơi trong bộ nhớ.' },
+      ],
+      outcomes: [
+        'Giải thích embedding và RAG bằng lời đời thường, và biết khi nào RAG là công cụ sai.',
+        'Chọn model embedding theo chi phí và chất lượng, chọn độ đo tương đồng (cosine, dot product).',
+        'Chia nhỏ tài liệu sao cho không cắt đôi ý, và gắn metadata cho từng đoạn.',
+        'Cài pgvector, chọn giữa HNSW và IVFFlat, truy vấn qua Prisma và SQL thô.',
+        'Dựng tìm kiếm lai (vector + full-text của PostgreSQL) và rerank kết quả bằng cross-encoder.',
+        'Buộc LLM trích nguồn, phát hiện khẳng định không có căn cứ, và đo chất lượng bằng bộ câu hỏi mẫu (recall@k, LLM làm giám khảo).',
+      ],
+      terms: [
+        { k: 'Embedding', v: 'Một dãy số (vector) biểu diễn nghĩa của một đoạn chữ; nghĩa gần nhau cho vector gần nhau.' },
+        { k: 'Chunk', v: 'Một mẩu nhỏ của tài liệu (vài đoạn văn) được nhúng và truy xuất riêng.' },
+        { k: 'Retrieval (truy xuất)', v: 'Tìm các đoạn liên quan nhất tới câu hỏi, trước khi LLM viết chữ nào.' },
+        { k: 'Grounding (bám nguồn)', v: 'Làm cho câu trả lời chỉ dựa trên nguồn đã lấy ra, tốt nhất là kèm trích dẫn.' },
+        { k: 'Context window', v: 'Lượng chữ tối đa (tính bằng token) model đọc được trong một request.' },
+        { k: 'Index ANN (HNSW, IVFFlat)', v: 'Cấu trúc dữ liệu tìm vector gần nhất một cách xấp xỉ mà nhanh, thay vì so với từng dòng.' },
+      ],
+      summary: [
+        'RAG biến LLM thành sinh viên thi mở tài liệu: tìm trong dữ liệu của bạn trước, rồi trả lời dựa trên thứ tìm được, kèm trích nguồn.',
+        'Dán hết vào prompt thì đắt và càng dài càng kém tin cậy; fine-tune dùng để dạy hành vi, không phải để chứa sự kiện hay đổi.',
+        'Tên gọi đến từ Lewis và cộng sự 2020; embedding (word2vec 2013) và HNSW (2016) làm semantic search khả thi. pgvector đưa nó vào PostgreSQL.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — RAG so với fine-tune, chuyện gì hỏng khi không bám nguồn, và bản đồ toàn khoá.',
+    },
+  },
+  'rag-0-9-bat-dau-khi-khong-co': {
+    description: 'Khi nào RAG đủ và khi nào cần fine-tune, chuyện thật chatbot bịa vì không có nguồn (Mata v. Avianca 2023, Air Canada 2024), cần học gì trước, đi làm việc gì, bản đồ khoá và đề tài dự án.',
+    en: {
+      lead: 'Part 1 showed what RAG is. This part answers two practical questions — <em>RAG or fine-tuning?</em> and <em>what actually breaks when answers are not grounded?</em> — then gives you the prerequisites, the jobs, the course map and a study plan.',
+      withoutIt: [
+        { title: 'A confident answer with no source.', body: 'In 2023, in the US case <em>Mata v. Avianca</em>, lawyers filed a brief citing court decisions that ChatGPT had invented; the judge sanctioned them. The model was not "lying" — it was writing closed-book. A system that must cite retrieved passages, and refuses when nothing relevant is found, makes this failure visible instead of hidden.' },
+        { title: 'The company is responsible for what its bot says.', body: 'In 2024 a Canadian tribunal (<em>Moffatt v. Air Canada</em>) ordered Air Canada to compensate a customer after its website chatbot gave wrong information about bereavement fares. Answers grounded in the current, official policy document — with a link to it — are the basic defence.' },
+        { title: 'Old documents keep answering.', body: 'If you stuffed last year’s price list into a fine-tuned model, it keeps quoting it. With RAG you re-index or delete the chunk and the next answer changes. Chapter 9 covers incremental indexing and removing stale content.' },
+        { title: 'Search finds the wrong passage.', body: 'Most "the AI is dumb" complaints in RAG are really retrieval failures: the right paragraph was never in the prompt. That is why this course measures retrieval separately (recall@k) before judging the final answer.' },
+      ],
+      whenNot: '<p>You do <strong>not</strong> need RAG when the whole knowledge base fits comfortably in one prompt and rarely changes (a two-page FAQ: just include it), or when the task is about <em>behaviour</em> rather than facts — a fixed output format, a tone of voice, classifying tickets. That is prompt design, or fine-tuning (the Deep Learning course, Chapter 8). The rough rule used in this course: <strong>facts that change → RAG; skills and style → prompt or fine-tune</strong>. The two also combine: a fine-tuned model can still read retrieved passages.</p>',
+      prereq: [
+        { href: '/courses/llm-apps', title: 'LLM Apps', why: 'Required: calling an LLM API, streaming and structured output — RAG is built on top of them.' },
+        { href: '/courses/postgresql', title: 'PostgreSQL', why: 'SELECT, JOIN and indexes; pgvector and full-text search are PostgreSQL features.' },
+        { href: '/courses/prisma-orm', title: 'Prisma ORM', why: 'Recommended: Chapter 4 models chunks in Prisma and drops to raw SQL for vector queries.' },
+        { href: '/courses/typescript', title: 'TypeScript', why: 'The sample pipeline and API are written in TypeScript on Node.js.' },
+      ],
+      jobs: '<p>RAG is the most common first AI feature companies build, so it appears in <strong>AI engineer</strong>, <strong>backend developer (AI features)</strong> and <strong>search engineer</strong> job descriptions: internal knowledge assistants, support bots over help-centre articles, search over contracts or course material. Typical interview questions: "How would you chunk these documents?", "Why did your RAG return the wrong passage, and how would you measure it?", "RAG or fine-tuning for this use case?", "How do you stop the model inventing citations?"</p>',
+      roadmap: true,
+      studyPlan: [
+        'Pick one real document set on day one (your course notes, a product manual, a set of public regulations) and use it in every chapter.',
+        'Write 20–30 questions with the correct passage for each before Chapter 2 — this golden set is what lets you measure every later change.',
+        'Change one thing at a time (chunk size, index, hybrid weight, reranker) and record recall@k before and after.',
+        'Always look at the retrieved chunks, not only the final answer — most bugs are visible there.',
+      ],
+      related: [
+        { href: '/courses/ai-agents', title: 'AI Agents & LLM Evaluation', why: 'After: retrieval becomes one tool an agent can call; deeper LLM-as-judge evaluation.' },
+        { href: '/courses/search-elasticsearch', title: 'Search & Elasticsearch', why: 'Alongside: BM25, analyzers and relevance tuning for the keyword half of hybrid search.' },
+        { href: '/courses/mlops-llmops', title: 'MLOps & LLMOps', why: 'After: tracing, online evaluation and cost tracking for a RAG system in production.' },
+        { href: '/courses/deep-learning', title: 'Deep Learning with PyTorch', why: 'Optional: how embedding models and transformers work inside, and fine-tuning when RAG is not enough.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Law', why: 'Alongside: what you may index, per-user access to chunks, and deleting personal data on request.' },
+      ],
+      projects: [
+        'Q&amp;A over your university course notes, answering with citations to the exact page.',
+        'A support assistant over a product’s public help articles that refuses when no source is found.',
+        'Search over public Vietnamese legal documents with hybrid search (exact article numbers + meaning).',
+        'An internal "ask the handbook" bot where each user only retrieves chunks they are allowed to see.',
+        'A RAG quality dashboard: golden set, recall@k per change, and LLM-judge scores over time.',
+      ],
+      terms: [
+        { k: 'Hybrid search', v: 'Combining vector search with keyword (full-text) search, e.g. with reciprocal rank fusion.' },
+        { k: 'Reranker / cross-encoder', v: 'A model that re-scores the top candidates by reading question and passage together.' },
+        { k: 'Golden set', v: 'A fixed list of questions with known correct passages/answers, used to measure changes.' },
+        { k: 'recall@k', v: 'Share of questions whose correct passage appears in the top k retrieved results.' },
+      ],
+      summary: [
+        'Facts that change → RAG; behaviour and style → prompt or fine-tune. They can be combined.',
+        'Ungrounded bots cause real damage (Mata v. Avianca 2023, Moffatt v. Air Canada 2024); citations and refusing without a source are the defence.',
+        'Learn LLM Apps and PostgreSQL first; measure retrieval separately from the answer, one change at a time.',
+      ],
+      next: 'Lesson 0.1 — what embeddings are, intuitively.',
+    },
+    vi: {
+      lead: 'Phần 1 cho biết RAG là gì. Phần này trả lời hai câu hỏi thực tế — <em>RAG hay fine-tune?</em> và <em>khi câu trả lời không bám nguồn thì cái gì thật sự hỏng?</em> — rồi đưa bạn kiến thức cần có trước, công việc, bản đồ khoá và cách học.',
+      withoutIt: [
+        { title: 'Trả lời tự tin mà không có nguồn.', body: 'Năm 2023, trong vụ <em>Mata v. Avianca</em> ở Mỹ, luật sư nộp bản lập luận trích những bản án do ChatGPT bịa ra; thẩm phán đã xử phạt họ. Model không "nói dối" — nó đang thi đóng tài liệu. Một hệ thống buộc phải trích đoạn đã truy xuất, và từ chối khi không tìm thấy gì liên quan, làm lỗi này lộ ra thay vì bị giấu đi.' },
+        { title: 'Công ty chịu trách nhiệm cho lời chatbot nói.', body: 'Năm 2024 một cơ quan tài phán ở Canada (vụ <em>Moffatt v. Air Canada</em>) buộc Air Canada bồi thường cho một khách hàng sau khi chatbot trên website đưa thông tin sai về giá vé tang lễ. Câu trả lời bám vào văn bản chính sách hiện hành — kèm đường dẫn tới nó — là lớp phòng thủ cơ bản.' },
+        { title: 'Tài liệu cũ vẫn tiếp tục trả lời.', body: 'Nếu bạn nhồi bảng giá năm ngoái vào một model đã fine-tune, nó cứ thế trích lại. Với RAG, bạn đánh index lại hoặc xoá đoạn đó và câu trả lời kế tiếp thay đổi ngay. Chương 9 dạy đánh index tăng dần và loại bỏ nội dung cũ.' },
+        { title: 'Tìm nhầm đoạn.', body: 'Phần lớn lời than "AI ngu quá" trong RAG thật ra là lỗi truy xuất: đoạn đúng chưa từng nằm trong prompt. Vì vậy khoá này đo khâu tìm kiếm riêng (recall@k) trước khi chấm câu trả lời cuối.' },
+      ],
+      whenNot: '<p>Bạn <strong>không</strong> cần RAG khi toàn bộ kiến thức nằm gọn trong một prompt và hiếm khi đổi (một trang FAQ hai trang: cứ đưa thẳng vào), hoặc khi bài toán là về <em>hành vi</em> chứ không phải sự kiện — định dạng đầu ra cố định, giọng văn, phân loại ticket. Đó là việc của thiết kế prompt, hoặc fine-tune (khoá Deep Learning, Chương 8). Quy tắc thô dùng trong khoá: <strong>sự kiện hay thay đổi → RAG; kỹ năng và văn phong → prompt hoặc fine-tune</strong>. Hai thứ còn kết hợp được: model đã fine-tune vẫn đọc được các đoạn truy xuất.</p>',
+      prereq: [
+        { href: '/courses/llm-apps', title: 'LLM Apps', why: 'Bắt buộc: gọi API LLM, streaming và structured output — RAG dựng trên chúng.' },
+        { href: '/courses/postgresql', title: 'PostgreSQL', why: 'SELECT, JOIN và index; pgvector và full-text search đều là tính năng của PostgreSQL.' },
+        { href: '/courses/prisma-orm', title: 'Prisma ORM', why: 'Nên có: Chương 4 mô hình hoá chunk bằng Prisma và xuống SQL thô cho truy vấn vector.' },
+        { href: '/courses/typescript', title: 'TypeScript', why: 'Pipeline và API mẫu viết bằng TypeScript trên Node.js.' },
+      ],
+      jobs: '<p>RAG là tính năng AI đầu tiên mà công ty hay làm nhất, nên nó xuất hiện trong mô tả công việc <strong>AI engineer</strong>, <strong>backend developer (mảng tính năng AI)</strong> và <strong>search engineer</strong>: trợ lý tra cứu tài liệu nội bộ, bot hỗ trợ dựa trên bài trợ giúp, tìm kiếm trong hợp đồng hay tài liệu khoá học. Câu hỏi phỏng vấn hay gặp: "Bạn chia nhỏ bộ tài liệu này thế nào?", "Vì sao RAG của bạn trả nhầm đoạn, và đo thế nào?", "Trường hợp này nên RAG hay fine-tune?", "Làm sao để model không bịa trích dẫn?"</p>',
+      roadmap: true,
+      studyPlan: [
+        'Chọn một bộ tài liệu thật ngay ngày đầu (ghi chú môn học, sách hướng dẫn sản phẩm, một bộ văn bản quy định công khai) và dùng nó ở mọi chương.',
+        'Trước Chương 2, viết 20–30 câu hỏi kèm đoạn đúng cho từng câu — bộ câu hỏi mẫu này là thứ cho phép bạn đo mọi thay đổi về sau.',
+        'Mỗi lần chỉ đổi một thứ (cỡ chunk, index, trọng số tìm kiếm lai, reranker) và ghi recall@k trước và sau.',
+        'Luôn nhìn các chunk đã truy xuất, không chỉ câu trả lời cuối — phần lớn lỗi lộ ra ở đó.',
+      ],
+      related: [
+        { href: '/courses/ai-agents', title: 'AI Agents & LLM Evaluation', why: 'Học sau: truy xuất trở thành một tool mà agent gọi được; đánh giá bằng LLM-as-judge sâu hơn.' },
+        { href: '/courses/search-elasticsearch', title: 'Search & Elasticsearch', why: 'Học kèm: BM25, analyzer và tinh chỉnh độ liên quan cho nửa từ khoá của tìm kiếm lai.' },
+        { href: '/courses/mlops-llmops', title: 'MLOps & LLMOps', why: 'Học sau: tracing, đánh giá trực tuyến và theo dõi chi phí cho hệ RAG trên production.' },
+        { href: '/courses/deep-learning', title: 'Deep Learning with PyTorch', why: 'Tuỳ chọn: bên trong model embedding và transformer, và fine-tune khi RAG không đủ.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Law', why: 'Học kèm: được phép đánh index gì, quyền truy cập chunk theo người dùng, xoá dữ liệu cá nhân khi được yêu cầu.' },
+      ],
+      projects: [
+        'Hỏi–đáp trên ghi chú môn học ở trường, trả lời kèm trích dẫn tới đúng trang.',
+        'Trợ lý hỗ trợ dựa trên các bài trợ giúp công khai của một sản phẩm, biết từ chối khi không có nguồn.',
+        'Tìm kiếm văn bản pháp luật Việt Nam công khai bằng tìm kiếm lai (số điều luật chính xác + theo nghĩa).',
+        'Bot "hỏi sổ tay" nội bộ, mỗi người dùng chỉ truy xuất được chunk mình có quyền xem.',
+        'Dashboard chất lượng RAG: bộ câu hỏi mẫu, recall@k theo từng thay đổi, điểm giám khảo LLM theo thời gian.',
+      ],
+      terms: [
+        { k: 'Tìm kiếm lai (hybrid search)', v: 'Kết hợp vector search với tìm theo từ khoá (full-text), ví dụ bằng reciprocal rank fusion.' },
+        { k: 'Reranker / cross-encoder', v: 'Model chấm lại các ứng viên đứng đầu bằng cách đọc câu hỏi và đoạn văn cùng lúc.' },
+        { k: 'Golden set', v: 'Danh sách câu hỏi cố định có sẵn đoạn/câu trả lời đúng, dùng để đo các thay đổi.' },
+        { k: 'recall@k', v: 'Tỉ lệ câu hỏi có đoạn đúng nằm trong k kết quả truy xuất đầu tiên.' },
+      ],
+      summary: [
+        'Sự kiện hay thay đổi → RAG; hành vi và văn phong → prompt hoặc fine-tune. Hai thứ kết hợp được.',
+        'Bot không bám nguồn gây thiệt hại thật (Mata v. Avianca 2023, Moffatt v. Air Canada 2024); trích nguồn và từ chối khi không có nguồn là lớp phòng thủ.',
+        'Học LLM Apps và PostgreSQL trước; đo khâu truy xuất tách khỏi câu trả lời, mỗi lần đổi một thứ.',
+      ],
+      next: 'Bài 0.1 — embedding là gì, hiểu một cách trực quan.',
+    },
+  },
+};

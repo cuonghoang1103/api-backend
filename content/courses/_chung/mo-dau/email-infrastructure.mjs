@@ -1,2 +1,190 @@
-// Bài mở đầu khoá email-infrastructure — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Email Infrastructure & Deliverability — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Mốc lịch sử theo RFC gốc (RFC 821/1982, SPF RFC 4408/2006, DKIM RFC 4871/2007, DMARC RFC 7489/2015) và quy định người gửi
+ * của Gmail/Yahoo (02/2024). Vụ Ubiquiti 2015 (46,7 triệu USD, công bố trong báo cáo gửi SEC) và ProxyLogon 2021 theo đề cương khoá.
+ * Không có số đo nào tự đặt ra.
+ */
+export default {
+  'mail-0-8-bat-dau-tai-day': {
+    description: 'Email hoạt động thế nào bằng hình ảnh bưu điện không kiểm tên người gửi, các mốc 1971 → SMTP 1982 → SPF/DKIM/DMARC → Gmail/Yahoo siết luật 2024, và hai vụ có thật (Ubiquiti 2015, ProxyLogon 2021) buộc phải có xác thực.',
+    en: {
+      lead: 'Welcome. Your app sends a verification code, the user waits… and it lands in spam, or never arrives. That is usually not a bug in your code — it is how email itself works. No commands yet: in fifteen minutes you will know how a message really travels, why anyone can forge a sender, and which frauds forced the world to add authentication on top of a forty-year-old protocol.',
+      picture: { body: '<p>Picture an <strong>old post office that never checks the sender</strong>. You can drop a letter in the box with any return address you like — "From: Your Bank" — and the postman will deliver it. The envelope and the letter inside can even claim different senders. The receiving household has no way to tell a real bank letter from a fake one.</p><p>That is plain email. The protocol that carries it, <strong>SMTP</strong>, was designed in 1982 for a small network of universities that trusted each other, so it does not verify who you are. Everything this course teaches — SPF, DKIM, DMARC, TLS between servers, sender reputation — is the set of stamps, seals and signatures that were added later so the receiving post office can decide: <em>is this letter really from who it says, and should it go to the inbox, to spam, or in the bin?</em></p>' },
+      oneLine: 'email delivery is not "my code called send()"; it is DNS records proving you are allowed to send for your domain, signatures proving the message was not altered, and a reputation that convinces Gmail and Outlook to put it in the inbox.',
+      what: '<p>In <strong>1971</strong> Ray Tomlinson sent the first email between two computers on ARPANET and picked the <code>@</code> sign to separate user and host. In <strong>1982</strong> <strong>SMTP</strong> was written down as RFC 821 (today RFC 5321): a simple text conversation — <code>HELO</code>, <code>MAIL FROM</code>, <code>RCPT TO</code>, <code>DATA</code> — that you will type by hand in Chapter 1. It had no authentication, because it did not need any.</p><p>Then came spam and forgery. Defences were added one layer at a time: <strong>SPF</strong> (RFC 4408, 2006) lets a domain publish which servers may send for it; <strong>DKIM</strong> (RFC 4871, 2007) signs each message with a key published in DNS; <strong>DMARC</strong> (RFC 7489, 2015) ties the two to the visible From address and tells receivers what to do when checks fail. In <strong>February 2024</strong> Gmail and Yahoo started enforcing rules for bulk senders — authentication with SPF, DKIM and DMARC, easy one-click unsubscribe and low spam-complaint rates — so "it worked without DNS records" stopped being true for many senders.</p><p>Two real cases show why this matters. In <strong>2015</strong> the network-equipment company <strong>Ubiquiti</strong> disclosed in a filing to the US SEC that it had lost about <strong>US$46.7 million</strong> to business email compromise: employees wired money after emails impersonating executives. In <strong>2021</strong> the <strong>ProxyLogon</strong> vulnerabilities in self-hosted <strong>Microsoft Exchange</strong> servers were exploited on a large scale — a reminder of what running your own mail server costs.</p>',
+      neighbors: [
+        { k: 'SMTP vs IMAP / POP3', v: 'SMTP <em>sends</em> and relays mail between servers. IMAP and POP3 let a mail app <em>read</em> a mailbox. This course is mostly about sending and getting delivered; Chapter 8 covers receiving.' },
+        { k: 'Transactional vs marketing email', v: 'Transactional mail is triggered by one user’s action (verification code, password reset, receipt). Marketing mail is sent to a list (newsletter, promotion). They have different rules, unsubscribe duties and reputations — keep them apart.' },
+        { k: 'Mail server vs email provider (ESP)', v: 'A mail server (Postfix, Exchange) is software you run. An email service provider (Amazon SES, Resend, Postmark, SendGrid…) runs that infrastructure, with warmed-up IPs, for you. Most small teams should use a provider.' },
+        { k: 'Email vs SMS / push', v: 'SMS and push go through carriers and app stores that control identity. Email is open and federated: anyone can run a server, which is its strength and the reason it needs authentication.' },
+      ],
+      realWorld: [
+        { name: 'Gmail sender guidelines', v: 'Google’s published rules for anyone sending to Gmail addresses, including the 2024 bulk-sender requirements for SPF, DKIM, DMARC and one-click unsubscribe.', src: 'https://support.google.com/a/answer/81126' },
+        { name: 'Yahoo sender best practices', v: 'Yahoo’s matching requirements for senders, announced together with Google.', src: 'https://senders.yahooinc.com/best-practices/' },
+        { name: 'DMARC', v: 'The standard and its community site, with the specification and guides for moving from monitoring to enforcement.', src: 'https://dmarc.org/' },
+        { name: 'ProxyLogon (2021)', v: 'Microsoft’s own write-up of attacks on on-premises Exchange servers — the clearest argument in Chapter 9 about the cost of self-hosting mail.', src: 'https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/' },
+        { name: 'This website', v: 'cuongthai.com sends verification codes and notifications through a transactional email provider, not its own mail server — the setup the course recommends for small teams, and the one the capstone rebuilds properly.' },
+      ],
+      outcomes: [
+        'Explain the path of a message (MUA, MSA, MTA, MDA) and read its headers to see why it went to spam.',
+        'Send mail with SMTP by hand, then configure MX, SPF, DKIM and DMARC on Cloudflare DNS.',
+        'Move DMARC safely from <code>p=none</code> to <code>p=reject</code> by reading the reports, and turn on MTA-STS.',
+        'Choose a transactional provider and send from Node.js or Spring Boot through a queue with retries.',
+        'Handle bounces, complaints and suppression lists with webhooks; build templates that render in Gmail, Outlook and on phones, with one-click unsubscribe.',
+        'Receive mail with Email Routing, judge the real cost of self-hosting, and stop others from spoofing your domain.',
+      ],
+      terms: [
+        { k: 'SMTP', v: 'Simple Mail Transfer Protocol — how mail is sent and relayed between servers.' },
+        { k: 'MX record', v: 'DNS record that says which server receives mail for a domain.' },
+        { k: 'SPF', v: 'DNS TXT record listing the servers allowed to send for your domain.' },
+        { k: 'DKIM', v: 'A digital signature on each message, checked with a public key published in DNS.' },
+        { k: 'DMARC', v: 'Policy that requires SPF or DKIM to align with the From domain, says what to do on failure (none/quarantine/reject) and where to send reports.' },
+        { k: 'Deliverability', v: 'Whether a message reaches the inbox, not just whether the server accepted it.' },
+        { k: 'BEC', v: 'Business email compromise — fraud by impersonating executives or suppliers by email.' },
+      ],
+      summary: [
+        'SMTP (1982) never checked who the sender is; that is why anyone can forge a From address.',
+        'SPF (2006), DKIM (2007) and DMARC (2015) were added layer by layer; since February 2024 Gmail and Yahoo require them from bulk senders.',
+        'Ubiquiti lost about US$46.7 million to email fraud in 2015; ProxyLogon (2021) hit self-hosted Exchange servers — authentication and choosing who runs your mail both matter.',
+      ],
+      next: '"Start here" part 2 — what you can do after the course, where this skill is used, and the path through it.',
+    },
+    vi: {
+      lead: 'Chào bạn. App của bạn gửi mã xác thực, người dùng ngồi chờ… và thư rơi vào spam, hoặc không bao giờ tới. Thường đó không phải lỗi code của bạn — mà là bản chất của email. Chưa có lệnh nào: trong mười lăm phút bạn sẽ biết một lá thư thật sự đi thế nào, vì sao ai cũng giả được người gửi, và những vụ lừa đảo nào đã buộc thế giới phải thêm xác thực lên trên một giao thức đã bốn mươi năm tuổi.',
+      picture: { body: '<p>Hãy hình dung một <strong>bưu điện kiểu cũ không bao giờ kiểm tên người gửi</strong>. Bạn bỏ thư vào hòm với địa chỉ người gửi tuỳ thích — "Từ: Ngân hàng của bạn" — và bưu tá vẫn phát. Phong bì và lá thư bên trong thậm chí có thể ghi hai người gửi khác nhau. Gia đình nhận thư không có cách nào phân biệt thư ngân hàng thật với thư giả.</p><p>Email nguyên bản chính là như vậy. Giao thức chở nó, <strong>SMTP</strong>, được thiết kế năm 1982 cho một mạng nhỏ các trường đại học tin nhau, nên nó không kiểm bạn là ai. Mọi thứ khoá này dạy — SPF, DKIM, DMARC, TLS giữa các máy chủ, uy tín người gửi — là bộ tem, dấu niêm phong và chữ ký được thêm vào sau này, để bưu điện bên nhận quyết định: <em>thư này có thật từ người nó nói không, và nên vào hộp thư, vào spam hay vào sọt rác?</em></p>' },
+      oneLine: 'gửi thư tới nơi không phải là "code của mình đã gọi send()"; mà là bản ghi DNS chứng minh bạn được phép gửi thay tên miền, chữ ký chứng minh thư không bị sửa, và một uy tín đủ để Gmail và Outlook cho thư vào hộp thư chính.',
+      what: '<p>Năm <strong>1971</strong>, Ray Tomlinson gửi lá thư điện tử đầu tiên giữa hai máy tính trên mạng ARPANET và chọn ký tự <code>@</code> để tách tên người dùng với tên máy. Năm <strong>1982</strong>, <strong>SMTP</strong> được viết thành RFC 821 (nay là RFC 5321): một cuộc hội thoại chữ đơn giản — <code>HELO</code>, <code>MAIL FROM</code>, <code>RCPT TO</code>, <code>DATA</code> — mà bạn sẽ tự gõ tay ở Chương 1. Nó không có xác thực, vì hồi đó không cần.</p><p>Rồi spam và thư giả mạo xuất hiện. Các lớp phòng thủ được thêm vào từng lớp một: <strong>SPF</strong> (RFC 4408, 2006) cho tên miền công bố những máy chủ nào được gửi thay nó; <strong>DKIM</strong> (RFC 4871, 2007) ký từng lá thư bằng khoá công bố trên DNS; <strong>DMARC</strong> (RFC 7489, 2015) gắn hai thứ trên với địa chỉ From mà người đọc nhìn thấy, và bảo bên nhận phải làm gì khi kiểm không đạt. Từ <strong>tháng 2/2024</strong>, Gmail và Yahoo bắt đầu áp quy định cho người gửi hàng loạt — xác thực bằng SPF, DKIM và DMARC, huỷ đăng ký một chạm, tỉ lệ bị báo spam thấp — nên câu "không cần bản ghi DNS vẫn gửi được" không còn đúng với nhiều người gửi.</p><p>Hai vụ có thật cho thấy vì sao chuyện này quan trọng. Năm <strong>2015</strong>, công ty thiết bị mạng <strong>Ubiquiti</strong> công bố trong báo cáo gửi Ủy ban Chứng khoán Mỹ (SEC) rằng họ mất khoảng <strong>46,7 triệu USD</strong> vì lừa đảo email doanh nghiệp: nhân viên chuyển tiền theo những email giả danh lãnh đạo. Năm <strong>2021</strong>, chuỗi lỗ hổng <strong>ProxyLogon</strong> trên máy chủ <strong>Microsoft Exchange</strong> tự host bị khai thác trên diện rộng — lời nhắc về cái giá của việc tự vận hành mail server.</p>',
+      neighbors: [
+        { k: 'SMTP và IMAP / POP3', v: 'SMTP <em>gửi</em> và chuyển tiếp thư giữa các máy chủ. IMAP và POP3 cho ứng dụng thư <em>đọc</em> hộp thư. Khoá này chủ yếu nói về gửi và tới được hộp thư; Chương 8 nói về nhận thư.' },
+        { k: 'Thư giao dịch và thư marketing', v: 'Thư giao dịch sinh ra từ hành động của một người dùng (mã xác thực, đặt lại mật khẩu, hoá đơn). Thư marketing gửi cho cả danh sách (bản tin, khuyến mãi). Hai loại có luật, nghĩa vụ huỷ đăng ký và uy tín khác nhau — hãy tách riêng.' },
+        { k: 'Mail server và nhà cung cấp (ESP)', v: 'Mail server (Postfix, Exchange) là phần mềm bạn tự chạy. Nhà cung cấp dịch vụ email (Amazon SES, Resend, Postmark, SendGrid…) chạy hạ tầng đó, với IP đã được làm ấm, thay bạn. Hầu hết đội nhỏ nên dùng nhà cung cấp.' },
+        { k: 'Email và SMS / push', v: 'SMS và push đi qua nhà mạng và kho ứng dụng, nơi kiểm soát danh tính. Email mở và phi tập trung: ai cũng chạy được máy chủ — đó là sức mạnh của nó, và cũng là lý do nó cần xác thực.' },
+      ],
+      realWorld: [
+        { name: 'Hướng dẫn người gửi của Gmail', v: 'Quy định Google công bố cho ai gửi thư tới địa chỉ Gmail, gồm yêu cầu năm 2024 với người gửi hàng loạt về SPF, DKIM, DMARC và huỷ đăng ký một chạm.', src: 'https://support.google.com/a/answer/81126' },
+        { name: 'Thực hành tốt cho người gửi của Yahoo', v: 'Bộ yêu cầu tương ứng của Yahoo, công bố cùng lúc với Google.', src: 'https://senders.yahooinc.com/best-practices/' },
+        { name: 'DMARC', v: 'Chuẩn và trang cộng đồng của nó, có đặc tả và hướng dẫn chuyển từ giám sát sang chặn thật.', src: 'https://dmarc.org/' },
+        { name: 'ProxyLogon (2021)', v: 'Bài phân tích của chính Microsoft về các cuộc tấn công máy chủ Exchange tự host — lý lẽ rõ nhất ở Chương 9 về cái giá của tự host mail.', src: 'https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/' },
+        { name: 'Chính trang web này', v: 'cuongthai.com gửi mã xác thực và thông báo qua một nhà cung cấp thư giao dịch, không qua mail server tự dựng — đúng cách khoá khuyên cho đội nhỏ, và là thứ dự án cuối khoá dựng lại cho chuẩn.' },
+      ],
+      outcomes: [
+        'Giải thích đường đi của một lá thư (MUA, MSA, MTA, MDA) và đọc header để biết vì sao thư vào spam.',
+        'Gửi thư bằng SMTP thủ công, rồi cấu hình MX, SPF, DKIM và DMARC trên Cloudflare DNS.',
+        'Đưa DMARC an toàn từ <code>p=none</code> lên <code>p=reject</code> nhờ đọc báo cáo, và bật MTA-STS.',
+        'Chọn nhà cung cấp thư giao dịch và gửi từ Node.js hoặc Spring Boot qua hàng đợi có thử lại.',
+        'Xử lý bounce, khiếu nại và danh sách chặn bằng webhook; làm template hiển thị đúng trên Gmail, Outlook và điện thoại, có huỷ đăng ký một chạm.',
+        'Nhận thư bằng Email Routing, đánh giá đúng cái giá của tự host, và chặn người khác giả mạo tên miền của bạn.',
+      ],
+      terms: [
+        { k: 'SMTP', v: 'Simple Mail Transfer Protocol — giao thức gửi và chuyển tiếp thư giữa các máy chủ.' },
+        { k: 'Bản ghi MX', v: 'Bản ghi DNS cho biết máy chủ nào nhận thư cho một tên miền.' },
+        { k: 'SPF', v: 'Bản ghi TXT trên DNS liệt kê những máy chủ được phép gửi thay tên miền của bạn.' },
+        { k: 'DKIM', v: 'Chữ ký số trên từng lá thư, kiểm bằng khoá công khai đăng trên DNS.' },
+        { k: 'DMARC', v: 'Chính sách đòi SPF hoặc DKIM khớp với tên miền ở From, quy định làm gì khi không đạt (none/quarantine/reject) và gửi báo cáo về đâu.' },
+        { k: 'Deliverability', v: 'Thư có vào được hộp thư chính hay không, chứ không chỉ là máy chủ có nhận thư hay không.' },
+        { k: 'BEC', v: 'Business email compromise — lừa đảo bằng email giả danh lãnh đạo hoặc nhà cung cấp.' },
+      ],
+      summary: [
+        'SMTP (1982) không bao giờ kiểm người gửi là ai; vì thế ai cũng giả được địa chỉ From.',
+        'SPF (2006), DKIM (2007) và DMARC (2015) được thêm vào từng lớp; từ tháng 2/2024 Gmail và Yahoo bắt người gửi hàng loạt phải có.',
+        'Ubiquiti mất khoảng 46,7 triệu USD vì lừa đảo email năm 2015; ProxyLogon (2021) đánh vào Exchange tự host — xác thực và chọn ai vận hành thư đều quan trọng.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, kỹ năng này dùng ở đâu, và lộ trình học.',
+    },
+  },
+  'mail-0-9-bat-dau-hoc-xong': {
+    description: 'Thư xác thực, OTP, đặt lại mật khẩu, bản tin — thiếu hạ tầng email chuẩn thì hỏng gì; khi nào không cần đi sâu; nền cần có, vị trí backend/DevOps/deliverability, bản đồ khoá, cách học và đề tài dự án.',
+    en: {
+      lead: 'Part 1 explained how email works and why it needs authentication. This part is about you: what breaks when email is set up carelessly, when you do not need to go deep, what to learn first, where the skill is used, the full course map and a study plan.',
+      withoutIt: [
+        { title: 'Sign-up dies quietly.', body: 'Verification codes, one-time passwords and password-reset links are on the critical path of your product. If they go to spam, users cannot log in and simply leave — and your logs say "sent", because the provider accepted the message. Chapters 2 and 4 make "accepted" and "delivered" mean the same thing.' },
+        { title: 'Someone sends phishing in your name.', body: 'Without DMARC at <code>p=reject</code>, anyone can send mail with your domain in the From line to your users. Chapters 2 and 10 lock your domain down without blocking your own legitimate mail.' },
+        { title: 'One bad newsletter burns the password resets.', body: 'Send marketing mail from the same domain and IPs as transactional mail, get complaints, and the reputation drop hits your reset emails too. Separating streams, handling bounces and complaints, and keeping suppression lists are Chapters 4–6.' },
+        { title: 'The request waits for the mail server.', body: 'Calling SMTP inside an HTTP handler makes sign-up slow and loses mail when the provider hiccups; retrying carelessly sends duplicates. Chapter 6 sends through a queue with retries and idempotency.' },
+      ],
+      whenNot: '<p>If you only send a handful of personal emails, or your product sends no mail at all, you do not need this course in depth — a mailbox service plus correct SPF/DKIM is enough. You also almost never need to <strong>run your own mail server</strong>: Chapter 9 teaches Postfix/Dovecot/Rspamd and Mailcow so you understand the parts, then explains honestly why most small teams should use a provider (IP reputation, blocklists, patching, the ProxyLogon lesson). Go deep when your app depends on email for login, receipts or notifications, or when you are the person on the team who gets asked "why are our emails in spam?"</p>',
+      prereq: [
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers', why: 'DNS records (A, CNAME, TXT, MX) and how lookups work — every chapter touches DNS.' },
+        { href: '/courses/linux-bash', title: 'Linux & Bash', why: 'You will run swaks, openssl and dig, and read mail logs, from the command line.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'One backend language for sending from code (Spring Boot works too).' },
+        { href: '/courses/background-jobs', title: 'Queues & Background Jobs', why: 'Recommended first: Chapter 6 sends mail through a queue with retries.' },
+      ],
+      jobs: '<p>Email skills show up in three places. <strong>Backend developers</strong> own the sending code: queues, templates, bounce webhooks, unsubscribe. <strong>DevOps / platform engineers</strong> own the DNS records, the provider accounts, MTA-STS and monitoring of DMARC reports. Larger senders hire <strong>deliverability specialists</strong> who manage reputation and inbox placement full-time. Security teams care too, because DMARC is a defence against phishing and BEC. In interviews this appears as "users don’t receive the reset email — how do you debug it?" and "how do you send email from an API without blocking the request?" — Chapter 12 practises exactly these.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Get a cheap test domain on Cloudflare before Chapter 1; never experiment on a domain your real users depend on.',
+        'Type every SMTP command and DNS query yourself, and look at the raw headers of each test message.',
+        'Use mail-tester and the provider sandbox to check every change, and keep DMARC reports from day one — they are your feedback loop.',
+        'Never send test mail in bulk to people who did not ask for it; use Mailpit and your own addresses.',
+        'Build the capstone domain step by step as you go, until it reaches DMARC <code>p=reject</code>.',
+      ],
+      related: [
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers', why: 'Before or alongside: DNS and TLS underneath everything here.' },
+        { href: '/courses/background-jobs', title: 'Queues & Background Jobs', why: 'Alongside: reliable sending, retries and dead-letter queues.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'Alongside: consent for newsletters, unsubscribe and the provider as a data processor.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'After: phishing, account takeover and password-reset flows from the attacker’s side.' },
+        { href: '/courses/self-hosting', title: 'Self-Hosting & Home Lab', why: 'After, if you really want to run Mailcow: the rest of the self-hosting picture.' },
+      ],
+      projects: [
+        'Full email setup for a cuongthai.com-style domain: MX, SPF, DKIM, DMARC at p=reject, MTA-STS, and 10/10 on a checker.',
+        'A Node.js or Spring Boot mail service: queue, retries, idempotency keys, provider webhooks and a suppression list.',
+        'Responsive templates in MJML or React Email, in Vietnamese and English, with one-click unsubscribe.',
+        'A DMARC report dashboard that parses aggregate reports and shows which sources pass or fail.',
+        'Inbound mail for LabFlow: Email Routing to a webhook that turns support emails into tickets.',
+        'A lab Postfix + Dovecot + Rspamd server in Docker, with a write-up of why you would or would not run it in production.',
+      ],
+      summary: [
+        'Careless email setup breaks sign-up and password resets silently, lets others spoof your domain and lets marketing ruin transactional reputation.',
+        'You rarely need your own mail server; you do need correct DNS authentication, a good provider and sending code that never blocks or duplicates.',
+        'Backend, DevOps and deliverability roles use this skill; the course ends with a real domain at DMARC p=reject.',
+      ],
+      next: 'Lesson 0.1 — lab setup: a test domain on Cloudflare, mail-tester, swaks, Mailpit and a provider sandbox.',
+    },
+    vi: {
+      lead: 'Phần 1 giải thích email hoạt động thế nào và vì sao cần xác thực. Phần này nói về bạn: dựng email cẩu thả thì hỏng gì, khi nào không cần đi sâu, cần học gì trước, kỹ năng này dùng ở đâu, bản đồ toàn khoá và cách học.',
+      withoutIt: [
+        { title: 'Đăng ký chết lặng lẽ.', body: 'Mã xác thực, mã OTP và link đặt lại mật khẩu nằm trên đường sống còn của sản phẩm. Thư vào spam thì người dùng không đăng nhập được và bỏ đi luôn — còn log của bạn vẫn ghi "đã gửi", vì nhà cung cấp đã nhận thư. Chương 2 và 4 làm cho "đã nhận" và "đã tới hộp thư" là một.' },
+        { title: 'Kẻ khác gửi thư lừa đảo dưới tên bạn.', body: 'Không có DMARC ở mức <code>p=reject</code>, ai cũng gửi được thư mang tên miền của bạn ở dòng From tới người dùng của bạn. Chương 2 và 10 khoá chặt tên miền mà không chặn nhầm thư hợp lệ của chính bạn.' },
+        { title: 'Một bản tin tệ làm cháy luôn thư đặt lại mật khẩu.', body: 'Gửi thư marketing chung tên miền và IP với thư giao dịch, bị báo spam, và uy tín tụt kéo theo cả thư đặt lại mật khẩu. Tách luồng, xử lý bounce và khiếu nại, giữ danh sách chặn là nội dung Chương 4–6.' },
+        { title: 'Request phải chờ mail server.', body: 'Gọi SMTP ngay trong handler HTTP làm đăng ký chậm và mất thư khi nhà cung cấp trục trặc; thử lại cẩu thả thì gửi trùng. Chương 6 gửi qua hàng đợi có thử lại và chống trùng (idempotency).' },
+      ],
+      whenNot: '<p>Nếu bạn chỉ gửi vài thư cá nhân, hoặc sản phẩm không gửi thư nào, bạn không cần học sâu khoá này — một dịch vụ hộp thư cộng SPF/DKIM đúng là đủ. Bạn cũng gần như không bao giờ cần <strong>tự chạy mail server</strong>: Chương 9 dạy Postfix/Dovecot/Rspamd và Mailcow để bạn hiểu từng mảnh, rồi nói thẳng vì sao hầu hết đội nhỏ nên dùng nhà cung cấp (uy tín IP, danh sách chặn, vá lỗi, bài học ProxyLogon). Hãy học sâu khi app của bạn dựa vào email để đăng nhập, gửi hoá đơn hay thông báo, hoặc khi bạn là người trong đội bị hỏi "sao thư của mình vào spam?"</p>',
+      prereq: [
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers', why: 'Bản ghi DNS (A, CNAME, TXT, MX) và cách tra cứu — chương nào cũng chạm tới DNS.' },
+        { href: '/courses/linux-bash', title: 'Linux & Bash', why: 'Bạn sẽ chạy swaks, openssl, dig và đọc log thư trên dòng lệnh.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'Một ngôn ngữ backend để gửi thư từ code (Spring Boot cũng được).' },
+        { href: '/courses/background-jobs', title: 'Queues & Background Jobs', why: 'Nên học trước: Chương 6 gửi thư qua hàng đợi có thử lại.' },
+      ],
+      jobs: '<p>Kỹ năng email xuất hiện ở ba chỗ. <strong>Lập trình viên backend</strong> lo phần code gửi thư: hàng đợi, template, webhook bounce, huỷ đăng ký. <strong>Kỹ sư DevOps / platform</strong> lo bản ghi DNS, tài khoản nhà cung cấp, MTA-STS và theo dõi báo cáo DMARC. Bên gửi lớn tuyển hẳn <strong>chuyên viên deliverability</strong> lo uy tín và tỉ lệ vào hộp thư toàn thời gian. Đội bảo mật cũng quan tâm, vì DMARC là lá chắn chống phishing và BEC. Trong phỏng vấn nó hiện ra thành "người dùng không nhận được thư đặt lại mật khẩu — bạn gỡ rối thế nào?" và "gửi email từ API sao cho không chặn request?" — Chương 12 luyện đúng những câu này.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Mua một tên miền thử rẻ trên Cloudflare trước Chương 1; đừng bao giờ thử nghiệm trên tên miền người dùng thật đang dựa vào.',
+        'Tự gõ từng lệnh SMTP và truy vấn DNS, và mở header thô của mỗi thư thử.',
+        'Dùng mail-tester và sandbox của nhà cung cấp để kiểm mọi thay đổi, và nhận báo cáo DMARC từ ngày đầu — đó là vòng phản hồi của bạn.',
+        'Không bao giờ gửi thư thử hàng loạt tới người không yêu cầu; dùng Mailpit và địa chỉ của chính bạn.',
+        'Dựng tên miền của dự án cuối khoá dần theo từng chương, tới khi đạt DMARC <code>p=reject</code>.',
+      ],
+      related: [
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers', why: 'Học trước hoặc kèm: DNS và TLS nằm bên dưới mọi thứ ở đây.' },
+        { href: '/courses/background-jobs', title: 'Queues & Background Jobs', why: 'Học kèm: gửi tin cậy, thử lại và hàng đợi thư chết (dead-letter).' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'Học kèm: sự đồng ý cho bản tin, huỷ đăng ký và nhà cung cấp với vai trò bên xử lý dữ liệu.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Học sau: phishing, chiếm tài khoản và luồng đặt lại mật khẩu nhìn từ phía kẻ tấn công.' },
+        { href: '/courses/self-hosting', title: 'Self-Hosting & Home Lab', why: 'Học sau, nếu bạn thật sự muốn chạy Mailcow: phần còn lại của bức tranh tự host.' },
+      ],
+      projects: [
+        'Hạ tầng email đầy đủ cho một tên miền kiểu cuongthai.com: MX, SPF, DKIM, DMARC p=reject, MTA-STS, đạt 10/10 trên công cụ kiểm tra.',
+        'Dịch vụ gửi thư bằng Node.js hoặc Spring Boot: hàng đợi, thử lại, khoá chống trùng, webhook của nhà cung cấp và danh sách chặn.',
+        'Template responsive bằng MJML hoặc React Email, tiếng Việt và tiếng Anh, có huỷ đăng ký một chạm.',
+        'Dashboard báo cáo DMARC: đọc báo cáo tổng hợp và cho thấy nguồn nào đạt, nguồn nào trượt.',
+        'Nhận thư cho LabFlow: Email Routing đẩy tới webhook, biến thư hỗ trợ thành ticket.',
+        'Một máy Postfix + Dovecot + Rspamd trong Docker để thí nghiệm, kèm bài viết vì sao bạn sẽ (hoặc không) chạy nó trên production.',
+      ],
+      summary: [
+        'Dựng email cẩu thả làm hỏng lặng lẽ việc đăng ký và đặt lại mật khẩu, để kẻ khác giả tên miền của bạn, và để thư marketing phá uy tín thư giao dịch.',
+        'Hiếm khi cần tự chạy mail server; nhưng luôn cần xác thực DNS đúng, nhà cung cấp tốt và code gửi thư không chặn request, không gửi trùng.',
+        'Vị trí backend, DevOps và deliverability dùng kỹ năng này; khoá kết thúc bằng một tên miền thật đạt DMARC p=reject.',
+      ],
+      next: 'Bài 0.1 — dựng lab: tên miền thử trên Cloudflare, mail-tester, swaks, Mailpit và sandbox của nhà cung cấp.',
+    },
+  },
+};

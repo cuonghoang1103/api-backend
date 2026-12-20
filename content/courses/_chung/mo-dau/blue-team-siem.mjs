@@ -1,2 +1,191 @@
-// Bài mở đầu khoá blue-team-siem — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Blue Team: Detection, SIEM & Forensics — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng sự kiện phổ biến, kiểm được (mốc năm, sự cố nổi tiếng); nguồn realWorld là trang chính thống của dự án/tổ chức.
+ * Không có số đo nào tự đặt ra (thời gian ẩn nấp chỉ nói theo xu hướng của báo cáo M-Trends, không trích con số).
+ */
+export default {
+  'siem-0-8-bat-dau-tai-day': {
+    description: 'Blue team làm gì bằng hình ảnh phòng camera an ninh; các mốc syslog, Snort, SIEM, MITRE ATT&CK, Sigma; Target 2013 và Equifax 2017 — những vụ đã hiện ra mà bị bỏ lỡ; và khái niệm thời gian kẻ tấn công ẩn trong hệ thống.',
+    en: {
+      lead: 'Welcome. Most security courses teach you how attacks work. This one teaches the other side: how defenders <em>see</em> an attack while it is happening, and how they reconstruct it afterwards. No tools yet: in this lesson you will learn what a blue team does, where SIEM and detection rules came from, and two famous breaches where the warning signs were there and nobody acted on them.',
+      picture: { body: '<p>Picture the <strong>security room of a shopping mall</strong>. Dozens of cameras feed one wall of screens. Door sensors beep when a fire exit opens at 2 a.m. A guard watches, decides which beep matters, and calls for help. The next morning, if something was stolen, someone rewinds the recordings and rebuilds exactly what happened, minute by minute.</p><p>A blue team is that security room for computer systems. The <strong>cameras</strong> are logs: who logged in over SSH, which URL the web server answered, which process started on a server. The <strong>wall of screens</strong> is a <strong>SIEM</strong>, which gathers all logs in one place. The <strong>rules for which beep matters</strong> are detection rules. The <strong>rewinding</strong> is digital forensics. And just like in the mall: a camera nobody watches, or a camera that is switched off, protects nothing.</p>' },
+      oneLine: 'a blue team collects the right logs, turns them into alerts with detection rules, decides which alerts are real, and investigates what happened — detection is people plus process plus data, not a product you buy.',
+      what: '<p>The pieces arrived one by one. <strong>Syslog</strong>, the plain-text logging format that Unix systems still use, was created in the 1980s (it was later written down as RFC 3164 and RFC 5424). In 1998 Martin Roesch released <strong>Snort</strong>, an open-source intrusion detection system that matched network traffic against signatures. As companies piled up logs from firewalls, servers and IDS, analysts at Gartner coined the term <strong>SIEM</strong> — Security Information and Event Management — in 2005 for tools that collect, correlate and alert on all of them.</p><p>Two shared languages followed. In 2015 MITRE made <strong>ATT&amp;CK</strong> public: a catalogue of the tactics and techniques real attackers use, so defenders can say "we detect T1110 brute force" instead of vague words. In 2017 Florian Roth and Thomas Patzke started <strong>Sigma</strong>, a vendor-neutral format for detection rules — written once in YAML, then converted to the query language of whichever SIEM you run.</p><p><strong>Visible, but missed.</strong> Two breaches every defender studies:</p><ul><li><strong>Target, 2013</strong> — attackers stole data from around 40 million payment cards. Target’s malware-detection tools did raise alerts, and they reached the security team, but the alerts were not acted on in time. The data was there; the process failed.</li><li><strong>Equifax, 2017</strong> — the personal data of about 147 million people was stolen through an unpatched Apache Struts flaw. A device that inspected network traffic had been blind for months because its certificate had expired, so encrypted traffic leaving the network went unchecked. When the certificate was renewed, the suspicious traffic was spotted almost immediately.</li></ul><p><strong>Dwell time</strong> is how long an attacker stays inside before being found. Mandiant’s yearly M-Trends report tracks it: in early editions it was measured in months, in recent ones in days — mainly because more organisations now collect logs and actually look at them. That shrinking number is the whole point of this course.</p>',
+      neighbors: [
+        { k: 'Red team / pentest', v: 'Attacks the system on purpose to find holes. The blue team defends and detects. "Purple teaming" is the two working together to test detections.' },
+        { k: 'Observability & Monitoring', v: 'Watches health: metrics, latency, SLO alerts, operational logs. Blue team reads many of the same logs but asks a different question — "is someone malicious here?"' },
+        { k: 'Incident Response', v: 'The process once an incident is declared: roles, on-call, communication, postmortem. This course is the part before and under it: detecting and investigating.' },
+        { k: 'Antivirus / EDR', v: 'Software on each machine that blocks or reports bad behaviour. It is one more log source for the SIEM, not a replacement for detection work.' },
+        { k: 'Web Security (Ch9)', v: 'Introduces security logging for one web app. This course scales it to a whole stack, with rules, ATT&amp;CK mapping and forensics.' },
+      ],
+      realWorld: [
+        { name: 'MITRE ATT&amp;CK', v: 'The public knowledge base of attacker tactics and techniques that SOCs use to map and measure their detections (Chapter 4).', src: 'https://attack.mitre.org/' },
+        { name: 'Sigma rules', v: 'The open repository of community detection rules in a vendor-neutral format, converted to queries for many SIEMs (Chapter 5).', src: 'https://github.com/SigmaHQ/sigma' },
+        { name: 'Wazuh', v: 'An open-source security platform (agents, rules, dashboards) built on an OpenSearch-based indexer — the SIEM you run with Docker Compose in this course.', src: 'https://documentation.wazuh.com/current/getting-started/index.html' },
+        { name: 'Elastic Common Schema', v: 'A shared field naming scheme (source.ip, user.name, event.action…) so logs from different tools can be searched together (Chapter 2).', src: 'https://www.elastic.co/guide/en/ecs/current/index.html' },
+        { name: 'Volatility', v: 'The open-source memory forensics framework used to inspect a RAM capture for hidden processes and connections (Chapter 9).', src: 'https://volatilityfoundation.org/' },
+        { name: 'A VPS like this website’s', v: 'cuongthai.com runs on a Linux VPS with SSH, Nginx, Docker and PostgreSQL. The capstone builds a mini SOC that watches exactly that kind of stack.' },
+      ],
+      outcomes: [
+        'Know which logs must be switched on <em>before</em> an incident, and collect Linux, Nginx, Docker, PostgreSQL and Cloudflare logs in one place.',
+        'Run Wazuh/OpenSearch with Docker Compose; write and test Sigma rules and map them to MITRE ATT&amp;CK.',
+        'Detect SSH brute force, unusual logins, web shells and privilege escalation — and cut false positives.',
+        'Hunt threats from a hypothesis; capture and analyse disk and memory images in a lab; build an event timeline.',
+        'Understand how a SOC works (tier 1–3) and prepare for Security+ / CySA+.',
+      ],
+      terms: [
+        { k: 'Blue team', v: 'The defenders: monitoring, detection, investigation.' },
+        { k: 'SIEM', v: 'Security Information and Event Management — collects logs, correlates them, raises alerts.' },
+        { k: 'Detection rule', v: 'A condition on log data that raises an alert (e.g. 20 failed SSH logins from one IP in a minute).' },
+        { k: 'False positive', v: 'An alert that fires when nothing bad happened. Too many of them and real alerts get ignored.' },
+        { k: 'TTP', v: 'Tactics, techniques and procedures — how an attacker operates; ATT&amp;CK catalogues them.' },
+        { k: 'Dwell time', v: 'How long an attacker stays in a system before being detected.' },
+      ],
+      summary: [
+        'A blue team is the security room of a system: logs are the cameras, the SIEM is the wall of screens, rules decide which beep matters, forensics rewinds the tape.',
+        'Milestones: syslog (1980s), Snort (1998), the term SIEM (2005), MITRE ATT&amp;CK public (2015), Sigma (2017).',
+        'Target 2013 and Equifax 2017 show the real failure modes: alerts nobody handled, and monitoring that had gone blind.',
+      ],
+      next: '"Start here" part 2 — what you can do after this course, SOC careers, how it differs from Incident Response, and the course map.',
+    },
+    vi: {
+      lead: 'Chào bạn. Phần lớn khoá bảo mật dạy tấn công hoạt động thế nào. Khoá này dạy phía bên kia: người phòng thủ <em>nhìn thấy</em> một cuộc tấn công ngay khi nó đang diễn ra như thế nào, và dựng lại nó sau đó ra sao. Chưa có công cụ nào: bài này cho bạn biết blue team làm gì, SIEM và quy tắc phát hiện ra đời từ đâu, và hai vụ tấn công nổi tiếng mà dấu hiệu cảnh báo đã có nhưng không ai hành động.',
+      picture: { body: '<p>Hãy hình dung <strong>phòng an ninh của một trung tâm thương mại</strong>. Hàng chục camera đổ hình về một bức tường màn hình. Cảm biến cửa kêu bíp khi lối thoát hiểm bị mở lúc 2 giờ sáng. Một bảo vệ ngồi xem, quyết định tiếng bíp nào đáng lo, rồi gọi người hỗ trợ. Sáng hôm sau, nếu có đồ bị mất, ai đó tua lại băng ghi hình và dựng lại chính xác chuyện gì đã xảy ra, từng phút một.</p><p>Blue team là phòng an ninh đó cho hệ thống máy tính. <strong>Camera</strong> là log: ai đăng nhập qua SSH, web server đã trả lời URL nào, tiến trình nào vừa chạy trên máy chủ. <strong>Bức tường màn hình</strong> là <strong>SIEM</strong>, nơi gom mọi log về một chỗ. <strong>Luật quyết định tiếng bíp nào đáng lo</strong> là quy tắc phát hiện. <strong>Việc tua băng</strong> là điều tra số (forensics). Và y như ở trung tâm thương mại: camera không ai xem, hoặc camera đã tắt, thì không bảo vệ được gì.</p>' },
+      oneLine: 'blue team thu đúng log, biến log thành cảnh báo bằng quy tắc phát hiện, phân định cảnh báo nào là thật, và điều tra chuyện gì đã xảy ra — phát hiện là con người cộng quy trình cộng dữ liệu, không phải một sản phẩm mua về.',
+      what: '<p>Từng mảnh lần lượt xuất hiện. <strong>Syslog</strong>, định dạng log chữ thuần mà các hệ Unix vẫn dùng tới nay, ra đời thập niên 1980 (sau này được viết thành RFC 3164 và RFC 5424). Năm 1998 Martin Roesch phát hành <strong>Snort</strong>, hệ thống phát hiện xâm nhập (IDS) mã nguồn mở, so lưu lượng mạng với các mẫu chữ ký. Khi doanh nghiệp tích tụ log từ firewall, máy chủ và IDS, các nhà phân tích của Gartner đặt ra thuật ngữ <strong>SIEM</strong> — Security Information and Event Management — năm 2005 cho nhóm công cụ thu thập, liên kết và cảnh báo trên toàn bộ chỗ log đó.</p><p>Tiếp theo là hai "ngôn ngữ chung". Năm 2015 MITRE công khai <strong>ATT&amp;CK</strong>: một danh mục chiến thuật và kỹ thuật mà kẻ tấn công thật sử dụng, để người phòng thủ nói "chúng tôi phát hiện được T1110 brute force" thay vì những từ mơ hồ. Năm 2017 Florian Roth và Thomas Patzke khởi xướng <strong>Sigma</strong>, định dạng quy tắc phát hiện không phụ thuộc hãng — viết một lần bằng YAML, rồi chuyển sang ngôn ngữ truy vấn của SIEM bạn đang chạy.</p><p><strong>Đã hiện ra, nhưng bị bỏ lỡ.</strong> Hai vụ mà người làm phòng thủ nào cũng học:</p><ul><li><strong>Target, 2013</strong> — kẻ tấn công lấy cắp dữ liệu của khoảng 40 triệu thẻ thanh toán. Công cụ phát hiện mã độc của Target đã phát cảnh báo, và cảnh báo đã tới đội bảo mật, nhưng không được xử lý kịp. Dữ liệu có đủ; quy trình thì hỏng.</li><li><strong>Equifax, 2017</strong> — dữ liệu cá nhân của khoảng 147 triệu người bị lấy qua một lỗ hổng Apache Struts chưa vá. Một thiết bị soi lưu lượng mạng đã bị mù nhiều tháng vì chứng chỉ của nó hết hạn, nên lưu lượng mã hoá đi ra ngoài không được kiểm. Khi chứng chỉ được gia hạn, lưu lượng đáng ngờ bị phát hiện gần như ngay lập tức.</li></ul><p><strong>Thời gian ẩn nấp (dwell time)</strong> là khoảng thời gian kẻ tấn công ở trong hệ thống trước khi bị phát hiện. Báo cáo M-Trends hằng năm của Mandiant theo dõi con số này: các số đầu tính bằng tháng, các số gần đây tính bằng ngày — chủ yếu vì nhiều tổ chức đã chịu thu log và thật sự nhìn vào nó. Rút ngắn con số đó chính là mục đích của cả khoá.</p>',
+      neighbors: [
+        { k: 'Red team / pentest', v: 'Cố ý tấn công hệ thống để tìm lỗ hổng. Blue team phòng thủ và phát hiện. "Purple team" là hai bên ngồi cùng nhau để thử các quy tắc phát hiện.' },
+        { k: 'Observability & Monitoring', v: 'Theo dõi sức khoẻ: metric, độ trễ, cảnh báo SLO, log vận hành. Blue team đọc nhiều log giống vậy nhưng hỏi câu khác — "có ai đang làm điều xấu ở đây không?"' },
+        { k: 'Incident Response', v: 'Quy trình khi sự cố đã được tuyên bố: vai trò, trực on-call, truyền thông, postmortem. Khoá này là phần đứng trước và bên dưới nó: phát hiện và điều tra.' },
+        { k: 'Antivirus / EDR', v: 'Phần mềm trên từng máy chặn hoặc báo hành vi xấu. Nó là thêm một nguồn log cho SIEM, không thay được công việc phát hiện.' },
+        { k: 'Web Security (Ch9)', v: 'Nhập môn log bảo mật cho một ứng dụng web. Khoá này mở rộng ra cả hệ thống, có quy tắc, gắn ATT&amp;CK và điều tra số.' },
+      ],
+      realWorld: [
+        { name: 'MITRE ATT&amp;CK', v: 'Kho tri thức công khai về chiến thuật và kỹ thuật tấn công mà các SOC dùng để gắn và đo độ phủ phát hiện (Chương 4).', src: 'https://attack.mitre.org/' },
+        { name: 'Quy tắc Sigma', v: 'Kho mở các quy tắc phát hiện của cộng đồng ở định dạng không phụ thuộc hãng, chuyển được thành truy vấn cho nhiều SIEM (Chương 5).', src: 'https://github.com/SigmaHQ/sigma' },
+        { name: 'Wazuh', v: 'Nền tảng bảo mật mã nguồn mở (agent, quy tắc, dashboard) dựng trên bộ đánh chỉ mục gốc OpenSearch — SIEM bạn chạy bằng Docker Compose trong khoá.', src: 'https://documentation.wazuh.com/current/getting-started/index.html' },
+        { name: 'Elastic Common Schema', v: 'Bộ quy ước tên trường chung (source.ip, user.name, event.action…) để log từ nhiều công cụ tìm kiếm được cùng nhau (Chương 2).', src: 'https://www.elastic.co/guide/en/ecs/current/index.html' },
+        { name: 'Volatility', v: 'Bộ công cụ điều tra bộ nhớ mã nguồn mở, dùng soi một bản chụp RAM để tìm tiến trình và kết nối ẩn (Chương 9).', src: 'https://volatilityfoundation.org/' },
+        { name: 'Một VPS như của trang này', v: 'cuongthai.com chạy trên một VPS Linux có SSH, Nginx, Docker và PostgreSQL. Dự án cuối khoá dựng một SOC mini giám sát đúng kiểu hệ thống đó.' },
+      ],
+      outcomes: [
+        'Biết log nào phải bật <em>trước</em> khi có sự cố, và gom log Linux, Nginx, Docker, PostgreSQL, Cloudflare về một chỗ.',
+        'Chạy Wazuh/OpenSearch bằng Docker Compose; viết và kiểm thử quy tắc Sigma, gắn chúng vào MITRE ATT&amp;CK.',
+        'Bắt brute force SSH, đăng nhập bất thường, web shell và leo thang quyền — và giảm báo động giả.',
+        'Săn mối đe doạ theo giả thuyết; thu và phân tích ảnh đĩa, bộ nhớ trong lab; dựng dòng thời gian sự kiện.',
+        'Hiểu một SOC vận hành thế nào (tier 1–3) và chuẩn bị Security+ / CySA+.',
+      ],
+      terms: [
+        { k: 'Blue team', v: 'Bên phòng thủ: giám sát, phát hiện, điều tra.' },
+        { k: 'SIEM', v: 'Security Information and Event Management — gom log, liên kết chúng, phát cảnh báo.' },
+        { k: 'Quy tắc phát hiện', v: 'Một điều kiện trên dữ liệu log để phát cảnh báo (vd 20 lần đăng nhập SSH sai từ một IP trong một phút).' },
+        { k: 'Báo động giả (false positive)', v: 'Cảnh báo kêu khi không có gì xấu. Quá nhiều thì cảnh báo thật cũng bị phớt lờ.' },
+        { k: 'TTP', v: 'Chiến thuật, kỹ thuật và quy trình — cách kẻ tấn công hành động; ATT&amp;CK liệt kê chúng.' },
+        { k: 'Dwell time', v: 'Thời gian kẻ tấn công ở trong hệ thống trước khi bị phát hiện.' },
+      ],
+      summary: [
+        'Blue team là phòng an ninh của hệ thống: log là camera, SIEM là bức tường màn hình, quy tắc quyết định tiếng bíp nào đáng lo, forensics là tua băng.',
+        'Các mốc: syslog (thập niên 1980), Snort (1998), thuật ngữ SIEM (2005), MITRE ATT&amp;CK công khai (2015), Sigma (2017).',
+        'Target 2013 và Equifax 2017 cho thấy kiểu thất bại thật: cảnh báo không ai xử lý, và giám sát đã bị mù.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, nghề SOC, khác khoá Incident Response ở đâu, và bản đồ toàn khoá.',
+    },
+  },
+  'siem-0-9-bat-dau-hoc-xong': {
+    description: 'Thiếu phát hiện thì hỏng gì, khi nào chưa cần SIEM, các vị trí SOC tier 1–3/Detection Engineer/Threat Hunter/DFIR, khác khoá Incident Response ở đâu, khoá nền, bản đồ toàn khoá và đề tài dự án.',
+    en: {
+      lead: 'Part 1 showed what a blue team does and how real breaches slipped past. This part is about you: what breaks without detection, when a SIEM is overkill, the jobs this course leads to, how it differs from the Incident Response course, what to learn first, and the full map.',
+      withoutIt: [
+        { title: 'No logs when you need them.', body: 'The incident happens, and only then you find out SSH logs rotate after a week, Nginx logs are off inside the container and nobody kept PostgreSQL connection logs. Logs you did not switch on before cannot be recovered after. Chapter 1 is a list of logs to enable <em>today</em>.' },
+        { title: 'Alerts nobody trusts.', body: 'A SIEM with default rules fires hundreds of alerts a day; analysts learn to click "close" without reading. That is how a real alert gets lost — the Target pattern. Tuning and triage (Chapter 7) matter as much as writing rules.' },
+        { title: 'Blind spots you do not know about.', body: 'An expired certificate, an agent that stopped reporting, a new server never added to collection — monitoring fails silently, as Equifax learned. Mapping detections to ATT&amp;CK shows which techniques you cannot see at all.' },
+        { title: 'Evidence destroyed in a panic.', body: 'Rebooting a hacked server "to be safe" wipes the memory where the attacker’s process lived. Forensics basics (Chapter 9) teach what to capture first and how to keep a chain of custody.' },
+      ],
+      whenNot: '<p>A full SIEM is <strong>not</strong> the first step for a single small personal server. Basic hygiene — SSH keys only, updates, a firewall, fail2ban, off-site backups, uptime alerts — gives far more protection per hour of work, and a SIEM stack is heavy to run (its indexer alone needs several gigabytes of RAM). Start collecting it when you run several servers or services, hold other people’s data, or need to prove what happened after an incident. And if your question is "is the site slow or down?" rather than "is someone malicious here?", you want the Observability &amp; Monitoring course instead.</p><p><strong>How this differs from Incident Response:</strong> this course is <em>detection and investigation</em> — collecting logs, writing rules, hunting, forensics. Incident Response is the <em>process</em> once an incident is declared — roles, on-call, communication, recovery, postmortem. They fit together: this course finds and explains the attack; Incident Response organises the people who deal with it.</p>',
+      prereq: [
+        { href: '/courses/linux-bash', title: 'Linux & Bash', why: 'You will read auth.log, journald and auditd, and grep through gigabytes of text.' },
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers', why: 'TCP/IP, DNS and HTTP — needed to tell normal traffic from suspicious traffic.' },
+        { href: '/courses/docker', title: 'Docker', why: 'Wazuh, OpenSearch and the attack lab all run with Docker Compose.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Knowing how web attacks work tells you what their traces look like in logs.' },
+        { href: '/courses/observability-monitoring', title: 'Observability & Monitoring', why: 'Log pipelines and alerting from the operations side; here they get a security purpose.' },
+      ],
+      jobs: '<p>This course feeds straight into <strong>SOC</strong> (Security Operations Centre) work. A <strong>SOC Analyst tier 1</strong> triages incoming alerts; <strong>tier 2</strong> investigates the ones that look real; <strong>tier 3</strong> handles complex cases and hunts. Around them: <strong>Detection Engineers</strong> write and test rules like code, <strong>Threat Hunters</strong> look for attackers no rule has caught, and <strong>DFIR</strong> (digital forensics and incident response) specialists rebuild what happened. Tier 1 SOC roles are one of the common entry points into security. Typical interview tasks: "here is an auth.log — what happened?", "write a rule for SSH brute force", "which ATT&amp;CK technique is this?". CompTIA Security+ and CySA+ are the usual first certifications; GIAC GCFA is a later goal for forensics (Chapter 13).</p>',
+      roadmap: true,
+      studyPlan: [
+        'Do Chapters 1–3 in order: without logs collected and a working SIEM, nothing after them has data to work on.',
+        'Keep the lab running all course long; every chapter adds sources, rules or dashboards to the same SIEM.',
+        'For each rule you write, also write the attack that should trigger it and test both — a rule never seen firing is not a rule.',
+        'After each detection chapter, colour the techniques you now cover in ATT&amp;CK Navigator; watch the gaps shrink.',
+        'Practise reading raw logs by hand before trusting dashboards; the capstone investigation is done from raw evidence.',
+      ],
+      related: [
+        { href: '/courses/incident-response', title: 'Incident Response & SRE On-call', why: 'Alongside or after: the process that takes over once you have detected an incident.' },
+        { href: '/courses/log-tu-a-den-z', title: 'Reading & Mastering Logs A–Z', why: 'Alongside: reading every kind of log fluently, the raw skill under all detection.' },
+        { href: '/courses/network-security', title: 'Network Security & Zero Trust', why: 'Alongside: firewalls, segmentation and the network signals a SOC watches.' },
+        { href: '/courses/reverse-engineering', title: 'Reverse Engineering & Malware Analysis', why: 'After: understanding the malware your alerts and forensics uncover.' },
+        { href: '/courses/threat-modeling', title: 'Threat Modeling', why: 'After: deciding in advance which attacks matter most, so detections go there first.' },
+      ],
+      projects: [
+        'A mini SOC for your own VPS: Wazuh agents on SSH, Nginx, Docker and PostgreSQL, with dashboards and alerts.',
+        'A Sigma rule pack with tests: each rule paired with a script that simulates the attack and proves the rule fires.',
+        'An ATT&amp;CK coverage map for LabFlow: which techniques are detected, which are blind, and a plan to close the top gaps.',
+        'Web shell and suspicious-upload detection from Nginx and application logs.',
+        'A forensics lab write-up: capture memory and disk from an infected VM, analyse with Volatility, build a Plaso timeline.',
+        'A threat-intel feed: pull IOCs from MISP into the SIEM and alert on matches.',
+      ],
+      summary: [
+        'Without detection you lack logs when it matters, drown in noise, or go blind without knowing — the course fixes all three.',
+        'Start with basic hygiene on small systems; a SIEM pays off with many servers, other people’s data or a need for evidence.',
+        'This course is detection and investigation; Incident Response is the process. Learn Linux, networking, Docker and web security first.',
+      ],
+      next: 'Next lesson — building the lab: a SIEM stack in Docker Compose, a victim VM and an attacker VM.',
+    },
+    vi: {
+      lead: 'Phần 1 cho biết blue team làm gì và các vụ tấn công thật đã lọt qua thế nào. Phần này nói về bạn: thiếu phát hiện thì hỏng gì, khi nào SIEM là quá tay, khoá này dẫn tới công việc gì, khác khoá Incident Response ở đâu, cần học gì trước, và bản đồ toàn khoá.',
+      withoutIt: [
+        { title: 'Cần log thì không có log.', body: 'Sự cố xảy ra, và lúc đó bạn mới biết log SSH bị xoay vòng sau một tuần, log Nginx trong container bị tắt, còn log kết nối PostgreSQL thì không ai giữ. Log không bật từ trước thì không có cách nào lấy lại sau. Chương 1 là danh sách log cần bật <em>ngay hôm nay</em>.' },
+        { title: 'Cảnh báo không ai tin.', body: 'Một SIEM để quy tắc mặc định kêu hàng trăm cảnh báo mỗi ngày; người trực quen tay bấm "đóng" mà không đọc. Cảnh báo thật bị lạc đúng theo cách đó — kiểu của vụ Target. Tinh chỉnh và phân loại (Chương 7) quan trọng không kém viết quy tắc.' },
+        { title: 'Điểm mù mà bạn không biết.', body: 'Một chứng chỉ hết hạn, một agent ngừng gửi log, một máy chủ mới chưa được thêm vào thu thập — giám sát hỏng trong im lặng, như Equifax đã trải qua. Gắn phát hiện vào ATT&amp;CK cho thấy kỹ thuật nào bạn hoàn toàn không nhìn thấy.' },
+        { title: 'Bằng chứng bị xoá vì hoảng.', body: 'Khởi động lại máy chủ bị hack "cho chắc" là xoá sạch bộ nhớ, nơi tiến trình của kẻ tấn công đang sống. Nền tảng điều tra số (Chương 9) dạy thu gì trước và giữ chuỗi lưu giữ bằng chứng thế nào.' },
+      ],
+      whenNot: '<p>Một SIEM đầy đủ <strong>không</strong> phải bước đầu cho một máy chủ cá nhân nhỏ. Vệ sinh cơ bản — chỉ đăng nhập SSH bằng khoá, cập nhật đều, firewall, fail2ban, sao lưu ra ngoài, cảnh báo khi web sập — cho mức bảo vệ cao hơn nhiều trên mỗi giờ công, còn một bộ SIEM thì nặng để vận hành (riêng bộ đánh chỉ mục đã cần vài GB RAM). Hãy dựng nó khi bạn chạy nhiều máy chủ hoặc nhiều service, giữ dữ liệu của người khác, hoặc cần chứng minh chuyện gì đã xảy ra sau một sự cố. Và nếu câu hỏi của bạn là "web có chậm hay sập không?" chứ không phải "có ai đang làm điều xấu không?", thì bạn cần khoá Observability &amp; Monitoring.</p><p><strong>Khác khoá Incident Response ở đâu:</strong> khoá này là <em>phát hiện và điều tra</em> — thu log, viết quy tắc, săn mối đe doạ, điều tra số. Incident Response là <em>quy trình</em> khi sự cố đã được tuyên bố — vai trò, trực on-call, truyền thông, khôi phục, postmortem. Hai khoá ghép với nhau: khoá này tìm ra và giải thích cuộc tấn công; Incident Response tổ chức con người xử lý nó.</p>',
+      prereq: [
+        { href: '/courses/linux-bash', title: 'Linux & Bash', why: 'Bạn sẽ đọc auth.log, journald, auditd và grep qua hàng GB chữ.' },
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers', why: 'TCP/IP, DNS và HTTP — cần để phân biệt lưu lượng bình thường với lưu lượng đáng ngờ.' },
+        { href: '/courses/docker', title: 'Docker', why: 'Wazuh, OpenSearch và lab tấn công đều chạy bằng Docker Compose.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Biết tấn công web hoạt động thế nào thì mới biết dấu vết của nó trong log trông ra sao.' },
+        { href: '/courses/observability-monitoring', title: 'Observability & Monitoring', why: 'Đường ống log và cảnh báo nhìn từ phía vận hành; ở đây chúng có thêm mục đích bảo mật.' },
+      ],
+      jobs: '<p>Khoá này dẫn thẳng vào công việc ở <strong>SOC</strong> (Trung tâm điều hành an ninh). <strong>SOC Analyst tier 1</strong> phân loại cảnh báo đổ về; <strong>tier 2</strong> điều tra những cảnh báo trông như thật; <strong>tier 3</strong> xử lý ca phức tạp và đi săn. Xung quanh còn có: <strong>Detection Engineer</strong> viết và kiểm thử quy tắc như viết code, <strong>Threat Hunter</strong> tìm kẻ tấn công mà chưa quy tắc nào bắt được, và chuyên viên <strong>DFIR</strong> (điều tra số và ứng phó sự cố) dựng lại chuyện đã xảy ra. SOC tier 1 là một trong những cửa vào nghề bảo mật phổ biến. Bài phỏng vấn hay gặp: "đây là một tệp auth.log — chuyện gì đã xảy ra?", "viết quy tắc bắt brute force SSH", "đây là kỹ thuật ATT&amp;CK nào?". CompTIA Security+ và CySA+ là chứng chỉ đầu tiên thường gặp; GIAC GCFA là mục tiêu xa hơn cho hướng điều tra số (Chương 13).</p>',
+      roadmap: true,
+      studyPlan: [
+        'Học Chương 1–3 đúng thứ tự: chưa thu log và chưa có SIEM chạy được thì mọi chương sau không có dữ liệu để làm.',
+        'Giữ lab chạy suốt khoá; chương nào cũng thêm nguồn log, quy tắc hoặc dashboard vào cùng một SIEM.',
+        'Mỗi quy tắc bạn viết, viết kèm cuộc tấn công lẽ ra phải kích hoạt nó và thử cả hai — quy tắc chưa từng thấy kêu thì chưa phải quy tắc.',
+        'Sau mỗi chương phát hiện, tô màu các kỹ thuật bạn đã phủ trong ATT&amp;CK Navigator; nhìn khoảng trống thu hẹp dần.',
+        'Tập đọc log thô bằng mắt trước khi tin dashboard; phần điều tra của dự án cuối làm từ bằng chứng thô.',
+      ],
+      related: [
+        { href: '/courses/incident-response', title: 'Incident Response & SRE On-call', why: 'Học kèm hoặc học sau: quy trình tiếp quản khi bạn đã phát hiện ra sự cố.' },
+        { href: '/courses/log-tu-a-den-z', title: 'Reading & Mastering Logs A–Z', why: 'Học kèm: đọc thạo mọi loại log, kỹ năng thô nằm dưới mọi việc phát hiện.' },
+        { href: '/courses/network-security', title: 'Network Security & Zero Trust', why: 'Học kèm: firewall, phân vùng mạng và các tín hiệu mạng mà SOC theo dõi.' },
+        { href: '/courses/reverse-engineering', title: 'Reverse Engineering & Malware Analysis', why: 'Học sau: hiểu mã độc mà cảnh báo và điều tra số của bạn lôi ra.' },
+        { href: '/courses/threat-modeling', title: 'Threat Modeling', why: 'Học sau: quyết định trước tấn công nào quan trọng nhất, để phát hiện ưu tiên ở đó.' },
+      ],
+      projects: [
+        'SOC mini cho VPS của chính bạn: agent Wazuh trên SSH, Nginx, Docker và PostgreSQL, kèm dashboard và cảnh báo.',
+        'Bộ quy tắc Sigma có kiểm thử: mỗi quy tắc đi kèm một script mô phỏng tấn công chứng minh quy tắc kêu đúng.',
+        'Bản đồ độ phủ ATT&amp;CK cho LabFlow: kỹ thuật nào phát hiện được, kỹ thuật nào mù, và kế hoạch lấp các khoảng trống lớn nhất.',
+        'Phát hiện web shell và tải tệp đáng ngờ từ log Nginx và log ứng dụng.',
+        'Báo cáo lab điều tra số: thu bộ nhớ và ổ đĩa của một máy ảo nhiễm mã độc, phân tích bằng Volatility, dựng dòng thời gian bằng Plaso.',
+        'Nguồn tình báo mối đe doạ: kéo IOC từ MISP vào SIEM và cảnh báo khi khớp.',
+      ],
+      summary: [
+        'Thiếu phát hiện thì cần log không có, chìm trong nhiễu, hoặc mù mà không biết — khoá này xử lý cả ba.',
+        'Hệ thống nhỏ thì bắt đầu bằng vệ sinh cơ bản; SIEM đáng tiền khi có nhiều máy chủ, giữ dữ liệu người khác hoặc cần bằng chứng.',
+        'Khoá này là phát hiện và điều tra; Incident Response là quy trình. Học trước Linux, mạng, Docker và bảo mật web.',
+      ],
+      next: 'Bài tiếp — dựng lab: SIEM bằng Docker Compose, một máy nạn nhân và một máy tấn công.',
+    },
+  },
+};

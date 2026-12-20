@@ -1,2 +1,176 @@
-// Bài mở đầu khoá react-native — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá React Native & Expo — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Mốc lấy từ tài liệu/blog chính thức (reactnative.dev, docs.expo.dev…); không có số đo tự đặt.
+ */
+export default {
+  'rn-0-8-bat-dau-tai-day': {
+    description: 'React Native là gì bằng hình ảnh một kịch bản hai đoàn diễn, lịch sử từ Facebook 2015 tới New Architecture (Fabric + TurboModules), vì sao Expo thành cách làm mặc định, khác Flutter/native/WebView ra sao, và ai đang dùng.',
+    en: {
+      lead: 'Welcome. You already know React for the web. This course takes that knowledge to phones: an app you install, that opens the camera, receives push notifications and is published on the App Store and Play Store. This lesson explains what React Native is, where it came from, how it differs from other ways to build mobile apps, and why Expo has become the normal way to start.',
+      picture: { body: '<p>Imagine a theatre company with <strong>one script</strong> and <strong>two stages</strong>, one in Hanoi and one in Saigon. The director writes the play once. On each stage, local actors and local props perform it — the costumes look like what local audiences expect, but the story and dialogue are the same.</p><p>React Native works that way. You write components, state and logic once in JavaScript/TypeScript with React. On an iPhone they become real iOS views; on Android, real Android views. It is not a web page inside an app: a <code>&lt;Text&gt;</code> becomes the platform’s own text view, which is why apps feel native.</p>' },
+      oneLine: 'React Native lets you build real iOS and Android apps with React: you write components in JavaScript/TypeScript, and they render as native platform views instead of HTML — and Expo adds the tooling to run, build and ship them without setting up Xcode and Android Studio first.',
+      what: '<p><strong>Facebook</strong> announced React Native in early <strong>2015</strong> and open-sourced it the same year, with the idea "learn once, write anywhere": the same React model, one codebase for iOS and Android. For years JavaScript talked to native code through an asynchronous <strong>bridge</strong> that serialised messages, which could become a bottleneck. The <strong>New Architecture</strong> replaced it with direct interfaces — <strong>Fabric</strong> (the new rendering system) and <strong>TurboModules</strong> (native modules loaded on demand) — and became the default in <strong>React Native 0.76</strong> (October 2024).</p><p><strong>Expo</strong> started as a set of tools and libraries on top of React Native: an app called <strong>Expo Go</strong> that runs your project by scanning a QR code, a large SDK (camera, notifications, secure storage), and later <strong>EAS</strong> cloud services that build and submit your app. Today the official React Native documentation recommends starting new projects with a framework, and names Expo. That is why this course is "React Native & Expo": you learn the core of React Native, through the toolchain most teams now start with.</p>',
+      neighbors: [
+        { k: 'React for the web', v: 'Same components, props, state and hooks. No DOM and no CSS files: <code>View</code> instead of <code>div</code>, <code>StyleSheet</code> and Flexbox instead of CSS (Chapter 1).' },
+        { k: 'Native Swift / Kotlin', v: 'Two separate codebases with full platform access and the best performance ceiling. React Native shares most code and drops to native only where needed (Chapter 8).' },
+        { k: 'Flutter', v: 'Google’s cross-platform toolkit in Dart; it draws every pixel with its own rendering engine instead of using native views.' },
+        { k: 'Ionic / Capacitor, PWA', v: 'Your web app runs inside a WebView or the browser. Quick to build; less native feel and more limited device access.' },
+      ],
+      realWorld: [
+        { name: 'React Native showcase', v: 'The official list of apps built with React Native, from Meta’s own apps to Microsoft Office products and many others.', src: 'https://reactnative.dev/showcase' },
+        { name: 'Shopify', v: 'Shopify’s engineering blog explained in 2020 why it chose React Native for its mobile apps.', src: 'https://shopify.engineering/react-native-future-mobile-shopify' },
+        { name: 'Microsoft — React Native for Windows + macOS', v: 'Microsoft maintains React Native for desktop platforms, showing the same model beyond phones.', src: 'https://microsoft.github.io/react-native-windows/' },
+        { name: 'Expo', v: 'The framework and services (Expo Go, Expo Router, EAS Build/Submit/Update) used throughout this course.', src: 'https://docs.expo.dev/' },
+        { name: 'New Architecture', v: 'The official explanation of Fabric, TurboModules and why the old bridge was replaced.', src: 'https://reactnative.dev/architecture/landing-page' },
+      ],
+      outcomes: [
+        'Switch from HTML elements to native components (View, Text, ScrollView…).',
+        'Build multi-screen navigation with Expo Router and style screens with Flexbox, handling iOS/Android differences.',
+        'Call APIs and manage state on mobile the way you learned in React.',
+        'Store data in the right place: AsyncStorage for ordinary data, SecureStore for tokens.',
+        'Ask for permissions properly, use the camera and photo library, and send push notifications.',
+        'Build and submit an app to the App Store and Play Store with EAS — no Mac needed for the Android part.',
+      ],
+      terms: [
+        { k: 'Native view', v: 'A UI element provided by iOS or Android itself, not drawn as HTML.' },
+        { k: 'Expo Go', v: 'An app from the stores that runs your project on your phone by scanning a QR code.' },
+        { k: 'Development build', v: 'Your own version of the Expo app, needed when you use native code Expo Go does not include.' },
+        { k: 'Expo Router', v: 'File-based navigation: files in <code>app/</code> become screens, like Next.js.' },
+        { k: 'EAS', v: 'Expo Application Services: cloud build, submit and over-the-air updates.' },
+        { k: 'New Architecture', v: 'Fabric + TurboModules, the default since React Native 0.76.' },
+      ],
+      summary: [
+        'One React codebase, two stages: components render as real iOS and Android views.',
+        'Facebook released React Native in 2015; the New Architecture replaced the old bridge and is the default since 0.76 (2024).',
+        'Expo grew from helper tools into the recommended way to start, which is how this course teaches.',
+      ],
+      next: '"Start here" part 2 — what mobile development looked like without Expo, and how to study this course.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn đã biết React cho web. Khoá này mang kiến thức đó lên điện thoại: một app cài được, mở được camera, nhận push notification và được phát hành trên App Store, Play Store. Bài này giải thích React Native là gì, ra đời từ đâu, khác các cách làm app di động khác ở chỗ nào, và vì sao Expo đã thành cách bắt đầu bình thường.',
+      picture: { body: '<p>Hãy hình dung một đoàn kịch có <strong>một kịch bản</strong> và <strong>hai sân khấu</strong>, một ở Hà Nội, một ở Sài Gòn. Đạo diễn viết vở kịch một lần. Ở mỗi sân khấu, diễn viên và đạo cụ địa phương diễn nó — trang phục hợp với khán giả nơi đó, nhưng cốt truyện và lời thoại giống hệt nhau.</p><p>React Native chạy đúng như vậy. Bạn viết component, state và logic một lần bằng JavaScript/TypeScript với React. Trên iPhone chúng thành view iOS thật; trên Android, view Android thật. Đây không phải một trang web nhét trong app: một <code>&lt;Text&gt;</code> trở thành ô chữ của chính nền tảng, vì thế app cho cảm giác native.</p>' },
+      oneLine: 'React Native cho bạn làm app iOS và Android thật bằng React: viết component bằng JavaScript/TypeScript, chúng hiện thành view native của nền tảng thay vì HTML — còn Expo thêm bộ công cụ để chạy, build và phát hành mà không phải cài Xcode và Android Studio trước.',
+      what: '<p><strong>Facebook</strong> công bố React Native đầu năm <strong>2015</strong> và mở mã nguồn ngay trong năm đó, với tinh thần "learn once, write anywhere": cùng mô hình React, một codebase cho cả iOS và Android. Nhiều năm liền, JavaScript nói chuyện với code native qua một <strong>cây cầu (bridge)</strong> bất đồng bộ phải đóng gói từng tin nhắn, và đôi khi thành nút thắt cổ chai. <strong>New Architecture</strong> thay nó bằng giao tiếp trực tiếp — <strong>Fabric</strong> (hệ thống render mới) và <strong>TurboModules</strong> (module native nạp khi cần) — và thành mặc định từ <strong>React Native 0.76</strong> (tháng 10/2024).</p><p><strong>Expo</strong> khởi đầu là bộ công cụ và thư viện đứng trên React Native: ứng dụng <strong>Expo Go</strong> chạy dự án của bạn chỉ bằng quét mã QR, một SDK lớn (camera, thông báo, lưu trữ bảo mật), rồi sau đó là dịch vụ đám mây <strong>EAS</strong> để build và nộp app. Ngày nay tài liệu chính thức của React Native khuyên bắt đầu dự án mới bằng một framework, và gọi tên Expo. Vì vậy khoá này là "React Native & Expo": bạn học phần lõi của React Native, qua bộ công cụ mà phần lớn các nhóm hiện nay dùng để bắt đầu.</p>',
+      neighbors: [
+        { k: 'React cho web', v: 'Cùng component, props, state và hook. Không có DOM, không có tệp CSS: <code>View</code> thay cho <code>div</code>, <code>StyleSheet</code> và Flexbox thay cho CSS (Chương 1).' },
+        { k: 'Native Swift / Kotlin', v: 'Hai codebase riêng, toàn quyền truy cập nền tảng và trần hiệu năng cao nhất. React Native dùng chung phần lớn code, chỉ xuống native ở chỗ cần (Chương 8).' },
+        { k: 'Flutter', v: 'Bộ công cụ đa nền tảng của Google viết bằng Dart; nó tự vẽ từng điểm ảnh bằng engine riêng thay vì dùng view native.' },
+        { k: 'Ionic / Capacitor, PWA', v: 'Ứng dụng web chạy trong WebView hoặc trình duyệt. Làm nhanh; cảm giác kém native hơn và truy cập thiết bị hạn chế hơn.' },
+      ],
+      realWorld: [
+        { name: 'React Native showcase', v: 'Danh sách chính thức các app làm bằng React Native, từ app của chính Meta tới các sản phẩm Microsoft Office và nhiều app khác.', src: 'https://reactnative.dev/showcase' },
+        { name: 'Shopify', v: 'Blog kỹ thuật của Shopify năm 2020 giải thích vì sao họ chọn React Native cho các app di động.', src: 'https://shopify.engineering/react-native-future-mobile-shopify' },
+        { name: 'Microsoft — React Native for Windows + macOS', v: 'Microsoft duy trì React Native cho máy tính để bàn, cho thấy cùng mô hình dùng được ngoài điện thoại.', src: 'https://microsoft.github.io/react-native-windows/' },
+        { name: 'Expo', v: 'Framework và dịch vụ (Expo Go, Expo Router, EAS Build/Submit/Update) dùng xuyên suốt khoá này.', src: 'https://docs.expo.dev/' },
+        { name: 'New Architecture', v: 'Giải thích chính thức về Fabric, TurboModules và vì sao cây cầu cũ bị thay.', src: 'https://reactnative.dev/architecture/landing-page' },
+      ],
+      outcomes: [
+        'Chuyển từ thẻ HTML sang component native (View, Text, ScrollView…).',
+        'Dựng điều hướng nhiều màn hình bằng Expo Router và style bằng Flexbox, xử lý khác biệt iOS/Android.',
+        'Gọi API và quản lý state trên di động giống cách đã học ở React.',
+        'Lưu dữ liệu đúng chỗ: AsyncStorage cho dữ liệu thường, SecureStore cho token.',
+        'Xin quyền đúng cách, dùng camera và thư viện ảnh, gửi push notification.',
+        'Build và nộp app lên App Store và Play Store bằng EAS — phần Android không cần máy Mac.',
+      ],
+      terms: [
+        { k: 'View native', v: 'Phần tử giao diện do chính iOS hoặc Android cung cấp, không vẽ bằng HTML.' },
+        { k: 'Expo Go', v: 'App trên store chạy dự án của bạn trên điện thoại bằng cách quét mã QR.' },
+        { k: 'Development build', v: 'Bản app Expo của riêng bạn, cần khi dùng code native mà Expo Go không có sẵn.' },
+        { k: 'Expo Router', v: 'Điều hướng theo tệp: tệp trong <code>app/</code> thành màn hình, giống Next.js.' },
+        { k: 'EAS', v: 'Expo Application Services: build trên đám mây, nộp store và cập nhật qua mạng (OTA).' },
+        { k: 'New Architecture', v: 'Fabric + TurboModules, mặc định từ React Native 0.76.' },
+      ],
+      summary: [
+        'Một codebase React, hai sân khấu: component hiện thành view iOS và Android thật.',
+        'Facebook phát hành React Native năm 2015; New Architecture thay cây cầu cũ và là mặc định từ bản 0.76 (2024).',
+        'Expo lớn lên từ bộ công cụ phụ trợ thành cách bắt đầu được khuyên dùng — và khoá này dạy theo cách đó.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — làm mobile khi chưa có Expo trông thế nào, và cách học khoá này.',
+    },
+  },
+  'rn-0-9-bat-dau-khi-khong-co': {
+    description: 'Làm mobile không có Expo khổ thế nào (Xcode + Android Studio chỉ để thử một thay đổi nhỏ), Expo Go xoá rào cản ra sao, khi nào vẫn cần native/development build, cần nền gì, nghề mobile, và lộ trình component → Expo → điều hướng → … → build & phát hành.',
+    en: {
+      lead: 'Part 1 explained what React Native and Expo are. This part shows what mobile development looks like without Expo, when you still need native tools, what you must know first, the jobs it leads to, and how the course is ordered.',
+      withoutIt: [
+        { title: 'Two heavy toolchains before "Hello".', body: 'Without Expo, trying one small change means installing Xcode (which runs only on a Mac) for iOS and Android Studio with SDKs and an emulator for Android, then fixing build errors before you see anything. Many beginners quit at this step.' },
+        { title: 'Every device feature is a native setup task.', body: 'Camera, notifications or secure storage each meant adding a native library, editing iOS and Android project files by hand, and rebuilding. The Expo SDK and config plugins package most of these, so you configure them in one place (Chapter 8).' },
+        { title: 'Releasing needs a Mac and manual signing.', body: 'Building and signing for the stores traditionally required local machines set up for each platform. EAS Build compiles in the cloud and manages credentials, so the Android part needs no Mac at all (Chapter 10).' },
+      ],
+      whenNot: '<p>Expo Go removes the barrier for most learning and many products, but not for everything. When you need native code that Expo Go does not ship — some push-notification setups, custom native modules — you move to a <strong>development build</strong>: your own version of the app, still made with Expo tools (Chapters 2, 6 and 8). If an app is mostly heavy 3D, games or deep platform integration, fully native Swift/Kotlin or a game engine may fit better. And if you only need a simple tool that works in a browser, a responsive web app or PWA may be enough — no store review needed.</p>',
+      prereq: [
+        { href: '/courses/react', title: 'React', why: 'Required: components, props, state, effects and custom hooks — this course does not reteach React.' },
+        { href: '/courses/typescript', title: 'TypeScript', why: 'All examples are typed, including navigation params and API responses.' },
+        { href: '/courses/api-design', title: 'API & System Design', why: 'Helpful: the app talks to a REST backend in Chapters 4 and 7.' },
+      ],
+      jobs: '<p>React Native skills lead to <strong>mobile developer</strong> and <strong>cross-platform developer</strong> roles, and they make a <strong>frontend developer</strong> who can also ship the company’s app more valuable in small teams. Day-to-day work includes building screens, integrating APIs, handling permissions and offline moments, and managing releases and over-the-air updates. Common interview questions: how React Native differs from React for the web, how you keep a long list fast, where you store a login token on a phone, and what a development build is. A small app you published yourself — even on internal testing — is a strong portfolio item.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Install Expo Go on your own phone in lesson 0.1 and keep the project running on it for the whole course.',
+        'Follow the path: components → Expo → navigation → styling → APIs → storage → notifications → camera → native code → performance → build and release.',
+        'Test on both platforms if you can (a friend’s phone counts); write down every difference you see.',
+        'Grow one app through the course instead of many demos; it becomes your capstone in Chapter 11.',
+      ],
+      related: [
+        { href: '/courses/nextjs', title: 'Next.js', why: 'Alongside: file-based routing in Next.js and Expo Router follow the same idea.' },
+        { href: '/courses/ux-ui-for-developers', title: 'UX/UI for Developers', why: 'Alongside: mobile layouts, touch targets and platform conventions.' },
+        { href: '/courses/authentication', title: 'Authentication', why: 'Alongside Chapter 3: protected screens and token handling.' },
+        { href: '/courses/object-storage', title: 'Object Storage (Cloudflare R2)', why: 'After Chapter 7: where uploaded photos go on the backend.' },
+      ],
+      projects: [
+        'A small end-to-end app: planned screens, Expo Router navigation, one native feature and an EAS build with a final checklist (the capstone).',
+        'A study-flashcard app with offline storage and a daily reminder notification.',
+        'A receipt or lab-report snapper: take a photo, compress it and upload it to your backend.',
+        'A mobile client for an existing API you built (for example a course or booking API) with login stored in SecureStore.',
+        'A habit tracker with tabs, charts and data persisted with Zustand.',
+      ],
+      summary: [
+        'Without Expo, beginners face Xcode, Android Studio, native setup and manual signing before seeing anything.',
+        'Expo Go covers most learning; development builds and native code take over when you need more.',
+        'Know React and TypeScript first; the course runs from components to a published app.',
+      ],
+      next: 'Lesson 0.1 — setting up Expo and running on your phone.',
+    },
+    vi: {
+      lead: 'Phần 1 giải thích React Native và Expo là gì. Phần này cho thấy làm mobile khi không có Expo trông thế nào, khi nào vẫn cần công cụ native, cần biết gì trước, nghề nào đang chờ, và khoá được sắp xếp theo thứ tự nào.',
+      withoutIt: [
+        { title: 'Hai bộ công cụ nặng trước khi thấy được "Hello".', body: 'Không có Expo, muốn thử một thay đổi nhỏ là phải cài Xcode (chỉ chạy trên máy Mac) cho iOS, và Android Studio kèm SDK và máy ảo cho Android, rồi sửa lỗi build trước khi thấy được gì. Rất nhiều người mới bỏ cuộc ngay bước này.' },
+        { title: 'Mỗi tính năng thiết bị là một việc cài đặt native.', body: 'Camera, thông báo hay lưu trữ bảo mật đều từng phải thêm thư viện native, sửa tay tệp dự án iOS và Android, rồi build lại. Expo SDK và config plugin đóng gói sẵn phần lớn những thứ này để bạn cấu hình ở một chỗ (Chương 8).' },
+        { title: 'Phát hành cần máy Mac và ký tay.', body: 'Build và ký app để nộp store trước đây cần máy cục bộ cài sẵn cho từng nền tảng. EAS Build biên dịch trên đám mây và quản lý chứng chỉ, nên phần Android hoàn toàn không cần máy Mac (Chương 10).' },
+      ],
+      whenNot: '<p>Expo Go xoá rào cản cho phần lớn nhu cầu học và nhiều sản phẩm, nhưng không phải tất cả. Khi cần code native mà Expo Go không có sẵn — một số cách cài push notification, module native tự viết — bạn chuyển sang <strong>development build</strong>: bản app của riêng bạn, vẫn làm bằng công cụ Expo (Chương 2, 6 và 8). Nếu app chủ yếu là đồ hoạ 3D nặng, game hay tích hợp sâu vào nền tảng, native Swift/Kotlin hoàn toàn hoặc một game engine có thể hợp hơn. Còn nếu chỉ cần một công cụ đơn giản chạy trên trình duyệt, một web app responsive hay PWA có thể là đủ — khỏi phải chờ store duyệt.</p>',
+      prereq: [
+        { href: '/courses/react', title: 'React', why: 'Bắt buộc: component, props, state, effect và hook tự viết — khoá này không dạy lại React.' },
+        { href: '/courses/typescript', title: 'TypeScript', why: 'Mọi ví dụ đều có kiểu, kể cả tham số điều hướng và dữ liệu API trả về.' },
+        { href: '/courses/api-design', title: 'API & System Design', why: 'Có ích: app nói chuyện với backend REST ở Chương 4 và 7.' },
+      ],
+      jobs: '<p>Kỹ năng React Native dẫn tới vị trí <strong>lập trình viên mobile</strong> và <strong>lập trình viên đa nền tảng</strong>, và làm một <strong>lập trình viên frontend</strong> kiêm luôn app của công ty trở nên đáng giá hơn ở nhóm nhỏ. Việc hằng ngày gồm dựng màn hình, nối API, xử lý quyền và lúc mất mạng, quản lý phát hành và cập nhật qua mạng. Câu hỏi phỏng vấn thường gặp: React Native khác React web thế nào, làm sao giữ danh sách dài mượt, lưu token đăng nhập ở đâu trên điện thoại, development build là gì. Một app nhỏ do chính bạn phát hành — kể cả chỉ ở kênh thử nghiệm nội bộ — là món rất mạnh trong portfolio.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Cài Expo Go trên chính điện thoại của bạn ở bài 0.1 và giữ dự án chạy trên đó suốt khoá.',
+        'Đi theo lộ trình: component → Expo → điều hướng → style → API → lưu trữ → thông báo → camera → code native → hiệu năng → build và phát hành.',
+        'Nếu được, thử trên cả hai nền tảng (mượn điện thoại bạn bè cũng được); ghi lại mọi khác biệt thấy được.',
+        'Nuôi một app xuyên suốt khoá thay vì nhiều bản demo rời; nó sẽ thành dự án cuối khoá ở Chương 11.',
+      ],
+      related: [
+        { href: '/courses/nextjs', title: 'Next.js', why: 'Học kèm: định tuyến theo tệp ở Next.js và Expo Router cùng một ý tưởng.' },
+        { href: '/courses/ux-ui-for-developers', title: 'UX/UI for Developers', why: 'Học kèm: bố cục di động, vùng chạm và quy ước nền tảng.' },
+        { href: '/courses/authentication', title: 'Authentication', why: 'Học kèm Chương 3: màn hình cần đăng nhập và xử lý token.' },
+        { href: '/courses/object-storage', title: 'Object Storage (Cloudflare R2)', why: 'Học sau Chương 7: ảnh tải lên đi về đâu ở phía backend.' },
+      ],
+      projects: [
+        'Một app nhỏ hoàn chỉnh: lên kế hoạch màn hình, điều hướng Expo Router, một tính năng native và bản build EAS kèm checklist cuối (dự án cuối khoá).',
+        'App thẻ ghi nhớ ôn bài lưu dữ liệu ngoại tuyến và thông báo nhắc học mỗi ngày.',
+        'App chụp hoá đơn hoặc báo cáo lab: chụp ảnh, nén và tải lên backend của bạn.',
+        'Client di động cho một API bạn đã làm (ví dụ API khoá học hay đặt lịch), lưu đăng nhập trong SecureStore.',
+        'App theo dõi thói quen có tab, biểu đồ và dữ liệu lưu bằng Zustand.',
+      ],
+      summary: [
+        'Không có Expo, người mới phải vượt Xcode, Android Studio, cài đặt native và ký tay trước khi thấy được gì.',
+        'Expo Go đủ cho phần lớn việc học; development build và code native vào cuộc khi cần hơn thế.',
+        'Cần biết React và TypeScript trước; khoá đi từ component tới một app được phát hành.',
+      ],
+      next: 'Bài 0.1 — cài đặt Expo và chạy thử trên điện thoại.',
+    },
+  },
+};

@@ -1,2 +1,183 @@
-// Bài mở đầu khoá xay-llm-tu-so-0 — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Tự xây một mô hình ngôn ngữ nhỏ từ số 0 — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng sự kiện kiểm được ở nguồn chính thống (bài báo arXiv, repo của chính tác giả/công ty); con số duy nhất
+ * (175 tỉ tham số GPT-3, tối đa 16 nghìn GPU H100 của Llama 3) lấy đúng từ bài báo gốc.
+ */
+export default {
+  'xllm-0-8-bat-dau-tai-day': {
+    description: 'Các phòng lab làm ra mô hình kiểu ChatGPT, Claude qua ba giai đoạn (pretrain → hậu huấn luyện → đánh giá và an toàn), mốc có nguồn từ Transformer 2017 tới InstructGPT 2022, ba vai nghề, và mô hình nhỏ bạn sẽ tự làm.',
+    en: {
+      lead: 'Welcome. You have used ChatGPT or Claude, and maybe called one from code. This course answers the question underneath: <em>how is such a model actually made?</em> You will not build one of that size — nobody can on a laptop — but you will build a real, small one from the first line of code, and every step will be the same kind of step the big labs take.',
+      picture: { body: '<p>A toy wooden boat in a bathtub and a container ship float for the <strong>same reason</strong>: the water they push aside holds them up. Build the toy boat with your own hands and you understand buoyancy, balance and why a hull is shaped the way it is — even though you will never weld a ship.</p><p>This course is the toy boat. Your model will be thousands of times smaller than a commercial LLM and will only write short, simple Vietnamese. But it goes through the same three stages: it <strong>reads a lot of text</strong> and learns to predict the next token (pretraining); it is <strong>taught to follow instructions</strong> and to prefer good answers (post-training: SFT, then preference tuning); and it is <strong>tested honestly</strong> for quality and safety (evaluation). Seeing those stages in your own code is what makes the big models stop being magic.</p>' },
+      oneLine: 'a large language model is a transformer trained first to predict the next token on huge amounts of text, then tuned to follow instructions and human preferences, then evaluated — and every one of those steps can be done, at small scale, by you.',
+      what: '<p>The architecture comes from Google’s 2017 paper "Attention Is All You Need" (Vaswani et al., arXiv 1706.03762), which introduced the <strong>transformer</strong>. OpenAI used only its decoder half for the GPT series: <strong>GPT-2</strong> (2019) showed that a model trained just to predict the next word could write surprisingly coherent paragraphs; <strong>GPT-3</strong> (2020, "Language Models are Few-Shot Learners", arXiv 2005.14165) scaled this to 175 billion parameters and could do new tasks from a few examples in the prompt. The same year, OpenAI’s "scaling laws" paper (Kaplan et al., arXiv 2001.08361) measured how loss improves with more parameters, data and compute.</p><p>A base model only continues text; it is not yet a helpful assistant. <strong>InstructGPT</strong> (Ouyang et al., 2022, arXiv 2203.02155) described the recipe that turned it into one: supervised fine-tuning on written demonstrations, then reinforcement learning from human feedback (<strong>RLHF</strong>). ChatGPT, released on 30 November 2022, was built in that line. In 2023 <strong>DPO</strong> (Rafailov et al., arXiv 2305.18290) showed a simpler way to learn from preference pairs without a separate RL loop — you will implement it in Chapter 9.</p>',
+      neighbors: [
+        { k: 'Applied AI engineer (LLM Apps)', v: '<em>Uses</em> a finished model through an API: prompts, tools, RAG, guardrails. Most AI jobs are this. This course is about <em>making</em> the model, so you understand what you are calling.' },
+        { k: 'Deep Learning course', v: 'Teaches tensors, training loops and the transformer at architecture level, then fine-tunes with Hugging Face. Here you write each piece yourself and train from random weights.' },
+        { k: 'MLOps & LLMOps course', v: 'Runs fine-tuning pipelines and serves models in production. Here you only look inside the algorithms — no production operations.' },
+        { k: 'Fine-tuning a ready model', v: 'Starts from someone else’s pretrained weights. Pretraining from scratch is the expensive part; doing it small once shows you why fine-tuning is what companies usually choose.' },
+      ],
+      realWorld: [
+        { name: 'Andrej Karpathy — nanoGPT', v: 'A small, readable repository for training GPT-style models; the same "a whole GPT in a few hundred lines" idea as Chapter 3.', src: 'https://github.com/karpathy/nanoGPT' },
+        { name: 'Meta — "The Llama 3 Herd of Models"', v: 'A detailed public paper on how a frontier-scale open model was built: data, pretraining on up to 16 thousand H100 GPUs, post-training with SFT and DPO, and evaluation.', src: 'https://arxiv.org/abs/2407.21783' },
+        { name: 'OpenAI — InstructGPT paper', v: 'The recipe for turning a base model into an instruction follower: demonstrations, a reward model and RLHF.', src: 'https://arxiv.org/abs/2203.02155' },
+        { name: 'Hugging Face — tokenizers', v: 'The open-source library behind many production tokenizers, including BPE — what you will write yourself in Chapter 1.', src: 'https://github.com/huggingface/tokenizers' },
+        { name: 'BPE for language (Sennrich et al., 2015)', v: 'The paper that brought byte-pair encoding from data compression into NLP; GPT-style tokenizers descend from it.', src: 'https://arxiv.org/abs/1508.07909' },
+      ],
+      outcomes: [
+        'Explain how an LLM is made, from raw text to assistant, in plain words and with the right terms.',
+        'Write a BPE tokenizer and measure how it splits Vietnamese text.',
+        'Code masked self-attention, a transformer decoder block and a pretraining loop in PyTorch, and train a small model that writes meaningful Vietnamese sentences.',
+        'Control generation (temperature, top-k, top-p) and estimate FLOPs, memory and time for a training run using scaling laws.',
+        'Clean and deduplicate a dataset, try data-parallel and mixed-precision training at small scale.',
+        'Run SFT and DPO on your own model, evaluate it honestly, spot benchmark contamination, and explain the gap to lab models with sourced numbers.',
+      ],
+      terms: [
+        { k: 'Token / tokenizer', v: 'The pieces text is split into (often sub-words), and the program that splits it.' },
+        { k: 'Pretraining', v: 'Training on large amounts of raw text to predict the next token.' },
+        { k: 'Base model', v: 'The result of pretraining: continues text, does not reliably follow instructions.' },
+        { k: 'SFT', v: 'Supervised fine-tuning on example conversations written to show the desired behaviour.' },
+        { k: 'RLHF / DPO', v: 'Ways to tune a model toward answers people prefer, from pairs of better/worse answers.' },
+        { k: 'Perplexity', v: 'A measure of how surprised the model is by real text; lower is better.' },
+      ],
+      summary: [
+        'An LLM is made in three stages: pretraining (next-token prediction), post-training (SFT + preference tuning) and evaluation/safety.',
+        'Milestones: Transformer 2017, GPT-2 2019, GPT-3 and scaling laws 2020, InstructGPT 2022, ChatGPT 30/11/2022, DPO 2023.',
+        'You will build the toy boat: tiny, but the same physics — which is what makes large models understandable.',
+      ],
+      next: '"Start here" part 2 — common misconceptions, honest expectations, and how to study this course.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn đã dùng ChatGPT hay Claude, có thể đã gọi chúng từ code. Khoá này trả lời câu hỏi nằm bên dưới: <em>một mô hình như thế thật sự được làm ra thế nào?</em> Bạn sẽ không làm được một cái cỡ đó — không ai làm được trên laptop — nhưng bạn sẽ làm một mô hình nhỏ mà thật, từ dòng code đầu tiên, và mỗi bước đều cùng loại với bước các phòng lab lớn đang làm.',
+      picture: { body: '<p>Một chiếc thuyền gỗ đồ chơi trong chậu nước và một con tàu container nổi được vì <strong>cùng một lý do</strong>: lượng nước chúng đẩy ra nâng chúng lên. Tự tay đóng chiếc thuyền đồ chơi, bạn hiểu lực đẩy, thăng bằng và vì sao thân tàu có hình như vậy — dù bạn sẽ không bao giờ hàn một con tàu thật.</p><p>Khoá này là chiếc thuyền đồ chơi đó. Mô hình của bạn nhỏ hơn một LLM thương mại hàng nghìn lần và chỉ viết được câu tiếng Việt ngắn, đơn giản. Nhưng nó đi qua đúng ba giai đoạn: <strong>đọc thật nhiều chữ</strong> và học đoán token tiếp theo (pretraining); <strong>được dạy làm theo hướng dẫn</strong> và ưu tiên câu trả lời tốt (hậu huấn luyện: SFT, rồi tinh chỉnh theo sở thích); và <strong>được kiểm tra trung thực</strong> về chất lượng và an toàn (đánh giá). Thấy ba giai đoạn đó trong chính code của mình là lúc các mô hình lớn hết còn là phép màu.</p>' },
+      oneLine: 'mô hình ngôn ngữ lớn là một transformer được huấn luyện trước hết để đoán token tiếp theo trên lượng văn bản khổng lồ, sau đó được tinh chỉnh để làm theo hướng dẫn và theo sở thích của con người, rồi được đánh giá — và từng bước đó bạn đều tự làm được ở quy mô nhỏ.',
+      what: '<p>Kiến trúc đến từ bài báo năm 2017 của Google "Attention Is All You Need" (Vaswani và cộng sự, arXiv 1706.03762), bài giới thiệu <strong>transformer</strong>. OpenAI chỉ dùng nửa decoder của nó cho dòng GPT: <strong>GPT-2</strong> (2019) cho thấy một mô hình chỉ được huấn luyện để đoán từ tiếp theo có thể viết những đoạn văn mạch lạc đáng ngạc nhiên; <strong>GPT-3</strong> (2020, "Language Models are Few-Shot Learners", arXiv 2005.14165) mở rộng lên 175 tỉ tham số và làm được việc mới chỉ từ vài ví dụ trong prompt. Cùng năm, bài "scaling laws" của OpenAI (Kaplan và cộng sự, arXiv 2001.08361) đo loss giảm thế nào khi tăng tham số, dữ liệu và lượng tính toán.</p><p>Mô hình nền chỉ biết viết tiếp; nó chưa phải trợ lý hữu ích. <strong>InstructGPT</strong> (Ouyang và cộng sự, 2022, arXiv 2203.02155) mô tả công thức biến nó thành trợ lý: fine-tune có giám sát trên các câu trả lời mẫu do người viết, rồi học tăng cường từ phản hồi của con người (<strong>RLHF</strong>). ChatGPT, ra mắt ngày 30/11/2022, được làm theo dòng đó. Năm 2023, <strong>DPO</strong> (Rafailov và cộng sự, arXiv 2305.18290) chỉ ra một cách đơn giản hơn để học từ các cặp câu trả lời được ưa thích mà không cần vòng RL riêng — bạn sẽ tự cài nó ở Chương 9.</p>',
+      neighbors: [
+        { k: 'AI engineer ứng dụng (LLM Apps)', v: '<em>Dùng</em> một mô hình đã xong qua API: prompt, tool, RAG, guardrail. Phần lớn việc AI là việc này. Khoá này nói về việc <em>làm ra</em> mô hình, để bạn hiểu thứ mình đang gọi.' },
+        { k: 'Khoá Deep Learning', v: 'Dạy tensor, vòng huấn luyện và transformer ở mức kiến trúc, rồi fine-tune bằng Hugging Face. Ở đây bạn tự viết từng mảnh và huấn luyện từ trọng số ngẫu nhiên.' },
+        { k: 'Khoá MLOps & LLMOps', v: 'Vận hành pipeline fine-tune và phục vụ model trên production. Ở đây chỉ nhìn vào bên trong thuật toán — không vận hành production.' },
+        { k: 'Fine-tune một model có sẵn', v: 'Bắt đầu từ trọng số pretrain của người khác. Pretrain từ đầu mới là phần đắt; tự làm nhỏ một lần cho bạn thấy vì sao công ty thường chọn fine-tune.' },
+      ],
+      realWorld: [
+        { name: 'Andrej Karpathy — nanoGPT', v: 'Một repo nhỏ, dễ đọc để huấn luyện mô hình kiểu GPT; cùng tinh thần "cả một GPT trong vài trăm dòng" như Chương 3.', src: 'https://github.com/karpathy/nanoGPT' },
+        { name: 'Meta — "The Llama 3 Herd of Models"', v: 'Bài báo công khai rất chi tiết về cách làm một model mở cỡ hàng đầu: dữ liệu, pretrain trên tối đa 16 nghìn GPU H100, hậu huấn luyện bằng SFT và DPO, và đánh giá.', src: 'https://arxiv.org/abs/2407.21783' },
+        { name: 'OpenAI — bài báo InstructGPT', v: 'Công thức biến mô hình nền thành mô hình làm theo hướng dẫn: câu trả lời mẫu, mô hình phần thưởng và RLHF.', src: 'https://arxiv.org/abs/2203.02155' },
+        { name: 'Hugging Face — tokenizers', v: 'Thư viện mã nguồn mở đứng sau nhiều tokenizer trên production, gồm cả BPE — thứ bạn sẽ tự viết ở Chương 1.', src: 'https://github.com/huggingface/tokenizers' },
+        { name: 'BPE cho ngôn ngữ (Sennrich và cộng sự, 2015)', v: 'Bài báo đưa byte-pair encoding từ nén dữ liệu sang xử lý ngôn ngữ; tokenizer kiểu GPT đi ra từ đây.', src: 'https://arxiv.org/abs/1508.07909' },
+      ],
+      outcomes: [
+        'Giải thích một LLM được làm ra thế nào, từ văn bản thô tới trợ lý, bằng lời đời thường và đúng thuật ngữ.',
+        'Tự viết tokenizer BPE và đo cách nó tách văn bản tiếng Việt.',
+        'Tự code self-attention có mặt nạ, khối transformer decoder và vòng pretrain bằng PyTorch, huấn luyện một mô hình nhỏ viết được câu tiếng Việt có nghĩa.',
+        'Điều khiển cách sinh chữ (temperature, top-k, top-p) và ước lượng FLOPs, bộ nhớ, thời gian cho một lần huấn luyện bằng scaling laws.',
+        'Làm sạch và khử trùng lặp một tập dữ liệu, chạy thử huấn luyện song song dữ liệu và mixed precision ở quy mô nhỏ.',
+        'Làm SFT và DPO trên mô hình của mình, đánh giá trung thực, nhận ra nhiễm dữ liệu thi, và trình bày khoảng cách với mô hình của các lab bằng con số có nguồn.',
+      ],
+      terms: [
+        { k: 'Token / tokenizer', v: 'Các mẩu mà văn bản được tách ra (thường là một phần của từ), và chương trình tách nó.' },
+        { k: 'Pretraining', v: 'Huấn luyện trên lượng lớn văn bản thô để đoán token tiếp theo.' },
+        { k: 'Mô hình nền (base model)', v: 'Kết quả của pretrain: biết viết tiếp, chưa chắc làm theo hướng dẫn.' },
+        { k: 'SFT', v: 'Fine-tune có giám sát trên các đoạn hội thoại mẫu viết ra để thể hiện hành vi mong muốn.' },
+        { k: 'RLHF / DPO', v: 'Các cách tinh chỉnh model hướng tới câu trả lời con người ưa thích hơn, từ các cặp câu tốt/kém.' },
+        { k: 'Perplexity', v: 'Thước đo mức "bất ngờ" của model trước văn bản thật; càng thấp càng tốt.' },
+      ],
+      summary: [
+        'Một LLM được làm qua ba giai đoạn: pretrain (đoán token tiếp theo), hậu huấn luyện (SFT + tinh chỉnh theo sở thích) và đánh giá/an toàn.',
+        'Mốc: Transformer 2017, GPT-2 2019, GPT-3 và scaling laws 2020, InstructGPT 2022, ChatGPT 30/11/2022, DPO 2023.',
+        'Bạn sẽ đóng chiếc thuyền đồ chơi: tí hon, nhưng cùng một định luật — đó là thứ làm các mô hình lớn trở nên hiểu được.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — những hiểu lầm hay gặp, kỳ vọng trung thực, và cách học khoá này.',
+    },
+  },
+  'xllm-0-9-bat-dau-khi-khong-co': {
+    description: 'Ba hiểu lầm (kỹ sư AI là người tạo model, cứ thêm GPU là được, model của mình phải giỏi như ChatGPT), vì sao không thể và không cần train cỡ lab, cần học gì trước, nghề nào, bản đồ khoá và dự án "Gấu nhỏ".',
+    en: {
+      lead: 'Part 1 showed how labs make a model. Before you start building, this part clears up a few misconceptions, sets honest expectations about what your model will and will not do, and gives you the prerequisites, the careers, the course map and the running project: <strong>"Gấu nhỏ"</strong> (Little Bear), your tiny Vietnamese model.',
+      picture: { title: 'Three misconceptions to drop first', body: '<p><strong>1. "An AI engineer is someone who creates models."</strong> Partly true. A small number of people at research labs pretrain frontier models. Most people with "AI engineer" in their title <em>use</em> those models — prompts, RAG, agents, evaluation, serving. Both are real jobs; this course shows you the first so you do the second better, and so you can tell which one a job description really means.</p><p><strong>2. "With enough GPUs, I could train my own ChatGPT."</strong> Compute is only one part. Meta’s Llama 3 paper describes pretraining on up to 16 thousand H100 GPUs, plus a large data pipeline, a post-training team and months of evaluation. Data quality, failed runs, evaluation and safety work cost as much effort as the GPUs. Chapter 6 shows how to estimate these costs on paper, using only published figures.</p><p><strong>3. "My model must be as good as ChatGPT to be worth anything."</strong> It will not be, and that is not the goal. Your model’s value is that <em>you know every line of it</em>. When you later read "we used RoPE, AdamW with warm-up, DPO on preference pairs", you will know exactly what each word means because you wrote it.</p>' },
+      withoutIt: [
+        { title: 'Using models without knowing how they are made.', body: 'You cannot explain why the model counts letters badly (tokenization), why it repeats itself (sampling), why a long prompt costs so much memory (KV cache), or why a benchmark score may be meaningless (contamination). These are standard AI-engineer interview questions.' },
+        { title: 'Trusting a single score.', body: 'If test questions leaked into training data, a model can "pass" by memory. Chapter 10 builds your own Vietnamese evaluation and checks for contamination.' },
+      ],
+      whenNot: '<p>If your goal is only to <strong>ship AI features</strong> next month — a chatbot, search over documents, an agent — take LLM Apps, RAG and AI Agents first; you do not need to pretrain anything for that. Take this course when you want to understand what is inside the model you call, aim at research-engineer roles, or need to read papers and model cards with real understanding. It is also not a course to produce a usable product model: "Gấu nhỏ" is a learning model, and the course says so honestly at the end.</p>',
+      prereq: [
+        { href: '/courses/python', title: 'Python', why: 'Comfortable with functions, classes and numpy — everything here is Python.' },
+        { href: '/courses/math-for-ml', title: 'Math for Machine Learning', why: 'Vectors, matrices, derivatives, probability, softmax and cross-entropy — the language of every chapter.' },
+        { href: '/courses/machine-learning', title: 'Machine Learning Fundamentals', why: 'Train/validation split, overfitting and honest evaluation.' },
+        { href: '/courses/deep-learning', title: 'Deep Learning with PyTorch', why: 'The PyTorch training loop and Chapters 5–6 on attention and the transformer.' },
+      ],
+      jobs: '<p>Three roles sit around model building. A <strong>research scientist</strong> invents and tests new methods and publishes papers (usually needs a PhD or strong research record). A <strong>research engineer</strong> turns those ideas into training code that runs reliably on many GPUs: data pipelines, distributed training, evaluation harnesses. An <strong>applied AI engineer</strong> builds products on top of finished models. This course is the foundation for the research-engineer path and a strong advantage for applied roles. Typical interview questions: "What is the time and memory complexity of attention in sequence length?", "Why BPE and not whole words?", "What does a KV cache store?", "Explain DPO versus RLHF", "How would you detect benchmark contamination?"</p>',
+      roadmap: true,
+      studyPlan: [
+        'Run everything on your own machine (Apple Silicon with MPS, or CPU) or free Colab GPU; small models are the point, not a compromise.',
+        'Type the code yourself — especially Chapter 3 (attention and the decoder). Print tensor shapes at every step until they stop surprising you.',
+        'Keep one notebook of experiments: what you changed, the loss/perplexity before and after, and one sample of generated text.',
+        'When a run breaks (loss spikes, NaN), write down the cause; Chapter 4 collects these, and they make the best interview stories.',
+        'Read the original papers named in each chapter, alongside the lesson — the course points to the exact sections.',
+      ],
+      related: [
+        { href: '/courses/deep-learning', title: 'Deep Learning with PyTorch', why: 'Before: the training loop and the transformer at architecture level.' },
+        { href: '/courses/llm-apps', title: 'LLM Apps', why: 'Alongside or after: using production models through APIs — the other half of the picture.' },
+        { href: '/courses/mlops-llmops', title: 'MLOps & LLMOps', why: 'After: running fine-tuning pipelines and serving LLMs in production.' },
+        { href: '/courses/ai-da-phuong-thuc', title: 'Multimodal AI', why: 'After: the same ideas applied to speech, images and video tokens.' },
+      ],
+      projects: [
+        '"Gấu nhỏ" (the course capstone): a tiny Vietnamese model — own tokenizer, pretraining, SFT and DPO, an evaluation set and a model card.',
+        'A BPE tokenizer study: compare your tokenizer with an existing one on Vietnamese text and report tokens per word.',
+        'Scaling mini-experiment: train three model sizes on the same data and plot loss against parameters.',
+        'A sampling playground: the same prompt with greedy, temperature, top-k and top-p, with notes on repetition.',
+        'A contamination check: show how a model trained on leaked test questions inflates its score.',
+        'Re-implement one result from a small published paper and write up what matched and what did not.',
+      ],
+      summary: [
+        'Most "AI engineers" use models; a few build them. Knowing how they are built makes you better at both.',
+        'You cannot — and do not need to — train a lab-scale model; your small model teaches the same principles.',
+        'Learn Python, Math for ML, ML and Deep Learning first; build "Gấu nhỏ" step by step through the course.',
+      ],
+      next: 'Lesson 0.1 — setting up PyTorch on Apple Silicon (MPS) or CPU, Colab GPU, and a reproducible project.',
+    },
+    vi: {
+      lead: 'Phần 1 cho thấy các phòng lab làm ra mô hình thế nào. Trước khi bắt tay vào làm, phần này gỡ vài hiểu lầm, đặt kỳ vọng trung thực về những gì mô hình của bạn làm được và không làm được, rồi đưa bạn kiến thức cần có trước, nghề nghiệp, bản đồ khoá và dự án xuyên suốt: <strong>"Gấu nhỏ"</strong>, mô hình tiếng Việt tí hon của bạn.',
+      picture: { title: 'Ba hiểu lầm nên bỏ trước', body: '<p><strong>1. "Kỹ sư AI là người tạo ra model."</strong> Đúng một phần. Một số ít người ở các phòng lab nghiên cứu pretrain những mô hình hàng đầu. Phần lớn người có chữ "AI engineer" trong chức danh <em>dùng</em> các mô hình đó — prompt, RAG, agent, đánh giá, phục vụ. Cả hai đều là nghề thật; khoá này cho bạn thấy phần thứ nhất để bạn làm phần thứ hai giỏi hơn, và để bạn đọc ra một bản mô tả công việc thật sự cần vai nào.</p><p><strong>2. "Có đủ GPU là mình train được ChatGPT của riêng mình."</strong> Tính toán chỉ là một phần. Bài báo Llama 3 của Meta mô tả việc pretrain trên tối đa 16 nghìn GPU H100, cộng với một đường ống dữ liệu lớn, một đội hậu huấn luyện và nhiều tháng đánh giá. Chất lượng dữ liệu, các lần chạy hỏng, đánh giá và an toàn tốn công không kém GPU. Chương 6 dạy cách ước lượng các chi phí này trên giấy, chỉ dùng con số đã công bố.</p><p><strong>3. "Model của mình phải giỏi như ChatGPT mới có giá trị."</strong> Nó sẽ không giỏi như vậy, và đó không phải mục tiêu. Giá trị của mô hình bạn làm là <em>bạn hiểu từng dòng của nó</em>. Sau này đọc câu "chúng tôi dùng RoPE, AdamW có khởi động, DPO trên cặp sở thích", bạn biết chính xác từng chữ nghĩa là gì vì chính bạn đã viết nó.</p>' },
+      withoutIt: [
+        { title: 'Dùng model mà không biết nó được làm thế nào.', body: 'Bạn sẽ không giải thích được vì sao model đếm chữ cái kém (tokenizer), vì sao nó lặp lại (cách lấy mẫu), vì sao prompt dài tốn nhiều bộ nhớ (KV cache), hay vì sao một điểm benchmark có thể vô nghĩa (nhiễm dữ liệu thi). Đây đều là câu hỏi phỏng vấn AI engineer quen thuộc.' },
+        { title: 'Tin vào một con số duy nhất.', body: 'Nếu câu hỏi thi lọt vào dữ liệu huấn luyện, model có thể "đậu" nhờ học thuộc. Chương 10 dựng bộ đánh giá tiếng Việt của riêng bạn và kiểm tra nhiễm dữ liệu.' },
+      ],
+      whenNot: '<p>Nếu mục tiêu của bạn chỉ là <strong>làm tính năng AI</strong> vào tháng sau — chatbot, tìm kiếm tài liệu, agent — hãy học LLM Apps, RAG và AI Agents trước; những việc đó không cần pretrain gì cả. Học khoá này khi bạn muốn hiểu bên trong mô hình mình đang gọi, nhắm tới vị trí research engineer, hoặc cần đọc paper và model card với hiểu biết thật. Đây cũng không phải khoá để làm ra một mô hình dùng được cho sản phẩm: "Gấu nhỏ" là mô hình để học, và cuối khoá sẽ nói thẳng điều đó.</p>',
+      prereq: [
+        { href: '/courses/python', title: 'Python', why: 'Thạo hàm, class và numpy — mọi thứ ở đây đều là Python.' },
+        { href: '/courses/math-for-ml', title: 'Math for Machine Learning', why: 'Vector, ma trận, đạo hàm, xác suất, softmax và cross-entropy — ngôn ngữ của mọi chương.' },
+        { href: '/courses/machine-learning', title: 'Machine Learning Fundamentals', why: 'Chia train/validation, overfitting và đánh giá trung thực.' },
+        { href: '/courses/deep-learning', title: 'Deep Learning with PyTorch', why: 'Vòng huấn luyện PyTorch và Chương 5–6 về attention, transformer.' },
+      ],
+      jobs: '<p>Quanh việc làm ra mô hình có ba vai. <strong>Research scientist</strong> nghĩ ra và thử phương pháp mới, viết bài báo (thường cần bằng tiến sĩ hoặc thành tích nghiên cứu vững). <strong>Research engineer</strong> biến các ý tưởng đó thành code huấn luyện chạy ổn định trên nhiều GPU: đường ống dữ liệu, huấn luyện phân tán, bộ đánh giá. <strong>AI engineer ứng dụng</strong> làm sản phẩm trên các mô hình đã có. Khoá này là nền cho hướng research engineer và là lợi thế lớn cho vai ứng dụng. Câu hỏi phỏng vấn hay gặp: "Độ phức tạp thời gian và bộ nhớ của attention theo độ dài chuỗi là bao nhiêu?", "Vì sao dùng BPE mà không dùng nguyên từ?", "KV cache lưu cái gì?", "So sánh DPO với RLHF", "Phát hiện nhiễm dữ liệu benchmark thế nào?"</p>',
+      roadmap: true,
+      studyPlan: [
+        'Chạy mọi thứ trên máy của bạn (Apple Silicon có MPS, hoặc CPU) hoặc GPU miễn phí của Colab; mô hình nhỏ chính là mục đích, không phải sự nhân nhượng.',
+        'Tự gõ code — nhất là Chương 3 (attention và decoder). In shape của tensor ở mọi bước cho tới khi nó hết làm bạn bất ngờ.',
+        'Giữ một sổ thí nghiệm: đổi gì, loss/perplexity trước và sau, và một mẫu chữ model sinh ra.',
+        'Khi một lần chạy hỏng (loss vọt, NaN), ghi lại nguyên nhân; Chương 4 gom các lỗi này, và chúng là câu chuyện phỏng vấn hay nhất.',
+        'Đọc bài báo gốc được nêu ở mỗi chương song song với bài học — khoá chỉ rõ đúng mục cần đọc.',
+      ],
+      related: [
+        { href: '/courses/deep-learning', title: 'Deep Learning with PyTorch', why: 'Học trước: vòng huấn luyện và transformer ở mức kiến trúc.' },
+        { href: '/courses/llm-apps', title: 'LLM Apps', why: 'Học kèm hoặc sau: dùng mô hình production qua API — nửa còn lại của bức tranh.' },
+        { href: '/courses/mlops-llmops', title: 'MLOps & LLMOps', why: 'Học sau: vận hành pipeline fine-tune và phục vụ LLM trên production.' },
+        { href: '/courses/ai-da-phuong-thuc', title: 'Multimodal AI', why: 'Học sau: cùng những ý tưởng này áp cho token giọng nói, ảnh và video.' },
+      ],
+      projects: [
+        '"Gấu nhỏ" (dự án cuối khoá): mô hình tiếng Việt tí hon — tokenizer riêng, pretrain, SFT và DPO, bộ đánh giá và model card.',
+        'Nghiên cứu tokenizer BPE: so tokenizer của bạn với một tokenizer có sẵn trên văn bản tiếng Việt, báo cáo số token mỗi từ.',
+        'Thí nghiệm mở rộng nhỏ: huấn luyện ba cỡ mô hình trên cùng dữ liệu và vẽ loss theo số tham số.',
+        'Sân chơi lấy mẫu: cùng một prompt với tham lam, temperature, top-k và top-p, kèm ghi chú về chuyện lặp lại.',
+        'Kiểm tra nhiễm dữ liệu: cho thấy model học phải câu hỏi thi bị lọt sẽ thổi phồng điểm thế nào.',
+        'Tái hiện một kết quả từ một bài báo nhỏ đã công bố và viết lại phần khớp, phần không khớp.',
+      ],
+      summary: [
+        'Phần lớn "kỹ sư AI" dùng mô hình; một số ít làm ra chúng. Hiểu cách chúng được làm giúp bạn giỏi hơn ở cả hai.',
+        'Bạn không thể — và không cần — train một mô hình cỡ lab; mô hình nhỏ của bạn dạy đúng những nguyên lý đó.',
+        'Học trước Python, Math for ML, ML và Deep Learning; dựng "Gấu nhỏ" từng bước suốt khoá.',
+      ],
+      next: 'Bài 0.1 — cài PyTorch trên Apple Silicon (MPS) hoặc CPU, GPU của Colab, và một dự án tái lập được.',
+    },
+  },
+};

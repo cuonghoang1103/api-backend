@@ -1,2 +1,180 @@
-// Bài mở đầu khoá inside-cuongthai — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Bên trong cuongthai.com — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * ⛔ An toàn (theo chú thích đầu spec): chỉ kiến trúc và bài học ở mức nguyên tắc, chỉ điều kiểm được trong repo
+ * (CLAUDE.md, cấu trúc src/ frontend/ prisma/, docker-compose, docs/so-loi.md). Không IP, cổng, tên container, khoá,
+ * đường dẫn bí mật, lỗ hổng chưa vá; không số đếm người dùng. Ngôi kể "mình" = chủ trang.
+ */
+export default {
+  'inside-cuongthai-0-8-bat-dau-tai-day': {
+    description: '"Kinh nghiệm thật" nghĩa là gì với nhà tuyển dụng (đồ án khác hệ thống đang chạy thế nào), cuongthai.com gồm những phần nào, khác đọc ví dụ đồ chơi ra sao, và những câu phỏng vấn bạn sẽ trả lời được sau khoá.',
+    en: {
+      lead: 'Welcome. When students go to interviews, one question keeps catching them out: "tell me about a system you worked on in production." A course project rarely answers it. This course uses the site you are reading right now — cuongthai.com — as the textbook: a real system that is live on the internet, with a web front end, an API, a database, file storage, deploys, monitoring and AI agents working in the same repository. This lesson explains what employers mean by "real experience" and what you will be able to talk about by the end.',
+      picture: { body: '<p>Think of the difference between a <strong>cooking class</strong> and a <strong>restaurant kitchen during service</strong>. In class you follow one recipe with fresh ingredients and a teacher beside you. In a restaurant, orders arrive at the same time, the fridge must be organised so others can find things, a dish sent wrong must be fixed without stopping the kitchen, and the head chef keeps a notebook of what went wrong last week so it does not happen again.</p><p>A course project is the cooking class. A production system is the restaurant kitchen. Employers ask for "real experience" because they want to know whether you have stood in that kitchen — even as a visitor who watched carefully and asked good questions. This course lets you do exactly that.</p>' },
+      oneLine: 'real experience means understanding how a live system is structured, changed, deployed, watched and repaired — the trade-offs and the mistakes — and this course gives you that by studying cuongthai.com from the inside, safely.',
+      what: '<p>Most course projects stop at "it runs on my machine". A system with users must also survive deploys, keep data safe across schema changes, store files cheaply, recover from mistakes and be understandable by the next person — or the next AI agent — who opens the code. You can see all of that in this repository. The front end is a <strong>Next.js</strong> app under <code>frontend/</code>. The API is <strong>Express with TypeScript</strong> under <code>src/</code>, split into routes, services and middleware. Data lives in <strong>PostgreSQL</strong>, described by a <strong>Prisma</strong> schema whose history is a folder of migrations. <strong>Redis</strong> runs alongside, uploaded files and media go to <strong>Cloudflare R2</strong> object storage, and everything runs as <strong>Docker</strong> containers behind <strong>Nginx</strong> on a VPS.</p><p>Two documents make it a good teacher. <code>CLAUDE.md</code> is the project rulebook: forbidden actions, the pre-push checklist, how to deploy and a table of past failures with their lessons. <code>docs/so-loi.md</code> is the error log, where every fixed bug gets a short entry — symptom, cause, fix, impact, lesson. Together they show something a toy example never can: how real decisions were made and how real mistakes were caught. The course retells them only at the level of principles, never with details that could be misused.</p>',
+      neighbors: [
+        { k: 'A course project (SWP391, PRJ301…)', v: 'Built for a grade, used for a few weeks, rarely deployed or changed after the demo. Here the system has been changed and deployed many times.' },
+        { k: 'A tutorial example', v: 'Small and clean on purpose. A real codebase is large, uneven and full of history — learning to read it is the skill (Chapter 2).' },
+        { k: 'Building a full-stack app (Full-Stack course)', v: 'Teaches how to build from scratch. This course teaches how to understand and safely change something that already runs.' },
+        { k: 'Legacy Code course', v: 'Techniques for reading, testing and refactoring old code in general. Here you apply that mindset to one concrete system.' },
+      ],
+      realWorld: [
+        { name: 'This repository — the rulebook', v: '<code>CLAUDE.md</code> lists forbidden actions, the pre-push checklist, the deploy flow and a table of past incidents with lessons (Chapter 2.3).' },
+        { name: 'This repository — the error log', v: '<code>docs/so-loi.md</code> records every fixed bug in five lines; Chapter 8 turns several of them into safe case studies.' },
+        { name: 'C4 model', v: 'A simple way to draw software architecture at four zoom levels — the notation for the diagrams you draw in Chapter 1.', src: 'https://c4model.com/' },
+        { name: 'Google SRE Book — Postmortem culture', v: 'Google’s free chapter on blameless postmortems, the format used to retell incidents in Chapter 8.', src: 'https://sre.google/sre-book/postmortem-culture/' },
+        { name: 'Google Engineering Practices', v: 'Google’s public guide to code review — useful when you read how changes here are checked before they ship.', src: 'https://google.github.io/eng-practices/' },
+      ],
+      outcomes: [
+        'Read a large codebase without drowning in it, and map one feature from a button to a database table.',
+        'Draw the architecture of a real system and trace a request end to end.',
+        'Read a large Prisma schema and its migrations, and explain what can go wrong in production.',
+        'Explain the deploy pipeline, smoke tests and rollback, and config that lives outside the image.',
+        'Read logs and an error log to find a cause; explain the technical trade-offs behind each choice.',
+        'Describe this experience honestly on your CV and in interviews.',
+      ],
+      terms: [
+        { k: 'Production', v: 'The live environment real users reach, as opposed to your machine or a test server.' },
+        { k: 'Migration', v: 'A versioned change to the database schema, applied in order.' },
+        { k: 'Object storage', v: 'Storage for files addressed by key (R2, S3), cheaper and simpler than a file server.' },
+        { k: 'Smoke test', v: 'A quick check right after deploy that core routes respond.' },
+        { k: 'Postmortem', v: 'A written review of an incident: what happened, why, and what changes so it does not repeat — without blame.' },
+        { k: 'Rulebook', v: 'Project-level instructions every contributor (human or agent) must follow — here, <code>CLAUDE.md</code>.' },
+      ],
+      summary: [
+        'A course project is the cooking class; production is the restaurant kitchen — employers ask whether you have seen the kitchen.',
+        'cuongthai.com is Next.js + Express/TypeScript + PostgreSQL/Prisma + Redis + R2, in Docker behind Nginx on a VPS, with AI agents in the repo.',
+        'CLAUDE.md and the error log make it a textbook of real decisions and real mistakes, retold safely.',
+      ],
+      next: '"Start here" part 2 — how to study this course without getting lost.',
+    },
+    vi: {
+      lead: 'Chào bạn. Khi đi phỏng vấn, sinh viên hay vấp đúng một câu: "kể về một hệ thống bạn từng làm trên production". Đồ án môn học hiếm khi trả lời được câu đó. Khoá này lấy chính trang bạn đang đọc — cuongthai.com — làm giáo trình: một hệ thống thật đang chạy trên Internet, có giao diện web, API, database, lưu trữ tệp, deploy, giám sát, và cả agent AI cùng làm việc trong một repo. Bài này giải thích nhà tuyển dụng hiểu "kinh nghiệm thật" là gì và học xong bạn kể được những gì.',
+      picture: { body: '<p>Hãy nghĩ tới khác biệt giữa một <strong>lớp dạy nấu ăn</strong> và <strong>bếp nhà hàng giờ cao điểm</strong>. Ở lớp, bạn làm theo một công thức với nguyên liệu tươi và thầy đứng cạnh. Ở nhà hàng, đơn tới cùng lúc, tủ lạnh phải xếp sao cho người khác tìm được đồ, món lên sai phải sửa mà không dừng cả bếp, và bếp trưởng giữ một cuốn sổ ghi tuần trước hỏng chỗ nào để tuần này không lặp lại.</p><p>Đồ án là lớp nấu ăn. Hệ thống production là bếp nhà hàng. Nhà tuyển dụng hỏi "kinh nghiệm thật" vì họ muốn biết bạn đã từng đứng trong căn bếp đó chưa — kể cả với tư cách người quan sát kỹ và hỏi đúng câu. Khoá này cho bạn làm đúng việc đó.</p>' },
+      oneLine: 'kinh nghiệm thật là hiểu một hệ thống đang chạy được tổ chức, thay đổi, deploy, theo dõi và sửa chữa ra sao — cả những đánh đổi lẫn sai lầm — và khoá này cho bạn điều đó bằng cách nhìn cuongthai.com từ bên trong, một cách an toàn.',
+      what: '<p>Phần lớn đồ án dừng ở "chạy được trên máy em". Một hệ thống có người dùng còn phải sống sót qua các lần deploy, giữ an toàn dữ liệu khi đổi schema, lưu tệp với chi phí thấp, gượng dậy sau sai lầm, và đủ dễ hiểu cho người tiếp theo — hoặc agent AI tiếp theo — mở code ra. Bạn thấy được tất cả những thứ đó trong repo này. Giao diện là ứng dụng <strong>Next.js</strong> trong <code>frontend/</code>. API là <strong>Express viết bằng TypeScript</strong> trong <code>src/</code>, chia thành routes, services và middleware. Dữ liệu nằm trong <strong>PostgreSQL</strong>, mô tả bằng schema <strong>Prisma</strong> mà lịch sử của nó là một thư mục migration. <strong>Redis</strong> chạy bên cạnh, tệp và media tải lên đi vào kho đối tượng <strong>Cloudflare R2</strong>, và mọi thứ chạy thành các container <strong>Docker</strong> đứng sau <strong>Nginx</strong> trên một VPS.</p><p>Có hai tài liệu khiến nó thành giáo trình tốt. <code>CLAUDE.md</code> là sổ luật của dự án: những việc bị cấm, checklist trước khi push, cách deploy, và bảng các lỗi từng gặp kèm bài học. <code>docs/so-loi.md</code> là sổ lỗi, nơi mỗi lỗi đã sửa được ghi một mục ngắn — triệu chứng, nguyên nhân, cách sửa, ảnh hưởng, bài học. Hai tài liệu này cho thấy điều mà ví dụ đồ chơi không bao giờ có: quyết định thật được đưa ra thế nào, và sai lầm thật được bắt ra sao. Khoá chỉ kể lại chúng ở mức nguyên tắc, không bao giờ kèm chi tiết có thể bị lợi dụng.</p>',
+      neighbors: [
+        { k: 'Đồ án môn học (SWP391, PRJ301…)', v: 'Làm để lấy điểm, dùng vài tuần, hiếm khi được deploy hay sửa sau buổi demo. Ở đây hệ thống đã được sửa và deploy rất nhiều lần.' },
+        { k: 'Ví dụ trong tutorial', v: 'Cố ý nhỏ và gọn. Codebase thật thì lớn, không đều tay và đầy lịch sử — học đọc nó chính là kỹ năng (Chương 2).' },
+        { k: 'Khoá dựng ứng dụng full-stack', v: 'Dạy cách dựng từ con số 0. Khoá này dạy cách hiểu và sửa an toàn một thứ đang chạy.' },
+        { k: 'Khoá đọc code cũ và refactor', v: 'Kỹ thuật đọc, test và refactor code cũ nói chung. Ở đây bạn áp tư duy đó vào một hệ thống cụ thể.' },
+      ],
+      realWorld: [
+        { name: 'Chính repo này — sổ luật', v: '<code>CLAUDE.md</code> liệt kê việc bị cấm, checklist trước khi push, quy trình deploy và bảng sự cố cũ kèm bài học (Chương 2.3).' },
+        { name: 'Chính repo này — sổ lỗi', v: '<code>docs/so-loi.md</code> ghi mỗi lỗi đã sửa trong năm dòng; Chương 8 biến vài mục trong đó thành tình huống học an toàn.' },
+        { name: 'C4 model', v: 'Cách vẽ kiến trúc phần mềm đơn giản ở bốn mức phóng to — ký pháp cho các sơ đồ bạn vẽ ở Chương 1.', src: 'https://c4model.com/' },
+        { name: 'Google SRE Book — Postmortem culture', v: 'Chương miễn phí của Google về postmortem không đổ lỗi, khuôn dùng để kể lại sự cố ở Chương 8.', src: 'https://sre.google/sre-book/postmortem-culture/' },
+        { name: 'Google Engineering Practices', v: 'Hướng dẫn công khai của Google về code review — có ích khi đọc cách các thay đổi ở đây được kiểm trước khi lên production.', src: 'https://google.github.io/eng-practices/' },
+      ],
+      outcomes: [
+        'Đọc một codebase lớn mà không bị ngợp, và lần một tính năng từ nút bấm tới bảng trong database.',
+        'Vẽ sơ đồ kiến trúc của một hệ thống thật và lần theo một request từ đầu tới cuối.',
+        'Đọc một schema Prisma lớn cùng các migration, và giải thích cái gì có thể hỏng trên production.',
+        'Giải thích pipeline deploy, smoke test, rollback, và cấu hình nằm ngoài image.',
+        'Đọc log và sổ lỗi để tìm nguyên nhân; giải thích các đánh đổi kỹ thuật đứng sau mỗi lựa chọn.',
+        'Kể lại kinh nghiệm này một cách trung thực trong CV và khi phỏng vấn.',
+      ],
+      terms: [
+        { k: 'Production', v: 'Môi trường đang chạy mà người dùng thật truy cập, khác với máy bạn hay server thử nghiệm.' },
+        { k: 'Migration', v: 'Một thay đổi schema database có đánh phiên bản, chạy theo thứ tự.' },
+        { k: 'Object storage', v: 'Kho lưu tệp theo khoá (R2, S3), rẻ và đơn giản hơn một server tệp.' },
+        { k: 'Smoke test', v: 'Phép kiểm nhanh ngay sau deploy xem các route lõi còn trả lời không.' },
+        { k: 'Postmortem', v: 'Bản tổng kết sự cố: chuyện gì xảy ra, vì sao, đổi gì để không lặp lại — không đổ lỗi cho ai.' },
+        { k: 'Sổ luật dự án', v: 'Chỉ dẫn cấp dự án mà mọi người đóng góp (người hay agent) phải theo — ở đây là <code>CLAUDE.md</code>.' },
+      ],
+      summary: [
+        'Đồ án là lớp nấu ăn; production là bếp nhà hàng — nhà tuyển dụng hỏi bạn đã thấy căn bếp đó chưa.',
+        'cuongthai.com gồm Next.js + Express/TypeScript + PostgreSQL/Prisma + Redis + R2, chạy Docker sau Nginx trên VPS, có agent AI trong repo.',
+        'CLAUDE.md và sổ lỗi biến nó thành giáo trình về quyết định thật và sai lầm thật, được kể lại an toàn.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học khoá này thế nào để không bị ngợp.',
+    },
+  },
+  'inside-cuongthai-0-9-bat-dau-cach-hoc': {
+    description: 'Thiếu cách đọc hệ thống thì dễ ngợp và sửa sai chỗ, khi nào chưa nên học khoá này, cần nền gì, cách học: đọc từ ngoài vào trong, chạy cục bộ trước (storage/email sandbox), ghi sổ tay kiến trúc; bản đồ khoá.',
+    en: {
+      lead: 'Part 1 explained why a real system teaches what toy examples cannot. This part is about not drowning: a large repository is overwhelming at first. Here is what goes wrong when people read it the wrong way, what you need first, and the three habits that make this course work — read from the outside in, run it locally first, and keep an architecture notebook.',
+      withoutIt: [
+        { title: 'Opening random files and drowning.', body: 'A large repository has hundreds of route and service files. Starting from one deep file means you see details without knowing where they fit, and you give up. Reading from the outside in — the architecture diagram first, then one request, then one module — keeps you oriented (Chapters 1 and 2).' },
+        { title: 'Trusting code over data and history.', body: 'Code shows what is possible; the database and the migration history show what actually happened. The rulebook records a case where reasoning from code alone gave a confident and wrong answer, and a single request to the live data would have shown the truth. Chapter 3 is built around that lesson.' },
+        { title: 'Experimenting against real services.', body: 'Running a project locally with real keys can send real emails or upload test files into real storage. This repository solved that with a storage sandbox and an email sandbox that switch on outside production (lesson 0.1) — the habit you should copy into your own projects.' },
+      ],
+      whenNot: '<p>This course is <strong>not</strong> a first programming course. If Git, HTTP/REST, basic SQL and either TypeScript/Node.js or Java still feel shaky, take those courses first; otherwise every chapter feels like a foreign language. It is also not a guide to attacking this site: lessons stay at the level of architecture, decisions and lessons, and never include addresses, keys, container names or unfixed weaknesses. Finally, it does not replace building your own project — it complements it. The best result is to read how something is done here, then do it yourself in your own repository.</p>',
+      prereq: [
+        { href: '/courses/git', title: 'Git & GitHub', why: 'You will read history, branches and commits to understand why code looks the way it does.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'The API is Express with TypeScript; you must be able to follow a route into a service.' },
+        { href: '/courses/postgresql', title: 'PostgreSQL', why: 'Basic SQL and transactions, before reading a large schema and its migrations.' },
+        { href: '/courses/docker', title: 'Docker', why: 'Running the stack locally uses Docker Compose.' },
+      ],
+      jobs: '<p>This course does not train one job title; it gives you material for all of them. A <strong>backend</strong> or <strong>full-stack</strong> candidate can explain request flow, data modelling and migrations; a <strong>DevOps</strong> candidate can discuss deploy pipelines, smoke tests, disk and memory, and rollback; anyone can talk about working with AI agents under clear rules — a question more and more interviewers ask. Chapter 9 turns it into honest CV lines and practises interview questions such as "how would you deploy without downtime?", "how do you change a column used in production?" and "tell me about an incident and what you changed afterwards".</p>',
+      roadmap: true,
+      studyPlan: [
+        'Read from the outside in: the architecture (Chapter 1) before the folders (Chapter 2) before any single file.',
+        'Run the whole stack locally first (lesson 0.1), with the storage and email sandboxes on; never point experiments at real services.',
+        'Keep an architecture notebook: one page per chapter with a diagram, the key decision, its trade-off and one question you still have.',
+        'Do every "do it on the local copy" exercise; an exercise you ran is a story you can tell, one you only read is not.',
+      ],
+      related: [
+        { href: '/courses/doc-code-cu-va-refactor', title: 'Legacy Code: Reading, Testing and Refactoring', why: 'Alongside Chapter 2: general techniques for code you did not write.' },
+        { href: '/courses/agile-teamwork', title: 'Software Teamwork: Agile, Scrum & Code Review', why: 'Alongside: how changes are planned and reviewed in a team.' },
+        { href: '/courses/ai-coding', title: 'Coding with AI', why: 'Alongside Chapter 7: directing agents and checking their work.' },
+        { href: '/courses/thuc-tap-cung-claude', title: 'Internship with an AI Senior', why: 'After: practise shipping real tickets yourself.' },
+      ],
+      projects: [
+        'An architecture notebook of the whole system: C4 diagrams, one traced request and the key trade-offs, written in your own words.',
+        'Map one feature from button to table and present it in ten minutes as if onboarding a new teammate.',
+        'Write a blameless postmortem for one incident retold in Chapter 8, then a checklist that would have prevented it.',
+        'Add a storage and email sandbox, modelled on this repository’s idea, to your own project.',
+        'A one-page "systems I have studied" section for your CV, with two interview stories ready to tell.',
+      ],
+      summary: [
+        'Large repositories overwhelm you if you start from random files; read from the outside in.',
+        'Data and history tell what really happened; run locally with sandboxes before experimenting.',
+        'Know Git, Node.js/TypeScript, SQL and Docker first; keep an architecture notebook through every chapter.',
+      ],
+      next: 'Lesson 0.1 — running the whole stack locally, safely.',
+    },
+    vi: {
+      lead: 'Phần 1 giải thích vì sao một hệ thống thật dạy được điều mà ví dụ đồ chơi không dạy được. Phần này nói chuyện không bị ngợp: một repo lớn lúc đầu rất choáng. Dưới đây là những gì hỏng khi đọc sai cách, những gì cần biết trước, và ba thói quen làm khoá này hiệu quả — đọc từ ngoài vào trong, chạy cục bộ trước, và ghi sổ tay kiến trúc.',
+      withoutIt: [
+        { title: 'Mở tệp ngẫu nhiên rồi chìm nghỉm.', body: 'Một repo lớn có hàng trăm tệp route và service. Bắt đầu từ một tệp nằm sâu nghĩa là thấy chi tiết mà không biết nó nằm ở đâu trong tổng thể, rồi bỏ cuộc. Đọc từ ngoài vào trong — sơ đồ kiến trúc trước, rồi một request, rồi một module — giúp bạn luôn biết mình đang ở đâu (Chương 1 và 2).' },
+        { title: 'Tin code hơn tin dữ liệu và lịch sử.', body: 'Code cho biết điều gì có thể xảy ra; database và lịch sử migration cho biết điều gì đã thật sự xảy ra. Sổ luật ghi lại một lần lập luận chỉ từ code cho ra câu trả lời rất chắc chắn mà sai, trong khi chỉ cần một request vào dữ liệu thật là thấy sự thật. Chương 3 xây quanh bài học đó.' },
+        { title: 'Thử nghiệm đụng vào dịch vụ thật.', body: 'Chạy dự án ở máy với khoá thật có thể gửi email thật hoặc đổ tệp thử vào kho lưu trữ thật. Repo này giải quyết bằng storage sandbox và email sandbox tự bật khi không ở production (bài 0.1) — thói quen bạn nên mang về dự án của chính mình.' },
+      ],
+      whenNot: '<p>Khoá này <strong>không</strong> phải khoá lập trình đầu tiên. Nếu Git, HTTP/REST, SQL cơ bản và TypeScript/Node.js hoặc Java vẫn còn lung lay, hãy học các khoá đó trước; không thì chương nào cũng như đọc tiếng nước ngoài. Nó cũng không phải hướng dẫn tấn công trang này: bài học dừng ở mức kiến trúc, quyết định và bài học, không bao giờ có địa chỉ, khoá, tên container hay điểm yếu chưa vá. Cuối cùng, nó không thay việc tự làm dự án — nó bổ sung cho việc đó. Kết quả tốt nhất là đọc xem ở đây làm một việc thế nào, rồi tự làm lại trong repo của bạn.</p>',
+      prereq: [
+        { href: '/courses/git', title: 'Git & GitHub', why: 'Bạn sẽ đọc lịch sử, nhánh và commit để hiểu vì sao code trông như hiện tại.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'API là Express viết bằng TypeScript; bạn cần lần được từ một route vào service.' },
+        { href: '/courses/postgresql', title: 'PostgreSQL', why: 'SQL cơ bản và giao dịch, trước khi đọc một schema lớn cùng các migration.' },
+        { href: '/courses/docker', title: 'Docker', why: 'Chạy cả hệ thống ở máy dùng Docker Compose.' },
+      ],
+      jobs: '<p>Khoá này không đào tạo cho một chức danh; nó cho bạn chất liệu cho tất cả. Ứng viên <strong>backend</strong> hay <strong>full-stack</strong> giải thích được luồng request, mô hình dữ liệu và migration; ứng viên <strong>DevOps</strong> bàn được pipeline deploy, smoke test, ổ đĩa, bộ nhớ và rollback; ai cũng nói được về làm việc cùng agent AI theo luật rõ ràng — câu hỏi ngày càng nhiều người phỏng vấn đặt ra. Chương 9 biến tất cả thành những dòng CV trung thực và luyện các câu như "bạn deploy thế nào để không gián đoạn?", "đổi một cột đang dùng trên production thế nào?" và "kể về một sự cố và bạn đã thay đổi gì sau đó".</p>',
+      roadmap: true,
+      studyPlan: [
+        'Đọc từ ngoài vào trong: kiến trúc (Chương 1) trước thư mục (Chương 2), thư mục trước từng tệp.',
+        'Chạy cả hệ thống ở máy trước (bài 0.1), bật storage sandbox và email sandbox; không bao giờ cho thử nghiệm trỏ vào dịch vụ thật.',
+        'Ghi sổ tay kiến trúc: mỗi chương một trang gồm sơ đồ, quyết định then chốt, cái giá của nó và một câu bạn còn thắc mắc.',
+        'Làm mọi bài tập "tự làm trên bản chạy cục bộ"; bài đã chạy là câu chuyện kể được, bài chỉ đọc thì không.',
+      ],
+      related: [
+        { href: '/courses/doc-code-cu-va-refactor', title: 'Đọc code cũ, test và refactor', why: 'Học kèm Chương 2: kỹ thuật chung cho code không phải mình viết.' },
+        { href: '/courses/agile-teamwork', title: 'Agile, Scrum & Code Review', why: 'Học kèm: thay đổi được lên kế hoạch và review thế nào trong nhóm.' },
+        { href: '/courses/ai-coding', title: 'Coding with AI', why: 'Học kèm Chương 7: điều phối agent và kiểm việc chúng làm.' },
+        { href: '/courses/thuc-tap-cung-claude', title: 'Thực tập cùng Claude', why: 'Học sau: tự tay làm ticket thật.' },
+      ],
+      projects: [
+        'Sổ tay kiến trúc của cả hệ thống: sơ đồ C4, một request được lần theo và các đánh đổi chính, viết bằng lời của bạn.',
+        'Lần một tính năng từ nút bấm tới bảng và trình bày trong mười phút như đang hướng dẫn một đồng đội mới.',
+        'Viết postmortem không đổ lỗi cho một sự cố được kể lại ở Chương 8, kèm checklist lẽ ra đã chặn được nó.',
+        'Thêm storage sandbox và email sandbox, theo ý tưởng của repo này, vào dự án của chính bạn.',
+        'Một mục "hệ thống tôi đã nghiên cứu" dài một trang cho CV, kèm hai câu chuyện phỏng vấn sẵn sàng để kể.',
+      ],
+      summary: [
+        'Repo lớn làm bạn ngợp nếu bắt đầu từ tệp ngẫu nhiên; hãy đọc từ ngoài vào trong.',
+        'Dữ liệu và lịch sử mới cho biết điều đã xảy ra; chạy cục bộ với sandbox trước khi thử nghiệm.',
+        'Cần biết Git, Node.js/TypeScript, SQL và Docker trước; ghi sổ tay kiến trúc qua từng chương.',
+      ],
+      next: 'Bài 0.1 — chạy toàn bộ hệ thống trên máy (an toàn).',
+    },
+  },
+};

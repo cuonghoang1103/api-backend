@@ -1,2 +1,187 @@
-// Bài mở đầu khoá reverse-engineering — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Reverse Engineering & Malware Analysis — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng sự kiện kiểm được ở nguồn chính thống (liên kết kèm theo); không có số đo nào tự đặt ra.
+ * Pháp lý ghi TRUNG TÍNH (theo chú thích đầu spec khoá): người học phải tự đọc văn bản luật mới nhất.
+ */
+export default {
+  'rev-0-8-bat-dau-tai-day': {
+    description: 'Reverse engineering là gì bằng hình ảnh tháo một cỗ máy đã lắp sẵn, các mốc IDA/radare/Ghidra, và những lần đọc mã đã đổi chiều sự việc: Stuxnet 2010, kill switch WannaCry 2017, mã nguồn Mirai 2016.',
+    en: {
+      lead: 'Welcome. You have written programs in C or Java and watched a compiler turn them into a file you can run. This course goes the other way: you get only the finished file — no source, no comments — and you work out what it does. No commands yet. In fifteen minutes you will know what reverse engineering is, where it came from, which analyses changed real events, and who does this work for a living.',
+      picture: { body: '<p>Imagine someone hands you a <strong>mechanical clock that is already assembled</strong>, with no manual. You cannot ask the clockmaker. But you can open the back, watch which gear turns which, follow the spring, and slowly draw your own diagram of how it keeps time. Done carefully, you could even find the one worn tooth that makes it run slow.</p><p>A compiled program is that clock. The compiler threw away variable names, comments and structure and left only machine instructions. A reverse engineer opens the file with a <em>disassembler</em> (which turns bytes back into assembly), a <em>decompiler</em> (which guesses C-like code from the assembly) and a <em>debugger</em> (which lets you stop the program and look inside while it runs) — and rebuilds the diagram.</p>' },
+      oneLine: 'reverse engineering is working out how a program behaves when you only have the compiled file, by reading its machine code (static analysis) and watching it run under control (dynamic analysis).',
+      what: '<p>Taking apart someone else’s product to understand it is as old as engineering itself; for software it became a craft once programs were shipped only as binaries. The tools tell the history. <strong>IDA</strong>, the Interactive Disassembler by Ilfak Guilfanov, appeared in the early 1990s and became the industry standard (today sold by Hex-Rays, with a free edition). <strong>radare</strong> was started in 2006 as an open-source alternative and grew into radare2 and its GUI Cutter. In March 2019 the US <strong>NSA</strong> released <strong>Ghidra</strong>, its own reverse-engineering suite with a decompiler, as free open-source software — suddenly every student had a tool that used to cost thousands of dollars.</p><p>Reverse engineering is used for many legitimate jobs: understanding malware to defend against it, finding vulnerabilities so vendors can fix them, making old file formats or devices work with new software (interoperability), and auditing what a closed program really does with your data.</p>',
+      neighbors: [
+        { k: 'Debugging your own code', v: 'You have the source, symbols and the author’s intent. In reverse engineering you have none of those — the same debugger, but you start from raw instructions.' },
+        { k: 'Penetration testing', v: 'Tests a running system from outside to find a way in. Reverse engineering looks <em>inside</em> one file. A pentester may use RE on a binary they found, but the two are different skills.' },
+        { k: 'Antivirus / EDR', v: 'Detects known bad files automatically. Malware analysts are the people who reverse a new sample and write the signatures (for example YARA rules) that those products then use.' },
+        { k: 'Cracking software', v: 'Removing licence checks from commercial software to use it without paying. It uses some of the same techniques but it is <strong>not</strong> what this course teaches, and it can break copyright law and software licences.' },
+      ],
+      realWorld: [
+        { name: 'Stuxnet (found 2010)', v: 'A worm found in 2010 that analysts at Symantec and other teams took apart by hand. Reading its code showed it was built to sabotage specific Siemens industrial controllers of the kind used to drive uranium-enrichment centrifuges — a conclusion no automatic scanner could have reached.', src: 'https://www.wired.com/2014/11/countdown-to-zero-day-stuxnet/' },
+        { name: 'WannaCry (May 2017)', v: 'While reversing the ransomware during its outbreak, researcher Marcus Hutchins (MalwareTech) noticed it checked an unregistered domain name. He registered it, and new infections stopped spreading — the “kill switch” was found by reading the code.', src: 'https://www.malwaretech.com/2017/05/how-to-accidentally-stop-a-global-cyber-attacks.html' },
+        { name: 'Mirai (2016)', v: 'A botnet of hacked cameras and routers behind huge DDoS attacks in 2016. After its author posted the source code online, defenders could study exactly how it guessed default passwords — and so could copycats. Chapter 0 looks at both sides.', src: 'https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets' },
+        { name: 'Ghidra (NSA, 2019)', v: 'The free reverse-engineering suite this course uses for static analysis, published with full source on GitHub.', src: 'https://github.com/NationalSecurityAgency/ghidra' },
+        { name: 'Google Project Zero', v: 'A team whose public blog shows real vulnerability research on closed software, much of it done by reverse engineering.', src: 'https://googleprojectzero.blogspot.com/' },
+      ],
+      outcomes: [
+        'Explain how C becomes machine code (compile, link, calling conventions) and read the x86-64 and ARM64 assembly a compiler produces.',
+        'Open ELF and PE files in Ghidra and radare2, find the interesting functions and rebuild their logic as C.',
+        'Debug a program without source using gdb (with pwndbg/GEF), and watch its behaviour with strace, ltrace and Frida.',
+        'Solve crackmes and CTF reversing challenges, and recognise common obfuscation and anti-debugging tricks.',
+        'Build an isolated malware lab, analyse a research sample statically and dynamically, extract IOCs and write a YARA rule.',
+        'Reverse an Android APK or a JAR to check the security of <em>your own</em> app — and know the legal limits of all of the above.',
+      ],
+      terms: [
+        { k: 'Binary', v: 'The compiled file a computer runs (an ELF on Linux, a PE .exe/.dll on Windows).' },
+        { k: 'Disassembler / decompiler', v: 'Turns machine bytes back into assembly / guesses higher-level C-like code from that assembly.' },
+        { k: 'Static vs dynamic analysis', v: 'Reading the file without running it vs running it under control (debugger, sandbox) and observing.' },
+        { k: 'Crackme', v: 'A small program written on purpose to be reversed legally, usually to find a hidden password.' },
+        { k: 'IOC', v: 'Indicator of compromise: a file hash, domain, IP or registry key that shows a machine was infected.' },
+        { k: 'YARA rule', v: 'A text pattern that matches files sharing the same strings or byte sequences — the usual output of a malware analysis.' },
+      ],
+      summary: [
+        'Reverse engineering rebuilds the diagram of a program from its compiled file, like drawing how an assembled clock works.',
+        'Tools grew from IDA (early 1990s) and radare (2006) to the free NSA Ghidra (2019).',
+        'Reading code by hand explained Stuxnet (2010) and found the WannaCry kill switch (2017); it is the core of malware analysis and vulnerability research.',
+        'It is not software cracking: this course stays on your own programs, crackmes/CTF and research samples in an isolated lab.',
+      ],
+      next: '"Start here" part 2 — the jobs this leads to, the legal and safety rules you must follow, and the map of the whole course.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn đã viết chương trình bằng C hay Java và thấy trình biên dịch biến nó thành một file chạy được. Khoá này đi theo chiều ngược lại: bạn chỉ có file đã biên dịch — không mã nguồn, không chú thích — và phải tìm ra nó làm gì. Chưa có lệnh nào. Trong mười lăm phút bạn sẽ biết reverse engineering là gì, ra đời từ đâu, những lần phân tích nào đã đổi chiều sự việc thật, và ai làm nghề này.',
+      picture: { body: '<p>Hãy tưởng tượng có người đưa bạn một <strong>chiếc đồng hồ cơ đã lắp sẵn</strong>, không kèm sách hướng dẫn. Bạn không hỏi được người thợ. Nhưng bạn có thể mở nắp sau, xem bánh răng nào kéo bánh răng nào, lần theo dây cót, rồi tự vẽ lại sơ đồ nó chạy ra sao. Làm cẩn thận, bạn còn tìm ra đúng chiếc răng mòn khiến đồng hồ chạy chậm.</p><p>Một chương trình đã biên dịch chính là chiếc đồng hồ đó. Trình biên dịch đã vứt đi tên biến, chú thích, cấu trúc, chỉ để lại lệnh máy. Người làm reverse engineering mở file bằng <em>disassembler</em> (đổi byte ngược về assembly), <em>decompiler</em> (đoán ra mã giống C từ assembly) và <em>debugger</em> (dừng chương trình lại và nhìn vào bên trong khi nó đang chạy) — rồi vẽ lại sơ đồ.</p>' },
+      oneLine: 'reverse engineering là tìm hiểu một chương trình hoạt động thế nào khi trong tay chỉ có file đã biên dịch, bằng cách đọc mã máy của nó (phân tích tĩnh) và cho nó chạy trong vòng kiểm soát để quan sát (phân tích động).',
+      what: '<p>Tháo sản phẩm của người khác ra để hiểu nó thì cũ như chính nghề kỹ thuật; với phần mềm, nó thành một nghề riêng khi chương trình chỉ còn được phát hành dưới dạng file nhị phân. Lịch sử công cụ kể lại chuyện đó. <strong>IDA</strong> (Interactive Disassembler) của Ilfak Guilfanov ra đời đầu thập niên 1990 và thành chuẩn của ngành (nay do Hex-Rays bán, có bản miễn phí). <strong>radare</strong> bắt đầu năm 2006 như một lựa chọn mã nguồn mở, sau thành radare2 và giao diện Cutter. Tháng 3/2019, <strong>NSA</strong> của Mỹ công bố <strong>Ghidra</strong> — bộ công cụ đảo ngược có cả decompiler của chính họ — miễn phí, mã nguồn mở. Từ đó sinh viên nào cũng có trong tay thứ trước kia tốn hàng nghìn đô.</p><p>Reverse engineering phục vụ nhiều việc hợp pháp: hiểu mã độc để chống lại nó, tìm lỗ hổng để nhà sản xuất vá, làm cho định dạng file hay thiết bị cũ chạy được với phần mềm mới (tương thích), và kiểm toán xem một chương trình đóng thật sự làm gì với dữ liệu của bạn.</p>',
+      neighbors: [
+        { k: 'Gỡ lỗi code của mình', v: 'Bạn có mã nguồn, có tên hàm, biết ý người viết. Reverse engineering không có gì trong số đó — cùng một debugger, nhưng bắt đầu từ lệnh máy trần trụi.' },
+        { k: 'Kiểm thử xâm nhập (pentest)', v: 'Thử một hệ thống đang chạy từ bên ngoài để tìm đường vào. Reverse engineering nhìn <em>bên trong</em> một file. Pentester có lúc dùng RE với file nhị phân họ tìm được, nhưng đây là hai kỹ năng khác nhau.' },
+        { k: 'Antivirus / EDR', v: 'Tự động phát hiện file xấu đã biết. Người phân tích mã độc chính là người đảo ngược mẫu mới rồi viết chữ ký (ví dụ quy tắc YARA) cho các sản phẩm đó dùng.' },
+        { k: 'Bẻ khoá phần mềm (crack)', v: 'Gỡ phần kiểm bản quyền của phần mềm thương mại để dùng không trả tiền. Nó dùng một số kỹ thuật giống nhau nhưng <strong>không</strong> phải thứ khoá này dạy, và có thể vi phạm luật sở hữu trí tuệ lẫn điều khoản giấy phép.' },
+      ],
+      realWorld: [
+        { name: 'Stuxnet (phát hiện 2010)', v: 'Một con sâu bị phát hiện năm 2010, được các nhà phân tích ở Symantec và nhiều nhóm khác tháo từng phần bằng tay. Đọc mã mới thấy nó được viết để phá hoại đúng loại bộ điều khiển công nghiệp Siemens dùng để điều khiển máy ly tâm làm giàu uranium — kết luận mà không máy quét tự động nào đưa ra được.', src: 'https://www.wired.com/2014/11/countdown-to-zero-day-stuxnet/' },
+        { name: 'WannaCry (05/2017)', v: 'Khi đang đảo ngược mã độc tống tiền này giữa lúc bùng phát, nhà nghiên cứu Marcus Hutchins (MalwareTech) thấy nó kiểm một tên miền chưa ai đăng ký. Anh đăng ký tên miền đó, và mã độc ngừng lây sang máy mới — “kill switch” được tìm ra nhờ đọc mã.', src: 'https://www.malwaretech.com/2017/05/how-to-accidentally-stop-a-global-cyber-attacks.html' },
+        { name: 'Mirai (2016)', v: 'Botnet gồm camera và router bị chiếm quyền, đứng sau các đợt DDoS khổng lồ năm 2016. Khi tác giả đăng mã nguồn lên mạng, bên phòng thủ đọc được chính xác cách nó dò mật khẩu mặc định — và kẻ bắt chước cũng vậy. Mục 0 nhìn cả hai mặt.', src: 'https://www.cisa.gov/news-events/alerts/2016/10/14/heightened-ddos-threat-posed-mirai-and-other-botnets' },
+        { name: 'Ghidra (NSA, 2019)', v: 'Bộ công cụ đảo ngược miễn phí mà khoá này dùng cho phân tích tĩnh, công bố trọn mã nguồn trên GitHub.', src: 'https://github.com/NationalSecurityAgency/ghidra' },
+        { name: 'Google Project Zero', v: 'Nhóm nghiên cứu có blog công khai các phân tích lỗ hổng thật trên phần mềm đóng, phần lớn làm bằng reverse engineering.', src: 'https://googleprojectzero.blogspot.com/' },
+      ],
+      outcomes: [
+        'Giải thích mã C trở thành mã máy thế nào (biên dịch, liên kết, calling convention) và đọc được assembly x86-64, ARM64 do trình biên dịch sinh ra.',
+        'Mở file ELF và PE bằng Ghidra và radare2, tìm ra hàm đáng chú ý và dựng lại logic của nó thành C.',
+        'Gỡ lỗi chương trình không có mã nguồn bằng gdb (kèm pwndbg/GEF), quan sát hành vi bằng strace, ltrace và Frida.',
+        'Giải crackme và bài reversing trong CTF, nhận ra các mẹo làm rối mã và chống gỡ lỗi thường gặp.',
+        'Dựng lab mã độc cô lập, phân tích tĩnh-động một mẫu nghiên cứu, trích IOC và viết quy tắc YARA.',
+        'Đảo ngược file APK Android hay JAR để kiểm bảo mật app <em>của chính mình</em> — và biết giới hạn pháp lý của tất cả những việc trên.',
+      ],
+      terms: [
+        { k: 'Binary (file nhị phân)', v: 'File đã biên dịch mà máy chạy được (ELF trên Linux, PE .exe/.dll trên Windows).' },
+        { k: 'Disassembler / decompiler', v: 'Đổi byte máy ngược về assembly / đoán ra mã bậc cao giống C từ assembly đó.' },
+        { k: 'Phân tích tĩnh / động', v: 'Đọc file mà không chạy nó / cho nó chạy trong vòng kiểm soát (debugger, sandbox) rồi quan sát.' },
+        { k: 'Crackme', v: 'Chương trình nhỏ viết ra cố ý để người khác đảo ngược hợp pháp, thường là tìm mật khẩu giấu bên trong.' },
+        { k: 'IOC', v: 'Dấu hiệu xâm nhập: mã băm file, tên miền, IP hay khoá registry cho thấy máy đã bị nhiễm.' },
+        { k: 'Quy tắc YARA', v: 'Mẫu văn bản khớp các file có chung chuỗi hay dãy byte — sản phẩm quen thuộc của một lần phân tích mã độc.' },
+      ],
+      summary: [
+        'Reverse engineering vẽ lại sơ đồ một chương trình từ file đã biên dịch, như vẽ lại cách chiếc đồng hồ đã lắp sẵn chạy.',
+        'Công cụ đi từ IDA (đầu thập niên 1990), radare (2006) tới Ghidra miễn phí của NSA (2019).',
+        'Đọc mã bằng tay đã giải thích Stuxnet (2010) và tìm ra kill switch của WannaCry (2017); đó là lõi của phân tích mã độc và nghiên cứu lỗ hổng.',
+        'Nó không phải bẻ khoá phần mềm: khoá này chỉ làm trên chương trình của bạn, crackme/CTF và mẫu nghiên cứu trong lab cô lập.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — nghề nghiệp mà kỹ năng này dẫn tới, luật pháp lý và an toàn bắt buộc phải theo, và bản đồ toàn khoá.',
+    },
+  },
+  'rev-0-9-bat-dau-hoc-xong': {
+    description: 'Học xong khoá RE làm được gì, các vị trí Malware Analyst / Vulnerability Researcher / Threat Intel / bảo mật app di động, được và không được đảo ngược cái gì (pháp lý trung tính), luật an toàn của lab, bản đồ toàn khoá.',
+    en: {
+      lead: 'Part 1 showed what reverse engineering is. This part is about doing it <em>safely and legally</em> — read it before you touch any lab — and then the jobs it leads to, what you need first, the full course map and a study plan.',
+      withoutIt: [
+        { title: 'A new sample nobody understands.', body: 'When an unknown file is found on a company server, antivirus may say nothing because it has never seen it. Without someone who can reverse it, the team cannot answer the basic questions: what did it steal, where does it send data, how do we find it on other machines?' },
+        { title: 'Trusting closed software blindly.', body: 'A library, driver or app you depend on ships without source. Reverse engineering is how researchers check what it really does — and how many vulnerabilities in closed products get found and reported for a fix.' },
+        { title: 'Your own app, seen only from the inside.', body: 'Anyone can download your Android APK or Electron app and open it with jadx or a text editor. If you have never looked at your own release build the way an attacker would, you will not notice the API key or the logic you thought was hidden. Chapter 10 does exactly that, on your own app.' },
+      ],
+      whenNot: '<p>Most developers never reverse a binary at work, and you do not need this course to build web apps — if the source is available, read the source. Reverse engineering is the right tool only when the source is <strong>not</strong> available and you have the <strong>right</strong> to analyse the file. And there are things you must not do at all, whatever tool you use:</p><ul><li><strong>Allowed in this course:</strong> programs you wrote yourself; crackmes and CTF challenges published to be reversed; malware samples from research repositories (such as MalwareBazaar) analysed only inside the isolated lab.</li><li><strong>Not allowed:</strong> cracking licences of commercial software; analysing software whose licence forbids it; running a sample on your real computer; sharing samples, or turning anything you learn into a tool used against other people.</li><li><strong>The law, stated neutrally:</strong> in Viet Nam, the Penal Code articles 285–289 cover making and spreading harmful software and illegal access to computer networks; the Law on Cybersecurity No. 116/2025/QH15 (in force from 1 July 2026) and the Intellectual Property Law (which protects software as a copyrighted work) also apply. Other countries have their own rules. Laws change — always read the current text, and when unsure, ask before you act.</li></ul><p>Lesson 0.1 builds the lab first for exactly this reason: an isolated VM, snapshots, no shared folders and a host-only network, so a mistake stays inside the box.</p>',
+      prereq: [
+        { href: '/courses/linux-bash', title: 'Linux & Bash', why: 'Every lab is on the Linux command line: files, permissions, processes, pipes.' },
+        { href: '/courses/operating-systems-for-developers', title: 'Operating Systems for Developers', why: 'Processes, virtual memory, the stack and system calls — what you will be staring at in the debugger.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'The defensive mindset and the basic vocabulary of vulnerabilities and attackers.' },
+        { href: '/courses/java-core-chuyen-sau', title: 'Java Core In Depth', why: 'Useful for Chapter 10: JVM bytecode is much easier to read once you know how Java runs.' },
+      ],
+      jobs: '<p>Reverse engineering is a specialist skill, so the jobs are fewer but well defined. <strong>Malware analysts</strong> (in security companies and SOC/incident-response teams) take apart new samples and write detections. <strong>Vulnerability researchers</strong> look for bugs in closed software and report them. <strong>Threat-intelligence analysts</strong> link samples to campaigns using IOCs and code reuse. <strong>Mobile application security</strong> engineers check apps against the OWASP MASTG. Interviews usually include reading a piece of assembly, explaining a calling convention, or walking through how you would analyse an unknown file safely. Chapter 12 covers practice sites and certifications such as GIAC GREM. Even if you stay a backend developer, knowing how your build looks to an attacker makes you write safer code.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Build the safe lab in lesson 0.1 before anything else, and take a clean snapshot. Revert to it after every malware exercise.',
+        'Go in order: Chapters 1–3 (how programs are built and stored) make Chapters 4–5 (Ghidra, gdb) understandable.',
+        'Write a tiny C program, compile it, then find your own function in Ghidra — comparing what you wrote with what the tool shows is the fastest way to learn.',
+        'Do at least one crackme per week from Chapter 6 onwards, and keep notes: what you looked for first, where you got stuck.',
+        'Only start Chapter 8 (real malware) after your lab passes the isolation checklist — no network, no shared folders, snapshot taken.',
+      ],
+      related: [
+        { href: '/courses/blue-team-siem', title: 'Blue Team: Detection, SIEM & Forensics', why: 'Alongside: your IOCs and YARA rules end up in the SIEM and forensic workflow taught there.' },
+        { href: '/courses/incident-response', title: 'Incident Response & SRE On-call', why: 'After: where a malware analysis fits inside a real incident.' },
+        { href: '/courses/applied-cryptography', title: 'Applied Cryptography for Developers', why: 'Alongside: recognising encryption and hashing routines inside a binary.' },
+        { href: '/courses/react-native', title: 'React Native & Expo', why: 'Before Chapter 10 if you build mobile apps: the app you will reverse and harden.' },
+        { href: '/courses/threat-modeling', title: 'Threat Modeling & Secure Design', why: 'After: turning what an attacker could read in your build into design decisions.' },
+      ],
+      projects: [
+        'A full analysis report of one research sample from MalwareBazaar, done in the isolated lab: behaviour, IOCs and a YARA rule (the course capstone).',
+        'Write your own crackme in C with three difficulty levels, then a write-up that solves each one in Ghidra and gdb.',
+        'Reverse the release APK of your own Android app with jadx and apktool, list what an attacker can see, and fix it.',
+        'Compare the same small C function compiled with -O0 and -O2 for x86-64 and ARM64, and explain the differences in a short guide.',
+        'A YARA rule set for a malware family from public research, tested against benign files to show it does not cause false positives.',
+      ],
+      summary: [
+        'Reverse only what you have the right to: your own code, crackmes/CTF, research samples in an isolated lab — never cracks, never your real machine.',
+        'The legal summary here is neutral (Penal Code 285–289, Law on Cybersecurity 116/2025/QH15, IP Law); read the current text yourself.',
+        'Jobs: malware analyst, vulnerability researcher, threat intel, mobile app security — and safer code for any developer.',
+        'Learn Linux, operating systems and web security first; build the lab in lesson 0.1 before anything else.',
+      ],
+      next: 'Lesson 0.1 — building a safe lab: isolated VMs, snapshots, no shared folders, host-only network.',
+    },
+    vi: {
+      lead: 'Phần 1 cho biết reverse engineering là gì. Phần này nói chuyện làm nó <em>an toàn và hợp pháp</em> — hãy đọc trước khi chạm vào bất kỳ lab nào — rồi tới nghề nghiệp, kiến thức cần có trước, bản đồ toàn khoá và cách học.',
+      withoutIt: [
+        { title: 'Một mẫu mới không ai hiểu.', body: 'Khi máy chủ công ty xuất hiện một file lạ, antivirus có thể im lặng vì chưa từng thấy nó. Không có ai đảo ngược được nó thì đội không trả lời nổi những câu cơ bản: nó đã lấy gì, gửi dữ liệu đi đâu, làm sao tìm nó trên các máy khác?' },
+        { title: 'Tin phần mềm đóng một cách mù quáng.', body: 'Thư viện, driver hay ứng dụng bạn phụ thuộc vào được phát hành không kèm mã nguồn. Reverse engineering là cách các nhà nghiên cứu kiểm xem nó thật sự làm gì — và rất nhiều lỗ hổng trong sản phẩm đóng được tìm ra rồi báo để vá theo cách đó.' },
+        { title: 'App của mình, chỉ nhìn từ bên trong.', body: 'Ai cũng tải được file APK Android hay app Electron của bạn rồi mở bằng jadx hoặc một trình soạn thảo. Nếu bạn chưa từng nhìn bản phát hành của chính mình bằng con mắt kẻ tấn công, bạn sẽ không thấy cái API key hay phần logic mà mình tưởng đã giấu kỹ. Chương 10 làm đúng việc đó, trên app của chính bạn.' },
+      ],
+      whenNot: '<p>Phần lớn lập trình viên cả đời đi làm không đảo ngược file nhị phân nào, và bạn không cần khoá này để làm web — có mã nguồn thì đọc mã nguồn. Reverse engineering chỉ là công cụ đúng khi <strong>không</strong> có mã nguồn và bạn <strong>có quyền</strong> phân tích file đó. Và có những việc tuyệt đối không làm, dù dùng công cụ nào:</p><ul><li><strong>Được làm trong khoá này:</strong> chương trình do chính bạn viết; crackme và bài CTF được công bố để đảo ngược; mẫu mã độc lấy từ kho nghiên cứu (như MalwareBazaar) và chỉ phân tích bên trong lab cô lập.</li><li><strong>Không được làm:</strong> bẻ khoá bản quyền phần mềm thương mại; phân tích phần mềm mà điều khoản giấy phép cấm; chạy mẫu trên máy thật; chia sẻ mẫu ra ngoài, hay biến điều đã học thành công cụ dùng để hại người khác.</li><li><strong>Pháp lý, ghi trung tính:</strong> ở Việt Nam, Bộ luật Hình sự các điều 285–289 nói về sản xuất, phát tán phần mềm gây hại và xâm nhập trái phép mạng máy tính; Luật An ninh mạng số 116/2025/QH15 (hiệu lực từ 01/07/2026) và Luật Sở hữu trí tuệ (bảo hộ phần mềm như một tác phẩm) cũng áp dụng. Nước khác có luật riêng. Luật thay đổi — luôn đọc văn bản hiện hành, và khi chưa chắc thì hỏi trước khi làm.</li></ul><p>Bài 0.1 dựng lab trước tiên đúng vì lý do này: máy ảo cô lập, có snapshot, không thư mục chia sẻ, mạng host-only — để nếu có sai sót thì nó vẫn nằm yên trong hộp.</p>',
+      prereq: [
+        { href: '/courses/linux-bash', title: 'Linux & Bash', why: 'Mọi lab đều trên dòng lệnh Linux: file, quyền, tiến trình, pipe.' },
+        { href: '/courses/operating-systems-for-developers', title: 'Hệ điều hành cho lập trình viên', why: 'Tiến trình, bộ nhớ ảo, stack và system call — những thứ bạn sẽ nhìn chằm chằm trong debugger.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Tư duy phòng thủ và bộ từ vựng cơ bản về lỗ hổng và kẻ tấn công.' },
+        { href: '/courses/java-core-chuyen-sau', title: 'Java Core chuyên sâu', why: 'Có ích cho Chương 10: bytecode JVM dễ đọc hơn nhiều khi bạn đã biết Java chạy thế nào.' },
+      ],
+      jobs: '<p>Reverse engineering là kỹ năng chuyên sâu, nên vị trí ít hơn nhưng rất rõ ràng. <strong>Malware Analyst</strong> (ở công ty bảo mật, đội SOC/ứng phó sự cố) tháo mẫu mới và viết luật phát hiện. <strong>Vulnerability Researcher</strong> tìm lỗi trong phần mềm đóng rồi báo cho nhà sản xuất. <strong>Threat Intelligence Analyst</strong> nối các mẫu với chiến dịch tấn công qua IOC và đoạn mã dùng lại. Kỹ sư <strong>bảo mật ứng dụng di động</strong> kiểm app theo OWASP MASTG. Phỏng vấn thường có phần đọc một đoạn assembly, giải thích calling convention, hoặc kể lại bạn sẽ phân tích an toàn một file lạ thế nào. Chương 12 nói về nơi luyện tập và chứng chỉ như GIAC GREM. Dù bạn vẫn làm backend, biết bản build của mình trông thế nào trong mắt kẻ tấn công cũng giúp bạn viết code an toàn hơn.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Dựng lab an toàn ở bài 0.1 trước mọi thứ, chụp một snapshot sạch. Sau mỗi bài thực hành mã độc thì quay về snapshot đó.',
+        'Học theo thứ tự: Chương 1–3 (chương trình được dựng và lưu thế nào) giúp Chương 4–5 (Ghidra, gdb) trở nên dễ hiểu.',
+        'Tự viết một chương trình C nhỏ, biên dịch, rồi tìm chính hàm của mình trong Ghidra — so thứ mình viết với thứ công cụ hiện ra là cách học nhanh nhất.',
+        'Từ Chương 6 trở đi, mỗi tuần giải ít nhất một crackme và ghi chép: mình tìm gì trước, mắc ở đâu.',
+        'Chỉ bắt đầu Chương 8 (mã độc thật) khi lab đã qua danh sách kiểm cô lập — không mạng, không thư mục chia sẻ, đã có snapshot.',
+      ],
+      related: [
+        { href: '/courses/blue-team-siem', title: 'Blue Team: phát hiện, SIEM & điều tra số', why: 'Học kèm: IOC và quy tắc YARA bạn viết sẽ đi vào SIEM và quy trình điều tra dạy ở đó.' },
+        { href: '/courses/incident-response', title: 'Ứng phó sự cố & trực SRE', why: 'Học sau: một lần phân tích mã độc nằm ở đâu trong một sự cố thật.' },
+        { href: '/courses/applied-cryptography', title: 'Mật mã ứng dụng cho lập trình viên', why: 'Học kèm: nhận ra các hàm mã hoá, băm bên trong một file nhị phân.' },
+        { href: '/courses/react-native', title: 'React Native & Expo', why: 'Học trước Chương 10 nếu bạn làm app di động: chính app bạn sẽ đảo ngược rồi gia cố.' },
+        { href: '/courses/threat-modeling', title: 'Threat Modeling & thiết kế an toàn', why: 'Học sau: biến những gì kẻ tấn công đọc được trong bản build thành quyết định thiết kế.' },
+      ],
+      projects: [
+        'Báo cáo phân tích trọn vẹn một mẫu nghiên cứu từ MalwareBazaar, làm trong lab cô lập: hành vi, IOC và một quy tắc YARA (dự án cuối khoá).',
+        'Tự viết một crackme bằng C có ba mức khó, kèm bài giải từng mức bằng Ghidra và gdb.',
+        'Đảo ngược file APK bản phát hành của app Android do chính bạn làm bằng jadx và apktool, liệt kê những gì kẻ tấn công thấy được, rồi sửa.',
+        'So cùng một hàm C nhỏ biên dịch với -O0 và -O2 cho x86-64 và ARM64, giải thích khác biệt trong một bài hướng dẫn ngắn.',
+        'Bộ quy tắc YARA cho một họ mã độc dựa trên nghiên cứu công khai, chạy thử trên file sạch để chứng minh không báo nhầm.',
+      ],
+      summary: [
+        'Chỉ đảo ngược thứ mình có quyền: code của mình, crackme/CTF, mẫu nghiên cứu trong lab cô lập — không bẻ khoá, không chạy trên máy thật.',
+        'Phần pháp lý ở đây ghi trung tính (BLHS điều 285–289, Luật An ninh mạng 116/2025/QH15, Luật SHTT); tự đọc văn bản hiện hành.',
+        'Nghề: Malware Analyst, Vulnerability Researcher, Threat Intel, bảo mật app di động — và code an toàn hơn cho mọi lập trình viên.',
+        'Học trước Linux, hệ điều hành và bảo mật web; dựng lab ở bài 0.1 trước mọi thứ khác.',
+      ],
+      next: 'Bài 0.1 — dựng lab an toàn: VM cô lập, snapshot, không thư mục chia sẻ, mạng host-only.',
+    },
+  },
+};

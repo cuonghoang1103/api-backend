@@ -1,2 +1,189 @@
-// Bài mở đầu khoá applied-cryptography — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Applied Cryptography for Developers — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng sự kiện phổ biến, kiểm được (năm, tên, sự cố nổi tiếng); nguồn realWorld là trang chính thống của dự án/tổ chức.
+ * Không có số đo nào tự đặt ra.
+ */
+export default {
+  'crypto-0-8-bat-dau-tai-day': {
+    description: 'Mật mã là gì bằng hình ảnh két sắt, con dấu và phong bì niêm phong; lịch sử từ Enigma, DES, Diffie–Hellman, RSA tới AES và hậu lượng tử; và bốn vụ dùng sai có tên tuổi (LinkedIn, Adobe, Debian OpenSSL, Sony PS3).',
+    en: {
+      lead: 'Welcome. You have already used cryptography every day: HTTPS, a bcrypt password hash, a signed JWT. This course is about using it <em>on purpose</em> and getting it right. No code yet: in this lesson you will get a plain-words picture of what cryptography does, the short history behind every algorithm name you will meet, and four real systems that broke not because the maths failed but because developers used it wrongly.',
+      picture: { body: '<p>Think of three everyday objects. A <strong>safe</strong>: only someone with the key can open it and read what is inside — that is <em>confidentiality</em> (encryption). A <strong>wax seal on an envelope</strong>: you cannot open the letter without breaking the seal, so the receiver knows nobody tampered with it — that is <em>integrity</em> (hashes and MACs). A <strong>personal stamp or signature</strong>: anyone can check it, but only you can make it — that is <em>authenticity</em> (digital signatures).</p><p>Cryptography is the digital version of these three objects. The difference is that the safe, the seal and the stamp are made of mathematics, and the "key" is a long random number. Lose that number, or let someone guess it, and the strongest algorithm in the world protects nothing.</p>' },
+      oneLine: 'cryptography gives you a small set of building blocks — hashing, MACs, encryption, signatures, key exchange, key derivation — and the developer’s job is to pick the right block for each problem, use it exactly as designed, and protect the keys.',
+      what: '<p>People hid messages for thousands of years, but modern cryptography really starts in the 20th century. In the 1930s the Polish mathematician <strong>Marian Rejewski</strong> broke the German <strong>Enigma</strong> machine; Poland handed its work to Britain and France in 1939, and at <strong>Bletchley Park</strong> <strong>Alan Turing</strong> and colleagues built machines (the Bombe) to break Enigma traffic at scale during the war. The lesson that stuck: a cipher is only as strong as the way people use it — operator habits and repeated settings helped the codebreakers as much as the maths.</p><p>The computer era followed. The US standardised <strong>DES</strong> in 1977; its 56-bit key became too short, and in 1998 the Electronic Frontier Foundation built a machine that found a DES key by brute force in days. In 1976 <strong>Whitfield Diffie and Martin Hellman</strong> published how two strangers can agree on a secret over a public line, and in 1977 <strong>Rivest, Shamir and Adleman</strong> published <strong>RSA</strong>. (In 1997 the British agency GCHQ revealed that its own researchers had found the same ideas earlier, in secret.) In 2001 NIST published <strong>AES</strong>, the cipher that now protects most encrypted data, and in 2024 NIST published its first <strong>post-quantum</strong> standards (ML-KEM, ML-DSA, SLH-DSA) for the day large quantum computers arrive.</p><p>One principle runs through all of it, stated by Auguste Kerckhoffs in 1883: <strong>a system must stay secure even if everything about it except the key is public</strong>. That is why good algorithms are published and attacked in the open for years before anyone trusts them — and why "my own secret algorithm" is a red flag, never a feature.</p><p><strong>Misuse with a name.</strong> Most real breaks are not broken maths but broken usage. The course returns to each of these:</p><ul><li><strong>LinkedIn, 2012</strong> — millions of password hashes leaked; they were plain SHA-1 without a salt, so most were cracked quickly. Fast hashes are the wrong tool for passwords (Chapter 3).</li><li><strong>Adobe, 2013</strong> — passwords were <em>encrypted</em> (not hashed) with 3DES in ECB mode, so identical passwords produced identical ciphertext and the users’ own password hints did the rest (Chapters 4 and 11).</li><li><strong>Debian OpenSSL, 2008</strong> — a code change had crippled the random number generator, so keys generated on Debian systems came from a tiny, guessable set (Chapter 1).</li><li><strong>Sony PlayStation 3, 2010</strong> — Sony signed software with ECDSA but reused the same random value in every signature, which let researchers compute the private signing key (Chapter 5).</li></ul>',
+      neighbors: [
+        { k: 'Encoding (Base64, hex)', v: 'Only changes how bytes look; anyone can reverse it with no key. Base64 is <em>not</em> encryption — a mix-up seen in real code reviews.' },
+        { k: 'Hashing vs encryption', v: 'A hash is one-way (you cannot get the input back); encryption is two-way with a key. Passwords are hashed with a slow KDF, data you must read later is encrypted.' },
+        { k: 'Authentication course', v: 'Teaches how to build login, sessions and JWT. This course opens the box underneath: why HMAC, why Argon2id, why EdDSA, and how to choose.' },
+        { k: 'Cryptanalysis / pure maths', v: 'Breaking ciphers and proving security is research work. This course is for <em>users</em> of cryptography: just enough maths to choose and use correctly.' },
+        { k: 'Blockchain', v: 'Blockchains are built from the same blocks (hashes, signatures). This course teaches the blocks; the blockchain courses teach one way to assemble them.' },
+      ],
+      realWorld: [
+        { name: 'Let’s Encrypt', v: 'A free certificate authority that issues TLS certificates automatically through the ACME protocol — the reason most websites now use HTTPS. Chapter 6 uses it.', src: 'https://letsencrypt.org/how-it-works/' },
+        { name: 'Signal Protocol', v: 'The end-to-end encryption protocol published by Signal, built from X25519, AES and HMAC-SHA256 — a good example of experts assembling standard blocks.', src: 'https://signal.org/docs/' },
+        { name: 'NIST post-quantum standards', v: 'FIPS 203, 204 and 205, published in 2024, define the algorithms that systems will migrate to for the quantum era (Chapter 12).', src: 'https://csrc.nist.gov/projects/post-quantum-cryptography' },
+        { name: 'AWS KMS', v: 'A managed key service built around envelope encryption: a master key in KMS protects data keys that encrypt your data (Chapter 9).', src: 'https://docs.aws.amazon.com/kms/latest/developerguide/overview.html' },
+        { name: 'Node.js crypto', v: 'The built-in module (and WebCrypto) you will use in the labs next to Java’s JCA.', src: 'https://nodejs.org/api/crypto.html' },
+        { name: 'This website', v: 'cuongthai.com is served over HTTPS and keeps your login as a signed JWT in a cookie. Both rely on choices this course explains: which TLS settings, which signing algorithm, how the signing key is stored and rotated.' },
+      ],
+      outcomes: [
+        'Pick the right primitive for each problem — hash, MAC, AEAD, signature, key exchange, KDF — and explain why.',
+        'Encrypt and decrypt with AES-GCM and ChaCha20-Poly1305 with safe nonces, in Java and Node.js.',
+        'Sign and verify with Ed25519/ECDSA, read and verify a certificate chain, and grade the TLS 1.3 setup of your own domain.',
+        'Choose JWT algorithms and manage signing keys; design envelope encryption with a KMS and rotate keys without downtime.',
+        'Spot crypto misuse in code review, and draft a post-quantum migration plan.',
+      ],
+      terms: [
+        { k: 'Primitive', v: 'A basic building block: hash, MAC, cipher, signature, key exchange, KDF.' },
+        { k: 'Hash', v: 'One-way fingerprint of data (SHA-256). Same input, same output; cannot be reversed.' },
+        { k: 'MAC / HMAC', v: 'A keyed checksum proving a message was not changed by someone without the key.' },
+        { k: 'AEAD', v: 'Encryption that also detects tampering (AES-GCM, ChaCha20-Poly1305).' },
+        { k: 'Nonce', v: 'A "number used once" fed to a cipher; reusing it with the same key can break security.' },
+        { k: 'Kerckhoffs’s principle', v: 'Only the key is secret; the algorithm can be public.' },
+      ],
+      summary: [
+        'Cryptography is a digital safe (confidentiality), seal (integrity) and stamp (authenticity), made of maths and protected by keys.',
+        'Enigma, DES, Diffie–Hellman, RSA, AES and the 2024 post-quantum standards are the milestones behind the names you will use.',
+        'Real breaks (LinkedIn 2012, Adobe 2013, Debian 2008, PS3 2010) came from misuse, not from broken maths — that is what this course trains you to avoid.',
+      ],
+      next: '"Start here" part 2 — what you can do after this course, rule number one, the course map and how to study it.',
+    },
+    vi: {
+      lead: 'Chào bạn. Thật ra ngày nào bạn cũng đang dùng mật mã: HTTPS, băm mật khẩu bằng bcrypt, một chuỗi JWT có chữ ký. Khoá này dạy bạn dùng nó <em>có chủ đích</em> và dùng cho đúng. Chưa có code: bài này cho bạn hình dung mật mã làm gì bằng lời đời thường, lịch sử ngắn gọn đứng sau mọi tên thuật toán bạn sẽ gặp, và bốn hệ thống thật đã vỡ không phải vì toán sai mà vì lập trình viên dùng sai.',
+      picture: { body: '<p>Hãy nghĩ tới ba đồ vật quen thuộc. Một <strong>két sắt</strong>: chỉ người có chìa mới mở và đọc được thứ bên trong — đó là <em>tính bí mật</em> (mã hoá). Một <strong>phong bì niêm phong bằng sáp</strong>: không bóc được thư mà không làm vỡ dấu niêm, nên người nhận biết chưa ai sửa nội dung — đó là <em>tính toàn vẹn</em> (hàm băm và MAC). Một <strong>con dấu hay chữ ký riêng</strong>: ai cũng kiểm được, nhưng chỉ bạn tạo ra được — đó là <em>tính xác thực</em> (chữ ký số).</p><p>Mật mã chính là phiên bản số của ba đồ vật đó. Khác ở chỗ két, dấu niêm và con dấu được làm bằng toán học, còn "chìa khoá" là một con số ngẫu nhiên rất dài. Làm mất con số đó, hoặc để người khác đoán ra, thì thuật toán mạnh nhất thế giới cũng không bảo vệ được gì.</p>' },
+      oneLine: 'mật mã cho bạn một bộ khối xây dựng nhỏ — băm, MAC, mã hoá, chữ ký, trao đổi khoá, dẫn xuất khoá — và việc của lập trình viên là chọn đúng khối cho từng bài toán, dùng đúng như nó được thiết kế, và giữ kỹ chìa khoá.',
+      what: '<p>Con người giấu thư từ hàng nghìn năm, nhưng mật mã hiện đại thật sự bắt đầu ở thế kỷ 20. Thập niên 1930, nhà toán học Ba Lan <strong>Marian Rejewski</strong> phá được máy <strong>Enigma</strong> của Đức; năm 1939 Ba Lan trao lại thành quả cho Anh và Pháp, và tại <strong>Bletchley Park</strong>, <strong>Alan Turing</strong> cùng đồng nghiệp dựng máy (Bombe) để phá điện Enigma trên quy mô lớn trong chiến tranh. Bài học còn nguyên tới nay: mật mã chỉ mạnh bằng cách con người dùng nó — thói quen của người vận hành và các thiết lập lặp lại giúp bên phá mã nhiều không kém phần toán.</p><p>Rồi tới thời máy tính. Năm 1977 Mỹ chuẩn hoá <strong>DES</strong>; khoá 56 bit của nó dần quá ngắn, và năm 1998 tổ chức Electronic Frontier Foundation dựng một cỗ máy vét cạn tìm ra khoá DES chỉ trong vài ngày. Năm 1976 <strong>Whitfield Diffie và Martin Hellman</strong> công bố cách hai người lạ thống nhất được một bí mật qua đường truyền công khai, và năm 1977 <strong>Rivest, Shamir và Adleman</strong> công bố <strong>RSA</strong>. (Năm 1997 cơ quan GCHQ của Anh tiết lộ các nhà nghiên cứu của họ đã tìm ra ý tưởng tương tự từ trước, nhưng giữ bí mật.) Năm 2001 NIST công bố <strong>AES</strong>, thuật toán đang bảo vệ phần lớn dữ liệu được mã hoá ngày nay, và năm 2024 NIST công bố các chuẩn <strong>hậu lượng tử</strong> đầu tiên (ML-KEM, ML-DSA, SLH-DSA) cho ngày máy tính lượng tử đủ lớn xuất hiện.</p><p>Xuyên suốt tất cả là một nguyên lý do Auguste Kerckhoffs phát biểu năm 1883: <strong>hệ thống phải an toàn kể cả khi mọi thứ về nó, trừ chìa khoá, đều bị công khai</strong>. Vì vậy thuật toán tốt được công bố và bị cả cộng đồng tấn công nhiều năm trước khi được tin dùng — còn "thuật toán bí mật tự nghĩ ra" là dấu hiệu nguy hiểm, không bao giờ là ưu điểm.</p><p><strong>Những vụ dùng sai có tên tuổi.</strong> Phần lớn các vụ vỡ thật không do toán hỏng mà do dùng hỏng. Khoá sẽ quay lại từng vụ:</p><ul><li><strong>LinkedIn, 2012</strong> — hàng triệu mã băm mật khẩu bị lộ; chúng chỉ là SHA-1 không có muối (salt), nên phần lớn bị bẻ rất nhanh. Hàm băm nhanh là công cụ sai cho mật khẩu (Chương 3).</li><li><strong>Adobe, 2013</strong> — mật khẩu được <em>mã hoá</em> (chứ không băm) bằng 3DES ở chế độ ECB, nên mật khẩu giống nhau ra bản mã giống nhau, và chính dòng gợi ý mật khẩu của người dùng làm nốt phần còn lại (Chương 4 và 11).</li><li><strong>Debian OpenSSL, 2008</strong> — một lần sửa mã đã làm hỏng bộ sinh số ngẫu nhiên, khiến khoá sinh trên máy Debian chỉ rơi vào một tập rất nhỏ, đoán được (Chương 1).</li><li><strong>Sony PlayStation 3, 2010</strong> — Sony ký phần mềm bằng ECDSA nhưng dùng lại cùng một giá trị ngẫu nhiên cho mọi chữ ký, đủ để các nhà nghiên cứu tính ra khoá ký bí mật (Chương 5).</li></ul>',
+      neighbors: [
+        { k: 'Mã hoá ký tự (Base64, hex)', v: 'Chỉ đổi cách hiển thị byte; ai cũng đảo ngược được mà không cần khoá. Base64 <em>không phải</em> mã hoá bảo mật — nhầm lẫn này vẫn gặp trong review code thật.' },
+        { k: 'Băm và mã hoá', v: 'Băm là một chiều (không lấy lại được đầu vào); mã hoá là hai chiều, có khoá. Mật khẩu thì băm bằng KDF chậm, dữ liệu cần đọc lại thì mã hoá.' },
+        { k: 'Khoá Authentication', v: 'Dạy cách dựng đăng nhập, phiên, JWT. Khoá này mở chiếc hộp bên dưới: vì sao HMAC, vì sao Argon2id, vì sao EdDSA, và chọn thế nào.' },
+        { k: 'Phá mã / toán thuần', v: 'Phá thuật toán và chứng minh độ an toàn là việc nghiên cứu. Khoá này dành cho người <em>dùng</em> mật mã: đủ toán để chọn và dùng cho đúng.' },
+        { k: 'Blockchain', v: 'Blockchain dựng từ chính các khối này (băm, chữ ký). Khoá này dạy các khối; khoá blockchain dạy một cách lắp chúng lại.' },
+      ],
+      realWorld: [
+        { name: 'Let’s Encrypt', v: 'Tổ chức cấp chứng chỉ miễn phí, cấp chứng chỉ TLS tự động qua giao thức ACME — lý do phần lớn website giờ đã có HTTPS. Chương 6 dùng nó.', src: 'https://letsencrypt.org/how-it-works/' },
+        { name: 'Signal Protocol', v: 'Giao thức mã hoá đầu-cuối do Signal công bố, dựng từ X25519, AES và HMAC-SHA256 — ví dụ đẹp về chuyên gia lắp ráp các khối chuẩn.', src: 'https://signal.org/docs/' },
+        { name: 'Chuẩn hậu lượng tử của NIST', v: 'FIPS 203, 204 và 205, công bố năm 2024, định nghĩa các thuật toán mà hệ thống sẽ chuyển sang cho thời lượng tử (Chương 12).', src: 'https://csrc.nist.gov/projects/post-quantum-cryptography' },
+        { name: 'AWS KMS', v: 'Dịch vụ quản lý khoá dựng quanh envelope encryption: khoá chủ nằm trong KMS bảo vệ các khoá dữ liệu dùng để mã hoá dữ liệu của bạn (Chương 9).', src: 'https://docs.aws.amazon.com/kms/latest/developerguide/overview.html' },
+        { name: 'Node.js crypto', v: 'Module có sẵn (cùng WebCrypto) mà bạn sẽ dùng trong lab, song song với JCA của Java.', src: 'https://nodejs.org/api/crypto.html' },
+        { name: 'Chính trang web này', v: 'cuongthai.com chạy qua HTTPS và giữ phiên đăng nhập của bạn bằng một JWT có chữ ký trong cookie. Cả hai dựa trên những lựa chọn khoá này giải thích: cấu hình TLS nào, thuật toán ký nào, khoá ký được cất và xoay ra sao.' },
+      ],
+      outcomes: [
+        'Chọn đúng nguyên hàm cho từng bài toán — băm, MAC, AEAD, chữ ký, trao đổi khoá, KDF — và giải thích được vì sao.',
+        'Mã hoá/giải mã bằng AES-GCM và ChaCha20-Poly1305 với nonce an toàn, trong Java và Node.js.',
+        'Ký và kiểm chữ ký Ed25519/ECDSA, đọc và kiểm một chuỗi chứng chỉ, chấm điểm cấu hình TLS 1.3 trên tên miền của mình.',
+        'Chọn thuật toán JWT và quản lý khoá ký; thiết kế envelope encryption với KMS và xoay khoá không ngừng dịch vụ.',
+        'Nhận ra lỗi dùng sai mật mã khi review code, và lập kế hoạch chuyển sang hậu lượng tử.',
+      ],
+      terms: [
+        { k: 'Nguyên hàm (primitive)', v: 'Khối xây dựng cơ bản: băm, MAC, thuật toán mã hoá, chữ ký, trao đổi khoá, KDF.' },
+        { k: 'Hàm băm', v: 'Dấu vân tay một chiều của dữ liệu (SHA-256). Cùng đầu vào cùng đầu ra; không đảo ngược được.' },
+        { k: 'MAC / HMAC', v: 'Mã kiểm tra có khoá, chứng minh thông điệp chưa bị người không có khoá sửa.' },
+        { k: 'AEAD', v: 'Mã hoá kèm phát hiện bị sửa (AES-GCM, ChaCha20-Poly1305).' },
+        { k: 'Nonce', v: '"Số chỉ dùng một lần" đưa vào thuật toán mã hoá; dùng lại với cùng khoá có thể phá vỡ an toàn.' },
+        { k: 'Nguyên lý Kerckhoffs', v: 'Chỉ khoá là bí mật; thuật toán được phép công khai.' },
+      ],
+      summary: [
+        'Mật mã là két sắt (bí mật), dấu niêm (toàn vẹn) và con dấu (xác thực) phiên bản số, làm bằng toán và được bảo vệ bằng khoá.',
+        'Enigma, DES, Diffie–Hellman, RSA, AES và các chuẩn hậu lượng tử năm 2024 là những mốc đứng sau các cái tên bạn sẽ dùng.',
+        'Các vụ vỡ thật (LinkedIn 2012, Adobe 2013, Debian 2008, PS3 2010) đến từ dùng sai, không phải toán hỏng — đó là thứ khoá này rèn bạn tránh.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, quy tắc số một, bản đồ toàn khoá và cách học.',
+    },
+  },
+  'crypto-0-9-bat-dau-hoc-xong': {
+    description: 'Thiếu hiểu biết mật mã thì hỏng gì, khi nào không cần học sâu, quy tắc số một (không tự chế), các vị trí việc làm, bản đồ nguyên hàm → khoá → giao thức → vận hành → dùng sai, khoá nền và đề tài dự án.',
+    en: {
+      lead: 'Part 1 showed what cryptography is and how it breaks in real life. This part is practical: what goes wrong when developers guess, rule number one, the jobs this skill feeds into, the prerequisites, the full course map and how to study it without drowning in maths.',
+      withoutIt: [
+        { title: 'Copied code that "works".', body: 'An encryption snippet copied from an old forum answer runs fine, passes tests — and uses ECB mode, a fixed IV or a key typed into the source. Nothing fails until the data leaks. Crypto bugs are silent: wrong crypto still produces output that looks random.' },
+        { title: 'Keys in the wrong place.', body: 'A signing key committed to Git, the same key in dev and production, no plan to rotate it. When it leaks you cannot tell which tokens are forged. Key management (Chapter 9) is where most teams are weakest.' },
+        { title: 'Trusting the token instead of checking it.', body: 'In 2015 researchers showed that several JWT libraries accepted tokens with <code>"alg": "none"</code> or let an attacker switch the algorithm — the server "verified" a signature it never checked. Knowing how JWS works (Chapter 8) is what lets you catch this in review.' },
+        { title: 'Implementation bugs in trusted libraries.', body: 'Heartbleed (2014) was a bug in OpenSSL itself that could leak server memory, private keys included. You cannot fix the library, but you can know what to rotate and how fast — that is part of operating crypto, not just calling it.' },
+      ],
+      whenNot: '<p><strong>Rule number one of this course: never invent your own algorithm and never assemble your own protocol.</strong> Use vetted libraries (libsodium, Google Tink, the JCA, <code>node:crypto</code>) with their safe defaults. This course teaches you to <em>choose and use</em>, not to design.</p><p>You also do not need the whole course if your app only uses what the framework already does for you — HTTPS from Let’s Encrypt and a password hash from a well-known library — and you never store sensitive data of your own. In that case the Authentication and Web Security courses are enough. This course pays off when you encrypt fields in a database, sign tokens or files, run your own PKI or mTLS, manage keys in a KMS, or review other people’s security code. It is also not a course on breaking ciphers or crypto-maths research.</p>',
+      prereq: [
+        { href: '/courses/authentication', title: 'Authentication (Ch1–4)', why: 'Randomness, hashing, passwords, sessions and JWT from the login side — this course goes underneath them.' },
+        { href: '/courses/web-security', title: 'Web Security (Ch4)', why: 'Password storage and JWT pitfalls; here you learn why those rules are right.' },
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers (Ch6)', why: 'TLS and certificates on the wire; Chapters 6–7 here add the cryptography inside.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'Labs run in Node.js 22 and Java 21 — be fluent in at least one backend language.' },
+      ],
+      jobs: '<p>Applied cryptography is a skill inside several roles rather than a job title of its own. <strong>Backend and security engineers</strong> encrypt sensitive fields, sign tokens and webhooks. <strong>AppSec engineers</strong> and <strong>secure code reviewers</strong> catch misuse before it ships. <strong>Platform engineers</strong> run the KMS, certificates and key rotation for the whole company. Interviews ask questions like "how would you store passwords?", "what is the difference between hashing and encryption?", "why must a GCM nonce never repeat?" and "how do you rotate a JWT signing key without logging everyone out?" — Chapter 13 drills them.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Follow the map in order: primitives → keys → protocols → operations → misuse. Each layer uses the one before it.',
+        'Run every lab in both OpenSSL and code (Node.js or Java); seeing the same bytes from two tools is how the ideas stick.',
+        'Do not memorise formulas. For each primitive, write down: what problem it solves, what its key is, and the one mistake that breaks it.',
+        'Keep a "misuse checklist" from Chapter 1 onwards; by Chapter 11 it becomes your code-review checklist.',
+        'Carry one project (below) through the course and add each chapter to it; the capstone is LabFlow done properly.',
+      ],
+      related: [
+        { href: '/courses/devsecops', title: 'DevSecOps', why: 'Alongside: secret scanning, signed builds and key handling inside CI/CD.' },
+        { href: '/courses/threat-modeling', title: 'Threat Modeling', why: 'Alongside: decide <em>what</em> needs protecting before choosing <em>how</em> to encrypt it.' },
+        { href: '/courses/cloud-container-security', title: 'Cloud, Container & Kubernetes Security', why: 'After: KMS, secrets and mTLS in real cloud clusters.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'After: when the law expects personal data to be encrypted or pseudonymised.' },
+        { href: '/courses/blockchain-fundamentals', title: 'Blockchain Fundamentals', why: 'After, if curious: hashes and signatures assembled into a ledger.' },
+      ],
+      projects: [
+        'LabFlow sensitive data done right: field-level AES-GCM encryption with envelope keys from a KMS and zero-downtime rotation.',
+        'A file-encryption CLI: Argon2id from a passphrase, then ChaCha20-Poly1305, with a versioned file header.',
+        'Signed releases: sign build artefacts with Ed25519 and verify them before an update is installed.',
+        'A mini PKI: your own CA, server and client certificates, and mTLS between two services.',
+        'JWT key rotation: a JWKS endpoint, <code>kid</code> headers and an old/new key overlap window.',
+        'A crypto-misuse checklist and a small linter that flags ECB, hard-coded keys and non-constant-time comparisons.',
+      ],
+      summary: [
+        'Rule one: never invent algorithms or protocols; choose vetted libraries and use them as designed.',
+        'Learn Authentication, Web Security and Networking first; DevSecOps and Threat Modeling fit alongside.',
+        'The course moves from primitives to keys, protocols (PKI, TLS, JWT), operations (KMS, rotation) and real-world misuse, ending with a LabFlow capstone.',
+      ],
+      next: 'Lesson 0.1 — if you took Authentication, Web Security or Networking: exactly what this course adds.',
+    },
+    vi: {
+      lead: 'Phần 1 cho biết mật mã là gì và nó vỡ thế nào ngoài đời. Phần này đi vào thực tế: chuyện gì xảy ra khi lập trình viên dùng theo cảm tính, quy tắc số một, những công việc kỹ năng này dẫn tới, kiến thức cần có trước, bản đồ toàn khoá và cách học mà không bị ngợp vì toán.',
+      withoutIt: [
+        { title: 'Code chép về mà vẫn "chạy được".', body: 'Một đoạn mã hoá chép từ câu trả lời cũ trên diễn đàn chạy ngon, qua hết test — nhưng dùng chế độ ECB, IV cố định, hoặc khoá gõ thẳng trong mã nguồn. Không có gì báo lỗi cho tới ngày dữ liệu lộ. Lỗi mật mã là lỗi câm: mật mã sai vẫn cho ra đầu ra trông rất ngẫu nhiên.' },
+        { title: 'Khoá nằm sai chỗ.', body: 'Khoá ký bị commit lên Git, dev và production dùng chung một khoá, không có kế hoạch xoay khoá. Khi khoá lộ, bạn không biết token nào là giả. Quản lý khoá (Chương 9) là chỗ yếu nhất của đa số đội.' },
+        { title: 'Tin token thay vì kiểm nó.', body: 'Năm 2015 các nhà nghiên cứu chỉ ra một số thư viện JWT chấp nhận token có <code>"alg": "none"</code> hoặc để kẻ tấn công đổi thuật toán — server "xác minh" một chữ ký mà nó chưa từng kiểm. Hiểu JWS hoạt động thế nào (Chương 8) là thứ giúp bạn bắt được lỗi này khi review.' },
+        { title: 'Lỗi cài đặt ngay trong thư viện đáng tin.', body: 'Heartbleed (2014) là lỗi trong chính OpenSSL, có thể làm lộ bộ nhớ máy chủ, kể cả khoá bí mật. Bạn không sửa được thư viện, nhưng bạn biết phải xoay khoá nào và nhanh cỡ nào — đó là phần vận hành mật mã, không chỉ gọi hàm.' },
+      ],
+      whenNot: '<p><strong>Quy tắc số một của khoá: không bao giờ tự chế thuật toán và không bao giờ tự ghép giao thức.</strong> Hãy dùng thư viện đã được kiểm định (libsodium, Google Tink, JCA, <code>node:crypto</code>) với giá trị mặc định an toàn của chúng. Khoá này dạy bạn <em>chọn và dùng</em>, không dạy thiết kế.</p><p>Bạn cũng chưa cần cả khoá nếu ứng dụng chỉ dùng những gì framework đã làm sẵn — HTTPS từ Let’s Encrypt và băm mật khẩu bằng một thư viện nổi tiếng — và bạn không tự lưu dữ liệu nhạy cảm nào. Khi đó khoá Authentication và Web Security là đủ. Khoá này đáng học khi bạn mã hoá các trường trong database, ký token hay tệp, tự vận hành PKI hoặc mTLS, quản lý khoá trong KMS, hoặc review code bảo mật của người khác. Đây cũng không phải khoá phá mã hay nghiên cứu toán mật mã.</p>',
+      prereq: [
+        { href: '/courses/authentication', title: 'Authentication (Ch1–4)', why: 'Tính ngẫu nhiên, băm, mật khẩu, phiên và JWT nhìn từ phía đăng nhập — khoá này đi xuống bên dưới chúng.' },
+        { href: '/courses/web-security', title: 'Web Security (Ch4)', why: 'Lưu mật khẩu và bẫy JWT; ở đây bạn hiểu vì sao các quy tắc đó đúng.' },
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers (Ch6)', why: 'TLS và chứng chỉ trên đường truyền; Chương 6–7 ở đây thêm phần mật mã bên trong.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'Lab chạy bằng Node.js 22 và Java 21 — cần thạo ít nhất một ngôn ngữ backend.' },
+      ],
+      jobs: '<p>Mật mã ứng dụng là một kỹ năng nằm trong nhiều vị trí, không phải một chức danh riêng. <strong>Kỹ sư backend và kỹ sư bảo mật</strong> mã hoá trường nhạy cảm, ký token và webhook. <strong>Kỹ sư AppSec</strong> và <strong>người review code bảo mật</strong> bắt lỗi dùng sai trước khi lên production. <strong>Kỹ sư nền tảng (platform)</strong> vận hành KMS, chứng chỉ và xoay khoá cho cả công ty. Phỏng vấn hay hỏi: "lưu mật khẩu thế nào?", "băm khác mã hoá chỗ nào?", "vì sao nonce của GCM không được lặp?", "xoay khoá ký JWT thế nào mà không đá mọi người ra khỏi phiên?" — Chương 13 luyện kỹ các câu này.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Đi theo bản đồ đúng thứ tự: nguyên hàm → khoá → giao thức → vận hành → dùng sai. Tầng sau dùng tầng trước.',
+        'Chạy mọi lab bằng cả OpenSSL lẫn code (Node.js hoặc Java); thấy cùng một dãy byte từ hai công cụ là cách ý tưởng ngấm vào.',
+        'Đừng học thuộc công thức. Với mỗi nguyên hàm, ghi ba dòng: nó giải bài toán gì, khoá của nó là gì, và một lỗi làm nó vỡ.',
+        'Ghi một "danh sách lỗi dùng sai" từ Chương 1; tới Chương 11 nó thành checklist review code của bạn.',
+        'Giữ một dự án (bên dưới) suốt khoá và thêm phần của từng chương; dự án cuối là làm LabFlow cho đúng chuẩn.',
+      ],
+      related: [
+        { href: '/courses/devsecops', title: 'DevSecOps', why: 'Học kèm: quét bí mật, ký bản build và xử lý khoá trong CI/CD.' },
+        { href: '/courses/threat-modeling', title: 'Threat Modeling', why: 'Học kèm: quyết định <em>cái gì</em> cần bảo vệ trước khi chọn mã hoá <em>thế nào</em>.' },
+        { href: '/courses/cloud-container-security', title: 'Cloud, Container & Kubernetes Security', why: 'Học sau: KMS, secret và mTLS trong cụm cloud thật.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'Học sau: khi nào luật đòi dữ liệu cá nhân phải được mã hoá hoặc giả danh hoá.' },
+        { href: '/courses/blockchain-fundamentals', title: 'Blockchain Fundamentals', why: 'Học sau nếu tò mò: băm và chữ ký lắp thành một sổ cái.' },
+      ],
+      projects: [
+        'Dữ liệu nhạy cảm của LabFlow làm đúng chuẩn: mã hoá từng trường bằng AES-GCM, khoá dữ liệu bọc bởi KMS, xoay khoá không ngừng dịch vụ.',
+        'Một công cụ dòng lệnh mã hoá tệp: Argon2id từ mật khẩu, rồi ChaCha20-Poly1305, có header tệp đánh phiên bản.',
+        'Bản phát hành có chữ ký: ký sản phẩm build bằng Ed25519 và kiểm chữ ký trước khi cài bản cập nhật.',
+        'PKI mini: CA của riêng bạn, chứng chỉ server và client, và mTLS giữa hai service.',
+        'Xoay khoá JWT: endpoint JWKS, header <code>kid</code> và khoảng thời gian khoá cũ/mới cùng hiệu lực.',
+        'Checklist lỗi dùng sai mật mã kèm một công cụ lint nhỏ cảnh báo ECB, khoá viết cứng và so sánh không hằng thời gian.',
+      ],
+      summary: [
+        'Quy tắc số một: không tự chế thuật toán hay giao thức; chọn thư viện đã kiểm định và dùng đúng thiết kế.',
+        'Học trước Authentication, Web Security và Networking; DevSecOps và Threat Modeling hợp để học kèm.',
+        'Khoá đi từ nguyên hàm tới khoá, giao thức (PKI, TLS, JWT), vận hành (KMS, xoay khoá) và các lỗi dùng sai ngoài đời, kết thúc bằng dự án LabFlow.',
+      ],
+      next: 'Bài 0.1 — nếu đã học Authentication, Web Security hay Networking: khoá này thêm chính xác những gì.',
+    },
+  },
+};

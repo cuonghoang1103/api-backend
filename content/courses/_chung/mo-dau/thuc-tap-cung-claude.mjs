@@ -1,2 +1,181 @@
-// Bài mở đầu khoá thuc-tap-cung-claude — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Thực tập cùng Claude — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Mô tả cách khoá vận hành đúng theo chú thích đầu spec (ticket, "Đạt khi", gợi ý theo tầng, bộ kiểm tự động, checklist
+ * review); mốc lịch sử phổ biến, kiểm được (liên kết kèm theo). Không hứa việc làm.
+ */
+export default {
+  'thuc-tap-cung-claude-0-8-bat-dau-tai-day': {
+    description: 'Khoá thực tập mô phỏng chạy thế nào: nhận ticket như ở công ty, lập kế hoạch, giao phần gõ code cho agent AI, tự kiểm từng dòng, mở PR và nhận review từ "senior AI"; khác học lý thuyết và khác để AI làm hộ ra sao.',
+    en: {
+      lead: 'Welcome. You have studied Git, a backend, SQL, REST, testing and Docker — but you may never have worked inside a real project with tickets, reviews and deadlines. This course is a simulated internship: you take tickets the way you would at a company, direct an AI agent to do much of the typing, check every line yourself, open pull requests and get reviewed by an "AI senior" until your work passes. This lesson explains how it works.',
+      picture: { body: '<p>Think of a <strong>first-year resident in a hospital</strong>. They are not reading textbooks any more; they see real patients. But they are not alone: a senior doctor assigns cases, the resident examines the patient and proposes a plan, the senior asks "why this test? what else could it be?", and only then does treatment start. Over months the cases get harder and the questions get sharper.</p><p>This course is that residency for software. Each lesson is a <strong>ticket</strong> — a real task on a sample project. You read it, ask about what is unclear, plan, and use an AI agent as a fast pair of hands. Then you open a <strong>pull request</strong>, and the AI senior reviews it the way a team lead would: "why this approach? where is the test? what happens if the input is empty?" You fix and resubmit until it meets the bar.</p>' },
+      oneLine: 'a simulated internship where you work real tickets on a sample project — plan, direct an AI agent, read and test every line, open a pull request, answer review — so you build the habits and the evidence of real work before your first job.',
+      what: '<p>Two old ideas meet here. <strong>Code review</strong> as a discipline goes back to Michael Fagan’s formal inspections at IBM in <strong>1976</strong>; <strong>pull requests</strong> on GitHub (founded <strong>2008</strong>) made reviewing every change before it merges the normal way teams work. The new idea is the AI coding assistant: <strong>GitHub Copilot</strong> appeared as a technical preview in <strong>2021</strong>, and AI agents that read a repository, run commands and propose whole changes followed. Teams now ask a new question of juniors: not "can you type code?" but "can you direct a tool that types fast, and catch it when it is wrong?"</p><p>That is how this course is built. The principle from its design is "the person does 3, the AI does 7": the AI does much of the typing, but you keep the three parts that matter — <strong>understanding</strong> the task, <strong>checking</strong> the result and <strong>deciding</strong> what ships. Every lesson is one ticket with a description, a "done when" list, hints in layers (open only what you need), automated checks and a review checklist. The difficulty rises from small bugs to a full feature, quality work (tests, security, performance), on-call incident drills and a complete sprint. You finish with a portfolio of pull requests, a work log and stories you can tell in interviews.</p>',
+      neighbors: [
+        { k: 'Foundation courses (Git, Node.js, Spring Boot, Testing…)', v: 'Teach the theory and the tools. This course does not reteach them; each ticket links back to the lesson you need.' },
+        { k: 'Letting AI do the homework', v: 'You paste a prompt and submit what comes back without reading it. Here that fails review on purpose: you must explain every line you submit.' },
+        { k: 'A real internship (OJT)', v: 'Real colleagues, real users, real stakes. This course is the rehearsal, so you arrive already knowing the rhythm of tickets, PRs and reviews.' },
+        { k: 'Coding with AI course', v: 'Teaches how to use AI coding tools well. This course is where you practise that on realistic tickets with review.' },
+      ],
+      realWorld: [
+        { name: 'Google Engineering Practices — code review', v: 'Google’s public guide for authors and reviewers; the AI senior’s checklist follows the same spirit.', src: 'https://google.github.io/eng-practices/review/' },
+        { name: 'GitHub pull requests', v: 'The official documentation of the pull request workflow you use in every ticket.', src: 'https://docs.github.com/en/pull-requests' },
+        { name: 'Conventional Commits', v: 'A simple convention for commit messages (feat:, fix:, test:…) used for every commit in this course.', src: 'https://www.conventionalcommits.org/' },
+        { name: 'Software Engineering at Google', v: 'A free book whose chapters on code review and testing explain why teams work this way.', src: 'https://abseil.io/resources/swe-book' },
+        { name: 'This website’s own repository', v: 'cuongthai.com is built with AI agents working under a written rulebook (<code>CLAUDE.md</code>) with forbidden actions and a checklist before every push — the same idea of rules plus review, at production scale.' },
+      ],
+      outcomes: [
+        'Read a ticket and ask about the right unclear points before starting.',
+        'Plan before coding: break a ticket into steps you can check.',
+        'Direct an AI agent while keeping your part: understand, check, decide.',
+        'Write tests and pull requests that pass review, and respond to review comments well.',
+        'Debug a production-style incident and write a postmortem.',
+        'Estimate, report progress in a sprint, and build an honest portfolio of real work for your CV.',
+      ],
+      terms: [
+        { k: 'Ticket', v: 'One unit of work with a description and acceptance criteria.' },
+        { k: 'Acceptance criteria ("done when")', v: 'The checklist that says when the ticket is finished.' },
+        { k: 'Pull request (PR)', v: 'A proposed change on a branch, reviewed before it is merged.' },
+        { k: 'Code review', v: 'Another engineer (here, the AI senior) reading your change and asking questions before it ships.' },
+        { k: 'AI agent', v: 'An AI tool that can read the repository, edit files and run commands when you instruct it.' },
+        { k: 'Sprint', v: 'A short, fixed period (often one or two weeks) in which a team commits to a set of tickets.' },
+      ],
+      summary: [
+        'This is a residency for software: real tickets, your own plan, an AI as fast hands, and an AI senior who reviews.',
+        'Code review (Fagan, 1976), pull requests (GitHub, 2008) and AI assistants (Copilot, 2021) meet in one workflow.',
+        '"The person does 3, the AI does 7": you keep understanding, checking and deciding.',
+      ],
+      next: '"Start here" part 2 — the rules: what you must do yourself.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn đã học Git, một backend, SQL, REST, test và Docker — nhưng có thể chưa từng làm việc trong một dự án thật có ticket, review và hạn chót. Khoá này là một kỳ thực tập mô phỏng: bạn nhận ticket như ở công ty, điều phối agent AI gõ phần lớn code, tự kiểm từng dòng, mở pull request và được một "senior AI" review tới khi đạt. Bài này giải thích khoá vận hành ra sao.',
+      picture: { body: '<p>Hãy nghĩ tới một <strong>bác sĩ nội trú năm đầu</strong>. Họ không còn ngồi đọc giáo trình; họ gặp bệnh nhân thật. Nhưng họ không một mình: bác sĩ cấp trên giao ca bệnh, bác sĩ nội trú khám và đề xuất hướng xử lý, cấp trên hỏi "vì sao làm xét nghiệm này? còn khả năng nào khác?", rồi mới bắt đầu điều trị. Qua nhiều tháng, ca bệnh khó dần và câu hỏi sắc dần.</p><p>Khoá này là kỳ nội trú đó cho nghề phần mềm. Mỗi bài là một <strong>ticket</strong> — một việc thật trên dự án mẫu. Bạn đọc, hỏi lại chỗ chưa rõ, lập kế hoạch, và dùng agent AI như một đôi tay gõ nhanh. Rồi bạn mở <strong>pull request</strong>, và senior AI review như một trưởng nhóm thật: "vì sao chọn cách này? test đâu? đầu vào rỗng thì sao?" Bạn sửa và nộp lại tới khi đạt chuẩn.</p>' },
+      oneLine: 'một kỳ thực tập mô phỏng nơi bạn làm ticket thật trên dự án mẫu — lập kế hoạch, điều phối agent AI, đọc và test từng dòng, mở pull request, trả lời review — để có thói quen và bằng chứng của việc làm thật trước công việc đầu tiên.',
+      what: '<p>Hai ý tưởng cũ gặp nhau ở đây. <strong>Code review</strong> như một kỷ luật có từ các buổi kiểm tra hình thức (formal inspection) của Michael Fagan ở IBM năm <strong>1976</strong>; <strong>pull request</strong> trên GitHub (thành lập <strong>2008</strong>) biến việc review mọi thay đổi trước khi gộp thành cách làm bình thường của các nhóm. Ý tưởng mới là trợ lý lập trình AI: <strong>GitHub Copilot</strong> ra mắt bản xem trước năm <strong>2021</strong>, rồi tới các agent AI đọc được cả repo, chạy lệnh và đề xuất trọn một thay đổi. Giờ các nhóm hỏi người mới một câu khác: không phải "bạn gõ code được không?" mà là "bạn điều khiển được một công cụ gõ rất nhanh, và bắt được lúc nó sai không?"</p><p>Khoá được dựng đúng theo câu hỏi đó. Nguyên tắc thiết kế là "người làm 3, AI làm 7": AI gõ phần lớn code, nhưng bạn giữ ba phần quan trọng — <strong>hiểu</strong> việc cần làm, <strong>kiểm</strong> kết quả và <strong>quyết định</strong> cái gì được đưa lên. Mỗi bài là một ticket có mô tả, danh sách "Đạt khi", gợi ý theo tầng (chỉ mở tầng mình cần), bộ kiểm tự động và checklist review. Độ khó tăng từ lỗi nhỏ tới một tính năng trọn vẹn, việc chất lượng (test, bảo mật, hiệu năng), diễn tập trực sự cố và một sprint đầy đủ. Học xong bạn có hồ sơ pull request, nhật ký làm việc và những câu chuyện kể được khi phỏng vấn.</p>',
+      neighbors: [
+        { k: 'Các khoá nền (Git, Node.js, Spring Boot, Testing…)', v: 'Dạy lý thuyết và công cụ. Khoá này không dạy lại; mỗi ticket có link về đúng bài bạn cần.' },
+        { k: 'Để AI làm bài hộ', v: 'Dán một câu lệnh rồi nộp thứ nó trả về mà không đọc. Ở đây làm vậy sẽ cố ý trượt review: bạn phải giải thích được mọi dòng mình nộp.' },
+        { k: 'Thực tập thật (OJT)', v: 'Đồng nghiệp thật, người dùng thật, hậu quả thật. Khoá này là buổi tổng duyệt, để bạn tới nơi đã quen nhịp ticket, PR và review.' },
+        { k: 'Khoá Coding with AI', v: 'Dạy cách dùng tốt công cụ lập trình AI. Khoá này là nơi luyện điều đó trên ticket thực tế có review.' },
+      ],
+      realWorld: [
+        { name: 'Google Engineering Practices — code review', v: 'Hướng dẫn công khai của Google cho người viết và người review; checklist của senior AI theo cùng tinh thần.', src: 'https://google.github.io/eng-practices/review/' },
+        { name: 'GitHub pull requests', v: 'Tài liệu chính thức về quy trình pull request mà bạn dùng ở mọi ticket.', src: 'https://docs.github.com/en/pull-requests' },
+        { name: 'Conventional Commits', v: 'Quy ước đơn giản cho thông điệp commit (feat:, fix:, test:…) dùng cho mọi commit trong khoá.', src: 'https://www.conventionalcommits.org/' },
+        { name: 'Software Engineering at Google', v: 'Sách miễn phí; các chương về code review và testing giải thích vì sao các nhóm làm việc như vậy.', src: 'https://abseil.io/resources/swe-book' },
+        { name: 'Chính repo của trang này', v: 'cuongthai.com được dựng cùng agent AI làm việc theo một sổ luật viết sẵn (<code>CLAUDE.md</code>) có danh sách việc bị cấm và checklist trước mỗi lần push — cùng ý tưởng "luật + review", ở quy mô production.' },
+      ],
+      outcomes: [
+        'Đọc ticket và hỏi lại đúng những chỗ mơ hồ trước khi bắt tay vào làm.',
+        'Lập kế hoạch trước khi code: chia ticket thành các bước kiểm được.',
+        'Điều phối agent AI mà vẫn giữ phần của mình: hiểu, kiểm, quyết định.',
+        'Viết test và pull request đạt chuẩn review, và xử lý phản hồi review cho tốt.',
+        'Gỡ một sự cố kiểu production và viết postmortem.',
+        'Ước lượng, báo cáo tiến độ trong sprint, và xây hồ sơ kinh nghiệm thật trung thực cho CV.',
+      ],
+      terms: [
+        { k: 'Ticket', v: 'Một đơn vị công việc có mô tả và tiêu chí nghiệm thu.' },
+        { k: 'Tiêu chí "Đạt khi"', v: 'Danh sách cho biết khi nào ticket được coi là xong.' },
+        { k: 'Pull request (PR)', v: 'Một thay đổi đề xuất trên nhánh riêng, được review trước khi gộp.' },
+        { k: 'Code review', v: 'Một kỹ sư khác (ở đây là senior AI) đọc thay đổi của bạn và đặt câu hỏi trước khi đưa lên.' },
+        { k: 'Agent AI', v: 'Công cụ AI đọc được repo, sửa tệp và chạy lệnh khi bạn chỉ dẫn.' },
+        { k: 'Sprint', v: 'Một khoảng ngắn cố định (thường một hai tuần) trong đó nhóm cam kết làm xong một nhóm ticket.' },
+      ],
+      summary: [
+        'Đây là kỳ nội trú cho nghề phần mềm: ticket thật, kế hoạch của bạn, AI làm đôi tay nhanh, và một senior AI review.',
+        'Code review (Fagan, 1976), pull request (GitHub, 2008) và trợ lý AI (Copilot, 2021) gặp nhau trong một quy trình.',
+        '"Người làm 3, AI làm 7": bạn giữ phần hiểu, kiểm và quyết định.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — luật chơi: việc bạn PHẢI tự làm.',
+    },
+  },
+  'thuc-tap-cung-claude-0-9-bat-dau-luat-choi': {
+    description: 'Luật chơi của khoá: không dán code chưa đọc, tự giải thích được từng dòng, lập kế hoạch trước khi ra lệnh cho AI, test là một phần của "xong"; thiếu luật thì hỏng gì, cần nền gì, vị trí thực tập/junior, bản đồ khoá.',
+    en: {
+      lead: 'Part 1 explained how the internship works. This part sets the rules — the things you must do yourself, even when an AI could do them faster — explains what goes wrong without them, what to learn first, the jobs this prepares you for, and how to study.',
+      withoutIt: [
+        { title: 'Code you cannot explain.', body: 'If you paste AI output you have not read, the first review question — "why does this line exist?" — has no answer. In a real team that erodes trust fast. Rule one: never submit code you have not read; rule two: be able to explain every line yourself. The AI senior will ask.' },
+        { title: 'Confident code that is quietly wrong.', body: 'AI agents write plausible code that can miss an edge case, invent a function that does not exist, or skip input validation and access checks. Without your own plan and tests you will not notice. That is why every ticket has a "done when" list and automated checks, and Chapter 2 teaches line-by-line review of AI-written code.' },
+        { title: 'Prompting before thinking.', body: 'Asking the agent to "build the booking feature" without breaking it down produces a large change nobody can review. Plan first — steps, files, tests — then give the agent one step at a time (Chapter 2.1).' },
+      ],
+      whenNot: '<p>This course is <strong>not</strong> where you learn the basics. If Git, one backend (Node.js or Spring Boot), SQL, REST, basic tests and Docker are not yet comfortable, every ticket will feel like guesswork — take those courses first; each ticket links back to them anyway. It also does not promise a job: it gives you habits and evidence (pull requests, a work log, review history) that make interviews and your first internship much easier. If your exams are close, finish them first; the course is designed to be started after the exam season and before your OJT.</p>',
+      prereq: [
+        { href: '/courses/git', title: 'Git & GitHub', why: 'Branches, commits and pull requests are used in every single ticket.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'One backend path for the sample project (or take Spring Boot instead).' },
+        { href: '/courses/spring-boot', title: 'Spring Boot', why: 'The other backend path, if Java is your main language.' },
+        { href: '/courses/testing', title: 'Testing', why: 'Tests are part of "done" for every ticket.' },
+        { href: '/courses/ai-coding', title: 'Coding with AI', why: 'Before or alongside: how to use AI coding tools well.' },
+      ],
+      jobs: '<p>The course prepares you for <strong>internships (OJT)</strong> and <strong>junior developer</strong> roles, where the first months are exactly this: small bugs, then features, code reviews, and sometimes an incident. It also prepares the stories interviewers ask for: "tell me about a bug you fixed", "how do you handle review feedback?", "how do you use AI tools at work, and how do you check their output?". Chapter 7 turns your pull requests and work log into an honest portfolio — real work you did, described accurately, not inflated.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Start with lesson 0.1: clone and run the sample project, read the README and make your first small commit.',
+        'For each ticket: read it, write questions, plan steps and tests, then let the agent help one step at a time.',
+        'Before opening a PR, read your whole diff as if you were the reviewer, and run the automated checks.',
+        'Treat review comments as the lesson, not as failure; reply to each one and resubmit until the ticket passes.',
+      ],
+      related: [
+        { href: '/courses/agile-teamwork', title: 'Software Teamwork: Agile, Scrum & Code Review', why: 'Alongside Chapter 6: sprint planning, stand-ups and retrospectives.' },
+        { href: '/courses/debug-co-phuong-phap', title: 'Debugging Methodically', why: 'Alongside Chapters 1 and 5: a method for finding the cause before fixing.' },
+        { href: '/courses/incident-response', title: 'Incident Response & SRE On-call', why: 'After Chapter 5: incident handling in more depth.' },
+        { href: '/courses/inside-cuongthai', title: 'Inside cuongthai.com', why: 'Alongside: see how a real production repository works with agents under rules.' },
+      ],
+      projects: [
+        'Your internship portfolio: the PRs from every ticket, a work log and three interview stories (Chapter 7).',
+        'The sprint project: plan, estimate and ship three tickets end to end with demo and retrospective (Chapter 6).',
+        'A booking feature with conflict checks, tests and a reviewed PR history (Chapter 3).',
+        'A security fix ticket: find and fix an injection and an access-control bug, with tests that prove the fix (Chapter 4).',
+        'A postmortem from an incident drill, with the checklist change that would prevent it next time (Chapter 5).',
+      ],
+      summary: [
+        'Rules: never submit unread code, explain every line, plan before prompting, tests are part of "done".',
+        'Without them, AI output becomes code nobody can explain or trust.',
+        'Learn the foundations first; the course turns them into internship-ready habits and an honest portfolio.',
+      ],
+      next: 'Lesson 0.1 — onboarding: clone, run, read the README, first commit.',
+    },
+    vi: {
+      lead: 'Phần 1 giải thích kỳ thực tập vận hành ra sao. Phần này đặt luật chơi — những việc bạn PHẢI tự làm, kể cả khi AI làm nhanh hơn — giải thích thiếu luật thì hỏng gì, cần học gì trước, khoá chuẩn bị cho vị trí nào, và học thế nào.',
+      withoutIt: [
+        { title: 'Code mà chính mình không giải thích được.', body: 'Nếu bạn dán thứ AI viết mà chưa đọc, câu hỏi review đầu tiên — "dòng này để làm gì?" — sẽ không có câu trả lời. Ở nhóm thật, điều đó làm mất lòng tin rất nhanh. Luật một: không bao giờ nộp code chưa đọc; luật hai: tự giải thích được từng dòng. Senior AI sẽ hỏi.' },
+        { title: 'Code trông chắc chắn mà âm thầm sai.', body: 'Agent AI viết code nghe rất hợp lý nhưng có thể bỏ sót trường hợp biên, bịa ra một hàm không tồn tại, hoặc quên kiểm đầu vào và quyền truy cập. Không có kế hoạch và test của riêng bạn thì bạn sẽ không nhận ra. Vì thế ticket nào cũng có danh sách "Đạt khi" và bộ kiểm tự động, và Chương 2 dạy review từng dòng code do AI viết.' },
+        { title: 'Ra lệnh trước khi suy nghĩ.', body: 'Bảo agent "làm tính năng đặt lịch" mà không chia nhỏ sẽ ra một thay đổi khổng lồ không ai review nổi. Lập kế hoạch trước — các bước, các tệp, các test — rồi mới giao cho agent từng bước một (Chương 2.1).' },
+      ],
+      whenNot: '<p>Khoá này <strong>không</strong> phải nơi học kiến thức nền. Nếu Git, một backend (Node.js hoặc Spring Boot), SQL, REST, test cơ bản và Docker chưa quen tay, ticket nào cũng sẽ thành đoán mò — hãy học các khoá đó trước; dù sao mỗi ticket cũng có link về đó. Khoá cũng không hứa hẹn việc làm: nó cho bạn thói quen và bằng chứng (pull request, nhật ký làm việc, lịch sử review) giúp phỏng vấn và kỳ thực tập đầu tiên dễ hơn nhiều. Nếu sắp thi, hãy thi xong trước; khoá được thiết kế để bắt đầu sau mùa thi và trước kỳ OJT.</p>',
+      prereq: [
+        { href: '/courses/git', title: 'Git & GitHub', why: 'Nhánh, commit và pull request dùng ở mọi ticket.' },
+        { href: '/courses/nodejs', title: 'Node.js', why: 'Một hướng backend cho dự án mẫu (hoặc chọn Spring Boot).' },
+        { href: '/courses/spring-boot', title: 'Spring Boot', why: 'Hướng backend còn lại, nếu Java là ngôn ngữ chính của bạn.' },
+        { href: '/courses/testing', title: 'Testing', why: 'Test là một phần của "xong" ở mọi ticket.' },
+        { href: '/courses/ai-coding', title: 'Coding with AI', why: 'Học trước hoặc học kèm: cách dùng tốt công cụ lập trình AI.' },
+      ],
+      jobs: '<p>Khoá chuẩn bị cho <strong>thực tập (OJT)</strong> và vị trí <strong>lập trình viên junior</strong>, nơi những tháng đầu đúng là như vậy: lỗi nhỏ, rồi tính năng, code review, và thỉnh thoảng một sự cố. Nó cũng chuẩn bị những câu chuyện người phỏng vấn hay hỏi: "kể về một lỗi bạn đã sửa", "bạn xử lý góp ý review thế nào?", "bạn dùng công cụ AI khi làm việc ra sao, và kiểm kết quả của nó thế nào?". Chương 7 biến các pull request và nhật ký làm việc thành một hồ sơ trung thực — việc thật bạn đã làm, mô tả đúng, không thổi phồng.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Bắt đầu bằng bài 0.1: clone và chạy dự án mẫu, đọc README và làm commit nhỏ đầu tiên.',
+        'Với mỗi ticket: đọc, viết câu hỏi, lập các bước và test, rồi mới để agent giúp từng bước một.',
+        'Trước khi mở PR, đọc toàn bộ diff như thể mình là người review, và chạy bộ kiểm tự động.',
+        'Coi góp ý review là bài học, không phải thất bại; trả lời từng góp ý và nộp lại tới khi ticket đạt.',
+      ],
+      related: [
+        { href: '/courses/agile-teamwork', title: 'Agile, Scrum & Code Review', why: 'Học kèm Chương 6: lập kế hoạch sprint, họp đứng và retrospective.' },
+        { href: '/courses/debug-co-phuong-phap', title: 'Gỡ lỗi có phương pháp', why: 'Học kèm Chương 1 và 5: cách tìm nguyên nhân trước khi sửa.' },
+        { href: '/courses/incident-response', title: 'Incident Response & SRE On-call', why: 'Học sau Chương 5: xử lý sự cố sâu hơn.' },
+        { href: '/courses/inside-cuongthai', title: 'Bên trong cuongthai.com', why: 'Học kèm: xem một repo production thật làm việc với agent theo luật ra sao.' },
+      ],
+      projects: [
+        'Hồ sơ thực tập của bạn: PR của mọi ticket, nhật ký làm việc và ba câu chuyện phỏng vấn (Chương 7).',
+        'Dự án sprint: lập kế hoạch, ước lượng và làm trọn ba ticket kèm demo và retrospective (Chương 6).',
+        'Tính năng đặt lịch có kiểm trùng lịch, có test và lịch sử PR đã qua review (Chương 3).',
+        'Ticket bảo mật: tìm và vá một lỗi injection và một lỗi phân quyền, kèm test chứng minh đã vá (Chương 4).',
+        'Postmortem từ một buổi diễn tập sự cố, kèm thay đổi checklist để lần sau không lặp lại (Chương 5).',
+      ],
+      summary: [
+        'Luật: không nộp code chưa đọc, giải thích được từng dòng, lập kế hoạch trước khi ra lệnh, test là một phần của "xong".',
+        'Thiếu luật thì thứ AI viết thành code không ai giải thích được và không ai tin được.',
+        'Học nền trước; khoá biến kiến thức đó thành thói quen sẵn sàng đi thực tập và một hồ sơ trung thực.',
+      ],
+      next: 'Bài 0.1 — onboarding: clone, chạy, đọc README, commit đầu tiên.',
+    },
+  },
+};

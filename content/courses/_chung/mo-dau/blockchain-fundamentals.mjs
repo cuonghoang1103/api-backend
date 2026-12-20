@@ -1,2 +1,182 @@
-// Bài mở đầu khoá blockchain-fundamentals — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Blockchain Fundamentals — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng mốc và sự kiện phổ biến, kiểm được (liên kết kèm theo); không có con số tự đặt, không khuyên đầu tư.
+ */
+export default {
+  'bcf-0-8-bat-dau-tai-day': {
+    description: 'Blockchain là gì bằng hình ảnh cuốn sổ cái ai cũng giữ một bản, các mốc từ 1991 tới The Merge 2022, khác gì database thường, ai đang dùng, và bài học từ Mt. Gox, The DAO, Terra, Ronin, FTX.',
+    en: {
+      lead: 'Welcome. You have probably heard "blockchain" in the same sentence as "get rich" or "scam". This course ignores both. In fifteen minutes you will know what a blockchain actually is, where the idea came from, how it differs from the databases you already use, and why most of the famous collapses were not the chain itself breaking.',
+      picture: { body: '<p>Picture a <strong>village savings group</strong> with no bank and no treasurer anyone fully trusts. Instead of one notebook kept by one person, <em>every member keeps a copy of the same ledger</em>. When someone pays, the payment is read out, everyone writes it down, and each new page starts with a short fingerprint of the previous page. To cheat, you would have to rewrite your page <em>and</em> every page after it <em>and</em> convince most of the village that your copy is the real one.</p><p>A blockchain is that ledger run by computers that do not know each other. Pages are <strong>blocks</strong>, the fingerprint is a <strong>hash</strong>, and the rule for agreeing which copy is real is called <strong>consensus</strong>.</p>' },
+      oneLine: 'a blockchain is an append-only ledger copied across many independent computers, where each block points to the hash of the previous one and a consensus rule decides which history everyone accepts — so no single party can quietly change the past.',
+      what: '<p>The pieces are older than Bitcoin. In <strong>1991</strong> Stuart Haber and W. Scott Stornetta showed how to time-stamp documents by chaining hashes. Adam Back’s <strong>hashcash</strong> (1997) used a costly computing puzzle against spam; Wei Dai’s <strong>b-money</strong> and Nick Szabo’s <strong>bit gold</strong> (1998) sketched digital money without a bank. On <strong>31 October 2008</strong> "Satoshi Nakamoto" published the Bitcoin whitepaper, and the first block (the genesis block) was mined on <strong>3 January 2009</strong>. <strong>Ethereum</strong> launched on <strong>30 July 2015</strong> and added programs that run on the chain (smart contracts). On <strong>15 September 2022</strong> Ethereum switched from proof of work to proof of stake in an upgrade called <strong>The Merge</strong>.</p><p>The headlines tell the other half. <strong>Mt. Gox</strong>, once the largest Bitcoin exchange, collapsed in 2014 after losing customers’ coins. <strong>The DAO</strong> (2016) was drained through a bug in its contract code. The <strong>Terra/LUNA</strong> stablecoin lost its peg and collapsed in May 2022. Attackers took over enough validator keys of Axie Infinity’s <strong>Ronin bridge</strong> in 2022 to empty it. The exchange <strong>FTX</strong> collapsed in November 2022 and its founder was later convicted of fraud. Notice the pattern: the Bitcoin and Ethereum ledgers kept working. What failed were companies holding other people’s keys, buggy contracts, weak bridges and unsustainable designs — exactly the things this course teaches you to spot.</p>',
+      neighbors: [
+        { k: 'Ordinary database (PostgreSQL)', v: 'One owner, fast, can update and delete rows. A blockchain is slow and append-only on purpose, because nobody is trusted to be the owner.' },
+        { k: 'Replicated database (Raft, etcd)', v: 'Many copies, but all servers belong to one organisation and are trusted not to lie. Public blockchains must agree among strangers who might lie (Byzantine faults).' },
+        { k: 'Git', v: 'Also a chain of hashes, so tampering is visible. But a repository owner can force-push and rewrite history; there is no consensus among strangers.' },
+        { k: 'Cryptocurrency', v: 'A coin is one application of a blockchain (BTC, ETH). A blockchain can also store tokens, contracts or just document fingerprints.' },
+        { k: 'Bank transfer / VietQR', v: 'Fast, reversible by the bank, and needs trusted banks. A blockchain transfer needs no bank, but a mistake cannot be undone by anyone.' },
+      ],
+      realWorld: [
+        { name: 'Bitcoin', v: 'The first public blockchain, running since 2009; the whitepaper is nine pages and is your first reading in Chapter 2.', src: 'https://bitcoin.org/bitcoin.pdf' },
+        { name: 'Ethereum', v: 'A public blockchain with a virtual machine (the EVM) that runs smart contracts; proof of stake since The Merge.', src: 'https://ethereum.org/en/developers/docs/' },
+        { name: 'USDC (Circle)', v: 'A stablecoin that Circle says is fully backed by cash and cash-equivalent reserves — an example of the fiat-backed type in Chapter 6.', src: 'https://www.circle.com/usdc' },
+        { name: 'Hyperledger Fabric', v: 'A permissioned blockchain framework hosted by the Linux Foundation, used by companies that want shared records among known members.', src: 'https://hyperledger-fabric.readthedocs.io/' },
+        { name: 'Etherscan', v: 'A block explorer: a website that reads the public Ethereum chain so anyone can look up a transaction — what Chapter 9 does with code.', src: 'https://etherscan.io/' },
+      ],
+      outcomes: [
+        'Explain a blockchain in plain words, and say when one should <strong>not</strong> be used.',
+        'Create, sign and broadcast a Bitcoin transaction on a local regtest network.',
+        'Explain proof of work, proof of stake, finality and the different kinds of fork.',
+        'Send transactions and read receipts and traces on a local Ethereum chain with cast and viem.',
+        'Tell ERC-20, ERC-721 and ERC-1155 tokens, stablecoins, oracles, rollups and bridges apart.',
+        'Read on-chain events with code, recognise common scams and keep keys safe.',
+        'Build a small service that anchors data fingerprints on a test chain.',
+      ],
+      terms: [
+        { k: 'Block', v: 'A batch of transactions plus the hash of the previous block.' },
+        { k: 'Hash', v: 'A short fingerprint of data; change one byte and the fingerprint changes completely.' },
+        { k: 'Consensus', v: 'The rule by which many computers agree which history is valid (proof of work, proof of stake, BFT).' },
+        { k: 'Node', v: 'A computer that keeps a copy of the chain and checks the rules.' },
+        { k: 'Private key / seed phrase', v: 'The secret that controls an address; whoever has it controls the funds.' },
+        { k: 'Testnet', v: 'A public practice chain whose coins have no value — the only place this course touches a public network.' },
+      ],
+      summary: [
+        'A blockchain is a shared, append-only ledger kept by strangers who agree through a consensus rule.',
+        'The ideas go back to 1991; Bitcoin (2008–2009) combined them, Ethereum (2015) added programs, The Merge (2022) moved Ethereum to proof of stake.',
+        'Most famous losses came from custodians, contract bugs, bridges and broken designs — not from the ledger being rewritten.',
+      ],
+      next: '"Start here" part 2 — the jobs that exist, what you can do after this course, and when NOT to use a blockchain.',
+    },
+    vi: {
+      lead: 'Chào bạn. Chắc bạn từng nghe chữ "blockchain" đi cùng "làm giàu" hoặc "lừa đảo". Khoá này bỏ qua cả hai. Trong mười lăm phút bạn sẽ biết blockchain thực ra là gì, ý tưởng đến từ đâu, nó khác các database bạn đang dùng ở chỗ nào, và vì sao phần lớn những vụ sụp đổ nổi tiếng không phải do chính chuỗi khối bị phá.',
+      picture: { body: '<p>Hãy hình dung một <strong>nhóm góp tiền ở quê</strong> không có ngân hàng, cũng không có thủ quỹ nào được tin tuyệt đối. Thay vì một cuốn sổ do một người giữ, <em>mỗi thành viên giữ một bản sao của cùng một sổ cái</em>. Ai trả tiền thì đọc to lên, mọi người cùng ghi, và mỗi trang mới mở đầu bằng một "dấu vân tay" ngắn của trang trước. Muốn gian lận, bạn phải viết lại trang của mình <em>và</em> mọi trang sau nó, <em>và</em> thuyết phục được phần lớn cả nhóm rằng bản của bạn mới là bản thật.</p><p>Blockchain chính là cuốn sổ đó, nhưng do những máy tính không quen biết nhau cùng giữ. Mỗi trang là một <strong>block</strong>, dấu vân tay là <strong>hash</strong>, còn luật để thống nhất bản nào là thật gọi là <strong>đồng thuận</strong> (consensus).</p>' },
+      oneLine: 'blockchain là một sổ cái chỉ ghi thêm, được sao chép trên rất nhiều máy độc lập; mỗi block trỏ tới hash của block trước, và một luật đồng thuận quyết định lịch sử nào được mọi người chấp nhận — nên không một bên nào lặng lẽ sửa quá khứ được.',
+      what: '<p>Các mảnh ghép có từ trước Bitcoin. Năm <strong>1991</strong>, Stuart Haber và W. Scott Stornetta chỉ ra cách đóng dấu thời gian cho tài liệu bằng chuỗi hash. <strong>Hashcash</strong> của Adam Back (1997) dùng một câu đố tốn sức tính để chống thư rác; <strong>b-money</strong> của Wei Dai và <strong>bit gold</strong> của Nick Szabo (1998) phác thảo tiền số không cần ngân hàng. Ngày <strong>31/10/2008</strong>, "Satoshi Nakamoto" công bố whitepaper Bitcoin, và block đầu tiên (khối genesis) được đào ngày <strong>03/01/2009</strong>. <strong>Ethereum</strong> ra mắt ngày <strong>30/07/2015</strong>, thêm khả năng chạy chương trình ngay trên chuỗi (smart contract). Ngày <strong>15/09/2022</strong>, Ethereum chuyển từ proof of work sang proof of stake trong lần nâng cấp tên <strong>The Merge</strong>.</p><p>Báo chí kể nửa còn lại. <strong>Mt. Gox</strong>, từng là sàn Bitcoin lớn nhất, sụp năm 2014 sau khi làm mất coin của khách. <strong>The DAO</strong> (2016) bị rút sạch qua một lỗi trong code hợp đồng. Stablecoin <strong>Terra/LUNA</strong> mất neo giá và sụp đổ tháng 5/2022. Năm 2022, kẻ tấn công chiếm đủ khoá validator của <strong>cầu Ronin</strong> (Axie Infinity) để rút cạn nó. Sàn <strong>FTX</strong> sụp tháng 11/2022 và người sáng lập sau đó bị kết tội lừa đảo. Để ý quy luật: sổ cái Bitcoin và Ethereum vẫn chạy bình thường. Thứ hỏng là công ty giữ khoá hộ người khác, hợp đồng có lỗi, cầu nối yếu và thiết kế không bền — đúng những thứ khoá này dạy bạn nhận ra.</p>',
+      neighbors: [
+        { k: 'Database thường (PostgreSQL)', v: 'Một chủ, nhanh, sửa và xoá dòng được. Blockchain cố ý chậm và chỉ ghi thêm, vì không ai được tin làm chủ.' },
+        { k: 'Database nhân bản (Raft, etcd)', v: 'Nhiều bản sao, nhưng mọi máy cùng thuộc một tổ chức và được tin là không nói dối. Blockchain công khai phải thống nhất giữa những người lạ có thể nói dối (lỗi Byzantine).' },
+        { k: 'Git', v: 'Cũng là chuỗi hash nên sửa trộm là lộ. Nhưng chủ repo có thể force-push viết lại lịch sử; không có đồng thuận giữa người lạ.' },
+        { k: 'Tiền mã hoá', v: 'Một đồng coin chỉ là một ứng dụng của blockchain (BTC, ETH). Blockchain còn lưu được token, hợp đồng, hay chỉ dấu vân tay của tài liệu.' },
+        { k: 'Chuyển khoản / VietQR', v: 'Nhanh, ngân hàng có thể đảo lại, và cần ngân hàng được tin. Giao dịch trên blockchain không cần ngân hàng, nhưng chuyển nhầm thì không ai hoàn lại được.' },
+      ],
+      realWorld: [
+        { name: 'Bitcoin', v: 'Blockchain công khai đầu tiên, chạy từ 2009; whitepaper dài chín trang và là bài đọc đầu tiên của Chương 2.', src: 'https://bitcoin.org/bitcoin.pdf' },
+        { name: 'Ethereum', v: 'Blockchain công khai có máy ảo (EVM) chạy smart contract; dùng proof of stake từ sau The Merge.', src: 'https://ethereum.org/en/developers/docs/' },
+        { name: 'USDC (Circle)', v: 'Stablecoin mà Circle công bố được bảo chứng đầy đủ bằng tiền mặt và tài sản tương đương tiền — ví dụ cho loại bảo chứng tiền pháp định ở Chương 6.', src: 'https://www.circle.com/usdc' },
+        { name: 'Hyperledger Fabric', v: 'Nền tảng blockchain có cấp quyền do Linux Foundation bảo trợ, dùng khi nhiều doanh nghiệp đã biết nhau muốn chung một sổ ghi.', src: 'https://hyperledger-fabric.readthedocs.io/' },
+        { name: 'Etherscan', v: 'Block explorer: trang web đọc chuỗi Ethereum công khai để ai cũng tra được một giao dịch — Chương 9 làm việc đó bằng code.', src: 'https://etherscan.io/' },
+      ],
+      outcomes: [
+        'Giải thích blockchain bằng lời đời thường, và nói được khi nào <strong>không</strong> nên dùng.',
+        'Tạo, ký và phát một giao dịch Bitcoin trên mạng regtest chạy cục bộ.',
+        'Giải thích proof of work, proof of stake, finality và các kiểu fork.',
+        'Gửi giao dịch, đọc receipt và trace trên chuỗi Ethereum cục bộ bằng cast và viem.',
+        'Phân biệt token ERC-20, ERC-721, ERC-1155, stablecoin, oracle, rollup và cầu nối.',
+        'Đọc sự kiện on-chain bằng code, nhận diện lừa đảo phổ biến và giữ khoá an toàn.',
+        'Dựng một dịch vụ nhỏ ghi dấu vân tay dữ liệu lên chuỗi thử nghiệm.',
+      ],
+      terms: [
+        { k: 'Block', v: 'Một lô giao dịch kèm hash của block trước.' },
+        { k: 'Hash', v: 'Dấu vân tay ngắn của dữ liệu; đổi một byte là dấu vân tay đổi hẳn.' },
+        { k: 'Đồng thuận (consensus)', v: 'Luật để nhiều máy thống nhất lịch sử nào hợp lệ (proof of work, proof of stake, BFT).' },
+        { k: 'Node', v: 'Máy giữ một bản sao của chuỗi và kiểm luật.' },
+        { k: 'Private key / seed phrase', v: 'Bí mật điều khiển một địa chỉ; ai có nó là người đó điều khiển tài sản.' },
+        { k: 'Testnet', v: 'Chuỗi công khai để luyện tập, coin không có giá trị — nơi duy nhất khoá này chạm tới mạng công khai.' },
+      ],
+      summary: [
+        'Blockchain là sổ cái chung, chỉ ghi thêm, do những người lạ cùng giữ và thống nhất bằng luật đồng thuận.',
+        'Ý tưởng có từ 1991; Bitcoin (2008–2009) ghép chúng lại, Ethereum (2015) thêm chương trình, The Merge (2022) đưa Ethereum sang proof of stake.',
+        'Những vụ mất tiền nổi tiếng nhất đến từ bên giữ khoá hộ, lỗi hợp đồng, cầu nối và thiết kế hỏng — không phải do sổ cái bị viết lại.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — những nghề có thật, học xong làm được gì, và khi nào KHÔNG nên dùng blockchain.',
+    },
+  },
+  'bcf-0-9-bat-dau-lo-trinh': {
+    description: 'Khi nào không cần blockchain (câu hỏi "có cần không"), cần nền gì, các nghề có thật (engineer, smart contract, auditor, node/infra, data on-chain), bản đồ khoá và lộ trình sang Solidity.',
+    en: {
+      lead: 'Part 1 showed what a blockchain is. This part is about honesty: when it is the wrong tool, what you need before starting, which jobs really exist, the full course map, and where to go next.',
+      withoutIt: [
+        { title: 'Strangers who must share one record.', body: 'When several parties do not trust each other and none of them should be the owner of the database, the usual answer is a middleman (a bank, a registry). A blockchain replaces the middleman with rules everyone can check — that is the one problem it was built for.' },
+        { title: 'Records that someone could quietly rewrite.', body: 'A normal database can be edited by whoever has admin access, and logs can be deleted. Anchoring a hash of the data on a public chain gives anyone a way to check later that the data has not changed — the idea of the capstone project.' },
+        { title: 'Not understanding it is also a risk.', body: 'Without the basics you cannot tell a real project from a scam, you might paste your seed phrase into a fake "support" page, or approve a contract that drains your wallet. Chapter 10 is about exactly these traps.' },
+      ],
+      whenNot: '<p>Most systems do <strong>not</strong> need a blockchain. If one organisation owns the data, if records must be edited or deleted (personal data has to be erasable), if you need thousands of writes per second cheaply, or if every participant already trusts one operator, then PostgreSQL with good backups and audit logs is faster, cheaper and simpler. Ask four questions: do several parties write? Do they distrust each other? Is there no trusted third party they would all accept? Do they need a shared, tamper-evident history? Only when all four are "yes" is a blockchain worth discussing. Chapter 9 turns this into a decision tree with real use cases.</p>',
+      prereq: [
+        { href: '/courses/applied-cryptography', title: 'Applied Cryptography for Developers', why: 'Hashes, Merkle trees and digital signatures — Chapters 2 and 5 are the foundation of Chapter 1 here.' },
+        { href: '/courses/distributed-systems', title: 'Distributed Systems', why: 'Byzantine faults and consensus (Chapters 1 and 6) before you meet proof of work and proof of stake.' },
+        { href: '/courses/networking-for-developers', title: 'Networking for Developers', why: 'Peers, ports and gossip make Chapter 4 on P2P networks much easier.' },
+        { href: '/courses/typescript', title: 'TypeScript', why: 'The labs read the chain with viem in TypeScript (Java with web3j is also shown).' },
+      ],
+      jobs: '<p>The jobs are more varied than "crypto trader". A <strong>blockchain engineer</strong> builds wallets, backends and integrations; a <strong>smart contract developer</strong> writes the on-chain code (the next course); a <strong>security auditor</strong> reviews contracts for bugs before money goes in; a <strong>node or infrastructure engineer</strong> runs nodes, RPC endpoints and indexers — close to DevOps work; an <strong>on-chain data analyst</strong> turns public chain data into dashboards and reports. Interviewers commonly ask you to explain finality, the difference between UTXO and account models, why bridges get hacked, and when a company does not need a blockchain at all. Chapter 11 goes through these questions with reasoning.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Follow the chapters in order: cryptography → Bitcoin → consensus → networks → Ethereum → applications → scaling → privacy → data → safety.',
+        'Do every lab on a local chain or testnet only. Never use a wallet that holds real money for this course (lesson 0.2).',
+        'After each chapter, explain one idea out loud in two minutes as if to a non-technical friend.',
+        'Keep a "trust list": for each system you study, write who you must trust and what happens if they fail.',
+      ],
+      related: [
+        { href: '/courses/smart-contracts-solidity', title: 'Smart Contracts with Solidity', why: 'Next: write, test and secure contracts — this course is its prerequisite.' },
+        { href: '/courses/online-payments', title: 'Online Payments', why: 'Alongside: how ordinary payments, refunds and regulation work, for comparison.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'Alongside: why personal data does not belong on an immutable chain.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'After: phishing, supply-chain attacks and the security mindset behind Chapter 10.' },
+      ],
+      projects: [
+        'Notarise LabFlow result fingerprints: store only hashes on Anvil, then Sepolia, with a public verification page (the capstone).',
+        'A small block explorer for your local chain: latest blocks, a transaction page and decoded events.',
+        'A Bitcoin regtest playground script that creates UTXOs, spends them and explains each step.',
+        'A dashboard of one token’s transfers over time, built from on-chain events into PostgreSQL.',
+        'A "do you need a blockchain?" decision tool that asks the four questions and explains its answer.',
+      ],
+      summary: [
+        'Blockchain solves one problem: a shared, tamper-evident record among parties who distrust each other with no accepted middleman.',
+        'Learn hashing, signatures and consensus first; this course leads straight into Smart Contracts with Solidity.',
+        'Real jobs: blockchain engineer, smart contract developer, auditor, node/infra engineer, on-chain data analyst.',
+      ],
+      next: 'Lesson 0.1 — if you already took Applied Cryptography or Distributed Systems: what you know and what is new here.',
+    },
+    vi: {
+      lead: 'Phần 1 cho biết blockchain là gì. Phần này nói thật: khi nào nó là công cụ sai, cần chuẩn bị gì trước khi học, những nghề nào có thật, bản đồ toàn khoá, và học xong thì đi tiếp đâu.',
+      withoutIt: [
+        { title: 'Những người lạ phải dùng chung một sổ ghi.', body: 'Khi nhiều bên không tin nhau và không bên nào nên làm chủ database, cách thường dùng là một trung gian (ngân hàng, cơ quan đăng ký). Blockchain thay trung gian bằng luật mà ai cũng kiểm được — đó là bài toán duy nhất nó được sinh ra để giải.' },
+        { title: 'Sổ ghi mà ai đó có thể lặng lẽ sửa.', body: 'Database thường thì ai có quyền admin là sửa được, log cũng xoá được. Ghi hash của dữ liệu lên một chuỗi công khai cho bất kỳ ai cách kiểm lại sau này rằng dữ liệu chưa bị đổi — đó là ý tưởng của dự án cuối khoá.' },
+        { title: 'Không hiểu nó cũng là một rủi ro.', body: 'Thiếu nền tảng thì bạn không phân biệt được dự án thật với lừa đảo, có thể dán seed phrase vào một trang "hỗ trợ" giả, hoặc bấm duyệt một hợp đồng rút sạch ví. Chương 10 nói đúng những cái bẫy này.' },
+      ],
+      whenNot: '<p>Phần lớn hệ thống <strong>không</strong> cần blockchain. Nếu một tổ chức làm chủ dữ liệu, nếu dữ liệu phải sửa hoặc xoá được (dữ liệu cá nhân phải xoá được), nếu cần hàng nghìn lượt ghi mỗi giây với chi phí rẻ, hoặc nếu mọi bên đã tin một đơn vị vận hành, thì PostgreSQL kèm sao lưu tốt và log kiểm toán nhanh hơn, rẻ hơn, đơn giản hơn. Hãy hỏi bốn câu: có nhiều bên cùng ghi không? Họ có nghi ngờ nhau không? Có thiếu một bên thứ ba mà tất cả đều chấp nhận không? Họ có cần một lịch sử chung, sửa trộm là lộ không? Chỉ khi cả bốn câu đều "có" thì blockchain mới đáng bàn. Chương 9 biến bốn câu này thành cây quyết định với tình huống thật.</p>',
+      prereq: [
+        { href: '/courses/applied-cryptography', title: 'Mật mã học ứng dụng', why: 'Hash, cây Merkle và chữ ký số — Chương 2 và 5 là nền của Chương 1 ở đây.' },
+        { href: '/courses/distributed-systems', title: 'Hệ thống phân tán', why: 'Lỗi Byzantine và đồng thuận (Chương 1 và 6) trước khi gặp proof of work và proof of stake.' },
+        { href: '/courses/networking-for-developers', title: 'Mạng máy tính cho lập trình viên', why: 'Peer, cổng và gossip giúp Chương 4 về mạng P2P dễ hơn nhiều.' },
+        { href: '/courses/typescript', title: 'TypeScript', why: 'Lab đọc chuỗi bằng viem viết TypeScript (có kèm cách làm bằng Java với web3j).' },
+      ],
+      jobs: '<p>Nghề đa dạng hơn "đánh coin" nhiều. <strong>Blockchain engineer</strong> làm ví, backend và tích hợp; <strong>smart contract developer</strong> viết code chạy trên chuỗi (khoá tiếp theo); <strong>auditor bảo mật</strong> soát lỗi hợp đồng trước khi tiền được nạp vào; <strong>kỹ sư node/hạ tầng</strong> vận hành node, điểm RPC và indexer — rất gần việc DevOps; <strong>chuyên viên phân tích dữ liệu on-chain</strong> biến dữ liệu công khai trên chuỗi thành dashboard và báo cáo. Người phỏng vấn hay hỏi: finality là gì, mô hình UTXO khác mô hình tài khoản ra sao, vì sao cầu nối hay bị hack, và khi nào doanh nghiệp không cần blockchain. Chương 11 đi qua các câu này kèm lập luận.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Học theo thứ tự: mật mã → Bitcoin → đồng thuận → mạng → Ethereum → ứng dụng → mở rộng → quyền riêng tư → dữ liệu → an toàn.',
+        'Mọi lab chỉ chạy trên chuỗi cục bộ hoặc testnet. Tuyệt đối không dùng ví có tiền thật cho khoá này (bài 0.2).',
+        'Học xong mỗi chương, tự giảng lại một ý trong hai phút như nói với một người bạn không học IT.',
+        'Giữ một "danh sách niềm tin": với mỗi hệ thống đã học, ghi lại mình phải tin ai, và nếu họ hỏng thì chuyện gì xảy ra.',
+      ],
+      related: [
+        { href: '/courses/smart-contracts-solidity', title: 'Smart Contracts với Solidity', why: 'Học sau: viết, kiểm thử và bảo vệ hợp đồng — khoá này là điều kiện trước của nó.' },
+        { href: '/courses/online-payments', title: 'Thanh toán online', why: 'Học kèm: thanh toán thông thường, hoàn tiền và quy định vận hành thế nào, để so sánh.' },
+        { href: '/courses/privacy-data-law', title: 'Luật bảo vệ dữ liệu', why: 'Học kèm: vì sao dữ liệu cá nhân không được nằm trên một chuỗi không sửa được.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Học sau: phishing, tấn công chuỗi cung ứng và tư duy bảo mật đứng sau Chương 10.' },
+      ],
+      projects: [
+        'Chứng nhận dấu vân tay kết quả LabFlow: chỉ lưu hash trên Anvil rồi Sepolia, kèm trang kiểm tra công khai (dự án cuối khoá).',
+        'Một block explorer nhỏ cho chuỗi cục bộ: block mới nhất, trang giao dịch và sự kiện đã giải mã.',
+        'Script sân chơi Bitcoin regtest: tạo UTXO, tiêu chúng và giải thích từng bước.',
+        'Dashboard giao dịch chuyển của một token theo thời gian, dựng từ sự kiện on-chain đổ vào PostgreSQL.',
+        'Công cụ "có cần blockchain không?" hỏi bốn câu và giải thích câu trả lời.',
+      ],
+      summary: [
+        'Blockchain giải một bài toán: sổ ghi chung, sửa trộm là lộ, giữa các bên không tin nhau và không có trung gian được chấp nhận.',
+        'Học trước hash, chữ ký và đồng thuận; khoá này dẫn thẳng sang Smart Contracts với Solidity.',
+        'Nghề có thật: blockchain engineer, smart contract developer, auditor, kỹ sư node/hạ tầng, phân tích dữ liệu on-chain.',
+      ],
+      next: 'Bài 0.1 — nếu đã học Mật mã ứng dụng hay Hệ thống phân tán: bạn đã biết gì và ở đây có gì mới.',
+    },
+  },
+};

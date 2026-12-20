@@ -1,2 +1,188 @@
-// Bài mở đầu khoá privacy-data-law — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Privacy & Data Protection Law — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Mốc pháp luật Việt Nam lấy đúng theo chú thích đầu content/courses/privacy-data-law.mjs (đã kiểm 01/10/2026): Luật BVDLCN
+ * 91/2025/QH15 + Nghị định 356/2025/NĐ-CP hiệu lực 01/01/2026, Nghị định 13/2023/NĐ-CP (hiệu lực 01/07/2023) nay đã bị thay.
+ * KHÔNG trích số điều của văn bản Việt Nam. Khoản phạt/bê bối chỉ dùng vụ đã công bố, kèm nguồn chính thống khi có.
+ */
+export default {
+  'pdl-0-8-bat-dau-tai-day': {
+    description: 'Quyền riêng tư là gì bằng hình ảnh phòng khám giữ hồ sơ bệnh án, mốc ra đời của luật dữ liệu (OECD 1980 → GDPR 2018 → Luật 91/2025/QH15), các bê bối và khoản phạt đã công bố, và vì sao đồ án sinh viên cũng liên quan.',
+    en: {
+      lead: 'Welcome. If you have ever made a sign-up form, you have already collected personal data — and with it came legal duties you may never have heard of. No code yet: in fifteen minutes you will know what privacy means in plain words, how data protection law came about, which scandals and fines shaped it, and why even a student project is affected.',
+      picture: { body: '<p>Picture a <strong>small clinic</strong>. You tell the doctor your name, phone number, what hurts and which medicine you take. You expect three things without saying them: the clinic only asks what it needs, it uses your record to treat you and not to sell you vitamins, and the file does not lie open on the reception desk for anyone to read. If the clinic moves, you expect your file to be handed over carefully — or destroyed.</p><p>A website is that clinic. Every column in your <code>users</code> table — email, phone, birthday, IP address in the Nginx log, the photo a user uploaded — is a file someone handed you. <strong>Privacy</strong> is the person’s right to decide what happens to that file. <strong>Data protection law</strong> turns those unspoken expectations into written duties: collect only what you need, say why, keep it safe, let people see and delete it, and tell them when something leaks.</p>' },
+      oneLine: 'data protection law says that personal data still belongs, in a sense, to the person it describes — you may hold and use it only for a clear purpose, with a legal basis, kept safe, for no longer than needed, and the person keeps rights over it.',
+      what: '<p>The idea is older than the web. In <strong>1980</strong> the OECD published its <em>Guidelines on the Protection of Privacy and Transborder Flows of Personal Data</em> — principles like purpose limitation and security that every later law repeats. Europe made them binding with <strong>Directive 95/46/EC (1995)</strong>. As social networks and smartphones turned data into a business, the EU replaced the directive with the <strong>General Data Protection Regulation (GDPR)</strong>: adopted in <strong>2016</strong> as Regulation (EU) 2016/679, applied from <strong>25 May 2018</strong>, with fines of up to €20 million or 4% of worldwide annual turnover.</p><p>Vietnam took a similar path. <strong>Decree 13/2023/NĐ-CP</strong>, in force from 1 July 2023, was the country’s first dedicated personal-data decree. It has since been replaced: the <strong>Personal Data Protection Law No. 91/2025/QH15</strong> (passed 26 June 2025) and <strong>Decree 356/2025/NĐ-CP</strong> both took effect on <strong>1 January 2026</strong>. Chapter 3 reads them properly — and teaches you to always check the newest official text, because this area changes fast.</p><p>What pushed the world to act was a scandal. In <strong>March 2018</strong> it came out that the political consultancy <strong>Cambridge Analytica</strong> had obtained data on up to 87 million Facebook users, mostly through a quiz app that also collected the data of the quiz-takers’ friends. One app, built by one developer, with a permission screen people clicked through — that is why this course is aimed at developers.</p>',
+      neighbors: [
+        { k: 'Security', v: 'Security protects data from attackers. Privacy also asks whether you should have collected it at all, and what <em>you</em> are allowed to do with it. A perfectly secure database of data you had no right to collect is still a violation.' },
+        { k: 'Terms of service', v: 'A contract about using your product. A privacy notice is different: it tells people what data you process, why, how long, and what rights they have — and the law, not you, decides what it must contain.' },
+        { k: 'Confidentiality / NDA', v: 'Protects a company’s secrets. Data protection protects <em>individuals</em>, and gives them rights even against the company holding the data.' },
+        { k: 'Cybersecurity law', v: 'Vietnam’s Cybersecurity Law No. 116/2025/QH15 (in force 1 July 2026) is about network and information security and state duties; personal-data duties live mainly in Law 91/2025 and Decree 356/2025. The course shows where they touch.' },
+      ],
+      realWorld: [
+        { name: 'CNIL vs Google — €50 million (2019)', v: 'France’s regulator fined Google for unclear information and invalid consent for ad personalisation — one of the first big GDPR fines.', src: 'https://www.cnil.fr/en/cnils-restricted-committee-imposes-financial-penalty-50-million-euros-against-google-llc' },
+        { name: 'Meta — €1.2 billion (2023)', v: 'Ireland’s regulator, following an EDPB binding decision, fined Meta for transferring EU users’ Facebook data to the US — the largest GDPR fine so far. (Amazon’s €746 million fine from Luxembourg in 2021 is the other famous one.)', src: 'https://www.edpb.europa.eu/news/news/2023/12-billion-euro-fine-facebook-result-edpb-binding-decision_en' },
+        { name: 'FTC vs Facebook — $5 billion (2019)', v: 'The US Federal Trade Commission’s penalty after Cambridge Analytica, with new privacy oversight inside the company.', src: 'https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook' },
+        { name: 'App stores', v: 'Apple’s App Store requires "privacy nutrition labels" and Google Play requires a Data safety section: you cannot publish an app today without declaring what data it collects.', src: 'https://developer.apple.com/app-store/app-privacy-details/' },
+        { name: 'This website', v: 'cuongthai.com stores accounts and emails, keeps IP addresses in its Nginx logs, puts files on Cloudflare R2, sends mail through an email provider and sends prompts to an LLM gateway. Every one of those is a processing activity — the capstone reviews exactly this kind of app.' },
+      ],
+      outcomes: [
+        'Spot personal and sensitive data in your own database, logs, backups and exports.',
+        'Keep a simple record of processing activities and pick a lawful basis for each purpose.',
+        'Build features privacy by design: minimisation, pseudonymisation, encryption, access control.',
+        'Make a cookie banner and analytics setup that respects consent, and write a privacy notice people can read.',
+        'Implement data export and account deletion that really deletes, plus automatic retention in PostgreSQL.',
+        'Write a short DPIA for a risky feature, prepare a breach-notification procedure — and know when to call a lawyer.',
+      ],
+      terms: [
+        { k: 'Personal data', v: 'Any information about an identified or identifiable person — including an IP address or device ID in many cases.' },
+        { k: 'Sensitive data', v: 'Data needing stronger protection: health, biometrics, location, children’s data and similar categories.' },
+        { k: 'Data subject', v: 'The person the data is about — your user.' },
+        { k: 'Controller / processor', v: 'Controller decides why and how data is processed (your app); processor processes it on your behalf (cloud, email provider, LLM gateway).' },
+        { k: 'Lawful basis', v: 'The legal reason that allows a processing activity: consent, contract, legal obligation, legitimate interests…' },
+        { k: 'DPIA', v: 'Data Protection Impact Assessment — a written risk check before a risky feature goes live.' },
+      ],
+      summary: [
+        'Privacy is the person’s right to decide what happens to the data they hand you; data protection law turns that into duties.',
+        'Milestones: OECD 1980 → Directive 95/46 (1995) → GDPR (2016, applied 25/05/2018); in Vietnam Decree 13/2023 → Law 91/2025/QH15 and Decree 356/2025 from 01/01/2026.',
+        'Cambridge Analytica (2018) and fines on Google, Amazon and Meta show that one careless feature can cost a company dearly.',
+        'If your project has a sign-up form, a log file or an analytics script, this course is about you.',
+      ],
+      next: '"Start here" part 2 — what you can do after the course, the jobs it leads to, and what this course is <em>not</em>.',
+    },
+    vi: {
+      lead: 'Chào bạn. Nếu bạn từng làm một form đăng ký, bạn đã thu thập dữ liệu cá nhân — và cùng với nó là những nghĩa vụ pháp lý mà có thể bạn chưa từng nghe tới. Chưa có dòng code nào: trong mười lăm phút bạn sẽ hiểu quyền riêng tư bằng lời đời thường, luật bảo vệ dữ liệu ra đời thế nào, những bê bối và khoản phạt nào đã định hình nó, và vì sao đồ án sinh viên cũng liên quan.',
+      picture: { body: '<p>Hãy hình dung một <strong>phòng khám nhỏ</strong>. Bạn khai với bác sĩ tên, số điện thoại, đau ở đâu, đang uống thuốc gì. Không cần nói ra, bạn vẫn mong ba điều: phòng khám chỉ hỏi những gì cần, dùng hồ sơ để chữa bệnh chứ không để gọi điện bán thực phẩm chức năng, và tập hồ sơ không nằm phơi trên quầy cho ai cũng đọc được. Nếu phòng khám chuyển đi, bạn mong hồ sơ được bàn giao cẩn thận — hoặc huỷ đi.</p><p>Một trang web chính là phòng khám đó. Mỗi cột trong bảng <code>users</code> — email, số điện thoại, ngày sinh, địa chỉ IP trong log Nginx, tấm ảnh người dùng tải lên — là một tập hồ sơ ai đó giao cho bạn. <strong>Quyền riêng tư</strong> là quyền của người đó được quyết định chuyện gì xảy ra với hồ sơ của mình. <strong>Luật bảo vệ dữ liệu</strong> biến những mong đợi không nói thành lời ấy thành nghĩa vụ bằng văn bản: chỉ thu thứ cần, nói rõ để làm gì, giữ an toàn, cho người ta xem và xoá, và báo cho họ biết khi bị lộ.</p>' },
+      oneLine: 'luật bảo vệ dữ liệu nói rằng dữ liệu cá nhân, theo một nghĩa nào đó, vẫn thuộc về người mà nó mô tả — bạn chỉ được giữ và dùng nó cho mục đích rõ ràng, có cơ sở pháp lý, giữ an toàn, không lâu hơn mức cần, và người đó vẫn giữ quyền đối với nó.',
+      what: '<p>Ý tưởng này có trước cả web. Năm <strong>1980</strong>, OECD công bố <em>Hướng dẫn về bảo vệ quyền riêng tư và luồng dữ liệu cá nhân xuyên biên giới</em> — những nguyên tắc như giới hạn mục đích và bảo đảm an toàn mà mọi bộ luật sau này đều nhắc lại. Châu Âu biến chúng thành quy định bắt buộc bằng <strong>Chỉ thị 95/46/EC (1995)</strong>. Khi mạng xã hội và điện thoại thông minh biến dữ liệu thành một ngành kinh doanh, EU thay chỉ thị đó bằng <strong>Quy định chung về bảo vệ dữ liệu (GDPR)</strong>: thông qua năm <strong>2016</strong> với số hiệu Quy định (EU) 2016/679, áp dụng từ <strong>25/05/2018</strong>, mức phạt tối đa €20 triệu hoặc 4% doanh thu toàn cầu hằng năm.</p><p>Việt Nam đi con đường tương tự. <strong>Nghị định 13/2023/NĐ-CP</strong>, hiệu lực từ 01/07/2023, là văn bản riêng đầu tiên về dữ liệu cá nhân. Nay nó đã được thay: <strong>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</strong> (thông qua 26/06/2025) và <strong>Nghị định 356/2025/NĐ-CP</strong> cùng có hiệu lực từ <strong>01/01/2026</strong>. Chương 3 đọc kỹ các văn bản này — và dạy bạn thói quen luôn kiểm bản chính thức mới nhất, vì lĩnh vực này thay đổi rất nhanh.</p><p>Thứ khiến cả thế giới phải hành động là một bê bối. Tháng <strong>3/2018</strong>, báo chí phanh phui việc công ty tư vấn chính trị <strong>Cambridge Analytica</strong> có được dữ liệu của tới 87 triệu người dùng Facebook, phần lớn qua một ứng dụng trắc nghiệm thu luôn dữ liệu bạn bè của người làm trắc nghiệm. Một ứng dụng, một lập trình viên viết, một màn hình xin quyền mà ai cũng bấm đồng ý cho qua — đó là lý do khoá này dành cho lập trình viên.</p>',
+      neighbors: [
+        { k: 'Bảo mật (security)', v: 'Bảo mật giữ dữ liệu khỏi kẻ tấn công. Quyền riêng tư còn hỏi: lẽ ra bạn có nên thu dữ liệu này không, và <em>chính bạn</em> được phép làm gì với nó. Một CSDL an toàn tuyệt đối chứa dữ liệu bạn không có quyền thu vẫn là vi phạm.' },
+        { k: 'Điều khoản sử dụng', v: 'Hợp đồng về việc dùng sản phẩm. Thông báo quyền riêng tư thì khác: nó cho người dùng biết bạn xử lý dữ liệu gì, để làm gì, giữ bao lâu và họ có quyền gì — và nội dung bắt buộc do luật quyết định chứ không do bạn.' },
+        { k: 'Bảo mật thông tin / NDA', v: 'Bảo vệ bí mật của công ty. Bảo vệ dữ liệu cá nhân bảo vệ <em>từng con người</em>, và trao cho họ quyền kể cả đối với chính công ty đang giữ dữ liệu.' },
+        { k: 'Luật An ninh mạng', v: 'Luật An ninh mạng số 116/2025/QH15 (hiệu lực 01/07/2026) lo an ninh mạng, an toàn thông tin và trách nhiệm với nhà nước; nghĩa vụ về dữ liệu cá nhân nằm chủ yếu ở Luật 91/2025 và Nghị định 356/2025. Khoá chỉ ra chỗ hai mảng chạm nhau.' },
+      ],
+      realWorld: [
+        { name: 'CNIL phạt Google €50 triệu (2019)', v: 'Cơ quan bảo vệ dữ liệu Pháp phạt Google vì thông tin không rõ ràng và sự đồng ý không hợp lệ cho quảng cáo cá nhân hoá — một trong những án phạt GDPR lớn đầu tiên.', src: 'https://www.cnil.fr/en/cnils-restricted-committee-imposes-financial-penalty-50-million-euros-against-google-llc' },
+        { name: 'Meta bị phạt €1,2 tỉ (2023)', v: 'Cơ quan bảo vệ dữ liệu Ireland, theo quyết định ràng buộc của EDPB, phạt Meta vì chuyển dữ liệu Facebook của người dùng EU sang Mỹ — khoản phạt GDPR lớn nhất tới nay. (Amazon bị Luxembourg phạt €746 triệu năm 2021 là vụ nổi tiếng còn lại.)', src: 'https://www.edpb.europa.eu/news/news/2023/12-billion-euro-fine-facebook-result-edpb-binding-decision_en' },
+        { name: 'FTC phạt Facebook 5 tỉ USD (2019)', v: 'Ủy ban Thương mại Liên bang Mỹ phạt sau vụ Cambridge Analytica, kèm cơ chế giám sát quyền riêng tư mới bên trong công ty.', src: 'https://www.ftc.gov/news-events/news/press-releases/2019/07/ftc-imposes-5-billion-penalty-sweeping-new-privacy-restrictions-facebook' },
+        { name: 'Kho ứng dụng', v: 'App Store của Apple bắt khai "nhãn quyền riêng tư" và Google Play bắt khai mục An toàn dữ liệu: ngày nay không khai dữ liệu ứng dụng thu thập thì không phát hành được.', src: 'https://developer.apple.com/app-store/app-privacy-details/' },
+        { name: 'Chính trang web này', v: 'cuongthai.com lưu tài khoản và email, giữ địa chỉ IP trong log Nginx, đặt tệp trên Cloudflare R2, gửi thư qua nhà cung cấp email và gửi prompt tới cổng LLM. Mỗi việc đó là một hoạt động xử lý dữ liệu — dự án cuối khoá rà soát đúng kiểu ứng dụng này.' },
+      ],
+      outcomes: [
+        'Nhận ra dữ liệu cá nhân và dữ liệu nhạy cảm trong CSDL, log, bản sao lưu và file export của chính mình.',
+        'Lập sổ hoạt động xử lý dữ liệu đơn giản và chọn cơ sở pháp lý cho từng mục đích.',
+        'Làm tính năng theo privacy by design: tối thiểu hoá, bí danh hoá, mã hoá, kiểm soát truy cập.',
+        'Làm banner cookie và analytics tôn trọng sự đồng ý, viết thông báo quyền riêng tư người thường đọc hiểu được.',
+        'Cài đặt xuất dữ liệu và xoá tài khoản xoá thật, cùng thời hạn lưu trữ tự động trong PostgreSQL.',
+        'Viết DPIA ngắn cho một tính năng rủi ro, chuẩn bị quy trình thông báo khi lộ dữ liệu — và biết khi nào phải hỏi luật sư.',
+      ],
+      terms: [
+        { k: 'Dữ liệu cá nhân', v: 'Thông tin về một người đã xác định hoặc có thể xác định được — nhiều trường hợp gồm cả địa chỉ IP hay mã thiết bị.' },
+        { k: 'Dữ liệu nhạy cảm', v: 'Dữ liệu cần bảo vệ cao hơn: sức khoẻ, sinh trắc, vị trí, dữ liệu trẻ em và các nhóm tương tự.' },
+        { k: 'Chủ thể dữ liệu', v: 'Người mà dữ liệu nói về — chính là người dùng của bạn.' },
+        { k: 'Bên kiểm soát / bên xử lý', v: 'Bên kiểm soát quyết định xử lý để làm gì, bằng cách nào (app của bạn); bên xử lý làm thay bạn (cloud, dịch vụ email, cổng LLM).' },
+        { k: 'Cơ sở pháp lý', v: 'Lý do pháp lý cho phép một hoạt động xử lý: đồng ý, hợp đồng, nghĩa vụ pháp lý, lợi ích chính đáng…' },
+        { k: 'DPIA', v: 'Đánh giá tác động bảo vệ dữ liệu — bản kiểm rủi ro bằng văn bản trước khi tung một tính năng rủi ro.' },
+      ],
+      summary: [
+        'Quyền riêng tư là quyền của người dùng được quyết định số phận dữ liệu họ giao cho bạn; luật bảo vệ dữ liệu biến điều đó thành nghĩa vụ.',
+        'Các mốc: OECD 1980 → Chỉ thị 95/46 (1995) → GDPR (2016, áp dụng 25/05/2018); ở Việt Nam: Nghị định 13/2023 → Luật 91/2025/QH15 và Nghị định 356/2025 từ 01/01/2026.',
+        'Cambridge Analytica (2018) và các khoản phạt với Google, Amazon, Meta cho thấy một tính năng cẩu thả có thể khiến công ty trả giá rất đắt.',
+        'Đồ án của bạn có form đăng ký, có file log hay có script analytics thì khoá này đang nói về bạn.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, nghề nghiệp nào, và khoá này <em>không</em> phải là gì.',
+    },
+  },
+  'pdl-0-9-bat-dau-hoc-xong': {
+    description: 'Học xong rà soát được một app, viết chính sách, cài xoá/xuất dữ liệu; nghề Privacy Engineer, DPO, GRC; chứng chỉ IAPP; khoá này không phải tư vấn pháp lý; bản đồ toàn khoá, cách học và đề tài dự án.',
+    en: {
+      lead: 'Part 1 explained what privacy is and where the law came from. This part is practical: what goes wrong when a team ignores it, what this course is <em>not</em>, what you need beforehand, which jobs use this skill, the full course map and a study plan.',
+      withoutIt: [
+        { title: '"Delete account" that deletes nothing.', body: 'The button sets <code>deleted = true</code>, but the email still sits in the table, in last night’s backup, in the email provider’s logs and in a CSV someone exported. The user asked for erasure; the law gives them that right; the team cannot honour it because nobody mapped where the data lives. Chapter 8 builds deletion that really reaches every copy.' },
+        { title: 'Analytics loaded before anyone agreed.', body: 'Tracking scripts that fire on page load, a pre-ticked box, a "Reject" button hidden two clicks deep — cookies and consent are the most frequently fined area, and the easiest to get right. Chapter 6 shows the correct pattern.' },
+        { title: 'A leak, and no plan.', body: 'When data leaks, the clock starts: GDPR expects the regulator to be notified within 72 hours where required, and Vietnamese law also sets notification duties. A team that has never written down who decides, who writes the notice and what to tell users loses those hours arguing. Chapter 9 prepares that plan before you need it.' },
+        { title: 'Personal data pasted into an AI prompt.', body: 'Sending whole user records to an LLM provider to "summarise" them is a new processing activity, with a new processor, maybe in another country. Chapter 5 covers minimisation for prompts and checking whether a provider trains on your data.' },
+      ],
+      whenNot: '<p><strong>What this course is NOT:</strong> it is not legal advice, and it does not make you a lawyer. It teaches a developer to understand the rules well enough to build correctly, ask the right questions and recognise when a real lawyer is needed (a new country, a dispute, a regulator’s letter, children’s data at scale). Laws also change — Vietnam replaced its 2023 decree within three years — so every lesson tells you which official text to check, and the course itself never quotes Vietnamese article numbers from memory. A purely offline tool that never touches data about people needs little of this; almost every real web app does.</p>',
+      prereq: [
+        { href: '/courses/web-foundations', title: 'Web Foundations', why: 'How forms, cookies and requests work — the places where data is collected.' },
+        { href: '/courses/postgresql', title: 'PostgreSQL', why: 'Chapters 5 and 8 add encryption, row-level security, retention jobs and deletion in SQL.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Recommended alongside: privacy needs security underneath it, and breaches usually start with a security bug.' },
+      ],
+      jobs: '<p>Privacy work sits between engineering and law. <strong>Privacy engineers</strong> build deletion pipelines, consent systems, data maps and pseudonymisation at product companies. A <strong>Data Protection Officer (DPO)</strong> advises and monitors compliance inside an organisation. <strong>GRC</strong> (governance, risk and compliance) analysts run assessments and audits. Even without those titles, backend developers who can answer "where does this field go, who sees it, when is it deleted?" are valued — especially in outsourcing, where clients in the EU or Japan send privacy requirements with the contract. The IAPP certifications <strong>CIPP/E</strong> (European law) and <strong>CIPT</strong> (privacy technology) are the common references; Chapter 12 discusses whether and when they are worth it.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Start with Chapter 1 and your own project open: list every field you store as you learn each concept.',
+        'Read the official text at least once for each law (EUR-Lex for GDPR, vanban.chinhphu.vn for Vietnam) — summaries, including this course, can age.',
+        'After each chapter, turn one principle into a concrete change in your project (a removed field, a retention job, a banner fix).',
+        'Write down the date you checked each legal point; legal notes without a date are a trap.',
+        'Keep one project (below) the whole way; the capstone is a full privacy review of it.',
+      ],
+      related: [
+        { href: '/courses/threat-modeling', title: 'Threat Modeling & Secure Design', why: 'Alongside: LINDDUN privacy threat modeling in Chapter 5 builds on it.' },
+        { href: '/courses/applied-cryptography', title: 'Applied Cryptography', why: 'After: encryption and hashing done right, for the technical controls.' },
+        { href: '/courses/incident-response', title: 'Incident Response & SRE On-call', why: 'After: the response side of a data breach.' },
+        { href: '/courses/seo-analytics', title: 'SEO & Analytics', why: 'Alongside: privacy-friendly analytics and consent in practice.' },
+        { href: '/courses/email-infrastructure', title: 'Email Infrastructure', why: 'Alongside: newsletters, unsubscribe and the email provider as a processor.' },
+      ],
+      projects: [
+        'A full privacy review of LabFlow AI: data map, record of processing, lawful bases, retention table, privacy notice.',
+        'Account deletion and data export for a Node.js or Spring Boot app, including backups and third-party processors.',
+        'A consent banner that blocks analytics until the user agrees, with equal Accept/Reject and a stored consent record.',
+        'A DPIA for an AI feature that processes voice or face data, with mitigations.',
+        'A breach-response runbook and a tabletop exercise: a leaked database dump, from detection to user notice.',
+        'Replace Google Analytics with self-hosted Umami on a VPS and compare what data each one collects.',
+      ],
+      summary: [
+        'Ignoring privacy shows up as fake deletion, consent violations, panicked breach handling and careless AI prompts.',
+        'This course is not legal advice; it makes you a developer who builds correctly and knows when to ask a lawyer.',
+        'Jobs: privacy engineer, DPO, GRC — and every backend developer who can answer where data goes; IAPP CIPP/E and CIPT are the usual certificates.',
+      ],
+      next: 'Lesson 0.1 — your toolkit: where to read the law, fine trackers, templates and a data-map worksheet.',
+    },
+    vi: {
+      lead: 'Phần 1 giải thích quyền riêng tư là gì và luật ra đời từ đâu. Phần này đi vào thực tế: một đội bỏ qua nó thì hỏng ở đâu, khoá này <em>không</em> phải là gì, cần biết gì trước, nghề nào dùng kỹ năng này, bản đồ toàn khoá và cách học.',
+      withoutIt: [
+        { title: 'Nút "Xoá tài khoản" mà chẳng xoá gì.', body: 'Nút đó chỉ đặt <code>deleted = true</code>, còn email vẫn nằm trong bảng, trong bản sao lưu đêm qua, trong log của nhà cung cấp email và trong file CSV ai đó đã xuất ra. Người dùng yêu cầu xoá; luật trao cho họ quyền đó; đội không làm được vì chưa ai vẽ ra dữ liệu nằm ở những đâu. Chương 8 làm chức năng xoá chạm tới mọi bản sao.' },
+        { title: 'Analytics chạy trước khi ai đồng ý.', body: 'Script theo dõi chạy ngay khi tải trang, ô tích sẵn, nút "Từ chối" giấu sau hai lần bấm — cookie và sự đồng ý là mảng bị phạt nhiều nhất, mà cũng dễ làm đúng nhất. Chương 6 chỉ cách làm chuẩn.' },
+        { title: 'Lộ dữ liệu, mà không có kế hoạch.', body: 'Khi dữ liệu bị lộ, đồng hồ bắt đầu chạy: GDPR yêu cầu báo cơ quan quản lý trong 72 giờ khi thuộc diện phải báo, và luật Việt Nam cũng đặt nghĩa vụ thông báo. Đội chưa từng ghi ra ai quyết định, ai viết thông báo, nói gì với người dùng sẽ mất những giờ quý giá để cãi nhau. Chương 9 chuẩn bị kế hoạch đó trước khi cần.' },
+        { title: 'Dán dữ liệu cá nhân vào prompt AI.', body: 'Gửi nguyên hồ sơ người dùng sang nhà cung cấp LLM để "tóm tắt" là một hoạt động xử lý mới, với một bên xử lý mới, có khi ở nước khác. Chương 5 dạy tối thiểu hoá prompt và kiểm xem nhà cung cấp có dùng dữ liệu của bạn để huấn luyện không.' },
+      ],
+      whenNot: '<p><strong>Khoá này KHÔNG phải là gì:</strong> nó không phải tư vấn pháp lý, và không biến bạn thành luật sư. Nó dạy lập trình viên hiểu luật đủ để làm đúng, hỏi đúng câu, và nhận ra lúc cần luật sư thật (ra nước mới, có tranh chấp, nhận công văn của cơ quan quản lý, xử lý dữ liệu trẻ em quy mô lớn). Luật cũng thay đổi — Việt Nam đã thay nghị định 2023 chỉ sau chưa tới ba năm — nên bài nào cũng chỉ rõ văn bản chính thức cần kiểm, và chính khoá này không bao giờ trích số điều của văn bản Việt Nam theo trí nhớ. Một công cụ chạy offline không hề đụng tới dữ liệu về con người thì gần như không cần những điều này; còn hầu hết web thật đều cần.</p>',
+      prereq: [
+        { href: '/courses/web-foundations', title: 'Nền tảng Lập trình Web', why: 'Form, cookie và request hoạt động thế nào — đó là những chỗ dữ liệu được thu thập.' },
+        { href: '/courses/postgresql', title: 'PostgreSQL', why: 'Chương 5 và 8 thêm mã hoá, row-level security, job lưu trữ và xoá bằng SQL.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Nên học kèm: quyền riêng tư cần bảo mật làm nền, và vụ lộ dữ liệu thường bắt đầu từ một lỗi bảo mật.' },
+      ],
+      jobs: '<p>Công việc về quyền riêng tư nằm giữa kỹ thuật và pháp lý. <strong>Privacy engineer</strong> làm đường ống xoá dữ liệu, hệ thống đồng ý, bản đồ dữ liệu và bí danh hoá ở các công ty sản phẩm. <strong>Cán bộ bảo vệ dữ liệu (DPO)</strong> tư vấn và giám sát việc tuân thủ trong một tổ chức. Chuyên viên <strong>GRC</strong> (quản trị, rủi ro và tuân thủ) chạy các đợt đánh giá và kiểm toán. Kể cả không mang các chức danh đó, lập trình viên backend trả lời được "trường này đi đâu, ai xem được, bao giờ bị xoá?" luôn được quý — nhất là ở công ty outsource, nơi khách châu Âu hay Nhật gửi yêu cầu quyền riêng tư kèm hợp đồng. Chứng chỉ <strong>CIPP/E</strong> (luật châu Âu) và <strong>CIPT</strong> (công nghệ quyền riêng tư) của IAPP là mốc tham chiếu phổ biến; Chương 12 bàn khi nào chúng đáng để thi.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Bắt đầu Chương 1 với dự án của chính bạn đang mở: học tới khái niệm nào thì liệt kê các trường mình lưu theo khái niệm đó.',
+        'Mỗi bộ luật đọc văn bản gốc ít nhất một lần (EUR-Lex cho GDPR, vanban.chinhphu.vn cho Việt Nam) — bản tóm tắt, kể cả khoá này, đều có thể cũ đi.',
+        'Học xong mỗi chương, biến một nguyên tắc thành một thay đổi cụ thể trong dự án (bỏ một trường, thêm job lưu trữ, sửa banner).',
+        'Ghi ngày bạn kiểm từng điểm pháp lý; ghi chú pháp lý không có ngày là một cái bẫy.',
+        'Giữ một dự án (bên dưới) suốt khoá; dự án cuối khoá là bản rà soát quyền riêng tư đầy đủ cho nó.',
+      ],
+      related: [
+        { href: '/courses/threat-modeling', title: 'Threat Modeling & Secure Design', why: 'Học kèm: mô hình đe doạ quyền riêng tư LINDDUN ở Chương 5 dựng trên nó.' },
+        { href: '/courses/applied-cryptography', title: 'Applied Cryptography', why: 'Học sau: mã hoá và băm cho đúng, phục vụ phần biện pháp kỹ thuật.' },
+        { href: '/courses/incident-response', title: 'Incident Response & SRE On-call', why: 'Học sau: phần ứng phó khi xảy ra vụ lộ dữ liệu.' },
+        { href: '/courses/seo-analytics', title: 'SEO & Analytics', why: 'Học kèm: analytics thân thiện quyền riêng tư và sự đồng ý trong thực tế.' },
+        { href: '/courses/email-infrastructure', title: 'Email Infrastructure', why: 'Học kèm: bản tin, huỷ đăng ký và nhà cung cấp email với vai trò bên xử lý.' },
+      ],
+      projects: [
+        'Rà soát quyền riêng tư đầy đủ cho LabFlow AI: bản đồ dữ liệu, sổ hoạt động xử lý, cơ sở pháp lý, bảng thời hạn lưu trữ, thông báo quyền riêng tư.',
+        'Xoá tài khoản và xuất dữ liệu cho một app Node.js hoặc Spring Boot, tính cả bản sao lưu và bên xử lý thứ ba.',
+        'Banner đồng ý chặn analytics tới khi người dùng đồng ý, nút Chấp nhận/Từ chối ngang hàng, có lưu bằng chứng đồng ý.',
+        'DPIA cho một tính năng AI xử lý giọng nói hoặc khuôn mặt, kèm biện pháp giảm rủi ro.',
+        'Sổ tay ứng phó lộ dữ liệu và một buổi diễn tập trên giấy: một bản dump CSDL bị lộ, từ lúc phát hiện tới khi báo người dùng.',
+        'Thay Google Analytics bằng Umami tự host trên VPS và so sánh mỗi bên thu những dữ liệu gì.',
+      ],
+      summary: [
+        'Bỏ qua quyền riêng tư sẽ lộ ra thành xoá giả, vi phạm sự đồng ý, xử lý vụ lộ trong hoảng loạn và prompt AI cẩu thả.',
+        'Khoá này không phải tư vấn pháp lý; nó biến bạn thành lập trình viên làm đúng và biết lúc nào phải hỏi luật sư.',
+        'Nghề: privacy engineer, DPO, GRC — và mọi lập trình viên backend trả lời được dữ liệu đi đâu; CIPP/E và CIPT của IAPP là chứng chỉ thường gặp.',
+      ],
+      next: 'Bài 0.1 — bộ công cụ: đọc luật ở đâu, trang theo dõi khoản phạt, mẫu biểu và bảng kiểm kê dữ liệu.',
+    },
+  },
+};

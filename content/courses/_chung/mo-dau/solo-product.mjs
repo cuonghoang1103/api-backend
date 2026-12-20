@@ -1,2 +1,178 @@
-// Bài mở đầu khoá solo-product — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Solo Product — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Mốc và ví dụ phổ biến, kiểm được (liên kết kèm theo); không hứa thu nhập; pháp lý/thuế ghi trung tính, trỏ nguồn chính thức.
+ */
+export default {
+  'solo-0-8-bat-dau-tai-day': {
+    description: 'Làm sản phẩm một mình là gì bằng hình ảnh mở một quán nhỏ trên Internet, từ shareware, SaaS, The Lean Startup 2011, Product Hunt 2013 tới phong trào indie hacker, khác startup gọi vốn ra sao, và bài học Quibi 2020.',
+    en: {
+      lead: 'Welcome. You can already build an app. This course is about the part school does not teach: finding something people will pay for, getting it in front of them, and keeping it running — mostly alone, alongside school or a job. This lesson explains what a "solo product" is, where the movement came from, and why the most expensive failures came from building big before asking anyone.',
+      picture: { body: '<p>Picture opening a <strong>small noodle stall</strong> instead of a restaurant chain. You do not start by renting three floors and hiring thirty staff. You cook one dish, sell it on one corner, watch who comes back, change the recipe, and only then think about a second pot. If nobody buys, you have lost a few weeks and some ingredients — not your savings.</p><p>A solo product is that stall on the Internet: a small web or mobile product, built and run by one person or a tiny team, that solves one problem for a specific group of people well enough that some of them pay. The skill is less about code and more about <em>learning what people want before spending too much</em>.</p>' },
+      oneLine: 'a solo product is a small, focused piece of software that one person (or a tiny team) validates, builds, launches and runs — aiming to learn fast and cheaply whether people will use and pay for it, before investing more.',
+      what: '<p>Selling software alone is old. In the 1980s and 1990s, <strong>shareware</strong> authors distributed programs on disks and early networks and asked satisfied users to pay. When software moved to the browser, <strong>SaaS</strong> (software as a service) turned one-time sales into monthly subscriptions. In <strong>2011</strong> Eric Ries published <strong>"The Lean Startup"</strong>, popularising the build–measure–learn loop and the minimum viable product (MVP). <strong>Product Hunt</strong> launched in <strong>2013</strong> as a daily list of new products. Tools such as <strong>Stripe Atlas</strong> (company formation for founders) and communities such as <strong>Indie Hackers</strong> made "indie maker" — someone who builds a profitable product without venture capital — a recognised path.</p><p>The famous counter-example is <strong>Quibi</strong>: a short-video streaming service that raised about 1.75 billion US dollars, launched in April 2020, and announced it was shutting down roughly six months later. It is the noodle stall lesson at enormous scale — build huge before you know whether people want it, and the money runs out before you learn. This course does the opposite: small bets, real conversations with users, and decisions from evidence.</p>',
+      neighbors: [
+        { k: 'Venture-backed startup', v: 'Raises investor money to grow very fast and aims for a large exit. A solo product grows from its own revenue, slower, and the owner keeps control.' },
+        { k: 'Freelancing / agency', v: 'You sell your time to clients. A product sells the same thing to many customers; income is not tied to hours, but it is uncertain at first.' },
+        { k: 'Side project', v: 'Built for fun or learning, no users required. A solo product needs real users and, ideally, paying ones.' },
+        { k: 'Full-stack project course', v: 'Teaches how to build the app technically. This course decides what to build, for whom, and how it reaches them.' },
+      ],
+      realWorld: [
+        { name: 'Y Combinator Startup School', v: 'Free lectures from a well-known startup accelerator on talking to users, MVPs and growth.', src: 'https://www.ycombinator.com/library' },
+        { name: 'Product Hunt', v: 'A daily launch platform for new products; its own guide explains how to prepare a launch (Chapter 5).', src: 'https://www.producthunt.com/launch' },
+        { name: 'Indie Hackers', v: 'A community where founders share revenue, mistakes and interviews about products built without venture capital.', src: 'https://www.indiehackers.com/' },
+        { name: 'Plausible Analytics', v: 'An open-source analytics company that describes itself as a small, self-funded team with no outside investors — an example of a small-scale SaaS.', src: 'https://plausible.io/about' },
+        { name: 'This website', v: 'cuongthai.com sells Pro membership with activation codes and four plan tiers, takes VietQR transfers reconciled by hand, and paused e-commerce until paperwork was done — Chapter 11 tells these lessons honestly.' },
+      ],
+      outcomes: [
+        'Choose a problem that some people are willing to pay to solve.',
+        'Validate an idea in two weeks with interviews and a landing page before writing product code.',
+        'Cut an MVP you can launch in four to six weeks, on a boring, fast stack.',
+        'Set a price and design plans; plan and run a launch.',
+        'Grow without an ad budget, read MRR, churn and activation, and make decisions from them.',
+        'Support customers alone without burning out, and know which legal, tax and invoice steps to check before charging money in Vietnam.',
+      ],
+      terms: [
+        { k: 'MVP', v: 'Minimum viable product — the smallest version that tests whether people want it.' },
+        { k: 'Validation', v: 'Evidence (conversations, sign-ups, pre-orders) that a problem is real and worth paying for.' },
+        { k: 'Bootstrapping', v: 'Growing a business from its own revenue, without investors.' },
+        { k: 'MRR', v: 'Monthly recurring revenue from subscriptions.' },
+        { k: 'Churn', v: 'The share of customers who cancel in a period.' },
+        { k: 'Activation', v: 'The moment a new user first gets real value from the product.' },
+      ],
+      summary: [
+        'A solo product is a small stall on the Internet: one problem, one group of people, learn before you spend.',
+        'Shareware, SaaS, The Lean Startup (2011), Product Hunt (2013) and indie communities made this a recognised path.',
+        'Quibi (2020) shows the opposite: build huge first, and the money can run out before you learn what users want.',
+      ],
+      next: '"Start here" part 2 — what you can do after this course, and honest expectations.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn đã làm được ứng dụng. Khoá này nói về phần trường không dạy: tìm ra thứ người ta chịu trả tiền, đưa nó tới tay họ, và giữ nó chạy — phần lớn là một mình, song song với việc học hoặc đi làm. Bài này giải thích "sản phẩm một mình" là gì, phong trào này từ đâu ra, và vì sao những thất bại đắt nhất đến từ việc làm to trước khi hỏi ai.',
+      picture: { body: '<p>Hãy hình dung mở một <strong>gánh phở nhỏ</strong> thay vì một chuỗi nhà hàng. Bạn không bắt đầu bằng thuê ba tầng nhà và ba mươi nhân viên. Bạn nấu một món, bán ở một góc phố, để ý ai quay lại, chỉnh công thức, rồi mới nghĩ tới nồi thứ hai. Nếu không ai mua, bạn mất vài tuần và ít nguyên liệu — không mất hết tiền tiết kiệm.</p><p>Sản phẩm một mình là gánh hàng đó trên Internet: một sản phẩm web hoặc di động nhỏ, do một người hoặc một nhóm rất nhỏ làm và vận hành, giải một vấn đề cho một nhóm người cụ thể đủ tốt để vài người trong đó trả tiền. Kỹ năng chính không nằm ở code mà ở chỗ <em>biết người ta cần gì trước khi tiêu quá nhiều</em>.</p>' },
+      oneLine: 'sản phẩm một mình là một phần mềm nhỏ, tập trung, do một người (hoặc nhóm rất nhỏ) tự xác thực, dựng, ra mắt và vận hành — nhằm biết nhanh và rẻ rằng người ta có dùng, có trả tiền không, trước khi đầu tư thêm.',
+      what: '<p>Một mình bán phần mềm không phải chuyện mới. Thập niên 1980–1990, tác giả <strong>shareware</strong> phát chương trình qua đĩa mềm và các mạng đời đầu, rồi nhờ người dùng hài lòng trả tiền. Khi phần mềm lên trình duyệt, <strong>SaaS</strong> (phần mềm dạng dịch vụ) biến bán một lần thành thuê bao hằng tháng. Năm <strong>2011</strong>, Eric Ries xuất bản <strong>"The Lean Startup"</strong>, phổ biến vòng lặp dựng–đo–học và khái niệm sản phẩm khả dụng tối thiểu (MVP). <strong>Product Hunt</strong> ra đời năm <strong>2013</strong> như một bảng tin sản phẩm mới mỗi ngày. Các công cụ như <strong>Stripe Atlas</strong> (lập công ty cho nhà sáng lập) và cộng đồng như <strong>Indie Hackers</strong> biến "indie maker" — người làm sản phẩm có lãi mà không cần vốn đầu tư mạo hiểm — thành một con đường được công nhận.</p><p>Phản ví dụ nổi tiếng là <strong>Quibi</strong>: dịch vụ xem video ngắn huy động khoảng 1,75 tỉ USD, ra mắt tháng 4/2020 và tuyên bố đóng cửa chỉ khoảng sáu tháng sau. Đó là bài học gánh phở ở quy mô khổng lồ — làm thật to trước khi biết người ta có cần không, và tiền cạn trước khi kịp học. Khoá này làm ngược lại: đặt cược nhỏ, nói chuyện thật với người dùng, quyết định bằng bằng chứng.</p>',
+      neighbors: [
+        { k: 'Startup gọi vốn', v: 'Lấy tiền nhà đầu tư để tăng trưởng thật nhanh, nhắm tới thương vụ lớn. Sản phẩm một mình lớn lên từ doanh thu của chính nó, chậm hơn, và chủ giữ quyền quyết định.' },
+        { k: 'Freelance / công ty dịch vụ', v: 'Bán thời gian của bạn cho khách. Sản phẩm bán cùng một thứ cho nhiều khách; thu nhập không gắn với số giờ, nhưng lúc đầu bấp bênh.' },
+        { k: 'Dự án cá nhân (side project)', v: 'Làm cho vui hoặc để học, không cần người dùng. Sản phẩm một mình cần người dùng thật, và tốt nhất là người trả tiền.' },
+        { k: 'Khoá dựng dự án full-stack', v: 'Dạy cách dựng ứng dụng về mặt kỹ thuật. Khoá này quyết định dựng cái gì, cho ai, và đưa tới tay họ thế nào.' },
+      ],
+      realWorld: [
+        { name: 'Y Combinator Startup School', v: 'Bài giảng miễn phí từ một vườn ươm startup nổi tiếng về nói chuyện với người dùng, MVP và tăng trưởng.', src: 'https://www.ycombinator.com/library' },
+        { name: 'Product Hunt', v: 'Nền tảng ra mắt sản phẩm mới mỗi ngày; chính họ có hướng dẫn chuẩn bị một đợt ra mắt (Chương 5).', src: 'https://www.producthunt.com/launch' },
+        { name: 'Indie Hackers', v: 'Cộng đồng nơi các nhà sáng lập chia sẻ doanh thu, sai lầm và phỏng vấn về sản phẩm không dùng vốn đầu tư mạo hiểm.', src: 'https://www.indiehackers.com/' },
+        { name: 'Plausible Analytics', v: 'Công ty analytics mã nguồn mở tự giới thiệu là một nhóm nhỏ, tự lực tài chính, không có nhà đầu tư bên ngoài — ví dụ một SaaS quy mô nhỏ.', src: 'https://plausible.io/about' },
+        { name: 'Chính trang web này', v: 'cuongthai.com bán gói Pro bằng mã kích hoạt với bốn mức gói, nhận chuyển khoản VietQR đối soát tay, và tạm ẩn phần TMĐT chờ làm xong thủ tục — Chương 11 kể thật những bài học này.' },
+      ],
+      outcomes: [
+        'Chọn được một vấn đề có người sẵn sàng trả tiền để giải.',
+        'Xác thực ý tưởng trong hai tuần bằng phỏng vấn và landing page trước khi viết code sản phẩm.',
+        'Cắt một MVP ra mắt được trong bốn đến sáu tuần, trên một stack nhàm chán mà nhanh.',
+        'Đặt giá và thiết kế gói; lên kế hoạch và thực hiện một đợt ra mắt.',
+        'Tăng trưởng không cần ngân sách quảng cáo, đọc MRR, churn, activation và ra quyết định từ đó.',
+        'Hỗ trợ khách một mình mà không kiệt sức, và biết các bước pháp lý, thuế, hoá đơn cần kiểm trước khi thu tiền tại Việt Nam.',
+      ],
+      terms: [
+        { k: 'MVP', v: 'Sản phẩm khả dụng tối thiểu — bản nhỏ nhất đủ để kiểm xem người ta có cần không.' },
+        { k: 'Xác thực (validation)', v: 'Bằng chứng (cuộc trò chuyện, lượt đăng ký, đặt trước) cho thấy vấn đề có thật và đáng trả tiền.' },
+        { k: 'Bootstrapping', v: 'Phát triển kinh doanh bằng doanh thu của chính nó, không có nhà đầu tư.' },
+        { k: 'MRR', v: 'Doanh thu định kỳ hằng tháng từ thuê bao.' },
+        { k: 'Churn', v: 'Tỉ lệ khách huỷ trong một khoảng thời gian.' },
+        { k: 'Activation', v: 'Khoảnh khắc người dùng mới lần đầu nhận được giá trị thật từ sản phẩm.' },
+      ],
+      summary: [
+        'Sản phẩm một mình là gánh hàng nhỏ trên Internet: một vấn đề, một nhóm người, học trước khi tiêu tiền.',
+        'Shareware, SaaS, The Lean Startup (2011), Product Hunt (2013) và các cộng đồng indie biến đây thành một con đường được công nhận.',
+        'Quibi (2020) cho thấy điều ngược lại: làm thật to trước, và tiền có thể cạn trước khi biết người dùng cần gì.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, và kỳ vọng thật thà.',
+    },
+  },
+  'solo-0-9-bat-dau-hoc-xong': {
+    description: 'Thiếu cách làm sản phẩm bài bản thì hỏng gì, khi nào không nên tự làm sản phẩm, cần nền gì, kỹ năng sản phẩm giúp cả khi đi làm, kỳ vọng thật thà (đa số sản phẩm đầu không thành), bản đồ khoá và dự án 8 tuần.',
+    en: {
+      lead: 'Part 1 explained what a solo product is. This part is about honest expectations: what goes wrong without a method, when you should not try this yet, what you need first, how the skill helps even if you take a normal job, and how to study the course.',
+      withoutIt: [
+        { title: 'Months of code that nobody wants.', body: 'The most common story: a developer builds for six months, launches, and hears silence. Talking to ten potential users first (Chapter 2, The Mom Test) costs two weeks and often changes the idea completely.' },
+        { title: 'Users, but no revenue.', body: 'Without a clear price and plan design, a product can be loved and still earn nothing. Pricing is a decision you make early and adjust, not an afterthought — Chapter 4.' },
+        { title: 'Burning out alone.', body: 'Support messages at midnight, a server bill that surprises you, an outage during exams. Without automation, cost caps and a sustainable rhythm, the founder breaks before the product does — Chapters 7 and 9.' },
+      ],
+      whenNot: '<p>Be honest with yourself: <strong>most first products do not succeed</strong>, and that is normal. The goal of this course is to learn fast and lose little, not to promise income. Do <strong>not</strong> start a product now if you are behind on core courses or exams that decide your graduation, if you need guaranteed money next month, or if you would have to borrow to fund it. In those cases, finish the foundations first or keep it to a two-week validation experiment. Also, before charging money in Vietnam, check the current rules for individuals and household businesses on official sources (gdt.gov.vn, dangkykinhdoanh.gov.vn, vbpl.vn) — Chapter 10 gives a neutral overview, not legal advice.</p>',
+      prereq: [
+        { href: '/courses/fullstack-project', title: 'Build a Full-Stack App from Scratch', why: 'You should be able to build and deploy a simple app; this course does not teach coding.' },
+        { href: '/courses/deploy-vps', title: 'Deploy to a VPS', why: 'Putting an MVP online cheaply and keeping it running.' },
+        { href: '/courses/online-payments', title: 'Online Payments', why: 'Alongside: actually collecting money — VietQR, gateways, subscriptions.' },
+        { href: '/courses/seo-analytics', title: 'SEO & Analytics', why: 'Alongside: being found, and measuring what users do.' },
+      ],
+      jobs: '<p>Not everyone who takes this course will run a business — and that is fine. The same skills make you a stronger <strong>product engineer</strong>: you ask "who is this for and how will we know it worked?", talk to users, cut scope and read metrics. Companies value developers who think this way, and a launched product with real users is a strong portfolio story in interviews ("I validated, built, launched and measured X"). For those who continue, the path is indie maker, a founding engineer at an early startup, or a small studio of products.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Pick one problem in Chapter 1 and carry it through the whole course; every chapter adds one step to it.',
+        'Keep a fixed weekly time block and one goal per week; publish a short build-in-public note each week (lesson 0.2).',
+        'Do the interviews for real — at least five people — before building anything in Chapter 3.',
+        'Set a stop rule in advance (for example, no paying users after a set number of weeks ⇒ pivot or stop) and respect it.',
+      ],
+      related: [
+        { href: '/courses/ux-ui-for-developers', title: 'UX/UI for Developers', why: 'Alongside: a product that looks trustworthy and is easy to use.' },
+        { href: '/courses/content-creator', title: 'Content Creator', why: 'Alongside Chapter 6: video and social content as a free growth channel.' },
+        { href: '/courses/ai-coding', title: 'Coding with AI', why: 'Alongside Chapter 3: building faster with AI tools without losing control.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'After: privacy policy and customer data done properly.' },
+      ],
+      projects: [
+        'Validate, build and launch in eight weeks, then review metrics and plan the next 90 days (the capstone).',
+        'A study tool for one specific course at your university, validated by interviewing ten classmates first.',
+        'A booking page for a local service (tutor, barber, studio) with VietQR deposits.',
+        'A small paid API or browser extension that saves developers time on one repetitive task.',
+        'A landing page and waitlist smoke test for three ideas, then a written decision on which one to build.',
+      ],
+      summary: [
+        'Without a method you build what nobody wants, earn nothing from what they do want, and burn out alone.',
+        'Most first products fail; the aim is to learn fast and lose little. Do not risk graduation or borrowed money.',
+        'Even without a business, these are product-engineer skills — and a launched product is a strong interview story.',
+      ],
+      next: 'Lesson 0.1 — your toolkit: notes, a landing page builder, analytics and a payments sandbox.',
+    },
+    vi: {
+      lead: 'Phần 1 giải thích sản phẩm một mình là gì. Phần này nói về kỳ vọng thật thà: thiếu phương pháp thì hỏng gì, khi nào chưa nên thử, cần gì trước, kỹ năng này giúp gì cả khi bạn đi làm công ty, và học khoá này thế nào.',
+      withoutIt: [
+        { title: 'Nhiều tháng code mà không ai cần.', body: 'Câu chuyện phổ biến nhất: một lập trình viên dựng sáu tháng, ra mắt, và chỉ nghe im lặng. Nói chuyện với mười người dùng tiềm năng trước (Chương 2, The Mom Test) tốn hai tuần và thường làm ý tưởng đổi hẳn.' },
+        { title: 'Có người dùng nhưng không có doanh thu.', body: 'Không có giá và thiết kế gói rõ ràng thì sản phẩm có thể được yêu thích mà vẫn không kiếm được đồng nào. Định giá là quyết định làm sớm rồi điều chỉnh, không phải việc nghĩ sau cùng — Chương 4.' },
+        { title: 'Kiệt sức một mình.', body: 'Tin nhắn hỗ trợ lúc nửa đêm, hoá đơn server bất ngờ, sự cố đúng mùa thi. Không có tự động hoá, trần chi phí và nhịp làm việc bền thì người sáng lập gục trước sản phẩm — Chương 7 và 9.' },
+      ],
+      whenNot: '<p>Hãy thật thà với chính mình: <strong>đa số sản phẩm đầu tiên không thành công</strong>, và điều đó bình thường. Mục tiêu của khoá là học nhanh và mất ít, không phải hứa thu nhập. <strong>Đừng</strong> bắt đầu làm sản phẩm lúc này nếu bạn đang chậm các môn nền hoặc kỳ thi quyết định việc ra trường, nếu bạn cần tiền chắc chắn vào tháng sau, hoặc nếu phải vay tiền để làm. Khi đó hãy học xong nền trước, hoặc chỉ làm một thử nghiệm xác thực hai tuần. Và trước khi thu tiền tại Việt Nam, hãy kiểm quy định hiện hành cho cá nhân và hộ kinh doanh trên nguồn chính thức (gdt.gov.vn, dangkykinhdoanh.gov.vn, vbpl.vn) — Chương 10 chỉ là tổng quan trung tính, không thay tư vấn pháp lý.</p>',
+      prereq: [
+        { href: '/courses/fullstack-project', title: 'Build a Full-Stack App from Scratch', why: 'Bạn cần dựng và deploy được một ứng dụng đơn giản; khoá này không dạy code.' },
+        { href: '/courses/deploy-vps', title: 'Deploy lên VPS', why: 'Đưa MVP lên mạng thật rẻ và giữ nó chạy.' },
+        { href: '/courses/online-payments', title: 'Thanh toán online', why: 'Học kèm: thật sự thu được tiền — VietQR, cổng thanh toán, gói định kỳ.' },
+        { href: '/courses/seo-analytics', title: 'SEO & Analytics', why: 'Học kèm: được tìm thấy, và đo người dùng làm gì.' },
+      ],
+      jobs: '<p>Không phải ai học khoá này cũng sẽ kinh doanh — và như vậy cũng tốt. Cùng những kỹ năng đó giúp bạn thành một <strong>product engineer</strong> giỏi hơn: biết hỏi "cái này cho ai và làm sao biết nó hiệu quả?", nói chuyện với người dùng, cắt phạm vi và đọc chỉ số. Công ty quý lập trình viên nghĩ theo cách này, và một sản phẩm đã ra mắt có người dùng thật là câu chuyện portfolio rất mạnh khi phỏng vấn ("mình đã xác thực, dựng, ra mắt và đo X"). Với ai đi tiếp, con đường là indie maker, kỹ sư sáng lập (founding engineer) ở một startup giai đoạn đầu, hoặc một xưởng nhỏ làm nhiều sản phẩm.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Chọn một vấn đề ở Chương 1 và mang nó đi suốt khoá; mỗi chương thêm một bước cho nó.',
+        'Giữ một khung giờ cố định mỗi tuần và một mục tiêu mỗi tuần; viết một ghi chú "build in public" ngắn mỗi tuần (bài 0.2).',
+        'Phỏng vấn thật — ít nhất năm người — trước khi dựng bất cứ thứ gì ở Chương 3.',
+        'Đặt trước luật dừng (ví dụ sau một số tuần định sẵn vẫn chưa có người trả tiền ⇒ đổi hướng hoặc dừng) và tôn trọng nó.',
+      ],
+      related: [
+        { href: '/courses/ux-ui-for-developers', title: 'UX/UI for Developers', why: 'Học kèm: sản phẩm trông đáng tin và dễ dùng.' },
+        { href: '/courses/content-creator', title: 'Content Creator', why: 'Học kèm Chương 6: video và mạng xã hội là kênh tăng trưởng miễn phí.' },
+        { href: '/courses/ai-coding', title: 'Coding with AI', why: 'Học kèm Chương 3: dựng nhanh hơn với công cụ AI mà không mất kiểm soát.' },
+        { href: '/courses/privacy-data-law', title: 'Luật bảo vệ dữ liệu', why: 'Học sau: chính sách quyền riêng tư và dữ liệu khách hàng làm cho đúng.' },
+      ],
+      projects: [
+        'Xác thực, dựng và ra mắt trong tám tuần, rồi xem lại chỉ số và lập kế hoạch 90 ngày tiếp theo (dự án cuối khoá).',
+        'Công cụ ôn tập cho một môn cụ thể ở trường bạn, xác thực bằng phỏng vấn mười bạn cùng lớp trước.',
+        'Trang đặt lịch cho một dịch vụ quanh nhà (gia sư, tiệm cắt tóc, studio) có đặt cọc VietQR.',
+        'Một API trả phí nhỏ hoặc extension trình duyệt giúp lập trình viên đỡ một việc lặp đi lặp lại.',
+        'Landing page và danh sách chờ để thử ba ý tưởng, rồi viết quyết định chọn ý nào để làm.',
+      ],
+      summary: [
+        'Thiếu phương pháp thì dựng thứ không ai cần, không kiếm được tiền từ thứ họ cần, và kiệt sức một mình.',
+        'Đa số sản phẩm đầu không thành; mục tiêu là học nhanh, mất ít. Đừng đánh cược việc ra trường hay tiền đi vay.',
+        'Kể cả không kinh doanh, đây là kỹ năng của product engineer — và một sản phẩm đã ra mắt là câu chuyện phỏng vấn mạnh.',
+      ],
+      next: 'Bài 0.1 — bộ đồ nghề: sổ ghi, công cụ dựng landing page, analytics và sandbox thanh toán.',
+    },
+  },
+};

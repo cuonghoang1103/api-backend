@@ -1,2 +1,192 @@
-// Bài mở đầu khoá math-for-ml — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Math for Machine Learning — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng mốc lịch sử và sự cố phổ biến, kiểm được ở nguồn gốc (bài báo/báo cáo chính thức); không có số đo nào tự đặt ra.
+ */
+export default {
+  'math-ml-0-8-bat-dau-tai-day': {
+    description: 'Toán cho ML là gì qua ba trụ cột đời thường (bảng số, đi xuống dốc, đo sự không chắc chắn), các mốc từ Bayes 1763 tới Transformer 2017, những thất bại thật vì hiểu sai toán, và vì sao "chỉ gọi thư viện" không đủ để sửa khi hỏng.',
+    en: {
+      lead: 'Welcome. If formulas full of Σ and ∂ make you want to close the tab, this course was written for you. No proofs, no exam: every idea goes picture → formula → a few lines of numpy → where it shows up in a real model. This first lesson answers three questions — what "math for ML" actually is, where it came from, and what goes wrong when people skip it.',
+      picture: { body: '<p>Imagine you are lost on a foggy hillside at night and want to reach the village in the valley. You cannot see the valley. But you can feel the ground under your feet: you step in the direction that slopes down most, check again, step again. That is <strong>gradient descent</strong> — the way almost every model is trained.</p><p>Now add the other two pieces. The map you carry is a <strong>table of numbers</strong> — every house, photo or sentence becomes a row of numbers, and moving or rotating those rows is <strong>linear algebra</strong>. And because the fog never fully lifts, you are never 100% sure where you are; you say "probably here, give or take" — that is <strong>probability</strong>.</p><p>So the three pillars are: <strong>linear algebra</strong> (data is a table of numbers), <strong>calculus</strong> (walking downhill on the error), <strong>probability</strong> (measuring how unsure we are). Everything in this course hangs on one of the three.</p>' },
+      oneLine: 'math for ML is the small, specific set of linear algebra, calculus, optimisation and probability that models are made of — enough to read a formula, predict what the code will do, and find out why training broke.',
+      what: '<p>None of this was invented for AI. Thomas Bayes’ essay on what became <strong>Bayes’ theorem</strong> was published in 1763, after his death. Legendre published the <strong>method of least squares</strong> in 1805 and Gauss published his version in 1809 — fitting a line to data is still the first model in every ML course. Cauchy described <strong>gradient descent</strong> in 1847. Claude Shannon defined <strong>entropy</strong> in "A Mathematical Theory of Communication" in 1948 — the root of the cross-entropy loss used by every classifier and LLM today.</p><p>Machine learning then assembled these pieces. Rosenblatt’s <strong>perceptron</strong> (1958) was a weighted sum plus a threshold — pure linear algebra. <strong>Backpropagation</strong> (Rumelhart, Hinton, Williams, 1986) is the chain rule applied carefully to a network. The <strong>transformer</strong> (2017, "Attention Is All You Need") is matrix products, a softmax and a division by √d. If you understand those three lines, you understand the core of the models behind ChatGPT.</p>',
+      neighbors: [
+        { k: 'High-school maths', v: 'You already have the start: functions, derivatives, a little probability. This course adds vectors and matrices, many-variable derivatives, optimisation and information theory — and drops what ML never uses.' },
+        { k: 'University maths courses', v: 'Those prove theorems. Here you build intuition and run code; proofs only appear when they help you debug.' },
+        { k: 'Statistics &amp; Data Science course', v: 'Owns statistical <em>inference</em>: hypothesis tests, confidence intervals, A/B tests, causality. This course owns the maths models are built from.' },
+        { k: 'Machine Learning / Deep Learning courses', v: 'Use this maths through scikit-learn and PyTorch. Here you write it yourself in numpy first, so the libraries stop being magic.' },
+      ],
+      realWorld: [
+        { name: 'Google PageRank', v: 'The 1998 paper by Brin and Page ranks web pages with a score that is, mathematically, the leading eigenvector of a huge link matrix — Chapter 4 material.', src: 'http://infolab.stanford.edu/~backrub/google.html' },
+        { name: 'Transformer attention', v: 'softmax(QKᵀ/√d)·V — one line of matrix algebra and a softmax is the heart of every modern LLM; Chapter 10 rebuilds it in numpy.', src: 'https://arxiv.org/abs/1706.03762' },
+        { name: 'Adam optimizer', v: 'The default optimizer in most deep-learning code (Kingma &amp; Ba, 2014) — moving averages of gradients and their squares; Chapter 7 derives and codes it.', src: 'https://arxiv.org/abs/1412.6980' },
+        { name: 'PyTorch autograd', v: 'Automatic differentiation that records operations as a graph and applies the chain rule backwards — exactly Chapter 6.', src: 'https://pytorch.org/docs/stable/autograd.html' },
+        { name: 'bfloat16 on Google TPUs', v: 'A 16-bit number format that keeps the range of float32 with less precision, used to train large models faster — Chapter 11 explains why that trade works.', src: 'https://cloud.google.com/tpu/docs/bfloat16' },
+      ],
+      withoutIt: [
+        { title: 'A wrong distribution, a real crisis.', body: 'In the 2000s a Gaussian copula formula (David Li, 2000) was widely used to price bundles of mortgage debt. It assumed defaults move together in a mild, bell-curve way. When house prices fell, defaults arrived together far more than the model allowed, and the formula is widely cited as one of the factors behind the 2008 financial crisis. The maths was correct; the assumption about the distribution was not — Chapter 8 is about knowing which distribution you are assuming.' },
+        { title: 'Numbers that drift: the Patriot missile, 1991.', body: 'A US government report (GAO, IMTEC-92-26) found that a Patriot battery in Dhahran counted time in tenths of a second, and 0.1 cannot be stored exactly in binary. After about 100 hours of running, the clock was off by about a third of a second — enough to miss an incoming Scud, which killed 28 soldiers. Ariane 5’s first flight (1996) was lost when a 64-bit floating-point value was converted to a 16-bit integer that could not hold it. Chapter 11 is about these limits.' },
+        { title: 'Loss = NaN, and no idea why.', body: 'Compute softmax naively on large scores and exp() overflows to infinity; the loss becomes NaN and training dies. Forget to scale features and gradient descent zig-zags for ever on a stretched valley instead of converging. Both are fixed in two lines — log-sum-exp (Chapter 9) and normalisation (Chapter 7) — <em>if</em> you know the maths behind them.' },
+      ],
+      terms: [
+        { k: 'Vector / matrix / tensor', v: 'A list of numbers / a table of numbers / the same idea with more dimensions.' },
+        { k: 'Gradient', v: 'The vector of slopes in every direction; minus the gradient points downhill.' },
+        { k: 'Gradient descent', v: 'Repeatedly take a small step against the gradient to lower the error.' },
+        { k: 'Probability distribution', v: 'A description of which outcomes are likely and how likely.' },
+        { k: 'Entropy / cross-entropy', v: 'Average surprise of a distribution / the loss that compares predicted probabilities with the truth.' },
+      ],
+      summary: [
+        'Three pillars: linear algebra (data as tables of numbers), calculus (walking downhill on the error), probability (measuring uncertainty).',
+        'Bayes 1763, least squares 1805–1809, gradient descent 1847, entropy 1948 → perceptron 1958, backprop 1986, Transformer 2017.',
+        'Calling a library is enough to <em>run</em> a model; understanding the maths is what lets you <em>fix</em> it when the loss explodes, the model diverges or the assumption is wrong.',
+      ],
+      next: '"Start here" part 2 — what you can do after this course, where it sits in the AI/Data roadmap, and how to study it without fear.',
+    },
+    vi: {
+      lead: 'Chào bạn. Nếu nhìn công thức đầy Σ và ∂ là bạn muốn đóng tab, thì khoá này viết cho chính bạn. Không chứng minh, không thi: mỗi ý đi theo thứ tự hình ảnh → công thức → vài dòng numpy → nó xuất hiện ở đâu trong mô hình thật. Bài đầu tiên trả lời ba câu — "toán cho ML" thật ra là gì, nó từ đâu ra, và chuyện gì xảy ra khi người ta bỏ qua nó.',
+      picture: { body: '<p>Hình dung bạn lạc trên sườn đồi lúc đêm sương mù và muốn xuống ngôi làng dưới thung lũng. Bạn không nhìn thấy thung lũng. Nhưng bạn cảm được mặt đất dưới chân: bước về phía dốc xuống nhiều nhất, dò lại, bước tiếp. Đó chính là <strong>gradient descent</strong> — cách gần như mọi mô hình được huấn luyện.</p><p>Thêm hai mảnh nữa. Tấm bản đồ bạn cầm là một <strong>bảng số</strong> — mỗi căn nhà, bức ảnh hay câu văn đều biến thành một hàng số, và xoay, dịch các hàng số đó là <strong>đại số tuyến tính</strong>. Còn vì sương mù không bao giờ tan hẳn, bạn không bao giờ chắc 100% mình đang ở đâu; bạn nói "chắc là quanh đây, xê dịch chút" — đó là <strong>xác suất</strong>.</p><p>Vậy ba trụ cột là: <strong>đại số tuyến tính</strong> (dữ liệu là bảng số), <strong>giải tích</strong> (đi xuống dốc của sai số), <strong>xác suất</strong> (đo mức không chắc chắn). Mọi thứ trong khoá đều treo vào một trong ba.</p>' },
+      oneLine: 'toán cho ML là một phần nhỏ, cụ thể của đại số tuyến tính, giải tích, tối ưu và xác suất mà mô hình được làm từ đó — đủ để đọc công thức, đoán trước code sẽ làm gì, và tìm ra vì sao huấn luyện hỏng.',
+      what: '<p>Chẳng thứ nào trong số này được phát minh cho AI. Bài luận của Thomas Bayes về điều sau này gọi là <strong>định lý Bayes</strong> được công bố năm 1763, sau khi ông mất. Legendre công bố <strong>phương pháp bình phương tối thiểu</strong> năm 1805 và Gauss công bố bản của mình năm 1809 — khớp một đường thẳng vào dữ liệu vẫn là mô hình đầu tiên của mọi khoá ML. Cauchy mô tả <strong>gradient descent</strong> năm 1847. Claude Shannon định nghĩa <strong>entropy</strong> trong "A Mathematical Theory of Communication" năm 1948 — gốc rễ của hàm loss cross-entropy mà mọi bộ phân loại và mọi LLM đang dùng.</p><p>Rồi machine learning ráp các mảnh đó lại. <strong>Perceptron</strong> của Rosenblatt (1958) là một tổng có trọng số cộng ngưỡng — đại số tuyến tính thuần. <strong>Backpropagation</strong> (Rumelhart, Hinton, Williams, 1986) là quy tắc chuỗi áp cẩn thận lên cả mạng. <strong>Transformer</strong> (2017, "Attention Is All You Need") là các phép nhân ma trận, một softmax và một phép chia cho √d. Hiểu ba dòng đó là hiểu phần lõi của các mô hình đứng sau ChatGPT.</p>',
+      neighbors: [
+        { k: 'Toán THPT', v: 'Bạn đã có điểm xuất phát: hàm số, đạo hàm, chút xác suất. Khoá này thêm vector và ma trận, đạo hàm nhiều biến, tối ưu và lý thuyết thông tin — và bỏ những gì ML không bao giờ dùng.' },
+        { k: 'Môn toán ở đại học', v: 'Ở đó chứng minh định lý. Ở đây bạn dựng trực giác và chạy code; chứng minh chỉ xuất hiện khi nó giúp bạn debug.' },
+        { k: 'Khoá Thống kê &amp; Khoa học dữ liệu', v: 'Sở hữu phần <em>suy luận</em> thống kê: kiểm định giả thuyết, khoảng tin cậy, A/B test, nhân quả. Khoá này sở hữu phần toán mà mô hình được dựng từ đó.' },
+        { k: 'Khoá Machine Learning / Deep Learning', v: 'Dùng phần toán này qua scikit-learn và PyTorch. Ở đây bạn tự viết nó bằng numpy trước, để thư viện thôi là phép màu.' },
+      ],
+      realWorld: [
+        { name: 'Google PageRank', v: 'Bài báo năm 1998 của Brin và Page xếp hạng trang web bằng một điểm số mà về mặt toán chính là vector riêng chính của một ma trận liên kết khổng lồ — kiến thức Chương 4.', src: 'http://infolab.stanford.edu/~backrub/google.html' },
+        { name: 'Attention trong Transformer', v: 'softmax(QKᵀ/√d)·V — một dòng đại số ma trận cộng softmax là trái tim của mọi LLM hiện đại; Chương 10 dựng lại nó bằng numpy.', src: 'https://arxiv.org/abs/1706.03762' },
+        { name: 'Optimizer Adam', v: 'Optimizer mặc định trong phần lớn code deep learning (Kingma &amp; Ba, 2014) — trung bình trượt của gradient và bình phương gradient; Chương 7 suy ra và tự code nó.', src: 'https://arxiv.org/abs/1412.6980' },
+        { name: 'Autograd của PyTorch', v: 'Đạo hàm tự động ghi các phép toán thành một đồ thị rồi áp quy tắc chuỗi theo chiều ngược — đúng nội dung Chương 6.', src: 'https://pytorch.org/docs/stable/autograd.html' },
+        { name: 'bfloat16 trên TPU của Google', v: 'Kiểu số 16 bit giữ được dải giá trị của float32 nhưng kém chính xác hơn, dùng để huấn luyện mô hình lớn nhanh hơn — Chương 11 giải thích vì sao đánh đổi đó ổn.', src: 'https://cloud.google.com/tpu/docs/bfloat16' },
+      ],
+      withoutIt: [
+        { title: 'Sai phân phối, khủng hoảng thật.', body: 'Những năm 2000, một công thức Gaussian copula (David Li, 2000) được dùng rộng rãi để định giá các gói nợ thế chấp. Nó giả định các khoản vỡ nợ đi cùng nhau theo kiểu nhẹ nhàng, hình chuông. Khi giá nhà giảm, vỡ nợ ập tới cùng lúc nhiều hơn hẳn mức mô hình cho phép, và công thức này được nhắc rộng rãi như một trong các yếu tố dẫn tới khủng hoảng tài chính 2008. Toán thì đúng; giả định về phân phối thì sai — Chương 8 dạy bạn biết mình đang giả định phân phối nào.' },
+        { title: 'Con số trôi dần: tên lửa Patriot, 1991.', body: 'Một báo cáo của chính phủ Mỹ (GAO, IMTEC-92-26) chỉ ra rằng một khẩu đội Patriot ở Dhahran đếm thời gian theo phần mười giây, mà 0,1 không lưu chính xác được trong hệ nhị phân. Sau khoảng 100 giờ chạy liên tục, đồng hồ lệch khoảng một phần ba giây — đủ để trượt một quả Scud bay tới, làm 28 binh sĩ thiệt mạng. Chuyến bay đầu tiên của Ariane 5 (1996) mất tên lửa vì một giá trị dấu phẩy động 64 bit bị chuyển sang số nguyên 16 bit không chứa nổi. Chương 11 nói về những giới hạn này.' },
+        { title: 'Loss = NaN mà không biết vì sao.', body: 'Tính softmax ngây thơ trên điểm số lớn thì exp() tràn thành vô cực; loss thành NaN và huấn luyện chết. Quên chuẩn hoá feature thì gradient descent cứ đi zig-zag mãi trong một thung lũng bị kéo dài thay vì hội tụ. Cả hai sửa trong hai dòng — log-sum-exp (Chương 9) và chuẩn hoá (Chương 7) — <em>nếu</em> bạn hiểu phần toán phía sau.' },
+      ],
+      terms: [
+        { k: 'Vector / ma trận / tensor', v: 'Một dãy số / một bảng số / cùng ý đó nhưng nhiều chiều hơn.' },
+        { k: 'Gradient', v: 'Vector độ dốc theo mọi hướng; ngược chiều gradient là hướng xuống dốc.' },
+        { k: 'Gradient descent', v: 'Lặp lại việc bước một bước nhỏ ngược chiều gradient để giảm sai số.' },
+        { k: 'Phân phối xác suất', v: 'Mô tả kết quả nào dễ xảy ra và dễ tới mức nào.' },
+        { k: 'Entropy / cross-entropy', v: 'Độ "bất ngờ" trung bình của một phân phối / hàm loss so xác suất dự đoán với đáp án thật.' },
+      ],
+      summary: [
+        'Ba trụ cột: đại số tuyến tính (dữ liệu là bảng số), giải tích (đi xuống dốc của sai số), xác suất (đo mức không chắc chắn).',
+        'Bayes 1763, bình phương tối thiểu 1805–1809, gradient descent 1847, entropy 1948 → perceptron 1958, backprop 1986, Transformer 2017.',
+        'Gọi thư viện là đủ để <em>chạy</em> mô hình; hiểu toán mới giúp bạn <em>sửa</em> khi loss bùng nổ, mô hình phân kỳ hay giả định sai.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, khoá nằm ở đâu trong lộ trình AI/Data, và học thế nào cho khỏi sợ.',
+    },
+  },
+  'math-ml-0-9-bat-dau-hoc-xong': {
+    description: 'Học xong toán cho ML làm được gì (đọc paper, debug loss, qua vòng phỏng vấn toán), khi nào chưa cần toán sâu, khoá nằm ở đâu trong lộ trình AI/Data, cách học "hình trước, công thức sau, code luôn" và mẹo thuật ngữ Anh–Việt.',
+    en: {
+      lead: 'Part 1 showed what this maths is and what goes wrong without it. This part is practical: what you will be able to do at the end, when you can skip the deep version, where the course sits in the AI and Data roadmap, and a study method built for people who are afraid of maths.',
+      outcomes: [
+        'Read the notation in ML docs and papers (Σ, ∏, ∂, ‖x‖, argmax, ∇) without freezing.',
+        'Explain vectors, matrices, eigenvectors, SVD and PCA with pictures — and compute them in numpy.',
+        'Take derivatives and gradients, apply the chain rule, and do backpropagation by hand for a tiny network.',
+        'Write gradient descent, SGD, momentum and Adam yourself and see why the learning rate matters.',
+        'Use probability, Bayes’ theorem and the common distributions correctly; explain why classifiers use cross-entropy (MLE) and what KL divergence measures.',
+        'Avoid overflow with log-sum-exp, and estimate the FLOPs and memory a model needs on float32, bf16 or quantized weights.',
+        'Write logistic regression, a two-layer neural network with backprop and an attention block in plain numpy.',
+      ],
+      whenNot: '<p>You do <strong>not</strong> need the deep version to start building. If your goal right now is to call an LLM API and ship a feature, the LLM Apps course is enough, and the Machine Learning course reviews just enough maths in its Chapters 1–2 to train scikit-learn models. Come back here when you want to read a paper, understand why training diverged, pass the maths round of an AI/ML or Data Scientist interview, or move on to Deep Learning and building models yourself. You can also learn this course chapter by chapter, exactly when another course needs it.</p>',
+      prereq: [
+        { href: '/courses/python', title: 'Python', why: 'Basic Python, and numpy from its Chapter 10 — every idea here ends in a few lines of numpy.' },
+      ],
+      jobs: '<p>Many <strong>AI/ML engineer</strong>, <strong>data scientist</strong> and <strong>research engineer</strong> interviews include a maths round: "why is the loss for classification cross-entropy?", "what does a softmax do, and how do you compute it without overflow?", "explain PCA using eigenvectors", "derive the gradient of logistic regression", "what is the cost of attention in sequence length?", "how much GPU memory does a 7-billion-parameter model need in bf16?". The capstone — sensor anomaly detection in plain numpy — is a project you can explain line by line in such an interview.</p><p>Where it sits: <code>python → math-for-ml → machine-learning → deep-learning → llm-apps / rag-vector-search / ai-agents → mlops-llmops</code>. For the Data Scientist branch: <code>math-for-ml → statistics-data-science</code>.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Picture first, formula second, code always: do not move on from an idea until you have drawn it and run its numpy version.',
+        'Each lesson ends with a numpy exercise of about ten lines — type it yourself, then change one number and predict the result before running.',
+        'Keep an English–Vietnamese glossary: every chapter has a terms table; copy new words into your own notebook (gradient = độ dốc, eigenvector = vector riêng, likelihood = hàm hợp lý…). Papers and docs are in English, so learn the English word together with the idea.',
+        'When a formula looks scary, read it aloud in words ("sum over i of x i times w i") before you try to understand it.',
+        'Stuck for more than 20 minutes? Go back to the picture, try the smallest example (2 numbers, a 2×2 matrix) by hand, then return.',
+      ],
+      related: [
+        { href: '/courses/machine-learning', title: 'Machine Learning Fundamentals', why: 'After: apply this maths to real models with scikit-learn.' },
+        { href: '/courses/statistics-data-science', title: 'Statistics &amp; Data Science', why: 'After or alongside: inference, A/B tests and the Data Scientist path.' },
+        { href: '/courses/deep-learning', title: 'Deep Learning with PyTorch', why: 'After: autograd and optimizers in PyTorch — the same maths, automated.' },
+        { href: '/courses/xay-llm-tu-so-0', title: 'Build a Small Language Model from Scratch', why: 'Later: softmax, cross-entropy, attention and FLOPs, used to train your own tiny model.' },
+        { href: '/courses/mlops-llmops', title: 'MLOps &amp; LLMOps', why: 'Later: quantization and GPU sizing from Chapter 11, used in production.' },
+      ],
+      projects: [
+        'Sensor anomaly detection for LabFlow AI in plain numpy: PCA plus a multivariate Gaussian, then a logistic-regression alarm trained with Adam (the course capstone).',
+        'Linear regression three ways — normal equation, gradient descent, and SVD — on house prices, compared with scikit-learn.',
+        'Image compression with SVD: keep the top k singular values and plot quality against storage.',
+        'A spam filter from Bayes’ theorem: count words, apply Naive Bayes, and show the base-rate trap with real numbers.',
+        'A two-layer network with hand-written backprop that learns XOR, with gradients checked numerically.',
+        'A calculator that estimates parameters, FLOPs and memory for a transformer of a given size in float32, bf16 and int8.',
+      ],
+      terms: [
+        { k: 'Gradient', v: 'độ dốc / vector gradient' },
+        { k: 'Eigenvector / eigenvalue', v: 'vector riêng / trị riêng' },
+        { k: 'Likelihood / MLE', v: 'hàm hợp lý / ước lượng hợp lý cực đại' },
+        { k: 'Loss function', v: 'hàm mất mát (đo mô hình sai bao nhiêu)' },
+        { k: 'Overflow / underflow', v: 'tràn số trên / tràn số dưới' },
+      ],
+      summary: [
+        'After this course you can read ML papers, debug a broken loss, write core models in numpy and handle the maths interview round.',
+        'You can start building without it; come back — chapter by chapter if you like — when you need to understand or fix models.',
+        'Study rule: picture first, formula second, code always — plus your own English–Vietnamese glossary.',
+      ],
+      next: 'Lesson 0.1 — set up your maths lab: Python, Jupyter, numpy, SymPy and matplotlib.',
+    },
+    vi: {
+      lead: 'Phần 1 cho biết phần toán này là gì và thiếu nó thì hỏng gì. Phần này thực tế hơn: học xong bạn làm được gì, khi nào chưa cần bản sâu, khoá nằm ở đâu trong lộ trình AI và Data, và một cách học dành riêng cho người sợ toán.',
+      outcomes: [
+        'Đọc ký hiệu trong tài liệu và paper ML (Σ, ∏, ∂, ‖x‖, argmax, ∇) mà không bị "đứng hình".',
+        'Giải thích vector, ma trận, vector riêng, SVD và PCA bằng hình — và tính chúng bằng numpy.',
+        'Tính đạo hàm, gradient, áp quy tắc chuỗi, và tự làm backpropagation bằng tay cho một mạng tí hon.',
+        'Tự viết gradient descent, SGD, momentum và Adam, và thấy vì sao learning rate quan trọng.',
+        'Dùng đúng xác suất, định lý Bayes và các phân phối hay gặp; giải thích vì sao bộ phân loại dùng cross-entropy (MLE) và KL divergence đo cái gì.',
+        'Tránh tràn số bằng log-sum-exp, ước lượng FLOPs và bộ nhớ một mô hình cần với float32, bf16 hay trọng số đã lượng tử hoá.',
+        'Tự viết hồi quy logistic, mạng nơ-ron hai lớp có backprop và một khối attention bằng numpy thuần.',
+      ],
+      whenNot: '<p>Bạn <strong>không</strong> cần bản sâu này mới bắt đầu làm được việc. Nếu mục tiêu trước mắt là gọi API LLM và làm ra một tính năng, khoá LLM Apps là đủ; còn khoá Machine Learning ôn vừa đủ toán ở Chương 1–2 để huấn luyện mô hình scikit-learn. Hãy quay lại đây khi bạn muốn đọc paper, hiểu vì sao huấn luyện phân kỳ, qua vòng phỏng vấn toán của vị trí AI/ML hay Data Scientist, hoặc khi học tiếp Deep Learning và tự làm mô hình. Bạn cũng có thể học khoá này từng chương, đúng lúc một khoá khác cần tới.</p>',
+      prereq: [
+        { href: '/courses/python', title: 'Python', why: 'Python cơ bản và numpy ở Chương 10 — mọi ý trong khoá đều kết thúc bằng vài dòng numpy.' },
+      ],
+      jobs: '<p>Nhiều buổi phỏng vấn <strong>AI/ML engineer</strong>, <strong>data scientist</strong> và <strong>research engineer</strong> có một vòng toán: "vì sao loss của bài toán phân loại là cross-entropy?", "softmax làm gì, tính thế nào để không tràn số?", "giải thích PCA bằng vector riêng", "suy ra gradient của hồi quy logistic", "chi phí của attention theo độ dài chuỗi là bao nhiêu?", "một mô hình 7 tỉ tham số cần bao nhiêu bộ nhớ GPU ở bf16?". Dự án cuối khoá — phát hiện bất thường cảm biến bằng numpy thuần — là thứ bạn giải thích được từng dòng trong buổi phỏng vấn như vậy.</p><p>Vị trí trong lộ trình: <code>python → math-for-ml → machine-learning → deep-learning → llm-apps / rag-vector-search / ai-agents → mlops-llmops</code>. Nhánh Data Scientist: <code>math-for-ml → statistics-data-science</code>.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Hình trước, công thức sau, code luôn: chưa vẽ được và chưa chạy được bản numpy thì đừng sang ý tiếp theo.',
+        'Mỗi bài kết thúc bằng một bài tập numpy khoảng mười dòng — tự gõ, rồi đổi một con số và đoán kết quả trước khi chạy.',
+        'Giữ một bảng thuật ngữ Anh–Việt: chương nào cũng có bảng thuật ngữ; chép từ mới vào sổ của bạn (gradient = độ dốc, eigenvector = vector riêng, likelihood = hàm hợp lý…). Paper và tài liệu đều bằng tiếng Anh, nên học từ tiếng Anh cùng lúc với ý nghĩa.',
+        'Gặp công thức đáng sợ, hãy đọc to nó thành lời ("tổng theo i của x i nhân w i") trước khi cố hiểu.',
+        'Kẹt quá 20 phút? Quay về hình vẽ, thử ví dụ nhỏ nhất (2 con số, một ma trận 2×2) bằng tay, rồi quay lại.',
+      ],
+      related: [
+        { href: '/courses/machine-learning', title: 'Machine Learning Fundamentals', why: 'Học sau: áp phần toán này vào mô hình thật với scikit-learn.' },
+        { href: '/courses/statistics-data-science', title: 'Thống kê &amp; Khoa học dữ liệu', why: 'Học sau hoặc học kèm: suy luận thống kê, A/B test và lộ trình Data Scientist.' },
+        { href: '/courses/deep-learning', title: 'Deep Learning with PyTorch', why: 'Học sau: autograd và optimizer trong PyTorch — cùng phần toán, được tự động hoá.' },
+        { href: '/courses/xay-llm-tu-so-0', title: 'Tự xây mô hình ngôn ngữ nhỏ từ số 0', why: 'Học sau nữa: softmax, cross-entropy, attention và FLOPs dùng để tự huấn luyện mô hình tí hon.' },
+        { href: '/courses/mlops-llmops', title: 'MLOps &amp; LLMOps', why: 'Học sau nữa: lượng tử hoá và tính cỡ GPU ở Chương 11, dùng trên production.' },
+      ],
+      projects: [
+        'Phát hiện bất thường cảm biến cho LabFlow AI bằng numpy thuần: PCA cộng Gaussian nhiều chiều, rồi một bộ cảnh báo hồi quy logistic huấn luyện bằng Adam (dự án cuối khoá).',
+        'Hồi quy tuyến tính ba cách — phương trình chuẩn, gradient descent và SVD — trên dữ liệu giá nhà, so với scikit-learn.',
+        'Nén ảnh bằng SVD: giữ k giá trị suy biến lớn nhất và vẽ chất lượng theo dung lượng.',
+        'Bộ lọc thư rác từ định lý Bayes: đếm từ, áp Naive Bayes, và minh hoạ bẫy tỉ lệ nền bằng con số thật.',
+        'Mạng hai lớp tự viết backprop học được phép XOR, kiểm gradient bằng đạo hàm số.',
+        'Công cụ ước lượng số tham số, FLOPs và bộ nhớ cho một transformer cỡ cho trước ở float32, bf16 và int8.',
+      ],
+      terms: [
+        { k: 'Gradient', v: 'độ dốc / vector gradient' },
+        { k: 'Eigenvector / eigenvalue', v: 'vector riêng / trị riêng' },
+        { k: 'Likelihood / MLE', v: 'hàm hợp lý / ước lượng hợp lý cực đại' },
+        { k: 'Loss function', v: 'hàm mất mát (đo mô hình sai bao nhiêu)' },
+        { k: 'Overflow / underflow', v: 'tràn số trên / tràn số dưới' },
+      ],
+      summary: [
+        'Học xong bạn đọc được paper ML, debug được loss hỏng, tự viết mô hình lõi bằng numpy và vượt qua vòng phỏng vấn toán.',
+        'Bạn có thể bắt đầu làm việc mà chưa cần nó; quay lại — từng chương cũng được — khi cần hiểu hoặc sửa mô hình.',
+        'Luật học: hình trước, công thức sau, code luôn — kèm bảng thuật ngữ Anh–Việt của riêng bạn.',
+      ],
+      next: 'Bài 0.1 — dựng phòng lab toán: Python, Jupyter, numpy, SymPy và matplotlib.',
+    },
+  },
+};

@@ -1,2 +1,187 @@
-// Bài mở đầu khoá threat-modeling — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Threat Modeling & Secure Design — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng sự kiện kiểm được ở nguồn chính thống (liên kết kèm theo); không có số đo nào tự đặt ra.
+ * Cố ý KHÔNG đưa con số "rẻ hơn N lần" (các con số hay được trích như 30×/100× không có nguồn gốc nghiên cứu rõ ràng).
+ */
+export default {
+  'tm-0-8-bat-dau-tai-day': {
+    description: 'Threat modeling là gì bằng hình ảnh kiến trúc sư nghĩ tới kẻ trộm trước khi xây nhà, lịch sử STRIDE/cây tấn công/SDL, bốn câu hỏi của Shostack, và hai vụ lộ lọt (Target 2013, Capital One 2019) mà một bản vẽ lẽ ra đã chỉ ra.',
+    en: {
+      lead: 'Welcome. You have built a web app with a backend and a database, and maybe learned a few attacks in Web Security. This course moves security <em>earlier</em>: to the moment when the system is still a drawing on a whiteboard. No tools yet. In fifteen minutes you will know what threat modeling is, where it came from, and why two famous breaches are really stories about a missing line on a diagram.',
+      picture: { body: '<p>Picture an <strong>architect designing a house</strong>. Before a single brick is laid, a good architect already asks: where would a burglar try first? The back door that faces the alley, the ground-floor window hidden by the bushes, the garage that connects straight into the kitchen. Moving a window on paper costs an eraser. Moving it after the walls are up costs a builder, a week and a lot of money.</p><p>Threat modeling is that habit for software. Before (and while) you write code, you draw how data moves through your system, mark the places where something you trust meets something you do not, and ask in a structured way: <em>what could go wrong here?</em> Then you decide what to do about each answer.</p>' },
+      oneLine: 'threat modeling is a structured way to find what can go wrong in a system’s design — by drawing how data flows, marking trust boundaries and listing threats — and to decide what to do about each one before it becomes a bug in production.',
+      what: '<p>The practice grew up at Microsoft. In 1999 Loren Kohnfelder and Praerit Garg wrote the internal paper that introduced <strong>STRIDE</strong> — six kinds of threat: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. The same year Bruce Schneier published <strong>attack trees</strong> in Dr. Dobb’s Journal: put the attacker’s goal at the root and break it into the ways to reach it. In January 2002 Bill Gates sent his <strong>Trustworthy Computing</strong> memo, and from 2004 the <strong>Microsoft Security Development Lifecycle (SDL)</strong> made threat modeling a required step for its products.</p><p>Adam Shostack, who worked on that programme, summed the whole method up in four questions: <strong>What are we working on? What can go wrong? What are we going to do about it? Did we do a good enough job?</strong> In 2020 a group of practitioners published the <strong>Threat Modeling Manifesto</strong>, which states the same idea for any team: anyone can and should threat model, and a simple model done early beats a perfect one done never.</p>',
+      neighbors: [
+        { k: 'Penetration testing', v: 'Attacks a system that already runs, to prove a weakness exists. Threat modeling works on the design, before or alongside the code — it tells the pentester where to look.' },
+        { k: 'Code review / SAST', v: 'Finds bugs in lines of code (an unescaped query, a missing check). Threat modeling finds flaws in the <em>design</em> that no single line shows, such as a service that trusts every request from inside the network.' },
+        { k: 'Risk management', v: 'The business view: likelihood times impact across the whole organisation. Threat modeling produces the concrete technical threats that feed that risk list.' },
+        { k: 'Detection (SIEM, ATT&amp;CK)', v: 'Spots attacks while they happen. Threat modeling tries to make them impossible or harder by design; the two meet when you decide which threats you can only detect, not prevent.' },
+      ],
+      realWorld: [
+        { name: 'Target (2013)', v: 'Attackers got into Target’s network using credentials stolen from a third-party heating and air-conditioning contractor, then reached the payment-card systems; about 40 million cards were affected. In threat-modeling words: a trust boundary between “vendor access” and “card data” was missing.', src: 'https://krebsonsecurity.com/2014/02/target-hackers-broke-in-via-hvac-company/' },
+        { name: 'Capital One (2019)', v: 'A misconfigured web application firewall let an attacker make the server request the AWS instance metadata service (SSRF), obtain cloud credentials and read data from storage. AWS later released IMDSv2, which requires a session token and makes this kind of request much harder.', src: 'https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/' },
+        { name: 'Microsoft SDL', v: 'Microsoft’s published secure development lifecycle, in which threat modeling is one of the core practices for every product team.', src: 'https://www.microsoft.com/en-us/securityengineering/sdl' },
+        { name: 'OWASP Threat Dragon', v: 'The free, open-source diagramming and threat-modeling tool used in this course; models are saved as files you can keep in the repo.', src: 'https://owasp.org/www-project-threat-dragon/' },
+        { name: 'CISA Secure by Design', v: 'The US cybersecurity agency’s campaign asking software makers to take ownership of customer security outcomes and build security in from the design stage.', src: 'https://www.cisa.gov/securebydesign' },
+      ],
+      outcomes: [
+        'Draw a data flow diagram (DFD) with trust boundaries for a real system.',
+        'List threats systematically with STRIDE per element and with attack trees; spot privacy risks with LINDDUN.',
+        'Score and rank risks with a reason you can defend (likelihood × impact, DREAD, CVSS) and turn mitigations into tasks with tests.',
+        'Use OWASP Threat Dragon and keep the threat model in the repository next to the code.',
+        'Run a 60-minute threat modeling session for a team and bring security questions into pull-request review.',
+        'Present a threat model when defending a university project (such as LabFlow from SWD392) and in a job interview.',
+      ],
+      terms: [
+        { k: 'Threat', v: 'Something that could go wrong and harm an asset (a user account, money, personal data, uptime).' },
+        { k: 'DFD', v: 'Data flow diagram: external entities, processes, data stores and the data flows between them.' },
+        { k: 'Trust boundary', v: 'A line where data or control passes between parts with different levels of trust — browser to server, vendor to internal network.' },
+        { k: 'STRIDE', v: 'Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.' },
+        { k: 'Attack tree', v: 'The attacker’s goal at the root, the ways to achieve it as branches.' },
+        { k: 'Mitigation', v: 'What you do about a threat: remove it, reduce it, transfer it or accept it with a reason.' },
+      ],
+      summary: [
+        'Threat modeling is the architect asking “where would a burglar get in?” before building — applied to software designs.',
+        'It started at Microsoft (STRIDE 1999, SDL 2004) and with Schneier’s attack trees (1999); the Manifesto (2020) opened it to every team.',
+        'Shostack’s four questions are the whole method: what are we building, what can go wrong, what will we do, did we do enough.',
+        'Target 2013 and Capital One 2019 are both missing-trust-boundary stories that a diagram could have raised early.',
+      ],
+      next: '"Start here" part 2 — what you will be able to do, which roles use this, what to learn first and how to study the course.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn đã làm một ứng dụng web có backend và CSDL, có thể đã học vài kiểu tấn công ở khoá Web Security. Khoá này đưa bảo mật lên <em>sớm hơn</em>: tới lúc hệ thống còn là một bản vẽ trên bảng trắng. Chưa có công cụ nào. Trong mười lăm phút bạn sẽ biết threat modeling là gì, ra đời từ đâu, và vì sao hai vụ lộ lọt nổi tiếng thực chất là chuyện thiếu một đường kẻ trên sơ đồ.',
+      picture: { body: '<p>Hãy hình dung một <strong>kiến trúc sư đang thiết kế ngôi nhà</strong>. Trước khi đặt viên gạch đầu tiên, kiến trúc sư giỏi đã tự hỏi: kẻ trộm sẽ thử vào chỗ nào trước? Cửa sau nhìn ra ngõ, cửa sổ tầng trệt khuất sau bụi cây, gara thông thẳng vào bếp. Dời một ô cửa trên giấy chỉ tốn cục tẩy. Dời nó khi tường đã xây xong thì tốn thợ, tốn một tuần và rất nhiều tiền.</p><p>Threat modeling là thói quen đó dành cho phần mềm. Trước (và trong lúc) viết code, bạn vẽ dữ liệu đi qua hệ thống thế nào, đánh dấu chỗ thứ mình tin gặp thứ mình không tin, rồi hỏi có phương pháp: <em>ở đây có thể hỏng gì?</em> Sau đó quyết định làm gì với từng câu trả lời.</p>' },
+      oneLine: 'threat modeling là cách tìm có phương pháp những gì có thể hỏng trong thiết kế một hệ thống — bằng cách vẽ luồng dữ liệu, đánh dấu ranh giới tin cậy và liệt kê mối đe doạ — rồi quyết định xử lý từng cái trước khi nó thành lỗi trên production.',
+      what: '<p>Cách làm này lớn lên ở Microsoft. Năm 1999, Loren Kohnfelder và Praerit Garg viết tài liệu nội bộ giới thiệu <strong>STRIDE</strong> — sáu loại mối đe doạ: Spoofing (giả mạo danh tính), Tampering (sửa trái phép), Repudiation (chối bỏ hành động), Information disclosure (lộ thông tin), Denial of service (từ chối dịch vụ), Elevation of privilege (leo thang quyền). Cùng năm, Bruce Schneier công bố <strong>cây tấn công</strong> trên tạp chí Dr. Dobb’s Journal: đặt mục tiêu của kẻ tấn công ở gốc, rồi tách ra các cách để đạt được nó. Tháng 1/2002 Bill Gates gửi bản ghi nhớ <strong>Trustworthy Computing</strong>, và từ năm 2004 <strong>Microsoft Security Development Lifecycle (SDL)</strong> biến threat modeling thành bước bắt buộc với sản phẩm của họ.</p><p>Adam Shostack, người từng làm trong chương trình đó, gói cả phương pháp vào bốn câu hỏi: <strong>Mình đang làm gì? Có thể hỏng gì? Mình sẽ làm gì với nó? Mình đã làm đủ tốt chưa?</strong> Năm 2020 một nhóm người làm nghề công bố <strong>Threat Modeling Manifesto</strong>, nói cùng ý đó cho mọi đội: ai cũng có thể và nên làm threat modeling, và một mô hình đơn giản làm sớm tốt hơn một mô hình hoàn hảo không bao giờ làm.</p>',
+      neighbors: [
+        { k: 'Kiểm thử xâm nhập (pentest)', v: 'Tấn công một hệ thống đã chạy để chứng minh điểm yếu có thật. Threat modeling làm trên bản thiết kế, trước hoặc song song với code — nó chỉ cho pentester chỗ cần nhìn.' },
+        { k: 'Review code / SAST', v: 'Tìm lỗi trong từng dòng code (truy vấn không escape, thiếu một phép kiểm). Threat modeling tìm lỗ hổng trong <em>thiết kế</em> mà không dòng nào lộ ra, ví dụ một service tin mọi request đến từ mạng nội bộ.' },
+        { k: 'Quản trị rủi ro', v: 'Góc nhìn kinh doanh: khả năng nhân tác động trên toàn tổ chức. Threat modeling tạo ra các mối đe doạ kỹ thuật cụ thể để nạp vào danh sách rủi ro đó.' },
+        { k: 'Phát hiện (SIEM, ATT&amp;CK)', v: 'Nhận ra tấn công khi nó đang xảy ra. Threat modeling cố làm tấn công không thể hoặc khó hơn ngay từ thiết kế; hai bên gặp nhau khi bạn quyết định mối đe doạ nào chỉ phát hiện được chứ không ngăn được.' },
+      ],
+      realWorld: [
+        { name: 'Target (2013)', v: 'Kẻ tấn công vào mạng của Target bằng thông tin đăng nhập đánh cắp từ một nhà thầu điện lạnh bên ngoài, rồi lần tới hệ thống thẻ thanh toán; khoảng 40 triệu thẻ bị ảnh hưởng. Nói bằng ngôn ngữ threat modeling: thiếu một ranh giới tin cậy giữa “quyền truy cập của nhà thầu” và “dữ liệu thẻ”.', src: 'https://krebsonsecurity.com/2014/02/target-hackers-broke-in-via-hvac-company/' },
+        { name: 'Capital One (2019)', v: 'Một tường lửa ứng dụng web cấu hình sai cho phép kẻ tấn công khiến máy chủ gọi tới dịch vụ metadata của máy ảo AWS (SSRF), lấy được thông tin xác thực cloud và đọc dữ liệu trong kho lưu trữ. Sau đó AWS ra IMDSv2, bắt buộc có token phiên, khiến kiểu request này khó hơn nhiều.', src: 'https://aws.amazon.com/blogs/security/defense-in-depth-open-firewalls-reverse-proxies-ssrf-vulnerabilities-ec2-instance-metadata-service/' },
+        { name: 'Microsoft SDL', v: 'Quy trình phát triển an toàn mà Microsoft công bố, trong đó threat modeling là một thực hành cốt lõi với mọi đội sản phẩm.', src: 'https://www.microsoft.com/en-us/securityengineering/sdl' },
+        { name: 'OWASP Threat Dragon', v: 'Công cụ vẽ sơ đồ và threat modeling miễn phí, mã nguồn mở mà khoá này dùng; mô hình lưu thành file để giữ cùng repo.', src: 'https://owasp.org/www-project-threat-dragon/' },
+        { name: 'CISA Secure by Design', v: 'Chiến dịch của cơ quan an ninh mạng Mỹ đề nghị các nhà làm phần mềm chịu trách nhiệm về an toàn của khách hàng và đưa bảo mật vào ngay từ khâu thiết kế.', src: 'https://www.cisa.gov/securebydesign' },
+      ],
+      outcomes: [
+        'Vẽ sơ đồ luồng dữ liệu (DFD) có ranh giới tin cậy cho một hệ thống thật.',
+        'Liệt kê mối đe doạ có hệ thống bằng STRIDE theo từng phần tử và bằng cây tấn công; nhận diện rủi ro quyền riêng tư bằng LINDDUN.',
+        'Chấm điểm, xếp hạng rủi ro có lý lẽ bảo vệ được (khả năng × tác động, DREAD, CVSS) và biến biện pháp giảm thiểu thành việc cần làm có kiểm thử.',
+        'Dùng OWASP Threat Dragon và lưu threat model trong repo, cạnh code.',
+        'Tổ chức một buổi threat modeling 60 phút cho đội và đưa câu hỏi bảo mật vào review pull request.',
+        'Trình bày threat model khi bảo vệ đồ án (như LabFlow của môn SWD392) và khi phỏng vấn.',
+      ],
+      terms: [
+        { k: 'Mối đe doạ (threat)', v: 'Điều có thể hỏng và gây hại cho một tài sản (tài khoản người dùng, tiền, dữ liệu cá nhân, thời gian hoạt động).' },
+        { k: 'DFD', v: 'Sơ đồ luồng dữ liệu: thực thể bên ngoài, tiến trình, kho dữ liệu và các luồng dữ liệu giữa chúng.' },
+        { k: 'Ranh giới tin cậy', v: 'Đường mà dữ liệu hay quyền điều khiển đi qua giữa hai phần có mức tin cậy khác nhau — trình duyệt sang máy chủ, nhà thầu sang mạng nội bộ.' },
+        { k: 'STRIDE', v: 'Giả mạo, sửa trái phép, chối bỏ, lộ thông tin, từ chối dịch vụ, leo thang quyền.' },
+        { k: 'Cây tấn công', v: 'Mục tiêu của kẻ tấn công ở gốc, các cách đạt được nó là các nhánh.' },
+        { k: 'Biện pháp giảm thiểu', v: 'Việc làm với một mối đe doạ: loại bỏ, giảm nhẹ, chuyển giao hoặc chấp nhận có lý do.' },
+      ],
+      summary: [
+        'Threat modeling là kiến trúc sư hỏi “kẻ trộm sẽ vào lối nào?” trước khi xây — áp vào thiết kế phần mềm.',
+        'Nó bắt đầu ở Microsoft (STRIDE 1999, SDL 2004) và với cây tấn công của Schneier (1999); Manifesto (2020) mở nó cho mọi đội.',
+        'Bốn câu hỏi của Shostack là cả phương pháp: làm gì, hỏng gì, xử lý gì, đã đủ chưa.',
+        'Target 2013 và Capital One 2019 đều là chuyện thiếu ranh giới tin cậy mà một bản vẽ đã có thể nêu ra sớm.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, vai trò nào dùng kỹ năng này, cần học gì trước và học khoá này thế nào.',
+    },
+  },
+  'tm-0-9-bat-dau-hoc-xong': {
+    description: 'Thiếu threat modeling thì hỏng gì và khi nào làm nhẹ là đủ, cần học gì trước (web-security, authentication), vai trò security architect/AppSec/backend lead, bản đồ khoá vẽ → liệt kê → chấm điểm → giảm thiểu → kiểm lại, và gợi ý dự án.',
+    en: {
+      lead: 'Part 1 showed what threat modeling is. This part covers what goes wrong without it, how much of it a small team really needs, what to learn first, who uses it at work, the full course map and how to study it.',
+      withoutIt: [
+        { title: 'Security found at the end, when it is most expensive.', body: 'Without a design review, the first person to think like an attacker is often a pentester a week before release — or a real attacker after it. By then a flaw in the design (a service that trusts the internal network, an admin API on the public internet) means rewriting, not patching.' },
+        { title: 'Everyone secures a different thing.', body: 'One developer worries about SQL injection, another about passwords, nobody about the file-upload service that talks to storage with full permissions. A shared diagram and a STRIDE list make the team look at the same system and the same gaps.' },
+        { title: '“Why did you do it this way?” with no answer.', body: 'In a project defence, a design review or an interview, “we added JWT because it is secure” is weak. “This boundary is where an attacker could spoof a user, so we verify the token here and log every failure” is an answer — and that is exactly what a threat model gives you.' },
+      ],
+      whenNot: '<p>You do not need a heavy, formal process for everything. A personal script or a throw-away prototype with no users and no real data needs, at most, two minutes of “what could go wrong?”. A small team building a normal web app is well served by a <strong>light</strong> model: one DFD, STRIDE on the trust boundaries, a short list of mitigations as tickets — about an hour, updated when the design changes. Full methods such as PASTA, or long DREAD/CVSS scoring sessions, pay off for systems that hold money, health or personal data, or that many other systems depend on. Chapter 5 helps you pick the method that fits, and Chapter 10 shows how to keep the model alive inside normal agile work instead of a one-time document.</p>',
+      prereq: [
+        { href: '/courses/web-security', title: 'Web Security', why: 'At least Sections 0–4: the common attacks give you the vocabulary for “what can go wrong”. Section 0.2 is a 20-minute first taste of threat modeling that this course takes much further.' },
+        { href: '/courses/authentication', title: 'Authentication', why: 'Sessions, JWT and OAuth2 — spoofing and elevation of privilege live here.' },
+        { href: '/courses/software-architecture', title: 'Software Architecture', why: 'Reading and drawing architecture diagrams; useful if you have not taken SWD392 yet.' },
+        { href: '/courses/api-design', title: 'API & System Design', why: 'Knowing how services and APIs talk to each other makes your DFDs realistic.' },
+      ],
+      jobs: '<p>Threat modeling is less a job title than a skill that shows up in many senior roles. <strong>Security architects</strong> and <strong>product security / AppSec engineers</strong> run threat modeling sessions with development teams and review designs. <strong>Backend and tech leads</strong> use it to defend design choices and to decide what to build first. Cloud and DevSecOps engineers apply it to infrastructure and pipelines. For a student, it is also the strongest way to defend a project: a threat model shows the committee you thought about attackers, not only features. Interview questions like “how would you secure this design?” or “walk me through the threats to a login flow” are threat modeling questions; Chapter 13 practises them.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Follow the course loop on one system the whole way: draw → list threats → score → mitigate → check again.',
+        'Use a system you know well — your own project, LabFlow from SWD392, or cuongthai.com as described in the course — so you can judge whether a threat is real.',
+        'After every chapter, update the same model in OWASP Threat Dragon and commit it to the repo, so you can see it grow.',
+        'Turn each mitigation into a ticket with a test; a mitigation without a check is only a wish.',
+        'Practise saying your model out loud in five minutes — that is what a project defence and an interview will ask for.',
+      ],
+      related: [
+        { href: '/courses/blue-team-siem', title: 'Blue Team: Detection, SIEM & Forensics', why: 'Alongside: for threats you cannot prevent, how to detect them.' },
+        { href: '/courses/devsecops', title: 'DevSecOps: Security in CI/CD', why: 'After: putting the mitigations you chose into the pipeline as automatic checks.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'Alongside Chapter 5: LINDDUN finds privacy threats; this course explains the legal side.' },
+        { href: '/courses/cloud-container-security', title: 'Cloud, Container & Kubernetes Security', why: 'After: the cloud chapter of this course, in depth.' },
+        { href: '/courses/system-design', title: 'System Design in Practice', why: 'Alongside: the designs you will threat model, and the interview format for discussing them.' },
+      ],
+      projects: [
+        'A full threat model for LabFlow: DFD with trust boundaries, STRIDE table, attack tree for the most valuable asset, ranked risks and mitigations as tickets (the capstone).',
+        'A threat model of cuongthai.com as described in the course: Nginx at the front, backend, database, object storage — and the top five threats with mitigations.',
+        'Threat model as code: describe a small system in a text format, keep it in Git and update it in each pull request.',
+        'A LINDDUN privacy review of a student app that stores personal data, with the design changes it leads to.',
+        'A threat model for an AI chatbot feature, using the OWASP Top 10 for LLM Applications as the threat list.',
+      ],
+      summary: [
+        'Without it, design flaws are found late and expensively, and nobody can explain why the design is safe.',
+        'Match the weight to the system: a light model (DFD + STRIDE + tickets) for most apps, full methods for money, health or personal data.',
+        'Learn Web Security and Authentication first; Blue Team, DevSecOps and Privacy go well alongside and after.',
+        'The course loop is draw → list → score → mitigate → check again, applied to LabFlow and cuongthai.com.',
+      ],
+      next: 'Lesson 0.1 — if you took Web Security 0.2 or Self-Hosting 11.1: from 20 minutes to a real practice.',
+    },
+    vi: {
+      lead: 'Phần 1 cho biết threat modeling là gì. Phần này nói thiếu nó thì hỏng gì, một đội nhỏ thật sự cần tới mức nào, cần học gì trước, ai dùng nó khi đi làm, bản đồ toàn khoá và cách học.',
+      withoutIt: [
+        { title: 'Bảo mật được phát hiện ở cuối, lúc đắt nhất.', body: 'Không có buổi xem xét thiết kế thì người đầu tiên nghĩ như kẻ tấn công thường là pentester một tuần trước khi phát hành — hoặc kẻ tấn công thật sau đó. Lúc ấy một lỗ hổng ở thiết kế (service tin mạng nội bộ, API quản trị để ra Internet) nghĩa là phải viết lại, không còn là vá.' },
+        { title: 'Mỗi người bảo vệ một thứ khác nhau.', body: 'Người lo SQL injection, người lo mật khẩu, không ai để ý service tải file đang nói chuyện với kho lưu trữ bằng toàn quyền. Một sơ đồ chung và một bảng STRIDE khiến cả đội nhìn cùng một hệ thống và cùng những lỗ hổng.' },
+        { title: '“Vì sao làm thế này?” mà không trả lời được.', body: 'Khi bảo vệ đồ án, khi review thiết kế hay khi phỏng vấn, câu “em dùng JWT vì nó an toàn” rất yếu. Câu “ranh giới này là chỗ kẻ tấn công có thể giả mạo người dùng, nên em kiểm token ở đây và ghi log mọi lần thất bại” mới là câu trả lời — và threat model cho bạn đúng câu đó.' },
+      ],
+      whenNot: '<p>Không phải việc gì cũng cần một quy trình nặng nề. Một script cá nhân hay bản thử nghiệm dùng xong bỏ, không người dùng, không dữ liệu thật, cùng lắm cần hai phút tự hỏi “có thể hỏng gì?”. Một đội nhỏ làm ứng dụng web bình thường dùng mô hình <strong>nhẹ</strong> là đủ: một DFD, STRIDE trên các ranh giới tin cậy, một danh sách ngắn biện pháp giảm thiểu thành ticket — khoảng một giờ, cập nhật khi thiết kế đổi. Phương pháp đầy đủ như PASTA, hay những buổi chấm điểm DREAD/CVSS dài, chỉ đáng công với hệ thống giữ tiền, dữ liệu sức khoẻ, dữ liệu cá nhân, hoặc hệ thống mà nhiều hệ thống khác phụ thuộc vào. Chương 5 giúp chọn phương pháp vừa vặn, Chương 10 chỉ cách giữ mô hình sống trong công việc agile hằng ngày thay vì một tài liệu làm một lần rồi cất.</p>',
+      prereq: [
+        { href: '/courses/web-security', title: 'Web Security', why: 'Ít nhất Mục 0–4: các kiểu tấn công phổ biến cho bạn vốn từ để trả lời “có thể hỏng gì”. Bài 0.2 là 20 phút làm quen threat modeling mà khoá này đi sâu hơn nhiều.' },
+        { href: '/courses/authentication', title: 'Authentication', why: 'Session, JWT và OAuth2 — giả mạo và leo thang quyền nằm chủ yếu ở đây.' },
+        { href: '/courses/software-architecture', title: 'Software Architecture', why: 'Đọc và vẽ sơ đồ kiến trúc; có ích nếu bạn chưa học SWD392.' },
+        { href: '/courses/api-design', title: 'API & System Design', why: 'Biết các service và API nói chuyện với nhau thế nào thì DFD của bạn mới sát thực tế.' },
+      ],
+      jobs: '<p>Threat modeling ít khi là một chức danh riêng, mà là kỹ năng xuất hiện trong nhiều vị trí cấp cao. <strong>Security architect</strong> và <strong>kỹ sư product security / AppSec</strong> dẫn các buổi threat modeling với đội phát triển và duyệt thiết kế. <strong>Backend lead, tech lead</strong> dùng nó để bảo vệ lựa chọn thiết kế và quyết định làm gì trước. Kỹ sư cloud và DevSecOps áp nó vào hạ tầng và pipeline. Với sinh viên, đây còn là cách mạnh nhất để bảo vệ đồ án: một threat model cho hội đồng thấy bạn đã nghĩ tới kẻ tấn công chứ không chỉ tính năng. Những câu phỏng vấn như “bạn sẽ bảo vệ thiết kế này thế nào?” hay “kể các mối đe doạ với luồng đăng nhập” chính là câu hỏi threat modeling; Chương 13 luyện chúng.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Đi trọn vòng của khoá trên một hệ thống duy nhất: vẽ → liệt kê mối đe doạ → chấm điểm → giảm thiểu → kiểm lại.',
+        'Chọn hệ thống bạn hiểu rõ — dự án của mình, LabFlow của môn SWD392, hoặc cuongthai.com như khoá mô tả — để tự phán đoán được mối đe doạ nào là thật.',
+        'Học xong mỗi chương, cập nhật cùng một mô hình trong OWASP Threat Dragon và commit vào repo, để thấy nó lớn dần.',
+        'Biến mỗi biện pháp giảm thiểu thành một ticket có kiểm thử; biện pháp không có phép kiểm chỉ là mong ước.',
+        'Tập nói to mô hình của mình trong năm phút — đó là thứ buổi bảo vệ đồ án và buổi phỏng vấn sẽ hỏi.',
+      ],
+      related: [
+        { href: '/courses/blue-team-siem', title: 'Blue Team: phát hiện, SIEM & điều tra số', why: 'Học kèm: với mối đe doạ không ngăn được thì phát hiện nó thế nào.' },
+        { href: '/courses/devsecops', title: 'DevSecOps: bảo mật trong CI/CD', why: 'Học sau: đưa các biện pháp đã chọn vào pipeline thành phép kiểm tự động.' },
+        { href: '/courses/privacy-data-law', title: 'Quyền riêng tư & luật bảo vệ dữ liệu', why: 'Học kèm Chương 5: LINDDUN tìm mối đe doạ quyền riêng tư; khoá đó giải thích phần pháp lý.' },
+        { href: '/courses/cloud-container-security', title: 'Bảo mật Cloud, Container & Kubernetes', why: 'Học sau: chương cloud của khoá này, đi sâu.' },
+        { href: '/courses/system-design', title: 'System Design thực chiến', why: 'Học kèm: những thiết kế bạn sẽ làm threat model, và dạng phỏng vấn bàn về chúng.' },
+      ],
+      projects: [
+        'Threat model đầy đủ cho LabFlow: DFD có ranh giới tin cậy, bảng STRIDE, cây tấn công cho tài sản quý nhất, rủi ro đã xếp hạng và biện pháp giảm thiểu thành ticket (dự án cuối khoá).',
+        'Threat model cho cuongthai.com theo mô tả trong khoá: Nginx ở cửa, backend, CSDL, kho lưu trữ đối tượng — và năm mối đe doạ lớn nhất kèm biện pháp.',
+        'Threat model dạng code: mô tả một hệ thống nhỏ bằng định dạng văn bản, giữ trong Git và cập nhật ở mỗi pull request.',
+        'Một lần rà quyền riêng tư bằng LINDDUN cho ứng dụng sinh viên có lưu dữ liệu cá nhân, kèm những thay đổi thiết kế rút ra.',
+        'Threat model cho tính năng chatbot AI, dùng OWASP Top 10 for LLM Applications làm danh sách mối đe doạ.',
+      ],
+      summary: [
+        'Thiếu nó, lỗ hổng thiết kế bị phát hiện muộn và đắt, và không ai giải thích được vì sao thiết kế an toàn.',
+        'Độ nặng tuỳ hệ thống: mô hình nhẹ (DFD + STRIDE + ticket) cho đa số ứng dụng, phương pháp đầy đủ cho tiền, sức khoẻ, dữ liệu cá nhân.',
+        'Học trước Web Security và Authentication; Blue Team, DevSecOps và Quyền riêng tư hợp để học kèm và học sau.',
+        'Vòng của khoá là vẽ → liệt kê → chấm điểm → giảm thiểu → kiểm lại, áp vào LabFlow và cuongthai.com.',
+      ],
+      next: 'Bài 0.1 — nếu đã học Web Security 0.2 hay Self-Hosting 11.1: từ 20 phút tới một quy trình thật.',
+    },
+  },
+};

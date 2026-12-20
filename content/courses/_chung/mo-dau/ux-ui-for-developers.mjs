@@ -1,2 +1,176 @@
-// Bài mở đầu khoá ux-ui-for-developers — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá UX/UI cho lập trình viên — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Mốc và sự cố phổ biến, kiểm được (liên kết kèm theo); không có con số tự đặt.
+ */
+export default {
+  'uxui-0-8-bat-dau-tai-day': {
+    description: 'UX và UI là gì bằng hình ảnh tay nắm cửa, các mốc từ Xerox PARC, Macintosh 1984, Don Norman 1988, heuristics Nielsen 1994 tới iPhone 2007 và Figma 2016, khác frontend và đồ hoạ ra sao, và bài học báo động tên lửa nhầm ở Hawaii 2018.',
+    en: {
+      lead: 'Welcome. Most developers can make a screen work. Fewer can make it obvious, calm and pleasant — and in small teams there is often no designer to do it for you. This course teaches design as a skill you can learn step by step, no drawing talent needed. This lesson explains what UX and UI are, where the field came from, and a real case where a confusing screen frightened a whole state.',
+      picture: { body: '<p>Think of a <strong>door</strong>. If it has a flat metal plate, you push; if it has a handle, you pull. A well-designed door tells you what to do without a sign. A badly designed one has a handle you must <em>push</em>, and a paper note taped on it saying "PUSH" — and people still pull.</p><p><strong>UI</strong> (user interface) is what you see and touch: the plate, the handle, the colour, the label. <strong>UX</strong> (user experience) is what happens in your head while using it: did you know what to do, did it work the first time, did you feel stupid? A beautiful UI with bad UX is a gorgeous door you keep pulling the wrong way.</p>' },
+      oneLine: 'UI is the visible layer — layout, type, colour, components; UX is the whole experience of reaching a goal with the product — and good design makes the right action obvious, the feedback clear and mistakes hard to make.',
+      what: '<p>The graphical interface was shaped at <strong>Xerox PARC</strong> in the 1970s (windows, icons, a mouse) and reached ordinary people with the <strong>Apple Macintosh in 1984</strong>. In <strong>1988</strong> Don Norman published the book now known as <strong>"The Design of Everyday Things"</strong>, which gave designers words like affordance, signifier, feedback and mental model; Norman later used the term "user experience" for his role at Apple in the 1990s. Jakob Nielsen published his <strong>10 usability heuristics</strong> in their well-known form in <strong>1994</strong>, still used for quick design reviews. The <strong>iPhone (2007)</strong> made touch the main interface for billions of people, and <strong>Figma</strong>, launched publicly in <strong>2016</strong>, moved design into the browser where developers and designers share one file.</p><p>Design mistakes have real consequences. On <strong>13 January 2018</strong>, an emergency worker in <strong>Hawaii</strong> sent a real "ballistic missile threat inbound" alert to phones across the state instead of a test; it took 38 minutes to send a correction. Investigations named several causes, but the confusing alert-selection screen and the lack of a quick "this was false" message became a textbook lesson: dangerous actions must look different from routine ones, and errors must be easy to undo. Chapters 1, 3 and 9 cover exactly this.</p>',
+      neighbors: [
+        { k: 'Frontend development', v: 'Builds the interface in code (React, Tailwind). Design decides what to build and why; this course ends with the handoff into code.' },
+        { k: 'Graphic design', v: 'Visual communication — posters, logos, branding. UI borrows typography and colour from it, but is judged by whether people complete tasks.' },
+        { k: 'Product management', v: 'Decides which problems to solve and in what order. UX research feeds those decisions with evidence.' },
+        { k: 'Accessibility (a11y)', v: 'Making the product usable for people with disabilities. Here it is designed in from the start (WCAG 2.2), not patched at the end.' },
+      ],
+      realWorld: [
+        { name: 'Nielsen Norman Group', v: 'Publishes the 10 usability heuristics and much of the research Chapter 1 and Chapter 10 rely on.', src: 'https://www.nngroup.com/articles/ten-usability-heuristics/' },
+        { name: 'Material Design 3 (Google)', v: 'Google’s design system: tokens, components and guidance used across Android and web products.', src: 'https://m3.material.io/' },
+        { name: 'Apple Human Interface Guidelines', v: 'Apple’s rules for designing on iOS, macOS and other platforms — the "platform conventions" of Chapter 8.', src: 'https://developer.apple.com/design/human-interface-guidelines' },
+        { name: 'GOV.UK Design System', v: 'The UK government’s public design system, known for plain language and accessibility — a model for UX writing in Chapter 9.', src: 'https://design-system.service.gov.uk/' },
+        { name: 'WCAG 2.2 (W3C)', v: 'The accessibility guidelines this course designs to, level AA.', src: 'https://www.w3.org/TR/WCAG22/' },
+      ],
+      outcomes: [
+        'Interview and observe users to find real problems.',
+        'Draw flows, wireframes and clickable prototypes in Figma.',
+        'Choose type, colour and spacing from systematic scales; build a design system with tokens shared by Figma and code.',
+        'Design to WCAG 2.2 AA and do dark mode properly.',
+        'Write clear labels, error messages and empty states.',
+        'Run a usability test, fix what it reveals, and hand the design to React/Tailwind without drift.',
+      ],
+      terms: [
+        { k: 'UX / UI', v: 'The experience of using a product / the visible interface.' },
+        { k: 'Affordance / signifier', v: 'What an object lets you do / the visible cue that tells you so.' },
+        { k: 'Heuristic', v: 'A rule of thumb used to review a design quickly.' },
+        { k: 'Wireframe / prototype', v: 'A rough layout without styling / a clickable simulation of the product.' },
+        { k: 'Design token', v: 'A named design decision (a colour, a spacing step) shared between design and code.' },
+        { k: 'WCAG', v: 'Web Content Accessibility Guidelines from the W3C.' },
+      ],
+      summary: [
+        'UI is the door handle; UX is whether you open the door on the first try.',
+        'From Xerox PARC and the Macintosh (1984) through Norman (1988), Nielsen (1994), the iPhone (2007) and Figma (2016), design became a discipline you can learn.',
+        'Hawaii 2018 shows why dangerous actions must look different and mistakes must be easy to undo.',
+      ],
+      next: '"Start here" part 2 — what you can do after this course, and how to study it.',
+    },
+    vi: {
+      lead: 'Chào bạn. Phần lớn lập trình viên làm được một màn hình chạy đúng. Ít người làm được nó rõ ràng, dễ chịu và nhìn là hiểu — mà ở nhóm nhỏ thường chẳng có designer nào làm hộ. Khoá này dạy thiết kế như một kỹ năng học được từng bước, không cần năng khiếu vẽ. Bài này giải thích UX và UI là gì, nghề này từ đâu ra, và một vụ thật khi một màn hình khó hiểu làm cả một bang hoảng sợ.',
+      picture: { body: '<p>Hãy nghĩ tới một <strong>cánh cửa</strong>. Nếu nó gắn một tấm kim loại phẳng, bạn đẩy; nếu nó có tay nắm, bạn kéo. Cửa thiết kế tốt tự nói cho bạn biết phải làm gì mà không cần biển. Cửa thiết kế dở có tay nắm mà lại phải <em>đẩy</em>, rồi có tờ giấy dán "ĐẨY" — và người ta vẫn kéo.</p><p><strong>UI</strong> (giao diện người dùng) là thứ bạn nhìn và chạm: tấm kim loại, tay nắm, màu sắc, nhãn chữ. <strong>UX</strong> (trải nghiệm người dùng) là điều diễn ra trong đầu bạn khi dùng nó: có biết phải làm gì không, có làm được ngay lần đầu không, có thấy mình ngớ ngẩn không? UI đẹp mà UX dở là một cánh cửa lộng lẫy bạn cứ kéo sai chiều mãi.</p>' },
+      oneLine: 'UI là lớp nhìn thấy — bố cục, chữ, màu, component; UX là toàn bộ trải nghiệm khi dùng sản phẩm để đạt mục tiêu — và thiết kế tốt làm cho hành động đúng trở nên hiển nhiên, phản hồi rõ ràng và lỗi khó xảy ra.',
+      what: '<p>Giao diện đồ hoạ được định hình ở <strong>Xerox PARC</strong> thập niên 1970 (cửa sổ, biểu tượng, chuột) và tới tay người thường với <strong>Apple Macintosh năm 1984</strong>. Năm <strong>1988</strong>, Don Norman xuất bản cuốn sách nay mang tên <strong>"The Design of Everyday Things"</strong>, cho giới thiết kế những từ như affordance, signifier, phản hồi và mô hình tư duy; sau này Norman dùng cụm "user experience" cho vai trò của mình ở Apple thập niên 1990. Jakob Nielsen công bố <strong>10 heuristics về tính khả dụng</strong> ở dạng quen thuộc năm <strong>1994</strong>, tới nay vẫn dùng để soát thiết kế nhanh. <strong>iPhone (2007)</strong> biến cảm ứng thành giao diện chính của hàng tỉ người, và <strong>Figma</strong>, ra mắt công khai năm <strong>2016</strong>, đưa thiết kế lên trình duyệt, nơi lập trình viên và designer dùng chung một tệp.</p><p>Lỗi thiết kế có hậu quả thật. Ngày <strong>13/01/2018</strong>, một nhân viên ứng phó khẩn cấp ở <strong>Hawaii</strong> gửi nhầm cảnh báo thật "tên lửa đạn đạo đang bay tới" tới điện thoại khắp bang thay vì bản diễn tập; phải 38 phút sau mới có tin đính chính. Các cuộc điều tra chỉ ra nhiều nguyên nhân, nhưng màn hình chọn loại cảnh báo dễ nhầm và việc không có sẵn tin "đây là báo nhầm" để gửi nhanh đã thành bài học kinh điển: thao tác nguy hiểm phải trông khác thao tác thường ngày, và lỗi phải dễ hoàn tác. Chương 1, 3 và 9 nói đúng điều này.</p>',
+      neighbors: [
+        { k: 'Lập trình frontend', v: 'Dựng giao diện bằng code (React, Tailwind). Thiết kế quyết định dựng cái gì và vì sao; khoá này kết thúc bằng bước bàn giao sang code.' },
+        { k: 'Thiết kế đồ hoạ', v: 'Truyền thông bằng hình ảnh — poster, logo, nhận diện thương hiệu. UI mượn chữ và màu từ đó, nhưng được chấm bằng việc người dùng có hoàn thành việc không.' },
+        { k: 'Quản lý sản phẩm', v: 'Quyết định giải vấn đề nào, theo thứ tự nào. Nghiên cứu UX cấp bằng chứng cho các quyết định đó.' },
+        { k: 'Khả năng tiếp cận (a11y)', v: 'Làm sản phẩm dùng được cho người khuyết tật. Ở đây nó được thiết kế từ đầu (WCAG 2.2), không vá vào cuối.' },
+      ],
+      realWorld: [
+        { name: 'Nielsen Norman Group', v: 'Nơi công bố 10 heuristics và phần lớn nghiên cứu mà Chương 1 và Chương 10 dựa vào.', src: 'https://www.nngroup.com/articles/ten-usability-heuristics/' },
+        { name: 'Material Design 3 (Google)', v: 'Design system của Google: token, component và hướng dẫn dùng trong các sản phẩm Android và web.', src: 'https://m3.material.io/' },
+        { name: 'Apple Human Interface Guidelines', v: 'Bộ quy tắc thiết kế của Apple cho iOS, macOS và các nền tảng khác — "quy ước nền tảng" ở Chương 8.', src: 'https://developer.apple.com/design/human-interface-guidelines' },
+        { name: 'GOV.UK Design System', v: 'Design system công khai của chính phủ Anh, nổi tiếng về ngôn ngữ dễ hiểu và khả năng tiếp cận — hình mẫu viết chữ UX ở Chương 9.', src: 'https://design-system.service.gov.uk/' },
+        { name: 'WCAG 2.2 (W3C)', v: 'Bộ hướng dẫn khả năng tiếp cận mà khoá này thiết kế theo, mức AA.', src: 'https://www.w3.org/TR/WCAG22/' },
+      ],
+      outcomes: [
+        'Phỏng vấn và quan sát người dùng để tìm vấn đề thật.',
+        'Vẽ luồng, wireframe và prototype bấm được trong Figma.',
+        'Chọn chữ, màu, khoảng cách theo thang có hệ thống; dựng design system với token dùng chung giữa Figma và code.',
+        'Thiết kế đạt WCAG 2.2 AA và làm dark mode đúng cách.',
+        'Viết nhãn, thông báo lỗi và trạng thái rỗng dễ hiểu.',
+        'Tổ chức một buổi usability test, sửa theo kết quả, và bàn giao thiết kế sang React/Tailwind không lệch.',
+      ],
+      terms: [
+        { k: 'UX / UI', v: 'Trải nghiệm khi dùng sản phẩm / giao diện nhìn thấy.' },
+        { k: 'Affordance / signifier', v: 'Điều một vật cho phép bạn làm / dấu hiệu nhìn thấy báo cho bạn biết điều đó.' },
+        { k: 'Heuristic', v: 'Quy tắc kinh nghiệm dùng để soát thiết kế nhanh.' },
+        { k: 'Wireframe / prototype', v: 'Bố cục thô chưa trang trí / bản mô phỏng bấm được của sản phẩm.' },
+        { k: 'Design token', v: 'Một quyết định thiết kế có tên (một màu, một bậc khoảng cách) dùng chung giữa thiết kế và code.' },
+        { k: 'WCAG', v: 'Hướng dẫn khả năng tiếp cận nội dung web của W3C.' },
+      ],
+      summary: [
+        'UI là tay nắm cửa; UX là bạn có mở được cửa ngay lần đầu không.',
+        'Từ Xerox PARC, Macintosh (1984) qua Norman (1988), Nielsen (1994), iPhone (2007) tới Figma (2016), thiết kế thành một nghề học được.',
+        'Vụ Hawaii 2018 cho thấy vì sao thao tác nguy hiểm phải trông khác và lỗi phải dễ hoàn tác.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, và học khoá này thế nào.',
+    },
+  },
+  'uxui-0-9-bat-dau-hoc-xong': {
+    description: 'Thiếu UX/UI thì hỏng gì, khi nào không cần tự thiết kế, cần nền gì, vị trí frontend/product engineer/UX engineer, đọc được file Figma và nói chuyện với designer, bản đồ khoá và cách học.',
+    en: {
+      lead: 'Part 1 explained what UX and UI are. This part shows what goes wrong without design skills, when you should leave design to someone else, what you need first, the jobs it helps with, and how to study the course.',
+      withoutIt: [
+        { title: 'Screens that work but nobody understands.', body: 'Every button the same size and colour, no clear next step, error messages like "Error 500". Users give up and blame themselves — or leave. Chapters 1, 3 and 9 give you a checklist to catch this.' },
+        { title: 'An interface that slowly falls apart.', body: 'Without a type scale, colour tokens and spacing rules, every new page invents its own grey and its own margin. After a year the product looks like five products. Chapters 5 and 6 build the system that prevents it.' },
+        { title: 'People locked out.', body: 'Low contrast, tiny tap targets, colour as the only signal, no keyboard focus — and a real share of your users cannot use the product at all. Chapter 7 designs for WCAG 2.2 AA from the start.' },
+      ],
+      whenNot: '<p>You do <strong>not</strong> need to design from scratch when a good design system already fits: an internal admin tool can use a ready component library with its defaults, and a team with a professional designer should follow their files rather than reinvent them. This course does not turn you into a full-time designer or teach illustration and branding. What it gives you is enough design judgement to build clean interfaces alone, to review your own screens honestly, and to work smoothly with designers — read their Figma files, ask the right questions, and implement without drift.</p>',
+      prereq: [
+        { href: '/courses/web-foundations', title: 'Web Foundations', why: 'HTML and CSS basics: you will turn designs into real pages.' },
+        { href: '/courses/react', title: 'React', why: 'Alongside or after: components in code mirror components in Figma (Chapter 11 handoff).' },
+        { href: '/courses/tailwind-css', title: 'Tailwind CSS', why: 'Alongside or after: tokens become CSS variables and Tailwind theme values.' },
+      ],
+      jobs: '<p>Design skill makes you stronger in several roles. <strong>Frontend developers</strong> who understand spacing, hierarchy and states ship screens that need fewer review rounds. <strong>Product engineers</strong> in small teams often design features themselves. <strong>UX engineers</strong> sit between design and code, building design systems and prototypes. In interviews, a portfolio case study — the problem, the research, the options you rejected, the result — says far more than a list of tools. Chapter 11 and the capstone end with exactly that case study.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Make a free Figma account (lesson 0.1) and redo one of your own old screens in lesson 0.2 — keep the "before" picture.',
+        'Follow the chapters in order: principles and research first, then structure, wireframes, visuals, systems, accessibility, writing, testing.',
+        'Every week, review one app you use daily against Nielsen’s heuristics and write down three findings.',
+        'Test with real people: five users find most usability problems in a flow, as Chapter 10 explains.',
+      ],
+      related: [
+        { href: '/courses/tailwind-css', title: 'Tailwind CSS', why: 'Alongside Chapter 6: tokens and theme in code, and accessibility measured at the CSS level.' },
+        { href: '/courses/nextjs', title: 'Next.js', why: 'After: theming and dark mode inside a real Next.js app.' },
+        { href: '/courses/react-native', title: 'React Native & Expo', why: 'After: applying mobile platform conventions (Chapter 8) in a real app.' },
+        { href: '/courses/solo-product', title: 'Solo Product', why: 'Alongside: a product that looks trustworthy converts more visitors into users.' },
+      ],
+      projects: [
+        'Redesign one real flow of cuongthai.com or LabFlow from research to Figma to React + Tailwind, as a portfolio case study (the capstone).',
+        'A small design system: tokens, eight components and a documentation page, synced from Figma to CSS variables.',
+        'A heuristic review and usability test of a public Vietnamese app, with a prioritised list of fixes.',
+        'An accessible sign-up form with clear errors, keyboard support and AA contrast, tested with a screen reader.',
+        'A dark-mode version of an existing app that keeps contrast and hierarchy correct.',
+      ],
+      summary: [
+        'Without design skill, screens work but confuse, products drift apart visually, and some users are locked out.',
+        'Learn HTML/CSS first; take React and Tailwind alongside or after.',
+        'You will not become a full-time designer, but you will build clean interfaces alone and work well with designers.',
+      ],
+      next: 'Lesson 0.1 — tools: Figma, plugins, and a React + Tailwind playground.',
+    },
+    vi: {
+      lead: 'Phần 1 giải thích UX và UI là gì. Phần này chỉ ra thiếu kỹ năng thiết kế thì hỏng gì, khi nào nên để người khác thiết kế, cần gì trước, nghề nào được lợi, và học khoá này thế nào.',
+      withoutIt: [
+        { title: 'Màn hình chạy được mà không ai hiểu.', body: 'Nút nào cũng cùng cỡ cùng màu, không rõ bước tiếp theo, thông báo lỗi kiểu "Error 500". Người dùng bỏ cuộc và tự trách mình — hoặc bỏ đi luôn. Chương 1, 3 và 9 cho bạn một danh sách kiểm để bắt lỗi này.' },
+        { title: 'Giao diện rã dần theo thời gian.', body: 'Không có thang chữ, token màu và luật khoảng cách thì mỗi trang mới tự chế một màu xám, một lề riêng. Sau một năm sản phẩm trông như năm sản phẩm khác nhau. Chương 5 và 6 dựng hệ thống để tránh chuyện đó.' },
+        { title: 'Có người bị bỏ ra ngoài.', body: 'Tương phản thấp, vùng bấm bé xíu, chỉ dùng màu làm tín hiệu, không có viền focus bàn phím — và một phần thật sự người dùng của bạn hoàn toàn không dùng được sản phẩm. Chương 7 thiết kế theo WCAG 2.2 AA ngay từ đầu.' },
+      ],
+      whenNot: '<p>Bạn <strong>không</strong> cần tự thiết kế từ đầu khi đã có design system phù hợp: một công cụ admin nội bộ dùng thư viện component có sẵn với mặc định của nó là đủ, còn nhóm có designer chuyên nghiệp thì nên làm theo tệp của họ thay vì tự chế. Khoá này cũng không biến bạn thành designer toàn thời gian, không dạy vẽ minh hoạ hay làm nhận diện thương hiệu. Thứ nó cho bạn là đủ con mắt thiết kế để tự dựng giao diện gọn gàng, soát màn hình của chính mình một cách thật thà, và làm việc trơn tru với designer — đọc được file Figma của họ, hỏi đúng câu, và dựng lại không lệch.</p>',
+      prereq: [
+        { href: '/courses/web-foundations', title: 'Nền tảng Lập trình Web', why: 'HTML và CSS cơ bản: bạn sẽ biến thiết kế thành trang thật.' },
+        { href: '/courses/react', title: 'React', why: 'Học kèm hoặc sau: component trong code tương ứng component trong Figma (bàn giao ở Chương 11).' },
+        { href: '/courses/tailwind-css', title: 'Tailwind CSS', why: 'Học kèm hoặc sau: token trở thành biến CSS và giá trị theme của Tailwind.' },
+      ],
+      jobs: '<p>Kỹ năng thiết kế giúp bạn mạnh hơn ở nhiều vị trí. <strong>Lập trình viên frontend</strong> hiểu khoảng cách, phân cấp và trạng thái sẽ làm ra màn hình ít phải sửa qua nhiều vòng review. <strong>Product engineer</strong> ở nhóm nhỏ thường tự thiết kế tính năng. <strong>UX engineer</strong> đứng giữa thiết kế và code, dựng design system và prototype. Khi phỏng vấn, một case study trong portfolio — vấn đề, nghiên cứu, các phương án đã loại, kết quả — nói được nhiều hơn hẳn một danh sách công cụ. Chương 11 và dự án cuối khoá kết thúc đúng bằng case study đó.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Tạo tài khoản Figma miễn phí (bài 0.1) và làm lại một màn hình cũ của chính bạn ở bài 0.2 — giữ lại ảnh "trước khi sửa".',
+        'Học theo thứ tự: nguyên lý và nghiên cứu trước, rồi cấu trúc, wireframe, thị giác, hệ thống, khả năng tiếp cận, viết chữ, kiểm thử.',
+        'Mỗi tuần soát một ứng dụng bạn dùng hằng ngày theo heuristics của Nielsen và ghi ba điều tìm được.',
+        'Thử với người thật: năm người dùng tìm ra phần lớn vấn đề khả dụng của một luồng, như Chương 10 giải thích.',
+      ],
+      related: [
+        { href: '/courses/tailwind-css', title: 'Tailwind CSS', why: 'Học kèm Chương 6: token và theme trong code, khả năng tiếp cận đo ở tầng CSS.' },
+        { href: '/courses/nextjs', title: 'Next.js', why: 'Học sau: theme và dark mode trong một ứng dụng Next.js thật.' },
+        { href: '/courses/react-native', title: 'React Native & Expo', why: 'Học sau: áp quy ước nền tảng di động (Chương 8) vào app thật.' },
+        { href: '/courses/solo-product', title: 'Solo Product', why: 'Học kèm: sản phẩm trông đáng tin thì biến được nhiều khách ghé thành người dùng hơn.' },
+      ],
+      projects: [
+        'Thiết kế lại một luồng thật của cuongthai.com hoặc LabFlow từ nghiên cứu tới Figma tới React + Tailwind, thành case study cho portfolio (dự án cuối khoá).',
+        'Một design system nhỏ: token, tám component và một trang tài liệu, đồng bộ từ Figma sang biến CSS.',
+        'Soát heuristics và usability test một ứng dụng Việt Nam công khai, kèm danh sách sửa có thứ tự ưu tiên.',
+        'Form đăng ký dễ tiếp cận: lỗi rõ ràng, dùng được bằng bàn phím, tương phản AA, đã thử với trình đọc màn hình.',
+        'Bản dark mode cho một ứng dụng có sẵn mà vẫn giữ đúng tương phản và phân cấp.',
+      ],
+      summary: [
+        'Thiếu kỹ năng thiết kế thì màn hình chạy mà khó hiểu, sản phẩm lệch nhau về hình thức, và có người bị bỏ ra ngoài.',
+        'Học HTML/CSS trước; React và Tailwind học kèm hoặc sau.',
+        'Bạn không thành designer toàn thời gian, nhưng tự dựng được giao diện gọn gàng và làm việc tốt với designer.',
+      ],
+      next: 'Bài 0.1 — công cụ: Figma, plugin, và sân chơi React + Tailwind.',
+    },
+  },
+};

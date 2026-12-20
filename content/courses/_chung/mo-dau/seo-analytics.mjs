@@ -1,2 +1,180 @@
-// Bài mở đầu khoá seo-analytics — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá SEO & Analytics — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Mốc lấy từ tài liệu chính thức của Google/W3C/schema.org (liên kết kèm theo); không có con số tự đặt.
+ */
+export default {
+  'seo-0-8-bat-dau-tai-day': {
+    description: 'SEO và analytics là gì bằng hình ảnh thư viện xếp sách đúng kệ, các mốc từ robots.txt 1994 tới INP 2024 và GA4 2023, khác quảng cáo và marketing ra sao, ai đang dùng, và lỗi một dòng Disallow làm website biến mất.',
+    en: {
+      lead: 'Welcome. You can build a fast, beautiful website and still have nobody find it — or have visitors and no idea who they are or what they do. This course fixes both. In this lesson: what SEO and analytics really are, where they came from, how they differ from ads and marketing, and the one-line mistakes that have wiped whole sites out of search results.',
+      picture: { body: '<p>Picture a huge <strong>library</strong> where a librarian walks the shelves every day, reads the cover and first pages of each new book, decides which shelf it belongs on, and, when a reader asks a question, hands over the books that answer it best. If your book has no title, is locked in a back room, or says "do not shelve" on the cover, it never reaches a reader.</p><p><strong>SEO</strong> (search engine optimisation) is making sure the librarian — Googlebot — can reach your pages, understands them and shelves them correctly. <strong>Analytics</strong> is the visitor log at the door: who came, from where, what they read, and where they gave up.</p>' },
+      oneLine: 'SEO is making your pages crawlable, understandable and genuinely useful so search engines index and show them; analytics is measuring what real visitors then do — so you improve the site with evidence instead of guesses.',
+      what: '<p>The <strong>robots.txt</strong> convention appeared in <strong>1994</strong> so site owners could tell crawlers where not to go; it was finally standardised as RFC 9309 in 2022. <strong>Google</strong> started in <strong>1998</strong> with PageRank, ranking pages by the links pointing to them. The <strong>Sitemaps</strong> protocol came in <strong>2005</strong>, and <strong>schema.org</strong> (2011) gave search engines a shared vocabulary for structured data. Google’s <strong>Panda</strong> (2011) and <strong>Penguin</strong> (2012) updates pushed down thin content and spammy links. In <strong>2020</strong> Google introduced <strong>Core Web Vitals</strong> to measure real user experience, and in <strong>March 2024</strong> INP replaced FID as the responsiveness metric. On the analytics side, Universal Analytics stopped processing data in <strong>July 2023</strong>; <strong>GA4</strong>, built around events, replaced it.</p><p>The most painful SEO failures are tiny. A staging site is built with <code>Disallow: /</code> in robots.txt or a <code>noindex</code> tag so it stays out of Google — then the same setting ships to production. Search engines obey, and over the following days the site’s pages drop out of results. Nothing is "broken" in the browser, so nobody notices until traffic falls. Chapter 1 and Chapter 10 teach you to catch this before it ships.</p>',
+      neighbors: [
+        { k: 'Paid ads (Google Ads)', v: 'You pay per click and traffic stops when the budget stops. SEO earns unpaid ("organic") results that keep coming, but slowly.' },
+        { k: 'Marketing', v: 'Decides who the audience is and what to say. SEO and analytics are the technical side: being findable and measuring results.' },
+        { k: 'Web performance', v: 'Overlaps through Core Web Vitals; this course measures speed from real users, not just a Lighthouse score.' },
+        { k: 'Server logs and monitoring', v: 'Tell you whether the server is healthy. Analytics tells you what people do — though Chapter 7 shows analytics built from your own logs.' },
+        { k: 'Privacy law', v: 'Decides what you may track and when consent is needed; here we cover the technical side and link to Privacy & Data Protection Law.' },
+      ],
+      realWorld: [
+        { name: 'Google Search Central', v: 'Google’s own explanation of crawling, indexing and serving results — the base of Chapter 1.', src: 'https://developers.google.com/search/docs/fundamentals/how-search-works' },
+        { name: 'Core Web Vitals (web.dev)', v: 'Defines LCP, INP and CLS and the thresholds for a "good" experience, measured from real Chrome users.', src: 'https://web.dev/articles/vitals' },
+        { name: 'schema.org', v: 'The shared vocabulary search engines read in JSON-LD structured data (courses, articles, FAQs…).', src: 'https://schema.org/' },
+        { name: 'Next.js Metadata API', v: 'How a Next.js App Router site generates titles, descriptions, Open Graph, sitemaps and robots rules.', src: 'https://nextjs.org/docs/app/building-your-application/optimizing/metadata' },
+        { name: 'Plausible Analytics', v: 'Open-source, cookieless analytics you can self-host — the privacy-friendly option in Chapter 7.', src: 'https://plausible.io/docs' },
+        { name: 'This website', v: 'cuongthai.com is a bilingual Next.js site, which raises real questions about canonicals, hreflang and sitemaps — the capstone audits and fixes it.' },
+      ],
+      outcomes: [
+        'Explain crawling, rendering, indexing and ranking, and diagnose why a page is not indexed.',
+        'Configure robots, sitemaps, canonicals, hreflang and structured data in Next.js.',
+        'Measure and improve LCP, INP and CLS from field data, not only lab tests.',
+        'Use Search Console to find and fix problems.',
+        'Write a measurement plan and set up GA4 or Plausible/Umami; measure funnels and run A/B tests without fooling yourself.',
+        'Write content people can find, without spam tactics.',
+      ],
+      terms: [
+        { k: 'Crawl / index', v: 'A bot fetching your page / the search engine storing it so it can be shown.' },
+        { k: 'Canonical', v: 'The one URL you declare as the main version when several URLs show the same content.' },
+        { k: 'hreflang', v: 'Markup telling search engines which language version of a page to show to whom.' },
+        { k: 'Structured data', v: 'Machine-readable facts about a page (JSON-LD with schema.org).' },
+        { k: 'Core Web Vitals', v: 'LCP (loading), INP (responsiveness), CLS (visual stability).' },
+        { k: 'Event (GA4)', v: 'One recorded user action, such as a page view, a sign-up or a purchase.' },
+      ],
+      summary: [
+        'SEO helps the librarian reach, understand and shelve your pages; analytics is the visitor log at the door.',
+        'From robots.txt (1994) and PageRank (1998) to Core Web Vitals (2020), INP (2024) and GA4 (2023), the tools changed but the goal stayed: useful, findable pages.',
+        'One leftover Disallow or noindex from staging can quietly remove a site from search.',
+      ],
+      next: '"Start here" part 2 — what you can do after this course, and how to study it.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn có thể làm một website nhanh, đẹp mà vẫn không ai tìm thấy — hoặc có người vào mà không biết họ là ai, làm gì. Khoá này giải quyết cả hai. Trong bài này: SEO và analytics thực ra là gì, ra đời từ đâu, khác quảng cáo và marketing ở chỗ nào, và những lỗi chỉ một dòng đã xoá cả website khỏi kết quả tìm kiếm.',
+      picture: { body: '<p>Hãy hình dung một <strong>thư viện</strong> khổng lồ, mỗi ngày có một thủ thư đi dọc các kệ, đọc bìa và vài trang đầu của từng cuốn sách mới, quyết định nó thuộc kệ nào, và khi bạn đọc hỏi một câu thì đưa ra những cuốn trả lời tốt nhất. Nếu sách của bạn không có tên, bị khoá trong phòng kho, hoặc bìa ghi "đừng xếp lên kệ", nó sẽ không bao giờ tới tay người đọc.</p><p><strong>SEO</strong> (tối ưu cho máy tìm kiếm) là bảo đảm thủ thư — Googlebot — tới được các trang của bạn, hiểu chúng và xếp đúng kệ. <strong>Analytics</strong> là cuốn sổ khách ở cửa: ai đến, từ đâu, đọc gì, và bỏ đi ở chỗ nào.</p>' },
+      oneLine: 'SEO là làm cho trang của bạn crawl được, hiểu được và thật sự hữu ích để máy tìm kiếm index và hiển thị; analytics là đo xem người dùng thật sau đó làm gì — để cải thiện website bằng bằng chứng chứ không bằng phỏng đoán.',
+      what: '<p>Quy ước <strong>robots.txt</strong> ra đời năm <strong>1994</strong> để chủ website báo cho crawler chỗ nào không được vào; mãi tới 2022 nó mới thành chuẩn RFC 9309. <strong>Google</strong> bắt đầu năm <strong>1998</strong> với PageRank, xếp hạng trang theo các liên kết trỏ tới nó. Giao thức <strong>Sitemaps</strong> có từ <strong>2005</strong>, và <strong>schema.org</strong> (2011) cho các máy tìm kiếm một bộ từ vựng chung cho structured data. Các bản cập nhật <strong>Panda</strong> (2011) và <strong>Penguin</strong> (2012) của Google đẩy lùi nội dung mỏng và liên kết spam. Năm <strong>2020</strong> Google đưa ra <strong>Core Web Vitals</strong> để đo trải nghiệm người dùng thật, và tháng <strong>3/2024</strong> INP thay FID làm chỉ số độ phản hồi. Ở phía analytics, Universal Analytics ngừng xử lý dữ liệu từ tháng <strong>7/2023</strong>; <strong>GA4</strong>, xây quanh sự kiện (event), thay chỗ nó.</p><p>Những lỗi SEO đau nhất lại rất nhỏ. Bản staging được dựng với <code>Disallow: /</code> trong robots.txt hoặc thẻ <code>noindex</code> để Google khỏi vào — rồi chính cấu hình đó bị đưa lên production. Máy tìm kiếm làm theo, và trong những ngày sau đó các trang lần lượt rơi khỏi kết quả. Trình duyệt vẫn hiện bình thường nên không ai để ý, tới khi lượt truy cập tụt. Chương 1 và Chương 10 dạy bạn bắt lỗi này trước khi nó lên production.</p>',
+      neighbors: [
+        { k: 'Quảng cáo trả tiền (Google Ads)', v: 'Trả tiền theo lượt bấm, hết ngân sách là hết khách. SEO mang về kết quả tự nhiên (organic) không phải trả tiền và kéo dài, nhưng chậm.' },
+        { k: 'Marketing', v: 'Quyết định khán giả là ai và nói gì với họ. SEO và analytics là phần kỹ thuật: để được tìm thấy và đo được kết quả.' },
+        { k: 'Hiệu năng web', v: 'Giao nhau qua Core Web Vitals; khoá này đo tốc độ từ người dùng thật, không chỉ điểm Lighthouse.' },
+        { k: 'Log server và giám sát', v: 'Cho biết server có khoẻ không. Analytics cho biết con người làm gì — dù Chương 7 có dạy dựng analytics từ chính log của bạn.' },
+        { k: 'Luật quyền riêng tư', v: 'Quyết định bạn được theo dõi gì và khi nào cần xin đồng ý; ở đây chỉ phần kỹ thuật, phần luật trỏ sang khoá Luật bảo vệ dữ liệu.' },
+      ],
+      realWorld: [
+        { name: 'Google Search Central', v: 'Chính Google giải thích crawl, index và trả kết quả — nền của Chương 1.', src: 'https://developers.google.com/search/docs/fundamentals/how-search-works' },
+        { name: 'Core Web Vitals (web.dev)', v: 'Định nghĩa LCP, INP, CLS và ngưỡng của một trải nghiệm "tốt", đo từ người dùng Chrome thật.', src: 'https://web.dev/articles/vitals' },
+        { name: 'schema.org', v: 'Bộ từ vựng chung mà máy tìm kiếm đọc trong structured data JSON-LD (khoá học, bài viết, FAQ…).', src: 'https://schema.org/' },
+        { name: 'Next.js Metadata API', v: 'Cách một site Next.js App Router sinh tiêu đề, mô tả, Open Graph, sitemap và luật robots.', src: 'https://nextjs.org/docs/app/building-your-application/optimizing/metadata' },
+        { name: 'Plausible Analytics', v: 'Analytics mã nguồn mở, không dùng cookie, tự host được — lựa chọn tôn trọng quyền riêng tư ở Chương 7.', src: 'https://plausible.io/docs' },
+        { name: 'Chính trang web này', v: 'cuongthai.com là site Next.js song ngữ, nên có câu hỏi thật về canonical, hreflang và sitemap — dự án cuối khoá audit và sửa chính nó.' },
+      ],
+      outcomes: [
+        'Giải thích crawl, render, index và xếp hạng; chẩn đoán vì sao một trang không được index.',
+        'Cấu hình robots, sitemap, canonical, hreflang và structured data trong Next.js.',
+        'Đo và cải thiện LCP, INP, CLS từ dữ liệu thực địa, không chỉ từ bài đo phòng lab.',
+        'Dùng Search Console để tìm và sửa lỗi.',
+        'Viết kế hoạch đo lường và cài GA4 hoặc Plausible/Umami; đo phễu và chạy A/B test không tự lừa mình.',
+        'Viết nội dung người ta tìm thấy được, không dùng chiêu spam.',
+      ],
+      terms: [
+        { k: 'Crawl / index', v: 'Bot tải trang của bạn về / máy tìm kiếm lưu trang lại để có thể hiển thị.' },
+        { k: 'Canonical', v: 'URL chính bạn khai báo khi nhiều URL cùng hiện một nội dung.' },
+        { k: 'hreflang', v: 'Khai báo cho máy tìm kiếm biết phiên bản ngôn ngữ nào của trang hiện cho ai.' },
+        { k: 'Structured data', v: 'Thông tin máy đọc được về trang (JSON-LD theo schema.org).' },
+        { k: 'Core Web Vitals', v: 'LCP (tải), INP (phản hồi), CLS (ổn định bố cục).' },
+        { k: 'Event (GA4)', v: 'Một hành động được ghi lại, như xem trang, đăng ký hay mua hàng.' },
+      ],
+      summary: [
+        'SEO giúp thủ thư tới được, hiểu được và xếp đúng kệ các trang của bạn; analytics là sổ khách ở cửa.',
+        'Từ robots.txt (1994), PageRank (1998) tới Core Web Vitals (2020), INP (2024) và GA4 (2023), công cụ đổi nhưng mục tiêu giữ nguyên: trang hữu ích, tìm được.',
+        'Một dòng Disallow hay noindex sót lại từ staging có thể lặng lẽ xoá cả website khỏi kết quả tìm kiếm.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — học xong làm được gì, và học khoá này thế nào.',
+    },
+  },
+  'seo-0-9-bat-dau-hoc-xong': {
+    description: 'Thiếu SEO và analytics thì hỏng gì, khi nào chưa cần, cần nền gì (nextjs Ch17–18), vị trí frontend/SEO kỹ thuật/growth engineer/marketing technologist, bản đồ khoá và lộ trình nextjs → khoá này → solo-product.',
+    en: {
+      lead: 'Part 1 explained what SEO and analytics are. This part shows what goes wrong without them, when you can leave them for later, what to learn first, where the skill is used at work, and how to study the course.',
+      withoutIt: [
+        { title: 'Pages that exist but are never found.', body: 'A client-rendered page with no real content in the HTML, a wrong canonical, or a sitemap full of redirects can keep good pages out of the index for months. Chapters 1 and 2 teach you to read the signals Google gives you.' },
+        { title: 'Decisions made by feeling.', body: 'Without analytics you cannot tell whether the new sign-up page helped or hurt. Teams argue opinions instead of reading a funnel — Chapters 6 and 8.' },
+        { title: 'Numbers that lie.', body: 'Tracking added without a plan double-counts events, misses ad-blocked users and mixes bots in. Worse, an A/B test stopped as soon as it "looks good" declares a winner that is just noise. Chapter 8 shows how not to fool yourself.' },
+      ],
+      whenNot: '<p>An internal tool behind a login, an admin dashboard or a prototype shown to five people does <strong>not</strong> need SEO; it should usually block indexing on purpose. Heavy analytics also is not needed on day one — a handful of key events beats a hundred untidy ones. And SEO is never a substitute for a product people want: no amount of metadata will rank a page that does not answer the question. Start measuring when you have something public, and start SEO work when you want people to find it through search. The course also covers privacy: collect only what you will use, and check consent rules (linked to Privacy & Data Protection Law).</p>',
+      prereq: [
+        { href: '/courses/nextjs', title: 'Next.js', why: 'Chapters 17–18 cover rendering modes, metadata and image/font basics; this course goes deeper.' },
+        { href: '/courses/web-foundations', title: 'Web Foundations', why: 'HTML structure, headings and links are what crawlers read first.' },
+        { href: '/courses/react', title: 'React', why: 'Hydration and client rendering explain many JavaScript SEO and INP problems.' },
+      ],
+      jobs: '<p>These skills are used by <strong>frontend developers</strong> who own a public site, <strong>technical SEO</strong> specialists who audit crawling, indexing and site migrations, <strong>growth engineers</strong> who build experiments and funnels, and <strong>marketing technologists</strong> who set up tag managers and data pipelines. Interviewers for frontend roles often ask how SSR helps SEO, what Core Web Vitals measure, and how you would find why traffic dropped. If you build your own product, this is how people discover it — the next step in the path is Solo Product.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Use a real site you control (your portfolio or a small Next.js project); verify it in Search Console in lesson 0.1.',
+        'Follow the chapters in order: crawling and indexing first, then metadata, performance, Search Console, measurement, experiments, content.',
+        'Change one thing at a time and write down the date, so you can connect cause and effect weeks later.',
+        'Read Google’s own documentation for each topic before any blog post; SEO folklore changes faster than the docs.',
+      ],
+      related: [
+        { href: '/courses/solo-product', title: 'Solo Product', why: 'After: using SEO and analytics to launch and grow a real product.' },
+        { href: '/courses/privacy-data-law', title: 'Privacy & Data Protection Law', why: 'Alongside Chapter 7: cookies, consent and what you may collect.' },
+        { href: '/courses/statistics-data-science', title: 'Statistics & Data Science', why: 'Alongside Chapter 8: the statistics behind A/B tests.' },
+        { href: '/courses/content-creator', title: 'Content Creator', why: 'Alongside Chapter 9: video and social channels as another way to be found.' },
+      ],
+      projects: [
+        'A full SEO audit and fix of cuongthai.com with a measurement plan and a results report after 4–8 weeks (the capstone).',
+        'An automated SEO check in CI that fails the build on noindex, broken canonicals or a missing sitemap.',
+        'A self-hosted Umami or Plausible setup with a funnel for one sign-up flow.',
+        'A bilingual Next.js blog with correct hreflang, canonicals and structured data, validated in Search Console.',
+        'A traffic-drop investigation playbook tested on your own site’s Search Console data.',
+      ],
+      summary: [
+        'Without SEO good pages go unfound; without analytics decisions are guesses; without care the numbers lie.',
+        'Learn Next.js first; continue with Solo Product, and pair Chapter 8 with Statistics.',
+        'Jobs: frontend, technical SEO, growth engineer, marketing technologist.',
+      ],
+      next: 'Lesson 0.1 — tools: Search Console, Lighthouse, a crawler and an analytics sandbox.',
+    },
+    vi: {
+      lead: 'Phần 1 giải thích SEO và analytics là gì. Phần này chỉ ra thiếu chúng thì hỏng gì, khi nào để sau cũng được, cần học gì trước, kỹ năng này dùng ở đâu khi đi làm, và học khoá này thế nào.',
+      withoutIt: [
+        { title: 'Trang có thật mà không ai tìm thấy.', body: 'Một trang render phía client không có nội dung thật trong HTML, một canonical sai, hay một sitemap toàn link chuyển hướng có thể giữ những trang tốt nằm ngoài index hàng tháng trời. Chương 1 và 2 dạy bạn đọc tín hiệu Google đưa ra.' },
+        { title: 'Quyết định bằng cảm giác.', body: 'Không có analytics thì không biết trang đăng ký mới giúp hay hại. Cả nhóm cãi nhau bằng ý kiến thay vì đọc một cái phễu — Chương 6 và 8.' },
+        { title: 'Con số nói dối.', body: 'Gắn tracking không có kế hoạch thì đếm trùng sự kiện, sót người dùng chặn quảng cáo, lẫn cả bot. Tệ hơn, một A/B test dừng ngay khi "trông có vẻ thắng" sẽ tuyên bố một người thắng chỉ là nhiễu. Chương 8 chỉ cách không tự lừa mình.' },
+      ],
+      whenNot: '<p>Công cụ nội bộ sau đăng nhập, trang admin hay bản mẫu chỉ cho năm người xem thì <strong>không</strong> cần SEO; thường còn nên cố ý chặn index. Analytics dày đặc cũng không cần ngay ngày đầu — vài sự kiện then chốt tốt hơn một trăm sự kiện lộn xộn. Và SEO không bao giờ thay được một sản phẩm người ta cần: metadata hay đến mấy cũng không đưa lên top một trang không trả lời được câu hỏi. Hãy bắt đầu đo khi đã có thứ công khai, và làm SEO khi muốn người ta tìm thấy qua máy tìm kiếm. Khoá cũng nói về quyền riêng tư: chỉ thu thứ sẽ dùng, và kiểm luật về đồng ý (trỏ sang khoá Luật bảo vệ dữ liệu).</p>',
+      prereq: [
+        { href: '/courses/nextjs', title: 'Next.js', why: 'Chương 17–18 có các kiểu render, metadata và cơ bản về ảnh/font; khoá này đi sâu hơn.' },
+        { href: '/courses/web-foundations', title: 'Nền tảng Lập trình Web', why: 'Cấu trúc HTML, tiêu đề và liên kết là thứ crawler đọc đầu tiên.' },
+        { href: '/courses/react', title: 'React', why: 'Hydration và render phía client giải thích nhiều lỗi SEO JavaScript và INP.' },
+      ],
+      jobs: '<p>Kỹ năng này được dùng bởi <strong>lập trình viên frontend</strong> phụ trách một site công khai, chuyên viên <strong>SEO kỹ thuật</strong> soát crawl, index và di chuyển website, <strong>growth engineer</strong> dựng thử nghiệm và phễu, và <strong>marketing technologist</strong> cài tag manager và đường ống dữ liệu. Phỏng vấn frontend hay hỏi: SSR giúp SEO thế nào, Core Web Vitals đo gì, và bạn tìm nguyên nhân lượt truy cập tụt ra sao. Nếu tự làm sản phẩm, đây là cách người ta tìm thấy nó — bước tiếp theo trong lộ trình là Solo Product.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Dùng một site thật bạn làm chủ (portfolio hoặc dự án Next.js nhỏ); xác minh nó trong Search Console ở bài 0.1.',
+        'Học theo thứ tự: crawl và index trước, rồi metadata, hiệu năng, Search Console, đo lường, thử nghiệm, nội dung.',
+        'Mỗi lần chỉ đổi một thứ và ghi lại ngày, để vài tuần sau còn nối được nguyên nhân với kết quả.',
+        'Đọc tài liệu chính thức của Google cho mỗi chủ đề trước mọi bài blog; "truyền thuyết SEO" đổi nhanh hơn tài liệu.',
+      ],
+      related: [
+        { href: '/courses/solo-product', title: 'Solo Product', why: 'Học sau: dùng SEO và analytics để ra mắt và phát triển một sản phẩm thật.' },
+        { href: '/courses/privacy-data-law', title: 'Luật bảo vệ dữ liệu', why: 'Học kèm Chương 7: cookie, sự đồng ý và những gì được phép thu.' },
+        { href: '/courses/statistics-data-science', title: 'Statistics & Data Science', why: 'Học kèm Chương 8: thống kê đứng sau A/B test.' },
+        { href: '/courses/content-creator', title: 'Content Creator', why: 'Học kèm Chương 9: video và mạng xã hội là một cách khác để được tìm thấy.' },
+      ],
+      projects: [
+        'Audit SEO đầy đủ và sửa cuongthai.com, kèm kế hoạch đo lường và báo cáo kết quả sau 4–8 tuần (dự án cuối khoá).',
+        'Bước kiểm SEO tự động trong CI làm build thất bại khi có noindex, canonical hỏng hoặc thiếu sitemap.',
+        'Cài Umami hoặc Plausible tự host với một phễu cho luồng đăng ký.',
+        'Blog Next.js song ngữ có hreflang, canonical và structured data đúng, được xác nhận trong Search Console.',
+        'Sổ tay điều tra lượt truy cập tụt, thử trên dữ liệu Search Console của chính site bạn.',
+      ],
+      summary: [
+        'Thiếu SEO thì trang tốt không ai thấy; thiếu analytics thì quyết định bằng đoán; làm ẩu thì con số nói dối.',
+        'Học Next.js trước; học tiếp Solo Product, và học Chương 8 kèm Statistics.',
+        'Nghề: frontend, SEO kỹ thuật, growth engineer, marketing technologist.',
+      ],
+      next: 'Bài 0.1 — công cụ: Search Console, Lighthouse, trình crawl và analytics thử nghiệm.',
+    },
+  },
+};

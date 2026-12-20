@@ -1,2 +1,182 @@
-// Bài mở đầu khoá deep-learning — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Deep Learning with PyTorch — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng mốc lịch sử phổ biến, kiểm được ở nguồn gốc (bài báo/trang chính hãng); không có số đo nào tự đặt ra.
+ */
+export default {
+  'dl-0-8-bat-dau-tai-day': {
+    description: 'Deep learning là gì bằng hình ảnh người học vẽ, vì sao mạng nhiều lớp tự học đặc trưng, dòng chảy AlexNet 2012 → Transformer 2017 → LLM, và nó khác ML cổ điển ra sao.',
+    en: {
+      lead: 'Welcome. You have finished Machine Learning Fundamentals: you can split data, train a random forest and read a confusion matrix. This lesson explains what changes when the model becomes a <em>deep neural network</em> — and why almost every AI product you have used since 2012 (photo search, translation, speech-to-text, ChatGPT) runs on it. No code yet; that starts in lesson 0.1.',
+      picture: { body: '<p>Think of how a child learns to recognise a cat. Nobody hands the child a rulebook saying "pointed ears + whiskers + tail = cat". The child sees hundreds of cats and dogs, gets corrected, and slowly builds the idea in layers: first edges and colours, then shapes like ears and eyes, then "this whole thing is a cat".</p><p>Classical ML is more like a strict teacher who first <strong>measures</strong> the picture for you — ear length, fur colour, number of legs — and only then lets the student decide. Someone had to choose those measurements by hand. A <strong>deep network</strong> skips the strict teacher: you give it raw pixels (or raw sound, or raw text), and its many stacked layers learn by themselves which measurements matter. Low layers end up detecting edges, middle layers parts, top layers whole objects.</p>' },
+      oneLine: 'deep learning is machine learning with neural networks of many layers that learn useful features straight from raw data (pixels, audio, text), trained by gradient descent with backpropagation.',
+      what: '<p>The ideas are older than most people think. Frank Rosenblatt described the <strong>perceptron</strong>, a single trainable artificial neuron, in 1957–1958. In 1986 Rumelhart, Hinton and Williams published <strong>backpropagation</strong> in <em>Nature</em>, showing how to train networks with hidden layers. Yann LeCun used <strong>convolutional networks</strong> to read handwritten digits in the late 1980s and 1990s. For years these networks lost to other methods because data was small and computers were slow.</p><p>Two things changed: big labelled datasets (<strong>ImageNet</strong>, presented in 2009) and GPUs. In 2012 <strong>AlexNet</strong> (Krizhevsky, Sutskever, Hinton) won the ImageNet challenge with a deep CNN trained on GPUs, with a top-5 error around 15% against about 26% for the runner-up — the moment the field switched. In 2017 Google researchers published <strong>"Attention Is All You Need"</strong>, the <strong>transformer</strong> architecture behind today’s large language models. ChatGPT, launched in November 2022, is a transformer trained at very large scale. Bengio, Hinton and LeCun received the 2018 ACM Turing Award for this line of work. It is one continuous story, and this course walks it in the same order: tensors → networks → CNN → attention → transformer → fine-tuning.</p>',
+      neighbors: [
+        { k: 'Classical ML (scikit-learn)', v: 'Works on tables of hand-made features; trees and gradient boosting are still excellent there. Deep learning shines on raw, unstructured data — images, audio, free text — where hand-made features fall short.' },
+        { k: 'Artificial intelligence (AI)', v: 'The umbrella word. ML is one way to build AI; deep learning is one family inside ML.' },
+        { k: 'LLMs and LLM Apps', v: 'An LLM is one very large deep-learning model (a transformer). The LLM Apps course <em>calls</em> such models through an API; this course shows what is inside and how to fine-tune a small one yourself.' },
+        { k: 'PyTorch vs TensorFlow / JAX', v: 'All three are deep-learning frameworks (tensors + automatic gradients + GPU). This course uses PyTorch, the framework most research code and the Hugging Face ecosystem use.' },
+      ],
+      realWorld: [
+        { name: 'Google Translate', v: 'In 2016 Google moved Translate to a neural machine translation system (GNMT), replacing the older phrase-based system.', src: 'https://research.google/blog/a-neural-network-for-machine-translation-at-production-scale/' },
+        { name: 'OpenAI Whisper', v: 'An open-source speech-recognition model — a transformer encoder–decoder trained on a large amount of audio; you can run it on your own machine.', src: 'https://github.com/openai/whisper' },
+        { name: 'Hugging Face Transformers', v: 'The library (and model hub) used in Chapter 8 to download pretrained models and fine-tune them with a few lines of PyTorch.', src: 'https://github.com/huggingface/transformers' },
+        { name: 'PyTorch', v: 'The open-source framework of this course, now governed by the PyTorch Foundation under the Linux Foundation.', src: 'https://pytorch.org/' },
+        { name: 'This website', v: 'The voice that reads the lecture videos on cuongthai.com is a text-to-speech model fine-tuned on a home GPU — a real deep-learning model trained, evaluated and served by one person. Chapters 7–10 cover the same steps at a smaller scale.' },
+      ],
+      outcomes: [
+        'Explain tensors and autograd well enough that PyTorch is no longer a black box.',
+        'Write a neural network with <code>nn.Module</code> and a training loop from scratch (loss, optimizer, scheduler).',
+        'Train a CNN for an image task and use transfer learning from a pretrained model.',
+        'Explain attention and the transformer — the architecture behind modern LLMs — and implement self-attention yourself.',
+        'Train efficiently on a GPU (CUDA or Apple MPS) with mixed precision, and debug out-of-memory errors.',
+        'Fine-tune a pretrained model with LoRA/PEFT, quantize it, run it locally, and serve it as an API.',
+      ],
+      terms: [
+        { k: 'Neural network', v: 'Layers of simple units; each computes a weighted sum then a non-linear function.' },
+        { k: 'Deep', v: 'Many layers stacked, so later layers build on features found by earlier ones.' },
+        { k: 'Tensor', v: 'A multi-dimensional array of numbers (scalar, vector, matrix, and beyond) — the data type of PyTorch.' },
+        { k: 'Backpropagation', v: 'Using the chain rule to compute how much each weight contributed to the error.' },
+        { k: 'CNN / Transformer', v: 'Two key architectures: convolution for grid data like images; attention for sequences like text.' },
+        { k: 'Fine-tuning', v: 'Continuing to train a pretrained model on your own, smaller dataset.' },
+      ],
+      summary: [
+        'Deep learning = many-layer neural networks that learn features from raw data instead of hand-made features.',
+        'Perceptron (1957–58) → backprop (1986) → ImageNet + GPUs → AlexNet (2012) → Transformer (2017) → LLMs: one continuous line.',
+        'Typical interview questions: why non-linear activations, what vanishing gradients are, what attention computes, why LoRA is cheaper than full fine-tuning.',
+      ],
+      next: '"Start here" part 2 — when classical ML is the wrong tool, what deep learning really costs, and the map of the whole course.',
+    },
+    vi: {
+      lead: 'Chào bạn. Bạn đã học xong Machine Learning Fundamentals: biết chia dữ liệu, huấn luyện random forest, đọc confusion matrix. Bài này giải thích điều gì thay đổi khi mô hình trở thành một <em>mạng nơ-ron sâu</em> — và vì sao gần như mọi sản phẩm AI bạn dùng từ 2012 tới nay (tìm ảnh, dịch máy, chuyển giọng nói thành chữ, ChatGPT) đều chạy trên nó. Chưa có code; code bắt đầu từ bài 0.1.',
+      picture: { body: '<p>Hãy nghĩ cách một đứa trẻ học nhận ra con mèo. Không ai đưa cho bé bộ luật "tai nhọn + có ria + có đuôi = mèo". Bé nhìn hàng trăm con chó, con mèo, được người lớn sửa, rồi dần dần tự hình thành khái niệm theo từng tầng: trước là đường nét và màu sắc, sau là hình tai, hình mắt, cuối cùng là "cả cái này là con mèo".</p><p>ML cổ điển giống một thầy giáo khó tính <strong>đo sẵn</strong> bức ảnh cho bạn — chiều dài tai, màu lông, số chân — rồi mới cho học trò quyết định. Ai đó phải tự tay chọn các phép đo ấy. <strong>Mạng sâu</strong> bỏ qua bước đó: bạn đưa thẳng pixel (hoặc âm thanh thô, chữ thô), và nhiều lớp xếp chồng tự học xem phép đo nào quan trọng. Lớp thấp học ra cạnh, lớp giữa học ra bộ phận, lớp trên cùng nhận ra cả vật thể.</p>' },
+      oneLine: 'deep learning là machine learning dùng mạng nơ-ron nhiều lớp, tự học đặc trưng hữu ích ngay từ dữ liệu thô (pixel, âm thanh, văn bản), huấn luyện bằng gradient descent và backpropagation.',
+      what: '<p>Ý tưởng này già hơn nhiều người nghĩ. Frank Rosenblatt mô tả <strong>perceptron</strong> — một nơ-ron nhân tạo huấn luyện được — vào 1957–1958. Năm 1986 Rumelhart, Hinton và Williams công bố <strong>backpropagation</strong> trên tạp chí <em>Nature</em>, chỉ ra cách huấn luyện mạng có lớp ẩn. Yann LeCun dùng <strong>mạng tích chập</strong> để đọc chữ số viết tay từ cuối thập niên 1980 sang 1990. Suốt nhiều năm, mạng nơ-ron vẫn thua các phương pháp khác vì dữ liệu ít và máy tính chậm.</p><p>Hai thứ thay đổi tất cả: bộ dữ liệu có nhãn rất lớn (<strong>ImageNet</strong>, công bố năm 2009) và GPU. Năm 2012 <strong>AlexNet</strong> (Krizhevsky, Sutskever, Hinton) thắng cuộc thi ImageNet bằng một CNN sâu huấn luyện trên GPU, lỗi top-5 khoảng 15% so với khoảng 26% của đội đứng thứ hai — đó là lúc cả ngành chuyển hướng. Năm 2017 các nhà nghiên cứu Google công bố <strong>"Attention Is All You Need"</strong>, kiến trúc <strong>transformer</strong> nằm sau các mô hình ngôn ngữ lớn ngày nay. ChatGPT ra mắt tháng 11/2022 chính là một transformer được huấn luyện ở quy mô rất lớn. Bengio, Hinton và LeCun nhận giải Turing của ACM năm 2018 cho dòng nghiên cứu này. Đây là một câu chuyện liền mạch, và khoá học đi đúng thứ tự đó: tensor → mạng nơ-ron → CNN → attention → transformer → fine-tune.</p>',
+      neighbors: [
+        { k: 'ML cổ điển (scikit-learn)', v: 'Làm việc trên bảng đặc trưng do người thiết kế; cây quyết định và gradient boosting vẫn rất mạnh ở đó. Deep learning toả sáng với dữ liệu thô, phi cấu trúc — ảnh, âm thanh, văn bản tự do — nơi đặc trưng làm tay không theo kịp.' },
+        { k: 'Trí tuệ nhân tạo (AI)', v: 'Chữ ô dù. ML là một cách làm ra AI; deep learning là một họ nằm bên trong ML.' },
+        { k: 'LLM và khoá LLM Apps', v: 'LLM là một mô hình deep learning cực lớn (một transformer). Khoá LLM Apps <em>gọi</em> các mô hình đó qua API; khoá này cho bạn thấy bên trong có gì và tự fine-tune một mô hình nhỏ.' },
+        { k: 'PyTorch so với TensorFlow / JAX', v: 'Cả ba đều là framework deep learning (tensor + đạo hàm tự động + GPU). Khoá này dùng PyTorch — framework mà phần lớn code nghiên cứu và hệ sinh thái Hugging Face dùng.' },
+      ],
+      realWorld: [
+        { name: 'Google Dịch', v: 'Năm 2016 Google chuyển Google Dịch sang hệ dịch máy bằng mạng nơ-ron (GNMT), thay cho hệ dịch theo cụm từ cũ.', src: 'https://research.google/blog/a-neural-network-for-machine-translation-at-production-scale/' },
+        { name: 'OpenAI Whisper', v: 'Mô hình nhận dạng giọng nói mã nguồn mở — một transformer encoder–decoder huấn luyện trên lượng âm thanh rất lớn; bạn tự chạy được trên máy mình.', src: 'https://github.com/openai/whisper' },
+        { name: 'Hugging Face Transformers', v: 'Thư viện (và kho mô hình) dùng ở Chương 8 để tải mô hình huấn luyện sẵn và fine-tune chỉ bằng vài dòng PyTorch.', src: 'https://github.com/huggingface/transformers' },
+        { name: 'PyTorch', v: 'Framework mã nguồn mở của khoá này, nay do PyTorch Foundation thuộc Linux Foundation quản lý.', src: 'https://pytorch.org/' },
+        { name: 'Chính trang web này', v: 'Giọng đọc trong video bài giảng của cuongthai.com là một mô hình chuyển chữ thành giọng nói được fine-tune trên GPU ở nhà — một mô hình deep learning thật do một người huấn luyện, đánh giá và phục vụ. Chương 7–10 đi qua đúng các bước đó ở quy mô nhỏ hơn.' },
+      ],
+      outcomes: [
+        'Hiểu tensor và autograd đủ sâu để PyTorch không còn là "hộp đen".',
+        'Tự viết mạng nơ-ron bằng <code>nn.Module</code> và vòng lặp huấn luyện từ đầu (loss, optimizer, scheduler).',
+        'Huấn luyện CNN cho bài toán ảnh và dùng transfer learning từ mô hình huấn luyện sẵn.',
+        'Giải thích attention và transformer — kiến trúc của các LLM hiện đại — và tự cài self-attention.',
+        'Huấn luyện hiệu quả trên GPU (CUDA hoặc Apple MPS) với mixed precision, và xử lý lỗi hết bộ nhớ GPU.',
+        'Fine-tune mô hình có sẵn bằng LoRA/PEFT, lượng tử hoá, chạy cục bộ và đóng gói thành một API.',
+      ],
+      terms: [
+        { k: 'Mạng nơ-ron', v: 'Các lớp gồm những đơn vị đơn giản; mỗi đơn vị tính tổng có trọng số rồi qua một hàm phi tuyến.' },
+        { k: 'Sâu (deep)', v: 'Nhiều lớp xếp chồng, lớp sau dựng tiếp trên đặc trưng lớp trước tìm ra.' },
+        { k: 'Tensor', v: 'Mảng số nhiều chiều (số, vector, ma trận và hơn nữa) — kiểu dữ liệu cơ bản của PyTorch.' },
+        { k: 'Backpropagation', v: 'Dùng quy tắc chuỗi để tính mỗi trọng số góp bao nhiêu vào sai số.' },
+        { k: 'CNN / Transformer', v: 'Hai kiến trúc chủ chốt: tích chập cho dữ liệu dạng lưới như ảnh; attention cho chuỗi như văn bản.' },
+        { k: 'Fine-tune', v: 'Huấn luyện tiếp một mô hình có sẵn trên bộ dữ liệu nhỏ hơn của riêng bạn.' },
+      ],
+      summary: [
+        'Deep learning = mạng nơ-ron nhiều lớp tự học đặc trưng từ dữ liệu thô, thay cho đặc trưng làm tay.',
+        'Perceptron (1957–58) → backprop (1986) → ImageNet + GPU → AlexNet (2012) → Transformer (2017) → LLM: một dòng chảy liên tục.',
+        'Câu hỏi phỏng vấn hay gặp: vì sao cần hàm kích hoạt phi tuyến, vanishing gradient là gì, attention tính cái gì, vì sao LoRA rẻ hơn fine-tune toàn bộ.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — khi nào ML cổ điển là công cụ sai, deep learning thật sự tốn những gì, và bản đồ toàn khoá.',
+    },
+  },
+  'dl-0-9-bat-dau-khi-khong-co': {
+    description: 'Khi nào ML cổ điển là công cụ sai (đặc trưng ảnh làm tay thua CNN), khi nào vẫn nên dùng nó, chi phí thật của deep learning, cần học gì trước, học xong làm gì, bản đồ khoá và đề tài dự án.',
+    en: {
+      lead: 'Part 1 showed what deep learning is. This part is about judgement: when it is the right tool, when it is overkill, what it really costs — then the prerequisites, jobs, the full course map and a study plan.',
+      withoutIt: [
+        { title: 'Hand-made image features hit a ceiling.', body: 'Before 2012 computer vision ran on carefully designed descriptors such as SIFT (Lowe) and HOG (Dalal &amp; Triggs, 2005), fed into a classical classifier. Years of expert work went into them. AlexNet learned its own features from pixels and beat those pipelines by a wide margin; within a few years almost every winning entry was a deep CNN. The lesson: for raw perception data, a human cannot hand-write the features as well as a network can learn them.' },
+        { title: 'Sound and free text do not fit in a table.', body: 'A sentence has variable length, word order matters, and the same word changes meaning with context. Bag-of-words features throw most of that away. Sequence models and then transformers read the whole context — that is why translation, speech recognition and chatbots all moved to deep learning.' },
+        { title: 'No way to reuse what others trained.', body: 'Classical models start from zero for every task. Deep learning has <strong>pretrained models</strong>: someone trained a network on millions of images or billions of words, and you fine-tune it on a few thousand examples of your own (Chapters 4 and 8). That reuse is a large part of why small teams can ship AI features today.' },
+      ],
+      whenNot: '<p>Deep learning is <strong>not</strong> automatically better. On ordinary <strong>tabular data</strong> — customer rows, transactions, sensor readings with clear columns — gradient-boosted trees are often as good or better, train in seconds on a CPU and are easier to explain; a 2022 NeurIPS paper, "Why do tree-based models still outperform deep learning on tabular data?", studied exactly this. Deep learning also costs more: much more data (or a pretrained model to start from), GPU time, longer debugging, and models that are harder to interpret. If a logistic regression or a random forest from the Machine Learning course already meets the target, ship that. Reach for deep learning when the input is images, audio, video or free text, or when a pretrained model gives you a head start.</p>',
+      prereq: [
+        { href: '/courses/machine-learning', title: 'Machine Learning Fundamentals', why: 'Train/test split, overfitting and evaluation are assumed here and not taught again.' },
+        { href: '/courses/python', title: 'Python', why: 'Classes, decorators and numpy — PyTorch code is ordinary Python plus tensors.' },
+        { href: '/courses/math-for-ml', title: 'Math for ML', why: 'Matrix shapes, derivatives and the chain rule make backprop and attention easy to follow; review the chapters you need.' },
+      ],
+      jobs: '<p>Deep learning is the core skill of <strong>AI engineers</strong>, <strong>ML engineers</strong>, <strong>computer-vision</strong> and <strong>NLP engineers</strong>. In practice most of the work is fine-tuning and adapting pretrained models, preparing data, measuring honestly and serving models efficiently — exactly the second half of this course. Common interview questions: "why do we need non-linear activations?", "what is the vanishing gradient problem?", "BatchNorm vs LayerNorm?", "explain self-attention and its cost in sequence length", "what does LoRA change and why is it cheaper?", "your GPU runs out of memory — what do you try?".</p>',
+      roadmap: true,
+      studyPlan: [
+        'Run every snippet yourself; before each run, predict the tensor shape that will come out, then check — most deep-learning bugs are shape bugs.',
+        'Chapters 1–3 are the foundation; do not rush to transformers before you can write a training loop without looking.',
+        'No GPU? Learn everything on CPU with small models, and use Google Colab for the heavier labs in Chapters 7–10.',
+        'After each chapter, write down one thing that broke and how you found it — this becomes material for interviews.',
+        'Keep one project (below) going and add each chapter to it, ending with a fine-tuned model behind an API.',
+      ],
+      related: [
+        { href: '/courses/computer-vision-ocr', title: 'Applied Computer Vision &amp; OCR', why: 'After: CNNs and detection models applied to real image and document problems.' },
+        { href: '/courses/llm-apps', title: 'LLM Apps', why: 'Alongside: calling large models by API — this course explains what runs behind it.' },
+        { href: '/courses/xay-llm-tu-so-0', title: 'Build a Small Language Model from Scratch', why: 'After: write a tokenizer and a mini GPT yourself and pretrain it.' },
+        { href: '/courses/ai-da-phuong-thuc', title: 'Multimodal AI', why: 'After: speech, image generation and video built on the same foundations.' },
+        { href: '/courses/mlops-llmops', title: 'MLOps &amp; LLMOps', why: 'After: running trained models in production — registry, serving, monitoring.' },
+        { href: '/courses/fastapi', title: 'FastAPI', why: 'Alongside: the web framework used to serve the model in the capstone.' },
+      ],
+      projects: [
+        'Classify photos of Vietnamese street food with a fine-tuned pretrained CNN, and report accuracy per class.',
+        'Detect handwritten digits on scanned forms with a small CNN you train from scratch.',
+        'Fine-tune a small transformer with LoRA to classify Vietnamese product reviews as positive/negative.',
+        'Implement self-attention from scratch and verify it matches PyTorch’s built-in attention on random inputs.',
+        'Quantize a fine-tuned model, compare size, speed and accuracy before/after, and serve it with FastAPI.',
+      ],
+      summary: [
+        'Use deep learning for images, audio, video and free text, or when a pretrained model gives you a head start.',
+        'For plain tabular data, try gradient boosting first; deep learning costs more data, compute and debugging time.',
+        'Learn ML Fundamentals and Python first; the course goes tensors → networks → CNN → attention → transformer → GPU → fine-tune → local → API.',
+      ],
+      next: 'Lesson 0.1 — install PyTorch and check that your GPU (CUDA or MPS) is visible.',
+    },
+    vi: {
+      lead: 'Phần 1 cho biết deep learning là gì. Phần này nói về cách phán đoán: khi nào nó là công cụ đúng, khi nào là quá tay, nó thật sự tốn gì — rồi tới kiến thức cần có trước, công việc, bản đồ toàn khoá và cách học.',
+      withoutIt: [
+        { title: 'Đặc trưng ảnh làm tay chạm trần.', body: 'Trước 2012, thị giác máy tính chạy trên các bộ mô tả thiết kế công phu như SIFT (Lowe) và HOG (Dalal &amp; Triggs, 2005), rồi đưa vào một bộ phân loại cổ điển. Bao nhiêu năm công sức chuyên gia đổ vào đó. AlexNet tự học đặc trưng từ pixel và bỏ xa các đường ống ấy; chỉ vài năm sau gần như mọi đội thắng cuộc đều dùng CNN sâu. Bài học: với dữ liệu cảm nhận thô, con người không tự viết đặc trưng giỏi bằng mạng tự học.' },
+        { title: 'Âm thanh và văn bản tự do không nhét vừa một cái bảng.', body: 'Một câu có độ dài thay đổi, thứ tự từ quan trọng, và cùng một từ đổi nghĩa theo ngữ cảnh. Đặc trưng kiểu "túi từ" vứt đi gần hết những điều đó. Mô hình chuỗi rồi tới transformer đọc được cả ngữ cảnh — vì thế dịch máy, nhận dạng giọng nói và chatbot đều chuyển sang deep learning.' },
+        { title: 'Không tận dụng được thứ người khác đã huấn luyện.', body: 'Mô hình cổ điển bắt đầu từ số 0 cho mỗi bài toán. Deep learning có <strong>mô hình huấn luyện sẵn</strong>: ai đó đã huấn luyện mạng trên hàng triệu ảnh hay hàng tỉ từ, bạn chỉ fine-tune trên vài nghìn ví dụ của mình (Chương 4 và 8). Chính khả năng dùng lại này là lý do nhóm nhỏ vẫn làm được tính năng AI ngày nay.' },
+      ],
+      whenNot: '<p>Deep learning <strong>không</strong> tự động tốt hơn. Với <strong>dữ liệu dạng bảng</strong> thông thường — dòng khách hàng, giao dịch, số đo cảm biến có cột rõ ràng — cây gradient boosting thường ngang hoặc tốt hơn, huấn luyện vài giây trên CPU và dễ giải thích hơn; một bài báo NeurIPS 2022, "Why do tree-based models still outperform deep learning on tabular data?", nghiên cứu đúng chuyện này. Deep learning cũng tốn hơn: cần nhiều dữ liệu hơn (hoặc một mô hình có sẵn để bắt đầu), giờ GPU, thời gian debug dài hơn, và mô hình khó giải thích hơn. Nếu hồi quy logistic hay random forest ở khoá Machine Learning đã đạt mục tiêu, hãy dùng nó. Hãy dùng deep learning khi đầu vào là ảnh, âm thanh, video hoặc văn bản tự do, hoặc khi một mô hình huấn luyện sẵn cho bạn lợi thế xuất phát.</p>',
+      prereq: [
+        { href: '/courses/machine-learning', title: 'Machine Learning Fundamentals', why: 'Chia train/test, overfitting và đánh giá mô hình được coi là đã biết, khoá này không dạy lại.' },
+        { href: '/courses/python', title: 'Python', why: 'Class, decorator và numpy — code PyTorch là Python bình thường cộng thêm tensor.' },
+        { href: '/courses/math-for-ml', title: 'Toán cho ML', why: 'Shape ma trận, đạo hàm và quy tắc chuỗi giúp hiểu backprop và attention dễ dàng; ôn đúng chương bạn cần.' },
+      ],
+      jobs: '<p>Deep learning là kỹ năng lõi của <strong>AI engineer</strong>, <strong>ML engineer</strong>, kỹ sư <strong>thị giác máy tính</strong> và kỹ sư <strong>xử lý ngôn ngữ tự nhiên (NLP)</strong>. Trong thực tế phần lớn công việc là fine-tune và điều chỉnh mô hình có sẵn, chuẩn bị dữ liệu, đo đạc trung thực và phục vụ mô hình hiệu quả — đúng nửa sau của khoá này. Câu hỏi phỏng vấn hay gặp: "vì sao cần hàm kích hoạt phi tuyến?", "vanishing gradient là gì?", "BatchNorm khác LayerNorm thế nào?", "giải thích self-attention và chi phí của nó theo độ dài chuỗi", "LoRA thay đổi gì và vì sao rẻ hơn?", "GPU hết bộ nhớ — bạn thử những gì?".</p>',
+      roadmap: true,
+      studyPlan: [
+        'Tự chạy mọi đoạn code; trước mỗi lần chạy hãy đoán shape của tensor sẽ ra, rồi đối chiếu — phần lớn lỗi deep learning là lỗi shape.',
+        'Chương 1–3 là nền móng; đừng vội sang transformer khi chưa tự viết được vòng lặp huấn luyện mà không nhìn tài liệu.',
+        'Không có GPU? Học toàn bộ trên CPU với mô hình nhỏ, dùng Google Colab cho các lab nặng ở Chương 7–10.',
+        'Học xong mỗi chương, ghi lại một thứ đã hỏng và cách bạn tìm ra nó — đây là chất liệu để kể khi phỏng vấn.',
+        'Giữ một dự án (bên dưới) chạy suốt khoá, thêm phần của từng chương, kết thúc bằng một mô hình đã fine-tune đứng sau một API.',
+      ],
+      related: [
+        { href: '/courses/computer-vision-ocr', title: 'Thị giác máy tính &amp; OCR ứng dụng', why: 'Học sau: CNN và mô hình phát hiện áp vào bài toán ảnh, tài liệu thật.' },
+        { href: '/courses/llm-apps', title: 'LLM Apps', why: 'Học kèm: gọi mô hình lớn qua API — khoá này giải thích thứ chạy phía sau.' },
+        { href: '/courses/xay-llm-tu-so-0', title: 'Tự xây mô hình ngôn ngữ nhỏ từ số 0', why: 'Học sau: tự viết tokenizer, một mini GPT và pretrain nó.' },
+        { href: '/courses/ai-da-phuong-thuc', title: 'AI đa phương thức', why: 'Học sau: giọng nói, sinh ảnh và video dựng trên cùng nền tảng.' },
+        { href: '/courses/mlops-llmops', title: 'MLOps &amp; LLMOps', why: 'Học sau: vận hành mô hình đã huấn luyện trên production — registry, phục vụ, giám sát.' },
+        { href: '/courses/fastapi', title: 'FastAPI', why: 'Học kèm: framework web dùng để phục vụ mô hình ở dự án cuối khoá.' },
+      ],
+      projects: [
+        'Phân loại ảnh món ăn đường phố Việt Nam bằng CNN huấn luyện sẵn đã fine-tune, báo cáo độ chính xác theo từng lớp.',
+        'Nhận dạng chữ số viết tay trên biểu mẫu scan bằng một CNN nhỏ tự huấn luyện từ đầu.',
+        'Fine-tune một transformer nhỏ bằng LoRA để phân loại đánh giá sản phẩm tiếng Việt tích cực/tiêu cực.',
+        'Tự cài self-attention và kiểm tra kết quả khớp với attention có sẵn của PyTorch trên đầu vào ngẫu nhiên.',
+        'Lượng tử hoá một mô hình đã fine-tune, so kích thước, tốc độ và độ chính xác trước/sau, rồi phục vụ bằng FastAPI.',
+      ],
+      summary: [
+        'Dùng deep learning cho ảnh, âm thanh, video và văn bản tự do, hoặc khi mô hình huấn luyện sẵn cho bạn lợi thế xuất phát.',
+        'Với dữ liệu bảng thông thường, thử gradient boosting trước; deep learning tốn dữ liệu, tính toán và thời gian debug hơn.',
+        'Học trước ML Fundamentals và Python; khoá đi tensor → mạng nơ-ron → CNN → attention → transformer → GPU → fine-tune → chạy cục bộ → API.',
+      ],
+      next: 'Bài 0.1 — cài PyTorch và kiểm tra GPU (CUDA hoặc MPS) đã nhận chưa.',
+    },
+  },
+};

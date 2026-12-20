@@ -1,2 +1,180 @@
-// Bài mở đầu khoá smart-contracts-solidity — chưa soạn (khung() giữ nội dung "Đang soạn").
-export default {};
+/**
+ * Bài mở đầu khoá Smart Contracts với Solidity — soạn 21/12/2026 theo luật mở đầu 6 ý (xem ../mo-dau.mjs).
+ * Chỉ dùng mốc và sự cố phổ biến, kiểm được (liên kết kèm theo); không hướng dẫn tấn công hợp đồng thật.
+ */
+export default {
+  'sol-0-8-bat-dau-tai-day': {
+    description: 'Smart contract là gì bằng hình ảnh máy bán hàng tự động của Nick Szabo, Solidity từ 2014 tới bản 0.8, khác gì backend thường, ai đang dùng, và vì sao The DAO (2016) định hình cả nghề.',
+    en: {
+      lead: 'Welcome. In most of your code, a bug means a bad afternoon: you fix it and deploy again. In this course the code holds money, anyone in the world can call it, and once deployed it usually cannot be changed. That is why smart contract work feels closer to building bridges than to building websites. This lesson explains what a smart contract is, where it came from, and the incidents that shaped how people write them today.',
+      picture: { body: '<p>Think of a <strong>vending machine</strong>. You put in the right coins, press a button, and the machine gives you a drink — no shop assistant, no negotiation. The rules are built into the machine, and they apply the same way to everyone. Now imagine the machine is installed in the middle of a public square, its wiring diagram is posted on the front, and anyone may try every button combination, day and night.</p><p>A smart contract is that machine on a blockchain: a small program whose code and stored balances are public, which runs exactly as written when someone sends it a transaction. If the wiring has a mistake, someone will eventually find the button sequence that empties it.</p>' },
+      oneLine: 'a smart contract is a program stored on a blockchain that holds state and value and runs exactly as written when called by a transaction — public, usually immutable, and executed identically by every node.',
+      what: '<p>The computer scientist <strong>Nick Szabo</strong> described smart contracts in <strong>1994</strong>, and used the vending machine as their primitive ancestor. The idea became practical with <strong>Ethereum</strong> (launched 2015), whose virtual machine, the EVM, runs contract code on every node. <strong>Solidity</strong> was proposed in <strong>2014</strong> as a language for the EVM with a syntax familiar to JavaScript and C++ developers; it is still the most widely used EVM language, next to Vyper.</p><p>The field was shaped by its failures. In <strong>June 2016</strong> an attacker used a <strong>reentrancy</strong> bug to drain about 3.6 million ETH from <strong>The DAO</strong>, a crowd-funded investment contract; Ethereum’s community responded with a hard fork, and the chain that refused it continues as Ethereum Classic. In <strong>2017</strong> a library contract used by Parity multisig wallets was accidentally destroyed, freezing the funds of the wallets that depended on it. Integer-overflow bugs in token contracts led to <strong>Solidity 0.8 (2020)</strong> checking arithmetic overflow by default. Each of these became a chapter in today’s rulebook: checks-effects-interactions, battle-tested libraries, upgrade patterns with care, and audits before money goes in — all covered in this course.</p>',
+      neighbors: [
+        { k: 'Ordinary backend code', v: 'You can patch it, roll back the database and ban an attacker. A deployed contract is public, often immutable, and every call is final — unless you designed an upgrade path in advance (Chapter 6).' },
+        { k: 'A legal contract', v: 'Written for judges, interpreted with intent and context. A smart contract is only code: it does what the code says, not what the authors meant.' },
+        { k: 'Vyper', v: 'Another EVM language with Python-like syntax and fewer features by design. Same EVM, same security issues; this course uses Solidity.' },
+        { k: 'Solana programs (Rust)', v: 'Contracts on a different chain with a different execution model. The security mindset transfers; the language and tooling do not.' },
+        { k: 'Bitcoin Script', v: 'Deliberately limited scripts for spending conditions, not general programs (seen in Blockchain Fundamentals Chapter 2).' },
+      ],
+      realWorld: [
+        { name: 'OpenZeppelin Contracts', v: 'The audited open-source library for tokens, access control and upgradeable contracts that Chapter 4 teaches you to use instead of writing your own.', src: 'https://docs.openzeppelin.com/contracts' },
+        { name: 'Uniswap', v: 'A decentralised exchange made of smart contracts; its v2 constant-product design (x·y = k) is dissected in Chapter 9.', src: 'https://docs.uniswap.org/' },
+        { name: 'Safe (formerly Gnosis Safe)', v: 'A multisig smart account: a transaction needs several owners to sign. Chapter 11 hands contract ownership to one.', src: 'https://docs.safe.global/' },
+        { name: 'Chainlink price feeds', v: 'Oracle contracts that publish off-chain prices on-chain; Chapter 9 shows how to read them safely and check staleness.', src: 'https://docs.chain.link/data-feeds' },
+        { name: 'Ethernaut', v: 'OpenZeppelin’s practice game of intentionally vulnerable contracts — the kind of legal playground this course uses for vulnerabilities.', src: 'https://ethernaut.openzeppelin.com/' },
+      ],
+      outcomes: [
+        'Write clear, safe Solidity contracts and explain storage, memory, calldata and delegatecall.',
+        'Set up a Foundry project with unit, fuzz and invariant tests.',
+        'Use OpenZeppelin correctly for tokens and access control; measure and reduce gas without trading away safety.',
+        'Design upgradeable contracts without storage collisions; sign and verify EIP-712 messages.',
+        'Recognise and fix classic vulnerabilities, run Slither and a fuzzer, and write a finding in audit format.',
+        'Explain AMMs and liquidations, build a React dApp that connects a wallet, deploy to a testnet, verify the source and transfer ownership to a multisig.',
+      ],
+      terms: [
+        { k: 'Smart contract', v: 'Program stored on a blockchain, called by transactions.' },
+        { k: 'EVM', v: 'Ethereum Virtual Machine — the stack machine every node uses to run contract code.' },
+        { k: 'Gas', v: 'The fee unit for computation and storage; every operation costs gas.' },
+        { k: 'Reentrancy', v: 'A contract calls out to another, which calls back in before the first has finished updating its state.' },
+        { k: 'Audit', v: 'An independent security review of contract code before deployment.' },
+        { k: 'Testnet (Sepolia)', v: 'A public practice network whose ether has no value — the furthest this course deploys.' },
+      ],
+      summary: [
+        'A smart contract is a public vending machine for value: code that runs exactly as written and usually cannot be patched.',
+        'Szabo named the idea in 1994; Ethereum (2015) and Solidity (proposed 2014) made it practical.',
+        'The DAO (2016), the Parity wallet freeze (2017) and overflow bugs shaped today’s rules — this course teaches them defensively.',
+      ],
+      next: '"Start here" part 2 — the jobs, what you can do after this course, and where it sits in your path.',
+    },
+    vi: {
+      lead: 'Chào bạn. Trong phần lớn code bạn viết, một lỗi nghĩa là một buổi chiều mệt: sửa rồi deploy lại. Ở khoá này, code giữ tiền, ai trên thế giới cũng gọi được nó, và đã triển khai thì thường không sửa được nữa. Vì vậy viết smart contract giống xây cầu hơn là làm website. Bài này giải thích smart contract là gì, từ đâu ra, và những sự cố đã định hình cách người ta viết chúng ngày nay.',
+      picture: { body: '<p>Hãy nghĩ tới một <strong>máy bán nước tự động</strong>. Bạn bỏ đúng tiền, bấm nút, máy nhả ra lon nước — không người bán, không mặc cả. Luật nằm sẵn trong máy và áp như nhau cho mọi người. Giờ tưởng tượng chiếc máy đặt giữa quảng trường, sơ đồ dây điện dán ngay mặt trước, và ai cũng được thử mọi tổ hợp nút cả ngày lẫn đêm.</p><p>Smart contract chính là chiếc máy đó trên blockchain: một chương trình nhỏ có code và số dư công khai, chạy đúng y như đã viết mỗi khi có người gửi giao dịch tới. Nếu sơ đồ dây có lỗi, sớm muộn sẽ có người tìm ra tổ hợp nút làm máy nhả hết tiền.</p>' },
+      oneLine: 'smart contract là chương trình lưu trên blockchain, giữ trạng thái và tài sản, chạy đúng y như đã viết khi được một giao dịch gọi — công khai, thường không sửa được, và mọi node chạy giống hệt nhau.',
+      what: '<p>Nhà khoa học máy tính <strong>Nick Szabo</strong> mô tả khái niệm smart contract năm <strong>1994</strong>, và lấy máy bán hàng tự động làm "tổ tiên thô sơ" của nó. Ý tưởng chỉ thành hiện thực với <strong>Ethereum</strong> (ra mắt 2015), nơi máy ảo EVM chạy code hợp đồng trên mọi node. <strong>Solidity</strong> được đề xuất năm <strong>2014</strong> làm ngôn ngữ cho EVM, cú pháp quen với người viết JavaScript và C++; tới nay nó vẫn là ngôn ngữ EVM phổ biến nhất, bên cạnh Vyper.</p><p>Nghề này được định hình bởi thất bại. Tháng <strong>6/2016</strong>, kẻ tấn công dùng lỗi <strong>reentrancy</strong> rút khoảng 3,6 triệu ETH khỏi <strong>The DAO</strong>, một hợp đồng gọi vốn đầu tư cộng đồng; cộng đồng Ethereum đáp lại bằng một hard fork, và chuỗi không chấp nhận fork đó tồn tại tiếp với tên Ethereum Classic. Năm <strong>2017</strong>, một hợp đồng thư viện mà ví multisig Parity dùng chung bị vô tình huỷ, làm đóng băng tiền trong các ví phụ thuộc vào nó. Các lỗi tràn số nguyên trong hợp đồng token dẫn tới việc <strong>Solidity 0.8 (2020)</strong> tự kiểm tràn số theo mặc định. Mỗi sự cố thành một điều trong "luật nghề" hôm nay: checks-effects-interactions, dùng thư viện đã được kiểm chứng, nâng cấp hợp đồng thật cẩn thận, và audit trước khi nạp tiền — tất cả đều có trong khoá này.</p>',
+      neighbors: [
+        { k: 'Code backend thường', v: 'Vá được, khôi phục database được, chặn kẻ tấn công được. Hợp đồng đã triển khai thì công khai, thường bất biến, mọi lời gọi là chốt luôn — trừ khi bạn thiết kế sẵn đường nâng cấp (Chương 6).' },
+        { k: 'Hợp đồng pháp lý', v: 'Viết cho thẩm phán đọc, được hiểu theo ý định và hoàn cảnh. Smart contract chỉ là code: nó làm đúng điều code nói, không phải điều người viết muốn nói.' },
+        { k: 'Vyper', v: 'Một ngôn ngữ EVM khác, cú pháp giống Python, cố ý ít tính năng hơn. Cùng EVM nên cùng loại lỗ hổng; khoá này dùng Solidity.' },
+        { k: 'Chương trình trên Solana (Rust)', v: 'Hợp đồng trên một chuỗi khác với mô hình thực thi khác. Tư duy bảo mật dùng lại được; ngôn ngữ và công cụ thì không.' },
+        { k: 'Bitcoin Script', v: 'Kịch bản cố ý giới hạn để đặt điều kiện tiêu tiền, không phải chương trình đa năng (đã gặp ở Chương 2 khoá Blockchain Fundamentals).' },
+      ],
+      realWorld: [
+        { name: 'OpenZeppelin Contracts', v: 'Thư viện mã nguồn mở đã được audit cho token, phân quyền và hợp đồng nâng cấp được — Chương 4 dạy dùng nó thay vì tự viết.', src: 'https://docs.openzeppelin.com/contracts' },
+        { name: 'Uniswap', v: 'Sàn phi tập trung làm hoàn toàn bằng smart contract; thiết kế tích hằng số x·y = k của bản v2 được mổ xẻ ở Chương 9.', src: 'https://docs.uniswap.org/' },
+        { name: 'Safe (tên cũ Gnosis Safe)', v: 'Tài khoản multisig: một giao dịch cần nhiều chủ cùng ký. Chương 11 chuyển quyền sở hữu hợp đồng cho một ví Safe.', src: 'https://docs.safe.global/' },
+        { name: 'Chainlink price feeds', v: 'Hợp đồng oracle đưa giá ngoài chuỗi lên chuỗi; Chương 9 chỉ cách đọc an toàn và kiểm giá cũ.', src: 'https://docs.chain.link/data-feeds' },
+        { name: 'Ethernaut', v: 'Trò chơi luyện tập của OpenZeppelin gồm các hợp đồng cố ý có lỗi — kiểu sân chơi hợp pháp mà khoá này dùng để học lỗ hổng.', src: 'https://ethernaut.openzeppelin.com/' },
+      ],
+      outcomes: [
+        'Viết hợp đồng Solidity rõ ràng, an toàn; giải thích được storage, memory, calldata và delegatecall.',
+        'Dựng dự án Foundry với unit test, fuzz test và invariant test.',
+        'Dùng OpenZeppelin đúng cách cho token và phân quyền; đo và giảm gas mà không đánh đổi an toàn.',
+        'Thiết kế hợp đồng nâng cấp được mà không đè storage; ký và kiểm chữ ký EIP-712.',
+        'Nhận diện và vá các lỗ hổng kinh điển, chạy Slither và fuzzer, viết một finding đúng chuẩn audit.',
+        'Giải thích AMM và thanh lý, dựng dApp React nối ví, triển khai lên testnet, xác minh mã nguồn và chuyển quyền cho multisig.',
+      ],
+      terms: [
+        { k: 'Smart contract', v: 'Chương trình lưu trên blockchain, được gọi bằng giao dịch.' },
+        { k: 'EVM', v: 'Máy ảo Ethereum — máy ngăn xếp mà mọi node dùng để chạy code hợp đồng.' },
+        { k: 'Gas', v: 'Đơn vị phí cho tính toán và lưu trữ; thao tác nào cũng tốn gas.' },
+        { k: 'Reentrancy', v: 'Hợp đồng gọi ra ngoài, bên kia gọi ngược vào trước khi hợp đồng đầu cập nhật xong trạng thái.' },
+        { k: 'Audit', v: 'Soát bảo mật độc lập đối với code hợp đồng trước khi triển khai.' },
+        { k: 'Testnet (Sepolia)', v: 'Mạng công khai để luyện tập, ether không có giá trị — nơi xa nhất khoá này triển khai tới.' },
+      ],
+      summary: [
+        'Smart contract là chiếc máy bán hàng công khai cho tài sản: code chạy đúng y như viết và thường không vá được.',
+        'Szabo đặt tên ý tưởng năm 1994; Ethereum (2015) và Solidity (đề xuất 2014) biến nó thành hiện thực.',
+        'The DAO (2016), vụ đóng băng ví Parity (2017) và lỗi tràn số đã định hình luật nghề hôm nay — khoá này dạy chúng theo hướng phòng thủ.',
+      ],
+      next: '"Bắt đầu tại đây" phần 2 — các nghề, học xong làm được gì, và vị trí khoá trong lộ trình.',
+    },
+  },
+  'sol-0-9-bat-dau-lo-trinh': {
+    description: 'Thiếu kỹ năng viết hợp đồng an toàn thì hỏng gì, khi nào không cần smart contract, cần nền gì, các nghề (developer, auditor, audit contest, bug bounty có luật), bản đồ khoá và chuỗi LabFlow tuỳ chọn.',
+    en: {
+      lead: 'Part 1 showed why contract code is unforgiving. This part covers what goes wrong without the right habits, when you should not write a contract at all, what to learn first, the jobs this leads to, and how the course is laid out.',
+      withoutIt: [
+        { title: 'A bug becomes a public bounty.', body: 'Contract code and balances are visible to everyone, so attackers read it the moment it is deployed. A reentrancy or access-control mistake is not a support ticket — it is an open safe. Chapter 7 studies each classic bug on intentionally vulnerable lab contracts so you learn the defence.' },
+        { title: 'Upgrades that destroy data.', body: 'Upgradeable proxies let you change logic, but a careless change to the storage layout silently overwrites existing balances. Chapter 6 shows the proxy patterns and the ERC-7201 namespaced storage that prevent this.' },
+        { title: 'One key controls everything.', body: 'If a single deployer key owns the contract and that key leaks, the attacker owns the contract. Chapter 11 moves ownership to a multisig with a timelock, the standard practice for serious projects.' },
+      ],
+      whenNot: '<p>You do <strong>not</strong> need a smart contract when one company runs the service and users already trust it: a normal backend with PostgreSQL is cheaper, faster, private and fixable. You also should not put personal data on-chain — it is public and cannot be erased. A contract earns its place when the rules must be enforced without trusting an operator: holding funds in escrow, issuing tokens, or publishing records anyone can verify. The capstone follows that logic: the LabFlow certificate contract stores only hashes and roles, while everything else stays in an ordinary database. In this course you never deploy to mainnet — only Anvil and the Sepolia testnet.</p>',
+      prereq: [
+        { href: '/courses/blockchain-fundamentals', title: 'Blockchain Fundamentals', why: 'Required: the EVM, gas and transactions (Chapter 5) and safety and law (Chapter 10).' },
+        { href: '/courses/typescript', title: 'TypeScript', why: 'Deployment scripts, viem and the dApp front end are written in TypeScript.' },
+        { href: '/courses/testing', title: 'Testing', why: 'Unit tests and the idea of properties prepare you for fuzz and invariant tests in Chapter 3.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'The security mindset — think like an attacker, defend in depth — that the audit chapters build on.' },
+      ],
+      jobs: '<p>A <strong>smart contract developer</strong> writes and tests protocol code; a <strong>security auditor</strong> reviews it at an audit firm or independently; many people start by joining <strong>public audit contests</strong> (Code4rena, Sherlock, Cantina) where findings are judged and rewarded, or by reporting bugs through <strong>bug bounty programs</strong> such as Immunefi — always inside each program’s written rules, never by attacking live contracts. Full-stack dApp developers connect wallets and contracts to React front ends and backends. Interviews usually ask you to explain reentrancy and its fixes, storage layout in proxies, how an AMM prices a swap, and to review a short contract for bugs. Chapter 12 practises these.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Finish Blockchain Fundamentals first; then follow the chapters in order — each lab extends the previous Foundry project.',
+        'Write a test before or together with every function. A contract without tests is not finished.',
+        'For every vulnerability in Chapter 7, write the failing test that shows the bug, then the fix, then the passing test.',
+        'Run labs only on Anvil, local forks or Sepolia; never try an exploit on a contract you do not own (lesson 0.2).',
+      ],
+      related: [
+        { href: '/courses/react', title: 'React', why: 'Before Chapter 10: the dApp front end uses React with wagmi and viem.' },
+        { href: '/courses/spring-boot', title: 'Spring Boot', why: 'Alongside Chapter 10: a backend that signs and issues transactions with web3j.' },
+        { href: '/courses/applied-cryptography', title: 'Applied Cryptography for Developers', why: 'Alongside Chapter 6: signatures, hashing and why ecrecover has pitfalls.' },
+        { href: '/courses/threat-modeling', title: 'Threat Modeling & Secure Design', why: 'After: structured threat modelling, which an audit starts with.' },
+      ],
+      projects: [
+        'Soulbound lab-completion certificates for LabFlow (ERC-721 + ERC-5192) with tests and a self-audit report (the capstone).',
+        'An ERC-4626 savings vault with fuzz and invariant tests that prove shares and assets always add up.',
+        'An escrow contract for freelance jobs with a deadline, a dispute window and pull payments.',
+        'A token with EIP-2612 permit and a small React page that signs the permit off-chain.',
+        'A write-up of five Ethernaut or Damn Vulnerable DeFi levels solved locally, each with root cause and fix.',
+      ],
+      summary: [
+        'Without safe habits, contract bugs become public bounties, upgrades wipe data and one leaked key loses everything.',
+        'Learn Blockchain Fundamentals first; React, Spring Boot and Threat Modeling fit alongside and after.',
+        'Jobs: contract developer, auditor, audit contests and bug bounties within the rules, full-stack dApp developer.',
+      ],
+      next: 'Lesson 0.1 — if you took Blockchain Fundamentals: the EVM, gas, accounts and tokens in one page.',
+    },
+    vi: {
+      lead: 'Phần 1 cho thấy code hợp đồng không tha lỗi. Phần này nói thiếu thói quen đúng thì hỏng gì, khi nào hoàn toàn không nên viết hợp đồng, cần học gì trước, nghề nào đang chờ, và khoá được sắp xếp ra sao.',
+      withoutIt: [
+        { title: 'Một lỗi thành tiền thưởng công khai.', body: 'Code và số dư của hợp đồng ai cũng thấy, nên kẻ tấn công đọc nó ngay khi vừa triển khai. Một lỗi reentrancy hay phân quyền không phải là một ticket hỗ trợ — đó là một két sắt để mở. Chương 7 học từng lỗi kinh điển trên hợp đồng lab cố ý có lỗi để bạn biết cách phòng.' },
+        { title: 'Nâng cấp làm mất dữ liệu.', body: 'Proxy nâng cấp được cho phép đổi logic, nhưng đổi bố cục storage cẩu thả sẽ âm thầm ghi đè số dư đang có. Chương 6 dạy các mẫu proxy và storage theo namespace ERC-7201 để tránh điều này.' },
+        { title: 'Một khoá điều khiển tất cả.', body: 'Nếu một khoá deployer duy nhất sở hữu hợp đồng và khoá đó lộ, kẻ tấn công sở hữu luôn hợp đồng. Chương 11 chuyển quyền sở hữu sang multisig có timelock — cách làm chuẩn của các dự án nghiêm túc.' },
+      ],
+      whenNot: '<p>Bạn <strong>không</strong> cần smart contract khi một công ty vận hành dịch vụ và người dùng đã tin họ: backend thường với PostgreSQL rẻ hơn, nhanh hơn, riêng tư và sửa được. Cũng không được đưa dữ liệu cá nhân lên chuỗi — nó công khai và không xoá được. Hợp đồng chỉ đáng dùng khi luật phải được thực thi mà không cần tin bên vận hành: giữ tiền ký quỹ, phát hành token, hoặc công bố bản ghi ai cũng kiểm được. Dự án cuối khoá theo đúng lối nghĩ đó: hợp đồng chứng chỉ LabFlow chỉ lưu hash và vai trò, mọi thứ khác nằm trong database bình thường. Trong khoá này bạn không bao giờ triển khai lên mainnet — chỉ Anvil và testnet Sepolia.</p>',
+      prereq: [
+        { href: '/courses/blockchain-fundamentals', title: 'Blockchain Fundamentals', why: 'Bắt buộc: EVM, gas và giao dịch (Chương 5), an toàn và pháp lý (Chương 10).' },
+        { href: '/courses/typescript', title: 'TypeScript', why: 'Script triển khai, viem và giao diện dApp đều viết bằng TypeScript.' },
+        { href: '/courses/testing', title: 'Testing', why: 'Unit test và khái niệm thuộc tính chuẩn bị cho fuzz test và invariant test ở Chương 3.' },
+        { href: '/courses/web-security', title: 'Web Security', why: 'Tư duy bảo mật — nghĩ như kẻ tấn công, phòng thủ nhiều lớp — nền cho các chương audit.' },
+      ],
+      jobs: '<p><strong>Smart contract developer</strong> viết và kiểm thử code giao thức; <strong>auditor bảo mật</strong> soát code ở công ty audit hoặc làm độc lập; nhiều người bắt đầu bằng <strong>audit contest công khai</strong> (Code4rena, Sherlock, Cantina), nơi finding được chấm và thưởng, hoặc báo lỗi qua <strong>chương trình bug bounty</strong> như Immunefi — luôn trong luật chơi đã viết của từng chương trình, không bao giờ tấn công hợp đồng đang chạy. Lập trình viên dApp full-stack nối ví và hợp đồng vào giao diện React và backend. Phỏng vấn thường hỏi: reentrancy là gì và vá thế nào, bố cục storage trong proxy, AMM định giá một lần đổi ra sao, và cho bạn soát lỗi một hợp đồng ngắn. Chương 12 luyện đúng các câu này.</p>',
+      roadmap: true,
+      studyPlan: [
+        'Học xong Blockchain Fundamentals trước; sau đó theo đúng thứ tự chương — lab sau dựng tiếp trên dự án Foundry của lab trước.',
+        'Viết test trước hoặc cùng lúc với mỗi hàm. Hợp đồng chưa có test là chưa xong.',
+        'Với mỗi lỗ hổng ở Chương 7: viết test thất bại cho thấy lỗi, rồi bản vá, rồi test chạy qua.',
+        'Chỉ chạy lab trên Anvil, fork cục bộ hoặc Sepolia; không bao giờ thử khai thác hợp đồng không phải của mình (bài 0.2).',
+      ],
+      related: [
+        { href: '/courses/react', title: 'React', why: 'Trước Chương 10: giao diện dApp dùng React với wagmi và viem.' },
+        { href: '/courses/spring-boot', title: 'Spring Boot', why: 'Học kèm Chương 10: backend ký và phát giao dịch bằng web3j.' },
+        { href: '/courses/applied-cryptography', title: 'Mật mã học ứng dụng', why: 'Học kèm Chương 6: chữ ký, hash và vì sao ecrecover có bẫy.' },
+        { href: '/courses/threat-modeling', title: 'Threat Modeling & Secure Design', why: 'Học sau: mô hình hoá mối đe doạ bài bản — bước mở đầu của mọi buổi audit.' },
+      ],
+      projects: [
+        'Chứng chỉ hoàn thành lab không chuyển nhượng cho LabFlow (ERC-721 + ERC-5192) kèm test và báo cáo tự audit (dự án cuối khoá).',
+        'Kho tiết kiệm ERC-4626 với fuzz test và invariant test chứng minh share và tài sản luôn khớp.',
+        'Hợp đồng ký quỹ cho việc freelance có hạn chót, thời gian khiếu nại và rút tiền kiểu pull.',
+        'Một token có permit EIP-2612 và trang React nhỏ ký permit ngoài chuỗi.',
+        'Bài viết giải năm màn Ethernaut hoặc Damn Vulnerable DeFi chạy cục bộ, mỗi màn có nguyên nhân gốc và cách vá.',
+      ],
+      summary: [
+        'Thiếu thói quen an toàn thì lỗi hợp đồng thành tiền thưởng công khai, nâng cấp xoá dữ liệu, lộ một khoá là mất tất cả.',
+        'Học trước Blockchain Fundamentals; React, Spring Boot và Threat Modeling hợp để học kèm và học sau.',
+        'Nghề: contract developer, auditor, audit contest và bug bounty đúng luật, lập trình viên dApp full-stack.',
+      ],
+      next: 'Bài 0.1 — nếu đã học Blockchain Fundamentals: EVM, gas, tài khoản và token trong một trang.',
+    },
+  },
+};

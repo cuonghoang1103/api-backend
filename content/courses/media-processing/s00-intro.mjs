@@ -97,6 +97,19 @@ export default {
 </div>
 <h3>The map</h3>
 <p>Chapters 1-2 are Sharp (images). Chapters 3-4 are FFmpeg (video, then audio). Chapter 5 assembles the pipeline. Chapter 6 is cost. Chapters 7-8 are streaming and live. Chapter 9 is diagnosis, and Chapter 10 is the wrap-up plus a final exam. Two real bugs in this codebase — a shell-injection RCE and a loudness filter that did nothing — were found while writing it; they are in Chapters 3 and 4.</p>
+<h3>What you need before this course</h3>
+<a class="link-card lien-ket-cheo" href="/courses/nodejs" target="_blank" rel="noopener"><span class="lc-ico">🟩</span><span class="lc-body"><span class="lc-title">Node.js</span><span class="lc-sub">Every lab is a Node.js backend receiving an upload — know routes, streams and async/await first.</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/linux-bash" target="_blank" rel="noopener"><span class="lc-ico">🐧</span><span class="lc-body"><span class="lc-title">Linux &amp; Bash</span><span class="lc-sub">FFmpeg is a command-line tool; you will read and run its commands in a terminal.</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/object-storage" target="_blank" rel="noopener"><span class="lc-ico">🪣</span><span class="lc-body"><span class="lc-title">Object Storage</span><span class="lc-sub">Where the processed files end up — buckets, keys and presigned URLs.</span></span></a>
+<h3>Real systems doing exactly this</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Netflix</span><span class="v">Encodes every title at several qualities and picks the encoding settings per title — the idea behind Chapter 6’s cost/quality trade-off. <a href="https://netflixtechblog.com/per-title-encode-optimization-7e99442b62a2" target="_blank" rel="noopener">(Source)</a></span></div>
+  <div class="kv"><span class="k">Cloudflare Images</span><span class="v">Resizes and converts images on demand at the edge — the "on-demand" architecture in lesson 0.2. <a href="https://developers.cloudflare.com/images/" target="_blank" rel="noopener">(Source)</a></span></div>
+  <div class="kv"><span class="k">Next.js &lt;Image&gt;</span><span class="v">Optimises images on the server and serves modern formats such as WebP/AVIF; self-hosted Next.js uses Sharp for it. <a href="https://nextjs.org/docs/app/api-reference/components/image" target="_blank" rel="noopener">(Source)</a></span></div>
+  <div class="kv"><span class="k">This website</span><span class="v">Avatars, post photos, videos and music on cuongthai.com go through Sharp and FFmpeg in this very codebase — the two real bugs above were found there.</span></div>
+</div>
+<h3>Where this leads</h3>
+<p>Media processing is daily work for backend developers on any product with uploads (social, e-commerce, learning, chat), and a specialty of its own in video platforms and streaming. Learn alongside <a href="/courses/background-jobs">Background Jobs</a> (Chapter 5 moves heavy work to a queue) and after it <a href="/courses/nextjs">Next.js</a> image optimisation and <a href="/courses/observability-monitoring">Observability</a> to watch CPU and queue length in production.</p>
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol><li>Install the tools you will use all course: <code>npm i sharp</code> in a scratch folder, and check FFmpeg with <code>ffmpeg -version</code> (install it if missing).</li><li>Run a one-liner that proves both work: print the Sharp and libvips versions, then print the FFmpeg version.</li><li>Draw the five-stage pipeline from memory and label, for a photo upload, what happens at each stage.</li></ol>
 <pre><code class="language-bash">node -e "const s=require('sharp');console.log('sharp',require('sharp/package.json').version,'libvips',s.versions.vips)"</code></pre>
@@ -132,6 +145,19 @@ export default {
 </div>
 <h3>Bản đồ</h3>
 <p>Chương 1-2 là Sharp (ảnh). Chương 3-4 là FFmpeg (video, rồi âm thanh). Chương 5 lắp ráp pipeline. Chương 6 là chi phí. Chương 7-8 là streaming và live. Chương 9 là chẩn đoán, và Chương 10 là tổng kết cộng một bài thi cuối. Hai bug thật trong codebase này — một RCE do injection shell và một bộ lọc độ to không làm gì — được tìm ra khi đang viết khoá; chúng nằm ở Chương 3 và 4.</p>
+<h3>Cần biết gì trước khi học khoá này</h3>
+<a class="link-card lien-ket-cheo" href="/courses/nodejs" target="_blank" rel="noopener"><span class="lc-ico">🟩</span><span class="lc-body"><span class="lc-title">Node.js</span><span class="lc-sub">Mọi lab là một backend Node.js nhận upload — cần biết route, stream và async/await trước.</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/linux-bash" target="_blank" rel="noopener"><span class="lc-ico">🐧</span><span class="lc-body"><span class="lc-title">Linux &amp; Bash</span><span class="lc-sub">FFmpeg là công cụ dòng lệnh; bạn sẽ đọc và chạy lệnh của nó trong terminal.</span></span></a>
+<a class="link-card lien-ket-cheo" href="/courses/object-storage" target="_blank" rel="noopener"><span class="lc-ico">🪣</span><span class="lc-body"><span class="lc-title">Object Storage</span><span class="lc-sub">Nơi các tệp đã xử lý được cất — bucket, key và presigned URL.</span></span></a>
+<h3>Hệ thống thật đang làm đúng việc này</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Netflix</span><span class="v">Mã hoá mỗi phim ở nhiều mức chất lượng và chọn thông số mã hoá riêng cho từng phim — ý tưởng đứng sau bài toán chi phí/chất lượng ở Chương 6. <a href="https://netflixtechblog.com/per-title-encode-optimization-7e99442b62a2" target="_blank" rel="noopener">(Nguồn)</a></span></div>
+  <div class="kv"><span class="k">Cloudflare Images</span><span class="v">Đổi kích thước và định dạng ảnh theo yêu cầu ngay ở edge — kiến trúc "on-demand" trong bài 0.2. <a href="https://developers.cloudflare.com/images/" target="_blank" rel="noopener">(Nguồn)</a></span></div>
+  <div class="kv"><span class="k">Next.js &lt;Image&gt;</span><span class="v">Tối ưu ảnh ở server và trả định dạng mới như WebP/AVIF; Next.js tự host dùng Sharp cho việc này. <a href="https://nextjs.org/docs/app/api-reference/components/image" target="_blank" rel="noopener">(Nguồn)</a></span></div>
+  <div class="kv"><span class="k">Chính trang web này</span><span class="v">Ảnh đại diện, ảnh bài viết, video và nhạc trên cuongthai.com đi qua Sharp và FFmpeg trong đúng codebase này — hai bug thật nói ở trên được tìm ra ở đó.</span></div>
+</div>
+<h3>Học xong đi về đâu</h3>
+<p>Xử lý media là việc hằng ngày của lập trình viên backend ở mọi sản phẩm có upload (mạng xã hội, thương mại điện tử, học trực tuyến, chat), và là một chuyên môn riêng ở các nền tảng video, streaming. Học kèm <a href="/courses/background-jobs">Background Jobs</a> (Chương 5 đẩy việc nặng vào hàng đợi), học sau là tối ưu ảnh của <a href="/courses/nextjs">Next.js</a> và <a href="/courses/observability-monitoring">Observability</a> để theo dõi CPU và độ dài hàng đợi trên production.</p>
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol><li>Cài các công cụ bạn dùng suốt khoá: <code>npm i sharp</code> trong một thư mục nháp, và kiểm FFmpeg bằng <code>ffmpeg -version</code> (cài nếu thiếu).</li><li>Chạy một dòng chứng minh cả hai chạy được: in phiên bản Sharp và libvips, rồi in phiên bản FFmpeg.</li><li>Vẽ lại pipeline năm chặng từ trí nhớ và gán nhãn, với một upload ảnh, mỗi chặng xảy ra gì.</li></ol>
 <pre><code class="language-bash">node -e "const s=require('sharp');console.log('sharp',require('sharp/package.json').version,'libvips',s.versions.vips)"</code></pre>

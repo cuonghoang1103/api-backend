@@ -5,6 +5,7 @@
  * ⚠️ KHÔNG backtick trần trong content (dùng &#96;); `${` trong mã mẫu viết \${ ; gạch chéo ngược viết \\
  */
 import { gallery, slide } from './_slides.mjs';
+import BAT_DAU from './s00-bat-dau.mjs';   // 21/12/2026: bài "Bắt đầu tại đây" đứng đầu Mục 0
 
 const SLIDES = [
   [1, 'Bìa'],
@@ -27,6 +28,7 @@ export default {
   title: 'Section 0 — Starting your creator journey|||Mục 0 — Bắt đầu hành trình creator',
   description: 'Creator là gì, video trực tuyến đã đi từ đâu tới đâu, đồ nghề bạn đang có nên làm việc gì, quy trình sản xuất 10 bước — và vì sao thói quen quay một lèo 30 phút đang làm khó bạn.',
   lessons: [
+    BAT_DAU,
     /* ─────────────────── 0.0 slide bài giảng ─────────────────── */
     {
       title: '0.0 — Section 0 in 14 slides|||0.0 — Mục 0 trong 14 slide',

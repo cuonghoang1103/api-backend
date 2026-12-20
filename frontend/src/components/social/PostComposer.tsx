@@ -556,7 +556,7 @@ export function PostComposer() {
         //   when the user focuses the textarea rather than snapping
         //   open like a modal.
         transition={{ layout: { type: 'spring', stiffness: 280, damping: 28 } }}
-        className="overflow-hidden rounded-3xl"
+        className="ct-soan-bai overflow-hidden rounded-3xl"
         style={{
           background: 'var(--bg-card)',
           border: isExpanded ? '1px solid rgba(139,92,246,0.3)' : '1px solid var(--border-color)',
@@ -569,7 +569,7 @@ export function PostComposer() {
       >
         {/* Top accent */}
         <div
-          className="absolute inset-x-0 top-0 h-px"
+          className="ct-bai__vach absolute inset-x-0 top-0 h-px"
           style={{
             background: isExpanded
               ? 'linear-gradient(90deg, #8B5CF6, #06b6d4)'

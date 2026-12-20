@@ -1,4 +1,5 @@
 'use client';
+import { laUiV2 } from '@/lib/uiV2';
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
@@ -90,7 +91,7 @@ export default function ChatInfoPanel({
     statusLine = '';
   } else if (isOnline) {
     statusLine = 'Đang hoạt động';
-  } else if (presenceInfo?.lastSeen) {
+  } else if (presenceInfo?.lastSeen && !laUiV2()) {
     statusLine = `Hoạt động ${formatDistanceToNow(new Date(presenceInfo.lastSeen), { addSuffix: true, locale: vi })}`;
   } else {
     statusLine = 'Ngoại tuyến';

@@ -11,6 +11,12 @@ export const UI_V2_BOOT_SCRIPT = `try{var u=document.documentElement,m=location.
  * mới (đo được: trang chủ rơi về giao diện cũ). Chủ đề sáng/tối tự gắn lại nhờ ThemeProvider; `ui-v2` thì chưa ai gắn lại.
  * Chỉ chạy ở trình duyệt, sau khi gắn.
  */
+/** Đọc nhanh lớp `ui-v2` trên <html> ở trình duyệt (máy chủ ⇒ false). Dùng cho chữ phụ không cần hook,
+ *  vd. bỏ "Hoạt động N phút trước" dưới ui-v2 (user chốt 20/12/2026: chỉ hiện "đang online"). */
+export function laUiV2(): boolean {
+  return typeof document !== 'undefined' && document.documentElement.classList.contains('ui-v2');
+}
+
 export function apLopUiV2(): boolean {
   let bat = UI_V2_DEFAULT;
   try {

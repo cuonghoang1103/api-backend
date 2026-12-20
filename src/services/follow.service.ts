@@ -37,6 +37,8 @@ export interface PublicProfileEnhanced {
   lastActiveAt: Date | null;
   followerCount: number;
   followingCount: number;
+  /** Số bài người XEM được phép thấy (xem getEnhancedPublicProfile). */
+  postCount: number;
   isFollowing: boolean;
   // Two-way friend relationship between the viewer and this user.
   // 'none' for logged-out viewers. Independent of isFollowing.
@@ -153,6 +155,20 @@ export async function getEnhancedPublicProfile(targetId: number, viewerId?: numb
     viewerId ? getStatus(viewerId, targetId) : Promise.resolve<FriendStatus>('none'),
   ]);
   const presence = presenceFor(await loadPresenceViewer(viewerId, [targetId]), user);
+  // Số bài đăng cho thẻ hồ sơ / dải chỉ số (20/12/2026). Đếm ĐÚNG những bài người xem được phép thấy — cùng luật với
+  // `buildPostVisibilityWhere` (social.service): chủ trang thấy hết, bạn bè thấy PUBLIC + FRIENDS, còn lại chỉ PUBLIC.
+  // Không đếm theo luật đó thì con số tự lộ số bài riêng tư.
+  const postCount = await prisma.socialPost.count({
+    where: {
+      authorId: targetId,
+      status: 'PUBLISHED',
+      ...(viewerId === targetId
+        ? {}
+        : friendStatus === 'friends'
+          ? { visibility: { in: ['PUBLIC', 'FRIENDS'] } }
+          : { visibility: 'PUBLIC' }),
+    },
+  });
 
   const profile = user.profile;
   return {
@@ -172,6 +188,7 @@ export async function getEnhancedPublicProfile(targetId: number, viewerId?: numb
     lastActiveAt: presence.lastActiveAt,
     followerCount,
     followingCount,
+    postCount,
     isFollowing: !!isFollowingRow,
     friendStatus,
     // ─── Extended profile (User-level) ──────────────────

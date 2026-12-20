@@ -1,4 +1,5 @@
 'use client';
+import { TheHoSo } from '@/components/common/hoSo/TheHoSo';
 
 /**
  * A single person row/card used across the /friends page tabs
@@ -167,10 +168,12 @@ export default function PersonCard({
   if (layout === 'row') {
     return (
       <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-2.5">
+        <TheHoSo userId={person.id} chamDeMo>
         <Link href={`/profile/${person.id}`} className="relative shrink-0">
           <SafeAvatar src={person.avatarUrl} alt={name} seed={person.username} size={44} rounded="full" />
           {person.isOnline && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#0e1218] bg-emerald-400" />}
         </Link>
+        </TheHoSo>
         <Link href={`/profile/${person.id}`} className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-text-primary">{name}</p>
           <p className="truncate text-[11px] text-text-muted">@{person.username}</p>

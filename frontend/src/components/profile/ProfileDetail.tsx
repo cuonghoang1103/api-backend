@@ -39,6 +39,8 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { getBot } from '@/lib/botRegistry';
 import { BotProfileBanner } from '@/components/profile/BotProfileBanner';
+import { useUiV2 } from '@/lib/useUiV2';
+import { DauTichXacMinh, NhanVaiTro, vaiTroTu } from '@/components/common/hoSo/NhanVaiTro';
 import { getCroppedImg, type PixelCrop } from './cropImage';
 
 // Dynamic imports — heavy client components
@@ -86,6 +88,8 @@ interface ExtendedProfile {
   lastActiveAt?: string | null;
   createdAt?: string;
   isPro?: boolean;
+  roles?: string[];
+  postCount?: number;
 }
 
 const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
@@ -112,6 +116,7 @@ const mainTabs: { id: MainTab; label: string }[] = [
 export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) {
   const params = useParams<{ id: string }>();
   const id = propUserId ?? Number(params?.id);
+  const uiV2 = useUiV2();
   const { user: currentUser, updateProfile: updateAuthProfile } = useAuthStore();
   const queryClient = useQueryClient();
 
@@ -808,7 +813,7 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
 
   // ─── Render ───────────────────────────────────────────────────
   return (
-    <div className="w-full pb-10">
+    <div className="ct-xa-hoi ct-ho-so w-full pb-10">
       {previewPublic && (
         <div className="sticky top-[var(--app-nav-h)] z-[31] bg-[var(--accent-color)] text-white text-sm">
           <div className="mx-auto max-w-[1100px] px-4 h-10 flex items-center justify-between gap-3">
@@ -888,16 +893,23 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
 
                 {/* Tên + số người theo dõi + mặt người theo dõi */}
                 <div ref={nameRef} className="flex-1 min-w-0 w-full text-center lg:text-left lg:pb-3">
-                  <h1 className="text-[28px] lg:text-[32px] leading-tight font-bold text-text-primary break-words">{ten}</h1>
+                  <h1 className="text-[28px] lg:text-[32px] leading-tight font-bold text-text-primary break-words">{ten}{uiV2 && !bot && vaiTroTu(p.roles, p.isPro).includes('admin') && <span className="ml-2 inline-flex align-middle"><DauTichXacMinh cao={24} /></span>}</h1>
                   <p className="text-[15px] text-text-secondary">
                     @{p.username}
                     {online && !isOwn && <span className="ml-2 inline-flex items-center gap-1 text-[#31a24c] font-medium"><span className="h-2 w-2 rounded-full bg-[#31a24c]" />Đang hoạt động</span>}
-                    {hoatDongLuc && <span className="ml-2 text-text-muted">· Hoạt động {hoatDongLuc}</span>}
+                    {/* ui-v2 (user chốt 20/12/2026): chỉ hiện "Đang hoạt động", KHÔNG hiện giờ hoạt động lần cuối. */}
+                    {hoatDongLuc && !uiV2 && <span className="ml-2 text-text-muted">· Hoạt động {hoatDongLuc}</span>}
                   </p>
+                  {uiV2 && !bot && (
+                    <div className="mt-1.5 flex flex-wrap items-center justify-center lg:justify-start gap-1">
+                      {vaiTroTu(p.roles, p.isPro).map((v) => <NhanVaiTro key={v} vaiTro={v} />)}
+                    </div>
+                  )}
                   <div className="mt-1 flex items-center justify-center lg:justify-start gap-1.5 text-[15px] text-text-secondary flex-wrap">
                     <button onClick={() => { setFriendsSub('followers'); goTab('friends'); }} className="hover:underline"><strong className="text-text-primary font-semibold">{p.followerCount ?? 0}</strong> người theo dõi</button>
                     <span aria-hidden>•</span>
                     <button onClick={() => { setFriendsSub('following'); goTab('friends'); }} className="hover:underline"><strong className="text-text-primary font-semibold">{p.followingCount ?? 0}</strong> đang theo dõi</button>
+                    {uiV2 && p.postCount != null && (<><span aria-hidden>•</span><span><strong className="text-text-primary font-semibold">{p.postCount}</strong> bài viết</span></>)}
                   </div>
                   {friends.length > 0 && (
                     <div className="mt-2 flex justify-center lg:justify-start -space-x-2">

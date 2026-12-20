@@ -35,6 +35,7 @@ import { useFeedHasNew } from '@/hooks/useFeedHasNew';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, Loader2, Search, Sparkles, Users, X, RotateCw } from 'lucide-react';
 import SocialBackground from '@/components/social/SocialBackground';
+import { useUiV2 } from '@/lib/useUiV2';
 import TheaterMode from '@/components/social/TheaterMode';
 import { isScrollLocked } from '@/lib/scrollLock';
 import { playPop } from '@/lib/uiSound';
@@ -48,6 +49,7 @@ const SERIES_BY_CATEGORY: Record<string, { slug: string; icon: string }> = {
 };
 
 export default function SocialPage() {
+  const uiV2 = useUiV2();
   // Subscribe only to the fields this page renders (with a shallow compare)
   // so unrelated store writes don't re-render the whole feed. Behaviour is
   // unchanged: `posts` is replaced immutably on every mutation, so its
@@ -614,8 +616,9 @@ export default function SocialPage() {
   }, [displayPosts, isLoadingMore]);
 
   return (
-    <main className="min-h-screen pt-16" style={{ background: 'var(--bg-primary)' }}>
-      <SocialBackground />
+    <main className="ct-xa-hoi min-h-screen pt-16" style={{ background: 'var(--bg-primary)' }}>
+      {/* ui-v2: bỏ nền canvas bong bóng + quầng sáng — trang đọc bài cần nền phẳng (và đỡ tốn CPU). */}
+      {!uiV2 && <SocialBackground />}
 
       {/* Behavior 1 — pull-to-refresh panda spinner (touch + desktop wheel). */}
       {(pullY > 0 || refreshing) && (
@@ -656,14 +659,14 @@ export default function SocialPage() {
         style={{ background: 'transparent' }}
       />
 
-      {/* Ambient glow - dark mode only */}
-      <div
+      {/* Ambient glow - dark mode only (ui-v1) */}
+      {!uiV2 && <div
         className="pointer-events-none fixed inset-0 z-[1] theme-dark-only"
         style={{
           background:
             'radial-gradient(ellipse 800px 600px at 50% 0%, rgba(139, 92, 246, 0.06) 0%, transparent 70%), radial-gradient(ellipse 600px 400px at 80% 50%, rgba(6, 182, 212, 0.04) 0%, transparent 60%)',
         }}
-      />
+      />}
 
       {/* 3-column layout:
           - Left rail: navigation icons (hidden on small screens)

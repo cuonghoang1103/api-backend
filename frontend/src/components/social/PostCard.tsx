@@ -35,6 +35,7 @@ import { cn } from '@/lib/utils';
 import { linkifyToNodes } from '@/lib/linkify';
 import { playPop } from '@/lib/uiSound';
 import SmartImage from '@/components/ui/SmartImage';
+import { TheHoSo } from '@/components/common/hoSo/TheHoSo';
 import { getFeedSound, setFeedSound, subscribeFeedSound } from '@/lib/feedVideoSound';
 import type { SocialPost, SocialComment, SocialMedia, ReactionType, ReactionBreakdown, FeedCollection, FeedPostSaveContext, FeedSaveResult } from '@/types/social';
 import { REACTION_META, REACTION_PICKER_ORDER, WOW_META, EMPTY_REACTION_BREAKDOWN } from '@/types/social';
@@ -924,7 +925,7 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
       className={cn(
         // Mobile: edge-to-edge (no side rounding/border, thin top+bottom
         // dividers) like the Facebook feed. ≥sm: rounded bordered card.
-        'post-card-frame group relative rounded-none border-y border-x-0 border-[color:var(--border-color)] sm:rounded-3xl sm:border-x',
+        'post-card-frame ct-bai group relative rounded-none border-y border-x-0 border-[color:var(--border-color)] sm:rounded-3xl sm:border-x',
         // Default: clip overflow so rounded corners + shadows stay clean.
         // Open menu: escape the card boundary so dropdowns can
         // overlay the NEXT post in the feed.
@@ -941,9 +942,9 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
         background: 'var(--bg-card)',
       }}
     >
-      {/* Top accent line */}
+      {/* Top accent line (ui-v2 ẩn bằng .ct-bai__vach) */}
       <div
-        className="absolute inset-x-0 top-0 h-px"
+        className="ct-bai__vach absolute inset-x-0 top-0 h-px"
         style={{
           background: 'linear-gradient(90deg, transparent, rgba(139,92,246,0.4), rgba(6,182,212,0.4), transparent)',
         }}
@@ -968,9 +969,11 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
                 in a Link so the entire avatar+name cluster is one
                 affordance; we add a `stopPropagation` so the card
                 body itself doesn't get a click-through. */}
+            {/* ui-v2: rê chuột (desktop) / chạm ảnh (điện thoại) ⇒ thẻ hồ sơ. ui-v1: TheHoSo trả nguyên children. */}
+            <TheHoSo userId={authorId} chamDeMo>
             <Link
               href={isAuthor ? '/profile' : `/profile/${authorId ?? ''}`}
-              className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-violet-500/20 transition-transform hover:scale-105"
+              className="ct-bai__anh relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-full ring-2 ring-violet-500/20 transition-transform hover:scale-105"
               aria-label={`Xem trang cá nhân của ${authorDisplay}`}
             >
               <SmartImage
@@ -983,10 +986,12 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
                 className="h-full w-full object-cover"
               />
             </Link>
+            </TheHoSo>
 
             {/* Name + time + visibility */}
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 flex-wrap">
+                <TheHoSo userId={authorId} className="inline-flex min-w-0">
                 <Link
                   href={isAuthor ? '/profile' : `/profile/${authorId ?? ''}`}
                   className="font-semibold text-text-primary truncate hover:underline"
@@ -994,6 +999,7 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
                 >
                   {authorDisplay}
                 </Link>
+                </TheHoSo>
                 {isAdmin && !isAuthor && (
                   <span
                     className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-md"
@@ -3361,12 +3367,14 @@ function CommentItem({
       className="flex gap-2.5 group"
     >
       <ProAvatarRing isPro={commentPro} size="sm">
+        <TheHoSo userId={commentUserId} chamDeMo>
         <Link
           href={commentUserId === (useAuthStore.getState().user as any)?.id ? '/profile' : `/profile/${commentUserId ?? ''}`}
           className="h-8 w-8 flex-shrink-0 overflow-hidden rounded-full transition-transform hover:scale-110 block"
         >
           <SmartImage src={avatar} alt={display} loading="lazy" decoding="async" width={32} height={32} className="h-8 w-8 flex-shrink-0 rounded-full object-cover" />
         </Link>
+        </TheHoSo>
       </ProAvatarRing>
       <div className="flex-1 min-w-0">
         <div
@@ -3374,12 +3382,14 @@ function CommentItem({
           style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-light)' }}
         >
           <span className="inline-flex items-center gap-1.5 flex-wrap">
+            <TheHoSo userId={commentUserId} className="inline-flex min-w-0">
             <Link
               href={commentUserId === (useAuthStore.getState().user as any)?.id ? '/profile' : `/profile/${commentUserId ?? ''}`}
               className="text-xs font-semibold text-text-primary hover:underline"
             >
               {display}
             </Link>
+            </TheHoSo>
             <ProTag isPro={commentPro} />
           </span>
           {comment.content ? (

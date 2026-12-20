@@ -1,4 +1,5 @@
 'use client';
+import { laUiV2 } from '@/lib/uiV2';
 
 import { useEffect, useRef, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -543,7 +544,7 @@ function ThreadHeader({
 
   const statusText = presence?.online
     ? 'Đang hoạt động'
-    : presence && presence.lastSeen > 0
+    : presence && presence.lastSeen > 0 && !laUiV2()
       ? `Hoạt động ${formatDistanceToNow(new Date(presence.lastSeen), { addSuffix: false, locale: vi })} trước`
       : 'Ngoại tuyến';
 

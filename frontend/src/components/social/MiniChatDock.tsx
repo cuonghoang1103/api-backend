@@ -1,4 +1,5 @@
 'use client';
+import { laUiV2 } from '@/lib/uiV2';
 
 import {
   Component,
@@ -650,7 +651,7 @@ function ChatWindow({
     ? 'đang nhập…'
     : isPeerOnline
       ? 'Đang hoạt động'
-      : peerLastSeen > 0
+      : peerLastSeen > 0 && !laUiV2()
         ? `Hoạt động ${thoiGianTruoc(peerLastSeen)}`
         : '';
 

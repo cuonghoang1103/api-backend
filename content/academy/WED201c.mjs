@@ -12,6 +12,7 @@ export default {
   semester: { code: 'FPTU_Hola3', name: 'Kỳ 3', ordinal: 5 },
   course: {
     courseCode: 'WED201c',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/WED201c.webp',
     slug: 'web-design',
     title: 'Web Design',
     level: 'BEGINNER',

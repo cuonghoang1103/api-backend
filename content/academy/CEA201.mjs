@@ -54,6 +54,7 @@ export default {
   semester: { code: 'KY1', name: 'Kỳ 1', ordinal: 1 },
   course: {
     courseCode: 'CEA201',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/CEA201.webp',
     slug: 'computer-organization-and-architecture',
     title: 'Computer Organization and Architecture',
     level: 'BEGINNER',

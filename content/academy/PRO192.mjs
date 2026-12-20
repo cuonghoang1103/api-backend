@@ -32,6 +32,7 @@ export default {
   semester: { code: 'KY2', name: 'Kỳ 2', ordinal: 2 },
   course: {
     courseCode: 'PRO192',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/PRO192.webp',
     slug: 'object-oriented-programming',
     title: 'Object-Oriented Programming',
     level: 'BEGINNER',

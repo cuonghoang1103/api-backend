@@ -12,6 +12,7 @@ export default {
   semester: { code: 'KY1', name: 'Kỳ 1', ordinal: 1 },
   course: {
     courseCode: 'CSI104',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/CSI104.webp',
     slug: 'introduction-to-computer-science',
     title: 'Introduction to Computer Science',
     level: 'BEGINNER',

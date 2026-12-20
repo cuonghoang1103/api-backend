@@ -26,6 +26,7 @@ export default {
   semester: { code: 'KY1', name: 'Kỳ 1', ordinal: 1 },
   course: {
     courseCode: 'SSL101c',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/SSL101c.webp',
     slug: 'academic-skills-for-university-success',
     title: 'Academic Skills for University Success',
     level: 'BEGINNER',

@@ -34,6 +34,7 @@ export default {
   semester: { code: 'KY1', name: 'Kỳ 1', ordinal: 1 },
   course: {
     courseCode: 'PRF192',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/PRF192.webp',
     title: 'Programming Fundamentals',
     level: 'BEGINNER',
     language: 'Vietnamese',

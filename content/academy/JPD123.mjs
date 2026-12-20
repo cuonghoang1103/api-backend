@@ -13,6 +13,7 @@ const SPEC = {
   semester: { code: 'FPTU_Hola4', name: 'Kỳ 4', ordinal: 6 },
   course: {
     courseCode: 'JPD123',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/JPD123.webp',
     slug: 'elementary-japanese-1-a12',
     title: 'Elementary Japanese 1 (A1.2)',
     level: 'BEGINNER',

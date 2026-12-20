@@ -11,6 +11,7 @@ export default {
   semester: { code: 'FPTU_Hola4', name: 'Kỳ 4', ordinal: 6 },
   course: {
     courseCode: 'MAS291',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/MAS291.webp',
     slug: 'statistics-and-probability',
     title: 'Statistics and Probability',
     level: 'INTERMEDIATE',

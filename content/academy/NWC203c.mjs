@@ -10,6 +10,7 @@ export default {
   semester: { code: 'KY2', name: 'Kỳ 2', ordinal: 2 },
   course: {
     courseCode: 'NWC203c',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/NWC203c.webp',
     slug: 'computer-networking',
     title: 'Computer Networking',
     level: 'BEGINNER',

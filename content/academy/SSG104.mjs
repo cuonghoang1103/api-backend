@@ -32,6 +32,7 @@ export default {
   course: {
     syncOrder: true,
     courseCode: 'SSG104',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/SSG104.webp',
     slug: 'communication-and-in-group-working-skills',
     title: 'Communication and In-Group Working Skills',
     level: 'BEGINNER',

@@ -31,6 +31,7 @@ export default {
   semester: { code: 'KY2', name: 'Kỳ 2', ordinal: 2 },
   course: {
     courseCode: 'OSG202',
+    thumbnailUrl: 'https://media.cuongthai.com/images/academy-covers/v3-2012/OSG202.webp',
     // Seed xếp lại thứ tự bài/section theo FILE (không xoá gì) — bài ⭐ nền + bài 📑 slide đứng đầu chương (gen OSG202).
     syncOrder: true,
     slug: 'operating-systems',

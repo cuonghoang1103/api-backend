@@ -17,7 +17,7 @@
     {"chu":"インストール","doc":"インストール","nghia":"cài đặt phần mềm","loai":"n","cap":"N3","capUoc":true,"nhom":"Phần cứng & phần mềm","viDu":"アプリをインストールします。","viDuDoc":"アプリをインストールします。","viDuNghia":"Tôi cài ứng dụng."},
     {"chu":"更新","doc":"こうしん","nghia":"cập nhật","loai":"n","cap":"N4","capUoc":true,"nhom":"Phần cứng & phần mềm","viDu":"ソフトウェアを更新します。","viDuDoc":"ソフトウェアをこうしんします。","viDuNghia":"Tôi cập nhật phần mềm."},
     {"chu":"ウイルス","doc":"ウイルス","nghia":"vi-rút máy tính","loai":"n","cap":"N3","capUoc":true,"nhom":"Phần cứng & phần mềm","viDu":"コンピュータウイルスはシステムに被害を与えます。","viDuDoc":"コンピュータウイルスはシステムにひがいをあたえます。","viDuNghia":"Virus máy tính gây hại cho hệ thống.","anh":"bug"},
-    {"chu":"プログラム","doc":"プログラム","nghia":"chương trình","loai":"n","cap":"N3","nhom":"Lập trình","viDu":"プログラムを作ります。","viDuDoc":"プログラムをつくります。","viDuNghia":"Tôi viết chương trình."},
+    {"chu":"プログラム","doc":"プログラム","nghia":"chương trình","loai":"n","cap":"N3","nhom":"Lập trình","viDu":"プログラムを作ります。","viDuDoc":"プログラムをつくります。","viDuNghia":"Tôi viết chương trình.","anh":"ai-tu-chuong-trinh-49b5"},
     {"chu":"プログラミング","doc":"プログラミング","nghia":"lập trình","loai":"n","cap":"N3","capUoc":true,"nhom":"Lập trình","viDu":"プログラミングを勉強します。","viDuDoc":"プログラミングをべんきょうします。","viDuNghia":"Tôi học lập trình."},
     {"chu":"開発","doc":"かいはつ","nghia":"phát triển phần mềm","loai":"n","cap":"N1","nhom":"Lập trình","viDu":"開発チームは十人です。","viDuDoc":"かいはつチームはじゅうにんです。","viDuNghia":"Đội phát triển có mười người."},
     {"chu":"ソースコード","doc":"ソースコード","nghia":"mã nguồn","loai":"n","cap":"N2","capUoc":true,"nhom":"Lập trình"},

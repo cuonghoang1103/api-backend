@@ -294,7 +294,8 @@
     "take up a sport",
     "take up time",
     "take up space"
-   ]
+   ],
+   "anh": "ai-tu-bat-dau-f2ef"
   },
   {
    "chu": "turn into",
@@ -515,7 +516,8 @@
     "pass away peacefully",
     "sadly pass away"
    ],
-   "ghiChu": "Lịch sự, nhẹ nhàng hơn \"die\"."
+   "ghiChu": "Lịch sự, nhẹ nhàng hơn \"die\".",
+   "anh": "ai-tu-qua-doi-b970"
   },
   {
    "chu": "pass on",
@@ -604,7 +606,8 @@
    ],
    "hoTu": [
     "line-up (n)"
-   ]
+   ],
+   "anh": "ai-tu-xep-hang-2623"
   },
   {
    "chu": "fall apart",
@@ -783,7 +786,8 @@
    ],
    "hoTu": [
     "shutdown (n)"
-   ]
+   ],
+   "anh": "ai-tu-tat-344f"
   },
   {
    "chu": "speed up",

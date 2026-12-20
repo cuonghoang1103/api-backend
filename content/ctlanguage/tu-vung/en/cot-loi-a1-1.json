@@ -19,7 +19,8 @@
     "I think",
     "I would like"
    ],
-   "ghiChu": "Luôn viết hoa \"I\" dù đứng giữa câu."
+   "ghiChu": "Luôn viết hoa \"I\" dù đứng giữa câu.",
+   "anh": "ai-tu-toi-minh-a1f3"
   },
   {
    "chu": "you",
@@ -74,7 +75,8 @@
    "hoTu": [
     "her (pron/det)",
     "hers (pron)"
-   ]
+   ],
+   "anh": "ai-tu-co-ay-ba-ay-chi-ay-8f9f"
   },
   {
    "chu": "it",
@@ -93,7 +95,8 @@
     "its (det)",
     "itself (pron)"
    ],
-   "ghiChu": "Dùng \"it\" làm chủ ngữ giả: It is hot / It is 7 o'clock — tiếng Việt không có nên hay bị bỏ sót."
+   "ghiChu": "Dùng \"it\" làm chủ ngữ giả: It is hot / It is 7 o'clock — tiếng Việt không có nên hay bị bỏ sót.",
+   "anh": "ai-tu-no-cai-do-2bf7"
   },
   {
    "chu": "we",
@@ -111,7 +114,8 @@
     "us (pron)",
     "our (det)",
     "ours (pron)"
-   ]
+   ],
+   "anh": "ai-tu-chung-toi-chung-ta-8123"
   },
   {
    "chu": "they",
@@ -129,7 +133,8 @@
     "them (pron)",
     "their (det)",
     "theirs (pron)"
-   ]
+   ],
+   "anh": "ai-tu-ho-chung-no-d9c5"
   },
   {
    "chu": "me",
@@ -144,7 +149,8 @@
     "give me",
     "excuse me"
    ],
-   "ghiChu": "Sau động từ/giới từ dùng \"me\", không dùng \"I\": with me, for me."
+   "ghiChu": "Sau động từ/giới từ dùng \"me\", không dùng \"I\": with me, for me.",
+   "anh": "ai-tu-toi-0bf5"
   },
   {
    "chu": "him",
@@ -177,7 +183,8 @@
    "hoTu": [
     "hers (pron)",
     "herself (pron)"
-   ]
+   ],
+   "anh": "ai-tu-co-ay-767e"
   },
   {
    "chu": "us",
@@ -191,7 +198,8 @@
     "with us",
     "join us",
     "let us"
-   ]
+   ],
+   "anh": "ai-tu-chung-toi-chung-ta-8123"
   },
   {
    "chu": "them",
@@ -205,7 +213,8 @@
     "with them",
     "tell them",
     "one of them"
-   ]
+   ],
+   "anh": "ai-tu-ho-chung-c35f"
   },
   {
    "chu": "my",
@@ -223,7 +232,8 @@
    "hoTu": [
     "mine (pron)",
     "myself (pron)"
-   ]
+   ],
+   "anh": "ai-tu-cua-toi-1dc3"
   },
   {
    "chu": "your",
@@ -238,7 +248,8 @@
     "your turn",
     "your own"
    ],
-   "ghiChu": "Đừng nhầm \"your\" (của bạn) với \"you're\" (= you are)."
+   "ghiChu": "Đừng nhầm \"your\" (của bạn) với \"you're\" (= you are).",
+   "anh": "ai-tu-cua-ban-cua-cac-ban-dcb6"
   },
   {
    "chu": "his",
@@ -252,7 +263,8 @@
     "his name",
     "his job",
     "his own"
-   ]
+   ],
+   "anh": "ai-tu-cua-anh-ay-cua-ong-ay-b950"
   },
   {
    "chu": "its",
@@ -267,7 +279,8 @@
     "its name",
     "its size"
    ],
-   "ghiChu": "\"its\" (của nó) không có dấu nháy; \"it's\" = it is / it has."
+   "ghiChu": "\"its\" (của nó) không có dấu nháy; \"it's\" = it is / it has.",
+   "anh": "ai-tu-cua-no-d21c"
   },
   {
    "chu": "our",
@@ -285,7 +298,8 @@
    "hoTu": [
     "ours (pron)",
     "ourselves (pron)"
-   ]
+   ],
+   "anh": "ai-tu-cua-chung-toi-cua-chung-ta-3526"
   },
   {
    "chu": "their",
@@ -303,7 +317,8 @@
    "hoTu": [
     "theirs (pron)"
    ],
-   "ghiChu": "Dễ nhầm chính tả: their (của họ) / there (ở đó) / they're (they are)."
+   "ghiChu": "Dễ nhầm chính tả: their (của họ) / there (ở đó) / they're (they are).",
+   "anh": "ai-tu-cua-ho-9335"
   },
   {
    "chu": "this",
@@ -320,7 +335,8 @@
    ],
    "hoTu": [
     "these (số nhiều)"
-   ]
+   ],
+   "anh": "ai-tu-nay-cai-nay-day-51f1"
   },
   {
    "chu": "that",
@@ -338,7 +354,8 @@
    "hoTu": [
     "those (số nhiều)"
    ],
-   "ghiChu": "Cũng là liên từ \"rằng\": I think that he is right."
+   "ghiChu": "Cũng là liên từ \"rằng\": I think that he is right.",
+   "anh": "ai-tu-kia-do-cai-do-5ef7"
   },
   {
    "chu": "what",
@@ -355,7 +372,8 @@
    ],
    "hoTu": [
     "whatever (pron)"
-   ]
+   ],
+   "anh": "ai-tu-cai-gi-gi-f007"
   },
   {
    "chu": "who",
@@ -388,7 +406,8 @@
     "which one",
     "which of",
     "in which"
-   ]
+   ],
+   "anh": "ai-tu-cai-nao-e396"
   },
   {
    "chu": "where",
@@ -402,7 +421,8 @@
     "where is",
     "where from",
     "where to"
-   ]
+   ],
+   "anh": "ai-tu-o-dau-055c"
   },
   {
    "chu": "why",
@@ -416,7 +436,8 @@
     "why not",
     "that is why",
     "the reason why"
-   ]
+   ],
+   "anh": "ai-tu-tai-sao-d862"
   },
   {
    "chu": "how",
@@ -431,7 +452,8 @@
     "how many",
     "how long",
     "how often"
-   ]
+   ],
+   "anh": "ai-tu-nhu-the-nao-bang-cach-nao-dc12"
   },
   {
    "chu": "a",
@@ -446,7 +468,8 @@
     "a few",
     "once a week"
    ],
-   "ghiChu": "Dùng \"an\" trước ÂM nguyên âm: an hour, an apple; nhưng a university."
+   "ghiChu": "Dùng \"an\" trước ÂM nguyên âm: an hour, an apple; nhưng a university.",
+   "anh": "ai-tu-mot-c826"
   },
   {
    "chu": "the",
@@ -461,7 +484,8 @@
     "the best",
     "in the morning"
    ],
-   "ghiChu": "Người Việt hay bỏ quên \"the\"; dùng khi người nghe đã biết đang nói tới cái nào."
+   "ghiChu": "Người Việt hay bỏ quên \"the\"; dùng khi người nghe đã biết đang nói tới cái nào.",
+   "anh": "ai-tu-cai-nguoi-ay-da-biet-8c59"
   },
   {
    "chu": "some",
@@ -476,7 +500,8 @@
     "some of",
     "some more"
    ],
-   "ghiChu": "Câu khẳng định dùng some, câu hỏi/phủ định thường dùng any."
+   "ghiChu": "Câu khẳng định dùng some, câu hỏi/phủ định thường dùng any.",
+   "anh": "ai-tu-mot-vai-mot-it-f03d"
   },
   {
    "chu": "any",
@@ -490,7 +515,8 @@
     "any more",
     "any time",
     "any other"
-   ]
+   ],
+   "anh": "ai-tu-nao-bat-ky-a2c0"
   },
   {
    "chu": "many",
@@ -505,7 +531,8 @@
     "so many",
     "too many"
    ],
-   "ghiChu": "many + danh từ đếm được; much + danh từ không đếm được."
+   "ghiChu": "many + danh từ đếm được; much + danh từ không đếm được.",
+   "anh": "ai-tu-nhieu-5128"
   },
   {
    "chu": "much",
@@ -519,7 +546,8 @@
     "how much",
     "too much",
     "very much"
-   ]
+   ],
+   "anh": "ai-tu-nhieu-5128"
   },
   {
    "chu": "more",
@@ -533,7 +561,8 @@
     "more than",
     "more and more",
     "one more"
-   ]
+   ],
+   "anh": "ai-tu-nhieu-hon-them-000d"
   },
   {
    "chu": "most",
@@ -551,7 +580,8 @@
    "hoTu": [
     "mostly (adv)"
    ],
-   "ghiChu": "\"most people\" (không có of) nhưng \"most of the people\"."
+   "ghiChu": "\"most people\" (không có of) nhưng \"most of the people\".",
+   "anh": "ai-tu-hau-het-abfb"
   },
   {
    "chu": "each",
@@ -566,7 +596,8 @@
     "each of",
     "each time"
    ],
-   "ghiChu": "Động từ theo sau chia số ít: each student HAS."
+   "ghiChu": "Động từ theo sau chia số ít: each student HAS.",
+   "anh": "ai-tu-moi-tung-ed4d"
   },
   {
    "chu": "other",
@@ -584,7 +615,8 @@
    "hoTu": [
     "another (det)",
     "others (pron)"
-   ]
+   ],
+   "anh": "ai-tu-khac-kia-d020"
   },
   {
    "chu": "another",
@@ -599,7 +631,8 @@
     "another way",
     "one another"
    ],
-   "ghiChu": "another + danh từ số ít; other + danh từ số nhiều."
+   "ghiChu": "another + danh từ số ít; other + danh từ số nhiều.",
+   "anh": "ai-tu-mot-cai-khac-them-mot-cai-nua-01e4"
   },
   {
    "chu": "same",
@@ -614,7 +647,8 @@
     "at the same time",
     "the same thing"
    ],
-   "ghiChu": "Luôn có \"the\": the same."
+   "ghiChu": "Luôn có \"the\": the same.",
+   "anh": "ai-tu-giong-nhau-cung-ca0a"
   },
   {
    "chu": "own",
@@ -632,7 +666,8 @@
    "hoTu": [
     "owner (n)",
     "own (v)"
-   ]
+   ],
+   "anh": "ai-tu-cua-rieng-minh-a18f"
   },
   {
    "chu": "something",
@@ -646,7 +681,8 @@
     "something else",
     "something new",
     "something like"
-   ]
+   ],
+   "anh": "ai-tu-cai-gi-do-dieu-gi-do-4375"
   },
   {
    "chu": "anything",
@@ -660,7 +696,8 @@
     "anything else",
     "anything like",
     "if anything"
-   ]
+   ],
+   "anh": "ai-tu-bat-cu-cai-gi-gi-7131"
   },
   {
    "chu": "nothing",
@@ -675,7 +712,8 @@
     "nothing to do",
     "nothing else"
    ],
-   "ghiChu": "Không dùng hai phủ định: nói \"I have nothing\", không nói \"I don't have nothing\"."
+   "ghiChu": "Không dùng hai phủ định: nói \"I have nothing\", không nói \"I don't have nothing\".",
+   "anh": "ai-tu-khong-co-gi-f5b5"
   },
   {
    "chu": "everything",
@@ -689,7 +727,8 @@
     "everything else",
     "everything is fine"
    ],
-   "ghiChu": "Động từ chia số ít: everything IS."
+   "ghiChu": "Động từ chia số ít: everything IS.",
+   "anh": "ai-tu-moi-thu-0ed6"
   },
   {
    "chu": "someone",
@@ -733,7 +772,8 @@
     "anyone can",
     "hardly anyone"
    ],
-   "ghiChu": "= anybody."
+   "ghiChu": "= anybody.",
+   "anh": "ai-tu-bat-ky-ai-ai-cc2e"
   },
   {
    "chu": "everybody",
@@ -747,7 +787,8 @@
     "everybody else",
     "everybody knows"
    ],
-   "ghiChu": "Động từ chia số ít: everybody LIKES."
+   "ghiChu": "Động từ chia số ít: everybody LIKES.",
+   "anh": "ai-tu-moi-nguoi-9d84"
   },
   {
    "chu": "nobody",
@@ -761,7 +802,8 @@
     "nobody else",
     "nobody knows"
    ],
-   "ghiChu": "= no one."
+   "ghiChu": "= no one.",
+   "anh": "ai-tu-khong-ai-dff0"
   },
   {
    "chu": "yourself",
@@ -779,7 +821,8 @@
    "hoTu": [
     "yourselves (số nhiều)"
    ],
-   "ghiChu": "\"Tell me about yourself\" là câu mở đầu phỏng vấn rất phổ biến."
+   "ghiChu": "\"Tell me about yourself\" là câu mở đầu phỏng vấn rất phổ biến.",
+   "anh": "ai-tu-chinh-ban-ban-than-ban-b46b"
   },
   {
    "chu": "and",
@@ -793,7 +836,8 @@
     "and so on",
     "and then",
     "more and more"
-   ]
+   ],
+   "anh": "ai-tu-va-484d"
   },
   {
    "chu": "but",
@@ -808,7 +852,8 @@
     "not only … but also",
     "but then"
    ],
-   "ghiChu": "Không dùng \"although … but\" trong cùng một câu."
+   "ghiChu": "Không dùng \"although … but\" trong cùng một câu.",
+   "anh": "ai-tu-nhung-7807"
   },
   {
    "chu": "or",
@@ -822,7 +867,8 @@
     "or so",
     "or else",
     "either … or"
-   ]
+   ],
+   "anh": "ai-tu-hoac-hay-2a80"
   },
   {
    "chu": "because",
@@ -837,7 +883,8 @@
     "just because",
     "mainly because"
    ],
-   "ghiChu": "Không dùng \"because … so\" trong cùng một câu. because + mệnh đề; because of + danh từ."
+   "ghiChu": "Không dùng \"because … so\" trong cùng một câu. because + mệnh đề; because of + danh từ.",
+   "anh": "ai-tu-boi-vi-ce38"
   },
   {
    "chu": "if",
@@ -853,7 +900,8 @@
     "even if",
     "what if"
    ],
-   "ghiChu": "Mệnh đề \"if\" loại 1 dùng hiện tại đơn, không dùng \"will\"."
+   "ghiChu": "Mệnh đề \"if\" loại 1 dùng hiện tại đơn, không dùng \"will\".",
+   "anh": "ai-tu-neu-b293"
   },
   {
    "chu": "so",
@@ -868,7 +916,8 @@
     "so that",
     "and so on",
     "I think so"
-   ]
+   ],
+   "anh": "ai-tu-vi-vay-6392"
   },
   {
    "chu": "than",
@@ -884,7 +933,8 @@
     "rather than",
     "better than"
    ],
-   "ghiChu": "Dễ nhầm với \"then\" (sau đó)."
+   "ghiChu": "Dễ nhầm với \"then\" (sau đó).",
+   "anh": "ai-tu-hon-e5f3"
   },
   {
    "chu": "as",
@@ -900,7 +950,8 @@
     "as … as",
     "such as"
    ],
-   "ghiChu": "work AS a teacher (là giáo viên) khác look LIKE a teacher (trông giống)."
+   "ghiChu": "work AS a teacher (là giáo viên) khác look LIKE a teacher (trông giống).",
+   "anh": "ai-tu-nhu-voi-vai-tro-la-1683"
   },
   {
    "chu": "however",
@@ -915,7 +966,8 @@
     "however much",
     "however hard"
    ],
-   "ghiChu": "Đứng đầu câu, sau có dấu phẩy; không nối hai mệnh đề bằng dấu phẩy như \"but\"."
+   "ghiChu": "Đứng đầu câu, sau có dấu phẩy; không nối hai mệnh đề bằng dấu phẩy như \"but\".",
+   "anh": "ai-tu-tuy-nhien-3d60"
   },
   {
    "chu": "also",
@@ -930,7 +982,8 @@
     "also known as",
     "can also"
    ],
-   "ghiChu": "Thường đứng trước động từ chính, sau \"to be\"; \"too\" đứng cuối câu."
+   "ghiChu": "Thường đứng trước động từ chính, sau \"to be\"; \"too\" đứng cuối câu.",
+   "anh": "ai-tu-cung-ngoai-ra-daec"
   },
   {
    "chu": "too",
@@ -946,7 +999,8 @@
     "me too",
     "too late"
    ],
-   "ghiChu": "\"too\" mang nghĩa quá mức, tiêu cực; \"very\" chỉ là rất."
+   "ghiChu": "\"too\" mang nghĩa quá mức, tiêu cực; \"very\" chỉ là rất.",
+   "anh": "ai-tu-cung-c2ff"
   },
   {
    "chu": "very",
@@ -961,7 +1015,8 @@
     "very well",
     "very important"
    ],
-   "ghiChu": "Không nói \"very like\"; nói \"like … very much\"."
+   "ghiChu": "Không nói \"very like\"; nói \"like … very much\".",
+   "anh": "ai-tu-rat-d9ff"
   },
   {
    "chu": "really",
@@ -979,7 +1034,8 @@
    "hoTu": [
     "real (adj)",
     "reality (n)"
-   ]
+   ],
+   "anh": "ai-tu-that-su-rat-a392"
   },
   {
    "chu": "quite",
@@ -994,7 +1050,8 @@
     "quite good",
     "not quite"
    ],
-   "ghiChu": "Dễ nhầm chính tả với \"quiet\" (yên tĩnh)."
+   "ghiChu": "Dễ nhầm chính tả với \"quiet\" (yên tĩnh).",
+   "anh": "ai-tu-kha-tuong-doi-5e4d"
   },
   {
    "chu": "only",
@@ -1009,7 +1066,8 @@
     "only one",
     "the only way",
     "if only"
-   ]
+   ],
+   "anh": "ai-tu-chi-cb2c"
   },
   {
    "chu": "even",
@@ -1024,7 +1082,8 @@
     "even though",
     "even more",
     "not even"
-   ]
+   ],
+   "anh": "ai-tu-tham-chi-ngay-ca-3c19"
   },
   {
    "chu": "again",
@@ -1039,7 +1098,8 @@
     "again and again",
     "try again",
     "never again"
-   ]
+   ],
+   "anh": "ai-tu-lai-mot-lan-nua-e54d"
   },
   {
    "chu": "away",
@@ -1054,7 +1114,8 @@
     "far away",
     "right away",
     "throw away"
-   ]
+   ],
+   "anh": "ai-tu-xa-di-xa-vang-mat-a010"
   },
   {
    "chu": "out",
@@ -1069,7 +1130,8 @@
     "out of",
     "find out",
     "eat out"
-   ]
+   ],
+   "anh": "ai-tu-ra-ngoai-o-ngoai-530a"
   },
   {
    "chu": "off",
@@ -1084,7 +1146,8 @@
     "take off",
     "day off",
     "get off"
-   ]
+   ],
+   "anh": "ai-tu-tat-344f"
   },
   {
    "chu": "well",
@@ -1103,7 +1166,8 @@
    "hoTu": [
     "good (adj)"
    ],
-   "ghiChu": "Trạng từ của \"good\" là \"well\": speak English well (không phải \"speak good\")."
+   "ghiChu": "Trạng từ của \"good\" là \"well\": speak English well (không phải \"speak good\").",
+   "anh": "ai-tu-tot-gioi-2256"
   },
   {
    "chu": "maybe",
@@ -1118,7 +1182,8 @@
     "maybe not",
     "or maybe"
    ],
-   "ghiChu": "\"maybe\" (trạng từ, viết liền) khác \"may be\" (có thể là)."
+   "ghiChu": "\"maybe\" (trạng từ, viết liền) khác \"may be\" (có thể là).",
+   "anh": "ai-tu-co-le-co-the-19bf"
   },
   {
    "chu": "probably",
@@ -1136,7 +1201,8 @@
    "hoTu": [
     "probable (adj)",
     "probability (n)"
-   ]
+   ],
+   "anh": "ai-tu-co-le-rat-co-the-6cd1"
   },
   {
    "chu": "ever",
@@ -1152,7 +1218,8 @@
     "for ever",
     "the best ever"
    ],
-   "ghiChu": "Hay dùng với hiện tại hoàn thành: Have you ever…?"
+   "ghiChu": "Hay dùng với hiện tại hoàn thành: Have you ever…?",
+   "anh": "ai-tu-da-tung-bao-gio-b7a2"
   },
   {
    "chu": "else",
@@ -1167,7 +1234,8 @@
     "anything else",
     "or else",
     "what else"
-   ]
+   ],
+   "anh": "ai-tu-khac-nua-097a"
   },
   {
    "chu": "enough",
@@ -1182,7 +1250,8 @@
     "good enough",
     "more than enough"
    ],
-   "ghiChu": "enough đứng TRƯỚC danh từ nhưng SAU tính từ: enough time, big enough."
+   "ghiChu": "enough đứng TRƯỚC danh từ nhưng SAU tính từ: enough time, big enough.",
+   "anh": "ai-tu-du-7a8c"
   },
   {
    "chu": "not",
@@ -1197,7 +1266,8 @@
     "not yet",
     "not at all",
     "why not"
-   ]
+   ],
+   "anh": "ai-tu-khong-2cfe"
   },
   {
    "chu": "about",
@@ -1212,7 +1282,8 @@
     "think about",
     "about ten minutes",
     "how about"
-   ]
+   ],
+   "anh": "ai-tu-ve-36c5"
   },
   {
    "chu": "across",
@@ -1226,7 +1297,8 @@
     "across the road",
     "across the country",
     "come across"
-   ]
+   ],
+   "anh": "ai-tu-ngang-qua-ben-kia-43ca"
   },
   {
    "chu": "around",
@@ -1241,7 +1313,8 @@
     "around here",
     "look around",
     "turn around"
-   ]
+   ],
+   "anh": "ai-tu-xung-quanh-e22d"
   },
   {
    "chu": "by",
@@ -1273,7 +1346,8 @@
     "during the summer",
     "during the meeting"
    ],
-   "ghiChu": "during + danh từ (during the film); for + khoảng thời gian (for two hours)."
+   "ghiChu": "during + danh từ (during the film); for + khoảng thời gian (for two hours).",
+   "anh": "ai-tu-trong-suot-trong-luc-91d1"
   },
   {
    "chu": "for",
@@ -1289,7 +1363,8 @@
     "wait for",
     "look for"
    ],
-   "ghiChu": "for + khoảng thời gian (for two years); since + mốc thời gian (since 2020)."
+   "ghiChu": "for + khoảng thời gian (for two years); since + mốc thời gian (since 2020).",
+   "anh": "ai-tu-cho-danh-cho-85f4"
   },
   {
    "chu": "from",
@@ -1304,7 +1379,8 @@
     "come from",
     "far from",
     "different from"
-   ]
+   ],
+   "anh": "ai-tu-tu-den-tu-2f9e"
   },
   {
    "chu": "in",
@@ -1320,7 +1396,8 @@
     "in front of",
     "in time"
    ],
-   "ghiChu": "in + tháng/năm/thành phố; on + ngày/thứ; at + giờ/địa điểm cụ thể."
+   "ghiChu": "in + tháng/năm/thành phố; on + ngày/thứ; at + giờ/địa điểm cụ thể.",
+   "anh": "ai-tu-trong-o-trong-8144"
   },
   {
    "chu": "into",
@@ -1335,7 +1412,8 @@
     "turn into",
     "translate into",
     "get into"
-   ]
+   ],
+   "anh": "ai-tu-vao-trong-c2be"
   },
   {
    "chu": "of",
@@ -1350,7 +1428,8 @@
     "one of",
     "a cup of",
     "because of"
-   ]
+   ],
+   "anh": "ai-tu-cua-d609"
   },
   {
    "chu": "on",
@@ -1365,7 +1444,8 @@
     "on the left",
     "on holiday",
     "on the internet"
-   ]
+   ],
+   "anh": "ai-tu-tren-3f25"
   },
   {
    "chu": "through",
@@ -1382,7 +1462,8 @@
    ],
    "hoTu": [
     "throughout (prep)"
-   ]
+   ],
+   "anh": "ai-tu-xuyen-qua-qua-127e"
   },
   {
    "chu": "with",
@@ -1397,7 +1478,8 @@
     "agree with",
     "deal with",
     "with pleasure"
-   ]
+   ],
+   "anh": "ai-tu-voi-cung-voi-c2e7"
   },
   {
    "chu": "without",
@@ -1412,7 +1494,8 @@
     "do without",
     "without saying"
    ],
-   "ghiChu": "without + V-ing: without asking."
+   "ghiChu": "without + V-ing: without asking.",
+   "anh": "ai-tu-khong-co-ma-khong-be3c"
   },
   {
    "chu": "be",
@@ -1428,7 +1511,8 @@
     "be able to",
     "be from"
    ],
-   "ghiChu": "Tiếng Việt hay bỏ \"là\" trước tính từ nhưng tiếng Anh bắt buộc: She IS tired."
+   "ghiChu": "Tiếng Việt hay bỏ \"là\" trước tính từ nhưng tiếng Anh bắt buộc: She IS tired.",
+   "anh": "ai-tu-thi-la-o-ebb9"
   },
   {
    "chu": "do",
@@ -1447,7 +1531,8 @@
    "hoTu": [
     "doing (n)"
    ],
-   "ghiChu": "do homework / do exercise nhưng make a mistake / make a decision."
+   "ghiChu": "do homework / do exercise nhưng make a mistake / make a decision.",
+   "anh": "ai-tu-lam-b4ff"
   },
   {
    "chu": "have",
@@ -1463,7 +1548,8 @@
     "have to",
     "have fun"
    ],
-   "ghiChu": "Ngôi thứ ba số ít: has. Không nói \"there have\"; nói \"there is/are\"."
+   "ghiChu": "Ngôi thứ ba số ít: has. Không nói \"there have\"; nói \"there is/are\".",
+   "anh": "ai-tu-co-4409"
   },
   {
    "chu": "can",
@@ -1481,7 +1567,8 @@
    "hoTu": [
     "could (quá khứ)"
    ],
-   "ghiChu": "Sau \"can\" là động từ nguyên mẫu không \"to\". Phủ định viết liền: cannot."
+   "ghiChu": "Sau \"can\" là động từ nguyên mẫu không \"to\". Phủ định viết liền: cannot.",
+   "anh": "ai-tu-co-the-biet-6796"
   },
   {
    "chu": "could",
@@ -1496,7 +1583,8 @@
     "could be",
     "could have"
    ],
-   "ghiChu": "\"Could you…?\" lịch sự hơn \"Can you…?\"."
+   "ghiChu": "\"Could you…?\" lịch sự hơn \"Can you…?\".",
+   "anh": "ai-tu-co-the-342f"
   },
   {
    "chu": "will",
@@ -1510,7 +1598,8 @@
     "will be",
     "will not (won't)",
     "will have"
-   ]
+   ],
+   "anh": "ai-tu-se-2f1e"
   },
   {
    "chu": "would",
@@ -1526,7 +1615,8 @@
     "would rather",
     "would be"
    ],
-   "ghiChu": "\"I would like\" lịch sự hơn \"I want\"."
+   "ghiChu": "\"I would like\" lịch sự hơn \"I want\".",
+   "anh": "ai-tu-se-2f1e"
   },
   {
    "chu": "should",
@@ -1540,7 +1630,8 @@
     "should be",
     "should not (shouldn't)",
     "should have"
-   ]
+   ],
+   "anh": "ai-tu-nen-713d"
   },
   {
    "chu": "must",
@@ -1555,7 +1646,8 @@
     "must not (mustn't)",
     "must have"
    ],
-   "ghiChu": "\"must not\" = cấm; \"do not have to\" = không cần."
+   "ghiChu": "\"must not\" = cấm; \"do not have to\" = không cần.",
+   "anh": "ai-tu-phai-bat-buoc-81c0"
   },
   {
    "chu": "let",
@@ -1571,7 +1663,8 @@
     "let me see",
     "let go"
    ],
-   "ghiChu": "let + tân ngữ + động từ nguyên mẫu không \"to\": let me GO."
+   "ghiChu": "let + tân ngữ + động từ nguyên mẫu không \"to\": let me GO.",
+   "anh": "ai-tu-de-cho-cho-phep-15a1"
   }
  ]
 }

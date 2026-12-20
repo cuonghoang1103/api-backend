@@ -84,7 +84,7 @@
     {"chu":"測定","doc":"そくてい","nghia":"sự đo đạc","loai":"n","cap":"N3","nhom":"Thí nghiệm & nghiên cứu","viDu":"温度を正確に測定する。","viDuDoc":"おんどをせいかくにそくていする。","viDuNghia":"Đo nhiệt độ một cách chính xác.","anh":"straight-ruler"},
     {"chu":"データ","doc":"データ","nghia":"dữ liệu","loai":"n","cap":"N3","nhom":"Thí nghiệm & nghiên cứu","viDu":"データを集める。","viDuDoc":"データをあつめる。","viDuNghia":"thu thập dữ liệu","anh":"bar-chart"},
     {"chu":"分析","doc":"ぶんせき","nghia":"sự phân tích","loai":"n","cap":"N3","nhom":"Thí nghiệm & nghiên cứu","viDu":"データを分析して結果を導く。","viDuDoc":"データをぶんせきしてけっかをみちびく。","viDuNghia":"Phân tích dữ liệu và đưa ra kết quả."},
-    {"chu":"結果","doc":"けっか","nghia":"kết quả","loai":"n","cap":"N4","nhom":"Thí nghiệm & nghiên cứu","viDu":"結果を記録する。","viDuDoc":"けっかをきろくする。","viDuNghia":"ghi lại kết quả"},
+    {"chu":"結果","doc":"けっか","nghia":"kết quả","loai":"n","cap":"N4","nhom":"Thí nghiệm & nghiên cứu","viDu":"結果を記録する。","viDuDoc":"けっかをきろくする。","viDuNghia":"ghi lại kết quả","anh":"ai-tu-ket-qua-9f8a"},
     {"chu":"方法","doc":"ほうほう","nghia":"phương pháp","loai":"n","cap":"N3","nhom":"Thí nghiệm & nghiên cứu"},
     {"chu":"発見","doc":"はっけん","nghia":"phát hiện mới","loai":"n","cap":"N3","nhom":"Thí nghiệm & nghiên cứu","viDu":"科学家は新しい星を発見した。","viDuDoc":"かがくかはあたらしいほしをはっけんした。","viDuNghia":"Nhà khoa học đã phát hiện ra một ngôi sao mới."},
     {"chu":"理論","doc":"りろん","nghia":"lý thuyết","loai":"n","cap":"N1","nhom":"Thí nghiệm & nghiên cứu","viDu":"相対性理論は有名だ。","viDuDoc":"そうたいせいりろんはゆうめいだ。","viDuNghia":"Thuyết tương đối rất nổi tiếng."},

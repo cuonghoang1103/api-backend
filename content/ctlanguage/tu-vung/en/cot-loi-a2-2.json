@@ -814,7 +814,8 @@
    ],
    "hoTu": [
     "pull (n)"
-   ]
+   ],
+   "anh": "ai-tu-keo-67d7"
   },
   {
    "chu": "push",
@@ -851,7 +852,8 @@
    "hoTu": [
     "reach (n)"
    ],
-   "ghiChu": "Không dùng giới từ: reach the station (không nói \"reach to\"). \"reach a peak\" dùng trong Task 1."
+   "ghiChu": "Không dùng giới từ: reach the station (không nói \"reach to\"). \"reach a peak\" dùng trong Task 1.",
+   "anh": "ai-tu-den-toi-d28a"
   },
   {
    "chu": "realize",

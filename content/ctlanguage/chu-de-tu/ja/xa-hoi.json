@@ -87,7 +87,7 @@
     {"chu":"影響","doc":"えいきょう","nghia":"ảnh hưởng","loai":"n","cap":"N4","nhom":"Tin tức & sự kiện","viDu":"自然への影響が大きい。","viDuDoc":"しぜんへのえいきょうがおおきい。","viDuNghia":"Ảnh hưởng lớn đến thiên nhiên."},
     {"chu":"被害","doc":"ひがい","nghia":"thiệt hại","loai":"n","cap":"N4","nhom":"Tin tức & sự kiện","viDu":"被害者が病院に運ばれた。","viDuDoc":"ひがいしゃがびょういんにはこばれた。","viDuNghia":"Nạn nhân đã được đưa đến bệnh viện."},
     {"chu":"取材","doc":"しゅざい","nghia":"việc tác nghiệp báo chí","loai":"n","cap":"N1","nhom":"Tin tức & sự kiện","viDu":"記者が事件の現場から取材した。","viDuDoc":"きしゃがじけんのげんばからしゅざいした。","viDuNghia":"Phóng viên đã thu thập tin tức từ hiện trường vụ việc."},
-    {"chu":"インタビュー","doc":"インタビュー","nghia":"cuộc phỏng vấn","loai":"n","cap":"N4","nhom":"Tin tức & sự kiện","viDu":"大臣にインタビューした。","viDuDoc":"だいじんにインタビューした。","viDuNghia":"Tôi đã phỏng vấn bộ trưởng."},
+    {"chu":"インタビュー","doc":"インタビュー","nghia":"cuộc phỏng vấn","loai":"n","cap":"N4","nhom":"Tin tức & sự kiện","viDu":"大臣にインタビューした。","viDuDoc":"だいじんにインタビューした。","viDuNghia":"Tôi đã phỏng vấn bộ trưởng.","anh":"ai-tu-cuoc-phong-van-74b7"},
     {"chu":"見出し","doc":"みだし","nghia":"tít báo","loai":"n","cap":"N2","nhom":"Tin tức & sự kiện","viDu":"新聞の見出しを読んで事件を理解しました。","viDuDoc":"しんぶんのみだしをよんでじけんをりかいしました。","viDuNghia":"Tôi đọc tiêu đề báo và hiểu về vụ việc."},
     {"chu":"速報","doc":"そくほう","nghia":"tin nhanh","loai":"n","cap":"N4","capUoc":true,"nhom":"Tin tức & sự kiện","viDu":"テレビが地震の速報を流した。","viDuDoc":"テレビがじしんのそくほうをながした。","viDuNghia":"Truyền hình đã đưa tin nhanh về động đất."},
     {"chu":"放送","doc":"ほうそう","nghia":"việc phát sóng","loai":"n","cap":"N4","nhom":"Tin tức & sự kiện","viDu":"今晩、ニュースを放送します。","viDuDoc":"こんばん、ニュースをほうそうします。","viDuNghia":"Tối nay sẽ phát sóng bản tin."},

@@ -584,7 +584,8 @@
       "cap": "B1",
       "viDu": "The workshops are on every arvo between three and five.",
       "viDuNghia": "Các buổi làm đèn diễn ra mỗi chiều từ ba đến năm giờ.",
-      "ghiChu": "this arvo = this afternoon. Người Úc hay rút gọn từ rồi thêm -o / -ie: arvo, servo, brekkie."
+      "ghiChu": "this arvo = this afternoon. Người Úc hay rút gọn từ rồi thêm -o / -ie: arvo, servo, brekkie.",
+      "anh": "ai-tu-buoi-chieu-d68f"
     },
     {
       "chu": "brekkie",
@@ -594,7 +595,8 @@
       "cap": "B1",
       "viDu": "Let's grab some brekkie before the tour.",
       "viDuNghia": "Đi ăn sáng chút trước khi đi tour nhé.",
-      "ghiChu": "Cũng viết brekky. Người Anh cũng hay nói (thân mật)."
+      "ghiChu": "Cũng viết brekky. Người Anh cũng hay nói (thân mật).",
+      "anh": "ai-tu-bua-sang-0dde"
     },
     {
       "chu": "servo",
@@ -884,7 +886,8 @@
       "cap": "B1",
       "viDu": "Three people bid for the old painting.",
       "viDuNghia": "Ba người trả giá cho bức tranh cũ.",
-      "ghiChu": "bid for sth · quá khứ bid – bid · make / place a bid · a winning bid."
+      "ghiChu": "bid for sth · quá khứ bid – bid · make / place a bid · a winning bid.",
+      "anh": "ai-tu-tra-gia-f6e8"
     },
     {
       "chu": "action point",

@@ -1,11 +1,11 @@
 {"ma":"thuc-vat","nn":"zh","tu":[
     {"chu":"树","doc":"shù","nghia":"cây","loai":"n","cap":"HSK1","nhom":"Cây","viDu":"学校里有很多树。","viDuNghia":"Trong trường có rất nhiều cây.","anh":"deciduous-tree"},
     {"chu":"草","doc":"cǎo","nghia":"cỏ","loai":"n","cap":"HSK2","nhom":"Cây","viDu":"草是绿色的。","viDuNghia":"Cỏ có màu xanh lá."},
-    {"chu":"竹子","doc":"zhú zi","nghia":"cây tre","loai":"n","cap":"HSK5","nhom":"Cây","viDu":"熊猫喜欢吃竹子。","viDuNghia":"Gấu trúc thích ăn tre."},
+    {"chu":"竹子","doc":"zhú zi","nghia":"cây tre","loai":"n","cap":"HSK5","nhom":"Cây","viDu":"熊猫喜欢吃竹子。","viDuNghia":"Gấu trúc thích ăn tre.","anh":"ai-tu-cay-tre-f8f0"},
     {"chu":"树木","doc":"shùmù","nghia":"cây cối","loai":"n","cap":"HSK6","nhom":"Cây","viDu":"公园里有很多高大的树木。","viDuNghia":"Trong công viên có rất nhiều cây cối cao lớn.","anh":"deciduous-tree"},
     {"chu":"果树","doc":"guǒ shù","nghia":"cây ăn quả","loai":"n","cap":"HSK6","nhom":"Cây","viDu":"爷爷在院子里种了几棵果树，每年都能吃到新鲜的水果。","viDuNghia":"Ông ngoại trồng vài cây ăn quả trong sân, mỗi năm đều được ăn trái cây tươi."},
     {"chu":"松树","doc":"sōngshù","nghia":"cây thông","loai":"n","cap":"HSK4","nhom":"Cây","viDu":"山上有很多松树，四季常青。","viDuNghia":"Trên núi có nhiều cây thông, xanh quanh năm.","anh":"evergreen-tree"},
-    {"chu":"柳树","doc":"liǔshù","nghia":"cây liễu","loai":"n","cap":"HSK6","nhom":"Cây","viDu":"河边的柳树在风中轻轻摇摆。","viDuNghia":"Cây liễu bên bờ sông khẽ lắc lư trong gió."},
+    {"chu":"柳树","doc":"liǔshù","nghia":"cây liễu","loai":"n","cap":"HSK6","nhom":"Cây","viDu":"河边的柳树在风中轻轻摇摆。","viDuNghia":"Cây liễu bên bờ sông khẽ lắc lư trong gió.","anh":"ai-tu-cay-lieu-6fd8"},
     {"chu":"枫树","doc":"fēngshù","nghia":"cây phong","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Cây","viDu":"秋天枫树的叶子变红了。","viDuNghia":"Mùa thu lá phong chuyển đỏ.","anh":"maple-leaf"},
     {"chu":"桃树","doc":"táoshù","nghia":"cây đào","loai":"n","cap":"HSK5","nhom":"Cây"},
     {"chu":"榕树","doc":"róngshù","nghia":"cây đa","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Cây"},
@@ -37,10 +37,10 @@
     {"chu":"叶子","doc":"yè zi","nghia":"lá cây","loai":"n","cap":"HSK4","nhom":"Bộ phận của cây","viDu":"这是一片绿叶子。","viDuNghia":"Đây là một chiếc lá xanh.","anh":"leaf-fluttering-in-wind"},
     {"chu":"种子","doc":"zhǒng zi","nghia":"hạt giống","loai":"n","cap":"HSK3","nhom":"Bộ phận của cây","viDu":"这是一颗花种子。","viDuNghia":"Đây là một hạt giống hoa."},
     {"chu":"根","doc":"gēn","nghia":"rễ cây","loai":"n","cap":"HSK4","nhom":"Bộ phận của cây","viDu":"树的根很长。","viDuNghia":"Rễ của cây rất dài."},
-    {"chu":"树枝","doc":"shùzhī","nghia":"cành cây","loai":"n","cap":"HSK6","nhom":"Bộ phận của cây","viDu":"小鸟站在树枝上唱歌。","viDuNghia":"Con chim nhỏ đứng trên cành cây hót."},
+    {"chu":"树枝","doc":"shùzhī","nghia":"cành cây","loai":"n","cap":"HSK6","nhom":"Bộ phận của cây","viDu":"小鸟站在树枝上唱歌。","viDuNghia":"Con chim nhỏ đứng trên cành cây hót.","anh":"ai-tu-canh-cay-c95f"},
     {"chu":"树干","doc":"shùgàn","nghia":"thân cây","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Bộ phận của cây","viDu":"他靠在树干上休息。","viDuNghia":"Anh ấy dựa vào thân cây để nghỉ ngơi."},
     {"chu":"茎","doc":"jīng","nghia":"thân cây, cuống cây","loai":"n","cap":"HSK6","nhom":"Bộ phận của cây","viDu":"这棵树的茎很粗。","viDuNghia":"Thân cây này rất to."},
-    {"chu":"花瓣","doc":"huābàn","nghia":"cánh hoa","loai":"n","cap":"HSK6","nhom":"Bộ phận của cây","viDu":"这朵花的花瓣是粉红色的。","viDuNghia":"Cánh hoa của bông hoa này có màu hồng."},
+    {"chu":"花瓣","doc":"huābàn","nghia":"cánh hoa","loai":"n","cap":"HSK6","nhom":"Bộ phận của cây","viDu":"这朵花的花瓣是粉红色的。","viDuNghia":"Cánh hoa của bông hoa này có màu hồng.","anh":"ai-tu-canh-hoa-0167"},
     {"chu":"花蕾","doc":"huālěi","nghia":"nụ hoa","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Bộ phận của cây","viDu":"树枝上长出了许多花蕾。","viDuNghia":"Trên cành cây mọc ra nhiều nụ hoa."},
     {"chu":"花蕊","doc":"huāruǐ","nghia":"nhụy hoa","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Bộ phận của cây","viDu":"蝴蝶在花蕊上采蜜。","viDuNghia":"Con bướm đang hút mật trên nhụy hoa."},
     {"chu":"花粉","doc":"huāfěn","nghia":"phấn hoa","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Bộ phận của cây","viDu":"蜜蜂身上沾了花粉。","viDuNghia":"Phấn hoa dính trên mình con ong."},
@@ -91,5 +91,5 @@
     {"chu":"高粱","doc":"gāoliáng","nghia":"cao lương","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Cây lương thực"},
     {"chu":"甘蔗","doc":"gānzhe","nghia":"mía","loai":"n","cap":"HSK6","capUoc":true,"nhom":"Cây lương thực","viDu":"南方有很多地方种甘蔗。","viDuNghia":"Nhiều nơi ở miền Nam trồng mía."},
     {"chu":"粮食","doc":"liángshi","nghia":"lương thực","loai":"n","cap":"HSK4","nhom":"Cây lương thực","viDu":"今年粮食丰收了。","viDuNghia":"Năm nay lương thực được mùa."},
-    {"chu":"农作物","doc":"nóngzuòwù","nghia":"cây trồng","loai":"n","cap":"HSK6","nhom":"Cây lương thực","viDu":"今年的农作物长得很好。","viDuNghia":"Cây trồng năm nay mọc rất tốt."}
+    {"chu":"农作物","doc":"nóngzuòwù","nghia":"cây trồng","loai":"n","cap":"HSK6","nhom":"Cây lương thực","viDu":"今年的农作物长得很好。","viDuNghia":"Cây trồng năm nay mọc rất tốt.","anh":"ai-tu-cay-trong-e538"}
   ]}

@@ -608,7 +608,8 @@
         "注意细节",
         "细节决定成败",
         "具体细节"
-      ]
+      ],
+      "anh": "ai-tu-chi-tiet-57fb"
     },
     {
       "chu": "措施",
@@ -950,7 +951,8 @@
         "找理由",
         "没有理由"
       ],
-      "ghiChu": "理由 (lý do để biện minh, lập luận) gần 原因 (nguyên nhân khách quan)."
+      "ghiChu": "理由 (lý do để biện minh, lập luận) gần 原因 (nguyên nhân khách quan).",
+      "anh": "ai-tu-ly-do-e2e0"
     },
     {
       "chu": "道理",

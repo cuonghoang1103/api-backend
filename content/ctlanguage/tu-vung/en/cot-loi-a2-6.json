@@ -20,7 +20,8 @@
     "a lot of money",
     "quite a lot of"
    ],
-   "ghiChu": "Dùng được cho cả danh từ đếm được và không đếm được. Văn viết trang trọng: many / a great deal of."
+   "ghiChu": "Dùng được cho cả danh từ đếm được và không đếm được. Văn viết trang trọng: many / a great deal of.",
+   "anh": "ai-tu-nhieu-rat-nhieu-661c"
   },
   {
    "chu": "a few",
@@ -36,7 +37,8 @@
     "a few people",
     "quite a few"
    ],
-   "ghiChu": "\"a few\" = có vài cái (đủ dùng); \"few\" = rất ít, gần như không."
+   "ghiChu": "\"a few\" = có vài cái (đủ dùng); \"few\" = rất ít, gần như không.",
+   "anh": "ai-tu-mot-vai-6c24"
   },
   {
    "chu": "a little",
@@ -52,7 +54,8 @@
     "a little more",
     "a little money"
    ],
-   "ghiChu": "a little + danh từ không đếm được; a few + danh từ đếm được."
+   "ghiChu": "a little + danh từ không đếm được; a few + danh từ đếm được.",
+   "anh": "ai-tu-mot-it-mot-chut-0bdb"
   },
   {
    "chu": "a bit",
@@ -84,7 +87,8 @@
     "a pair of jeans",
     "a pair of socks"
    ],
-   "ghiChu": "Dùng cho vật gồm hai phần: a pair of trousers / scissors / glasses."
+   "ghiChu": "Dùng cho vật gồm hai phần: a pair of trousers / scissors / glasses.",
+   "anh": "ai-tu-mot-doi-mot-cap-dbd1"
   },
   {
    "chu": "a piece of",
@@ -236,7 +240,8 @@
     "feel at home",
     "at home with"
    ],
-   "ghiChu": "\"feel at home\" = cảm thấy thoải mái như ở nhà."
+   "ghiChu": "\"feel at home\" = cảm thấy thoải mái như ở nhà.",
+   "anh": "ai-tu-o-nha-4deb"
   },
   {
    "chu": "at work",
@@ -251,7 +256,8 @@
     "busy at work",
     "stress at work"
    ],
-   "ghiChu": "Không có \"the\": at work."
+   "ghiChu": "Không có \"the\": at work.",
+   "anh": "ai-tu-o-cho-lam-dang-lam-viec-224c"
   },
   {
    "chu": "at night",
@@ -266,7 +272,8 @@
     "work at night",
     "at night time"
    ],
-   "ghiChu": "in the morning / afternoon / evening nhưng AT night."
+   "ghiChu": "in the morning / afternoon / evening nhưng AT night.",
+   "anh": "ai-tu-vao-ban-dem-f84b"
   },
   {
    "chu": "at the weekend",
@@ -280,7 +287,8 @@
     "at the weekend",
     "at weekends"
    ],
-   "ghiChu": "Anh-Anh: AT the weekend; Anh-Mỹ: ON the weekend."
+   "ghiChu": "Anh-Anh: AT the weekend; Anh-Mỹ: ON the weekend.",
+   "anh": "ai-tu-vao-cuoi-tuan-c87c"
   },
   {
    "chu": "in the morning",
@@ -295,7 +303,8 @@
     "in the morning and evening",
     "first thing in the morning"
    ],
-   "ghiChu": "Nhưng: ON Monday morning."
+   "ghiChu": "Nhưng: ON Monday morning.",
+   "anh": "ai-tu-vao-buoi-sang-223e"
   },
   {
    "chu": "in the end",
@@ -450,7 +459,8 @@
     "twice a week",
     "three times a week",
     "once a month"
-   ]
+   ],
+   "anh": "ai-tu-mot-lan-mot-tuan-592d"
   },
   {
    "chu": "as usual",
@@ -493,7 +503,8 @@
     "for example, …",
     "take … for example"
    ],
-   "ghiChu": "Đồng nghĩa: for instance. Sau \"For example\" đầu câu cần dấu phẩy."
+   "ghiChu": "Đồng nghĩa: for instance. Sau \"For example\" đầu câu cần dấu phẩy.",
+   "anh": "ai-tu-vi-du-chang-han-e075"
   },
   {
    "chu": "because of",
@@ -741,7 +752,8 @@
     "travel by bus",
     "by bus or by train"
    ],
-   "ghiChu": "by + phương tiện, không có mạo từ: by bus, by car, by plane."
+   "ghiChu": "by + phương tiện, không có mạo từ: by bus, by car, by plane.",
+   "anh": "ai-tu-bang-xe-buyt-922b"
   },
   {
    "chu": "on holiday",
@@ -799,7 +811,8 @@
     "get something for free",
     "download for free",
     "work for free"
-   ]
+   ],
+   "anh": "ai-tu-mien-phi-ce7d"
   },
   {
    "chu": "on purpose",
@@ -985,7 +998,8 @@
     "will have to",
     "had to"
    ],
-   "ghiChu": "\"don't have to\" = không cần phải (khác \"mustn't\" = cấm)."
+   "ghiChu": "\"don't have to\" = không cần phải (khác \"mustn't\" = cấm).",
+   "anh": "ai-tu-phai-a9f0"
   },
   {
    "chu": "would like",
@@ -1000,7 +1014,8 @@
     "would you like…?",
     "I'd like"
    ],
-   "ghiChu": "Viết tắt: I'd like. Sau đó dùng \"to V\": I would like to order."
+   "ghiChu": "Viết tắt: I'd like. Sau đó dùng \"to V\": I would like to order.",
+   "anh": "ai-tu-muon-a8fe"
   },
   {
    "chu": "how about",
@@ -1144,7 +1159,8 @@
    "hoTu": [
     "congratulate (v)"
    ],
-   "ghiChu": "Luôn có \"s\" và đi với ON."
+   "ghiChu": "Luôn có \"s\" và đi với ON.",
+   "anh": "ai-tu-chuc-mung-2b99"
   },
   {
    "chu": "nice to meet you",
@@ -1158,7 +1174,8 @@
     "nice to meet you too",
     "it's nice to meet you"
    ],
-   "ghiChu": "Chỉ dùng lần ĐẦU gặp; gặp lại thì nói \"Nice to see you\"."
+   "ghiChu": "Chỉ dùng lần ĐẦU gặp; gặp lại thì nói \"Nice to see you\".",
+   "anh": "ai-tu-rat-vui-duoc-gap-ban-7c12"
   },
   {
    "chu": "i'm afraid",
@@ -1231,7 +1248,8 @@
    "cumTu": [
     "yes, that's right",
     "that's right, …"
-   ]
+   ],
+   "anh": "ai-tu-dung-vay-1b43"
   },
   {
    "chu": "let me see",

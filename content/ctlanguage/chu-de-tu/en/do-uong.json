@@ -4,7 +4,7 @@
     {"chu":"tap water","nghia":"nước máy","loai":"n","cap":"A2","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"Is the tap water safe to drink?","viDuNghia":"Nước máy ở đây uống được không?","anh":"potable-water"},
     {"chu":"still water","nghia":"nước không ga","loai":"n","cap":"B1","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"Still water, please.","viDuNghia":"Cho tôi nước không ga."},
     {"chu":"iced water","nghia":"nước đá","loai":"n","cap":"A2","capUoc":true,"nhom":"Nước & nước ngọt"},
-    {"chu":"hot water","nghia":"nước nóng","loai":"n","cap":"A1","capUoc":true,"nhom":"Nước & nước ngọt"},
+    {"chu":"hot water","nghia":"nước nóng","loai":"n","cap":"A1","capUoc":true,"nhom":"Nước & nước ngọt","anh":"ai-tu-nuoc-nong-ff2d"},
     {"chu":"soft drink","nghia":"nước ngọt","loai":"n","cap":"A2","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"Do you have any soft drinks?","viDuNghia":"Ở đây có nước ngọt không?","anh":"cup-with-straw"},
     {"chu":"lemonade","doc":"/ˌleməˈneɪd/","nghia":"nước chanh","loai":"n","cap":"A1","nhom":"Nước & nước ngọt","viDu":"She ordered lemonade at the restaurant.","viDuNghia":"Cô ấy gọi nước chanh ở nhà hàng.","anh":"lemon"},
     {"chu":"energy drink","nghia":"nước tăng lực","loai":"n","cap":"B1","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"He bought an energy drink.","viDuNghia":"Anh ấy mua một lon nước tăng lực."},

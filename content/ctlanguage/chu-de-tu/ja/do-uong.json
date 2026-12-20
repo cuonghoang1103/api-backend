@@ -1,6 +1,6 @@
 {"ma":"do-uong","nn":"ja","tu":[
     {"chu":"水","doc":"みず","nghia":"nước","loai":"n","cap":"N5","nhom":"Nước & nước ngọt","viDu":"水を のみます。","viDuDoc":"みずを のみます。","viDuNghia":"Tôi uống nước.","anh":"potable-water"},
-    {"chu":"おゆ","doc":"おゆ","nghia":"nước nóng","loai":"n","cap":"N5","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"おゆを ください。","viDuDoc":"おゆを ください。","viDuNghia":"Cho tôi nước nóng."},
+    {"chu":"おゆ","doc":"おゆ","nghia":"nước nóng","loai":"n","cap":"N5","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"おゆを ください。","viDuDoc":"おゆを ください。","viDuNghia":"Cho tôi nước nóng.","anh":"ai-tu-nuoc-nong-ff2d"},
     {"chu":"氷","doc":"こおり","nghia":"đá viên","loai":"n","cap":"N3","nhom":"Nước & nước ngọt","viDu":"氷を入れてください。","viDuDoc":"こおりをいれてください。","viDuNghia":"Cho tôi thêm đá.","anh":"ice"},
     {"chu":"コーラ","doc":"コーラ","nghia":"nước cola","loai":"n","cap":"N5","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"コーラをください。","viDuDoc":"コーラをください。","viDuNghia":"Làm ơn cho tôi một ly cola.","anh":"cup-with-straw"},
     {"chu":"炭酸水","doc":"たんさんすい","nghia":"nước có ga","loai":"n","cap":"N3","capUoc":true,"nhom":"Nước & nước ngọt","viDu":"炭酸水をください。","viDuDoc":"たんさんすいをください。","viDuNghia":"Cho tôi nước có ga."},

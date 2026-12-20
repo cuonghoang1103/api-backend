@@ -24,7 +24,8 @@
     "well (adv)",
     "goodness (n)"
    ],
-   "ghiChu": "So sánh: better, best. Giỏi môn gì: good AT."
+   "ghiChu": "So sánh: better, best. Giỏi môn gì: good AT.",
+   "anh": "ai-tu-tot-gioi-ngon-hay-ca3e"
   },
   {
    "chu": "bad",
@@ -43,7 +44,8 @@
    "hoTu": [
     "badly (adv)"
    ],
-   "ghiChu": "So sánh: worse, worst."
+   "ghiChu": "So sánh: worse, worst.",
+   "anh": "ai-tu-xau-te-kem-b75e"
   },
   {
    "chu": "better",
@@ -59,7 +61,8 @@
     "much better",
     "feel better"
    ],
-   "ghiChu": "Là dạng so sánh hơn của good/well. Không nói \"more better\"."
+   "ghiChu": "Là dạng so sánh hơn của good/well. Không nói \"more better\".",
+   "anh": "ai-tu-tot-hon-2b04"
   },
   {
    "chu": "best",
@@ -75,7 +78,8 @@
     "the best way",
     "best wishes"
    ],
-   "ghiChu": "Luôn có \"the\" khi làm tính từ: the best."
+   "ghiChu": "Luôn có \"the\" khi làm tính từ: the best.",
+   "anh": "ai-tu-tot-nhat-dcc0"
   },
   {
    "chu": "new",
@@ -94,7 +98,8 @@
    "hoTu": [
     "news (n)",
     "newly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-moi-425c"
   },
   {
    "chu": "important",
@@ -113,7 +118,8 @@
     "importance (n)",
     "importantly (adv)"
    ],
-   "ghiChu": "Từ đồng nghĩa nâng band: essential, crucial, vital, significant."
+   "ghiChu": "Từ đồng nghĩa nâng band: essential, crucial, vital, significant.",
+   "anh": "ai-tu-quan-trong-152d"
   },
   {
    "chu": "difficult",
@@ -130,7 +136,8 @@
    ],
    "hoTu": [
     "difficulty (n)"
-   ]
+   ],
+   "anh": "ai-tu-kho-kho-khan-c18f"
   },
   {
    "chu": "easy",
@@ -149,7 +156,8 @@
    "hoTu": [
     "easily (adv)",
     "ease (n)"
-   ]
+   ],
+   "anh": "ai-tu-de-de-dang-e022"
   },
   {
    "chu": "hard",
@@ -169,7 +177,8 @@
     "hardly (adv)",
     "harden (v)"
    ],
-   "ghiChu": "\"work hard\" = làm việc chăm; \"hardly work\" = hầu như không làm — nghĩa trái ngược."
+   "ghiChu": "\"work hard\" = làm việc chăm; \"hardly work\" = hầu như không làm — nghĩa trái ngược.",
+   "anh": "ai-tu-kho-b972"
   },
   {
    "chu": "high",
@@ -189,7 +198,8 @@
     "height (n)",
     "highly (adv)"
    ],
-   "ghiChu": "Người thì dùng \"tall\", không dùng \"high\"."
+   "ghiChu": "Người thì dùng \"tall\", không dùng \"high\".",
+   "anh": "ai-tu-cao-db10"
   },
   {
    "chu": "large",
@@ -209,7 +219,8 @@
     "largely (adv)",
     "enlarge (v)"
    ],
-   "ghiChu": "Trang trọng hơn \"big\"; dùng \"a large number/amount of\" trong Writing."
+   "ghiChu": "Trang trọng hơn \"big\"; dùng \"a large number/amount of\" trong Writing.",
+   "anh": "ai-tu-lon-rong-d642"
   },
   {
    "chu": "fast",
@@ -225,7 +236,8 @@
     "fast train",
     "fast growth"
    ],
-   "ghiChu": "Trạng từ cũng là \"fast\" (không có \"fastly\")."
+   "ghiChu": "Trạng từ cũng là \"fast\" (không có \"fastly\").",
+   "anh": "ai-tu-nhanh-9423"
   },
   {
    "chu": "quick",
@@ -243,7 +255,8 @@
    ],
    "hoTu": [
     "quickly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-nhanh-mau-le-1996"
   },
   {
    "chu": "ready",
@@ -261,7 +274,8 @@
    "hoTu": [
     "readiness (n)",
     "readily (adv)"
-   ]
+   ],
+   "anh": "ai-tu-san-sang-c2d8"
   },
   {
    "chu": "real",
@@ -281,7 +295,8 @@
     "really (adv)",
     "reality (n)",
     "realistic (adj)"
-   ]
+   ],
+   "anh": "ai-tu-that-co-that-4890"
   },
   {
    "chu": "true",
@@ -300,7 +315,8 @@
    "hoTu": [
     "truth (n)",
     "truly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-dung-that-3287"
   },
   {
    "chu": "false",
@@ -315,7 +331,8 @@
     "false information",
     "false name"
    ],
-   "ghiChu": "Dạng bài True / False / Not Given trong IELTS Reading."
+   "ghiChu": "Dạng bài True / False / Not Given trong IELTS Reading.",
+   "anh": "ai-tu-sai-gia-cc40"
   },
   {
    "chu": "correct",
@@ -334,7 +351,8 @@
     "correct (v)",
     "correction (n)",
     "correctly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-dung-chinh-xac-1f49"
   },
   {
    "chu": "wrong",
@@ -352,7 +370,8 @@
    ],
    "hoTu": [
     "wrongly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-sai-nham-d1f8"
   },
   {
    "chu": "possible",
@@ -371,7 +390,8 @@
     "possibility (n)",
     "possibly (adv)",
     "impossible (adj)"
-   ]
+   ],
+   "anh": "ai-tu-co-the-342f"
   },
   {
    "chu": "perfect",
@@ -389,7 +409,8 @@
    "hoTu": [
     "perfectly (adv)",
     "perfection (n)"
-   ]
+   ],
+   "anh": "ai-tu-hoan-hao-fd5d"
   },
   {
    "chu": "special",
@@ -409,7 +430,8 @@
     "specially (adv)",
     "specialist (n)",
     "specialize (v)"
-   ]
+   ],
+   "anh": "ai-tu-dac-biet-f131"
   },
   {
    "chu": "main",
@@ -427,7 +449,8 @@
    ],
    "hoTu": [
     "mainly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-chinh-chu-yeu-5f24"
   },
   {
    "chu": "common",
@@ -446,7 +469,8 @@
    "hoTu": [
     "commonly (adv)",
     "uncommon (adj)"
-   ]
+   ],
+   "anh": "ai-tu-pho-bien-thong-thuong-6e23"
   },
   {
    "chu": "popular",
@@ -465,7 +489,8 @@
    "hoTu": [
     "popularity (n)"
    ],
-   "ghiChu": "popular WITH / AMONG young people."
+   "ghiChu": "popular WITH / AMONG young people.",
+   "anh": "ai-tu-pho-bien-duoc-ua-chuong-7eeb"
   },
   {
    "chu": "famous",
@@ -483,7 +508,8 @@
    "hoTu": [
     "fame (n)"
    ],
-   "ghiChu": "famous FOR something."
+   "ghiChu": "famous FOR something.",
+   "anh": "ai-tu-noi-tieng-5f3a"
   },
   {
    "chu": "modern",
@@ -501,7 +527,8 @@
    ],
    "hoTu": [
     "modernize (v)"
-   ]
+   ],
+   "anh": "ai-tu-hien-dai-fe47"
   },
   {
    "chu": "natural",
@@ -520,7 +547,8 @@
    "hoTu": [
     "nature (n)",
     "naturally (adv)"
-   ]
+   ],
+   "anh": "ai-tu-tu-nhien-thuoc-thien-nhien-91a4"
   },
   {
    "chu": "personal",
@@ -540,7 +568,8 @@
     "person (n)",
     "personally (adv)",
     "personality (n)"
-   ]
+   ],
+   "anh": "ai-tu-ca-nhan-rieng-tu-74d4"
   },
   {
    "chu": "dangerous",
@@ -558,7 +587,8 @@
    "hoTu": [
     "danger (n)",
     "endanger (v)"
-   ]
+   ],
+   "anh": "ai-tu-nguy-hiem-501a"
   },
   {
    "chu": "interesting",
@@ -577,7 +607,8 @@
     "interest (n)",
     "interested (adj)"
    ],
-   "ghiChu": "-ing tả sự vật (interesting book); -ed tả cảm xúc của người (I am interested)."
+   "ghiChu": "-ing tả sự vật (interesting book); -ed tả cảm xúc của người (I am interested).",
+   "anh": "ai-tu-thu-vi-9e65"
   },
   {
    "chu": "interested",
@@ -592,7 +623,8 @@
     "become interested",
     "very interested"
    ],
-   "ghiChu": "interested IN + danh từ / V-ing."
+   "ghiChu": "interested IN + danh từ / V-ing.",
+   "anh": "ai-tu-quan-tam-thich-thu-a66f"
   },
   {
    "chu": "exciting",
@@ -611,7 +643,8 @@
     "excite (v)",
     "excited (adj)",
     "excitement (n)"
-   ]
+   ],
+   "anh": "ai-tu-hao-hung-gay-phan-khich-dfa7"
   },
   {
    "chu": "boring",
@@ -631,7 +664,8 @@
     "bored (adj)",
     "boredom (n)"
    ],
-   "ghiChu": "\"I am boring\" = tôi là người tẻ nhạt; \"I am bored\" = tôi đang chán."
+   "ghiChu": "\"I am boring\" = tôi là người tẻ nhạt; \"I am bored\" = tôi đang chán.",
+   "anh": "ai-tu-nham-chan-te-nhat-76a8"
   },
   {
    "chu": "funny",
@@ -649,7 +683,8 @@
    "hoTu": [
     "fun (n)"
    ],
-   "ghiChu": "funny = buồn cười; fun = vui, thú vị. Buổi tiệc vui: \"The party was fun\"."
+   "ghiChu": "funny = buồn cười; fun = vui, thú vị. Buổi tiệc vui: \"The party was fun\".",
+   "anh": "ai-tu-buon-cuoi-hai-huoc-c2cf"
   },
   {
    "chu": "amazing",
@@ -668,7 +703,8 @@
     "amaze (v)",
     "amazed (adj)",
     "amazingly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-tuyet-voi-dang-kinh-ngac-eafe"
   },
   {
    "chu": "wonderful",
@@ -686,7 +722,8 @@
    "hoTu": [
     "wonder (n, v)",
     "wonderfully (adv)"
-   ]
+   ],
+   "anh": "ai-tu-tuyet-voi-57d2"
   },
   {
    "chu": "fantastic",
@@ -703,7 +740,8 @@
    ],
    "hoTu": [
     "fantasy (n)"
-   ]
+   ],
+   "anh": "ai-tu-tuyet-voi-cuc-ky-tot-6cda"
   },
   {
    "chu": "terrible",
@@ -720,7 +758,8 @@
    ],
    "hoTu": [
     "terribly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-toi-te-khung-khiep-9c3b"
   },
   {
    "chu": "favourite",
@@ -739,7 +778,8 @@
     "favour (n)",
     "favourable (adj)"
    ],
-   "ghiChu": "Anh-Mỹ viết \"favorite\". Đã mang nghĩa \"nhất\", không nói \"most favourite\"."
+   "ghiChu": "Anh-Mỹ viết \"favorite\". Đã mang nghĩa \"nhất\", không nói \"most favourite\".",
+   "anh": "ai-tu-yeu-thich-nhat-1d1b"
   },
   {
    "chu": "useful",
@@ -759,7 +799,8 @@
     "use (v, n)",
     "useless (adj)",
     "usefulness (n)"
-   ]
+   ],
+   "anh": "ai-tu-huu-ich-7f53"
   },
   {
    "chu": "poor",
@@ -778,7 +819,8 @@
    "hoTu": [
     "poverty (n)",
     "poorly (adv)"
-   ]
+   ],
+   "anh": "ai-tu-ngheo-2999"
   },
   {
    "chu": "rich",
@@ -797,7 +839,8 @@
    "hoTu": [
     "richness (n)",
     "enrich (v)"
-   ]
+   ],
+   "anh": "ai-tu-giau-0c00"
   },
   {
    "chu": "fat",
@@ -816,7 +859,8 @@
     "fat (n)",
     "fatty (adj)"
    ],
-   "ghiChu": "Nói về người thì bất lịch sự; dùng \"overweight\" lịch sự hơn."
+   "ghiChu": "Nói về người thì bất lịch sự; dùng \"overweight\" lịch sự hơn.",
+   "anh": "ai-tu-beo-map-93ff"
   },
   {
    "chu": "thirsty",
@@ -833,7 +877,8 @@
    ],
    "hoTu": [
     "thirst (n)"
-   ]
+   ],
+   "anh": "ai-tu-khat-nuoc-9959"
   },
   {
    "chu": "grey",
@@ -849,7 +894,8 @@
     "dark grey",
     "grey area"
    ],
-   "ghiChu": "Anh-Mỹ viết \"gray\"."
+   "ghiChu": "Anh-Mỹ viết \"gray\".",
+   "anh": "ai-tu-mau-xam-34df"
   },
   {
    "chu": "dear",
@@ -864,7 +910,8 @@
     "dear friend",
     "oh dear"
    ],
-   "ghiChu": "Mở đầu thư trang trọng: Dear Sir or Madam, / Dear Mr Smith,."
+   "ghiChu": "Mở đầu thư trang trọng: Dear Sir or Madam, / Dear Mr Smith,.",
+   "anh": "ai-tu-than-men-fbc2"
   },
   {
    "chu": "extra",
@@ -879,7 +926,8 @@
     "extra money",
     "extra work",
     "extra charge"
-   ]
+   ],
+   "anh": "ai-tu-them-phu-them-e986"
   }
  ]
 }

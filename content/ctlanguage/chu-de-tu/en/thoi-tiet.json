@@ -19,7 +19,7 @@
     {"chu":"wind","doc":"/wɪnd/","nghia":"gió","loai":"n","cap":"A2","nhom":"Nắng, mưa & gió","viDu":"The wind is very strong today.","viDuNghia":"Gió hôm nay rất mạnh.","anh":"wind-face"},
     {"chu":"sun","doc":"/sʌn/","nghia":"mặt trời","loai":"n","cap":"A2","nhom":"Nắng, mưa & gió","viDu":"The sun is very bright today.","viDuNghia":"Mặt trời rất sáng hôm nay.","anh":"sun"},
     {"chu":"cloud","doc":"/klaʊd/","nghia":"đám mây","loai":"n","cap":"A1","capUoc":true,"nhom":"Nắng, mưa & gió","viDu":"A dark cloud covered the sun.","viDuNghia":"Một đám mây đen che khuất mặt trời.","anh":"cloud"},
-    {"chu":"sky","doc":"/skaɪ/","nghia":"bầu trời","loai":"n","cap":"A2","nhom":"Nắng, mưa & gió","viDu":"The sky is blue today.","viDuNghia":"Bầu trời hôm nay xanh."},
+    {"chu":"sky","doc":"/skaɪ/","nghia":"bầu trời","loai":"n","cap":"A2","nhom":"Nắng, mưa & gió","viDu":"The sky is blue today.","viDuNghia":"Bầu trời hôm nay xanh.","anh":"ai-tu-bau-troi-914a"},
     {"chu":"umbrella","doc":"/ʌmˈbrelə/","nghia":"ô, dù","loai":"n","cap":"A1","nhom":"Nắng, mưa & gió","viDu":"Open your umbrella. The sun is very strong.","viDuNghia":"Mở ô ra. Trời nắng rất gắt.","anh":"umbrella"},
     {"chu":"sunshine","doc":"/ˈsʌnʃaɪn/","nghia":"ánh nắng","loai":"n","cap":"A2","nhom":"Nắng, mưa & gió","viDu":"We sat in the sunshine.","viDuNghia":"Chúng tôi ngồi dưới ánh nắng mặt trời.","anh":"sun"},
     {"chu":"dry","doc":"/draɪ/","nghia":"khô ráo","loai":"adj","cap":"A1","nhom":"Nắng, mưa & gió","viDu":"The weather is dry today.","viDuNghia":"Thời tiết hôm nay khô."},

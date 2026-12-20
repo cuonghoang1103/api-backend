@@ -20,7 +20,8 @@
     "local people",
     "people say"
    ],
-   "ghiChu": "Luôn là số nhiều: people ARE. Không nói \"peoples\" khi nghĩa là \"nhiều người\"."
+   "ghiChu": "Luôn là số nhiều: people ARE. Không nói \"peoples\" khi nghĩa là \"nhiều người\".",
+   "anh": "ai-tu-nguoi-moi-nguoi-c8c1"
   },
   {
    "chu": "person",
@@ -39,7 +40,8 @@
     "personal (adj)",
     "personality (n)"
    ],
-   "ghiChu": "Số nhiều thông dụng là \"people\"; \"persons\" chỉ dùng trong văn bản pháp lý."
+   "ghiChu": "Số nhiều thông dụng là \"people\"; \"persons\" chỉ dùng trong văn bản pháp lý.",
+   "anh": "ai-tu-nguoi-0021"
   },
   {
    "chu": "man",
@@ -54,7 +56,8 @@
     "old man",
     "man and woman"
    ],
-   "ghiChu": "Số nhiều bất quy tắc: men /men/."
+   "ghiChu": "Số nhiều bất quy tắc: men /men/.",
+   "anh": "ai-tu-nguoi-dan-ong-9e78"
   },
   {
    "chu": "woman",
@@ -69,7 +72,8 @@
     "business woman",
     "women's rights"
    ],
-   "ghiChu": "Số nhiều: women, đọc /ˈwɪmɪn/ — âm đầu đổi thành /ɪ/."
+   "ghiChu": "Số nhiều: women, đọc /ˈwɪmɪn/ — âm đầu đổi thành /ɪ/.",
+   "anh": "ai-tu-nguoi-phu-nu-613b"
   },
   {
    "chu": "boy",
@@ -83,7 +87,8 @@
     "little boy",
     "boys and girls",
     "school boy"
-   ]
+   ],
+   "anh": "ai-tu-con-trai-cau-be-ad95"
   },
   {
    "chu": "girl",
@@ -97,7 +102,8 @@
     "little girl",
     "young girl",
     "school girl"
-   ]
+   ],
+   "anh": "ai-tu-con-gai-co-be-bf5f"
   },
   {
    "chu": "teenager",
@@ -114,7 +120,8 @@
    "hoTu": [
     "teenage (adj)",
     "teen (n)"
-   ]
+   ],
+   "anh": "ai-tu-thanh-thieu-nien-6c49"
   },
   {
    "chu": "grandparent",
@@ -130,7 +137,8 @@
    ],
    "hoTu": [
     "grandchild (n)"
-   ]
+   ],
+   "anh": "ai-tu-ong-hoac-ba-4887"
   },
   {
    "chu": "neighbour",
@@ -149,7 +157,8 @@
     "neighbourhood (n)",
     "neighbouring (adj)"
    ],
-   "ghiChu": "Anh-Mỹ viết \"neighbor\"."
+   "ghiChu": "Anh-Mỹ viết \"neighbor\".",
+   "anh": "ai-tu-hang-xom-2c53"
   },
   {
    "chu": "visitor",
@@ -166,7 +175,8 @@
    ],
    "hoTu": [
     "visit (v, n)"
-   ]
+   ],
+   "anh": "ai-tu-khach-tham-quan-khach-den-tham-3a32"
   },
   {
    "chu": "member",
@@ -184,7 +194,8 @@
    ],
    "hoTu": [
     "membership (n)"
-   ]
+   ],
+   "anh": "ai-tu-thanh-vien-1c97"
   },
   {
    "chu": "name",
@@ -203,7 +214,8 @@
    "hoTu": [
     "name (v)",
     "namely (adv)"
-   ]
+   ],
+   "anh": "ai-tu-ten-8ed3"
   },
   {
    "chu": "age",
@@ -223,7 +235,8 @@
     "aged (adj)",
     "ageing (adj)"
    ],
-   "ghiChu": "\"age group\" hay dùng khi mô tả biểu đồ Task 1."
+   "ghiChu": "\"age group\" hay dùng khi mô tả biểu đồ Task 1.",
+   "anh": "ai-tu-tuoi-d366"
   },
   {
    "chu": "thing",
@@ -239,7 +252,8 @@
     "things to do",
     "one thing"
    ],
-   "ghiChu": "Trong Writing nên thay \"thing\" bằng từ cụ thể: factor, issue, aspect."
+   "ghiChu": "Trong Writing nên thay \"thing\" bằng từ cụ thể: factor, issue, aspect.",
+   "anh": "ai-tu-vat-do-vat-bcd1"
   },
   {
    "chu": "way",
@@ -255,7 +269,8 @@
     "by the way",
     "in this way"
    ],
-   "ghiChu": "\"a way to do\" hoặc \"a way of doing\"."
+   "ghiChu": "\"a way to do\" hoặc \"a way of doing\".",
+   "anh": "ai-tu-cach-phuong-phap-3417"
   },
   {
    "chu": "idea",
@@ -271,7 +286,8 @@
     "have an idea",
     "no idea"
    ],
-   "ghiChu": "\"I have no idea\" = tôi hoàn toàn không biết."
+   "ghiChu": "\"I have no idea\" = tôi hoàn toàn không biết.",
+   "anh": "ai-tu-y-tuong-y-kien-d4a0"
   },
   {
    "chu": "example",
@@ -287,7 +303,8 @@
     "a good example",
     "set an example"
    ],
-   "ghiChu": "Viết tắt \"e.g.\"; trong Writing dùng \"for example\" hoặc \"for instance\"."
+   "ghiChu": "Viết tắt \"e.g.\"; trong Writing dùng \"for example\" hoặc \"for instance\".",
+   "anh": "ai-tu-vi-du-8ca0"
   },
   {
    "chu": "reason",
@@ -307,7 +324,8 @@
     "reasonable (adj)",
     "reasoning (n)"
    ],
-   "ghiChu": "the reason FOR something; the reason WHY + mệnh đề."
+   "ghiChu": "the reason FOR something; the reason WHY + mệnh đề.",
+   "anh": "ai-tu-ly-do-e2e0"
   },
   {
    "chu": "result",
@@ -326,7 +344,8 @@
    "hoTu": [
     "result (v)"
    ],
-   "ghiChu": "\"As a result, …\" là từ nối chỉ hệ quả rất hay dùng trong Task 2."
+   "ghiChu": "\"As a result, …\" là từ nối chỉ hệ quả rất hay dùng trong Task 2.",
+   "anh": "ai-tu-ket-qua-9f8a"
   },
   {
    "chu": "mistake",
@@ -345,7 +364,8 @@
    "hoTu": [
     "mistaken (adj)"
    ],
-   "ghiChu": "MAKE a mistake (không dùng \"do\")."
+   "ghiChu": "MAKE a mistake (không dùng \"do\").",
+   "anh": "ai-tu-loi-sai-lam-9646"
   },
   {
    "chu": "part",
@@ -364,7 +384,8 @@
    "hoTu": [
     "partly (adv)",
     "partial (adj)"
-   ]
+   ],
+   "anh": "ai-tu-phan-bo-phan-b3e3"
   },
   {
    "chu": "end",
@@ -385,7 +406,8 @@
     "ending (n)",
     "endless (adj)"
    ],
-   "ghiChu": "\"at the end of + danh từ\" (cuối cái gì) khác \"in the end\" (rốt cuộc)."
+   "ghiChu": "\"at the end of + danh từ\" (cuối cái gì) khác \"in the end\" (rốt cuộc).",
+   "anh": "ai-tu-phan-cuoi-su-ket-thuc-2442"
   },
   {
    "chu": "future",
@@ -403,7 +425,8 @@
    ],
    "hoTu": [
     "future (adj)"
-   ]
+   ],
+   "anh": "ai-tu-tuong-lai-dd95"
   },
   {
    "chu": "world",
@@ -421,7 +444,8 @@
    ],
    "hoTu": [
     "worldwide (adj, adv)"
-   ]
+   ],
+   "anh": "ai-tu-the-gioi-b128"
   },
   {
    "chu": "country",
@@ -440,7 +464,8 @@
    "hoTu": [
     "countryside (n)"
    ],
-   "ghiChu": "\"developing/developed countries\" là cụm quen thuộc trong Task 2."
+   "ghiChu": "\"developing/developed countries\" là cụm quen thuộc trong Task 2.",
+   "anh": "ai-tu-dat-nuoc-quoc-gia-4272"
   },
   {
    "chu": "air",
@@ -455,7 +480,8 @@
     "air pollution",
     "air conditioning",
     "by air"
-   ]
+   ],
+   "anh": "ai-tu-khong-khi-11d1"
   },
   {
    "chu": "colour",
@@ -475,7 +501,8 @@
     "colourful (adj)",
     "coloured (adj)"
    ],
-   "ghiChu": "Anh-Mỹ viết \"color\"."
+   "ghiChu": "Anh-Mỹ viết \"color\".",
+   "anh": "ai-tu-mau-sac-63ba"
   },
   {
    "chu": "word",
@@ -494,7 +521,8 @@
    "hoTu": [
     "wording (n)"
    ],
-   "ghiChu": "\"in other words\" = nói cách khác — hữu ích khi diễn đạt lại."
+   "ghiChu": "\"in other words\" = nói cách khác — hữu ích khi diễn đạt lại.",
+   "anh": "ai-tu-tu-loi-1887"
   },
   {
    "chu": "phrase",
@@ -511,7 +539,8 @@
    ],
    "hoTu": [
     "phrasal (adj)"
-   ]
+   ],
+   "anh": "ai-tu-cum-tu-365c"
   },
   {
    "chu": "meaning",
@@ -530,7 +559,8 @@
     "mean (v)",
     "meaningful (adj)",
     "meaningless (adj)"
-   ]
+   ],
+   "anh": "ai-tu-nghia-y-nghia-5e7a"
   },
   {
    "chu": "spelling",
@@ -548,7 +578,8 @@
    "hoTu": [
     "spell (v)"
    ],
-   "ghiChu": "Sai chính tả bị trừ điểm trong IELTS Listening và Writing."
+   "ghiChu": "Sai chính tả bị trừ điểm trong IELTS Listening và Writing.",
+   "anh": "ai-tu-chinh-ta-cach-danh-van-c9a0"
   },
   {
    "chu": "dialogue",
@@ -562,7 +593,8 @@
     "short dialogue",
     "have a dialogue",
     "dialogue between"
-   ]
+   ],
+   "anh": "ai-tu-doan-hoi-thoai-cuoc-doi-thoai-22b7"
   },
   {
    "chu": "list",
@@ -580,7 +612,8 @@
    ],
    "hoTu": [
     "list (v)"
-   ]
+   ],
+   "anh": "ai-tu-danh-sach-1872"
   },
   {
    "chu": "detail",
@@ -598,7 +631,8 @@
    ],
    "hoTu": [
     "detailed (adj)"
-   ]
+   ],
+   "anh": "ai-tu-chi-tiet-57fb"
   },
   {
    "chu": "type",
@@ -617,7 +651,8 @@
    "hoTu": [
     "typical (adj)",
     "type (v)"
-   ]
+   ],
+   "anh": "ai-tu-loai-kieu-9f6e"
   },
   {
    "chu": "situation",
@@ -632,7 +667,8 @@
     "in this situation",
     "current situation",
     "economic situation"
-   ]
+   ],
+   "anh": "ai-tu-tinh-huong-hoan-canh-fe0e"
   },
   {
    "chu": "activity",
@@ -651,7 +687,8 @@
    "hoTu": [
     "active (adj)",
     "act (v)"
-   ]
+   ],
+   "anh": "ai-tu-hoat-dong-de2c"
   },
   {
    "chu": "interview",
@@ -671,7 +708,8 @@
     "interview (v)",
     "interviewer (n)",
     "interviewee (n)"
-   ]
+   ],
+   "anh": "ai-tu-cuoc-phong-van-74b7"
   },
   {
    "chu": "career",
@@ -687,7 +725,8 @@
     "start a career",
     "career change"
    ],
-   "ghiChu": "Trọng âm rơi vào âm tiết hai; đừng đọc giống \"carrier\" (hãng vận chuyển)."
+   "ghiChu": "Trọng âm rơi vào âm tiết hai; đừng đọc giống \"carrier\" (hãng vận chuyển).",
+   "anh": "ai-tu-su-nghiep-nghe-nghiep-5400"
   },
   {
    "chu": "programme",
@@ -702,7 +741,8 @@
     "training programme",
     "exchange programme"
    ],
-   "ghiChu": "Anh-Mỹ viết \"program\"; chương trình máy tính luôn viết \"program\"."
+   "ghiChu": "Anh-Mỹ viết \"program\"; chương trình máy tính luôn viết \"program\".",
+   "anh": "ai-tu-chuong-trinh-49b5"
   },
   {
    "chu": "film",
@@ -721,7 +761,8 @@
    "hoTu": [
     "film (v)"
    ],
-   "ghiChu": "Anh-Mỹ thường dùng \"movie\"."
+   "ghiChu": "Anh-Mỹ thường dùng \"movie\".",
+   "anh": "ai-tu-bo-phim-a56f"
   },
   {
    "chu": "cinema",
@@ -736,7 +777,8 @@
     "at the cinema",
     "cinema ticket"
    ],
-   "ghiChu": "Anh-Mỹ: movie theater."
+   "ghiChu": "Anh-Mỹ: movie theater.",
+   "anh": "ai-tu-rap-chieu-phim-3ef0"
   },
   {
    "chu": "theatre",
@@ -751,7 +793,8 @@
     "theatre ticket",
     "open-air theatre"
    ],
-   "ghiChu": "Anh-Mỹ viết \"theater\"."
+   "ghiChu": "Anh-Mỹ viết \"theater\".",
+   "anh": "ai-tu-nha-hat-rap-hat-2d33"
   },
   {
    "chu": "club",
@@ -766,7 +809,8 @@
     "football club",
     "book club",
     "club member"
-   ]
+   ],
+   "anh": "ai-tu-cau-lac-bo-670f"
   },
   {
    "chu": "college",
@@ -781,7 +825,8 @@
     "college student",
     "at college",
     "college degree"
-   ]
+   ],
+   "anh": "ai-tu-truong-cao-dang-truong-dai-hoc-accd"
   },
   {
    "chu": "building",
@@ -800,7 +845,8 @@
    "hoTu": [
     "build (v)",
     "builder (n)"
-   ]
+   ],
+   "anh": "ai-tu-toa-nha-4619"
   },
   {
    "chu": "journey",
@@ -816,7 +862,8 @@
     "safe journey",
     "journey to work"
    ],
-   "ghiChu": "journey = quãng đường đi; trip = cả chuyến đi và về; travel thường là động từ/danh từ không đếm được."
+   "ghiChu": "journey = quãng đường đi; trip = cả chuyến đi và về; travel thường là động từ/danh từ không đếm được.",
+   "anh": "ai-tu-chuyen-di-hanh-trinh-6bc3"
   },
   {
    "chu": "picture",
@@ -834,7 +881,8 @@
    ],
    "hoTu": [
     "picture (v)"
-   ]
+   ],
+   "anh": "ai-tu-buc-tranh-buc-anh-9480"
   },
   {
    "chu": "photograph",
@@ -853,7 +901,8 @@
     "photographer (n)",
     "photography (n)"
    ],
-   "ghiChu": "Trọng âm đổi: PHOtograph – phoTOgrapher – photoGRAPHic."
+   "ghiChu": "Trọng âm đổi: PHOtograph – phoTOgrapher – photoGRAPHic.",
+   "anh": "ai-tu-buc-anh-ab9f"
   },
   {
    "chu": "title",
@@ -867,7 +916,8 @@
     "job title",
     "book title",
     "the title of"
-   ]
+   ],
+   "anh": "ai-tu-tieu-de-nhan-de-26e7"
   },
   {
    "chu": "box",
@@ -882,7 +932,8 @@
     "lunch box",
     "tick the box",
     "box of"
-   ]
+   ],
+   "anh": "ai-tu-cai-hop-thung-d7a5"
   },
   {
    "chu": "bottle",
@@ -896,7 +947,8 @@
     "a bottle of water",
     "plastic bottle",
     "glass bottle"
-   ]
+   ],
+   "anh": "ai-tu-cai-chai-lo-fb9d"
   },
   {
    "chu": "bath",
@@ -914,7 +966,8 @@
    "hoTu": [
     "bathe (v)",
     "bathroom (n)"
-   ]
+   ],
+   "anh": "ai-tu-bon-tam-d56e"
   },
   {
    "chu": "bike",
@@ -932,7 +985,8 @@
    ],
    "hoTu": [
     "biker (n)"
-   ]
+   ],
+   "anh": "ai-tu-xe-dap-a7aa"
   },
   {
    "chu": "shoe",
@@ -947,7 +1001,8 @@
     "running shoes",
     "shoe shop",
     "take off your shoes"
-   ]
+   ],
+   "anh": "ai-tu-chiec-giay-c44a"
   },
   {
    "chu": "boot",
@@ -962,7 +1017,8 @@
     "walking boots",
     "winter boots"
    ],
-   "ghiChu": "Anh-Anh: \"boot\" còn là cốp xe ô tô."
+   "ghiChu": "Anh-Anh: \"boot\" còn là cốp xe ô tô.",
+   "anh": "ai-tu-giay-ong-bot-d8f5"
   },
   {
    "chu": "trousers",
@@ -977,7 +1033,8 @@
     "long trousers",
     "trouser pocket"
    ],
-   "ghiChu": "Luôn số nhiều: trousers ARE. Anh-Mỹ: pants."
+   "ghiChu": "Luôn số nhiều: trousers ARE. Anh-Mỹ: pants.",
+   "anh": "ai-tu-quan-dai-c5d8"
   },
   {
    "chu": "kilometre",
@@ -992,7 +1049,8 @@
     "square kilometre",
     "a few kilometres"
    ],
-   "ghiChu": "Viết tắt km. Anh-Mỹ viết \"kilometer\"."
+   "ghiChu": "Viết tắt km. Anh-Mỹ viết \"kilometer\".",
+   "anh": "ai-tu-ki-lo-met-3539"
   },
   {
    "chu": "metre",
@@ -1010,7 +1068,8 @@
    "hoTu": [
     "metric (adj)"
    ],
-   "ghiChu": "Viết tắt m. Anh-Mỹ viết \"meter\"."
+   "ghiChu": "Viết tắt m. Anh-Mỹ viết \"meter\".",
+   "anh": "ai-tu-met-efa1"
   },
   {
    "chu": "front",
@@ -1028,7 +1087,8 @@
    ],
    "hoTu": [
     "front (adj)"
-   ]
+   ],
+   "anh": "ai-tu-phia-truoc-mat-truoc-9665"
   },
   {
    "chu": "upstairs",
@@ -1043,7 +1103,8 @@
     "live upstairs",
     "upstairs room"
    ],
-   "ghiChu": "Không dùng giới từ: go upstairs (không phải \"go to upstairs\")."
+   "ghiChu": "Không dùng giới từ: go upstairs (không phải \"go to upstairs\").",
+   "anh": "ai-tu-o-tang-tren-len-gac-a507"
   },
   {
    "chu": "downstairs",
@@ -1057,7 +1118,8 @@
     "go downstairs",
     "come downstairs",
     "downstairs neighbour"
-   ]
+   ],
+   "anh": "ai-tu-o-tang-duoi-xuong-gac-fc73"
   },
   {
    "chu": "little",
@@ -1073,7 +1135,8 @@
     "little girl",
     "very little"
    ],
-   "ghiChu": "\"a little\" = có một ít (tích cực); \"little\" = hầu như không có (tiêu cực)."
+   "ghiChu": "\"a little\" = có một ít (tích cực); \"little\" = hầu như không có (tiêu cực).",
+   "anh": "ai-tu-nho-be-48bf"
   }
  ]
 }

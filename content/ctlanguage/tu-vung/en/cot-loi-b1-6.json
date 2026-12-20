@@ -149,7 +149,8 @@
     "do homework on time",
     "help with homework"
    ],
-   "ghiChu": "DO homework (không dùng \"make\"). Không đếm được: không nói \"homeworks\"."
+   "ghiChu": "DO homework (không dùng \"make\"). Không đếm được: không nói \"homeworks\".",
+   "anh": "ai-tu-lam-bai-tap-ve-nha-5aab"
   },
   {
    "chu": "do exercise",
@@ -263,7 +264,8 @@
     "take photos",
     "take a photo with"
    ],
-   "ghiChu": "TAKE a photo (không dùng \"make/shoot a photo\" trong lời nói thường ngày)."
+   "ghiChu": "TAKE a photo (không dùng \"make/shoot a photo\" trong lời nói thường ngày).",
+   "anh": "ai-tu-chup-anh-0a82"
   },
   {
    "chu": "take your time",
@@ -374,7 +376,8 @@
     "get home from work",
     "get home safely"
    ],
-   "ghiChu": "Không có \"to\": get home (không nói \"get to home\")."
+   "ghiChu": "Không có \"to\": get home (không nói \"get to home\").",
+   "anh": "ai-tu-ve-den-nha-934c"
   },
   {
    "chu": "go shopping",
@@ -389,7 +392,8 @@
     "go shopping with",
     "go shopping online"
    ],
-   "ghiChu": "go + V-ing cho hoạt động: go shopping / swimming / camping."
+   "ghiChu": "go + V-ing cho hoạt động: go shopping / swimming / camping.",
+   "anh": "ai-tu-di-mua-sam-c683"
   },
   {
    "chu": "go home",
@@ -404,7 +408,8 @@
     "go home after work",
     "go straight home"
    ],
-   "ghiChu": "Không có \"to\": go home."
+   "ghiChu": "Không có \"to\": go home.",
+   "anh": "ai-tu-ve-nha-d11b"
   },
   {
    "chu": "go to work",
@@ -418,7 +423,8 @@
     "go to work early",
     "go to work by bus"
    ],
-   "ghiChu": "Không có \"the\": go to work."
+   "ghiChu": "Không có \"the\": go to work.",
+   "anh": "ai-tu-di-lam-87e0"
   },
   {
    "chu": "go for a walk",

@@ -263,7 +263,8 @@
     "potential client",
     "client server"
    ],
-   "ghiChu": "client = khách dùng dịch vụ chuyên môn; customer = khách mua hàng."
+   "ghiChu": "client = khách dùng dịch vụ chuyên môn; customer = khách mua hàng.",
+   "anh": "ai-tu-khach-hang-f8e2"
   },
   {
    "chu": "cloth",
@@ -741,7 +742,8 @@
     "wear gloves",
     "rubber gloves"
    ],
-   "ghiChu": "Đọc /ɡlʌv/, vần với \"love\"."
+   "ghiChu": "Đọc /ɡlʌv/, vần với \"love\".",
+   "anh": "ai-tu-gang-tay-f016"
   },
   {
    "chu": "goods",

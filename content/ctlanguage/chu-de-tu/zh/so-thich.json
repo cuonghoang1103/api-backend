@@ -68,7 +68,7 @@
     {"chu":"打扑克","doc":"dǎ pūkè","nghia":"chơi bài tây","loai":"v","cap":"HSK6","capUoc":true,"nhom":"Trò chơi","viDu":"他们正在打扑克。","viDuNghia":"họ đang chơi bài tây","anh":"joker"},
     {"chu":"拼图","doc":"pīntú","nghia":"trò ghép hình","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Trò chơi","viDu":"这幅拼图有一千块。","viDuNghia":"bộ ghép hình này có một nghìn mảnh","anh":"puzzle-piece"},
     {"chu":"棋盘","doc":"qípán","nghia":"bàn cờ","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Trò chơi"},
-    {"chu":"爱好","doc":"àihào","nghia":"sở thích","loai":"n","cap":"HSK1","nhom":"Nói về sở thích","viDu":"你的爱好是什么？","viDuNghia":"Sở thích của bạn là gì?"},
+    {"chu":"爱好","doc":"àihào","nghia":"sở thích","loai":"n","cap":"HSK1","nhom":"Nói về sở thích","viDu":"你的爱好是什么？","viDuNghia":"Sở thích của bạn là gì?","anh":"ai-tu-so-thich-0921"},
     {"chu":"喜欢","doc":"xǐhuan","nghia":"thích","loai":"v","cap":"HSK1","nhom":"Nói về sở thích","viDu":"我喜欢画画。","viDuNghia":"tôi thích vẽ tranh","anh":"thumbs-up"},
     {"chu":"兴趣","doc":"xìngqù","nghia":"hứng thú","loai":"n","cap":"HSK4","nhom":"Nói về sở thích","viDu":"我对中国电影很感兴趣。","viDuNghia":"Tôi rất hứng thú với phim Trung Quốc."},
     {"chu":"感兴趣","doc":"gǎn xìngqù","nghia":"có hứng thú","loai":"v","cap":"HSK4","nhom":"Nói về sở thích","viDu":"我对中国文化很感兴趣。","viDuNghia":"Tôi rất hứng thú với văn hoá Trung Quốc."},

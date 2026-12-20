@@ -60,7 +60,7 @@
     {"chu":"crosswalk","doc":"/ˈkrɒs.wɔːk/","nghia":"vạch qua đường","loai":"n","cap":"A1","nhom":"Trên đường phố","viDu":"Use the crosswalk to cross the street.","viDuNghia":"Dùng vạch qua đường để băng qua đường."},
     {"chu":"sidewalk","doc":"/ˈsaɪdwɔːk/","nghia":"vỉa hè","loai":"n","cap":"A2","nhom":"Trên đường phố","viDu":"People walk on the sidewalk, not on the road.","viDuNghia":"Người ta đi bộ trên vỉa hè, không đi trên đường."},
     {"chu":"traffic light","doc":"/ˈtræfɪk laɪt/","nghia":"đèn giao thông","loai":"n","cap":"A2","nhom":"Trên đường phố","viDu":"You must stop when the traffic light turns red.","viDuNghia":"Bạn phải dừng lại khi đèn giao thông chuyển sang màu đỏ.","anh":"vertical-traffic-light"},
-    {"chu":"sign","doc":"/saɪn/","nghia":"biển chỉ dẫn","loai":"n","cap":"A1","nhom":"Trên đường phố","viDu":"Look at the sign. The station is on the left.","viDuNghia":"Nhìn biển chỉ dẫn kia. Nhà ga ở bên trái."},
+    {"chu":"sign","doc":"/saɪn/","nghia":"biển chỉ dẫn","loai":"n","cap":"A1","nhom":"Trên đường phố","viDu":"Look at the sign. The station is on the left.","viDuNghia":"Nhìn biển chỉ dẫn kia. Nhà ga ở bên trái.","anh":"ai-tu-bien-chi-dan-42f1"},
     {"chu":"road sign","doc":"/ˈrəʊd saɪn/","nghia":"biển báo giao thông","loai":"n","cap":"B1","nhom":"Trên đường phố","viDu":"Drivers should follow all road signs.","viDuNghia":"Người lái xe nên tuân theo tất cả biển báo giao thông."},
     {"chu":"lane","doc":"/leɪn/","nghia":"làn đường","loai":"n","cap":"A1","nhom":"Trên đường phố","viDu":"The blue car is in the right lane.","viDuNghia":"Chiếc xe màu xanh ở làn đường bên phải."},
     {"chu":"bicycle lane","doc":"/ˈbaɪsɪkl leɪn/","nghia":"làn đường xe đạp","loai":"n","cap":"B1","nhom":"Trên đường phố","viDu":"Cyclists should stay in the bicycle lane when possible.","viDuNghia":"Người đi xe đạp nên đi trong làn đường dành cho xe đạp khi có thể.","anh":"bicycle"},
@@ -101,5 +101,5 @@
     {"chu":"blind spot","doc":"/ˈblaɪnd spɑːt/","nghia":"điểm mù","loai":"n","cap":"B2","nhom":"Lái xe & luật giao thông","viDu":"Always check your blind spot before changing lanes.","viDuNghia":"Luôn kiểm tra điểm mù trước khi chuyển làn."},
     {"chu":"park","doc":"/pɑːk/","nghia":"đỗ xe","loai":"v","cap":"A1","nhom":"Lái xe & luật giao thông","viDu":"You can't park here.","viDuNghia":"Bạn không được đỗ xe ở đây.","anh":"p-button"},
     {"chu":"reverse","nghia":"lùi xe","loai":"v","cap":"B1","capUoc":true,"nhom":"Lái xe & luật giao thông","viDu":"Reverse slowly out of the driveway.","viDuNghia":"Lùi xe từ từ ra khỏi lối lái xe."},
-    {"chu":"signal","doc":"/ˈsɪɡnəl/","nghia":"bật đèn báo rẽ","loai":"v","cap":"A1","nhom":"Lái xe & luật giao thông","viDu":"The signal is weak here.","viDuNghia":"Tín hiệu ở đây yếu."}
+    {"chu":"signal","doc":"/ˈsɪɡnəl/","nghia":"bật đèn báo rẽ","loai":"v","cap":"A1","nhom":"Lái xe & luật giao thông","viDu":"The signal is weak here.","viDuNghia":"Tín hiệu ở đây yếu.","anh":"ai-tu-bat-den-bao-re-7368"}
   ]}

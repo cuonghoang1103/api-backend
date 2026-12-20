@@ -71,7 +71,8 @@
     "いくつありますか",
     "いくつも"
    ],
-   "ghiChu": "Dùng để hỏi số lượng đồ vật nói chung (không cần lượng từ đi kèm) hoặc hỏi tuổi lịch sự bằng 「おいくつですか」. Cần phân biệt với いくら dùng để hỏi giá tiền."
+   "ghiChu": "Dùng để hỏi số lượng đồ vật nói chung (không cần lượng từ đi kèm) hoặc hỏi tuổi lịch sự bằng 「おいくつですか」. Cần phân biệt với いくら dùng để hỏi giá tiền.",
+   "anh": "ai-tu-bao-nhieu-415a"
   },
   {
    "chu": "一緒",
@@ -340,7 +341,8 @@
     "火が消える",
     "雪が消える"
    ],
-   "ghiChu": "Là tự động từ (đi với trợ từ が), dùng khi đèn, lửa tự tắt hoặc sự vật tự biến mất. Khi có người chủ động tắt đèn hoặc xóa chữ phải dùng tha động từ 消す (けす, đi với を)."
+   "ghiChu": "Là tự động từ (đi với trợ từ が), dùng khi đèn, lửa tự tắt hoặc sự vật tự biến mất. Khi có người chủ động tắt đèn hoặc xóa chữ phải dùng tha động từ 消す (けす, đi với を).",
+   "anh": "ai-tu-tat-344f"
   },
   {
    "chu": "九",
@@ -604,7 +606,8 @@
     "死んでしまう",
     "病気で死ぬ"
    ],
-   "ghiChu": "Là động từ duy nhất kết thúc bằng ぬ (nhóm I), chia thể て là 死んで và thể た là 死んだ. Nói trực tiếp 死ぬ về người đã mất nghe khá nặng nề; nên dùng cách nói giảm tránh lịch sự là 亡くなる (なくなる)."
+   "ghiChu": "Là động từ duy nhất kết thúc bằng ぬ (nhóm I), chia thể て là 死んで và thể た là 死んだ. Nói trực tiếp 死ぬ về người đã mất nghe khá nặng nề; nên dùng cách nói giảm tránh lịch sự là 亡くなる (なくなる).",
+   "anh": "ai-tu-chet-qua-doi-89c9"
   },
   {
    "chu": "字引",
@@ -824,7 +827,8 @@
     "誰か来る",
     "誰かに聞く"
    ],
-   "ghiChu": "Khi 誰か làm chủ ngữ hoặc tân ngữ thường lược trợ từ が và を (誰かいます). Cần phân biệt với 誰も (đi với phủ định là không ai cả)."
+   "ghiChu": "Khi 誰か làm chủ ngữ hoặc tân ngữ thường lược trợ từ が và を (誰かいます). Cần phân biệt với 誰も (đi với phủ định là không ai cả).",
+   "anh": "ai-tu-ai-do-mot-nguoi-nao-do-8acc"
   },
   {
    "chu": "小さな",
@@ -841,7 +845,8 @@
     "小さな声",
     "小さな問題"
    ],
-   "ghiChu": "Chỉ đứng trực tiếp trước danh từ (小さな犬), KHÔNG dùng làm vị ngữ ở cuối câu (sai: この犬は小さなです ⇒ đúng: この犬は小さいです). So với 小さい, sắc thái mềm mại và chủ quan hơn."
+   "ghiChu": "Chỉ đứng trực tiếp trước danh từ (小さな犬), KHÔNG dùng làm vị ngữ ở cuối câu (sai: この犬は小さなです ⇒ đúng: この犬は小さいです). So với 小さい, sắc thái mềm mại và chủ quan hơn.",
+   "anh": "ai-tu-nho-be-48bf"
   },
   {
    "chu": "違う",

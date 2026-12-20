@@ -30,7 +30,7 @@
     {"chu":"导游","doc":"dǎoyóu","nghia":"hướng dẫn viên","loai":"n","cap":"HSK4","nhom":"Tham quan","viDu":"导游给我们介绍了这个城市的历史。","viDuNghia":"Hướng dẫn viên đã giới thiệu cho chúng tôi lịch sử của thành phố này."},
     {"chu":"入口","doc":"rùkǒu","nghia":"lối vào","loai":"n","cap":"HSK2","nhom":"Tham quan","viDu":"地铁入口就在银行旁边。","viDuNghia":"Lối vào tàu điện ngầm ngay cạnh ngân hàng."},
     {"chu":"出口","doc":"chūkǒu","nghia":"lối ra","loai":"n","cap":"HSK2","nhom":"Tham quan","viDu":"请从二号出口离开地铁站。","viDuNghia":"Hãy rời ga tàu điện ngầm từ lối ra số 2."},
-    {"chu":"排队","doc":"páiduì","nghia":"xếp hàng","loai":"v","cap":"HSK2","nhom":"Tham quan","viDu":"买门票要排队。","viDuNghia":"Mua vé vào cửa phải xếp hàng."},
+    {"chu":"排队","doc":"páiduì","nghia":"xếp hàng","loai":"v","cap":"HSK2","nhom":"Tham quan","viDu":"买门票要排队。","viDuNghia":"Mua vé vào cửa phải xếp hàng.","anh":"ai-tu-xep-hang-2623"},
     {"chu":"景色","doc":"jǐngsè","nghia":"phong cảnh","loai":"n","cap":"HSK3","nhom":"Tham quan","viDu":"山上的景色非常美。","viDuNghia":"Phong cảnh trên núi rất đẹp."},
     {"chu":"景区","doc":"jǐngqū","nghia":"khu tham quan","loai":"n","cap":"HSK6","nhom":"Tham quan","viDu":"这个景区每年吸引上百万游客。","viDuNghia":"Khu du lịch này mỗi năm thu hút hàng triệu du khách."},
     {"chu":"游览","doc":"yóulǎn","nghia":"đi tham quan","loai":"v","cap":"HSK6","nhom":"Tham quan","viDu":"我们来北京游览了很多名胜古迹。","viDuNghia":"Chúng tôi đến Bắc Kinh du lịch và tham quan nhiều danh lam thắng cảnh, di tích cổ."},

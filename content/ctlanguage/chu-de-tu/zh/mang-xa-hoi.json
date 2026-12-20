@@ -53,7 +53,7 @@
     {"chu":"权限","doc":"quánxiàn","nghia":"quyền truy cập","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Tài khoản & quyền riêng tư"},
     {"chu":"屏蔽","doc":"píngbì","nghia":"ẩn, chặn nội dung","loai":"v","cap":"HSK6","capUoc":true,"nhom":"Tài khoản & quyền riêng tư","viDu":"我屏蔽了这类内容。","viDuNghia":"Tôi đã ẩn loại nội dung này."},
     {"chu":"拉黑","doc":"lāhēi","nghia":"chặn tài khoản","loai":"v","cap":"HSK6","capUoc":true,"nhom":"Tài khoản & quyền riêng tư","viDu":"你可以拉黑他。","viDuNghia":"Bạn có thể chặn tài khoản của anh ấy."},
-    {"chu":"举报","doc":"jǔbào","nghia":"báo cáo vi phạm","loai":"v","cap":"HSK6","nhom":"Tài khoản & quyền riêng tư","viDu":"遇到垃圾信息就举报。","viDuNghia":"Gặp tin rác thì báo cáo."},
+    {"chu":"举报","doc":"jǔbào","nghia":"báo cáo vi phạm","loai":"v","cap":"HSK6","nhom":"Tài khoản & quyền riêng tư","viDu":"遇到垃圾信息就举报。","viDuNghia":"Gặp tin rác thì báo cáo.","anh":"ai-tu-bao-cao-vi-pham-f307"},
     {"chu":"内容","doc":"nèiróng","nghia":"nội dung","loai":"n","cap":"HSK3","nhom":"Nội dung & xu hướng","viDu":"这里的内容很有用。","viDuNghia":"Nội dung ở đây rất hữu ích."},
     {"chu":"视频","doc":"shì pín","nghia":"video","loai":"n","cap":"HSK5","nhom":"Nội dung & xu hướng","viDu":"我看了你的视频。","viDuNghia":"Tôi đã xem video của bạn.","anh":"video-camera"},
     {"chu":"短视频","doc":"duǎnshìpín","nghia":"video ngắn","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Nội dung & xu hướng","viDu":"她常看短视频。","viDuNghia":"Cô ấy hay xem video ngắn."},

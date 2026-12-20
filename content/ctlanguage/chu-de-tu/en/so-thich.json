@@ -81,7 +81,7 @@
     {"chu":"sudoku","doc":"/suːˈdoʊkuː/","nghia":"trò sudoku","loai":"n","cap":"A2","nhom":"Trò chơi","viDu":"She likes playing sudoku on the train to work.","viDuNghia":"Cô ấy thích chơi sudoku trên tàu đi làm."},
     {"chu":"escape room","doc":"/ɪˈskeɪp ruːm/","nghia":"trò giải đố thoát phòng","loai":"n","cap":"A2","nhom":"Trò chơi","viDu":"My friends and I enjoy going to an escape room every month.","viDuNghia":"Bạn bè và tôi thích đi chơi phòng escape mỗi tháng."},
     {"chu":"trivia","doc":"/ˈtrɪviə/","nghia":"trò đố kiến thức","loai":"n","cap":"A2","nhom":"Trò chơi","viDu":"Let's have a trivia competition after dinner tonight.","viDuNghia":"Hãy tổ chức một cuộc thi trắc nghiệm kiến thức sau bữa tối tối nay."},
-    {"chu":"hobby","doc":"/ˈhɒb.i/","nghia":"sở thích","loai":"n","cap":"A1","nhom":"Nói về sở thích","viDu":"My hobby is drawing.","viDuNghia":"Sở thích của tôi là vẽ tranh."},
+    {"chu":"hobby","doc":"/ˈhɒb.i/","nghia":"sở thích","loai":"n","cap":"A1","nhom":"Nói về sở thích","viDu":"My hobby is drawing.","viDuNghia":"Sở thích của tôi là vẽ tranh.","anh":"ai-tu-so-thich-0921"},
     {"chu":"like","doc":"/laɪk/","nghia":"thích","loai":"v","cap":"A1","nhom":"Nói về sở thích","viDu":"I like reading comics.","viDuNghia":"tôi thích đọc truyện tranh","anh":"thumbs-up"},
     {"chu":"love","doc":"/lʌv/","nghia":"rất thích","loai":"v","cap":"A1","nhom":"Nói về sở thích","viDu":"She loves cooking.","viDuNghia":"cô ấy rất thích nấu ăn","anh":"red-heart"},
     {"chu":"fun","doc":"/fʌn/","nghia":"vui, thú vị","loai":"adj","cap":"A1","nhom":"Nói về sở thích","viDu":"Reading is fun.","viDuNghia":"Đọc sách rất vui."},

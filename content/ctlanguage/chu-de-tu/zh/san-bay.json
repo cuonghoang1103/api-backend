@@ -27,7 +27,7 @@
     {"chu":"违禁品","doc":"wéijìnpǐn","nghia":"vật phẩm bị cấm","loai":"n","cap":"HSK5","capUoc":true,"nhom":"An ninh & hải quan","viDu":"打火机是违禁品，不能带上飞机。","viDuNghia":"Bật lửa là đồ cấm, không được mang lên máy bay."},
     {"chu":"易碎","doc":"yìsuì","nghia":"dễ vỡ","loai":"adj","cap":"HSK5","capUoc":true,"nhom":"An ninh & hải quan","viDu":"箱子里有易碎物品。","viDuNghia":"Trong vali có đồ dễ vỡ."},
     {"chu":"免税店","doc":"miǎnshuìdiàn","nghia":"cửa hàng miễn thuế","loai":"n","cap":"HSK6","capUoc":true,"nhom":"An ninh & hải quan","viDu":"登机前可以去免税店逛逛。","viDuNghia":"Trước khi lên máy bay có thể dạo cửa hàng miễn thuế."},
-    {"chu":"排队","doc":"páiduì","nghia":"xếp hàng","loai":"v","cap":"HSK2","nhom":"An ninh & hải quan","viDu":"请在这里排队。","viDuNghia":"Vui lòng xếp hàng ở đây."},
+    {"chu":"排队","doc":"páiduì","nghia":"xếp hàng","loai":"v","cap":"HSK2","nhom":"An ninh & hải quan","viDu":"请在这里排队。","viDuNghia":"Vui lòng xếp hàng ở đây.","anh":"ai-tu-xep-hang-2623"},
     {"chu":"申报","doc":"shēnbào","nghia":"khai báo hải quan","loai":"v","cap":"HSK6","nhom":"An ninh & hải quan","viDu":"这些东西需要申报吗？","viDuNghia":"Những thứ này có cần khai báo không?"},
     {"chu":"飞机","doc":"fēijī","nghia":"máy bay","loai":"n","cap":"HSK1","nhom":"Trên máy bay","viDu":"飞机十点起飞。","viDuNghia":"Máy bay cất cánh lúc 10 giờ.","anh":"airplane"},
     {"chu":"登机","doc":"dēngjī","nghia":"lên máy bay","loai":"v","cap":"HSK6","nhom":"Trên máy bay","viDu":"飞机三十分钟后开始登机。","viDuNghia":"30 phút nữa bắt đầu lên máy bay."},

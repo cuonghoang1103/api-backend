@@ -94,7 +94,7 @@
     {"chu":"problem","doc":"/ˈprɒbləm/","nghia":"sự cố","loai":"n","cap":"A2","nhom":"Lỗi & sửa máy","viDu":"There's a problem with my phone.","viDuNghia":"điện thoại của tôi gặp sự cố"},
     {"chu":"broken","doc":"/ˈbrəʊkən/","nghia":"bị hỏng","loai":"adj","cap":"A2","nhom":"Lỗi & sửa máy","viDu":"My keyboard is broken.","viDuNghia":"bàn phím của tôi bị hỏng"},
     {"chu":"fix","doc":"/fɪks/","nghia":"sửa","loai":"v","cap":"A2","nhom":"Lỗi & sửa máy","viDu":"Can you fix my computer?","viDuNghia":"bạn sửa máy tính giúp tôi được không?","anh":"hammer-and-wrench"},
-    {"chu":"slow","doc":"/sloʊ/","nghia":"chậm","loai":"adj","cap":"A1","nhom":"Lỗi & sửa máy","viDu":"The internet is slow today.","viDuNghia":"hôm nay mạng chậm"},
+    {"chu":"slow","doc":"/sloʊ/","nghia":"chậm","loai":"adj","cap":"A1","nhom":"Lỗi & sửa máy","viDu":"The internet is slow today.","viDuNghia":"hôm nay mạng chậm","anh":"ai-tu-cham-a0bf"},
     {"chu":"freeze","doc":"/friːz/","nghia":"bị đơ","loai":"v","cap":"A2","nhom":"Lỗi & sửa máy","viDu":"My phone keeps freezing.","viDuNghia":"điện thoại của tôi cứ bị đơ"},
     {"chu":"crash","doc":"/kræʃ/","nghia":"bị văng ứng dụng","loai":"v","cap":"A2","nhom":"Lỗi & sửa máy","viDu":"The app crashes when I open it.","viDuNghia":"ứng dụng bị văng khi tôi mở"},
     {"chu":"low battery","nghia":"pin yếu","loai":"phr","cap":"A2","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"My phone has a low battery.","viDuNghia":"điện thoại tôi sắp hết pin","anh":"low-battery"},

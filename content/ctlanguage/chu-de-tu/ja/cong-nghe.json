@@ -82,7 +82,7 @@
     {"chu":"直す","doc":"なおす","nghia":"sửa chữa","loai":"v","cap":"N5","nhom":"Lỗi & sửa máy","viDu":"パソコンを直す。","viDuDoc":"パソコンをなおす。","viDuNghia":"Sửa máy tính.","anh":"hammer-and-wrench"},
     {"chu":"修理","doc":"しゅうり","nghia":"việc sửa máy","loai":"n","cap":"N3","nhom":"Lỗi & sửa máy","viDu":"修理に出す。","viDuDoc":"しゅうりにだす。","viDuNghia":"Mang đi sửa.","anh":"hammer-and-wrench"},
     {"chu":"故障","doc":"こしょう","nghia":"sự hỏng hóc","loai":"n","cap":"N4","nhom":"Lỗi & sửa máy","viDu":"テレビが故障しました。","viDuDoc":"テレビがこしょうしました。","viDuNghia":"Ti vi bị hỏng rồi."},
-    {"chu":"遅い","doc":"おそい","nghia":"chậm","loai":"adj","cap":"N5","nhom":"Lỗi & sửa máy","viDu":"電車が遅いです。","viDuDoc":"でんしゃがおそいです。","viDuNghia":"Tàu hỏa chạy chậm."},
+    {"chu":"遅い","doc":"おそい","nghia":"chậm","loai":"adj","cap":"N5","nhom":"Lỗi & sửa máy","viDu":"電車が遅いです。","viDuDoc":"でんしゃがおそいです。","viDuNghia":"Tàu hỏa chạy chậm.","anh":"ai-tu-cham-a0bf"},
     {"chu":"重い","doc":"おもい","nghia":"chạy chậm, ì ạch","loai":"adj","cap":"N5","nhom":"Lỗi & sửa máy","viDu":"このアプリ、重い。","viDuDoc":"このアプリ、おもい。","viDuNghia":"Ứng dụng này chạy ì ạch."},
     {"chu":"フリーズする","doc":"フリーズする","nghia":"bị đơ","loai":"v","cap":"N4","capUoc":true,"nhom":"Lỗi & sửa máy","viDu":"画面がフリーズした。","viDuDoc":"がめんがフリーズした。","viDuNghia":"Màn hình bị đơ."},
     {"chu":"不具合","doc":"ふぐあい","nghia":"trục trặc","loai":"n","cap":"N2","capUoc":true,"nhom":"Lỗi & sửa máy"},

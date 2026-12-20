@@ -70,7 +70,7 @@ async function dungCa(thuMuc: string): Promise<Ca[]> {
     const cot = 'drawbox=x=300:y=0:w=40:h=360:color=0x808080@1:t=fill';
     const x = (i: number) => Math.round(40 + i * 5); // 5 px/khung, 40 → 485
     await chay(['-loop', '1', '-i', nenRong, '-vf', `crop=${W}:${H}:0:0,fps=${F},${cot}`, '-t', '3', ...maHoa, '-y', dapAn]);
-    await chay(['-loop', '1', '-i', nenRong, '-vf', `crop=${W}:${H}:0:0,fps=${F},drawbox=x='40+n*5':y=170:w=60:h=60:color=0xD02020@1:t=fill,${cot}`, '-t', '3', ...maHoa, '-y', vao]);
+    await chay(['-loop', '1', '-i', nenRong, '-vf', `crop=${W}:${H}:0:0,fps=${F},drawbox=x='40+t*150':y=170:w=60:h=60:color=0xD02020@1:t=fill,${cot}`, '-t', '3', ...maHoa, '-y', vao]);
     ca.push({ ten: 'vat', moTa: 'vật 60×60 chạy 5 px/khung, đi qua sau cột che 40 px', vao, dapAn, hop: (i) => [x(i), 170, 60, 60], delogo: false });
   }
   return ca;

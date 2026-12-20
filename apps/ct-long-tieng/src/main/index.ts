@@ -56,6 +56,7 @@ import { theoDoiVung } from './tachNguoi';
 import { ghiGoiDangBai, khungThumbnail, soatBanXuat, THU_MUC_GOI } from './soatBanXuat';
 import { taoDoSau } from './doSau';
 import { bamMatNa, rotoChay, rotoKhung, rotoXoa } from './roto';
+import { catCanhClip, xoaVatChay, xoaVatKhung, xoaVatXoa } from './xoaVat';
 import { hinhAiIpc } from './hinhAi';
 import { chayTuDung, huyTuDung, trangThaiTuDung } from './tuDung';
 import { datGoiRenderer, hoiTroLy, huyTroLy, moCau, timClaude } from './troLy';
@@ -696,6 +697,22 @@ function dangKyIpc(): void {
   xuLy(KENH.bamMatNa, (id: unknown, v: unknown, ts: unknown) => {
     const m = kiemMucId(id);
     return m ? bamMatNa(hang.thuMucKetQua, m, v, ts) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.xoaVatChay, (id: unknown, v: unknown, ts: unknown) => {
+    const m = kiemMucId(id);
+    return m ? xoaVatChay(hang.thuMucKetQua, m, v, ts) : { ok: false, loi: 'Mã mục không hợp lệ.' };
+  });
+  xuLy(KENH.xoaVatKhung, (id: unknown, x: unknown, tu: unknown, so: unknown) => {
+    const m = kiemMucId(id);
+    return m ? xoaVatKhung(hang.thuMucKetQua, m, x, tu, so) : [];
+  });
+  xuLy(KENH.xoaVatXoa, (id: unknown, x: unknown) => {
+    const m = kiemMucId(id);
+    return m ? xoaVatXoa(hang.thuMucKetQua, m, x) : { ok: false };
+  });
+  xuLy(KENH.catCanhClip, (id: unknown, v: unknown, c: unknown) => {
+    const m = kiemMucId(id);
+    return m ? catCanhClip(hang.thuMucKetQua, m, v, c) : { ok: false, loi: 'Mã mục không hợp lệ.' };
   });
   xuLy(KENH.hinhAi, (id: unknown, v: unknown, viec: unknown, ts: unknown) => {
     const m = kiemMucId(id);

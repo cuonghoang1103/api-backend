@@ -5,7 +5,7 @@
 import { ChonMaHoa, docLuaChonMaHoa } from './ChonMaHoa';
 import { TEN_MA_HOA, type MaHoaXuat } from '../../shared/lenhXuat';
 import { useEffect, useRef, useState } from 'react';
-import { chuanBiMatNaXuat } from './xuatMatNa';
+import { chuanBiMatNaXuat, kiemXoaTruocXuat } from './xuatMatNa';
 import { chiaKhungPhu, kichThuocXuat, type CauTg, type DuAn, type HoaTron } from '../../shared/duAn';
 import type { TienDoXuat } from '../../shared/ipc';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
@@ -130,6 +130,8 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
     if (coPhuSau) ghi(dsSau, true);
     for (const h of dsHoa) ghiTang(h.ds, h.m);
     // J3 — khung mặt nạ clip / video phủ: đánh số nối sau khung ảnh phủ.
+    const loiXoa = kiemXoaTruocXuat(duAn);
+    if (loiXoa) { datVeKhung(null); datLoi(loiXoa); return { ok: false, loi: loiXoa }; }
     const mn = chuanBiMatNaXuat(duAn, tong, muc, vw, vh);
     datVeKhung({ da: 0, tong: khoa.length });
     const mo = await window.ctlt.xuatMo(muc, { duAn, soKhung: khoa.length + mn.soKhung, ...(nhan ? { nhan } : {}) });

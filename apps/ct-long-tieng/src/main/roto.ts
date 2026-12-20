@@ -97,7 +97,7 @@ const thuMucRoto = (goc: string, mucId: string, id: string): string | null => {
 export type { KetQuaRoto } from '../shared/matNaXuat';
 
 /** Thông tin dựng của clip chứa giây dựng T (tệp, cỡ nguồn, tỉ lệ khung ra). */
-async function clipTai(goc: string, mucId: string, d: DuAn, clipId: unknown, T: unknown) {
+export async function clipTai(goc: string, mucId: string, d: DuAn, clipId: unknown, T: unknown) {
   const i = d.chuoi.findIndex((c) => c.id === clipId);
   if (i < 0) return 'Không có clip này trên rãnh video chính (roto / bám mặt nạ chỉ áp cho clip rãnh chính).';
   const c = d.chuoi[i];

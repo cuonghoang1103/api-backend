@@ -52,7 +52,25 @@ export interface MatNaHinh {
   khoa?: KhoaMatNa[];
 }
 
+/**
+ * Kết quả một lượt XOÁ & TÁI TẠO NỀN (main/xoaVat.ts): chuỗi PNG RGBA miếng vá cạnh mục `<mục>/xoa/<id>/00000.png…`,
+ * khung i ứng giây nguồn a + i / fps; vị trí từng miếng (px nguồn) nằm trong `meta.json` (đọc kèm khung qua IPC).
+ */
+export interface KetXoa {
+  id: string; a: number; fps: number; n: number;
+  /** Cỡ hiển thị video nguồn (px) + cỡ cố định của miếng vá (px nguồn). */
+  rN: number; cN: number; pw: number; ph: number;
+  /** Dấu vân tay của vùng + clip + khung ra lúc tính (`vanTayXoa`) — lệch ⇒ "cần tính lại". */
+  van: string;
+  /** Tỉ lệ điểm lõi lấp bằng khung khác (0..1); phần còn lại là nội suy không gian (nhoè hơn). */
+  thoiGian: number;
+}
+
+export type CachXoa = 'tu-dong' | 'khong-gian';
+export const TEN_CACH_XOA: Record<CachXoa, string> = { 'tu-dong': 'Tự động — lấy nền từ khung lân cận, thiếu mới nội suy', 'khong-gian': 'Chỉ nội suy không gian (nhanh, nhoè hơn)' };
+
 export type HieuUngVung =
+  | { kieu: 'xoa'; cach: CachXoa; ket?: KetXoa }
   | { kieu: 'mo'; manh: number }
   | { kieu: 'o-vuong'; co: number }
   | { kieu: 'mau'; mau: string }
@@ -61,10 +79,23 @@ export type HieuUngVung =
   | { kieu: 'cat' };
 export type KieuHieuUngVung = HieuUngVung['kieu'];
 export const TEN_HIEU_UNG_VUNG: Record<KieuHieuUngVung, string> = {
-  mo: 'Làm mờ', 'o-vuong': 'Ô vuông (mosaic)', mau: 'Tô màu', chinh: 'Chỉnh màu trong vùng', truoc: 'Vật nằm trước chữ "sau người"', cat: 'Cắt (chỉ giữ trong vùng)',
+  xoa: 'Xoá & tái tạo nền', mo: 'Làm mờ', 'o-vuong': 'Ô vuông (mosaic)', mau: 'Tô màu', chinh: 'Chỉnh màu trong vùng', truoc: 'Vật nằm trước chữ "sau người"', cat: 'Cắt (chỉ giữ trong vùng)',
 };
-/** Hiệu ứng dùng được theo đối tượng: video phủ chỉ có "cắt". */
+/** Hiệu ứng dùng được theo đối tượng: video phủ chỉ có "cắt". Nhóm CHE / LÀM MỜ — hình gốc vẫn còn dưới lớp che. */
 export const HIEU_UNG_CLIP: KieuHieuUngVung[] = ['mo', 'o-vuong', 'mau', 'chinh', 'truoc'];
+/** Nhóm của hiệu ứng: 'xoa' = tái tạo điểm ảnh nền (KHÔNG phải che); còn lại = che / làm mờ / chỉnh trên hình gốc. */
+export const nhomHieuUng = (k: KieuHieuUngVung): 'xoa' | 'che' => (k === 'xoa' ? 'xoa' : 'che');
+
+export function chuanHoaKetXoa(v: unknown): KetXoa | undefined {
+  if (typeof v !== 'object' || !v) return undefined;
+  const o = v as Record<string, unknown>;
+  if (typeof o.id !== 'string' || !/^x[a-f0-9]{8}$/.test(o.id) || typeof o.n !== 'number' || !Number.isInteger(o.n) || o.n < 1 || o.n > 200_000) return undefined;
+  if (typeof o.van !== 'string' || !/^[a-f0-9]{8}$/.test(o.van)) return undefined;
+  return {
+    id: o.id, a: so(o.a, 0, 0, 24 * 3600), fps: so(o.fps, 30, 1, 120), n: o.n, rN: Math.round(so(o.rN, 1920, 16, 16384)), cN: Math.round(so(o.cN, 1080, 16, 16384)),
+    pw: Math.round(so(o.pw, 16, 1, 16384)), ph: Math.round(so(o.ph, 16, 1, 16384)), van: o.van, thoiGian: so(o.thoiGian, 0, 0, 1),
+  };
+}
 
 export interface VungMatNa {
   id: string;
@@ -72,6 +103,21 @@ export interface VungMatNa {
   an: boolean;
   hieuUng: HieuUngVung;
   matNa: MatNaHinh[];
+  /**
+   * Khoảng HIỆU LỰC theo giây NGUỒN (dính theo nội dung như khoá hình): ngoài [vao, ra] vùng không vẽ ở khung xem lẫn
+   * bản xuất. Thiếu = không chặn phía đó (dự án cũ ⇒ cả clip — giao diện cảnh báo). Vùng mới vẽ tay mặc định vào = mốc
+   * đặt; "Bám theo vật" đặt [mốc bám, khoá cuối] (sửa lỗi 21/12: khoá đầu ở 8,6 s từng làm mặt nạ hiện từ 0:00).
+   */
+  vao?: number;
+  ra?: number;
+}
+
+/** Vùng có vẽ ở giây nguồn `tn` không: không ẩn và nằm trong [vao, ra]. */
+export function vungHieuLucTai(v: Pick<VungMatNa, 'an' | 'vao' | 'ra'>, tn: number): boolean {
+  if (v.an) return false;
+  if (v.vao !== undefined && tn < v.vao - 1e-4) return false;
+  if (v.ra !== undefined && tn > v.ra + 1e-4) return false;
+  return true;
 }
 
 const TOI_DA_VUNG = 12;
@@ -95,6 +141,7 @@ export function chuanHoaHieuUngVung(v: unknown, phu = false): HieuUngVung {
   const o = (typeof v === 'object' && v ? v : {}) as Record<string, unknown>;
   if (phu) return { kieu: 'cat' };
   switch (o.kieu) {
+    case 'xoa': { const ket = chuanHoaKetXoa(o.ket); return { kieu: 'xoa', cach: o.cach === 'khong-gian' ? 'khong-gian' : 'tu-dong', ...(ket ? { ket } : {}) }; }
     case 'o-vuong': return { kieu: 'o-vuong', co: so(o.co, 36, 4, 200) };
     case 'mau': return { kieu: 'mau', mau: laMau(o.mau) ? o.mau.toLowerCase() : '#000000' };
     case 'chinh': return { kieu: 'chinh', sang: so(o.sang, 1, 0, 3), tuongPhan: so(o.tuongPhan, 1, 0, 3), baoHoa: so(o.baoHoa, 1, 0, 3) };
@@ -179,7 +226,12 @@ export function chuanHoaVungMatNa(v: unknown, phu = false): VungMatNa[] | undefi
     while (co.has(id)) id = `${id}x`;
     co.add(id);
     const hu = chuanHoaHieuUngVung(o.hieuUng, phu);
-    ra.push({ id, ten: typeof o.ten === 'string' ? o.ten.replace(/\u0000/g, '').slice(0, 60) : '', an: o.an === true, hieuUng: hu, matNa: hinh });
+    const moc = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 && x <= 24 * 3600 ? Math.round(x * 1000) / 1000 : undefined);
+    // Video phủ đã có điểm vào / ra riêng trên timeline (và vùng của nó là "giữ phần trong") ⇒ không mang khoảng.
+    const vao = phu ? undefined : moc(o.vao);
+    let raM = phu ? undefined : moc(o.ra);
+    if (vao !== undefined && raM !== undefined && raM < vao + 0.01) raM = undefined;
+    ra.push({ id, ten: typeof o.ten === 'string' ? o.ten.replace(/\u0000/g, '').slice(0, 60) : '', an: o.an === true, hieuUng: hu, matNa: hinh, ...(vao !== undefined ? { vao } : {}), ...(raM !== undefined ? { ra: raM } : {}) });
   }
   return ra.length ? ra : undefined;
 }
@@ -282,6 +334,12 @@ export function khungRoto(r: RotoMeta, tn: number): number {
   return Math.max(0, Math.min(r.n - 1, i));
 }
 
+/** Chỉ số miếng vá xoá-vật ở giây nguồn `tn` (−1 = ngoài khúc đã tính — không vá). */
+export function khungXoa(k: Pick<KetXoa, 'a' | 'fps' | 'n'>, tn: number): number {
+  const i = Math.round((tn - k.a) * k.fps);
+  return i < 0 || i >= k.n ? -1 : i;
+}
+
 /** Tên tệp khung roto thứ i. */
 export const tenKhungRoto = (i: number) => `${String(i).padStart(5, '0')}.png`;
 
@@ -327,6 +385,7 @@ export const coO = (co: number, canhNgan: number) => Math.max(2, Math.round((co 
  * `null` = hiệu ứng không chạy trên luồng hình ('mau' dùng nguồn `color`, 'truoc' / 'cat' xử lý ở khâu khác).
  */
 export function locHieuUngVung(h: HieuUngVung, W: number, H: number): string | null {
+  if (h.kieu === 'xoa') return null;
   const ngan = Math.min(W, H);
   if (h.kieu === 'mo') return `format=yuv444p,gblur=sigma=${s3(sigmaMo(h.manh, ngan))}:steps=2`;
   if (h.kieu === 'o-vuong') {
@@ -346,6 +405,14 @@ export function locHieuUngVung(h: HieuUngVung, W: number, H: number): string | n
  * (mặt nạ nằm ở kênh ALPHA của PNG ⇒ alphaextract, không qua đổi RGB→xám — phép đổi đó ép về dải 16..235).
  */
 export function locTangMatNa(h: HieuUngVung, iMat: number, vao: string, ra: string, k: string, W: number, H: number, fps: number, tong: number): string[] {
+  if (h.kieu === 'xoa') {
+    // Xoá & tái tạo nền: chuỗi PNG là MIẾNG VÁ RGBA đã đặt đúng chỗ trong khung ra (renderer vẽ bằng cùng hàm với khung
+    // xem) ⇒ chỉ phủ lên, đổi RGB→YUV theo 709 như mọi lớp PNG khác.
+    return [
+      `[${iMat}:v]format=rgba,scale=${W}:${H}:flags=bilinear,${sangYuv('yuva444p')}[${k}a]`,
+      `${vao}[${k}a]overlay=0:0:format=auto:eof_action=pass,format=yuv420p${ra}`,
+    ];
+  }
   const mat = `[${iMat}:v]format=rgba,alphaextract,scale=${W}:${H}:flags=bilinear[${k}m]`;
   if (h.kieu === 'mau') {
     return [

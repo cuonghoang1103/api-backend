@@ -4,7 +4,8 @@
  */
 import type { DuAn } from '../../shared/duAn';
 import { tiLeKhung } from '../../shared/duAn';
-import { hopRotoCua, luongMatNaXuat, sauNguoiCanVision, vungCuaLuong, type LuongMatNa } from '../../shared/lenhMatNa';
+import { hopRotoCua, luongMatNaXuat, sauNguoiCanVision, tinhTrangXoa, vungCuaLuong, type LuongMatNa } from '../../shared/lenhMatNa';
+import { khoXoaCua, miengCan, veMiengVa } from './khoXoa';
 import { khungRoto } from '../../shared/matNaClip';
 import type { MatNaXuatVao } from '../../shared/matNaXuat';
 import { khoRotoCua } from './khoRoto';
@@ -16,6 +17,22 @@ export interface MatNaXuat {
   gui(phien: string, tu: number, rong: number, cao: number, bao: (da: number, tong: number) => void, conChay: () => boolean): Promise<void>;
   /** Tham số cho `xuatChay` (undefined = dự án không có mặt nạ). */
   thamSo(tu: number): MatNaXuatVao | undefined;
+}
+
+/**
+ * Vùng "Xoá & tái tạo nền" chưa tính / đã đổi sau khi tính ⇒ câu báo (chặn xuất thay vì xuất ra hình KHÔNG xoá mà người
+ * dùng tưởng đã xoá). null = ổn.
+ */
+export function kiemXoaTruocXuat(duAn: DuAn): string | null {
+  for (const [i, c] of duAn.chuoi.entries()) {
+    for (const v of c.vungMatNa ?? []) {
+      if (v.an || v.hieuUng.kieu !== 'xoa') continue;
+      const tt = tinhTrangXoa(duAn, c, v);
+      if (tt === 'chua') return `Clip ${i + 1}: vùng "${v.ten || 'Xoá vật'}" (Xoá & tái tạo nền) chưa tính — mở bảng Mặt nạ của clip, bấm "Tính tái tạo nền", hoặc tắt vùng đó.`;
+      if (tt === 'cu') return `Clip ${i + 1}: vùng "${v.ten || 'Xoá vật'}" đã đổi hình / khoảng / khung sau lần tính tái tạo nền — bấm "Tính lại" trước khi xuất.`;
+    }
+  }
+  return null;
 }
 
 export function chuanBiMatNaXuat(duAn: DuAn, tong: number, mucId: string, vw: number, vh: number): MatNaXuat {
@@ -36,12 +53,20 @@ export function chuanBiMatNaXuat(duAn: DuAn, tong: number, mucId: string, vw: nu
       if (!khung.length) return;
       const may = new MayMatNa();
       const kho = khoRotoCua(mucId);
+      const khoX = khoXoaCua(mucId);
       const cv = document.createElement('canvas');
       for (let i = 0; i < khung.length; i += 1) {
         if (!conChay()) throw new Error('Đã huỷ.');
         const { l, T } = khung[i];
         const x = l ? vungCuaLuong(duAn, l, T) : null;
-        if (x) {
+        if (x && l?.hu?.kieu === 'xoa' && x.clip) {
+          // Miếng vá RGBA đặt đúng chỗ trong khung ra — cùng hàm với khung xem.
+          for (const q of miengCan(duAn, x.clip, x.vung, x.tn)) await khoX.nap(q.ket, q.i, 8);
+          cv.width = rong; cv.height = cao;
+          const cx = cv.getContext('2d')!;
+          cx.clearRect(0, 0, rong, cao);
+          if (veMiengVa(cx, duAn, x.clip, x.vung, x.tn, rong, cao, R, khoX) > 0) throw new Error('Thiếu miếng vá xoá-vật (tệp trong thư mục dự án bị xoá?) — bấm "Tính lại" ở vùng Xoá & tái tạo nền.');
+        } else if (x) {
           for (const m of x.vung.flatMap((v) => v.matNa)) {
             if (!m.roto) continue;
             const k = khungRoto(m.roto, x.tn);

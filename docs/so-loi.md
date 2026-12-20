@@ -3280,3 +3280,9 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (nhánh `ui/nen-tang-2112`):** Toaster theo `html.theme-dark` bằng MutationObserver, bỏ richColors; `styles/ui-v3.css` vẽ toast theo token (nền surface, viền, icon mang màu trạng thái) dưới ui-v2. MENU_HUE + bảng `TONE` mới (navTree) đều ≥ 3:1 trên nền trắng, theme tối nâng sáng bằng `color-mix(… 64%, #fff)`.
 - **Ảnh hưởng:** chỉ giao diện; người dùng `?ui=v1` giữ toast nền tối như cũ.
 - **Bài học:** màu chọn cho một theme phải đo tương phản ở CẢ hai theme; thành phần gốc nằm ngoài ThemeProvider thì đọc lớp trên `<html>`, đừng cứng giá trị.
+### 21/12/2026 — App CT Lồng Tiếng — mặt nạ bám vật đặt ở 8,6 s nhưng bản xuất có ô mờ ở 0:00 (MNKHOANG2112)
+- **Triệu chứng:** kiểm thử "MẶT NẠ BÁM VẬT": Bám theo vật tạo 23 khoá 8,6→10,9 s, bản xuất làm mờ đúng con mèo, NHƯNG còn một ô mờ ở cảnh khác lúc 0:00 (bản xuất trước khi thêm mặt nạ không có).
+- **Nguyên nhân:** `apps/ct-long-tieng/src/shared/matNaClip.ts › hinhTai` kẹp về khoá đầu với mọi giây trước nó, và vùng mặt nạ không có phạm vi thời gian ⇒ vùng áp CẢ clip, giữ vị trí khoá đầu (cả khung xem lẫn `luongMatNaXuat`).
+- **Cách sửa (nhánh `ctlt/mat-na-2112`, CHƯA chạy test — chờ duyệt):** thêm `vao?/ra?` (giây nguồn) cho vùng + `vungHieuLucTai` lọc ở `vungCuaLuong` (khung xem + bản xuất); Bám theo vật đặt khoảng = dải khoá; vùng cũ / vẽ tay KHÔNG tự đổi — chỉ cảnh báo "áp cả clip" / "qua cắt cảnh" + nút đặt khoảng. Test `src/shared/matNaKhoang.test.ts`.
+- **Ảnh hưởng:** mọi mặt nạ có khoá bắt đầu sau đầu clip, trong mọi bản xuất từ khi có J3; dự án cũ mở lại giữ nguyên hiệu ứng (theo yêu cầu tương thích).
+- **Bài học:** dữ liệu có khoá thời gian phải mang luôn phạm vi hiệu lực; "kẹp về khoá gần nhất" ngoài dải khoá là quyết định ngữ nghĩa, không phải mặc định vô hại.

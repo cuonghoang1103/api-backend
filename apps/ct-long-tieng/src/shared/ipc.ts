@@ -141,6 +141,11 @@ export const KENH = {
   rotoKhung: 'ctlt:roto-khung',
   rotoXoa: 'ctlt:roto-xoa',
   bamMatNa: 'ctlt:bam-mat-na',
+  // Xoá vật & tái tạo nền (main/xoaVat.ts) + dò chỗ đổi cảnh của clip (cảnh báo phạm vi mặt nạ).
+  xoaVatChay: 'ctlt:xoa-vat-chay',
+  xoaVatKhung: 'ctlt:xoa-vat-khung',
+  xoaVatXoa: 'ctlt:xoa-vat-xoa',
+  catCanhClip: 'ctlt:cat-canh-clip',
   hinhAi: 'ctlt:hinh-ai',
   troLyCo: 'ctlt:tro-ly-co',
   troLyHoi: 'ctlt:tro-ly-hoi',
@@ -562,6 +567,13 @@ export interface CtltApi {
   rotoXoa(mucId: string, id: string): Promise<{ ok: boolean }>;
   /** J3 — bám mặt nạ theo vật (Vision): độ dời theo giây NGUỒN, chuẩn khung ra. */
   bamMatNa(mucId: string, duAn: DuAn, thamSo: { clip: string; t: number; x: number; y: number; rong?: number; cao?: number }): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; dx: number; dy: number }> }>;
+  /** Xoá vật & tái tạo nền cho vùng `vung` (hiệu ứng 'xoa') của clip — trên máy, ffmpeg + JS, không model. */
+  xoaVatChay(mucId: string, duAn: DuAn, thamSo: { clip: string; vung: string }): Promise<import('../main/xoaVat').KetQuaXoaVat>;
+  /** Đọc `so` miếng vá (PNG RGBA) từ khung `tu` kèm vị trí px nguồn. */
+  xoaVatKhung(mucId: string, id: string, tu: number, so: number): Promise<Array<{ png: Uint8Array; x: number; y: number }>>;
+  xoaVatXoa(mucId: string, id: string): Promise<{ ok: boolean }>;
+  /** Chỗ đổi cảnh trong khúc nguồn của clip (giây nguồn). */
+  catCanhClip(mucId: string, duAn: DuAn, clip: string): Promise<{ ok: boolean; loi?: string; tai?: number[] }>;
   /** K3 — AI hình ảnh trên máy (main/hinhAi.ts): bám mặt / vật kèm cỡ + xoay, siêu nét Real-ESRGAN (dựng / huỷ / xoá / khung mẫu / tình trạng). */
   hinhAi<K extends keyof ViecHinhAi>(mucId: string, duAn: DuAn, viec: K, thamSo: ViecHinhAi[K]['vao']): Promise<ViecHinhAi[K]['ra']>;
   /** Một khung ở giây dựng T với chuỗi màu thật của bản xuất (LUT…) — data URL. */

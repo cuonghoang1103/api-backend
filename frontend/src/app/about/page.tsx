@@ -682,7 +682,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Footer />
+      {/* Dưới ui-v2 chân trang chung (ChanTrangWeb, app/layout.tsx) thay chỗ này; `?ui=v1` vẫn thấy chân trang cũ. */}
+      <div className="ct-chi-v1">
+        <Footer />
+      </div>
     </div>
   );
 }

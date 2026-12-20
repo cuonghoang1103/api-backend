@@ -23,7 +23,7 @@ export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(function Badg
     <span
       ref={ref}
       className={cn(
-        'inline-flex h-5.5 items-center gap-1 rounded-full px-2 text-ct-caption whitespace-nowrap',
+        'ct-badge inline-flex h-5.5 items-center gap-1 rounded-full px-2 text-ct-caption whitespace-nowrap',
         TONE_CLASSES[tone],
         className,
       )}

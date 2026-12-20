@@ -349,3 +349,123 @@ html.theme-dark .ct-icon-tone {
     scale: none;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   10. "Chuyên nghiệp" (21/12/2026, nhánh ui/chuyen-nghiep-2112) — user gửi ảnh nvidia.com: "giao diện vẫn kiểu AI quá".
+   Hướng: nền phẳng, đường kẻ 1px, ít bo góc, gần như không bóng, tiêu đề đậm + chặt (letter-spacing âm), chữ nhãn
+   thường (không VIẾT HOA giãn chữ màu tím), không quầng sáng/gradient trang trí. Tím #5B3DF5 chỉ còn ở nút chính,
+   trạng thái chọn, liên kết, vòng focus.
+   Phạm vi: CHỈ dưới :root.ui-v2 ⇒ `?ui=v1` y như cũ. Trang /pro (`.trang-pro`) và thành phần Pro/VIP được giữ nguyên
+   (user dặn "đừng động") — mỗi luật có `:not(.trang-pro *)` hoặc được trả lại token cũ ở cuối khối.
+   Lùi riêng khối này: xoá từ tiêu đề này tới hết tệp.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* 10a. Token: bo góc nhỏ lại (thẻ 14→8px, hộp lớn 20→12px, nút 10→6px), bóng mỏng hẳn. Mọi thành phần v2 đọc token
+   qua Tailwind (`rounded-ct-*`, `shadow-ct-*`) nên đổi một chỗ là đổi cả web. */
+:root.ui-v2 {
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 12px;
+}
+:root.ui-v2:not(.theme-dark) {
+  --sh-1: none;
+  --sh-2: 0 1px 2px rgba(14, 16, 22, 0.04), 0 4px 12px -4px rgba(14, 16, 22, 0.08);
+  --sh-3: 0 16px 40px -12px rgba(14, 16, 22, 0.18);
+}
+:root.ui-v2.theme-dark {
+  --sh-2: 0 0 0 1px var(--c-border-strong);
+  --sh-3: 0 0 0 1px var(--c-border), 0 20px 48px -16px rgba(0, 0, 0, 0.7);
+}
+
+/* 10b. Tiêu đề: đậm và chặt như trang hãng lớn. `.text-ct-h*` là cỡ chữ của hệ v2 (tailwind.config). */
+:where(:root.ui-v2) :where(h1, h2) {
+  letter-spacing: -0.022em;
+}
+:root.ui-v2 :is(.text-ct-display, .text-ct-h1):not(.trang-pro *) {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+:root.ui-v2 .text-ct-h2:not(.trang-pro *) {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+:root.ui-v2 .text-ct-h3:not(.trang-pro *) {
+  letter-spacing: -0.015em;
+}
+
+/* 10c. Nhãn nhỏ trên tiêu đề ("eyebrow"): VIẾT HOA + giãn chữ + màu tím là dấu hiệu landing-page AI rõ nhất.
+   Chuỗi gốc đã viết kiểu câu ("CuongThai · Software developer") nên bỏ uppercase là đọc tự nhiên. */
+:root.ui-v2 .text-ct-caption.uppercase:not(.trang-pro *) {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+:root.ui-v2 .text-ct-caption.uppercase.text-ct-accent-text:not(.trang-pro *) {
+  color: var(--c-text-2);
+}
+
+/* 10d. Quầng sáng trang trí (đốm tròn mờ blur-3xl/2xl đặt absolute sau nội dung) ⇒ ẩn. Chỉ khớp phần tử tròn, tuyệt đối
+   và mờ — nội dung thật không bao giờ mang cả ba lớp này. */
+:root.ui-v2 :is(.blur-3xl, .blur-2xl, .blur-\[100px\], .blur-\[120px\]).rounded-full.absolute:not(.trang-pro *) {
+  display: none;
+}
+
+/* 10e. Chữ tô gradient (bg-clip-text + text-transparent) ⇒ chữ đặc theo màu của khối cha (đúng cả trên dải tối). */
+:root.ui-v2 .bg-clip-text.text-transparent[class*='bg-gradient-to-']:not(.trang-pro *):not(.trang-pro) {
+  background-image: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* 10f. Bóng màu tím/chàm (shadow-violet-500/30…) = "glow" ⇒ bóng trung tính rất nhẹ. */
+:root.ui-v2 :is([class*='shadow-violet-'], [class*='shadow-purple-'], [class*='shadow-indigo-'], [class*='shadow-fuchsia-'], [class*='shadow-neon-']):not(.trang-pro *):not(.trang-pro) {
+  --tw-shadow-color: rgba(14, 16, 22, 0.08);
+}
+:root.ui-v2.theme-dark :is([class*='shadow-violet-'], [class*='shadow-purple-'], [class*='shadow-indigo-'], [class*='shadow-fuchsia-'], [class*='shadow-neon-']):not(.trang-pro *):not(.trang-pro) {
+  --tw-shadow-color: rgba(0, 0, 0, 0.4);
+}
+
+/* 10g. Thẻ nổi khi rê: chỉ đổi viền, không nhấc lên (nhấc + bóng là kiểu template). */
+@media (hover: hover) {
+  :root.ui-v2 .ct-lift:hover:not(.trang-pro *) {
+    translate: none;
+    box-shadow: none;
+  }
+}
+
+/* 10h. Trả lại token cũ cho /pro — phần Pro/VIP đã nâng cấp riêng, không đổi theo khối này. */
+:root.ui-v2 .trang-pro {
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --sh-1: 0 1px 2px rgba(14, 16, 22, 0.06);
+  --sh-2: 0 1px 2px rgba(14, 16, 22, 0.05), 0 6px 16px -6px rgba(14, 16, 22, 0.10);
+  --sh-3: 0 20px 48px -16px rgba(14, 16, 22, 0.22);
+}
+:root.ui-v2.theme-dark .trang-pro {
+  --sh-1: none;
+  --sh-2: 0 0 0 1px var(--c-border), 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+  --sh-3: 0 24px 64px -16px rgba(0, 0, 0, 0.75);
+}
+
+/* Chân trang cũ của từng trang (vd. /about dùng components/home/Footer) ẩn dưới ui-v2 — ChanTrangWeb thay chỗ. */
+:root.ui-v2 .ct-chi-v1 {
+  display: none;
+}
+
+/* 10i. Thành phần chung components/ui: huy hiệu (Badge) ⇒ thẻ chữ nhật nhỏ thay viên thuốc; thẻ (Card interactive)
+   ⇒ rê chuột chỉ đổi viền, không nhấc. Lớp móc `ct-badge` / `ct-the` gắn trong component, kiểu chỉ có dưới ui-v2. */
+:root.ui-v2 .ct-badge:not(.trang-pro *) {
+  border-radius: var(--r-xs);
+  padding-inline: 6px;
+}
+:root.ui-v2 .ct-the:hover:not(.trang-pro *) {
+  --tw-translate-y: 0;
+  box-shadow: none;
+}

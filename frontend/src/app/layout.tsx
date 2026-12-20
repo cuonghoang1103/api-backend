@@ -73,6 +73,8 @@ import { CHU_DE_MUA_BOOT_SCRIPT } from '@/lib/chuDeMua/logic'
 import { UI_V2_BOOT_SCRIPT } from '@/lib/uiV2'
 import ChuDeMuaHost from '@/components/chuDeMua/ChuDeMuaHost'
 import ChuyenTrangMuot from '@/components/providers/ChuyenTrangMuot'
+// Chân trang chung kiểu NVIDIA (21/12/2026) — tự chọn trang để hiện, chỉ dưới html.ui-v2.
+import ChanTrangWeb from '@/components/layout/chanTrang/ChanTrangWeb'
 
 // Font families are self-hosted via the @fontsource CSS imports above
 // and exposed as --font-inter / --font-poppins / --font-jetbrains-mono
@@ -436,6 +438,11 @@ export default function RootLayout({
                 still the hook globals.css pads for the phone bottom tabs. */}
             <main className="app-main min-h-screen w-full">
               {children}
+              {/* Trong <main> (không phải sau nó): phần đệm đáy của .app-main (thanh tab điện thoại, nút robot)
+                  nằm DƯỚI chân trang ⇒ chân trang không bị thanh tab che. */}
+              <ClientOnly>
+                <ChanTrangWeb />
+              </ClientOnly>
             </main>
 
             <ClientOnly>

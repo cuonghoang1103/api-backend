@@ -1,0 +1,194 @@
+/* Chân trang chung kiểu NVIDIA (ChanTrangWeb.tsx). Chỉ hiện dưới html.ui-v2 — `?ui=v1` không thấy gì.
+   Phẳng: không gradient, không bóng, không bo góc; đường kẻ 1px; đen-trắng-xám, tím chỉ ở vòng focus. */
+
+.goc {
+  display: none;
+}
+
+:global(html.ui-v2) .goc {
+  display: block;
+  margin-top: 48px;
+  border-top: 1px solid var(--c-border);
+  background: var(--c-canvas);
+  color: var(--c-text);
+  font-family: var(--ff-body);
+}
+
+.khung {
+  max-width: var(--container, 1280px);
+  margin-inline: auto;
+  padding: 56px max(var(--gutter, 16px), env(safe-area-inset-left, 0px)) 40px;
+}
+
+/* ── Nhóm cột ── điện thoại: xếp dọc (như trang chọn khu vực của NVIDIA); máy tính bảng: 3 cột; máy tính: 5 cột. */
+.luoi {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+@media (min-width: 640px) {
+  .luoi {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .luoi {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+.nhom {
+  min-width: 0;
+}
+
+.tieuDe {
+  margin: 0 0 14px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+}
+@media (min-width: 640px) {
+  .tieuDe {
+    margin-bottom: 16px;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.01em;
+  }
+}
+
+.ds {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.muc {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--c-text-2);
+  text-decoration: none;
+  transition: color var(--dur-1, 120ms) var(--ease, ease);
+}
+@media (min-width: 640px) {
+  .muc {
+    min-height: 32px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+}
+.muc:hover {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* ── Dải dưới: chữ thương hiệu đơn sắc giữa + hàng pháp lý " | " + bản quyền ── */
+.day {
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--c-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.chuThuongHieu {
+  font-family: var(--ff-heading);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.phapLy,
+.ngonNgu {
+  margin: 0;
+  max-width: 960px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  row-gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--c-text-2);
+}
+
+.vach {
+  margin-inline: 10px;
+  color: var(--c-border-strong);
+  user-select: none;
+}
+
+.mucPhapLy {
+  white-space: nowrap;
+}
+.mucPhapLy[data-dau-dong] > .vach {
+  visibility: hidden;
+}
+.mucPhapLy:first-child > .vach {
+  display: none;
+}
+
+.lkPhapLy {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--c-text-2);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lkPhapLy:hover {
+  color: var(--c-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lkPhapLy[aria-pressed='true'] {
+  color: var(--c-text);
+  font-weight: 600;
+}
+
+.ngonNguNhan {
+  margin-right: 8px;
+  color: var(--c-text-3);
+}
+
+.banQuyen {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--c-text-3);
+}
+
+.muc:focus-visible,
+.lkPhapLy:focus-visible,
+.chuThuongHieu:focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muc {
+    transition: none;
+  }
+}

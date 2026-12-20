@@ -23,6 +23,7 @@ export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
   course: {
     slug: 'media-processing',
+    syncOrder: true, // 21/12: bài thêm sau (Bắt đầu tại đây) bị seed đẩy xuống cuối chương — bắt thứ tự CSDL theo file
     title: 'Media Processing (Sharp + FFmpeg)',
     level: 'INTERMEDIATE',
     language: 'Vietnamese',

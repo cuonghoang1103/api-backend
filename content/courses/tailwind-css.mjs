@@ -42,6 +42,7 @@ export default {
   category: { slug: 'frontend', name: 'Frontend', icon: 'Layout', sortOrder: 2 },
   course: {
     slug: 'tailwind-css',
+    syncOrder: true, // 21/12: bài thêm sau (Bắt đầu tại đây) bị seed đẩy xuống cuối chương — bắt thứ tự CSDL theo file
     title: 'Tailwind CSS',
     level: 'BEGINNER',
     language: 'Vietnamese',

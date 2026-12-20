@@ -31,6 +31,7 @@ export default {
   category: { slug: 'frontend', name: 'Frontend', icon: 'Layout', sortOrder: 2 },
   course: {
     slug: 'nextjs',
+    syncOrder: true, // 21/12: bài thêm sau (Bắt đầu tại đây) bị seed đẩy xuống cuối chương — bắt thứ tự CSDL theo file
     title: 'Next.js: The React Framework',
     level: 'BEGINNER',
     language: 'Vietnamese',

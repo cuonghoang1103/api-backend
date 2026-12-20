@@ -3255,3 +3255,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** khoá build chung `claude-scratch-ae6/.khoa-build` (mkdir-lock + trap) cho mọi `next build`/tsc frontend/chụp/sinh ảnh, heap mặc định 6144 (build thật 12288 khi chạy một mình), cấm Docker trên Mac; dựng lại symlink + `kiem-gio.sh` tự dựng lại mỗi giờ và in "RAM trống"; `xa-tsc.sh` xả hàng chờ tsc mà không chờ hết vòng cổng; `npm ci` lại frontend dưới khoá.
 - **Ảnh hưởng:** mất ~2 giờ dây chuyền video (soát + xếp giọng), 4 agent nền phải resume; không mất commit/dữ liệu.
 - **Bài học:** máy điều phối không phải máy build — đếm RAM của TẤT CẢ việc nền trước khi giao thêm agent; mọi đường dẫn trong `/tmp` là tạm, script lâu dài phải trỏ thư mục bền (hoặc tự dựng lại symlink).
+
+### 21/12/2026 — Web (Courses) — bài "Bắt đầu tại đây" nằm CUỐI chương 0, người học vào thẳng bài 0.1 không hiểu khoá học gì (THUTUMODAU2112)
+- **Triệu chứng:** user mở khoá Object Storage: bài đầu là "0.1 — Object storage vs file system", hai bài "Start here (1/2)/(2/2)" nằm sau bài kiểm tra 0.3; video 0.1 lại mở bằng "Ôn nhanh — Bắt đầu tại đây" như thể đã xem. Quét 97 khoá qua API: lệch ở object-storage, nginx, nextjs, nhung-iot-chuyen-sau.
+- **Nguyên nhân:** `scripts/course-seed.mjs:224-225` — bài MỚI luôn nhận `sortOrder = max + 1` (đẩy xuống cuối chương) trừ khi spec bật `syncOrder`; bài mở đầu được thêm SAU khi khoá đã seed. 5 spec thiếu `syncOrder` (object-storage, nginx, nextjs, media-processing, tailwind-css). Riêng nhung-iot-chuyen-sau có `syncOrder` nhưng `s00-…mjs` (ghép bằng ghep.mjs) đặt bài 0.1 TRƯỚC hai bài mở đầu.
+- **Cách sửa:** thêm `syncOrder: true` vào 5 spec; dời khối bài emb-0-8/emb-0-9 lên đầu `nhung-iot-chuyen-sau/s00-from-sand-to-a-blinking-led.mjs`. Seed lượt deploy kế tiếp sắp lại thứ tự CSDL theo file.
+- **Ảnh hưởng:** người học 4 khoá vào thẳng nội dung kỹ thuật mà không có phần "khoá này là gì, học để làm gì".
+- **Bài học:** khoá mới phải bật `syncOrder` ngay từ khung (`tao-khung-khoa-moi.mjs`); kiểm thứ tự bằng API thật sau deploy (bài đầu chương 0 phải là bài mở đầu), không tin thứ tự trong file.

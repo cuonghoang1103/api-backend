@@ -8,1034 +8,6 @@ export default {
   description: "Chip được làm thế nào, vì sao nó tính được, và học khoá này thế nào khi chưa có phần cứng.",
   lessons: [
     {
-      title: "0.1 — How a chip is made: sand, wafers, photolithography and packaging|||0.1 — Chip được làm thế nào: cát, wafer, quang khắc và đóng gói",
-      slug: "emb-0-1-chip-lam-the-nao",
-      type: "LESSON",
-      isFreePreview: true,
-      description: "Đi trọn hành trình từ cát thạch anh tới thỏi đơn tinh thể, đĩa wafer 300 mm, quang khắc DUV/EUV, đóng gói ATmega328P và mô phỏng số lý giải vì sao chip lớn rất đắt.",
-      content: `
-<div class="ml-en">
-<span class="eyebrow">Section 0 · Lesson 0.1 · From sand to silicon</span>
-<h2>Every chip starts as quartz sand — and becomes a layered city of billions of switches</h2>
-<p class="lead">Look closely at the long black plastic rectangle sitting in the middle of an Arduino UNO board — the ATmega328P microcontroller you already met in <a href="/courses/internet-of-things/learn?lessonSlug=iot102-arduino-uno">IOT102 Lesson 2.1</a> and <a href="/courses/internet-of-things/learn?lessonSlug=iot102-atmega328">Lesson 2.2</a>. Almost all of that black rectangle is just protective plastic and metal legs. Hidden at its centre is a tiny flake of silicon, a few millimetres across, refined from ordinary quartz sand and sculpted with ultraviolet light. In this lesson you will follow the entire journey from sand to a finished chip, run real numerical models on your own computer to see why large chips cost exponentially more than small microcontrollers, and connect what happens inside a semiconductor factory to the exact pins on your Arduino.</p>
-
-<p>If you have never studied chemistry or semiconductor physics before, do not worry. Every physical step below has an everyday equivalent, and every new term is explained on the spot. You do not need any physical hardware for this lesson — all four calculations run in Node.js or standard C on your laptop, and the pin-mapping check runs in Wokwi right in your browser.</p>
-
-<div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Stage 1</span><span class="lz-t">Sand to pure silicon</span><span class="lz-d">Quartz sand (SiO2) is reduced with carbon in an electric arc furnace, then chemically purified via the Siemens process to electronic-grade silicon.</span></div>
-  <div class="lz-step"><span class="lz-k">Stage 2</span><span class="lz-t">Single-crystal ingot &amp; wafer</span><span class="lz-d">Melted silicon is pulled into one flawless crystal cylinder (Czochralski method), sliced thin, and mirror-polished into round wafers (typically 300 mm for advanced chips).</span></div>
-  <div class="lz-step"><span class="lz-k">Stage 3</span><span class="lz-t">Transistors (FEOL)</span><span class="lz-d">Photolithography (DUV or EUV), etching, and ion-implantation doping carve millions or billions of microscopic switches directly onto the wafer surface.</span></div>
-  <div class="lz-step"><span class="lz-k">Stage 4</span><span class="lz-t">Metal wiring (BEOL)</span><span class="lz-d">Dozens of insulated copper interconnect layers are stacked on top of the transistors like multi-level city highways to wire the circuits together.</span></div>
-  <div class="lz-step"><span class="lz-k">Stage 5</span><span class="lz-t">Wafer test &amp; dicing</span><span class="lz-d">Tiny probes test every rectangular die while still on the wafer, faulty regions are mapped or binned, and a precision saw cuts the wafer into individual dies.</span></div>
-  <div class="lz-step"><span class="lz-k">Stage 6</span><span class="lz-t">Packaging &amp; final test</span><span class="lz-d">Each good die is bonded to metal pins, sealed in plastic or ceramic so it can survive handling and soldering, and verified one last time before shipping.</span></div>
-</div>
-
-<h3>1. From quartz sand to a single-crystal wafer</h3>
-<p>Why do chips start with sand? Because quartz sand is rich in <strong>silicon dioxide</strong> (<code>SiO2</code>) — one silicon atom bound to two oxygen atoms. Silicon is the second most abundant element in Earth's crust, and more importantly, it is a <strong>semiconductor</strong>: a material whose electrical conductivity can be switched between "blocking current" and "passing current" by adding tiny amounts of other elements and applying a voltage (Chapter 3, <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-3-1-silic-pha-tap">Lesson 3.1</a>, opens up the physics of how silicon does this).</p>
-
-<p>Turning beach-like quartz into chip-grade silicon takes three major purification and crystal-growing steps:</p>
-<ul>
-  <li><strong>Step 1 — Metallurgical-grade silicon (removing oxygen):</strong> Crushed quartz is heated with carbon (such as coal or wood chips) inside a high-temperature electric arc furnace. Carbon grabs the oxygen and escapes as carbon monoxide gas, leaving behind rough silicon. Think of this like hulling rice: the husk is gone, so it looks like rice, yet it still contains far too many pebbles and impurities to cook a fine meal.</li>
-  <li><strong>Step 2 — Electronic-grade silicon (the Siemens process):</strong> To remove almost every stray atom, factories convert the rough silicon into a volatile liquid/gas compound called <strong>trichlorosilane</strong> (<code>SiHCl3</code>), distil it repeatedly to separate impurities, and then deposit ultra-pure polycrystalline silicon back onto heated rods. The resulting silicon is extraordinarily pure — only a tiny handful of foreign atoms are tolerated among billions of silicon atoms.</li>
-  <li><strong>Step 3 — Pulling a single crystal (Czochralski method) and slicing wafers:</strong> Even ultra-pure silicon is still a jumble of tiny crystals pointing in different directions. Electrons scatter at crystal boundaries, which ruins delicate transistors. So the pure silicon chunks are melted in a quartz crucible, a tiny "seed crystal" is dipped into the melt, and a machine slowly rotates and pulls it upward. The entire molten pool solidifies following the seed's exact atomic grid, forming one giant, cylindrical <strong>monocrystalline ingot</strong> (also called a <em>boule</em>). Think of pulling spun sugar, except every single atom locks into a perfectly straight three-dimensional lattice.</li>
-</ul>
-
-<p>Once cooled, the cylinder is ground to an exact diameter, sliced with a diamond wire saw into paper-thin discs called <strong>wafers</strong>, and chemically-mechanically polished until the surface is flatter than any household mirror. For modern advanced chips, the standard wafer diameter is <strong>300 mm</strong> — roughly the size of a large pizza — while older or specialised analogue/power fabs still use smaller wafers such as 200 mm.</p>
-
-
-<p>Because a wafer is round while every finished chip (called a <strong>die</strong>) is rectangular, you cannot tile the entire circle cleanly. Factories must also leave a narrow margin around the wafer rim (<em>edge exclusion</em>) and tiny streets between dies (<em>scribe lines</em>) where the diamond saw blade will later pass. Let us see this geometry directly by running a Node.js simulation on your machine.</p>
-
-<p>Save or inspect <code>chay/emb-0-1-chip-lam-the-nao/01-wafer-die-count.mjs</code> and run it with <code>node</code>. The numbers below use <em>example geometry assumptions</em> (300 mm wafer, 3.0 mm edge exclusion, 0.1 mm scribe line, and four representative die sizes) to make the trade-off visible:</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// 01-wafer-die-count.mjs</span>
-<span class="tok-comment">// Simulate fitting square dies onto a 300 mm round wafer (example geometry assumptions)</span>
-
-const WAFER_DIAMETER_MM = 300;
-const EDGE_EXCLUSION_MM = 3.0; <span class="tok-comment">// unused rim margin (example assumption)</span>
-const SCRIBE_LINE_MM = 0.1;    <span class="tok-comment">// saw street between dies (example assumption)</span>
-
-function simulateWafer(dieW, dieH) {
-  const usableR = WAFER_DIAMETER_MM / 2 - EDGE_EXCLUSION_MM;
-  const pitchX = dieW + SCRIBE_LINE_MM;
-  const pitchY = dieH + SCRIBE_LINE_MM;
-  const halfCols = Math.ceil(usableR / pitchX);
-  const halfRows = Math.ceil(usableR / pitchY);
-
-  let fullDies = 0;
-  let partialEdgeDies = 0;
-  const grid = [];
-
-  for (let r = -halfRows; r &lt;= halfRows; r++) {
-    let rowStr = '';
-    for (let c = -halfCols; c &lt;= halfCols; c++) {
-      const x0 = c * pitchX - dieW / 2;
-      const y0 = r * pitchY - dieH / 2;
-      const corners = [
-        [x0, y0],
-        [x0 + dieW, y0],
-        [x0, y0 + dieH],
-        [x0 + dieW, y0 + dieH],
-      ];
-      let inside = 0;
-      for (const [x, y] of corners) {
-        if (x * x + y * y &lt;= usableR * usableR) inside++;
-      }
-      if (inside === 4) {
-        fullDies++;
-        rowStr += '#';
-      } else if (inside &gt; 0) {
-        partialEdgeDies++;
-        rowStr += '.';
-      } else {
-        rowStr += ' ';
-      }
-    }
-    if (rowStr.trim().length &gt; 0) grid.push(rowStr.trimEnd());
-  }
-
-  const waferArea = Math.PI * (WAFER_DIAMETER_MM / 2) ** 2;
-  const usedArea = fullDies * dieW * dieH;
-  const utilPct = (usedArea / waferArea) * 100;
-  return { fullDies, partialEdgeDies, utilPct, grid };
-}
-
-const examples = [
-  { name: 'Small MCU (example)', w: 2.5, h: 2.5 },
-  { name: 'Wi-Fi MCU (example)', w: 5.0, h: 5.0 },
-  { name: 'Mobile SoC (example)', w: 10.0, h: 10.0 },
-  { name: 'Large CPU/GPU (example)', w: 22.0, h: 22.0 },
-];
-
-console.log('=== 300 mm Wafer Die-Count Model (example geometry assumptions) ===');
-console.log('Die Type                | Size (mm)   | Full Dies | Edge Cut | Area Used');
-console.log('------------------------+-------------+-----------+----------+----------');
-
-let lastResult = null;
-for (const ex of examples) {
-  const res = simulateWafer(ex.w, ex.h);
-  lastResult = { ex, res };
-  const sizeStr = &#96;&#36;{ex.w.toFixed(1)} x &#36;{ex.h.toFixed(1)}&#96;;
-  console.log(
-    &#96;&#36;{ex.name.padEnd(23)} | &#36;{sizeStr.padEnd(11)} | &#36;{String(res.fullDies).padStart(9)} | &#36;{String(res.partialEdgeDies).padStart(8)} | &#36;{res.utilPct.toFixed(1).padStart(8)}%&#96;
-  );
-}
-
-console.log('&#92;nMap for 22.0 x 22.0 mm dies on 300 mm wafer (# = usable die, . = wasted edge):');
-for (const line of lastResult.res.grid) {
-  console.log('  ' + line);
-}</code></pre>
-
-<div class="out">=== 300 mm Wafer Die-Count Model (example geometry assumptions) ===
-Die Type                | Size (mm)   | Full Dies | Edge Cut | Area Used
-------------------------+-------------+-----------+----------+----------
-Small MCU (example)     | 2.5 x 2.5   |      9805 |      440 |     86.7%
-Wi-Fi MCU (example)     | 5.0 x 5.0   |      2493 |      232 |     88.2%
-Mobile SoC (example)    | 10.0 x 10.0 |       597 |      120 |     84.5%
-Large CPU/GPU (example) | 22.0 x 22.0 |       113 |       56 |     77.4%
-
-Map for 22.0 x 22.0 mm dies on 300 mm wafer (# = usable die, . = wasted edge):
-        ...
-     ....#....
-    ..#######..
-   ..#########..
-   .###########.
-   .###########.
-  ..###########..
-  .#############.
-  ..###########..
-   .###########.
-   .###########.
-   ..#########..
-    ..#######..
-     ....#....
-        ...</div>
-
-<p>Look at that output carefully. On the exact same 300 mm wafer, a tiny 2.5 × 2.5 mm microcontroller yields <strong>9,805</strong> full dies, while a large 22 × 22 mm processor yields only <strong>113</strong> — and notice all the <code>.</code> symbols around the circular rim: 56 partial dies are chopped off by the circular edge and thrown away. That is already a huge clue about chip pricing, and in Section 4 we will see how defects amplify this gap even further.</p>
-
-<h3>2. Photolithography, etching, doping, and metallisation — building the microscopic city</h3>
-<p>Before we zoom into the factory machines, a quick piece of history explains <em>why</em> chips are printed instead of wired by hand. In December 1947, John Bardeen and Walter Brattain (in a group led by William Shockley) built the first point-contact <strong>transistor</strong> at Bell Labs — earning the 1956 Nobel Prize in Physics. In 1958, Jack Kilby at Texas Instruments built the first working integrated circuit, and in 1959 Robert Noyce at Fairchild Semiconductor invented the <strong>planar</strong> integrated circuit, using flat layers and photographic masking so many components could be printed on one slice of silicon at once. That same year (1959), Mohamed Atalla and Dawon Kahng at Bell Labs invented the <strong>MOSFET</strong> (Metal-Oxide-Semiconductor Field-Effect Transistor), the switch design behind virtually all modern chips. By 1971, Intel released the <strong>Intel 4004</strong>, the first commercial single-chip microprocessor: roughly <strong>2,300 transistors</strong> built on a 10 µm process.</p>
-
-<p>How do fabs print millions or billions of switches on one wafer without placing a single one by hand? They use <strong>photolithography</strong> (literally "writing on stone with light"). Imagine painting a complex mural on a wall using a stencil and light-sensitive glue: you coat the wafer with light-sensitive liquid, shine ultraviolet light through a precision blueprint plate (the <strong>photomask</strong> or <em>reticle</em>), wash away the exposed (or unexposed) glue, and then carve or modify only the bare spots that remain uncovered. One complete chip repeats this cycle dozens to over a hundred times, layer upon layer, inside an ultra-clean room (<strong>cleanroom</strong>) where air is continuously filtered to keep dust particles out.</p>
-
-<div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Deposition / Oxidation</span><span class="lz-d">Grow or deposit a razor-thin film (silicon dioxide insulator, metal, or polysilicon) evenly across the wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 2</span><span class="lz-t">Coat photoresist</span><span class="lz-d">Spin-coat a uniform layer of light-sensitive chemical called photoresist onto the wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 3</span><span class="lz-t">Expose (DUV / EUV)</span><span class="lz-d">A scanner shines ultraviolet light through a photomask and shrinks the circuit pattern onto one die area, stepping across the whole wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Develop pattern</span><span class="lz-d">A chemical developer dissolves the softened photoresist, leaving the stencil pattern sitting on the wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 5</span><span class="lz-t">Etch or dope</span><span class="lz-d">Plasma/chemicals etch away exposed material, or an ion implanter shoots dopant atoms (like phosphorus or boron) into exposed silicon.</span></div>
-  <div class="lz-step"><span class="lz-k">Step 6</span><span class="lz-t">Strip &amp; repeat</span><span class="lz-d">Remove the remaining photoresist, polish the surface flat (CMP), and repeat for the next layer.</span></div>
-</div>
-
-<p>Four core physical operations inside that loop build every circuit:</p>
-<ul>
-  <li><strong>Photolithography — DUV vs EUV:</strong> Light bends around tiny edges (diffraction), so you cannot print sharp lines much smaller than the wavelength of the light you use — just as you cannot paint hair-thin letters with a wide house-painting roller. Workhorse fabs use <strong>DUV</strong> (Deep Ultraviolet) argon-fluoride (ArF) lasers at a wavelength of <strong>193 nm</strong>, often with <em>immersion lithography</em> (placing a thin layer of ultra-pure water between the final lens and the wafer to sharpen focus). For the most advanced chips, fabs move to <strong>EUV</strong> (Extreme Ultraviolet) at <strong>13.5 nm</strong> — over fourteen times shorter! Because 13.5 nm light is absorbed by glass and even air, EUV scanners operate in a vacuum and steer light with ultra-flat multi-layer mirrors. Today, only one company in the world — <strong>ASML</strong> in the Netherlands — manufactures commercial EUV lithography scanners.</li>
-  <li><strong>Etching (carving the pattern):</strong> Wet chemicals or electrically charged gas (<strong>plasma / dry etching</strong>) eat away the unprotected regions to carve trenches, pillars, and contact holes with nanometre precision.</li>
-  <li><strong>Doping (ion implantation):</strong> Pure silicon barely conducts electricity. By firing beams of dopant atoms (such as phosphorus or boron) into chosen regions of silicon, engineers create <strong>n-type</strong> and <strong>p-type</strong> zones — the building blocks of diodes and MOSFET switches (you will dive into electrons, holes, and junctions in <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-3-1-silic-pha-tap">Lesson 3.1</a>).</li>
-  <li><strong>Metallisation (wiring the city):</strong> Building the transistors right on the silicon surface is called <strong>FEOL</strong> (Front-End-of-Line). Transistors alone are useless until they are wired together. In <strong>BEOL</strong> (Back-End-of-Line), fabs deposit copper into etched trenches and vertical connector holes called <strong>vias</strong>, separated by insulating layers, stacking layer upon layer like multi-storey highway interchanges above the ground-floor buildings.</li>
-</ul>
-
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Package &amp; pins</span><span class="lz-v">Epoxy plastic body, leadframe, and bond wires (or flip-chip bumps) connecting the microscopic die to pins your fingers and soldering iron can handle.</span></div>
-  <div class="lz-layer"><span class="lz-k">Passivation &amp; pads</span><span class="lz-v">A tough top barrier sealing the chip from moisture, with tiny open metal landing pads around the rim for probing and wire bonding.</span></div>
-  <div class="lz-layer"><span class="lz-k">BEOL (metal layers)</span><span class="lz-v">Multiple stacked layers of copper wires and vertical vias carrying power, clock pulses, and signals between blocks — thicker wires on top, ultra-fine wires near the bottom.</span></div>
-  <div class="lz-layer"><span class="lz-k">FEOL (transistors)</span><span class="lz-v">Millions or billions of microscopic MOSFET switches formed directly in doped silicon pockets and thin gate insulators.</span></div>
-  <div class="lz-layer"><span class="lz-k">Silicon wafer base</span><span class="lz-v">The rigid single-crystal silicon substrate providing mechanical support and electrical reference for the whole structure.</span></div>
-</div>
-
-
-<p>Let us test the physics of DUV vs EUV with a real calculation. In optics, the smallest feature size (<em>Critical Dimension</em>, <code>CD</code>) a lithography machine can print in a single exposure follows the <strong>Rayleigh criterion</strong>: <code>CD = k1 * lambda / NA</code>, where <code>lambda</code> is the light wavelength, <code>NA</code> (Numerical Aperture) measures how wide an angle the lens or mirror collects light from, and <code>k1</code> is a process factor (physically bounded <em>below</em> at 0.25 for a single exposure: <code>k1 &lt; 0.25</code> is only reachable with multi-patterning; real production processes typically run at 0.3–0.4, so <code>CD &gt;= 0.25 * lambda / NA</code>). Run <code>03-litho-resolution.mjs</code> using the real wavelengths (193 nm for DUV ArF and 13.5 nm for EUV) alongside illustrative optical parameters:</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// 03-litho-resolution.mjs</span>
-<span class="tok-comment">// Illustrate the Rayleigh single-exposure limit: CD = k1 * lambda / NA</span>
-<span class="tok-comment">// Real wavelengths (DUV ArF 193 nm, EUV 13.5 nm); k1 and NA are illustrative physics parameters.</span>
-
-const systems = [
-  { name: 'DUV ArF Dry (193 nm)',        lambdaNm: 193.0, na: 0.85, k1: 0.35 },
-  { name: 'DUV ArF Immersion (193 nm)',  lambdaNm: 193.0, na: 1.35, k1: 0.30 },
-  { name: 'EUV Standard (13.5 nm)',      lambdaNm:  13.5, na: 0.33, k1: 0.35 },
-  { name: 'EUV High-NA (13.5 nm)',       lambdaNm:  13.5, na: 0.55, k1: 0.35 },
-];
-
-console.log('=== Rayleigh Single-Exposure Limit: CD = k1 * lambda / NA ===');
-console.log('Lithography Step           | Lambda    |  NA  |  k1  | Min CD (nm) | Shrink vs Dry');
-console.log('---------------------------+-----------+------+------+-------------+--------------');
-
-const dryCd = (systems[0].k1 * systems[0].lambdaNm) / systems[0].na;
-
-for (const s of systems) {
-  const cd = (s.k1 * s.lambdaNm) / s.na;
-  const shrink = dryCd / cd;
-  console.log(
-    &#96;&#36;{s.name.padEnd(26)} | &#36;{s.lambdaNm.toFixed(1).padStart(6)} nm | &#36;{s.na.toFixed(2)} | &#36;{s.k1.toFixed(2)} | &#36;{cd.toFixed(1).padStart(8)} nm | &#36;{shrink.toFixed(1).padStart(11)}x&#96;
-  );
-}</code></pre>
-
-<div class="out">=== Rayleigh Single-Exposure Limit: CD = k1 * lambda / NA ===
-Lithography Step           | Lambda    |  NA  |  k1  | Min CD (nm) | Shrink vs Dry
----------------------------+-----------+------+------+-------------+--------------
-DUV ArF Dry (193 nm)       |  193.0 nm | 0.85 | 0.35 |     79.5 nm |         1.0x
-DUV ArF Immersion (193 nm) |  193.0 nm | 1.35 | 0.30 |     42.9 nm |         1.9x
-EUV Standard (13.5 nm)     |   13.5 nm | 0.33 | 0.35 |     14.3 nm |         5.6x
-EUV High-NA (13.5 nm)      |   13.5 nm | 0.55 | 0.35 |      8.6 nm |         9.3x</div>
-
-<p>That single table explains decades of semiconductor engineering. Even with water immersion (raising <code>NA</code> above 1), a single DUV exposure hits a wall around tens of nanometres (fabs had to play painful multi-patterning tricks — exposing the same layer two or four times with separate masks). Switching to 13.5 nm EUV instantly shrinks the single-exposure feature size by over 5× compared with dry DUV, even with a smaller <code>NA</code>.</p>
-
-<div class="pitfall co-tieu-de"><p><strong>Trap — "3 nm" or "7 nm" is NOT the physical size of a transistor.</strong> Beginners (and many tech articles) assume a "3 nm chip" has transistors measuring 3 nanometres wide. That used to be roughly true decades ago when process names matched a transistor's physical gate length. Today, names like "7 nm", "5 nm", and "3 nm" are <em>commercial marketing labels</em> indicating a newer generation of density, speed, and power efficiency — no single physical feature on the transistor actually measures 3 nm. Similarly, <strong>Moore's Law</strong> (Gordon Moore's 1965 Electronics article, revised in 1975 to transistors per chip roughly doubling every ~2 years) is an economic and engineering observation, not a law of physics.</p></div>
-
-<h3>3. Wafer testing, dicing, packaging, and final test — and what is inside your Arduino chip</h3>
-<p>When a wafer finishes all its FEOL and BEOL steps, it looks like a glittering rainbow grid of hundreds or thousands of identical chips. You still cannot plug it into a breadboard. Four post-fab steps turn that wafer into usable chips:</p>
-<ol>
-  <li><strong>Wafer probing (wafer sort):</strong> Packaging is expensive, so factories never waste a package on a dead die. An automated prober lowers a card of microscopic needles onto each die's test pads, powers it up, and runs built-in tests. Good and bad dies are logged into a digital <em>wafer map</em>.</li>
-  <li><strong>Binning (grading partially working dies):</strong> What if an 8-core processor has a tiny dust defect inside just one core, while the other 7 cores work flawlessly? Throwing the whole die away would destroy profits. Instead, factories blow tiny one-time programmable switches called <strong>eFuses</strong> (electronic fuses) to permanently disable the faulty core (and sometimes one more to keep symmetry), and sell that same piece of silicon as a cheaper 6-core model!</li>
-  <li><strong>Dicing:</strong> The wafer is mounted onto a sticky frame tape and sliced along the scribe lines with a diamond saw or laser into separate rectangular dies.</li>
-  <li><strong>Packaging and final test:</strong> A pick-and-place arm lifts each good die onto a metal <strong>leadframe</strong> or miniature circuit substrate. Hair-thin gold or copper wires (<strong>wire bonding</strong>) — or tiny solder balls underneath the die (<strong>flip-chip</strong>) — connect the die's microscopic pads to the outside pins. Molten epoxy plastic is moulded around it, the chip model is laser-etched on top, and the packaged chip passes a final electrical and thermal test.</li>
-</ol>
-
-<p>Let us simulate wafer testing and <strong>eFuse binning</strong> in standard C — the exact language you will use to write embedded firmware later in this course. Before running the code, look at three embedded-C essentials used inside it:</p>
-<ul>
-  <li><code>uint8_t</code> (from <code>&lt;stdint.h&gt;</code>): an unsigned integer that is <em>guaranteed</em> to be exactly 8 bits wide (values 0 to 255). Here each of the 8 bits represents one CPU core (<code>1</code> = good, <code>0</code> = defective).</li>
-  <li><code>(mask &gt;&gt; i) &amp; 1U</code>: shifts bit <code>i</code> right into position 0 and masks it with <code>1</code> to check whether core <code>i</code> is working.</li>
-  <li><code>enabled |= (uint8_t)(1U &lt;&lt; i)</code>: turns bit <code>i</code> ON (sets it to <code>1</code>) in the active eFuse mask without disturbing the other bits.</li>
-</ul>
-
-<pre><code class="language-c"><span class="tok-comment">/* 04-binning-sim.c
- * Simulate wafer testing and eFuse binning on 8-core dies using bit masks.
- * Compile: cc -std=c11 -Wall -O2 -o 04-binning-sim 04-binning-sim.c
- */</span>
-#include &lt;stdint.h&gt;
-#include &lt;stdio.h&gt;
-
-static int count_good_cores(uint8_t mask) {
-    int count = 0;
-    for (int i = 0; i &lt; 8; i++) {
-        if ((mask &gt;&gt; i) &amp; 1U) {
-            count++;
-        }
-    }
-    return count;
-}
-
-static uint8_t fuse_to_target(uint8_t raw_mask, int target_cores) {
-    uint8_t enabled = 0;
-    int kept = 0;
-    for (int i = 0; i &lt; 8 &amp;&amp; kept &lt; target_cores; i++) {
-        if ((raw_mask &gt;&gt; i) &amp; 1U) {
-            enabled |= (uint8_t)(1U &lt;&lt; i);
-            kept++;
-        }
-    }
-    return enabled;
-}
-
-static void print_bits8(uint8_t v) {
-    for (int i = 7; i &gt;= 0; i--) {
-        putchar(((v &gt;&gt; i) &amp; 1U) ? '1' : '0');
-    }
-}
-
-int main(void) {
-    <span class="tok-comment">/* Six 8-core dies after wafer probing: bit 1 = healthy core, bit 0 = defective */</span>
-    const uint8_t wafer_dies[6] = {
-        0xFF, <span class="tok-comment">/* 11111111: all 8 cores healthy */</span>
-        0xFD, <span class="tok-comment">/* 11111101: core 1 defective */</span>
-        0xDB, <span class="tok-comment">/* 11011011: cores 2 and 5 defective */</span>
-        0x7E, <span class="tok-comment">/* 01111110: cores 0 and 7 defective */</span>
-        0x35, <span class="tok-comment">/* 00110101: only 4 healthy cores */</span>
-        0x11, <span class="tok-comment">/* 00010001: only 2 healthy cores */</span>
-    };
-
-    printf("=== Wafer Test &amp; eFuse Binning Simulation (8-core Die Example) ===&#92;n");
-    printf("Die | Raw Mask | Good | Assigned Bin    | Active eFuse Mask&#92;n");
-    printf("----+----------+------+-----------------+------------------&#92;n");
-
-    for (int d = 0; d &lt; 6; d++) {
-        uint8_t raw = wafer_dies[d];
-        int good = count_good_cores(raw);
-        const char *bin_name = "SCRAP (discard)";
-        uint8_t final_mask = 0x00;
-
-        if (good == 8) {
-            bin_name = "Tier-A 8-core";
-            final_mask = fuse_to_target(raw, 8);
-        } else if (good &gt;= 6) {
-            bin_name = "Tier-B 6-core";
-            final_mask = fuse_to_target(raw, 6);
-        } else if (good &gt;= 4) {
-            bin_name = "Tier-C 4-core";
-            final_mask = fuse_to_target(raw, 4);
-        }
-
-        printf("#%02d | ", d + 1);
-        print_bits8(raw);
-        printf(" | %4d | %-15s | ", good, bin_name);
-        print_bits8(final_mask);
-        printf(" (0x%02X)&#92;n", final_mask);
-    }
-    return 0;
-}</code></pre>
-
-<div class="out">=== Wafer Test &amp; eFuse Binning Simulation (8-core Die Example) ===
-Die | Raw Mask | Good | Assigned Bin    | Active eFuse Mask
-----+----------+------+-----------------+------------------
-#01 | 11111111 |    8 | Tier-A 8-core   | 11111111 (0xFF)
-#02 | 11111101 |    7 | Tier-B 6-core   | 01111101 (0x7D)
-#03 | 11011011 |    6 | Tier-B 6-core   | 11011011 (0xDB)
-#04 | 01111110 |    6 | Tier-B 6-core   | 01111110 (0x7E)
-#05 | 00110101 |    4 | Tier-C 4-core   | 00110101 (0x35)
-#06 | 00010001 |    2 | SCRAP (discard) | 00000000 (0x00)</div>
-
-<p>Look at Die #02: one faulty core did not send it to the rubbish bin — the eFuse mask turned off the broken core <em>plus one perfectly good core</em>, rescuing it as a reliable <code>Tier-B 6-core</code> part (<code>0x7D</code>). Why disable a healthy core? Because the Tier-B bin sells exactly 6 cores (every unit of that SKU must behave identically), so a die with 7 good cores still has one locked off to reach the 6-core configuration. This is a simplified model: real vendors choose cores in pairs or clusters. Only Die #06, with just 2 healthy cores left, is scrapped.</p>
-
-<p><strong>Inside your Arduino chip (bridging from IOT102 2.2):</strong> You already learned in <a href="/courses/internet-of-things/learn?lessonSlug=iot102-atmega328">IOT102 Lesson 2.2</a> that the ATmega328P on an Arduino UNO R3 has 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, a 16 MHz clock, 14 digital pins, and a 10-bit ADC (source: Microchip ATmega328P datasheet and Arduino UNO R3 docs). Physically, if you dissolved the black plastic of its 28-pin <strong>DIP-28</strong> (Dual In-line Package) shell, you would find that the actual silicon die at the centre is tiny compared with the plastic body. Thin bond wires radiate outward from tiny metal pads on the die to the metal leadframe, which emerges as the 28 legs plugged into the UNO socket. When your code sets bit <code>PB5</code> of register <code>PORTB</code> to <code>1</code>, transistors inside that tiny silicon die connect physical pin 19 of the DIP-28 package to 5 V — which the copper trace on the Arduino UNO PCB routes to header pin <strong>D13</strong> and the built-in LED. On smaller Arduino clones that use a flat square <strong>TQFP-32</strong> surface-mount package, it is the <em>same silicon die inside</em>, just sealed in a smaller, flatter package! <strong>Physical pin numbers depend on the package:</strong> PB5/SCK is pin 19 on DIP-28 but pin 17 on TQFP-32; the names PB5 and D13 do not change.</p>
-
-
-<div class="pitfall co-tieu-de"><p><strong>Trap — Electrostatic discharge (ESD) from your fingertips can silently kill a chip.</strong> Inside a modern chip, the insulating oxide layer of a MOSFET gate can be only a few atoms thick. Walking across a room or sliding a chair builds up static electricity on your body. When your bare finger touches an exposed microcontroller pin on a borrowed university kit, a tiny invisible spark — far below the voltage you can even feel — can punch a microscopic hole through that gate oxide. Sometimes the chip dies immediately; worse, sometimes it suffers "latent damage" and glitches randomly weeks later during your final project demo. <strong>How to prevent it:</strong> touch a grounded metal surface (such as a metal PC case or table frame) before handling boards, hold circuit boards by their edges rather than touching chip pins, and store loose chips in antistatic (ESD) bags or conductive foam. Holding a board by its edges is not enough on its own: ground yourself <em>first</em>, then pick it up. At a proper bench, wear an ESD wrist strap and work on an antistatic mat. The strap connects to ground through about 1 MΩ, not a direct wire, so that if you accidentally touch a live supply the current is limited to a harmless level.</p></div>
-
-<h3>4. Fabs, the global supply chain, and why chips are expensive and hard to make</h3>
-<p>No single company and no single country makes an advanced microchip alone. Modern semiconductors depend on one of the most intricate global supply chains ever built:</p>
-
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">EDA software &amp; IP cores</div><div class="lz-nsub">Specialised design software (Synopsys, Cadence) and reusable processor blueprints (such as ARM cores) used to draw and verify billion-transistor layouts before manufacturing.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Fabless design companies</div><div class="lz-nsub">Companies that design chips without owning factories (such as Apple, NVIDIA, Qualcomm, AMD, or Espressif for ESP32). They send finalised blueprint files to a foundry.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Equipment &amp; ultra-pure materials</div><div class="lz-nsub">Precision scanners (ASML in the Netherlands for EUV), etching and deposition tools, blank silicon wafers, and ultra-pure chemicals supplied by specialist firms across Europe, Japan, the US, and Asia.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Foundries (Fabs) &amp; IDMs</div><div class="lz-nsub">Pure-play foundries (TSMC, Samsung Foundry, GlobalFoundries, UMC) manufacture chips for fabless customers; Integrated Device Manufacturers (IDMs like Intel, Texas Instruments, Microchip, STMicroelectronics) both design and fabricate many of their own chips.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">OSAT (Assembly &amp; Test)</div><div class="lz-nsub">Outsourced Semiconductor Assembly and Test specialists (ASE, Amkor, and regional assembly/test plants across Southeast Asia, including Intel's assembly and test facility in Ho Chi Minh City) dice wafers, package dies, and run final tests.</div></div></div>
-</div>
-
-<p>Now comes the question every beginner asks: <strong>why does a simple microcontroller cost very little, whereas a laptop CPU or AI GPU can cost hundreds or thousands of dollars?</strong> There are two huge mathematical reasons — and our second C program proves both at once.</p>
-
-<p>Suppose dust particles and microscopic crystal defects land randomly across a wafer at some average rate <code>D0</code> (defects per square centimetre). In semiconductor manufacturing, a classic first-order formula called the <strong>Poisson yield model</strong> estimates the fraction of dies that escape getting hit by a killer defect: <code>Yield = exp(-Area * D0)</code>, with <code>Area</code> in cm² (the area of one <em>die</em>, not of the wafer) and <code>D0</code> in defects/cm². <strong>Worked by hand:</strong> a 22 × 22 mm die is 2.2 cm × 2.2 cm = 4.84 cm²; with <code>D0 = 0.25</code> the exponent is 4.84 × 0.25 = 1.21, so Yield = e<sup>-1.21</sup> ≈ 0.30, i.e. only about 30% of such dies are defect-free. Notice the exponential decay! A larger die does not just fit fewer copies onto a 300 mm wafer — it is also <em>a much bigger target</em> for random defects.</p>
-
-<p>Look at <code>02-yield-model.c</code> below. Notice two more everyday embedded-C patterns: <code>typedef struct { ... } DieSpec;</code> groups related fields for one chip into a clean record, and passing a pointer <code>const DieSpec *spec</code> lets the function read the struct via <code>spec-&gt;die_w_mm</code> without copying the whole struct into limited RAM. The defect density (<code>0.25 defects/cm2</code>) and wafer cost (<code>10,000 normalised units</code>) are <em>illustrative model assumptions</em>, while the gross die counts come directly from our real run of <code>01-wafer-die-count.mjs</code>:</p>
-
-<pre><code class="language-c"><span class="tok-comment">/* 02-yield-model.c
- * Simulate manufacturing yield (Poisson model) with an assumed defect density D0.
- * Compile: cc -std=c11 -Wall -O2 -o 02-yield-model 02-yield-model.c -lm
- */</span>
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-
-typedef struct {
-    const char *name;
-    double die_w_mm;
-    double die_h_mm;
-    int gross_dies; <span class="tok-comment">/* full dies from our 300 mm wafer geometry model */</span>
-} DieSpec;
-
-static double poisson_yield(const DieSpec *spec, double defect_density_per_cm2) {
-    <span class="tok-comment">/* Convert area from mm^2 to cm^2: 1 cm^2 = 100 mm^2 */</span>
-    double area_cm2 = (spec-&gt;die_w_mm * spec-&gt;die_h_mm) / 100.0;
-    return exp(-area_cm2 * defect_density_per_cm2);
-}
-
-int main(void) {
-    const double defect_density = 0.25;     <span class="tok-comment">/* assumed: 0.25 defects / cm^2 */</span>
-    const double wafer_cost_units = 10000.0;<span class="tok-comment">/* normalised wafer cost = 10,000 units */</span>
-
-    const DieSpec chips[] = {
-        {"Small MCU (2.5x2.5mm)",     2.5,  2.5, 9805},
-        {"Wi-Fi MCU (5.0x5.0mm)",     5.0,  5.0, 2493},
-        {"Mobile SoC (10x10mm)",     10.0, 10.0,  597},
-        {"Large Die (22x22mm)",      22.0, 22.0,  113},
-    };
-    const int n = (int)(sizeof(chips) / sizeof(chips[0]));
-
-    printf("=== Poisson Yield &amp; Relative Cost Model (D0 = %.2f defects/cm^2) ===&#92;n",
-           defect_density);
-    printf("%-23s | %10s | %7s | %9s | %14s&#92;n",
-           "Chip Example", "Area (cm2)", "Yield", "Good Dies", "Cost/Good Die");
-    printf("------------------------+------------+---------+-----------+---------------&#92;n");
-
-    for (int i = 0; i &lt; n; i++) {
-        const DieSpec *c = &amp;chips[i];
-        double area_cm2 = (c-&gt;die_w_mm * c-&gt;die_h_mm) / 100.0;
-        double y = poisson_yield(c, defect_density);
-        double good_dies = c-&gt;gross_dies * y;
-        double unit_cost = wafer_cost_units / good_dies;
-        printf("%-23s | %10.2f | %6.1f%% | %9.1f | %8.2f units&#92;n",
-               c-&gt;name, area_cm2, y * 100.0, good_dies, unit_cost);
-    }
-    return 0;
-}</code></pre>
-
-<div class="out">=== Poisson Yield &amp; Relative Cost Model (D0 = 0.25 defects/cm^2) ===
-Chip Example            | Area (cm2) |   Yield | Good Dies |  Cost/Good Die
-------------------------+------------+---------+-----------+---------------
-Small MCU (2.5x2.5mm)   |       0.06 |   98.4% |    9653.0 |     1.04 units
-Wi-Fi MCU (5.0x5.0mm)   |       0.25 |   93.9% |    2342.0 |     4.27 units
-Mobile SoC (10x10mm)    |       1.00 |   77.9% |     464.9 |    21.51 units
-Large Die (22x22mm)     |       4.84 |   29.8% |      33.7 |   296.77 units</div>
-
-<p>Pause and appreciate what that real calculation just revealed. Moving from the tiny 2.5 × 2.5 mm MCU to the large 22 × 22 mm die increases the area by ~77× — yet the cost per working die explodes by roughly <strong>285×</strong> (from 1.04 units to 296.77 units)! Why? Because the large die gets hit twice: first, far fewer dies fit inside the 300 mm circle (113 vs 9,805), and second, its survival rate collapses from <strong>98.4%</strong> down to <strong>29.8%</strong>. <em>What if one stray particle lands during exposure?</em> On the tiny MCU wafer it kills one chip out of nearly ten thousand; on the giant die wafer it wipes out a huge, expensive piece of silicon. Add the multi-billion-dollar cost of building an advanced fab, cleanrooms far cleaner than hospital operating theatres, EUV scanners, and wafer cycle times spanning months across hundreds of process steps — and you understand why chips are among the hardest things humanity manufactures.</p>
-
-<div class="callout warn"><strong>Real-world incident — The 2020–2023 global chip shortage.</strong> When the COVID-19 pandemic struck in 2020, demand for laptops, servers, and home electronics surged while many automakers slashed chip orders expecting car sales to fall. When car demand rebounded quickly, foundry capacity was already booked solid. Because a single wafer lot takes months to complete and building a new fab takes years, automakers had to idle assembly lines and even ship vehicles missing certain electronic features. Meanwhile, embedded engineers and students felt the shock directly: common microcontrollers (such as popular STM32 families) and development boards became scarce and sharply more expensive for many quarters. <strong>Lesson:</strong> in hardware engineering, chip supply and lead time are engineering constraints, not just purchasing details.</div>
-
-<div class="callout danger"><strong>Security &amp; hardware reality — Counterfeit chips and decapping.</strong> During shortages — or when students hunt for ultra-cheap parts from unverified marketplaces — <strong>counterfeit (remarked) chips</strong> appear: shady resellers sand off the original label on an older, cheaper, or salvaged chip and laser-engrave a pricier part number onto the plastic package. You solder it in and spend days debugging bizarre timing or memory failures that are not your code's fault. On the attacker side, physical adversaries can also dissolve a chip's plastic package with acid (<strong>decapping</strong>) to inspect the silicon die under a microscope or probe unprotected memory. <strong>How to defend:</strong> buy parts for serious projects from authorised distributors, verify behaviour against the official datasheet, and on commercial IoT products use chips with flash encryption and secure boot (covered in <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-14-1-be-mat-tan-cong">Lesson 14.1</a> and <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-14-3-secure-boot">Lesson 14.3</a>).</div>
-
-<h3>🔌 Try it in a simulator</h3>
-<p>Wafer fabrication itself is a chemical and optical process that circuit simulators cannot run — which is why we used the four real Node.js and C models above to inspect wafer geometry, Rayleigh resolution, binning, and Poisson yield. Now let us connect the <strong>packaging and pinout</strong> layer directly to the Arduino UNO you know from IOT102, right inside your browser with zero hardware needed.</p>
-
-<p>Open a new Arduino UNO project in <strong>Wokwi</strong> at <a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">https://wokwi.com/projects/new/arduino-uno</a> (note: Wokwi lets you create and run a new simulation immediately with no login required; you only need an account if you want to save or share projects). Wire one external LED to pin 13 so you can watch the exact path from silicon die pad → DIP-28 physical pin 19 → UNO header D13:</p>
-
-<table>
-  <thead><tr><th>Component</th><th>From pin</th><th>To pin (Arduino UNO)</th><th>Purpose</th></tr></thead>
-  <tbody>
-    <tr><td>Resistor (220 Ω)</td><td>Terminal 1</td><td>UNO pin <code>13</code></td><td>Limits LED current so neither the LED nor the die pin burns</td></tr>
-    <tr><td>LED (Red)</td><td>Anode (longer / bent leg)</td><td>Resistor Terminal 2</td><td>Positive side of the LED</td></tr>
-    <tr><td>LED (Red)</td><td>Cathode (flat edge leg)</td><td>UNO <code>GND</code></td><td>Return path to ground</td></tr>
-  </tbody>
-</table>
-
-<p>Paste the sketch below into Wokwi and click the green Play button <em>(this firmware runs on Wokwi or a real Arduino UNO board — see the wiring table above; the sketch uses <code>digitalWrite</code>; <code>PORTB |= (1&lt;&lt;PB5);</code> is the equivalent direct register write, the same kind of bit-mask operation you saw in <code>04-binning-sim.c</code>)</em>:</p>
-
-<pre><code class="language-cpp"><span class="tok-comment">// Connect silicon die (PB5) -&gt; DIP-28 physical pin 19 -&gt; Arduino UNO D13</span>
-<span class="tok-comment">// Runs on Wokwi (https://wokwi.com/projects/new/arduino-uno) or real UNO</span>
-
-const int LED_PIN = 13;
-
-void setup() {
-  Serial.begin(115200);
-  pinMode(LED_PIN, OUTPUT);
-  Serial.println("ATmega328P mapping: Die pad PB5 -&gt; Wire bond -&gt; DIP-28 pin 19 -&gt; UNO D13");
-}
-
-void loop() {
-  <span class="tok-comment">// Toggle bit 5 of PORTB (PB5) via standard Arduino API</span>
-  <span class="tok-comment">// Equivalent register write: PORTB |= (1&lt;&lt;PB5);   (set bit 5)</span>
-  digitalWrite(LED_PIN, HIGH);
-  Serial.println("PB5 = 1 (5V on DIP-28 pin 19 / UNO D13) -&gt; LED ON");
-  delay(500);
-
-  <span class="tok-comment">// Equivalent register write: PORTB &amp;= ~(1&lt;&lt;PB5);  (clear bit 5)</span>
-  digitalWrite(LED_PIN, LOW);
-  Serial.println("PB5 = 0 (0V on DIP-28 pin 19 / UNO D13) -&gt; LED OFF");
-  delay(500);
-}</code></pre>
-
-<p><strong>What you will see:</strong> Both your external red LED and the tiny yellow <code>L</code> LED on the Arduino UNO blink together every half second, while the Serial Monitor prints each <code>PB5</code> state change. Zoom in on the long black 28-pin chip on the simulated UNO board: that is the ATmega328P DIP-28 package whose inside structure you just studied. If you later borrow an UNO kit from the FPTU library, inspect that chip in person — some boards use the socketed DIP-28 package and others use the flat square TQFP-32 package, yet both wrap the exact same silicon die.</p>
-
-<h3>How companies do this</h3>
-<p>In the chip industry, turning a design into silicon follows a strict pipeline: hardware engineers write the chip logic in a hardware description language (such as Verilog or SystemVerilog), verify it heavily in simulation, lay out every transistor and metal wire into a blueprint file format called <strong>GDSII</strong>, and send it to a foundry in a milestone called <strong>tape-out</strong>. Because a single set of advanced photomasks is hugely expensive and a wafer run takes months, you cannot "hotfix" a silicon bug the way you patch a web app.</p>
-
-<p>On the product side — where firmware and IoT engineers work — understanding chip manufacturing changes two daily habits:</p>
-<ul>
-  <li><strong>Always read the Silicon Errata alongside the datasheet:</strong> Every real chip family occasionally ships with subtle silicon bugs discovered after tape-out. Manufacturers publish an <em>Errata Sheet</em> listing each bug by silicon revision and explaining the firmware workaround.</li>
-  <li><strong>Review supply-chain risk (BOM review):</strong> Before committing a company product to a microcontroller, hardware leads check whether multiple packages or pin-compatible second-source chips exist so a future shortage cannot halt production.</li>
-</ul>
-
-<div class="note-ct"><strong>Web vs silicon mindset (thinking of cuongthai.com):</strong> When you spot a bug in your Express API or Next.js frontend on cuongthai.com, you edit the code, rebuild the Docker container, and redeploy in minutes. In silicon, a single wiring mistake discovered after tape-out can cost millions and months to fix with new masks — which is why firmware engineers often write small software workarounds documented in a chip's Silicon Errata rather than waiting for a new chip revision.</div>
-
-<h3>What interviewers will ask</h3>
-<ol>
-  <li><strong>"Does a '3 nm' process mean each transistor is 3 nanometres wide?"</strong><br /><em>Short answer:</em> No. Modern node names like 7 nm, 5 nm, and 3 nm are commercial marketing names indicating successive generations of density and efficiency, not an exact physical dimension of a transistor feature.</li>
-  <li><strong>"Why are big desktop/AI chips dramatically more expensive per chip than tiny microcontrollers?"</strong><br /><em>Short answer:</em> Two compounding factors: far fewer large dies fit on a 300 mm round wafer (with higher edge waste), and by the Poisson yield model a larger area has an exponentially higher probability of catching a random killer defect — slashing good dies per wafer.</li>
-  <li><strong>"What is binning, and why does a vendor sell the same die under several SKUs?"</strong><br /><em>Short answer:</em> One wafer yields dies with different quality: some have every core working, some have a broken core, some only reach lower clocks. After testing, the vendor sorts (bins) them by working core count and maximum stable clock, and blows eFuses to permanently disable faulty or surplus cores and lock the configuration. The same die is then sold as, e.g., 8-core, 6-core or a lower-clock SKU, so partly defective dies still earn revenue instead of being scrapped. (Die = the bare silicon piece cut from the wafer; package = the die plus bond wires and protective shell; wafer = the whole disc that holds hundreds of dies.)</li>
-  <li><strong>"Your firmware looks completely right, the PCB wiring checks out, yet a peripheral on the microcontroller still misbehaves. What official vendor document should you check next?"</strong><br /><em>Short answer:</em> The chip's <strong>Silicon Errata</strong> sheet for your exact silicon revision — known hardware bugs and official software workarounds are listed there.</li>
-</ol>
-
-<h3>🧪 Practice (15–20 min)</h3>
-<div class="callout ok">
-<ol>
-  <li>Open a terminal in the lesson workspace and run the wafer geometry model: <code>node chay/emb-0-1-chip-lam-the-nao/01-wafer-die-count.mjs</code>. Then add a fifth entry in <code>examples</code> for a <code>15.0 x 15.0</code> mm die and observe how both <code>Full Dies</code> and <code>Area Used</code> change.</li>
-  <li>Compile and run the Poisson yield model in C: <code>cc -std=c11 -Wall -O2 -o chay/emb-0-1-chip-lam-the-nao/02-yield-model chay/emb-0-1-chip-lam-the-nao/02-yield-model.c -lm</code> and run it. Next, double <code>defect_density</code> from <code>0.25</code> to <code>0.50</code>, recompile, and compare how hard the <code>Large Die (22x22mm)</code> yield drops compared with the <code>Small MCU (2.5x2.5mm)</code>.</li>
-  <li>Run <code>node chay/emb-0-1-chip-lam-the-nao/03-litho-resolution.mjs</code> and compile/run <code>chay/emb-0-1-chip-lam-the-nao/04-binning-sim.c</code>. In <code>04-binning-sim.c</code>, add a 7th die with hex value <code>0xBF</code> to <code>wafer_dies</code> and predict which bin and active eFuse mask it receives before running.</li>
-  <li>Build and run the Wokwi Arduino UNO LED sketch from the 🔌 section above and verify that both the external LED and onboard <code>L</code> LED blink while the Serial Monitor prints <code>PB5</code>.</li>
-</ol>
-<p><strong>Done when:</strong> you can explain from your own terminal outputs why doubling defect density barely hurts the 2.5 × 2.5 mm MCU yet devastates the 22 × 22 mm die, you correctly predicted the bin for <code>0xBF</code> (7 good cores → <code>Tier-B 6-core</code>), and your Wokwi LED blinks in sync with the Serial Monitor.</p>
-</div>
-
-<h3>🗂 Key terms</h3>
-<div class="kv-grid">
-  <div class="kv"><span class="k">Wafer</span><span class="v">A thin, mirror-polished disc sliced from a single-crystal silicon ingot (typically 300 mm across for advanced chips).</span></div>
-  <div class="kv"><span class="k">Die</span><span class="v">One individual rectangular integrated circuit cut from a wafer before packaging.</span></div>
-  <div class="kv"><span class="k">Photolithography</span><span class="v">Printing microscopic circuit patterns onto light-sensitive photoresist using ultraviolet light through a photomask.</span></div>
-  <div class="kv"><span class="k">DUV / EUV</span><span class="v">Deep Ultraviolet (193 nm ArF) and Extreme Ultraviolet (13.5 nm, ASML scanners) light sources used to shrink printed features.</span></div>
-  <div class="kv"><span class="k">Doping</span><span class="v">Implanting controlled impurity atoms (such as phosphorus or boron) into silicon to create n-type and p-type regions.</span></div>
-  <div class="kv"><span class="k">Yield</span><span class="v">The percentage of dies on a wafer that pass testing and work properly; drops rapidly as die area or defect density grows.</span></div>
-  <div class="kv"><span class="k">Binning</span><span class="v">Testing and sorting dies by working cores or speed — using eFuses to disable faulty parts and sell lower tiers instead of scrapping them.</span></div>
-  <div class="kv"><span class="k">ESD</span><span class="v">Electrostatic Discharge — a tiny static spark from a human hand that can puncture microscopic transistor insulation inside a chip.</span></div>
-</div>
-
-<h3>📌 Summary</h3>
-<ul>
-  <li>Chips begin as quartz sand (<code>SiO2</code>), reduced to metallurgical silicon, purified via the Siemens process, pulled into a single-crystal ingot (Czochralski method), and sliced into mirror-flat wafers (300 mm for advanced processes).</li>
-  <li>Photolithography (193 nm DUV and 13.5 nm EUV), etching, ion-implantation doping (FEOL), and stacked copper wiring (BEOL) build a multi-storey microscopic city of switches one layer at a time.</li>
-  <li>Modern node names like "7 nm" or "3 nm" are commercial generation labels, not literal transistor measurements; Moore's Law is an economic–engineering trend, not a law of physics.</li>
-  <li>After fabrication, wafers are probed, binned (disabling faulty cores with eFuses), diced into individual dies, wire-bonded or flip-chip mounted into protective packages, and tested again — inside an Arduino UNO's black DIP-28 shell sits a tiny ATmega328P silicon die.</li>
-  <li>Chipmaking spans a fragile global supply chain (EDA, fabless designers, ASML and material suppliers, foundries, OSATs), and large dies cost exponentially more because fewer fit per wafer and random defects hit larger areas far harder.</li>
-  <li>Now that you know how silicon switches are physically manufactured, the next mystery is how simple on/off switches add numbers and run your code — continue straight to <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-2-vi-sao-chip-tinh-duoc">Lesson 0.2 — Why a chip can compute</a> (or cross-read <a href="/courses/computer-organization-and-architecture">CEA201 Computer Organization &amp; Architecture</a> for the university theory angle).</li>
-</ul>
-
-<a class="link-card" href="https://www.asml.com/en/technology" target="_blank" rel="noopener">
-  <span class="lc-ico">🔬</span>
-  <span class="lc-body"><span class="lc-title">ASML — Lithography Technology Overview</span><span class="lc-sub">Official explanation of how DUV and EUV lithography scanners print nanometre-scale patterns on silicon wafers.</span></span>
-</a>
-<a class="link-card" href="https://www.microchip.com/en-us/product/atmega328p" target="_blank" rel="noopener">
-  <span class="lc-ico">📄</span>
-  <span class="lc-body"><span class="lc-title">Microchip — ATmega328P Product Page</span><span class="lc-sub">Official manufacturer page for the Arduino UNO chip, including its datasheet, package options (DIP-28, TQFP-32), and silicon errata.</span></span>
-</a>
-<a class="link-card" href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">
-  <span class="lc-ico">⚡</span>
-  <span class="lc-body"><span class="lc-title">Arduino UNO R3 — Official Hardware Documentation</span><span class="lc-sub">Pinout diagram and hardware specifications linking the packaged ATmega328P pins to the UNO board headers.</span></span>
-</a>
-<a class="link-card" href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-2-vi-sao-chip-tinh-duoc">
-  <span class="lc-ico">➡️</span>
-  <span class="lc-body"><span class="lc-title">Next lesson: 0.2 — Why a chip can compute</span><span class="lc-sub">From a single electric switch to MOSFETs, logic gates, binary adders, memory, and a working CPU.</span></span>
-</a>
-</div>
-
-<div class="ml-vi">
-<span class="eyebrow">Mục 0 · Bài 0.1 · Từ cát tới silic</span>
-<h2>Mọi con chip đều bắt đầu từ cát thạch anh — và trở thành một thành phố nhiều tầng của hàng tỷ công tắc</h2>
-<p class="lead">Hãy nhìn kỹ miếng nhựa đen hình chữ nhật nằm giữa board Arduino UNO — con vi điều khiển ATmega328P mà bạn đã gặp ở <a href="/courses/internet-of-things/learn?lessonSlug=iot102-arduino-uno">IOT102 Bài 2.1</a> và <a href="/courses/internet-of-things/learn?lessonSlug=iot102-atmega328">Bài 2.2</a>. Gần như toàn bộ miếng nhựa đen đó chỉ là lớp vỏ bảo vệ và các chân kim loại. Ẩn ở chính giữa nó là một mảnh silic bé xíu cỡ vài milimet, được tinh luyện từ cát thạch anh bình thường rồi điêu khắc bằng ánh sáng cực tím. Trong bài này, bạn sẽ đi trọn hành trình từ hạt cát tới con chip hoàn chỉnh, tự chạy 4 mô phỏng số thật ngay trên máy tính để thấy vì sao chip lớn đắt gấp hàng trăm lần vi điều khiển nhỏ, và nối kiến thức nhà máy bán dẫn về đúng các chân cắm trên Arduino.</p>
-
-<p>Nếu bạn chưa từng học hoá học hay vật lý bán dẫn, cứ yên tâm. Mọi công đoạn vật lý dưới đây đều có liên tưởng đời thường, và mọi thuật ngữ tiếng Anh đều được giải nghĩa tiếng Việt ngay lần đầu xuất hiện. Bạn <strong>chưa cần phần cứng thật</strong> — cả bốn chương trình tính toán chạy ngay bằng Node.js hoặc trình biên dịch C trên máy tính của bạn, còn bài kiểm tra sơ đồ chân chạy trên Wokwi ngay trên trình duyệt.</p>
-
-<div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Chặng 1</span><span class="lz-t">Cát thành silic tinh khiết</span><span class="lz-d">Cát thạch anh (SiO2) được khử bằng cacbon trong lò hồ quang điện, rồi tinh chế hoá học theo quy trình Siemens thành silic cấp điện tử.</span></div>
-  <div class="lz-step"><span class="lz-k">Chặng 2</span><span class="lz-t">Thỏi đơn tinh thể &amp; wafer</span><span class="lz-d">Silic nóng chảy được kéo thành một trụ đơn tinh thể hoàn hảo (phương pháp Czochralski), cắt lát mỏng và mài bóng như gương thành đĩa wafer tròn (phổ biến 300 mm cho chip tiên tiến).</span></div>
-  <div class="lz-step"><span class="lz-k">Chặng 3</span><span class="lz-t">Tạo transistor (FEOL)</span><span class="lz-d">Quang khắc (DUV hoặc EUV), khắc ăn mòn và cấy ion pha tạp tạo ra hàng triệu tới hàng tỷ công tắc siêu nhỏ trực tiếp trên bề mặt wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Chặng 4</span><span class="lz-t">Đi dây kim loại (BEOL)</span><span class="lz-d">Hàng chục tầng dây đồng cách điện được đắp chồng lên trên tầng transistor như mạng lưới cầu vượt nhiều tầng để nối mạch lại với nhau.</span></div>
-  <div class="lz-step"><span class="lz-k">Chặng 5</span><span class="lz-t">Kiểm wafer &amp; cắt die</span><span class="lz-d">Kim dò siêu nhỏ kiểm tra từng ô die hình chữ nhật ngay trên đĩa wafer, đánh dấu hoặc phân hạng vùng lỗi, rồi lưỡi cưa chính xác cắt rời từng mảnh die.</span></div>
-  <div class="lz-step"><span class="lz-k">Chặng 6</span><span class="lz-t">Đóng gói &amp; kiểm thử cuối</span><span class="lz-d">Mỗi mảnh die sống được nối ra chân kim loại, bọc kín trong vỏ nhựa hoặc gốm để chịu được cầm nắm và hàn mạch, rồi kiểm tra lần cuối trước khi xuất xưởng.</span></div>
-</div>
-
-<h3>1. Từ cát thạch anh tới thỏi đơn tinh thể và đĩa wafer</h3>
-<p>Vì sao chip lại bắt đầu từ cát? Vì cát thạch anh (<em>quartz sand</em>) chứa rất nhiều <strong>silic điôxít</strong> (<code>SiO2</code>) — một nguyên tử silic gắn với hai nguyên tử oxy. Silic là nguyên tố phổ biến thứ hai trong vỏ Trái Đất, và quan trọng hơn, nó là một chất <strong>bán dẫn</strong> (<em>semiconductor</em>): vật liệu có thể điều khiển để lúc thì chặn dòng điện, lúc thì cho dòng điện chạy qua bằng cách pha thêm lượng cực nhỏ nguyên tố khác và đặt điện áp lên nó (Chương 3, <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-3-1-silic-pha-tap">Bài 3.1</a> sẽ mổ xẻ sâu phần vật lý này).</p>
-
-<p>Để biến đá/cát thạch anh thành đĩa silic làm chip phải qua ba bước tinh luyện và nuôi tinh thể cực kỳ khắt khe:</p>
-<ul>
-  <li><strong>Bước 1 — Silic cấp luyện kim (<em>metallurgical-grade silicon</em>):</strong> Người ta nung thạch anh (<code>SiO2</code>) cùng với cacbon (than, dăm gỗ) trong lò hồ quang điện nhiệt độ cực cao. Cacbon "giật" lấy oxy để bay ra thành khí cacbon monoxit, để lại silic thô. Hãy tưởng tượng giống như xát thóc ra gạo: vỏ trấu đã bỏ đi, trông giống gạo rồi, nhưng vẫn còn lẫn quá nhiều sạn và tạp chất để làm mạch điện tử.</li>
-  <li><strong>Bước 2 — Silic cấp điện tử (<em>electronic-grade silicon</em>) bằng quy trình Siemens:</strong> Để lọc sạch gần như toàn bộ tạp chất, nhà máy cho silic thô phản ứng tạo hợp chất bay hơi <strong>trichlorosilane</strong> (<code>SiHCl3</code>), chưng cất nhiều lần để tách tạp chất, rồi kết tủa lại silic đa tinh thể siêu tinh khiết lên các thanh gia nhiệt. Độ tinh khiết lúc này đạt mức cực cao — trong hàng tỷ nguyên tử silic chỉ cho phép lọt vào một nhúm cực nhỏ nguyên tử lạ.</li>
-  <li><strong>Bước 3 — Kéo thỏi đơn tinh thể bằng phương pháp Czochralski và cắt wafer:</strong> Silic siêu sạch ở bước 2 vẫn gồm vô số hạt tinh thể nhỏ xếp lộn xộn nhiều hướng; khi electron chạy qua ranh giới giữa các hạt tinh thể đó chúng bị tán xạ và làm hỏng đặc tính transistor. Vì vậy, người ta nấu chảy silic trong nồi thạch anh, nhúng một tinh thể mầm (<em>seed crystal</em>) vào mặt chất lỏng, rồi vừa xoay vừa kéo chậm lên trên. Toàn bộ khối silic đông đặc theo đúng trật tự lưới nguyên tử của tinh thể mầm, tạo thành một <strong>thỏi đơn tinh thể</strong> (<em>monocrystalline ingot / boule</em>) hình trụ bóng loáng. Hãy hình dung giống như kéo kẹo mạch nha, nhưng mọi nguyên tử đều tự xếp hàng thẳng tắp thành một mạng tinh thể duy nhất không đứt gãy.</li>
-</ul>
-
-<p>Sau khi nguội, thỏi hình trụ được mài tròn đúng đường kính, cắt bằng cưa dây kim cương thành những lát mỏng như tờ bìa gọi là <strong>wafer</strong> (đĩa silic), rồi đánh bóng hoá-cơ phẳng hơn bất kỳ chiếc gương soi nào trong nhà bạn. Với chip tiên tiến ngày nay, đường kính wafer tiêu chuẩn phổ biến là <strong>300 mm</strong> (to cỡ một chiếc bánh pizza lớn), trong khi nhiều nhà máy làm chip tương tự hoặc công suất vẫn dùng wafer nhỏ hơn như 200 mm.</p>
-
-
-<p>Vì đĩa wafer hình tròn còn mỗi con chip — gọi là <strong>die</strong> (vi mạch trần) — lại hình vuông hoặc chữ nhật, bạn không thể phủ kín toàn bộ mặt đĩa. Nhà máy còn phải chừa một viền mép không in mạch (<em>edge exclusion</em> — vùng loại trừ mép) và các rãnh nhỏ giữa các ô die (<em>scribe line</em> — đường rãnh cưa) để lưỡi cưa đi qua về sau. Hãy tự nhìn tận mắt bài toán hình học này bằng một mô phỏng Node.js chạy thật trên máy tính của bạn.</p>
-
-<p>Mở hoặc chạy tệp <code>chay/emb-0-1-chip-lam-the-nao/01-wafer-die-count.mjs</code> bằng lệnh <code>node</code>. Các con số dưới đây là <em>ví dụ với giả định hình học</em> (wafer 300 mm, viền mép 3,0 mm, rãnh cưa 0,1 mm và bốn cỡ die minh hoạ) để bạn thấy rõ sự đánh đổi:</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// 01-wafer-die-count.mjs</span>
-<span class="tok-comment">// Mô phỏng xếp die vuông lên đĩa wafer tròn 300 mm (ví dụ với giả định hình học)</span>
-
-const WAFER_DIAMETER_MM = 300;
-const EDGE_EXCLUSION_MM = 3.0; <span class="tok-comment">// vùng mép không in chip (ví dụ giả định)</span>
-const SCRIBE_LINE_MM = 0.1;    <span class="tok-comment">// rãnh lưỡi cưa cắt giữa các die (ví dụ giả định)</span>
-
-function simulateWafer(dieW, dieH) {
-  const usableR = WAFER_DIAMETER_MM / 2 - EDGE_EXCLUSION_MM;
-  const pitchX = dieW + SCRIBE_LINE_MM;
-  const pitchY = dieH + SCRIBE_LINE_MM;
-  const halfCols = Math.ceil(usableR / pitchX);
-  const halfRows = Math.ceil(usableR / pitchY);
-
-  let fullDies = 0;
-  let partialEdgeDies = 0;
-  const grid = [];
-
-  for (let r = -halfRows; r &lt;= halfRows; r++) {
-    let rowStr = '';
-    for (let c = -halfCols; c &lt;= halfCols; c++) {
-      const x0 = c * pitchX - dieW / 2;
-      const y0 = r * pitchY - dieH / 2;
-      const corners = [
-        [x0, y0],
-        [x0 + dieW, y0],
-        [x0, y0 + dieH],
-        [x0 + dieW, y0 + dieH],
-      ];
-      let inside = 0;
-      for (const [x, y] of corners) {
-        if (x * x + y * y &lt;= usableR * usableR) inside++;
-      }
-      if (inside === 4) {
-        fullDies++;
-        rowStr += '#';
-      } else if (inside &gt; 0) {
-        partialEdgeDies++;
-        rowStr += '.';
-      } else {
-        rowStr += ' ';
-      }
-    }
-    if (rowStr.trim().length &gt; 0) grid.push(rowStr.trimEnd());
-  }
-
-  const waferArea = Math.PI * (WAFER_DIAMETER_MM / 2) ** 2;
-  const usedArea = fullDies * dieW * dieH;
-  const utilPct = (usedArea / waferArea) * 100;
-  return { fullDies, partialEdgeDies, utilPct, grid };
-}
-
-const examples = [
-  { name: 'Small MCU (example)', w: 2.5, h: 2.5 },
-  { name: 'Wi-Fi MCU (example)', w: 5.0, h: 5.0 },
-  { name: 'Mobile SoC (example)', w: 10.0, h: 10.0 },
-  { name: 'Large CPU/GPU (example)', w: 22.0, h: 22.0 },
-];
-
-console.log('=== 300 mm Wafer Die-Count Model (example geometry assumptions) ===');
-console.log('Die Type                | Size (mm)   | Full Dies | Edge Cut | Area Used');
-console.log('------------------------+-------------+-----------+----------+----------');
-
-let lastResult = null;
-for (const ex of examples) {
-  const res = simulateWafer(ex.w, ex.h);
-  lastResult = { ex, res };
-  const sizeStr = &#96;&#36;{ex.w.toFixed(1)} x &#36;{ex.h.toFixed(1)}&#96;;
-  console.log(
-    &#96;&#36;{ex.name.padEnd(23)} | &#36;{sizeStr.padEnd(11)} | &#36;{String(res.fullDies).padStart(9)} | &#36;{String(res.partialEdgeDies).padStart(8)} | &#36;{res.utilPct.toFixed(1).padStart(8)}%&#96;
-  );
-}
-
-console.log('&#92;nMap for 22.0 x 22.0 mm dies on 300 mm wafer (# = usable die, . = wasted edge):');
-for (const line of lastResult.res.grid) {
-  console.log('  ' + line);
-}</code></pre>
-
-<div class="out">=== 300 mm Wafer Die-Count Model (example geometry assumptions) ===
-Die Type                | Size (mm)   | Full Dies | Edge Cut | Area Used
-------------------------+-------------+-----------+----------+----------
-Small MCU (example)     | 2.5 x 2.5   |      9805 |      440 |     86.7%
-Wi-Fi MCU (example)     | 5.0 x 5.0   |      2493 |      232 |     88.2%
-Mobile SoC (example)    | 10.0 x 10.0 |       597 |      120 |     84.5%
-Large CPU/GPU (example) | 22.0 x 22.0 |       113 |       56 |     77.4%
-
-Map for 22.0 x 22.0 mm dies on 300 mm wafer (# = usable die, . = wasted edge):
-        ...
-     ....#....
-    ..#######..
-   ..#########..
-   .###########.
-   .###########.
-  ..###########..
-  .#############.
-  ..###########..
-   .###########.
-   .###########.
-   ..#########..
-    ..#######..
-     ....#....
-        ...</div>
-
-<p>Đọc kỹ bảng output đó. Trên CÙNG một đĩa wafer 300 mm, một con vi điều khiển nhỏ cỡ 2,5 × 2,5 mm xếp được tới <strong>9.805</strong> die trọn vẹn, trong khi một bộ xử lý lớn 22 × 22 mm chỉ xếp được đúng <strong>113</strong> die — và nhìn dãy dấu chấm <code>.</code> chạy quanh viền tròn kia: 56 mảnh bị cạnh tròn cắt lẹm buộc phải bỏ đi. Đây mới chỉ là manh mối đầu tiên về giá chip; sang Mục 4 bạn sẽ thấy yếu tố lỗi bụi còn khuếch đại khoảng cách này mạnh hơn nữa.</p>
-
-<h3>2. Quang khắc (DUV, EUV), khắc, pha tạp và kim loại hoá — dựng thành phố vi mô</h3>
-<p>Trước khi bước vào phòng máy quang khắc, vài mốc lịch sử ngắn sẽ giúp bạn hiểu <em>vì sao</em> người ta in chip thay vì hàn tay từng linh kiện. Tháng 12/1947, John Bardeen và Walter Brattain (trong nhóm do William Shockley phụ trách) chế tạo ra chiếc <strong>transistor</strong> (linh kiện bán dẫn đóng ngắt/khuếch đại) tiếp điểm điểm đầu tiên tại Bell Labs — cả ba nhận giải Nobel Vật lý năm 1956. Năm 1958, Jack Kilby (Texas Instruments) tạo ra mạch tích hợp đầu tiên, và năm 1959 Robert Noyce (Fairchild Semiconductor) phát minh ra mạch tích hợp <strong>phẳng</strong> (<em>planar IC</em>) dùng mặt nạ ánh sáng để in hàng loạt linh kiện trên cùng một phiến silic. Cũng trong năm 1959, Mohamed Atalla và Dawon Kahng tại Bell Labs phát minh ra <strong>MOSFET</strong> (transistor hiệu ứng trường kim loại–oxit–bán dẫn) — kiểu công tắc nền tảng của hầu hết chip ngày nay. Tới năm 1971, <strong>Intel 4004</strong> ra đời: vi xử lý thương mại một chip đầu tiên, tích hợp khoảng <strong>2.300 transistor</strong> trên quy trình 10 µm.</p>
-
-<p>Làm sao nhà máy in được hàng triệu tới hàng tỷ công tắc lên một tấm wafer mà không đặt tay từng cái? Câu trả lời là <strong>quang khắc</strong> (<em>photolithography</em> — nghĩa đen là "in lên đá bằng ánh sáng"). Hãy liên tưởng đời thường: quang khắc giống hệt như <strong>in ảnh qua phim âm bản hoặc sơn hình lên tường qua một tấm khuôn tô (stencil) lên lớp keo nhạy sáng</strong>. Bạn phủ đều lên wafer một lớp keo nhạy sáng gọi là <strong>chất cản quang</strong> (<em>photoresist</em>), chiếu ánh sáng cực tím xuyên qua một tấm bản vẽ kính siêu chuẩn gọi là <strong>mặt nạ quang</strong> (<em>photomask / reticle</em>) để thu nhỏ hoa văn xuống hàng nghìn lần, tráng rửa phần keo bị mềm ra, rồi khắc hoặc cấy tạp chất vào đúng chỗ silic lộ thiên. Cả quy trình diễn ra trong <strong>phòng sạch</strong> (<em>cleanroom</em>) lọc bụi liên tục, lặp đi lặp lại hàng chục đến hơn một trăm lần cho từng tầng mạch.</p>
-
-<div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Phủ màng / Oxy hoá</span><span class="lz-d">Nuôi hoặc phủ một lớp màng siêu mỏng (oxit cách điện SiO2, kim loại hoặc silic đa tinh thể) đều khắp mặt wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Bước 2</span><span class="lz-t">Phủ chất cản quang</span><span class="lz-d">Quay ly tâm để trải đều một lớp dung dịch nhạy sáng (photoresist) lên toàn bộ bề mặt wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Bước 3</span><span class="lz-t">Chiếu sáng (DUV / EUV)</span><span class="lz-d">Máy quét chiếu tia cực tím qua mặt nạ photomask, thu nhỏ bản vẽ lên từng ô die rồi dịch chuyển đều khắp đĩa wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Tráng rửa hiện hình</span><span class="lz-d">Dung dịch tráng rửa hoà tan phần keo đã đổi tính chất, để lộ hoa văn khuôn tô trên mặt wafer.</span></div>
-  <div class="lz-step"><span class="lz-k">Bước 5</span><span class="lz-t">Khắc hoặc pha tạp</span><span class="lz-d">Plasma/hoá chất ăn mòn chỗ lộ thiên (khắc), hoặc máy cấy ion bắn nguyên tử tạp chất (phốt pho, bo) vào đúng vùng silic hở.</span></div>
-  <div class="lz-step"><span class="lz-k">Bước 6</span><span class="lz-t">Bóc keo &amp; lặp lại</span><span class="lz-d">Rửa sạch lớp keo còn sót, mài phẳng mặt tầng (CMP), rồi lặp lại chu trình này cho tầng mạch tiếp theo.</span></div>
-</div>
-
-<p>Bốn công đoạn kỹ thuật cốt lõi trong vòng lặp trên quyết định cấu trúc bên trong chip:</p>
-<ul>
-  <li><strong>Quang khắc (<em>Photolithography</em>) — DUV và EUV:</strong> Ánh sáng có hiện tượng nhiễu xạ (bẻ cong quanh mép vật cản), nên bạn không thể in nét sắc nhỏ hơn nhiều so với bước sóng ánh sáng — giống như không thể dùng con lăn sơn tường to bản để viết chữ mảnh như sợi tóc. Các nhà máy phổ biến dùng tia cực tím sâu <strong>DUV</strong> (<em>Deep Ultraviolet</em>) laser ArF bước sóng <strong>193 nm</strong>, và có biến thể <strong>ngâm nước</strong> (<em>immersion lithography</em> — cho một lớp nước siêu tinh khiết vào khe giữa thấu kính cuối và wafer để tăng độ nét). Với chip tiên tiến nhất, ngành bán dẫn buộc phải chuyển sang tia cực tím cực ngắn <strong>EUV</strong> (<em>Extreme Ultraviolet</em>) bước sóng <strong>13,5 nm</strong> — ngắn hơn gấp mười bốn lần! Vì tia 13,5 nm bị cả thuỷ tinh lẫn không khí hấp thụ sạch, buồng máy EUV phải hút chân không và dẫn tia bằng hệ gương phản xạ siêu phẳng thay cho thấu kính. Hiện nay trên toàn thế giới, chỉ duy nhất hãng <strong>ASML</strong> (Hà Lan) sản xuất được máy quét EUV thương mại.</li>
-  <li><strong>Khắc (<em>Etching</em>):</strong> Dùng hoá chất ướt hoặc khí ion hoá (<strong>khắc khô bằng plasma</strong> — <em>dry etching</em>) để ăn mòn chính xác các vùng không được keo che phủ, tạo thành rãnh, trụ và lỗ tiếp xúc cỡ nanomet.</li>
-  <li><strong>Pha tạp (<em>Doping / Ion implantation</em>):</strong> Silic tinh khiết dẫn điện rất kém. Nhà máy dùng máy gia tốc bắn có kiểm soát các nguyên tử tạp chất (như phốt pho hoặc bo) vào đúng vùng lộ thiên của silic để tạo bán dẫn loại n và loại p — nền tảng của diode và công tắc MOSFET (bạn sẽ học kỹ electron, lỗ trống và tiếp giáp PN ở <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-3-1-silic-pha-tap">Bài 3.1</a>).</li>
-  <li><strong>Kim loại hoá (<em>Metallisation</em>):</strong> Phần tạo ra các transistor ngay trên nền silic gọi là <strong>FEOL</strong> (<em>Front-End-of-Line</em> — công đoạn đầu dây chuyền). Nhưng hàng triệu transistor đứng rời nhau chưa làm được gì cho tới khi được nối dây. Ở công đoạn <strong>BEOL</strong> (<em>Back-End-of-Line</em> — công đoạn cuối dây chuyền), nhà máy điền đồng vào các rãnh ngang và các lỗ xuyên thẳng đứng gọi là <strong>via</strong>, ngăn cách bằng lớp cách điện, chồng hàng chục tầng lên nhau hệt như hệ thống cầu vượt cao tốc nhiều tầng nằm phía trên khu nhà mặt đất.</li>
-</ul>
-
-<div class="lz-stack">
-  <div class="lz-layer"><span class="lz-k">Vỏ đóng gói &amp; chân</span><span class="lz-v">Thân nhựa epoxy, khung dẫn kim loại và dây nối (hoặc bi hàn flip-chip) đưa tín hiệu từ mảnh die siêu nhỏ ra chân mà tay người và mỏ hàn chạm được.</span></div>
-  <div class="lz-layer"><span class="lz-k">Lớp bảo vệ &amp; pad</span><span class="lz-v">Màng chắn trên cùng chống ẩm/oxy hoá, chừa các ô kim loại hở (pad) quanh mép để kim đo chạm thử và gắn dây nối.</span></div>
-  <div class="lz-layer"><span class="lz-k">BEOL (các tầng dây)</span><span class="lz-v">Nhiều tầng dây đồng và lỗ nối dọc (via) dẫn nguồn, xung nhịp và tín hiệu giữa các khối mạch — dây to ở tầng trên, dây siêu mảnh ở tầng sát đáy.</span></div>
-  <div class="lz-layer"><span class="lz-k">FEOL (tầng transistor)</span><span class="lz-v">Hàng triệu tới hàng tỷ công tắc MOSFET cực nhỏ tạo trực tiếp trên vùng silic pha tạp và lớp oxit cực cổng siêu mỏng.</span></div>
-  <div class="lz-layer"><span class="lz-k">Nền wafer silic</span><span class="lz-v">Tấm đơn tinh thể silic cứng vững làm bệ đỡ cơ học và nền điện học cho toàn bộ công trình.</span></div>
-</div>
-
-
-<p>Hãy kiểm chứng vật lý của DUV so với EUV bằng một phép tính chạy thật. Trong quang học, kích thước chi tiết nhỏ nhất (<em>Critical Dimension</em>, <code>CD</code>) in được trong một lần chiếu tuân theo <strong>tiêu chuẩn Rayleigh</strong>: <code>CD = k1 * lambda / NA</code>, trong đó <code>lambda</code> là bước sóng ánh sáng, <code>NA</code> (<em>Numerical Aperture</em> — khẩu độ số) đo độ mở gom sáng của thấu kính/gương, còn <code>k1</code> là hệ số quy trình (có giới hạn vật lý <em>dưới</em> là 0,25 cho một lần chiếu đơn: <code>k1 &lt; 0,25</code> chỉ đạt được khi dùng multi-patterning; quy trình thực tế thường 0,3–0,4, tức <code>CD &gt;= 0,25 * lambda / NA</code>). Chạy <code>03-litho-resolution.mjs</code> với bước sóng thật (193 nm cho DUV ArF và 13,5 nm cho EUV) cùng các tham số <code>NA</code>, <code>k1</code> minh hoạ vật lý:</p>
-
-<pre><code class="language-javascript"><span class="tok-comment">// 03-litho-resolution.mjs</span>
-<span class="tok-comment">// Minh hoạ công thức giới hạn phân giải quang khắc Rayleigh: CD = k1 * lambda / NA</span>
-<span class="tok-comment">// Bước sóng thực tế (DUV ArF 193 nm, EUV 13.5 nm); k1 và NA là tham số minh hoạ vật lý.</span>
-
-const systems = [
-  { name: 'DUV ArF Dry (193 nm)',        lambdaNm: 193.0, na: 0.85, k1: 0.35 },
-  { name: 'DUV ArF Immersion (193 nm)',  lambdaNm: 193.0, na: 1.35, k1: 0.30 },
-  { name: 'EUV Standard (13.5 nm)',      lambdaNm:  13.5, na: 0.33, k1: 0.35 },
-  { name: 'EUV High-NA (13.5 nm)',       lambdaNm:  13.5, na: 0.55, k1: 0.35 },
-];
-
-console.log('=== Rayleigh Single-Exposure Limit: CD = k1 * lambda / NA ===');
-console.log('Lithography Step           | Lambda    |  NA  |  k1  | Min CD (nm) | Shrink vs Dry');
-console.log('---------------------------+-----------+------+------+-------------+--------------');
-
-const dryCd = (systems[0].k1 * systems[0].lambdaNm) / systems[0].na;
-
-for (const s of systems) {
-  const cd = (s.k1 * s.lambdaNm) / s.na;
-  const shrink = dryCd / cd;
-  console.log(
-    &#96;&#36;{s.name.padEnd(26)} | &#36;{s.lambdaNm.toFixed(1).padStart(6)} nm | &#36;{s.na.toFixed(2)} | &#36;{s.k1.toFixed(2)} | &#36;{cd.toFixed(1).padStart(8)} nm | &#36;{shrink.toFixed(1).padStart(11)}x&#96;
-  );
-}</code></pre>
-
-<div class="out">=== Rayleigh Single-Exposure Limit: CD = k1 * lambda / NA ===
-Lithography Step           | Lambda    |  NA  |  k1  | Min CD (nm) | Shrink vs Dry
----------------------------+-----------+------+------+-------------+--------------
-DUV ArF Dry (193 nm)       |  193.0 nm | 0.85 | 0.35 |     79.5 nm |         1.0x
-DUV ArF Immersion (193 nm) |  193.0 nm | 1.35 | 0.30 |     42.9 nm |         1.9x
-EUV Standard (13.5 nm)     |   13.5 nm | 0.33 | 0.35 |     14.3 nm |         5.6x
-EUV High-NA (13.5 nm)      |   13.5 nm | 0.55 | 0.35 |      8.6 nm |         9.3x</div>
-
-<p>Chỉ một bảng số đó đã tóm gọn hàng chục năm nỗ lực của cả ngành bán dẫn. Dù đã dùng mẹo ngâm nước (đẩy <code>NA</code> vượt 1), một lần chiếu DUV vẫn chạm tường ở vài chục nanomet (nhà máy từng phải dùng kỹ thuật chiếu chồng nhiều mặt nạ rất tốn kém gọi là multi-patterning). Chuyển sang EUV 13,5 nm lập tức thu nhỏ kích thước nét in đơn xuống hơn 5 lần so với DUV khô, ngay cả khi <code>NA</code> nhỏ hơn.</p>
-
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — Tên tiến trình "3 nm" hay "7 nm" KHÔNG phải kích thước thật của một con transistor.</strong> Người mới học (và rất nhiều bài báo công nghệ) thường tưởng "chip 3 nm" nghĩa là mỗi transistor rộng đúng 3 nanomet. Chuyện đó từng gần đúng hàng chục năm trước, khi tên tiến trình gắn với chiều dài cực cổng (gate length) của transistor. Ngày nay, các cái tên "7 nm", "5 nm", "3 nm" chỉ là <em>tên thương mại</em> để gọi các thế hệ công nghệ mới hơn (mật độ cao hơn, nhanh hơn hoặc ít tốn điện hơn) — KHÔNG có chi tiết vật lý cụ thể nào trên transistor đo đúng 3 nm cả. Tương tự, <strong>định luật Moore</strong> (bài báo năm 1965 của Gordon Moore trên tạp chí <em>Electronics</em>, đến năm 1975 được ông chỉnh thành mật độ transistor gấp đôi sau mỗi khoảng 2 năm) là một quan sát kinh tế–kỹ thuật, chứ không phải định luật vật lý bất biến.</p></div>
-
-<h3>3. Kiểm wafer, cắt die, đóng gói, kiểm thử — và bên trong con chip Arduino của bạn</h3>
-<p>Khi đĩa wafer hoàn tất mọi tầng FEOL và BEOL, nó trông như một tấm gương óng ánh màu cầu vồng chia thành hàng trăm hay hàng nghìn ô chip giống hệt nhau. Nhưng bạn vẫn chưa thể cắm nó lên breadboard. Bốn bước hậu kỳ sau đây mới tạo ra con chip bạn cầm trên tay:</p>
-<ol>
-  <li><strong>Kiểm wafer (<em>Wafer probing / wafer sort</em>):</strong> Đóng gói tốn tiền nên nhà máy không bao giờ đóng gói một mảnh die đã chết. Máy dò tự động hạ một thẻ gắn hàng trăm mũi kim siêu nhỏ chạm trực tiếp vào các pad tiếp xúc trên từng ô die, cấp điện và chạy bài kiểm tra ngay khi die còn nằm trên wafer. Ô nào tốt hay lỗi được lưu vào một bản đồ số gọi là <em>wafer map</em>.</li>
-  <li><strong>Phân hạng chip (<em>Binning</em>):</strong> Nếu một con chip 8 lõi chỉ dính một hạt bụi làm hỏng đúng 1 lõi, trong khi 7 lõi còn lại chạy hoàn hảo thì sao? Vứt bỏ cả mảnh die sẽ lỗ nặng. Thay vào đó, nhà máy kích hoạt các cầu chì điện tử dùng một lần gọi là <strong>eFuse</strong> để khoá vĩnh viễn lõi bị lỗi (và đôi khi tắt thêm 1 lõi nữa cho đối xứng), rồi bán chính mảnh silic đó thành phiên bản 6 lõi giá mềm hơn!</li>
-  <li><strong>Cắt die (<em>Dicing</em>):</strong> Đĩa wafer được dán lên một màng nhựa căng rồi dùng lưỡi cưa kim cương siêu mỏng (hoặc tia laser) cắt dọc theo các đường rãnh cưa (<em>scribe line</em>) để tách thành từng mảnh die riêng rẽ.</li>
-  <li><strong>Đóng gói (<em>Packaging</em>) và kiểm thử cuối (<em>Final test</em>):</strong> Tay máy gắp từng mảnh die tốt đặt lên một khung dẫn kim loại (<strong>leadframe</strong>) hoặc một đế mạch mini (<strong>substrate</strong>). Những sợi dây vàng hoặc đồng mảnh hơn sợi tóc (<strong>wire bonding</strong> — hàn dây) — hoặc các hạt bi thiếc hàn úp mặt (<strong>flip-chip</strong>) — nối các pad vi mô trên die ra các chân kim loại bên ngoài. Sau đó, vỏ nhựa epoxy nóng chảy được đúc bọc kín, tên chip được khắc laser lên mặt trên, và con chip đóng gói hoàn chỉnh qua vòng kiểm thử cuối cùng về điện áp, tốc độ và nhiệt độ trước khi xuất xưởng.</li>
-</ol>
-
-<p>Hãy mô phỏng ngay bước kiểm wafer và <strong>phân hạng bằng eFuse</strong> bằng ngôn ngữ C chuẩn — đúng ngôn ngữ bạn sẽ dùng viết firmware nhúng ở các chương sau. Trước khi đọc mã, nắm nhanh 3 cú pháp C nhúng rất hay gặp có mặt trong chương trình này:</p>
-<ul>
-  <li><code>uint8_t</code> (từ thư viện <code>&lt;stdint.h&gt;</code>): kiểu số nguyên không dấu <em>chắc chắn</em> rộng đúng 8 bit (giá trị 0 tới 255). Ở đây mỗi bit đại diện cho một lõi CPU (<code>1</code> = lõi tốt, <code>0</code> = lõi lỗi).</li>
-  <li><code>(mask &gt;&gt; i) &amp; 1U</code>: dịch bit thứ <code>i</code> sang phải về vị trí 0 rồi thực hiện phép AND với <code>1</code> để kiểm tra lõi thứ <code>i</code> có sống hay không.</li>
-  <li><code>enabled |= (uint8_t)(1U &lt;&lt; i)</code>: bật bit thứ <code>i</code> lên <code>1</code> trong mặt nạ eFuse kích hoạt mà không làm ảnh hưởng các bit còn lại.</li>
-</ul>
-
-<pre><code class="language-c"><span class="tok-comment">/* 04-binning-sim.c
- * Mô phỏng bước kiểm wafer và phân hạng chip (binning) bằng mặt nạ bit 8 lõi.
- * Biên dịch: cc -std=c11 -Wall -O2 -o 04-binning-sim 04-binning-sim.c
- */</span>
-#include &lt;stdint.h&gt;
-#include &lt;stdio.h&gt;
-
-static int count_good_cores(uint8_t mask) {
-    int count = 0;
-    for (int i = 0; i &lt; 8; i++) {
-        if ((mask &gt;&gt; i) &amp; 1U) {
-            count++;
-        }
-    }
-    return count;
-}
-
-static uint8_t fuse_to_target(uint8_t raw_mask, int target_cores) {
-    uint8_t enabled = 0;
-    int kept = 0;
-    for (int i = 0; i &lt; 8 &amp;&amp; kept &lt; target_cores; i++) {
-        if ((raw_mask &gt;&gt; i) &amp; 1U) {
-            enabled |= (uint8_t)(1U &lt;&lt; i);
-            kept++;
-        }
-    }
-    return enabled;
-}
-
-static void print_bits8(uint8_t v) {
-    for (int i = 7; i &gt;= 0; i--) {
-        putchar(((v &gt;&gt; i) &amp; 1U) ? '1' : '0');
-    }
-}
-
-int main(void) {
-    <span class="tok-comment">/* 6 con die 8 lõi sau bước kiểm wafer: bit 1 = lõi tốt, bit 0 = lõi hỏng */</span>
-    const uint8_t wafer_dies[6] = {
-        0xFF, <span class="tok-comment">/* 11111111: cả 8 lõi tốt */</span>
-        0xFD, <span class="tok-comment">/* 11111101: hỏng lõi 1 */</span>
-        0xDB, <span class="tok-comment">/* 11011011: hỏng lõi 2 và 5 */</span>
-        0x7E, <span class="tok-comment">/* 01111110: hỏng lõi 0 và 7 */</span>
-        0x35, <span class="tok-comment">/* 00110101: chỉ còn 4 lõi tốt */</span>
-        0x11, <span class="tok-comment">/* 00010001: chỉ còn 2 lõi tốt */</span>
-    };
-
-    printf("=== Wafer Test &amp; eFuse Binning Simulation (8-core Die Example) ===&#92;n");
-    printf("Die | Raw Mask | Good | Assigned Bin    | Active eFuse Mask&#92;n");
-    printf("----+----------+------+-----------------+------------------&#92;n");
-
-    for (int d = 0; d &lt; 6; d++) {
-        uint8_t raw = wafer_dies[d];
-        int good = count_good_cores(raw);
-        const char *bin_name = "SCRAP (discard)";
-        uint8_t final_mask = 0x00;
-
-        if (good == 8) {
-            bin_name = "Tier-A 8-core";
-            final_mask = fuse_to_target(raw, 8);
-        } else if (good &gt;= 6) {
-            bin_name = "Tier-B 6-core";
-            final_mask = fuse_to_target(raw, 6);
-        } else if (good &gt;= 4) {
-            bin_name = "Tier-C 4-core";
-            final_mask = fuse_to_target(raw, 4);
-        }
-
-        printf("#%02d | ", d + 1);
-        print_bits8(raw);
-        printf(" | %4d | %-15s | ", good, bin_name);
-        print_bits8(final_mask);
-        printf(" (0x%02X)&#92;n", final_mask);
-    }
-    return 0;
-}</code></pre>
-
-<div class="out">=== Wafer Test &amp; eFuse Binning Simulation (8-core Die Example) ===
-Die | Raw Mask | Good | Assigned Bin    | Active eFuse Mask
-----+----------+------+-----------------+------------------
-#01 | 11111111 |    8 | Tier-A 8-core   | 11111111 (0xFF)
-#02 | 11111101 |    7 | Tier-B 6-core   | 01111101 (0x7D)
-#03 | 11011011 |    6 | Tier-B 6-core   | 11011011 (0xDB)
-#04 | 01111110 |    6 | Tier-B 6-core   | 01111110 (0x7E)
-#05 | 00110101 |    4 | Tier-C 4-core   | 00110101 (0x35)
-#06 | 00010001 |    2 | SCRAP (discard) | 00000000 (0x00)</div>
-
-<p>Nhìn Die #02 kìa: hỏng 1 lõi không làm nó bị vứt đi — mặt nạ eFuse tắt lõi lỗi <em>kèm thêm 1 lõi vẫn đang tốt</em> để cứu nó thành sản phẩm <code>Tier-B 6-core</code> chạy ổn định (<code>0x7D</code>). Vì sao phải tắt cả một lõi tốt? Vì bin Tier-B bán đúng 6 lõi (mọi chiếc cùng SKU phải đồng nhất), nên die có 7 lõi tốt vẫn phải khoá 1 lõi để đủ cấu hình 6. Đây là mô hình đơn giản hoá: hãng thật thường chọn lõi theo cặp hoặc theo cụm. Chỉ Die #06 (chỉ còn 2 lõi sống) mới bị loại bỏ.</p>
-
-<p><strong>Bên trong con chip Arduino của bạn (nối từ IOT102 2.2):</strong> ↪ Đã học ở <a href="/courses/internet-of-things/learn?lessonSlug=iot102-atmega328">IOT102 Bài 2.2</a>: con ATmega328P trên Arduino UNO R3 có 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, xung nhịp 16 MHz, 14 chân số và ADC 10 bit (nguồn: datasheet Microchip ATmega328P + tài liệu Arduino UNO R3). Về mặt vật lý, nếu bạn hoà tan lớp vỏ nhựa đen của chiếc vỏ 28 chân kiểu <strong>DIP-28</strong> (<em>Dual In-line Package</em> — hai hàng chân xuyên lỗ) trên board UNO, bạn sẽ thấy miếng die silic thật ở chính giữa bé xíu so với thân nhựa bên ngoài. Các sợi dây nối mảnh toả từ các pad kim loại quanh mép die ra khung dẫn kim loại, rồi chìa ra thành 28 chân cắm vào đế trên UNO. Khi code của bạn bật bit <code>PB5</code> trong thanh ghi <code>PORTB</code> lên <code>1</code>, các transistor bên trong miếng die bé xíu ấy sẽ nối chân vật lý số 19 của vỏ DIP-28 lên 5 V — và đường đồng trên mạch in Arduino UNO dẫn tiếp tín hiệu đó ra chân cắm <strong>D13</strong> cùng đèn LED tích hợp. Ở những board UNO dùng chip vuông dẹt hàn dán kiểu <strong>TQFP-32</strong>, bên trong vẫn là <em>cùng một miếng die ATmega328P</em>, chỉ khác chiếc áo vỏ đóng gói bên ngoài! <strong>Số chân vật lý phụ thuộc gói:</strong> PB5/SCK là chân 19 ở DIP-28 nhưng là chân 17 ở TQFP-32; còn tên PB5 và D13 thì không đổi.</p>
-
-
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — Phóng tĩnh điện (ESD) từ đầu ngón tay có thể giết chết con chip trong âm thầm.</strong> Bên trong chip hiện đại, lớp oxit cách điện ở cực cổng transistor mỏng chỉ vài lớp nguyên tử. Khi bạn đi lại trong phòng điều hoà hay kéo ghế, cơ thể tích sẵn điện tích tĩnh. Chạm tay trần thẳng vào chân chip trên bộ kit mượn ở thư viện trường có thể tạo một tia tĩnh điện <strong>ESD</strong> (<em>Electrostatic Discharge</em> — phóng tĩnh điện) cực nhỏ — nhỏ hơn cả ngưỡng tay người cảm thấy giật — nhưng vẫn đủ đánh thủng lớp cách điện siêu mỏng ấy. Có khi chip chết ngay; tệ hơn là chip bị "tổn thương ngầm", lúc chạy lúc treo ngay hôm bảo vệ đồ án. <strong>Cách phòng:</strong> chạm tay vào khung kim loại nối đất (vỏ máy tính để bàn, chân bàn kim loại) trước khi cầm mạch, luôn cầm vào mép board thay vì chạm chân chip, và cất chip rời trong túi chống tĩnh điện (túi ESD) hoặc xốp dẫn điện. Cầm mép board vẫn chưa đủ: phải tự xả điện (chạm đất) <em>trước</em> rồi mới nhấc board. Ở bàn làm việc đúng chuẩn, hãy đeo dây đeo cổ tay chống tĩnh điện và làm việc trên thảm chống tĩnh điện. Dây nối đất qua điện trở khoảng 1 MΩ chứ không nối trực tiếp, để nếu bạn chạm nhầm vào nguồn đang cấp điện thì dòng qua người bị hạn chế ở mức vô hại.</p></div>
-
-<h3>4. Nhà máy (fab), chuỗi cung ứng toàn cầu — và vì sao chip đắt, khó làm</h3>
-<p>Không một công ty đơn lẻ và không một quốc gia duy nhất nào tự làm hết mọi công đoạn của một con chip tiên tiến. Ngành bán dẫn vận hành trên một trong những chuỗi cung ứng toàn cầu phức tạp nhất lịch sử:</p>
-
-<div class="lz-map">
-  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Phần mềm thiết kế EDA &amp; lõi IP</div><div class="lz-nsub">Phần mềm chuyên dụng (Synopsys, Cadence) và các thiết kế lõi xử lý sẵn có (như lõi ARM) giúp vẽ và kiểm chứng mạch hàng tỷ transistor trước khi đưa đi sản xuất.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Công ty thiết kế không có nhà máy (Fabless)</div><div class="lz-nsub">Những công ty chỉ thiết kế chip rồi gửi bản vẽ đi thuê đúc (như Apple, NVIDIA, Qualcomm, AMD, hay Espressif — hãng làm ESP32).</div></div></div>
-  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Máy móc &amp; vật liệu siêu tinh khiết</div><div class="lz-nsub">Máy quang khắc (ASML Hà Lan cho EUV), máy khắc/phủ màng, đĩa wafer trắng và hoá chất siêu tinh khiết đến từ các hãng chuyên sâu tại châu Âu, Nhật Bản, Mỹ và châu Á.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Nhà máy đúc (Foundry / Fab) &amp; IDM</div><div class="lz-nsub">Foundry thuần đúc (TSMC, Samsung Foundry, GlobalFoundries, UMC) nhận gia công cho khách fabless; còn các hãng IDM (Integrated Device Manufacturer như Intel, Texas Instruments, Microchip, STMicroelectronics) vừa tự thiết kế vừa tự vận hành nhà máy cho nhiều dòng sản phẩm của mình.</div></div></div>
-  <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Đóng gói &amp; kiểm thử chuyên biệt (OSAT)</div><div class="lz-nsub">Các nhà máy chuyên cắt die, đóng gói và kiểm thử cuối (ASE, Amkor và mạng lưới cơ sở lắp ráp/kiểm thử tại Đông Nam Á, trong đó có nhà máy lắp ráp và kiểm thử của Intel tại TP.HCM).</div></div></div>
-</div>
-
-<p>Giờ tới câu hỏi ai mới học cũng thắc mắc: <strong>vì sao một con vi điều khiển nhỏ giá rất rẻ, còn CPU máy tính hay GPU AI lại đắt gấp hàng trăm đến hàng nghìn lần?</strong> Có hai lý do toán học chồng lên nhau — và chương trình C thứ hai sẽ chứng minh cả hai chỉ trong một bảng kết quả.</p>
-
-<p>Giả sử hạt bụi siêu nhỏ hoặc khuyết tật tinh thể rơi ngẫu nhiên lên mặt wafer với mật độ trung bình <code>D0</code> (số lỗi trên mỗi cm²). Trong kỹ thuật sản xuất bán dẫn, một mô hình cơ bản kinh điển gọi là <strong>mô hình hiệu suất Poisson</strong> (<em>Poisson yield model</em>) ước lượng tỷ lệ die sống sót thoát khỏi lỗi chí mạng: <code>Yield = exp(-Area * D0)</code>, trong đó <code>Area</code> tính bằng cm² (là diện tích một <em>con die</em>, không phải diện tích wafer) và <code>D0</code> tính bằng lỗi/cm². <strong>Tính tay thử:</strong> die 22 × 22 mm = 2,2 cm × 2,2 cm = 4,84 cm²; với <code>D0 = 0,25</code> số mũ là 4,84 × 0,25 = 1,21, nên Yield = e<sup>-1,21</sup> ≈ 0,30, tức chỉ khoảng 30% die cỡ đó không dính lỗi. Chú ý hàm mũ âm! Một con die càng to thì không chỉ xếp được ít bản sao hơn trên đĩa 300 mm, mà còn trở thành <em>một tấm bia to hơn hẳn</em> cho hạt bụi rơi trúng.</p>
-
-<p>Xem chương trình <code>02-yield-model.c</code> dưới đây. Tiện thể làm quen thêm hai cú pháp C nhúng rất phổ biến: <code>typedef struct { ... } DieSpec;</code> gom các thuộc tính của một loại chip thành một bản ghi gọn gàng, và truyền con trỏ <code>const DieSpec *spec</code> giúp hàm đọc trực tiếp trường dữ liệu bằng mũi tên <code>spec-&gt;die_w_mm</code> mà không phải sao chép cả bản ghi tốn RAM. Lưu ý: mật độ lỗi (<code>0,25 lỗi/cm²</code>) và chi phí một wafer chuẩn hoá (<code>10.000 đơn vị</code>) là <em>giả định mô hình ví dụ</em>, còn số die trọn vẹn trên đĩa lấy trực tiếp từ kết quả chạy thật của <code>01-wafer-die-count.mjs</code>:</p>
-
-<pre><code class="language-c"><span class="tok-comment">/* 02-yield-model.c
- * Mô phỏng hiệu suất sản xuất (Poisson yield model) với giả định mật độ lỗi D0.
- * Biên dịch: cc -std=c11 -Wall -O2 -o 02-yield-model 02-yield-model.c -lm
- */</span>
-#include &lt;math.h&gt;
-#include &lt;stdio.h&gt;
-
-typedef struct {
-    const char *name;
-    double die_w_mm;
-    double die_h_mm;
-    int gross_dies; <span class="tok-comment">/* số die trọn vẹn lấy từ mô hình đĩa 300 mm */</span>
-} DieSpec;
-
-static double poisson_yield(const DieSpec *spec, double defect_density_per_cm2) {
-    <span class="tok-comment">/* Đổi diện tích từ mm^2 sang cm^2: 1 cm^2 = 100 mm^2 */</span>
-    double area_cm2 = (spec-&gt;die_w_mm * spec-&gt;die_h_mm) / 100.0;
-    return exp(-area_cm2 * defect_density_per_cm2);
-}
-
-int main(void) {
-    const double defect_density = 0.25;     <span class="tok-comment">/* giả định: 0.25 lỗi / cm^2 */</span>
-    const double wafer_cost_units = 10000.0;<span class="tok-comment">/* chi phí chuẩn hoá 1 wafer = 10,000 đơn vị */</span>
-
-    const DieSpec chips[] = {
-        {"Small MCU (2.5x2.5mm)",     2.5,  2.5, 9805},
-        {"Wi-Fi MCU (5.0x5.0mm)",     5.0,  5.0, 2493},
-        {"Mobile SoC (10x10mm)",     10.0, 10.0,  597},
-        {"Large Die (22x22mm)",      22.0, 22.0,  113},
-    };
-    const int n = (int)(sizeof(chips) / sizeof(chips[0]));
-
-    printf("=== Poisson Yield &amp; Relative Cost Model (D0 = %.2f defects/cm^2) ===&#92;n",
-           defect_density);
-    printf("%-23s | %10s | %7s | %9s | %14s&#92;n",
-           "Chip Example", "Area (cm2)", "Yield", "Good Dies", "Cost/Good Die");
-    printf("------------------------+------------+---------+-----------+---------------&#92;n");
-
-    for (int i = 0; i &lt; n; i++) {
-        const DieSpec *c = &amp;chips[i];
-        double area_cm2 = (c-&gt;die_w_mm * c-&gt;die_h_mm) / 100.0;
-        double y = poisson_yield(c, defect_density);
-        double good_dies = c-&gt;gross_dies * y;
-        double unit_cost = wafer_cost_units / good_dies;
-        printf("%-23s | %10.2f | %6.1f%% | %9.1f | %8.2f units&#92;n",
-               c-&gt;name, area_cm2, y * 100.0, good_dies, unit_cost);
-    }
-    return 0;
-}</code></pre>
-
-<div class="out">=== Poisson Yield &amp; Relative Cost Model (D0 = 0.25 defects/cm^2) ===
-Chip Example            | Area (cm2) |   Yield | Good Dies |  Cost/Good Die
-------------------------+------------+---------+-----------+---------------
-Small MCU (2.5x2.5mm)   |       0.06 |   98.4% |    9653.0 |     1.04 units
-Wi-Fi MCU (5.0x5.0mm)   |       0.25 |   93.9% |    2342.0 |     4.27 units
-Mobile SoC (10x10mm)    |       1.00 |   77.9% |     464.9 |    21.51 units
-Large Die (22x22mm)     |       4.84 |   29.8% |      33.7 |   296.77 units</div>
-
-<p>Dừng lại vài giây để nhìn con số vừa chạy ra. Từ con vi điều khiển nhỏ 2,5 × 2,5 mm sang con die lớn 22 × 22 mm, diện tích tăng khoảng 77 lần — nhưng chi phí trên mỗi die sống vọt lên gấp khoảng <strong>285 lần</strong> (từ 1,04 đơn vị lên 296,77 đơn vị)! Tại sao? Vì die lớn ăn hai đòn liên tiếp: thứ nhất, số ô xếp vừa vào vòng tròn 300 mm giảm mạnh (113 so với 9.805); thứ hai, hiệu suất sống sót (<em>yield</em>) lao dốc từ <strong>98,4%</strong> xuống chỉ còn <strong>29,8%</strong>. <em>Nếu một hạt bụi nhỏ rơi vào lúc quang khắc thì sao?</em> Trên wafer chứa vi điều khiển nhỏ, nó chỉ giết 1 con trên gần 10.000 con; trên wafer die lớn, một hạt bụi giết mất cả một mảng silic đắt đỏ. Cộng thêm chi phí xây một nhà máy fab tiên tiến lên tới hàng tỷ USD, phòng sạch sạch hơn rất nhiều lần phòng mổ bệnh viện, máy EUV, và thời gian chạy một lô wafer qua hàng trăm bước kéo dài nhiều tháng — bạn đã hiểu tận gốc vì sao chip là một trong những thứ đắt và khó làm nhất của loài người.</p>
-
-<div class="callout warn"><strong>Sự cố thật — Khủng hoảng thiếu chip toàn cầu 2020–2023.</strong> Khi đại dịch COVID-19 bùng phát năm 2020, nhu cầu laptop, máy chủ và đồ điện tử làm việc tại nhà tăng vọt, trong khi nhiều hãng ô tô lại cắt giảm đơn đặt chip vì dự báo doanh số xe giảm. Lúc thị trường ô tô hồi phục nhanh, công suất các nhà máy fab đã kín lịch cho khách hàng khác. Vì mỗi lô wafer mất nhiều tháng mới hoàn thành còn xây một nhà máy fab mới mất nhiều năm, hàng loạt hãng xe phải tạm dừng dây chuyền hoặc giao xe thiếu một số tính năng điện tử. Giới kỹ sư nhúng và sinh viên cũng nếm đòn trực tiếp: nhiều dòng vi điều khiển phổ biến (như họ STM32) và board phát triển (Raspberry Pi, nhiều mẫu Arduino) khan hàng, đội giá kéo dài nhiều quý. <strong>Bài học:</strong> trong nghề phần cứng, tính ổn định nguồn cung và thời gian giao hàng của chip là ràng buộc kỹ thuật thật sự, không chỉ là chuyện của phòng mua hàng.</div>
-
-<div class="callout danger"><strong>Góc kẻ xấu &amp; thực tế phần cứng — Chip giả (remarked) và mài nắp chip (decapping).</strong> Vào những đợt khan hàng — hoặc khi sinh viên mua linh kiện trôi nổi giá siêu rẻ để làm đồ án — thị trường xuất hiện <strong>chip giả / chip khắc lại mã</strong> (<em>counterfeit / remarked chips</em>): kẻ gian mài bỏ chữ trên vỏ nhựa của một con chip cũ, rẻ tiền hoặc tháo máy rồi khắc laser lại tên của một con chip đắt tiền hơn. Bạn lắp vào mạch rồi mất nhiều ngày gỡ lỗi vì chip thiếu bộ nhớ hoặc sai tốc độ mà cứ tưởng code mình sai. Ở góc độ an ninh phần cứng, kẻ tấn công vật lý còn có thể dùng axit hoà tan lớp vỏ nhựa đóng gói (<strong>decapping</strong>) để soi miếng die silic dưới kính hiển vi hoặc chấm kim dò đọc dữ liệu từ chip không được bảo vệ. <strong>Cách phòng:</strong> mua linh kiện cho dự án nghiêm túc từ nhà phân phối uỷ quyền, đối chiếu hành vi thực tế với datasheet chính thức, và với sản phẩm IoT thương mại hãy dùng chip có mã hoá bộ nhớ và khởi động an toàn (xem trước <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-14-1-be-mat-tan-cong">Bài 14.1</a> và <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-14-3-secure-boot">Bài 14.3</a>).</div>
-
-<h3>🔌 Lắp thử trên mô phỏng</h3>
-<p>Quá trình luyện silic hay chiếu tia EUV là công nghệ hoá-quang nên trình mô phỏng mạch điện không tái hiện trực tiếp được — đó là lý do ta vừa dùng 4 mô phỏng số chạy thật bằng Node.js và C ở trên để thấy rõ hình học wafer, giới hạn Rayleigh, phân hạng eFuse và hiệu suất Poisson. Giờ hãy nối phần <strong>đóng gói và sơ đồ chân</strong> trực tiếp sang chiếc Arduino UNO quen thuộc từ IOT102, chạy ngay trên trình duyệt mà không cần phần cứng.</p>
-
-<p>Mở một dự án Arduino UNO mới trên <strong>Wokwi</strong> tại <a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">https://wokwi.com/projects/new/arduino-uno</a> (lưu ý: Wokwi cho tạo và chạy dự án mới ngay lập tức không cần đăng nhập; bạn chỉ cần tài khoản khi muốn lưu hoặc chia sẻ dự án). Nối thêm một đèn LED ngoài vào chân 13 để theo dõi trọn đường đi từ pad trên miếng die silic → chân vật lý số 19 của vỏ DIP-28 → chân D13 trên board UNO:</p>
-
-<table>
-  <thead><tr><th>Linh kiện</th><th>Từ chân</th><th>Tới chân (Arduino UNO)</th><th>Vai trò</th></tr></thead>
-  <tbody>
-    <tr><td>Điện trở (220 Ω)</td><td>Chân 1</td><td>Chân <code>13</code> của UNO</td><td>Hạn dòng bảo vệ LED và chân trên miếng die chip</td></tr>
-    <tr><td>Đèn LED (Đỏ)</td><td>Anode (chân dài / gập góc)</td><td>Chân 2 của điện trở</td><td>Cực dương của LED</td></tr>
-    <tr><td>Đèn LED (Đỏ)</td><td>Cathode (chân cạnh vát phẳng)</td><td><code>GND</code> của UNO</td><td>Đường hồi về mass (0 V)</td></tr>
-  </tbody>
-</table>
-
-<p>Dán đoạn mã dưới đây vào Wokwi rồi bấm nút Play màu xanh <em>(đoạn này chạy trên Wokwi/board thật — xem bảng nối dây 🔌 ở trên; sketch dùng <code>digitalWrite</code>; <code>PORTB |= (1&lt;&lt;PB5);</code> là cách ghi thanh ghi tương đương, cũng chính là phép mặt nạ bit (bit-mask) bạn thấy ở <code>04-binning-sim.c</code>)</em>:</p>
-
-<pre><code class="language-cpp"><span class="tok-comment">// Nối mạch từ miếng die silic (PB5) -&gt; chân vật lý 19 (DIP-28) -&gt; Arduino UNO D13</span>
-<span class="tok-comment">// Chạy trên Wokwi (https://wokwi.com/projects/new/arduino-uno) hoặc board UNO thật</span>
-
-const int LED_PIN = 13;
-
-void setup() {
-  Serial.begin(115200);
-  pinMode(LED_PIN, OUTPUT);
-  Serial.println("ATmega328P mapping: Die pad PB5 -&gt; Wire bond -&gt; DIP-28 pin 19 -&gt; UNO D13");
-}
-
-void loop() {
-  <span class="tok-comment">// Bật/tắt bit số 5 của thanh ghi PORTB (PB5) qua hàm chuẩn Arduino</span>
-  <span class="tok-comment">// Cách ghi thanh ghi tương đương: PORTB |= (1&lt;&lt;PB5);   (đặt bit 5)</span>
-  digitalWrite(LED_PIN, HIGH);
-  Serial.println("PB5 = 1 (5V on DIP-28 pin 19 / UNO D13) -&gt; LED ON");
-  delay(500);
-
-  <span class="tok-comment">// Cách ghi thanh ghi tương đương: PORTB &amp;= ~(1&lt;&lt;PB5);  (xoá bit 5)</span>
-  digitalWrite(LED_PIN, LOW);
-  Serial.println("PB5 = 0 (0V on DIP-28 pin 19 / UNO D13) -&gt; LED OFF");
-  delay(500);
-}</code></pre>
-
-<p><strong>Bạn sẽ thấy:</strong> Cả đèn LED đỏ bạn vừa lắp lẫn đèn LED vàng ký hiệu <code>L</code> gắn sẵn trên board Arduino UNO cùng nhấp nháy đều đặn mỗi nửa giây, đồng thời khung Serial Monitor in ra từng lần đổi trạng thái của bit <code>PB5</code>. Hãy phóng to vào con chip đen dài 28 chân trên board UNO mô phỏng: đó chính là vỏ đóng gói DIP-28 của ATmega328P mà bạn vừa tìm hiểu cấu tạo bên trong. Sau này khi mượn bộ kit Arduino UNO ở thư viện FPTU, bạn hãy nhìn tận mắt con chip đó — có board dùng chip cắm dài DIP-28, có board dùng chip vuông dẹt TQFP-32 hàn chết trên mạch, nhưng bên trong đều bọc cùng một miếng die silic ATmega328P.</p>
-
-<h3>Ở công ty làm thế nào</h3>
-<p>Ở các công ty thiết kế chip, hành trình ra một con chip thật đi theo quy trình cực kỳ kỷ luật: kỹ sư phần cứng mô tả mạch bằng ngôn ngữ mô tả phần cứng (như Verilog hoặc SystemVerilog), chạy mô phỏng kiểm chứng hàng nghìn kịch bản, bố trí từng transistor và tầng dây thành tệp bản vẽ định dạng <strong>GDSII</strong>, rồi gửi sang nhà máy đúc ở cột mốc gọi là <strong>tape-out</strong>. Vì một bộ mặt nạ quang khắc tiên tiến cực kỳ đắt và một lô wafer chạy mất hàng tháng trời, bạn không thể sửa lỗi silicon nhanh như sửa lỗi phần mềm web.</p>
-
-<p>Còn ở phía công ty làm sản phẩm nhúng/IoT — nơi kỹ sư firmware như bạn sẽ làm việc — hiểu cách chip được làm tạo ra hai thói quen nghề nghiệp rất đáng giá:</p>
-<ul>
-  <li><strong>Luôn đọc Silicon Errata song song với datasheet:</strong> Ngay cả những hãng chip lớn nhất đôi khi vẫn có lỗi thiết kế/sản xuất nhỏ bị phát hiện sau khi đã tape-out. Hãng sẽ phát hành tài liệu <em>Errata Sheet</em> (bản đính chính lỗi silicon) liệt kê từng lỗi theo từng phiên bản die (<em>silicon revision</em>) kèm cách viết firmware vòng tránh (<em>workaround</em>).</li>
-  <li><strong>Kiểm tra rủi ro chuỗi cung ứng (BOM review):</strong> Trước khi chốt chọn một vi điều khiển cho sản phẩm sản xuất hàng loạt, trưởng nhóm phần cứng kiểm tra xem linh kiện có dễ mua, có nhiều phiên bản vỏ đóng gói hay có mã chip thay thế tương thích chân (<em>second source</em>) không để tránh bị kẹt dây chuyền như đợt thiếu chip 2020–2023.</li>
-</ul>
-
-<div class="note-ct"><strong>Khác biệt giữa làm web và làm phần cứng (liên hệ cuongthai.com):</strong> Khi bạn phát hiện một bug trên API Express hay giao diện Next.js của cuongthai.com, bạn sửa code, build lại container Docker rồi deploy lại trong vài phút. Với một con chip đã tape-out lên wafer, một lỗi đi dây nhỏ có thể tốn hàng triệu USD và nhiều tháng làm lại mặt nạ — vì thế kỹ sư firmware thường phải viết các đoạn mã vòng tránh đúng theo tài liệu Silicon Errata của hãng thay vì chờ họ đúc lại phiên bản chip mới.</div>
-
-<h3>Phỏng vấn viên sẽ hỏi</h3>
-<ol>
-  <li><strong>"Tiến trình '3 nm' có nghĩa là mỗi transistor rộng đúng 3 nanomet không?"</strong><br /><em>Cách trả lời ngắn:</em> Không. Các tên như 7 nm, 5 nm, 3 nm ngày nay là tên thương mại chỉ các thế hệ công nghệ cải thiện mật độ và hiệu năng nối tiếp nhau, không phải kích thước đo vật lý chính xác của một bộ phận cụ thể trên transistor.</li>
-  <li><strong>"Tại sao CPU/GPU cỡ lớn lại đắt hơn rất nhiều lần so với một con vi điều khiển nhỏ?"</strong><br /><em>Cách trả lời ngắn:</em> Do hai hiệu ứng cộng dồn: diện tích die lớn khiến số die xếp vừa trên đĩa wafer 300 mm giảm mạnh (tỷ lệ mép bỏ đi cao hơn), đồng thời theo mô hình Poisson xác suất dính lỗi ngẫu nhiên tăng nhanh theo diện tích nên hiệu suất die sống (yield) giảm sâu.</li>
-  <li><strong>"Binning là gì và vì sao hãng bán cùng một die với nhiều SKU?"</strong><br /><em>Cách trả lời ngắn:</em> Cùng một wafer cho ra các die chất lượng khác nhau: có die đủ mọi lõi chạy tốt, có die hỏng một lõi, có die chỉ đạt xung thấp hơn. Sau khi kiểm thử, hãng phân hạng (bin) theo số lõi hoạt động và xung tối đa ổn định, rồi đốt eFuse để tắt vĩnh viễn lõi lỗi hoặc lõi thừa và khoá cấu hình. Cùng một die vì thế được bán thành SKU 8 lõi, 6 lõi hay bản xung thấp, nhờ vậy die hỏng một phần vẫn tạo ra doanh thu thay vì bị bỏ. (Die = mảnh silic trần cắt từ wafer; package = die cộng dây nối và vỏ bảo vệ; wafer = cả đĩa chứa hàng trăm die.)</li>
-  <li><strong>"Code firmware đúng, mạch PCB kiểm tra không chập đứt, nhưng một ngoại vi trên vi điều khiển vẫn chạy sai kỳ lạ. Bạn kiểm tra tài liệu chính thức nào tiếp theo của hãng chip?"</strong><br /><em>Cách trả lời ngắn:</em> Kiểm tra tệp <strong>Silicon Errata</strong> đúng theo phiên bản silicon (revision) của con chip đang dùng — các lỗi phần cứng đã biết và cách viết firmware vòng tránh đều được ghi trong đó.</li>
-</ol>
-
-<h3>🧪 Thực hành (15–20 phút)</h3>
-<div class="callout ok">
-<ol>
-  <li>Mở terminal trong thư mục bài học và chạy mô phỏng hình học wafer: <code>node chay/emb-0-1-chip-lam-the-nao/01-wafer-die-count.mjs</code>. Sau đó thêm một mục thứ năm vào mảng <code>examples</code> với cỡ die <code>15.0 x 15.0</code> mm rồi chạy lại để xem <code>Full Dies</code> và <code>Area Used</code> thay đổi thế nào.</li>
-  <li>Biên dịch và chạy mô hình hiệu suất Poisson bằng C: <code>cc -std=c11 -Wall -O2 -o chay/emb-0-1-chip-lam-the-nao/02-yield-model chay/emb-0-1-chip-lam-the-nao/02-yield-model.c -lm</code> rồi chạy tệp thực thi. Tiếp theo, tăng <code>defect_density</code> gấp đôi từ <code>0.25</code> lên <code>0.50</code>, biên dịch lại và so sánh mức sụt giảm hiệu suất của <code>Large Die (22x22mm)</code> với <code>Small MCU (2.5x2.5mm)</code>.</li>
-  <li>Chạy <code>node chay/emb-0-1-chip-lam-the-nao/03-litho-resolution.mjs</code> và biên dịch/chạy <code>chay/emb-0-1-chip-lam-the-nao/04-binning-sim.c</code>. Trong <code>04-binning-sim.c</code>, thêm con die thứ 7 có giá trị hex <code>0xBF</code> vào mảng <code>wafer_dies</code>, tự đoán trước hạng bin và mặt nạ eFuse rồi mới chạy kiểm chứng.</li>
-  <li>Lắp và chạy mạch LED Arduino UNO trên Wokwi ở mục 🔌 phía trên, quan sát cả LED ngoài và LED <code>L</code> tích hợp nhấp nháy đồng bộ với dòng log <code>PB5</code> trên Serial Monitor.</li>
-</ol>
-<p><strong>Đạt khi:</strong> bạn tự giải thích được từ output terminal của chính mình vì sao tăng gấp đôi mật độ lỗi gần như không làm sứt mẻ MCU 2,5 × 2,5 mm nhưng lại đánh gục die lớn 22 × 22 mm, đoán đúng hạng cho <code>0xBF</code> (7 lõi tốt → <code>Tier-B 6-core</code>), và đèn LED trên Wokwi nhấp nháy khớp Serial Monitor.</p>
-</div>
-
-<h3>🗂 Thuật ngữ trong bài</h3>
-<div class="kv-grid">
-  <div class="kv"><span class="k">Wafer (đĩa silic)</span><span class="v">Lát mỏng mài bóng như gương cắt từ thỏi đơn tinh thể silic (đường kính phổ biến 300 mm với chip tiên tiến).</span></div>
-  <div class="kv"><span class="k">Die (vi mạch trần)</span><span class="v">Một mảnh mạch tích hợp hình chữ nhật riêng lẻ được cắt ra từ đĩa wafer trước khi đóng gói.</span></div>
-  <div class="kv"><span class="k">Photolithography (quang khắc)</span><span class="v">Kỹ thuật in hoa văn mạch siêu nhỏ lên lớp keo nhạy sáng bằng tia cực tím chiếu qua mặt nạ photomask.</span></div>
-  <div class="kv"><span class="k">DUV / EUV (cực tím sâu / cực ngắn)</span><span class="v">Nguồn sáng 193 nm ArF (DUV) và 13,5 nm (EUV, máy quét do ASML chế tạo) dùng để thu nhỏ nét in trên wafer.</span></div>
-  <div class="kv"><span class="k">Doping (pha tạp)</span><span class="v">Bắn có kiểm soát các nguyên tử tạp chất (như phốt pho, bo) vào silic để tạo vùng bán dẫn loại n và loại p.</span></div>
-  <div class="kv"><span class="k">Yield (hiệu suất die sống)</span><span class="v">Tỷ lệ phần trăm các mảnh die trên wafer hoạt động đạt chuẩn; giảm rất nhanh khi diện tích die hoặc mật độ lỗi tăng.</span></div>
-  <div class="kv"><span class="k">Binning (phân hạng chip)</span><span class="v">Kiểm tra và phân loại chip theo số lõi tốt hoặc tốc độ — dùng eFuse tắt phần hỏng để bán hạng thấp hơn thay vì vứt bỏ.</span></div>
-  <div class="kv"><span class="k">ESD (phóng tĩnh điện)</span><span class="v">Tia tĩnh điện cực nhỏ từ tay người có thể đánh thủng lớp oxit cách điện siêu mỏng của transistor bên trong chip.</span></div>
-</div>
-
-<h3>📌 Tóm tắt</h3>
-<ul>
-  <li>Chip bắt đầu từ cát thạch anh (<code>SiO2</code>), khử bằng cacbon thành silic luyện kim, tinh chế theo quy trình Siemens, kéo thành thỏi đơn tinh thể (Czochralski) rồi cắt thành đĩa wafer phẳng như gương (300 mm cho tiến trình tiên tiến).</li>
-  <li>Quang khắc (DUV 193 nm và EUV 13,5 nm), khắc ăn mòn, pha tạp cấy ion (tầng transistor FEOL) và đi dây đồng nhiều lớp (tầng nối dây BEOL) xây nên cả một thành phố công tắc vi mô từng lớp một.</li>
-  <li>Tên tiến trình kiểu "7 nm" hay "3 nm" ngày nay là nhãn thương mại chỉ thế hệ công nghệ, không phải kích thước vật lý của transistor; định luật Moore là quan sát kinh tế–kỹ thuật, không phải định luật vật lý.</li>
-  <li>Sau khi hoàn tất wafer, chip được kim dò kiểm thử, phân hạng (tắt lõi lỗi bằng eFuse), cắt rời từng die, hàn dây hoặc gắn bi vào vỏ bảo vệ rồi kiểm thử lần cuối — bên trong chiếc vỏ DIP-28 đen của Arduino UNO chỉ là một mảnh die ATmega328P bé xíu.</li>
-  <li>Sản xuất chip dựa trên chuỗi cung ứng toàn cầu mong manh (EDA, fabless, máy ASML và vật liệu, foundry, OSAT), và chip diện tích lớn đắt theo cấp số mũ do vừa ít die trên mỗi wafer vừa dễ dính lỗi ngẫu nhiên hơn nhiều.</li>
-  <li>Giờ bạn đã biết các công tắc silic được tạo ra ngoài đời thật thế nào; câu hỏi tiếp theo là làm sao các công tắc bật/tắt đơn giản đó cộng được số và chạy được code của bạn — hãy đi tiếp sang <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-2-vi-sao-chip-tinh-duoc">Bài 0.2 — Vì sao chip tính được</a> (và có thể đọc thêm <a href="/courses/computer-organization-and-architecture">môn CEA201 Kiến trúc máy tính</a> nếu muốn đối chiếu góc nhìn lý thuyết ở trường).</li>
-</ul>
-
-<a class="link-card" href="https://www.asml.com/en/technology" target="_blank" rel="noopener">
-  <span class="lc-ico">🔬</span>
-  <span class="lc-body"><span class="lc-title">ASML — Tổng quan công nghệ quang khắc</span><span class="lc-sub">Tài liệu chính thức từ hãng duy nhất sản xuất máy quét EUV, giải thích cách DUV và EUV in hoa văn cỡ nanomet lên wafer silic.</span></span>
-</a>
-<a class="link-card" href="https://www.microchip.com/en-us/product/atmega328p" target="_blank" rel="noopener">
-  <span class="lc-ico">📄</span>
-  <span class="lc-body"><span class="lc-title">Microchip — Trang sản phẩm ATmega328P</span><span class="lc-sub">Trang chính thức của nhà sản xuất con chip trên Arduino UNO: xem datasheet, các kiểu vỏ đóng gói (DIP-28, TQFP-32) và Silicon Errata.</span></span>
-</a>
-<a class="link-card" href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">
-  <span class="lc-ico">⚡</span>
-  <span class="lc-body"><span class="lc-title">Arduino UNO R3 — Tài liệu phần cứng chính thức</span><span class="lc-sub">Sơ đồ chân và thông số board UNO R3 giúp đối chiếu trực tiếp chân vỏ chip ATmega328P với các chân cắm trên board.</span></span>
-</a>
-<a class="link-card" href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-2-vi-sao-chip-tinh-duoc">
-  <span class="lc-ico">➡️</span>
-  <span class="lc-body"><span class="lc-title">Bài tiếp theo: 0.2 — Vì sao chip tính được</span><span class="lc-sub">Từ một công tắc điện sang MOSFET, cổng logic, bộ cộng nhị phân, bộ nhớ và CPU hoàn chỉnh.</span></span>
-</a>
-</div>
-`,
-    },
-    {
       title: "Start here (1/2) — What embedded systems and IoT are, and what this course makes you able to build|||Bắt đầu tại đây (1/2) — Hệ thống nhúng và IoT là gì, học xong khoá này bạn làm được gì",
       slug: "emb-0-8-bat-dau-tai-day",
       type: "LESSON",
@@ -3366,6 +2338,1034 @@ node 05-kit-bao-phu.mjs</code></pre>
   <span class="lc-body"><span class="lc-title">SparkFun Learn</span><span class="lc-sub">Bài hướng dẫn điện tử, cảm biến, hàn mạch dễ đọc.</span></span>
 </a>
 <p>Đọc thêm trong web: <a href="/courses/internet-of-things">IOT102 — Internet of Things</a> (nền của khoá này), <a href="/courses/programming-fundamentals">PRF192 — Nhập môn lập trình C</a> (nếu C còn lạ), và <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-8-bat-dau-tai-day">bài 0.8</a> trước bài này; bài kế tiếp là <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-1-chip-lam-the-nao">0.1 — Chip được làm thế nào</a>.</p>
+</div>
+`,
+    },
+    {
+      title: "0.1 — How a chip is made: sand, wafers, photolithography and packaging|||0.1 — Chip được làm thế nào: cát, wafer, quang khắc và đóng gói",
+      slug: "emb-0-1-chip-lam-the-nao",
+      type: "LESSON",
+      isFreePreview: true,
+      description: "Đi trọn hành trình từ cát thạch anh tới thỏi đơn tinh thể, đĩa wafer 300 mm, quang khắc DUV/EUV, đóng gói ATmega328P và mô phỏng số lý giải vì sao chip lớn rất đắt.",
+      content: `
+<div class="ml-en">
+<span class="eyebrow">Section 0 · Lesson 0.1 · From sand to silicon</span>
+<h2>Every chip starts as quartz sand — and becomes a layered city of billions of switches</h2>
+<p class="lead">Look closely at the long black plastic rectangle sitting in the middle of an Arduino UNO board — the ATmega328P microcontroller you already met in <a href="/courses/internet-of-things/learn?lessonSlug=iot102-arduino-uno">IOT102 Lesson 2.1</a> and <a href="/courses/internet-of-things/learn?lessonSlug=iot102-atmega328">Lesson 2.2</a>. Almost all of that black rectangle is just protective plastic and metal legs. Hidden at its centre is a tiny flake of silicon, a few millimetres across, refined from ordinary quartz sand and sculpted with ultraviolet light. In this lesson you will follow the entire journey from sand to a finished chip, run real numerical models on your own computer to see why large chips cost exponentially more than small microcontrollers, and connect what happens inside a semiconductor factory to the exact pins on your Arduino.</p>
+
+<p>If you have never studied chemistry or semiconductor physics before, do not worry. Every physical step below has an everyday equivalent, and every new term is explained on the spot. You do not need any physical hardware for this lesson — all four calculations run in Node.js or standard C on your laptop, and the pin-mapping check runs in Wokwi right in your browser.</p>
+
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">Stage 1</span><span class="lz-t">Sand to pure silicon</span><span class="lz-d">Quartz sand (SiO2) is reduced with carbon in an electric arc furnace, then chemically purified via the Siemens process to electronic-grade silicon.</span></div>
+  <div class="lz-step"><span class="lz-k">Stage 2</span><span class="lz-t">Single-crystal ingot &amp; wafer</span><span class="lz-d">Melted silicon is pulled into one flawless crystal cylinder (Czochralski method), sliced thin, and mirror-polished into round wafers (typically 300 mm for advanced chips).</span></div>
+  <div class="lz-step"><span class="lz-k">Stage 3</span><span class="lz-t">Transistors (FEOL)</span><span class="lz-d">Photolithography (DUV or EUV), etching, and ion-implantation doping carve millions or billions of microscopic switches directly onto the wafer surface.</span></div>
+  <div class="lz-step"><span class="lz-k">Stage 4</span><span class="lz-t">Metal wiring (BEOL)</span><span class="lz-d">Dozens of insulated copper interconnect layers are stacked on top of the transistors like multi-level city highways to wire the circuits together.</span></div>
+  <div class="lz-step"><span class="lz-k">Stage 5</span><span class="lz-t">Wafer test &amp; dicing</span><span class="lz-d">Tiny probes test every rectangular die while still on the wafer, faulty regions are mapped or binned, and a precision saw cuts the wafer into individual dies.</span></div>
+  <div class="lz-step"><span class="lz-k">Stage 6</span><span class="lz-t">Packaging &amp; final test</span><span class="lz-d">Each good die is bonded to metal pins, sealed in plastic or ceramic so it can survive handling and soldering, and verified one last time before shipping.</span></div>
+</div>
+
+<h3>1. From quartz sand to a single-crystal wafer</h3>
+<p>Why do chips start with sand? Because quartz sand is rich in <strong>silicon dioxide</strong> (<code>SiO2</code>) — one silicon atom bound to two oxygen atoms. Silicon is the second most abundant element in Earth's crust, and more importantly, it is a <strong>semiconductor</strong>: a material whose electrical conductivity can be switched between "blocking current" and "passing current" by adding tiny amounts of other elements and applying a voltage (Chapter 3, <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-3-1-silic-pha-tap">Lesson 3.1</a>, opens up the physics of how silicon does this).</p>
+
+<p>Turning beach-like quartz into chip-grade silicon takes three major purification and crystal-growing steps:</p>
+<ul>
+  <li><strong>Step 1 — Metallurgical-grade silicon (removing oxygen):</strong> Crushed quartz is heated with carbon (such as coal or wood chips) inside a high-temperature electric arc furnace. Carbon grabs the oxygen and escapes as carbon monoxide gas, leaving behind rough silicon. Think of this like hulling rice: the husk is gone, so it looks like rice, yet it still contains far too many pebbles and impurities to cook a fine meal.</li>
+  <li><strong>Step 2 — Electronic-grade silicon (the Siemens process):</strong> To remove almost every stray atom, factories convert the rough silicon into a volatile liquid/gas compound called <strong>trichlorosilane</strong> (<code>SiHCl3</code>), distil it repeatedly to separate impurities, and then deposit ultra-pure polycrystalline silicon back onto heated rods. The resulting silicon is extraordinarily pure — only a tiny handful of foreign atoms are tolerated among billions of silicon atoms.</li>
+  <li><strong>Step 3 — Pulling a single crystal (Czochralski method) and slicing wafers:</strong> Even ultra-pure silicon is still a jumble of tiny crystals pointing in different directions. Electrons scatter at crystal boundaries, which ruins delicate transistors. So the pure silicon chunks are melted in a quartz crucible, a tiny "seed crystal" is dipped into the melt, and a machine slowly rotates and pulls it upward. The entire molten pool solidifies following the seed's exact atomic grid, forming one giant, cylindrical <strong>monocrystalline ingot</strong> (also called a <em>boule</em>). Think of pulling spun sugar, except every single atom locks into a perfectly straight three-dimensional lattice.</li>
+</ul>
+
+<p>Once cooled, the cylinder is ground to an exact diameter, sliced with a diamond wire saw into paper-thin discs called <strong>wafers</strong>, and chemically-mechanically polished until the surface is flatter than any household mirror. For modern advanced chips, the standard wafer diameter is <strong>300 mm</strong> — roughly the size of a large pizza — while older or specialised analogue/power fabs still use smaller wafers such as 200 mm.</p>
+
+
+<p>Because a wafer is round while every finished chip (called a <strong>die</strong>) is rectangular, you cannot tile the entire circle cleanly. Factories must also leave a narrow margin around the wafer rim (<em>edge exclusion</em>) and tiny streets between dies (<em>scribe lines</em>) where the diamond saw blade will later pass. Let us see this geometry directly by running a Node.js simulation on your machine.</p>
+
+<p>Save or inspect <code>chay/emb-0-1-chip-lam-the-nao/01-wafer-die-count.mjs</code> and run it with <code>node</code>. The numbers below use <em>example geometry assumptions</em> (300 mm wafer, 3.0 mm edge exclusion, 0.1 mm scribe line, and four representative die sizes) to make the trade-off visible:</p>
+
+<pre><code class="language-javascript"><span class="tok-comment">// 01-wafer-die-count.mjs</span>
+<span class="tok-comment">// Simulate fitting square dies onto a 300 mm round wafer (example geometry assumptions)</span>
+
+const WAFER_DIAMETER_MM = 300;
+const EDGE_EXCLUSION_MM = 3.0; <span class="tok-comment">// unused rim margin (example assumption)</span>
+const SCRIBE_LINE_MM = 0.1;    <span class="tok-comment">// saw street between dies (example assumption)</span>
+
+function simulateWafer(dieW, dieH) {
+  const usableR = WAFER_DIAMETER_MM / 2 - EDGE_EXCLUSION_MM;
+  const pitchX = dieW + SCRIBE_LINE_MM;
+  const pitchY = dieH + SCRIBE_LINE_MM;
+  const halfCols = Math.ceil(usableR / pitchX);
+  const halfRows = Math.ceil(usableR / pitchY);
+
+  let fullDies = 0;
+  let partialEdgeDies = 0;
+  const grid = [];
+
+  for (let r = -halfRows; r &lt;= halfRows; r++) {
+    let rowStr = '';
+    for (let c = -halfCols; c &lt;= halfCols; c++) {
+      const x0 = c * pitchX - dieW / 2;
+      const y0 = r * pitchY - dieH / 2;
+      const corners = [
+        [x0, y0],
+        [x0 + dieW, y0],
+        [x0, y0 + dieH],
+        [x0 + dieW, y0 + dieH],
+      ];
+      let inside = 0;
+      for (const [x, y] of corners) {
+        if (x * x + y * y &lt;= usableR * usableR) inside++;
+      }
+      if (inside === 4) {
+        fullDies++;
+        rowStr += '#';
+      } else if (inside &gt; 0) {
+        partialEdgeDies++;
+        rowStr += '.';
+      } else {
+        rowStr += ' ';
+      }
+    }
+    if (rowStr.trim().length &gt; 0) grid.push(rowStr.trimEnd());
+  }
+
+  const waferArea = Math.PI * (WAFER_DIAMETER_MM / 2) ** 2;
+  const usedArea = fullDies * dieW * dieH;
+  const utilPct = (usedArea / waferArea) * 100;
+  return { fullDies, partialEdgeDies, utilPct, grid };
+}
+
+const examples = [
+  { name: 'Small MCU (example)', w: 2.5, h: 2.5 },
+  { name: 'Wi-Fi MCU (example)', w: 5.0, h: 5.0 },
+  { name: 'Mobile SoC (example)', w: 10.0, h: 10.0 },
+  { name: 'Large CPU/GPU (example)', w: 22.0, h: 22.0 },
+];
+
+console.log('=== 300 mm Wafer Die-Count Model (example geometry assumptions) ===');
+console.log('Die Type                | Size (mm)   | Full Dies | Edge Cut | Area Used');
+console.log('------------------------+-------------+-----------+----------+----------');
+
+let lastResult = null;
+for (const ex of examples) {
+  const res = simulateWafer(ex.w, ex.h);
+  lastResult = { ex, res };
+  const sizeStr = &#96;&#36;{ex.w.toFixed(1)} x &#36;{ex.h.toFixed(1)}&#96;;
+  console.log(
+    &#96;&#36;{ex.name.padEnd(23)} | &#36;{sizeStr.padEnd(11)} | &#36;{String(res.fullDies).padStart(9)} | &#36;{String(res.partialEdgeDies).padStart(8)} | &#36;{res.utilPct.toFixed(1).padStart(8)}%&#96;
+  );
+}
+
+console.log('&#92;nMap for 22.0 x 22.0 mm dies on 300 mm wafer (# = usable die, . = wasted edge):');
+for (const line of lastResult.res.grid) {
+  console.log('  ' + line);
+}</code></pre>
+
+<div class="out">=== 300 mm Wafer Die-Count Model (example geometry assumptions) ===
+Die Type                | Size (mm)   | Full Dies | Edge Cut | Area Used
+------------------------+-------------+-----------+----------+----------
+Small MCU (example)     | 2.5 x 2.5   |      9805 |      440 |     86.7%
+Wi-Fi MCU (example)     | 5.0 x 5.0   |      2493 |      232 |     88.2%
+Mobile SoC (example)    | 10.0 x 10.0 |       597 |      120 |     84.5%
+Large CPU/GPU (example) | 22.0 x 22.0 |       113 |       56 |     77.4%
+
+Map for 22.0 x 22.0 mm dies on 300 mm wafer (# = usable die, . = wasted edge):
+        ...
+     ....#....
+    ..#######..
+   ..#########..
+   .###########.
+   .###########.
+  ..###########..
+  .#############.
+  ..###########..
+   .###########.
+   .###########.
+   ..#########..
+    ..#######..
+     ....#....
+        ...</div>
+
+<p>Look at that output carefully. On the exact same 300 mm wafer, a tiny 2.5 × 2.5 mm microcontroller yields <strong>9,805</strong> full dies, while a large 22 × 22 mm processor yields only <strong>113</strong> — and notice all the <code>.</code> symbols around the circular rim: 56 partial dies are chopped off by the circular edge and thrown away. That is already a huge clue about chip pricing, and in Section 4 we will see how defects amplify this gap even further.</p>
+
+<h3>2. Photolithography, etching, doping, and metallisation — building the microscopic city</h3>
+<p>Before we zoom into the factory machines, a quick piece of history explains <em>why</em> chips are printed instead of wired by hand. In December 1947, John Bardeen and Walter Brattain (in a group led by William Shockley) built the first point-contact <strong>transistor</strong> at Bell Labs — earning the 1956 Nobel Prize in Physics. In 1958, Jack Kilby at Texas Instruments built the first working integrated circuit, and in 1959 Robert Noyce at Fairchild Semiconductor invented the <strong>planar</strong> integrated circuit, using flat layers and photographic masking so many components could be printed on one slice of silicon at once. That same year (1959), Mohamed Atalla and Dawon Kahng at Bell Labs invented the <strong>MOSFET</strong> (Metal-Oxide-Semiconductor Field-Effect Transistor), the switch design behind virtually all modern chips. By 1971, Intel released the <strong>Intel 4004</strong>, the first commercial single-chip microprocessor: roughly <strong>2,300 transistors</strong> built on a 10 µm process.</p>
+
+<p>How do fabs print millions or billions of switches on one wafer without placing a single one by hand? They use <strong>photolithography</strong> (literally "writing on stone with light"). Imagine painting a complex mural on a wall using a stencil and light-sensitive glue: you coat the wafer with light-sensitive liquid, shine ultraviolet light through a precision blueprint plate (the <strong>photomask</strong> or <em>reticle</em>), wash away the exposed (or unexposed) glue, and then carve or modify only the bare spots that remain uncovered. One complete chip repeats this cycle dozens to over a hundred times, layer upon layer, inside an ultra-clean room (<strong>cleanroom</strong>) where air is continuously filtered to keep dust particles out.</p>
+
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Deposition / Oxidation</span><span class="lz-d">Grow or deposit a razor-thin film (silicon dioxide insulator, metal, or polysilicon) evenly across the wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 2</span><span class="lz-t">Coat photoresist</span><span class="lz-d">Spin-coat a uniform layer of light-sensitive chemical called photoresist onto the wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 3</span><span class="lz-t">Expose (DUV / EUV)</span><span class="lz-d">A scanner shines ultraviolet light through a photomask and shrinks the circuit pattern onto one die area, stepping across the whole wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Develop pattern</span><span class="lz-d">A chemical developer dissolves the softened photoresist, leaving the stencil pattern sitting on the wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 5</span><span class="lz-t">Etch or dope</span><span class="lz-d">Plasma/chemicals etch away exposed material, or an ion implanter shoots dopant atoms (like phosphorus or boron) into exposed silicon.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 6</span><span class="lz-t">Strip &amp; repeat</span><span class="lz-d">Remove the remaining photoresist, polish the surface flat (CMP), and repeat for the next layer.</span></div>
+</div>
+
+<p>Four core physical operations inside that loop build every circuit:</p>
+<ul>
+  <li><strong>Photolithography — DUV vs EUV:</strong> Light bends around tiny edges (diffraction), so you cannot print sharp lines much smaller than the wavelength of the light you use — just as you cannot paint hair-thin letters with a wide house-painting roller. Workhorse fabs use <strong>DUV</strong> (Deep Ultraviolet) argon-fluoride (ArF) lasers at a wavelength of <strong>193 nm</strong>, often with <em>immersion lithography</em> (placing a thin layer of ultra-pure water between the final lens and the wafer to sharpen focus). For the most advanced chips, fabs move to <strong>EUV</strong> (Extreme Ultraviolet) at <strong>13.5 nm</strong> — over fourteen times shorter! Because 13.5 nm light is absorbed by glass and even air, EUV scanners operate in a vacuum and steer light with ultra-flat multi-layer mirrors. Today, only one company in the world — <strong>ASML</strong> in the Netherlands — manufactures commercial EUV lithography scanners.</li>
+  <li><strong>Etching (carving the pattern):</strong> Wet chemicals or electrically charged gas (<strong>plasma / dry etching</strong>) eat away the unprotected regions to carve trenches, pillars, and contact holes with nanometre precision.</li>
+  <li><strong>Doping (ion implantation):</strong> Pure silicon barely conducts electricity. By firing beams of dopant atoms (such as phosphorus or boron) into chosen regions of silicon, engineers create <strong>n-type</strong> and <strong>p-type</strong> zones — the building blocks of diodes and MOSFET switches (you will dive into electrons, holes, and junctions in <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-3-1-silic-pha-tap">Lesson 3.1</a>).</li>
+  <li><strong>Metallisation (wiring the city):</strong> Building the transistors right on the silicon surface is called <strong>FEOL</strong> (Front-End-of-Line). Transistors alone are useless until they are wired together. In <strong>BEOL</strong> (Back-End-of-Line), fabs deposit copper into etched trenches and vertical connector holes called <strong>vias</strong>, separated by insulating layers, stacking layer upon layer like multi-storey highway interchanges above the ground-floor buildings.</li>
+</ul>
+
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Package &amp; pins</span><span class="lz-v">Epoxy plastic body, leadframe, and bond wires (or flip-chip bumps) connecting the microscopic die to pins your fingers and soldering iron can handle.</span></div>
+  <div class="lz-layer"><span class="lz-k">Passivation &amp; pads</span><span class="lz-v">A tough top barrier sealing the chip from moisture, with tiny open metal landing pads around the rim for probing and wire bonding.</span></div>
+  <div class="lz-layer"><span class="lz-k">BEOL (metal layers)</span><span class="lz-v">Multiple stacked layers of copper wires and vertical vias carrying power, clock pulses, and signals between blocks — thicker wires on top, ultra-fine wires near the bottom.</span></div>
+  <div class="lz-layer"><span class="lz-k">FEOL (transistors)</span><span class="lz-v">Millions or billions of microscopic MOSFET switches formed directly in doped silicon pockets and thin gate insulators.</span></div>
+  <div class="lz-layer"><span class="lz-k">Silicon wafer base</span><span class="lz-v">The rigid single-crystal silicon substrate providing mechanical support and electrical reference for the whole structure.</span></div>
+</div>
+
+
+<p>Let us test the physics of DUV vs EUV with a real calculation. In optics, the smallest feature size (<em>Critical Dimension</em>, <code>CD</code>) a lithography machine can print in a single exposure follows the <strong>Rayleigh criterion</strong>: <code>CD = k1 * lambda / NA</code>, where <code>lambda</code> is the light wavelength, <code>NA</code> (Numerical Aperture) measures how wide an angle the lens or mirror collects light from, and <code>k1</code> is a process factor (physically bounded <em>below</em> at 0.25 for a single exposure: <code>k1 &lt; 0.25</code> is only reachable with multi-patterning; real production processes typically run at 0.3–0.4, so <code>CD &gt;= 0.25 * lambda / NA</code>). Run <code>03-litho-resolution.mjs</code> using the real wavelengths (193 nm for DUV ArF and 13.5 nm for EUV) alongside illustrative optical parameters:</p>
+
+<pre><code class="language-javascript"><span class="tok-comment">// 03-litho-resolution.mjs</span>
+<span class="tok-comment">// Illustrate the Rayleigh single-exposure limit: CD = k1 * lambda / NA</span>
+<span class="tok-comment">// Real wavelengths (DUV ArF 193 nm, EUV 13.5 nm); k1 and NA are illustrative physics parameters.</span>
+
+const systems = [
+  { name: 'DUV ArF Dry (193 nm)',        lambdaNm: 193.0, na: 0.85, k1: 0.35 },
+  { name: 'DUV ArF Immersion (193 nm)',  lambdaNm: 193.0, na: 1.35, k1: 0.30 },
+  { name: 'EUV Standard (13.5 nm)',      lambdaNm:  13.5, na: 0.33, k1: 0.35 },
+  { name: 'EUV High-NA (13.5 nm)',       lambdaNm:  13.5, na: 0.55, k1: 0.35 },
+];
+
+console.log('=== Rayleigh Single-Exposure Limit: CD = k1 * lambda / NA ===');
+console.log('Lithography Step           | Lambda    |  NA  |  k1  | Min CD (nm) | Shrink vs Dry');
+console.log('---------------------------+-----------+------+------+-------------+--------------');
+
+const dryCd = (systems[0].k1 * systems[0].lambdaNm) / systems[0].na;
+
+for (const s of systems) {
+  const cd = (s.k1 * s.lambdaNm) / s.na;
+  const shrink = dryCd / cd;
+  console.log(
+    &#96;&#36;{s.name.padEnd(26)} | &#36;{s.lambdaNm.toFixed(1).padStart(6)} nm | &#36;{s.na.toFixed(2)} | &#36;{s.k1.toFixed(2)} | &#36;{cd.toFixed(1).padStart(8)} nm | &#36;{shrink.toFixed(1).padStart(11)}x&#96;
+  );
+}</code></pre>
+
+<div class="out">=== Rayleigh Single-Exposure Limit: CD = k1 * lambda / NA ===
+Lithography Step           | Lambda    |  NA  |  k1  | Min CD (nm) | Shrink vs Dry
+---------------------------+-----------+------+------+-------------+--------------
+DUV ArF Dry (193 nm)       |  193.0 nm | 0.85 | 0.35 |     79.5 nm |         1.0x
+DUV ArF Immersion (193 nm) |  193.0 nm | 1.35 | 0.30 |     42.9 nm |         1.9x
+EUV Standard (13.5 nm)     |   13.5 nm | 0.33 | 0.35 |     14.3 nm |         5.6x
+EUV High-NA (13.5 nm)      |   13.5 nm | 0.55 | 0.35 |      8.6 nm |         9.3x</div>
+
+<p>That single table explains decades of semiconductor engineering. Even with water immersion (raising <code>NA</code> above 1), a single DUV exposure hits a wall around tens of nanometres (fabs had to play painful multi-patterning tricks — exposing the same layer two or four times with separate masks). Switching to 13.5 nm EUV instantly shrinks the single-exposure feature size by over 5× compared with dry DUV, even with a smaller <code>NA</code>.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Trap — "3 nm" or "7 nm" is NOT the physical size of a transistor.</strong> Beginners (and many tech articles) assume a "3 nm chip" has transistors measuring 3 nanometres wide. That used to be roughly true decades ago when process names matched a transistor's physical gate length. Today, names like "7 nm", "5 nm", and "3 nm" are <em>commercial marketing labels</em> indicating a newer generation of density, speed, and power efficiency — no single physical feature on the transistor actually measures 3 nm. Similarly, <strong>Moore's Law</strong> (Gordon Moore's 1965 Electronics article, revised in 1975 to transistors per chip roughly doubling every ~2 years) is an economic and engineering observation, not a law of physics.</p></div>
+
+<h3>3. Wafer testing, dicing, packaging, and final test — and what is inside your Arduino chip</h3>
+<p>When a wafer finishes all its FEOL and BEOL steps, it looks like a glittering rainbow grid of hundreds or thousands of identical chips. You still cannot plug it into a breadboard. Four post-fab steps turn that wafer into usable chips:</p>
+<ol>
+  <li><strong>Wafer probing (wafer sort):</strong> Packaging is expensive, so factories never waste a package on a dead die. An automated prober lowers a card of microscopic needles onto each die's test pads, powers it up, and runs built-in tests. Good and bad dies are logged into a digital <em>wafer map</em>.</li>
+  <li><strong>Binning (grading partially working dies):</strong> What if an 8-core processor has a tiny dust defect inside just one core, while the other 7 cores work flawlessly? Throwing the whole die away would destroy profits. Instead, factories blow tiny one-time programmable switches called <strong>eFuses</strong> (electronic fuses) to permanently disable the faulty core (and sometimes one more to keep symmetry), and sell that same piece of silicon as a cheaper 6-core model!</li>
+  <li><strong>Dicing:</strong> The wafer is mounted onto a sticky frame tape and sliced along the scribe lines with a diamond saw or laser into separate rectangular dies.</li>
+  <li><strong>Packaging and final test:</strong> A pick-and-place arm lifts each good die onto a metal <strong>leadframe</strong> or miniature circuit substrate. Hair-thin gold or copper wires (<strong>wire bonding</strong>) — or tiny solder balls underneath the die (<strong>flip-chip</strong>) — connect the die's microscopic pads to the outside pins. Molten epoxy plastic is moulded around it, the chip model is laser-etched on top, and the packaged chip passes a final electrical and thermal test.</li>
+</ol>
+
+<p>Let us simulate wafer testing and <strong>eFuse binning</strong> in standard C — the exact language you will use to write embedded firmware later in this course. Before running the code, look at three embedded-C essentials used inside it:</p>
+<ul>
+  <li><code>uint8_t</code> (from <code>&lt;stdint.h&gt;</code>): an unsigned integer that is <em>guaranteed</em> to be exactly 8 bits wide (values 0 to 255). Here each of the 8 bits represents one CPU core (<code>1</code> = good, <code>0</code> = defective).</li>
+  <li><code>(mask &gt;&gt; i) &amp; 1U</code>: shifts bit <code>i</code> right into position 0 and masks it with <code>1</code> to check whether core <code>i</code> is working.</li>
+  <li><code>enabled |= (uint8_t)(1U &lt;&lt; i)</code>: turns bit <code>i</code> ON (sets it to <code>1</code>) in the active eFuse mask without disturbing the other bits.</li>
+</ul>
+
+<pre><code class="language-c"><span class="tok-comment">/* 04-binning-sim.c
+ * Simulate wafer testing and eFuse binning on 8-core dies using bit masks.
+ * Compile: cc -std=c11 -Wall -O2 -o 04-binning-sim 04-binning-sim.c
+ */</span>
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+
+static int count_good_cores(uint8_t mask) {
+    int count = 0;
+    for (int i = 0; i &lt; 8; i++) {
+        if ((mask &gt;&gt; i) &amp; 1U) {
+            count++;
+        }
+    }
+    return count;
+}
+
+static uint8_t fuse_to_target(uint8_t raw_mask, int target_cores) {
+    uint8_t enabled = 0;
+    int kept = 0;
+    for (int i = 0; i &lt; 8 &amp;&amp; kept &lt; target_cores; i++) {
+        if ((raw_mask &gt;&gt; i) &amp; 1U) {
+            enabled |= (uint8_t)(1U &lt;&lt; i);
+            kept++;
+        }
+    }
+    return enabled;
+}
+
+static void print_bits8(uint8_t v) {
+    for (int i = 7; i &gt;= 0; i--) {
+        putchar(((v &gt;&gt; i) &amp; 1U) ? '1' : '0');
+    }
+}
+
+int main(void) {
+    <span class="tok-comment">/* Six 8-core dies after wafer probing: bit 1 = healthy core, bit 0 = defective */</span>
+    const uint8_t wafer_dies[6] = {
+        0xFF, <span class="tok-comment">/* 11111111: all 8 cores healthy */</span>
+        0xFD, <span class="tok-comment">/* 11111101: core 1 defective */</span>
+        0xDB, <span class="tok-comment">/* 11011011: cores 2 and 5 defective */</span>
+        0x7E, <span class="tok-comment">/* 01111110: cores 0 and 7 defective */</span>
+        0x35, <span class="tok-comment">/* 00110101: only 4 healthy cores */</span>
+        0x11, <span class="tok-comment">/* 00010001: only 2 healthy cores */</span>
+    };
+
+    printf("=== Wafer Test &amp; eFuse Binning Simulation (8-core Die Example) ===&#92;n");
+    printf("Die | Raw Mask | Good | Assigned Bin    | Active eFuse Mask&#92;n");
+    printf("----+----------+------+-----------------+------------------&#92;n");
+
+    for (int d = 0; d &lt; 6; d++) {
+        uint8_t raw = wafer_dies[d];
+        int good = count_good_cores(raw);
+        const char *bin_name = "SCRAP (discard)";
+        uint8_t final_mask = 0x00;
+
+        if (good == 8) {
+            bin_name = "Tier-A 8-core";
+            final_mask = fuse_to_target(raw, 8);
+        } else if (good &gt;= 6) {
+            bin_name = "Tier-B 6-core";
+            final_mask = fuse_to_target(raw, 6);
+        } else if (good &gt;= 4) {
+            bin_name = "Tier-C 4-core";
+            final_mask = fuse_to_target(raw, 4);
+        }
+
+        printf("#%02d | ", d + 1);
+        print_bits8(raw);
+        printf(" | %4d | %-15s | ", good, bin_name);
+        print_bits8(final_mask);
+        printf(" (0x%02X)&#92;n", final_mask);
+    }
+    return 0;
+}</code></pre>
+
+<div class="out">=== Wafer Test &amp; eFuse Binning Simulation (8-core Die Example) ===
+Die | Raw Mask | Good | Assigned Bin    | Active eFuse Mask
+----+----------+------+-----------------+------------------
+#01 | 11111111 |    8 | Tier-A 8-core   | 11111111 (0xFF)
+#02 | 11111101 |    7 | Tier-B 6-core   | 01111101 (0x7D)
+#03 | 11011011 |    6 | Tier-B 6-core   | 11011011 (0xDB)
+#04 | 01111110 |    6 | Tier-B 6-core   | 01111110 (0x7E)
+#05 | 00110101 |    4 | Tier-C 4-core   | 00110101 (0x35)
+#06 | 00010001 |    2 | SCRAP (discard) | 00000000 (0x00)</div>
+
+<p>Look at Die #02: one faulty core did not send it to the rubbish bin — the eFuse mask turned off the broken core <em>plus one perfectly good core</em>, rescuing it as a reliable <code>Tier-B 6-core</code> part (<code>0x7D</code>). Why disable a healthy core? Because the Tier-B bin sells exactly 6 cores (every unit of that SKU must behave identically), so a die with 7 good cores still has one locked off to reach the 6-core configuration. This is a simplified model: real vendors choose cores in pairs or clusters. Only Die #06, with just 2 healthy cores left, is scrapped.</p>
+
+<p><strong>Inside your Arduino chip (bridging from IOT102 2.2):</strong> You already learned in <a href="/courses/internet-of-things/learn?lessonSlug=iot102-atmega328">IOT102 Lesson 2.2</a> that the ATmega328P on an Arduino UNO R3 has 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, a 16 MHz clock, 14 digital pins, and a 10-bit ADC (source: Microchip ATmega328P datasheet and Arduino UNO R3 docs). Physically, if you dissolved the black plastic of its 28-pin <strong>DIP-28</strong> (Dual In-line Package) shell, you would find that the actual silicon die at the centre is tiny compared with the plastic body. Thin bond wires radiate outward from tiny metal pads on the die to the metal leadframe, which emerges as the 28 legs plugged into the UNO socket. When your code sets bit <code>PB5</code> of register <code>PORTB</code> to <code>1</code>, transistors inside that tiny silicon die connect physical pin 19 of the DIP-28 package to 5 V — which the copper trace on the Arduino UNO PCB routes to header pin <strong>D13</strong> and the built-in LED. On smaller Arduino clones that use a flat square <strong>TQFP-32</strong> surface-mount package, it is the <em>same silicon die inside</em>, just sealed in a smaller, flatter package! <strong>Physical pin numbers depend on the package:</strong> PB5/SCK is pin 19 on DIP-28 but pin 17 on TQFP-32; the names PB5 and D13 do not change.</p>
+
+
+<div class="pitfall co-tieu-de"><p><strong>Trap — Electrostatic discharge (ESD) from your fingertips can silently kill a chip.</strong> Inside a modern chip, the insulating oxide layer of a MOSFET gate can be only a few atoms thick. Walking across a room or sliding a chair builds up static electricity on your body. When your bare finger touches an exposed microcontroller pin on a borrowed university kit, a tiny invisible spark — far below the voltage you can even feel — can punch a microscopic hole through that gate oxide. Sometimes the chip dies immediately; worse, sometimes it suffers "latent damage" and glitches randomly weeks later during your final project demo. <strong>How to prevent it:</strong> touch a grounded metal surface (such as a metal PC case or table frame) before handling boards, hold circuit boards by their edges rather than touching chip pins, and store loose chips in antistatic (ESD) bags or conductive foam. Holding a board by its edges is not enough on its own: ground yourself <em>first</em>, then pick it up. At a proper bench, wear an ESD wrist strap and work on an antistatic mat. The strap connects to ground through about 1 MΩ, not a direct wire, so that if you accidentally touch a live supply the current is limited to a harmless level.</p></div>
+
+<h3>4. Fabs, the global supply chain, and why chips are expensive and hard to make</h3>
+<p>No single company and no single country makes an advanced microchip alone. Modern semiconductors depend on one of the most intricate global supply chains ever built:</p>
+
+<div class="lz-map">
+  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">EDA software &amp; IP cores</div><div class="lz-nsub">Specialised design software (Synopsys, Cadence) and reusable processor blueprints (such as ARM cores) used to draw and verify billion-transistor layouts before manufacturing.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Fabless design companies</div><div class="lz-nsub">Companies that design chips without owning factories (such as Apple, NVIDIA, Qualcomm, AMD, or Espressif for ESP32). They send finalised blueprint files to a foundry.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Equipment &amp; ultra-pure materials</div><div class="lz-nsub">Precision scanners (ASML in the Netherlands for EUV), etching and deposition tools, blank silicon wafers, and ultra-pure chemicals supplied by specialist firms across Europe, Japan, the US, and Asia.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Foundries (Fabs) &amp; IDMs</div><div class="lz-nsub">Pure-play foundries (TSMC, Samsung Foundry, GlobalFoundries, UMC) manufacture chips for fabless customers; Integrated Device Manufacturers (IDMs like Intel, Texas Instruments, Microchip, STMicroelectronics) both design and fabricate many of their own chips.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">OSAT (Assembly &amp; Test)</div><div class="lz-nsub">Outsourced Semiconductor Assembly and Test specialists (ASE, Amkor, and regional assembly/test plants across Southeast Asia, including Intel's assembly and test facility in Ho Chi Minh City) dice wafers, package dies, and run final tests.</div></div></div>
+</div>
+
+<p>Now comes the question every beginner asks: <strong>why does a simple microcontroller cost very little, whereas a laptop CPU or AI GPU can cost hundreds or thousands of dollars?</strong> There are two huge mathematical reasons — and our second C program proves both at once.</p>
+
+<p>Suppose dust particles and microscopic crystal defects land randomly across a wafer at some average rate <code>D0</code> (defects per square centimetre). In semiconductor manufacturing, a classic first-order formula called the <strong>Poisson yield model</strong> estimates the fraction of dies that escape getting hit by a killer defect: <code>Yield = exp(-Area * D0)</code>, with <code>Area</code> in cm² (the area of one <em>die</em>, not of the wafer) and <code>D0</code> in defects/cm². <strong>Worked by hand:</strong> a 22 × 22 mm die is 2.2 cm × 2.2 cm = 4.84 cm²; with <code>D0 = 0.25</code> the exponent is 4.84 × 0.25 = 1.21, so Yield = e<sup>-1.21</sup> ≈ 0.30, i.e. only about 30% of such dies are defect-free. Notice the exponential decay! A larger die does not just fit fewer copies onto a 300 mm wafer — it is also <em>a much bigger target</em> for random defects.</p>
+
+<p>Look at <code>02-yield-model.c</code> below. Notice two more everyday embedded-C patterns: <code>typedef struct { ... } DieSpec;</code> groups related fields for one chip into a clean record, and passing a pointer <code>const DieSpec *spec</code> lets the function read the struct via <code>spec-&gt;die_w_mm</code> without copying the whole struct into limited RAM. The defect density (<code>0.25 defects/cm2</code>) and wafer cost (<code>10,000 normalised units</code>) are <em>illustrative model assumptions</em>, while the gross die counts come directly from our real run of <code>01-wafer-die-count.mjs</code>:</p>
+
+<pre><code class="language-c"><span class="tok-comment">/* 02-yield-model.c
+ * Simulate manufacturing yield (Poisson model) with an assumed defect density D0.
+ * Compile: cc -std=c11 -Wall -O2 -o 02-yield-model 02-yield-model.c -lm
+ */</span>
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+
+typedef struct {
+    const char *name;
+    double die_w_mm;
+    double die_h_mm;
+    int gross_dies; <span class="tok-comment">/* full dies from our 300 mm wafer geometry model */</span>
+} DieSpec;
+
+static double poisson_yield(const DieSpec *spec, double defect_density_per_cm2) {
+    <span class="tok-comment">/* Convert area from mm^2 to cm^2: 1 cm^2 = 100 mm^2 */</span>
+    double area_cm2 = (spec-&gt;die_w_mm * spec-&gt;die_h_mm) / 100.0;
+    return exp(-area_cm2 * defect_density_per_cm2);
+}
+
+int main(void) {
+    const double defect_density = 0.25;     <span class="tok-comment">/* assumed: 0.25 defects / cm^2 */</span>
+    const double wafer_cost_units = 10000.0;<span class="tok-comment">/* normalised wafer cost = 10,000 units */</span>
+
+    const DieSpec chips[] = {
+        {"Small MCU (2.5x2.5mm)",     2.5,  2.5, 9805},
+        {"Wi-Fi MCU (5.0x5.0mm)",     5.0,  5.0, 2493},
+        {"Mobile SoC (10x10mm)",     10.0, 10.0,  597},
+        {"Large Die (22x22mm)",      22.0, 22.0,  113},
+    };
+    const int n = (int)(sizeof(chips) / sizeof(chips[0]));
+
+    printf("=== Poisson Yield &amp; Relative Cost Model (D0 = %.2f defects/cm^2) ===&#92;n",
+           defect_density);
+    printf("%-23s | %10s | %7s | %9s | %14s&#92;n",
+           "Chip Example", "Area (cm2)", "Yield", "Good Dies", "Cost/Good Die");
+    printf("------------------------+------------+---------+-----------+---------------&#92;n");
+
+    for (int i = 0; i &lt; n; i++) {
+        const DieSpec *c = &amp;chips[i];
+        double area_cm2 = (c-&gt;die_w_mm * c-&gt;die_h_mm) / 100.0;
+        double y = poisson_yield(c, defect_density);
+        double good_dies = c-&gt;gross_dies * y;
+        double unit_cost = wafer_cost_units / good_dies;
+        printf("%-23s | %10.2f | %6.1f%% | %9.1f | %8.2f units&#92;n",
+               c-&gt;name, area_cm2, y * 100.0, good_dies, unit_cost);
+    }
+    return 0;
+}</code></pre>
+
+<div class="out">=== Poisson Yield &amp; Relative Cost Model (D0 = 0.25 defects/cm^2) ===
+Chip Example            | Area (cm2) |   Yield | Good Dies |  Cost/Good Die
+------------------------+------------+---------+-----------+---------------
+Small MCU (2.5x2.5mm)   |       0.06 |   98.4% |    9653.0 |     1.04 units
+Wi-Fi MCU (5.0x5.0mm)   |       0.25 |   93.9% |    2342.0 |     4.27 units
+Mobile SoC (10x10mm)    |       1.00 |   77.9% |     464.9 |    21.51 units
+Large Die (22x22mm)     |       4.84 |   29.8% |      33.7 |   296.77 units</div>
+
+<p>Pause and appreciate what that real calculation just revealed. Moving from the tiny 2.5 × 2.5 mm MCU to the large 22 × 22 mm die increases the area by ~77× — yet the cost per working die explodes by roughly <strong>285×</strong> (from 1.04 units to 296.77 units)! Why? Because the large die gets hit twice: first, far fewer dies fit inside the 300 mm circle (113 vs 9,805), and second, its survival rate collapses from <strong>98.4%</strong> down to <strong>29.8%</strong>. <em>What if one stray particle lands during exposure?</em> On the tiny MCU wafer it kills one chip out of nearly ten thousand; on the giant die wafer it wipes out a huge, expensive piece of silicon. Add the multi-billion-dollar cost of building an advanced fab, cleanrooms far cleaner than hospital operating theatres, EUV scanners, and wafer cycle times spanning months across hundreds of process steps — and you understand why chips are among the hardest things humanity manufactures.</p>
+
+<div class="callout warn"><strong>Real-world incident — The 2020–2023 global chip shortage.</strong> When the COVID-19 pandemic struck in 2020, demand for laptops, servers, and home electronics surged while many automakers slashed chip orders expecting car sales to fall. When car demand rebounded quickly, foundry capacity was already booked solid. Because a single wafer lot takes months to complete and building a new fab takes years, automakers had to idle assembly lines and even ship vehicles missing certain electronic features. Meanwhile, embedded engineers and students felt the shock directly: common microcontrollers (such as popular STM32 families) and development boards became scarce and sharply more expensive for many quarters. <strong>Lesson:</strong> in hardware engineering, chip supply and lead time are engineering constraints, not just purchasing details.</div>
+
+<div class="callout danger"><strong>Security &amp; hardware reality — Counterfeit chips and decapping.</strong> During shortages — or when students hunt for ultra-cheap parts from unverified marketplaces — <strong>counterfeit (remarked) chips</strong> appear: shady resellers sand off the original label on an older, cheaper, or salvaged chip and laser-engrave a pricier part number onto the plastic package. You solder it in and spend days debugging bizarre timing or memory failures that are not your code's fault. On the attacker side, physical adversaries can also dissolve a chip's plastic package with acid (<strong>decapping</strong>) to inspect the silicon die under a microscope or probe unprotected memory. <strong>How to defend:</strong> buy parts for serious projects from authorised distributors, verify behaviour against the official datasheet, and on commercial IoT products use chips with flash encryption and secure boot (covered in <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-14-1-be-mat-tan-cong">Lesson 14.1</a> and <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-14-3-secure-boot">Lesson 14.3</a>).</div>
+
+<h3>🔌 Try it in a simulator</h3>
+<p>Wafer fabrication itself is a chemical and optical process that circuit simulators cannot run — which is why we used the four real Node.js and C models above to inspect wafer geometry, Rayleigh resolution, binning, and Poisson yield. Now let us connect the <strong>packaging and pinout</strong> layer directly to the Arduino UNO you know from IOT102, right inside your browser with zero hardware needed.</p>
+
+<p>Open a new Arduino UNO project in <strong>Wokwi</strong> at <a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">https://wokwi.com/projects/new/arduino-uno</a> (note: Wokwi lets you create and run a new simulation immediately with no login required; you only need an account if you want to save or share projects). Wire one external LED to pin 13 so you can watch the exact path from silicon die pad → DIP-28 physical pin 19 → UNO header D13:</p>
+
+<table>
+  <thead><tr><th>Component</th><th>From pin</th><th>To pin (Arduino UNO)</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>Resistor (220 Ω)</td><td>Terminal 1</td><td>UNO pin <code>13</code></td><td>Limits LED current so neither the LED nor the die pin burns</td></tr>
+    <tr><td>LED (Red)</td><td>Anode (longer / bent leg)</td><td>Resistor Terminal 2</td><td>Positive side of the LED</td></tr>
+    <tr><td>LED (Red)</td><td>Cathode (flat edge leg)</td><td>UNO <code>GND</code></td><td>Return path to ground</td></tr>
+  </tbody>
+</table>
+
+<p>Paste the sketch below into Wokwi and click the green Play button <em>(this firmware runs on Wokwi or a real Arduino UNO board — see the wiring table above; the sketch uses <code>digitalWrite</code>; <code>PORTB |= (1&lt;&lt;PB5);</code> is the equivalent direct register write, the same kind of bit-mask operation you saw in <code>04-binning-sim.c</code>)</em>:</p>
+
+<pre><code class="language-cpp"><span class="tok-comment">// Connect silicon die (PB5) -&gt; DIP-28 physical pin 19 -&gt; Arduino UNO D13</span>
+<span class="tok-comment">// Runs on Wokwi (https://wokwi.com/projects/new/arduino-uno) or real UNO</span>
+
+const int LED_PIN = 13;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+  Serial.println("ATmega328P mapping: Die pad PB5 -&gt; Wire bond -&gt; DIP-28 pin 19 -&gt; UNO D13");
+}
+
+void loop() {
+  <span class="tok-comment">// Toggle bit 5 of PORTB (PB5) via standard Arduino API</span>
+  <span class="tok-comment">// Equivalent register write: PORTB |= (1&lt;&lt;PB5);   (set bit 5)</span>
+  digitalWrite(LED_PIN, HIGH);
+  Serial.println("PB5 = 1 (5V on DIP-28 pin 19 / UNO D13) -&gt; LED ON");
+  delay(500);
+
+  <span class="tok-comment">// Equivalent register write: PORTB &amp;= ~(1&lt;&lt;PB5);  (clear bit 5)</span>
+  digitalWrite(LED_PIN, LOW);
+  Serial.println("PB5 = 0 (0V on DIP-28 pin 19 / UNO D13) -&gt; LED OFF");
+  delay(500);
+}</code></pre>
+
+<p><strong>What you will see:</strong> Both your external red LED and the tiny yellow <code>L</code> LED on the Arduino UNO blink together every half second, while the Serial Monitor prints each <code>PB5</code> state change. Zoom in on the long black 28-pin chip on the simulated UNO board: that is the ATmega328P DIP-28 package whose inside structure you just studied. If you later borrow an UNO kit from the FPTU library, inspect that chip in person — some boards use the socketed DIP-28 package and others use the flat square TQFP-32 package, yet both wrap the exact same silicon die.</p>
+
+<h3>How companies do this</h3>
+<p>In the chip industry, turning a design into silicon follows a strict pipeline: hardware engineers write the chip logic in a hardware description language (such as Verilog or SystemVerilog), verify it heavily in simulation, lay out every transistor and metal wire into a blueprint file format called <strong>GDSII</strong>, and send it to a foundry in a milestone called <strong>tape-out</strong>. Because a single set of advanced photomasks is hugely expensive and a wafer run takes months, you cannot "hotfix" a silicon bug the way you patch a web app.</p>
+
+<p>On the product side — where firmware and IoT engineers work — understanding chip manufacturing changes two daily habits:</p>
+<ul>
+  <li><strong>Always read the Silicon Errata alongside the datasheet:</strong> Every real chip family occasionally ships with subtle silicon bugs discovered after tape-out. Manufacturers publish an <em>Errata Sheet</em> listing each bug by silicon revision and explaining the firmware workaround.</li>
+  <li><strong>Review supply-chain risk (BOM review):</strong> Before committing a company product to a microcontroller, hardware leads check whether multiple packages or pin-compatible second-source chips exist so a future shortage cannot halt production.</li>
+</ul>
+
+<div class="note-ct"><strong>Web vs silicon mindset (thinking of cuongthai.com):</strong> When you spot a bug in your Express API or Next.js frontend on cuongthai.com, you edit the code, rebuild the Docker container, and redeploy in minutes. In silicon, a single wiring mistake discovered after tape-out can cost millions and months to fix with new masks — which is why firmware engineers often write small software workarounds documented in a chip's Silicon Errata rather than waiting for a new chip revision.</div>
+
+<h3>What interviewers will ask</h3>
+<ol>
+  <li><strong>"Does a '3 nm' process mean each transistor is 3 nanometres wide?"</strong><br /><em>Short answer:</em> No. Modern node names like 7 nm, 5 nm, and 3 nm are commercial marketing names indicating successive generations of density and efficiency, not an exact physical dimension of a transistor feature.</li>
+  <li><strong>"Why are big desktop/AI chips dramatically more expensive per chip than tiny microcontrollers?"</strong><br /><em>Short answer:</em> Two compounding factors: far fewer large dies fit on a 300 mm round wafer (with higher edge waste), and by the Poisson yield model a larger area has an exponentially higher probability of catching a random killer defect — slashing good dies per wafer.</li>
+  <li><strong>"What is binning, and why does a vendor sell the same die under several SKUs?"</strong><br /><em>Short answer:</em> One wafer yields dies with different quality: some have every core working, some have a broken core, some only reach lower clocks. After testing, the vendor sorts (bins) them by working core count and maximum stable clock, and blows eFuses to permanently disable faulty or surplus cores and lock the configuration. The same die is then sold as, e.g., 8-core, 6-core or a lower-clock SKU, so partly defective dies still earn revenue instead of being scrapped. (Die = the bare silicon piece cut from the wafer; package = the die plus bond wires and protective shell; wafer = the whole disc that holds hundreds of dies.)</li>
+  <li><strong>"Your firmware looks completely right, the PCB wiring checks out, yet a peripheral on the microcontroller still misbehaves. What official vendor document should you check next?"</strong><br /><em>Short answer:</em> The chip's <strong>Silicon Errata</strong> sheet for your exact silicon revision — known hardware bugs and official software workarounds are listed there.</li>
+</ol>
+
+<h3>🧪 Practice (15–20 min)</h3>
+<div class="callout ok">
+<ol>
+  <li>Open a terminal in the lesson workspace and run the wafer geometry model: <code>node chay/emb-0-1-chip-lam-the-nao/01-wafer-die-count.mjs</code>. Then add a fifth entry in <code>examples</code> for a <code>15.0 x 15.0</code> mm die and observe how both <code>Full Dies</code> and <code>Area Used</code> change.</li>
+  <li>Compile and run the Poisson yield model in C: <code>cc -std=c11 -Wall -O2 -o chay/emb-0-1-chip-lam-the-nao/02-yield-model chay/emb-0-1-chip-lam-the-nao/02-yield-model.c -lm</code> and run it. Next, double <code>defect_density</code> from <code>0.25</code> to <code>0.50</code>, recompile, and compare how hard the <code>Large Die (22x22mm)</code> yield drops compared with the <code>Small MCU (2.5x2.5mm)</code>.</li>
+  <li>Run <code>node chay/emb-0-1-chip-lam-the-nao/03-litho-resolution.mjs</code> and compile/run <code>chay/emb-0-1-chip-lam-the-nao/04-binning-sim.c</code>. In <code>04-binning-sim.c</code>, add a 7th die with hex value <code>0xBF</code> to <code>wafer_dies</code> and predict which bin and active eFuse mask it receives before running.</li>
+  <li>Build and run the Wokwi Arduino UNO LED sketch from the 🔌 section above and verify that both the external LED and onboard <code>L</code> LED blink while the Serial Monitor prints <code>PB5</code>.</li>
+</ol>
+<p><strong>Done when:</strong> you can explain from your own terminal outputs why doubling defect density barely hurts the 2.5 × 2.5 mm MCU yet devastates the 22 × 22 mm die, you correctly predicted the bin for <code>0xBF</code> (7 good cores → <code>Tier-B 6-core</code>), and your Wokwi LED blinks in sync with the Serial Monitor.</p>
+</div>
+
+<h3>🗂 Key terms</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Wafer</span><span class="v">A thin, mirror-polished disc sliced from a single-crystal silicon ingot (typically 300 mm across for advanced chips).</span></div>
+  <div class="kv"><span class="k">Die</span><span class="v">One individual rectangular integrated circuit cut from a wafer before packaging.</span></div>
+  <div class="kv"><span class="k">Photolithography</span><span class="v">Printing microscopic circuit patterns onto light-sensitive photoresist using ultraviolet light through a photomask.</span></div>
+  <div class="kv"><span class="k">DUV / EUV</span><span class="v">Deep Ultraviolet (193 nm ArF) and Extreme Ultraviolet (13.5 nm, ASML scanners) light sources used to shrink printed features.</span></div>
+  <div class="kv"><span class="k">Doping</span><span class="v">Implanting controlled impurity atoms (such as phosphorus or boron) into silicon to create n-type and p-type regions.</span></div>
+  <div class="kv"><span class="k">Yield</span><span class="v">The percentage of dies on a wafer that pass testing and work properly; drops rapidly as die area or defect density grows.</span></div>
+  <div class="kv"><span class="k">Binning</span><span class="v">Testing and sorting dies by working cores or speed — using eFuses to disable faulty parts and sell lower tiers instead of scrapping them.</span></div>
+  <div class="kv"><span class="k">ESD</span><span class="v">Electrostatic Discharge — a tiny static spark from a human hand that can puncture microscopic transistor insulation inside a chip.</span></div>
+</div>
+
+<h3>📌 Summary</h3>
+<ul>
+  <li>Chips begin as quartz sand (<code>SiO2</code>), reduced to metallurgical silicon, purified via the Siemens process, pulled into a single-crystal ingot (Czochralski method), and sliced into mirror-flat wafers (300 mm for advanced processes).</li>
+  <li>Photolithography (193 nm DUV and 13.5 nm EUV), etching, ion-implantation doping (FEOL), and stacked copper wiring (BEOL) build a multi-storey microscopic city of switches one layer at a time.</li>
+  <li>Modern node names like "7 nm" or "3 nm" are commercial generation labels, not literal transistor measurements; Moore's Law is an economic–engineering trend, not a law of physics.</li>
+  <li>After fabrication, wafers are probed, binned (disabling faulty cores with eFuses), diced into individual dies, wire-bonded or flip-chip mounted into protective packages, and tested again — inside an Arduino UNO's black DIP-28 shell sits a tiny ATmega328P silicon die.</li>
+  <li>Chipmaking spans a fragile global supply chain (EDA, fabless designers, ASML and material suppliers, foundries, OSATs), and large dies cost exponentially more because fewer fit per wafer and random defects hit larger areas far harder.</li>
+  <li>Now that you know how silicon switches are physically manufactured, the next mystery is how simple on/off switches add numbers and run your code — continue straight to <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-2-vi-sao-chip-tinh-duoc">Lesson 0.2 — Why a chip can compute</a> (or cross-read <a href="/courses/computer-organization-and-architecture">CEA201 Computer Organization &amp; Architecture</a> for the university theory angle).</li>
+</ul>
+
+<a class="link-card" href="https://www.asml.com/en/technology" target="_blank" rel="noopener">
+  <span class="lc-ico">🔬</span>
+  <span class="lc-body"><span class="lc-title">ASML — Lithography Technology Overview</span><span class="lc-sub">Official explanation of how DUV and EUV lithography scanners print nanometre-scale patterns on silicon wafers.</span></span>
+</a>
+<a class="link-card" href="https://www.microchip.com/en-us/product/atmega328p" target="_blank" rel="noopener">
+  <span class="lc-ico">📄</span>
+  <span class="lc-body"><span class="lc-title">Microchip — ATmega328P Product Page</span><span class="lc-sub">Official manufacturer page for the Arduino UNO chip, including its datasheet, package options (DIP-28, TQFP-32), and silicon errata.</span></span>
+</a>
+<a class="link-card" href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">
+  <span class="lc-ico">⚡</span>
+  <span class="lc-body"><span class="lc-title">Arduino UNO R3 — Official Hardware Documentation</span><span class="lc-sub">Pinout diagram and hardware specifications linking the packaged ATmega328P pins to the UNO board headers.</span></span>
+</a>
+<a class="link-card" href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-2-vi-sao-chip-tinh-duoc">
+  <span class="lc-ico">➡️</span>
+  <span class="lc-body"><span class="lc-title">Next lesson: 0.2 — Why a chip can compute</span><span class="lc-sub">From a single electric switch to MOSFETs, logic gates, binary adders, memory, and a working CPU.</span></span>
+</a>
+</div>
+
+<div class="ml-vi">
+<span class="eyebrow">Mục 0 · Bài 0.1 · Từ cát tới silic</span>
+<h2>Mọi con chip đều bắt đầu từ cát thạch anh — và trở thành một thành phố nhiều tầng của hàng tỷ công tắc</h2>
+<p class="lead">Hãy nhìn kỹ miếng nhựa đen hình chữ nhật nằm giữa board Arduino UNO — con vi điều khiển ATmega328P mà bạn đã gặp ở <a href="/courses/internet-of-things/learn?lessonSlug=iot102-arduino-uno">IOT102 Bài 2.1</a> và <a href="/courses/internet-of-things/learn?lessonSlug=iot102-atmega328">Bài 2.2</a>. Gần như toàn bộ miếng nhựa đen đó chỉ là lớp vỏ bảo vệ và các chân kim loại. Ẩn ở chính giữa nó là một mảnh silic bé xíu cỡ vài milimet, được tinh luyện từ cát thạch anh bình thường rồi điêu khắc bằng ánh sáng cực tím. Trong bài này, bạn sẽ đi trọn hành trình từ hạt cát tới con chip hoàn chỉnh, tự chạy 4 mô phỏng số thật ngay trên máy tính để thấy vì sao chip lớn đắt gấp hàng trăm lần vi điều khiển nhỏ, và nối kiến thức nhà máy bán dẫn về đúng các chân cắm trên Arduino.</p>
+
+<p>Nếu bạn chưa từng học hoá học hay vật lý bán dẫn, cứ yên tâm. Mọi công đoạn vật lý dưới đây đều có liên tưởng đời thường, và mọi thuật ngữ tiếng Anh đều được giải nghĩa tiếng Việt ngay lần đầu xuất hiện. Bạn <strong>chưa cần phần cứng thật</strong> — cả bốn chương trình tính toán chạy ngay bằng Node.js hoặc trình biên dịch C trên máy tính của bạn, còn bài kiểm tra sơ đồ chân chạy trên Wokwi ngay trên trình duyệt.</p>
+
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">Chặng 1</span><span class="lz-t">Cát thành silic tinh khiết</span><span class="lz-d">Cát thạch anh (SiO2) được khử bằng cacbon trong lò hồ quang điện, rồi tinh chế hoá học theo quy trình Siemens thành silic cấp điện tử.</span></div>
+  <div class="lz-step"><span class="lz-k">Chặng 2</span><span class="lz-t">Thỏi đơn tinh thể &amp; wafer</span><span class="lz-d">Silic nóng chảy được kéo thành một trụ đơn tinh thể hoàn hảo (phương pháp Czochralski), cắt lát mỏng và mài bóng như gương thành đĩa wafer tròn (phổ biến 300 mm cho chip tiên tiến).</span></div>
+  <div class="lz-step"><span class="lz-k">Chặng 3</span><span class="lz-t">Tạo transistor (FEOL)</span><span class="lz-d">Quang khắc (DUV hoặc EUV), khắc ăn mòn và cấy ion pha tạp tạo ra hàng triệu tới hàng tỷ công tắc siêu nhỏ trực tiếp trên bề mặt wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Chặng 4</span><span class="lz-t">Đi dây kim loại (BEOL)</span><span class="lz-d">Hàng chục tầng dây đồng cách điện được đắp chồng lên trên tầng transistor như mạng lưới cầu vượt nhiều tầng để nối mạch lại với nhau.</span></div>
+  <div class="lz-step"><span class="lz-k">Chặng 5</span><span class="lz-t">Kiểm wafer &amp; cắt die</span><span class="lz-d">Kim dò siêu nhỏ kiểm tra từng ô die hình chữ nhật ngay trên đĩa wafer, đánh dấu hoặc phân hạng vùng lỗi, rồi lưỡi cưa chính xác cắt rời từng mảnh die.</span></div>
+  <div class="lz-step"><span class="lz-k">Chặng 6</span><span class="lz-t">Đóng gói &amp; kiểm thử cuối</span><span class="lz-d">Mỗi mảnh die sống được nối ra chân kim loại, bọc kín trong vỏ nhựa hoặc gốm để chịu được cầm nắm và hàn mạch, rồi kiểm tra lần cuối trước khi xuất xưởng.</span></div>
+</div>
+
+<h3>1. Từ cát thạch anh tới thỏi đơn tinh thể và đĩa wafer</h3>
+<p>Vì sao chip lại bắt đầu từ cát? Vì cát thạch anh (<em>quartz sand</em>) chứa rất nhiều <strong>silic điôxít</strong> (<code>SiO2</code>) — một nguyên tử silic gắn với hai nguyên tử oxy. Silic là nguyên tố phổ biến thứ hai trong vỏ Trái Đất, và quan trọng hơn, nó là một chất <strong>bán dẫn</strong> (<em>semiconductor</em>): vật liệu có thể điều khiển để lúc thì chặn dòng điện, lúc thì cho dòng điện chạy qua bằng cách pha thêm lượng cực nhỏ nguyên tố khác và đặt điện áp lên nó (Chương 3, <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-3-1-silic-pha-tap">Bài 3.1</a> sẽ mổ xẻ sâu phần vật lý này).</p>
+
+<p>Để biến đá/cát thạch anh thành đĩa silic làm chip phải qua ba bước tinh luyện và nuôi tinh thể cực kỳ khắt khe:</p>
+<ul>
+  <li><strong>Bước 1 — Silic cấp luyện kim (<em>metallurgical-grade silicon</em>):</strong> Người ta nung thạch anh (<code>SiO2</code>) cùng với cacbon (than, dăm gỗ) trong lò hồ quang điện nhiệt độ cực cao. Cacbon "giật" lấy oxy để bay ra thành khí cacbon monoxit, để lại silic thô. Hãy tưởng tượng giống như xát thóc ra gạo: vỏ trấu đã bỏ đi, trông giống gạo rồi, nhưng vẫn còn lẫn quá nhiều sạn và tạp chất để làm mạch điện tử.</li>
+  <li><strong>Bước 2 — Silic cấp điện tử (<em>electronic-grade silicon</em>) bằng quy trình Siemens:</strong> Để lọc sạch gần như toàn bộ tạp chất, nhà máy cho silic thô phản ứng tạo hợp chất bay hơi <strong>trichlorosilane</strong> (<code>SiHCl3</code>), chưng cất nhiều lần để tách tạp chất, rồi kết tủa lại silic đa tinh thể siêu tinh khiết lên các thanh gia nhiệt. Độ tinh khiết lúc này đạt mức cực cao — trong hàng tỷ nguyên tử silic chỉ cho phép lọt vào một nhúm cực nhỏ nguyên tử lạ.</li>
+  <li><strong>Bước 3 — Kéo thỏi đơn tinh thể bằng phương pháp Czochralski và cắt wafer:</strong> Silic siêu sạch ở bước 2 vẫn gồm vô số hạt tinh thể nhỏ xếp lộn xộn nhiều hướng; khi electron chạy qua ranh giới giữa các hạt tinh thể đó chúng bị tán xạ và làm hỏng đặc tính transistor. Vì vậy, người ta nấu chảy silic trong nồi thạch anh, nhúng một tinh thể mầm (<em>seed crystal</em>) vào mặt chất lỏng, rồi vừa xoay vừa kéo chậm lên trên. Toàn bộ khối silic đông đặc theo đúng trật tự lưới nguyên tử của tinh thể mầm, tạo thành một <strong>thỏi đơn tinh thể</strong> (<em>monocrystalline ingot / boule</em>) hình trụ bóng loáng. Hãy hình dung giống như kéo kẹo mạch nha, nhưng mọi nguyên tử đều tự xếp hàng thẳng tắp thành một mạng tinh thể duy nhất không đứt gãy.</li>
+</ul>
+
+<p>Sau khi nguội, thỏi hình trụ được mài tròn đúng đường kính, cắt bằng cưa dây kim cương thành những lát mỏng như tờ bìa gọi là <strong>wafer</strong> (đĩa silic), rồi đánh bóng hoá-cơ phẳng hơn bất kỳ chiếc gương soi nào trong nhà bạn. Với chip tiên tiến ngày nay, đường kính wafer tiêu chuẩn phổ biến là <strong>300 mm</strong> (to cỡ một chiếc bánh pizza lớn), trong khi nhiều nhà máy làm chip tương tự hoặc công suất vẫn dùng wafer nhỏ hơn như 200 mm.</p>
+
+
+<p>Vì đĩa wafer hình tròn còn mỗi con chip — gọi là <strong>die</strong> (vi mạch trần) — lại hình vuông hoặc chữ nhật, bạn không thể phủ kín toàn bộ mặt đĩa. Nhà máy còn phải chừa một viền mép không in mạch (<em>edge exclusion</em> — vùng loại trừ mép) và các rãnh nhỏ giữa các ô die (<em>scribe line</em> — đường rãnh cưa) để lưỡi cưa đi qua về sau. Hãy tự nhìn tận mắt bài toán hình học này bằng một mô phỏng Node.js chạy thật trên máy tính của bạn.</p>
+
+<p>Mở hoặc chạy tệp <code>chay/emb-0-1-chip-lam-the-nao/01-wafer-die-count.mjs</code> bằng lệnh <code>node</code>. Các con số dưới đây là <em>ví dụ với giả định hình học</em> (wafer 300 mm, viền mép 3,0 mm, rãnh cưa 0,1 mm và bốn cỡ die minh hoạ) để bạn thấy rõ sự đánh đổi:</p>
+
+<pre><code class="language-javascript"><span class="tok-comment">// 01-wafer-die-count.mjs</span>
+<span class="tok-comment">// Mô phỏng xếp die vuông lên đĩa wafer tròn 300 mm (ví dụ với giả định hình học)</span>
+
+const WAFER_DIAMETER_MM = 300;
+const EDGE_EXCLUSION_MM = 3.0; <span class="tok-comment">// vùng mép không in chip (ví dụ giả định)</span>
+const SCRIBE_LINE_MM = 0.1;    <span class="tok-comment">// rãnh lưỡi cưa cắt giữa các die (ví dụ giả định)</span>
+
+function simulateWafer(dieW, dieH) {
+  const usableR = WAFER_DIAMETER_MM / 2 - EDGE_EXCLUSION_MM;
+  const pitchX = dieW + SCRIBE_LINE_MM;
+  const pitchY = dieH + SCRIBE_LINE_MM;
+  const halfCols = Math.ceil(usableR / pitchX);
+  const halfRows = Math.ceil(usableR / pitchY);
+
+  let fullDies = 0;
+  let partialEdgeDies = 0;
+  const grid = [];
+
+  for (let r = -halfRows; r &lt;= halfRows; r++) {
+    let rowStr = '';
+    for (let c = -halfCols; c &lt;= halfCols; c++) {
+      const x0 = c * pitchX - dieW / 2;
+      const y0 = r * pitchY - dieH / 2;
+      const corners = [
+        [x0, y0],
+        [x0 + dieW, y0],
+        [x0, y0 + dieH],
+        [x0 + dieW, y0 + dieH],
+      ];
+      let inside = 0;
+      for (const [x, y] of corners) {
+        if (x * x + y * y &lt;= usableR * usableR) inside++;
+      }
+      if (inside === 4) {
+        fullDies++;
+        rowStr += '#';
+      } else if (inside &gt; 0) {
+        partialEdgeDies++;
+        rowStr += '.';
+      } else {
+        rowStr += ' ';
+      }
+    }
+    if (rowStr.trim().length &gt; 0) grid.push(rowStr.trimEnd());
+  }
+
+  const waferArea = Math.PI * (WAFER_DIAMETER_MM / 2) ** 2;
+  const usedArea = fullDies * dieW * dieH;
+  const utilPct = (usedArea / waferArea) * 100;
+  return { fullDies, partialEdgeDies, utilPct, grid };
+}
+
+const examples = [
+  { name: 'Small MCU (example)', w: 2.5, h: 2.5 },
+  { name: 'Wi-Fi MCU (example)', w: 5.0, h: 5.0 },
+  { name: 'Mobile SoC (example)', w: 10.0, h: 10.0 },
+  { name: 'Large CPU/GPU (example)', w: 22.0, h: 22.0 },
+];
+
+console.log('=== 300 mm Wafer Die-Count Model (example geometry assumptions) ===');
+console.log('Die Type                | Size (mm)   | Full Dies | Edge Cut | Area Used');
+console.log('------------------------+-------------+-----------+----------+----------');
+
+let lastResult = null;
+for (const ex of examples) {
+  const res = simulateWafer(ex.w, ex.h);
+  lastResult = { ex, res };
+  const sizeStr = &#96;&#36;{ex.w.toFixed(1)} x &#36;{ex.h.toFixed(1)}&#96;;
+  console.log(
+    &#96;&#36;{ex.name.padEnd(23)} | &#36;{sizeStr.padEnd(11)} | &#36;{String(res.fullDies).padStart(9)} | &#36;{String(res.partialEdgeDies).padStart(8)} | &#36;{res.utilPct.toFixed(1).padStart(8)}%&#96;
+  );
+}
+
+console.log('&#92;nMap for 22.0 x 22.0 mm dies on 300 mm wafer (# = usable die, . = wasted edge):');
+for (const line of lastResult.res.grid) {
+  console.log('  ' + line);
+}</code></pre>
+
+<div class="out">=== 300 mm Wafer Die-Count Model (example geometry assumptions) ===
+Die Type                | Size (mm)   | Full Dies | Edge Cut | Area Used
+------------------------+-------------+-----------+----------+----------
+Small MCU (example)     | 2.5 x 2.5   |      9805 |      440 |     86.7%
+Wi-Fi MCU (example)     | 5.0 x 5.0   |      2493 |      232 |     88.2%
+Mobile SoC (example)    | 10.0 x 10.0 |       597 |      120 |     84.5%
+Large CPU/GPU (example) | 22.0 x 22.0 |       113 |       56 |     77.4%
+
+Map for 22.0 x 22.0 mm dies on 300 mm wafer (# = usable die, . = wasted edge):
+        ...
+     ....#....
+    ..#######..
+   ..#########..
+   .###########.
+   .###########.
+  ..###########..
+  .#############.
+  ..###########..
+   .###########.
+   .###########.
+   ..#########..
+    ..#######..
+     ....#....
+        ...</div>
+
+<p>Đọc kỹ bảng output đó. Trên CÙNG một đĩa wafer 300 mm, một con vi điều khiển nhỏ cỡ 2,5 × 2,5 mm xếp được tới <strong>9.805</strong> die trọn vẹn, trong khi một bộ xử lý lớn 22 × 22 mm chỉ xếp được đúng <strong>113</strong> die — và nhìn dãy dấu chấm <code>.</code> chạy quanh viền tròn kia: 56 mảnh bị cạnh tròn cắt lẹm buộc phải bỏ đi. Đây mới chỉ là manh mối đầu tiên về giá chip; sang Mục 4 bạn sẽ thấy yếu tố lỗi bụi còn khuếch đại khoảng cách này mạnh hơn nữa.</p>
+
+<h3>2. Quang khắc (DUV, EUV), khắc, pha tạp và kim loại hoá — dựng thành phố vi mô</h3>
+<p>Trước khi bước vào phòng máy quang khắc, vài mốc lịch sử ngắn sẽ giúp bạn hiểu <em>vì sao</em> người ta in chip thay vì hàn tay từng linh kiện. Tháng 12/1947, John Bardeen và Walter Brattain (trong nhóm do William Shockley phụ trách) chế tạo ra chiếc <strong>transistor</strong> (linh kiện bán dẫn đóng ngắt/khuếch đại) tiếp điểm điểm đầu tiên tại Bell Labs — cả ba nhận giải Nobel Vật lý năm 1956. Năm 1958, Jack Kilby (Texas Instruments) tạo ra mạch tích hợp đầu tiên, và năm 1959 Robert Noyce (Fairchild Semiconductor) phát minh ra mạch tích hợp <strong>phẳng</strong> (<em>planar IC</em>) dùng mặt nạ ánh sáng để in hàng loạt linh kiện trên cùng một phiến silic. Cũng trong năm 1959, Mohamed Atalla và Dawon Kahng tại Bell Labs phát minh ra <strong>MOSFET</strong> (transistor hiệu ứng trường kim loại–oxit–bán dẫn) — kiểu công tắc nền tảng của hầu hết chip ngày nay. Tới năm 1971, <strong>Intel 4004</strong> ra đời: vi xử lý thương mại một chip đầu tiên, tích hợp khoảng <strong>2.300 transistor</strong> trên quy trình 10 µm.</p>
+
+<p>Làm sao nhà máy in được hàng triệu tới hàng tỷ công tắc lên một tấm wafer mà không đặt tay từng cái? Câu trả lời là <strong>quang khắc</strong> (<em>photolithography</em> — nghĩa đen là "in lên đá bằng ánh sáng"). Hãy liên tưởng đời thường: quang khắc giống hệt như <strong>in ảnh qua phim âm bản hoặc sơn hình lên tường qua một tấm khuôn tô (stencil) lên lớp keo nhạy sáng</strong>. Bạn phủ đều lên wafer một lớp keo nhạy sáng gọi là <strong>chất cản quang</strong> (<em>photoresist</em>), chiếu ánh sáng cực tím xuyên qua một tấm bản vẽ kính siêu chuẩn gọi là <strong>mặt nạ quang</strong> (<em>photomask / reticle</em>) để thu nhỏ hoa văn xuống hàng nghìn lần, tráng rửa phần keo bị mềm ra, rồi khắc hoặc cấy tạp chất vào đúng chỗ silic lộ thiên. Cả quy trình diễn ra trong <strong>phòng sạch</strong> (<em>cleanroom</em>) lọc bụi liên tục, lặp đi lặp lại hàng chục đến hơn một trăm lần cho từng tầng mạch.</p>
+
+<div class="lz-flow">
+  <div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Phủ màng / Oxy hoá</span><span class="lz-d">Nuôi hoặc phủ một lớp màng siêu mỏng (oxit cách điện SiO2, kim loại hoặc silic đa tinh thể) đều khắp mặt wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 2</span><span class="lz-t">Phủ chất cản quang</span><span class="lz-d">Quay ly tâm để trải đều một lớp dung dịch nhạy sáng (photoresist) lên toàn bộ bề mặt wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 3</span><span class="lz-t">Chiếu sáng (DUV / EUV)</span><span class="lz-d">Máy quét chiếu tia cực tím qua mặt nạ photomask, thu nhỏ bản vẽ lên từng ô die rồi dịch chuyển đều khắp đĩa wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Tráng rửa hiện hình</span><span class="lz-d">Dung dịch tráng rửa hoà tan phần keo đã đổi tính chất, để lộ hoa văn khuôn tô trên mặt wafer.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 5</span><span class="lz-t">Khắc hoặc pha tạp</span><span class="lz-d">Plasma/hoá chất ăn mòn chỗ lộ thiên (khắc), hoặc máy cấy ion bắn nguyên tử tạp chất (phốt pho, bo) vào đúng vùng silic hở.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 6</span><span class="lz-t">Bóc keo &amp; lặp lại</span><span class="lz-d">Rửa sạch lớp keo còn sót, mài phẳng mặt tầng (CMP), rồi lặp lại chu trình này cho tầng mạch tiếp theo.</span></div>
+</div>
+
+<p>Bốn công đoạn kỹ thuật cốt lõi trong vòng lặp trên quyết định cấu trúc bên trong chip:</p>
+<ul>
+  <li><strong>Quang khắc (<em>Photolithography</em>) — DUV và EUV:</strong> Ánh sáng có hiện tượng nhiễu xạ (bẻ cong quanh mép vật cản), nên bạn không thể in nét sắc nhỏ hơn nhiều so với bước sóng ánh sáng — giống như không thể dùng con lăn sơn tường to bản để viết chữ mảnh như sợi tóc. Các nhà máy phổ biến dùng tia cực tím sâu <strong>DUV</strong> (<em>Deep Ultraviolet</em>) laser ArF bước sóng <strong>193 nm</strong>, và có biến thể <strong>ngâm nước</strong> (<em>immersion lithography</em> — cho một lớp nước siêu tinh khiết vào khe giữa thấu kính cuối và wafer để tăng độ nét). Với chip tiên tiến nhất, ngành bán dẫn buộc phải chuyển sang tia cực tím cực ngắn <strong>EUV</strong> (<em>Extreme Ultraviolet</em>) bước sóng <strong>13,5 nm</strong> — ngắn hơn gấp mười bốn lần! Vì tia 13,5 nm bị cả thuỷ tinh lẫn không khí hấp thụ sạch, buồng máy EUV phải hút chân không và dẫn tia bằng hệ gương phản xạ siêu phẳng thay cho thấu kính. Hiện nay trên toàn thế giới, chỉ duy nhất hãng <strong>ASML</strong> (Hà Lan) sản xuất được máy quét EUV thương mại.</li>
+  <li><strong>Khắc (<em>Etching</em>):</strong> Dùng hoá chất ướt hoặc khí ion hoá (<strong>khắc khô bằng plasma</strong> — <em>dry etching</em>) để ăn mòn chính xác các vùng không được keo che phủ, tạo thành rãnh, trụ và lỗ tiếp xúc cỡ nanomet.</li>
+  <li><strong>Pha tạp (<em>Doping / Ion implantation</em>):</strong> Silic tinh khiết dẫn điện rất kém. Nhà máy dùng máy gia tốc bắn có kiểm soát các nguyên tử tạp chất (như phốt pho hoặc bo) vào đúng vùng lộ thiên của silic để tạo bán dẫn loại n và loại p — nền tảng của diode và công tắc MOSFET (bạn sẽ học kỹ electron, lỗ trống và tiếp giáp PN ở <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-3-1-silic-pha-tap">Bài 3.1</a>).</li>
+  <li><strong>Kim loại hoá (<em>Metallisation</em>):</strong> Phần tạo ra các transistor ngay trên nền silic gọi là <strong>FEOL</strong> (<em>Front-End-of-Line</em> — công đoạn đầu dây chuyền). Nhưng hàng triệu transistor đứng rời nhau chưa làm được gì cho tới khi được nối dây. Ở công đoạn <strong>BEOL</strong> (<em>Back-End-of-Line</em> — công đoạn cuối dây chuyền), nhà máy điền đồng vào các rãnh ngang và các lỗ xuyên thẳng đứng gọi là <strong>via</strong>, ngăn cách bằng lớp cách điện, chồng hàng chục tầng lên nhau hệt như hệ thống cầu vượt cao tốc nhiều tầng nằm phía trên khu nhà mặt đất.</li>
+</ul>
+
+<div class="lz-stack">
+  <div class="lz-layer"><span class="lz-k">Vỏ đóng gói &amp; chân</span><span class="lz-v">Thân nhựa epoxy, khung dẫn kim loại và dây nối (hoặc bi hàn flip-chip) đưa tín hiệu từ mảnh die siêu nhỏ ra chân mà tay người và mỏ hàn chạm được.</span></div>
+  <div class="lz-layer"><span class="lz-k">Lớp bảo vệ &amp; pad</span><span class="lz-v">Màng chắn trên cùng chống ẩm/oxy hoá, chừa các ô kim loại hở (pad) quanh mép để kim đo chạm thử và gắn dây nối.</span></div>
+  <div class="lz-layer"><span class="lz-k">BEOL (các tầng dây)</span><span class="lz-v">Nhiều tầng dây đồng và lỗ nối dọc (via) dẫn nguồn, xung nhịp và tín hiệu giữa các khối mạch — dây to ở tầng trên, dây siêu mảnh ở tầng sát đáy.</span></div>
+  <div class="lz-layer"><span class="lz-k">FEOL (tầng transistor)</span><span class="lz-v">Hàng triệu tới hàng tỷ công tắc MOSFET cực nhỏ tạo trực tiếp trên vùng silic pha tạp và lớp oxit cực cổng siêu mỏng.</span></div>
+  <div class="lz-layer"><span class="lz-k">Nền wafer silic</span><span class="lz-v">Tấm đơn tinh thể silic cứng vững làm bệ đỡ cơ học và nền điện học cho toàn bộ công trình.</span></div>
+</div>
+
+
+<p>Hãy kiểm chứng vật lý của DUV so với EUV bằng một phép tính chạy thật. Trong quang học, kích thước chi tiết nhỏ nhất (<em>Critical Dimension</em>, <code>CD</code>) in được trong một lần chiếu tuân theo <strong>tiêu chuẩn Rayleigh</strong>: <code>CD = k1 * lambda / NA</code>, trong đó <code>lambda</code> là bước sóng ánh sáng, <code>NA</code> (<em>Numerical Aperture</em> — khẩu độ số) đo độ mở gom sáng của thấu kính/gương, còn <code>k1</code> là hệ số quy trình (có giới hạn vật lý <em>dưới</em> là 0,25 cho một lần chiếu đơn: <code>k1 &lt; 0,25</code> chỉ đạt được khi dùng multi-patterning; quy trình thực tế thường 0,3–0,4, tức <code>CD &gt;= 0,25 * lambda / NA</code>). Chạy <code>03-litho-resolution.mjs</code> với bước sóng thật (193 nm cho DUV ArF và 13,5 nm cho EUV) cùng các tham số <code>NA</code>, <code>k1</code> minh hoạ vật lý:</p>
+
+<pre><code class="language-javascript"><span class="tok-comment">// 03-litho-resolution.mjs</span>
+<span class="tok-comment">// Minh hoạ công thức giới hạn phân giải quang khắc Rayleigh: CD = k1 * lambda / NA</span>
+<span class="tok-comment">// Bước sóng thực tế (DUV ArF 193 nm, EUV 13.5 nm); k1 và NA là tham số minh hoạ vật lý.</span>
+
+const systems = [
+  { name: 'DUV ArF Dry (193 nm)',        lambdaNm: 193.0, na: 0.85, k1: 0.35 },
+  { name: 'DUV ArF Immersion (193 nm)',  lambdaNm: 193.0, na: 1.35, k1: 0.30 },
+  { name: 'EUV Standard (13.5 nm)',      lambdaNm:  13.5, na: 0.33, k1: 0.35 },
+  { name: 'EUV High-NA (13.5 nm)',       lambdaNm:  13.5, na: 0.55, k1: 0.35 },
+];
+
+console.log('=== Rayleigh Single-Exposure Limit: CD = k1 * lambda / NA ===');
+console.log('Lithography Step           | Lambda    |  NA  |  k1  | Min CD (nm) | Shrink vs Dry');
+console.log('---------------------------+-----------+------+------+-------------+--------------');
+
+const dryCd = (systems[0].k1 * systems[0].lambdaNm) / systems[0].na;
+
+for (const s of systems) {
+  const cd = (s.k1 * s.lambdaNm) / s.na;
+  const shrink = dryCd / cd;
+  console.log(
+    &#96;&#36;{s.name.padEnd(26)} | &#36;{s.lambdaNm.toFixed(1).padStart(6)} nm | &#36;{s.na.toFixed(2)} | &#36;{s.k1.toFixed(2)} | &#36;{cd.toFixed(1).padStart(8)} nm | &#36;{shrink.toFixed(1).padStart(11)}x&#96;
+  );
+}</code></pre>
+
+<div class="out">=== Rayleigh Single-Exposure Limit: CD = k1 * lambda / NA ===
+Lithography Step           | Lambda    |  NA  |  k1  | Min CD (nm) | Shrink vs Dry
+---------------------------+-----------+------+------+-------------+--------------
+DUV ArF Dry (193 nm)       |  193.0 nm | 0.85 | 0.35 |     79.5 nm |         1.0x
+DUV ArF Immersion (193 nm) |  193.0 nm | 1.35 | 0.30 |     42.9 nm |         1.9x
+EUV Standard (13.5 nm)     |   13.5 nm | 0.33 | 0.35 |     14.3 nm |         5.6x
+EUV High-NA (13.5 nm)      |   13.5 nm | 0.55 | 0.35 |      8.6 nm |         9.3x</div>
+
+<p>Chỉ một bảng số đó đã tóm gọn hàng chục năm nỗ lực của cả ngành bán dẫn. Dù đã dùng mẹo ngâm nước (đẩy <code>NA</code> vượt 1), một lần chiếu DUV vẫn chạm tường ở vài chục nanomet (nhà máy từng phải dùng kỹ thuật chiếu chồng nhiều mặt nạ rất tốn kém gọi là multi-patterning). Chuyển sang EUV 13,5 nm lập tức thu nhỏ kích thước nét in đơn xuống hơn 5 lần so với DUV khô, ngay cả khi <code>NA</code> nhỏ hơn.</p>
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — Tên tiến trình "3 nm" hay "7 nm" KHÔNG phải kích thước thật của một con transistor.</strong> Người mới học (và rất nhiều bài báo công nghệ) thường tưởng "chip 3 nm" nghĩa là mỗi transistor rộng đúng 3 nanomet. Chuyện đó từng gần đúng hàng chục năm trước, khi tên tiến trình gắn với chiều dài cực cổng (gate length) của transistor. Ngày nay, các cái tên "7 nm", "5 nm", "3 nm" chỉ là <em>tên thương mại</em> để gọi các thế hệ công nghệ mới hơn (mật độ cao hơn, nhanh hơn hoặc ít tốn điện hơn) — KHÔNG có chi tiết vật lý cụ thể nào trên transistor đo đúng 3 nm cả. Tương tự, <strong>định luật Moore</strong> (bài báo năm 1965 của Gordon Moore trên tạp chí <em>Electronics</em>, đến năm 1975 được ông chỉnh thành mật độ transistor gấp đôi sau mỗi khoảng 2 năm) là một quan sát kinh tế–kỹ thuật, chứ không phải định luật vật lý bất biến.</p></div>
+
+<h3>3. Kiểm wafer, cắt die, đóng gói, kiểm thử — và bên trong con chip Arduino của bạn</h3>
+<p>Khi đĩa wafer hoàn tất mọi tầng FEOL và BEOL, nó trông như một tấm gương óng ánh màu cầu vồng chia thành hàng trăm hay hàng nghìn ô chip giống hệt nhau. Nhưng bạn vẫn chưa thể cắm nó lên breadboard. Bốn bước hậu kỳ sau đây mới tạo ra con chip bạn cầm trên tay:</p>
+<ol>
+  <li><strong>Kiểm wafer (<em>Wafer probing / wafer sort</em>):</strong> Đóng gói tốn tiền nên nhà máy không bao giờ đóng gói một mảnh die đã chết. Máy dò tự động hạ một thẻ gắn hàng trăm mũi kim siêu nhỏ chạm trực tiếp vào các pad tiếp xúc trên từng ô die, cấp điện và chạy bài kiểm tra ngay khi die còn nằm trên wafer. Ô nào tốt hay lỗi được lưu vào một bản đồ số gọi là <em>wafer map</em>.</li>
+  <li><strong>Phân hạng chip (<em>Binning</em>):</strong> Nếu một con chip 8 lõi chỉ dính một hạt bụi làm hỏng đúng 1 lõi, trong khi 7 lõi còn lại chạy hoàn hảo thì sao? Vứt bỏ cả mảnh die sẽ lỗ nặng. Thay vào đó, nhà máy kích hoạt các cầu chì điện tử dùng một lần gọi là <strong>eFuse</strong> để khoá vĩnh viễn lõi bị lỗi (và đôi khi tắt thêm 1 lõi nữa cho đối xứng), rồi bán chính mảnh silic đó thành phiên bản 6 lõi giá mềm hơn!</li>
+  <li><strong>Cắt die (<em>Dicing</em>):</strong> Đĩa wafer được dán lên một màng nhựa căng rồi dùng lưỡi cưa kim cương siêu mỏng (hoặc tia laser) cắt dọc theo các đường rãnh cưa (<em>scribe line</em>) để tách thành từng mảnh die riêng rẽ.</li>
+  <li><strong>Đóng gói (<em>Packaging</em>) và kiểm thử cuối (<em>Final test</em>):</strong> Tay máy gắp từng mảnh die tốt đặt lên một khung dẫn kim loại (<strong>leadframe</strong>) hoặc một đế mạch mini (<strong>substrate</strong>). Những sợi dây vàng hoặc đồng mảnh hơn sợi tóc (<strong>wire bonding</strong> — hàn dây) — hoặc các hạt bi thiếc hàn úp mặt (<strong>flip-chip</strong>) — nối các pad vi mô trên die ra các chân kim loại bên ngoài. Sau đó, vỏ nhựa epoxy nóng chảy được đúc bọc kín, tên chip được khắc laser lên mặt trên, và con chip đóng gói hoàn chỉnh qua vòng kiểm thử cuối cùng về điện áp, tốc độ và nhiệt độ trước khi xuất xưởng.</li>
+</ol>
+
+<p>Hãy mô phỏng ngay bước kiểm wafer và <strong>phân hạng bằng eFuse</strong> bằng ngôn ngữ C chuẩn — đúng ngôn ngữ bạn sẽ dùng viết firmware nhúng ở các chương sau. Trước khi đọc mã, nắm nhanh 3 cú pháp C nhúng rất hay gặp có mặt trong chương trình này:</p>
+<ul>
+  <li><code>uint8_t</code> (từ thư viện <code>&lt;stdint.h&gt;</code>): kiểu số nguyên không dấu <em>chắc chắn</em> rộng đúng 8 bit (giá trị 0 tới 255). Ở đây mỗi bit đại diện cho một lõi CPU (<code>1</code> = lõi tốt, <code>0</code> = lõi lỗi).</li>
+  <li><code>(mask &gt;&gt; i) &amp; 1U</code>: dịch bit thứ <code>i</code> sang phải về vị trí 0 rồi thực hiện phép AND với <code>1</code> để kiểm tra lõi thứ <code>i</code> có sống hay không.</li>
+  <li><code>enabled |= (uint8_t)(1U &lt;&lt; i)</code>: bật bit thứ <code>i</code> lên <code>1</code> trong mặt nạ eFuse kích hoạt mà không làm ảnh hưởng các bit còn lại.</li>
+</ul>
+
+<pre><code class="language-c"><span class="tok-comment">/* 04-binning-sim.c
+ * Mô phỏng bước kiểm wafer và phân hạng chip (binning) bằng mặt nạ bit 8 lõi.
+ * Biên dịch: cc -std=c11 -Wall -O2 -o 04-binning-sim 04-binning-sim.c
+ */</span>
+#include &lt;stdint.h&gt;
+#include &lt;stdio.h&gt;
+
+static int count_good_cores(uint8_t mask) {
+    int count = 0;
+    for (int i = 0; i &lt; 8; i++) {
+        if ((mask &gt;&gt; i) &amp; 1U) {
+            count++;
+        }
+    }
+    return count;
+}
+
+static uint8_t fuse_to_target(uint8_t raw_mask, int target_cores) {
+    uint8_t enabled = 0;
+    int kept = 0;
+    for (int i = 0; i &lt; 8 &amp;&amp; kept &lt; target_cores; i++) {
+        if ((raw_mask &gt;&gt; i) &amp; 1U) {
+            enabled |= (uint8_t)(1U &lt;&lt; i);
+            kept++;
+        }
+    }
+    return enabled;
+}
+
+static void print_bits8(uint8_t v) {
+    for (int i = 7; i &gt;= 0; i--) {
+        putchar(((v &gt;&gt; i) &amp; 1U) ? '1' : '0');
+    }
+}
+
+int main(void) {
+    <span class="tok-comment">/* 6 con die 8 lõi sau bước kiểm wafer: bit 1 = lõi tốt, bit 0 = lõi hỏng */</span>
+    const uint8_t wafer_dies[6] = {
+        0xFF, <span class="tok-comment">/* 11111111: cả 8 lõi tốt */</span>
+        0xFD, <span class="tok-comment">/* 11111101: hỏng lõi 1 */</span>
+        0xDB, <span class="tok-comment">/* 11011011: hỏng lõi 2 và 5 */</span>
+        0x7E, <span class="tok-comment">/* 01111110: hỏng lõi 0 và 7 */</span>
+        0x35, <span class="tok-comment">/* 00110101: chỉ còn 4 lõi tốt */</span>
+        0x11, <span class="tok-comment">/* 00010001: chỉ còn 2 lõi tốt */</span>
+    };
+
+    printf("=== Wafer Test &amp; eFuse Binning Simulation (8-core Die Example) ===&#92;n");
+    printf("Die | Raw Mask | Good | Assigned Bin    | Active eFuse Mask&#92;n");
+    printf("----+----------+------+-----------------+------------------&#92;n");
+
+    for (int d = 0; d &lt; 6; d++) {
+        uint8_t raw = wafer_dies[d];
+        int good = count_good_cores(raw);
+        const char *bin_name = "SCRAP (discard)";
+        uint8_t final_mask = 0x00;
+
+        if (good == 8) {
+            bin_name = "Tier-A 8-core";
+            final_mask = fuse_to_target(raw, 8);
+        } else if (good &gt;= 6) {
+            bin_name = "Tier-B 6-core";
+            final_mask = fuse_to_target(raw, 6);
+        } else if (good &gt;= 4) {
+            bin_name = "Tier-C 4-core";
+            final_mask = fuse_to_target(raw, 4);
+        }
+
+        printf("#%02d | ", d + 1);
+        print_bits8(raw);
+        printf(" | %4d | %-15s | ", good, bin_name);
+        print_bits8(final_mask);
+        printf(" (0x%02X)&#92;n", final_mask);
+    }
+    return 0;
+}</code></pre>
+
+<div class="out">=== Wafer Test &amp; eFuse Binning Simulation (8-core Die Example) ===
+Die | Raw Mask | Good | Assigned Bin    | Active eFuse Mask
+----+----------+------+-----------------+------------------
+#01 | 11111111 |    8 | Tier-A 8-core   | 11111111 (0xFF)
+#02 | 11111101 |    7 | Tier-B 6-core   | 01111101 (0x7D)
+#03 | 11011011 |    6 | Tier-B 6-core   | 11011011 (0xDB)
+#04 | 01111110 |    6 | Tier-B 6-core   | 01111110 (0x7E)
+#05 | 00110101 |    4 | Tier-C 4-core   | 00110101 (0x35)
+#06 | 00010001 |    2 | SCRAP (discard) | 00000000 (0x00)</div>
+
+<p>Nhìn Die #02 kìa: hỏng 1 lõi không làm nó bị vứt đi — mặt nạ eFuse tắt lõi lỗi <em>kèm thêm 1 lõi vẫn đang tốt</em> để cứu nó thành sản phẩm <code>Tier-B 6-core</code> chạy ổn định (<code>0x7D</code>). Vì sao phải tắt cả một lõi tốt? Vì bin Tier-B bán đúng 6 lõi (mọi chiếc cùng SKU phải đồng nhất), nên die có 7 lõi tốt vẫn phải khoá 1 lõi để đủ cấu hình 6. Đây là mô hình đơn giản hoá: hãng thật thường chọn lõi theo cặp hoặc theo cụm. Chỉ Die #06 (chỉ còn 2 lõi sống) mới bị loại bỏ.</p>
+
+<p><strong>Bên trong con chip Arduino của bạn (nối từ IOT102 2.2):</strong> ↪ Đã học ở <a href="/courses/internet-of-things/learn?lessonSlug=iot102-atmega328">IOT102 Bài 2.2</a>: con ATmega328P trên Arduino UNO R3 có 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, xung nhịp 16 MHz, 14 chân số và ADC 10 bit (nguồn: datasheet Microchip ATmega328P + tài liệu Arduino UNO R3). Về mặt vật lý, nếu bạn hoà tan lớp vỏ nhựa đen của chiếc vỏ 28 chân kiểu <strong>DIP-28</strong> (<em>Dual In-line Package</em> — hai hàng chân xuyên lỗ) trên board UNO, bạn sẽ thấy miếng die silic thật ở chính giữa bé xíu so với thân nhựa bên ngoài. Các sợi dây nối mảnh toả từ các pad kim loại quanh mép die ra khung dẫn kim loại, rồi chìa ra thành 28 chân cắm vào đế trên UNO. Khi code của bạn bật bit <code>PB5</code> trong thanh ghi <code>PORTB</code> lên <code>1</code>, các transistor bên trong miếng die bé xíu ấy sẽ nối chân vật lý số 19 của vỏ DIP-28 lên 5 V — và đường đồng trên mạch in Arduino UNO dẫn tiếp tín hiệu đó ra chân cắm <strong>D13</strong> cùng đèn LED tích hợp. Ở những board UNO dùng chip vuông dẹt hàn dán kiểu <strong>TQFP-32</strong>, bên trong vẫn là <em>cùng một miếng die ATmega328P</em>, chỉ khác chiếc áo vỏ đóng gói bên ngoài! <strong>Số chân vật lý phụ thuộc gói:</strong> PB5/SCK là chân 19 ở DIP-28 nhưng là chân 17 ở TQFP-32; còn tên PB5 và D13 thì không đổi.</p>
+
+
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — Phóng tĩnh điện (ESD) từ đầu ngón tay có thể giết chết con chip trong âm thầm.</strong> Bên trong chip hiện đại, lớp oxit cách điện ở cực cổng transistor mỏng chỉ vài lớp nguyên tử. Khi bạn đi lại trong phòng điều hoà hay kéo ghế, cơ thể tích sẵn điện tích tĩnh. Chạm tay trần thẳng vào chân chip trên bộ kit mượn ở thư viện trường có thể tạo một tia tĩnh điện <strong>ESD</strong> (<em>Electrostatic Discharge</em> — phóng tĩnh điện) cực nhỏ — nhỏ hơn cả ngưỡng tay người cảm thấy giật — nhưng vẫn đủ đánh thủng lớp cách điện siêu mỏng ấy. Có khi chip chết ngay; tệ hơn là chip bị "tổn thương ngầm", lúc chạy lúc treo ngay hôm bảo vệ đồ án. <strong>Cách phòng:</strong> chạm tay vào khung kim loại nối đất (vỏ máy tính để bàn, chân bàn kim loại) trước khi cầm mạch, luôn cầm vào mép board thay vì chạm chân chip, và cất chip rời trong túi chống tĩnh điện (túi ESD) hoặc xốp dẫn điện. Cầm mép board vẫn chưa đủ: phải tự xả điện (chạm đất) <em>trước</em> rồi mới nhấc board. Ở bàn làm việc đúng chuẩn, hãy đeo dây đeo cổ tay chống tĩnh điện và làm việc trên thảm chống tĩnh điện. Dây nối đất qua điện trở khoảng 1 MΩ chứ không nối trực tiếp, để nếu bạn chạm nhầm vào nguồn đang cấp điện thì dòng qua người bị hạn chế ở mức vô hại.</p></div>
+
+<h3>4. Nhà máy (fab), chuỗi cung ứng toàn cầu — và vì sao chip đắt, khó làm</h3>
+<p>Không một công ty đơn lẻ và không một quốc gia duy nhất nào tự làm hết mọi công đoạn của một con chip tiên tiến. Ngành bán dẫn vận hành trên một trong những chuỗi cung ứng toàn cầu phức tạp nhất lịch sử:</p>
+
+<div class="lz-map">
+  <div class="lz-node"><span class="lz-badge">1</span><div class="lz-nbody"><div class="lz-ntitle">Phần mềm thiết kế EDA &amp; lõi IP</div><div class="lz-nsub">Phần mềm chuyên dụng (Synopsys, Cadence) và các thiết kế lõi xử lý sẵn có (như lõi ARM) giúp vẽ và kiểm chứng mạch hàng tỷ transistor trước khi đưa đi sản xuất.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">2</span><div class="lz-nbody"><div class="lz-ntitle">Công ty thiết kế không có nhà máy (Fabless)</div><div class="lz-nsub">Những công ty chỉ thiết kế chip rồi gửi bản vẽ đi thuê đúc (như Apple, NVIDIA, Qualcomm, AMD, hay Espressif — hãng làm ESP32).</div></div></div>
+  <div class="lz-node"><span class="lz-badge">3</span><div class="lz-nbody"><div class="lz-ntitle">Máy móc &amp; vật liệu siêu tinh khiết</div><div class="lz-nsub">Máy quang khắc (ASML Hà Lan cho EUV), máy khắc/phủ màng, đĩa wafer trắng và hoá chất siêu tinh khiết đến từ các hãng chuyên sâu tại châu Âu, Nhật Bản, Mỹ và châu Á.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Nhà máy đúc (Foundry / Fab) &amp; IDM</div><div class="lz-nsub">Foundry thuần đúc (TSMC, Samsung Foundry, GlobalFoundries, UMC) nhận gia công cho khách fabless; còn các hãng IDM (Integrated Device Manufacturer như Intel, Texas Instruments, Microchip, STMicroelectronics) vừa tự thiết kế vừa tự vận hành nhà máy cho nhiều dòng sản phẩm của mình.</div></div></div>
+  <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Đóng gói &amp; kiểm thử chuyên biệt (OSAT)</div><div class="lz-nsub">Các nhà máy chuyên cắt die, đóng gói và kiểm thử cuối (ASE, Amkor và mạng lưới cơ sở lắp ráp/kiểm thử tại Đông Nam Á, trong đó có nhà máy lắp ráp và kiểm thử của Intel tại TP.HCM).</div></div></div>
+</div>
+
+<p>Giờ tới câu hỏi ai mới học cũng thắc mắc: <strong>vì sao một con vi điều khiển nhỏ giá rất rẻ, còn CPU máy tính hay GPU AI lại đắt gấp hàng trăm đến hàng nghìn lần?</strong> Có hai lý do toán học chồng lên nhau — và chương trình C thứ hai sẽ chứng minh cả hai chỉ trong một bảng kết quả.</p>
+
+<p>Giả sử hạt bụi siêu nhỏ hoặc khuyết tật tinh thể rơi ngẫu nhiên lên mặt wafer với mật độ trung bình <code>D0</code> (số lỗi trên mỗi cm²). Trong kỹ thuật sản xuất bán dẫn, một mô hình cơ bản kinh điển gọi là <strong>mô hình hiệu suất Poisson</strong> (<em>Poisson yield model</em>) ước lượng tỷ lệ die sống sót thoát khỏi lỗi chí mạng: <code>Yield = exp(-Area * D0)</code>, trong đó <code>Area</code> tính bằng cm² (là diện tích một <em>con die</em>, không phải diện tích wafer) và <code>D0</code> tính bằng lỗi/cm². <strong>Tính tay thử:</strong> die 22 × 22 mm = 2,2 cm × 2,2 cm = 4,84 cm²; với <code>D0 = 0,25</code> số mũ là 4,84 × 0,25 = 1,21, nên Yield = e<sup>-1,21</sup> ≈ 0,30, tức chỉ khoảng 30% die cỡ đó không dính lỗi. Chú ý hàm mũ âm! Một con die càng to thì không chỉ xếp được ít bản sao hơn trên đĩa 300 mm, mà còn trở thành <em>một tấm bia to hơn hẳn</em> cho hạt bụi rơi trúng.</p>
+
+<p>Xem chương trình <code>02-yield-model.c</code> dưới đây. Tiện thể làm quen thêm hai cú pháp C nhúng rất phổ biến: <code>typedef struct { ... } DieSpec;</code> gom các thuộc tính của một loại chip thành một bản ghi gọn gàng, và truyền con trỏ <code>const DieSpec *spec</code> giúp hàm đọc trực tiếp trường dữ liệu bằng mũi tên <code>spec-&gt;die_w_mm</code> mà không phải sao chép cả bản ghi tốn RAM. Lưu ý: mật độ lỗi (<code>0,25 lỗi/cm²</code>) và chi phí một wafer chuẩn hoá (<code>10.000 đơn vị</code>) là <em>giả định mô hình ví dụ</em>, còn số die trọn vẹn trên đĩa lấy trực tiếp từ kết quả chạy thật của <code>01-wafer-die-count.mjs</code>:</p>
+
+<pre><code class="language-c"><span class="tok-comment">/* 02-yield-model.c
+ * Mô phỏng hiệu suất sản xuất (Poisson yield model) với giả định mật độ lỗi D0.
+ * Biên dịch: cc -std=c11 -Wall -O2 -o 02-yield-model 02-yield-model.c -lm
+ */</span>
+#include &lt;math.h&gt;
+#include &lt;stdio.h&gt;
+
+typedef struct {
+    const char *name;
+    double die_w_mm;
+    double die_h_mm;
+    int gross_dies; <span class="tok-comment">/* số die trọn vẹn lấy từ mô hình đĩa 300 mm */</span>
+} DieSpec;
+
+static double poisson_yield(const DieSpec *spec, double defect_density_per_cm2) {
+    <span class="tok-comment">/* Đổi diện tích từ mm^2 sang cm^2: 1 cm^2 = 100 mm^2 */</span>
+    double area_cm2 = (spec-&gt;die_w_mm * spec-&gt;die_h_mm) / 100.0;
+    return exp(-area_cm2 * defect_density_per_cm2);
+}
+
+int main(void) {
+    const double defect_density = 0.25;     <span class="tok-comment">/* giả định: 0.25 lỗi / cm^2 */</span>
+    const double wafer_cost_units = 10000.0;<span class="tok-comment">/* chi phí chuẩn hoá 1 wafer = 10,000 đơn vị */</span>
+
+    const DieSpec chips[] = {
+        {"Small MCU (2.5x2.5mm)",     2.5,  2.5, 9805},
+        {"Wi-Fi MCU (5.0x5.0mm)",     5.0,  5.0, 2493},
+        {"Mobile SoC (10x10mm)",     10.0, 10.0,  597},
+        {"Large Die (22x22mm)",      22.0, 22.0,  113},
+    };
+    const int n = (int)(sizeof(chips) / sizeof(chips[0]));
+
+    printf("=== Poisson Yield &amp; Relative Cost Model (D0 = %.2f defects/cm^2) ===&#92;n",
+           defect_density);
+    printf("%-23s | %10s | %7s | %9s | %14s&#92;n",
+           "Chip Example", "Area (cm2)", "Yield", "Good Dies", "Cost/Good Die");
+    printf("------------------------+------------+---------+-----------+---------------&#92;n");
+
+    for (int i = 0; i &lt; n; i++) {
+        const DieSpec *c = &amp;chips[i];
+        double area_cm2 = (c-&gt;die_w_mm * c-&gt;die_h_mm) / 100.0;
+        double y = poisson_yield(c, defect_density);
+        double good_dies = c-&gt;gross_dies * y;
+        double unit_cost = wafer_cost_units / good_dies;
+        printf("%-23s | %10.2f | %6.1f%% | %9.1f | %8.2f units&#92;n",
+               c-&gt;name, area_cm2, y * 100.0, good_dies, unit_cost);
+    }
+    return 0;
+}</code></pre>
+
+<div class="out">=== Poisson Yield &amp; Relative Cost Model (D0 = 0.25 defects/cm^2) ===
+Chip Example            | Area (cm2) |   Yield | Good Dies |  Cost/Good Die
+------------------------+------------+---------+-----------+---------------
+Small MCU (2.5x2.5mm)   |       0.06 |   98.4% |    9653.0 |     1.04 units
+Wi-Fi MCU (5.0x5.0mm)   |       0.25 |   93.9% |    2342.0 |     4.27 units
+Mobile SoC (10x10mm)    |       1.00 |   77.9% |     464.9 |    21.51 units
+Large Die (22x22mm)     |       4.84 |   29.8% |      33.7 |   296.77 units</div>
+
+<p>Dừng lại vài giây để nhìn con số vừa chạy ra. Từ con vi điều khiển nhỏ 2,5 × 2,5 mm sang con die lớn 22 × 22 mm, diện tích tăng khoảng 77 lần — nhưng chi phí trên mỗi die sống vọt lên gấp khoảng <strong>285 lần</strong> (từ 1,04 đơn vị lên 296,77 đơn vị)! Tại sao? Vì die lớn ăn hai đòn liên tiếp: thứ nhất, số ô xếp vừa vào vòng tròn 300 mm giảm mạnh (113 so với 9.805); thứ hai, hiệu suất sống sót (<em>yield</em>) lao dốc từ <strong>98,4%</strong> xuống chỉ còn <strong>29,8%</strong>. <em>Nếu một hạt bụi nhỏ rơi vào lúc quang khắc thì sao?</em> Trên wafer chứa vi điều khiển nhỏ, nó chỉ giết 1 con trên gần 10.000 con; trên wafer die lớn, một hạt bụi giết mất cả một mảng silic đắt đỏ. Cộng thêm chi phí xây một nhà máy fab tiên tiến lên tới hàng tỷ USD, phòng sạch sạch hơn rất nhiều lần phòng mổ bệnh viện, máy EUV, và thời gian chạy một lô wafer qua hàng trăm bước kéo dài nhiều tháng — bạn đã hiểu tận gốc vì sao chip là một trong những thứ đắt và khó làm nhất của loài người.</p>
+
+<div class="callout warn"><strong>Sự cố thật — Khủng hoảng thiếu chip toàn cầu 2020–2023.</strong> Khi đại dịch COVID-19 bùng phát năm 2020, nhu cầu laptop, máy chủ và đồ điện tử làm việc tại nhà tăng vọt, trong khi nhiều hãng ô tô lại cắt giảm đơn đặt chip vì dự báo doanh số xe giảm. Lúc thị trường ô tô hồi phục nhanh, công suất các nhà máy fab đã kín lịch cho khách hàng khác. Vì mỗi lô wafer mất nhiều tháng mới hoàn thành còn xây một nhà máy fab mới mất nhiều năm, hàng loạt hãng xe phải tạm dừng dây chuyền hoặc giao xe thiếu một số tính năng điện tử. Giới kỹ sư nhúng và sinh viên cũng nếm đòn trực tiếp: nhiều dòng vi điều khiển phổ biến (như họ STM32) và board phát triển (Raspberry Pi, nhiều mẫu Arduino) khan hàng, đội giá kéo dài nhiều quý. <strong>Bài học:</strong> trong nghề phần cứng, tính ổn định nguồn cung và thời gian giao hàng của chip là ràng buộc kỹ thuật thật sự, không chỉ là chuyện của phòng mua hàng.</div>
+
+<div class="callout danger"><strong>Góc kẻ xấu &amp; thực tế phần cứng — Chip giả (remarked) và mài nắp chip (decapping).</strong> Vào những đợt khan hàng — hoặc khi sinh viên mua linh kiện trôi nổi giá siêu rẻ để làm đồ án — thị trường xuất hiện <strong>chip giả / chip khắc lại mã</strong> (<em>counterfeit / remarked chips</em>): kẻ gian mài bỏ chữ trên vỏ nhựa của một con chip cũ, rẻ tiền hoặc tháo máy rồi khắc laser lại tên của một con chip đắt tiền hơn. Bạn lắp vào mạch rồi mất nhiều ngày gỡ lỗi vì chip thiếu bộ nhớ hoặc sai tốc độ mà cứ tưởng code mình sai. Ở góc độ an ninh phần cứng, kẻ tấn công vật lý còn có thể dùng axit hoà tan lớp vỏ nhựa đóng gói (<strong>decapping</strong>) để soi miếng die silic dưới kính hiển vi hoặc chấm kim dò đọc dữ liệu từ chip không được bảo vệ. <strong>Cách phòng:</strong> mua linh kiện cho dự án nghiêm túc từ nhà phân phối uỷ quyền, đối chiếu hành vi thực tế với datasheet chính thức, và với sản phẩm IoT thương mại hãy dùng chip có mã hoá bộ nhớ và khởi động an toàn (xem trước <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-14-1-be-mat-tan-cong">Bài 14.1</a> và <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-14-3-secure-boot">Bài 14.3</a>).</div>
+
+<h3>🔌 Lắp thử trên mô phỏng</h3>
+<p>Quá trình luyện silic hay chiếu tia EUV là công nghệ hoá-quang nên trình mô phỏng mạch điện không tái hiện trực tiếp được — đó là lý do ta vừa dùng 4 mô phỏng số chạy thật bằng Node.js và C ở trên để thấy rõ hình học wafer, giới hạn Rayleigh, phân hạng eFuse và hiệu suất Poisson. Giờ hãy nối phần <strong>đóng gói và sơ đồ chân</strong> trực tiếp sang chiếc Arduino UNO quen thuộc từ IOT102, chạy ngay trên trình duyệt mà không cần phần cứng.</p>
+
+<p>Mở một dự án Arduino UNO mới trên <strong>Wokwi</strong> tại <a href="https://wokwi.com/projects/new/arduino-uno" target="_blank" rel="noopener">https://wokwi.com/projects/new/arduino-uno</a> (lưu ý: Wokwi cho tạo và chạy dự án mới ngay lập tức không cần đăng nhập; bạn chỉ cần tài khoản khi muốn lưu hoặc chia sẻ dự án). Nối thêm một đèn LED ngoài vào chân 13 để theo dõi trọn đường đi từ pad trên miếng die silic → chân vật lý số 19 của vỏ DIP-28 → chân D13 trên board UNO:</p>
+
+<table>
+  <thead><tr><th>Linh kiện</th><th>Từ chân</th><th>Tới chân (Arduino UNO)</th><th>Vai trò</th></tr></thead>
+  <tbody>
+    <tr><td>Điện trở (220 Ω)</td><td>Chân 1</td><td>Chân <code>13</code> của UNO</td><td>Hạn dòng bảo vệ LED và chân trên miếng die chip</td></tr>
+    <tr><td>Đèn LED (Đỏ)</td><td>Anode (chân dài / gập góc)</td><td>Chân 2 của điện trở</td><td>Cực dương của LED</td></tr>
+    <tr><td>Đèn LED (Đỏ)</td><td>Cathode (chân cạnh vát phẳng)</td><td><code>GND</code> của UNO</td><td>Đường hồi về mass (0 V)</td></tr>
+  </tbody>
+</table>
+
+<p>Dán đoạn mã dưới đây vào Wokwi rồi bấm nút Play màu xanh <em>(đoạn này chạy trên Wokwi/board thật — xem bảng nối dây 🔌 ở trên; sketch dùng <code>digitalWrite</code>; <code>PORTB |= (1&lt;&lt;PB5);</code> là cách ghi thanh ghi tương đương, cũng chính là phép mặt nạ bit (bit-mask) bạn thấy ở <code>04-binning-sim.c</code>)</em>:</p>
+
+<pre><code class="language-cpp"><span class="tok-comment">// Nối mạch từ miếng die silic (PB5) -&gt; chân vật lý 19 (DIP-28) -&gt; Arduino UNO D13</span>
+<span class="tok-comment">// Chạy trên Wokwi (https://wokwi.com/projects/new/arduino-uno) hoặc board UNO thật</span>
+
+const int LED_PIN = 13;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_PIN, OUTPUT);
+  Serial.println("ATmega328P mapping: Die pad PB5 -&gt; Wire bond -&gt; DIP-28 pin 19 -&gt; UNO D13");
+}
+
+void loop() {
+  <span class="tok-comment">// Bật/tắt bit số 5 của thanh ghi PORTB (PB5) qua hàm chuẩn Arduino</span>
+  <span class="tok-comment">// Cách ghi thanh ghi tương đương: PORTB |= (1&lt;&lt;PB5);   (đặt bit 5)</span>
+  digitalWrite(LED_PIN, HIGH);
+  Serial.println("PB5 = 1 (5V on DIP-28 pin 19 / UNO D13) -&gt; LED ON");
+  delay(500);
+
+  <span class="tok-comment">// Cách ghi thanh ghi tương đương: PORTB &amp;= ~(1&lt;&lt;PB5);  (xoá bit 5)</span>
+  digitalWrite(LED_PIN, LOW);
+  Serial.println("PB5 = 0 (0V on DIP-28 pin 19 / UNO D13) -&gt; LED OFF");
+  delay(500);
+}</code></pre>
+
+<p><strong>Bạn sẽ thấy:</strong> Cả đèn LED đỏ bạn vừa lắp lẫn đèn LED vàng ký hiệu <code>L</code> gắn sẵn trên board Arduino UNO cùng nhấp nháy đều đặn mỗi nửa giây, đồng thời khung Serial Monitor in ra từng lần đổi trạng thái của bit <code>PB5</code>. Hãy phóng to vào con chip đen dài 28 chân trên board UNO mô phỏng: đó chính là vỏ đóng gói DIP-28 của ATmega328P mà bạn vừa tìm hiểu cấu tạo bên trong. Sau này khi mượn bộ kit Arduino UNO ở thư viện FPTU, bạn hãy nhìn tận mắt con chip đó — có board dùng chip cắm dài DIP-28, có board dùng chip vuông dẹt TQFP-32 hàn chết trên mạch, nhưng bên trong đều bọc cùng một miếng die silic ATmega328P.</p>
+
+<h3>Ở công ty làm thế nào</h3>
+<p>Ở các công ty thiết kế chip, hành trình ra một con chip thật đi theo quy trình cực kỳ kỷ luật: kỹ sư phần cứng mô tả mạch bằng ngôn ngữ mô tả phần cứng (như Verilog hoặc SystemVerilog), chạy mô phỏng kiểm chứng hàng nghìn kịch bản, bố trí từng transistor và tầng dây thành tệp bản vẽ định dạng <strong>GDSII</strong>, rồi gửi sang nhà máy đúc ở cột mốc gọi là <strong>tape-out</strong>. Vì một bộ mặt nạ quang khắc tiên tiến cực kỳ đắt và một lô wafer chạy mất hàng tháng trời, bạn không thể sửa lỗi silicon nhanh như sửa lỗi phần mềm web.</p>
+
+<p>Còn ở phía công ty làm sản phẩm nhúng/IoT — nơi kỹ sư firmware như bạn sẽ làm việc — hiểu cách chip được làm tạo ra hai thói quen nghề nghiệp rất đáng giá:</p>
+<ul>
+  <li><strong>Luôn đọc Silicon Errata song song với datasheet:</strong> Ngay cả những hãng chip lớn nhất đôi khi vẫn có lỗi thiết kế/sản xuất nhỏ bị phát hiện sau khi đã tape-out. Hãng sẽ phát hành tài liệu <em>Errata Sheet</em> (bản đính chính lỗi silicon) liệt kê từng lỗi theo từng phiên bản die (<em>silicon revision</em>) kèm cách viết firmware vòng tránh (<em>workaround</em>).</li>
+  <li><strong>Kiểm tra rủi ro chuỗi cung ứng (BOM review):</strong> Trước khi chốt chọn một vi điều khiển cho sản phẩm sản xuất hàng loạt, trưởng nhóm phần cứng kiểm tra xem linh kiện có dễ mua, có nhiều phiên bản vỏ đóng gói hay có mã chip thay thế tương thích chân (<em>second source</em>) không để tránh bị kẹt dây chuyền như đợt thiếu chip 2020–2023.</li>
+</ul>
+
+<div class="note-ct"><strong>Khác biệt giữa làm web và làm phần cứng (liên hệ cuongthai.com):</strong> Khi bạn phát hiện một bug trên API Express hay giao diện Next.js của cuongthai.com, bạn sửa code, build lại container Docker rồi deploy lại trong vài phút. Với một con chip đã tape-out lên wafer, một lỗi đi dây nhỏ có thể tốn hàng triệu USD và nhiều tháng làm lại mặt nạ — vì thế kỹ sư firmware thường phải viết các đoạn mã vòng tránh đúng theo tài liệu Silicon Errata của hãng thay vì chờ họ đúc lại phiên bản chip mới.</div>
+
+<h3>Phỏng vấn viên sẽ hỏi</h3>
+<ol>
+  <li><strong>"Tiến trình '3 nm' có nghĩa là mỗi transistor rộng đúng 3 nanomet không?"</strong><br /><em>Cách trả lời ngắn:</em> Không. Các tên như 7 nm, 5 nm, 3 nm ngày nay là tên thương mại chỉ các thế hệ công nghệ cải thiện mật độ và hiệu năng nối tiếp nhau, không phải kích thước đo vật lý chính xác của một bộ phận cụ thể trên transistor.</li>
+  <li><strong>"Tại sao CPU/GPU cỡ lớn lại đắt hơn rất nhiều lần so với một con vi điều khiển nhỏ?"</strong><br /><em>Cách trả lời ngắn:</em> Do hai hiệu ứng cộng dồn: diện tích die lớn khiến số die xếp vừa trên đĩa wafer 300 mm giảm mạnh (tỷ lệ mép bỏ đi cao hơn), đồng thời theo mô hình Poisson xác suất dính lỗi ngẫu nhiên tăng nhanh theo diện tích nên hiệu suất die sống (yield) giảm sâu.</li>
+  <li><strong>"Binning là gì và vì sao hãng bán cùng một die với nhiều SKU?"</strong><br /><em>Cách trả lời ngắn:</em> Cùng một wafer cho ra các die chất lượng khác nhau: có die đủ mọi lõi chạy tốt, có die hỏng một lõi, có die chỉ đạt xung thấp hơn. Sau khi kiểm thử, hãng phân hạng (bin) theo số lõi hoạt động và xung tối đa ổn định, rồi đốt eFuse để tắt vĩnh viễn lõi lỗi hoặc lõi thừa và khoá cấu hình. Cùng một die vì thế được bán thành SKU 8 lõi, 6 lõi hay bản xung thấp, nhờ vậy die hỏng một phần vẫn tạo ra doanh thu thay vì bị bỏ. (Die = mảnh silic trần cắt từ wafer; package = die cộng dây nối và vỏ bảo vệ; wafer = cả đĩa chứa hàng trăm die.)</li>
+  <li><strong>"Code firmware đúng, mạch PCB kiểm tra không chập đứt, nhưng một ngoại vi trên vi điều khiển vẫn chạy sai kỳ lạ. Bạn kiểm tra tài liệu chính thức nào tiếp theo của hãng chip?"</strong><br /><em>Cách trả lời ngắn:</em> Kiểm tra tệp <strong>Silicon Errata</strong> đúng theo phiên bản silicon (revision) của con chip đang dùng — các lỗi phần cứng đã biết và cách viết firmware vòng tránh đều được ghi trong đó.</li>
+</ol>
+
+<h3>🧪 Thực hành (15–20 phút)</h3>
+<div class="callout ok">
+<ol>
+  <li>Mở terminal trong thư mục bài học và chạy mô phỏng hình học wafer: <code>node chay/emb-0-1-chip-lam-the-nao/01-wafer-die-count.mjs</code>. Sau đó thêm một mục thứ năm vào mảng <code>examples</code> với cỡ die <code>15.0 x 15.0</code> mm rồi chạy lại để xem <code>Full Dies</code> và <code>Area Used</code> thay đổi thế nào.</li>
+  <li>Biên dịch và chạy mô hình hiệu suất Poisson bằng C: <code>cc -std=c11 -Wall -O2 -o chay/emb-0-1-chip-lam-the-nao/02-yield-model chay/emb-0-1-chip-lam-the-nao/02-yield-model.c -lm</code> rồi chạy tệp thực thi. Tiếp theo, tăng <code>defect_density</code> gấp đôi từ <code>0.25</code> lên <code>0.50</code>, biên dịch lại và so sánh mức sụt giảm hiệu suất của <code>Large Die (22x22mm)</code> với <code>Small MCU (2.5x2.5mm)</code>.</li>
+  <li>Chạy <code>node chay/emb-0-1-chip-lam-the-nao/03-litho-resolution.mjs</code> và biên dịch/chạy <code>chay/emb-0-1-chip-lam-the-nao/04-binning-sim.c</code>. Trong <code>04-binning-sim.c</code>, thêm con die thứ 7 có giá trị hex <code>0xBF</code> vào mảng <code>wafer_dies</code>, tự đoán trước hạng bin và mặt nạ eFuse rồi mới chạy kiểm chứng.</li>
+  <li>Lắp và chạy mạch LED Arduino UNO trên Wokwi ở mục 🔌 phía trên, quan sát cả LED ngoài và LED <code>L</code> tích hợp nhấp nháy đồng bộ với dòng log <code>PB5</code> trên Serial Monitor.</li>
+</ol>
+<p><strong>Đạt khi:</strong> bạn tự giải thích được từ output terminal của chính mình vì sao tăng gấp đôi mật độ lỗi gần như không làm sứt mẻ MCU 2,5 × 2,5 mm nhưng lại đánh gục die lớn 22 × 22 mm, đoán đúng hạng cho <code>0xBF</code> (7 lõi tốt → <code>Tier-B 6-core</code>), và đèn LED trên Wokwi nhấp nháy khớp Serial Monitor.</p>
+</div>
+
+<h3>🗂 Thuật ngữ trong bài</h3>
+<div class="kv-grid">
+  <div class="kv"><span class="k">Wafer (đĩa silic)</span><span class="v">Lát mỏng mài bóng như gương cắt từ thỏi đơn tinh thể silic (đường kính phổ biến 300 mm với chip tiên tiến).</span></div>
+  <div class="kv"><span class="k">Die (vi mạch trần)</span><span class="v">Một mảnh mạch tích hợp hình chữ nhật riêng lẻ được cắt ra từ đĩa wafer trước khi đóng gói.</span></div>
+  <div class="kv"><span class="k">Photolithography (quang khắc)</span><span class="v">Kỹ thuật in hoa văn mạch siêu nhỏ lên lớp keo nhạy sáng bằng tia cực tím chiếu qua mặt nạ photomask.</span></div>
+  <div class="kv"><span class="k">DUV / EUV (cực tím sâu / cực ngắn)</span><span class="v">Nguồn sáng 193 nm ArF (DUV) và 13,5 nm (EUV, máy quét do ASML chế tạo) dùng để thu nhỏ nét in trên wafer.</span></div>
+  <div class="kv"><span class="k">Doping (pha tạp)</span><span class="v">Bắn có kiểm soát các nguyên tử tạp chất (như phốt pho, bo) vào silic để tạo vùng bán dẫn loại n và loại p.</span></div>
+  <div class="kv"><span class="k">Yield (hiệu suất die sống)</span><span class="v">Tỷ lệ phần trăm các mảnh die trên wafer hoạt động đạt chuẩn; giảm rất nhanh khi diện tích die hoặc mật độ lỗi tăng.</span></div>
+  <div class="kv"><span class="k">Binning (phân hạng chip)</span><span class="v">Kiểm tra và phân loại chip theo số lõi tốt hoặc tốc độ — dùng eFuse tắt phần hỏng để bán hạng thấp hơn thay vì vứt bỏ.</span></div>
+  <div class="kv"><span class="k">ESD (phóng tĩnh điện)</span><span class="v">Tia tĩnh điện cực nhỏ từ tay người có thể đánh thủng lớp oxit cách điện siêu mỏng của transistor bên trong chip.</span></div>
+</div>
+
+<h3>📌 Tóm tắt</h3>
+<ul>
+  <li>Chip bắt đầu từ cát thạch anh (<code>SiO2</code>), khử bằng cacbon thành silic luyện kim, tinh chế theo quy trình Siemens, kéo thành thỏi đơn tinh thể (Czochralski) rồi cắt thành đĩa wafer phẳng như gương (300 mm cho tiến trình tiên tiến).</li>
+  <li>Quang khắc (DUV 193 nm và EUV 13,5 nm), khắc ăn mòn, pha tạp cấy ion (tầng transistor FEOL) và đi dây đồng nhiều lớp (tầng nối dây BEOL) xây nên cả một thành phố công tắc vi mô từng lớp một.</li>
+  <li>Tên tiến trình kiểu "7 nm" hay "3 nm" ngày nay là nhãn thương mại chỉ thế hệ công nghệ, không phải kích thước vật lý của transistor; định luật Moore là quan sát kinh tế–kỹ thuật, không phải định luật vật lý.</li>
+  <li>Sau khi hoàn tất wafer, chip được kim dò kiểm thử, phân hạng (tắt lõi lỗi bằng eFuse), cắt rời từng die, hàn dây hoặc gắn bi vào vỏ bảo vệ rồi kiểm thử lần cuối — bên trong chiếc vỏ DIP-28 đen của Arduino UNO chỉ là một mảnh die ATmega328P bé xíu.</li>
+  <li>Sản xuất chip dựa trên chuỗi cung ứng toàn cầu mong manh (EDA, fabless, máy ASML và vật liệu, foundry, OSAT), và chip diện tích lớn đắt theo cấp số mũ do vừa ít die trên mỗi wafer vừa dễ dính lỗi ngẫu nhiên hơn nhiều.</li>
+  <li>Giờ bạn đã biết các công tắc silic được tạo ra ngoài đời thật thế nào; câu hỏi tiếp theo là làm sao các công tắc bật/tắt đơn giản đó cộng được số và chạy được code của bạn — hãy đi tiếp sang <a href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-2-vi-sao-chip-tinh-duoc">Bài 0.2 — Vì sao chip tính được</a> (và có thể đọc thêm <a href="/courses/computer-organization-and-architecture">môn CEA201 Kiến trúc máy tính</a> nếu muốn đối chiếu góc nhìn lý thuyết ở trường).</li>
+</ul>
+
+<a class="link-card" href="https://www.asml.com/en/technology" target="_blank" rel="noopener">
+  <span class="lc-ico">🔬</span>
+  <span class="lc-body"><span class="lc-title">ASML — Tổng quan công nghệ quang khắc</span><span class="lc-sub">Tài liệu chính thức từ hãng duy nhất sản xuất máy quét EUV, giải thích cách DUV và EUV in hoa văn cỡ nanomet lên wafer silic.</span></span>
+</a>
+<a class="link-card" href="https://www.microchip.com/en-us/product/atmega328p" target="_blank" rel="noopener">
+  <span class="lc-ico">📄</span>
+  <span class="lc-body"><span class="lc-title">Microchip — Trang sản phẩm ATmega328P</span><span class="lc-sub">Trang chính thức của nhà sản xuất con chip trên Arduino UNO: xem datasheet, các kiểu vỏ đóng gói (DIP-28, TQFP-32) và Silicon Errata.</span></span>
+</a>
+<a class="link-card" href="https://docs.arduino.cc/hardware/uno-rev3/" target="_blank" rel="noopener">
+  <span class="lc-ico">⚡</span>
+  <span class="lc-body"><span class="lc-title">Arduino UNO R3 — Tài liệu phần cứng chính thức</span><span class="lc-sub">Sơ đồ chân và thông số board UNO R3 giúp đối chiếu trực tiếp chân vỏ chip ATmega328P với các chân cắm trên board.</span></span>
+</a>
+<a class="link-card" href="/courses/nhung-iot-chuyen-sau/learn?lessonSlug=emb-0-2-vi-sao-chip-tinh-duoc">
+  <span class="lc-ico">➡️</span>
+  <span class="lc-body"><span class="lc-title">Bài tiếp theo: 0.2 — Vì sao chip tính được</span><span class="lc-sub">Từ một công tắc điện sang MOSFET, cổng logic, bộ cộng nhị phân, bộ nhớ và CPU hoàn chỉnh.</span></span>
+</a>
 </div>
 `,
     },

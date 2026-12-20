@@ -12,20 +12,20 @@ import { PostComposer } from '@/components/social/PostComposer';
 import { PostCard, PostSkeleton } from '@/components/social/PostCard';
 import SocialSidebar from '@/components/social/SocialSidebar';
 import SocialRightWidget from '@/components/social/SocialRightWidget';
-import FeedFilterTabs, {
+import FeedChipBar from '@/components/social/FeedChipBar';
+import {
   type FeedFilter,
   parseFeedFilterFromUrl,
   writeFeedFilterToUrl,
   FEED_FILTER_URL_PARAM,
 } from '@/components/social/FeedFilterTabs';
-import FeedTypeTabs, {
+import {
   type FeedType,
   feedTypeToParam,
   parseFeedTypeFromUrl,
   writeFeedTypeToUrl,
   FEED_TYPE_URL_PARAM,
 } from '@/components/social/FeedTypeTabs';
-import NewsCategoryTabs from '@/components/social/NewsCategoryTabs';
 import { NEWS_CATEGORIES, type NewsCategory } from '@/lib/botRegistry';
 import FeedFileList from '@/components/social/FeedFileList';
 import FeedVideoGrid from '@/components/social/FeedVideoGrid';
@@ -731,72 +731,22 @@ export default function SocialPage() {
               </motion.div>
             )}
 
-            {/* Primary navigation: content-type tabs (Tất cả / Bài viết
-                / Video / File) with per-tab counts. */}
-            <div className="mt-4">
-              <FeedTypeTabs active={feedType} onChange={onFeedTypeChange} counts={feedCounts} />
+            {/* 21/12/2026: bốn hàng lọc cũ (loại bài · chủ đề bot · theo dõi/phổ biến · danh mục video) gộp thành
+                MỘT hàng chip cuộn ngang — xem FeedChipBar. Mỗi nhóm vẫn là một chiều lọc độc lập, URL giữ nguyên. */}
+            <div className="mt-3">
+              <FeedChipBar
+                feedFilter={feedFilter}
+                onFeedFilterChange={onFeedFilterChange}
+                feedType={feedType}
+                onFeedTypeChange={onFeedTypeChange}
+                counts={feedCounts}
+                newsCategory={newsCategory}
+                onNewsCategoryChange={onNewsCategoryChange}
+                videoCategories={videoCategories}
+                videoCategoryId={videoCategoryId}
+                onVideoCategoryChange={onVideoCategoryChange}
+              />
             </div>
-
-            {/* AI news-network topic filter (Claude / Codex / Gemini /
-                Antigravity / Tin công nghệ / So sánh AI). A horizontal
-                scrollable chip row — selecting one scopes the feed to that
-                bot category; "Tất cả" clears it. Shown on the post-style
-                feeds (not the Video grid / File list). */}
-            {(feedType === 'all' || feedType === 'post') && (
-              <div className="mt-3">
-                <NewsCategoryTabs active={newsCategory} onChange={onNewsCategoryChange} />
-              </div>
-            )}
-
-            {/* Secondary control: all/following/popular filter. Only
-                meaningful for the post-style feeds, so we hide it on the
-                Video grid and File list to avoid a confusing combo. */}
-            {(feedType === 'all' || feedType === 'post') && (
-              <div className="mt-3">
-                <FeedFilterTabs active={feedFilter} onChange={onFeedFilterChange} />
-              </div>
-            )}
-
-            {/* Video-category filter pills — only on the Video tab, and
-                only when the admin has created categories. "Tất cả" +
-                one pill per active category; selecting one scopes the
-                video grid to that category. */}
-            {(feedType === 'video' || feedType === 'all') && videoCategories.length > 0 && (
-              <div className="mt-3 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Danh mục video">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={videoCategoryId == null}
-                  onClick={() => onVideoCategoryChange(null)}
-                  className={`min-h-[28px] rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors ${
-                    videoCategoryId == null
-                      ? 'bg-neon-violet/20 text-violet-theme ring-1 ring-neon-violet/40'
-                      : 'text-text-secondary hover:text-text-primary bg-theme-surface'
-                  }`}
-                >
-                  Tất cả
-                </button>
-                {videoCategories.map((c) => {
-                  const active = videoCategoryId === c.id;
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => onVideoCategoryChange(c.id)}
-                      className={`min-h-[28px] rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors ${
-                        active
-                          ? 'bg-neon-violet/20 text-violet-theme ring-1 ring-neon-violet/40'
-                          : 'text-text-secondary hover:text-text-primary bg-theme-surface'
-                      }`}
-                    >
-                      {c.name}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
 
             {/* Mục nào là một LOẠT BÀI NHIỀU KỲ thì kèm thanh nhảy-theo-ngày:
                 cuộn feed là cách duyệt tệ nhất khi loạt đã dài tới ba chữ số.

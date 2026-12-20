@@ -85,9 +85,11 @@ export default function PostPoll({ postId, poll }: PostPollProps) {
   return (
     <div
       className="mt-3 rounded-2xl p-3"
+      // 21/12/2026: màu theo biến theme — trước đây chữ #e2e8f0 + viền trắng mờ cố định (chỉ hợp nền tối)
+      // ⇒ ở theme sáng các lựa chọn gần như vô hình (sổ lỗi POLLMO2112).
       style={{
-        background: 'rgba(255,255,255,0.02)',
-        border: '1px solid rgba(255,255,255,0.06)',
+        background: 'var(--bg-surface)',
+        border: '1px solid var(--border-light)',
       }}
     >
       <div className="flex items-center gap-1.5 mb-2.5">
@@ -105,11 +107,11 @@ export default function PostPoll({ postId, poll }: PostPollProps) {
               key={opt.id}
               type="button"
               onClick={() => handleVote(opt.id)}
-              className="relative w-full overflow-hidden rounded-lg px-3 py-2 text-left text-xs"
+              className="relative w-full overflow-hidden rounded-lg px-3 py-2.5 text-left text-[13.5px] font-medium"
               style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: `1px solid ${isPending ? 'rgba(139,92,246,0.6)' : 'rgba(255,255,255,0.08)'}`,
-                color: '#e2e8f0',
+                background: 'var(--bg-card)',
+                border: `1px solid ${isPending ? '#5b3df5' : 'var(--border-color)'}`,
+                color: 'var(--text-primary)',
               }}
             >
               {showResults && (
@@ -119,9 +121,7 @@ export default function PostPoll({ postId, poll }: PostPollProps) {
                   animate={{ width: `${pct}%` }}
                   transition={{ duration: 0.4 }}
                   style={{
-                    background: isVoted
-                      ? 'linear-gradient(90deg, rgba(139,92,246,0.35), rgba(99,102,241,0.2))'
-                      : 'rgba(255,255,255,0.04)',
+                    background: isVoted ? 'rgba(91,61,245,0.18)' : 'var(--bg-surface-hover)',
                     zIndex: 0,
                   }}
                 />
@@ -134,7 +134,7 @@ export default function PostPoll({ postId, poll }: PostPollProps) {
                   <span className="truncate">{opt.text}</span>
                 </span>
                 {showResults && (
-                  <span className="text-[10px] tabular-nums text-text-muted">{pct}%</span>
+                  <span className="text-[12px] font-semibold tabular-nums" style={{ color: 'var(--text-secondary)' }}>{pct}%</span>
                 )}
               </span>
             </button>
@@ -147,13 +147,13 @@ export default function PostPoll({ postId, poll }: PostPollProps) {
           onClick={handleSubmit}
           disabled={submitting}
           className="mt-2 w-full rounded-lg py-1.5 text-xs font-medium text-white transition-opacity disabled:opacity-50"
-          style={{ background: 'linear-gradient(90deg, #8B5CF6, #6366F1)' }}
+          style={{ background: '#5b3df5' }}
         >
           {submitting ? 'Đang gửi...' : hasVoted ? 'Cập nhật lựa chọn' : 'Bình chọn'}
         </button>
       )}
 
-      <p className="mt-2 text-[10px] text-text-muted">
+      <p className="mt-2 text-[12px] text-text-muted">
         {total} {total === 1 ? 'lượt bình chọn' : 'lượt bình chọn'}
         {poll.multiChoice && ' · Có thể chọn nhiều'}
         {(() => {

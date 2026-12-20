@@ -32,6 +32,10 @@ const layChiTiet = cache(async (slug: string): Promise<ChiTietKP | null> => {
   }
 });
 
+/** Ảnh bìa (bản chép của `anhBiaCua` ở lib/khamPha — không import tệp đó từ trang máy chủ vì nó kéo theo axios client). */
+const anhBiaCua = (v: { anhBia?: string; youtubeId?: string }) =>
+  v.anhBia ?? (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : undefined);
+
 /** "PT13M30S" cho JSON-LD. */
 const isoThoiLuong = (g: number) => `PT${Math.floor(g / 60)}M${g % 60}S`;
 
@@ -40,7 +44,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!ct) return { title: 'Không tìm thấy video | Khám phá', robots: { index: false, follow: false } };
   const v = ct.video;
   const url = `${SITE_URL}/kham-pha/${v.slug}`;
-  const anh = v.anhBia && /\.(png|jpe?g)(\?|$)/i.test(v.anhBia) ? [v.anhBia] : ['/opengraph-image'];
+  const bia = anhBiaCua(v);
+  const anh = bia && /\.(png|jpe?g)(\?|$)/i.test(bia) ? [bia] : ['/opengraph-image'];
   return {
     title: `${v.tieuDe} | Khám phá`,
     description: v.moTa.slice(0, 200),
@@ -55,13 +60,13 @@ export default async function KhamPhaXemPage({ params }: { params: { slug: strin
   const ct = await layChiTiet(params.slug);
   const v = ct?.video;
   /* JSON-LD VideoObject CHỈ khi video đã có thật — khai một video chưa tồn tại cho máy tìm kiếm là sai sự thật. */
-  const jsonLd = v && v.trangThai === 'co-video' && v.videoUrl ? {
+  const jsonLd = v && v.trangThai === 'co-video' && (v.videoUrl || v.youtubeId) ? {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: v.tieuDe,
     description: v.moTa,
-    contentUrl: v.videoUrl,
-    ...(v.anhBia ? { thumbnailUrl: [v.anhBia] } : {}),
+    ...(v.videoUrl ? { contentUrl: v.videoUrl } : { embedUrl: `https://www.youtube.com/embed/${v.youtubeId}` }),
+    ...(anhBiaCua(v) ? { thumbnailUrl: [anhBiaCua(v)] } : {}),
     ...(v.ngayRa ? { uploadDate: v.ngayRa } : {}),
     duration: isoThoiLuong(v.thoiLuong),
     inLanguage: 'vi',

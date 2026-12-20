@@ -44,6 +44,9 @@ import { categoryLabel, categoryAccent } from '@/lib/botRegistry';
 import { formatRelative } from '@/lib/formatDate';
 import { toast } from 'sonner';
 import ProAvatarRing, { ProTag } from '@/components/common/ProAvatarRing';
+import ThanhHanhDongFB from '@/components/social/ThanhHanhDongFB';
+import LuoiAnhFB from '@/components/social/LuoiAnhFB';
+import { NhungFacebook, NhungYouTube, timLinkFacebook, timLinkYouTube } from '@/components/social/NhungNgoai';
 
 const VISIBILITY_META: Record<string, { icon: any; label: string; color: string }> = {
   PUBLIC: { icon: Globe, label: 'Công khai', color: '#94a3b8' },
@@ -1372,14 +1375,19 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
             Renders the official youtube-nocookie iframe so the post
             works with strict privacy settings. */}
         {post.youtubeUrl && (
-          <YouTubeEmbed url={post.youtubeUrl} />
+          <NhungYouTube url={post.youtubeUrl} />
+        )}
+
+        {/* 21/12/2026: link YouTube dán trong NỘI DUNG (không qua nút đính kèm) cũng thành khung xem — bấm mới tải. */}
+        {!post.youtubeUrl && safeMedia.length === 0 && timLinkYouTube(safeContent) && (
+          <NhungYouTube url={timLinkYouTube(safeContent)!} />
         )}
 
         {/* Facebook embed (17/12/2026) — bài/Reels/video của TRANG Facebook công khai dán trong nội dung
             ⇒ khung nhúng chính thức (plugins/post.php|video.php). Chỉ tải iframe khi người xem bấm
             (iframe Facebook đặt cookie theo dõi — không ép mọi người đọc feed nạp nó). */}
         {!post.youtubeUrl && timLinkFacebook(safeContent) && (
-          <FacebookEmbed url={timLinkFacebook(safeContent)!} />
+          <NhungFacebook url={timLinkFacebook(safeContent)!} />
         )}
 
         {/* Action bar — placed BELOW the post content (after the
@@ -2565,6 +2573,20 @@ function MediaGrid({
     );
   }
 
+  // 21/12/2026: bài có ≥ 2 ẢNH (không video) ⇒ lưới kiểu Facebook thay băng trượt kiểu Instagram.
+  if (visual.length >= 2 && visual.every((m) => m.type === 'IMAGE')) {
+    return (
+      <div className="mt-3 relative">
+        <LuoiAnhFB anh={visual} />
+        {files.length > 0 && (
+          <div className="mt-2">
+            <FileAttachmentList media={files} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="mt-3 relative">
       {renderCarousel()}
@@ -3734,263 +3756,36 @@ function PostActionsBar(props: {
     overlay,
   } = props;
 
-  // Pill container styling. The action bar now sits BELOW the
-  // post content (not overlaid on the image), matching the
-  // Instagram layout. We render it as a full-width rounded
-  // pill with a subtle top divider so it reads as part of
-  // the post card while still being visually distinct from
-  // the media above. `overlay` is kept for type compatibility
-  // but is no longer honoured (always rendered as a block row).
-  const containerStyle: React.CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: 4,
-    padding: '8px 8px',
-    marginTop: 10,
-    marginBottom: 4,
-    borderRadius: 9999,
-    background: 'var(--bg-glass)',
-    border: '1px solid var(--border-light)',
-    backdropFilter: 'blur(10px)',
-    WebkitBackdropFilter: 'blur(10px)',
-  };
-
+  // 21/12/2026: giao diện thanh tương tác chuyển sang kiểu Facebook (hàng đếm + Thích/Bình luận/Chia sẻ/Lưu) —
+  // xem ThanhHanhDongFB. Hợp đồng props của PostActionsBar giữ nguyên nên PostCardImpl không phải đổi gì.
+  void overlay; void cancelLongPress; void activeReactions;
   return (
     <>
-      <div style={containerStyle} className="select-none min-w-0">
-        {/* ─── Like (with hover reaction picker) ──────────── */}
-        <div
-          className="relative"
-          onMouseEnter={() => setShowReactions(true)}
-          onMouseLeave={() => {
-            cancelLongPress();
-            setShowReactions(false);
-          }}
-        >
-          <motion.button
-            onClick={() => handleReact('LIKE')}
-            whileTap={{ scale: 0.85 }}
-            whileHover={{ scale: 1.05 }}
-            transition={{ type: 'spring', stiffness: 480, damping: 22 }}
-            className="group inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium"
-            style={{ color: myReaction && reactionColor ? reactionColor : 'var(--text-secondary)' }}
-            aria-label="Thích bài viết"
-            aria-pressed={myReaction === 'LIKE'}
-          >
-            {myReaction ? (
-              <motion.span
-                key={myReaction}
-                initial={{ scale: 0.6, rotate: -12 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 520, damping: 14 }}
-                className="text-[15px] leading-none"
-                aria-label={REACTION_META[myReaction].label}
-              >
-                {reactionEmoji}
-              </motion.span>
-            ) : (
-              <Heart size={15} fill="none" className="transition-transform group-active:scale-125" />
-            )}
-            <span className="tabular-nums">{safeLikesCount}</span>
-          </motion.button>
-          <AnimatePresence>
-            {showReactions && (
-              <motion.div
-                key="reaction-picker"
-                initial={{ opacity: 0, y: 8, scale: 0.85 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 8, scale: 0.85 }}
-                transition={{ type: 'spring', stiffness: 380, damping: 22, mass: 0.6 }}
-                className="absolute bottom-full left-0 z-50 flex flex-col items-start pointer-events-auto"
-              >
-                <div className="w-full cursor-default" style={{ height: '12px', pointerEvents: 'none' }} />
-                <div
-                  className="relative z-50 flex gap-0.5 rounded-2xl p-1.5 shadow-2xl"
-                  style={{
-                    background: 'var(--bg-overlay)',
-                    border: '1px solid var(--border-light)',
-                    backdropFilter: 'blur(20px)',
-                  }}
-                >
-                  {REACTION_PICKER_ORDER.map((k, idx) => {
-                    const isWow = k === 'WOW';
-                    const r = isWow ? WOW_META : REACTION_META[k as ReactionType];
-                    const isMine = !isWow && myReaction === k;
-                    return (
-                      <motion.button
-                        key={k}
-                        initial={{ opacity: 0, y: 6, scale: 0.6 }}
-                        animate={{
-                          opacity: 1,
-                          y: 0,
-                          scale: 1,
-                          transition: { delay: idx * 0.03, type: 'spring', stiffness: 420, damping: 18 },
-                        }}
-                        exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.1 } }}
-                        whileHover={{ scale: 1.45, y: -6, transition: { duration: 0.15 } }}
-                        whileTap={{ scale: 1.1 }}
-                        onClick={() => {
-                          handleReact(isWow ? 'LIKE' : (k as ReactionType));
-                        }}
-                        className="text-2xl px-1.5 py-0.5 cursor-pointer origin-bottom"
-                        title={r.label}
-                        style={{
-                          transform: isMine ? 'scale(1.18)' : 'scale(1)',
-                          filter: isMine ? `drop-shadow(0 0 6px ${r.color})` : undefined,
-                        }}
-                      >
-                        {r.emoji}
-                      </motion.button>
-                    );
-                  })}
-                </div>
-                {activeReactions.length > 0 && safeLikesCount > 0 && (
-                  <div className="flex items-center gap-1 pl-1.5">
-                    <div className="flex -space-x-1">
-                      {activeReactions.slice(0, 3).map((k) => (
-                        <span
-                          key={k}
-                          className="inline-flex items-center justify-center w-4 h-4 rounded-full text-[10px] leading-none"
-                          style={{
-                            background: 'var(--bg-overlay)',
-                            border: '1px solid var(--border-light)',
-                          }}
-                          title={REACTION_META[k].label}
-                        >
-                          {REACTION_META[k].emoji}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="text-[10px] text-text-muted tabular-nums">
-                      {safeLikesCount}
-                    </span>
-                  </div>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        {/* ─── Comment ─────────────────────────────────────── */}
-        <motion.button
-          onClick={handleToggleComments}
-          whileTap={{ scale: 0.88 }}
-          whileHover={{ scale: 1.04 }}
-          transition={{ type: 'spring', stiffness: 500, damping: 28, mass: 0.6 }}
-          className="group inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium"
-          style={{
-            color: showComments ? '#a78bfa' : 'var(--text-secondary)',
-            background: showComments ? 'rgba(139,92,246,0.16)' : 'transparent',
-          }}
-          data-comments-toggle="1"
-          aria-label="Bình luận"
-          aria-pressed={showComments}
-          title="Bình luận"
-        >
-          <MessageCircle size={15} fill={showComments ? '#8B5CF6' : 'none'} />
-          <span className="tabular-nums">{safeCommentsCount}</span>
-        </motion.button>
-
-        {/* ─── Repost ──────────────────────────────────────── */}
-        <motion.button
-          onClick={handleRepost}
-          whileTap={{ scale: 0.88 }}
-          whileHover={{ scale: 1.04 }}
-          transition={{ type: 'spring', stiffness: 500, damping: 28, mass: 0.6 }}
-          className="group inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium"
-          style={{
-            color: isShared ? '#22c55e' : 'var(--text-secondary)',
-            background: isShared ? 'rgba(34,197,94,0.16)' : 'transparent',
-          }}
-          aria-label={isShared ? 'Huỷ đăng lại' : 'Đăng lại'}
-          title={isShared ? 'Huỷ đăng lại' : 'Đăng lại'}
-        >
-          <Repeat2 size={15} fill={isShared ? '#22c55e' : 'none'} />
-          {sharesCount > 0 && (
-            <span className="tabular-nums">{sharesCount}</span>
-          )}
-        </motion.button>
-
-        {/* ─── Share (opens Send-to-Messenger modal) ─────────── */}
-        <div className="relative">
-          <motion.button
-            onClick={() => {
-              setShowShareMenu(false);
-              setShowMessengerPicker(true);
-              // The SendToMessengerModal lazy-loads the thread
-              // list via useMessagingStore on mount — no work
-              // needed here.
-            }}
-            whileTap={{ scale: 0.88 }}
-            whileHover={{ scale: 1.04 }}
-            transition={{ type: 'spring', stiffness: 500, damping: 28, mass: 0.6 }}
-            className="group inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium"
-            style={{
-              color: showMessengerPicker ? '#22d3ee' : 'var(--text-secondary)',
-              background: showMessengerPicker ? 'rgba(6,182,212,0.16)' : 'transparent',
-            }}
-            aria-label="Gửi qua Messenger"
-            aria-haspopup="dialog"
-            aria-expanded={showMessengerPicker}
-            title="Gửi qua Messenger"
-          >
-            <Send size={15} />
-          </motion.button>
-          {/* Phase 6 — keep the legacy copy-link / repost as a small
-              dropdown reachable via a long-press / right-click
-              escape hatch. Default flow is the Instagram-style
-              messenger picker above. */}
-          {showShareMenu && (
-            <div
-              className="absolute right-0 top-full z-50 mt-1 w-48 max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl py-1"
-              style={{
-                background: 'var(--bg-overlay)',
-                border: '1px solid var(--border-light)',
-                backdropFilter: 'blur(20px)',
-              }}
-            >
-              <button
-                className="flex w-full items-center gap-2 px-3 py-2 text-sm"
-                style={{ color: 'var(--text-secondary)' }}
-                onClick={() => { setShowShareMenu(false); handleShare('copy'); }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-surface-hover)'; e.currentTarget.style.color = 'var(--text-primary)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--text-secondary)'; }}
-              >
-                <Copy size={14} />
-                Sao chép liên kết
-              </button>
-            </div>
-          )}
-        </div>
-
-        {/* Spacer pushes the bookmark button to the far right */}
-        <div className="flex-1" />
-
-        {/* ─── Bookmark (far-right) ────────────────────────── */}
-        <motion.button
-          ref={saveButtonRef}
-          onClick={handleSaveClick}
-          whileTap={{ scale: 0.85 }}
-          whileHover={{ scale: 1.05 }}
-          transition={{ type: 'spring', stiffness: 480, damping: 22 }}
-          className="group inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium"
-          style={{
-            color: safeIsSaved ? NEON_AMBER : 'var(--text-secondary)',
-            background: safeIsSaved ? 'rgba(245,158,11,0.16)' : 'transparent',
-          }}
-          title={safeIsSaved ? `Đã lưu${post.savedFolder ? ` vào "${post.savedFolder}"` : ''}` : 'Lưu bài viết'}
-          aria-label={safeIsSaved ? 'Đã lưu bài viết' : 'Lưu bài viết'}
-          aria-haspopup="dialog"
-          aria-expanded={showSavePopover || showSavePopoverV2}
-        >
-          <Bookmark
-            size={15}
-            fill={safeIsSaved ? NEON_AMBER : 'none'}
-            className="transition-transform group-active:scale-125"
-          />
-          {safeSavesCount > 0 && <span className="tabular-nums">{safeSavesCount}</span>}
-        </motion.button>
-      </div>
+      <ThanhHanhDongFB
+        myReaction={myReaction}
+        breakdown={(post as any).reactionBreakdown}
+        safeLikesCount={safeLikesCount}
+        handleReact={handleReact}
+        showReactions={showReactions}
+        setShowReactions={setShowReactions}
+        pickerOrder={REACTION_PICKER_ORDER}
+        showComments={showComments}
+        safeCommentsCount={safeCommentsCount}
+        handleToggleComments={handleToggleComments}
+        handleCopyLink={() => handleShare('copy')}
+        handleRepost={handleRepost}
+        isShared={isShared}
+        sharesCount={sharesCount}
+        showShareMenu={showShareMenu}
+        setShowShareMenu={setShowShareMenu}
+        openMessengerPicker={() => setShowMessengerPicker(true)}
+        safeIsSaved={safeIsSaved}
+        safeSavesCount={safeSavesCount}
+        saveButtonRef={saveButtonRef}
+        handleSaveClick={handleSaveClick}
+        savedFolder={post.savedFolder ?? null}
+        saveOpen={showSavePopover || showSavePopoverV2}
+      />
 
       {/* Save popovers (V1 + V2) — still anchored to the
           bookmark button ref forwarded from the parent. They
@@ -4227,118 +4022,7 @@ function formatDuration(seconds: number): string {
   return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
-// ─── YouTube Embed ──────────────────────────────────────────────────────
-
-function YouTubeEmbed({ url }: { url: string }) {
-  // Same regex the composer uses to extract the video id from any
-  // of the common YouTube URL shapes (watch, youtu.be, /shorts,
-  // /embed, or a bare 11-char id).
-  const id = (() => {
-    if (!url) return null;
-    if (/^[A-Za-z0-9_-]{11}$/.test(url)) return url;
-    let m = url.match(/youtube\.com\/watch\?(?:.*&)?v=([A-Za-z0-9_-]{11})/);
-    if (m) return m[1];
-    m = url.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
-    if (m) return m[1];
-    m = url.match(/youtube\.com\/(?:shorts|embed)\/([A-Za-z0-9_-]{11})/);
-    if (m) return m[1];
-    return null;
-  })();
-
-  if (!id) {
-    // Fallback: render a clickable link card when we can't make
-    // sense of the URL.
-    return (
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-3 flex items-center gap-3 rounded-2xl p-3 transition-colors"
-        style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-light)' }}
-      >
-        <Youtube className="h-6 w-6 text-red-500 shrink-0" />
-        <span className="truncate text-sm" style={{ color: 'var(--text-secondary)' }}>{url}</span>
-      </a>
-    );
-  }
-
-  return (
-    <div
-      className="mt-3 overflow-hidden rounded-2xl"
-      style={{ background: 'rgba(0,0,0,0.4)', border: '1px solid var(--border-light)' }}
-    >
-      <div className="relative aspect-video">
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}`}
-          title="YouTube video"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full"
-          loading="lazy"
-        />
-      </div>
-    </div>
-  );
-}
-
-// ─── Facebook Embed ─────────────────────────────────────────────────────
-
-/** Link đầu tiên trỏ tới một bài/Reel/video Facebook cụ thể (không nhận link trang chủ/hồ sơ trơn). */
-export function timLinkFacebook(text: string): string | null {
-  if (!text) return null;
-  const re = /https?:\/\/(?:www\.|m\.|web\.)?(?:facebook\.com|fb\.watch)\/[^\s<>"')]+/gi;
-  for (const m of text.match(re) || []) {
-    const u = m.replace(/[.,!?…]+$/, '');
-    if (/fb\.watch\/[A-Za-z0-9_-]+/i.test(u)) return u;
-    if (/\/(posts|videos|reel|reels|photos|permalink\.php|story\.php|share\/[prv])\b|\/photo\/?\?fbid=|[?&](story_fbid|fbid|v)=/i.test(u)) return u;
-  }
-  return null;
-}
-
-function FacebookEmbed({ url }: { url: string }) {
-  const [mo, datMo] = useState(false);
-  const laVideo = /\/(videos|reel|reels|share\/[rv])\b|fb\.watch|[?&]v=/i.test(url);
-  const goc = laVideo ? 'https://www.facebook.com/plugins/video.php' : 'https://www.facebook.com/plugins/post.php';
-  const src = `${goc}?href=${encodeURIComponent(url)}&show_text=true&width=500`;
-  return (
-    <div
-      className="mt-3 overflow-hidden rounded-2xl"
-      style={{ background: 'var(--bg-surface)', border: '1px solid var(--border-light)' }}
-    >
-      {mo ? (
-        <div className="flex justify-center bg-white">
-          <iframe
-            src={src}
-            title="Bài viết Facebook"
-            width={500}
-            height={laVideo ? 720 : 640}
-            style={{ border: 'none', overflow: 'hidden', maxWidth: '100%' }}
-            scrolling="no"
-            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            allowFullScreen
-            loading="lazy"
-          />
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => datMo(true)}
-          className="flex w-full items-center gap-3 p-3 text-left transition-opacity hover:opacity-90"
-        >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white" style={{ background: '#1877F2' }}>f</span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-              {laVideo ? 'Xem video / Reels trên Facebook' : 'Xem bài viết trên Facebook'}
-            </span>
-            <span className="block truncate text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Bấm để tải khung Facebook · {url.replace(/^https?:\/\/(www\.)?/, '')}
-            </span>
-          </span>
-        </button>
-      )}
-    </div>
-  );
-}
+// Facebook / YouTube embed: xem NhungNgoai.tsx (21/12/2026).
 
 // ─── Shimmering skeleton loader ─────────────────────────────────
 // Replaces the previous flat `animate-pulse` block with a moving

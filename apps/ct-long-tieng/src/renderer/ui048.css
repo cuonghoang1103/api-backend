@@ -1,0 +1,124 @@
+/* ════════════════════════════════════════════════════════════════════════════════════════════
+ * GIAO DIỆN 0.4.8 — "bo góc + nút chính + dễ đọc" (UI048, 20/12/2026). Soát như designer so với CapCut / Final Cut:
+ *  1. Bo góc kiểu iOS (thang 6 · 8 · 12 · 16 thay cho 3 · 4 · 6), panel trình dựng / trang Lồng tiếng / Thư viện thành
+ *     thẻ bo 10px nổi trên khe tối 4px (kiểu CapCut desktop) thay cho panel vuông dính khe 1px.
+ *  2. Nút CHÍNH (.chinh: "Lồng tiếng link này", "Xuất" trong hộp; .xuat: "Xuất video") tô màu nhấn đậm, chữ trắng
+ *     (4,8:1 — đạt AA) thay cho nút xám nhạt / đen trùng giọng với nút thường ⇒ nhìn là thấy bước tiếp theo.
+ *  3. Clip / lớp đang chọn trên timeline: viền trắng 2px (trước 1px, khó thấy). Ray công cụ: mục đang chọn là viên
+ *     thuốc màu nhấn, nhãn dài ("Chuyển cảnh") xuống 2 dòng thay vì bị cắt "Chuyển c…".
+ *  4. Tương phản: --chu-mo giao diện sáng #85858d (3,3:1, trượt AA) ⇒ #626269 (5,5:1 trên panel, 4,9:1 trên giếng). Ống đồng hồ mixer ở giao diện
+ *     sáng không còn là thanh đen đặc.
+ *  5. Thanh trượt núm tròn kiểu iOS; segmented control có viên trượt nổi; chip trạng thái hình viên thuốc.
+ *
+ * LỚP ĐẢO NGƯỢC ĐƯỢC như ui04.css: mọi rule dưới `html.ui-04 …`, KHÔNG sửa styles.css — tắt "Giao diện 0.4" trong Cài
+ * đặt là về y nguyên 0.3.1. Chỉ CSS: không đổi logic xử lý video / âm thanh / xuất. Phần tử nổi (menu, gợi ý, hộp
+ * thoại, tour) đều `position: fixed` nên `overflow: hidden` trên panel bo góc không cắt chúng.
+ * ════════════════════════════════════════════════════════════════════════════════════════════ */
+
+html.ui-04 {
+  --bo-1: 6px;   /* nút, ô nhập, chip vuông */
+  --bo-2: 8px;   /* ảnh nhỏ, ô lưới, menu */
+  --bo-3: 12px;  /* hộp thoại, thẻ tour */
+  --bo-4: 10px;  /* panel nổi */
+  --bo-clip: 5px;
+  --khe: 4px;    /* khe giữa các panel nổi */
+  /* Nút chính: xanh nhấn đậm, chữ trắng 4,8:1 (màu --nhan sáng #4b8ef0 chỉ 3,3:1 với chữ trắng). */
+  --nut-chinh: #2f6fd6;
+  --nut-chinh-re: #2a66cc;
+  --nut-chinh-bam: #2559b0;
+}
+html.ui-04[data-theme='sang'] { --chu-mo: #626269; --meter-ray: #b9b9c0; }
+@media (prefers-color-scheme: light) {
+  html.ui-04[data-theme='he-thong'] { --chu-mo: #626269; --meter-ray: #b9b9c0; }
+}
+
+/* ── Nút ── */
+html.ui-04 .nut.chinh, html.ui-04 .nut.xuat { background: var(--nut-chinh); color: #fff; border-color: transparent; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset, 0 1px 2px rgba(0, 0, 0, 0.25); }
+html.ui-04 .nut.chinh:hover:not(:disabled), html.ui-04 .nut.xuat:hover:not(:disabled) { background: var(--nut-chinh-re); border-color: transparent; }
+html.ui-04 .nut.chinh:active:not(:disabled), html.ui-04 .nut.xuat:active:not(:disabled) { background: var(--nut-chinh-bam); }
+html.ui-04 .nut.chinh svg, html.ui-04 .nut.xuat svg { color: #fff; }
+html.ui-04 .nut.xuat { padding: 0 14px; }
+/* Nút chính CỠ NHỎ (.chinh.nho — "Xem" / "Tải trên máy này" từng dòng hàng việc, "Thêm cuối", "Tiếp" của tour…) lặp lại
+   nhiều lần trên một màn ⇒ tô nhạt (nền nhấn 16 %, viền nhấn, chữ thường) để chỉ còn MỘT nút đặc mỗi vùng. */
+html.ui-04 .nut.chinh.nho { background: var(--nhan-nen); color: var(--chu); border-color: color-mix(in srgb, var(--nhan) 45%, transparent); box-shadow: none; }
+html.ui-04 .nut.chinh.nho svg { color: var(--nhan); }
+html.ui-04 .nut.chinh.nho:hover:not(:disabled) { background: color-mix(in srgb, var(--nhan) 26%, transparent); border-color: var(--nhan); }
+html.ui-04 .nut.chinh.nho:active:not(:disabled) { background: color-mix(in srgb, var(--nhan) 34%, transparent); }
+html.ui-04 .nut.nho { border-radius: 5px; }
+
+/* ── Ô nhập, segmented, chip ── */
+html.ui-04 .phan-doan { border-radius: var(--bo-2); padding: 2px; }
+html.ui-04 .phan-doan button { border-radius: 6px; }
+html.ui-04 .phan-doan button[aria-pressed='true'] { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(255, 255, 255, 0.06) inset; }
+html.ui-04 .chip { border-radius: 99px; padding: 0 8px; }
+html.ui-04 .the-ngon { border-radius: 4px; }
+html.ui-04 kbd { border-radius: 4px; }
+html.ui-04 input[type='color'] { border-radius: 6px; }
+
+/* Thanh trượt: núm tròn 12px có bóng, ray 3px bo tròn — kiểu iOS / Final Cut. */
+html.ui-04 input[type='range']:not(.ui04-can-gat)::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; }
+html.ui-04 input[type='range']:not(.ui04-can-gat)::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; background: #f4f4f6; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.35); }
+html.ui-04 input[type='range']:not(.ui04-can-gat):hover::-webkit-slider-thumb { background: #fff; }
+html.ui-04 input[type='range']:not(.ui04-can-gat):active::-webkit-slider-thumb, html.ui-04 input[type='range']:not(.ui04-can-gat):focus-visible::-webkit-slider-thumb { background: #fff; box-shadow: 0 0 0 3px color-mix(in srgb, var(--nhan) 45%, transparent), 0 1px 3px rgba(0, 0, 0, 0.35); }
+/* Cần gạt dB của mixer / dải kênh (.ui04-can-gat) giữ núm chữ nhật như bàn trộn thật — ui04.css, không đụng. */
+
+/* ── Thanh trên: dải chuyển trang ── */
+html.ui-04 .tab-trang { border-radius: var(--bo-2); padding: 2px; }
+html.ui-04 .tab-trang button { border-radius: 6px; }
+html.ui-04 .tab-trang button[aria-current='page'] { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28); }
+html.ui-04 .tab-trang .dem { border-radius: 99px; }
+
+/* ── Panel nổi bo góc: trình dựng ── */
+html.ui-04 .td { gap: var(--khe); padding: 0 var(--khe) var(--khe); grid-template-rows: 40px minmax(0, 1fr) 2px var(--cao-tl, 272px); }
+html.ui-04 .td-tren { border-radius: 0 0 var(--bo-4) var(--bo-4); padding: 0 var(--k2) 0 var(--k3); }
+html.ui-04 .td-giua { gap: var(--khe); background: transparent; }
+html.ui-04 .td-giua > .cong-cu, html.ui-04 .td-giua > .xem-truoc, html.ui-04 .td-giua > .thuoc-tinh-bang { border-radius: var(--bo-4); overflow: hidden; }
+html.ui-04 .keo-doi { background: transparent; }
+html.ui-04 .keo-doi::after { top: 0; width: 36px; margin-left: -18px; height: 2px; border-radius: 1px; box-shadow: none; }
+html.ui-04 .keo-doi:hover, html.ui-04 .keo-doi:active { background: transparent; }
+html.ui-04 .keo-doi:hover::after, html.ui-04 .keo-doi:active::after { background: var(--nhan); box-shadow: none; }
+html.ui-04 .ui04-tl-mixer { gap: 0 var(--khe); background: transparent; }
+html.ui-04 .td > .dong-tg, html.ui-04 .ui04-tl-mixer > .dong-tg, html.ui-04 .ui04-mixer { border-radius: var(--bo-4); overflow: hidden; }
+/* Khung ra trong sân khấu: bo nhẹ như khung xem CapCut. */
+html.ui-04 .khung-ra { border-radius: 4px; }
+
+/* Ray công cụ: mục đang chọn = viên thuốc nhấn; nhãn dài xuống 2 dòng. */
+html.ui-04 .cong-cu .ray-cc { padding: 4px 0; gap: 2px; }
+html.ui-04 .cong-cu .ray-cc button { margin: 0 5px; border-radius: var(--bo-2); padding: 7px 0 6px; }
+html.ui-04 .cong-cu .ray-cc button span { max-width: 50px; white-space: normal; text-align: center; line-height: 1.12; overflow: visible; overflow-wrap: anywhere; }
+html.ui-04 .cong-cu .ray-cc button[aria-pressed='true'] { background: var(--nhan-nen); color: var(--chu); }
+html.ui-04 .cong-cu .ray-cc button[aria-pressed='true']::before { display: none; }
+
+/* Ô mẫu chữ / hình / nhãn dán */
+html.ui-04 .mau-chu button { border-radius: var(--bo-2); }
+html.ui-04 .luoi-hinh button { border-radius: var(--bo-2); }
+html.ui-04 .luoi-nhan button { border-radius: 6px; }
+
+/* ── Timeline: clip bo 5px, chọn = viền trắng 2px ── */
+html.ui-04 .khoi-tl, html.ui-04 .khoi-clip, html.ui-04 .khoi-am, html.ui-04 .cau-tl { border-radius: var(--bo-clip); }
+html.ui-04 .khoi-tl[aria-selected='true'], html.ui-04 .khoi-clip[aria-selected='true'] {
+  border-color: #fff; outline: 1px solid #fff; outline-offset: 0; box-shadow: inset 2px 0 0 var(--mau-khoi, transparent), 0 0 0 3px rgba(0, 0, 0, 0.35);
+}
+html.ui-04 .khoi-clip[aria-selected='true'] { box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.35); }
+
+/* ── Trang Lồng tiếng + Thư viện: cùng kiểu panel nổi ── */
+html.ui-04 .lt, html.ui-04 .tv { gap: var(--khe); padding: var(--khe); }
+html.ui-04 .lt > *, html.ui-04 .tv > * { border-radius: var(--bo-4); overflow: hidden; }
+html.ui-04 .anh-nho { border-radius: var(--bo-2); }
+html.ui-04 .o-media { border-radius: var(--bo-3); }
+html.ui-04 .vung-tha { border-radius: var(--bo-3); }
+
+/* ── Lớp nổi ── */
+html.ui-04 .hop { border-radius: 14px; }
+html.ui-04 .hop .chan-hop { border-radius: 0 0 14px 14px; }
+html.ui-04 .toast { border-radius: var(--bo-3); }
+html.ui-04 .tour-the { border-radius: 14px; }
+html.ui-04 .tour-vung { border-radius: var(--bo-4); }
+html.ui-04 .bong-goi-y { border-radius: 6px; }
+html.ui-04 .ui04-m { border-radius: 4px; }
+html.ui-04 .ui04-trong, html.ui-04 .ui04-tl-trong { border-radius: var(--bo-2); }
+
+/* ── Cửa sổ hẹp: mixer dock thu nhỏ để timeline còn chỗ (dải kênh ~56 px vẫn đọc được). ── */
+@media (max-width: 1180px) {
+  html.ui-04 .ui04-mixer:not(.gon) { width: 236px; }
+}

@@ -39,7 +39,7 @@ export async function chupManHinh(w: BrowserWindow, thuMuc: string): Promise<voi
   // Hàng việc (cuộn xuống) + trình phát có phụ đề Việt + gốc, giao diện sáng.
   await js(`document.documentElement.dataset.theme = 'sang'; location.hash = '#/trang-chu'; 0`);
   await cho(800);
-  await js(`document.querySelector('.cuon').scrollTop = 99999; 0`);
+  await js(`(() => { for (const e of document.querySelectorAll('.vung-trang, .vung-trang *')) if (e.scrollHeight > e.clientHeight + 4) e.scrollTop = 99999; })(); 0`);
   await cho(800);
   await chup(w, path.join(thuMuc, 'hang-viec-sang.png'));
   const mucId = (await js('window.ctlt.thuVien().then((d) => d[0] && d[0].id)')) as string | undefined;
@@ -49,5 +49,10 @@ export async function chupManHinh(w: BrowserWindow, thuMuc: string): Promise<voi
     await js(`(() => { const v = document.querySelector('video'); if (v) { v.pause(); v.currentTime = 5.2; } const b = [...document.querySelectorAll('button')].find((x) => x.textContent === 'Phụ đề gốc'); b && b.click(); })(); 0`);
     await cho(1200);
     await chup(w, path.join(thuMuc, 'trinh-phat.png'));
+  }
+  // Soát giao diện đủ màn (trình dựng, cài đặt, lịch đăng, cửa sổ nhỏ) — chupDung.ts.
+  if (process.env.CTLT_CHUP_DU === '1') {
+    const { chupDung } = await import('./chupDung');
+    await chupDung(w, thuMuc);
   }
 }

@@ -3255,3 +3255,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** khoá build chung `claude-scratch-ae6/.khoa-build` (mkdir-lock + trap) cho mọi `next build`/tsc frontend/chụp/sinh ảnh, heap mặc định 6144 (build thật 12288 khi chạy một mình), cấm Docker trên Mac; dựng lại symlink + `kiem-gio.sh` tự dựng lại mỗi giờ và in "RAM trống"; `xa-tsc.sh` xả hàng chờ tsc mà không chờ hết vòng cổng; `npm ci` lại frontend dưới khoá.
 - **Ảnh hưởng:** mất ~2 giờ dây chuyền video (soát + xếp giọng), 4 agent nền phải resume; không mất commit/dữ liệu.
 - **Bài học:** máy điều phối không phải máy build — đếm RAM của TẤT CẢ việc nền trước khi giao thêm agent; mọi đường dẫn trong `/tmp` là tạm, script lâu dài phải trỏ thư mục bền (hoặc tự dựng lại symlink).
+
+### 21/12/2026 — Web (giao diện) — toast luôn nền tối giữa trang sáng; màu nhóm menu chỉ ~2:1 trên nền sáng (UIV3NEN2112)
+- **Triệu chứng:** ở theme sáng, mọi toast (sonner) hiện khối đen `#12121a` + chữ `#e2e8f0` giữa trang trắng, richColors tô kín xanh/đỏ; ô icon menu/⌘K/ngăn điện thoại tô màu nhóm neon 500 (`#f59e0b`, `#06b6d4`, `#f43f5e`…) chỉ ~2:1 trên nền trắng — dưới ngưỡng 3:1 của WCAG 1.4.11 cho đồ hoạ.
+- **Nguyên nhân:** `components/providers/ToasterProvider.tsx` cứng `theme="dark"` + style nội tuyến nền tối (nằm NGOÀI ThemeProvider nên không đọc được theme); `components/layout/nav/navLabels.ts › MENU_HUE` chọn màu cho nền tối rồi dùng cho cả hai theme.
+- **Cách sửa (nhánh `ui/nen-tang-2112`):** Toaster theo `html.theme-dark` bằng MutationObserver, bỏ richColors; `styles/ui-v3.css` vẽ toast theo token (nền surface, viền, icon mang màu trạng thái) dưới ui-v2. MENU_HUE + bảng `TONE` mới (navTree) đều ≥ 3:1 trên nền trắng, theme tối nâng sáng bằng `color-mix(… 64%, #fff)`.
+- **Ảnh hưởng:** chỉ giao diện; người dùng `?ui=v1` giữ toast nền tối như cũ.
+- **Bài học:** màu chọn cho một theme phải đo tương phản ở CẢ hai theme; thành phần gốc nằm ngoài ThemeProvider thì đọc lớp trên `<html>`, đừng cứng giá trị.

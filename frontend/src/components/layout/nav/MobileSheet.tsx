@@ -11,11 +11,11 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown, Crown, KeyRound, LogOut, Mail, Moon, Phone, Search, Sun, X, Languages } from 'lucide-react';
+import { CaretDown, Crown, Key, SignOut, EnvelopeSimple, Moon, Phone, MagnifyingGlass, Sun, X, Translate } from '@phosphor-icons/react';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
 import { UserAvatar } from '@/components/common/UserAvatar';
 import { MENU_HUE, MENU_LABEL, MENU_ORDER, CONTACT, menuForPath, uiCopy, type MenuId } from './navLabels';
-import { ACCOUNT_LINKS, NAV_TREE, isActivePath, isVisible, visibleMenu, type NavItem, type Viewer } from './navTree';
+import { ACCOUNT_LINKS, NAV_TREE, TONE, isActivePath, isVisible, toneOf, visibleMenu, type NavItem, type Viewer } from './navTree';
 import { logoutEverywhere } from './navActions';
 import s from './nav.module.css';
 import { EXIT, FADE, SPRING_SHEET, stagger } from './navMotion';
@@ -37,7 +37,7 @@ export interface MobileSheetProps {
   onClose: () => void;
 }
 
-function Row({ it, hue, lang, pathname, onClose }: { it: NavItem; hue: string; lang: 'en' | 'vi'; pathname: string | null; onClose: () => void }) {
+function Row({ it, hue, tone, lang, pathname, onClose }: { it: NavItem; hue: string; tone: string; lang: 'en' | 'vi'; pathname: string | null; onClose: () => void }) {
   const Icon = it.icon;
   return (
     <li>
@@ -49,7 +49,7 @@ function Row({ it, hue, lang, pathname, onClose }: { it: NavItem; hue: string; l
         aria-current={isActivePath(pathname, it.href) ? 'page' : undefined}
         onClick={onClose}
       >
-        <span className={s.tile} aria-hidden><Icon /></span>
+        <span className={s.tile} style={{ ['--tone' as string]: tone }} aria-hidden><Icon weight="duotone" /></span>
         <span className={s.itemText}>
           <span className={s.itemTitle}>{it.title[lang]}</span>
           <span className={s.itemDesc}>{it.desc[lang]}</span>
@@ -143,13 +143,13 @@ export default function MobileSheet(props: MobileSheetProps) {
               </Link>
               <span className={s.spacer} />
               <button ref={closeRef} type="button" className={s.iconBtn} onClick={onClose} aria-label={t.closeMenu}>
-                <X />
+                <X weight="bold" />
               </button>
             </div>
 
             <div className={s.sheetScroll}>
               <motion.button type="button" className={s.sheetSearch} onClick={props.onOpenSearch} {...rise(0)}>
-                <Search aria-hidden />
+                <MagnifyingGlass weight="bold" aria-hidden />
                 <span>{t.palettePlaceholder}</span>
               </motion.button>
 
@@ -187,7 +187,7 @@ export default function MobileSheet(props: MobileSheetProps) {
                     >
                       <span className={s.sheetDot} aria-hidden />
                       {MENU_LABEL[id][lang]}
-                      <ChevronDown className={s.chev} aria-hidden />
+                      <CaretDown weight="bold" className={s.chev} aria-hidden />
                     </button>
                     <AnimatePresence initial={false}>
                       {isOpen && (
@@ -205,7 +205,7 @@ export default function MobileSheet(props: MobileSheetProps) {
                                 <div className={s.sheetSectionHead}>{sec.heading[lang]}</div>
                                 <ul className={s.items}>
                                   {sec.items.map((it) => (
-                                    <Row key={it.href} it={it} hue={hue} lang={lang} pathname={pathname} onClose={onClose} />
+                                    <Row key={it.href} it={it} hue={hue} tone={toneOf(it, sec, hue)} lang={lang} pathname={pathname} onClose={onClose} />
                                   ))}
                                 </ul>
                               </div>
@@ -219,7 +219,7 @@ export default function MobileSheet(props: MobileSheetProps) {
               })}
 
               {viewer.isAuthenticated && (
-                <motion.div className={s.sheetGroup} style={{ ['--hue' as string]: '#64748b' }} {...rise(2 + MENU_ORDER.length)}>
+                <motion.div className={s.sheetGroup} style={{ ['--hue' as string]: TONE.slate }} {...rise(2 + MENU_ORDER.length)}>
                   <button
                     type="button"
                     className={s.sheetGroupBtn}
@@ -228,7 +228,7 @@ export default function MobileSheet(props: MobileSheetProps) {
                   >
                     <span className={s.sheetDot} aria-hidden />
                     {t.account}
-                    <ChevronDown className={s.chev} aria-hidden />
+                    <CaretDown weight="bold" className={s.chev} aria-hidden />
                   </button>
                   <AnimatePresence initial={false}>
                     {expanded === 'account' && (
@@ -242,18 +242,18 @@ export default function MobileSheet(props: MobileSheetProps) {
                         <div className={s.sheetPanelInner}>
                           <ul className={s.items}>
                             {accountLinks.map((it) => (
-                              <Row key={it.href} it={it} hue="#64748b" lang={lang} pathname={pathname} onClose={onClose} />
+                              <Row key={it.href} it={it} hue={TONE.slate} tone={toneOf(it, undefined, TONE.slate)} lang={lang} pathname={pathname} onClose={onClose} />
                             ))}
                           </ul>
                           <button type="button" className={s.menuRow} onClick={props.onChangePassword}>
-                            <KeyRound aria-hidden /> {t.changePassword}
+                            <Key aria-hidden /> {t.changePassword}
                           </button>
                           <button
                             type="button"
                             className={`${s.menuRow} ${s.menuRowDanger}`}
                             onClick={() => { onClose(); void logoutEverywhere(t.loggedOut); }}
                           >
-                            <LogOut aria-hidden /> {t.logout}
+                            <SignOut aria-hidden /> {t.logout}
                           </button>
                         </div>
                       </motion.div>
@@ -265,7 +265,7 @@ export default function MobileSheet(props: MobileSheetProps) {
 
             <div className={s.sheetFoot}>
               <button type="button" className={s.chipBtn} onClick={props.onToggleLocale} aria-label={t.languageAria}>
-                <Languages aria-hidden /> {t.language}
+                <Translate aria-hidden /> {t.language}
               </button>
               <button
                 type="button"
@@ -278,12 +278,12 @@ export default function MobileSheet(props: MobileSheetProps) {
               </button>
               {!isPro && (
                 <Link href="/pro" className={s.chipBtn} onClick={onClose}>
-                  <Crown aria-hidden style={{ color: '#f59e0b' }} /> {t.getPro}
+                  <Crown weight="fill" aria-hidden style={{ color: '#D97706' }} /> {t.getPro}
                 </Link>
               )}
               <span className={s.spacer} />
               <a href={`tel:${CONTACT.phone}`} className={s.iconBtn} aria-label={lang === 'vi' ? 'Gọi điện' : 'Call'}><Phone /></a>
-              <a href={`mailto:${CONTACT.email}`} className={s.iconBtn} aria-label="Email"><Mail /></a>
+              <a href={`mailto:${CONTACT.email}`} className={s.iconBtn} aria-label="Email"><EnvelopeSimple /></a>
             </div>
           </motion.div>
         </div>

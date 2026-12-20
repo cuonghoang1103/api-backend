@@ -2,21 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion } from 'framer-motion';
+import { Plus, Loader2, MessageCircle } from 'lucide-react';
+// Phosphor (21/12/2026): khung trái /feed theo kiểu menu Facebook — mỗi mục một icon MÀU RIÊNG (duotone; đang ở trang
+// ⇒ fill), không ô nền tím, không vạch gradient. Màu đạt ≥ 3:1 trên nền sáng; theme tối nâng sáng ở ui-v3.css.
 import {
-  Home,
-  MessageCircle,
-  User as UserIcon,
-  Sparkles,
-  Users,
-  Music,
-  Code2,
-  Wallet,
-  Bookmark,
-  BookmarkCheck,
-  Plus,
-  Loader2,
-} from 'lucide-react';
+  House, UsersThree, ChatCircleDots, UserCircle, Article, FolderOpen, MusicNotes, Wallet,
+  BookmarkSimple, ShieldCheck, Tray, Folder, type Icon as PhIcon,
+} from '@phosphor-icons/react';
 import { useAuthStore } from '@/store/authStore';
 import { useMusicAccess } from '@/hooks/useMusicAccess';
 import { useEffect, useState } from 'react';
@@ -89,53 +81,27 @@ export default function SocialSidebar({
     enabled: mounted && !!user,
   });
 
-  const items = [
-    { href: '/', label: 'Home', icon: Home, exact: true },
-    { href: '/friends', label: 'Bạn bè', icon: Users, badge: friendRequestCount },
-    { href: '/messages', label: 'Messages', icon: MessageCircle, badge: unreadMessages },
-    { href: '/about', label: 'About', icon: UserIcon },
+  const items: NavRow[] = [
+    { href: '/', label: 'Home', icon: House, tone: '#2563EB', exact: true },
+    { href: '/friends', label: 'Bạn bè', icon: UsersThree, tone: '#0F766E', badge: friendRequestCount },
+    { href: '/messages', label: 'Messages', icon: ChatCircleDots, tone: '#6D4AFF', badge: unreadMessages },
+    { href: '/about', label: 'About', icon: UserCircle, tone: '#52525B' },
   ];
 
-  const explore = [
-    { href: '/tech-trends', label: 'Blog', icon: Sparkles },
-    { href: '/projects', label: 'Projects', icon: Code2 },
+  const explore: NavRow[] = [
+    { href: '/tech-trends', label: 'Blog', icon: Article, tone: '#C2410C' },
+    { href: '/projects', label: 'Projects', icon: FolderOpen, tone: '#15803D' },
     // /music only when the viewer is granted access (3-tier, realtime).
-    ...(hasMusicAccess ? [{ href: '/music', label: 'Music', icon: Music }] : []),
-    { href: '/finance', label: 'MoneyFlow', icon: Wallet },
+    ...(hasMusicAccess ? [{ href: '/music', label: 'Music', icon: MusicNotes, tone: '#DB2777' }] : []),
+    { href: '/finance', label: 'MoneyFlow', icon: Wallet, tone: '#0369A1' },
   ];
 
   return (
     <aside className="sticky top-20 self-start w-full">
-      <div className="space-y-1">
-        {items.map((it) => {
-          const active = it.exact ? pathname === it.href : pathname?.startsWith(it.href);
-          const Icon = it.icon;
-          return (
-            <Link
-              key={it.href}
-              href={it.href}
-              className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
-                active ? 'bg-[var(--bg-surface-active)] text-text-primary' : 'text-text-secondary hover:bg-[var(--bg-surface-hover)] hover:text-text-primary'
-              }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId="social-sidebar-active"
-                  className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-gradient-to-b from-neon-violet to-neon-indigo"
-                />
-              )}
-              <span className="relative">
-                <Icon className="h-5 w-5" />
-                {typeof it.badge === 'number' && it.badge > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-bold text-white bg-neon-fuchsia flex items-center justify-center">
-                    {it.badge > 99 ? '99+' : it.badge}
-                  </span>
-                )}
-              </span>
-              <span>{it.label}</span>
-            </Link>
-          );
-        })}
+      <div className="ct-snav space-y-0.5">
+        {items.map((it) => (
+          <SideRow key={it.href} it={it} active={it.exact ? pathname === it.href : !!pathname?.startsWith(it.href)} />
+        ))}
       </div>
 
       {/* ── Saved Collections ─────────────────────────────────── */}
@@ -144,45 +110,53 @@ export default function SocialSidebar({
       {/* ── Online Users / Suggestions ─────────────────────────── */}
       <FriendsSection />
 
-      <div className="mt-6 px-3 text-[10px] font-semibold uppercase tracking-widest text-text-muted">
-        Khám phá
-      </div>
-      <div className="mt-2 space-y-1">
-        {explore.map((it) => {
-          const active = pathname?.startsWith(it.href);
-          const Icon = it.icon;
-          return (
-            <Link
-              key={it.href}
-              href={it.href}
-              className={`flex items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all ${
-                active ? 'bg-[var(--bg-surface-active)] text-text-primary' : 'text-text-secondary hover:bg-[var(--bg-surface-hover)] hover:text-text-primary'
-              }`}
-            >
-              <Icon className="h-4 w-4" />
-              <span>{it.label}</span>
-            </Link>
-          );
-        })}
+      <div className="ct-snav__head">Khám phá</div>
+      <div className="ct-snav mt-1 space-y-0.5">
+        {explore.map((it) => (
+          <SideRow key={it.href} it={it} active={!!pathname?.startsWith(it.href)} />
+        ))}
       </div>
 
       {mounted && isAdmin && (
         <>
-          <div className="mt-6 px-3 text-[10px] font-semibold uppercase tracking-widest text-text-muted">
-            Quản trị
-          </div>
-          <div className="mt-2">
-            <Link
-              href="/admin"
-              className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-yellow-400/80 hover:bg-yellow-500/10 hover:text-yellow-300 transition-all"
-            >
-              <Users className="h-4 w-4" />
-              <span>Admin Panel</span>
-            </Link>
+          <div className="ct-snav__head">Quản trị</div>
+          <div className="ct-snav mt-1">
+            <SideRow it={{ href: '/admin', label: 'Admin Panel', icon: ShieldCheck, tone: '#B45309' }} active={!!pathname?.startsWith('/admin')} />
           </div>
         </>
       )}
     </aside>
+  );
+}
+
+interface NavRow {
+  href: string;
+  label: string;
+  icon: PhIcon;
+  /** Màu icon riêng của mục (kiểu menu Facebook). */
+  tone: string;
+  exact?: boolean;
+  badge?: number;
+}
+
+/** Một dòng của khung trái: icon màu riêng + nhãn + số đếm. Kiểu ở ui-v3.css (`.ct-snav__row`). */
+function SideRow({ it, active }: { it: NavRow; active: boolean }) {
+  const Icon = it.icon;
+  return (
+    <Link
+      href={it.href}
+      className="ct-snav__row"
+      aria-current={active ? 'page' : undefined}
+      style={{ ['--tone' as string]: it.tone }}
+    >
+      <span className="ct-snav__icon" aria-hidden>
+        <Icon size={24} weight={active ? 'fill' : 'duotone'} />
+      </span>
+      <span className="ct-snav__label">{it.label}</span>
+      {typeof it.badge === 'number' && it.badge > 0 && (
+        <span className="ct-snav__badge">{it.badge > 99 ? '99+' : it.badge}</span>
+      )}
+    </Link>
   );
 }
 
@@ -231,35 +205,18 @@ function CollectionsSection() {
   return (
     <>
       {/* Section header */}
-      <div className="mt-4 px-3">
+      <div className="ct-snav mt-0.5">
         <Link
           href="/saved"
-          className={`group relative flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
-            isActive
-              ? 'bg-[var(--bg-surface-active)] text-text-primary'
-              : 'text-text-secondary hover:bg-[var(--bg-surface-hover)] hover:text-text-primary'
-          }`}
+          className="ct-snav__row"
+          aria-current={isActive ? 'page' : undefined}
+          style={{ ['--tone' as string]: '#9333EA' }}
         >
-          {total > 0 ? (
-            <BookmarkCheck size={18} style={{ color: '#f59e0b' }} />
-          ) : (
-            <Bookmark size={18} className="text-text-muted" />
-          )}
-          <span className="flex-1">Đã lưu</span>
-          {total > 0 && (
-            <span
-              className="rounded-full px-1.5 py-0.5 text-[10px] tabular-nums"
-              style={{ background: 'rgba(245,158,11,0.2)', color: '#fcd34d' }}
-            >
-              {total > 99 ? '99+' : total}
-            </span>
-          )}
-          {isActive && (
-            <motion.span
-              layoutId="social-sidebar-active"
-              className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-gradient-to-b from-neon-violet to-neon-indigo"
-            />
-          )}
+          <span className="ct-snav__icon" aria-hidden>
+            <BookmarkSimple size={24} weight={isActive ? 'fill' : 'duotone'} />
+          </span>
+          <span className="ct-snav__label">Đã lưu</span>
+          {total > 0 && <span className="ct-snav__count">{total > 99 ? '99+' : total}</span>}
         </Link>
       </div>
 
@@ -271,13 +228,11 @@ function CollectionsSection() {
             {uncategorized > 0 && (
               <Link
                 href="/saved?tab=uncategorized"
-                className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
-                  pathname === '/saved' ? 'text-text-primary' : 'text-text-muted hover:text-text-secondary'
-                }`}
+                className="ct-snav__sub"
               >
-                <span className="text-[13px]">📥</span>
+                <Tray size={16} weight="duotone" aria-hidden className="shrink-0 text-[var(--c-text-3)]" />
                 <span className="flex-1 truncate">Chưa phân loại</span>
-                <span className="rounded-full bg-[var(--bg-surface-active)] px-1.5 py-0.5 text-[10px] tabular-nums">
+                <span className="ct-snav__count">
                   {uncategorized}
                 </span>
               </Link>
@@ -286,13 +241,13 @@ function CollectionsSection() {
               <Link
                 key={c.id}
                 href={`/saved?tab=${c.id}`}
-                className={`flex items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
-                  pathname === '/saved' ? 'text-text-primary' : 'text-text-muted hover:text-text-secondary'
-                }`}
+                className="ct-snav__sub"
               >
-                <span className="text-[13px]">{c.icon ?? '📁'}</span>
+                {c.icon
+                  ? <span className="w-4 shrink-0 text-center text-[13px]" aria-hidden>{c.icon}</span>
+                  : <Folder size={16} weight="duotone" aria-hidden className="shrink-0 text-[var(--c-text-3)]" />}
                 <span className="flex-1 truncate">{c.name}</span>
-                <span className="rounded-full bg-[var(--bg-surface-active)] px-1.5 py-0.5 text-[10px] tabular-nums">
+                <span className="ct-snav__count">
                   {c.count}
                 </span>
               </Link>
@@ -302,7 +257,7 @@ function CollectionsSection() {
           {hasMore && !showAll && (
             <button
               onClick={() => setShowAll(true)}
-              className="mt-1 w-full rounded-lg py-1 text-[10px] text-text-muted hover:text-text-secondary transition-colors"
+              className="mt-1 w-full rounded-lg py-1 text-xs text-text-muted hover:text-text-secondary transition-colors"
             >
               +{collections.length - 4} thêm...
             </button>
@@ -312,7 +267,7 @@ function CollectionsSection() {
           {showAll && (
             <button
               onClick={() => setShowAll(false)}
-              className="mt-1 w-full rounded-lg py-1 text-[10px] text-text-muted hover:text-text-secondary transition-colors"
+              className="mt-1 w-full rounded-lg py-1 text-xs text-text-muted hover:text-text-secondary transition-colors"
             >
               Thu gọn
             </button>
@@ -332,17 +287,18 @@ function CollectionsSection() {
             }}
             maxLength={80}
             placeholder="+ New collection"
-            className="flex-1 rounded-lg border border-theme-light bg-theme-surface px-2.5 py-1.5 text-xs text-text-primary outline-none placeholder:text-text-muted/60 transition-colors focus:border-amber-400/40"
+            className="ct-snav__input flex-1"
           />
           {newName.trim() && (
             <button
               onClick={() => void createCollection()}
               disabled={creating}
-              className="flex h-6 w-6 items-center justify-center rounded-md transition-colors disabled:opacity-40"
-              style={{ background: 'rgba(245,158,11,0.2)', color: '#fcd34d' }}
+              className="ct-btn-icon flex h-7 w-7 items-center justify-center rounded-md disabled:opacity-40"
+              style={{ background: 'var(--c-accent)', color: 'var(--c-on-accent)' }}
               title="Tạo"
+              aria-label="Tạo bộ sưu tập"
             >
-              {creating ? <Loader2 size={10} className="animate-spin" /> : <Plus size={10} />}
+              {creating ? <Loader2 size={12} className="animate-spin" /> : <Plus size={14} />}
             </button>
           )}
         </div>
@@ -384,17 +340,26 @@ function FriendsSection() {
   if (!user) return null;
 
   return (
-    <div className="mt-4">
-      <div className="px-3 text-[10px] font-semibold uppercase tracking-widest text-text-muted">
+    <div className="mt-2">
+      <div className="ct-snav__head">
         Bạn bè
       </div>
       <div className="mt-2 space-y-1 max-h-[260px] overflow-y-auto scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
         {loading ? (
-          <div className="px-3 py-3 text-center">
-            <Loader2 size={14} className="animate-spin mx-auto text-text-muted" />
+          // Khung chờ (21/12/2026) thay vòng quay: 4 dòng ảnh + tên đúng cỡ dòng thật ⇒ không nhảy bố cục.
+          <div className="space-y-1 px-3 py-1" aria-busy="true" aria-label="Đang tải bạn bè">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="flex items-center gap-2.5 py-1.5">
+                <span className="ct-skel h-8 w-8 rounded-full" />
+                <span className="flex-1 space-y-1.5">
+                  <span className="ct-skel block h-3 w-24 rounded" />
+                  <span className="ct-skel block h-2.5 w-16 rounded" />
+                </span>
+              </div>
+            ))}
           </div>
         ) : friends.length === 0 ? (
-          <div className="px-3 py-3 text-center text-[11px] text-text-muted/70 leading-relaxed">
+          <div className="px-3 py-3 text-center text-xs text-text-muted leading-relaxed">
             Chưa có bạn bè. Kết bạn hoặc theo dõi ai đó để họ hiện ở đây.
           </div>
         ) : (
@@ -434,15 +399,11 @@ function FriendsSection() {
                   />
                   {u.isOnline && (
                     <span
-                      className="absolute bottom-0 right-0 flex h-3 w-3 items-center justify-center rounded-full border-2 border-[#0a0a0f] bg-neon-emerald"
+                      className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[var(--bg-card)] bg-[#31A24C]"
                       title="Đang hoạt động"
                       aria-label="Đang hoạt động"
                     >
-                      {/* Double-ring pulse: an inner static dot +
-                          an outer animated ping for a clearer
-                          "live" cue without being noisy. */}
-                      <span className="absolute inset-0 animate-ping rounded-full bg-neon-emerald opacity-70" />
-                      <span className="relative h-1.5 w-1.5 rounded-full bg-white" />
+                      {/* 21/12/2026: chấm xanh đứng yên như Facebook (bỏ vòng "ping" nhấp nháy — rối mắt khi nhiều bạn online). */}
                     </span>
                   )}
                 </div>
@@ -451,8 +412,8 @@ function FriendsSection() {
                     {friendlyName}
                   </p>
                   <p
-                    className={`truncate text-[10px] ${
-                      u.isOnline ? 'text-emerald-400/80' : 'text-text-muted/60'
+                    className={`truncate text-xs ${
+                      'text-text-muted'
                     }`}
                   >
                     {/* Always show the grayed @handle so the
@@ -467,7 +428,7 @@ function FriendsSection() {
                 {/* Chat affordance — the whole row already opens the mini
                     chat; this icon just signals it (FB-style). These are
                     already-connected people, so no follow button here. */}
-                <span className="shrink-0 rounded-lg p-1 text-text-muted opacity-0 group-hover:opacity-100 group-hover:text-neon-violet transition-all">
+                <span className="shrink-0 rounded-lg p-1 text-text-muted opacity-0 group-hover:opacity-100 group-hover:text-[var(--c-accent-text)] transition-all">
                   <MessageCircle size={14} />
                 </span>
               </button>

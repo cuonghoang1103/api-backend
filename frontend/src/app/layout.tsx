@@ -5,6 +5,9 @@ import '@/app/globals.css'
 import '@/app/chu-de-mua.css'
 // CT Design v1 tokens + opt-in overrides (active only when <html class="ui-v2">).
 import '@/app/ui-v2.css'
+// ui-v3 (21/12/2026): Be Vietnam Pro + hiệu ứng/khung chờ/focus/toast + khung trái /feed. Tệp riêng để dễ gộp và dễ
+// lùi — bỏ dòng này là về đúng v2. Phải nạp SAU ui-v2.css (đè biến font của v2).
+import '@/styles/ui-v3.css'
 import type { Metadata, Viewport } from 'next'
 // Self-hosted fonts via @fontsource (npm) instead of next/font/google.
 // The Google-Fonts build-time fetch (fonts.gstatic.com) was flaky from
@@ -69,6 +72,7 @@ import { THEME_BOOT_SCRIPT } from '@/context/themeLogic'
 import { CHU_DE_MUA_BOOT_SCRIPT } from '@/lib/chuDeMua/logic'
 import { UI_V2_BOOT_SCRIPT } from '@/lib/uiV2'
 import ChuDeMuaHost from '@/components/chuDeMua/ChuDeMuaHost'
+import ChuyenTrangMuot from '@/components/providers/ChuyenTrangMuot'
 
 // Font families are self-hosted via the @fontsource CSS imports above
 // and exposed as --font-inter / --font-poppins / --font-jetbrains-mono
@@ -451,6 +455,7 @@ export default function RootLayout({
               <AnnouncementBotPopup />
               <MfaStepUpDialog />
               <ChuDeMuaHost />
+              <ChuyenTrangMuot />
             </ClientOnly>
           </LocaleWrapper>
         </ThemeProvider>

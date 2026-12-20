@@ -155,7 +155,7 @@ export function HangKhoaV2({
         )}
 
         <div className="relative aspect-video overflow-hidden rounded-ct-sm border border-ct-border bg-ct-surface-2">
-          <AnhBia m={m} ten={ten} className={`${v2s.anhBia} absolute inset-0 h-full w-full object-cover`} />
+          <AnhBia m={m} ten={ten} className={`${v2s.anhBia} absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`} />
         </div>
 
         <div className="min-w-0">
@@ -248,10 +248,10 @@ export function TheKhoaV2({
     <li className="min-w-0">
       <Link
         href={`/courses/${m.slug}`}
-        className="group ct-anim grid h-full grid-cols-[96px_minmax(0,1fr)] items-start gap-3 overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface p-3 transition-[border-color,box-shadow] duration-[120ms] ease-ct hover:border-ct-border-strong hover:shadow-ct-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
+        className="group ct-anim ct-lift grid h-full grid-cols-[96px_minmax(0,1fr)] items-start gap-3 overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface p-3 transition-[border-color,box-shadow,translate] duration-[160ms] ease-ct hover:border-ct-border-strong hover:shadow-ct-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus sm:flex sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
       >
         <div className="relative aspect-video overflow-hidden rounded-ct-sm border border-ct-border bg-ct-surface-2 sm:rounded-none sm:border-x-0 sm:border-b sm:border-t-0">
-          <AnhBia m={m} ten={ten} className={`${v2s.anhBia} absolute inset-0 h-full w-full object-cover`} />
+          <AnhBia m={m} ten={ten} className={`${v2s.anhBia} absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`} />
           {coTrangThai && (
             <div className="absolute left-2.5 top-2.5 hidden sm:flex">
               <HuyHieuTrangThaiAnh m={m} c={c} />
@@ -333,7 +333,7 @@ export function MucHocTiepV2({
         className="group ct-anim flex items-center gap-3 rounded-ct-lg border border-ct-border bg-ct-surface p-3 transition-[border-color,box-shadow] duration-[120ms] ease-ct hover:border-ct-border-strong hover:shadow-ct-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus"
       >
         <div className="relative aspect-video w-24 shrink-0 overflow-hidden rounded-ct-sm border border-ct-border bg-ct-surface-2">
-          <AnhBia m={m} ten={ten} className={`${v2s.anhBia} absolute inset-0 h-full w-full object-cover`} />
+          <AnhBia m={m} ten={ten} className={`${v2s.anhBia} absolute inset-0 h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100`} />
         </div>
         <div className="min-w-0 flex-1">
           <p

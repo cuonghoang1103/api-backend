@@ -7,16 +7,10 @@
  */
 
 import Link from 'next/link';
-import {
-  User, Bell, Palette, Lock, ShieldCheck, Database,
-  ChevronRight, Settings as SettingsIcon, Crown, Mail, CalendarDays,
-} from 'lucide-react';
+import { ChevronRight, Crown, Mail, CalendarDays } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { SETTINGS_SECTIONS } from './SettingsNav';
-
-const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  User, Bell, Palette, Lock, ShieldCheck, Database,
-};
+import { SETTINGS_ICON, SETTINGS_ICON_MAC_DINH } from './settingsIcons';
 
 function formatDate(value?: string | null): string {
   if (!value) return '—';
@@ -57,8 +51,8 @@ export default function SettingsIndexPage() {
           />
         ) : (
           <div
-            className="flex h-16 w-16 items-center justify-center rounded-full text-xl font-bold text-white"
-            style={{ background: 'linear-gradient(135deg,#8b5cf6,#06b6d4)' }}
+            className="flex h-16 w-16 items-center justify-center rounded-full text-xl font-semibold"
+            style={{ background: 'var(--c-accent-soft)', color: 'var(--c-accent-text)' }}
           >
             {displayName.slice(0, 1).toUpperCase()}
           </div>
@@ -72,7 +66,7 @@ export default function SettingsIndexPage() {
             {user?.isPro && (
               <span
                 className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold"
-                style={{ background: 'rgba(251,191,36,0.15)', color: '#fbbf24' }}
+                style={{ background: 'var(--c-warning-bg)', color: 'var(--c-warning)' }}
               >
                 <Crown className="h-3 w-3" /> PRO
               </span>
@@ -98,8 +92,8 @@ export default function SettingsIndexPage() {
 
         <Link
           href="/settings/profile"
-          className="rounded-xl px-4 py-2 text-sm font-medium text-white"
-          style={{ background: 'linear-gradient(135deg,#8b5cf6,#06b6d4)' }}
+          className="ct-press rounded-lg px-4 py-2 text-sm font-semibold"
+          style={{ background: 'var(--c-accent)', color: 'var(--c-on-accent)' }}
         >
           Sửa hồ sơ
         </Link>
@@ -111,20 +105,17 @@ export default function SettingsIndexPage() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {SETTINGS_SECTIONS.map((s) => {
-          const Icon = ICONS[s.icon] ?? SettingsIcon;
+          const { icon: Icon, tone } = SETTINGS_ICON[s.icon] ?? SETTINGS_ICON_MAC_DINH;
           return (
             <Link
               key={s.href}
               href={s.href}
-              className="group flex items-start gap-3 rounded-2xl border p-4 transition-colors"
+              className="ct-lift group flex items-start gap-3 rounded-xl border p-4"
               style={{ background: 'var(--bg-card)', borderColor: 'var(--border-color)' }}
             >
-              <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                style={{ background: 'rgba(139,92,246,0.12)', color: '#8b5cf6' }}
-              >
-                <Icon className="h-5 w-5" />
-              </div>
+              <span className="ct-icon-tone h-8 w-8 shrink-0" style={{ ['--tone' as string]: tone }} aria-hidden>
+                <Icon size={28} weight="duotone" />
+              </span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
                   {s.label}

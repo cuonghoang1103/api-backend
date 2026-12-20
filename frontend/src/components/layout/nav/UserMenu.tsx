@@ -4,7 +4,7 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Crown, KeyRound, LogOut, Moon, Sun } from 'lucide-react';
+import { Crown, Key, SignOut, Moon, Sun } from '@phosphor-icons/react';
 import { UserAvatar } from '@/components/common/UserAvatar';
 import { ACCOUNT_LINKS, isVisible, type Viewer } from './navTree';
 import { uiCopy } from './navLabels';
@@ -57,12 +57,12 @@ function UserMenuBody({ lang, user, viewer, isPro, theme, onToggleTheme, onChang
       className={s.userMenu}
       // Grows out of the avatar button (top-right corner) on the shared spring.
       style={{ transformOrigin: 'calc(100% - 1.25rem) 0px' }}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.9 }}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduce
         ? { opacity: 0, pointerEvents: 'none', transition: FADE }
-        : { opacity: 0, y: -6, scale: 0.94, pointerEvents: 'none', transition: EXIT }}
-      transition={reduce ? FADE : { ...SPRING_OPEN, opacity: { duration: 0.18 } }}
+        : { opacity: 0, y: -4, scale: 0.98, pointerEvents: 'none', transition: EXIT }}
+      transition={reduce ? FADE : SPRING_OPEN}
       onKeyDown={onKeyDown}
     >
       <div className={s.userHead}>
@@ -73,7 +73,7 @@ function UserMenuBody({ lang, user, viewer, isPro, theme, onToggleTheme, onChang
         </div>
       </div>
       <Link href="/pro" prefetch={false} role="menuitem" className={`${s.menuRow} ${s.menuRowPro}`} onClick={onClose}>
-        <Crown aria-hidden /> {isPro ? `${t.pro} ✓` : t.getPro}
+        <Crown weight="fill" aria-hidden /> {isPro ? `${t.pro} ✓` : t.getPro}
       </Link>
       {links.map((it) => {
         const Icon = it.icon;
@@ -89,7 +89,7 @@ function UserMenuBody({ lang, user, viewer, isPro, theme, onToggleTheme, onChang
         {theme === 'dark' ? t.theme.light : t.theme.dark}
       </button>
       <button type="button" role="menuitem" className={s.menuRow} onClick={() => { onClose(); onChangePassword(); }}>
-        <KeyRound aria-hidden /> {t.changePassword}
+        <Key aria-hidden /> {t.changePassword}
       </button>
       <button
         type="button"
@@ -97,7 +97,7 @@ function UserMenuBody({ lang, user, viewer, isPro, theme, onToggleTheme, onChang
         className={`${s.menuRow} ${s.menuRowDanger}`}
         onClick={() => { onClose(); void logoutEverywhere(t.loggedOut); }}
       >
-        <LogOut aria-hidden /> {t.logout}
+        <SignOut aria-hidden /> {t.logout}
       </button>
     </motion.div>
   );

@@ -17,17 +17,11 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import {
-  User, Bell, Palette, Lock, ShieldCheck, Database,
-  ArrowLeft, Settings as SettingsIcon, Loader2,
-} from 'lucide-react';
+import { ArrowLeft, Loader2 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import { cn } from '@/lib/utils';
 import { SETTINGS_SECTIONS } from './SettingsNav';
-
-const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  User, Bell, Palette, Lock, ShieldCheck, Database,
-};
+import { SETTINGS_ICON, SETTINGS_ICON_MAC_DINH } from './settingsIcons';
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -76,18 +70,13 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
           Quay lại trang cá nhân
         </Link>
 
+        {/* 21/12/2026: bỏ ô icon gradient tím→xanh lơ ("kiểu AI") — tiêu đề chữ là đủ, như trang Cài đặt của Facebook. */}
         <div className="mb-6 flex items-center gap-3">
-          <div
-            className="flex h-11 w-11 items-center justify-center rounded-2xl"
-            style={{ background: 'linear-gradient(135deg,#8b5cf6,#06b6d4)' }}
-          >
-            <SettingsIcon className="h-5 w-5 text-white" />
-          </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+            <h1 className="text-2xl font-semibold tracking-tight" style={{ color: 'var(--text-primary)' }}>
               Cài đặt
             </h1>
-            <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
               Quản lý tài khoản, thông báo, quyền riêng tư và giao diện
             </p>
           </div>
@@ -107,7 +96,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                 Vui lòng{' '}
                 <button
                   onClick={() => router.push('/login?next=/settings')}
-                  className="font-medium text-neon-violet hover:underline"
+                  className="font-medium text-[var(--c-accent-text)] hover:underline"
                 >
                   đăng nhập
                 </button>{' '}
@@ -139,7 +128,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                 )}
               >
                 {SETTINGS_SECTIONS.map((s) => {
-                  const Icon = ICONS[s.icon] ?? SettingsIcon;
+                  const { icon: Icon, tone } = SETTINGS_ICON[s.icon] ?? SETTINGS_ICON_MAC_DINH;
                   const active = pathname === s.href;
                   return (
                     <li key={s.href} className="shrink-0">
@@ -147,15 +136,13 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                         href={s.href}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'flex items-center gap-2.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium transition-colors lg:w-full',
+                          'ct-snav__row whitespace-nowrap lg:w-full',
                         )}
-                        style={{
-                          background: active ? 'var(--bg-card)' : 'transparent',
-                          color: active ? '#8b5cf6' : 'var(--text-secondary)',
-                          border: `1px solid ${active ? 'rgba(139,92,246,0.35)' : 'transparent'}`,
-                        }}
+                        style={{ ['--tone' as string]: tone, fontSize: 14 }}
                       >
-                        <Icon className="h-4 w-4 shrink-0" />
+                        <span className="ct-snav__icon" aria-hidden>
+                          <Icon size={22} weight={active ? 'fill' : 'duotone'} />
+                        </span>
                         {s.label}
                       </Link>
                     </li>

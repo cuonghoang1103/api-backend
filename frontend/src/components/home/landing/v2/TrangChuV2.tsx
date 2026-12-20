@@ -18,19 +18,19 @@ import {
   ArrowRight,
   BookOpen,
   Check,
-  Code2,
-  GraduationCap,
   Grid3x3,
   Infinity as InfinityIcon,
   Layers,
-  Mic,
   Monitor,
   Route,
   Server,
   Sparkles,
-  Timer,
   type LucideIcon,
 } from 'lucide-react';
+// Phosphor (21/12/2026): icon khối/thẻ vẽ duotone mang màu riêng, KHÔNG ô vuông tím (user chê "kiểu AI").
+import {
+  Code as PhCode, Microphone as PhMic, Timer as PhTimer, GraduationCap as PhGraduationCap, MapTrifold as PhMap,
+} from '@phosphor-icons/react';
 import { useTranslation } from '@/context/LocaleContext';
 import { Button } from '@/components/ui/Button';
 import { CHU, type NgonNgu } from '@/components/courses/chuong-trinh/chu';
@@ -126,21 +126,24 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
           <ul className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-5">
             <TheLuyen
               href="/code-lab"
-              icon={<Code2 size={20} />}
+              icon={<PhCode size={30} weight="duotone" />}
+              tone="#2563EB"
               ten={c.luyen.codeLab.ten}
               moTa={c.luyen.codeLab.moTa}
               so={d.thongKe?.baiTapCodeLab != null ? c.luyen.codeLab.so(ds(d.thongKe.baiTapCodeLab)) : null}
             />
             <TheLuyen
               href="/interview"
-              icon={<Mic size={20} />}
+              icon={<PhMic size={30} weight="duotone" />}
+              tone="#DB2777"
               ten={c.luyen.phongVan.ten}
               moTa={c.luyen.phongVan.moTa}
               so={d.thongKe?.cauPhongVan != null ? c.luyen.phongVan.so(ds(d.thongKe.cauPhongVan)) : null}
             />
             <TheLuyen
               href="/exam"
-              icon={<Timer size={20} />}
+              icon={<PhTimer size={30} weight="duotone" />}
+              tone="#C2410C"
               ten={c.luyen.phongThi.ten}
               moTa={c.luyen.phongThi.moTa}
               so={d.thongKe?.cauHoiThi != null ? c.luyen.phongThi.so(ds(d.thongKe.cauHoiThi)) : null}
@@ -489,14 +492,13 @@ function TheCho() {
   );
 }
 
-function OIcon({ children, className }: { children: ReactNode; className?: string }) {
+/** Icon của khối/thẻ: duotone màu riêng (`tone`), không ô nền — 21/12/2026 thay ô vuông tím nhạt "kiểu AI". */
+function OIcon({ children, className, tone = '#6D4AFF' }: { children: ReactNode; className?: string; tone?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        'flex h-10 w-10 shrink-0 items-center justify-center rounded-ct-md bg-ct-accent-soft text-ct-accent-text',
-        className,
-      )}
+      className={cn('ct-icon-tone h-10 w-10 shrink-0 justify-start', className)}
+      style={{ ['--tone' as string]: tone }}
     >
       {children}
     </span>
@@ -509,8 +511,8 @@ function KhuAcademy({ c, d, ds }: { c: BoChuTC; d: DuLieuTrangChu; ds: (n: numbe
   return (
     <section aria-labelledby="tc-academy" className={cn(THE, 'flex flex-col p-6 sm:p-8')}>
       <div className="flex items-center gap-3">
-        <OIcon>
-          <GraduationCap size={20} />
+        <OIcon tone="#6D4AFF">
+          <PhGraduationCap size={30} weight="duotone" />
         </OIcon>
         <p className="text-ct-caption uppercase text-ct-text-3">{c.academy.nhan}</p>
       </div>
@@ -540,8 +542,8 @@ function KhuLoTrinh({ c, d, ds }: { c: BoChuTC; d: DuLieuTrangChu; ds: (n: numbe
   return (
     <section aria-labelledby="tc-lo-trinh" className={cn(THE, 'flex flex-col p-6 sm:p-8')}>
       <div className="flex items-center gap-3">
-        <OIcon>
-          <Route size={20} />
+        <OIcon tone="#0F766E">
+          <PhMap size={30} weight="duotone" />
         </OIcon>
         <p className="text-ct-caption uppercase text-ct-text-3">{c.loTrinh.nhan}</p>
       </div>
@@ -613,20 +615,22 @@ function TheNgonNgu({
 function TheLuyen({
   href,
   icon,
+  tone,
   ten,
   moTa,
   so,
 }: {
   href: string;
   icon: ReactNode;
+  tone?: string;
   ten: string;
   moTa: string;
   so: string | null;
 }) {
   return (
     <li className="min-w-0">
-      <Link href={href} className={cn(THE_BAM, 'flex h-full flex-col p-5')}>
-        <OIcon>{icon}</OIcon>
+      <Link href={href} className={cn(THE_BAM, 'ct-lift flex h-full flex-col p-5')}>
+        <OIcon tone={tone}>{icon}</OIcon>
         <h3 className="ct-anim mt-4 font-ct-heading text-ct-h4 font-semibold text-ct-text transition-colors duration-[120ms] group-hover:text-ct-accent-text">
           {ten}
         </h3>

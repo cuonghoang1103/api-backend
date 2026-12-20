@@ -1,0 +1,351 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   ui-v3 (21/12/2026) — lượt "nền tảng": chữ Be Vietnam Pro, hiệu ứng tinh tế, khung chờ, vòng focus, toast,
+   khung trái /feed. Nạp trong app/layout.tsx NGAY SAU ui-v2.css.
+
+   Vì sao tệp riêng: dễ gộp với nhánh khác (không đụng globals.css / ui-v2.css) và dễ lùi — bỏ dòng import trong
+   layout.tsx là về đúng giao diện v2. Mọi luật đổi giao diện đều nằm dưới `:root.ui-v2` (người dùng `?ui=v1` thấy y
+   như cũ); riêng các lớp tiện ích `.ct-*` mới (khung chờ, khung trái /feed…) không cần ui-v2 vì chỉ thành phần mới dùng.
+
+   Nguyên tắc (user chê "kiểu AI"): không gradient/neon/glow; chuyển động 80–180 ms, chỉ opacity/scale; màu tím
+   #5B3DF5 dùng tiết chế; tương phản chữ ≥ 4,5:1 cả sáng lẫn tối; tôn trọng prefers-reduced-motion.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Chữ: Be Vietnam Pro cho cả web ──────────────────────────────────────
+   Tự host qua @fontsource (layout.tsx đã nạp 400/500/600/700, mỗi tệp có unicode-range latin + vietnamese ⇒ trình
+   duyệt chỉ tải phần cần). KHÔNG dùng next/font/google: lúc build phải tải từ fonts.gstatic.com, đã nhiều lần làm hỏng
+   deploy (ghi chú đầu layout.tsx). Dấu tiếng Việt của Be Vietnam Pro thiết kế riêng cho tiếng Việt — không chồng dấu,
+   không đẩy dòng như Inter ở cỡ nhỏ. Tailwind `font-sans` đọc `--font-inter` ⇒ đổi biến là đổi cả web. */
+:root.ui-v2 {
+  --ff-heading: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ff-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-inter: 'Be Vietnam Pro';
+  --font-poppins: 'Be Vietnam Pro';
+  --font-fraunces: 'Be Vietnam Pro';
+}
+:root.ui-v2 body {
+  font-family: var(--ff-body);
+  /* cv11/ss03 là tính năng riêng của Inter — Be Vietnam Pro không có, tắt cho sạch. */
+  font-feature-settings: normal;
+  /* Be Vietnam Pro rộng hơn Inter ~4% — giữ chữ đậm vừa phải để không "quảng cáo". */
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+:where(:root.ui-v2) :where(h1, h2, h3, h4) {
+  letter-spacing: -0.012em;
+}
+
+/* ── 2. Vòng focus chuẩn a11y (bàn phím) ────────────────────────────────────
+   Độ ưu tiên 0 (`:where`) ⇒ thành phần nào tự có kiểu focus vẫn thắng. Chuột bấm không hiện vòng (`:focus-visible`). */
+:where(:root.ui-v2) :where(a, button, [role='button'], [role='tab'], [role='menuitem'], summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--c-focus);
+  outline-offset: 2px;
+}
+:where(:root.ui-v2) ::selection {
+  background: color-mix(in srgb, var(--c-accent) 22%, transparent);
+}
+
+/* ── 3. Nút: ấn ⇒ lún nhẹ ───────────────────────────────────────────────────
+   Dùng thuộc tính `scale` (KHÔNG `transform`) ⇒ không đè `translate-*` của Tailwind / framer-motion trên cùng nút
+   (vd. nút mũi tên băng chuyền đặt bằng -translate-y-1/2 sẽ không nhảy khi ấn). Chỉ áp cho nút "thật" (có nền). */
+:where(:root.ui-v2) :where(button[class*='bg-'], a[class*='bg-'][class*='rounded'], .ct-press):not(:disabled):not([aria-disabled='true']):active {
+  scale: 0.98;
+}
+.ct-press {
+  transition: background-color 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease), scale 80ms var(--ease);
+}
+
+/* ── 4. Thẻ nổi nhẹ khi rê (opt-in `.ct-lift`) ───────────────────────────── */
+.ct-lift {
+  transition: box-shadow 160ms var(--ease), border-color 160ms var(--ease), translate 160ms var(--ease);
+}
+@media (hover: hover) {
+  .ct-lift:hover {
+    translate: 0 -2px;
+    box-shadow: var(--sh-2);
+    border-color: var(--c-border-strong);
+  }
+}
+
+/* ── 5. Khung chờ (skeleton) thay vòng quay ─────────────────────────────── */
+.ct-skel {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  background: var(--c-surface-2);
+  border-radius: 6px;
+}
+.ct-skel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  translate: -100% 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c-surface) 55%, transparent), transparent);
+  animation: ct-skel-quet 1.4s ease-in-out infinite;
+}
+html.theme-dark .ct-skel {
+  background: var(--c-surface-3);
+}
+html.theme-dark .ct-skel::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+}
+@keyframes ct-skel-quet {
+  to { translate: 100% 0; }
+}
+
+/* Thanh tiến trình mảnh dưới thanh trên khi đang chuyển trang (app/loading.tsx). */
+.ct-thanh-tai {
+  position: fixed;
+  top: var(--app-nav-h, 4rem);
+  left: 0;
+  right: 0;
+  z-index: 45;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ct-thanh-tai::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: var(--c-accent);
+  border-radius: 2px;
+  animation: ct-thanh-tai 1.1s var(--ease) infinite;
+}
+@keyframes ct-thanh-tai {
+  from { translate: -100% 0; }
+  to { translate: 260% 0; }
+}
+
+/* ── 6. Toast (sonner) — trung tính, icon mang màu trạng thái ─────────────
+   Trước: nền tối cứng #12121a cả khi theme sáng + richColors tô kín xanh/đỏ. */
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast] {
+  font-family: var(--ff-body);
+  /* !important: ToasterProvider đặt nền tối bằng style nội tuyến cho `?ui=v1`. */
+  background: var(--c-surface) !important;
+  color: var(--c-text) !important;
+  border: 1px solid var(--c-border) !important;
+  border-radius: 12px;
+  box-shadow: var(--sh-3);
+  padding: 12px 14px;
+  gap: 10px;
+}
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast] [data-title] {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast] [data-description] {
+  font-size: 13px;
+  color: var(--c-text-2);
+}
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast][data-type='success'] [data-icon] { color: var(--c-success); }
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast][data-type='error'] [data-icon] { color: var(--c-danger); }
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast][data-type='warning'] [data-icon] { color: var(--c-warning); }
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast][data-type='info'] [data-icon] { color: var(--c-info); }
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast] [data-close-button] {
+  background: var(--c-surface);
+  border-color: var(--c-border);
+  color: var(--c-text-2);
+}
+:root.ui-v2 [data-sonner-toaster] [data-sonner-toast] [data-button] {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* ── 7. Khung trái /feed (SocialSidebar) — kiểu menu Facebook ───────────────
+   Icon màu riêng từng mục (`--tone`), không ô nền; dòng 44px; đang ở trang ⇒ nền tím nhạt + chữ tím + icon đặc. */
+.ct-snav__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--c-text);
+  text-decoration: none;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease);
+}
+.ct-snav__row:hover {
+  background: var(--c-surface-2);
+}
+html.theme-dark .ct-snav__row:hover {
+  background: var(--c-surface-3);
+}
+.ct-snav__row[aria-current='page'] {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+  font-weight: 600;
+}
+.ct-snav__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 28px;
+  justify-content: center;
+  color: var(--tone);
+}
+html.theme-dark .ct-snav__icon {
+  color: color-mix(in srgb, var(--tone) 64%, #fff);
+}
+.ct-snav__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-snav__badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #E41E3F;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ct-snav__count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--c-surface-2);
+  color: var(--c-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+html.theme-dark .ct-snav__count {
+  background: var(--c-surface-3);
+}
+.ct-snav__head {
+  margin: 16px 0 4px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-3);
+}
+.ct-snav__sub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 4px 10px 4px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--c-text-2);
+  text-decoration: none;
+  transition: background-color 120ms var(--ease), color 120ms var(--ease);
+}
+.ct-snav__sub:hover {
+  background: var(--c-surface-2);
+  color: var(--c-text);
+}
+.ct-snav__input {
+  height: 34px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 120ms var(--ease), background-color 120ms var(--ease);
+}
+.ct-snav__input::placeholder {
+  color: var(--c-text-3);
+}
+.ct-snav__input:focus {
+  border-color: var(--c-accent);
+  background: var(--c-surface);
+}
+html.theme-dark .ct-snav__input {
+  background: var(--c-surface-3);
+}
+
+/* ── 8. Bớt "kiểu AI" ở mức toàn web (chỉ dưới ui-v2) ───────────────────────
+   Ô icon gradient tím→chàm / chàm→hồng là dấu hiệu "template AI" rõ nhất. Đưa về nền phẳng tím nhạt + icon tím,
+   không viền phát sáng. CHỈ áp cho ô vuông nhỏ (h-8…h-12, có bo góc) chứa TRỰC TIẾP một icon svg (`:has(> svg)`) —
+   ô chứa chữ cái/ảnh đại diện không bị đụng. Trình duyệt chưa hỗ trợ `:has` ⇒ giữ nguyên như cũ. */
+:root.ui-v2 :is(.h-8, .h-9, .h-10, .h-11, .h-12)[class*='rounded'][class*='bg-gradient-to-']:is([class*='from-violet'], [class*='from-purple'], [class*='from-indigo'], [class*='from-neon'], [class*='from-fuchsia']):has(> svg) {
+  background-image: none;
+  background-color: var(--c-accent-soft);
+  box-shadow: none;
+}
+:root.ui-v2 :is(.h-8, .h-9, .h-10, .h-11, .h-12)[class*='rounded'][class*='bg-gradient-to-']:is([class*='from-violet'], [class*='from-purple'], [class*='from-indigo'], [class*='from-neon'], [class*='from-fuchsia']):has(> svg) > svg {
+  color: var(--c-accent-text);
+}
+
+/* ── 9a. Icon mang màu nhóm (opt-in `.ct-icon-tone` + `--tone`) — dùng ở /pro, /exam… ── */
+.ct-icon-tone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tone, var(--c-accent-text));
+}
+html.theme-dark .ct-icon-tone {
+  color: color-mix(in srgb, var(--tone, var(--c-accent)) 64%, #fff);
+}
+
+/* ── 9b. /pro: biểu tượng vương miện + chữ PRO — bỏ gradient vàng→tím + quầng sáng, về một màu hổ phách ── */
+:root.ui-v2 .trang-pro .ct-pro-vuong {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background-image: none;
+  background-color: var(--c-warning-bg);
+  box-shadow: none;
+}
+:root.ui-v2 .trang-pro .ct-pro-vuong > svg {
+  color: #B45309;
+}
+:root.ui-v2.theme-dark .trang-pro .ct-pro-vuong > svg {
+  color: #F5B451;
+}
+:root.ui-v2 .trang-pro .ct-pro-chu {
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+  color: #B45309;
+}
+:root.ui-v2.theme-dark .trang-pro .ct-pro-chu {
+  color: #F5B451;
+}
+
+/* ── 9c. /code-lab: hai dải "Luyện phỏng vấn" / "Sự cố & Lỗi" — icon duotone không ô nền ── */
+:root.ui-v2 .cl-suco-banner .cl-suco-ic,
+:root.ui-v2 .cl-suco-banner.is-pv .cl-suco-ic {
+  background: transparent;
+  width: 34px;
+  height: 34px;
+}
+:root.ui-v2 .cl-suco-banner .cl-suco-ic { color: #C2410C; }
+:root.ui-v2.theme-dark .cl-suco-banner .cl-suco-ic { color: #FB923C; }
+:root.ui-v2 .cl-suco-banner.is-pv .cl-suco-ic { color: var(--c-accent-text); }
+
+/* ── 9. Chuyển động: tôn trọng prefers-reduced-motion ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ct-skel::after,
+  .ct-thanh-tai::before {
+    animation: none;
+  }
+  .ct-lift,
+  .ct-lift:hover,
+  .ct-press,
+  .ct-snav__row {
+    transition: none;
+    translate: none;
+  }
+  :where(:root.ui-v2) :where(button[class*='bg-'], a[class*='bg-'][class*='rounded'], .ct-press):active {
+    scale: none;
+  }
+}

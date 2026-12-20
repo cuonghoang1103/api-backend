@@ -1,7 +1,8 @@
 'use client';
 
 /**
- * Khung tin nhắn của hội thoại đang mở.
+ * Khung tin nhắn của MỘT hội thoại — dùng cho cả trang /messages (hội thoại
+ * đang mở) và khung chat nổi (truyền `threadId` + `gon`).
  *
  * ─── Cuộn: luật "DÍNH ĐÁY" (14/10/2026) ───
  * Người dùng báo: mở hội thoại ra thì nằm GIỮA đoạn chat, tin mới về cũng
@@ -12,8 +13,6 @@
  *   2. Ảnh/GIF tải xong SAU lần cuộn xuống đáy ⇒ nội dung nở ra, đáy trôi đi.
  *   3. Socket ghi trước một bộ đệm MỘT tin cho hội thoại chưa mở ⇒ khung dựng
  *      với một tin, cuộn "xuống đáy", rồi 50 tin thật đổ vào phía trên.
- *      (Đã vá ở cửa hàng — `applyIncomingMessage` — nhưng luật dưới đây tự nó
- *      cũng chịu được.)
  *
  * Nay giữ một cờ `dinhDay` cập nhật THEO THAO TÁC CỦA NGƯỜI DÙNG (cuộn lên ⇒
  * thôi dính; về sát đáy ⇒ dính lại), và một `ResizeObserver` trên NỘI DUNG:
@@ -21,42 +20,57 @@
  * thì kéo về đáy. Mở hội thoại ⇒ dính. Mình gửi tin ⇒ dính. Người kia gửi lúc
  * mình đang đọc tin cũ ⇒ KHÔNG giật xuống, hiện nút "N tin nhắn mới ↓".
  *
- * ─── Bố cục: cụm tin kiểu Messenger ─── xem `nhomTin()` và `MessageBubble`.
+ * ─── Bố cục kiểu Messenger (21/12/2026) ───
+ *   · Mốc giờ ở GIỮA khi hai tin cách nhau > 15 phút (thay hàng giờ dưới mỗi cụm).
+ *   · "Đã xem": ảnh nhỏ của người kia dưới tin CUỐI CÙNG họ đã đọc; tin cuối của
+ *     mình chưa ai đọc ⇒ "Đã gửi" / "Đang gửi…".
+ *   · Đầu hội thoại (hết tin cũ): ảnh lớn + tên + nút trang cá nhân.
+ *   · Đang soạn tin: bong bóng ba chấm kèm ảnh người kia.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useMessagingStore } from '@/store/messagingStore';
 import { useAuthStore } from '@/store/authStore';
 import MessageBubble, { resolveUrl } from './MessageBubble';
 import AnhLightbox from './AnhLightbox';
 import ChuyenTiepModal from './ChuyenTiepModal';
+import AnhDaiDienTin from './AnhDaiDienTin';
 import { chuNhieuTin } from '@/lib/tinNhan/chep';
 import { anhCuaTin, nhomTin, type CumTin } from '@/lib/tinNhan/nhom';
+import { KHOANG_MOC_MS, nhanMocThoiGian, useTuyChinhHoiThoai } from '@/lib/tinNhan/chuDe';
 import TypingIndicator from './TypingIndicator';
-import { AlertCircle, ArrowDown, ChevronDown, Copy, Loader2, RefreshCcw } from 'lucide-react';
+import { ArrowDown, ArrowClockwise, CaretDown, CheckCircle, Copy, WifiSlash } from './bieuTuong';
 import { cn } from '@/lib/utils';
 import toast from 'react-hot-toast';
-import { format, isToday, isYesterday } from 'date-fns';
-import { vi } from 'date-fns/locale';
+import { format } from 'date-fns';
 import type { MessagingMessage } from '@/lib/api';
 
 /** Cách đáy ≤ chừng này px thì coi như đang ở đáy. */
 const NGUONG_DAY = 48;
 const KHONG_TIN: MessagingMessage[] = [];
 
-function nhanNgay(d: Date): string {
-  if (isToday(d)) return 'Hôm nay';
-  if (isYesterday(d)) return 'Hôm qua';
-  return format(d, 'EEEE, dd/MM/yyyy', { locale: vi });
-}
+type Muc =
+  | { loai: 'moc'; khoa: string; nhan: string }
+  | { loai: 'cum'; khoa: string; cum: CumTin<MessagingMessage> };
 
-export default function MessageList() {
-  const threadId = useMessagingStore((s) => s.currentThreadId)!;
+export default function MessageList({ threadId: threadIdProp, gon = false }: { threadId?: number; gon?: boolean } = {}) {
+  const currentThreadId = useMessagingStore((s) => s.currentThreadId);
+  const threadId = (threadIdProp ?? currentThreadId)!;
+  const laTrangChinh = threadIdProp === undefined;
   const messages = useMessagingStore((s) => s.messagesByThread[threadId] ?? KHONG_TIN);
-  const messagesLoading = useMessagingStore((s) => s.messagesLoading);
-  const messageLoadError = useMessagingStore((s) => s.messageLoadError);
+  const messagesLoading = useMessagingStore((s) => laTrangChinh && s.messagesLoading);
+  const messageLoadError = useMessagingStore((s) => (laTrangChinh ? s.messageLoadError : null));
   const hasMore = useMessagingStore((s) => !!s.hasMoreByThread[threadId]);
   const typingMap = useMessagingStore((s) => s.typing.byThread[threadId]);
+  const thread = useMessagingStore((s) =>
+    s.threads.find((t) => t.id === threadId) ?? (s.currentThread?.id === threadId ? s.currentThread : null),
+  );
+  const peerOnline = useMessagingStore((s) => (thread?.peer ? !!s.presence.byUserId[thread.peer.id]?.online : false));
   const myId = useAuthStore((s) => s.user?.id);
+  const { chuDe } = useTuyChinhHoiThoai(threadId);
+
+  const peer = thread?.peer ?? null;
+  const tenNguoiKia = peer?.alias || peer?.displayName || peer?.username || (thread?.type === 'ADMIN' ? 'Hỗ trợ CuongThai' : 'Người dùng');
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const noiDungRef = useRef<HTMLDivElement>(null);
@@ -167,36 +181,72 @@ export default function MessageList() {
     const nd = noiDungRef.current;
     if (!nd) return;
     const onLoad = (e: Event) => {
-      if (e.target instanceof HTMLImageElement && dinhDay.current) {
+      if ((e.target instanceof HTMLImageElement || e.target instanceof HTMLVideoElement) && dinhDay.current) {
         const el = scrollRef.current;
         if (el) el.scrollTop = el.scrollHeight;
       }
     };
     nd.addEventListener('load', onLoad, true);
-    return () => nd.removeEventListener('load', onLoad, true);
+    nd.addEventListener('loadedmetadata', onLoad, true);
+    return () => {
+      nd.removeEventListener('load', onLoad, true);
+      nd.removeEventListener('loadedmetadata', onLoad, true);
+    };
   }, [threadId]);
 
+  // Ba chấm "đang soạn" hết hạn sau vài giây dù không có sự kiện tắt
+  // (người kia đóng tab giữa chừng) — vẽ lại đúng lúc hết hạn.
+  const [, datNhip] = useState(0);
   const now = Date.now();
   const typingUserIds = Object.entries(typingMap ?? {})
     .filter(([, until]) => until > now)
     .map(([uid]) => Number(uid))
     .filter((uid) => uid !== myId);
+  const hanGoSom = Math.min(...Object.values(typingMap ?? {}).filter((u) => u > now), Infinity);
+  useEffect(() => {
+    if (!Number.isFinite(hanGoSom)) return;
+    const id = window.setTimeout(() => datNhip((n) => n + 1), Math.max(50, hanGoSom - Date.now() + 30));
+    return () => window.clearTimeout(id);
+  }, [hanGoSom]);
 
-  // Nhóm theo NGÀY rồi theo CỤM người gửi.
-  const ngay = useMemo(() => {
-    const ds: { key: string; nhan: string; cums: CumTin<MessagingMessage>[] }[] = [];
-    let cuaNgay: MessagingMessage[] = [];
-    let key = '';
+  // Mốc giờ (cách > 15 phút hoặc sang ngày) rồi CỤM người gửi giữa hai mốc.
+  const mucs = useMemo<Muc[]>(() => {
+    const ds: Muc[] = [];
+    let doan: MessagingMessage[] = [];
     const day = () => {
-      if (cuaNgay.length) ds.push({ key, nhan: nhanNgay(new Date(cuaNgay[0]!.createdAt)), cums: nhomTin(cuaNgay, myId) });
+      for (const c of nhomTin(doan, myId)) ds.push({ loai: 'cum', khoa: `c${c.khoa}`, cum: c });
+      doan = [];
     };
+    let truoc: MessagingMessage | null = null;
     for (const m of messages) {
-      const k = format(new Date(m.createdAt), 'yyyy-MM-dd');
-      if (k !== key) { day(); key = k; cuaNgay = []; }
-      cuaNgay.push(m);
+      const t = new Date(m.createdAt);
+      const can = !truoc
+        || t.getTime() - new Date(truoc.createdAt).getTime() > KHOANG_MOC_MS
+        || t.toDateString() !== new Date(truoc.createdAt).toDateString();
+      if (can) {
+        day();
+        ds.push({ loai: 'moc', khoa: `m${m.id}`, nhan: nhanMocThoiGian(t) });
+      }
+      doan.push(m);
+      truoc = m;
     }
     day();
     return ds;
+  }, [messages, myId]);
+
+  // "Đã xem": tin CUỐI của mình mà người kia đã đọc; và trạng thái tin cuối cùng.
+  const { idDaXem, gioXem, tinCuoi } = useMemo(() => {
+    let id: number | null = null;
+    let gio: string | null = null;
+    for (let i = messages.length - 1; i >= 0; i--) {
+      const m = messages[i]!;
+      if (m.senderId !== myId || m.id < 0 || m.deleted || m.recalled) continue;
+      const doc = (m.readBy ?? []).find((r) => r.userId !== myId);
+      if (doc) { id = m.id; gio = doc.readAt; break; }
+    }
+    // Người kia đã nhắn SAU tin đã-xem đó ⇒ hiển nhiên họ đã đọc; Messenger
+    // vẫn chỉ đặt ảnh dưới tin của mình nên giữ nguyên.
+    return { idDaXem: id, gioXem: gio, tinCuoi: messages.length ? messages[messages.length - 1]! : null };
   }, [messages, myId]);
 
   const dsAnh = useMemo(() => messages.flatMap((m) => anhCuaTin(m, resolveUrl)), [messages]);
@@ -236,14 +286,37 @@ export default function MessageList() {
     void useMessagingStore.getState().loadMoreMessages(threadId);
   };
 
+  const daTaiXong = messages.length > 0 && !hasMore;
+
+  const trangThaiDuoi = (m: MessagingMessage) => {
+    if (m.senderId !== myId) return null;
+    if (m.id === idDaXem) {
+      return (
+        <div className="mt-1 flex justify-end pr-0.5" data-testid="seen-receipt">
+          <span title={gioXem ? `Đã xem lúc ${format(new Date(gioXem), 'HH:mm · dd/MM')}` : 'Đã xem'}>
+            <AnhDaiDienTin src={peer?.avatarUrl} ten={tenNguoiKia} size={14} />
+          </span>
+        </div>
+      );
+    }
+    if (tinCuoi && m.id === tinCuoi.id && !m.deleted && !m.recalled) {
+      return (
+        <div className="mt-1 flex items-center justify-end gap-1 pr-0.5 text-[11px] text-text-muted">
+          {m.id < 0 ? 'Đang gửi…' : <><CheckCircle size={13} weight="fill" className="text-[var(--ms-accent)] opacity-70" /> Đã gửi</>}
+        </div>
+      );
+    }
+    return null;
+  };
+
   return (
-    <div className="relative h-full">
+    <div className={cn('relative h-full', chuDe.nen)}>
       <div
         ref={scrollRef}
         onScroll={handleScroll}
         data-testid="message-scroll"
-        className="chat-messages-scroll h-full overflow-y-auto px-3 pb-3 pt-2 md:px-4"
-        style={{ scrollbarWidth: 'thin', overflowAnchor: 'none' }}
+        className={cn('ms-cuon h-full overflow-y-auto pb-2 pt-2', gon ? 'px-2' : 'px-3 md:px-4')}
+        style={{ overflowAnchor: 'none' }}
       >
         <div ref={noiDungRef} className="flex min-h-full flex-col justify-end">
           {hasMore && (
@@ -251,100 +324,124 @@ export default function MessageList() {
               <button
                 onClick={taiThem}
                 disabled={messagesLoading}
-                className="rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-1 text-[11px] text-text-secondary transition-colors hover:bg-white/[0.08] disabled:opacity-50"
+                className="rounded-full bg-[var(--ms-fill-2)] px-3 py-1 text-[12px] font-medium text-text-secondary transition-colors hover:bg-[var(--ms-fill-3)] disabled:opacity-50"
               >
-                {messagesLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : 'Tải thêm tin nhắn cũ'}
+                {messagesLoading ? 'Đang tải…' : 'Xem tin nhắn cũ hơn'}
               </button>
             </div>
           )}
 
-          {messages.length === 0 && !messagesLoading && !messageLoadError && (
-            <div className="flex flex-1 items-center justify-center text-center text-xs text-text-muted">
-              Chưa có tin nhắn. Hãy gửi lời chào!
+          {/* Đầu hội thoại — như Messenger: ảnh lớn, tên, lối vào trang cá nhân. */}
+          {(daTaiXong || (messages.length === 0 && !messagesLoading && !messageLoadError)) && thread && (
+            <div className={cn('flex flex-col items-center text-center', gon ? 'pb-4 pt-5' : 'pb-6 pt-10')} data-testid="thread-intro">
+              <AnhDaiDienTin src={peer?.avatarUrl} ten={tenNguoiKia} size={gon ? 56 : 72} online={peerOnline} />
+              <p className={cn('mt-2 font-semibold text-text-primary', gon ? 'text-[15px]' : 'text-[17px]')}>{tenNguoiKia}</p>
+              <p className="mt-0.5 text-[12.5px] text-text-muted">
+                {thread.type === 'ADMIN' ? 'Hỗ trợ từ đội ngũ CuongThai' : 'Các bạn đang trò chuyện trên CuongThai'}
+              </p>
+              {peer && peer.id > 0 && (
+                <Link
+                  href={`/profile/${peer.id}`}
+                  className="mt-2.5 rounded-lg bg-[var(--ms-fill-2)] px-3 py-1.5 text-[13px] font-semibold text-text-primary transition-colors hover:bg-[var(--ms-fill-3)]"
+                >
+                  Xem trang cá nhân
+                </Link>
+              )}
+              {messages.length === 0 && (
+                <p className="mt-4 text-[12.5px] text-text-muted">Hãy gửi lời chào để bắt đầu trò chuyện 👋</p>
+              )}
             </div>
           )}
 
           {messagesLoading && messages.length === 0 && (
-            <div className="flex flex-1 items-center justify-center">
-              <Loader2 className="h-5 w-5 animate-spin text-cyan-400" />
+            <div className="flex flex-1 flex-col justify-end gap-2 pb-2" aria-label="Đang tải tin nhắn">
+              {[60, 40, 72, 52].map((w, i) => (
+                <div key={i} className={cn('flex', i % 2 ? 'justify-end' : 'justify-start pl-9')}>
+                  <div className="h-8 animate-pulse rounded-[18px] bg-[var(--ms-fill-2)]" style={{ width: `${w}%`, maxWidth: 320 }} />
+                </div>
+              ))}
             </div>
           )}
 
           {messageLoadError && !messagesLoading && (
-            <div className="m-3 flex flex-col items-center gap-2 rounded-xl border border-red-500/20 bg-red-500/[0.06] p-4 text-center">
-              <AlertCircle className="h-5 w-5 text-red-400" />
-              <p className="text-[12px] leading-relaxed text-red-300">{messageLoadError}</p>
+            <div className="m-3 flex flex-col items-center gap-2 rounded-xl bg-[var(--ms-fill-1)] p-4 text-center">
+              <WifiSlash size={22} className="text-[var(--ms-danger)]" />
+              <p className="text-[13px] leading-relaxed text-text-secondary">{messageLoadError}</p>
               <button
                 onClick={() => useMessagingStore.getState().openThread(threadId)}
-                className="mt-1 inline-flex items-center gap-1.5 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-1.5 text-[11px] font-medium text-red-200 transition-colors hover:bg-red-500/20"
+                className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-[var(--ms-accent)] px-3 py-1.5 text-[13px] font-semibold text-white hover:opacity-90"
               >
-                <RefreshCcw className="h-3 w-3" />
+                <ArrowClockwise size={14} weight="bold" />
                 Thử lại
               </button>
             </div>
           )}
 
-          {ngay.map((g) => (
-            <div key={g.key}>
-              <div className="mb-1 mt-4 flex justify-center">
-                <span className="text-[11px] font-medium text-text-muted">{g.nhan}</span>
-              </div>
-              {g.cums.map((c) => (
-                <div key={c.khoa} data-testid="message-group">
-                  {c.tins.map(({ tin: m, viTri }) => {
-                    const bong = (
-                      <MessageBubble
-                        message={m}
-                        isOwn={c.laCuaToi}
-                        viTri={viTri}
-                        hienTen={false /* backend chưa có hội thoại nhóm — 1-1 thì tên là thừa */}
-                        cheDoChon={dangChon}
-                        onReply={dangChon ? undefined : traLoi}
-                        onChonNhieu={dangChon ? undefined : batChonNhieu}
-                        onMoAnh={dangChon ? undefined : moAnh}
-                        onChuyenTiep={dangChon ? undefined : chuyenTiep}
-                      />
-                    );
-                    if (!dangChon) return <div key={m.id}>{bong}</div>;
-                    /* Ở chế độ chọn, bấm vào ĐÂU trên hàng cũng chọn. */
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => doiChon(m.id)}
-                        className={cn(
-                          'block w-full rounded-lg px-1 text-left transition-colors',
-                          daChon.has(m.id) ? 'bg-cyan-500/15 ring-1 ring-cyan-400/40' : 'hover:bg-white/[0.04]',
-                        )}
-                      >
-                        {bong}
-                      </button>
-                    );
-                  })}
+          {mucs.map((muc) => {
+            if (muc.loai === 'moc') {
+              return (
+                <div key={muc.khoa} className="mb-1 mt-4 flex justify-center" data-testid="time-separator">
+                  <span className="text-[12px] font-medium text-text-muted">{muc.nhan}</span>
                 </div>
-              ))}
-            </div>
-          ))}
+              );
+            }
+            const c = muc.cum;
+            return (
+              <div key={muc.khoa} data-testid="message-group">
+                {c.tins.map(({ tin: m, viTri }) => {
+                  const bong = (
+                    <MessageBubble
+                      message={m}
+                      isOwn={c.laCuaToi}
+                      viTri={viTri}
+                      gon={gon}
+                      hienTen={false /* backend chưa có hội thoại nhóm — 1-1 thì tên là thừa */}
+                      cheDoChon={dangChon}
+                      onReply={dangChon ? undefined : traLoi}
+                      onChonNhieu={dangChon || gon ? undefined : batChonNhieu}
+                      onMoAnh={dangChon ? undefined : moAnh}
+                      onChuyenTiep={dangChon ? undefined : chuyenTiep}
+                    />
+                  );
+                  if (!dangChon) return <div key={m.id}>{bong}{trangThaiDuoi(m)}</div>;
+                  /* Ở chế độ chọn, bấm vào ĐÂU trên hàng cũng chọn. */
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => doiChon(m.id)}
+                      className={cn(
+                        'block w-full rounded-lg px-1 text-left transition-colors',
+                        daChon.has(m.id) ? 'bg-[var(--ms-accent-soft)] ring-1 ring-[var(--ms-accent)]' : 'hover:bg-[var(--ms-fill-1)]',
+                      )}
+                    >
+                      {bong}
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })}
 
-          {typingUserIds.length > 0 && <div className="mt-2 pl-9"><TypingIndicator /></div>}
+          {typingUserIds.length > 0 && <TypingIndicator ten={tenNguoiKia} anh={peer?.avatarUrl} />}
         </div>
       </div>
 
       {dangChon && (
-        <div className="absolute inset-x-0 bottom-0 z-20 flex items-center gap-2 border-t border-white/10 bg-[#0a0a14]/95 px-3 py-2 backdrop-blur">
-          <span className="mr-auto text-[11px] text-text-muted">Đã chọn {daChon.size} tin</span>
+        <div className="absolute inset-x-0 bottom-0 z-20 flex items-center gap-2 border-t border-[var(--ms-line)] bg-[var(--ms-bg)] px-3 py-2">
+          <span className="mr-auto text-[13px] text-text-muted">Đã chọn {daChon.size} tin</span>
           <button
             type="button"
             disabled={daChon.size === 0}
             onClick={() => void chepDaChon()}
-            className="flex items-center gap-1.5 rounded-lg bg-cyan-500/20 px-3 py-1.5 text-[11px] font-medium text-cyan-200 hover:bg-cyan-500/30 disabled:opacity-40"
+            className="flex items-center gap-1.5 rounded-lg bg-[var(--ms-accent)] px-3 py-1.5 text-[13px] font-semibold text-white hover:opacity-90 disabled:opacity-40"
           >
-            <Copy className="h-3 w-3" /> Chép
+            <Copy size={14} /> Chép
           </button>
           <button
             type="button"
             onClick={() => { setDangChon(false); setDaChon(new Set()); }}
-            className="rounded-lg px-3 py-1.5 text-[11px] text-text-muted hover:bg-white/10"
+            className="rounded-lg px-3 py-1.5 text-[13px] font-medium text-text-secondary hover:bg-[var(--ms-fill-2)]"
           >
             Huỷ
           </button>
@@ -357,9 +454,9 @@ export default function MessageList() {
           type="button"
           onClick={() => cuonXuongDay(true)}
           data-testid="new-message-pill"
-          className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-cyan-500 px-3.5 py-1.5 text-[12px] font-semibold text-white shadow-[0_6px_20px_rgba(6,182,212,0.45)] transition-transform hover:scale-105"
+          className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-[var(--ms-menu)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--ms-accent)] shadow-[var(--ms-menu-shadow)] transition-transform hover:scale-105"
         >
-          <ArrowDown className="h-3.5 w-3.5" />
+          <ArrowDown size={14} weight="bold" />
           {soTinMoi === 1 ? 'Tin nhắn mới' : `${soTinMoi} tin nhắn mới`}
         </button>
       )}
@@ -369,9 +466,9 @@ export default function MessageList() {
           onClick={() => cuonXuongDay(true)}
           aria-label="Xuống tin nhắn mới nhất"
           data-testid="jump-bottom"
-          className="absolute bottom-3 left-1/2 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-[#20212e] text-text-primary shadow-[0_4px_16px_rgba(0,0,0,0.5)] transition-transform hover:scale-105"
+          className="absolute bottom-3 left-1/2 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full bg-[var(--ms-menu)] text-[var(--ms-accent)] shadow-[var(--ms-menu-shadow)] transition-transform hover:scale-105"
         >
-          <ChevronDown className="h-5 w-5" />
+          <CaretDown size={18} weight="bold" />
         </button>
       )}
 

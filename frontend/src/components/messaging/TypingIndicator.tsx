@@ -1,23 +1,17 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import AnhDaiDienTin from './AnhDaiDienTin';
 
-export default function TypingIndicator() {
+/** "Đang soạn tin…" kiểu Messenger: ảnh người kia + bong bóng ba chấm nhún. */
+export default function TypingIndicator({ ten, anh }: { ten?: string; anh?: string | null } = {}) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 4 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 4 }}
-      className="my-1 flex justify-start"
-    >
-      <div
-        className="flex items-center gap-1 rounded-2xl rounded-bl-sm px-3 py-2"
-        style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}
-      >
-        <span className="mech-pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-400" style={{ animationDelay: '0ms' }} />
-        <span className="mech-pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-400" style={{ animationDelay: '180ms' }} />
-        <span className="mech-pulse-dot h-1.5 w-1.5 rounded-full bg-cyan-400" style={{ animationDelay: '360ms' }} />
+    <div className="mt-2 flex items-end gap-2" role="status" aria-label={ten ? `${ten} đang soạn tin` : 'Đang soạn tin'}>
+      <span className="w-7 shrink-0">{ten !== undefined && <AnhDaiDienTin src={anh} ten={ten} size={28} />}</span>
+      <div className="ms-in flex h-9 items-center gap-1 rounded-[18px] px-3.5">
+        {[0, 160, 320].map((d) => (
+          <span key={d} className="ms-cham h-2 w-2 rounded-full bg-[var(--ms-muted)]" style={{ animationDelay: `${d}ms` }} />
+        ))}
       </div>
-    </motion.div>
+    </div>
   );
 }

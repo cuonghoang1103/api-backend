@@ -85,7 +85,7 @@ export default function BlockedUsersModal({ open, onClose }: Props) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-black/55"
           />
           {/* Panel */}
           <motion.div
@@ -93,21 +93,21 @@ export default function BlockedUsersModal({ open, onClose }: Props) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 12 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed left-1/2 top-1/2 z-50 w-[min(420px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0a14]/98 shadow-2xl backdrop-blur"
+            className="fixed left-1/2 top-1/2 z-50 w-[min(420px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl border border-[var(--ms-line)] bg-[var(--ms-menu)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+            <div className="flex items-center justify-between border-b border-[var(--ms-line)] px-4 py-3">
               <div className="flex items-center gap-2">
-                <ShieldOff className="h-4 w-4 text-amber-400" />
+                <ShieldOff className="h-4 w-4 text-amber-600" />
                 <h2 className="text-[13px] font-semibold text-text-primary">
                   Người dùng đã chặn
                 </h2>
-                <span className="rounded-full bg-white/[0.06] px-1.5 text-[10px] font-bold tabular-nums text-text-secondary">
+                <span className="rounded-full bg-[var(--ms-fill-2)] px-1.5 text-[10px] font-bold tabular-nums text-text-secondary">
                   {blockedUsers.length}
                 </span>
               </div>
               <button
                 onClick={onClose}
-                className="rounded-md p-1 text-text-muted hover:bg-white/[0.06] hover:text-text-primary"
+                className="rounded-md p-1 text-text-muted hover:bg-[var(--ms-fill-2)] hover:text-text-primary"
                 aria-label="Đóng"
               >
                 <X className="h-4 w-4" />
@@ -116,14 +116,14 @@ export default function BlockedUsersModal({ open, onClose }: Props) {
 
             {/* Search */}
             {blockedUsers.length > 0 && (
-              <div className="border-b border-white/[0.06] px-3 py-2">
-                <div className="flex items-center gap-2 rounded-lg border border-white/[0.06] bg-white/[0.03] px-2.5 py-1.5 focus-within:border-cyan-500/40">
+              <div className="border-b border-[var(--ms-line)] px-3 py-2">
+                <div className="flex items-center gap-2 rounded-lg border border-[var(--ms-line)] bg-[var(--ms-fill-1)] px-2.5 py-1.5 focus-within:border-[var(--ms-accent)]">
                   <Search className="h-3.5 w-3.5 text-text-muted" />
                   <input
                     type="text"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search blocked users..."
+                    placeholder="Tìm người đã chặn…"
                     className="flex-1 bg-transparent text-[12px] text-text-primary placeholder:text-text-muted focus:outline-none"
                   />
                 </div>
@@ -138,7 +138,7 @@ export default function BlockedUsersModal({ open, onClose }: Props) {
                 </div>
               ) : blockedUsers.length === 0 ? (
                 <div className="px-6 py-12 text-center">
-                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/[0.04]">
+                  <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--ms-fill-1)]">
                     <ShieldOff className="h-5 w-5 text-text-muted" />
                   </div>
                   <p className="text-[12.5px] font-semibold text-text-primary">
@@ -153,11 +153,11 @@ export default function BlockedUsersModal({ open, onClose }: Props) {
                   Không tìm thấy "{query}"
                 </div>
               ) : (
-                <ul className="divide-y divide-white/[0.04]">
+                <ul className="divide-y divide-[var(--ms-line)]">
                   {filtered.map((u) => (
                     <li
                       key={u.id}
-                      className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-white/[0.03]"
+                      className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-[var(--ms-fill-2)]"
                     >
                       <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full">
                         {u.avatarUrl ? (
@@ -170,7 +170,7 @@ export default function BlockedUsersModal({ open, onClose }: Props) {
                         ) : (
                           <div
                             className="flex h-9 w-9 items-center justify-center rounded-full text-[12px] font-bold text-white"
-                            style={{ background: 'linear-gradient(135deg, #06B6D4, #6366F1)' }}
+                            style={{ background: 'var(--ms-brand)' }}
                           >
                             {(u.displayName || u.username).charAt(0).toUpperCase()}
                           </div>
@@ -189,7 +189,7 @@ export default function BlockedUsersModal({ open, onClose }: Props) {
                         onClick={() => handleUnblock(u.id, u.displayName)}
                         disabled={pendingId === u.id}
                         className={cn(
-                          'shrink-0 rounded-lg border border-amber-500/30 bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-200 transition-colors hover:bg-amber-500/25',
+                          'shrink-0 rounded-lg border border-amber-500/30 bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-600 transition-colors hover:bg-amber-500/25',
                           pendingId === u.id && 'cursor-not-allowed opacity-50',
                         )}
                       >
@@ -202,7 +202,7 @@ export default function BlockedUsersModal({ open, onClose }: Props) {
             </div>
 
             {/* Footer */}
-            <div className="border-t border-white/[0.06] bg-white/[0.02] px-4 py-2.5 text-[10.5px] text-text-muted">
+            <div className="border-t border-[var(--ms-line)] bg-[var(--ms-fill-1)] px-4 py-2.5 text-[10.5px] text-text-muted">
               Khi bỏ chặn, cuộc trò chuyện cũ (nếu có) sẽ xuất hiện trở lại trong tab "Tất cả tin nhắn".
             </div>
           </motion.div>

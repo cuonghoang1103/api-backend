@@ -6,7 +6,7 @@
  * Giống Facebook: bấm icon Messenger ⇒ một bảng nổi ĐÈ lên trang đang xem (không chuyển
  * trang), có ô tìm, tab Tất cả / Chưa đọc / Hỗ trợ, danh sách hội thoại; bấm một hội thoại
  * ⇒ mở khung chat nhỏ (MiniChatDock) ngay trên trang. Chỉ nút "mở rộng" và
- * "Xem tất cả trong Messenger" mới sang trang /messages.
+ * "Xem tất cả đoạn chat" mới sang trang /messages.
  *
  * Không có hệ thống mới: đọc/ghi qua `useMessagingStore` — cùng dữ liệu `MessageThread`
  * (ADMIN/USER) mà trang /messages dùng. Hội thoại hỗ trợ (ADMIN) và màn hẹp mở /messages
@@ -19,6 +19,9 @@ import Link from 'next/link';
 import {
   Archive, Check, Loader2, Maximize2, MessageCircle, MoreHorizontal, Search, SquarePen, X,
 } from 'lucide-react';
+import '@/styles/tin-nhan.css';
+import AnhDaiDienTin from './AnhDaiDienTin';
+import { ArrowsOutSimple, BellSlash, Bell, Headset, PushPin, PushPinSlash, Trash } from './bieuTuong';
 import { useMessagingStore } from '@/store/messagingStore';
 import { useAuthStore } from '@/store/authStore';
 import { socialUserApi, type DiscoverUser, type MessagingThread } from '@/lib/api';
@@ -232,7 +235,7 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
       ref={panelRef}
       role="dialog"
       aria-label="Đoạn chat"
-      className="chats-panel fixed z-[1000] flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-text-primary shadow-[0_12px_28px_rgba(0,0,0,0.2),0_2px_4px_rgba(0,0,0,0.1)]"
+      className="chats-panel ms-root fixed z-[1000] flex flex-col overflow-hidden rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] text-text-primary shadow-[0_12px_28px_rgba(0,0,0,0.2),0_2px_4px_rgba(0,0,0,0.1)]"
       style={{ top: pos.top, left: pos.left, width: pos.width, maxHeight: Math.min(pos.maxH, 720) }}
     >
       {/* Đầu bảng */}
@@ -242,8 +245,8 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
           <Link
             href="/messages"
             onClick={onClose}
-            title="Mở Messenger toàn màn hình"
-            aria-label="Mở Messenger toàn màn hình"
+            title="Mở trang Tin nhắn"
+            aria-label="Mở trang Tin nhắn"
             className="flex h-9 w-9 items-center justify-center rounded-full text-text-secondary hover:bg-[var(--bg-surface-hover)]"
           >
             <Maximize2 className="h-[18px] w-[18px]" />
@@ -268,8 +271,8 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
             ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Tìm kiếm trên Messenger"
-            aria-label="Tìm kiếm trên Messenger"
+            placeholder="Tìm kiếm đoạn chat, bạn bè"
+            aria-label="Tìm kiếm đoạn chat"
             className="min-w-0 flex-1 bg-transparent text-[15px] text-text-primary placeholder:text-text-muted focus:outline-none"
           />
           {q && (
@@ -296,7 +299,7 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
             className={cn(
               'rounded-full px-3 py-1.5 text-[15px] font-semibold transition-colors',
               tab === id
-                ? 'bg-[color-mix(in_srgb,var(--accent-color)_14%,transparent)] text-[var(--accent-color)]'
+                ? 'bg-[color-mix(in_srgb,var(--ms-accent)_14%,transparent)] text-[var(--ms-accent)]'
                 : 'text-text-primary hover:bg-[var(--bg-surface-hover)]',
             )}
           >
@@ -320,7 +323,7 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
                   {q ? 'Không tìm thấy đoạn chat hay người nào' : tab === 'unread' ? 'Không có đoạn chat chưa đọc' : 'Chưa có đoạn chat nào'}
                 </p>
                 {!q && tab === 'all' && (
-                  <button type="button" onClick={() => inputRef.current?.focus()} className="mt-2 text-sm font-semibold text-[var(--accent-color)] hover:underline">
+                  <button type="button" onClick={() => inputRef.current?.focus()} className="mt-2 text-sm font-semibold text-[var(--ms-accent)] hover:underline">
                     Bắt đầu một đoạn chat
                   </button>
                 )}
@@ -344,7 +347,7 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
                         <p className={cn('truncate text-[15px]', chuaDoc ? 'font-bold' : 'font-medium')}>
                           {ten}
                           {t.type === 'ADMIN' && (
-                            <span className="ml-1.5 rounded bg-amber-500/15 px-1.5 py-px align-middle text-[10px] font-bold text-amber-600">HỖ TRỢ</span>
+                            <Headset size={14} className="ml-1 inline-block align-[-2px] text-text-muted" aria-label="Hội thoại hỗ trợ" />
                           )}
                         </p>
                         <p className={cn('flex min-w-0 items-center gap-1 text-[13px]', chuaDoc ? 'font-semibold text-text-primary' : 'text-text-secondary')}>
@@ -353,7 +356,7 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
                         </p>
                       </div>
                       {chuaDoc && (
-                        <span aria-label="Chưa đọc" className={cn('h-3 w-3 shrink-0 rounded-full bg-[var(--accent-color)] transition-opacity group-hover:opacity-0', menuId === t.id && 'opacity-0')} />
+                        <span aria-label="Chưa đọc" className={cn('h-3 w-3 shrink-0 rounded-full bg-[var(--ms-accent)] transition-opacity group-hover:opacity-0', menuId === t.id && 'opacity-0')} />
                       )}
                     </button>
 
@@ -390,14 +393,38 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
                           )}
                         />
                         <MenuItem
-                          icon={<Maximize2 className="h-4 w-4" />}
-                          label="Mở trong Messenger"
+                          icon={t.preferences?.pinnedAt ? <PushPinSlash size={16} /> : <PushPin size={16} />}
+                          label={t.preferences?.pinnedAt ? 'Bỏ ghim đoạn chat' : 'Ghim đoạn chat'}
+                          onClick={() => hanhDong(() => useMessagingStore.getState().togglePin(t.id), t.preferences?.pinnedAt ? 'Đã bỏ ghim' : 'Đã ghim đoạn chat')}
+                        />
+                        {(() => {
+                          const tat = !!t.preferences?.mutedUntil && new Date(t.preferences.mutedUntil) > new Date();
+                          return (
+                            <MenuItem
+                              icon={tat ? <Bell size={16} /> : <BellSlash size={16} />}
+                              label={tat ? 'Bật thông báo' : 'Tắt thông báo'}
+                              onClick={() => hanhDong(() => useMessagingStore.getState().muteFor(t.id, tat ? 0 : null), tat ? 'Đã bật thông báo' : 'Đã tắt thông báo')}
+                            />
+                          );
+                        })()}
+                        <MenuItem
+                          icon={<ArrowsOutSimple size={16} />}
+                          label="Mở trong trang Tin nhắn"
                           onClick={() => { setMenuId(null); onClose(); router.push(`/messages?thread=${t.id}`); }}
                         />
                         <MenuItem
                           icon={<Archive className="h-4 w-4" />}
                           label="Lưu trữ đoạn chat"
                           onClick={() => hanhDong(() => useMessagingStore.getState().archiveThread(t.id), 'Đã lưu trữ đoạn chat')}
+                        />
+                        <div className="my-1 border-t border-[var(--border-color)]" />
+                        <MenuItem
+                          icon={<Trash size={16} />}
+                          label="Xoá đoạn chat"
+                          onClick={() => {
+                            if (!confirm(`Xoá đoạn chat với ${ten}? Bạn có thể khôi phục trong "Đoạn chat đã xoá" ở trang Tin nhắn.`)) return;
+                            void hanhDong(() => useMessagingStore.getState().deleteChat(t.id), 'Đã xoá đoạn chat');
+                          }}
                         />
                       </div>
                     )}
@@ -467,8 +494,8 @@ export default function ChatsPanel({ anchor, open, onClose }: Props) {
 
       {/* Chân bảng */}
       <div className="border-t border-[var(--border-color)] py-2.5 text-center">
-        <Link href="/messages" onClick={onClose} className="text-[15px] font-semibold text-[var(--accent-color)] hover:underline">
-          Xem tất cả trong Messenger
+        <Link href="/messages" onClick={onClose} className="text-[15px] font-semibold text-[var(--ms-accent)] hover:underline">
+          Xem tất cả đoạn chat
         </Link>
       </div>
     </div>,
@@ -490,36 +517,7 @@ function MenuItem({ icon, label, onClick }: { icon: React.ReactNode; label: stri
   );
 }
 
-/** Ảnh đại diện tròn + chấm xanh đang hoạt động NẰM NGOÀI vùng cắt tròn (không bị ảnh che). */
+/** Ảnh đại diện dùng chung với trang Tin nhắn (chữ cái đầu có màu riêng theo tên khi không có ảnh). */
 function AnhDaiDien({ src, ten, online, size }: { src?: string | null; ten: string; online: boolean; size: number }) {
-  const [loi, setLoi] = useState(false);
-  const dot = Math.round(size * 0.27);
-  return (
-    <span className="relative inline-block shrink-0" style={{ width: size, height: size }}>
-      <span className="block h-full w-full overflow-hidden rounded-full">
-        {src && !loi ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt={ten} className="h-full w-full object-cover" onError={() => setLoi(true)} />
-        ) : (
-          <span
-            className="flex h-full w-full items-center justify-center font-bold text-white"
-            style={{ background: 'linear-gradient(135deg,#06B6D4,#6366F1)', fontSize: size * 0.4 }}
-          >
-            {ten.charAt(0).toUpperCase()}
-          </span>
-        )}
-      </span>
-      {online && (
-        <span
-          title="Đang hoạt động"
-          className="absolute rounded-full bg-[#31a24c]"
-          style={{
-            width: dot, height: dot,
-            right: Math.round(size * 0.02), bottom: Math.round(size * 0.02),
-            boxShadow: '0 0 0 2.5px var(--bg-card)',
-          }}
-        />
-      )}
-    </span>
-  );
+  return <AnhDaiDienTin src={src} ten={ten} online={online} size={size} vien="var(--bg-card)" />;
 }

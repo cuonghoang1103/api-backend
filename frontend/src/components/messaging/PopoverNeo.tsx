@@ -13,7 +13,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { MAU_TOI } from '@/lib/tinNhan/mauToi';
+
 
 export default function PopoverNeo({
   neo,
@@ -88,8 +88,8 @@ export default function PopoverNeo({
       ref={hop}
       role="dialog"
       aria-label={nhan}
-      className="fixed z-[260]"
-      style={{ ...MAU_TOI, ...(viTri ? { left: viTri.left, top: viTri.top } : { left: -9999, top: -9999, visibility: 'hidden' }) }}
+      className="ms-root fixed z-[260]"
+      style={{ ...(viTri ? { left: viTri.left, top: viTri.top } : { left: -9999, top: -9999, visibility: 'hidden' }) }}
     >
       {children}
     </div>,

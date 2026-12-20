@@ -61,9 +61,6 @@ export interface MucLucV2Props {
   className?: string;
 }
 
-/** Bài mở đầu khoá ("Bắt đầu tại đây (1/2) — …", "Start here …") — đánh dấu nổi rõ trong mục lục. */
-const LA_BAT_DAU = /^\s*(bắt đầu (tại|ở) đây|start here)/i;
-
 export function MucLucV2({
   course,
   locale,
@@ -249,9 +246,7 @@ export function MucLucV2({
       </div>
 
       {sections.length > 0 && (
-        // 21/12/2026 (giao diện chuyên nghiệp): mục lục kiểu sách — số chương lớn "01", không khung bao/ô số vuông,
-        // đường kẻ 1px; bài "Bắt đầu tại đây" có vạch tím + chữ đậm để nổi rõ.
-        <ol className="mt-6 divide-y divide-ct-border border-y border-ct-border">
+        <ol className="mt-5 divide-y divide-ct-border overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface">
           {sections.map((section, idx) => {
             const mo = expandedSections.has(section.id);
             const baiChuong = section.lessons ?? [];
@@ -280,19 +275,21 @@ export function MucLucV2({
                     onClick={() => toggleSection(section.id)}
                     aria-expanded={mo}
                     aria-controls={panelId}
-                    className="ct-anim flex min-h-[60px] w-full items-center gap-3 px-1 py-4 text-left transition-colors duration-[120ms] hover:bg-ct-surface-2 sm:gap-4 sm:px-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus"
+                    className="ct-anim flex min-h-[56px] w-full items-center gap-3 px-4 py-3.5 text-left transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus"
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'inline-flex w-10 shrink-0 font-ct-heading text-[22px] font-bold leading-none tracking-[-0.03em] tabular-nums sm:w-12 sm:text-[26px]',
-                        xongChuong ? 'text-ct-success' : 'text-ct-text-3',
+                        'grid h-7 w-7 shrink-0 place-items-center rounded-ct-xs border text-ct-xs font-semibold tabular-nums',
+                        xongChuong
+                          ? 'border-transparent bg-ct-success-bg text-ct-success'
+                          : 'border-ct-border-strong text-ct-text-3',
                       )}
                     >
-                      {xongChuong ? <Check size={22} /> : String(soHienThi).padStart(2, '0')}
+                      {xongChuong ? <Check size={14} /> : soHienThi}
                     </span>
 
-                    <span className="min-w-0 flex-1 line-clamp-2 break-words text-ct-body font-semibold tracking-[-0.01em] text-ct-text sm:text-[17px]">
+                    <span className="min-w-0 flex-1 line-clamp-2 break-words text-ct-body font-medium text-ct-text">
                       {ten}
                     </span>
 
@@ -334,7 +331,7 @@ export function MucLucV2({
                 {mo && baiChuong.length > 0 && (
                   <ol
                     id={panelId}
-                    className="divide-y divide-ct-border border-t border-ct-border"
+                    className="divide-y divide-ct-border border-t border-ct-border bg-ct-canvas"
                   >
                     {baiChuong.map((lesson) => {
                       const tenBai = giaiMa(pickLang(lesson.title, locale));
@@ -344,7 +341,6 @@ export function MucLucV2({
                           ? thoiLuongVideo(lesson.videoDurationSeconds, nn)
                           : '';
                       const hienHocThu = Boolean(!sapRaMat && lesson.isFreePreview && !course.isEnrolled);
-                      const batDau = LA_BAT_DAU.test(tenBai);
 
                       const noiDung = (
                         <>
@@ -381,20 +377,12 @@ export function MucLucV2({
                           {moDuoc ? (
                             <Link
                               href={duongBai(lesson.id)}
-                              className={cn(
-                                'group ct-anim flex min-h-[44px] items-center gap-3 py-2.5 pl-[52px] pr-2 text-ct-sm transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus sm:pl-[66px]',
-                                batDau && 'border-l-2 border-ct-accent bg-ct-accent-soft pl-[50px] font-semibold sm:pl-[64px]',
-                              )}
+                              className="group ct-anim flex min-h-[44px] items-center gap-3 py-2.5 pl-14 pr-4 text-ct-sm transition-colors duration-[120ms] hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus"
                             >
                               {noiDung}
                             </Link>
                           ) : (
-                            <div
-                              className={cn(
-                                'flex min-h-[44px] items-center gap-3 py-2.5 pl-[52px] pr-2 text-ct-sm sm:pl-[66px]',
-                                batDau && 'border-l-2 border-ct-accent bg-ct-accent-soft pl-[50px] font-semibold sm:pl-[64px]',
-                              )}
-                            >
+                            <div className="flex min-h-[44px] items-center gap-3 py-2.5 pl-14 pr-4 text-ct-sm">
                               {noiDung}
                             </div>
                           )}

@@ -619,12 +619,8 @@ function XemLoTrinhV2({
                     key={k.so}
                     id={`ky-${k.so}`}
                     aria-labelledby={`ky-${k.so}-ten`}
-                    className={cn(v2s.neo, v2s.mocKy, kyIdx === 0 ? 'mt-6 sm:mt-8' : 'mt-10 sm:mt-12')}
+                    className={cn(v2s.neo, kyIdx === 0 ? 'mt-4 sm:mt-6' : 'mt-8')}
                   >
-                    {/* Mốc thời gian (21/12/2026): số kỳ lớn bên trái + đường dọc 1px nối xuống hết kỳ (sm trở lên). */}
-                    <span aria-hidden="true" className={v2s.soKy}>
-                      {String(k.so).padStart(2, '0')}
-                    </span>
                     <header>
                       <p className="text-ct-xs tabular-nums text-ct-text-3">{dongTomTat}</p>
                       <h3
@@ -639,7 +635,7 @@ function XemLoTrinhV2({
                     </header>
 
                     {k.mon.length > 0 && (
-                      <ol className="mt-3 divide-y divide-ct-border border-y border-ct-border sm:mt-5">
+                      <ol className="mt-2.5 divide-y divide-ct-border overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface sm:mt-4">
                         {k.mon.map((m, idx) => (
                           <HangKhoaV2
                             key={m.id}
@@ -674,7 +670,7 @@ function XemLoTrinhV2({
               {c.khoaMoi}
             </h2>
             <p className="mt-2 max-w-[68ch] text-ct-sm text-ct-text-2">{c.khoaMoiMoTa}</p>
-            <ul className="mt-4 divide-y divide-ct-border border-y border-ct-border">
+            <ul className="mt-4 divide-y divide-ct-border overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface">
               {moi.map((m) => (
                 <HangKhoaV2 key={m.id} m={m} nn={nn} c={c} so={undefined} />
               ))}
@@ -711,7 +707,7 @@ function XemLoTrinhV2({
                     {c.khoa(nhom.mon.length)}
                   </span>
                 </div>
-                <ul className="divide-y divide-ct-border border-y border-ct-border">
+                <ul className="divide-y divide-ct-border overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface">
                   {nhom.mon.map((m) => (
                     <HangKhoaV2 key={m.id} m={m} nn={nn} c={c} so={undefined} />
                   ))}
@@ -858,7 +854,7 @@ function KhungChoV2({ xem, c }: { xem: CheDoXem; c: BoChu }) {
             <div className="mb-6 h-10 w-full rounded-ct-sm bg-ct-surface-2 lg:hidden" />
             <div className="h-4 w-28 rounded-ct-xs bg-ct-surface-2" />
             <div className="mt-2 h-7 w-56 rounded-ct-sm bg-ct-surface-2" />
-            <div className="mt-6 divide-y divide-ct-border border-y border-ct-border">
+            <div className="mt-6 divide-y divide-ct-border overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface">
               {Array.from({ length: 5 }).map((_, i) => (
                 <div
                   key={i}

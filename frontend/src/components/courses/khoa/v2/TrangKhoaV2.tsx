@@ -1021,7 +1021,7 @@ function KhoaLienQuanV2({
         </div>
       ) : (
         cungKy.length > 0 && (
-          <ol className="mt-5 divide-y divide-ct-border border-y border-ct-border">
+          <ol className="mt-5 divide-y divide-ct-border overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface">
             {cungKy.map((m, idx) => (
               <HangKhoaV2
                 key={m.id}

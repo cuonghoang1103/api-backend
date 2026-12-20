@@ -119,7 +119,7 @@ export default function KhuNoiBat({
     <section aria-labelledby={id} className={className}>
       <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
         <div className="min-w-0">
-          <p className="inline-flex items-center gap-1.5 text-ct-caption uppercase text-ct-success">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-ct-success-bg px-2.5 py-1 text-ct-caption uppercase text-ct-success">
             <Gift size={14} aria-hidden="true" />
             {chu.nhan}
           </p>
@@ -189,29 +189,36 @@ function TheNoiBat({ m, chu }: { m: MucNoiBat; chu: ChuNoiBat }) {
         href={m.href}
         title={m.lyDo}
         className={cn(
-          'group ct-anim flex h-full flex-col overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface transition-[border-color] duration-[120ms] ease-ct hover:border-ct-border-strong',
+          'group ct-anim flex h-full flex-col overflow-hidden rounded-ct-xl border border-ct-border bg-ct-surface transition-[border-color,box-shadow] duration-[120ms] ease-ct hover:border-ct-border-strong hover:shadow-ct-2',
           VONG,
         )}
       >
         <div className="relative aspect-video overflow-hidden border-b border-ct-border bg-ct-surface-2">
           <AnhNoiBat m={m} />
-          {/* 21/12/2026 (giao diện chuyên nghiệp): MỘT nhãn quan trọng nhất (chonNoiBat xếp theo độ ưu tiên), nhãn chữ
-              nhật nhỏ không bóng; bỏ vé "Miễn phí" trên ảnh — tiêu đề khu đã nói mọi khoá miễn phí. */}
-          {m.huyHieu.length > 0 && (() => {
-            const h = m.huyHieu[0];
-            const Icon = ICON_HH[h];
-            return (
-              <span
-                className={cn(
-                  'absolute left-3 top-3 inline-flex h-6 items-center gap-1 rounded-ct-xs bg-ct-surface px-2 text-ct-caption',
-                  MAU_HH[h],
-                )}
-              >
-                <Icon size={13} aria-hidden="true" />
-                {chu.huyHieu[h]}
-              </span>
-            );
-          })()}
+          {m.huyHieu.length > 0 && (
+            <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+              {m.huyHieu.map((h) => {
+                const Icon = ICON_HH[h];
+                return (
+                  <span
+                    key={h}
+                    className={cn(
+                      'inline-flex h-6 items-center gap-1 rounded-full border border-ct-border bg-ct-surface px-2 text-ct-caption shadow-ct-1',
+                      MAU_HH[h],
+                    )}
+                  >
+                    <Icon size={13} aria-hidden="true" />
+                    {chu.huyHieu[h]}
+                  </span>
+                );
+              })}
+            </div>
+          )}
+          {/* Vé "Miễn phí" kiểu nhãn khuyến mãi — góc phải trên ảnh. */}
+          <span className="absolute right-0 top-3 inline-flex h-7 items-center gap-1 rounded-l-full bg-ct-accent pl-2.5 pr-3 text-ct-caption uppercase text-ct-on-accent shadow-ct-1">
+            <Gift size={13} aria-hidden="true" />
+            {chu.ve}
+          </span>
         </div>
 
         <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -228,9 +235,12 @@ function TheNoiBat({ m, chu }: { m: MucNoiBat; chu: ChuNoiBat }) {
           )}
 
           <div aria-hidden="true" className="min-h-4 flex-1" />
-          <div className="flex items-center justify-between gap-3 border-t border-ct-border pt-3.5">
-            <p className="text-ct-sm tabular-nums text-ct-text-2">
-              <span className="font-semibold text-ct-text">{chu.gia}</span> · {chu.mienPhi}
+          <div className="flex items-end justify-between gap-3 border-t border-dashed border-ct-border-strong pt-3.5">
+            <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+              <span className="font-ct-heading text-ct-h2 font-bold leading-none text-ct-accent-text">{chu.gia}</span>
+              <span className="rounded-ct-xs bg-ct-success-bg px-1.5 py-0.5 text-ct-caption uppercase text-ct-success">
+                {chu.mienPhi}
+              </span>
             </p>
             <span className="inline-flex shrink-0 items-center gap-1 text-ct-sm font-semibold text-ct-accent-text">
               {chu.hocNgay}

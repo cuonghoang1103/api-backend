@@ -75,7 +75,7 @@ describe('PBTRUOC — quay về bản TRƯỚC / SAU', () => {
     // Có bộ theo dõi (kể cả 0 lệnh tay chưa lưu) ⇒ vẫn lưu khi có nhãn.
     luu = [];
     let hienTai = s;
-    const td = new TheoDoiSuaTay({ duAn: () => hienTai, luu: async (b) => { luu.push(b); return { ok: true, meta: { id: 'pb-x' } as never }; } } as never);
+    const td = new TheoDoiSuaTay({ duAn: () => hienTai, luu: async (b: unknown) => { luu.push(b); return { ok: true, meta: { id: 'pb-x' } as never }; } } as never);
     const loi = td.quayVe(() => { hienTai = t; return null; }, 'Trước khi quay về bản trước 05:31');
     expect(loi).toBeNull();
     await new Promise((r) => setTimeout(r, 0));

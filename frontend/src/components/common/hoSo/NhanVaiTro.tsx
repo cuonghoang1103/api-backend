@@ -9,19 +9,22 @@
  * `prefers-reduced-motion` (xem `ui-v2.css` mục 1l). Màu theo hệ tím của cuongthai.com, KHÔNG chép CSS của fuexam.
  */
 
-import { BadgeCheck, Crown, GraduationCap, ShieldCheck } from 'lucide-react';
+import { BadgeCheck, Bot, Crown, GraduationCap, ShieldCheck } from 'lucide-react';
 
-export type VaiTro = 'admin' | 'pro' | 'giangvien' | 'thanhvien';
+export type VaiTro = 'admin' | 'pro' | 'giangvien' | 'bot' | 'thanhvien';
 
 const NHAN: Record<VaiTro, { chu: string; Icon: typeof Crown | null }> = {
   admin: { chu: 'Quản trị viên', Icon: ShieldCheck },
   pro: { chu: 'Pro', Icon: Crown },
   giangvien: { chu: 'Giảng viên', Icon: GraduationCap },
+  bot: { chu: 'Bot AI', Icon: Bot },
   thanhvien: { chu: 'Thành viên', Icon: null },
 };
 
 /** Suy vai trò từ dữ liệu `GET /users/:id` (`roles` = tên vai trò, `isPro` đã tính sẵn ở server — admin luôn là Pro). */
-export function vaiTroTu(roles: string[] | undefined | null, isPro?: boolean | null): VaiTro[] {
+export function vaiTroTu(roles: string[] | undefined | null, isPro?: boolean | null, laBot = false): VaiTro[] {
+  // Tài khoản bot bản tin (botRegistry) — nói rõ là bot, không gắn nhãn người.
+  if (laBot) return ['bot'];
   const r = roles ?? [];
   const ds: VaiTro[] = [];
   if (r.some((x) => /^(role_)?(admin|superadmin|super_admin)$/i.test(x))) ds.push('admin');

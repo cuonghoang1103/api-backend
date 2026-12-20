@@ -21,7 +21,7 @@ export default function XemThuTheHoSo() {
   });
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8" style={{ color: 'var(--c-text)' }}>
+    <main className="mx-auto max-w-5xl px-4 pb-10 pt-24" style={{ color: 'var(--c-text)' }}>
       <h1 className="text-xl font-semibold">Xem thử: thẻ hồ sơ + nhãn vai trò</h1>
       <p className="mt-1 text-sm" style={{ color: 'var(--c-text-3)' }}>
         Dữ liệu thật từ <code>GET /users/{id}</code> (cột 1) và hồ sơ mẫu (cột 2–3). Rê chuột vào hàng tác giả bên dưới để thấy thẻ nổi.
@@ -31,6 +31,7 @@ export default function XemThuTheHoSo() {
         <NhanVaiTro vaiTro="admin" />
         <NhanVaiTro vaiTro="pro" />
         <NhanVaiTro vaiTro="giangvien" />
+        <NhanVaiTro vaiTro="bot" />
         <NhanVaiTro vaiTro="thanhvien" />
       </section>
 

@@ -589,6 +589,12 @@ html.ui-v2 .ct-nhan-vt--pro::after {
   background: linear-gradient(100deg, transparent 0%, color-mix(in srgb, var(--c-accent) 22%, transparent) 50%, transparent 100%);
   animation-duration: 5.6s;
 }
+/* Bot AI: viền xanh dương, đứng yên */
+html.ui-v2 .ct-nhan-vt--bot {
+  border-color: color-mix(in srgb, var(--c-info) 45%, transparent);
+  background: var(--c-info-bg);
+  color: var(--c-info);
+}
 /* Giảng viên: viền xanh lục, đứng yên */
 html.ui-v2 .ct-nhan-vt--giangvien {
   border-color: color-mix(in srgb, var(--c-success) 45%, transparent);
@@ -696,7 +702,7 @@ html.ui-v2 .ct-the-hs__so {
 html.ui-v2 .ct-the-hs__so > div { display: flex; flex-direction: column; gap: 1px; }
 html.ui-v2 .ct-the-hs__so[data-o="3"] { grid-template-columns: repeat(3, 1fr); }
 html.ui-v2 .ct-the-hs__so > div + div { padding-left: 12px; border-left: 1px solid var(--c-border); }
-html.ui-v2 .ct-the-hs__so dt { font-size: 12px; color: var(--c-text-3); }
+html.ui-v2 .ct-the-hs__so dt { font-size: 12px; color: var(--c-text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html.ui-v2 .ct-the-hs__so dd { margin: 0; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--c-text); }
 
 html.ui-v2 .ct-the-hs__nut { display: flex; gap: 8px; padding: 10px 14px 12px; }
@@ -787,24 +793,45 @@ html.ui-v2 .ct-the-hs__dong {
 }
 :root.ui-v2 .ct-v2-o-tim { background: var(--c-accent-soft) !important; }
 :root.ui-v2 .ct-v2-o-tim svg { color: var(--c-accent-text); }
-:root.ui-v2 .ct-v2-nut-tim { background: var(--c-accent) !important; color: var(--c-on-accent) !important; }
-:root.ui-v2 .ct-v2-nut-tim:hover { background: var(--c-accent-hover) !important; opacity: 1; }
-:root.ui-v2 .ct-v2-chip[aria-selected="true"] { box-shadow: none !important; }
-:root.ui-v2 .ct-soan-bai.rounded-3xl { border-radius: 12px; }
-@media (min-width: 640px) {
-  :root.ui-v2 .ct-xa-hoi .rounded-2xl.ct-v2-the-ai { border-radius: 12px; }
-}
-
-/* Cột phải /feed + khung soạn bài + chip chủ đề: bỏ gradient tím–xanh lơ & đổ bóng màu (style nội tuyến ⇒ cần !important) */
-:root.ui-v2 .ct-v2-the-ai {
-  background: var(--c-surface) !important;
-  border-color: var(--c-border) !important;
-  backdrop-filter: none !important;
-}
-:root.ui-v2 .ct-v2-o-tim { background: var(--c-accent-soft) !important; }
-:root.ui-v2 .ct-v2-o-tim svg { color: var(--c-accent-text); }
-:root.ui-v2 .ct-v2-nut-tim { background: var(--c-accent) !important; color: var(--c-on-accent) !important; }
-:root.ui-v2 .ct-v2-nut-tim:hover { background: var(--c-accent-hover) !important; opacity: 1; }
+:root.ui-v2 .ct-v2-nut-tim { background: #5B3DF5 !important; color: #fff !important; } /* chữ trắng 6,2:1 ở cả hai theme */
+:root.ui-v2 .ct-v2-nut-tim:hover { background: #4A2EE0 !important; opacity: 1; }
 :root.ui-v2 .ct-v2-chip[aria-selected="true"] { box-shadow: none !important; }
 :root.ui-v2 .ct-soan-bai.rounded-3xl { border-radius: 12px; }
 :root.ui-v2 .ct-xa-hoi .ct-v2-the-ai.rounded-2xl { border-radius: 12px; }
+
+/* ── 1n. /pro, /exam, /code-lab — lượt v2 nhẹ, chỉ CSS (21/12/2026, nhánh tam/the-ho-so-fuexam) ──
+   Bỏ quầng sáng/bong bóng/lưới nền, gradient hai màu ⇒ một màu tím, bo 22–24px ⇒ 14px, đổ bóng màu ⇒ không.
+   Không đụng bố cục hay nội dung. */
+
+/* /pro (.trang-pro): nền động + thẻ quyền lợi tô gradient */
+:root.ui-v2 .trang-pro > .pointer-events-none.absolute.inset-0 { display: none; }
+:root.ui-v2 .trang-pro .rounded-2xl.bg-gradient-to-br {
+  background-image: none;
+  background-color: var(--c-surface);
+  border-color: var(--c-border);
+}
+:root.ui-v2 .trang-pro .rounded-2xl.bg-gradient-to-br:hover { border-color: var(--c-border-strong); }
+:root.ui-v2 .trang-pro .bg-black\/30 { background-color: var(--c-accent-soft); border-color: transparent; }
+:root.ui-v2 .trang-pro .bg-black\/30 .text-amber-300 { color: var(--c-accent-text); }
+:root.ui-v2 .trang-pro .w-20.h-20.rounded-3xl { border-radius: 18px; box-shadow: none; }
+:root.ui-v2 .trang-pro .bg-gradient-to-r.from-amber-500.to-violet-500 {
+  background-image: none;
+  background-color: #5B3DF5;
+  color: #fff;
+}
+
+/* /exam (.exam-root): một màu nhấn, bỏ bong bóng nền, hero phẳng */
+:root.ui-v2 .exam-root { --exam-accent: #5B3DF5; --exam-accent-2: #5B3DF5; }
+:root.ui-v2.theme-dark .exam-root { --exam-accent: #8E7DFF; --exam-accent-2: #5B3DF5; }
+:root.ui-v2 .exam-root .exam-blob { display: none; }
+:root.ui-v2 .exam-hero {
+  background: var(--c-surface);
+  backdrop-filter: none;
+  border-radius: 14px;
+}
+:root.ui-v2 .exam-card { border-radius: 12px; }
+:root.ui-v2 .exam-tab[data-active="true"] { box-shadow: none; }
+
+/* /code-lab (.cl-root): đã có thiết kế riêng — chỉ gộp màu phụ về tím chính + bo nhỏ lại */
+:root.ui-v2 .cl-root { --cl-accent-2: var(--c-accent); }
+:root.ui-v2 .cl-hero { border-radius: 14px; }

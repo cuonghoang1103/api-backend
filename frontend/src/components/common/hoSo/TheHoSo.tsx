@@ -25,6 +25,7 @@ import { socialUserApi } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import { useUiV2 } from '@/lib/useUiV2';
 import { DauTichXacMinh, NhanVaiTro, vaiTroTu } from './NhanVaiTro';
+import { getBot } from '@/lib/botRegistry';
 
 /** Phần của `GET /users/:id` mà thẻ dùng. */
 export interface HoSoTomTat {
@@ -75,7 +76,7 @@ export function NoiDungTheHoSo({ hoSo, dangTai, loi }: { hoSo?: HoSoTomTat; dang
   if (!hoSo) return <div className="ct-the-hs__tai">Không tải được hồ sơ.</div>;
 
   const ten = hoSo.displayName || hoSo.fullName || hoSo.username;
-  const vaiTro = vaiTroTu(hoSo.roles, hoSo.isPro);
+  const vaiTro = vaiTroTu(hoSo.roles, hoSo.isPro, !!getBot(hoSo.username));
   const laAdmin = vaiTro.includes('admin');
   const anh = hoSo.avatarUrl || null; // giống PostCard: avatarUrl lưu sẵn URL đầy đủ
   const danhHieu = hoSo.jobTitle

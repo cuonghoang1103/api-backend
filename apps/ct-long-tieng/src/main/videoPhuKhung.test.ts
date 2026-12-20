@@ -16,12 +16,13 @@ const tam = fs.mkdtempSync(path.join(os.tmpdir(), 'ctlt-vp-khung-'));
 const FPS = 30;
 /** Độ sáng khung n của nguồn phủ: 20 + 5n (n < 40); nền = đen (16). */
 const sang = (n: number) => 20 + 5 * n;
+const LOC_PHU = `color=c=black:s=32x32:r=30:d=1.4,format=gray,geq=lum='${sang(0)}+5*N'`;
 
 function taoNguon(): { nen: string; phu: string } {
   const nen = path.join(tam, 'nen.mp4');
   const phu = path.join(tam, 'phu.mp4');
   const x264 = ['-c:v', 'libx264', '-preset', 'ultrafast', '-qp', '0', '-pix_fmt', 'yuv420p', '-g', '10'];
-  for (const [tep, loc] of [[nen, 'color=c=black:s=32x32:r=30:d=4'], [phu, `color=c=black:s=32x32:r=30:d=1.4,format=gray,geq=lum='20+5*N'`]] as const) {
+  for (const [tep, loc] of [[nen, 'color=c=black:s=32x32:r=30:d=4'], [phu, LOC_PHU]] as const) {
     const r = chayFf(['-y', '-v', 'error', '-f', 'lavfi', '-i', loc, ...x264, tep]);
     if (r.ma !== 0) throw new Error(r.err);
   }

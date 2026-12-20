@@ -6,9 +6,10 @@
  * Tua được là nhờ `ctlt-media://` trả 206 + Content-Range đúng chuẩn (xem `main/giaoThuc.ts`).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { chuanHoaDuAn, duAnMoi, type DoanCon, type DuAn } from '../shared/duAn';
+import { duAnMoi, type DoanCon, type DuAn } from '../shared/duAn';
 import type { MucThuVien } from '../shared/ipc';
-import { apDung, type Lenh } from '../shared/lenh';
+import type { Lenh } from '../shared/lenh';
+import { chayLenhNguon, napDuAnNguon } from './duAnDangMo';
 import { cauTaiThoiDiem, docSrt, type CauPhuDe } from '../shared/srt';
 import { dinhDangThoiLuong } from '../shared/tenTep';
 import type { MoPhat } from './App';
@@ -63,7 +64,8 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
         datTiep(xem.viTri);
       }
     })();
-    void window.ctlt.docDuAn(mucId).then((r) => { if (!huy) datDuAn(r.duAn ? chuanHoaDuAn(r.duAn, r.thoiLuong ?? 0) : duAnMoi(r.thoiLuong ?? 0)); });
+    // P0 21/12: mục đang mở trong trình dựng ⇒ dùng CHÍNH bản đó (không đọc đĩa — bản đĩa có thể cũ / bị trình dựng ghi đè).
+    void napDuAnNguon(mucId, (id) => window.ctlt.docDuAn(id)).then((d) => { if (!huy) datDuAn(d); });
     void window.ctlt.docPhuDe(mucId, 'vi').then((s) => { if (!huy) datPdVi(s ? docSrt(s) : []); });
     void window.ctlt.docPhuDe(mucId, 'goc').then((s) => { if (!huy) datPdGoc(s ? docSrt(s) : []); });
     return () => { huy = true; };
@@ -144,16 +146,12 @@ export function TrinhPhat({ mo, dong, moDung }: { mo: MoPhat; dong: () => void; 
   };
   useEffect(() => { localStorage.setItem('tp-mo-nguon', moNguon ? '1' : '0'); }, [moNguon]);
   /** Chạy một lệnh của lớp lệnh trên dự án của mục rồi lưu ngay (cùng lệnh với trình dựng / trợ lý AI). */
+  //  Mục đang mở trong trình dựng ⇒ lệnh đi QUA trình dựng (cùng lịch sử ⌘Z + tự lưu) — xem `duAnDangMo.ts`.
   const chay = async (lenh: Lenh | Lenh[]) => {
-    let r: ReturnType<typeof apDung> = { duAn: duAn ?? duAnMoi(dai) };
-    for (const l of Array.isArray(lenh) ? lenh : [lenh]) {
-      r = apDung(r.duAn, l, dai || Infinity);
-      if (r.loi) { datLoiNguon(r.loi); return null; }
-    }
-    datLoiNguon(null);
+    const r = await chayLenhNguon(mucId, lenh, duAn ?? duAnMoi(dai), dai, (id, d) => window.ctlt.luuDuAn(id, d));
     datDuAn(r.duAn);
-    const l = await window.ctlt.luuDuAn(mucId, r.duAn);
-    if (!l.ok) datLoiNguon(l.loi ?? 'Không lưu được dự án.');
+    if (r.loi) { datLoiNguon(r.loi); return null; }
+    datLoiNguon(null);
     return r;
   };
   /** `,` — đưa khúc vào–ra xuống cuối bản dựng. Bản dựng còn nguyên cả video ⇒ khúc này THAY nó (bắt đầu dựng từ khúc chọn). */

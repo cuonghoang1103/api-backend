@@ -24,6 +24,7 @@ import { useSuaTayPhienBan } from './useSuaTayPhienBan';
 import { useDuckingTuDong } from './duckingTuDongDung';
 import { docSrt } from '../../shared/srt';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
+import { dangKyDuAnMo } from '../duAnDangMo';
 import type { MoPhat } from '../App';
 import { Icon } from '../Hinh';
 import { BangCongCu, type TabCongCu } from './BangCongCu';
@@ -270,6 +271,9 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     datLs(r.ls);
     return r.kq;
   }, [thoiLuong, baoToast]);
+
+  // P0 21/12: đăng ký bản đang mở ⇒ màn "Xem bản gốc" của cùng mục chạy lệnh (đoạn con, sao, mốc) qua đây, không ghi đè đĩa.
+  useEffect(() => dangKyDuAnMo({ mucId, lay: () => lsRef.current?.hienTai ?? null, chay: (l, k) => thucHien(l, k ?? null) }), [mucId, thucHien]);
 
   const hoanTacF = useCallback(() => { if (lsRef.current) { const x = hoanTac(lsRef.current); lsRef.current = x; datLs(x); } }, []);
   const lamLaiF = useCallback(() => { if (lsRef.current) { const x = lamLai(lsRef.current); lsRef.current = x; datLs(x); } }, []);

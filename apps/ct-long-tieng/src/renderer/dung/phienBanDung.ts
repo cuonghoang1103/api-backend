@@ -83,8 +83,46 @@ export async function veKhungSoSanh(mucId: string, pb: Pick<PhienBan, 'truoc' | 
   return { t, toanBai, truoc: a.url, sau: b.url, ...(loi ? { loi } : {}) };
 }
 
-/** Lệnh quay về: thay dự án bằng trạng thái SAU lượt của phiên bản. */
-export const lenhQuayVe = (pb: Pick<PhienBan, 'id' | 'sau'>): Lenh => ({ loai: 'quayVePhienBan', duAn: pb.sau, id: pb.id });
+/** Bên của phiên bản để quay về: `sau` = trạng thái sau chuỗi lệnh (mặc định cũ), `truoc` = trạng thái TRƯỚC chuỗi lệnh. */
+export type BenPb = 'truoc' | 'sau';
+
+/**
+ * Lệnh quay về: thay dự án bằng trạng thái `ben` của phiên bản (mặc định SAU — tương thích lời gọi cũ).
+ * 21/12 (PBTRUOC): bản "Tự lưu" có `sau` ≈ hiện tại ⇒ quay về SAU không đưa được về trạng thái trước chuỗi lệnh (dự án
+ * "How Hackers…": `truoc` = 1 clip/12:05/13 lớp, `sau` = 3 clip/0:59/9 lớp, không có đường nào về bản 12:05) ⇒ cho chọn bên.
+ */
+export const lenhQuayVe = (pb: Pick<PhienBan, 'id' | 'sau'> & Partial<Pick<PhienBan, 'truoc'>>, ben: BenPb = 'sau'): Lenh =>
+  ({ loai: 'quayVePhienBan', duAn: ben === 'truoc' && pb.truoc ? pb.truoc : pb.sau, id: pb.id });
+
+/** "12:05,2 · 1 clip · 13 lớp · 1080p" — mô tả trạng thái đích để người dùng biết chắc mình quay về đâu. */
+export function moTaTrangThai(d: Pick<DuAn, 'chuoi' | 'lop'> & Partial<Pick<DuAn, 'xuat'>>): string {
+  const dai = tongDaiChuoi(d.chuoi ?? []);
+  const p = Math.floor(dai / 60);
+  const g = dai - p * 60;
+  const dongHo = `${p}:${g.toFixed(1).padStart(4, '0').replace('.', ',')}`;
+  return `${dongHo} · ${d.chuoi?.length ?? 0} clip · ${d.lop?.length ?? 0} lớp${d.xuat?.chatLuong ? ` · ${d.xuat.chatLuong}` : ''}`;
+}
+
+/** Câu xác nhận ghi ĐÚNG đích (bên, giờ, độ dài, số clip / lớp). */
+export function cauXacNhanQuayVe(pb: Pick<PhienBan, 'luc' | 'truoc' | 'sau'>, ben: BenPb, bayGio = Date.now()): string {
+  const d = ben === 'truoc' ? pb.truoc : pb.sau;
+  return `Thay bản dựng hiện tại bằng bản ${ben === 'truoc' ? 'TRƯỚC' : 'SAU'} của phiên bản ${gioPhienBan(pb.luc, bayGio)} (${moTaTrangThai(d)})? `
+    + 'Trạng thái hiện tại được lưu thành phiên bản "Trước khi quay về"; ⌘Z để trở lại.';
+}
+
+/** Nhãn phiên bản tự lưu ngay trước khi quay về. */
+export const cauTruocQuayVe = (pb: Pick<PhienBan, 'luc'>, ben: BenPb, bayGio = Date.now()) =>
+  `Trước khi quay về bản ${ben === 'truoc' ? 'trước' : 'sau'} ${gioPhienBan(pb.luc, bayGio)}`;
+
+/**
+ * Lưu trạng thái hiện tại thành MỘT phiên bản (sửa tay, cho phép trùng) trước khi quay về — dùng khi không có bộ theo dõi
+ * sửa tay (`phienBanTay`) cho mục. Không chặn quay về nếu lưu hỏng (trả lời báo).
+ */
+export async function luuTruocQuayVe(mucId: string, hienTai: DuAn, cau: string): Promise<string | null> {
+  const r = await window.ctlt.phienBanLuu(mucId, { cau, nguon: 'sua-tay', soLenh: 0, soBuoc: 0, truoc: hienTai, sau: hienTai, luc: Date.now(), choPhepGiong: true })
+    .catch((e: unknown) => ({ ok: false as const, loi: (e as Error).message }));
+  return r.ok ? null : `Chưa lưu được bản "Trước khi quay về": ${r.loi ?? 'lỗi không rõ'}`;
+}
 /** Khoá ⌘Z riêng (không gộp với lệnh tay trước đó). */
 export const khoaQuayVe = (id: string): string => `phien-ban:${id}:${Date.now()}`;
 

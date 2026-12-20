@@ -168,8 +168,11 @@ export class TheoDoiSuaTay {
    * Quay về một phiên bản: còn sửa tay chưa lưu ⇒ tự lưu chúng TRƯỚC (không mất bản đang dựng), chạy `lam` (lệnh
    * quayVePhienBan, ⌘Z được), rồi đặt mốc = dự án sau khi quay về.
    */
-  quayVe(lam: () => string | null): string | null {
-    if (this.dem > 0) void this.tuLuu('quay-ve');
+  quayVe(lam: () => string | null, cauTruoc?: string): string | null {
+    // 21/12 (PBTRUOC): có nhãn ⇒ LUÔN lưu trạng thái hiện tại thành một phiên bản trước khi quay về (cho phép trùng nội
+    // dung) — quay nhầm bên vẫn còn đường về. Không nhãn (lời gọi cũ) ⇒ như trước: chỉ khi còn sửa tay chưa lưu.
+    if (cauTruoc) { this.huyHen(); void this.xepLuu('sua-tay', cauTruoc.slice(0, 120), true); }
+    else if (this.dem > 0) void this.tuLuu('quay-ve');
     const loi = lam();
     if (loi) return loi;
     const d = this.o.duAn();

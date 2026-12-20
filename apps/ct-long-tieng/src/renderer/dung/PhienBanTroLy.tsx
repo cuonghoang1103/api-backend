@@ -13,7 +13,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../Hinh';
 import { dongHo, dongTomTat, loaiPhienBan, motDong, tieuDePhienBan, type MetaPhienBan, type NguonPhienBan, type PhienBan } from '../../shared/phienBan';
-import { cauXacNhanXoa, gioPhienBan, veKhungSoSanh, xoaPhienBanUi, type KhungSoSanh, type MucXoaPb } from './phienBanDung';
+import { cauXacNhanQuayVe, cauXacNhanXoa, gioPhienBan, moTaTrangThai, veKhungSoSanh, xoaPhienBanUi, type BenPb, type KhungSoSanh, type MucXoaPb } from './phienBanDung';
 import { cauKetQuaLuuTay, theoDoiCua, type TrangThaiSuaTay } from './phienBanTay';
 
 const laTay = (n: NguonPhienBan) => n === 'sua-tay' || n === 'tu-luu';
@@ -34,14 +34,14 @@ export const IconPb = {
   luu: (s?: number) => nen(<><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" /><path d="M12 7.5v5M9.5 10h5" /></>, s),
 };
 
-/** Quay về: một hàm (TroLyAi) nhận bản đã đọc, trả lỗi nếu có. */
-export type QuayVe = (pb: PhienBan) => string | null;
+/** Quay về: một hàm (TroLyAi) nhận bản đã đọc + bên (TRƯỚC / SAU chuỗi lệnh; thiếu = SAU), trả lỗi nếu có. */
+export type QuayVe = (pb: PhienBan, ben?: BenPb) => string | null;
 
 /** Khung so sánh một phiên bản: hai khung hình cùng giây + khác biệt + Quay về (có xác nhận). */
 export function KhungSoSanhPb({ mucId, id, quayVe, dong }: { mucId: string; id: string; quayVe: QuayVe; dong?: () => void }) {
   const [pb, datPb] = useState<PhienBan | null | 'loi'>(null);
   const [khung, datKhung] = useState<KhungSoSanh | null>(null);
-  const [hoi, datHoi] = useState(false);
+  const [hoi, datHoi] = useState<BenPb | null>(null);
   const [bao, datBao] = useState<string | null>(null);
   useEffect(() => {
     let con = true;
@@ -76,16 +76,20 @@ export function KhungSoSanhPb({ mucId, id, quayVe, dong }: { mucId: string; id: 
       {bao && <p className="pb-meta" role="status">{bao}</p>}
       {hoi ? (
         <div className="pb-xac-nhan" role="alertdialog" aria-label="Xác nhận quay về phiên bản">
-          <span>Thay bản dựng hiện tại bằng {laTay(pb.nguon) ? 'phiên bản' : 'bản sau lượt'} {gioPhienBan(pb.luc)}? ⌘Z để trở lại.</span>
+          <span>{cauXacNhanQuayVe(pb, hoi)}</span>
           <div className="hang-nut">
-            <button className="nut nho" autoFocus onClick={() => { const l = quayVe(pb); datHoi(false); datBao(l ?? 'Đã quay về phiên bản này. ⌘Z để trở lại.'); }}>Quay về</button>
-            <button className="nut trong nho" onClick={() => datHoi(false)}>Huỷ</button>
+            <button className="nut nho" autoFocus onClick={() => { const b = hoi; const l = quayVe(pb, b); datHoi(null); datBao(l ?? `Đã quay về bản ${b === 'truoc' ? 'TRƯỚC' : 'SAU'} (${moTaTrangThai(b === 'truoc' ? pb.truoc : pb.sau)}). ⌘Z để trở lại.`); }}>Quay về</button>
+            <button className="nut trong nho" onClick={() => datHoi(null)}>Huỷ</button>
           </div>
         </div>
       ) : (
         <div className="hang-nut">
-          <button className="nut nho" onClick={() => datHoi(true)} data-goi-y="Đưa bản dựng về phiên bản này" aria-label="Quay về phiên bản này">
-            {Icon.quayLai(12)} Quay về phiên bản này
+          {/* PBTRUOC 21/12: hai đích rõ ràng — bản tự lưu có SAU ≈ hiện tại, muốn về trạng thái cũ phải chọn TRƯỚC. */}
+          <button className="nut nho" onClick={() => datHoi('truoc')} data-goi-y={`Về trạng thái TRƯỚC chuỗi lệnh: ${moTaTrangThai(pb.truoc)}`} aria-label={`Quay về bản trước ${gioPhienBan(pb.luc)}, ${moTaTrangThai(pb.truoc)}`}>
+            {Icon.quayLai(12)} Về bản TRƯỚC ({moTaTrangThai(pb.truoc)})
+          </button>
+          <button className="nut nho" onClick={() => datHoi('sau')} data-goi-y={`Về trạng thái SAU chuỗi lệnh: ${moTaTrangThai(pb.sau)}`} aria-label={`Quay về bản sau ${gioPhienBan(pb.luc)}, ${moTaTrangThai(pb.sau)}`}>
+            {Icon.quayLai(12)} Về bản SAU ({moTaTrangThai(pb.sau)})
           </button>
           {dong && <button className="nut trong nho" onClick={dong} aria-label="Đóng so sánh">Đóng</button>}
         </div>

@@ -17,12 +17,23 @@ import {
   FileText, Newspaper, Headphones, Zap, Smartphone, KeyRound,
 } from 'lucide-react';
 // Phosphor (21/12/2026): icon quyền lợi vẽ duotone, MÀU RIÊNG theo nhóm, không ô nền (bỏ "icon trong ô tím").
-import {
-  Crown as PhCrown, TerminalWindow as PhTerminal, Lightning as PhLightning, Key as PhKey, Robot as PhRobot,
-  DeviceMobile as PhDeviceMobile, GraduationCap as PhGraduationCap, BookOpenText as PhBookOpen, Exam as PhExam,
-  FileText as PhFileText, Translate as PhTranslate, Newspaper as PhNewspaper, Headphones as PhHeadphones,
-  MusicNotes as PhMusic, Gauge as PhGauge, SealCheck as PhSealCheck, type Icon as PhIcon,
-} from '@phosphor-icons/react';
+import { Crown as PhCrown } from '@phosphor-icons/react/dist/csr/Crown';
+import { TerminalWindow as PhTerminal } from '@phosphor-icons/react/dist/csr/TerminalWindow';
+import { Lightning as PhLightning } from '@phosphor-icons/react/dist/csr/Lightning';
+import { Key as PhKey } from '@phosphor-icons/react/dist/csr/Key';
+import { Robot as PhRobot } from '@phosphor-icons/react/dist/csr/Robot';
+import { DeviceMobile as PhDeviceMobile } from '@phosphor-icons/react/dist/csr/DeviceMobile';
+import { GraduationCap as PhGraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
+import { BookOpenText as PhBookOpen } from '@phosphor-icons/react/dist/csr/BookOpenText';
+import { Exam as PhExam } from '@phosphor-icons/react/dist/csr/Exam';
+import { FileText as PhFileText } from '@phosphor-icons/react/dist/csr/FileText';
+import { Translate as PhTranslate } from '@phosphor-icons/react/dist/csr/Translate';
+import { Newspaper as PhNewspaper } from '@phosphor-icons/react/dist/csr/Newspaper';
+import { Headphones as PhHeadphones } from '@phosphor-icons/react/dist/csr/Headphones';
+import { MusicNotes as PhMusic } from '@phosphor-icons/react/dist/csr/MusicNotes';
+import { Gauge as PhGauge } from '@phosphor-icons/react/dist/csr/Gauge';
+import { SealCheck as PhSealCheck } from '@phosphor-icons/react/dist/csr/SealCheck';
+import type { Icon as PhIcon } from '@phosphor-icons/react/dist/lib/types';
 import { proApi, proBillingApi, walletApi, newIdempotencyKey, type ProPlan, type BankTransferInfo } from '@/lib/api';
 import { usePro } from '@/hooks/usePro';
 import { useAuthStore } from '@/store/authStore';

@@ -18,7 +18,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, CaretRight, EnvelopeSimple, Phone } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
+import { EnvelopeSimple } from '@phosphor-icons/react/dist/csr/EnvelopeSimple';
+import { Phone } from '@phosphor-icons/react/dist/csr/Phone';
 import { MENU_HUE, MENU_LABEL, MENU_ORDER, CONTACT, uiCopy, type MenuId } from './navLabels';
 import { menuById, visibleMenu, isActivePath, toneOf, type NavSection, type Viewer } from './navTree';
 import s from './nav.module.css';

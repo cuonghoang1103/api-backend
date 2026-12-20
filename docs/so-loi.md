@@ -3280,3 +3280,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (nhánh `ui/nen-tang-2112`):** Toaster theo `html.theme-dark` bằng MutationObserver, bỏ richColors; `styles/ui-v3.css` vẽ toast theo token (nền surface, viền, icon mang màu trạng thái) dưới ui-v2. MENU_HUE + bảng `TONE` mới (navTree) đều ≥ 3:1 trên nền trắng, theme tối nâng sáng bằng `color-mix(… 64%, #fff)`.
 - **Ảnh hưởng:** chỉ giao diện; người dùng `?ui=v1` giữ toast nền tối như cũ.
 - **Bài học:** màu chọn cho một theme phải đo tương phản ở CẢ hai theme; thành phần gốc nằm ngoài ThemeProvider thì đọc lớp trên `<html>`, đừng cứng giá trị.
+
+### 21/12/2026 — Web (frontend build) — `next build` OOM ở máy nhà (heap 12 GB) + Mac sập 03:56 khi build nhánh giao diện (PHOSPHOROOM2112)
+- **Triệu chứng:** deploy 0e0aa5fb6 hỏng ở `RUN npm run build`: "Ineffective mark-compacts near heap limit … JavaScript heap out of memory" (exit 134) dù `NODE_HEAP_MB=12288`; trước đó (5fb3ac7de) build xanh. Cùng đêm một `next build` trên Mac phình 24 GB RSS ⇒ watchdog panic.
+- **Nguyên nhân:** 22 tệp import `{ … } from '@phosphor-icons/react'` (barrel ~9.000 icon × 6 kiểu) mà `next.config.js` không có `optimizePackageImports` cho gói này (không nằm trong danh sách mặc định của Next 14) ⇒ webpack nạp toàn bộ barrel cho mỗi điểm vào.
+- **Cách sửa:** đổi mọi import barrel sang từng icon `@phosphor-icons/react/dist/csr/<Tên>` (kiểu `Icon`/`IconWeight` từ `dist/lib/types`) — đúng exports map của gói; tsc 0.
+- **Ảnh hưởng:** deploy giao diện 21/12 bị chặn một lượt (prod giữ bản cũ); một lần Mac sập.
+- **Bài học:** thêm thư viện icon lớn ⇒ CẤM import barrel; import từng icon hoặc khai `experimental.optimizePackageImports`. Đo bộ nhớ build ngay khi thêm phụ thuộc, không đợi tới lúc deploy.

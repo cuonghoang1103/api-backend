@@ -16,18 +16,65 @@
  * Academy's sub-pages are steps inside it, never siblings in a menu). Keep the
  * `{ href: '…'` literal shape, and do not add /academy/* entries.
  */
-import type { Icon as PhIcon } from '@phosphor-icons/react';
+import type { Icon as PhIcon } from '@phosphor-icons/react/dist/lib/types';
 // Phosphor (21/12/2026) thay lucide-trong-ô-tím: menu/danh mục vẽ weight "duotone", màu theo NHÓM (`tone` của
 // section) — kiểu menu "Menu" của Facebook. Nút/điều khiển ở thanh trên dùng weight "regular"/"bold".
-import {
-  GraduationCap, BookBookmark, Target, MapTrifold, PlayCircle, Exam, Timer,
-  Books, Certificate, Code, Binary, FlowArrow, Circuitry, Briefcase, FileText,
-  Translate, Sparkle, Waveform, Cube, PuzzlePiece, TerminalWindow, Key, Gauge,
-  Kanban, NotePencil, Wallet, MusicNotes, GameController, WifiHigh, Crown, ShoppingBag,
-  Newspaper, BookOpenText, Megaphone, UsersThree, ChatsCircle, ChatTeardropText, FolderOpen, GithubLogo,
-  FileCode, BookmarkSimple, UserCircle, Storefront, PaperPlaneTilt, Path, ShieldCheck, DownloadSimple,
-  SquaresFour, GearSix, Receipt, Ticket, Shield, DeviceMobile, Terminal, Compass, CalendarCheck,
-} from '@phosphor-icons/react';
+import { GraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
+import { BookBookmark } from '@phosphor-icons/react/dist/csr/BookBookmark';
+import { Target } from '@phosphor-icons/react/dist/csr/Target';
+import { MapTrifold } from '@phosphor-icons/react/dist/csr/MapTrifold';
+import { PlayCircle } from '@phosphor-icons/react/dist/csr/PlayCircle';
+import { Exam } from '@phosphor-icons/react/dist/csr/Exam';
+import { Timer } from '@phosphor-icons/react/dist/csr/Timer';
+import { Books } from '@phosphor-icons/react/dist/csr/Books';
+import { Certificate } from '@phosphor-icons/react/dist/csr/Certificate';
+import { Code } from '@phosphor-icons/react/dist/csr/Code';
+import { Binary } from '@phosphor-icons/react/dist/csr/Binary';
+import { FlowArrow } from '@phosphor-icons/react/dist/csr/FlowArrow';
+import { Circuitry } from '@phosphor-icons/react/dist/csr/Circuitry';
+import { Briefcase } from '@phosphor-icons/react/dist/csr/Briefcase';
+import { FileText } from '@phosphor-icons/react/dist/csr/FileText';
+import { Translate } from '@phosphor-icons/react/dist/csr/Translate';
+import { Sparkle } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Waveform } from '@phosphor-icons/react/dist/csr/Waveform';
+import { Cube } from '@phosphor-icons/react/dist/csr/Cube';
+import { PuzzlePiece } from '@phosphor-icons/react/dist/csr/PuzzlePiece';
+import { TerminalWindow } from '@phosphor-icons/react/dist/csr/TerminalWindow';
+import { Key } from '@phosphor-icons/react/dist/csr/Key';
+import { Gauge } from '@phosphor-icons/react/dist/csr/Gauge';
+import { Kanban } from '@phosphor-icons/react/dist/csr/Kanban';
+import { NotePencil } from '@phosphor-icons/react/dist/csr/NotePencil';
+import { Wallet } from '@phosphor-icons/react/dist/csr/Wallet';
+import { MusicNotes } from '@phosphor-icons/react/dist/csr/MusicNotes';
+import { GameController } from '@phosphor-icons/react/dist/csr/GameController';
+import { WifiHigh } from '@phosphor-icons/react/dist/csr/WifiHigh';
+import { Crown } from '@phosphor-icons/react/dist/csr/Crown';
+import { ShoppingBag } from '@phosphor-icons/react/dist/csr/ShoppingBag';
+import { Newspaper } from '@phosphor-icons/react/dist/csr/Newspaper';
+import { BookOpenText } from '@phosphor-icons/react/dist/csr/BookOpenText';
+import { Megaphone } from '@phosphor-icons/react/dist/csr/Megaphone';
+import { UsersThree } from '@phosphor-icons/react/dist/csr/UsersThree';
+import { ChatsCircle } from '@phosphor-icons/react/dist/csr/ChatsCircle';
+import { ChatTeardropText } from '@phosphor-icons/react/dist/csr/ChatTeardropText';
+import { FolderOpen } from '@phosphor-icons/react/dist/csr/FolderOpen';
+import { GithubLogo } from '@phosphor-icons/react/dist/csr/GithubLogo';
+import { FileCode } from '@phosphor-icons/react/dist/csr/FileCode';
+import { BookmarkSimple } from '@phosphor-icons/react/dist/csr/BookmarkSimple';
+import { UserCircle } from '@phosphor-icons/react/dist/csr/UserCircle';
+import { Storefront } from '@phosphor-icons/react/dist/csr/Storefront';
+import { PaperPlaneTilt } from '@phosphor-icons/react/dist/csr/PaperPlaneTilt';
+import { Path } from '@phosphor-icons/react/dist/csr/Path';
+import { ShieldCheck } from '@phosphor-icons/react/dist/csr/ShieldCheck';
+import { DownloadSimple } from '@phosphor-icons/react/dist/csr/DownloadSimple';
+import { SquaresFour } from '@phosphor-icons/react/dist/csr/SquaresFour';
+import { GearSix } from '@phosphor-icons/react/dist/csr/GearSix';
+import { Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
+import { Ticket } from '@phosphor-icons/react/dist/csr/Ticket';
+import { Shield } from '@phosphor-icons/react/dist/csr/Shield';
+import { DeviceMobile } from '@phosphor-icons/react/dist/csr/DeviceMobile';
+import { Terminal } from '@phosphor-icons/react/dist/csr/Terminal';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { CalendarCheck } from '@phosphor-icons/react/dist/csr/CalendarCheck';
 import type { MenuId } from './navLabels';
 import { CART_ENABLED, SHOP_ENABLED, INTERVIEW_ENABLED, CV_BUILDER_ENABLED } from '@/lib/featureFlags';
 

@@ -6,10 +6,20 @@
  * Màu ở đây là màu NHẬN DIỆN (đủ sáng để đọc trên nền tối lẫn nền sáng), khác `mau` trong dữ liệu (cặp màu
  * gradient cũ, có màu rất tối như #1e1b4b). Danh mục mới chưa có trong bảng ⇒ icon la bàn + màu mòng két.
  */
-import {
-  Brain, Code, Compass, Cpu, Flask, GlobeHemisphereWest, MathOperations, Planet, ShieldCheck, Waves,
-  ClockCounterClockwise, DeviceMobile, type Icon as PhosphorIcon, type IconWeight,
-} from '@phosphor-icons/react';
+import { Brain } from '@phosphor-icons/react/dist/csr/Brain';
+import { Code } from '@phosphor-icons/react/dist/csr/Code';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { Cpu } from '@phosphor-icons/react/dist/csr/Cpu';
+import { Flask } from '@phosphor-icons/react/dist/csr/Flask';
+import { GlobeHemisphereWest } from '@phosphor-icons/react/dist/csr/GlobeHemisphereWest';
+import { MathOperations } from '@phosphor-icons/react/dist/csr/MathOperations';
+import { Planet } from '@phosphor-icons/react/dist/csr/Planet';
+import { ShieldCheck } from '@phosphor-icons/react/dist/csr/ShieldCheck';
+import { Waves } from '@phosphor-icons/react/dist/csr/Waves';
+import { ClockCounterClockwise } from '@phosphor-icons/react/dist/csr/ClockCounterClockwise';
+import { DeviceMobile } from '@phosphor-icons/react/dist/csr/DeviceMobile';
+import type { Icon as PhosphorIcon } from '@phosphor-icons/react/dist/lib/types';
+import type { IconWeight } from '@phosphor-icons/react/dist/lib/types';
 
 export const ICON_DANH_MUC: Record<string, { Icon: PhosphorIcon; mau: string }> = {
   'may-tinh': { Icon: Cpu, mau: '#3b82f6' },

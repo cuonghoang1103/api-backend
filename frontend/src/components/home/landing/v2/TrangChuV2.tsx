@@ -28,9 +28,11 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 // Phosphor (21/12/2026): icon khối/thẻ vẽ duotone mang màu riêng, KHÔNG ô vuông tím (user chê "kiểu AI").
-import {
-  Code as PhCode, Microphone as PhMic, Timer as PhTimer, GraduationCap as PhGraduationCap, MapTrifold as PhMap,
-} from '@phosphor-icons/react';
+import { Code as PhCode } from '@phosphor-icons/react/dist/csr/Code';
+import { Microphone as PhMic } from '@phosphor-icons/react/dist/csr/Microphone';
+import { Timer as PhTimer } from '@phosphor-icons/react/dist/csr/Timer';
+import { GraduationCap as PhGraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
+import { MapTrifold as PhMap } from '@phosphor-icons/react/dist/csr/MapTrifold';
 import { useTranslation } from '@/context/LocaleContext';
 import { Button } from '@/components/ui/Button';
 import { CHU, type NgonNgu } from '@/components/courses/chuong-trinh/chu';

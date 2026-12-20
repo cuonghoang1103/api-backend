@@ -11,7 +11,17 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CaretDown, Crown, Key, SignOut, EnvelopeSimple, Moon, Phone, MagnifyingGlass, Sun, X, Translate } from '@phosphor-icons/react';
+import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
+import { Crown } from '@phosphor-icons/react/dist/csr/Crown';
+import { Key } from '@phosphor-icons/react/dist/csr/Key';
+import { SignOut } from '@phosphor-icons/react/dist/csr/SignOut';
+import { EnvelopeSimple } from '@phosphor-icons/react/dist/csr/EnvelopeSimple';
+import { Moon } from '@phosphor-icons/react/dist/csr/Moon';
+import { Phone } from '@phosphor-icons/react/dist/csr/Phone';
+import { MagnifyingGlass } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
+import { Sun } from '@phosphor-icons/react/dist/csr/Sun';
+import { X } from '@phosphor-icons/react/dist/csr/X';
+import { Translate } from '@phosphor-icons/react/dist/csr/Translate';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
 import { UserAvatar } from '@/components/common/UserAvatar';
 import { MENU_HUE, MENU_LABEL, MENU_ORDER, CONTACT, menuForPath, uiCopy, type MenuId } from './navLabels';

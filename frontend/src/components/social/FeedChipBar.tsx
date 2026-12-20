@@ -14,9 +14,14 @@
  * video chỉ hiện ở Tất cả/Video khi admin đã tạo danh mục.
  */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  CaretLeft, CaretRight, House, UsersThree, Fire, Article, FilmStrip, Paperclip,
-} from '@phosphor-icons/react';
+import { CaretLeft } from '@phosphor-icons/react/dist/csr/CaretLeft';
+import { CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
+import { House } from '@phosphor-icons/react/dist/csr/House';
+import { UsersThree } from '@phosphor-icons/react/dist/csr/UsersThree';
+import { Fire } from '@phosphor-icons/react/dist/csr/Fire';
+import { Article } from '@phosphor-icons/react/dist/csr/Article';
+import { FilmStrip } from '@phosphor-icons/react/dist/csr/FilmStrip';
+import { Paperclip } from '@phosphor-icons/react/dist/csr/Paperclip';
 import type { FeedFilter } from '@/components/social/FeedFilterTabs';
 import type { FeedType } from '@/components/social/FeedTypeTabs';
 import type { FeedCounts } from '@/hooks/useSocialQueries';

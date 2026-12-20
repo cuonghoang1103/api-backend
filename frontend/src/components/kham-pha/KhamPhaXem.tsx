@@ -20,10 +20,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import {
-  ArrowLeft, BookOpen, Check, CheckCircle, BookmarkSimple, Compass, Copy, Flask, Heart, ListNumbers, ShareFat, Sparkle,
-  Binoculars, Wrench, X, YoutubeLogo,
-} from '@phosphor-icons/react';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { CheckCircle } from '@phosphor-icons/react/dist/csr/CheckCircle';
+import { BookmarkSimple } from '@phosphor-icons/react/dist/csr/BookmarkSimple';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { Copy } from '@phosphor-icons/react/dist/csr/Copy';
+import { Flask } from '@phosphor-icons/react/dist/csr/Flask';
+import { Heart } from '@phosphor-icons/react/dist/csr/Heart';
+import { ListNumbers } from '@phosphor-icons/react/dist/csr/ListNumbers';
+import { ShareFat } from '@phosphor-icons/react/dist/csr/ShareFat';
+import { Sparkle } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Binoculars } from '@phosphor-icons/react/dist/csr/Binoculars';
+import { Wrench } from '@phosphor-icons/react/dist/csr/Wrench';
+import { X } from '@phosphor-icons/react/dist/csr/X';
+import { YoutubeLogo } from '@phosphor-icons/react/dist/csr/YoutubeLogo';
 import IconDanhMuc, { iconDanhMuc } from './IconDanhMuc';
 import GauCT from '@/components/linh-vat/GauCT';
 import {

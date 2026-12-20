@@ -20,7 +20,8 @@ import {
   Bookmark as BookmarkIcon, Trash2 as TrashIcon, RotateCw as RetakeIcon,
   ChevronDown, Eye as EyeIcon, BookMarked, History as HistoryIcon, Layers as LayersIcon, ArrowRight,
 } from 'lucide-react';
-import { Timer as PhTimer, GraduationCap as PhGraduationCap } from '@phosphor-icons/react';
+import { Timer as PhTimer } from '@phosphor-icons/react/dist/csr/Timer';
+import { GraduationCap as PhGraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
 import { examApi, type ExamPortalItem } from '@/lib/api';
 import { pickLang } from '@/lib/utils';
 import { TEN_PHONG } from '@/lib/examMoPhong';

@@ -20,11 +20,23 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 // Phosphor (21/12/2026): điều khiển ở thanh trên weight "regular", đang mở/đang ở trang ⇒ "fill" (kiểu Facebook).
-import {
-  ArrowLeft, Bell, BookOpenText, CaretDown, Crown, House, List, ChatCircleDots, Moon,
-  Newspaper, PlayCircle, MagnifyingGlass, ShoppingBag, Sparkle, Sun, UserCircle,
-  type Icon as PhIcon,
-} from '@phosphor-icons/react';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { Bell } from '@phosphor-icons/react/dist/csr/Bell';
+import { BookOpenText } from '@phosphor-icons/react/dist/csr/BookOpenText';
+import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
+import { Crown } from '@phosphor-icons/react/dist/csr/Crown';
+import { House } from '@phosphor-icons/react/dist/csr/House';
+import { List } from '@phosphor-icons/react/dist/csr/List';
+import { ChatCircleDots } from '@phosphor-icons/react/dist/csr/ChatCircleDots';
+import { Moon } from '@phosphor-icons/react/dist/csr/Moon';
+import { Newspaper } from '@phosphor-icons/react/dist/csr/Newspaper';
+import { PlayCircle } from '@phosphor-icons/react/dist/csr/PlayCircle';
+import { MagnifyingGlass } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
+import { ShoppingBag } from '@phosphor-icons/react/dist/csr/ShoppingBag';
+import { Sparkle } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Sun } from '@phosphor-icons/react/dist/csr/Sun';
+import { UserCircle } from '@phosphor-icons/react/dist/csr/UserCircle';
+import type { Icon as PhIcon } from '@phosphor-icons/react/dist/lib/types';
 import { useChromeAutoHide } from '@/hooks/useChromeAutoHide';
 import { adminCheckUserKey, useAdminCheck } from '@/lib/useAdminCheck';
 import { useAuthStore } from '@/store/authStore';

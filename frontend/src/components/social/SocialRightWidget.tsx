@@ -4,9 +4,16 @@ import { TheHoSo } from '@/components/common/hoSo/TheHoSo';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Component, type ReactNode, useEffect, useState } from 'react';
-import {
-  TrendUp, Hash, X, ChatCircleDots, UserPlus, Check, Compass, Play, GraduationCap, ArrowRight,
-} from '@phosphor-icons/react';
+import { TrendUp } from '@phosphor-icons/react/dist/csr/TrendUp';
+import { Hash } from '@phosphor-icons/react/dist/csr/Hash';
+import { X } from '@phosphor-icons/react/dist/csr/X';
+import { ChatCircleDots } from '@phosphor-icons/react/dist/csr/ChatCircleDots';
+import { UserPlus } from '@phosphor-icons/react/dist/csr/UserPlus';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { Play } from '@phosphor-icons/react/dist/csr/Play';
+import { GraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { api, friendApi, socialUserApi, type FriendRequest } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import { useMessagingStore } from '@/store/messagingStore';

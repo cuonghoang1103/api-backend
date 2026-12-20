@@ -14,7 +14,8 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Play, YoutubeLogo } from '@phosphor-icons/react';
+import { Play } from '@phosphor-icons/react/dist/csr/Play';
+import { YoutubeLogo } from '@phosphor-icons/react/dist/csr/YoutubeLogo';
 import { anhBiaCua, daRaMat, dongHo, duongVideo, ngayViet, type DanhMucKP, type TomTatVideoKP } from '@/lib/khamPha';
 import { tiLeDaXem, type TienDoKP } from '@/store/khamPhaStore';
 import IconDanhMuc, { iconDanhMuc } from './IconDanhMuc';

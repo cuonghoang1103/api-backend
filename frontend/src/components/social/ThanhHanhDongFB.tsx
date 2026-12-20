@@ -18,9 +18,13 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  ThumbsUp, ChatCircle, ShareFat, BookmarkSimple, PaperPlaneTilt, Repeat, LinkSimple,
-} from '@phosphor-icons/react';
+import { ThumbsUp } from '@phosphor-icons/react/dist/csr/ThumbsUp';
+import { ChatCircle } from '@phosphor-icons/react/dist/csr/ChatCircle';
+import { ShareFat } from '@phosphor-icons/react/dist/csr/ShareFat';
+import { BookmarkSimple } from '@phosphor-icons/react/dist/csr/BookmarkSimple';
+import { PaperPlaneTilt } from '@phosphor-icons/react/dist/csr/PaperPlaneTilt';
+import { Repeat } from '@phosphor-icons/react/dist/csr/Repeat';
+import { LinkSimple } from '@phosphor-icons/react/dist/csr/LinkSimple';
 import type { ReactionType, ExtendedReactionType } from '@/types/social';
 import { REACTION_META, WOW_META } from '@/types/social';
 import './xaHoi.css';

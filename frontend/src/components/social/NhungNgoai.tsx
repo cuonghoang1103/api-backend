@@ -16,7 +16,11 @@
  * (frontend/next.config.js — CSP khai ở Next, nginx không khai CSP).
  */
 import { useEffect, useRef, useState } from 'react';
-import { FacebookLogo, YoutubeLogo, Play, ArrowSquareOut, ShieldCheck } from '@phosphor-icons/react';
+import { FacebookLogo } from '@phosphor-icons/react/dist/csr/FacebookLogo';
+import { YoutubeLogo } from '@phosphor-icons/react/dist/csr/YoutubeLogo';
+import { Play } from '@phosphor-icons/react/dist/csr/Play';
+import { ArrowSquareOut } from '@phosphor-icons/react/dist/csr/ArrowSquareOut';
+import { ShieldCheck } from '@phosphor-icons/react/dist/csr/ShieldCheck';
 import './xaHoi.css';
 
 /* ─── Nhận diện link ─── */

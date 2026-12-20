@@ -19,7 +19,8 @@ import { useRouter } from 'next/navigation';
 import {
   Search, X, Loader2, ArrowRight, Flame, GraduationCap, BookOpen, Boxes, CheckCircle2, FlaskConical, Hourglass, Sparkles, Target, MessageCircle,
 } from 'lucide-react';
-import { Sword as PhSword, Bug as PhBug } from '@phosphor-icons/react';
+import { Sword as PhSword } from '@phosphor-icons/react/dist/csr/Sword';
+import { Bug as PhBug } from '@phosphor-icons/react/dist/csr/Bug';
 import { codeLabApi } from '@/lib/code-lab-api';
 import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import type { CodeCatalogEntry, CodeGroup, CodeStats } from '@/types/code-lab';

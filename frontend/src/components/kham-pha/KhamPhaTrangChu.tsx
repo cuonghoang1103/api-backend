@@ -21,10 +21,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import {
-  Bell, BellRinging, BookmarkSimple, CaretLeft, CaretRight, ClockCounterClockwise, Compass, Heart, Lightning,
-  MagnifyingGlass, Play, Sparkle, Trash, X, Binoculars, CaretDown,
-} from '@phosphor-icons/react';
+import { Bell } from '@phosphor-icons/react/dist/csr/Bell';
+import { BellRinging } from '@phosphor-icons/react/dist/csr/BellRinging';
+import { BookmarkSimple } from '@phosphor-icons/react/dist/csr/BookmarkSimple';
+import { CaretLeft } from '@phosphor-icons/react/dist/csr/CaretLeft';
+import { CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
+import { ClockCounterClockwise } from '@phosphor-icons/react/dist/csr/ClockCounterClockwise';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { Heart } from '@phosphor-icons/react/dist/csr/Heart';
+import { Lightning } from '@phosphor-icons/react/dist/csr/Lightning';
+import { MagnifyingGlass } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
+import { Play } from '@phosphor-icons/react/dist/csr/Play';
+import { Sparkle } from '@phosphor-icons/react/dist/csr/Sparkle';
+import { Trash } from '@phosphor-icons/react/dist/csr/Trash';
+import { X } from '@phosphor-icons/react/dist/csr/X';
+import { Binoculars } from '@phosphor-icons/react/dist/csr/Binoculars';
+import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
 import {
   anhBiaCua, daRaMat, diemTim, dongHo, duongVideo, khamPhaApi, ngayViet,
   type DanhSachKP, type DanhMucKP, type TomTatVideoKP,

@@ -43,7 +43,10 @@ import VideoCoverPicker from '@/components/social/VideoCoverPicker';
 import type { MediaUploadItem } from '@/types/social';
 import { toast } from 'sonner';
 import { Music as MusicIcon } from 'lucide-react';
-import { Images, VideoCamera, Smiley, ChartBar } from '@phosphor-icons/react';
+import { Images } from '@phosphor-icons/react/dist/csr/Images';
+import { VideoCamera } from '@phosphor-icons/react/dist/csr/VideoCamera';
+import { Smiley } from '@phosphor-icons/react/dist/csr/Smiley';
+import { ChartBar } from '@phosphor-icons/react/dist/csr/ChartBar';
 import { useAuthStore } from '@/store/authStore';
 import './xaHoi.css';
 

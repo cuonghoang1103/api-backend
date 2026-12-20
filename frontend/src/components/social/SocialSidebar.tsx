@@ -5,10 +5,19 @@ import { usePathname } from 'next/navigation';
 import { Plus, Loader2, MessageCircle } from 'lucide-react';
 // Phosphor (21/12/2026): khung trái /feed theo kiểu menu Facebook — mỗi mục một icon MÀU RIÊNG (duotone; đang ở trang
 // ⇒ fill), không ô nền tím, không vạch gradient. Màu đạt ≥ 3:1 trên nền sáng; theme tối nâng sáng ở ui-v3.css.
-import {
-  House, UsersThree, ChatCircleDots, UserCircle, Article, FolderOpen, MusicNotes, Wallet,
-  BookmarkSimple, ShieldCheck, Tray, Folder, type Icon as PhIcon,
-} from '@phosphor-icons/react';
+import { House } from '@phosphor-icons/react/dist/csr/House';
+import { UsersThree } from '@phosphor-icons/react/dist/csr/UsersThree';
+import { ChatCircleDots } from '@phosphor-icons/react/dist/csr/ChatCircleDots';
+import { UserCircle } from '@phosphor-icons/react/dist/csr/UserCircle';
+import { Article } from '@phosphor-icons/react/dist/csr/Article';
+import { FolderOpen } from '@phosphor-icons/react/dist/csr/FolderOpen';
+import { MusicNotes } from '@phosphor-icons/react/dist/csr/MusicNotes';
+import { Wallet } from '@phosphor-icons/react/dist/csr/Wallet';
+import { BookmarkSimple } from '@phosphor-icons/react/dist/csr/BookmarkSimple';
+import { ShieldCheck } from '@phosphor-icons/react/dist/csr/ShieldCheck';
+import { Tray } from '@phosphor-icons/react/dist/csr/Tray';
+import { Folder } from '@phosphor-icons/react/dist/csr/Folder';
+import type { Icon as PhIcon } from '@phosphor-icons/react/dist/lib/types';
 import { useAuthStore } from '@/store/authStore';
 import { useMusicAccess } from '@/hooks/useMusicAccess';
 import { useEffect, useState } from 'react';

@@ -4,7 +4,11 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Crown, Key, SignOut, Moon, Sun } from '@phosphor-icons/react';
+import { Crown } from '@phosphor-icons/react/dist/csr/Crown';
+import { Key } from '@phosphor-icons/react/dist/csr/Key';
+import { SignOut } from '@phosphor-icons/react/dist/csr/SignOut';
+import { Moon } from '@phosphor-icons/react/dist/csr/Moon';
+import { Sun } from '@phosphor-icons/react/dist/csr/Sun';
 import { UserAvatar } from '@/components/common/UserAvatar';
 import { ACCOUNT_LINKS, isVisible, type Viewer } from './navTree';
 import { uiCopy } from './navLabels';

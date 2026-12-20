@@ -12,7 +12,10 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { CaretLeft, CaretRight, X, ImageBroken } from '@phosphor-icons/react';
+import { CaretLeft } from '@phosphor-icons/react/dist/csr/CaretLeft';
+import { CaretRight } from '@phosphor-icons/react/dist/csr/CaretRight';
+import { X } from '@phosphor-icons/react/dist/csr/X';
+import { ImageBroken } from '@phosphor-icons/react/dist/csr/ImageBroken';
 import { getMediaUrl } from '@/lib/utils';
 import type { SocialMedia } from '@/types/social';
 import './xaHoi.css';

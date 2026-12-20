@@ -87,3 +87,41 @@
 .anhBia.anhBia span {
   font-family: var(--ff-body);
 }
+
+/* ── Mốc kỳ kiểu timeline (21/12/2026, giao diện chuyên nghiệp) ──
+   Số kỳ lớn ở cột trái + đường dọc 1px nối từ dưới số tới hết danh sách khoá của kỳ. Điện thoại: ẩn cột (dòng tóm tắt
+   phía trên đã ghi "Kỳ N"). */
+.mocKy {
+  position: relative;
+}
+.soKy {
+  display: none;
+}
+@media (min-width: 640px) {
+  .mocKy {
+    padding-left: 80px;
+  }
+  .soKy {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 56px;
+    font-family: var(--ff-heading);
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-text);
+  }
+  .mocKy::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 48px;
+    bottom: 0;
+    width: 1px;
+    background: var(--c-border-strong);
+  }
+}

@@ -1,7 +1,11 @@
 'use client';
 
 /**
- * Thẻ hồ sơ khi rê chuột vào tên/ảnh đại diện (desktop) hoặc chạm vào ảnh đại diện (điện thoại) — 20/12/2026.
+ * Thẻ hồ sơ khi rê chuột vào tên/ảnh đại diện (desktop) hoặc NHẤN GIỮ ảnh đại diện (điện thoại) — 20/12/2026.
+ *
+ * 21/12/2026 (chủ web giao Claude quyết, chọn cách của Facebook): trên điện thoại CHẠM ảnh ⇒ vào thẳng trang hồ sơ như
+ * mọi nơi khác; NHẤN GIỮ ~450 ms mới mở tấm trượt đáy. Lý do: chạm-để-mở-thẻ bắt người dùng chạm hai lần mới tới trang
+ * hồ sơ — trái thói quen Facebook/Instagram, và trên điện thoại không có "rê chuột" để xem nhanh nên thẻ chỉ là phụ.
  *
  * Ý tưởng học từ thẻ thành viên của diễn đàn XenForo (fuexam.me): MỘT khung gọn chứa ảnh, tên, hàng nhãn vai trò,
  * danh hiệu, ngày tham gia, trạng thái, rồi một dải chỉ số và hai nút. Cái làm nó trông "thật" là mật độ + chữ thường
@@ -48,6 +52,10 @@ export interface HoSoTomTat {
 }
 
 const TRE_MO_MS = 380;
+/** Nhấn giữ bao lâu (điện thoại) thì mở tấm trượt đáy — gần ngưỡng long-press của iOS/Android (~500 ms). */
+const NHAN_GIU_MS = 450;
+/** Ngón tay xê dịch quá chừng này (px) ⇒ đang cuộn, không phải nhấn giữ. */
+const NHAN_GIU_LECH = 10;
 const TRE_DONG_MS = 160;
 const RONG = 340;
 
@@ -150,8 +158,8 @@ function useHoSo(userId: number | null | undefined, bat: boolean) {
 
 /**
  * Bọc quanh ảnh đại diện / tên. Desktop: rê chuột 380 ms ⇒ hiện thẻ; rời ra 160 ms ⇒ đóng (rê sang thẻ thì giữ).
- * Bàn phím: tab tới link bên trong ⇒ hiện; Esc ⇒ đóng. Điện thoại: chỉ khi `chamDeMo` (đặt cho ẢNH, không cho TÊN —
- * chạm tên vẫn vào trang cá nhân như cũ) thì chạm ⇒ mở tấm trượt đáy thay vì chuyển trang.
+ * Bàn phím: tab tới link bên trong ⇒ hiện; Esc ⇒ đóng. Điện thoại: chạm ⇒ link chạy như thường (vào trang cá nhân);
+ * chỉ khi `chamDeMo` (đặt cho ẢNH) thì NHẤN GIỮ ⇒ mở tấm trượt đáy (và chặn cú "click" sinh ra sau khi nhấc tay).
  */
 export function TheHoSo({
   userId,
@@ -172,6 +180,10 @@ export function TheHoSo({
   const [mo, setMo] = useState<'noi' | 'day' | null>(null);
   const [vt, setVt] = useState<{ top: number; left: number; tren: boolean } | null>(null);
   const idThe = useId();
+  // Nhấn giữ (điện thoại): hẹn giờ + toạ độ lúc chạm + cờ "vừa mở bằng nhấn giữ" để nuốt cú click theo sau.
+  const giu = useRef<{ t: ReturnType<typeof setTimeout>; x: number; y: number } | null>(null);
+  const vuaGiu = useRef(false);
+  const huyGiu = () => { if (giu.current) { clearTimeout(giu.current.t); giu.current = null; } };
   const q = useHoSo(userId, muon);
 
   const huyHen = () => { if (hen.current) { clearTimeout(hen.current); hen.current = null; } };
@@ -213,7 +225,7 @@ export function TheHoSo({
     };
   }, [mo, dong]);
 
-  useEffect(() => () => huyHen(), []);
+  useEffect(() => () => { huyHen(); huyGiu(); }, []);
 
   if (!uiV2 || userId == null || userId <= 0) return <>{children}</>;
 
@@ -229,16 +241,40 @@ export function TheHoSo({
       // Sự kiện từ bên trong thẻ (portal) vẫn nổi bọt qua cây React tới đây ⇒ chỉ xử lý khi nó thật sự xảy ra trên neo.
       onFocus={(e) => { if (trongNeo(e.target) && (e.target as HTMLElement).matches?.(':focus-visible')) henMo(); }}
       onBlur={(e) => { if (trongNeo(e.target)) henDong(); }}
-      onClickCapture={(e) => {
-        // Điện thoại: chạm ẢNH mở tấm trượt đáy. Chuột vẫn bấm vào trang cá nhân như cũ.
-        if (!chamDeMo || !trongNeo(e.target)) return;
-        if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) {
-          e.preventDefault();
-          e.stopPropagation();
-          setMuon(true);
-          setMo('day');
-        }
+      onPointerDown={(e) => {
+        if (!chamDeMo || e.pointerType !== 'touch' || !trongNeo(e.target)) return;
+        huyGiu();
+        vuaGiu.current = false;
+        setMuon(true); // nạp sẵn dữ liệu trong lúc ngón tay còn đặt
+        giu.current = {
+          x: e.clientX,
+          y: e.clientY,
+          t: setTimeout(() => {
+            giu.current = null;
+            vuaGiu.current = true;
+            try { navigator.vibrate?.(8); } catch { /* trình duyệt không hỗ trợ rung */ }
+            setMo('day');
+          }, NHAN_GIU_MS),
+        };
       }}
+      onPointerMove={(e) => {
+        const g = giu.current;
+        if (g && (Math.abs(e.clientX - g.x) > NHAN_GIU_LECH || Math.abs(e.clientY - g.y) > NHAN_GIU_LECH)) huyGiu();
+      }}
+      onPointerUp={huyGiu}
+      onPointerCancel={huyGiu}
+      onContextMenu={(e) => {
+        // Android bắn `contextmenu` khi nhấn giữ — chặn menu "mở liên kết trong tab mới" đè lên tấm trượt.
+        if (chamDeMo && (vuaGiu.current || giu.current)) e.preventDefault();
+      }}
+      onClickCapture={(e) => {
+        // Nhấc tay sau khi nhấn giữ ⇒ trình duyệt vẫn bắn click ⇒ nuốt nó để không chuyển trang. Chạm thường ⇒ để yên.
+        if (!vuaGiu.current) return;
+        vuaGiu.current = false;
+        e.preventDefault();
+        e.stopPropagation();
+      }}
+      style={chamDeMo ? { WebkitTouchCallout: 'none' } : undefined}
       aria-describedby={mo === 'noi' ? idThe : undefined}
     >
       {children}

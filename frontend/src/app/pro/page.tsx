@@ -16,6 +16,13 @@ import {
   Wallet, CreditCard, Landmark, Copy, AlertCircle, Terminal, Gauge, BookOpen, Languages,
   FileText, Newspaper, Headphones, Zap, Smartphone, KeyRound,
 } from 'lucide-react';
+// Phosphor (21/12/2026): icon quyền lợi vẽ duotone, MÀU RIÊNG theo nhóm, không ô nền (bỏ "icon trong ô tím").
+import {
+  Crown as PhCrown, TerminalWindow as PhTerminal, Lightning as PhLightning, Key as PhKey, Robot as PhRobot,
+  DeviceMobile as PhDeviceMobile, GraduationCap as PhGraduationCap, BookOpenText as PhBookOpen, Exam as PhExam,
+  FileText as PhFileText, Translate as PhTranslate, Newspaper as PhNewspaper, Headphones as PhHeadphones,
+  MusicNotes as PhMusic, Gauge as PhGauge, SealCheck as PhSealCheck, type Icon as PhIcon,
+} from '@phosphor-icons/react';
 import { proApi, proBillingApi, walletApi, newIdempotencyKey, type ProPlan, type BankTransferInfo } from '@/lib/api';
 import { usePro } from '@/hooks/usePro';
 import { useAuthStore } from '@/store/authStore';
@@ -121,32 +128,33 @@ function NutTaiApp() {
 }
 
 interface Quyen {
-  icon: typeof Crown;
+  icon: PhIcon;
   title: string;
   desc: string;
   /** Gắn nhãn cho thứ người dùng hay không biết là có. */
   badge?: string;
 }
 
-const NHOM_QUYEN: Array<{ ten: string; mo: string; mau: string; items: Quyen[] }> = [
+const NHOM_QUYEN: Array<{ ten: string; mo: string; mau: string; tone?: string; items: Quyen[] }> = [
   {
     ten: 'AI Code — trên app desktop',
     mo: 'Thứ chỉ Pro mới mở được, và là thứ khác biệt nhất',
     mau: 'from-violet-500/20 to-fuchsia-500/10',
+    tone: '#6D4AFF',
     items: [
       {
-        icon: Terminal,
+        icon: PhTerminal,
         title: 'Chế độ Lập trình',
         desc: 'Agent đọc và sửa mã ngay trên máy bạn: đọc/ghi file, grep, glob, xem git diff, commit, mở pull request.',
         badge: 'Chỉ Pro',
       },
       {
-        icon: Zap,
+        icon: PhLightning,
         title: 'Chạy lệnh & việc nền',
         desc: 'Agent chạy lệnh, theo dõi tiến trình nền, và giao việc cho agent phụ khi việc lớn.',
       },
       {
-        icon: KeyRound,
+        icon: PhKey,
         title: 'CuongMini trên Terminal — CuongMini CLI',
         // ⚠️ Mô tả PHẢI nói rõ hai giới hạn thật, nếu không là quảng cáo sai:
         //   1. web được ưu tiên — `canh` đóng key con khi key chính chạm 70%
@@ -160,7 +168,7 @@ const NHOM_QUYEN: Array<{ ten: string; mo: string; mau: string; items: Quyen[] }
         badge: 'Chỉ Pro',
       },
       {
-        icon: Bot,
+        icon: PhRobot,
         title: 'Chọn model theo việc',
         desc: 'Sonnet 5 (mặc định, rẻ nhất), CuongMini Max 5 (Opus 5) cho việc khó, hoặc GPT khi cần ý kiến thứ hai. Nhãn ghi rõ giá đo thật của từng model.',
       },
@@ -170,9 +178,10 @@ const NHOM_QUYEN: Array<{ ten: string; mo: string; mau: string; items: Quyen[] }
     ten: 'Ứng dụng di động',
     mo: 'iOS · Android — cùng một tài khoản Pro',
     mau: 'from-slate-500/20 to-zinc-500/10',
+    tone: '#52525B',
     items: [
       {
-        icon: Smartphone,
+        icon: PhDeviceMobile,
         title: 'Mọi tính năng Pro trên điện thoại',
         desc: 'Đăng nhập cùng tài khoản là có đủ quyền Pro trên app — không phải mua riêng, không giới hạn số thiết bị.',
       },
@@ -182,47 +191,52 @@ const NHOM_QUYEN: Array<{ ten: string; mo: string; mau: string; items: Quyen[] }
     ten: 'Học tập',
     mo: 'Academy · Code Lab · phòng thi',
     mau: 'from-emerald-500/20 to-teal-500/10',
+    tone: '#15803D',
     items: [
-      { icon: GraduationCap, title: 'Toàn bộ khoá học Academy', desc: 'Mở mọi khoá, không cần nhập mã kích hoạt.' },
-      { icon: BookOpen, title: 'Gia sư AI trong bài học', desc: 'Hỏi ngay giữa bài: giải thích đoạn đang đọc, cho ví dụ khác, chữa chỗ chưa hiểu.' },
-      { icon: ClipboardCheck, title: 'Hỏi CuongMini khi thi', desc: 'Trong phòng thi /exam, hỏi AI về đúng câu đang làm — giải thích vì sao sai, không chỉ đáp án.', badge: 'Ít người biết' },
-      { icon: Terminal, title: 'Code Lab: AI kèm + AI giải thích', desc: 'AI kèm từng bước khi bí, và giải thích vì sao mã của bạn chạy sai thay vì chỉ báo lỗi.', badge: 'Ít người biết' },
+      { icon: PhGraduationCap, title: 'Toàn bộ khoá học Academy', desc: 'Mở mọi khoá, không cần nhập mã kích hoạt.' },
+      { icon: PhBookOpen, title: 'Gia sư AI trong bài học', desc: 'Hỏi ngay giữa bài: giải thích đoạn đang đọc, cho ví dụ khác, chữa chỗ chưa hiểu.' },
+      { icon: PhExam, title: 'Hỏi CuongMini khi thi', desc: 'Trong phòng thi /exam, hỏi AI về đúng câu đang làm — giải thích vì sao sai, không chỉ đáp án.', badge: 'Ít người biết' },
+      { icon: PhTerminal, title: 'Code Lab: AI kèm + AI giải thích', desc: 'AI kèm từng bước khi bí, và giải thích vì sao mã của bạn chạy sai thay vì chỉ báo lỗi.', badge: 'Ít người biết' },
     ],
   },
   {
     ten: 'Nghề nghiệp',
     mo: 'CV · phỏng vấn',
     mau: 'from-amber-500/20 to-orange-500/10',
+    tone: '#C2410C',
     items: [
-      { icon: FileText, title: 'CV Builder — toàn bộ AI', desc: 'AI chấm sâu + soi rủi ro phỏng vấn, viết lại từng dòng, phỏng vấn để lấy nội dung, cover letter, và xuất CV song ngữ Việt–Anh.' },
-      { icon: ClipboardCheck, title: 'Interview Simulator — AI chấm', desc: 'Mở khoá "AI chấm" và "AI đầy đủ" khi luyện phỏng vấn, kèm nhận xét từng câu trả lời.' },
+      { icon: PhFileText, title: 'CV Builder — toàn bộ AI', desc: 'AI chấm sâu + soi rủi ro phỏng vấn, viết lại từng dòng, phỏng vấn để lấy nội dung, cover letter, và xuất CV song ngữ Việt–Anh.' },
+      { icon: PhExam, title: 'Interview Simulator — AI chấm', desc: 'Mở khoá "AI chấm" và "AI đầy đủ" khi luyện phỏng vấn, kèm nhận xét từng câu trả lời.' },
     ],
   },
   {
     ten: 'Ngoại ngữ',
     mo: 'My Language — 9 mục luyện',
     mau: 'from-sky-500/20 to-blue-500/10',
+    tone: '#0369A1',
     items: [
-      { icon: Languages, title: 'Gia sư AI cho mọi kỹ năng', desc: 'Hội thoại, đóng vai, chấm phát âm, chấm bài viết, chữa ngữ pháp, dịch, đọc hiểu, từ vựng và quiz do AI ra đề.' },
+      { icon: PhTranslate, title: 'Gia sư AI cho mọi kỹ năng', desc: 'Hội thoại, đóng vai, chấm phát âm, chấm bài viết, chữa ngữ pháp, dịch, đọc hiểu, từ vựng và quiz do AI ra đề.' },
     ],
   },
   {
     ten: 'Đọc · nghe',
     mo: 'Trợ lý AI trên nội dung dài',
     mau: 'from-rose-500/20 to-pink-500/10',
+    tone: '#DB2777',
     items: [
-      { icon: Newspaper, title: 'Trợ lý AI đọc bài', desc: 'Ở /tech-trends: tóm tắt TL;DR, hỏi đáp về bài đang đọc, và giải thích khối mã trong bài.', badge: 'Ít người biết' },
-      { icon: Headphones, title: 'Tóm tắt AI ở Voice Hub', desc: 'Nắm nội dung một tập dài trước khi quyết định nghe hết.', badge: 'Ít người biết' },
-      { icon: Music, title: 'Trang nhạc mở vĩnh viễn', desc: 'Vào /music bất cứ lúc nào, không cần admin cấp quyền.' },
+      { icon: PhNewspaper, title: 'Trợ lý AI đọc bài', desc: 'Ở /tech-trends: tóm tắt TL;DR, hỏi đáp về bài đang đọc, và giải thích khối mã trong bài.', badge: 'Ít người biết' },
+      { icon: PhHeadphones, title: 'Tóm tắt AI ở Voice Hub', desc: 'Nắm nội dung một tập dài trước khi quyết định nghe hết.', badge: 'Ít người biết' },
+      { icon: PhMusic, title: 'Trang nhạc mở vĩnh viễn', desc: 'Vào /music bất cứ lúc nào, không cần admin cấp quyền.' },
     ],
   },
   {
     ten: 'Hạn mức & nhận diện',
     mo: 'Sử dụng tẹt ga không lo về giá',
     mau: 'from-indigo-500/20 to-violet-500/10',
+    tone: '#2563EB',
     items: [
       {
-        icon: Gauge,
+        icon: PhGauge,
         title: 'Hạn mức AI rộng rãi',
         // ⚠️ CỐ Ý không ghi con số token cụ thể (chủ web yêu cầu 13/09/2026).
         // Con số in trên trang bán hàng là một lời hứa: hạ trần sau này thì
@@ -232,8 +246,8 @@ const NHOM_QUYEN: Array<{ ten: string; mo: string; mau: string; items: Quyen[] }
         desc: 'Dùng thoải mái mọi tính năng AI trên web và app — hạn mức cao hơn hẳn tài khoản thường, không phải dè chừng từng lượt hỏi.',
         badge: 'Tẹt ga',
       },
-      { icon: Bot, title: 'AI Chat bậc Pro & Max', desc: 'Dùng CuongMini Pro (Sonnet) và Max (Opus) — bậc Max là nơi duy nhất gửi được ảnh và PDF.' },
-      { icon: BadgeCheck, title: 'Huy hiệu PRO', desc: 'Khung avatar và nhãn PRO hiện ở hồ sơ, bình luận và bảng xếp hạng.' },
+      { icon: PhRobot, title: 'AI Chat bậc Pro & Max', desc: 'Dùng CuongMini Pro (Sonnet) và Max (Opus) — bậc Max là nơi duy nhất gửi được ảnh và PDF.' },
+      { icon: PhSealCheck, title: 'Huy hiệu PRO', desc: 'Khung avatar và nhãn PRO hiện ở hồ sơ, bình luận và bảng xếp hạng.' },
     ],
   },
 ];
@@ -402,11 +416,11 @@ export default function ProPage() {
 
         {/* Hero */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl mb-4 bg-gradient-to-br from-amber-400 via-amber-500 to-violet-500 shadow-[0_8px_40px_rgba(245,158,11,0.35)]">
-            <Crown className="w-10 h-10 text-white" />
+          <div className="ct-pro-vuong inline-flex items-center justify-center w-20 h-20 rounded-3xl mb-4 bg-gradient-to-br from-amber-400 via-amber-500 to-violet-500 shadow-[0_8px_40px_rgba(245,158,11,0.35)]">
+            <PhCrown className="w-10 h-10 text-white" weight="fill" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-white">
-            CuongThai <span className="bg-gradient-to-r from-amber-300 to-violet-300 bg-clip-text text-transparent">PRO</span>
+            CuongThai <span className="ct-pro-chu bg-gradient-to-r from-amber-300 to-violet-300 bg-clip-text text-transparent">PRO</span>
           </h1>
           <p className="text-slate-400 mt-3 max-w-xl mx-auto">
             {TONG_QUYEN} quyền lợi trên web và app desktop — trong đó có{' '}
@@ -489,9 +503,9 @@ export default function ProPage() {
                       key={b.title}
                       className={`relative rounded-2xl border border-white/10 bg-gradient-to-br ${g.mau} p-4 flex gap-3 transition-colors hover:border-white/20`}
                     >
-                      <div className="w-10 h-10 rounded-xl bg-black/30 border border-white/10 flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5 text-amber-300" />
-                      </div>
+                      <span className="ct-icon-tone mt-0.5 shrink-0" style={{ ['--tone' as string]: g.tone ?? '#B45309' }} aria-hidden>
+                        <Icon size={26} weight="duotone" />
+                      </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-medium text-white text-sm">{b.title}</span>

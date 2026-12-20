@@ -264,7 +264,7 @@ export default function AboutPage() {
                   transition={{ duration: 0.45, delay: 0.15 + i * 0.07, ease: EASE }}
                 >
                   <Link href={r.href} className={s.mapRow} style={{ ['--hue' as string]: MENU_HUE[r.id] }}>
-                    <span className={s.tile} aria-hidden><Icon /></span>
+                    <span className={s.tile} aria-hidden><Icon weight="duotone" /></span>
                     <span style={{ minWidth: 0 }}>
                       <div className={s.mapName}>{MENU_LABEL[r.id][lang]}</div>
                       <div className={s.mapSub}>{r.names}</div>
@@ -315,7 +315,7 @@ export default function AboutPage() {
                   <motion.div key={f.href} {...reveal(i % 3)}>
                     <Link href={f.href} className={s.feature} style={{ ['--hue' as string]: MENU_HUE[menu] }}>
                       <div className={s.featureTop}>
-                        <span className={s.tile} aria-hidden><Icon /></span>
+                        <span className={s.tile} aria-hidden><Icon weight="duotone" /></span>
                         {typeof value === 'number' && value > 0 && f.unit && (
                           <span className={s.featureStat}>
                             <div className={s.featureNum}>{n(value)}</div>
@@ -618,7 +618,7 @@ export default function AboutPage() {
                     const Icon = found.item.icon;
                     return (
                       <Link key={href} href={href} className={s.feature} style={{ ['--hue' as string]: MENU_HUE.about }}>
-                        <span className={s.tile} aria-hidden><Icon /></span>
+                        <span className={s.tile} aria-hidden><Icon weight="duotone" /></span>
                         <div>
                           <div className={s.featureTitle}>{found.item.title[lang]}</div>
                           <p className={s.featureDesc} style={{ margin: '0.3rem 0 0' }}>{found.item.desc[lang]}</p>
@@ -682,7 +682,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Footer />
+      {/* Dưới ui-v2 chân trang chung (ChanTrangWeb, app/layout.tsx) thay chỗ này; `?ui=v1` vẫn thấy chân trang cũ. */}
+      <div className="ct-chi-v1">
+        <Footer />
+      </div>
     </div>
   );
 }

@@ -22,11 +22,13 @@ export const MENU_LABEL: Record<MenuId, { en: string; vi: string }> = {
  * and the ⌘K results alike.
  */
 export const MENU_HUE: Record<MenuId, string> = {
-  learn: '#8b5cf6',
-  practice: '#f59e0b',
-  tools: '#06b6d4',
-  community: '#f43f5e',
-  about: '#10b981',
+  // 21/12/2026: cùng bảng màu `TONE` của navTree (≥ 3:1 trên nền trắng) — trước là neon 500 (#f59e0b, #06b6d4…) chỉ
+  // ~2:1 trên nền sáng. Màu icon từng mục do `tone` của section quyết; đây là màu nhóm (chấm ở ngăn menu điện thoại).
+  learn: '#6D4AFF',
+  practice: '#2563EB',
+  tools: '#0369A1',
+  community: '#C2410C',
+  about: '#0F766E',
 };
 
 const UI = {

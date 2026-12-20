@@ -4,7 +4,6 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import type { MonHien, NhomKy } from '@/components/academy/locTheoNganh';
-import { AnhBia } from '@/components/courses/chuong-trinh/KhoaHoc';
 import { useMucDangXem } from '@/components/courses/chuong-trinh/v2/ThanhHocKy';
 import type { TienDoKhoa } from '@/components/courses/lo-trinh/chung';
 import { Badge } from '@/components/ui/Badge';
@@ -392,8 +391,8 @@ function PhanKyV2({
           {coBaiGiang.length > 0 && (
             <ul
               className={cn(
-                s.luoiMon,
-                'mt-3 divide-y divide-ct-border overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface sm:mt-4 xl:grid xl:grid-cols-2 xl:divide-y-0',
+                s.dsMon,
+                'mt-3 sm:mt-5',
               )}
             >
               {coBaiGiang.map((muc) => (
@@ -438,8 +437,7 @@ function PhanKyV2({
                 {moSapCo && (
                   <ul
                     className={cn(
-                      s.luoiMon,
-                      'divide-y divide-ct-border overflow-hidden rounded-ct-lg border border-ct-border bg-ct-surface xl:grid xl:grid-cols-2 xl:divide-y-0',
+                      s.dsMon,
                     )}
                   >
                     {sapCoBaiGiang.map((muc) => (
@@ -527,33 +525,20 @@ export function HangMonV2({
     daXong || muc.isProject || muc.isOld || khoaDu100(course.slug),
   );
 
+  // 21/12/2026 (giao diện chuyên nghiệp): bỏ ảnh bìa (các bìa sinh tự động giống nhau = "ô slide"); danh sách chữ kiểu
+  // khối "Asia / Australia" của NVIDIA — mã môn monospace nhỏ, tên đậm, số bài; trạng thái bằng nhãn chữ nhỏ trung tính.
   return (
     <li className="min-w-0">
       <Link
         href={`/courses/${course.slug}`}
         className={cn(
-          'group ct-anim grid grid-cols-[96px_minmax(0,1fr)] items-start gap-3 px-3 py-2 transition-[background-color,opacity] duration-[120ms] ease-ct hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus sm:grid-cols-[144px_minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:px-4',
+          'group ct-anim grid grid-cols-[72px_minmax(0,1fr)_auto] items-baseline gap-x-3 px-1 py-3 transition-[background-color,opacity] duration-[120ms] ease-ct hover:bg-ct-surface-2 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus sm:grid-cols-[84px_minmax(0,1fr)_auto] sm:px-2',
           moNhat && 'opacity-60 hover:opacity-100 focus-visible:opacity-100',
         )}
       >
-        <div className="relative aspect-video overflow-hidden rounded-ct-sm border border-ct-border bg-ct-surface-2">
-          <AnhBia
-            m={{
-              thumbnailUrl: course.thumbnailUrl ?? null,
-              courseCode: course.courseCode ?? null,
-            }}
-            ten={tenMon}
-            className={`${s.anhBia} absolute inset-0 h-full w-full object-cover`}
-          />
-        </div>
+        <span className="truncate font-mono text-ct-xs font-medium tabular-nums text-ct-text-3">{maMon || '—'}</span>
 
         <div className="min-w-0">
-          {maMon && (
-            <p className="text-ct-xs font-semibold tabular-nums tracking-[0.02em] text-ct-text-3">
-              {maMon}
-            </p>
-          )}
-
           <p
             title={tenMon}
             className="ct-anim line-clamp-2 text-ct-body font-semibold leading-snug text-ct-text transition-colors duration-[120ms] group-hover:text-ct-accent-text"
@@ -561,42 +546,28 @@ export function HangMonV2({
             {tenMon}
           </p>
 
-          {dangHocDo ? (
-            <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-ct-xs tabular-nums text-ct-text-3">
-              {soBai > 0 && <span className="shrink-0">{nhanBai}</span>}
-              <div className="flex min-w-[96px] max-w-[180px] flex-1 items-center gap-2">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-ct-xs tabular-nums text-ct-text-3">
+            {(soBai > 0 || !dangHocDo) && <span className="shrink-0">{nhanBai}</span>}
+            {dangHocDo && (
+              <div className="flex min-w-[96px] max-w-[160px] flex-1 items-center gap-2">
                 <div
                   role="progressbar"
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={pct}
                   aria-label={c.tienDoAria(pct)}
-                  className="h-1 flex-1 overflow-hidden rounded-full bg-ct-surface-3"
+                  className="h-[3px] flex-1 overflow-hidden bg-ct-surface-3"
                 >
-                  <div className="h-full rounded-full bg-ct-accent" style={{ width: `${pct}%` }} />
+                  <div className="h-full bg-ct-accent" style={{ width: `${pct}%` }} />
                 </div>
-                <span className="shrink-0 font-medium text-ct-accent-text">{pct}%</span>
+                <span className="shrink-0 font-medium text-ct-text-2">{pct}%</span>
               </div>
-              {coHuyHieu && (
-                <span className="inline-flex sm:hidden">
-                  <HuyHieuMon muc={muc} daXong={daXong} c={c} />
-                </span>
-              )}
-            </div>
-          ) : (
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-ct-xs tabular-nums text-ct-text-3">
-              <span>{nhanBai}</span>
-              {coHuyHieu && (
-                <span className="inline-flex sm:hidden">
-                  <HuyHieuMon muc={muc} daXong={daXong} c={c} />
-                </span>
-              )}
-            </div>
-          )}
+            )}
+          </div>
         </div>
 
-        <div className="hidden sm:flex sm:items-center sm:justify-self-end">
-          <HuyHieuMon muc={muc} daXong={daXong} c={c} />
+        <div className="flex items-center self-center justify-self-end">
+          {coHuyHieu && <HuyHieuMon muc={muc} daXong={daXong} c={c} />}
         </div>
       </Link>
     </li>

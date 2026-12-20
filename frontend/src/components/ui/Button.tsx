@@ -47,7 +47,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 
 const BASE_CLASSES =
   'inline-flex items-center justify-center gap-2 font-semibold rounded-ct-md whitespace-nowrap select-none ' +
-  'transition-[color,background-color,border-color,opacity,transform] duration-[120ms] ease-ct ct-anim ' +
+  'transition-[color,background-color,border-color,opacity,transform,scale] duration-[120ms] ease-ct ct-anim ct-press ' +
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus ' +
   'disabled:pointer-events-none disabled:opacity-50';
 

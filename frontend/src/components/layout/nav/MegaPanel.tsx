@@ -18,9 +18,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronRight, Mail, Phone } from 'lucide-react';
+import { ArrowRight, CaretRight, EnvelopeSimple, Phone } from '@phosphor-icons/react';
 import { MENU_HUE, MENU_LABEL, MENU_ORDER, CONTACT, uiCopy, type MenuId } from './navLabels';
-import { menuById, visibleMenu, isActivePath, type NavSection, type Viewer } from './navTree';
+import { menuById, visibleMenu, isActivePath, toneOf, type NavSection, type Viewer } from './navTree';
 import s from './nav.module.css';
 import { EXIT, FADE, SPRING_OPEN, stagger } from './navMotion';
 
@@ -172,7 +172,7 @@ export default function MegaPanel(props: MegaPanelProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: reduce ? FADE : EXIT }}
-          transition={reduce ? FADE : { duration: 0.24, ease: EASE }}
+          transition={reduce ? FADE : { duration: 0.15, ease: EASE }}
         />
       )}
       {open && (
@@ -184,12 +184,12 @@ export default function MegaPanel(props: MegaPanelProps) {
             aria-label={MENU_LABEL[menuId][lang]}
             className={s.panel}
             style={{ ['--hue' as string]: hue, transformOrigin: `${originX}px 0px` }}
-            initial={reduce ? { opacity: 0, x: left, width } : { opacity: 0, y: -12, scale: 0.94, x: left, width }}
+            initial={reduce ? { opacity: 0, x: left, width } : { opacity: 0, y: -6, scale: 0.97, x: left, width }}
             animate={{ opacity: 1, y: 0, scale: 1, x: left, width, height }}
             exit={reduce
               ? { opacity: 0, pointerEvents: 'none', transition: FADE }
-              : { opacity: 0, y: -8, scale: 0.96, pointerEvents: 'none', transition: EXIT }}
-            transition={{ ...t0, opacity: { duration: reduce ? 0.16 : 0.2 } }}
+              : { opacity: 0, y: -4, scale: 0.98, pointerEvents: 'none', transition: EXIT }}
+            transition={{ ...t0, opacity: { duration: reduce ? 0.16 : 0.14 } }}
             onPointerEnter={props.onPointerEnter}
             onPointerLeave={(e) => { if (e.pointerType === 'mouse') props.onPointerLeave(); }}
             onKeyDown={onKeyDown}
@@ -200,10 +200,10 @@ export default function MegaPanel(props: MegaPanelProps) {
                 key={menuId}
                 ref={contentRef}
                 custom={dir}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? 24 : dir < 0 ? -24 : 0 }}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? 12 : dir < 0 ? -12 : 0 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? -24 : 24 }}
-                transition={{ duration: reduce ? 0 : 0.22, ease: EASE }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, x: dir > 0 ? -12 : 12 }}
+                transition={{ duration: reduce ? 0 : 0.16, ease: EASE }}
                 style={{ width: '100%' }}
               >
                 <div className={s.panelBody}>
@@ -219,7 +219,8 @@ export default function MegaPanel(props: MegaPanelProps) {
                     />
                     {(() => {
                       let n = 0;
-                      const cascade = !reduce && firstOpen.current;
+                      // 21/12/2026: bỏ hiệu ứng từng dòng bay vào (rối mắt, "kiểu AI"); cả bảng hiện một lần bằng fade + scale.
+                      const cascade = false;
                       return stackColumns(menu.sections, menu.columns).map((col, ci) => (
                         <div key={ci} className={s.col}>
                           {col.map((sec) => (
@@ -241,7 +242,7 @@ export default function MegaPanel(props: MegaPanelProps) {
                                   return (
                                     <motion.li
                                       key={it.href}
-                                      initial={cascade ? { opacity: 0, y: 10, scale: 0.98 } : reduce ? false : { opacity: 0 }}
+                                      initial={cascade ? { opacity: 0, y: 10, scale: 0.98 } : false}
                                       animate={{ opacity: 1, y: 0, scale: 1 }}
                                       transition={cascade
                                         ? { type: 'spring', stiffness: 520, damping: 34, mass: 0.7, delay: stagger(i), opacity: { duration: 0.22, delay: stagger(i) } }
@@ -257,7 +258,7 @@ export default function MegaPanel(props: MegaPanelProps) {
                                         onFocus={(e) => moveSpot(e.currentTarget)}
                                         onClick={props.onNavigate}
                                       >
-                                        <span className={s.tile} aria-hidden><Icon /></span>
+                                        <span className={s.tile} style={{ ['--tone' as string]: toneOf(it, sec, hue) }} aria-hidden><Icon weight="duotone" /></span>
                                         <span className={s.itemText}>
                                           <span className={s.itemTitle}>{it.title[lang]}</span>
                                           <span className={s.itemDesc}>{it.desc[lang]}</span>
@@ -276,23 +277,22 @@ export default function MegaPanel(props: MegaPanelProps) {
                 </div>
                 <motion.div
                   className={s.panelFoot}
-                  initial={!reduce && firstOpen.current ? { opacity: 0 } : false}
+                  initial={false}
                   animate={{ opacity: 1 }}
-                  transition={{ duration: 0.25, delay: 0.16 }}
                 >
                   <span className={s.footText}>
                     {menu.footer.text[lang]}{' '}
                     <Link href={menu.footer.cta.href} prefetch={false} className={s.footCta} onClick={props.onNavigate}>
-                      {menu.footer.cta.label[lang]} <ArrowRight size={14} aria-hidden />
+                      {menu.footer.cta.label[lang]} <ArrowRight size={14} weight="bold" aria-hidden />
                     </Link>
                   </span>
                   <span className={s.footContacts}>
                     <a href={CONTACT.zalo} target="_blank" rel="noopener noreferrer" aria-label="Zalo" title="Zalo"><ZaloIcon /></a>
                     <a href={`tel:${CONTACT.phone}`} aria-label={lang === 'vi' ? 'Gọi điện' : 'Call'} title={CONTACT.phone}><Phone /></a>
-                    <a href={`mailto:${CONTACT.email}`} aria-label="Email" title={CONTACT.email}><Mail /></a>
+                    <a href={`mailto:${CONTACT.email}`} aria-label="Email" title={CONTACT.email}><EnvelopeSimple /></a>
                     <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><FacebookIcon /></a>
                     <Link href="/about#contact" prefetch={false} className={s.footCta} style={{ marginLeft: 6, width: 'auto' }} onClick={props.onNavigate}>
-                      {t.contactPage} <ChevronRight size={14} aria-hidden />
+                      {t.contactPage} <CaretRight size={14} weight="bold" aria-hidden />
                     </Link>
                   </span>
                 </motion.div>

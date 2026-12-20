@@ -5,32 +5,32 @@
  *
  * Thứ tự: hero (một câu giá trị, một dòng phụ, MỘT nút chính + một nút phụ; bên phải là MÀN NỔI BẬT — sân chơi 3D + làng
  * pixel, khung hình thật, âm thanh cute — giai đoạn 7b) → [đã đăng nhập] dải "Học tiếp" → hàng số liệu đếm thật → làng
- * pixel sống → Khoá học → Academy + Lộ trình → Ngoại ngữ → Luyện tập → CT Work / AI Code → chân trang gọn.
+ * pixel sống → Khoá học → Academy + Lộ trình → Ngoại ngữ → Luyện tập → CT Work / AI Code. Chân trang: ChanTrangWeb (chung).
  * Video giới thiệu CT Work / AI Code KHÔNG ở trang chủ (chủ web dặn 07/12) — ở bài "cách làm" của từng cái (VideoHauTruong).
  *
  * Luật giữ khi sửa: mọi màu qua token `--c-*` (không `dark:`, không hex), chữ ≥ 12px, một nút nền tím duy nhất mỗi màn
  * (nút chính hero), số liệu chỉ lấy từ `duLieuTrangChu.ts` — thiếu thì bỏ ô, không thay bằng 0.
  */
 
-import { Fragment, type ReactNode } from 'react';
+import { type ReactNode } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
   BookOpen,
   Check,
-  Code2,
-  GraduationCap,
   Grid3x3,
   Infinity as InfinityIcon,
   Layers,
-  Mic,
   Monitor,
   Route,
   Server,
   Sparkles,
-  Timer,
   type LucideIcon,
 } from 'lucide-react';
+// Phosphor (21/12/2026): icon khối/thẻ vẽ duotone mang màu riêng, KHÔNG ô vuông tím (user chê "kiểu AI").
+import {
+  Code as PhCode, Microphone as PhMic, Timer as PhTimer, GraduationCap as PhGraduationCap, MapTrifold as PhMap,
+} from '@phosphor-icons/react';
 import { useTranslation } from '@/context/LocaleContext';
 import { Button } from '@/components/ui/Button';
 import { CHU, type NgonNgu } from '@/components/courses/chuong-trinh/chu';
@@ -126,21 +126,24 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
           <ul className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-5">
             <TheLuyen
               href="/code-lab"
-              icon={<Code2 size={20} />}
+              icon={<PhCode size={30} weight="duotone" />}
+              tone="#2563EB"
               ten={c.luyen.codeLab.ten}
               moTa={c.luyen.codeLab.moTa}
               so={d.thongKe?.baiTapCodeLab != null ? c.luyen.codeLab.so(ds(d.thongKe.baiTapCodeLab)) : null}
             />
             <TheLuyen
               href="/interview"
-              icon={<Mic size={20} />}
+              icon={<PhMic size={30} weight="duotone" />}
+              tone="#DB2777"
               ten={c.luyen.phongVan.ten}
               moTa={c.luyen.phongVan.moTa}
               so={d.thongKe?.cauPhongVan != null ? c.luyen.phongVan.so(ds(d.thongKe.cauPhongVan)) : null}
             />
             <TheLuyen
               href="/exam"
-              icon={<Timer size={20} />}
+              icon={<PhTimer size={30} weight="duotone" />}
+              tone="#C2410C"
               ten={c.luyen.phongThi.ten}
               moTa={c.luyen.phongThi.moTa}
               so={d.thongKe?.cauHoiThi != null ? c.luyen.phongThi.so(ds(d.thongKe.cauHoiThi)) : null}
@@ -191,8 +194,7 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
           </p>
         </section>
       </div>
-
-      <ChanTrang c={c} />
+      {/* Chân trang: ChanTrangWeb (components/layout/chanTrang) gắn chung ở app/layout.tsx từ 21/12/2026. */}
     </div>
   );
 }
@@ -489,14 +491,13 @@ function TheCho() {
   );
 }
 
-function OIcon({ children, className }: { children: ReactNode; className?: string }) {
+/** Icon của khối/thẻ: duotone màu riêng (`tone`), không ô nền — 21/12/2026 thay ô vuông tím nhạt "kiểu AI". */
+function OIcon({ children, className, tone = '#6D4AFF' }: { children: ReactNode; className?: string; tone?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        'flex h-10 w-10 shrink-0 items-center justify-center rounded-ct-md bg-ct-accent-soft text-ct-accent-text',
-        className,
-      )}
+      className={cn('ct-icon-tone h-10 w-10 shrink-0 justify-start', className)}
+      style={{ ['--tone' as string]: tone }}
     >
       {children}
     </span>
@@ -509,8 +510,8 @@ function KhuAcademy({ c, d, ds }: { c: BoChuTC; d: DuLieuTrangChu; ds: (n: numbe
   return (
     <section aria-labelledby="tc-academy" className={cn(THE, 'flex flex-col p-6 sm:p-8')}>
       <div className="flex items-center gap-3">
-        <OIcon>
-          <GraduationCap size={20} />
+        <OIcon tone="#6D4AFF">
+          <PhGraduationCap size={30} weight="duotone" />
         </OIcon>
         <p className="text-ct-caption uppercase text-ct-text-3">{c.academy.nhan}</p>
       </div>
@@ -540,8 +541,8 @@ function KhuLoTrinh({ c, d, ds }: { c: BoChuTC; d: DuLieuTrangChu; ds: (n: numbe
   return (
     <section aria-labelledby="tc-lo-trinh" className={cn(THE, 'flex flex-col p-6 sm:p-8')}>
       <div className="flex items-center gap-3">
-        <OIcon>
-          <Route size={20} />
+        <OIcon tone="#0F766E">
+          <PhMap size={30} weight="duotone" />
         </OIcon>
         <p className="text-ct-caption uppercase text-ct-text-3">{c.loTrinh.nhan}</p>
       </div>
@@ -613,20 +614,22 @@ function TheNgonNgu({
 function TheLuyen({
   href,
   icon,
+  tone,
   ten,
   moTa,
   so,
 }: {
   href: string;
   icon: ReactNode;
+  tone?: string;
   ten: string;
   moTa: string;
   so: string | null;
 }) {
   return (
     <li className="min-w-0">
-      <Link href={href} className={cn(THE_BAM, 'flex h-full flex-col p-5')}>
-        <OIcon>{icon}</OIcon>
+      <Link href={href} className={cn(THE_BAM, 'ct-lift flex h-full flex-col p-5')}>
+        <OIcon tone={tone}>{icon}</OIcon>
         <h3 className="ct-anim mt-4 font-ct-heading text-ct-h4 font-semibold text-ct-text transition-colors duration-[120ms] group-hover:text-ct-accent-text">
           {ten}
         </h3>
@@ -675,62 +678,3 @@ function TheSanPham({
   );
 }
 
-/* ───────────────────────────── Chân trang ───────────────────────────── */
-
-function ChanTrang({ c }: { c: BoChuTC }) {
-  const l = c.chan.lk;
-  const cot: Array<[string, Array<[string, string]>]> = [
-    [c.chan.nhom.hoc, [['/courses', l.khoaHoc], ['/academy', l.academy], ['/roadmap', l.loTrinh], ['/language', l.ngoaiNgu]]],
-    [c.chan.nhom.luyen, [['/code-lab', l.codeLab], ['/interview', l.phongVan], ['/exam', l.phongThi], ['/ielts', l.ielts]]],
-    [c.chan.nhom.sanPham, [['/ct-work', l.ctWork], ['/download', l.aiCode], ['/ai-code', l.cuongMiniCode], ['/cv', l.cv]]],
-    [c.chan.nhom.cuongThai, [['/about', l.gioiThieu], ['/tech-trends', l.blog], ['/forum', l.dienDan], ['/gop-y', l.gopY]]],
-  ];
-  const nam = new Date().getFullYear();
-  return (
-    <footer className="mt-20 border-t border-ct-border bg-ct-surface sm:mt-24">
-      <div className={cn(KHUNG, 'py-12')}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] lg:gap-8">
-          <div>
-            <Link href="/" className="ct-anim inline-flex items-center gap-2.5 rounded-ct-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ct-focus">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/logo-avatar-v2.jpg" alt="" width={32} height={32} loading="lazy" decoding="async" className="h-8 w-8 rounded-ct-sm object-cover" />
-              <span className="font-ct-heading text-ct-h4 font-semibold text-ct-text">CuongThai</span>
-            </Link>
-            <p className="mt-3 max-w-[32ch] text-ct-sm text-ct-text-2">{c.chan.gioiThieu}</p>
-          </div>
-          <nav aria-label={c.chan.nhanNav} className="contents">
-            <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-4">
-              {cot.map(([nhom, lks]) => (
-                <div key={nhom}>
-                  <p className="text-ct-caption uppercase text-ct-text-3">{nhom}</p>
-                  <ul className="mt-3 space-y-1">
-                    {lks.map(([href, nhan]) => (
-                      <li key={href}>
-                        <Link href={href} className={cn(LIEN_KET_CHU, 'inline-flex min-h-9 items-center text-ct-sm lg:min-h-8')}>
-                          {nhan}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </nav>
-        </div>
-        <div className="mt-10 flex flex-col gap-3 border-t border-ct-border pt-6 text-ct-xs text-ct-text-3 sm:flex-row sm:items-center sm:justify-between">
-          <p>{c.chan.banQuyen(nam)}</p>
-          <p className="flex gap-4">
-            {([['/chinh-sach-bao-mat', l.baoMat], ['/dieu-khoan-su-dung', l.dieuKhoan]] as const).map(([href, nhan], i) => (
-              <Fragment key={href}>
-                {i > 0 && <span aria-hidden="true">·</span>}
-                <Link href={href} className={cn(LIEN_KET_CHU, 'text-ct-text-3')}>
-                  {nhan}
-                </Link>
-              </Fragment>
-            ))}
-          </p>
-        </div>
-      </div>
-    </footer>
-  );
-}

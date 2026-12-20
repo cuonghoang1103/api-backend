@@ -80,3 +80,20 @@
     border-bottom: 1px solid var(--c-border);
   }
 }
+
+/* ── Danh sách môn kiểu chữ (21/12/2026, giao diện chuyên nghiệp) ──
+   Không khung bao, không ảnh bìa: đường kẻ 1px dưới mỗi môn; md trở lên 2 cột cách nhau rộng. */
+.dsMon {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--c-border);
+}
+.dsMon > li {
+  border-bottom: 1px solid var(--c-border);
+}
+@media (min-width: 768px) {
+  .dsMon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}

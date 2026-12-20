@@ -10,14 +10,14 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Command } from 'cmdk';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { CornerDownLeft, Search, Users } from 'lucide-react';
+import { ArrowElbowDownLeft, MagnifyingGlass, UsersThree } from '@phosphor-icons/react';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
 import { MENU_HUE, MENU_LABEL, MENU_ORDER, uiCopy, type MenuId } from './navLabels';
-import { ACCOUNT_LINKS, NAV_TREE, foldText, isVisible, type NavItem, type Viewer } from './navTree';
+import { ACCOUNT_LINKS, NAV_TREE, TONE, foldText, isVisible, toneOf, type NavItem, type Viewer } from './navTree';
 import s from './nav.module.css';
 import { EASE_IOS, EXIT, FADE, SPRING_OPEN } from './navMotion';
 
-interface Entry { item: NavItem; group: MenuId | 'account'; hay: string; title: string }
+interface Entry { item: NavItem; group: MenuId | 'account'; hay: string; title: string; tone: string }
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -36,18 +36,19 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
   const entries = useMemo<Entry[]>(() => {
     const out: Entry[] = [];
     const seen = new Set<string>();
-    const push = (item: NavItem, group: Entry['group']) => {
+    const push = (item: NavItem, group: Entry['group'], tone: string) => {
       if (!isVisible(item, viewer) || seen.has(item.href)) return;
       seen.add(item.href);
       out.push({
         item,
         group,
+        tone,
         title: foldText(`${item.title.en} ${item.title.vi}`),
         hay: foldText([item.title.en, item.title.vi, item.desc.en, item.desc.vi, item.keywords ?? '', item.href].join(' ')),
       });
     };
-    for (const m of NAV_TREE) for (const sec of m.sections) for (const it of sec.items) push(it, m.id);
-    for (const it of ACCOUNT_LINKS) push(it, 'account');
+    for (const m of NAV_TREE) for (const sec of m.sections) for (const it of sec.items) push(it, m.id, toneOf(it, sec, MENU_HUE[m.id]));
+    for (const it of ACCOUNT_LINKS) push(it, 'account', toneOf(it, undefined, TONE.slate));
     return out;
   }, [viewer]);
 
@@ -82,7 +83,7 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
 
   const renderItem = (e: Entry) => {
     const Icon = e.item.icon;
-    const hue = e.group === 'account' ? '#64748b' : MENU_HUE[e.group];
+    const hue = e.group === 'account' ? TONE.slate : MENU_HUE[e.group];
     return (
       <Command.Item
         key={e.item.href}
@@ -91,7 +92,7 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
         className={s.paletteItem}
         style={{ ['--hue' as string]: hue }}
       >
-        <span className={s.tile} aria-hidden><Icon /></span>
+        <span className={s.tile} style={{ ['--tone' as string]: e.tone }} aria-hidden><Icon weight="duotone" /></span>
         <span style={{ minWidth: 0 }}>
           <div className={s.paletteItemTitle}>{e.item.title[lang]}</div>
           <div className={s.paletteItemDesc}>{e.item.desc[lang]}</div>
@@ -111,7 +112,7 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, pointerEvents: 'none', transition: reduce ? FADE : EXIT }}
-            transition={reduce ? FADE : { duration: 0.22, ease: EASE_IOS }}
+            transition={reduce ? FADE : { duration: 0.15, ease: EASE_IOS }}
             onClick={onClose}
             aria-hidden
           />
@@ -121,16 +122,16 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
             aria-modal="true"
             aria-label={t.paletteTitle}
             style={{ transformOrigin: '50% 0%' }}
-            initial={reduce ? { opacity: 0, x: '-50%' } : { opacity: 0, x: '-50%', y: -14, scale: 0.94 }}
+            initial={reduce ? { opacity: 0, x: '-50%' } : { opacity: 0, x: '-50%', y: -6, scale: 0.97 }}
             animate={{ opacity: 1, x: '-50%', y: 0, scale: 1 }}
             exit={reduce
               ? { opacity: 0, x: '-50%', pointerEvents: 'none', transition: FADE }
-              : { opacity: 0, x: '-50%', y: -8, scale: 0.96, pointerEvents: 'none', transition: EXIT }}
-            transition={reduce ? FADE : { ...SPRING_OPEN, opacity: { duration: 0.18 } }}
+              : { opacity: 0, x: '-50%', y: -4, scale: 0.98, pointerEvents: 'none', transition: EXIT }}
+            transition={reduce ? FADE : SPRING_OPEN}
           >
             <Command shouldFilter={false} loop label={t.paletteTitle} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
               <div className={s.paletteInputRow}>
-                <Search aria-hidden />
+                <MagnifyingGlass weight="bold" aria-hidden />
                 <Command.Input
                   ref={inputRef}
                   value={q}
@@ -150,7 +151,7 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
                       className={s.paletteItem}
                       style={{ ['--hue' as string]: MENU_HUE.community }}
                     >
-                      <span className={s.tile} aria-hidden><Users /></span>
+                      <span className={s.tile} style={{ ['--tone' as string]: TONE.blue }} aria-hidden><UsersThree weight="duotone" /></span>
                       <span className={s.paletteItemTitle}>{t.paletteSearchPeople} “{q.trim()}”</span>
                     </Command.Item>
                     {results.length === 0 && <div className={s.paletteEmpty}>{t.paletteEmpty}</div>}
@@ -171,7 +172,7 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
                 )}
               </Command.List>
               <div className={s.paletteFoot}>
-                <CornerDownLeft size={13} aria-hidden /> {t.paletteHint}
+                <ArrowElbowDownLeft size={13} weight="bold" aria-hidden /> {t.paletteHint}
               </div>
             </Command>
           </motion.div>

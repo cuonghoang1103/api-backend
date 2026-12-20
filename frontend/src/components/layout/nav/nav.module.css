@@ -1122,3 +1122,331 @@
 :global(html.ui-v2) .tabsV2 .tab[aria-current='page'] span {
   font-weight: 600;
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   ui-v3 (21/12/2026) — thanh trên + mega-menu + ⌘K + ngăn menu điện thoại.
+   User chê "icon kiểu AI" (icon lucide trong ô vuông tím mờ). Nay: icon Phosphor duotone, MÀU RIÊNG theo nhóm
+   (`--tone`, đặt trong navTree), KHÔNG có ô nền — chỉ hiện nền rất nhẹ cùng màu khi rê/đang chọn (kiểu menu "Menu"
+   của Facebook). Mô tả 1 dòng. Nút tròn ở thanh trên như Facebook; đang mở ⇒ nền tím nhạt + icon đặc.
+   Vẫn chỉ dưới `html.ui-v2` ⇒ `?ui=v1` giữ nguyên bản cũ. Lùi riêng khối này: xoá từ dòng tiêu đề này tới hết tệp.
+   ════════════════════════════════════════════════════════════════════════════ */
+:global(html.ui-v2) .scope {
+  --nv-radius: 14px;
+  --nv-tone-dark-mix: 64%;
+}
+
+/* Icon menu: không ô nền, màu nhóm. */
+:global(html.ui-v2) .tile,
+:global(html.ui-v2.theme-dark) .tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--tone, var(--hue));
+  transition: background-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+:global(html.ui-v2.theme-dark) .tile {
+  color: color-mix(in srgb, var(--tone, var(--hue)) var(--nv-tone-dark-mix), #fff);
+}
+:global(html.ui-v2) .tile svg {
+  width: 24px;
+  height: 24px;
+}
+:global(html.ui-v2) .item:hover .tile,
+:global(html.ui-v2) .item:focus-visible .tile,
+:global(html.ui-v2) .paletteItem[data-selected='true'] .tile {
+  transform: none;
+  background: color-mix(in srgb, var(--tone, var(--hue)) 11%, transparent);
+}
+:global(html.ui-v2.theme-dark) .item:hover .tile,
+:global(html.ui-v2.theme-dark) .item:focus-visible .tile,
+:global(html.ui-v2.theme-dark) .paletteItem[data-selected='true'] .tile {
+  background: color-mix(in srgb, var(--tone, var(--hue)) 22%, transparent);
+}
+
+/* Dòng mục: gọn, căn giữa theo chiều dọc, mô tả 1 dòng. */
+:global(html.ui-v2) .panelBody {
+  padding: 12px 12px 4px;
+}
+:global(html.ui-v2) .sections {
+  gap: 8px;
+}
+:global(html.ui-v2) .section {
+  padding-bottom: 8px;
+}
+:global(html.ui-v2) .sectionHead,
+:global(html.ui-v2) .sheetSectionHead,
+:global(html.ui-v2) .paletteGroupHead {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--c-text-3);
+}
+:global(html.ui-v2) .sectionHead {
+  margin: 4px 0 2px;
+  padding: 0 10px;
+}
+:global(html.ui-v2) .item {
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 10px;
+}
+:global(html.ui-v2) .itemText {
+  padding-top: 0;
+}
+:global(html.ui-v2) .itemTitle {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+:global(html.ui-v2) .itemDesc {
+  margin-top: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--c-text-3);
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  word-break: break-all;
+}
+:global(html.ui-v2) .spot {
+  border-radius: 10px;
+  background: var(--c-surface-2);
+  transition: transform 0.14s var(--ease), width 0.14s var(--ease), height 0.14s var(--ease), opacity 0.12s ease;
+}
+/* Trang đang mở: nền tím nhạt + chữ tím (thay chấm tròn). */
+:global(html.ui-v2) .item[aria-current='page'] {
+  background: var(--c-accent-soft);
+}
+:global(html.ui-v2) .item[aria-current='page'] .itemTitle {
+  color: var(--c-accent-text);
+}
+:global(html.ui-v2) .item[aria-current='page'] .itemTitle::after {
+  content: none;
+}
+:global(html.ui-v2) .panelFoot {
+  font-size: 13px;
+}
+
+/* Trigger menu: trạng thái rõ — đang mở/đang ở nhóm này ⇒ chữ đậm màu chính + vạch 2px tím ở đáy. */
+:global(html.ui-v2) .trigger {
+  height: 36px;
+  padding: 0 10px;
+  transition: color var(--dur-1) var(--ease);
+}
+:global(html.ui-v2) .trigger[aria-expanded='true'] {
+  color: var(--c-text);
+}
+:global(html.ui-v2) .trigger[data-current='true'] {
+  color: var(--c-accent-text);
+  font-weight: 600;
+}
+:global(html.ui-v2) .chev {
+  width: 12px;
+  height: 12px;
+  opacity: 0.6;
+}
+
+/* Nút tròn ở thanh trên (Facebook): nền xám nhẹ thường trực, rê ⇒ đậm hơn, đang mở ⇒ tím nhạt + icon đặc, ấn ⇒ lún. */
+:global(html.ui-v2) .controls {
+  gap: 6px;
+}
+:global(html.ui-v2) .iconBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), transform 80ms var(--ease);
+}
+:global(html.ui-v2) .iconBtn:hover {
+  background: var(--c-surface-3);
+  color: var(--c-text);
+}
+:global(html.ui-v2) .iconBtn:active {
+  transform: scale(0.94);
+}
+:global(html.ui-v2) .iconBtn[aria-expanded='true'],
+:global(html.ui-v2) .iconBtn[data-active] {
+  background: var(--c-accent-soft);
+  color: var(--c-accent-text);
+}
+:global(html.ui-v2) .iconBtn svg {
+  width: 20px;
+  height: 20px;
+}
+/* Nút "quay lại" + ☰ + ngôn ngữ: không cần nền thường trực (tránh hàng nút xám dày đặc). */
+:global(html.ui-v2) .iconBtn.hideFromSm,
+:global(html.ui-v2) .iconBtn.langBtn {
+  background: transparent;
+}
+:global(html.ui-v2) .iconBtn.hideFromSm:hover,
+:global(html.ui-v2) .iconBtn.langBtn:hover {
+  background: var(--c-surface-2);
+}
+:global(html.ui-v2) .langBtn {
+  width: auto;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-text-3);
+}
+:global(html.ui-v2) .langBtn b {
+  font-weight: 700;
+  color: var(--c-text);
+}
+:global(html.ui-v2) .searchPill {
+  height: 38px;
+  border-radius: 999px;
+  background: var(--c-surface-2);
+  border-color: transparent;
+  padding: 0 6px 0 14px;
+  color: var(--c-text-2);
+}
+:global(html.ui-v2) .searchPill:hover {
+  background: var(--c-surface-3);
+  border-color: transparent;
+}
+:global(html.ui-v2) .searchPill .kbd {
+  background: var(--c-surface);
+  border-color: var(--c-border);
+  color: var(--c-text-3);
+}
+:global(html.ui-v2) .avatarBtn {
+  transition: transform 80ms var(--ease);
+}
+:global(html.ui-v2) .avatarBtn:active {
+  transform: scale(0.96);
+}
+:global(html.ui-v2) .badge {
+  background: #E41E3F;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Bảng nổi: bo 14px, viền mảnh, bóng mềm. */
+:global(html.ui-v2) .panel,
+:global(html.ui-v2) .userMenu,
+:global(html.ui-v2) .palette {
+  border-radius: 14px;
+  border: 1px solid var(--c-border);
+  box-shadow: var(--sh-3);
+}
+:global(html.ui-v2) .megaScrim {
+  background: rgba(14, 16, 22, 0.12);
+}
+:global(html.ui-v2.theme-dark) .megaScrim {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* ⌘K */
+:global(html.ui-v2) .paletteBackdrop {
+  background: var(--c-overlay);
+}
+:global(html.ui-v2) .paletteInputRow {
+  gap: 10px;
+  padding: 0 14px;
+  color: var(--c-text-3);
+}
+:global(html.ui-v2) .paletteInput {
+  height: 52px;
+  font-size: 15px;
+}
+:global(html.ui-v2) .paletteList {
+  padding: 6px;
+}
+:global(html.ui-v2) .paletteGroupHead {
+  padding: 10px 10px 4px;
+}
+:global(html.ui-v2) .paletteItem {
+  gap: 12px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 10px;
+}
+:global(html.ui-v2) .paletteItem[data-selected='true'] {
+  background: var(--c-surface-2);
+}
+:global(html.ui-v2) .paletteItem .tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+:global(html.ui-v2) .paletteItem .tile svg {
+  width: 22px;
+  height: 22px;
+}
+:global(html.ui-v2) .paletteItemDesc {
+  color: var(--c-text-3);
+}
+:global(html.ui-v2) .paletteFoot {
+  font-size: 12px;
+  color: var(--c-text-3);
+}
+
+/* Menu tài khoản + ngăn điện thoại */
+:global(html.ui-v2) .menuRow {
+  border-radius: 8px;
+}
+:global(html.ui-v2) .menuRow svg {
+  width: 18px;
+  height: 18px;
+}
+:global(html.ui-v2) .sheet {
+  background: var(--c-canvas);
+}
+:global(html.ui-v2) .sheetGroupBtn {
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+:global(html.ui-v2) .sheetDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+:global(html.ui-v2) .sheetSearch {
+  border-radius: 999px;
+  background: var(--c-surface-2);
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html.ui-v2) .iconBtn,
+  :global(html.ui-v2) .avatarBtn,
+  :global(html.ui-v2) .spot,
+  :global(html.ui-v2) .tile {
+    transition: none !important;
+  }
+  :global(html.ui-v2) .iconBtn:active,
+  :global(html.ui-v2) .avatarBtn:active {
+    transform: none;
+  }
+}
+:global(html.ui-v2.theme-dark) .iconBtn,
+:global(html.ui-v2.theme-dark) .searchPill {
+  background: var(--c-surface-3);
+}
+:global(html.ui-v2.theme-dark) .iconBtn:hover,
+:global(html.ui-v2.theme-dark) .searchPill:hover {
+  background: color-mix(in srgb, var(--c-surface-3) 80%, #fff);
+}
+:global(html.ui-v2.theme-dark) .iconBtn[aria-expanded='true'],
+:global(html.ui-v2.theme-dark) .iconBtn[data-active] {
+  background: var(--c-accent-soft);
+}
+:global(html.ui-v2) .avatarBtn {
+  height: 38px;
+  padding: 0 6px 0 3px;
+  border-radius: 999px;
+  border-color: transparent;
+  background: var(--c-surface-2);
+  color: var(--c-text-2);
+}
+:global(html.ui-v2.theme-dark) .avatarBtn {
+  background: var(--c-surface-3);
+}
+:global(html.ui-v2) .avatarBtn:hover {
+  border-color: transparent;
+  background: var(--c-surface-3);
+}

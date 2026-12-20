@@ -15,11 +15,12 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import {
-  GraduationCap, Search as SearchIcon, Clock as ClockIcon,
+  Search as SearchIcon, Clock as ClockIcon,
   CheckCircle2 as CheckCircleIcon, XCircle as XCircleIcon,
   Bookmark as BookmarkIcon, Trash2 as TrashIcon, RotateCw as RetakeIcon,
-  ChevronDown, Eye as EyeIcon, BookMarked, History as HistoryIcon, Layers as LayersIcon, Timer, ArrowRight,
+  ChevronDown, Eye as EyeIcon, BookMarked, History as HistoryIcon, Layers as LayersIcon, ArrowRight,
 } from 'lucide-react';
+import { Timer as PhTimer, GraduationCap as PhGraduationCap } from '@phosphor-icons/react';
 import { examApi, type ExamPortalItem } from '@/lib/api';
 import { pickLang } from '@/lib/utils';
 import { TEN_PHONG } from '@/lib/examMoPhong';
@@ -266,7 +267,7 @@ export default function ExamPortalClient() {
         <div className="exam-hero mb-6 relative">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-[var(--exam-accent)] mb-2"><GraduationCap className="w-6 h-6" /><span className="text-sm font-semibold uppercase tracking-wide">{isVi ? 'Phòng thi' : 'Exam Room'}</span></div>
+              <div className="flex items-center gap-2 text-[var(--exam-accent)] mb-2"><PhGraduationCap className="w-6 h-6" weight="duotone" /><span className="text-sm font-semibold uppercase tracking-wide">{isVi ? 'Phòng thi' : 'Exam Room'}</span></div>
               <h1 className="text-2xl sm:text-3xl font-bold">{isVi ? 'Thi thử như trên trường' : 'Practice exams, exactly like school'}</h1>
               <p className="text-text-secondary mt-2 max-w-xl">{isVi ? 'Thi FE (trắc nghiệm) và PE (code / viết / nói) với đề thật, chấm tự động & AI, lưu lịch sử và sổ tay ôn tập.' : 'Take FE (multiple choice) and PE (code / writing / speaking) exams with real papers, auto & AI grading, saved history and a revision notebook.'}</p>
             </div>
@@ -277,8 +278,8 @@ export default function ExamPortalClient() {
         </div>
 
         {/* PEA + EOS (22/11/2026, đổi tên 23/11) — FE trộn theo chương / PE nộp zip, chọn môn ở sảnh. */}
-        <Link href="/exam/mo-phong" className="exam-card p-4 mb-6 flex items-center gap-3 hover:border-[var(--exam-accent)] transition-colors">
-          <span className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-white" style={{ background: 'linear-gradient(135deg, var(--exam-accent), var(--exam-accent-2))' }}><Timer className="w-5 h-5" /></span>
+        <Link href="/exam/mo-phong" className="exam-card ct-lift p-4 mb-6 flex items-center gap-3 hover:border-[var(--exam-accent)] transition-colors">
+          <span className="ct-icon-tone shrink-0 w-10 h-10" style={{ ['--tone' as string]: '#C2410C' }} aria-hidden><PhTimer size={30} weight="duotone" /></span>
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">{TEN_PHONG}</span>
             <span className="block text-sm text-text-secondary">{isVi ? 'Thi thử FE · PE theo môn' : 'FE · PE practice by course'}</span>

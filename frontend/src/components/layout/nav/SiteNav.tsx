@@ -19,10 +19,12 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
+// Phosphor (21/12/2026): điều khiển ở thanh trên weight "regular", đang mở/đang ở trang ⇒ "fill" (kiểu Facebook).
 import {
-  ArrowLeft, Bell, BookOpen, ChevronDown, Crown, Home, Menu, MessageCircle, Moon,
-  Newspaper, PlayCircle, Search, ShoppingBag, Sparkles, Sun, UserRound,
-} from 'lucide-react';
+  ArrowLeft, Bell, BookOpenText, CaretDown, Crown, House, List, ChatCircleDots, Moon,
+  Newspaper, PlayCircle, MagnifyingGlass, ShoppingBag, Sparkle, Sun, UserCircle,
+  type Icon as PhIcon,
+} from '@phosphor-icons/react';
 import { useChromeAutoHide } from '@/hooks/useChromeAutoHide';
 import { adminCheckUserKey, useAdminCheck } from '@/lib/useAdminCheck';
 import { useAuthStore } from '@/store/authStore';
@@ -332,7 +334,7 @@ export default function SiteNav() {
               aria-label={t.back}
               className={`${s.iconBtn} ${s.hideFromSm}`}
             >
-              <ArrowLeft />
+              <ArrowLeft weight="bold" />
             </button>
           )}
 
@@ -340,7 +342,7 @@ export default function SiteNav() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo-avatar-v2.jpg" alt="" width={34} height={34} className={s.brandMark} data-pro={isPro ? 'true' : 'false'} />
             <span className={s.brandWord}>Cuong<b>Thai</b></span>
-            {isPro && <span className={`${s.proChip} ${s.hideBelowSm}`}><Crown size={10} aria-hidden />PRO</span>}
+            {isPro && <span className={`${s.proChip} ${s.hideBelowSm}`}><Crown size={10} weight="fill" aria-hidden />PRO</span>}
           </Link>
 
           <nav aria-label={t.mainNav}>
@@ -367,7 +369,7 @@ export default function SiteNav() {
                   onKeyDown={(e) => handleTriggerKey(id, e)}
                 >
                   {MENU_LABEL[id][lang]}
-                  <ChevronDown className={s.chev} aria-hidden />
+                  <CaretDown weight="bold" className={s.chev} aria-hidden />
                 </button>
               ))}
             </div>
@@ -377,12 +379,12 @@ export default function SiteNav() {
 
           <div className={s.controls}>
             <button type="button" className={s.searchPill} onClick={() => setPaletteOpen(true)} onPointerEnter={warmPanels}>
-              <Search size={15} aria-hidden />
+              <MagnifyingGlass size={15} weight="bold" aria-hidden />
               <span>{t.searchHint}</span>
               <kbd className={s.kbd}>⌘K</kbd>
             </button>
             <button type="button" className={`${s.iconBtn} ${s.searchIcon}`} aria-label={t.search} onClick={() => setPaletteOpen(true)}>
-              <Search />
+              <MagnifyingGlass />
             </button>
 
             <button
@@ -433,7 +435,7 @@ export default function SiteNav() {
                     if (!bellOpen) useNotificationStore.getState().loadInitial();
                   }}
                 >
-                  <Bell />
+                  <Bell weight={bellOpen ? 'fill' : 'regular'} />
                   {(unreadNotifications ?? 0) > 0 && (
                     <span className={s.badge}>{unreadNotifications > 99 ? '99+' : unreadNotifications}</span>
                   )}
@@ -450,7 +452,7 @@ export default function SiteNav() {
                   data-active={chatsOpen || undefined}
                   onClick={() => { setBellOpen(false); setChatsOpen((o) => !o); }}
                 >
-                  <MessageCircle />
+                  <ChatCircleDots weight={chatsOpen ? 'fill' : 'regular'} />
                   {(unreadMessages ?? 0) > 0 && (
                     <span className={s.badge}>{unreadMessages > 99 ? '99+' : unreadMessages}</span>
                   )}
@@ -465,12 +467,12 @@ export default function SiteNav() {
                     onClick={() => { closeMenu(); setUserMenuOpen((v) => !v); }}
                   >
                     <span className={s.avatarWrap}>
-                      <UserAvatar size={28} className="rounded-lg" />
+                      <UserAvatar size={32} className="rounded-full" />
                       {/* Chấm "đang hoạt động" nằm NGOÀI ảnh (ảnh có overflow-hidden sẽ cắt mất nếu đặt bên trong). */}
                       {/* Bạn đang dùng web ⇒ bạn đang hoạt động (giống Messenger hiện trạng thái của chính mình). */}
                       <span className={s.onlineDot} title="Đang hoạt động" aria-hidden />
                     </span>
-                    <ChevronDown size={14} aria-hidden />
+                    <CaretDown size={14} weight="bold" aria-hidden />
                   </button>
                   {(userMenuOpen || userMenuMounted) && (
                     <UserMenu
@@ -504,7 +506,7 @@ export default function SiteNav() {
               data-mobile-menu-trigger
               onClick={() => setSheetOpen(true)}
             >
-              <Menu />
+              <List weight="bold" />
             </button>
           </div>
         </div>
@@ -552,21 +554,21 @@ export default function SiteNav() {
       {!(pathname?.startsWith('/messages')) && (
         <>
           <nav className={`${s.tabs} app-bottom-nav`} aria-label={t.mainNav}>
-            <BottomTab href="/" icon={<Home />} label={lang === 'vi' ? 'Trang chủ' : 'Home'} pathname={pathname} />
-            <BottomTab href="/feed" icon={<Newspaper />} label={lang === 'vi' ? 'Bảng tin' : 'Feed'} pathname={pathname} />
+            <BottomTab href="/" icon={House} label={lang === 'vi' ? 'Trang chủ' : 'Home'} pathname={pathname} />
+            <BottomTab href="/feed" icon={Newspaper} label={lang === 'vi' ? 'Bảng tin' : 'Feed'} pathname={pathname} />
             {isAuthenticated && (
-              <BottomTab href="/messages" icon={<MessageCircle />} label={lang === 'vi' ? 'Tin nhắn' : 'Messages'} pathname={pathname} badge={unreadMessages} />
+              <BottomTab href="/messages" icon={ChatCircleDots} label={lang === 'vi' ? 'Tin nhắn' : 'Messages'} pathname={pathname} badge={unreadMessages} />
             )}
-            <BottomTab href="/chat" icon={<Sparkles />} label="AI Chat" pathname={pathname} />
+            <BottomTab href="/chat" icon={Sparkle} label="AI Chat" pathname={pathname} />
           </nav>
           <nav className={`${s.tabsV2} app-bottom-nav`} aria-label={t.mainNav}>
-            <BottomTab href="/" icon={<Home />} label={lang === 'vi' ? 'Trang chủ' : 'Home'} pathname={pathname} />
-            <BottomTab href="/courses" icon={<BookOpen />} label={lang === 'vi' ? 'Khoá học' : 'Courses'} pathname={pathname} />
-            <BottomTab href="/my-courses" icon={<PlayCircle />} label={lang === 'vi' ? 'Học tiếp' : 'Continue'} pathname={pathname} />
-            <BottomTabButton icon={<Search />} label={lang === 'vi' ? 'Tìm' : 'Search'} onClick={() => setPaletteOpen(true)} />
+            <BottomTab href="/" icon={House} label={lang === 'vi' ? 'Trang chủ' : 'Home'} pathname={pathname} />
+            <BottomTab href="/courses" icon={BookOpenText} label={lang === 'vi' ? 'Khoá học' : 'Courses'} pathname={pathname} />
+            <BottomTab href="/my-courses" icon={PlayCircle} label={lang === 'vi' ? 'Học tiếp' : 'Continue'} pathname={pathname} />
+            <BottomTabButton icon={MagnifyingGlass} label={lang === 'vi' ? 'Tìm' : 'Search'} onClick={() => setPaletteOpen(true)} />
             <BottomTab
               href={isAuthenticated ? '/profile' : '/login'}
-              icon={<UserRound />}
+              icon={UserCircle}
               label={lang === 'vi' ? 'Tài khoản' : 'Account'}
               pathname={pathname}
             />
@@ -587,25 +589,25 @@ export default function SiteNav() {
   );
 }
 
-function BottomTab({ href, icon, label, pathname, badge }: {
-  href: string; icon: React.ReactNode; label: string; pathname: string | null; badge?: number;
+function BottomTab({ href, icon: Icon, label, pathname, badge }: {
+  href: string; icon: PhIcon; label: string; pathname: string | null; badge?: number;
 }) {
   const active = href === '/' ? pathname === '/' : pathname === href || (pathname?.startsWith(`${href}/`) ?? false);
   return (
     <Link href={href} className={s.tab} aria-current={active ? 'page' : undefined}>
-      {icon}
+      <Icon weight={active ? 'fill' : 'regular'} aria-hidden />
       <span>{label}</span>
       {!!badge && badge > 0 && <span className={s.badge}>{badge > 99 ? '99+' : badge}</span>}
     </Link>
   );
 }
 
-function BottomTabButton({ icon, label, onClick }: {
-  icon: React.ReactNode; label: string; onClick: () => void;
+function BottomTabButton({ icon: Icon, label, onClick }: {
+  icon: PhIcon; label: string; onClick: () => void;
 }) {
   return (
     <button type="button" className={s.tab} onClick={onClick}>
-      {icon}
+      <Icon aria-hidden />
       <span>{label}</span>
     </button>
   );

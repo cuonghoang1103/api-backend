@@ -17,8 +17,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
-  Search, X, Loader2, ArrowRight, Swords, Flame, GraduationCap, BookOpen, Boxes, CheckCircle2, FlaskConical, Hourglass, Sparkles, Target, AlertTriangle, MessageCircle,
+  Search, X, Loader2, ArrowRight, Flame, GraduationCap, BookOpen, Boxes, CheckCircle2, FlaskConical, Hourglass, Sparkles, Target, MessageCircle,
 } from 'lucide-react';
+import { Sword as PhSword, Bug as PhBug } from '@phosphor-icons/react';
 import { codeLabApi } from '@/lib/code-lab-api';
 import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import type { CodeCatalogEntry, CodeGroup, CodeStats } from '@/types/code-lab';
@@ -248,10 +249,10 @@ export default function CodeLabHubPage() {
       {/* ————— Luyện phỏng vấn (07/12/2026) ————— */}
       <Link
         href="/code-lab/phong-van"
-        className="cl-suco-banner is-pv cl-in cl-in-3"
+        className="cl-suco-banner is-pv ct-lift cl-in cl-in-3"
         aria-label="Luyện phỏng vấn — thuật toán kiểu LeetCode"
       >
-        <span className="cl-suco-ic" aria-hidden><Swords size={20} /></span>
+        <span className="cl-suco-ic" aria-hidden><PhSword size={26} weight="duotone" /></span>
         <span className="cl-suco-tx">
           <b>Luyện phỏng vấn</b>
           <span>Thuật toán kiểu LeetCode: danh sách đề theo dạng, lộ trình từ hash map tới quy hoạch động, bài mỗi ngày và chuỗi ngày.</span>
@@ -262,10 +263,10 @@ export default function CodeLabHubPage() {
       {/* ————— Sự cố & Lỗi ————— */}
       <Link
         href="/code-lab/su-co"
-        className="cl-suco-banner cl-in cl-in-3"
+        className="cl-suco-banner ct-lift cl-in cl-in-3"
         aria-label="Sự cố & Lỗi — chia sẻ kinh nghiệm gỡ lỗi"
       >
-        <span className="cl-suco-ic" aria-hidden><AlertTriangle size={20} /></span>
+        <span className="cl-suco-ic" aria-hidden><PhBug size={26} weight="duotone" /></span>
         <span className="cl-suco-tx">
           <b>Sự cố &amp; Lỗi</b>
           <span>Gặp lỗi lạ khi code? Chia sẻ sự cố, cách bạn gỡ, kèm ảnh — và học từ lỗi của mọi người.</span>

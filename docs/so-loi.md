@@ -3274,3 +3274,9 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đổi sang biến theme (`--text-primary`, `--bg-card`, `--bg-surface`, `--border-color`), thanh phần trăm `--bg-surface-hover` / tím thương hiệu 18%, chữ 13,5px; nhánh `ui/feed-khampha-2112` (lượt nâng cấp feed kiểu Facebook).
 - **Ảnh hưởng:** mọi khảo sát trên feed/hồ sơ ở theme sáng (mặc định của khách chưa đăng nhập) từ khi có tính năng khảo sát; không mất dữ liệu.
 - **Bài học:** màu trong component dùng chung phải đi qua biến theme — mã hex "hợp nền tối" là lỗi câm ở theme còn lại; chụp CẢ hai theme khi soát giao diện.
+### 21/12/2026 — Web (giao diện) — toast luôn nền tối giữa trang sáng; màu nhóm menu chỉ ~2:1 trên nền sáng (UIV3NEN2112)
+- **Triệu chứng:** ở theme sáng, mọi toast (sonner) hiện khối đen `#12121a` + chữ `#e2e8f0` giữa trang trắng, richColors tô kín xanh/đỏ; ô icon menu/⌘K/ngăn điện thoại tô màu nhóm neon 500 (`#f59e0b`, `#06b6d4`, `#f43f5e`…) chỉ ~2:1 trên nền trắng — dưới ngưỡng 3:1 của WCAG 1.4.11 cho đồ hoạ.
+- **Nguyên nhân:** `components/providers/ToasterProvider.tsx` cứng `theme="dark"` + style nội tuyến nền tối (nằm NGOÀI ThemeProvider nên không đọc được theme); `components/layout/nav/navLabels.ts › MENU_HUE` chọn màu cho nền tối rồi dùng cho cả hai theme.
+- **Cách sửa (nhánh `ui/nen-tang-2112`):** Toaster theo `html.theme-dark` bằng MutationObserver, bỏ richColors; `styles/ui-v3.css` vẽ toast theo token (nền surface, viền, icon mang màu trạng thái) dưới ui-v2. MENU_HUE + bảng `TONE` mới (navTree) đều ≥ 3:1 trên nền trắng, theme tối nâng sáng bằng `color-mix(… 64%, #fff)`.
+- **Ảnh hưởng:** chỉ giao diện; người dùng `?ui=v1` giữ toast nền tối như cũ.
+- **Bài học:** màu chọn cho một theme phải đo tương phản ở CẢ hai theme; thành phần gốc nằm ngoài ThemeProvider thì đọc lớp trên `<html>`, đừng cứng giá trị.

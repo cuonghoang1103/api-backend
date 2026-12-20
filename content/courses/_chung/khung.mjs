@@ -16,6 +16,9 @@
  * ⇒ sections với slug bài `${PREFIX}-${N}-${M}-${ten}` (N = số chương, M = thứ tự bài từ 1), title 'N.M — EN|||N.M — VI'.
  * Bài có ten bắt đầu bằng 'bat-dau' không đánh số trong tiêu đề; slug của chúng dùng số 8, 9 (…-0-8-bat-dau-…).
  */
+import MO_DAU from './mo-dau/index.mjs';
+import { dungMoDau } from './mo-dau.mjs';
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function noiDung(n, en, vi, yRaw) {
@@ -47,9 +50,12 @@ export function khung(prefix, chuong) {
       lessons: bai.map(([ten, en, vi, y]) => {
         const batDau = ten.startsWith('bat-dau');
         const so = batDau ? null : `${n}.${++m}`;
+        const slug = `${prefix}-${n}-${batDau ? ++b : m}-${ten}`;
+        const md = batDau ? MO_DAU[slug] : null;   // 21/12/2026: bài mở đầu THẬT (xem mo-dau.mjs) thay "Đang soạn"
+        if (md) return { title: `${en}|||${vi}`, slug, type: 'LESSON', isFreePreview: true, description: md.description, content: dungMoDau(md, en, vi, chuong) };
         return {
           title: batDau ? `${en}|||${vi}` : `${so} — ${en}|||${so} — ${vi}`,
-          slug: `${prefix}-${n}-${batDau ? ++b : m}-${ten}`,
+          slug,
           type: 'LESSON',
           isFreePreview: true,
           description: y.split(' · ').slice(0, 3).join(', ') + '.',

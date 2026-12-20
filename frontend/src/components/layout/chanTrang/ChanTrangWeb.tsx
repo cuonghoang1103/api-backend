@@ -19,6 +19,7 @@ import { usePathname } from 'next/navigation';
 import { useTranslation } from '@/context/LocaleContext';
 import { COMMERCE_ENABLED } from '@/lib/featureFlags';
 import s from './chanTrang.module.css';
+import DauHieuCuongThai from './DauHieuCuongThai';
 
 /** Trang hiện chân trang: khớp đúng đường dẫn, hoặc đúng MỘT cấp dưới các mục trong `MOT_CAP` (vd. /courses/node-js —
  *  nhưng KHÔNG /courses/node-js/learn/…, nơi trình học bài chiếm trọn màn hình). */
@@ -268,7 +269,8 @@ export default function ChanTrangWeb() {
 
         <div className={s.day}>
           <Link href="/" className={s.chuThuongHieu} aria-label="CuongThai">
-            CuongThai
+            <DauHieuCuongThai size={34} />
+            <span>CuongThai</span>
           </Link>
 
           <p className={s.phapLy} ref={hangPhapLy}>

@@ -108,6 +108,9 @@
 }
 
 .chuThuongHieu {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--ff-heading);
   font-size: 24px;
   line-height: 28px;
@@ -191,4 +194,16 @@
   .muc {
     transition: none;
   }
+}
+
+/* Dấu hiệu CuongThai — tia sáng lấp lánh nhẹ khi rê chuột vào thương hiệu (21/12/2026) */
+.dauHieu { flex: none; overflow: visible; }
+.tia1, .tia2 { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .chuThuongHieu:hover .tia1 { animation: lapLanh 900ms ease-in-out; }
+  .chuThuongHieu:hover .tia2 { animation: lapLanh 900ms ease-in-out 180ms; }
+}
+@keyframes lapLanh {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  45% { transform: scale(1.25) rotate(45deg); opacity: .75; }
 }

@@ -22,7 +22,7 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(function Card(
     <div
       ref={ref}
       className={cn(
-        'ct-the bg-ct-surface border border-ct-border rounded-ct-lg shadow-ct-1',
+        'bg-ct-surface border border-ct-border rounded-ct-lg shadow-ct-1',
         PADDING_CLASSES[padding],
         interactive &&
           'transition-[color,background-color,border-color,opacity,transform] duration-[120ms] ease-ct ct-anim hover:border-ct-border-strong hover:shadow-ct-2 hover:-translate-y-0.5',

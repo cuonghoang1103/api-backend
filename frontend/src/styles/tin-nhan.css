@@ -1,0 +1,177 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Tin nhắn — lớp màu dùng chung cho trang /messages, bảng "Đoạn chat" và khung
+   chat nổi (21/12/2026).
+
+   Trước đây khung Tin nhắn TÔ CỨNG nền tối (#1a1b26…) rồi ghim chữ tối bằng
+   `MAU_TOI` ⇒ chọn giao diện Sáng vẫn ra một khối đen giữa trang. Nay mọi bề
+   mặt đọc biến `--ms-*`, đổi theo `html.theme-dark` (KHÔNG dùng `dark:` của
+   Tailwind — dành riêng cho Notes, xem CLAUDE.md).
+
+   Màu "của mình" (bong bóng gửi đi, icon nhấn) do CHỦ ĐỀ HỘI THOẠI quyết, đặt
+   bằng style nội tuyến `--ms-own` / `--ms-accent` trên gốc hội thoại — xem
+   `lib/tinNhan/chuDe.ts`. Chủ đề mặc định = tím thương hiệu.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+.ms-root {
+  --ms-brand: #5b3df5;
+  --ms-brand-own: linear-gradient(180deg, #6a4dff 0%, #5b3df5 100%);
+  --ms-canvas: #f0f2f5;
+  --ms-bg: #ffffff;
+  --ms-side: #ffffff;
+  --ms-line: rgba(0, 0, 0, 0.08);
+  --ms-fill-1: rgba(0, 0, 0, 0.035);
+  --ms-fill-2: rgba(0, 0, 0, 0.06);
+  --ms-fill-3: rgba(0, 0, 0, 0.1);
+  --ms-in: #f0f0f0;
+  --ms-in-text: #050505;
+  --ms-field: #f0f2f5;
+  --ms-menu: #ffffff;
+  --ms-menu-shadow: 0 12px 28px rgba(0, 0, 0, 0.16), 0 2px 4px rgba(0, 0, 0, 0.08);
+  --ms-text: #050505;
+  --ms-text-2: #65676b;
+  --ms-muted: #65676b;
+  --ms-online: #31a24c;
+  --ms-danger: #d92d3f;
+  --ms-accent: var(--ms-brand);
+  --ms-accent-soft: color-mix(in srgb, var(--ms-accent) 11%, transparent);
+  --ms-own: var(--ms-brand-own);
+  --ms-own-text: #ffffff;
+
+  /* Lớp `text-text-*` sẵn có trong các component đọc đúng màu của khung. */
+  --text-primary: var(--ms-text);
+  --text-secondary: var(--ms-text-2);
+  --text-muted: var(--ms-muted);
+  color: var(--ms-text);
+  color-scheme: light;
+}
+
+html.theme-dark .ms-root {
+  --ms-brand: #9b8cff;
+  --ms-brand-own: linear-gradient(180deg, #6a4dff 0%, #5236e8 100%);
+  --ms-canvas: #111214;
+  --ms-bg: #1b1c1f;
+  --ms-side: #1b1c1f;
+  --ms-line: rgba(255, 255, 255, 0.08);
+  --ms-fill-1: rgba(255, 255, 255, 0.045);
+  --ms-fill-2: rgba(255, 255, 255, 0.08);
+  --ms-fill-3: rgba(255, 255, 255, 0.13);
+  --ms-in: #303134;
+  --ms-in-text: #e4e6eb;
+  --ms-field: #2a2b2f;
+  --ms-menu: #26272b;
+  --ms-menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --ms-text: #e4e6eb;
+  --ms-text-2: #b0b3b8;
+  --ms-muted: #9a9da3;
+  --ms-danger: #ff7a85;
+  color-scheme: dark;
+}
+
+/* Bong bóng gửi đi: gradient cố định theo KHUNG NHÌN như Messenger — cuộn lên
+   xuống thì màu bong bóng trôi theo vị trí. Safari iOS không hỗ trợ `fixed`
+   trên phần tử ⇒ tự rơi về gradient trong từng bong bóng, vẫn đẹp. */
+.ms-own {
+  background: var(--ms-own);
+  background-attachment: fixed;
+  color: var(--ms-own-text);
+}
+.ms-own a { color: inherit; }
+.ms-in {
+  background: var(--ms-in);
+  color: var(--ms-in-text);
+}
+
+/* Thanh cuộn mảnh, theo màu khung. */
+.ms-cuon {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ms-fill-3) transparent;
+}
+.ms-cuon::-webkit-scrollbar { width: 8px; }
+.ms-cuon::-webkit-scrollbar-thumb { background: var(--ms-fill-3); border-radius: 8px; }
+.ms-cuon::-webkit-scrollbar-track { background: transparent; }
+
+/* Nhấp nháy tin được nhảy tới (bấm vào trích dẫn trả lời). */
+@keyframes ms-loe {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  30% { box-shadow: 0 0 0 4px var(--ms-accent-soft); }
+}
+.ms-loe [data-testid='bubble'],
+.ms-loe [data-testid='message-image'] {
+  animation: ms-loe 1.2s ease-in-out 2;
+}
+
+/* Ba chấm "đang soạn tin". */
+@keyframes ms-cham {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+.ms-cham { animation: ms-cham 1.2s ease-in-out infinite; }
+
+/* Cảm xúc vừa thả nảy nhẹ. */
+@keyframes ms-nay {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+.ms-nay { animation: ms-nay 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.3); }
+
+/* ── Nền hội thoại theo chủ đề (chỉ CSS — không dùng ảnh của bên thứ ba) ── */
+.ms-nen-giay {
+  background-color: #fbf6ec;
+  background-image:
+    radial-gradient(rgba(120, 90, 40, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(120, 90, 40, 0.04) 1px, transparent 1px);
+  background-size: 18px 18px, 31px 31px;
+  background-position: 0 0, 9px 13px;
+}
+html.theme-dark .ms-nen-giay {
+  background-color: #221f1a;
+  background-image:
+    radial-gradient(rgba(255, 230, 190, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(255, 230, 190, 0.035) 1px, transparent 1px);
+}
+.ms-nen-sao {
+  background-color: #f3f1ff;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(91, 61, 245, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 70% 60%, rgba(91, 61, 245, 0.3), transparent 60%),
+    radial-gradient(1.5px 1.5px at 45% 85%, rgba(91, 61, 245, 0.25), transparent 60%),
+    radial-gradient(1px 1px at 85% 15%, rgba(91, 61, 245, 0.3), transparent 60%);
+  background-size: 140px 140px;
+}
+html.theme-dark .ms-nen-sao {
+  background-color: #12112a;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, rgba(255, 255, 255, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 70% 60%, rgba(200, 190, 255, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 45% 85%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 85% 15%, rgba(255, 255, 255, 0.45), transparent 60%),
+    linear-gradient(180deg, #17153a 0%, #0e0d22 100%);
+  background-size: 140px 140px, 140px 140px, 140px 140px, 140px 140px, 100% 100%;
+}
+.ms-nen-cham {
+  background-color: #f6f4ff;
+  background-image: radial-gradient(rgba(91, 61, 245, 0.12) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+html.theme-dark .ms-nen-cham {
+  background-color: #17161f;
+  background-image: radial-gradient(rgba(170, 155, 255, 0.12) 1.2px, transparent 1.2px);
+}
+.ms-nen-bien {
+  background: linear-gradient(180deg, #eaf6ff 0%, #f5fbff 55%, #ffffff 100%);
+}
+html.theme-dark .ms-nen-bien {
+  background: linear-gradient(180deg, #0c1d2e 0%, #10171f 60%, #121417 100%);
+}
+.ms-nen-hoang-hon {
+  background: linear-gradient(180deg, #fff1e8 0%, #fff6f6 50%, #ffffff 100%);
+}
+html.theme-dark .ms-nen-hoang-hon {
+  background: linear-gradient(180deg, #2a1620 0%, #1d151b 55%, #18171a 100%);
+}
+
+/* App desktop nhúng trang này trong `.ct-web-nhung` (desktop/src/renderer/styles.css):
+   khung đo theo vùng nội dung của app, không theo 100dvh, và không chừa thanh nav web. */
+.ct-web-nhung .ms-trang { padding-top: 0; min-height: 0; }
+.ct-web-nhung .ms-khung { height: 100% !important; }

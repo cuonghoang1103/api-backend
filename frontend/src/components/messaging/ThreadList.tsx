@@ -1,78 +1,96 @@
 'use client';
 
+/**
+ * Cột "Đoạn chat" của trang /messages — bố cục kiểu Messenger (21/12/2026):
+ *
+ *   Đoạn chat                     [⋯] [✎]
+ *   ( 🔍 Tìm kiếm trong tin nhắn         )
+ *   [Tất cả] [Chưa đọc] [Đã ghim] [Lưu trữ]
+ *   ◯ Tên đậm khi chưa đọc            •
+ *     Bạn: xem trước · 3 giờ
+ *
+ * Rê chuột lên một hàng ⇒ nút ⋯ tròn (ghim, tắt thông báo, lưu trữ, đánh dấu
+ * đã đọc/chưa đọc, chặn, xoá, báo cáo — ThreadRowMenu). "Đoạn chat đã xoá"
+ * (khôi phục được) nằm trong menu ⋯ của tiêu đề.
+ *
+ * Hội thoại HỖ TRỢ (type ADMIN): trước đây gắn nhãn "HỖ TRỢ" màu lên MỖI
+ * hàng — tài khoản admin có hàng chục hội thoại loại này nên danh sách rối
+ * (người dùng chụp màn hình 21/12/2026). Nay chỉ một icon tai nghe nhỏ xám
+ * cạnh tên.
+ */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Headphones,
-  MessageCirclePlus,
-  Search,
-  Pin,
-  BellOff,
-  Archive,
-  CircleDot,
-  MoreHorizontal,
-  X,
-  Inbox,
-  ChevronUp,
-  ChevronDown,
-  Trash2,
-  RotateCcw,
-} from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import toast from 'react-hot-toast';
 import { useMessagingStore } from '@/store/messagingStore';
 import { useAuthStore } from '@/store/authStore';
 import type { MessagingThread } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { formatDistanceToNow } from 'date-fns';
-import { vi } from 'date-fns/locale';
-import { motion, AnimatePresence } from 'framer-motion';
-import toast from 'react-hot-toast';
+import { thoiGianGon, xemTruocHoiThoai } from '@/lib/tinNhan/chuDe';
 import ThreadRowMenu from './ThreadRowMenu';
 import NewMessageModal from './NewMessageModal';
 import ActiveNowRow from './ActiveNowRow';
 import TimNguoiDeNhan from './TimNguoiDeNhan';
-
-// iOS-like spring transition — feels premium and "lightweight"
-const HOVER_SPRING = 'transition-[background-color,transform,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]';
+import AnhDaiDienTin from './AnhDaiDienTin';
+import {
+  ArrowBendUpLeft, ArrowClockwise, ArrowCounterClockwise, BellSlash, CaretRight, Checks, DotsThree, Headset,
+  MagnifyingGlass, NotePencil, PushPin, ShieldSlash, Trash, X, ChatCircleDots, Archive,
+} from './bieuTuong';
 
 type FilterMode = 'all' | 'unread' | 'pinned' | 'archived' | 'deleted';
 
-export default function ThreadList() {
-  const store = useMessagingStore();
+/** Sự kiện mở tab "Đã xoá" từ chỗ khác (menu ⋯ của trang). */
+export const SU_KIEN_LOC = 'tin-nhan:loc';
+
+export function tenHoiThoai(t: MessagingThread): string {
+  if (t.type === 'ADMIN' && !t.peer) return 'Hỗ trợ CuongThai';
+  return t.peer?.alias || t.peer?.displayName || t.peer?.username || 'Người dùng';
+}
+
+export default function ThreadList({ onOpenBlocked }: { onOpenBlocked?: () => void } = {}) {
+  const threads = useMessagingStore((s) => s.threads);
+  const threadsLoaded = useMessagingStore((s) => s.threadsLoaded);
+  const threadsLoading = useMessagingStore((s) => s.threadsLoading);
+  const deletedThreads = useMessagingStore((s) => s.deletedThreads);
+  const deletedThreadsLoaded = useMessagingStore((s) => s.deletedThreadsLoaded);
+  const deletedThreadsLoading = useMessagingStore((s) => s.deletedThreadsLoading);
+  const currentThreadId = useMessagingStore((s) => s.currentThreadId);
+  const presence = useMessagingStore((s) => s.presence);
   const auth = useAuthStore();
+  const selfId = auth.user?.id ?? null;
   const isAdmin = (auth.user?.roles ?? []).some(
     (r) => r.replace('ROLE_', '').toUpperCase() === 'ADMIN',
   );
-  const getPresence = store.getPresence;
 
-  // Search + filter UI state
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterMode>('all');
   const [activeMenuThreadId, setActiveMenuThreadId] = useState<number | null>(null);
   const [composeOpen, setComposeOpen] = useState(false);
 
-  // Re-load the thread list when the panel first opens
   useEffect(() => {
-    if (!store.threadsLoaded) store.loadThreads();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const st = useMessagingStore.getState();
+    if (!st.threadsLoaded) void st.loadThreads();
   }, []);
 
-  // Lazily load the "Đã xoá" recovery list the first time that tab
-  // is opened (and after a fresh delete invalidates it). Kept out of
-  // the default inbox payload so it only costs a fetch on demand.
+  // Mở tab "Đã xoá" từ menu ⋯ (hoặc nơi khác) qua sự kiện cửa sổ.
   useEffect(() => {
-    if (filter === 'deleted' && !store.deletedThreadsLoaded) {
-      store.loadDeletedThreads();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, store.deletedThreadsLoaded]);
+    const on = (e: Event) => {
+      const d = (e as CustomEvent<FilterMode>).detail;
+      if (d) setFilter(d);
+    };
+    window.addEventListener(SU_KIEN_LOC, on);
+    return () => window.removeEventListener(SU_KIEN_LOC, on);
+  }, []);
 
-  // Close any open row menu when clicking outside
+  useEffect(() => {
+    if (filter === 'deleted' && !deletedThreadsLoaded) void useMessagingStore.getState().loadDeletedThreads();
+  }, [filter, deletedThreadsLoaded]);
+
+  // Bấm ra ngoài ⇒ đóng menu ⋯ của hàng đang mở.
   const containerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!activeMenuThreadId) return;
     const handler = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setActiveMenuThreadId(null);
-      }
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) setActiveMenuThreadId(null);
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
@@ -80,8 +98,9 @@ export default function ThreadList() {
 
   const handleStartAdmin = async () => {
     try {
-      const id = await store.startAdminThread();
-      await store.openThread(id);
+      const st = useMessagingStore.getState();
+      const id = await st.startAdminThread();
+      await st.openThread(id);
     } catch (e: any) {
       toast.error(e?.userFriendlyMessage ?? e?.message ?? 'Không thể mở cuộc trò chuyện với admin');
     }
@@ -89,386 +108,231 @@ export default function ThreadList() {
 
   const handleRestore = async (threadId: number) => {
     try {
-      await store.restoreChat(threadId);
-      toast.success('Đã khôi phục cuộc trò chuyện');
+      await useMessagingStore.getState().restoreChat(threadId);
+      toast.success('Đã khôi phục đoạn chat');
     } catch {
-      toast.error('Không thể khôi phục cuộc trò chuyện');
+      toast.error('Không thể khôi phục đoạn chat');
     }
   };
 
-  // Filter + search the threads. Pinned threads are always shown
-  // in the "Pinned" tab; archive toggle is global via the filter.
+  const khop = (t: MessagingThread, q: string) => {
+    if (!q) return true;
+    const name = `${tenHoiThoai(t)} ${t.peer?.username ?? ''}`.toLowerCase();
+    return name.includes(q) || (t.lastMessage?.content?.toLowerCase() ?? '').includes(q);
+  };
+
   const visibleThreads = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return store.threads.filter((t) => {
-      // Archived filter — global on/off
+    return threads.filter((t) => {
       const isArchived = !!t.preferences?.archivedAt;
       if (filter === 'archived' && !isArchived) return false;
       if (filter !== 'archived' && isArchived) return false;
-      if (filter === 'unread' && (!t.unreadCount || t.unreadCount <= 0)) return false;
+      if (filter === 'unread' && !((t.unreadCount ?? 0) > 0 || t.preferences?.markedUnreadAt)) return false;
       if (filter === 'pinned' && !t.preferences?.pinnedAt) return false;
-      if (q) {
-        const name = (
-          t.peer?.alias ||
-          t.peer?.displayName ||
-          t.peer?.username ||
-          ''
-        ).toLowerCase();
-        const last = t.lastMessage?.content?.toLowerCase() ?? '';
-        if (!name.includes(q) && !last.includes(q)) return false;
-      }
-      return true;
+      return khop(t, q);
     });
-  }, [store.threads, query, filter]);
+  }, [threads, query, filter]);
 
-  // Deleted ("Đã xoá") recovery list — sourced from the separate
-  // `deletedThreads` slice (NOT `store.threads`, which never holds
-  // deleted rows). Search-filtered the same way as the active list.
   const visibleDeleted = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return store.deletedThreads.filter((t) => {
-      if (!q) return true;
-      const name = (
-        t.peer?.alias ||
-        t.peer?.displayName ||
-        t.peer?.username ||
-        ''
-      ).toLowerCase();
-      const last = t.lastMessage?.content?.toLowerCase() ?? '';
-      return name.includes(q) || last.includes(q);
-    });
-  }, [store.deletedThreads, query]);
+    return deletedThreads.filter((t) => khop(t, q));
+  }, [deletedThreads, query]);
 
-  // Counts for the chip labels
-  const counts = useMemo(() => {
-    const archived = store.threads.filter((t) => t.preferences?.archivedAt).length;
-    const pinned = store.threads.filter((t) => t.preferences?.pinnedAt).length;
-    const unread = store.threads.filter((t) => (t.unreadCount ?? 0) > 0).length;
-    return {
-      archived,
-      pinned,
-      unread,
-      all: store.threads.length,
-      deleted: store.deletedThreads.length,
-    };
-  }, [store.threads, store.deletedThreads]);
+  const counts = useMemo(() => ({
+    archived: threads.filter((t) => t.preferences?.archivedAt).length,
+    pinned: threads.filter((t) => t.preferences?.pinnedAt && !t.preferences?.archivedAt).length,
+    unread: threads.filter((t) => !t.preferences?.archivedAt && ((t.unreadCount ?? 0) > 0 || t.preferences?.markedUnreadAt)).length,
+  }), [threads]);
 
-  // Auto-bounce the user out of the "Lưu trữ" / "Chưa đọc" /
-  // "Ghim" tab when the current list empties out (e.g. they
-  // just unarchived the last thread via the row menu). Without
-  // this, the user is left staring at an empty list with no
-  // idea why the row they just toggled is gone.
+  // Tab đang xem rỗng đi (vừa bỏ lưu trữ / bỏ ghim cái cuối) ⇒ về "Tất cả".
   useEffect(() => {
-    if (!store.threadsLoaded) return;
-    if (visibleThreads.length > 0) return;
-    if (filter === 'archived' && counts.archived === 0) {
-      setFilter('all');
-    } else if (filter === 'unread' && counts.unread === 0) {
-      setFilter('all');
-    } else if (filter === 'pinned' && counts.pinned === 0) {
-      setFilter('all');
-    }
-  }, [visibleThreads.length, filter, counts.archived, counts.unread, counts.pinned, store.threadsLoaded]);
+    if (!threadsLoaded || visibleThreads.length > 0 || query) return;
+    if ((filter === 'archived' && counts.archived === 0) || (filter === 'pinned' && counts.pinned === 0)) setFilter('all');
+  }, [visibleThreads.length, filter, counts.archived, counts.pinned, threadsLoaded, query]);
+
+  const coHoTro = threads.some((t) => t.type === 'ADMIN');
+
+  const tabs: { id: FilterMode; label: string; n?: number }[] = [
+    { id: 'all', label: 'Tất cả' },
+    { id: 'unread', label: 'Chưa đọc', n: counts.unread },
+    { id: 'pinned', label: 'Đã ghim' },
+    { id: 'archived', label: 'Lưu trữ' },
+  ];
 
   return (
     <div ref={containerRef} className="flex min-h-0 flex-1 flex-col">
       <NewMessageModal open={composeOpen} onClose={() => setComposeOpen(false)} />
-      {/* Quick action — chat with admin (sticky) */}
-      <div className="shrink-0 space-y-1.5 border-b border-white/[0.04] p-3">
-        <button
-          onClick={() => setComposeOpen(true)}
-          className={cn(
-            'group flex w-full items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5 text-left text-sm text-text-primary',
-            HOVER_SPRING,
-            'hover:scale-[1.01] hover:border-cyan-500/30 hover:bg-white/[0.05] active:scale-[0.99]',
-          )}
-        >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.06]">
-            <MessageCirclePlus className="h-4 w-4 text-cyan-300" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-medium">Tin nhắn mới</p>
-            <p className="truncate text-[11px] text-text-muted">Tìm bạn bè / người dùng để nhắn</p>
-          </div>
-        </button>
-        <button
-          onClick={handleStartAdmin}
-          className={cn(
-            'group flex w-full items-center gap-3 rounded-xl border border-cyan-500/20 bg-cyan-500/[0.08] px-3 py-2.5 text-left text-sm text-text-primary',
-            HOVER_SPRING,
-            'hover:scale-[1.01] hover:border-cyan-500/30 hover:bg-cyan-500/[0.12] hover:shadow-[0_4px_20px_rgba(6,182,212,0.15)] active:scale-[0.99]',
-          )}
-        >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style={{ background: 'linear-gradient(135deg, #06B6D4, #6366F1)' }}>
-            <Headphones className="h-4 w-4 text-white" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-medium">Hỗ trợ từ Admin</p>
-            <p className="truncate text-[11px] text-text-muted">
-              {isAdmin ? 'Mở thread hỗ trợ của bạn' : 'Chat trực tiếp với admin'}
-            </p>
-          </div>
-        </button>
+
+      {/* Tiêu đề cột */}
+      <div className="flex shrink-0 items-center justify-between px-4 pb-1 pt-3">
+        <h1 className="text-[24px] font-bold leading-tight tracking-[-0.02em] text-text-primary">Đoạn chat</h1>
+        <div className="flex items-center gap-1.5">
+          <InboxTopMenu onOpenBlocked={onOpenBlocked} onOpenDeleted={() => setFilter('deleted')} />
+          <button
+            type="button"
+            onClick={() => setComposeOpen(true)}
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ms-fill-2)] text-text-primary transition-colors hover:bg-[var(--ms-fill-3)]"
+            aria-label="Tin nhắn mới"
+            title="Tin nhắn mới"
+          >
+            <NotePencil size={20} weight="bold" />
+          </button>
+        </div>
       </div>
 
-      {/* Search input */}
-      <div className="shrink-0 px-3 pt-2.5">
-        <div className="relative">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted" />
+      {/* Ô tìm */}
+      <div className="shrink-0 px-4 py-2">
+        <label className="flex h-9 items-center gap-2 rounded-full bg-[var(--ms-field)] px-3">
+          <MagnifyingGlass size={16} className="shrink-0 text-text-muted" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm cuộc trò chuyện hoặc người dùng…"
-            className="w-full rounded-full border border-transparent bg-white/[0.06] py-1.5 pl-8 pr-7 text-[12px] text-text-primary placeholder:text-text-muted focus:border-cyan-500/40 focus:bg-white/[0.08] focus:outline-none"
+            placeholder="Tìm kiếm trong tin nhắn"
+            aria-label="Tìm kiếm trong tin nhắn"
+            className="min-w-0 flex-1 bg-transparent text-[15px] text-text-primary placeholder:text-text-muted focus:outline-none"
           />
           {query && (
-            <button
-              onClick={() => setQuery('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-text-muted hover:bg-white/[0.06] hover:text-text-primary"
-              aria-label="Xoá tìm kiếm"
-            >
-              <X className="h-3 w-3" />
+            <button onClick={() => setQuery('')} className="text-text-muted hover:text-text-primary" aria-label="Xoá tìm kiếm">
+              <X size={14} weight="bold" />
             </button>
           )}
-        </div>
+        </label>
       </div>
 
-      {/* Messenger-style "Đang hoạt động" strip — mobile only
-          (the Messenger app shows it on mobile; desktop md+ keeps
-          the compact inbox). Self-hides when no friends online. */}
+      {/* Dải "Đang hoạt động" — chỉ điện thoại (như app Messenger). */}
       <div className="md:hidden">
         <ActiveNowRow />
       </div>
 
-      {/* Filter chips (Messenger-style segmented control) */}
-      <div className="shrink-0 px-3 pt-2">
-        <div className="flex gap-1 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none' }}>
-          <FilterChip
-            label="Tất cả"
-            count={counts.all}
-            active={filter === 'all'}
+      {filter === 'deleted' ? (
+        <div className="flex shrink-0 items-center gap-1 px-2 pb-1">
+          <button
+            type="button"
             onClick={() => setFilter('all')}
-          />
-          <FilterChip
-            label="Chưa đọc"
-            count={counts.unread}
-            active={filter === 'unread'}
-            onClick={() => setFilter('unread')}
-            tone="cyan"
-          />
-          <FilterChip
-            label="Ghim"
-            count={counts.pinned}
-            active={filter === 'pinned'}
-            onClick={() => setFilter('pinned')}
-          />
-          <FilterChip
-            label="Lưu trữ"
-            count={counts.archived}
-            active={filter === 'archived'}
-            onClick={() => setFilter('archived')}
-          />
-          <FilterChip
-            label="Đã xoá"
-            count={counts.deleted}
-            active={filter === 'deleted'}
-            onClick={() => setFilter('deleted')}
-          />
+            className="flex h-8 w-8 items-center justify-center rounded-full text-text-secondary hover:bg-[var(--ms-fill-2)]"
+            aria-label="Quay lại tất cả đoạn chat"
+          >
+            <ArrowBendUpLeft size={16} weight="bold" />
+          </button>
+          <span className="text-[15px] font-semibold text-text-primary">Đoạn chat đã xoá</span>
         </div>
-      </div>
+      ) : (
+        <div className="flex shrink-0 gap-1.5 overflow-x-auto px-4 pb-2" role="tablist" style={{ scrollbarWidth: 'none' }}>
+          {tabs.map((tb) => (
+            <button
+              key={tb.id}
+              type="button"
+              role="tab"
+              aria-selected={filter === tb.id}
+              onClick={() => setFilter(tb.id)}
+              className={cn(
+                'flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-[14px] font-semibold transition-colors',
+                filter === tb.id
+                  ? 'bg-[var(--ms-accent-soft)] text-[var(--ms-accent)]'
+                  : 'text-text-primary hover:bg-[var(--ms-fill-2)]',
+              )}
+            >
+              {tb.label}
+              {!!tb.n && tb.n > 0 && <span className="tabular-nums">{tb.n > 99 ? '99+' : tb.n}</span>}
+            </button>
+          ))}
+        </div>
+      )}
 
-      <div className="chat-messages-scroll min-h-0 flex-1 overflow-y-auto px-2 py-1" data-testid="thread-list">
+      <div className="ms-cuon min-h-0 flex-1 overflow-y-auto px-2 pb-2" data-testid="thread-list">
         {filter !== 'deleted' && <TimNguoiDeNhan query={query} onDaMo={() => setQuery('')} />}
+
+        {filter === 'all' && !query && !isAdmin && threadsLoaded && !coHoTro && (
+          <button
+            type="button"
+            onClick={handleStartAdmin}
+            className="flex w-full items-center gap-3 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[var(--ms-fill-1)]"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[var(--ms-accent-soft)] text-[var(--ms-accent)] md:h-12 md:w-12">
+              <Headset size={24} weight="fill" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px] font-medium text-text-primary">Hỗ trợ từ Admin</span>
+              <span className="block truncate text-[13px] text-text-muted">Cần giúp gì? Nhắn trực tiếp cho đội ngũ CuongThai</span>
+            </span>
+            <CaretRight size={16} className="text-text-muted" />
+          </button>
+        )}
+
         {filter === 'deleted' ? (
           <DeletedList
-            loading={store.deletedThreadsLoading && !store.deletedThreadsLoaded}
+            loading={deletedThreadsLoading && !deletedThreadsLoaded}
             threads={visibleDeleted}
             hasQuery={!!query.trim()}
-            getPresence={getPresence}
             onRestore={handleRestore}
-            onClearSearch={() => setQuery('')}
           />
-        ) : store.threadsLoading && !store.threadsLoaded ? (
-          <div className="space-y-2 p-2">
-            {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="h-14 animate-pulse rounded-xl"
-                style={{ background: 'rgba(255,255,255,0.04)' }}
-              />
-            ))}
-          </div>
+        ) : threadsLoading && !threadsLoaded ? (
+          <SkeletonRows />
         ) : visibleThreads.length === 0 ? (
           <EmptyState
             filter={filter}
-            hasAnyThread={store.threads.length > 0}
+            hasQuery={!!query.trim()}
             onStartAdmin={handleStartAdmin}
+            onNewMessage={() => setComposeOpen(true)}
             onClearFilter={() => { setFilter('all'); setQuery(''); }}
           />
         ) : (
-          <ul className="space-y-0.5">
+          <ul>
             {visibleThreads.map((t) => {
-              const presence = t.peer ? getPresence(t.peer.id) : null;
+              const online = !!(t.peer && presence.byUserId[t.peer.id]?.online);
               const isPinned = !!t.preferences?.pinnedAt;
               const mutedUntil = t.preferences?.mutedUntil;
               const isMuted = mutedUntil ? new Date(mutedUntil) > new Date() : false;
-              const isArchived = !!t.preferences?.archivedAt;
-              // The row is "unread-looking" if either:
-              //  1. There's a real unread count (new messages since
-              //     the user last read the thread), OR
-              //  2. The user explicitly clicked "Mark as unread" —
-              //     we stamp `markedUnreadAt` and treat the row as
-              //     bold until they re-open the thread (markRead
-              //     clears it implicitly).
-              const isMarkedUnread = !!t.preferences?.markedUnreadAt;
-              const isUnreadLooking = (t.unreadCount && t.unreadCount > 0) || isMarkedUnread;
+              const chuaDoc = (t.unreadCount ?? 0) > 0 || !!t.preferences?.markedUnreadAt;
+              const dangMo = currentThreadId === t.id;
+              const menuMo = activeMenuThreadId === t.id;
+              const ten = tenHoiThoai(t);
               return (
-                <li key={t.id} className="relative" data-testid="thread-row" data-thread-id={t.id}>
+                <li key={t.id} className="group relative" data-testid="thread-row" data-thread-id={t.id}>
                   <button
-                    onClick={() => store.openThread(t.id)}
-                    onContextMenu={(e) => {
-                      e.preventDefault();
-                      setActiveMenuThreadId(t.id);
-                    }}
+                    onClick={() => useMessagingStore.getState().openThread(t.id)}
+                    onContextMenu={(e) => { e.preventDefault(); setActiveMenuThreadId(t.id); }}
+                    title={t.peer?.username ? `@${t.peer.username}` : undefined}
                     className={cn(
-                      'group flex w-full items-center gap-3 rounded-xl px-2.5 py-2.5 text-left md:py-2',
-                      HOVER_SPRING,
-                      'hover:scale-[1.005] hover:bg-white/[0.04] active:scale-[0.995]',
-                      store.currentThreadId === t.id &&
-                        // Active state uses a soft cyan tint with a left
-                        // accent bar so the selected row is unmistakable
-                        // without screaming for attention.
-                        'bg-cyan-500/[0.08] shadow-[inset_2px_0_0_0_rgba(6,182,212,0.7)]',
+                      'flex w-full items-center gap-3 rounded-lg px-2 py-2 pr-3 text-left transition-colors',
+                      dangMo ? 'bg-[var(--ms-accent-soft)]' : 'hover:bg-[var(--ms-fill-1)]',
                     )}
                   >
-                    <Avatar
-                      src={t.peer?.avatarUrl}
-                      name={t.peer?.displayName ?? t.peer?.username ?? '?'}
-                      badge={t.type === 'ADMIN' ? 'admin' : null}
-                      online={!!presence?.online}
-                    />
+                    <AnhDaiDienTin src={t.peer?.avatarUrl} ten={ten} online={online} size={56} vien="var(--ms-side)" className="md:!h-12 md:!w-12" />
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline justify-between gap-2">
-                        {/* Username — primary, full weight, white.
-                            When the row is "unread-looking" (real
-                            unread OR marked unread by user action)
-                            we bump the timestamp to a brighter
-                            cyan to make the row pop. */}
-                        <p
-                          className={cn(
-                            'flex min-w-0 items-center gap-1 truncate text-[15px] text-text-primary md:text-sm',
-                            // Messenger-style: unread rows read bold,
-                            // read rows drop to medium so the contrast
-                            // is visible at a glance.
-                            isUnreadLooking ? 'font-semibold' : 'font-medium',
-                          )}
-                        >
-                          <span className="truncate">
-                            {t.peer ? (
-                              t.peer.alias ? (
-                                <>
-                                  <span className="text-amber-300">{t.peer.alias}</span>
-                                  <span className="ml-1 text-[10px] font-normal text-text-muted">(@{t.peer.username ?? 'unknown'})</span>
-                                </>
-                              ) : (
-                                t.peer.displayName ?? t.peer.username ?? 'Cuộc trò chuyện'
-                              )
-                            ) : (
-                              'Cuộc trò chuyện'
-                            )}
-                          </span>
-                          {t.type === 'ADMIN' && (
-                            <span className="shrink-0 rounded bg-cyan-500/15 px-1 py-px text-[9px] font-bold uppercase tracking-wide text-cyan-300">Hỗ trợ</span>
-                          )}
-                          {isPinned && <Pin className="h-3 w-3 shrink-0 text-amber-400" aria-label="Đã ghim" />}
-                          {isMuted && <BellOff className="h-3 w-3 shrink-0 text-text-muted" aria-label="Đã tắt thông báo" />}
-                        </p>
-                        {/* Timestamp — cyan + bold when unread-looking
-                            so the row visually stands out from the
-                            rest of the inbox. `tabular-nums` keeps
-                            the digits from jumping around as minutes
-                            tick over. */}
-                        {t.lastMessageAt && (
-                          <span
-                            className={cn(
-                              'shrink-0 text-[10px] tabular-nums',
-                              isUnreadLooking
-                                ? 'font-bold text-cyan-300'
-                                : 'font-normal text-text-muted',
-                            )}
-                          >
-                            {formatDistanceToNow(new Date(t.lastMessageAt), { addSuffix: false, locale: vi })}
-                          </span>
-                        )}
-                      </div>
-                      <div className="mt-0.5 flex items-center gap-1.5">
-                        {/* Preview — bolder + brighter when unread */}
-                        <p
-                          className={cn(
-                            'truncate text-[13px] md:text-xs',
-                            isUnreadLooking
-                              ? 'font-semibold text-text-primary'
-                              : 'font-normal text-text-muted',
-                          )}
-                        >
-                          {/* Messenger-style "Bạn: " prefix when the
-                              last message was sent by the viewer */}
-                          {t.lastMessage && t.lastMessage.senderId === auth.user?.id && (
-                            <span>Bạn: </span>
-                          )}
-                          {t.lastMessage?.hasAttachment && !t.lastMessage.content ? (
-                            t.lastMessage.attachmentMime?.startsWith('image/') ? (
-                              <>📷 Ảnh</>
-                            ) : t.lastMessage.attachmentMime?.startsWith('audio/') ? (
-                              <>🎤 Tin nhắn thoại</>
-                            ) : (
-                              <>
-                                <span className="text-cyan-400">📎</span> {t.lastMessage.attachmentName ?? 'Đính kèm'}
-                              </>
-                            )
-                          ) : (
-                            t.lastMessage?.content || <span className="italic opacity-60">Chưa có tin nhắn</span>
-                          )}
-                        </p>
-                      </div>
+                      <p className={cn('flex min-w-0 items-center gap-1 text-[15px] text-text-primary', chuaDoc ? 'font-semibold' : 'font-normal')}>
+                        <span className="truncate">{ten}</span>
+                        {t.type === 'ADMIN' && <Headset size={14} className="shrink-0 text-text-muted" aria-label="Hội thoại hỗ trợ" />}
+                      </p>
+                      <p className={cn('flex min-w-0 items-center gap-1 text-[13px]', chuaDoc ? 'font-semibold text-text-primary' : 'text-text-muted')}>
+                        <span className="truncate">{xemTruocHoiThoai(t.lastMessage, selfId)}</span>
+                        {t.lastMessageAt && <span className="shrink-0">· {thoiGianGon(t.lastMessageAt)}</span>}
+                      </p>
                     </div>
-                    {(t.unreadCount && t.unreadCount > 0) || isMarkedUnread ? (
-                      <span className="ml-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-cyan-500 px-1.5 text-[10px] font-bold text-white">
-                        {t.unreadCount && t.unreadCount > 0 ? t.unreadCount : '•'}
-                      </span>
-                    ) : null}
+                    <span className={cn('flex shrink-0 items-center gap-1.5 transition-opacity', 'md:group-hover:opacity-0', menuMo && 'opacity-0')}>
+                      {isPinned && <PushPin size={14} weight="fill" className="text-text-muted" aria-label="Đã ghim" />}
+                      {isMuted && <BellSlash size={14} className="text-text-muted" aria-label="Đã tắt thông báo" />}
+                      {chuaDoc && <span className="h-3 w-3 rounded-full bg-[var(--ms-accent)]" aria-label="Chưa đọc" />}
+                    </span>
                   </button>
 
-                  {/* Right-side quick menu trigger (the kebab) — opens the
-                      same context menu as right-click. Visible on hover
-                      OR when this row's menu is open. */}
                   <button
                     data-kebab
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveMenuThreadId((cur) => (cur === t.id ? null : t.id));
-                    }}
+                    onClick={(e) => { e.stopPropagation(); setActiveMenuThreadId((cur) => (cur === t.id ? null : t.id)); }}
                     className={cn(
-                      'absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-text-muted opacity-0 transition-opacity hover:bg-white/[0.08] hover:text-text-primary group-hover:opacity-100',
-                      activeMenuThreadId === t.id && 'opacity-100',
+                      'absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--ms-menu)] text-text-secondary shadow-[0_1px_4px_rgba(0,0,0,0.18)] ring-1 ring-[var(--ms-line)] transition-opacity hover:text-text-primary',
+                      menuMo ? 'opacity-100' : 'opacity-0 focus:opacity-100 group-hover:opacity-100',
                     )}
-                    aria-label="Tuỳ chọn cuộc trò chuyện"
+                    aria-label={`Tuỳ chọn cho ${ten}`}
+                    aria-haspopup="menu"
+                    aria-expanded={menuMo}
                   >
-                    <MoreHorizontal className="h-3.5 w-3.5" />
+                    <DotsThree size={18} weight="bold" />
                   </button>
 
-                  {/* Row context menu — full Messenger-style popover
-                      with Pin / Mark unread / Mute (with duration) /
-                      View profile / Block / Archive / Delete / Report.
-                      See ThreadRowMenu.tsx for the full panel layout. */}
                   <AnimatePresence>
-                    {activeMenuThreadId === t.id && (
-                      <ThreadRowMenu
-                        thread={t}
-                        onClose={() => setActiveMenuThreadId(null)}
-                      />
-                    )}
+                    {menuMo && <ThreadRowMenu thread={t} onClose={() => setActiveMenuThreadId(null)} />}
                   </AnimatePresence>
                 </li>
               );
@@ -480,255 +344,210 @@ export default function ThreadList() {
   );
 }
 
-// ── "Đã xoá" recovery tab ───────────────────────────────────
-// Lists the viewer's soft-deleted threads so any "Delete chat" can
-// be undone. Sourced from `store.deletedThreads` (loaded lazily),
-// NOT the active inbox. Each row has a single "Khôi phục" action.
+function SkeletonRows() {
+  return (
+    <div className="space-y-1 p-1" aria-label="Đang tải đoạn chat">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <div key={i} className="flex items-center gap-3 px-2 py-2">
+          <div className="h-12 w-12 shrink-0 animate-pulse rounded-full bg-[var(--ms-fill-2)]" />
+          <div className="flex-1 space-y-2">
+            <div className="h-3 w-2/5 animate-pulse rounded-full bg-[var(--ms-fill-2)]" />
+            <div className="h-3 w-3/4 animate-pulse rounded-full bg-[var(--ms-fill-1)]" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// ── "Đã xoá": khôi phục đoạn chat đã xoá-với-mình ─────────────────
 function DeletedList({
   loading,
   threads,
   hasQuery,
-  getPresence,
   onRestore,
-  onClearSearch,
 }: {
   loading: boolean;
   threads: MessagingThread[];
   hasQuery: boolean;
-  getPresence: (uid: number) => { online: boolean; lastSeen: number };
   onRestore: (threadId: number) => void;
-  onClearSearch: () => void;
 }) {
-  if (loading) {
-    return (
-      <div className="space-y-2 p-2">
-        {[1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="h-14 animate-pulse rounded-xl"
-            style={{ background: 'rgba(255,255,255,0.04)' }}
-          />
-        ))}
-      </div>
-    );
-  }
-
+  if (loading) return <SkeletonRows />;
   if (threads.length === 0) {
     return (
-      <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-text-muted">
-        <Trash2 className="h-8 w-8 opacity-50" />
-        <p className="text-xs">
-          {hasQuery ? 'Không tìm thấy kết quả' : 'Chưa có cuộc trò chuyện đã xoá'}
-        </p>
-        <p className="text-[10px] opacity-70">
-          {hasQuery
-            ? 'Thử từ khoá khác hoặc xoá bộ lọc'
-            : 'Cuộc trò chuyện bạn xoá sẽ nằm ở đây và có thể khôi phục bất cứ lúc nào'}
-        </p>
-        {hasQuery && (
-          <button
-            onClick={onClearSearch}
-            className="mt-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] text-text-secondary transition-colors hover:bg-white/[0.08]"
-          >
-            <Inbox className="mr-1 inline h-3 w-3" /> Xoá tìm kiếm
-          </button>
-        )}
+      <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
+        <Trash size={36} className="text-text-muted opacity-60" />
+        <p className="text-[14px] font-medium text-text-secondary">{hasQuery ? 'Không tìm thấy kết quả' : 'Chưa có đoạn chat đã xoá'}</p>
+        <p className="text-[12.5px] text-text-muted">Đoạn chat bạn xoá nằm ở đây và khôi phục được bất cứ lúc nào.</p>
       </div>
     );
   }
-
   return (
-    <ul className="space-y-0.5">
-      {threads.map((t) => (
-        <DeletedRow key={t.id} thread={t} online={!!(t.peer && getPresence(t.peer.id).online)} onRestore={onRestore} />
-      ))}
+    <ul>
+      {threads.map((t) => <DeletedRow key={t.id} thread={t} onRestore={onRestore} />)}
     </ul>
   );
 }
 
-function DeletedRow({
-  thread,
-  online,
-  onRestore,
-}: {
-  thread: MessagingThread;
-  online: boolean;
-  onRestore: (threadId: number) => void;
-}) {
+function DeletedRow({ thread, onRestore }: { thread: MessagingThread; onRestore: (threadId: number) => void }) {
   const [restoring, setRestoring] = useState(false);
-  const name =
-    thread.peer?.alias ?? thread.peer?.displayName ?? thread.peer?.username ?? 'Cuộc trò chuyện';
-
+  const name = tenHoiThoai(thread);
   const handle = async () => {
     if (restoring) return;
     setRestoring(true);
-    try {
-      await onRestore(thread.id);
-    } finally {
-      setRestoring(false);
-    }
+    try { await onRestore(thread.id); } finally { setRestoring(false); }
   };
-
   return (
-    <li className="flex items-center gap-3 rounded-xl p-2.5">
-      <Avatar
-        src={thread.peer?.avatarUrl}
-        name={name}
-        badge={thread.type === 'ADMIN' ? 'admin' : null}
-        online={online}
-      />
+    <li className="flex items-center gap-3 rounded-lg px-2 py-2">
+      <AnhDaiDienTin src={thread.peer?.avatarUrl} ten={name} size={48} />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-text-primary">{name}</p>
-        <p className="truncate text-[11.5px] text-text-muted">
-          {thread.lastMessage?.hasAttachment ? (
-            <>
-              <span className="text-cyan-400">📎</span>{' '}
-              {thread.lastMessage.attachmentName ?? 'Đính kèm'}
-            </>
-          ) : (
-            thread.lastMessage?.content || <span className="italic opacity-60">Chưa có tin nhắn</span>
-          )}
-        </p>
+        <p className="truncate text-[15px] font-medium text-text-primary">{name}</p>
+        <p className="truncate text-[13px] text-text-muted">{xemTruocHoiThoai(thread.lastMessage, null)}</p>
       </div>
       <button
         onClick={handle}
         disabled={restoring}
-        className="flex shrink-0 items-center gap-1.5 rounded-lg border border-cyan-500/25 bg-cyan-500/[0.08] px-2.5 py-1.5 text-[11px] font-medium text-cyan-200 transition-colors hover:bg-cyan-500/[0.16] disabled:opacity-50"
-        title="Khôi phục cuộc trò chuyện"
+        className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--ms-accent-soft)] px-3 py-1.5 text-[13px] font-semibold text-[var(--ms-accent)] transition-opacity hover:opacity-80 disabled:opacity-50"
+        title="Khôi phục đoạn chat"
       >
-        <RotateCcw className={cn('h-3.5 w-3.5', restoring && 'animate-spin')} />
-        <span>Khôi phục</span>
+        <ArrowCounterClockwise size={14} weight="bold" className={cn(restoring && 'animate-spin')} />
+        Khôi phục
       </button>
     </li>
   );
 }
 
-function FilterChip({
-  label,
-  count,
-  active,
-  onClick,
-  tone = 'default',
-}: {
-  label: string;
-  count?: number;
-  active: boolean;
-  onClick: () => void;
-  tone?: 'default' | 'cyan';
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={cn(
-        'flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors',
-        active
-          ? tone === 'cyan'
-            ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200'
-            : 'border-white/15 bg-white/[0.08] text-text-primary'
-          : 'border-white/[0.05] bg-white/[0.02] text-text-muted hover:bg-white/[0.05] hover:text-text-secondary',
-      )}
-    >
-      <span>{label}</span>
-      {typeof count === 'number' && count > 0 && (
-        <span
-          className={cn(
-            'rounded-full px-1 text-[9px] font-bold tabular-nums',
-            active ? 'bg-white/15' : 'bg-white/[0.06]',
-          )}
-        >
-          {count}
-        </span>
-      )}
-    </button>
-  );
-}
-
 function EmptyState({
   filter,
-  hasAnyThread,
+  hasQuery,
   onStartAdmin,
+  onNewMessage,
   onClearFilter,
 }: {
   filter: FilterMode;
-  hasAnyThread: boolean;
+  hasQuery: boolean;
   onStartAdmin: () => void;
+  onNewMessage: () => void;
   onClearFilter: () => void;
 }) {
-  let title = 'Bắt đầu bằng cách chat với admin ở trên.';
-  let hint: string | null = null;
-  if (filter === 'archived') {
-    title = 'Chưa có cuộc trò chuyện nào được lưu trữ';
-    hint = 'Lưu trữ giúp dọn dẹp danh sách mà vẫn giữ lại lịch sử trò chuyện';
-  } else if (filter === 'unread') {
-    title = 'Không có cuộc trò chuyện nào chưa đọc';
-    hint = 'Bạn đã đọc hết rồi!';
-  } else if (filter === 'pinned') {
-    title = 'Chưa ghim cuộc trò chuyện nào';
-    hint = 'Ghim để cuộc trò chuyện luôn hiển thị ở trên cùng';
-  } else if (hasAnyThread) {
-    title = 'Không tìm thấy kết quả';
-    hint = 'Thử từ khoá khác hoặc xoá bộ lọc';
-  }
+  let title = 'Chưa có đoạn chat nào';
+  let hint = 'Tìm bạn bè để bắt đầu trò chuyện.';
+  let Icon = ChatCircleDots;
+  if (hasQuery) { title = 'Không tìm thấy kết quả'; hint = 'Thử từ khoá khác.'; Icon = MagnifyingGlass; }
+  else if (filter === 'archived') { title = 'Không có đoạn chat lưu trữ'; hint = 'Lưu trữ giúp gọn danh sách mà vẫn giữ lịch sử.'; Icon = Archive; }
+  else if (filter === 'unread') { title = 'Bạn đã đọc hết rồi!'; hint = 'Không có đoạn chat chưa đọc.'; Icon = Checks; }
+  else if (filter === 'pinned') { title = 'Chưa ghim đoạn chat nào'; hint = 'Ghim để đoạn chat luôn nằm trên cùng.'; Icon = PushPin; }
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-text-muted">
-      {filter === 'archived' ? (
-        <Archive className="h-8 w-8 opacity-50" />
-      ) : filter === 'unread' ? (
-        <CircleDot className="h-8 w-8 opacity-50" />
+    <div className="flex flex-col items-center justify-center gap-1.5 px-6 py-12 text-center">
+      <Icon size={36} className="mb-1 text-text-muted opacity-60" />
+      <p className="text-[14px] font-medium text-text-secondary">{title}</p>
+      <p className="text-[12.5px] text-text-muted">{hint}</p>
+      {filter === 'all' && !hasQuery ? (
+        <div className="mt-2 flex gap-2">
+          <button onClick={onNewMessage} className="rounded-lg bg-[var(--ms-accent)] px-3 py-1.5 text-[13px] font-semibold text-white hover:opacity-90">
+            Tin nhắn mới
+          </button>
+          <button onClick={onStartAdmin} className="rounded-lg bg-[var(--ms-fill-2)] px-3 py-1.5 text-[13px] font-semibold text-text-primary hover:bg-[var(--ms-fill-3)]">
+            Chat với Admin
+          </button>
+        </div>
       ) : (
-        <MessageCirclePlus className="h-8 w-8 opacity-50" />
-      )}
-      <p className="text-xs">{title}</p>
-      {hint && <p className="text-[10px] opacity-70">{hint}</p>}
-      {filter === 'all' && !hasAnyThread && (
-        <button
-          onClick={onStartAdmin}
-          className="mt-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-[11px] font-medium text-cyan-200 transition-colors hover:bg-cyan-500/20"
-        >
-          Chat với Admin ngay
-        </button>
-      )}
-      {(filter !== 'all' || hasAnyThread) && (
-        <button
-          onClick={onClearFilter}
-          className="mt-2 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] text-text-secondary transition-colors hover:bg-white/[0.08]"
-        >
-          <Inbox className="mr-1 inline h-3 w-3" /> Xem tất cả
+        <button onClick={onClearFilter} className="mt-2 rounded-lg bg-[var(--ms-fill-2)] px-3 py-1.5 text-[13px] font-semibold text-text-primary hover:bg-[var(--ms-fill-3)]">
+          Xem tất cả đoạn chat
         </button>
       )}
     </div>
   );
 }
 
-function Avatar({ src, name, online }: { src?: string | null; name: string; badge?: 'admin' | null; online: boolean }) {
-  // Messenger-style responsive sizing: large 56px avatars on mobile,
-  // the original compact 40px on desktop (md+).
-  //
-  // Trạng thái: CHỈ một chấm xanh khi đang hoạt động; ngoại tuyến thì KHÔNG
-  // vẽ gì (14/10/2026). Bản cũ vẽ chấm xám cho người ngoại tuyến, và với hội
-  // thoại hỗ trợ còn chồng thêm một huy hiệu ★ vàng ngay cạnh — chấm xám đè
-  // lên nửa vòng tròn vàng nên người dùng thấy như một "mặt trăng khuyết"
-  // (tưởng là trạng thái "vắng mặt"). Nhãn hỗ trợ nay nằm cạnh TÊN.
+// ── Menu ⋯ của tiêu đề cột: đã chặn · đọc hết · đã xoá · làm mới ──
+function InboxTopMenu({ onOpenBlocked, onOpenDeleted }: { onOpenBlocked?: () => void; onOpenDeleted: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [markingAll, setMarkingAll] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const blockedCount = useMessagingStore((s) => s.blockedUsers.length);
+
+  useEffect(() => {
+    if (!open) return;
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [open]);
+
+  const handleRefresh = async () => {
+    setOpen(false);
+    try {
+      await useMessagingStore.getState().loadThreads();
+      toast.success('Đã làm mới');
+    } catch {
+      toast.error('Không thể làm mới');
+    }
+  };
+
+  const handleMarkAllRead = async () => {
+    setOpen(false);
+    setMarkingAll(true);
+    try {
+      const store = useMessagingStore.getState();
+      await Promise.allSettled(
+        store.threads.filter((t) => (t.unreadCount ?? 0) > 0).map((t) => store.markRead(t.id)),
+      );
+      await store.loadThreads();
+      toast.success('Đã đánh dấu tất cả là đã đọc');
+    } catch {
+      toast.error('Không thể đánh dấu tất cả đã đọc');
+    } finally {
+      setMarkingAll(false);
+    }
+  };
+
+  const muc = 'flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-[14px] font-medium text-text-primary hover:bg-[var(--ms-fill-2)] disabled:opacity-50';
+
   return (
-    <div className="relative h-14 w-14 shrink-0 md:h-10 md:w-10">
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt={name} className="h-14 w-14 rounded-full object-cover md:h-10 md:w-10" />
-      ) : (
-        <div
-          className="flex h-14 w-14 items-center justify-center rounded-full text-base font-bold text-white md:h-10 md:w-10 md:text-sm"
-          style={{ background: 'linear-gradient(135deg, #06B6D4, #6366F1)' }}
-        >
-          {name.charAt(0).toUpperCase()}
-        </div>
-      )}
-      {online && (
-        <span
-          className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-[3px] ring-[#191a26] md:h-3 md:w-3 md:ring-2"
-          title="Đang hoạt động"
-          data-testid="presence-online"
-        />
-      )}
+    // Menu mở sang PHẢI của nút? Không — nút nằm sát mép phải cột ⇒ mở về TRÁI,
+    // nhưng neo `right-0` trong cột nên không tràn ra ngoài (app desktop từng cắt
+    // mất nửa chữ sau thanh bên, 04/10/2026).
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((s) => !s)}
+        className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--ms-fill-2)] text-text-primary transition-colors hover:bg-[var(--ms-fill-3)]"
+        aria-label="Tuỳ chọn hộp thư"
+        title="Tuỳ chọn"
+        aria-expanded={open}
+      >
+        <DotsThree size={20} weight="bold" />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -4, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, scale: 0.97 }}
+            transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute right-0 top-full z-30 mt-1.5 w-64 origin-top-right rounded-xl bg-[var(--ms-menu)] p-1.5 shadow-[var(--ms-menu-shadow)]"
+          >
+            <button onClick={handleMarkAllRead} disabled={markingAll} className={muc}>
+              <Checks size={18} /> Đánh dấu tất cả là đã đọc
+            </button>
+            <button onClick={() => { setOpen(false); onOpenDeleted(); }} className={muc}>
+              <Trash size={18} /> Đoạn chat đã xoá
+            </button>
+            {onOpenBlocked && (
+              <button onClick={() => { setOpen(false); onOpenBlocked(); }} className={muc}>
+                <ShieldSlash size={18} />
+                <span className="flex-1">Người dùng đã chặn</span>
+                {blockedCount > 0 && <span className="text-[12px] tabular-nums text-text-muted">{blockedCount}</span>}
+              </button>
+            )}
+            <div className="my-1 border-t border-[var(--ms-line)]" />
+            <button onClick={handleRefresh} className={muc}>
+              <ArrowClockwise size={18} /> Làm mới
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

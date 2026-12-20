@@ -91,7 +91,7 @@ export default function GifPicker({
         }
 
         // All retries exhausted
-        setError('Khong the tai GIF. Thu lai sau.');
+        setError('Không tải được GIF. Thử lại sau.');
         setGifs([]);
       }
     };
@@ -150,7 +150,7 @@ export default function GifPicker({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tim GIF tren GIPHY..."
+            placeholder="Tìm GIF trên GIPHY…"
             autoFocus
             className="w-full bg-transparent text-sm text-text-primary outline-none placeholder:text-text-muted"
           />
@@ -172,12 +172,12 @@ export default function GifPicker({
               onClick={handleRetry}
               className="mt-1 flex items-center gap-1 text-neon-violet hover:underline"
             >
-              <RefreshCw className="h-3 w-3" /> Thu lai
+              <RefreshCw className="h-3 w-3" /> Thử lại
             </button>
           </div>
         ) : gifs.length === 0 ? (
           <div className="flex h-full items-center justify-center text-xs text-text-muted">
-            {query ? 'Khong tim thay GIF nao.' : 'Khong co GIF nao.'}
+            {query ? 'Không tìm thấy GIF nào.' : 'Chưa có GIF nào.'}
           </div>
         ) : (
           <div className="columns-2 gap-2">

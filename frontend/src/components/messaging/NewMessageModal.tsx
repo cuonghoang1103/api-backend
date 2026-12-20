@@ -67,27 +67,27 @@ export default function NewMessageModal({ open, onClose }: { open: boolean; onCl
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center bg-black/55 p-4 pt-24" onMouseDown={onClose}>
       <div
-        className="w-full max-w-md overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0e1218] shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+        className="w-full max-w-md overflow-hidden rounded-2xl border border-[var(--ms-line)] bg-[var(--ms-menu)] shadow-[var(--ms-menu-shadow)]"
         onMouseDown={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+        <div className="flex items-center justify-between border-b border-[var(--ms-line)] px-4 py-3">
           <div className="flex items-center gap-2">
-            <PenSquare className="h-4 w-4 text-cyan-400" />
+            <PenSquare className="h-4 w-4 text-[var(--ms-accent)]" />
             <h2 className="text-sm font-semibold text-text-primary">Tin nhắn mới</h2>
           </div>
-          <button onClick={onClose} className="rounded-lg p-1.5 text-text-muted hover:bg-white/[0.06] hover:text-text-primary">
+          <button onClick={onClose} className="rounded-lg p-1.5 text-text-muted hover:bg-[var(--ms-fill-2)] hover:text-text-primary">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="p-3">
-          <div className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.04] px-3 py-2 focus-within:border-cyan-500/40">
+          <div className="flex items-center gap-2 rounded-full border border-[var(--ms-line)] bg-[var(--ms-fill-1)] px-3 py-2 focus-within:border-[var(--ms-accent)]">
             <Search className="h-4 w-4 shrink-0 text-text-muted" />
             <input
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search name or @username…"
+              placeholder="Tìm tên hoặc @tên-người-dùng…"
               className="w-full bg-transparent text-sm text-text-primary outline-none placeholder:text-text-muted"
             />
           </div>
@@ -107,17 +107,17 @@ export default function NewMessageModal({ open, onClose }: { open: boolean; onCl
                   type="button"
                   onClick={() => startChat(u)}
                   disabled={startingId !== null}
-                  className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-white/[0.05] disabled:opacity-60"
+                  className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-[var(--ms-fill-2)] disabled:opacity-60"
                 >
                   <div className="relative shrink-0">
                     <SafeAvatar src={u.avatarUrl} alt={name} seed={u.username} size={40} rounded="full" />
-                    {u.isOnline && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#0e1218] bg-emerald-400" />}
+                    {u.isOnline && <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[var(--ms-bg)] bg-[var(--ms-online)]" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium text-text-primary">{name}</p>
                     <p className="truncate text-[11px] text-text-muted">@{u.username}</p>
                   </div>
-                  {startingId === u.id && <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />}
+                  {startingId === u.id && <Loader2 className="h-4 w-4 animate-spin text-[var(--ms-accent)]" />}
                 </button>
               );
             })

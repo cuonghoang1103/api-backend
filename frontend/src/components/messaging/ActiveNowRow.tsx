@@ -95,13 +95,13 @@ export default function ActiveNowRow() {
                 ) : (
                   <div
                     className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-bold text-white"
-                    style={{ background: 'linear-gradient(135deg, #06B6D4, #6366F1)' }}
+                    style={{ background: 'var(--ms-brand)' }}
                   >
                     {name.charAt(0).toUpperCase()}
                   </div>
                 )}
                 <span
-                  className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-emerald-400 ring-2 ring-[#0a0a14] shadow-[0_0_8px_rgba(16,185,129,0.4)]"
+                  className="absolute bottom-0 right-0 h-3.5 w-3.5 rounded-full bg-[var(--ms-online)] ring-2 ring-[var(--ms-bg)] shadow-[0_0_8px_rgba(16,185,129,0.4)]"
                   title="Đang hoạt động"
                 />
               </div>

@@ -185,7 +185,7 @@ export default function ThreadHeaderMenu({
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((s) => !s)}
-        className="rounded-lg p-2 text-text-muted transition-colors hover:bg-white/[0.06] hover:text-text-primary"
+        className="rounded-lg p-2 text-text-muted transition-colors hover:bg-[var(--ms-fill-2)] hover:text-text-primary"
         aria-label="Mở tuỳ chọn cuộc trò chuyện"
         title="Tuỳ chọn"
       >
@@ -199,7 +199,7 @@ export default function ThreadHeaderMenu({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.97 }}
             transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute right-0 top-full z-30 mt-1 w-72 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0a0a] p-1.5 shadow-[0_12px_48px_rgba(0,0,0,0.9),0_0_0_1px_rgba(0,0,0,0.6)] [backdrop-filter:none] [-webkit-backdrop-filter:none]"
+            className="absolute right-0 top-full z-30 mt-1 w-72 overflow-hidden rounded-2xl border border-[var(--ms-line)] bg-[var(--ms-menu)] p-1.5 shadow-[var(--ms-menu-shadow)] [backdrop-filter:none] [-webkit-backdrop-filter:none]"
           >
             {panel === 'main' && (
               <div className="space-y-0.5">
@@ -220,7 +220,7 @@ export default function ThreadHeaderMenu({
                   <MenuItem icon={ShieldOff} label="Bỏ chặn người dùng" onClick={handleUnblock} />
                 )}
                 <MenuItem icon={Archive} label="Lưu trữ" onClick={handleArchive} />
-                <div className="my-1 border-t border-white/[0.06]" />
+                <div className="my-1 border-t border-[var(--ms-line)]" />
                 <MenuItem icon={Trash2} label="Xoá cuộc trò chuyện" tone="danger" onClick={() => setPanel('delete')} />
                 {peer && !requireAuth() && (
                   <MenuItem icon={Flag} label="Báo cáo" tone="danger" onClick={() => setPanel('report')} />
@@ -234,11 +234,11 @@ export default function ThreadHeaderMenu({
                 <MenuItem icon={Clock} label="1 giờ" onClick={() => handleMuteFor(60)} />
                 <MenuItem icon={Clock} label="8 giờ" onClick={() => handleMuteFor(480)} />
                 <MenuItem icon={Clock} label="24 giờ" onClick={() => handleMuteFor(1440)} />
-                <div className="my-1 border-t border-white/[0.06]" />
+                <div className="my-1 border-t border-[var(--ms-line)]" />
                 <MenuItem icon={BellOff} label="Cho đến khi tôi bật lại" tone="warning" onClick={() => handleMuteFor(null)} />
                 {isMuted && (
                   <>
-                    <div className="my-1 border-t border-white/[0.06]" />
+                    <div className="my-1 border-t border-[var(--ms-line)]" />
                     <MenuItem icon={Bell} label="Bật thông báo" onClick={() => handleMuteFor(0)} />
                   </>
                 )}
@@ -297,9 +297,9 @@ function MenuItem({
       onClick={onClick}
       className={cn(
         'flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13px] transition-colors',
-        tone === 'danger' && 'text-red-300 hover:bg-red-500/15',
-        tone === 'warning' && 'text-amber-300 hover:bg-amber-500/15',
-        tone === 'default' && 'text-text-secondary hover:bg-white/[0.06] hover:text-text-primary',
+        tone === 'danger' && 'text-[var(--ms-danger)] hover:bg-red-500/15',
+        tone === 'warning' && 'text-amber-600 hover:bg-amber-500/15',
+        tone === 'default' && 'text-text-secondary hover:bg-[var(--ms-fill-2)] hover:text-text-primary',
       )}
     >
       <Icon className="h-4 w-4 shrink-0" />
@@ -322,7 +322,7 @@ function SubPanel({
     <div className="space-y-0.5">
       <button
         onClick={onBack}
-        className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted transition-colors hover:bg-white/[0.04]"
+        className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted transition-colors hover:bg-[var(--ms-fill-2)]"
       >
         <ChevronRight className="h-3 w-3 rotate-180" />
         <span>{title}</span>
@@ -350,13 +350,13 @@ function ConfirmBlock({
       <div className="flex gap-2 pt-1">
         <button
           onClick={onBack}
-          className="flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[12px] text-text-secondary transition-colors hover:bg-white/[0.08]"
+          className="flex-1 rounded-lg border border-[var(--ms-line)] bg-[var(--ms-fill-1)] px-3 py-1.5 text-[12px] text-text-secondary transition-colors hover:bg-[var(--ms-fill-3)]"
         >
           Huỷ
         </button>
         <button
           onClick={onConfirm}
-          className="flex-1 rounded-lg border border-amber-500/30 bg-amber-500/20 px-3 py-1.5 text-[12px] font-semibold text-amber-200 transition-colors hover:bg-amber-500/30"
+          className="flex-1 rounded-lg border border-amber-500/30 bg-amber-500/20 px-3 py-1.5 text-[12px] font-semibold text-amber-600 transition-colors hover:bg-amber-500/30"
         >
           Chặn
         </button>
@@ -383,13 +383,13 @@ function ConfirmDelete({
       <div className="flex gap-2 pt-1">
         <button
           onClick={onBack}
-          className="flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[12px] text-text-secondary transition-colors hover:bg-white/[0.08]"
+          className="flex-1 rounded-lg border border-[var(--ms-line)] bg-[var(--ms-fill-1)] px-3 py-1.5 text-[12px] text-text-secondary transition-colors hover:bg-[var(--ms-fill-3)]"
         >
           Huỷ
         </button>
         <button
           onClick={onConfirm}
-          className="flex-1 rounded-lg border border-red-500/30 bg-red-500/20 px-3 py-1.5 text-[12px] font-semibold text-red-200 transition-colors hover:bg-red-500/30"
+          className="flex-1 rounded-lg border border-red-500/30 bg-red-500/20 px-3 py-1.5 text-[12px] font-semibold text-[var(--ms-danger)] transition-colors hover:bg-red-500/30"
         >
           Xoá
         </button>
@@ -419,7 +419,7 @@ function ReportForm({
     <div className="space-y-2.5 p-2">
       <button
         onClick={onBack}
-        className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted transition-colors hover:bg-white/[0.04]"
+        className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-[11px] font-semibold uppercase tracking-wider text-text-muted transition-colors hover:bg-[var(--ms-fill-2)]"
       >
         <ChevronRight className="h-3 w-3 rotate-180" />
         <span>Báo cáo {peerName}</span>
@@ -441,8 +441,8 @@ function ReportForm({
               className={cn(
                 'rounded-lg border px-2 py-1.5 text-[11.5px] transition-colors',
                 category === opt.v
-                  ? 'border-cyan-500/40 bg-cyan-500/15 text-cyan-200'
-                  : 'border-white/[0.06] bg-white/[0.02] text-text-secondary hover:bg-white/[0.05]',
+                  ? 'border-[var(--ms-accent)] bg-[var(--ms-accent-soft)] text-[var(--ms-accent)]'
+                  : 'border-[var(--ms-line)] bg-[var(--ms-fill-1)] text-text-secondary hover:bg-[var(--ms-fill-2)]',
               )}
             >
               {opt.l}
@@ -456,8 +456,8 @@ function ReportForm({
           value={reason}
           onChange={(e) => onReasonChange(e.target.value)}
           maxLength={200}
-          placeholder="Describe the issue..."
-          className="w-full resize-none rounded-lg border border-white/[0.06] bg-white/[0.03] p-2 text-[12px] text-text-primary placeholder:text-text-muted focus:border-cyan-500/40 focus:outline-none"
+          placeholder="Mô tả vấn đề…"
+          className="w-full resize-none rounded-lg border border-[var(--ms-line)] bg-[var(--ms-fill-1)] p-2 text-[12px] text-text-primary placeholder:text-text-muted focus:border-[var(--ms-accent)] focus:outline-none"
           rows={3}
         />
         <p className="px-1 text-right text-[10px] text-text-muted">{reason.length}/200</p>
@@ -465,13 +465,13 @@ function ReportForm({
       <div className="flex gap-2 pt-1">
         <button
           onClick={onBack}
-          className="flex-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[12px] text-text-secondary transition-colors hover:bg-white/[0.08]"
+          className="flex-1 rounded-lg border border-[var(--ms-line)] bg-[var(--ms-fill-1)] px-3 py-1.5 text-[12px] text-text-secondary transition-colors hover:bg-[var(--ms-fill-3)]"
         >
           Huỷ
         </button>
         <button
           onClick={onConfirm}
-          className="flex-1 rounded-lg border border-red-500/30 bg-red-500/20 px-3 py-1.5 text-[12px] font-semibold text-red-200 transition-colors hover:bg-red-500/30"
+          className="flex-1 rounded-lg border border-red-500/30 bg-red-500/20 px-3 py-1.5 text-[12px] font-semibold text-[var(--ms-danger)] transition-colors hover:bg-red-500/30"
         >
           Gửi báo cáo
         </button>

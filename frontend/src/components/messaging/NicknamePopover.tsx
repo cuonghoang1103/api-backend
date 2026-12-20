@@ -79,8 +79,8 @@ export default function NicknamePopover({
         className={cn(
           'flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-medium transition-colors',
           peerAlias
-            ? 'bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
-            : 'text-text-muted hover:bg-white/[0.06] hover:text-text-secondary',
+            ? 'bg-amber-500/15 text-amber-600 hover:bg-amber-500/25'
+            : 'text-text-muted hover:bg-[var(--ms-fill-2)] hover:text-text-secondary',
           disabled && 'cursor-not-allowed opacity-50',
         )}
         title={peerAlias ? `Biệt danh: ${peerAlias}` : 'Đặt biệt danh cho người này'}
@@ -95,13 +95,13 @@ export default function NicknamePopover({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.95 }}
             transition={{ duration: 0.12 }}
-            className="absolute right-0 top-7 z-30 w-64 rounded-xl border border-white/10 bg-[#0a0a14]/95 p-3 shadow-2xl backdrop-blur"
+            className="absolute right-0 top-7 z-30 w-64 rounded-xl border border-[var(--ms-line)] bg-[var(--ms-menu)] p-3 shadow-2xl"
           >
             <div className="mb-2 flex items-center justify-between">
               <p className="text-[11px] font-semibold text-text-primary">Biệt danh trong cuộc trò chuyện</p>
               <button
                 onClick={() => setOpen(false)}
-                className="rounded p-0.5 text-text-muted hover:bg-white/[0.06] hover:text-text-primary"
+                className="rounded p-0.5 text-text-muted hover:bg-[var(--ms-fill-2)] hover:text-text-primary"
                 aria-label="Đóng"
               >
                 <X className="h-3 w-3" />
@@ -119,8 +119,8 @@ export default function NicknamePopover({
                 if (e.key === 'Escape') setOpen(false);
               }}
               maxLength={100}
-              placeholder="Nickname..."
-              className="w-full rounded-md border border-white/10 bg-white/[0.04] px-2 py-1.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-cyan-500/40 focus:outline-none"
+              placeholder="Biệt danh…"
+              className="w-full rounded-md border border-[var(--ms-line)] bg-[var(--ms-fill-1)] px-2 py-1.5 text-[12px] text-text-primary placeholder:text-text-muted focus:border-[var(--ms-accent)] focus:outline-none"
               autoFocus
             />
             <div className="mt-2 flex items-center justify-between gap-1.5">
@@ -128,7 +128,7 @@ export default function NicknamePopover({
                 <button
                   onClick={handleClear}
                   disabled={saving}
-                  className="rounded-md px-2 py-1 text-[10px] font-medium text-red-300 hover:bg-red-500/15 disabled:opacity-50"
+                  className="rounded-md px-2 py-1 text-[10px] font-medium text-[var(--ms-danger)] hover:bg-red-500/15 disabled:opacity-50"
                 >
                   Xoá
                 </button>
@@ -136,14 +136,14 @@ export default function NicknamePopover({
               <div className="flex flex-1 justify-end gap-1.5">
                 <button
                   onClick={() => setOpen(false)}
-                  className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-1 text-[10px] text-text-secondary hover:bg-white/[0.08]"
+                  className="rounded-md border border-[var(--ms-line)] bg-[var(--ms-fill-1)] px-2 py-1 text-[10px] text-text-secondary hover:bg-[var(--ms-fill-3)]"
                 >
                   Huỷ
                 </button>
                 <button
                   onClick={handleSave}
                   disabled={saving || value.trim() === (peerAlias ?? '')}
-                  className="flex items-center gap-1 rounded-md bg-cyan-500/80 px-2 py-1 text-[10px] font-semibold text-white hover:bg-cyan-500 disabled:opacity-50"
+                  className="flex items-center gap-1 rounded-md bg-[var(--ms-accent)] px-2 py-1 text-[10px] font-semibold text-white hover:opacity-90 disabled:opacity-50"
                 >
                   <Check className="h-3 w-3" />
                   Lưu

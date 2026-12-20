@@ -1,8 +1,23 @@
 'use client';
 
+/**
+ * Ô soạn tin kiểu Messenger — dùng cho trang /messages VÀ khung chat nổi
+ * (truyền `threadId` + `gon`), nên hai nơi có cùng tính năng: trả lời, dán ảnh,
+ * kéo-thả tệp, nhãn dán, GIF, emoji, tin thoại, nút cảm xúc nhanh.
+ *
+ *   [🎤] [⊕ tệp] [🖼 ảnh] [nhãn dán] [GIF]  ( Aa ……………… 😊 )  [👍 | ➤]
+ *
+ * Đang gõ chữ ⇒ bốn nút bên trái thu lại thành một nút ›, ô chữ rộng ra (như
+ * Messenger). Ô trống ⇒ nút cảm xúc nhanh (mặc định 👍, đổi trong "Tuỳ chỉnh
+ * đoạn chat"); có chữ/tệp ⇒ nút gửi. Enter gửi, Shift+Enter xuống dòng.
+ *
+ * ⚠️ Nhãn trợ năng của các nút do bộ kiểm app desktop chốt
+ * (`desktop/src/renderer/features/messages/gan.test.tsx`): "Đính kèm…",
+ * "Emoji", "Nhãn dán", "GIF", "…thoại" — mỗi nhãn đúng MỘT phần tử.
+ */
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Send, Paperclip, X, Loader2, FileText, Reply, Smile, Film, Sticker, Mic, Trash2 } from 'lucide-react';
 import { useMessagingStore } from '@/store/messagingStore';
+import { useAuthStore } from '@/store/authStore';
 import { messagingApi } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
@@ -11,6 +26,11 @@ import GifPicker from './GifPicker';
 import StickerPicker from './StickerPicker';
 import { dongHo, GIAY_TOI_DA, useGhiAm } from './useGhiAm';
 import { kiemTepGui } from '@/lib/tinNhan/tepDinhKem';
+import { useTuyChinhHoiThoai } from '@/lib/tinNhan/chuDe';
+import { cn } from '@/lib/utils';
+import {
+  CaretRight, FileText, Gif, Image as IconAnh, Microphone, PaperPlaneRight, PlusCircle, Smiley, Sticker, ThumbsUp, Trash, X,
+} from './bieuTuong';
 
 type ActivePicker = 'emoji' | 'gif' | 'sticker' | null;
 
@@ -30,18 +50,37 @@ const MAX_FILES = 5;
    (chặn tệp chạy được theo đuôi + trần cỡ) ở `lib/tinNhan/tepDinhKem.ts`; máy chủ
    kiểm lại y hệt và quyết Content-Type + buộc tải về. */
 
-export default function MessageInput({ disabled = false }: { disabled?: boolean }) {
-  const store = useMessagingStore();
-  const threadId = store.currentThreadId!;
-  const replyTo = useMessagingStore((s) => s.replyTo);
+export default function MessageInput({
+  disabled = false,
+  threadId: threadIdProp,
+  gon = false,
+  tuDongFocus = false,
+}: {
+  disabled?: boolean;
+  /** Khung chat nổi truyền hội thoại của nó; trang chính dùng hội thoại đang mở. */
+  threadId?: number;
+  gon?: boolean;
+  tuDongFocus?: boolean;
+}) {
+  const currentThreadId = useMessagingStore((s) => s.currentThreadId);
+  const threadId = (threadIdProp ?? currentThreadId)!;
+  const replyToAll = useMessagingStore((s) => s.replyTo);
+  const replyTo = replyToAll && replyToAll.threadId === threadId ? replyToAll : null;
   const setReplyTo = useMessagingStore((s) => s.setReplyTo);
+  const { camXuc } = useTuyChinhHoiThoai(threadId);
+  const myId = useAuthStore((s) => s.user?.id);
   const [text, setText] = useState('');
   const [pending, setPending] = useState<PendingAttachment[]>([]);
   const [sending, setSending] = useState(false);
   const [dragOver, setDragOver] = useState(false);
   const [activePicker, setActivePicker] = useState<ActivePicker>(null);
+  const [moRong, setMoRong] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const anhInputRef = useRef<HTMLInputElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const emojiRef = useRef<HTMLButtonElement>(null);
+  const gifRef = useRef<HTMLButtonElement>(null);
+  const stickerRef = useRef<HTMLButtonElement>(null);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -52,21 +91,32 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (tuDongFocus) window.setTimeout(() => textareaRef.current?.focus(), 200);
+  }, [tuDongFocus]);
+
+  // Bấm "Trả lời" ⇒ đưa con trỏ vào ô soạn ngay (Messenger).
+  useEffect(() => {
+    if (replyTo) textareaRef.current?.focus();
+  }, [replyTo]);
+
   // Auto-resize textarea
   useEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
-  }, [text]);
+    el.style.height = `${Math.min(el.scrollHeight, gon ? 96 : 132)}px`;
+  }, [text, gon]);
 
-  const handlePickFiles = () => fileInputRef.current?.click();
+  const coChu = text.trim().length > 0;
+  useEffect(() => { if (!coChu) setMoRong(false); }, [coChu]);
 
   const ingestFiles = useCallback(async (files: FileList | File[]) => {
     const list = Array.from(files);
+    let dem = pending.length;
     for (const file of list) {
-      if (pending.length >= MAX_FILES) {
-        toast.error(`Tối đa ${MAX_FILES} file mỗi tin nhắn`);
+      if (dem >= MAX_FILES) {
+        toast.error(`Tối đa ${MAX_FILES} tệp mỗi tin nhắn`);
         break;
       }
       const kiem = kiemTepGui(file);
@@ -74,6 +124,7 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
         toast.error(kiem.lyDo);
         continue;
       }
+      dem += 1;
       const id = `${file.name}-${file.size}-${Date.now()}-${Math.random()}`;
       const previewUrl = file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined;
       const entry: PendingAttachment = { id, file, previewUrl, uploading: true };
@@ -86,19 +137,19 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
         );
       } catch (e: any) {
         setPending((p) =>
-          p.map((x) => (x.id === id ? { ...x, uploading: false, error: 'Upload thất bại' } : x)),
+          p.map((x) => (x.id === id ? { ...x, uploading: false, error: 'Tải lên thất bại' } : x)),
         );
         // Nói rõ máy chủ từ chối vì sao (tệp chạy được, quá cỡ…) thay vì "thất bại" chung chung.
         const lyDo = e?.response?.data?.message ?? e?.userFriendlyMessage;
-        toast.error(`${file.name}: ${typeof lyDo === 'string' && lyDo ? lyDo : 'upload thất bại'}`);
+        toast.error(`${file.name}: ${typeof lyDo === 'string' && lyDo ? lyDo : 'tải lên thất bại'}`);
       }
     }
   }, [pending.length]);
 
-  const handleFiles = async (files: FileList | null) => {
+  const handleFiles = async (files: FileList | null, input?: HTMLInputElement | null) => {
     if (!files) return;
     await ingestFiles(files);
-    if (fileInputRef.current) fileInputRef.current.value = '';
+    if (input) input.value = '';
   };
 
   const handleRemove = (id: string) => {
@@ -146,25 +197,25 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
     await ingestFiles(files);
   };
 
+  const setTyping = (on: boolean) => useMessagingStore.getState().setTyping(threadId, on);
+
   const handleTextChange = (v: string) => {
     setText(v);
     if (v.length > 0) {
-      store.setTyping(threadId, true);
+      setTyping(true);
       if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
-      typingTimerRef.current = setTimeout(() => store.setTyping(threadId, false), 3000);
+      typingTimerRef.current = setTimeout(() => setTyping(false), 3000);
     } else {
-      store.setTyping(threadId, false);
+      setTyping(false);
     }
   };
 
   const ghi = useGhiAm();
 
   /**
-   * Dừng ghi rồi GỬI NGAY, không đưa vào hàng đính kèm.
-   *
-   * Khác với tệp thường có chủ đích: một tin thoại là một tin nhắn trọn vẹn,
-   * không phải thứ người ta muốn kèm thêm chữ. Bắt họ bấm ghi → chờ tải →
-   * bấm gửi là ba nhịp cho một việc đáng lẽ một nhịp.
+   * Dừng ghi rồi GỬI NGAY, không đưa vào hàng đính kèm: một tin thoại là một
+   * tin nhắn trọn vẹn — bắt người dùng ghi → chờ tải → bấm gửi là ba nhịp cho
+   * một việc đáng lẽ một nhịp.
    */
   const guiThoai = async () => {
     const tep = await ghi.ketThuc();
@@ -174,9 +225,29 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
       const res = await messagingApi.uploadAttachment(tep);
       const fileId = res.data.data?.fileId;
       if (!fileId) throw new Error('Máy chủ không trả về mã tệp.');
-      await store.sendMessage(threadId, '', [fileId], replyTo?.id ?? null);
+      await useMessagingStore.getState().sendMessage(threadId, '', [fileId], replyTo?.id ?? null);
+      if (replyTo) setReplyTo(null);
     } catch (e: any) {
       toast.error(e?.userFriendlyMessage ?? e?.message ?? 'Gửi tin thoại thất bại');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const guiNoiDung = async (noiDung: string, fileIds: number[]) => {
+    const parentMessageId = replyTo?.id ?? null;
+    setSending(true);
+    try {
+      await useMessagingStore.getState().sendMessage(
+        threadId,
+        noiDung,
+        fileIds.length ? fileIds : undefined,
+        parentMessageId,
+      );
+      return true;
+    } catch (e: any) {
+      toast.error(e?.userFriendlyMessage ?? e?.message ?? 'Gửi thất bại');
+      return false;
     } finally {
       setSending(false);
     }
@@ -187,26 +258,27 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
     const fileIds = pending.filter((p) => p.fileId).map((p) => p.fileId!);
     if (!trimmed && fileIds.length === 0) return;
     if (sending) return;
-
-    const parentMessageId = replyTo?.id ?? null;
-    setSending(true);
-    try {
-      await store.sendMessage(
-        threadId,
-        trimmed,
-        fileIds.length ? fileIds : undefined,
-        parentMessageId,
-      );
-      setText('');
-      pending.forEach((p) => p.previewUrl && URL.revokeObjectURL(p.previewUrl));
-      setPending([]);
-      if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
-      store.setTyping(threadId, false);
-    } catch (e: any) {
-      toast.error(e?.userFriendlyMessage ?? e?.message ?? 'Gửi thất bại');
-    } finally {
-      setSending(false);
+    // Xoá ô NGAY (lạc quan) — gửi hỏng thì trả chữ lại.
+    const giuChu = text;
+    const giuTep = pending;
+    setText('');
+    setPending([]);
+    if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
+    setTyping(false);
+    const ok = await guiNoiDung(trimmed, fileIds);
+    if (ok) {
+      giuTep.forEach((p) => p.previewUrl && URL.revokeObjectURL(p.previewUrl));
+      if (replyTo) setReplyTo(null);
+    } else {
+      setText(giuChu);
+      setPending(giuTep);
     }
+  };
+
+  const guiCamXucNhanh = async () => {
+    if (disabled || sending) return;
+    const ok = await guiNoiDung(camXuc, []);
+    if (ok && replyTo) setReplyTo(null);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -216,7 +288,9 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
     if (e.nativeEvent.isComposing) return;
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      handleSend();
+      void handleSend();
+    } else if (e.key === 'Escape' && replyTo) {
+      setReplyTo(null);
     }
   };
 
@@ -241,7 +315,8 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
     if (disabled) return;
     setActivePicker(null);
     try {
-      await store.sendMessage(threadId, '', undefined, null, undefined, { url, kind });
+      await useMessagingStore.getState().sendMessage(threadId, '', undefined, replyTo?.id ?? null, undefined, { url, kind });
+      if (replyTo) setReplyTo(null);
     } catch (e: any) {
       toast.error(e?.userFriendlyMessage ?? e?.message ?? 'Gửi thất bại');
     }
@@ -250,115 +325,113 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
   const togglePicker = (p: ActivePicker) => setActivePicker((cur) => (cur === p ? null : p));
 
   const hasReadyAttachments = pending.some((p) => p.fileId);
-  const hasContent = text.trim().length > 0 || hasReadyAttachments;
+  const hasContent = coChu || hasReadyAttachments;
+  const hienNut = !coChu || moRong;
+  const nut = cn(
+    'flex shrink-0 items-center justify-center rounded-full text-[var(--ms-accent)] transition-colors hover:bg-[var(--ms-fill-2)] disabled:cursor-not-allowed disabled:opacity-40',
+    gon ? 'h-8 w-8' : 'h-9 w-9',
+  );
+  const co = gon ? 20 : 22;
+  const tenTraLoi = replyTo
+    ? replyTo.senderId === myId ? 'chính mình' : (replyTo.sender?.displayName ?? replyTo.sender?.username ?? 'người kia')
+    : '';
 
   return (
-    // Slightly elevated bar so it feels like an "input dock" rather
-    // than a divider. The linear-gradient gives a sense of light
-    // coming from the top, matching the ThreadHeader above.
     <div
-      // pb-[max(...)] keeps the composer above the iPhone home indicator
-      // when the mobile chat renders as a full-screen fixed overlay; on
-      // md+ the env() resolves to 0 so the normal p-3 applies.
-      className="relative shrink-0 border-t border-white/[0.04] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:pb-3"
-      style={{
-        background:
-          'linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.25) 100%)',
-      }}
+      // pb-[max(...)] giữ ô soạn trên vạch Home của iPhone khi khung chat mobile
+      // phủ toàn màn hình; md+ thì env() = 0.
+      className={cn(
+        'relative shrink-0',
+        gon ? 'px-1.5 pb-2 pt-1.5' : 'px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:pb-3',
+      )}
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
+      data-testid="composer"
     >
-      {/* Media pickers — anchored above the input bar */}
-      <EmojiPickerPopover open={activePicker === 'emoji'} onClose={() => setActivePicker(null)} onPick={(e) => insertEmoji(e)} />
-      <GifPicker open={activePicker === 'gif'} onClose={() => setActivePicker(null)} onPick={(url) => sendMedia(url, 'gif')} />
-      <StickerPicker open={activePicker === 'sticker'} onClose={() => setActivePicker(null)} onPick={(url) => sendMedia(url, 'sticker')} />
-      {/* Reply strip — shown when replying to a message */}
+      {/* Bảng chọn — neo vào nút, vẽ qua portal (không bị khung chat nổi cắt). */}
+      <EmojiPickerPopover open={activePicker === 'emoji'} anchorRef={emojiRef} onClose={() => setActivePicker(null)} onPick={(e) => insertEmoji(e)} />
+      <GifPicker open={activePicker === 'gif'} anchorRef={gifRef} onClose={() => setActivePicker(null)} onPick={(url) => sendMedia(url, 'gif')} />
+      <StickerPicker open={activePicker === 'sticker'} anchorRef={stickerRef} onClose={() => setActivePicker(null)} onPick={(url) => sendMedia(url, 'sticker')} />
+
+      {/* Đang trả lời — như Messenger: "Đang trả lời X" + trích ngắn + nút đóng. */}
       <AnimatePresence>
         {replyTo && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mb-2 flex items-center gap-2 rounded-xl border border-cyan-500/20 bg-cyan-500/[0.06] px-3 py-2"
+            className="overflow-hidden"
           >
-            <Reply className="h-3.5 w-3.5 shrink-0 text-cyan-400" />
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-semibold text-cyan-400">
-                {replyTo.sender.displayName ?? replyTo.sender.username}
-              </p>
-              <p className="truncate text-[11px] text-text-muted">
-                {replyTo.content || '📎 Tệp đính kèm'}
-              </p>
+            <div className="mb-2 flex items-start gap-2 border-b border-[var(--ms-line)] px-1 pb-2">
+              <div className="min-w-0 flex-1">
+                <p className="text-[13px] text-text-primary">
+                  Đang trả lời <span className="font-semibold">{tenTraLoi}</span>
+                </p>
+                <p className="truncate text-[12px] text-text-muted">
+                  {replyTo.content || (replyTo.mediaKind === 'sticker' ? 'Nhãn dán' : replyTo.mediaKind ? 'GIF' : 'Tệp đính kèm')}
+                </p>
+              </div>
+              <button
+                onClick={() => setReplyTo(null)}
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-text-muted hover:bg-[var(--ms-fill-2)] hover:text-text-primary"
+                aria-label="Huỷ trả lời"
+              >
+                <X size={16} weight="bold" />
+              </button>
             </div>
-            <button
-              onClick={() => setReplyTo(null)}
-              className="shrink-0 rounded p-0.5 text-text-muted hover:text-text-primary"
-              aria-label="Huỷ trả lời"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Drag overlay */}
+      {/* Lớp thả tệp */}
       <AnimatePresence>
         {dragOver && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-cyan-500/60 bg-cyan-500/10 backdrop-blur-sm"
-            style={{ position: 'absolute', inset: '0.5rem' }}
+            className="pointer-events-none absolute inset-1.5 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-[var(--ms-accent)] bg-[var(--ms-bg)]"
           >
-            <p className="text-sm font-medium text-cyan-300">Thả file để đính kèm</p>
+            <p className="text-[14px] font-semibold text-[var(--ms-accent)]">Thả tệp vào đây để gửi</p>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Pending attachments strip */}
+      {/* Tệp chờ gửi */}
       <AnimatePresence>
         {pending.length > 0 && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="mb-2 flex flex-wrap gap-2"
+            className="mb-2 flex gap-2 overflow-x-auto px-1 pt-1"
           >
             {pending.map((p) => (
-              <div
-                key={p.id}
-                className="group relative flex items-center gap-1.5 overflow-hidden rounded-lg border border-white/[0.08] bg-white/[0.04] p-1.5 text-[11px]"
-              >
-                {p.uploading ? (
-                  <div className="flex h-12 w-12 items-center justify-center rounded bg-white/[0.04]">
-                    <Loader2 className="h-4 w-4 animate-spin text-cyan-400" />
-                  </div>
-                ) : p.error ? (
-                  <div className="flex h-12 w-12 items-center justify-center rounded bg-red-500/10">
-                    <X className="h-4 w-4 text-red-400" />
-                  </div>
-                ) : p.previewUrl ? (
+              <div key={p.id} className="relative shrink-0" title={p.file.name}>
+                {p.previewUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={p.previewUrl} alt="" className="h-12 w-12 rounded object-cover" />
+                  <img src={p.previewUrl} alt={p.file.name} className={cn('h-14 w-14 rounded-xl object-cover', (p.uploading || p.error) && 'opacity-50')} />
                 ) : (
-                  <div className="flex h-12 w-12 items-center justify-center rounded bg-white/[0.04]">
-                    <FileText className="h-5 w-5 text-text-muted" />
+                  <div className={cn('flex h-14 w-[140px] items-center gap-2 rounded-xl bg-[var(--ms-fill-2)] px-2.5', p.error && 'opacity-60')}>
+                    <FileText size={20} className="shrink-0 text-text-muted" />
+                    <div className="min-w-0">
+                      <p className="truncate text-[12px] font-semibold text-text-primary">{p.file.name}</p>
+                      <p className="text-[11px] text-text-muted">{p.error ? <span className="text-[var(--ms-danger)]">{p.error}</span> : formatBytes(p.file.size)}</p>
+                    </div>
                   </div>
                 )}
-                <div className="min-w-0 max-w-[140px] pr-4">
-                  <p className="truncate text-text-primary">{p.file.name}</p>
-                  <p className="text-[10px] text-text-muted">
-                    {p.error ? <span className="text-red-400">{p.error}</span> : formatBytes(p.file.size)}
-                  </p>
-                </div>
+                {p.uploading && (
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-[var(--ms-accent)] border-t-transparent" />
+                  </span>
+                )}
                 <button
                   onClick={() => handleRemove(p.id)}
-                  className="absolute right-1 top-1 rounded p-0.5 text-text-muted transition-colors hover:bg-white/[0.08] hover:text-red-400"
-                  aria-label="Bỏ file"
+                  className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--ms-menu)] text-text-secondary shadow ring-1 ring-[var(--ms-line)] hover:text-text-primary"
+                  aria-label="Bỏ tệp"
                 >
-                  <X className="h-3 w-3" />
+                  <X size={11} weight="bold" />
                 </button>
               </div>
             ))}
@@ -366,131 +439,168 @@ export default function MessageInput({ disabled = false }: { disabled?: boolean 
         )}
       </AnimatePresence>
 
-      {/* ── Single unified input "pill" ──
-          Paperclip on the left, textarea in the middle, send button
-          embedded on the right edge of the same rounded container.
-          The send button is INSIDE the input shape, not a sibling —
-          this is the iOS Messages pattern: a single shape that
-          contains the field, with a small action area glued to the
-          trailing edge. */}
-      {/* Dải "đang ghi". Thay chỗ ô gõ chữ thay vì đè lên nó: đang ghi âm thì
-          gõ chữ không có nghĩa gì, và để cả hai cùng hiện chỉ làm người dùng
-          phân vân xem cái nào sẽ được gửi. */}
-      {ghi.trangThai !== 'roi' && (
-        <div className="mb-2 flex items-center gap-3 rounded-2xl border border-red-500/20 bg-red-500/[0.07] px-3 py-2.5">
-          <span className="relative flex h-2.5 w-2.5 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-70" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-red-500" />
-          </span>
-          <span className="text-[13px] font-medium text-text-primary">
-            {ghi.trangThai === 'dang-xu-ly' ? 'Đang xử lý…' : 'Đang ghi'}
-          </span>
-          <span className="font-mono text-[13px] tabular-nums text-text-secondary">
-            {dongHo(ghi.giay)} <span className="opacity-50">/ {dongHo(GIAY_TOI_DA)}</span>
-          </span>
-          <div className="flex-1" />
+      {ghi.loi && <p className="mb-1.5 px-1 text-[12.5px] text-[var(--ms-danger)]">{ghi.loi}</p>}
+
+      <input ref={fileInputRef} type="file" className="hidden" multiple onChange={(e) => handleFiles(e.target.files, e.target)} />
+      <input ref={anhInputRef} type="file" className="hidden" multiple accept="image/*,video/*" onChange={(e) => handleFiles(e.target.files, e.target)} />
+
+      {/* Đang ghi âm: thay cả hàng bằng thanh ghi (huỷ · đồng hồ · gửi). */}
+      {ghi.trangThai !== 'roi' ? (
+        <div className="flex items-center gap-1.5">
+          <button type="button" onClick={ghi.huy} className={nut} aria-label="Huỷ ghi âm" title="Huỷ ghi âm">
+            <Trash size={co - 2} />
+          </button>
+          <div className="flex h-9 min-w-0 flex-1 items-center gap-2.5 rounded-full px-3 text-white" style={{ background: 'var(--ms-own)' }}>
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-70" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-white" />
+            </span>
+            <span className="text-[13px] font-semibold tabular-nums">{ghi.trangThai === 'dang-xu-ly' ? 'Đang xử lý…' : dongHo(ghi.giay)}</span>
+            <span className="ml-auto truncate text-[11px] opacity-80">tối đa {dongHo(GIAY_TOI_DA)}</span>
+          </div>
           <button
             type="button"
-            onClick={ghi.huy}
-            className="rounded-xl p-2 text-text-secondary transition-colors hover:bg-white/[0.06] hover:text-red-400"
-            aria-label="Huỷ ghi âm"
-            title="Huỷ ghi âm"
+            onClick={() => void guiThoai()}
+            disabled={sending || ghi.trangThai === 'dang-xu-ly'}
+            className={nut}
+            aria-label="Gửi tin thoại"
+            title="Gửi tin thoại"
           >
-            <Trash2 className="h-[18px] w-[18px]" strokeWidth={1.75} />
+            <PaperPlaneRight size={co} weight="fill" />
           </button>
         </div>
-      )}
-      {ghi.loi && (
-        <p className="mb-2 text-[12.5px] text-red-400">{ghi.loi}</p>
-      )}
+      ) : (
+        <div className="flex items-end gap-0.5">
+          {hienNut ? (
+            <>
+              <button
+                type="button"
+                onClick={() => void ghi.batDau()}
+                disabled={disabled || sending}
+                className={nut}
+                aria-label="Ghi tin thoại"
+                title="Ghi tin nhắn thoại"
+              >
+                <Microphone size={co} weight="fill" />
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={disabled}
+                className={nut}
+                aria-label="Đính kèm file"
+                title="Đính kèm tệp (hoặc kéo-thả, dán ảnh)"
+              >
+                <PlusCircle size={co} weight="fill" />
+              </button>
+              <button
+                type="button"
+                onClick={() => anhInputRef.current?.click()}
+                disabled={disabled}
+                className={nut}
+                aria-label="Gửi ảnh hoặc video"
+                title="Ảnh / video"
+              >
+                <IconAnh size={co} weight="fill" />
+              </button>
+              <button
+                ref={stickerRef}
+                type="button"
+                onClick={() => togglePicker('sticker')}
+                disabled={disabled}
+                className={nut}
+                aria-label="Nhãn dán"
+                title="Nhãn dán"
+              >
+                <Sticker size={co} weight="fill" />
+              </button>
+              {!gon && (
+                <button
+                  ref={gifRef}
+                  type="button"
+                  onClick={() => togglePicker('gif')}
+                  disabled={disabled}
+                  className={nut}
+                  aria-label="GIF"
+                  title="GIF"
+                >
+                  <Gif size={co + 2} weight="fill" />
+                </button>
+              )}
+            </>
+          ) : (
+            <button type="button" onClick={() => setMoRong(true)} className={nut} aria-label="Hiện thêm tuỳ chọn" title="Thêm">
+              <CaretRight size={co} weight="bold" />
+            </button>
+          )}
 
-      <div
-        className="flex items-end gap-1 rounded-2xl border border-white/[0.06] bg-white/[0.03] pl-1 pr-1 py-1 transition-colors focus-within:border-cyan-500/30 focus-within:bg-white/[0.05]"
-      >
-        <button
-          onClick={handlePickFiles}
-          disabled={disabled}
-          // The paperclip sits inside the input pill, not as a
-          // floating button. Slightly larger + 1.75 stroke gives the
-          // icon more "presence" so it reads as a real affordance
-          // rather than an afterthought.
-          className="shrink-0 rounded-xl p-2 text-text-secondary transition-colors hover:bg-white/[0.06] hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-40"
-          aria-label="Đính kèm file"
-          title="Đính kèm file (kéo-thả hoặc dán ảnh)"
-        >
-          <Paperclip className="h-[18px] w-[18px]" strokeWidth={1.75} />
-        </button>
-        <button
-          onClick={() => togglePicker('emoji')}
-          disabled={disabled}
-          className={`shrink-0 rounded-xl p-2 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40 ${activePicker === 'emoji' ? 'text-cyan-300' : 'text-text-secondary hover:text-text-primary'}`}
-          aria-label="Emoji"
-          title="Emoji"
-        >
-          <Smile className="h-[18px] w-[18px]" strokeWidth={1.75} />
-        </button>
-        <button
-          onClick={() => togglePicker('sticker')}
-          disabled={disabled}
-          className={`shrink-0 rounded-xl p-2 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40 ${activePicker === 'sticker' ? 'text-cyan-300' : 'text-text-secondary hover:text-text-primary'}`}
-          aria-label="Nhãn dán"
-          title="Nhãn dán"
-        >
-          <Sticker className="h-[18px] w-[18px]" strokeWidth={1.75} />
-        </button>
-        <button
-          onClick={() => togglePicker('gif')}
-          disabled={disabled}
-          className={`shrink-0 rounded-xl p-2 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40 ${activePicker === 'gif' ? 'text-cyan-300' : 'text-text-secondary hover:text-text-primary'}`}
-          aria-label="GIF"
-          title="GIF"
-        >
-          <Film className="h-[18px] w-[18px]" strokeWidth={1.75} />
-        </button>
-        <button
-          onClick={() => (ghi.trangThai === 'dang-ghi' ? void guiThoai() : void ghi.batDau())}
-          disabled={disabled || sending || ghi.trangThai === 'dang-xu-ly'}
-          className={`shrink-0 rounded-xl p-2 transition-colors hover:bg-white/[0.06] disabled:cursor-not-allowed disabled:opacity-40 ${ghi.trangThai === 'dang-ghi' ? 'text-red-400' : 'text-text-secondary hover:text-text-primary'}`}
-          aria-label={ghi.trangThai === 'dang-ghi' ? 'Gửi tin thoại' : 'Ghi tin thoại'}
-          title={ghi.trangThai === 'dang-ghi' ? 'Gửi tin thoại' : 'Ghi tin thoại'}
-        >
-          <Mic className="h-[18px] w-[18px]" strokeWidth={1.75} />
-        </button>
-        <input
-          ref={fileInputRef}
-          type="file"
-          className="hidden"
-          multiple
-          onChange={(e) => handleFiles(e.target.files)}
-        />
-        <textarea
-          ref={textareaRef}
-          rows={1}
-          value={text}
-          onChange={(e) => handleTextChange(e.target.value)}
-          onKeyDown={handleKeyDown}
-          onPaste={handlePaste}
-          disabled={disabled}
-          placeholder={disabled ? 'Connecting...' : 'Type a message...'}
-          className="min-h-[36px] max-h-[120px] flex-1 resize-none border-0 bg-transparent px-1.5 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
-          style={{ letterSpacing: '-0.003em', scrollbarWidth: 'thin' }}
-        />
-        <button
-          onClick={handleSend}
-          disabled={!hasContent || sending || disabled}
-          // Send button lives inside the input pill, on the right
-          // edge. The gradient matches the own-message bubble so the
-          // user has a consistent visual: "I write here → the message
-          // looks like this." Disabled state dims to 40% (matches the
-          // previous version) but we add a small scale on press so
-          // it has a tactile feel.
-          className="shrink-0 rounded-xl p-2 text-white transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-105 hover:opacity-95 active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:scale-100"
-          style={{ background: 'linear-gradient(135deg, #06B6D4, #6366F1)' }}
-          aria-label="Gửi"
-        >
-          {sending ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <Send className="h-[18px] w-[18px]" strokeWidth={2} />}
-        </button>
-      </div>
+          <div className={cn('ml-1 flex min-w-0 flex-1 items-end rounded-[20px] bg-[var(--ms-field)] pl-3 pr-1', gon ? 'min-h-[34px]' : 'min-h-[36px]')}>
+            <textarea
+              ref={textareaRef}
+              rows={1}
+              value={text}
+              onChange={(e) => handleTextChange(e.target.value)}
+              onKeyDown={handleKeyDown}
+              onPaste={handlePaste}
+              onFocus={() => coChu && setMoRong(false)}
+              disabled={disabled}
+              placeholder={disabled ? 'Đang kết nối…' : 'Aa'}
+              aria-label="Nhập tin nhắn"
+              className={cn(
+                'ms-cuon max-h-[132px] min-w-0 flex-1 resize-none border-0 bg-transparent py-[7px] text-base leading-[1.35] text-text-primary placeholder:text-text-muted focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 md:text-[15px]',
+              )}
+            />
+            {gon && (
+              <button
+                ref={gifRef}
+                type="button"
+                onClick={() => togglePicker('gif')}
+                disabled={disabled}
+                className="mb-[3px] flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--ms-accent)] hover:bg-[var(--ms-fill-2)] disabled:opacity-40"
+                aria-label="GIF"
+                title="GIF"
+              >
+                <Gif size={20} weight="fill" />
+              </button>
+            )}
+            <button
+              ref={emojiRef}
+              type="button"
+              onClick={() => togglePicker('emoji')}
+              disabled={disabled}
+              className="mb-[3px] flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[var(--ms-accent)] hover:bg-[var(--ms-fill-2)] disabled:opacity-40"
+              aria-label="Emoji"
+              title="Biểu tượng cảm xúc"
+            >
+              <Smiley size={20} weight="fill" />
+            </button>
+          </div>
+
+          {hasContent ? (
+            <button
+              type="button"
+              onClick={() => void handleSend()}
+              disabled={sending || disabled}
+              className={cn(nut, 'ml-0.5')}
+              aria-label="Gửi"
+              title="Gửi (Enter)"
+            >
+              <PaperPlaneRight size={co} weight="fill" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void guiCamXucNhanh()}
+              disabled={disabled || sending || pending.some((p) => p.uploading)}
+              className={cn(nut, 'ml-0.5 text-[22px] leading-none transition-transform active:scale-90')}
+              aria-label={`Gửi ${camXuc}`}
+              title={`Gửi ${camXuc}`}
+            >
+              {camXuc === '👍' ? <ThumbsUp size={co + 1} weight="fill" /> : <span className={gon ? 'text-[20px]' : 'text-[22px]'}>{camXuc}</span>}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

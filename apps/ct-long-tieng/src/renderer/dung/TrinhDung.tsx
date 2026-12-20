@@ -265,7 +265,7 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     if (!cu) return { duAn: null as unknown as DuAn, loi: 'Dự án chưa nạp xong.' };
     const r = thucHienLenh(cu, lenh, thoiLuong || Infinity, khoaGop, performance.now());
     if (r.kq.loi) baoToast(r.kq.loi);
-    else { demLenhLuot(khoaGop); suaTay.current?.ghiLenh(khoaGop, performance.now()); } // L4b lượt AI · PBTAY sửa tay
+    else { if (r.kq.canhBao) baoToast(r.kq.canhBao); demLenhLuot(khoaGop); suaTay.current?.ghiLenh(khoaGop, performance.now()); } // L4b lượt AI · PBTAY sửa tay
     lsRef.current = r.ls;
     datLs(r.ls);
     return r.kq;

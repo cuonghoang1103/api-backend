@@ -415,6 +415,12 @@ export interface DuAn {
   khoi?: Khoi[];
   /** Vai (roles, J2): vai riêng, vai tắt / thu gọn, vai mặc định theo loại mục. Xem `shared/vai.ts`. */
   vai?: CauHinhVai;
+  /**
+   * Liên kết rãnh chính ↔ lớp phủ / video phủ / âm thanh phụ / mốc (21/12). Thiếu = BẬT (ripple: cắt / chèn / đổi tốc độ
+   * clip thì mọi thứ phía sau dồn theo, thứ nằm trong clip đi theo nội dung). `false` = TỰ DO: chỉ rãnh chính đổi, mọi thứ
+   * khác đứng yên ở giây dựng cũ — lớp vượt cuối bản dựng được GIỮ (không xuất) và tự hiện lại khi bản dựng đủ dài.
+   */
+  lienKet?: false;
   capNhat: string;
 }
 
@@ -896,6 +902,7 @@ export function chuanHoaDuAn(v: unknown, thoiLuongChinh = 0): DuAn {
     ...(() => { const mc = chuanHoaMulticam(o.multicam); return mc ? { multicam: mc } : {}; })(),
     ...(() => { const k = chuanHoaDsKhoi(o.khoi); return k.length ? { khoi: k } : {}; })(),
     ...(() => { const v = chuanHoaCauHinhVai(o.vai); return v ? { vai: v } : {}; })(),
+    ...(o.lienKet === false ? { lienKet: false as const } : {}),
     capNhat: typeof o.capNhat === 'string' && !Number.isNaN(Date.parse(o.capNhat)) ? o.capNhat : md.capNhat,
   });
 }

@@ -22,7 +22,7 @@ import { laTepLottie, laTepMoHinh, loiClipMoHinh, type LopLottie, type LopMoHinh
 import { laMaMotion, MOI_MA_MOTION, taoMotion, type ThamSoMotion } from './motion';
 import { timMauThuVien } from './thuVienMotion';
 import { danLaiTheoKhung, khungSangNguon, neChong, rGocCuaDuAn } from './danKhung';
-import { datClip, dieuChinhDai, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
+import { datClip, suaKhucClip, tachChuoiTai, tongDaiChuoi, xoaKhoang } from './chuoi';
 import { doanGocMay } from './dongBo';
 import { catTuDung, chenCat, chuanHoaCat, chuanHoaMulticam, datGocKhoang, doiGocDoan, nguonGoc1Tai } from './multicam';
 import { catKhoi, diKhoi, doiTenKhoi, gopKhoi, tachKhoi, thanhVien, xoaKhoi } from './khoi';
@@ -32,7 +32,7 @@ import { apVeDan, khoaMoi, loiBieuThuc, thoHinhMoi, type ThuocTinhBt } from './l
 import { apLenhAmTuDong, MO_TA_LENH_AM_TU_DONG, type LenhAmTuDong } from './lenhAmTuDong';
 import { apLenhMatNa, MO_TA_LENH_MAT_NA, type LenhMatNa } from './lenhMatNa';
 import { apLenhHinhAi, MO_TA_LENH_HINH_AI, type LenhHinhAi } from './hinhAi';
-import { apChayNguoc, apDongBang, apTocDo, type LenhChayNguoc, type LenhDongBang, type LenhTocDo } from './lenhToc';
+import { apChayNguoc, apDongBang, apTocDo, thayTocClip, type LenhChayNguoc, type LenhDongBang, type LenhTocDo } from './lenhToc';
 import { apDatNhoe, apHieuUngTai, apVelocity, laChoTachNhip, MO_TA_LENH_CREATOR, type LenhCreator } from './creator';
 import {
   chuanHoaAmPhu, chuanHoaChuyen, chuanHoaDuAn, chuanHoaLop, chuanHoaTiengThay, chuanHoaVideoPhu, laNguonClip, NHAN_DAN,
@@ -130,6 +130,7 @@ export type Lenh =
   | { loai: 'datPhuDe'; thayDoi: Partial<KieuPhuDe> }
   | { loai: 'datKhung'; khung?: KhungXuat; cachVua?: CachVua; reX?: number; reY?: number; danLai?: boolean }
   | { loai: 'datXuat'; chatLuong?: ChatLuong; kemPhuDeMem?: boolean }
+  | { loai: 'datLienKet'; bat: boolean }
   | { loai: 'datAnhBia'; bat?: boolean; t?: number }
   // L4b — quay về một phiên bản theo lượt AI (shared/phienBan.ts): THAY cả dự án, một bước ⌘Z; chỉ người dùng bấm.
   | { loai: 'quayVePhienBan'; duAn: unknown; id?: string }
@@ -213,6 +214,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   datPhuDe: 'Phụ đề đốt cứng vào hình: bat, nguon (vi | goc | ca-hai), font, co, mau, mauGoc, kieu (nen | vien | bong), viTri (duoi | tren), vungAnToan (true = khung dọc giữ trong vùng an toàn TikTok/Reels).',
   datKhung: 'Khung bản xuất: khung (goc | 16:9 | 9:16 | 1:1), cachVua (cat | nen-mo), reX/reY (0..1, vị trí vùng cắt). Đổi khung ⇒ mẫu motion / caption / chữ động TỰ DỰNG LẠI theo vùng an toàn mới (callout giữ đúng điểm chỉ) và tự né nhau; danLai true = chỉ dàn lại + né chồng ở khung hiện tại.',
   datXuat: 'Chất lượng xuất (720p | 1080p, tính theo cạnh ngắn) và có kèm phụ đề mềm không.',
+  datLienKet: 'Liên kết rãnh chính với lớp phủ / video phủ / âm thanh phụ / mốc: bat true (mặc định, ripple — cắt/chèn/đổi tốc độ clip thì mọi thứ dồn theo, thứ trong clip đi theo nội dung) | false (tự do — chỉ rãnh chính đổi, lớp đứng yên; lớp vượt cuối bản dựng được giữ và tự hiện lại khi đủ dài).',
   datAnhBia: 'Ảnh bìa: bat, t = giây dựng của khung hình làm bìa.',
   quayVePhienBan: 'CHỈ NGƯỜI DÙNG (nút "Quay về" ở danh sách phiên bản của khung Trợ lý) — AI gọi sẽ bị từ chối. Thay cả dự án bằng một phiên bản đã lưu; một bước ⌘Z.',
   ...MO_TA_LENH_MAT_NA,
@@ -238,6 +240,8 @@ export interface KetQuaLenh {
   /** Mã lớp vừa tạo (lệnh thêm / nhân bản). */
   idMoi?: string;
   loi?: string;
+  /** Lệnh chạy được nhưng có hệ quả người dùng nên biết (vd lớp phủ nằm trọn trong đoạn vừa cắt bị bỏ theo) — hiện toast. */
+  canhBao?: string;
 }
 
 const so = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
@@ -265,7 +269,37 @@ const khung = (batDau: unknown, ketThuc: unknown) => {
 };
 
 /** Áp một lệnh. `thoiLuong` = độ dài video CHÍNH (giây nguồn) để kẹp khúc của nó; không biết thì truyền Infinity. */
+/** Lệnh mà bỏ lớp / video phủ là CHỦ Ý của người dùng — không cần cảnh báo. */
+const LENH_XOA_CHU_Y = new Set<string>(['xoaLop', 'xoaVideoPhu', 'xoaKhoi', 'quayVePhienBan']);
+
+/** Tên ngắn của lớp để báo (chữ ⇒ nội dung, còn lại ⇒ tên lớp). */
+const tenLopBao = (l: Lop) => {
+  const t = (l.loai === 'chu' ? l.noiDung : '') || l.ten || l.id;
+  return `“${t.length > 24 ? `${t.slice(0, 23)}…` : t}”`;
+};
+
+/**
+ * Áp một lệnh. Bọc `apDungGoc`: lệnh KHÔNG phải lệnh xoá lớp mà làm mất lớp phủ / video phủ (vd xoá clip, cắt đầu/cuối,
+ * kéo mép — lớp nằm trọn trong đoạn bị bỏ đi theo) ⇒ trả `canhBao` nêu rõ mất gì + ⌘Z để lấy lại. Không lệnh nào
+ * được làm mất lớp mà người dùng không biết (P0 21/12).
+ */
 export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
+  const kq = apDungGoc(d, lenh, thoiLuong);
+  if (kq.loi || kq.duAn === d || LENH_XOA_CHU_Y.has(lenh.loai)) return kq;
+  const conLop = new Set(kq.duAn.lop.map((l) => l.id));
+  const matLop = d.lop.filter((l) => !conLop.has(l.id));
+  const conVp = new Set(kq.duAn.videoPhu.map((v) => v.id));
+  const matVp = d.videoPhu.filter((v) => !conVp.has(v.id));
+  if (!matLop.length && !matVp.length) return kq;
+  const phan = [
+    matLop.length ? `${matLop.length} lớp phủ (${matLop.slice(0, 3).map(tenLopBao).join(', ')}${matLop.length > 3 ? '…' : ''})` : '',
+    matVp.length ? `${matVp.length} video phủ` : '',
+  ].filter(Boolean).join(' và ');
+  const bao = `Đã bỏ ${phan} nằm trọn trong đoạn vừa cắt — ⌘Z để lấy lại, hoặc tắt "Liên kết lớp" để lớp đứng yên khi cắt.`;
+  return { ...kq, canhBao: kq.canhBao ? `${kq.canhBao} ${bao}` : bao };
+}
+
+function apDungGoc(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
   const L = lenh as Lenh & Record<string, unknown>;
   const kep = (t: number) => Math.max(0, Math.min(t, thoiLuong));
   switch (lenh.loai) {
@@ -532,12 +566,11 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
         const moi = { ...c2 } as Record<string, unknown>;
         if (so(lenh.toc)) { if (Math.abs(lenh.toc - 1) < 1e-3) delete moi.toc; else moi.toc = Math.max(0.1, Math.min(8, lenh.toc)); }
         if (lenh.duongCong !== undefined) { delete moi.diemToc; delete moi.cuaSo; if (lenh.duongCong === 'deu' || !(lenh.duongCong in TEN_DUONG_CONG)) delete moi.duongCong; else moi.duongCong = lenh.duongCong; }
+        // P0 21/12: trước đây dời bằng `dieuChinhDai` = XOÁ khoảng [cuối mới, cuối cũ] khi clip ngắn lại ⇒ lớp phủ nằm trọn
+        // ở đuôi clip bị BỎ (1× → 1,8× → 1×: 17 lớp còn 12). Nay dùng chung ánh xạ theo NỘI DUNG với speed ramp:
+        // lớp trong clip co/giãn theo đúng khúc nguồn nó đang phủ, phía sau dồn theo, không bỏ lớp nào.
         const i = x.chuoi.findIndex((y) => y.id === c.id);
-        const T0 = x.chuoi.slice(0, i).reduce((s2, y) => s2 + daiDung(y), 0);
-        const cu = daiDung(c2);
-        const moiDai = daiDung(moi as unknown as typeof c2);
-        const chuoi2 = x.chuoi.map((y) => (y.id === c.id ? (moi as unknown as typeof c2) : y));
-        x = dieuChinhDai({ ...x, chuoi: chuoi2 }, T0 + cu, moiDai - cu);
+        x = thayTocClip(x, i, moi as unknown as typeof c2);
       }
       if (lenh.chuyen !== undefined || lenh.chuyenDong !== undefined || lenh.xoaPhong !== undefined || lenh.theo !== undefined || lenh.onDinh !== undefined || lenh.noiSuy !== undefined) {
         x = {
@@ -958,6 +991,11 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       return apLenhAmTuDong(d, lenh);
     case 'datXuat':
       return { duAn: chuanHoaDuAn({ ...d, xuat: { ...d.xuat, ...pick(L, ['chatLuong', 'kemPhuDeMem']) } }) };
+    case 'datLienKet': {
+      if (typeof lenh.bat !== 'boolean') return { duAn: d, loi: 'Thiếu bat (true | false).' };
+      const { lienKet: _cu, ...r } = d;
+      return { duAn: lenh.bat ? (r as DuAn) : { ...r, lienKet: false } };
+    }
     case 'tocDo': return apTocDo(d, lenh);
     case 'velocityNhip': return apVelocity(d, lenh, apDung as never);
     case 'hieuUngTai': return apHieuUngTai(d, lenh);

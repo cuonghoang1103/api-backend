@@ -2,7 +2,7 @@
  * Toán THỜI GIAN DỰNG của rãnh video chính (chuỗi clip nối liền) — hàm thuần, có test (`chuoi.test.ts`).
  * T = giây trên timeline (0 = đầu bản xuất); mỗi clip chiếm [batDau(i), batDau(i) + (b − a)].
  */
-import type { CauTg, Clip, DuAn } from './duAn';
+import type { CauTg, Clip, DuAn, VideoPhu } from './duAn';
 import { catKhuc, cuoiPhat, daiDung, dauPhat, dungTai, nguonTai } from './toc';
 import { catKf } from './mixer';
 
@@ -99,8 +99,27 @@ function boKhoangChuoi(ch: Clip[], a: number, b: number): Clip[] {
   return ra;
 }
 
-/** Dời mọi thứ theo thời gian dựng (lớp phủ, mốc, ảnh bìa) khi khoảng [a, b] bị xoá và phần sau dồn lên. */
-function doiKhiXoa(d: DuAn, a: number, b: number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia'> {
+/** Video phủ (B-roll / góc máy 2) khi khoảng [a, b] bị xoá: sau khoảng ⇒ dời lên; chồng khoảng ⇒ xén khúc nguồn cho
+ *  vừa; nằm trọn ⇒ bỏ (như lớp phủ). Trước 21/12 video phủ KHÔNG dời ⇒ cắt rãnh chính là B-roll lệch khỏi lời nói. */
+function videoPhuKhiXoa(ds: VideoPhu[], a: number, b: number): VideoPhu[] {
+  const dl = b - a;
+  return ds.flatMap((v) => {
+    const s = v.batDau;
+    const e = v.batDau + (v.b - v.a);
+    if (e <= a + 1e-9) return [v];
+    if (s >= b - 1e-9) return [{ ...v, batDau: s - dl }];
+    if (s < a && e > b) return [{ ...v, b: v.b - dl }]; // khoảng nằm giữa video phủ ⇒ ngắn lại (đuôi dồn lên)
+    if (s < a) return a - s >= 0.1 ? [{ ...v, b: v.a + (a - s) }] : [];
+    if (e > b) return e - b >= 0.1 ? [{ ...v, a: v.a + (b - s), batDau: a }] : [];
+    return [];
+  });
+}
+
+/** Dời mọi thứ theo thời gian dựng (lớp phủ, video phủ, mốc, ảnh bìa) khi khoảng [a, b] bị xoá và phần sau dồn lên.
+ *  Dự án tắt liên kết (`lienKet === false`) ⇒ không dời, không bỏ gì (lớp vượt cuối bản dựng giữ nguyên, tự hiện lại
+ *  khi bản dựng đủ dài). */
+function doiKhiXoa(d: DuAn, a: number, b: number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia' | 'videoPhu'> {
+  if (d.lienKet === false) return { lop: d.lop, amPhu: d.amPhu, danhDau: d.danhDau, anhBia: d.anhBia, videoPhu: d.videoPhu };
   const dl = b - a;
   // Khối theo thời gian dựng (lớp phủ, âm thanh phụ): sau khoảng ⇒ dời lên; chồng khoảng ⇒ co lại; nằm trọn ⇒ bỏ.
   // Âm thanh phụ co lại KHÔNG đổi `a` — nhạc nền chạy tiếp liền mạch qua chỗ cắt.
@@ -115,7 +134,7 @@ function doiKhiXoa(d: DuAn, a: number, b: number): Pick<DuAn, 'lop' | 'amPhu' | 
   const amPhu = doi(d.amPhu);
   const danhDau = d.danhDau.flatMap((x) => (x.t < a ? [x] : x.t >= b ? [{ ...x, t: x.t - dl }] : []));
   const t = d.anhBia.t;
-  return { lop, amPhu, danhDau, anhBia: { ...d.anhBia, t: t < a ? t : t >= b ? t - dl : a } };
+  return { lop, amPhu, danhDau, anhBia: { ...d.anhBia, t: t < a ? t : t >= b ? t - dl : a }, videoPhu: videoPhuKhiXoa(d.videoPhu, a, b) };
 }
 
 /** Xoá khoảng [a, b] trên timeline, dồn phần sau (ripple) — clip, lớp phủ, mốc cùng dời. */
@@ -127,8 +146,10 @@ export function xoaKhoang(d: DuAn, a: number, b: number): DuAn {
 }
 
 /** Chèn khoảng trống dài `dai` tại T cho các thứ theo thời gian dựng (lớp/mốc/bìa bắt đầu từ T trở đi dời sau). */
-function doiKhiChen(d: DuAn, T: number, dai: number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia'> {
+function doiKhiChen(d: DuAn, T: number, dai: number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia' | 'videoPhu'> {
+  if (d.lienKet === false) return { lop: d.lop, amPhu: d.amPhu, danhDau: d.danhDau, anhBia: d.anhBia, videoPhu: d.videoPhu };
   return {
+    videoPhu: d.videoPhu.map((v) => (v.batDau >= T - 1e-6 ? { ...v, batDau: v.batDau + dai } : v)),
     lop: d.lop.map((l) => (l.batDau >= T - 1e-6 ? { ...l, batDau: l.batDau + dai, ketThuc: l.ketThuc + dai } : l)),
     amPhu: d.amPhu.map((l) => (l.batDau >= T - 1e-6 ? { ...l, batDau: l.batDau + dai, ketThuc: l.ketThuc + dai } : l)),
     danhDau: d.danhDau.map((x) => (x.t >= T - 1e-6 ? { ...x, t: x.t + dai } : x)),

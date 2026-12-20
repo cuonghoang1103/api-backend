@@ -39,6 +39,8 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { getBot } from '@/lib/botRegistry';
 import { BotProfileBanner } from '@/components/profile/BotProfileBanner';
+import { useUiV2 } from '@/lib/useUiV2';
+import { NhanVaiTro, vaiTroTu } from '@/components/common/hoSo/NhanVaiTro';
 import { getCroppedImg, type PixelCrop } from './cropImage';
 
 // Dynamic imports — heavy client components
@@ -86,6 +88,7 @@ interface ExtendedProfile {
   lastActiveAt?: string | null;
   createdAt?: string;
   isPro?: boolean;
+  roles?: string[];
 }
 
 const socialIcons: Record<string, ComponentType<{ className?: string }>> = {
@@ -112,6 +115,7 @@ const mainTabs: { id: MainTab; label: string }[] = [
 export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) {
   const params = useParams<{ id: string }>();
   const id = propUserId ?? Number(params?.id);
+  const uiV2 = useUiV2();
   const { user: currentUser, updateProfile: updateAuthProfile } = useAuthStore();
   const queryClient = useQueryClient();
 
@@ -808,7 +812,7 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
 
   // ─── Render ───────────────────────────────────────────────────
   return (
-    <div className="w-full pb-10">
+    <div className="ct-xa-hoi ct-ho-so w-full pb-10">
       {previewPublic && (
         <div className="sticky top-[var(--app-nav-h)] z-[31] bg-[var(--accent-color)] text-white text-sm">
           <div className="mx-auto max-w-[1100px] px-4 h-10 flex items-center justify-between gap-3">
@@ -892,8 +896,14 @@ export function ProfileDetail({ userId: propUserId }: { userId?: number } = {}) 
                   <p className="text-[15px] text-text-secondary">
                     @{p.username}
                     {online && !isOwn && <span className="ml-2 inline-flex items-center gap-1 text-[#31a24c] font-medium"><span className="h-2 w-2 rounded-full bg-[#31a24c]" />Đang hoạt động</span>}
-                    {hoatDongLuc && <span className="ml-2 text-text-muted">· Hoạt động {hoatDongLuc}</span>}
+                    {/* ui-v2 (user chốt 20/12/2026): chỉ hiện "Đang hoạt động", KHÔNG hiện giờ hoạt động lần cuối. */}
+                    {hoatDongLuc && !uiV2 && <span className="ml-2 text-text-muted">· Hoạt động {hoatDongLuc}</span>}
                   </p>
+                  {uiV2 && !bot && (
+                    <div className="mt-1.5 flex flex-wrap items-center justify-center lg:justify-start gap-1">
+                      {vaiTroTu(p.roles, p.isPro).map((v) => <NhanVaiTro key={v} vaiTro={v} />)}
+                    </div>
+                  )}
                   <div className="mt-1 flex items-center justify-center lg:justify-start gap-1.5 text-[15px] text-text-secondary flex-wrap">
                     <button onClick={() => { setFriendsSub('followers'); goTab('friends'); }} className="hover:underline"><strong className="text-text-primary font-semibold">{p.followerCount ?? 0}</strong> người theo dõi</button>
                     <span aria-hidden>•</span>

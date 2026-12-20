@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { Lock, MessageSquare, UserX, Loader2, ShieldOff } from 'lucide-react';
+import { Lock, MessageSquare, UserX, Loader2, ShieldOff, Circle } from 'lucide-react';
 import { authApi, messagingApi, type MessagingBlockedUser } from '@/lib/api';
 import {
   SettingsPage, SettingsCard, SettingsRow, Toggle, Button, EmptyState,
@@ -29,6 +29,10 @@ export default function PrivacySettingsPage() {
   const [allowStrangers, setAllowStrangers] = useState(true);
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [savingStrangers, setSavingStrangers] = useState(false);
+  // "Hiển thị trạng thái online" (20/12/2026): server có cờ `showActiveStatus` + luật presencePrivacy.ts từ lâu,
+  // web chưa có công tắc. Tắt ⇒ không ai thấy chấm "Đang online" của mình, và (luật đối ứng) mình cũng không thấy của ai.
+  const [showActive, setShowActive] = useState(true);
+  const [savingActive, setSavingActive] = useState(false);
 
   const [blocked, setBlocked] = useState<MessagingBlockedUser[]>([]);
   const [loadingBlocked, setLoadingBlocked] = useState(true);
@@ -40,7 +44,10 @@ export default function PrivacySettingsPage() {
       try {
         const res = await authApi.getProfile();
         const p = ((res.data as any)?.data ?? {}) as Record<string, any>;
-        if (!cancelled) setAllowStrangers(p.allowMessagesFromStrangers !== false);
+        if (!cancelled) {
+          setAllowStrangers(p.allowMessagesFromStrangers !== false);
+          setShowActive(p.showActiveStatus !== false);
+        }
       } catch {
         if (!cancelled) toast.error('Không tải được cài đặt riêng tư.');
       } finally {
@@ -80,6 +87,21 @@ export default function PrivacySettingsPage() {
     }
   };
 
+  const handleToggleActive = async (v: boolean) => {
+    const previous = showActive;
+    setShowActive(v);
+    setSavingActive(true);
+    try {
+      await authApi.updateProfile({ showActiveStatus: v });
+      toast.success(v ? 'Đã bật hiển thị trạng thái online.' : 'Đã ẩn trạng thái online.');
+    } catch {
+      setShowActive(previous);
+      toast.error('Không lưu được thay đổi. Vui lòng thử lại.');
+    } finally {
+      setSavingActive(false);
+    }
+  };
+
   const handleUnblock = async (user: MessagingBlockedUser) => {
     setUnblocking(user.id);
     try {
@@ -111,6 +133,25 @@ export default function PrivacySettingsPage() {
                 onChange={handleToggleStrangers}
                 disabled={savingStrangers}
                 label="Cho phép người lạ nhắn tin"
+              />
+            )
+          }
+        />
+      </SettingsCard>
+
+      <SettingsCard title="Trạng thái online" icon={<Circle className="h-4 w-4" />}>
+        <SettingsRow
+          label="Hiển thị khi mình đang online"
+          description="Người quen của bạn (bạn bè, người đã nhắn tin, cùng nhóm CT Work) thấy chấm xanh “Đang online” trên ảnh đại diện và thẻ hồ sơ. Không hiện giờ online lần cuối hay bạn đang xem trang nào. Khi tắt, bạn cũng không thấy trạng thái online của người khác."
+          control={
+            loadingProfile ? (
+              <Loader2 className="h-4 w-4 animate-spin" style={{ color: 'var(--text-muted)' }} />
+            ) : (
+              <Toggle
+                checked={showActive}
+                onChange={handleToggleActive}
+                disabled={savingActive}
+                label="Hiển thị khi mình đang online"
               />
             )
           }

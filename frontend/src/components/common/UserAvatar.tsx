@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { User as UserIcon } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
 import type { User } from '@/types';
+import { TheHoSo } from './hoSo/TheHoSo';
 
 // ─── Avatar size map ─────────────────────────────────────────────────────────
 
@@ -225,13 +226,15 @@ export function UserAvatar({
   // ── Optional profile link ────────────────────────────────────────────────
   if (linkToProfile && userId != null) {
     return (
-      <Link
-        href={`/profile/${userId}/v2`}
-        className="inline-block flex-shrink-0"
-        aria-label={`Xem trang cá nhân của ${displayName}`}
-      >
-        {withDot}
-      </Link>
+      <TheHoSo userId={typeof userId === 'number' ? userId : Number(userId)} chamDeMo>
+        <Link
+          href={`/profile/${userId}/v2`}
+          className="inline-block flex-shrink-0"
+          aria-label={`Xem trang cá nhân của ${displayName}`}
+        >
+          {withDot}
+        </Link>
+      </TheHoSo>
     );
   }
 

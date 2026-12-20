@@ -1,4 +1,5 @@
 'use client';
+import { TheHoSo } from '@/components/common/hoSo/TheHoSo';
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -153,7 +154,7 @@ function SocialRightWidgetInner() {
     <aside className="sticky top-20 self-start w-full space-y-4">
       {/* AI Assistant shortcut */}
       <div
-        className="rounded-2xl p-4"
+        className="ct-v2-the-ai rounded-2xl p-4"
         style={{
           background: 'linear-gradient(135deg, rgba(139,92,246,0.12), rgba(6,182,212,0.08))',
           border: '1px solid rgba(139, 92, 246, 0.25)',
@@ -161,7 +162,7 @@ function SocialRightWidgetInner() {
         }}
       >
         <div className="flex items-center gap-2">
-          <div className="h-8 w-8 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #8B5CF6, #06B6D4)' }}>
+          <div className="ct-v2-o-tim h-8 w-8 rounded-xl flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #8B5CF6, #06B6D4)' }}>
             <Sparkles className="h-4 w-4 text-white" />
           </div>
           <div className="flex-1 min-w-0">
@@ -174,7 +175,7 @@ function SocialRightWidgetInner() {
         </p>
         <Link
           href="/chat"
-          className="mt-3 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
+          className="ct-v2-nut-tim mt-3 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
           style={{ background: 'linear-gradient(90deg, #8B5CF6, #6366F1)' }}
         >
           <MessageCircle className="h-3.5 w-3.5" />
@@ -276,6 +277,7 @@ function SocialRightWidgetInner() {
         >
           <h3 className="text-sm font-semibold text-text-primary mb-3">Liên hệ admin</h3>
           <div className="flex items-center gap-2.5">
+            <TheHoSo userId={admin.id} className="flex flex-1 min-w-0">
             <Link
               href={`/profile/${admin.id}`}
               className="flex flex-1 items-center gap-2.5 min-w-0 rounded-lg px-1 py-1 -mx-1 hover:bg-[var(--bg-surface-hover)] transition-colors"
@@ -294,12 +296,13 @@ function SocialRightWidgetInner() {
                 <p className="text-[10px] text-text-muted truncate">@{admin.username}</p>
               </div>
             </Link>
+            </TheHoSo>
             <button
               type="button"
               onClick={() => handleMessage(admin.id)}
               disabled={!!starting[admin.id]}
               aria-label={`Nhắn tin với ${admin.displayName || admin.fullName || admin.username}`}
-              className="rounded-lg px-3 py-2.5 sm:px-2.5 sm:py-1 min-h-[44px] sm:min-h-0 text-[10px] font-medium text-white transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-1 shrink-0"
+              className="ct-v2-nut-tim rounded-lg px-3 py-2.5 sm:px-2.5 sm:py-1 min-h-[44px] sm:min-h-0 text-[10px] font-medium text-white transition-all hover:opacity-90 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 flex items-center justify-center gap-1 shrink-0"
               style={{ background: 'linear-gradient(90deg, #06B6D4, #6366F1)' }}
             >
               <MessageSquare className="h-2.5 w-2.5" />
@@ -380,9 +383,11 @@ function FriendRequestsPanel() {
           const isBusy = !!busy[r.user.id];
           return (
             <li key={r.friendshipId} className="flex items-center gap-2.5">
+              <TheHoSo userId={r.user.id} chamDeMo>
               <Link href={`/profile/${r.user.id}`} className="shrink-0">
                 <SafeAvatar src={r.user.avatarUrl} alt={name} seed={r.user.username} size={36} rounded="full" />
               </Link>
+              </TheHoSo>
               <div className="min-w-0 flex-1">
                 <Link href={`/profile/${r.user.id}`} className="block truncate text-xs font-medium text-text-primary hover:underline">{name}</Link>
                 <div className="mt-1 flex items-center gap-1.5">

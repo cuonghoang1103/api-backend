@@ -343,6 +343,9 @@ export const authApi = {
      *  always accepted it on PUT /profile; it was just missing from this
      *  type, so nothing could set it without a cast. */
     allowMessagesFromStrangers?: boolean;
+    /** Cho người khác thấy chấm "Đang online". Server đã nhận + áp từ lâu (auth.service › updateProfile,
+     *  presencePrivacy.ts — tắt thì chặn cả `isOnline` lẫn socket `presence:update`), web chưa có công tắc. */
+    showActiveStatus?: boolean;
   }) => api.put('/profile', data),
 
   // Data-subject rights (Luật BVDLCN 91/2025/QH15 + NĐ 356/2025/NĐ-CP).

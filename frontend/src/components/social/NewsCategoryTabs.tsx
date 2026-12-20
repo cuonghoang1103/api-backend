@@ -97,7 +97,7 @@ function Chip({
       aria-selected={selected}
       aria-label={ariaLabel}
       onClick={onClick}
-      className={`group inline-flex min-h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap
+      className={`ct-v2-chip group inline-flex min-h-[30px] shrink-0 items-center gap-1.5 whitespace-nowrap
                   rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors
                   ${selected
                     ? 'text-white'

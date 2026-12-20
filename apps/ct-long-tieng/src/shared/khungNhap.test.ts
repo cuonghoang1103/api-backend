@@ -141,8 +141,8 @@ describe('locVideoPhu — chuỗi video phủ dùng chung bản xuất và khung
   it('PiP: thu nhỏ, bo góc, đặt theo tâm, chỉ hiện trong khoảng', () => {
     const r = locVideoPhu(v as never, 0, '[3:v]', '[g]', 960, 540, 30);
     expect(r.ra).toBe('[vpo0]');
-    expect(r.loc[0]).toMatch(/^\[3:v\]setpts=PTS-STARTPTS,fps=30,scale=288:-2,setsar=1,format=yuva420p,geq=.*setpts=PTS\+2\/TB\[vp0\]$/);
-    expect(r.loc[1]).toBe("[g][vp0]overlay=x=720-overlay_w/2:y=135-overlay_h/2:eof_action=pass:format=auto:enable='between(t,2,4)'[vpo0]");
+    expect(r.loc[0]).toMatch(/^\[3:v\]setpts='PTS-STARTPTS\+clip\(STARTPTS,0,0\.1\/TB\)\+2\/TB',fps=30,scale=288:-2,setsar=1,format=yuva420p,geq=.*tpad=stop_mode=clone:stop=2\[vp0\]$/);
+    expect(r.loc[1]).toBe("[g][vp0]overlay=x=720-overlay_w/2:y=135-overlay_h/2:eof_action=pass:format=auto:enable='gte(t,1.9995)*lt(t,3.9995)'[vpo0]");
   });
 
   it('khung tròn có viền + mặt nạ J3: alphamerge mặt nạ tròn, vành, ghép qua mặt nạ', () => {

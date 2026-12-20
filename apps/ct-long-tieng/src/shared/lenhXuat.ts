@@ -276,12 +276,21 @@ export function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: str
  * — MỘT chỗ cho bản xuất (`dungLenhXuat`) và khung nháp của tự kiểm (`main/khungNhap.ts`). `vao` = nhãn luồng video phủ
  * (vd `[7:v]`), `kMat` = chỉ số đầu vào mặt nạ PNG (nếu có). Trả các bộ lọc + nhãn luồng sau khi chồng.
  */
+/** Biểu thức enable cho khoảng NỬA MỞ [a, b) giây dựng (lề 0,5 ms chống sai số dấu phẩy động của t ở ô rơi đúng mép). */
+export const cuaNuaMo = (a: number, b: number): string => `gte(t,${s4(a - 0.0005)})*lt(t,${s4(b - 0.0005)})`;
+const s4 = (n: number) => String(Math.round(n * 10000) / 10000);
+
 export function locVideoPhu(v: NonNullable<ThamSoXuat['videoPhu']>[number], j: number, vao: string, nhanVao: string, W: number, H: number, fps: number, kMat?: number): { loc: string[]; ra: string } {
   const loc: string[] = [];
   let nhanG = nhanVao;
   const dai = v.b - v.a;
   const vaoMau = locVaoNguon(v);
-  const chuoi: string[] = [...(vaoMau ? [vaoMau] : []), 'setpts=PTS-STARTPTS', `fps=${fps}`];
+  // KHUNGVP (21/12): đặt giờ TRƯỚC `fps`, giữ phần lẻ δ của khung đầu sau `-ss a` (khung đầu nằm ở a + δ, δ < 1 khung) ⇒
+  // `fps` xếp mỗi khung nguồn vào ô lưới GẦN NHẤT với giờ dựng thật của nó. Trước đây STARTPTS bỏ δ rồi `setpts=+batDau`
+  // SAU `fps` (gốc thời gian 1/fps ⇒ CẮT phần lẻ): batDau lệch lưới (10,517 s = ô 315,5) ⇒ khung đầu bị kéo sớm về ô 315
+  // (cửa enable chưa mở) ⇒ cả đoạn hiện khung nguồn SỚM một khung (hình đi trước tiếng ~37 ms) và ô cuối hết khung ⇒
+  // eof_action=pass lộ hình nền một khung (góc 1 loé giữa góc 2 → góc 3). Đo trên nguồn tổng hợp: ctlt-multicam-thu.
+  const chuoi: string[] = [...(vaoMau ? [vaoMau] : []), `setpts='PTS-STARTPTS+clip(STARTPTS,0,0.1/TB)+${s3(v.batDau)}/TB'`, `fps=${fps}`];
   let x = '0';
   let y = '0';
   if (v.vua === 'phu') chuoi.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'setsar=1');
@@ -311,13 +320,15 @@ export function locVideoPhu(v: NonNullable<ThamSoXuat['videoPhu']>[number], j: n
     loc.push(`${vao}${chuoi.join(',')}${nhan}`);
     if (!v.khoaMau) { loc.push(locMatNaTron(wTron, `[vpm${j}]`), `${nhan}[vpm${j}]alphamerge[vpa${j}]`); nhan = `[vpa${j}]`; }
     if (dayVien >= 0.5) { loc.push(locVanhTron(wTron, v.vien!.mau, dayVien, `[vpr${j}]`), `${nhan}[vpr${j}]overlay=format=auto[vpb${j}]`); nhan = `[vpb${j}]`; }
-    loc.push(`${nhan}setpts=PTS+${s3(v.batDau)}/TB[vp${j}]`);
+    loc.push(`${nhan}tpad=stop_mode=clone:stop=2[vp${j}]`);
   } else {
-    chuoi.push(`setpts=PTS+${s3(v.batDau)}/TB`);
+    // Giữ khung cuối thêm 2 ô: ô cuối của cửa [batDau, batDau + dài) luôn có khung (cửa enable tự cắt phần thừa).
+    chuoi.push('tpad=stop_mode=clone:stop=2');
     loc.push(`${vao}${chuoi.join(',')}[vp${j}]`);
   }
   if (kMat !== undefined) { loc.push(`${nhanG}split=2[vpn${j}][vpq${j}]`); nhanG = `[vpn${j}]`; }
-  loc.push(`${nhanG}[vp${j}]overlay=x=${x}:y=${y}:eof_action=pass:format=auto:enable='between(t,${s3(v.batDau)},${s3(v.batDau + dai)})'[vpo${j}]`);
+  // Cửa NỬA MỞ [batDau, batDau + dài) như khung xem (`hetVideoPhu`): ô rơi đúng mép cuối (cắt góc ở 9,000 s) thuộc đoạn SAU.
+  loc.push(`${nhanG}[vp${j}]overlay=x=${x}:y=${y}:eof_action=pass:format=auto:enable='${cuaNuaMo(v.batDau, v.batDau + dai)}'[vpo${j}]`);
   nhanG = `[vpo${j}]`;
   if (kMat !== undefined) {
     // J3 — mặt nạ video phủ: ghép (nền + video phủ) lên nền qua mặt nạ ⇒ chỉ phần trong mặt nạ còn thấy video phủ.

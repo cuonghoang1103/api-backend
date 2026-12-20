@@ -37,6 +37,8 @@ export interface TomTatVideoKP {
   noiBat: boolean;
   soChuong: number;
   videoUrl?: string;
+  /** Video đăng trên YouTube — trình phát youtube-nocookie khi không có mp4 trên R2. */
+  youtubeId?: string;
   anhBia?: string;
   ngayRa?: string;
 }
@@ -120,6 +122,16 @@ export function chuongTai(chuong: ChuongKP[], g: number): number {
   for (let k = 0; k < chuong.length; k += 1) if (chuong[k]!.t <= g) i = k;
   return i;
 }
+
+/** Ảnh bìa: ảnh đã khai trên R2, không có thì ảnh của chính video YouTube (i.ytimg.com — đã có trong CSP img-src). */
+export function anhBiaCua(v: Pick<TomTatVideoKP, 'anhBia' | 'youtubeId'>): string | undefined {
+  if (v.anhBia) return v.anhBia;
+  return v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg` : undefined;
+}
+
+/** Đã phát được (mp4 R2 hoặc YouTube). */
+export const daRaMat = (v: Pick<TomTatVideoKP, 'trangThai' | 'videoUrl' | 'youtubeId'>) =>
+  v.trangThai === 'co-video' && !!(v.videoUrl || v.youtubeId);
 
 export const DUONG_KHAM_PHA = '/kham-pha';
 export const duongVideo = (slug: string) => `${DUONG_KHAM_PHA}/${slug}`;

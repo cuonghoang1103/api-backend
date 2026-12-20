@@ -7,9 +7,9 @@
  * giống `xuong3d.routes.ts`. Không có bảng DB, không ghi gì.
  *
  * ⚠️ HAI CHỐT AN TOÀN ở `chuanHoaKho` (đừng gỡ):
- *   1. Video `co-video` mà thiếu `videoUrl` hợp lệ ⇒ hạ về `sap-ra`. Trang xem không bao giờ dựng một trình phát trỏ
+ *   1. Video `co-video` mà thiếu cả `videoUrl` lẫn `youtubeId` hợp lệ ⇒ hạ về `sap-ra`. Trang xem không bao giờ dựng một trình phát trỏ
  *      vào hư không.
- *   2. Video `sap-ra` bị GỠ `videoUrl`/`phuDeUrl`. CDN media.cuongthai.com cache cả phản hồi 404: lỡ điền URL trước khi
+ *   2. Video `sap-ra` bị GỠ `videoUrl`/`youtubeId`/`phuDeUrl`. CDN media.cuongthai.com cache cả phản hồi 404: lỡ điền URL trước khi
  *      tệp lên R2 mà web GET thử là "đầu độc" cache — tệp lên sau vẫn 404 tới khi hết hạn cache. Chỉ URL trên CDN
  *      của mình (`https://media.cuongthai.com/`) được nhận.
  */
@@ -47,6 +47,8 @@ export interface VideoKP {
   khoa: LienKetKP[];
   cauHoi: string[];
   videoUrl?: string;
+  /** Video đăng trên YouTube (id 11 ký tự) — đường thứ hai để "ra mắt" khi chưa đẩy mp4 lên R2. */
+  youtubeId?: string;
   anhBia?: string;
   phuDeUrl?: string;
   ngayRa?: string;
@@ -69,6 +71,14 @@ const LOAI_LIEN_KET: readonly LoaiLienKetKP[] = ['khoa-hoc', 'phong-lab', 'cong-
 const chuoi = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 const soNguyen = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) ? Math.round(v) : NaN);
 const dsChuoi = (v: unknown): string[] => (Array.isArray(v) ? v.map(chuoi).filter(Boolean) : []);
+/** Nhận id 11 ký tự hoặc mọi dạng link YouTube (watch?v=, youtu.be/, /shorts/, /embed/, /live/). */
+export function layYoutubeId(v: unknown): string | undefined {
+  const s = chuoi(v);
+  if (!s) return undefined;
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  const m = /(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])/.exec(s);
+  return m ? m[1] : undefined;
+}
 const urlCdn = (v: unknown): string | undefined => {
   const s = chuoi(v);
   return s.startsWith(CDN) && !/\s/.test(s) ? s : undefined;
@@ -157,15 +167,17 @@ export function chuanHoaKho(raw: unknown): { kho: KhoKP; loi: string[] } {
     let trangThai: TrangThaiKP = chuoi(x.trangThai) === 'co-video' ? 'co-video' : 'sap-ra';
     if (chuoi(x.trangThai) && !['co-video', 'sap-ra'].includes(chuoi(x.trangThai))) loi.push(`${ten}: trạng thái "${chuoi(x.trangThai)}" lạ`);
     let videoUrl = urlCdn(x.videoUrl);
+    let youtubeId = layYoutubeId(x.youtubeId);
     let phuDeUrl = urlCdn(x.phuDeUrl);
+    if (chuoi(x.youtubeId) && !youtubeId) loi.push(`${ten}: youtubeId "${chuoi(x.youtubeId)}" không phải id/link YouTube hợp lệ`);
     const anhBia = urlCdn(x.anhBia);
     if (chuoi(x.videoUrl) && !videoUrl) loi.push(`${ten}: videoUrl phải nằm trên ${CDN}`);
     if (chuoi(x.anhBia) && !anhBia) loi.push(`${ten}: anhBia phải nằm trên ${CDN}`);
-    if (trangThai === 'co-video' && !videoUrl) {
-      loi.push(`${ten}: trạng thái co-video nhưng thiếu videoUrl hợp lệ ⇒ hạ về sap-ra`);
+    if (trangThai === 'co-video' && !videoUrl && !youtubeId) {
+      loi.push(`${ten}: trạng thái co-video nhưng thiếu videoUrl/youtubeId hợp lệ ⇒ hạ về sap-ra`);
       trangThai = 'sap-ra';
     }
-    if (trangThai === 'sap-ra') { videoUrl = undefined; phuDeUrl = undefined; }
+    if (trangThai === 'sap-ra') { videoUrl = undefined; youtubeId = undefined; phuDeUrl = undefined; }
     const ngayRa = chuoi(x.ngayRa);
     if (ngayRa && !NGAY.test(ngayRa)) loi.push(`${ten}: ngayRa "${ngayRa}" phải dạng YYYY-MM-DD`);
 
@@ -185,6 +197,7 @@ export function chuanHoaKho(raw: unknown): { kho: KhoKP; loi: string[] } {
       khoa,
       cauHoi: dsChuoi(x.cauHoi),
       ...(videoUrl ? { videoUrl } : {}),
+      ...(youtubeId ? { youtubeId } : {}),
       ...(anhBia ? { anhBia } : {}),
       ...(phuDeUrl ? { phuDeUrl } : {}),
       ...(ngayRa && NGAY.test(ngayRa) ? { ngayRa } : {}),

@@ -1,51 +1,94 @@
 'use client';
 
 /**
- * Bìa + thẻ video của "Khám phá cùng CuongMini".
+ * Bìa + thẻ video của "Khám phá cùng CuongMini" (làm lại 21/12/2026 — kiểu nền tảng video thật).
  *
  * Bìa có HAI dạng:
- *   • `anhBia` (ảnh Gemini đã nằm trên R2) ⇒ `<img>` thường, `loading="lazy"`.
- *   • chưa có ảnh ⇒ bìa DỰNG SẴN: gradient theo màu danh mục + emoji chủ đề + lưới mờ. Video "Sắp ra mắt" nào cũng
- *     có bìa riêng, đẹp, đồng bộ — trang không trơ trọi khi mới có ít video.
+ *   • có ảnh (`anhBia` trên R2, hoặc ảnh của chính video YouTube) ⇒ `<img>` 16:9, rê chuột phóng nhẹ.
+ *   • chưa có ảnh ⇒ bìa CHỮ: nền tối nhuốm màu danh mục, icon danh mục lớn chìm ở góc, tiêu đề in đậm — kiểu thẻ tựa
+ *     phim tài liệu, không còn gradient tím-xanh + emoji 3D (user chê "kiểu AI").
+ * Rê chuột (máy có chuột) lên video mp4 đã ra mắt ⇒ sau 0,6 s phát xem trước không tiếng từ ~15% thời lượng.
+ *
  * ⚠️ Không bao giờ dựng URL ảnh bìa đoán trước (vd. `/hoc/kham-pha/bia/<slug>.webp`) rồi GET thử: CDN cache cả 404,
  * tệp lên sau vẫn hỏng. Chỉ dùng `anhBia` khi dữ liệu đã khai (tức tệp đã lên R2).
  */
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Clock3 } from 'lucide-react';
-import { duongVideo, nhanThoiLuong, ngayViet, type DanhMucKP, type TomTatVideoKP } from '@/lib/khamPha';
+import { Play, YoutubeLogo } from '@phosphor-icons/react';
+import { anhBiaCua, daRaMat, dongHo, duongVideo, ngayViet, type DanhMucKP, type TomTatVideoKP } from '@/lib/khamPha';
 import { tiLeDaXem, type TienDoKP } from '@/store/khamPhaStore';
+import IconDanhMuc, { iconDanhMuc } from './IconDanhMuc';
 import s from './khamPha.module.css';
 
-const MAU_MAC_DINH: [string, string] = ['#0f766e', '#1e1b4b'];
+type VideoBia = Pick<TomTatVideoKP, 'slug' | 'tieuDe' | 'anhBia' | 'thoiLuong' | 'trangThai' | 'danhMuc' | 'videoUrl' | 'youtubeId'>;
 
-export function BiaVideo({ v, dm, tienDo, coTieuDe = true, uuTien = false }: {
-  v: Pick<TomTatVideoKP, 'slug' | 'tieuDe' | 'bieuTuong' | 'anhBia' | 'thoiLuong' | 'trangThai'>;
+/** Bìa chữ cho video chưa có ảnh. */
+export function BiaChu({ v, dm, lon = false }: { v: VideoBia; dm?: DanhMucKP | null; lon?: boolean }) {
+  const { Icon, mau } = iconDanhMuc(v.danhMuc);
+  return (
+    <div className={`${s.biaChu} ${lon ? s.biaChuLon : ''}`} style={{ ['--m' as string]: mau }} aria-hidden>
+      <span className={s.biaChuNhan}><IconDanhMuc ma={v.danhMuc} size={13} weight="fill" /> {dm?.ten ?? 'Khám phá'}</span>
+      <span className={s.biaChuTen}>{v.tieuDe}</span>
+      <Icon className={s.biaChuIcon} weight="duotone" color={mau} />
+    </div>
+  );
+}
+
+export function BiaVideo({ v, dm, tienDo, uuTien = false, xemTruoc = true }: {
+  v: VideoBia;
   dm?: DanhMucKP | null;
   tienDo?: TienDoKP;
-  /** Chữ tiêu đề in mờ trên bìa dựng sẵn (thẻ lưới có, thẻ gọn không). */
-  coTieuDe?: boolean;
   /** Ảnh ở màn đầu ⇒ không lazy. */
   uuTien?: boolean;
+  /** Cho phép phát xem trước khi rê chuột. */
+  xemTruoc?: boolean;
 }) {
-  const [a, b] = dm?.mau ?? MAU_MAC_DINH;
+  const anh = anhBiaCua(v);
   const tiLe = tiLeDaXem(tienDo);
+  const raMat = daRaMat(v);
+  const hen = useRef<number | null>(null);
+  const [dangXemTruoc, datDangXemTruoc] = useState(false);
+  const coTheXemTruoc = xemTruoc && raMat && !!v.videoUrl;
+
+  useEffect(() => () => { if (hen.current) window.clearTimeout(hen.current); }, []);
+
+  const batDau = () => {
+    if (!coTheXemTruoc || typeof window === 'undefined' || !window.matchMedia('(hover: hover)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    hen.current = window.setTimeout(() => datDangXemTruoc(true), 600);
+  };
+  const dung = () => {
+    if (hen.current) { window.clearTimeout(hen.current); hen.current = null; }
+    datDangXemTruoc(false);
+  };
+
   return (
-    <div className={s.bia}>
-      {v.anhBia ? (
-        // eslint-disable-next-line @next/next/no-img-element -- ảnh CDN R2, đã nén sẵn; next/image không thêm gì ở đây.
-        <img className={s.biaAnh} src={v.anhBia} alt="" loading={uuTien ? 'eager' : 'lazy'} decoding="async" />
+    <div className={s.bia} onMouseEnter={batDau} onMouseLeave={dung}>
+      {anh ? (
+        // eslint-disable-next-line @next/next/no-img-element -- ảnh CDN R2 / i.ytimg.com, đã nén sẵn.
+        <img className={s.biaAnh} src={anh} alt="" loading={uuTien ? 'eager' : 'lazy'} decoding="async" />
       ) : (
-        <div className={s.biaDung} style={{ background: `radial-gradient(120% 90% at 78% 22%, ${a}cc 0%, transparent 55%), linear-gradient(135deg, ${a} 0%, ${b} 100%)` }} aria-hidden>
-          <span className={s.biaLuoi} />
-          <span className={s.biaVong} />
-          <span className={s.biaEmoji}>{v.bieuTuong}</span>
-          {coTieuDe && <span className={s.biaTieuDe}>{v.tieuDe}</span>}
-        </div>
+        <BiaChu v={v} dm={dm} />
       )}
-      {v.trangThai === 'sap-ra' && (
-        <span className={`${s.huyHieu} ${s.huyHieuSapRa}`}><Clock3 size={11} strokeWidth={2.6} /> Sắp ra mắt</span>
+      {dangXemTruoc && v.videoUrl && (
+        <video
+          className={s.biaXemTruoc}
+          src={v.videoUrl}
+          muted
+          playsInline
+          preload="metadata"
+          onLoadedMetadata={(e) => {
+            const el = e.currentTarget;
+            if (Number.isFinite(el.duration) && el.duration > 30) el.currentTime = Math.floor(el.duration * 0.15);
+            void el.play().catch(() => { /* trình duyệt chặn */ });
+          }}
+        />
       )}
-      <span className={`${s.huyHieu} ${s.huyHieuGio}`}>{nhanThoiLuong(v)}</span>
+      {raMat && <span className={s.biaNutPhat} aria-hidden><Play size={20} weight="fill" /></span>}
+      {raMat && v.youtubeId && !v.videoUrl && <span className={`${s.huyHieu} ${s.huyHieuYt}`}><YoutubeLogo size={13} weight="fill" /> YouTube</span>}
+      {raMat
+        ? <span className={`${s.huyHieu} ${s.huyHieuGio}`}>{dongHo(v.thoiLuong)}</span>
+        : <span className={`${s.huyHieu} ${s.huyHieuGio} ${s.huyHieuSapRa}`}>Sắp ra mắt</span>}
       {tiLe > 0.01 && (
         <span className={s.thanhTienDo} aria-label={`Đã xem ${Math.round(tiLe * 100)}%`}><i style={{ width: `${tiLe * 100}%` }} /></span>
       )}
@@ -54,9 +97,9 @@ export function BiaVideo({ v, dm, tienDo, coTieuDe = true, uuTien = false }: {
 }
 
 export function dongPhu(v: TomTatVideoKP, dm?: DanhMucKP | null): string {
-  const trangThai = v.trangThai === 'co-video'
+  const trangThai = daRaMat(v)
     ? (v.ngayRa ? `Ra mắt ${ngayViet(v.ngayRa)}` : 'Đã ra mắt')
-    : 'Đang sản xuất';
+    : `Dự kiến ~${Math.round(v.thoiLuong / 60)} phút`;
   return [dm?.ten, `${v.soChuong} chương`, trangThai].filter(Boolean).join(' · ');
 }
 
@@ -69,18 +112,19 @@ export default function TheVideo({ v, dm, tienDo, gon = false, uuTien = false, c
   uuTien?: boolean;
   className?: string;
 }) {
+  const { mau } = iconDanhMuc(v.danhMuc);
   return (
     <Link href={duongVideo(v.slug)} className={`${s.the} ${gon ? s.theGon : ''} ${className ?? ''}`} prefetch={false}>
-      <BiaVideo v={v} dm={dm} tienDo={tienDo} coTieuDe={!gon} uuTien={uuTien} />
+      <BiaVideo v={v} dm={dm} tienDo={tienDo} uuTien={uuTien} xemTruoc={!gon} />
       {gon ? (
         <div className={s.theChu}>
           <h3 className={s.ten}>{v.tieuDe}</h3>
           <span className={s.phu}>{dm?.ten}</span>
-          <span className={s.phu}>{v.trangThai === 'co-video' ? `${v.soChuong} chương` : 'Sắp ra mắt'}</span>
+          <span className={s.phu}>{daRaMat(v) ? `${dongHo(v.thoiLuong)} · ${v.soChuong} chương` : 'Sắp ra mắt'}</span>
         </div>
       ) : (
         <div className={s.theDuoi}>
-          <span className={s.theAvatar} aria-hidden>{dm?.bieuTuong ?? '✨'}</span>
+          <span className={s.theAvatar} style={{ ['--m' as string]: mau }} aria-hidden><IconDanhMuc ma={v.danhMuc} size={18} /></span>
           <div className={s.theChu}>
             <h3 className={s.ten}>{v.tieuDe}</h3>
             <span className={s.phu}>{dongPhu(v, dm)}</span>

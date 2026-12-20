@@ -43,6 +43,15 @@ import VideoCoverPicker from '@/components/social/VideoCoverPicker';
 import type { MediaUploadItem } from '@/types/social';
 import { toast } from 'sonner';
 import { Music as MusicIcon } from 'lucide-react';
+import { Images, VideoCamera, Smiley, ChartBar } from '@phosphor-icons/react';
+import { useAuthStore } from '@/store/authStore';
+import './xaHoi.css';
+
+/** "Cảm xúc" kiểu Facebook ở ô soạn thu gọn (21/12/2026) — chèn một dòng đầu bài, người dùng sửa được. */
+const CAM_XUC: ReadonlyArray<[string, string]> = [
+  ['😊', 'vui vẻ'], ['🤩', 'hào hứng'], ['😎', 'tự tin'], ['🥰', 'biết ơn'],
+  ['💪', 'quyết tâm'], ['🤔', 'suy tư'], ['😴', 'mệt mỏi'], ['😢', 'buồn'],
+];
 
 const VISIBILITY_OPTIONS = [
   {
@@ -144,6 +153,12 @@ export function PostComposer() {
   }, [composerMedia]);
 
   const [isExpanded, setIsExpanded] = useState(false);
+  const [moCamXuc, setMoCamXuc] = useState(false);
+  const tenNguoiDung = useAuthStore((st) => {
+    const u = st.user as { displayName?: string | null; fullName?: string | null } | null;
+    const ten = (u?.displayName || u?.fullName || '').trim();
+    return ten ? ten.split(/\s+/).pop() ?? '' : '';
+  });
   const [showVisibilityMenu, setShowVisibilityMenu] = useState(false);
   // The visibility menu is portaled to <body> so the composer's
   // overflow-hidden rounded card can't clip it. We anchor it to the
@@ -572,7 +587,7 @@ export function PostComposer() {
           className="ct-bai__vach absolute inset-x-0 top-0 h-px"
           style={{
             background: isExpanded
-              ? 'linear-gradient(90deg, #8B5CF6, #06b6d4)'
+              ? '#5b3df5'
               : 'transparent',
             transition: 'background 0.3s',
           }}
@@ -596,9 +611,12 @@ export function PostComposer() {
                 onChange={handleContentChange}
                 onPaste={handlePaste}
                 onFocus={() => setIsExpanded(true)}
-                placeholder="What’s on your mind?"
+                placeholder={tenNguoiDung ? `${tenNguoiDung} ơi, bạn đang nghĩ gì thế?` : 'Bạn đang nghĩ gì?'}
+                aria-label="Soạn bài viết"
                 rows={1}
-                className="w-full resize-none bg-transparent text-sm outline-none placeholder:text-sm"
+                className={`w-full resize-none bg-transparent text-sm outline-none placeholder:text-sm ${
+                  !isExpanded && composerContent.length === 0 && composerMedia.length === 0 ? 'ct-soan-o--gon placeholder:text-[15px]' : ''
+                }`}
                 style={{ color: 'var(--text-primary)' }}
               />
 
@@ -610,7 +628,7 @@ export function PostComposer() {
                   instead of 4 random openers. The next iteration
                   can swap pickAiTemplate() for a real LLM call
                   without changing the UI contract. */}
-              {composerContent.length === 0 && (
+              {composerContent.length === 0 && isExpanded && (
                 <button
                   type="button"
                   onClick={() => {
@@ -625,19 +643,15 @@ export function PostComposer() {
                         adjustTextareaHeight();
                       }
                     });
-                    toast.success('AI Write đã tạo gợi ý — tiếp tục soạn nhé!');
+                    toast.success('Đã chèn một gợi ý mở đầu — sửa tiếp theo ý bạn nhé!');
                   }}
-                  className="absolute bottom-1.5 right-2 flex min-h-[32px] items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold transition-all hover:scale-105"
-                  style={{
-                    background: 'linear-gradient(135deg, rgba(139,92,246,0.18), rgba(34,211,238,0.18))',
-                    color: '#c4b5fd',
-                    border: '1px solid rgba(139,92,246,0.35)',
-                  }}
-                  title="AI Write — gợi ý nội dung theo ngữ cảnh"
-                  aria-label="AI Write"
+                  className="absolute bottom-1.5 right-2 flex min-h-[30px] items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold transition-colors"
+                  style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}
+                  title="Gợi ý mở đầu bài viết"
+                  aria-label="Gợi ý mở đầu bài viết"
                 >
-                  <Sparkles size={11} className="animate-pulse" />
-                  AI Write
+                  <Sparkles size={12} />
+                  Gợi ý
                 </button>
               )}
 
@@ -829,6 +843,54 @@ export function PostComposer() {
               />
             )}
           </AnimatePresence>
+
+          {/* Hàng hành động nhanh kiểu Facebook khi ô soạn đang THU GỌN (21/12/2026). */}
+          {!isExpanded && (
+            <div className="ct-soan-nhanh relative">
+              <button type="button" onClick={() => { setIsExpanded(true); handleImageUpload(); }}>
+                <Images size={22} weight="fill" color="#45bd62" /> <span>Ảnh</span>
+              </button>
+              <button type="button" onClick={() => { setIsExpanded(true); handleVideoUpload(); }}>
+                <VideoCamera size={22} weight="fill" color="#f3425f" /> <span>Video</span>
+              </button>
+              <button type="button" aria-expanded={moCamXuc} onClick={() => setMoCamXuc((v) => !v)}>
+                <Smiley size={22} weight="fill" color="#f7b928" /> <span>Cảm xúc</span>
+              </button>
+              <button type="button" aria-label="Khảo sát" onClick={() => { setIsExpanded(true); setShowPollEditor(true); }}>
+                <ChartBar size={22} weight="fill" color="#1877f2" /> <span className="ct-soan-nhanh__phu">Khảo sát</span>
+              </button>
+              {moCamXuc && (
+                <div
+                  role="menu"
+                  className="absolute left-1/2 top-full z-30 mt-2 grid w-[min(340px,92vw)] -translate-x-1/2 grid-cols-2 gap-1 rounded-xl p-2 shadow-xl"
+                  style={{ background: 'var(--bg-card)', border: '1px solid var(--border-light)' }}
+                >
+                  {CAM_XUC.map(([e, ten]) => (
+                    <button
+                      key={ten}
+                      type="button"
+                      role="menuitem"
+                      className="!justify-start !px-3 text-[14px]"
+                      onClick={() => {
+                        setMoCamXuc(false);
+                        setComposerContent(`${e} Đang cảm thấy ${ten}.\n${composerContent}`);
+                        setIsExpanded(true);
+                        requestAnimationFrame(() => {
+                          const ta = textareaRef.current;
+                          if (!ta) return;
+                          ta.focus();
+                          ta.setSelectionRange(ta.value.length, ta.value.length);
+                          adjustTextareaHeight();
+                        });
+                      }}
+                    >
+                      <span className="text-[20px] leading-none">{e}</span> {ten}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Expanded toolbar */}
           <AnimatePresence>

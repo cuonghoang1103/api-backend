@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { chuanHoaKho, deXuatCho, tomTat } from './khamPha.js';
+import { chuanHoaKho, deXuatCho, layYoutubeId, tomTat } from './khamPha.js';
 
 const GOC = path.resolve('content/kham-pha/index.mjs');
 const thuc = async () => ((await import(pathToFileURL(GOC).href)) as { default: unknown }).default;
@@ -42,7 +42,8 @@ test('dữ liệu thật: ≥ 30 chủ đề, mọi danh mục đều có video,
   const hong = kho.video.flatMap((v) => v.khoa.filter((k) => !coTrangWeb(k.href)).map((k) => `${v.slug} → ${k.href}`));
   assert.deepEqual(hong, []);
   for (const v of kho.video) {
-    assert.ok(v.thoiLuong >= 540 && v.thoiLuong <= 960, `${v.slug}: video khám phá nên dài 9–16 phút`);
+    // Dàn ý (sap-ra) nhắm 9–16 phút; video đã ra mắt mang thời lượng THẬT (máy chủ chỉ chặn ngoài 1–60 phút).
+    if (v.trangThai === 'sap-ra') assert.ok(v.thoiLuong >= 540 && v.thoiLuong <= 960, `${v.slug}: video khám phá nên dài 9–16 phút`);
     assert.ok(v.chuong.length >= 5, `${v.slug}: dàn ý cần ≥ 5 chương`);
     assert.ok(v.diemNhan.length >= 3, `${v.slug}: cần ≥ 3 điểm nhấn`);
     assert.ok(v.cauHoi.length >= 2, `${v.slug}: cần ≥ 2 câu hỏi gợi ý cho CuongMini`);
@@ -77,6 +78,24 @@ test('chỉ nhận URL trên CDN của mình; liên kết khoá phải là đư�
   assert.equal(kho.video[0]!.trangThai, 'sap-ra');
   assert.deepEqual(kho.video[0]!.khoa.map((k) => k.href), ['/courses/git']);
   assert.ok(loi.length >= 3);
+});
+
+test('youtubeId: nhận id hoặc mọi dạng link ⇒ co-video; link lạ bị từ chối; sap-ra bị gỡ', () => {
+  assert.equal(layYoutubeId('dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+  assert.equal(layYoutubeId('https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=30s'), 'dQw4w9WgXcQ');
+  assert.equal(layYoutubeId('https://youtu.be/dQw4w9WgXcQ?si=abc'), 'dQw4w9WgXcQ');
+  assert.equal(layYoutubeId('https://www.youtube.com/shorts/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+  assert.equal(layYoutubeId('https://ke-xau.example/watch?v=dQw4w9WgXcQ'), undefined);
+  assert.equal(layYoutubeId('dQw4w9WgXcQ"><script>'), undefined);
+  const co = chuanHoaKho(mau({ youtubeId: 'https://youtu.be/dQw4w9WgXcQ', trangThai: 'co-video' }));
+  assert.equal(co.kho.video[0]!.trangThai, 'co-video');
+  assert.equal(co.kho.video[0]!.youtubeId, 'dQw4w9WgXcQ');
+  assert.deepEqual(co.loi, []);
+  const hong = chuanHoaKho(mau({ youtubeId: 'khong-phai-id', trangThai: 'co-video' }));
+  assert.equal(hong.kho.video[0]!.trangThai, 'sap-ra');
+  assert.ok(hong.loi.some((l) => l.includes('youtubeId')));
+  const sapRa = chuanHoaKho(mau({ youtubeId: 'dQw4w9WgXcQ', trangThai: 'sap-ra' }));
+  assert.equal(sapRa.kho.video[0]!.youtubeId, undefined);
 });
 
 test('chương không tăng dần / vượt thời lượng bị loại và báo lỗi', () => {

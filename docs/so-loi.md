@@ -3255,3 +3255,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** khoá build chung `claude-scratch-ae6/.khoa-build` (mkdir-lock + trap) cho mọi `next build`/tsc frontend/chụp/sinh ảnh, heap mặc định 6144 (build thật 12288 khi chạy một mình), cấm Docker trên Mac; dựng lại symlink + `kiem-gio.sh` tự dựng lại mỗi giờ và in "RAM trống"; `xa-tsc.sh` xả hàng chờ tsc mà không chờ hết vòng cổng; `npm ci` lại frontend dưới khoá.
 - **Ảnh hưởng:** mất ~2 giờ dây chuyền video (soát + xếp giọng), 4 agent nền phải resume; không mất commit/dữ liệu.
 - **Bài học:** máy điều phối không phải máy build — đếm RAM của TẤT CẢ việc nền trước khi giao thêm agent; mọi đường dẫn trong `/tmp` là tạm, script lâu dài phải trỏ thư mục bền (hoặc tự dựng lại symlink).
+
+### 21/12/2026 — Web (/feed) — khảo sát trong bài gần như vô hình ở theme sáng (POLLMO2112)
+- **Triệu chứng:** bài có khảo sát trên /feed (vd bài "'👍'.length") hiện các lựa chọn nhạt tới mức gần như không đọc được ở theme sáng; theme tối nhìn bình thường.
+- **Nguyên nhân:** `frontend/src/components/social/PostPoll.tsx` cố định màu cho nền tối — chữ lựa chọn `#e2e8f0`, nền/viền `rgba(255,255,255,0.02–0.08)` — trên nền thẻ trắng thì chữ xám rất nhạt + viền vô hình.
+- **Cách sửa:** đổi sang biến theme (`--text-primary`, `--bg-card`, `--bg-surface`, `--border-color`), thanh phần trăm `--bg-surface-hover` / tím thương hiệu 18%, chữ 13,5px; nhánh `ui/feed-khampha-2112` (lượt nâng cấp feed kiểu Facebook).
+- **Ảnh hưởng:** mọi khảo sát trên feed/hồ sơ ở theme sáng (mặc định của khách chưa đăng nhập) từ khi có tính năng khảo sát; không mất dữ liệu.
+- **Bài học:** màu trong component dùng chung phải đi qua biến theme — mã hex "hợp nền tối" là lỗi câm ở theme còn lại; chụp CẢ hai theme khi soát giao diện.

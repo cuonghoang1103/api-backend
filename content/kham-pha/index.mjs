@@ -24,6 +24,9 @@
  *   cauHoi      2–3 câu gợi ý cho nút "Hỏi CuongMini về video này".
  *   Khi đã render + đẩy R2 ⇒ KHÔNG sửa tệp chủ đề, ghi vào `da-ra.mjs` (lớp trộn đè, script hậu kỳ ghi được):
  *   videoUrl    https://media.cuongthai.com/videos/bai-giang/kham-pha/<chương>/<bài>-<băm>.mp4  (⇒ 'co-video')
+ *   youtubeId   id 11 ký tự HOẶC link YouTube — đường tắt khi video mới đăng YouTube, chưa có mp4 trên R2 (⇒ 'co-video';
+ *               trình phát youtube-nocookie, bìa tự lấy i.ytimg.com nếu không khai anhBia). Có cả hai ⇒ ưu tiên videoUrl.
+ *   ⇒ Cách nhanh nhất: `node scripts/kham-pha-dang.mjs <slug> --youtube <link>` (xem --help).
  *   anhBia      https://media.cuongthai.com/hoc/kham-pha/bia/<slug>.webp       (tuỳ chọn, 1280×720)
  *   phuDeUrl    https://media.cuongthai.com/videos/kham-pha/<slug>.vi.vtt      (tuỳ chọn; R2 phải bật CORS cho cuongthai.com)
  *   thoiLuong / chuong — số THẬT đọc từ thoigian.json; ngayRa 'YYYY-MM-DD'.
@@ -42,11 +45,11 @@ export const PHIEN_BAN = 1;
 
 export { danhMuc };
 
-/** Trộn lớp "đã ra mắt" (`da-ra.mjs`, script hậu kỳ ghi) lên chủ đề cùng slug — có `videoUrl` mới thành 'co-video'. */
+/** Trộn lớp "đã ra mắt" (`da-ra.mjs`, script hậu kỳ ghi) lên chủ đề cùng slug — có `videoUrl` hoặc `youtubeId` mới thành 'co-video'. */
 const tron = (v) => {
   const o = daRa[v.slug];
   if (!o) return v;
-  return { ...v, ...o, trangThai: o.videoUrl ? 'co-video' : v.trangThai };
+  return { ...v, ...o, trangThai: o.videoUrl || o.youtubeId ? 'co-video' : v.trangThai };
 };
 
 export const video = [...nhom1, ...nhom2, ...nhom3, ...nhom4].map(tron);

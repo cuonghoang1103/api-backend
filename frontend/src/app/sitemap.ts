@@ -230,7 +230,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const [[courses, posts, products, projects, techTrends, games], codeLab, tuDienLenh] = await Promise.all([
+  // Khám phá cùng CuongMini (21/12/2026): trang danh sách + CHỈ video đã ra mắt (trang "Sắp ra mắt" là nội dung mỏng).
+  const fetchKhamPha = async (): Promise<Array<{ slug: string; ngayRa?: string }>> => {
+    try {
+      const res = await fetch(`${getServerApiBaseUrl()}/api/v1/kham-pha`, {
+        headers: { 'User-Agent': 'cuongthai-sitemap/1.0' }, cache: 'no-store', signal: AbortSignal.timeout(3000),
+      })
+      if (!res.ok) return []
+      const ds = (await res.json())?.data?.video
+      return Array.isArray(ds) ? ds.filter((v: { trangThai?: string }) => v.trangThai === 'co-video') : []
+    } catch (err) {
+      console.warn('[sitemap] kham-pha fetch failed:', (err as Error).message)
+      return []
+    }
+  }
+
+  const [[courses, posts, products, projects, techTrends, games], codeLab, tuDienLenh, khamPha] = await Promise.all([
     Promise.all([
       safeFetch<CourseItem>('/courses?limit=100'),
       // `size`, not `limit` — the blog list endpoint ignores `limit` and falls
@@ -244,7 +259,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ]),
     fetchCodeLab(),
     fetchTuDienLenh(),
+    fetchKhamPha(),
   ])
+  const khamPhaUrls: MetadataRoute.Sitemap = [
+    { url: `${SITE_URL}/kham-pha`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
+    ...khamPha.map((v) => ({
+      url: `${SITE_URL}/kham-pha/${v.slug}`,
+      lastModified: v.ngayRa ? new Date(v.ngayRa) : now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ]
   const tuDienLenhUrls: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/tu-dien-lenh`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     ...tuDienLenh.nhom.map((id) => ({ url: `${SITE_URL}/tu-dien-lenh/nhom/${id}`, lastModified: now, changeFrequency: 'monthly' as const, priority: 0.6 })),
@@ -407,6 +432,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...voiceUrls,
     ...codeTrackUrls,
     ...tuDienLenhUrls,
+    ...khamPhaUrls,
   ]
 
   // Trần cứng của giao thức sitemap: 50.000 URL cho MỘT file. Hiện ~12.700 nên

@@ -445,6 +445,9 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
   const [vals, setVals] = useState<string[]>(() => b.items.map(() => ''));
   const [plays, setPlays] = useState<number[]>(() => b.items.map(() => 0));
   const [checked, setChecked] = useState<Record<number, boolean>>({});
+  /** 21/12/2026 (mục 78): sai lần đầu KHÔNG lộ đáp án ngay — nghe lại, thử lại; muốn thì bấm Xem đáp án. */
+  const [lanSai, setLanSai] = useState<Record<number, number>>({});
+  const [lo, setLo] = useState<Record<number, boolean>>({});
   // "Greenwood Road" nghe là cả cụm; chấm không phân biệt hoa thường và dấu cách thừa.
   // 24/11/2026: chép CẢ CÂU (khoá Giao tiếp) ⇒ bỏ qua dấu câu không nghe được (, ! ? ; " và dấu chấm CUỐI câu), gộp ’ → '.
   // Giữ ":" và dấu chấm GIỮA số ("7:45", "14.50") — đó là cách viết, `alt` lo phần khác.
@@ -453,9 +456,14 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
   const same1 = (a: string, c: string) => chuan(a) === chuan(c);
   // `alt` (12/11/2026): cách viết khác cũng đúng — "7:45" bên cạnh "7.45", "£14.50" bên cạnh "14.50".
   const same = (a: string, it: { answer: string; alt?: string[] }) => [it.answer, ...(it.alt ?? [])].some((c) => same1(a, c));
+  /** Khớp chữ nhưng khác hoa/thường (vd. "walsh" ≠ "Walsh") — vẫn tính đúng (IELTS chấp nhận chữ hoa hay thường), chỉ nhắc. */
+  const lechHoa = (a: string, it: { answer: string; alt?: string[] }) =>
+    !!a.trim() && ![it.answer, ...(it.alt ?? [])].some((c) => a.trim().replace(/[.!?]+$/, '') === c.trim().replace(/[.!?]+$/, '')) && /[A-Z]/.test(it.answer);
   const grade = (i: number) => {
+    if (!vals[i].trim()) return;
     const next = { ...checked, [i]: true };
     setChecked(next);
+    if (!same(vals[i], b.items[i])) setLanSai((x) => ({ ...x, [i]: (x[i] ?? 0) + 1 }));
     const right = b.items.filter((it, k) => next[k] && same(vals[k], it)).length;
     tutor.report(b.id, Math.round((right / b.items.length) * 100));
   };
@@ -501,7 +509,16 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
             </div>
             {ok !== null && (
               <div className={`${s.feedback} ${ok ? s.good : s.bad}`}>
-                {ok ? 'Chính xác.' : <>Chưa đúng. Đáp án: <b>{it.answer}</b></>}
+                {ok ? (
+                  <>Chính xác.{lechHoa(vals[i], it) && <span className={s.muted}> Nhớ viết hoa như tên riêng: <b>{it.answer}</b> (trong bài thi IELTS, viết hoa hay thường đều được chấp nhận).</span>}</>
+                ) : lo[i] || (lanSai[i] ?? 0) >= 2 ? (
+                  <>Chưa đúng. Đáp án: <b>{it.answer}</b></>
+                ) : (
+                  <>
+                    Chưa đúng — bấm <b>Nghe</b> lại rồi sửa và Chấm lần nữa.{' '}
+                    <button type="button" className={s.linkBtn} onClick={() => setLo((x) => ({ ...x, [i]: true }))}>Xem đáp án</button>
+                  </>
+                )}
               </div>
             )}
           </div>

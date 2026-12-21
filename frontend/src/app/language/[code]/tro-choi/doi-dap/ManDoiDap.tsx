@@ -12,6 +12,7 @@
  * Sai / hết giờ ⇒ hiện câu đúng + "vì sao", đọc câu đúng; câu đó quay lại sau 3 câu và về hộp 1 của sổ nhớ.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useParams } from 'next/navigation';
 import Gau, { type TamTrangGau } from '../Gau';
 import { ChuNhat, imTieng, noiChu, tieng } from '../Chung';
 import { SinhSo, boFuri, docSoNho, ghiTraLoi, maVanMoi, xepTheoSoNho, TEN_HOP, type CauDoiDap, type CauSai, type NnGame } from '../khung';
@@ -56,13 +57,22 @@ function CanhQuan({ children, sanh }: { children?: React.ReactNode; sanh?: boole
   );
 }
 
-export function CanhDoiDapXemThu() {
+/** Mục 82: lời thoại minh hoạ theo ĐÚNG ngôn ngữ của trang (trang tiếng Anh từng hiện câu tiếng Nhật). */
+const LOI_SANH: Record<string, [string, string]> = {
+  ja: ['お元気ですか。', 'はい、元気です！'],
+  en: ['How are you?', "I'm fine, thanks!"],
+  zh: ['你好吗？', '我很好！'],
+};
+export function CanhDoiDapXemThu({ nn }: { nn?: string } = {}) {
+  const params = useParams<{ code?: string }>();
+  const ma = nn ?? (params?.code === 'ja' || params?.code === 'zh' ? params.code : params?.code === 'en' ? 'en' : 'ja');
+  const [hoi, dap] = LOI_SANH[ma] ?? LOI_SANH.ja!;
   return (
     <CanhQuan sanh>
       <div className={s.thoSanh}><Tho size={100} noi /></div>
-      <div className={s.bongSanh}>お元気ですか。</div>
+      <div className={s.bongSanh} lang={ma}>{hoi}</div>
       <div className={s.gauSanh}><Gau tamTrang="vui" size={100} /></div>
-      <div className={`${s.bongSanh} ${s.bongSanh2}`}>はい、元気です！</div>
+      <div className={`${s.bongSanh} ${s.bongSanh2}`} lang={ma}>{dap}</div>
     </CanhQuan>
   );
 }
@@ -87,6 +97,21 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
   const [cong, setCong] = useState<{ id: number; chu: string } | null>(null);
   const vongRef = useRef<SVGCircleElement>(null);
   const xongRef = useRef(onXong); xongRef.current = onXong;
+  /**
+   * Mục 82 (21/12/2026): "Thong thả" — chỉ ở Vượt chặng: tắt đồng hồ từng câu, không thưởng nhanh, câu đúng cũng chờ
+   * người học bấm Tiếp (đủ thời gian đọc, nghe, nói theo). Nhớ trên trình duyệt này.
+   */
+  const [thongTha, setThongTha] = useState(false);
+  const thongThaRef = useRef(false);
+  useEffect(() => { try { const v = localStorage.getItem('tro-choi:thong-tha') === '1'; setThongTha(v); thongThaRef.current = v; } catch { /* bỏ qua */ } }, []);
+  const doiThongTha = () => {
+    const v = !thongTha;
+    setThongTha(v); thongThaRef.current = v;
+    try { localStorage.setItem('tro-choi:thong-tha', v ? '1' : '0'); } catch { /* bỏ qua */ }
+    const r = R.current;
+    if (r && !v) { r.batDauCau = performance.now(); r.conGio = 1; } // tắt thong thả giữa câu ⇒ đồng hồ chạy lại từ đầu
+  };
+  const coThongTha = !tinhGio && thongTha;
 
   const docDe = useCallback((c: CauDoiDap) => {
     if (!c.noi) return;
@@ -155,14 +180,14 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
     setChon(i ?? -1);
     if (i === null) setHetGio(true);
     if (dung) {
-      const nhanh = r.conGio > 0.5;
+      const nhanh = !thongThaRef.current && r.conGio > 0.5;
       const diem = 10 + Math.min(10, r.combo * 2) + (nhanh ? 5 : 0);
       r.combo += 1; r.comboMax = Math.max(r.comboMax, r.combo); r.diem += diem; r.dung += 1; r.trongChang += 1;
       if (!cau.lanHai) ghiTraLoi(nn, c.k, true);
       tieng.dung(r.combo); setGau(r.combo >= 5 ? 'wow' : 'vui');
       setCong({ id: cau.so, chu: `+${diem}${nhanh ? ' ⚡' : ''}` });
       docDung(c);
-      r.hen = window.setTimeout(cauKe, tinhGio ? 1100 : 1600);
+      if (tinhGio || !thongThaRef.current) r.hen = window.setTimeout(cauKe, tinhGio ? 1100 : 1600);
     } else {
       r.combo = 0; r.sai += 1;
       if (!tinhGio) { r.tim -= 1; r.trongChang += 1; }
@@ -190,6 +215,7 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
         if (con <= 0) { ket('Hết giờ!'); return; }
       }
       if (!cau || r.dung_gio) return;
+      if (!tinhGio && thongThaRef.current) { r.batDauCau = performance.now(); return; } // thong thả: đồng hồ câu đứng yên
       r.conGio = Math.max(0, 1 - (performance.now() - r.batDauCau) / cau.tong);
       const v = vongRef.current;
       if (v) { v.style.strokeDashoffset = String(((1 - r.conGio) * 100).toFixed(2)); v.dataset.gap = r.conGio < 0.3 ? '1' : '0'; }
@@ -205,7 +231,7 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
       if (!cau) return;
       if (e.key >= '1' && e.key <= '4') { const i = cau.thuTu[Number(e.key) - 1]; if (i !== undefined) traLoi(i); }
       else if (e.key === ' ') { e.preventDefault(); if (chon === null) docDe(cau.cau); else docDung(cau.cau); }
-      else if (e.key === 'Enter' && chon !== null && chon !== cau.cau.da && !tinhGio) cauKe();
+      else if (e.key === 'Enter' && chon !== null && !tinhGio && (chon !== cau.cau.da || thongThaRef.current)) cauKe();
     };
     window.addEventListener('keydown', k);
     return () => window.removeEventListener('keydown', k);
@@ -226,6 +252,10 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
           ? <div className={`${s.hudO} ${hud.giay <= 10 ? s.hudGap : ''}`}><small>Còn</small><b>{hud.giay}s</b></div>
           : (
             <>
+              <button type="button" className={s.hudNut} style={{ width: 'auto', padding: '0 10px', fontSize: 13 }} onClick={doiThongTha} aria-pressed={thongTha}
+                title={thongTha ? 'Đang thong thả: không đếm giờ từng câu, bấm Tiếp để sang câu' : 'Bật thong thả: tắt đồng hồ từng câu'}>
+                {thongTha ? '🐢 Thong thả: bật' : '⏱ Có giờ'}
+              </button>
               <div className={s.hudO}><small>Chặng {hud.chang}</small><div className={s.thanhChang}><i style={{ width: `${(hud.trong / CAU_MOI_CHANG) * 100}%` }} /></div></div>
               <div className={s.hudO} aria-label={`${hud.tim} tim`}><small>Tim</small><b className={s.tim}>{[1, 2, 3].map((i) => <span key={i} data-con={i <= hud.tim ? '1' : '0'}>♥</span>)}</b></div>
             </>
@@ -248,7 +278,7 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
               {cau.cau.noi && (
                 <button type="button" className={s.loa} data-chay={thoNoi ? '1' : '0'} onClick={() => docDe(cau.cau)} aria-label="Nghe lại (phím cách)">🔊</button>
               )}
-              <svg className={s.vong} viewBox="0 0 40 40" aria-hidden>
+              <svg className={s.vong} viewBox="0 0 40 40" aria-hidden style={coThongTha ? { visibility: 'hidden' } : undefined}>
                 <circle cx="20" cy="20" r="16" pathLength={100} className={s.vongNen} />
                 <circle ref={vongRef} cx="20" cy="20" r="16" pathLength={100} className={s.vongGio} />
               </svg>
@@ -279,6 +309,7 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
               <div className={s.giai}>
                 <b>{hetGio ? '⏰ Hết giờ!' : 'Chưa đúng.'} Câu đúng: <ChuNhat jp={cau.cau.lc[cau.cau.da]!} kana /></b>
                 {cau.cau.gt && <p>{cau.cau.gt.replace(/\*\*/g, '')}</p>}
+                {hetGio && !tinhGio && <p><small>Hết giờ chứ chưa phải trả lời sai — cần thêm thời gian đọc thì bật <b>🐢 Thong thả</b> ở thanh trên.</small></p>}
                 {!tinhGio && (
                   <div className={s.hangNut}>
                     <button type="button" className={s.nutNghe} onClick={() => docDung(cau.cau)}>🔊 Nghe câu đúng</button>
@@ -287,7 +318,17 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
                 )}
               </div>
             ) : (
-              <span className={s.chanChu}>{daDap ? 'Chính xác! Nói to câu đáp theo Gấu một lần.' : 'Phím 1–4 để chọn · phím cách để nghe lại'}</span>
+              coThongTha && daDap ? (
+                <div className={s.giai}>
+                  <b>Chính xác! Nói to câu đáp theo Gấu một lần.</b>
+                  <div className={s.hangNut}>
+                    <button type="button" className={s.nutNghe} onClick={() => docDung(cau.cau)}>🔊 Nghe lại</button>
+                    <button type="button" className={s.nutTiep} onClick={cauKe}>Tiếp tục → <small>(Enter)</small></button>
+                  </div>
+                </div>
+              ) : (
+                <span className={s.chanChu}>{daDap ? 'Chính xác! Nói to câu đáp theo Gấu một lần.' : coThongTha ? 'Thong thả: không đếm giờ · phím 1–4 để chọn · phím cách để nghe lại' : 'Phím 1–4 để chọn · phím cách để nghe lại'}</span>
+              )
             )}
           </div>
         </div>

@@ -805,3 +805,11 @@
   .line, .epCard, .paBtn, .btn { transition: none; }
   .ghepBtn[data-sai] { animation: none; }
 }
+
+/* Mục 80/84 (21/12/2026): chữ phụ ở 1024×660 quá nhỏ/nhạt — tăng cỡ + đậm màu (vẫn giữ thứ bậc so với chữ chính). */
+.note { font-size: 14px; color: var(--lh-ink-2); }
+.dongBo, .toc { font-size: 13px; }
+.epMeta { font-size: 13.5px; color: var(--lh-ink-2); }
+.chipNho, .statNhan, .baiMau { font-size: 13px; }
+/* Mục 81: cột phụ podcast rộng hơn ở màn lớn; chữ nghĩa/ví dụ dễ đọc hơn. */
+@media (min-width: 1280px) { .playerLayout { grid-template-columns: minmax(0, 1fr) 380px; } }

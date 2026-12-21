@@ -54,7 +54,7 @@ const HIRAGANA: Lesson = {
       items: [
         'Học **theo hàng**, mỗi ngày 2–3 hàng, không học cả bảng một lúc. Hàng あ (5 nguyên âm) là gốc: mọi chữ khác = một phụ âm + một trong 5 nguyên âm đó.',
         'Học **bằng tay**: viết mỗi chữ 5–10 lần và đọc to khi viết. Bấm vào từng chữ trong bảng dưới để nghe.',
-        '**Romaji chỉ là cái nạng** lúc đầu. Mục tiêu là nhìn chữ kana đọc ra âm ngay, không dịch qua romaji trong đầu — thi nói phần Reading (40 điểm) toàn chữ kana, đọc sai một chữ trừ 0,2 điểm.',
+        '**Romaji chỉ là cái nạng** lúc đầu. Mục tiêu là nhìn chữ kana đọc ra âm ngay, không dịch qua romaji trong đầu — ở bài thi nói môn JPD113 (FPT), phần Reading 40 điểm toàn chữ kana, và theo hướng dẫn chấm khoá này tổng hợp thì đọc sai một chữ trừ 0,2 điểm (cách chấm có thể đổi theo kỳ — hỏi lại giảng viên lớp bạn). Đây không phải luật của JLPT.',
       ],
     },
 

@@ -201,6 +201,15 @@ export default function TapPodcastPage() {
             <p className={s.note} style={{ marginBottom: 12 }}>
               {cheDo === 'ngheTruoc' ? 'Nghe trước, đoán ý — bấm vào ô để hiện chữ.' : 'Bấm vào một từ để xem nghĩa, cách đọc và lưu vào sổ.'} Phím: Space nghe / dừng · ← → đổi câu.
             </p>
+            {/* Mục 81: đường đi Nghe → tra từ → kiểm tra — câu hỏi hiểu bài nằm sâu trong cột phụ nên dễ bỏ sót. */}
+            {tap.cauHoi.length > 0 && (
+              <p style={{ margin: '-4px 0 12px' }}>
+                <button type="button" className={`${s.chip} ${s.chipNho}`}
+                  onClick={() => { const el = document.getElementById('kiem-tra-hieu'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus({ preventScroll: true }); }}>
+                  <ListChecks size={13} /> Nghe xong? Tới Kiểm tra hiểu bài ({daLam ? `đúng ${soDung}/${tap.cauHoi.length}` : `${Object.keys(traLoi).length}/${tap.cauHoi.length} câu đã làm`})
+                </button>
+              </p>
+            )}
 
             <div className={s.lines}>
               {tap.loi.map((d, i) => {
@@ -334,7 +343,7 @@ export default function TapPodcastPage() {
                 <div className={s.h3} style={{ color: '#db2777', display: 'flex', gap: 6, alignItems: 'center' }}><Heart size={17} /> Điều đáng nhớ</div>
                 <p style={{ marginTop: 8, fontSize: 14.5, lineHeight: 1.6 }}>{tap.yNghia}</p>
               </div>
-              <div className={`${s.card} ${s.cardPad}`}>
+              <div className={`${s.card} ${s.cardPad}`} id="kiem-tra-hieu" tabIndex={-1} style={{ scrollMarginTop: 80, outline: 'none' }}>
                 <div className={s.h3} style={{ color: 'var(--lh-ok)', display: 'flex', gap: 6, alignItems: 'center' }}><ListChecks size={17} /> Kiểm tra hiểu bài</div>
                 {tap.cauHoi.map((c, i) => (
                   <div key={i} style={{ marginTop: 14 }}>

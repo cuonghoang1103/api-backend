@@ -371,17 +371,33 @@ function ReviewDeck({ review, setReview, code, onClose }: {
     { label: 'Được', q: 4, cls: 'bg-neon-cyan/20 text-neon-cyan ring-neon-cyan/40' },
     { label: 'Dễ', q: 5, cls: 'bg-neon-green/20 text-neon-green ring-neon-green/40' },
   ];
+  // Bàn phím (mục 85): Space/Enter lật · 1–4 tự đánh giá · Esc đóng.
+  // Không mảng phụ thuộc: gắn lại mỗi lần vẽ để luôn dùng đúng thẻ/trạng thái hiện tại.
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable)) return;
+      if (e.key === 'Escape') { onClose(); return; }
+      if (!review.flipped && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); setReview({ ...review, flipped: true }); return; }
+      if (review.flipped && ['1', '2', '3', '4'].includes(e.key)) { e.preventDefault(); void rate([2, 3, 4, 5][Number(e.key) - 1]); }
+    };
+    window.addEventListener('keydown', h);
+    return () => window.removeEventListener('keydown', h);
+  });
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[220] flex flex-col bg-black/85 backdrop-blur-sm p-4" onClick={onClose}>
-      <div className="mx-auto flex w-full max-w-xl flex-1 flex-col" onClick={(e) => e.stopPropagation()}>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[220] flex flex-col bg-black/85 backdrop-blur-sm p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label="Ôn tập thẻ">
+      {/* 21/12/2026 (mục 85): thiếu `min-h-0` ⇒ cột flex cao theo NỘI DUNG, mặt sau dài tràn khỏi đáy màn hình, vùng cuộn
+          bên trong không bao giờ cuộn và các nút tự đánh giá nằm ngoài tầm nhìn. Nay cột bị giới hạn trong khung
+          nhìn: chỉ thân thẻ cuộn, thanh tiêu đề + nút đánh giá luôn thấy được. */}
+      <div className="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center justify-between text-sm text-white/80">
           <span>Ôn tập · {review.index + 1}/{review.cards.length}</span>
-          <button onClick={onClose} className="rounded-full p-1.5 text-white/70 hover:bg-white/10"><X size={18} /></button>
+          <button onClick={onClose} className="rounded-full p-1.5 text-white/70 hover:bg-white/10" aria-label="Đóng ôn tập"><X size={18} /></button>
         </div>
         {/* Card. Front = tap to flip (centered). Back = a real scroll area
             (top-aligned) so long explanations scroll instead of being clipped by
             flex centering — and tapping the text no longer flips it back. */}
-        <div className="card flex flex-1 flex-col overflow-hidden">
+        <div className="card flex min-h-0 flex-1 flex-col overflow-hidden">
           {!review.flipped ? (
             <button onClick={() => setReview({ ...review, flipped: true })} className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
               <span className="text-2xl font-bold text-text-primary">{card.title}</span>
@@ -390,7 +406,11 @@ function ReviewDeck({ review, setReview, code, onClose }: {
               <span className="mt-2 text-xs text-text-muted">Chạm để lật</span>
             </button>
           ) : (
-            <div className="min-h-0 flex-1 overflow-y-auto p-6">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-6" tabIndex={0} aria-label={`Mặt sau thẻ ${card.title}`}>
+              <div className="mb-3 flex items-center gap-2 border-b border-[var(--border-color)] pb-2">
+                <span className="text-lg font-bold text-text-primary">{card.title}</span>
+                {card.reading && <span className="text-sm text-text-secondary">{card.reading}</span>}
+              </div>
               <div className="note-prose lang-prose max-w-full break-words text-left text-sm leading-relaxed text-text-secondary">
                 {/* Some saved explanations stored newlines as the literal two-char
                     sequence "\n" — turn those back into real breaks before markdown. */}
@@ -400,13 +420,18 @@ function ReviewDeck({ review, setReview, code, onClose }: {
           )}
         </div>
         {review.flipped ? (
-          <div className="mt-3 grid grid-cols-4 gap-2">
-            {RATINGS.map((r) => (
-              <button key={r.q} onClick={() => void rate(r.q)} className={`rounded-xl py-2.5 text-sm font-semibold ring-1 transition hover:opacity-85 ${r.cls}`}>{r.label}</button>
-            ))}
+          <div className="mt-3 shrink-0">
+            <div className="grid grid-cols-4 gap-2">
+              {RATINGS.map((r, k) => (
+                <button key={r.q} onClick={() => void rate(r.q)} className={`rounded-xl py-2.5 text-sm font-semibold ring-1 transition hover:opacity-85 ${r.cls}`}>
+                  {r.label}<span className="ml-1 text-xs opacity-70">({k + 1})</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-center text-xs text-white/70">Phím 1–4 để tự đánh giá · Esc để thoát (thẻ chưa đánh giá giữ nguyên lịch)</p>
           </div>
         ) : (
-          <p className="mt-3 text-center text-xs text-white/60">Lật thẻ rồi tự đánh giá để lên lịch ôn lại</p>
+          <p className="mt-3 shrink-0 text-center text-xs text-white/70">Lật thẻ (chạm hoặc phím cách) rồi tự đánh giá để lên lịch ôn lại</p>
         )}
       </div>
     </motion.div>

@@ -12,7 +12,7 @@
  * câu ngữ pháp chèn trong phiên học (trường `nguPhap` của lộ trình) · "Từ của tôi" (lọc, ôn lại, đánh dấu) · nói theo + chấm
  * phát âm trên thẻ từ.
  */
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
@@ -95,6 +95,19 @@ export default function HocTuVungPage() {
   const [dangMo, setDangMo] = useState<string | null>(null);
   const [phien, setPhien] = useState<Mo>(null);
   const [caiDat, setCaiDat] = useState(false);
+  /** Mục 84: bảng Cài đặt mở BÊN DƯỚI màn đang xem (1024×660 ⇒ ngoài khung nhìn, tưởng nút không chạy) ⇒ cuộn tới. */
+  const caiDatRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!caiDat) return;
+    const id = window.setTimeout(() => {
+      const el = caiDatRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      el.focus({ preventScroll: true });
+    }, 60);
+    return () => window.clearTimeout(id);
+  }, [caiDat]);
   const [loc, setLoc] = useState<'tat-ca' | 'chu-de' | 'chuyen-nganh'>('tat-ca');
   const [tim, setTim] = useState('');
   const [bayGio, setBayGio] = useState(() => new Date());
@@ -115,9 +128,15 @@ export default function HocTuVungPage() {
   useEffect(() => {
     const thamSo = new URLSearchParams(window.location.search);
     const n = thamSo.get('nhom');
-    if (n && nn) { if (loai !== 'chu-de') datLoai('chu-de'); setMo(new Set([n])); if (n.startsWith('cn-')) setLoc('chuyen-nganh'); }
+    if (n && nn) { if (loai !== 'chu-de') datLoai('chu-de'); setMo(new Set([n])); setNhomDich(n); if (n.startsWith('cn-')) setLoc('chuyen-nganh'); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  /**
+   * Mục 83 (21/12/2026): mở từ Sổ chuyên ngành (`?nhom=cn-…`) — trước đây đầu trang vẫn "Học tiếp: Chào hỏi…" còn nhóm vừa
+   * mở nằm sâu bên dưới. Nay: thanh ngữ cảnh ở đầu trang (học bài kế của ĐÚNG nhóm đó) + cuộn tới nhóm.
+   */
+  const [nhomDich, setNhomDich] = useState<string | null>(null);
+  const nhomDaCuon = useRef(false);
 
   useEffect(() => {
     if (!nn) return;
@@ -144,6 +163,15 @@ export default function HocTuVungPage() {
     const b = g ? tatCaBai.find((x) => x.id === g) : undefined;
     return b && conMoi(b) ? b : tatCaBai.find(conMoi) ?? null;
   }, [tatCaBai, gapK, kho.ganNhat, nn, loai]);
+
+  const nhomNguCanh = useMemo(() => (nhomDich && lt ? lt.nhom.find((g) => g.ma === nhomDich) ?? null : null), [nhomDich, lt]);
+  const baiKeNhom = useMemo(() => nhomNguCanh?.bai.find((b) => (b.k ?? []).some((k) => !gapK(k))) ?? null, [nhomNguCanh, gapK]);
+  useEffect(() => {
+    if (!nhomNguCanh || nhomDaCuon.current) return;
+    nhomDaCuon.current = true;
+    const id = window.setTimeout(() => document.getElementById(`nhom-${nhomNguCanh.ma}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    return () => window.clearTimeout(id);
+  }, [nhomNguCanh]);
 
   // Mở sẵn nhóm chứa bài kế.
   useEffect(() => {
@@ -235,6 +263,21 @@ export default function HocTuVungPage() {
         ) : daDoi ? (
           <div className={s.bao} style={{ marginBottom: 12 }}><Clock3 size={14} style={{ display: 'inline', verticalAlign: '-2px' }} /> {daDoi}</div>
         ) : null}
+        {nhomNguCanh && (
+          <div className={`${s.card} ${s.cardPad}`} role="status" style={{ marginBottom: 10, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+            <span style={{ flex: '1 1 260px', minWidth: 0 }}>
+              <b>Bạn đang mở nhóm: {nhomNguCanh.ten}</b>
+              <span className={s.note} style={{ display: 'block' }}>
+                {nhomNguCanh.bai.length} bài · {baiKeNhom ? `bài kế của nhóm: ${baiKeNhom.ten}` : 'đã gặp hết từ của nhóm này'}
+              </span>
+            </span>
+            {baiKeNhom && (
+              <button type="button" className={s.btn} disabled={!!dangMo} onClick={() => moBai(baiKeNhom.id)}><Play size={15} /> Học bài kế của nhóm</button>
+            )}
+            <button type="button" className={s.chip} onClick={() => document.getElementById(`nhom-${nhomNguCanh.ma}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>Xem các bài của nhóm</button>
+            <button type="button" className={s.chip} onClick={() => setNhomDich(null)} aria-label="Ẩn thanh nhóm đang mở">Ẩn</button>
+          </div>
+        )}
         <div className={s.today}>
           <div className={s.todayRow}>
             <Vong tien={x / Math.max(1, n)}>
@@ -285,7 +328,7 @@ export default function HocTuVungPage() {
               <button type="button" className={s.chip} disabled={!thuoc.length} onClick={() => moNhom('Ôn từ đã thuộc', [...thuoc].sort(() => Math.random() - 0.5))}><BadgeCheck size={14} /> Ôn từ đã thuộc · {thuoc.length}</button>
               <button type="button" className={s.chip} disabled={!khoDs.length} onClick={() => moNhom('Chỉ từ khó', khoDs)}><AlertTriangle size={14} /> Chỉ từ khó · {khoDs.length}</button>
               <button type="button" className={s.chip} disabled={!tatCaTu.length} onClick={() => setPhien({ loai: 'tuCuaToi' })}><Bookmark size={14} /> Từ của tôi · {tatCaTu.length}</button>
-              <button type="button" className={s.chip} onClick={() => setCaiDat(!caiDat)} data-on={caiDat || undefined}><Settings2 size={14} /> Cài đặt</button>
+              <button type="button" className={s.chip} onClick={() => setCaiDat(!caiDat)} data-on={caiDat || undefined} aria-expanded={caiDat}><Settings2 size={14} /> Cài đặt</button>
             </div>
             <div className={s.chips} style={{ marginTop: 10, alignItems: 'center' }}>
               <span className={s.note}>Thuộc theo cấp</span>
@@ -298,7 +341,7 @@ export default function HocTuVungPage() {
           </div>
         ) : null}
         {caiDat || tong === 0 ? (
-          <div className={`${s.card} ${s.cardPad}`} style={{ marginTop: 10, display: 'grid', gap: 12 }}>
+          <div ref={caiDatRef} tabIndex={-1} role="region" aria-label="Cài đặt học từ vựng" className={`${s.card} ${s.cardPad}`} style={{ marginTop: 10, display: 'grid', gap: 12, outline: 'none', scrollMarginTop: 72 }}>
             <div>
               <div className={s.h3}>Mục tiêu từ mới mỗi ngày</div>
               <div className={s.seg} style={{ marginTop: 8 }}>
@@ -368,7 +411,7 @@ export default function HocTuVungPage() {
           const xong = td.filter((t) => t.tong > 0 && t.gap >= t.tong).length;
           const dangMoNhom = mo.has(g.ma) || (!!tim.trim() && nhomHien.length <= 6);
           return (
-            <div key={g.ma} className={s.nhom} id={`nhom-${g.ma}`}>
+            <div key={g.ma} className={s.nhom} id={`nhom-${g.ma}`} style={{ scrollMarginTop: 72 }}>
               <button type="button" className={s.nhomHead} aria-expanded={dangMoNhom}
                 onClick={() => { const m = new Set(mo); if (m.has(g.ma)) m.delete(g.ma); else m.add(g.ma); setMo(m); }}>
                 <span className={s.loIco} style={xong === g.bai.length && xong ? { background: '#16a34a', color: '#fff' } : undefined}>

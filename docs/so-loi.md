@@ -3409,3 +3409,9 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `GraphTracer(…, true)`, thêm `clearEdge`/`unvisit` vào engine; Dijkstra giữ `prev`, log chọn đỉnh/relax/đường đi cuối, nêu tiền đề trọng số ≥ 0; Subset Sum mỗi ô một bước + ô nguồn + truy vết tập con; Tree hoạt hoạ đủ 4 kiểu; Binary Search/Two Sum log lo/hi/mid + lý do; Array1DView thêm chỉ số + ký hiệu ▲/✓ + chú giải (không chỉ màu).
 - **Ảnh hưởng:** hình minh hoạ dạy sai về cây đường đi ngắn nhất; không mất dữ liệu.
 - **Bài học:** hình mô phỏng là nội dung — mỗi lần cải thiện phải gỡ trạng thái cũ, và kiểm bằng chạy mã ngoài trình duyệt (tracer giả) cho cả ca biên.
+### 21/12/2026 — Web (Bảng tin "Học mỗi ngày") — bot có thể đăng lại bài cũ: hết thư viện thì lặp bài >120 ngày, và lịch sử chỉ đọc 200 bài (HOCLAP2112)
+- **Triệu chứng:** (chưa xảy ra trên prod vì FEED_HOC_AUTOPOST đang tắt) mô phỏng: đăng hết 72 bài thì sau 120 ngày bot đăng lại bài cũ; khi tổng bài kênh `hoc` vượt 200, bài cũ hơn bị "quên" và có thể đăng lại sớm.
+- **Nguyên nhân:** `src/services/techTrends/hocFeed/lichHoc.ts` (`chonBaiKeTiep`) cho lặp sau `KHONG_LAP_NGAY`; `dangBaiHoc.ts › docLichSu(gioiHan = 200)`.
+- **Cách sửa:** mặc định KHÔNG BAO GIỜ lặp (hết bài ⇒ trả null + log WARN), `FEED_HOC_CHO_LAP=true` mới cho lặp; lịch sử đọc 5000 bài; test mô phỏng mỗi bài đúng một lần. Bật tự đăng 2 bài/ngày (10:00 + 18:00).
+- **Ảnh hưởng:** chỉ bot CuongMini kênh `hoc`; không đụng dữ liệu người dùng.
+- **Bài học:** luật "không trùng" phải đúng ở MỌI quy mô — giới hạn truy vấn lịch sử là một phần của luật chống lặp, không phải chi tiết hiệu năng.

@@ -52,12 +52,18 @@ test('10 bài đầu trải ít nhất 6 nhóm chủ đề và 6 định dạng'
   assert.ok(new Set(dau.map((h) => h.dinhDang)).size >= 6, JSON.stringify(dau.map((h) => h.dinhDang)));
 });
 
-test('hết bài mới ⇒ chỉ đăng lại bài cũ hơn 120 ngày', () => {
+test('hết bài mới ⇒ KHÔNG đăng lại (mặc định); choLap ⇒ chỉ bài cũ hơn 120 ngày', () => {
   const ls = moPhong(THU_VIEN.length);
+  assert.equal(ls.length, THU_VIEN.length, 'mỗi bài đăng đúng một lần');
+  assert.equal(new Set(ls.map((h) => h.id)).size, THU_VIEN.length);
   const sau = chonBaiKeTiep(THU_VIEN, ls, { bayGio: ls[0].luc + 86_400_000, khoaNgay: 'x', luot: 0 });
   assert.equal(sau, null);
   const xaSau = chonBaiKeTiep(THU_VIEN, ls, { bayGio: ls[0].luc + 200 * 86_400_000, khoaNgay: 'x', luot: 0 });
-  assert.ok(xaSau);
+  assert.equal(xaSau, null, 'mặc định không bao giờ lặp');
+  const choLapGan = chonBaiKeTiep(THU_VIEN, ls, { bayGio: ls[0].luc + 86_400_000, khoaNgay: 'x', luot: 0, choLap: true });
+  assert.equal(choLapGan, null);
+  const choLapXa = chonBaiKeTiep(THU_VIEN, ls, { bayGio: ls[0].luc + 200 * 86_400_000, khoaNgay: 'x', luot: 0, choLap: true });
+  assert.ok(choLapXa);
 });
 
 test('thân bài: tiêu đề là heading hợp lệ, dòng đầu duy nhất, có khối nguồn; đọc ngược được id', () => {

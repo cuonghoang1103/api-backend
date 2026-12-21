@@ -3579,3 +3579,9 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** lỗi `MediaError` mã 4 (nguồn không phát được — 404) ⇒ hiện "Video này không còn trên máy chủ", bỏ nút thử lại; lỗi khác giữ nguyên. KHÔNG xoá/sửa bài của người dùng trong CSDL.
 - **Ảnh hưởng:** chỉ 4 bài cũ; người xem không còn bị mời thử lại vô ích.
 - **Bài học:** lỗi vĩnh viễn và lỗi tạm thời cần thông báo khác nhau; dữ liệu người khác đăng thì không tự xoá, chỉ hiển thị trung thực.
+### 21/12/2026 — Deploy — máy nhà hết RAM giữa `next build` (Docker EOF), rồi `--build-github` chết OOM heap 6GB (DEPLOYOOM2112)
+- **Triệu chứng:** deploy e50d26618: frontend build ở máy nhà chạy 65 phút rồi `failed to receive status: rpc error … EOF` (kernel OOM-kill, load ~129, RAM 31/31G); chạy lại bằng `--build-github` ⇒ `FATAL ERROR: Reached heap limit … JSON.parse`, exit 134. Production không đổi (lỗi trước bước tráo).
+- **Nguyên nhân:** máy nhà: 4 đơn vị giọng/render bị FREEZE vẫn giữ nguyên RAM + `next build` heap 12GB + build backend song song. GitHub: `.github/workflows/build-anh-deploy.yml` dựng hai ảnh song song, frontend dùng heap mặc định 6GB của `frontend/Dockerfile:59` — không còn đủ cho bundle hiện tại (diff frontend của lượt này chỉ 28 dòng PostCard, không phải thủ phạm).
+- **Cách sửa:** workflow dựng backend TRƯỚC rồi frontend với `NODE_HEAP_MB=11264` (runner 16GB không phải chia RAM); deploy lại bằng `--build-github`.
+- **Ảnh hưởng:** deploy trễ ~1,5 giờ; render máy nhà dừng ~70 phút; không mất dữ liệu.
+- **Bài học:** freeze một tiến trình không trả RAM — trước build nặng ở máy nhà phải đo `free -g` chứ không chỉ load; đường lùi `--build-github` phải được chạy thử định kỳ, nếu không nó mục dần theo kích thước bundle.

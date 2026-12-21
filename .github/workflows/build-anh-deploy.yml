@@ -104,9 +104,11 @@ jobs:
       #    (node:22-alpine, musl) mang engine Prisma glibc ⇒ backend restart vô tận,
       #    API 502 bảy phút (18/08/2026).
       #  • `YTDLP_NGAY` theo giờ VN như máy nhà (runner chạy UTC).
-      #  • Heap của `next build` đã đặt sẵn trong frontend/Dockerfile (6GB); runner
-      #    ubuntu-latest có 16GB RAM nên chạy song song với backend vẫn đủ.
-      - name: Dựng hai ảnh (song song, đúng như máy nhà)
+      #  • 21/12/2026: `next build` với heap mặc định 6GB của frontend/Dockerfile
+      #    chết OOM (JSON.parse, exit 134) trên runner 16GB khi chạy song song với
+      #    backend. Nay dựng backend TRƯỚC rồi frontend với heap 11GB (máy nhà dùng
+      #    12GB) — chậm hơn vài phút, nhưng runner không phải chia RAM cho hai bản.
+      - name: Dựng hai ảnh (backend rồi frontend, heap 11GB)
         env:
           SHA: ${{ inputs.sha }}
           DOCKER_BUILDKIT: '1'
@@ -116,13 +118,14 @@ jobs:
           set +e
           NGAY=$(TZ=Asia/Ho_Chi_Minh date +%F)
           docker build -f Dockerfile.backend --build-arg YTDLP_NGAY="$NGAY" \
-            -t "$GHCR_BE:$SHA" -t "$GHCR_BE:latest" . > /tmp/be.log 2>&1 &
-          PID_BE=$!
-          docker build -f frontend/Dockerfile --build-arg BUILD_NUMBER="$SHA" \
-            -t "$GHCR_FE:$SHA" -t "$GHCR_FE:latest" ./frontend > /tmp/fe.log 2>&1 &
-          PID_FE=$!
-          wait $PID_BE; MA_BE=$?
-          wait $PID_FE; MA_FE=$?
+            -t "$GHCR_BE:$SHA" -t "$GHCR_BE:latest" . > /tmp/be.log 2>&1
+          MA_BE=$?
+          MA_FE=1
+          if [ $MA_BE -eq 0 ]; then
+            docker build -f frontend/Dockerfile --build-arg BUILD_NUMBER="$SHA" --build-arg NODE_HEAP_MB=11264 \
+              -t "$GHCR_FE:$SHA" -t "$GHCR_FE:latest" ./frontend > /tmp/fe.log 2>&1
+            MA_FE=$?
+          fi
           echo "backend=$MA_BE frontend=$MA_FE"
           if [ $MA_BE -ne 0 ]; then echo "::group::backend log (80 dòng cuối)"; tail -80 /tmp/be.log; echo "::endgroup::"; fi
           if [ $MA_FE -ne 0 ]; then echo "::group::frontend log (80 dòng cuối)"; tail -80 /tmp/fe.log; echo "::endgroup::"; fi

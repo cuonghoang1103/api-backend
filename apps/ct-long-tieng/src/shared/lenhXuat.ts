@@ -185,7 +185,7 @@ export interface ThamSoXuat {
   /** Khung GL đã vẽ (mẫu tên ảnh, đánh số từ 0) phủ lên chỗ nối trước clip i. */
   chuyenGL?: Array<{ i: number; mau: string }>;
   /** Video phủ (B-roll / PiP / phông xanh) — chồng lên hình chính trước màu toàn bài. */
-  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number }; /** J3 — danh sách concat PNG mặt nạ (alpha): chỉ giữ phần video phủ trong mặt nạ. */ matNa?: string; /** Nguồn HDR / ma trận 601 ⇒ đổi về 709 ngay đầu vào như clip chính (`locVaoNguon`). */ hdr?: KieuHdr | null; maTran?: MaTranNguon | null }>;
+  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number }; /** J3 — danh sách concat PNG mặt nạ (alpha): chỉ giữ phần video phủ trong mặt nạ. */ matNa?: string; /** Nguồn HDR / ma trận 601 ⇒ đổi về 709 ngay đầu vào như clip chính (`locVaoNguon`). */ hdr?: KieuHdr | null; maTran?: MaTranNguon | null; /** KBMC — góc multicam thay hình clip `clip` (chỉ số trong `clip`) có Ken Burns `kieu` ⇒ áp cùng chuyển động, cùng tiến độ. */ kb?: { kieu: string; clip: number } }>;
   /** J3 — tầng mặt nạ của clip rãnh chính: mỗi tầng một hiệu ứng + danh sách concat PNG (mặt nạ ở kênh alpha, thời gian dựng). Áp TRƯỚC video phủ. */
   tangMatNa?: Array<{ ds: string; hu: HieuUngVung }>;
   /** J3 — vật roto đứng TRƯỚC lớp "sau người": mặt nạ (concat PNG alpha) + tầng ảnh phủ sau + các khoảng (giây dựng) có vật. */
@@ -280,7 +280,9 @@ export function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: str
 export const cuaNuaMo = (a: number, b: number): string => `gte(t,${s4(a - 0.0005)})*lt(t,${s4(b - 0.0005)})`;
 const s4 = (n: number) => String(Math.round(n * 10000) / 10000);
 
-export function locVideoPhu(v: NonNullable<ThamSoXuat['videoPhu']>[number], j: number, vao: string, nhanVao: string, W: number, H: number, fps: number, kMat?: number): { loc: string[]; ra: string } {
+export function locVideoPhu(v: NonNullable<ThamSoXuat['videoPhu']>[number], j: number, vao: string, nhanVao: string, W: number, H: number, fps: number, kMat?: number,
+  /** KBMC — Ken Burns của clip góc 1: ô lưới khung đầu của luồng clip (`o0`) + độ dài luồng (giây, như `locChuyenDong`). */
+  kbClip?: { kieu: string; o0: number; daiTong: number }): { loc: string[]; ra: string } {
   const loc: string[] = [];
   let nhanG = nhanVao;
   const dai = v.b - v.a;
@@ -293,8 +295,16 @@ export function locVideoPhu(v: NonNullable<ThamSoXuat['videoPhu']>[number], j: n
   const chuoi: string[] = [...(vaoMau ? [vaoMau] : []), `setpts='PTS-STARTPTS+clip(STARTPTS,0,0.1/TB)+${s3(v.batDau)}/TB'`, `fps=${fps}`];
   let x = '0';
   let y = '0';
-  if (v.vua === 'phu') chuoi.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'setsar=1');
-  else {
+  // KBMC (21/12): góc multicam phủ kín khung mà clip góc 1 có Ken Burns ⇒ áp CÙNG chuyển động (trước đây góc 2..4 đứng yên, về
+  // góc 1 thì hình nhảy tới mức phóng của thời điểm đó). zoompan đánh lại giờ từ 0 ⇒ ghim khung đầu vào ô s0 (ô đầu tiên trong
+  // cửa hiện) bằng `fps:start_time`, rồi cộng lại s0; tiến độ = (on + s0 − o0)/N như luồng clip góc 1 ở cùng ô.
+  const kb = kbClip && v.vua === 'phu' ? kbClip : null;
+  const s0 = kb ? Math.ceil((v.batDau - 0.0005) * fps - 1e-9) : 0;
+  if (kb) chuoi[chuoi.length - 1] = `fps=${fps}:start_time=${s0}/${fps}`;
+  if (v.vua === 'phu') {
+    chuoi.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'setsar=1');
+    if (kb) chuoi.push(locChuyenDong(kb.kieu, W, H, kb.daiTong, fps, s0 - kb.o0), `setpts=PTS+${s0}`);
+  } else {
     const w = Math.max(2, Math.round((v.rong * W) / 2) * 2);
     // Khung TRÒN (camera PiP): cắt vuông ở giữa trước khi thu nhỏ — khớp `object-fit: cover` của khung xem.
     if (v.hinh === 'tron') chuoi.push("crop='min(iw,ih)':'min(iw,ih)'", `scale=${w}:${w}`, 'setsar=1');
@@ -601,7 +611,9 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     tangMn.forEach((m, j) => { loc.push(...locTangMatNa(m.hu, iMn0 + j, nhanG, `[mno${j}]`, `mn${j}`, W, H, t.fps, tong)); nhanG = `[mno${j}]`; });
     // Video phủ: B-roll phủ kín khung, hoặc khung nhỏ (PiP) có bo góc; phông xanh ⇒ chromakey.
     vp.forEach((v, j) => {
-      const r = locVideoPhu(v, j, `[${iVp0 + j}:v]`, nhanG, W, H, t.fps, iVpMat.get(j));
+      const bk = v.kb && bt[v.kb.clip] ? bt[v.kb.clip] : null;
+      const kbClip = bk && v.kb ? { kieu: v.kb.kieu, o0: oDauClip(dauT[v.kb.clip] - bk.padT - bk.tT / bk.vT, t.fps), daiTong: bk.padT + bk.tT / bk.vT + bk.dai + bk.tS / bk.vS + bk.padS } : undefined;
+      const r = locVideoPhu(v, j, `[${iVp0 + j}:v]`, nhanG, W, H, t.fps, iVpMat.get(j), kbClip);
       loc.push(...r.loc);
       nhanG = r.ra;
     });

@@ -126,10 +126,13 @@ export const giayGoc = (m: Multicam, goc: number, s: number): number => { const 
  * Các đoạn góc 2..4 ⇒ VIDEO PHỦ phủ kín khung (tiếng tắt), đúng đường xuất của B-roll. Đoạn góc chưa ghi (trước khi bấm
  * máy / sau khi tắt) bị xén ⇒ chỗ đó hiện góc 1. Nằm DƯỚI video phủ người dùng tự thêm (xuất trước trong danh sách).
  */
-export function videoPhuMulticam(d: Pick<DuAn, 'chuoi' | 'multicam'>): VideoPhu[] {
+/** Góc multicam trải thành video phủ + id clip góc 1 nó thay hình (KBMC: Ken Burns của clip đó áp lên cả góc). Không lưu vào dự án. */
+export type VideoPhuGoc = VideoPhu & { clipGoc1: string };
+
+export function videoPhuMulticam(d: Pick<DuAn, 'chuoi' | 'multicam'>): VideoPhuGoc[] {
   const m = d.multicam;
   if (!m) return [];
-  const ra: VideoPhu[] = [];
+  const ra: VideoPhuGoc[] = [];
   for (const x of doanMulticam(d)) {
     if (x.goc === 1) continue;
     const g = m.goc[x.goc - 1];
@@ -147,7 +150,7 @@ export function videoPhuMulticam(d: Pick<DuAn, 'chuoi' | 'multicam'>): VideoPhu[
       const a = Math.max(0, dauB);
       ra.push({
         id: `mc${ra.length + 1}`, ten: `Góc ${x.goc}`, nguon: g.nguon, a, b: a + (bb - aa), batDau: x.T0 + (aa - x.s0),
-        vua: 'phu', x: 0.5, y: 0.5, rong: 1, bo: 0, amLuong: 0, khoaMau: null, an: false,
+        vua: 'phu', x: 0.5, y: 0.5, rong: 1, bo: 0, amLuong: 0, khoaMau: null, an: false, clipGoc1: d.chuoi[x.i].id,
       });
     }
   }

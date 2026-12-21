@@ -41,7 +41,7 @@ import { NutVai } from './HopVai';
 import { useXemTimeline } from './RanhKhoi';
 import { apVai } from '../../shared/vai';
 import { NutQuay } from '../quay/moQuay';
-import { cssXemTruoc } from './xemHieuUng';
+import { cssXemTruoc, kenBurnsXem } from './xemHieuUng';
 import { LookXem } from './LookXem';
 import { nguoiTheoMau, veToiVien } from './nguoiMau';
 import { LopVeHinh } from './BangHinh';
@@ -820,6 +820,10 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
     kieuVideo = { left: (fw - vw * k) / 2, top: (fh - vh * k) / 2, width: vw * k, height: vh * k, objectFit: 'fill' };
   }
 
+  // KBMC — Ken Burns của clip (bản xuất áp lên hình clip + góc multicam, trước mặt nạ / video phủ / lớp phủ).
+  const kb = kenBurnsXem(duAn, t);
+  const kieuKb: React.CSSProperties = { position: 'absolute', inset: 0, pointerEvents: 'none', ...(kb ? { transform: kb, transformOrigin: '0 0' } : {}) };
+
   // Vẽ lớp phủ (cùng hàm với bản xuất).
   const dpr = window.devicePixelRatio || 1;
   useEffect(() => {
@@ -926,6 +930,7 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
       <div className="san-khau" ref={sanKhau} onPointerDown={(e) => { if (e.target === e.currentTarget) datChon(null); }}>
         <div className="khung-ra" style={{ width: fw, height: fh }}>
           <div className="lop-hinh" style={{ position: 'absolute', inset: 0, overflow: 'hidden', ...hieuUng }}>
+          <div className="lop-kb" style={kieuKb}>
           {cheDo === 'nen-mo' && <canvas className="nen-mo" ref={nenMo} style={{ left: 0, top: 0, width: '100%', height: '100%' }} />}
           <video
             ref={video}
@@ -941,8 +946,9 @@ function KhungXem({ duAn, srcCua, src, video, viTriCho, t, datT, dangPhat, datDa
             onEnded={khiHetTep}
           />
           <LookXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} nguoi={coSauNguoi && !dangPhat && nguoi && Math.abs(nguoi.t - t) < 0.02 ? nguoi.img : null} khiVe={khiVeLook} />
+          </div>
           <MatNaXem duAn={duAn} t={t} dangPhat={dangPhat} video={video} fw={fw} fh={fh} cw={cw} ch={ch} mucId={mucId} />
-          {duAn.multicam && <MulticamXem duAn={duAn} srcCua={srcCua} t={t} dangPhat={dangPhat} />}
+          {duAn.multicam && <div className="lop-kb" style={kieuKb}><MulticamXem duAn={duAn} srcCua={srcCua} t={t} dangPhat={dangPhat} /></div>}
           {duAn.videoPhu.length > 0 && <VideoPhuXem ds={duAn.videoPhu} srcCua={srcCua} fw={fw} fh={fh} t={t} dangPhat={dangPhat} />}
           {duAn.mau.toiVien > 0 && <div className="xem-toi-vien" style={{ opacity: duAn.mau.toiVien }} />}
           {duAn.mau.hat > 0 && <div className="xem-hat" style={{ opacity: duAn.mau.hat * 0.5 }} />}

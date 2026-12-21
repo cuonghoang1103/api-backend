@@ -4,9 +4,9 @@
  * xuất ΔE00 4–10): nó đi đường WebGL bằng LUT nướng từ chính chuỗi ffmpeg của bản xuất — xemMauDuAn.ts + LookXem.tsx.
  */
 import type { DuAn } from '../../shared/duAn';
-import { tongDaiChuoi } from '../../shared/chuoi';
+import { batDauClip, daiClip, tongDaiChuoi } from '../../shared/chuoi';
 import { cuCuaDuAn, khoangNhoe, mocNhipCua } from '../../shared/creator';
-import { CHUYEN_SAN, coHieuUngNhip, coXung, DAI_XUNG, giaiChuyen, gopXung, xungTai, type XungHu } from '../../shared/hieuUng';
+import { CHUYEN_SAN, kenBurnsTai, coHieuUngNhip, coXung, DAI_XUNG, giaiChuyen, gopXung, xungTai, type XungHu } from '../../shared/hieuUng';
 
 /** Bảng xung + khoảng motion blur của dự án, nhớ theo đối tượng dự án (khung nào cũng hỏi). */
 const nhoXung = new WeakMap<DuAn, { xung: XungHu; nhoe: number; khoang: Array<[number, number]> | null } | null>();
@@ -66,6 +66,24 @@ export function cssXemTruoc(d: DuAn, t: number, dauClip: number[]): { filter?: s
   if (scale !== 1) tf.push(`scale(${scale})`);
   if (quay) tf.push(`rotate(${quay}deg)`);
   return { ...(loc.length ? { filter: loc.join(' ') } : {}), ...(tf.length ? { transform: tf.join(' ') } : {}) };
+}
+
+/**
+ * KBMC (21/12) — Ken Burns của clip đang phát ở giây dựng t: transform CSS (gốc trên-trái) cho lớp hình của clip (video chính,
+ * nền mờ, góc multicam) — KHÔNG cho video phủ người dùng/lớp phủ (bản xuất áp Ken Burns trước khi đè chúng). Tiến độ = phần đã
+ * qua của clip trên timeline, như `on/N` của zoompan (clip có tay cầm chuyển cảnh: bản xuất tính cả tay cầm ⇒ lệch ≤ tay cầm/độ dài).
+ * Trước đây khung xem bỏ qua Ken Burns hoàn toàn (bật/tắt không thấy gì đổi).
+ */
+export function kenBurnsXem(d: Pick<DuAn, 'chuoi'>, t: number): string | undefined {
+  if (!d.chuoi.some((c) => c.chuyenDong)) return undefined;
+  const dau = batDauClip(d.chuoi);
+  let i = dau.length - 1;
+  while (i > 0 && dau[i] > t + 1e-6) i -= 1;
+  const c = d.chuoi[i];
+  if (!c?.chuyenDong) return undefined;
+  const dai = daiClip(c);
+  const { z, fx, fy } = kenBurnsTai(c.chuyenDong, dai > 0 ? (t - dau[i]) / dai : 0);
+  return `scale(${z.toFixed(5)}) translate(${(-fx * 100).toFixed(4)}%, ${(-fy * 100).toFixed(4)}%)`;
 }
 
 /** Tối viền + hạt phim xem trước bằng lớp CSS phủ. */

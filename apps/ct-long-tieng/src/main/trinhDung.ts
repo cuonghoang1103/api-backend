@@ -477,7 +477,10 @@ export async function xuatChay(
     const dt = await doTep(tep);
     const b = Math.min(v.b, dt.thoiLuong ?? v.b, v.a + (tong - v.batDau));
     if (b - v.a < 0.05) continue;
-    videoPhu.push({ tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau, ...(v.hinh ? { hinh: v.hinh } : {}), ...(v.vien ? { vien: v.vien } : {}), ...(matNaPhu.has(v.id) ? { matNa: matNaPhu.get(v.id)! } : {}), ...(dt.hdr ? { hdr: dt.hdr } : {}), ...(dt.maTran === '601' ? { maTran: dt.maTran } : {}) });
+    // KBMC — góc multicam thay hình một clip có Ken Burns ⇒ bản xuất áp cùng chuyển động lên góc (chỉ số clip trong `chuoi` đã kẹp).
+    const iKb = 'clipGoc1' in v ? chuoi.findIndex((c) => c.id === v.clipGoc1) : -1;
+    const kb = iKb >= 0 && chuoi[iKb].chuyenDong ? { kb: { kieu: chuoi[iKb].chuyenDong!, clip: iKb } } : {};
+    videoPhu.push({ ...kb, tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau, ...(v.hinh ? { hinh: v.hinh } : {}), ...(v.vien ? { vien: v.vien } : {}), ...(matNaPhu.has(v.id) ? { matNa: matNaPhu.get(v.id)! } : {}), ...(dt.hdr ? { hdr: dt.hdr } : {}), ...(dt.maTran === '601' ? { maTran: dt.maTran } : {}) });
     if (v.amLuong > 0 && dt.coAm !== false) amPhuXuat.push({ tep, a: v.a, batDau: v.batDau, dai: b - v.a, lapLai: false, heSo: v.amLuong, moVao: 0, moRa: 0, kieu: 'sfx' });
   }
   // Ghi nguồn: mọi mục kho đã dùng (lớp ảnh/lottie/3D, âm thanh phụ, LUT + lớp phủ) — cùng hàm với gói đăng bài.

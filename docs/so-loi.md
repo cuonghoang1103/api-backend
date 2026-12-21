@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — CT Lồng Tiếng: Ken Burns không hiện ở khung xem, và trong Multicam chỉ áp cho góc 1 (đổi góc là mất chuyển động, về góc 1 hình nhảy cỡ)
+- **Triệu chứng:** bật "Zoom chậm vào" trên dự án 2–3 góc: khung xem không đổi gì (đo mã vạch: tỉ lệ 1,0025 ở mọi giây), còn bản xuất góc 1 phóng 1,009→1,125 nhưng góc B/C đứng yên 1,000. Về lại góc 1 (khoảng 8,6–9 s) thì khung trong file "to hơn" hẳn preview. Undo về "Không" cũng không thấy preview đổi.
+- **Nguyên nhân:** `TrinhDung.tsx › KhungXem` không đọc `clip.chuyenDong` (chỉ bản xuất có zoompan). `shared/lenhXuat.ts` áp `locChuyenDong` lên luồng clip góc 1, mà góc 2..4 là video phủ (`videoPhuMulticam`) đè SAU đó nên không chịu chuyển động.
+- **Cách sửa:** `kenBurnsTai` (cùng công thức zoompan) + `kenBurnsXem` ⇒ transform CSS cho lớp `.lop-kb` (video chính, nền mờ, góc multicam; không áp cho mặt nạ, video phủ, lớp phủ). Góc multicam mang `clipGoc1` ⇒ `kb` ⇒ `locVideoPhu` ghim ô đầu (`fps:start_time`), zoompan với `on + s0 − o0`, rồi cộng lại giờ. Test: `kenBurns.test.ts`, `kenBurnsGoc.test.ts` (ffmpeg thật).
+- **Ảnh hưởng:** mọi dự án có Ken Burns: khung xem trước đây sai hoàn toàn. Bản xuất chỉ đổi với dự án Multicam có Ken Burns (góc 2..4 nay chuyển động cùng góc 1). Dự án không Multicam xuất y như cũ (golden 0.3.0 xanh).
+- **Bài học:** hiệu ứng "chỉ có ở bản xuất" phải có đường xem trước dùng CÙNG công thức. Khi thêm lớp đè (multicam), phải soát mọi hiệu ứng theo clip áp TRƯỚC lớp đè. Đo bằng mã vạch có tỉ lệ/tâm, đừng nhìn bằng mắt ở trình xem chỉ hiện tới giây.
+
 ### 21/12/2026 — CT Lồng Tiếng: video phủ (góc máy multicam / B-roll / PiP) đặt ở giây LỆCH lưới khung hiện SỚM một khung, ô cuối lộ hình nền
 - **Triệu chứng:** đo bản xuất multicam 9:16 trên nguồn tổng hợp có timecode (ctlt-multicam-thu): góc B từ 10,517 s và 15,85 s, góc C từ 17,25 s hiện khung nguồn sớm hơn tiếng +33…+37 ms suốt cả đoạn. Đoạn góc B từ 3,000 s chỉ lệch +3 ms. Khung 517 (17,233 s) hiện góc 1 (cam A) thay cho góc 2, tức góc 1 loé đúng một khung giữa B → C. Khung xem không có lỗi này.
 - **Nguyên nhân:** `shared/lenhXuat.ts › locVideoPhu` chạy `setpts=PTS-STARTPTS` (bỏ phần lẻ δ của khung đầu sau `-ss a`), rồi `fps`, rồi mới `setpts=PTS+batDau/TB`, lúc này gốc thời gian đã là 1/fps nên phần lẻ bị CẮT. Ví dụ batDau 10,517 s = ô 315,5 bị kéo về ô 315, trong khi cửa enable chưa mở. Ô 316 vì thế hiện khung phủ thứ 2, và ô cuối của cửa không còn khung nào, nên `eof_action=pass` để lộ hình nền. Cửa `between(t,a,b)` cũng đóng cả hai đầu, khác khung xem (nửa mở).

@@ -3641,3 +3641,38 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** backend kiểm mọi địa chỉ lúc nhận (`src/utils/diaChiMang.ts`); trạm chạy yt-dlp sau cổng lọc `congLoc.ts`, kiểm và ghim IP từng kết nối, không mở được cổng thì không tải.
 - **Ảnh hưởng:** chỉ admin gửi được link. Trạm máy nhà chạy bản 1.2 chỉnh riêng (chọn định dạng ≤ 1920 cả hai cạnh, NFE 32) khác repo 1.4: KHÔNG rsync nguyên repo, sẽ mất hai chỉnh đó.
 - **Bài học:** kiểm link lúc nhận chưa đủ vì chuyển hướng, mảnh HLS và DNS đổi xảy ra lúc tải; phép thử chặn phải có đối chứng "không cổng thì chạm thật".
+
+### 22/12/2026 — Web (khoá học) — danh sách khoá nặng 49 MB, kéo cả thân bài (WEB01A2212)
+- **Triệu chứng:** `GET /courses` trả 49,2 MB cho 12 khoá, mất 13,5 s; trang học tải nguyên khoá (redis 5,3 MB) trước khi hiện chữ.
+- **Nguyên nhân:** `course.routes.ts › GET /` gọi `serializeCourse` cho từng khoá (cả cây chương → bài → `content`), `LearnPageClient` gọi `/courses/:slug` bản đầy đủ.
+- **Cách sửa:** danh sách chỉ `select` cột của thẻ + truy vấn theo lô; trang học tải bản `?gon=1` rồi từng bài.
+- **Ảnh hưởng:** mọi người mở danh sách khoá hoặc trang học; app cũ vẫn đủ trường (test `danhSachNhe.db`, `course.hocThu.db`).
+- **Bài học:** đường danh sách không được đi qua hàm dựng trang chi tiết; đo dung lượng JSON thật khi thêm trường.
+
+### 22/12/2026 — Web (khoá học) — lộ khoá nháp / riêng admin và nội dung trả phí qua cờ công khai (WEB42A2212)
+- **Triệu chứng:** khách thêm `?includeDraft=true` vào `/courses/semester/:id` là thấy khoá nháp và ADMIN_ONLY; đề bài tập, phụ đề, hỏi đáp gia sư của bài khoá đọc được khi chưa có quyền.
+- **Nguyên nhân:** cờ không kiểm vai trò; công thức quyền chép ở nhiều nơi và trôi khỏi nhau; seed bật `is_free_preview` cho cả khoá (75 khoá mở 100 % bài).
+- **Cách sửa:** một cửa `services/course/quyenNoiDung.ts › quyenXemBai`; học thử = 2 bài đầu (`hocThu.ts`); `includeDraft` chỉ admin, và bản đó đặt `private, no-store`.
+- **Ảnh hưởng:** từ khi có cờ tới 22/12; chưa soát lịch sử truy cập. Khoá đang miễn phí nên người có tài khoản không mất gì.
+- **Bài học:** tham số mở rộng dữ liệu phải kiểm quyền ở máy chủ; phản hồi theo quyền không được mang `Cache-Control: public`.
+
+### 22/12/2026 — Web (đăng nhập) — cả site chung một hạn mức đăng nhập / làm mới phiên 10 lượt/phút (RLCHUNG2212)
+- **Triệu chứng:** giờ đông, đăng nhập báo quá nhiều lần thử dù mới thử một lần; người đang học bị đưa về trang đăng nhập. Phát hiện khi rà mã, chưa đếm số người gặp.
+- **Nguyên nhân:** `/api/auth/login|register|refresh` (Next) gọi backend không kèm IP khách ⇒ `authLimiter` thấy một IP (container frontend) cho mọi người; route refresh còn đổi mọi lỗi (429, 5xx) thành 401 nên client hiểu là phiên chết.
+- **Cách sửa:** `lib/backendServer.ts › headerIpKhach` chuyển `X-Real-IP` (nginx ghi đè, không giả được); refresh mang chữ ký nội bộ, chỉ 401/403 mới là phiên chết và khi đó xoá cookie; giới hạn chung tính theo tài khoản (`middleware/gioiHanChung.ts`).
+- **Ảnh hưởng:** mọi người đăng nhập bằng mật khẩu hoặc có JWT quá 24 giờ.
+- **Bài học:** máy chủ gọi máy chủ thì giới hạn theo IP phải nhận IP khách từ header do proxy của mình ghi; lỗi tạm không được báo là hết phiên.
+
+### 22/12/2026 — Web (thời lượng) — giờ học của khoá lấy từ video khác (WEB30A2212)
+- **Triệu chứng:** bài vài phút ghi 4 giờ 20; tổng giờ của khoá sai theo.
+- **Nguyên nhân:** cột `lessons.video_duration_seconds` nhận số của video YouTube kèm theo trong khi bài phát video riêng.
+- **Cách sửa:** `services/course/thoiLuongVideo.ts` trả 0 khi số không chắc (giao diện ẩn), áp cả danh sách khoá và `/mobile/*`; chỉ nhận số báo từ track mặc định; màn soạn `/courses/admin/*` vẫn nhận số gốc để lưu bài không ghi đè 0. Dữ liệu cũ trong CSDL chưa dọn.
+- **Ảnh hưởng:** mọi khoá có cả video riêng lẫn YouTube; không ảnh hưởng tiến độ.
+- **Bài học:** lọc dữ liệu ở lớp đọc thì phải chừa đường của màn soạn, không thì lần lưu kế tiếp ghi bản đã lọc vào CSDL.
+
+### 22/12/2026 — Bộ kiểm (npm test) — test cổng lọc GPU xanh khi chạy lẻ, đỏ trong `npm test` (NODEOPT2212)
+- **Triệu chứng:** `tools/long-tieng-tram/congLoc.test.ts` đỏ ca "máy GPU" khi chạy qua `npm test`.
+- **Nguyên nhân:** `npm test` đặt `NODE_OPTIONS=--import=./scripts/r2-tripwire.mjs` (đường tương đối); test mở node con ở thư mục khác nên node con chết trước khi chạy, mà mã thoát cũng là 1.
+- **Cách sửa:** xoá `NODE_OPTIONS` cho tiến trình con trong test đó.
+- **Ảnh hưởng:** chưa lên main; nếu lọt sẽ làm bước kiểm trước push đỏ.
+- **Bài học:** thêm test vào `npm test` thì chạy bằng chính `npm test`; phép thử mã thoát cần thêm dấu hiệu phân biệt lý do.

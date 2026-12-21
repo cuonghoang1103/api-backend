@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
+import { headerIpKhach, headerNoiBoOAuth } from "@/lib/backendServer";
 
 const BACKEND_URL = "http://cuonghoangdev_backend:3001";
 
@@ -31,6 +31,10 @@ export async function POST(request: NextRequest) {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${currentToken}`,
+        // Chữ ký nội bộ ⇒ bỏ qua authLimiter: làm mới cần token ký hợp lệ nên không phải đường dò mật khẩu, mà cả site từng
+        // chung 10 lượt/phút ở đây (giờ cao điểm: 429 ⇒ người đang học bị đăng xuất).
+        ...headerNoiBoOAuth(),
+        ...headerIpKhach(request),
       },
       credentials: "include",
     });

@@ -91,8 +91,7 @@ export default function MyCoursesPage() {
       const res = await coursesApi.getAllMyCourses();
       setEnrollments(res.data.data || []);
     } catch {
-      setEnrollments([]);
-      setLoiTai(true);
+      setLoiTai(true); // giữ danh sách đang có: lỗi tạm không được xoá khoá khỏi màn hình
     } finally {
       setLoading(false);
     }
@@ -149,10 +148,10 @@ export default function MyCoursesPage() {
               transition={{ duration: 0.3 }}
               className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-4 text-center"
             >
-              {loading ? (
+              {loading && enrollments.length === 0 ? (
                 <span className="ct-skel mx-auto block h-8 w-12 rounded-lg" aria-label={t.dangTai} />
               ) : (
-                <p className={`text-2xl font-heading font-bold ${stat.color}`}>{loiTai ? '—' : stat.value}</p>
+                <p className={`text-2xl font-heading font-bold ${stat.color}`}>{loiTai && enrollments.length === 0 ? '—' : stat.value}</p>
               )}
               <p className="text-xs text-text-muted mt-1">{stat.label}</p>
             </motion.div>
@@ -189,12 +188,18 @@ export default function MyCoursesPage() {
           </div>
         </div>
 
+        {loiTai && enrollments.length > 0 && !loading && (
+          <p className="mb-6 text-sm text-text-secondary" role="alert">
+            {t.loi}{' '}
+            <button type="button" onClick={loadEnrollments} className="font-semibold text-tone-violet underline underline-offset-2">{t.thuLai}</button>
+          </p>
+        )}
         {/* Course grid */}
-        {loading ? (
+        {loading && enrollments.length === 0 ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-tone-violet" />
           </div>
-        ) : loiTai ? (
+        ) : loiTai && enrollments.length === 0 ? (
           <div className="text-center py-20" role="alert">
             <p className="text-text-secondary mb-6">{t.loi}</p>
             <button type="button" onClick={loadEnrollments} className="px-6 py-3 rounded-xl border border-[var(--border-color)] text-text-primary font-medium hover:border-neon-violet/50">

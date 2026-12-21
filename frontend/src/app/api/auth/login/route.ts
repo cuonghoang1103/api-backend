@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { headerIpKhach } from "@/lib/backendServer";
 
 // Server-side proxy target. Order matters:
 //   1. INTERNAL_BACKEND_URL / API_INTERNAL_URL — set in production
@@ -41,7 +42,7 @@ export async function POST(request: NextRequest) {
 
     const res = await fetch(`${BACKEND_URL}/api/v1/auth/login`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", ...headerIpKhach(request) },
       body: JSON.stringify({ username, password }),
     });
 

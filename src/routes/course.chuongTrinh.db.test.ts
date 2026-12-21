@@ -114,8 +114,9 @@ describe('GET /courses/chuong-trinh (HTTP + DB thật)', { skip: !RUN }, () => {
   it('thời lượng: bài nào có video mà chưa biết dài bao nhiêu ⇒ khoá trả 0, không trả tổng sai (WEB-30)', async () => {
     const c = await mk('video', { loTrinhKy: 3, loTrinhThuTu: 1, totalDurationSeconds: 43200 });
     const sec = await prisma.courseSection.create({ data: { courseId: c.id, title: 's' } });
+    let thuTu = 0; // cùng sortOrder thì Postgres trả thứ tự nào cũng được ⇒ test lúc xanh lúc đỏ
     const bai = async (slug: string, giay: number, details?: Record<string, string>) => prisma.lesson.create({
-      data: { sectionId: sec.id, title: slug, slug: `${tag}-${slug}`, isPublished: true, videoDurationSeconds: giay, ...(details ? { details: { create: details } } : {}) },
+      data: { sectionId: sec.id, title: slug, slug: `${tag}-${slug}`, isPublished: true, sortOrder: thuTu++, videoDurationSeconds: giay, ...(details ? { details: { create: details } } : {}) },
     });
     await bai('doc', 0);
     await bai('v1', 600, { videoUrlVi: 'https://r2.example/1.mp4' });

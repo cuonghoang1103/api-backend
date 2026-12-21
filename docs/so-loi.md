@@ -3286,3 +3286,9 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (nhánh `ctlt/mat-na-2112`, CHƯA chạy test — chờ duyệt):** thêm `vao?/ra?` (giây nguồn) cho vùng + `vungHieuLucTai` lọc ở `vungCuaLuong` (khung xem + bản xuất); Bám theo vật đặt khoảng = dải khoá; vùng cũ / vẽ tay KHÔNG tự đổi — chỉ cảnh báo "áp cả clip" / "qua cắt cảnh" + nút đặt khoảng. Test `src/shared/matNaKhoang.test.ts`.
 - **Ảnh hưởng:** mọi mặt nạ có khoá bắt đầu sau đầu clip, trong mọi bản xuất từ khi có J3; dự án cũ mở lại giữ nguyên hiệu ứng (theo yêu cầu tương thích).
 - **Bài học:** dữ liệu có khoá thời gian phải mang luôn phạm vi hiệu lực; "kẹp về khoá gần nhất" ngoài dải khoá là quyết định ngữ nghĩa, không phải mặc định vô hại.
+### 21/12/2026 — App CT Lồng Tiếng — Xoá & tái tạo nền: máy lia ⇒ nửa vùng xoá sọc ngang + bậc gãy (XOAVATTROI2112)
+- **Triệu chứng:** script thử `apps/ct-long-tieng/scripts/thu-tai-tao-nen.ts` ca "lia" (máy lia 2 px/khung, logo cố định): engine báo 100% điểm mượn từ khung khác nhưng nửa trái vùng logo nhoè sọc, có bậc gãy chéo; PSNR vùng xoá chỉ 23,8 dB.
+- **Nguyên nhân:** `src/shared/taiTaoNen.ts › uocLuongDich` lấy phần lẻ bằng parabol trên sai khác TUYỆT ĐỐI ⇒ bị hút về số nguyên, cộng dồn qua 44 khung trôi 2,5 px (ảnh nhỏ) ≈ 3,6 px gốc; `lapKhung` tin tuyệt đối vào độ dời cộng dồn khi mượn từ khung xa.
+- **Cách sửa (nhánh `ctlt/mat-na-2112`):** phần lẻ bằng Lucas–Kanade 3 vòng (`phanLeLK`, lùi về parabol khi nền phẳng); `lapKhung` tự khớp lại độ dời nguyên ±R (≤ `R_KHOP` = 8) theo dải viền đã biết (`khopVien`); cửa sổ khung nguồn trong `xoaVatLoi.ts` rộng thêm `R_KHOP`. Test `src/shared/taiTaoNen.test.ts` (trôi 2,53 → 0,001 px).
+- **Ảnh hưởng:** chỉ tính năng Xoá & tái tạo nền mới (chưa phát hành); cảnh máy quay di chuyển là chỗ hỏng.
+- **Bài học:** độ dời CỘNG DỒN phải đo trôi theo số khung, không chỉ sai số từng bước; mượn điểm ảnh từ xa thì khớp lại cục bộ, đừng tin chuỗi cộng dồn.

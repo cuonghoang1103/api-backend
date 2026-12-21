@@ -11,7 +11,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { sangRgb } from '../shared/mau709';
-import { bamMat, hopBao, hopGop, lapKhung, noHop, tichLuyDich, uocLuongDich, type Hop, type KhungXoa, type MatHop } from '../shared/taiTaoNen';
+import { bamMat, hopBao, hopGop, lapKhung, noHop, R_KHOP, tichLuyDich, uocLuongDich, type Hop, type KhungXoa, type MatHop } from '../shared/taiTaoNen';
 
 export interface ThamSoMiengVa {
   ff: string;
@@ -138,7 +138,7 @@ export async function taoMiengVa(o: ThamSoMiengVa): Promise<KetQuaMiengVa> {
   }
 
   // ── Cửa sổ cần giữ của từng khung ──
-  const dienTich = hop.filter(Boolean).reduce((s, h) => s + (h!.w + 2 * V + 4) * (h!.h + 2 * V + 4), 0) / Math.max(1, hop.filter(Boolean).length);
+  const dienTich = hop.filter(Boolean).reduce((s, h) => s + (h!.w + 2 * (V + 2 + R_KHOP)) * (h!.h + 2 * (V + 2 + R_KHOP)), 0) / Math.max(1, hop.filter(Boolean).length);
   const K = o.chiKhongGian ? 0 : Math.max(4, Math.min(o.K ?? 90, Math.floor(NGAN_SACH_RAM / (dienTich * 3 * 4 * 2 + 1))));
   const cua: Array<Hop | null> = [];
   for (let s = 0; s < N; s += 1) {
@@ -147,7 +147,8 @@ export async function taoMiengVa(o: ThamSoMiengVa): Promise<KetQuaMiengVa> {
       if (t === s || !hop[t] || canh[t] !== canh[s]) continue;
       const dx = Math.round(off[s][0] - off[t][0]);
       const dy = Math.round(off[s][1] - off[t][1]);
-      const h = noHop(hop[t]!, V + 2, rN, cN);
+      // + R_KHOP: lapKhung có thể tự khớp lại độ dời trong ±R_KHOP px quanh dự đoán.
+      const h = noHop(hop[t]!, V + 2 + R_KHOP, rN, cN);
       c = hopGop(c, { x: h.x + dx, y: h.y + dy, w: h.w, h: h.h });
     }
     cua.push(c ? noHop({ x: c.x, y: c.y, w: c.w, h: c.h }, 0, rN, cN) : null);

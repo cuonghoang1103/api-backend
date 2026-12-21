@@ -59,6 +59,48 @@ function saiKhac(a: Uint8Array, b: Uint8Array, w: number, h: number, ma: Uint8Ar
 }
 
 /**
+ * Phần lẻ (u, v) ∈ ±0,75 của độ dời quanh điểm nguyên (bx, by) bằng Lucas–Kanade 3 vòng (lấy mẫu song tuyến của b,
+ * gradient trung tâm), bỏ điểm trong mặt nạ. null = ma trận suy biến (nền phẳng / sọc một hướng) hoặc không hội tụ.
+ */
+function phanLeLK(a: Uint8Array, b: Uint8Array, w: number, h: number, ma: Uint8Array | null, mb: Uint8Array | null, bx: number, by: number): [number, number] | null {
+  const lay = (x: number, y: number): number => {
+    const x0 = Math.floor(x); const y0 = Math.floor(y);
+    const fx = x - x0; const fy = y - y0;
+    const i = y0 * w + x0;
+    return (b[i] * (1 - fx) + b[i + 1] * fx) * (1 - fy) + (b[i + w] * (1 - fx) + b[i + w + 1] * fx) * fy;
+  };
+  let u = 0; let v = 0;
+  const bien = 3;
+  const x0 = Math.max(bien, bien - bx); const x1 = Math.min(w - bien, w - bien - bx);
+  const y0 = Math.max(bien, bien - by); const y1 = Math.min(h - bien, h - bien - by);
+  if (x1 - x0 < 8 || y1 - y0 < 8) return null;
+  const buoc = (x1 - x0) * (y1 - y0) > 40_000 ? 2 : 1;
+  for (let vong = 0; vong < 3; vong += 1) {
+    let gxx = 0; let gxy = 0; let gyy = 0; let bxr = 0; let byr = 0; let n = 0;
+    for (let y = y0; y < y1; y += buoc) {
+      for (let x = x0; x < x1; x += buoc) {
+        const ia = y * w + x;
+        const X = x + bx + u; const Y = y + by + v;
+        const ib = Math.round(Y) * w + Math.round(X);
+        if ((ma && ma[ia]) || (mb && mb[ib])) continue;
+        const gx = (lay(X + 1, Y) - lay(X - 1, Y)) / 2;
+        const gy = (lay(X, Y + 1) - lay(X, Y - 1)) / 2;
+        const r = lay(X, Y) - a[ia];
+        gxx += gx * gx; gxy += gx * gy; gyy += gy * gy; bxr += gx * r; byr += gy * r; n += 1;
+      }
+    }
+    const det = gxx * gyy - gxy * gxy;
+    if (n < 64 || det <= 1e-6 * (gxx + gyy) * (gxx + gyy) || gxx + gyy < n * 0.5) return null;
+    const du = -(gyy * bxr - gxy * byr) / det;
+    const dv = -(gxx * byr - gxy * bxr) / det;
+    u += du; v += dv;
+    if (Math.abs(u) > 0.75 || Math.abs(v) > 0.75) return null;
+    if (Math.abs(du) < 0.005 && Math.abs(dv) < 0.005) break;
+  }
+  return [u, v];
+}
+
+/**
  * Độ dời nội dung từ khung a sang khung b (b(x + dx, y + dy) ≈ a(x, y)), đơn vị px của ảnh vào, có phần lẻ. `ma` / `mb`
  * = điểm bỏ qua (vùng vật). `sai` = sai khác trung bình sau khi khớp (0..255) — lớn bất thường ⇒ đổi cảnh.
  */
@@ -90,7 +132,10 @@ export function uocLuongDich(a: Uint8Array, b: Uint8Array, w: number, h: number,
     by = cy;
     if (L > 0) { bx *= 2; by *= 2; }
     else {
-      // Phần lẻ: parabol qua 3 điểm theo từng trục.
+      // Phần lẻ: Lucas–Kanade quanh điểm nguyên (parabol trên sai khác tuyệt đối bị "hút" về số nguyên ⇒ cộng dồn qua
+      // hàng chục khung trôi vài px — đo 21/12: 2,5 px sau 44 khung ở 1,42 px/khung). Hỏng (nền phẳng) ⇒ parabol.
+      const lk = phanLeLK(t.a, t.b, t.w, t.h, t.ma, t.mb, bx, by);
+      if (lk) return { dx: bx + lk[0], dy: by + lk[1], sai: tot };
       const e0 = tot;
       const lech = (exm: number, exp: number) => { const m = exm + exp - 2 * e0; return m > 1e-9 && exm < 1e8 && exp < 1e8 ? Math.max(-0.5, Math.min(0.5, (exm - exp) / (2 * m))) : 0; };
       const fx = lech(saiKhac(t.a, t.b, t.w, t.h, t.ma, t.mb, bx - 1, by, buoc), saiKhac(t.a, t.b, t.w, t.h, t.ma, t.mb, bx + 1, by, buoc));
@@ -234,6 +279,40 @@ const trongLap = (k: KhungXoa, x: number, y: number): boolean => {
   return lx >= 0 && ly >= 0 && lx < l.w && ly < l.h && l.m[ly * l.w + lx] === 1;
 };
 
+/** Bán kính tự khớp lại tối đa (px) — nơi gọi `lapKhung` phải giữ cửa sổ khung nguồn rộng thêm ngần này. */
+export const R_KHOP = 8;
+
+/**
+ * Độ dời nguyên (dx, dy) trong ±R quanh (dx0, dy0) làm dải viền của t (loai = 1) khớp nhất với s (trung bình bình
+ * phương, bỏ điểm nằm trong vùng xoá của s). Thiếu điểm so (< 24) ⇒ giữ dự đoán. Hoà ⇒ gần dự đoán hơn.
+ */
+function khopVien(t: KhungXoa, s: KhungXoa, hop: Hop, loai: Uint8Array, w: number, h: number, dx0: number, dy0: number, R: number): [number, number] {
+  const diem: number[] = [];
+  for (let y = 0; y < h; y += 1) for (let x = 0; x < w; x += 1) if (loai[y * w + x] === 1 && doc(t, hop.x + x, hop.y + y) >= 0) diem.push(x, y);
+  const soDiem = diem.length / 2;
+  if (soDiem < 24 || R <= 0) return [dx0, dy0];
+  const buoc = soDiem > 1500 ? Math.ceil(soDiem / 1500) : 1;
+  let tot = Infinity; let bx = dx0; let by = dy0;
+  for (let dy = dy0 - R; dy <= dy0 + R; dy += 1) {
+    for (let dx = dx0 - R; dx <= dx0 + R; dx += 1) {
+      let e = 0; let n = 0;
+      for (let k = 0; k < soDiem; k += buoc) {
+        const X = hop.x + diem[2 * k]; const Y = hop.y + diem[2 * k + 1];
+        const is = doc(s, X + dx, Y + dy);
+        if (is < 0 || trongLap(s, X + dx, Y + dy)) continue;
+        const it = doc(t, X, Y);
+        const a0 = t.rgb[it] - s.rgb[is]; const a1 = t.rgb[it + 1] - s.rgb[is + 1]; const a2 = t.rgb[it + 2] - s.rgb[is + 2];
+        e += a0 * a0 + a1 * a1 + a2 * a2; n += 1;
+      }
+      if (n < Math.max(24, (soDiem / buoc) * 0.5)) continue;
+      const m = e / n;
+      const gan = Math.abs(dx - dx0) + Math.abs(dy - dy0) < Math.abs(bx - dx0) + Math.abs(by - dy0);
+      if (m < tot - 1e-6 || (Math.abs(m - tot) <= 1e-6 && gan)) { tot = m; bx = dx; by = dy; }
+    }
+  }
+  return Number.isFinite(tot) ? [bx, by] : [dx0, dy0];
+}
+
 /**
  * Lấp vùng xoá của khung `ds[iT]`: theo thời gian từ các khung khác trong `ds` (cùng cảnh, gần trước), phần còn lại nội
  * suy không gian. `vien` = bề rộng dải mềm ngoài vùng lấp (px) — alpha giảm dần, giá trị lấy từ khung khác nếu có.
@@ -264,9 +343,13 @@ export function lapKhung(ds: KhungXoa[], iT: number, W: number, H: number, vien:
       if (conLoi === 0) break;
       const s = ds[iS];
       if (s.canh !== t.canh) continue;
-      const dx = Math.round(s.off[0] - t.off[0]);
-      const dy = Math.round(s.off[1] - t.off[1]);
-      if (dx === 0 && dy === 0 && s.bam === t.bam) continue; // vùng y hệt, không dời ⇒ không điểm nào lộ ra
+      const dx0 = Math.round(s.off[0] - t.off[0]);
+      const dy0 = Math.round(s.off[1] - t.off[1]);
+      if (dx0 === 0 && dy0 === 0 && s.bam === t.bam) continue; // vùng y hệt, không dời ⇒ không điểm nào lộ ra
+      // Tự khớp lại độ dời nguyên trong ±R quanh dự đoán bằng dải viền (điểm gốc của t đã biết): độ dời cộng dồn có thể
+      // trôi vài px khi mượn từ khung xa (21/12: sọc + bậc gãy ở ca máy lia). R lớn dần theo khoảng cách khung.
+      const [dx, dy] = khopVien(t, s, hop, loai, w, h, dx0, dy0, Math.min(R_KHOP, 2 + Math.ceil(0.15 * Math.abs(iS - iT))));
+      if (dx === 0 && dy === 0 && s.bam === t.bam) continue;
       // Bù lệch sáng: so dải mềm (điểm gốc của t đã biết) với điểm tương ứng ở s.
       let c0 = 0; let c1 = 0; let c2 = 0; let cn = 0;
       for (let y = 0; y < h; y += 1) {

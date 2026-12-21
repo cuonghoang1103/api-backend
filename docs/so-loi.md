@@ -3599,3 +3599,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (ae30e9f1e):** lớp ngữ cảnh dùng chung `useNguCanhTrang` (`frontend/src/store/nguCanhTrangStore.ts`, mặc định trích DOM ở `lib/nguCanhTrangDom.ts`); ngữ cảnh giàu cho Xưởng mô phỏng, Algorithms, Roadmap, Code Lab, Exam Room phòng ôn (phòng thi tính giờ: `chan`, không gửi đề); ChatModal gửi `nguCanhTrang` + chip "📍 Đang xem" + gợi ý nhanh + panel bên phải mọi trang học; máy chủ `src/services/troLy/nguCanhTrang.ts` kiểm zod, trần 10k ký tự, bọc khối `<ngu_canh_trang>` chống prompt injection. Test 8 + 4 (route, LLM giả) + 8 (frontend).
 - **Ảnh hưởng:** mọi người dùng hỏi CuongMini từ khung nổi trên trang học từ khi có khung nổi — câu trả lời chung chung, phải tự chép bài/bước vào khung chat; không mất dữ liệu.
 - **Bài học:** trợ lý "nằm trên trang" mà không nhận được trang thì chỉ là ô chat đặt sai chỗ — ngữ cảnh phải là một lớp CHUNG (đăng ký + mặc định), không phải câu soạn sẵn chép vào từng trang; nội dung trang luôn đi dưới dạng DỮ LIỆU có nhãn, không bao giờ trộn vào lời dặn hệ thống.
+
+### 22/12/2026 — Deploy — `next build` hết heap 12 GB ở máy nhà lần nữa (HEAP16K2212)
+- **Triệu chứng:** deploy 5e995ab9f (tô màu code + CuongMini hiểu trang) hỏng ở `RUN npm run build`: "Ineffective mark-compacts near heap limit" (exit 134) ở ~10,8 GB; backend build xanh; production giữ 2a28a6d49 (lỗi trước bước tráo).
+- **Nguyên nhân:** `deploy-nha.sh` (dòng `docker build -f frontend/Dockerfile … NODE_HEAP_MB=12288`) — bundle web lớn dần, 12 GB đã sát trần; diff lượt này không thêm thư viện barrel nào (chỉ 11 ngữ pháp highlight.js nạp lười + 4 tệp ngữ cảnh CuongMini).
+- **Cách sửa:** nâng `NODE_HEAP_MB` của build máy nhà lên 16384 (máy 31 GB, đơn vị giọng/render DỪNG lúc build); commit cùng mục này.
+- **Ảnh hưởng:** deploy trễ ~10 phút; không ảnh hưởng người dùng.
+- **Bài học:** heap build tăng theo số trang — mỗi lần OOM nên đo đỉnh heap (log "Last few GCs") để biết còn dư bao nhiêu; lâu dài cần giảm bộ nhớ build (tách route nặng / `optimizePackageImports`), không nâng trần mãi.

@@ -615,7 +615,8 @@ export DOCKER_BUILDKIT=1
 # dùng — vẫn ghi rõ cho khỏi trôi.
 docker build -f Dockerfile.backend --build-arg YTDLP_NGAY=\$(date +%F) -t ${GHCR_BE}:${SHA} -t ${GHCR_BE}:latest . > /tmp/nha-be-${SHA}.log 2>&1 &
 PID_BE=\$!
-docker build -f frontend/Dockerfile --build-arg BUILD_NUMBER=${SHA} --build-arg NODE_HEAP_MB=12288 -t ${GHCR_FE}:${SHA} -t ${GHCR_FE}:latest ./frontend > /tmp/nha-fe-${SHA}.log 2>&1 &
+# 22/12/2026: 12288 hết heap (exit 134, heap ~10,8 GB) ở 5e995ab9f ⇒ 16384; máy nhà 31GB, đơn vị giọng/render phải DỪNG lúc build (HEAP16K2212).
+docker build -f frontend/Dockerfile --build-arg BUILD_NUMBER=${SHA} --build-arg NODE_HEAP_MB=16384 -t ${GHCR_FE}:${SHA} -t ${GHCR_FE}:latest ./frontend > /tmp/nha-fe-${SHA}.log 2>&1 &
 PID_FE=\$!
 
 wait \$PID_BE; MA_BE=\$?

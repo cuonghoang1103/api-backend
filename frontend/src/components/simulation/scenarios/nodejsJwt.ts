@@ -260,8 +260,8 @@ function buildAnatomy(): SimStep[] {
     'sign',
     { vi: 'Ký một access token — 228 ký tự, ba phần', en: 'Sign an access token — 228 characters, three parts' },
     {
-      vi: 'Header nói thuật toán nào đã ký. Payload là các claim: ai, lúc nào, tới khi nào. Signature là HMAC của hai phần trên bằng khoá bí mật — nó chứng minh hai phần kia chưa bị sửa.',
-      en: 'The header says which algorithm signed this. The payload is the claims: who, when, until when. The signature is an HMAC of the first two parts with the secret — it proves they have not been altered.',
+      vi: 'Ví dụ này là JWS ký bằng HS256 (loại JWT phổ biến nhất; JWE là loại JWT được MÃ HOÁ, không bàn ở đây). Header nói thuật toán đã ký. Payload là các claim: ai (sub), tới khi nào (exp)… Signature là HMAC (một MAC dùng khoá bí mật chung) của hai phần trên — nó chứng minh hai phần kia chưa bị sửa và do bên giữ khoá phát; nó KHÔNG chứng minh người cầm token là chủ của nó, hay quyền ghi trong đó còn đúng.',
+      en: 'This example is a JWS signed with HS256 (the most common kind of JWT; a JWE is an ENCRYPTED JWT, not covered here). The header names the signing algorithm. The payload holds claims: who (sub), until when (exp)… The signature is an HMAC (a MAC using a shared secret key) over those two parts — it proves they were not altered and were issued by the key holder; it does NOT prove the bearer owns the token, or that the permissions inside are still current.',
     },
     2500,
     [
@@ -279,8 +279,8 @@ function buildAnatomy(): SimStep[] {
     'readable',
     { vi: 'Base64url là mã hoá KÝ TỰ, không phải mã hoá bảo mật', en: 'Base64url is character encoding, not encryption' },
     {
-      vi: 'Bất kỳ ai cầm token — kể cả trình duyệt, kể cả người đọc log của bạn — đều đọc được mọi claim mà không cần khoá nào. Chữ ký bảo đảm tính TOÀN VẸN, không bao giờ bảo đảm tính BÍ MẬT. Đừng đặt vào payload thứ bạn không dám in ra màn hình cho người dùng xem.',
-      en: 'Anyone holding the token — the browser, whoever reads your logs — can read every claim without any key. The signature guarantees INTEGRITY, never CONFIDENTIALITY. Never put anything in the payload that you would not print on screen for the user.',
+      vi: 'Với JWS như ví dụ này, bất kỳ ai cầm token — kể cả trình duyệt, kể cả người đọc log của bạn — đều đọc được mọi claim mà không cần khoá nào. Chữ ký bảo đảm tính TOÀN VẸN, không bảo đảm tính BÍ MẬT (muốn bí mật thì phải dùng JWE hoặc đừng đặt dữ liệu đó vào token). Đừng đặt vào payload thứ bạn không dám in ra màn hình cho người dùng xem.',
+      en: 'With a JWS like this one, anyone holding the token — the browser, whoever reads your logs — can read every claim without any key. The signature guarantees INTEGRITY, not SECRECY (for secrecy use JWE, or keep that data out of the token). Never put in the payload anything you would not print on the user’s screen.',
     },
     2800,
     [
@@ -313,8 +313,8 @@ function buildAnatomy(): SimStep[] {
     'attack2',
     { vi: 'Đòn 2 — dùng `decode` thay vì `verify`. Đòn này THẮNG.', en: 'Attack 2 — use `decode` instead of `verify`. This one WINS.' },
     {
-      vi: '`jwt.decode()` không bao giờ kiểm chữ ký. Nó tồn tại để đọc một token mà bạn đã tin sẵn. Nếu nó xuất hiện ở bất kỳ đâu trong đường xác thực của máy chủ, bạn không có xác thực nào cả — ai cũng tự nặn được payload. Nó thắng liên tục trong dự án thật vì hai hàm nằm cạnh nhau trong cùng một thư viện.',
-      en: '`jwt.decode()` never checks the signature. It exists to read a token you already trust. If it appears anywhere in a server-side auth path, you have no authentication at all — anybody can craft the payload. It keeps winning in real projects because both functions sit side by side in the same library.',
+      vi: '`jwt.decode()` không bao giờ kiểm chữ ký: nó chỉ tách và đọc payload. Đọc để hiển thị hay ghi log thì được, miễn coi dữ liệu đó là CHƯA ĐƯỢC TIN. Sai lầm chết người là DÙNG payload chưa xác minh để quyết định danh tính hay quyền — khi đó ai cũng tự nặn được payload (kể cả header `alg: none`). Lỗi này lặp lại trong dự án thật vì hai hàm nằm cạnh nhau trong cùng một thư viện.',
+      en: '`jwt.decode()` never checks the signature: it just splits and reads the payload. Reading it for display or logging is fine, as long as the data is treated as UNTRUSTED. The fatal mistake is USING an unverified payload to decide identity or permissions — then anyone can forge a payload (even with an `alg: none` header). It keeps happening in real projects because the two functions sit side by side in the same library.',
     },
     3000,
     [
@@ -341,8 +341,8 @@ function buildAnatomy(): SimStep[] {
     'pin',
     { vi: 'Chốt thuật toán: máy chủ quyết định, token không có quyền bỏ phiếu', en: 'Pin the algorithm: the server decides, the token gets no vote' },
     {
-      vi: '`algorithms: ["HS256"]` cộng `issuer` và `audience` làm cả một lớp lỗ hổng biến mất, bất kể phiên bản thư viện. `issuer`/`audience` chặn một token HỢP LỆ do hệ thống khác của bạn phát ra bị đem sang đây dùng lại.',
-      en: '`algorithms: ["HS256"]` plus `issuer` and `audience` makes a whole class of holes vanish regardless of library version. `issuer`/`audience` stop a perfectly VALID token issued by another of your systems from being replayed here.',
+      vi: 'Chính sách xác minh do MÁY CHỦ đặt (RFC 8725 §3): chốt thuật toán cho phép (`algorithms: ["HS256"]`), chỉ dùng khoá tin cậy đúng cho thuật toán đó, kiểm `exp`/`nbf`, và `issuer`/`audience` khi có nhiều hệ thống — chặn một token HỢP LỆ do hệ thống khác của bạn phát ra bị đem sang đây dùng lại. Xác minh xong mới tới phân quyền: token hợp lệ không có nghĩa là được làm mọi việc.',
+      en: 'The verification policy is set by the SERVER (RFC 8725 §3): pin the allowed algorithm (`algorithms: ["HS256"]`), use only the trusted key meant for that algorithm, check `exp`/`nbf`, and `issuer`/`audience` when several systems exist — stopping a VALID token minted by another of your systems from being replayed here. Authorisation comes after verification: a valid token does not mean permission to do everything.',
     },
     2700,
     [
@@ -357,10 +357,10 @@ function buildAnatomy(): SimStep[] {
 
   push(
     'cost',
-    { vi: '0,038 ms so với 33 ms — chênh 870 lần', en: '0.038 ms versus 33 ms — 870× apart' },
+    { vi: '0,038 ms so với 33 ms — số đo minh hoạ, hai việc khác nhau', en: '0.038 ms versus 33 ms — an illustrative measurement of two different jobs' },
     {
-      vi: '26.113 lần `jwt.verify` mỗi giây, so với 30 lần băm argon2 mỗi giây ở bài 8.1. Chính tỉ lệ đó là toàn bộ lý lẽ của token: trả câu hỏi đắt tiền MỘT lần lúc đăng nhập, rồi trả lời câu rẻ tiền ở mọi request sau đó — và không đụng vào cơ sở dữ liệu lần nào.',
-      en: '26,113 `jwt.verify` calls per second versus 30 argon2 hashes per second from lesson 8.1. That ratio is the entire argument for tokens: pay the expensive question ONCE at login, then answer the cheap one on every request after — touching no database at all.',
+      vi: 'Số đo MỘT lần trên máy chủ của bài (vòng lặp 10.000 lần, không chuẩn hoá warm-up hay môi trường): 26.113 lần `jwt.verify` mỗi giây, so với khoảng 30 lần băm argon2 mỗi giây ở bài 8.1. Hai việc khác bản chất — một bên CỐ TÌNH chậm để chống dò mật khẩu — nên “870 lần” chỉ là minh hoạ độ chênh, không phải phép so sánh chuẩn. Ý chính: trả câu hỏi đắt MỘT lần lúc đăng nhập, rồi trả lời câu rẻ ở các request sau mà không cần tra phiên trong CSDL — đổi lại là khó thu hồi (xem nhánh Xoay vòng); session lưu CSDL thì thu hồi dễ, tốn một lần tra cứu.',
+      en: 'A SINGLE measurement on the lesson’s server (a 10,000-iteration loop, no controlled warm-up or environment): 26,113 `jwt.verify` calls per second versus roughly 30 argon2 hashes per second from lesson 8.1. The two jobs differ in kind — one is DELIBERATELY slow to resist password guessing — so “870×” only illustrates the gap, it is not a fair benchmark. The point: pay the expensive question ONCE at login, then answer the cheap one on later requests without a session lookup — at the cost of hard revocation (see the Rotation branch); DB-backed sessions revoke easily for one lookup.',
     },
     2900,
     [
@@ -389,8 +389,8 @@ function buildRotate(): SimStep[] {
     'why',
     { vi: 'Vấn đề: bạn không lấy lại được một JWT đã phát', en: 'The problem: you cannot take back a JWT you issued' },
     {
-      vi: 'Một nhân viên bị cho nghỉ. Bạn xoá tài khoản lúc 09:00. Access token của họ ký lúc 08:58, hết hạn 09:13 — suốt mười lăm phút nó vẫn kiểm hợp lệ hoàn hảo, vì bước kiểm chưa bao giờ chạm tới cơ sở dữ liệu của bạn. Đó không phải lỗi trong code; đó là ĐỊNH NGHĨA của "không trạng thái".',
-      en: 'An employee is let go. You delete the account at 09:00. Their access token was signed at 08:58 and expires at 09:13 — for fifteen minutes it still verifies perfectly, because verification never touches your database. That is not a bug in your code; it is the DEFINITION of stateless.',
+      vi: 'Một nhân viên bị cho nghỉ. Bạn xoá tài khoản lúc 09:00. Access token của họ ký lúc 08:58, hết hạn 09:13 — nếu máy chủ CHỈ kiểm chữ ký, suốt mười lăm phút nó vẫn hợp lệ, vì bước kiểm không chạm cơ sở dữ liệu. Đó là đặc tính của kiểm cục bộ không trạng thái. Muốn cắt ngay thì phải thêm trạng thái, mỗi cách một giá: danh sách chặn theo `jti`, số phiên bản token trong CSDL, introspection, hoặc đổi khoá (đá văng MỌI người). Bảng RefreshSession bên phải còn TRỐNG là đúng: chưa ai đăng nhập ở bước này.',
+      en: 'An employee is let go. You delete the account at 09:00. Their access token was signed at 08:58 and expires at 09:13 — if the server ONLY checks the signature, it stays valid for fifteen minutes, because the check never touches the database. That is the nature of stateless local verification. To cut it off immediately you must add state, each at a cost: a `jti` denylist, a token version in the DB, introspection, or rotating the key (which logs EVERYONE out). The RefreshSession table on the right is EMPTY on purpose: nobody has logged in yet at this step.',
     },
     2700,
     [lines([1, 2, 3]), log('xoá tài khoản 09:00 · token hợp lệ tới 09:13', 'warn')],
@@ -401,8 +401,8 @@ function buildRotate(): SimStep[] {
     'login',
     { vi: 'Đăng nhập — một họ token mới bắt đầu', en: 'Login — a new token family begins' },
     {
-      vi: 'Access token 15 phút, không thu hồi được nhưng gần như vô giá trị. Refresh token 30 ngày: 256 bit ngẫu nhiên, KHÔNG phải JWT, và chỉ chuỗi băm SHA-256 của nó được lưu. Rò bảng cơ sở dữ liệu thì kẻ trộm có chuỗi băm chứ không có token.',
-      en: 'A 15-minute access token: unrevokable but nearly worthless. A 30-day refresh token: 256 random bits, NOT a JWT, and only its SHA-256 hash is stored. Leak the table and the thief holds a hash, not a token.',
+      vi: 'Access token 15 phút: không thu hồi được nếu chỉ kiểm chữ ký, nhưng cửa sổ thiệt hại hẹp. Refresh token 30 ngày trong thiết kế VÍ DỤ này: 256 bit ngẫu nhiên, không phải JWT (opaque), và chỉ chuỗi băm SHA-256 của nó được lưu — rò bảng CSDL thì kẻ trộm có chuỗi băm chứ không có token. Đây là một cách làm hợp lý, không phải cách duy nhất.',
+      en: 'A 15-minute access token: not revocable if you only check the signature, but the damage window is narrow. The 30-day refresh token in this EXAMPLE design: 256 random bits, not a JWT (opaque), and only its SHA-256 hash is stored — leak the table and the thief has hashes, not tokens. A reasonable design, not the only one.',
     },
     2800,
     [
@@ -417,8 +417,8 @@ function buildRotate(): SimStep[] {
     'rotate',
     { vi: 'Refresh — token cũ bị đánh dấu đã dùng, cặp mới ra đời', en: 'Refresh — the old token is marked used, a new pair is born' },
     {
-      vi: 'Mỗi refresh token chỉ dùng được MỘT lần. Đổi xong là `usedAt` được đóng dấu và một dòng mới cùng `familyId` xuất hiện. Đăng nhập tạo họ mới; refresh nối dài họ cũ — khác biệt đúng một tham số, và đó là toàn bộ cơ chế xoay vòng.',
-      en: 'Each refresh token is single-use. Once exchanged, `usedAt` is stamped and a new row appears with the same `familyId`. Login starts a family; refresh continues one — a one-argument difference, and that is the whole rotation mechanism.',
+      vi: 'Mỗi refresh token chỉ dùng được MỘT lần. Đổi xong là `usedAt` được đóng dấu và một dòng mới cùng `familyId` xuất hiện. Hai thao tác này phải NGUYÊN TỬ (một transaction, hoặc `UPDATE … WHERE usedAt IS NULL` rồi kiểm số dòng bị ảnh hưởng) — không thì hai request đồng thời cùng đổi được một token. Đăng nhập tạo họ mới; refresh nối dài họ cũ.',
+      en: 'Each refresh token works exactly ONCE. On exchange `usedAt` is stamped and a new row with the same `familyId` appears. These two operations must be ATOMIC (one transaction, or `UPDATE … WHERE usedAt IS NULL` and check the affected row count) — otherwise two concurrent requests could both redeem the same token. Login starts a new family; refresh extends the old one.',
     },
     2800,
     [
@@ -436,10 +436,10 @@ function buildRotate(): SimStep[] {
 
   push(
     'reuse',
-    { vi: 'Kẻ trộm dùng LẠI refresh cũ — chuyện không thể xảy ra trong vận hành trung thực', en: 'The thief reuses the old refresh — impossible in honest operation' },
+    { vi: 'Refresh cũ bị trình LẠI — dấu hiệu bị trộm (hoặc retry/race)', en: 'The old refresh is presented AGAIN — a sign of theft (or a retry/race)' },
     {
-      vi: 'Hai bên cùng cầm một token thì bên nào refresh sau sẽ trình ra một token ĐÃ DÙNG RỒI. Bạn không phân biệt được ai là kẻ trộm, nên bạn đốt cả họ: mọi dòng còn sống trong `familyId` đó bị thu hồi bằng một câu `UPDATE`.',
-      en: 'When two parties hold the same token, whoever refreshes second presents an ALREADY-USED token. You cannot tell which one is the thief, so you burn the whole family: every live row with that `familyId` is revoked in one `UPDATE`.',
+      vi: 'Hai bên cùng cầm một token thì bên nào refresh sau sẽ trình ra một token ĐÃ DÙNG RỒI. Máy chủ không phân biệt được ai là kẻ trộm, nên đốt cả họ: mọi dòng còn sống trong `familyId` đó bị thu hồi bằng một câu `UPDATE`. Lưu ý: “dùng lại” không phải lúc nào cũng là trộm — app gửi refresh hai lần do mạng chập chờn, mất phản hồi rồi thử lại, hay hai tab cùng refresh cũng trông y hệt; nhiều hệ thống cho một khoảng ân hạn ngắn hoặc trả lại đúng cặp vừa cấp để tránh đá văng người dùng oan.',
+      en: 'If two parties hold the same token, whoever refreshes second presents an ALREADY-USED token. The server cannot tell who the thief is, so it burns the whole family: every live row in that `familyId` is revoked with one `UPDATE`. Note: “reuse” is not always theft — an app sending refresh twice on a flaky network, a lost response followed by a retry, or two tabs refreshing at once look identical; many systems allow a short grace window or return the pair just issued to avoid logging users out unfairly.',
     },
     3000,
     [
@@ -462,10 +462,10 @@ function buildRotate(): SimStep[] {
 
   push(
     'verdict',
-    { vi: 'Nạn nhân đăng nhập lại một lần; kẻ trộm không được gì', en: 'The victim logs in once more; the thief gets nothing' },
+    { vi: 'Nạn nhân đăng nhập lại; họ token bị trộm đã chết', en: 'The victim logs in again; the stolen family is dead' },
     {
-      vi: 'Người dùng thật đăng nhập lại bằng mật khẩu — thứ mà kẻ trộm không có. Dòng đầu tiên (một họ khác, từ lần đăng ký) vẫn sống nguyên: thu hồi theo HỌ chứ không theo người dùng, nên các thiết bị khác không bị đá ra. Một refresh token bị đánh cắp cho kẻ tấn công nhiều nhất MỘT lần refresh trước khi cả họ bị đốt.',
-      en: 'The real user logs back in with their password — which the thief does not have. The first row (a different family, from signup) survives untouched: revocation is per FAMILY, not per user, so other devices are not kicked out. A stolen refresh token buys the attacker at most ONE refresh before the family burns.',
+      vi: 'Người dùng thật đăng nhập lại bằng mật khẩu — thứ kẻ trộm không có. Dòng đầu tiên (một họ khác, từ lần đăng ký) vẫn sống: thu hồi theo HỌ chứ không theo người dùng, nên thiết bị khác không bị đá ra. Giới hạn cần nói thật: việc phát hiện chỉ xảy ra khi token cũ được trình lại; trước đó kẻ trộm có thể đã refresh và dùng phiên, và access token đã cấp vẫn sống tới khi hết hạn. Thu hồi theo họ GIẢM thiệt hại, không bảo đảm không có thiệt hại (RFC 9700 §4.14 — bối cảnh OAuth, ở đây chỉ mượn ý).',
+      en: 'The real user signs in again with their password — which the thief lacks. The first row (a different family, from signup) survives: revocation is per FAMILY, not per user, so other devices stay signed in. The honest limit: detection only happens when the old token is presented again; before that the thief may already have refreshed and used the session, and issued access tokens live until they expire. Family revocation REDUCES damage, it does not guarantee none (RFC 9700 §4.14 — OAuth context, borrowed here as an idea).',
     },
     3000,
     [
@@ -517,8 +517,8 @@ function buildExpired(): SimStep[] {
     'gap',
     { vi: 'Sáu trên bảy ngày nằm trong khe hở', en: 'Six days out of seven fall in the gap' },
     {
-      vi: 'Trình duyệt trung thành gửi đi một token mà máy chủ đã tuyên bố là chết, và không có cách nào gia hạn. Người dùng nhìn thấy một giao diện ĐANG-ĐĂNG-NHẬP mà bấm nút nào cũng hỏng. Đây là sự cố có thật của chính dự án này, tháng 7 năm 2026.',
-      en: 'The browser faithfully sends a token the server has already declared dead, with no way to renew it. The user sees a logged-IN interface where every button fails. This is a real incident from this very project, July 2026.',
+      vi: 'Trình duyệt trung thành gửi đi một token mà máy chủ đã coi là hết hạn, và không có cách nào gia hạn. Người dùng thấy một giao diện ĐANG-ĐĂNG-NHẬP mà bấm nút nào cũng hỏng. Đây là sự cố có thật của chính dự án này (ghi trong sổ sự cố của repo, 02/07/2026: JWT_EXPIRES_IN=24h trong khi cookie backend_token sống 7 ngày và chưa có /auth/refresh dùng được).',
+      en: 'The browser dutifully sends a token the server already considers expired, with no way to renew it. The user sees a SIGNED-IN interface where every button fails. This is a real incident from this very project (recorded in the repo’s incident log, 2 July 2026: JWT_EXPIRES_IN=24h while the backend_token cookie lived 7 days and no working /auth/refresh existed).',
     },
     2900,
     [
@@ -545,8 +545,8 @@ function buildExpired(): SimStep[] {
     'fix',
     { vi: 'Cách chữa: bắt 401 → refresh MỘT lần → phát lại request', en: 'The fix: catch the 401 → refresh ONCE → replay the request' },
     {
-      vi: 'Chữ "một lần" là quan trọng. Không có cờ chặn, một refresh token hết hạn sẽ đẻ ra vòng lặp thử lại vô tận. Nếu refresh cũng hỏng thì mới đăng xuất thật. Phiên tự chữa lành thay vì chết lặng lẽ.',
-      en: 'The word "once" carries weight. Without a guard flag, an expired refresh token spawns an infinite retry loop. Only if the refresh also fails do you really log out. Sessions self-heal instead of dying silently.',
+      vi: 'Cách dự án chọn: thêm refresh. Chữ “một lần” là quan trọng — mỗi request chỉ thử refresh một lần, chỉ với 401 do HẾT HẠN (chữ ký sai, tài khoản bị khoá thì refresh vô ích), và chính lời gọi refresh nằm ngoài vòng bắt 401. Nhiều request cùng 401 thì dùng chung một lượt refresh. Refresh cần bằng chứng RIÊNG (refresh token trong cookie HttpOnly, Secure, SameSite, Path hẹp), không phải access token đã hết hạn. Chỉ tự phát lại request an toàn/idempotent. Refresh cũng hỏng thì mới đăng xuất thật.',
+      en: 'The project’s choice: add refresh. “Once” matters — each request tries refresh only once, only for an EXPIRED 401 (a bad signature or locked account makes refresh pointless), and the refresh call itself sits outside the 401 handler. Concurrent 401s share one refresh. Refresh needs its OWN proof (a refresh token in an HttpOnly, Secure, SameSite, narrow-Path cookie), not the expired access token. Only auto-replay safe/idempotent requests. Only if refresh also fails do you really log out.',
     },
     2900,
     [
@@ -563,10 +563,10 @@ function buildExpired(): SimStep[] {
 
   push(
     'rule',
-    { vi: 'Luật rút ra: bằng nhau chính xác, hoặc phải có cầu', en: 'The rule: exactly equal, or build the bridge' },
+    { vi: 'Bài học: hai đồng hồ phải được xử lý có chủ đích', en: 'The lesson: the two clocks must be handled deliberately' },
     {
-      vi: 'Hoặc hai đồng hồ bằng nhau chính xác, hoặc phải có một route refresh bắc qua khoảng chênh. Nửa cái này nửa cái kia là một phiên chết mà không hề báo — loại lỗi tệ nhất, vì cả người dùng lẫn màn hình giám sát đều không thấy gì bất thường.',
-      en: 'Either the two clocks match exactly, or a refresh route must bridge the gap. Half of one and half of the other is a session that dies without announcing it — the worst kind of bug, because neither the user nor your dashboards see anything unusual.',
+      vi: 'Hai đồng hồ lệch nhau mà không ai xử lý là một phiên chết không báo — loại lỗi tệ nhất, vì cả người dùng lẫn giám sát đều không thấy gì bất thường. Có nhiều cách chữa, mỗi cách một đánh đổi: cho hai hạn bằng nhau; khi nhận 401 thì xoá trạng thái đăng nhập và mời đăng nhập lại; hoặc thêm route refresh bắc qua khoảng chênh (phức tạp hơn, cần bảo vệ refresh token).',
+      en: 'Two mismatched clocks that nobody handles make a session die silently — the worst kind of bug, because neither users nor monitoring see anything odd. There are several fixes, each a trade-off: make the lifetimes equal; on a 401 clear the signed-in state and ask the user to sign in again; or add a refresh route bridging the gap (more complex, and the refresh token must be protected).',
     },
     2800,
     [lines([]), bar('access + refresh', 168, '168h', 'ok')],
@@ -582,8 +582,8 @@ export const nodejsJwtScenario: Scenario = {
   id: 'nodejs-jwt-refresh',
   name: { vi: 'JWT, refresh token và xoay vòng', en: 'JWT, refresh tokens and rotation' },
   tagline: {
-    vi: 'Kiểm một JWT tốn 0,038 ms và không đụng cơ sở dữ liệu — nhanh hơn băm mật khẩu 870 lần. Cái giá: bạn không thu hồi lại được nó. Access ngắn cộng refresh xoay vòng biến một vụ trộm token thành sự kiện PHÁT HIỆN được.',
-    en: 'Verifying a JWT costs 0.038 ms and touches no database — 870× faster than hashing a password. The price: you cannot take it back. A short access token plus a rotating refresh turns a stolen token into a DETECTABLE event.',
+    vi: 'Kiểm một JWT (số đo minh hoạ ~0,038 ms) không cần tra phiên trong CSDL — rẻ hơn hẳn băm mật khẩu. Cái giá: chỉ kiểm chữ ký thì không thu hồi được nó trước hạn. Access ngắn cộng refresh xoay vòng biến một vụ trộm token thành sự kiện PHÁT HIỆN được.',
+    en: 'Verifying a JWT (illustrative ~0.038 ms) needs no session lookup — far cheaper than hashing a password. The price: with a signature check alone you cannot revoke it early. A short access token plus a rotating refresh turns a stolen token into a DETECTABLE event.',
   },
   icon: KeyRound,
   accent: '#a78bfa',
@@ -594,6 +594,14 @@ export const nodejsJwtScenario: Scenario = {
     slug: 'nodejs-8-2-jwt-access-refresh',
     title: { vi: 'JWT, refresh token và xoay vòng', en: 'JWT, refresh tokens and rotation' },
   },
+  keywords: ['jwt', 'jws', 'hs256', 'refresh token', 'xoay vong', 'rotation', 'reuse detection', 'decode', 'verify', 'thu hoi', 'revoke'],
+  references: [
+    { title: 'RFC 7519 — JSON Web Token (JWT)', url: 'https://www.rfc-editor.org/rfc/rfc7519.html', kind: 'official' },
+    { title: 'RFC 8725 — JWT Best Current Practices (§3 thuật toán, issuer, audience)', url: 'https://www.rfc-editor.org/rfc/rfc8725.html', kind: 'official' },
+    { title: 'RFC 9700 — OAuth 2.0 Security BCP, §4.14 Refresh Token Protection', url: 'https://www.rfc-editor.org/rfc/rfc9700.html#name-refresh-token-protection', kind: 'official', note: { vi: 'Bối cảnh OAuth; mô hình trong bài không phải OAuth.', en: 'OAuth context; the lesson’s model is not OAuth.' } },
+    { title: 'OWASP JSON Web Token Cheat Sheet (Java, áp dụng chung)', url: 'https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html', kind: 'learn' },
+    { title: 'jsonwebtoken (npm) — verify vs decode', url: 'https://github.com/auth0/node-jsonwebtoken#readme', kind: 'official' },
+  ],
   nodes: [],
   edges: [],
   panels,
@@ -615,7 +623,7 @@ export const nodejsJwtScenario: Scenario = {
           label: 'Xoay vòng',
           fullLabel: 'Refresh dùng một lần + thu hồi cả họ',
           color: '#34d399',
-          hint: { vi: 'dùng lại = bị trộm, và bạn phát hiện được', en: 'reuse means theft, and you can detect it' },
+          hint: { vi: 'dùng lại thường là dấu hiệu bị trộm — phát hiện được', en: 'reuse usually signals theft — and it is detectable' },
         },
         {
           value: 'expired',

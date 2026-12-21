@@ -45,6 +45,14 @@ export const authScenario: Scenario = {
     en: 'From password to token to a protected route — including the wrong-password and expired-token branches.',
   },
   keywords: ['auth', 'xac thuc', 'dang nhap', 'login', 'jwt', 'bcrypt', 'cookie', 'httponly', 'samesite', 'csrf', 'xss', 'refresh token', '401'],
+  references: [
+    { title: 'OWASP Password Storage Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html', kind: 'official', note: { vi: 'bcrypt/Argon2id, cost, dò ngoại tuyến khi CSDL lộ.', en: 'bcrypt/Argon2id, work factors, offline guessing after a DB leak.' } },
+    { title: 'OWASP Authentication Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html', kind: 'official', note: { vi: 'Thông báo lỗi chung chung, chống dò mật khẩu, khoá tài khoản.', en: 'Generic error messages, brute-force protection, account lockout.' } },
+    { title: 'MDN — Using HTTP cookies', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies', kind: 'learn' },
+    { title: 'MDN — Set-Cookie (HttpOnly, Secure, SameSite)', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie', kind: 'official' },
+    { title: 'RFC 8725 — JSON Web Token Best Current Practices', url: 'https://www.rfc-editor.org/rfc/rfc8725.html', kind: 'official' },
+    { title: 'RFC 9700 — OAuth 2.0 Security BCP, §4.14 Refresh Token Protection', url: 'https://www.rfc-editor.org/rfc/rfc9700.html#name-refresh-token-protection', kind: 'official', note: { vi: 'Bối cảnh OAuth; kịch bản này không phải OAuth, chỉ mượn ý xoay vòng + phát hiện dùng lại.', en: 'OAuth context; this scenario is not OAuth, it only borrows rotation + reuse detection.' } },
+  ],
   flowLabels: {
     POST: { vi: 'Gửi đăng nhập / refresh', en: 'Login / refresh request' },
     GET: { vi: 'Gọi route được bảo vệ', en: 'Protected route call' },
@@ -99,10 +107,14 @@ export const authScenario: Scenario = {
         packetLabel: 'GET /me',
         title: { vi: 'Gọi route được bảo vệ bằng token cũ', en: 'Call a protected route with an old token' },
         detail: {
-          vi: 'Người dùng đã đăng nhập từ hôm qua. Cookie vẫn còn (thời hạn 7 ngày) nhưng token bên trong chỉ sống 24 giờ. Đây chính là cái bẫy kinh điển: cookie còn mà token đã chết, nên request nào cũng 401 dù người dùng thấy mình "vẫn đang đăng nhập".',
-          en: 'The user logged in yesterday. The cookie is still there (7-day lifetime) but the token inside lives only 24 hours. This is the classic trap: the cookie survives while the token does not, so every request 401s even though the user believes they are still signed in.',
+          vi: store === 'cookie'
+            ? 'Người dùng đã đăng nhập từ hôm qua. Trình duyệt tự đính cookie backend_token (cookie sống 7 ngày) nhưng JWT bên trong chỉ sống 24 giờ. Hai đồng hồ lệch nhau: cookie còn nên giao diện tưởng vẫn đăng nhập, còn API thì từ chối (401). Cách xử lý có nhiều lựa chọn, mỗi cách một đánh đổi: refresh (như nhánh này), cho hạn cookie bằng hạn token, hoặc xoá phiên và mời đăng nhập lại.'
+            : 'Người dùng đăng nhập từ hôm qua. Token nằm trong localStorage — localStorage KHÔNG tự hết hạn, nên giao diện thấy token và tưởng vẫn đăng nhập, nhưng exp bên trong (24 giờ) đã qua. Frontend tự gắn Authorization: Bearer như mọi lần; API từ chối (401).',
+          en: store === 'cookie'
+            ? 'The user logged in yesterday. The browser attaches the backend_token cookie (7-day lifetime) but the JWT inside lives only 24 hours. Two clocks disagree: the cookie survives so the UI believes it is signed in, while the API refuses (401). There are several fixes, each a trade-off: refresh (this branch), align the cookie lifetime with the token, or clear the session and ask to sign in again.'
+            : 'The user logged in yesterday. The token sits in localStorage — localStorage never expires by itself, so the UI sees a token and believes it is signed in, but the exp inside (24 hours) has passed. The frontend attaches Authorization: Bearer as always; the API refuses (401).',
         },
-        headers: { Authorization: 'Bearer eyJhbGciOiJIUzI1NiIs… (exp: hôm qua)' },
+        headers: store === 'cookie' ? { Cookie: 'backend_token=eyJhbGciOiJIUzI1NiIs… (exp: hôm qua)' } : { Authorization: 'Bearer eyJhbGciOiJIUzI1NiIs… (exp: hôm qua)' },
         nodeStates: { client: 'active', protected: 'processing' },
         sfx: 'swoosh',
       });
@@ -115,8 +127,8 @@ export const authScenario: Scenario = {
         latencyMs: 1,
         title: { vi: 'jwt.verify ném TokenExpiredError', en: 'jwt.verify throws TokenExpiredError' },
         detail: {
-          vi: 'Chữ ký vẫn HỢP LỆ — token không bị giả mạo, chỉ là đã quá hạn. Phân biệt được hai loại lỗi này rất quan trọng: chữ ký sai là dấu hiệu tấn công, còn hết hạn chỉ là chuyện thường ngày.',
-          en: 'The signature is still VALID — the token was not forged, it simply expired. Telling these two failures apart matters: an invalid signature smells like an attack, an expiry is routine.',
+          vi: 'Chữ ký vẫn HỢP LỆ — token không bị sửa, chỉ là đã quá hạn. Nên phân biệt các loại lỗi: hết hạn là chuyện thường ngày; chữ ký SAI có thể do giả mạo, nhưng cũng hay do xoay/đổi khoá, cấu hình sai hoặc token của môi trường khác — ghi log và điều tra, đừng mặc định là tấn công. Phản hồi ra ngoài thì vẫn nên chung chung.',
+          en: 'The signature is still VALID — the token was not altered, it simply expired. Tell the failures apart: expiry is routine; an INVALID signature may be forgery, but is just as often a rotated/changed key, a misconfiguration or a token from another environment — log and investigate, do not assume an attack. The response to the client should stay generic.',
         },
         payload: { error: 'TokenExpiredError', expiredAt: '2026-07-27T09:00:00.000Z' },
         nodeStates: { protected: 'error' },
@@ -132,8 +144,8 @@ export const authScenario: Scenario = {
         packetLabel: '401',
         title: { vi: 'Client nhận 401', en: 'Client receives 401' },
         detail: {
-          vi: 'Đây là nơi axios interceptor vào cuộc. Điều kiện bắt buộc: chỉ thử refresh MỘT lần cho mỗi request, nếu không hai lỗi 401 liên tiếp sẽ tạo ra vòng lặp vô tận đập vào server.',
-          en: 'This is where the axios interceptor takes over. Non-negotiable condition: retry the refresh only ONCE per request, otherwise two consecutive 401s create an infinite loop hammering the server.',
+          vi: 'Đây là nơi axios interceptor vào cuộc — nhưng chỉ với 401 có lý do “hết hạn” (ví dụ mã TOKEN_EXPIRED); 401 vì chữ ký sai hay tài khoản bị khoá thì refresh vô ích. Điều kiện bắt buộc: mỗi request chỉ thử refresh MỘT lần, và chính lời gọi /auth/refresh phải nằm NGOÀI interceptor — nó mà 401 thì đăng xuất, không thì hai lỗi 401 nối nhau thành vòng lặp đập vào server.',
+          en: 'This is where the axios interceptor takes over — but only for a 401 whose reason is “expired” (e.g. code TOKEN_EXPIRED); refreshing after a bad-signature or locked-account 401 is pointless. Non-negotiable: retry the refresh only ONCE per request, and keep the /auth/refresh call itself OUTSIDE the interceptor — if it 401s, log out; otherwise two chained 401s loop forever against the server.',
         },
         nodeStates: { client: 'error', protected: 'idle' },
         sfx: 'buzz',
@@ -148,10 +160,11 @@ export const authScenario: Scenario = {
         kind: 'POST',
         duration: 1100,
         packetLabel: 'POST /auth/refresh',
+        headers: store === 'cookie' ? { Cookie: 'backend_token=eyJ…(exp: hôm qua)' } : { Authorization: 'Bearer eyJ…(exp: hôm qua)' },
         title: { vi: 'Gọi /auth/refresh', en: 'Call /auth/refresh' },
         detail: {
-          vi: 'Kịch bản vẽ đúng cách dự án này đang làm: server xác minh CHỮ KÝ của token cũ với tuỳ chọn ignoreExpiration, rồi kiểm lại tài khoản trong CSDL (còn tồn tại, bị khoá, quyền đổi). Bước kiểm CSDL bù một phần cho việc JWT không thu hồi được. NHƯNG cần nói rõ giới hạn: nếu không có trần thời gian tuyệt đối, một token bị đánh cắp — dù đã hết hạn — vẫn đổi được token mới mãi mãi. Mẫu phổ biến và chặt hơn: refresh token RIÊNG (ngẫu nhiên, lưu băm ở server, cookie HttpOnly đường dẫn hẹp), XOAY VÒNG mỗi lần dùng, phát hiện dùng lại, và có hạn tuyệt đối; tối thiểu nên từ chối refresh khi `iat` quá cũ.',
-          en: 'The scenario draws what this project actually does: the server verifies the old token’s SIGNATURE with ignoreExpiration, then re-checks the account in the database (exists, locked, role changed). The DB check partly compensates for JWTs being unrevocable. BUT state the limit: without an absolute time cap, a stolen token — even expired — can be exchanged for new ones forever. The common, stricter pattern: a SEPARATE refresh token (random, stored hashed server-side, narrow-path HttpOnly cookie), ROTATED on every use, reuse detection, and an absolute lifetime; at minimum refuse refresh when `iat` is too old.',
+          vi: 'Kịch bản vẽ cách dự án này đang làm: server xác minh CHỮ KÝ của token cũ với tuỳ chọn ignoreExpiration, rồi kiểm lại tài khoản trong CSDL (còn tồn tại, bị khoá, quyền đổi). Bước kiểm CSDL bù một phần cho việc JWT không thu hồi được. Giới hạn cần nói rõ: dùng CHÍNH access token làm bằng chứng để làm mới nghĩa là không có refresh credential độc lập — nếu không có trần thời gian tuyệt đối, một token bị đánh cắp, dù đã hết hạn, vẫn đổi được token mới mãi. Mẫu chặt hơn: refresh token RIÊNG (ngẫu nhiên, lưu băm ở server, cookie HttpOnly đường dẫn hẹp), XOAY VÒNG mỗi lần dùng, phát hiện dùng lại, có hạn tuyệt đối (RFC 9700 §4.14 mô tả cho OAuth; ở đây chỉ mượn ý); tối thiểu nên từ chối refresh khi `iat` quá cũ.',
+          en: 'The scenario draws what this project does: the server verifies the old token’s SIGNATURE with ignoreExpiration, then re-checks the account in the database (exists, locked, role changed). The DB check partly compensates for JWTs being unrevocable. State the limit: using the access token ITSELF as the proof for renewal means there is no independent refresh credential — without an absolute time cap, a stolen token, even expired, can be exchanged for new ones forever. The stricter pattern: a SEPARATE refresh token (random, stored hashed server-side, narrow-path HttpOnly cookie), ROTATED on every use, reuse detection, an absolute lifetime (RFC 9700 §4.14 describes it for OAuth; borrowed here as an idea); at minimum refuse refresh when `iat` is too old.',
         },
         nodeStates: { api: 'processing' },
         sfx: 'swoosh',
@@ -180,12 +193,38 @@ export const authScenario: Scenario = {
         packetLabel: 'new JWT',
         title: { vi: 'Phát token mới', en: 'Issue a fresh token' },
         detail: {
-          vi: 'Token mới có exp mới, được đặt lại vào cookie httpOnly. Người dùng hoàn toàn không biết chuyện gì vừa xảy ra — phiên làm việc tự lành.',
-          en: 'The new token carries a new exp and is written back into the httpOnly cookie. The user never notices anything happened — the session self-heals.',
+          vi: store === 'cookie'
+            ? 'Token mới có exp mới, được đặt lại vào cookie HttpOnly bằng Set-Cookie. Người dùng không thấy gì — phiên tự lành.'
+            : 'Token mới có exp mới, trả trong thân JSON; frontend ghi đè vào localStorage. Người dùng không thấy gì — phiên tự lành (nhưng token vẫn đọc được bởi mọi script trên trang).',
+          en: store === 'cookie'
+            ? 'The new token carries a fresh exp and is set again in the HttpOnly cookie via Set-Cookie. The user notices nothing — the session heals itself.'
+            : 'The new token carries a fresh exp and comes back in the JSON body; the frontend overwrites localStorage. The user notices nothing — the session heals (but the token stays readable by every script on the page).',
         },
         payload: { ...JWT_PAYLOAD, iat: 1753776100, exp: 1753862500 },
         nodeStates: { db: 'idle', api: 'success' },
         sfx: 'lock',
+      });
+      steps.push({
+        id: 'refresh-res',
+        edge: 'e_client_api',
+        reverse: true,
+        kind: 'TOKEN',
+        duration: 950,
+        status: 200,
+        packetLabel: store === 'cookie' ? 'Set-Cookie (mới)' : '200 + token mới',
+        title: { vi: 'Phản hồi refresh về trình duyệt', en: 'The refresh response reaches the browser' },
+        detail: {
+          vi: store === 'cookie'
+            ? 'Trước: cookie chứa token đã hết hạn. Sau: Set-Cookie ghi đè bằng token mới (cùng tên, cùng Path) — JavaScript không cần và không thể đọc nó.'
+            : 'Trước: localStorage giữ token đã hết hạn. Sau: thân JSON mang token mới, frontend tự ghi đè vào localStorage.',
+          en: store === 'cookie'
+            ? 'Before: the cookie held the expired token. After: Set-Cookie overwrites it with the new token (same name, same Path) — JavaScript neither needs nor can read it.'
+            : 'Before: localStorage held the expired token. After: the JSON body carries the new token and the frontend overwrites localStorage itself.',
+        },
+        headers: store === 'cookie' ? { 'Set-Cookie': 'backend_token=eyJ…(mới); HttpOnly; Secure; SameSite=Lax; Path=/' } : { 'Content-Type': 'application/json' },
+        payload: store === 'cookie' ? { ok: true } : { token: 'eyJ…(mới)' },
+        nodeStates: { api: 'idle', client: 'success' },
+        sfx: 'success',
       });
       steps.push({
         id: 'replay',
@@ -193,10 +232,15 @@ export const authScenario: Scenario = {
         kind: 'GET',
         duration: 1100,
         packetLabel: 'GET /me (retry)',
+        headers: store === 'cookie' ? { Cookie: 'backend_token=eyJ…(mới)' } : { Authorization: 'Bearer eyJ…(mới)' },
         title: { vi: 'Phát lại request gốc', en: 'Replay the original request' },
         detail: {
-          vi: 'Interceptor gửi lại đúng request ban đầu với token mới. Từ góc nhìn của component React, lời gọi API chỉ đơn giản là… thành công. Không có màn hình đăng nhập nào chớp lên.',
-          en: 'The interceptor re-sends the exact original request with the new token. From the React component\'s point of view the API call simply… succeeded. No login screen flashed at all.',
+          vi: store === 'cookie'
+            ? 'Interceptor gửi lại đúng request ban đầu; trình duyệt tự đính cookie mới. Từ góc nhìn component React, lời gọi API chỉ đơn giản là… thành công.'
+            : 'Interceptor gửi lại đúng request ban đầu với header Authorization chứa token mới. Từ góc nhìn component React, lời gọi API chỉ đơn giản là… thành công.',
+          en: store === 'cookie'
+            ? 'The interceptor resends the original request; the browser attaches the new cookie. From the React component’s view, the API call simply… succeeded.'
+            : 'The interceptor resends the original request with an Authorization header carrying the new token. From the React component’s view, the API call simply… succeeded.',
         },
         nodeStates: { client: 'active', protected: 'processing' },
         sfx: 'swoosh',
@@ -336,8 +380,8 @@ export const authScenario: Scenario = {
         packetLabel: '401',
         title: { vi: 'Form hiện lỗi', en: 'The form shows the error' },
         detail: {
-          vi: 'Sau 5 lần sai, tài khoản nên bị tạm khoá theo cấp số nhân (1 phút, 2 phút, 4 phút…). Khoá vĩnh viễn là con dao hai lưỡi: kẻ xấu có thể cố tình nhập sai để khoá tài khoản người khác.',
-          en: 'After five failures the account should back off exponentially (1 min, 2 min, 4 min…). A permanent lock is double-edged: an attacker can deliberately fail logins to lock someone else out.',
+          vi: 'Chống dò mật khẩu là CHÍNH SÁCH, không có con số chuẩn: ví dụ sau vài lần sai thì làm chậm dần (1 phút, 2 phút, 4 phút…), giới hạn theo cả tài khoản lẫn IP, thêm CAPTCHA hoặc MFA (OWASP Authentication Cheat Sheet). Khoá cứng là con dao hai lưỡi: kẻ xấu có thể cố tình nhập sai để khoá tài khoản người khác; còn chỉ giới hạn theo IP thì không chặn được dò phân tán từ nhiều IP.',
+          en: 'Brute-force protection is a POLICY, there is no standard number: e.g. after a few failures slow down progressively (1 min, 2 min, 4 min…), limit per account as well as per IP, add CAPTCHA or MFA (OWASP Authentication Cheat Sheet). A hard lock is double-edged: an attacker can deliberately fail logins to lock someone out; while per-IP limits alone do not stop attempts spread over many IPs.',
         },
         payload: { error: 'InvalidCredentials', message: 'Email hoặc mật khẩu không đúng' },
         nodeStates: { api: 'idle', client: 'error' },
@@ -489,8 +533,8 @@ export const authScenario: Scenario = {
       packetLabel: '200 OK',
       title: { vi: 'Trả dữ liệu riêng tư', en: 'Return the private data' },
       detail: {
-        vi: 'Vòng lặp khép lại. Từ giờ tới khi token hết hạn, mọi request đều đi con đường ngắn này: không bcrypt, không CSDL người dùng, chỉ một phép kiểm chữ ký.',
-        en: 'The loop closes. Until the token expires every request takes this short path: no bcrypt, no users table, just one signature check.',
+        vi: 'Vòng lặp khép lại. Trong ví dụ này, tới khi token hết hạn các request đều đi đường ngắn: không bcrypt, không CSDL người dùng cho bước XÁC THỰC — nhưng phân quyền theo tài nguyên và thao tác nhạy cảm vẫn có thể cần đọc CSDL (bước trước). Chữ ký hợp lệ chỉ nói token chưa bị sửa và do bên giữ khoá phát; nó không tự chứng minh người cầm là chủ token hay quyền vẫn còn đúng.',
+        en: 'The loop closes. In this example, until the token expires requests take the short path: no bcrypt and no user-DB lookup for AUTHENTICATION — but resource-level authorisation and sensitive actions may still read the database (previous step). A valid signature only says the token was not altered and was issued by the key holder; it does not prove the bearer is its owner or that the permissions are still current.',
       },
       payload: { id: 1, email: 'cuong@cuongthai.com', role: 'ADMIN', isPro: true, proUntil: '2027-01-01T00:00:00.000Z' },
       nodeStates: { protected: 'success', client: 'success' },

@@ -161,7 +161,7 @@ export function HangKhoaV2({
         <div className="min-w-0">
           <p
             title={ten}
-            className="ct-anim line-clamp-2 text-ct-body font-semibold leading-[1.3] text-ct-text transition-colors duration-[120ms] group-hover:text-ct-accent-text sm:line-clamp-1 sm:leading-snug"
+            className="ct-anim line-clamp-2 text-ct-body font-semibold leading-[1.3] text-ct-text transition-colors duration-[120ms] group-hover:text-ct-accent-text sm:leading-snug"
           >
             {ten}
           </p>

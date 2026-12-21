@@ -1,5 +1,6 @@
 /**
- * THƯ VIỆN bài "Học mỗi ngày" viết sẵn — đợt 1 (30 bài) + đợt 2 (42 bài), 10/11/2026.
+ * THƯ VIỆN bài "Học mỗi ngày" viết sẵn — đợt 1 (30 bài) + đợt 2 (42 bài), 10/11/2026
+ * + đợt 3 (60 bài), 21/12/2026 — nằm ở thuVien3.ts, nối vào cuối mảng.
  * ─────────────────────────────────────────────────────────────────────────
  * Mỗi bài ở đây được soạn tay và KIỂM CHỨNG lúc soạn:
  *   • Code `chay: 'node' | 'node-loi' | 'python'` đã chạy thật; `out` là output
@@ -14,6 +15,7 @@
  * Thêm bài: chép một mục, giữ đúng các luật trên, rồi chạy máy kiểm.
  */
 import type { BaiHoc } from './kieu.js';
+import { THU_VIEN_3 } from './thuVien3.js';
 
 const YT = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const KHOA = (slug: string) => `https://cuongthai.com/courses/${slug}`;
@@ -1772,4 +1774,5 @@ export const THU_VIEN: BaiHoc[] = [
     anh: { mau: 'eli5', khaiNiem: 'Prompt injection', viDu: 'Người giúp việc làm theo mọi tờ giấy nhắn — kể cả tờ kẻ trộm nhét qua khe cửa.', dong: ['OWASP LLM01: rủi ro số 1 của app LLM', 'Trực tiếp: người dùng gõ vào', 'Gián tiếp: giấu trong web, tệp, email', 'Quyền tối thiểu + người duyệt việc lớn'] },
     tags: ['ai', 'security', 'owasp'],
   },
+  ...THU_VIEN_3,
 ];

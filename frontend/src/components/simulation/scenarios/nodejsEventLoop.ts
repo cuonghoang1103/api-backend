@@ -227,8 +227,8 @@ function buildOrder(timerWins: boolean): SimStep[] {
     'tick',
     { vi: 'Dòng 6 — nextTick còn chen trước cả microtask', en: 'Line 6 — nextTick cuts ahead of microtasks' },
     {
-      vi: '`process.nextTick` có hàng đợi RIÊNG, và hàng đó luôn được dọn TRƯỚC hàng microtask. Đây là hàng đợi ưu tiên cao nhất trong toàn bộ Node.',
-      en: '`process.nextTick` has its OWN queue, and that queue is always drained BEFORE the microtask queue. It is the highest-priority queue in all of Node.',
+      vi: '`process.nextTick` có hàng đợi RIÊNG. Trong ví dụ này (tệp CommonJS chạy bằng `node order.js`), mã chính xong là Node dọn hàng nextTick TRƯỚC rồi mới tới microtask, nên `[3]` ra trước `[4]`. Đây không phải luật tuyệt đối: ở module ESM (`.mjs`, `"type": "module"`) mã chính đã chạy bên trong hàng microtask nên `.then` ra trước nextTick; và nextTick xếp từ BÊN TRONG một microtask phải chờ hàng microtask dọn sạch.',
+      en: '`process.nextTick` has its OWN queue. In this example (a CommonJS file run with `node order.js`), once the main script ends Node drains the nextTick queue FIRST and only then the microtasks, so `[3]` prints before `[4]`. That is not an absolute rule: in an ES module (`.mjs`, `"type": "module"`) the main code already runs inside the microtask queue, so `.then` comes before nextTick; and a nextTick queued from INSIDE a microtask waits until the microtask queue is empty.',
     },
     1800,
     [

@@ -149,6 +149,23 @@ export const restApiScenario: Scenario = {
     const body = requestBody(method);
     const steps: SimStep[] = [];
 
+    // Giả định của hoạt cảnh: trang và API CÙNG origin (https://cuongthai.com,
+    // Nginx đưa /api sang Node). Theo chuẩn Fetch, request cùng origin chỉ kèm
+    // header Origin khi method không phải GET/HEAD; Content-Type chỉ có khi
+    // thật sự có thân. Query string phải hiện cả trên dòng lệnh lẫn Bảng soi.
+    const reqQuery = method === 'GET' ? { page: '1', perPage: '20', sort: 'createdAt:desc' } : undefined;
+    const requestTarget = reqQuery ? `${route}?${Object.entries(reqQuery).map(([k, v]) => `${k}=${v}`).join('&')}` : route;
+    const reqHeaders: Record<string, string> = {
+      Host: 'cuongthai.com',
+      Authorization: 'Bearer eyJhbGciOiJIUzI1NiIs…',
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      ...(method !== 'GET' ? { Origin: 'https://cuongthai.com' } : {}),
+      'Accept-Encoding': 'gzip, br',
+    };
+    const headerNames = Object.keys(reqHeaders)
+      .filter((h) => h !== 'Host' && h !== 'Accept-Encoding')
+      .join(', ');
+
     /* ── 1. Client chuẩn bị kết nối ───────────────────────────── */
     steps.push({
       id: 'dns',
@@ -176,17 +193,11 @@ export const restApiScenario: Scenario = {
       packetLabel: `${method} ${route.replace('/api/v1', '')}`,
       title: { vi: `Gửi ${method} ${route}`, en: `Send ${method} ${route}` },
       detail: {
-        vi: `Gói tin rời trình duyệt gồm dòng lệnh "${method} ${route} HTTP/1.1", các header (Authorization, Content-Type, Origin) và${body ? ' thân JSON' : ' KHÔNG có thân — GET/DELETE không mang body'}. Toàn bộ được mã hoá trong TLS: người ngồi cùng Wi-Fi chỉ thấy tên miền, không thấy nội dung.`,
-        en: `The packet leaving the browser carries the request line "${method} ${route} HTTP/1.1", headers (Authorization, Content-Type, Origin) and${body ? ' a JSON body' : ' NO body — GET/DELETE do not carry one'}. All of it sits inside the TLS tunnel: someone on the same Wi-Fi sees the hostname, never the content.`,
+        vi: `Gói tin rời trình duyệt gồm dòng lệnh "${method} ${requestTarget} HTTP/1.1", các header (${headerNames}) và${body ? ' thân JSON' : ` KHÔNG kèm thân. RFC 9110 không cấm thân trong ${method}, nhưng nói nó "không có ngữ nghĩa chung" và không được đổi ý nghĩa request; nhiều server/proxy bỏ qua hoặc từ chối. Vì thế REST đặt tham số trên URL${method === 'GET' ? ' (query string — xem Bảng soi)' : ' (/posts/42)'}`}. Toàn bộ được mã hoá trong TLS: người ngồi cùng Wi-Fi thấy IP và tên miền, không thấy đường dẫn, header hay nội dung.`,
+        en: `The packet leaving the browser carries the request line "${method} ${requestTarget} HTTP/1.1", headers (${headerNames}) and${body ? ' a JSON body' : ` NO body. RFC 9110 does not forbid content in a ${method}, but says it has "no generally defined semantics" and cannot change the request's meaning; many servers and proxies ignore or reject it. That is why REST puts parameters in the URL${method === 'GET' ? ' (the query string — see the Inspector)' : ' (/posts/42)'}`}. All of it sits inside the TLS tunnel: someone on the same Wi-Fi sees the IP and hostname, never the path, headers or content.`,
       },
-      headers: {
-        Host: 'cuongthai.com',
-        Authorization: 'Bearer eyJhbGciOiJIUzI1NiIs…',
-        'Content-Type': 'application/json',
-        Origin: 'https://cuongthai.com',
-        'Accept-Encoding': 'gzip, br',
-      },
-      query: method === 'GET' ? { page: '1', perPage: '20', sort: 'createdAt:desc' } : undefined,
+      headers: reqHeaders,
+      query: reqQuery,
       payload: body ?? undefined,
       nodeStates: { client: 'active', lb: 'waiting' },
       sfx: 'swoosh',
@@ -349,8 +360,8 @@ export const restApiScenario: Scenario = {
       latencyMs: 1,
       title: { vi: 'CORS — kiểm tra Origin', en: 'CORS — check the Origin' },
       detail: {
-        vi: 'CORS là quy tắc của TRÌNH DUYỆT, không phải của server. Server chỉ trả về header Access-Control-Allow-Origin; trình duyệt mới là bên quyết định có cho JavaScript đọc phản hồi hay không. Với request "không đơn giản" (có header Authorization tuỳ biến), trình duyệt gửi thêm một preflight OPTIONS trước.',
-        en: 'CORS is a BROWSER rule, not a server rule. The server merely returns Access-Control-Allow-Origin; the browser decides whether JavaScript may read the response. For "non-simple" requests (a custom Authorization header counts) the browser first sends a preflight OPTIONS.',
+        vi: 'CORS là quy tắc của TRÌNH DUYỆT, không phải của server. Server chỉ trả về header Access-Control-Allow-Origin; trình duyệt mới là bên quyết định có cho JavaScript đọc phản hồi hay không. Ở hoạt cảnh này trang và API CÙNG origin (https://cuongthai.com) nên trình duyệt không áp CORS và KHÔNG gửi preflight — middleware chạy nhưng chỉ có tác dụng khi một trang ở origin KHÁC gọi sang (vd. localhost:3000 lúc dev). Khi đó, nếu request không "đơn giản" — method PUT/DELETE, header Authorization (không thuộc danh sách safelisted) hay Content-Type: application/json — trình duyệt gửi preflight OPTIONS (kèm Origin, Access-Control-Request-Method, Access-Control-Request-Headers) TRƯỚC cả bước 2 (Gửi …); hình động không vẽ vòng đó. Preflight bị từ chối thì request thật không bao giờ được gửi.',
+        en: 'CORS is a BROWSER rule, not a server rule. The server merely returns Access-Control-Allow-Origin; the browser decides whether JavaScript may read the response. In this animation the page and the API share ONE origin (https://cuongthai.com), so the browser applies no CORS and sends NO preflight — the middleware runs but only matters when a page on ANOTHER origin calls in (e.g. localhost:3000 in dev). Then, if the request is not "simple" — a PUT/DELETE method, an Authorization header (not CORS-safelisted) or Content-Type: application/json — the browser sends a preflight OPTIONS (with Origin, Access-Control-Request-Method, Access-Control-Request-Headers) BEFORE step 2 (Send …); the animation does not draw that round trip. If the preflight is refused, the real request is never sent.',
       },
       headers: {
         'Access-Control-Allow-Origin': 'https://cuongthai.com',
@@ -360,8 +371,8 @@ export const restApiScenario: Scenario = {
       nodeStates: { mw: 'processing' },
       sfx: 'click',
       teachingNote: {
-        vi: 'Điểm dừng vàng để giảng CORS: lỗi CORS xảy ra ở trình duyệt SAU KHI server đã xử lý xong — server vẫn ghi log 200, nên đừng tìm lỗi ở log backend.',
-        en: 'Prime pause point for CORS: the error happens in the browser AFTER the server finished — the backend still logs a 200, so do not go hunting there.',
+        vi: 'Điểm dừng vàng để giảng CORS: với request đơn giản (hoặc khi preflight đã qua), lỗi CORS xảy ra ở trình duyệt SAU KHI server xử lý xong — backend vẫn ghi log 200. Còn nếu preflight trượt, backend chỉ thấy một OPTIONS và không bao giờ thấy request thật.',
+        en: 'Prime pause point for CORS: for a simple request (or once the preflight passed) the CORS error happens in the browser AFTER the server finished — the backend still logs a 200. If the preflight fails, the backend only ever sees an OPTIONS, never the real request.',
       },
     });
 

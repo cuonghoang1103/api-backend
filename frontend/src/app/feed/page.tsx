@@ -246,12 +246,23 @@ export default function SocialPage() {
   // Content-type tabs only carry the all/following/popular filter on the
   // "Tất cả" and "Bài viết" tabs; Video/File ignore it (a "popular video"
   // sub-filter would just confuse the grid).
-  const effectiveSort: 'recent' | 'popular' =
-    (feedType === 'all' || feedType === 'post') && feedFilter === 'popular' ? 'popular' : 'recent';
-  const effectiveFollowing =
-    (feedType === 'all' || feedType === 'post') && feedFilter === 'following';
+  // 21/12/2026: hàng chip gộp (FeedChipBar) cho chọn "Đang theo dõi"/"Phổ biến" CÙNG LÚC với
+  // Video/File, nhưng trước đây hai chip đó bị BỎ QUA ở Video/File ⇒ chip sáng mà kết quả là
+  // toàn bộ video/file. Backend nhận `following` + `sort` + `type` cùng lúc, nên giờ áp ở mọi loại.
+  // Ngược lại nhóm chủ đề bot (?news=) chỉ HIỆN ở Tất cả/Bài viết ⇒ chỉ ÁP ở đó, không thì chọn
+  // "Claude" rồi sang Video là lưới rỗng mà không thấy chip nào đang bật.
+  const effectiveSort: 'recent' | 'popular' = feedFilter === 'popular' ? 'popular' : 'recent';
+  const effectiveFollowing = feedFilter === 'following';
+  const effectiveNewsCategory =
+    (feedType === 'all' || feedType === 'post') ? (newsCategory ?? undefined) : undefined;
 
-  const { data: feedData, isLoading: isLoadingFeed, error } = useSocialFeed({
+  const {
+    data: feedData,
+    isLoading: isLoadingFeed,
+    isFetching: isFetchingFeed,
+    isPlaceholderData: feedIsPlaceholder,
+    error,
+  } = useSocialFeed({
     limit: 20,
     hashtag: activeHashtag ?? undefined,
     // Phase 5 home upgrade: forward the active filter tab. Each
@@ -264,7 +275,7 @@ export default function SocialPage() {
     // Video-category filter applies on the Video tab and the "Tất cả" tab.
     videoCategoryId: (feedType === 'video' || feedType === 'all') ? (videoCategoryId ?? undefined) : undefined,
     // AI news-network topic filter (undefined = "Tất cả").
-    newsCategory: newsCategory ?? undefined,
+    newsCategory: effectiveNewsCategory,
   });
 
   // Keep the Zustand feed scope in sync so infinite-scroll loadMore()
@@ -278,9 +289,9 @@ export default function SocialPage() {
       hashtag: activeHashtag ?? undefined,
       type: feedTypeToParam(feedType),
       videoCategoryId: (feedType === 'video' || feedType === 'all') ? (videoCategoryId ?? undefined) : undefined,
-      newsCategory: newsCategory ?? undefined,
+      newsCategory: effectiveNewsCategory,
     });
-  }, [effectiveSort, effectiveFollowing, activeHashtag, feedType, videoCategoryId, newsCategory]);
+  }, [effectiveSort, effectiveFollowing, activeHashtag, feedType, videoCategoryId, effectiveNewsCategory]);
 
   // Hydrate Zustand store from TanStack Query cache so PostCard mutations work.
   // Invalidate the query after mutations to trigger a background refetch.
@@ -765,7 +776,15 @@ export default function SocialPage() {
                 rounded card layout. */}
             <div id="feed-list" className="mt-2 -mx-6 space-y-2 sm:mx-0 sm:space-y-6">
               <AnimatePresence mode="popLayout">
-                {isLoadingFeed && displayPosts.length === 0 ? (
+                {displayPosts.length === 0 && (
+                  isLoadingFeed
+                  // Đổi tab/bộ lọc: TanStack giữ dữ liệu tab CŨ làm placeholder (isLoading=false)
+                  // trong khi danh sách đã bị xoá ⇒ trước đây chớp "Chưa có video nào" rồi lưới
+                  // mới hiện. Còn đang tải dữ liệu thật, hoặc dữ liệu đã về mà chưa đổ vào store
+                  // (một nhịp render) ⇒ vẫn là ĐANG TẢI, chưa phải RỖNG.
+                  || (isFetchingFeed && (feedIsPlaceholder || !feedData))
+                  || (!feedIsPlaceholder && (feedData?.data?.length ?? 0) > 0)
+                ) ? (
                   /* Use the PostSkeleton list during initial load so the
                      placeholder matches the real card shape exactly. */
                   <div className="space-y-6">
@@ -785,7 +804,27 @@ export default function SocialPage() {
                     onRetry={() => invalidateFeedRef.current()}
                   />
                 ) : displayPosts.length === 0 ? (
-                  <EmptyFeed type={feedType} />
+                  <EmptyFeed
+                    type={feedType}
+                    filter={feedFilter}
+                    hashtag={activeHashtag}
+                    newsLabel={effectiveNewsCategory ? NEWS_CATEGORIES.find((c) => c.key === effectiveNewsCategory)?.label ?? null : null}
+                    videoCategoryName={
+                      (feedType === 'video' || feedType === 'all') && videoCategoryId != null
+                        ? videoCategories.find((c) => c.id === videoCategoryId)?.name ?? null
+                        : null
+                    }
+                    onClearFilters={() => {
+                      if (feedFilter !== 'all') onFeedFilterChange('all');
+                      if (newsCategory != null) onNewsCategoryChange(null);
+                      if (videoCategoryId != null) onVideoCategoryChange(null);
+                      if (activeHashtag) {
+                        setActiveHashtag(null);
+                        useSocialStore.setState({ posts: [], cursor: null, hasNextPage: true });
+                      }
+                    }}
+                    onShowAllTypes={feedType !== 'all' ? () => onFeedTypeChange('all') : undefined}
+                  />
                 ) : feedType === 'video' ? (
                   // TikTok-style: grid of poster thumbnails; tapping one
                   // opens the dedicated full-screen /feed/video reel.
@@ -1079,14 +1118,32 @@ function FeedErrorState({ error, onRetry }: { error: Error; onRetry: () => void 
   );
 }
 
-function EmptyFeed({ type = 'all' }: { type?: FeedType }) {
+function EmptyFeed({
+  type = 'all',
+  filter = 'all',
+  hashtag = null,
+  newsLabel = null,
+  videoCategoryName = null,
+  onClearFilters,
+  onShowAllTypes,
+}: {
+  type?: FeedType;
+  filter?: FeedFilter;
+  hashtag?: string | null;
+  newsLabel?: string | null;
+  videoCategoryName?: string | null;
+  onClearFilters?: () => void;
+  onShowAllTypes?: () => void;
+}) {
   // Phase 5 home upgrade: friendly empty state with a hand-drawn
   // SVG illustration, gradient headline, and a primary CTA to
-  // jump-start engagement. Empty states used to be just a
-  // centred icon + 2 lines of English text; now they read as a
-  // designed zero-screen that nudges the user to action.
+  // jump-start engagement.
   //
-  // Per-tab copy so each content-type tab explains its own emptiness.
+  // 21/12/2026: lời + hành động đi THEO BỘ LỌC. Trước đây "Phổ biến" rỗng vẫn nói
+  // "Feed của bạn đang trống" (dù "Dành cho bạn" có bài), "File + Đang theo dõi" lại
+  // khuyên dán ảnh/video. Giờ nói rõ VÌ SAO rỗng và cho nút bỏ đúng bộ lọc đó.
+  const loai: Record<FeedType, string> = { all: 'bài', post: 'bài viết', video: 'video', file: 'file' };
+  const coLoc = filter !== 'all' || !!hashtag || !!newsLabel || !!videoCategoryName;
   const copy: Record<FeedType, { title: string; body: string }> = {
     all: {
       title: 'Feed của bạn đang trống',
@@ -1105,12 +1162,31 @@ function EmptyFeed({ type = 'all' }: { type?: FeedType }) {
       body: 'Chia sẻ tài nguyên dev — zip, markdown, source… mọi người tải về trực tiếp ở đây.',
     },
   };
-  const { title, body } = copy[type] ?? copy.all;
+  let { title, body } = copy[type] ?? copy.all;
+  if (filter === 'following') {
+    title = `Chưa có ${loai[type]} nào từ người bạn theo dõi`;
+    body = 'Mục "Đang theo dõi" chỉ gồm bài của những người bạn đã bấm Theo dõi. Theo dõi thêm người, hoặc quay về "Dành cho bạn".';
+  } else if (filter === 'popular') {
+    title = `Chưa có ${loai[type]} nổi bật trong 7 ngày qua`;
+    body = '"Phổ biến" chỉ xếp hạng bài đăng trong 7 ngày gần nhất theo lượt thích, bình luận và lượt lưu. Bài cũ hơn vẫn ở "Dành cho bạn".';
+  } else if (coLoc) {
+    const nhan = [hashtag ? `#${hashtag}` : null, newsLabel, videoCategoryName].filter(Boolean).join(' · ');
+    title = `Không có ${loai[type]} nào khớp bộ lọc`;
+    body = `Đang lọc theo: ${nhan}. Bỏ bộ lọc để xem tất cả.`;
+  }
+  const goiY = coLoc
+    ? null
+    : type === 'file'
+      ? 'Đính kèm tệp bằng nút kẹp giấy trong ô soạn bài'
+      : type === 'video'
+        ? 'Tải video lên hoặc dán link YouTube/TikTok trong ô soạn bài'
+        : 'Bấm ✨ AI Write để bắt đầu · hoặc dán ảnh/video trực tiếp';
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.95, y: 10 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+      role="status"
       className="flex flex-col items-center justify-center rounded-2xl px-6 py-16 text-center"
       style={{
         background: 'rgba(255,255,255,0.02)',
@@ -1161,14 +1237,36 @@ function EmptyFeed({ type = 'all' }: { type?: FeedType }) {
       <p className="mt-2 max-w-sm text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
         {body}
       </p>
-      <div className="mt-5 flex items-center gap-2 text-[11px]" style={{ color: 'var(--text-muted)' }}>
-        <span className="flex items-center gap-1">
+      {(coLoc || onShowAllTypes) && (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+          {coLoc && onClearFilters && (
+            <button
+              type="button"
+              onClick={onClearFilters}
+              className="rounded-xl px-4 py-2 text-sm font-medium"
+              style={{ background: 'rgba(139,92,246,0.15)', color: '#c4b5fd', border: '1px solid rgba(139,92,246,0.35)' }}
+            >
+              {filter === 'following' || filter === 'popular' ? 'Xem "Dành cho bạn"' : 'Bỏ bộ lọc'}
+            </button>
+          )}
+          {onShowAllTypes && (
+            <button
+              type="button"
+              onClick={onShowAllTypes}
+              className="rounded-xl px-4 py-2 text-sm font-medium"
+              style={{ background: 'rgba(255,255,255,0.04)', color: 'var(--text-secondary)', border: '1px solid rgba(255,255,255,0.1)' }}
+            >
+              Xem mọi loại bài
+            </button>
+          )}
+        </div>
+      )}
+      {goiY && (
+        <div className="mt-4 flex items-center gap-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
           <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
-          Click ✨ AI Write để bắt đầu
-        </span>
-        <span style={{ color: '#334155' }}>·</span>
-        <span>Hoặc paste ảnh / video trực tiếp</span>
-      </div>
+          {goiY}
+        </div>
+      )}
     </motion.div>
   );
 }

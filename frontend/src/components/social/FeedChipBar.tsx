@@ -116,11 +116,13 @@ export default function FeedChipBar(p: Props) {
           maskImage: `linear-gradient(90deg, ${mep.trai ? 'transparent 0, #000 40px' : '#000 0'}, #000 calc(100% - 40px), ${mep.phai ? 'transparent 100%' : '#000 100%'})`,
         }}
       >
-        <Chip chon={macDinh} onClick={veMacDinh}><House size={16} weight={macDinh ? 'fill' : 'regular'} /> Dành cho bạn</Chip>
-        <Chip chon={p.feedFilter === 'following'} onClick={() => p.onFeedFilterChange(p.feedFilter === 'following' ? 'all' : 'following')}>
+        <Chip chon={macDinh} onClick={veMacDinh} title="Bỏ mọi bộ lọc — mọi bài mới nhất"><House size={16} weight={macDinh ? 'fill' : 'regular'} /> Dành cho bạn</Chip>
+        <Chip chon={p.feedFilter === 'following'} onClick={() => p.onFeedFilterChange(p.feedFilter === 'following' ? 'all' : 'following')}
+          title="Chỉ bài của người bạn theo dõi — kết hợp được với Bài viết/Video/File">
           <UsersThree size={16} weight={p.feedFilter === 'following' ? 'fill' : 'regular'} /> Đang theo dõi
         </Chip>
-        <Chip chon={p.feedFilter === 'popular'} onClick={() => p.onFeedFilterChange(p.feedFilter === 'popular' ? 'all' : 'popular')}>
+        <Chip chon={p.feedFilter === 'popular'} onClick={() => p.onFeedFilterChange(p.feedFilter === 'popular' ? 'all' : 'popular')}
+          title="Bài 7 ngày gần đây, xếp theo lượt thích + bình luận + lượt lưu">
           <Fire size={16} weight={p.feedFilter === 'popular' ? 'fill' : 'regular'} /> Phổ biến
         </Chip>
         <Vach />
@@ -128,7 +130,8 @@ export default function FeedChipBar(p: Props) {
           const chon = p.feedType === v;
           const so = soGon(p.counts?.[k]);
           return (
-            <Chip key={v} chon={chon} onClick={() => p.onFeedTypeChange(chon ? 'all' : v)}>
+            <Chip key={v} chon={chon} onClick={() => p.onFeedTypeChange(chon ? 'all' : v)}
+              title={so ? `${nhan} — tổng ${p.counts?.[k]} trên toàn Bảng tin (số này không đổi theo bộ lọc khác)` : nhan}>
               <Icon size={16} weight={chon ? 'fill' : 'regular'} /> {nhan}
               {so && so !== '0' && <span className="ct-chip-feed__so tabular-nums">{so}</span>}
             </Chip>

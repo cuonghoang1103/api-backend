@@ -246,7 +246,7 @@ export default function VerticalVideoFeed({ startPostId, videoCategoryId }: { st
 
       {/* Snap scroller */}
       <div className="h-[100dvh] snap-y snap-mandatory overflow-y-scroll overscroll-contain">
-        {posts.map((post) => (
+        {posts.map((post, idx) => (
           <section
             key={post.id}
             data-post-id={post.id}
@@ -256,6 +256,7 @@ export default function VerticalVideoFeed({ startPostId, videoCategoryId }: { st
             <VideoSlide
               post={post}
               active={post.id === activeId}
+              warm={idx > 0 && posts[idx - 1]?.id === activeId}
               muted={muted}
               onToggleMute={() => setMuted((m) => !m)}
               onLike={() => onToggleLike(post)}
@@ -291,10 +292,12 @@ export default function VerticalVideoFeed({ startPostId, videoCategoryId }: { st
 /* ─── One slide: poster always; the real player only when active ─── */
 
 function VideoSlide({
-  post, active, muted, onToggleMute, onLike, onSave, onShare, onComments,
+  post, active, warm = false, muted, onToggleMute, onLike, onSave, onShare, onComments,
 }: {
   post: SocialPost;
   active: boolean;
+  /** Slide NGAY SAU slide đang phát: tải trước phần đầu tệp (metadata). */
+  warm?: boolean;
   muted: boolean;
   onToggleMute: () => void;
   onLike: () => void;
@@ -330,7 +333,7 @@ function VideoSlide({
         )}
         <div className="absolute inset-0 flex items-center justify-center">
         {active && uploaded ? (
-          <UploadedVideo url={uploaded.url} poster={poster} muted={muted} onToggleMute={onToggleMute} />
+          <UploadedVideo url={uploaded.url} poster={poster} muted={muted} onToggleMute={onToggleMute} sizeBytes={Number((uploaded as any).fileSize) || 0} />
         ) : active && ytId ? (
           <iframe
             key={`yt-${post.id}`}
@@ -351,7 +354,23 @@ function VideoSlide({
           />
         ) : (
           // Inactive (or no player resolvable): poster only — no decode.
-          <PosterFallback poster={poster} />
+          <>
+            <PosterFallback poster={poster} />
+            {/* 21/12/2026: slide KẾ TIẾP tải trước metadata (không giải mã, không phát) ⇒ vuốt sang
+                đỡ xoay lâu. Quan trọng với tệp có chỉ mục `moov` ở CUỐI (vd. .mov 139 MB quay từ
+                điện thoại): trình duyệt phải đọc cuối tệp trước khi phát được khung đầu tiên. */}
+            {warm && uploaded && (
+              <video
+                src={getMediaUrl(uploaded.url, uploaded.url)}
+                preload="metadata"
+                muted
+                playsInline
+                aria-hidden
+                tabIndex={-1}
+                className="pointer-events-none absolute h-px w-px opacity-0"
+              />
+            )}
+          </>
         )}
         </div>
       </div>
@@ -413,12 +432,20 @@ function PosterFallback({ poster }: { poster: string | null }) {
 /* ─── Active uploaded <video>: muted autoplay + loop + tap to pause ─── */
 
 function UploadedVideo({
-  url, poster, muted, onToggleMute,
-}: { url: string; poster: string | null; muted: boolean; onToggleMute: () => void }) {
+  url, poster, muted, onToggleMute, sizeBytes = 0,
+}: { url: string; poster: string | null; muted: boolean; onToggleMute: () => void; sizeBytes?: number }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const [paused, setPaused] = useState(false);
   const [buffering, setBuffering] = useState(false);
   const [errored, setErrored] = useState(false);
+  // Chờ quá 3 s ⇒ nói rõ đang tải gì (và tệp nặng bao nhiêu) thay vì chỉ xoay vòng.
+  const [lauQua, setLauQua] = useState(false);
+  useEffect(() => {
+    if (!buffering) { setLauQua(false); return; }
+    const t = window.setTimeout(() => setLauQua(true), 3000);
+    return () => window.clearTimeout(t);
+  }, [buffering]);
+  const mb = sizeBytes > 0 ? Math.round(sizeBytes / 1_048_576) : 0;
 
   // Autoplay on mount (this only renders when the slide is active).
   useEffect(() => {
@@ -453,7 +480,7 @@ function UploadedVideo({
         className="h-full max-h-[100dvh] w-auto max-w-full object-contain"
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
-        onLoadStart={() => setErrored(false)}
+        onLoadStart={() => { setErrored(false); setBuffering(true); }}
         onWaiting={() => setBuffering(true)}
         onStalled={() => setBuffering(true)}
         onPlaying={() => { setBuffering(false); setErrored(false); }}
@@ -466,6 +493,11 @@ function UploadedVideo({
           <span className="rounded-full bg-black/45 p-4 backdrop-blur-sm">
             <Loader2 size={30} className="animate-spin text-white" />
           </span>
+          {lauQua && (
+            <span className="absolute top-[calc(50%+48px)] rounded-full bg-black/55 px-3 py-1 text-xs text-white/90" role="status">
+              {mb >= 20 ? `Đang tải video gốc (${mb} MB) — mạng chậm có thể chờ lâu hơn` : 'Đang tải video…'}
+            </span>
+          )}
         </div>
       )}
       {errored && (

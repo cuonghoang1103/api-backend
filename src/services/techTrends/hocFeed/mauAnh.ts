@@ -38,29 +38,97 @@ export function xml(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 }
 
-/** Ngắt dòng tham lam theo bề rộng ƯỚC LƯỢNG (librsvg không đo chữ trước được). */
-export function ngatDong(text: string, fontSize: number, maxWidth: number, maxLines: number, heSo = 0.53): string[] {
-  const perChar = fontSize * heSo;
-  const limit = Math.max(6, Math.floor(maxWidth / perChar));
+// ─── Đo bề rộng chữ (ước lượng theo số đo THẬT của phông DejaVu) ──────────────
+//
+// 21/12/2026: trước đây ngắt dòng theo SỐ KÝ TỰ × hệ số 0,53 em. DejaVu Sans
+// (phông prod) rộng hơn thế nhiều, nhất là chữ ĐẬM (tiêu đề dùng weight 800 ⇒
+// librsvg vẽ DejaVu Sans Bold): trung bình ~0,66 em/ký tự. Hậu quả đo trên ảnh
+// prod 03/12: quiz "…có length bằng" bị CẮT MÉP PHẢI ở chữ "bằng"; tiêu đề thẻ
+// code "…1.000.000" chạm sát mép ảnh. Giờ cộng bề rộng TỪNG ký tự theo bảng
+// advance-width của DejaVu (đơn vị em, đọc từ phông 2.37; ký tự có dấu tiếng
+// Việt lấy theo chữ gốc sau NFD). Bảng chỉ cần đúng tương đối — có thêm biên an
+// toàn 4% ở `vuaDong` — vì librsvg không cho đo chữ trước khi vẽ.
+export type KieuChu = 'dam' | 'thuong' | 'serif' | 'mono';
+
+/** advance width (em) — DejaVu Sans Book / Bold, ASCII in được. */
+const RONG_THUONG: Record<string, number> = {
+  ' ': 0.318, '!': 0.401, '"': 0.46, '#': 0.838, $: 0.636, '%': 0.95, '&': 0.78, "'": 0.275, '(': 0.39, ')': 0.39,
+  '*': 0.5, '+': 0.838, ',': 0.318, '-': 0.361, '.': 0.318, '/': 0.337, ':': 0.337, ';': 0.337, '<': 0.838, '=': 0.838,
+  '>': 0.838, '?': 0.531, '@': 1.0, '[': 0.39, '\\': 0.337, ']': 0.39, '^': 0.838, _: 0.5, '`': 0.5, '{': 0.636,
+  '|': 0.337, '}': 0.636, '~': 0.838,
+  A: 0.684, B: 0.686, C: 0.698, D: 0.77, E: 0.632, F: 0.575, G: 0.775, H: 0.752, I: 0.295, J: 0.295, K: 0.656, L: 0.557,
+  M: 0.863, N: 0.748, O: 0.787, P: 0.603, Q: 0.787, R: 0.695, S: 0.635, T: 0.611, U: 0.732, V: 0.684, W: 0.989, X: 0.685,
+  Y: 0.611, Z: 0.685,
+  a: 0.613, b: 0.635, c: 0.55, d: 0.635, e: 0.615, f: 0.352, g: 0.635, h: 0.634, i: 0.278, j: 0.278, k: 0.579, l: 0.278,
+  m: 0.974, n: 0.634, o: 0.612, p: 0.635, q: 0.635, r: 0.411, s: 0.521, t: 0.392, u: 0.634, v: 0.592, w: 0.818, x: 0.592,
+  y: 0.592, z: 0.525,
+};
+const RONG_DAM: Record<string, number> = {
+  ' ': 0.348, '!': 0.438, '"': 0.521, '#': 0.838, $: 0.696, '%': 1.002, '&': 0.872, "'": 0.306, '(': 0.457, ')': 0.457,
+  '*': 0.523, '+': 0.838, ',': 0.38, '-': 0.415, '.': 0.38, '/': 0.365, ':': 0.4, ';': 0.4, '<': 0.838, '=': 0.838,
+  '>': 0.838, '?': 0.58, '@': 1.0, '[': 0.457, '\\': 0.365, ']': 0.457, '^': 0.838, _: 0.5, '`': 0.5, '{': 0.711,
+  '|': 0.365, '}': 0.711, '~': 0.838,
+  A: 0.774, B: 0.762, C: 0.734, D: 0.83, E: 0.683, F: 0.683, G: 0.821, H: 0.837, I: 0.372, J: 0.372, K: 0.775, L: 0.637,
+  M: 0.995, N: 0.837, O: 0.85, P: 0.733, Q: 0.85, R: 0.77, S: 0.72, T: 0.682, U: 0.812, V: 0.774, W: 1.103, X: 0.771,
+  Y: 0.724, Z: 0.725,
+  a: 0.675, b: 0.716, c: 0.593, d: 0.716, e: 0.678, f: 0.435, g: 0.716, h: 0.712, i: 0.343, j: 0.343, k: 0.665, l: 0.343,
+  m: 1.042, n: 0.712, o: 0.687, p: 0.716, q: 0.716, r: 0.493, s: 0.595, t: 0.478, u: 0.712, v: 0.652, w: 0.924, x: 0.645,
+  y: 0.652, z: 0.582,
+};
+
+function rongKyTu(ch: string, kieu: KieuChu): number {
+  if (kieu === 'mono') return 0.602;
+  const bang = kieu === 'dam' ? RONG_DAM : RONG_THUONG;
+  const heSo = kieu === 'serif' ? 1.04 : 1; // DejaVu Serif rộng hơn Sans chút ít
+  const goc = ch.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đ]/g, 'd').replace(/[Đ]/g, 'D').charAt(0);
+  const w = bang[goc];
+  if (w != null) return w * heSo;
+  if (/[–—…]/.test(ch)) return (ch === '…' ? 1.0 : ch === '—' ? 1.0 : 0.5) * heSo;
+  if (/[“”‘’]/.test(ch)) return (kieu === 'dam' ? 0.46 : 0.32) * heSo;
+  if (/[→←↔·•×]/.test(ch)) return 0.838 * heSo;
+  return (kieu === 'dam' ? 0.72 : 0.64) * heSo; // ký tự lạ: lấy rộng cho chắc
+}
+
+/** Bề rộng (px) ước lượng của một dòng chữ. */
+export function doRong(text: string, fontSize: number, kieu: KieuChu = 'dam'): number {
+  let em = 0;
+  for (const ch of text) em += rongKyTu(ch, kieu);
+  return em * fontSize;
+}
+
+/**
+ * Ngắt dòng tham lam theo BỀ RỘNG ĐO (librsvg không đo chữ trước được).
+ * `kieu`: 'dam' (mặc định — tiêu đề weight ≥ 600), 'thuong', 'serif', 'mono'.
+ * Từ đơn dài hơn cả dòng bị cắt kèm "…" thay vì tràn ra ngoài ảnh.
+ */
+export function ngatDong(text: string, fontSize: number, maxWidth: number, maxLines: number, kieu: KieuChu = 'dam'): string[] {
+  const vua = maxWidth * 0.96; // biên an toàn: bảng đo là ước lượng
+  const vuaDong = (l: string) => doRong(l, fontSize, kieu) <= vua;
+  const catVua = (l: string, themDau: boolean) => {
+    let t = l;
+    const duoi = themDau ? '…' : '';
+    while (t.length > 1 && !vuaDong(`${t}${duoi}`)) t = t.slice(0, -1);
+    return `${t.trimEnd()}${duoi}`;
+  };
   const out: string[] = [];
   for (const para of text.split('\n')) {
     const words = para.split(/\s+/).filter(Boolean);
     let cur = '';
     for (const w of words) {
       const cand = cur ? `${cur} ${w}` : w;
-      if (cand.length <= limit || !cur) cur = cand;
+      if (vuaDong(cand) || !cur) cur = cand;
       else { out.push(cur); cur = w; }
     }
     if (cur) out.push(cur);
     if (!words.length) out.push('');
   }
+  const xong = (l: string) => (vuaDong(l) ? l : catVua(l, true));
   if (out.length > maxLines) {
-    const cut = out.slice(0, maxLines);
-    const last = cut[maxLines - 1];
-    cut[maxLines - 1] = last.length > limit - 1 ? `${last.slice(0, limit - 1)}…` : `${last}…`;
+    const cut = out.slice(0, maxLines).map(xong);
+    cut[maxLines - 1] = catVua(cut[maxLines - 1].replace(/…$/, ''), true);
     return cut;
   }
-  return out.map((l) => (l.length > limit ? `${l.slice(0, limit - 1)}…` : l));
+  return out.map(xong);
 }
 
 function textLines(lines: string[], x: number, y: number, lh: number, attrs: string): string {
@@ -145,7 +213,7 @@ export interface CodeCardInput { tieuDe: string; code: string; lang: string; out
 export function mauCode(i: CodeCardInput): { svg: string; size: KichThuoc } {
   const W = 1200;
   const nhan = NHAN_NGON_NGU[i.lang] ?? { ten: i.lang.toUpperCase(), mau: '#e5e7eb' };
-  const tieuDe = ngatDong(i.tieuDe, 40, W - 160, 2);
+  const tieuDe = ngatDong(i.tieuDe, 40, W - 160, 3);
   const codeLines = Math.min(14, i.code.split('\n').length);
   const outLines = i.output ? Math.min(6, i.output.split('\n').length) : 0;
   const fs = 26;
@@ -180,8 +248,8 @@ export function mauCode(i: CodeCardInput): { svg: string; size: KichThuoc } {
 export interface LoiCardInput { tieuDe: string; lenh?: string; loi: string; goiY: string }
 export function mauLoi(i: LoiCardInput): { svg: string; size: KichThuoc } {
   const W = 1200, H = 900;
-  const loi = ngatDong(i.loi, 28, W - 220, 6, 0.62);
-  const goiY = ngatDong(i.goiY, 30, W - 220, 3);
+  const loi = ngatDong(i.loi, 28, W - 220, 6, 'mono');
+  const goiY = ngatDong(i.goiY, 30, W - 220, 3, 'dam');
   const tieuDe = ngatDong(i.tieuDe, 44, W - 200, 2);
   const body = `
   <rect width="${W}" height="${H}" fill="#0a0a0a"/>
@@ -232,7 +300,7 @@ export function mauTruocSau(i: TruocSauInput): { svg: string; size: KichThuoc } 
 export interface QuizInput { cauHoi: string; luaChon: string[]; code?: string; lang?: string }
 export function mauQuiz(i: QuizInput): { svg: string; size: KichThuoc } {
   const W = 1080, H = 1080;
-  const q = ngatDong(i.cauHoi, 44, W - 160, i.code ? 2 : 4);
+  const q = ngatDong(i.cauHoi, 44, W - 160, i.code ? 3 : 4);
   let y = 210 + q.length * 56;
   let codeSvg = '';
   if (i.code) {
@@ -323,7 +391,7 @@ export function mauSoDo(i: SoDoInput): { svg: string; size: KichThuoc } {
   const boxes = nut.map((n, k) => {
     const p = pos[k];
     const ten = ngatDong(n.ten, 30, boxW - 60, 2);
-    const phu = n.phu ? ngatDong(n.phu, 21, boxW - 30, 2) : [];
+    const phu = n.phu ? ngatDong(n.phu, 21, boxW - 30, 2, 'thuong') : [];
     return `<rect x="${p.x}" y="${p.y}" width="${boxW}" height="${boxH}" rx="16" fill="#ffffff" stroke="${mauNut[k % 6]}" stroke-width="4"/>
       <rect x="${p.x}" y="${p.y}" width="${boxW}" height="10" rx="5" fill="${mauNut[k % 6]}"/>
       <circle cx="${p.x + boxW - 22}" cy="${p.y + 34}" r="14" fill="${mauNut[k % 6]}"/><text x="${p.x + boxW - 22}" y="${p.y + 41}" font-family="${SANS}" font-size="18" font-weight="800" fill="#ffffff" text-anchor="middle">${k + 1}</text>
@@ -366,7 +434,7 @@ export interface TrichDanInput { cau: string; tacGia: string; xuatXu?: string }
 export function mauTrichDan(i: TrichDanInput): { svg: string; size: KichThuoc } {
   const W = 1080, H = 1080;
   const fs = i.cau.length > 160 ? 46 : 56;
-  const cau = ngatDong(i.cau, fs, W - 200, 9, 0.5);
+  const cau = ngatDong(i.cau, fs, W - 200, 9, 'serif');
   const y0 = 330;
   const body = `
   <rect width="${W}" height="${H}" fill="#f5efe4"/>
@@ -413,8 +481,8 @@ export function mauSlide(i: SlideInput): { svg: string; size: KichThuoc } {
   const W = 1080, H = 1350;
   const mau = i.mau ?? '#ea580c';
   if (i.laBia) {
-    const t = ngatDong(i.tieuDe, 76, W - 180, 5, 0.55);
-    const s = i.than ? ngatDong(i.than, 34, W - 180, 3) : [];
+    const t = ngatDong(i.tieuDe, 76, W - 180, 5, 'dam');
+    const s = i.than ? ngatDong(i.than, 34, W - 180, 3, 'thuong') : [];
     const body = `
     <rect width="${W}" height="${H}" fill="${mau}"/>
     <circle cx="${W}" cy="0" r="420" fill="#ffffff" opacity="0.08"/><circle cx="0" cy="${H}" r="360" fill="#000000" opacity="0.08"/>
@@ -428,7 +496,7 @@ export function mauSlide(i: SlideInput): { svg: string; size: KichThuoc } {
   }
   const t = ngatDong(i.tieuDe, 62, W - 180, 3);
   let y = 330 + t.length * 76;
-  const than = i.than ? ngatDong(i.than, 42, W - 180, i.code ? 6 : 12, 0.52) : [];
+  const than = i.than ? ngatDong(i.than, 42, W - 180, i.code ? 6 : 12, 'thuong') : [];
   const thanSvg = textLines(than, 90, y + 30, 62, `font-family="${SANS}" font-size="42" fill="#1f2937"`);
   y += 30 + than.length * 62 + 30;
   let codeSvg = '';

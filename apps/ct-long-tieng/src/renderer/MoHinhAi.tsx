@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { GOI_AI, type GoiAi, type TrangThaiCongCu } from '../shared/congCu';
 import { coDe, DANH_SACH_MO_HINH, moHinhTheoId, tongByte, type TrangThaiMoHinh, type TrangThaiMotMoHinh } from '../shared/moHinh';
 import { useCongCu } from './dung/CongCuAi';
+import { NGUON_PIP, nguonTuUrl } from '../shared/canCai';
 import { useToiLuot } from './hangHop';
 
 let cuoi: TrangThaiMoHinh | null = null;
@@ -125,6 +126,7 @@ export function HopTaiMoHinh() {
               <div key={id} className="viec-ai">
                 <div className="hang"><span className="ten">{m.ten}</span><span className="gian" /><small className="so">{t?.tinhTrang === 'co' ? 'Đã có' : coDe(tongByte(m))}</small></div>
                 <small className="goi-y">{m.giayPhep.ten} · {m.tacGia}{t?.coPhanDo ? ` · đã tải dở ${coDe(t.daTai)}, sẽ tải tiếp` : ''}</small>
+                <small className="goi-y">Nguồn tải: {[...new Set(m.tep.map((x) => nguonTuUrl(x.url)))].join(', ')} · kiểm sha256 sau khi tải</small>
                 {t?.tinhTrang === 'dang-tai' && <ThanhTai t={t} />}
               </div>
             );
@@ -132,7 +134,7 @@ export function HopTaiMoHinh() {
           {viec.goi.map((g) => (
             <div key={g} className="viec-ai">
               <div className="hang"><span className="ten">Thư viện Python: {GOI_AI[g].ten}</span><span className="gian" /><small className="so">{cc?.goi[g] === 'xong' ? 'Đã cài' : GOI_AI[g].dungLuong.replace(/ \+ .*$/, '')}</small></div>
-              <small className="goi-y">Cài một lần vào môi trường Python riêng của app (pip). Lần đầu có torch thì mất vài phút.</small>
+              <small className="goi-y">Cài một lần vào môi trường Python riêng của app: {GOI_AI[g].pip.join(', ')}. Nguồn: {NGUON_PIP}. Lần đầu có torch thì mất vài phút.</small>
               {cc?.goi[g] === 'dang-cai' && (() => { const v = cc.viec.find((x) => x.id === `cai-${g}`); return v ? <div className="viec-ai"><div className="thanh-tien-do"><i style={{ width: `${Math.max(2, v.phanTram)}%` }} /></div><small className="goi-y">{v.chiTiet}</small></div> : null; })()}
             </div>
           ))}

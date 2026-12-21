@@ -5,6 +5,25 @@ import { useEffect, useState } from 'react';
 import { GOI_AI, type GoiAi, type TrangThaiCongCu, type ViecAi } from '../../shared/congCu';
 import { coDe, DANH_SACH_MO_HINH, tongByte } from '../../shared/moHinh';
 import { hoiTaiMoHinh, useMoHinh } from '../MoHinhAi';
+import { dongCanCai, lyDoKhongTaiDuoc, NHAN_CAN_CAI, type DongCanCai } from '../../shared/canCai';
+
+/** CANCAI2112: từng phần cần có — đã có chưa, dung lượng, nguồn tải, lỗi / cách xử lý. */
+export function DsCanCai({ ds }: { ds: DongCanCai[] }) {
+  return (
+    <ul className="ds-can-cai" aria-label="Các phần cần có">
+      {ds.map((d) => (
+        <li key={d.ten} data-tt={d.tinhTrang}>
+          <span className="tt">{NHAN_CAN_CAI[d.tinhTrang]}</span>
+          <span className="nd">
+            <span><b>{d.ten}</b>{d.dungLuong && d.tinhTrang !== 'co' ? ` · ${d.dungLuong}` : ''}</span>
+            {d.nguon && <small>Nguồn: {d.nguon}</small>}
+            {d.ghiChu && <small className="ghi">{d.ghiChu}</small>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 let cuoi: TrangThaiCongCu | null = null;
 const nghe = new Set<(t: TrangThaiCongCu) => void>();
@@ -59,13 +78,20 @@ export function CanGoi({ goi, children }: { goi: GoiAi; children: React.ReactNod
   if (t.goi[goi] === 'xong' && !thieuMh) return <>{children}</>;
   const g = GOI_AI[goi];
   const v = viecCua(t, (x) => x.id === `cai-${goi}`);
+  const ds = dongCanCai({
+    goi, trangThaiGoi: t.goi[goi], loiGoi: t.loiGoi[goi], python: t.python, pythonLoi: t.pythonLoi,
+    moHinh: moHinh ? { ten: moHinh.ten, url: moHinh.tep[0]?.url ?? '', dungLuong: coDe(tongByte(moHinh)), tinhTrang: ttMh?.tinhTrang ?? 'thieu', chiTiet: ttMh?.chiTiet, loi: ttMh?.loi } : null,
+  });
+  const chan = lyDoKhongTaiDuoc(ds);
   if (moHinh) {
     return (
       <div className="the-cai-ai">
         <b>{g.ten}</b>
-        <span className="goi-y">{g.moTa} Chạy hoàn toàn trên máy, miễn phí. Lần đầu cần tải {t.goi[goi] === 'xong' ? '' : `thư viện Python (${g.dungLuong.replace(/ \+ .*$/, '')}) + `}model {moHinh.ten} ({coDe(tongByte(moHinh))}).</span>
+        <span className="goi-y">{g.moTa} Chạy hoàn toàn trên máy, miễn phí, không gửi video đi đâu. Lần đầu cần tải {t.goi[goi] === 'xong' ? '' : `thư viện Python (${g.dungLuong.replace(/ \+ .*$/, '')}) + `}model {moHinh.ten} ({coDe(tongByte(moHinh))}).</span>
+        <DsCanCai ds={ds} />
+        {!t.python && t.goi[goi] !== 'xong' && <small className="goi-y">Thiếu Python: hộp tải sẽ đề nghị tải kèm "Python 3.13 độc lập" (23 MB) nếu máy hỗ trợ.</small>}
         {t.goi[goi] === 'dang-cai' && v ? <ThanhViec v={v} /> : (
-          <button className="nut chinh nho" disabled={ttMh?.tinhTrang === 'khong-ho-tro'} onClick={() => void hoiTaiMoHinh([moHinh.id])}>
+          <button className="nut chinh nho" disabled={ttMh?.tinhTrang === 'khong-ho-tro'} title={chan ?? undefined} onClick={() => void hoiTaiMoHinh([moHinh.id])}>
             {ttMh?.tinhTrang === 'dang-tai' ? 'Đang tải…' : 'Tải công cụ'}
           </button>
         )}
@@ -78,7 +104,7 @@ export function CanGoi({ goi, children }: { goi: GoiAi; children: React.ReactNod
     <div className="the-cai-ai">
       <b>{g.ten}</b>
       <span className="goi-y">{g.moTa} Chạy hoàn toàn trên máy, miễn phí. Lần đầu cần tải {g.dungLuong} vào môi trường Python riêng của app.</span>
-      {!t.python && <span className="goi-y" style={{ color: 'var(--vang, #f5b94f)' }}>{t.pythonLoi}</span>}
+      <DsCanCai ds={ds} />
       {t.goi[goi] === 'dang-cai' && v ? <ThanhViec v={v} /> : (
         <button className="nut chinh nho" disabled={!t.python} onClick={async () => { const r = await window.ctlt.congCuCai(goi); datLoi(r.ok ? null : r.loi ?? 'Không cài được.'); }}>
           {t.goi[goi] === 'loi' ? 'Cài lại' : 'Cài công cụ'}

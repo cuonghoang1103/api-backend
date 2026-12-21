@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — App CT Lồng Tiếng (công cụ AI trên máy) — thẻ "cần tải" Whisper / Demucs không nói nguồn tải và trạng thái từng phần (CANCAI2112)
+- **Triệu chứng:** GPT thử 0.4.8: Phụ đề Whisper / Tách giọng Demucs chỉ báo "cần tải thư viện Python (~1 GB) + model"; không rõ tải từ đâu, phần nào đã có, thiếu Python thì sao — nên không dám bấm.
+- **Nguyên nhân:** `src/renderer/dung/CongCuAi.tsx › CanGoi` và hộp `MoHinhAi.tsx › HopTaiMoHinh` chỉ hiện dung lượng + giấy phép; URL nguồn (Hugging Face, dl.fbaipublicfiles.com, PyPI ghim sha256) có sẵn trong `shared/moHinh.ts` / `khoaPip.ts` nhưng không đưa ra giao diện; đường có model của thẻ không hiện cảnh báo thiếu Python.
+- **Cách sửa:** `shared/canCai.ts` (`dongCanCai`, `nguonTuUrl`, `lyDoKhongTaiDuoc`) ⇒ thẻ có danh sách Python / Thư viện (tên gói pip) / Model với nhãn Đã có · Chưa có · Đang tải · Lỗi · Máy không chạy được, dung lượng, nguồn, câu lỗi dễ hiểu (lỗi cài dùng `loiPipDeHieu` sẵn có); hộp tải ghi "Nguồn tải: … · kiểm sha256". Test `shared/canCai.test.ts`; kiểm trong app thử: thẻ Demucs hiện Python đã có (đường dẫn), demucs+soundfile ~1 GB từ pypi.org, HT Demucs 84 MB từ dl.fbaipublicfiles.com; hộp tải mở rồi đóng "Để sau" (KHÔNG tải gì).
+- **Ảnh hưởng:** chỉ giao diện; luồng tải/cài không đổi.
+- **Bài học:** trước khi xin người dùng tải hàng GB, nói đủ bốn điều: cái gì, bao nhiêu, từ đâu, đã có phần nào.
+
 ### 21/12/2026 — App CT Lồng Tiếng (mặt nạ) — bấm Chữ nhật / Elip "không thấy gì", vẽ xong không biết tay nắm nào làm gì (MATNATAY2112)
 - **Triệu chứng:** GPT thử 0.4.8: nút Chữ nhật / Elip chỉ đổi trạng thái chọn; khung xem tại 1,6 s không có khác biệt hay tay nắm nào.
 - **Nguyên nhân:** ở 0.4.8 nút chỉ bật chế độ vẽ (con trỏ chữ thập) — hình chỉ có khi KÉO trên khung xem, không có lời nào nói vậy (`src/renderer/dung/BangMatNa.tsx › LopMatNa`, bản cũ dòng ~293). Nhánh `ctlt/mat-na-2112` đã thêm lời "kéo để vẽ…" trên khung xem; nhưng sau khi vẽ, 9 tay nắm (góc / giữa cạnh / xoay) vẫn không có chú giải.

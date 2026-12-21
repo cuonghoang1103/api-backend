@@ -11,6 +11,7 @@ import { isReady, lessonText, type Course } from './course';
 import type { Lesson } from './types';
 import { Blocks, Inline } from './Blocks';
 import { GiaSu, type Turn } from './GiaSu';
+import { docLichSu, ghiLichSu, khoaLichSu, vaLuot } from './lichSuGiaSu';
 import { TutorCtx, CourseCtx, type TutorAsk } from './tutorContext';
 import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
 import { useTienDo } from './useTienDo';
@@ -108,6 +109,10 @@ export default function CoursePage({ course, lessonExtra }: {
   const [anGiaSu, setAnGiaSu] = useState(false);
   const gocRef = useRef<HTMLDivElement>(null);
   useEffect(() => { try { setAnGiaSu(localStorage.getItem('sachhoc:an-gia-su') === '1'); } catch { /* bỏ qua */ } }, []);
+  /** Khung gia sư cỡ rộng (mục 92: 1024×660 khung hẹp, chữ nhỏ) — nhớ trên máy. */
+  const [giaSuRong, setGiaSuRong] = useState(false);
+  useEffect(() => { try { setGiaSuRong(localStorage.getItem('sachhoc:gia-su-rong') === '1'); } catch { /* bỏ qua */ } }, []);
+  const doiGiaSuRong = () => setGiaSuRong((x) => { try { localStorage.setItem('sachhoc:gia-su-rong', x ? '0' : '1'); } catch { /* bỏ qua */ } return !x; });
   const doiGiaSu = (an: boolean) => { setAnGiaSu(an); try { localStorage.setItem('sachhoc:an-gia-su', an ? '1' : '0'); } catch { /* bỏ qua */ } };
   const moGiaSu = () => {
     // Máy tính: hiện lại cột bên phải. Màn hẹp: mở ngăn kéo như cũ.
@@ -117,8 +122,21 @@ export default function CoursePage({ course, lessonExtra }: {
     if (rong >= 1280) doiGiaSu(false);
     else setSheetOpen(true);
   };
-  const [turns, setTurns] = useState<Turn[]>([]);
+  /**
+   * Hội thoại gia sư GẮN VỚI TRANG đang mở (21/12/2026 — mục 87): mỗi bài/buổi một lịch sử, lưu localStorage
+   * (lichSuGiaSu.ts) ⇒ tải lại / mất mạng / chuyển bài rồi quay lại vẫn còn câu hỏi lẫn câu trả lời.
+   * `k` = khoá của trang mà `turns` thuộc về; vẽ khi khoá chưa khớp trang hiện tại thì coi như rỗng.
+   */
+  const khoaGiaSu = khoaLichSu(course.stage, viewKey);
+  const [hoiThoai, setHoiThoai] = useState<{ k: string; turns: Turn[] }>({ k: '', turns: [] });
+  const turns = hoiThoai.k === khoaGiaSu ? hoiThoai.turns : [];
+  const khoaGiaSuRef = useRef(khoaGiaSu);
+  khoaGiaSuRef.current = khoaGiaSu;
+  useEffect(() => { setHoiThoai({ k: khoaGiaSu, turns: docLichSu(khoaGiaSu) }); }, [khoaGiaSu]);
+  useEffect(() => { if (hoiThoai.k) ghiLichSu(hoiThoai.k, hoiThoai.turns); }, [hoiThoai]);
   const [asking, setAsking] = useState(false);
+  /** Chặn gửi trùng NGAY trong cùng nhịp bấm (state `asking` chưa kịp vẽ lại) — mục 78: bấm "Nhờ gia sư chấm" lặp ⇒ nhiều lượt. */
+  const askingRef = useRef(false);
   const [selection, setSelection] = useState('');
   // Khoá tiếng Nhật: bật/tắt furigana (chữ nhỏ trên chữ Hán) — tắt để tự luyện đọc.
   // Khoá CH (05/10/2026) dùng chung hai nút: chữ nhỏ trên chữ Hán là PINYIN, dòng phiên âm cũng là pinyin.
@@ -140,7 +158,6 @@ export default function CoursePage({ course, lessonExtra }: {
   const go = useCallback((v: View) => {
     setView(v);
     setTocOpen(false);
-    setTurns([]);
     setSelection('');
     const [k, val] = viewToQuery(v);
     ghiTruyVan((q) => { ['bai', 'buoi', 'xem', 'sach'].forEach((x) => q.delete(x)); q.set(k, val); });
@@ -198,6 +215,21 @@ export default function CoursePage({ course, lessonExtra }: {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const full = useMemo(() => (lesson ? course.fullLesson(lesson) : undefined), [course, lesson, tick]);
 
+  /** Bài tập cần cuộn tới sau khi bài mở xong (Huấn luyện → "Bài tập nên làm lại", mục 88). */
+  const [neoBaiTap, setNeoBaiTap] = useState<string | null>(null);
+  useEffect(() => {
+    if (!neoBaiTap || !full) return;
+    let lan = 0;
+    let hen: ReturnType<typeof setTimeout>;
+    const thu = () => {
+      const el = document.getElementById(`bt-${neoBaiTap}`);
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); setNeoBaiTap(null); return; }
+      if (++lan < 20) hen = setTimeout(thu, 150); else setNeoBaiTap(null);
+    };
+    hen = setTimeout(thu, 80);
+    return () => clearTimeout(hen);
+  }, [neoBaiTap, full]);
+
   const idx = lesson ? READY_LESSONS.findIndex((l) => l.id === lesson.id) : -1;
   const prev = idx > 0 ? READY_LESSONS[idx - 1] : null;
   const next = idx >= 0 && idx < READY_LESSONS.length - 1 ? READY_LESSONS[idx + 1] : null;
@@ -223,14 +255,32 @@ export default function CoursePage({ course, lessonExtra }: {
     return () => document.removeEventListener('selectionchange', onSel);
   }, []);
 
+  /**
+   * Hiện khung gia sư ở đúng chỗ của bố cục hiện tại (mục 78: trước đây ask chỉ bật ngăn kéo — mà ngăn kéo
+   * bị CSS ẩn ở màn ≥1280px khi người học đã "Ẩn gia sư" ⇒ bấm "Nhờ gia sư chấm" không thấy gì).
+   */
+  const hienGiaSu = () => {
+    const rong = laAppDesktop() ? (gocRef.current?.clientWidth ?? 0) : window.innerWidth;
+    if (rong >= 1280) doiGiaSu(false);
+    else setSheetOpen(true);
+  };
   const ask = useCallback(async (a: TutorAsk) => {
-    setSheetOpen(true);
+    hienGiaSu();
     if (!isAuthenticated) return;
+    if (askingRef.current) return; // đang chờ câu trả lời trước ⇒ không gửi chồng (nút chip cũng đang khoá)
+    askingRef.current = true;
     const chu = a.chu ?? (selection || viewTitle);
     setAsking(true);
     const q = selection && !a.chu ? `${a.label} — “${selection.slice(0, 60)}${selection.length > 60 ? '…' : ''}”` : a.label;
-    setTurns((t) => [...t, { q, a: null }]);
-    const finish = (patch: Partial<Turn>) => setTurns((t) => t.map((x, i) => (i === t.length - 1 ? { ...x, ...patch } : x)));
+    const k0 = khoaGiaSu;
+    const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    const askLuu: TutorAsk = { ...a, chu };
+    setHoiThoai((h) => ({ k: k0, turns: [...(h.k === k0 ? h.turns : []), { id, q, a: null, ask: askLuu }] }));
+    // Câu trả lời về khi người học đã sang trang khác ⇒ vá thẳng vào lịch sử ĐÃ LƯU của trang cũ.
+    const finish = (patch: Partial<Turn>) => {
+      if (khoaGiaSuRef.current === k0) setHoiThoai((h) => (h.k === k0 ? { ...h, turns: vaLuot(h.turns, id, { err: undefined, cu: false, ...patch }) } : h));
+      else ghiLichSu(k0, vaLuot(docLichSu(k0), id, { err: undefined, ...patch }));
+    };
     try {
       const res = await api.post('/ielts/ai/hoi', {
         chu,
@@ -239,7 +289,7 @@ export default function CoursePage({ course, lessonExtra }: {
         boiCanh: contextText,
         mon: course.tutor.mon,
         // Ba lượt đã trả lời gần nhất — cho câu hỏi tiếp "dễ hơn nữa", "ví dụ khác".
-        lichSu: turns.filter((x) => x.a).slice(-3).map((x) => ({ q: x.q, a: x.a })),
+        lichSu: turns.filter((x) => x.a).slice(-3).map((x) => ({ q: x.ask?.cauHoi && x.ask.cauHoi !== x.q ? `${x.q}\n${x.ask.cauHoi}`.slice(0, 600) : x.q, a: x.a })),
       }, AI_TIMEOUT);
       const d = res.data?.data as { traLoi: string | null; lyDo?: string } | undefined;
       if (d?.traLoi) finish({ a: d.traLoi });
@@ -248,10 +298,19 @@ export default function CoursePage({ course, lessonExtra }: {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
       finish({ err: msg || 'Không kết nối được tới gia sư. Kiểm tra mạng rồi thử lại.' });
     } finally {
+      askingRef.current = false;
       setAsking(false);
       setSelection('');
     }
-  }, [isAuthenticated, selection, viewTitle, contextText, turns]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, selection, viewTitle, contextText, turns, khoaGiaSu]);
+  /** Hỏi lại một lượt lỗi / bị gián đoạn: bỏ lượt hỏng, gửi lại đúng câu hỏi gốc. */
+  const hoiLai = useCallback((i: number) => {
+    const t = turns[i];
+    if (!t?.ask || askingRef.current) return;
+    setHoiThoai((h) => ({ ...h, turns: h.turns.filter((_, j) => j !== i) }));
+    void ask(t.ask);
+  }, [turns, ask]);
 
   const ctx = useMemo(() => ({ ask, report: tien.report }), [ask, tien.report]);
 
@@ -294,6 +353,7 @@ export default function CoursePage({ course, lessonExtra }: {
         loggedIn={isAuthenticated}
         onMoBai={(id) => { setSheetOpen(false); go({ t: 'lesson', id }); }}
         onMoBuoi={(n) => { setSheetOpen(false); go({ t: 'day', n }); }}
+        onMoBaiTap={(id, quizId) => { setSheetOpen(false); setNeoBaiTap(quizId); go({ t: 'lesson', id }); }}
         onGoi={(c) => { setCheDoGoi(c); setSheetOpen(false); stopAudio(); setGoiMo(true); }}
       />
     ),
@@ -304,7 +364,10 @@ export default function CoursePage({ course, lessonExtra }: {
     loggedIn: isAuthenticated,
     selection,
     onAsk: ask,
-    onClear: () => setTurns([]),
+    onRetry: hoiLai,
+    rong: giaSuRong,
+    onRong: doiGiaSuRong,
+    onClear: () => setHoiThoai({ k: khoaGiaSu, turns: [] }),
   };
 
   const tocItem = (l: Lesson, sub?: string, so?: number) => {
@@ -389,7 +452,7 @@ export default function CoursePage({ course, lessonExtra }: {
           </div>
         </div>
 
-        <div className={`${s.layout} ${anGiaSu ? s.layoutRong : ''}`}>
+        <div className={`${s.layout} ${anGiaSu ? s.layoutRong : giaSuRong ? s.layoutGiaSuRong : ''}`}>
           <nav className={tocOpen ? s.tocOpen : s.toc} aria-label="Mục lục khoá học">
             <div className={s.tocClose}>
               <button type="button" className={s.iconBtn} onClick={() => setTocOpen(false)} aria-label="Đóng mục lục"><X size={18} /></button>
@@ -717,7 +780,7 @@ export default function CoursePage({ course, lessonExtra }: {
         {sheetOpen && (
           <>
             <div className={s.scrim} onClick={() => setSheetOpen(false)} />
-            <div className={s.tutorSheet}>
+            <div className={`${s.tutorSheet} ${giaSuRong ? s.tutorSheetRong : ''}`}>
               <GiaSu {...tutorProps} onClose={() => setSheetOpen(false)} />
             </div>
           </>

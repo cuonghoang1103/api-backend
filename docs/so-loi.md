@@ -3287,3 +3287,38 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đổi mọi import barrel sang từng icon `@phosphor-icons/react/dist/csr/<Tên>` (kiểu `Icon`/`IconWeight` từ `dist/lib/types`) — đúng exports map của gói; tsc 0.
 - **Ảnh hưởng:** deploy giao diện 21/12 bị chặn một lượt (prod giữ bản cũ); một lần Mac sập.
 - **Bài học:** thêm thư viện icon lớn ⇒ CẤM import barrel; import từng icon hoặc khai `experimental.optimizePackageImports`. Đo bộ nhớ build ngay khi thêm phụ thuộc, không đợi tới lúc deploy.
+
+### 21/12/2026 — My Language (khoá sách IELTS) — chấm dịch khắt khe + bấm "Nhờ gia sư chấm" không thấy gì, gửi trùng (LANGCHAM2112)
+- **Triệu chứng:** "The infant sleeps." báo chưa khớp, điểm 0/5 (tô đỏ như sai) dù gia sư AI nhận câu đúng; khi đã Ẩn gia sư ở màn ≥1280px, bấm "Nhờ gia sư chấm" không thấy phản hồi, bấm lặp tạo nhiều lượt "Chấm câu 1".
+- **Nguyên nhân:** `components/sach-hoc/Blocks.tsx › Quiz` so khớp chuỗi với danh sách đáp án mẫu và coi mọi chênh lệch là sai; `CoursePage.tsx › ask()` chỉ mở ngăn kéo `tutorSheet` (CSS ẩn ngăn này ở ≥1280px) và không chặn gửi trùng.
+- **Cách sửa (42c2f8e04):** "chưa khớp mẫu" hiện trung tính + "Câu mình đúng — tính điểm" (tự xác nhận, ghi rõ) + tổng tách chưa khớp/chưa làm; `hienGiaSu()` mở đúng khung theo bề rộng; mỗi câu gửi gia sư một lần (`daHoi`) + `askingRef`; thêm biến thể infant vào `ielts/data.ts`.
+- **Ảnh hưởng:** mọi bài dịch của khoá sách (IELTS, Giao tiếp, Nền tảng, Dekiru…) — điểm cũ không bị đổi.
+- **Bài học:** máy chấm so chuỗi không được phát biểu "sai" — chỉ "chưa khớp mẫu"; nút gọi panel phải mở ĐÚNG phần tử đang hiện ở bề rộng đó, kiểm cả hai nhánh CSS.
+
+### 21/12/2026 — My Language — gia sư mất hội thoại khi tải lại / chuyển bài; câu trả lời ngắn không được nhận xét (LANGGIASU2112)
+- **Triệu chứng:** Cmd-R trên bài IELTS Ngày 2 đưa gia sư về lời chào, mất cả hỏi lẫn đáp; trả lời ngắn "Skimming" cho câu kiểm tra thì AI giảng lại và hỏi câu khác, không nói đúng/sai.
+- **Nguyên nhân:** `CoursePage.tsx` giữ `turns` chỉ trong state React và `go()` xoá chúng khi chuyển bài; `src/services/ielts/hoiAI.service.ts` gọt lịch sử lấy 900 ký tự ĐẦU câu trả lời — câu kiểm tra nằm ở cuối bị cắt — và không có lời dặn xử lý đáp án ngắn.
+- **Cách sửa (42c2f8e04 + 913beb4e7):** `lichSuGiaSu.ts` lưu hội thoại theo trang (localStorage, 30 lượt, 14 ngày; lượt dở ⇒ "bị gián đoạn" + Hỏi lại); `gotLichSu` giữ đầu + ĐUÔI; `DAN_CAU_DANG_CHO` bắt nhận xét Đúng/Chưa đúng + lý do + mời thử lại. Test: `lichSuGiaSu.test.ts`, `hoiAI.test.ts`.
+- **Ảnh hưởng:** gia sư mọi khoá sách; hội thoại chỉ lưu trên trình duyệt (không đồng bộ máy khác — có ghi chú trên khung).
+- **Bài học:** gọt văn bản cho LLM phải giữ phần CUỐI (chỗ câu hỏi đang chờ), không chỉ phần đầu; trạng thái người dùng tự gõ phải sống qua reload.
+
+### 21/12/2026 — My Language — luyện nói: thời lượng tổng kết cứ tăng, chấm "Phát âm 4" từ bản chữ, "chưa nghe thấy" khi đã chép đúng câu (LANGNOI2112)
+- **Triệu chứng:** Duration 1m46 → 2m09 khi tổng kết đang mở; Band 4 kèm Phát âm 4 với mẫu vài lượt nhiễu; đọc "I like books" chép đúng mà báo chưa nghe thấy.
+- **Nguyên nhân:** `goi/TongKetBuoi.tsx` tính `Date.now() - batDau` mỗi lần vẽ; `troChuyenLuong.service.ts › HE_CHAM/docKetQuaCham` yêu cầu + tính tiêu chí PR từ transcript; `goiGiaSu.service.ts` trả `CHUA_NGHE` mọi khi máy chấm phát âm không chấm (kể cả có bản chép), `GoiGiaSu.tsx` lại đếm "im lặng".
+- **Cách sửa (42c2f8e04 + 913beb4e7):** chốt mốc kết thúc bằng `useState(() => Date.now())`; bỏ Phát âm khỏi điểm (`khongCham`), thêm `mau`/`doTinCay`, bỏ lượt một chữ, hiện nguồn + độ tin cậy sát điểm; `loiKhongCham()` nói đúng trạng thái (nghe ra cả câu / một phần / máy chấm lỗi); nhãn "Đang mở micro…"; giao diện phòng luyện thống nhất tiếng Việt.
+- **Ảnh hưởng:** phòng gọi CuongMini của mọi khoá sách (en/ja/zh); band cũ có PR sẽ thấp/cao hơn 0–0.5 vì chỉ còn 3 tiêu chí.
+- **Bài học:** không chấm thứ mình không đo (phát âm cần âm thanh); thông báo lỗi phải dựa vào dữ liệu đang có (đã có chữ ⇒ không được nói "chưa nghe thấy").
+
+### 21/12/2026 — My Language — AI chấm Writing làm tròn kiểu Overall (7.25 → 7.5), trái bài giảng; nhận xét cũ đứng cạnh bài đã sửa (LANGWRITE2112)
+- **Triệu chứng:** AI cho TR7/CC8/LR7/GRA7 rồi ghi 7.5, còn bài d2-viet nói điểm Task làm tròn xuống; bài 238/250 từ không được nhắc độ dài; xoá bài vẫn thấy nhận xét cũ, reload thì mất nhận xét.
+- **Nguyên nhân:** `hoiAI.service.ts › IELTS_WRITING_RUBRIC` dặn "trung bình 4 tiêu chí, làm tròn 0.5" (luật Overall); `chamBaiViet` không gửi số từ; `Blocks2.tsx › Essay` chỉ giữ kết quả trong state, không gắn với bản bài đã chấm.
+- **Cách sửa (42c2f8e04 + 913beb4e7 + commit sau):** rubric hiện phép tính, làm tròn xuống hoặc ghi khoảng, cấm áp luật Overall; gửi "Số từ (máy đếm)" + nhắc 150/250; Essay lưu nhận xét + bản bài đã chấm, đổi bài ⇒ nhãn "của bản bài cũ" + nút "Chấm lại bài đã sửa"; hiện số từ còn thiếu.
+- **Ảnh hưởng:** AI chấm Writing (gõ phím) mọi ngày IELTS; viết tay (`vietTay.service.ts`) dùng chung rubric nên cũng đổi.
+- **Bài học:** prompt AI phải dùng đúng quy ước bài giảng đang dạy; kết quả chấm phải gắn với phiên bản đầu vào.
+
+### 21/12/2026 — My Language — modal ôn thẻ Sổ tay tràn đáy màn hình, không cuộn được, không tới nút đánh giá (LANGNOTE2112)
+- **Triệu chứng:** /language/notebook → Ôn tập đến hạn, thẻ có ghi chú dài: mặt sau vượt đáy viewport 1024×660, cuộn/Page Down không chạy, không thấy nút Lại/Khó/Được/Dễ.
+- **Nguyên nhân:** `app/language/notebook/page.tsx › ReviewDeck` — cột flex `flex-1` thiếu `min-h-0` nên cao theo nội dung, vùng `overflow-y-auto` bên trong không bao giờ bị giới hạn.
+- **Cách sửa (commit sau 913beb4e7):** thêm `min-h-0` cho cột + thẻ, nút đánh giá `shrink-0`, tiêu đề thẻ lặp lại trên mặt sau, phím Space/Enter lật · 1–4 đánh giá · Esc thoát, nhãn trợ năng.
+- **Ảnh hưởng:** ôn thẻ Sổ tay mọi ngôn ngữ; thẻ ngắn không đổi.
+- **Bài học:** vùng cuộn trong flex cột luôn cần `min-h-0` ở MỌI tầng cha flex — thiếu một tầng là cuộn chết câm.

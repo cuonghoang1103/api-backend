@@ -2,14 +2,15 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { Send, X, Trash2, Volume2, Copy, Check, Phone } from 'lucide-react';
+import { Send, X, Trash2, Volume2, Copy, Check, Phone, RotateCcw, History, Maximize2, Minimize2 } from 'lucide-react';
 import { play } from './audio';
 import { MiniCuong } from './MiniCuong';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import type { TutorAsk } from './tutorContext';
+import type { LuotGiaSu } from './lichSuGiaSu';
 import s from './course.module.css';
 
-export type Turn = { q: string; a: string | null; err?: string };
+export type Turn = LuotGiaSu;
 
 /** Bốn nút đặt sẵn — ứng với các `y` mới trong src/services/ielts/hoiAI.service.ts. */
 const CHIPS: TutorAsk[] = [
@@ -60,8 +61,11 @@ function AnswerTools({ text }: { text: string }) {
 }
 
 export function GiaSu({
-  name, lessonTitle, turns, asking, loggedIn, selection, onAsk, onClear, onClose, closeLabel, onGoi, huanLuyen,
+  name, lessonTitle, turns, asking, loggedIn, selection, onAsk, onRetry, onClear, onClose, closeLabel, onGoi, huanLuyen, rong, onRong,
 }: {
+  /** Khung đang ở cỡ rộng (mục 92) + đổi cỡ. Không truyền ⇒ không hiện nút. */
+  rong?: boolean;
+  onRong?: () => void;
   /** Thẻ 🧭 Huấn luyện (tiến độ, chuỗi ngày, bài cần ôn, mở luyện nói/trò chuyện) — 05/10/2026. */
   huanLuyen?: ReactNode;
   /** Tên gia sư hiển thị ("Gia sư IELTS", "Gia sư tiếng Nhật"). */
@@ -73,6 +77,8 @@ export function GiaSu({
   /** Đoạn người học đang bôi đen trong bài (nếu có). */
   selection: string;
   onAsk: (a: TutorAsk) => void;
+  /** Hỏi lại lượt thứ i (lỗi mạng / bị gián đoạn khi tải lại). */
+  onRetry?: (i: number) => void;
   onClear: () => void;
   onClose?: () => void;
   /** Nhãn nút đóng: ngăn kéo = "Đóng", cột bên phải trên máy tính = "Ẩn gia sư". */
@@ -87,6 +93,12 @@ export function GiaSu({
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight, behavior: 'smooth' });
   }, [turns.length, asking]);
+  // Có câu hỏi mới (vd. bấm "Nhờ gia sư chấm" trong bài) khi đang ở thẻ Huấn luyện ⇒ về thẻ Hỏi đáp để thấy câu trả lời.
+  const soLuotTruoc = useRef(turns.length);
+  useEffect(() => {
+    if (turns.length > soLuotTruoc.current) setThe('hoi');
+    soLuotTruoc.current = turns.length;
+  }, [turns.length]);
 
   const send = () => {
     const q = text.trim();
@@ -96,7 +108,7 @@ export function GiaSu({
   };
 
   return (
-    <div className={s.tutor}>
+    <div className={`${s.tutor} ${rong ? s.tutorRong : ''}`}>
       <div className={`${s.tutorHead} ${s.thMoi}`}>
         <MiniCuong size={46} nghi={asking} />
         <div className="min-w-0 flex-1" style={{ position: 'relative' }}>
@@ -112,8 +124,13 @@ export function GiaSu({
           </button>
         )}
         {turns.length > 0 && (
-          <button type="button" className={s.iconBtn} onClick={onClear} aria-label="Xoá cuộc trò chuyện">
+          <button type="button" className={s.iconBtn} onClick={onClear} aria-label="Xoá cuộc trò chuyện của bài này" title="Xoá cuộc trò chuyện của bài này">
             <Trash2 size={16} />
+          </button>
+        )}
+        {onRong && (
+          <button type="button" className={`${s.iconBtn} ${s.nutRong}`} onClick={onRong} aria-pressed={!!rong} aria-label={rong ? 'Thu hẹp khung gia sư' : 'Mở rộng khung gia sư'} title={rong ? 'Thu hẹp khung gia sư' : 'Mở rộng khung gia sư (chữ to, dễ đọc câu trả lời dài)'}>
+            {rong ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
           </button>
         )}
         {onClose && (
@@ -155,13 +172,27 @@ export function GiaSu({
           <div className={s.sel}>Đang hỏi về: “{selection.length > 120 ? `${selection.slice(0, 120)}…` : selection}”</div>
         )}
 
+        {turns.some((t) => t.cu) && (
+          <div className={s.khoiPhuc} role="status">
+            <History size={13} aria-hidden /> Đã khôi phục {turns.filter((t) => t.cu).length} lượt hỏi đáp của trang này (lưu trên trình duyệt này, không đồng bộ sang máy khác).
+          </div>
+        )}
         {turns.map((t, i) => (
-          <div key={i} className={s.turn}>
+          <div key={t.id ?? i} className={s.turn}>
             <div className={s.turnQWrap}><div className={s.turnQ}>{t.q}</div></div>
             <div className={s.turnARow}>
               <span className={s.turnAvatar}><MiniCuong size={26} nghi={t.a === null && !t.err} /></span>
               <div className={s.turnA}>
-                {t.err ? <span className={s.bad}>{t.err}</span>
+                {t.err ? (
+                  <span>
+                    <span className={s.bad}>{t.err}</span>
+                    {t.ask && onRetry && loggedIn && (
+                      <button type="button" className={`${s.ansTool} ${s.nutHoiLai}`} disabled={asking} onClick={() => onRetry(i)}>
+                        <RotateCcw size={13} /> Hỏi lại
+                      </button>
+                    )}
+                  </span>
+                )
                   : t.a === null ? (
                     <span className={s.typing} aria-label="Gia sư đang soạn câu trả lời"><i /><i /><i /></span>
                   ) : (

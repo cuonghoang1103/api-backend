@@ -382,12 +382,33 @@ export interface KetQuaCham {
   tieuChi: { ma: string; ten: string; diem: number; nhanXet: string }[];
   nhanXet: string;
   goiY: string[];
+  /**
+   * 21/12/2026 (mục 90): tiêu chí KHÔNG chấm vì cần phân tích âm thanh (Phát âm) — buổi trò chuyện chỉ gửi bản
+   * chữ máy nghe ra, nên một con số "Phát âm 4" là bịa. `tong` chỉ tính các tiêu chí còn lại.
+   */
+  khongCham?: { ma: string; ten: string; lyDo: string }[];
+  /** Cỡ mẫu thật sự dùng để chấm (lượt có ≥ 2 từ của người học) + độ tin cậy ước lượng. */
+  mau?: { soLuot: number; soTu: number };
+  doTinCay?: 'thap' | 'vua';
 }
 
+/** Mã tiêu chí phát âm (IELTS `PR`, JLPT/HSKK `phat_am`) — không chấm được từ bản chữ. */
+const MA_PHAT_AM = /^(pr|p|pron|pronunciation|phat_am|phatam)$/i;
+const LY_DO_KHONG_CHAM_PA = 'Cần phân tích âm thanh — buổi này chỉ có bản chữ máy nghe ra, nên không chấm Phát âm.';
+/** Lượt "thật" của người học: ≥ 2 từ (bỏ lượt nhiễu "Book.", "Mm", tiếng ồn bị chép thành một chữ). */
+export function mauCham(luot: { ai: boolean; text: string }[]): { soLuot: number; soTu: number } {
+  const that = luot.filter((t) => !t.ai).map((t) => t.text.replace(/\[\/?en\]/gi, '').trim().split(/\s+/).filter((w) => /\p{L}/u.test(w))).filter((w) => w.length >= 2);
+  return { soLuot: that.length, soTu: that.reduce((s, w) => s + w.length, 0) };
+}
+/** Dưới 4 lượt thật hoặc 60 từ ⇒ độ tin cậy THẤP (không bao giờ "cao": chỉ là ước lượng từ chữ). */
+export const doTinCayMau = (m: { soLuot: number; soTu: number }): 'thap' | 'vua' => (m.soLuot < 4 || m.soTu < 60 ? 'thap' : 'vua');
+
 const HE_CHAM: Record<NgonNguTC, string> = {
-  en: 'Chấm như giám khảo IELTS Speaking: band 0–9 (bước 0.5) cho 4 tiêu chí FC (Fluency & Coherence), LR (Lexical Resource), GRA (Grammatical Range & Accuracy), PR (Pronunciation). PR chỉ ước lượng từ bản ghi chữ (từ bị nghe sai, câu đứt) — ghi rõ là ước lượng.',
-  ja: 'Đánh giá như giám khảo nói JLPT/JPD: điểm 0–100 cho 4 tiêu chí: troi_chay (trôi chảy), tu_vung (từ vựng), ngu_phap (ngữ pháp), phat_am (ước lượng từ bản ghi chữ). Kèm nhận xét trình độ tương đương (N5/N4/N3).',
-  zh: 'Đánh giá như giám khảo HSKK: điểm 0–100 cho 4 tiêu chí: troi_chay (trôi chảy), tu_vung (từ vựng), ngu_phap (ngữ pháp), phat_am (ước lượng từ bản ghi chữ). Kèm nhận xét trình độ tương đương (HSK 1–4).',
+  // 21/12/2026 (mục 90): KHÔNG chấm Phát âm — chỉ có bản chữ máy nghe ra (không phân tích âm thanh). FC cũng chỉ
+  // ước lượng từ chữ: không đo được tốc độ, ngập ngừng thật; lượt bị nghe nhầm/nhiễu thì bỏ qua, không trừ điểm.
+  en: 'Chấm như giám khảo IELTS Speaking: band 0–9 (bước 0.5) cho 3 tiêu chí FC (Fluency & Coherence — chỉ ước lượng từ chữ, không đo được tốc độ hay ngập ngừng thật), LR (Lexical Resource), GRA (Grammatical Range & Accuracy). KHÔNG chấm PR (Pronunciation) vì không có âm thanh.',
+  ja: 'Đánh giá như giám khảo nói JLPT/JPD: điểm 0–100 cho 3 tiêu chí: troi_chay (trôi chảy — chỉ ước lượng từ chữ), tu_vung (từ vựng), ngu_phap (ngữ pháp). KHÔNG chấm phát âm vì không có âm thanh. Kèm nhận xét trình độ tương đương (N5/N4/N3).',
+  zh: 'Đánh giá như giám khảo HSKK: điểm 0–100 cho 3 tiêu chí: troi_chay (trôi chảy — chỉ ước lượng từ chữ), tu_vung (từ vựng), ngu_phap (ngữ pháp). KHÔNG chấm phát âm vì không có âm thanh. Kèm nhận xét trình độ tương đương (HSK 1–4).',
 };
 
 export function docKetQuaCham(raw: string, nn: NgonNguTC): KetQuaCham | null {
@@ -398,17 +419,20 @@ export function docKetQuaCham(raw: string, nn: NgonNguTC): KetQuaCham | null {
   try { j = JSON.parse(raw.slice(a, b + 1)) as Record<string, unknown>; } catch { return null; }
   const band = nn === 'en';
   const lam = (x: number) => (band ? Math.round(Math.min(9, Math.max(0, x)) * 2) / 2 : Math.round(Math.min(100, Math.max(0, x))));
-  const tieuChi = (Array.isArray(j.tieuChi) ? j.tieuChi : [])
+  const tatCa = (Array.isArray(j.tieuChi) ? j.tieuChi : [])
     .map((x) => x as Record<string, unknown>)
     .map((x) => ({ ma: String(x.ma ?? '').slice(0, 20), ten: String(x.ten ?? x.ma ?? '').slice(0, 60), diem: lam(Number(x.diem)), nhanXet: String(x.nhanXet ?? '').slice(0, 300) }))
     .filter((x) => x.ma && Number.isFinite(x.diem))
     .slice(0, 4);
+  // Model vẫn trả Phát âm (prompt cũ / không nghe lời) ⇒ bỏ khỏi điểm, ghi vào "không chấm".
+  const tieuChi = tatCa.filter((x) => !MA_PHAT_AM.test(x.ma));
   if (!tieuChi.length) return null;
+  const khongCham = [{ ma: band ? 'PR' : 'phat_am', ten: band ? 'Pronunciation (Phát âm)' : 'Phát âm', lyDo: LY_DO_KHONG_CHAM_PA }];
   const tb = tieuChi.reduce((s, x) => s + x.diem, 0) / tieuChi.length;
   // IELTS: điểm tổng = trung bình 4 tiêu chí, làm tròn tới 0.5 gần nhất (.25 ⇒ lên .5, .75 ⇒ lên số nguyên).
   const tong = band ? Math.floor(tb * 2 + 0.5) / 2 : Math.round(tb);
   return {
-    thang: band ? 'band' : 'diem', tong, tieuChi,
+    thang: band ? 'band' : 'diem', tong, tieuChi, khongCham,
     nhanXet: String(j.nhanXet ?? '').slice(0, 600),
     goiY: (Array.isArray(j.goiY) ? j.goiY : []).map((x) => String(x).slice(0, 200)).filter(Boolean).slice(0, 4),
   };
@@ -444,15 +468,19 @@ export async function chamBuoi(userId: number, b: { ngonNgu?: unknown; chuDeId?:
   const nn = docNN(b.ngonNgu);
   const chuDe = timChuDe(nn, b.chuDeId, String(b.tenBai ?? ''));
   const luot = sachLichSu(b.luot, 30);
-  const cuaNguoi = luot.filter((t) => !t.ai);
-  if (cuaNguoi.length < 2) return { lyDo: 'it_luot' };
+  // Đếm lượt THẬT (≥ 2 từ) — lượt nhiễu một chữ không được tính là bằng chứng để chấm (mục 90).
+  const mau = mauCham(luot);
+  if (mau.soLuot < 2) return { lyDo: 'it_luot' };
   if (!demLuot(userId)) return { lyDo: 'het_luot_ngay' };
   const system = [
     `Bạn là giám khảo nói ${nn === 'en' ? 'tiếng Anh' : nn === 'ja' ? 'tiếng Nhật' : 'tiếng Trung'} nghiêm túc nhưng tử tế. ${HE_CHAM[nn]}`,
     `Bối cảnh: ${chuDe.capDo}. Chỉ chấm các lượt của NGƯỜI HỌC (chữ do máy nghe ra, có thể sai chính tả).`,
-    'Trả về DUY NHẤT một JSON: {"tieuChi":[{"ma":"FC|LR|GRA|PR hoặc troi_chay|tu_vung|ngu_phap|phat_am","ten":"tên tiếng Việt","diem":số,"nhanXet":"1 câu tiếng Việt cụ thể, trích ví dụ"}],"nhanXet":"2 câu tổng quát tiếng Việt","goiY":["3 việc cụ thể để lên điểm"]}',
+    'Lượt chỉ một chữ hoặc vô nghĩa (máy nghe nhầm, tiếng ồn) ⇒ BỎ QUA, không coi là lỗi. Mỗi nhận xét phải trích đúng câu có trong bản ghi.',
+    `Mẫu chấm: ${mau.soLuot} lượt, ${mau.soTu} từ của người học. Mẫu nhỏ (dưới 4 lượt / 60 từ) ⇒ chấm thận trọng và nói rõ mẫu ít trong nhận xét tổng quát.`,
+    'Trả về DUY NHẤT một JSON: {"tieuChi":[{"ma":"FC|LR|GRA hoặc troi_chay|tu_vung|ngu_phap","ten":"tên tiếng Việt","diem":số,"nhanXet":"1 câu tiếng Việt cụ thể, trích ví dụ"}],"nhanXet":"2 câu tổng quát tiếng Việt","goiY":["3 việc cụ thể để lên điểm"]}',
   ].join('\n');
   const user = luot.map((t) => `${t.ai ? 'Giám khảo' : 'Người học'}: ${t.text.replace(/\[\/?en\]/gi, '')}`).join('\n');
   const raw = await goiChamNoi(userId, system, user);
-  return docKetQuaCham(raw, nn) ?? { lyDo: 'loi_ai' };
+  const kq = docKetQuaCham(raw, nn);
+  return kq ? { ...kq, mau, doTinCay: doTinCayMau(mau) } : { lyDo: 'loi_ai' };
 }

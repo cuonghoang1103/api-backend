@@ -354,7 +354,9 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
         giaSuNoi(t.audioUrls ?? t.audioUrl, t.noi, d.mau ?? null, true);
         return;
       }
-      if (!d.cham) {
+      // Mục 89: chỉ đếm "im lặng" khi KHÔNG nghe ra chữ nào. Nghe ra chữ mà chưa chấm được (tiếng nhỏ, bị cắt, máy
+      // chấm lỗi) thì máy chủ đã nói đúng lý do — không đè bằng "chưa nghe thấy bạn".
+      if (!d.cham && !ngheDuoc) {
         st.current.imLien += 1;
         if (st.current.imLien >= 2) { setPha('cho'); setLoi('Mình chưa nghe thấy bạn. Bấm 🎙 khi sẵn sàng đọc nhé.'); return; }
       } else st.current.imLien = 0;
@@ -612,7 +614,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
     cho: luot.length ? (cheDo === 'tro-chuyen' ? 'Bấm 🎙 để nói' : 'Bấm 🎙 để đọc') : coBuoiTruoc ? (ui === 'en' ? 'Tap to continue last session' : 'Bấm để tiếp tục buổi trước') : 'Bấm để bắt đầu',
     mo: 'Đang gọi CuongMini…',
     giasu: 'CuongMini đang nói — chạm để ngắt lời và nói ngay',
-    nghe: noiDai ? c('dangNoiDai', ui) : cheDo === 'tro-chuyen' ? 'Đang nghe — nói xong im một chút là máy tự gửi' : 'Đang nghe — đọc to câu mẫu, nói xong máy tự chấm',
+    nghe: mic.trangThai === 'mo' ? 'Đang mở micro… đợi vòng sóng rồi hãy nói' : noiDai ? c('dangNoiDai', ui) : cheDo === 'tro-chuyen' ? 'Đang nghe — nói xong im một chút là máy tự gửi' : 'Đang nghe — đọc to câu mẫu, nói xong máy tự chấm',
     cham: 'Đang chấm…',
     nghi: 'CuongMini đang suy nghĩ…',
     loi: 'Tạm dừng',
@@ -632,7 +634,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
   const loiCuoi = aiCuoi?.text ?? '';
   const iCham = luot.map((l, i) => (l.cham ? i : -1)).filter((i) => i >= 0).pop() ?? -1;
   const chamCuoi = iCham >= 0 ? luot[iCham].cham! : null;
-  const NHAN_NGAN: Record<Pha, string> = { cho: 'Sẵn sàng', mo: 'Đang kết nối', giasu: 'CuongMini đang nói', nghe: 'Đang nghe bạn', cham: 'Đang chấm', nghi: 'CuongMini đang nghĩ', loi: 'Tạm dừng' };
+  const NHAN_NGAN: Record<Pha, string> = { cho: 'Sẵn sàng', mo: 'Đang kết nối', giasu: 'CuongMini đang nói', nghe: mic.trangThai === 'mo' ? 'Đang mở micro' : 'Đang nghe bạn', cham: 'Đang chấm', nghi: 'CuongMini đang nghĩ', loi: 'Tạm dừng' };
   const ranh = pha === 'cho' || pha === 'loi';
   const hienBangChon = cheDo === 'tro-chuyen' && (hienChon || (!luot.length && ranh && phienDs !== null && chuDeDs.length > 0 && (phienTc.length > 0 || hienChon)));
   const cue = chuDeHienTai?.cueCard;
@@ -817,7 +819,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
               disabled={!tamDung && (pha === 'mo' || pha === 'cham' || pha === 'nghi')}
               aria-label={tamDung ? c('tiepTuc', ui) : NHAN[pha]}
             >
-              {tamDung ? <Play size={30} /> : pha === 'nghe' ? <span className={s.goiSong}><i /><i /><i /><i /></span> : pha === 'loi' ? <RotateCcw size={28} /> : <Mic size={30} />}
+              {tamDung ? <Play size={30} /> : pha === 'nghe' && mic.trangThai !== 'mo' ? <span className={s.goiSong}><i /><i /><i /><i /></span> : pha === 'loi' ? <RotateCcw size={28} /> : <Mic size={30} />}
             </button>
           </div>
           <div className={s.goiNhan}>{tamDung ? c('tiepTuc', ui) : NHAN[pha]}</div>

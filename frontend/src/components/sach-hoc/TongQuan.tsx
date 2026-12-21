@@ -163,10 +163,12 @@ export function TongQuanBuoi({ course, day, done, scores, plan, onOpen, onAskDay
               <p className={s.quizSub} style={{ marginBottom: 10 }}>Bấm một từ để nghe. Che nghĩa tiếng Việt đi và tự nhớ lại là cách ôn nhanh nhất.</p>
               <div className={s.wordGrid}>
                 {sum.vocab.map((v) => (
-                  <button key={v.w} type="button" className={s.wordChip} onClick={() => play({ text: v.w })}>
-                    <Volume2 size={13} className={s.muted} />
-                    <b><Inline text={v.w} /></b>
-                    <span className={s.muted}>{v.vi}</span>
+                  <button key={v.w} type="button" className={s.wordChip} onClick={() => play({ text: v.w })} aria-label={`Nghe từ ${v.w.replace(/\{([^|}]+)\|[^}]+\}/g, '$1')}: ${v.vi}`} title="Bấm để nghe">
+                    <Volume2 size={14} className={s.wordChipLoa} aria-hidden />
+                    <span className={s.wordChipChu}>
+                      <b><Inline text={v.w} /></b>
+                      <span className={s.wordChipNghia}>{v.vi}</span>
+                    </span>
                   </button>
                 ))}
               </div>

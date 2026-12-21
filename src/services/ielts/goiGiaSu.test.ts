@@ -4,7 +4,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { hieuChinh, nhanXet, huongDan, tachAm } from './goiGiaSu.service.js';
+import { hieuChinh, nhanXet, huongDan, tachAm, loiKhongCham } from './goiGiaSu.service.js';
 import type { KetQuaPhatAm } from './phatAm.service.js';
 
 const w = (tu: string, diem: number, am: number[], loi = 'None') => ({ tu, diem, loi, am: am.map((d) => ({ am: '', diem: d })) });
@@ -53,4 +53,19 @@ test('hướng dẫn sâu: âm cuối đơn lẻ có cách đọc kiểu Việt;
 test('hướng dẫn sâu: âm /d/ yếu ở GIỮA đuôi "dz" (Azure hay chấm âm này) vẫn dạy cả cụm đuôi dz', () => {
   const loi = huongDan({ tu: 'reads', am: 'd', diem: 15, cuoi: false, ipa: 'riːdz', amTu: tachAm('riːdz'), diemTu: 40, viTri: 2 });
   assert.match(loi, /Đuôi dz/);
+});
+
+test('không chấm được lượt đọc: lời nói ĐÚNG trạng thái (mục 89, 21/12/2026)', () => {
+  const dau = <T,>(a: T[]) => a[0];
+  // Bản chép đúng cả câu mà máy chấm không chấm ⇒ KHÔNG được nói "chưa nghe thấy".
+  const a = loiKhongCham('I like books.', 'I like books', undefined, dau);
+  assert.match(a, /nghe ra câu \[en\]I like books\.\[\/en\]/);
+  assert.doesNotMatch(a, /chưa nghe thấy/);
+  // Chỉ nghe được một phần ⇒ gợi ý đầu câu bị cắt.
+  assert.match(loiKhongCham('Book.', 'I like books', undefined, dau), /mới nghe được \[en\]Book\.\[\/en\].*bị cắt/);
+  // Máy chấm lỗi ⇒ nói máy chấm trục trặc.
+  assert.match(loiKhongCham('I like books', 'I like books', 'loi_may_cham', dau), /trục trặc/);
+  // Không nghe ra chữ nào ⇒ lời "chưa nghe" cũ.
+  assert.match(loiKhongCham('', 'I like books', undefined, dau), /chưa nghe thấy/);
+  assert.match(loiKhongCham('I like books', 'I like books', 'het_luot_thang', dau), /hết lượt miễn phí/);
 });

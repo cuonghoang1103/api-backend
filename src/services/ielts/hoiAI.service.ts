@@ -29,6 +29,34 @@ const DAN_THEO_Y: Record<string, string> = {
   kiemtra: 'Ra 3 câu hỏi ngắn để kiểm tra người học đã hiểu phần này chưa. Đưa câu hỏi trước; đáp án để riêng ở cuối dưới dòng "**Đáp án**".',
 };
 
+/**
+ * 21/12/2026 (mục 91): gia sư vừa ra câu kiểm tra ("Tìm giá vé thì dùng skimming hay scanning?"), người học gõ
+ * ngắn "Skimming" ⇒ model giảng lại skimming rồi hỏi câu khác, KHÔNG nhận xét đáp án. Hai nguyên nhân:
+ *  1. lịch sử cắt 900 ký tự ĐẦU câu trả lời ⇒ câu hỏi kiểm tra nằm cuối bị cắt mất (gotLichSu giữ cả ĐUÔI);
+ *  2. không có lời dặn "câu trả lời ngắn = trả lời câu đang chờ".
+ */
+export const DAN_CAU_DANG_CHO = [
+  'Nếu lượt trả lời gần nhất của bạn có câu hỏi kiểm tra / bài tập đang chờ người học trả lời, và tin nhắn mới trông như một ĐÁP ÁN (ngắn: một từ, một cụm, một chữ cái A/B/C, một câu):',
+  '- Coi đó là đáp án cho câu đang chờ. Mở đầu bằng **Đúng** hoặc **Chưa đúng** (hoặc **Đúng một phần**), rồi 1–3 câu giải thích VÌ SAO dựa vào bối cảnh bài.',
+  '- Chưa đúng ⇒ chỉ ra chỗ nhầm, cho một gợi ý và mời trả lời lại; chỉ nêu đáp án đúng nếu người học đã sai lần thứ hai hoặc xin đáp án.',
+  '- KHÔNG giảng lại cả khái niệm, KHÔNG chuyển sang câu hỏi mới trước khi nhận xét đáp án này.',
+  '- Câu đang chờ có nhiều câu nhỏ mà không rõ người học trả lời câu nào ⇒ hỏi lại ngắn gọn.',
+].join('\n');
+
+/** Ba lượt gần nhất: cắt từng lượt nhưng GIỮ ĐUÔI câu trả lời (câu hỏi kiểm tra thường nằm cuối). */
+export function gotLichSu(raw: unknown): { q: string; a: string }[] {
+  const ds = (Array.isArray(raw) ? raw : []).slice(-3);
+  return ds
+    .map((t, i) => {
+      const q = String((t as { q?: unknown })?.q ?? '').slice(0, 600);
+      const a0 = String((t as { a?: unknown })?.a ?? '');
+      const duoi = i === ds.length - 1 ? 1500 : 700;
+      const a = a0.length <= 300 + duoi ? a0 : `${a0.slice(0, 300)}\n…\n${a0.slice(-duoi)}`;
+      return { q, a };
+    })
+    .filter((t) => t.q && t.a);
+}
+
 /** Các ý giảng cả trang cần câu trả lời dài hơn một ý hỏi về một chữ. */
 const Y_DAI = new Set(['giang', 'huongdan', 'vidu', 'kiemtra']);
 
@@ -56,10 +84,7 @@ export async function hoiVeChu(
   const boiCanh = String(b.boiCanh ?? '').trim().slice(0, 4000);
   // Vài lượt vừa hỏi — để "giải thích thêm câu 2" hay "ví dụ khác" còn biết
   // đang nói về cái gì. Cắt ngắn từng lượt: bối cảnh bài đã đủ dài.
-  const lichSu = (Array.isArray(b.lichSu) ? b.lichSu : [])
-    .slice(-3)
-    .map((t) => ({ q: String((t as { q?: unknown })?.q ?? '').slice(0, 300), a: String((t as { a?: unknown })?.a ?? '').slice(0, 900) }))
-    .filter((t) => t.q && t.a);
+  const lichSu = gotLichSu(b.lichSu);
   const dai = Y_DAI.has(y) || (!dan && !!tuHoi);
   const kq = await llmComplete({
     step: 'generation',
@@ -85,6 +110,7 @@ export async function hoiVeChu(
         + 'Giải thích ngữ pháp bằng công thức rõ ràng (vd. `N1 は N2 です`), chỉ dùng từ vựng sơ cấp, nói rõ trợ từ và lỗi người Việt hay mắc. Không dùng IPA.\n'
       : 'Bạn là gia sư IELTS, trả lời bằng TIẾNG VIỆT, ngắn và thẳng.\n')
       + `${dan ?? 'Trả lời đúng câu người học hỏi, rõ ràng, tối đa 10 câu.'}\n`
+      + (!dan && lichSu.length ? `${DAN_CAU_DANG_CHO}\n` : '')
       + 'Không mở bài, không chúc, không nhắc lại câu hỏi.\n'
       // Từ 19/09/2026 app DỰNG markdown thật (`NoiDungMarkdown`), nên ở đây
       // KHÔNG cấm nữa — chữ đậm ở từ khoá và danh sách gạch đầu dòng làm câu
@@ -134,9 +160,16 @@ export const IELTS_WRITING_RUBRIC = [
   '  4. Grammatical Range & Accuracy — đa dạng và đúng ngữ pháp',
   'Với MỖI tiêu chí: cho band, nói MỘT điểm mạnh và MỘT việc cần sửa, trích',
   'đúng câu trong bài làm dẫn chứng. Không khen chung chung.',
-  'Sau đó: band tổng (trung bình cộng bốn tiêu chí, làm tròn 0.5),',
-  'rồi mục "SỬA NGAY" liệt kê tối đa 5 câu sai kèm bản sửa.',
-  'Kết thúc bằng đúng một dòng: "⚠️ Band này do AI ước lượng, không phải điểm thi thật."',
+  // 21/12/2026 (mục 94): trước đây "làm tròn 0.5" ⇒ AI tính 7.25 → 7.5 (quy tắc làm tròn Overall), trong khi bài
+  // giảng nói điểm Writing ước lượng làm tròn XUỐNG. IELTS chỉ công bố cách làm tròn OVERALL (trung bình 4 kỹ năng);
+  // cách gộp 4 tiêu chí thành điểm một Task KHÔNG được công bố ⇒ thống nhất với bài giảng (ngay2.ts, d2-viet).
+  'Sau đó: "Band ước lượng của bài" = trung bình cộng bốn tiêu chí. Ghi cả phép tính, ví dụ (7+8+7+7)/4 = 7.25.',
+  'Nếu trung bình lẻ (.25 / .75): ghi "khoảng 7–7.5" hoặc làm tròn XUỐNG bước 0.5 gần nhất (7.25 → 7.0, 6.75 → 6.5), và nói rõ:',
+  'IELTS không công bố cách gộp tiêu chí thành điểm một bài; KHÔNG áp quy tắc làm tròn Overall (.25 → .5, .75 → lên) cho điểm một bài viết.',
+  'ĐỘ DÀI: nếu tin nhắn có dòng "Số từ (máy đếm)", nhắc ngắn: Task 1 yêu cầu ít nhất 150 từ, Task 2 ít nhất 250 từ; bài ngắn hơn',
+  'thường bị ảnh hưởng ở tiêu chí Task Response/Task Achievement. Máy đếm có thể lệch vài từ so với cách đếm của giám khảo.',
+  'Rồi mục "SỬA NGAY" liệt kê tối đa 5 câu sai kèm bản sửa.',
+  'Kết thúc bằng đúng một dòng: "⚠️ Band này do AI ước lượng từ bản chữ, không phải điểm thi thật."',
 ].join('\n');
 
 /**
@@ -151,6 +184,9 @@ export const IELTS_WRITING_RUBRIC = [
  * mọi lời trả về, và app hiện nó — một con số 6.5 trông như thật sẽ được tin
  * như thật.
  */
+/** Đếm từ như ô đếm của web (tách theo khoảng trắng) — để AI nhắc độ dài đúng số người học thấy. */
+export const demTu = (bai: string) => (bai.trim() ? bai.trim().split(/\s+/).length : 0);
+
 export async function chamBaiViet(
   userId: number,
   b: { bai?: string; de?: string; task?: string },
@@ -172,7 +208,8 @@ export async function chamBaiViet(
     system: IELTS_WRITING_RUBRIC,
     messages: [{
       role: 'user',
-      content: `Đề (${b.task ?? 'Task 2'}): ${String(b.de ?? '(không có đề)').slice(0, 1500)}\n\nBài của học viên:\n${bai}`,
+      content: `Đề (${b.task ?? 'Task 2'}): ${String(b.de ?? '(không có đề)').slice(0, 1500)}\n`
+        + `Số từ (máy đếm): ${demTu(bai)} — yêu cầu tối thiểu ${/task\s*1/i.test(String(b.task ?? '')) ? 150 : 250} từ.\n\nBài của học viên:\n${bai}`,
     }],
   });
 

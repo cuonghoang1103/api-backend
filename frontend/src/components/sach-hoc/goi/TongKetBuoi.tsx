@@ -40,6 +40,8 @@ export default function TongKetBuoi({ tk, cheDo, nn, stage, chuDeId, tenBai, luo
 }) {
   const ui = ngonNguUI();
   const en = ui === 'en';
+  /** Mốc KẾT THÚC chốt một lần lúc mở tổng kết — mục 90: trước đây tính Date.now() mỗi lần vẽ lại ⇒ "Thời lượng" cứ tăng. */
+  const [ketThucLuc] = useState(() => Date.now());
   const [chuoi, setChuoi] = useState<number | null>(null);
   const [cham, setCham] = useState<KetQuaCham | null>(null);
   const [dangCham, setDangCham] = useState(false);
@@ -78,7 +80,7 @@ export default function TongKetBuoi({ tk, cheDo, nn, stage, chuDeId, tenBai, luo
       <div className={s.goiTk}>
         <h2>🏁 {c('tongKet', ui)}</h2>
         <div className={s.goiTkLuoi}>
-          {o(c('thoiLuong', ui), phut((Date.now() - tk.batDau) / 1000, en), '⏱️')}
+          {o(c('thoiLuong', ui), phut((ketThucLuc - tk.batDau) / 1000, en), '⏱️')}
           {o(c('banNoi', ui), phut(tk.giayNoi, en), '🎙️')}
           {o(c('soLuot', ui), tk.soLuot, '💬')}
           {cheDo === 'tro-chuyen' ? o(c('soLoi', ui), tk.soLoi, '🛠️') : o(c('diemTb', ui), diemTb ?? '—', '🎯')}
@@ -97,19 +99,41 @@ export default function TongKetBuoi({ tk, cheDo, nn, stage, chuDeId, tenBai, luo
               </button>
             )}
             {loiCham && <div className={s.goiLoiNho}>{loiCham}</div>}
-            {cham && (
-              <>
-                <div className={s.goiBand}><span>{cham.thang === 'band' ? 'Band' : en ? 'Score' : 'Điểm'}</span><b>{cham.tong}</b></div>
-                <div className={s.goiTieuChi}>
-                  {cham.tieuChi.map((t) => (
-                    <div key={t.ma}><b>{t.ten || t.ma} · {t.diem}</b><span>{t.nhanXet}</span></div>
-                  ))}
-                </div>
-                {cham.nhanXet && <p>{cham.nhanXet}</p>}
-                {cham.goiY.length > 0 && <ul>{cham.goiY.map((g) => <li key={g}>{g}</li>)}</ul>}
-                <small className={s.goiTkGhiChu}>{c('uocLuongGhiChu', ui)}</small>
-              </>
-            )}
+            {cham && (() => {
+              // Phòng hờ máy chủ cũ còn trả Phát âm: không hiện điểm phát âm khi không phân tích âm thanh (mục 90).
+              const laPA = (ma: string) => /^(pr|p|pron|pronunciation|phat_am|phatam)$/i.test(ma);
+              const tc = cham.tieuChi.filter((t) => !laPA(t.ma));
+              const khong = cham.khongCham ?? (cham.tieuChi.some((t) => laPA(t.ma)) ? [{ ma: 'PR', ten: 'Phát âm', lyDo: 'Cần phân tích âm thanh — buổi này chỉ có bản chữ.' }] : []);
+              const tong = tc.length === cham.tieuChi.length ? cham.tong
+                : cham.thang === 'band' ? Math.floor((tc.reduce((a, t) => a + t.diem, 0) / Math.max(1, tc.length)) * 2 + 0.5) / 2
+                  : Math.round(tc.reduce((a, t) => a + t.diem, 0) / Math.max(1, tc.length));
+              const thap = cham.doTinCay === 'thap' || (cham.mau ? cham.mau.soLuot < 4 : tk.soLuot < 4);
+              return (
+                <>
+                  <div className={s.goiBand}>
+                    <span>{cham.thang === 'band' ? (en ? 'Estimated band' : 'Band ước lượng') : en ? 'Estimated score' : 'Điểm ước lượng'}</span><b>{tong}</b>
+                  </div>
+                  {/* Nguồn dữ liệu + giới hạn đặt NGAY dưới con số, không để cuối hộp (mục 90/92). */}
+                  <div className={s.goiTkGioiHan} data-thap={thap || undefined}>
+                    {en ? 'From the transcript only' : 'Chỉ từ bản chữ máy nghe ra'}
+                    {cham.mau ? ` · ${cham.mau.soLuot} ${en ? 'turns' : 'lượt'}, ${cham.mau.soTu} ${en ? 'words of yours' : 'từ của bạn'}` : ''}
+                    {` · ${en ? 'confidence' : 'độ tin cậy'}: ${thap ? (en ? 'low — speak more turns for a better estimate' : 'thấp — nói thêm vài lượt để ước lượng sát hơn') : (en ? 'moderate' : 'vừa')}`}
+                    {khong.length > 0 && <> · {en ? 'not scored' : 'không chấm'}: {khong.map((k) => k.ten).join(', ')}</>}
+                    <br />{c('uocLuongGhiChu', ui)}
+                  </div>
+                  <div className={s.goiTieuChi}>
+                    {tc.map((t) => (
+                      <div key={t.ma}><b>{t.ten || t.ma} · {t.diem}</b><span>{t.nhanXet}</span></div>
+                    ))}
+                    {khong.map((k) => (
+                      <div key={k.ma} data-khong-cham=""><b>{k.ten} · {en ? 'not scored' : 'không chấm'}</b><span>{k.lyDo}</span></div>
+                    ))}
+                  </div>
+                  {cham.nhanXet && <p>{cham.nhanXet}</p>}
+                  {cham.goiY.length > 0 && <ul>{cham.goiY.map((g) => <li key={g}>{g}</li>)}</ul>}
+                </>
+              );
+            })()}
           </div>
         )}
         <div className={s.goiTkNut}>

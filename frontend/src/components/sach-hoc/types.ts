@@ -46,7 +46,8 @@ export type Block =
       t: 'quiz'; id: string; title: string; kind: 'fill' | 'translate';
       /** Cấu trúc ngữ pháp dùng cho cả bài — hiện trong ô 💡 Gợi ý của từng câu. */
       grammar?: string;
-      items: { q: string; answers: string[]; hint?: string }[];
+      /** `why`: lời giải từng bước — hiện khi đúng hoặc khi bấm Xem đáp án (21/12/2026, mục 93). */
+      items: { q: string; answers: string[]; hint?: string; why?: string }[];
     }
   | { t: 'mcq'; id: string; title: string; items: { q: string; options: string[]; correct: number; why: string }[] }
   /* ── Khối cho các kỹ năng (Blocks2.tsx) ── */

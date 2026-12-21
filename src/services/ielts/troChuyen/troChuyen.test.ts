@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BoCatCau, chonDuong, docCaiDat, docMeta, dungPrompt, loiNoiSach, thanhTinNhan, TRAN_NGAY_MAC_DINH } from './luong.js';
 import { CHU_DE, cauMoDau, dsChoWeb, timChuDe, MA_BAI_HIEN_TAI } from './chuDe.js';
-import { HangDoc, cauHoiGanNhat, chayLuot, docKetQuaCham, traLoiNhanhLanguage, type PhuThuocTC, type SuKienTC } from './troChuyenLuong.service.js';
+import { HangDoc, cauHoiGanNhat, chayLuot, docKetQuaCham, doTinCayMau, mauCham, traLoiNhanhLanguage, type PhuThuocTC, type SuKienTC } from './troChuyenLuong.service.js';
 import { gotPhien, kiemMuc, tomTat } from './phien.service.js';
 
 /** Đẩy một chuỗi vào bộ cắt theo từng mẩu `n` ký tự (giả lập model chảy chữ). */
@@ -169,13 +169,28 @@ test('tiếp tục buổi trước: câu mở nhắc lại ĐÚNG câu hỏi d�
   assert.ok(x.noi.startsWith('Chào mừng bạn quay lại') && x.noi.includes('Where do you live now?'), x.noi);
 });
 
-test('chấm buổi: band IELTS làm tròn đúng luật (trung bình 4 tiêu chí → 0.5 gần nhất)', () => {
+test('chấm buổi: KHÔNG tính Phát âm (chỉ có bản chữ) — trung bình các tiêu chí còn lại → 0.5 gần nhất', () => {
   const k = docKetQuaCham('{"tieuChi":[{"ma":"FC","diem":6},{"ma":"LR","diem":6.5},{"ma":"GRA","diem":5.5},{"ma":"PR","diem":6.5}],"nhanXet":"ok","goiY":["a"]}', 'en');
-  assert.equal(k?.tong, 6); // (6+6.5+5.5+6.5)/4 = 6.125 ⇒ 6.0
-  const k2 = docKetQuaCham('{"tieuChi":[{"ma":"FC","diem":6},{"ma":"LR","diem":6.5},{"ma":"GRA","diem":6},{"ma":"PR","diem":6.5}]}', 'en');
-  assert.equal(k2?.tong, 6.5); // 6.25 ⇒ 6.5
-  assert.equal(docKetQuaCham('{"tieuChi":[{"ma":"troi_chay","diem":140}]}', 'ja')?.tong, 100);
+  assert.equal(k?.tong, 6); // (6+6.5+5.5)/3 = 6.0 — PR bị bỏ
+  assert.deepEqual(k?.tieuChi.map((x) => x.ma), ['FC', 'LR', 'GRA']);
+  assert.equal(k?.khongCham?.[0]?.ma, 'PR');
+  const k2 = docKetQuaCham('{"tieuChi":[{"ma":"FC","diem":6},{"ma":"LR","diem":6.5},{"ma":"GRA","diem":6.5},{"ma":"PR","diem":4}]}', 'en');
+  assert.equal(k2?.tong, 6.5); // (6+6.5+6.5)/3 = 6.33 ⇒ 6.5; PR 4 không kéo điểm xuống
+  assert.equal(docKetQuaCham('{"tieuChi":[{"ma":"troi_chay","diem":140},{"ma":"phat_am","diem":10}]}', 'ja')?.tong, 100);
+  assert.equal(docKetQuaCham('{"tieuChi":[{"ma":"PR","diem":5}]}', 'en'), null); // chỉ có Phát âm ⇒ không có gì để chấm
   assert.equal(docKetQuaCham('rác', 'en'), null);
+});
+
+test('chấm buổi: cỡ mẫu bỏ lượt nhiễu một chữ; mẫu nhỏ ⇒ độ tin cậy thấp', () => {
+  const m = mauCham([
+    { ai: true, text: 'What do you like?' },
+    { ai: false, text: 'Book.' },
+    { ai: false, text: 'I like reading books every weekend' },
+    { ai: false, text: '[en]I play soccer[/en]' },
+  ]);
+  assert.deepEqual(m, { soLuot: 2, soTu: 9 });
+  assert.equal(doTinCayMau(m), 'thap');
+  assert.equal(doTinCayMau({ soLuot: 6, soTu: 90 }), 'vua');
 });
 
 test('tiến độ buổi: mã hợp lệ, gọt lịch sử giữ đuôi, tóm tắt không gửi cả lịch sử', () => {

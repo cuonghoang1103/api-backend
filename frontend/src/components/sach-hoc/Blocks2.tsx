@@ -281,8 +281,19 @@ function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
   const [txt, setTxt] = useState('');
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<string | null>(null);
+  /** Bài ĐÃ CHẤM (đúng chữ lúc bấm chấm) — để biết nhận xét còn ứng với bài đang viết không (mục 94). */
+  const [resTxt, setResTxt] = useState('');
   const [err, setErr] = useState('');
-  useEffect(() => { try { setTxt(localStorage.getItem(key) ?? ''); } catch { /* bỏ qua */ } }, [key]);
+  const chamKey = `${key}:cham`;
+  useEffect(() => {
+    try {
+      setTxt(localStorage.getItem(key) ?? '');
+      // Tải lại trang: khôi phục nhận xét lần chấm gần nhất (lưu trên máy này) cùng bản bài đã chấm.
+      const c = JSON.parse(localStorage.getItem(chamKey) ?? 'null') as { txt?: string; res?: string } | null;
+      if (c?.res) { setRes(c.res); setResTxt(c.txt ?? ''); }
+    } catch { /* bỏ qua */ }
+  }, [key, chamKey]);
+  const cu = !!res && resTxt.trim() !== txt.trim();
   const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
   // ⌨️ gõ phím / ✍️ viết tay — nhớ lựa chọn trên máy này (iPad thì hay viết tay).
   const modeKey = `${key}:mode`;
@@ -291,11 +302,15 @@ function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
   const pickMode = (h: boolean) => { setHand(h); try { localStorage.setItem(modeKey, h ? 'hand' : 'type'); } catch { /* bỏ qua */ } };
 
   const grade = async () => {
-    setBusy(true); setErr(''); setRes(null);
+    setBusy(true); setErr('');
+    const banCham = txt;
     try {
-      const r = await api.post('/ielts/ai/cham-viet', { bai: txt, de: b.prompt, task: b.task }, AI_TIMEOUT);
+      const r = await api.post('/ielts/ai/cham-viet', { bai: banCham, de: b.prompt, task: b.task }, AI_TIMEOUT);
       const d = r.data?.data as { ketQua: string | null; lyDo?: string };
-      if (d?.ketQua) setRes(d.ketQua);
+      if (d?.ketQua) {
+        setRes(d.ketQua); setResTxt(banCham);
+        try { localStorage.setItem(chamKey, JSON.stringify({ txt: banCham, res: d.ketQua, t: Date.now() })); } catch { /* bỏ qua */ }
+      }
       else setErr(d?.lyDo === 'ai_unavailable' ? 'AI chấm bài đang tạm tắt.' : 'Chưa chấm được, thử lại nhé.');
     } catch (e) {
       const m = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
@@ -329,13 +344,20 @@ function Essay({ b }: { b: Extract<Block, { t: 'essay' }> }) {
       <div className={s.quizFoot}>
         <span className={words >= b.minWords ? s.good : s.muted} style={{ fontSize: 14, fontWeight: 600 }}>
           {words} / {b.minWords} từ
+          {words > 0 && words < b.minWords && <span className={s.essayThieu}> · còn thiếu {b.minWords - words} từ so với yêu cầu tối thiểu</span>}
         </span>
         <button type="button" className={s.btn} disabled={busy || words < 20} onClick={grade}>
-          <Sparkles size={15} /> {busy ? 'AI đang chấm…' : 'Nhờ AI chấm theo 4 tiêu chí'}
+          <Sparkles size={15} /> {busy ? 'AI đang chấm…' : cu ? 'Chấm lại bài đã sửa' : 'Nhờ AI chấm theo 4 tiêu chí'}
         </button>
       </div>
       {err && <div className={`${s.feedback} ${s.bad}`}>{err}</div>}
-      {res && <div className={`${s.turnA} ${s.essayResult}`}><ChatMarkdown content={res} renderMath={false} /></div>}
+      {res && cu && (
+        <div className={s.essayCu} role="status">
+          ⚠️ Nhận xét dưới đây là của <b>bản bài cũ</b> ({resTxt.trim() ? resTxt.trim().split(/\s+/).length : 0} từ) — bài đã sửa sau lần chấm. Bấm <b>Chấm lại bài đã sửa</b> để có nhận xét mới.
+        </div>
+      )}
+      {res && <div className={`${s.turnA} ${s.essayResult}`} data-cu={cu || undefined}><ChatMarkdown content={res} renderMath={false} /></div>}
+      {res && !cu && <div className={s.essayLuu}>Bài và nhận xét được lưu trên trình duyệt này (không đồng bộ sang máy khác).</div>}
       </>}
     </div>
   );
@@ -543,7 +565,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
   const [done, setDone] = useState<Record<number, boolean>>({});
   const right = Object.values(done).filter(Boolean).length;
   return (
-    <div className={s.quiz}>
+    <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>🧩 {b.title}</div>
       <div className={s.quizSub}>Đọc nghĩa tiếng Việt, bấm các mảnh theo đúng thứ tự để ghép thành câu. Bấm mảnh đã chọn để gỡ ra.</div>
       {b.items.map((it, i) => (
@@ -560,7 +582,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
           })}
         />
       ))}
-      {Object.keys(done).length > 0 && <div className={s.quizFoot}><span className={s.score}>Đúng {right}/{Object.keys(done).length} câu đã làm</span></div>}
+      {Object.keys(done).length > 0 && <div className={s.quizFoot}><span className={s.score}>Đã làm {Object.keys(done).length}/{b.items.length} câu · đúng {right}</span></div>}
     </div>
   );
 }
@@ -591,7 +613,7 @@ function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
   };
   const right = Object.values(first).filter(Boolean).length;
   return (
-    <div className={s.quiz}>
+    <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>🈶 {b.title}</div>
       <div className={s.quizSub}>{b.note ?? 'Giống đề thi: chữ Hán KHÔNG có furigana. Đọc to trước, rồi bấm "Xem cách đọc" để kiểm tra. Câu chưa đọc được sẽ quay lại cuối lượt.'}</div>
       {doneAll ? (

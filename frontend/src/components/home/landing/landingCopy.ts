@@ -106,7 +106,7 @@ const VI_DEEP_DIVES: Record<string, { title: string; blurb: string; via?: string
   'Node.js From Zero to Production': {
     title: 'Node.js từ số 0 đến production',
     blurb: '19 chương về runtime, HTTP, PostgreSQL, xác thực, hàng đợi và quan sát hệ thống.',
-    via: 'Khóa đầy đủ · 112 bài',
+    via: 'Khóa đầy đủ · 19 chương',
   },
   'An Introduction to GraphQL': {
     title: 'Nhập môn GraphQL',

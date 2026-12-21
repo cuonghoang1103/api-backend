@@ -102,7 +102,8 @@ export function boDau(s: string): string {
 
 /** Điểm khớp tìm kiếm (0 = không khớp). Mọi từ phải có mặt; tiêu đề nặng hơn thẻ, thẻ nặng hơn mô tả. */
 export function diemTim(v: TomTatVideoKP, tenDanhMuc: string, q: string): number {
-  const tu = boDau(q).split(/\s+/).filter(Boolean);
+  // Bỏ "từ" chỉ gồm dấu ("+", "&", "/", ",") — gõ "AI + GPS" trước đây đòi khớp cả chữ "+" ⇒ luôn 0 kết quả (21/12/2026).
+  const tu = boDau(q).split(/[\s,;+&|/]+/).filter((t) => /[\p{L}\p{N}]/u.test(t));
   if (!tu.length) return 1;
   const tieuDe = boDau(v.tieuDe);
   const the = boDau(v.the.join(' '));

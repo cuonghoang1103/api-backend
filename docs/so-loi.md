@@ -3375,3 +3375,37 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (nhánh `sim/ra-soat-2112`):** tách chặng NAT 6→8 bước, headers/lời rẽ theo tuỳ chọn, thêm bước `refresh-res`, preflight CORS khi "Khác origin", 204 không thân/không Content-Length (RFC 9110 §8.6); mũi tên + nhãn TỪ/TỚI trên canvas, dòng "Từ → Tới" + mục "Nguồn & đọc thêm" (`Scenario.references`) ở Bảng soi; ~30 kịch bản đính chính theo RFC/Node/Express/PostgreSQL docs có phiên bản.
 - **Ảnh hưởng:** chỉ nội dung giảng dạy của Xưởng mô phỏng (người học có thể hiểu sai NAT, cookie, cache); không ảnh hưởng dữ liệu.
 - **Bài học:** mọi chuỗi/headers phụ thuộc tuỳ chọn phải rẽ theo đúng tuỳ chọn đó; chạy `build()` cho MỌI tổ hợp + `panelStateAt` từng bước để soát hình–lời, đừng chỉ xem nhánh mặc định.
+### 21/12/2026 — Web (/algorithms) — ô Custom input bỏ âm thầm mẩu sai; ô nhập lệch mã khi đổi thuật toán (ALGOINPUT2112)
+- **Triệu chứng:** Bubble Sort nhập `3,foo,2` rồi Apply ⇒ chạy `[3,2]`, không cảnh báo; chuyển sang Two Sum ô vẫn giữ `3,foo,2` trong khi mã mẫu dùng mảng khác; không đổi được target của Binary Search/Two Sum.
+- **Nguyên nhân:** `frontend/src/components/algorithms/AlgorithmVisualizer.tsx` — `customInput.split(...).map(Number).filter(Number.isFinite)` vứt mọi mẩu không phải số; đổi thuật toán không đồng bộ `customInput`; không có ô target.
+- **Cách sửa (nhánh `site/ra-soat-2112`):** `parseNumbers()` báo rõ mẩu sai / quá 30 giá trị / ngoài ±999 / số âm với counting-radix-bucket sort, không chạy tới khi sửa; ô nhập + ô Target lấy lại từ mã khi đổi thuật toán/khôi phục mẫu; ghi chú tự sắp xếp và chỉ số từ 0; báo "Code edited — chưa chạy lại".
+- **Ảnh hưởng:** người học thấy kết quả khác thứ mình nhập mà không biết vì sao; không mất dữ liệu.
+- **Bài học:** ô nhập tự do phải báo lỗi tại chỗ, không "sửa giùm" im lặng; trạng thái hiển thị (ô nhập, hình) phải luôn nói rõ nó thuộc về lần chạy nào.
+
+### 21/12/2026 — Web (/kham-pha) — "Xem tất cả" xoá cả danh mục lẫn từ khoá; "AI + GPS" luôn 0 kết quả (KPTIM2112)
+- **Triệu chứng:** đang ở danh mục AI tìm "GPS" ⇒ 0 kết quả, nút "Xem tất cả" xoá luôn từ khoá vừa gõ; gõ "AI + GPS" luôn 0 vì đòi khớp cả chữ "+".
+- **Nguyên nhân:** `components/kham-pha/KhamPhaTrangChu.tsx` khối rỗng gọi `datQ(''); datDm('')`; tiêu đề không nói phạm vi danh mục. `lib/khamPha.ts › diemTim` tách theo khoảng trắng, mọi "từ" (kể cả dấu) phải khớp.
+- **Cách sửa:** tiêu đề ghi "trong <danh mục>" + đếm kết quả ở mọi danh mục, nút "Tìm “q” ở mọi danh mục" (giữ từ khoá) tách khỏi "Xoá từ khoá"; `diemTim` bỏ mẩu chỉ gồm dấu (`+ & / , ;`).
+- **Ảnh hưởng:** người tìm tưởng chủ đề không có; không mất dữ liệu.
+- **Bài học:** nút thoát trạng thái rỗng chỉ gỡ ĐÚNG một bộ lọc gây rỗng; luôn hiện phạm vi đang lọc cạnh kết quả.
+
+### 21/12/2026 — Web (Từ điển lệnh) — "log" khớp tiền tố "loginctl"; số cột nhóm không theo bộ lọc; Back mất bộ lọc mức (TDLTIM2112)
+- **Triệu chứng:** tìm "xem log mới nhất" ⇒ loginctl thứ 3, journalctl không có trong 10 kết quả đầu; lọc Linux ra 690 lệnh nhưng cột trái vẫn ghi 791; chọn mức "Cơ bản", mở một lệnh rồi Back ⇒ mất bộ lọc mức.
+- **Nguyên nhân:** `frontend/src/lib/tuDienLenh.ts › coTu` khớp tiền tố cho mọi độ dài từ; câu ≥ 4 từ đòi khớp đủ n-1 từ; `TrangTuDien.tsx` chỉ ghi `q`/`hdh` lên URL, cột nhóm in `g.so` (tổng).
+- **Cách sửa:** từ < 4 ký tự khớp nguyên từ (cho phép "-s"); câu ≥ 4 từ cho thiếu 2; cột nhóm "khớp/tổng" khi có lọc HĐH/mức; `muc` + `luu` lên URL; output dài có nút "Xuống dòng" (chép vẫn nguyên văn).
+- **Ảnh hưởng:** kết quả kém liên quan, số liệu gây nhầm; không mất dữ liệu.
+- **Bài học:** khớp tiền tố chỉ hợp với từ đủ dài; số hiển thị cạnh bộ lọc phải là số THEO bộ lọc hoặc ghi rõ là tổng.
+
+### 21/12/2026 — Web (/algorithms + CuongMini) — trợ lý che cột code, nền mờ, không biết bước đang xem; nút Gửi lệch xuống (CMALGO2112)
+- **Triệu chứng:** ở 1024×660 mở CuongMini ⇒ khung nổi phủ cột code + làm mờ cả mô phỏng; hỏi "bước hiện tại" thì trợ lý nói chưa thấy sơ đồ; nút Gửi trong ô nhập thấp gần đáy, placeholder bị cắt.
+- **Nguyên nhân:** `components/chat/ChatModal.tsx` luôn là khung nổi + backdrop blur; trợ lý chung không nhận trạng thái trang; textarea `inline-block` để lại khe chân chữ dưới đáy nên nút `bottom-1.5` lệch; placeholder dài.
+- **Cách sửa:** ChatModal có chế độ PANEL BÊN PHẢI cho `/algorithms` ở ≥1024px (không backdrop, ghi `--cm-ben` + lớp `cm-ben-mo` để trang chừa lề, ẩn cây thuật toán khi chật); nút "Ask about this step" soạn sẵn câu hỏi kèm thuật toán, bước, dòng code ±2, trạng thái tracer (ghi rõ do trang tính, không do AI); textarea `block`, nút canh `bottom-1`, placeholder ngắn, tương phản cao hơn.
+- **Ảnh hưởng:** người học không vừa xem bước vừa hỏi được; câu trả lời thiếu ngữ cảnh.
+- **Bài học:** trợ lý gắn với trang công cụ phải nhận NGỮ CẢNH từ trang (soạn sẵn, người dùng duyệt trước khi gửi) và không che vùng làm việc.
+
+### 21/12/2026 — Web (/algorithms) — Dijkstra không có mũi tên dù đồ thị có hướng; cạnh A–B vẫn tô sau khi B cải thiện qua C (ALGODIJ2112)
+- **Triệu chứng:** mã thêm cạnh một chiều nhưng hình vẽ không mũi tên; sau khi `dist[B]` 4 → 3 qua C, cạnh A→B vẫn tím như thuộc đường ngắn nhất. Subset Sum target 1 chỉ 2 bước; Tree Traversals chỉ hoạt hoạ pre-order.
+- **Nguyên nhân:** `catalog.ts` tạo `new GraphTracer('…')` thiếu `directed=true`; không có lệnh bỏ tô cạnh tiền nhiệm cũ; Subset Sum chỉ `delay` khi ô = 1; Tree chỉ lặp `pre`.
+- **Cách sửa:** `GraphTracer(…, true)`, thêm `clearEdge`/`unvisit` vào engine; Dijkstra giữ `prev`, log chọn đỉnh/relax/đường đi cuối, nêu tiền đề trọng số ≥ 0; Subset Sum mỗi ô một bước + ô nguồn + truy vết tập con; Tree hoạt hoạ đủ 4 kiểu; Binary Search/Two Sum log lo/hi/mid + lý do; Array1DView thêm chỉ số + ký hiệu ▲/✓ + chú giải (không chỉ màu).
+- **Ảnh hưởng:** hình minh hoạ dạy sai về cây đường đi ngắn nhất; không mất dữ liệu.
+- **Bài học:** hình mô phỏng là nội dung — mỗi lần cải thiện phải gỡ trạng thái cũ, và kiểm bằng chạy mã ngoài trình duyệt (tracer giả) cho cả ca biên.

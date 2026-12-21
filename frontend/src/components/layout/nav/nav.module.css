@@ -821,7 +821,7 @@
   min-width: 64px;
   min-height: 44px;
   border-radius: 12px;
-  font-size: 10px;
+  font-size: 11px; /* 21/12/2026: 10px khó đọc; bản ui-v2 đã 12px */
   font-weight: 600;
   color: var(--nv-ink-3);
   text-decoration: none;

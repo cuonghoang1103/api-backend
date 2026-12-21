@@ -260,6 +260,11 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
     }
     return ds;
   }, [video, dmDangChon, q, bangDm]);
+  /** Số kết quả của cùng từ khoá ở MỌI danh mục — để báo "trong mục này 0, ở mọi danh mục N" và cho mở rộng giữ từ khoá. */
+  const soKhopMoiDm = useMemo(() => {
+    if (!q.trim() || !dmDangChon) return 0;
+    return video.filter((v) => diemTim(v, bangDm.get(v.danhMuc)?.ten ?? '', q) > 0).length;
+  }, [video, dmDangChon, q, bangDm]);
 
   const thuVien = useMemo(() => {
     if (!daGan || !tab) return [];
@@ -463,16 +468,41 @@ export default function KhamPhaTrangChu({ duLieuDau = null, dmDau, qDau, tabDau 
         <section className={s.muc} id="tat-ca">
           <div className={s.mucDau}>
             <h2 className={s.mucTen}>
-              {q.trim() ? <>Kết quả cho “{q.trim()}”</> : dmDangChon ? <><IconDanhMuc ma={dmDangChon.ma} size={22} /> {dmDangChon.ten}</> : 'Tất cả chủ đề'}
+              {q.trim()
+                ? <>Kết quả cho “{q.trim()}”{dmDangChon ? <> trong {dmDangChon.ten}</> : null}</>
+                : dmDangChon ? <><IconDanhMuc ma={dmDangChon.ma} size={22} /> {dmDangChon.ten}</> : 'Tất cả chủ đề'}
             </h2>
-            <span className={s.mucPhu}>{dmDangChon && !q.trim() ? dmDangChon.moTa : `${ketQua.length} video`}</span>
+            <span className={s.mucPhu}>
+              {dmDangChon && !q.trim() ? dmDangChon.moTa : `${ketQua.length} chủ đề`}
+              {/* Đang lọc theo danh mục + có từ khoá: nói rõ phạm vi và cho mở rộng mà GIỮ từ khoá. */}
+              {dmDangChon && q.trim() && soKhopMoiDm > ketQua.length && (
+                <> · <button type="button" className={s.lienKetNho} onClick={() => chonDm('')}>Tìm ở mọi danh mục ({soKhopMoiDm})</button></>
+              )}
+            </span>
           </div>
           {ketQua.length ? ketQuaTach(ketQua, ketQua.some(daRaMat) ? 'Sắp ra mắt trong mục này' : 'Sắp ra mắt') : (
             <div className={s.rong}>
               <Binoculars size={38} weight="duotone" />
-              <h3>Chưa có chủ đề nào khớp</h3>
-              <p>Thử từ khác ngắn hơn, hoặc hỏi CuongMini — biết đâu đó là chủ đề video tiếp theo.</p>
-              <button type="button" className={s.nut} onClick={() => { datQ(''); datDm(''); }}>Xem tất cả</button>
+              <h3>{dmDangChon && q.trim() ? `Không có chủ đề nào khớp “${q.trim()}” trong ${dmDangChon.ten}` : 'Chưa có chủ đề nào khớp'}</h3>
+              <p>
+                {dmDangChon && q.trim() && soKhopMoiDm > 0
+                  ? `Ở mọi danh mục có ${soKhopMoiDm} chủ đề khớp từ khoá này.`
+                  : 'Thử từ khác ngắn hơn, hoặc hỏi CuongMini — biết đâu đó là chủ đề video tiếp theo.'}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+                {/* Trước 21/12: một nút "Xem tất cả" xoá CẢ danh mục LẪN từ khoá — người dùng mất luôn thứ vừa gõ. */}
+                {dmDangChon && q.trim() && (
+                  <button type="button" className={s.nut} onClick={() => chonDm('')}>Tìm “{q.trim()}” ở mọi danh mục</button>
+                )}
+                {q.trim() && (
+                  <button type="button" className={s.nut} onClick={() => { datQ(''); oTim.current?.focus(); }}>
+                    {dmDangChon ? `Xem mọi chủ đề trong ${dmDangChon.ten}` : 'Xoá từ khoá'}
+                  </button>
+                )}
+                {!q.trim() && (
+                  <button type="button" className={s.nut} onClick={() => datDm('')}>Xem tất cả chủ đề</button>
+                )}
+              </div>
             </div>
           )}
         </section>

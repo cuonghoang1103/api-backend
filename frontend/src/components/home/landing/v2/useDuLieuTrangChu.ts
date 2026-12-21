@@ -68,16 +68,23 @@ export interface MucHocTiep {
 }
 
 /** Khoá đang học dở của người đã đăng nhập (mới mở gần nhất trước). `null` = khách / chưa biết. */
-export function useHocTiep(): { daDangNhap: boolean; muc: MucHocTiep[] } {
+export function useHocTiep(): { daDangNhap: boolean; muc: MucHocTiep[]; dangTai: boolean } {
   const daDangNhap = useAuthStore((s) => s.isAuthenticated);
   const [muc, setMuc] = useState<MucHocTiep[]>([]);
+  /**
+   * Đang chờ `/courses/my` (21/12/2026). Thiếu cờ này thì hero vẽ "Choose a course / See roadmaps" trong lúc chờ rồi đổi
+   * sang "Continue learning / Courses I wrote" — nút nhảy dưới con trỏ, bấm nhầm. Trong lúc chờ hero giữ chỗ trung tính.
+   */
+  const [dangTai, setDangTai] = useState(false);
 
   useEffect(() => {
     if (!daDangNhap) {
       setMuc([]);
+      setDangTai(false);
       return;
     }
     let huy = false;
+    setDangTai(true);
     layData('/courses/my')
       .then((x) => {
         const ds = (Array.isArray(x) ? x : []) as Enrollment[];
@@ -93,15 +100,15 @@ export function useHocTiep(): { daDangNhap: boolean; muc: MucHocTiep[] } {
             anh: e.courseThumbnail ?? null,
             href: `/courses/${e.courseSlug}/learn${e.lastLessonId ? `?lessonId=${e.lastLessonId}` : ''}`,
           }));
-        if (!huy) setMuc(dangHoc);
+        if (!huy) { setMuc(dangHoc); setDangTai(false); }
       })
       .catch(() => {
-        if (!huy) setMuc([]);
+        if (!huy) { setMuc([]); setDangTai(false); }
       });
     return () => {
       huy = true;
     };
   }, [daDangNhap]);
 
-  return { daDangNhap, muc };
+  return { daDangNhap, muc, dangTai };
 }

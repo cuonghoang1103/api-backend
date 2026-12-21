@@ -446,7 +446,8 @@
 .skillChipName { grid-column: 1; font-size: 0.86rem; font-weight: 650; }
 .skillChipPct {
   grid-column: 2;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  white-space: nowrap; /* nhãn định tính (21/12) dài hơn "95%" */
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: color-mix(in srgb, var(--hue) 72%, var(--ab-ink));
@@ -473,7 +474,7 @@
   letter-spacing: -0.02em;
 }
 .skillPanelPct {
-  font-size: 1.15rem;
+  font-size: 0.95rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: color-mix(in srgb, var(--hue) 75%, var(--ab-ink));

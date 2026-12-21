@@ -61,13 +61,13 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
   const nn: NgonNgu = locale === 'vi' ? 'vi' : 'en';
   const c = CHU_TRANG_CHU[nn];
   const d = useDuLieuTrangChu(banDau);
-  const { daDangNhap, muc } = useHocTiep();
+  const { daDangNhap, muc, dangTai } = useHocTiep();
   const ds = (n: number) => dinhSoTC(n, nn);
 
   return (
     <div className="bg-ct-canvas text-ct-text">
       <div className={KHUNG}>
-        <Hero c={c} nn={nn} daDangNhap={daDangNhap} hocTiep={muc[0] ?? null} />
+        <Hero c={c} nn={nn} daDangNhap={daDangNhap} hocTiep={muc[0] ?? null} dangTai={dangTai} />
 
         {daDangNhap && muc.length > 0 && <DaiHocTiep c={c} nn={nn} muc={muc} />}
 
@@ -283,11 +283,13 @@ function Hero({
   nn,
   daDangNhap,
   hocTiep,
+  dangTai = false,
 }: {
   c: BoChuTC;
   nn: NgonNgu;
   daDangNhap: boolean;
   hocTiep: MucHocTiep | null;
+  dangTai?: boolean;
 }) {
   return (
     <section aria-labelledby="tc-hero" className="pb-12 pt-20 sm:pb-16 sm:pt-24 lg:pt-28">
@@ -304,7 +306,15 @@ function Hero({
           <p className="mt-5 max-w-[60ch] text-ct-body-lg text-ct-text-2">{c.hero.phu}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            {daDangNhap ? (
+            {daDangNhap && dangTai && !hocTiep ? (
+              /* Chờ biết có khoá học dở hay không: giữ chỗ cỡ nút chính + nút phụ cố định, không vẽ CTA rồi đổi. */
+              <>
+                <span aria-hidden className="inline-block h-12 w-48 animate-pulse rounded-ct-md bg-ct-surface-2" />
+                <Button href="/courses" size="lg" variant="secondary">
+                  {c.hero.xemKhoa}
+                </Button>
+              </>
+            ) : daDangNhap ? (
               hocTiep ? (
                 <>
                   <Button href={hocTiep.href} size="lg" rightIcon={<ArrowRight size={18} aria-hidden="true" />}>

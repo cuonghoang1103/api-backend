@@ -25,6 +25,17 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 type ResolvedLink = { name: string; href: string; external: boolean };
 
+/**
+ * Nhãn ĐỊNH TÍNH thay cho "%"(21/12/2026). "Java 95%" đọc như điểm thi chính xác trong khi đó là tự đánh giá;
+ * nhãn mức + sản phẩm dùng thật (chip bên dưới) là minh chứng trung thực hơn. Thanh vẫn giữ để so tương đối.
+ */
+function levelLabel(level: number, lang: 'en' | 'vi'): string {
+  if (level >= 85) return lang === 'vi' ? 'Dùng hằng ngày' : 'Daily driver';
+  if (level >= 70) return lang === 'vi' ? 'Vững' : 'Solid';
+  if (level >= 55) return lang === 'vi' ? 'Đã dùng trong dự án' : 'Working knowledge';
+  return lang === 'vi' ? 'Đang học' : 'Learning';
+}
+
 export default function SkillsExplorer({
   lang,
   reduce,
@@ -62,9 +73,9 @@ export default function SkillsExplorer({
         <div className={s.skillPanelInner}>
           <div className={s.skillPanelHead}>
             <span className={s.skillPanelName}>{sk.name}</span>
-            <span className={s.skillPanelPct}>{sk.level}%</span>
+            <span className={s.skillPanelPct}>{levelLabel(sk.level, lang)}</span>
           </div>
-          <div className={s.skillBigBar} role="meter" aria-valuenow={sk.level} aria-valuemin={0} aria-valuemax={100} aria-label={sk.name}>
+          <div className={s.skillBigBar} role="meter" aria-valuenow={sk.level} aria-valuemin={0} aria-valuemax={100} aria-valuetext={`${levelLabel(sk.level, lang)} (${lang === 'vi' ? 'tự đánh giá' : 'self-assessed'})`} aria-label={sk.name}>
             <motion.span
               className={s.skillBigFill}
               initial={reduce ? false : { transform: 'scaleX(0)' }}
@@ -117,7 +128,7 @@ export default function SkillsExplorer({
                     onClick={() => onToggle(active ? null : sk.name)}
                   >
                     <span className={s.skillChipName}>{sk.name}</span>
-                    <span className={s.skillChipPct}>{sk.level}%</span>
+                    <span className={s.skillChipPct}>{levelLabel(sk.level, lang)}</span>
                     <span className={s.skillChipBar} aria-hidden>
                       <span className={s.skillChipBarFill} style={{ width: `${sk.level}%` }} />
                     </span>

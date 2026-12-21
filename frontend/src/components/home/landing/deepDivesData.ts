@@ -52,7 +52,7 @@ export const DEEP_DIVES: DeepDive[] = [
     title: 'Node.js From Zero to Production',
     blurb: '19 chapters: runtime, HTTP, PostgreSQL, auth, queues, observability.',
     href: '/courses/nodejs', // trỏ thẳng khoá Node.js (trước: danh sách /courses — bấm xong phải tự tìm)
-    via: 'Full course · 112 lessons',
+    via: 'Full course · 19 chapters', // 21/12/2026: bỏ số bài cứng (112 cũ lệch 133 trên trang khoá) — số bài đã hiện ở thẻ khoá + trang khoá
   },
   {
     logo: 'graphql',

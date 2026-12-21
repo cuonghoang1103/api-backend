@@ -7,16 +7,22 @@
 import Link from 'next/link';
 import { CheckCircle2, ListChecks, Timer } from 'lucide-react';
 import type { CodeSubmission } from '@/types/code-lab';
+import { TEN_NGON, nhanhNhatTheoNgon } from './luotNop';
 
 export function dinhDangMs(ms: number | null | undefined): string {
   if (ms == null) return '—';
   return ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(ms < 10_000 ? 2 : 1)} s`;
 }
 
-export function TomTatLuotNop({ luot, phongVan = false }: { luot: CodeSubmission[]; phongVan?: boolean }) {
+/**
+ * `daNgon` (21/12/2026, mục 66): đề đa ngôn ngữ ⇒ "nhanh nhất" tách theo ngôn ngữ — JS/Python đo trong trình duyệt của
+ * người học, Java đo ở máy chấm máy chủ, gộp chung một con số là so hai môi trường khác nhau.
+ */
+export function TomTatLuotNop({ luot, phongVan = false, daNgon = false }: { luot: CodeSubmission[]; phongVan?: boolean; daNgon?: boolean }) {
   if (!luot.length) return null;
   const dat = luot.filter((s) => s.accepted);
   const nhanh = dat.filter((s) => s.ms != null).reduce<CodeSubmission | null>((m, s) => (m == null || (s.ms ?? 0) < (m.ms ?? 0) ? s : m), null);
+  const theoNgon = daNgon ? nhanhNhatTheoNgon(luot) : [];
   const dauTien = dat.length ? dat.reduce((a, b) => (a.createdAt < b.createdAt ? a : b)) : null;
   return (
     <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
@@ -25,7 +31,15 @@ export function TomTatLuotNop({ luot, phongVan = false }: { luot: CodeSubmission
         <CheckCircle2 size={14} /> <b className="tabular-nums">{dat.length}</b> đạt
         {luot.length > 0 && <span className="tabular-nums" style={{ color: 'var(--text-muted)' }}>({Math.round((dat.length * 100) / luot.length)}%)</span>}
       </span>
-      {nhanh && (
+      {daNgon && theoNgon.length > 0 && (
+        <span className="inline-flex flex-wrap items-center gap-1.5" title="Lượt đạt có thời gian chấm ngắn nhất, TÁCH theo ngôn ngữ: JavaScript/Python đo trong trình duyệt của bạn, Java đo ở máy chấm máy chủ — không so trực tiếp được với nhau">
+          <Timer size={14} /> Nhanh nhất
+          {theoNgon.map(({ ngon, luot: s }) => (
+            <span key={ngon} className="tabular-nums">{TEN_NGON[ngon]} <b style={{ color: 'var(--text-primary)' }}>{dinhDangMs(s.ms)}</b></span>
+          ))}
+        </span>
+      )}
+      {!daNgon && nhanh && (
         <span className="inline-flex items-center gap-1.5" title="Lượt đạt có thời gian chấm ngắn nhất">
           <Timer size={14} /> Nhanh nhất <b className="tabular-nums" style={{ color: 'var(--text-primary)' }}>{dinhDangMs(nhanh.ms)}</b>
         </span>

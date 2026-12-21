@@ -884,6 +884,8 @@ html.theme-dark .cl-banin-btn.is-main { background: #f8fafc; color: #0f172a; bor
 .bi-giay .bi-diem { margin-left: auto; font-family: Arial, sans-serif; font-weight: 700; font-size: .9em; white-space: nowrap; }
 .bi-giay .bi-hook { display: inline-block; border: 1px solid #111827; border-radius: 4px; padding: 0 6px; font-family: Arial, sans-serif; font-size: .8em; font-weight: 700; margin: 0 4px 2px 0; }
 .bi-giay .bi-wire { font-family: "Courier New", monospace; font-size: 12.5px; line-height: 1.25; }
+/* 21/12/2026 (mục 67): wireframe không bị kẹp 360px — xem trọn chiều cao, chỉ còn cuộn ngang khi quá rộng (bớt một vùng cuộn lồng). */
+.cl-banin-giay pre.bi-wire { max-height: none; overflow-y: visible; }
 .bi-giay .bi-chu-y { border-left: 4px solid #111827; background: #f9fafb; padding: 6px 12px; margin: 10px 0; }
 .bi-giay .bi-vd { font-family: "Courier New", monospace; font-size: .9em; }
 

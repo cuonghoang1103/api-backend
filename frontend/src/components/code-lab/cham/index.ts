@@ -15,6 +15,7 @@ import { chamSql } from './chamSql';
 import { chamTinh, type TraLoiTinh } from './chamTinh';
 import { chamTs } from './chamTs';
 import { tinhDiem } from './diem';
+import { tachLoiNap } from './loiNap';
 import { LOAI_TRINH_DUYET, type Diem, type KetQuaKiem, type TepMap, type TestsJson } from './kieu';
 
 export * from './kieu';
@@ -23,6 +24,7 @@ export type { TraLoiTinh } from './chamTinh';
 export { moTruocTs } from './chamTs';
 export { moTruocPython } from './chamPython';
 export { coDaNgon } from './daNgon.mjs';
+export { tachLoiNap, nhanLoiNap } from './loiNap';
 
 /** Ngôn ngữ làm bài của đề đa ngôn ngữ (07/12/2026): JS + Python chấm trong trình duyệt, Java ở máy chấm máy nhà. */
 export type NgonLam = 'javascript' | 'java' | 'python';
@@ -43,6 +45,8 @@ export interface ChamRa {
   tong: number;
   diem: Diem;
   ms: number;
+  /** Mọi kiểm trượt vì CÙNG một lỗi biên dịch/nạp (21/12/2026) ⇒ giao diện in một lần thay vì lặp ở từng kiểm. */
+  loiNap: string | null;
 }
 
 export function chamDuoc(loai: string | null | undefined): boolean {
@@ -94,5 +98,6 @@ export async function chamBai({ exerciseId, tj, files, traLoi, onTung, ngon }: C
     tong: tinh.length,
     diem: tinhDiem(tj, tinh),
     ms: Math.round(performance.now() - t0),
+    loiNap: tachLoiNap(ketQua),
   };
 }

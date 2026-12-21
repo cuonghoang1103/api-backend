@@ -12,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { CheckCircle2, XCircle, Loader2, Lock, MinusCircle, ChevronRight, Trophy, Timer, FlaskConical, ListChecks } from 'lucide-react';
 import type { Diem, Kiem, KetQuaKiem, TestsJson } from './cham/kieu';
 import { chapNhan, demDotBien } from './cham/diem';
+import { nhanLoiNap } from './cham/loiNap';
 import { BangSqlNho, BangSqlSo } from './BangSqlSo';
 import { pickLang } from '@/lib/utils';
 
@@ -31,6 +32,13 @@ export interface TrangThaiCham {
   daLuu: boolean | null;
   /** Java (máy chấm máy chủ, 07/12/2026): thông báo LỖI BIÊN DỊCH của javac (null = biên dịch được). */
   bienDich?: string | null;
+  /**
+   * Máy chấm trong trình duyệt (21/12/2026, mục 70): mọi kiểm trượt vì CÙNG một lỗi cú pháp/nạp (sucrase, JS, Python).
+   * Khác `bienDich`: kết quả từng kiểm vẫn hiện (kiểm mã nguồn có thể đạt) nhưng thông báo chỉ in MỘT lần ở trên.
+   */
+  loiNap?: string | null;
+  /** Đang chấm: số kiểm đã xong / tổng (21/12/2026, mục 67 — bộ PE 37 kiểm mất ~15 s, trước đây chỉ có vòng quay). */
+  tienDo?: { xong: number; tong: number } | null;
 }
 
 export const CHAM_RONG: TrangThaiCham = { dang: null, cheDo: null, ketQua: null, diem: null, dat: 0, tong: 0, ms: 0, loi: null, daLuu: null };
@@ -149,13 +157,24 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
       {tabNow === 'kq' && (
         <div className="cl-tp-body" aria-live="polite">
           {st.dang && (
-            <p className="cl-tp-run"><Loader2 size={15} className="animate-spin" /> {st.dang === 'nop' ? 'Đang chấm toàn bộ kiểm…' : 'Đang chạy kiểm mẫu…'}</p>
+            <p className="cl-tp-run">
+              <Loader2 size={15} className="animate-spin" /> {st.dang === 'nop' ? 'Đang chấm toàn bộ kiểm…' : 'Đang chạy kiểm mẫu…'}
+              {st.tienDo && st.tienDo.tong > 0 && <span className="tabular-nums"> {Math.min(st.tienDo.xong, st.tienDo.tong)}/{st.tienDo.tong}</span>}
+            </p>
           )}
           {st.loi && <p className="cl-tp-loi">{st.loi}</p>}
           {st.bienDich && !st.dang && (
             <>
               <p className="cl-tp-loi"><b>Compile Error</b> — javac từ chối code, chưa chạy kiểm nào.</p>
               <pre className="cl-tp-biendich">{st.bienDich}</pre>
+            </>
+          )}
+          {st.loiNap && !st.dang && !st.bienDich && (
+            <>
+              <p className="cl-tp-loi">
+                <b>{nhanLoiNap(st.loiNap) === 'cu-phap' ? 'Lỗi cú pháp (Compile Error)' : 'Lỗi khi nạp code'}</b> — code chưa chạy được nên các kiểm dưới đây đều trượt vì cùng một lỗi. Sửa chỗ này trước:
+              </p>
+              <pre className="cl-tp-biendich">{st.loiNap}</pre>
             </>
           )}
           {st.ketQua && !st.dang && !st.bienDich && (
@@ -168,7 +187,9 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
                       : `Diệt ${mut.diet}/${mut.tong} đột biến${st.cheDo === 'nop' ? (tatCaDat ? ' — Accepted' : ` — cần ≥ ${mut.nguong}`) : ''}`
                   ) : tatCaDat
                     ? (st.cheDo === 'nop' ? 'Accepted — đạt mọi kiểm' : 'Đạt mọi kiểm mẫu')
-                    : (st.cheDo === 'nop' ? 'Chưa đạt — Wrong Answer' : 'Còn kiểm mẫu trượt')}
+                    : st.loiNap
+                      ? (nhanLoiNap(st.loiNap) === 'cu-phap' ? 'Compile Error — sửa lỗi cú pháp ở trên' : 'Lỗi khi nạp code — xem ở trên')
+                      : (st.cheDo === 'nop' ? 'Chưa đạt — Wrong Answer' : 'Còn kiểm mẫu trượt')}
                 </div>
                 <div className="cl-tp-verdict-s">
                   {st.dat}/{st.tong} kiểm · <Timer size={11} className="inline" /> {st.ms < 1000 ? `${st.ms} ms` : `${(st.ms / 1000).toFixed(1)} s`}
@@ -206,27 +227,30 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
             <ol className="cl-tp-list">
               {st.ketQua.map((r, idx) => {
                 const an = !!r.an;
-                const coChiTiet = !an && !r.dat && !!(r.thay || r.mong);
+                // lỗi biên dịch/nạp chung đã in ở trên ⇒ không lặp lại ở từng kiểm
+                const loiChung = !!st.loiNap && !r.dat && r.thay === st.loiNap;
+                const coChiTiet = !an && !r.dat && !loiChung && !!(r.thay || r.mong);
                 const mo1 = mo[idx] ?? coChiTiet;
                 return (
                   <li key={idx} className="cl-tp-case" data-ok={r.boQua ? 'skip' : r.dat ? 'true' : 'false'}>
-                    <button type="button" className="cl-tp-row" onClick={() => setMo((m) => ({ ...m, [idx]: !mo1 }))} disabled={an || (!r.thay && !r.mong)}>
+                    <button type="button" className="cl-tp-row" onClick={() => setMo((m) => ({ ...m, [idx]: !mo1 }))} disabled={an || loiChung || (!r.thay && !r.mong)}>
                       {r.boQua ? <MinusCircle size={15} className="cl-tp-ic skip" /> : r.dat ? <CheckCircle2 size={15} className="cl-tp-ic ok" /> : <XCircle size={15} className="cl-tp-ic bad" />}
                       <span className="min-w-0 flex-1 text-left">
                         {an ? <><Lock size={11} className="mr-1 inline" />{laMut ? 'Đột biến ẩn' : 'Kiểm ẩn'} #{r.i + 1}</> : chuMoTa(r.moTa)}
                         {laMut && r.nhom === 'dot-bien' && !r.boQua && <b className="ml-2 text-xs">{r.dat ? '· đã diệt' : mut && !mut.xanh ? '· chưa chấm' : '· CÒN SỐNG'}</b>}
                       </span>
-                      {typeof r.ms === 'number' && <span className="cl-tp-ms">{r.ms} ms</span>}
-                      {!an && (r.thay || r.mong) && <ChevronRight size={14} className={`cl-tp-car ${mo1 ? 'is-open' : ''}`} />}
+                      {loiChung && <span className="cl-tp-ms">chưa chạy — lỗi ở trên</span>}
+                      {typeof r.ms === 'number' && !loiChung && <span className="cl-tp-ms">{r.ms} ms</span>}
+                      {!an && !loiChung && (r.thay || r.mong) && <ChevronRight size={14} className={`cl-tp-car ${mo1 ? 'is-open' : ''}`} />}
                     </button>
                     {an && !r.dat && laMut && mut?.xanh && (
                       <p className="cl-tp-hint">Đột biến ẩn còn sống — xem lại biên (=, ±1), nhánh chưa test (vai trò, giá trị không hợp lệ) và loại lỗi được ném.</p>
                     )}
-                    {an && !r.dat && !laMut && (
+                    {an && !r.dat && !laMut && !loiChung && (
                       <p className="cl-tp-hint">Kiểm ẩn trượt — xem lại các trường hợp chưa có trong kiểm mẫu: giá trị rỗng/biên, thứ tự, yêu cầu “lưu/nhớ” và các mục trong Requirements.</p>
                     )}
                     {r.boQua && <p className="cl-tp-hint">{r.boQua}</p>}
-                    {!an && mo1 && (r.thay || r.mong) && (
+                    {!an && mo1 && !loiChung && (r.thay || r.mong) && (
                       <dl className="cl-tp-io">
                         {r.mong && <div><dt>Mong đợi</dt><dd><code>{r.mong}</code></dd></div>}
                         {r.thay && <div><dt>{r.dat ? 'Nhận' : 'Nhận được'}</dt><dd><code>{r.thay}</code></dd></div>}

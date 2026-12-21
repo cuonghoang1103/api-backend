@@ -56,12 +56,10 @@ import {
 } from '@/components/code-lab/cham';
 import { bienDichReact, dungTrangDom, dungTrangReact } from '@/components/code-lab/cham/chamKhung';
 import { docKieu } from '@/components/code-lab/cham/daNgon.mjs';
+import { TEN_NGON, laTepCua, ngonCuaLuot, tepCuaLuot, filesSauKhiNap, seMatBanNhap } from '@/components/code-lab/luotNop';
 
-/** Đề đa ngôn ngữ (07/12/2026): tệp nào thuộc ngôn ngữ nào — mọi tệp ở chung `files` (lưu/nộp một lần), editor chỉ hiện tệp của ngôn ngữ đang chọn. */
-const laTepCua = (n: NgonLam) => (f: CodeBlock) =>
-  n === 'java' ? /\.java$/i.test(f.name) : n === 'python' ? /\.py$/i.test(f.name) : !/\.(java|py)$/i.test(f.name);
+/** Đề đa ngôn ngữ (07/12/2026): mọi tệp ở chung `files` (lưu/nộp một lần), editor chỉ hiện tệp của ngôn ngữ đang chọn — `laTepCua` (luotNop.ts). */
 const TEP_KHOI_DAU: Record<Exclude<NgonLam, 'javascript'>, string> = { java: 'Solution.java', python: 'solution.py' };
-const TEN_NGON: Record<NgonLam, string> = { javascript: 'JavaScript', java: 'Java', python: 'Python' };
 const KHOA_NGON = 'codelab.ngon';
 
 function defaultFileName(ex: { language: string; track?: { slug?: string } | null }): string {
@@ -298,18 +296,24 @@ export default function ExerciseDetailPage() {
     }
   }, [ex, tj, cham.dang, isAuthed, files]);
 
+  /** Đếm kiểm đã chấm xong để hiện "12/37" trong lúc chờ (onTung của máy chấm). */
+  const demTienDo = useCallback(() => {
+    setCham((c) => (c.dang && c.tienDo ? { ...c, tienDo: { ...c.tienDo, xong: c.tienDo.xong + 1 } } : c));
+  }, []);
+
   const chayThu = useCallback(async () => {
     if (!ex || !tj || cham.dang || laTinh) return; // trắc nghiệm/bảng: chỉ có Nộp
     if (ngonDung === 'java') { void chamJava('chay'); return; }
-    setCham({ ...CHAM_RONG, dang: 'chay' });
+    const tongMau = Array.isArray(tj.kiem) ? tj.kiem.length : 0;
+    setCham({ ...CHAM_RONG, dang: 'chay', tienDo: { xong: 0, tong: tongMau } });
     setPane('code');
     try {
-      const r = await chamBai({ exerciseId: ex.id, tj, files: tepMap, ngon: ngonDung });
-      setCham({ ...CHAM_RONG, cheDo: 'chay', ketQua: r.ketQua, diem: r.diem, dat: r.dat, tong: r.tong, ms: r.ms });
+      const r = await chamBai({ exerciseId: ex.id, tj, files: tepMap, ngon: ngonDung, onTung: demTienDo });
+      setCham({ ...CHAM_RONG, cheDo: 'chay', ketQua: r.ketQua, diem: r.diem, dat: r.dat, tong: r.tong, ms: r.ms, loiNap: r.loiNap });
     } catch (e) {
       setCham({ ...CHAM_RONG, loi: e instanceof Error ? e.message : String(e) });
     }
-  }, [ex, tj, tepMap, cham.dang, laTinh, ngonDung, chamJava]);
+  }, [ex, tj, tepMap, cham.dang, laTinh, ngonDung, chamJava, demTienDo]);
 
   const nop = useCallback(async () => {
     if (!ex || !tj || cham.dang) return;
@@ -323,10 +327,11 @@ export default function ExerciseDetailPage() {
         const r = await codeLabApi.getSubmitTests(ex.id);
         tjDu = r.data.data.testsJson;
       }
-      const r = await chamBai({ exerciseId: ex.id, tj: tjDu, files: tepMap, traLoi, ngon: ngonDung });
+      if (Array.isArray(tjDu.kiem)) setCham((c) => ({ ...c, tienDo: { xong: 0, tong: tjDu.kiem!.length } }));
+      const r = await chamBai({ exerciseId: ex.id, tj: tjDu, files: tepMap, traLoi, ngon: ngonDung, onTung: demTienDo });
       const ms = Math.round(performance.now() - t0);
       if (!isAuthed) {
-        setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua: r.ketQua, diem: r.diem, dat: r.dat, tong: r.tong, ms, daLuu: false });
+        setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua: r.ketQua, diem: r.diem, dat: r.dat, tong: r.tong, ms, daLuu: false, loiNap: r.loiNap });
         return;
       }
       try {
@@ -337,19 +342,19 @@ export default function ExerciseDetailPage() {
         // loại tĩnh: kết quả của MÁY CHỦ là chuẩn
         const ketQua = laTinh ? d.ketQua.map((k) => ({ ...k })) : r.ketQua;
         const dat = ketQua.filter((k) => k.dat).length;
-        setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua, diem: d.diem ?? tinhDiem(tjDu, ketQua), dat, tong: ketQua.length, ms, daLuu: true });
+        setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua, diem: d.diem ?? tinhDiem(tjDu, ketQua), dat, tong: ketQua.length, ms, daLuu: true, loiNap: laTinh ? null : r.loiNap });
         setStatus(d.status);
         if (d.submission.accepted) toast.success('Accepted — bài đã được tính là ĐÃ GIẢI 🎉');
         setLuotNop((ds) => (ds ? [d.submission, ...ds] : ds));
       } catch (e) {
         const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-        setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua: r.ketQua, diem: r.diem, dat: r.dat, tong: r.tong, ms, loi: msg ? `Không lưu được lượt nộp: ${msg}` : 'Không lưu được lượt nộp (mạng?). Kết quả chấm vẫn ở dưới.' });
+        setCham({ ...CHAM_RONG, cheDo: 'nop', ketQua: r.ketQua, diem: r.diem, dat: r.dat, tong: r.tong, ms, loiNap: r.loiNap, loi: msg ? `Không lưu được lượt nộp: ${msg}` : 'Không lưu được lượt nộp (mạng?). Kết quả chấm vẫn ở dưới.' });
       }
     } catch (e) {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
       setCham({ ...CHAM_RONG, loi: msg || (e instanceof Error ? e.message : String(e)) });
     }
-  }, [ex, tj, tepMap, traLoi, files, isAuthed, laTinh, cham.dang, ngonDung, chamJava]);
+  }, [ex, tj, tepMap, traLoi, files, isAuthed, laTinh, cham.dang, ngonDung, chamJava, demTienDo]);
 
   const moXemTruoc = useCallback(async () => {
     if (!ex || !tj) return;
@@ -480,6 +485,36 @@ export default function ExerciseDetailPage() {
   // mutation (01/11/2026): đạt = test xanh với code đúng + diệt ≥ ngưỡng đột biến (chapNhan); loại khác: mọi kiểm đạt
   const daDat = cham.cheDo === 'nop' && !!cham.ketQua && cham.tong > 0 && chapNhan(tj, cham.ketQua);
 
+  /**
+   * Nạp code của một lượt nộp (mục 69, 21/12/2026). Đề đa ngôn ngữ: mở đúng tab ngôn ngữ của lượt, CHỈ thay tệp của
+   * ngôn ngữ đó (nháp ngôn ngữ khác giữ nguyên), hỏi trước khi ghi đè bản đang soạn và cho Hoàn tác trong toast.
+   */
+  const napLuot = (s: CodeSubmission) => {
+    const tep = tepCuaLuot(s.code);
+    if (!tep.length) return;
+    const n = ngonCo.length ? ngonCuaLuot(s) : null;
+    const sau = filesSauKhiNap(files, tep, n);
+    const maKhoiDau = n && n !== 'javascript' ? daNgonDe?.khoiDau?.[n] : undefined;
+    const khoiDau: CodeBlock[] = !n || n === 'javascript'
+      ? (ex.starterCodeJson ?? []).filter(n ? laTepCua('javascript') : () => true)
+      : typeof maKhoiDau === 'string' ? [{ name: TEP_KHOI_DAU[n], language: n, code: maKhoiDau }] : [];
+    const luc = new Date(s.createdAt).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+    const tenN = n ? ` (${TEN_NGON[n]})` : '';
+    if (seMatBanNhap(files, sau, n, khoiDau)
+      && !window.confirm(`Nạp code lượt ${luc}${tenN} sẽ THAY bản đang soạn${n ? ` của ${TEN_NGON[n]}` : ''} trong editor (chưa lưu thì sẽ mất — có nút Hoàn tác ngay sau khi nạp). Tiếp tục?`)) return;
+    const truoc = files;
+    const ngonTruoc = ngonDung;
+    setFiles(sau);
+    if (n && n !== ngonDung) chonNgon(n);
+    setPane('code');
+    toast((t) => (
+      <span className="inline-flex items-center gap-2 text-sm">
+        Đã nạp code lượt {luc}{tenN}.
+        <button type="button" className="underline" onClick={() => { setFiles(truoc); if (n && n !== ngonTruoc) chonNgon(ngonTruoc); toast.dismiss(t.id); }}>Hoàn tác</button>
+      </span>
+    ), { duration: 8000 });
+  };
+
   const TABS: Array<{ id: LeftTab; label: string; icon: React.ReactNode; badge?: number }> = [
     { id: 'de', label: deLon ? 'Đề (bản in)' : 'Đề bài', icon: <FileText size={14} /> },
     ...(hints.length ? [{ id: 'goiy' as LeftTab, label: 'Gợi ý', icon: <Lightbulb size={14} />, badge: hints.length }] : []),
@@ -565,7 +600,8 @@ export default function ExerciseDetailPage() {
               {deLon ? (
                 <BanIn ex={ex} lang={lang} onPickLang={pickLangUi} />
               ) : (
-                <ProblemCard key={ex.id} ex={ex} lang={lang} onPickLang={pickLangUi} solved={daGiai} orderLabel={orderLabel} isLab211={isLab211} anGoiY={hints.length > 0} />
+                <ProblemCard key={ex.id} ex={ex} lang={lang} onPickLang={pickLangUi} solved={daGiai} orderLabel={orderLabel} isLab211={isLab211} anGoiY={hints.length > 0}
+                  ngonHien={ngonCo.length ? { dang: TEN_NGON[ngonDung], tatCa: ngonCo.map((n) => TEN_NGON[n]) } : null} />
               )}
               {hints.length > 0 && !deLon && (
                 <button type="button" className="cl-hint-cta" onClick={() => openTab('goiy')}><Lightbulb size={14} /> Bí? Mở gợi ý từng bước ({hints.length})</button>
@@ -619,6 +655,7 @@ export default function ExerciseDetailPage() {
                 loginHref={loginHref}
                 revealed={solutionShown}
                 onReveal={setSolutionShown}
+                ngon={ngonCo.length ? ngonDung : null}
               />
             </div>
 
@@ -634,24 +671,30 @@ export default function ExerciseDetailPage() {
                     <p className="cl-side-sub">Chưa có lượt nộp nào. Bấm <b>Nộp</b> để chấm toàn bộ kiểm (kể cả kiểm ẩn).</p>
                   ) : (
                     <>
-                    <TomTatLuotNop luot={luotNop} phongVan={params.trackSlug === 'dsa-interview-practice' || params.trackSlug === 'csd201-practice'} />
+                    <TomTatLuotNop luot={luotNop} daNgon={ngonCo.length > 0} phongVan={params.trackSlug === 'dsa-interview-practice' || params.trackSlug === 'csd201-practice'} />
                     <table className="cl-subs">
-                      <thead><tr><th>Lúc</th><th>Kết quả</th><th>Kiểm</th><th>Điểm</th><th>Thời gian</th><th /></tr></thead>
+                      <thead><tr><th>Lúc</th>{ngonCo.length > 0 && <th>Ngôn ngữ</th>}<th>Kết quả</th><th>Kiểm</th><th>Điểm</th><th>Thời gian</th><th /></tr></thead>
                       <tbody>
-                        {luotNop.map((s) => (
+                        {luotNop.map((s) => {
+                          const nL = ngonCuaLuot(s);
+                          const coTep = tepCuaLuot(s.code).length > 0;
+                          return (
                           <tr key={s.id} data-ok={s.accepted ? 'true' : 'false'}>
                             <td className="whitespace-nowrap">{new Date(s.createdAt).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                            {ngonCo.length > 0 && <td className="whitespace-nowrap">{TEN_NGON[nL]}</td>}
                             <td className="font-semibold">{s.accepted ? 'Accepted' : 'Chưa đạt'}</td>
                             <td className="tabular-nums">{s.passed}/{s.total}</td>
                             <td className="tabular-nums">{s.score != null ? (s.maxScore === 100 ? `${s.score}%` : `${s.score}/${s.maxScore}`) : '—'}</td>
-                            <td className="tabular-nums whitespace-nowrap" title="Thời gian máy chấm chạy toàn bộ kiểm (đo trong trình duyệt)">{dinhDangMs(s.ms)}</td>
+                            <td className="tabular-nums whitespace-nowrap" title={nL === 'java' ? 'Thời gian máy chấm máy chủ chạy toàn bộ kiểm (Java)' : 'Thời gian máy chấm chạy toàn bộ kiểm (đo trong trình duyệt của bạn)'}>{dinhDangMs(s.ms)}</td>
                             <td>
-                              {Array.isArray(s.code) && (s.code as CodeBlock[]).length > 0 && (
-                                <button type="button" className="cl-subs-load" onClick={() => { setFiles((s.code as CodeBlock[]).map((b) => ({ ...b }))); setPane('code'); toast.success('Đã nạp code của lượt này vào editor'); }}>Nạp code</button>
+                              {coTep && (
+                                <button type="button" className="cl-subs-load" onClick={() => napLuot(s)}
+                                  title={ngonCo.length > 0 ? `Nạp code ${TEN_NGON[nL]} của lượt này (mở tab ${TEN_NGON[nL]})` : 'Nạp code của lượt này vào editor'}>Nạp code</button>
                               )}
                             </td>
                           </tr>
-                        ))}
+                          );
+                        })}
                       </tbody>
                     </table>
                     </>

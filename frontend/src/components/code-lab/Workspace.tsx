@@ -28,7 +28,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { FilePlus, FolderPlus, Trash2, Pencil, Download, Upload, Loader2, FileCode2 } from 'lucide-react';
 import toast from 'react-hot-toast';
-import { CodeEditor } from '@/components/exp-hub/CodeEditor';
+import { SoanCode, ThanhSoan, useTuyChonSoan } from '@/components/code-lab/editor/SoanCode';
 import { codeLabApi } from '@/lib/code-lab-api';
 import type { CodeBlock } from '@/types/code-lab';
 
@@ -101,6 +101,8 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
   const flavor = useMemo(() => flavorFor(trackSlug, language), [trackSlug, language]);
   const [active, setActive] = useState(0);
   const [busy, setBusy] = useState<'zip' | 'import' | null>(null);
+  // trợ giúp gõ (21/12/2026, mục 65): tự đóng ngoặc + gợi ý — bật/tắt ở "⌨ Phím tắt", nhớ theo máy
+  const [tuyChon, setTuyChon] = useTuyChonSoan();
   const importRef = useRef<HTMLInputElement>(null);
 
   const idx = Math.min(active, Math.max(0, files.length - 1));
@@ -268,9 +270,12 @@ export function Workspace({ files, onChange, exerciseId, trackSlug, language, pr
         <div className="p-2">
           {current ? (
             <>
-              <div className="mb-1 truncate font-mono text-[11px]" style={{ color: 'var(--text-secondary)' }}>{current.name}</div>
-              <CodeEditor value={current.code} language={current.language || language} onChange={setCode} height={editorHeight}
-                placeholder={flavor.javaStyle ? 'Write your Java code…' : 'Write your solution…'} />
+              <div className="mb-1 flex items-center gap-2">
+                <span className="min-w-0 flex-1 truncate font-mono text-[11px]" style={{ color: 'var(--text-secondary)' }}>{current.name}</span>
+                <ThanhSoan tuyChon={tuyChon} onDoi={setTuyChon} />
+              </div>
+              <SoanCode key={current.name} value={current.code} language={current.language || language} tenTep={current.name} onChange={setCode} height={editorHeight}
+                tuyChon={tuyChon} placeholder={flavor.javaStyle ? 'Write your Java code…' : 'Write your solution…'} />
             </>
           ) : (
             <p className="p-4 text-sm" style={{ color: 'var(--text-secondary)' }}>

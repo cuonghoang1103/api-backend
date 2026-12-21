@@ -62,3 +62,29 @@ describe('parseBlocks', () => {
     assert.equal((kq.blocks as unknown[]).length, 1);
   });
 });
+
+/**
+ * Mục 66 (21/12/2026): prompt NetBeans/"Specific Java APIs" từng dùng cho MỌI bài, kể cả bài JS và đề đa ngôn ngữ ⇒
+ * bài giảng ghi "Specific Java APIs needed (adapted for JavaScript)" và bịa cây package/test/README.
+ */
+import { heThongGiang, ngonLamDuoc } from './codeLab.explain.service.js';
+
+describe('heThongGiang — prompt theo ngôn ngữ', () => {
+  const daNgon = { daNgon: { kieu: '(int[] a) -> int', ham: 'f', ngon: ['java', 'python'] }, kiem: [{ du: { args: [[1]] } }] };
+  it('bài JS thường ⇒ bản chung, không NetBeans', () => {
+    const p = heThongGiang({ title: 'Lab check-in', language: 'javascript' });
+    assert.ok(!/NetBeans/.test(p));
+    assert.ok(!/specific Java APIs/i.test(p));
+    assert.match(p, /Do NOT invent folders, packages, test files, README/);
+  });
+  it('đề đa ngôn ngữ ⇒ bản chung + ngonLamDuoc liệt kê đủ', () => {
+    assert.deepEqual(ngonLamDuoc({ language: 'javascript', testsJson: daNgon }), ['JavaScript', 'Java 21', 'Python 3']);
+    assert.match(heThongGiang({ title: 'Two sum', language: 'javascript', testsJson: daNgon }), /MULTI-LANGUAGE/);
+  });
+  it('bài Java một ngôn ngữ ⇒ giữ bản NetBeans như trước', () => {
+    assert.match(heThongGiang({ title: 'OOP', language: 'java' }), /NetBeans/);
+  });
+  it('LAB211 ⇒ bản NetBeans (kèm luật thầy)', () => {
+    assert.match(heThongGiang({ title: 'J1.S.P0055_Doctor (37 LOC)', language: 'java' }), /NetBeans/);
+  });
+});

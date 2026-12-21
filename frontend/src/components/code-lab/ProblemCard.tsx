@@ -81,9 +81,14 @@ interface Props {
   isLab211: boolean;
   /** Gợi ý đã có tab riêng (trang làm bài đợt Academy) ⇒ không in lại trong thẻ đề. */
   anGoiY?: boolean;
+  /**
+   * Đề đa ngôn ngữ (21/12/2026, mục 66): ngôn ngữ ĐANG làm + danh sách làm được. `ex.language` của đề loại này luôn là
+   * 'javascript', nên chip cũ ghi "javascript" cả khi người học đang ở tab Java/Python.
+   */
+  ngonHien?: { dang: string; tatCa: string[] } | null;
 }
 
-export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211, anGoiY }: Props) {
+export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211, anGoiY, ngonHien }: Props) {
   const L = (s: string | null | undefined) => pickLang(s, lang);
   const bilingual = hasBilingual(ex);
 
@@ -132,7 +137,11 @@ export function ProblemCard({ ex, lang, onPickLang, solved, orderLabel, isLab211
               <CheckCircle2 size={13} /> Đã giải
             </span>
           )}
-          <span className="cl-meta-chip">{ex.language}</span>
+          {ngonHien ? (
+            <span className="cl-meta-chip" title={`Đề này làm được bằng ${ngonHien.tatCa.join(', ')} — chọn ở khung Code. Đang làm: ${ngonHien.dang}.`}>
+              {ngonHien.dang}<span className="max-sm:hidden" style={{ color: 'var(--text-muted)' }}>&nbsp;· {ngonHien.tatCa.length} ngôn ngữ</span>
+            </span>
+          ) : <span className="cl-meta-chip">{ex.language}</span>}
           {ex.estimatedMinutes ? <span className="cl-meta-chip"><Clock size={12} /> ≈ {ex.estimatedMinutes} phút</span> : null}
           <span className="cl-meta-chip">{ex.points} điểm</span>
         </div>

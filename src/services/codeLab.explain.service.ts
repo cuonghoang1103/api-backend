@@ -29,6 +29,7 @@ import { normalizeBlocks, type DocBlock } from './snippets.aiDoc.service.js';
 // áp luật chín gói Java lên một bài Python thì là bịa.
 import { luatKemKhung } from './labRoom/quyTacThay.js';
 import { khungChoPrompt, laBaiLab211, type BaiCoKhung } from './labRoom/khungDuAn.js';
+import { coDaNgon } from './codeLab.mayChu.js';
 
 const MAX_QUESTION = 1200;
 const MAX_HISTORY = 12;
@@ -62,7 +63,7 @@ async function loadExercise(id: number) {
     select: {
       id: true, title: true, language: true, difficulty: true,
       problemHtml: true, inputSpec: true, outputSpec: true, constraints: true,
-      concepts: true, starterCodeJson: true, solutionCodeJson: true,
+      concepts: true, starterCodeJson: true, solutionCodeJson: true, testsJson: true,
       aiExplanationJson: true, aiExplainedAt: true,
       module: { select: { name: true } },
       track: { select: { name: true } },
@@ -89,12 +90,25 @@ function plain(html: string | null | undefined, cap = 16000): string {
     .slice(0, cap);
 }
 
+/**
+ * Ngôn ngữ làm được của đề (21/12/2026, mục 66). Đề đa ngôn ngữ (`testsJson.daNgon`) có `language = 'javascript'` nhưng
+ * người học chọn được Java 21 / Python 3 ở trang bài — bài giảng AI cache THEO ĐỀ (không theo ngôn ngữ), nên phải viết
+ * trung lập ngôn ngữ chứ không mặc định "JavaScript/Node.js".
+ */
+export function ngonLamDuoc(ex: { language: string; testsJson?: unknown }): string[] {
+  const khac = [coDaNgon(ex.testsJson, 'java') ? 'Java 21' : null, coDaNgon(ex.testsJson, 'python') ? 'Python 3' : null].filter(Boolean) as string[];
+  return khac.length ? ['JavaScript', ...khac] : [ex.language];
+}
+
 function briefFor(ex: Awaited<ReturnType<typeof loadExercise>>): string {
+  const ngon = ngonLamDuoc(ex);
   const parts = [
     `Track: ${ex.track?.name ?? ''}`,
     `Module: ${ex.module?.name ?? ''}`,
     `Exercise: ${ex.title}`,
-    `Language: ${ex.language}`,
+    ngon.length > 1
+      ? `Language: MULTI-LANGUAGE — the student may solve it in ${ngon.join(', ')} (they pick one on the page; the starter below is the JavaScript one)`
+      : `Language: ${ex.language}`,
     `Difficulty: ${ex.difficulty}`,
     '',
     'BRIEF:',
@@ -171,6 +185,61 @@ Rules:
   exercise is worthless here.`;
 
 /**
+ * Bản cho MỌI bài KHÔNG phải Java/LAB211 (21/12/2026, mục 66). EXPLAIN_SYSTEM ở trên viết cho dự án NetBeans của LAB211
+ * (cây package, "The specific Java APIs") nhưng trước đây được dùng cho CẢ bài JS/React/Python/SQL — model buộc phải vẽ
+ * "dự án NetBeans" cho một hàm JS rồi ghi kiểu "Specific Java APIs needed (adapted for JavaScript)" và bịa cây
+ * package/test/README không có thật. Bản này giữ chiều sâu và thứ tự, chỉ bỏ phần riêng của Java/NetBeans.
+ */
+const EXPLAIN_SYSTEM_CHUNG = `You are a patient university lab tutor explaining ONE programming exercise to a
+student who is about to attempt it. The student is Vietnamese and studying in English.
+
+Return ONLY a JSON array of blocks, no prose around it. Each block is one of:
+  {"type":"heading","text":"…","textVi":"…"}
+  {"type":"prose","html":"<p>…</p>","htmlVi":"<p>…</p>"}
+  {"type":"code","language":"javascript","title":"…","titleVi":"…","code":"…"}
+  {"type":"mermaid","code":"flowchart LR\n  A[input] --> B[step]"}
+
+Rules:
+- Every heading and prose block MUST carry both the English field and its Vietnamese
+  companion. Code is written once; its comments stay in English.
+- A "code" block's "language" is the REAL language of that snippet (javascript, jsx,
+  python, java, sql, bash, text…). Never label one language's code as another's.
+- 12 to 22 blocks. Cover, IN THIS ORDER:
+
+  1. What the exercise is really asking, in one paragraph, in plain words.
+  2. The files involved — ONLY if the STARTER section shows more than one file: a
+     "code" block with language "text" listing exactly those files, each with a short
+     "<- what it is for" comment. Do NOT invent folders, packages, test files, README,
+     build files or a project layout that the brief and the starter do not show. For a
+     single function or a single file, skip this block.
+  3. The data: inputs, outputs and the shapes/types involved, and why.
+  4. The approach, step by step, in the order you would actually write it, with the
+     time/space cost when it matters.
+  5. The language features and library APIs needed and why each one (name the exact
+     methods). If the header says MULTI-LANGUAGE, explain the algorithm language-neutrally
+     and give the equivalent API in EACH listed language, labelled per language (e.g.
+     "JavaScript: Map · Java: HashMap · Python: dict"). Never write "X API (adapted for Y)".
+  6. Every edge case and rule the brief or its examples imply (empty input, duplicates,
+     bounds, exact output format/messages).
+  7. The three or four mistakes students make on THIS exercise.
+  8. How the grader or an examiner would test it, and two or three questions they might
+     ask, with the short answer to each.
+- When you are not sure how the grader or the runtime behaves, say it is an assumption;
+  do not present a guess as a fact about this platform.
+- If the brief contradicts itself (an example disagrees with the rules), SAY SO in its own
+  block and state which one to follow.
+- DO NOT give the finished solution. Short illustrative snippets of one technique are
+  fine; a complete working program is not.
+- prose html may use only <p> <ul> <ol> <li> <code> <strong> <em> <pre> <table>.
+- INSIDE prose html, escape "<" as &lt; (e.g. &lt;code&gt;Map&amp;lt;string, number&amp;gt;&lt;/code&gt;);
+  a raw "<" glued to a letter is read as an HTML tag and disappears. Inside a "code"
+  block, write it normally.
+- At most ONE "mermaid" block: a small flowchart of the algorithm or of the data flow.
+  Keep node labels short and in English.
+- Be concrete about THIS exercise: quote its wording, its examples and its numbers.
+  Generic advice that would fit any exercise is worthless here.`;
+
+/**
  * System prompt của phần GIẢNG BÀI, có luật thầy khi bài thuộc LAB211.
  *
  * Dùng `luatKemKhung` chứ không `heThong`: `heThong` kèm `GIONG_NOI` ("reply in
@@ -180,9 +249,11 @@ Rules:
  * Luật đặt TRƯỚC, nhiệm vụ đặt SAU: nhiệm vụ là thứ model phải làm ngay, và
  * đoạn cuối prompt là đoạn nó bám chắc nhất.
  */
-function heThongGiang(ex: BaiCoKhung): string {
-  if (!laBaiLab211(ex)) return EXPLAIN_SYSTEM;
-  return luatKemKhung(khungChoPrompt(ex), EXPLAIN_SYSTEM);
+export function heThongGiang(ex: BaiCoKhung & { language?: string | null; testsJson?: unknown }): string {
+  if (laBaiLab211(ex)) return luatKemKhung(khungChoPrompt(ex), EXPLAIN_SYSTEM);
+  // Bài Java một ngôn ngữ giữ bản NetBeans như trước; mọi bài khác (kể cả đề đa ngôn ngữ JS/Java/Python) dùng bản chung.
+  const java = (ex.language || '').toLowerCase() === 'java' && ngonLamDuoc({ language: 'java', testsJson: ex.testsJson }).length === 1;
+  return java ? EXPLAIN_SYSTEM : EXPLAIN_SYSTEM_CHUNG;
 }
 
 /** The cached explanation, if one exists. Free to read — generating cost the
@@ -354,6 +425,21 @@ the package and the class from the layout above, never with a vague "in a helper
 Label every fence: \`\`\`java for code, \`\`\`text for a tree or a console transcript — an
 unlabelled fence is rendered inline and a tree collapses into one run-on line.`;
 
+/** Hỏi-tiếp cho bài KHÔNG phải Java/LAB211 (21/12/2026): không nói "package/class", nhãn fence theo đúng ngôn ngữ. */
+const CHAT_SYSTEM_CHUNG = `You are the same lab tutor, now answering a follow-up question about an
+explanation the student has just read. Answer in BOTH languages: first English, then the
+same answer in Vietnamese under a line that reads "Tiếng Việt:".
+
+Keep it short and concrete — a few sentences, plus a small code snippet only when it
+genuinely clarifies. Refer back to the explanation the student is looking at. Never hand
+over a complete solution to the exercise; guide instead. If the question is not about
+this exercise or about programming, say so briefly and steer back.
+
+Write snippets in the language the student asks about; if the exercise is MULTI-LANGUAGE
+and the question does not say which, ask or show the idea language-neutrally. Do not
+invent files or project structure the exercise does not have. Label every fence with its
+real language (\`\`\`javascript, \`\`\`python, \`\`\`java, \`\`\`text for a console transcript).`;
+
 export interface FollowUpMessage { role: 'user' | 'assistant'; content: string }
 
 /** Answer a follow-up about the cached explanation. Not stored. */
@@ -393,7 +479,9 @@ export async function askFollowUp(
     step: 'generation',
     feature: 'codelab',
     purpose: 'codelab_coach', // gia sư tương tác → Opus 4.8 (không phải codelab_bulk rẻ)
-    system: laBaiLab211(ex) ? luatKemKhung(khungChoPrompt(ex), CHAT_SYSTEM) : CHAT_SYSTEM,
+    system: laBaiLab211(ex)
+      ? luatKemKhung(khungChoPrompt(ex), CHAT_SYSTEM)
+      : heThongGiang(ex) === EXPLAIN_SYSTEM ? CHAT_SYSTEM : CHAT_SYSTEM_CHUNG,
     messages,
     maxTokens: 4000,
     maxRetries: 2,

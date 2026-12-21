@@ -3322,3 +3322,30 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (commit sau 913beb4e7):** thêm `min-h-0` cho cột + thẻ, nút đánh giá `shrink-0`, tiêu đề thẻ lặp lại trên mặt sau, phím Space/Enter lật · 1–4 đánh giá · Esc thoát, nhãn trợ năng.
 - **Ảnh hưởng:** ôn thẻ Sổ tay mọi ngôn ngữ; thẻ ngắn không đổi.
 - **Bài học:** vùng cuộn trong flex cột luôn cần `min-h-0` ở MỌI tầng cha flex — thiếu một tầng là cuộn chết câm.
+### 21/12/2026 — Web (Code Lab) — "Nạp code" lượt nộp ghi đè nháp không hỏi, sai tab ngôn ngữ; lượt nộp không có cột ngôn ngữ (CLNAP2112)
+- **Triệu chứng:** đề đa ngôn ngữ (Lab check-in): đang ở Python, bấm "Nạp code" một lượt JS ⇒ tab vẫn Python, editor về code khởi đầu Python, nháp Python mất không cảnh báo; nạp lại bản Python cũ cũng xoá nháp đang gõ không hỏi; bảng lượt nộp không ghi ngôn ngữ, "Nhanh nhất" gộp JS (trình duyệt) với Java (máy chấm máy chủ).
+- **Nguyên nhân:** `frontend/src/app/code-lab/[trackSlug]/[exerciseSlug]/page.tsx` (nút "Nạp code") gọi `setFiles(s.code)` — thay TOÀN BỘ tệp mọi ngôn ngữ, không đổi `ngon`, không hỏi; `LuotNopTomTat.tsx` lấy min `ms` trên mọi lượt.
+- **Cách sửa:** `components/code-lab/luotNop.ts` (+ test 12 ca): ngôn ngữ của lượt suy từ `gradeKind` (cột có sẵn), chỉ thay tệp của ngôn ngữ đó, mở đúng tab, `window.confirm` khi sẽ mất bản đang soạn (bỏ qua nếu là code khởi đầu/giống hệt) + toast "Hoàn tác"; cột "Ngôn ngữ", "Nhanh nhất" tách theo ngôn ngữ. Nhánh `codelab/ra-soat-2112`.
+- **Ảnh hưởng:** người làm đề đa ngôn ngữ (DSA/CSD201…) có thể mất bản nháp chưa lưu khi xem lại lượt cũ.
+- **Bài học:** một thao tác ghi đè dữ liệu người dùng phải (1) chỉ đụng phần đúng phạm vi, (2) hỏi khi sắp mất thứ chưa lưu, (3) cho hoàn tác.
+
+### 21/12/2026 — Web (Code Lab) — bài giảng AI của bài JS/đa ngôn ngữ nói "Specific Java APIs (adapted for JavaScript)", bịa cây package/test/README (CLAI2112)
+- **Triệu chứng:** "Giải thích AI" của Lab check-in (đề JS/Java/Python) nói JavaScript/Node.js khi tab Java đang chọn, có mục "Specific Java APIs needed (adapted for JavaScript)" và vẽ cây package/test/README không có thật.
+- **Nguyên nhân:** `src/services/codeLab.explain.service.ts` — `EXPLAIN_SYSTEM` viết cho dự án NetBeans của LAB211 (mục 2 "THE PROJECT STRUCTURE … NetBeans", mục 6 "The specific Java APIs") nhưng `heThongGiang()` dùng nó cho MỌI bài không phải LAB211; brief chỉ ghi `Language: javascript`, không nói đề làm được bằng Java/Python.
+- **Cách sửa:** thêm `EXPLAIN_SYSTEM_CHUNG` + `CHAT_SYSTEM_CHUNG` (không bịa tệp ngoài starter, API theo đúng ngôn ngữ, đề đa ngôn ngữ ⇒ trung lập + tương đương từng ngôn ngữ); `heThongGiang` chỉ giữ bản NetBeans cho LAB211 và bài Java một ngôn ngữ; brief ghi "MULTI-LANGUAGE — JavaScript, Java 21, Python 3". Test trong `codeLabExplain.parse.test.ts`.
+- **Ảnh hưởng:** bài giảng đã CACHE trên đề (`aiExplanationJson`) vẫn là bản cũ tới khi một người Pro bấm "Tạo lại".
+- **Bài học:** prompt viết cho một track không được làm mặc định cho mọi track; nội dung cache theo đề phải trung lập với lựa chọn của người xem.
+
+### 21/12/2026 — Web (Code Lab) — lỗi cú pháp lặp lại ở từng kiểm (CLLOINAP2112)
+- **Triệu chứng:** cố ý gõ sai cú pháp ở App.js (FER202 Routes/NavLink): khung kết quả in "Lỗi cú pháp ở src/App.js: … (12:5)" lặp ở cả 6 kiểm, verdict "Wrong Answer".
+- **Nguyên nhân:** `cham/chamKhung.ts` (biên dịch sucrase hỏng ⇒ gán `r.loi` cho từng kiểm), tương tự lỗi nạp ở `chamJs.ts`/`chamPython.ts`; `TestPanel.tsx` chỉ có khối "Compile Error" cho Java.
+- **Cách sửa:** `cham/loiNap.ts › tachLoiNap` (+ 8 ca test) nhận ra "mọi kiểm trượt vì cùng một lỗi cú pháp/nạp" (loại trừ lỗi mạng/máy chấm), `chamBai` trả `loiNap`; TestPanel in lỗi MỘT lần (giữ vị trí dòng:cột), verdict "Compile Error", từng kiểm ghi "chưa chạy — lỗi ở trên". Điểm/lượt nộp không đổi.
+- **Ảnh hưởng:** chỉ hiển thị; người học khó thấy đây là lỗi biên dịch chứ không phải sai đáp án.
+- **Bài học:** phân loại lỗi theo tầng (biên dịch / chạy / sai đáp án / hạ tầng) trước khi hiện — cùng một thông báo lặp N lần là dấu hiệu lỗi tầng trên.
+
+### 21/12/2026 — Nội dung (Code Lab FER202) — mẹo/ví dụ "choose an option" ở bài điền bảng và sắp xếp; json-server không ghim phiên bản (CLFER2112)
+- **Triệu chứng:** "Which layer does it belong to?" bắt GÕ chữ nhưng mẹo nói "đọc hết các lựa chọn rồi mới chọn"; Exercise 26 (sắp xếp) có ví dụ "Question → choose an option"; bước cài ghi `npm install -g json-server` không phiên bản trong khi bài, máy chấm (json-server giả trong `domAgent.ts`) và PE dùng hành vi 0.17 (id số, `_expand`, `_limit`).
+- **Nguyên nhân:** `content/codelab/fer202-practice/nguon/_chung.mjs › tinh()` gắn một mẹo + một ví dụ chung cho cả choice/order/table (43 đề); npm dist-tag `latest` của json-server là `1.0.0-beta.15` (registry, đo 21/12/2026) ⇒ cài không phiên bản ra v1 (id chuỗi, bỏ `_expand`, `_per_page` — README "Migration Notes (v0 → v1)").
+- **Cách sửa:** mẹo/ví dụ theo dạng bài (order: kéo/↑↓; table chữ: gõ, không phân biệt hoa thường; table chọn; choice giữ nguyên); Ex26 ghi chú phiên bản + `npm install -D json-server@0.17.4`, gợi ý chung PE `npx json-server@0.17.4 …`; câu "dev.cmd" nhận thêm dạng có `@0.17.4`. JSON xuất lại bằng `codelab-xuat-de.mjs`. Commit `[CHỜ NẠP]`.
+- **Ảnh hưởng:** người học cài json-server mới nhất thì code đúng theo bài vẫn có thể chạy khác trên máy (id chuỗi, `_expand` không gắn quan hệ).
+- **Bài học:** mọi lệnh cài công cụ trong bài phải ghim phiên bản mà bài/máy chấm giả định; văn mẫu sinh tự động phải theo dạng bài.

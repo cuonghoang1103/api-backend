@@ -19,13 +19,14 @@
  *    gửi lời giải (cờ `solutionGate: 'accepted'`) tới khi người học có một lượt Nộp đạt 100%; API lời giải trả
  *    403 `CODELAB_LOI_GIAI_CAN_DAT`. Vừa Nộp đạt trong phiên này thì bấm mở là lấy được (không cần tải lại trang).
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Eye, EyeOff, Loader2, Lock, LogIn } from 'lucide-react';
 import type { CodeBlock } from '@/types/code-lab';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { layLoiGiaiUi } from '@/lib/codelabUi';
 import { CodeViewer } from '@/components/exp-hub/CodeViewer';
+import { TEN_NGON, laTepCua, loiGiaiCoNgon, type NgonLam } from './luotNop';
 
 interface Props {
   exerciseId: number;
@@ -43,10 +44,15 @@ interface Props {
   loginHref: string;
   revealed: boolean;
   onReveal: (v: boolean) => void;
+  /**
+   * Đề đa ngôn ngữ (21/12/2026, mục 66): ngôn ngữ đang chọn ở khung Code. Lời giải chính thức của loại đề này thường chỉ có
+   * bản JavaScript — trước đây tab Java vẫn mở thẳng `solution.js` mà không nói gì.
+   */
+  ngon?: NgonLam | null;
 }
 
 export function SolutionPanel({
-  exerciseId, lang, solution, explanationHtml, explanationHtmlVi, hasSolution, needLogin, gate, loginHref, revealed, onReveal,
+  exerciseId, lang, solution, explanationHtml, explanationHtmlVi, hasSolution, needLogin, gate, loginHref, revealed, onReveal, ngon = null,
 }: Props) {
   const [confirming, setConfirming] = useState(false);
   const [active, setActive] = useState(0);
@@ -59,6 +65,13 @@ export function SolutionPanel({
   const html = fetched ? fetched.html : explanationHtml;
   const htmlVi = fetched ? fetched.htmlVi : explanationHtmlVi;
   const coSan = code.length > 0 || !!html;
+  // đổi ngôn ngữ ⇒ mở tệp lời giải của ngôn ngữ đó nếu có
+  const tenTep = code.map((b) => b.name).join('|');
+  useEffect(() => {
+    if (!ngon) return;
+    const i = tenTep.split('|').findIndex((name) => laTepCua(ngon)({ name }));
+    setActive(i >= 0 ? i : 0);
+  }, [ngon, tenTep]);
 
   const moLoiGiai = async () => {
     setConfirming(false);
@@ -197,6 +210,13 @@ export function SolutionPanel({
           <EyeOff size={13} /> Che lại
         </button>
       </div>
+      {ngon && code.length > 0 && !loiGiaiCoNgon(code, ngon) && (
+        <p className="rounded-lg border px-3 py-2 text-xs leading-relaxed" style={{ borderColor: '#fde68a', background: '#fffbeb', color: '#92400e' }}>
+          Bạn đang làm bằng <b>{TEN_NGON[ngon]}</b>, nhưng lời giải chính thức của đề này chỉ có bản{' '}
+          <b>{[...new Set(code.map((b) => (/\.java$/i.test(b.name) ? 'Java' : /\.py$/i.test(b.name) ? 'Python' : 'JavaScript')))].join(' / ')}</b>{' '}
+          ({code.map((b) => b.name).join(', ')}). Thuật toán và các bước giống nhau — đọc ý tưởng rồi tự viết lại bằng {TEN_NGON[ngon]}; bộ kiểm của tab {TEN_NGON[ngon]} chấm đúng đề này.
+        </p>
+      )}
       {cur && <CodeViewer code={cur.code} language={cur.language} filename={cur.name} maxHeight="560px" />}
       {giaiThich && (
         <div className="cl-pcard cl-pcard-body">

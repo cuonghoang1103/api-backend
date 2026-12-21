@@ -632,6 +632,24 @@ function giongNhau(a: string, b: string) {
   return A.length ? A.filter((w) => B.has(w)).length / A.length : 0;
 }
 
+/**
+ * 21/12/2026 (mục 89): lời khi KHÔNG chấm được lượt đọc. Trước đây mọi trường hợp đều là "chưa nghe thấy bạn nói gì" —
+ * kể cả khi bản chép đã ra ĐÚNG câu ("I like books") mà máy chấm phát âm không chấm (tiếng nhỏ, bị cắt, máy chấm lỗi)
+ * ⇒ thông báo ngược với điều người học thấy trên màn hình. Nay nói đúng trạng thái và chỉ cách thử lại.
+ */
+export function loiKhongCham(nghe: string, mauText: string, lyDo: string | undefined, chon1: <T>(a: T[]) => T = chon): string {
+  if (lyDo === 'het_luot_thang') return 'Máy chấm phát âm đã hết lượt miễn phí của tháng này. Bạn vẫn có thể hỏi mình bằng tiếng Việt nhé.';
+  const n = nghe.replace(/\[\/?en\]/gi, '').trim().slice(0, 80);
+  if (!n) return chon1(CHUA_NGHE);
+  if (lyDo === 'loi_may_cham' || lyDo === 'chua_co_khoa' || lyDo === 'het_luot_ngay') {
+    return `Mình nghe được [en]${n}[/en] nhưng máy chấm phát âm đang trục trặc nên chưa chấm được lượt này. Bạn bấm micro đọc lại nhé.`;
+  }
+  if (giongNhau(mauText, n) >= 0.6) {
+    return `Mình nghe ra câu [en]${n}[/en], nhưng tiếng thu vào nhỏ hoặc bị cắt nên chưa chấm được từng âm. Bạn đợi vòng sóng hiện lên rồi đọc to, rõ cả câu nhé.`;
+  }
+  return `Mình mới nghe được [en]${n}[/en] — có thể đầu câu bị cắt. Bạn đợi vòng sóng hiện lên rồi đọc lại cả câu nhé.`;
+}
+
 function sachDanhSach(raw: unknown, nn: NgonNgu = 'en'): CauMau[] {
   const ds = (Array.isArray(raw) ? raw : [])
     .map((x) => ({ text: String((x as CauMau)?.text ?? '').trim().slice(0, 160), ipa: (x as CauMau)?.ipa ? String((x as CauMau).ipa).slice(0, 300) : undefined }))
@@ -726,9 +744,8 @@ export async function goiGiaSu(
     return { loai: 'hoi' as const, nghe, noi, ...(await docLoi(noi)), mau, viTri, lanThu, che, mauGoc: mauGocIn ?? null, mauTu: mauTu ?? null, lanTu };
   }
   if (!k) {
-    const noi = pa?.lyDo === 'het_luot_thang'
-      ? 'Máy chấm phát âm đã hết lượt miễn phí của tháng này. Bạn vẫn có thể hỏi mình bằng tiếng Việt nhé.'
-      : chon(CHUA_NGHE);
+    // pa = null ⇒ lời gọi máy chấm ném lỗi; pa.ketQua có mà bị loại (toàn Omission / đọc đủ < 15%) ⇒ lyDo undefined.
+    const noi = loiKhongCham(nghe, mau.text, pa ? pa.lyDo : 'loi_may_cham');
     return { loai: 'luyen' as const, nghe, noi, ...(await docLoi(noi)), mau, viTri, lanThu, cham: null, doiCau: false, che, mauGoc: mauGocIn ?? null, mauTu: mauTu ?? null, lanTu };
   }
 

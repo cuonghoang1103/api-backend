@@ -129,8 +129,8 @@ function buildDown(): SimStep[] {
     'data',
     { vi: 'Ứng dụng chỉ biết 12 byte của nó', en: 'The application knows only its 12 bytes' },
     {
-      vi: 'Mã của bạn gọi `socket.write` và coi như đã xong việc. Nó không biết gì về cổng, địa chỉ IP hay card mạng — và đó chính là điều mà phân tầng mang lại: mỗi tầng chỉ cần biết đúng phần việc của mình.',
-      en: 'Your code calls `socket.write` and considers the job done. It knows nothing about ports, IP addresses or network cards — and that is exactly what layering buys: each layer only needs to know its own concern.',
+      vi: 'Mã của bạn gọi `socket.write` và coi như xong. Nó không biết gì về cổng, IP hay card mạng — đó là cái lợi của PHÂN TẦNG. Kịch bản dùng mô hình 4 tầng thực dụng của TCP/IP (RFC 1122); mô hình OSI 7 tầng trong giáo trình ánh xạ gần đúng: Ứng dụng ≈ OSI 5–7, Giao vận = 4, Mạng = 3, Liên kết ≈ 1–2. Tên gói ở mỗi tầng: TCP gọi là SEGMENT, IP gọi là PACKET (datagram), Ethernet gọi là FRAME. Một “tiêu đề” (header) là vài chục byte thông tin điều khiển gắn trước dữ liệu.',
+      en: 'Your code calls `socket.write` and considers itself done. It knows nothing about ports, IPs or the network card — that is what LAYERING buys. This scenario uses the practical 4-layer TCP/IP model (RFC 1122); the textbook 7-layer OSI model maps roughly: Application ≈ OSI 5–7, Transport = 4, Network = 3, Link ≈ 1–2. Unit names per layer: TCP calls it a SEGMENT, IP a PACKET (datagram), Ethernet a FRAME. A “header” is a few dozen bytes of control information placed before the data.',
     },
     2600,
     [
@@ -146,8 +146,8 @@ function buildDown(): SimStep[] {
     'tcp',
     { vi: 'TCP bọc lớp đầu: 20 byte để biết tới ỨNG DỤNG nào', en: 'TCP wraps first: 20 bytes to reach the right APPLICATION' },
     {
-      vi: 'Tiêu đề TCP mang cổng nguồn và cổng đích — đây là thứ phân biệt tin nhắn này với gói của trình duyệt đang chạy cùng máy. Nó còn mang số thứ tự và số xác nhận, tức toàn bộ bộ máy giữ đúng thứ tự và không mất gói mà bài "cửa sổ trượt" đã nói.',
-      en: 'The TCP header carries source and destination ports — this is what distinguishes this message from the browser’s packets on the same machine. It also carries sequence and acknowledgement numbers, the entire ordering-and-reliability machinery covered in the sliding window scenario.',
+      vi: 'Tiêu đề TCP (TỐI THIỂU 20 byte; thực tế thường 32 byte vì có tuỳ chọn như timestamp) mang cổng nguồn và cổng đích — thứ phân biệt kết nối này với kết nối khác trên cùng máy. Nó còn mang số thứ tự, số xác nhận, cửa sổ nhận và checksum (phủ cả dữ liệu) — bộ máy giữ thứ tự và chống mất mà kịch bản “cửa sổ trượt” nói tới. Để dễ đếm, kịch bản dùng 20 byte.',
+      en: 'The TCP header (at LEAST 20 bytes; usually 32 in practice because of options like timestamps) carries the source and destination ports — what distinguishes this connection from others on the same machine. It also carries sequence and acknowledgement numbers, the receive window and a checksum (covering the data) — the ordering/loss machinery from the “sliding window” scenario. For easy counting, the scenario uses 20 bytes.',
     },
     3000,
     [
@@ -165,8 +165,8 @@ function buildDown(): SimStep[] {
     'ip',
     { vi: 'IP bọc tiếp: 20 byte để biết tới MÁY nào', en: 'IP wraps next: 20 bytes to reach the right MACHINE' },
     {
-      vi: 'Tiêu đề IP mang địa chỉ nguồn và đích, cùng bộ đếm TTL. Chú ý IP hoàn toàn không đọc phần TCP bên trong — với nó, cả khối 32 byte kia chỉ là "hàng hoá cần chuyển". Nhờ sự không-cần-biết ấy mà UDP hay QUIC dùng chung được đúng tầng IP này.',
-      en: 'The IP header carries source and destination addresses plus the TTL counter. Note that IP never reads the TCP part inside — to it, those 32 bytes are simply "cargo to deliver". That deliberate ignorance is what lets UDP and QUIC reuse this very same IP layer.',
+      vi: 'Tiêu đề IPv4 (tối thiểu 20 byte; IPv6 cố định 40 byte) mang địa chỉ nguồn và đích, TTL, và trường “giao thức” cho biết bên trong là gì. Về NGUYÊN TẮC, router chỉ cần đọc phần IP — cả khối 32 byte bên trong là “hàng hoá”. Nhờ vậy UDP hay QUIC dùng chung được tầng IP. (Thực tế có những thiết bị giữa đường — NAT, tường lửa, cân bằng tải — đọc cả cổng TCP/UDP; đây là lý do QUIC mã hoá gần hết tiêu đề của nó.)',
+      en: 'The IPv4 header (at least 20 bytes; IPv6 is a fixed 40) carries source and destination addresses, the TTL, and a “protocol” field naming what is inside. In PRINCIPLE a router only needs the IP part — the 32 bytes inside are “cargo”. That is why UDP or QUIC can share the same IP layer. (In practice middleboxes — NAT, firewalls, load balancers — also read TCP/UDP ports; one reason QUIC encrypts most of its own header.)',
     },
     3000,
     [
@@ -185,8 +185,8 @@ function buildDown(): SimStep[] {
     'eth',
     { vi: 'Ethernet bọc ngoài cùng: 14 byte để tới máy KẾ BÊN', en: 'Ethernet wraps outermost: 14 bytes to reach the NEXT device' },
     {
-      vi: 'Tiêu đề Ethernet mang địa chỉ MAC nguồn và đích — mà đích ở đây là ROUTER NHÀ, không phải máy chủ ở xa. Đây là chỗ hay nhầm nhất: địa chỉ IP là đích cuối cùng, còn địa chỉ MAC chỉ là chặng kế tiếp, và nó bị thay mới ở MỖI chặng trong khi IP giữ nguyên suốt hành trình.',
-      en: 'The Ethernet header carries source and destination MAC addresses — and the destination here is the HOME ROUTER, not the distant server. This is the most common confusion: the IP address is the final destination, while the MAC is merely the next hop, and it is replaced at EVERY hop while the IP stays unchanged throughout.',
+      vi: 'Tiêu đề Ethernet (14 byte, cộng 4 byte FCS/CRC ở CUỐI frame) mang MAC nguồn và đích — đích ở đây là ROUTER NHÀ, không phải máy chủ xa. Chỗ hay nhầm: địa chỉ IP đích là đích cuối, còn MAC chỉ là chặng kế tiếp; mỗi ROUTER dọc đường dựng frame mới với MAC mới (switch thì chỉ chuyển tiếp, không đổi MAC). Địa chỉ IP đích thường giữ nguyên, dù router vẫn giảm TTL và tính lại checksum, còn NAT có thể đổi địa chỉ nguồn (xem kịch bản “Một gói tin ra Internet”).',
+      en: 'The Ethernet header (14 bytes, plus a 4-byte FCS/CRC at the END of the frame) carries source and destination MACs — the destination here is the HOME ROUTER, not the distant server. The usual confusion: the destination IP is the final target, while the MAC is only the next hop; every ROUTER on the way builds a new frame with new MACs (a switch merely forwards without changing MACs). The destination IP normally stays the same, though routers decrement TTL and recompute the checksum, and NAT may rewrite the source (see “A packet to the Internet”).',
     },
     3200,
     [
@@ -202,8 +202,8 @@ function buildDown(): SimStep[] {
     {
       sfx: 'stream',
       teachingNote: {
-        vi: 'Điểm chốt: IP giữ nguyên cả hành trình, MAC bị thay ở TỪNG chặng.',
-        en: 'The key point: the IP stays the whole way, the MAC is replaced at EVERY hop.',
+        vi: 'Điểm chốt: IP ĐÍCH giữ nguyên suốt đường (trừ NAT/proxy), MAC bị thay ở TỪNG chặng router.',
+        en: 'The key point: the DESTINATION IP stays the whole way (barring NAT/proxies), the MAC is replaced at EVERY router hop.',
       },
     }
   );
@@ -212,8 +212,8 @@ function buildDown(): SimStep[] {
     'overhead',
     { vi: '12 byte dữ liệu, 54 byte tiêu đề — và đó là chuyện bình thường', en: '12 bytes of data, 54 of headers — and that is normal' },
     {
-      vi: 'Tiêu đề chiếm 82% gói tin. Với tin nhắn ngắn thì tỉ lệ này luôn tệ, nên gửi nhiều gói bé là rất lãng phí — đây chính là lý do đằng sau thuật toán Nagle, và cũng là lý do gộp nhiều thao tác vào một request lại đáng giá. Với gói đầy 1500 byte thì tiêu đề chỉ còn 3,6%.',
-      en: 'Headers are 82% of the packet. For short messages this ratio is always bad, so sending many tiny packets is deeply wasteful — the very reason Nagle’s algorithm exists, and why batching operations into one request pays off. On a full 1500-byte packet the headers are just 3.6%.',
+      vi: 'Trong mô hình này tiêu đề chiếm 54/66 ≈ 82% (chưa tính 4 byte FCS, cùng phần mở đầu 8 byte và khoảng nghỉ 12 byte mà card mạng thêm trên dây; tính cả thì còn tệ hơn). Với tin nhắn ngắn tỉ lệ luôn tệ, nên gửi nhiều gói bé lãng phí — một lý do của thuật toán Nagle, và của việc gộp nhiều thao tác vào một request. Với gói IP đầy 1500 byte (MTU Ethernet thường gặp): 1460 byte dữ liệu, tiêu đề 54/1514 ≈ 3,6%.',
+      en: 'In this model headers are 54/66 ≈ 82% (not counting the 4-byte FCS, nor the 8-byte preamble and 12-byte inter-frame gap the NIC adds on the wire; counting them is worse). For short messages the ratio is always bad, so many tiny packets are wasteful — one reason for Nagle’s algorithm and for batching operations into one request. With a full 1500-byte IP packet (the common Ethernet MTU): 1460 bytes of data, headers 54/1514 ≈ 3.6%.',
     },
     3100,
     [out('54B tiêu đề / 66B tổng = 82% chi phí bao bì', 'err'), out('gói đầy 1500B → tiêu đề chỉ 3,6%', 'ok')],
@@ -232,8 +232,8 @@ function buildUp(): SimStep[] {
     'arrive',
     { vi: 'Bên nhận: mở phong bì theo thứ tự ngược lại', en: 'At the receiver: envelopes open in reverse order' },
     {
-      vi: '66 byte tới card mạng của máy chủ. Nó bóc lớp Ethernet trước — kiểm MAC đích có phải mình không, đúng thì bỏ 14 byte đó đi và đưa phần còn lại lên tầng trên. Mỗi tầng lột đúng phong bì của mình rồi chuyển tiếp, không đụng vào lớp sâu hơn.',
-      en: 'Sixty-six bytes reach the server’s network card. It strips Ethernet first — checking whether the destination MAC is its own, and if so discarding those 14 bytes and passing the rest upward. Each layer removes exactly its own envelope and forwards, never touching deeper ones.',
+      vi: 'Frame tới card mạng của máy chủ (66 byte trong mô hình). Tầng liên kết kiểm CRC (FCS) — hỏng thì bỏ — và kiểm MAC đích có phải mình không; đúng thì bỏ tiêu đề Ethernet và đưa phần còn lại lên trên. Mỗi tầng lột đúng phong bì của mình rồi chuyển tiếp, không đụng lớp sâu hơn. (Thực tế frame tới máy chủ là do router CUỐI dựng, với MAC của router đó.)',
+      en: 'The frame reaches the server’s network card (66 bytes in the model). The link layer checks the CRC (FCS) — drop if corrupt — and whether the destination MAC is its own; if so it strips the Ethernet header and passes the rest up. Each layer peels exactly its own envelope, never touching deeper ones. (In reality the frame arriving at the server was built by the LAST router, with that router’s MAC.)',
     },
     2800,
     [
@@ -248,8 +248,8 @@ function buildUp(): SimStep[] {
     'unip',
     { vi: 'Tầng IP: kiểm địa chỉ, kiểm tổng, rồi bóc tiếp', en: 'The IP layer: check the address, the checksum, then strip' },
     {
-      vi: 'IP xác nhận địa chỉ đích đúng là mình, kiểm tra mã kiểm tổng để loại gói hỏng dọc đường, rồi nhìn trường "giao thức" để biết bên trong là TCP hay UDP mà giao lên đúng chỗ. Chú ý IP không hề quan tâm nội dung — nó chỉ đọc nhãn ghi trên phong bì của nó.',
-      en: 'IP confirms the destination is itself, verifies the checksum to discard packets corrupted in transit, then reads the "protocol" field to know whether TCP or UDP is inside and hand it to the right place. Note IP never inspects the payload — it only reads the label on its own envelope.',
+      vi: 'IP xác nhận địa chỉ đích là mình, kiểm checksum của TIÊU ĐỀ IPv4 (chỉ phủ tiêu đề; IPv6 bỏ hẳn trường này, dữ liệu do checksum của TCP/UDP lo), ghép lại nếu gói bị phân mảnh, rồi đọc trường “giao thức” để giao lên TCP hay UDP. IP không quan tâm nội dung — nó chỉ đọc nhãn trên phong bì của nó.',
+      en: 'IP confirms the destination is itself, checks the IPv4 HEADER checksum (header only; IPv6 dropped this field, data is covered by the TCP/UDP checksum), reassembles fragments if any, then reads the “protocol” field to hand up to TCP or UDP. IP does not care about the content — it only reads the label on its own envelope.',
     },
     2900,
     [
@@ -264,8 +264,8 @@ function buildUp(): SimStep[] {
     'untcp',
     { vi: 'Tầng TCP: nhìn cổng đích để biết giao cho tiến trình nào', en: 'The TCP layer: the destination port picks the process' },
     {
-      vi: 'Cổng 443 dẫn tới tiến trình đang lắng nghe ở đó. TCP còn dùng số thứ tự để xếp gói đúng chỗ trong dòng byte — nếu gói này tới sớm hơn một gói trước đó thì nó phải nằm chờ trong bộ đệm. Xong xuôi mới đánh thức ứng dụng.',
-      en: 'Port 443 identifies the process listening there. TCP also uses the sequence number to place this packet correctly in the byte stream — if it arrived ahead of an earlier one it waits in a buffer. Only then is the application woken.',
+      vi: 'TCP kiểm checksum, rồi dùng bộ bốn (IP nguồn, cổng nguồn, IP đích, cổng đích) để tìm đúng KẾT NỐI — cổng 443 chỉ là nơi tiến trình máy chủ lắng nghe. TCP dùng số thứ tự để xếp byte đúng chỗ trong dòng; nếu đoạn này tới sớm hơn đoạn trước đó thì nằm chờ trong bộ đệm. Xong mới đánh thức ứng dụng. Lưu ý TCP là DÒNG BYTE: ứng dụng có thể nhận 12 byte này gộp với dữ liệu khác hoặc chia làm nhiều lần read.',
+      en: 'TCP checks the checksum, then uses the four-tuple (source IP, source port, destination IP, destination port) to find the right CONNECTION — port 443 is only where the server process listens. TCP uses sequence numbers to place bytes correctly in the stream; a segment arriving ahead of an earlier one waits in a buffer. Only then is the application woken. Note TCP is a BYTE STREAM: the application may receive these 12 bytes merged with other data or split across several reads.',
     },
     3000,
     [
@@ -280,8 +280,8 @@ function buildUp(): SimStep[] {
     'app',
     { vi: 'Ứng dụng nhận đúng 12 byte đã gửi', en: 'The application receives exactly the 12 bytes sent' },
     {
-      vi: 'Không thừa, không thiếu, không sai thứ tự. Toàn bộ 54 byte tiêu đề đã hoàn thành nhiệm vụ và biến mất. Ứng dụng bên nhận cũng không biết gì về MAC, IP hay cổng — hoàn toàn đối xứng với bên gửi.',
-      en: 'Nothing extra, nothing missing, nothing out of order. All 54 header bytes did their job and vanished. The receiving application knows nothing about MACs, IPs or ports either — perfectly symmetric with the sender.',
+      vi: 'Đúng nội dung, đúng thứ tự (đó là bảo đảm của TCP; không bảo đảm “ranh giới tin nhắn” — muốn tách tin phải tự đặt độ dài hay ký tự phân cách). 54 byte tiêu đề đã xong nhiệm vụ và biến mất. Ứng dụng bên nhận cũng không biết gì về MAC, IP hay cổng — đối xứng với bên gửi.',
+      en: 'Correct content, correct order (TCP’s guarantee; it does not preserve “message boundaries” — to split messages you add a length or delimiter yourself). The 54 bytes of headers did their job and vanished. The receiving application knows nothing about MACs, IPs or ports either — symmetric with the sender.',
     },
     2900,
     [
@@ -297,8 +297,8 @@ function buildUp(): SimStep[] {
     'swap',
     { vi: 'Giá trị thật của phân tầng: thay một tầng, các tầng khác không đổi', en: 'Layering’s real payoff: replace one layer, the rest stay put' },
     {
-      vi: 'Đổi cáp mạng sang Wi-Fi là thay hẳn tầng liên kết — mà TCP, IP và ứng dụng không đổi một dòng nào. Đổi IPv4 sang IPv6 thì TCP vẫn nguyên. Đó là lý do Internet sống được năm mươi năm qua bao nhiêu thế hệ phần cứng: mỗi tầng được phép tiến hoá riêng, miễn giữ đúng giao diện với hai tầng kề.',
-      en: 'Swapping cable for Wi-Fi replaces the entire link layer — while TCP, IP and the application change not one line. Move from IPv4 to IPv6 and TCP is untouched. This is how the Internet has survived fifty years across generations of hardware: each layer may evolve on its own, as long as it keeps its interface to the two beside it.',
+      vi: 'Đổi cáp mạng sang Wi-Fi là thay tầng liên kết (802.11 có tiêu đề khác Ethernet) — TCP, IP và ứng dụng không đổi dòng nào. Đổi IPv4 sang IPv6 thì TCP gần như nguyên (chỉ phần tính checksum dùng địa chỉ dài hơn). Đó là lý do Internet sống được hơn bốn mươi năm (chuyển hẳn sang TCP/IP từ 1983) qua bao thế hệ phần cứng: mỗi tầng tiến hoá riêng, miễn giữ đúng giao diện với tầng kề.',
+      en: 'Swapping cable for Wi-Fi replaces the link layer (802.11 has a different header from Ethernet) — TCP, IP and the application change not one line. Move from IPv4 to IPv6 and TCP is almost untouched (only its checksum uses the longer addresses). This is how the Internet has lasted over forty years (the full switch to TCP/IP was in 1983) across generations of hardware: each layer evolves on its own, as long as it keeps its interface with the adjacent layers.',
     },
     3100,
     [
@@ -316,9 +316,10 @@ export const osiLayersScenario: Scenario = {
   id: 'osi-layers',
   name: { vi: 'Chồng giao thức — mỗi tầng một lớp phong bì', en: 'The protocol stack — one envelope per layer' },
   tagline: {
-    vi: 'Bạn gửi 12 byte, trên dây chạy 66 byte: 54 byte kia là ba lớp tiêu đề TCP, IP và Ethernet. Địa chỉ IP giữ nguyên cả hành trình, còn địa chỉ MAC bị thay mới ở từng chặng.',
-    en: 'You send 12 bytes; 66 travel the wire. The other 54 are three header layers — TCP, IP and Ethernet. The IP address survives the whole journey while the MAC is replaced at every hop.',
+    vi: 'Bạn gửi 12 byte, frame chạy 66 byte (mô hình, chưa tính FCS): 54 byte kia là ba lớp tiêu đề TCP, IP và Ethernet. Địa chỉ IP đích giữ nguyên suốt đường, còn địa chỉ MAC bị thay mới ở từng chặng router.',
+    en: 'You send 12 bytes; the frame is 66 (model, FCS not counted). The other 54 are three header layers — TCP, IP and Ethernet. The destination IP survives the whole journey while the MAC is replaced at every router hop.',
   },
+  keywords: ['osi', 'tcp/ip', 'tang', 'layer', 'encapsulation', 'dong goi', 'header', 'ethernet', 'mac', 'ip', 'tcp', 'segment', 'packet', 'frame', 'mtu'],
   icon: Layers,
   accent: '#a78bfa',
   group: 'network',

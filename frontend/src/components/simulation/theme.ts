@@ -7,7 +7,7 @@
  * ước của repo, `dark:` được dành riêng cho module Notes.
  */
 
-import type { FlowKind, NodeKind } from './types';
+import type { FlowKind, Lang, NodeKind, Scenario } from './types';
 
 /* ── Màu theo loại luồng dữ liệu ─────────────────────────────── */
 
@@ -48,6 +48,16 @@ export const FLOW_STYLES: Record<FlowKind, FlowStyle> = {
   // Xử lý nội bộ — xám
   INTERNAL: { color: '#64748b', glow: '#94a3b8', legend: 'Internal work' },
 };
+
+/**
+ * Tên hiển thị của một loại luồng TRONG MỘT KỊCH BẢN cụ thể.
+ * Kịch bản khai `flowLabels` thì dùng tên đó; không thì lấy nhãn chung.
+ */
+export function flowLabel(kind: FlowKind, lang: Lang, scenario?: Pick<Scenario, 'flowLabels'> | null): string {
+  const own = scenario?.flowLabels?.[kind];
+  if (own) return own[lang] ?? own.vi;
+  return FLOW_STYLES[kind].legend;
+}
 
 /** Màu riêng cho từng HTTP method, dùng cho nút chọn ở bảng điều khiển. */
 export const METHOD_COLORS: Record<string, string> = {

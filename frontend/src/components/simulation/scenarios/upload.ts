@@ -34,6 +34,7 @@ export const uploadScenario: Scenario = {
     vi: 'Vì sao file KHÔNG nên đi qua API của bạn — và hai lỗ hổng thật đã vá trong dự án này: Content-Type không được ký, và ảnh bom giải nén.',
     en: 'Why files should never pass through your API — plus two real vulnerabilities patched in this project: an unsigned Content-Type, and a decompression-bomb image.',
   },
+  keywords: ['upload', 'tai file', 'presigned url', 'r2', 's3', 'content-type', 'magic bytes', 'xss', 'image bomb', 'sharp', 'owasp'],
   icon: CloudUpload,
   accent: '#f59e0b',
   lesson: {
@@ -134,8 +135,8 @@ export const uploadScenario: Scenario = {
       packetLabel: 'POST /uploads/presign',
       title: { vi: 'Xin một URL ký sẵn', en: 'Ask for a presigned URL' },
       detail: {
-        vi: 'Client chưa gửi byte nào của file — nó chỉ khai báo ý định: tên file, kiểu MIME, kích thước. Đây là lúc DUY NHẤT server còn quyền quyết định, nên mọi kiểm tra phải nằm ở đây. Sau khi URL được ký thì server hết đường can thiệp.',
-        en: 'The client has not sent a single byte of the file — it only declares intent: filename, MIME type, size. This is the ONLY moment the server still holds power, so every check belongs here. Once the URL is signed, the server has no further say.',
+        vi: 'Client chưa gửi byte nào của file — nó chỉ KHAI BÁO ý định: tên file, kiểu MIME, kích thước. Đây là lúc server quyết định CÓ CHO TẢI hay không và ràng buộc những gì có thể đưa vào chữ ký (đường dẫn đối tượng, Content-Type, thời hạn). Sau khi ký, server không chặn được từng byte đang đi tới R2 — nhưng VẪN quyết định được ở GIAI ĐOẠN SAU: kiểm đối tượng đã tải (bước HEAD, kiểm nội dung) và chỉ công khai khi đạt. Hai chốt khác nhau: trước khi ký = có được tải không; sau khi tải = có được dùng/công khai không.',
+        en: 'The client has sent no file bytes yet — it only DECLARES intent: file name, MIME type, size. This is when the server decides WHETHER to allow the upload and binds what it can into the signature (object key, Content-Type, expiry). After signing, the server cannot stop individual bytes on their way to R2 — but it STILL decides LATER: inspect the uploaded object (HEAD, content checks) and publish only if it passes. Two different gates: before signing = may it be uploaded; after upload = may it be used/published.',
       },
       payload: { filename: 'avatar.png', contentType: 'image/png', sizeBytes: 2_411_302 },
       nodeStates: { client: 'active', api: 'processing' },
@@ -150,8 +151,8 @@ export const uploadScenario: Scenario = {
       latencyMs: 3,
       title: { vi: 'Kiểm trước khi ký — chốt chặn quan trọng nhất', en: 'Validate before signing — the checkpoint that matters most' },
       detail: {
-        vi: 'Bốn việc phải làm: (1) người dùng đã đăng nhập và có quyền tải lên; (2) MIME nằm trong danh sách TRẮNG (liệt kê cái được phép, không liệt kê cái bị cấm); (3) kích thước dưới trần; (4) TỰ SINH tên đối tượng, không dùng tên do client gửi — tên client gửi có thể là "../../index.html". URL chỉ sống 5 phút.',
-        en: 'Four things: (1) the user is authenticated and allowed to upload; (2) the MIME type is on an ALLOW-list (enumerate what is permitted, never what is forbidden); (3) the size is under the cap; (4) the object key is generated SERVER-SIDE, never taken from the client — a client-supplied name can be "../../index.html". The URL lives five minutes.',
+        vi: 'Bốn việc phải làm: (1) người dùng đã đăng nhập và có quyền tải lên; (2) MIME khai báo nằm trong danh sách TRẮNG; (3) kích thước khai báo dưới trần; (4) TỰ SINH tên đối tượng, không dùng tên client gửi (có thể là “../../index.html”). URL chỉ sống 5 phút. LƯU Ý: MIME và kích thước ở đây là LỜI KHAI của client, chưa chứng minh gì về nội dung — chúng chỉ có tác dụng khi được RÀNG BUỘC vào chữ ký (Content-Type) hoặc được KIỂM LẠI sau khi tải (HEAD, đọc nội dung).',
+        en: 'Four musts: (1) the user is signed in and allowed to upload; (2) the declared MIME is on an ALLOW-list; (3) the declared size is under the cap; (4) GENERATE the object key yourself, never use the client’s name (it could be “../../index.html”). The URL lives five minutes. NOTE: MIME and size here are the client’s CLAIMS and prove nothing about the content — they only matter when BOUND into the signature (Content-Type) or RE-CHECKED after upload (HEAD, reading the content).',
       },
       payload: {
         key: 'avatars/2026/07/u1-9f2c1a7e.png',
@@ -269,8 +270,8 @@ export const uploadScenario: Scenario = {
       packetLabel: 'POST /uploads/complete',
       title: { vi: 'Client báo "đã tải xong"', en: 'Client reports "upload finished"' },
       detail: {
-        vi: 'Vì API không tham gia vào việc truyền file, nó cần được báo. Và tuyệt đối KHÔNG tin lời báo này: server phải tự gọi HEAD lên R2 để xác nhận đối tượng có thật, đúng kích thước, đúng kiểu. Client nói gì cũng chỉ là gợi ý.',
-        en: 'Because the API took no part in the transfer, it needs to be told. And it must NOT trust what it is told: the server should HEAD the object on R2 to confirm it exists, with the expected size and type. Anything the client says is a hint, never a fact.',
+        vi: 'Vì API không tham gia truyền file, nó cần được báo. Và KHÔNG tin lời báo này: server tự gọi HEAD lên R2 để xác nhận đối tượng có thật, đúng kích thước (PUT ký sẵn không tự giới hạn dung lượng nếu không ký cả độ dài — tuỳ nhà cung cấp hỗ trợ), đúng Content-Type đã ký. Nhưng HEAD chỉ cho biết METADATA; Content-Type vẫn là giá trị client gửi lúc PUT, không chứng minh nội dung bên trong.',
+        en: 'Since the API is not in the transfer path, it must be told. And do NOT trust the message: the server issues a HEAD to R2 to confirm the object exists, has the right size (a presigned PUT does not cap size unless the length is signed too — provider-dependent), and carries the signed Content-Type. But HEAD only reports METADATA; Content-Type is still what the client sent with the PUT and proves nothing about the bytes inside.',
       },
       payload: { key: 'avatars/2026/07/u1-9f2c1a7e.png' },
       nodeStates: { api: 'processing', client: 'idle' },
@@ -285,8 +286,8 @@ export const uploadScenario: Scenario = {
       packetLabel: 'job: xử lý ảnh',
       title: { vi: 'Đẩy việc xử lý sang worker', en: 'Hand processing off to a worker' },
       detail: {
-        vi: 'Người dùng đã có thể đi tiếp. Việc nặng (kiểm ảnh, tạo 4 kích cỡ, chuyển webp) chạy nền — đúng mô hình của kịch bản Microservices. Ảnh gốc tạm thời chưa hiển thị công khai cho tới khi worker duyệt xong.',
-        en: 'The user can move on. The heavy work (validating the image, generating four sizes, converting to webp) runs in the background — the same pattern as the Microservices scenario. The original stays non-public until the worker has cleared it.',
+        vi: 'Người dùng đã có thể đi tiếp. Việc nặng (kiểm ảnh, tạo kích cỡ, chuyển webp) chạy nền — mô hình của kịch bản Microservices. Ảnh gốc nằm ở vùng CÁCH LY (khoá riêng, không công khai) cho tới khi worker duyệt xong; nếu không đạt thì xoá hoặc giữ lại để điều tra, không bao giờ công khai.',
+        en: 'The user can move on. Heavy work (checking, resizing, webp) runs in the background — the Microservices pattern. The original stays in QUARANTINE (a private key, not public) until the worker approves it; if it fails it is deleted or kept for investigation, never published.',
       },
       nodeStates: { worker: 'processing' },
       sfx: 'swoosh',
@@ -338,8 +339,8 @@ export const uploadScenario: Scenario = {
       latencyMs: 3100,
       title: { vi: 'Kiểm thật rồi mới tạo các kích cỡ', en: 'Verify for real, then generate the sizes' },
       detail: {
-        vi: 'Bước kiểm quan trọng nhất diễn ra ở đây, không phải ở phần mở rộng tên file: đọc "số phép thuật" trong vài byte đầu để biết đây có đúng là PNG không. Đuôi .png và header Content-Type đều do người tải lên tự khai — chỉ nội dung file mới là sự thật.',
-        en: 'The check that counts happens here, not on the file extension: read the magic bytes at the head of the file to confirm it really is a PNG. Both the .png suffix and the Content-Type header are claims made by the uploader — only the bytes are evidence.',
+        vi: 'Ở đây worker kiểm NỘI DUNG: đọc “số phép thuật” (magic bytes) vài byte đầu để biết có đúng PNG/JPEG/WebP không — đuôi .png và Content-Type đều do người tải tự khai. Nhưng magic bytes MỘT MÌNH không đủ an toàn: kẻ tấn công có thể ghép file đa định dạng (polyglot) có đầu PNG hợp lệ. Theo OWASP File Upload Cheat Sheet nên xếp nhiều lớp: danh sách trắng đuôi + kiểu, kiểm chữ ký file, GIẢI MÃ và MÃ HOÁ LẠI ảnh (sharp re-encode bỏ metadata và phần thừa), giới hạn kích thước/điểm ảnh, quét mã độc nếu cần, lưu ngoài web root/tên miền riêng, và phục vụ với Content-Type đã xác định + `X-Content-Type-Options: nosniff`.',
+        en: 'Here the worker checks the CONTENT: reads the magic bytes at the start to confirm PNG/JPEG/WebP — the .png extension and Content-Type are self-declared. But magic bytes ALONE are not enough: an attacker can craft a polyglot file with a valid PNG header. The OWASP File Upload Cheat Sheet recommends layers: allow-listed extension + type, file-signature check, DECODE and RE-ENCODE the image (sharp re-encoding drops metadata and trailing junk), size/pixel limits, malware scanning where needed, storage outside the web root / on a separate domain, and serving with a fixed Content-Type + `X-Content-Type-Options: nosniff`.',
       },
       payload: { magic: '89 50 4E 47', format: 'png', width: 1024, height: 1024, variants: ['128w', '256w', '512w', '1024w'] },
       nodeStates: { worker: 'success' },
@@ -373,8 +374,8 @@ export const uploadScenario: Scenario = {
       packetLabel: 'ảnh sẵn sàng',
       title: { vi: 'Hoàn tất — API chưa từng chạm vào file', en: 'Done — the API never touched the file' },
       detail: {
-        vi: 'Nhìn lại toàn cảnh: API chỉ ký một URL và ghi một dòng dữ liệu. 2,4 MB byte đi thẳng từ trình duyệt tới R2. Kiến trúc này giữ nguyên hiệu năng dù file 5 MB hay 5 GB — vì phần tốn kém không bao giờ chạm tới máy chủ của bạn.',
-        en: 'Step back and look: the API signed one URL and wrote one row. All 2.4 MB went browser-to-R2 directly. This shape performs identically whether the file is 5 MB or 5 GB — because the expensive part never touches your server.',
+        vi: 'Nhìn lại: API chỉ ký một URL và ghi một dòng dữ liệu; 2,4 MB đi thẳng từ trình duyệt tới R2. Nhờ vậy TẢI LÊN API gần như không đổi dù file 5 MB hay 5 GB. Nhưng không phải “mọi thứ giữ nguyên”: thời gian tải của người dùng, băng thông, chi phí lưu trữ và thời gian worker xử lý vẫn tăng theo kích thước; và PUT đơn có trần của nhà cung cấp (R2/S3 cỡ 5 GiB) — file lớn hơn phải dùng multipart upload.',
+        en: 'Step back: the API signed one URL and wrote one row; the 2.4 MB went browser-to-R2 directly. So the LOAD ON THE API stays roughly constant whether the file is 5 MB or 5 GB. But not “everything stays the same”: the user’s upload time, bandwidth, storage cost and worker processing time still grow with size; and a single PUT has a provider cap (R2/S3 around 5 GiB) — larger files need multipart upload.',
       },
       nodeStates: { api: 'success', client: 'success' },
       sfx: 'success',

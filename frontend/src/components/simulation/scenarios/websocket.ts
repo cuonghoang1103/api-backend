@@ -37,6 +37,14 @@ export const websocketScenario: Scenario = {
   },
   icon: Radio,
   accent: '#e879f9',
+  keywords: ['websocket', 'socket.io', 'realtime', 'thoi gian thuc', 'chat', 'redis', 'pub/sub', 'heartbeat', 'reconnect', 'idor', '101'],
+  flowLabels: {
+    GET: { vi: 'Bắt tay HTTP (GET + Upgrade)', en: 'HTTP handshake (GET + Upgrade)' },
+    TOKEN: { vi: 'Xác thực lúc bắt tay', en: 'Handshake authentication' },
+    EVENT: { vi: 'Sự kiện realtime', en: 'Realtime event' },
+    ACK: { vi: 'Ping / pong · xác nhận', en: 'Ping / pong · ack' },
+    ERROR: { vi: 'Lỗi · từ chối · mất kết nối', en: 'Error · denied · dropped' },
+  },
   lesson: {
     course: 'nodejs',
     code: '11.1',
@@ -81,10 +89,10 @@ export const websocketScenario: Scenario = {
         duration: 1200,
         latencyMs: 24,
         packetLabel: 'GET /socket.io + Upgrade',
-        title: { vi: 'Bắt đầu bằng một request HTTP bình thường', en: 'It starts as an ordinary HTTP request' },
+        title: { vi: 'Bắt tay WebSocket: một request HTTP/1.1 có Upgrade', en: 'WebSocket handshake: an HTTP/1.1 request with Upgrade' },
         detail: {
-          vi: 'WebSocket không phải giao thức tách rời — nó BẮT ĐẦU bằng HTTP. Client gửi GET kèm header Upgrade: websocket và một chuỗi Sec-WebSocket-Key ngẫu nhiên. Chính vì mở đầu bằng HTTP mà WebSocket đi qua được tường lửa và proxy như lưu lượng web thường.',
-          en: 'WebSocket is not a separate protocol — it BEGINS as HTTP. The client sends a GET carrying Upgrade: websocket plus a random Sec-WebSocket-Key. Because it opens as HTTP it traverses firewalls and proxies like ordinary web traffic.',
+          vi: 'PHẠM VI của nhánh này: bắt tay WebSocket qua HTTP/1.1 (RFC 6455) với `transports: ["websocket"]`. Client gửi GET kèm `Upgrade: websocket` và `Sec-WebSocket-Key` ngẫu nhiên. LƯU Ý: Socket.IO v4 MẶC ĐỊNH không bắt đầu như vậy — nó mở bằng HTTP long-polling (Engine.IO), rồi mới THỬ nâng cấp lên WebSocket, để vẫn chạy được sau proxy/tường lửa chặn WebSocket (socket.io/docs/v4/how-it-works). WebSocket thuần (`new WebSocket(url)`) thì bắt tay thẳng như hình.',
+          en: 'SCOPE of this branch: a WebSocket handshake over HTTP/1.1 (RFC 6455) with `transports: ["websocket"]`. The client sends a GET with `Upgrade: websocket` and a random `Sec-WebSocket-Key`. NOTE: by DEFAULT Socket.IO v4 does not start this way — it opens with HTTP long-polling (Engine.IO) and then TRIES to upgrade to WebSocket, so it still works behind proxies/firewalls that block WebSocket (socket.io/docs/v4/how-it-works). Plain WebSocket (`new WebSocket(url)`) handshakes directly as shown.',
         },
         headers: {
           Upgrade: 'websocket',
@@ -112,8 +120,8 @@ export const websocketScenario: Scenario = {
         latencyMs: 3,
         title: { vi: 'Xác thực NGAY lúc bắt tay', en: 'Authenticate at handshake time' },
         detail: {
-          vi: 'Đây là cơ hội DUY NHẤT để dùng cookie: sau khi nâng cấp, khung WebSocket không mang header nào nữa. Vì thế phải xác minh token ở middleware io.use() và gắn userId vào socket.data — mọi sự kiện sau này sẽ dựa vào giá trị đó, không bao giờ tin userId do client gửi lên.',
-          en: 'This is the ONLY chance to use the cookie: after the upgrade, WebSocket frames carry no headers at all. So verify the token in an io.use() middleware and pin userId onto socket.data — every later event trusts that value and never a userId sent by the client.',
+          vi: 'Lúc bắt tay là lúc request HTTP còn mang header (Cookie, Authorization…); sau khi nâng cấp, các khung WebSocket KHÔNG có header HTTP riêng nữa. Nên xác thực ban đầu đặt ở middleware `io.use()` (Socket.IO) và gắn userId vào `socket.data` — các sự kiện sau dựa vào đó, không tin userId client gửi. NHƯNG xác thực một lần không đủ cho cả phiên: token có thể HẾT HẠN hoặc bị THU HỒI khi kết nối còn mở, và quyền với từng tài nguyên phải kiểm ở từng sự kiện (xem nhánh “Kiểm quyền mỗi sự kiện”). Cần cơ chế kiểm lại định kỳ hoặc ngắt kết nối khi thu hồi.',
+          en: 'The handshake is when the HTTP request still carries headers (Cookie, Authorization…); after the upgrade, WebSocket frames carry NO HTTP headers of their own. So initial authentication goes in an `io.use()` middleware (Socket.IO) and the userId is attached to `socket.data` — later events rely on it, never on a client-sent userId. BUT authenticating once is not enough for the whole session: the token may EXPIRE or be REVOKED while the connection is open, and permission for each resource must be checked per event (see the “Authorise every event” branch). You need periodic re-checks or a disconnect on revocation.',
         },
         payload: { socketId: 'kR2xN…', userId: 1, rooms: [] },
         nodeStates: { ws1: 'success' },
@@ -130,8 +138,8 @@ export const websocketScenario: Scenario = {
         packetLabel: '101 Switching Protocols',
         title: { vi: '101 — đổi giao thức', en: '101 — Switching Protocols' },
         detail: {
-          vi: 'Mã 101 là mã trạng thái đặc biệt nhất của HTTP: nó nói "từ đây trở đi ta không nói HTTP nữa". Cùng một kết nối TCP, cùng một cổng 443, nhưng khung dữ liệu đã theo định dạng WebSocket. Không còn request và response — chỉ còn hai đầu cùng nói được bất cứ lúc nào.',
-          en: 'A 101 is the strangest status code in HTTP: it says "from here on we stop speaking HTTP". Same TCP connection, same port 443, but the framing is now WebSocket. There is no request and response any more — just two ends that may both speak at any time.',
+          vi: 'Mã 101 Switching Protocols nghĩa là “từ đây kết nối này không nói HTTP nữa”. Cùng kết nối TCP, cùng cổng 443, nhưng dữ liệu theo khung WebSocket; hai đầu cùng gửi được bất cứ lúc nào. 101 là cơ chế của HTTP/1.1; WebSocket trên HTTP/2 (RFC 8441) dùng CONNECT mở rộng và không có 101.',
+          en: '101 Switching Protocols means “from here on this connection no longer speaks HTTP”. Same TCP connection, same port 443, but data now flows as WebSocket frames; both ends can send at any time. 101 is the HTTP/1.1 mechanism; WebSocket over HTTP/2 (RFC 8441) uses extended CONNECT and has no 101.',
         },
         // Accept = SHA-1(Key + GUID cố định của RFC 6455) rồi base64. Nó chỉ
         // chứng minh server hiểu giao thức WebSocket, KHÔNG phải cơ chế bảo mật.
@@ -149,12 +157,12 @@ export const websocketScenario: Scenario = {
         packetLabel: 'ping ⇄ pong',
         title: { vi: 'Nhịp tim giữ kết nối sống', en: 'Heartbeat keeps the connection alive' },
         detail: {
-          vi: 'Cứ 25 giây Socket.IO gửi ping, client trả pong. Hai việc được giải quyết cùng lúc: phát hiện kết nối đã chết (mà TCP có thể mất vài phút mới nhận ra), và ngăn proxy đóng kết nối vì tưởng nó nhàn rỗi. Không có nhịp tim, kết nối "chết mà vẫn tưởng sống" là lỗi khó chịu nhất của realtime.',
-          en: 'Every 25 seconds Socket.IO pings and the client pongs. Two problems solved at once: detecting a dead connection (which raw TCP may take minutes to notice) and stopping proxies from closing an apparently idle socket. Without heartbeats, the "dead but believed alive" socket is the nastiest realtime bug there is.',
+          vi: 'Với cấu hình MẶC ĐỊNH của Socket.IO v4: server gửi ping mỗi `pingInterval` = 25 giây, client phải trả pong trong `pingTimeout` = 20 giây (đổi được khi tạo server; bản trước v4 mặc định khác). Hai việc cùng lúc: phát hiện kết nối đã chết (TCP thuần có thể mất rất lâu mới nhận ra), và tránh proxy đóng kết nối vì tưởng nhàn rỗi. WebSocket thuần không có sẵn cơ chế này ở tầng ứng dụng — tự làm bằng khung ping/pong hoặc tin nhắn riêng.',
+          en: 'With Socket.IO v4 DEFAULTS: the server pings every `pingInterval` = 25 s and the client must pong within `pingTimeout` = 20 s (configurable when creating the server; pre-v4 defaults differ). Two jobs at once: detecting a dead connection (raw TCP can take a long time to notice), and keeping proxies from closing an apparently idle socket. Plain WebSocket has no such application-level mechanism built in — you add ping/pong frames or your own messages.',
         },
         nodeStates: { a: 'active', ws1: 'active' },
         sfx: 'blip',
-        log: { vi: 'ping 25s · pong 12ms · transport=websocket', en: 'ping 25s · pong 12ms · transport=websocket' },
+        log: { vi: 'mặc định v4: pingInterval 25s · pingTimeout 20s · transport=websocket', en: 'v4 defaults: pingInterval 25s · pingTimeout 20s · transport=websocket' },
       });
       return steps;
     }
@@ -250,10 +258,10 @@ export const websocketScenario: Scenario = {
         kind: 'CACHE_MISS',
         duration: 1300,
         latencyMs: 20000,
-        title: { vi: 'Server phát hiện sau 20 giây', en: 'Server notices after 20 seconds' },
+        title: { vi: 'Server phát hiện sau tối đa ~45 giây (mặc định)', en: 'Server notices within ~45 seconds (defaults)' },
         detail: {
-          vi: 'Hết hạn pong: server dọn socket, gỡ khỏi mọi phòng và phát sự kiện "user offline". Khoảng 20 giây "ma" này là lý do trạng thái online của các ứng dụng chat không bao giờ chính xác tuyệt đối — và cũng là lý do đừng dùng nó làm căn cứ cho logic nghiệp vụ quan trọng.',
-          en: 'Pong timeout: the server tears the socket down, removes it from every room and emits "user offline". That 20-second ghost window is why the online indicator in chat apps is never perfectly accurate — and why you should not build important business logic on it.',
+          vi: 'Server gửi ping mà không nhận pong trong `pingTimeout` (mặc định 20 s) thì coi kết nối đã đóng: dọn socket, gỡ khỏi phòng và phát “user offline”. Vì ping chỉ gửi mỗi 25 s, tính từ lúc mất mạng có thể mất tới khoảng 25 + 20 = 45 giây (mặc định) mới phát hiện. Khoảng “ma” này là lý do trạng thái online không bao giờ chính xác tuyệt đối — đừng dùng nó làm căn cứ cho logic nghiệp vụ quan trọng.',
+          en: 'If the server pings and gets no pong within `pingTimeout` (20 s by default) it treats the connection as closed: cleans up the socket, removes it from rooms and emits “user offline”. Since pings go out only every 25 s, detection can take up to about 25 + 20 = 45 seconds (defaults) after the network drops. That “ghost” window is why online status is never exactly right — do not base important business logic on it.',
         },
         nodeStates: { ws1: 'error' },
         sfx: 'buzz',
@@ -266,8 +274,8 @@ export const websocketScenario: Scenario = {
         duration: 1400,
         title: { vi: 'Client thử lại theo cấp số nhân', en: 'Client retries with exponential backoff' },
         detail: {
-          vi: 'Socket.IO tự thử lại sau 1s, 2s, 4s, 8s… kèm một chút xê dịch ngẫu nhiên. Xê dịch (jitter) là phần bắt buộc: nếu không, khi server khởi động lại, HÀNG NGHÌN client sẽ cùng kết nối lại vào đúng một giây và giết server lần thứ hai.',
-          en: 'Socket.IO retries after 1s, 2s, 4s, 8s… with a little randomised jitter. The jitter is mandatory: without it, when a server restarts THOUSANDS of clients reconnect in the very same second and kill it a second time.',
+          vi: 'Client Socket.IO v4 tự thử lại với độ trễ tăng gấp đôi, MẶC ĐỊNH bắt đầu từ `reconnectionDelay` = 1 s và chặn trần ở `reconnectionDelayMax` = 5 s (nên dãy là khoảng 1 → 2 → 4 → 5 → 5 s…), cộng xê dịch ngẫu nhiên `randomizationFactor` = 0,5 (lần đầu rơi trong 0,5–1,5 s). Xê dịch (jitter) quan trọng: nếu không, khi server khởi động lại, hàng nghìn client cùng nối lại đúng một lúc và có thể đánh sập server lần nữa.',
+          en: 'The Socket.IO v4 client retries with a doubling delay, by DEFAULT starting at `reconnectionDelay` = 1 s and capped at `reconnectionDelayMax` = 5 s (so roughly 1 → 2 → 4 → 5 → 5 s…), plus random jitter `randomizationFactor` = 0.5 (the first attempt lands between 0.5 and 1.5 s). Jitter matters: without it, when the server restarts, thousands of clients reconnect at the same instant and can knock it over again.',
         },
         nodeStates: { a: 'waiting' },
         sfx: 'blip',

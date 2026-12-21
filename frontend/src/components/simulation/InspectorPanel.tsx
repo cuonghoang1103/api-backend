@@ -12,14 +12,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Check, ChevronRight, Clipboard, Gauge, Terminal } from 'lucide-react';
 import { JsonView } from './JsonView';
-import { FLOW_STYLES, statusColor } from './theme';
-import type { Lang, SimStep } from './types';
+import { FLOW_STYLES, flowLabel, statusColor } from './theme';
+import type { Lang, Scenario, SimStep } from './types';
 import { tr } from './types';
 
 interface Props {
   steps: SimStep[];
   stepIndex: number;
   lang: Lang;
+  /** Để đặt đúng tên loại luồng của kịch bản (xem `Scenario.flowLabels`). */
+  scenario?: Pick<Scenario, 'flowLabels'>;
 }
 
 function formatLatency(ms: number): string {
@@ -56,7 +58,7 @@ function KeyValues({ data }: { data: Record<string, string> }) {
   );
 }
 
-export default function InspectorPanel({ steps, stepIndex, lang }: Props) {
+export default function InspectorPanel({ steps, stepIndex, lang, scenario }: Props) {
   const step = steps[stepIndex];
   const [copied, setCopied] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
@@ -97,7 +99,7 @@ export default function InspectorPanel({ steps, stepIndex, lang }: Props) {
             className="rounded-md px-2 py-0.5 font-mono text-[11px] font-bold"
             style={{ background: `${flow.color}22`, color: flow.color, border: `1px solid ${flow.color}55` }}
           >
-            {flow.legend}
+            {flowLabel(step.kind, lang, scenario)}
           </span>
           {step.status ? (
             <span
@@ -114,8 +116,11 @@ export default function InspectorPanel({ steps, stepIndex, lang }: Props) {
             </span>
           ) : null}
         </div>
-        <h3 className="text-[15px] font-bold leading-snug text-[#e8eefc]">{tr(step.title, lang)}</h3>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-[#93a4c4]">{tr(step.detail, lang)}</p>
+        <div className="mb-1 font-mono text-[11px] font-semibold text-[#6f8098]" aria-live="polite">
+          {lang === 'vi' ? 'Bước' : 'Step'} {stepIndex + 1}/{steps.length}
+        </div>
+        <h3 className="text-[16px] font-bold leading-snug text-[#e8eefc]">{tr(step.title, lang)}</h3>
+        <p className="mt-1.5 text-[14px] leading-relaxed text-[#b6c4dd]">{tr(step.detail, lang)}</p>
       </div>
 
       {/* Gợi ý điểm dừng cho giảng viên */}

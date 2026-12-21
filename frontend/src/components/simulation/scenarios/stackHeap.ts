@@ -143,8 +143,8 @@ function buildRef(): SimStep[] {
     'main',
     { vi: 'main chạy — hai biến, hai loại hoàn toàn khác nhau', en: 'main runs — two variables, two very different kinds' },
     {
-      vi: '`x` là số nguyên: giá trị 5 nằm THẲNG trên stack, trong khung của `main`. `p` khai kiểu `Point`, nhưng thứ nằm trên stack chỉ là một tham chiếu — một mũi tên; còn đối tượng Point thật thì `new` cấp phát bên heap. Phân biệt được hai loại này là gỡ được gần hết hiểu lầm về sau.',
-      en: '`x` is an int: the value 5 sits DIRECTLY on the stack, inside `main`’s frame. `p` is declared as a `Point`, but what sits on the stack is only a reference — an arrow; the actual Point object is allocated by `new` over on the heap. Telling these two apart resolves most later confusion.',
+      vi: 'Từ vựng: STACK là vùng nhớ riêng của mỗi luồng, xếp các KHUNG HÀM (stack frame) — mỗi lần gọi hàm thêm một khung chứa tham số và biến cục bộ, hàm trả về thì khung bị bỏ. HEAP là vùng chung chứa các đối tượng tạo bằng `new`, do bộ dọn rác (GC) thu hồi. `x` là biến NGUYÊN THUỶ (int): giá trị 5 nằm ngay trong khung của `main`. `p` là biến THAM CHIẾU kiểu `Point`: trong khung chỉ có tham chiếu (mũi tên); đối tượng Point thật nằm bên heap. Đây là MÔ HÌNH KHÁI NIỆM của Java (JVM Spec §2.5–2.6); JVM thật có thể tối ưu khác, ví dụ JIT đặt đối tượng không thoát khỏi hàm lên thanh ghi/stack (escape analysis).',
+      en: 'Vocabulary: the STACK is each thread’s own memory of CALL FRAMES — every call adds a frame holding parameters and locals, and returning discards it. The HEAP is shared memory for objects created with `new`, reclaimed by the garbage collector (GC). `x` is a PRIMITIVE (int): the value 5 sits right in `main`’s frame. `p` is a REFERENCE of type `Point`: the frame holds only a reference (an arrow); the real Point object lives on the heap. This is Java’s CONCEPTUAL MODEL (JVM Spec §2.5–2.6); a real JVM may optimise differently, e.g. the JIT can keep non-escaping objects in registers/on the stack (escape analysis).',
     },
     2900,
     [
@@ -161,8 +161,8 @@ function buildRef(): SimStep[] {
     'call',
     { vi: 'Gọi change(x, p) — khung mới, và HAI BẢN SAO', en: 'Call change(x, p) — a new frame, and TWO COPIES' },
     {
-      vi: 'Java luôn truyền theo GIÁ TRỊ, kể cả với đối tượng — điều bị hiểu lầm nhiều nhất. `n` nhận bản sao của số 5. `q` nhận bản sao của MŨI TÊN. Cả hai đều là bản sao, khác biệt duy nhất là bản sao của mũi tên vẫn chỉ vào đúng đối tượng cũ.',
-      en: 'Java always passes by VALUE, objects included — the most misunderstood point of all. `n` receives a copy of the number 5. `q` receives a copy of the ARROW. Both are copies; the only difference is that a copied arrow still points at the same object.',
+      vi: 'Java luôn truyền theo GIÁ TRỊ (JLS §8.4.1: tham số được khởi tạo bằng giá trị đối số), kể cả với đối tượng — điều hay bị hiểu lầm nhất. Trước khi gọi: x = 5, p → Point(x=1). Gọi `change(x, p)`: `n` nhận bản sao số 5; `q` nhận bản sao của THAM CHIẾU. Giờ có HAI mũi tên (p ở main, q ở change) cùng chỉ vào MỘT đối tượng.',
+      en: 'Java always passes BY VALUE (JLS §8.4.1: parameters are initialised with the argument values), even for objects — the most misunderstood point. Before the call: x = 5, p → Point(x=1). Calling `change(x, p)`: `n` gets a copy of 5; `q` gets a copy of the REFERENCE. Now TWO arrows (p in main, q in change) point at ONE object.',
     },
     3100,
     [
@@ -216,8 +216,8 @@ function buildRef(): SimStep[] {
     'return',
     { vi: 'change trả về — khung biến mất, dấu vết thì không', en: 'change returns — the frame vanishes, its effect does not' },
     {
-      vi: 'Toàn bộ khung của `change` bị bỏ đi tức thì: `n` và `q` không còn tồn tại. Nhưng thay đổi mà `q.x` đã ghi vào heap thì vẫn nằm đó, vì nó không thuộc khung nào cả. Nên `x` in ra 5 còn `p.x` in ra 99 — cùng một lệnh gọi hàm, hai kết quả trái ngược.',
-      en: 'The whole `change` frame is discarded at once: `n` and `q` cease to exist. But the change `q.x` wrote into the heap remains, because it never belonged to any frame. So `x` prints 5 while `p.x` prints 99 — one function call, two opposite outcomes.',
+      vi: 'Khung của `change` bị bỏ: `n` và `q` không còn. Thay đổi `q.x` đã ghi vào đối tượng trên heap thì vẫn còn, vì đối tượng không thuộc khung nào. Bảng trước–sau: x: 5 → 5; p.x: 1 → 99. Nên chương trình in 5 rồi 99 — cùng một lời gọi, hai kết quả khác nhau.',
+      en: '`change`’s frame is discarded: `n` and `q` are gone. The change `q.x` wrote into the heap object stays, because objects belong to no frame. Before → after: x: 5 → 5; p.x: 1 → 99. So the program prints 5 then 99 — one call, two different outcomes.',
     },
     3100,
     [
@@ -274,10 +274,10 @@ function buildOverflow(): SimStep[] {
 
   push(
     'size',
-    { vi: 'Nhưng stack rất nhỏ — khoảng 512KB tới 1MB', en: 'But the stack is tiny — around 512KB to 1MB' },
+    { vi: 'Nhưng stack nhỏ — mặc định cỡ 1MB mỗi luồng (HotSpot 64-bit)', en: 'But the stack is small — about 1MB per thread by default (64-bit HotSpot)' },
     {
-      vi: 'Đây là con số làm nhiều người bất ngờ. Máy có 16GB RAM, nhưng mỗi luồng chỉ được cấp khoảng một megabyte cho stack. Mỗi khung tốn cỡ vài chục byte, nên trần thực tế nằm quanh mười tới hai chục nghìn khung — nghe nhiều, nhưng đệ quy trên dữ liệu lớn chạm tới rất nhanh.',
-      en: 'This number surprises people. The machine has 16GB of RAM, yet each thread gets roughly one megabyte of stack. A frame costs a few dozen bytes, putting the practical ceiling around ten to twenty thousand frames — which sounds like plenty until recursion over real data reaches it.',
+      vi: 'Con số làm nhiều người bất ngờ: máy có 16GB RAM nhưng mỗi luồng Java chỉ có stack cỡ MẶC ĐỊNH 1MB trên HotSpot 64-bit (đổi bằng `-Xss`; nền tảng/JVM khác có thể khác). Kích thước một khung tuỳ số biến cục bộ, độ sâu toán hạng và việc JIT đã biên dịch hay chưa — cỡ vài chục tới hơn trăm byte — nên trần thực tế từ vài nghìn tới vài chục nghìn khung. Nghe nhiều, nhưng đệ quy trên dữ liệu lớn chạm tới nhanh.',
+      en: 'The surprising number: the machine has 16GB of RAM but each Java thread gets a stack of DEFAULT 1MB on 64-bit HotSpot (change with `-Xss`; other platforms/JVMs may differ). A frame’s size depends on locals, operand depth and whether the JIT compiled it — a few dozen to over a hundred bytes — so the practical limit is thousands to tens of thousands of frames. Sounds like a lot, but recursion over large data hits it fast.',
     },
     2900,
     [lines([9]), out('16GB RAM · nhưng stack mỗi luồng ≈ 1MB', 'warn')],
@@ -288,8 +288,8 @@ function buildOverflow(): SimStep[] {
     'boom',
     { vi: 'sum(100_000) → StackOverflowError', en: 'sum(100_000) → StackOverflowError' },
     {
-      vi: 'Khung thứ mười mấy nghìn tràn khỏi vùng stack và máy ảo ném lỗi ngay. Chú ý đây KHÔNG phải hết RAM: heap còn trống mênh mông, chỉ riêng stack đầy. Đó là lý do `StackOverflowError` và `OutOfMemoryError` là hai lỗi khác nhau, và cách chữa cũng khác hẳn nhau.',
-      en: 'Somewhere past ten thousand frames the stack region overflows and the VM throws immediately. Note this is NOT running out of RAM: the heap still has plenty of room, only the stack is full. That is why `StackOverflowError` and `OutOfMemoryError` are different errors with entirely different fixes.',
+      vi: 'Tới một độ sâu nào đó (tuỳ -Xss và kích thước khung, thường vài nghìn tới vài chục nghìn), stack của luồng đầy và JVM ném `StackOverflowError`. Đây KHÔNG phải hết RAM: heap có thể còn trống nhiều, chỉ stack của luồng này đầy. Vì vậy `StackOverflowError` và `OutOfMemoryError` là hai lỗi khác nhau, cách chữa cũng khác.',
+      en: 'At some depth (depending on -Xss and frame size, typically thousands to tens of thousands) the thread’s stack fills and the JVM throws `StackOverflowError`. This is NOT running out of RAM: the heap may have plenty free; only this thread’s stack is full. That is why `StackOverflowError` and `OutOfMemoryError` are different errors with different fixes.',
     },
     3100,
     [
@@ -367,6 +367,7 @@ export const stackHeapScenario: Scenario = {
   icon: Split,
   accent: '#f59e0b',
   group: 'oop',
+  keywords: ['stack', 'heap', 'tham chieu', 'reference', 'pass by value', 'truyen tham tri', 'stackoverflow', 'de quy', 'recursion', 'gc', 'jvm'],
   lesson: {
     course: 'object-oriented-programming',
     subject: 'PRO192',

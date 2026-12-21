@@ -27,7 +27,7 @@ import { CANVAS_H, CANVAS_W, CAPTION_H, GRAPH_BOTTOM, GRAPH_TOP, pointOnEdge, qu
 import type { PanelSpec, PanelState } from './panels';
 import { drawPanels } from './panelRenderer';
 import { MONO, SANS, clamp01, easeInOutCubic, easeOutCubic, hash01, rgba, roundRect, wrapText } from './drawKit';
-import { FLOW_STYLES, NODE_STYLES, STAGE_COLORS, statusColor } from './theme';
+import { FLOW_STYLES, NODE_STYLES, STAGE_COLORS, flowLabel, statusColor } from './theme';
 import type { FlowKind, Lang, NodeKind, NodeState, Scenario, SimStep } from './types';
 import { tr } from './types';
 
@@ -732,7 +732,8 @@ function drawLegend(ctx: CanvasRenderingContext2D, st: FrameState) {
   ctx.textBaseline = 'middle';
   for (const kind of kinds) {
     const flow = FLOW_STYLES[kind];
-    const w = ctx.measureText(flow.legend).width;
+    const label = flowLabel(kind, st.lang, st.scenario);
+    const w = ctx.measureText(label).width;
     if (x + w + 46 > CANVAS_W - 48) break;
     ctx.shadowColor = rgba(flow.color, 0.9);
     ctx.shadowBlur = 10;
@@ -742,7 +743,7 @@ function drawLegend(ctx: CanvasRenderingContext2D, st: FrameState) {
     ctx.fill();
     ctx.shadowBlur = 0;
     ctx.fillStyle = 'rgba(147,164,196,0.9)';
-    ctx.fillText(flow.legend, x + 20, y + 1);
+    ctx.fillText(label, x + 20, y + 1);
     x += w + 46;
   }
   ctx.textBaseline = 'alphabetic';
@@ -790,7 +791,7 @@ function drawCaption(ctx: CanvasRenderingContext2D, st: FrameState) {
   };
 
   chip(`${String(st.stepIndex + 1).padStart(2, '0')} / ${String(st.steps.length).padStart(2, '0')}`, '#93a4c4');
-  chip(flow.legend, flow.color);
+  chip(flowLabel(step.kind, st.lang, st.scenario), flow.color);
   if (step.status) chip(`HTTP ${step.status}`, statusColor(step.status));
   if (step.latencyMs != null) chip(`${formatLatency(step.latencyMs)}`, '#38bdf8');
   if (step.teachingNote) chip(st.lang === 'vi' ? '★ ĐIỂM DỪNG' : '★ PAUSE POINT', '#fbbf24');

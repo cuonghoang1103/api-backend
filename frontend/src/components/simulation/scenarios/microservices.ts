@@ -34,6 +34,16 @@ export const microservicesScenario: Scenario = {
     vi: 'Vì sao trả 202 ngay lại tốt hơn bắt người dùng chờ 8 giây — kèm retry, DLQ và tính bất biến khi lặp.',
     en: 'Why answering 202 immediately beats making the user wait eight seconds — with retries, DLQ and idempotency.',
   },
+  keywords: ['microservices', 'queue', 'hang doi', 'rabbitmq', 'kafka', 'broker', 'worker', 'dlq', 'retry', 'idempotent', 'ack', '202'],
+  flowLabels: {
+    POST: { vi: 'Gửi request · đẩy / giao việc', en: 'Request · publish / deliver job' },
+    PUT: { vi: 'Việc dồn vào / đưa lại hàng đợi', en: 'Jobs pile up / requeue' },
+    DELETE: { vi: 'Chuyển vào DLQ', en: 'Move to DLQ' },
+    RESPONSE: { vi: '202 Accepted / kết quả', en: '202 Accepted / result' },
+    EVENT: { vi: 'Sự kiện', en: 'Event' },
+    ACK: { vi: 'Ack / commit offset', en: 'Ack / commit offset' },
+    ERROR: { vi: 'Worker thất bại', en: 'Worker failure' },
+  },
   icon: Boxes,
   accent: '#fb923c',
   lesson: {
@@ -101,10 +111,10 @@ export const microservicesScenario: Scenario = {
       detail: {
         vi: isKafka
           ? 'Kafka là NHẬT KÝ, không phải hàng đợi. Sự kiện được ghi nối tiếp vào một partition và ở lại đó theo chính sách lưu giữ (ví dụ 7 ngày), kể cả sau khi đã được xử lý. Nhờ vậy, thêm một dịch vụ mới hôm nay vẫn đọc lại được toàn bộ lịch sử tuần trước — điều RabbitMQ không làm được.'
-          : 'RabbitMQ là HÀNG ĐỢI: mỗi việc được giao cho đúng một consumer, xử lý xong thì ack và việc biến mất khỏi hàng. Đặt cờ persistent để việc sống sót qua lần khởi động lại broker — mặc định không bền vững là cái bẫy hay gặp.',
+          : 'RabbitMQ là HÀNG ĐỢI: mỗi lần giao, một tin nhắn đến một consumer; xử lý xong thì ack và tin rời khỏi hàng. Muốn việc sống sót khi broker khởi động lại cần CẢ HAI: hàng đợi khai `durable` VÀ tin nhắn gửi với `persistent` (delivery_mode = 2) — thiếu một là mất. Kể cả vậy vẫn có khe hở: tin vừa nhận chưa kịp ghi đĩa có thể mất; muốn chắc phải dùng publisher confirms (và hàng đợi quorum cho sao lưu nhiều máy). (Nguồn: RabbitMQ tutorial 2 — Message durability.)',
         en: isKafka
           ? 'Kafka is a LOG, not a queue. The event is appended to a partition and stays there for the retention window (say seven days) even after being processed. So a brand-new service added today can replay last week\'s entire history — something RabbitMQ cannot offer.'
-          : 'RabbitMQ is a QUEUE: each job goes to exactly one consumer, which acks on success and the job disappears. Mark it persistent so it survives a broker restart — the non-durable default is a common trap.',
+          : 'RabbitMQ is a QUEUE: each delivery sends a message to one consumer, which acks on success and the message leaves the queue. Surviving a broker restart needs BOTH: the queue declared `durable` AND the message published `persistent` (delivery_mode = 2) — miss one and it is lost. Even then there is a window: a just-received message not yet written to disk can be lost; for certainty use publisher confirms (and quorum queues for replication). (Source: RabbitMQ tutorial 2 — Message durability.)',
       },
       payload: isKafka
         ? { topic: 'media.uploaded', partition: 2, offset: 884213, key: 'user:1' }
@@ -211,8 +221,8 @@ export const microservicesScenario: Scenario = {
         latencyMs: 5000,
         title: { vi: 'Thất bại lần 1 — R2 hết thời gian chờ', en: 'Attempt 1 fails — R2 times out' },
         detail: {
-          vi: 'Worker KHÔNG ack. Vì không ack, RabbitMQ hiểu là việc chưa xong và sẽ giao lại. Đây là ngữ nghĩa "ít nhất một lần" (at-least-once): không mất việc, nhưng có thể chạy lặp.',
-          en: 'The worker does NOT ack. Without an ack RabbitMQ concludes the job is unfinished and will redeliver it. These are at-least-once semantics: nothing is lost, but things may run twice.',
+          vi: 'Worker KHÔNG ack. Việc chưa được ack sẽ được RabbitMQ giao lại khi consumer từ chối (nack/reject với requeue) hoặc khi kênh/kết nối của nó đóng — có thể giao cho CHÍNH worker đó hoặc worker KHÁC, kèm cờ `redelivered`. Đây là ngữ nghĩa “ít nhất một lần” (at-least-once): khó mất việc, nhưng một việc có thể chạy nhiều lần. (Thực tế retry có trễ thường làm bằng hàng đợi trễ/TTL + DLX, không phải requeue ngay.)',
+          en: 'The worker does NOT ack. An unacked message is redelivered when the consumer rejects it (nack/reject with requeue) or when its channel/connection closes — possibly to the SAME worker or ANOTHER, flagged `redelivered`. This is “at-least-once” semantics: hard to lose a job, but one job may run more than once. (Delayed retries in practice use a delay/TTL queue + DLX, not an immediate requeue.)',
         },
         payload: { error: 'TimeoutError', attempt: 1, maxAttempts: 3 },
         nodeStates: { w1: 'error' },
@@ -296,10 +306,10 @@ export const microservicesScenario: Scenario = {
       detail: {
         vi: isKafka
           ? 'Consumer đọc theo offset của chính nó. Hai nhóm consumer khác nhau đọc cùng một sự kiện độc lập — thêm dịch vụ mới không ảnh hưởng gì tới dịch vụ cũ.'
-          : 'Broker giao việc cho đúng MỘT consumer rảnh. Hai worker không bao giờ nhận trùng một việc, nên không cần khoá phân tán cho trường hợp thường.',
+          : 'Mỗi lần giao, broker đưa tin cho MỘT consumer (theo prefetch). Nhưng “không bao giờ trùng” là SAI: nếu worker A đã xử lý xong (ảnh đã tạo, email đã gửi) mà ack chưa tới broker vì mất kết nối, tin sẽ được giao lại — có thể cho worker B — và việc chạy lần hai. Vì vậy xử lý phải IDEMPOTENT (chạy lại không gây tác dụng kép): khoá duy nhất theo jobId, ràng buộc UNIQUE trong CSDL, hoặc kiểm “đã làm chưa” trước khi làm. Có cần khoá phân tán hay không tuỳ tác dụng phụ của việc.',
         en: isKafka
           ? 'The consumer reads at its own offset. Two different consumer groups read the same event independently — adding a new service disturbs nothing existing.'
-          : 'The broker hands the job to exactly ONE free consumer. Two workers never receive the same job, so the common case needs no distributed lock.',
+          : 'Each delivery goes to ONE consumer (subject to prefetch). But “never twice” is WRONG: if worker A finished (thumbnails made, email sent) but its ack never reached the broker because the connection dropped, the message is redelivered — possibly to worker B — and the job runs again. So processing must be IDEMPOTENT (re-running causes no double effect): a unique key on jobId, a UNIQUE constraint in the database, or a “done already?” check first. Whether you need a distributed lock depends on the job’s side effects.',
       },
       nodeStates: { broker: 'active', w1: 'processing' },
       sfx: 'swoosh',
@@ -336,10 +346,10 @@ export const microservicesScenario: Scenario = {
       detail: {
         vi: isKafka
           ? 'Consumer ghi nhận đã xử lý tới offset 884213. Nếu tiến trình chết trước khi commit, nó sẽ đọc lại từ offset cũ — nên bản thân việc xử lý phải bất biến khi lặp.'
-          : 'Chỉ ack SAU KHI hoàn tất, tuyệt đối không ack ngay lúc nhận. Ack sớm mà tiến trình chết giữa chừng thì việc mất vĩnh viễn — không ai biết, không ai thử lại.',
+          : 'Ack SAU KHI hoàn tất (manual ack), không ack ngay lúc nhận. Ack sớm mà tiến trình chết giữa chừng thì việc mất — không ai thử lại. Ngược lại, ack muộn nghĩa là có khe “đã làm xong nhưng ack chưa tới” ⇒ có thể chạy lặp, nên vẫn cần idempotency ở bước trước.',
         en: isKafka
           ? 'The consumer records that it processed up to offset 884213. If the process dies before committing it re-reads from the old offset — hence the handler itself must be idempotent.'
-          : 'Ack only AFTER completing, never on receipt. Ack early and crash mid-way and the job is gone for good — nobody knows, nobody retries.',
+          : 'Ack AFTER completing (manual ack), not on receipt. Ack early and crash mid-way and the job is lost — nobody retries. Acking late, in turn, leaves a “done but ack not delivered” window ⇒ possible re-runs, hence the idempotency from the previous step.',
       },
       nodeStates: { w1: 'success', broker: 'success' },
       sfx: 'ping',

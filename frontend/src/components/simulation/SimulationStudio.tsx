@@ -24,20 +24,24 @@
 import { linkChiaSe } from '@/components/sach-hoc/moiTruong';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Film,
+  Focus,
   Gauge,
   Keyboard,
   Languages,
   Link2,
   Maximize2,
+  Minimize2,
   Pause,
   Play,
   Repeat,
   RotateCcw,
   Subtitles,
 } from 'lucide-react';
-import ControlPanel from './ControlPanel';
+import ControlPanel, { ScenarioOptionsEditor } from './ControlPanel';
 import InspectorPanel from './InspectorPanel';
 import RecorderStudio from './RecorderStudio';
 import SimulationStage from './SimulationStage';
@@ -113,7 +117,43 @@ export default function SimulationStudio() {
   const [lang, setLang] = useState<Lang>(initial.current.lang);
   const [showCaption, setShowCaption] = useState(initial.current.caption);
   const [chrome, setChrome] = useState(initial.current.chrome);
-  const [mobileTab, setMobileTab] = useState<'controls' | 'inspector'>('controls');
+  // Màn hẹp: mặc định mở LỜI GIẢI (Bảng soi) — chữ trên canvas co theo khung
+  // nên ở ~700 px gần như không đọc được; đổi nhánh đã có dải ngay dưới sân khấu.
+  const [mobileTab, setMobileTab] = useState<'controls' | 'inspector'>('inspector');
+  // Chế độ TẬP TRUNG: giấu hai cột bên, sân khấu chiếm trọn bề ngang. Nhớ
+  // qua localStorage vì người học màn nhỏ sẽ muốn nó mỗi lần quay lại.
+  const [focusMode, setFocusMode] = useState(false);
+  // Phòng thu thu gọn mặc định: phần lớn người vào xưởng để HỌC, không để
+  // quay video — để nó bung sẵn là chiếm nửa cột phải ở 1280–1440 px.
+  const [studioOpen, setStudioOpen] = useState(false);
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem('sim-focus') === '1') setFocusMode(true);
+      if (window.localStorage.getItem('sim-studio-open') === '1') setStudioOpen(true);
+    } catch {
+      /* localStorage bị chặn — dùng mặc định. */
+    }
+  }, []);
+  const toggleFocus = useCallback(() => {
+    setFocusMode((v) => {
+      try {
+        window.localStorage.setItem('sim-focus', v ? '0' : '1');
+      } catch {
+        /* bỏ qua */
+      }
+      return !v;
+    });
+  }, []);
+  const toggleStudio = useCallback(() => {
+    setStudioOpen((v) => {
+      try {
+        window.localStorage.setItem('sim-studio-open', v ? '0' : '1');
+      } catch {
+        /* bỏ qua */
+      }
+      return !v;
+    });
+  }, []);
   const [copiedLink, setCopiedLink] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -141,6 +181,9 @@ export default function SimulationStudio() {
 
   const engine = useSimulationEngine({
     steps,
+    // Mở trang/đổi kịch bản: bước 1 chạy nốt để hình khớp lời ngay từ đầu.
+    // Phiên quay headless (`autoplay=1`) thì giữ tiến độ 0.
+    settleOnReset: !initial.current.autoplay,
     onStepEnter: useCallback((_i: number, step: SimStep) => {
       if (step?.sfx) soundRef.current.play(step.sfx);
     }, []),
@@ -276,12 +319,38 @@ export default function SimulationStudio() {
     }
   }, [buildQuery]);
 
+  /* ── Toàn màn hình ─────────────────────────────────────────────
+     21/12/2026: trước đây chỉ phóng THẺ CANVAS, nên trong chế độ toàn màn hình
+     không còn nút bước/phát/tốc độ/phụ đề — người dùng chỉ thoát được bằng
+     Escape mà không biết. Nay phóng cả khối sân khấu + dải nhánh + thanh điều
+     khiển + thanh tua, kèm nút "Thoát toàn màn hình" nhìn thấy được.
+     Trình duyệt không có Fullscreen API cho thẻ div (Safari iPhone) thì dùng
+     lớp phủ cố định thay thế. */
+  const [nativeFs, setNativeFs] = useState(false);
+  const [pseudoFs, setPseudoFs] = useState(false);
+  const isFullscreen = nativeFs || pseudoFs;
+  useEffect(() => {
+    const onChange = () => setNativeFs(document.fullscreenElement === stageWrapRef.current && !!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
   const toggleFullscreen = useCallback(() => {
     const el = stageWrapRef.current;
     if (!el) return;
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void el.requestFullscreen?.();
-  }, []);
+    if (document.fullscreenElement) {
+      void document.exitFullscreen();
+      return;
+    }
+    if (pseudoFs) {
+      setPseudoFs(false);
+      return;
+    }
+    if (typeof el.requestFullscreen === 'function') {
+      el.requestFullscreen().catch(() => setPseudoFs(true));
+    } else {
+      setPseudoFs(true);
+    }
+  }, [pseudoFs]);
 
   /* ── Phím tắt ─────────────────────────────────────────────── */
 
@@ -322,6 +391,10 @@ export default function SimulationStudio() {
         case 'h':
         case 'H':
           setChrome((v) => !v);
+          break;
+        case 'Escape':
+          // Lớp phủ thay thế không được trình duyệt tự đóng bằng Escape.
+          setPseudoFs(false);
           break;
       }
     };
@@ -551,42 +624,66 @@ export default function SimulationStudio() {
           </div>
         </header>
 
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[300px_minmax(0,1fr)] xl:grid-cols-[300px_minmax(0,1fr)_360px]">
+        <div
+          className={`grid grid-cols-1 gap-4 ${
+            focusMode ? '' : 'lg:grid-cols-[minmax(240px,280px)_minmax(0,1fr)] xl:grid-cols-[minmax(260px,300px)_minmax(0,1fr)_minmax(300px,360px)]'
+          }`}
+        >
           {/* Cột trái — chỉ hiện trên desktop; mobile dùng tab bên dưới */}
-          <aside className="hidden rounded-2xl border border-[#141c31] bg-[#070b16] lg:block lg:max-h-[calc(100vh-7rem)]">
-            <ControlPanel
-              scenario={scenario}
-              options={options}
-              lang={lang}
-              onSelectScenario={handleSelectScenario}
-              onChangeOption={handleChangeOption}
-            />
-          </aside>
+          {!focusMode ? (
+            <aside className="hidden rounded-2xl border border-[#141c31] bg-[#070b16] lg:block lg:h-[calc(100vh-7rem)] lg:max-h-[1100px]">
+              <ControlPanel
+                scenario={scenario}
+                options={options}
+                lang={lang}
+                onSelectScenario={handleSelectScenario}
+                onChangeOption={handleChangeOption}
+                showOptions={false}
+              />
+            </aside>
+          ) : null}
 
           {/* Cột giữa — sân khấu + điều khiển phát */}
           <main className="min-w-0 space-y-3">
-            <div ref={stageWrapRef} className="bg-[#04050a]">
-              <SimulationStage
-                scenario={scenario}
-                steps={steps}
-                panels={panels}
-                lang={lang}
-                engine={engine}
-                variantLabel={variantLabel}
-                showCaption={showCaption}
-                showLegend
-                canvasRef={canvasRef}
-                renderRef={renderAtRef}
-                onToggle={handleToggle}
-              />
-            </div>
+            {/* Khối được phóng toàn màn hình: sân khấu + nhánh + nút + thanh tua. */}
+            <div
+              ref={stageWrapRef}
+              className={
+                isFullscreen
+                  ? `sim-fs flex flex-col justify-center gap-2 overflow-y-auto bg-[#04050a] p-2 sm:p-3 ${pseudoFs ? 'fixed inset-0 z-[200]' : 'h-full w-full'}`
+                  : 'space-y-3 bg-[#04050a]'
+              }
+            >
+              <div className={isFullscreen ? 'mx-auto w-full max-w-[calc((100vh-11rem)*16/9)]' : ''}>
+                <SimulationStage
+                  scenario={scenario}
+                  steps={steps}
+                  panels={panels}
+                  lang={lang}
+                  engine={engine}
+                  variantLabel={variantLabel}
+                  showCaption={showCaption}
+                  showLegend
+                  canvasRef={canvasRef}
+                  renderRef={renderAtRef}
+                  onToggle={handleToggle}
+                />
+              </div>
+
+              {/* Bộ chọn NHÁNH ngay dưới sân khấu (trước đây nằm cuối danh sách
+                  kịch bản bên trái — phải cuộn hết 60 thẻ mới thấy). */}
+              {scenario.options.length > 0 ? (
+                <div className="rounded-xl border border-[#141c31] bg-[#070b16] px-3 py-2.5">
+                  <ScenarioOptionsEditor scenario={scenario} options={options} lang={lang} onChangeOption={handleChangeOption} compact />
+                </div>
+              ) : null}
 
             {/* Thanh điều khiển phát */}
             <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#141c31] bg-[#070b16] p-2.5">
               <button
                 type="button"
                 onClick={handleToggle}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#2b3f6b] bg-[#0f1a30] text-[#7dd3fc] transition-colors hover:border-[#38bdf8]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#2b3f6b] bg-[#0f1a30] text-[#7dd3fc] transition-colors hover:border-[#38bdf8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7c3aed]"
                 aria-label={engine.playing ? (vi ? 'Tạm dừng' : 'Pause') : (vi ? 'Phát' : 'Play')}
               >
                 {engine.playing ? <Pause className="h-4.5 w-4.5" /> : <Play className="h-4.5 w-4.5" />}
@@ -594,7 +691,7 @@ export default function SimulationStudio() {
               <button
                 type="button"
                 onClick={engine.prev}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#243050] bg-[#0a0f1e] text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#243050] bg-[#0a0f1e] text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7c3aed]"
                 aria-label={vi ? 'Bước trước' : 'Previous step'}
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -602,7 +699,7 @@ export default function SimulationStudio() {
               <button
                 type="button"
                 onClick={engine.next}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#243050] bg-[#0a0f1e] text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#243050] bg-[#0a0f1e] text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7c3aed]"
                 aria-label={vi ? 'Bước sau' : 'Next step'}
               >
                 <ChevronRight className="h-4 w-4" />
@@ -610,7 +707,7 @@ export default function SimulationStudio() {
               <button
                 type="button"
                 onClick={engine.restart}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#243050] bg-[#0a0f1e] text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc]"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#243050] bg-[#0a0f1e] text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7c3aed]"
                 aria-label={vi ? 'Chạy lại từ đầu' : 'Restart'}
               >
                 <RotateCcw className="h-4 w-4" />
@@ -619,8 +716,8 @@ export default function SimulationStudio() {
               <div className="mx-1 h-8 w-px bg-[#1b2440]" />
 
               {/* Tốc độ phát */}
-              <div className="inline-flex items-center gap-1 rounded-lg border border-[#243050] bg-[#0a0f1e] px-1.5 py-1">
-                <Gauge className="h-3.5 w-3.5 text-[#5d6d8c]" />
+              <div className="inline-flex items-center gap-1 rounded-lg border border-[#243050] bg-[#0a0f1e] px-1.5 py-1" role="group" aria-label={vi ? 'Tốc độ phát' : 'Playback speed'}>
+                <Gauge className="h-3.5 w-3.5 text-[#5d6d8c]" aria-hidden />
                 {SPEEDS.map((s) => (
                   <button
                     key={s}
@@ -628,7 +725,7 @@ export default function SimulationStudio() {
                     onClick={() => engine.setSpeed(s)}
                     aria-pressed={engine.speed === s}
                     className={`rounded px-1.5 py-0.5 font-mono text-[11.5px] font-bold transition-colors ${
-                      engine.speed === s ? 'bg-[#1c2f52] text-[#7dd3fc]' : 'text-[#6f8098] hover:text-[#c3cfe4]'
+                      engine.speed === s ? 'bg-[#1c2f52] text-[#7dd3fc]' : 'text-[#7f8fab] hover:text-[#c3cfe4]'
                     }`}
                   >
                     {s}×
@@ -637,8 +734,8 @@ export default function SimulationStudio() {
               </div>
 
               {/* Số vòng chạy — một vòng thường quá ngắn để kịp hiểu. */}
-              <div className="inline-flex items-center gap-1 rounded-lg border border-[#243050] bg-[#0a0f1e] px-1.5 py-1">
-                <Repeat className="h-3.5 w-3.5 text-[#5d6d8c]" />
+              <div className="inline-flex items-center gap-1 rounded-lg border border-[#243050] bg-[#0a0f1e] px-1.5 py-1" role="group" aria-label={vi ? 'Số vòng chạy' : 'Loops'}>
+                <Repeat className="h-3.5 w-3.5 text-[#5d6d8c]" aria-hidden />
                 {LOOP_CHOICES.map((l) => (
                   <button
                     key={l}
@@ -651,7 +748,7 @@ export default function SimulationStudio() {
                         : vi ? `Chạy ${l} vòng rồi dừng` : `Run ${l} loop(s) then stop`
                     }
                     className={`rounded px-1.5 py-0.5 font-mono text-[11.5px] font-bold transition-colors ${
-                      engine.loops === l ? 'bg-[#1c2f52] text-[#7dd3fc]' : 'text-[#6f8098] hover:text-[#c3cfe4]'
+                      engine.loops === l ? 'bg-[#1c2f52] text-[#7dd3fc]' : 'text-[#7f8fab] hover:text-[#c3cfe4]'
                     }`}
                   >
                     {l === 0 ? '∞' : `${l}×`}
@@ -664,7 +761,7 @@ export default function SimulationStudio() {
                 onClick={() => setShowCaption((v) => !v)}
                 aria-pressed={showCaption}
                 className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold transition-colors ${
-                  showCaption ? 'border-[#2b3f6b] bg-[#0f1a30] text-[#7dd3fc]' : 'border-[#243050] bg-[#0a0f1e] text-[#6f8098]'
+                  showCaption ? 'border-[#2b3f6b] bg-[#0f1a30] text-[#7dd3fc]' : 'border-[#243050] bg-[#0a0f1e] text-[#7f8fab]'
                 }`}
                 title={vi ? 'Bật/tắt phụ đề nung vào video (phím C)' : 'Toggle burned-in captions (key C)'}
               >
@@ -672,16 +769,39 @@ export default function SimulationStudio() {
                 {vi ? 'Phụ đề' : 'Captions'}
               </button>
 
+              {!isFullscreen ? (
+                <button
+                  type="button"
+                  onClick={toggleFocus}
+                  aria-pressed={focusMode}
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold transition-colors ${
+                    focusMode ? 'border-[#5b3fa8] bg-[#1b1236] text-[#c4b5fd]' : 'border-[#243050] bg-[#0a0f1e] text-[#93a4c4] hover:border-[#3a4d7a]'
+                  }`}
+                  title={
+                    vi
+                      ? 'Chế độ tập trung: giấu hai cột bên, sân khấu rộng hết cỡ; danh sách và lời giải chuyển xuống dưới'
+                      : 'Focus mode: hide both side columns so the stage takes the full width'
+                  }
+                >
+                  <Focus className="h-3.5 w-3.5" />
+                  {vi ? 'Tập trung' : 'Focus'}
+                </button>
+              ) : null}
+
               <button
                 type="button"
                 onClick={toggleFullscreen}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#243050] bg-[#0a0f1e] text-[#93a4c4] transition-colors hover:border-[#3a4d7a] hover:text-[#e8eefc]"
-                aria-label={vi ? 'Toàn màn hình' : 'Fullscreen'}
+                className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border px-2.5 text-[12px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7c3aed] ${
+                  isFullscreen ? 'border-[#5b3fa8] bg-[#1b1236] text-[#e9e2ff]' : 'w-10 border-[#243050] bg-[#0a0f1e] text-[#93a4c4] hover:border-[#3a4d7a] hover:text-[#e8eefc]'
+                }`}
+                aria-label={isFullscreen ? (vi ? 'Thoát toàn màn hình (Esc)' : 'Exit fullscreen (Esc)') : vi ? 'Toàn màn hình (F)' : 'Fullscreen (F)'}
+                title={isFullscreen ? (vi ? 'Thoát toàn màn hình (Esc)' : 'Exit fullscreen (Esc)') : vi ? 'Toàn màn hình (F)' : 'Fullscreen (F)'}
               >
-                <Maximize2 className="h-4 w-4" />
+                {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+                {isFullscreen ? <span>{vi ? 'Thoát toàn màn hình' : 'Exit fullscreen'}</span> : null}
               </button>
 
-              <span className="ml-auto hidden items-center gap-1.5 text-[11px] text-[#4d5b76] xl:inline-flex">
+              <span className="ml-auto hidden items-center gap-1.5 text-[11px] text-[#5d6d8c] 2xl:inline-flex">
                 <Keyboard className="h-3.5 w-3.5" />
                 {vi ? 'Space phát · ← → bước · R lại · C phụ đề · F toàn màn hình · H ẩn giao diện' : 'Space play · ← → step · R restart · C captions · F fullscreen · H hide UI'}
               </span>
@@ -694,34 +814,43 @@ export default function SimulationStudio() {
               lang={lang}
               onSeek={engine.seek}
             />
+            </div>
 
-            {/* Mobile / tablet: hai bảng bên gộp thành tab */}
-            <div className="xl:hidden">
-              <div className="mb-2 flex gap-1.5 rounded-lg border border-[#141c31] bg-[#070b16] p-1">
-                {(['controls', 'inspector'] as const).map((tab) => (
+            {/* Màn hẹp hoặc chế độ tập trung: hai bảng bên gộp thành tab.
+                Chiều cao CỐ ĐỊNH (cuộn bên trong): trước đây khung này co giãn
+                theo độ dài lời giải từng bước, trang ngắn lại thì trình duyệt
+                kéo vị trí cuộn lên — sân khấu "tự nhảy" khi bấm bước. */}
+            <div className={focusMode ? '' : 'xl:hidden'}>
+              <div className="mb-2 flex gap-1.5 rounded-lg border border-[#141c31] bg-[#070b16] p-1" role="tablist" aria-label={vi ? 'Bảng phụ' : 'Side panels'}>
+                {(['inspector', 'controls'] as const).map((tab) => (
                   <button
                     key={tab}
                     type="button"
+                    role="tab"
+                    aria-selected={mobileTab === tab}
                     onClick={() => setMobileTab(tab)}
-                    className={`flex-1 rounded-md px-3 py-1.5 text-[12.5px] font-bold transition-colors ${
-                      mobileTab === tab ? 'bg-[#131f38] text-[#e8eefc]' : 'text-[#6f8098]'
+                    className={`flex-1 rounded-md px-3 py-1.5 text-[12.5px] font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7c3aed] ${
+                      mobileTab === tab ? 'bg-[#131f38] text-[#e8eefc]' : 'text-[#7f8fab]'
                     }`}
                   >
-                    {tab === 'controls' ? (vi ? 'Kịch bản' : 'Scenario') : (vi ? 'Bảng soi' : 'Inspector')}
+                    {tab === 'controls' ? (vi ? 'Chọn mô phỏng · Phòng thu' : 'Simulations · Studio') : (vi ? 'Lời giải · Bảng soi' : 'Explanation · Inspector')}
                   </button>
                 ))}
               </div>
-              <div className="rounded-2xl border border-[#141c31] bg-[#070b16]">
+              <div className="h-[min(72vh,680px)] min-h-[320px] overflow-hidden rounded-2xl border border-[#141c31] bg-[#070b16]" role="tabpanel">
                 {mobileTab === 'controls' ? (
-                  <>
-                    <ControlPanel
-                      scenario={scenario}
-                      options={options}
-                      lang={lang}
-                      onSelectScenario={handleSelectScenario}
-                      onChangeOption={handleChangeOption}
-                    />
-                    <div className="px-4 pb-4">
+                  <div className="flex h-full flex-col overflow-y-auto">
+                    <div className="min-h-0 flex-1">
+                      <ControlPanel
+                        scenario={scenario}
+                        options={options}
+                        lang={lang}
+                        onSelectScenario={handleSelectScenario}
+                        onChangeOption={handleChangeOption}
+                        showOptions={false}
+                      />
+                    </div>
+                    <div className="border-t border-[#141c31] px-4 py-4">
                       <RecorderStudio
                         recorder={recorder}
                         lang={lang}
@@ -734,31 +863,53 @@ export default function SimulationStudio() {
                         speed={engine.speed}
                       />
                     </div>
-                  </>
+                  </div>
                 ) : (
-                  <InspectorPanel steps={steps} stepIndex={engine.stepIndex} lang={lang} />
+                  <InspectorPanel steps={steps} stepIndex={engine.stepIndex} lang={lang} scenario={scenario} />
                 )}
               </div>
             </div>
           </main>
 
-          {/* Cột phải — phòng thu + bảng soi */}
-          <aside className="hidden min-w-0 space-y-3 xl:block">
-            <RecorderStudio
-                        recorder={recorder}
-                        lang={lang}
-                        muted={sound.muted}
-                        onToggleMute={sound.toggleMuted}
-                        autoRun={autoRun}
-                        onToggleAutoRun={() => setAutoRun((v) => !v)}
-                        estimatedMs={estimatedRunMs}
-                        onStart={handleStartRecording}
-                        speed={engine.speed}
-                      />
-            <div className="max-h-[calc(100vh-20rem)] overflow-hidden rounded-2xl border border-[#141c31] bg-[#070b16]">
-              <InspectorPanel steps={steps} stepIndex={engine.stepIndex} lang={lang} />
-            </div>
-          </aside>
+          {/* Cột phải — phòng thu (thu gọn được) + bảng soi */}
+          {!focusMode ? (
+            <aside className="hidden min-w-0 flex-col gap-3 xl:flex xl:h-[calc(100vh-7rem)] xl:max-h-[1100px]">
+              <div className="shrink-0 rounded-2xl border border-[#141c31] bg-[#070b16]">
+                <button
+                  type="button"
+                  onClick={toggleStudio}
+                  aria-expanded={studioOpen || recorder.state !== 'idle'}
+                  aria-controls="sim-studio-body"
+                  className="flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7f8fab] hover:text-[#c3cfe4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#7c3aed]"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Film className="h-3.5 w-3.5" />
+                    {vi ? 'Phòng thu · quay video' : 'Studio · record video'}
+                    {recorder.state !== 'idle' ? <span className="h-2 w-2 animate-pulse rounded-full bg-[#ef4444]" aria-label={vi ? 'đang quay' : 'recording'} /> : null}
+                  </span>
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform ${studioOpen || recorder.state !== 'idle' ? 'rotate-180' : ''}`} />
+                </button>
+                {studioOpen || recorder.state !== 'idle' ? (
+                  <div id="sim-studio-body" className="px-3 pb-3">
+                    <RecorderStudio
+                      recorder={recorder}
+                      lang={lang}
+                      muted={sound.muted}
+                      onToggleMute={sound.toggleMuted}
+                      autoRun={autoRun}
+                      onToggleAutoRun={() => setAutoRun((v) => !v)}
+                      estimatedMs={estimatedRunMs}
+                      onStart={handleStartRecording}
+                      speed={engine.speed}
+                    />
+                  </div>
+                ) : null}
+              </div>
+              <div className="min-h-0 flex-1 overflow-hidden rounded-2xl border border-[#141c31] bg-[#070b16]">
+                <InspectorPanel steps={steps} stepIndex={engine.stepIndex} lang={lang} scenario={scenario} />
+              </div>
+            </aside>
+          ) : null}
         </div>
       </div>
     </div>

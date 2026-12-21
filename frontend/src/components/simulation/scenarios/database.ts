@@ -36,6 +36,17 @@ export const databaseScenario: Scenario = {
   },
   icon: Database,
   accent: '#60a5fa',
+  keywords: ['database', 'csdl', 'sql', 'postgres', 'index', 'chi muc', 'b-tree', 'transaction', 'giao dich', 'mvcc', 'wal', 'pool', 'lock'],
+  // Mượn màu luồng HTTP; đặt tên đúng chuyện CSDL (xem types.ts › flowLabels).
+  flowLabels: {
+    QUERY: { vi: 'Truy vấn SQL', en: 'SQL query' },
+    PUT: { vi: 'Khoá / sửa dòng (UPDATE)', en: 'Lock / update row' },
+    POST: { vi: 'Ghi dòng mới (INSERT)', en: 'Insert row' },
+    CACHE_MISS: { vi: 'Chờ · đọc chậm', en: 'Waiting · slow read' },
+    RESPONSE: { vi: 'Kết quả trả về', en: 'Result returned' },
+    ERROR: { vi: 'Chậm: quét toàn bảng', en: 'Slow: full table scan' },
+    INTERNAL: { vi: 'Xử lý trong CSDL', en: 'Work inside the DB' },
+  },
   lesson: {
     course: 'nodejs',
     code: '7.1',
@@ -79,8 +90,8 @@ export const databaseScenario: Scenario = {
       packetLabel: op === 'read' ? 'SELECT …' : op === 'write' ? 'INSERT …' : 'BEGIN',
       title: { vi: 'Câu lệnh rời ứng dụng', en: 'The statement leaves the application' },
       detail: {
-        vi: 'Prisma mượn một kết nối từ pool. Kích thước pool là con số hay bị đặt sai nhất: đặt quá lớn thì hàng nghìn kết nối tranh nhau CPU của Postgres và mọi thứ chậm đi; công thức khởi điểm hợp lý là khoảng (số nhân CPU × 2) + số đĩa.',
-        en: 'Prisma borrows a connection from the pool. Pool size is the most commonly mis-set number in a backend: too large and thousands of connections fight over Postgres\' CPU until everything slows down. A sane starting formula is roughly (cores × 2) + spindles.',
+        vi: 'Prisma mượn một kết nối từ POOL (bể kết nối mở sẵn). Kích thước pool hay bị đặt sai: quá lớn thì hàng trăm kết nối tranh CPU/khoá của Postgres và mọi thứ chậm đi. Một điểm khởi đầu kinh nghiệm hay được trích (wiki PostgreSQL, HikariCP) là khoảng (số nhân CPU × 2) + số đĩa — rồi phải đo với tải thật để chỉnh.',
+        en: 'Prisma borrows a connection from the POOL (pre-opened connections). Pool size is often set wrong: too large and hundreds of connections fight over Postgres CPU/locks and everything slows down. A commonly quoted rule-of-thumb starting point (PostgreSQL wiki, HikariCP) is roughly (CPU cores × 2) + disks — then measure under real load and adjust.',
       },
       payload:
         op === 'read'
@@ -114,8 +125,8 @@ export const databaseScenario: Scenario = {
         duration: 1000,
         title: { vi: 'BEGIN — mở giao dịch', en: 'BEGIN — open a transaction' },
         detail: {
-          vi: 'Từ giây phút này, mọi thay đổi chỉ hiện hữu với chính giao dịch đó cho tới khi COMMIT. Postgres dùng MVCC: mỗi lệnh UPDATE tạo ra một PHIÊN BẢN mới của dòng thay vì ghi đè, nhờ vậy người đọc không bao giờ phải chờ người ghi.',
-          en: 'From this moment every change is visible only inside the transaction until COMMIT. Postgres uses MVCC: an UPDATE creates a new VERSION of the row instead of overwriting it, which is why readers never block on writers.',
+          vi: 'Từ giây phút này, mọi thay đổi chỉ hiện hữu với chính giao dịch đó cho tới khi COMMIT. Postgres dùng MVCC: mỗi lệnh UPDATE tạo một PHIÊN BẢN mới của dòng thay vì ghi đè, nhờ vậy lệnh ĐỌC THƯỜNG (SELECT không kèm FOR UPDATE/SHARE) không phải chờ khoá của người ghi, và người ghi không chặn người đọc thường.',
+          en: 'From this moment every change is visible only to this transaction until COMMIT. Postgres uses MVCC: each UPDATE creates a new VERSION of the row instead of overwriting it, so PLAIN READS (SELECT without FOR UPDATE/SHARE) do not wait for writers’ locks, and writers do not block plain readers.',
         },
         nodeStates: { planner: 'active' },
         sfx: 'blip',
@@ -163,8 +174,8 @@ export const databaseScenario: Scenario = {
         packetLabel: 'COMMIT',
         title: { vi: 'COMMIT — ghi WAL rồi nhả khoá', en: 'COMMIT — flush the WAL, release the lock' },
         detail: {
-          vi: 'COMMIT chỉ trả về sau khi bản ghi WAL đã thực sự nằm trên đĩa (fsync). Đó là lý do một commit tốn vài mili giây chứ không phải vài micro giây — và cũng là lý do gom nhiều thao tác vào một giao dịch lại nhanh hơn nhiều giao dịch nhỏ.',
-          en: 'COMMIT returns only once the WAL record is physically on disk (fsync). That is why a commit costs milliseconds rather than microseconds — and why batching work into one transaction beats many tiny ones.',
+          vi: 'Với cấu hình mặc định (`synchronous_commit = on`), COMMIT chỉ trả về sau khi bản ghi WAL đã được đẩy bền xuống đĩa (fsync hoặc tương đương). Vì vậy một commit thường tốn cỡ mili giây chứ không phải micro giây (tuỳ ổ đĩa), và gom nhiều thao tác vào một giao dịch thường nhanh hơn nhiều giao dịch nhỏ. Các con số thời gian trong kịch bản là minh hoạ.',
+          en: 'With the default `synchronous_commit = on`, COMMIT returns only after the WAL record is durably flushed (fsync or equivalent). That is why a commit typically costs milliseconds rather than microseconds (depending on the disk), and batching work in one transaction is usually faster than many small ones. Timings in this scenario are illustrative.',
         },
         nodeStates: { wal: 'processing', heap: 'success' },
         sfx: 'ping',
@@ -243,8 +254,8 @@ export const databaseScenario: Scenario = {
           packetLabel: '20 × ctid',
           title: { vi: 'Nhảy tới đúng trang chứa dữ liệu', en: 'Jump straight to the right heap pages' },
           detail: {
-            vi: 'Lá của chỉ mục chứa ctid — địa chỉ vật lý (trang, dòng) của bản ghi. Postgres nhảy thẳng tới đó. Nếu chỉ mục chứa sẵn mọi cột cần lấy thì bước này biến mất hoàn toàn: đó gọi là index-only scan, nhanh hơn nữa.',
-            en: 'Index leaves store the ctid — the physical (page, offset) address of the row. Postgres jumps straight there. If the index already contains every column the query needs, this step disappears entirely: that is an index-only scan, faster still.',
+            vi: 'Lá của chỉ mục B-Tree chứa ctid — địa chỉ (trang, vị trí) của bản ghi trong bảng (heap). Postgres theo ctid tới đúng trang. Nếu chỉ mục chứa sẵn mọi cột truy vấn cần (vd. tạo bằng `INCLUDE`), kế hoạch có thể là INDEX-ONLY SCAN — nhưng bước thăm heap KHÔNG tự biến mất: Postgres vẫn phải biết dòng đó có hiển thị với giao dịch hiện tại không, nên tra VISIBILITY MAP; trang nào chưa được đánh dấu all-visible (vd. vừa bị sửa, VACUUM chưa chạy) thì vẫn phải đọc heap. Ngoài ra loại chỉ mục phải hỗ trợ index-only scan (B-Tree có; GIN không), và bộ tối ưu có chọn hay không còn tuỳ dữ liệu. (Nguồn: PostgreSQL docs §11.9 Index-Only Scans and Covering Indexes.)',
+            en: 'B-Tree leaf entries hold the ctid — the (page, offset) address of the row in the table (heap). Postgres follows it to the right page. If the index holds every column the query needs (e.g. built with `INCLUDE`), the plan may be an INDEX-ONLY SCAN — but the heap visit does NOT simply disappear: Postgres must still know whether the row is visible to the current transaction, so it checks the VISIBILITY MAP; any page not marked all-visible (e.g. recently modified, not yet vacuumed) still needs a heap read. The index type must also support index-only scans (B-Tree does; GIN does not), and whether the planner picks one depends on the data. (Source: PostgreSQL docs §11.9 Index-Only Scans and Covering Indexes.)',
           },
           nodeStates: { idx: 'success', heap: 'processing' },
           sfx: 'swoosh',

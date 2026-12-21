@@ -26,8 +26,8 @@ const ASCII_CODE = [
   "'A' → 65 → 0100 0001",
   "'a' → 97 → 0110 0001",
   '',
-  '// Khoảng cách A→a đúng bằng 32 = 1 bit',
-  "toLowerCase = bật bit thứ 6  (65 | 32 = 97)",
+  '// A→a cách 32 = 2⁵ (bit số 5, đếm từ 0 bên phải)',
+  "chỉ 'A'–'Z': c | 32 → chữ thường (65|32 = 97)",
 ];
 
 const UTF_CODE = [
@@ -37,8 +37,8 @@ const UTF_CODE = [
   "'漢' → 3 byte   E6 BC A2",
   "'😀' → 4 byte   F0 9F 98 80",
   '',
-  '> "Tuế".length      // 3 ký tự',
-  '> Buffer.byteLength("Tuế")   // 5 byte',
+  '> "Tuế".length   // 3 đơn vị UTF-16 (dạng NFC)',
+  '> Buffer.byteLength("Tuế")   // 5 byte UTF-8',
 ];
 
 const panels = (opts: ScenarioOptions): PanelSpec[] => [
@@ -130,8 +130,8 @@ function buildAscii(): SimStep[] {
     'map',
     { vi: 'Chữ chỉ là số được quy ước', en: 'Letters are just agreed-upon numbers' },
     {
-      vi: 'Không có gì trong RAM "là chữ A". Có một byte mang giá trị 65, và mọi người đồng ý rằng khi hiển thị thì vẽ hình chữ A. Đổi bảng quy ước là cùng byte đó thành ký tự khác — đó chính là gốc rễ của mọi lỗi hiển thị chữ loạn.',
-      en: 'Nothing in RAM "is the letter A". There is a byte holding 65, and everyone agreed that when displayed it should be drawn as an A. Change the agreed table and that same byte becomes a different character — the root of every garbled-text bug.',
+      vi: 'Từ vựng: BIT là một chữ số nhị phân 0/1; BYTE = 8 bit, biểu diễn số 0–255. Không có gì trong RAM “là chữ A”: có một byte mang giá trị 65 (nhị phân 0100 0001), và mọi người đồng ý rằng khi hiển thị thì vẽ hình chữ A — sự đồng ý đó là BẢNG MÃ. ASCII định nghĩa 128 ký tự (7 bit), thường được lưu mỗi ký tự trong một byte với bit cao nhất = 0. Đọc byte bằng sai bảng mã là MỘT nguyên nhân phổ biến của chữ loạn (mojibake); còn nguyên nhân khác như font thiếu ký tự, dữ liệu đã hỏng từ trước, hoặc chuẩn hoá Unicode khác nhau.',
+      en: 'Vocabulary: a BIT is one binary digit 0/1; a BYTE is 8 bits, representing 0–255. Nothing in RAM “is the letter A”: there is a byte holding 65 (binary 0100 0001), and everyone agrees to draw an A when displaying it — that agreement is the ENCODING. ASCII defines 128 characters (7 bits), usually stored one per byte with the top bit = 0. Reading bytes with the wrong encoding is ONE common cause of garbled text (mojibake); others include fonts missing the glyph, data already corrupted earlier, or different Unicode normalisation.',
     },
     2600,
     [lines([1, 2, 3]), brow('a1', 'A', '65   0100 0001', 'ok'), brow('a2', 'a', '97   0110 0001', 'ok'), out("'A' === 65 · quy ước, không phải bản chất", 'muted')],
@@ -142,13 +142,13 @@ function buildAscii(): SimStep[] {
     'bit',
     { vi: 'Bảng ASCII được thiết kế rất khéo', en: 'The ASCII table was cleverly designed' },
     {
-      vi: "Khoảng cách giữa 'A' và 'a' đúng bằng 32, tức là đúng một bit. Đổi hoa thành thường chỉ cần bật bit thứ sáu — không cần bảng tra, không cần điều kiện. Các chữ số cũng nằm liền nhau từ 48, nên `'7' - '0'` cho ra đúng số 7. Những mẹo này vẫn còn được dùng khắp nơi trong mã nguồn hôm nay.",
-      en: "The gap between 'A' and 'a' is exactly 32 — exactly one bit. Converting case means setting bit six: no lookup table, no branching. Digits are contiguous from 48, so `'7' - '0'` yields the number 7. These tricks are still in use throughout today’s code.",
+      vi: 'Khoảng cách giữa \'A\' (65) và \'a\' (97) đúng bằng 32 = 2⁵, tức bit số 5 khi đánh số từ 0 ở bên phải (bit thứ sáu từ phải sang). Với CHỮ HOA ASCII A–Z, bật bit đó (`c | 32`) cho ra chữ thường tương ứng; với ký tự khác thì không: `\'@\' | 32` = \'`\', còn \'É\', \'Ệ\' nằm ngoài ASCII. Vì vậy mẹo này chỉ đúng khi đã chắc ký tự nằm trong A–Z; đổi hoa/thường tổng quát dùng `toLowerCase()` (có khi phụ thuộc ngôn ngữ, ví dụ chữ I tiếng Thổ Nhĩ Kỳ). Chữ số nằm liền nhau từ 48, nên `\'7\' - \'0\'` = 7.',
+      en: 'The gap between \'A\' (65) and \'a\' (97) is exactly 32 = 2⁵, i.e. bit 5 counting from 0 on the right (the sixth bit from the right). For ASCII CAPITALS A–Z, setting that bit (`c | 32`) gives the lowercase letter; for other characters it does not: `\'@\' | 32` = \'`\', and \'É\', \'Ệ\' are outside ASCII. So the trick is valid only once you know the character is in A–Z; general case conversion uses `toLowerCase()` (sometimes locale-dependent, e.g. Turkish dotted I). Digits are contiguous from 48, so `\'7\' - \'0\'` = 7.',
     },
     2900,
     [
       lines([5, 6]),
-      fact('ok', 'k1', 'đổi hoa/thường = 1 phép OR', "65 | 32 = 97", 'ok'),
+      fact('ok', 'k1', 'chữ HOA A–Z → thường = 1 phép OR', "65 | 32 = 97 (chỉ trong A–Z)", 'ok'),
       fact('ok', 'k2', "'7' − '0' = 7", 'chữ số nằm liền nhau', 'ok'),
       out("'A' | 32 → 'a'   ·   '7' - '0' → 7", 'ok'),
     ],
@@ -159,14 +159,14 @@ function buildAscii(): SimStep[] {
     'limit',
     { vi: 'Nhưng 128 chỗ thì không đủ cho thế giới', en: 'But 128 slots is not enough for the world' },
     {
-      vi: 'Tiếng Việt có dấu, tiếng Nhật có hàng nghìn chữ, chưa kể tiếng Ả Rập, Hy Lạp, Thái. Suốt thập niên 90 mỗi vùng tự làm một bảng riêng cho 128 chỗ còn lại của byte — và khi hai bảng gặp nhau thì chữ hiện thành ký tự loạn. Đó là lý do Unicode ra đời.',
-      en: 'Vietnamese has diacritics, Japanese has thousands of characters, and that is before Arabic, Greek or Thai. Through the nineties each region invented its own table for the byte’s remaining 128 slots — and when two tables met, text turned to garbage. That is why Unicode exists.',
+      vi: 'Tiếng Việt có dấu, tiếng Nhật có hàng nghìn chữ, chưa kể tiếng Ả Rập, Hy Lạp, Thái. Trước khi Unicode phổ biến, nhiều nơi dùng bảng mã riêng: các bảng 8 bit dùng nửa trên (128–255) của byte, ví dụ ISO-8859-1, Windows-1258 hay TCVN3 (VN3) cho tiếng Việt; tiếng Nhật, Trung dùng bảng NHIỀU byte như Shift_JIS, GB2312. Văn bản soạn bằng bảng này mà mở bằng bảng khác thì hiện chữ loạn — một động lực lớn để có Unicode.',
+      en: 'Vietnamese has diacritics, Japanese has thousands of characters, not to mention Arabic, Greek, Thai. Before Unicode spread, many places used their own encodings: 8-bit ones used the upper half (128–255) of the byte, e.g. ISO-8859-1, Windows-1258 or TCVN3 (VN3) for Vietnamese; Japanese and Chinese used MULTI-byte ones such as Shift_JIS and GB2312. Text written in one and opened in another came out garbled — a major motivation for Unicode.',
     },
     2900,
     [
       brow('a3', 'ế', 'không có chỗ trong ASCII', 'err'),
       fact('bad', 'b1', 'mỗi vùng một bảng riêng', 'gặp nhau là chữ loạn', 'err'),
-      out('128 chỗ · không đủ cho 150.000 ký tự', 'err'),
+      out('128 chỗ · Unicode nay có ~150.000 ký tự', 'err'),
     ],
     { sfx: 'buzz' }
   );
@@ -175,8 +175,8 @@ function buildAscii(): SimStep[] {
     'unicode',
     { vi: 'Unicode gán số, UTF-8 quyết định cách lưu', en: 'Unicode assigns numbers, UTF-8 decides how to store them' },
     {
-      vi: 'Hai chuyện khác nhau mà rất hay bị nhầm là một. Unicode nói "ký tự ế mang số 7871", không nói gì về byte. UTF-8 là một trong nhiều cách mã hoá con số đó thành byte — và là cách đã thắng, vì nó tương thích ngược hoàn toàn với ASCII. Chọn nhánh bên cạnh để xem nó làm thế nào.',
-      en: 'Two different things that are constantly conflated. Unicode says "the character ế has number 7871" and says nothing about bytes. UTF-8 is one of several ways to encode that number into bytes — and the one that won, because it is perfectly backward compatible with ASCII. Pick the other option to see how.',
+      vi: 'Hai chuyện khác nhau rất hay bị nhầm là một. Unicode gán cho mỗi ký tự một CODE POINT (điểm mã): “ế” là U+1EBF = 7871 (dạng dựng sẵn), không nói gì về byte. UTF-8 là một trong các cách mã hoá điểm mã thành byte (cùng UTF-16, UTF-32), và phổ biến nhất trên web vì tương thích ngược với ASCII. Lưu ý: “ký tự người dùng thấy” có thể gồm NHIỀU điểm mã (ví dụ e + dấu mũ + dấu sắc tổ hợp). Bấm nhánh “UTF-8” ở thanh “Nhánh” ngay dưới khung mô phỏng để xem tiếp.',
+      en: 'Two different things often confused as one. Unicode gives each character a CODE POINT: “ế” is U+1EBF = 7871 (precomposed form), saying nothing about bytes. UTF-8 is one way of encoding code points as bytes (alongside UTF-16, UTF-32), and the most common on the web because it is backward-compatible with ASCII. Note: a “character the user sees” may consist of SEVERAL code points (e.g. e + combining circumflex + combining acute). Click the “UTF-8” branch in the “Branch” bar right under the stage to continue.',
     },
     2900,
     [lines([]), out('Unicode = số hiệu · UTF-8 = cách biến số thành byte', 'info')],
@@ -195,11 +195,11 @@ function buildUtf8(): SimStep[] {
     'compat',
     { vi: 'Nước cờ hay nhất của UTF-8: giữ nguyên ASCII', en: 'UTF-8’s smartest move: leave ASCII untouched' },
     {
-      vi: 'Mọi ký tự ASCII vẫn là đúng một byte, đúng giá trị cũ. Nghĩa là một file tiếng Anh thuần đọc bằng ASCII hay UTF-8 đều ra kết quả y hệt — không cần chuyển đổi gì. Chính tính tương thích ngược này khiến UTF-8 lan ra toàn bộ Internet trong khi các cách mã hoá khác chết dần.',
-      en: 'Every ASCII character remains exactly one byte with exactly its old value. So a pure-English file read as ASCII or as UTF-8 gives identical results — no conversion needed. That backward compatibility is why UTF-8 spread across the entire Internet while rival encodings faded.',
+      vi: 'Mọi ký tự ASCII (điểm mã 0–127) vẫn là đúng một byte, đúng giá trị cũ. Nên một file chỉ có ký tự ASCII đọc bằng ASCII hay UTF-8 đều ra y hệt. Tính tương thích ngược này là một lý do lớn khiến UTF-8 chiếm ưu thế trên web (không phải mọi hệ thống: Windows, Java, JavaScript bên trong vẫn dùng UTF-16).',
+      en: 'Every ASCII character (code points 0–127) is still exactly one byte with the same value. So a file containing only ASCII reads identically as ASCII or UTF-8. That backward compatibility is a big reason UTF-8 dominates the web (not everywhere: Windows, Java and JavaScript still use UTF-16 internally).',
     },
     2700,
-    [lines([1, 2]), brow('u1', 'A', '41                (1 byte)', 'ok'), out('file tiếng Anh: ASCII và UTF-8 giống hệt nhau', 'ok')],
+    [lines([1, 2]), brow('u1', 'A', '41                (1 byte)', 'ok'), out('file chỉ có ký tự ASCII: hai cách đọc giống hệt', 'ok')],
     { sfx: 'click' }
   );
 
@@ -207,8 +207,8 @@ function buildUtf8(): SimStep[] {
     'multi',
     { vi: 'Ký tự ngoài ASCII dùng nhiều byte', en: 'Non-ASCII characters use several bytes' },
     {
-      vi: 'Chữ `ế` tốn 3 byte, `漢` cũng 3, còn emoji tốn 4. Byte đầu tiên tự nói cho biết chuỗi này dài mấy byte, nên bộ giải mã luôn biết phải đọc tới đâu. Hệ quả trực tiếp: số byte không còn bằng số ký tự nữa, và mọi đoạn mã giả định điều ngược lại đều đã hỏng sẵn.',
-      en: 'The letter `ế` takes 3 bytes, `漢` also 3, and an emoji takes 4. The first byte announces how many bytes follow, so a decoder always knows where a character ends. The direct consequence: the byte count no longer equals the character count, and any code assuming otherwise is already broken.',
+      vi: 'UTF-8 dùng 1–4 byte cho một điểm mã: U+0000–007F 1 byte, đến U+07FF 2 byte, đến U+FFFF 3 byte, còn lại 4 byte. `ế` (U+1EBF) 3 byte E1 BA BF, `漢` (U+6F22) 3 byte, emoji 😀 (U+1F600) 4 byte. Nhưng nhiều emoji là CỤM nhiều điểm mã (👨‍👩‍👧 = 5 điểm mã, 18 byte), nên không phải “mọi emoji là 4 byte”. Trong chuỗi HỢP LỆ, byte đầu cho biết chuỗi byte dài mấy; gặp byte thiếu/sai thì tuỳ bộ giải mã: báo lỗi hoặc thay bằng U+FFFD (�). Hệ quả: số byte không bằng số ký tự.',
+      en: 'UTF-8 uses 1–4 bytes per code point: U+0000–007F 1 byte, up to U+07FF 2, up to U+FFFF 3, the rest 4. `ế` (U+1EBF) is 3 bytes E1 BA BF, `漢` (U+6F22) 3, emoji 😀 (U+1F600) 4. But many emoji are CLUSTERS of several code points (👨‍👩‍👧 = 5 code points, 18 bytes), so not “every emoji is 4 bytes”. In a VALID sequence the lead byte tells the length; missing/invalid bytes are up to the decoder: an error or replacement with U+FFFD (�). Consequence: byte count ≠ character count.',
     },
     3000,
     [
@@ -225,15 +225,15 @@ function buildUtf8(): SimStep[] {
     'length',
     { vi: 'Bẫy thứ nhất: cắt chuỗi theo byte làm hỏng ký tự', en: 'Trap one: slicing by bytes breaks characters' },
     {
-      vi: 'Cột `VARCHAR(10)` trong CSDL đếm ký tự, nhưng nhiều API và bộ đệm lại đếm byte. Cắt một chuỗi tiếng Việt ở giữa chừng một ký tự 3 byte thì được nửa ký tự — và nửa đó hiện thành dấu hỏi ngược. Đây là lỗi kinh điển khi cắt tiêu đề để hiển thị, hoặc khi ghép hai gói tin mạng.',
-      en: 'A `VARCHAR(10)` column counts characters, but many APIs and buffers count bytes. Cut a Vietnamese string mid-way through a 3-byte character and you get half a character — which renders as a replacement glyph. This is the classic bug when truncating titles for display, or when reassembling network packets.',
+      vi: 'Đơn vị của VARCHAR(n) TUỲ CSDL: MySQL (utf8mb4) và PostgreSQL đếm n theo KÝ TỰ; SQL Server `varchar(n)` đếm n theo BYTE — với collation UTF-8 một chữ có dấu tốn 2–3 byte nên 10 byte chứa ít hơn 10 chữ (Microsoft Learn, char/varchar). Nhiều API và bộ đệm cũng đếm byte. Cắt một chuỗi UTF-8 GIỮA một ký tự nhiều byte rồi giải mã riêng phần đó thì bộ giải mã báo lỗi hoặc hiện �. Còn dữ liệu bị tách thành nhiều gói mạng thì KHÔNG tự hỏng nếu bên nhận ghép lại hoặc giải mã kiểu streaming đúng cách (ví dụ `TextDecoder` với `{stream: true}`).',
+      en: 'The unit of VARCHAR(n) DEPENDS on the database: MySQL (utf8mb4) and PostgreSQL count n in CHARACTERS; SQL Server `varchar(n)` counts n in BYTES — with a UTF-8 collation an accented letter takes 2–3 bytes, so 10 bytes hold fewer than 10 letters (Microsoft Learn, char/varchar). Many APIs and buffers count bytes too. Cutting a UTF-8 string IN THE MIDDLE of a multi-byte character and decoding that piece alone gives a decoder error or �. Data split across network packets does NOT break by itself if the receiver reassembles or decodes in streaming mode correctly (e.g. `TextDecoder` with `{stream: true}`).',
     },
     3100,
     [
       lines([7, 8]),
       fact('bad', 'x1', 'cắt giữa ký tự → ký tự lạ', 'gặp khi truncate tiêu đề', 'err'),
       out('> "Tuế".length → 3 · byteLength → 5', 'warn'),
-      out('cắt 4 byte đầu → "Tu" + nửa ký tự → "Tu�"', 'err'),
+      out('cắt 4 byte đầu → "Tu" + nửa ký tự → "Tu�" hoặc lỗi (tuỳ decoder)', 'err'),
     ],
     {
       sfx: 'error',
@@ -248,8 +248,8 @@ function buildUtf8(): SimStep[] {
     'emoji',
     { vi: 'Bẫy thứ hai: "👨‍👩‍👧".length trả về 8', en: 'Trap two: "👨‍👩‍👧".length returns 8' },
     {
-      vi: 'Người dùng thấy MỘT hình. JavaScript đếm được 8, vì chuỗi đó thật ra là ba emoji người ghép lại bằng hai ký tự nối vô hình, và mỗi emoji lại chiếm hai đơn vị trong cách JavaScript lưu chuỗi. Muốn đếm đúng số ký tự người ta NHÌN THẤY thì phải dùng `Intl.Segmenter`, không dùng `.length`.',
-      en: 'The user sees ONE glyph. JavaScript counts 8, because that string is really three person emojis joined by two invisible joiner characters, and each emoji occupies two units in the way JavaScript stores strings. To count what a human actually SEES you need `Intl.Segmenter`, not `.length`.',
+      vi: 'Người dùng thấy MỘT hình. JavaScript `.length` đếm ĐƠN VỊ MÃ UTF-16 (code unit, 16 bit), không đếm ký tự: chuỗi này gồm 3 emoji người + 2 ký tự nối vô hình ZWJ (U+200D) = 5 điểm mã; mỗi emoji nằm ngoài U+FFFF nên chiếm 2 đơn vị ⇒ 3×2 + 2 = 8. `[...s].length` đếm điểm mã = 5. Muốn đếm “ký tự người ta NHÌN THẤY” (cụm grapheme) dùng `Intl.Segmenter` ⇒ 1 — nhưng ngay cả vậy, cách hiển thị còn tuỳ font/hệ điều hành (font cũ có thể vẽ thành 3 hình). (MDN: String.length.)',
+      en: 'The user sees ONE picture. JavaScript `.length` counts UTF-16 CODE UNITS (16-bit), not characters: this string is 3 person emoji + 2 invisible ZWJ joiners (U+200D) = 5 code points; each emoji is above U+FFFF so takes 2 units ⇒ 3×2 + 2 = 8. `[...s].length` counts code points = 5. To count “what people SEE” (grapheme clusters) use `Intl.Segmenter` ⇒ 1 — even then rendering depends on font/OS (an old font may draw 3 pictures). (MDN: String.length.)',
     },
     3200,
     [
@@ -263,10 +263,10 @@ function buildUtf8(): SimStep[] {
 
   push(
     'rules',
-    { vi: 'Ba luật để không bao giờ dính lỗi chữ loạn', en: 'Three rules to never meet garbled text again' },
+    { vi: 'Ba luật để giảm lỗi chữ loạn', en: 'Three rules to reduce garbled text' },
     {
-      vi: 'Một: khai UTF-8 ở MỌI chặng — CSDL, bảng, cột, kết nối, header HTTP, thẻ meta của trang. Chỉ cần một chặng khai sai là hỏng cả chuỗi. Hai: đừng bao giờ giả định một ký tự là một byte; khi cần giới hạn độ dài thì phải nói rõ đang đếm theo đơn vị nào. Ba: khi hiển thị cho người dùng thì đếm theo cụm hiển thị, còn khi tính dung lượng lưu trữ thì đếm theo byte — đó là hai câu hỏi khác nhau, và trộn chúng vào nhau là nguồn của phần lớn lỗi loại này.',
-      en: 'One: declare UTF-8 at EVERY hop — database, table, column, connection, HTTP header, page meta tag. A single wrong hop garbles everything. Two: never assume one character is one byte; when limiting length, state which unit you are counting. Three: when displaying to users count grapheme clusters, when sizing storage count bytes — these are different questions, and conflating them causes most bugs of this kind.',
+      vi: 'Một: dùng UTF-8 NHẤT QUÁN ở mọi chặng — CSDL/bảng/cột/collation (MySQL nên `utf8mb4`), kết nối, `Content-Type: …; charset=utf-8`, thẻ meta. Một chặng khai sai là đủ hỏng. Hai: đừng giả định một ký tự là một byte; khi giới hạn độ dài phải nói rõ đơn vị (byte, đơn vị mã, điểm mã hay grapheme). Ba: hiển thị cho người dùng thì đếm theo grapheme; tính dung lượng thì đếm byte. Làm đủ ba luật GIẢM rất nhiều lỗi chữ loạn, nhưng không bảo đảm tuyệt đối (dữ liệu cũ đã hỏng, font thiếu, chuẩn hoá NFC/NFD khác nhau vẫn có thể gây lỗi).',
+      en: 'One: use UTF-8 CONSISTENTLY at every stage — database/table/column/collation (MySQL: `utf8mb4`), connection, `Content-Type: …; charset=utf-8`, the meta tag. One wrong stage is enough to break it. Two: never assume one character is one byte; when limiting length say which unit (bytes, code units, code points or graphemes). Three: count graphemes for display, bytes for storage. Following all three REDUCES garbled text a lot, but guarantees nothing absolutely (old corrupted data, missing fonts, NFC/NFD differences can still bite).',
     },
     3200,
     [lines([]), fact('ok', 'x3', 'khai UTF-8 ở mọi chặng', 'DB · kết nối · header · meta', 'ok')],
@@ -280,12 +280,13 @@ export const textEncodingScenario: Scenario = {
   id: 'text-encoding',
   name: { vi: 'Chữ thành byte — ASCII, Unicode và UTF-8', en: 'Text as bytes — ASCII, Unicode and UTF-8' },
   tagline: {
-    vi: 'Máy tính không lưu chữ, chỉ lưu số. Trong UTF-8 thì `A` tốn 1 byte còn `ế` tốn 3 và emoji tốn 4 — nên "một ký tự là một byte" sai, và `"👨‍👩‍👧".length` trả về 8 chứ không phải 1.',
+    vi: 'Máy tính không lưu chữ, chỉ lưu số. Trong UTF-8 thì `A` tốn 1 byte, `ế` tốn 3, 😀 tốn 4 — nên "một ký tự là một byte" sai, và `"👨‍👩‍👧".length` trả về 8 (đơn vị UTF-16) chứ không phải 1.',
     en: 'Computers store numbers, not letters. In UTF-8 an `A` takes 1 byte while `ế` takes 3 and an emoji takes 4 — so "one character is one byte" is false, and `"👨‍👩‍👧".length` returns 8, not 1.',
   },
   icon: Table2,
   accent: '#38bdf8',
   group: 'computer',
+  keywords: ['ascii', 'unicode', 'utf-8', 'utf8', 'utf-16', 'byte', 'bit', 'encoding', 'ma hoa', 'emoji', 'varchar', 'mojibake', 'chu loan'],
   lesson: {
     course: 'introduction-to-computer-science',
     subject: 'CSI104',

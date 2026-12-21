@@ -312,6 +312,22 @@ export interface Scenario {
   panels?: PanelSpec[] | ((opts: ScenarioOptions) => PanelSpec[]);
   /** Sinh danh sách bước từ tuỳ chọn. PHẢI là hàm thuần. */
   build: (opts: ScenarioOptions) => SimStep[];
+  /**
+   * Đặt lại TÊN của các loại luồng cho riêng kịch bản này (chú giải trên
+   * khung hình, thẻ ở phụ đề và Bảng soi).
+   *
+   * `FlowKind` vốn đặt theo thế giới HTTP ('POST / Create', 'Error 4xx / 5xx',
+   * 'SQL / Query'…) và được các kịch bản ngoài web mượn lại chỉ để lấy MÀU.
+   * Người học thấy chữ "Error 4xx / 5xx" trên mô phỏng deadlock hay "POST /
+   * Create" trên gói SYN của TCP thì tưởng có HTTP ở đó (rà soát 21/12/2026).
+   * Kịch bản mượn màu thì phải tự đặt tên đúng nghĩa ở đây.
+   */
+  flowLabels?: Partial<Record<FlowKind, I18nText>>;
+  /**
+   * Từ khoá phụ cho ô tìm trong xưởng (không dấu cũng được): tên viết tắt,
+   * tên môn, thuật ngữ đồng nghĩa mà tên/tagline chưa chứa.
+   */
+  keywords?: string[];
 }
 
 /**

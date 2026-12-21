@@ -32,6 +32,14 @@ export const nPlusOneScenario: Scenario = {
     vi: 'Cùng một trang, cùng một kết quả: 21 lượt đi về so với 1. Đếm bằng mắt xem thời gian bốc hơi ở đâu.',
     en: 'Same page, same result: 21 round trips versus one. Watch with your own eyes where the time evaporates.',
   },
+  keywords: ['n+1', 'n plus one', 'prisma', 'orm', 'include', 'join', 'dataloader', 'graphql', 'sql', 'hieu nang'],
+  // Bước "trả về đúng dữ liệu, chỉ là chậm" mượn màu ERROR nhưng vẫn là 200 OK.
+  flowLabels: {
+    QUERY: { vi: 'Truy vấn SQL', en: 'SQL query' },
+    ERROR: { vi: 'Vấn đề hiệu năng (vẫn 200 OK)', en: 'Performance problem (still 200 OK)' },
+    RESPONSE: { vi: 'Kết quả trả về', en: 'Result returned' },
+    CACHE_HIT: { vi: 'Gom lô · loại trùng', en: 'Batched · deduplicated' },
+  },
   icon: Repeat,
   accent: '#38bdf8',
   nodes,
@@ -43,7 +51,7 @@ export const nPlusOneScenario: Scenario = {
       defaultValue: 'naive',
       choices: [
         { value: 'naive', label: 'Vòng lặp (N+1)', color: '#f43f5e', hint: { vi: 'Trông sạch nhưng 21 lượt đi về', en: 'Reads clean, costs 21 round trips' } },
-        { value: 'include', label: 'include / JOIN', color: '#34d399', hint: { vi: 'Một lượt duy nhất', en: 'One single round trip' } },
+        { value: 'include', label: 'include / JOIN', color: '#34d399', hint: { vi: '1–2 truy vấn, không tăng theo N', en: '1–2 queries, not growing with N' } },
         { value: 'batch', label: 'DataLoader (gom lô)', color: '#a855f7', hint: { vi: 'Cứu tinh của GraphQL', en: 'The GraphQL rescue' } },
       ],
     },
@@ -127,8 +135,8 @@ export const nPlusOneScenario: Scenario = {
         packetLabel: 'SELECT user #1',
         title: { vi: 'Truy vấn 2: tác giả của bài thứ nhất', en: 'Query 2: author of post #1' },
         detail: {
-          vi: 'Một truy vấn tí hon: lấy đúng một dòng theo khoá chính, mất 0,3ms trong CSDL. Nhìn riêng nó thì không có gì để tối ưu. Chi phí thật không nằm ở truy vấn mà ở LƯỢT ĐI VỀ bao quanh nó.',
-          en: 'A tiny query: one row by primary key, 0.3ms inside the database. In isolation there is nothing to optimise. The real cost is not the query, it is the ROUND TRIP wrapped around it.',
+          vi: 'Một truy vấn tí hon: lấy một dòng theo khoá chính. GIẢ ĐỊNH MINH HOẠ: 0,3ms trong CSDL và ~1,2ms cho mỗi lượt đi về (mạng + driver + lập kế hoạch) — số thật tuỳ mạng, vị trí CSDL và tải. Nhìn riêng nó thì không có gì để tối ưu; chi phí nằm ở số LƯỢT ĐI VỀ nhân lên theo N.',
+          en: 'A tiny query: one row by primary key. ILLUSTRATIVE ASSUMPTION: 0.3ms inside the database and ~1.2ms per round trip (network + driver + planning) — real numbers depend on network, DB location and load. On its own there is nothing to optimise; the cost is the number of ROUND TRIPS multiplied by N.',
         },
         payload: { sql: 'SELECT id, name, avatar FROM users WHERE id = $1', params: [7] },
         nodeStates: { db: 'processing' },
@@ -210,14 +218,19 @@ export const nPlusOneScenario: Scenario = {
         kind: 'QUERY',
         duration: 1400,
         latencyMs: 2.6,
-        packetLabel: 'SELECT + JOIN',
-        title: { vi: 'Một truy vấn duy nhất', en: 'One single query' },
+        packetLabel: 'include (1–2 truy vấn)',
+        title: { vi: 'Số truy vấn không còn tăng theo N', en: 'The query count stops growing with N' },
         detail: {
-          vi: 'prisma.post.findMany({ include: { author: true } }) — chỉ thêm một chữ, và N+1 biến mất. Prisma sinh ra một truy vấn có JOIN (hoặc hai truy vấn gom lô, tuỳ quan hệ), cầm về đủ dữ liệu trong MỘT lượt đi về.',
-          en: 'prisma.post.findMany({ include: { author: true } }) — one added word and N+1 is gone. Prisma emits a single JOINed query (or two batched ones, depending on the relation) and brings everything back in ONE round trip.',
+          vi: 'prisma.post.findMany({ include: { author: true } }) — thêm một dòng, N+1 biến mất. Prisma sinh bao nhiêu truy vấn tuỳ CHIẾN LƯỢC NẠP QUAN HỆ (Prisma docs v6, Relation load strategies): mặc định khi chưa bật preview `relationJoins` là `query` — HAI truy vấn (một lấy bài, một `SELECT … FROM users WHERE id IN (…)`), tức 2 lượt đi về; bật `relationJoins` và dùng `relationLoadStrategy: "join"` thì là MỘT truy vấn (PostgreSQL dùng LATERAL JOIN + gom JSON). Repo này đang dùng Prisma 5.22 chưa bật preview đó ⇒ 2 truy vấn. Dù 1 hay 2, số lượt KHÔNG còn tăng theo N.',
+          en: 'prisma.post.findMany({ include: { author: true } }) — one more line and N+1 is gone. How many queries Prisma issues depends on the RELATION LOAD STRATEGY (Prisma docs v6, Relation load strategies): without the `relationJoins` preview it is `query` — TWO queries (posts, then `SELECT … FROM users WHERE id IN (…)`), i.e. 2 round trips; with `relationJoins` and `relationLoadStrategy: "join"` it is ONE query (on PostgreSQL, LATERAL JOIN + JSON aggregation). This repo runs Prisma 5.22 without that preview ⇒ 2 queries. One or two, the count no longer grows with N.',
         },
         payload: {
-          sql: `SELECT p.id, p.title, u.name, u.avatar FROM posts p JOIN users u ON u.id = p.author_id ORDER BY p.created_at DESC LIMIT ${n}`,
+          // Chiến lược mặc định của Prisma 5.22 khi chưa bật relationJoins: 2 truy vấn.
+          sqlStrategyQuery: [
+            `SELECT … FROM posts ORDER BY created_at DESC LIMIT ${n}`,
+            'SELECT … FROM users WHERE id IN ($1, $2, …)',
+          ],
+          sqlStrategyJoin: 'SELECT … FROM posts LEFT JOIN LATERAL (… users …) — 1 truy vấn (relationJoins)',
           rows: n,
         },
         nodeStates: { db: 'processing' },
@@ -229,12 +242,12 @@ export const nPlusOneScenario: Scenario = {
         kind: 'RESPONSE',
         duration: 1200,
         latencyMs: 2.6,
-        title: { vi: `${n + 1} lượt → 1 lượt`, en: `${n + 1} round trips → 1` },
+        title: { vi: `${n + 1} lượt → 1–2 lượt`, en: `${n + 1} round trips → 1–2` },
         detail: {
-          vi: `Cùng dữ liệu, cùng kết quả, nhưng ${Math.round(((n + 1) * perTrip) / 2.6)} lần nhanh hơn — và quan trọng hơn: chi phí giờ gần như KHÔNG tăng theo số bài. Tăng từ 20 lên 200 bài chỉ làm câu JOIN nặng thêm chút ít, chứ không nhân đôi số lượt đi về.`,
-          en: `Same data, same result, about ${Math.round(((n + 1) * perTrip) / 2.6)}× faster — and more importantly the cost barely grows with row count. Going from 20 to 200 posts makes the JOIN slightly heavier; it does not multiply the round trips.`,
+          vi: `Cùng dữ liệu, cùng kết quả. Trong mô hình thời gian minh hoạ của kịch bản thì nhanh hơn khoảng ${Math.round(((n + 1) * perTrip) / 2.6)} lần — con số thật tuỳ mạng, dữ liệu và chỉ mục, không phải bảo đảm. Điều chắc chắn hơn: số lượt đi về KHÔNG còn tăng theo số bài. Tăng từ 20 lên 200 bài làm truy vấn nặng thêm (nhiều dòng hơn), chứ không nhân số lượt đi về.`,
+          en: `Same data, same result. In this scenario’s illustrative timing model it is about ${Math.round(((n + 1) * perTrip) / 2.6)}× faster — the real figure depends on network, data and indexes, not a guarantee. What is more certain: round trips no longer grow with the post count. Going from 20 to 200 posts makes the queries heavier (more rows); it does not multiply the round trips.`,
         },
-        payload: { queries: 1, totalMs: 2.6 },
+        payload: { queries: '1–2 (tuỳ relationLoadStrategy)', totalMs: '≈2,6 (minh hoạ)' },
         nodeStates: { db: 'success', orm: 'success' },
         sfx: 'ping',
         teachingNote: {
@@ -278,8 +291,8 @@ export const nPlusOneScenario: Scenario = {
       nodeStates: { orm: 'processing' },
       sfx: 'click',
       teachingNote: {
-        vi: 'Đây là lý do DataLoader gắn liền với GraphQL: ở GraphQL bạn KHÔNG biết trước client sẽ hỏi những gì, nên không thể viết sẵn include. Gom lô tự động là cách duy nhất.',
-        en: 'This is why DataLoader is inseparable from GraphQL: there you cannot know in advance what the client will ask for, so you cannot pre-write an include. Automatic batching is the only way.',
+        vi: 'DataLoader rất hợp với GraphQL: resolver của từng trường chạy độc lập và bạn thường không biết trước client hỏi những trường nào, nên khó viết sẵn một include cho mọi trường hợp. Nhưng gom lô KHÔNG phải cách duy nhất: có thể nạp háo hức (eager loading) dựa trên các trường được yêu cầu (đọc `info`/lookahead rồi dựng include/JOIN), hoặc dùng thư viện sinh SQL từ truy vấn GraphQL. Chọn theo truy vấn cụ thể.',
+        en: 'DataLoader suits GraphQL well: each field’s resolver runs independently and you often do not know in advance which fields the client will ask for, so a single pre-written include is hard. But batching is NOT the only way: you can eager-load based on the requested fields (inspect `info`/lookahead and build the include/JOIN), or use libraries that compile GraphQL to SQL. Choose per query.',
       },
     });
 

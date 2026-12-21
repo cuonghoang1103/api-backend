@@ -13,6 +13,13 @@
  * Phần đóng kết nối cần bốn bước vì TCP là song công: mỗi chiều đóng riêng.
  * Đó cũng là nguồn gốc của trạng thái TIME_WAIT — thứ khiến máy chủ bận rộn có
  * hàng chục nghìn kết nối "đã đóng" mà vẫn chiếm cổng.
+ *
+ * Rà soát 21/12/2026 theo RFC 9293 (TCP, 08/2022): ACK=1001 xác nhận CHÍNH
+ * cái SYN (SYN chiếm một số thứ tự — §3.4), không phải "đã nhận byte 1000";
+ * close() khi còn dữ liệu CHƯA GỬI vẫn là đóng thuận (§3.6), RST là chuyện
+ * của dữ liệu đã nhận mà chưa đọc (§3.6.1, SHLD-3) hoặc SO_LINGER=0; TIME-WAIT
+ * = 2×MSL ở bên ĐÓNG CHỦ ĐỘNG (MUST-13), 60 giây là giá trị của Linux.
+ * QUIC (RFC 9000/9001) chạy trên UDP và tích hợp TLS 1.3, không "gộp TCP".
  */
 
 import { Waypoints } from 'lucide-react';
@@ -47,8 +54,8 @@ function buildOpen(): SimStep[] {
     id: 'syn',
     title: { vi: 'Bước 1 — SYN: "tôi bắt đầu đếm từ 1000"', en: 'Step 1 — SYN: "I will start counting at 1000"' },
     detail: {
-      vi: 'Client gửi một gói có cờ SYN và một số thứ tự khởi đầu, ở đây là 1000. Số này được chọn NGẪU NHIÊN chứ không phải luôn bằng 0 — nếu đoán được thì kẻ tấn công có thể chèn dữ liệu giả vào giữa kết nối của người khác. Gói này chưa mang byte dữ liệu nào.',
-      en: 'The client sends a packet with the SYN flag and an initial sequence number, here 1000. That number is chosen RANDOMLY rather than always starting at zero — if it were guessable, an attacker could inject forged data into someone else’s connection. This packet carries no application data yet.',
+      vi: 'TCP đánh số từng BYTE dữ liệu; "số thứ tự" (seq) là số của byte đầu tiên trong gói. Client gửi gói có cờ SYN kèm số thứ tự khởi đầu (ISN), ở đây là 1000 cho dễ đọc. ISN thật được sinh sao cho KHÓ ĐOÁN (RFC 9293 §3.4.1, RFC 6528) chứ không luôn bằng 0 — đoán được thì kẻ ngoài đường truyền có thể chèn gói giả vào kết nối của người khác. Gói này không mang byte dữ liệu nào, nhưng bản thân cờ SYN CHIẾM một số thứ tự: số 1000.',
+      en: 'TCP numbers every data BYTE; the "sequence number" (seq) is the number of the first byte in a segment. The client sends a segment with the SYN flag and its initial sequence number (ISN), 1000 here for readability. A real ISN is generated to be HARD TO GUESS (RFC 9293 §3.4.1, RFC 6528) rather than always 0 — a guessable one lets an off-path attacker inject forged segments. This segment carries no data bytes, but the SYN flag itself OCCUPIES one sequence number: 1000.',
     },
     duration: 2800,
     edge: 'e_cs',
@@ -64,8 +71,8 @@ function buildOpen(): SimStep[] {
     id: 'synack',
     title: { vi: 'Bước 2 — SYN-ACK: xác nhận, và nói số của mình', en: 'Step 2 — SYN-ACK: acknowledge, and state its own number' },
     detail: {
-      vi: 'Một gói làm hai việc. `ack=1001` nghĩa là "tôi đã nhận tới byte 1000, đang chờ byte 1001" — chú ý ACK luôn trỏ tới byte KẾ TIẾP mong đợi, không phải byte cuối đã nhận. Đồng thời server gửi số khởi đầu của riêng nó (5000), vì hai chiều đếm độc lập với nhau.',
-      en: 'One packet doing two jobs. The `ack=1001` means "I have everything through byte 1000, send me 1001 next" — note an ACK always names the NEXT expected byte, not the last received one. At the same time the server announces its own initial number (5000), because the two directions count independently.',
+      vi: 'Một gói làm hai việc. `ack=1001` nghĩa là "tôi đã nhận mọi thứ tới số 1000 — ở đây chính là cái SYN chiếm số 1000 — và chờ số 1001 tiếp theo". Chưa có byte dữ liệu nào được nhận cả. ACK luôn trỏ tới số KẾ TIẾP mong đợi, không phải số cuối đã nhận. Đồng thời server gửi ISN của riêng nó (5000), vì hai chiều đếm độc lập. Byte dữ liệu đầu tiên client gửi sau bắt tay sẽ mang seq = 1001. (RFC 9293 §3.4: "SEG.SEQ là số thứ tự của SYN"; ví dụ §3.5 ACK 101 xác nhận SYN chiếm số 100.)',
+      en: 'One packet doing two jobs. `ack=1001` means "I have everything up to number 1000 — here that is the SYN occupying 1000 — send 1001 next". No data byte has been received yet. An ACK always names the NEXT expected number, not the last one received. The server also announces its own ISN (5000), because the two directions count independently. The first data byte the client sends after the handshake will carry seq = 1001. (RFC 9293 §3.4: "SEG.SEQ is the sequence number of the SYN"; the §3.5 example has ACK 101 acknowledging a SYN that occupied 100.)',
     },
     duration: 3000,
     edge: 'e_sc',
@@ -76,8 +83,8 @@ function buildOpen(): SimStep[] {
     sfx: 'ping',
     log: { vi: 'server: SYN-ACK, seq=5000, ack=1001', en: 'server: SYN-ACK, seq=5000, ack=1001' },
     teachingNote: {
-      vi: 'Nhấn: ACK trỏ tới byte KẾ TIẾP mong đợi, không phải byte cuối nhận được.',
-      en: 'Stress: an ACK names the NEXT expected byte, not the last one received.',
+      vi: 'Nhấn: SYN (và FIN) chiếm một số thứ tự dù không mang dữ liệu, nên ack = ISN + 1. ACK trỏ tới số KẾ TIẾP mong đợi.',
+      en: 'Stress: SYN (and FIN) occupy one sequence number though they carry no data, hence ack = ISN + 1. An ACK names the NEXT expected number.',
     },
   });
 
@@ -85,8 +92,8 @@ function buildOpen(): SimStep[] {
     id: 'ack',
     title: { vi: 'Bước 3 — ACK: và vì sao phải có bước thứ ba', en: 'Step 3 — ACK: and why a third step is necessary' },
     detail: {
-      vi: 'Sau bước 2, client đã biết server nhận được số của mình. Nhưng SERVER thì chưa biết client có nhận được số 5000 hay không. Bước ba giải quyết đúng chỗ đó. Không thể rút xuống hai bước, vì với hai bước thì luôn có một bên không chắc bên kia đã nghe thấy mình.',
-      en: 'After step 2 the client knows the server received its number. But the SERVER does not yet know whether the client received 5000. Step three settles exactly that. It cannot be reduced to two, because with two steps one side always remains unsure the other heard it.',
+      vi: 'Sau bước 2, client đã biết server nhận được ISN của mình. Nhưng SERVER chưa biết client có nhận được số 5000 hay không. Bước ba (`ack=5001`, xác nhận cái SYN của server) giải quyết đúng chỗ đó. Với hai bước thì luôn có một bên không chắc bên kia đã nghe thấy số của mình; bước ba còn giúp server loại một SYN cũ, lạc đường tới muộn.',
+      en: 'After step 2 the client knows the server received its ISN. But the SERVER does not yet know whether the client received 5000. Step three (`ack=5001`, acknowledging the server’s SYN) settles exactly that. With two steps one side always remains unsure the other heard its number; the third step also lets the server reject an old, delayed duplicate SYN.',
     },
     duration: 3000,
     edge: 'e_cs',
@@ -102,28 +109,28 @@ function buildOpen(): SimStep[] {
     id: 'rtt',
     title: { vi: 'Cái giá: một vòng khứ hồi trước khi gửi được byte đầu tiên', en: 'The price: a full round trip before the first byte of data' },
     detail: {
-      vi: 'Bắt tay tốn đúng một RTT. Với máy chủ cách 200ms thì bạn mất 200ms trước khi request HTTP kịp rời máy — rồi TLS còn thêm một tới hai vòng nữa. Đây là lý do kết nối tới máy chủ ở xa cảm giác chậm dù băng thông rất lớn: cái đau là ĐỘ TRỄ, không phải tốc độ.',
-      en: 'The handshake costs exactly one RTT. With a server 200ms away you lose 200ms before the HTTP request even leaves — and TLS then adds one or two more round trips. This is why distant servers feel slow despite huge bandwidth: the pain is LATENCY, not throughput.',
+      vi: 'RTT (round-trip time) = thời gian một gói đi rồi câu trả lời quay về. Với kết nối MỚI, client chỉ gửi được request sau khi nhận SYN-ACK, tức mất khoảng một RTT (ACK của bước 3 có thể đi chung với byte dữ liệu đầu). Máy chủ có RTT 200ms là mất ~200ms trước khi request HTTP rời máy; TLS thêm khoảng 1 RTT (TLS 1.3) hoặc 2 RTT (TLS 1.2 đầy đủ). Mô hình này bỏ qua mất gói, DNS và các trường hợp dùng lại kết nối hay TCP Fast Open (RFC 7413). Vì vậy máy chủ ở xa cảm giác chậm dù băng thông lớn: cái đau là ĐỘ TRỄ.',
+      en: 'RTT (round-trip time) is the time for a packet to go and the reply to come back. On a NEW connection the client can send its request only after the SYN-ACK arrives — about one RTT (the step-3 ACK may travel with the first data byte). With a 200ms RTT you lose ~200ms before the HTTP request leaves; TLS adds about 1 RTT (TLS 1.3) or 2 RTT (full TLS 1.2). This model ignores loss, DNS, connection reuse and TCP Fast Open (RFC 7413). That is why distant servers feel slow despite big bandwidth: the pain is LATENCY.',
     },
     duration: 3000,
     at: 'c',
     nodeStates: { c: 'waiting' },
     sfx: 'blip',
-    log: { vi: 'TCP 1 RTT + TLS 1-2 RTT trước khi gửi HTTP', en: 'TCP 1 RTT + TLS 1–2 RTT before any HTTP' },
+    log: { vi: 'kết nối mới: TCP ~1 RTT + TLS ~1–2 RTT trước HTTP (mô hình)', en: 'new connection: TCP ~1 RTT + TLS ~1–2 RTT before HTTP (model)' },
   });
 
   push({
     id: 'reuse',
     title: { vi: 'Nên mọi thứ hiện đại đều xoay quanh việc tránh bắt tay', en: 'So everything modern is about avoiding the handshake' },
     detail: {
-      vi: 'HTTP keep-alive giữ kết nối để nhiều request dùng chung một lần bắt tay — chính là thứ mà bài "vòng đời một request" gọi là tiết kiệm chi phí TLS. TLS 1.3 rút còn một vòng, `0-RTT` thì gửi dữ liệu ngay ở gói đầu. QUIC gộp luôn bắt tay TCP với TLS làm một. Tất cả cùng nhắm vào một con số: số vòng khứ hồi trước khi byte đầu tiên đi được.',
-      en: 'HTTP keep-alive holds the connection so many requests share one handshake — the very saving the "life of a request" scenario calls out for TLS. TLS 1.3 cuts to one round trip, and `0-RTT` sends data in the first packet. QUIC merges the TCP and TLS handshakes entirely. All of them target one number: round trips before the first byte moves.',
+      vi: 'HTTP keep-alive / bể kết nối giữ kết nối để nhiều request dùng chung một lần bắt tay. TLS 1.3 rút bắt tay TLS còn khoảng một vòng; khi nối lại với khoá đã chia sẻ trước, `0-RTT` cho gửi dữ liệu sớm — nhưng dữ liệu 0-RTT có thể bị PHÁT LẠI nên chỉ dùng cho request an toàn khi lặp (RFC 8446 §8). QUIC (HTTP/3) KHÔNG dùng TCP: nó chạy trên UDP và tích hợp bắt tay TLS 1.3 vào bắt tay của chính nó (RFC 9000, RFC 9001). Tất cả cùng nhắm vào số vòng khứ hồi trước khi byte đầu tiên đi được.',
+      en: 'HTTP keep-alive / connection pools let many requests share one handshake. TLS 1.3 cuts the TLS handshake to about one round trip; when resuming with a pre-shared key, `0-RTT` lets data go early — but 0-RTT data can be REPLAYED, so use it only for requests that are safe to repeat (RFC 8446 §8). QUIC (HTTP/3) does NOT use TCP: it runs over UDP and integrates the TLS 1.3 handshake into its own (RFC 9000, RFC 9001). All of them target the round trips before the first byte moves.',
     },
     duration: 3100,
     at: 's',
     nodeStates: { s: 'active' },
     sfx: 'lock',
-    log: { vi: 'keep-alive · TLS 1.3 · 0-RTT · QUIC', en: 'keep-alive · TLS 1.3 · 0-RTT · QUIC' },
+    log: { vi: 'keep-alive · TLS 1.3 · 0-RTT (cẩn thận phát lại) · QUIC trên UDP', en: 'keep-alive · TLS 1.3 · 0-RTT (replay risk) · QUIC over UDP' },
   });
 
   return steps;
@@ -138,8 +145,8 @@ function buildClose(): SimStep[] {
     id: 'fin1',
     title: { vi: 'Client gửi FIN — "tôi hết chuyện để nói"', en: 'The client sends FIN — "I have nothing more to say"' },
     detail: {
-      vi: 'Chú ý nghĩa của nó: client tuyên bố sẽ không GỬI thêm gì nữa, chứ không phải kết nối đã đóng. Nó vẫn NHẬN được bình thường. TCP là song công, hai chiều độc lập, nên phải đóng riêng từng chiều — và đó là lý do cần bốn bước chứ không phải ba.',
-      en: 'Note precisely what it means: the client declares it will SEND nothing further, not that the connection is closed. It can still RECEIVE normally. TCP is full duplex with two independent directions, so each must close separately — which is why this takes four steps rather than three.',
+      vi: 'FIN nghĩa là "tôi không còn dữ liệu để GỬI" (RFC 9293 §3.6), chứ không phải kết nối đã đóng: client vẫn NHẬN được. TCP song công, hai chiều độc lập, nên mỗi chiều đóng riêng. Nhánh này vẽ trường hợp ĐÓNG THUẬN, client đóng trước, thành bốn gói. Thực tế có thể ít hơn (server gộp ACK với FIN của nó thành một gói), có thể hai bên đóng ĐỒNG THỜI, hoặc kết nối bị huỷ bằng RST.',
+      en: 'FIN means "I have no more data to SEND" (RFC 9293 §3.6), not that the connection is closed: the client can still RECEIVE. TCP is full duplex, so each direction closes separately. This branch draws an ORDERLY close initiated by the client, as four segments. In practice it can be fewer (the server folds its ACK into its own FIN), both sides may close SIMULTANEOUSLY, or the connection may be aborted with an RST.',
     },
     duration: 2900,
     edge: 'e_cs',
@@ -170,8 +177,8 @@ function buildClose(): SimStep[] {
     id: 'fin2',
     title: { vi: 'Xong việc, server mới gửi FIN của nó', en: 'Only when done does the server send its own FIN' },
     detail: {
-      vi: 'Gửi hết dữ liệu rồi server mới đóng chiều còn lại. Hai FIN và hai ACK — bốn gói, đóng hai chiều độc lập. Nếu ứng dụng gọi `close()` thô bạo trong khi còn dữ liệu chưa gửi, TCP sẽ gửi RST thay vì FIN, và bên kia nhận lỗi "connection reset by peer" thay vì kết thúc êm.',
-      en: 'Having sent everything, the server closes the remaining direction. Two FINs and two ACKs — four packets closing two independent directions. If the application calls `close()` abruptly with data still unsent, TCP sends an RST instead of a FIN, and the peer sees "connection reset by peer" rather than a clean end.',
+      vi: 'Gửi hết dữ liệu rồi server mới đóng chiều còn lại. Gọi `close()` khi bộ đệm GỬI còn dữ liệu vẫn là đóng thuận: TCP giao nốt dữ liệu đã gửi rồi mới xếp FIN (RFC 9293 §3.6). RST — đóng kiểu huỷ ngang (abortive) — xuất hiện ở trường hợp khác: ứng dụng `close()` khi dữ liệu ĐÃ NHẬN chưa được đọc (RFC 9293 §3.6.1, SHLD-3; Linux làm vậy), hoặc đặt SO_LINGER = 0, hoặc gọi ABORT. Khi đó bên kia gặp "connection reset by peer". Chi tiết tuỳ hệ điều hành.',
+      en: 'Having sent everything, the server closes the remaining direction. Calling `close()` with data still in the SEND buffer is still an orderly close: TCP delivers what was sent, then queues the FIN (RFC 9293 §3.6). An RST — an abortive close — comes from other cases: the application calls `close()` while RECEIVED data is still unread (RFC 9293 §3.6.1, SHLD-3; Linux does this), sets SO_LINGER = 0, or issues ABORT. The peer then sees "connection reset by peer". Details vary by OS.',
     },
     duration: 3000,
     edge: 'e_sc',
@@ -184,10 +191,10 @@ function buildClose(): SimStep[] {
 
   push({
     id: 'timewait',
-    title: { vi: 'ACK cuối, rồi client nằm TIME_WAIT khoảng 60 giây', en: 'A final ACK, then the client sits in TIME_WAIT for ~60 seconds' },
+    title: { vi: 'ACK cuối, rồi bên đóng CHỦ ĐỘNG nằm TIME_WAIT', en: 'A final ACK, then the ACTIVE closer sits in TIME_WAIT' },
     detail: {
-      vi: 'Kết nối đã xong về mặt logic, nhưng client giữ nguyên bộ bốn địa chỉ/cổng thêm một lúc. Lý do: nếu ACK cuối bị mất, server sẽ gửi lại FIN và phải có ai đó còn sống để trả lời. Đồng thời nó bảo đảm gói lạc của kết nối cũ không lọt vào một kết nối mới trùng cổng.',
-      en: 'The connection is logically finished, yet the client keeps the four-tuple reserved for a while. The reason: if that last ACK is lost the server retransmits its FIN, and somebody must still be alive to answer. It also guarantees that stray packets from the old connection cannot slip into a new one reusing the same port.',
+      vi: 'Kết nối đã xong về mặt logic, nhưng bên đóng chủ động (ở đây là client) giữ bộ bốn (IP nguồn, cổng nguồn, IP đích, cổng đích) thêm 2×MSL. RFC 9293 đặt MSL = 2 phút (TIME-WAIT 4 phút, MUST-13); Linux dùng cố định 60 giây — con số "60s" là của Linux, không phải chuẩn chung. Hai lý do: nếu ACK cuối bị mất, server gửi lại FIN và phải còn ai trả lời; và gói lạc của kết nối cũ không lọt vào một kết nối mới cùng bộ bốn.',
+      en: 'The connection is logically finished, but the active closer (the client here) keeps the four-tuple (source IP, source port, destination IP, destination port) for 2×MSL. RFC 9293 sets MSL = 2 minutes (TIME-WAIT 4 minutes, MUST-13); Linux uses a fixed 60 seconds — "60s" is Linux’s value, not the standard’s. Two reasons: if the last ACK is lost the server retransmits its FIN and someone must answer; and stray segments of the old connection cannot slip into a new one with the same four-tuple.',
     },
     duration: 3100,
     edge: 'e_cs',
@@ -195,25 +202,25 @@ function buildClose(): SimStep[] {
     nodeStates: { c: 'waiting', s: 'success' },
     packetLabel: 'ACK cuối',
     sfx: 'blip',
-    log: { vi: 'client: TIME_WAIT ~60s · giữ chỗ bộ 4 địa chỉ/cổng', en: 'client: TIME_WAIT ~60s · four-tuple reserved' },
+    log: { vi: 'client: TIME_WAIT 2×MSL (Linux: 60s) · giữ bộ 4 địa chỉ/cổng', en: 'client: TIME_WAIT 2×MSL (Linux: 60s) · four-tuple reserved' },
   });
 
   push({
     id: 'exhaust',
     title: { vi: 'Và đây là lý do máy chủ bận hết cổng dù CPU rảnh', en: 'And this is why a busy server runs out of ports with a free CPU' },
     detail: {
-      vi: 'Mỗi kết nối đóng để lại một TIME_WAIT chiếm cổng khoảng một phút. Máy chủ mở nhiều kết nối ra ngoài — gọi API, gọi CSDL — có thể tích luỹ hàng chục nghìn TIME_WAIT và hết dải cổng tạm, dù CPU và RAM còn thừa. Triệu chứng: `connect: cannot assign requested address`. Cách chữa đúng là DÙNG LẠI kết nối (bể kết nối, keep-alive) chứ không phải chỉnh tham số kernel để rút ngắn TIME_WAIT.',
-      en: 'Every closed connection leaves a TIME_WAIT holding a port for about a minute. A server making many outbound connections — API calls, database calls — can accumulate tens of thousands of them and exhaust the ephemeral port range while CPU and RAM sit idle. The symptom is `connect: cannot assign requested address`. The correct fix is to REUSE connections (pools, keep-alive), not to tune the kernel into shortening TIME_WAIT.',
+      vi: 'TIME_WAIT nằm ở bên ĐÓNG CHỦ ĐỘNG (bên nhận FIN trước thì không; hai bên đóng đồng thời thì cả hai có thể vào). Một máy mở rất nhiều kết nối NGẮN ra ngoài tới CÙNG một đích (cùng IP + cổng) và tự đóng trước — gọi API, gọi CSDL không có bể kết nối — có thể tích luỹ hàng chục nghìn TIME_WAIT và cạn dải cổng tạm cho đích đó, dù CPU và RAM còn thừa. Triệu chứng trên Linux: `connect: cannot assign requested address`. Hướng chữa chính là DÙNG LẠI kết nối (bể kết nối, keep-alive); các lựa chọn khác như mở rộng dải cổng, thêm IP nguồn hay `tcp_tw_reuse` tuỳ hệ điều hành và cần hiểu rõ trước khi đổi.',
+      en: 'TIME_WAIT sits on the ACTIVE closer (the side that receives the first FIN does not; a simultaneous close can put both there). A host opening very many SHORT outbound connections to the SAME destination (same IP + port) and closing them first — API calls, database calls without a pool — can pile up tens of thousands of TIME_WAITs and exhaust the ephemeral ports for that destination while CPU and RAM sit idle. The Linux symptom: `connect: cannot assign requested address`. The main fix is to REUSE connections (pools, keep-alive); other options such as a wider port range, extra source IPs or `tcp_tw_reuse` are OS-specific and need understanding before you change them.',
     },
     duration: 3200,
     at: 'c',
     kind: 'ERROR',
     nodeStates: { c: 'error' },
     sfx: 'error',
-    log: { vi: '28.000 TIME_WAIT · cannot assign requested address', en: '28,000 TIME_WAIT · cannot assign requested address' },
+    log: { vi: 'ví dụ: 28.000 TIME_WAIT tới cùng một đích · cannot assign requested address', en: 'example: 28,000 TIME_WAIT to one destination · cannot assign requested address' },
     teachingNote: {
-      vi: 'Nhấn: chữa bằng bể kết nối, KHÔNG phải bằng chỉnh tham số kernel.',
-      en: 'Stress: fix with connection pooling, NOT by tuning kernel parameters.',
+      vi: 'Nhấn: ưu tiên dùng lại kết nối (pool, keep-alive) trước khi nghĩ tới chỉnh tham số kernel.',
+      en: 'Stress: reuse connections (pool, keep-alive) before reaching for kernel parameters.',
     },
   });
 
@@ -224,12 +231,21 @@ export const tcpHandshakeScenario: Scenario = {
   id: 'tcp-handshake',
   name: { vi: 'TCP — bắt tay ba bước và bốn bước chia tay', en: 'TCP — the three-way handshake and four-way close' },
   tagline: {
-    vi: 'Ba bước là số TỐI THIỂU để cả hai bên cùng chắc rằng bên kia đã nghe thấy số thứ tự của mình. Còn đóng thì cần bốn, vì TCP song công — mỗi chiều đóng riêng.',
-    en: 'Three steps is the MINIMUM for both sides to be certain the other received their sequence number. Closing needs four, because TCP is full duplex — each direction closes on its own.',
+    vi: 'Ba bước là số TỐI THIỂU để cả hai bên cùng chắc rằng bên kia đã nghe thấy số thứ tự của mình. Đóng thuận thường thấy bốn gói, vì TCP song công — mỗi chiều đóng riêng (có thể gộp còn ba).',
+    en: 'Three steps is the MINIMUM for both sides to be certain the other received their sequence number. An orderly close usually shows four segments, because TCP is full duplex — each direction closes on its own (it can fold into three).',
   },
   icon: Waypoints,
   accent: '#38bdf8',
   group: 'network',
+  keywords: ['tcp', 'syn', 'ack', 'fin', 'rst', 'handshake', 'bat tay', 'time_wait', 'rtt', 'rfc 9293', 'quic'],
+  // Mượn MÀU của luồng HTTP; tên phải nói đúng chuyện TCP (không có HTTP ở đây).
+  flowLabels: {
+    POST: { vi: 'SYN — mở kết nối', en: 'SYN — open' },
+    ACK: { vi: 'ACK — xác nhận', en: 'ACK — acknowledge' },
+    DELETE: { vi: 'FIN — đóng một chiều', en: 'FIN — close one direction' },
+    ERROR: { vi: 'Sự cố: cạn cổng', en: 'Problem: port exhaustion' },
+    INTERNAL: { vi: 'Ghi chú / trạng thái', en: 'Note / state' },
+  },
   lesson: {
     course: 'computer-networking',
     subject: 'NWC203c',
@@ -257,7 +273,7 @@ export const tcpHandshakeScenario: Scenario = {
           label: 'Đóng kết nối',
           fullLabel: 'FIN · ACK · FIN · ACK và TIME_WAIT',
           color: '#f59e0b',
-          hint: { vi: 'hết cổng dù CPU rảnh', en: 'out of ports with an idle CPU' },
+          hint: { vi: 'đóng thuận, TIME_WAIT, cạn cổng', en: 'orderly close, TIME_WAIT, port exhaustion' },
         },
       ],
     },

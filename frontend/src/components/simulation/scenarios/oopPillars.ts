@@ -18,6 +18,12 @@
  * Đa hình là cái khó hình dung nhất qua chữ, nên nhánh thứ hai dành hẳn cho
  * nó: theo dõi một dòng `a.speak()` duy nhất trong vòng lặp, và xem con trỏ
  * nhảy vào ba thân hàm khác nhau qua bảng phương thức ảo.
+ *
+ * Rà soát 21/12/2026: bỏ các khẳng định tuyệt đối ("luôn đi cặp", "không có
+ * nguy cơ", "ba cái sau đứng trên cái đầu"); bước BigDecimal nói rõ giữ chữ ký
+ * double thì KHÔNG hết sai số, new BigDecimal(0.1) ≠ 0.1, cần scale/RoundingMode
+ * (Javadoc BigDecimal SE 17); phân biệt override (chạy) với overload (biên
+ * dịch) theo Oracle tutorial "Polymorphism"; vtable ghi là mô hình minh hoạ.
  */
 
 import { Boxes } from 'lucide-react';
@@ -48,9 +54,9 @@ const POLY_CODE = [
   'class Dog extends Animal  { String speak(){ return "Gâu"; } }',
   'class Cat extends Animal  { String speak(){ return "Meo"; } }',
   'class Bird extends Animal { String speak(){ return "Chiếp"; } }',
-  '',
+  'List<Animal> list = List.of(new Dog(), new Cat(), new Bird());',
   'for (Animal a : list) {',
-  '  System.out.println(a.speak());   // ← MỘT dòng duy nhất',
+  '  System.out.println(a.speak()); // Gâu, Meo, Chiếp',
   '}',
 ];
 
@@ -175,8 +181,8 @@ function buildEncap(): SimStep[] {
     'without',
     { vi: 'Nếu không đóng gói: ai cũng sửa được số dư', en: 'Without encapsulation: anyone can edit the balance' },
     {
-      vi: 'Giả sử `balance` để công khai. Bất kỳ dòng mã nào trong cả dự án cũng gán thẳng được `acc.balance = -999`. Khi số dư sai, bạn phải đi tìm trong toàn bộ mã nguồn xem chỗ nào đã sửa nó — và số chỗ đó tăng theo thời gian, không giảm.',
-      en: 'Suppose `balance` were public. Any line anywhere in the project could assign `acc.balance = -999` directly. When the balance goes wrong you must search the entire codebase for whatever wrote to it — and the number of such places only grows over time.',
+      vi: 'Từ vựng: CLASS (lớp) là bản thiết kế; OBJECT (đối tượng) là một thứ cụ thể tạo từ lớp (`acc = new BankAccount()`); FIELD (trường) là dữ liệu đối tượng giữ, ở đây `balance`. Giả sử `balance` để `public` (ai cũng truy cập được). Bất kỳ dòng mã nào trong dự án cũng gán thẳng được `acc.balance = -999`. Khi số dư sai, bạn phải đi tìm trong toàn bộ mã nguồn xem chỗ nào đã sửa nó — và số chỗ đó tăng theo thời gian.',
+      en: 'Vocabulary: a CLASS is a blueprint; an OBJECT is a concrete thing made from it (`acc = new BankAccount()`); a FIELD is data the object holds, here `balance`. Suppose `balance` is `public` (accessible to anyone). Any line in the project can assign `acc.balance = -999` directly. When the balance is wrong you must search the whole codebase for what changed it — and that set of places only grows.',
     },
     2800,
     [
@@ -192,8 +198,8 @@ function buildEncap(): SimStep[] {
     'private',
     { vi: 'private — đóng cửa, chỉ chừa lối đi đã định', en: 'private — close the door, leave only the intended path' },
     {
-      vi: 'Đánh dấu `balance` là `private` thì trình biên dịch từ chối mọi truy cập từ ngoài lớp. Không phải quy ước lịch sự, không phải tài liệu — nó là lỗi biên dịch, mã sai không chạy được. Số chỗ có thể sửa `balance` giảm từ "cả dự án" xuống "vài dòng trong một file".',
-      en: 'Marking `balance` as `private` makes the compiler refuse every access from outside the class. Not a polite convention, not documentation — a compile error, so the wrong code never runs. The set of places that can modify `balance` shrinks from "the whole project" to "a few lines in one file".',
+      vi: 'Đánh dấu `balance` là `private` thì trình biên dịch từ chối mọi truy cập từ NGOÀI lớp: mã sai không biên dịch được. Lưu ý: `private` không chặn các phương thức khác BÊN TRONG chính lớp này sửa `balance`, và reflection vẫn có thể vượt qua trong một số cấu hình. Số chỗ có thể sửa `balance` giảm từ “cả dự án” xuống “các phương thức trong một file”.',
+      en: 'Marking `balance` `private` makes the compiler reject any access from OUTSIDE the class: wrong code will not compile. Note: `private` does not stop other methods INSIDE the same class from changing `balance`, and reflection can still bypass it in some configurations. The places that can modify `balance` shrink from “the whole project” to “the methods in one file”.',
     },
     3000,
     [
@@ -215,8 +221,8 @@ function buildEncap(): SimStep[] {
     'rule',
     { vi: 'Luật nghiệp vụ chuyển vào trong lớp', en: 'Business rules move inside the class' },
     {
-      vi: 'Bây giờ muốn nạp tiền thì phải đi qua `deposit`, và ở đó có kiểm tra số âm. Đây mới là phần đắt giá của đóng gói: luật "số dư không được âm" chỉ cần viết ĐÚNG MỘT LẦN, và mọi đường vào đều bắt buộc đi qua nó. Không còn chuyện quên kiểm tra ở một chỗ nào đó.',
-      en: 'Now depositing must go through `deposit`, which checks for negatives. This is the valuable part of encapsulation: the rule "balance may not go negative" is written EXACTLY ONCE, and every path in must pass through it. No more forgetting the check somewhere.',
+      vi: 'API = tập phương thức `public` mà bên ngoài được gọi (ở đây `deposit` và `getBalance`). Bên ngoài muốn nạp tiền thì phải qua `deposit`, nơi có kiểm tra: số tiền nạp phải dương, sai thì ném EXCEPTION (ngoại lệ — báo lỗi và dừng thao tác). Trước: `balance = 100`. `deposit(-999)` ⇒ ngoại lệ, `balance` vẫn 100. `deposit(50)` ⇒ 150. Bất biến “số dư không âm” chỉ được giữ TRONG GIẢ ĐỊNH của ví dụ: mọi phương thức trong lớp đều tôn trọng nó (một phương thức `withdraw` viết ẩu trong cùng lớp vẫn phá được) và số dư ban đầu không âm.',
+      en: 'The API is the set of `public` methods outsiders may call (`deposit` and `getBalance`). To add money from outside you must go through `deposit`, which checks the amount is positive and otherwise throws an EXCEPTION (signals an error and aborts the operation). Before: `balance = 100`. `deposit(-999)` ⇒ exception, `balance` stays 100. `deposit(50)` ⇒ 150. The invariant “balance is never negative” holds only UNDER the example’s assumptions: every method in the class respects it (a careless `withdraw` in the same class could still break it) and the starting balance is non-negative.',
     },
     3000,
     [
@@ -232,8 +238,8 @@ function buildEncap(): SimStep[] {
     'abstract',
     { vi: 'Trừu tượng — người dùng chỉ cần biết LÀM ĐƯỢC GÌ', en: 'Abstraction — the caller only needs to know WHAT it can do' },
     {
-      vi: 'Người viết mã gọi `deposit` và `getBalance` mà không cần biết số dư lưu bằng `double`, `BigDecimal` hay một hàng trong CSDL. Đó là trừu tượng: mặt ngoài kể việc làm được, ruột giữ cách làm. Hai tính chất này luôn đi cặp — đóng gói dựng bức tường, trừu tượng quyết định trên tường có những cửa nào.',
-      en: 'A caller uses `deposit` and `getBalance` without knowing whether the balance is a `double`, a `BigDecimal`, or a row in a database. That is abstraction: the surface states what can be done, the interior keeps how. The two always come as a pair — encapsulation builds the wall, abstraction decides which doors it has.',
+      vi: 'Người gọi dùng `deposit` và `getBalance` mà không cần biết số dư lưu bằng `double`, `BigDecimal` hay một hàng trong CSDL. Đó là TRỪU TƯỢNG: mặt ngoài nói LÀM ĐƯỢC GÌ, giấu CÁCH LÀM. Hai khái niệm khác nhau và có thể đứng riêng: một `interface` là trừu tượng mà chưa đóng gói dữ liệu nào; một lớp toàn trường `public` vẫn có thể là một trừu tượng (kém). Ở ví dụ này chúng bổ trợ nhau: đóng gói (`private`) bảo vệ dữ liệu, trừu tượng chọn những thao tác nào lộ ra.',
+      en: 'Callers use `deposit` and `getBalance` without knowing whether the balance is a `double`, a `BigDecimal` or a database row. That is ABSTRACTION: the outside says WHAT it can do and hides HOW. The two concepts differ and can stand alone: an `interface` is an abstraction that encapsulates no data; a class of all-`public` fields can still be a (poor) abstraction. In this example they complement each other: encapsulation (`private`) protects the data, abstraction chooses which operations are exposed.',
     },
     3100,
     [
@@ -249,8 +255,8 @@ function buildEncap(): SimStep[] {
     'swap',
     { vi: 'Và đây là phần thưởng: thay ruột mà không ai biết', en: 'And here is the payoff: replace the interior, nobody notices' },
     {
-      vi: 'Đổi `double` sang `BigDecimal` cho khỏi sai số tiền tệ — sửa đúng bên trong lớp, không một dòng mã gọi nào phải sửa theo. Nếu `balance` từng để công khai thì bạn phải đi sửa mọi nơi đã chạm vào nó. Đóng gói không làm chương trình chạy nhanh hơn; nó làm chương trình SỬA được.',
-      en: 'Switch `double` to `BigDecimal` to avoid monetary rounding errors — change only inside the class, and not one calling line changes with it. Had `balance` been public you would have to fix every place that ever touched it. Encapsulation does not make a program faster; it makes it CHANGEABLE.',
+      vi: 'Có thể đổi phần RUỘT sang `BigDecimal` mà giữ nguyên chữ ký `deposit(double)` / `getBalance(): double`, nên mã gọi không phải sửa. NHƯNG điều đó KHÔNG tự loại sai số: giá trị vào vẫn là `double`. Chuyển đổi phải đúng cách — `new BigDecimal(0.1)` cho ra 0.1000000000000000055511…, nên dùng `BigDecimal.valueOf(x)` hoặc constructor từ chuỗi — và phải chọn scale + `RoundingMode` (phép `divide` không chỉ định có thể ném `ArithmeticException`). Muốn hết hẳn sai số nhị phân thì phải đổi HỢP ĐỒNG sang `deposit(BigDecimal)`, và khi đó mã gọi PHẢI sửa. Bài học thật: đóng gói cho phép thay ruột trong phạm vi hợp đồng cũ; đổi hợp đồng thì người gọi vẫn bị ảnh hưởng. (Nguồn: Javadoc BigDecimal, Java SE 17.)',
+      en: 'You can switch the INTERIOR to `BigDecimal` while keeping `deposit(double)` / `getBalance(): double`, so callers need no change. BUT that does NOT remove rounding error by itself: the incoming value is still a `double`. Convert correctly — `new BigDecimal(0.1)` yields 0.1000000000000000055511…, so use `BigDecimal.valueOf(x)` or the String constructor — and choose a scale + `RoundingMode` (an unqualified `divide` can throw `ArithmeticException`). Eliminating binary error fully means changing the CONTRACT to `deposit(BigDecimal)`, and then callers MUST change. The real lesson: encapsulation lets you replace the interior within the old contract; changing the contract still affects callers. (Source: BigDecimal Javadoc, Java SE 17.)',
     },
     3100,
     [
@@ -275,8 +281,8 @@ function buildPoly(): SimStep[] {
     'tree',
     { vi: 'Kế thừa — lớp con chỉ khai phần KHÁC', en: 'Inheritance — a subclass declares only what DIFFERS' },
     {
-      vi: '`Animal` giữ phần chung; `Dog`, `Cat`, `Bird` mỗi lớp chỉ viết `speak()` của riêng mình. Chú ý `Animal.speak()` không có thân hàm — nó là `abstract`, tức là một lời hứa: "mọi Animal đều nói được, nhưng nói thế nào thì lớp con tự lo".',
-      en: '`Animal` holds what is common; `Dog`, `Cat` and `Bird` each write only their own `speak()`. Note that `Animal.speak()` has no body — it is `abstract`, a promise: "every Animal can speak, but how is up to the subclass".',
+      vi: 'KẾ THỪA (`extends`): lớp con nhận lại phần chung của lớp cha. `Animal` là lớp cha; `Dog`, `Cat`, `Bird` mỗi lớp OVERRIDE (ghi đè — viết lại thân của phương thức cùng chữ ký) `speak()`. `Animal.speak()` là `abstract`: không có thân hàm, lớp con cụ thể buộc phải viết; và không thể `new Animal()`. Dòng `List<Animal> list = List.of(new Dog(), new Cat(), new Bird())` tạo ba đối tượng thật, cất vào danh sách có KIỂU KHAI BÁO là Animal.',
+      en: 'INHERITANCE (`extends`): a subclass receives the parent’s common part. `Animal` is the parent; `Dog`, `Cat` and `Bird` each OVERRIDE (re-implement a method with the same signature) `speak()`. `Animal.speak()` is `abstract`: no body, every concrete subclass must write one, and `new Animal()` is impossible. The line `List<Animal> list = List.of(new Dog(), new Cat(), new Bird())` creates three real objects stored in a list whose DECLARED TYPE is Animal.',
     },
     2900,
     [
@@ -294,12 +300,12 @@ function buildPoly(): SimStep[] {
     'objects',
     { vi: 'Ba đối tượng nằm trong heap, mỗi cái mang kiểu THẬT', en: 'Three objects on the heap, each carrying its REAL type' },
     {
-      vi: 'Danh sách khai kiểu `Animal`, nhưng thứ nằm trong bộ nhớ là ba đối tượng cụ thể. Mỗi đối tượng mang theo một con trỏ tới bảng phương thức của LỚP THẬT của nó — chính con trỏ này là cơ chế làm nên đa hình, chứ không phải kiểu ghi trong khai báo biến.',
-      en: 'The list is declared as `Animal`, but what sits in memory is three concrete objects. Each carries a pointer to the method table of its REAL class — and that pointer, not the declared variable type, is the mechanism behind polymorphism.',
+      vi: 'Biến `a` có kiểu khai báo `Animal` — trình biên dịch chỉ cho gọi những gì Animal có. Nhưng mỗi phần tử là một THAM CHIẾU trỏ tới đối tượng thật (Dog, Cat, Bird). Mỗi đối tượng biết LỚP THẬT của nó; JVM dựa vào đó để chọn thân hàm. Hình “con trỏ tới bảng phương thức” (vtable) là MÔ HÌNH minh hoạ phổ biến (HotSpot làm gần như vậy), không phải bố trí bắt buộc của mọi JVM — JIT còn có thể gọi thẳng hoặc inline khi chắc chắn kiểu.',
+      en: 'Variable `a` has declared type `Animal` — the compiler only allows calls Animal has. But each element is a REFERENCE to a real object (Dog, Cat, Bird). Each object knows its REAL class, and the JVM uses that to pick the method body. The “pointer to a method table” (vtable) picture is a common illustrative MODEL (HotSpot does roughly this), not a layout every JVM must use — the JIT may also call directly or inline when it is sure of the type.',
     },
     3000,
     [
-      lines([8]),
+      lines([7, 8]),
       add('obj', 'o1', 'Dog', 'kiểu thật: Dog', 'ok'),
       add('obj', 'o2', 'Cat', 'kiểu thật: Cat', 'ok'),
       add('obj', 'o3', 'Bird', 'kiểu thật: Bird', 'ok'),
@@ -315,8 +321,8 @@ function buildPoly(): SimStep[] {
     'call1',
     { vi: 'Vòng lặp thứ nhất: a.speak() → thân hàm của Dog', en: 'First iteration: a.speak() → Dog’s body' },
     {
-      vi: 'Dòng `a.speak()` không hề biết `a` là con gì. Lúc chạy, máy ảo nhìn vào con trỏ bảng phương thức của đối tượng đang nằm ở đó, thấy nó trỏ tới `Dog.speak`, và nhảy vào đúng thân hàm ấy. Quyết định này xảy ra ở THỜI ĐIỂM CHẠY, không phải lúc biên dịch.',
-      en: 'The line `a.speak()` has no idea what `a` is. At run time the VM follows the object’s method-table pointer, finds it points at `Dog.speak`, and jumps into that body. This decision happens at RUN TIME, not at compile time.',
+      vi: 'Lúc BIÊN DỊCH, `a.speak()` chỉ được kiểm là Animal có `speak()`. Lúc CHẠY, JVM xem đối tượng thật đang nằm ở `a` là Dog nên chạy `Dog.speak` ⇒ in “Gâu”. Đó là dispatch động của phương thức instance (override). Khác với OVERLOAD (nhiều phương thức cùng tên khác tham số) — overload được chọn lúc biên dịch theo kiểu khai báo của đối số.',
+      en: 'At COMPILE time, `a.speak()` is only checked to exist on Animal. At RUN time the JVM sees the real object in `a` is a Dog and runs `Dog.speak` ⇒ prints “Woof”. That is dynamic dispatch of instance methods (overriding). Unlike OVERLOADING (same name, different parameters) — an overload is chosen at compile time from the declared argument types.',
     },
     3000,
     [
@@ -358,8 +364,8 @@ function buildPoly(): SimStep[] {
     'call3',
     { vi: 'Vòng lặp thứ ba: Bird', en: 'Third iteration: Bird' },
     {
-      vi: 'Ba kết quả khác nhau từ một dòng in. Bây giờ hãy thử tưởng tượng viết đoạn này KHÔNG có đa hình: bạn sẽ cần một chuỗi `if (a instanceof Dog) … else if (a instanceof Cat) …`, và mỗi lần thêm loài mới là phải tìm lại đúng chuỗi đó để sửa.',
-      en: 'Three different results from one print statement. Now imagine writing this WITHOUT polymorphism: you would need a chain of `if (a instanceof Dog) … else if (a instanceof Cat) …`, and every new species means hunting down that chain to edit it.',
+      vi: 'Ba kết quả từ một dòng in: “Gâu”, “Meo”, “Chiếp”. Không dùng đa hình thì MỘT phương án là chuỗi `if (a instanceof Dog) … else if (a instanceof Cat) …` (hoặc `switch` theo kiểu với pattern matching ở Java 21); khi đó thêm loài mới phải tìm và sửa những chỗ ấy. Có những bài toán mà `switch` trên kiểu kín (sealed) lại là lựa chọn tốt — đa hình không phải câu trả lời duy nhất.',
+      en: 'Three results from one print line: “Woof”, “Meow”, “Tweet”. Without polymorphism ONE option is a chain `if (a instanceof Dog) … else if (a instanceof Cat) …` (or a type `switch` with pattern matching in Java 21); then adding a species means finding and editing those places. For some problems a `switch` over a closed (sealed) hierarchy is a good choice — polymorphism is not the only answer.',
     },
     2900,
     [
@@ -377,8 +383,8 @@ function buildPoly(): SimStep[] {
     'extend',
     { vi: 'Thêm loài thứ tư mà không sửa vòng lặp', en: 'Add a fourth species without touching the loop' },
     {
-      vi: 'Viết `class Fish extends Animal` với `speak()` riêng, cho vào danh sách — xong. Vòng lặp không đổi một ký tự, và nó chạy đúng ngay lập tức. Đây mới là lý do đa hình đáng giá: mã cũ mở rộng được mà không phải sửa, tức là không có nguy cơ làm hỏng thứ đang chạy.',
-      en: 'Write `class Fish extends Animal` with its own `speak()`, put it in the list — done. The loop does not change by one character, and it works immediately. This is why polymorphism earns its keep: existing code extends without being edited, so there is no risk of breaking what already works.',
+      vi: 'Viết `class Fish extends Animal { String speak(){ return "…"; } }`, thêm `new Fish()` vào danh sách — vòng lặp không đổi một ký tự và in thêm dòng thứ tư. Điều kiện: Fish phải tôn trọng HỢP ĐỒNG của Animal (ví dụ `speak()` trả chuỗi, không ném lỗi bất ngờ). Đa hình GIẢM số chỗ phải sửa, nhưng không loại hết rủi ro — vẫn cần kiểm thử cho Fish và cho những chỗ dùng Animal.',
+      en: 'Write `class Fish extends Animal { String speak(){ return "…"; } }`, add `new Fish()` to the list — the loop does not change a character and prints a fourth line. Condition: Fish must honour Animal’s CONTRACT (e.g. `speak()` returns a string, throws nothing unexpected). Polymorphism REDUCES the places to edit, but does not remove all risk — you still need tests for Fish and for the code that uses Animal.',
     },
     3100,
     [
@@ -391,10 +397,10 @@ function buildPoly(): SimStep[] {
 
   push(
     'recap',
-    { vi: 'Bốn tính chất, xếp theo thứ tự phụ thuộc', en: 'Four pillars, in dependency order' },
+    { vi: 'Bốn tính chất — bốn khái niệm riêng, ghép lại để dạy', en: 'Four pillars — four separate ideas, combined for teaching' },
     {
-      vi: 'Đóng gói dựng ranh giới quanh dữ liệu. Trừu tượng quyết định trên ranh giới đó có cửa nào. Kế thừa cho phép nhiều lớp cùng mang một bộ cửa giống nhau. Và đa hình dùng chính bộ cửa chung đó để gọi mà không cần biết bên trong là ai. Ba cái sau đều đứng trên cái đầu tiên — không có ranh giới thì không có gì để nói tiếp.',
-      en: 'Encapsulation draws a boundary around data. Abstraction decides which doors that boundary has. Inheritance lets many classes carry the same set of doors. And polymorphism uses that shared set to call through without knowing who is inside. The last three all rest on the first — with no boundary there is nothing further to say.',
+      vi: 'Định nghĩa ngắn từng tính chất: ĐÓNG GÓI — giấu dữ liệu, chỉ cho chạm qua phương thức. TRỪU TƯỢNG — lộ ra “làm được gì”, giấu “làm thế nào”. KẾ THỪA — lớp con dùng lại và mở rộng lớp cha. ĐA HÌNH — một lời gọi, thân hàm chọn theo đối tượng thật. Bốn khái niệm ĐỘC LẬP; việc ghép thành hai nhánh và xếp theo thứ tự này chỉ là cách tổ chức bài học, không phải các cặp bắt buộc hay quan hệ phụ thuộc chặt (ví dụ đa hình còn có qua `interface`, không cần kế thừa lớp).',
+      en: 'Short definitions: ENCAPSULATION — hide data, allow access only through methods. ABSTRACTION — expose “what it can do”, hide “how”. INHERITANCE — a subclass reuses and extends a parent. POLYMORPHISM — one call, body chosen by the real object. The four are INDEPENDENT concepts; pairing them into two branches in this order is only a teaching arrangement, not mandatory pairs or strict dependencies (polymorphism also works through an `interface`, without class inheritance).',
     },
     3100,
     [lines([])],
@@ -416,6 +422,7 @@ export const oopPillarsScenario: Scenario = {
   icon: Boxes,
   accent: '#f472b6',
   group: 'oop',
+  keywords: ['oop', 'huong doi tuong', 'dong goi', 'encapsulation', 'truu tuong', 'abstraction', 'ke thua', 'inheritance', 'da hinh', 'polymorphism', 'override', 'bigdecimal'],
   lesson: {
     course: 'object-oriented-programming',
     subject: 'PRO192',
@@ -437,7 +444,7 @@ export const oopPillarsScenario: Scenario = {
           label: 'Đóng gói & trừu tượng',
           fullLabel: 'private, và vì sao thay ruột được',
           color: '#f472b6',
-          hint: { vi: 'đổi double → BigDecimal, 0 dòng gọi sửa', en: 'double → BigDecimal, zero callers change' },
+          hint: { vi: 'private, API, đổi ruột trong hợp đồng cũ', en: 'private, API, swapping the interior within the contract' },
         },
         {
           value: 'poly',

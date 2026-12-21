@@ -76,6 +76,11 @@ export interface EngineSnapshot {
   loop: number;
   /** Số mili-giây còn phải giữ màn kết thúc trước khi sang vòng mới. */
   holding: number;
+  /**
+   * Đang "chạy nốt" MỘT bước sau khi người dùng bấm tới/lui/tua trong lúc
+   * TẠM DỪNG. Xem ghi chú ở `seek`.
+   */
+  settling: boolean;
 }
 
 export interface UseSimulationEngineArgs {
@@ -83,10 +88,16 @@ export interface UseSimulationEngineArgs {
   /** Gọi khi con trỏ BƯỚC SANG một bước mới (kể cả khi tua tay). */
   onStepEnter?: (index: number, step: SimStep) => void;
   onFinish?: () => void;
+  /**
+   * Đổi kịch bản/tuỳ chọn xong thì cho bước 1 chạy nốt để khung đầu hiện đủ
+   * trạng thái của bước 1. Tắt khi mở bằng `autoplay=1` (phiên quay video cần
+   * bắt đầu đúng từ tiến độ 0).
+   */
+  settleOnReset?: boolean;
 }
 
-export function useSimulationEngine({ steps, onStepEnter, onFinish }: UseSimulationEngineArgs) {
-  const snap = useRef<EngineSnapshot>({ stepIndex: 0, stepProgress: 0, frame: 0, playing: false, finished: false, loop: 0, holding: 0 });
+export function useSimulationEngine({ steps, onStepEnter, onFinish, settleOnReset = false }: UseSimulationEngineArgs) {
+  const snap = useRef<EngineSnapshot>({ stepIndex: 0, stepProgress: 0, frame: 0, playing: false, finished: false, loop: 0, holding: 0, settling: false });
   const speedRef = useRef(1);
   const loopsRef = useRef(1);
   /** Mốc thời gian của khung trước — null ở khung đầu tiên. */
@@ -114,12 +125,22 @@ export function useSimulationEngine({ steps, onStepEnter, onFinish }: UseSimulat
   // Đổi kịch bản / đổi tuỳ chọn → về đầu. So sánh bằng tham chiếu mảng là đủ
   // vì `resolveSteps` được memo hoá theo (scenario, options).
   useEffect(() => {
-    snap.current = { stepIndex: 0, stepProgress: 0, frame: snap.current.frame, playing: false, finished: false, loop: 0, holding: 0 };
+    snap.current = {
+      stepIndex: 0,
+      stepProgress: settleOnReset && prefersReducedMotion() ? 1 : 0,
+      frame: snap.current.frame,
+      playing: false,
+      finished: false,
+      loop: 0,
+      holding: 0,
+      settling: settleOnReset && !prefersReducedMotion(),
+    };
     setStepIndex(0);
     setPlaying(false);
     setFinished(false);
     setLoopIndex(0);
     setUiTick((t) => t + 1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ đặt lại khi mảng bước đổi
   }, [steps]);
 
   /** Đẩy mô phỏng đi một khung. Trình vẽ gọi hàm này mỗi vòng rAF. */
@@ -134,6 +155,21 @@ export function useSimulationEngine({ steps, onStepEnter, onFinish }: UseSimulat
     const delta = Math.min(Math.max(raw, 0), MAX_FRAME_MS);
 
     s.frame += delta / FRAME_MS;
+
+    // Tạm dừng nhưng vừa bấm tới/lui: cho bước hiện tại chạy nốt tới cuối rồi
+    // ĐỨNG YÊN ở trạng thái "sau bước" — không nhảy sang bước kế.
+    if (!s.playing && s.settling && steps.length > 0) {
+      const step = steps[s.stepIndex];
+      const dur = step && step.duration > 0 ? step.duration : 1;
+      s.stepProgress = Math.min(1, s.stepProgress + (delta * speedRef.current) / dur);
+      if (s.stepProgress >= 1) s.settling = false;
+      const b = Math.floor(s.frame / UI_TICK_EVERY);
+      if (b !== lastUiBucketRef.current || !s.settling) {
+        lastUiBucketRef.current = b;
+        setUiTick((t) => t + 1);
+      }
+      return;
+    }
     if (!s.playing || steps.length === 0) return;
 
     // Đang giữ màn kết thúc giữa hai vòng: đếm ngược rồi mở vòng mới.
@@ -214,6 +250,7 @@ export function useSimulationEngine({ steps, onStepEnter, onFinish }: UseSimulat
       setLoopIndex(0);
       onStepEnterRef.current?.(0, steps[0]);
     }
+    s.settling = false;
     s.playing = true;
     setPlaying(true);
   }, [steps]);
@@ -228,15 +265,36 @@ export function useSimulationEngine({ steps, onStepEnter, onFinish }: UseSimulat
     else play();
   }, [pause, play]);
 
-  /** Nhảy tới đầu một bước bất kỳ. Dùng cho thanh tua và phím ← →. */
+  /**
+   * Nhảy tới đầu một bước bất kỳ. Dùng cho thanh tua và phím ← →.
+   *
+   * SỬA 21/12/2026 — "hình chậm một bước so với lời". Trước đây tua trong lúc
+   * TẠM DỪNG để `stepProgress = 0` mãi mãi. Mọi hoạt ảnh của panel tính theo
+   * tiến độ trong bước: phần tử sinh ra ở bước này có độ hiện `ease(0) = 0`
+   * (vô hình), phần tử bị lấy đi vẫn hiện đủ, kim đồng hồ còn ở giá trị cũ.
+   * Người học bấm "Bước sau" đọc được lời của bước mới nhưng nhìn thấy hình
+   * của bước TRƯỚC (Stack/Heap, HashMap, ArrayList, OOP, lập lịch CPU…).
+   * Nay khi đang tạm dừng, tua xong là bước đó tự chạy nốt (`settling`) rồi
+   * dừng ở trạng thái SAU bước — đúng thứ lời giảng mô tả. Người bật
+   * "giảm chuyển động" thì nhảy thẳng tới trạng thái cuối, không hoạt ảnh.
+   */
   const seek = useCallback(
     (index: number, opts?: { silent?: boolean }) => {
       const s = snap.current;
       const clamped = Math.max(0, Math.min(steps.length - 1, index));
       s.stepIndex = clamped;
-      s.stepProgress = 0;
       s.finished = false;
       s.holding = 0;
+      if (s.playing) {
+        s.stepProgress = 0;
+        s.settling = false;
+      } else if (prefersReducedMotion()) {
+        s.stepProgress = 1;
+        s.settling = false;
+      } else {
+        s.stepProgress = 0;
+        s.settling = true;
+      }
       setStepIndex(clamped);
       setFinished(false);
       setUiTick((t) => t + 1);
@@ -247,18 +305,31 @@ export function useSimulationEngine({ steps, onStepEnter, onFinish }: UseSimulat
 
   const next = useCallback(() => {
     const s = snap.current;
-    // Đang ở giữa một bước thì "tiếp" nghĩa là chạy nốt bước đó trước.
-    if (s.stepProgress > 0.02 && s.stepProgress < 1) seek(s.stepIndex + 1);
-    else seek(s.stepIndex + 1);
+    // Bấm "tiếp" khi bước hiện tại còn đang chạy nốt (tạm dừng) thì hoàn tất
+    // ngay bước đó trước — người bấm nhanh vẫn thấy đủ từng trạng thái.
+    if (!s.playing && s.settling && s.stepProgress < 1) {
+      s.stepProgress = 1;
+      s.settling = false;
+      setUiTick((t) => t + 1);
+      return;
+    }
+    seek(s.stepIndex + 1);
   }, [seek]);
 
   const prev = useCallback(() => {
     const s = snap.current;
-    seek(s.stepProgress > 0.25 ? s.stepIndex : s.stepIndex - 1);
+    // Đang PHÁT mà đã đi quá 1/4 bước thì "lùi" = về đầu bước này (như trình
+    // phát nhạc). Đang tạm dừng thì luôn lùi hẳn một bước — sau khi chạy nốt,
+    // tiến độ luôn là 1 nên quy tắc 1/4 sẽ làm nút lùi đứng yên tại chỗ.
+    seek(s.playing && s.stepProgress > 0.25 ? s.stepIndex : s.stepIndex - 1);
   }, [seek]);
 
   const restart = useCallback(() => {
     seek(0);
+    // "Chạy lại" = về đúng điểm XUẤT PHÁT (tiến độ 0), không chạy nốt bước 1:
+    // phòng thu gọi restart() rồi play() sau 350 ms, video phải mở từ đầu.
+    snap.current.settling = false;
+    snap.current.stepProgress = 0;
     snap.current.playing = false;
     snap.current.loop = 0;
     setLoopIndex(0);
@@ -298,3 +369,9 @@ export function useSimulationEngine({ steps, onStepEnter, onFinish }: UseSimulat
 }
 
 const UI_TICK_EVERY = 6;
+
+/** Người dùng bật "giảm chuyển động" ở hệ điều hành/trình duyệt. */
+function prefersReducedMotion(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}

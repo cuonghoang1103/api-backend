@@ -44,6 +44,15 @@ export const authScenario: Scenario = {
     vi: 'Từ mật khẩu tới token, rồi tới route được bảo vệ. Kèm cả nhánh sai mật khẩu và token hết hạn.',
     en: 'From password to token to a protected route — including the wrong-password and expired-token branches.',
   },
+  keywords: ['auth', 'xac thuc', 'dang nhap', 'login', 'jwt', 'bcrypt', 'cookie', 'httponly', 'samesite', 'csrf', 'xss', 'refresh token', '401'],
+  flowLabels: {
+    POST: { vi: 'Gửi đăng nhập / refresh', en: 'Login / refresh request' },
+    GET: { vi: 'Gọi route được bảo vệ', en: 'Protected route call' },
+    QUERY: { vi: 'Truy vấn bảng users', en: 'users table query' },
+    TOKEN: { vi: 'JWT / cookie phiên', en: 'JWT / session cookie' },
+    RESPONSE: { vi: 'Phản hồi 2xx', en: '2xx response' },
+    ERROR: { vi: 'Lỗi 401 / sai mật khẩu', en: '401 / wrong password' },
+  },
   icon: KeyRound,
   accent: '#facc15',
   lesson: {
@@ -141,8 +150,8 @@ export const authScenario: Scenario = {
         packetLabel: 'POST /auth/refresh',
         title: { vi: 'Gọi /auth/refresh', en: 'Call /auth/refresh' },
         detail: {
-          vi: 'Server xác minh token với tuỳ chọn ignoreExpiration, rồi kiểm tra lại tài khoản trong CSDL: còn tồn tại không, có bị khoá không, quyền có thay đổi không. Bước kiểm tra lại này là thứ bù đắp cho nhược điểm không thu hồi được của JWT.',
-          en: 'The server verifies the token with ignoreExpiration, then re-checks the account in the database: does it still exist, is it banned, did the role change. That re-check is what compensates for JWT\'s inability to be revoked.',
+          vi: 'Kịch bản vẽ đúng cách dự án này đang làm: server xác minh CHỮ KÝ của token cũ với tuỳ chọn ignoreExpiration, rồi kiểm lại tài khoản trong CSDL (còn tồn tại, bị khoá, quyền đổi). Bước kiểm CSDL bù một phần cho việc JWT không thu hồi được. NHƯNG cần nói rõ giới hạn: nếu không có trần thời gian tuyệt đối, một token bị đánh cắp — dù đã hết hạn — vẫn đổi được token mới mãi mãi. Mẫu phổ biến và chặt hơn: refresh token RIÊNG (ngẫu nhiên, lưu băm ở server, cookie HttpOnly đường dẫn hẹp), XOAY VÒNG mỗi lần dùng, phát hiện dùng lại, và có hạn tuyệt đối; tối thiểu nên từ chối refresh khi `iat` quá cũ.',
+          en: 'The scenario draws what this project actually does: the server verifies the old token’s SIGNATURE with ignoreExpiration, then re-checks the account in the database (exists, locked, role changed). The DB check partly compensates for JWTs being unrevocable. BUT state the limit: without an absolute time cap, a stolen token — even expired — can be exchanged for new ones forever. The common, stricter pattern: a SEPARATE refresh token (random, stored hashed server-side, narrow-path HttpOnly cookie), ROTATED on every use, reuse detection, and an absolute lifetime; at minimum refuse refresh when `iat` is too old.',
         },
         nodeStates: { api: 'processing' },
         sfx: 'swoosh',
@@ -202,8 +211,8 @@ export const authScenario: Scenario = {
         packetLabel: '200 OK',
         title: { vi: 'Phiên tự lành — 200 OK', en: 'Session healed — 200 OK' },
         detail: {
-          vi: 'Toàn bộ chuỗi 401 → refresh → retry mất chưa tới 300ms và hoàn toàn vô hình với người dùng. Đây là dấu hiệu của một hệ thống xác thực được làm tử tế.',
-          en: 'The whole 401 → refresh → retry chain took under 300ms and was entirely invisible. That is the signature of an authentication layer done properly.',
+          vi: 'Chuỗi 401 → refresh → retry thường chỉ thêm vài trăm mili giây (con số minh hoạ) và người dùng không thấy gì. Lưu ý: chỉ phát lại tự động những request AN TOÀN để lặp (GET, hoặc POST có Idempotency-Key) — xem kịch bản Spam click.',
+          en: 'The 401 → refresh → retry chain usually adds a few hundred milliseconds (illustrative) and the user notices nothing. Note: only auto-replay requests that are SAFE to repeat (GET, or POST with an Idempotency-Key) — see the Double-submit scenario.',
         },
         payload: { id: 1, email: 'cuong@cuongthai.com', role: 'ADMIN', isPro: true },
         nodeStates: { client: 'success', protected: 'success' },
@@ -257,8 +266,8 @@ export const authScenario: Scenario = {
       packetLabel: 'user row',
       title: { vi: 'Nhận bản ghi người dùng', en: 'Receive the user row' },
       detail: {
-        vi: 'passwordHash có dạng $2b$12$… — trong đó 12 là "cost factor", nghĩa là 2¹² vòng lặp. Con số này cố tình làm bcrypt CHẬM: chậm với bạn 200ms, nhưng chậm với kẻ dò mật khẩu hàng triệu lần thì thành bức tường.',
-        en: 'The hash looks like $2b$12$… where 12 is the cost factor, i.e. 2¹² rounds. That number makes bcrypt deliberately SLOW: 200ms of inconvenience for you, a wall for someone trying millions of guesses.',
+        vi: 'passwordHash có dạng $2b$12$… — 12 là “cost factor”: bcrypt chạy 2¹² vòng của bước khoá tốn kém (expensive key setup), nên mỗi lần thử tốn thời gian có chủ đích (~200ms là con số minh hoạ, tuỳ máy). Điều này làm chậm việc DÒ NGOẠI TUYẾN khi CSDL bị lộ: kẻ tấn công phải băm thử từng mật khẩu đoán, rất tốn kém với mật khẩu mạnh — nhưng mật khẩu YẾU/phổ biến vẫn bị đoán ra. bcrypt cũng chỉ dùng 72 byte đầu của mật khẩu. OWASP Password Storage Cheat Sheet hiện ưu tiên Argon2id, bcrypt (cost ≥ 10) vẫn chấp nhận được cho hệ thống cũ.',
+        en: 'passwordHash looks like $2b$12$… — 12 is the “cost factor”: bcrypt runs 2¹² rounds of its expensive key setup, so each guess deliberately costs time (~200ms is illustrative, hardware-dependent). This slows OFFLINE GUESSING after a database leak: an attacker must hash each guess, which is very costly for strong passwords — but WEAK/common passwords are still found. bcrypt also only uses the first 72 bytes of the password. The OWASP Password Storage Cheat Sheet currently prefers Argon2id; bcrypt (cost ≥ 10) remains acceptable for legacy systems.',
       },
       payload: { id: 1, email: 'cuong@cuongthai.com', password_hash: '$2b$12$Kx9…', role: 'ADMIN' },
       nodeStates: { db: 'success', api: 'processing' },
@@ -273,8 +282,8 @@ export const authScenario: Scenario = {
       packetLabel: 'bcrypt.compare',
       title: { vi: 'So khớp mật khẩu bằng bcrypt', en: 'Compare the password with bcrypt' },
       detail: {
-        vi: 'bcrypt.compare băm lại mật khẩu vừa nhập với ĐÚNG salt lấy từ hash đã lưu, rồi so sánh. Không có phép "giải mã" nào ở đây — hàm băm là một chiều, đó chính là điều khiến rò rỉ CSDL không đồng nghĩa với rò rỉ mật khẩu.',
-        en: 'bcrypt.compare re-hashes the submitted password with the SAME salt extracted from the stored hash, then compares. Nothing is ever "decrypted" — hashing is one-way, which is why a database leak is not automatically a password leak.',
+        vi: 'bcrypt.compare băm lại mật khẩu vừa nhập với ĐÚNG salt và cost lấy từ hash đã lưu, rồi so sánh. Không có phép “giải mã” — hàm băm là một chiều. Vì vậy rò rỉ CSDL không TỰ ĐỘNG đồng nghĩa với rò rỉ mật khẩu; nhưng kẻ có hash vẫn có thể dò ngoại tuyến, và mật khẩu yếu hoặc dùng lại ở nơi khác vẫn nguy hiểm. Rò rỉ vẫn phải xử lý như sự cố: buộc đổi mật khẩu, thu hồi phiên.',
+        en: 'bcrypt.compare re-hashes the submitted password with the SAME salt and cost taken from the stored hash, then compares. There is no “decryption” — hashing is one-way. So a database leak does not AUTOMATICALLY mean leaked passwords; but whoever holds the hashes can still guess offline, and weak or reused passwords remain at risk. A leak must still be handled as an incident: force resets, revoke sessions.',
       },
       nodeStates: { auth: 'processing' },
       sfx: 'click',
@@ -346,8 +355,8 @@ export const authScenario: Scenario = {
       latencyMs: 208,
       title: { vi: 'Mật khẩu khớp — ký JWT', en: 'Password matches — sign the JWT' },
       detail: {
-        vi: 'Token gồm ba phần ngăn bởi dấu chấm: header (thuật toán), payload (dữ liệu), signature (chữ ký). Điểm sống còn phải nhắc: payload chỉ được ENCODE base64url chứ KHÔNG mã hoá — ai cũng đọc được. Đừng bao giờ nhét dữ liệu nhạy cảm vào đó. Chữ ký không giấu nội dung, nó chỉ chứng minh nội dung chưa bị sửa.',
-        en: 'The token has three dot-separated parts: header (algorithm), payload (claims), signature. The critical point to stress: the payload is merely base64url ENCODED, not encrypted — anyone can read it. Never put secrets there. The signature does not hide the content; it only proves the content was not altered.',
+        vi: 'Token (JWS dạng compact) gồm ba phần ngăn bởi dấu chấm: header (thuật toán), payload (claims), signature. Payload chỉ ENCODE base64url, KHÔNG mã hoá — ai cũng đọc được, đừng nhét dữ liệu nhạy cảm. Chữ ký chỉ chứng minh nội dung chưa bị sửa. Khi XÁC MINH (RFC 8725 — JWT Best Current Practices), server phải: cố định thuật toán cho phép (vd. chỉ HS256, từ chối `alg: none` và nhầm lẫn HS/RS), dùng đúng khoá, kiểm `exp`/`nbf`, và kiểm `iss`/`aud` nếu có nhiều bên phát/nhận token. Khoá HS256 phải là bí mật dài, ngẫu nhiên.',
+        en: 'The token (compact JWS) has three dot-separated parts: header (algorithm), payload (claims), signature. The payload is only base64url ENCODED, NOT encrypted — anyone can read it; keep sensitive data out. The signature only proves the content was not altered. When VERIFYING (RFC 8725 — JWT Best Current Practices), the server must: pin the allowed algorithm (e.g. only HS256, reject `alg: none` and HS/RS confusion), use the right key, check `exp`/`nbf`, and check `iss`/`aud` when several parties issue/consume tokens. An HS256 key must be a long random secret.',
       },
       payload: JWT_PAYLOAD,
       // Tắt đèn Users DB ngay tại đây. Từ bước này trở đi bài giảng khẳng
@@ -392,11 +401,11 @@ export const authScenario: Scenario = {
       detail: {
         vi:
           store === 'cookie'
-            ? 'httpOnly nghĩa là document.cookie KHÔNG đọc được — một lỗ hổng XSS cũng không lấy được token. Secure bắt buộc HTTPS. SameSite=Lax chặn phần lớn CSRF. Đây là lựa chọn mặc định đúng cho ứng dụng web.'
+            ? 'HttpOnly nghĩa là JavaScript (document.cookie) KHÔNG đọc được cookie — XSS không ĐÁNH CẮP được token. Nhưng XSS vẫn nguy hiểm: script độc chạy ngay trên trang vẫn GỬI request thay người dùng (trình duyệt tự đính cookie). Secure: chỉ gửi qua HTTPS. SameSite=Lax: không gửi cookie ở request cross-site kiểu POST/iframe/fetch, nhưng VẪN gửi khi người dùng bấm link điều hướng cấp cao (GET) — nên GET không được đổi trạng thái; nó giảm nhiều CSRF nhưng không thay hẳn token CSRF/kiểm Origin cho thao tác nhạy cảm (MDN Set-Cookie). Với SPA và API cùng site, đây là lựa chọn mặc định hợp lý.'
             : 'Lưu ở localStorage nghĩa là BẤT KỲ đoạn JavaScript nào trên trang cũng đọc được token — kể cả script của thư viện quảng cáo bị chèn mã độc. Một lỗ hổng XSS duy nhất là mất toàn bộ phiên đăng nhập. Chỉ nên dùng khi thực sự không có cookie (ví dụ app native gọi API khác domain).',
         en:
           store === 'cookie'
-            ? 'httpOnly means document.cookie cannot read it — even an XSS hole cannot exfiltrate the token. Secure forces HTTPS. SameSite=Lax stops most CSRF. This is the correct default for a web app.'
+            ? 'HttpOnly means JavaScript (document.cookie) cannot read the cookie — XSS cannot STEAL the token. But XSS is still dangerous: a malicious script on the page can still SEND requests as the user (the browser attaches the cookie). Secure: sent over HTTPS only. SameSite=Lax: not sent on cross-site POST/iframe/fetch, but STILL sent on top-level link navigations (GET) — so GET must not change state; it reduces much CSRF but does not fully replace CSRF tokens/Origin checks for sensitive actions (MDN Set-Cookie). For a same-site SPA and API, this is a sensible default.'
             : 'localStorage means ANY JavaScript on the page can read the token — including a compromised third-party ad script. A single XSS hole costs you every session. Only reach for it when cookies genuinely are not available (a native app hitting a cross-origin API).',
       },
       headers:
@@ -423,11 +432,11 @@ export const authScenario: Scenario = {
       detail: {
         vi:
           store === 'cookie'
-            ? 'Trình duyệt TỰ ĐỘNG đính cookie vào mọi request cùng domain — frontend không phải viết một dòng nào. Tiện lợi này chính là lý do CSRF tồn tại, và cũng là lý do cần SameSite.'
+            ? 'Trình duyệt TỰ đính cookie khi request khớp ĐIỀU KIỆN của cookie: Domain/host, Path, chưa hết hạn (Max-Age/Expires), Secure ⇒ chỉ HTTPS, SameSite cho phép trong ngữ cảnh đó; với fetch/axios gọi khác origin còn cần `credentials: \'include\'`/`withCredentials` VÀ server trả CORS `Access-Control-Allow-Credentials`. Tiện lợi “tự đính” chính là lý do CSRF tồn tại, và lý do cần SameSite.'
             : 'Frontend phải tự gắn header Authorization: Bearer <token> ở mỗi lần gọi, thường thông qua một axios interceptor dùng chung.',
         en:
           store === 'cookie'
-            ? 'The browser attaches the cookie AUTOMATICALLY to every same-site request — the frontend writes no code at all. That convenience is precisely why CSRF exists, and why SameSite matters.'
+            ? 'The browser attaches the cookie automatically when the request MATCHES the cookie’s conditions: Domain/host, Path, not expired (Max-Age/Expires), Secure ⇒ HTTPS only, SameSite allows it in that context; cross-origin fetch/axios also needs `credentials: \'include\'`/`withCredentials` AND a CORS `Access-Control-Allow-Credentials` response. That “automatic” convenience is why CSRF exists, and why SameSite matters.'
             : 'The frontend must attach Authorization: Bearer <token> itself on every call, usually through one shared axios interceptor.',
       },
       headers: store === 'cookie' ? { Cookie: 'backend_token=eyJ…' } : { Authorization: 'Bearer eyJ…' },
@@ -443,8 +452,8 @@ export const authScenario: Scenario = {
       latencyMs: 1,
       title: { vi: 'Xác minh chữ ký — 0 lần truy vấn CSDL', en: 'Verify the signature — 0 database queries' },
       detail: {
-        vi: 'Hãy nhìn kỹ sơ đồ: KHÔNG có mũi tên nào đi xuống CSDL người dùng ở bước này. Server chỉ cần khoá bí mật để kiểm chữ ký, mất khoảng 0,1ms. Đó là toàn bộ ý nghĩa của "stateless" và là lý do JWT mở rộng theo chiều ngang dễ dàng — thêm bao nhiêu server cũng không cần chia sẻ bộ nhớ phiên.',
-        en: 'Look carefully at the diagram: NO arrow reaches the users table in this step. The server only needs the secret to check the signature, roughly 0.1ms. That is the whole meaning of "stateless" and why JWT scales horizontally so easily — add as many servers as you like, none of them need a shared session store.',
+        vi: 'Nhìn sơ đồ: bước này KHÔNG có mũi tên xuống CSDL người dùng. Server kiểm chữ ký bằng khoá + kiểm thuật toán/`exp` (khoảng 0,1ms, con số minh hoạ). Đó là ý nghĩa của “stateless” và lý do JWT dễ mở rộng ngang. Cái giá: KHÔNG thu hồi được token trước hạn nếu chỉ kiểm chữ ký — đăng xuất, bị khoá tài khoản hay đổi mật khẩu đều không làm token cũ chết. Muốn thu hồi phải thêm trạng thái: thời hạn ngắn + refresh có kiểm CSDL, danh sách chặn theo `jti`, hoặc số phiên bản token lưu trong CSDL (đánh đổi lại một lần truy vấn).',
+        en: 'Look at the diagram: this step has NO arrow down to the users database. The server checks the signature with the key plus the algorithm/`exp` (about 0.1ms, illustrative). That is what “stateless” means and why JWT scales horizontally. The price: a token CANNOT be revoked before expiry if you only check the signature — logout, account lock or password change do not kill old tokens. Revocation needs state: short lifetimes + a refresh that re-checks the DB, a `jti` denylist, or a token version stored in the DB (trading back one query).',
       },
       payload: JWT_PAYLOAD,
       nodeStates: { protected: 'success' },

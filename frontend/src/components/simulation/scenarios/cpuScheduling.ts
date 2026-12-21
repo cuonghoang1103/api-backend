@@ -9,10 +9,21 @@
  *
  *   P1 cần 24ms · P2 cần 3ms · P3 cần 3ms · P4 cần 6ms   (cùng tới lúc t=0)
  *
- *   FCFS  — ai tới trước chạy trước. Chờ trung bình 17,25ms.
- *   SJF   — việc ngắn chạy trước. Chờ trung bình 5,25ms — tốt nhất có thể.
- *   RR    — mỗi tiến trình 4ms rồi nhường. Chờ lâu hơn SJF, nhưng KHÔNG ai
- *           phải đợi 24ms mới được đụng CPU lần đầu.
+ *   FCFS  — ai tới trước chạy trước. Chờ trung bình (0+24+27+30)/4 = 20,25ms.
+ *   SJF   — việc ngắn chạy trước. Chờ trung bình (0+3+6+12)/4 = 5,25ms.
+ *   RR    — lượng tử TỐI ĐA 4ms. Lịch: P1 0–4 · P2 4–7 · P3 7–10 · P4 10–14 ·
+ *           P1 14–18 · P4 18–20 · P1 20–36. Tổng thời gian chờ 12/4/7/14 →
+ *           TB 9,25ms; thời gian đáp ứng lần đầu 0/4/7/10 → TB 5,25ms.
+ *
+ * ĐÍNH CHÍNH 21/12/2026: bản trước ghi FCFS 17,25ms ở tiêu đề, dòng thời gian,
+ * thẻ danh mục và phép so sánh SJF — sai số học (đúng là 20,25). Cột "chờ" của
+ * RR trộn hai định nghĩa (P1 = 20 là phần việc CÒN LẠI, không phải thời gian
+ * chờ). Số liệu nay khớp với `cpuScheduling.test.ts` (tính lại từ lịch).
+ *
+ * Giả định của cả ba nhánh (ghi trong khung mã): cùng tới t = 0, biết trước
+ * CPU burst, một lõi, KHÔNG tính chi phí chuyển ngữ cảnh. Nguồn: OSTEP
+ * (Arpaci-Dusseau, v1.10) ch.7 "Scheduling: Introduction"; Silberschatz,
+ * Operating System Concepts 10e §5.3.
  *
  * Bài học không phải "SJF thắng". Bài học là ba thuật toán tối ưu ba thứ khác
  * nhau — thời gian chờ, tính công bằng, và độ đáp ứng — và bạn không thể có cả
@@ -31,7 +42,11 @@ const CODE = [
   '  P3   cần  3 ms   (di chuột)',
   '  P4   cần  6 ms   (tải mạng)',
   '',
-  '// Thời gian CHỜ = lúc bắt đầu chạy − lúc tới',
+  '// Giả định: cùng tới t=0 · biết trước thời lượng',
+  '//   · 1 lõi · bỏ qua chi phí chuyển ngữ cảnh',
+  '// Thời gian CHỜ = tổng thời gian nằm ở hàng sẵn sàng',
+  '//   = lúc xong − lúc tới − thời gian chạy',
+  '//   (không ngắt: = lúc bắt đầu − lúc tới)',
 ];
 
 const PANELS: PanelSpec[] = [
@@ -43,19 +58,19 @@ const PANELS: PanelSpec[] = [
     x: 0,
     y: 0,
     w: 470,
-    h: 244,
+    h: 292,
     lines: CODE,
   },
   {
     id: 'chart',
     kind: 'chart',
     mode: 'bar',
-    title: { vi: 'Thời gian chờ của từng tiến trình (ms)', en: 'Waiting time per process (ms)' },
+    title: { vi: 'Tổng thời gian chờ của từng tiến trình (ms)', en: 'Total waiting time per process (ms)' },
     hint: { vi: 'càng thấp càng tốt', en: 'lower is better' },
     x: 0,
-    y: 256,
+    y: 304,
     w: 470,
-    h: 304,
+    h: 256,
     accent: '#f59e0b',
     max: 33,
     unit: 'ms',
@@ -128,8 +143,8 @@ function buildFcfs(): SimStep[] {
     'queue',
     { vi: 'Ai tới trước chạy trước — đơn giản nhất có thể', en: 'First come, first served — as simple as it gets' },
     {
-      vi: 'Một hàng đợi, lấy từ đầu, chạy tới khi xong rồi mới lấy tiếp. Không cần biết tiến trình cần bao lâu, không cần đồng hồ ngắt quãng. Đây là thuật toán mà ai cũng nghĩ ra đầu tiên, và nó công bằng theo nghĩa "không ai bị chen".',
-      en: 'One queue, take from the head, run to completion, then take the next. No need to know how long anything will take, no timer interrupts required. This is the algorithm everyone invents first, and it is fair in the sense that nobody gets cut in line.',
+      vi: 'Tiến trình = một chương trình đang chạy; "burst" = đoạn nó cần CPU liên tục. Một hàng đợi sẵn sàng, lấy từ đầu, chạy tới khi xong rồi mới lấy tiếp (không ngắt giữa chừng). Không cần biết tiến trình cần bao lâu, không cần đồng hồ ngắt theo lượng tử. Công bằng theo nghĩa "không ai bị chen". Ví dụ giả định cả bốn cùng tới lúc t = 0, theo thứ tự P1 P2 P3 P4.',
+      en: 'A process is a running program; a "burst" is the stretch it needs the CPU for. One ready queue, take from the head, run to completion, then take the next (no preemption). No need to know durations, no time-slice timer. Fair in the sense that nobody cuts in line. The example assumes all four arrive at t = 0 in the order P1 P2 P3 P4.',
     },
     2600,
     [lines([3, 4, 5, 6]), ...QUEUE(['P1 · 24ms', 'P2 · 3ms', 'P3 · 3ms', 'P4 · 6ms']), out('hàng đợi: P1 P2 P3 P4', 'muted')],
@@ -157,8 +172,8 @@ function buildFcfs(): SimStep[] {
     'convoy',
     { vi: 'Hiệu ứng đoàn xe: việc ngắn kẹt sau việc dài', en: 'The convoy effect: short jobs stuck behind a long one' },
     {
-      vi: 'P2 chỉ cần 3ms nhưng phải chờ 24ms mới tới lượt. P3 chờ 27ms cho một việc 3ms. Giống như xếp hàng siêu thị sau một xe đầy ắp trong khi bạn chỉ cầm một hộp sữa — thời gian chờ chẳng liên quan gì tới việc bạn cần bao lâu.',
-      en: 'P2 needs only 3ms but waits 24ms for its turn. P3 waits 27ms for 3ms of work. Like queuing behind a full trolley while holding one carton of milk — your wait has nothing to do with how long you actually need.',
+      vi: 'P2 chỉ cần 3ms nhưng phải chờ 24ms mới tới lượt (chạy 24 → 27). Sau đó P3 chờ 27ms cho một việc 3ms, P4 chờ 30ms. Giống như xếp hàng siêu thị sau một xe đầy ắp trong khi bạn chỉ cầm một hộp sữa — thời gian chờ chẳng liên quan gì tới việc bạn cần bao lâu.',
+      en: 'P2 needs only 3ms but waits 24ms for its turn (runs 24 → 27). Then P3 waits 27ms for 3ms of work, P4 waits 30ms. Like queuing behind a full trolley while holding one carton of milk — your wait has nothing to do with how long you actually need.',
     },
     3100,
     [
@@ -179,10 +194,10 @@ function buildFcfs(): SimStep[] {
 
   push(
     'total',
-    { vi: 'Chờ trung bình 17,25ms', en: 'Average wait: 17.25ms' },
+    { vi: 'Chờ trung bình 20,25ms', en: 'Average wait: 20.25ms' },
     {
-      vi: '0 + 24 + 27 + 30, chia bốn. Con số này tệ không phải vì CPU chậm — tổng công việc vẫn đúng 36ms — mà vì THỨ TỰ chọn sai. Cùng bấy nhiêu việc, xếp khác đi là ra con số khác hẳn.',
-      en: '0 + 24 + 27 + 30, divided by four. This number is bad not because the CPU is slow — the total work is still exactly 36ms — but because the ORDER was wrong. The same work, arranged differently, gives a very different number.',
+      vi: '(0 + 24 + 27 + 30) ÷ 4 = 81 ÷ 4 = 20,25ms. Con số này tệ không phải vì CPU chậm — tổng công việc vẫn đúng 36ms — mà vì THỨ TỰ phục vụ. Cùng bấy nhiêu việc, xếp khác đi là ra con số khác hẳn (xem nhánh SJF).',
+      en: '(0 + 24 + 27 + 30) ÷ 4 = 81 ÷ 4 = 20.25ms. This number is bad not because the CPU is slow — the total work is still exactly 36ms — but because of the serving ORDER. The same work, arranged differently, gives a very different number (see the SJF branch).',
     },
     3000,
     [
@@ -190,7 +205,7 @@ function buildFcfs(): SimStep[] {
       put('done', 'd2', 'P3 · P4', 'xong lúc 30 và 36ms', 'muted'),
       bar('P3', 27, '27 ms', 'err'),
       bar('P4', 30, '30 ms', 'err'),
-      out('chờ trung bình: (0+24+27+30)/4 = 17,25ms', 'err'),
+      out('chờ trung bình: (0+24+27+30)/4 = 20,25ms', 'err'),
     ],
     { sfx: 'error' }
   );
@@ -199,8 +214,8 @@ function buildFcfs(): SimStep[] {
     'where',
     { vi: 'Nhưng FCFS không hề vô dụng', en: 'Yet FCFS is far from useless' },
     {
-      vi: 'Nó không tốn chi phí chuyển đổi, không cần đoán trước thời lượng, và không bao giờ bỏ đói ai. Với hàng đợi công việc nền — xử lý ảnh, gửi email hàng loạt — nơi không ai ngồi chờ trước màn hình, FCFS vừa đủ và đơn giản nhất. Nó chỉ sai chỗ khi có người đang chờ phản hồi.',
-      en: 'It costs nothing in switching, needs no estimate of duration, and never starves anyone. For background job queues — image processing, bulk email — where nobody sits watching a screen, FCFS is sufficient and the simplest thing that works. It is only wrong when a human is waiting for a response.',
+      vi: 'Nó không ngắt theo lượng tử nên chỉ chuyển ngữ cảnh khi một việc xong (ở đây 3 lần — vẫn tốn, chỉ ít hơn RR), không cần đoán trước thời lượng, và không bỏ đói ai MIỄN LÀ mọi việc phía trước đều kết thúc (một việc lặp vô hạn sẽ chặn cả hàng). Với hàng đợi công việc nền — xử lý ảnh, gửi email hàng loạt — nơi không ai ngồi chờ trước màn hình, FCFS thường đủ dùng. Nó chỉ sai chỗ khi có người đang chờ phản hồi.',
+      en: 'It never preempts on a time slice, so it only context-switches when a job finishes (3 times here — still a cost, just fewer than RR), needs no duration estimate, and starves nobody PROVIDED every job ahead eventually finishes (one infinite loop blocks the whole queue). For background job queues — image processing, bulk email — where nobody watches a screen, FCFS is often enough. It is only wrong when a human is waiting for a response.',
     },
     2900,
     [lines([])],
@@ -251,8 +266,8 @@ function buildSjf(): SimStep[] {
     'optimal',
     { vi: 'Chờ trung bình 5,25ms — và đây là con số TỐI ƯU', en: 'Average wait 5.25ms — and this is PROVABLY optimal' },
     {
-      vi: 'Từ 17,25 xuống 5,25, giảm hơn ba lần, mà không thêm một chút phần cứng nào. Hơn nữa đây là điều đã chứng minh được: không thuật toán nào cho thời gian chờ trung bình thấp hơn SJF với cùng bộ tiến trình. Nghe như đã xong chuyện — nhưng chưa.',
-      en: 'From 17.25 down to 5.25, a threefold cut, without adding any hardware. Moreover this is a proven result: no algorithm achieves a lower average wait than SJF for a given set of processes. It sounds like the matter is settled — it is not.',
+      vi: '(0 + 3 + 6 + 12) ÷ 4 = 5,25ms. Từ 20,25 (FCFS) xuống 5,25 — giảm gần bốn lần — mà không thêm phần cứng nào. Đây là kết quả chứng minh được, NHƯNG trong đúng các giả định của ví dụ: mọi việc sẵn sàng cùng lúc, biết trước thời lượng, một lõi, bỏ qua chi phí chuyển đổi, mục tiêu là thời gian chờ TRUNG BÌNH. Đổi một giả định (việc tới rải rác, có ngắt) là phải xét lại. Nghe như đã xong chuyện — nhưng chưa.',
+      en: '(0 + 3 + 6 + 12) ÷ 4 = 5.25ms. From 20.25 (FCFS) down to 5.25 — nearly a fourfold cut — without any extra hardware. This is provably optimal, BUT only under the example’s assumptions: all jobs ready at once, durations known, one core, switching cost ignored, and the goal is AVERAGE waiting time. Change one assumption (staggered arrivals, preemption) and it must be re-examined. It sounds settled — it is not.',
     },
     3000,
     [bar('P1', 12, '12 ms', 'warn'), out('chờ trung bình: (0+3+6+12)/4 = 5,25ms  ← tối ưu', 'ok')],
@@ -293,66 +308,106 @@ function buildRr(): SimStep[] {
 
   push(
     'quantum',
-    { vi: 'Chia thời gian: mỗi tiến trình được 4ms rồi nhường', en: 'Time slicing: 4ms each, then hand over' },
+    { vi: 'Chia thời gian: mỗi lượt TỐI ĐA 4ms rồi nhường', en: 'Time slicing: at most 4ms per turn, then hand over' },
     {
-      vi: 'Một đồng hồ ngắt quãng cứ 4ms lại cắt ngang tiến trình đang chạy, đẩy nó xuống cuối hàng và gọi người kế tiếp. Không cần biết ai cần bao lâu — đây là điểm khác biệt lớn với SJF, và là lý do RR dùng được trong thực tế.',
-      en: 'A timer interrupt every 4ms cuts off whoever is running, sends them to the back of the queue and calls the next. No knowledge of durations is required — the crucial difference from SJF, and why RR is actually usable.',
+      vi: 'Lượng tử (quantum) = khoảng thời gian TỐI ĐA một tiến trình được giữ CPU mỗi lượt. Đồng hồ ngắt (timer interrupt) cắt ngang tiến trình đang chạy khi hết 4ms, đẩy nó về cuối hàng và gọi người kế tiếp; việc nào xong sớm hơn 4ms thì nhường ngay. Không cần biết ai cần bao lâu — khác biệt lớn với SJF, và là lý do RR dùng được trong thực tế.',
+      en: 'The quantum is the MAXIMUM time a process may hold the CPU per turn. A timer interrupt cuts off whoever is running after 4ms, sends it to the back of the queue and calls the next; a job that finishes in under 4ms yields at once. No knowledge of durations is required — the big difference from SJF, and why RR is actually usable.',
     },
     2800,
-    [lines([3, 4, 5, 6]), ...QUEUE(['P1', 'P2', 'P3', 'P4']), out('lượng tử = 4ms · đồng hồ cắt ngang', 'info')],
+    [lines([3, 4, 5, 6]), ...QUEUE(['P1 · 24', 'P2 · 3', 'P3 · 3', 'P4 · 6']), out('lượng tử tối đa = 4ms · hết giờ thì đồng hồ cắt ngang', 'info')],
     { sfx: 'click' }
   );
 
   push(
     'rotate',
-    { vi: 'P1 chạy 4ms rồi bị cắt, dù chưa xong', en: 'P1 runs 4ms and is cut off, unfinished' },
+    { vi: 'P1 chạy 4ms rồi bị cắt; P2 chỉ cần 3ms nên nhường sớm', en: 'P1 runs 4ms and is cut off; P2 needs only 3ms and yields early' },
     {
-      vi: 'Đây là điểm mấu chốt: RR cắt ngang giữa chừng. P1 mới làm được 4/24 công việc đã phải nhường. Nó sẽ quay lại, nhưng phải xếp cuối hàng. Nhờ vậy P2 chỉ chờ 4ms là được đụng CPU — thay vì 24ms như FCFS.',
-      en: 'This is the crux: RR preempts. P1 has done only 4 of its 24ms and must yield. It will return, but at the back of the queue. As a result P2 touches the CPU after only 4ms of waiting — instead of 24 under FCFS.',
+      vi: 'P1 mới làm được 4/24ms đã phải nhường và xếp xuống cuối hàng (còn 20ms). P2 được chạy lúc t = 4 — thay vì 24 như FCFS — và xong lúc 7, chưa dùng hết lượng tử.',
+      en: 'P1 has done only 4 of its 24ms when it must yield and go to the back of the queue (20ms left). P2 starts at t = 4 — instead of 24 under FCFS — and finishes at 7, without using its whole quantum.',
     },
     3000,
     [
+      wipe('ready'),
+      put('ready', 'x3', 'P3 · 3', '', 'muted'),
+      put('ready', 'x4', 'P4 · 6', '', 'muted'),
+      put('ready', 'x2', 'P1 · còn 20', 'về cuối hàng lúc t=4', 'warn'),
       wipe('run'),
       put('run', 'x1', 'P2', 'chạy 4 → 7ms', 'ok'),
-      put('ready', 'x2', 'P1 (còn 20ms)', 'về cuối hàng', 'warn'),
-      bar('P2', 4, '4 ms', 'ok'),
-      out('t=0-4 P1 · t=4 cắt ngang → P2 chạy', 'ok'),
+      out('t=0-4  P1 (bị cắt, còn 20)', 'warn'),
+      out('t=4-7  P2 ✓ xong sớm', 'ok'),
     ],
     { sfx: 'swoosh' }
   );
 
   push(
-    'responsive',
-    { vi: 'Không ai phải chờ quá 12ms để được đụng CPU lần đầu', en: 'Nobody waits more than 12ms for their first slice' },
+    'round1',
+    { vi: 'Hết vòng đầu: P3 xong, P4 bị cắt còn 2ms', en: 'End of round one: P3 done, P4 cut with 2ms left' },
     {
-      vi: 'Đây là thứ RR tối ưu, và nó KHÁC với thời gian chờ trung bình. Với bốn tiến trình và lượng tử 4ms, chờ tối đa để được chạy lần đầu là 3 × 4 = 12ms. Con số này không phụ thuộc việc P1 cần 24ms hay 24 giây — đó chính là điều làm cho máy "mượt".',
-      en: 'This is what RR optimises, and it differs from average waiting time. With four processes and a 4ms quantum, the worst wait for a first slice is 3 × 4 = 12ms. That figure does not depend on whether P1 needs 24ms or 24 seconds — which is exactly what makes a machine feel smooth.',
+      vi: 'P3 chạy 7 → 10 và xong. P4 chạy 10 → 14, hết lượng tử khi còn 2ms nên về cuối hàng, sau P1. Hàng sẵn sàng lúc t = 14: P1 (còn 20ms), P4 (còn 2ms).',
+      en: 'P3 runs 7 → 10 and finishes. P4 runs 10 → 14, uses up its quantum with 2ms left and goes to the back, behind P1. Ready queue at t = 14: P1 (20ms left), P4 (2ms left).',
     },
-    3100,
+    3000,
     [
-      bar('P3', 7, '7 ms', 'ok'),
-      bar('P4', 10, '10 ms', 'ok'),
-      bar('P1', 20, '20 ms', 'warn'),
-      out('chờ lần đầu tối đa: 3 × 4 = 12ms · không đổi theo độ dài việc', 'ok'),
+      wipe('ready'),
+      put('ready', 'y1', 'P1 · còn 20', '', 'warn'),
+      put('ready', 'y2', 'P4 · còn 2', 'bị cắt lúc t=14', 'warn'),
+      wipe('run'),
+      put('done', 'y3', 'P2 · P3', 'xong lúc 7 và 10ms', 'muted'),
+      out('t=7-10  P3 ✓', 'ok'),
+      out('t=10-14 P4 (bị cắt, còn 2)', 'warn'),
     ],
+    { sfx: 'swoosh' }
+  );
+
+  push(
+    'finish',
+    { vi: 'Lịch đầy đủ — và tổng thời gian chờ của từng tiến trình', en: 'The full schedule — and each process’s total waiting time' },
+    {
+      vi: 'P1 14 → 18, P4 18 → 20 (xong), P1 20 → 36 (xong; không còn ai chờ nên chạy liền các lượt). Tổng thời gian chờ = lúc xong − thời gian chạy: P1 36 − 24 = 12, P2 7 − 3 = 4, P3 10 − 3 = 7, P4 20 − 6 = 14 → trung bình 37 ÷ 4 = 9,25ms. Tệ hơn SJF (5,25), tốt hơn FCFS (20,25).',
+      en: 'P1 14 → 18, P4 18 → 20 (done), P1 20 → 36 (done; nobody else is waiting, so its turns run back to back). Total waiting = finish − run time: P1 36 − 24 = 12, P2 7 − 3 = 4, P3 10 − 3 = 7, P4 20 − 6 = 14 → average 37 ÷ 4 = 9.25ms. Worse than SJF (5.25), better than FCFS (20.25).',
+    },
+    3300,
+    [
+      wipe('ready'),
+      wipe('run'),
+      put('done', 'z1', 'P4 · P1', 'xong lúc 20 và 36ms', 'muted'),
+      bar('P1', 12, '12 ms', 'warn'),
+      bar('P2', 4, '4 ms', 'ok'),
+      bar('P3', 7, '7 ms', 'ok'),
+      bar('P4', 14, '14 ms', 'warn'),
+      out('t=14-18 P1 · t=18-20 P4 ✓ · t=20-36 P1 ✓', 'info'),
+      out('chờ TB: (12+4+7+14)/4 = 9,25ms', 'warn'),
+    ],
+    { sfx: 'success' }
+  );
+
+  push(
+    'responsive',
+    { vi: 'Thứ RR tối ưu: thời gian ĐÁP ỨNG lần đầu', en: 'What RR optimises: time to FIRST response' },
+    {
+      vi: 'Thời gian đáp ứng = lúc được chạy LẦN ĐẦU − lúc tới: P1 0, P2 4, P3 7, P4 10 → trung bình 5,25ms (FCFS: 20,25). Đây là thước đo KHÁC với tổng thời gian chờ ở biểu đồ. Với 4 tiến trình cùng tới và lượng tử 4ms, không ai phải chờ quá (4 − 1) × 4 = 12ms để được chạy lần đầu — dù P1 cần 24ms hay 24 giây. Giới hạn 12ms này chỉ đúng với giả định của ví dụ (4 tiến trình sẵn sàng, bỏ qua chi phí chuyển); ở đây P4 thực tế chờ 10ms vì P2, P3 xong sớm.',
+      en: 'Response time = time of FIRST run − arrival: P1 0, P2 4, P3 7, P4 10 → average 5.25ms (FCFS: 20.25). This is a DIFFERENT measure from the total waiting time in the chart. With 4 processes arriving together and a 4ms quantum, nobody waits more than (4 − 1) × 4 = 12ms for a first slice — whether P1 needs 24ms or 24 seconds. That 12ms bound holds only under the example’s assumptions (4 ready processes, no switching cost); here P4 actually waited 10ms because P2 and P3 finished early.',
+    },
+    3300,
+    [out('đáp ứng lần đầu: 0 / 4 / 7 / 10 → TB 5,25ms', 'ok'), out('trần lý thuyết ở ví dụ này: (n−1)×q = 12ms', 'info')],
     {
       sfx: 'ping',
       teachingNote: {
-        vi: 'Nhấn: RR tối ưu ĐỘ ĐÁP ỨNG, không phải thời gian chờ trung bình. Ba thuật toán, ba mục tiêu.',
-        en: 'Stress: RR optimises RESPONSIVENESS, not average wait. Three algorithms, three goals.',
+        vi: 'Nhấn: RR tối ưu ĐỘ ĐÁP ỨNG, không phải tổng thời gian chờ. Ba thuật toán, ba mục tiêu.',
+        en: 'Stress: RR optimises RESPONSIVENESS, not total waiting time. Three algorithms, three goals.',
       },
     }
   );
 
   push(
     'cost',
-    { vi: 'Cái giá: mỗi lần đổi tiến trình đều tốn tiền', en: 'The cost: every switch is paid for' },
+    { vi: 'Cái giá: mỗi lần đổi tiến trình đều tốn thời gian', en: 'The cost: every switch takes time' },
     {
-      vi: 'Chuyển ngữ cảnh phải cất toàn bộ thanh ghi, đổi bảng trang, và làm nguội cache lẫn TLB của tiến trình cũ. Khoảng 1–5 micro giây mỗi lần — nghe nhỏ, nhưng lượng tử càng ngắn thì càng đổi nhiều. Lượng tử 1ms mà chuyển mất 5µs là đốt 0,5% CPU chỉ để chuyển qua chuyển lại.',
-      en: 'A context switch must save every register, swap page tables, and leave the old process’s cache and TLB cold. Roughly 1–5 microseconds each — small, but a shorter quantum means more switches. A 1ms quantum with a 5µs switch burns 0.5% of the CPU purely on switching.',
+      vi: 'Ví dụ trên bỏ qua chi phí này. Thực tế chuyển ngữ cảnh phải cất/nạp thanh ghi, có thể đổi bảng trang, và tiến trình mới có thể gặp cache/TLB "nguội" (không phải lần nào cũng vậy). Cỡ vài micro giây mỗi lần là bậc độ lớn thường gặp, con số thật tuỳ CPU, hệ điều hành và tải — phải đo trên máy của bạn. Ở đây RR chuyển 6 lần, FCFS 3 lần. Lượng tử càng ngắn thì càng chuyển nhiều: ví dụ lượng tử 1ms, mỗi lần chuyển 5µs ≈ 0,5% CPU.',
+      en: 'The example above ignores this cost. In reality a context switch saves/restores registers, may switch page tables, and the incoming process may find the cache/TLB "cold" (not every time). A few microseconds per switch is a common order of magnitude; the real figure depends on CPU, OS and load — measure it on your machine. Here RR switches 6 times, FCFS 3 times. A shorter quantum means more switches: e.g. a 1ms quantum with a 5µs switch ≈ 0.5% of the CPU.',
     },
     3100,
-    [out('mỗi lần chuyển: cất thanh ghi + đổi bảng trang + cache nguội', 'warn'), out('~1–5µs · lượng tử càng ngắn càng tốn', 'warn')],
+    [out('chuyển ngữ cảnh: RR 6 lần · FCFS 3 lần (ví dụ này)', 'warn'), out('chi phí mỗi lần: vài µs · tuỳ máy, cần đo', 'warn')],
     { sfx: 'buzz' }
   );
 
@@ -360,11 +415,11 @@ function buildRr(): SimStep[] {
     'tune',
     { vi: 'Chọn lượng tử: quá dài thành FCFS, quá ngắn thành đốt CPU', en: 'Choosing the quantum: too long is FCFS, too short is burning CPU' },
     {
-      vi: 'Lượng tử lớn hơn mọi tiến trình thì RR thoái hoá thành FCFS. Lượng tử quá nhỏ thì phần lớn thời gian dành cho chuyển đổi. Linux thực tế không dùng lượng tử cố định mà tính động theo số tiến trình đang chạy và độ ưu tiên — nhưng nguyên lý đánh đổi vẫn y nguyên như vậy.',
-      en: 'A quantum larger than every process degenerates into FCFS. Too small and most time goes to switching. Linux does not use a fixed quantum at all but computes one dynamically from the number of runnable processes and their priorities — yet the trade-off is exactly the same.',
+      vi: 'Lượng tử lớn hơn mọi burst thì RR thoái hoá thành FCFS; quá nhỏ thì phần lớn thời gian dành cho chuyển đổi. Trên Linux, chính sách SCHED_RR (thời gian thực) có lượng tử cố định — xem bằng `sched_rr_get_interval()`. Còn tiến trình thường (SCHED_OTHER) dùng bộ lập lịch CFS, từ Linux 6.6 là EEVDF: không dùng một lượng tử cố định mà tính lát thời gian động theo số tiến trình chạy được và độ ưu tiên (nice). Đừng đánh đồng hai thứ — nhưng đánh đổi đáp ứng ↔ chi phí chuyển thì vẫn y nguyên.',
+      en: 'A quantum longer than every burst degenerates into FCFS; too short and most time goes to switching. On Linux the SCHED_RR (real-time) policy has a fixed quantum — read it with `sched_rr_get_interval()`. Ordinary processes (SCHED_OTHER) use CFS, EEVDF since Linux 6.6: no single fixed quantum, the time slice is computed dynamically from the number of runnable tasks and their nice values. Do not confuse the two — but the responsiveness ↔ switching-cost trade-off is the same.',
     },
     3000,
-    [out('lượng tử thực tế: 1–10ms · Linux tính động', 'info')],
+    [out('SCHED_RR: lượng tử cố định · SCHED_OTHER (CFS/EEVDF): lát động', 'info')],
     { sfx: 'blip' }
   );
 
@@ -372,11 +427,11 @@ function buildRr(): SimStep[] {
     'verdict',
     { vi: 'Ba thuật toán, ba mục tiêu khác nhau', en: 'Three algorithms, three different goals' },
     {
-      vi: 'FCFS tối ưu sự đơn giản — hợp hàng đợi công việc nền. SJF tối ưu thời gian chờ trung bình — hợp khi ước lượng được thời lượng, như hàng đợi lô. RR tối ưu độ đáp ứng — bắt buộc với máy có người ngồi trước màn hình. Không có cái nào "đúng" nói chung; câu hỏi luôn là bạn đang tối ưu cho ai.',
-      en: 'FCFS optimises simplicity — right for background job queues. SJF optimises average wait — right when durations are estimable, as in batch queues. RR optimises responsiveness — mandatory when a human is watching. None is right in general; the question is always who you are optimising for.',
+      vi: 'Cùng bốn tiến trình: FCFS chờ TB 20,25ms · SJF 5,25ms · RR 9,25ms (nhưng đáp ứng lần đầu TB 5,25ms). FCFS tối ưu sự đơn giản — hợp hàng đợi công việc nền. SJF tối ưu thời gian chờ trung bình — hợp khi ước lượng được thời lượng, như hàng đợi lô. RR tối ưu độ đáp ứng — quan trọng khi có người ngồi trước màn hình. Không có cái nào "đúng" nói chung; câu hỏi luôn là bạn đang tối ưu cho ai.',
+      en: 'Same four processes: FCFS averages 20.25ms of waiting · SJF 5.25ms · RR 9.25ms (but 5.25ms average first response). FCFS optimises simplicity — right for background job queues. SJF optimises average wait — right when durations can be estimated, as in batch queues. RR optimises responsiveness — what matters when a human is watching. None is right in general; the question is always who you are optimising for.',
     },
     3100,
-    [lines([])],
+    [lines([]), out('chờ TB: FCFS 20,25 · SJF 5,25 · RR 9,25 (đáp ứng 5,25)', 'info')],
     { sfx: 'lock' }
   );
 
@@ -387,12 +442,13 @@ export const cpuSchedulingScenario: Scenario = {
   id: 'cpu-scheduling',
   name: { vi: 'Lập lịch CPU — ai được chạy tiếp', en: 'CPU scheduling — who runs next' },
   tagline: {
-    vi: 'Cùng bốn tiến trình, cùng 36ms công việc: FCFS cho chờ trung bình 17,25ms còn SJF chỉ 5,25ms. Nhưng SJF cần biết trước thời lượng — thứ không ai biết — nên máy bạn đang dùng Round Robin.',
-    en: 'The same four processes, the same 36ms of work: FCFS averages 17.25ms of waiting, SJF only 5.25ms. But SJF needs to know durations in advance — which nobody does — so your machine runs Round Robin.',
+    vi: 'Cùng bốn tiến trình, cùng 36ms công việc: FCFS cho chờ trung bình 20,25ms, SJF chỉ 5,25ms, Round Robin 9,25ms nhưng đáp ứng nhanh nhất. SJF cần biết trước thời lượng — thứ hiếm khi biết được — nên máy tương tác chọn kiểu chia thời gian.',
+    en: 'The same four processes, the same 36ms of work: FCFS averages 20.25ms of waiting, SJF only 5.25ms, Round Robin 9.25ms but responds fastest. SJF needs durations in advance — rarely known — so interactive machines use time slicing.',
   },
   icon: Timer,
   accent: '#38bdf8',
   group: 'os',
+  keywords: ['fcfs', 'sjf', 'round robin', 'rr', 'scheduler', 'lap lich', 'tien trinh', 'process', 'gantt'],
   lesson: {
     course: 'operating-systems',
     subject: 'OSG202',
@@ -414,7 +470,7 @@ export const cpuSchedulingScenario: Scenario = {
           label: 'FCFS',
           fullLabel: 'Ai tới trước chạy trước',
           color: '#f43f5e',
-          hint: { vi: 'chờ TB 17,25ms · hiệu ứng đoàn xe', en: '17.25ms avg · convoy effect' },
+          hint: { vi: 'chờ TB 20,25ms · hiệu ứng đoàn xe', en: '20.25ms avg · convoy effect' },
         },
         {
           value: 'sjf',
@@ -426,9 +482,9 @@ export const cpuSchedulingScenario: Scenario = {
         {
           value: 'rr',
           label: 'Round Robin',
-          fullLabel: 'Mỗi tiến trình 4ms rồi nhường',
+          fullLabel: 'Mỗi lượt tối đa 4ms rồi nhường',
           color: '#38bdf8',
-          hint: { vi: 'chờ lần đầu tối đa 12ms', en: 'first slice within 12ms' },
+          hint: { vi: 'chờ TB 9,25ms · đáp ứng lần đầu ≤ 12ms', en: '9.25ms avg wait · first slice ≤ 12ms' },
         },
       ],
     },

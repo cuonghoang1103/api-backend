@@ -15,6 +15,17 @@
  *   - Bảng đầy dần thì va chạm tăng, nên phải nở ra và băm lại toàn bộ.
  *   - `equals` và `hashCode` phải nhất quán, nếu không đối tượng "biến mất"
  *     khỏi map dù nó vẫn nằm nguyên trong đó.
+ *
+ * ĐÍNH CHÍNH 21/12/2026 (kiểm bằng `node -e` theo công thức String.hashCode
+ * s[0]·31^(n−1) + … + s[n−1], số nguyên 32 bit): bản cũ ghi "Nam".hashCode()
+ * = 2420395 (sai — đúng là 78074) và cho "Lan" cùng ô 11 (sai — "Lan" = 76153,
+ * về ô 8 theo HashMap, ô 9 theo % 16). Nay dùng cặp va chạm THẬT "Nam"/"Hoa":
+ *   "Nam" = 78074 → HashMap.hash() = 78074 ^ (78074 >>> 16) = 78075 → & 15 = 11
+ *   "Hoa" = 72730 → 72730 ^ 1 = 72731 → & 15 = 11
+ * (chia dư thuần % 16 thì cả hai cùng ra 10 — vẫn va chạm.) Nguồn: Javadoc
+ * String.hashCode, mã nguồn java.util.HashMap (JDK 8–21: hash(), TREEIFY_THRESHOLD
+ * = 8, MIN_TREEIFY_CAPACITY = 64, resize() tách ô theo (hash & oldCap) chứ
+ * không gọi lại hashCode()).
  */
 
 import { Grid3x3 } from 'lucide-react';
@@ -24,24 +35,24 @@ import type { I18nText, Scenario, ScenarioOptions, SimStep } from '../types';
 const LOOKUP_CODE = [
   'map.put("Nam", 25);',
   '',
-  '// 1. băm khoá thành số',
-  '   "Nam".hashCode()  →  2420395',
+  '// 1. băm khoá thành số (String.hashCode)',
+  '   "Nam".hashCode()          →  78074',
+  '   trộn bit: 78074 ^ (78074 >>> 16) → 78075',
+  '// 2. ép về chỉ số ô (16 ô: & 15 giống % 16)',
+  '   78075 & 15                →  ô số 11',
   '',
-  '// 2. ép về chỉ số ô  (16 ô)',
-  '   2420395 % 16      →  ô số 11',
-  '',
-  '// 3. nhảy thẳng tới ô 11 — không dò ô nào khác',
+  '// 3. tới ô 11 — so khoá trong ô bằng equals()',
 ];
 
 const COLLIDE_CODE = [
-  'map.put("Nam", 25);   // → ô 11',
-  'map.put("Lan", 30);   // → ô 11  ❗ trùng ô',
+  'map.put("Nam", 25); // 78074 → ô 11',
+  'map.put("Hoa", 30); // 72730 → ô 11 ❗ trùng',
   '',
   '// Hai khoá khác nhau, cùng một ô.',
-  '// Không phải lỗi — là chuyện chắc chắn xảy ra.',
+  '// Không phải lỗi — chuyện phải lường trước.',
   '',
-  '// map.get("Lan"):',
-  '//   tới ô 11 → so từng khoá trong ô bằng equals()',
+  '// map.get("Hoa"):',
+  '//   tới ô 11 → so hash rồi so khoá trong ô bằng equals()',
 ];
 
 const panels = (opts: ScenarioOptions): PanelSpec[] => [
@@ -153,14 +164,14 @@ function buildLookup(): SimStep[] {
     'hash',
     { vi: 'Bước 1 — hàm băm biến khoá thành một con số', en: 'Step 1 — the hash function turns the key into a number' },
     {
-      vi: '`"Nam".hashCode()` nhai từng ký tự và trộn ra một số nguyên: 2420395. Hàm này phải THUẦN — cùng chuỗi luôn cho cùng số, mọi lúc — nếu không thì lần sau bạn sẽ đi tìm ở một chỗ khác với chỗ đã cất. Và nó phải trải đều: hai khoá gần giống nhau nên cho hai số cách xa nhau.',
-      en: 'The `"Nam".hashCode()` chews through each character and mixes out an integer: 2420395. This function must be PURE — the same string always yields the same number, every time — otherwise next time you would look somewhere other than where you stored it. And it must spread well: two similar keys should give two distant numbers.',
+      vi: 'KHOÁ (key) là thứ bạn dùng để tra, ở đây là chuỗi "Nam". `String.hashCode()` tính s[0]·31² + s[1]·31 + s[2] = 78·961 + 97·31 + 109 = 78074. Hàm này phải NHẤT QUÁN — cùng chuỗi luôn cho cùng số trong một lần chạy chương trình — nếu không lần sau bạn sẽ đi tìm ở chỗ khác chỗ đã cất. Tốt nhất là trải đều, nhưng không bắt buộc mọi khoá khác nhau phải ra số khác nhau. HashMap (Java 8+) còn trộn thêm 16 bit cao: 78074 ^ (78074 >>> 16) = 78075.',
+      en: 'The KEY is what you look up by — here the string "Nam". `String.hashCode()` computes s[0]·31² + s[1]·31 + s[2] = 78·961 + 97·31 + 109 = 78074. It must be CONSISTENT — the same string always gives the same number within a run — otherwise you would look somewhere other than where you stored it. Spreading well is desirable, but distinct keys are not required to get distinct numbers. HashMap (Java 8+) also mixes in the high 16 bits: 78074 ^ (78074 >>> 16) = 78075.',
     },
     3000,
     [
-      lines([3, 4]),
-      ...stepIn('hash', '"Nam" → 2420395', 'luôn ra cùng số này', 'ok'),
-      out('hashCode("Nam") = 2420395', 'info'),
+      lines([3, 4, 5]),
+      ...stepIn('hash', '"Nam" → 78074 → 78075', 'hashCode rồi trộn bit cao', 'ok'),
+      out('hashCode("Nam") = 78074 · hash() = 78075', 'info'),
     ],
     { sfx: 'blip' }
   );
@@ -169,13 +180,13 @@ function buildLookup(): SimStep[] {
     'index',
     { vi: 'Bước 2 — ép con số đó về một trong 16 ô', en: 'Step 2 — fold that number into one of 16 slots' },
     {
-      vi: 'Bảng chỉ có 16 ô, mà số băm thì cỡ hai triệu. Phép chia lấy dư kéo nó về khoảng hợp lệ: `2420395 % 16 = 11`. Đây là toàn bộ phép thuật — một phép chia dư, và bạn đã biết phải đi đâu, không cần nhìn vào ô nào khác.',
-      en: 'The table has only 16 slots while the hash is in the millions. A modulo folds it into range: `2420395 % 16 = 11`. That is the whole trick — one modulo, and you know exactly where to go without looking at any other slot.',
+      vi: 'BUCKET (ô) là một ngăn của mảng bên trong HashMap. Bảng ví dụ có 16 ô (đúng sức chứa mặc định), còn số băm có thể tới hàng tỉ. Phép chia lấy dư kéo nó về 0–15; vì 16 là luỹ thừa của 2 nên Java dùng phép AND bit cho nhanh: `78075 & 15 = 11` (bằng 78075 % 16). Một phép tính, và bạn biết phải tới ô nào mà không cần nhìn các ô khác.',
+      en: 'A BUCKET is one cell of the array inside a HashMap. The example table has 16 buckets (the default capacity), while hashes can reach billions. A modulo folds the number into 0–15; since 16 is a power of two Java uses a bitwise AND: `78075 & 15 = 11` (the same as 78075 % 16). One calculation, and you know which bucket to visit without looking at any other.',
     },
     2900,
     [
       lines([6, 7]),
-      ...stepIn('index', '2420395 % 16 = 11', 'ra ngay chỉ số ô', 'ok'),
+      ...stepIn('index', '78075 & 15 = 11', 'ra ngay chỉ số ô', 'ok'),
       restain('s2', 'active', 'đích'),
       out('→ ô số 11', 'ok'),
     ],
@@ -186,8 +197,8 @@ function buildLookup(): SimStep[] {
     'store',
     { vi: 'Bước 3 — cất vào ô 11, và tra cũng đi đúng đường đó', en: 'Step 3 — store in slot 11, and lookups take the same road' },
     {
-      vi: 'Cặp `("Nam", 25)` nằm ở ô 11. Khi gọi `map.get("Nam")`, ba bước trên lặp lại y hệt và cho ra đúng ô 11. Không dò, không so sánh với khoá nào khác. Số phần tử trong map là mười hay một triệu cũng chẳng ảnh hưởng gì tới ba bước này — đó chính là ý nghĩa của O(1).',
-      en: 'The pair `("Nam", 25)` sits in slot 11. When you call `map.get("Nam")` the same three steps repeat and land on slot 11 again. No probing, no comparison against other keys. Whether the map holds ten entries or a million changes nothing about those three steps — that is what O(1) means.',
+      vi: 'Cặp `("Nam", 25)` nằm ở ô 11. Khi gọi `map.get("Nam")`, ba bước trên lặp lại y hệt và cho ra đúng ô 11; ô này đang chỉ có một khoá nên so `equals` một lần là xong. Nếu hàm băm trải đều và bảng đủ thưa, mỗi ô trung bình chỉ có vài khoá dù map có mười hay một triệu phần tử — đó là ý nghĩa của O(1) TRUNG BÌNH. (Bảng 16 ô ở đây là hình minh hoạ; map một triệu khoá sẽ có khoảng 2^21 ô sau nhiều lần nở.)',
+      en: 'The pair `("Nam", 25)` sits in bucket 11. When you call `map.get("Nam")` the same three steps repeat and land on bucket 11; it holds a single key, so one `equals` check finishes the job. With a well-spread hash and a sparse table, each bucket holds only a few keys on average whether the map has ten entries or a million — that is what AVERAGE O(1) means. (The 16-bucket table is an illustration; a million-key map has about 2^21 buckets after several resizes.)',
     },
     3000,
     [
@@ -225,8 +236,8 @@ function buildLookup(): SimStep[] {
     'next',
     { vi: 'Nhưng 16 ô mà thêm khoá thứ hai thì sao?', en: 'But what happens when a second key wants slot 11?' },
     {
-      vi: 'Với 16 ô và một hàm băm bất kỳ, chỉ cần vài khoá là đã có hai cái rơi vào cùng một ô. Đó không phải trường hợp xui hiếm gặp — nó là điều chắc chắn xảy ra, và mọi HashMap đều phải có sẵn cách xử lý. Chọn nhánh bên cạnh để xem.',
-      en: 'With 16 slots and any hash function, a handful of keys is enough for two to land in the same slot. This is not rare bad luck — it is a certainty, and every HashMap must have an answer ready. Pick the other option to see it.',
+      vi: 'Với 16 ô, chỉ cần vài khoá là đã dễ có hai cái rơi vào cùng một ô. Đó không phải xui hiếm gặp — mọi HashMap đều phải có sẵn cách xử lý. Bấm nhánh "Va chạm & nở bảng" trong thanh "Nhánh" ngay dưới khung mô phỏng để xem.',
+      en: 'With 16 buckets, a handful of keys easily puts two in the same bucket. This is not rare bad luck — every HashMap must have an answer ready. Click the "Collisions & resizing" branch in the "Branch" bar right under the stage to see it.',
     },
     2800,
     [lines([])],
@@ -245,21 +256,21 @@ function buildCollide(): SimStep[] {
     'two',
     { vi: 'Hai khoá khác nhau rơi vào cùng một ô', en: 'Two different keys land in the same slot' },
     {
-      vi: '"Nam" ra ô 11, và "Lan" cũng ra ô 11. Chuyện này không hiếm chút nào: với 16 ô, chỉ cần khoảng 5 khoá là xác suất có va chạm đã vượt 50% — cùng nguyên lý với nghịch lý ngày sinh. Bảng càng nhỏ so với số khoá thì va chạm càng dày.',
-      en: '"Nam" maps to slot 11, and so does "Lan". This is not rare at all: with 16 slots, around 5 keys already push the chance of a collision past 50% — the same principle as the birthday paradox. The smaller the table relative to the key count, the denser the collisions.',
+      vi: 'VA CHẠM (collision) = hai khoá KHÁC nhau cùng rơi vào một ô. "Nam" (78074 → ô 11) và "Hoa" (72730 → 72731 & 15 → ô 11). Chuyện này không hiếm: GIẢ SỬ mỗi khoá rơi vào 16 ô đều nhau và độc lập, thì với 5 khoá xác suất có ít nhất một va chạm ≈ 1 − (16·15·14·13·12)/16⁵ ≈ 50% — cùng nguyên lý nghịch lý ngày sinh. Bảng càng chật so với số khoá thì va chạm càng dày.',
+      en: 'A COLLISION is two DIFFERENT keys landing in the same bucket. "Nam" (78074 → bucket 11) and "Hoa" (72730 → 72731 & 15 → bucket 11). It is not rare: ASSUMING keys fall into the 16 buckets uniformly and independently, 5 keys give ≈ 1 − (16·15·14·13·12)/16⁵ ≈ 50% chance of at least one collision — the birthday paradox. The fuller the table, the denser the collisions.',
     },
     2900,
     [
       lines([1, 2]),
       slot('c11', '11', '"Nam" → 25', 'ok'),
-      slot('c12', '11', '"Lan" → 30  ❗ cùng ô', 'warn'),
-      out('"Nam" % 16 = 11 · "Lan" % 16 = 11', 'warn'),
+      slot('c12', '11', '"Hoa" → 30  ❗ cùng ô', 'warn'),
+      out('"Nam" 78075 & 15 = 11 · "Hoa" 72731 & 15 = 11', 'warn'),
     ],
     {
       sfx: 'buzz',
       teachingNote: {
-        vi: 'Hỏi lớp: với 16 ô, cần bao nhiêu khoá để CHẮC CHẮN có va chạm? 17. Nhưng 50% thì chỉ cần 5.',
-        en: 'Ask: with 16 slots, how many keys guarantee a collision? 17. But 50% odds need only 5.',
+        vi: 'Hỏi lớp: với 16 ô, cần bao nhiêu khoá để CHẮC CHẮN có va chạm? 17 (nguyên lý chuồng bồ câu). Nhưng ~50% (giả định phân bố đều) chỉ cần 5.',
+        en: 'Ask: with 16 buckets, how many keys guarantee a collision? 17 (pigeonhole). But ~50% odds (assuming a uniform spread) need only 5.',
       },
     }
   );
@@ -268,14 +279,14 @@ function buildCollide(): SimStep[] {
     'chain',
     { vi: 'Cách xử lý: xâu chúng lại trong cùng một ô', en: 'The fix: chain them inside the same slot' },
     {
-      vi: 'Mỗi ô không giữ một cặp, mà giữ một danh sách. Cả hai cặp cùng nằm ở ô 11, nối tiếp nhau. Không mất dữ liệu, không ghi đè — chỉ là ô đó giờ có hai người ngồi chung.',
-      en: 'Each slot holds not one entry but a small list. Both pairs live in slot 11, one after the other. Nothing is lost and nothing is overwritten — the slot simply now seats two.',
+      vi: 'Trước: ô 11 có một cặp. Sau: ô 11 giữ một danh sách nối hai cặp. Không mất dữ liệu, không ghi đè. Đây là mô hình "xâu" (chaining) mà Java HashMap dùng; từ Java 8, khi một ô có từ 8 phần tử và bảng đã ≥ 64 ô, danh sách được đổi thành cây đỏ-đen để tra trong ô còn O(log k).',
+      en: 'Before: bucket 11 holds one pair. After: it holds a linked list of two. Nothing is lost or overwritten. This is the "chaining" model Java HashMap uses; since Java 8, when a bucket reaches 8 entries and the table has ≥ 64 buckets, the list becomes a red-black tree so lookups inside it stay O(log k).',
     },
     2800,
     [
       wipe(),
       slot('d10', '10', '(trống)', 'muted'),
-      slot('d11', '11', '"Nam"→25  →  "Lan"→30', 'warn'),
+      slot('d11', '11', '"Nam"→25  →  "Hoa"→30', 'warn'),
       slot('d12', '12', '(trống)', 'muted'),
       out('ô 11 giữ danh sách 2 phần tử', 'info'),
     ],
@@ -286,15 +297,15 @@ function buildCollide(): SimStep[] {
     'equals',
     { vi: 'Và đây là lúc equals() vào cuộc', en: 'And this is where equals() enters' },
     {
-      vi: '`map.get("Lan")` tới được ô 11 nhờ băm, nhưng trong ô có hai khoá nên phải so từng cái bằng `equals` để biết lấy cái nào. Nghĩa là băm chỉ đưa bạn tới ĐÚNG Ô, còn `equals` mới xác định ĐÚNG KHOÁ. Cả hai đều cần, và đây là lý do chúng phải nhất quán với nhau.',
-      en: 'A `map.get("Lan")` reaches slot 11 via the hash, but the slot holds two keys, so it compares each with `equals` to pick the right one. The hash gets you to the right SLOT; `equals` identifies the right KEY. Both are needed — which is exactly why they must agree with each other.',
+      vi: '`map.get("Hoa")` tới được ô 11 nhờ băm, nhưng trong ô có hai khoá. Java so số hash đã lưu trước (rẻ), khớp thì mới gọi `equals` để chắc đúng khoá. Băm đưa bạn tới ĐÚNG Ô, `equals` xác định ĐÚNG KHOÁ — nên hai hàm phải nhất quán với nhau.',
+      en: 'A `map.get("Hoa")` reaches bucket 11 via the hash, but the bucket holds two keys. Java first compares the stored hash numbers (cheap) and only calls `equals` on a match to confirm the key. The hash gets you to the right BUCKET; `equals` identifies the right KEY — so the two must agree.',
     },
     3100,
     [
       lines([7, 8]),
       restain('d11', 'active', 'so 2 khoá'),
-      out('tới ô 11 → equals("Nam")? không → equals("Lan")? có', 'ok'),
-      out('map.get("Lan") → 30', 'ok'),
+      out('tới ô 11 → hash khớp? "Nam" không · "Hoa" có → equals → đúng', 'ok'),
+      out('map.get("Hoa") → 30', 'ok'),
     ],
     { sfx: 'ping' }
   );
@@ -303,8 +314,8 @@ function buildCollide(): SimStep[] {
     'contract',
     { vi: 'Hợp đồng bị phá: đối tượng "biến mất" khỏi map', en: 'Breaking the contract: an object "vanishes" from the map' },
     {
-      vi: 'Nếu bạn ghi đè `equals` mà quên `hashCode`, hai đối tượng bằng nhau sẽ cho hai mã băm khác nhau — nghĩa là chúng bị cất ở hai ô khác nhau. Bạn `put` một đối tượng vào rồi `get` bằng một đối tượng bằng nó, và nhận về `null` dù dữ liệu vẫn nằm nguyên trong map. Đây là lỗi rất khó tìm, vì mọi thứ trông đều đúng.',
-      en: 'Override `equals` but forget `hashCode` and two equal objects produce two different hashes — meaning they are filed in two different slots. You `put` an object, then `get` with an equal one, and receive `null` even though the data is still sitting in the map. This bug is hard to find because everything looks correct.',
+      vi: 'Ví dụ: `class User { int id; equals so id; }` nhưng KHÔNG ghi đè `hashCode` ⇒ dùng hashCode mặc định của Object, thường khác nhau cho hai đối tượng khác nhau. `u1 = new User(7)` được `put`; `u2 = new User(7)` bằng `u1` theo `equals` nhưng có hash khác ⇒ thường tới ô khác (và kể cả trùng ô, so hash cũng không khớp) ⇒ `map.get(u2)` trả `null` dù dữ liệu vẫn nằm trong map. Không phải lần nào cũng hỏng (hai hash có thể tình cờ trùng), chính vì vậy lỗi khó tìm. Hợp đồng ở Javadoc Object: equals true ⇒ hashCode phải bằng nhau.',
+      en: 'Example: `class User { int id; equals compares id; }` but WITHOUT a `hashCode` override ⇒ Object’s default hashCode, usually different for distinct objects. `u1 = new User(7)` is `put`; `u2 = new User(7)` equals `u1` but has a different hash ⇒ usually a different bucket (and even in the same bucket the hash check fails) ⇒ `map.get(u2)` returns `null` though the data is still in the map. It does not fail every time (two hashes can coincide), which is exactly why the bug is hard to find. Object’s Javadoc contract: equals true ⇒ equal hashCodes.',
     },
     3200,
     [
@@ -312,7 +323,7 @@ function buildCollide(): SimStep[] {
       slot('e3', '3', 'User(id=7)  ← đã put ở đây', 'ok'),
       slot('e9', '9', '(tìm ở đây)', 'err'),
       out('u1.equals(u2) = true · nhưng hashCode khác nhau', 'err'),
-      out('map.get(u2) → null  (dữ liệu vẫn nằm ở ô 3)', 'err'),
+      out('map.get(u2) → null  (thường gặp; dữ liệu vẫn nằm ở ô 3)', 'err'),
     ],
     { sfx: 'error' }
   );
@@ -321,16 +332,16 @@ function buildCollide(): SimStep[] {
     'resize',
     { vi: 'Bảng đầy dần → nở gấp đôi và băm lại toàn bộ', en: 'The table fills → double it and rehash everything' },
     {
-      vi: 'Khi số phần tử vượt 75% số ô (hệ số tải mặc định), va chạm bắt đầu dày và các danh sách trong ô dài ra — O(1) trượt dần về O(n). Nên HashMap cấp bảng mới gấp đôi rồi tính lại chỉ số cho MỌI khoá, vì phép chia dư đổi khi số ô đổi. Lần nở này tốn O(n), nhưng vì gấp đôi mỗi lần nên chia đều ra vẫn là O(1) khấu hao.',
-      en: 'Once entries exceed 75% of slots (the default load factor), collisions thicken and the per-slot lists grow — O(1) drifts toward O(n). So the HashMap allocates a table twice the size and recomputes the index for EVERY key, because the modulo changes when the slot count changes. That resize costs O(n), but since it doubles each time the amortised cost stays O(1).',
+      vi: 'Va chạm có thể xảy ra từ rất sớm (bước 1 đã thấy với 2 khoá). Hệ số tải (load factor, mặc định 0,75, chỉnh được qua constructor) chỉ quyết định LÚC NỞ: số phần tử vượt sức chứa × 0,75 (16 ô ⇒ quá 12) thì HashMap cấp bảng gấp đôi và chia lại các phần tử. Java 8+ KHÔNG gọi lại `hashCode()` của từng khoá: nó dùng số hash đã lưu, mỗi phần tử hoặc giữ chỉ số cũ hoặc sang (cũ + 16), tuỳ một bit (hash & 16). Lần nở tốn O(n), gấp đôi mỗi lần nên khấu hao vẫn O(1) — với giả định hàm băm trải đều.',
+      en: 'Collisions can happen very early (step 1 showed one with two keys). The load factor (default 0.75, configurable via the constructor) only decides WHEN to grow: once entries exceed capacity × 0.75 (16 buckets ⇒ more than 12), HashMap allocates a table twice the size and redistributes. Java 8+ does NOT call `hashCode()` again: it uses the stored hash, and each entry either keeps its index or moves to (old + 16), depending on one bit (hash & 16). A resize costs O(n); doubling keeps the amortised cost O(1) — assuming a well-spread hash.',
     },
     3200,
     [
       wipe(),
-      slot('f1', '16 ô', '12 phần tử · đã 75%', 'warn'),
-      slot('f2', '32 ô', 'băm lại toàn bộ 12 khoá', 'ok'),
-      out('% 16 → % 32 · mọi khoá đổi chỗ', 'warn'),
-      out('biết trước n → new HashMap<>(n) → khỏi nở lần nào', 'ok'),
+      slot('f1', '16 ô', 'phần tử thứ 13 > 16 × 0,75', 'warn'),
+      slot('f2', '32 ô', 'chia lại: giữ ô i hoặc sang i+16', 'ok'),
+      out('& 15 → & 31 · dùng hash đã lưu, không gọi lại hashCode()', 'warn'),
+      out('biết trước n → new HashMap<>((int) (n / 0.75f) + 1) → khỏi nở', 'ok'),
     ],
     { sfx: 'stream' }
   );
@@ -339,8 +350,8 @@ function buildCollide(): SimStep[] {
     'rules',
     { vi: 'Ba điều gói lại', en: 'Three things to take away' },
     {
-      vi: 'Một: O(1) của HashMap là O(1) TRUNG BÌNH, với điều kiện hàm băm trải đều và bảng đủ thưa; băm dở thì mọi khoá dồn vào một ô và nó suy biến thành danh sách. Hai: ghi đè `equals` thì BẮT BUỘC ghi đè `hashCode`, và cả hai phải dùng cùng bộ trường. Ba: đừng dùng đối tượng khả biến làm khoá — sửa một trường sau khi đã `put` là mã băm đổi, và chính bạn cũng không tìm lại được nó nữa.',
-      en: 'One: a HashMap’s O(1) is an AVERAGE, conditional on a well-spread hash and a sparse enough table; a poor hash funnels every key into one slot and it degenerates into a list. Two: if you override `equals` you MUST override `hashCode`, and both must use the same fields. Three: never use a mutable object as a key — change a field after `put` and the hash changes, and even you cannot find it again.',
+      vi: 'Một: O(1) của HashMap là O(1) TRUNG BÌNH, với điều kiện hàm băm trải đều và bảng đủ thưa; băm dở thì nhiều khoá dồn vào một ô (Java 8+ đổi ô dài thành cây nên còn O(log n), bản cũ là O(n)). Hai: ghi đè `equals` thì phải ghi đè `hashCode` sao cho hai đối tượng equals luôn có hashCode bằng nhau — cách dễ nhất là tính hashCode từ chính các trường equals dùng (hoặc một phần của chúng). Ba: cẩn thận với khoá khả biến — sửa một trường mà equals/hashCode dùng sau khi `put` có thể khiến tra không thấy nữa; sửa trường không liên quan thì không sao.',
+      en: 'One: a HashMap’s O(1) is an AVERAGE, conditional on a well-spread hash and a sparse table; a poor hash piles keys into one bucket (Java 8+ turns long buckets into trees, so O(log n); older versions O(n)). Two: override `equals` ⇒ override `hashCode` so that equal objects always have equal hash codes — easiest is to compute it from the fields equals uses (or a subset). Three: be careful with mutable keys — changing a field used by equals/hashCode after `put` can make the key unfindable; changing unrelated fields is harmless.',
     },
     3200,
     [lines([])],
@@ -360,6 +371,7 @@ export const hashMapScenario: Scenario = {
   icon: Grid3x3,
   accent: '#a78bfa',
   group: 'oop',
+  keywords: ['hashmap', 'hash', 'bam', 'bang bam', 'hashcode', 'equals', 'bucket', 'collision', 'va cham', 'map', 'dictionary'],
   lesson: {
     course: 'data-structures-and-algorithms',
     subject: 'CSD201',

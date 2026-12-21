@@ -59,8 +59,8 @@ function buildRoute(): SimStep[] {
     id: 'decide',
     title: { vi: 'Câu hỏi đầu tiên: đích có nằm cùng mạng với tôi không', en: 'First question: is the destination on my own network' },
     detail: {
-      vi: 'Máy lấy IP đích 93.184.216.34 đem so với mạng của mình (192.168.1.0/24) qua mặt nạ mạng. Khác mạng — nên nó không thể gửi thẳng. Mọi thứ không thuộc mạng nhà đều phải đưa cho cổng mặc định, tức router nhà. Đây là toàn bộ nội dung của bảng định tuyến trên máy cá nhân.',
-      en: 'The machine compares the destination 93.184.216.34 against its own network (192.168.1.0/24) using the subnet mask. Different network — so it cannot deliver directly. Everything outside the home network goes to the default gateway, the home router. That is the entire routing table on a personal computer.',
+      vi: 'Vài từ trước: ĐỊA CHỈ IP (IPv4) là 32 bit viết thành 4 số 0–255; “/24” (mặt nạ 255.255.255.0) nghĩa là 24 bit đầu là phần MẠNG, 8 bit cuối là phần MÁY — nên 192.168.1.0/24 gồm 192.168.1.0–192.168.1.255. CỔNG MẶC ĐỊNH (default gateway) là router nhận mọi gói đi ra ngoài mạng. Máy lấy IP đích 93.184.216.34 so với mạng của mình qua mặt nạ: khác mạng ⇒ không gửi thẳng được, phải đưa cho cổng mặc định (router nhà). Bảng định tuyến của máy cá nhân thường chỉ có vậy: mạng nội bộ + một tuyến mặc định (có thể thêm VPN, Docker…).',
+      en: 'Some vocabulary first: an IP ADDRESS (IPv4) is 32 bits written as four numbers 0–255; “/24” (mask 255.255.255.0) means the first 24 bits are the NETWORK part and the last 8 the HOST part — so 192.168.1.0/24 covers 192.168.1.0–192.168.1.255. The DEFAULT GATEWAY is the router that takes every packet leaving the network. The machine compares the destination 93.184.216.34 with its own network through the mask: different network ⇒ cannot send directly, hand it to the default gateway (the home router). A personal machine’s routing table is usually just that: the local network + one default route (maybe plus VPN, Docker…).',
     },
     duration: 2800,
     at: 'pc',
@@ -73,8 +73,8 @@ function buildRoute(): SimStep[] {
     id: 'arp',
     title: { vi: 'Nhưng biết IP router vẫn chưa gửi được — cần MAC', en: 'Knowing the router’s IP is not enough — a MAC is required' },
     detail: {
-      vi: 'Ở tầng dưới, mạng LAN không hiểu IP; nó chuyển frame theo địa chỉ MAC. Máy biết router là 192.168.1.1 nhưng chưa biết MAC của nó, nên hét lên cho toàn mạng nghe: "ai đang giữ 192.168.1.1?". Đó là ARP — một câu hỏi phát tán cho tất cả, và chỉ đúng một máy trả lời.',
-      en: 'One layer down, the LAN knows nothing about IP; it forwards frames by MAC address. The machine knows the router is 192.168.1.1 but not its MAC, so it shouts to the whole network: "who has 192.168.1.1?". That is ARP — a broadcast question that exactly one machine answers.',
+      vi: 'Ở tầng liên kết, Ethernet/Wi-Fi chuyển FRAME theo địa chỉ MAC (48 bit, gắn với card mạng), không theo IP. Máy biết router là 192.168.1.1 nhưng cần MAC của nó. Trước hết nó tra BỘ NHỚ ĐỆM ARP; chưa có mới phát tán hỏi cả mạng: “ai giữ 192.168.1.1?” (ARP — RFC 826), và máy giữ IP đó trả lời riêng. Kết quả được nhớ một thời gian nên không phải gói nào cũng hỏi lại. (IPv6 không dùng ARP mà dùng Neighbor Discovery.)',
+      en: 'At the link layer, Ethernet/Wi-Fi forwards FRAMES by MAC address (48 bits, tied to the network card), not by IP. The machine knows the router is 192.168.1.1 but needs its MAC. It first checks its ARP CACHE; only on a miss does it broadcast “who has 192.168.1.1?” (ARP — RFC 826), and the owner of that IP replies directly. The answer is cached for a while, so not every packet asks again. (IPv6 uses Neighbor Discovery instead of ARP.)',
     },
     duration: 3000,
     edge: 'e_pc_gw',
@@ -84,8 +84,8 @@ function buildRoute(): SimStep[] {
     sfx: 'blip',
     log: { vi: 'ARP broadcast → router trả lời MAC a4:2b:8c:...', en: 'ARP broadcast → router replies MAC a4:2b:8c:…' },
     teachingNote: {
-      vi: 'Nhấn: ARP hỏi cả mạng. Đó cũng là lý do ARP spoofing đánh lừa được — ai trả lời trước thì tin.',
-      en: 'Stress: ARP asks everyone. That is also why ARP spoofing works — whoever answers first is believed.',
+      vi: 'Nhấn: ARP KHÔNG có xác thực — máy thường chấp nhận câu trả lời, kể cả câu trả lời không ai hỏi (gratuitous ARP), và câu sau có thể ghi đè câu trước. Đó là lý do ARP spoofing làm được trong cùng mạng LAN; phòng thủ: Dynamic ARP Inspection trên switch, mã hoá đầu-cuối (TLS) để kẻ đứng giữa không đọc/sửa được.',
+      en: 'Stress: ARP has NO authentication — hosts typically accept replies, even unsolicited ones (gratuitous ARP), and a later reply can overwrite an earlier one. That is why ARP spoofing works inside a LAN; defences: Dynamic ARP Inspection on switches, end-to-end encryption (TLS) so a man in the middle cannot read/alter traffic.',
     },
   });
 
@@ -93,8 +93,8 @@ function buildRoute(): SimStep[] {
     id: 'hop',
     title: { vi: 'Router không biết đường tới đích — chỉ biết bước kế tiếp', en: 'The router does not know the route — only the next hop' },
     detail: {
-      vi: 'Đây là điều gây bất ngờ nhất về Internet: không thiết bị nào nắm bản đồ toàn cục. Router nhà chỉ biết "cái gì không phải của tôi thì đẩy sang ISP". Router ISP nhìn tiền tố mạng rồi chọn hàng xóm gần đích hơn. Cứ thế từng chặng một, mỗi chặng chỉ quyết định đúng bước tiếp theo.',
-      en: 'This is the most surprising thing about the Internet: no device holds a global map. The home router only knows "anything not mine goes to the ISP". The ISP router looks at the network prefix and picks a neighbour closer to the destination. Hop by hop, each deciding only its next step.',
+      vi: 'Điều gây bất ngờ về Internet: không thiết bị nào nắm bản đồ TỪNG ĐƯỜNG đi. Router nhà chỉ biết “không phải của tôi thì đẩy sang ISP”. Router ISP và xương sống có bảng định tuyến lớn (học qua BGP giữa các nhà mạng), tra TIỀN TỐ dài nhất khớp với IP đích rồi chọn chặng kế tiếp theo chính sách — không nhất thiết là đường “gần” nhất về địa lý. Cứ thế từng chặng, mỗi chặng chỉ quyết định bước tiếp theo. (14 chặng trên hình là con số minh hoạ.)',
+      en: 'The surprising thing about the Internet: no device holds a map of the WHOLE path. The home router only knows “not mine → push to the ISP”. ISP and backbone routers hold large routing tables (learned via BGP between networks), match the LONGEST prefix for the destination and pick the next hop by policy — not necessarily the geographically “closest”. Hop by hop, each one decides only the next step. (The 14 hops shown are illustrative.)',
     },
     duration: 3100,
     edge: 'e_gw_isp',
@@ -109,8 +109,8 @@ function buildRoute(): SimStep[] {
     id: 'ttl',
     title: { vi: 'TTL giảm mỗi chặng — lưới an toàn chống vòng lặp', en: 'TTL drops at each hop — the anti-loop safety net' },
     detail: {
-      vi: 'Vì mỗi router quyết định độc lập, hai router hoàn toàn có thể đẩy gói qua lại lẫn nhau mãi mãi. Nên mỗi gói mang một bộ đếm TTL, giảm một sau mỗi chặng; về 0 thì bị vứt và báo lỗi ngược về nguồn. Chính cơ chế này được `traceroute` lợi dụng: gửi gói TTL=1, rồi 2, rồi 3, để từng router lần lượt tự khai tên mình.',
-      en: 'Because each router decides independently, two routers can perfectly well bounce a packet between them forever. So every packet carries a TTL counter, decremented at each hop; at zero it is dropped and an error goes back to the source. `traceroute` exploits exactly this: send TTL=1, then 2, then 3, making each router reveal itself in turn.',
+      vi: 'Vì mỗi router quyết định độc lập, cấu hình sai có thể khiến gói chạy vòng. Nên mỗi gói IPv4 mang trường TTL (IPv6 gọi là Hop Limit), mỗi router giảm 1; về 0 thì gói bị bỏ và router THƯỜNG gửi thông báo ICMP “Time Exceeded” về nguồn (có router không gửi, hoặc bị tường lửa chặn — khi đó traceroute hiện “* * *”). traceroute lợi dụng chính cơ chế này: gửi gói TTL=1, 2, 3… để từng router lộ diện. Giá trị TTL ban đầu tuỳ hệ điều hành (Linux/macOS thường 64, Windows 128).',
+      en: 'Because each router decides independently, a misconfiguration can make packets loop. So every IPv4 packet carries a TTL field (IPv6 calls it Hop Limit), decremented by each router; at zero the packet is dropped and the router USUALLY sends an ICMP “Time Exceeded” back to the source (some do not, or a firewall blocks it — traceroute then shows “* * *”). traceroute exploits exactly this: send TTL=1, 2, 3… so each router reveals itself. The initial TTL depends on the OS (Linux/macOS usually 64, Windows 128).',
     },
     duration: 3000,
     edge: 'e_isp_net',
@@ -125,8 +125,8 @@ function buildRoute(): SimStep[] {
     id: 'arrive',
     title: { vi: 'Tới máy chủ sau 14 chặng và khoảng 180ms', en: 'Arrives at the server after 14 hops and about 180ms' },
     detail: {
-      vi: 'Không chặng nào biết toàn bộ hành trình, vậy mà gói vẫn tới đúng chỗ. Điều đáng nói: gói ĐI và gói VỀ không bắt buộc đi cùng một đường — mỗi chiều được định tuyến độc lập, và đường có thể đổi giữa chừng nếu một liên kết nào đó hỏng. Internet không có "đường dây" nào cả, chỉ có những quyết định từng chặng.',
-      en: 'No single hop knew the whole journey, yet the packet arrived. Worth noting: the outbound and return packets need not follow the same path — each direction is routed independently, and the path can change mid-connection if a link fails. The Internet has no "circuit" at all, only per-hop decisions.',
+      vi: 'Không chặng nào biết toàn bộ hành trình, vậy mà gói vẫn tới. Con số 14 chặng / 180ms chỉ là minh hoạ — thực tế tuỳ vị trí máy chủ, nhà mạng, CDN. Gói ĐI và gói VỀ không bắt buộc cùng một đường (định tuyến bất đối xứng), và đường có thể đổi giữa chừng khi một liên kết hỏng. IP là “nỗ lực tốt nhất”: gói có thể mất, trùng hoặc đến sai thứ tự — TCP ở tầng trên lo phần đó.',
+      en: 'No hop knows the whole journey, yet the packet arrives. 14 hops / 180ms are illustrative — the real figures depend on server location, carriers, CDN. Outbound and return packets need not share a path (asymmetric routing), and the path can change mid-flow when a link fails. IP is “best effort”: packets can be lost, duplicated or reordered — TCP above handles that.',
     },
     duration: 3000,
     edge: 'e_net_srv',
@@ -150,8 +150,8 @@ function buildNat(): SimStep[] {
     id: 'private',
     title: { vi: 'Địa chỉ 192.168.1.5 không tồn tại trên Internet', en: 'The address 192.168.1.5 does not exist on the Internet' },
     detail: {
-      vi: 'Dải 192.168.x.x là địa chỉ riêng, được dành cho mạng nội bộ và bị mọi router Internet từ chối chuyển tiếp. Hàng triệu ngôi nhà đang dùng đúng con số này cùng lúc. Nếu gói tin cứ thế ra ngoài với địa chỉ nguồn đó, máy chủ sẽ không biết trả lời về đâu.',
-      en: 'The 192.168.x.x range is private, reserved for local networks and refused by every Internet router. Millions of homes use that exact number simultaneously. If the packet left with that source address, the server would have nowhere to reply to.',
+      vi: '192.168.0.0/16 là một trong ba dải địa chỉ RIÊNG theo RFC 1918 (cùng 10.0.0.0/8 và 172.16.0.0/12), dành cho mạng nội bộ; Internet công cộng không định tuyến chúng (nhà mạng lọc bỏ). Hàng triệu nhà dùng cùng con số này cùng lúc mà không xung đột vì chúng không bao giờ ra ngoài. Nếu gói cứ thế ra ngoài với địa chỉ nguồn đó, máy chủ không có đường trả lời về.',
+      en: '192.168.0.0/16 is one of the three PRIVATE ranges in RFC 1918 (with 10.0.0.0/8 and 172.16.0.0/12), reserved for internal networks; the public Internet does not route them (carriers filter them). Millions of homes use the same numbers at once without conflict because they never leave. If a packet went out with that source, the server would have no route back.',
     },
     duration: 2800,
     at: 'pc',
@@ -165,8 +165,8 @@ function buildNat(): SimStep[] {
     id: 'rewrite',
     title: { vi: 'Router viết lại địa chỉ nguồn — và ghi sổ', en: 'The router rewrites the source — and takes a note' },
     detail: {
-      vi: 'Router thay địa chỉ nguồn thành IP công cộng của nó, đồng thời đổi cổng nguồn sang một số riêng, ví dụ 40001. Rồi nó ghi vào bảng NAT: "cổng 40001 thuộc về 192.168.1.5:51000". Cái bảng đó chính là toàn bộ trí nhớ cần có để trả lời về đúng máy.',
-      en: 'The router replaces the source address with its own public IP and also swaps the source port to a private one, say 40001. Then it records in the NAT table: "port 40001 belongs to 192.168.1.5:51000". That table is the entire memory needed to route replies back correctly.',
+      vi: 'Router thay địa chỉ nguồn thành IP công cộng của nó và (nếu cần) đổi cổng nguồn — kiểu NAT này gọi đúng là NAPT/PAT (RFC 3022). Ví dụ đổi sang 40001; nhiều router giữ nguyên cổng gốc nếu còn trống. Nó ghi vào bảng NAT: “40001 ⇄ 192.168.1.5:51000 (tới 93.184.216.34:443, TCP)”. Dòng này có hạn — hết lưu lượng một lúc là bị xoá. Lưu ý: nhiều nhà mạng (cả ở Việt Nam) còn đặt thêm một lớp NAT nữa ở phía họ (CGNAT, dải 100.64.0.0/10 — RFC 6598), nên “IP công cộng” trên router nhà chưa chắc là IP thật ra Internet.',
+      en: 'The router replaces the source with its public IP and (if needed) changes the source port — properly called NAPT/PAT (RFC 3022). Say it becomes 40001; many routers keep the original port when free. It records in the NAT table: “40001 ⇄ 192.168.1.5:51000 (to 93.184.216.34:443, TCP)”. The entry expires after idle time. Note: many carriers (including in Vietnam) add another NAT layer on their side (CGNAT, range 100.64.0.0/10 — RFC 6598), so the “public IP” on the home router may not be the address the Internet sees.',
     },
     duration: 3100,
     edge: 'e_pc_gw',
@@ -181,8 +181,8 @@ function buildNat(): SimStep[] {
     id: 'many',
     title: { vi: 'Bốn thiết bị, một IP công cộng, phân biệt bằng cổng', en: 'Four devices, one public IP, told apart by port' },
     detail: {
-      vi: 'Điện thoại lấy cổng 40002, tivi 40003, máy tính bảng 40004. Với máy chủ bên ngoài thì cả nhà bạn chỉ là MỘT địa chỉ duy nhất đang mở nhiều kết nối. Vì cổng có 16 bit nên một IP công cộng gánh được hàng chục nghìn kết nối cùng lúc — đây chính là thứ giúp IPv4 sống sót qua cơn cạn địa chỉ.',
-      en: 'The phone gets port 40002, the TV 40003, the tablet 40004. To an outside server your entire household is ONE address holding many connections. With 16 bits of port space a single public IP carries tens of thousands of concurrent connections — which is what let IPv4 survive address exhaustion.',
+      vi: 'Điện thoại lấy cổng 40002, tivi 40003, máy tính bảng 40004. Với máy chủ bên ngoài, cả nhà bạn là MỘT địa chỉ mở nhiều kết nối. Cổng là số 16 bit (0–65535), nên mỗi IP công cộng có cỡ vài chục nghìn cổng cho mỗi giao thức; NAT còn có thể dùng lại cùng một cổng cho các ĐÍCH khác nhau, nên giới hạn thực tế tuỳ cách router cài đặt. Cơ chế này giúp IPv4 trụ được qua thời kỳ cạn địa chỉ; IPv6 có đủ địa chỉ nên thường không cần NAT.',
+      en: 'The phone takes port 40002, the TV 40003, the tablet 40004. To an outside server your whole home is ONE address with many connections. Ports are 16-bit (0–65535), so each public IP has tens of thousands of ports per protocol; a NAT can also reuse the same port for DIFFERENT destinations, so the practical limit depends on the router’s implementation. This is how IPv4 survived address exhaustion; IPv6 has enough addresses and usually needs no NAT.',
     },
     duration: 3100,
     edge: 'e_gw_srv',
@@ -214,8 +214,8 @@ function buildNat(): SimStep[] {
     id: 'inbound',
     title: { vi: 'Nhưng chiều ngược lại thì không đi được', en: 'But the reverse direction cannot get through' },
     detail: {
-      vi: 'Ai đó trên Internet gõ vào 113.161.8.20:40001 mà bạn chưa gửi gì ra trước thì router nhìn bảng NAT, không thấy dòng nào khớp, và vứt gói. Đây là lý do máy trong nhà "được bảo vệ" mà không cần cấu hình tường lửa gì — không phải vì có ai chặn, mà vì router không biết phải giao cho máy nào.',
-      en: 'If someone on the Internet knocks on 113.161.8.20:40001 without you having sent anything first, the router checks its NAT table, finds no matching entry, and drops the packet. This is why home machines are "protected" with no firewall configuration — not because something blocks it, but because the router does not know which machine to give it to.',
+      vi: 'Ai đó trên Internet gửi tới 113.161.8.20:40001 mà không khớp dòng NAT nào (bạn chưa mở kết nối ra tới họ) ⇒ router không biết giao cho máy nào và vứt gói. Vì thế máy trong nhà thường không bị gọi thẳng từ ngoài — nhưng đó là TÁC DỤNG PHỤ, không phải tường lửa: chuyển tiếp cổng, UPnP, IPv6 (không NAT) hoặc phần mềm độc hại tự mở kết nối ra đều vượt qua được. Router nhà thường có thêm tường lửa trạng thái thật sự.',
+      en: 'Someone on the Internet sends to 113.161.8.20:40001 without a matching NAT entry (you never opened a connection to them) ⇒ the router does not know which machine to deliver to and drops it. So home machines are usually not reachable from outside — but that is a SIDE EFFECT, not a firewall: port forwarding, UPnP, IPv6 (no NAT) or malware opening outbound connections all get past it. Home routers usually add a real stateful firewall.',
     },
     duration: 3100,
     edge: 'e_gw_srv',
@@ -254,6 +254,15 @@ export const ipJourneyScenario: Scenario = {
   tagline: {
     vi: 'Máy bạn mang địa chỉ 192.168.1.5 — con số mà hàng triệu nhà khác cũng đang dùng và Internet từ chối định tuyến. Vậy mà gói tin vẫn ra tới nơi và về đúng máy, giữa lúc bốn thiết bị khác cùng lướt web.',
     en: 'Your machine is 192.168.1.5 — a number millions of other homes also use and the Internet refuses to route. Yet the packet still arrives and returns to the right device, while four others browse alongside it.',
+  },
+  keywords: ['ip', 'ipv4', 'subnet', 'mask', 'gateway', 'arp', 'mac', 'routing', 'dinh tuyen', 'ttl', 'traceroute', 'nat', 'cgnat', 'rfc 1918', 'stun', 'turn'],
+  flowLabels: {
+    QUERY: { vi: 'Hỏi ARP (tìm MAC)', en: 'ARP request (find MAC)' },
+    GET: { vi: 'Gói IP đi ra', en: 'Outbound IP packet' },
+    PUT: { vi: 'NAT viết lại địa chỉ', en: 'NAT address rewrite' },
+    RESPONSE: { vi: 'Gói trả lời về', en: 'Reply packet' },
+    ERROR: { vi: 'Bị vứt (không khớp NAT)', en: 'Dropped (no NAT match)' },
+    INTERNAL: { vi: 'Quyết định trong máy/router', en: 'Decision inside host/router' },
   },
   icon: Router,
   accent: '#f59e0b',

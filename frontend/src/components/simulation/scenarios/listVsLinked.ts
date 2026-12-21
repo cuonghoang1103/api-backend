@@ -16,6 +16,13 @@
  *
  * Kết luận thực dụng mà bài này hướng tới: mặc định dùng ArrayList; chỉ đổi
  * sang LinkedList khi có lý do đo được, chứ không phải vì bảng độ phức tạp.
+ *
+ * Rà soát 21/12/2026: bản cũ dùng `for (i…) list.get(i)` cho cả hai rồi nói
+ * LinkedList "không đi lại từ đầu" — sai: get(i) của Java LinkedList đi từ đầu
+ * hoặc cuối gần hơn MỖI lần ⇒ O(n²); chỉ Iterator/for-each mới O(n). Các số
+ * "đo thật" 4ms/61ms, 1,8ms/2,4ms, "15 lần", "hơn 90%" không có mã/môi trường
+ * đo ⇒ đã gỡ, chỉ giữ nhận định định tính. Nguồn: Javadoc LinkedList,
+ * ArrayList (Java SE 17).
  */
 
 import { Layers } from 'lucide-react';
@@ -23,21 +30,21 @@ import type { PanelOp, PanelSpec } from '../panels';
 import type { I18nText, Scenario, ScenarioOptions, SimStep } from '../types';
 
 const ACCESS_CODE = [
-  '// Cùng 1 triệu phần tử, cùng vòng lặp',
+  '// (a) theo chỉ số: LinkedList thành O(n²)!',
   'for (int i = 0; i < list.size(); i++)',
   '    sum += list.get(i);',
-  '',
-  '// ArrayList : 4 ms',
-  '// LinkedList: 61 ms   ← cùng O(n) mà chậm 15 lần',
+  '// (b) for-each / Iterator: cả hai O(n)',
+  'for (int v : list) sum += v;',
+  '// (b): ArrayList thường nhanh hơn — cache',
 ];
 
 const INSERT_CODE = [
   '// Chèn vào GIỮA danh sách 1 triệu phần tử',
   'list.add(500_000, x);',
   '',
-  '// ArrayList : dịch 500.000 phần tử sang phải',
-  '// LinkedList: nối lại 2 con trỏ  ← nhưng…',
-  '//   phải đi 500.000 bước mới TỚI được chỗ đó',
+  '// ArrayList : dịch 500.000 tham chiếu sang phải',
+  '// LinkedList: nối lại vài tham chiếu  ← nhưng…',
+  '//   phải đi ~500.000 bước mới TỚI được chỗ đó',
 ];
 
 const panels = (opts: ScenarioOptions): PanelSpec[] => [
@@ -86,7 +93,7 @@ const panels = (opts: ScenarioOptions): PanelSpec[] => [
   {
     id: 'out',
     kind: 'log',
-    title: { vi: 'Đo thật', en: 'Measured' },
+    title: { vi: 'Kết quả (định tính, không phải số đo)', en: 'Result (qualitative, not measured)' },
     file: 'benchmark',
     x: 498,
     y: 328,
@@ -134,8 +141,8 @@ function buildAccess(): SimStep[] {
     'layout',
     { vi: 'Khác biệt gốc rễ: cách nằm trong bộ nhớ', en: 'The root difference: how they sit in memory' },
     {
-      vi: 'ArrayList giữ một mảng liền khối — phần tử thứ i nằm ở `base + i × 4`, tính ra được ngay bằng một phép nhân. LinkedList giữ những node riêng lẻ, mỗi node được cấp phát độc lập nên nằm rải rác khắp heap, và cách duy nhất để biết node kế ở đâu là đọc con trỏ trong node hiện tại.',
-      en: 'An ArrayList holds one contiguous array — element i lives at `base + i × 4`, computable with a single multiply. A LinkedList holds separate nodes, each allocated independently and therefore scattered across the heap, and the only way to know where the next one is is to read the pointer inside the current one.',
+      vi: 'ArrayList bên trong là một MẢNG các THAM CHIẾU (reference — “địa chỉ” trỏ tới đối tượng), nằm liền khối. Ô thứ i ở `base + i × 4` nếu mỗi tham chiếu 4 byte (JVM 64-bit có nén con trỏ; không nén là 8 byte) — một phép nhân là ra. Lưu ý: liền nhau là các THAM CHIẾU; bản thân các đối tượng Integer có thể nằm chỗ khác trên heap. LinkedList giữ các NODE riêng lẻ — mỗi node gồm dữ liệu + tham chiếu tới node trước và node sau (Java dùng danh sách liên kết ĐÔI). Node cấp phát riêng nên thường rải rác, và muốn tới node kế phải đọc tham chiếu trong node hiện tại. Hình là mô hình minh hoạ, không phải bố trí bộ nhớ cố định của mọi JVM.',
+      en: 'Inside, an ArrayList is an ARRAY of REFERENCES (an “address” pointing to an object), stored contiguously. Slot i sits at `base + i × 4` if each reference is 4 bytes (64-bit JVM with compressed oops; 8 bytes without) — one multiply. Note: the REFERENCES are contiguous; the Integer objects themselves may live elsewhere on the heap. A LinkedList holds separate NODES — each with data plus references to the previous and next node (Java uses a DOUBLY linked list). Nodes are allocated separately and are often scattered, and reaching the next one means reading the reference in the current one. The picture is an illustrative model, not a fixed layout of every JVM.',
     },
     2900,
     [
@@ -156,8 +163,8 @@ function buildAccess(): SimStep[] {
     'random',
     { vi: 'get(500_000): ArrayList tính một phép nhân là xong', en: 'get(500_000): ArrayList needs one multiplication' },
     {
-      vi: 'Địa chỉ = `base + 500000 × 4`. Một phép nhân, một phép cộng, một lần đọc. Không phụ thuộc vào i lớn hay nhỏ — đó chính là ý nghĩa của O(1): lấy phần tử thứ một triệu cũng nhanh y như lấy phần tử đầu tiên.',
-      en: 'Address = `base + 500000 × 4`. One multiply, one add, one read. It does not matter whether i is large or small — that is what O(1) means: fetching the millionth element is exactly as fast as the first.',
+      vi: '`get(i)` = lấy phần tử ở vị trí (index) i. Ô cần đọc = `base + 500000 × 4`: một phép nhân, một phép cộng, một lần đọc tham chiếu. Không phụ thuộc i lớn hay nhỏ — đó là ý nghĩa của O(1) (“hằng số”, không lớn lên theo n = số phần tử). Con số ~1ns trong khung kết quả là bậc độ lớn minh hoạ, không phải số đo.',
+      en: '`get(i)` fetches the element at index i. The slot to read = `base + 500000 × 4`: one multiply, one add, one reference read. It does not depend on how large i is — that is O(1) (“constant”, not growing with n = element count). The ~1ns in the result box is an illustrative order of magnitude, not a measurement.',
     },
     2800,
     [recolor('c0', 'active', 'base'), out('ArrayList.get(500000) → 1 phép nhân · ~1ns', 'ok')],
@@ -168,37 +175,37 @@ function buildAccess(): SimStep[] {
     'walk',
     { vi: 'LinkedList phải đi bộ 500.000 bước', en: 'LinkedList must walk 500,000 steps' },
     {
-      vi: 'Không có công thức nào tính ra địa chỉ node thứ 500.000, vì các node không theo quy luật nào cả. Cách duy nhất là bắt đầu từ đầu và lần theo con trỏ từng bước một. Đây là chỗ bảng độ phức tạp nói đúng: O(n) và thật sự chậm.',
-      en: 'No formula yields the address of node 500,000, because the nodes follow no pattern. The only way is to start at the head and follow pointers one at a time. Here the complexity table is right: O(n), and genuinely slow.',
+      vi: 'Không có công thức tính ra địa chỉ node thứ 500.000. Java `LinkedList.get(i)` bắt đầu từ ĐẦU hoặc CUỐI — đầu nào gần i hơn — rồi lần theo tham chiếu từng bước (Javadoc: “Operations that index into the list will traverse the list from the beginning or the end, whichever is closer”). Với i = 500.000 trong 1.000.000 phần tử, hai đầu cách đều nên vẫn ~500.000 bước. Độ phức tạp O(n): số bước tăng tuyến tính theo n.',
+      en: 'No formula yields the address of node 500,000. Java `LinkedList.get(i)` starts from the HEAD or the TAIL — whichever is closer to i — and follows references step by step (Javadoc: “Operations that index into the list will traverse the list from the beginning or the end, whichever is closer”). With i = 500,000 out of 1,000,000 both ends are equally far, so still ~500,000 steps. O(n): the step count grows linearly with n.',
     },
     2900,
     [
       nd('jump', 'j1', 'bước 1 → 2', 'đọc con trỏ', 'warn'),
       nd('jump', 'j2', 'bước 2 → 3', 'đọc con trỏ', 'warn'),
       nd('jump', 'j3', '… 500.000 bước', '', 'err'),
-      out('LinkedList.get(500000) → 500.000 bước · ~2ms', 'err'),
+      out('LinkedList.get(500000) → ~500.000 bước (từ đầu gần hơn)', 'err'),
     ],
     { sfx: 'buzz' }
   );
 
   push(
     'sequential',
-    { vi: 'Nhưng khi DUYỆT HẾT thì cả hai đều O(n) — mà vẫn chênh 15 lần', en: 'But walking the WHOLE list is O(n) for both — and still 15× apart' },
+    { vi: 'Duyệt hết bằng for-each: cả hai O(n) — mà vẫn chênh nhiều lần', en: 'Walking the whole list with for-each: O(n) for both — yet still far apart' },
     {
-      vi: 'Đây mới là chỗ đáng học. Duyệt tuần tự thì LinkedList không phải đi lại từ đầu mỗi lần, nên số bước bằng đúng ArrayList. Vậy mà đo thật vẫn ra 4ms so với 61ms. Bảng độ phức tạp không giải thích được, vì nó đếm số PHÉP TÍNH chứ không tính CHI PHÍ mỗi phép.',
-      en: 'This is the part worth learning. Iterating sequentially, a LinkedList does not restart from the head each time, so the step count matches ArrayList exactly. Yet the measurement still reads 4ms against 61ms. The complexity table cannot explain it, because it counts OPERATIONS rather than the COST of each one.',
+      vi: 'CẢNH BÁO về vòng lặp (a) trong khung mã: `for (i…) list.get(i)` trên LinkedList là O(n²) — mỗi `get(i)` lại đi từ đầu/cuối, tổng cỡ n²/4 bước. Muốn duyệt O(n) phải dùng Iterator hoặc for-each (b), giữ vị trí hiện tại và chỉ bước sang node kế. Với (b), cả hai cấu trúc đều n bước — vậy mà ArrayList vẫn thường nhanh hơn nhiều lần. Đây là nhận định định tính; khung kết quả KHÔNG đưa số đo, muốn có số hãy tự đo bằng JMH trên máy bạn.',
+      en: 'WARNING about loop (a) in the code box: `for (i…) list.get(i)` on a LinkedList is O(n²) — every `get(i)` walks from the head/tail again, ~n²/4 steps in total. An O(n) walk needs an Iterator or for-each (b), which keeps its position and steps to the next node. With (b) both structures take n steps — yet ArrayList is still usually several times faster. This is a qualitative claim; the result box gives NO measured numbers — benchmark with JMH on your machine if you want them.',
     },
     3100,
     [
-      lines([5, 6]),
-      out('duyệt hết: cả hai đều n bước', 'info'),
-      out('ArrayList 4ms · LinkedList 61ms  ← vì sao?', 'warn'),
+      lines([1, 2, 3, 4, 5, 6]),
+      out('for-each: cả hai n bước · get(i) trên LinkedList: ~n²/4 bước', 'info'),
+      out('ArrayList thường nhanh hơn nhiều lần  ← vì sao?', 'warn'),
     ],
     {
       sfx: 'blip',
       teachingNote: {
-        vi: 'Dừng ở đây: cùng số bước, chênh 15 lần. Cho lớp đoán trước khi sang bước sau.',
-        en: 'Pause here: same step count, 15× apart. Let the class guess before the next step.',
+        vi: 'Dừng ở đây: cùng số bước (for-each), vẫn chênh nhiều lần. Cho lớp đoán trước khi sang bước sau.',
+        en: 'Pause here: same step count (for-each), still far apart. Let the class guess before the next step.',
       },
     }
   );
@@ -207,8 +214,8 @@ function buildAccess(): SimStep[] {
     'cache',
     { vi: 'Câu trả lời nằm ở cache: 64 byte một lần nạp', en: 'The answer is the cache: 64 bytes per fetch' },
     {
-      vi: 'Cache không bao giờ nạp một phần tử — nó nạp nguyên dòng 64 byte. Với ArrayList, một lần trượt cache mang về luôn 16 phần tử kế tiếp, nên 15 lần đọc sau gần như miễn phí. Với LinkedList, node kế tiếp nằm ở một chỗ hoàn toàn khác nên dòng vừa nạp chẳng chứa gì hữu ích — gần như mỗi phần tử là một lần trượt.',
-      en: 'A cache never fetches one element — it fetches a whole 64-byte line. For an ArrayList a single miss brings in the next 16 elements, so the following 15 reads are nearly free. For a LinkedList the next node lives somewhere else entirely, so the line just loaded contains nothing useful — almost every element is its own miss.',
+      vi: 'CACHE là bộ nhớ nhỏ, rất nhanh sát CPU. Nó nạp theo DÒNG (cache line) — trên phần lớn CPU x86-64 và ARM hiện nay là 64 byte. Với mảng tham chiếu 4 byte, một dòng chứa 16 tham chiếu kế nhau, và bộ nạp trước (prefetcher) của CPU còn đoán được truy cập tuần tự. Với LinkedList, node kế THƯỜNG nằm ở chỗ khác nên dòng vừa nạp ít khi chứa nó — dễ trượt cache hơn nhiều. Mức độ thật tuỳ phần cứng, cách JVM cấp phát (node tạo liên tiếp có thể nằm gần nhau) và trạng thái cache.',
+      en: 'The CACHE is a small, very fast memory next to the CPU. It loads by LINE — 64 bytes on most current x86-64 and ARM CPUs. With 4-byte references, one line holds 16 consecutive references, and the CPU prefetcher also predicts sequential access. With a LinkedList the next node is OFTEN elsewhere, so the line just loaded rarely contains it — many more misses. The real effect depends on hardware, how the JVM allocates (nodes created back to back may sit close together) and cache state.',
     },
     3200,
     [
@@ -218,8 +225,8 @@ function buildAccess(): SimStep[] {
       nd('jump', 'k1', '0x8A20', 'trượt cache', 'err'),
       nd('jump', 'k2', '0x3F10', 'trượt cache', 'err'),
       nd('jump', 'k3', '0xC402', 'trượt cache', 'err'),
-      out('ArrayList: 1 lần trượt / 16 phần tử', 'ok'),
-      out('LinkedList: ~1 lần trượt / 1 phần tử', 'err'),
+      out('ArrayList: ~1 lần trượt / 16 tham chiếu (dòng 64 byte)', 'ok'),
+      out('LinkedList: thường trượt nhiều hơn hẳn (tuỳ máy)', 'err'),
     ],
     { sfx: 'stream' }
   );
@@ -228,8 +235,8 @@ function buildAccess(): SimStep[] {
     'lesson',
     { vi: 'Bài học: độ phức tạp đếm số phép, cache quyết định giá mỗi phép', en: 'The lesson: complexity counts operations, the cache prices them' },
     {
-      vi: 'Hai cấu trúc cùng O(n) có thể chênh nhau hàng chục lần chỉ vì cách chúng nằm trong bộ nhớ. Đây cũng là lý do mảng thường thắng trong thực tế dù lý thuyết nói hoà — và là lý do đo bao giờ cũng đáng tin hơn suy luận từ bảng. Xem thêm kịch bản "Bộ nhớ và cache" cùng bộ để hiểu tầng dưới.',
-      en: 'Two structures with the same O(n) can differ by an order of magnitude purely because of how they sit in memory. It is also why arrays usually win in practice when theory calls it a tie — and why measuring beats reasoning from a table. See the companion "Memory and cache" scenario for the layer underneath.',
+      vi: 'Hai cấu trúc cùng O(n) có thể chênh nhau nhiều lần chỉ vì cách chúng nằm trong bộ nhớ. Vì vậy mảng thường thắng trong thực tế dù lý thuyết nói hoà — và đo (đúng phương pháp: JMH, có khởi động/warm-up, nhiều lần lặp, cùng máy) đáng tin hơn suy luận từ bảng. Xem thêm kịch bản “Bộ nhớ và cache”.',
+      en: 'Two O(n) structures can differ several-fold purely because of how they sit in memory. That is why arrays usually win in practice when theory calls it a tie — and why a proper measurement (JMH, warm-up, many iterations, same machine) beats reasoning from a table. See also the “Memory and cache” scenario.',
     },
     3000,
     [lines([])],
@@ -248,8 +255,8 @@ function buildInsert(): SimStep[] {
     'shift',
     { vi: 'ArrayList chèn giữa: phải dịch nửa mảng sang phải', en: 'ArrayList insert: shift half the array right' },
     {
-      vi: 'Vì các phần tử phải nằm liền nhau, muốn nhét thêm một chỗ ở giữa thì mọi phần tử phía sau phải lùi một ô. Với danh sách một triệu phần tử, chèn ở giữa là chép 500.000 phần tử. Đây là O(n) và bảng độ phức tạp nói đúng.',
-      en: 'Because elements must stay contiguous, making room in the middle means every element after it moves up one slot. On a million-element list, inserting in the middle copies 500,000 elements. That is O(n), and the complexity table is right.',
+      vi: 'Các ô của mảng phải liền nhau, nên muốn chèn ở giữa thì mọi ô phía sau lùi một chỗ. Với 1.000.000 phần tử, chèn ở vị trí 500.000 là dịch 500.000 THAM CHIẾU (`System.arraycopy`), các đối tượng không di chuyển. Nếu mảng đã đầy còn phải cấp mảng lớn hơn và chép toàn bộ trước. `add(index, x)` chèn giữa là O(n); khác với `add(x)` thêm vào CUỐI là O(1) khấu hao.',
+      en: 'Array slots must stay contiguous, so inserting in the middle shifts every later slot by one. With 1,000,000 elements, inserting at 500,000 shifts 500,000 REFERENCES (`System.arraycopy`); the objects themselves do not move. If the array is full it must first allocate a bigger one and copy everything. `add(index, x)` in the middle is O(n); unlike `add(x)` at the END, which is amortised O(1).',
     },
     2900,
     [
@@ -258,7 +265,7 @@ function buildInsert(): SimStep[] {
       cell('s1', '[1]', '3', 'muted'),
       cell('s2', '[2]', '9  → dịch sang [3]', 'warn'),
       cell('s3', '[3]', '1  → dịch sang [4]', 'warn'),
-      out('ArrayList.add(giữa) → chép 500.000 phần tử · 1,8ms', 'warn'),
+      out('ArrayList.add(giữa) → dịch 500.000 tham chiếu', 'warn'),
     ],
     { sfx: 'stream' }
   );
@@ -267,8 +274,8 @@ function buildInsert(): SimStep[] {
     'relink',
     { vi: 'LinkedList chèn: chỉ nối lại hai con trỏ', en: 'LinkedList insert: just relink two pointers' },
     {
-      vi: 'Không phần tử nào phải nhúc nhích. Tạo node mới, cho nó trỏ tới node sau, rồi sửa node trước trỏ vào nó — xong, đúng hai phép gán. Không phụ thuộc danh sách dài bao nhiêu. Đây là chỗ LinkedList thắng thật, và thắng đậm.',
-      en: 'Nothing moves. Create the new node, point it at the following node, then make the preceding node point at it — done, exactly two assignments. Independent of how long the list is. This is where a LinkedList genuinely wins, and wins big.',
+      vi: 'Không phần tử nào phải dịch. Khi ĐÃ có sẵn node đứng trước/sau chỗ chèn: tạo node mới, gán prev/next của nó, rồi sửa next của node trước và prev của node sau — với danh sách liên kết ĐÔI như Java là khoảng bốn phép gán (hình vẽ kiểu đơn cho gọn). Số phép không phụ thuộc độ dài danh sách: O(1) — NẾU đã đứng đúng chỗ.',
+      en: 'Nothing shifts. Given the nodes before/after the insertion point: create the node, set its prev/next, then fix the previous node’s next and the following node’s prev — about four assignments for a DOUBLY linked list like Java’s (the picture is drawn singly for brevity). The count does not depend on list length: O(1) — IF you are already in place.',
     },
     2900,
     [
@@ -276,7 +283,7 @@ function buildInsert(): SimStep[] {
       nd('n', 'm1', 'node A', '→ node MỚI', 'ok'),
       nd('n', 'm2', 'node MỚI', '→ node B', 'ok'),
       nd('n', 'm3', 'node B', 'không đổi', 'muted'),
-      out('LinkedList: 2 phép gán · không phụ thuộc n', 'ok'),
+      out('LinkedList: vài phép gán · không phụ thuộc n (khi đã đứng sẵn)', 'ok'),
     ],
     { sfx: 'ping' }
   );
@@ -285,15 +292,15 @@ function buildInsert(): SimStep[] {
     'catch',
     { vi: 'Nhưng đó là khi bạn ĐÃ ĐỨNG SẴN ở chỗ cần chèn', en: 'But that assumes you are ALREADY standing there' },
     {
-      vi: 'Đây là chỗ bảng độ phức tạp đánh lừa nhiều người nhất. `list.add(500000, x)` phải ĐI TỚI vị trí 500.000 trước đã — và đi tới thì tốn 500.000 bước. Cộng lại vẫn là O(n), và đo thật còn chậm hơn ArrayList vì mỗi bước là một lần trượt cache, trong khi ArrayList chép khối liền nhau rất nhanh.',
-      en: 'This is where the complexity table misleads people most. `list.add(500000, x)` must first REACH position 500,000 — and reaching it costs 500,000 steps. Together that is still O(n), and measured it is slower than ArrayList, because every step is a cache miss while ArrayList copies a contiguous block very fast.',
+      vi: 'Đây là chỗ bảng độ phức tạp đánh lừa nhiều người nhất. `list.add(500000, x)` phải ĐI TỚI vị trí đó trước — Java đi từ đầu hoặc cuối gần hơn, ở giữa thì ~500.000 bước. Cộng lại vẫn là O(n). Và thường còn chậm hơn ArrayList, vì lần theo tham chiếu dễ trượt cache còn ArrayList dịch một khối liền nhau rất nhanh — nhận định định tính, không phải số đo.',
+      en: 'This is where the complexity table misleads people most. `list.add(500000, x)` must first REACH that position — Java walks from the closer end, ~500,000 steps in the middle. Together still O(n). And often slower than ArrayList, because following references misses the cache easily while ArrayList shifts one contiguous block very fast — a qualitative claim, not a measurement.',
     },
     3200,
     [
       lines([6]),
       nd('jump', 'w1', '500.000 bước để TỚI chỗ chèn', 'mỗi bước 1 lần trượt cache', 'err'),
-      out('LinkedList.add(500000, x) → 2,4ms', 'err'),
-      out('ArrayList.add(500000, x) → 1,8ms  ← vẫn nhanh hơn', 'ok'),
+      out('LinkedList.add(500000, x) → đi ~500.000 bước rồi nối', 'err'),
+      out('ArrayList.add(500000, x) → dịch 1 khối liền  ← thường nhanh hơn', 'ok'),
     ],
     {
       sfx: 'error',
@@ -308,14 +315,14 @@ function buildInsert(): SimStep[] {
     'iterator',
     { vi: 'Khi nào LinkedList thắng thật: đã có con trỏ đứng đúng chỗ', en: 'When LinkedList truly wins: an iterator already in place' },
     {
-      vi: 'Đang duyệt bằng iterator và xoá dần các phần tử thoả điều kiện — lúc đó bạn đã đứng ngay tại node, và `it.remove()` chỉ tốn hai phép gán. Làm việc tương tự trên ArrayList thì mỗi lần xoá lại phải dịch cả đuôi mảng, thành O(n²) cho cả vòng lặp. Đây mới là tình huống đáng đổi cấu trúc.',
-      en: 'You are iterating and removing elements that match a condition — you are already standing at the node, and `it.remove()` costs two assignments. Doing the same on an ArrayList shifts the tail on every removal, making the whole loop O(n²). That is the situation worth switching structures for.',
+      vi: 'ITERATOR là con trỏ duyệt giữ vị trí hiện tại. Đang duyệt và xoá dần các phần tử thoả điều kiện: với LinkedList bạn đã đứng tại node, `it.remove()` là O(1). Với ArrayList, mỗi `it.remove()` dịch phần đuôi phía sau ⇒ xoá nhiều phần tử rải khắp danh sách có thể thành O(n²). Nhưng ArrayList có cách tốt hơn: `list.removeIf(điều kiện)` xoá hàng loạt trong MỘT lượt O(n). Nên so sánh công bằng là LinkedList + iterator với ArrayList.removeIf — và thường ArrayList vẫn không thua.',
+      en: 'An ITERATOR is a cursor that remembers its position. Walking and removing matches: on a LinkedList you are at the node, so `it.remove()` is O(1). On an ArrayList each `it.remove()` shifts the tail ⇒ removing many elements spread through the list can become O(n²). But ArrayList has a better tool: `list.removeIf(condition)` removes in ONE O(n) pass. The fair comparison is LinkedList + iterator vs ArrayList.removeIf — and ArrayList often does not lose.',
     },
     3100,
     [
       nd('jump', 'w2', 'iterator đã ở đúng node', 'remove() = 2 phép gán', 'ok'),
       out('xoá nhiều phần tử khi duyệt:', 'info'),
-      out('LinkedList O(n) · ArrayList O(n²)', 'ok'),
+      out('LinkedList+iterator O(n) · ArrayList it.remove() có thể O(n²) · removeIf O(n)', 'ok'),
     ],
     { sfx: 'success' }
   );
@@ -324,16 +331,16 @@ function buildInsert(): SimStep[] {
     'grow',
     { vi: 'Và chuyện ArrayList phải lớn lên', en: 'And the matter of ArrayList growing' },
     {
-      vi: 'Mảng có kích thước cố định, nên khi đầy thì ArrayList cấp một mảng mới lớn gấp rưỡi rồi chép toàn bộ sang. Lần chép đó tốn O(n), nhưng vì dung lượng tăng theo cấp số nhân nên chia đều ra mỗi lần `add` vẫn chỉ tốn O(1) — gọi là chi phí khấu hao. Biết trước số phần tử thì cứ `new ArrayList<>(n)` để khỏi chép lại lần nào.',
-      en: 'Arrays have a fixed size, so when full an ArrayList allocates a new array half again as large and copies everything over. That copy costs O(n), but because capacity grows geometrically the cost spread across all `add` calls is still O(1) — amortised cost. If you know the count in advance, use `new ArrayList<>(n)` and avoid every copy.',
+      vi: 'CAPACITY (sức chứa) là độ dài mảng bên trong, khác size (số phần tử đang có). Mảng không giãn được, nên khi đầy ArrayList cấp mảng lớn hơn rồi chép sang. OpenJDK hiện tăng khoảng 1,5 lần — đây là chi tiết cài đặt; Javadoc chỉ hứa “adding an element has constant amortized time cost”. Nhờ tăng theo cấp số nhân, `add(x)` vào cuối là O(1) KHẤU HAO (chia đều chi phí chép thỉnh thoảng cho mọi lần add). `new ArrayList<>(n)` hoặc `ensureCapacity(n)` tránh cấp phát lại khi thêm tới n phần tử — nhưng không tránh việc dịch khi chèn giữa.',
+      en: 'CAPACITY is the length of the internal array, distinct from size (elements present). Arrays cannot grow, so when full an ArrayList allocates a bigger array and copies over. Current OpenJDK grows by about 1.5× — an implementation detail; the Javadoc only promises “adding an element has constant amortized time cost”. Thanks to geometric growth, `add(x)` at the end is AMORTISED O(1) (the occasional copy spread over all adds). `new ArrayList<>(n)` or `ensureCapacity(n)` avoids reallocations up to n elements — but not the shifting of a middle insert.',
     },
     3100,
     [
       wipeArr(),
       cell('g0', 'cũ · sức chứa 10', 'đầy', 'warn'),
       cell('g1', 'mới · sức chứa 15', 'chép 10 phần tử sang', 'ok'),
-      out('gấp 1,5 lần mỗi lần đầy → khấu hao O(1)', 'ok'),
-      out('biết trước n → new ArrayList<>(n) → 0 lần chép', 'ok'),
+      out('OpenJDK: ~1,5× mỗi lần đầy (chi tiết cài đặt) → add cuối khấu hao O(1)', 'ok'),
+      out('biết trước n → new ArrayList<>(n) → không cấp phát lại tới n', 'ok'),
     ],
     { sfx: 'blip' }
   );
@@ -342,8 +349,8 @@ function buildInsert(): SimStep[] {
     'verdict',
     { vi: 'Luật thực dụng: mặc định ArrayList', en: 'The practical rule: default to ArrayList' },
     {
-      vi: 'Hơn 90% trường hợp trong mã thật là duyệt và truy cập theo chỉ số — ArrayList thắng cả hai. LinkedList chỉ đáng dùng khi bạn chèn/xoá liên tục ở giữa THÔNG QUA iterator, hoặc cần hàng đợi hai đầu. Và mỗi node LinkedList còn tốn thêm 24–40 byte cho con trỏ với phần đầu đối tượng, nên nó cũng ngốn bộ nhớ hơn hẳn.',
-      en: 'Over 90% of real code iterates and indexes — ArrayList wins both. A LinkedList is worth it only when you repeatedly insert or remove in the middle THROUGH an iterator, or need a double-ended queue. And each LinkedList node carries an extra 24–40 bytes of pointers and object header, so it uses considerably more memory too.',
+      vi: 'Trong nhiều chương trình, thao tác chính là duyệt và truy cập theo chỉ số — ArrayList mạnh ở cả hai. Hãy chọn theo cách dùng thật (workload): cần thêm/bớt ở HAI ĐẦU thì `ArrayDeque` thường tốt hơn LinkedList; cần chèn/xoá nhiều ở giữa khi đang đứng sẵn bằng iterator thì LinkedList có lý do. Mỗi node LinkedList còn tốn thêm bộ nhớ cho phần đầu đối tượng và hai tham chiếu — cỡ vài chục byte, tuỳ JVM, nén con trỏ và căn lề.',
+      en: 'In many programs the dominant operations are iteration and indexed access — ArrayList is strong at both. Choose by the real workload: adding/removing at BOTH ENDS usually suits `ArrayDeque` better than LinkedList; heavy middle insert/remove while already positioned with an iterator is a reason for LinkedList. Each LinkedList node also costs extra memory for the object header and two references — a few dozen bytes, depending on JVM, compressed oops and alignment.',
     },
     3100,
     [lines([]), out('mặc định ArrayList · đổi khi ĐO được lý do', 'ok')],
@@ -357,12 +364,13 @@ export const listVsLinkedScenario: Scenario = {
   id: 'list-vs-linked',
   name: { vi: 'ArrayList so với LinkedList — trong bộ nhớ', en: 'ArrayList vs LinkedList — in memory' },
   tagline: {
-    vi: 'Duyệt hết danh sách thì cả hai đều O(n), vậy mà ArrayList vẫn nhanh gấp 15 lần. Bảng độ phức tạp không giải thích được, vì nó đếm số phép tính chứ không tính giá mỗi phép.',
-    en: 'Walking the whole list is O(n) for both, yet ArrayList is still 15× faster. The complexity table cannot explain it, because it counts operations without pricing them.',
+    vi: 'Duyệt hết bằng for-each thì cả hai đều O(n), vậy mà ArrayList thường nhanh hơn nhiều lần; còn duyệt LinkedList bằng get(i) là O(n²). Bảng độ phức tạp đếm số phép, không tính giá mỗi phép.',
+    en: 'With for-each, walking the whole list is O(n) for both, yet ArrayList is usually several times faster; walking a LinkedList with get(i) is O(n²). The complexity table counts operations without pricing them.',
   },
   icon: Layers,
   accent: '#34d399',
   group: 'oop',
+  keywords: ['arraylist', 'linkedlist', 'list', 'danh sach', 'mang', 'array', 'iterator', 'cache', 'big o', 'do phuc tap'],
   lesson: {
     course: 'data-structures-and-algorithms',
     subject: 'CSD201',
@@ -382,7 +390,7 @@ export const listVsLinkedScenario: Scenario = {
         {
           value: 'access',
           label: 'Truy cập & duyệt',
-          fullLabel: 'Cùng O(n) mà chênh 15 lần',
+          fullLabel: 'Cùng O(n) mà chênh nhiều lần',
           color: '#34d399',
           hint: { vi: 'cache nạp 64 byte một lần', en: 'the cache fetches 64 bytes at a time' },
         },

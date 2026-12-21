@@ -47,6 +47,7 @@ export const spamClickScenario: Scenario = {
   },
   icon: MousePointerClick,
   accent: '#f43f5e',
+  keywords: ['spam click', 'double submit', 'idempotency', 'idempotent', 'idempotency-key', 'rate limit', '429', 'thanh toan', 'retry', 'redis'],
   nodes,
   edges,
   options: [
@@ -360,8 +361,8 @@ export const spamClickScenario: Scenario = {
       alsoInFlight: [{ edge: 'e_edge_api', at: 0.5, label: '#2' }],
       title: { vi: 'Ghi KẾT QUẢ vào khoá, không chỉ ghi cờ', en: 'Store the RESULT under the key, not just a flag' },
       detail: {
-        vi: 'Chi tiết hay bị làm ẩu: đừng chỉ lưu "đã xử lý", hãy lưu luôn phản hồi đầy đủ (mã đơn, số tiền, trạng thái). Nhờ vậy request lặp không những không trừ tiền lần nữa mà còn trả về ĐÚNG kết quả của lần đầu — client không phân biệt được đâu là lần thật, và đó chính là điều ta muốn.',
-        en: 'The detail people skimp on: do not store just "processed", store the full response (order id, amount, status). That way a duplicate not only avoids a second charge but returns the EXACT result of the first — the client cannot tell which call was the real one, and that is precisely the goal.',
+        vi: 'Chi tiết hay bị làm ẩu: đừng chỉ lưu “đã xử lý”, hãy lưu luôn phản hồi (mã đơn, số tiền, trạng thái). Nhờ vậy request lặp không trừ tiền lần nữa và còn nhận lại kết quả của lần đầu. Đây là LỰA CHỌN THIẾT KẾ của ví dụ (giống cách Stripe làm với Idempotency-Key), không phải yêu cầu của định nghĩa idempotent. Lưu ý thêm: khoá Redis có TTL (ở đây 24 giờ) và Redis có thể mất dữ liệu khi sự cố — nguồn sự thật bền vững vẫn nên là CSDL (vd. cột idempotency_key UNIQUE trên bảng đơn hàng).',
+        en: 'A detail often botched: do not store just “processed” — store the response too (order id, amount, status). Then a repeat request is not charged again and gets the first result back. This is a DESIGN CHOICE of the example (as Stripe does with Idempotency-Key), not something the definition of idempotence requires. Also: the Redis key has a TTL (24 h here) and Redis can lose data in a failure — the durable source of truth should still be the database (e.g. a UNIQUE idempotency_key column on the orders table).',
       },
       payload: { key: 'idem:9f2c1a7e-…-4b81', value: { status: 201, orderId: 'ord_88213', amount: 499000 }, ttl: 86400 },
       nodeStates: { cache: 'success' },
@@ -378,8 +379,8 @@ export const spamClickScenario: Scenario = {
       alsoInFlight: [{ edge: 'e_edge_api', at: 0.35, label: '#3' }],
       title: { vi: 'Request #2: khoá đã có → KHÔNG trừ tiền', en: 'Request #2: key exists → NO second charge' },
       detail: {
-        vi: 'SET NX thất bại vì khoá đã tồn tại. Server không chạm tới CSDL, không tạo đơn, không trừ đồng nào — nó đọc kết quả đã lưu và trả về nguyên vẹn. Hãy để ý mũi tên trên sơ đồ: KHÔNG có đường nào đi xuống PostgreSQL ở bước này. Đó là toàn bộ điểm khác biệt.',
-        en: 'The SET NX fails because the key is already there. The server never touches the database, never creates an order, never moves a đồng — it reads the stored result and returns it verbatim. Watch the arrows: nothing goes down to PostgreSQL in this step. That is the entire difference.',
+        vi: 'SET NX thất bại vì khoá đã tồn tại và đã chứa kết quả của request #1. Server không tạo đơn, không trừ tiền — đọc kết quả đã lưu và trả lại. Trên sơ đồ, bước này KHÔNG có mũi tên xuống PostgreSQL. Trường hợp request #2 tới khi #1 VẪN ĐANG xử lý (khoá còn “processing”), server không được làm lại; thường trả 409 Conflict hoặc chờ/thăm dò lại sau — kịch bản này vẽ trường hợp #1 đã xong.',
+        en: 'SET NX fails because the key exists and already holds request #1’s result. The server creates no order and charges nothing — it reads the stored result and returns it. On the diagram, no arrow goes down to PostgreSQL in this step. If request #2 arrives while #1 is STILL processing (key still “processing”), the server must not redo it; typically it returns 409 Conflict or asks the client to retry later — this scenario draws the case where #1 has finished.',
       },
       payload: { orderId: 'ord_88213', amount: 499000, idempotentReplay: true },
       nodeStates: { cache: 'success', db: 'idle' },
@@ -395,8 +396,8 @@ export const spamClickScenario: Scenario = {
       latencyMs: 1,
       title: { vi: 'Request #3: y hệt — vẫn một đơn hàng', en: 'Request #3: same again — still one order' },
       detail: {
-        vi: 'Bấm mười lần cũng vậy. Đây là định nghĩa của idempotent: thực hiện nhiều lần cho ra đúng kết quả như thực hiện một lần. Và lợi ích lớn hơn cả việc chặn spam click — nó khiến việc THỬ LẠI trở nên an toàn. Không có idempotency thì không dám tự động retry; mà không dám retry thì mọi lỗi mạng thoáng qua đều thành giao dịch thất bại.',
-        en: 'Ten clicks would be the same. That is the definition of idempotent: performing it many times yields exactly the result of performing it once. And the payoff is bigger than blocking double-clicks — it makes RETRIES safe. Without idempotency you dare not auto-retry; and if you dare not retry, every transient network blip becomes a failed transaction.',
+        vi: 'Bấm mười lần cũng vậy. Định nghĩa đúng (RFC 9110 §9.2.2): một phương thức là IDEMPOTENT nếu tác động DỰ ĐỊNH lên server của nhiều request giống hệt nhau bằng tác động của MỘT request — PHẢN HỒI có thể khác nhau (vd. lần sau nhận 409 hay 200 thay vì 201). POST mặc định không idempotent; Idempotency-Key là cách ứng dụng TỰ làm cho một POST cụ thể có tính chất đó. Lợi ích lớn hơn chặn spam click: nó khiến việc THỬ LẠI an toàn hơn — không có nó thì không dám tự động retry.',
+        en: 'Ten clicks would be the same. The precise definition (RFC 9110 §9.2.2): a method is IDEMPOTENT if the intended effect on the server of several identical requests equals that of ONE request — the RESPONSES may differ (e.g. a later 409 or 200 instead of 201). POST is not idempotent by default; an Idempotency-Key is how an application MAKES a particular POST behave that way. The payoff is bigger than blocking double-clicks: it makes RETRIES safer — without it you dare not auto-retry.',
       },
       nodeStates: { api: 'success', db: 'idle' },
       sfx: 'ping',
@@ -416,8 +417,8 @@ export const spamClickScenario: Scenario = {
       packetLabel: '3 × 201 (cùng 1 đơn)',
       title: { vi: 'Ba phản hồi giống hệt, một lần trừ tiền', en: 'Three identical responses, one charge' },
       detail: {
-        vi: 'Cả ba lần bấm đều nhận 201 kèm cùng orderId ord_88213. Giao diện không cần xử lý gì đặc biệt, người dùng thấy đúng một đơn, ví bị trừ đúng 499.000đ. Ba chỗ cần khoá idempotency trong một dự án thật: tạo đơn/thanh toán, webhook từ đối tác, và mọi job trong hàng đợi (vì hàng đợi luôn là "ít nhất một lần").',
-        en: 'All three clicks receive a 201 carrying the same orderId ord_88213. The UI needs no special handling, the user sees exactly one order, the wallet is down exactly 499,000₫. The three places a real project needs idempotency: order/payment creation, partner webhooks, and every queue job (because queues are always at-least-once).',
+        vi: 'Ở ví dụ này, cả ba lần bấm đều nhận 201 kèm cùng orderId ord_88213 — vì ta CHỌN trả lại phản hồi đã lưu; một API khác có thể trả 200/409 cho lần lặp mà vẫn đúng định nghĩa. Người dùng thấy đúng một đơn, ví bị trừ đúng 499.000đ. Những chỗ nên có khoá idempotency trong dự án thật: tạo đơn/thanh toán, webhook từ đối tác, và các job trong hàng đợi (thường giao “ít nhất một lần”).',
+        en: 'In this example all three clicks get 201 with the same orderId ord_88213 — because we CHOSE to replay the stored response; another API could answer repeats with 200/409 and still meet the definition. The user sees exactly one order and is charged exactly 499,000đ. Where idempotency keys belong in a real project: order creation/payments, partner webhooks, and queued jobs (usually delivered “at least once”).',
       },
       payload: { orderId: 'ord_88213', amount: 499000, walletAfter: 701000 },
       nodeStates: { user: 'success' },

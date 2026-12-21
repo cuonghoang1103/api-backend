@@ -25,12 +25,24 @@ const edges = [
   { id: 'e_api_rt', from: 'api', to: 'rt' },
 ];
 
+/**
+ * Dáng thân webhook theo tài liệu PayOS (payos.vn › Webhook thông tin thanh
+ * toán / Kiểm tra dữ liệu với signature, xem 21/12/2026): `signature` nằm
+ * TRONG thân JSON, ký HMAC-SHA256 trên `data` đã sắp khoá theo alphabet dạng
+ * key=value&…. Giá trị dưới đây là minh hoạ, rút gọn trường.
+ */
 const PAYLOAD = {
-  orderCode: 88213,
-  amount: 499000,
-  status: 'PAID',
-  transactionId: 'FT26072812345',
-  paidAt: '2026-07-28T09:41:02.000Z',
+  code: '00',
+  desc: 'success',
+  success: true,
+  data: {
+    orderCode: 88213,
+    amount: 499000,
+    description: 'DH88213',
+    reference: 'FT26072812345',
+    transactionDateTime: '2026-07-28 09:41:02',
+  },
+  signature: 'a91f6c2d…',
 };
 
 export const webhookScenario: Scenario = {
@@ -41,6 +53,7 @@ export const webhookScenario: Scenario = {
     en: 'Delivered twice, delivered out of order, called by a stranger — three things every webhook endpoint eventually meets, and how to survive each.',
   },
   icon: Webhook,
+  keywords: ['webhook', 'payos', 'thanh toan', 'payment', 'hmac', 'signature', 'chu ky', 'idempotency', 'outbox', 'retry'],
   accent: '#34d399',
   lesson: {
     course: 'nodejs',
@@ -81,8 +94,8 @@ export const webhookScenario: Scenario = {
           vi: 'Endpoint webhook BẮT BUỘC phải công khai — cổng thanh toán cần gọi được vào. Nghĩa là cả internet cũng gọi được. Kẻ tấn công chỉ cần đoán đường dẫn rồi gửi một JSON nói "đơn 88213 đã thanh toán 499.000đ". Không có xác thực người dùng nào ở đây để dựa vào: không cookie, không JWT, không phiên làm việc.',
           en: 'A webhook endpoint MUST be public — the gateway has to reach it. Which means the whole internet can reach it too. An attacker only needs to guess the path and post a JSON saying "order 88213 was paid 499,000₫". There is no user authentication to lean on here: no cookie, no JWT, no session.',
         },
-        payload: { ...PAYLOAD, note: 'do kẻ tấn công tự soạn' },
-        headers: { 'X-Payos-Signature': 'deadbeefdeadbeef…' },
+        // PayOS gửi chữ ký TRONG thân JSON (trường `signature`), không ở header.
+        payload: { ...PAYLOAD, signature: 'deadbeefdeadbeef…', note: 'do kẻ tấn công tự soạn' },
         nodeStates: { api: 'processing' },
         sfx: 'buzz',
         teachingNote: {
@@ -99,8 +112,8 @@ export const webhookScenario: Scenario = {
         latencyMs: 1,
         title: { vi: 'Chữ ký HMAC không khớp — chặn', en: 'HMAC does not match — rejected' },
         detail: {
-          vi: 'Server tự tính HMAC-SHA256 của thân request bằng khoá bí mật chỉ mình nó và PayOS biết, rồi so với header. Kẻ tấn công không có khoá nên không tạo nổi chữ ký đúng. Ba điều bắt buộc: (1) ký trên thân RAW, không phải trên object đã parse rồi stringify lại — thứ tự khoá và khoảng trắng đổi là chữ ký hỏng; (2) so sánh bằng hàm timing-safe, không dùng `===`; (3) kiểm cả timestamp để chặn phát lại chữ ký cũ.',
-          en: 'The server computes HMAC-SHA256 of the request body with a secret only it and PayOS know, then compares against the header. The attacker has no secret, so cannot forge a valid one. Three musts: (1) sign the RAW body, never a parsed-then-restringified object — key order and whitespace changes break the signature; (2) compare with a timing-safe function, not `===`; (3) check the timestamp too, to stop replay of an old valid signature.',
+          vi: 'PayOS (theo tài liệu payos.vn “Kiểm tra dữ liệu với signature”, xem 21/12/2026) đặt `signature` NGAY TRONG thân JSON, cạnh object `data`. Server lấy `data`, SẮP XẾP các khoá theo bảng chữ cái, nối thành chuỗi `key1=value1&key2=value2…` (null/undefined thành chuỗi rỗng), tính HMAC-SHA256 bằng checksum key mà chỉ bạn và PayOS biết, rồi so với `signature`. Kẻ tấn công không có khoá nên không tạo nổi chữ ký đúng. Thêm: (1) so sánh bằng hàm timing-safe (`crypto.timingSafeEqual`), không dùng `===`; (2) chữ ký đúng KHÔNG chống phát lại — vẫn phải chống trùng theo mã giao dịch/đơn ở các bước sau. Nên dùng SDK chính thức của PayOS để khỏi tự viết sai.',
+          en: 'PayOS (per the payos.vn doc “Kiểm tra dữ liệu với signature”, checked 21/12/2026) puts `signature` INSIDE the JSON body, next to the `data` object. The server takes `data`, SORTS its keys alphabetically, joins them as `key1=value1&key2=value2…` (null/undefined become empty strings), computes HMAC-SHA256 with the checksum key only you and PayOS know, and compares with `signature`. An attacker without the key cannot produce a valid signature. Also: (1) compare with a timing-safe function (`crypto.timingSafeEqual`), not `===`; (2) a valid signature does NOT prevent replay — you still dedupe on the transaction/order code in later steps. Prefer PayOS’s official SDK over hand-rolled code.',
         },
         payload: { expected: 'a91f…', received: 'dead…', match: false },
         nodeStates: { api: 'error', db: 'idle' },
@@ -138,8 +151,8 @@ export const webhookScenario: Scenario = {
         alsoInFlight: [{ edge: 'e_psp_api', at: 0.28, label: 'status=PENDING (t=1)', kind: 'ACK' }],
         title: { vi: 'PAID tới TRƯỚC, PENDING còn đang trên đường', en: 'PAID arrives FIRST, PENDING is still travelling' },
         detail: {
-          vi: 'Cổng thanh toán gửi PENDING trước rồi mới PAID, nhưng hai gói đi hai đường mạng khác nhau và gói sau về trước. Webhook KHÔNG bảo đảm thứ tự — không cổng nào trên thế giới bảo đảm điều đó. Nếu bạn xử lý theo thứ tự nhận được, đơn hàng sẽ bị PENDING ghi đè lên PAID và khách hàng trả tiền rồi mà đơn vẫn treo.',
-          en: 'The gateway sent PENDING first and PAID second, but the two packets took different network paths and the later one won. Webhooks do NOT guarantee ordering — no gateway on earth promises it. Process them in arrival order and PENDING overwrites PAID: the customer has paid and the order still shows unpaid.',
+          vi: 'Nhánh này là tình huống CHUNG cho cổng gửi nhiều sự kiện trạng thái (PENDING rồi PAID…) — không phải mô tả chính xác webhook PayOS, vốn chủ yếu báo giao dịch đã thành công. Hai lần gửi có thể đi hai đường mạng/hai lượt thử lại khác nhau, gói sau về trước. Hầu hết nhà cung cấp KHÔNG bảo đảm thứ tự webhook. Nếu xử lý theo thứ tự nhận được, PENDING có thể ghi đè PAID và khách đã trả tiền mà đơn vẫn treo.',
+          en: 'This branch is a GENERAL case for gateways that send several status events (PENDING then PAID…) — not an exact description of PayOS’s webhook, which mainly reports completed payments. Two deliveries can take different network paths/retries and the later one arrives first. Most providers do NOT guarantee webhook ordering. Processing in arrival order can let PENDING overwrite PAID, leaving a paid order stuck.',
         },
         payload: PAYLOAD,
         nodeStates: { api: 'processing' },
@@ -212,7 +225,7 @@ export const webhookScenario: Scenario = {
         en: 'The buyer just finished scanning the QR. This is the reverse direction from a normal API: you are the one being called. Never rely on the user being redirected to a "payment success" page — they may close the browser the instant they pay. The webhook is the source of truth.',
       },
       payload: PAYLOAD,
-      headers: { 'X-Payos-Signature': 'a91f6c2d…', 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json' },
       nodeStates: { psp: 'active', api: 'processing' },
       sfx: 'swoosh',
     });
@@ -223,10 +236,10 @@ export const webhookScenario: Scenario = {
       kind: 'TOKEN',
       duration: 1200,
       latencyMs: 1,
-      title: { vi: 'Xác minh chữ ký trên thân RAW', en: 'Verify the signature over the RAW body' },
+      title: { vi: 'Xác minh chữ ký theo đúng quy tắc của PayOS', en: 'Verify the signature the way PayOS specifies' },
       detail: {
-        vi: 'Phải lấy được thân request ở dạng byte thô TRƯỚC khi middleware JSON đụng vào. Trong Express nghĩa là cấu hình express.raw() riêng cho route này — dùng express.json() rồi JSON.stringify lại là chữ ký sẽ sai với xác suất rất cao, và bạn sẽ mất nửa ngày để hiểu vì sao.',
-        en: 'You must capture the body as raw bytes BEFORE any JSON middleware touches it. In Express that means an express.raw() mounted for this route only — parse it with express.json() then re-stringify and the signature will very likely mismatch, and you will lose half a day working out why.',
+        vi: 'Với PayOS: parse JSON bình thường (`express.json()` được), lấy `body.data` và `body.signature`, rồi tính chữ ký trên chuỗi key=value ĐÃ SẮP XẾP như bước trước — KHÔNG phải trên byte thô của cả body. Ngược lại, có những nhà cung cấp ký trên THÂN THÔ và gửi chữ ký ở HEADER (vd. Stripe `Stripe-Signature`, GitHub `X-Hub-Signature-256`): với họ mới cần `express.raw()` riêng cho route, vì parse rồi `JSON.stringify` lại sẽ đổi byte và làm chữ ký sai. Luôn làm theo tài liệu của ĐÚNG nhà cung cấp và phiên bản API đang dùng.',
+        en: 'For PayOS: parse JSON normally (`express.json()` is fine), take `body.data` and `body.signature`, and compute the signature over the SORTED key=value string from the previous step — NOT over the raw bytes of the whole body. By contrast, some providers sign the RAW body and send the signature in a HEADER (e.g. Stripe `Stripe-Signature`, GitHub `X-Hub-Signature-256`): only for them do you need a route-specific `express.raw()`, because parsing and re-`JSON.stringify` changes the bytes and breaks the signature. Always follow the docs of the RIGHT provider and API version.',
       },
       payload: { algorithm: 'HMAC-SHA256', match: true },
       nodeStates: { api: 'success' },
@@ -242,8 +255,8 @@ export const webhookScenario: Scenario = {
       packetLabel: 'SET NX event id',
       title: { vi: 'Chống xử lý trùng theo ID sự kiện', en: 'Deduplicate on the event id' },
       detail: {
-        vi: 'Mọi cổng thanh toán đều gửi theo mô hình "ít nhất một lần" — trùng là chuyện bình thường, không phải sự cố. Ghi ID sự kiện vào Redis bằng SET NX với hạn 24 giờ. Đặt được khoá thì xử lý, không đặt được thì đây là bản sao.',
-        en: 'Every gateway delivers at-least-once — duplicates are normal traffic, not an incident. Record the event id in Redis with SET NX and a 24-hour TTL. Win the key and you process; lose it and this is a duplicate.',
+        vi: 'Cổng thanh toán thường gửi lại khi không nhận được 200 (“ít nhất một lần”) — trùng là chuyện bình thường. Ví dụ dùng Redis `SET NX` với hạn 24 giờ làm LỚP CHẶN NHANH. Nhưng một khoá Redis đơn lẻ KHÔNG đủ bảo đảm: nếu đặt khoá xong rồi tiến trình chết TRƯỚC khi ghi CSDL, lần gửi lại sẽ bị coi là bản sao và sự kiện MẤT; còn quá 24 giờ thì khoá hết hạn. Cách bền hơn: chống trùng NGAY TRONG CSDL, cùng giao dịch với việc ghi thanh toán — bảng `payment_events` có ràng buộc UNIQUE(mã giao dịch), `INSERT … ON CONFLICT DO NOTHING` rồi mới cập nhật đơn; Redis (nếu dùng) chỉ là tối ưu, hoặc đặt khoá trạng thái “processing” có hạn ngắn và xoá khi lỗi.',
+        en: 'Gateways usually resend when they get no 200 (“at least once”) — duplicates are normal. The example uses Redis `SET NX` with a 24-hour TTL as a FAST FILTER. But a lone Redis key is NOT a guarantee: if the key is set and the process dies BEFORE the database write, the retry is treated as a duplicate and the event is LOST; after 24 h the key expires anyway. More robust: dedupe INSIDE the database, in the same transaction as recording the payment — a `payment_events` table with UNIQUE(transaction id), `INSERT … ON CONFLICT DO NOTHING`, then update the order; Redis (if used) is only an optimisation, or a short-lived “processing” key deleted on failure.',
       },
       payload: { key: 'webhook:payos:FT26072812345', ttl: 86400 },
       nodeStates: { cache: 'success' },
@@ -283,12 +296,12 @@ export const webhookScenario: Scenario = {
       detail: {
         vi:
           kase === 'retry'
-            ? 'Endpoint đã làm đúng mọi thứ, chỉ có điều nó gửi email và tạo ảnh hoá đơn NGAY trong handler, mất 31 giây. Timeout của PayOS là 10 giây. Với PayOS thì lần gọi này THẤT BẠI, dù thực tế đơn đã được ghi nhận thành công.'
-            : 'Trả 200 trong vài trăm mili giây. Nguyên tắc vàng: handler webhook chỉ được làm hai việc — xác minh và ghi nhận. Mọi việc nặng (gửi email, xuất hoá đơn, gọi dịch vụ khác) phải đẩy vào hàng đợi.',
+            ? 'Endpoint đã làm đúng mọi thứ, chỉ có điều nó gửi email và tạo ảnh hoá đơn NGAY trong handler, mất 31 giây. Giả sử cổng thanh toán chỉ chờ 10 giây (con số minh hoạ — kiểm thời hạn thật trong tài liệu nhà cung cấp). Với cổng, lần gọi này THẤT BẠI, dù thực tế đơn đã được ghi nhận thành công.'
+            : 'Trả 200 trong vài trăm mili giây, SAU KHI đã ghi bền trạng thái thanh toán và việc cần làm (outbox) vào CSDL. Nguyên tắc: handler webhook chỉ xác minh và ghi nhận BỀN VỮNG; việc nặng (email, hoá đơn, gọi dịch vụ khác) do worker làm sau, dựa trên bản ghi đã lưu.',
         en:
           kase === 'retry'
-            ? 'The endpoint did everything right, except it sent an email and rendered an invoice image INSIDE the handler, taking 31 seconds. PayOS times out at 10. As far as PayOS is concerned this delivery FAILED — even though the order was recorded perfectly.'
-            : 'Answer 200 within a few hundred milliseconds. The golden rule: a webhook handler may do exactly two things — verify and record. Everything heavy (email, invoice rendering, calling other services) goes on a queue.',
+            ? 'The endpoint did everything right, except it sent an email and rendered an invoice image INSIDE the handler, taking 31 seconds. Suppose the gateway waits only 10 seconds (illustrative — check the provider’s real timeout). For the gateway this delivery FAILED — even though the order was recorded perfectly.'
+            : 'Answer 200 within a few hundred milliseconds, AFTER durably recording the payment state and the work to do (outbox) in the database. The rule: a webhook handler only verifies and records DURABLY; heavy work (email, invoices, calling other services) is done later by workers, from the stored record.',
       },
       nodeStates: { api: kase === 'retry' ? 'error' : 'success', psp: kase === 'retry' ? 'error' : 'success' },
       sfx: kase === 'retry' ? 'error' : 'ping',
@@ -339,8 +352,8 @@ export const webhookScenario: Scenario = {
         duration: 1400,
         title: { vi: 'Cách sửa: đẩy việc nặng ra khỏi handler', en: 'The fix: move the heavy work out of the handler' },
         detail: {
-          vi: 'Cấu trúc đúng gồm bốn dòng: xác minh chữ ký → chống trùng → ghi trạng thái → đẩy job vào hàng đợi → trả 200. Email, hoá đơn, thông báo đều do worker làm sau. Handler xong trong 120ms và không bao giờ bị gửi lại oan nữa.',
-          en: 'The correct shape is four lines: verify signature → dedupe → record state → enqueue job → return 200. Email, invoice and notifications are the worker\'s problem afterwards. The handler finishes in 120ms and never gets redelivered for the wrong reason again.',
+          vi: 'Thứ tự an toàn: xác minh chữ ký → chống trùng + ghi trạng thái thanh toán VÀ ghi “việc cần làm” vào CSDL trong CÙNG MỘT giao dịch (mẫu outbox) → commit → trả 200. Một tiến trình khác đọc outbox rồi đẩy vào hàng đợi / gửi email, hoá đơn. Lý do: nếu trả 200 trước khi việc được ghi bền, mà tiến trình chết ngay sau đó, PayOS sẽ không gửi lại và việc bị mất. Worker cũng phải idempotent vì outbox/hàng đợi giao “ít nhất một lần”. Handler kiểu này thường xong trong vài trăm mili giây (120ms là con số minh hoạ).',
+          en: 'The safe order: verify signature → dedupe + record the payment state AND write the “work to do” into the database in the SAME transaction (outbox pattern) → commit → return 200. A separate process reads the outbox and enqueues / sends the email and invoice. Why: if you answer 200 before the work is durably recorded and the process dies right after, PayOS will not resend and the work is lost. Workers must also be idempotent since outbox/queues deliver “at least once”. Such a handler usually finishes in a few hundred milliseconds (120ms is illustrative).',
         },
         payload: { handlerMs: 120, enqueued: ['send-receipt-email', 'render-invoice-pdf'] },
         nodeStates: { api: 'success', rt: 'success' },
@@ -357,8 +370,8 @@ export const webhookScenario: Scenario = {
       packetLabel: 'order:paid',
       title: { vi: 'Đẩy việc nặng đi và báo cho người mua', en: 'Offload the heavy work and notify the buyer' },
       detail: {
-        vi: 'Email hoá đơn, cấp quyền học khoá học, cộng điểm — tất cả vào hàng đợi. Người mua nhận sự kiện realtime và màn hình chuyển sang "Đã thanh toán" ngay, dù họ đang ở tab khác. Đây là chỗ kịch bản này nối vào kịch bản Microservices và WebSocket.',
-        en: 'Receipt email, granting course access, awarding points — all queued. The buyer receives a realtime event and their screen flips to "Paid" immediately, even from another tab. This is where this scenario hands off to the Microservices and WebSocket ones.',
+        vi: 'Email hoá đơn, cấp quyền học, cộng điểm — các việc này ĐÃ được ghi bền vào outbox/hàng đợi bền ở bước trước khi trả 200 (hình vẽ tách bước cho dễ nhìn, không có nghĩa là đẩy việc SAU khi đã trả 200). Người mua nhận sự kiện realtime và màn hình chuyển sang “Đã thanh toán”. Đây là chỗ kịch bản này nối vào kịch bản Microservices và WebSocket.',
+        en: 'Receipt email, granting access, awarding points — these were ALREADY durably written to the outbox/durable queue before the 200 (the picture splits the steps for readability; it does not mean enqueuing AFTER answering 200). The buyer gets a realtime event and the screen flips to “Paid”. This is where this scenario hands off to the Microservices and WebSocket ones.',
       },
       nodeStates: { rt: 'success' },
       sfx: 'success',

@@ -14,7 +14,14 @@
  *   4. Chờ vòng tròn      — A chờ B, B chờ A.
  *
  * Ý nghĩa thực tiễn của "đồng thời": phá được MỘT điều kiện là hết deadlock.
- * Và trong thực tế, cái dễ phá nhất luôn là điều kiện thứ tư.
+ * Trong mã ứng dụng, cách phổ biến nhất là phá điều kiện thứ tư.
+ *
+ * Rà soát 21/12/2026: "không báo lỗi" chỉ đúng với khoá chờ VÔ HẠN trong ứng
+ * dụng, không có bộ phát hiện. CSDL (PostgreSQL §13.3.4) tự dò vòng sau
+ * `deadlock_timeout` (mặc định 1s) và huỷ một giao dịch; deadlock CSDL xảy ra
+ * cả khi không viết lệnh khoá nào (UPDATE khoá hàng). Bước 2 cũ nói "giữ và
+ * chờ đã thoả" khi chưa ai chờ — đã dời sang bước 3. Mỗi bước có dấu đứng yên
+ * "A GIỮ khoá 1 / A CHỜ khoá 2" để người mới thấy trạng thái, không chỉ màu.
  */
 
 import { Split } from 'lucide-react';
@@ -44,6 +51,15 @@ function collector(): { steps: SimStep[]; push: Push } {
   return { steps, push };
 }
 
+/* ── Dấu "đang giữ / đang chờ" đứng yên trên dây ─────────────────
+   Sơ đồ chỉ có MỘT gói tin chuyển động mỗi bước. Người mới cần thấy ở MỌI
+   bước ai đang giữ khoá nào và ai đang chờ ai (rà soát 21/12/2026: "nhìn
+   chưa hiểu"). Các dấu dưới đây đứng sát ổ khoá, nhịp thở nhẹ = trạng thái
+   đang kéo dài, không phải một gói đang đi. */
+const HOLD_A1 = { edge: 'e_t1_r1', at: 0.86, label: 'A GIỮ khoá 1', kind: 'TOKEN' as const };
+const HOLD_B2 = { edge: 'e_t2_r2', at: 0.86, label: 'B GIỮ khoá 2', kind: 'TOKEN' as const };
+const WAIT_A2 = { edge: 'e_t1_r2', at: 0.62, label: 'A CHỜ khoá 2', kind: 'QUERY' as const };
+
 /* ── A — DEADLOCK XẢY RA ─────────────────────────────────────── */
 
 function buildDeadlock(): SimStep[] {
@@ -51,12 +67,12 @@ function buildDeadlock(): SimStep[] {
 
   push({
     id: 'setup',
-    title: { vi: 'Hai giao dịch chuyển tiền ngược chiều nhau', en: 'Two transfers running in opposite directions' },
+    title: { vi: 'Hai luồng, hai ổ khoá, hai lệnh chuyển tiền ngược chiều', en: 'Two threads, two locks, two transfers in opposite directions' },
     detail: {
-      vi: 'Luồng A chuyển tiền từ tài khoản 1 sang 2; luồng B chuyển từ 2 sang 1. Cả hai đều làm đúng: khoá cả hai tài khoản trước khi động vào số dư, để không ai đọc phải trạng thái nửa vời. Mã của từng luồng, xét riêng, hoàn toàn không có lỗi.',
-      en: 'Thread A transfers from account 1 to 2; thread B from 2 to 1. Both do the right thing: lock both accounts before touching balances so nobody reads a half-finished state. Each thread’s code, taken alone, is entirely correct.',
+      vi: 'LUỒNG (thread) = một dòng lệnh chạy song song với dòng khác trong cùng chương trình. KHOÁ (lock) = tấm thẻ "đang dùng" gắn vào một tài nguyên: chỉ một luồng cầm được, luồng tới sau phải CHỜ tới khi thẻ được trả. Luồng A chuyển tiền 1 → 2, luồng B chuyển 2 → 1; mỗi luồng khoá CẢ HAI tài khoản trước khi sửa số dư để không ai đọc phải số dư dở dang. Xét riêng, mã của từng luồng đều đúng. Giả định của mô hình: khoá chờ VÔ HẠN, không có hạn chờ (timeout), không có bộ phát hiện deadlock.',
+      en: 'A THREAD is a line of execution running alongside others in the same program. A LOCK is an "in use" token on a resource: only one thread may hold it; a later thread must WAIT until it is returned. Thread A transfers 1 → 2, thread B transfers 2 → 1; each locks BOTH accounts before changing balances so nobody reads a half-updated balance. Taken alone, each thread’s code is correct. Model assumptions: locks wait FOREVER, no timeout, no deadlock detector.',
     },
-    duration: 2700,
+    duration: 3000,
     at: 't1',
     nodeStates: { t1: 'active', t2: 'active' },
     sfx: 'click',
@@ -67,82 +83,85 @@ function buildDeadlock(): SimStep[] {
     id: 'grab1',
     title: { vi: 'A lấy được khoá 1, B lấy được khoá 2', en: 'A takes lock 1, B takes lock 2' },
     detail: {
-      vi: 'Hai luồng chạy song song nên cả hai đều lấy được khoá đầu tiên của mình. Tới đây vẫn chưa có gì sai — mỗi khoá đúng một chủ, mọi thứ diễn ra như thiết kế. Điều kiện Coffman số 1 (loại trừ tương hỗ) và số 2 (giữ và chờ) vừa được thoả.',
-      en: 'Running in parallel, both threads acquire their first lock. Nothing is wrong yet — each lock has exactly one owner, all as designed. Coffman conditions one (mutual exclusion) and two (hold and wait) have just been met.',
+      vi: 'Hai luồng chạy song song nên mỗi luồng lấy được khoá ĐẦU TIÊN của mình. Chưa có gì sai: mỗi khoá đúng một chủ, chưa ai phải chờ ai. Điều kiện Coffman 1 — loại trừ tương hỗ (một khoá chỉ một người giữ) — đã hiện diện. "Giữ và chờ" thì CHƯA: chưa luồng nào vừa giữ vừa phải chờ.',
+      en: 'Running in parallel, each thread acquires its FIRST lock. Nothing is wrong yet: each lock has exactly one owner and nobody waits for anybody. Coffman condition 1 — mutual exclusion (one holder per lock) — is present. "Hold and wait" is NOT yet: no thread is both holding and waiting.',
     },
-    duration: 2900,
+    duration: 3000,
     edge: 'e_t1_r1',
     kind: 'TOKEN',
     nodeStates: { r1: 'processing', r2: 'processing' },
-    packetLabel: 'khoá(1)',
-    alsoInFlight: [{ edge: 'e_t2_r2', at: 0.5, label: 'khoá(2)', kind: 'TOKEN' }],
+    packetLabel: 'A lấy khoá 1',
+    alsoInFlight: [{ ...HOLD_B2 }],
     sfx: 'lock',
-    log: { vi: 'A giữ khoá 1 ✓ · B giữ khoá 2 ✓', en: 'A holds lock 1 ✓ · B holds lock 2 ✓' },
+    log: { vi: 'GIỮ: A→khoá 1, B→khoá 2 · CHỜ: (không ai)', en: 'HOLD: A→lock 1, B→lock 2 · WAIT: (nobody)' },
   });
 
   push({
     id: 'wait',
-    title: { vi: 'A đòi khoá 2 — nhưng B đang giữ', en: 'A asks for lock 2 — but B holds it' },
+    title: { vi: 'A đòi khoá 2 — B đang giữ, nên A CHỜ mà không nhả khoá 1', en: 'A asks for lock 2 — B holds it, so A WAITS without releasing lock 1' },
     detail: {
-      vi: 'A không thể lấy được, nên nó CHỜ. Và trong lúc chờ, nó vẫn không nhả khoá 1 ra — đây chính là "giữ và chờ", và cũng là chỗ mọi thứ bắt đầu hỏng. Nếu A chịu nhả khoá 1 khi không lấy được khoá 2 thì đã không có chuyện gì.',
-      en: 'A cannot have it, so it WAITS. And while waiting it does not release lock 1 — this is "hold and wait", and where things start to break. Had A released lock 1 upon failing to get lock 2, nothing would have happened.',
+      vi: 'A không lấy được khoá 2 nên đứng chờ, và trong lúc chờ vẫn cầm khoá 1: đây mới là lúc điều kiện 2 — GIỮ VÀ CHỜ — thật sự xảy ra. Chờ như vậy vẫn là chờ BÌNH THƯỜNG: nếu B làm xong và trả khoá 2 thì A chạy tiếp. Nguy hiểm chỉ đến khi chuỗi chờ quay vòng về chính A.',
+      en: 'A cannot get lock 2, so it waits — still holding lock 1. Only now does condition 2 — HOLD AND WAIT — actually occur. This is still an ORDINARY wait: if B finishes and returns lock 2, A carries on. The danger comes only if the chain of waiting loops back to A.',
     },
-    duration: 3000,
+    duration: 3200,
     edge: 'e_t1_r2',
     kind: 'QUERY',
     nodeStates: { t1: 'waiting' },
-    packetLabel: 'đòi khoá(2)',
+    packetLabel: 'A đòi khoá 2',
+    alsoInFlight: [{ ...HOLD_A1 }, { ...HOLD_B2 }],
     sfx: 'blip',
-    log: { vi: 'A chờ khoá 2 · vẫn đang giữ khoá 1', en: 'A waits for lock 2 · still holding lock 1' },
+    log: { vi: 'GIỮ: A→1, B→2 · CHỜ: A chờ khoá 2 (B đang giữ)', en: 'HOLD: A→1, B→2 · WAIT: A waits for lock 2 (held by B)' },
   });
 
   push({
     id: 'cycle',
-    title: { vi: 'Và B đòi khoá 1 — vòng tròn khép lại', en: 'And B asks for lock 1 — the circle closes' },
+    title: { vi: 'Và B đòi khoá 1 — vòng chờ khép lại: DEADLOCK', en: 'And B asks for lock 1 — the wait cycle closes: DEADLOCK' },
     detail: {
-      vi: 'Bây giờ A chờ B, B chờ A. Không ai nhả, không ai cướp được của ai, và không có tác động từ bên ngoài nào có thể phá thế bí này. Bốn điều kiện Coffman đã thoả đủ — kể từ giây phút này, hai luồng đứng im vĩnh viễn.',
-      en: 'Now A waits on B and B waits on A. Neither releases, neither can seize from the other, and no outside event can break the tie. All four Coffman conditions are satisfied — from this instant the two threads are frozen forever.',
+      vi: 'B cũng vừa giữ (khoá 2) vừa chờ (khoá 1, A đang giữ). Giờ A chờ B, B chờ A: điều kiện 4 — CHỜ VÒNG TRÒN. Điều kiện 3 — không giành lại được — cũng đúng: khoá thông thường không bị ai tước khỏi tay người giữ. Đủ cả bốn điều kiện Coffman ⇒ trong mô hình này (chờ vô hạn, không phát hiện) hai luồng đứng im mãi mãi. Khác với bước trước ở chỗ: không còn ai có thể trả khoá cho ai.',
+      en: 'B also holds (lock 2) and waits (lock 1, held by A). Now A waits for B and B waits for A: condition 4 — CIRCULAR WAIT. Condition 3 — no preemption — holds too: an ordinary lock is never taken away from its holder. All four Coffman conditions hold ⇒ in this model (infinite wait, no detection) both threads stand still forever. The difference from the previous step: nobody can return a lock to anybody any more.',
     },
-    duration: 3200,
+    duration: 3400,
     edge: 'e_t2_r1',
     kind: 'ERROR',
     nodeStates: { t1: 'error', t2: 'error', r1: 'error', r2: 'error' },
-    packetLabel: 'đòi khoá(1)',
+    packetLabel: 'B đòi khoá 1',
+    alsoInFlight: [{ ...HOLD_A1 }, { ...HOLD_B2 }, { ...WAIT_A2 }],
     sfx: 'error',
-    log: { vi: 'DEADLOCK · A chờ B · B chờ A · không ai nhúc nhích', en: 'DEADLOCK · A waits B · B waits A · nobody moves' },
+    log: { vi: 'GIỮ: A→1, B→2 · CHỜ: A chờ 2, B chờ 1 → VÒNG TRÒN', en: 'HOLD: A→1, B→2 · WAIT: A waits 2, B waits 1 → CYCLE' },
     teachingNote: {
-      vi: 'Chỉ vào vòng tròn: đây là điều kiện thứ 4, và là cái dễ phá nhất trong bốn cái.',
-      en: 'Point at the cycle: this is condition four, and the easiest of the four to break.',
+      vi: 'Chỉ vào vòng A → khoá 2 → B → khoá 1 → A. Chờ thì không sao; chờ VÒNG TRÒN trong khi ai cũng đang giữ mới là deadlock.',
+      en: 'Trace the loop A → lock 2 → B → lock 1 → A. Waiting is fine; a CIRCULAR wait where everyone is holding something is the deadlock.',
     },
   });
 
   push({
     id: 'silent',
-    title: { vi: 'Điều tệ nhất: không có lỗi nào được báo', en: 'The worst part: no error is ever reported' },
+    title: { vi: 'Với khoá chờ vô hạn trong ứng dụng: thường không có lỗi nào báo ra', en: 'With unbounded locks inside an application: usually no error is raised' },
     detail: {
-      vi: 'Không ngoại lệ, không log, không cảnh báo. CPU rảnh rỗi vì hai luồng đang ngủ chờ khoá, nên biểu đồ giám sát trông rất bình thường. Triệu chứng duy nhất là hai request đó không bao giờ trả lời — và nếu chúng nằm trong bể luồng, thì mỗi lần deadlock lại ăn mất một luồng cho tới khi cả dịch vụ đứng hình.',
-      en: 'No exception, no log line, no warning. The CPU is idle because both threads sleep on locks, so monitoring graphs look perfectly healthy. The only symptom is that those two requests never answer — and if they came from a thread pool, each deadlock consumes one more thread until the whole service stops responding.',
+      vi: 'Nếu ứng dụng dùng khoá chờ vô hạn (vd. `synchronized` hay `lock()` của Java) và không bật cơ chế phát hiện, thì không có ngoại lệ hay dòng log nào tự sinh ra; CPU có thể rảnh vì hai luồng đang ngủ chờ khoá. Triệu chứng là request treo, và nếu luồng lấy từ một bể (thread pool) thì mỗi lần deadlock lại ăn mất luồng tới khi dịch vụ không còn luồng rảnh. Khi CÓ hạn chờ (`tryLock(timeout)`, `lock_timeout`, timeout của request) thì bạn sẽ thấy lỗi quá hạn thay vì treo im — đó là lý do nên luôn đặt hạn chờ.',
+      en: 'If the application uses unbounded locks (e.g. Java `synchronized` or `lock()`) and no detection is enabled, no exception or log line is produced; the CPU may sit idle because both threads sleep on locks. The symptom is hanging requests, and if the threads come from a pool, each deadlock eats threads until the service has none left. When there IS a timeout (`tryLock(timeout)`, `lock_timeout`, a request timeout) you get a timeout error instead of a silent hang — which is why you should always set one.',
     },
-    duration: 3100,
+    duration: 3300,
     at: 't1',
     kind: 'ERROR',
     nodeStates: { t1: 'error', t2: 'error' },
+    alsoInFlight: [{ ...HOLD_A1 }, { ...HOLD_B2 }, { ...WAIT_A2 }, { edge: 'e_t2_r1', at: 0.62, label: 'B CHỜ khoá 1', kind: 'QUERY' as const }],
     sfx: 'buzz',
-    log: { vi: 'CPU 0% · không lỗi · 2 request treo vĩnh viễn', en: 'CPU 0% · no errors · 2 requests hung forever' },
+    log: { vi: 'khoá chờ vô hạn: không ngoại lệ · CPU thấp · 2 request treo', en: 'unbounded locks: no exception · low CPU · 2 hung requests' },
   });
 
   push({
     id: 'detect',
-    title: { vi: 'Cách phát hiện: dump luồng và tìm vòng tròn', en: 'How to detect it: dump the threads and find the cycle' },
+    title: { vi: 'Phát hiện: dump luồng (ứng dụng) — CSDL thì tự dò và huỷ một giao dịch', en: 'Detection: a thread dump (application) — databases detect and abort one transaction' },
     detail: {
-      vi: '`jstack` với Java hay `py-spy dump` với Python in ra từng luồng đang chờ gì và giữ gì. Máy ảo Java còn tự nhận ra vòng tròn và in thẳng "Found one Java-level deadlock". Với CSDL thì bộ quản lý khoá tự dò và giết một giao dịch làm nạn nhân — nên trong Postgres bạn thấy lỗi "deadlock detected" chứ không bị treo.',
-      en: '`jstack` for Java or `py-spy dump` for Python prints what each thread waits on and holds. The JVM even detects the cycle itself and prints "Found one Java-level deadlock". Databases have a lock manager that spots cycles and kills one transaction as the victim — which is why Postgres gives you a "deadlock detected" error instead of hanging.',
+      vi: 'Trong ứng dụng Java, `jstack` in ra mỗi luồng đang giữ gì, chờ gì, và JVM tự nhận ra vòng tròn của khoá Java: "Found one Java-level deadlock". CSDL thì khác hẳn: PostgreSQL chờ `deadlock_timeout` (mặc định 1 giây) rồi dò vòng, huỷ MỘT giao dịch với lỗi "deadlock detected" để giao dịch kia chạy tiếp — ứng dụng phải bắt lỗi đó và thử lại. Lưu ý: deadlock trong CSDL xảy ra cả khi bạn KHÔNG viết lệnh khoá nào, vì UPDATE tự khoá hàng nó sửa. (Nguồn: PostgreSQL docs §13.3.4 và `deadlock_timeout`.)',
+      en: 'In a Java application, `jstack` prints what each thread holds and waits for, and the JVM itself spots cycles among Java locks: "Found one Java-level deadlock". Databases are different: PostgreSQL waits `deadlock_timeout` (1 second by default), then looks for a cycle and aborts ONE transaction with "deadlock detected" so the other proceeds — the application must catch that error and retry. Note: database deadlocks happen even if you never write a lock statement, because UPDATE locks the rows it changes. (Source: PostgreSQL docs §13.3.4 and `deadlock_timeout`.)',
     },
-    duration: 3000,
+    duration: 3300,
     at: 't2',
     nodeStates: { t2: 'active' },
     sfx: 'blip',
-    log: { vi: 'jstack → "Found one Java-level deadlock"', en: 'jstack → "Found one Java-level deadlock"' },
+    log: { vi: 'jstack → "Found one Java-level deadlock" · Postgres → ERROR: deadlock detected', en: 'jstack → "Found one Java-level deadlock" · Postgres → ERROR: deadlock detected' },
   });
 
   return steps;
@@ -157,94 +176,95 @@ function buildFix(): SimStep[] {
     id: 'idea',
     title: { vi: 'Phá một trong bốn điều kiện là đủ', en: 'Breaking any one of the four suffices' },
     detail: {
-      vi: 'Bốn điều kiện phải thoả ĐỒNG THỜI, nên chỉ cần làm hỏng một cái là deadlock không xảy ra được nữa. Xét từng cái: bỏ loại trừ tương hỗ thì mất luôn tính đúng đắn; cho phép cướp khoá thì phải viết lại logic khôi phục rất phức tạp; cấm giữ-và-chờ thì phải xin tất cả khoá cùng lúc, khó áp dụng. Còn lại điều kiện thứ tư.',
-      en: 'All four must hold SIMULTANEOUSLY, so breaking just one makes deadlock impossible. Consider each: dropping mutual exclusion sacrifices correctness; allowing preemption demands complex rollback logic; forbidding hold-and-wait means acquiring every lock at once, rarely practical. That leaves the fourth.',
+      vi: 'Bốn điều kiện Coffman (loại trừ tương hỗ · giữ và chờ · không giành lại · chờ vòng tròn) phải thoả ĐỒNG THỜI, nên làm hỏng một cái là deadlock không thể xảy ra. Bỏ loại trừ tương hỗ thì mất tính đúng; cho tước khoá thì phải có cơ chế quay lui; cấm giữ-và-chờ thì phải xin mọi khoá một lần — đều có chỗ dùng nhưng khó. Cách phổ biến nhất trong mã ứng dụng là phá điều kiện thứ tư.',
+      en: 'The four Coffman conditions (mutual exclusion · hold and wait · no preemption · circular wait) must hold SIMULTANEOUSLY, so breaking one makes deadlock impossible. Dropping mutual exclusion sacrifices correctness; allowing preemption needs rollback; forbidding hold-and-wait means requesting every lock at once — all have their uses but are hard. The most common fix in application code is breaking the fourth.',
     },
-    duration: 2900,
+    duration: 3000,
     at: 't1',
     nodeStates: { t1: 'active', t2: 'active' },
     sfx: 'click',
-    log: { vi: '4 điều kiện phải thoả CÙNG LÚC → phá 1 là xong', en: 'all four must hold AT ONCE → break one and you are done' },
+    log: { vi: '4 điều kiện phải thoả CÙNG LÚC → phá 1 là đủ', en: 'all four must hold AT ONCE → break one and you are done' },
   });
 
   push({
     id: 'order',
-    title: { vi: 'Cách chuẩn: luôn lấy khoá theo cùng một THỨ TỰ', en: 'The standard fix: always take locks in the same ORDER' },
+    title: { vi: 'Cách chuẩn: mọi luồng lấy khoá theo cùng một THỨ TỰ', en: 'The standard fix: every thread takes locks in the same ORDER' },
     detail: {
-      vi: 'Quy ước: ai cũng khoá tài khoản có số nhỏ trước. Luồng B muốn chuyển 2 → 1 thì vẫn phải khoá 1 trước rồi mới tới 2 — dù thứ tự đó ngược với chiều chuyển tiền. Chỉ một quy ước bằng một dòng mã, mà vòng tròn trở nên bất khả thi về mặt toán học.',
-      en: 'The convention: everyone locks the lower-numbered account first. Thread B, transferring 2 → 1, must still lock 1 before 2 — even though that order is the reverse of the money flow. One convention in one line of code, and a cycle becomes mathematically impossible.',
+      vi: 'Quy ước: ai cũng khoá tài khoản có số NHỎ trước. Luồng B chuyển 2 → 1 vẫn phải khoá 1 trước rồi mới khoá 2, dù ngược chiều chuyển tiền. Khi mọi luồng đi theo cùng một thứ tự, chuỗi chờ chỉ có thể đi "lên" theo số khoá, không thể quay vòng — với ĐIỀU KIỆN quy ước được áp nhất quán ở MỌI chỗ lấy các khoá này.',
+      en: 'The convention: everyone locks the LOWER-numbered account first. Thread B, transferring 2 → 1, must still lock 1 before 2, even though that is against the money flow. When every thread follows the same order, a wait chain can only climb the lock numbers and never loop — PROVIDED the convention is applied consistently everywhere these locks are taken.',
     },
-    duration: 3100,
+    duration: 3200,
     edge: 'e_t1_r1',
     kind: 'TOKEN',
     nodeStates: { r1: 'processing' },
-    packetLabel: 'cả hai: khoá(1) trước',
+    packetLabel: 'A lấy khoá 1 trước',
     sfx: 'lock',
-    log: { vi: 'quy ước: luôn khoá theo id tăng dần', en: 'convention: always lock in ascending id order' },
+    log: { vi: 'quy ước: luôn khoá theo id tăng dần (1 rồi 2)', en: 'convention: always lock in ascending id order (1 then 2)' },
   });
 
   push({
     id: 'race',
-    title: { vi: 'Giờ hai luồng cùng đòi khoá 1 — và đó là chuyện bình thường', en: 'Now both threads want lock 1 — and that is perfectly fine' },
+    title: { vi: 'B cũng xin khoá 1 trước — và phải chờ, nhưng TAY TRẮNG', en: 'B also asks for lock 1 first — and waits, but EMPTY-HANDED' },
     detail: {
-      vi: 'A lấy được, B phải chờ. Nhưng chờ ở đây khác hẳn: B chờ mà KHÔNG giữ khoá nào cả. Nó không chặn ai, nên không thể là một mắt xích trong vòng tròn nào. Đây mới là điểm mấu chốt — không phải "không còn ai phải chờ", mà là "người đang chờ thì tay trắng".',
-      en: 'A gets it, B must wait. But this waiting is different: B waits while HOLDING NOTHING. It blocks nobody, so it cannot be a link in any cycle. That is the crux — not "nobody waits any more", but "whoever waits holds nothing".',
+      vi: 'A đã giữ khoá 1 nên B chờ. Khác hẳn nhánh deadlock: B chờ mà KHÔNG giữ khoá nào, nên không chặn được ai và không thể là một mắt xích của vòng tròn. Mấu chốt không phải "không ai phải chờ", mà là "người đang chờ không cầm gì cả".',
+      en: 'A already holds lock 1, so B waits. Unlike the deadlock branch, B waits while holding NOTHING, so it blocks nobody and cannot be a link in a cycle. The crux is not "nobody waits" but "whoever waits holds nothing".',
     },
-    duration: 3100,
+    duration: 3200,
     edge: 'e_t2_r1',
     kind: 'QUERY',
     nodeStates: { t2: 'waiting', r1: 'success' },
-    packetLabel: 'B chờ, tay trắng',
+    packetLabel: 'B đòi khoá 1',
+    alsoInFlight: [{ ...HOLD_A1 }],
     sfx: 'blip',
-    log: { vi: 'B chờ khoá 1 · B không giữ khoá nào → không thành vòng', en: 'B waits for lock 1 · holding nothing → no cycle possible' },
+    log: { vi: 'GIỮ: A→1 · CHỜ: B chờ khoá 1, không giữ gì → không thể thành vòng', en: 'HOLD: A→1 · WAIT: B waits for lock 1, holding nothing → no cycle possible' },
     teachingNote: {
-      vi: 'Câu chốt: chờ không nguy hiểm. Chờ TRONG KHI ĐANG GIỮ mới nguy hiểm.',
-      en: 'The key line: waiting is not dangerous. Waiting WHILE HOLDING is.',
+      vi: 'Câu chốt: chờ không nguy hiểm. Chờ TRONG KHI ĐANG GIỮ, theo thứ tự lộn xộn, mới nguy hiểm.',
+      en: 'The key line: waiting is not dangerous. Waiting WHILE HOLDING, in inconsistent order, is.',
     },
   });
 
   push({
     id: 'flow',
-    title: { vi: 'A xong việc, nhả cả hai khoá, B chạy tiếp', en: 'A finishes, releases both locks, B proceeds' },
+    title: { vi: 'A lấy khoá 2, làm xong, trả cả hai — B mới chạy', en: 'A takes lock 2, finishes, returns both — then B runs' },
     detail: {
-      vi: 'Hai giao dịch nối đuôi nhau thay vì chạy song song, chậm hơn một chút — nhưng cả hai đều XONG. Đánh đổi này gần như luôn đáng: mất vài mili giây thông lượng để loại bỏ hoàn toàn một lớp lỗi có thể treo cả dịch vụ.',
-      en: 'The two transactions run back to back instead of in parallel, slightly slower — but both COMPLETE. That trade is almost always worth it: a few milliseconds of throughput in exchange for eliminating an entire class of bug that can hang the service.',
+      vi: 'A lấy tiếp khoá 2 (không ai giữ), chuyển tiền, rồi trả khoá 2 và khoá 1. B nhận khoá 1, rồi khoá 2, rồi làm phần của mình. Hai giao dịch nối đuôi nhau thay vì song song — chậm hơn một chút — nhưng cả hai đều XONG. Mất ít thông lượng để loại bỏ một loại lỗi có thể treo dịch vụ thường là đáng.',
+      en: 'A goes on to take lock 2 (free), transfers, then returns lock 2 and lock 1. B gets lock 1, then lock 2, then does its work. The two transactions run back to back instead of in parallel — a little slower — but both COMPLETE. Trading a little throughput to remove a bug class that can hang the service is usually worth it.',
     },
-    duration: 3000,
+    duration: 3200,
     edge: 'e_t2_r1',
     kind: 'ACK',
     nodeStates: { t1: 'success', t2: 'success', r1: 'success', r2: 'success' },
     packetLabel: 'B nhận khoá 1',
     sfx: 'success',
-    log: { vi: 'A xong → nhả khoá → B chạy → cả hai xong', en: 'A done → releases → B runs → both complete' },
+    log: { vi: 'A: khoá 2 → chuyển → trả 2, 1 · B: khoá 1 → khoá 2 → xong', en: 'A: lock 2 → transfer → release 2, 1 · B: lock 1 → lock 2 → done' },
   });
 
   push({
     id: 'timeout',
-    title: { vi: 'Lưới an toàn thứ hai: đặt hạn chờ', en: 'The second safety net: put a timeout on the wait' },
+    title: { vi: 'Lưới an toàn thứ hai: đặt hạn chờ rồi thử lại', en: 'The second safety net: bound the wait, then retry' },
     detail: {
-      vi: 'Thứ tự khoá chỉ đúng nếu mọi đoạn mã đều tuân thủ, mà dự án lớn thì khó bảo đảm điều đó. Nên luôn dùng `tryLock(timeout)` thay vì chờ vô hạn: quá hạn thì nhả hết những gì đang giữ, lùi lại một chút rồi thử lại. Deadlock vẫn có thể chớm xảy ra, nhưng nó tự gỡ trong vài trăm mili giây thay vì treo vĩnh viễn.',
-      en: 'Lock ordering only works if every code path obeys it, which is hard to guarantee in a large codebase. So always prefer `tryLock(timeout)` over waiting forever: on timeout, release everything held, back off briefly, and retry. A deadlock can still form, but it unwinds itself in a few hundred milliseconds instead of hanging forever.',
+      vi: 'Thứ tự khoá chỉ đúng khi mọi đoạn mã đều tuân thủ — khó bảo đảm trong dự án lớn. Nên dùng `tryLock(timeout)` thay vì chờ vô hạn: quá hạn thì nhả hết khoá đang giữ, lùi lại một khoảng (có ngẫu nhiên để hai bên không thử lại cùng nhịp), rồi thử lại. Cách này không ngăn vòng chờ chớm hình thành, nhưng biến "treo vĩnh viễn" thành "một lần thử thất bại, có lỗi để ghi log"; thao tác thử lại phải an toàn khi chạy lại.',
+      en: 'Lock ordering only works if every code path obeys it — hard to guarantee in a large codebase. Prefer `tryLock(timeout)` over waiting forever: on timeout, release everything held, back off (with jitter so both sides do not retry in lockstep), then retry. This does not stop a wait cycle from forming, but turns "hung forever" into "one failed attempt with an error to log"; the retried operation must be safe to repeat.',
     },
-    duration: 3100,
+    duration: 3200,
     at: 't1',
     nodeStates: { t1: 'active' },
     sfx: 'ping',
-    log: { vi: 'tryLock(200ms) → thất bại thì nhả hết + thử lại', en: 'tryLock(200ms) → on failure release all + retry' },
+    log: { vi: 'tryLock(200ms) → thất bại thì nhả hết + lùi ngẫu nhiên + thử lại', en: 'tryLock(200ms) → on failure release all + random back-off + retry' },
   });
 
   push({
     id: 'less',
-    title: { vi: 'Và cách chắc chắn nhất: bớt khoá đi', en: 'And the surest fix of all: use fewer locks' },
+    title: { vi: 'Và cách hiệu quả: giữ ít khoá hơn, trong thời gian ngắn hơn', en: 'And the effective fix: hold fewer locks, for less time' },
     detail: {
-      vi: 'Không có khoá thì không có deadlock. Nhiều bài toán vốn không cần khoá lồng nhau: giao dịch của CSDL đã lo chuyện nguyên tử, hàng đợi tin nhắn biến hai thao tác song song thành tuần tự, và một phép cập nhật nguyên tử duy nhất thay được cả cặp khoá. Trước khi đi tìm thứ tự khoá đúng, hãy hỏi liệu có cần khoá thứ hai không.',
-      en: 'No locks, no deadlock. Many problems never needed nested locks at all: a database transaction already provides atomicity, a message queue turns two parallel operations into sequential ones, and a single atomic update can replace a pair of locks entirely. Before hunting for the right lock order, ask whether the second lock is needed at all.',
+      vi: 'Càng ít khoá lồng nhau, càng ít cơ hội tạo vòng. Một lệnh cập nhật nguyên tử duy nhất (`UPDATE … SET balance = balance - 100 WHERE id = 1 AND balance >= 100`) thay được cặp "khoá – đọc – ghi" trong ứng dụng; hàng đợi có thể tuần tự hoá các thao tác trên cùng tài khoản. NHƯNG đừng hiểu "dùng giao dịch CSDL" là "không có khoá": CSDL vẫn khoá các hàng bị sửa, nên hai giao dịch sửa hai hàng theo thứ tự ngược nhau vẫn có thể deadlock — PostgreSQL sẽ huỷ một bên. Vì vậy vẫn cần thứ tự nhất quán (vd. sửa hàng có id nhỏ trước) và xử lý thử lại.',
+      en: 'Fewer nested locks mean fewer chances of a cycle. A single atomic update (`UPDATE … SET balance = balance - 100 WHERE id = 1 AND balance >= 100`) can replace a "lock – read – write" pair in the application; a queue can serialise operations on the same account. BUT do not read "use a database transaction" as "no locks": the database still locks the rows it modifies, so two transactions updating two rows in opposite orders can still deadlock — PostgreSQL will abort one. You still need a consistent order (e.g. update the lower id first) and retry handling.',
     },
-    duration: 3100,
+    duration: 3400,
     at: 't2',
     nodeStates: { t2: 'active' },
     sfx: 'lock',
-    log: { vi: 'không khoá lồng nhau = không thể deadlock', en: 'no nested locks = deadlock impossible' },
+    log: { vi: 'ít khoá lồng nhau + thứ tự nhất quán + thử lại khi CSDL báo deadlock', en: 'fewer nested locks + consistent order + retry on database deadlock errors' },
   });
 
   return steps;
@@ -254,12 +274,21 @@ export const deadlockScenario: Scenario = {
   id: 'deadlock',
   name: { vi: 'Deadlock — hai bên cùng chờ nhau mãi mãi', en: 'Deadlock — both sides waiting forever' },
   tagline: {
-    vi: 'Hai luồng đều viết đúng, mỗi luồng xét riêng không có lỗi nào — nhưng chạy cùng lúc thì đứng im vĩnh viễn. Không ngoại lệ, không log, CPU 0%: mọi biểu đồ giám sát đều trông bình thường.',
-    en: 'Two threads, both correct in isolation — yet run together they freeze forever. No exception, no log, CPU at 0%: every monitoring graph looks perfectly healthy.',
+    vi: 'Hai luồng đều viết đúng, mỗi luồng xét riêng không có lỗi nào — nhưng lấy khoá theo thứ tự ngược nhau thì có thể chờ nhau mãi. Với khoá chờ vô hạn trong ứng dụng thường không có ngoại lệ hay log; CSDL như PostgreSQL thì tự phát hiện và huỷ một giao dịch.',
+    en: 'Two threads, both correct in isolation — but taking locks in opposite orders they can wait on each other forever. With unbounded application locks there is usually no exception or log; databases like PostgreSQL detect it and abort one transaction.',
   },
   icon: Split,
   accent: '#f43f5e',
   group: 'os',
+  keywords: ['deadlock', 'khoa chet', 'coffman', 'lock', 'mutex', 'thread', 'luong', 'tryLock', 'postgres'],
+  // Kịch bản mượn màu của luồng HTTP — phải tự đặt tên đúng nghĩa (xem types.ts).
+  flowLabels: {
+    TOKEN: { vi: 'Giữ / lấy khoá', en: 'Hold / take lock' },
+    QUERY: { vi: 'Xin khoá · đang chờ', en: 'Request lock · waiting' },
+    ERROR: { vi: 'Vòng chờ (deadlock)', en: 'Wait cycle (deadlock)' },
+    ACK: { vi: 'Nhận khoá sau khi được trả', en: 'Lock handed over' },
+    INTERNAL: { vi: 'Trạng thái', en: 'State' },
+  },
   lesson: {
     course: 'operating-systems',
     subject: 'OSG202',
@@ -280,7 +309,7 @@ export const deadlockScenario: Scenario = {
           label: 'Deadlock xảy ra',
           fullLabel: 'Bốn điều kiện Coffman khép lại',
           color: '#f43f5e',
-          hint: { vi: 'không lỗi, không log, CPU 0%', en: 'no error, no log, 0% CPU' },
+          hint: { vi: 'khoá chờ vô hạn: thường không lỗi, không log', en: 'unbounded locks: usually no error, no log' },
         },
         {
           value: 'fix',

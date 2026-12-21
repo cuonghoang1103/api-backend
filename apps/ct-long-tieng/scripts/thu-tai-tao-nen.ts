@@ -84,9 +84,11 @@ async function dungCa(thuMuc: string): Promise<Ca[]> {
 function hopDo(b: Buffer, i: number): [number, number, number, number] | null {
   let x0 = W; let y0 = H; let x1 = -1; let y1 = -1;
   const g = i * W * H * 3;
-  for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) {
+  // Vật D02020 nằm ở dải y 170..230; nền vân có g ≥ 70, b ≥ 65 ⇒ ngưỡng g, b < 55 không bắt nhầm nền (lượt B3 21/12
+  // ngưỡng 90 bắt cả mảng đỏ của nền ⇒ mặt nạ gần cả khung).
+  for (let y = 160; y < 240; y += 1) for (let x = 0; x < W; x += 1) {
     const p = g + (y * W + x) * 3;
-    if (b[p] > 170 && b[p + 1] < 90 && b[p + 2] < 90) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (b[p] > 160 && b[p + 1] < 55 && b[p + 2] < 55) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   }
   return x1 < 0 ? null : [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
 }

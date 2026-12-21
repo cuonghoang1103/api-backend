@@ -26,6 +26,8 @@ import { moSoat } from './SoatGoiDangBai';
 import { ChonXuatTieng } from './ChonXuatTieng';
 import { DINH_DANG_TIENG, laTepTieng, type DinhDangTieng } from '../../shared/xuatTieng';
 import { danLaiTheoKhung } from '../../shared/danKhung';
+import { cauDoi, daNapCauMoi, layNhap, luuNhap, ngheNhap, soChuaLuu } from './phuDeChuaLuu';
+import { goiCongCu } from './troLyCongCu';
 
 type KetXuat = { ok: boolean; tep?: string; loi?: string };
 
@@ -53,6 +55,13 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   const [bayGio, datBayGio] = useState(Date.now());
 
   const { rong, cao } = kichThuocXuat(duAn.xuat.chatLuong, duAn.xuat.khung, vw, vh);
+  // Câu phụ đề sửa mà CHƯA LƯU (phuDeChuaLuu): hỏi trước khi xuất, không tự lưu ngầm.
+  const [soNhap, datSoNhap] = useState(() => soChuaLuu(mucId));
+  useEffect(() => { datSoNhap(soChuaLuu(mucId)); return ngheNhap(() => datSoNhap(soChuaLuu(mucId))); }, [mucId]);
+  const [hoiLuu, datHoiLuu] = useState(false);
+  const [dangLuuPd, datDangLuuPd] = useState(false);
+  /** "Lưu rồi xuất": chờ trình dựng nạp lại phụ đề (prop cauVi đổi) rồi mới xuất — xuất ngay là xuất câu cũ. */
+  const choSauLuu = useRef<{ cho: Array<{ a: number; chu: string }>; hen: ReturnType<typeof setTimeout> } | null>(null);
   const dangChay = luot !== null || (veKhung !== null && !td) || (td !== null && (td.giai === 'chuan-bi' || td.giai === 'nen' || td.giai === 'tach-nguoi' || td.giai === 'ma-hoa' || td.giai === 'anh-bia'));
 
   useEffect(() => window.ctlt.onTienDoXuat((x) => {
@@ -252,6 +261,28 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   const pt = td?.phanTram ?? 0;
   const conLai = (td?.giai === 'ma-hoa' || td?.giai === 'nen' || td?.giai === 'tach-nguoi') && pt > 3 ? (daChay / pt) * (100 - pt) : null;
 
+  const bamXuat = () => { if (soChuaLuu(mucId) > 0) { datHoiLuu(true); return; } void xuat(); };
+  const luuRoiXuat = async () => {
+    datDangLuuPd(true);
+    const canCo = cauDoi(layNhap(mucId)).map((c) => ({ a: c.a, chu: c.moi.trim() }));
+    const r = await luuNhap(mucId, async (sua) => goiCongCu('sua_phu_de', { sua }));
+    datDangLuuPd(false);
+    if (!r.ok) { datLoi(`Không lưu được phụ đề: ${r.loi ?? 'lỗi lạ'} — chưa xuất.`); return; }
+    datHoiLuu(false);
+    baoToast(`Đã lưu ${r.so} câu phụ đề — đang nạp lại rồi xuất…`);
+    choSauLuu.current = { cho: canCo, hen: setTimeout(() => { if (choSauLuu.current) { choSauLuu.current = null; datLoi('Đã lưu phụ đề nhưng trình dựng chưa nạp lại câu mới — chưa xuất. Bấm Xuất lần nữa.'); } }, 5000) };
+  };
+  useEffect(() => {
+    const c = choSauLuu.current;
+    // Đợi tới khi phụ đề nạp lại CÓ đủ câu vừa lưu — trình dựng xoá rỗng trước khi đọc lại; xuất lúc rỗng = mất phụ đề cứng
+    // (đo 21/12 trên bản d281bb312: bản "Lưu rồi xuất" có phụ đề mềm đúng nhưng KHÔNG có phụ đề cứng).
+    if (!c || !daNapCauMoi(cauVi, c.cho)) return;
+    clearTimeout(c.hen);
+    choSauLuu.current = null;
+    void xuat();
+  }, [cauVi]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => { if (choSauLuu.current) clearTimeout(choSauLuu.current.hen); }, []);
+
   return (
     <div className="nen-hop" onPointerDown={(e) => { if (e.target === e.currentTarget && !dangChay) dong(); }}>
       <div className="hop" role="dialog" aria-modal="true" aria-label="Xuất video">
@@ -321,6 +352,18 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
           </div>
         )}
 
+        {hoiLuu && !dangChay && (
+          <div className="viec-ai" role="alertdialog" aria-label="Phụ đề chưa lưu" style={{ borderLeft: '3px solid var(--vang)', paddingLeft: 8 }}>
+            <span className="goi-y"><b>Còn {soNhap} câu phụ đề đã sửa nhưng chưa lưu.</b> Bản xuất đọc phụ đề đã lưu — xuất bây giờ sẽ dùng câu cũ.</span>
+            <div className="hang" style={{ gap: 6, flexWrap: 'wrap' }}>
+              <button className="nut chinh nho" disabled={dangLuuPd} onClick={() => void luuRoiXuat()}>{dangLuuPd ? 'Đang lưu…' : 'Lưu rồi xuất'}</button>
+              <button className="nut nho" disabled={dangLuuPd} onClick={() => { datHoiLuu(false); void xuat(); }}>Xuất bản đã lưu</button>
+              <button className="nut trong nho" disabled={dangLuuPd} onClick={() => datHoiLuu(false)}>Huỷ</button>
+            </div>
+          </div>
+        )}
+        {!hoiLuu && !dangChay && !td && soNhap > 0 && <span className="goi-y" style={{ color: 'var(--vang)' }}>● {soNhap} câu phụ đề chưa lưu (Dựng › Phụ đề › Sửa chữ phụ đề).</span>}
+
         <div className="chan-hop">
           {dangChay && <button className="nut nguy" onClick={() => void huy()}>{Icon.huy(14)} Huỷ xuất</button>}
           {!dangChay && td?.giai === 'xong' && (
@@ -333,7 +376,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
           {!dangChay && td?.giai !== 'xong' && (
             <>
               <button className="nut trong" onClick={dong}>Đóng</button>
-              <button className="nut xuat" disabled={!duAn.chuoi.length} onClick={() => void xuat()}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : chonTieng && !chonPreset.length ? 'Xuất âm thanh' : chonPreset.length + (chonTieng ? 1 : 0) > 1 ? `Xuất ${chonPreset.length + (chonTieng ? 1 : 0)} bản` : 'Xuất'}</button>
+              <button className="nut xuat" disabled={!duAn.chuoi.length || hoiLuu || dangLuuPd} onClick={bamXuat}>{Icon.xuat(14)} {td || loi ? 'Xuất lại' : chonTieng && !chonPreset.length ? 'Xuất âm thanh' : chonPreset.length + (chonTieng ? 1 : 0) > 1 ? `Xuất ${chonPreset.length + (chonTieng ? 1 : 0)} bản` : 'Xuất'}</button>
             </>
           )}
         </div>

@@ -511,7 +511,7 @@ export interface CtltApi {
   /** Làm sạch tiếng thu (I3): đo tiếng của nguồn (ồn nền, LUFS, đỉnh, RT60 ước lượng) + học hồ sơ ồn từ đoạn im (`doan` hoặc tự tìm). */
   lamSachDo(mucId: string, ban: 'vi' | 'viGoc', nguon: string, doan?: { a: number; b: number } | null): Promise<{ ok: boolean; loi?: string; do?: DoTieng }>;
   /** Nghe thử A/B: đoạn [a, b] giây nguồn của `nguon` ⇒ hai tệp tạm (gốc / đã làm sạch theo `cauHinh`) + số đo cả hai. */
-  lamSachNghe(mucId: string, ban: 'vi' | 'viGoc', nguon: string, a: number, b: number, cauHinh: LamSachThu, amLuong: number): Promise<{ ok: boolean; loi?: string; goc?: string; sach?: string; doGoc?: DoTieng; doSach?: DoTieng; a?: number; b?: number; chuoi?: string }>;
+  lamSachNghe(mucId: string, ban: 'vi' | 'viGoc', nguon: string, a: number, b: number, cauHinh: LamSachThu, amLuong: number, doanIm?: { a: number; b: number } | null): Promise<{ ok: boolean; loi?: string; goc?: string; sach?: string; doGoc?: DoTieng; doSach?: DoTieng; a?: number; b?: number; chuoi?: string }>;
   /** Vision trên máy: theo mặt/người (`mat`, reframe) hoặc bám một vùng (`bam`) trong khúc [a, b] giây nguồn. */
   theoDoi(mucId: string, nguon: string, ban: 'vi' | 'viGoc', a: number, b: number, cheDo: 'mat' | 'bam', vung?: [number, number, number, number]): Promise<{ ok: boolean; loi?: string; mau?: Array<{ t: number; r: [number, number, number, number] | null; c?: number }> }>;
  /** Trợ lý AI: `claude` CÓ SẴN trên máy (tài khoản của người dùng), chỉ dùng công cụ MCP của trình dựng. */

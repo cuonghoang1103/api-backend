@@ -9,7 +9,7 @@
  * Mọi tiến trình chạy nền, một việc nặng một lúc; renderer nghe `KENH.congCuDoi` để cập nhật.
  */
 import { app } from 'electron';
-import { execFile, spawn } from 'node:child_process';
+import { execFile, spawn, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -82,6 +82,12 @@ export async function trangThaiCongCu(): Promise<TrangThaiCongCu> {
   return { python: py.p, pythonLoi: py.loi, goi, loiGoi: Object.fromEntries(loiGoi), viec: [...viec.values()].slice(-20) };
 }
 
+// Tiến trình Python nặng đang sống (pip, demucs, whisper). Thoát app ⇒ SIGTERM hết: tiến trình con của Electron KHÔNG tự
+// chết theo — đo 21/12 (bản 0e0aa5fb6): tắt app giữa lúc tách ⇒ demucs mồ côi (PPID 1, ~1,3 GB RSS) chạy tiếp + bỏ lại `.tach-tam`.
+const conSong = new Set<ChildProcess>();
+export function giuCon<T extends ChildProcess>(p: T): T { conSong.add(p); p.once('exit', () => conSong.delete(p)); return p; }
+export function dungConKhiThoat(): void { for (const p of conSong) { try { p.kill('SIGTERM'); } catch { /* đã chết */ } } }
+
 export function datViec(v: ViecAi): void { viec.set(v.id, v); baoDoi(); }
 
 /** Cài một gói (tạo venv nếu chưa có). Chạy nền, tiến độ qua danh sách việc. */
@@ -149,7 +155,7 @@ async function chepKhoa(goi: GoiAi): Promise<{ pip: string; banDung: string; ngu
 function chayPip(args: string[], bao: (phanTram: number, chiTiet: string) => void): Promise<void> {
   return new Promise((resolve, reject) => {
     const mt = moiTruongPip(app.getPath('userData'), thuMucPy(), process.env);
-    const proc = spawn(pyVenv(), ['-m', 'pip', ...args, '--progress-bar', 'raw', '--disable-pip-version-check'], { windowsHide: true, cwd: mt.cwd, env: mt.env });
+    const proc = giuCon(spawn(pyVenv(), ['-m', 'pip', ...args, '--progress-bar', 'raw', '--disable-pip-version-check'], { windowsHide: true, cwd: mt.cwd, env: mt.env }));
     let soThu = 0;
     let soTai = 0;
     let duoi = '';
@@ -225,7 +231,7 @@ export async function tachNhac(p: string, ten: string): Promise<{ ok: boolean; l
       if (r0.ma !== 0) throw new Error('Không lấy được tiếng từ video (video không có tiếng?).');
       await new Promise<void>((resolve, reject) => {
         const nguonMh = coMoi ? ['-n', '955717e8', '--repo', thuMucMoHinh('htdemucs')] : ['-n', 'htdemucs'];
-        const proc = spawn(pyVenv(), ['-m', 'demucs.separate', '--two-stems', 'vocals', ...nguonMh, '-d', 'cpu', '-o', tam, '--filename', '{stem}.{ext}', wav], { windowsHide: true, ...(coMoi ? { env: { ...process.env, HF_HUB_OFFLINE: '1' } } : {}) });
+        const proc = giuCon(spawn(pyVenv(), ['-m', 'demucs.separate', '--two-stems', 'vocals', ...nguonMh, '-d', 'cpu', '-o', tam, '--filename', '{stem}.{ext}', wav], { windowsHide: true, ...(coMoi ? { env: { ...process.env, HF_HUB_OFFLINE: '1' } } : {}) }));
         let duoi = '';
         proc.stderr.on('data', (b: Buffer) => {
           duoi = (duoi + b.toString()).slice(-3000);

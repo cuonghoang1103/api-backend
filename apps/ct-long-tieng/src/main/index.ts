@@ -49,7 +49,7 @@ import { doTiengThu, ngheThuLamSach } from './lamSachThu';
 import { docDeXuat, ghiDeXuat, tepCanhQuay } from './deXuatDung';
 import { docViral, ghiViral, taoMucViral } from './viral';
 import { aiHocAnh, asrChamPhatAm, docHocAnh, ghiHocAnh, ghiTepHocAnh } from './hocTiengAnh';
-import { caiGoi, ngheDoiCongCu, tachNhac, thuMucPy, timPython, trangThaiCongCu, trangThaiGoiCua } from './congCuAi';
+import { caiGoi, dungConKhiThoat, ngheDoiCongCu, tachNhac, thuMucPy, timPython, trangThaiCongCu, trangThaiGoiCua } from './congCuAi';
 import { huyTaiMoHinh, ngheDoiMoHinh, nhanChoCu, noiPython, taiMoHinhIpc, trangThaiMoHinh, xoaMoHinh } from './moHinh';
 import { timFfmpeg } from './ytdlp';
 import { theoDoiVung } from './tachNguoi';
@@ -553,10 +553,12 @@ function dangKyIpc(): void {
   });
   xuLy(KENH.doAmKenh, (id: unknown, d: unknown, buoc: unknown) => { const m = kiemMucId(id); return m ? dung.doAmDuAn(hang.thuMucKetQua, m, d, buoc) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   xuLy(KENH.chiMucAmKho, (loai: unknown, rels: unknown) => chiMucAmKho(loai, rels));
-  xuLy(KENH.lamSachNghe, async (id: unknown, ban: unknown, nguon: unknown, a: unknown, b: unknown, ch: unknown, al: unknown) => {
+  xuLy(KENH.lamSachNghe, async (id: unknown, ban: unknown, nguon: unknown, a: unknown, b: unknown, ch: unknown, al: unknown, im: unknown) => {
     const p = await tepNguonAm(id, ban, nguon);
     if (!p) return { ok: false, loi: 'Không tìm thấy tệp của nguồn.' };
-    return ngheThuLamSach(p, Number(a), Number(b), ch, typeof al === 'number' ? al : 1);
+    const d = im as { a?: unknown; b?: unknown } | null;
+    const doanIm = d && typeof d.a === 'number' && typeof d.b === 'number' && Number.isFinite(d.a) && Number.isFinite(d.b) && d.b > d.a ? { a: d.a, b: d.b } : null;
+    return ngheThuLamSach(p, Number(a), Number(b), ch, typeof al === 'number' ? al : 1, doanIm);
   });
   xuLy(KENH.tuDem, async (id: unknown, ban: unknown, ds: unknown) => {
     const m = kiemMucId(id);
@@ -1000,7 +1002,7 @@ app.on('second-instance', (_e, argv) => {
   if (sanSang) moApp();
 });
 app.on('activate', () => { if (sanSang && !HANG_DEM) moApp(); });
-app.on('before-quit', () => { dangThoat = true; hang?.dung(); });
+app.on('before-quit', () => { dangThoat = true; hang?.dung(); dungConKhiThoat(); });
 app.on('will-quit', () => { donMcpNgoai(); quay.dongKhiThoat(); });
 app.on('window-all-closed', () => { /* ở lại khay */ });
 

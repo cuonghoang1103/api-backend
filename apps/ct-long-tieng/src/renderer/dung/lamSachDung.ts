@@ -54,7 +54,9 @@ export function ganDo(c: LamSachThu, x: DoTieng | null): LamSachThu {
 
 /** Nghe thử A/B đoạn `doan` với cấu hình `c`. */
 export async function ngheThu(mucId: string, doan: DoanNguon, c: LamSachThu): Promise<{ nghe?: KetQuaNghe; loi?: string }> {
-  const r = await cau().lamSachNghe(mucId, doan.ban, doan.nguon, doan.a, doan.b, c, doan.amLuong);
+  // Đo nền A/B trong đoạn im của bước Dò (cùng mục + cùng nguồn) — không có thì máy tự chọn trên bản gốc.
+  const doDo = trangThaiLamSach.mucId === mucId && trangThaiLamSach.nguon === doan.nguon ? trangThaiLamSach.do?.doanIm ?? null : null;
+  const r = await cau().lamSachNghe(mucId, doan.ban, doan.nguon, doan.a, doan.b, c, doan.amLuong, doDo);
   if (!r.ok || !r.goc || !r.sach || !r.doGoc || !r.doSach) return { loi: r.loi ?? 'Không nghe thử được.' };
   const nghe: KetQuaNghe = { goc: r.goc, sach: r.sach, doGoc: r.doGoc, doSach: r.doSach, a: r.a ?? doan.a, b: r.b ?? doan.b, nguon: doan.nguon, chuoi: r.chuoi, luc: Date.now() };
   Object.assign(trangThaiLamSach, { mucId, nghe });

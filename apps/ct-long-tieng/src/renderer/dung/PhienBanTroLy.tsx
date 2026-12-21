@@ -83,12 +83,12 @@ export function KhungSoSanhPb({ mucId, id, quayVe, dong }: { mucId: string; id: 
           </div>
         </div>
       ) : (
-        <div className="hang-nut">
+        <div className="hang-nut" style={{ flexWrap: 'wrap' }}>
           {/* PBTRUOC 21/12: hai đích rõ ràng — bản tự lưu có SAU ≈ hiện tại, muốn về trạng thái cũ phải chọn TRƯỚC. */}
-          <button className="nut nho" onClick={() => datHoi('truoc')} data-goi-y={`Về trạng thái TRƯỚC chuỗi lệnh: ${moTaTrangThai(pb.truoc)}`} aria-label={`Quay về bản trước ${gioPhienBan(pb.luc)}, ${moTaTrangThai(pb.truoc)}`}>
+          <button className="nut nho" style={{ whiteSpace: 'normal', textAlign: 'left', maxWidth: '100%' }} onClick={() => datHoi('truoc')} data-goi-y={`Về trạng thái TRƯỚC chuỗi lệnh: ${moTaTrangThai(pb.truoc)}`} aria-label={`Quay về bản trước ${gioPhienBan(pb.luc)}, ${moTaTrangThai(pb.truoc)}`}>
             {Icon.quayLai(12)} Về bản TRƯỚC ({moTaTrangThai(pb.truoc)})
           </button>
-          <button className="nut nho" onClick={() => datHoi('sau')} data-goi-y={`Về trạng thái SAU chuỗi lệnh: ${moTaTrangThai(pb.sau)}`} aria-label={`Quay về bản sau ${gioPhienBan(pb.luc)}, ${moTaTrangThai(pb.sau)}`}>
+          <button className="nut nho" style={{ whiteSpace: 'normal', textAlign: 'left', maxWidth: '100%' }} onClick={() => datHoi('sau')} data-goi-y={`Về trạng thái SAU chuỗi lệnh: ${moTaTrangThai(pb.sau)}`} aria-label={`Quay về bản sau ${gioPhienBan(pb.luc)}, ${moTaTrangThai(pb.sau)}`}>
             {Icon.quayLai(12)} Về bản SAU ({moTaTrangThai(pb.sau)})
           </button>
           {dong && <button className="nut trong nho" onClick={dong} aria-label="Đóng so sánh">Đóng</button>}

@@ -33,6 +33,14 @@ export function datNhap(mucId: string, ds: CauSua[] | null): void {
 }
 export const layNhap = (mucId: string): CauSua[] | null => nhapTheoMuc.get(mucId) ?? null;
 export const soChuaLuu = (mucId: string): number => cauDoi(nhapTheoMuc.get(mucId)).length;
+/**
+ * Phụ đề trình dựng đã nạp lại ĐÚNG các câu vừa lưu chưa (mỗi câu chờ: có câu cùng mốc bắt đầu ±0,05 s và cùng chữ). Trình dựng
+ * xoá sạch phụ đề rồi mới đọc lại (sự kiện `ctlt-phu-de-doi`) ⇒ chỉ thấy "danh sách đổi" là chưa đủ: lần đổi đầu là danh sách RỖNG.
+ */
+export function daNapCauMoi(cauVi: ReadonlyArray<{ batDau: number; chu: string }>, cho: ReadonlyArray<{ a: number; chu: string }>): boolean {
+  return cho.every((x) => cauVi.some((c) => Math.abs(c.batDau - x.a) < 0.05 && c.chu.trim() === x.chu.trim()));
+}
+
 export function ngheNhap(f: () => void): () => void { nghe.add(f); return () => { nghe.delete(f); }; }
 
 /** Lưu bản nháp của mục bằng hàm `luu` (công cụ `sua_phu_de`). Lỗi ⇒ giữ nguyên bản nháp. */

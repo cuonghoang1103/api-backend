@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cauDoi, datNhap, ghepNhap, layNhap, luuNhap, ngheNhap, soChuaLuu, type CauSua } from './phuDeChuaLuu';
+import { cauDoi, daNapCauMoi, datNhap, ghepNhap, layNhap, luuNhap, ngheNhap, soChuaLuu, type CauSua } from './phuDeChuaLuu';
 
 const c = (a: number, chu: string, moi = chu): CauSua => ({ a, b: a + 2, chu, moi });
 
@@ -36,5 +36,17 @@ describe('phuDeChuaLuu — câu phụ đề sửa chưa lưu', () => {
     expect(r).toEqual({ ok: true, so: 1 });
     expect(goi[1]).toEqual([{ t: 11, chu: 'mới' }]);
     expect(soChuaLuu('m3')).toBe(0);
+  });
+});
+
+describe('daNapCauMoi — "Lưu rồi xuất" chỉ xuất khi phụ đề đã nạp lại đủ câu mới', () => {
+  const cho = [{ a: 15.95, chu: 'KIEM THU' }];
+  it('danh sách rỗng (trình dựng vừa xoá để đọc lại) ⇒ CHƯA', () => {
+    expect(daNapCauMoi([], cho)).toBe(false);
+  });
+  it('còn câu cũ ⇒ chưa; có câu mới cùng mốc (±0,05 s) ⇒ rồi', () => {
+    expect(daNapCauMoi([{ batDau: 15.95, chu: 'Hôm nay là…' }], cho)).toBe(false);
+    expect(daNapCauMoi([{ batDau: 9.6, chu: 'x' }, { batDau: 15.96, chu: ' KIEM THU ' }], cho)).toBe(true);
+    expect(daNapCauMoi([{ batDau: 16.2, chu: 'KIEM THU' }], cho)).toBe(false);
   });
 });

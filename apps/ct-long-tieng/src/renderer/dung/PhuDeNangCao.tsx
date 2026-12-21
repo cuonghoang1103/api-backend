@@ -2,7 +2,7 @@
  * Phụ đề kiểu mạng xã hội: mẫu kiểu phụ đề đốt, phụ đề động từng từ (karaoke / hiện từng từ / nảy) dựng từ mốc từng
  * từ của Whisper, và sửa chữ phụ đề từng câu (ghi lại .srt + mốc từ). Mọi việc đi qua công cụ chung của Trợ lý.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { DuAn } from '../../shared/duAn';
 import { KIEU_CHU_DONG, KIEU_PHU_DE, type KieuChuDongPD } from '../../shared/phuDeDong';
 import { docSrt } from '../../shared/srt';
@@ -62,7 +62,11 @@ function SuaCau({ mucId, baoToast }: { mucId: string; baoToast: (m: string) => v
   useEffect(() => { if (mo) void nap(); }, [mo, mucId]); // eslint-disable-line react-hooks/exhaustive-deps
   // Còn câu chưa lưu khi mục đổi / chưa mở danh sách: vẫn báo (bản nháp giữ trong kho).
   const [, datNhip] = useState(0);
-  useEffect(() => ngheNhap(() => datNhip((n) => n + 1)), []);
+  // Kho nháp bị xoá ở nơi khác (hộp Xuất "Lưu rồi xuất") trong lúc danh sách đang mở ⇒ đọc lại từ đĩa, kẻo vẫn báo "CHƯA LƯU"
+  // theo bản sao cũ trong state (đo 21/12 trên bản d281bb312).
+  const napRef = useRef(nap);
+  napRef.current = nap;
+  useEffect(() => ngheNhap(() => { datNhip((n) => n + 1); if (mo && !layNhap(mucId)) void napRef.current(); }), [mo, mucId]);
   const doi = cau ? cauDoi(cau) : [];
   const soNhap = cau ? doi.length : soChuaLuu(mucId);
   const luu = async () => {

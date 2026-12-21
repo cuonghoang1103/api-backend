@@ -26,7 +26,7 @@ import { moSoat } from './SoatGoiDangBai';
 import { ChonXuatTieng } from './ChonXuatTieng';
 import { DINH_DANG_TIENG, laTepTieng, type DinhDangTieng } from '../../shared/xuatTieng';
 import { danLaiTheoKhung } from '../../shared/danKhung';
-import { luuNhap, ngheNhap, soChuaLuu } from './phuDeChuaLuu';
+import { cauDoi, daNapCauMoi, layNhap, luuNhap, ngheNhap, soChuaLuu } from './phuDeChuaLuu';
 import { goiCongCu } from './troLyCongCu';
 
 type KetXuat = { ok: boolean; tep?: string; loi?: string };
@@ -61,7 +61,7 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   const [hoiLuu, datHoiLuu] = useState(false);
   const [dangLuuPd, datDangLuuPd] = useState(false);
   /** "Lưu rồi xuất": chờ trình dựng nạp lại phụ đề (prop cauVi đổi) rồi mới xuất — xuất ngay là xuất câu cũ. */
-  const choSauLuu = useRef<{ cu: CauTg[]; hen: ReturnType<typeof setTimeout> } | null>(null);
+  const choSauLuu = useRef<{ cho: Array<{ a: number; chu: string }>; hen: ReturnType<typeof setTimeout> } | null>(null);
   const dangChay = luot !== null || (veKhung !== null && !td) || (td !== null && (td.giai === 'chuan-bi' || td.giai === 'nen' || td.giai === 'tach-nguoi' || td.giai === 'ma-hoa' || td.giai === 'anh-bia'));
 
   useEffect(() => window.ctlt.onTienDoXuat((x) => {
@@ -262,16 +262,19 @@ export function HopXuat({ mucId, duAn, tong, vw, vh, cauVi, cauGoc, khoAnh, dong
   const bamXuat = () => { if (soChuaLuu(mucId) > 0) { datHoiLuu(true); return; } void xuat(); };
   const luuRoiXuat = async () => {
     datDangLuuPd(true);
+    const canCo = cauDoi(layNhap(mucId)).map((c) => ({ a: c.a, chu: c.moi.trim() }));
     const r = await luuNhap(mucId, async (sua) => goiCongCu('sua_phu_de', { sua }));
     datDangLuuPd(false);
     if (!r.ok) { datLoi(`Không lưu được phụ đề: ${r.loi ?? 'lỗi lạ'} — chưa xuất.`); return; }
     datHoiLuu(false);
     baoToast(`Đã lưu ${r.so} câu phụ đề — đang nạp lại rồi xuất…`);
-    choSauLuu.current = { cu: cauVi, hen: setTimeout(() => { if (choSauLuu.current) { choSauLuu.current = null; datLoi('Đã lưu phụ đề nhưng trình dựng chưa nạp lại câu mới — chưa xuất. Bấm Xuất lần nữa.'); } }, 5000) };
+    choSauLuu.current = { cho: canCo, hen: setTimeout(() => { if (choSauLuu.current) { choSauLuu.current = null; datLoi('Đã lưu phụ đề nhưng trình dựng chưa nạp lại câu mới — chưa xuất. Bấm Xuất lần nữa.'); } }, 5000) };
   };
   useEffect(() => {
     const c = choSauLuu.current;
-    if (!c || c.cu === cauVi) return;
+    // Đợi tới khi phụ đề nạp lại CÓ đủ câu vừa lưu — trình dựng xoá rỗng trước khi đọc lại; xuất lúc rỗng = mất phụ đề cứng
+    // (đo 21/12 trên bản d281bb312: bản "Lưu rồi xuất" có phụ đề mềm đúng nhưng KHÔNG có phụ đề cứng).
+    if (!c || !daNapCauMoi(cauVi, c.cho)) return;
     clearTimeout(c.hen);
     choSauLuu.current = null;
     void xuat();

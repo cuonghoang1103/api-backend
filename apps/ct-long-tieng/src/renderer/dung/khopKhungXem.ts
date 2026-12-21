@@ -64,3 +64,13 @@ export function useKhopKhungXem(
   }, [video, chuoi]);
   return moc;
 }
+
+/**
+ * KETDAU2112 — tới clip mới: tua TẠI CHỖ hay chờ `<video>` nạp tệp khác (`viTriCho`, xoá ở loadedmetadata)?
+ * Phải so với tệp `<video>` ĐANG MỞ, không so với `chuoi[iClipRef]`: sau tách → hoàn tác, iClipRef còn trỏ clip 2 của chuỗi
+ * cũ ⇒ `chuoi[1]` = undefined ⇒ code cũ coi là "khác tệp", đặt `viTriCho` mà src không đổi ⇒ không bao giờ có loadedmetadata
+ * ⇒ `viTriCho` treo mãi ⇒ chỉ báo thời gian kẹt ở mốc cũ trong khi hình vẫn phát/tua (báo cáo GPT 21/12, Multicam sau hoàn tác).
+ */
+export function cachDenClip(srcDangMo: string | null | undefined, srcDich: string | null): 'tua-tai-cho' | 'cho-nap' {
+  return !!srcDangMo && srcDangMo === srcDich ? 'tua-tai-cho' : 'cho-nap';
+}

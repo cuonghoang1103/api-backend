@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — App CT Lồng Tiếng (dựng) — chỉ báo thời gian kẹt ở mốc cũ: hình vẫn phát/tua nhưng đồng hồ đứng (KETDAU2112)
+- **Triệu chứng:** GPT thử 0.4.8 (Multicam, sau hoàn tác Hero): ở cuối 16,3 s bấm phát ⇒ hình chạy lại từ đầu nhưng chỉ báo vẫn 16,3; dừng, tua 2 s ⇒ hình đổi, chỉ báo vẫn cuối; mở lại dự án mới hết. Tái hiện chắc chắn ở bản thử: tách tại 4,9 s → tua tới 10 s (clip 2) → ⌘Z ⇒ chỉ báo đứng 0:10.0 mãi, nút "Lùi 1 s" còn nhảy video về 9 s (tính từ mốc kẹt).
+- **Nguyên nhân:** `src/renderer/dung/TrinhDung.tsx › denClip` (≈ dòng 340) so "cùng tệp" với `chuoi[iClipRef.current]` của chuỗi MỚI; sau hoàn tác iClipRef = 1 mà chuỗi chỉ còn 1 clip ⇒ undefined ⇒ coi là khác tệp ⇒ đặt `viTriCho` chờ loadedmetadata, nhưng src không đổi nên sự kiện không bao giờ tới ⇒ `sangDung`/vòng phát luôn trả mốc chờ cũ. Speed ramp không phải thủ phạm.
+- **Cách sửa:** hàm thuần `cachDenClip` (`khopKhungXem.ts`) so với thuộc tính `src` của `<video>` đang mở; cùng tệp ⇒ tua tại chỗ và bỏ mốc chờ sót (chỉ giữ khi tệp còn readyState 0). Test `khopKhungXem.test.ts`; kiểm lại trong app thử (CDP 9471): tách/hoàn tác cùng tệp và chèn cam-B/hoàn tác khác tệp đều đúng. Nhánh `ctlt/hoan-chinh-2112`.
+- **Ảnh hưởng:** mọi dự án có thao tác làm số clip giảm khi đầu phát đang ở clip sau (hoàn tác tách/chèn, xoá clip); chỉ hiển thị + mốc tua bằng phím/nút sai, dữ liệu dự án không đổi.
+- **Bài học:** đừng suy "tệp đang mở" từ chỉ số vào một mảng có thể đã đổi — hỏi thẳng phần tử đang mở. Cờ "đang chờ sự kiện" phải có đường thoát khi sự kiện không đến.
+
 ### 21/12/2026 — CT Lồng Tiếng: xuất 16:9 "Nền mờ", góc multicam 2–4 vẫn cắt phủ trong khi góc 1 vừa khung (MCVUA)
 - **Triệu chứng:** xuất 16:9 với cách vừa "Nền mờ" từ nguồn dọc. Góc 1 (cam A) vừa khung trên nền mờ, cỡ ×0,563. Góc 3 (cam C) lại phủ kín khung, cỡ ×1,778. Đổi góc là hình nhảy cỡ.
 - **Nguyên nhân:** `locVideoPhu` luôn `scale…increase,crop` cho video phủ kín khung; `Multicam.tsx › GocVideo` luôn `object-fit: cover`. `xuat.cachVua` chỉ áp cho clip góc 1.

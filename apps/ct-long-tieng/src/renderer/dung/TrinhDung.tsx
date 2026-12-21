@@ -74,7 +74,7 @@ import { chuoiNgay, meoHomNay } from '../../shared/thoiQuen';
 import { docNgayXuat } from '../GoiY';
 import { KHOA_TOUR, Tour } from './Tour';
 import { kichThuocLop, trangThaiTai, veLopPhu, choFont, type KhoAnh } from './ve';
-import { giayDungTuMoc, useKhopKhungXem } from './khopKhungXem';
+import { cachDenClip, giayDungTuMoc, useKhopKhungXem } from './khopKhungXem';
 
 export type ThucHien = (lenh: Lenh, khoaGop?: string | null) => KetQuaLenh;
 /** Thứ đang chọn trong bảng Media để chèn/ghi đè vào timeline (phím , và .). */
@@ -339,11 +339,15 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     const c = chuoi[i];
     if (!c) return;
     const v = video.current;
-    const cu = chuoi[iClipRef.current];
-    const cungTep = !!cu && srcCua(cu.nguon) === srcCua(c.nguon);
+    // KETDAU2112: so với tệp <video> đang mở thật (thuộc tính src = srcXem đã vẽ), không với chuoi[iClipRef] — chỉ số đó có thể
+    // thuộc chuỗi CŨ (tách → hoàn tác) ⇒ viTriCho treo, chỉ báo thời gian kẹt.
+    const cungTep = cachDenClip(v?.getAttribute('src'), srcCua(c.nguon)) === 'tua-tai-cho';
     iClipRef.current = i;
     datIClip(i);
-    if (cungTep && v) {
+    // Tệp này còn đang nạp (chưa có metadata) ⇒ đổi mốc chờ; đã nạp ⇒ mốc chờ (nếu sót) là rác — bỏ rồi tua tại chỗ.
+    if (cungTep && v && viTriCho.current && v.readyState === 0) viTriCho.current = { t: tn, phat };
+    else if (cungTep && v) {
+      viTriCho.current = null;
       if (Math.abs(v.currentTime - tn) > 0.01) v.currentTime = tn;
       if (phat && v.paused) void v.play();
     } else viTriCho.current = { t: tn, phat };

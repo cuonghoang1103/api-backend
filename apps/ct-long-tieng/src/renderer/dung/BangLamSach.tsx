@@ -137,7 +137,7 @@ export function BangLamSach({ duAn, thucHien, mucId, t, baoToast }: { duAn: DuAn
             <button aria-pressed={false} disabled={!phat} onClick={dung}>Dừng</button>
           </div>
           <span className="goi-y rong so">
-            Đoạn {s1(nghe.a)}–{s1(nghe.b, ' s')}: nền {s1(nghe.doGoc.nenDb)} → {s1(nghe.doSach.nenDb, ' dBFS')} ({dau(ch?.nenDb ?? null)} dB) · RT60 ~{s2(nghe.doGoc.rt60)} → {s2(nghe.doSach.rt60)} · {s1(nghe.doGoc.lufs)} → {s1(nghe.doSach.lufs, ' LUFS')} (A/B đã cân cùng độ to)
+            Đoạn {s1(nghe.a)}–{s1(nghe.b, ' s')}: nền {s1(nghe.doGoc.nenDb)} → {s1(nghe.doSach.nenDb, ' dBFS')} ({dau(ch?.nenDb ?? null)} dB{nghe.doGoc.doanIm ? `, đo ở ${s1(nghe.doGoc.doanIm.a)}–${s1(nghe.doGoc.doanIm.b, ' s')}` : ''}) · RT60 ~{s2(nghe.doGoc.rt60)} → {s2(nghe.doSach.rt60)} · {s1(nghe.doGoc.lufs)} → {s1(nghe.doSach.lufs, ' LUFS')} (A/B đã cân cùng độ to)
           </span>
         </div>
       )}

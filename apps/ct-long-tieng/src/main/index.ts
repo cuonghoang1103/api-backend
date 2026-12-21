@@ -552,10 +552,12 @@ function dangKyIpc(): void {
   });
   xuLy(KENH.doAmKenh, (id: unknown, d: unknown, buoc: unknown) => { const m = kiemMucId(id); return m ? dung.doAmDuAn(hang.thuMucKetQua, m, d, buoc) : { ok: false, loi: 'Mã mục không hợp lệ.' }; });
   xuLy(KENH.chiMucAmKho, (loai: unknown, rels: unknown) => chiMucAmKho(loai, rels));
-  xuLy(KENH.lamSachNghe, async (id: unknown, ban: unknown, nguon: unknown, a: unknown, b: unknown, ch: unknown, al: unknown) => {
+  xuLy(KENH.lamSachNghe, async (id: unknown, ban: unknown, nguon: unknown, a: unknown, b: unknown, ch: unknown, al: unknown, im: unknown) => {
     const p = await tepNguonAm(id, ban, nguon);
     if (!p) return { ok: false, loi: 'Không tìm thấy tệp của nguồn.' };
-    return ngheThuLamSach(p, Number(a), Number(b), ch, typeof al === 'number' ? al : 1);
+    const d = im as { a?: unknown; b?: unknown } | null;
+    const doanIm = d && typeof d.a === 'number' && typeof d.b === 'number' && Number.isFinite(d.a) && Number.isFinite(d.b) && d.b > d.a ? { a: d.a, b: d.b } : null;
+    return ngheThuLamSach(p, Number(a), Number(b), ch, typeof al === 'number' ? al : 1, doanIm);
   });
   xuLy(KENH.tuDem, async (id: unknown, ban: unknown, ds: unknown) => {
     const m = kiemMucId(id);

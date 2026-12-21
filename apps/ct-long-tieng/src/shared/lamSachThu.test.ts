@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  chuanHoaLamSach, chuoiLamSach, coLamSach, deXuatLamSach, docHoSoOn, LS_MAC_DINH, timDoanIm, TRE_AFFTDN, uocLuongRt60, type LamSachThu,
+  chuanHoaLamSach, chuoiLamSach, coLamSach, deXuatLamSach, docHoSoOn, doanDoNenAB, LS_MAC_DINH, mucTrongDoan, timDoanIm, TRE_AFFTDN, uocLuongRt60, type LamSachThu,
 } from './lamSachThu';
 import { apDung } from './lenh';
 import { chuanHoaDuAn, duAnMoi } from './duAn';
@@ -137,5 +137,41 @@ describe('lệnh datAmThanh.lamSach + bản xuất', () => {
     const cu = loc({ lamSach: { ...c, bat: false } });
     expect(cu).toContain('afftdn=nr=12');
     expect(cu).toContain('speechnorm=e=4');
+  });
+});
+
+describe('đo nền A/B trong cùng một đoạn (AB10PV2112)', () => {
+  const H = 0.05;
+  it('mucTrongDoan: trung bình NĂNG LƯỢNG (không phải trung bình dB), đoạn rỗng ⇒ null', () => {
+    expect(mucTrongDoan([-40, -40, -40, -40], H, 0, 0.2)).toBe(-40);
+    expect(mucTrongDoan([-40, -120, -40, -120], H, 0, 0.2)).toBeCloseTo(-43, 0);
+    expect(mucTrongDoan([-40], H, 5, 6)).toBeNull();
+  });
+  it('ưu tiên đoạn im của bước Dò (đổi sang giây trong đoạn nghe thử, kẹp vào đoạn)', () => {
+    const e = Array(200).fill(-30);
+    expect(doanDoNenAB(e, H, 40, 10, { a: 42, b: 43.5 })).toEqual({ a: 2, b: 3.5, nguon: 'do' });
+    expect(doanDoNenAB(e, H, 40, 10, { a: 49.5, b: 52 })).toEqual({ a: 9.5, b: 10, nguon: 'do' });
+    // Ngoài đoạn / quá ngắn ⇒ không dùng
+    expect(doanDoNenAB(e, H, 40, 10, { a: 10, b: 12 })?.nguon).not.toBe('do');
+    expect(doanDoNenAB(e, H, 40, 10, { a: 49.9, b: 52 })?.nguon).not.toBe('do');
+  });
+  it('không có đoạn Dò: tìm đoạn im có ồn trên bản gốc; im tuyệt đối toàn bộ ⇒ 0,5 s yên nhất', () => {
+    const e = [...Array(60).fill(-25), ...Array(20).fill(-62), ...Array(60).fill(-25)];
+    const w = doanDoNenAB(e, H, 0, 7)!;
+    expect(w.nguon).toBe('tim');
+    expect(w.a).toBeGreaterThanOrEqual(3); expect(w.b).toBeLessThanOrEqual(4);
+    // Lời có lên xuống (không có đoạn ≥ 0,4 s đều dưới ngưỡng) + 0,5 s im tuyệt đối ⇒ timDoanIm không thấy ⇒ yên nhất.
+    const loi = (n: number) => Array.from({ length: n }, (_, i) => (i % 3 === 2 ? -30 : -20));
+    const e2 = [...loi(30), ...Array(10).fill(-120), ...loi(30)];
+    expect(doanDoNenAB(e2, H, 0, 3.5)).toEqual({ a: 1.5, b: 2, nguon: 'yen-nhat' });
+  });
+  it('hồi quy: cổng âm làm thêm vài khung im tuyệt đối ⇒ phân vị 10 % "tăng", đo cùng đoạn thì GIẢM', () => {
+    // Nguồn sạch: 12 % khung im tuyệt đối, đuôi lời −75, lời −30. Sau cổng: thêm 4 % khung đuôi lời thành im tuyệt đối.
+    const A = [...Array(10).fill(-120), ...Array(15).fill(-75), ...Array(75).fill(-30)];
+    const B = [...Array(18).fill(-120), ...Array(7).fill(-75), ...Array(75).fill(-30)];
+    const p10 = (e: number[]) => { const s = e.filter((v) => v > -110).sort((x, y) => x - y); return s[Math.floor(s.length * 0.1)]; };
+    expect(p10(B)).toBeGreaterThan(p10(A)); // thước cũ: "nền tăng" (−75 → −30)
+    const w = doanDoNenAB(A, H, 0, 5, { a: 0, b: 1 })!;
+    expect(mucTrongDoan(B, H, w.a, w.b)!).toBeLessThan(mucTrongDoan(A, H, w.a, w.b)!);
   });
 });

@@ -263,17 +263,58 @@ export function timDoanIm(e: number[], hop: number, toiThieu = 0.4, toiDa = 2): 
   return { a: Math.round(dau * hop * 1000) / 1000, b: Math.round((dau + n) * hop * 1000) / 1000, nenDb: Math.round(p * 10) / 10 };
 }
 
+/** Mức trung bình năng lượng (dBFS, 1 chữ số lẻ) của các khung `e` (bước `hop` giây) trong [a, b) — đoạn rỗng ⇒ null. */
+export function mucTrongDoan(e: number[], hop: number, a: number, b: number): number | null {
+  const i0 = Math.max(0, Math.round(a / hop));
+  const i1 = Math.min(e.length, Math.max(i0 + 1, Math.round(b / hop)));
+  if (i1 <= i0) return null;
+  let s = 0;
+  for (let i = i0; i < i1; i += 1) s += 10 ** (e[i] / 10);
+  return Math.round(10 * Math.log10(s / (i1 - i0)) * 10) / 10;
+}
+
+/** Cách chọn đoạn đo nền của nghe thử A/B. */
+export type NguonDoanNen = 'do' | 'tim' | 'yen-nhat';
+
+/**
+ * Đoạn đo nền CHUNG cho A và B của nghe thử (giây tính từ đầu đoạn nghe thử): (1) đoạn im của bước Dò nếu nằm trong đoạn
+ * ≥ 0,3 s; (2) không thì đoạn im có ồn tìm trên bản GỐC (`timDoanIm`); (3) không có nữa thì 0,5 s yên nhất của bản gốc.
+ * Lý do (AB10PV2112): phân vị 10 % của mọi khung ở mỗi bản nhảy giữa im tuyệt đối và đuôi lời — đo thật trên nguồn sạch, A
+ * −74,2 → B −58,3 dBFS ("nền tăng 16 dB") trong khi khoảng lặng thật yên hơn (−94 → −104).
+ */
+export function doanDoNenAB(eGoc: number[], hop: number, tu: number, dai: number, doanDo?: { a: number; b: number } | null): { a: number; b: number; nguon: NguonDoanNen } | null {
+  const r3 = (x: number) => Math.round(x * 1000) / 1000;
+  if (doanDo && Number.isFinite(doanDo.a) && Number.isFinite(doanDo.b)) {
+    const a = Math.max(0, doanDo.a - tu);
+    const b = Math.min(dai, eGoc.length * hop, doanDo.b - tu);
+    if (b - a >= 0.3 - 1e-6) return { a: r3(a), b: r3(b), nguon: 'do' };
+  }
+  const im = timDoanIm(eGoc, hop);
+  if (im) return { a: im.a, b: im.b, nguon: 'tim' };
+  const n = Math.max(1, Math.round(0.5 / hop));
+  if (eGoc.length < n) return null;
+  const p = eGoc.map((v) => 10 ** (v / 10));
+  let s = 0;
+  for (let i = 0; i < n; i += 1) s += p[i];
+  let tot = s; let iTot = 0;
+  for (let i = n; i < p.length; i += 1) { s += p[i] - p[i - n]; if (s < tot) { tot = s; iTot = i - n + 1; } }
+  return { a: r3(iTot * hop), b: r3((iTot + n) * hop), nguon: 'yen-nhat' };
+}
+
 /** Kết quả đo tiếng thu. */
 export interface DoTieng {
   /** Độ to tích hợp (LUFS, mono). */
   lufs: number | null;
-  /** Mức ồn nền (dBFS) — đoạn im có ồn nếu tìm được, không thì phân vị 10 % các khung. */
+  /** Mức ồn nền (dBFS). Bước Dò: đoạn im có ồn nếu tìm được, không thì phân vị 10 % các khung. Nghe thử A/B: mức trong ĐÚNG
+   *  đoạn `doanIm` chung của A và B (`doanDoNenAB`), không dùng phân vị. */
   nenDb: number | null;
   /** Đỉnh mẫu (dBFS). */
   dinhDb: number | null;
   rt60: number | null;
-  /** Đoạn im dùng để học ồn (giây nguồn). */
+  /** Đoạn im dùng để học ồn / đo nền (giây nguồn). */
   doanIm?: { a: number; b: number } | null;
+  /** Nghe thử A/B: đoạn đo nền lấy từ đâu (`doanDoNenAB`). */
+  nguonNen?: NguonDoanNen;
   hoSo?: number[] | null;
 }
 

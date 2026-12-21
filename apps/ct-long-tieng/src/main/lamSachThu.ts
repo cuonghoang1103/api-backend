@@ -10,7 +10,7 @@ import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { baoDb, chuanHoaLamSach, chuoiLamSach, docHoSoOn, timDoanIm, uocLuongRt60, type DoTieng } from '../shared/lamSachThu';
+import { baoDb, chuanHoaLamSach, chuoiLamSach, docHoSoOn, doanDoNenAB, mucTrongDoan, timDoanIm, uocLuongRt60, type DoTieng } from '../shared/lamSachThu';
 import { chayFfmpeg, layFfmpeg } from './doVideo';
 import { thuMucTuLieu } from './tuLieu';
 
@@ -81,11 +81,21 @@ export async function doTiengThu(p: string, doan?: { a: number; b: number } | nu
   } catch (e) { return { ok: false, loi: (e as Error).message }; }
 }
 
-/** Số đo nhanh của một tệp nghe thử (cùng thước cho gốc và đã làm sạch). */
-async function doNhanh(p: string): Promise<DoTieng> {
-  const [pcm, to] = await Promise.all([docPcm(p, 0, 60), doDoTo(p, 0, 60)]);
-  const e50 = baoDb(pcm, SR, 0.05, 0.05).filter((v) => v > -110).sort((x, y) => x - y);
-  return { lufs: to.lufs, dinhDb: to.dinhDb, nenDb: e50.length ? Math.round(e50[Math.floor(e50.length * 0.1)] * 10) / 10 : null, rt60: uocLuongRt60(baoDb(pcm, SR, HOP, 0.02), HOP) };
+/**
+ * Số đo hai tệp nghe thử bằng CÙNG một thước: nền đo trong cùng một đoạn (giây trong đoạn nghe thử) cho cả gốc lẫn đã làm
+ * sạch — `doanDoNenAB` chọn đoạn trên bản gốc (ưu tiên đoạn im của bước Dò). `tu` = giây nguồn của đầu đoạn.
+ */
+export async function doCapNghe(pGoc: string, pSach: string, tu: number, dai: number, doanDo?: { a: number; b: number } | null): Promise<[DoTieng, DoTieng]> {
+  const [pcmG, pcmS, toG, toS] = await Promise.all([docPcm(pGoc, 0, 60), docPcm(pSach, 0, 60), doDoTo(pGoc, 0, 60), doDoTo(pSach, 0, 60)]);
+  const eG = baoDb(pcmG, SR, 0.05, 0.05);
+  const eS = baoDb(pcmS, SR, 0.05, 0.05);
+  const w = doanDoNenAB(eG, 0.05, tu, dai, doanDo);
+  const r3 = (x: number) => Math.round(x * 1000) / 1000;
+  const chung = w ? { doanIm: { a: r3(tu + w.a), b: r3(tu + w.b) }, nguonNen: w.nguon } : { doanIm: null };
+  const mot = (pcm: Float32Array, e: number[], to: { lufs: number | null; dinhDb: number | null }): DoTieng => ({
+    lufs: to.lufs, dinhDb: to.dinhDb, nenDb: w ? mucTrongDoan(e, 0.05, w.a, w.b) : null, rt60: uocLuongRt60(baoDb(pcm, SR, HOP, 0.02), HOP), ...chung,
+  });
+  return [mot(pcmG, eG, toG), mot(pcmS, eS, toS)];
 }
 
 /** Sổ tên tệp nghe thử đã tạo (sống qua lần mở app) — chỉ xoá đúng tệp của mình, KHÔNG quét `*.giong.m4a` (trùng đuôi với tệp tách giọng demucs). */
@@ -104,7 +114,7 @@ const urlTuLieu = (ten: string) => `ctlt-media://tu-lieu/${ten}`;
  * Nghe thử A/B: cắt [a, b] của tệp `p` (nhân âm lượng clip), ra hai tệp — gốc và đã qua chuỗi làm sạch `cauHinh` — cùng
  * một lượt ffmpeg, rồi đo cả hai. Renderer cân mức hai bản theo `lufs` khi phát (A/B công bằng).
  */
-export async function ngheThuLamSach(p: string, a: number, b: number, cauHinh: unknown, amLuong = 1): Promise<{
+export async function ngheThuLamSach(p: string, a: number, b: number, cauHinh: unknown, amLuong = 1, doanDo?: { a: number; b: number } | null): Promise<{
   ok: boolean; loi?: string; goc?: string; sach?: string; doGoc?: DoTieng; doSach?: DoTieng; a?: number; b?: number; chuoi?: string;
 }> {
   const c = chuanHoaLamSach(cauHinh);
@@ -125,7 +135,7 @@ export async function ngheThuLamSach(p: string, a: number, b: number, cauHinh: u
   if (r.ma !== 0) { await Promise.all([tGoc, tSach].map((t) => fsp.rm(t, { force: true }))); return { ok: false, loi: `ffmpeg lỗi khi làm sạch: ${r.loi.trim().split('\n').slice(-2).join(' | ')}` }; }
   await donNgheCu(thu, [path.basename(tGoc), path.basename(tSach)]).catch(() => undefined);
   try {
-    const [doGoc, doSach] = await Promise.all([doNhanh(tGoc), doNhanh(tSach)]);
+    const [doGoc, doSach] = await doCapNghe(tGoc, tSach, tu, dai, doanDo);
     return { ok: true, goc: urlTuLieu(path.basename(tGoc)), sach: urlTuLieu(path.basename(tSach)), doGoc, doSach, a: tu, b: tu + dai, chuoi };
   } catch (e) { return { ok: false, loi: (e as Error).message }; }
 }

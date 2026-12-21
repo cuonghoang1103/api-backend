@@ -77,8 +77,8 @@ const VI = {
   },
   luyen: {
     tieuDe: 'Luyện trong điều kiện thật',
-    moTa: 'Đọc xong thì làm: bài tập có chấm, phỏng vấn thử và đề thi có bấm giờ.',
-    codeLab: { ten: 'Code Lab', moTa: 'Bài tập lập trình nhiều ngôn ngữ, chấm tự động ngay khi nộp.', so: (n: string) => `${n} bài tập` },
+    moTa: 'Đọc xong thì làm: bài tập lập trình, phỏng vấn thử và đề thi có bấm giờ.',
+    codeLab: { ten: 'Code Lab', moTa: 'Bài tập lập trình nhiều ngôn ngữ — nhiều bài có máy chấm trả kết quả ngay khi nộp, bài còn lại có lời giải để tự đối chiếu.', so: (n: string, cham: string | null) => (cham ? `${n} bài tập · ${cham} bài có máy chấm` : `${n} bài tập`) },
     phongVan: { ten: 'Phỏng vấn thử với AI', moTa: 'Trả lời thành tiếng như phỏng vấn thật, AI nhận xét từng câu và chấm cả buổi.', so: (n: string) => `${n} câu hỏi` },
     phongThi: { ten: 'Phòng thi', moTa: 'Đề thi thật có đồng hồ bấm giờ, có AI đồng hành khi ôn.', so: (n: string) => `${n} câu hỏi trong đề` },
   },
@@ -250,8 +250,8 @@ const EN: BoChuTC = {
   },
   luyen: {
     tieuDe: 'Practise under real conditions',
-    moTa: 'Read, then do: graded exercises, mock interviews and timed exams.',
-    codeLab: { ten: 'Code Lab', moTa: 'Programming exercises in many languages, graded the moment you submit.', so: (n: string) => `${n} exercises` },
+    moTa: 'Read, then do: coding exercises, mock interviews and timed exams.',
+    codeLab: { ten: 'Code Lab', moTa: 'Programming exercises in many languages — many are graded the moment you submit, the rest come with a solution to compare against.', so: (n: string, cham: string | null) => (cham ? `${n} exercises · ${cham} auto-graded` : `${n} exercises`) },
     phongVan: { ten: 'AI mock interviews', moTa: 'Answer out loud as in a real interview; the AI comments on every answer and scores the session.', so: (n: string) => `${n} questions` },
     phongThi: { ten: 'Exam Room', moTa: 'Real past papers with a timer, and an AI companion while you revise.', so: (n: string) => `${n} exam questions` },
   },

@@ -7,6 +7,8 @@ import { useAuthStore } from '@/store/authStore';
 import { useSession } from 'next-auth/react';
 import { Award, Loader2, ExternalLink } from 'lucide-react';
 import { certificatesApi } from '@/lib/api';
+import { pickLang } from '@/lib/utils';
+import { useTranslation } from '@/context/LocaleContext';
 
 interface MyCert {
   id: number;
@@ -16,6 +18,7 @@ interface MyCert {
 }
 
 export default function MyCertificatesPage() {
+  const { locale } = useTranslation();
   const router = useRouter();
   const { status } = useSession();
   const { isAuthenticated: isBackendAuth, isLoading: isBackendLoading } = useAuthStore();
@@ -72,12 +75,12 @@ export default function MyCertificatesPage() {
                 <div className="aspect-video bg-gradient-to-br from-neon-indigo/20 to-neon-violet/10 flex items-center justify-center relative overflow-hidden">
                   {c.course?.thumbnailUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={c.course.thumbnailUrl} alt={c.course.title} className="absolute inset-0 w-full h-full object-cover opacity-80" />
+                    <img src={c.course.thumbnailUrl} alt={pickLang(c.course.title, locale)} className="absolute inset-0 w-full h-full object-cover opacity-80" />
                   ) : null}
                   <Award className="w-10 h-10 text-white/90 relative z-10" />
                 </div>
                 <div className="p-4">
-                  <p className="text-sm font-semibold text-text-primary line-clamp-2">{c.course?.title || 'Khoá học'}</p>
+                  <p className="text-sm font-semibold text-text-primary line-clamp-2">{pickLang(c.course?.title, locale) || 'Khoá học'}</p>
                   <p className="text-xs text-text-muted mt-1 font-mono">{c.certificateNumber}</p>
                   <div className="flex items-center justify-between mt-2">
                     <span className="text-xs text-text-muted">

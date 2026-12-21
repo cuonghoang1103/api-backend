@@ -9,7 +9,7 @@ export const revalidate = 0;
 export const fetchCache = 'force-no-store';
 
 export const metadata: Metadata = {
-  title: 'Xác thực email - CuongHoangDev',
+  title: 'Xác thực email',
   description: 'Nhập mã OTP để xác thực email tài khoản',
   robots: { index: false, follow: false },
 };

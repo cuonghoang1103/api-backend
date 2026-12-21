@@ -3,6 +3,8 @@ export const CHU_KHOA = {
   vi: {
     dangTai: 'Đang tải khoá học…',
     khongThay: 'Không tìm thấy khoá học',
+    loiTai: 'Chưa tải được khoá học',
+    thuLai: 'Thử lại',
     veCourses: 'Về trang Khoá học',
     veAcademy: 'Về FPTU Academy',
     batDau: 'Bắt đầu học',
@@ -67,6 +69,8 @@ export const CHU_KHOA = {
   en: {
     dangTai: 'Loading the course…',
     khongThay: 'Course not found',
+    loiTai: 'Could not load this course',
+    thuLai: 'Try again',
     veCourses: 'Back to Courses',
     veAcademy: 'Back to FPTU Academy',
     batDau: 'Start learning',

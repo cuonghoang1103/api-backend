@@ -1,5 +1,6 @@
 import { Router, Response } from 'express';
 import multer from 'multer';
+import type { Prisma } from '@prisma/client';
 import path from 'path';
 import { randomBytes } from 'crypto';
 import { prisma } from '../config/database.js';
@@ -22,7 +23,7 @@ import type { ApiResponse } from '../types/index.js';
 import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoaHoc.js';
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
-import { assertCanAccessCourseContent, laRiengAdmin } from '../services/course/quyenNoiDung.js';
+import { RIENG_ADMIN, assertCanAccessCourseContent, laRiengAdmin } from '../services/course/quyenNoiDung.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
@@ -711,13 +712,82 @@ function boDau(s: string): string {
   return [...s.toLowerCase()].map((c) => m.get(c) ?? c).join('').replace(/[%_\\]/g, '').trim();
 }
 
+/** Cột của một THẺ khoá trong `GET /courses`. ⛔ Không thêm `sections`/`lessons` hay cột văn bản dài vào đây. */
+const CHON_THE_KHOA = {
+  id: true, slug: true, title: true, courseCode: true,
+  shortDescription: true, thumbnailUrl: true,
+  price: true, discountPrice: true, discountExpiresAt: true, accessType: true,
+  isFree: true, isFeatured: true, isPublished: true, publishedAt: true,
+  level: true, language: true, status: true, academyType: true,
+  totalLessons: true, totalDurationSeconds: true, totalReviews: true, avgRating: true,
+  startDate: true, endDate: true, createdAt: true, updatedAt: true,
+  loTrinhKy: true, loTrinhThuTu: true,
+  categoryId: true, instructorId: true, semesterId: true,
+  category: { select: { name: true, slug: true } },
+  instructor: { select: { username: true, avatarUrl: true } },
+  semester: { select: { name: true, code: true, ordinal: true } },
+  _count: { select: { sections: true, enrollments: { where: CHI_GHI_DANH_THAT } } },
+} as const satisfies Prisma.CourseSelect;
+
+type HangTheKhoa = Prisma.CourseGetPayload<{ select: typeof CHON_THE_KHOA }>;
+
+/** Một thẻ khoá trong `GET /courses` — cùng tên trường với `serializeCourse`, bỏ phần nội dung. */
+export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean) {
+  const { _count, category, instructor, semester, price, discountPrice, avgRating, ...con } = c;
+  return {
+    ...con,
+    // ⚠️ Number(...) bắt buộc — Decimal ra JSON là CHUỖI, app iOS khai Double ⇒ giải mã hỏng câm.
+    price: Number(price),
+    discountPrice: discountPrice ? Number(discountPrice) : undefined,
+    avgRating: Number(avgRating),
+    // Đếm thật, không lấy cột `totalStudents` — cột đó trôi vì không phải lối ghi danh nào cũng cộng vào.
+    totalStudents: _count.enrollments,
+    sectionCount: _count.sections,
+    categoryName: category?.name,
+    categorySlug: category?.slug,
+    instructorName: instructor?.username,
+    instructorAvatar: instructor?.avatarUrl,
+    semesterName: semester?.name,
+    semesterCode: semester?.code,
+    semesterOrdinal: semester?.ordinal,
+    isEnrolled,
+  };
+}
+
+/**
+ * Tập khoá mang `isEnrolled: true` cho người đang xem — truy vấn theo LÔ, không N+1.
+ * `chiGhiDanh` (đường `?gon=1`): chỉ khoá có dòng ghi danh. Ngược lại giữ luật cũ của `serializeCourse`
+ * (ghi danh HOẶC được đọc trọn: giảng viên, Pro/admin, khoá miễn phí, đơn đã trả) vì bản app cũ đọc nghĩa đó.
+ */
+async function khoaVaoHocDuoc(userId: number | undefined, ds: HangTheKhoa[], chiGhiDanh: boolean): Promise<Set<number>> {
+  if (!userId || ds.length === 0) return new Set();
+  const ids = ds.map((c) => c.id);
+  const ghiDanh = await prisma.enrollment.findMany({ where: { userId, courseId: { in: ids } }, select: { courseId: true } });
+  const ra = new Set(ghiDanh.map((r) => r.courseId));
+  if (chiGhiDanh) return ra;
+  const [pro, don] = await Promise.all([
+    isProEffective(userId),
+    prisma.courseOrder.findMany({
+      where: { userId, courseId: { in: ids }, status: { in: ['PAID', 'COMPLETED'] } },
+      select: { courseId: true },
+    }),
+  ]);
+  for (const d of don) ra.add(d.courseId);
+  for (const c of ds) {
+    const mienPhi = c.accessType !== 'CODE' && (c.accessType === 'FREE' || (c.isFree && Number(c.price) <= 0));
+    if (pro || mienPhi || c.instructorId === userId) ra.add(c.id);
+  }
+  return ra;
+}
+
 router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
   try {
     const { page = 1, size = 12, keyword, category, level, academy } = req.query;
     const skip = (Number(page) - 1) * Number(size);
 
     // Khoá "Sắp ra mắt" không bao giờ lẫn vào danh sách như khoá học được (app iOS/desktop đọc đường này).
-    const where: Record<string, unknown> = { isPublished: true, status: { not: SAP_RA_MAT } };
+    // Khoá riêng admin vốn đã isPublished=false; chặn thêm theo status phòng khi ai đó lỡ bật isPublished.
+    const where: Record<string, unknown> = { isPublished: true, status: { notIn: [SAP_RA_MAT, RIENG_ADMIN] } };
     if (keyword) {
       const kw = String(keyword).trim();
       // Bỏ dấu cả hai phía (14/10/2026): "lap trinh" khớp "Lập trình". So khớp bằng translate() của Postgres — không cần
@@ -748,112 +818,35 @@ router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
     where.semesterId = wantAcademy ? { not: null } : null;
 
     /*
-     * ?gon=1 — DANH SÁCH, không phải chi tiết. Cùng lối với nhánh Academy ở trên.
+     * DANH SÁCH chỉ trả thông tin THẺ — không bao giờ kéo cây chương → bài (22/12/2026).
      *
-     * ⚠️ Đường mặc định ở dưới gọi `serializeCourse` MỘT LẦN CHO MỖI MÔN, mà
-     * mỗi lần đó kéo TOÀN BỘ cây chương → bài → chi tiết bài → tài liệu →
-     * bài tập. Đo thật trên production 19/09/2026, `GET /api/v1/courses`:
+     * Trước đó đường mặc định gọi `serializeCourse` cho từng khoá: 12 khoá = 49,2 MB, 13,5 s trên production, 98% là
+     * `sections[].lessons[].content`. Đã rà mọi nơi đọc đường này, kể cả bản app CŨ đã phát hành: iOS (`struct Course`),
+     * Android (`data class Course`), desktop (KhoaHocPage từ 08/2026) đều KHÔNG đọc `sections` của danh sách — cây chương
+     * lấy ở `/courses/:slug` và `/courses/:id/curriculum`.
      *
-     *     2.857.047 B (2,86 MB) cho 12 khoá · TTFB 0,55s · tổng 0,96s
-     *     trường `sections` chiếm 44,5 KB MỖI KHOÁ = 2,5 MB (87%)
-     *
-     * Mà `CourseCard.tsx` đọc đúng 18 trường vô hướng và KHÔNG đụng
-     * `sections` lấy một lần. Cộng thêm N+1: 12 khoá = 12 lượt truy vấn nặng
-     * chạy song song, tranh nhau ở máy chủ.
-     *
-     * ⛔ KHÔNG cắt `sections` khỏi đường mặc định — app desktop và app iOS
-     * đang lấy cây chương từ chính endpoint này. Đây là đường MỚI chọn bằng
-     * tham số: ai không truyền gì thì không đổi gì.
+     * `?gon=1` nay cùng hình dạng, chỉ khác nghĩa `isEnrolled` (gọn = có dòng ghi danh; mặc định = được vào học, như cũ).
      */
-    if (String(req.query.gon || '') === '1') {
-      const [danhSach, total] = await Promise.all([
-        prisma.course.findMany({
-          where, skip,
-          take: Number(size),
-          orderBy: { createdAt: 'desc' },
-          select: {
-            id: true, slug: true, title: true, courseCode: true,
-            shortDescription: true, thumbnailUrl: true,
-            price: true, discountPrice: true, isFree: true, isFeatured: true,
-            isPublished: true, level: true, language: true, status: true,
-            totalLessons: true, totalDurationSeconds: true, totalReviews: true,
-            avgRating: true, createdAt: true,
-            category: { select: { name: true, slug: true } },
-            instructor: { select: { username: true, avatarUrl: true } },
-            _count: { select: { enrollments: { where: CHI_GHI_DANH_THAT } } },
-          },
-        }),
-        prisma.course.count({ where }),
-      ]);
-
-      // `isEnrolled` bằng MỘT truy vấn cho cả trang, không phải mỗi khoá một
-      // lượt — đó chính là cái N+1 mà nhánh này sinh ra để tránh.
-      let daGhiDanh = new Set<number>();
-      if (req.userId && danhSach.length > 0) {
-        const rows = await prisma.enrollment.findMany({
-          where: { userId: req.userId, courseId: { in: danhSach.map((c) => c.id) } },
-          select: { courseId: true },
-        });
-        daGhiDanh = new Set(rows.map((r) => r.courseId));
-      }
-
-      // Có người đăng nhập ⇒ phản hồi mang isEnrolled riêng của họ ⇒ KHÔNG cho tầng cache chung giữ (22/10/2026).
-      res.set('Cache-Control', req.userId ? 'private, no-store' : 'public, max-age=120, stale-while-revalidate=600');
-      res.json({
-        success: true,
-        data: danhSach.map((c) => ({
-          id: c.id,
-          slug: c.slug,
-          title: c.title,
-          courseCode: c.courseCode,
-          shortDescription: c.shortDescription,
-          thumbnailUrl: c.thumbnailUrl,
-          // ⚠️ `Number(...)` KHÔNG được bỏ: `price`/`discountPrice`/`avgRating`
-          // là Decimal trong Prisma và ra JSON thành CHUỖI. App iOS khai
-          // `let price: Double`, gặp chuỗi là JSONDecoder ném lỗi và màn hình
-          // trắng trơn — hỏng câm. Đường cũ đã làm đúng ở `serializeCourse`.
-          price: Number(c.price),
-          discountPrice: c.discountPrice ? Number(c.discountPrice) : undefined,
-          isFree: c.isFree,
-          isFeatured: c.isFeatured,
-          isPublished: c.isPublished,
-          level: c.level,
-          language: c.language,
-          status: c.status,
-          totalLessons: c.totalLessons,
-          totalDurationSeconds: c.totalDurationSeconds,
-          totalReviews: c.totalReviews,
-          avgRating: Number(c.avgRating),
-          createdAt: c.createdAt,
-          categoryName: c.category?.name,
-          categorySlug: c.category?.slug,
-          instructorName: c.instructor?.username,
-          instructorAvatar: c.instructor?.avatarUrl,
-          // Đếm thật như `serializeCourse`, không lấy cột `totalStudents` —
-          // cột đó trôi vì không phải lối ghi danh nào cũng cộng vào.
-          totalStudents: c._count.enrollments,
-          isEnrolled: daGhiDanh.has(c.id),
-        })),
-        pagination: { page: Number(page), limit: Number(size), total, totalPages: Math.ceil(total / Number(size)) },
-      });
-      return;
-    }
-
-    const [courses, total] = await Promise.all([
+    const gon = String(req.query.gon || '') === '1';
+    const [danhSach, total] = await Promise.all([
       prisma.course.findMany({
         where, skip,
         take: Number(size),
         orderBy: { createdAt: 'desc' },
-        select: { id: true },
+        select: CHON_THE_KHOA,
       }),
       prisma.course.count({ where }),
     ]);
+    const vaoHocDuoc = await khoaVaoHocDuoc(req.userId, danhSach, gon);
 
-    const serializedCourses = await Promise.all(
-      courses.map((course) => serializeCourse(course.id, req.userId ? { userId: req.userId } : undefined))
-    );
-
-    res.json({ success: true, data: serializedCourses, pagination: { page: Number(page), limit: Number(size), total, totalPages: Math.ceil(total / Number(size)) } });
+    // Có người đăng nhập ⇒ phản hồi mang isEnrolled riêng của họ ⇒ KHÔNG cho tầng cache chung giữ (22/10/2026).
+    if (req.userId) res.set('Cache-Control', 'private, no-store');
+    else if (gon) res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
+    res.json({
+      success: true,
+      data: danhSach.map((c) => dongGoiTheKhoa(c, vaoHocDuoc.has(c.id))),
+      pagination: { page: Number(page), limit: Number(size), total, totalPages: Math.ceil(total / Number(size)) },
+    });
   } catch (error) { next(error); }
 });
 
@@ -1042,7 +1035,7 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
             courseCode: true,
             semester: { select: { name: true } },
             sections: {
-              select: { lessons: { where: { isPublished: true }, select: { id: true, title: true } } },
+              select: { lessons: { where: { isPublished: true }, select: { id: true, title: true, slug: true } } },
             },
           },
         },
@@ -1076,6 +1069,7 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
         status: progressPercent >= 100 ? 'COMPLETED' : progressPercent > 0 ? 'IN_PROGRESS' : enrollment.status,
         progressPercent,
         lastLessonId: lastLesson?.id,
+        lastLessonSlug: lastLesson?.slug,
         lastLessonTitle: lastLesson?.title,
         lastAccessedAt: lastProgress?.updatedAt,
         certificateId: enrollment.certificate?.id,

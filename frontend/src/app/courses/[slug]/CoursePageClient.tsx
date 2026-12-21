@@ -353,6 +353,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const [course, setCourse] = useState<Course | null>(initialCourse);
   const [reviews, setReviews] = useState<CourseReview[]>([]);
   const [loading, setLoading] = useState(!initialCourse);
+  /** Tải hỏng vì máy chủ/mạng (không phải 404) — nói đúng chuyện đó, đừng bảo khoá không tồn tại. */
+  const [loiTai, setLoiTai] = useState(false);
   const [enrolling, setEnrolling] = useState(false);
   const [buying, setBuying] = useState(false);
   const [activatingCode, setActivatingCode] = useState(false);
@@ -456,8 +458,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
       } catch (err: any) {
         // eslint-disable-next-line no-console
         console.error('[course-detail] Fetch error', err?.response?.status, err?.message);
-        // Đang hiện bản công khai từ server ⇒ giữ nguyên, không báo "không tìm thấy" sai.
-        if (!taiLang) toast.error(en ? 'Course not found' : 'Không tìm thấy khoá học');
+        // Đang hiện bản công khai từ server ⇒ giữ nguyên. Còn lại: màn hình báo lỗi bên dưới là đủ, không thêm toast.
+        if (!taiLang) setLoiTai(err?.response?.status !== 404);
       } finally {
         setLoading(false);
       }
@@ -566,11 +568,11 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   }
 
   if (!course) {
-    if (uiV2) return <KhongThayKhoaV2 en={en} />;
+    if (uiV2) return <KhongThayKhoaV2 en={en} loiTai={loiTai} />;
     return (
       <div className={`${s.goc} flex min-h-screen items-center justify-center px-4`}>
         <div className={`${s.the} rounded-2xl p-8 text-center`}>
-          <h2 className="mb-4 text-2xl font-bold text-[var(--k-ink)]">{t.khongThay}</h2>
+          <h2 className="mb-4 text-2xl font-bold text-[var(--k-ink)]">{loiTai ? t.loiTai : t.khongThay}</h2>
           <Link href="/courses" className="font-semibold text-[var(--k-accent)] underline underline-offset-4">{t.veCourses}</Link>
         </div>
       </div>

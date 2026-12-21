@@ -996,8 +996,8 @@ html.theme-dark .cl-toc-cokind > [data-kind="lab"] { background: #e2e8f0; color:
 .cl-tp-video { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600; text-decoration: underline; color: inherit; }
 @media (max-width: 899px) {
   .cl-home-hero { padding: 20px 16px 18px; gap: 14px; }
-  .cl-home-hero-r { grid-template-columns: 1fr 1fr; padding: 12px 14px; gap: 6px 12px; }
-  .cl-home-hero-r .cl-home-stat-h, .cl-home-hero-r .cl-home-stat-sub { grid-column: 1 / -1; }
+  /* Mỗi số liệu một dòng: hai cột làm "72 lộ trình · 12.339 đề" vỡ thành nhiều mảnh lệch hàng ở 375–500px. */
+  .cl-home-hero-r { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; gap: 6px; }
   .cl-home-stat b { font-size: 16px; }
 }
 /* `hidden sm:inline-flex` của Tailwind thua luật display ở trên (cùng độ đặc hiệu, tệp này nạp sau) ⇒ ghi rõ */

@@ -376,7 +376,10 @@ export default function TrackRoadmapPage() {
                     ? <CheckCircle2 size={19} className="shrink-0" style={{ color: '#22c55e' }} />
                     : <Circle size={19} className="shrink-0" style={{ color: inProgress ? '#d97706' : 'var(--border-color)' }} />)}
                 <span className="w-6 shrink-0 text-xs tabular-nums" style={{ color: 'var(--text-muted)' }}>{i + 1}.</span>
-                <span className="min-w-0 flex-1 text-sm font-medium leading-snug transition-colors [overflow-wrap:anywhere] sm:truncate group-hover:text-[var(--cl-accent)]" style={{ color: isSolved ? 'var(--text-secondary)' : 'var(--text-primary)' }}>{ex.title}</span>
+                <span className="min-w-0 flex-1 text-sm font-medium leading-snug transition-colors [overflow-wrap:anywhere] sm:truncate group-hover:text-[var(--cl-accent)]" style={{ color: isSolved ? 'var(--text-secondary)' : 'var(--text-primary)' }}>{ex.title}
+                  {/* Điện thoại: nhãn độ khó dưới tên — mép phải là chỗ nút CuongMini nổi. */}
+                  <span className="mt-1.5 block sm:hidden"><DifficultyChip difficulty={ex.difficulty} small /></span>
+                </span>
                 {inProgress && !isSolved && !dangChon && (
                   <span className="hidden rounded-full px-2 py-0.5 text-[10px] font-semibold sm:inline-block" style={{ background: 'rgba(217,119,6,0.14)', color: '#d97706' }}>Đang làm</span>
                 )}
@@ -397,7 +400,7 @@ export default function TrackRoadmapPage() {
                     <Clock size={12} />{ex.estimatedMinutes}m
                   </span>
                 ) : null}
-                <DifficultyChip difficulty={ex.difficulty} small />
+                <span className="hidden sm:inline-flex"><DifficultyChip difficulty={ex.difficulty} small /></span>
               </>
             );
             return (
@@ -410,7 +413,7 @@ export default function TrackRoadmapPage() {
                     {noiDung}
                   </button>
                 ) : (
-                  <Link href={`/code-lab/${trackCuaBai}/${ex.slug}${refQS}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[var(--bg-surface-hover)]">
+                  <Link href={`/code-lab/${trackCuaBai}/${ex.slug}${refQS}`} className="flex items-center gap-3 px-4 py-3 max-sm:pr-14 transition-colors hover:bg-[var(--bg-surface-hover)]">
                     {noiDung}
                   </Link>
                 )}

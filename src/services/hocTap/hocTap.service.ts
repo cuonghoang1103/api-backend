@@ -9,6 +9,7 @@
  * Kế hoạch: docs/hoc-tap-coach-plan.md
  */
 import { Prisma } from '@prisma/client';
+import { tieuDeVi } from '../../utils/songNgu.js';
 import { prisma } from '../../config/database.js';
 import { AppError, BadRequestError, ForbiddenError, NotFoundError } from '../../middleware/errorHandler.js';
 import { AN_HAN_MS, tinhRuiRoKy, tinhRuiRoMon, tuanDaQua, tuanHienTai, type KetQuaRuiRo, type ViecTinh } from './ruiRo.js';
@@ -197,7 +198,7 @@ export async function themMon(userId: number, b: { hocKyId?: number; maMon: stri
         userId,
         hocKyId: hocKy.id,
         maMon,
-        ten: (b.ten?.trim() || course?.title || maMon).slice(0, 200),
+        ten: (b.ten?.trim() || tieuDeVi(course?.title) || maMon).slice(0, 200),
         courseId: course?.id ?? null,
         courseSlug: course?.slug ?? null,
         trinhDo: b.trinhDo?.trim() || null,

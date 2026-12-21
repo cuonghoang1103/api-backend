@@ -1,5 +1,6 @@
 'use client';
 
+import { pickLang } from '@/lib/utils';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
@@ -128,7 +129,7 @@ export default function HopMon({
                   {td.baiGanNhat && (
                     <p className="text-[12.5px] text-text-secondary flex items-center gap-1 min-w-0 mt-0.5">
                       <BookMarked className="w-3.5 h-3.5 shrink-0" />
-                      <span className="truncate">Bài gần nhất: {td.baiGanNhat}</span>
+                      <span className="truncate">Bài gần nhất: {pickLang(td.baiGanNhat, 'vi')}</span>
                     </p>
                   )}
                 </div>

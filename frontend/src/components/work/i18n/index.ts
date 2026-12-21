@@ -19,7 +19,7 @@ import {
 import { currentWorkLocale, useWorkLocaleStore } from './store';
 
 export type { WKey, WVars, WorkLocale } from './core';
-export { useWorkLocaleStore, currentWorkLocale, siteLocale } from './store';
+export { useWorkLocaleStore, currentWorkLocale, siteLocale, siteLocaleDaChon } from './store';
 
 /** Dịch theo ngôn ngữ CT Work hiện tại (không phải hook). */
 export function wt(key: WKey, vars?: WVars): string {

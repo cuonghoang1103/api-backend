@@ -132,7 +132,7 @@ export default function TrangChuV2({ banDau }: { banDau?: DuLieuTrangChu }) {
               tone="#2563EB"
               ten={c.luyen.codeLab.ten}
               moTa={c.luyen.codeLab.moTa}
-              so={d.thongKe?.baiTapCodeLab != null ? c.luyen.codeLab.so(ds(d.thongKe.baiTapCodeLab)) : null}
+              so={d.thongKe?.baiTapCodeLab != null ? c.luyen.codeLab.so(ds(d.thongKe.baiTapCodeLab), d.thongKe.codeLabCoMayCham != null ? ds(d.thongKe.codeLabCoMayCham) : null) : null}
             />
             <TheLuyen
               href="/interview"

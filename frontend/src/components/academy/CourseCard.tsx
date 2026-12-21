@@ -50,8 +50,8 @@ export default function CourseCard({ course, index = 0 }: CourseCardProps) {
           {course.thumbnailUrl ? (
             <SafeImage
               src={course.thumbnailUrl}
-              alt={course.title}
-              label={course.title}
+              alt={pickLang(course.title, locale)}
+              label={pickLang(course.title, locale)}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
           ) : (

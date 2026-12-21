@@ -286,7 +286,8 @@ export default function AdminDashboard() {
                 color="var(--c-3)"
                 emptyLabel={t('noRevenue30')}
               />
-              <div className="mt-2 flex justify-between text-[11.5px] tabular-nums text-[var(--a-text-3)]">
+              <p className="mt-2 text-[11.5px] text-[var(--a-text-3)]">{t('revenueSource')}</p>
+              <div className="mt-1 flex justify-between text-[11.5px] tabular-nums text-[var(--a-text-3)]">
                 <span>{new Date(rev[0].ngay).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })}</span>
                 <span>
                   {commerce && `${commerce.thanhToan.tiLeHoanTat}% ${t('checkoutCompletion')}`}

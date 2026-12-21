@@ -17,6 +17,8 @@ export default function MyCoursesPage() {
   const router = useRouter();
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
   const [loading, setLoading] = useState(true);
+  /** Tải hỏng ≠ chưa ghi danh khoá nào: không được in số 0 hay "You haven't enrolled". */
+  const [loiTai, setLoiTai] = useState(false);
   const [filter, setFilter] = useState<'all' | 'in_progress' | 'completed'>('all');
   const [search, setSearch] = useState('');
   const [mounted, setMounted] = useState(false);
@@ -67,11 +69,13 @@ export default function MyCoursesPage() {
 
   const loadEnrollments = async () => {
     setLoading(true);
+    setLoiTai(false);
     try {
       const res = await coursesApi.getAllMyCourses();
       setEnrollments(res.data.data || []);
     } catch {
       setEnrollments([]);
+      setLoiTai(true);
     } finally {
       setLoading(false);
     }
@@ -128,7 +132,11 @@ export default function MyCoursesPage() {
               transition={{ duration: 0.3 }}
               className="bg-darkcard border border-darkborder rounded-2xl p-4 text-center"
             >
-              <p className={`text-2xl font-heading font-bold ${stat.color}`}>{stat.value}</p>
+              {loading ? (
+                <span className="ct-skel mx-auto block h-8 w-12 rounded-lg" aria-label="Loading" />
+              ) : (
+                <p className={`text-2xl font-heading font-bold ${stat.color}`}>{loiTai ? '—' : stat.value}</p>
+              )}
               <p className="text-xs text-text-muted mt-1">{stat.label}</p>
             </motion.div>
           ))}
@@ -167,6 +175,13 @@ export default function MyCoursesPage() {
         {loading ? (
           <div className="flex items-center justify-center py-20">
             <Loader2 className="w-8 h-8 animate-spin text-neon-violet" />
+          </div>
+        ) : loiTai ? (
+          <div className="text-center py-20" role="alert">
+            <p className="text-text-secondary mb-6">Could not load your courses. Please try again.</p>
+            <button type="button" onClick={loadEnrollments} className="px-6 py-3 rounded-xl border border-darkborder text-text-primary font-medium hover:border-neon-violet/50">
+              Try again
+            </button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20">

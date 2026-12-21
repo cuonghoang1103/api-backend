@@ -6,6 +6,8 @@ import { X, Minus, Plus, ShoppingBag, Trash2, ArrowRight, BookOpen, Package } fr
 import SmartImage from '@/components/ui/SmartImage';
 import Link from 'next/link';
 import { useCartStore } from '@/store/cartStore';
+import { pickLang } from '@/lib/utils';
+import { useTranslation } from '@/context/LocaleContext';
 
 function formatPrice(price: number): string {
   return new Intl.NumberFormat('vi-VN', {
@@ -16,6 +18,7 @@ function formatPrice(price: number): string {
 }
 
 export default function CartDrawer() {
+  const { locale } = useTranslation();
   const [mounted, setMounted] = useState(false);
   useEffect(() => { setMounted(true); }, []);
 
@@ -201,7 +204,7 @@ export default function CartDrawer() {
                               {item.product.thumbnail ? (
                                 <SmartImage
                                   src={item.product.thumbnail}
-                                  alt={item.course?.title || 'Khóa học'}
+                                  alt={pickLang(item.course?.title, locale) || 'Khóa học'}
                                   className="absolute inset-0 h-full w-full object-cover"
                                 />
                               ) : (
@@ -217,7 +220,7 @@ export default function CartDrawer() {
                                 onClick={closeDrawer}
                                 className="text-sm font-semibold text-text-primary hover:text-neon-violet transition-colors line-clamp-2 leading-tight"
                               >
-                                {item.course?.title}
+                                {pickLang(item.course?.title, locale)}
                               </Link>
                               <p className="text-xs text-neon-violet mt-0.5">Khóa học</p>
                               <p className="text-sm font-heading font-bold text-neon-violet mt-1">

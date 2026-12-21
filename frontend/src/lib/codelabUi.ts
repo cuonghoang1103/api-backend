@@ -13,11 +13,11 @@
 import type { CodeDifficulty } from '@/types/code-lab';
 
 /** Chip độ khó tiếng Việt: Dễ xanh · Vừa vàng · Khó đỏ (· Chuyên gia tím). */
-export const DIFF_UI: Record<CodeDifficulty, { label: string; color: string; bg: string; border: string; rank: number }> = {
-  EASY: { label: 'Dễ', color: '#15803d', bg: '#dcfce7', border: '#86efac', rank: 0 },
-  MEDIUM: { label: 'Vừa', color: '#a16207', bg: '#fef9c3', border: '#fde047', rank: 1 },
-  HARD: { label: 'Khó', color: '#b91c1c', bg: '#fee2e2', border: '#fca5a5', rank: 2 },
-  EXPERT: { label: 'Chuyên gia', color: '#6d28d9', bg: '#ede9fe', border: '#c4b5fd', rank: 3 },
+export const DIFF_UI: Record<CodeDifficulty, { label: string; labelEn: string; color: string; bg: string; border: string; rank: number }> = {
+  EASY: { label: 'Dễ', labelEn: 'Easy', color: '#15803d', bg: '#dcfce7', border: '#86efac', rank: 0 },
+  MEDIUM: { label: 'Vừa', labelEn: 'Medium', color: '#a16207', bg: '#fef9c3', border: '#fde047', rank: 1 },
+  HARD: { label: 'Khó', labelEn: 'Hard', color: '#b91c1c', bg: '#fee2e2', border: '#fca5a5', rank: 2 },
+  EXPERT: { label: 'Chuyên gia', labelEn: 'Expert', color: '#6d28d9', bg: '#ede9fe', border: '#c4b5fd', rank: 3 },
 };
 
 export const DIFF_ORDER: CodeDifficulty[] = ['EASY', 'MEDIUM', 'HARD', 'EXPERT'];

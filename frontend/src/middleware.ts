@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SHOP_ENABLED, CART_ENABLED, COMMERCE_ENABLED } from '@/lib/featureFlags';
+import { DUONG_KHONG_CO, coCookiePhien, kiemKhoa, slugTrangKhoa } from '@/lib/khoaTonTai';
+import { getServerApiBaseUrl } from '@/lib/server-api';
 
 /**
  * Edge middleware — runs before any admin or learn route.
@@ -44,6 +46,13 @@ export async function middleware(request: NextRequest) {
 
  const commerce = commerceRedirect(request, pathname);
  if (commerce) return commerce;
+
+ // Khoá không tồn tại ⇒ 404 thật (lib/khoaTonTai.ts giải thích vì sao phải làm ở đây).
+ const slugKhoa = slugTrangKhoa(pathname);
+ if (slugKhoa !== null) {
+  const khongCo = !coCookiePhien(request.headers.get('cookie') ?? '') && (await kiemKhoa(slugKhoa, getServerApiBaseUrl())) === 'khong-co';
+  return khongCo ? NextResponse.rewrite(new URL(DUONG_KHONG_CO, request.url)) : NextResponse.next();
+ }
 
  if (pathname.startsWith('/admin')) {
  return handleAdminRoute(request, pathname);
@@ -188,6 +197,8 @@ async function handleLearnRoute(
 
 export const config = {
  matcher: [
+   // Trang khoá: chỉ lượt tải TRANG (không phải điều hướng/prefetch trong app — những lượt đó trang tự xử lý).
+   { source: '/courses/:slug', missing: [{ type: 'header', key: 'rsc' }] },
    '/admin/:path*', '/admin', '/creator/:path*', '/creator', '/learn/:path*',
    '/phong-video/:path*',
    '/work', '/work/:path*',

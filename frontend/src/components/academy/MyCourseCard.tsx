@@ -2,7 +2,10 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { BookOpen, Clock, PlayCircle, CheckCircle, ArrowRight, Award } from 'lucide-react';
+import { BookOpen, PlayCircle, CheckCircle, ArrowRight, Award } from 'lucide-react';
+import { useTranslation } from '@/context/LocaleContext';
+import { pickLang } from '@/lib/utils';
+import { duongHocTiep, trangThaiHoc, type TrangThaiHoc } from '@/lib/hocTiep';
 import type { Enrollment } from '@/types';
 
 interface MyCourseCardProps {
@@ -10,22 +13,26 @@ interface MyCourseCardProps {
   index?: number;
 }
 
-function formatDuration(seconds: number) {
-  const hours = Math.floor(seconds / 3600);
-  const mins = Math.floor((seconds % 3600) / 60);
-  if (hours > 0) return `${hours}h ${mins}m`;
-  return `${mins}m`;
-}
+const CHU = {
+  en: { xong: 'Completed', dang: 'In progress', 'da-mo': 'Opened', chua: 'Not started', tienDo: 'Progress', ganNhat: 'Last opened:', chungChi: 'View certificate', onLai: 'Review course', hocTiep: 'Continue learning', batDau: 'Start learning' },
+  vi: { xong: 'Đã xong', dang: 'Đang học', 'da-mo': 'Đã mở', chua: 'Chưa bắt đầu', tienDo: 'Tiến độ', ganNhat: 'Mở gần nhất:', chungChi: 'Xem chứng chỉ', onLai: 'Ôn lại khoá', hocTiep: 'Học tiếp', batDau: 'Bắt đầu học' },
+};
+
+const KIEU: Record<TrangThaiHoc, { className: string; icon: typeof BookOpen }> = {
+  xong: { className: 'bg-green-500/20 text-tone-green border-green-500/30', icon: CheckCircle },
+  dang: { className: 'bg-yellow-500/20 text-tone-yellow border-yellow-500/30', icon: PlayCircle },
+  'da-mo': { className: 'bg-sky-500/15 text-tone-violet border-sky-500/30', icon: BookOpen },
+  chua: { className: 'bg-gray-500/20 text-text-secondary border-gray-500/30', icon: BookOpen },
+};
 
 export default function MyCourseCard({ enrollment, index = 0 }: MyCourseCardProps) {
-  const isCompleted = enrollment.status === 'COMPLETED' || enrollment.progressPercent === 100;
-  const isInProgress = enrollment.status === 'IN_PROGRESS' || (enrollment.progressPercent > 0 && enrollment.progressPercent < 100);
-
-  const statusConfig = isCompleted
-    ? { label: 'Completed', className: 'bg-green-500/20 text-tone-green border-green-500/30', icon: CheckCircle }
-    : isInProgress
-    ? { label: 'In Progress', className: 'bg-yellow-500/20 text-tone-yellow border-yellow-500/30', icon: PlayCircle }
-    : { label: 'Not Started', className: 'bg-gray-500/20 text-text-secondary border-gray-500/30', icon: BookOpen };
+  const { locale } = useTranslation();
+  const t = CHU[locale];
+  const trangThai = trangThaiHoc(enrollment);
+  const isCompleted = trangThai === 'xong';
+  const { className: lopNhan, icon: IconNhan } = KIEU[trangThai];
+  const tenKhoa = pickLang(enrollment.courseTitle, locale);
+  const baiGanNhat = pickLang(enrollment.lastLessonTitle, locale);
 
   return (
     <motion.div
@@ -39,7 +46,7 @@ export default function MyCourseCard({ enrollment, index = 0 }: MyCourseCardProp
           {enrollment.courseThumbnail ? (
             <img
               src={enrollment.courseThumbnail}
-              alt={enrollment.courseTitle}
+              alt={tenKhoa}
               className="w-full h-full object-cover"
             />
           ) : (
@@ -61,19 +68,19 @@ export default function MyCourseCard({ enrollment, index = 0 }: MyCourseCardProp
           <div className="flex items-start justify-between gap-2 mb-3">
             <Link href={`/courses/${enrollment.courseSlug}`}>
               <h3 className="text-sm font-heading font-bold text-text-primary hover:text-tone-violet transition-colors line-clamp-2">
-                {enrollment.courseTitle}
+                {tenKhoa}
               </h3>
             </Link>
-            <span className={`shrink-0 px-2 py-0.5 text-xs rounded-md border flex items-center gap-1 ${statusConfig.className}`}>
-              <statusConfig.icon className="w-3 h-3" />
-              {statusConfig.label}
+            <span className={`shrink-0 px-2 py-0.5 text-xs rounded-md border flex items-center gap-1 ${lopNhan}`}>
+              <IconNhan className="w-3 h-3" />
+              {t[trangThai]}
             </span>
           </div>
 
           {/* Progress */}
           <div className="mb-3">
             <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="text-text-muted">Progress</span>
+              <span className="text-text-muted">{t.tienDo}</span>
               <span className="text-tone-violet font-semibold">{enrollment.progressPercent || 0}%</span>
             </div>
             <div className="h-2 bg-[var(--bg-primary)] rounded-full overflow-hidden">
@@ -89,9 +96,9 @@ export default function MyCourseCard({ enrollment, index = 0 }: MyCourseCardProp
           </div>
 
           {/* Meta */}
-          {enrollment.lastLessonTitle && (
+          {baiGanNhat && (
             <p className="text-xs text-text-muted mb-3 line-clamp-1">
-              Last: {enrollment.lastLessonTitle}
+              {t.ganNhat} {baiGanNhat}
             </p>
           )}
 
@@ -102,23 +109,23 @@ export default function MyCourseCard({ enrollment, index = 0 }: MyCourseCardProp
               className="flex items-center justify-center gap-2 w-full py-2.5 bg-green-500/20 border border-green-500/30 text-tone-green text-sm font-medium rounded-xl hover:bg-green-500/30 transition-opacity"
             >
               <Award className="w-4 h-4" />
-              Xem Chứng Chỉ
+              {t.chungChi}
               <ArrowRight className="w-4 h-4" />
             </Link>
           ) : (
             <Link
-              href={`/courses/${enrollment.courseSlug}`}
+              href={isCompleted ? `/courses/${enrollment.courseSlug}` : duongHocTiep(enrollment)}
               className="flex items-center justify-center gap-2 w-full py-2.5 bg-gradient-to-r from-neon-indigo to-neon-violet text-white text-sm font-medium rounded-xl hover:opacity-90 transition-opacity"
             >
               {isCompleted ? (
                 <>
-                  Review Course
+                  {t.onLai}
                   <ArrowRight className="w-4 h-4" />
                 </>
               ) : (
                 <>
                   <PlayCircle className="w-4 h-4" />
-                  Continue Learning
+                  {trangThai === 'chua' ? t.batDau : t.hocTiep}
                 </>
               )}
             </Link>

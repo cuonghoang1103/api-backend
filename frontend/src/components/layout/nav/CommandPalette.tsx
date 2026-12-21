@@ -5,6 +5,8 @@
  * account pages, accent-insensitively and in both languages at once — typing
  * "phong thi" or "exam" both find the Exam Room. The last row hands the query
  * to people search (/friends?q=…), which the old top bar did inline.
+ *
+ * 22/12/2026: also courses, Academy subjects, roadmaps and articles (GET /tim-kiem/nhanh, debounced).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -13,13 +15,26 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowElbowDownLeft } from '@phosphor-icons/react/dist/csr/ArrowElbowDownLeft';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/csr/MagnifyingGlass';
 import { UsersThree } from '@phosphor-icons/react/dist/csr/UsersThree';
+import { Article } from '@phosphor-icons/react/dist/csr/Article';
+import { BookOpenText } from '@phosphor-icons/react/dist/csr/BookOpenText';
+import { GraduationCap } from '@phosphor-icons/react/dist/csr/GraduationCap';
+import { MapTrifold } from '@phosphor-icons/react/dist/csr/MapTrifold';
+import type { Icon } from '@phosphor-icons/react/dist/lib/types';
 import { lockScroll, unlockScroll } from '@/lib/scrollLock';
 import { MENU_HUE, MENU_LABEL, MENU_ORDER, uiCopy, type MenuId } from './navLabels';
 import { ACCOUNT_LINKS, NAV_TREE, TONE, foldText, isVisible, toneOf, type NavItem, type Viewer } from './navTree';
+import { DAI_TOI_THIEU, diemTrang, mucNoiDung, type KetQuaNhanh, type KieuNoiDung, type MucNoiDung } from './paletteSearch';
 import s from './nav.module.css';
 import { EASE_IOS, EXIT, FADE, SPRING_OPEN } from './navMotion';
 
 interface Entry { item: NavItem; group: MenuId | 'account'; hay: string; title: string; tone: string }
+
+const KIEU: Record<KieuNoiDung, { Icon: Icon; tone: string }> = {
+  khoaHoc: { Icon: BookOpenText, tone: MENU_HUE.learn },
+  monAcademy: { Icon: GraduationCap, tone: MENU_HUE.learn },
+  loTrinh: { Icon: MapTrifold, tone: MENU_HUE.learn },
+  baiViet: { Icon: Article, tone: MENU_HUE.community },
+};
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -56,20 +71,37 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
 
   const folded = foldText(q);
   const results = useMemo(() => {
-    if (!folded) return entries;
-    const words = folded.split(/\s+/).filter(Boolean);
+    if (!folded) return entries.map((e) => ({ e, score: 0 }));
     return entries
-      .map((e) => {
-        let score = 0;
-        if (e.title.startsWith(folded) || e.title.includes(` ${folded}`)) score = 3;
-        else if (e.title.includes(folded)) score = 2;
-        else if (words.every((w) => e.hay.includes(w))) score = 1;
-        return { e, score };
-      })
+      .map((e) => ({ e, score: diemTrang(e.title, e.hay, folded) }))
       .filter((r) => r.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .map((r) => r.e);
+      .sort((a, b) => b.score - a.score);
   }, [entries, folded]);
+
+  // Khoá, môn, lộ trình, bài viết: hỏi máy chủ sau khi ngừng gõ 220 ms; gõ tiếp thì huỷ lượt cũ. Kết quả cũ giữ trên màn
+  // hình tới khi có kết quả mới, để danh sách không chớp trống giữa hai phím.
+  const [noiDung, setNoiDung] = useState<{ q: string; data: KetQuaNhanh | null; loi: boolean }>({ q: '', data: null, loi: false });
+  const canHoi = open && folded.length >= DAI_TOI_THIEU;
+  useEffect(() => {
+    if (!canHoi) { setNoiDung({ q: '', data: null, loi: false }); return; }
+    const ctl = new AbortController();
+    const hen = window.setTimeout(() => {
+      fetch(`/api/v1/tim-kiem/nhanh?q=${encodeURIComponent(folded)}`, { signal: ctl.signal, headers: { accept: 'application/json' } })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+        .then((j: { data?: KetQuaNhanh }) => setNoiDung({ q: folded, data: j.data ?? null, loi: false }))
+        .catch(() => { if (!ctl.signal.aborted) setNoiDung({ q: folded, data: null, loi: true }); });
+    }, 220);
+    return () => { window.clearTimeout(hen); ctl.abort(); };
+  }, [canHoi, folded]);
+  const dangHoi = canHoi && noiDung.q !== folded;
+  const muc = useMemo(() => mucNoiDung(noiDung.data, lang), [noiDung.data, lang]);
+  // Kết quả về sau dòng "Tìm người" ⇒ phải tự đưa lựa chọn lên dòng ĐẦU, không thì Enter mở trang tìm người.
+  const [dangChon, setDangChon] = useState('');
+  const dau = folded
+    ? results.find((r) => r.score > 1)?.e.item.href ?? (muc[0] ? `${muc[0].kieu}:${muc[0].href}` : results[0]?.e.item.href)
+    : undefined;
+  useEffect(() => { if (dau) setDangChon(dau); }, [dau, noiDung.q]);
+  const trong = results.length === 0 && muc.length === 0 && !dangHoi;
 
   useEffect(() => {
     if (!open) return;
@@ -103,6 +135,19 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
     );
   };
 
+  const renderNoiDung = (m: MucNoiDung) => {
+    const { Icon: I, tone } = KIEU[m.kieu];
+    return (
+      <Command.Item key={`${m.kieu}:${m.href}`} value={`${m.kieu}:${m.href}`} onSelect={() => go(m.href)} className={s.paletteItem} style={{ ['--hue' as string]: tone }}>
+        <span className={s.tile} style={{ ['--tone' as string]: tone }} aria-hidden><I weight="duotone" /></span>
+        <span style={{ minWidth: 0 }}>
+          <div className={s.paletteItemTitle}>{m.title}</div>
+          <div className={s.paletteItemDesc}>{t.paletteKinds[m.kieu]}</div>
+        </span>
+      </Command.Item>
+    );
+  };
+
   const groups: Array<MenuId | 'account'> = [...MENU_ORDER, 'account'];
 
   return (
@@ -131,7 +176,7 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
               : { opacity: 0, x: '-50%', y: -4, scale: 0.98, pointerEvents: 'none', transition: EXIT }}
             transition={reduce ? FADE : SPRING_OPEN}
           >
-            <Command shouldFilter={false} loop label={t.paletteTitle} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
+            <Command shouldFilter={false} value={dangChon} onValueChange={setDangChon} loop label={t.paletteTitle} style={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1 }}>
               <div className={s.paletteInputRow}>
                 <MagnifyingGlass weight="bold" aria-hidden />
                 <Command.Input
@@ -146,7 +191,24 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
               <Command.List className={s.paletteList}>
                 {folded ? (
                   <>
-                    {results.slice(0, 30).map(renderItem)}
+                    {/* Trang trùng TÊN trước, rồi khoá/bài viết, rồi trang chỉ khớp ở mô tả. */}
+                    {results.filter((r) => r.score > 1).slice(0, 12).map((r) => renderItem(r.e))}
+                    {muc.map(renderNoiDung)}
+                    {results.filter((r) => r.score === 1).slice(0, 18).map((r) => renderItem(r.e))}
+                    {dangHoi && muc.length === 0 && <div className={s.paletteNote} role="status">{t.paletteLoading}</div>}
+                    {(trong || (noiDung.loi && !dangHoi)) && (
+                      <>
+                        <div className={s.paletteNote} role="status">{noiDung.loi ? t.paletteError : t.paletteEmpty}</div>
+                        <Command.Item value="goi-y:/courses" onSelect={() => go('/courses')} className={s.paletteItem} style={{ ['--hue' as string]: MENU_HUE.learn }}>
+                          <span className={s.tile} style={{ ['--tone' as string]: MENU_HUE.learn }} aria-hidden><BookOpenText weight="duotone" /></span>
+                          <span className={s.paletteItemTitle}>{t.paletteAllCourses}</span>
+                        </Command.Item>
+                        <Command.Item value="goi-y:/tech-trends" onSelect={() => go('/tech-trends')} className={s.paletteItem} style={{ ['--hue' as string]: MENU_HUE.community }}>
+                          <span className={s.tile} style={{ ['--tone' as string]: MENU_HUE.community }} aria-hidden><Article weight="duotone" /></span>
+                          <span className={s.paletteItemTitle}>{t.paletteAllArticles}</span>
+                        </Command.Item>
+                      </>
+                    )}
                     <Command.Item
                       value={`people:${q}`}
                       onSelect={() => go(`/friends?q=${encodeURIComponent(q.trim())}`)}
@@ -156,11 +218,10 @@ export default function CommandPalette({ open, lang, viewer, onClose }: CommandP
                       <span className={s.tile} style={{ ['--tone' as string]: TONE.blue }} aria-hidden><UsersThree weight="duotone" /></span>
                       <span className={s.paletteItemTitle}>{t.paletteSearchPeople} “{q.trim()}”</span>
                     </Command.Item>
-                    {results.length === 0 && <div className={s.paletteEmpty}>{t.paletteEmpty}</div>}
                   </>
                 ) : (
                   groups.map((g) => {
-                    const list = results.filter((e) => e.group === g);
+                    const list = entries.filter((e) => e.group === g);
                     if (!list.length) return null;
                     return (
                       <Command.Group

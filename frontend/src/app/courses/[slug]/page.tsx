@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import { cookies } from 'next/headers';
+import { notFound } from 'next/navigation';
 import { getServerApiBaseUrl } from '@/lib/server-api';
 import { pickLang } from '@/lib/utils';
+import { coCookiePhien, trangThaiTuMa, type TrangThaiKhoa } from '@/lib/khoaTonTai';
 import type { Course } from '@/types';
 import CoursePageClient from './CoursePageClient';
 import { OG_SITE, ogImageOr } from '@/lib/og/pickImage'; // UX-D
@@ -28,7 +31,7 @@ interface PageProps {
 // Course & loose extras: generateMetadata also probes legacy field names (name/summary/coverImage…).
 type KhoaCongKhai = Course & Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-async function getCourse(slug: string): Promise<KhoaCongKhai | null> {
+async function getCourse(slug: string): Promise<{ course: KhoaCongKhai | null; trangThai: TrangThaiKhoa }> {
   try {
     const res = await fetch(
       `${getServerApiBaseUrl()}/api/v1/courses/${encodeURIComponent(slug)}?gon=1`,
@@ -37,11 +40,12 @@ async function getCourse(slug: string): Promise<KhoaCongKhai | null> {
         next: { revalidate: CACHE_TTL_SECONDS },
       },
     );
-    if (!res.ok) return null;
+    const trangThai = trangThaiTuMa(res.status);
+    if (trangThai !== 'co') return { course: null, trangThai };
     const json = await res.json();
-    return json?.data ?? null;
+    return { course: json?.data ?? null, trangThai: json?.data ? 'co' : 'khong-ro' };
   } catch {
-    return null;
+    return { course: null, trangThai: 'khong-ro' };
   }
 }
 
@@ -54,8 +58,9 @@ const toText = (s?: string, n = 200) =>
     .slice(0, n);
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const course = await getCourse(params.slug);
-  if (!course) return { title: 'Khoá học | CuongThai' };
+  const { course, trangThai } = await getCourse(params.slug);
+  if (trangThai === 'khong-co') return { title: 'Course not found | CuongThai', robots: { index: false, follow: false } };
+  if (!course) return { title: 'Course | CuongThai' };
 
   // Titles/descriptions may be bilingual ("EN|||VI"); use the English half for
   // SEO/OG (the app default locale) so "|||" never leaks into the tab or cards.
@@ -101,7 +106,10 @@ function isoThoiLuong(giay: number): string | undefined {
 }
 
 export default async function CourseDetailPage({ params }: PageProps) {
-  const course = await getCourse(params.slug);
+  const { course, trangThai } = await getCourse(params.slug);
+  // Khách + khoá không có ⇒ trang 404. (Mã 404 của lượt tải trang do middleware đặt; đây lo điều hướng trong app.) Đã đăng
+  // nhập thì để client hỏi lại bằng phiên của họ: khoá nháp / riêng admin cũng trả 404 cho bản công khai này.
+  if (trangThai === 'khong-co' && !coCookiePhien(cookies().toString())) notFound();
 
   const url = `https://cuongthai.com/courses/${params.slug}`;
   const giayVideo: number = course?.baoGom?.giayVideo ?? course?.totalDurationSeconds ?? 0;

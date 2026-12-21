@@ -3,6 +3,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { Bookmark, Share2, Check } from 'lucide-react';
 import { toast } from 'sonner';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU_BAI_VIET } from './chuBaiViet';
 
 /**
  * Client island for the SSR article detail page. The article
@@ -27,6 +29,8 @@ export default function ArticleActions({
   summary: string;
   url: string;
 }) {
+  const { locale } = useTranslation();
+  const t = CHU_BAI_VIET[locale];
   const [bookmarked, setBookmarked] = useState(false);
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -57,10 +61,10 @@ export default function ArticleActions({
       } catch {
         /* keep in-memory state only */
       }
-      toast.success(next ? 'Đã lưu bài viết' : 'Đã bỏ lưu');
+      toast.success(next ? t.tbLuu : t.tbBoLuu);
       return next;
     });
-  }, [articleId]);
+  }, [articleId, t]);
 
   const share = useCallback(async () => {
     // Native share sheet where available (mobile). We guard with
@@ -76,12 +80,12 @@ export default function ArticleActions({
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      toast.success('Đã sao chép link bài viết');
+      toast.success(t.tbChep);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error('Không thể sao chép link');
+      toast.error(t.loiChep);
     }
-  }, [title, summary, url]);
+  }, [title, summary, url, t]);
 
   return (
     <div className="flex items-center gap-2">
@@ -93,18 +97,18 @@ export default function ArticleActions({
             ? 'bg-neon-violet/20 text-tone-violet border-neon-violet/30'
             : 'bg-[var(--bg-surface-hover)] text-text-secondary border-[var(--border-color)] hover:text-text-primary hover:border-neon-violet/30',
         ].join(' ')}
-        aria-label={bookmarked ? 'Bỏ lưu' : 'Lưu bài viết'}
+        aria-label={bookmarked ? t.boLuu : t.luuBai}
       >
         <Bookmark className={['w-4 h-4', mounted && bookmarked ? 'fill-current' : ''].join(' ')} />
-        <span>{mounted && bookmarked ? 'Đã lưu' : 'Lưu'}</span>
+        <span>{mounted && bookmarked ? t.daLuu : t.luu}</span>
       </button>
       <button
         onClick={share}
         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-medium border border-[var(--border-color)] bg-[var(--bg-surface-hover)] text-text-secondary hover:text-text-primary hover:border-neon-violet/30 transition-all active:scale-95"
-        aria-label="Chia sẻ"
+        aria-label={t.chiaSe}
       >
         {copied ? <Check className="w-4 h-4 text-tone-emerald" /> : <Share2 className="w-4 h-4" />}
-        <span>{copied ? 'Đã sao chép' : 'Chia sẻ'}</span>
+        <span>{copied ? t.daChep : t.chiaSe}</span>
       </button>
     </div>
   );

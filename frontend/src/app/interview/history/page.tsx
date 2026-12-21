@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Loader2, ArrowLeft, Brain, Flame } from 'lucide-react';
 import ParticleBackground from '@/components/repos/ParticleBackground';
+import { useNgonNguKhu } from '@/lib/ngonNguChung';
 import { interviewApi } from '@/lib/interview-api';
 import { makeT, type ILang, type IKey } from '@/lib/interview-i18n';
 import type { HistoryItem, MasteryResponse, MasteryLevel } from '@/types/interview';
@@ -27,17 +28,9 @@ export default function InterviewHistoryPage() {
   const [items, setItems] = useState<HistoryItem[]>([]);
   const [mastery, setMastery] = useState<MasteryResponse | null>(null);
   const [loading, setLoading] = useState(true);
-  const [uiLang, setUiLang] = useState<ILang>('VI');
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('interview:uiLang');
-      if (saved === 'EN' || saved === 'VI') setUiLang(saved);
-    } catch { /* ignore */ }
-  }, []);
-  const switchUiLang = (l: ILang) => {
-    setUiLang(l);
-    try { localStorage.setItem('interview:uiLang', l); } catch { /* ignore */ }
-  };
+  const [nnKhu, chonNnKhu] = useNgonNguKhu('interview:uiLang', (l) => l.toUpperCase());
+  const uiLang: ILang = nnKhu === 'vi' ? 'VI' : 'EN';
+  const switchUiLang = (l: ILang) => chonNnKhu(l === 'VI' ? 'vi' : 'en');
   const t = makeT(uiLang);
 
   useEffect(() => {

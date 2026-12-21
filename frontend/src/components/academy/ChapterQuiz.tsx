@@ -39,6 +39,7 @@ import {
 } from 'lucide-react';
 import { api } from '@/lib/api';
 import ExamRichContent from '@/app/exam/ExamRichContent';
+import { chonNgonNgu } from '@/lib/ngonNguChung';
 import { pickLang } from '@/lib/utils';
 import { useAuthStore } from '@/store/authStore';
 import { usePro } from '@/hooks/usePro';
@@ -465,6 +466,8 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [L, setL] = useState<'vi' | 'en'>('vi');
+  // Web: câu hỏi theo ngôn ngữ chung của trang. App desktop (app://) không có cookie ⇒ giữ tiếng Việt.
+  useEffect(() => { if (window.location.protocol.startsWith('http')) setL(chonNgonNgu(null, document.cookie)); }, []);
   const [moAI, setMoAI] = useState(false);
   const [moPE, setMoPE] = useState(false);
 

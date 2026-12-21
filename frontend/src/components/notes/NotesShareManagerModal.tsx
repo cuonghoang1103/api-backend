@@ -324,6 +324,7 @@ export default function NotesShareManagerModal({
                         <span className="text-sm font-medium text-text-primary">@{selectedUser.username}</span>
                       </div>
                       <button
+                        aria-label="Bỏ chọn người này"
                         onClick={() => setSelectedUser(null)}
                         className="text-text-muted hover:text-text-primary"
                       >

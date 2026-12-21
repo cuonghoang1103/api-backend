@@ -1,5 +1,6 @@
 'use client';
 
+import { pickLang } from '@/lib/utils';
 import Link from 'next/link';
 import { BookMarked, Hourglass, LogIn, Play } from 'lucide-react';
 import { dinhDangThoiGian, type TienDoKhoa } from './chung';
@@ -109,7 +110,7 @@ export default function TongQuan({
             {hocTiep.td.baiGanNhat && (
               <p className="text-[12px] text-text-secondary flex items-center gap-1 min-w-0">
                 <BookMarked className="w-3 h-3 shrink-0" />
-                <span className="truncate">{hocTiep.td.baiGanNhat}</span>
+                <span className="truncate">{pickLang(hocTiep.td.baiGanNhat, 'vi')}</span>
               </p>
             )}
             <div className="mt-1.5 flex items-center gap-2">

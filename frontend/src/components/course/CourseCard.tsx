@@ -79,7 +79,7 @@ export default function CourseCard({ course }: { course: Course }) {
           {!anhLoi && course.thumbnailUrl && (
             <img
               src={course.thumbnailUrl}
-              alt={course.title}
+              alt={pickLang(course.title, locale)}
               loading="lazy"
               decoding="async"
               onError={() => setAnhLoi(true)}

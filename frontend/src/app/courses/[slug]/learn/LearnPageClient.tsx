@@ -20,6 +20,8 @@ import { toast } from 'sonner';
 import { sanitizeHtml, stripInlineColors, pickLang } from '@/lib/utils';
 import { useTranslation } from '@/context/LocaleContext';
 import { loadYouTubeAPI, isYouTubeUrl } from '@/lib/youtube-player';
+import { moTaTheoNgonNgu } from '@/lib/moTaBai';
+import ChoThanBai from '@/components/courses/hoc/ChoThanBai';
 import MoiVaoPhongVideo from '@/components/academy/MoiVaoPhongVideo';
 import MucLucVideo from '@/components/academy/giaSu/MucLucVideo';
 import LenhTrongVideo from '@/components/academy/giaSu/LenhTrongVideo';
@@ -213,6 +215,12 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   // Khung chứa nội dung bài — dùng để tô màu code + gắn nút Sao chép.
   const khungNoiDungRef = useRef<HTMLDivElement | null>(null);
   // Chạy lại mỗi khi đổi bài hoặc đổi ngôn ngữ hiển thị (nội dung được thay).
+  // Tên tab theo BÀI đang mở (đổi bài không tải lại trang nên máy chủ không đặt được).
+  useEffect(() => {
+    if (!currentLesson?.title) return;
+    const khoa = pickLang(course?.title, locale);
+    document.title = `${pickLang(currentLesson.title, locale)}${khoa ? ` · ${khoa}` : ''} | CuongThai`;
+  }, [currentLesson?.title, course?.title, locale]);
   useToMauCode(() => khungNoiDungRef.current, [currentLesson?.id, currentLesson?.content, locale]);
   /* Vẽ sơ đồ mermaid trong bài giảng. Trang này TRƯỚC ĐÂY KHÔNG GỌI bộ vẽ —
      chỉ `Markdown.tsx` (blog / exp-hub / case-study) gọi — nên mọi sơ đồ trong
@@ -280,11 +288,23 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
 
   const [loadError, setLoadError] = useState<string | null>(null);
 
+  /** Bài đã tải đủ trong phiên — quay lại là có chữ ngay (vẫn tải lại sau đó vì link video ký có hạn). */
+  const baiDaTaiRef = useRef<Map<number, LessonDto>>(new Map());
+  /** Ghép thân bài vào bài đang mở; người học đã chuyển bài thì bỏ qua. `null` = tải hỏng ⇒ báo lỗi, không để trang trống. */
+  const nhanChiTiet = useCallback((id: number, detail: LessonDto | null) => {
+    if (detail) baiDaTaiRef.current.set(id, detail);
+    setCurrentLesson((prev) => {
+      if (prev?.id !== id) return prev;
+      return detail ?? (prev.content === undefined ? { ...prev, content: null, taiLoi: true } : prev);
+    });
+  }, []);
+
   const loadCourse = useCallback(async () => {
     setLoading(true);
     setLoadError(null);
     try {
-      const res = await coursesApi.getBySlug(slug);
+      // Bản GỌN (không thân bài): bản đầy đủ của khoá redis nặng 5,3 MB và chặn cả trang; thân bài lấy theo TỪNG bài bên dưới.
+      const res = await coursesApi.getBySlug(slug, true);
       const data = res.data.data as Course;
       if (!data) {
         setLoadError('NOT_FOUND');
@@ -328,26 +348,19 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       setCourse(data);
 
       // Fixed course-level documents — shown at the top of Course Content.
-      try {
-        const dr = await coursesApi.getCourseDocuments(data.id);
-        setCourseDocs((dr.data?.data as typeof courseDocs) ?? []);
-      } catch {
-        setCourseDocs([]);
-      }
+      // Không chờ: danh sách tài liệu không cần cho bài đang mở.
+      coursesApi.getCourseDocuments(data.id)
+        .then((dr) => setCourseDocs((dr.data?.data as typeof courseDocs) ?? []))
+        .catch(() => setCourseDocs([]));
 
       // Sections start COLLAPSED by default (per request). The section
       // holding the active lesson is auto-expanded in selectLesson().
       setExpandedSections(new Set());
 
       // Load progress
-      try {
-        const progRes = await coursesApi.getProgress(data.id);
-        setProgress(progRes.data.data || []);
-      } catch {
-        // Progress is non-critical — keep going with an empty list
-        // so the user can still watch the lesson.
-        setProgress([]);
-      }
+      // Progress is non-critical (failure ⇒ empty list). Requested here, awaited below, so it runs in PARALLEL
+      // with the lesson body instead of delaying it; still set before the player mounts (resume position).
+      const tienDo = coursesApi.getProgress(data.id).then((r) => r.data.data || []).catch(() => []);
 
       // Pick first lesson or last accessed, honouring ?lessonId= in URL.
       //
@@ -379,6 +392,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           || (requestedSlug && allLessons.find(l => l.slug === requestedSlug))
           || theoTienTo
           || allLessons[0];
+        const chiTiet = target ? coursesApi.getLesson(data.id, target.id).then((r) => r?.data?.data ?? null).catch(() => null) : null;
+        setProgress(await tienDo);
         if (target) {
           // `?t=<giây>&track=VI|EN|YT` (link mốc từ trang góp ý) ⇒ mở bài rồi tua tới đó, đúng track.
           const tQ = Number(qs?.get('t'));
@@ -395,19 +410,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           if (holder) setExpandedSections(new Set([holder.id]));
           setVideoKey(k => k + 1);
           setVideoCompleted(false);
-          // Fire-and-forget the detail fetch — we already have
-          // enough to render the video; details enrich it later.
-          coursesApi.getLesson(data.id, target.id)
-            .then((lessonRes) => {
-              const detail = lessonRes?.data?.data;
-              if (detail) {
-                setCurrentLesson((prev) => (prev?.id === target.id ? detail : prev));
-              }
-            })
-            .catch(() => {
-              // Detail enrichment is best-effort; keep the
-              // minimal lesson from the course payload.
-            });
+          void chiTiet?.then((d) => nhanChiTiet(target.id, d));
         }
       }
     } catch (err: any) {
@@ -431,11 +434,12 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     } finally {
       setLoading(false);
     }
-  }, [router, slug]);
+  }, [router, slug, nhanChiTiet]);
 
   const selectLesson = useCallback(async (lesson: LessonDto) => {
     if (!course) return;
-    setCurrentLesson(lesson);
+    // Bài từ mục lục không kèm thân bài ⇒ `content` undefined = đang tải (khung chờ).
+    setCurrentLesson(baiDaTaiRef.current.get(lesson.id) ?? { ...lesson, taiLoi: undefined, content: undefined });
     // Trên màn hình hẹp sidebar chiếm trọn bề ngang, nên chọn xong phải trả
     // màn hình lại cho bài học — nếu không người dùng vẫn nhìn vào danh sách.
     if (isNarrow) setSidebarOpen(false);
@@ -450,12 +454,11 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     setVideoTrack(null);
     try {
       const res = await coursesApi.getLesson(course.id, lesson.id);
-      const detail = res?.data?.data;
-      if (detail) setCurrentLesson(detail);
+      nhanChiTiet(lesson.id, res?.data?.data ?? null);
     } catch {
-      // lesson already set from course data
+      nhanChiTiet(lesson.id, null);
     }
-  }, [course, isNarrow]);
+  }, [course, isNarrow, nhanChiTiet]);
 
   const isCompleted = (lessonId: number) =>
     progress.find(p => p.lessonId === lessonId)?.isCompleted || false;
@@ -1289,8 +1292,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                   <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
                     {pickLang(currentLesson.title, locale)}
                   </h2>
-                  {currentLesson.description && (
-                    <p className="text-text-secondary leading-relaxed">{pickLang(currentLesson.description, locale)}</p>
+                  {moTaTheoNgonNgu(currentLesson.description, locale) && (
+                    <p className="text-text-secondary leading-relaxed">{moTaTheoNgonNgu(currentLesson.description, locale)}</p>
                   )}
                 </div>
                 <button
@@ -1328,6 +1331,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
               )}
 
               {/* Text content */}
+              <ChoThanBai bai={currentLesson} locale={locale} onThuLai={() => void selectLesson(currentLesson)} />
               {currentLesson.content && (
                 <div className="bg-darkcard border border-darkborder/50 rounded-2xl p-6 mb-8">
                   <div className="flex items-center gap-2 mb-4">

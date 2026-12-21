@@ -2411,6 +2411,13 @@ aside ::-webkit-scrollbar-thumb:hover {
  background-position: -1px -1px;
 }
 
+/* Lớp nền /projects (ProjectsAmbientField) theo chủ đề. Tối: giữ nguyên màu cũ #0a0a0f. Sáng: dải mép hoà vào nền
+   trang, và quầng tím/lam nhạt bớt để chữ phụ (--text-muted) đặt đè lên vẫn đủ tương phản. */
+.projects-ambient { --ambient-edge: var(--bg-primary); }
+.projects-ambient .ambient-aurora { opacity: 0.35; }
+html.theme-dark .projects-ambient { --ambient-edge: #0a0a0f; }
+html.theme-dark .projects-ambient .ambient-aurora { opacity: 1; }
+
 /* ── SVG noise overlay — adds film grain over the canvas ── */
 /* A single low-opacity data-uri SVG, embedded so we don't
  * ship a separate asset. Pointer-events:none so it never
@@ -3827,7 +3834,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 100000;
-  display: flex;
+  display: none; /* bật bằng html[data-splash] — lib/bootSplash.ts */
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -3835,6 +3842,7 @@ body {
   background: #0a0a12;
   transition: opacity 0.45s ease;
 }
+html[data-splash] #app-splash { display: flex; }
 html.light #app-splash { background: #f6f7fb; }
 #app-splash.app-splash--hide { opacity: 0; pointer-events: none; }
 #app-splash img {

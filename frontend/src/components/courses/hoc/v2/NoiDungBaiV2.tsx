@@ -35,6 +35,8 @@ import type {
 import { coursesApi } from '@/lib/api';
 import { cn, pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
 import { isYouTubeUrl } from '@/lib/youtube-player';
+import { moTaTheoNgonNgu } from '@/lib/moTaBai';
+import ChoThanBai from '@/components/courses/hoc/ChoThanBai';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -252,9 +254,7 @@ export function NoiDungBaiV2({
 
   const daXong = isCompleted(currentLesson.id);
   const tenBai = giaiMa(pickLang(currentLesson.title, locale));
-  const moTaBai = currentLesson.description
-    ? giaiMa(pickLang(currentLesson.description, locale)).trim()
-    : '';
+  const moTaBai = giaiMa(moTaTheoNgonNgu(currentLesson.description, locale)).trim();
 
   const tenChuongGoc = chuongCuaBai ? giaiMa(chuongCuaBai.sectionTitle) : '';
   const { so: soChuongHienTai, ten: tenChuongKhongTienTo } = tachSoChuong(tenChuongGoc);
@@ -452,6 +452,8 @@ export function NoiDungBaiV2({
 
         {moTaBai && <p className="mt-3 break-words text-ct-body-lg text-ct-text-2">{moTaBai}</p>}
       </header>
+
+      <ChoThanBai bai={currentLesson} locale={nn} onThuLai={() => onChonBai(currentLesson)} />
 
       {/* 3. QUIZ */}
       {currentLesson.lessonType === 'QUIZ' && chuongCuaBai && (

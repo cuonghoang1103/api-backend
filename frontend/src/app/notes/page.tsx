@@ -218,6 +218,8 @@ function NotesPageInner() {
     window.addEventListener('pointerup', onUp);
   }, []);
   const [tree, setTree] = useState<NoteSubjectTree[]>([]);
+  /** Cây đã về lần đầu — trước đó trang chủ sổ tay không được in "0 môn · 0 trang". */
+  const [cayDaTai, setCayDaTai] = useState(false);
   const [recent, setRecent] = useState<NoteRecent[]>([]);
   const [selected, setSelected] = useState<NoteFull | null>(null);
   const [subjectView, setSubjectView] = useState<NoteSubjectFull | null>(null);
@@ -385,6 +387,7 @@ function NotesPageInner() {
     const res = await notesApi.getTree();
     const data = res.data.data;
     setTree(data.tree);
+    setCayDaTai(true);
     setRecent(data.recent);
     return data.tree;
   }, []);
@@ -1334,6 +1337,7 @@ function NotesPageInner() {
           ) : (
             <NotesHome
               tree={tree}
+              dangTai={!cayDaTai}
               recent={recent}
               onSelectNote={(id) => { void selectNote(id); }}
               onOpenSubject={(id) => { void openSubject(id); }}

@@ -1,5 +1,6 @@
 import { Router, type Response, type Request } from 'express';
 import crypto from 'node:crypto';
+import type { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
@@ -24,6 +25,30 @@ const PUBLIC_INCLUDE = {
  resources: { orderBy: { order: 'asc' as const } },
  listItems: { orderBy: { order: 'asc' as const } },
 };
+
+// ─────────────────────────────────────────────────────────────
+// Danh sách: hai hình dạng (22/12/2026)
+// ─────────────────────────────────────────────────────────────
+// `?gon=1` (web, sitemap) và `/featured`: chỉ trường của THẺ.
+//
+// Mặc định (không cờ): vẫn kèm bodyHtml/milestones/features/resources/listItems. ⛔ ĐỪNG cắt: app iOS CuongThai và
+// CT Courses đã phát hành dựng TRANG CHI TIẾT thẳng từ phần tử danh sách (DuAnChiTietView / ChiTietDuAnCTC "KHÔNG gọi
+// API lần nữa"), app desktop (DuAnNative) cũng vậy — cắt là trang chi tiết của họ trắng mà không báo lỗi. Chỉ bỏ thứ
+// không client nào đọc (`content`, `skills`, nguồn markdown), ngay ở truy vấn.
+const CHON_THE_DU_AN = {
+ id: true, slug: true, title: true, titleEn: true, description: true, descriptionEn: true,
+ thumbnailUrl: true, images: true, projectUrl: true, githubUrl: true, videoUrl: true, techStack: true,
+ role: true, roleEn: true, duration: true, durationEn: true, status: true, category: true, difficulty: true,
+ isFeatured: true, pinOrder: true, viewCount: true, likeCount: true,
+ startDate: true, endDate: true, createdAt: true, updatedAt: true,
+} as const satisfies Prisma.ProjectSelect;
+
+const CHON_DANH_SACH_DAY_DU = {
+ ...CHON_THE_DU_AN,
+ bodyHtml: true, bodyHtmlEn: true, schemaCode: true, schemaCodeEn: true, schemaLang: true,
+ milestones: PUBLIC_INCLUDE.milestones, features: PUBLIC_INCLUDE.features,
+ resources: PUBLIC_INCLUDE.resources, listItems: PUBLIC_INCLUDE.listItems,
+} as const satisfies Prisma.ProjectSelect;
 
 // Dự án ghim (pinOrder nhỏ trước) luôn đứng đầu, còn lại mới nhất trước.
 const PUBLIC_ORDER = [
@@ -156,7 +181,7 @@ router.get('/', async (req, res: Response<ApiResponse>, next) => {
  skip,
  take: sizeNum,
  orderBy: PUBLIC_ORDER,
- include: PUBLIC_INCLUDE,
+ select: String(req.query.gon ?? '') === '1' ? CHON_THE_DU_AN : CHON_DANH_SACH_DAY_DU,
  }),
  prisma.project.count({ where }),
  ]);
@@ -184,7 +209,7 @@ router.get('/featured', async (req, res: Response<ApiResponse>, next) => {
  where: { isFeatured: true, isPublished: true },
  take: parseInt(String(size), 10),
  orderBy: PUBLIC_ORDER,
- include: PUBLIC_INCLUDE,
+ select: CHON_THE_DU_AN,
  });
  const normalized = projects.map((p) => normalizeProject(p as unknown as Record<string, unknown>));
  res.json({ success: true, data: normalized });

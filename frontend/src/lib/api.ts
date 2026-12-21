@@ -1633,6 +1633,7 @@ export const projectsApi = {
  status?: string;
  category?: string;
  difficulty?: string;
+ gon?: 1; // 1 = chỉ trường của thẻ; bỏ cờ ⇒ kèm thân bài (chỉ app đã phát hành còn cần) — src/routes/project.routes.ts
  }) => api.get('/projects', { params }),
 
  getFeatured: (params?: { page?: number; size?: number }) =>
@@ -2082,7 +2083,7 @@ export const coursesApi = {
     category?: string;
     level?: string;
     academy?: string; // 'fpt' → only FPTU Academy courses; omit → only GENERAL
-    gon?: 1; // 1 = bản gọn cho trang danh sách (bỏ `sections`) — xem ghi chú dưới
+    gon?: 1; // danh sách luôn gọn (không có `sections`); cờ này còn cho cache công khai + isEnrolled = có dòng ghi danh
   }) => api.get('/courses', { params }),
 
   // Report a lesson's measured video duration (0-fill only, server-side).

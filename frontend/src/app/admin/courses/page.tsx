@@ -1163,7 +1163,7 @@ export default function AdminCoursesPage() {
                                   <span className="text-text-muted text-xs shrink-0">Loại:</span>
                                   <select value={lesson.lessonType} onChange={e => updateLesson(sIdx, lIdx, { lessonType: e.target.value })} className="bg-transparent text-text-primary outline-none w-full cursor-pointer">
                                     <option value="VIDEO">Video</option>
-                                    <option value="QUIZ">Quizz (trắc nghiệm)</option>
+                                    <option value="QUIZ">Quiz (trắc nghiệm)</option>
                                     <option value="EXERCISE">Bài tập (PDF)</option>
                                     <option value="SOLUTION">Đáp án (PDF)</option>
                                     <option value="TEXT">Text</option>

@@ -30,7 +30,7 @@ import {
   withSolutionFlags,
   withoutSolution,
 } from './codeLab.practice.js';
-import { GRADE_KINDS, coMayChamTrinhDuyet, gradeKindOf, isExerciseKind, testsCongKhai } from './codeLab.cham.js';
+import { GRADE_KINDS, LOAI_CO_MAY_CHAM, coMayChamTrinhDuyet, gradeKindOf, isExerciseKind, testsCongKhai } from './codeLab.cham.js';
 
 // ─── Slug helpers ───────────────────────────────────────────────
 
@@ -1020,15 +1020,16 @@ export async function getMyProgressForExercise(userId: number, exerciseId: numbe
 export async function getStats() {
   const publishedTrack = { status: 'PUBLISHED' as CodeStatus };
   const exWhere: Prisma.CodeExerciseWhereInput = { status: 'PUBLISHED', track: publishedTrack };
-  const [groups, tracks, modules, exercises, solved, byDifficulty] = await Promise.all([
+  const [groups, tracks, modules, exercises, graded, solved, byDifficulty] = await Promise.all([
     prisma.codeGroup.count(),
     prisma.codeTrack.count({ where: publishedTrack }),
     prisma.codeModule.count({ where: { track: publishedTrack } }),
     prisma.codeExercise.count({ where: exWhere }),
+    prisma.codeExercise.count({ where: { ...exWhere, gradeKind: { in: LOAI_CO_MAY_CHAM } } }),
     prisma.codeProgress.count({ where: { status: 'SOLVED' } }),
     prisma.codeExercise.groupBy({ by: ['difficulty'], where: exWhere, _count: true }),
   ]);
-  return { groups, tracks, modules, exercises, solved, byDifficulty };
+  return { groups, tracks, modules, exercises, graded, solved, byDifficulty };
 }
 
 export interface BulkExerciseItem extends Omit<ExerciseInput, 'moduleId'> {
@@ -1353,7 +1354,7 @@ export async function getPracticeCatalog(opts: { admin?: boolean } = {}): Promis
   const graded = ids.length
     ? await prisma.codeExercise.groupBy({
         by: ['trackId'],
-        where: { trackId: { in: ids }, status: 'PUBLISHED', gradeKind: { not: null } },
+        where: { trackId: { in: ids }, status: 'PUBLISHED', gradeKind: { in: LOAI_CO_MAY_CHAM } },
         _count: true,
       })
     : [];

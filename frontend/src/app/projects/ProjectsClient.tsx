@@ -133,7 +133,7 @@ export default function ProjectsClient() {
     const loadProjects = async () => {
       try {
         setLoading(true);
-        const res = await projectsApi.getAll({ size: 100 });
+        const res = await projectsApi.getAll({ size: 100, gon: 1 });
         const data: Project[] = res.data?.data?.content || res.data?.data || [];
         setProjects(data);
       } catch {

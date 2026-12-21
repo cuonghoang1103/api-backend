@@ -177,3 +177,11 @@ export const projectRequestLimiter = taoLimiter({
   max: parseInt(process.env.PROJECT_REQUEST_LIMIT_PER_HOUR || '5', 10),
   message: 'Bạn đã gửi quá nhiều phiếu yêu cầu. Vui lòng chờ một lát hoặc liên hệ trực tiếp qua email.',
 });
+
+/** Tìm nhanh ⌘K — công khai, mỗi lượt là 4 truy vấn quét bảng. Người gõ thật (client chờ 220 ms) không tới 90 lượt/phút. */
+export const timNhanhLimiter = taoLimiter({
+  prefix: 'rl:timnhanh:',
+  windowMs: 60_000,
+  max: parseInt(process.env.SEARCH_LIMIT_PER_MIN || '90', 10),
+  message: 'Bạn đang tìm quá nhanh. Vui lòng chờ một lát rồi thử lại.',
+});

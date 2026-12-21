@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: 'Courses — Curriculum',
   alternates: { canonical: 'https://cuongthai.com/courses' },
   description:
-    'A 15-term curriculum in four years — 75 courses from developer tools and web fundamentals to cloud, security, AI and data, each term five courses in the order to take them.',
+    'A 15-term curriculum in four years — courses from developer tools and web fundamentals to cloud, security, AI and data, each term five courses in the order to take them.',
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

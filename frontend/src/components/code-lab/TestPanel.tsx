@@ -10,6 +10,7 @@
  */
 import { useEffect, useState } from 'react';
 import { CheckCircle2, XCircle, Loader2, Lock, MinusCircle, ChevronRight, Trophy, Timer, FlaskConical, ListChecks } from 'lucide-react';
+import { loiGoiDep } from './cham/loiGoi';
 import type { Diem, Kiem, KetQuaKiem, TestsJson } from './cham/kieu';
 import { chapNhan, demDotBien } from './cham/diem';
 import { nhanLoiNap } from './cham/loiNap';
@@ -68,12 +69,6 @@ function moTaDuLieu(k: Kiem, tenThamSo: string[]): string | null {
   return du.args.map((a, j) => `${tenThamSo[j] ?? `p${j}`} = ${ngan(a)}`).join(', ');
 }
 
-function moTaLoiGoi(k: Kiem): string | null {
-  const goi = typeof k.goi === 'string' ? k.goi : null;
-  if (!goi) return null;
-  return (typeof k.chuanBi === 'string' && k.chuanBi.trim() ? `${k.chuanBi.trim()}\n` : '') + goi;
-}
-
 const laBangSql = (v: unknown): v is { cot: string[]; hang: unknown[][] } => !!v && typeof v === 'object' && Array.isArray((v as { cot?: unknown }).cot) && Array.isArray((v as { hang?: unknown }).hang);
 
 const ngan = (v: unknown) => { const s = JSON.stringify(v); return s && s.length > 200 ? `${s.slice(0, 197)}...` : (s ?? String(v)); };
@@ -121,7 +116,7 @@ export function TestPanel({ tj, st, onDong, videoHref, chiKetQua, ngon, tenThamS
           {mau.length === 0 && <p className="cl-tp-empty">Đề này không có kiểm mẫu — mọi kiểm chạy khi Nộp.</p>}
           <ol className="cl-tp-list">
             {mau.map((k, idx) => {
-              const loiGoi = laDuLieu ? null : moTaLoiGoi(k);
+              const loiGoi = laDuLieu ? null : loiGoiDep(k, (tj?.daNgon as { ham?: string } | undefined)?.ham);
               const duLieu = laDuLieu ? moTaDuLieu(k, tenThamSo) : null;
               const du = k.du as { mong?: unknown; sinh?: unknown } | undefined;
               return (

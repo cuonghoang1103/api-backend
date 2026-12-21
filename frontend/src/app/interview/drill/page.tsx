@@ -11,6 +11,7 @@ import { toast } from 'sonner';
 import { Loader2, ArrowLeft, Sparkles, Check } from 'lucide-react';
 import ParticleBackground from '@/components/repos/ParticleBackground';
 import Markdown from '@/components/markdown/Markdown';
+import { useNgonNguKhu } from '@/lib/ngonNguChung';
 import { interviewApi } from '@/lib/interview-api';
 import type { DrillCard } from '@/types/interview';
 
@@ -22,18 +23,10 @@ const RATINGS = [
 ];
 
 export default function InterviewDrillPage() {
-  const [lang, setLangState] = useState<'VI' | 'EN'>('VI');
-  // Share the module-wide language choice with the setup/history pages.
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('interview:uiLang');
-      if (saved === 'EN' || saved === 'VI') setLangState(saved);
-    } catch { /* ignore */ }
-  }, []);
-  const setLang = (l: 'VI' | 'EN') => {
-    setLangState(l);
-    try { localStorage.setItem('interview:uiLang', l); } catch { /* ignore */ }
-  };
+  // Share the module-wide language choice with the setup/history pages; default = site language.
+  const [nnKhu, chonNnKhu] = useNgonNguKhu('interview:uiLang', (l) => l.toUpperCase());
+  const lang: 'VI' | 'EN' = nnKhu === 'vi' ? 'VI' : 'EN';
+  const setLang = (l: 'VI' | 'EN') => chonNnKhu(l === 'VI' ? 'vi' : 'en');
   const [cards, setCards] = useState<DrillCard[]>([]);
   const [totalDue, setTotalDue] = useState(0);
   const [loading, setLoading] = useState(true);

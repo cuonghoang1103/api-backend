@@ -8,6 +8,8 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { paymentApi } from '@/lib/api';
+import { pickLang } from '@/lib/utils';
+import { useTranslation } from '@/context/LocaleContext';
 
 /**
  * VNPay return page.
@@ -29,6 +31,7 @@ import { paymentApi } from '@/lib/api';
 type PollState = 'polling' | 'success' | 'failed' | 'timeout' | 'auth';
 
 function PaymentReturnContent() {
+  const { locale } = useTranslation();
   const params = useSearchParams();
   const orderCode = params.get('orderCode') || '';
   const initialStatus = (params.get('status') || '') as
@@ -137,7 +140,7 @@ function PaymentReturnContent() {
               Ban da dang ky thanh cong khoa hoc:
             </p>
             <p className="text-text-primary font-semibold mb-6">
-              {order.course.title}
+              {pickLang(order.course.title, locale)}
             </p>
             <p className="text-text-muted text-xs mb-6">
               So tien: {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(order.amount)}

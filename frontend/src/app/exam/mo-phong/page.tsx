@@ -7,6 +7,7 @@ import MoPhongClient from './MoPhongClient';
 export const metadata: Metadata = {
   title: 'PEA + EOS — Exam Room',
   description: 'Thi thử FE · PE theo môn.',
+  alternates: { canonical: 'https://cuongthai.com/exam/mo-phong' },
 };
 
 export const dynamic = 'force-dynamic';

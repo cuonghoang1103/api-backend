@@ -14,7 +14,7 @@ interface LessonItemData {
   title: string;
   slug?: string;
   description?: string;
-  content?: string;
+  content?: string | null;
   lessonType: string;
   videoUrl?: string;
   videoDurationSeconds: number;

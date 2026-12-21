@@ -4,10 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Award, CheckCircle2, Download, Image as ImageIcon, Loader2 } from 'lucide-react';
 import { certificatesApi } from '@/lib/api';
+import { pickLang } from '@/lib/utils';
+import { useTranslation } from '@/context/LocaleContext';
 import type { Certificate } from '@/types';
 import { toast } from 'sonner';
 
 export default function CertificatePage() {
+  const { locale } = useTranslation();
   const params = useParams<{ number: string }>();
   const [cert, setCert] = useState<Certificate | null>(null);
   const [loading, setLoading] = useState(true);
@@ -100,7 +103,7 @@ export default function CertificatePage() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-darkbg/60 border border-darkborder">
                 <CheckCircle2 className="w-5 h-5 text-green-400" />
-                <span className="text-lg font-semibold text-text-primary">{cert.courseTitle}</span>
+                <span className="text-lg font-semibold text-text-primary">{pickLang(cert.courseTitle, locale)}</span>
               </div>
               {cert.courseCode && (
                 <p className="text-text-muted">{cert.courseCode}{cert.semesterName ? ` — ${cert.semesterName}` : ''}</p>

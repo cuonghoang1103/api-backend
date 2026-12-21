@@ -561,7 +561,10 @@ export interface LessonDto {
   title: string;
   slug?: string;
   description?: string;
-  content?: string;
+  /** undefined = thân bài chưa tải về (danh sách bài không kèm); null = bài không có chữ. */
+  content?: string | null;
+  /** Chỉ ở client: tải thân bài hỏng. */
+  taiLoi?: boolean;
   lessonType: string;
   videoUrl?: string;
   videoDurationSeconds: number;
@@ -693,6 +696,8 @@ export interface Enrollment {
   status: string;
   progressPercent: number;
   lastLessonId?: number;
+  lastLessonSlug?: string | null;
+  /** Song ngữ `EN|||VI` — in qua `pickLang`. */
   lastLessonTitle?: string;
   lastAccessedAt?: string;
   certificateId?: number;

@@ -339,19 +339,23 @@ export function cacheKeyHopLe(opts: Pick<TutorAskOpts, 'cacheKey' | 'doan'>): st
 }
 
 // Dựng khối ngữ cảnh các câu quiz (đánh số) để "câu N" tra ra đúng câu.
-function buildQuizBlock(quizContext?: TutorAskOpts['quizContext']): string {
+// `daDao`: quiz trong BÀI HỌC đảo thứ tự đáp án mỗi lượt làm (22/12/2026) nên máy chủ không biết người học đang thấy đáp án nào
+// ở đâu ⇒ không đánh A/B/C, dặn model trích nguyên văn. Câu do client gửi (`quizContext`) giữ chữ cái như cũ.
+export function buildQuizBlock(quizContext?: TutorAskOpts['quizContext'], daDao = false): string {
   const quiz = (quizContext || []).slice(0, TRAN_SO_CAU_QUIZ); // quiz SWT301 dài tới 50 câu
   if (!quiz.length) return '';
   const letter = (i: number) => String.fromCharCode(65 + i); // 0→A
   const lines = quiz.map((q) => {
-    const opts = (q.options || []).map((o, i) => `  ${letter(i)}. ${plain(o, 300)}`).join('\n');
-    const correct = (q.correctIndexes || []).map(letter).join(', ') || '?';
+    const opts = (q.options || []).map((o, i) => `  ${daDao ? '-' : `${letter(i)}.`} ${plain(o, 300)}`).join('\n');
+    const correct = (q.correctIndexes || []).map((i) => (daDao ? `"${plain(q.options?.[i] ?? '', 300)}"` : letter(i))).join(daDao ? ' ; ' : ', ') || '?';
     const expl = q.explanation ? `\n  Giải thích: ${plain(q.explanation, 400)}` : '';
     return `Câu ${q.n}: ${plain(q.prompt, 600)}\n${opts}\n  Đáp án đúng: ${correct}${expl}`;
   }).join('\n\n');
   return 'CÁC CÂU QUIZ HỌC VIÊN ĐANG LÀM (câu hỏi ĐỀ THẬT FE/PE/PT). Khi họ nói "câu N" '
     + 'nghĩa là Câu N dưới đây. Hãy giải thích VÌ SAO đáp án đúng là đúng và làm rõ kiến thức '
-    + '— dạy để HIỂU, đừng chỉ đọc chữ cái đáp án.\n\n' + lines;
+    + '— dạy để HIỂU, đừng chỉ đọc chữ cái đáp án.'
+    + (daDao ? ' THỨ TỰ ĐÁP ÁN TRÊN MÀN HÌNH NGƯỜI HỌC KHÁC danh sách dưới đây: luôn trích nguyên văn đáp án, KHÔNG gọi bằng chữ cái (A/B/C) hay số thứ tự; họ nói "đáp án B" thì hỏi lại nội dung đáp án đó.' : '')
+    + '\n\n' + lines;
 }
 
 const langOf = (english?: boolean): 'en' | 'vi' => (english ? 'en' : 'vi');
@@ -627,7 +631,7 @@ export async function buildTutorCall(
   // gia sư dưới bài quiz không biết "câu 12" là câu gì (xem courseTutor.context).
   const cauQuiz = opts.quizContext?.length ? opts.quizContext
     : lesson.lessonType === 'QUIZ' ? quizTuDuLieuBai(lesson.details?.quizData, english) : undefined;
-  const quizBlock = buildQuizBlock(cauQuiz);
+  const quizBlock = buildQuizBlock(cauQuiz, !opts.quizContext?.length);
   // Phụ đề chỉ nạp khi ĐANG Ở phòng video: bài chữ không cần, mà nạp thừa
   // thì mỗi câu hỏi đắt thêm hàng nghìn token cho không.
   const khoi = opts.phongVideo ? await khoiPhuDe(lessonId, opts.phuDeGiay, opts.videoTrack, opts.doan) : null;

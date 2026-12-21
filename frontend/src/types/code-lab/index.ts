@@ -233,6 +233,8 @@ export interface CodeStats {
   tracks: number;
   modules: number;
   exercises: number;
+  /** Đề có máy chấm chạy được (22/12/2026). Backend cũ chưa trả ⇒ undefined ⇒ giao diện bỏ ô này. */
+  graded?: number;
   solved: number;
   byDifficulty: Array<{ difficulty: CodeDifficulty; _count: number }>;
 }

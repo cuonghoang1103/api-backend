@@ -22,10 +22,12 @@ import type { NoteSidebarFilter } from './NotesSidebar';
 const UNTITLED = 'Không có tiêu đề';
 
 export default function NotesHome({
-  tree, recent, onSelectNote, onOpenSubject, onReveal, onQuickCapture, onNewPage, onSearch,
+  tree, dangTai = false, recent, onSelectNote, onOpenSubject, onReveal, onQuickCapture, onNewPage, onSearch,
   onPinSubject, onPinChapter, onPinNote, onMoveNote, onChangeFilter,
 }: {
   tree: NoteSubjectTree[];
+  /** Cây chưa về lần nào ⇒ chưa biết số môn/trang. */
+  dangTai?: boolean;
   recent: NoteRecent[];
   onSelectNote: (id: number) => void;
   onOpenSubject: (id: number) => void;
@@ -87,7 +89,7 @@ export default function NotesHome({
       <header className="mb-6">
         <h1 className="text-[26px] font-bold tracking-tight text-slate-900 dark:text-slate-50 sm:text-[30px]">Sổ tay</h1>
         <p className="mt-1 text-[13.5px] text-slate-500 dark:text-slate-400">
-          {subjectCount} môn · {pageCount} trang{inboxNotes.length > 0 ? ` · ${inboxNotes.length} ghi chú chờ sắp xếp` : ''}
+          {dangTai ? <span className="ct-skel inline-block h-4 w-28 rounded align-middle" aria-label="Đang tải sổ tay" /> : <>{subjectCount} môn · {pageCount} trang</>}{inboxNotes.length > 0 ? ` · ${inboxNotes.length} ghi chú chờ sắp xếp` : ''}
         </p>
       </header>
 

@@ -6,6 +6,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: `Lộ trình ${name} — RoadMap`,
     description: `Lộ trình học ${name} từng bước, đánh dấu tiến độ và học ngay trong Code Lab.`,
+    alternates: { canonical: `https://cuongthai.com/roadmap/${encodeURIComponent(params.slug)}` },
   };
 }
 

@@ -37,6 +37,7 @@ import type { ChatMessageDto } from '../types/index.js';
 import { getGenStats, getFeatureUsers } from '../services/genStats.service.js';
 import { laAppIos } from '../utils/appIos.js';
 import { docKyNang } from '../services/troLy/kyNangTroLy.js';
+import { docNguCanhTrang } from '../services/troLy/nguCanhTrang.js';
 import { khiKhachDong } from '../utils/khachDong.js';
 
 const router = Router();
@@ -477,6 +478,13 @@ router.post('/chat', optionalAuth, quotaMiddleware(), async (req: any, res: Resp
   });
 
   // ─── 6. Stream response from Gemini ────────────────────
+  /*
+   * Trang người dùng đang xem (khung CuongMini nổi, 21/12/2026 — CUONGMINITRANG2112). Kiểm schema + cắt trong
+   * `docNguCanhTrang`; hỏng thì BỎ QUA (lượt chat vẫn chạy) và chỉ ghi LÝ DO — không ghi nội dung trang vào log.
+   */
+  const docTrang = docNguCanhTrang((req.body as { nguCanhTrang?: unknown }).nguCanhTrang);
+  if (docTrang.ok === false) logger.warn('Bỏ qua nguCanhTrang không hợp lệ', { lyDo: docTrang.lyDo });
+
   const chatContext = {
     userId: req.userId,
     sessionId,
@@ -517,6 +525,7 @@ router.post('/chat', optionalAuth, quotaMiddleware(), async (req: any, res: Resp
     appIos: laAppIos(req),
     // Kỹ năng của robot CuongMini — danh sách trắng (xem troLy/kyNangTroLy.ts).
     kyNang: docKyNang((req.body as { kyNang?: unknown }).kyNang),
+    nguCanhTrang: docTrang.ok === true ? docTrang.nguCanh : undefined,
     // Phiên Code (/chat → Code): CHỈ tên kho đã kiểm regex + mức nỗ lực trong danh sách trắng.
     khoMa: docTenKho((req.body as { khoMa?: unknown }).khoMa) ?? undefined,
     doKy: docDoKy((req.body as { doKy?: unknown }).doKy),

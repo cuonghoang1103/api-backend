@@ -9,6 +9,7 @@
  *     bấm sang bài học rồi Back vẫn về đúng bước, và chia sẻ link được.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
@@ -182,6 +183,21 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
       toast.error(lang === 'vi' ? 'Không lưu được, thử lại sau.' : 'Could not save, try again.');
     } finally { setToggling(false); }
   }, [isAuthenticated, s.loginToSave, lang]);
+
+  /* NGỮ CẢNH cho CuongMini (21/12/2026): tổng quan lộ trình — tên, các giai đoạn, giai đoạn đang cuộn tới, tiến độ.
+     Khung bước (StepPanel) đăng ký uuTien 1 nên thắng cái này khi đang mở một bước. */
+  useNguCanhTrang(data ? {
+    loai: 'roadmap',
+    tieuDe: `Roadmap · ${data.title}`,
+    muc: ['Roadmap', data.title, ...(changDangXem != null ? [data.stages.find((x) => x.stage === changDangXem)?.stageLabel ?? ''] : [])].filter(Boolean),
+    buoc: changDangXem != null ? `${lang === 'vi' ? 'Đang xem giai đoạn' : 'Viewing stage'} ${changDangXem + 1}: ${data.stages.find((x) => x.stage === changDangXem)?.stageLabel ?? ''}` : undefined,
+    noiDung: [
+      data.description ?? '',
+      `${lang === 'vi' ? 'Tiến độ' : 'Progress'}: ${done.size}/${data.total}`,
+      ...data.stages.map((st) => `${st.stage + 1}. ${st.stageLabel}: ${st.nodes.map((n) => `${n.title}${done.has(n.id) ? ' ✓' : ''}`).join(', ')}`),
+    ].filter(Boolean).join('\n'),
+    ngonNguTrang: lang === 'en' ? 'en' : 'vi',
+  } : null);
 
   const khoa = tim.trim().toLowerCase();
   const chang: RoadmapStageT[] = useMemo(() => {

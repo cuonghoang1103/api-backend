@@ -6518,3 +6518,19 @@ html.theme-dark .chat-studio {
   .rich-content .the-sach { flex-wrap: wrap; }
   .rich-content .the-sach .sach-nut { margin-left: 2.5rem; }
 }
+
+/* ── CuongMini PANEL BÊN PHẢI (21/12/2026) ────────────────────────────
+   Ở trang học (≥1024px) ChatModal mở thành panel cố định bên phải, KHÔNG nền mờ, và gắn `html.cm-ben-mo` +
+   biến `--cm-ben` (bề rộng panel). `.app-main` chừa đúng chừng ấy lề phải ⇒ mô phỏng / slide / code không bị che.
+   Lớp phủ cố định của trang (vd. StepPanel của Roadmap) tự dùng `right: var(--cm-ben, 0px)`. */
+@media (min-width: 1024px) {
+  html.cm-ben-mo .app-main {
+    padding-right: var(--cm-ben, 0px);
+    transition: padding-right 0.2s ease;
+  }
+}
+/* Lớp phủ cố định của trang học (vd. StepPanel Roadmap, z 200) khi khung CuongMini đang mở: hạ xuống DƯỚI nền mờ
+   (110) và khung chat (120) để nút "Hỏi CuongMini" bên trong lớp phủ không mở khung nằm khuất phía sau. */
+html.cm-mo .cm-duoi-chat {
+  z-index: 105 !important;
+}

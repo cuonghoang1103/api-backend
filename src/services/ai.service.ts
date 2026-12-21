@@ -54,6 +54,7 @@ import { khoiNguCanhKho, layKhoMa, luatDoKy, type DoKy } from './chatKhoMa.js';
 import { canTimWeb } from './search/canTim.js';
 import { boiCanhHomNay } from './troLy/boiCanhHomNay.js';
 import { luatKyNang, type KyNangTroLy } from './troLy/kyNangTroLy.js';
+import { khoiNguCanhTrang, type NguCanhTrang } from './troLy/nguCanhTrang.js';
 import { goiChoModel, timWeb } from './search/searxng.js';
 import { logger } from '../utils/logger.js';
 
@@ -618,6 +619,11 @@ interface ChatContext {
    * câu hỏi. Danh sách trắng — xem `troLy/kyNangTroLy.ts`.
    */
   kyNang?: KyNangTroLy | 'tu-dong';
+  /**
+   * Trang người dùng ĐANG XEM khi hỏi từ khung CuongMini nổi (21/12/2026) — đã kiểm + cắt ở route bằng
+   * `docNguCanhTrang`. Chỉ đi vào system prompt (`khoiNguCanhTrang`), KHÔNG được lưu vào DB/log.
+   */
+  nguCanhTrang?: NguCanhTrang;
   /** Phiên Code của /chat: tên kho GitHub công khai đã kiểm (`owner/name`) — máy chủ tự đọc rồi nối ngữ cảnh. */
   khoMa?: string;
   /** Phiên Code: mức nỗ lực (nhanh / vừa / kỹ). */
@@ -1301,7 +1307,8 @@ export class AIService {
     const kienThuc = await kienThucChoChat({ message, history: context.history, appIos: !!context.appIos });
     const systemPrompt = buildSystemPrompt(ragContext, false, !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu)
       + luatKyNang(context.kyNang, message, !!context.images?.length, !!context.voice).luat
-      + (await nguCanhCode(context));
+      + (await nguCanhCode(context))
+      + khoiNguCanhTrang(context.nguCanhTrang);
 
     // Save user message
     if (sessionId) {
@@ -1384,7 +1391,9 @@ export class AIService {
     const systemPrompt = buildSystemPrompt(ragContext, selected.tier === 'claude', !!context.voice, context.ngonNgu, !!context.appIos, kienThuc.chu)
       + kn.luat
       + nguCanhWeb
-      + (await nguCanhCode(context));
+      + (await nguCanhCode(context))
+      // Trang đang xem (khung CuongMini nổi) — ĐỨNG CUỐI để "phần này/bước này" được hiểu theo trang. Xem troLy/nguCanhTrang.ts.
+      + khoiNguCanhTrang(context.nguCanhTrang);
 
     // Save user message
     if (sessionId) {

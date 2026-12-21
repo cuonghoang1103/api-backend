@@ -2,9 +2,11 @@
 
 import { linkChiaSe } from '@/components/sach-hoc/moiTruong';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { Play, Pause, SkipBack, SkipForward, RotateCcw, Zap, Loader2, AlertCircle, ChevronRight, Share2, Check, MessageCircle, Undo2 } from 'lucide-react';
-import { hoiCuongMini } from '@/store/hoiCuongMiniStore';
+import { hoiVeTrang, useNguCanhTrang } from '@/store/nguCanhTrangStore';
+import { cauHoiVeBuoc, type NguCanhTrang } from '@/lib/nguCanhTrang';
+import { useTranslation } from '@/hooks/useTranslation';
 import { CATALOG, CATEGORIES, type AlgoDef } from './catalog';
 import { runCode, buildFrames, type Frame, type TracerMeta, type TracerState } from './engine';
 import Array1DView from './Array1DView';
@@ -129,6 +131,8 @@ export default function AlgorithmVisualizer() {
   /** Mã của lần chạy gần nhất — hình đang hiện thuộc về mã NÀY; khác mã trong editor ⇒ báo "chưa chạy lại". */
   const [ranCode, setRanCode] = useState<string>('');
   const router = useRouter();
+  const pathname = usePathname();
+  const laEn = useTranslation().locale === 'en';
   const [maze, setMaze] = useState<number[][] | null>(null);
   const [mazeStart, setMazeStart] = useState<[number, number]>([0, 0]);
   const [mazeGoal, setMazeGoal] = useState<[number, number]>([0, 0]);
@@ -285,29 +289,37 @@ export default function AlgorithmVisualizer() {
   }, [metas, frame]);
 
   /**
-   * "Hỏi CuongMini về bước này": soạn sẵn câu hỏi KÈM trạng thái mô phỏng (thuật toán, bước, dòng code, dữ liệu) để
-   * trợ lý thấy đúng thứ người học đang nhìn. Trước 21/12 robot chung không biết gì về trang ⇒ "mình chưa thấy sơ đồ".
-   * Người dùng tự gõ thêm câu hỏi rồi bấm Gửi — mở khung không tự tốn lượt gọi model.
+   * NGỮ CẢNH cho CuongMini (lớp dùng chung `useNguCanhTrang`, 21/12/2026): thuật toán, bước, dòng code đang chạy,
+   * dữ liệu tracer, console. Khung CuongMini đọc bản MỚI NHẤT lúc Gửi ⇒ hỏi "bước này" ở bất kỳ bước nào cũng đúng,
+   * không còn phải nhét cả khối trạng thái vào ô nhập như bản 036bf04b1.
    */
-  const askCuongMini = useCallback(() => {
+  const nguCanhAlgo = useMemo<NguCanhTrang | null>(() => {
+    if (frames.length === 0 && !algo) return null;
     const s = Math.min(step, lastStep);
-    const ctx: string[] = [];
-    ctx.push(`Mình đang học trên trang Algorithm Visualizer (cuongthai.com/algorithms): ${algo ? `"${algo.name}" (${algo.category}) — ${algo.description}` : 'mã tự viết (không thuộc mẫu nào)'}.`);
-    ctx.push('Trạng thái mô phỏng dưới đây do trang tính ra khi chạy mã (không phải do AI đoán):');
-    ctx.push(`- Bước ${s} / ${lastStep}${dirty ? ' (lưu ý: mã trong editor đã sửa sau lần chạy này)' : ''}`);
-    if (currentLine && currentLine > 0) {
-      const from = Math.max(1, currentLine - 2), to = Math.min(ranLines.length, currentLine + 2);
-      const snippet = ranLines.slice(from - 1, to).map((l, i) => `${from + i === currentLine ? '>>' : '  '} ${from + i}: ${l}`).join('\n');
-      ctx.push(`- Dòng code đang chạy: ${currentLine}\n\`\`\`js\n${snippet}\n\`\`\``);
-    }
-    for (const m of metas) { const st = frame[m.id]; if (st) { const t = summarizeTracer(st); if (t) ctx.push(`- ${t}`); } }
-    if (codeTarget != null) ctx.push(`- target = ${codeTarget}`);
-    ctx.push('');
-    ctx.push('Câu hỏi của mình: ');
-    let text = ctx.join('\n');
-    if (text.length > 2400) text = text.slice(0, 2300) + '\n…\nCâu hỏi của mình: ';
-    if (!hoiCuongMini(text)) router.push('/chat');
-  }, [step, lastStep, algo, dirty, currentLine, ranLines, metas, frame, codeTarget, router]);
+    const duLieu: string[] = [];
+    for (const m of metas) { const st = frame[m.id]; if (st) { const t = summarizeTracer(st); if (t) duLieu.push(`- ${t}`); } }
+    if (codeTarget != null) duLieu.push(`- target = ${codeTarget}`);
+    return {
+      loai: 'thuat-toan',
+      tieuDe: algo ? `Algorithm Visualizer · ${algo.name}` : 'Algorithm Visualizer · custom code',
+      muc: ['Algorithms', algo?.category ?? '', algo?.name ?? ''].filter(Boolean),
+      buoc: `Bước ${s}/${lastStep}${dirty ? ' (mã trong editor đã sửa sau lần chạy này)' : ''}`
+        + (currentLine && currentLine > 0 ? ` — đang chạy dòng ${currentLine}: ${currentLineText}` : '')
+        + (lastLog ? `\nConsole: ${lastLog}` : ''),
+      noiDung: [
+        algo ? `${algo.name} (${algo.category}) — ${algo.description}` : 'Mã tự viết (không thuộc mẫu nào).',
+        'Trạng thái mô phỏng do trang tính ra khi chạy mã (không phải AI đoán):',
+        ...duLieu,
+      ].join('\n'),
+      code: ranCode.trim() ? { ngonNgu: 'javascript', ma: ranCode, dongDangChay: currentLine && currentLine > 0 ? currentLine : undefined } : undefined,
+    };
+  }, [frames.length, algo, step, lastStep, metas, frame, codeTarget, dirty, currentLine, currentLineText, lastLog, ranCode]);
+  useNguCanhTrang(nguCanhAlgo);
+
+  /** "Ask about this step": mở CuongMini với câu điền sẵn — ngữ cảnh bước tự đi kèm (chip "📍 Đang xem"). */
+  const askCuongMini = useCallback(() => {
+    if (!hoiVeTrang(cauHoiVeBuoc('thuat-toan', laEn), pathname ?? '/algorithms', laEn)) router.push('/chat');
+  }, [laEn, pathname, router]);
 
   const togglePlay = () => {
     if (step >= lastStep) { setStep(0); setPlaying(true); }
@@ -316,8 +328,8 @@ export default function AlgorithmVisualizer() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-3 pt-20 pb-6 xl:pr-16 2xl:pr-20 lg:mt-16 lg:flex lg:h-[calc(100vh-4rem)] lg:flex-col lg:overflow-hidden lg:pb-2 lg:pt-3">
-      {/* `--cm-ben`: bề rộng panel CuongMini bên phải (ChatModal đặt khi mở ở ≥1024px) ⇒ chừa chỗ thay vì bị che. */}
-      <div className="grid grid-cols-1 gap-4 transition-[margin] duration-200 lg:grid-cols-[200px_1fr_minmax(300px,0.9fr)] lg:[.cm-ben-mo_&]:grid-cols-[1fr_minmax(260px,0.85fr)] 2xl:[.cm-ben-mo_&]:grid-cols-[200px_1fr_minmax(300px,0.9fr)] lg:min-h-0 lg:flex-1 lg:overflow-hidden" style={{ marginRight: 'var(--cm-ben, 0px)' }}>
+      {/* Panel CuongMini bên phải (≥1024px): `.app-main` tự chừa lề `--cm-ben` (globals.css); ở đây chỉ gọn cột khi `cm-ben-mo`. */}
+      <div className="grid grid-cols-1 gap-4 transition-[margin] duration-200 lg:grid-cols-[200px_1fr_minmax(300px,0.9fr)] lg:[.cm-ben-mo_&]:grid-cols-[1fr_minmax(260px,0.85fr)] 2xl:[.cm-ben-mo_&]:grid-cols-[200px_1fr_minmax(300px,0.9fr)] lg:min-h-0 lg:flex-1 lg:overflow-hidden">
         {/* ── Left: algorithm tree (scrolls on its own) ────────── */}
         <aside className="rounded-xl border p-3 lg:min-h-0 lg:overflow-y-auto lg:[.cm-ben-mo_&]:hidden 2xl:[.cm-ben-mo_&]:block" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))' }}>
           <h2 className="mb-3 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Algorithms</h2>

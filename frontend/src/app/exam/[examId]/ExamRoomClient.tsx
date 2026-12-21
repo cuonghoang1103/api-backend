@@ -25,6 +25,7 @@ import { pickLang, sanitizeHtml, stripInlineColors, giaiMaThucThe } from '@/lib/
 import ExamRichContent from '../ExamRichContent';
 import ExamQuestionComments from '../ExamQuestionComments';
 import CuongMiniPanel from './CuongMiniPanel';
+import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
 import { TEN_PHONG, duongMoPhong } from '@/lib/examMoPhong';
 import './../exam.css';
@@ -240,6 +241,32 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
     const vt = new Map(thuTuCau.map((id, i) => [id, i]));
     return [...exam.questions].sort((a, b) => (vt.get(a.id) ?? 1e9) - (vt.get(b.id) ?? 1e9));
   }, [exam, thuTuCau]);
+
+  /*
+   * NGỮ CẢNH cho khung CuongMini nổi (21/12/2026). ⚠️ CHỐNG GIAN LẬN: đang làm bài TÍNH GIỜ (`taking`/`submitting` mà
+   * không `aiAssisted`) ⇒ `chan: true` — chỉ gửi tên đề, KHÔNG gửi câu hỏi/đáp án (máy chủ cũng xoá mọi nội dung khi
+   * thấy `chan`). Phòng ôn cùng CuongMini (không tính giờ) ⇒ gửi câu đang xem + lựa chọn người học đã chọn.
+   * Không đổi luật chống gian lận sẵn có (đếm rời tab, tự nộp…).
+   */
+  useNguCanhTrang(exam ? (() => {
+    const ten = pickLang(exam.title, L);
+    const dangThi = phase === 'taking' || phase === 'submitting';
+    if (dangThi && !aiAssisted) return { loai: 'thi-that' as const, tieuDe: ten, chan: true };
+    if (!dangThi) return { loai: 'luyen-thi' as const, tieuDe: ten, buoc: L === 'vi' ? 'Đang ở trang giới thiệu đề (chưa vào làm bài)' : 'On the exam intro page' };
+    const cau = dsCau[idx];
+    if (!cau) return { loai: 'luyen-thi' as const, tieuDe: ten };
+    const boThe = (h: string) => giaiMaThucThe(h.replace(/<br\s*\/?>|<\/(p|li|div)>/gi, '\n').replace(/<[^>]+>/g, ' ')).replace(/[ \t]+/g, ' ').trim();
+    const chon = answers[cau.id] ?? [];
+    const luaChon = (cau.options ?? []).map((o, i) => `${String.fromCharCode(65 + i)}. ${boThe(pickLang(o.text, L))}${chon.includes(i) ? '   ← người học đang chọn' : ''}`).join('\n');
+    return {
+      loai: 'luyen-thi' as const,
+      tieuDe: `${ten} · ${L === 'vi' ? 'Câu' : 'Q'} ${idx + 1}/${dsCau.length}`,
+      muc: ['Exam Room', ten],
+      buoc: `${L === 'vi' ? 'Câu' : 'Question'} ${idx + 1}/${dsCau.length}${cau.multiSelect ? ` (chọn ${cau.selectCount})` : ''}\n${boThe(pickLang(cau.prompt, L))}${luaChon ? `\n${luaChon}` : ''}${cau.imageUrl ? '\n(Câu có ảnh — ảnh không gửi kèm)' : ''}`,
+      code: cau.kind === 'CODE' && (codeAnswers[cau.id] ?? cau.starterCode) ? { ngonNgu: cau.language ?? undefined, ma: codeAnswers[cau.id] ?? cau.starterCode ?? '' } : undefined,
+      ngonNguTrang: L,
+    };
+  })() : null);
 
   // Bấm "Bắt đầu thi" / "Bắt đầu thi với CuongMini": lượt MỚI của đề trắc nghiệm ⇒ hỏi có đảo câu không;
   // tiếp tục lượt dở ⇒ vào thẳng, giữ thứ tự đã chọn lúc đầu.

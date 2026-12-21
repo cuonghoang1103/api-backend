@@ -28,12 +28,14 @@ import Link from 'next/link';
 import { useParams, usePathname, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft, Loader2, CheckCircle2, Save, Play, ChevronLeft, ChevronRight, FileText, KeyRound, Sparkles,
-  GraduationCap, Code2, X, Terminal, Lightbulb, Bug, History, Upload, MonitorPlay, ListChecks, Youtube, Lock,
+  GraduationCap, Code2, X, Terminal, Lightbulb, Bug, History, Upload, MonitorPlay, ListChecks, Youtube, Lock, MessageCircle,
 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { codeLabApi } from '@/lib/code-lab-api';
 import type { CodeExercise, CodeBlock, CodeDifficulty, CodeSubmission } from '@/types/code-lab';
 import { useAuthStore } from '@/store/authStore';
+import { hoiVeTrang, useNguCanhTrang } from '@/store/nguCanhTrangStore';
+import { cauHoiVeBuoc } from '@/lib/nguCanhTrang';
 import { pickLang } from '@/lib/utils';
 import { sanitizeHtml } from '@/lib/sanitizeHtml';
 import { carryQS, duongDangNhap, layBoLuyenTapUi, sortEasyToHard, type SolutionFlags } from '@/lib/codelabUi';
@@ -452,6 +454,37 @@ export default function ExerciseDetailPage() {
     setVisited((v) => (v[t] ? v : { ...v, [t]: true }));
   };
 
+  /*
+   * NGỮ CẢNH cho CuongMini (21/12/2026, CUONGMINITRANG2112): đề (chữ, bỏ thẻ HTML), ngôn ngữ, code người học đang viết
+   * (đúng các tệp editor đang hiện), kết quả Chạy thử / Nộp / lỗi biên dịch gần nhất. KHÔNG gửi lời giải mẫu.
+   * Phải nằm TRÊN các `return` sớm bên dưới (luật hook).
+   */
+  useNguCanhTrang(ex ? (() => {
+    const boThe = (h?: string | null) => (h ?? '').replace(/<(script|style)[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>|<\/(p|li|div|h\d|pre|tr)>/gi, '\n').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+    const de = boThe(lang === 'vi' && ex.problemHtmlVi ? ex.problemHtmlVi : ex.problemHtml);
+    const vd = (ex.examplesJson ?? []).slice(0, 3).map((e, k) => `Ví dụ ${k + 1}: vào ${e.input} ⇒ ra ${e.output}`).join('\n');
+    const kq: string[] = [];
+    if (cham.bienDich) kq.push(`Lỗi biên dịch: ${cham.bienDich}`);
+    if (cham.loi) kq.push(`Lỗi: ${cham.loi}`);
+    if (cham.ketQua && !cham.dang) {
+      kq.push(`${cham.cheDo === 'nop' ? 'Nộp' : 'Chạy thử'}: đạt ${cham.dat}/${cham.tong}`);
+      for (const k of cham.ketQua.filter((x) => !x.dat && !x.boQua).slice(0, 6)) {
+        kq.push(`✗ ${typeof k.moTa === 'string' ? k.moTa : `kiểm ${k.i + 1}`}${k.thay ? ` — nhận: ${k.thay}` : ''}${k.mong ? ` — mong đợi: ${k.mong}` : ''}`);
+      }
+    }
+    if (runOut && runOut !== 'Đang chạy…') kq.push(`Console (Chạy): ${runOut}`);
+    return {
+      loai: 'code-lab' as const,
+      tieuDe: `Code Lab · ${pickLang(ex.title, lang)}`,
+      muc: ['Code Lab', ex.track?.name ?? '', ex.module?.name ? pickLang(ex.module.name, lang) : ''].filter(Boolean),
+      buoc: `Đề: ${pickLang(ex.title, lang)} · độ khó ${ex.difficulty} · ngôn ngữ đang làm: ${ngonCo.length ? ngonDung : ex.language}${status === 'SOLVED' ? ' · đã giải' : ''}${solutionShown ? ' · đã mở lời giải' : ' · chưa mở lời giải'}`,
+      noiDung: [de, ex.inputSpec ? `Input: ${ex.inputSpec}` : '', ex.outputSpec ? `Output: ${ex.outputSpec}` : '', ex.constraints ? `Ràng buộc: ${ex.constraints}` : '', vd].filter(Boolean).join('\n'),
+      code: filesHien.length ? { ngonNgu: ngonCo.length ? ngonDung : ex.language, ma: filesHien.map((f) => (filesHien.length > 1 ? `// ── ${f.name}\n` : '') + f.code).join('\n\n') } : undefined,
+      ketQua: kq.join('\n') || undefined,
+      ngonNguTrang: lang,
+    };
+  })() : null);
+
   // ─── Mọi hook ở TRÊN dòng này (build không chạy lint — bài học #310) ───
   if (loading) return <div className="flex justify-center py-24"><Loader2 className="animate-spin" style={{ color: 'var(--text-muted)' }} /></div>;
   if (!ex) return (
@@ -557,6 +590,15 @@ export default function ExerciseDetailPage() {
           </Link>
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
+          <button
+            type="button"
+            className="cl-navbtn"
+            onClick={() => { if (!hoiVeTrang(cauHoiVeBuoc('code-lab', lang === 'en'), pathname ?? '/code-lab', lang === 'en')) window.location.assign('/chat'); }}
+            title="Hỏi CuongMini về đề này — đề, code đang viết và kết quả chạy gần nhất tự đi kèm"
+            aria-label="Hỏi CuongMini về đề này"
+          >
+            <MessageCircle size={15} aria-hidden /> <span className="hidden md:inline">Hỏi CuongMini</span>
+          </button>
           {video && (
             <Link href={video} className="cl-navbtn" title="Xem lại đoạn video bài giảng của đề này">
               <Youtube size={15} /> <span className="hidden md:inline">Bài giảng</span>

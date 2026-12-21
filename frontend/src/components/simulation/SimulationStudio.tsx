@@ -34,6 +34,7 @@ import {
   Languages,
   Link2,
   Maximize2,
+  MessageCircle,
   Minimize2,
   Pause,
   Play,
@@ -52,6 +53,9 @@ import { useSoundEngine } from './useSoundEngine';
 import { useStudioRecorder } from './useStudioRecorder';
 import { renderSfxTrackToWav, type SfxCue } from './sfx';
 import { lessonPath, tr } from './types';
+import { panelStateAt } from './panels';
+import { hoiVeTrang, useNguCanhTrang } from '@/store/nguCanhTrangStore';
+import { cauHoiVeBuoc, type NguCanhTrang } from '@/lib/nguCanhTrang';
 import type { Lang, ScenarioOptions, SimStep } from './types';
 
 /**
@@ -281,6 +285,60 @@ export default function SimulationStudio() {
     if (!l) return null;
     return { href: lessonPath(l), label: `${l.code} · ${tr(l.title, lang)}` };
   }, [lang, scenario]);
+
+  /*
+   * ── NGỮ CẢNH cho CuongMini (21/12/2026, CUONGMINITRANG2112) ──
+   * Trước: mở khung CuongMini ở /simulation?scenario=oop-pillars&view=encap, gõ "phần này mình chưa hiểu" ⇒ "Bạn chưa
+   * rõ phần nào?". Nay trang đăng ký đúng thứ đang hiện: kịch bản + tuỳ chọn (view…), bước i/N + tiêu đề + lời giảng +
+   * ghi chú giảng viên + log + gói tin, và khung mã với các dòng đang sáng. Khung chat đọc bản mới nhất lúc Gửi.
+   */
+  const nguCanhMoPhong = useMemo<NguCanhTrang | null>(() => {
+    const i = Math.min(engine.stepIndex, Math.max(0, steps.length - 1));
+    const st = steps[i];
+    if (!st) return null;
+    const ten = tr(scenario.name, lang);
+    const tuyChon = scenario.options
+      .map((o) => { const c = o.choices.find((x) => x.value === options[o.id]); return c ? `${tr(o.label, lang)}: ${c.fullLabel ?? c.label}` : ''; })
+      .filter(Boolean);
+    const buoc = [
+      `${lang === 'vi' ? 'Bước' : 'Step'} ${i + 1}/${steps.length} — ${tr(st.title, lang)}`,
+      tr(st.detail, lang),
+      st.teachingNote ? `${lang === 'vi' ? 'Ghi chú giảng viên' : 'Teaching note'}: ${tr(st.teachingNote, lang)}` : '',
+      st.log ? `Log: ${tr(st.log, lang)}` : '',
+      st.packetLabel ? `${lang === 'vi' ? 'Gói tin' : 'Packet'}: ${st.packetLabel}${st.status ? ` (HTTP ${st.status})` : ''}` : '',
+      st.payload !== undefined ? `Payload: ${(() => { try { return JSON.stringify(st.payload).slice(0, 600); } catch { return ''; } })()}` : '',
+    ].filter(Boolean).join('\n');
+    // Khung mã đang hiện + dòng đang sáng ở bước này.
+    let code: NguCanhTrang['code'];
+    const maPanel = panels.filter((p) => p.kind === 'code');
+    if (maPanel.length) {
+      const ps = panelStateAt(panels, steps, i);
+      const khoi = maPanel.map((p) => {
+        if (p.kind !== 'code') return '';
+        const bd = p.startLine ?? 1;
+        const sang = new Set(ps[p.id]?.lines ?? []);
+        const dong = p.lines.map((l, k) => `${sang.has(bd + k) ? '>>' : '  '} ${bd + k}: ${l}`).join('\n');
+        return `${p.file ? `// ${p.file}\n` : ''}${dong}`;
+      });
+      const sangDau = maPanel.map((p) => ps[p.id]?.lines?.[0]).find((x) => typeof x === 'number');
+      code = { ma: khoi.join('\n\n'), dongDangChay: sangDau };
+    }
+    // Danh sách tiêu đề bước — để trả lời "trước/sau bước này là gì".
+    const dsBuoc = steps.map((x, k) => `${k + 1}. ${tr(x.title, lang)}`).join('\n');
+    return {
+      loai: 'mo-phong',
+      tieuDe: `${lang === 'vi' ? 'Xưởng mô phỏng' : 'Simulation Studio'} · ${ten}`,
+      muc: [lang === 'vi' ? 'Xưởng mô phỏng' : 'Simulation Studio', ten, ...tuyChon, ...(scenario.lesson ? [`${lang === 'vi' ? 'Bài' : 'Lesson'} ${scenario.lesson.code} — ${tr(scenario.lesson.title, lang)}`] : [])],
+      buoc,
+      noiDung: `${tr(scenario.tagline, lang)}\n\n${lang === 'vi' ? 'Các bước của kịch bản' : 'Scenario steps'}:\n${dsBuoc}`,
+      code,
+      ngonNguTrang: lang,
+    };
+  }, [engine.stepIndex, steps, panels, scenario, options, lang]);
+  useNguCanhTrang(nguCanhMoPhong);
+  const hoiBuocNay = useCallback(() => {
+    if (!hoiVeTrang(cauHoiVeBuoc('mo-phong', lang === 'en'), '/simulation', lang === 'en')) window.location.assign('/chat');
+  }, [lang]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -603,6 +661,16 @@ export default function SimulationStudio() {
             <span />
           )}
           <div className="flex flex-wrap items-center gap-2">
+            {/* Hỏi CuongMini về đúng bước đang xem — ngữ cảnh (bước, lời giảng, dòng code sáng) tự đi kèm. */}
+            <button
+              type="button"
+              onClick={hoiBuocNay}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#38bdf8]/40 bg-[#0a0f1e] px-2.5 py-1.5 text-[12px] font-semibold text-[#7dd3fc] transition-colors hover:border-[#38bdf8] hover:text-[#e0f2fe] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#38bdf8]"
+              title={vi ? 'Mở CuongMini với bước, lời giảng và dòng code đang xem — gõ câu hỏi rồi Gửi' : 'Open CuongMini with the current step, narration and code — type your question and send'}
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden />
+              {vi ? 'Hỏi về bước này' : 'Ask about this step'}
+            </button>
             <button
               type="button"
               onClick={() => setLang((l) => (l === 'vi' ? 'en' : 'vi'))}

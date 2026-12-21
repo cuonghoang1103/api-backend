@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Loader2, Copy, CheckCheck, User, Send, Search, SquarePen, History, ImageIcon, GraduationCap, Maximize2, Minimize2, MessageSquare, Paperclip, FileText } from 'lucide-react';
+import { X, Loader2, Copy, CheckCheck, User, Send, Search, SquarePen, History, ImageIcon, GraduationCap, Maximize2, Minimize2, MessageSquare, Paperclip, FileText, MapPin, EyeOff } from 'lucide-react';
 import { useRouter, usePathname } from 'next/navigation';
 import { usePro } from '@/hooks/usePro';
 import {
@@ -20,6 +20,9 @@ import ChatMarkdown from './ChatMarkdown';
 import GiaSuTrongRobot from './GiaSuTrongRobot';
 import { useGiaSuBaiStore } from '@/store/giaSuBaiStore';
 import { useHoiCuongMiniStore } from '@/store/hoiCuongMiniStore';
+import { layNguCanhHienTai, useNguCanhTrangStore } from '@/store/nguCanhTrangStore';
+import { goiYNhanh, laTrangPanelBen, nhanChip, type NguCanhTrang } from '@/lib/nguCanhTrang';
+import { xoaDoanChon } from '@/lib/nguCanhTrangDom';
 import { toast } from 'sonner';
 import type { ChatMessage, ChatSession } from '@/types';
 import { useTranslation } from '@/hooks/useTranslation';
@@ -196,12 +199,13 @@ interface ChatModalProps {
 /** Máy chủ trả lỗi có câu giải thích (không phải mất mạng) — hiện nguyên câu, không thay bằng câu trả lời tĩnh. */
 class LoiMayChuChat extends Error {}
 
-/**
+/*
  * Trang mở CuongMini thành PANEL BÊN PHẢI (≥1024px) thay vì khung nổi + nền mờ (21/12/2026).
- * Ở /algorithms người học cần vừa xem bước mô phỏng / dòng code vừa hỏi — khung nổi che cột code và làm mờ cả hình.
- * Panel ghi bề rộng vào biến CSS `--cm-ben` trên <html>; trang chủ động chừa lề phải bằng biến đó.
+ * Người học cần vừa xem bước mô phỏng / slide / dòng code vừa hỏi — khung nổi che nội dung và làm mờ cả trang.
+ * Trước chỉ có /algorithms; nay MỌI trang học (`laTrangPanelBen` trong lib/nguCanhTrang.ts — mô phỏng, thuật toán,
+ * bài học, roadmap, Code Lab, Academy, ôn đề, ngoại ngữ, bài viết). Panel ghi bề rộng vào biến CSS `--cm-ben` + lớp
+ * `cm-ben-mo` trên <html>; `.app-main` tự chừa lề phải bằng biến đó (globals.css) nên trang không bị che.
  */
-const TRANG_PANEL_BEN = ['/algorithms'];
 
 export default function ChatModal({ onClose }: ChatModalProps) {
   const { isAuthenticated: isBackendAuth } = useAuthStore();
@@ -247,7 +251,7 @@ export default function ChatModal({ onClose }: ChatModalProps) {
   const pathname = usePathname();
   const [benPhai, datBenPhai] = useState(false);
   useEffect(() => {
-    if (!TRANG_PANEL_BEN.includes(pathname ?? '') || typeof window === 'undefined' || !window.matchMedia) { datBenPhai(false); return; }
+    if (!laTrangPanelBen(pathname ?? '') || typeof window === 'undefined' || !window.matchMedia) { datBenPhai(false); return; }
     const mq = window.matchMedia('(min-width: 1024px)');
     const doi = () => datBenPhai(mq.matches);
     doi();
@@ -262,6 +266,22 @@ export default function ChatModal({ onClose }: ChatModalProps) {
     return () => { root.style.removeProperty('--cm-ben'); root.classList.remove('cm-ben-mo'); };
   }, [benPhai, rong]);
   const [showPrompts, setShowPrompts] = useState(true);
+  /*
+   * ── NGỮ CẢNH TRANG (21/12/2026, CUONGMINITRANG2112) ──
+   * `ncXem` chỉ để vẽ chip "📍 Đang xem: …" + gợi ý nhanh; lúc Gửi luôn đọc lại bản MỚI NHẤT (`layNguCanhHienTai`).
+   * `tatNguCanh`: người dùng bấm chip để KHÔNG gửi ngữ cảnh cho câu sắp gửi — tự bật lại sau câu đó.
+   */
+  const phienBanNguCanh = useNguCanhTrangStore((st) => st.phienBan);
+  const [ncXem, datNcXem] = useState<NguCanhTrang | null>(null);
+  const [tatNguCanh, datTatNguCanh] = useState(false);
+  const lamMoiNguCanh = useCallback(() => {
+    try { datNcXem(layNguCanhHienTai(pathname ?? '/', laEn)); } catch { datNcXem(null); }
+  }, [pathname, laEn]);
+  useEffect(() => {
+    // Đợi một nhịp: trang vừa đổi bước/đường dẫn thì DOM chưa vẽ xong.
+    const t = setTimeout(lamMoiNguCanh, 120);
+    return () => clearTimeout(t);
+  }, [lamMoiNguCanh, phienBanNguCanh]);
   /* ── Lịch sử phiên ──
      Trước bản này khung nổi không có đường nào mở lại cuộc cũ; muốn xem là
      phải sang trang /chat, tức là rời trang đang đọc — đúng việc mà khung nổi
@@ -466,6 +486,14 @@ finished: true,
     inputRef.current?.focus();
   }, []);
 
+  /* `html.cm-mo` khi khung đang mở: lớp phủ cố định của trang học (StepPanel Roadmap…) gắn `cm-duoi-chat` tự hạ
+     z-index xuống dưới khung chat (globals.css) — không thì "Hỏi CuongMini" từ trong lớp phủ mở khung NẰM DƯỚI nó. */
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.add('cm-mo');
+    return () => root.classList.remove('cm-mo');
+  }, []);
+
   useEffect(() => {
     if (isStreaming) {
       setRobotEmotion('typing');
@@ -500,6 +528,11 @@ finished: true,
     setAnh([]);
     const tlGui = taiLieu;
     setTaiLieu([]);
+    /* Ngữ cảnh trang MỚI NHẤT lúc bấm Gửi (bước/đoạn/code đang hiện) — trừ khi người dùng vừa tắt chip cho câu này. */
+    let ncGui: NguCanhTrang | null = null;
+    if (!tatNguCanh) { try { ncGui = layNguCanhHienTai(pathname ?? '/', laEn); } catch { ncGui = null; } }
+    datTatNguCanh(false);
+    xoaDoanChon();
 
     const userMsg: ChatMessage = {
       id: tempId,
@@ -542,6 +575,8 @@ finished: true,
              đọc SSE bên dưới đã báo lại chuyện đó. */
           ...(anhGui.length > 0 ? { images: anhGui } : {}),
           ...(tlGui.length > 0 ? { documents: tlGui.map((t) => t.dataUrl), documentNames: tlGui.map((t) => t.ten) } : {}),
+          /* Trang đang xem — máy chủ kiểm + cắt + bọc thành khối DỮ LIỆU (src/services/troLy/nguCanhTrang.ts). */
+          ...(ncGui ? { nguCanhTrang: ncGui } : {}),
         }),
       });
 
@@ -732,7 +767,7 @@ finished: true,
     }
   }, [isStreaming, currentSessionId, addMessage, setStreaming, setRobotEmotion,
       setSuggestedPrompts, setMessages, setCurrentSessionId, addSession,
-      updateLastAssistantMessage, removePendingMessage, messages, anh, taiLieu, dangGoi]);
+      updateLastAssistantMessage, removePendingMessage, messages, anh, taiLieu, dangGoi, tatNguCanh, pathname, laEn]);
 
   // Stop generation: abort the fetch, keep the partial reply, unlock input.
   const stopStreaming = useCallback(() => {
@@ -755,6 +790,8 @@ finished: true,
   };
 
   const lastAssistantId = [...modalMessages].reverse().find(m => m.role === 'assistant')?.id ?? null;
+  /* Gợi ý câu hỏi theo LOẠI trang đang xem (trang chung "trang" thì giữ lưới portfolio cũ). */
+  const goiYTrang = ncXem && !ncXem.chan && ncXem.loai !== 'trang' ? goiYNhanh(ncXem.loai, laEn) : [];
 
   /*
    * ── CHẾ ĐỘ GIA SƯ: khung riêng, theo chủ đề, KHÔNG phủ tối trang (17/11/2026) ──
@@ -785,6 +822,7 @@ finished: true,
         exit={{ opacity: 0, scale: 0.96, y: 16 }}
         transition={{ type: 'spring', stiffness: 380, damping: 32 }}
         role="dialog"
+        data-cm-chat=""
         aria-label={L('Gia sư bài học CuongMini', 'CuongMini lesson tutor')}
         onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
         className={`fixed bottom-24 right-6 z-[120] ${rong ? 'w-[760px] h-[720px]' : 'w-[420px] h-[620px]'} max-w-[calc(100vw-24px)] max-h-[calc(100dvh-120px)]
@@ -823,6 +861,7 @@ finished: true,
         /* Bề rộng theo chế độ. `max-w`/`max-h` giữ nguyên nên ở cửa sổ hẹp
            hoặc màn điện thoại nó vẫn co lại như cũ, không tràn ra ngoài. */
         role="dialog"
+        data-cm-chat=""
         aria-modal={benPhai ? undefined : true}
         aria-label={L('Trợ lý CuongMini', 'CuongMini assistant')}
         onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
@@ -938,6 +977,8 @@ finished: true,
 
           <button
             onClick={onClose}
+            title={L('Đóng (Esc)', 'Close (Esc)')}
+            aria-label={L('Đóng CuongMini', 'Close CuongMini')}
             className="p-2 rounded-xl hover:bg-[#22d3ee]/10 text-[#64748b] hover:text-[#22d3ee] transition-colors border border-transparent hover:border-[#22d3ee]/20"
           >
             <X className="w-4 h-4" />
@@ -968,12 +1009,35 @@ finished: true,
                     <div className="w-4 h-px bg-[#22d3ee]/40 rounded-full mt-1" />
                   </div>
                 </div>
+                {goiYTrang.length > 0 ? (
+                  /* Trang học / bài đang đọc: mời hỏi đúng thứ đang xem thay vì hỏi về portfolio. */
+                  <p className="text-xs text-[#94a3b8] font-mono mb-4 px-2">
+                    <span className="text-[#22d3ee]">//</span> {L('Mình thấy bạn đang xem', 'I can see you are viewing')}{' '}
+                    <span className="text-[#e2e8f0]">{nhanChip(ncXem, laEn)}</span>. {L('Hỏi gì về phần này cũng được — "phần này", "bước này" là mình hiểu.', 'Ask anything about it — I know what "this part" or "this step" means.')}
+                  </p>
+                ) : (
                 <p className="text-xs text-[#64748b] font-mono mb-4">
                   <span className="text-[#22d3ee]">//</span> Ask about CuongHoang's portfolio, skills &amp; projects.
                 </p>
+                )}
+
+                {showPrompts && goiYTrang.length > 0 && (
+                  <div className="grid grid-cols-2 gap-2" role="group" aria-label={L('Gợi ý câu hỏi về trang đang xem', 'Suggested questions about this page')}>
+                    {goiYTrang.map((cau) => (
+                      <button
+                        key={cau}
+                        type="button"
+                        onClick={() => handlePromptSelect(cau)}
+                        className="px-3 py-2 bg-[#0a0a0f] border border-[#22d3ee]/15 rounded-xl text-left text-xs text-[#cbd5e1] font-mono hover:border-[#22d3ee]/40 hover:bg-[#22d3ee]/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#22d3ee] transition-all"
+                      >
+                        {cau}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 {/* Prompt grid */}
-                {showPrompts && (
+                {showPrompts && goiYTrang.length === 0 && (
                   <div className="grid grid-cols-2 gap-2">
                     {INITIAL_PROMPTS.map((p, i) => (
                       <motion.button
@@ -1068,6 +1132,40 @@ finished: true,
                 onChange={(e) => { const fs = Array.from(e.target.files || []); e.target.value = ''; if (fs.length) void themTep(fs); }}
               />
             </div>
+            {/* 📍 Đang xem: … — CuongMini hiểu "phần này/bước này" theo đúng thứ này. Bấm để KHÔNG gửi cho câu kế tiếp. */}
+            {ncXem && (
+              <div className="mb-2 flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => datTatNguCanh((v) => !v)}
+                  aria-pressed={!tatNguCanh}
+                  title={tatNguCanh
+                    ? L('Câu kế tiếp sẽ KHÔNG gửi ngữ cảnh trang. Bấm để gửi lại.', 'Your next message will NOT include page context. Click to include it again.')
+                    : (ncXem.chan
+                      ? L('Đang trong giờ thi: trang không gửi nội dung đề cho CuongMini.', 'Timed exam: the page does not share questions with CuongMini.')
+                      : L('CuongMini đang hiểu bạn xem gì ở đây. Bấm để không gửi ngữ cảnh cho câu kế tiếp.', 'CuongMini knows what you are viewing. Click to leave page context out of your next message.'))}
+                  className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 text-left text-[11px] font-mono transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#22d3ee] ${tatNguCanh
+                    ? 'border-[#64748b]/30 text-[#64748b] line-through'
+                    : 'border-[#22d3ee]/30 bg-[#22d3ee]/5 text-[#a5f3fc] hover:border-[#22d3ee]/60'}`}
+                >
+                  {tatNguCanh ? <EyeOff className="h-3 w-3 shrink-0" aria-hidden /> : <MapPin className="h-3 w-3 shrink-0" aria-hidden />}
+                  <span className="truncate">
+                    {ncXem.chan ? L('Phòng thi — không gửi đề', 'Exam room — questions not shared') : `${L('Đang xem', 'Viewing')}: ${nhanChip(ncXem, laEn)}`}
+                  </span>
+                </button>
+                {/* Gợi ý nhanh theo trang khi đã có hội thoại (ô trống, không đang trả lời). */}
+                {modalMessages.length > 0 && !isStreaming && !input.trim() && !tatNguCanh && goiYTrang.slice(0, 2).map((cau) => (
+                  <button
+                    key={cau}
+                    type="button"
+                    onClick={() => handlePromptSelect(cau)}
+                    className="rounded-lg border border-[#8b5cf6]/25 px-2 py-1 text-[11px] font-mono text-[#c4b5fd] hover:border-[#8b5cf6]/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#8b5cf6]"
+                  >
+                    {cau}
+                  </button>
+                ))}
+              </div>
+            )}
             {keoTha && (
               <div className="mb-2 rounded-lg border border-dashed border-[#22d3ee]/40 px-3 py-2 text-center font-mono text-[11px] text-[#22d3ee]">
                 {L('Thả folder, .zip, ảnh hoặc tài liệu vào đây', 'Drop a folder, .zip, images or documents here')}
@@ -1126,7 +1224,7 @@ finished: true,
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
                 onPaste={nhanDan}
-                onFocus={() => setFocused(true)}
+                onFocus={() => { setFocused(true); lamMoiNguCanh(); }}
                 onBlur={() => setFocused(false)}
                 placeholder={L('Hỏi CuongMini… (dán ảnh, kéo tệp)', 'Ask CuongMini… (paste images, drop files)')}
                 rows={1}

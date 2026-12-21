@@ -14,8 +14,10 @@ import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, ArrowRight, Check, Circle, ExternalLink, GitBranch, Loader2, X, Lightbulb, BookOpenText, Sparkles,
-  GraduationCap, Library, Star,
+  GraduationCap, Library, Star, MessageCircle,
 } from 'lucide-react';
+import { hoiVeTrang, useNguCanhTrang } from '@/store/nguCanhTrangStore';
+import { cauHoiVeBuoc } from '@/lib/nguCanhTrang';
 import { roadmapApi, type ResourceItemT, type RoadmapLessonT, type RoadmapNodeBodyT, type RoadmapNodeT } from '@/lib/api';
 import { roadmapIcon } from './icons';
 import { LESSON_KIND, RES_KIND, type Lang, type Strings } from './roadmapUi';
@@ -128,6 +130,8 @@ export default function StepPanel({
   // Esc đóng, ←/→ chuyển bước (trừ khi đang gõ trong ô nhập).
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Phím trong khung CuongMini (panel bên phải) không điều khiển khung bước.
+      if ((e.target as HTMLElement | null)?.closest?.('[data-cm-chat]')) return;
       if (e.key === 'Escape') onClose();
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -161,6 +165,23 @@ export default function StepPanel({
     return () => { alive = false; };
   }, [slug, node.id, node.hasBody]);
 
+  /*
+   * NGỮ CẢNH cho CuongMini (21/12/2026): bước roadmap đang mở — lộ trình, giai đoạn, vị trí, mô tả, bài đọc tự đủ,
+   * chỗ học trên web. uuTien 1 ⇒ thắng ngữ cảnh tổng quan của trang Roadmap khi khung bước đang mở.
+   */
+  const bodyNC = chiTiet?.body?.trim();
+  useNguCanhTrang({
+    loai: 'roadmap',
+    tieuDe: `Roadmap ${slug} · ${node.title}`,
+    muc: ['Roadmap', slug, `${lang === 'vi' ? 'Giai đoạn' : 'Stage'} ${stageNo}: ${stageLabel}`, node.title],
+    buoc: `${lang === 'vi' ? 'Bước' : 'Step'} ${posLabel} — ${node.title}${node.subtitle ? ` (${node.subtitle})` : ''}${node.description ? `\n${node.description}` : ''}${isDone ? (lang === 'vi' ? '\n(Người học đã đánh dấu xong bước này)' : '\n(Marked done)') : ''}`,
+    noiDung: [
+      bodyNC ? `${lang === 'vi' ? 'Bài đọc của bước' : 'Step reading'}:\n${bodyNC}` : (dangTai ? '(bài đọc đang tải)' : ''),
+      (node.lessons ?? []).length ? `${lang === 'vi' ? 'Học trên web' : 'Learn on the web'}: ${(node.lessons ?? []).map((l) => l.ten).join(' · ')}` : '',
+    ].filter(Boolean).join('\n\n'),
+    ngonNguTrang: lang === 'en' ? 'en' : 'vi',
+  }, 1);
+
   if (!mounted) return null;
   const Icon = roadmapIcon(node.icon);
   const lessons = node.lessons ?? [];
@@ -173,7 +194,8 @@ export default function StepPanel({
 
   return createPortal(
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}
-      className="fixed inset-0 z-[200] flex justify-end bg-black/50 backdrop-blur-[2px]" onClick={onClose}>
+      /* `right: --cm-ben` + `cm-duoi-chat`: khi panel CuongMini mở, khung bước lùi sang trái và nằm DƯỚI khung chat (globals.css). */
+      className="cm-duoi-chat fixed inset-0 z-[200] flex justify-end bg-black/50 backdrop-blur-[2px]" style={{ right: 'var(--cm-ben, 0px)' }} onClick={onClose}>
       <motion.aside
         initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 40, opacity: 0 }}
         transition={{ type: 'spring', stiffness: 360, damping: 34 }}
@@ -280,6 +302,14 @@ export default function StepPanel({
               }}>
               {toggling ? <Loader2 size={15} className="animate-spin" /> : isDone ? <Check size={15} /> : <Circle size={15} />}
               {isDone ? s.markedDone : s.markDone}
+            </button>
+            <button type="button"
+              onClick={() => { if (!hoiVeTrang(cauHoiVeBuoc('roadmap', lang === 'en'), `/roadmap/${slug}`, lang === 'en')) window.location.assign('/chat'); }}
+              title={lang === 'vi' ? 'Hỏi CuongMini về bước này (bài đọc của bước tự đi kèm)' : 'Ask CuongMini about this step (the step reading is included)'}
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-sm font-semibold transition hover:opacity-90"
+              style={{ borderColor: `${color}66`, color }}>
+              <MessageCircle size={15} aria-hidden /> <span className="hidden sm:inline">{lang === 'vi' ? 'Hỏi CuongMini' : 'Ask CuongMini'}</span>
+              <span className="sr-only sm:hidden">{lang === 'vi' ? 'Hỏi CuongMini về bước này' : 'Ask CuongMini about this step'}</span>
             </button>
             {onNext && (
               <button type="button" onClick={onNext}

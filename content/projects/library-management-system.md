@@ -12,7 +12,7 @@ Bất biến cần phát biểu không phải *"một phiếu mượn mỗi bả
 
 ## Bạn sẽ dựng ra cái gì
 
-- REST API **Spring Boot 3 + Java 17** trên **PostgreSQL**, giao diện **React (Vite)**
+- REST API **Spring Boot 3.4 + Java 21** trên **PostgreSQL**, giao diện **React (Vite)**
 - Hai vai trò: **Thành viên** (tìm sách, mượn, xem phiếu của mình) và **Thủ thư** (nhập sách, quản lý bản sao, nhận trả, xử lý quá hạn)
 - Mô hình **đầu sách ↔ bản sao vật lý** — phần mô hình hoá quan trọng nhất của bài
 - Lõi cho mượn **không mượn trùng bản sao**, chứng minh bằng test đồng thời

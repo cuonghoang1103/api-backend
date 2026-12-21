@@ -46,7 +46,7 @@ redis-cli LPOP q 2          <span class="tok-comment"># 6.2+: pop several at onc
 2) "b"</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">O(1): <code>LPUSH</code> <code>RPUSH</code> <code>LPOP</code> <code>RPOP</code> <code>LLEN</code></span><span class="v">The only operations you should build on. A list with ten million elements pops just as fast as one with ten.</span></div>
-  <div class="kv"><span class="k">O(N): <code>LINDEX</code> <code>LSET</code> <code>LINSERT</code> <code>LREM</code></span><span class="v">These walk from the nearest end. <code>LINDEX q 0</code> is instant; <code>LINDEX q 500000</code> walks half a million nodes while every other client waits.</span></div>
+  <div class="kv"><span class="k">O(N): <code>LINDEX</code> <code>LSET</code> <code>LINSERT</code> <code>LREM</code></span><span class="v">These walk from the nearest end, and cost grows with distance. The two are not equal: <code>LINDEX</code> hops over whole quicklist nodes (measured on Redis 8.2: about 20 µs for the middle of 5 million elements), while <code>LREM q 0 x</code> compares every element (about 0.1 s on the same list, with every other client waiting).</span></div>
   <div class="kv"><span class="k"><code>LRANGE</code> is O(S+N)</span><span class="v">Offset plus count. <code>LRANGE q 0 9</code> is cheap at any list size; <code>LRANGE q 0 -1</code> on a large list is the classic accidental stall (Lesson 1.1).</span></div>
   <div class="kv"><span class="k">No random access, ever</span><span class="v">There is no index. If you need "element number 40,000", a list is the wrong structure — that is what a sorted set does in O(log N).</span></div>
   <div class="kv"><span class="k">Encoding: <code>listpack</code> then <code>quicklist</code></span><span class="v">Small lists are one flat allocation; past <code>list-max-listpack-size</code> (128) they become a linked list of listpacks. Both are O(1) at the ends.</span></div>
@@ -57,10 +57,11 @@ for i in range(1_000_000): print(f'RPUSH big item:{i}')
 " | redis-cli --pipe &gt;/dev/null
 redis-cli OBJECT ENCODING big
 time redis-cli LPOP big &gt;/dev/null
-time redis-cli LINDEX big 500000 &gt;/dev/null</code></pre>
+time redis-cli LREM big 0 khong-co</code></pre>
 <div class="out">"quicklist"
-real	0m0.004s
-real	0m0.031s</div>
+real	0m0.013s
+(integer) 0
+real	0m0.033s</div>
 
 <h3>Blocking pops: the connection waits, the server does not</h3>
 <pre><code><span class="tok-comment"># Terminal 1 — blocks until something arrives, or 30 seconds pass</span>
@@ -145,7 +146,7 @@ OK
   <span class="lc-body"><span class="lc-title">Practice: build a queue and a feed</span><span class="lc-sub">Graded exercises: write a worker loop with <code>BLMOVE</code> and a sweeper, build a capped feed with <code>LPUSH</code> + <code>LTRIM</code>, and classify eight list commands by complexity.</span></span>
 </a>
 
-<div class="pitfall"><strong>Pitfall:</strong> paginating a list with <code>LRANGE key offset offset+19</code>. Page one is instant, page five hundred is not — <code>LRANGE</code> is O(S+N) where S is the start offset, so it walks ten thousand nodes to reach the window and every other client waits while it does. The failure is invisible in development, where nobody scrolls past page three, and appears as unexplained latency spikes correlated with nothing obvious in production. Two fixes, depending on the shape: cap the list with <code>LTRIM</code> so deep pages cannot exist (which is honest — nobody reads page 500 of a feed), or use a sorted set scored by timestamp and paginate with <code>ZRANGEBYSCORE … LIMIT</code>, which is O(log N + count) regardless of depth. The same warning applies to <code>LINDEX</code> with a large index and to <code>LREM</code> on a long list: any list command that is not touching an end is walking the list.</div>
+<div class="pitfall"><strong>Pitfall:</strong> paginating a list with <code>LRANGE key offset offset+19</code>. Page one is the cheapest, and every deeper page costs more — <code>LRANGE</code> is O(S+N) where S is the start offset, so the deeper the page, the more nodes it has to skip before it reaches the window. At offset 10,000 that is still only tens of microseconds on Redis 8.2; at millions deep, requested over and over by crawlers, it adds up, and none of it shows in development, where nobody scrolls past page three. Two fixes, depending on the shape: cap the list with <code>LTRIM</code> so deep pages cannot exist (which is honest — nobody reads page 500 of a feed), or use a sorted set scored by timestamp and paginate with <code>ZRANGEBYSCORE … LIMIT</code>, which is O(log N + count) regardless of depth. The same warning applies to <code>LINDEX</code> with a large index and to <code>LREM</code> on a long list: any list command that is not touching an end is walking the list.</div>
 <p class="note-ct"><strong>Three things to remember.</strong> Lists are O(1) at both ends and O(N) everywhere else — build on <code>LPUSH</code>/<code>RPUSH</code>/<code>LPOP</code>/<code>RPOP</code> and treat <code>LINDEX</code>, <code>LREM</code> and deep <code>LRANGE</code> as latency risks. <code>BLPOP</code> parks the <em>connection</em> without costing the server anything, so give every blocking consumer its own connection. And <code>LPUSH</code> + <code>LTRIM</code> gives you a feed with bounded memory and O(1) reads of page one — while a real job queue needs acknowledgements and retries that lists do not have.</p>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
@@ -192,7 +193,7 @@ redis-cli LPOP q 2          <span class="tok-comment"># 6.2+: lấy ra nhiều p
 2) "b"</div>
 <div class="kv-grid">
   <div class="kv"><span class="k">O(1): <code>LPUSH</code> <code>RPUSH</code> <code>LPOP</code> <code>RPOP</code> <code>LLEN</code></span><span class="v">Đây là những phép duy nhất nên xây lên. Một list mười triệu phần tử lấy ra nhanh y hệt list mười phần tử.</span></div>
-  <div class="kv"><span class="k">O(N): <code>LINDEX</code> <code>LSET</code> <code>LINSERT</code> <code>LREM</code></span><span class="v">Chúng đi bộ từ đầu gần nhất. <code>LINDEX q 0</code> tức thì; <code>LINDEX q 500000</code> đi qua nửa triệu nút trong khi mọi khách khác nằm chờ.</span></div>
+  <div class="kv"><span class="k">O(N): <code>LINDEX</code> <code>LSET</code> <code>LINSERT</code> <code>LREM</code></span><span class="v">Chúng đi bộ từ đầu gần nhất, đi càng xa càng tốn. Nhưng không phải lệnh nào cũng như nhau: <code>LINDEX</code> nhảy qua nguyên từng nút quicklist (đo trên Redis 8.2: khoảng 20 µs để tới giữa 5 triệu phần tử), còn <code>LREM q 0 x</code> phải so từng phần tử một (khoảng 0,1 giây trên cùng list đó, trong khi mọi khách khác nằm chờ).</span></div>
   <div class="kv"><span class="k"><code>LRANGE</code> là O(S+N)</span><span class="v">Vị trí bắt đầu cộng số phần tử. <code>LRANGE q 0 9</code> rẻ ở mọi kích thước; <code>LRANGE q 0 -1</code> trên list lớn là cú treo vô tình kinh điển (Bài 1.1).</span></div>
   <div class="kv"><span class="k">Không bao giờ có truy cập ngẫu nhiên</span><span class="v">Không có chỉ mục. Cần "phần tử thứ 40.000" thì list là cấu trúc sai — đó là việc của sorted set, O(log N).</span></div>
   <div class="kv"><span class="k">Mã hoá: <code>listpack</code> rồi <code>quicklist</code></span><span class="v">List nhỏ là một khối cấp phát phẳng; vượt <code>list-max-listpack-size</code> (128) nó thành danh sách liên kết của các listpack. Cả hai đều O(1) ở hai đầu.</span></div>
@@ -203,10 +204,11 @@ for i in range(1_000_000): print(f'RPUSH big item:{i}')
 " | redis-cli --pipe &gt;/dev/null
 redis-cli OBJECT ENCODING big
 time redis-cli LPOP big &gt;/dev/null
-time redis-cli LINDEX big 500000 &gt;/dev/null</code></pre>
+time redis-cli LREM big 0 khong-co</code></pre>
 <div class="out">"quicklist"
-real	0m0.004s
-real	0m0.031s</div>
+real	0m0.013s
+(integer) 0
+real	0m0.033s</div>
 
 <h3>Lấy ra kiểu chặn: kết nối chờ, máy chủ thì không</h3>
 <pre><code><span class="tok-comment"># Cửa sổ 1 — chặn cho tới khi có gì đó tới, hoặc hết 30 giây</span>
@@ -291,7 +293,7 @@ OK
   <span class="lc-body"><span class="lc-title">Thực hành: dựng một hàng đợi và một dòng</span><span class="lc-sub">Bài chấm điểm: viết vòng lặp worker bằng <code>BLMOVE</code> kèm tiến trình quét, dựng dòng có trần bằng <code>LPUSH</code> + <code>LTRIM</code>, và phân loại tám lệnh list theo độ phức tạp.</span></span>
 </a>
 
-<div class="pitfall"><strong>Cái bẫy:</strong> phân trang một list bằng <code>LRANGE key offset offset+19</code>. Trang một tức thì, trang năm trăm thì không — <code>LRANGE</code> là O(S+N) với S là vị trí bắt đầu, nên nó đi bộ qua mười nghìn nút để tới cửa sổ cần lấy và mọi khách khác nằm chờ suốt lúc đó. Hỏng hóc này vô hình khi phát triển, nơi không ai cuộn quá trang ba, rồi hiện ra ở production dưới dạng những đợt trễ vọt lên không tương quan với bất cứ thứ gì rõ ràng. Hai cách chữa, tuỳ hình dáng bài toán: cắt list bằng <code>LTRIM</code> để trang sâu không thể tồn tại (cách này thành thật — không ai đọc trang 500 của một dòng tin), hoặc dùng sorted set chấm điểm theo mốc thời gian và phân trang bằng <code>ZRANGEBYSCORE … LIMIT</code>, vốn là O(log N + count) bất kể sâu tới đâu. Cảnh báo y hệt áp cho <code>LINDEX</code> với chỉ số lớn và cho <code>LREM</code> trên list dài: bất cứ lệnh list nào không chạm vào một đầu đều đang đi bộ qua list.</div>
+<div class="pitfall"><strong>Cái bẫy:</strong> phân trang một list bằng <code>LRANGE key offset offset+19</code>. Trang một rẻ nhất, trang càng sâu càng tốn — <code>LRANGE</code> là O(S+N) với S là vị trí bắt đầu, nên trang càng sâu thì càng phải nhảy qua nhiều nút mới tới cửa sổ cần lấy. Ở vị trí 10.000, trên Redis 8.2 việc đó vẫn chỉ tốn vài chục micro giây; nhưng ở mức hàng triệu và bị bot gọi đi gọi lại thì chi phí dồn lên, mà lúc phát triển không ai thấy vì chẳng ai cuộn quá trang ba. Hai cách chữa, tuỳ hình dáng bài toán: cắt list bằng <code>LTRIM</code> để trang sâu không thể tồn tại (cách này thành thật — không ai đọc trang 500 của một dòng tin), hoặc dùng sorted set chấm điểm theo mốc thời gian và phân trang bằng <code>ZRANGEBYSCORE … LIMIT</code>, vốn là O(log N + count) bất kể sâu tới đâu. Cảnh báo y hệt áp cho <code>LINDEX</code> với chỉ số lớn và cho <code>LREM</code> trên list dài: bất cứ lệnh list nào không chạm vào một đầu đều đang đi bộ qua list.</div>
 <p class="note-ct"><strong>Ba điều cần nhớ.</strong> List là O(1) ở hai đầu và O(N) ở mọi chỗ khác — hãy xây trên <code>LPUSH</code>/<code>RPUSH</code>/<code>LPOP</code>/<code>RPOP</code> và coi <code>LINDEX</code>, <code>LREM</code> cùng <code>LRANGE</code> sâu là rủi ro độ trễ. <code>BLPOP</code> đỗ <em>kết nối</em> lại mà không tốn gì của máy chủ, nên hãy cho mỗi bên tiêu thụ chặn một kết nối riêng. Và <code>LPUSH</code> + <code>LTRIM</code> cho bạn một dòng tin có bộ nhớ bị chặn trên và đọc trang một trong O(1) — trong khi một hàng đợi việc thật cần xác nhận và thử lại, thứ mà list không có.</p>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
@@ -390,7 +392,7 @@ redis-cli MEMORY USAGE s3</code></pre>
   <div class="lz-layer"><span class="lz-lname">listpack</span><span class="lz-lnote">Redis 7.2+. Small sets with non-integer members: one flat, contiguous allocation, scanned linearly. Bounded by <code>set-max-listpack-entries</code> (128) and <code>set-max-listpack-value</code> (64 bytes). Linear scan, but on 128 items inside one cache line-friendly block that is faster than chasing pointers.</span></div>
   <div class="lz-layer"><span class="lz-lname">hashtable</span><span class="lz-lnote">The general case: a real hash table with one <code>dictEntry</code> plus one <code>robj</code> per member. True O(1), and roughly <strong>60–90 bytes per member</strong> of overhead <em>before</em> your data. This is why 600 short members cost 39 KB while five integers cost 120 bytes.</span></div>
 </div>
-<div class="callout warn"><strong>The conversion is one-way and permanent.</strong> Push a set past its threshold and it becomes a hashtable; delete members back down to three and it <em>stays</em> a hashtable, because Redis never converts back. If you have a million sets that each briefly held 200 members, you are paying hashtable overhead on all of them forever. The fix is not tuning the thresholds up (that makes lookups linear on big sets) — it is <code>DEL</code> plus rebuild if a set genuinely shrank for good, or accepting the cost.</div>
+<div class="callout warn"><strong>The conversion is one-way while the server runs.</strong> Push a set past its threshold and it becomes a hashtable; delete members back down to three and it <em>stays</em> a hashtable, because Redis does not convert back when you remove members. If you have a million sets that each briefly held 200 members, you keep paying hashtable overhead on all of them. The one thing that does reset it is loading from an RDB file: after a restart, that same 3-member set comes back as a <code>listpack</code> (checked on Redis 8.2). The fix is not tuning the thresholds up (that makes lookups linear on big sets) — it is <code>DEL</code> plus rebuild if a set genuinely shrank for good, or accepting the cost.</div>
 
 <h3>SMEMBERS is the trap; SSCAN is the way out</h3>
 <pre><code class="language-python">redis-cli DEL huge &gt;/dev/null
@@ -506,7 +508,7 @@ redis-cli SINTER tag:redis tag:docker</code></pre>
   <span class="lc-body"><span class="lc-title">Practice: tags, permissions and idempotency</span><span class="lc-sub">Graded exercises: build tag search with <code>SINTER</code>, write an idempotency check that cannot grow without bound, and replace an <code>SMEMBERS</code> loop with <code>SSCAN</code>.</span></span>
 </a>
 
-<p class="note-ct"><strong>Three things to remember.</strong> <code>SISMEMBER</code> is O(1) at any size and <code>SMEMBERS</code> is O(N) that blocks the whole server — the first is the reason to use a set, the second is the reason people get burned by one. Encoding decides memory: an <code>intset</code> costs ~8 bytes per member and a <code>hashtable</code> costs 60–90, the conversion happens silently at the threshold, and it never converts back. And set algebra belongs in Redis, not in your application — <code>SINTER</code> iterates the smallest set, <code>SINTERCARD … LIMIT 1</code> answers yes/no without computing the answer, and the <code>…STORE</code> variants keep large results off the wire at the price of a key with no TTL.</p>
+<p class="note-ct"><strong>Three things to remember.</strong> <code>SISMEMBER</code> is O(1) at any size and <code>SMEMBERS</code> is O(N) that blocks the whole server — the first is the reason to use a set, the second is the reason people get burned by one. Encoding decides memory: an <code>intset</code> costs ~8 bytes per member and a <code>hashtable</code> costs 60–90, the conversion happens silently at the threshold, and removing members does not convert it back. And set algebra belongs in Redis, not in your application — <code>SINTER</code> iterates the smallest set, <code>SINTERCARD … LIMIT 1</code> answers yes/no without computing the answer, and the <code>…STORE</code> variants keep large results off the wire at the price of a key with no TTL.</p>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">SISMEMBER</span><span class="v">Tests membership in O(1) at any size — the whole reason sets exist.</span></div>
@@ -579,7 +581,7 @@ redis-cli MEMORY USAGE s3</code></pre>
   <div class="lz-layer"><span class="lz-lname">listpack</span><span class="lz-lnote">Redis 7.2+. Set nhỏ có phần tử không phải số: một khối cấp phát phẳng, liền mạch, quét tuyến tính. Bị chặn bởi <code>set-max-listpack-entries</code> (128) và <code>set-max-listpack-value</code> (64 byte). Quét tuyến tính đấy, nhưng trên 128 mục nằm gọn trong một khối thân thiện với cache thì vẫn nhanh hơn đuổi theo con trỏ.</span></div>
   <div class="lz-layer"><span class="lz-lname">hashtable</span><span class="lz-lnote">Trường hợp tổng quát: một bảng băm thật, mỗi phần tử một <code>dictEntry</code> cộng một <code>robj</code>. O(1) thật sự, và tốn khoảng <strong>60–90 byte mỗi phần tử</strong> chi phí phụ <em>trước khi</em> tính dữ liệu của bạn. Đó là vì sao 600 phần tử ngắn tốn 39 KB trong khi năm số nguyên tốn 120 byte.</span></div>
 </div>
-<div class="callout warn"><strong>Việc chuyển kiểu là một chiều và vĩnh viễn.</strong> Đẩy một set vượt ngưỡng thì nó thành hashtable; xoá bớt phần tử xuống còn ba thì nó <em>vẫn</em> là hashtable, vì Redis không bao giờ chuyển ngược. Nếu bạn có một triệu set mà mỗi cái từng thoáng chứa 200 phần tử, bạn đang trả chi phí hashtable cho tất cả chúng mãi mãi. Cách chữa không phải nâng ngưỡng lên (làm vậy khiến tra cứu trên set lớn thành tuyến tính) — mà là <code>DEL</code> rồi dựng lại nếu set thật sự đã co lại lâu dài, hoặc chấp nhận cái giá.</div>
+<div class="callout warn"><strong>Trong lúc máy chủ chạy, việc chuyển kiểu chỉ đi một chiều.</strong> Đẩy một set vượt ngưỡng thì nó thành hashtable; xoá bớt phần tử xuống còn ba thì nó <em>vẫn</em> là hashtable, vì Redis không chuyển ngược khi bạn xoá bớt phần tử. Nếu bạn có một triệu set mà mỗi cái từng thoáng chứa 200 phần tử, bạn vẫn đang trả chi phí hashtable cho tất cả chúng. Chỉ có việc nạp lại từ tệp RDB mới đặt lại kiểu: sau khi khởi động lại, chính cái set 3 phần tử đó quay về <code>listpack</code> (đã thử trên Redis 8.2). Cách chữa không phải nâng ngưỡng lên (làm vậy khiến tra cứu trên set lớn thành tuyến tính) — mà là <code>DEL</code> rồi dựng lại nếu set thật sự đã co lại lâu dài, hoặc chấp nhận cái giá.</div>
 
 <h3>SMEMBERS là cái bẫy; SSCAN là lối ra</h3>
 <pre><code class="language-python">redis-cli DEL huge &gt;/dev/null
@@ -695,7 +697,7 @@ redis-cli SINTER tag:redis tag:docker</code></pre>
   <span class="lc-body"><span class="lc-title">Thực hành: thẻ, quyền và chống trùng</span><span class="lc-sub">Bài chấm điểm: dựng tìm-kiếm-theo-thẻ bằng <code>SINTER</code>, viết một phép chống trùng không thể phình vô hạn, và thay một vòng lặp <code>SMEMBERS</code> bằng <code>SSCAN</code>.</span></span>
 </a>
 
-<p class="note-ct"><strong>Ba điều cần nhớ.</strong> <code>SISMEMBER</code> là O(1) ở mọi kích thước còn <code>SMEMBERS</code> là O(N) chặn cả máy chủ — cái đầu là lý do để dùng set, cái sau là lý do người ta bỏng tay vì set. Kiểu mã hoá quyết định bộ nhớ: <code>intset</code> tốn ~8 byte mỗi phần tử còn <code>hashtable</code> tốn 60–90, việc chuyển kiểu xảy ra âm thầm ở ngưỡng, và không bao giờ chuyển ngược. Và đại số tập hợp thuộc về Redis chứ không thuộc về ứng dụng của bạn — <code>SINTER</code> duyệt set nhỏ nhất, <code>SINTERCARD … LIMIT 1</code> trả lời có/không mà không cần tính ra đáp án, còn các biến thể <code>…STORE</code> giữ kết quả lớn khỏi đường truyền với cái giá là một khoá không có TTL.</p>
+<p class="note-ct"><strong>Ba điều cần nhớ.</strong> <code>SISMEMBER</code> là O(1) ở mọi kích thước còn <code>SMEMBERS</code> là O(N) chặn cả máy chủ — cái đầu là lý do để dùng set, cái sau là lý do người ta bỏng tay vì set. Kiểu mã hoá quyết định bộ nhớ: <code>intset</code> tốn ~8 byte mỗi phần tử còn <code>hashtable</code> tốn 60–90, việc chuyển kiểu xảy ra âm thầm ở ngưỡng, và xoá bớt phần tử không làm nó chuyển ngược. Và đại số tập hợp thuộc về Redis chứ không thuộc về ứng dụng của bạn — <code>SINTER</code> duyệt set nhỏ nhất, <code>SINTERCARD … LIMIT 1</code> trả lời có/không mà không cần tính ra đáp án, còn các biến thể <code>…STORE</code> giữ kết quả lớn khỏi đường truyền với cái giá là một khoá không có TTL.</p>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">SISMEMBER</span><span class="v">Kiểm tra thành viên trong O(1) ở mọi kích thước — toàn bộ lý do set tồn tại.</span></div>
@@ -1244,7 +1246,7 @@ redis-cli ZLEXCOUNT ac "[ha" "[ha\\xff"</code></pre>
 2) "hai phong"
 3) "hanoi"
 (integer) 3</div>
-<div class="pitfall"><strong>Pitfall:</strong> <code>ZRANGEBYLEX</code> silently returns nonsense the moment the scores are not all identical. The skip list is ordered by <em>(score, member)</em>, so a lex range is only a contiguous slice when every score is equal — otherwise Redis walks the structure in score order and the "range" you get back is whatever happened to fall between two positions. There is no error and no warning; you get a plausible-looking wrong answer. Add one autocomplete entry with score 1 instead of 0 and the results quietly break for every prefix. Two other details that bite: the prefix upper bound is the prefix plus <code>\\xff</code> (the highest byte), and comparison is byte-wise, so "Hanoi" and "hanoi" are far apart and Vietnamese diacritics sort after every ASCII letter. Normalise to lowercase, strip diacritics into the member, and keep the display form elsewhere — <code>0 "hanoi:Hà Nội"</code> is the usual trick.</div>
+<div class="pitfall"><strong>Pitfall:</strong> <code>ZRANGEBYLEX</code> silently returns nonsense the moment the scores are not all identical. The skip list is ordered by <em>(score, member)</em>, so a lex range is only a contiguous slice when every score is equal — otherwise Redis walks the structure in score order and the "range" you get back is whatever happened to fall between two positions. There is no error and no warning; you get a plausible-looking wrong answer. Add <code>"da nang"</code> with score 1 to the set above and the prefix <code>ha</code> returns <em>nothing</em>, although all three names are still there. Which prefixes break depends on where the odd entry lands: some still look right, which makes it harder to notice. Two other details that bite: the prefix upper bound is the prefix plus <code>\\xff</code> (the highest byte), and comparison is byte-wise, so "Hanoi" and "hanoi" are far apart and Vietnamese diacritics sort after every ASCII letter. Normalise to lowercase, strip diacritics into the member, and keep the display form elsewhere — <code>0 "hanoi:Hà Nội"</code> is the usual trick.</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/develop/data-types/sorted-sets/" target="_blank" rel="noopener">
   <span class="lc-ico">🏆</span>
@@ -1402,7 +1404,7 @@ redis-cli ZLEXCOUNT ac "[ha" "[ha\\xff"</code></pre>
 2) "hai phong"
 3) "hanoi"
 (integer) 3</div>
-<div class="pitfall"><strong>Cái bẫy:</strong> <code>ZRANGEBYLEX</code> âm thầm trả về thứ vô nghĩa ngay khi các điểm không còn giống hệt nhau. Skip list sắp theo <em>(điểm, phần tử)</em>, nên một khoảng từ điển chỉ là một lát cắt liền mạch khi mọi điểm bằng nhau — nếu không thì Redis đi qua cấu trúc theo thứ tự điểm và cái "khoảng" bạn nhận về là bất cứ thứ gì tình cờ rơi vào giữa hai vị trí. Không có lỗi và không có cảnh báo; bạn nhận một câu trả lời sai trông rất có lý. Chỉ cần thêm một mục gợi ý gõ với điểm 1 thay vì 0 là kết quả lặng lẽ hỏng cho mọi tiền tố. Hai chi tiết nữa cũng cắn: đầu mút trên của tiền tố là chính tiền tố cộng <code>\\xff</code> (byte lớn nhất), và phép so sánh là theo byte, nên "Hanoi" và "hanoi" nằm cách xa nhau còn dấu tiếng Việt xếp sau mọi chữ cái ASCII. Hãy chuẩn hoá về chữ thường, bỏ dấu để đưa vào phần tử, và giữ dạng hiển thị ở chỗ khác — <code>0 "hanoi:Hà Nội"</code> là mẹo thường dùng.</div>
+<div class="pitfall"><strong>Cái bẫy:</strong> <code>ZRANGEBYLEX</code> âm thầm trả về thứ vô nghĩa ngay khi các điểm không còn giống hệt nhau. Skip list sắp theo <em>(điểm, phần tử)</em>, nên một khoảng từ điển chỉ là một lát cắt liền mạch khi mọi điểm bằng nhau — nếu không thì Redis đi qua cấu trúc theo thứ tự điểm và cái "khoảng" bạn nhận về là bất cứ thứ gì tình cờ rơi vào giữa hai vị trí. Không có lỗi và không có cảnh báo; bạn nhận một câu trả lời sai trông rất có lý. Chỉ cần thêm <code>"da nang"</code> với điểm 1 vào set ở trên là tiền tố <code>ha</code> không trả về <em>gì cả</em>, dù ba cái tên vẫn còn nguyên. Tiền tố nào hỏng còn tuỳ mục lệch điểm rơi vào đâu: có tiền tố vẫn trông đúng, nên lại càng khó nhận ra. Hai chi tiết nữa cũng cắn: đầu mút trên của tiền tố là chính tiền tố cộng <code>\\xff</code> (byte lớn nhất), và phép so sánh là theo byte, nên "Hanoi" và "hanoi" nằm cách xa nhau còn dấu tiếng Việt xếp sau mọi chữ cái ASCII. Hãy chuẩn hoá về chữ thường, bỏ dấu để đưa vào phần tử, và giữ dạng hiển thị ở chỗ khác — <code>0 "hanoi:Hà Nội"</code> là mẹo thường dùng.</div>
 
 <a class="link-card" href="https://redis.io/docs/latest/develop/data-types/sorted-sets/" target="_blank" rel="noopener">
   <span class="lc-ico">🏆</span>
@@ -1720,13 +1722,13 @@ zset
 <span class="eyebrow">Chapter 4 · Quiz</span>
 <h2>Check what stuck</h2>
 <p class="lead">Eight questions on the three collection types. Four of them are complexity questions — and in a single-threaded server, a complexity mistake is not a slow query, it is an outage that arrives three months after you shipped it.</p>
-<div class="callout ok">Aim for 7/8. The four that matter most: which list commands are O(N) (4.1), why a set's encoding never converts back (4.2), what <code>ZADD GT</code> replaces (4.3), and the one condition <code>ZRANGEBYLEX</code> needs to be meaningful (4.4).</div>
+<div class="callout ok">Aim for 7/8. The four that matter most: which list commands are O(N) (4.1), why removing members does not convert a set's encoding back (4.2), what <code>ZADD GT</code> replaces (4.3), and the one condition <code>ZRANGEBYLEX</code> needs to be meaningful (4.4).</div>
 </div>
 <div class="ml-vi">
 <span class="eyebrow">Chương 4 · Trắc nghiệm</span>
 <h2>Kiểm lại xem đọng được gì</h2>
 <p class="lead">Tám câu về ba kiểu tập hợp. Bốn câu trong đó là câu hỏi về độ phức tạp — và trên một máy chủ đơn luồng, sai lầm về độ phức tạp không phải một truy vấn chậm, nó là một sự cố ập tới ba tháng sau ngày bạn đưa mã lên chạy.</p>
-<div class="callout ok">Nhắm 7/8. Bốn câu quan trọng nhất: lệnh list nào là O(N) (4.1), vì sao kiểu mã hoá của set không bao giờ chuyển ngược (4.2), <code>ZADD GT</code> thay thế cho cái gì (4.3), và điều kiện duy nhất để <code>ZRANGEBYLEX</code> có nghĩa (4.4).</div>
+<div class="callout ok">Nhắm 7/8. Bốn câu quan trọng nhất: lệnh list nào là O(N) (4.1), vì sao xoá bớt phần tử không làm kiểu mã hoá của set chuyển ngược (4.2), <code>ZADD GT</code> thay thế cho cái gì (4.3), và điều kiện duy nhất để <code>ZRANGEBYLEX</code> có nghĩa (4.4).</div>
 </div>
 `,
       quiz: {
@@ -1735,89 +1737,97 @@ zset
           {
             question: 'A list holds 5 million elements. Which of these commands is the one that will stall the whole server?|||Một list chứa 5 triệu phần tử. Lệnh nào trong số này là lệnh sẽ làm treo cả máy chủ?',
             options: [
-              'LPUSH mylist x — pushing is O(1) but the list has to be reallocated|||LPUSH mylist x — đẩy vào là O(1) nhưng list phải được cấp phát lại',
-              'LLEN mylist — counting 5 million elements takes 5 million steps|||LLEN mylist — đếm 5 triệu phần tử tốn 5 triệu bước',
-              'LINDEX mylist 2500000 — it walks from the nearest end, so half the list|||LINDEX mylist 2500000 — nó đi bộ từ đầu gần nhất, tức là nửa cái list',
-              'RPOP mylist — popping from the tail requires traversing to the tail|||RPOP mylist — lấy ra từ đuôi thì phải đi hết tới đuôi',
+              'LPUSH mylist 10 to push an element to the list head|||LPUSH mylist 10 để chèn thêm phần tử vào đầu list',
+              'LLEN mylist to return the count of 5 million list elements|||LLEN mylist để trả về tổng số 5 triệu phần tử trong list',
+              'LREM mylist 0 x to delete each element that equals x|||LREM mylist 0 x để xoá các phần tử có giá trị x',
+              'RPOP mylist 2 to remove 2 elements from the list tail|||RPOP mylist 2 để lấy ra 2 phần tử cuối ở đuôi list',
             ],
             correctIndex: 2,
+            explanation: 'LREM has no index to look up x, so it compares all 5 million elements on the single thread. Measured on Redis 8.2 it took about 0.1 second, and nobody else is served meanwhile. If you often delete by value, a set or a sorted set fits better. LPUSH at the head and RPOP of 2 elements at the tail work only at the two ends, so list length does not matter, and LLEN is O(1) because Redis stores the length directly.|||LREM không có chỉ mục nào để tra x, nên nó phải so đủ 5 triệu phần tử trên luồng duy nhất. Đo trên Redis 8.2 mất khoảng 0,1 giây, trong lúc đó mọi khách khác phải chờ. Nếu hay phải xoá theo giá trị, set hoặc sorted set hợp hơn. LPUSH ở đầu list và RPOP lấy 2 phần tử ở đuôi chỉ làm việc ở hai đầu nên không phụ thuộc list dài bao nhiêu, còn LLEN là O(1) vì Redis lưu sẵn độ dài của list.',
             points: 1,
           },
           {
             question: 'Twenty workers call `BLPOP jobs 0`. What is actually blocked while they wait?|||Hai mươi worker cùng gọi `BLPOP jobs 0`. Trong lúc chúng chờ thì cái gì thật sự bị chặn?',
             options: [
-              'The whole server — Redis is single-threaded, so a blocking command blocks everything|||Cả máy chủ — Redis đơn luồng, nên một lệnh chặn sẽ chặn mọi thứ',
-              'Only those twenty connections; the server registers them against the key and keeps serving everyone else at full speed|||Chỉ hai mươi kết nối đó; máy chủ ghi tên chúng vào khoá rồi vẫn phục vụ mọi người khác với tốc độ đầy đủ',
-              'Nothing — BLPOP polls the key every 100ms from the client side|||Không gì cả — BLPOP hỏi vòng cái khoá mỗi 100ms từ phía khách',
-              'The key — no other client can write to `jobs` until a pop returns|||Cái khoá — không khách nào khác ghi được vào `jobs` cho tới khi có một lượt lấy ra xong',
+              'The single Redis server thread, pausing requests from other clients|||Cả luồng đơn của máy chủ Redis, làm dừng yêu cầu từ mọi khách khác',
+              'Those client connections, leaving other clients free to proceed|||Các kết nối khách đó, còn những khách khác vẫn chạy bình thường',
+              'No client connection, because clients poll the key in a loop|||Không kết nối nào, vì phía khách liên tục hỏi vòng lại khoá',
+              'Write commands on the key, pausing new pushes until a pop finishes|||Các lệnh ghi vào khoá list, làm dừng lệnh đẩy tới khi lấy ra xong',
             ],
             correctIndex: 1,
+            explanation: 'BLPOP parks only the waiting client connections by registering them against the key, so the server keeps serving other clients at full speed without polling or burning CPU. Each blocking consumer needs its own connection, and using a finite timeout in a loop is safer than 0 behind proxies. It does not freeze the server thread, does not poll from the client, and does not block writes—an RPUSH or LPUSH wakes the oldest waiter in FIFO order.|||BLPOP chỉ đỗ lại các kết nối khách đang chờ bằng cách ghi tên chúng vào khoá, nên máy chủ vẫn phục vụ mọi khách khác với tốc độ đầy đủ mà không hỏi vòng hay tốn CPU. Mỗi bên tiêu thụ chặn cần kết nối riêng, và hạn chờ hữu hạn trong vòng lặp an toàn hơn số 0 khi đứng sau proxy. Lệnh không làm đứng luồng đơn của máy chủ, không tự hỏi vòng từ phía khách và không chặn lệnh ghi—chính lệnh đẩy vào sẽ đánh thức khách chờ lâu nhất theo thứ tự FIFO.',
             points: 1,
           },
           {
-            question: 'Why does the reliable-queue pattern use `LMOVE queue processing:w1` instead of a plain `LPOP queue`?|||Vì sao khuôn hàng-đợi-tin-cậy dùng `LMOVE queue processing:w1` thay vì một lệnh `LPOP queue` bình thường?',
+            question: 'Why does the reliable-queue pattern use `LMOVE queue processing:w1 LEFT RIGHT` instead of a plain `LPOP queue`?|||Vì sao khuôn hàng-đợi-tin-cậy dùng `LMOVE queue processing:w1 LEFT RIGHT` thay vì một lệnh `LPOP queue` bình thường?',
             options: [
-              'LMOVE is faster — one command instead of a pop plus a push|||LMOVE nhanh hơn — một lệnh thay vì một lượt lấy ra cộng một lượt đẩy vào',
-              'LPOP is not atomic when several workers call it at the same time|||LPOP không nguyên tử khi nhiều worker cùng gọi một lúc',
-              'LMOVE lets several workers share one job so it gets done twice for safety|||LMOVE cho phép nhiều worker chia nhau một việc để nó được làm hai lần cho chắc',
-              'If the worker dies after an LPOP the job is gone forever; with LMOVE it is still visible in the processing list and a sweeper can requeue it|||Nếu worker chết sau LPOP thì việc mất luôn; với LMOVE nó vẫn nằm thấy được trong list xử lý và một tiến trình quét có thể đẩy nó lại',
+              'It blocks the worker until a new job arrives on an empty queue|||Nó chặn worker chờ cho tới khi có việc mới đến lúc hàng đợi rỗng',
+              'It keeps dequeuing atomic when many workers pull concurrently|||Nó giữ việc lấy ra có tính nguyên tử khi nhiều worker gọi cùng lúc',
+              'It copies the job so multiple workers process it in parallel|||Nó sao chép việc để nhiều worker cùng chạy song song tăng an toàn',
+              'It keeps the job in a separate list if the worker crashes|||Nó giữ việc trong một list riêng nếu worker bị sập giữa chừng',
             ],
             correctIndex: 3,
+            explanation: 'With LPOP, a worker crash right after popping loses the job permanently from Redis. LMOVE atomically moves the item into the worker\'s processing list so it stays visible for a sweeper to requeue if stalled, and the worker removes it with LREM when done. LMOVE does not block on an empty queue (that is BLMOVE), plain LPOP is already atomic under concurrent workers, and LMOVE moves rather than copies the job.|||Với LPOP, nếu worker sập ngay sau khi lấy việc ra thì phần tử đó biến mất khỏi Redis và không bao giờ được chạy xong. LMOVE chuyển nguyên tử việc sang list xử lý riêng của worker để nó vẫn nhìn thấy được cho tiến trình quét đẩy lại khi bị kẹt, rồi worker mới dùng LREM gỡ ra khi xong. LMOVE không chặn lúc hàng đợi rỗng (đó là BLMOVE), bản thân LPOP vốn đã nguyên tử khi nhiều worker cùng gọi, và LMOVE di chuyển chứ không sao chép việc.',
             points: 1,
           },
           {
             question: 'You run `SADD seen evt_1 evt_2 evt_1` on an empty set. What does it return, and what makes that return value useful?|||Bạn chạy `SADD seen evt_1 evt_2 evt_1` lên một set rỗng. Nó trả về gì, và điều gì làm giá trị trả về đó hữu ích?',
             options: [
-              '2 — it counts only members that were NEW, so the return value is a free "have I seen this before?" check|||2 — nó chỉ đếm những phần tử MỚI, nên giá trị trả về là một phép kiểm "đã thấy cái này chưa?" miễn phí',
-              '3 — it counts the arguments you sent, which is how you verify the command arrived intact|||3 — nó đếm số tham số bạn gửi lên, đó là cách bạn xác minh lệnh tới nơi nguyên vẹn',
-              '1 — it returns 1 for success and 0 for failure, like SET|||1 — nó trả 1 nếu thành công và 0 nếu thất bại, giống SET',
-              'An error — SADD rejects duplicate members in the same call|||Một lỗi — SADD từ chối phần tử trùng nhau trong cùng một lời gọi',
+              '2, which lets you tell new items from repeats in one call|||2, giúp bạn nhận biết phần tử mới hay trùng trong một lệnh',
+              '3, which confirms that all sent arguments arrived at the server|||3, giúp bạn xác nhận mọi tham số gửi lên đều tới đúng máy chủ',
+              '1, which works as a boolean flag signaling a successful write|||1, giúp bạn biết lệnh ghi đã chạy thành công giống cờ đúng sai',
+              'An error, which flags duplicate items sent in a single command|||Một lỗi, giúp bạn chặn sớm phần tử bị trùng trong cùng một lệnh',
             ],
             correctIndex: 0,
+            explanation: 'SADD returns the count of newly added members rather than the number of arguments passed. Because evt_1 appears twice, only two distinct members are added, giving you a free single-command deduplication check without reading first. It does not count total input arguments, does not act as a 1-or-0 success flag, and does not return an error on duplicate members—it simply ignores duplicates.|||SADD trả về số phần tử thật sự được thêm mới, không phải số tham số bạn gửi lên. Vì evt_1 xuất hiện hai lần nên có 2 phần tử mới được thêm, tạo ra phép kiểm tra chống trùng miễn phí gói gọn trong một lệnh mà không cần đọc trước. Lệnh không đếm tổng số tham số gửi lên, không hoạt động như cờ đúng sai 1 hay 0, và không báo lỗi khi có phần tử trùng mà chỉ bỏ qua phần trùng.',
             points: 1,
           },
           {
             question: 'A set grows past 128 members and becomes a `hashtable`. You then remove members until only 3 are left. What is its encoding now?|||Một set vượt quá 128 phần tử và thành `hashtable`. Sau đó bạn xoá bớt tới khi chỉ còn 3 phần tử. Giờ kiểu mã hoá của nó là gì?',
             options: [
-              'listpack — Redis re-encodes on every write and picks the cheapest form|||listpack — Redis mã hoá lại ở mỗi lần ghi và chọn dạng rẻ nhất',
-              'intset — a 3-member set always uses the cheapest encoding available|||intset — một set 3 phần tử luôn dùng kiểu mã hoá rẻ nhất có được',
-              'listpack, but only after the next background rehash cycle|||listpack, nhưng chỉ sau chu kỳ băm lại chạy nền tiếp theo',
-              'hashtable — the conversion is one-way and permanent, so a million briefly-large sets pay hashtable overhead forever|||hashtable — việc chuyển kiểu là một chiều và vĩnh viễn, nên một triệu set từng thoáng lớn sẽ trả chi phí hashtable mãi mãi',
+              '`listpack`, because Redis converts a `hashtable` on deletes|||`listpack`, vì Redis mã hoá lại `hashtable` sau mỗi lượt xoá',
+              '`intset`, because tiny sets pick the most compact encoding|||`intset`, vì set rất nhỏ sẽ đổi sang kiểu mã hoá gọn nhất',
+              '`listpack`, because background rehash compacts a `hashtable`|||`listpack`, vì chu kỳ băm lại chạy nền sẽ thu gọn `hashtable`',
+              '`hashtable`, because Redis encoding upgrades do not convert back|||`hashtable`, vì việc nâng kiểu mã hoá ở Redis không chuyển ngược',
             ],
             correctIndex: 3,
+            explanation: 'While the server runs, encoding upgrades are one-way, so once a set exceeds set-max-listpack-entries (128) and becomes a hashtable it stays a hashtable even after shrinking to 3 members. Many briefly-large sets keep paying hashtable overhead (~60-90 bytes per member) until you DEL and rebuild them, or the server reloads them from an RDB file. Redis does not convert downward on deletes, does not switch back to intset (which also requires integer-only members), and background rehashing only resizes hash buckets.|||Trong lúc máy chủ chạy, việc chuyển kiểu mã hoá chỉ đi một chiều, nên một set đã vượt ngưỡng 128 phần tử để thành hashtable sẽ giữ nguyên kiểu đó ngay cả khi chỉ còn 3 phần tử. Nhiều set từng thoáng lớn vẫn trả chi phí bộ nhớ hashtable (~60-90 byte mỗi phần tử) cho tới khi bạn DEL rồi dựng lại, hoặc máy chủ nạp lại từ tệp RDB. Redis không mã hoá lại xuống dạng nhỏ sau khi xoá, không tự đổi sang intset (vốn cũng đòi mọi phần tử là số nguyên), còn băm lại chạy nền chỉ đổi cỡ bảng băm chứ không đưa về listpack.',
             points: 1,
           },
           {
             question: 'Two app servers finish a game at the same instant and both want to record a high score. What does `ZADD board GT CH <score> <player>` remove the need for?|||Hai máy chủ ứng dụng cùng kết thúc một ván ở đúng một khoảnh khắc và cả hai đều muốn ghi lại điểm cao. `ZADD board GT CH <điểm> <người chơi>` gỡ bỏ nhu cầu dùng cái gì?',
             options: [
-              'The TTL on the leaderboard key — GT keeps it alive automatically|||TTL trên khoá bảng xếp hạng — GT tự động giữ nó sống',
-              'A read-compare-write cycle in the application, which races: both servers read the old score, both decide theirs is higher, and the LOWER one wins because it wrote last|||Một chu trình đọc-so-ghi trong ứng dụng, vốn có đua: cả hai máy chủ đọc điểm cũ, cả hai kết luận điểm mình cao hơn, và bên THẤP hơn thắng vì nó ghi sau',
-              'The sorted set itself — GT lets you use a plain string key instead|||Chính cái sorted set — GT cho phép bạn dùng một khoá chuỗi thường thay thế',
-              'The need to trim the leaderboard, since GT never adds new members|||Nhu cầu cắt bớt bảng xếp hạng, vì GT không bao giờ thêm phần tử mới',
+              'A follow-up trim command to cap the board size after each write|||Một lệnh cắt bớt đi kèm để chặn kích thước bảng sau mỗi lần ghi',
+              'A client-side read-compare-write loop that races on updates|||Một chu trình đọc-so-ghi phía khách dễ bị đua khi cập nhật',
+              'A separate check to stop new players from being inserted|||Một phép kiểm tra riêng để chặn người mới được thêm vào',
+              'A manual tie-breaking step when two players have equal scores|||Một bước phân định thủ công khi hai người chơi bằng điểm nhau',
             ],
             correctIndex: 1,
+            explanation: 'Without GT, recording a high score requires ZSCORE, comparing in the app, then ZADD—two servers can read the same old score, both decide theirs is higher, and the lower score wins if it writes last. GT moves the comparison into Redis\'s single thread without WATCH, Lua, or retries, while CH makes the return value count updates too. GT does not cap leaderboard size (use ZREMRANGEBYRANK), does not block inserting new players (that is XX), and does not alter alphabetical tie-breaking.|||Nếu không có GT, ghi điểm cao phải gọi ZSCORE, so sánh trong ứng dụng rồi ZADD—hai máy chủ có thể cùng đọc một điểm cũ, cùng thấy điểm mình cao hơn rồi bên thấp hơn thắng vì ghi sau. GT đưa phép so sánh vào luồng đơn của Redis mà không cần WATCH, Lua hay thử lại, còn CH giúp giá trị trả về đếm cả lượt cập nhật. GT không cắt bớt bảng (phải dùng ZREMRANGEBYRANK), không chặn thêm người mới (đó là cờ XX), và không đổi luật phân định bằng điểm theo tên phần tử.',
             points: 1,
           },
           {
             question: 'You store a 64-bit snowflake ID as a sorted-set score. What happens?|||Bạn lưu một ID snowflake 64 bit làm điểm số của sorted set. Chuyện gì xảy ra?',
             options: [
-              'Redis returns an error — scores must fit in a 32-bit integer|||Redis trả về lỗi — điểm số phải vừa trong một số nguyên 32 bit',
-              'It works exactly — Redis stores scores as 64-bit integers when they have no fractional part|||Nó chạy chính xác — Redis lưu điểm dạng số nguyên 64 bit khi chúng không có phần thập phân',
-              'It is silently rounded: scores are IEEE-754 doubles, exact only to 2^53, so two different IDs can collapse onto the same score with no error and no warning|||Nó bị làm tròn âm thầm: điểm là double IEEE-754, chỉ chính xác tới 2^53, nên hai ID khác nhau có thể sập vào cùng một điểm mà không lỗi, không cảnh báo',
-              'The ID is stored as a string, so it sorts lexicographically instead of numerically|||ID được lưu dạng chuỗi, nên nó sắp theo thứ tự từ điển thay vì theo số',
+              'Redis returns an error because scores fit in 32-bit integers|||Redis trả về lỗi vì điểm số phải vừa trong số nguyên 32 bit',
+              'Redis stores it with full accuracy as a signed 64-bit integer|||Redis lưu chính xác trọn vẹn dưới dạng số nguyên có dấu 64 bit',
+              'Redis silently rounds it to an IEEE-754 double without any error|||Redis làm tròn âm thầm thành số thực double IEEE-754 không báo lỗi',
+              'Redis stores it as a string and sorts it lexicographically|||Redis lưu nó dưới dạng chuỗi rồi sắp xếp theo thứ tự từ điển',
             ],
             correctIndex: 2,
+            explanation: 'Sorted-set scores are IEEE-754 doubles, which represent integers exactly only up to 2^53. A 64-bit snowflake ID is silently rounded with no error or warning, so two different IDs can collapse onto the same score; store large IDs in the member and use millisecond timestamps or smaller numbers as scores. Redis does not reject values above 32 bits, does not store scores as exact 64-bit integers, and does not treat scores as lexicographically sorted strings.|||Điểm của sorted set là số thực double IEEE-754, chỉ biểu diễn chính xác số nguyên tới 2^53. Một ID snowflake 64 bit sẽ bị làm tròn âm thầm mà không báo lỗi hay cảnh báo, khiến hai ID khác nhau có thể sập vào cùng một điểm; hãy đặt ID lớn vào phần tử và dùng mốc thời gian mili giây hoặc số nhỏ hơn làm điểm. Redis không báo lỗi khi vượt 32 bit, không lưu điểm bằng số nguyên 64 bit chính xác, và không lưu điểm dạng chuỗi sắp theo thứ tự từ điển.',
             points: 1,
           },
           {
             question: 'Your autocomplete uses `ZRANGE ac "[ha" "[ha\\xff" BYLEX`. A colleague adds one entry with score 1 instead of 0. What happens?|||Bộ gợi ý gõ của bạn dùng `ZRANGE ac "[ha" "[ha\\xff" BYLEX`. Một đồng nghiệp thêm một mục với điểm 1 thay vì 0. Chuyện gì xảy ra?',
             options: [
-              'Results quietly become wrong for every prefix: the skip list is ordered by (score, member), so a lex range is only a contiguous slice when every score is identical — no error, no warning|||Kết quả lặng lẽ sai cho mọi tiền tố: skip list sắp theo (điểm, phần tử), nên một khoảng từ điển chỉ là lát cắt liền mạch khi mọi điểm giống hệt nhau — không lỗi, không cảnh báo',
-              'Only that one entry is misplaced; every other prefix keeps working correctly|||Chỉ mỗi mục đó bị đặt sai chỗ; mọi tiền tố khác vẫn chạy đúng',
-              'Redis returns an error because BYLEX requires all scores to be zero|||Redis trả về lỗi vì BYLEX đòi mọi điểm phải bằng 0',
-              'Nothing — BYLEX ignores scores entirely and sorts purely by member|||Không gì cả — BYLEX bỏ qua điểm hoàn toàn và sắp thuần theo phần tử',
+              'Prefix lookups silently return wrong results without any error|||Các lượt tra cứu tiền tố trả kết quả sai âm thầm không báo lỗi',
+              'That one entry is misplaced while other prefixes stay valid|||Mục đó bị xếp sai vị trí còn các tiền tố khác vẫn chạy đúng',
+              'Redis returns an error because all scores in the key must be zero|||Redis trả về lỗi vì tất cả phần tử trong khoá phải có điểm bằng 0',
+              'Lookups work fine because lex ranges ignore member scores|||Các lượt tra cứu vẫn đúng vì khoảng từ điển bỏ qua điểm số',
             ],
             correctIndex: 0,
+            explanation: 'A sorted set\'s skip list is ordered by (score, member), so a lexicographical range is a contiguous slice only when all scores are identical. Mixing score 1 with score 0 breaks that assumption and causes BYLEX to silently return unspecified, wrong results without any error or warning; keep every entry at the same score such as 0. The bug is not isolated to that one entry, Redis does not validate equal scores with an error, and BYLEX does not ignore scores to sort purely by member.|||Skip list của sorted set sắp xếp theo cặp (điểm, phần tử), nên một khoảng từ điển chỉ là lát cắt liền mạch khi mọi phần tử có cùng điểm số. Trộn lẫn điểm 1 với điểm 0 làm hỏng giả định đó và khiến BYLEX âm thầm trả về kết quả không xác định, sai lệch mà không báo lỗi hay cảnh báo; hãy giữ mọi mục ở cùng một điểm như 0. Lỗi không chỉ gói gọn ở riêng mục đó, Redis không kiểm tra để báo lỗi, và BYLEX không bỏ qua điểm để sắp riêng theo chuỗi phần tử.',
             points: 1,
           },
         ],

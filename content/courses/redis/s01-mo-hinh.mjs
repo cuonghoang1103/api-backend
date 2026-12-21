@@ -320,16 +320,19 @@ client_recent_max_input_buffer:20512
 client_recent_max_output_buffer:41893120</div>
 
 <h3>Where the write to disk actually happens</h3>
-<pre><code>redis-cli CONFIG GET appendfsync
+<pre><code>redis-cli CONFIG GET appendonly
+redis-cli CONFIG GET appendfsync
 redis-cli SET order:8842 '{"total":19.99}'
 redis-cli INFO persistence | grep -E 'aof_enabled|aof_last_write_status|rdb_changes'</code></pre>
-<div class="out">1) "appendfsync"
+<div class="out">1) "appendonly"
+2) "no"
+1) "appendfsync"
 2) "everysec"
 OK
-aof_enabled:1
+aof_enabled:0
 aof_last_write_status:ok
 rdb_changes_since_last_save:1</div>
-<div class="callout warn"><strong>The <code>OK</code> came back before the data was on disk.</strong> With the default <code>appendfsync everysec</code>, your command was appended to an in-memory AOF buffer and flushed by a background thread up to a second later. If the machine loses power in that window, that write is gone — and your client was told it succeeded. This is not a bug; it is the default trade, and it is the right one for a cache. Chapter 9 covers <code>appendfsync always</code> (durable, and roughly an order of magnitude slower) and how to decide.</div>
+<div class="callout warn"><strong>The <code>OK</code> came back before the data was on disk.</strong> Out of the box the AOF is <strong>off</strong> (<code>appendonly no</code>): the write lives only in memory until the next RDB snapshot, which by default comes after 60 seconds at the earliest and up to an hour when few keys change. Turn it on with <code>appendonly yes</code> and the default <code>appendfsync everysec</code> applies: your command goes into an in-memory AOF buffer that a background thread flushes up to a second later. If the machine loses power in either window, that write is gone — and your client was told it succeeded. This is not a bug; it is the default trade, and it is the right one for a cache. Chapter 9 covers <code>appendfsync always</code> (durable, and roughly an order of magnitude slower) and how to decide.</div>
 
 <h3>Replication happens after the reply too</h3>
 <pre><code><span class="tok-comment"># On the primary</span>
@@ -368,21 +371,21 @@ keyspace_misses:1</div>
   <span class="lc-body"><span class="lc-title">Practice: follow a command</span><span class="lc-sub">Graded exercises: read a <code>CLIENT LIST</code> line and say what that client is doing, identify the connection about to be disconnected, and explain what <code>OK</code> guarantees under <code>appendfsync everysec</code>.</span></span>
 </a>
 
-<div class="pitfall"><strong>Pitfall:</strong> treating a successful reply as a durability guarantee. Redis returns <code>OK</code> when the command has been applied to the in-memory data structure — before the AOF is flushed and before any replica has acknowledged. Under the default settings that leaves two distinct windows in which an acknowledged write can vanish: up to one second of AOF buffer on a power loss, and the entire replication lag on a primary failure. Neither is a defect, and for a cache neither matters. They matter enormously the moment somebody stores something in Redis that has no other copy — a payment reference, a one-time token, the only record that an email was sent. The rule that keeps you out of trouble: if losing it would be a bug, either it lives in PostgreSQL, or you have deliberately configured <code>appendfsync always</code> and understood what it costs (Chapter 9).</div>
+<div class="pitfall"><strong>Pitfall:</strong> treating a successful reply as a durability guarantee. Redis returns <code>OK</code> when the command has been applied to the in-memory data structure — before the AOF is flushed and before any replica has acknowledged. That leaves two distinct windows in which an acknowledged write can vanish: on a power loss, everything since the last RDB snapshot (the default, AOF off) or up to about one second with <code>appendonly yes</code>; and the entire replication lag on a primary failure. Neither is a defect, and for a cache neither matters. They matter enormously the moment somebody stores something in Redis that has no other copy — a payment reference, a one-time token, the only record that an email was sent. The rule that keeps you out of trouble: if losing it would be a bug, either it lives in PostgreSQL, or you have deliberately configured <code>appendonly yes</code> with <code>appendfsync always</code> and understood what it costs (Chapter 9).</div>
 <p class="note-ct"><strong>Three things to remember.</strong> A command is parsed, executed, propagated to replicas and the AOF buffer, and only then written into an output buffer — the reply reaches your client before any of it is on disk. The output buffer is where a slow client becomes a server problem, and <code>client-output-buffer-limit</code> silently disconnects subscribers and replicas that fall behind. And <code>CLIENT LIST</code>'s <code>omem</code>, <code>qbuf</code> and <code>cmd</code> fields are how you find the one connection causing trouble.</p>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Query buffer (qbuf)</span><span class="v">Bytes received from a client but not yet executed; capped by <code>proto-max-bulk-len</code> (512MB default).</span></div>
   <div class="kv"><span class="k">Output buffer (omem)</span><span class="v">Where replies queue; it grows when Redis produces faster than the client reads — the field that matters.</span></div>
   <div class="kv"><span class="k">client-output-buffer-limit</span><span class="v">Per-class soft and hard caps that silently disconnect replicas and subscribers that fall behind.</span></div>
-  <div class="kv"><span class="k">appendfsync everysec</span><span class="v">The default: writes are buffered and flushed up to a second later, so <code>OK</code> precedes durability.</span></div>
+  <div class="kv"><span class="k">appendfsync everysec</span><span class="v">The default once <code>appendonly yes</code> is set (the AOF itself is off by default): writes are buffered and flushed up to a second later, so <code>OK</code> precedes durability.</span></div>
   <div class="kv"><span class="k">WAIT</span><span class="v">Blocks until N replicas acknowledge, turning async replication into something closer to synchronous, at a latency cost.</span></div>
   <div class="kv"><span class="k">CLIENT LIST</span><span class="v">Per-connection diagnostics — <code>omem</code>, <code>qbuf</code> and <code>cmd</code> locate the connection causing trouble.</span></div>
 </div>
 <h3>📌 Summary</h3>
 <ul>
 <li>A command is parsed, executed, propagated to replicas and the AOF buffer, then written to an output buffer — the reply reaches the client before any of it is on disk.</li>
-<li><code>OK</code> is not a durability guarantee: under defaults, up to a second of AOF buffer and the whole replication lag can lose an acknowledged write.</li>
+<li><code>OK</code> is not a durability guarantee: everything since the last RDB snapshot (AOF is off by default; about a second once it is on) and the whole replication lag can lose an acknowledged write.</li>
 <li>The output buffer is where a slow client becomes a server problem; <code>client-output-buffer-limit</code> drops subscribers and replicas that lag.</li>
 <li><code>CLIENT LIST</code>'s <code>omem</code>, <code>qbuf</code> and <code>cmd</code> fields are how you find the one connection causing trouble.</li>
 </ul>
@@ -443,16 +446,19 @@ client_recent_max_input_buffer:20512
 client_recent_max_output_buffer:41893120</div>
 
 <h3>Lệnh ghi xuống đĩa thật ra xảy ra ở đâu</h3>
-<pre><code>redis-cli CONFIG GET appendfsync
+<pre><code>redis-cli CONFIG GET appendonly
+redis-cli CONFIG GET appendfsync
 redis-cli SET order:8842 '{"total":19.99}'
 redis-cli INFO persistence | grep -E 'aof_enabled|aof_last_write_status|rdb_changes'</code></pre>
-<div class="out">1) "appendfsync"
+<div class="out">1) "appendonly"
+2) "no"
+1) "appendfsync"
 2) "everysec"
 OK
-aof_enabled:1
+aof_enabled:0
 aof_last_write_status:ok
 rdb_changes_since_last_save:1</div>
-<div class="callout warn"><strong>Chữ <code>OK</code> quay về TRƯỚC khi dữ liệu nằm trên đĩa.</strong> Với mặc định <code>appendfsync everysec</code>, câu lệnh của bạn được nối vào một bộ đệm AOF trong bộ nhớ rồi được một luồng nền đẩy xuống đĩa muộn nhất là một giây sau. Nếu cái máy mất điện trong khoảng đó thì lệnh ghi ấy biến mất — và client của bạn đã được báo là thành công. Đây không phải một cái lỗi; đó là sự đánh đổi mặc định, và nó ĐÚNG cho một cái cache. Chương 9 nói về <code>appendfsync always</code> (bền, và chậm hơn khoảng một bậc độ lớn) cùng cách quyết định.</div>
+<div class="callout warn"><strong>Chữ <code>OK</code> quay về TRƯỚC khi dữ liệu nằm trên đĩa.</strong> Vừa cài xong thì AOF đang <strong>TẮT</strong> (<code>appendonly no</code>): lệnh ghi chỉ nằm trong bộ nhớ cho tới lần chụp RDB kế tiếp, mà theo mặc định thì sớm nhất là sau 60 giây và có thể tới một giờ nếu ít khoá thay đổi. Bật <code>appendonly yes</code> thì mức mặc định <code>appendfsync everysec</code> mới có tác dụng: câu lệnh được nối vào một bộ đệm AOF trong bộ nhớ rồi được một luồng nền đẩy xuống đĩa muộn nhất là một giây sau. Nếu máy mất điện trong một trong hai khoảng đó thì lệnh ghi ấy biến mất — và client của bạn đã được báo là thành công. Đây không phải một cái lỗi; đó là sự đánh đổi mặc định, và nó ĐÚNG cho một cái cache. Chương 9 nói về <code>appendfsync always</code> (bền, và chậm hơn khoảng một bậc độ lớn) cùng cách quyết định.</div>
 
 <h3>Nhân bản cũng xảy ra SAU câu trả lời</h3>
 <pre><code><span class="tok-comment"># Trên máy chính</span>
@@ -491,21 +497,21 @@ keyspace_misses:1</div>
   <span class="lc-body"><span class="lc-title">Thực hành: đi theo một câu lệnh</span><span class="lc-sub">Bài chấm điểm: đọc một dòng <code>CLIENT LIST</code> rồi nói client đó đang làm gì, xác định kết nối sắp bị ngắt, và giải thích chữ <code>OK</code> bảo đảm điều gì dưới <code>appendfsync everysec</code>.</span></span>
 </a>
 
-<div class="pitfall"><strong>Bẫy:</strong> coi một câu trả lời thành công là một bảo đảm về ĐỘ BỀN. Redis trả <code>OK</code> khi câu lệnh đã được áp lên cấu trúc dữ liệu trong bộ nhớ — trước khi AOF được đẩy xuống đĩa và trước khi có bản sao nào xác nhận. Với thiết lập mặc định, điều đó để lại HAI khoảng trống riêng biệt mà trong đó một lệnh ghi đã được xác nhận vẫn có thể biến mất: tối đa một giây bộ đệm AOF khi mất điện, và toàn bộ độ trễ nhân bản khi máy chính chết. Không cái nào là khuyết tật, và với một cái cache thì cả hai đều không quan trọng. Chúng cực kỳ quan trọng ngay khoảnh khắc có ai đó cất vào Redis một thứ không có bản sao nào khác — một mã tham chiếu thanh toán, một token dùng một lần, bản ghi DUY NHẤT rằng một email đã được gửi. Cái luật giữ bạn khỏi rắc rối: nếu mất nó là một cái lỗi, thì hoặc nó sống trong PostgreSQL, hoặc bạn đã CỐ Ý cấu hình <code>appendfsync always</code> và hiểu cái giá của nó (Chương 9).</div>
+<div class="pitfall"><strong>Bẫy:</strong> coi một câu trả lời thành công là một bảo đảm về ĐỘ BỀN. Redis trả <code>OK</code> khi câu lệnh đã được áp lên cấu trúc dữ liệu trong bộ nhớ — trước khi AOF được đẩy xuống đĩa và trước khi có bản sao nào xác nhận. Điều đó để lại HAI khoảng trống riêng biệt mà trong đó một lệnh ghi đã được xác nhận vẫn có thể biến mất: khi mất điện, mọi thứ từ lần chụp RDB gần nhất (mặc định, AOF tắt) hoặc khoảng một giây nếu đã bật <code>appendonly yes</code>; và toàn bộ độ trễ nhân bản khi máy chính chết. Không cái nào là khuyết tật, và với một cái cache thì cả hai đều không quan trọng. Chúng cực kỳ quan trọng ngay khoảnh khắc có ai đó cất vào Redis một thứ không có bản sao nào khác — một mã tham chiếu thanh toán, một token dùng một lần, bản ghi DUY NHẤT rằng một email đã được gửi. Cái luật giữ bạn khỏi rắc rối: nếu mất nó là một cái lỗi, thì hoặc nó sống trong PostgreSQL, hoặc bạn đã CỐ Ý cấu hình <code>appendonly yes</code> kèm <code>appendfsync always</code> và hiểu cái giá của nó (Chương 9).</div>
 <p class="note-ct"><strong>Ba điều cần nhớ.</strong> Một câu lệnh được phân tích, thực thi, lan truyền tới bản sao và bộ đệm AOF, rồi mới được ghi vào bộ đệm ra — câu trả lời tới client của bạn TRƯỚC khi bất cứ phần nào trong đó nằm trên đĩa. Bộ đệm ra là chỗ một client chậm trở thành vấn đề của máy chủ, và <code>client-output-buffer-limit</code> lặng lẽ ngắt những bên đăng ký với bản sao bị tụt lại. Và ba trường <code>omem</code>, <code>qbuf</code> với <code>cmd</code> của <code>CLIENT LIST</code> là cách bạn tìm ra đúng cái kết nối đang gây chuyện.</p>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Query buffer (qbuf)</span><span class="v">Số byte đã nhận từ client nhưng chưa thực thi; bị chặn trần bởi <code>proto-max-bulk-len</code> (mặc định 512MB).</span></div>
   <div class="kv"><span class="k">Output buffer (omem)</span><span class="v">Chỗ câu trả lời xếp hàng; nó phình khi Redis sinh nhanh hơn client đọc — trường quan trọng nhất.</span></div>
   <div class="kv"><span class="k">client-output-buffer-limit</span><span class="v">Trần mềm và cứng theo từng lớp, lặng lẽ ngắt bản sao và bên đăng ký bị tụt lại.</span></div>
-  <div class="kv"><span class="k">appendfsync everysec</span><span class="v">Mặc định: lệnh ghi được đệm rồi đẩy xuống đĩa muộn nhất một giây, nên <code>OK</code> đến trước độ bền.</span></div>
+  <div class="kv"><span class="k">appendfsync everysec</span><span class="v">Mức mặc định khi đã bật <code>appendonly yes</code> (bản thân AOF mặc định tắt): lệnh ghi được đệm rồi đẩy xuống đĩa muộn nhất một giây, nên <code>OK</code> đến trước độ bền.</span></div>
   <div class="kv"><span class="k">WAIT</span><span class="v">Chặn tới khi N bản sao xác nhận, biến nhân bản bất đồng bộ thành thứ gần đồng bộ hơn, đổi bằng độ trễ.</span></div>
   <div class="kv"><span class="k">CLIENT LIST</span><span class="v">Chẩn đoán theo từng kết nối — <code>omem</code>, <code>qbuf</code> và <code>cmd</code> định vị cái kết nối đang gây chuyện.</span></div>
 </div>
 <h3>📌 Tóm tắt</h3>
 <ul>
 <li>Một câu lệnh được phân tích, thực thi, lan tới bản sao và bộ đệm AOF, rồi mới ghi vào bộ đệm ra — câu trả lời tới client trước khi bất cứ phần nào nằm trên đĩa.</li>
-<li><code>OK</code> không phải bảo đảm độ bền: với mặc định, tối đa một giây bộ đệm AOF và toàn bộ độ trễ nhân bản đều có thể làm mất một lệnh ghi đã xác nhận.</li>
+<li><code>OK</code> không phải bảo đảm độ bền: mọi thứ từ lần chụp RDB gần nhất (AOF mặc định tắt; bật lên thì còn khoảng một giây) và toàn bộ độ trễ nhân bản đều có thể làm mất một lệnh ghi đã xác nhận.</li>
 <li>Bộ đệm ra là chỗ một client chậm trở thành vấn đề của máy chủ; <code>client-output-buffer-limit</code> ngắt bản sao và bên đăng ký bị tụt lại.</li>
 <li>Các trường <code>omem</code>, <code>qbuf</code> và <code>cmd</code> của <code>CLIENT LIST</code> là cách bạn tìm ra đúng cái kết nối đang gây chuyện.</li>
 </ul>
@@ -557,13 +563,13 @@ hello$
   <div class="lz-layer"><span class="lz-lname">$ Bulk string</span><span class="lz-lnote"><code>$5\\r\\nhello\\r\\n</code> — a length prefix, then exactly that many <em>bytes</em>. Binary-safe: a JPEG, a null byte and a Vietnamese sentence all travel identically. <code>$-1\\r\\n</code> is nil.</span></div>
   <div class="lz-layer"><span class="lz-lname">* Array</span><span class="lz-lnote"><code>*2\\r\\n$3\\r\\nfoo\\r\\n$3\\r\\nbar\\r\\n</code> — a count, then that many elements of any type, nesting allowed. <strong>Every command you send is an array of bulk strings.</strong></span></div>
 </div>
-<pre><code><span class="tok-comment"># What your client library actually sends for: SET user:1 "Cường"</span>
-printf '*3\\r\\n$3\\r\\nSET\\r\\n$6\\r\\nuser:1\\r\\n$7\\r\\nC\\xc6\\xb0\\xe1\\xbb\\x9dng\\r\\n' \\
+<pre><code><span class="tok-comment"># What your client library actually sends for: SET user:1 "Hương"</span>
+printf '*3\\r\\n$3\\r\\nSET\\r\\n$6\\r\\nuser:1\\r\\n$7\\r\\nH\\xc6\\xb0\\xc6\\xa1ng\\r\\n' \\
   | nc -q1 localhost 6379
 redis-cli STRLEN user:1</code></pre>
 <div class="out">+OK
 (integer) 7</div>
-<div class="callout ok"><strong>Note <code>$7</code> for a five-character name.</strong> "Cường" is five characters and seven bytes in UTF-8, and RESP counts bytes. Redis has no concept of text encoding at all — it stores and returns byte sequences, and every question about "why is my string length wrong" is really a question about encoding in your own language. <code>STRLEN</code> agrees: 7.</div>
+<div class="callout ok"><strong>Note <code>$7</code> for a five-character name.</strong> "Hương" is five characters and seven bytes in UTF-8 (<code>ư</code> and <code>ơ</code> take two bytes each), and RESP counts bytes. Redis has no concept of text encoding at all — it stores and returns byte sequences, and every question about "why is my string length wrong" is really a question about encoding in your own language. <code>STRLEN</code> agrees: 7.</div>
 
 <h3>Why the design is what it is</h3>
 <div class="kv-grid">
@@ -645,7 +651,7 @@ tcp_port:6380</div>
   <div class="kv"><span class="k">Length-prefixed framing</span><span class="v">The parser knows exactly how many bytes to read, so it never scans for a terminator or escapes anything.</span></div>
   <div class="kv"><span class="k">RESP3</span><span class="v">An opt-in upgrade (<code>HELLO 3</code>) adding map, double and set types, push messages and client-side caching.</span></div>
   <div class="kv"><span class="k">Error code</span><span class="v">The first word of an error (<code>WRONGTYPE</code>, <code>LOADING</code>, <code>READONLY</code>) — the stable, machine-readable part.</span></div>
-  <div class="kv"><span class="k">STRLEN counts bytes</span><span class="v">"Cường" is five characters but seven UTF-8 bytes, and Redis counts bytes, not text.</span></div>
+  <div class="kv"><span class="k">STRLEN counts bytes</span><span class="v">"Hương" is five characters but seven UTF-8 bytes, and Redis counts bytes, not text.</span></div>
 </div>
 <h3>📌 Summary</h3>
 <ul>
@@ -677,13 +683,13 @@ hello$
   <div class="lz-layer"><span class="lz-lname">$ Chuỗi khối</span><span class="lz-lnote"><code>$5\\r\\nhello\\r\\n</code> — một tiền tố độ dài, rồi đúng chừng đó <em>BYTE</em>. An toàn nhị phân: một tấm JPEG, một byte null và một câu tiếng Việt đều đi qua y hệt nhau. <code>$-1\\r\\n</code> là nil.</span></div>
   <div class="lz-layer"><span class="lz-lname">* Mảng</span><span class="lz-lnote"><code>*2\\r\\n$3\\r\\nfoo\\r\\n$3\\r\\nbar\\r\\n</code> — một số đếm, rồi chừng đó phần tử thuộc kiểu bất kỳ, lồng nhau được. <strong>Mọi câu lệnh bạn gửi đi đều là một mảng các chuỗi khối.</strong></span></div>
 </div>
-<pre><code><span class="tok-comment"># Thứ thư viện client của bạn thật sự gửi cho: SET user:1 "Cường"</span>
-printf '*3\\r\\n$3\\r\\nSET\\r\\n$6\\r\\nuser:1\\r\\n$7\\r\\nC\\xc6\\xb0\\xe1\\xbb\\x9dng\\r\\n' \\
+<pre><code><span class="tok-comment"># Thứ thư viện client của bạn thật sự gửi cho: SET user:1 "Hương"</span>
+printf '*3\\r\\n$3\\r\\nSET\\r\\n$6\\r\\nuser:1\\r\\n$7\\r\\nH\\xc6\\xb0\\xc6\\xa1ng\\r\\n' \\
   | nc -q1 localhost 6379
 redis-cli STRLEN user:1</code></pre>
 <div class="out">+OK
 (integer) 7</div>
-<div class="callout ok"><strong>Để ý <code>$7</code> cho một cái tên năm ký tự.</strong> "Cường" là năm ký tự và bảy byte trong UTF-8, còn RESP đếm BYTE. Redis hoàn toàn không có khái niệm về bảng mã văn bản — nó lưu và trả về những dãy byte, và mọi câu hỏi kiểu "vì sao độ dài chuỗi của tôi sai" thật ra là câu hỏi về bảng mã trong chính ngôn ngữ của bạn. <code>STRLEN</code> đồng ý: 7.</div>
+<div class="callout ok"><strong>Để ý <code>$7</code> cho một cái tên năm ký tự.</strong> "Hương" là năm ký tự và bảy byte trong UTF-8 (<code>ư</code> và <code>ơ</code> mỗi chữ hai byte), còn RESP đếm BYTE. Redis hoàn toàn không có khái niệm về bảng mã văn bản — nó lưu và trả về những dãy byte, và mọi câu hỏi kiểu "vì sao độ dài chuỗi của tôi sai" thật ra là câu hỏi về bảng mã trong chính ngôn ngữ của bạn. <code>STRLEN</code> đồng ý: 7.</div>
 
 <h3>Vì sao thiết kế lại như vậy</h3>
 <div class="kv-grid">
@@ -765,7 +771,7 @@ tcp_port:6380</div>
   <div class="kv"><span class="k">Khung theo tiền tố độ dài</span><span class="v">Bộ phân tích biết chính xác đọc bao nhiêu byte, nên không bao giờ quét tìm ký tự kết thúc hay thoát ký tự.</span></div>
   <div class="kv"><span class="k">RESP3</span><span class="v">Bản nâng bật-theo-ý (<code>HELLO 3</code>) thêm kiểu map, double và set, tin đẩy và cache phía client.</span></div>
   <div class="kv"><span class="k">Mã lỗi</span><span class="v">Từ đầu tiên của một lỗi (<code>WRONGTYPE</code>, <code>LOADING</code>, <code>READONLY</code>) — phần ổn định, máy đọc được.</span></div>
-  <div class="kv"><span class="k">STRLEN đếm byte</span><span class="v">"Cường" là năm ký tự nhưng bảy byte UTF-8, và Redis đếm byte, không đếm văn bản.</span></div>
+  <div class="kv"><span class="k">STRLEN đếm byte</span><span class="v">"Hương" là năm ký tự nhưng bảy byte UTF-8, và Redis đếm byte, không đếm văn bản.</span></div>
 </div>
 <h3>📌 Tóm tắt</h3>
 <ul>
@@ -1423,89 +1429,97 @@ blocked_clients:412
           {
             question: 'Redis executes commands on a single thread. What does that buy you, and what does it cost?|||Redis thực thi câu lệnh trên một luồng duy nhất. Điều đó cho bạn gì, và bắt bạn trả gì?',
             options: [
-              'Buys atomicity for free — no locks, no lost updates; costs you the fact that ONE slow command blocks every other client|||Cho bạn tính nguyên tử miễn phí — không khoá, không mất cập nhật; bắt bạn trả bằng việc MỘT câu lệnh chậm chặn mọi client khác',
-              'Buys lower memory use; costs you durability|||Cho bạn ít bộ nhớ hơn; bắt bạn trả bằng độ bền',
-              'Buys nothing — it is a legacy limitation being removed|||Chẳng cho gì — đó là một hạn chế đời cũ đang được gỡ bỏ',
-              'Buys parallelism across cores; costs you consistency|||Cho bạn tính song song trên nhiều nhân; bắt bạn trả bằng tính nhất quán',
+              'Gives you atomic commands without locks, but one slow command blocks every other client|||Đem lại lệnh nguyên tử không cần khoá, nhưng một lệnh chậm sẽ chặn mọi client khác',
+              'Gives you lower memory usage per key, but forces writes to skip disk persistence|||Đem lại mức tốn RAM thấp hơn cho mỗi khoá, nhưng buộc lệnh ghi bỏ qua lưu đĩa',
+              'Gives you simpler socket handling, but accepts one active client connection at a time|||Đem lại xử lý socket gọn hơn, nhưng nhận một kết nối client tại mỗi thời điểm',
+              'Gives you built-in transaction rollback, but drops new requests arriving mid-command|||Đem lại quay lui giao dịch sẵn có, nhưng làm rơi yêu cầu mới gửi lúc đang chạy',
             ],
             correctIndex: 0,
+            explanation: 'Because one thread runs commands one at a time, every command is atomic by construction with no locks, context switches, or lost updates. The tradeoff is that a single slow command like KEYS or a huge SMEMBERS stalls all other clients, including health checks. Single-threaded execution does not cut per-key RAM or disable RDB and AOF persistence, epoll multiplexes thousands of active connections at once, and Redis buffers arriving commands rather than dropping them and does not provide transaction rollback.|||Vì một luồng chạy từng câu lệnh một, mọi lệnh đều nguyên tử theo cấu tạo mà không cần khoá, chuyển ngữ cảnh hay lo mất cập nhật. Đánh đổi là một lệnh chậm như KEYS hay SMEMBERS trên tập lớn sẽ chặn toàn bộ client khác, kể cả healthcheck. Mô hình một luồng không làm giảm RAM mỗi khoá hay bỏ lưu đĩa RDB và AOF, epoll vẫn phục vụ hàng nghìn kết nối đồng thời, còn yêu cầu đến sau được đệm lại chứ không bị rơi và Redis cũng không có cơ chế quay lui giao dịch.',
             points: 1,
           },
           {
             question: 'Your Redis latency has risen. You move it to a server with 32 cores instead of 4. What happens?|||Độ trễ Redis của bạn tăng lên. Bạn chuyển nó sang một máy chủ 32 nhân thay vì 4 nhân. Chuyện gì xảy ra?',
             options: [
-              'Throughput roughly scales with core count|||Thông lượng tăng gần như tỷ lệ với số nhân',
-              'Latency halves because commands are distributed|||Độ trễ giảm một nửa vì các câu lệnh được phân tán ra',
-              'Essentially nothing — one thread executes commands and uses one core; fix the O(N) commands, or shard across instances|||Về cơ bản không gì cả — một luồng thực thi câu lệnh và dùng một nhân; hãy chữa các câu lệnh O(N), hoặc chia dữ liệu ra nhiều instance',
-              'Redis refuses to start without io-threads configured|||Redis từ chối khởi động nếu chưa cấu hình io-threads',
+              'Latency drops sharply, because Redis spreads incoming commands across all 32 CPU cores|||Độ trễ giảm mạnh, vì Redis tự phân tán câu lệnh đến trên cả 32 nhân CPU cùng lúc',
+              'Slow queries stop stalling clients, because extra cores run large scans in the background|||Lệnh chậm hết làm nghẽn client, vì các nhân dư sẽ chạy các lượt quét tập lớn ở nền',
+              'Almost nothing changes, because one thread still executes commands on a single core|||Gần như không đổi gì, vì một luồng vẫn thực thi mọi câu lệnh trên một nhân CPU',
+              'Redis refuses to boot, because io-threads must be tuned to match the core count|||Redis không khởi động được, vì cần đặt io-threads khớp với số nhân máy chủ',
             ],
             correctIndex: 2,
+            explanation: 'Redis executes commands on one thread using one core, so 31 extra cores sit idle while slow commands still block clients. To cut latency, check SLOWLOG, eliminate O(N) commands on large collections, or shard across multiple Redis instances. Redis does not distribute command execution across cores or offload large collection scans to background threads (which only handle fsync, file closing, and lazy freeing). Also, io-threads defaults to off and is optional for socket I/O, so Redis starts normally on any core count.|||Redis thực thi câu lệnh trên một luồng và dùng một nhân, nên 31 nhân còn lại ngồi không trong khi lệnh chậm vẫn chặn mọi client. Để giảm độ trễ, hãy kiểm SLOWLOG, bỏ các lệnh O(N) trên tập hợp lớn, hoặc chia dữ liệu ra nhiều instance Redis. Redis không tự phân tán việc chạy lệnh ra nhiều nhân và cũng không đẩy lệnh quét tập lớn sang luồng nền (vốn chỉ làm fsync, đóng file và giải phóng lười). Còn io-threads mặc định tắt và chỉ dùng tuỳ chọn cho I/O mạng, nên Redis vẫn khởi động bình thường.',
             points: 1,
           },
           {
-            question: '`SET user:1 "Cường"` then `STRLEN user:1` returns 7 for a five-character name. Why?|||`SET user:1 "Cường"` rồi `STRLEN user:1` trả về 7 cho một cái tên năm ký tự. Vì sao?',
+            question: '`SET user:1 "Hương"` then `STRLEN user:1` returns 7 for a five-character name. Why?|||`SET user:1 "Hương"` rồi `STRLEN user:1` trả về 7 cho một cái tên năm ký tự. Vì sao?',
             options: [
-              'Redis adds a two-byte type header|||Redis thêm một phần đầu hai byte cho kiểu dữ liệu',
-              'RESP and Redis count BYTES, not characters — "Cường" is 7 bytes in UTF-8, and Redis has no concept of text encoding at all|||RESP và Redis đếm BYTE, không đếm ký tự — "Cường" là 7 byte trong UTF-8, và Redis hoàn toàn không có khái niệm bảng mã văn bản',
-              'The quotes are included in the length|||Hai dấu nháy được tính vào độ dài',
-              'STRLEN rounds up to the nearest word boundary|||STRLEN làm tròn lên tới biên từ gần nhất',
+              'Redis prepends a two-byte header to the stored characters and includes it in STRLEN|||Redis gắn thêm phần đầu siêu dữ liệu hai byte vào chuỗi lưu trữ và tính cả vào STRLEN',
+              'STRLEN counts UTF-8 bytes, not characters, and accented letters take extra bytes|||STRLEN đếm số byte UTF-8 chứ không đếm ký tự, và chữ có dấu chiếm nhiều byte hơn',
+              'STRLEN includes the 2 surrounding quote characters saved inside the string|||STRLEN tính cả 2 ký tự dấu ngoặc kép bọc quanh được Redis lưu bên trong chuỗi',
+              'STRLEN counts the 2-byte RESP2 line ending left at the end of the string|||STRLEN đếm cả 2 byte kết thúc dòng của RESP2 còn dính ở cuối chuỗi lưu trữ',
             ],
             correctIndex: 1,
+            explanation: 'RESP and Redis are binary-safe and track raw byte lengths with no concept of text encoding, so STRLEN returns the UTF-8 byte count rather than the character count. Accented Vietnamese characters take two or three bytes each in UTF-8, so the byte length is larger than five. Internal object metadata headers are not counted by STRLEN, surrounding quotation marks are stripped by the client before sending, and RESP2 CRLF line endings are protocol framing that is not stored in the value.|||RESP và Redis an toàn nhị phân và làm việc trên dãy byte thô mà không có khái niệm bảng mã văn bản, nên STRLEN trả về số byte UTF-8 thay vì số ký tự. Các ký tự tiếng Việt có dấu chiếm hai hoặc ba byte trong UTF-8, nên độ dài tính theo byte lớn hơn năm. Phần đầu siêu dữ liệu nội bộ không được tính vào STRLEN, hai dấu ngoặc kép bị client tách bỏ trước khi gửi, còn hai byte xuống dòng của RESP2 là khung giao thức chứ không lưu vào giá trị.',
             points: 1,
           },
           {
             question: 'Your client receives an error. Which part should your code match on?|||Client của bạn nhận một lỗi. Mã của bạn nên so khớp theo phần nào?',
             options: [
-              'The full message text, for precision|||Toàn bộ dòng chữ, cho chính xác',
-              'The error length|||Độ dài của thông báo lỗi',
-              'Nothing — treat all Redis errors as fatal|||Không gì cả — hãy coi mọi lỗi Redis là chí mạng',
-              'The FIRST WORD — WRONGTYPE, NOSCRIPT, OOM, READONLY, MOVED, LOADING are the stable machine-readable codes; the sentence after can be reworded|||TỪ ĐẦU TIÊN — WRONGTYPE, NOSCRIPT, OOM, READONLY, MOVED, LOADING là các mã máy đọc được và ổn định; câu chữ phía sau có thể bị viết lại',
+              'The full error sentence, since exact wording pinpoints every failure|||Toàn bộ câu thông báo lỗi, vì câu chữ chính xác phân biệt từng sự cố',
+              'The numeric status code, since Redis tags each error with an ID number|||Mã trạng thái dạng số, vì Redis gắn cho mỗi loại lỗi một mã số cố định',
+              'No specific part at all, since any Redis error should fail the whole call|||Không khớp phần nào cả, vì bất kỳ lỗi Redis nào cũng phải báo hỏng ngay',
+              'The first word, since it is the stable machine-readable error code|||Từ đầu tiên của lỗi, vì đó là mã máy đọc được ổn định giữa các bản',
             ],
             correctIndex: 3,
+            explanation: 'In RESP, the first word of an error reply (such as WRONGTYPE, NOSCRIPT, OOM, READONLY, MOVED, or LOADING) is the stable machine-readable error code. Matching the full sentence is brittle because human-readable text after the prefix can be reworded across versions. Redis errors do not use numeric status codes like HTTP or SQL. Treating every error as an immediate failure breaks during normal restarts or failovers, because transient codes like LOADING and READONLY should be retried.|||Trong RESP, từ đầu tiên của thông báo lỗi (như WRONGTYPE, NOSCRIPT, OOM, READONLY, MOVED hay LOADING) là mã máy đọc được và ổn định qua các phiên bản. So khớp toàn bộ câu rất dễ vỡ vì phần chữ giải thích phía sau có thể bị viết lại khi nâng cấp. Lỗi Redis không dùng mã số trạng thái như HTTP hay SQL. Việc coi mọi lỗi đều phải báo hỏng ngay cũng sai, vì những lỗi tạm thời như LOADING lúc khởi động lại và READONLY sau chuyển dự phòng cần được thử lại.',
             points: 1,
           },
           {
             question: 'A loop of 1,000 sequential `await redis.set(...)` calls took 8.4 seconds. Where did that time go?|||Một vòng lặp 1.000 lời gọi `await redis.set(...)` tuần tự mất 8,4 giây. Thời gian đó đi đâu?',
             options: [
-              'Almost entirely network round trips — the client waited for each reply before sending the next; a pipeline did the same work in 0.16s|||Gần như hoàn toàn vào các vòng mạng — client chờ từng câu trả lời trước khi gửi cái kế; một pipeline làm cùng công việc đó trong 0,16 giây',
-              'Redis executing 1,000 commands|||Redis thực thi 1.000 câu lệnh',
-              'Serialising the values|||Tuần tự hoá các giá trị',
-              'Waiting for AOF fsync on each write|||Chờ fsync AOF ở mỗi lệnh ghi',
+              'Waiting on 1,000 network round trips as each call blocks for a reply|||Chờ 1.000 vòng mạng, lời gọi nào cũng đợi phản hồi rồi mới đi tiếp',
+              'Running 1,000 write commands sequentially on the single Redis CPU thread|||Chạy tuần tự 1.000 lệnh ghi trên luồng CPU đơn lẻ của máy chủ Redis',
+              'Waiting for Redis to flush the AOF buffer to disk after each write command|||Chờ Redis đẩy bộ đệm AOF xuống đĩa cứng sau khi thực thi mỗi lệnh ghi',
+              'Encoding arguments into RESP frames and parsing replies in the client library|||Đóng gói tham số sang khung RESP và giải mã phản hồi ở thư viện client',
             ],
             correctIndex: 0,
+            explanation: 'Awaiting each SET inside a loop pays a full network round trip per command while the client sits idle; batching into a pipeline (in chunks of 100 to 1,000) or using MSET cuts 1,000 round trips down to a handful. Executing 1,000 in-memory SETs on Redis takes only a couple milliseconds. AOF is off by default, and even when it is on, the default appendfsync everysec does not fsync on every write. Encoding and parsing RESP is negligible compared to network latency.|||Đặt await cho từng lệnh SET trong vòng lặp khiến client phải trả trọn một vòng mạng cho mỗi lệnh; gom thành pipeline (mẻ 100 đến 1.000 lệnh) hoặc dùng MSET sẽ rút 1.000 vòng mạng xuống còn vài vòng. Bản thân Redis chạy 1.000 lệnh SET trong bộ nhớ chỉ mất vài mili giây. AOF mặc định tắt, và khi bật thì mức mặc định appendfsync everysec cũng không fsync sau từng lệnh ghi. Còn việc đóng gói và giải mã RESP thì không đáng kể so với độ trễ mạng.',
             points: 1,
           },
           {
             question: 'What is the difference between a pipeline and MULTI/EXEC?|||Khác biệt giữa một pipeline và MULTI/EXEC là gì?',
             options: [
-              'They are the same thing under different names|||Chúng là cùng một thứ với hai cái tên khác nhau',
-              'A pipeline batches for fewer round trips but other clients CAN interleave between your commands; MULTI/EXEC executes as one uninterrupted unit|||Pipeline gom lô để bớt vòng mạng nhưng client khác VẪN xen được vào giữa các câu lệnh của bạn; MULTI/EXEC chạy như một khối không ngắt được',
-              'MULTI is faster; a pipeline is safer|||MULTI nhanh hơn; pipeline an toàn hơn',
-              'A pipeline rolls back on error; MULTI does not|||Pipeline quay lui khi có lỗi; MULTI thì không',
+              'A pipeline spreads your commands across parallel sockets, whereas MULTI/EXEC reuses one socket|||Pipeline rải các câu lệnh của bạn qua nhiều socket song song, còn MULTI/EXEC dùng chung một kết nối',
+              'A pipeline batches commands with interleaving allowed, whereas MULTI/EXEC runs uninterrupted|||Pipeline gom lô lệnh nhưng client khác vẫn xen vào được, còn MULTI/EXEC chạy liền khối không ngắt',
+              'A pipeline keeps running after a runtime error, whereas MULTI/EXEC rolls back every change|||Pipeline vẫn chạy tiếp khi có lỗi lúc thực thi, còn MULTI/EXEC sẽ quay lui toàn bộ các thay đổi',
+              'A pipeline saves round trips on read commands, whereas MULTI/EXEC batches write commands|||Pipeline gom vòng mạng cho các câu lệnh đọc dữ liệu, còn MULTI/EXEC gom lô các câu lệnh ghi',
             ],
             correctIndex: 1,
+            explanation: 'A pipeline is a batching optimization to cut network round trips, so commands from other clients can still interleave between yours. MULTI/EXEC is a transaction that queues commands and executes them as one uninterrupted unit (and you can send MULTI/EXEC inside a pipeline). Both operate over a single TCP connection rather than parallel sockets, both handle reads and writes, and neither rolls back earlier commands when a runtime error occurs during execution.|||Pipeline là cách gom lô để giảm số vòng mạng, nên câu lệnh từ client khác vẫn có thể xen vào giữa các lệnh của bạn. MULTI/EXEC là một giao dịch xếp hàng lệnh rồi chạy thành một khối không bị ngắt (và bạn có thể gửi MULTI/EXEC bên trong một pipeline). Cả hai đều chạy trên một kết nối TCP chứ không mở nhiều socket song song, đều dùng được cho cả lệnh đọc lẫn ghi, và MULTI/EXEC cũng không quay lui các lệnh trước đó khi gặp lỗi lúc chạy.',
             points: 1,
           },
           {
             question: 'After your app calls `SUBSCRIBE` on its shared client, every `GET` starts failing. Why, and what is the fix?|||Sau khi ứng dụng của bạn gọi `SUBSCRIBE` trên client dùng chung, mọi lệnh `GET` bắt đầu hỏng. Vì sao, và cách chữa là gì?',
             options: [
-              'The subscription used up the connection pool; raise maxclients|||Đăng ký đã dùng hết bể kết nối; hãy nâng maxclients',
-              'Redis entered read-only mode; run REPLICAOF NO ONE|||Redis chuyển sang chế độ chỉ đọc; hãy chạy REPLICAOF NO ONE',
-              'On RESP2 the connection enters subscribe mode and refuses other commands — give the subscriber its own connection with duplicate()|||Trên RESP2, kết nối chuyển sang chế độ đăng ký và từ chối các câu lệnh khác — hãy cho bên đăng ký một kết nối riêng bằng duplicate()',
-              'GET is disallowed while any client is subscribed|||GET bị cấm khi có bất kỳ client nào đang đăng ký',
+              'The subscribe call used up the server connection limit, so raise maxclients in the config|||Lệnh đăng ký đã dùng cạn giới hạn kết nối máy chủ, nên hãy tăng maxclients trong cấu hình',
+              'Active SUBSCRIBE channels pause regular reads on that server, so route GET calls to a replica|||Kênh SUBSCRIBE đang mở tạm dừng lệnh đọc thường trên máy chủ, nên hãy chuyển GET sang bản sao',
+              'RESP2 puts that socket in subscribe mode, so give the subscriber a dedicated connection|||RESP2 đưa kết nối đó vào chế độ đăng ký, nên hãy cấp cho bên đăng ký một kết nối riêng',
+              'SUBSCRIBE overflowed the 32MB buffer and closed the socket, so raise the pubsub limit|||SUBSCRIBE làm tràn bộ đệm ra 32MB và ngắt kết nối, nên hãy nâng trần bộ đệm pubsub',
             ],
             correctIndex: 2,
+            explanation: 'On RESP2 (the default in most clients), calling SUBSCRIBE puts that connection into subscribe mode where non-subscription commands like GET are rejected. The fix is to give the subscriber its own connection with redis.duplicate(), or switch to RESP3 where push messages share a connection. A single SUBSCRIBE does not exhaust the 10,000 maxclients limit, does not pause reads for other clients on the server, and fails immediately on GET rather than disconnecting from a 32MB output buffer overflow.|||Trên RESP2 (mặc định ở phần lớn thư viện), gọi SUBSCRIBE đưa kết nối đó vào chế độ đăng ký nên mọi lệnh khác như GET đều bị từ chối. Cách chữa là tách một kết nối riêng cho bên đăng ký bằng redis.duplicate(), hoặc nâng lên RESP3 nơi tin đẩy dùng chung kết nối được. Một lệnh SUBSCRIBE không làm cạn giới hạn 10.000 maxclients, không chặn lệnh đọc của các kết nối khác trên máy chủ, và lỗi xảy ra ngay khi gửi GET chứ không phải do tràn bộ đệm ra 32MB.',
             points: 1,
           },
           {
             question: 'With default settings, `SET k v` returns OK. What is guaranteed at that moment?|||Với thiết lập mặc định, `SET k v` trả về OK. Vào khoảnh khắc đó, điều gì được BẢO ĐẢM?',
             options: [
-              'Only that the in-memory structure was updated — the AOF buffer is flushed up to a second later and replicas have not acknowledged, so an acknowledged write can still be lost|||Chỉ rằng cấu trúc trong bộ nhớ đã được cập nhật — bộ đệm AOF được đẩy xuống đĩa muộn nhất một giây sau và các bản sao chưa xác nhận, nên một lệnh ghi ĐÃ được xác nhận vẫn có thể mất',
-              'The write is on disk and replicated|||Lệnh ghi đã nằm trên đĩa và đã được nhân bản',
-              'The write is on disk but not yet replicated|||Lệnh ghi đã nằm trên đĩa nhưng chưa được nhân bản',
-              'Nothing at all; OK is advisory|||Chẳng bảo đảm gì; OK chỉ mang tính tham khảo',
+              'The write has updated server RAM, while disk durability and replica sync are unconfirmed|||Lệnh ghi đã cập nhật vào RAM máy chủ, còn lưu đĩa bền và đồng bộ bản sao chưa được xác nhận',
+              'The write has flushed to disk, while every connected replica has confirmed the update|||Lệnh ghi đã lưu xuống đĩa cứng, còn mọi bản sao kết nối tới cũng đã xác nhận cập nhật',
+              'The write has flushed to the AOF file on disk, while replica sync is still pending|||Lệnh ghi đã đẩy xong vào file AOF trên đĩa, còn việc đồng bộ sang bản sao vẫn đang chờ',
+              'The write has entered the server input queue, while applying it to RAM happens next|||Lệnh ghi mới vào bộ đệm đầu vào máy chủ, còn việc áp dụng vào RAM sẽ diễn ra sau đó',
             ],
             correctIndex: 0,
+            explanation: 'Redis replies OK right after applying the write to its in-memory data structures, before disk persistence or replication finishes. By default Redis relies on periodic RDB snapshots with AOF off, and even with AOF on, appendfsync everysec flushes up to a second later; replication is asynchronous too, so an acknowledged write can still be lost on a crash or failover. Thus it is neither flushed to disk nor confirmed by replicas yet, and it is already applied to RAM rather than merely sitting in an input buffer.|||Redis trả về OK ngay sau khi áp lệnh ghi lên cấu trúc dữ liệu trong RAM, trước khi việc ghi đĩa hay nhân bản hoàn tất. Mặc định Redis chỉ chụp RDB theo chu kỳ và tắt AOF; có bật AOF thì appendfsync everysec cũng đẩy xuống đĩa muộn tới một giây sau. Nhân bản thì bất đồng bộ, nên dữ liệu đã nhận OK vẫn có thể mất khi sập nguồn hoặc chuyển dự phòng. Vì vậy lệnh chưa chắc đã nằm trên đĩa hay được bản sao xác nhận, nhưng đã được áp vào RAM chứ không còn nằm chờ ở bộ đệm đầu vào.',
             points: 1,
           },
         ],

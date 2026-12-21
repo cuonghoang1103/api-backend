@@ -10,6 +10,7 @@ import {
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,8 +18,11 @@ import {
   ExternalLink,
   GitBranch,
   Lightbulb,
+  MessageCircle,
   X,
 } from 'lucide-react';
+import { hoiVeTrang, useNguCanhTrang } from '@/store/nguCanhTrangStore';
+import { cauHoiVeBuoc, type NguCanhTrang } from '@/lib/nguCanhTrang';
 import {
   roadmapApi,
   type ResourceItemT,
@@ -65,6 +69,8 @@ export interface BuocDangMoV2 {
 
 export interface BangBuocV2Props {
   slug: string;
+  /** Tên lộ trình (vd. "Backend") — để ngữ cảnh CuongMini nói đúng tên thay vì slug. */
+  tenLoTrinh?: string;
   active: BuocDangMoV2 | null;
   lang: Lang;
   oldStrings: Strings;
@@ -79,6 +85,71 @@ export interface BangBuocV2Props {
   onSelectStepId: (nodeId: number) => void;
   prevId: number | null;
   nextId: number | null;
+}
+
+/*
+ * NGỮ CẢNH cho CuongMini (22/12/2026, CUONGMINIV22212): bước đang mở trong khung bước v2 — lộ trình, chặng, vị trí i/N,
+ * tiêu đề/mô tả, đã xong chưa, bài đọc của bước (khi đã tải), bài học trên web, tài liệu đọc thêm. Tương đương
+ * `StepPanel` (v1). Trước bản này ngữ cảnh chỉ gắn ở v1 trong khi production chạy v2 ⇒ CuongMini không biết bước nào.
+ */
+function nguCanhBuocV2({
+  slug,
+  tenLoTrinh,
+  b,
+  isDone,
+  isCurrent,
+  body,
+  dangTai,
+  en,
+}: {
+  slug: string;
+  tenLoTrinh?: string;
+  b: BuocDangMoV2;
+  isDone: boolean;
+  isCurrent: boolean;
+  body: string;
+  dangTai: boolean;
+  en: boolean;
+}): NguCanhTrang {
+  const { node, stageLabel, stageNo, stepIndex, totalSteps } = b;
+  const ten = tenLoTrinh || slug;
+  const lessons = node.lessons ?? [];
+  const resources = node.resources ?? [];
+  const nhanKieu =
+    node.kind === 'alternative'
+      ? en ? ' [optional / alternative]' : ' [tuỳ chọn / thay thế]'
+      : node.kind === 'info'
+        ? en ? ' [concept]' : ' [khái niệm]'
+        : '';
+  const trangThai = isDone
+    ? en ? '\n(The learner has marked this step done)' : '\n(Người học đã đánh dấu xong bước này)'
+    : isCurrent
+      ? en ? '\n(This is the next step the learner is working on)' : '\n(Đây là bước người học đang học tới)'
+      : '';
+  return {
+    loai: 'roadmap',
+    tieuDe: `Roadmap ${ten} · ${node.title}`,
+    muc: ['Roadmap', ten, `${en ? 'Stage' : 'Chặng'} ${stageNo}: ${stageLabel}`, node.title],
+    buoc:
+      `${en ? 'Step' : 'Bước'} ${stepIndex + 1}/${totalSteps} — ${node.title}${node.subtitle ? ` (${node.subtitle})` : ''}${nhanKieu}` +
+      `${node.description ? `\n${node.description}` : ''}${trangThai}`,
+    noiDung: [
+      body
+        ? `${en ? 'Step reading' : 'Bài đọc của bước'}:\n${body}`
+        : dangTai
+          ? en ? '(step reading is loading)' : '(bài đọc đang tải)'
+          : node.hasBody
+            ? ''
+            : en ? '(this step has no write-up yet)' : '(bước này chưa có bài đọc chi tiết)',
+      lessons.length
+        ? `${en ? 'Learn on the web' : 'Học trên web'}: ${lessons.map((l) => `${l.ten}${l.nguon ? ` (${l.nguon})` : ''}`).join(' · ')}`
+        : '',
+      resources.length
+        ? `${en ? 'Further reading' : 'Đọc thêm'}: ${resources.slice(0, 8).map((r) => r.title).join(' · ')}`
+        : '',
+    ].filter(Boolean).join('\n\n'),
+    ngonNguTrang: en ? 'en' : 'vi',
+  };
 }
 
 interface BanChupBuoc extends BuocDangMoV2 {
@@ -207,6 +278,7 @@ function HangTaiLieu({ r, lang }: { r: ResourceItemT; lang: Lang }) {
 
 export default function BangBuocV2({
   slug,
+  tenLoTrinh,
   active,
   lang,
   oldStrings,
@@ -223,6 +295,7 @@ export default function BangBuocV2({
   nextId,
 }: BangBuocV2Props) {
   const headingId = useId();
+  const router = useRouter();
   const panelRef = useRef<HTMLDivElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const bodyScrollRef = useRef<HTMLDivElement | null>(null);
@@ -310,6 +383,9 @@ export default function BangBuocV2({
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
+      // Phím gõ trong khung CuongMini (panel bên phải) không điều khiển khung bước: Esc ở đó chỉ đóng chat,
+      // Tab không bị kéo về khung bước, ←/→ không chuyển bước.
+      if ((e.target as HTMLElement | null)?.closest?.('[data-cm-chat]')) return;
       if (e.key === 'Escape') {
         e.preventDefault();
         e.stopPropagation();
@@ -411,6 +487,33 @@ export default function BangBuocV2({
 
   const hienTai: BanChupBuoc | null = active ? { ...active, prevId, nextId } : banChup;
 
+  // Ngữ cảnh CuongMini — chỉ khi khung ĐANG mở (`active`, không dùng bản chụp lúc đóng). uuTien 1 ⇒ thắng ngữ cảnh
+  // tổng quan của trang lộ trình. Phải nằm TRƯỚC `return null` bên dưới (luật hook).
+  const ncKey = active ? `${slug}:${active.node.id}` : '';
+  const ncChiTiet = active
+    ? (boNhoBody.get(ncKey) ?? (daTaiMap?.key === ncKey ? daTaiMap.data : null))
+    : null;
+  useNguCanhTrang(
+    active
+      ? nguCanhBuocV2({
+          slug,
+          tenLoTrinh,
+          b: active,
+          isDone: done.has(active.node.id),
+          isCurrent: !done.has(active.node.id) && currentId === active.node.id,
+          body: ncChiTiet?.body?.trim() ?? '',
+          dangTai: Boolean(active.node.hasBody) && !ncChiTiet && (dangTaiBody || daTaiMap?.key !== ncKey),
+          en: lang === 'en',
+        })
+      : null,
+    1,
+  );
+  const hoiCuongMiniVeBuoc = () => {
+    // Khung nổi không mở được (điện thoại ẩn robot, người dùng tắt trợ lý) ⇒ `/chat` bằng router (KHÔNG tải lại trang:
+    // câu chờ + ngữ cảnh nằm trong kho bộ nhớ, tải lại là mất).
+    if (!hoiVeTrang(cauHoiVeBuoc('roadmap', lang === 'en'), `/roadmap/${slug}`, lang === 'en')) router.push('/chat');
+  };
+
   if (!daGan || !veSheet || !hienTai) return null;
 
   const { node, stageLabel, stageNo, stepIndex, totalSteps } = hienTai;
@@ -438,7 +541,9 @@ export default function BangBuocV2({
     isDone || isCurrent || node.kind === 'alternative' || node.kind === 'info';
 
   return createPortal(
-    <div className="fixed inset-0 z-[200]">
+    /* `cm-duoi-chat` + `right: --cm-ben`: khi panel CuongMini mở (≥1024px) khung bước lùi sang trái và nằm DƯỚI khung
+       chat (globals.css) — vừa đọc bước vừa hỏi được. Biến không có ⇒ 0px, bố cục y như cũ. */
+    <div className="cm-duoi-chat fixed inset-0 z-[200]" style={{ right: 'var(--cm-ben, 0px)' }}>
       <div
         aria-hidden="true"
         onClick={onClose}
@@ -450,6 +555,7 @@ export default function BangBuocV2({
         role="dialog"
         aria-modal="true"
         aria-labelledby={headingId}
+        style={{ right: 'var(--cm-ben, 0px)' }}
         className={cn(
           s.nganBuoc,
           sheetHien && s.nganBuocMo,
@@ -644,6 +750,17 @@ export default function BangBuocV2({
               className="flex-1"
             >
               {isDone ? c.daXong : c.danhDauDaXong}
+            </Button>
+
+            <Button
+              variant="secondary"
+              size="md"
+              leftIcon={<MessageCircle size={16} className="text-ct-accent-text" />}
+              title={c.hoiCuongMiniNhan}
+              aria-label={c.hoiCuongMiniNhan}
+              onClick={hoiCuongMiniVeBuoc}
+            >
+              <span className="hidden sm:inline">{c.hoiCuongMini}</span>
             </Button>
 
             {hienTai.nextId !== null && (

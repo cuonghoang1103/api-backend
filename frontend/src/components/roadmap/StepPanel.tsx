@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, ArrowRight, Check, Circle, ExternalLink, GitBranch, Loader2, X, Lightbulb, BookOpenText, Sparkles,
@@ -121,6 +122,7 @@ export default function StepPanel({
   isDone: boolean; isAuthenticated: boolean; toggling: boolean;
   onToggleDone: () => void; onClose: () => void; onPrev: (() => void) | null; onNext: (() => void) | null; posLabel: string;
 }) {
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [chiTiet, setChiTiet] = useState<RoadmapNodeBodyT | null>(() => boNhoBody.get(`${slug}:${node.id}`) ?? null);
   const [dangTai, setDangTai] = useState(false);
@@ -304,7 +306,7 @@ export default function StepPanel({
               {isDone ? s.markedDone : s.markDone}
             </button>
             <button type="button"
-              onClick={() => { if (!hoiVeTrang(cauHoiVeBuoc('roadmap', lang === 'en'), `/roadmap/${slug}`, lang === 'en')) window.location.assign('/chat'); }}
+              onClick={() => { if (!hoiVeTrang(cauHoiVeBuoc('roadmap', lang === 'en'), `/roadmap/${slug}`, lang === 'en')) router.push('/chat'); /* router, KHÔNG tải lại trang: câu chờ + ngữ cảnh nằm trong kho bộ nhớ */ }}
               title={lang === 'vi' ? 'Hỏi CuongMini về bước này (bài đọc của bước tự đi kèm)' : 'Ask CuongMini about this step (the step reading is included)'}
               className="inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-sm font-semibold transition hover:opacity-90"
               style={{ borderColor: `${color}66`, color }}>

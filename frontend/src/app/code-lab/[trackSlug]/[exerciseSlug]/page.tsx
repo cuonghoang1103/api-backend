@@ -25,7 +25,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useParams, usePathname, useSearchParams } from 'next/navigation';
+import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft, Loader2, CheckCircle2, Save, Play, ChevronLeft, ChevronRight, FileText, KeyRound, Sparkles,
   GraduationCap, Code2, X, Terminal, Lightbulb, Bug, History, Upload, MonitorPlay, ListChecks, Youtube, Lock, MessageCircle,
@@ -89,6 +89,7 @@ export default function ExerciseDetailPage() {
   const khoa = searchParams.get('khoa') || '';
   const reflabel = searchParams.get('reflabel') || '';
   const pathname = usePathname();
+  const router = useRouter();
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const isLab211 = params.trackSlug === 'lab211';
 
@@ -593,7 +594,7 @@ export default function ExerciseDetailPage() {
           <button
             type="button"
             className="cl-navbtn"
-            onClick={() => { if (!hoiVeTrang(cauHoiVeBuoc('code-lab', lang === 'en'), pathname ?? '/code-lab', lang === 'en')) window.location.assign('/chat'); }}
+            onClick={() => { if (!hoiVeTrang(cauHoiVeBuoc('code-lab', lang === 'en'), pathname ?? '/code-lab', lang === 'en')) router.push('/chat'); /* router, KHÔNG tải lại trang: câu chờ + ngữ cảnh nằm trong kho bộ nhớ */ }}
             title="Hỏi CuongMini về đề này — đề, code đang viết và kết quả chạy gần nhất tự đi kèm"
             aria-label="Hỏi CuongMini về đề này"
           >

@@ -164,6 +164,8 @@ export const CHU_MOT_LO_TRINH_V2 = {
     nangCao: 'Nâng cao',
     danhDauDaXong: 'Đánh dấu đã xong',
     dangNhapDeLuu: 'Đăng nhập để lưu tiến độ.',
+    hoiCuongMini: 'Hỏi CuongMini',
+    hoiCuongMiniNhan: 'Hỏi CuongMini về bước này — bài đọc của bước tự đi kèm',
 
     // Loading & empty
     dangTai: 'Đang tải lộ trình',
@@ -255,6 +257,8 @@ export const CHU_MOT_LO_TRINH_V2 = {
     nangCao: 'Advanced',
     danhDauDaXong: 'Mark as done',
     dangNhapDeLuu: 'Sign in to save your progress.',
+    hoiCuongMini: 'Ask CuongMini',
+    hoiCuongMiniNhan: 'Ask CuongMini about this step — the step reading is included',
 
     // Loading & empty
     dangTai: 'Loading learning path',

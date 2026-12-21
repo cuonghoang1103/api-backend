@@ -23,6 +23,7 @@
 
 import { linkChiaSe } from '@/components/sach-hoc/moiTruong';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   ChevronDown,
   ChevronLeft,
@@ -112,6 +113,7 @@ function readInitialParams() {
 }
 
 export default function SimulationStudio() {
+  const router = useRouter();
   const initial = useRef(readInitialParams());
 
   const [scenarioId, setScenarioId] = useState(() => getScenario(initial.current.scenarioId).id);
@@ -337,8 +339,9 @@ export default function SimulationStudio() {
   }, [engine.stepIndex, steps, panels, scenario, options, lang]);
   useNguCanhTrang(nguCanhMoPhong);
   const hoiBuocNay = useCallback(() => {
-    if (!hoiVeTrang(cauHoiVeBuoc('mo-phong', lang === 'en'), '/simulation', lang === 'en')) window.location.assign('/chat');
-  }, [lang]);
+    // Khung nổi không mở được ⇒ /chat bằng router — tải lại trang là mất câu chờ + ngữ cảnh (kho chỉ nằm trong bộ nhớ).
+    if (!hoiVeTrang(cauHoiVeBuoc('mo-phong', lang === 'en'), '/simulation', lang === 'en')) router.push('/chat');
+  }, [lang, router]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

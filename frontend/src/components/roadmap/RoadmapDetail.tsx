@@ -185,8 +185,10 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
   }, [isAuthenticated, s.loginToSave, lang]);
 
   /* NGỮ CẢNH cho CuongMini (21/12/2026): tổng quan lộ trình — tên, các giai đoạn, giai đoạn đang cuộn tới, tiến độ.
-     Khung bước (StepPanel) đăng ký uuTien 1 nên thắng cái này khi đang mở một bước. */
-  useNguCanhTrang(data ? {
+     Khung bước (StepPanel) đăng ký uuTien 1 nên thắng cái này khi đang mở một bước.
+     Giao diện v2 (production): `TrangMotLoTrinhV2` tự đăng ký tổng quan (có chặng đang cuộn tới — `changDangXem` ở đây
+     chỉ v1 cập nhật) ⇒ ở v2 bỏ đăng ký này, khỏi hai đăng ký cùng uuTien 0 (CUONGMINIV22212). */
+  useNguCanhTrang(data && !uiV2 ? {
     loai: 'roadmap',
     tieuDe: `Roadmap · ${data.title}`,
     muc: ['Roadmap', data.title, ...(changDangXem != null ? [data.stages.find((x) => x.stage === changDangXem)?.stageLabel ?? ''] : [])].filter(Boolean),

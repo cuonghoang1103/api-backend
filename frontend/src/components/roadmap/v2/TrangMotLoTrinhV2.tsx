@@ -28,6 +28,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import HuyHieuDu100 from '@/components/ui/HuyHieuDu100';
 import { Tabs, type TabItem } from '@/components/ui/Tabs';
 import { cn } from '@/lib/utils';
+import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import { roadmapIcon } from '../icons';
 import type { Lang, Strings } from '../roadmapUi';
 import BangBuocV2, { type BuocDangMoV2 } from './BangBuocV2';
@@ -360,6 +361,42 @@ export default function TrangMotLoTrinhV2({
   const hoanThanhHet = total > 0 && doneCount >= total;
   const RoadmapIcon = roadmapIcon(data?.icon);
   const khoaPhuHien = moKhoaPhu ? khoaPhu : khoaPhu.slice(0, 4);
+
+  /*
+   * NGỮ CẢNH cho CuongMini (22/12/2026, CUONGMINIV22212): tổng quan lộ trình — tên, mô tả, tiến độ, chặng đang cuộn tới,
+   * bước học tiếp, các chặng + bước (✓ = đã xong), khoá trên web phủ lộ trình. Khung bước (`BangBuocV2`) đăng ký uuTien 1
+   * nên thắng cái này khi đang mở một bước. Bản v1 nằm trong `RoadmapDetail` (tắt khi v2 để khỏi hai đăng ký cùng mức).
+   */
+  const en = lang === 'en';
+  const changXem =
+    changDangXem !== null ? data?.stages.find((x) => x.stage === changDangXem) : undefined;
+  useNguCanhTrang(
+    data
+      ? {
+          loai: 'roadmap',
+          tieuDe: `Roadmap · ${data.title}`,
+          muc: ['Roadmap', data.title, ...(changXem ? [changXem.stageLabel] : [])],
+          buoc: changXem
+            ? `${en ? 'Viewing stage' : 'Đang xem chặng'} ${changXem.stage + 1}: ${changXem.stageLabel}`
+            : undefined,
+          noiDung: [
+            data.description ?? '',
+            `${en ? 'Progress' : 'Tiến độ'}: ${doneCount}/${total} (${pct}%)`,
+            currentNode ? `${en ? 'Next step to learn' : 'Bước học tiếp'}: ${currentNode.title}` : '',
+            ...data.stages.map(
+              (st) =>
+                `${st.stage + 1}. ${st.stageLabel}: ${st.nodes.map((n) => `${n.title}${done.has(n.id) ? ' ✓' : ''}`).join(', ')}`,
+            ),
+            khoaPhu.length
+              ? `${en ? 'Courses on the site covering this roadmap' : 'Khoá trên web phủ lộ trình này'}: ${khoaPhu.map((k) => k.ten).join(' · ')}`
+              : '',
+          ]
+            .filter(Boolean)
+            .join('\n'),
+          ngonNguTrang: en ? 'en' : 'vi',
+        }
+      : null,
+  );
 
   return (
     <div className="min-h-screen bg-ct-canvas pb-20 pt-20 text-ct-text sm:pt-24">
@@ -783,6 +820,7 @@ export default function TrangMotLoTrinhV2({
       {/* D. Step drawer */}
       <BangBuocV2
         slug={slug}
+        tenLoTrinh={data?.title}
         active={activeBuoc}
         lang={lang}
         oldStrings={oldStrings}

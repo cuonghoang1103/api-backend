@@ -453,7 +453,7 @@ details[open] > summary .cl-caret { transform: rotate(90deg); }
   border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-secondary);
   transition: border-color 0.14s var(--cl-ease), color 0.14s var(--cl-ease);
 }
-a.cl-navbtn:hover { border-color: color-mix(in srgb, var(--cl-accent) 50%, var(--border-color)); color: var(--text-primary); }
+a.cl-navbtn:hover, button.cl-navbtn:hover { border-color: color-mix(in srgb, var(--cl-accent) 50%, var(--border-color)); color: var(--text-primary); }
 .cl-navbtn[data-primary] { color: var(--text-primary); }
 .cl-navbtn[aria-disabled="true"] { opacity: 0.4; }
 

@@ -277,6 +277,12 @@ export function tenGoc(video: string): string {
 }
 
 /** Chuẩn bị clip cho ffmpeg (tệp nguồn, khúc đã kẹp, khung ra, reframe, tốc độ, chuyển cảnh). Chuỗi = lỗi. (Stems J2 dùng lại: `xuatVai.ts`.) */
+/** MCVUA — vừa khung của góc multicam khi chọn "giống góc 1": cùng quy tắc với clip góc 1 (`vuaCua` trong chuanBiClip). */
+export function vuaGocMulticam(d: DuAn, rN: number, cN: number, tl: number): VuaKhung {
+  if (Math.abs(rN / cN - tl) < 0.01) return { kieu: 'gian' };
+  return d.xuat.cachVua === 'nen-mo' ? { kieu: 'nen-mo' } : { kieu: 'cat', ...vungCat(rN, cN, tl, d.xuat.reX, d.xuat.reY) };
+}
+
 export async function chuanBiClip(goc: string, p: Phien): Promise<string | {
   tepNguon: Map<string, { tep: string; thoiLuong: number; rong: number; cao: number; coAm: boolean }>;
   chuoi: DuAn['chuoi']; tong: number; video: string; rong: number; cao: number; clipXuat: ClipXuat[];
@@ -468,6 +474,8 @@ export async function xuatChay(
   { const r = await amPhuKho(d, tong); if (typeof r === 'string') return huyVoi(r); amPhuXuat.push(...r); }
   // Video phủ (B-roll / PiP): tệp của mục nguồn; khúc vượt cuối bản dựng bị xén; có âm lượng ⇒ trộn như âm phụ.
   const videoPhu: NonNullable<ThamSoXuat['videoPhu']> = [];
+  const nChinh = tepNguon.get('') ?? [...tepNguon.values()][0];
+  const tlChinh = tiLeKhung(d.xuat.khung, nChinh.rong, nChinh.cao);
   // Multicam (J1): đoạn góc 2..4 là video phủ phủ kín khung, nằm DƯỚI video phủ người dùng tự thêm.
   for (const v of [...videoPhuMulticam(d), ...d.videoPhu]) {
     if (v.an || v.batDau >= tong - 0.05) continue;
@@ -477,7 +485,13 @@ export async function xuatChay(
     const dt = await doTep(tep);
     const b = Math.min(v.b, dt.thoiLuong ?? v.b, v.a + (tong - v.batDau));
     if (b - v.a < 0.05) continue;
-    videoPhu.push({ tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau, ...(v.hinh ? { hinh: v.hinh } : {}), ...(v.vien ? { vien: v.vien } : {}), ...(matNaPhu.has(v.id) ? { matNa: matNaPhu.get(v.id)! } : {}), ...(dt.hdr ? { hdr: dt.hdr } : {}), ...(dt.maTran === '601' ? { maTran: dt.maTran } : {}) });
+    // KBMC — góc multicam thay hình một clip có Ken Burns ⇒ bản xuất áp cùng chuyển động lên góc (chỉ số clip trong `chuoi` đã kẹp).
+    const iKb = 'clipGoc1' in v ? chuoi.findIndex((c) => c.id === v.clipGoc1) : -1;
+    const kb = iKb >= 0 && chuoi[iKb].chuyenDong ? { kb: { kieu: chuoi[iKb].chuyenDong!, clip: iKb } } : {};
+    // CHUYENGOC — đánh dấu góc multicam (lớp màu chuyển cảnh phủ lên). MCVUA — "Góc phụ: giống góc 1" ⇒ vừa khung như góc 1.
+    const laGoc = 'clipGoc1' in v;
+    const vuaGoc = laGoc && d.multicam?.vuaGoc === 'giong-goc-1' && dt.rong && dt.cao ? { vuaGoc: vuaGocMulticam(d, dt.rong, dt.cao, tlChinh) } : {};
+    videoPhu.push({ ...kb, ...(laGoc ? { goc: true } : {}), ...vuaGoc, tep, a: v.a, b, batDau: v.batDau, vua: v.vua, x: v.x, y: v.y, rong: v.rong, bo: v.bo, khoaMau: v.khoaMau, ...(v.hinh ? { hinh: v.hinh } : {}), ...(v.vien ? { vien: v.vien } : {}), ...(matNaPhu.has(v.id) ? { matNa: matNaPhu.get(v.id)! } : {}), ...(dt.hdr ? { hdr: dt.hdr } : {}), ...(dt.maTran === '601' ? { maTran: dt.maTran } : {}) });
     if (v.amLuong > 0 && dt.coAm !== false) amPhuXuat.push({ tep, a: v.a, batDau: v.batDau, dai: b - v.a, lapLai: false, heSo: v.amLuong, moVao: 0, moRa: 0, kieu: 'sfx' });
   }
   // Ghi nguồn: mọi mục kho đã dùng (lớp ảnh/lottie/3D, âm thanh phụ, LUT + lớp phủ) — cùng hàm với gói đăng bài.

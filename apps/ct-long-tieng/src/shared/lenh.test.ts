@@ -106,7 +106,7 @@ describe('lệnh thời gian + cài đặt', () => {
   });
   it('lệnh lạ ⇒ lỗi; mọi lệnh đều có mô tả', () => {
     expect(apDung(d0, { loai: 'lenhLa' } as unknown as Lenh).loi).toMatch(/Lệnh lạ/);
-    expect(Object.keys(MO_TA_LENH)).toHaveLength(89); // +datLienKet (21/12)
+    expect(Object.keys(MO_TA_LENH)).toHaveLength(90); // +datLienKet (21/12) + datVuaGocMulticam (MCVUA 21/12)
   });
 });
 

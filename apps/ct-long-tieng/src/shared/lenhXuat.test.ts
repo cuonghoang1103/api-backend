@@ -157,10 +157,10 @@ describe('dungLenhXuat', () => {
     ] });
     expect(a.join(' ')).toContain('-ss 3 -t 2 -i /v/broll.mp4 -ss 0 -t 4 -i /v/pip.mov');
     const l = loc(a);
-    expect(l).toContain('[4:v]setpts=PTS-STARTPTS,fps=30,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,format=yuva420p,setpts=PTS+2/TB[vp0]');
-    expect(l).toContain("[vg][vp0]overlay=x=0:y=0:eof_action=pass:format=auto:enable='between(t,2,4)'[vpo0]");
+    expect(l).toContain("[4:v]setpts='PTS-STARTPTS+clip(STARTPTS,0,0.1/TB)+2/TB',fps=30,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,setsar=1,format=yuva420p,tpad=stop_mode=clone:stop=2[vp0]");
+    expect(l).toContain("[vg][vp0]overlay=x=0:y=0:eof_action=pass:format=auto:enable='gte(t,1.9995)*lt(t,3.9995)'[vpo0]");
     expect(l).toContain('scale=512:-2,setsar=1,format=yuva420p,chromakey=color=0x00ff00:similarity=0.3:blend=0.1,geq=');
-    expect(l).toContain("[vpo0][vp1]overlay=x=960-overlay_w/2:y=180-overlay_h/2:eof_action=pass:format=auto:enable='between(t,6,10)'[vpo1]");
+    expect(l).toContain("[vpo0][vp1]overlay=x=960-overlay_w/2:y=180-overlay_h/2:eof_action=pass:format=auto:enable='gte(t,5.9995)*lt(t,9.9995)'[vpo1]");
     expect(l).toContain('[vpo1]format=yuv420p');
   });
   it('chuỗi trống ⇒ báo lỗi rõ', () => {
@@ -190,7 +190,7 @@ describe('MAU043 — nguồn ma trận 601 (SD thiếu thẻ…) đổi sang 709
   it('video phủ 601 ⇒ đổi đầu chuỗi của nó', () => {
     const vp = { tep: '/b.mp4', a: 0, b: 2, batDau: 1, vua: 'phu' as const, x: 0.5, y: 0.5, rong: 1, bo: 0, khoaMau: null };
     const l = loc(dungLenhXuat({ ...goc, videoPhu: [{ ...vp, maTran: '601' }] }));
-    expect(l).toMatch(new RegExp(`\\[\\d+:v\\]${T601.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},setpts=PTS-STARTPTS`));
+    expect(l).toMatch(new RegExp(`\\[\\d+:v\\]${T601.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')},setpts='PTS-STARTPTS`));
     expect(loc(dungLenhXuat({ ...goc, videoPhu: [vp] }))).not.toContain('zscale');
   });
 });

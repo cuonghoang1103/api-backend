@@ -41,6 +41,11 @@ export interface Multicam {
   cat: DiemCat[];
   /** Mục làm tiếng chính (để hiện + gỡ cùng multicam); null = tiếng camera góc 1. Tiếng thật nằm ở `tiengThay`. */
   tieng: string | null;
+  /**
+   * MCVUA — cách vừa khung của góc 2..4 khi tỉ lệ khác khung xuất. THIẾU = 'cat-phu' (cắt phủ giữa, như mọi bản trước) —
+   * dự án cũ và multicam mới tạo đều KHÔNG ghi trường này; chỉ có khi người dùng chọn. 'giong-goc-1' = theo `xuat.cachVua`.
+   */
+  vuaGoc?: 'cat-phu' | 'giong-goc-1';
 }
 
 const laSo = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
@@ -82,7 +87,11 @@ export function chuanHoaMulticam(v: unknown): Multicam | undefined {
     });
   }
   if (goc.length < 2) return undefined;
-  return { goc, cat: chuanHoaCat(o.cat, goc.length), tieng: laNguon(o.tieng) && o.tieng !== goc[0].nguon ? o.tieng : null };
+  return {
+    goc, cat: chuanHoaCat(o.cat, goc.length), tieng: laNguon(o.tieng) && o.tieng !== goc[0].nguon ? o.tieng : null,
+    // Chỉ giữ khi có SẴN trong dự án (không tự thêm vào dự án cũ).
+    ...(o.vuaGoc === 'cat-phu' || o.vuaGoc === 'giong-goc-1' ? { vuaGoc: o.vuaGoc } : {}),
+  };
 }
 
 /** Góc (1-based) đang dùng ở giây nguồn s của góc 1. */
@@ -126,10 +135,13 @@ export const giayGoc = (m: Multicam, goc: number, s: number): number => { const 
  * Các đoạn góc 2..4 ⇒ VIDEO PHỦ phủ kín khung (tiếng tắt), đúng đường xuất của B-roll. Đoạn góc chưa ghi (trước khi bấm
  * máy / sau khi tắt) bị xén ⇒ chỗ đó hiện góc 1. Nằm DƯỚI video phủ người dùng tự thêm (xuất trước trong danh sách).
  */
-export function videoPhuMulticam(d: Pick<DuAn, 'chuoi' | 'multicam'>): VideoPhu[] {
+/** Góc multicam trải thành video phủ + id clip góc 1 nó thay hình (KBMC: Ken Burns của clip đó áp lên cả góc). Không lưu vào dự án. */
+export type VideoPhuGoc = VideoPhu & { clipGoc1: string };
+
+export function videoPhuMulticam(d: Pick<DuAn, 'chuoi' | 'multicam'>): VideoPhuGoc[] {
   const m = d.multicam;
   if (!m) return [];
-  const ra: VideoPhu[] = [];
+  const ra: VideoPhuGoc[] = [];
   for (const x of doanMulticam(d)) {
     if (x.goc === 1) continue;
     const g = m.goc[x.goc - 1];
@@ -147,7 +159,7 @@ export function videoPhuMulticam(d: Pick<DuAn, 'chuoi' | 'multicam'>): VideoPhu[
       const a = Math.max(0, dauB);
       ra.push({
         id: `mc${ra.length + 1}`, ten: `Góc ${x.goc}`, nguon: g.nguon, a, b: a + (bb - aa), batDau: x.T0 + (aa - x.s0),
-        vua: 'phu', x: 0.5, y: 0.5, rong: 1, bo: 0, amLuong: 0, khoaMau: null, an: false,
+        vua: 'phu', x: 0.5, y: 0.5, rong: 1, bo: 0, amLuong: 0, khoaMau: null, an: false, clipGoc1: d.chuoi[x.i].id,
       });
     }
   }
@@ -283,3 +295,19 @@ export function tomTatMulticam(d: Pick<DuAn, 'chuoi' | 'multicam'>, tenNguon: (n
     doan: doanMulticam(d).slice(0, 400).map((x) => ({ tu: r3(x.T0), den: r3(x.T1), goc: x.goc })),
   };
 }
+
+/**
+ * CHUYENGOC — chỗ nối vào clip `i` có chuyển cảnh nằm (một phần) dưới góc multicam 2..4 không. Bản xuất trộn chuyển cảnh
+ * trong luồng clip góc 1, góc phủ đè SAU nên che mất nó; chỉ "Qua đen" / "Chớp trắng" được phủ lại bằng lớp màu
+ * (`lenhXuat.ts › locLopChuyenMau`). Kiểu khác ⇒ UI cảnh báo. Cửa xấp xỉ [nối − d/2, nối + d/2].
+ */
+export function chuyenBiGocChe(d: Pick<DuAn, 'chuoi' | 'multicam'>, i: number): boolean {
+  const c = d.chuoi[i];
+  if (!c?.chuyen || i < 1 || !d.multicam) return false;
+  const T = batDauClip(d.chuoi)[i];
+  const nua = c.chuyen.dai / 2;
+  return videoPhuMulticam(d).some((v) => v.batDau < T + nua && v.batDau + (v.b - v.a) > T - nua);
+}
+
+/** Kiểu chuyển cảnh mà bản xuất phủ lại được lên góc multicam (lớp màu fadeblack / fadewhite). */
+export const chuyenPhuDuocGoc = (xfade: string | undefined): boolean => xfade === 'fadeblack' || xfade === 'fadewhite';

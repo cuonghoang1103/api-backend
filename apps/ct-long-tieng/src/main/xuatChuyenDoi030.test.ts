@@ -17,6 +17,9 @@
  *   7. KHUNG047 (0.4.7): (a) đoạn tốc độ liền nhau CÙNG tốc độ gộp làm một (tay cầm của clip tốc độ 1 ⇒ không lọc gì, đọc thẳng
  *      `[N:v]`); (b) offset của xfade đặt đúng mép ô lưới cả bài (`offsetXfade` — trước đó lệch lưới làm clip sau chuyển cảnh
  *      vào trễ một khung). Quy (a) về danh sách tốc độ đã gộp + bỏ BUOC toàn tốc độ 1 từ 0; (b) quy offset cũ qua `offsetXfade`.
+ *   8. KHUNGVP (21/12/2026): video phủ đặt giờ bằng `setpts` TRƯỚC `fps` (giữ phần lẻ ⇒ khung đầu đúng ô lưới) thay `setpts=PTS+X/TB`
+ *      sau cùng; giữ khung cuối bằng `tpad`; cửa hiện `between(t,a,b)` ⇒ nửa mở `gte(t,a−0,0005)*lt(t,b−0,0005)`. Quy cả hai về
+ *      `VP_DAU`/`VP_CUOI`/`CUA(a,b)` (giờ bắt đầu vẫn được so qua `CUA`).
  *   Mọi chuỗi còn lại (đầu vào, -ss/-t, màu, look, video phủ, phụ đề, tiếng, mixer, LUFS, mã hoá) phải giống hệt.
  * - Máy có rubberband thì clip đổi tốc độ đi rubberband thay atempo (J7, có chủ ý) — phép so đặt "không rubberband" như 0.3.0.
  */
@@ -70,6 +73,15 @@ const chuanKhung = (a: string[]) => a.map((x) => (laFc(x) ? x.replace(/,(?:trim=
 /** Quy filter_complex về dạng chuẩn theo đúng 4 thay đổi có chủ ý ở đầu tệp. */
 function chuanFc(fc: string): string[] {
   let ds = fc.split(';').map((x) => x.replace(/interp=(trilinear|tetrahedral)/g, 'interp=*').replace(/deshake=rx=(?:24|32):ry=(?:24|32)/g, 'deshake=rx=*:ry=*'));
+  // (8) KHUNGVP — giờ + cửa của video phủ
+  const so4 = (n: number) => String(Math.round(n * 1000) / 1000);
+  ds = ds.map((x) => x
+    .replace(/setpts='PTS-STARTPTS\+clip\(STARTPTS,0,0\.1\/TB\)\+[\d.]+\/TB',fps=/g, 'VP_DAU,fps=')
+    .replace(/setpts=PTS-STARTPTS,fps=(?=\d+,)/g, 'VP_DAU,fps=')
+    .replace(/(^\[vpb\d+\]|,)tpad=stop_mode=clone:stop=2(\[vp\d+\])$/, '$1VP_CUOI$2')
+    .replace(/(^\[vpb\d+\]|,)setpts=PTS\+[\d.]+\/TB(\[vp\d+\])$/, '$1VP_CUOI$2')
+    .replace(/enable='between\(t,([\d.]+),([\d.]+)\)'(\[vpo\d+\])$/, (_, a: string, b: string, n: string) => `enable=CUA(${so4(Number(a))},${so4(Number(b))})${n}`)
+    .replace(/enable='gte\(t,([\d.]+)\)\*lt\(t,([\d.]+)\)'(\[vpo\d+\])$/, (_, a: string, b: string, n: string) => `enable=CUA(${so4(Number(a) + 0.0005)},${so4(Number(b) + 0.0005)})${n}`));
   // (3) afifo: [x]afifo[y] ⇒ bỏ, đổi [y] thành [x]
   for (;;) {
     const i = ds.findIndex((x) => /^\[[^\]]+\]afifo\[[^\]]+\]$/.test(x));

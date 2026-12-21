@@ -167,6 +167,17 @@ function HopMulticam({ mucId, duAn, m, mucs, tenNguon, thucHien, baoToast, dong 
             )}
           </div>
         )}
+        {mc && (
+          <div className="hang" style={{ padding: '6px 12px', gap: 8 }}>
+            <label htmlFor="mc-vua-goc">Góc phụ</label>
+            <select id="mc-vua-goc" className="o-nhap" aria-label="Cách vừa khung của góc 2–4" value={mc.vuaGoc ?? 'cat-phu'}
+              onChange={(e) => thucHien({ loai: 'datVuaGocMulticam', vua: e.target.value as 'cat-phu' | 'giong-goc-1' })}>
+              <option value="cat-phu">Cắt phủ (mặc định)</option>
+              <option value="giong-goc-1">Giống góc 1</option>
+            </select>
+            <span className="goi-y">Khi tỉ lệ góc khác khung xuất: cắt phủ giữa khung, hoặc theo cách vừa của góc 1 (cắt theo reframe / nền mờ).</span>
+          </div>
+        )}
         <div className="chan-hop">
           {mc && <button className="nut trong nho" onClick={() => { const r = thucHien({ loai: 'xoaMulticam' }); if (!r.loi) { baoToast('Đã gỡ multicam — ⌘Z để lấy lại.'); dong(); } }}>Gỡ multicam</button>}
           <span className="goi-y">Khớp trên máy, không gửi tệp đi đâu.</span>

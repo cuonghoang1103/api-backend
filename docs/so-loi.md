@@ -5,6 +5,41 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — CT Lồng Tiếng: xuất 16:9 "Nền mờ", góc multicam 2–4 vẫn cắt phủ trong khi góc 1 vừa khung (MCVUA)
+- **Triệu chứng:** xuất 16:9 với cách vừa "Nền mờ" từ nguồn dọc. Góc 1 (cam A) vừa khung trên nền mờ, cỡ ×0,563. Góc 3 (cam C) lại phủ kín khung, cỡ ×1,778. Đổi góc là hình nhảy cỡ.
+- **Nguyên nhân:** `locVideoPhu` luôn `scale…increase,crop` cho video phủ kín khung; `Multicam.tsx › GocVideo` luôn `object-fit: cover`. `xuat.cachVua` chỉ áp cho clip góc 1.
+- **Cách sửa:** KHÔNG đổi dự án đã lưu. Thêm tuỳ chọn `multicam.vuaGoc` ("Góc phụ: Cắt phủ / Giống góc 1", trong hộp Multicam; lệnh `datVuaGocMulticam`). Thiếu trường = cắt phủ. Multicam mới tạo cũng không ghi trường. "Giống góc 1" ⇒ `vuaGocMulticam` + `locVua` (cắt theo reX/reY / nền mờ của chính góc); khung xem dùng `kieuVuaGocXem`. Test tương thích: mở/lưu dự án cũ JSON không đổi (`mcVuaGoc.test.ts`); ffmpeg thật trong `chuyenGocXuat.test.ts`.
+- **Ảnh hưởng:** chỉ dự án Multicam mà góc khác tỉ lệ khung xuất, và chỉ khi người dùng chọn "Giống góc 1". Mặc định giữ nguyên hành vi cũ.
+- **Bài học:** đổi mặc định hiển thị của dự án đã lưu là đổi kết quả của người dùng. Thêm tuỳ chọn có giá trị mặc định = hành vi cũ, và test rằng mở/lưu không tự ghi trường mới.
+
+### 21/12/2026 — CT Lồng Tiếng: chuyển cảnh ở chỗ nối đang hiện góc multicam 2–4 biến mất trong bản xuất (CHUYENGOC)
+- **Triệu chứng:** dự án Multicam, góc 2 phủ qua chỗ nối có "Qua đen": khung xem tối rồi sáng lại, còn bản xuất phẳng (độ sáng 49,4 suốt cửa). Đo trên nguồn tổng hợp `ctlt-multicam-thu`.
+- **Nguyên nhân:** `shared/lenhXuat.ts` trộn chuyển cảnh (xfade) trong luồng clip góc 1. Góc 2..4 là video phủ (`locVideoPhu`) đè SAU xfade nên che mất nó.
+- **Cách sửa:** chỉ "Qua đen" / "Chớp trắng": `locLopChuyenMau` thêm lớp màu với alpha = đường cong fadeblack/fadewhite (`trongSuotChuyenMau`). Lớp nằm ngay sau các góc, trước video phủ người dùng và lớp chữ. Nó chỉ bật ở phần cửa mà góc (cờ `goc`) đang hiện. Kiểu khác chưa đổi hành vi: bảng thuộc tính hiện cảnh báo (`chuyenBiGocChe`). Test: `mcVuaGoc.test.ts` và `chuyenGocXuat.test.ts` (ffmpeg thật; khớp bản tham chiếu ±3 mức; lỗi cũ lệch > 30).
+- **Ảnh hưởng:** chỉ bản xuất dự án Multicam có Qua đen / Chớp trắng mà góc 2..4 phủ chỗ nối. Lệnh xuất mọi trường hợp khác không đổi một ký tự.
+- **Bài học:** thêm một lớp đè (multicam) thì phải soát mọi hiệu ứng nằm DƯỚI nó (Ken Burns, chuyển cảnh…). Kiểu không làm được thì cảnh báo trong UI, đừng để mất câm.
+
+### 21/12/2026 — CT Lồng Tiếng: "Qua đen" / "Chớp trắng" ở khung xem tối/sáng nhất ĐÚNG chỗ nối, bản xuất tối hẳn ở 20 % đầu cửa
+- **Triệu chứng:** đo từng khung quanh chỗ nối 11,0 s (cửa 1 s, nguồn tổng hợp): bản xuất đen hẳn từ 10,63 s rồi sáng dần tới 11,5 s. Khung xem là hình chữ V đối xứng, tối nhất ở 11,0 s. Lệch chuẩn hoá tới 0,73 (ở 10,63 s bản xuất 0, khung xem 0,73).
+- **Nguyên nhân:** `renderer/dung/xemHieuUng.ts › cssXemTruoc` dùng `brightness(1 − p)` / `brightness(1 + 2p)` tuyến tính theo khoảng cách tới chỗ nối. xfade `fadeblack`/`fadewhite` của ffmpeg (phase 0,2) có đường cong khác hẳn.
+- **Cách sửa:** `trongSuotChuyenMau(P)` = (1 − P)·ss(0,2;1;P) + P·(1 − ss(0,8;1;P)) (khớp ffmpeg-static ±3 mức, `chuyenXem.test.ts`). Qua đen ⇒ `brightness(1 − w)`. Chớp trắng ⇒ `invert(1) brightness(1 − w) invert(1)` = (1 − w)·hình + w·trắng. Đo lại trong app: lệch lớn nhất 0,73 → 0,24.
+- **Ảnh hưởng:** chỉ khung xem; bản xuất không đổi. Vẫn còn lệch ≤ 0,24 ở nửa sau cửa (bản xuất của app tối hơn công thức xfade đo riêng, chưa rõ vì sao). "Mờ chéo" / whip / zoom vẫn là xem gần đúng.
+- **Bài học:** xem trước "gần đúng" phải đo so với bản xuất theo từng khung; một hình chữ V trông hợp lý vẫn có thể sai 70 %.
+
+### 21/12/2026 — CT Lồng Tiếng: Ken Burns không hiện ở khung xem, và trong Multicam chỉ áp cho góc 1 (đổi góc là mất chuyển động, về góc 1 hình nhảy cỡ)
+- **Triệu chứng:** bật "Zoom chậm vào" trên dự án 2–3 góc: khung xem không đổi gì (đo mã vạch: tỉ lệ 1,0025 ở mọi giây), còn bản xuất góc 1 phóng 1,009→1,125 nhưng góc B/C đứng yên 1,000. Về lại góc 1 (khoảng 8,6–9 s) thì khung trong file "to hơn" hẳn preview. Undo về "Không" cũng không thấy preview đổi.
+- **Nguyên nhân:** `TrinhDung.tsx › KhungXem` không đọc `clip.chuyenDong` (chỉ bản xuất có zoompan). `shared/lenhXuat.ts` áp `locChuyenDong` lên luồng clip góc 1, mà góc 2..4 là video phủ (`videoPhuMulticam`) đè SAU đó nên không chịu chuyển động.
+- **Cách sửa:** `kenBurnsTai` (cùng công thức zoompan) + `kenBurnsXem` ⇒ transform CSS cho lớp `.lop-kb` (video chính, nền mờ, góc multicam; không áp cho mặt nạ, video phủ, lớp phủ). Góc multicam mang `clipGoc1` ⇒ `kb` ⇒ `locVideoPhu` ghim ô đầu (`fps:start_time`), zoompan với `on + s0 − o0`, rồi cộng lại giờ. Test: `kenBurns.test.ts`, `kenBurnsGoc.test.ts` (ffmpeg thật).
+- **Ảnh hưởng:** mọi dự án có Ken Burns: khung xem trước đây sai hoàn toàn. Bản xuất chỉ đổi với dự án Multicam có Ken Burns (góc 2..4 nay chuyển động cùng góc 1). Dự án không Multicam xuất y như cũ (golden 0.3.0 xanh).
+- **Bài học:** hiệu ứng "chỉ có ở bản xuất" phải có đường xem trước dùng CÙNG công thức. Khi thêm lớp đè (multicam), phải soát mọi hiệu ứng theo clip áp TRƯỚC lớp đè. Đo bằng mã vạch có tỉ lệ/tâm, đừng nhìn bằng mắt ở trình xem chỉ hiện tới giây.
+
+### 21/12/2026 — CT Lồng Tiếng: video phủ (góc máy multicam / B-roll / PiP) đặt ở giây LỆCH lưới khung hiện SỚM một khung, ô cuối lộ hình nền
+- **Triệu chứng:** đo bản xuất multicam 9:16 trên nguồn tổng hợp có timecode (ctlt-multicam-thu): góc B từ 10,517 s và 15,85 s, góc C từ 17,25 s hiện khung nguồn sớm hơn tiếng +33…+37 ms suốt cả đoạn. Đoạn góc B từ 3,000 s chỉ lệch +3 ms. Khung 517 (17,233 s) hiện góc 1 (cam A) thay cho góc 2, tức góc 1 loé đúng một khung giữa B → C. Khung xem không có lỗi này.
+- **Nguyên nhân:** `shared/lenhXuat.ts › locVideoPhu` chạy `setpts=PTS-STARTPTS` (bỏ phần lẻ δ của khung đầu sau `-ss a`), rồi `fps`, rồi mới `setpts=PTS+batDau/TB`, lúc này gốc thời gian đã là 1/fps nên phần lẻ bị CẮT. Ví dụ batDau 10,517 s = ô 315,5 bị kéo về ô 315, trong khi cửa enable chưa mở. Ô 316 vì thế hiện khung phủ thứ 2, và ô cuối của cửa không còn khung nào, nên `eof_action=pass` để lộ hình nền. Cửa `between(t,a,b)` cũng đóng cả hai đầu, khác khung xem (nửa mở).
+- **Cách sửa:** đặt giờ TRƯỚC `fps` và giữ δ (`setpts='PTS-STARTPTS+clip(STARTPTS,0,0.1/TB)+batDau/TB'`), để `fps` xếp mỗi khung vào ô gần nhất với giờ dựng thật của nó. Thêm `tpad` clone 2 khung ở đuôi. Cửa enable đổi thành nửa mở `gte(t,a)*lt(t,b)` (hàm `cuaNuaMo`). Test tái hiện bằng ffmpeg thật: `src/main/videoPhuKhung.test.ts` (đỏ ở mã cũ: "ô 46: khung phủ 20, kỳ vọng 19"; xanh ở mã mới). Nhánh `ctlt/multicam-2112`.
+- **Ảnh hưởng:** mọi bản xuất có video phủ bắt đầu lệch lưới khung (góc multicam cắt bằng phím lúc đang phát, B-roll và PiP kéo tay). Hình đi trước tiếng ~1 khung, và có thể loé một khung hình nền ở cuối đoạn. Khung xem không dính lỗi, nên preview ≠ bản xuất.
+- **Bài học:** `setpts` sau `fps` làm tròn XUỐNG theo 1/fps, nên mọi phép dời giờ phải làm trước khi xếp lưới. Kiểm thử bằng hai nguồn giống hệt nhau không bao giờ lộ lỗi lệch khung. Phải dùng nguồn có timecode đọc được bằng máy và độ lệch biết trước.
+
 ### 19/12/2026 — Đợt lồng lại cuong8: 3 video dựng lại xong nhưng vòng đẩy ghi "(đã có sẵn)" với URL giọng cũ (jp-ck-01, jp-ck-03, pjw-3-4)
 - **Triệu chứng:** `~/agent-nha/long-lai-1812/da-day.txt` ghi `jp-ck-01 …-6685bd86.mp4 (đã có sẵn)`. Đó đúng là URL đang phát trên web (giọng cũ), dù `video.mp4` đã dựng lại lúc 18/12 23:24. jp-ck-03 và pjw-3-4 cũng vậy. Nếu gắn web theo da-day.txt thì 3 bài này vẫn phát bản cũ mà mọi số đếm đều báo xong.
 - **Nguyên nhân:** `day-long-lai.sh` dòng 16 coi là "đã lên" khi thong-tin.json có `r2Url` và `video.mp4` KHÔNG mới hơn thong-tin.json. Ba tập này được dựng lại mà `r2Url` cũ không bị đặt về null, còn thong-tin.json được ghi ngay sau `video.mp4` (lệch 1 phút). Vì vậy phép so mtime cho kết quả "đã có", trong khi `r2Goc` (mtime bản gốc lúc tải lên) không khớp `video.mp4`.

@@ -112,16 +112,33 @@ export function bieuThucXung(moc: number[], dai: number, bien = 't'): string {
   return ds.map((m) => `between(${bien},${s3(m)},${s3(m + dai)})*(1-(${bien}-${s3(m)})/${s3(dai)})`).join('+');
 }
 
-/** Ken Burns trên một clip đã đưa về khung W×H dài `dai` giây: phóng to x2 rồi zoompan (đỡ rung hình). */
-export function locChuyenDong(kieu: string, W: number, H: number, dai: number, fps: number): string {
+/**
+ * Ken Burns trên một clip đã đưa về khung W×H dài `dai` giây: phóng to x2 rồi zoompan (đỡ rung hình).
+ * `lech` (KBMC 21/12): khung đầu của luồng này là khung thứ `lech` của clip (góc multicam phủ lên giữa clip) ⇒ cùng tiến độ
+ * `(on + lech)/N` với clip góc 1 ở cùng ô lưới. `lech = 0` ⇒ chuỗi y như cũ.
+ */
+export function locChuyenDong(kieu: string, W: number, H: number, dai: number, fps: number, lech = 0): string {
   const N = Math.max(1, Math.round(dai * fps));
-  const p = `(on/${N})`;
+  const p = lech ? `((on+${lech})/${N})` : `(on/${N})`;
   const z = kieu === 'zoom-vao' ? `1+0.18*${p}` : kieu === 'zoom-ra' ? `1.18-0.18*${p}` : '1.15';
   const giuaX = 'iw/2-(iw/zoom/2)';
   const giuaY = 'ih/2-(ih/zoom/2)';
   const x = kieu === 'lia-trai' ? `(iw-iw/zoom)*(1-${p})` : kieu === 'lia-phai' ? `(iw-iw/zoom)*${p}` : giuaX;
   const y = kieu === 'lia-len' ? `(ih-ih/zoom)*(1-${p})` : kieu === 'lia-xuong' ? `(ih-ih/zoom)*${p}` : giuaY;
   return `scale=${W * 2}:${H * 2}:flags=bicubic,zoompan=z='${z}':x='${x}':y='${y}':d=1:s=${W}x${H}:fps=${fps},setsar=1`;
+}
+
+/**
+ * Ken Burns tại tiến độ p (0..1) — CÙNG công thức với `locChuyenDong`: hệ số phóng z và góc trên-trái (fx, fy) của vùng nhìn,
+ * tính bằng phần của khung (vùng nhìn rộng 1/z). Khung xem dùng để dựng transform CSS (xem trước trước đây bỏ qua Ken Burns).
+ */
+export function kenBurnsTai(kieu: string, p: number): { z: number; fx: number; fy: number } {
+  const q = Math.min(1, Math.max(0, p));
+  const z = kieu === 'zoom-vao' ? 1 + 0.18 * q : kieu === 'zoom-ra' ? 1.18 - 0.18 * q : 1.15;
+  const du = 1 - 1 / z;
+  const fx = kieu === 'lia-trai' ? du * (1 - q) : kieu === 'lia-phai' ? du * q : du / 2;
+  const fy = kieu === 'lia-len' ? du * (1 - q) : kieu === 'lia-xuong' ? du * q : du / 2;
+  return { z, fx, fy };
 }
 
 /** Hiệu ứng thêm quanh chỗ nối (cửa sổ [T − d/2, T + d/2]) áp lên luồng đã ghép. */

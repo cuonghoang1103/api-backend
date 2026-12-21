@@ -28,7 +28,7 @@ import { chayFfmpeg, doTep } from './doVideo';
 import { cauDung, kiemHuy, theoMuc } from './huyTheoMuc';
 import { TEN_VIEC_HUY } from '../shared/huyMuc';
 import { canMoHinh, LoiThieuMoHinh, tepMoHinh } from './moHinh';
-import { theoDoiVung } from './tachNguoi';
+import { bamVungTS, NGUONG_TIN_BAM } from './bamVatChay';
 import { duongDanMuc, tepVideoCua } from './thuVien';
 
 /** Bản SAM 2.1 ⇒ mục trong trình quản lý model + cấu hình của gói `sam2`. */
@@ -220,8 +220,8 @@ export async function rotoXoa(goc: string, mucId: string, id: unknown): Promise<
 }
 
 /**
- * Bám mặt nạ theo vật: bám vùng quanh điểm (x, y) của khung ra ở giây dựng T suốt phần còn lại của clip (Apple Vision,
- * dùng lại `theoDoiVung` của bám lớp) ⇒ độ dời (dx, dy) theo giây NGUỒN, chuẩn khung ra — renderer cộng vào khoá mặt nạ.
+ * Bám mặt nạ theo vật: bám vùng quanh điểm (x, y) của khung ra ở giây dựng T suốt phần còn lại của clip (bộ bám TS
+ * `bamVatChay.ts` — thay Apple Vision từ 21/12) ⇒ độ dời (dx, dy) theo giây NGUỒN, chuẩn khung ra — renderer cộng vào khoá mặt nạ.
  */
 export async function bamMatNa(goc: string, mucId: string, v: unknown, thamSo: unknown): Promise<{ ok: boolean; loi?: string; khoa?: Array<{ t: number; dx: number; dy: number }> }> {
   const o = (typeof thamSo === 'object' && thamSo ? thamSo : {}) as Record<string, unknown>;
@@ -241,13 +241,14 @@ export async function bamMatNa(goc: string, mucId: string, v: unknown, thamSo: u
   const rh = Math.max(0.08, Math.min(0.4, so(o.cao, 0.14) / h0.h));
   const vung: [number, number, number, number] = [Math.max(0, sx - rw / 2), Math.max(0, sy - rh / 2), Math.min(1, rw), Math.min(1, rh)];
   if (k.c.b - k.tn < 0.2) return { ok: false, loi: 'Còn quá ít clip sau giây này để bám — đứng ở đầu khúc cần bám.' };
-  const r = await theoDoiVung(k.tep, k.tn, k.c.b, 'bam', vung);
+  // Bám bằng bộ bám TS (21/12) thay Vision: Vision đứng yên trên vật một màu / nền có vân (sai tới 42 px) mà vẫn báo tin cao.
+  const r = await bamVungTS(k.tep, k.tn, k.c.b, vung);
   if (!r.ok || !r.mau) return { ok: false, loi: r.loi ?? 'Không bám được.' };
   const khoa: Array<{ t: number; dx: number; dy: number }> = [];
   let mat = 0;
   for (let i = 0; i < r.mau.length; i += 1) {
     const m = r.mau[i];
-    if (!m.r || (m.c ?? 1) < 0.3) { mat += 1; if (mat >= 8) break; continue; }
+    if (!m.r || (m.c ?? 1) < NGUONG_TIN_BAM) { mat += 1; if (mat >= 8) break; continue; }
     mat = 0;
     if (i % 3 !== 0 && i !== r.mau.length - 1) continue;
     const h = hopTai(m.t);

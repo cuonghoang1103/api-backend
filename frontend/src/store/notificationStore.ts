@@ -25,6 +25,7 @@
  * is much cheaper than re-hydrating on every route change.
  */
 
+import { quenLuotGoi } from '@/lib/gopLuotGoi';
 import { create } from 'zustand';
 import { notificationApi } from '@/lib/api';
 import type { SocialNotification, NotificationListResponse } from '@/types/social';
@@ -129,6 +130,7 @@ export const useNotificationStore = create<NotificationState>((set, get) => ({
       // messagingStore, which itself lazy-imports messageCache).
       try {
         const { useMessagingStore } = await import('./messagingStore');
+        quenLuotGoi('/messages');
         await useMessagingStore.getState().refreshUnread();
       } catch {
         /* best-effort — the messenger badge will catch up on next

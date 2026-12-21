@@ -1,4 +1,5 @@
 import { QueryClient } from '@tanstack/react-query';
+import { thuLaiNeuTam } from './loiTam';
 
 /**
  * Shared QueryClient.
@@ -19,11 +20,11 @@ function makeClient(): QueryClient {
       queries: {
         staleTime: 5 * 60 * 1000,
         gcTime: 30 * 60 * 1000,
-        retry: 2,
+        retry: thuLaiNeuTam(2),
         refetchOnWindowFocus: false,
         refetchOnReconnect: true,
       },
-      mutations: { retry: 1 },
+      mutations: { retry: thuLaiNeuTam(1) },
     },
   });
 }

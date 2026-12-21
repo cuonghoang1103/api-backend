@@ -393,7 +393,8 @@ export default function SiteNav() {
             <button type="button" className={s.searchPill} onClick={() => setPaletteOpen(true)} onPointerEnter={warmPanels}>
               <MagnifyingGlass size={15} weight="bold" aria-hidden />
               <span>{t.searchHint}</span>
-              <kbd className={s.kbd}>⌘K</kbd>
+              {/* Trang tự giữ ⌘K (Sổ tay, CT Work) thì phím đó không mở ô này ⇒ đừng ghi. */}
+              {!pageOwnsCmdK(pathname) && <kbd className={s.kbd}>⌘K</kbd>}
             </button>
             <button type="button" className={`${s.iconBtn} ${s.searchIcon}`} aria-label={t.search} onClick={() => setPaletteOpen(true)}>
               <MagnifyingGlass />

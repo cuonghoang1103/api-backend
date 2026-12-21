@@ -1,0 +1,49 @@
+import type { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
+
+/**
+ * Gộp lượt GET trùng (WEB-41): mỗi lần mở trang, nhiều nơi cùng hỏi một thứ (theme, âm thanh, học viện… cùng đọc
+ * /users/me/preferences; init + lúc socket nối + hàng "đang hoạt động" cùng đọc /messages/online).
+ * Lượt đang bay thì dùng chung; vừa về xong thì dùng lại thêm một nhịp ngắn theo bảng. Mọi lượt GHI vào cùng nhóm
+ * xoá bản nhớ, nên đọc sau khi ghi luôn là dữ liệu mới.
+ */
+const BANG: { duong: string; nhom: string; giuMs: number }[] = [
+  { duong: '/users/me/preferences', nhom: '/users/me', giuMs: 10_000 },
+  { duong: '/messages/online', nhom: '/messages', giuMs: 3_000 },
+  // Số chưa đọc và danh sách thay đổi theo sự kiện realtime ⇒ chỉ gộp lượt đang bay / vừa về.
+  { duong: '/messages/unread-count', nhom: '/messages', giuMs: 800 },
+  { duong: '/messages/threads', nhom: '/messages', giuMs: 800 },
+];
+
+let quenNhom: (duong: string) => void = () => {};
+/** Sự kiện realtime báo dữ liệu vừa đổi ⇒ gọi trước khi đọc lại, để không nhận bản vừa nhớ. */
+export const quenLuotGoi = (duong: string): void => quenNhom(duong);
+
+export function gopLuotGoi(api: AxiosInstance, bayGio: () => number = Date.now): void {
+  const nho = new Map<string, { hua: Promise<AxiosResponse>; hetLuc: number }>();
+  const goc = api.get.bind(api);
+
+  api.get = ((url: string, cfg?: AxiosRequestConfig) => {
+    const muc = BANG.find((m) => m.duong === url);
+    // Có tín hiệu huỷ / cấu hình lạ ⇒ lượt gọi riêng, không gộp.
+    if (!muc || typeof window === 'undefined' || (cfg && Object.keys(cfg).some((k) => k !== 'params'))) return goc(url, cfg);
+    const khoa = `${url}|${JSON.stringify(cfg?.params ?? null)}`;
+    const co = nho.get(khoa);
+    if (co && bayGio() < co.hetLuc) return co.hua;
+    const hua = goc(url, cfg) as Promise<AxiosResponse>;
+    const o = { hua, hetLuc: Infinity };
+    nho.set(khoa, o);
+    hua.then(() => { o.hetLuc = bayGio() + muc.giuMs; }, () => { if (nho.get(khoa) === o) nho.delete(khoa); });
+    return hua;
+  }) as AxiosInstance['get'];
+
+  const quen = (url: string | undefined) => {
+    for (const k of [...nho.keys()]) {
+      const muc = BANG.find((m) => k.startsWith(`${m.duong}|`))!;
+      if (url?.startsWith(muc.nhom) || url?.startsWith('/auth')) nho.delete(k);
+    }
+  };
+  quenNhom = quen;
+  // Xoá cả TRƯỚC lẫn SAU khi ghi: lượt đọc bắt đầu giữa chừng có thể mang dữ liệu cũ.
+  api.interceptors.request.use((c) => { if (c.method && c.method.toLowerCase() !== 'get') quen(c.url); return c; });
+  api.interceptors.response.use((r) => { if (r.config.method && r.config.method.toLowerCase() !== 'get') quen(r.config.url); return r; });
+}

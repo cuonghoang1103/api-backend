@@ -15,7 +15,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Printer } from 'lucide-react';
 import { workError, workPortalApi, type PortalCertificate } from '@/lib/work-api';
 import ProjectHeader from '@/components/work/ProjectHeader';
-import { useProject } from '@/components/work/hooks';
+import { useProject, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import { wfmt, wt } from '@/components/work/i18n';
 
@@ -104,7 +104,7 @@ function Inner() {
   const aid = Number(params.aid);
   const q = useQuery({ queryKey: ['work', 'portal', pid ?? 0, 'certificate', aid, preview], queryFn: () => workPortalApi.certificate(pid!, aid, preview && !config?.clientView), enabled: !!pid && !!aid });
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : undefined} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : undefined} />;
   const back = `/work/${config.workspace.slug}/${config.key}/portal?tab=approvals&approval=${aid}${preview ? '&preview=1' : ''}`;
   return (
     <div className="flex h-full flex-col">

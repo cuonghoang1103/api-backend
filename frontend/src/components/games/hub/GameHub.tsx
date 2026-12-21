@@ -19,6 +19,7 @@ import { Trophy, Flame, Sparkles, Play, Clock, Users, Gamepad2, Crown, Medal } f
 import { gamesApi, type GameDto, type GameCategoryDto, type GameBangVang, type GameStats } from '@/lib/api';
 import NhanVat3D, { type CamXuc } from '@/components/sach-hoc/goi/NhanVat3D';
 import s from './gameHub.module.css';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 const KHO: Record<string, number> = { EASY: 1, MEDIUM: 2, HARD: 3 };
 const TEN_NHOM_UU_TIEN = ['memory', 'focus', 'iq-logic', 'strategy', 'relax', 'action', 'math', 'physics', 'arcade', 'skill-training'];
@@ -197,10 +198,7 @@ export default function GameHub({ locale = 'vi' }: { locale?: 'vi' | 'en' }) {
               {bv.map((x) => (
                 <li key={x.userId} data-hang={x.rank}>
                   <span className={s.hang}>{x.rank <= 3 ? <Medal size={18} /> : x.rank}</span>
-                  {x.player?.avatarUrl
-                    // eslint-disable-next-line @next/next/no-img-element
-                    ? <img src={x.player.avatarUrl} alt="" className={s.avt} />
-                    : <span className={s.avt}>{(x.player?.name ?? '?').charAt(0).toUpperCase()}</span>}
+                  <AnhDaiDien src={x.player?.avatarUrl} alt="" className={s.avt} thay={<span className={s.avt}>{(x.player?.name ?? '?').charAt(0).toUpperCase()}</span>} />
                   <span className={s.ten}>{x.player?.name ?? (vi ? 'Ẩn danh' : 'Anonymous')}<small>{x.soGame} {vi ? 'game' : 'games'}</small></span>
                   <b>{x.diem.toLocaleString('vi-VN')}</b>
                 </li>

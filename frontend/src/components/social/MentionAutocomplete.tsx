@@ -26,6 +26,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { socialUserApi } from '@/lib/api';
 import { Star } from 'lucide-react';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 export interface MentionSuggestion {
   id: number;
@@ -280,14 +281,9 @@ export default function MentionAutocomplete({
               idx === activeIdx ? 'bg-teal-500/15 text-teal-100' : 'text-slate-200 hover:bg-white/[0.05]'
             }`}
           >
-            {item.avatarUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={item.avatarUrl} alt="" className="h-6 w-6 shrink-0 rounded-full object-cover" />
-            ) : (
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-700 text-[10px] text-slate-300">
+            <AnhDaiDien src={item.avatarUrl} alt="" className="h-6 w-6 shrink-0 rounded-full object-cover" thay={<div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-700 text-[10px] text-slate-300">
                 {item.username.slice(0, 1).toUpperCase()}
-              </div>
-            )}
+              </div>} />
             <div className="min-w-0 flex-1 truncate">
               <div className="flex items-center gap-1">
                 <span className="truncate font-medium">@{item.username}</span>

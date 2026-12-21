@@ -13,7 +13,7 @@ import { workError, type ProjectConfig } from '@/lib/work-api';
 import IssueDrawer from '@/components/work/IssueDrawer';
 import ProjectHeader from '@/components/work/ProjectHeader';
 import { PageFocusButton } from '@/components/work/shell/panes'; // UX-E: Focus / Full width
-import { useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import LibraryTab from '@/components/work/tests/LibraryTab';
 import PlansTab from '@/components/work/tests/PlansTab';
@@ -169,7 +169,7 @@ function Inner() {
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   if (isLoading) return <PageLoading />;
   if (error || !config || !pid) {
-    return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
+    return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
   }
   return <TestsView config={config} pid={pid} />;
 }

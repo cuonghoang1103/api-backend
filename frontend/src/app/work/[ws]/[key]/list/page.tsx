@@ -25,7 +25,7 @@ import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/authStore';
 import { workApi, workError, userName, type BulkPatch, type IssueCard, type IssueQuery, type SavedFilter, type StatusCategory } from '@/lib/work-api';
-import { CREATE_ISSUE_EVENT, useLookups, useProject, useProjectRealtime, wk } from '@/components/work/hooks';
+import { CREATE_ISSUE_EVENT, useLookups, useProject, useProjectRealtime, wk, projectErrorTitle } from '@/components/work/hooks';
 import {
   EmptyState, IssueTypeIcon, PickerList, Popover, Spinner, UserAvatar,
   isTyping, useToggle, type PickOption, PageLoading} from '@/components/work/ui';
@@ -578,7 +578,7 @@ function IssuesList({ slug, projectKey }: { slug: string; projectKey: string }) 
   if (projectError) {
     return (
       <div className="h-full overflow-y-auto">
-        <EmptyState title={wt('common.projectNotFound')} body={wt('common.notFoundBody')} />
+        <EmptyState title={projectErrorTitle(projectError)} body={workError(projectError)} />
       </div>
     );
   }

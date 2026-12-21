@@ -1,6 +1,8 @@
 import axios, { type AxiosError, type AxiosInstance } from 'axios';
 import { lamMoiPhien, xuLyHetPhien } from '@/lib/hetPhien';
 import { baoNhacTuPhanHoi, vaiChoUrl } from './work-vai';
+import { gopLuotGoi } from './gopLuotGoi';
+import { cauQuaNhanh, giayPhaiCho, laTranChung } from './loiTam';
 import type { ApiResponse, AuthResponse, NoteFull, ChuongTrinhDaoTao } from '@/types';
 import type { ReactionType, ReactionBreakdown } from '@/types/social';
 import type { GopYKhoa, TrangGopYKhoa, GuiGopYKhoa, DoiChieuGopYKhoa } from '@/lib/gopYKhoa';
@@ -11,6 +13,16 @@ const DEFAULT_UPLOAD_CATEGORY = 'images';
 export type ApiError = AxiosError<ApiResponse<unknown>> & {
   userFriendlyMessage?: string;
 };
+
+const dangTiengViet = () => typeof document === 'undefined' || !document.documentElement.lang.startsWith('en');
+
+/** Chạm trần chung của web ⇒ MỘT thông báo cho cả trang (chục lượt gọi hỏng cùng lúc), nhắc lại tối đa mỗi 15 giây. */
+let baoQuaNhanhLuc = 0;
+function baoQuaNhanh(error: unknown): void {
+  if (typeof window === 'undefined' || !laTranChung(error) || Date.now() - baoQuaNhanhLuc < 15_000) return;
+  baoQuaNhanhLuc = Date.now();
+  void import('sonner').then(({ toast }) => toast.warning(cauQuaNhanh(giayPhaiCho(error), dangTiengViet()), { id: 'qua-nhanh', duration: 8000 }));
+}
 
 export function getFriendlyErrorMessage(error: ApiError): string {
   if (error.response) {
@@ -58,7 +70,7 @@ export function getFriendlyErrorMessage(error: ApiError): string {
       return 'This record already exists. Please use a different value.';
     }
     if (status === 422) return 'Invalid data. Please check your input.';
-    if (status === 429) return 'Too many requests. Please wait a moment.';
+    if (status === 429) return laTranChung(error) ? cauQuaNhanh(giayPhaiCho(error), dangTiengViet()) : (error.response.data?.message || cauQuaNhanh(giayPhaiCho(error), dangTiengViet()));
     if (status >= 500) return 'Server error. Please try again later.';
   }
 
@@ -196,6 +208,7 @@ api.interceptors.response.use(
   (response) => response,
   async (error: ApiError) => {
     error.userFriendlyMessage = getFriendlyErrorMessage(error);
+    baoQuaNhanh(error);
 
     const original = error.config as (typeof error.config & { _retried?: boolean; _mfaRetried?: boolean }) | undefined;
     const url = String(original?.url ?? '');
@@ -236,6 +249,8 @@ api.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+gopLuotGoi(api);
 
 export { api };
 

@@ -16,6 +16,7 @@
  * across browsers, plus the volume would blow the quota.
  */
 
+import { quenLuotGoi } from '@/lib/gopLuotGoi';
 import { create } from 'zustand';
 import {
   messagingApi,
@@ -1230,6 +1231,7 @@ export const useMessagingStore = create<MessagingState>((set, get) => ({
     const bayGio = Date.now();
     if (bayGio - lanBatKipCuoi < 3000) return;
     lanBatKipCuoi = bayGio;
+    quenLuotGoi('/messages');
     const threadId = get().currentThreadId;
     await Promise.allSettled([
       get().loadThreads(),
@@ -1453,6 +1455,7 @@ export const useMessagingStore = create<MessagingState>((set, get) => ({
       return;
     }
     get().refreshThreadSummary(threadId);
+    quenLuotGoi('/messages');
     get().refreshUnread();
   },
 

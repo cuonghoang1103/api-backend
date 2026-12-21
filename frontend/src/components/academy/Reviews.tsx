@@ -7,6 +7,7 @@ import { coursesApi } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import { toast } from 'sonner';
 import type { CourseReview } from '@/types';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 interface ReviewsProps {
   reviews: CourseReview[];
@@ -201,11 +202,7 @@ export default function Reviews({ reviews, avgRating, totalReviews, courseId, on
           >
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center text-white text-sm font-bold shrink-0 overflow-hidden">
-                {review.userAvatar ? (
-                  <img src={review.userAvatar} alt={review.userFullName} className="w-full h-full object-cover" />
-                ) : (
-                  (review.userFullName || 'U').charAt(0).toUpperCase()
-                )}
+                <AnhDaiDien src={review.userAvatar} alt={review.userFullName} className="w-full h-full object-cover" thay={(review.userFullName || 'U').charAt(0).toUpperCase()} />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">

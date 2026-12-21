@@ -280,8 +280,9 @@ export default function CreateProjectDialog({
               );
             })}
           </div>
-          <div className="mt-4 flex justify-end">
+          <div className="mt-4 flex justify-end gap-2">
             <button type="button" className="w-btn" onClick={onClose}>{wt('create.cancel')}</button>
+            <button type="button" className="w-btn w-btn-primary" onClick={() => pickKind(kind)}>{wt('common.next')}</button>
           </div>
         </div>
       ) : step === 1 ? (

@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { noteShareApi, type NoteAccessRole, type NoteComment } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import MentionAutocomplete, { type MentionSuggestion } from '@/components/social/MentionAutocomplete';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 interface Props {
   noteId: number;
@@ -204,7 +205,7 @@ function CommentHeader({ comment }: { comment: NoteComment }) {
   return (
     <div className="flex items-center gap-2">
       <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-teal-500 to-violet-500 text-[10px] font-semibold text-white">
-        {comment.author.avatarUrl ? <img src={comment.author.avatarUrl} alt="" className="h-full w-full object-cover" /> : label.slice(0, 1).toUpperCase()}
+        <AnhDaiDien src={comment.author.avatarUrl} alt="" className="h-full w-full object-cover" thay={label.slice(0, 1).toUpperCase()} />
       </div>
       <div className="min-w-0 flex-1">
         <p className="truncate text-xs font-semibold text-slate-800 dark:text-slate-200">{label}</p>

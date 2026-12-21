@@ -21,7 +21,7 @@ import { SRS_SECTION_LABEL, workCtw4Api, workCtw4Keys } from '@/lib/work-ctw4-ap
 import ProjectHeader from '@/components/work/ProjectHeader';
 import { PageFocusButton } from '@/components/work/shell/panes'; // UX-E: Focus / Full width
 import IssueDrawer from '@/components/work/IssueDrawer';
-import { useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading, Spinner } from '@/components/work/ui';
 import UseCasesTab, { SuggestDialog } from '@/components/work/srs/UseCasesTab';
 import { ActorsTab, FunctionsTab, RulesTab } from '@/components/work/srs/CatalogTabs';
@@ -160,7 +160,7 @@ function Inner() {
   const params = useParams<{ ws: string; key: string }>();
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
   if (config.role === 'CLIENT' || config.clientView) return <EmptyState title={wt('school.notAvail')} body={wt('srs.notAvailBody')} />;
   return <RequirementsView config={config} pid={pid} />;
 }

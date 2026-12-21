@@ -20,6 +20,7 @@ import {
 import { toast } from 'sonner';
 import { noteShareApi, type NoteSharedSummary } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 interface NotesSharedWithMeProps {
   onOpenSharedNote: (subjectId: number, noteId: number) => void;
@@ -221,14 +222,9 @@ export default function NotesSharedWithMe({
               <div className="ml-7 flex items-center gap-1.5 text-[10px] text-text-muted mb-1">
                 <span>Từ</span>
                 <div className="h-4 w-4 rounded-full overflow-hidden bg-gradient-to-br from-neon-violet to-neon-pink flex items-center justify-center shrink-0">
-                  {share.owner.avatarUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={share.owner.avatarUrl} alt="" className="h-full w-full object-cover" />
-                  ) : (
-                    <span className="text-[6px] font-bold text-white">
+                  <AnhDaiDien src={share.owner.avatarUrl} alt="" className="h-full w-full object-cover" thay={<span className="text-[6px] font-bold text-white">
                       {(share.owner.displayName || share.owner.username || '?').slice(0, 1).toUpperCase()}
-                    </span>
-                  )}
+                    </span>} />
                 </div>
                 <span className="truncate">@{share.owner.username}</span>
               </div>

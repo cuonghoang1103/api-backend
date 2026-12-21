@@ -21,7 +21,6 @@ import {
  KeyboardSensor,
  useSensor,
  useSensors,
- closestCorners,
  type DragEndEvent,
  type DragStartEvent,
 } from '@dnd-kit/core';
@@ -40,6 +39,9 @@ import { useContentProjects, useUpdateContentStatus } from '@/hooks/useContentQu
 import { STATUS_ORDER, CONTENT_STATUS_META } from '@/lib/studio-meta';
 import { useStudioT } from '@/lib/studio-i18n';
 import type { ContentProjectSummary, ContentStatus } from '@/types';
+import { taoVungThaKanban } from '@/lib/vungThaKanban';
+
+const vungTha = taoVungThaKanban({ laCot: (id) => String(id).startsWith('column-') });
 
 export default function PipelineBoard() {
  const { t } = useStudioT();
@@ -154,7 +156,7 @@ export default function PipelineBoard() {
  return (
  <DndContext
  sensors={sensors}
- collisionDetection={closestCorners}
+ collisionDetection={vungTha}
  onDragStart={onDragStart}
  onDragEnd={onDragEnd}
  onDragCancel={() => setActiveId(null)}

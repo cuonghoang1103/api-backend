@@ -25,14 +25,21 @@ const bodyMdxEn = fs.readFileSync(
   'utf8',
 );
 
+/**
+ * Số bảng đếm thẳng từ schema.prisma lúc seed — cùng phép đếm với scripts/gen-codebase-stats.mjs (trang /about), nên thẻ
+ * dự án không còn kẹt ở 248 trong khi schema đã hơn 600. Các số khác chỉ ghi mức sàn ("hơn …") để không sai theo thời gian.
+ * Bài viết dài (.md) là ảnh chụp lúc soạn (50 ngày đầu), giữ nguyên số của lúc đó.
+ */
+const soModel = fs.readFileSync(new URL('../../prisma/schema.prisma', import.meta.url), 'utf8').match(/^model\s+\w+/gm).length;
+
 export default {
   slug: 'cuonghoang-dev-portal',
   title: 'cuongthai.com (Portfolio web)',
   titleEn: 'cuongthai.com (Portfolio web)',
   description:
-    'Nền tảng học tập + mạng xã hội full-stack: 248 model Prisma, 63 router backend, 180 trang frontend, 46 module tính năng — từ Messenger, Phòng thi chấm bằng AI, Xưởng mô phỏng tới Sân chơi 3D. Xây một mình trong hơn 50 ngày, 1.672 commit.',
+    `Nền tảng học tập + mạng xã hội full-stack: ${soModel} model Prisma, hơn 90 router backend, hơn 250 trang frontend — từ Messenger, Phòng thi chấm bằng AI, Xưởng mô phỏng tới Sân chơi 3D. Xây một mình từ tháng 6/2026.`,
   descriptionEn:
-    'A full-stack learning platform and social network: 248 Prisma models, 63 backend routers, 180 frontend pages, 46 feature modules — from Messenger and an AI-graded Exam Room to a Simulation Studio and a 3D Playground. Built solo across just over 50 days and 1,672 commits.',
+    `A full-stack learning platform and social network: ${soModel} Prisma models, over 90 backend routers and over 250 frontend pages — from Messenger and an AI-graded Exam Room to a Simulation Studio and a 3D Playground. Built solo since June 2026.`,
   techStack: [
     'Next.js 15 (App Router)', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL + PostGIS',
     'Redis', 'Socket.IO', 'Cloudflare R2', 'Docker', 'Nginx',
@@ -222,7 +229,7 @@ model User {
 
   coreKnowledge: [
     { vi: 'Next.js App Router: SSR, Route Handler làm proxy, cache-control theo từng route', en: 'Next.js App Router: SSR, Route Handlers as proxies, per-route cache control' },
-    { vi: 'Express + TypeScript ở quy mô 63 router, 248 model Prisma không vỡ quan hệ', en: 'Express and TypeScript at the scale of 63 routers and 248 Prisma models without relationships breaking' },
+    { vi: `Express + TypeScript ở quy mô hơn 90 router, ${soModel} model Prisma không vỡ quan hệ`, en: `Express and TypeScript at the scale of over 90 routers and ${soModel} Prisma models without relationships breaking` },
     { vi: 'Prisma migrate deploy ở production — không db push, có lịch sử migration để audit', en: 'Prisma migrate deploy in production — never db push, with an auditable migration history' },
     { vi: 'Redis đa vai trò: cache read-through, rate-limit store, quota, OTP, Socket.IO adapter', en: 'Redis in several roles: read-through cache, rate-limit store, quotas, OTP, Socket.IO adapter' },
     { vi: 'JWT + cookie httpOnly + refresh token + vô hiệu hoá theo roleVersion', en: 'JWT with httpOnly cookies, refresh tokens, and roleVersion-based invalidation' },
@@ -242,7 +249,7 @@ model User {
     { vi: 'Cơ chế "fail open" nhất quán: rate limiter và Socket.IO adapter đều ưu tiên sống sót hơn đúng tuyệt đối', en: 'A consistent fail-open stance: both the rate limiter and the Socket.IO adapter favour survival over absolute correctness' },
   ],
   completionOutcomes: [
-    { vi: 'Thiết kế schema quan hệ ở quy mô lớn (248 model) không vỡ khi mở rộng', en: 'Design relational schemas at scale (248 models) that survive extension' },
+    { vi: `Thiết kế schema quan hệ ở quy mô lớn (${soModel} model) không vỡ khi mở rộng`, en: `Design relational schemas at scale (${soModel} models) that survive extension` },
     { vi: 'Vá bảo mật thực chiến: MIME allowlist, SSRF guard, chống giả mạo XFF, rate-limit bypass', en: 'Patch security in the field: MIME allowlists, SSRF guards, XFF spoofing, rate-limit bypasses' },
     { vi: 'Vận hành production một mình: deploy, backup, cron, giám sát, và cả rollback', en: 'Operate production single-handed: deployment, backups, cron, monitoring and rollback' },
     { vi: 'Đọc log sự cố thật rồi viết lại quy trình để không lặp lại lần thứ hai', en: 'Read real incident logs and rewrite the process so it does not happen twice' },

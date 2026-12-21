@@ -4,7 +4,7 @@
 
 import { useParams } from 'next/navigation';
 import ProjectHeader from '@/components/work/ProjectHeader';
-import { useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import StagesView from '@/components/work/studio/StagesView';
 import { ModuleOff, studioOn } from '@/components/work/studio/shared';
@@ -16,7 +16,7 @@ export default function StagesPage() {
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   useProjectRealtime(pid);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : undefined} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : undefined} />;
   return (
     <div className="flex h-full flex-col">
       <ProjectHeader config={config} title={wt('pf.stage')} />

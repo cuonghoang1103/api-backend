@@ -15,6 +15,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { usePathname, useRouter } from 'next/navigation';
 import { connectSocket } from '@/lib/socket';
 import { workApi, type ProjectConfig, type WorkEvent, type WorkStatus } from '@/lib/work-api';
+import { laLoiTam, thuLaiNeuTam } from '@/lib/loiTam';
+import { wt } from '@/components/work/i18n';
 import type { SubmitGateConfig } from '@/lib/work-submit-api';
 
 export const wk = {
@@ -76,7 +78,7 @@ export function useProject(slug: string, key: string) {
     queryKey: wk.resolve(slug, key),
     queryFn: () => workApi.resolve(slug, key),
     staleTime: Infinity,
-    retry: false,
+    retry: thuLaiNeuTam(2),
   });
   const pid = resolved.data?.projectId;
   const config = useQuery({
@@ -94,8 +96,13 @@ export function useProject(slug: string, key: string) {
   useEffect(() => {
     if (clientView && !portalPath) router.replace(`/work/${slug}/${key}/portal`);
   }, [clientView, portalPath, router, slug, key]);
-  return { pid, config: config.data, isLoading: resolved.isLoading || (!!pid && config.isLoading) || (clientView && !portalPath), error: resolved.error ?? config.error };
+  // Đã có dữ liệu mà lần làm tươi hỏng TẠM (mất mạng / 429 / 5xx) ⇒ giữ trang đang mở, không thay bằng màn lỗi.
+  const loi = resolved.error ?? config.error;
+  return { pid, config: config.data, isLoading: resolved.isLoading || (!!pid && config.isLoading) || (clientView && !portalPath), error: config.data && laLoiTam(loi) ? null : loi };
 }
+
+/** Tiêu đề màn lỗi của trang dự án: lỗi tạm thì nói "chưa tải được", chỉ 403/404 mới nói "không tìm thấy". */
+export const projectErrorTitle = (error: unknown): string => wt(laLoiTam(error) ? 'common.projectLoadFailed' : 'common.projectNotFound');
 
 /** Tra cứu nhanh theo id — dùng ở mọi thẻ trên board nên phải tính một lần. */
 export function useLookups(cfg: ProjectConfig | undefined) {

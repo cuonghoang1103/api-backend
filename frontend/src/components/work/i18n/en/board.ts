@@ -3,6 +3,7 @@ export const board = {
   onlyMine: 'Only my issues',
   typeFilter: 'Type',
   issueTypePh: 'Issue type…',
+  clearTemplate: 'Clear template',
   clear: 'Clear',
   board: 'Board',
   daysOverdue: '{n} days overdue',

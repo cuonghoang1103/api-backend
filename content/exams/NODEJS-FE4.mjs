@@ -51,8 +51,8 @@ export default {
           options: [
             B('<code>[6, 16, 5]</code>', '<code>[6, 16, 5]</code>'),
             B('<code>[6, 6, 5]</code>', '<code>[6, 6, 5]</code>'),
-            B('<code>[6, 16, undefined]</code>', '<code>[6, 16, undefined]</code>'),
             B('<code>[5, 16, 5]</code>', '<code>[5, 16, 5]</code>'),
+            B('<code>[6, 16, undefined]</code>', '<code>[6, 16, undefined]</code>'),
           ],
           correct: 0,
           explanation: EX(
@@ -67,12 +67,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log(['5', '10', '1'].sort((a, b) => a - b));"),
           ),
           options: [
-            B("<code>['1', '5', '10']</code>", "<code>['1', '5', '10']</code>"),
             B("<code>['1', '10', '5']</code>", "<code>['1', '10', '5']</code>"),
             B("<code>['10', '5', '1']</code>", "<code>['10', '5', '1']</code>"),
             B("<code>['5', '10', '1']</code>", "<code>['5', '10', '1']</code>"),
+            B("<code>['1', '5', '10']</code>", "<code>['1', '5', '10']</code>"),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. Even though the elements are strings, the comparator subtracts them, which coerces each side to a number, so they sort numerically: 1, 5, 10. The array still holds strings — <code>sort</code> only reorders. Contrast the default string sort, which would give <code>[&#x27;1&#x27;, &#x27;10&#x27;, &#x27;5&#x27;]</code>.',
             'Đã chạy thật. Dù các phần tử là chuỗi, hàm so sánh trừ chúng, làm mỗi vế ép về số, nên chúng sắp theo số: 1, 5, 10. Mảng vẫn chứa chuỗi — <code>sort</code> chỉ sắp lại. Trái với sắp chuỗi mặc định, vốn cho <code>[&#x27;1&#x27;, &#x27;10&#x27;, &#x27;5&#x27;]</code>.',
@@ -85,12 +85,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log([1, [2, [3, [4]]]].flat(Infinity));"),
           ),
           options: [
-            B('<code>[1, 2, 3, 4]</code>', '<code>[1, 2, 3, 4]</code>'),
             B('<code>[1, 2, [3, [4]]]</code>', '<code>[1, 2, [3, [4]]]</code>'),
+            B('<code>[1, 2, 3, 4]</code>', '<code>[1, 2, 3, 4]</code>'),
             B('<code>[1, [2, [3, [4]]]]</code>', '<code>[1, [2, [3, [4]]]]</code>'),
             B('A RangeError from <code>Infinity</code>', 'Một RangeError từ <code>Infinity</code>'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Verified by running it. <code>flat(depth)</code> flattens nested arrays up to <code>depth</code> levels; passing <code>Infinity</code> flattens completely regardless of nesting depth. The default depth is 1, which would only unwrap the first level. This is the clean way to fully flatten an arbitrarily nested array.',
             'Đã chạy thật. <code>flat(depth)</code> làm phẳng mảng lồng tới <code>depth</code> tầng; truyền <code>Infinity</code> làm phẳng hoàn toàn bất kể độ lồng. Độ sâu mặc định là 1, chỉ mở tầng đầu. Đây là cách gọn để làm phẳng trọn một mảng lồng bất kỳ.',
@@ -113,12 +113,12 @@ export default {
             ),
           ),
           options: [
-            B('<code>[1, 2]</code>', '<code>[1, 2]</code>'),
-            B('<code>[9, 2]</code>', '<code>[9, 2]</code>'),
             B('<code>[9, undefined]</code>', '<code>[9, undefined]</code>'),
+            B('<code>[1, 2]</code>', '<code>[1, 2]</code>'),
             B('<code>[1, undefined]</code>', '<code>[1, undefined]</code>'),
+            B('<code>[9, 2]</code>', '<code>[9, 2]</code>'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Verified by running it. Spreading copies the values of <code>o</code>&#x27;s own enumerable properties into <code>o2</code> at that moment, so <code>o2.a</code> is 1. Mutating <code>o.a</code> afterward does not affect the already-copied <code>o2</code>. But note the copy is shallow — nested objects would still be shared by reference.',
             'Đã chạy thật. Spread sao chép giá trị các thuộc tính own enumerable của <code>o</code> vào <code>o2</code> ngay lúc đó, nên <code>o2.a</code> là 1. Sửa <code>o.a</code> sau đó không ảnh hưởng <code>o2</code> đã sao. Nhưng lưu ý bản sao là nông — object lồng vẫn được chia sẻ theo tham chiếu.',
@@ -131,12 +131,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log([null, undefined, 0, '', false, NaN, 1, 'x'].filter(Boolean));"),
           ),
           options: [
-            B("<code>[1, 'x']</code>", "<code>[1, 'x']</code>"),
             B("<code>[0, '', false, NaN, 1, 'x']</code>", "<code>[0, '', false, NaN, 1, 'x']</code>"),
-            B("<code>[null, undefined, 0, '', false, NaN, 1, 'x']</code>", "<code>[null, undefined, 0, '', false, NaN, 1, 'x']</code>"),
             B("<code>[1]</code>", "<code>[1]</code>"),
+            B("<code>[null, undefined, 0, '', false, NaN, 1, 'x']</code>", "<code>[null, undefined, 0, '', false, NaN, 1, 'x']</code>"),
+            B("<code>[1, 'x']</code>", "<code>[1, 'x']</code>"),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. <code>filter(Boolean)</code> keeps only truthy values, dropping every falsy one: <code>null</code>, <code>undefined</code>, <code>0</code>, the empty string, <code>false</code> and <code>NaN</code>. Only <code>1</code> and <code>&#x27;x&#x27;</code> survive. This is the idiomatic one-liner for removing "empty" values, but beware it also strips a legitimate <code>0</code> or <code>&#x27;&#x27;</code>.',
             'Đã chạy thật. <code>filter(Boolean)</code> chỉ giữ giá trị truthy, bỏ mọi giá trị falsy: <code>null</code>, <code>undefined</code>, <code>0</code>, chuỗi rỗng, <code>false</code> và <code>NaN</code>. Chỉ <code>1</code> và <code>&#x27;x&#x27;</code> sống sót. Đây là câu một dòng quen thuộc để bỏ giá trị "rỗng", nhưng coi chừng nó cũng loại một <code>0</code> hay <code>&#x27;&#x27;</code> hợp lệ.',
@@ -149,12 +149,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log(['a', 'b', 'c'].indexOf('b'), 'abc'.indexOf('z'), [1, 2, 3].at(-1));"),
           ),
           options: [
-            B('<code>1 -1 3</code>', '<code>1 -1 3</code>'),
-            B('<code>2 0 3</code>', '<code>2 0 3</code>'),
-            B('<code>1 -1 -1</code>', '<code>1 -1 -1</code>'),
             B('<code>1 undefined 3</code>', '<code>1 undefined 3</code>'),
+            B('<code>2 0 3</code>', '<code>2 0 3</code>'),
+            B('<code>1 -1 3</code>', '<code>1 -1 3</code>'),
+            B('<code>1 -1 -1</code>', '<code>1 -1 -1</code>'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. <code>indexOf</code> returns the zero-based position (1) or <code>-1</code> when not found — <em>not</em> undefined, which is why <code>if (indexOf(...))</code> is a bug for the first element. <code>.at(-1)</code> is the modern way to read the last element (3) without <code>arr[arr.length-1]</code>.',
             'Đã chạy thật. <code>indexOf</code> trả vị trí tính từ 0 (1) hoặc <code>-1</code> khi không thấy — <em>không</em> phải undefined, đó là lý do <code>if (indexOf(...))</code> là lỗi với phần tử đầu. <code>.at(-1)</code> là cách hiện đại đọc phần tử cuối (3) mà không cần <code>arr[arr.length-1]</code>.',
@@ -167,12 +167,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log(JSON.stringify({ b: 2, a: 1 }), Object.keys({ 2: 'a', 1: 'b', x: 'c' }));"),
           ),
           options: [
-            B("<code>{\"b\":2,\"a\":1} ['1', '2', 'x']</code>", "<code>{\"b\":2,\"a\":1} ['1', '2', 'x']</code>"),
             B("<code>{\"a\":1,\"b\":2} ['2', '1', 'x']</code>", "<code>{\"a\":1,\"b\":2} ['2', '1', 'x']</code>"),
-            B("<code>{\"b\":2,\"a\":1} ['2', '1', 'x']</code>", "<code>{\"b\":2,\"a\":1} ['2', '1', 'x']</code>"),
             B("<code>{\"a\":1,\"b\":2} ['x', '1', '2']</code>", "<code>{\"a\":1,\"b\":2} ['x', '1', '2']</code>"),
+            B("<code>{\"b\":2,\"a\":1} ['2', '1', 'x']</code>", "<code>{\"b\":2,\"a\":1} ['2', '1', 'x']</code>"),
+            B("<code>{\"b\":2,\"a\":1} ['1', '2', 'x']</code>", "<code>{\"b\":2,\"a\":1} ['1', '2', 'x']</code>"),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. String keys keep their insertion order, so the JSON is <code>{"b":2,"a":1}</code>. But <em>integer-like</em> keys are a special case: they are always ordered ascending and come first, so <code>2</code> and <code>1</code> reorder to <code>&#x27;1&#x27;, &#x27;2&#x27;</code> before the string key <code>&#x27;x&#x27;</code>. Never rely on object key order for numeric-looking keys.',
             'Đã chạy thật. Khoá chuỗi giữ thứ tự chèn, nên JSON là <code>{"b":2,"a":1}</code>. Nhưng khoá <em>giống số nguyên</em> là ca đặc biệt: chúng luôn sắp tăng dần và đứng trước, nên <code>2</code> và <code>1</code> đổi thành <code>&#x27;1&#x27;, &#x27;2&#x27;</code> trước khoá chuỗi <code>&#x27;x&#x27;</code>. Đừng bao giờ dựa vào thứ tự khoá object cho các khoá trông như số.',
@@ -203,12 +203,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log([10 % 3, -10 % 3, 10 % -3]);"),
           ),
           options: [
-            B('<code>[1, -1, 1]</code>', '<code>[1, -1, 1]</code>'),
             B('<code>[1, 2, -2]</code>', '<code>[1, 2, -2]</code>'),
-            B('<code>[1, 1, 1]</code>', '<code>[1, 1, 1]</code>'),
             B('<code>[1, -1, -1]</code>', '<code>[1, -1, -1]</code>'),
+            B('<code>[1, 1, 1]</code>', '<code>[1, 1, 1]</code>'),
+            B('<code>[1, -1, 1]</code>', '<code>[1, -1, 1]</code>'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. In JavaScript <code>%</code> is the <em>remainder</em>, not a mathematical modulo: the result takes the sign of the <em>dividend</em> (the left operand). So <code>-10 % 3</code> is <code>-1</code> and <code>10 % -3</code> is <code>1</code>. For a always-positive modulo, use <code>((n % m) + m) % m</code>.',
             'Đã chạy thật. Trong JavaScript <code>%</code> là <em>phần dư</em>, không phải modulo toán học: kết quả mang dấu của <em>số bị chia</em> (toán hạng trái). Nên <code>-10 % 3</code> là <code>-1</code> và <code>10 % -3</code> là <code>1</code>. Muốn modulo luôn dương, dùng <code>((n % m) + m) % m</code>.',
@@ -221,12 +221,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log([Math.max(), Math.min(), Math.max(1, 2, 3)]);"),
           ),
           options: [
-            B('<code>[-Infinity, Infinity, 3]</code>', '<code>[-Infinity, Infinity, 3]</code>'),
             B('<code>[0, 0, 3]</code>', '<code>[0, 0, 3]</code>'),
-            B('<code>[Infinity, -Infinity, 3]</code>', '<code>[Infinity, -Infinity, 3]</code>'),
             B('<code>[NaN, NaN, 3]</code>', '<code>[NaN, NaN, 3]</code>'),
+            B('<code>[-Infinity, Infinity, 3]</code>', '<code>[-Infinity, Infinity, 3]</code>'),
+            B('<code>[Infinity, -Infinity, 3]</code>', '<code>[Infinity, -Infinity, 3]</code>'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. With no arguments, <code>Math.max()</code> returns <code>-Infinity</code> and <code>Math.min()</code> returns <code>Infinity</code> — the identity values, so any real number will replace them. This bites when you spread an empty array: <code>Math.max(...[])</code> is <code>-Infinity</code>, not 0 or an error.',
             'Đã chạy thật. Không đối số, <code>Math.max()</code> trả <code>-Infinity</code> và <code>Math.min()</code> trả <code>Infinity</code> — giá trị đơn vị, nên bất kỳ số thật nào cũng thay chúng. Điều này cắn khi bạn spread một mảng rỗng: <code>Math.max(...[])</code> là <code>-Infinity</code>, không phải 0 hay một lỗi.',
@@ -249,9 +249,9 @@ export default {
           ),
           options: [
             B('<code>sync</code> then <code>then 1</code>', '<code>sync</code> rồi <code>then 1</code>'),
-            B('<code>then 1</code> then <code>sync</code>', '<code>then 1</code> rồi <code>sync</code>'),
             B('<code>then 1</code> only', 'Chỉ <code>then 1</code>'),
             B('<code>sync</code> only', 'Chỉ <code>sync</code>'),
+            B('<code>then 1</code> then <code>sync</code>', '<code>then 1</code> rồi <code>sync</code>'),
           ],
           correct: 0,
           explanation: EX(
@@ -266,12 +266,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log([typeof (async () => {})(), (async () => {})() instanceof Promise]);"),
           ),
           options: [
-            B("<code>['object', true]</code>", "<code>['object', true]</code>"),
-            B("<code>['function', true]</code>", "<code>['function', true]</code>"),
-            B("<code>['undefined', false]</code>", "<code>['undefined', false]</code>"),
             B("<code>['promise', true]</code>", "<code>['promise', true]</code>"),
+            B("<code>['function', true]</code>", "<code>['function', true]</code>"),
+            B("<code>['object', true]</code>", "<code>['object', true]</code>"),
+            B("<code>['undefined', false]</code>", "<code>['undefined', false]</code>"),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. Calling an async function <em>always</em> returns a Promise, regardless of what the body returns (even nothing). <code>typeof</code> a promise is <code>&#x27;object&#x27;</code> (there is no <code>&#x27;promise&#x27;</code> type), and it is an instance of <code>Promise</code>. This is why you can always <code>await</code> or <code>.then</code> the result of an async function.',
             'Đã chạy thật. Gọi một hàm async <em>luôn</em> trả một Promise, bất kể thân trả gì (kể cả không gì). <code>typeof</code> một promise là <code>&#x27;object&#x27;</code> (không có kiểu <code>&#x27;promise&#x27;</code>), và nó là một thực thể của <code>Promise</code>. Đây là lý do bạn luôn có thể <code>await</code> hoặc <code>.then</code> kết quả của một hàm async.',
@@ -292,12 +292,12 @@ export default {
             ),
           ),
           options: [
-            B('<code>now 0</code> then <code>after 1</code>', '<code>now 0</code> rồi <code>after 1</code>'),
-            B('<code>now 1</code> then <code>after 1</code>', '<code>now 1</code> rồi <code>after 1</code>'),
             B('<code>after 1</code> then <code>now 0</code>', '<code>after 1</code> rồi <code>now 0</code>'),
             B('<code>now 0</code> then <code>after 0</code>', '<code>now 0</code> rồi <code>after 0</code>'),
+            B('<code>now 1</code> then <code>after 1</code>', '<code>now 1</code> rồi <code>after 1</code>'),
+            B('<code>now 0</code> then <code>after 1</code>', '<code>now 0</code> rồi <code>after 1</code>'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. The synchronous <code>console.log(&#x27;now&#x27;, x)</code> runs first while <code>x</code> is still 0. The promise callbacks are microtasks: the first sets <code>x = 1</code>, the chained second then logs <code>after 1</code>. Synchronous code always completes before any <code>.then</code> callback runs.',
             'Đã chạy thật. <code>console.log(&#x27;now&#x27;, x)</code> đồng bộ chạy trước khi <code>x</code> vẫn là 0. Các callback promise là microtask: cái đầu đặt <code>x = 1</code>, cái thứ hai nối tiếp in <code>after 1</code>. Mã đồng bộ luôn hoàn tất trước khi bất kỳ callback <code>.then</code> nào chạy.',
@@ -326,12 +326,12 @@ export default {
             ),
           ),
           options: [
-            B('<code>fast</code>', '<code>fast</code>'),
-            B('<code>slow</code>', '<code>slow</code>'),
-            B("<code>['fast', 'slow']</code>", "<code>['fast', 'slow']</code>"),
             B('Both, in sequence', 'Cả hai, theo thứ tự'),
+            B('<code>slow</code>', '<code>slow</code>'),
+            B('<code>fast</code>', '<code>fast</code>'),
+            B("<code>['fast', 'slow']</code>", "<code>['fast', 'slow']</code>"),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. <code>Promise.race</code> settles with the first promise to settle — here the 10ms one wins, so <code>&#x27;fast&#x27;</code>. The slower promise still runs to completion; its result is just ignored. <code>race</code> is the standard building block for timeouts: race your work against a promise that rejects after N ms.',
             'Đã chạy thật. <code>Promise.race</code> settle theo promise settle đầu tiên — ở đây cái 10ms thắng, nên <code>&#x27;fast&#x27;</code>. Promise chậm hơn vẫn chạy tới hết; kết quả của nó chỉ bị bỏ qua. <code>race</code> là khối dựng chuẩn cho timeout: đua công việc của bạn với một promise reject sau N ms.',
@@ -345,12 +345,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log(Buffer.concat([Buffer.from('ab'), Buffer.from('cd')]).toString());"),
           ),
           options: [
-            B('<code>abcd</code>', '<code>abcd</code>'),
             B('<code>ab,cd</code>', '<code>ab,cd</code>'),
-            B("<code>['ab', 'cd']</code>", "<code>['ab', 'cd']</code>"),
+            B('<code>abcd</code>', '<code>abcd</code>'),
             B('<code>abcd</code> as two lines', '<code>abcd</code> thành hai dòng'),
+            B("<code>['ab', 'cd']</code>", "<code>['ab', 'cd']</code>"),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Verified by running it. <code>Buffer.concat</code> joins an array of buffers into one contiguous buffer, and <code>toString()</code> decodes it as UTF-8, giving <code>&#x27;abcd&#x27;</code>. This is exactly how you collect a stream: push each chunk into an array, then <code>Buffer.concat</code> at the end — far more efficient than repeated string concatenation.',
             'Đã chạy thật. <code>Buffer.concat</code> nối một mảng buffer thành một buffer liền, và <code>toString()</code> giải nó thành UTF-8, cho <code>&#x27;abcd&#x27;</code>. Đây đúng là cách bạn gom một stream: đẩy từng mẩu vào một mảng, rồi <code>Buffer.concat</code> ở cuối — hiệu quả hơn nhiều so với nối chuỗi lặp lại.',
@@ -363,12 +363,12 @@ export default {
             'Phát biểu nào về stream trong Node là ĐÚNG?',
           ),
           options: [
+            B('<code>pipe</code> is only for text and cannot be used with binary data', '<code>pipe</code> chỉ dành cho văn bản và không dùng được với dữ liệu nhị phân'),
             B('Streams process data in chunks with backpressure, so you can handle a file larger than available memory', 'Stream xử lý dữ liệu theo mẩu với backpressure, nên bạn xử lý được tệp lớn hơn bộ nhớ khả dụng'),
             B('A stream always loads the entire source into memory before the first chunk is available', 'Stream luôn nạp toàn bộ nguồn vào bộ nhớ trước khi mẩu đầu tiên có sẵn'),
-            B('<code>pipe</code> is only for text and cannot be used with binary data', '<code>pipe</code> chỉ dành cho văn bản và không dùng được với dữ liệu nhị phân'),
             B('Streams are synchronous and block the event loop for their whole duration', 'Stream đồng bộ và chặn vòng lặp sự kiện suốt thời gian chạy'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Streams deliver data incrementally in chunks and support backpressure — a fast producer pauses when a slow consumer cannot keep up — so memory stays bounded no matter how big the source is. <code>pipe</code> wires a readable to a writable and handles binary fine; streams are asynchronous and do not block the loop.',
             'Stream giao dữ liệu tăng dần theo mẩu và hỗ trợ backpressure — một bên sản xuất nhanh tạm dừng khi bên tiêu thụ chậm không theo kịp — nên bộ nhớ luôn có chặn dù nguồn lớn cỡ nào. <code>pipe</code> nối một readable với một writable và xử lý nhị phân tốt; stream bất đồng bộ và không chặn vòng lặp.',
@@ -383,9 +383,9 @@ export default {
           ),
           options: [
             B('It is installed for development and CI but skipped by <code>npm ci --omit=dev</code> in a production image', 'Nó được cài cho phát triển và CI nhưng bị bỏ qua bởi <code>npm ci --omit=dev</code> trong ảnh production'),
+            B('It is only available when the package is imported by another project', 'Nó chỉ có sẵn khi gói được import bởi một dự án khác'),
             B('It is bundled into the production image exactly like a normal dependency', 'Nó được gói vào ảnh production y hệt một dependency thường'),
             B('It is uploaded to the npm registry when you publish the package', 'Nó được tải lên registry npm khi bạn phát hành gói'),
-            B('It is only available when the package is imported by another project', 'Nó chỉ có sẵn khi gói được import bởi một dự án khác'),
           ],
           correct: 0,
           explanation: EX(
@@ -401,12 +401,12 @@ export default {
             'Bạn gắn <code>app.use(express.static(&#x27;public&#x27;))</code> và cũng định nghĩa route API. Request tới <code>/api/users</code> nên vào route của bạn, còn <code>/logo.png</code> nên phục vụ tệp. Express quyết định thế nào?',
           ),
           options: [
+            B('API routes always take priority over static files no matter the order', 'Route API luôn ưu tiên hơn tệp tĩnh bất kể thứ tự'),
             B('Middleware runs in order; static tries to match a file and calls <code>next()</code> if none exists, so order and the "file exists?" check decide', 'Middleware chạy theo thứ tự; static thử khớp một tệp và gọi <code>next()</code> nếu không có, nên thứ tự và phép kiểm "tệp tồn tại?" quyết định'),
             B('Express serves static files only from routes whose path starts with <code>/static</code>', 'Express chỉ phục vụ tệp tĩnh từ các route có đường dẫn bắt đầu bằng <code>/static</code>'),
-            B('API routes always take priority over static files no matter the order', 'Route API luôn ưu tiên hơn tệp tĩnh bất kể thứ tự'),
             B('Static file serving replaces the router, so you cannot use both together', 'Phục vụ tệp tĩnh thay thế router, nên không dùng chung được cả hai'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Every middleware, including <code>express.static</code>, gets each request in registration order. Static checks whether a matching file exists in its directory; if so it serves it, otherwise it calls <code>next()</code> and the request continues to your routes. So <code>/logo.png</code> is served (file exists) while <code>/api/users</code> falls through to the API handler.',
             'Mọi middleware, kể cả <code>express.static</code>, nhận từng request theo thứ tự đăng ký. Static kiểm xem có tệp khớp trong thư mục của nó không; nếu có thì phục vụ, nếu không thì gọi <code>next()</code> và request tiếp tục tới các route của bạn. Nên <code>/logo.png</code> được phục vụ (tệp tồn tại) còn <code>/api/users</code> rơi xuống handler API.',
@@ -419,12 +419,12 @@ export default {
             'Chọn HAI phát biểu ĐÚNG về middleware của Express.',
           ),
           options: [
-            B('Middleware can read and modify <code>req</code> and <code>res</code> before the route handler runs', 'Middleware có thể đọc và sửa <code>req</code> và <code>res</code> trước khi route handler chạy'),
-            B('Calling <code>next(err)</code> skips remaining normal middleware and jumps to error handlers', 'Gọi <code>next(err)</code> bỏ qua middleware thường còn lại và nhảy tới các bộ xử lý lỗi'),
             B('Middleware always runs after the route handler, never before', 'Middleware luôn chạy sau route handler, không bao giờ trước'),
             B('A middleware that calls <code>res.send</code> must still call <code>next()</code> to finish the response', 'Một middleware gọi <code>res.send</code> vẫn phải gọi <code>next()</code> để hoàn tất phản hồi'),
+            B('Middleware can read and modify <code>req</code> and <code>res</code> before the route handler runs', 'Middleware có thể đọc và sửa <code>req</code> và <code>res</code> trước khi route handler chạy'),
+            B('Calling <code>next(err)</code> skips remaining normal middleware and jumps to error handlers', 'Gọi <code>next(err)</code> bỏ qua middleware thường còn lại và nhảy tới các bộ xử lý lỗi'),
           ],
-          correct: [0, 1],
+          correct: [2, 3],
           explanation: EX(
             'Middleware sits in the request pipeline before (and around) handlers, so it can mutate <code>req</code>/<code>res</code>, short-circuit, or pass control on. Calling <code>next(err)</code> jumps straight to the error-handling middleware. Middleware runs in registration order (not always after the handler), and once you send a response you must NOT also call <code>next()</code> — that risks a double response.',
             'Middleware nằm trong đường ống request trước (và bao quanh) handler, nên nó có thể sửa <code>req</code>/<code>res</code>, chập mạch, hoặc chuyển tiếp quyền. Gọi <code>next(err)</code> nhảy thẳng tới middleware xử lý lỗi. Middleware chạy theo thứ tự đăng ký (không phải luôn sau handler), và một khi đã gửi phản hồi thì KHÔNG được gọi thêm <code>next()</code> — sẽ rủi ro phản hồi hai lần.',
@@ -438,12 +438,12 @@ export default {
             'Một POST tạo tài nguyên thành công. Phản hồi nào theo đúng quy ước REST nhất?',
           ),
           options: [
-            B('<code>201 Created</code> with the new resource (or a <code>Location</code> header pointing to it)', '<code>201 Created</code> kèm tài nguyên mới (hoặc một header <code>Location</code> trỏ tới nó)'),
             B('<code>200 OK</code> with an empty body and no indication of what was created', '<code>200 OK</code> với thân rỗng và không cho biết đã tạo gì'),
             B('<code>204 No Content</code>, since creating a resource returns nothing to the client', '<code>204 No Content</code>, vì tạo một tài nguyên không trả gì cho client'),
+            B('<code>201 Created</code> with the new resource (or a <code>Location</code> header pointing to it)', '<code>201 Created</code> kèm tài nguyên mới (hoặc một header <code>Location</code> trỏ tới nó)'),
             B('<code>302 Found</code> to redirect the client back to the create form again', '<code>302 Found</code> để chuyển client về lại trang tạo'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             '<code>201 Created</code> is the status that specifically means "a new resource now exists"; returning the created entity (with its server-assigned id) or a <code>Location</code> header lets the client use it immediately. <code>204</code> is for a success with genuinely no body (e.g. a DELETE), and a redirect is not how an API signals creation.',
             '<code>201 Created</code> là mã trạng thái nghĩa cụ thể là "một tài nguyên mới giờ đã tồn tại"; trả entity vừa tạo (kèm id server gán) hoặc một header <code>Location</code> cho client dùng ngay. <code>204</code> dành cho một thành công thật sự không có thân (ví dụ DELETE), và chuyển hướng không phải cách một API báo việc tạo.',
@@ -458,8 +458,8 @@ export default {
           ),
           options: [
             B('<code>[true, 2, -1]</code>', '<code>[true, 2, -1]</code>'),
-            B('<code>[true, 2, undefined]</code>', '<code>[true, 2, undefined]</code>'),
             B('<code>[2, 2, -1]</code>', '<code>[2, 2, -1]</code>'),
+            B('<code>[true, 2, undefined]</code>', '<code>[true, 2, undefined]</code>'),
             B('<code>[true, {id:2}, -1]</code>', '<code>[true, {id:2}, -1]</code>'),
           ],
           correct: 0,
@@ -476,9 +476,9 @@ export default {
           ),
           options: [
             B('Adding <code>NOT NULL</code> with a default may rewrite/lock the table; safer is add nullable → backfill in batches → then add the constraint', 'Thêm <code>NOT NULL</code> kèm default có thể ghi lại/khoá bảng; an toàn hơn là thêm nullable → điền dần theo lô → rồi mới thêm ràng buộc'),
+            B('You must always take the database offline before any migration runs', 'Bạn phải luôn đưa CSDL offline trước khi bất kỳ migration nào chạy'),
             B('Migrations never lock tables, so there is no risk regardless of table size', 'Migration không bao giờ khoá bảng, nên không có rủi ro bất kể kích thước bảng'),
             B('The only fix is to delete the rows first and re-insert them after the migration', 'Cách duy nhất là xoá các dòng trước rồi chèn lại sau migration'),
-            B('You must always take the database offline before any migration runs', 'Bạn phải luôn đưa CSDL offline trước khi bất kỳ migration nào chạy'),
           ],
           correct: 0,
           explanation: EX(
@@ -502,12 +502,12 @@ export default {
             ),
           ),
           options: [
+            B('A different length each run', 'Độ dài khác mỗi lần chạy'),
             B("<code>[36, 5, '4']</code>", "<code>[36, 5, '4']</code>"),
             B("<code>[32, 5, '4']</code>", "<code>[32, 5, '4']</code>"),
             B("<code>[36, 4, 'a']</code>", "<code>[36, 4, 'a']</code>"),
-            B('A different length each run', 'Độ dài khác mỗi lần chạy'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Verified by running it. A UUID v4 is always 36 characters (32 hex digits plus 4 dashes), so splitting on <code>-</code> gives 5 parts, and the version digit at index 14 is always <code>&#x27;4&#x27;</code>. Only the hex content is random; the shape is fixed. <code>crypto.randomUUID()</code> is the built-in way to mint a collision-resistant id without an extra library.',
             'Đã chạy thật. Một UUID v4 luôn dài 36 ký tự (32 chữ số hex cộng 4 dấu gạch), nên tách theo <code>-</code> cho 5 phần, và chữ số phiên bản ở vị trí 14 luôn là <code>&#x27;4&#x27;</code>. Chỉ phần hex là ngẫu nhiên; hình dạng cố định. <code>crypto.randomUUID()</code> là cách sẵn có để tạo một id chống trùng mà không cần thư viện thêm.',
@@ -520,12 +520,12 @@ export default {
             'Chọn HAI phát biểu ĐÚNG về xác thực mật khẩu.',
           ),
           options: [
-            B('Each password should be hashed with a unique salt so identical passwords get different hashes', 'Mỗi mật khẩu nên được băm với một salt riêng để những mật khẩu giống nhau ra băm khác nhau'),
-            B('You verify a login by hashing the submitted password and comparing it to the stored hash', 'Bạn xác minh đăng nhập bằng cách băm mật khẩu gửi lên và so với băm đã lưu'),
-            B('The plaintext password should be stored encrypted so support staff can recover it', 'Mật khẩu dạng thô nên được lưu mã hoá để nhân viên hỗ trợ khôi phục được'),
             B('A single global salt for all users is just as safe as a per-password salt', 'Một salt chung toàn cục cho mọi người dùng cũng an toàn như salt riêng từng mật khẩu'),
+            B('Each password should be hashed with a unique salt so identical passwords get different hashes', 'Mỗi mật khẩu nên được băm với một salt riêng để những mật khẩu giống nhau ra băm khác nhau'),
+            B('The plaintext password should be stored encrypted so support staff can recover it', 'Mật khẩu dạng thô nên được lưu mã hoá để nhân viên hỗ trợ khôi phục được'),
+            B('You verify a login by hashing the submitted password and comparing it to the stored hash', 'Bạn xác minh đăng nhập bằng cách băm mật khẩu gửi lên và so với băm đã lưu'),
           ],
-          correct: [0, 1],
+          correct: [1, 3],
           explanation: EX(
             'A per-password salt means two users with the same password store different hashes, defeating precomputed rainbow tables; login works by hashing the input and comparing. You must never be able to recover the plaintext — that is the whole point of hashing, and "encrypt so support can read it" is an anti-pattern. A single shared salt loses most of the benefit.',
             'Một salt riêng từng mật khẩu nghĩa là hai người cùng mật khẩu lưu băm khác nhau, đánh bại bảng cầu vồng tính sẵn; đăng nhập hoạt động bằng cách băm đầu vào rồi so. Bạn không bao giờ được khôi phục được bản thô — đó là toàn bộ mục đích của băm, và "mã hoá để hỗ trợ đọc được" là một phản mẫu. Một salt dùng chung làm mất phần lớn lợi ích.',
@@ -539,12 +539,12 @@ export default {
             'Một endpoint trả phản hồi khác nhau cho "không tìm thấy email" so với "sai mật khẩu" khi đăng nhập. Vì sao đó là vấn đề bảo mật?',
           ),
           options: [
-            B('It leaks which emails are registered (account enumeration); return one generic "invalid credentials" message for both', 'Nó làm rò email nào đã đăng ký (đếm tài khoản); hãy trả một thông báo chung "thông tin đăng nhập không hợp lệ" cho cả hai'),
             B('It is fine and actually more user-friendly, with no downside at all', 'Không sao và thực ra thân thiện hơn, không có nhược điểm gì'),
-            B('The only issue is that the two responses have slightly different lengths', 'Vấn đề duy nhất là hai phản hồi dài khác nhau chút ít'),
+            B('It leaks which emails are registered (account enumeration); return one generic "invalid credentials" message for both', 'Nó làm rò email nào đã đăng ký (đếm tài khoản); hãy trả một thông báo chung "thông tin đăng nhập không hợp lệ" cho cả hai'),
             B('It slows the server down because it must run two different code paths', 'Nó làm server chậm vì phải chạy hai nhánh mã khác nhau'),
+            B('The only issue is that the two responses have slightly different lengths', 'Vấn đề duy nhất là hai phản hồi dài khác nhau chút ít'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Distinct messages let an attacker probe which emails have accounts — a classic account-enumeration leak that feeds credential-stuffing and phishing. Return the same generic error (and ideally similar timing) whether the email is unknown or the password is wrong. The same reasoning applies to password-reset flows.',
             'Thông báo khác nhau cho phép kẻ tấn công dò email nào có tài khoản — một rò rỉ đếm tài khoản kinh điển, tiếp sức cho nhồi thông tin đăng nhập và lừa đảo. Hãy trả cùng một lỗi chung (và lý tưởng là thời gian tương tự) dù email không tồn tại hay mật khẩu sai. Lập luận đó cũng áp dụng cho luồng đặt lại mật khẩu.',
@@ -576,12 +576,12 @@ export default {
             'Vì sao stream một upload thẳng tới kho đối tượng (R2/S3) thường tốt hơn là gom cả tệp trong tiến trình Node trước?',
           ),
           options: [
-            B('Buffering large files consumes process memory and risks OOM under load; streaming keeps memory bounded and scales to big files', 'Gom tệp lớn ngốn bộ nhớ tiến trình và có nguy cơ OOM khi tải cao; stream giữ bộ nhớ có chặn và co giãn với tệp lớn'),
             B('Object storage cannot accept a fully buffered file, only a stream', 'Kho đối tượng không nhận được tệp đã gom trọn, chỉ nhận stream'),
-            B('Streaming makes the upload encrypted automatically with no configuration', 'Stream tự làm upload được mã hoá không cần cấu hình'),
+            B('Buffering large files consumes process memory and risks OOM under load; streaming keeps memory bounded and scales to big files', 'Gom tệp lớn ngốn bộ nhớ tiến trình và có nguy cơ OOM khi tải cao; stream giữ bộ nhớ có chặn và co giãn với tệp lớn'),
             B('Buffering is impossible in Node because it has no way to hold a file in memory', 'Gom là bất khả trong Node vì nó không có cách giữ một tệp trong bộ nhớ'),
+            B('Streaming makes the upload encrypted automatically with no configuration', 'Stream tự làm upload được mã hoá không cần cấu hình'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Reading a whole upload into a Buffer means every concurrent large upload multiplies your memory use, and enough of them will OOM the process. Piping the incoming request stream directly to storage keeps memory flat regardless of file size and concurrency. Both approaches are technically possible; streaming is the one that scales.',
             'Đọc trọn một upload vào Buffer nghĩa là mỗi upload lớn đồng thời nhân lên mức dùng bộ nhớ, và đủ nhiều thì OOM tiến trình. Pipe thẳng stream request tới kho giữ bộ nhớ phẳng bất kể kích thước tệp và mức đồng thời. Cả hai cách đều khả thi về kỹ thuật; stream là cách co giãn được.',
@@ -595,12 +595,12 @@ export default {
             'Một client chat mất mạng chốc lát rồi kết nối lại. Các message gửi trong lúc đứt bị thiếu. Thiết kế nào khắc phục?',
           ),
           options: [
-            B('Persist messages server-side and let the client fetch anything after its last-seen id/timestamp on reconnect, rather than relying on the live socket alone', 'Lưu message ở server và cho client lấy mọi thứ sau id/thời điểm cuối nó thấy khi kết nối lại, thay vì chỉ dựa vào socket trực tiếp'),
+            B('Nothing can be done; realtime systems always lose messages during a disconnect', 'Không thể làm gì; hệ realtime luôn mất message khi mất kết nối'),
             B('Increase the WebSocket buffer size so no message is ever dropped', 'Tăng kích thước buffer WebSocket để không message nào bị rớt'),
             B('Switch from WebSocket to plain HTTP polling, which never loses messages', 'Chuyển từ WebSocket sang HTTP polling thường, vốn không bao giờ mất message'),
-            B('Nothing can be done; realtime systems always lose messages during a disconnect', 'Không thể làm gì; hệ realtime luôn mất message khi mất kết nối'),
+            B('Persist messages server-side and let the client fetch anything after its last-seen id/timestamp on reconnect, rather than relying on the live socket alone', 'Lưu message ở server và cho client lấy mọi thứ sau id/thời điểm cuối nó thấy khi kết nối lại, thay vì chỉ dựa vào socket trực tiếp'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'A live socket only delivers to currently-connected clients, so anything sent during a disconnect is gone unless it is stored. Persist messages with a monotonic id or timestamp; on reconnect the client requests everything after its last-seen marker. The transport (WebSocket vs polling) is not the fix — durability plus a resume cursor is.',
             'Một socket trực tiếp chỉ giao cho client đang kết nối, nên mọi thứ gửi trong lúc đứt sẽ mất trừ khi được lưu. Hãy lưu message với một id hay dấu thời gian tăng đơn điệu; khi kết nối lại client yêu cầu mọi thứ sau mốc cuối nó thấy. Kênh truyền (WebSocket hay polling) không phải cách sửa — độ bền cộng một con trỏ tiếp tục mới là.',
@@ -622,12 +622,12 @@ export default {
             ),
           ),
           options: [
-            B('<code>[2, [2, 3], false]</code>', '<code>[2, [2, 3], false]</code>'),
-            B('<code>[3, [1, 2, 3], true]</code>', '<code>[3, [1, 2, 3], true]</code>'),
             B('<code>[2, [2, 3, 3], false]</code>', '<code>[2, [2, 3, 3], false]</code>'),
+            B('<code>[3, [1, 2, 3], true]</code>', '<code>[3, [1, 2, 3], true]</code>'),
             B('<code>[4, [1, 2, 2, 3], false]</code>', '<code>[4, [1, 2, 2, 3], false]</code>'),
+            B('<code>[2, [2, 3], false]</code>', '<code>[2, [2, 3], false]</code>'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. The Set constructor dedupes the input to <code>{1, 2, 3}</code>. Adding <code>3</code> again is a no-op (already present). Deleting <code>1</code> leaves <code>{2, 3}</code>, so size 2, and <code>has(1)</code> is false. A Set is the natural structure for uniqueness and membership tests — the in-memory analogue of a Redis SET.',
             'Đã chạy thật. Bộ khởi tạo Set khử trùng lặp đầu vào thành <code>{1, 2, 3}</code>. Thêm <code>3</code> lần nữa là vô tác dụng (đã có). Xoá <code>1</code> để lại <code>{2, 3}</code>, nên kích thước 2, và <code>has(1)</code> là false. Set là cấu trúc tự nhiên cho tính duy nhất và kiểm thành viên — bản trong-bộ-nhớ tương ứng của một SET Redis.',
@@ -651,12 +651,12 @@ export default {
             ),
           ),
           options: [
-            B("<code>[5, 'e']</code>", "<code>[5, 'e']</code>"),
             B("<code>[5, undefined]</code>", "<code>[5, undefined]</code>"),
-            B("It throws on the rejected promise", "Nó ném lỗi ở promise bị reject"),
             B("<code>['e', 5]</code>", "<code>['e', 5]</code>"),
+            B("<code>[5, 'e']</code>", "<code>[5, 'e']</code>"),
+            B("It throws on the rejected promise", "Nó ném lỗi ở promise bị reject"),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. <code>allSettled</code> never throws: a fulfilled result exposes <code>.value</code> (5) and a rejected one exposes <code>.reason</code> (&#x27;e&#x27;). This is the right primitive for "process all jobs and collect successes and failures separately" — unlike <code>Promise.all</code>, which rejects the moment any input fails and hides the successful ones.',
             'Đã chạy thật. <code>allSettled</code> không bao giờ ném: một kết quả fulfilled phơi <code>.value</code> (5) và một cái rejected phơi <code>.reason</code> (&#x27;e&#x27;). Đây là primitive đúng cho "xử lý mọi job và gom riêng thành công với thất bại" — khác với <code>Promise.all</code>, vốn reject ngay khi bất kỳ đầu vào nào hỏng và giấu các cái thành công.',
@@ -671,8 +671,8 @@ export default {
           ),
           options: [
             B('<code>{"d":"1970-01-01T00:00:00.000Z","n":null}</code>', '<code>{"d":"1970-01-01T00:00:00.000Z","n":null}</code>'),
-            B('<code>{"d":"1970-01-01T00:00:00.000Z","u":null,"n":null}</code>', '<code>{"d":"1970-01-01T00:00:00.000Z","u":null,"n":null}</code>'),
             B('<code>{"d":0,"n":null}</code>', '<code>{"d":0,"n":null}</code>'),
+            B('<code>{"d":"1970-01-01T00:00:00.000Z","u":null,"n":null}</code>', '<code>{"d":"1970-01-01T00:00:00.000Z","u":null,"n":null}</code>'),
             B('<code>{"d":{},"u":{},"n":null,"f":"fn"}</code>', '<code>{"d":{},"u":{},"n":null,"f":"fn"}</code>'),
           ],
           correct: 0,
@@ -688,12 +688,12 @@ export default {
             'Chọn HAI phát biểu ĐÚNG về viết test đáng tin.',
           ),
           options: [
+            B('Asserting on an exact timestamp or a generated id makes a test more robust', 'Khẳng định trên một dấu thời gian chính xác hay một id sinh ra làm test vững hơn'),
             B('Some tests must hit a real database, because a mock cannot reproduce unique constraints or transaction behaviour', 'Một số test phải chạm CSDL thật, vì mock không tái tạo được ràng buộc UNIQUE hay hành vi transaction'),
             B('Tests should be isolated so one test&#x27;s data does not leak into another (separate schema, transaction rollback, or cleanup)', 'Test nên được cô lập để dữ liệu của test này không rò sang test khác (schema riêng, rollback transaction, hoặc dọn dẹp)'),
             B('A test that runs a line of code but asserts nothing still proves the code is correct', 'Một test chạy một dòng mã nhưng không kiểm gì vẫn chứng minh mã đúng'),
-            B('Asserting on an exact timestamp or a generated id makes a test more robust', 'Khẳng định trên một dấu thời gian chính xác hay một id sinh ra làm test vững hơn'),
           ],
-          correct: [0, 1],
+          correct: [1, 2],
           explanation: EX(
             'Integration tests against a real database catch things mocks cannot (unique violations, transaction rollbacks, real error codes), and isolation keeps tests from interfering with each other. A test with no assertion proves nothing (coverage without checking), and asserting on volatile values like timestamps or random ids makes tests flaky.',
             'Test tích hợp với CSDL thật bắt được điều mock không thể (vi phạm UNIQUE, rollback transaction, mã lỗi thật), và cô lập giữ các test không giẫm chân nhau. Một test không có khẳng định chẳng chứng minh gì (phủ mà không kiểm), và khẳng định trên giá trị biến động như dấu thời gian hay id ngẫu nhiên làm test chập chờn.',
@@ -707,12 +707,12 @@ export default {
             'Bạn thêm một counter Prometheus gắn nhãn bằng URL đầy đủ (kèm id). Lưu lượng bình thường nhưng bộ nhớ leo tới khi tiến trình bị giết. Vì sao?',
           ),
           options: [
+            B('The counter increments too fast, and the number itself overflows memory', 'Counter tăng quá nhanh, và bản thân con số làm tràn bộ nhớ'),
             B('High-cardinality labels: each unique URL creates a new time series, so unbounded ids explode memory — label with the route template instead', 'Nhãn có lực lượng cao: mỗi URL riêng tạo một chuỗi thời gian mới, nên id không chặn làm nổ bộ nhớ — hãy gắn nhãn bằng mẫu route thay vì'),
             B('Prometheus counters always leak memory and should never be used in Node', 'Counter Prometheus luôn rò bộ nhớ và không bao giờ nên dùng trong Node'),
-            B('The counter increments too fast, and the number itself overflows memory', 'Counter tăng quá nhanh, và bản thân con số làm tràn bộ nhớ'),
             B('Memory climbs only because logging is enabled at the same time', 'Bộ nhớ leo chỉ vì log được bật cùng lúc'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Each distinct label combination is a separate time series held in memory. Putting an unbounded value like a per-request id or full URL in a label creates one series per request, so memory grows without limit — a cardinality explosion. Label with the route template (<code>/users/:id</code>), not the concrete path, and keep label values to a small fixed set.',
             'Mỗi tổ hợp nhãn khác nhau là một chuỗi thời gian riêng giữ trong bộ nhớ. Đặt một giá trị không chặn như id từng-request hay URL đầy đủ vào nhãn tạo một chuỗi cho mỗi request, nên bộ nhớ tăng vô hạn — một vụ nổ lực lượng. Hãy gắn nhãn bằng mẫu route (<code>/users/:id</code>), không phải đường dẫn cụ thể, và giữ giá trị nhãn ở một tập nhỏ cố định.',
@@ -734,12 +734,12 @@ export default {
             ),
           ),
           options: [
+            B("<code>['ABC', 'ABC', 'Z', 'Zbc']</code>", "<code>['ABC', 'ABC', 'Z', 'Zbc']</code>"),
             B("<code>['abc', 'ABC', 'Z', 'abc']</code>", "<code>['abc', 'ABC', 'Z', 'abc']</code>"),
             B("<code>['abc', 'ABC', 'Z', 'Zbc']</code>", "<code>['abc', 'ABC', 'Z', 'Zbc']</code>"),
-            B("<code>['ABC', 'ABC', 'Z', 'Zbc']</code>", "<code>['ABC', 'ABC', 'Z', 'Zbc']</code>"),
             B('A TypeError on <code>s[0] = &#x27;Z&#x27;</code>', 'Một TypeError ở <code>s[0] = &#x27;Z&#x27;</code>'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Verified by running it. Strings are immutable primitives: <code>toUpperCase</code> returns a new string and leaves <code>s</code> unchanged, and assigning to <code>s[0]</code> is silently ignored (in non-strict mode) — the assignment expression evaluates to <code>&#x27;Z&#x27;</code> but <code>s</code> stays <code>&#x27;abc&#x27;</code>. Every "string method" returns a new string; nothing mutates in place.',
             'Đã chạy thật. Chuỗi là primitive bất biến: <code>toUpperCase</code> trả một chuỗi mới và để nguyên <code>s</code>, và gán vào <code>s[0]</code> bị âm thầm bỏ qua (ở chế độ non-strict) — biểu thức gán tính ra <code>&#x27;Z&#x27;</code> nhưng <code>s</code> vẫn là <code>&#x27;abc&#x27;</code>. Mọi "phương thức chuỗi" trả một chuỗi mới; không gì sửa tại chỗ.',
@@ -753,9 +753,9 @@ export default {
           ),
           options: [
             B('Stop parsing what you do not need — narrow the body limit, parse lazily, or only read the fields required', 'Đừng phân tích thứ không cần — thu hẹp giới hạn thân, parse lười, hoặc chỉ đọc các trường cần'),
-            B('Add more <code>await</code> so the parse happens asynchronously off the main thread', 'Thêm nhiều <code>await</code> để việc parse xảy ra bất đồng bộ ngoài luồng chính'),
             B('Increase the heap size so the large object fits and the route speeds up', 'Tăng kích thước heap để object lớn vừa và route nhanh lên'),
             B('Switch the whole app to a faster language, since Node cannot parse JSON quickly', 'Chuyển cả app sang ngôn ngữ nhanh hơn, vì Node không parse JSON nhanh được'),
+            B('Add more <code>await</code> so the parse happens asynchronously off the main thread', 'Thêm nhiều <code>await</code> để việc parse xảy ra bất đồng bộ ngoài luồng chính'),
           ],
           correct: 0,
           explanation: EX(
@@ -772,11 +772,11 @@ export default {
           ),
           options: [
             B('Use a multi-stage build so build tools and dev dependencies do not ship in the final image', 'Dùng build nhiều tầng để công cụ build và dev dependency không lên ảnh cuối'),
-            B('Base the runtime stage on a slim/alpine image and run as a non-root user', 'Đặt tầng runtime trên một ảnh slim/alpine và chạy dưới người dùng không phải root'),
             B('Bake secrets into an <code>ENV</code> line so the container always has them', 'Nướng bí mật vào một dòng <code>ENV</code> để container luôn có chúng'),
+            B('Base the runtime stage on a slim/alpine image and run as a non-root user', 'Đặt tầng runtime trên một ảnh slim/alpine và chạy dưới người dùng không phải root'),
             B('Run <code>npm install</code> (with dev deps) in the final stage to be safe', 'Chạy <code>npm install</code> (kèm dev dep) ở tầng cuối cho chắc'),
           ],
-          correct: [0, 1],
+          correct: [0, 2],
           explanation: EX(
             'A multi-stage build compiles in one stage and copies only the runtime artefacts into a small final stage, and a slim/alpine base running as non-root shrinks both size and attack surface. Baking secrets into <code>ENV</code> leaks them in image history, and installing dev dependencies in the final stage bloats the image and widens the attack surface.',
             'Build nhiều tầng biên dịch ở một tầng và chỉ copy các artefact runtime vào một tầng cuối nhỏ, và một base slim/alpine chạy dưới non-root thu nhỏ cả kích thước lẫn bề mặt tấn công. Nướng bí mật vào <code>ENV</code> làm rò chúng trong lịch sử ảnh, và cài dev dependency ở tầng cuối làm phình ảnh và mở rộng bề mặt tấn công.',
@@ -789,12 +789,12 @@ export default {
             'Một container cứ khởi động lại. <code>docker logs</code> cho thấy app in "listening" rồi thoát với mã 0. Nguyên nhân khả dĩ nhất?',
           ),
           options: [
-            B('Nothing keeps the event loop alive (the server was not actually held), so Node runs out of work and exits and the restart policy relaunches it', 'Không có gì giữ vòng lặp sự kiện sống (server không thật sự được giữ), nên Node hết việc và thoát và chính sách restart khởi chạy lại nó'),
             B('Exit code 0 always indicates the container was killed after running out of memory', 'Mã thoát 0 luôn cho biết container bị giết sau khi hết bộ nhớ'),
-            B('Docker deliberately restarts every container every few seconds as part of its design', 'Docker cố ý khởi động lại mọi container mỗi vài giây như một phần thiết kế'),
             B('The image is corrupt and has to be rebuilt from scratch before every single run', 'Ảnh bị hỏng và phải dựng lại từ đầu trước mỗi lần chạy'),
+            B('Nothing keeps the event loop alive (the server was not actually held), so Node runs out of work and exits and the restart policy relaunches it', 'Không có gì giữ vòng lặp sự kiện sống (server không thật sự được giữ), nên Node hết việc và thoát và chính sách restart khởi chạy lại nó'),
+            B('Docker deliberately restarts every container every few seconds as part of its design', 'Docker cố ý khởi động lại mọi container mỗi vài giây như một phần thiết kế'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Node keeps running while there is a pending handle (an open server, timer, etc.). If the process reaches the end with nothing holding the loop — for example the listen call was mis-structured — Node exits cleanly with code 0, and a <code>restart: always</code> policy relaunches it, producing a restart loop. Exit 0 is a normal exit, not an OOM (that is 137).',
             'Node tiếp tục chạy khi còn một handle chờ (một server đang mở, timer, v.v.). Nếu tiến trình tới cuối mà không gì giữ vòng lặp — ví dụ lời gọi listen bị viết sai cấu trúc — Node thoát sạch với mã 0, và một chính sách <code>restart: always</code> khởi chạy lại nó, tạo một vòng lặp khởi động lại. Thoát 0 là thoát bình thường, không phải OOM (cái đó là 137).',
@@ -810,8 +810,8 @@ export default {
           options: [
             B('Break the cycle by extracting the shared piece into a third module both depend on, so the dependency graph is acyclic', 'Phá vòng bằng cách tách phần dùng chung ra một module thứ ba mà cả hai phụ thuộc, để đồ thị phụ thuộc không có chu trình'),
             B('Import each module twice so the second import gets the finished value', 'Import mỗi module hai lần để lần import thứ hai nhận giá trị hoàn chỉnh'),
-            B('Wrap every export in a <code>setTimeout</code> so it is defined later', 'Bọc mọi export trong một <code>setTimeout</code> để nó được định nghĩa sau'),
             B('Circular dependencies are impossible in Node, so the real bug is elsewhere', 'Phụ thuộc vòng là bất khả trong Node, nên lỗi thật nằm chỗ khác'),
+            B('Wrap every export in a <code>setTimeout</code> so it is defined later', 'Bọc mọi export trong một <code>setTimeout</code> để nó được định nghĩa sau'),
           ],
           correct: 0,
           explanation: EX(
@@ -826,12 +826,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("const os = require('os'); console.log([typeof os.cpus, os.EOL === '\\n' || os.EOL === '\\r\\n']);"),
           ),
           options: [
-            B("<code>['function', true]</code>", "<code>['function', true]</code>"),
+            B("<code>['undefined', false]</code>", "<code>['undefined', false]</code>"),
             B("<code>['object', true]</code>", "<code>['object', true]</code>"),
             B("<code>['function', false]</code>", "<code>['function', false]</code>"),
-            B("<code>['undefined', false]</code>", "<code>['undefined', false]</code>"),
+            B("<code>['function', true]</code>", "<code>['function', true]</code>"),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. <code>os.cpus</code> is a function (you call it to get the core list), and <code>os.EOL</code> is the platform line ending — <code>&#x27;\\n&#x27;</code> on Linux/macOS or <code>&#x27;\\r\\n&#x27;</code> on Windows — so the check is true on any platform. Using <code>os.EOL</code> instead of hard-coding a newline keeps output correct across operating systems.',
             'Đã chạy thật. <code>os.cpus</code> là một hàm (bạn gọi nó để lấy danh sách nhân), và <code>os.EOL</code> là ký tự xuống dòng của nền tảng — <code>&#x27;\\n&#x27;</code> trên Linux/macOS hoặc <code>&#x27;\\r\\n&#x27;</code> trên Windows — nên phép kiểm đúng trên mọi nền tảng. Dùng <code>os.EOL</code> thay vì viết cứng một ký tự xuống dòng giữ output đúng qua các hệ điều hành.',
@@ -844,12 +844,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("const a = [1,2,3,4]; const r = a.splice(1,2); console.log([r, a]);"),
           ),
           options: [
-            B('<code>[[2,3], [1,4]]</code>', '<code>[[2,3], [1,4]]</code>'),
             B('<code>[[2,3], [1,2,3,4]]</code>', '<code>[[2,3], [1,2,3,4]]</code>'),
-            B('<code>[[1,4], [2,3]]</code>', '<code>[[1,4], [2,3]]</code>'),
             B('<code>[[2,3,4], [1]]</code>', '<code>[[2,3,4], [1]]</code>'),
+            B('<code>[[1,4], [2,3]]</code>', '<code>[[1,4], [2,3]]</code>'),
+            B('<code>[[2,3], [1,4]]</code>', '<code>[[2,3], [1,4]]</code>'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. <code>splice(1,2)</code> removes 2 elements starting at index 1, <em>mutating</em> the array in place and returning the removed elements <code>[2,3]</code>, leaving <code>[1,4]</code>. Contrast <code>slice</code>, which copies and never mutates. Confusing the two is a frequent source of "why did my array change?" bugs.',
             'Đã chạy thật. <code>splice(1,2)</code> xoá 2 phần tử bắt đầu từ chỉ số 1, <em>sửa</em> mảng tại chỗ và trả về các phần tử bị xoá <code>[2,3]</code>, để lại <code>[1,4]</code>. Trái với <code>slice</code>, vốn sao chép và không bao giờ sửa. Nhầm hai cái là nguồn lỗi "sao mảng của tôi bị đổi?" thường gặp.',
@@ -862,12 +862,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log([['a','b'].concat(['c'], 'd'), Array.of(3).length, Array(3).length]);"),
           ),
           options: [
+            B("<code>[['a','b','c','d'], 1, 1]</code>", "<code>[['a','b','c','d'], 1, 1]</code>"),
             B("<code>[['a','b','c','d'], 1, 3]</code>", "<code>[['a','b','c','d'], 1, 3]</code>"),
             B("<code>[['a','b','c','d'], 3, 3]</code>", "<code>[['a','b','c','d'], 3, 3]</code>"),
             B("<code>[['a','b',['c'],'d'], 1, 1]</code>", "<code>[['a','b',['c'],'d'], 1, 1]</code>"),
-            B("<code>[['a','b','c','d'], 1, 1]</code>", "<code>[['a','b','c','d'], 1, 1]</code>"),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Verified by running it. <code>concat</code> flattens array arguments one level (so <code>[&#x27;c&#x27;]</code> spreads) but appends non-array args as-is. The classic trap is <code>Array(3)</code> versus <code>Array.of(3)</code>: the former makes a length-3 empty array, the latter makes <code>[3]</code> with length 1.',
             'Đã chạy thật. <code>concat</code> làm phẳng đối số mảng một tầng (nên <code>[&#x27;c&#x27;]</code> trải ra) nhưng thêm đối số không phải mảng nguyên trạng. Cái bẫy kinh điển là <code>Array(3)</code> so với <code>Array.of(3)</code>: cái đầu tạo mảng rỗng độ dài 3, cái sau tạo <code>[3]</code> độ dài 1.',
@@ -882,8 +882,8 @@ export default {
           options: [
             B('<code>[true, false, true, true]</code>', '<code>[true, false, true, true]</code>'),
             B('<code>[true, true, true, true]</code>', '<code>[true, true, true, true]</code>'),
-            B('<code>[true, false, false, false]</code>', '<code>[true, false, false, false]</code>'),
             B('<code>[true, true, false, true]</code>', '<code>[true, true, false, true]</code>'),
+            B('<code>[true, false, false, false]</code>', '<code>[true, false, false, false]</code>'),
           ],
           correct: 0,
           explanation: EX(
@@ -898,12 +898,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log([[1,2,3].every(x => x > 0), [1,2,3].some(x => x > 2), [].every(x => false)]);"),
           ),
           options: [
-            B('<code>[true, true, true]</code>', '<code>[true, true, true]</code>'),
             B('<code>[true, true, false]</code>', '<code>[true, true, false]</code>'),
             B('<code>[true, false, true]</code>', '<code>[true, false, true]</code>'),
             B('<code>[false, true, false]</code>', '<code>[false, true, false]</code>'),
+            B('<code>[true, true, true]</code>', '<code>[true, true, true]</code>'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. <code>every</code> on an <em>empty</em> array is <code>true</code> — vacuously, there is no element that fails the test. This "vacuous truth" surprises people validating a list: <code>items.every(isValid)</code> passes for an empty list, so if "must have at least one" matters, check the length separately.',
             'Đã chạy thật. <code>every</code> trên một mảng <em>rỗng</em> là <code>true</code> — theo nghĩa rỗng, không có phần tử nào trượt phép kiểm. Cái "đúng do rỗng" này bất ngờ với người xác thực danh sách: <code>items.every(isValid)</code> qua với danh sách rỗng, nên nếu "phải có ít nhất một" quan trọng, hãy kiểm độ dài riêng.',
@@ -916,12 +916,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("const p = require('path'); const o = p.parse('/a/b/c.txt'); console.log([o.ext, o.name, o.dir]);"),
           ),
           options: [
-            B("<code>['.txt', 'c', '/a/b']</code>", "<code>['.txt', 'c', '/a/b']</code>"),
             B("<code>['txt', 'c.txt', '/a/b']</code>", "<code>['txt', 'c.txt', '/a/b']</code>"),
             B("<code>['.txt', 'c.txt', '/a/b/c.txt']</code>", "<code>['.txt', 'c.txt', '/a/b/c.txt']</code>"),
             B("<code>['.txt', 'c', '/a/b/c.txt']</code>", "<code>['.txt', 'c', '/a/b/c.txt']</code>"),
+            B("<code>['.txt', 'c', '/a/b']</code>", "<code>['.txt', 'c', '/a/b']</code>"),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Verified by running it. <code>path.parse</code> splits a path into <code>{root, dir, base, ext, name}</code>: <code>ext</code> keeps the leading dot (<code>.txt</code>), <code>name</code> is the filename without extension (<code>c</code>), and <code>dir</code> is everything above (<code>/a/b</code>). Using the structured parser avoids the off-by-one mistakes of manual string slicing.',
             'Đã chạy thật. <code>path.parse</code> tách một đường dẫn thành <code>{root, dir, base, ext, name}</code>: <code>ext</code> giữ dấu chấm đầu (<code>.txt</code>), <code>name</code> là tên tệp không phần mở rộng (<code>c</code>), và <code>dir</code> là mọi thứ ở trên (<code>/a/b</code>). Dùng bộ phân tích có cấu trúc tránh các lỗi lệch-một khi tự cắt chuỗi.',
@@ -942,12 +942,12 @@ export default {
             ),
           ),
           options: [
-            B("<code>[2, undefined, ['a', 'b']]</code>", "<code>[2, undefined, ['a', 'b']]</code>"),
-            B("<code>[2, null, ['a', 'b']]</code>", "<code>[2, null, ['a', 'b']]</code>"),
-            B("<code>[2, undefined, ['b', 'a']]</code>", "<code>[2, undefined, ['b', 'a']]</code>"),
             B("<code>[1, undefined, ['a']]</code>", "<code>[1, undefined, ['a']]</code>"),
+            B("<code>[2, null, ['a', 'b']]</code>", "<code>[2, null, ['a', 'b']]</code>"),
+            B("<code>[2, undefined, ['a', 'b']]</code>", "<code>[2, undefined, ['a', 'b']]</code>"),
+            B("<code>[2, undefined, ['b', 'a']]</code>", "<code>[2, undefined, ['b', 'a']]</code>"),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. <code>Map.set</code> returns the map, so calls chain. A Map preserves insertion order, so <code>keys()</code> yields <code>[&#x27;a&#x27;, &#x27;b&#x27;]</code>, and a missing key gives <code>undefined</code> (not null). Prefer a Map over a plain object when keys are dynamic or non-string, or when insertion order and a clean <code>size</code> matter.',
             'Đã chạy thật. <code>Map.set</code> trả về chính map, nên các lời gọi nối chuỗi. Map giữ thứ tự chèn, nên <code>keys()</code> cho <code>[&#x27;a&#x27;, &#x27;b&#x27;]</code>, và một khoá thiếu cho <code>undefined</code> (không phải null). Hãy ưu tiên Map hơn object thường khi khoá động hoặc không phải chuỗi, hoặc khi thứ tự chèn và một <code>size</code> gọn quan trọng.',
@@ -969,9 +969,9 @@ export default {
           ),
           options: [
             B('<code>[1, 3, 9, 5]</code>', '<code>[1, 3, 9, 5]</code>'),
-            B('<code>[1, 2, 9, 9]</code>', '<code>[1, 2, 9, 9]</code>'),
-            B('<code>[1, 3, undefined, 5]</code>', '<code>[1, 3, undefined, 5]</code>'),
             B('<code>[1, 3, 9, 9]</code>', '<code>[1, 3, 9, 9]</code>'),
+            B('<code>[1, 3, undefined, 5]</code>', '<code>[1, 3, undefined, 5]</code>'),
+            B('<code>[1, 2, 9, 9]</code>', '<code>[1, 2, 9, 9]</code>'),
           ],
           correct: 0,
           explanation: EX(
@@ -986,12 +986,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log([Boolean('false'), Boolean(''), Boolean('0'), Boolean([]), Boolean(0)]);"),
           ),
           options: [
-            B('<code>[true, false, true, true, false]</code>', '<code>[true, false, true, true, false]</code>'),
             B('<code>[false, false, false, false, false]</code>', '<code>[false, false, false, false, false]</code>'),
-            B('<code>[true, false, false, false, false]</code>', '<code>[true, false, false, false, false]</code>'),
             B('<code>[true, true, true, true, false]</code>', '<code>[true, true, true, true, false]</code>'),
+            B('<code>[true, false, true, true, false]</code>', '<code>[true, false, true, true, false]</code>'),
+            B('<code>[true, false, false, false, false]</code>', '<code>[true, false, false, false, false]</code>'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. Only a specific set of values is falsy: <code>false</code>, <code>0</code>, <code>&#x27;&#x27;</code>, <code>null</code>, <code>undefined</code> and <code>NaN</code>. Any non-empty string is truthy — including <code>&#x27;false&#x27;</code> and <code>&#x27;0&#x27;</code> — and, crucially, an empty array and empty object are truthy too. This is why <code>if (arr)</code> never tests "is the array empty".',
             'Đã chạy thật. Chỉ một tập giá trị cụ thể là falsy: <code>false</code>, <code>0</code>, <code>&#x27;&#x27;</code>, <code>null</code>, <code>undefined</code> và <code>NaN</code>. Mọi chuỗi không rỗng đều truthy — kể cả <code>&#x27;false&#x27;</code> và <code>&#x27;0&#x27;</code> — và quan trọng là mảng rỗng và object rỗng cũng truthy. Đây là lý do <code>if (arr)</code> không bao giờ kiểm "mảng có rỗng không".',
@@ -1015,8 +1015,8 @@ export default {
           ),
           options: [
             B('<code>[4, true]</code>', '<code>[4, true]</code>'),
-            B('<code>[3, false]</code>', '<code>[3, false]</code>'),
             B('<code>[4, false]</code>', '<code>[4, false]</code>'),
+            B('<code>[3, false]</code>', '<code>[3, false]</code>'),
             B('<code>[3, true]</code>', '<code>[3, true]</code>'),
           ],
           correct: 0,
@@ -1040,12 +1040,12 @@ export default {
             ),
           ),
           options: [
-            B('<code>[1, undefined, true]</code>', '<code>[1, undefined, true]</code>'),
-            B('<code>[9, 2, true]</code>', '<code>[9, 2, true]</code>'),
             B('<code>[1, undefined, false]</code>', '<code>[1, undefined, false]</code>'),
+            B('<code>[9, 2, true]</code>', '<code>[9, 2, true]</code>'),
+            B('<code>[1, undefined, true]</code>', '<code>[1, undefined, true]</code>'),
             B('A TypeError on <code>o.a = 9</code>', 'Một TypeError ở <code>o.a = 9</code>'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. <code>Object.freeze</code> makes an object immutable: writes to existing properties and additions of new ones are silently ignored in non-strict mode (they would throw in strict mode), so <code>o.a</code> stays 1 and <code>o.b</code> is undefined. Note freeze is shallow — a nested object is still mutable unless you freeze it too.',
             'Đã chạy thật. <code>Object.freeze</code> làm một object bất biến: ghi vào thuộc tính đã có và thêm thuộc tính mới bị âm thầm bỏ qua ở chế độ non-strict (sẽ ném ở chế độ strict), nên <code>o.a</code> vẫn là 1 và <code>o.b</code> là undefined. Lưu ý freeze là nông — một object lồng vẫn sửa được trừ khi bạn cũng freeze nó.',
@@ -1058,12 +1058,12 @@ export default {
             'Đoạn mã sau in ra gì?' + code("console.log(['1-2-3'.split('-').map(Number), [1, 2, 3].join('-')]);"),
           ),
           options: [
-            B("<code>[[1, 2, 3], '1-2-3']</code>", "<code>[[1, 2, 3], '1-2-3']</code>"),
-            B("<code>[['1', '2', '3'], '1-2-3']</code>", "<code>[['1', '2', '3'], '1-2-3']</code>"),
             B("<code>[[1, 2, 3], [1, 2, 3]]</code>", "<code>[[1, 2, 3], [1, 2, 3]]</code>"),
             B("<code>[[1, 2, 3], '123']</code>", "<code>[[1, 2, 3], '123']</code>"),
+            B("<code>[[1, 2, 3], '1-2-3']</code>", "<code>[[1, 2, 3], '1-2-3']</code>"),
+            B("<code>[['1', '2', '3'], '1-2-3']</code>", "<code>[['1', '2', '3'], '1-2-3']</code>"),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Verified by running it. <code>split(&#x27;-&#x27;)</code> gives string parts, and <code>.map(Number)</code> converts each to a number, so you get <code>[1, 2, 3]</code>. <code>join(&#x27;-&#x27;)</code> does the reverse, stitching elements with the separator into <code>&#x27;1-2-3&#x27;</code>. This split/map/join trio is the everyday way to parse and format delimited data.',
             'Đã chạy thật. <code>split(&#x27;-&#x27;)</code> cho các phần chuỗi, và <code>.map(Number)</code> chuyển mỗi phần thành số, nên bạn được <code>[1, 2, 3]</code>. <code>join(&#x27;-&#x27;)</code> làm ngược lại, khâu các phần tử bằng dấu phân cách thành <code>&#x27;1-2-3&#x27;</code>. Bộ ba split/map/join là cách thường ngày để phân tích và định dạng dữ liệu có phân cách.',

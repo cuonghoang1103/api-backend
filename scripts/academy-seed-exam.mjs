@@ -18,6 +18,8 @@
  * Idempotent: an exam is keyed by (courseId, kind, code). Re-running updates the
  * exam's metadata and rewrites its questions IN PLACE by position (question i keeps
  * its id), so user bookmarks / comments / answers that point at question ids survive.
+ * Câu chỉ ĐỔI THỨ TỰ phương án: lượt thi cũ lưu chỉ số ⇒ chỉ số được đổi theo trong cùng giao dịch
+ * (scripts/_exam-hoan-vi.mjs). Đang có người làm dở đề đó ⇒ HOÃN các câu này tới lần seed sau.
  *
  * Usage:
  *   node scripts/academy-seed-exam.mjs --file ./content/exams/CEA201.mjs --apply
@@ -26,6 +28,7 @@
 import { PrismaClient, Prisma } from '@prisma/client';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { coNguoiDangThi, ghiDoiThuTu, timHoanVi } from './_exam-hoan-vi.mjs';
 
 const prisma = new PrismaClient();
 
@@ -76,19 +79,25 @@ async function main() {
     };
     const qs = Array.isArray(e.questions) ? e.questions : [];
     console.log(`  ${existing ? 'UPDATE' : 'CREATE'} exam [${e.kind}${e.peType ? '/' + e.peType : ''}] ${code || ''} — ${qs.length} question(s)`);
+    const cu = existing
+      ? await prisma.examQuestion.findMany({ where: { examId: existing.id }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true, prompt: true, options: true } })
+      : [];
+    // Chỉ coi là đổi thứ tự khi đề bài y nguyên — tránh nhầm hai câu khác nhau có cùng bộ phương án (Đúng/Sai).
+    const hoanVi = qs.map((q, i) => (cu[i] && cu[i].prompt === (q.prompt ?? '') ? timHoanVi(cu[i].options, q.options) : null));
+    const soDoi = hoanVi.filter(Boolean).length;
+    const dangThi = soDoi ? await coNguoiDangThi(prisma, existing.id) : [];
+    if (soDoi) console.log(`    ↻ ${soDoi} câu đổi thứ tự phương án${dangThi.length ? ` — HOÃN: lượt ${dangThi.join(', ')} đang làm dở, chạy lại seed sau` : ''}`);
     if (!APPLY) continue;
 
     let exam;
     // Cập nhật TẠI CHỖ theo thứ tự câu (09/11/2026) — trước đây deleteMany rồi tạo lại ⇒ id câu đổi mỗi deploy ⇒
     // ExamQuestionBookmark (onDelete: Cascade) của người dùng bị xoá sạch sau MỌI deploy, bài làm/bình luận trỏ id cũ.
     // Nay câu thứ i giữ nguyên id: chỉ ghi đè nội dung; thừa thì xoá đúng phần thừa, thiếu thì tạo thêm.
-    const cu = existing
-      ? await prisma.examQuestion.findMany({ where: { examId: existing.id }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true } })
-      : [];
     if (existing) exam = await prisma.exam.update({ where: { id: existing.id }, data });
     else exam = await prisma.exam.create({ data });
     const J = (v) => (v === undefined || v === null ? Prisma.DbNull : v);
     let order = 0;
+    const doiThuTu = [];
     for (let i = 0; i < qs.length; i++) {
       const q = qs[i];
       const qd = {
@@ -107,8 +116,14 @@ async function main() {
         rubric: J(q.rubric),
         speakingPrompts: J(q.speakingPrompts),
       };
+      if (hoanVi[i]) { if (!dangThi.length) doiThuTu.push({ id: cu[i].id, anhXa: hoanVi[i], data: qd }); continue; }
       if (cu[i]) await prisma.examQuestion.update({ where: { id: cu[i].id }, data: qd });
       else await prisma.examQuestion.create({ data: { examId: exam.id, ...qd } });
+    }
+    if (doiThuTu.length) {
+      const kq = await ghiDoiThuTu(prisma, exam.id, doiThuTu);
+      console.log(`    ↻ đã đổi thứ tự ${doiThuTu.length} câu · ánh xạ lại ${kq.soLuot} lượt thi cũ · ghi chú ${kq.soBinhLuan} câu trả lời AI`
+        + (kq.canXem.length ? ` · người dùng có nhắc chữ cái, không tự sửa: ${kq.canXem.join(', ')}` : ''));
     }
     if (cu.length > qs.length) {
       await prisma.examQuestion.deleteMany({ where: { id: { in: cu.slice(qs.length).map((x) => x.id) } } });

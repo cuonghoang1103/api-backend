@@ -44,12 +44,12 @@ export default {
             'Tailwind là framework CSS "utility-first". Trên thực tế nghĩa là gì?',
           ),
           options: [
-            B('You compose styles from many small single-purpose classes right in the markup', 'Bạn ghép kiểu từ nhiều class nhỏ mỗi class một việc, ngay trong markup'),
             B('You write large hand-authored CSS files per component', 'Bạn viết các file CSS lớn tự soạn cho từng component'),
-            B('It ships one big pre-made theme you cannot change', 'Nó gửi kèm một theme đúc sẵn khổng lồ không sửa được'),
+            B('You compose styles from many small single-purpose classes right in the markup', 'Bạn ghép kiểu từ nhiều class nhỏ mỗi class một việc, ngay trong markup'),
             B('It replaces HTML with a custom template language', 'Nó thay HTML bằng một ngôn ngữ mẫu riêng'),
+            B('It ships one big pre-made theme you cannot change', 'Nó gửi kèm một theme đúc sẵn khổng lồ không sửa được'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Utility-first means tiny classes each do one thing (<code>flex</code>, <code>p-4</code>, <code>text-sm</code>) and you combine them in the JSX. The build step scans your files and emits only the classes you actually used, keeping the CSS small.',
             'Utility-first nghĩa là những class tí hon mỗi cái làm một việc (<code>flex</code>, <code>p-4</code>, <code>text-sm</code>) và bạn kết hợp chúng ngay trong JSX. Bước build quét file của bạn và chỉ phát ra những class thật sự dùng, giữ CSS nhỏ gọn.',
@@ -63,8 +63,8 @@ export default {
           options: [
             B('It force-activates every Tailwind dark: utility site-wide, breaking components with their own theme switcher', 'Nó kích hoạt cưỡng bức mọi tiện ích dark: của Tailwind toàn site, phá các component có switcher theme riêng'),
             B('The class name dark is a reserved JavaScript keyword that browsers reject', 'Tên class dark là một từ khoá dành riêng của JavaScript và trình duyệt từ chối'),
-            B('Tailwind silently ignores any class whose name happens to be dark', 'Tailwind âm thầm bỏ qua mọi class tình cờ có tên là dark'),
             B('It only affects the print stylesheet and nothing on the screen', 'Nó chỉ ảnh hưởng stylesheet lúc in và không gì trên màn hình'),
+            B('Tailwind silently ignores any class whose name happens to be dark', 'Tailwind âm thầm bỏ qua mọi class tình cờ có tên là dark'),
           ],
           correct: 0,
           explanation: EX(
@@ -78,12 +78,12 @@ export default {
             'Một bề mặt chế độ tối có nền tối cố định lại hiện chữ đen trên nền đen. Các biến CSS đã được đặt sẵn. Vẫn còn thiếu gì?',
           ),
           options: [
+            B('A higher z-index on the container so the text paints on top', 'Một z-index cao hơn cho container để chữ vẽ đè lên trên'),
             B('An explicit color on the text — pinning variables is not enough, set color too', 'Một color rõ ràng cho chữ — ghim biến chưa đủ, phải đặt cả color'),
             B('A larger font-size so the text becomes readable on the dark surface', 'Một cỡ chữ lớn hơn để chữ đọc được trên bề mặt tối'),
-            B('A higher z-index on the container so the text paints on top', 'Một z-index cao hơn cho container để chữ vẽ đè lên trên'),
             B('An extra print media query that overrides the dark colors', 'Một media query cho việc in để ghi đè các màu tối'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'A surface with a hardcoded dark background must also set an explicit text <code>color</code> (or use the theme variable for it). Merely defining CSS variables does not apply them — this "black on black" bug touched 142 files. Test by flipping light↔dark and reading, not by trusting the variables are wired.',
             'Một bề mặt có nền tối gán cứng phải đặt luôn <code>color</code> chữ rõ ràng (hoặc dùng biến theme cho nó). Chỉ định nghĩa biến CSS không tự áp dụng chúng — lỗi "đen trên đen" này đụng tới 142 file. Hãy kiểm bằng cách lật sáng↔tối rồi đọc, đừng tin là biến đã được nối.',
@@ -95,12 +95,12 @@ export default {
             'Cách áp dụng class Tailwind theo điều kiện một cách gọn gàng trong JSX là gì?',
           ),
           options: [
-            B('Build the class string with a helper (clsx/cn) or a template literal', 'Dựng chuỗi class bằng một helper (clsx/cn) hoặc template literal'),
             B('Mutate element.className inside the render body', 'Sửa element.className ngay trong thân render'),
             B('Only ever use inline style objects, never classes', 'Chỉ dùng object style inline, không bao giờ dùng class'),
+            B('Build the class string with a helper (clsx/cn) or a template literal', 'Dựng chuỗi class bằng một helper (clsx/cn) hoặc template literal'),
             B('Put an if statement inside the className attribute', 'Đặt một câu lệnh if bên trong thuộc tính className'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Compose the string with a small helper (<code>clsx</code>/<code>cn</code>) or a template literal: <code>className={cn("btn", isActive &amp;&amp; "btn-active")}</code>. You cannot put statements in JSX, and reaching into the DOM to mutate <code>className</code> fights React&#x27;s rendering.',
             'Hãy ghép chuỗi bằng một helper nhỏ (<code>clsx</code>/<code>cn</code>) hoặc template literal: <code>className={cn("btn", isActive &amp;&amp; "btn-active")}</code>. Bạn không thể đặt câu lệnh trong JSX, và thò tay vào DOM để sửa <code>className</code> là chống lại cơ chế render của React.',
@@ -114,12 +114,12 @@ export default {
             'Khi nào nên dùng một client store như Zustand thay cho useState thường?',
           ),
           options: [
-            B('When many distant components need the same state without prop-drilling', 'Khi nhiều component ở xa nhau cần cùng một state mà không muốn khoan prop qua nhiều tầng'),
-            B('For every single piece of state, always', 'Cho từng mẩu state một, luôn luôn'),
-            B('Only for data fetched from a server', 'Chỉ cho dữ liệu tải từ server'),
             B('Only inside Server Components', 'Chỉ bên trong Server Component'),
+            B('For every single piece of state, always', 'Cho từng mẩu state một, luôn luôn'),
+            B('When many distant components need the same state without prop-drilling', 'Khi nhiều component ở xa nhau cần cùng một state mà không muốn khoan prop qua nhiều tầng'),
+            B('Only for data fetched from a server', 'Chỉ cho dữ liệu tải từ server'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Local, single-component state belongs in <code>useState</code>. A store (Zustand) earns its place when the same state is read/written by many components spread across the tree — it avoids threading props through intermediate layers. Server data is a different concern (see TanStack Query below).',
             'State cục bộ của một component thì để trong <code>useState</code>. Một store (Zustand) chỉ xứng đáng khi cùng một state được nhiều component rải khắp cây đọc/ghi — nó tránh việc luồn prop qua các tầng trung gian. Dữ liệu server là chuyện khác (xem TanStack Query bên dưới).',
@@ -132,9 +132,9 @@ export default {
           ),
           options: [
             B('Server state — cached async data with fetching, caching, and revalidation built in', 'Server state — dữ liệu bất đồng bộ có cache, kèm sẵn tải, cache và làm mới'),
-            B('Only the values of the fields inside a single form', 'Chỉ các giá trị của những trường bên trong một form'),
             B('Only the current theme and locale of the application', 'Chỉ theme và ngôn ngữ hiện tại của ứng dụng'),
             B('Only DOM measurements such as scroll position and size', 'Chỉ các số đo DOM như vị trí cuộn và kích thước'),
+            B('Only the values of the fields inside a single form', 'Chỉ các giá trị của những trường bên trong một form'),
           ],
           correct: 0,
           explanation: EX(
@@ -148,12 +148,12 @@ export default {
             'Bạn lưu một store Zustand vào localStorage. Ở lần vẽ đầu sau khi tải lại, UI thoáng hiện giá trị mặc định chứ không phải giá trị đã lưu. Chuyện gì xảy ra?',
           ),
           options: [
-            B('Hydration mismatch — the store rehydrates from storage after the first render', 'Lệch hydration — store nạp lại từ storage sau lần render đầu tiên'),
             B('localStorage was cleared by the browser', 'localStorage bị trình duyệt xoá'),
-            B('The store is broken and must be replaced', 'Store bị hỏng, phải thay cái khác'),
             B('Server Components cannot read localStorage', 'Server Component không đọc được localStorage'),
+            B('The store is broken and must be replaced', 'Store bị hỏng, phải thay cái khác'),
+            B('Hydration mismatch — the store rehydrates from storage after the first render', 'Lệch hydration — store nạp lại từ storage sau lần render đầu tiên'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'The server renders (and the first client render matches) with the store&#x27;s default, because <code>localStorage</code> is read only on the client, slightly after mount. That momentary flash is a hydration/persist timing issue — guard UI that depends on persisted state until rehydration completes (a <code>mounted</code> flag or the store&#x27;s <code>onRehydrateStorage</code>).',
             'Server render (và lần render client đầu khớp theo) bằng giá trị mặc định của store, vì <code>localStorage</code> chỉ đọc được ở client, hơi sau lúc mount. Cái nháy chớp đó là vấn đề thời điểm hydration/persist — hãy chặn phần UI phụ thuộc state đã lưu cho tới khi nạp lại xong (một cờ <code>mounted</code> hoặc <code>onRehydrateStorage</code> của store).',
@@ -165,12 +165,12 @@ export default {
             'React Context hợp với thứ nào trong số này?',
           ),
           options: [
-            B('Low-frequency global values like theme, locale, or the current user', 'Các giá trị toàn cục ít đổi như theme, ngôn ngữ, hoặc người dùng hiện tại'),
-            B('High-frequency updates such as mouse position every frame', 'Cập nhật tần suất cao như vị trí chuột mỗi khung hình'),
             B('Server-side database queries', 'Truy vấn cơ sở dữ liệu phía server'),
+            B('Low-frequency global values like theme, locale, or the current user', 'Các giá trị toàn cục ít đổi như theme, ngôn ngữ, hoặc người dùng hiện tại'),
             B('Replacing all props everywhere', 'Thay thế mọi prop ở khắp nơi'),
+            B('High-frequency updates such as mouse position every frame', 'Cập nhật tần suất cao như vị trí chuột mỗi khung hình'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'Context broadcasts a value to a subtree — perfect for things that rarely change (theme, auth, locale). It is a poor fit for values that change many times a second, because every consumer re-renders on each change; a store with selectors handles that better.',
             'Context phát một giá trị xuống một cây con — hoàn hảo cho những thứ hiếm khi đổi (theme, auth, ngôn ngữ). Nó không hợp với giá trị đổi nhiều lần mỗi giây, vì mọi consumer sẽ render lại ở mỗi lần đổi; một store kèm selector xử lý việc đó tốt hơn.',
@@ -184,12 +184,12 @@ export default {
             'Với một token phiên trong trình duyệt, thiết lập cookie nào bảo vệ nó tốt nhất khỏi bị đánh cắp qua JavaScript (XSS)?',
           ),
           options: [
+            B('Prefixing the token value with a random string first', 'Thêm một chuỗi ngẫu nhiên vào đầu giá trị token trước'),
+            B('Giving the cookie a very long Max-Age of many days', 'Cho cookie một Max-Age rất dài, nhiều ngày liền'),
             B('HttpOnly, so client-side JavaScript cannot read it', 'HttpOnly, để JavaScript phía client không đọc được'),
             B('Storing it in localStorage instead of a cookie entirely', 'Lưu vào localStorage thay cho cookie hoàn toàn'),
-            B('Giving the cookie a very long Max-Age of many days', 'Cho cookie một Max-Age rất dài, nhiều ngày liền'),
-            B('Prefixing the token value with a random string first', 'Thêm một chuỗi ngẫu nhiên vào đầu giá trị token trước'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'An <code>HttpOnly</code> cookie is invisible to <code>document.cookie</code>, so an injected script cannot exfiltrate the token. Pair it with <code>Secure</code> (HTTPS only) and <code>SameSite</code>. localStorage is readable by any script, which is exactly what XSS abuses.',
             'Cookie <code>HttpOnly</code> vô hình với <code>document.cookie</code>, nên một script bị chèn không thể tuồn token ra. Hãy ghép nó với <code>Secure</code> (chỉ HTTPS) và <code>SameSite</code>. localStorage thì bất kỳ script nào cũng đọc được, đúng thứ mà XSS lợi dụng.',
@@ -201,12 +201,12 @@ export default {
             'Trên cuongthai.com, phiên chết âm thầm sau 24 giờ dù cookie sống 7 ngày. Nguyên nhân gốc là gì?',
           ),
           options: [
-            B('The JWT expired in 24h and there was no working refresh, so every authed call 401&#x27;d', 'JWT hết hạn sau 24 giờ và không có refresh hoạt động, nên mọi lời gọi cần auth đều 401'),
             B('The browser deleted the cookie earlier than its stated lifetime', 'Trình duyệt xoá cookie sớm hơn tuổi thọ đã khai báo'),
+            B('The JWT expired in 24h and there was no working refresh, so every authed call 401&#x27;d', 'JWT hết hạn sau 24 giờ và không có refresh hoạt động, nên mọi lời gọi cần auth đều 401'),
             B('The server clock was wrong and rejected the valid token', 'Đồng hồ server bị sai và từ chối token còn hợp lệ'),
             B('The cookie was not marked HttpOnly so a script cleared it', 'Cookie không được đánh dấu HttpOnly nên một script đã xoá nó'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'The token TTL (<code>JWT_EXPIRES_IN=24h</code>) was shorter than the cookie&#x27;s 7-day life, and there was no working <code>/auth/refresh</code>. The cookie was still present but the JWT inside was stale, so calls 401&#x27;d. Fix: a refresh endpoint (verify with <code>ignoreExpiration</code> + re-check the account) plus a 401 interceptor that refreshes once and retries.',
             'Thời hạn token (<code>JWT_EXPIRES_IN=24h</code>) ngắn hơn tuổi thọ 7 ngày của cookie, và không có <code>/auth/refresh</code> hoạt động. Cookie vẫn còn nhưng JWT bên trong đã cũ, nên các lời gọi bị 401. Cách sửa: một endpoint refresh (verify với <code>ignoreExpiration</code> + kiểm lại tài khoản) cộng một interceptor 401 tự refresh một lần rồi thử lại.',
@@ -218,12 +218,12 @@ export default {
             'Chỗ đúng để chuyển hướng một người dùng chưa xác thực khỏi mọi route <code>/dashboard/*</code> cùng lúc là ở đâu?',
           ),
           options: [
+            B('In the root error.tsx', 'Trong error.tsx ở gốc'),
+            B('In next.config.js redirects only', 'Chỉ trong phần redirects của next.config.js'),
             B('In middleware.ts, matching the protected paths', 'Trong middleware.ts, khớp với các đường dẫn cần bảo vệ'),
             B('In a useEffect inside every page', 'Trong một useEffect ở từng trang'),
-            B('In next.config.js redirects only', 'Chỉ trong phần redirects của next.config.js'),
-            B('In the root error.tsx', 'Trong error.tsx ở gốc'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Middleware runs before the request reaches any matched route, so one <code>middleware.ts</code> with a matcher on <code>/dashboard/:path*</code> can check the session cookie and redirect to <code>/login</code> for the whole section — no per-page code, and it runs before any protected content renders.',
             'Middleware chạy trước khi request tới bất kỳ route khớp nào, nên một <code>middleware.ts</code> với matcher trên <code>/dashboard/:path*</code> có thể kiểm cookie phiên và chuyển tới <code>/login</code> cho cả mảng — không cần code từng trang, và nó chạy trước khi bất kỳ nội dung được bảo vệ nào render.',
@@ -235,12 +235,12 @@ export default {
             'Đọc và đặt cookie từ một Server Component hay Server Action được thực hiện bằng…',
           ),
           options: [
-            B('The cookies() helper from next/headers', 'Helper cookies() từ next/headers'),
             B('document.cookie, the same API you use in the browser', 'document.cookie, đúng API bạn dùng trong trình duyệt'),
             B('localStorage.getItem, reading it from persistent storage', 'localStorage.getItem, đọc nó từ kho lưu trữ bền'),
+            B('The cookies() helper from next/headers', 'Helper cookies() từ next/headers'),
             B('A useCookie hook imported from next/navigation', 'Một hook useCookie import từ next/navigation'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'On the server there is no <code>document</code>. Next exposes <code>cookies()</code> from <code>next/headers</code> to read (and, inside Server Actions/Route Handlers, set) cookies. Using it makes the route dynamic, since the output now depends on the request.',
             'Trên server không có <code>document</code>. Next cung cấp <code>cookies()</code> từ <code>next/headers</code> để đọc (và, trong Server Action/Route Handler, để đặt) cookie. Dùng nó khiến route trở nên động, vì kết quả giờ phụ thuộc vào request.',
@@ -254,12 +254,12 @@ export default {
             'Với React Hook Form + Zod, <code>z.infer&lt;typeof schema&gt;</code> cho bạn thứ gì?',
           ),
           options: [
-            B('A TypeScript type derived from the schema, so types and validation stay in sync', 'Một kiểu TypeScript suy ra từ schema, để kiểu và validation luôn đồng bộ'),
             B('A runtime function that submits the form to the server', 'Một hàm lúc chạy để submit form lên server'),
-            B('The list of the form&#x27;s current validation errors', 'Danh sách các lỗi validation hiện tại của form'),
             B('A ready-made React component that renders the form', 'Một component React dựng sẵn để render form'),
+            B('The list of the form&#x27;s current validation errors', 'Danh sách các lỗi validation hiện tại của form'),
+            B('A TypeScript type derived from the schema, so types and validation stay in sync', 'Một kiểu TypeScript suy ra từ schema, để kiểu và validation luôn đồng bộ'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             '<code>z.infer</code> extracts a static TypeScript type from a Zod schema, so you define the shape once and get both compile-time types and runtime validation from a single source. Wire it in with <code>@hookform/resolvers/zod</code> and validate on submit with <code>safeParse</code>.',
             '<code>z.infer</code> rút ra một kiểu TypeScript tĩnh từ một schema Zod, nên bạn định nghĩa hình dạng một lần và có cả kiểu lúc biên dịch lẫn validation lúc chạy từ một nguồn duy nhất. Nối nó bằng <code>@hookform/resolvers/zod</code> và kiểm khi submit bằng <code>safeParse</code>.',
@@ -271,12 +271,12 @@ export default {
             'Một lần upload file nên kiểm loại và kích thước file…',
           ),
           options: [
-            B('On the server, even if the client also checks — the client can be bypassed', 'Trên server, dù client cũng đã kiểm — client có thể bị đi vòng'),
-            B('Only on the client, for speed and a snappier experience', 'Chỉ trên client, cho nhanh và trải nghiệm mượt hơn'),
             B('Never — the storage service handles all validation for you', 'Không bao giờ — dịch vụ lưu trữ tự lo mọi việc kiểm tra'),
+            B('Only on the client, for speed and a snappier experience', 'Chỉ trên client, cho nhanh và trải nghiệm mượt hơn'),
             B('Only by checking the file extension in the file name', 'Chỉ bằng cách kiểm phần mở rộng trong tên file'),
+            B('On the server, even if the client also checks — the client can be bypassed', 'Trên server, dù client cũng đã kiểm — client có thể bị đi vòng'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Client checks improve UX but are trivially bypassed (curl, devtools). The server must re-validate MIME/type and size before storing — a real cuongthai.com hardening. Never trust the extension alone; check the actual content type and enforce a max size.',
             'Kiểm phía client cải thiện trải nghiệm nhưng bị đi vòng dễ dàng (curl, devtools). Server phải kiểm lại loại MIME/kiểu và kích thước trước khi lưu — một lần gia cố thật của cuongthai.com. Đừng bao giờ tin mỗi phần mở rộng; hãy kiểm loại nội dung thật và áp một kích thước tối đa.',
@@ -289,9 +289,9 @@ export default {
           ),
           options: [
             B('Return object/data URLs as-is; only prepend the CDN base to bare storage keys', 'Trả về URL object/data y nguyên; chỉ ghép base CDN vào các key kho lưu trữ trần'),
-            B('Always prepend the CDN base to every value', 'Luôn ghép base CDN vào mọi giá trị'),
             B('Strip the blob: prefix and re-upload', 'Bỏ tiền tố blob: rồi upload lại'),
             B('Convert every URL to base64 first', 'Đổi mọi URL sang base64 trước'),
+            B('Always prepend the CDN base to every value', 'Luôn ghép base CDN vào mọi giá trị'),
           ],
           correct: 0,
           explanation: EX(
@@ -324,12 +324,12 @@ export default {
             'Ghép thuật ngữ với ý nghĩa: một trang được render mới trên server cho từng request là…',
           ),
           options: [
-            B('SSR (Server-Side Rendering)', 'SSR (Render phía server)'),
             B('SSG (Static Site Generation)', 'SSG (Sinh trang tĩnh)'),
+            B('SSR (Server-Side Rendering)', 'SSR (Render phía server)'),
             B('CSR (Client-Side Rendering)', 'CSR (Render phía client)'),
             B('ISR only, never anything else', 'Chỉ ISR, không gì khác'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'SSR renders HTML on the server per request (fresh, personalized, slower). SSG pre-renders at build (fast, cached, may be stale). ISR is SSG plus periodic background revalidation. CSR renders in the browser after JS loads. App Router mixes these per segment.',
             'SSR render HTML trên server theo từng request (tươi, cá nhân hoá, chậm hơn). SSG dựng sẵn lúc build (nhanh, được cache, có thể cũ). ISR là SSG cộng làm mới nền định kỳ. CSR render trong trình duyệt sau khi JS tải. App Router trộn các kiểu này theo từng đoạn.',
@@ -343,8 +343,8 @@ export default {
           options: [
             B('Export a metadata object or generateMetadata from the page/layout', 'Export một object metadata hoặc generateMetadata từ page/layout'),
             B('Render a &lt;title&gt; tag inside the component body', 'Render một thẻ &lt;title&gt; trong thân component'),
-            B('Set document.title in useEffect only', 'Chỉ đặt document.title trong useEffect'),
             B('Add it to next.config.js', 'Thêm vào next.config.js'),
+            B('Set document.title in useEffect only', 'Chỉ đặt document.title trong useEffect'),
           ],
           correct: 0,
           explanation: EX(
@@ -358,12 +358,12 @@ export default {
             'Vì sao bản xem trước chia sẻ Open Graph cần metadata render trên server chứ không phải thẻ đặt ở client?',
           ),
           options: [
-            B('Social crawlers read the initial HTML and usually do not run your JavaScript', 'Trình thu thập mạng xã hội đọc HTML ban đầu và thường không chạy JavaScript của bạn'),
-            B('Client tags are illegal in HTML', 'Thẻ đặt ở client là bất hợp lệ trong HTML'),
             B('Open Graph only works over WebSocket', 'Open Graph chỉ hoạt động qua WebSocket'),
+            B('Client tags are illegal in HTML', 'Thẻ đặt ở client là bất hợp lệ trong HTML'),
             B('The browser strips client-set meta tags', 'Trình duyệt gỡ các thẻ meta đặt ở client'),
+            B('Social crawlers read the initial HTML and usually do not run your JavaScript', 'Trình thu thập mạng xã hội đọc HTML ban đầu và thường không chạy JavaScript của bạn'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Crawlers (Facebook, Zalo, X) fetch the URL and parse the returned HTML&#x27;s <code>&lt;head&gt;</code> — most do not execute JS. So OG tags must be present in the server response. This ties back to the Messenger share bug: the canonical URL and its metadata must be right on the server.',
             'Trình thu thập (Facebook, Zalo, X) tải URL và phân tích <code>&lt;head&gt;</code> của HTML trả về — phần lớn không chạy JS. Nên thẻ OG phải có sẵn trong phản hồi từ server. Điều này nối lại với lỗi chia sẻ Messenger: URL chuẩn và metadata của nó phải đúng ngay trên server.',
@@ -377,12 +377,12 @@ export default {
             'Vì sao dùng <code>next/image</code> thay cho thẻ <code>&lt;img&gt;</code> thường?',
           ),
           options: [
-            B('It lazy-loads, resizes/serves modern formats, and reserves space to avoid layout shift', 'Nó tải lười, đổi kích thước/phục vụ định dạng hiện đại, và giữ chỗ để tránh xô lệch bố cục'),
-            B('It makes every image load synchronously and block rendering', 'Nó làm mọi ảnh tải đồng bộ và chặn việc render'),
-            B('It converts each image into a block of descriptive text', 'Nó đổi từng ảnh thành một khối văn bản mô tả'),
             B('It disables browser and CDN caching for all images', 'Nó tắt cache của trình duyệt và CDN cho mọi ảnh'),
+            B('It converts each image into a block of descriptive text', 'Nó đổi từng ảnh thành một khối văn bản mô tả'),
+            B('It makes every image load synchronously and block rendering', 'Nó làm mọi ảnh tải đồng bộ và chặn việc render'),
+            B('It lazy-loads, resizes/serves modern formats, and reserves space to avoid layout shift', 'Nó tải lười, đổi kích thước/phục vụ định dạng hiện đại, và giữ chỗ để tránh xô lệch bố cục'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             '<code>next/image</code> optimizes automatically: lazy loading, responsive <code>srcset</code>, modern formats (WebP/AVIF), and required <code>width</code>/<code>height</code> (or <code>fill</code>) that reserve space to stop Cumulative Layout Shift. That is a big win for Core Web Vitals versus a raw <code>&lt;img&gt;</code>.',
             '<code>next/image</code> tối ưu tự động: tải lười, <code>srcset</code> đáp ứng, định dạng hiện đại (WebP/AVIF), và <code>width</code>/<code>height</code> bắt buộc (hoặc <code>fill</code>) để giữ chỗ, chặn Cumulative Layout Shift. Đó là lợi ích lớn cho Core Web Vitals so với một thẻ <code>&lt;img&gt;</code> thô.',
@@ -394,12 +394,12 @@ export default {
             '<code>next/dynamic</code> (dynamic import) mang lại gì?',
           ),
           options: [
-            B('Code-splitting — a heavy component is loaded only when it is actually needed', 'Chia nhỏ mã — một component nặng chỉ được tải khi thật sự cần'),
             B('It makes all of the app&#x27;s imports load synchronously', 'Nó làm mọi import của ứng dụng tải một cách đồng bộ'),
             B('It converts a Client Component into a Server Component', 'Nó biến một Client Component thành một Server Component'),
+            B('Code-splitting — a heavy component is loaded only when it is actually needed', 'Chia nhỏ mã — một component nặng chỉ được tải khi thật sự cần'),
             B('It disables tree-shaking for the whole application', 'Nó tắt tree-shaking cho toàn bộ ứng dụng'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'Dynamic import splits a component into its own chunk that loads on demand (e.g. a chart or editor only when it renders), shrinking the initial JS. You can also disable SSR for a client-only widget with <code>{ ssr: false }</code>.',
             'Dynamic import tách một component thành một chunk riêng tải theo nhu cầu (ví dụ một biểu đồ hay trình soạn chỉ khi nó render), làm nhỏ JS ban đầu. Bạn cũng có thể tắt SSR cho một widget chỉ chạy client bằng <code>{ ssr: false }</code>.',
@@ -412,8 +412,8 @@ export default {
           ),
           options: [
             B('The First Load JS reported by next build, not counting script tags in the HTML', 'Chỉ số First Load JS mà next build báo, không phải đếm thẻ script trong HTML'),
-            B('Counting the number of &lt;script&gt; tags on the page', 'Đếm số thẻ &lt;script&gt; trên trang'),
             B('The size of the HTML document alone', 'Chỉ mỗi kích thước tài liệu HTML'),
+            B('Counting the number of &lt;script&gt; tags on the page', 'Đếm số thẻ &lt;script&gt; trên trang'),
             B('The number of components in the file', 'Số component trong file'),
           ],
           correct: 0,
@@ -431,9 +431,9 @@ export default {
           ),
           options: [
             B('What the user sees — roles, labels, and text — not implementation details', 'Thứ người dùng thấy — vai trò, nhãn, và văn bản — không phải chi tiết cài đặt'),
-            B('The component&#x27;s internal state values and its prop names', 'Các giá trị state nội bộ và tên prop của component'),
             B('CSS class names and DOM ids on the elements only', 'Chỉ tên class CSS và id DOM trên các phần tử'),
             B('The order in which the hooks appear in the file', 'Thứ tự các hook xuất hiện trong file'),
+            B('The component&#x27;s internal state values and its prop names', 'Các giá trị state nội bộ và tên prop của component'),
           ],
           correct: 0,
           explanation: EX(
@@ -447,12 +447,12 @@ export default {
             'Một giá trị enum của schema bị đổi tên và nó qua được <code>tsc --noEmit</code> nhưng vẫn vỡ seed trên production. Điều này dạy gì về kiểm thử/kiểm tra?',
           ),
           options: [
-            B('Type-checking is not enough — run the code (the seed) to catch runtime-only breakage', 'Kiểm kiểu là chưa đủ — phải chạy mã (seed) mới bắt được hỏng chỉ lộ lúc chạy'),
-            B('Enum values should never be renamed once they exist', 'Không bao giờ được đổi tên một giá trị enum khi nó đã tồn tại'),
             B('Production databases can never be seeded with content', 'Cơ sở dữ liệu production không bao giờ seed được nội dung'),
             B('TypeScript is unreliable and should be removed from the project', 'TypeScript không đáng tin và nên bị gỡ khỏi dự án'),
+            B('Type-checking is not enough — run the code (the seed) to catch runtime-only breakage', 'Kiểm kiểu là chưa đủ — phải chạy mã (seed) mới bắt được hỏng chỉ lộ lúc chạy'),
+            B('Enum values should never be renamed once they exist', 'Không bao giờ được đổi tên một giá trị enum khi nó đã tồn tại'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'The seed file carried a hand-copied union type, so it type-checked against itself, and <code>tsconfig</code> excluded <code>prisma/**</code>. Everything passed, yet the seed broke at runtime. Lesson: some breakage is only visible by running — add a real run (and a dedicated <code>typecheck:seed</code>) to your checks, not just <code>tsc</code>.',
             'File seed mang một kiểu union chép tay, nên nó tự kiểm với chính nó, và <code>tsconfig</code> lại loại trừ <code>prisma/**</code>. Mọi thứ đều qua, nhưng seed vỡ lúc chạy. Bài học: có những hỏng hóc chỉ lộ khi chạy — hãy thêm một lần chạy thật (và một <code>typecheck:seed</code> riêng) vào bộ kiểm, không chỉ mỗi <code>tsc</code>.',
@@ -464,12 +464,12 @@ export default {
             'Khác biệt giữa một unit test và một end-to-end (E2E) test là gì?',
           ),
           options: [
-            B('Unit tests one piece in isolation; E2E drives the whole app like a real user', 'Unit kiểm một mảnh cô lập; E2E lái cả ứng dụng như một người dùng thật'),
-            B('They are the same thing, just run at different times of day', 'Chúng là cùng một thứ, chỉ chạy vào thời điểm khác nhau trong ngày'),
-            B('Unit tests need a real browser while E2E tests do not', 'Unit test cần một trình duyệt thật còn E2E thì không'),
             B('E2E tests only check the project&#x27;s type definitions', 'E2E chỉ kiểm các định nghĩa kiểu của dự án'),
+            B('Unit tests one piece in isolation; E2E drives the whole app like a real user', 'Unit kiểm một mảnh cô lập; E2E lái cả ứng dụng như một người dùng thật'),
+            B('Unit tests need a real browser while E2E tests do not', 'Unit test cần một trình duyệt thật còn E2E thì không'),
+            B('They are the same thing, just run at different times of day', 'Chúng là cùng một thứ, chỉ chạy vào thời điểm khác nhau trong ngày'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'A unit test checks one function/component in isolation (fast, many). An E2E test (Playwright/Cypress) launches the app in a browser and simulates real user flows across pages and the backend (slower, fewer). A healthy suite has many unit tests and a few high-value E2E flows.',
             'Unit test kiểm một hàm/component cô lập (nhanh, nhiều). E2E test (Playwright/Cypress) khởi động ứng dụng trong trình duyệt và mô phỏng luồng người dùng thật qua nhiều trang và cả backend (chậm hơn, ít hơn). Một bộ test khoẻ mạnh có nhiều unit test và một vài luồng E2E giá trị cao.',
@@ -483,12 +483,12 @@ export default {
             'Một biến môi trường <code>NEXT_PUBLIC_*</code> là…',
           ),
           options: [
-            B('Baked into the client bundle at build time — changing it needs a rebuild, not a restart', 'Được nướng vào bundle client lúc build — đổi nó cần build lại, không phải restart'),
             B('Read fresh from the environment on every single request', 'Được đọc mới từ môi trường ở mỗi một request'),
-            B('Only ever available on the server, never in the browser', 'Chỉ có ở phía server, không bao giờ có trong trình duyệt'),
             B('Automatically encrypted before being shipped to the browser', 'Được tự động mã hoá trước khi gửi xuống trình duyệt'),
+            B('Only ever available on the server, never in the browser', 'Chỉ có ở phía server, không bao giờ có trong trình duyệt'),
+            B('Baked into the client bundle at build time — changing it needs a rebuild, not a restart', 'Được nướng vào bundle client lúc build — đổi nó cần build lại, không phải restart'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             '<code>NEXT_PUBLIC_*</code> vars are inlined into the client bundle when you run <code>next build</code>. Changing one at runtime does nothing until you rebuild. And because they ship to the browser, <b>never</b> put secrets/API keys there — proxy those through a backend route instead.',
             'Biến <code>NEXT_PUBLIC_*</code> được nội tuyến vào bundle client khi bạn chạy <code>next build</code>. Đổi một biến lúc chạy chẳng có tác dụng gì cho tới khi build lại. Và vì chúng đi xuống trình duyệt, <b>đừng bao giờ</b> đặt bí mật/API key ở đó — hãy proxy chúng qua một route backend.',
@@ -500,12 +500,12 @@ export default {
             'Bộ chọn GIF hỏng vì client gọi thẳng GIPHY bằng một <code>NEXT_PUBLIC_GIPHY_API_KEY</code>. Kiến trúc đúng là gì?',
           ),
           options: [
-            B('A backend proxy route holds the key server-side; the client calls your route', 'Một route proxy backend giữ key ở phía server; client gọi route của bạn'),
-            B('Rotate the public key much more often to limit abuse', 'Xoay key công khai thường xuyên hơn nhiều để hạn chế lạm dụng'),
-            B('Move the key from env into the browser&#x27;s localStorage', 'Chuyển key từ env vào localStorage của trình duyệt'),
             B('Hardcode the key directly inside the client component', 'Gán cứng key ngay bên trong component phía client'),
+            B('Rotate the public key much more often to limit abuse', 'Xoay key công khai thường xuyên hơn nhiều để hạn chế lạm dụng'),
+            B('A backend proxy route holds the key server-side; the client calls your route', 'Một route proxy backend giữ key ở phía server; client gọi route của bạn'),
+            B('Move the key from env into the browser&#x27;s localStorage', 'Chuyển key từ env vào localStorage của trình duyệt'),
           ],
-          correct: 0,
+          correct: 2,
           explanation: EX(
             'A browser-facing third-party key must never be <code>NEXT_PUBLIC_*</code> — it ships in the bundle for anyone to grab. The fix on cuongthai.com was <code>/api/v1/gifs</code>: a backend proxy that reads the key from runtime env, caches responses, and lets you rotate the key with a restart. The client never sees it.',
             'Một key bên thứ ba hướng trình duyệt không bao giờ được là <code>NEXT_PUBLIC_*</code> — nó đi kèm bundle cho ai cũng lấy được. Cách sửa trên cuongthai.com là <code>/api/v1/gifs</code>: một proxy backend đọc key từ env lúc chạy, cache phản hồi, và cho phép xoay key bằng một lần restart. Client không bao giờ thấy nó.',
@@ -518,8 +518,8 @@ export default {
           ),
           options: [
             B('Deploy ships code, not data — content must be seeded on prod, not only locally', 'Deploy đẩy mã, không đẩy dữ liệu — nội dung phải được seed trên prod, không chỉ ở máy local'),
-            B('The production build must have failed silently during deploy', 'Bản build production hẳn đã thất bại âm thầm khi deploy'),
             B('The production database was wiped by the deploy process', 'Cơ sở dữ liệu production bị quá trình deploy xoá sạch'),
+            B('The production build must have failed silently during deploy', 'Bản build production hẳn đã thất bại âm thầm khi deploy'),
             B('Production content always lags exactly one deploy behind', 'Nội dung production luôn trễ đúng một lần deploy'),
           ],
           correct: 0,
@@ -534,12 +534,12 @@ export default {
             'Một migration đã lên tới production và hoá ra là sai. Điều gì là an toàn để làm với thay đổi schema?',
           ),
           options: [
-            B('Discuss before reverting — reverting the code does NOT revert the database', 'Bàn bạc trước khi revert — revert mã KHÔNG revert cơ sở dữ liệu'),
+            B('Delete the migration file from history', 'Xoá file migration khỏi lịch sử'),
             B('Just git revert the code and everything is fixed', 'Cứ git revert mã là mọi thứ được sửa'),
             B('Force-push an older commit to main', 'Force-push một commit cũ hơn lên main'),
-            B('Delete the migration file from history', 'Xoá file migration khỏi lịch sử'),
+            B('Discuss before reverting — reverting the code does NOT revert the database', 'Bàn bạc trước khi revert — revert mã KHÔNG revert cơ sở dữ liệu'),
           ],
-          correct: 0,
+          correct: 3,
           explanation: EX(
             'Reverting code rolls back the app, but the database already has the applied schema/data change — the two can then disagree. Discuss a forward-fix or a compensating migration with a human first. Never force-push to roll back, and never edit or delete an already-deployed migration.',
             'Revert mã đưa ứng dụng về trạng thái cũ, nhưng cơ sở dữ liệu đã có thay đổi schema/dữ liệu được áp — rồi hai bên có thể lệch nhau. Hãy bàn với con người về một bản vá tiến tới hoặc một migration bù trước. Đừng bao giờ force-push để lùi, và đừng sửa hay xoá một migration đã deploy.',
@@ -551,12 +551,12 @@ export default {
             'Vì sao một giá trị <code>NEXT_PUBLIC_*</code> sai trên VPS vẫn tồn tại qua một lần restart container nhưng cần build lại toàn bộ mới sửa được?',
           ),
           options: [
-            B('It was compiled into the JS bundle at build time; a restart reuses the same image', 'Nó đã bị biên dịch vào bundle JS lúc build; restart chỉ dùng lại đúng image cũ'),
-            B('Restarting the container clears out all environment variables', 'Restart container xoá sạch mọi biến môi trường'),
-            B('The value is stored inside the production database', 'Giá trị được lưu bên trong cơ sở dữ liệu production'),
             B('Docker encrypts every public environment variable at rest', 'Docker mã hoá mọi biến môi trường công khai khi lưu'),
+            B('It was compiled into the JS bundle at build time; a restart reuses the same image', 'Nó đã bị biên dịch vào bundle JS lúc build; restart chỉ dùng lại đúng image cũ'),
+            B('The value is stored inside the production database', 'Giá trị được lưu bên trong cơ sở dữ liệu production'),
+            B('Restarting the container clears out all environment variables', 'Restart container xoá sạch mọi biến môi trường'),
           ],
-          correct: 0,
+          correct: 1,
           explanation: EX(
             'The value is inlined into the compiled bundle during <code>next build</code>, which happens when the image is built. Restarting the container just runs the same image, so the old baked value persists. Only rebuilding the image (a full deploy) recompiles with the new value.',
             'Giá trị được nội tuyến vào bundle đã biên dịch trong <code>next build</code>, việc này xảy ra khi image được dựng. Restart container chỉ chạy lại đúng image đó, nên giá trị nướng sẵn cũ vẫn còn. Chỉ dựng lại image (một lần deploy đầy đủ) mới biên dịch lại với giá trị mới.',

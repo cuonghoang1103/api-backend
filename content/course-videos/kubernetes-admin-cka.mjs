@@ -26,6 +26,10 @@ export default {
     'cka-1-1-neu-da-hoc-k8s': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-01-neu-da-hoc-k8s-c8386147.mp4' }, defaultVideoTrack: 'VI'},
     'cka-1-2-apiserver': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-02-apiserver-de140f3c.mp4' }, defaultVideoTrack: 'VI'},
     'cka-1-3-etcd': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-03-etcd-bf3baa75.mp4' }, defaultVideoTrack: 'VI'},
-    'cka-1-4-scheduler-controller': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-04-scheduler-controller-935fb453.mp4' }, defaultVideoTrack: 'VI' },
+    'cka-1-4-scheduler-controller': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/01-control-plane-tu-ben-trong/01-04-scheduler-controller-935fb453.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-10-4-mang-hong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-04-mang-hong-347dfbee.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-11-1-addon-helm-kustomize': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-01-addon-helm-kustomize-5426dfca.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-11-2-crd-operator': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-02-crd-operator-84367bea.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-11-3-admission': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-03-admission-e2053d27.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

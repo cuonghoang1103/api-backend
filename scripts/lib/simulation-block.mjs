@@ -123,9 +123,26 @@ export function withSimulation(content, lesson, courseSlug) {
 
   const ctx = { courseSlug, lessonSlug: lesson.slug, lessonTitle: lesson.title };
 
+  /* MỘT lần cho mỗi ngôn ngữ (21/12/2026, sổ lỗi SIMLAP2112). Trước đây khối được chèn vào MỌI vỏ `ml-*` cấp
+     ngoài, nên bài có phần "📑 Học theo slide" (walkNode/_slides.mjs: vỏ đầu slide + vỏ "📖 Bài đọc chi tiết" +
+     thân bài + vỏ cuối) mang 4 bản clip/link mô phỏng mỗi ngôn ngữ — đo trên Node.js 2.2: 8 khối cho 2 ngôn ngữ.
+     Giờ chọn đúng một vỏ cho mỗi ngôn ngữ: vỏ ĐẦU TIÊN có `<p class="lead">` (đoạn mở của bài đọc); không vỏ nào
+     có lead thì vỏ đầu tiên có `<h2>` không phải tiêu đề phần slide (📑/📖); cuối cùng mới là vỏ đầu tiên. */
+  const RE_VO = /<div class="ml-(en|vi)">([\s\S]*?)<\/div>\s*(?=<div class="ml-(?:en|vi)">|$)/g;
+  const vo = [...content.matchAll(RE_VO)].map((m) => ({ at: m.index, lang: m[1], body: m[2] }));
+  const chon = new Set();
+  for (const lang of ['en', 'vi']) {
+    const cua = vo.filter((v) => v.lang === lang);
+    const dich = cua.find((v) => /<p class="lead">/.test(v.body))
+      ?? cua.find((v) => /<h2>(?!\s*(?:📑|📖))/.test(v.body))
+      ?? cua[0];
+    if (dich) chon.add(dich.at);
+  }
+
   return content.replace(
-    /<div class="ml-(en|vi)">([\s\S]*?)<\/div>\s*(?=<div class="ml-(?:en|vi)">|$)/g,
-    (whole, lang, body) => {
+    RE_VO,
+    (whole, lang, body, offset) => {
+      if (!chon.has(offset)) return whole;
       const block = '\n' + list.map((s) => simulationBlock(s, lang, ctx)).filter(Boolean).join('\n') + '\n';
       const lead = body.match(/<p class="lead">[\s\S]*?<\/p>/);
       if (lead) {

@@ -43,7 +43,7 @@ const giaiKhung = async (tep: string, vf = ''): Promise<Buffer> =>
 const maHoa = ['-c:v', 'libx264', '-crf', '12', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
 
 /** Ca và mặt nạ (chữ nhật theo khung, px). */
-interface Ca { ten: string; moTa: string; vao: string; dapAn: string; hop: (i: number) => [number, number, number, number]; delogo: boolean }
+interface Ca { ten: string; moTa: string; vao: string; dapAn: string; hop: (i: number) => [number, number, number, number]; delogo: boolean; /** Lấy hộp vật từ chính khung (điểm đỏ) thay vì công thức. */ doVat?: boolean }
 
 async function dungCa(thuMuc: string): Promise<Ca[]> {
   const nenRong = path.join(thuMuc, 'nen-rong.png');
@@ -70,10 +70,25 @@ async function dungCa(thuMuc: string): Promise<Ca[]> {
     const cot = 'drawbox=x=300:y=0:w=40:h=360:color=0x808080@1:t=fill';
     const x = (i: number) => Math.round(40 + i * 5); // 5 px/khung, 40 → 485
     await chay(['-loop', '1', '-i', nenRong, '-vf', `crop=${W}:${H}:0:0,fps=${F},${cot}`, '-t', '3', ...maHoa, '-y', dapAn]);
-    await chay(['-loop', '1', '-i', nenRong, '-vf', `crop=${W}:${H}:0:0,fps=${F},drawbox=x='40+t*150':y=170:w=60:h=60:color=0xD02020@1:t=fill,${cot}`, '-t', '3', ...maHoa, '-y', vao]);
-    ca.push({ ten: 'vat', moTa: 'vật 60×60 chạy 5 px/khung, đi qua sau cột che 40 px', vao, dapAn, hop: (i) => [x(i), 170, 60, 60], delogo: false });
+    // drawbox KHÔNG tính lại x theo khung (lượt chạy 21/12: vật không hề được vẽ) ⇒ overlay một ô màu, x theo số khung n.
+    await chay(['-loop', '1', '-i', nenRong, '-f', 'lavfi', '-i', `color=c=0xD02020:s=60x60:r=${F}`, '-filter_complex', `[0]crop=${W}:${H}:0:0,fps=${F}[b];[b][1]overlay=x='40+5*n':y=170:shortest=1,${cot}`, '-t', '3', ...maHoa, '-y', vao]);
+    // "vat": hộp vật dò từ khung (= bám vật đúng); "vat-lech": hộp theo công thức 40+5i — lượt 21/12 đo được lệch ~4–5 px
+    // so với chỗ overlay thật sự vẽ ⇒ mô phỏng bám vật lệch vài px.
+    ca.push({ ten: 'vat', moTa: 'vật 60×60 chạy 5 px/khung, qua sau cột che 40 px — mặt nạ đúng vị trí (dò từ khung)', vao, dapAn, hop: (i) => [x(i), 170, 60, 60], delogo: false, doVat: true });
+    ca.push({ ten: 'vat-lech', moTa: 'như trên, mặt nạ theo công thức (lệch ~4–5 px so với vật thật)', vao, dapAn, hop: (i) => [x(i), 170, 60, 60], delogo: false });
   }
   return ca;
+}
+
+/** Hộp bao các điểm đỏ rực (vật thử) của khung i — null nếu vật khuất hẳn. */
+function hopDo(b: Buffer, i: number): [number, number, number, number] | null {
+  let x0 = W; let y0 = H; let x1 = -1; let y1 = -1;
+  const g = i * W * H * 3;
+  for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) {
+    const p = g + (y * W + x) * 3;
+    if (b[p] > 170 && b[p + 1] < 90 && b[p + 2] < 90) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  return x1 < 0 ? null : [x0, y0, x1 - x0 + 1, y1 - y0 + 1];
 }
 
 function matChuNhat(h: [number, number, number, number], no: number): MatHop | null {
@@ -126,9 +141,11 @@ async function main(): Promise<void> {
   const ds = await dungCa(nguon);
   const bang: Array<Record<string, unknown>> = [];
   for (const ca of ds) {
-    const mat = Array.from({ length: N }, (_, i) => matChuNhat(ca.hop(i), 3));
     const vao = await giaiKhung(ca.vao); const dapAn = await giaiKhung(ca.dapAn);
+    const mat = Array.from({ length: N }, (_, i) => matChuNhat(ca.doVat ? hopDo(vao, i) ?? ca.hop(i) : ca.hop(i), 3));
     const dong: Record<string, unknown> = { ca: ca.ten, moTa: ca.moTa, psnrGoc: psnr(vao, dapAn, mat) };
+    // Chốt dữ liệu thử: vùng xoá phải KHÁC nền thật (có vật thật) — không thì cả ca vô nghĩa.
+    if (!Number.isFinite(dong.psnrGoc as number) || (dong.psnrGoc as number) > 30) throw new Error(`Ca ${ca.ten}: vùng xoá gần như trùng nền thật (PSNR gốc ${String(dong.psnrGoc)}) — vật không được vẽ?`);
     const anh: Buffer[] = [vao];
     for (const chiKhongGian of [false, true]) {
       const ten = chiKhongGian ? 'khong-gian' : 'tu-dong';

@@ -487,6 +487,42 @@ function drawEdge(ctx: CanvasRenderingContext2D, g: EdgeGeom, active: boolean, s
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.lineDashOffset = 0;
+
+    // HƯỚNG LUỒNG không chỉ bằng màu (rà soát 21/12, mục 51): ba mũi tên nhỏ
+    // dọc dây + một đầu mũi tên lớn ở ĐÍCH. Chúng đứng yên, nên khi tạm dừng
+    // (gói tin đã nằm sát node đích) người xem vẫn đọc được chiều đi.
+    const rev = !!step?.reverse;
+    for (const at of [0.3, 0.5, 0.7]) {
+      const p = pointOnEdge(g, at, rev);
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.strokeStyle = rgba(flow.glow, 0.9);
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-6, -8);
+      ctx.lineTo(4, 0);
+      ctx.lineTo(-6, 8);
+      ctx.stroke();
+      ctx.restore();
+    }
+    const tip = pointOnEdge(g, 0.985, rev);
+    ctx.save();
+    ctx.translate(tip.x, tip.y);
+    ctx.rotate(tip.angle);
+    ctx.shadowColor = rgba(flow.color, 0.9);
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = rgba(flow.glow, 1);
+    ctx.beginPath();
+    ctx.moveTo(4, 0);
+    ctx.lineTo(-16, -11);
+    ctx.lineTo(-11, 0);
+    ctx.lineTo(-16, 11);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
   }
 
   // Nhãn cạnh đặt tại điểm giữa.
@@ -508,6 +544,60 @@ function drawEdge(ctx: CanvasRenderingContext2D, g: EdgeGeom, active: boolean, s
     // người đó phải trả lại.
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
+  }
+}
+
+/**
+ * Đánh dấu NGUỒN và ĐÍCH của bước đang chạy (mục 51): khung nét đứt + nhãn
+ * “TỪ” ở node gửi, khung liền + nhãn “TỚI” ở node nhận. Dùng cả hình dạng
+ * (đứt/liền) và chữ, không chỉ màu — người mù màu vẫn đọc được chiều đi.
+ */
+function drawEndpoints(
+  ctx: CanvasRenderingContext2D,
+  g: EdgeGeom,
+  boxes: Map<string, NodeBox>,
+  step: SimStep,
+  st: FrameState
+) {
+  const flow = FLOW_STYLES[step.kind];
+  const fromId = step.reverse ? g.edge.to : g.edge.from;
+  const toId = step.reverse ? g.edge.from : g.edge.to;
+  const marks: Array<[string, boolean]> = [
+    [fromId, false],
+    [toId, true],
+  ];
+  for (const [id, isTarget] of marks) {
+    const b = boxes.get(id);
+    if (!b) continue;
+    const pad = 10;
+    ctx.save();
+    ctx.setLineDash(isTarget ? [] : [8, 7]);
+    ctx.lineWidth = isTarget ? 3 : 2;
+    ctx.strokeStyle = rgba(flow.glow, isTarget ? 0.95 : 0.6);
+    roundRect(ctx, b.left - pad, b.top - pad, b.w + pad * 2, b.h + pad * 2, 18);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const text = isTarget ? (st.lang === 'vi' ? 'TỚI' : 'TO') : st.lang === 'vi' ? 'TỪ' : 'FROM';
+    ctx.font = `800 13px ${MONO}`;
+    const w = ctx.measureText(text).width + 14;
+    const x = b.left - pad + 12;
+    const y = b.top - pad - 11;
+    ctx.fillStyle = isTarget ? rgba(flow.glow, 0.95) : 'rgba(6,9,18,0.92)';
+    roundRect(ctx, x, y, w, 22, 8);
+    ctx.fill();
+    if (!isTarget) {
+      ctx.strokeStyle = rgba(flow.glow, 0.7);
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, x, y, w, 22, 8);
+      ctx.stroke();
+    }
+    ctx.fillStyle = isTarget ? '#05070e' : rgba(flow.glow, 0.95);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + w / 2, y + 12);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.restore();
   }
 }
 
@@ -911,6 +1001,10 @@ export function drawFrame(
   }
   for (const box of Array.from(boxes.values())) {
     drawNode(ctx, box, st.nodeStates[box.node.id] ?? 'idle', st);
+  }
+  if (step?.edge) {
+    const g = geoms.get(step.edge);
+    if (g) drawEndpoints(ctx, g, boxes, step, st);
   }
 
   // Gói tin vẽ sau cùng để luôn nổi trên node.

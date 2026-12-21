@@ -328,6 +328,24 @@ export interface Scenario {
    * tên môn, thuật ngữ đồng nghĩa mà tên/tagline chưa chứa.
    */
   keywords?: string[];
+  /**
+   * Nguồn chính thức + tài liệu dễ học cho kịch bản (hiện ở Bảng soi, mục
+   * "Nguồn & đọc thêm"). Chỉ LIÊN KẾT tới bản gốc — không chép/phát tán lại
+   * PDF hay tài liệu chưa rõ quyền. Mỗi liên kết phải mở được (kiểm bằng curl
+   * khi thêm) và nên trỏ thẳng tới mục/trang liên quan.
+   */
+  references?: SourceRef[];
+}
+
+/** Một nguồn tham khảo gắn với kịch bản — xem `Scenario.references`. */
+export interface SourceRef {
+  /** Tên tài liệu, giữ nguyên tên gốc (thường tiếng Anh). */
+  title: string;
+  url: string;
+  /** 'official' = đặc tả/tài liệu chính thức · 'learn' = bài giảng/tài liệu dễ học. */
+  kind: 'official' | 'learn';
+  /** Phần cần đọc + phiên bản, ví dụ "§3.4 — SYN chiếm một số thứ tự". */
+  note?: I18nText;
 }
 
 /**

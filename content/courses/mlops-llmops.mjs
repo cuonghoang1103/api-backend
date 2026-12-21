@@ -9,6 +9,7 @@
  * Soạn chi tiết sau theo quy trình khoá Docker (content/courses/docker/_HOP-DONG.md). Xem _chung/khung.mjs.
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoanChuong8 } from './mlops-llmops/s08-giam-sat-model.mjs';
 
 export default {
   category: { slug: 'ai', name: 'AI & Tự động hoá', icon: 'Sparkles', sortOrder: 6 },
@@ -27,7 +28,7 @@ export default {
     requirements: 'Python vững, đã huấn luyện được model (khoá Machine Learning /courses/machine-learning và Deep Learning /courses/deep-learning), đã gọi LLM trong ứng dụng (LLM Apps /courses/llm-apps). Docker (/courses/docker) bắt buộc; Kubernetes (/courses/kubernetes) và Observability (/courses/observability-monitoring) nên học trước Chương 5, 8, 9. Biết RAG (/courses/rag-vector-search) và AI Agents (/courses/ai-agents) là lợi thế. Có GPU NVIDIA (máy nhà) giúp làm lab LLM; không có thì dùng GPU thuê theo giờ hoặc model nhỏ trên CPU.',
     documentsNote: 'Tài liệu chính: "Hidden Technical Debt in Machine Learning Systems" (Sculley et al., NeurIPS 2015) • "Designing Machine Learning Systems" (Chip Huyen, O’Reilly 2022) • Google Cloud — "MLOps: Continuous delivery and automation pipelines in machine learning" (cloud.google.com/architecture) • mlflow.org/docs • docs.vllm.ai và paper PagedAttention (Kwon et al., SOSP 2023) • kserve.github.io • docs.evidentlyai.com • langfuse.com/docs • OpenTelemetry GenAI semantic conventions (opentelemetry.io) • OWASP Top 10 for LLM Applications (genai.owasp.org) • NIST AI Risk Management Framework (nist.gov) • Văn bản EU AI Act (Regulation (EU) 2024/1689, eur-lex.europa.eu) • huggingface.co/docs (PEFT, TRL).',
   },
-  sections: khung('mlops', [
+  sections: daSoanChuong8(khung('mlops', [
     ['Section 0 — Why models die in production', 'Mục 0 — Vì sao model chết trên production', 'MLOps/LLMOps là gì, những sự cố thật, và dựng phòng lab.', [
       ['bat-dau-tai-day', 'Start here (1/2) — MLOps and LLMOps in everyday words, their history, and real production failures', 'Bắt đầu tại đây (1/2) — MLOps và LLMOps bằng lời đời thường, lịch sử, và những sự cố production có thật', 'Model chỉ là phần nhỏ của hệ thống ML · Mốc: "Hidden Technical Debt in ML Systems" (Google, NeurIPS 2015), Uber Michelangelo 2017, MLflow và Kubeflow 2018, vLLM/PagedAttention 2023, chữ "LLMOps" phổ biến từ 2023 · Sự cố thật: Zillow Offers đóng cửa 2021 sau thua lỗ vì model định giá nhà, chatbot Air Canada bị toà buộc bồi thường 2024 (Moffatt v. Air Canada), Microsoft Tay bị gỡ sau 16 giờ năm 2016, công cụ tuyển dụng của Amazon bị bỏ vì thiên lệch (Reuters 2018) · Vì sao "model tốt trên notebook" chưa phải sản phẩm'],
       ['bat-dau-hoc-xong', 'Start here (2/2) — What you can do after this course, where it sits in the AI Engineer roadmap, and how to study', 'Bắt đầu tại đây (2/2) — Học xong làm được gì, khoá nằm ở đâu trong lộ trình AI Engineer, và cách học', 'Vị trí: MLOps engineer, ML platform engineer, AI engineer làm hạ tầng LLM · Lộ trình: math-for-ml → machine-learning → deep-learning → llm-apps → rag-vector-search / ai-agents → mlops-llmops; hạ tầng: docker → kubernetes → observability-monitoring · Trong chuỗi LabFlow: nhận dữ liệu từ lakehouse (/courses/spark-lakehouse), đặc trưng từ Data Scientist (/courses/statistics-data-science), đưa lên cloud ở khoá Cloud Architecture · Cách học: mỗi chương một dịch vụ chạy thật trong Docker Compose'],
@@ -124,5 +125,5 @@ export default {
       ['giam-sat-eval', 'Monitoring: drift reports, Langfuse traces, online evals and alerts', 'Giám sát: báo cáo drift, trace Langfuse, eval trực tuyến và cảnh báo', 'Evidently theo lịch · Grafana cho độ trễ/GPU · Lấy mẫu câu trả lời để chấm · Cảnh báo về Telegram/email'],
       ['runbook', 'Runbook, rollback drill, model card — and the interview story', 'Runbook, diễn tập quay lui, model card — và câu chuyện phỏng vấn', 'Diễn tập: model mới tệ hơn → quay lui bằng alias · Model card cho cả hai model · Checklist toàn khoá · Kể dự án theo khung system design ML'],
     ]],
-  ]),
+  ])),
 };

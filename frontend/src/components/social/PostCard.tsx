@@ -2,6 +2,7 @@
 
 import { memo, useState, useRef, useEffect, forwardRef, useImperativeHandle } from 'react';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -34,6 +35,7 @@ import { getMediaUrl } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 import { linkifyToNodes } from '@/lib/linkify';
 import { playPop } from '@/lib/uiSound';
+import { useFeedL } from '@/lib/feedLang';
 import SmartImage from '@/components/ui/SmartImage';
 import { TheHoSo } from '@/components/common/hoSo/TheHoSo';
 import { getFeedSound, setFeedSound, subscribeFeedSound } from '@/lib/feedVideoSound';
@@ -133,6 +135,7 @@ interface PostCardProps {
 // actually see change on the card surface; deeper state lives
 // inside the card and is owned by it (showComments, etc.).
 function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheater, detailMode = false }: PostCardProps) {
+  const { L } = useFeedL();
   const [showComments, setShowComments] = useState(false);
   // In detail mode (inside the comment modal) the comment list is
   // always open and cannot be collapsed.
@@ -1185,7 +1188,15 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
                       <button
                         className="flex w-full items-center gap-2 px-3 py-2 text-sm transition-colors"
                         style={{ color: 'var(--text-secondary)' }}
-                        onClick={() => { setShowMoreMenu(false); }}
+                        onClick={() => {
+                          // 21/12/2026: trước đây mục này CHỈ đóng menu, không lưu gì.
+                          // Giờ mở đúng hộp chọn bộ sưu tập của nút bookmark. Hộp neo vào
+                          // nút bookmark ở CUỐI bài ⇒ cuộn nút đó vào giữa màn hình trước,
+                          // không thì ở bài dài hộp mở ra ngoài vùng nhìn thấy.
+                          setShowMoreMenu(false);
+                          saveButtonRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                          void openSavePopoverV2();
+                        }}
                         onMouseEnter={(e) => {
                           e.currentTarget.style.color = 'var(--text-primary)';
                           e.currentTarget.style.background = 'var(--bg-surface-hover)';
@@ -1195,7 +1206,7 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
                           e.currentTarget.style.background = 'transparent';
                         }}
                       >
-                        <Bookmark className="h-3.5 w-3.5" /> Lưu bài viết
+                        <Bookmark className="h-3.5 w-3.5" /> {post.isSaved ? 'Đã lưu — đổi bộ sưu tập' : 'Lưu bài viết'}
                       </button>
                     )}
 
@@ -1548,7 +1559,8 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
                       <input
                         ref={commentInputRef}
                         type="text"
-                        placeholder="Write a comment... (type @ to tag)"
+                        placeholder={L('Viết bình luận… (gõ @ để nhắc tên)', 'Write a comment… (type @ to tag)')}
+                        aria-label={L('Viết bình luận', 'Write a comment')}
                         value={commentText}
                         onChange={(e) => {
                           const next = e.target.value;
@@ -1564,33 +1576,38 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
                       <button
                         type="button"
                         onClick={() => setCommentPicker((p) => (p === 'emoji' ? null : 'emoji'))}
-                        className="flex-shrink-0 text-base leading-none opacity-80 hover:opacity-100"
-                        title="Emoji"
+                        className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-base leading-none opacity-80 hover:bg-[var(--bg-surface-hover)] hover:opacity-100"
+                        title={L('Chèn emoji', 'Insert emoji')}
+                        aria-label={L('Chèn emoji', 'Insert emoji')}
                       >
                         😊
                       </button>
                       <button
                         type="button"
                         onClick={() => setCommentPicker((p) => (p === 'gif' ? null : 'gif'))}
-                        className="flex-shrink-0 rounded px-1 text-[11px] font-bold opacity-80 hover:opacity-100"
+                        className="flex h-8 min-w-8 flex-shrink-0 items-center justify-center rounded-lg px-1 text-[11px] font-bold opacity-80 hover:bg-[var(--bg-surface-hover)] hover:opacity-100"
                         style={{ color: '#8B5CF6' }}
-                        title="GIF"
+                        title={L('Chèn ảnh động GIF', 'Insert a GIF')}
+                        aria-label={L('Chèn ảnh động GIF', 'Insert a GIF')}
                       >
                         GIF
                       </button>
                       <button
                         type="button"
                         onClick={() => setCommentPicker((p) => (p === 'sticker' ? null : 'sticker'))}
-                        className="flex-shrink-0 text-base leading-none opacity-80 hover:opacity-100"
-                        title="Nhãn dán"
+                        className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-base leading-none opacity-80 hover:bg-[var(--bg-surface-hover)] hover:opacity-100"
+                        title={L('Chèn nhãn dán', 'Insert a sticker')}
+                        aria-label={L('Chèn nhãn dán', 'Insert a sticker')}
                       >
                         🏷️
                       </button>
                       <button
                         type="submit"
                         disabled={(!commentText.trim() && !commentMedia) || isSubmitting}
-                        className="flex-shrink-0 rounded-xl p-1.5 transition-all disabled:opacity-40"
+                        className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl transition-all disabled:opacity-40"
                         style={{ background: 'rgba(139,92,246,0.2)', color: '#8B5CF6' }}
+                        title={L('Gửi bình luận', 'Post comment')}
+                        aria-label={L('Gửi bình luận', 'Post comment')}
                       >
                         <Send size={14} />
                       </button>
@@ -3288,6 +3305,7 @@ function CommentItem({
     ? commentUser.avatarUrl
     : `https://api.dicebear.com/7.x/avataaars/svg?seed=${commentUsername}`;
   const display = commentUser.displayName || commentUser.fullName || commentUser.username || 'Người dùng';
+  const { L } = useFeedL();
   // Cờ Pro do backend tính (isPro && chưa hết hạn) — xem `tacGiaCongKhai`
   // trong social.service.ts. Ở đây KHÔNG tự suy ra từ ngày hết hạn: client
   // và máy chủ lệch giờ thì huy hiệu sẽ nhấp nháy sai quanh lúc hết hạn.
@@ -3493,7 +3511,7 @@ function CommentItem({
                   }
                 }}
                 autoFocus
-                placeholder={`Reply to ${display}... (type @ to tag)`}
+                placeholder={L(`Trả lời ${display}… (gõ @ để nhắc tên)`, `Reply to ${display}… (type @ to tag)`)}
                 className="flex-1 rounded-xl px-3 py-1.5 text-sm text-text-primary placeholder-text-muted outline-none"
                 style={{
                   background: 'var(--bg-surface)',
@@ -3863,6 +3881,16 @@ function SendToMessengerModal({
   }, [open]);
 
   const [sendingTo, setSendingTo] = useState<number | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  // Esc đóng + đưa focus vào nút Đóng khi mở (bàn phím/trình đọc màn hình).
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    const t = window.setTimeout(() => closeBtnRef.current?.focus(), 30);
+    return () => { window.removeEventListener('keydown', onKey); window.clearTimeout(t); };
+  }, [open, onClose]);
 
   const postUrl = typeof window !== 'undefined'
     ? `${window.location.origin}/?post=${post.id}`
@@ -3884,7 +3912,12 @@ function SendToMessengerModal({
     }
   };
 
-  return (
+  // 21/12/2026: render qua PORTAL vào <body>. Trước đây hộp này nằm TRONG thẻ bài;
+  // thẻ bài nằm trong motion.div có transform (hiệu ứng feed) ⇒ `position: fixed`
+  // bị neo theo THẺ BÀI chứ không theo viewport: ở 1024×660, mở khi đang cuộn giữa
+  // một bài dài thì đầu hộp + nút Đóng chui dưới thanh trên, đáy hộp nằm dưới màn hình.
+  if (typeof document === 'undefined') return null;
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -3892,7 +3925,7 @@ function SendToMessengerModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 px-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 px-4 py-4 backdrop-blur-sm"
           onClick={onClose}
           role="dialog"
           aria-modal="true"
@@ -3904,14 +3937,15 @@ function SendToMessengerModal({
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ duration: 0.2 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[80vh] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-theme bg-theme shadow-2xl"
+            className="relative flex max-h-[min(80vh,calc(100dvh-32px))] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-theme bg-theme shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-theme px-5 py-3.5">
+            <div className="flex shrink-0 items-center justify-between border-b border-theme px-5 py-3.5">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-text-primary">
                 <Send size={16} className="text-neon-violet" />
                 Gửi qua Messenger
               </h3>
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
                 className="rounded-lg p-1.5 text-text-muted transition-colors bg-theme-hover hover:text-text-primary"
@@ -3925,8 +3959,8 @@ function SendToMessengerModal({
                 visual chip above the thread list. We render the
                 author + a one-line content snippet so the user
                 knows what they're about to send. */}
-            <div className="border-b border-theme bg-theme-surface px-5 py-3">
-              <div className="text-xs text-text-muted">Bài viết sẽ được gửi:</div>
+            <div className="shrink-0 border-b border-theme bg-theme-surface px-5 py-3">
+              <div className="text-xs text-text-muted">Bài viết sẽ được gửi (bấm một cuộc trò chuyện để gửi ngay):</div>
               <div className="mt-1 truncate text-sm font-medium text-text-primary">
                 {authorDisplay}
                 {post.content && (
@@ -3958,7 +3992,9 @@ function SendToMessengerModal({
                           type="button"
                           onClick={() => handleSend(t)}
                           disabled={!!sendingTo}
-                          className="flex w-full items-center gap-3 px-5 py-3 text-left transition-colors bg-theme-hover disabled:opacity-60"
+                          aria-label={`Gửi bài tới ${peer?.displayName || peer?.username || 'cuộc trò chuyện'}`}
+                          aria-busy={isSending}
+                          className="flex w-full items-center gap-3 px-5 py-3 text-left transition-colors bg-theme-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-violet-400 disabled:opacity-60"
                         >
                           <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-neon-violet/40 to-neon-pink/40 text-sm font-bold text-white">
                             {peer?.avatarUrl ? (
@@ -3991,7 +4027,8 @@ function SendToMessengerModal({
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
 

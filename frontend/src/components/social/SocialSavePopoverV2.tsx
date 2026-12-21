@@ -106,11 +106,16 @@ export default function SocialSavePopoverV2({
       const width = 288;
       const margin = 8;
       const viewportH = typeof window !== 'undefined' ? window.innerHeight : 800;
+      const popH = Math.min(380, viewportH - margin * 2);
       const preferredTop = rect.bottom + margin;
       // Flip above if there's not enough room below.
-      const top = preferredTop + 380 > viewportH
-        ? Math.max(margin, rect.top - 380 - margin)
+      const raw = preferredTop + popH > viewportH
+        ? rect.top - popH - margin
         : preferredTop;
+      // 21/12/2026: luôn kẹp TRONG viewport. Trước đây nút bookmark nằm ngoài
+      // màn hình (mở từ menu ba chấm ở đầu bài dài) ⇒ hộp mở ở toạ độ âm/quá
+      // đáy, người dùng không thấy phản hồi gì.
+      const top = Math.min(Math.max(margin, raw), Math.max(margin, viewportH - popH - margin));
       setPos({
         top,
         left: Math.max(margin, Math.min(window.innerWidth - width - margin, rect.right - width)),
@@ -214,10 +219,14 @@ export default function SocialSavePopoverV2({
             exit={{ opacity: 0, y: -4, scale: 0.98 }}
             transition={{ duration: 0.14, ease: [0.32, 0.94, 0.6, 1] }}
             onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-label="Lưu vào bộ sưu tập"
             style={{
               position: 'fixed',
               top: pos.top,
               left: pos.left,
+              maxHeight: 'calc(100dvh - 16px)',
+              overflowY: 'auto',
               zIndex: 9999,
               background: 'var(--bg-overlay)',
               border: '1px solid var(--border-light)',

@@ -13,6 +13,7 @@ import { useSocialStore } from '@/store/socialStore';
 import { formatRelative } from '@/lib/formatDate';
 import { socialApi } from '@/lib/api';
 import { linkifyToNodes } from '@/lib/linkify';
+import { useFeedL } from '@/lib/feedLang';
 import ProAvatarRing, { ProTag } from '@/components/common/ProAvatarRing';
 
 export default function VideoCommentsSheet({
@@ -30,6 +31,7 @@ export default function VideoCommentsSheet({
   }));
   const [draft, setDraft] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const { L } = useFeedL();
 
   const comments = commentsByPost[post.id] ?? [];
   const loading = isLoadingComments[post.id] ?? false;
@@ -134,7 +136,8 @@ export default function VideoCommentsSheet({
             <input
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Write a comment…"
+              placeholder={L('Viết bình luận…', 'Write a comment…')}
+              aria-label={L('Viết bình luận', 'Write a comment')}
               // text-base (16px) avoids iOS focus zoom.
               className="flex-1 rounded-full bg-white/5 px-4 py-2 text-base text-white placeholder-white/40 outline-none focus:bg-white/10"
             />

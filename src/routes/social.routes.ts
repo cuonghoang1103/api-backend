@@ -70,6 +70,7 @@ import {
   savePostToCollections,
   getPostSaveContext,
   listSavedPostsInCollection,
+  listAllSavedPosts,
   getPostSeriesIndex,
 } from '../services/social.service.js';
 import {
@@ -1054,6 +1055,14 @@ router.get(
     try {
       const userId = getUserId(req);
       const idParam = req.params.id;
+      // `all` = mọi bài đã lưu (tab "Tất cả" của /saved), không lặp bài.
+      if (idParam === 'all') {
+        const cursorAll = req.query.cursor ? parseInt(req.query.cursor as string, 10) : null;
+        const limitAll = Math.min(Math.max(parseInt((req.query.limit as string) || '20', 10) || 20, 1), 50);
+        const resultAll = await listAllSavedPosts(userId, Number.isFinite(cursorAll) ? cursorAll : null, limitAll);
+        res.json({ success: true, data: resultAll });
+        return;
+      }
       let collectionId: number | null = null;
       if (idParam && idParam !== 'uncategorized') {
         const parsed = parseInt(idParam, 10);

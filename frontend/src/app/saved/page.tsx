@@ -25,7 +25,7 @@ import {
   Bookmark, BookmarkCheck, Folder, Hash, Inbox, Layers,
   Plus, Trash2, Loader2, RefreshCw,
 } from 'lucide-react';
-import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
+import { useQuery, useInfiniteQuery, useQueryClient, useMutation } from '@tanstack/react-query';
 import { socialApi } from '@/lib/api';
 import { PostCard, PostSkeleton } from '@/components/social/PostCard';
 import { cn } from '@/lib/utils';
@@ -46,9 +46,6 @@ export default function SavedPostsPage() {
   const qc = useQueryClient();
   // The currently selected tab id. `null` = All.
   const [activeTab, setActiveTab] = useState<number | null>(ALL_TAB);
-  // Track which tabs the user has visited so we lazy-load the
-  // active tab's posts the first time it's selected.
-  const [visitedTabs, setVisitedTabs] = useState<Set<number>>(new Set([ALL_TAB as any]));
 
   // ── Collections list (always loaded) ────────────────────────
   const collectionsQuery = useQuery({
@@ -65,33 +62,32 @@ export default function SavedPostsPage() {
   const totalSaved = collectionsQuery.data?.total ?? 0;
 
   // ── Active tab content ───────────────────────────────────────
-  const activeQuery = useQuery({
-    queryKey: [...socialKeys.all, 'collection-posts', activeTab] as const,
-    queryFn: async () => {
+  //
+  // 21/12/2026: tab "Tất cả" (activeTab === null) trước đây có
+  // `enabled: activeTab !== null` ⇒ KHÔNG BAO GIỜ gọi API, nên luôn báo
+  // "Chưa có bài viết nào" trong khi tiêu đề ghi "4 bài viết". Giờ nó gọi
+  // `/feed/collections/all/posts` (mọi bài đã lưu, không lặp) và mọi tab
+  // phân trang thật bằng nút "Xem thêm" (trước chỉ lấy 20 bài đầu).
+  const activeQuery = useInfiniteQuery({
+    queryKey: [...socialKeys.all, 'collection-posts', activeTab ?? 'all'] as const,
+    queryFn: async ({ pageParam }) => {
       const r = await socialApi.listSavedPostsInCollection(
-        activeTab === UNCATEGORISED_TAB ? null : activeTab,
-        { limit: 20 },
+        activeTab === ALL_TAB ? 'all' : activeTab === UNCATEGORISED_TAB ? null : activeTab,
+        { limit: 20, ...(pageParam ? { cursor: pageParam } : {}) },
       );
       return (r as any).data.data as {
         items: Array<{ saveId: number; savedAt: string; post: SocialPost }>;
         nextCursor: number | null;
       };
     },
-    enabled: activeTab !== null && visitedTabs.has(activeTab as any),
+    initialPageParam: null as number | null,
+    getNextPageParam: (last) => last.nextCursor ?? undefined,
     // Always refetch when the user switches tab so they see the latest
     // posts with full media (the API fix added media serialization).
     staleTime: 0,
   });
 
-  // When the user switches tab, mark it visited so the query
-  // fetches. We mark BEFORE the switch so a click triggers the
-  // fetch immediately.
   const selectTab = useCallback((id: number | null) => {
-    setVisitedTabs((prev) => {
-      const next = new Set(prev);
-      next.add(id as any);
-      return next;
-    });
     setActiveTab(id);
   }, []);
 
@@ -149,8 +145,12 @@ export default function SavedPostsPage() {
     });
   }
 
-  const items = activeQuery.data?.items ?? [];
-  const isLoadingActive = activeQuery.isLoading && activeQuery.isFetching;
+  const items = useMemo(
+    () => (activeQuery.data?.pages ?? []).flatMap((pg) => pg.items),
+    [activeQuery.data],
+  );
+  const isLoadingActive = activeQuery.isPending;
+  const activeTabInfo = tabs.find((t) => t.key === activeTab);
 
   return (
     <main
@@ -176,7 +176,7 @@ export default function SavedPostsPage() {
             <p className="text-sm text-text-muted">
               {totalSaved === 0
                 ? 'Bạn chưa lưu bài viết nào.'
-                : `${totalSaved} bài viết · ${collections.length} bộ sưu tập`}
+                : `${totalSaved} bài viết đã lưu · ${collections.length} bộ sưu tập`}
             </p>
           </div>
           {/* Inline create collection */}
@@ -194,6 +194,7 @@ export default function SavedPostsPage() {
                 border: '1px solid rgba(255,255,255,0.08)',
               }}
               title="Làm mới"
+              aria-label="Làm mới danh sách đã lưu"
             >
               <RefreshCw size={14} />
             </button>
@@ -223,6 +224,16 @@ export default function SavedPostsPage() {
             return (
               <button
                 key={String(t.key)}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                title={
+                  t.key === ALL_TAB
+                    ? 'Mọi bài bạn đã lưu — một bài nằm ở nhiều bộ sưu tập vẫn chỉ đếm một lần'
+                    : t.key === UNCATEGORISED_TAB
+                      ? 'Bài lưu kiểu cũ, chưa thuộc bộ sưu tập nào'
+                      : `Bài trong bộ sưu tập "${t.label}"`
+                }
                 onClick={() => selectTab(t.key)}
                 className={cn(
                   'relative flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition-all',
@@ -277,17 +288,44 @@ export default function SavedPostsPage() {
         </div>
       )}
 
-      {/* Body */}
-      {totalSaved === 0 ? (
+      {/* Body — phân biệt rõ: đang tải · lỗi · rỗng thật · có bài. */}
+      {collectionsQuery.isPending && activeQuery.isPending ? (
+        <div className="space-y-4" aria-busy="true" aria-label="Đang tải bài đã lưu">
+          {[0, 1, 2].map((i) => (
+            <PostSkeleton key={i} />
+          ))}
+        </div>
+      ) : activeQuery.isError || collectionsQuery.isError ? (
+        <div
+          role="alert"
+          className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-red-500/20 bg-red-500/[0.04] px-6 py-12 text-center"
+        >
+          <p className="text-sm text-text-secondary">Không tải được danh sách đã lưu. Kiểm tra mạng rồi thử lại.</p>
+          <button
+            type="button"
+            onClick={() => { void activeQuery.refetch(); void collectionsQuery.refetch(); }}
+            className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium"
+            style={{ background: 'rgba(255,255,255,0.06)', color: '#e2e8f0', border: '1px solid rgba(255,255,255,0.12)' }}
+          >
+            <RefreshCw size={14} /> Thử lại
+          </button>
+        </div>
+      ) : totalSaved === 0 && items.length === 0 && !isLoadingActive ? (
         <EmptyState />
       ) : isLoadingActive ? (
-        <div className="space-y-4">
+        <div className="space-y-4" aria-busy="true" aria-label="Đang tải bài đã lưu">
           {[0, 1, 2].map((i) => (
             <PostSkeleton key={i} />
           ))}
         </div>
       ) : items.length === 0 ? (
-        <EmptyState hint="Chưa có bài viết nào trong bộ sưu tập này." />
+        <EmptyState
+          hint={
+            activeTab === ALL_TAB
+              ? 'Chưa có bài nào được lưu.'
+              : `Chưa có bài viết nào trong "${activeTabInfo?.label ?? 'bộ sưu tập này'}".`
+          }
+        />
       ) : (
         <div className="space-y-4">
           <AnimatePresence mode="popLayout">
@@ -322,6 +360,20 @@ export default function SavedPostsPage() {
               </motion.div>
             ))}
           </AnimatePresence>
+          {activeQuery.hasNextPage && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => void activeQuery.fetchNextPage()}
+                disabled={activeQuery.isFetchingNextPage}
+                className="inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium disabled:opacity-60"
+                style={{ background: 'rgba(255,255,255,0.05)', color: '#cbd5e1', border: '1px solid rgba(255,255,255,0.1)' }}
+              >
+                {activeQuery.isFetchingNextPage ? <Loader2 size={14} className="animate-spin" /> : null}
+                Xem thêm bài đã lưu
+              </button>
+            </div>
+          )}
         </div>
       )}
     </main>

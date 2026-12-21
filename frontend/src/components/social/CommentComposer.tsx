@@ -17,13 +17,14 @@ import EmojiPickerPopover from '@/components/messaging/EmojiPickerPopover';
 import GifPicker from '@/components/messaging/GifPicker';
 import StickerPicker from '@/components/messaging/StickerPicker';
 import type { SocialComment } from '@/types/social';
+import { useFeedL } from '@/lib/feedLang';
 
 export default function CommentComposer({
   postId,
   parentId,
   autoFocus = false,
   onSubmitted,
-  placeholder = 'Write a comment… (type @ to tag)',
+  placeholder: placeholderProp,
 }: {
   postId: number;
   parentId?: number;
@@ -32,6 +33,9 @@ export default function CommentComposer({
   placeholder?: string;
 }) {
   const addOptimisticComment = useSocialStore((s) => s.addOptimisticComment);
+  // 21/12/2026: chữ mặc định theo ngôn ngữ trang (trước luôn là tiếng Anh).
+  const { L } = useFeedL();
+  const placeholder = placeholderProp ?? L('Viết bình luận… (gõ @ để nhắc tên)', 'Write a comment… (type @ to tag)');
 
   const [text, setText] = useState('');
   // User ids the commenter @'d. Sent to the backend so it can fan
@@ -200,6 +204,7 @@ export default function CommentComposer({
             ref={inputRef}
             type="text"
             placeholder={placeholder}
+            aria-label={L('Viết bình luận', 'Write a comment')}
             value={text}
             onChange={(e) => {
               const next = e.target.value;
@@ -224,42 +229,47 @@ export default function CommentComposer({
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="flex-shrink-0 opacity-80 hover:opacity-100 disabled:opacity-40"
-            title="Thêm ảnh"
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg hover:bg-[var(--bg-surface-hover)] opacity-80 hover:opacity-100 disabled:opacity-40"
+            title={L('Thêm ảnh (hoặc dán ảnh vào ô)', 'Add an image (or paste one)')}
+            aria-label={L('Thêm ảnh', 'Add an image')}
           >
             {uploading ? <Loader2 className="h-[18px] w-[18px] animate-spin" /> : <ImageIcon className="h-[18px] w-[18px]" style={{ color: '#22c55e' }} />}
           </button>
           <button
             type="button"
             onClick={() => setPicker((p) => (p === 'emoji' ? null : 'emoji'))}
-            className="flex-shrink-0 text-base leading-none opacity-80 hover:opacity-100"
-            title="Emoji"
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg hover:bg-[var(--bg-surface-hover)] text-base leading-none opacity-80 hover:opacity-100"
+            title={L('Chèn emoji', 'Insert emoji')}
+            aria-label={L('Chèn emoji', 'Insert emoji')}
           >
             😊
           </button>
           <button
             type="button"
             onClick={() => setPicker((p) => (p === 'gif' ? null : 'gif'))}
-            className="flex-shrink-0 rounded px-1 text-[11px] font-bold opacity-80 hover:opacity-100"
+            className="flex h-8 min-w-8 flex-shrink-0 items-center justify-center rounded-lg px-1 text-[11px] font-bold opacity-80 hover:bg-[var(--bg-surface-hover)] hover:opacity-100"
             style={{ color: '#8B5CF6' }}
-            title="GIF"
+            title={L('Chèn ảnh động GIF', 'Insert a GIF')}
+            aria-label={L('Chèn ảnh động GIF', 'Insert a GIF')}
           >
             GIF
           </button>
           <button
             type="button"
             onClick={() => setPicker((p) => (p === 'sticker' ? null : 'sticker'))}
-            className="flex-shrink-0 text-base leading-none opacity-80 hover:opacity-100"
-            title="Nhãn dán"
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg hover:bg-[var(--bg-surface-hover)] text-base leading-none opacity-80 hover:opacity-100"
+            title={L('Chèn nhãn dán', 'Insert a sticker')}
+            aria-label={L('Chèn nhãn dán', 'Insert a sticker')}
           >
             🏷️
           </button>
           <button
             type="submit"
             disabled={(!text.trim() && !media) || submitting}
-            className="flex-shrink-0 rounded-xl p-1.5 transition-all disabled:opacity-40"
+            className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-xl transition-all disabled:opacity-40"
             style={{ background: 'rgba(139,92,246,0.2)', color: '#8B5CF6' }}
-            aria-label="Gửi"
+            title={L('Gửi bình luận', 'Post comment')}
+            aria-label={L('Gửi bình luận', 'Post comment')}
           >
             <Send size={16} />
           </button>

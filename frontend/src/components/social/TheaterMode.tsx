@@ -24,6 +24,7 @@ import { REACTION_META } from '@/types/social';
 import { getMediaUrl } from '@/lib/utils';
 import { formatRelative } from '@/lib/formatDate';
 import { useSocialStore } from '@/store/socialStore';
+import { useFeedL } from '@/lib/feedLang';
 
 /* ────────────────────────────────────────────────────────────────────
  * TheaterMode — Fullscreen video overlay
@@ -714,6 +715,7 @@ function TheaterComments({
     isLoadingComments: s.isLoadingComments,
     addOptimisticComment: s.addOptimisticComment,
   }));
+  const { L } = useFeedL();
   const [submitting, setSubmitting] = useState(false);
   const comments = commentsByPost[postId] || [];
   const loading = isLoadingComments[postId] ?? false;
@@ -809,7 +811,8 @@ function TheaterComments({
         <input
           value={draft}
           onChange={(e) => onDraftChange(e.target.value)}
-          placeholder="Write a comment…"
+          placeholder={L('Viết bình luận…', 'Write a comment…')}
+          aria-label={L('Viết bình luận', 'Write a comment')}
           className="flex-1 rounded-full bg-white/5 px-3 py-1.5 text-sm text-white placeholder-white/40 outline-none focus:bg-white/10"
         />
         <button

@@ -134,7 +134,7 @@ function ModalContent({ postId }: { postId: number }) {
       // MOBILE: opaque full-screen (bg-primary), so it can NEVER look blank.
       // DESKTOP (md+): dimmed backdrop + centered dialog. ONE plain fading
       // layer — no slide/scale that could get "stuck" off-screen on mobile.
-      className="fixed inset-0 z-[200] flex flex-col overflow-hidden bg-[var(--bg-primary)] md:items-center md:justify-center md:bg-black/60 md:p-4 md:backdrop-blur-sm"
+      className="fixed inset-0 z-[200] flex flex-col overflow-hidden bg-[var(--bg-primary)] md:items-center md:justify-center md:bg-black/60 md:p-3 md:backdrop-blur-sm"
       style={keyboardInset > 0 ? { bottom: keyboardInset } : undefined}
       onMouseDown={(e) => {
         // Only the dimmed desktop backdrop closes on click; the panel
@@ -147,7 +147,7 @@ function ModalContent({ postId }: { postId: number }) {
         aria-modal="true"
         aria-label={`Bình luận — ${authorName}`}
         onMouseDown={(e) => e.stopPropagation()}
-        className="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-[var(--bg-primary)] md:h-auto md:max-h-[90vh] md:max-w-[600px] md:rounded-2xl md:shadow-2xl"
+        className="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-[var(--bg-primary)] md:h-auto md:max-h-[min(94vh,960px)] md:max-w-[680px] lg:max-w-[760px] md:rounded-2xl md:shadow-2xl"
       >
         {/* ── Header ──────────────────────────────────────────── */}
         <div

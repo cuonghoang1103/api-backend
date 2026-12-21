@@ -2900,8 +2900,10 @@ unfollowUser: (targetId: number) =>
       success: true;
       data: import('@/types/social').FeedPostSaveContext;
     }>(`/feed/save-context`, { params: { postId } }),
+  // collectionId: số = một bộ sưu tập · null = "Chưa phân loại" (lưu kiểu cũ) ·
+  // 'all' = MỌI bài đã lưu, không lặp (tab "Tất cả" của /saved, 21/12/2026).
   listSavedPostsInCollection: (
-    collectionId: number | null,
+    collectionId: number | null | 'all',
     params: { cursor?: number; limit?: number } = {},
   ) =>
     api.get<{

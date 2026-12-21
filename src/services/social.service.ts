@@ -2076,6 +2076,14 @@ export async function listCollections(userId: number) {
     where: { userId, folder: null },
   });
 
+  // 21/12/2026 — `total` = số BÀI KHÁC NHAU đã lưu, đếm trên `SocialSave`
+  // (unique postId+userId ⇒ một hàng mỗi bài). Trước đây cộng số lượt lưu của
+  // từng bộ sưu tập + bucket chưa phân loại ⇒ một bài nằm ở hai bộ sưu tập bị
+  // đếm hai lần, còn bài lưu kiểu cũ có `folder` mà không có hàng FeedSavedPost
+  // thì được đếm 0 lần nhưng vẫn "đã lưu" trên thẻ bài. Tab "Tất cả" của /saved
+  // giờ đọc đúng tập này (listAllSavedPosts) nên số đếm khớp danh sách.
+  const totalPosts = await prisma.socialSave.count({ where: { userId } });
+
   return {
     collections: collections.map((c: any) => ({
       id: c.id,
@@ -2086,7 +2094,7 @@ export async function listCollections(userId: number) {
       createdAt: c.createdAt,
     })),
     uncategorized: legacyUncategorised,
-    total: collections.reduce((a: number, c: any) => a + c._count.saves, 0) + legacyUncategorised,
+    total: totalPosts,
   };
 }
 
@@ -2287,6 +2295,48 @@ export async function getPostSaveContext(userId: number, postId: number) {
     collectionIds: rows.map((r: any) => r.collectionId),
     collections: rows.map((r: any) => r.collection),
     isSaved: rows.length > 0,
+  };
+}
+
+/** MỌI bài viewer đã lưu (tab "Tất cả" của /saved), mới lưu trước.
+ *  Đọc `SocialSave` — bảng mà cả lưu kiểu cũ lẫn lưu nhiều bộ sưu tập (v2,
+ *  luôn ghi gương sang đây) đều đi qua, một hàng mỗi bài ⇒ không lặp bài nằm
+ *  ở nhiều bộ sưu tập, và khớp `listCollections().total`.
+ *  21/12/2026: trước đó tab "Tất cả" không gọi API nào (query bị tắt) nên
+ *  luôn báo trống dù tiêu đề ghi "4 bài viết". */
+export async function listAllSavedPosts(
+  userId: number,
+  cursor: number | null,
+  limit: number,
+) {
+  const rows = await prisma.socialSave.findMany({
+    where: { userId },
+    include: {
+      post: {
+        include: {
+          _count: { select: { likes: true, comments: true, saves: true } },
+          author: true,
+          media: true,
+          poll: true,
+          likes: { where: { userId }, select: { id: true } },
+          saves: { where: { userId }, select: { id: true, folder: true } },
+        },
+      },
+    },
+    orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+    take: limit + 1,
+    ...(cursor ? { cursor: { id: cursor }, skip: 1 } : {}),
+  });
+  const hasMore = rows.length > limit;
+  const sliced = rows.slice(0, limit);
+  return {
+    items: sliced.map((r: any) => ({
+      saveId: r.id,
+      savedAt: r.createdAt,
+      folder: r.folder,
+      post: serializePost(r.post, { currentUserId: userId }),
+    })),
+    nextCursor: hasMore ? sliced[sliced.length - 1].id : null,
   };
 }
 

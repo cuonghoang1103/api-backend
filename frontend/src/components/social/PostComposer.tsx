@@ -48,6 +48,7 @@ import { VideoCamera } from '@phosphor-icons/react/dist/csr/VideoCamera';
 import { Smiley } from '@phosphor-icons/react/dist/csr/Smiley';
 import { ChartBar } from '@phosphor-icons/react/dist/csr/ChartBar';
 import { useAuthStore } from '@/store/authStore';
+import { useFeedL } from '@/lib/feedLang';
 import './xaHoi.css';
 
 /** "Cảm xúc" kiểu Facebook ở ô soạn thu gọn (21/12/2026) — chèn một dòng đầu bài, người dùng sửa được. */
@@ -60,27 +61,49 @@ const VISIBILITY_OPTIONS = [
   {
     value: 'PUBLIC',
     label: 'Public',
+    labelVi: 'Công khai',
     icon: Globe,
     desc: 'Anyone can see',
+    descVi: 'Ai cũng xem được',
     color: '#22c55e',
   },
   {
     value: 'FRIENDS',
     label: 'Friends',
+    labelVi: 'Bạn bè',
     icon: Users,
     desc: 'Only friends',
+    descVi: 'Chỉ bạn bè',
     color: '#3b82f6',
   },
   {
     value: 'PRIVATE',
     label: 'Private',
+    labelVi: 'Chỉ mình tôi',
     icon: Lock,
     desc: 'Only me',
+    descVi: 'Chỉ bạn xem được',
     color: '#64748b',
   },
 ] as const;
 
+/** Khảo sát nháp: hợp lệ / chưa nhập gì / nhập dở (21/12/2026). Trước đây khảo sát nhập dở
+ *  (thiếu câu hỏi hoặc < 2 lựa chọn) bị store LẶNG LẼ BỎ khi đăng — bài lên mà không có khảo sát. */
+export function trangThaiKhaoSat(
+  poll: { question: string; options: string[] } | null,
+): { loai: 'khong' | 'hopLe' | 'do'; loi?: 'cauHoi' | 'luaChon' | 'trung' } {
+  if (!poll) return { loai: 'khong' };
+  const q = poll.question.trim();
+  const opts = poll.options.map((o) => o.trim()).filter(Boolean);
+  if (!q && opts.length === 0) return { loai: 'khong' };
+  if (!q) return { loai: 'do', loi: 'cauHoi' };
+  if (opts.length < 2) return { loai: 'do', loi: 'luaChon' };
+  if (new Set(opts.map((o) => o.toLowerCase())).size !== opts.length) return { loai: 'do', loi: 'trung' };
+  return { loai: 'hopLe' };
+}
+
 export function PostComposer() {
+  const { L } = useFeedL();
   const {
     composerContent, composerVisibility, composerMedia, composerPoll, isPosting,
     composerYouTubeUrl, composerType, composerVideoCategoryId,
@@ -516,6 +539,16 @@ export function PostComposer() {
   // ─── Submit ───────────────────────────────────────────────────────
   const handleSubmit = async () => {
     setPostError(null);
+    if (showPollEditor && khaoSat.loai === 'do') {
+      setPostError(
+        khaoSat.loi === 'cauHoi'
+          ? L('Khảo sát cần câu hỏi.', 'The poll needs a question.')
+          : khaoSat.loi === 'luaChon'
+            ? L('Khảo sát cần ít nhất 2 lựa chọn.', 'The poll needs at least 2 options.')
+            : L('Các lựa chọn khảo sát đang trùng nhau.', 'Poll options must be different.'),
+      );
+      return;
+    }
     try {
       await submitPost();
       // Phase 5 home upgrade: clear the localStorage draft now that
@@ -525,7 +558,7 @@ export function PostComposer() {
       setIsExpanded(false);
       setShowPollEditor(false);
     } catch (err: unknown) {
-      setPostError(err instanceof Error ? err.message : 'Failed to post');
+      setPostError(err instanceof Error ? err.message : L('Đăng bài thất bại', 'Failed to post'));
     }
   };
 
@@ -537,8 +570,10 @@ export function PostComposer() {
   //        video finishes uploading to R2
   //   3. We are not already in the posting state
   const isUploadingMedia = composerMedia.some((m) => m.progress < 100);
-  const hasContent = composerContent.trim() || composerMedia.length > 0;
-  const canPost = hasContent && !isUploadingMedia && !isPosting;
+  const khaoSat = trangThaiKhaoSat(showPollEditor ? composerPoll : null);
+  // Bài CHỈ có khảo sát (không chữ/ảnh) cũng hợp lệ — backend nhận từ trước.
+  const hasContent = composerContent.trim() || composerMedia.length > 0 || khaoSat.loai === 'hopLe';
+  const canPost = Boolean(hasContent) && !isUploadingMedia && !isPosting;
 
   // Load active video categories once (for the composer's category picker).
   useEffect(() => {
@@ -1055,7 +1090,7 @@ export function PostComposer() {
                         }}
                       >
                         <currentVisibility.icon size={14} />
-                        {currentVisibility.label}
+                        {L(currentVisibility.labelVi, currentVisibility.label)}
                         <ChevronDown size={12} />
                       </button>
 
@@ -1101,9 +1136,9 @@ export function PostComposer() {
                                   >
                                     <option.icon size={16} style={{ color: option.color }} />
                                     <div className="flex-1">
-                                      <p className="text-sm font-medium">{option.label}</p>
+                                      <p className="text-sm font-medium">{L(option.labelVi, option.label)}</p>
                                       <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
-                                        {option.desc}
+                                        {L(option.descVi, option.desc)}
                                       </p>
                                     </div>
                                     {composerVisibility === option.value && (
@@ -1128,15 +1163,26 @@ export function PostComposer() {
                       </p>
                     )}
 
+                    {/* 21/12/2026: "Cancel" cũ xoá nội dung nhưng KHÔNG đóng khung khảo sát ⇒ thu gọn
+                        xong khung khảo sát trống vẫn nằm đó. Giờ là "Huỷ bài": bỏ SẠCH nháp (chữ, ảnh,
+                        khảo sát, nháp đã lưu), hỏi lại trước nếu đã nhập gì để khỏi mất bài. */}
                     <button
+                      type="button"
                       onClick={() => {
+                        const coNhap = composerContent.trim().length > 0 || composerMedia.length > 0
+                          || (showPollEditor && khaoSat.loai !== 'khong');
+                        if (coNhap && !window.confirm(L('Bỏ bài đang soạn? Nội dung và khảo sát sẽ bị xoá.', 'Discard this post? Text and poll will be removed.'))) return;
                         setIsExpanded(false);
+                        setShowPollEditor(false);
+                        setPostError(null);
                         clearComposer();
+                        clearDraft();
                       }}
-                      className="rounded-xl px-4 py-2 text-sm font-medium transition-colors"
+                      className="rounded-xl px-4 py-2 text-sm font-medium transition-colors hover:bg-[var(--bg-surface-hover)]"
                       style={{ color: 'var(--text-secondary)' }}
+                      title={L('Bỏ bài đang soạn và thu gọn khung', 'Discard the draft and collapse')}
                     >
-                      Cancel
+                      {L('Huỷ bài', 'Discard')}
                     </button>
 
                     <motion.button
@@ -1153,7 +1199,7 @@ export function PostComposer() {
                       {isPosting ? (
                         <>
                           <Loader2 size={14} className="animate-spin" />
-                          Posting...
+                          {L('Đang đăng…', 'Posting…')}
                         </>
                       ) : isUploadingMedia ? (
                         <>
@@ -1161,7 +1207,7 @@ export function PostComposer() {
                           Đang tải video...
                         </>
                       ) : (
-                        'Post'
+                        L('Đăng', 'Post')
                       )}
                     </motion.button>
                   </div>
@@ -1392,7 +1438,9 @@ interface PollEditorProps {
  * composer lifecycle — closing the editor clears the poll.
  */
 function PollEditor({ poll, onChange, onClose }: PollEditorProps) {
+  const { L } = useFeedL();
   const local = poll ?? { question: '', options: ['', ''], multiChoice: false };
+  const tt = trangThaiKhaoSat(local);
 
   const setQ = (q: string) => onChange({ ...local, question: q });
   const setMulti = (multiChoice: boolean) => onChange({ ...local, multiChoice });
@@ -1422,21 +1470,26 @@ function PollEditor({ poll, onChange, onClose }: PollEditorProps) {
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5 text-xs font-semibold text-neon-violet">
           <BarChart3 className="h-3.5 w-3.5" />
-          Khảo sát
+          {L('Khảo sát', 'Poll')}
         </div>
         <button
+          type="button"
           onClick={onClose}
-          className="rounded-lg p-1 text-text-muted hover:text-red-400 transition-colors"
-          title="Xoá khảo sát"
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:text-red-400 transition-colors"
+          title={L('Bỏ khảo sát', 'Remove poll')}
+          aria-label={L('Bỏ khảo sát', 'Remove poll')}
         >
           <X size={14} />
         </button>
       </div>
 
+      <label className="sr-only" htmlFor="ct-khao-sat-cau-hoi">{L('Câu hỏi khảo sát', 'Poll question')}</label>
       <input
+        id="ct-khao-sat-cau-hoi"
         value={local.question}
         onChange={(e) => setQ(e.target.value)}
-        placeholder="Poll question..."
+        placeholder={L('Câu hỏi khảo sát…', 'Poll question…')}
+        aria-invalid={tt.loi === 'cauHoi' || undefined}
         className="w-full rounded-lg bg-theme-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-muted border border-theme-light focus:border-neon-violet/50 focus:outline-none"
         maxLength={500}
       />
@@ -1448,15 +1501,18 @@ function PollEditor({ poll, onChange, onClose }: PollEditorProps) {
             <input
               value={opt}
               onChange={(e) => setOpt(i, e.target.value)}
-              placeholder={`Option ${i + 1}`}
+              placeholder={L(`Lựa chọn ${i + 1}`, `Option ${i + 1}`)}
+              aria-label={L(`Lựa chọn ${i + 1}`, `Option ${i + 1}`)}
               className="flex-1 rounded-lg bg-theme-surface px-3 py-1.5 text-xs text-text-primary placeholder:text-text-muted border border-theme-light focus:border-neon-violet/50 focus:outline-none"
               maxLength={255}
             />
             {local.options.length > 2 && (
               <button
+                type="button"
                 onClick={() => removeOpt(i)}
-                className="rounded-lg p-1 text-text-muted hover:text-red-400"
-                title="Xoá lựa chọn"
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-text-muted hover:text-red-400"
+                title={L(`Xoá lựa chọn ${i + 1}`, `Remove option ${i + 1}`)}
+                aria-label={L(`Xoá lựa chọn ${i + 1}`, `Remove option ${i + 1}`)}
               >
                 <X size={12} />
               </button>
@@ -1467,11 +1523,13 @@ function PollEditor({ poll, onChange, onClose }: PollEditorProps) {
 
       <div className="mt-2 flex items-center justify-between">
         <button
+          type="button"
           onClick={addOpt}
           disabled={local.options.length >= 6}
           className="flex items-center gap-1 text-xs text-neon-violet hover:text-neon-indigo disabled:opacity-40 disabled:cursor-not-allowed"
+          title={local.options.length >= 6 ? L('Tối đa 6 lựa chọn', 'Up to 6 options') : undefined}
         >
-          <Plus size={12} /> Thêm lựa chọn
+          <Plus size={12} /> {L('Thêm lựa chọn', 'Add option')}
         </button>
         <label className="flex items-center gap-1.5 text-[10px] text-text-muted cursor-pointer">
           <input
@@ -1480,9 +1538,18 @@ function PollEditor({ poll, onChange, onClose }: PollEditorProps) {
             onChange={(e) => setMulti(e.target.checked)}
             className="rounded"
           />
-          Chọn nhiều
+          {L('Chọn nhiều', 'Multiple choice')}
         </label>
       </div>
+      {tt.loai === 'do' && (
+        <p className="mt-2 text-[11px]" style={{ color: '#fbbf24' }} role="status">
+          {tt.loi === 'cauHoi'
+            ? L('Nhập câu hỏi để khảo sát được đăng kèm bài.', 'Add a question so the poll is posted.')
+            : tt.loi === 'luaChon'
+              ? L('Cần ít nhất 2 lựa chọn có nội dung.', 'At least 2 filled-in options are needed.')
+              : L('Hai lựa chọn đang giống nhau.', 'Two options are identical.')}
+        </p>
+      )}
     </motion.div>
   );
 }

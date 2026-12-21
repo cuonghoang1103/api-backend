@@ -4,6 +4,14 @@
  */
 import { useEffect, useState } from 'react';
 import { ngayCucBo } from '../shared/thoiQuen';
+import { chuBiCat, type KieuCat, type NutDo } from './chuBiCat';
+
+const kieuCatCua = (n: NutDo): KieuCat => {
+  const cs = getComputedStyle(n as unknown as Element);
+  if (cs.textOverflow === 'ellipsis' && cs.overflowX !== 'visible') return 'ngang';
+  const kep = cs.getPropertyValue('-webkit-line-clamp');
+  return kep && kep !== 'none' ? 'dong' : null;
+};
 
 export function GoiYRe() {
   const [goiY, datGoiY] = useState<{ chu: string; x: number; y: number; duoi: boolean } | null>(null);
@@ -11,14 +19,18 @@ export function GoiYRe() {
     let hen = 0;
     let dang: Element | null = null;
     const vao = (e: MouseEvent) => {
-      const el = (e.target as Element | null)?.closest?.('[data-goi-y]') ?? null;
+      const goc = e.target as HTMLElement | null;
+      const coGoiY = goc?.closest?.('[data-goi-y]') ?? null;
+      // UIDOC2112: không có gợi ý riêng ⇒ nhãn bị cắt "…" hiện chữ đầy đủ.
+      const cat = coGoiY ? null : chuBiCat(goc, kieuCatCua);
+      const el = coGoiY ?? (cat ? goc : null);
       if (el === dang) return;
       dang = el;
       window.clearTimeout(hen);
       datGoiY(null);
       if (!el) return;
       hen = window.setTimeout(() => {
-        const chu = el.getAttribute('data-goi-y');
+        const chu = coGoiY ? el.getAttribute('data-goi-y') : cat;
         if (!chu || !document.contains(el)) return;
         const r = el.getBoundingClientRect();
         const duoi = r.top < 60;

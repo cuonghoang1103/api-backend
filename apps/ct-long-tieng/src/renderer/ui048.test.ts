@@ -27,6 +27,13 @@ const tuongPhan = (a: string, b: string) => { const [x, y] = [doSang(a), doSang(
 const bien = (nguon: string, ten: string) => nguon.match(new RegExp(`${ten}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
 
 describe('ui048.css — lớp giao diện 0.4.8', () => {
+  it('UIDOC2112: hai bậc chữ nhỏ nhất ≥ 11 px trong lớp 0.4 (chữ phụ đọc được), styles.css gốc giữ nguyên', () => {
+    const px = (ten: string) => Number(css.match(new RegExp(`html\\.ui-04 \\{[^}]*${ten}:\\s*([\\d.]+)px`))?.[1]);
+    expect(px('--co-10')).toBeGreaterThanOrEqual(11);
+    expect(px('--co-11')).toBeGreaterThanOrEqual(11.5);
+    expect(styles).toMatch(/--co-10: 10\.5px/);
+  });
+
   it('mọi rule nằm dưới html.ui-04 ⇒ tắt "Giao diện 0.4" là về y nguyên 0.3.1', () => {
     const ds = boChon(css);
     expect(ds.length).toBeGreaterThan(20);

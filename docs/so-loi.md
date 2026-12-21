@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — App CT Lồng Tiếng (giao diện) — chữ phụ 10,5–11 px khó đọc, nhãn bị cắt "…" không có cách đọc đủ (UIDOC2112)
+- **Triệu chứng:** GPT thử 0.4.8 chê giao diện "sơ sài, xấu": chữ meta / chú thích / phím tắt quá nhỏ; nhãn bị cắt (vd dòng mô tả "trạm ở nhà tách giọng, dịch, đọc lại bằn…" ở trang Lồng tiếng) rê chuột không hiện gì.
+- **Nguyên nhân:** `src/renderer/styles.css:64-65` `--co-10: 10.5px`, `--co-11: 11px` dùng cho mọi chữ phụ; bộ gợi ý `GoiY.tsx › GoiYRe` chỉ phản ứng với `[data-goi-y]`, nhãn ellipsis không có `title` thì không có đường đọc đủ.
+- **Cách sửa:** lớp đảo ngược được `ui048.css` (dưới `html.ui-04`, tắt "Giao diện 0.4" là về y cũ): `--co-10` 11 px, `--co-11` 11,5 px, `.goi-y` giãn dòng 1,5; ray công cụ 50 px giữ 10,5 px (đo ở 11 px "Âm thanh" rớt 2 dòng). `renderer/chuBiCat.ts` + `GoiY.tsx`: rê vào phần tử ĐANG bị cắt (text-overflow: ellipsis hoặc line-clamp — không tính khung cuộn) chưa có title / data-goi-y ⇒ bong bóng chữ đầy đủ. Test `chuBiCat.test.ts`, `ui048.test.ts`; app thử: chụp trước/sau 2 màn (bố cục giữ, không vỡ), rê nhãn bị cắt ở trang Lồng tiếng ⇒ bong bóng đủ câu.
+- **Ảnh hưởng:** chỉ CSS + gợi ý rê chuột; không đổi hành vi. Vài tên lớp ở cột timeline cắt sớm hơn ~1 ký tự (vẫn có title sẵn).
+- **Bài học:** nâng cỡ chữ phải đo lại ở chỗ hẹp nhất (ray 50 px) — nâng đều tay là có chỗ rớt dòng; và mọi chỗ cắt "…" phải có đường đọc đủ.
+
 ### 21/12/2026 — App CT Lồng Tiếng (hàng việc lồng tiếng) — thẻ việc không nói đang ở bước nào, lỗi là câu kỹ thuật (TIENDO2112)
 - **Triệu chứng:** GPT thử 0.4.8: thẻ việc chỉ có chip ("Đang lồng tiếng") + một dòng bước + thanh %, không biết còn mấy giai đoạn; lỗi hiện nguyên câu gốc (vd `read ECONNRESET`, `moov atom not found`) không kèm việc nên làm.
 - **Nguyên nhân:** `src/shared/trangThai.ts › tinhHienThi` chỉ trả `nhan/chip/buoc/phanTram`, không có khái niệm giai đoạn; `src/renderer/TrangChu.tsx › TheViec` in thẳng `h.buoc` vào `.loi-chu`.

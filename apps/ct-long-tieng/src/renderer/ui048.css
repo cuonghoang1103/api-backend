@@ -122,3 +122,11 @@ html.ui-04 .ui04-trong, html.ui-04 .ui04-tl-trong { border-radius: var(--bo-2); 
 @media (max-width: 1180px) {
   html.ui-04 .ui04-mixer:not(.gon) { width: 236px; }
 }
+
+/* ── 0.4.9 dễ đọc (UIDOC2112, báo cáo GPT 21/12: "giao diện sơ sài, chữ phụ khó đọc") ──
+ * Chỉ nâng NHẸ hai bậc chữ nhỏ nhất (10,5 → 11 px, 11 → 11,5 px) — nhãn, meta, chú thích, phím tắt — và giãn dòng chữ
+ * gợi ý; không đổi bố cục, không đổi màu đã đạt AA. Nhãn bị cắt "…" có bong bóng chữ đầy đủ (GoiY.tsx + chuBiCat.ts). */
+html.ui-04 { --co-10: 11px; --co-11: 11.5px; }
+html.ui-04 .goi-y { line-height: 1.5; }
+/* Ray công cụ rộng 50 px: giữ 10,5 px để "Âm thanh" / "Phụ đề" không xuống dòng (đã đo ở 11 px: rớt 2 dòng). */
+html.ui-04 .cong-cu .ray-cc button span { font-size: 10.5px; }

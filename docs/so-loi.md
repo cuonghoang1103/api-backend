@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Phòng thi (đề tự soạn) — đáp án đúng dồn vào một chữ cái, chọn toàn A cũng đạt (DEVITRI2212)
+- **Triệu chứng:** 20 đề tự soạn có một chữ cái chiếm ≥ 50% đáp án đúng; 11 đề là 100% A (NEXTJS ×7, NODEJS FE-4, MAE101 Đề 10, WF ×2). Chọn A hết là đúng mọi câu một đáp án.
+- **Nguyên nhân:** người soạn viết đáp án đúng trước rồi mới thêm đáp án nhiễu, không có bước xáo; `scripts/exam-check.mjs` không đếm vị trí. Xáo lại không đơn giản: `exam_attempts.answers` và `feedback.perQuestion[].selected` lưu CHỈ SỐ, còn `exam.service.ts › buildReview` đọc phương án đang có ⇒ đổi thứ tự là bài cũ hiện sai.
+- **Cách sửa:** `scripts/xep-lai-dap-an-de.mjs` (tất định, sửa trên AST, 664 câu) + `scripts/_exam-hoan-vi.mjs`: `academy-seed-exam.mjs` nhận ra câu chỉ đổi thứ tự thì đổi chỉ số mọi lượt cũ trong cùng giao dịch, ghi chú vào câu trả lời CuongMini đã lưu, và HOÃN khi có người đang thi đề đó.
+- **Ảnh hưởng:** chưa deploy. Thử trên CSDL tạm: 54 lượt, 1472 câu, 0 lệch; đối chứng bằng seed cũ lệch 905 câu.
+- **Bài học:** dữ liệu lưu theo chỉ số thì đổi thứ tự cũng là migration. Và bộ thử phải có đối chứng: lần thử đầu báo 0 lệch chỉ vì đa số bài thử để trống.
+
 ### 21/12/2026 — App CT Lồng Tiếng (giao diện) — chữ phụ 10,5–11 px khó đọc, nhãn bị cắt "…" không có cách đọc đủ (UIDOC2112)
 - **Triệu chứng:** GPT thử 0.4.8 chê giao diện "sơ sài, xấu": chữ meta / chú thích / phím tắt quá nhỏ; nhãn bị cắt (vd dòng mô tả "trạm ở nhà tách giọng, dịch, đọc lại bằn…" ở trang Lồng tiếng) rê chuột không hiện gì.
 - **Nguyên nhân:** `src/renderer/styles.css:64-65` `--co-10: 10.5px`, `--co-11: 11px` dùng cho mọi chữ phụ; bộ gợi ý `GoiY.tsx › GoiYRe` chỉ phản ứng với `[data-goi-y]`, nhãn ellipsis không có `title` thì không có đường đọc đủ.

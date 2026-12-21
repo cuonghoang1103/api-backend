@@ -3,15 +3,16 @@
  * Mọi mốc `t` của lệnh là giây DỰNG; ở đây quy về giây NGUỒN của clip / video phủ rồi mới ghi khoá.
  */
 import { batDauClip, viTriTrongChuoi } from './chuoi';
-import { daiDung } from './toc';
+import { daiDung, dungTai } from './toc';
 import { tiLeKhung, vungCat, type Clip, type DuAn } from './duAn';
 import { tamTai } from './reframe';
 import { vungSauZoom, zoomCuaClip } from './tuZoom';
-import { chiaDoanMatNa, chuanHoaVungMatNa, hinhTai, hopTuDiemKhung, hopVideoTrongKhung, khoaHieuUng, trangThaiHinh, type Diem, type DoanMatNa, type HieuUngVung, type KhoaMatNa, type MatNaHinh, type VungMatNa } from './matNaClip';
+import { chiaDoanMatNa, chuanHoaVungMatNa, hinhTai, hopTuDiemKhung, hopVideoTrongKhung, khoaHieuUng, trangThaiHinh, type Diem, type DoanMatNa, type HieuUngVung, type KhoaMatNa, type MatNaHinh, type VungMatNa, khungXoa, vungHieuLucTai } from './matNaClip';
+import { bamChuoi } from './taiTaoNen';
 
 export type LenhMatNa =
-  | { loai: 'themMatNa'; doiTuong: string; vung?: string; hinh?: Record<string, unknown>; diemKhung?: Diem[]; hieuUng?: Record<string, unknown>; ten?: string }
-  | { loai: 'suaMatNa'; doiTuong: string; vung: string; hinh?: string; thayDoi?: Record<string, unknown>; hieuUng?: Record<string, unknown>; ten?: string; an?: boolean }
+  | { loai: 'themMatNa'; doiTuong: string; vung?: string; hinh?: Record<string, unknown>; diemKhung?: Diem[]; hieuUng?: Record<string, unknown>; ten?: string; /** Khoảng hiệu lực của VÙNG MỚI, giây NGUỒN. */ vao?: number; ra?: number }
+  | { loai: 'suaMatNa'; doiTuong: string; vung: string; hinh?: string; thayDoi?: Record<string, unknown>; hieuUng?: Record<string, unknown>; ten?: string; an?: boolean; /** Giây NGUỒN; null = bỏ chặn phía đó. */ vao?: number | null; ra?: number | null }
   | { loai: 'datKhoaMatNa'; doiTuong: string; vung: string; hinh: string; t: number; thayDoi?: Record<string, unknown>; xoa?: boolean | 'tat-ca' }
   | { loai: 'xoaMatNa'; doiTuong: string; vung?: string; hinh?: string };
 
@@ -40,6 +41,31 @@ export function giayNguonCua(d: DuAn, id: string, T: number): number | null {
   if (!v) return null;
   if (T < v.batDau - 0.02 || T > v.batDau + (v.b - v.a) + 0.02) return null;
   return v.a + Math.max(0, T - v.batDau);
+}
+
+/** Giây nguồn `tn` của đối tượng ⇒ giây dựng (để hiện điểm vào / ra trên thước thời gian). */
+export function giayDungCua(d: DuAn, id: string, tn: number): number | null {
+  const i = d.chuoi.findIndex((x) => x.id === id);
+  if (i >= 0) return batDauClip(d.chuoi)[i] + dungTai(d.chuoi[i], tn);
+  const v = d.videoPhu.find((x) => x.id === id);
+  return v ? v.batDau + Math.max(0, tn - v.a) : null;
+}
+
+export type CanhBaoKhoang = { kieu: 'toan-clip' } | { kieu: 'qua-cat-canh'; tai: number[] };
+
+/**
+ * Cảnh báo phạm vi thời gian của một vùng (CHỈ cảnh báo — không bao giờ tự sửa dự án): không có điểm vào / ra ⇒ áp
+ * CẢ clip (kể cả trước mốc đặt / khoá đầu — ngữ nghĩa cũ, giữ nguyên cho dự án đã lưu); `catCanh` (giây nguồn, main dò
+ * bằng scene score) nằm lọt trong khoảng hiệu lực ⇒ vùng kéo qua chỗ đổi cảnh.
+ */
+export function canhBaoKhoang(dt: { a: number; b: number }, v: Pick<VungMatNa, 'vao' | 'ra'>, catCanh: number[] = []): CanhBaoKhoang[] {
+  const ra: CanhBaoKhoang[] = [];
+  if (v.vao === undefined && v.ra === undefined) ra.push({ kieu: 'toan-clip' });
+  const a = v.vao ?? dt.a;
+  const b = v.ra ?? dt.b;
+  const tai = catCanh.filter((t) => t > a + 0.1 && t < b - 0.1);
+  if (tai.length) ra.push({ kieu: 'qua-cat-canh', tai });
+  return ra;
 }
 
 function ghi(d: DuAn, id: string, vung: VungMatNa[]): DuAn {
@@ -73,7 +99,10 @@ export function apLenhMatNa(d: DuAn, lenh: LenhMatNa): Kq {
       if (i < 0) {
         if (vung.length >= 12) return { duAn: d, loi: 'Tối đa 12 vùng mặt nạ trên một clip.' };
         idVung = idMoi(vung.map((v) => v.id), 'v');
-        moi = [...vung, { id: idVung, ten: typeof lenh.ten === 'string' ? lenh.ten : '', an: false, hieuUng: (lenh.hieuUng ?? { kieu: 'mo' }) as VungMatNa['hieuUng'], matNa: [{ ...tho, id: 'm1' } as unknown as MatNaHinh] }];
+        moi = [...vung, {
+          id: idVung, ten: typeof lenh.ten === 'string' ? lenh.ten : '', an: false, hieuUng: (lenh.hieuUng ?? { kieu: 'mo' }) as VungMatNa['hieuUng'], matNa: [{ ...tho, id: 'm1' } as unknown as MatNaHinh],
+          ...(typeof lenh.vao === 'number' ? { vao: Math.max(dt.a, lenh.vao) } : {}), ...(typeof lenh.ra === 'number' ? { ra: Math.min(dt.b, lenh.ra) } : {}),
+        }];
       } else {
         if (vung[i].matNa.length >= 12) return { duAn: d, loi: 'Tối đa 12 hình trong một vùng.' };
         idVung = vung[i].id;
@@ -91,6 +120,15 @@ export function apLenhMatNa(d: DuAn, lenh: LenhMatNa): Kq {
       let v = { ...vung[i] };
       if (typeof lenh.ten === 'string') v.ten = lenh.ten;
       if (typeof lenh.an === 'boolean') v.an = lenh.an;
+      for (const f of ['vao', 'ra'] as const) {
+        const x = lenh[f];
+        if (x === null) delete v[f];
+        else if (typeof x === 'number') {
+          if (!Number.isFinite(x)) return { duAn: d, loi: `${f} phải là số giây nguồn.` };
+          v[f] = Math.max(dt.a, Math.min(dt.b, x));
+        }
+      }
+      if (v.vao !== undefined && v.ra !== undefined && v.ra < v.vao + 0.01) return { duAn: d, loi: 'Điểm ra phải sau điểm vào ít nhất 0,01 s.' };
       if (typeof lenh.hieuUng === 'object' && lenh.hieuUng) v.hieuUng = { ...(lenh.hieuUng.kieu === undefined || lenh.hieuUng.kieu === v.hieuUng.kieu ? v.hieuUng : {}), ...lenh.hieuUng } as VungMatNa['hieuUng'];
       if (lenh.thayDoi && typeof lenh.thayDoi === 'object') {
         const id = lenh.hinh ?? v.matNa[0].id;
@@ -142,8 +180,8 @@ export function apLenhMatNa(d: DuAn, lenh: LenhMatNa): Kq {
 }
 
 export const MO_TA_LENH_MAT_NA = {
-  themMatNa: 'Thêm một HÌNH mặt nạ lên clip rãnh chính hoặc video phủ (doiTuong = id). Không có vung ⇒ tạo VÙNG mới với hieuUng: {kieu "mo", manh 1..200} làm mờ (mặt, biển số) | {kieu "o-vuong", co 4..200} mosaic | {kieu "mau", mau "#rrggbb"} tô kín | {kieu "chinh", sang, tuongPhan, baoHoa (1 = giữ)} chỉnh màu chỉ trong vùng | {kieu "truoc"} phần video trong vùng nằm TRƯỚC các lớp có sauNguoi (chữ chạy sau vật); video phủ luôn là "cắt" (chỉ giữ phần trong vùng). Có vung ⇒ thêm hình vào vùng đó. hinh: {kieu chu-nhat | elip | duong, x, y (tâm, 0..1 khung ra), rong, cao (theo bề rộng / bề cao khung), xoay (độ), bo 0..1 (bo góc chữ nhật), phep cong | tru | giao (ghép với các hình trước trong vùng), mem (mềm viền px@1080), no (mở rộng + / thu hẹp − px@1080), dao (đảo: lấy phần ngoài), doMo 0..1, cong true (đường tự do nối mượt)}; diemKhung [[x,y]…] ≥ 3 điểm khung ra ⇒ đường tự do. idMoi = "<id vùng>/<id hình>". Roto AI: dùng công cụ roto.',
-  suaMatNa: 'Sửa vùng mặt nạ: doiTuong, vung (id); hieuUng (đổi / chỉnh hiệu ứng), ten, an (ẩn tạm); hinh (id hình, thiếu = hình đầu) + thayDoi {x, y, rong, cao, xoay, bo, phep, mem, no, dao, doMo, diem, cong, khoa [{t giây NGUỒN, x, y, rong, cao, xoay}…] (ghi cả vệt khoá; [] = bỏ khoá)}.',
+  themMatNa: 'Thêm một HÌNH mặt nạ lên clip rãnh chính hoặc video phủ (doiTuong = id). Không có vung ⇒ tạo VÙNG mới với hieuUng: {kieu "mo", manh 1..200} làm mờ (mặt, biển số) | {kieu "o-vuong", co 4..200} mosaic | {kieu "mau", mau "#rrggbb"} tô kín | {kieu "chinh", sang, tuongPhan, baoHoa (1 = giữ)} chỉnh màu chỉ trong vùng | {kieu "truoc"} phần video trong vùng nằm TRƯỚC các lớp có sauNguoi (chữ chạy sau vật); video phủ luôn là "cắt" (chỉ giữ phần trong vùng). Có vung ⇒ thêm hình vào vùng đó. hinh: {kieu chu-nhat | elip | duong, x, y (tâm, 0..1 khung ra), rong, cao (theo bề rộng / bề cao khung), xoay (độ), bo 0..1 (bo góc chữ nhật), phep cong | tru | giao (ghép với các hình trước trong vùng), mem (mềm viền px@1080), no (mở rộng + / thu hẹp − px@1080), dao (đảo: lấy phần ngoài), doMo 0..1, cong true (đường tự do nối mượt)}; diemKhung [[x,y]…] ≥ 3 điểm khung ra ⇒ đường tự do. idMoi = "<id vùng>/<id hình>". vao / ra (giây NGUỒN) = khoảng hiệu lực của vùng mới — ngoài khoảng vùng không vẽ. Roto AI: dùng công cụ roto.',
+  suaMatNa: 'Sửa vùng mặt nạ: doiTuong, vung (id); hieuUng (đổi / chỉnh hiệu ứng), ten, an (ẩn tạm); vao / ra = khoảng hiệu lực theo giây NGUỒN của clip (null = bỏ chặn; thiếu cả hai = áp CẢ clip); hinh (id hình, thiếu = hình đầu) + thayDoi {x, y, rong, cao, xoay, bo, phep, mem, no, dao, doMo, diem, cong, khoa [{t giây NGUỒN, x, y, rong, cao, xoay}…] (ghi cả vệt khoá; [] = bỏ khoá)}.',
   datKhoaMatNa: 'Đặt KEYFRAME hình dạng / vị trí cho một hình mặt nạ tại giây dựng t: doiTuong, vung, hinh, t, thayDoi {x, y, rong, cao, xoay, diem} (trường thiếu giữ giá trị đang hiện ở t). Hai khoá trở lên ⇒ mặt nạ chạy / đổi dạng tuyến tính giữa các khoá. xoa true = bỏ khoá ở t; xoa "tat-ca" = bỏ hết khoá.',
   xoaMatNa: 'Xoá mặt nạ: doiTuong + vung + hinh = xoá một hình; doiTuong + vung = xoá cả vùng; chỉ doiTuong = xoá mọi vùng của clip / video phủ đó.',
 } as const;
@@ -179,14 +217,15 @@ export function vungCuaLuong(d: DuAn, l: Pick<LuongMatNa, 'loai' | 'hu' | 'id'>,
   if (l.loai === 'phu') {
     const v = d.videoPhu.find((x) => x.id === l.id);
     if (!v || v.an || T < v.batDau - 1e-6 || T >= v.batDau + (v.b - v.a)) return null;
-    const vung = (v.vungMatNa ?? []).filter((x) => !x.an);
-    return vung.length ? { vung, tn: v.a + (T - v.batDau), clip: null } : null;
+    const tnp = v.a + (T - v.batDau);
+    const vung = (v.vungMatNa ?? []).filter((x) => vungHieuLucTai(x, tnp));
+    return vung.length ? { vung, tn: tnp, clip: null } : null;
   }
   const vt = viTriTrongChuoi(d.chuoi, T);
   if (!vt) return null;
   const c = d.chuoi[vt.i];
   const k = l.hu ? khoaHieuUng(l.hu) : '';
-  const vung = (c.vungMatNa ?? []).filter((x) => !x.an && (l.loai === 'truoc' ? x.hieuUng.kieu === 'truoc' : x.hieuUng.kieu !== 'truoc' && khoaHieuUng(x.hieuUng) === k));
+  const vung = (c.vungMatNa ?? []).filter((x) => vungHieuLucTai(x, vt.tn) && (l.loai === 'truoc' ? x.hieuUng.kieu === 'truoc' : x.hieuUng.kieu !== 'truoc' && khoaHieuUng(x.hieuUng) === k));
   return vung.length ? { vung, tn: vt.tn, clip: c } : null;
 }
 
@@ -200,7 +239,8 @@ export function hopRotoCua(d: Pick<DuAn, 'xuat'>, clip: Clip | null, vung: VungM
 export function thuTuHieuUng(d: Pick<DuAn, 'chuoi'>): HieuUngVung[] {
   const hu = new Map<string, HieuUngVung>();
   for (const c of d.chuoi) for (const v of c.vungMatNa ?? []) if (!v.an && v.hieuUng.kieu !== 'truoc') hu.set(khoaHieuUng(v.hieuUng), hu.get(khoaHieuUng(v.hieuUng)) ?? v.hieuUng);
-  return [...hu.values()];
+  // Xoá & tái tạo nền chạy TRƯỚC mọi hiệu ứng che (nó dựng lại hình gốc; làm mờ / tô sau đó áp lên hình đã xoá).
+  return [...hu.values()].sort((a, b) => Number(b.kieu === 'xoa') - Number(a.kieu === 'xoa'));
 }
 
 /** Mọi luồng mặt nạ của bản xuất dài `tong` giây. `R` = tỉ lệ khung ra (cần cho roto khi vùng cắt chạy). Không có mặt nạ ⇒ []. */
@@ -209,6 +249,14 @@ export function luongMatNaXuat(d: DuAn, tong: number, R: number, fps = 30): Luon
   const khoaTai = (l: Pick<LuongMatNa, 'loai' | 'hu' | 'id'>) => (T: number): string => {
     const x = vungCuaLuong(d, l, T);
     if (!x) return '';
+    const hu = l.hu?.kieu === 'xoa' ? l.hu : null;
+    if (hu) {
+      // Miếng vá đổi theo từng khung nguồn ⇒ khoá theo chỉ số miếng + chỗ video trong khung ra.
+      const i = hu.ket ? khungXoa(hu.ket, x.tn) : -1;
+      if (i < 0 || !x.clip) return '';
+      const hv = hopVideoCuaClip(d, x.clip, x.tn, R, hu.ket!.rN, hu.ket!.cN);
+      return JSON.stringify(['x', hu.ket!.id, i, [hv.x, hv.y, hv.w, hv.h].map((n) => Math.round(n * 1e5) / 1e5)]);
+    }
     const hop = hopRotoCua(d, x.clip, x.vung, x.tn, R);
     return JSON.stringify([x.vung.map((v) => v.matNa.map((m) => trangThaiHinh(m, x.tn))), hop ? [hop.x, hop.y, hop.w, hop.h].map((n) => Math.round(n * 1e5) / 1e5) : 0]);
   };
@@ -226,6 +274,22 @@ export function luongMatNaXuat(d: DuAn, tong: number, R: number, fps = 30): Luon
     ra.push({ ...l, doan: chiaDoanMatNa(tong, fps, khoaTai(l)) });
   }
   return ra.filter((l) => l.doan.some((x) => x.khoa !== ''));
+}
+
+/**
+ * Dấu vân tay của thứ quyết định miếng vá xoá-vật: hình dạng + khoá của vùng, khoảng vào / ra, cách lấp, nguồn + khúc
+ * clip, khung ra / cách vừa / reframe / tự zoom (mặt nạ vẽ theo KHUNG RA nên đổi khung là đổi vùng trên nguồn).
+ */
+export function vanTayXoa(d: Pick<DuAn, 'xuat'>, c: Pick<Clip, 'nguon' | 'theo' | 'tuZoom'>, v: Pick<VungMatNa, 'matNa' | 'vao' | 'ra' | 'hieuUng'>): string {
+  const cach = v.hieuUng.kieu === 'xoa' ? v.hieuUng.cach : '';
+  return bamChuoi(JSON.stringify([c.nguon, v.matNa, v.vao ?? null, v.ra ?? null, cach, d.xuat.khung, d.xuat.cachVua, d.xuat.reX, d.xuat.reY, c.theo ?? null, c.tuZoom ?? null]));
+}
+
+/** Tình trạng miếng vá của một vùng xoá-vật: chưa tính / khớp / đã đổi sau khi tính. */
+export function tinhTrangXoa(d: Pick<DuAn, 'xuat'>, c: Pick<Clip, 'nguon' | 'theo' | 'tuZoom'>, v: VungMatNa): 'chua' | 'khop' | 'cu' | 'khong-phai' {
+  if (v.hieuUng.kieu !== 'xoa') return 'khong-phai';
+  if (!v.hieuUng.ket) return 'chua';
+  return v.hieuUng.ket.van === vanTayXoa(d, c, v) ? 'khop' : 'cu';
 }
 
 /** Tỉ lệ khung ra của dự án khi video chính cỡ cw×ch. */

@@ -9,15 +9,17 @@ import type { DuAn } from '../../shared/duAn';
 import { tiLeKhung } from '../../shared/duAn';
 import { viTriTrongChuoi } from '../../shared/chuoi';
 import { hopRotoCua, thuTuHieuUng } from '../../shared/lenhMatNa';
-import { khoaHieuUng, khungRoto, trangThaiHinh, type VungMatNa } from '../../shared/matNaClip';
+import { khoaHieuUng, khungRoto, trangThaiHinh, vungHieuLucTai, type VungMatNa } from '../../shared/matNaClip';
 import { khoRotoCua } from './khoRoto';
-import { datMatNa, layMatNa } from './matNaStore';
+import { datMatNa, layMatNa, useMatNa } from './matNaStore';
+import { khoXoaCua, miengCan, veMiengVa } from './khoXoa';
 import { MayMatNa } from './veMatNa';
 
 export function MatNaXem({ duAn, t, dangPhat, video, fw, fh, cw, ch, mucId }: {
   duAn: DuAn; t: number; dangPhat: boolean; video: React.RefObject<HTMLVideoElement>; fw: number; fh: number; cw: number; ch: number; mucId: string;
 }) {
   const cv = useRef<HTMLCanvasElement>(null);
+  const xemGoc = useMatNa().xemGocXoa;
   const may = useRef<MayMatNa | null>(null);
   const tam = useRef<{ k: HTMLCanvasElement; m: HTMLCanvasElement; tr: HTMLCanvasElement; p: HTMLCanvasElement } | null>(null);
   const khoaPhu = useRef(new Map<string, string>());
@@ -44,6 +46,7 @@ export function MatNaXem({ duAn, t, dangPhat, video, fw, fh, cw, ch, mucId }: {
     may.current ??= new MayMatNa();
     tam.current ??= { k: document.createElement('canvas'), m: document.createElement('canvas'), tr: document.createElement('canvas'), p: document.createElement('canvas') };
     const kho = khoRotoCua(mucId);
+    const khoX = khoXoaCua(mucId);
     let dung = false;
     const R = tiLeKhung(dRef.current.xuat.khung, cw, ch);
     const veMot = () => {
@@ -60,7 +63,7 @@ export function MatNaXem({ duAn, t, dangPhat, video, fw, fh, cw, ch, mucId }: {
       const clip = vt ? d.chuoi[vt.i] : null;
       // Đang phát: giây nguồn lấy thẳng từ video (đúng khung đang hiện); dừng: theo đầu phát.
       const tn = vt ? (dangPhat && v && v.readyState >= 2 && Math.abs(v.currentTime - vt.tn) < 0.5 ? v.currentTime : vt.tn) : 0;
-      const vung = (clip?.vungMatNa ?? []).filter((x) => !x.an);
+      const vung = (clip?.vungMatNa ?? []).filter((x) => vungHieuLucTai(x, tn));
       const napRoto = (ds: VungMatNa[]) => { for (const h of ds.flatMap((x) => x.matNa)) if (h.roto) { const i = khungRoto(h.roto, tn); if (i >= 0 && !kho.lay(h.roto.id, i)) void kho.nap(h.roto, i, dangPhat ? 24 : 4); else if (i >= 0 && dangPhat && i % 12 === 0) void kho.nap(h.roto, i + 12, 24); } };
       let truoc: HTMLCanvasElement | null = null;
       if (clip && vung.length && v && v.videoWidth) {
@@ -78,6 +81,14 @@ export function MatNaXem({ duAn, t, dangPhat, video, fw, fh, cw, ch, mucId }: {
         for (const hu of thuTuHieuUng(d)) {
           const ds = vung.filter((x) => x.hieuUng.kieu !== 'truoc' && khoaHieuUng(x.hieuUng) === khoaHieuUng(hu));
           if (!ds.length) continue;
+          if (hu.kieu === 'xoa') {
+            // Xoá & tái tạo nền: dán miếng vá (cùng hàm với bản xuất) vào hình gốc ⇒ hiệu ứng che sau đó áp lên hình đã xoá.
+            if (xemGoc) continue;
+            for (const x of miengCan(d, clip, ds, tn)) if (!khoX.lay(x.ket.id, x.i)) void khoX.nap(x.ket, x.i, dangPhat ? 24 : 4);
+            veMiengVa(ck, d, clip, ds, tn, W, H, R, khoX);
+            veMiengVa(ra, d, clip, ds, tn, W, H, R, khoX);
+            continue;
+          }
           m.veTang(ds, tn, W, H, hop, kho, cm);
           const e = m.veHieuUng(hu, k, W, H);
           const ce = e.getContext('2d')!;
@@ -107,8 +118,8 @@ export function MatNaXem({ duAn, t, dangPhat, video, fw, fh, cw, ch, mucId }: {
       for (const vp of d.videoPhu) {
         const el = document.querySelector<HTMLElement>(`[data-vp="${vp.id}"]`);
         if (!el) continue;
-        const ds = (vp.vungMatNa ?? []).filter((x) => !x.an);
         const tnp = vp.a + Math.max(0, T - vp.batDau);
+        const ds = (vp.vungMatNa ?? []).filter((x) => vungHieuLucTai(x, tnp));
         const khoa = ds.length ? JSON.stringify([W, H, ds.map((x) => x.matNa.map((h) => trangThaiHinh(h, tnp)))]) : '';
         if (khoaPhu.current.get(vp.id) === khoa) continue;
         khoaPhu.current.set(vp.id, khoa);
@@ -122,6 +133,7 @@ export function MatNaXem({ duAn, t, dangPhat, video, fw, fh, cw, ch, mucId }: {
       }
     };
     kho.khiNap = veMot;
+    khoX.khiNap = veMot;
     Object.assign(window, { __ctltMatNaVe: veMot });
     const v = video.current;
     if (dangPhat && v && 'requestVideoFrameCallback' in v) {
@@ -137,7 +149,7 @@ export function MatNaXem({ duAn, t, dangPhat, video, fw, fh, cw, ch, mucId }: {
     v?.addEventListener('loadeddata', lai);
     const h2 = window.setTimeout(lai, 120);
     return () => { dung = true; window.clearTimeout(h2); v?.removeEventListener('seeked', lai); v?.removeEventListener('loadeddata', lai); };
-  }, [co, duAn, dangPhat, dangPhat ? 0 : t, W, H, fw, cw, ch, video, mucId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [co, duAn, dangPhat, dangPhat ? 0 : t, W, H, fw, cw, ch, video, mucId, xemGoc]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!co) return null;
   return <canvas ref={cv} className="phu" aria-label="Xem trước mặt nạ" />;

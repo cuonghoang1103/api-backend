@@ -146,7 +146,7 @@ export function ForgotPasswordForm() {
   };
 
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center px-4 py-8">
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center px-4 py-8">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[150px]" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-500/10 rounded-full blur-[150px]" />
@@ -169,7 +169,7 @@ export function ForgotPasswordForm() {
           </p>
         </div>
 
-        <div className="bg-darkcard border border-darkborder rounded-2xl p-8">
+        <div className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-8">
           {stage === 'email' && (
             <form onSubmit={handleSubmit(onSubmitEmail)} className="space-y-5">
               <div>
@@ -184,12 +184,12 @@ export function ForgotPasswordForm() {
                     aria-invalid={!!errors.email}
                     aria-describedby={errors.email ? 'fp-email-loi' : undefined}
                     placeholder="you@example.com"
-                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50 transition-colors"
                   />
                 </div>
-                {errors.email && <p id="fp-email-loi" role="alert" className="text-red-500 text-sm mt-1">{errors.email.message === 'emailTrong' ? t.emailTrong : t.emailSai}</p>}
+                {errors.email && <p id="fp-email-loi" role="alert" className="text-tone-red text-sm mt-1">{errors.email.message === 'emailTrong' ? t.emailTrong : t.emailSai}</p>}
               </div>
-              {error && <p role="alert" className="text-red-500 text-sm">{error}</p>}
+              {error && <p role="alert" className="text-tone-red text-sm">{error}</p>}
 
               {captchaEnabled && captchaSiteKey && (
                 <div className="flex justify-center">
@@ -203,7 +203,7 @@ export function ForgotPasswordForm() {
                 </div>
               )}
               {captchaError && (
-                <p className="text-red-400 text-sm text-center">
+                <p className="text-tone-red text-sm text-center">
                   {t.captcha}
                 </p>
               )}
@@ -234,7 +234,7 @@ export function ForgotPasswordForm() {
                 <button
                   onClick={handleResend}
                   disabled={countdown > 0 || resendCount >= 3}
-                  className="inline-flex items-center gap-2 text-sm text-neon-violet hover:text-neon-indigo transition-colors disabled:text-text-muted disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-2 text-sm text-tone-violet hover:text-tone-violet transition-colors disabled:text-text-muted disabled:cursor-not-allowed"
                 >
                   {countdown > 0 ? (
                     <>
@@ -271,7 +271,7 @@ export function ForgotPasswordForm() {
                     value={newPassword}
                     onChange={(e) => { setNewPassword(e.target.value); setError(''); }}
                     placeholder={t.goiYMk}
-                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
                   />
                 </div>
               </div>
@@ -285,11 +285,11 @@ export function ForgotPasswordForm() {
                     autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-darkbg border border-darkborder text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
+                    className="w-full pl-12 pr-4 py-3 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
                   />
                 </div>
               </div>
-              {error && <p role="alert" className="text-red-500 text-sm">{error}</p>}
+              {error && <p role="alert" className="text-tone-red text-sm">{error}</p>}
               <button
                 type="submit"
                 disabled={isLoading}
@@ -304,7 +304,7 @@ export function ForgotPasswordForm() {
           {stage === 'success' && (
             <div className="text-center space-y-4">
               <div className="w-16 h-16 mx-auto rounded-full bg-green-500/10 flex items-center justify-center">
-                <svg className="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-8 h-8 text-tone-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>

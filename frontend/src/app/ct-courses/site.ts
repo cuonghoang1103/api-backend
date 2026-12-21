@@ -51,8 +51,8 @@ const META = {
     en: ['User guide', 'CT Courses step by step: getting started, Academy, Code Lab, exams, mock interviews, CuongMini, notebooks and Pro.'],
   },
   '/pro': {
-    vi: ['CT Courses Pro', 'So sánh bản miễn phí và CT Courses Pro: mở khoá toàn bộ bài học, AI chấm bài, CuongMini mạnh hơn, phỏng vấn thử không giới hạn; 49.000 ₫/tháng hoặc 399.000 ₫/năm, 7 ngày dùng thử.'],
-    en: ['CT Courses Pro', 'Compare free and CT Courses Pro: all lessons, AI grading, a stronger CuongMini, unlimited mock interviews; 49.000 ₫/month or 399.000 ₫/year, 7-day trial.'],
+    vi: ['CT Courses Pro', 'So sánh bản miễn phí và CT Courses Pro: AI chấm bài, CuongMini mạnh hơn, phỏng vấn thử không giới hạn; giá trong app 49.000 ₫/tháng hoặc 399.000 ₫/năm, 7 ngày dùng thử.'],
+    en: ['CT Courses Pro', 'Compare free and CT Courses Pro: AI grading, a stronger CuongMini, unlimited mock interviews; in-app price 49.000 ₫/month or 399.000 ₫/year, 7-day trial.'],
   },
   '/cong-dong': {
     vi: ['Cộng đồng', 'Cộng đồng CT Courses: thảo luận đề trong Phòng thi, diễn đàn CuongThai, góp ý cho app và quy tắc cộng đồng.'],

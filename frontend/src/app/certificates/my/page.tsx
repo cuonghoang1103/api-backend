@@ -45,17 +45,17 @@ export default function MyCertificatesPage() {
 
   if (!mounted || isBackendLoading || status === 'loading' || loading) {
     return (
-      <div className="min-h-screen bg-darkbg pt-16 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-neon-violet" />
+      <div className="min-h-screen bg-[var(--bg-primary)] pt-16 flex items-center justify-center">
+        <Loader2 className="w-8 h-8 animate-spin text-tone-violet" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-darkbg pt-16">
+    <div className="min-h-screen bg-[var(--bg-primary)] pt-16">
       <div className="max-w-4xl mx-auto px-4 py-10">
         <h1 className="text-3xl font-heading font-bold text-text-primary flex items-center gap-2 mb-2">
-          <Award className="w-7 h-7 text-neon-violet" /> Chứng chỉ của tôi
+          <Award className="w-7 h-7 text-tone-violet" /> Chứng chỉ của tôi
         </h1>
         <p className="text-text-secondary mb-8">Các chứng chỉ bạn đạt được khi hoàn thành 100% khoá học.</p>
 
@@ -70,7 +70,7 @@ export default function MyCertificatesPage() {
               <Link
                 key={c.id}
                 href={`/certificates/${c.certificateNumber}`}
-                className="group rounded-2xl border border-darkborder bg-darkcard overflow-hidden hover:border-neon-violet/40 transition-colors"
+                className="group rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] overflow-hidden hover:border-neon-violet/40 transition-colors"
               >
                 <div className="aspect-video bg-gradient-to-br from-neon-indigo/20 to-neon-violet/10 flex items-center justify-center relative overflow-hidden">
                   {c.course?.thumbnailUrl ? (
@@ -86,7 +86,7 @@ export default function MyCertificatesPage() {
                     <span className="text-xs text-text-muted">
                       {c.issuedAt ? new Date(c.issuedAt).toLocaleDateString('vi-VN') : ''}
                     </span>
-                    <span className="text-xs text-neon-violet inline-flex items-center gap-1 group-hover:underline">
+                    <span className="text-xs text-tone-violet inline-flex items-center gap-1 group-hover:underline">
                       Xem <ExternalLink className="w-3 h-3" />
                     </span>
                   </div>

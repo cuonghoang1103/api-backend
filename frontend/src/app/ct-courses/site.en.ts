@@ -144,13 +144,13 @@ export const CTCOURSES_EN: AppSite = {
   ],
   pro: {
     ten: 'CT Courses Pro',
-    moTa: 'Learn for free every day — Pro unlocks everything and raises the AI limits',
+    haiGia: true,
+    moTa: 'Courses are free with an account — Pro raises the AI limits and opens the in-depth AI features',
     gia: '49.000 ₫/month or 399.000 ₫/year in Vietnam (the exact price for your region is shown in the app). New members get a 7-day trial.',
     ghiChu:
       'Auto-renewing subscription through Apple. Payment is charged to your Apple account on confirmation and renews automatically unless turned off at least 24 hours before the period ends. Manage or cancel in Settings › Apple ID › Subscriptions. One Pro plan is shared across cuongthai.com and the CuongThai apps. AI features have fair-use limits to prevent abuse.',
     bang: [
-      { muc: 'Academy, courses, roadmaps (free part)', free: '✓', pro: '✓' },
-      { muc: 'All lessons, practice papers and roadmaps', free: '—', pro: '✓' },
+      { muc: 'Academy, courses, roadmaps (with an account)', free: '✓', pro: '✓' },
       { muc: 'Code Lab: run, submit, results per test case', free: '✓', pro: '✓' },
       { muc: 'Ask CuongMini', free: 'Limited', pro: 'More questions, stronger models, image/file attachments' },
       { muc: 'AI grading for practical papers and Code Lab, explanations for each question', free: '—', pro: '✓' },
@@ -191,14 +191,14 @@ export const CTCOURSES_EN: AppSite = {
     },
   ],
   hoiDap: [
-    { nhom: 'General', hoi: 'Is CT Courses free?', dap: 'Yes. Download it and use the open part of Academy, courses, roadmaps and Code Lab for free. Pro unlocks all lessons and practice papers and raises the AI limits.', dapChuaCo: 'Once released, the app is free to download, with the open part of Academy, courses, roadmaps and Code Lab included; Pro unlocks all lessons and practice papers and raises the AI limits. You can already learn on cuongthai.com today.' },
+    { nhom: 'General', hoi: 'Is CT Courses free?', dap: 'Yes. Download it and take Academy, courses, roadmaps and Code Lab for free with an account. Pro raises the AI limits and opens the in-depth AI features.', dapChuaCo: 'Once released, the app is free to download; Academy, courses, roadmaps and Code Lab are free with an account; Pro raises the AI limits and opens the in-depth AI features. You can already learn on cuongthai.com today.' },
     { nhom: 'General', hoi: 'Is progress shared between the web and the app?', dap: 'Yes. Log in with the same cuongthai.com account: progress, notes and Pro are shared.' },
     { nhom: 'General', hoi: 'Is there an Android version?', dap: 'It is only on iPhone and iPad for now. On other devices, use cuongthai.com with the same account.', dapChuaCo: 'The first version is for iPhone and iPad only. On other devices, use cuongthai.com with the same account.' },
     { nhom: 'Learning', hoi: 'I am new to programming. Where do I start?', dap: 'Open the Curriculum and follow it from term 1, or choose a career roadmap (Frontend, Backend…) and go stage by stage.' },
     { nhom: 'Learning', hoi: 'How does Code Lab grade my work?', dap: 'Auto-graded problems come with test cases. Run to see the result of each one; submitting also checks hidden cases, without revealing the answers. Hints and solutions open when you need them. For problems without a grader, compare your work with the solution.' },
     { nhom: 'Learning', hoi: 'What papers are in the exam room?', dap: 'Practice papers by subject, written to the structure of the exam: multiple choice, practical, writing, speaking. They are timed, and you can review solutions and discuss after submitting.' },
     { nhom: 'CuongMini', hoi: 'What is CuongMini?', dap: 'The app’s AI study assistant: it explains lessons, reads code, fixes bugs, plans revision, and reads the images and PDFs you send. AI answers can be wrong — double-check when it matters.' },
-    { nhom: 'Pro & payment', hoi: 'How much is Pro?', dap: 'In Vietnam: 49.000 ₫/month or 399.000 ₫/year. The exact price for your region is shown in the app. New members get a 7-day trial.' },
+    { nhom: 'Pro & payment', hoi: 'How much is Pro?', dap: 'Price in the app (Vietnam): 49.000 ₫/month or 399.000 ₫/year; the exact price for your region is shown in the app, and new members get a 7-day trial. Price on the web: see cuongthai.com/pro. You pay the price of the place you buy from; Pro access is shared.' },
     { nhom: 'Pro & payment', hoi: 'I have Pro on the web. Do I have it in the app?', dap: 'Yes. Pro is one plan shared by cuongthai.com and the CuongThai apps — just log in with the same account.' },
     { nhom: 'Pro & payment', hoi: 'How do I cancel Pro?', dap: 'Settings › Apple ID › Subscriptions › CT Courses › Cancel. Turn it off at least 24 hours before the period ends to avoid renewal.' },
     { nhom: 'Pro & payment', hoi: 'Do I lose Pro if I change devices?', dap: 'No. Open the Pro screen and choose Restore purchases with the same Apple ID.' },

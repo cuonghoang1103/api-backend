@@ -226,10 +226,12 @@ test('trạm: cổng không mở được ⇒ KHÔNG tải (fail-closed)', async
 
 test('máy GPU: mã gửi sang chạy bằng node trần, chặn nội bộ và báo lý do; gọi thiếu lệnh ⇒ không chạy gì', () => {
   const R = path.join(TAM, 'gpu'); mkdirSync(R, { recursive: true }); rmSync(DA_CHAY, { force: true });
+  // `npm test` đặt NODE_OPTIONS=--import=./scripts/… (đường tương đối): cwd khác là node con chết trước khi chạy, mà mã thoát cũng 1.
+  const env = { ...process.env, NODE_OPTIONS: '' };
   assert.equal(spawnSync('bash', ['-c', t.congLocChoMayGpu()], { cwd: R }).status, 0);
-  const r = spawnSync('node', ['congLoc.mjs', 'chay', 'http://127.0.0.1/', '--', GIA, '--', 'http://127.0.0.1/'], { cwd: R, encoding: 'utf8' });
+  const r = spawnSync('node', ['congLoc.mjs', 'chay', 'http://127.0.0.1/', '--', GIA, '--', 'http://127.0.0.1/'], { cwd: R, encoding: 'utf8', env });
   assert.equal(r.status, 1, r.stderr); assert.ok(existsSync(DA_CHAY));
   assert.deepEqual(docDauChan(r.stderr), [{ ten: '127.0.0.1', cong: 80, lyDo: 'NOI_BO' }]);
   assert.deepEqual(readdirSync(R).sort(), ['congLoc.mjs', 'diaChiMang.mjs']);
-  assert.equal(spawnSync('node', ['congLoc.mjs', 'chay', 'http://x/'], { cwd: R }).status, 2);
+  assert.equal(spawnSync('node', ['congLoc.mjs', 'chay', 'http://x/'], { cwd: R, env }).status, 2);
 });

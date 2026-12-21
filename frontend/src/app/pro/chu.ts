@@ -3,7 +3,7 @@
  * Quyền lợi: thứ tự mục phải khớp `NHOM_QUYEN` trong page.tsx (icon ở đó, chữ ở đây) — chu.test.ts kiểm hai bản cùng khung.
  */
 /** `can`: chỉ là quyền lợi Pro khi điều kiện đó ĐÚNG (xem `QUYEN_HIEN_TAI`) — sai thì không hiện, không tính vào tổng. */
-export type DieuKienQuyen = 'academyCanPro';
+export type DieuKienQuyen = 'proMoThemKhoa';
 export interface MucQuyen { title: string; desc: string; badge?: string; can?: DieuKienQuyen }
 export interface NhomQuyen { ten: string; mo: string; items: MucQuyen[] }
 
@@ -51,7 +51,7 @@ const VI = {
       { title: 'Mọi tính năng Pro trên điện thoại', desc: 'Đăng nhập cùng tài khoản là có đủ quyền Pro trên app — không phải mua riêng, không giới hạn số thiết bị.' },
     ] },
     { ten: 'Học tập', mo: 'Academy · Code Lab · phòng thi', items: [
-      { title: 'Toàn bộ khoá học Academy', desc: 'Mở mọi khoá, không cần nhập mã kích hoạt.', can: 'academyCanPro' },
+      { title: 'Toàn bộ khoá học', desc: 'Mở mọi khoá, không cần nhập mã kích hoạt.', can: 'proMoThemKhoa' },
       { title: 'Gia sư AI trong bài học', desc: 'Hỏi ngay giữa bài: giải thích đoạn đang đọc, cho ví dụ khác, chữa chỗ chưa hiểu.' },
       { title: 'Hỏi CuongMini khi thi', desc: 'Trong phòng thi /exam, hỏi AI về đúng câu đang làm — giải thích vì sao sai, không chỉ đáp án.', badge: 'Ít người biết' },
       { title: 'Code Lab: AI kèm + AI giải thích', desc: 'AI kèm từng bước khi bí, và giải thích vì sao mã của bạn chạy sai thay vì chỉ báo lỗi.', badge: 'Ít người biết' },
@@ -119,7 +119,7 @@ const EN: typeof VI = {
       { title: 'Every Pro feature on your phone', desc: 'Log in with the same account and the app has your Pro benefits — nothing extra to buy, no device limit.' },
     ] },
     { ten: 'Learning', mo: 'Academy · Code Lab · exam room', items: [
-      { title: 'Every Academy course', desc: 'All courses open, no activation code.', can: 'academyCanPro' },
+      { title: 'Every course', desc: 'All courses open, no activation code.', can: 'proMoThemKhoa' },
       { title: 'AI tutor inside lessons', desc: 'Ask in the middle of a lesson: explain this passage, give another example, clear up what is confusing.' },
       { title: 'Ask CuongMini during exams', desc: 'In /exam, ask about the exact question you are on — why an answer is wrong, not just which one is right.', badge: 'Easy to miss' },
       { title: 'Code Lab: AI coach + AI explanations', desc: 'Step-by-step coaching when you are stuck, and an explanation of why your code fails rather than just the error.', badge: 'Easy to miss' },
@@ -155,10 +155,16 @@ export function nhanGoi(p: { badge: string | null; popular: boolean; savingPerce
 }
 
 /**
- * Hiện trạng quyền (22/12/2026, chủ web chốt): mọi khoá Academy MIỄN PHÍ cho mọi tài khoản ⇒ không được bán "mở mọi khoá" như
- * một quyền lợi Pro. Khi cấu hình quyền khoá trong trang admin có API công khai thì thay hằng số này bằng giá trị đọc từ đó.
+ * Mặc định AN TOÀN khi chưa đọc được / đọc hỏng `GET /courses/quyen-hoc`: mọi khoá đang miễn phí cho mọi tài khoản ⇒ KHÔNG bán
+ * "mở mọi khoá" như một quyền lợi Pro. Admin siết khoá ở /admin/quyen-khoa-hoc thì API trả `proMoThemKhoa: true` và mục đó tự hiện.
  */
-export const QUYEN_HIEN_TAI: Record<DieuKienQuyen, boolean> = { academyCanPro: false };
+export const QUYEN_HIEN_TAI: Record<DieuKienQuyen, boolean> = { proMoThemKhoa: false };
+
+/** THUẦN: thân phản hồi của `GET /courses/quyen-hoc` ⇒ điều kiện quyền. Sai hình dạng ⇒ mặc định an toàn. */
+export function quyenTuApi(than: unknown): Record<DieuKienQuyen, boolean> {
+  const d = (than as { data?: { proMoThemKhoa?: unknown } } | null | undefined)?.data;
+  return { proMoThemKhoa: d?.proMoThemKhoa === true };
+}
 
 /** Mục được phép hiện + vị trí GỐC (icon tra theo vị trí gốc). */
 export function mucDangCo(g: NhomQuyen, quyen: Record<DieuKienQuyen, boolean> = QUYEN_HIEN_TAI): Array<{ muc: MucQuyen; i: number }> {

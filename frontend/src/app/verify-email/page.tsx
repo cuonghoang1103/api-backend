@@ -71,7 +71,7 @@ function VerifyEmailContent() {
   };
 
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center px-4">
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center px-4">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-indigo/10 rounded-full blur-[150px]" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-violet/10 rounded-full blur-[150px]" />
@@ -80,11 +80,11 @@ function VerifyEmailContent() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative w-full max-w-md bg-darkcard border border-darkborder rounded-2xl p-8 text-center"
+        className="relative w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-8 text-center"
       >
         {status === 'verifying' && (
           <>
-            <Loader2 className="w-12 h-12 mx-auto text-neon-violet animate-spin mb-4" />
+            <Loader2 className="w-12 h-12 mx-auto text-tone-violet animate-spin mb-4" />
             <h2 className="text-xl font-heading font-bold text-text-primary mb-2">
               Đang xác thực email...
             </h2>
@@ -95,7 +95,7 @@ function VerifyEmailContent() {
         {status === 'resend-prompt' && (
           <>
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-yellow-500/10 flex items-center justify-center">
-              <Mail className="w-8 h-8 text-yellow-500" />
+              <Mail className="w-8 h-8 text-tone-yellow" />
             </div>
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Email chưa xác thực
@@ -116,7 +116,7 @@ function VerifyEmailContent() {
             </button>
             <Link
               href="/login"
-              className="block w-full py-3 mt-3 rounded-xl border border-darkborder text-text-secondary hover:bg-white/5 transition-colors text-sm text-center"
+              className="block w-full py-3 mt-3 rounded-xl border border-[var(--border-color)] text-text-secondary hover:bg-[var(--bg-surface-hover)] transition-colors text-sm text-center"
             >
               Quay lại đăng nhập
             </Link>
@@ -125,7 +125,7 @@ function VerifyEmailContent() {
 
         {status === 'resending' && (
           <>
-            <Loader2 className="w-12 h-12 mx-auto text-neon-violet animate-spin mb-4" />
+            <Loader2 className="w-12 h-12 mx-auto text-tone-violet animate-spin mb-4" />
             <h2 className="text-xl font-heading font-bold text-text-primary mb-2">
               Đang gửi lại email...
             </h2>
@@ -136,7 +136,7 @@ function VerifyEmailContent() {
         {status === 'resent' && (
           <>
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/10 flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-green-500" />
+              <CheckCircle2 className="w-8 h-8 text-tone-green" />
             </div>
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Đã gửi lại email xác thực
@@ -159,7 +159,7 @@ function VerifyEmailContent() {
         {status === 'success' && (
           <>
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/10 flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-green-500" />
+              <CheckCircle2 className="w-8 h-8 text-tone-green" />
             </div>
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Xác thực thành công!
@@ -182,7 +182,7 @@ function VerifyEmailContent() {
         {status === 'error' && (
           <>
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-red-500/10 flex items-center justify-center">
-              <XCircle className="w-8 h-8 text-red-500" />
+              <XCircle className="w-8 h-8 text-tone-red" />
             </div>
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Xác thực thất bại
@@ -197,7 +197,7 @@ function VerifyEmailContent() {
               </Link>
               <Link
                 href="/login"
-                className="block w-full py-3 rounded-xl border border-darkborder text-text-secondary hover:bg-white/5 transition-colors"
+                className="block w-full py-3 rounded-xl border border-[var(--border-color)] text-text-secondary hover:bg-[var(--bg-surface-hover)] transition-colors"
               >
                 Quay lại đăng nhập
               </Link>
@@ -217,8 +217,8 @@ function VerifyEmailContent() {
 
 function VerifyEmailFallback() {
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center">
-      <Loader2 className="w-8 h-8 text-neon-violet animate-spin" />
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center">
+      <Loader2 className="w-8 h-8 text-tone-violet animate-spin" />
     </div>
   );
 }

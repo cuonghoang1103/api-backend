@@ -2,7 +2,7 @@
  * Danh sách Phòng thi — phần logic thuần (WEB-32): loại đề, thứ tự đề, chữ theo ngôn ngữ.
  * Tách khỏi ExamPortalClient để test được: npx tsx --test src/app/exam/danhSachDe.test.ts (trong frontend/).
  */
-import { giaiMaThucThe, pickLang } from '@/lib/utils';
+import { giaiMaThucThe, pickLang } from '../../lib/utils';
 
 type DeTomTat = { kind: string; peType?: string | null; code?: string | null; title?: string | null; sortOrder?: number | null };
 

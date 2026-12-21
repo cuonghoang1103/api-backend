@@ -176,9 +176,9 @@ function OAuthCallbackContent() {
   }, [session, status, router, redirectParam, redirected]);
 
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center">
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center">
       <div className="flex flex-col items-center gap-4">
-        <Loader2 className="w-8 h-8 text-neon-violet animate-spin" />
+        <Loader2 className="w-8 h-8 text-tone-violet animate-spin" />
         <p className="text-text-muted text-sm">Loading...</p>
       </div>
     </div>
@@ -188,9 +188,9 @@ function OAuthCallbackContent() {
 export default function OAuthCallbackPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-darkbg flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-8 h-8 text-neon-violet animate-spin" />
+          <Loader2 className="w-8 h-8 text-tone-violet animate-spin" />
           <p className="text-text-muted text-sm">Loading...</p>
         </div>
       </div>

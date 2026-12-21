@@ -1077,6 +1077,9 @@ for route in \
     xuong-remix/trang-thai \
     courses \
     courses/chuong-trinh \
+    courses/quyen-hoc \
+    tim-kiem/nhanh?q=css \
+    admin/quyen-khoa-hoc \
     courses/nodejs/suggestions \
     admin/course-suggestions \
     hub/folders \

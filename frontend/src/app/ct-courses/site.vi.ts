@@ -215,13 +215,13 @@ export const CTCOURSES_VI: AppSite = {
   ],
   pro: {
     ten: 'CT Courses Pro',
-    moTa: 'Học miễn phí mỗi ngày — Pro mở khoá toàn bộ và nâng giới hạn AI',
+    haiGia: true,
+    moTa: 'Khoá học mở miễn phí khi có tài khoản — Pro nâng giới hạn AI và mở các tính năng AI chuyên sâu',
     gia: '49.000 ₫/tháng hoặc 399.000 ₫/năm tại Việt Nam (giá chính xác theo khu vực hiện trong app). Người mới có 7 ngày dùng thử.',
     ghiChu:
       'Thuê bao tự gia hạn qua Apple. Phí tính vào tài khoản Apple khi xác nhận mua và tự gia hạn trừ khi tắt ít nhất 24 giờ trước khi hết kỳ. Quản lý hoặc huỷ trong Cài đặt › Apple ID › Gói đăng ký. Một gói Pro dùng chung trên cuongthai.com và các app CuongThai. Các lượt AI có giới hạn sử dụng hợp lý để chống lạm dụng.',
     bang: [
-      { muc: 'Academy, khoá học, lộ trình (phần mở miễn phí)', free: '✓', pro: '✓' },
-      { muc: 'Toàn bộ bài học, đề luyện và lộ trình', free: '—', pro: '✓' },
+      { muc: 'Academy, khoá học, lộ trình (khi có tài khoản)', free: '✓', pro: '✓' },
       { muc: 'Code Lab: chạy thử, nộp, kết quả từng ca kiểm thử', free: '✓', pro: '✓' },
       { muc: 'Hỏi CuongMini', free: 'Có giới hạn', pro: 'Nhiều hơn, model mạnh hơn, gửi kèm ảnh/tệp' },
       { muc: 'AI chấm bài thi thực hành, Code Lab, giải thích từng câu', free: '—', pro: '✓' },
@@ -262,14 +262,14 @@ export const CTCOURSES_VI: AppSite = {
     },
   ],
   hoiDap: [
-    { nhom: 'Chung', hoi: 'CT Courses có miễn phí không?', dap: 'Có. Tải và học miễn phí phần mở của Academy, khoá học, lộ trình và Code Lab. Gói Pro mở khoá toàn bộ bài học, đề luyện và nâng giới hạn các tính năng AI.', dapChuaCo: 'Khi phát hành, app tải và học miễn phí phần mở của Academy, khoá học, lộ trình và Code Lab; gói Pro mở khoá toàn bộ bài học, đề luyện và nâng giới hạn các tính năng AI. Hiện bạn học được ngay trên cuongthai.com.' },
+    { nhom: 'Chung', hoi: 'CT Courses có miễn phí không?', dap: 'Có. Tải app và học Academy, khoá học, lộ trình, Code Lab miễn phí khi có tài khoản. Gói Pro nâng giới hạn AI và mở các tính năng AI chuyên sâu.', dapChuaCo: 'Khi phát hành, app tải miễn phí; Academy, khoá học, lộ trình và Code Lab học miễn phí khi có tài khoản; gói Pro nâng giới hạn AI và mở các tính năng AI chuyên sâu. Hiện bạn học được ngay trên cuongthai.com.' },
     { nhom: 'Chung', hoi: 'Học trên web và trên app có chung tiến độ không?', dap: 'Có. Đăng nhập cùng tài khoản cuongthai.com: tiến độ, ghi chú và gói Pro dùng chung giữa web và app.' },
     { nhom: 'Chung', hoi: 'App có trên Android không?', dap: 'Hiện chỉ có trên iPhone và iPad. Trên máy khác, bạn học ở cuongthai.com bằng cùng tài khoản.', dapChuaCo: 'Bản đầu tiên chỉ dành cho iPhone và iPad. Trên máy khác, bạn học ở cuongthai.com bằng cùng tài khoản.' },
     { nhom: 'Học', hoi: 'Mới bắt đầu học lập trình nên học gì trước?', dap: 'Mở Chương trình đào tạo và học theo thứ tự từ kỳ 1, hoặc chọn một lộ trình nghề (Frontend, Backend…) rồi đi từng chặng.' },
     { nhom: 'Học', hoi: 'Code Lab chấm thế nào?', dap: 'Đề có máy chấm đi kèm các ca kiểm thử. Chạy thử để xem kết quả từng ca; nộp bài thì chấm thêm ca ẩn (không lộ đáp án). Gợi ý và lời giải mở khi bạn cần. Đề chưa có máy chấm thì bạn tự đối chiếu với lời giải.' },
     { nhom: 'Học', hoi: 'Đề trong Phòng thi là đề gì?', dap: 'Đề luyện theo môn, soạn theo cấu trúc bài thi: trắc nghiệm, thực hành, viết, nói. Làm có đồng hồ, xem lại lời giải và thảo luận sau khi nộp.' },
     { nhom: 'CuongMini', hoi: 'CuongMini là gì?', dap: 'Trợ lý AI học tập của app: giải thích bài, đọc code, gỡ lỗi, lên kế hoạch ôn thi, đọc ảnh và PDF bạn gửi. Câu trả lời của AI có thể sai — hãy đối chiếu khi cần.' },
-    { nhom: 'Pro & thanh toán', hoi: 'Giá Pro bao nhiêu?', dap: 'Tại Việt Nam: 49.000 ₫/tháng hoặc 399.000 ₫/năm. Giá chính xác theo khu vực hiện trong app. Người mới có 7 ngày dùng thử.' },
+    { nhom: 'Pro & thanh toán', hoi: 'Giá Pro bao nhiêu?', dap: 'Giá trong app (tại Việt Nam): 49.000 ₫/tháng hoặc 399.000 ₫/năm; giá chính xác theo khu vực hiện trong app, người mới có 7 ngày dùng thử. Giá trên web: xem ở cuongthai.com/pro. Mua ở đâu thì theo giá ở đó, quyền Pro dùng chung.' },
     { nhom: 'Pro & thanh toán', hoi: 'Đã có Pro trên web, vào app có Pro không?', dap: 'Có. Pro là một gói dùng chung cho cuongthai.com và các app CuongThai — đăng nhập cùng tài khoản là dùng được.' },
     { nhom: 'Pro & thanh toán', hoi: 'Huỷ Pro thế nào?', dap: 'Cài đặt › Apple ID › Gói đăng ký › CT Courses › Huỷ. Tắt ít nhất 24 giờ trước khi hết kỳ để không bị gia hạn.' },
     { nhom: 'Pro & thanh toán', hoi: 'Đổi máy có mất Pro không?', dap: 'Không. Mở màn Pro và chọn Khôi phục giao dịch bằng cùng Apple ID.' },

@@ -231,7 +231,11 @@ api.interceptors.response.use(
       original._retried = true;
       const kq = await lamMoiPhien();
       if (kq === 'ok') return api(original);
-      if (kq === 'het') void xuLyHetPhien();
+      if (kq === 'het') {
+        void xuLyHetPhien();
+        // Trang khoá học là trang CÔNG KHAI: cookie chết đã được /api/auth/refresh xoá ⇒ đọc lại như khách, không để trang trống.
+        if (original.method?.toLowerCase() === 'get' && url.startsWith('/courses/')) return api(original);
+      }
     }
     return Promise.reject(error);
   }
@@ -2087,6 +2091,9 @@ export const coursesApi = {
     academy?: string; // 'fpt' → only FPTU Academy courses; omit → only GENERAL
     gon?: 1; // danh sách luôn gọn (không có `sections`); cờ này còn cho cache công khai + isEnrolled = có dòng ghi danh
   }) => api.get('/courses', { params }),
+
+  /** Hiện khoá nào miễn phí / cần Pro — cấu hình ở /admin/quyen-khoa-hoc. */
+  quyenHoc: () => api.get<{ data: { proMoThemKhoa: boolean } }>('/courses/quyen-hoc'),
 
   // Report a lesson's measured video duration (0-fill only, server-side).
   // `track` bắt buộc đúng track mặc định của bài — xem chú thích ở máy chủ.

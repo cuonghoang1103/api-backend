@@ -40,7 +40,7 @@ describe('Luật học thử — ma trận quyền', { skip: !RUN }, () => {
       headers: { 'Content-Type': 'application/json', ...(t ? { Authorization: `Bearer ${t}` } : {}) },
       body: body ? JSON.stringify(body) : undefined,
     });
-    return { status: res.status, body: (await res.json().catch(() => ({}))) as any };
+    return { status: res.status, cache: res.headers.get('cache-control') ?? '', body: (await res.json().catch(() => ({}))) as any };
   };
   const C = '/api/v1/courses';
 
@@ -231,6 +231,50 @@ describe('Luật học thử — ma trận quyền', { skip: !RUN }, () => {
       }
       assert.equal((await call(`${C}/${k.slug}`, 'admin')).status, 200);
       assert.equal((await call(`${C}/${k.id}/lessons/${k.kin}`, 'admin')).status, 200);
+    }
+  });
+
+  it('WEB-42: DANH SÁCH khoá (mọi biến thể × mọi người) không bao giờ mang thân bài, không có khoá nháp / ADMIN_ONLY', async () => {
+    const an = [khoa.rieng!.id, khoa.nhap!.id];
+    for (const q of ['', '&gon=1']) for (const ai of ['khach', 'thuong', 'ghiDanhFree', 'daMua', 'pro', 'admin'] as const) {
+      const r = await call(`${C}?academy=1&size=50&keyword=${tag}${q}`, ai);
+      assert.equal(r.status, 200);
+      const ten = `${ai}${q}`;
+      assert.ok(r.body.data.length >= 3, ten);
+      assert.ok(!r.body.data.some((c: any) => an.includes(c.id)), `${ten}: lộ khoá ẩn`);
+      khongLo(r.body, ten);
+      assert.doesNotMatch(JSON.stringify(r.body), /CONG-KHAI|"(content|lessons|sections|details|videoTracks|quizData|assignments|documents)":/, ten);
+      // Nhãn quyền theo chế độ đang hiệu lực.
+      const theo = Object.fromEntries(r.body.data.map((c: any) => [c.id, c]));
+      assert.deepEqual([khoa.free, khoa.paid, khoa.code].map((k) => theo[k!.id].accessType), ['FREE', 'PAID', 'CODE'], ten);
+      assert.deepEqual([theo[khoa.free!.id].isFree, theo[khoa.paid!.id].price], [true, 100000], ten);
+      if (ai === 'khach') assert.doesNotMatch(r.cache, /private/); else assert.match(r.cache, /no-store/, ten);
+      // Mặc định: isEnrolled = VÀO HỌC ĐƯỢC, trùng với trang chi tiết (ghi danh FREE sót lại không mở khoá trả phí).
+      if (!q) for (const ma of ['free', 'paid', 'code'] as const) {
+        assert.equal(theo[khoa[ma]!.id].isEnrolled, QUYEN[ma][ai], `${ten} ${ma}`);
+        assert.equal((await call(`${C}/${khoa[ma]!.slug}?gon=1`, ai)).body.data.isEnrolled, QUYEN[ma][ai], `chi tiết ${ten} ${ma}`);
+      }
+    }
+  });
+
+  it('bản gọn của admin có khoá nháp ⇒ không cho tầng cache chung giữ', async () => {
+    const p = `${C}/semester/${semesterId}?includeDraft=true&gon=1`;
+    const ad = await call(p, 'admin');
+    assert.ok(ad.body.data.some((c: any) => c.id === khoa.nhap!.id));
+    assert.match(ad.cache, /private, no-store/);
+    assert.match((await call(p)).cache, /public/);
+  });
+
+  it('thời lượng: màn soạn của admin nhận số GỐC, nơi khác nhận số đã lọc', async () => {
+    const k = khoa.code!;
+    await prisma.lesson.update({ where: { id: k.thu2 }, data: { videoDurationSeconds: 15574 } });
+    await prisma.lessonDetail.update({ where: { lessonId: k.thu2 }, data: { videoUrlVi: 'https://x.test/b.mp4', videoPlatformVi: 'DIRECT', defaultVideoTrack: 'VI' } });
+    const lay = (r: any) => r.body.data.sections.flatMap((s: any) => s.lessons).find((l: any) => l.id === k.thu2);
+    const soan = await call(`${C}/admin/${k.id}`, 'admin');
+    assert.equal(lay(soan).videoDurationSeconds, 15574);
+    for (const ai of ['khach', 'admin'] as const) {
+      const l = lay(await call(`${C}/${k.slug}?gon=1`, ai));
+      assert.deepEqual([l.videoDurationSeconds, l.coVideo], [0, true], ai);
     }
   });
 

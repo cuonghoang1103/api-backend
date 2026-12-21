@@ -36,10 +36,16 @@ export async function POST(request: NextRequest) {
     });
 
     if (!res.ok) {
-      return NextResponse.json(
-        { success: false, message: "Session expired. Please log in again." },
-        { status: 401 }
+      // Chỉ 401/403 là phiên CHẾT THẬT (lib/hetPhien.ts › lamMoiPhien đăng xuất người dùng). 429/5xx là trục trặc tạm —
+      // trước 22/12/2026 cũng trả 401 ⇒ backend hụt một nhịp là người đang học bị đá ra trang đăng nhập.
+      const chet = res.status === 401 || res.status === 403;
+      const tra = NextResponse.json(
+        { success: false, message: chet ? "Session expired. Please log in again." : "Could not refresh the session right now." },
+        { status: chet ? 401 : 503 }
       );
+      // Cookie chết mà để lại thì mọi trang khoá học công khai trả 401 (optionalAuthConHan) ⇒ xoá để người này là khách bình thường.
+      if (chet) tra.cookies.set("backend_token", "", { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: 0, path: "/" });
+      return tra;
     }
 
     const data = await res.json();

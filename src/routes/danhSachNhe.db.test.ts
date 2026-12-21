@@ -53,7 +53,8 @@ describe('Danh sách khoá + dự án: nhẹ mà không hỏng app đã phát h�
         ...chung, slug: `${tag}-mienphi`, title: `Free ${tag}`, accessType: 'FREE', isFree: true, price: 0, avgRating: 4.5,
         totalLessons: 2, totalDurationSeconds: 120,
         sections: { create: [{ title: 'C1', lessons: { create: [
-          { title: 'B1', isPublished: true, isFreePreview: true, content: 'NOI-DUNG-BAI' },
+          // Có video ⇒ "có nội dung thật" ⇒ là bài học thử (services/course/hocThu.ts), khách đọc được.
+          { title: 'B1', isPublished: true, isFreePreview: true, content: 'NOI-DUNG-BAI', videoUrl: 'https://youtu.be/abc' },
           { title: 'B2', isPublished: true, content: 'NOI-DUNG-BAI' },
         ] } }] },
       },

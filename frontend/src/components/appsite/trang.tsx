@@ -4,6 +4,8 @@ import KhoiVideoHauTruong from '@/components/video/KhoiVideoHauTruong';
 import { Check, Mail, Minus } from 'lucide-react';
 import type { AppSite } from './types';
 import { chuApp } from './chu';
+import { layGiaWeb } from './giaWeb';
+import { CHU_HAI_GIA } from '@/lib/giaPro';
 import { theoPhatHanh } from './phatHanh';
 import { layThongTinStore } from './store';
 import { AnhMay, KhoiTai, NutXem, TieuDeMuc } from './ui';
@@ -123,7 +125,7 @@ export async function TrangChuApp({ site: goc }: { site: AppSite }) {
           <div>
             <span className={s.nhanMuc}>{site.pro.ten}</span>
             <h2>{site.pro.moTa}</h2>
-            <p>{site.pro.gia}</p>
+            <p>{site.pro.haiGia ? `${CHU_HAI_GIA[site.nn ?? 'vi'].app}: ` : ''}{site.pro.gia}</p>
             <NutXem href={`${site.goc}/pro`}>{t.soSanh(site.pro.ten)}</NutXem>
           </div>
           {site.gau && <LinhVat cam="love" size={120} />}
@@ -248,12 +250,14 @@ export async function ProApp({ site }: { site: AppSite }) {
   const p = site.pro;
   if (!p) return null;
   const t = chuApp(site);
+  const g = CHU_HAI_GIA[site.nn ?? 'vi'];
+  const giaWeb = p.haiGia ? await layGiaWeb() : [];
   const o = (v: string) =>
     v === '✓' ? <Check size={16} aria-label={t.co} className={s.co} /> : v === '—' ? <Minus size={16} aria-label={t.khong} className={s.khong} /> : v;
   return (
     <>
       <div className={s.haiCot}>
-        <TieuDeMuc nhan={p.ten} tieuDe={p.moTa} moTa={p.gia} />
+        <TieuDeMuc nhan={p.ten} tieuDe={p.moTa} moTa={p.haiGia ? undefined : p.gia} />
         {site.gau && <LinhVat cam="love" size={140} />}
       </div>
       <div className={s.bangKhung}>
@@ -276,6 +280,16 @@ export async function ProApp({ site }: { site: AppSite }) {
           </tbody>
         </table>
       </div>
+      {p.haiGia && (
+        <p className={s.ghiChu}>
+          <b>{g.web}:</b> {giaWeb.length > 0 && `${giaWeb.map((x) => `${g.thang(x.thang)} ${x.gia}`).join(' · ')}. `}
+          <Link href="/pro">{g.xemWeb}</Link>
+          <br />
+          <b>{g.app}:</b> {p.gia}
+          <br />
+          {g.giaiThich}
+        </p>
+      )}
       <p className={s.ghiChu}>{p.ghiChu}</p>
       <KhoiTai site={site} st={st} />
     </>

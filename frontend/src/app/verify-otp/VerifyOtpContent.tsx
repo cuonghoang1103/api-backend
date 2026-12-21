@@ -104,7 +104,7 @@ export function VerifyOtpContent() {
   };
 
   return (
-    <div className="min-h-screen bg-darkbg flex items-center justify-center px-4 py-8">
+    <div className="min-h-screen bg-[var(--bg-primary)] flex items-center justify-center px-4 py-8">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-indigo/10 rounded-full blur-[150px]" />
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-violet/10 rounded-full blur-[150px]" />
@@ -113,7 +113,7 @@ export function VerifyOtpContent() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="relative w-full max-w-md bg-darkcard border border-darkborder rounded-2xl p-8 text-center"
+        className="relative w-full max-w-md bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-8 text-center"
       >
         {status === 'otp-form' && (
           <>
@@ -123,7 +123,7 @@ export function VerifyOtpContent() {
               transition={{ type: 'spring', delay: 0.1 }}
               className="w-16 h-16 mx-auto mb-4 rounded-full bg-neon-violet/10 flex items-center justify-center"
             >
-              <Mail className="w-8 h-8 text-neon-violet" />
+              <Mail className="w-8 h-8 text-tone-violet" />
             </motion.div>
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Xác thực email
@@ -131,7 +131,7 @@ export function VerifyOtpContent() {
             <p className="text-text-secondary mb-2">
               Nhập mã 6 số đã được gửi đến
             </p>
-            <p className="text-neon-violet font-medium mb-6 break-all">{email || '(đang tải email...)'}</p>
+            <p className="text-tone-violet font-medium mb-6 break-all">{email || '(đang tải email...)'}</p>
 
             <OtpInput
               length={6}
@@ -149,13 +149,13 @@ export function VerifyOtpContent() {
               </div>
             )}
 
-            <div className="mt-6 pt-6 border-t border-darkborder">
+            <div className="mt-6 pt-6 border-t border-[var(--border-color)]">
               <p className="text-text-muted text-sm mb-3">Không nhận được mã?</p>
               <button
                 type="button"
                 onClick={handleResend}
                 disabled={countdown > 0 || resendCount >= 3}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm text-neon-violet hover:text-neon-indigo transition-colors disabled:text-text-muted disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm text-tone-violet hover:text-tone-violet transition-colors disabled:text-text-muted disabled:cursor-not-allowed"
               >
                 {countdown > 0 ? (
                   <>
@@ -180,7 +180,7 @@ export function VerifyOtpContent() {
 
         {status === 'resending' && (
           <>
-            <Loader2 className="w-12 h-12 mx-auto text-neon-violet animate-spin mb-4" />
+            <Loader2 className="w-12 h-12 mx-auto text-tone-violet animate-spin mb-4" />
             <h2 className="text-xl font-heading font-bold text-text-primary mb-2">
               Đang gửi mã mới...
             </h2>
@@ -191,7 +191,7 @@ export function VerifyOtpContent() {
         {status === 'resent' && (
           <>
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/10 flex items-center justify-center">
-              <CheckCircle2 className="w-8 h-8 text-green-500" />
+              <CheckCircle2 className="w-8 h-8 text-tone-green" />
             </div>
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Mã mới đã được gửi
@@ -216,7 +216,7 @@ export function VerifyOtpContent() {
               transition={{ type: 'spring' }}
               className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/10 flex items-center justify-center"
             >
-              <CheckCircle2 className="w-8 h-8 text-green-500" />
+              <CheckCircle2 className="w-8 h-8 text-tone-green" />
             </motion.div>
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Xác thực thành công!
@@ -239,7 +239,7 @@ export function VerifyOtpContent() {
         {status === 'error' && (
           <>
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-red-500/10 flex items-center justify-center">
-              <XCircle className="w-8 h-8 text-red-500" />
+              <XCircle className="w-8 h-8 text-tone-red" />
             </div>
             <h2 className="text-2xl font-heading font-bold text-text-primary mb-2">
               Xác thực thất bại
@@ -256,7 +256,7 @@ export function VerifyOtpContent() {
               )}
               <Link
                 href="/register"
-                className="block w-full py-3 rounded-xl border border-darkborder text-text-secondary hover:bg-white/5 transition-colors"
+                className="block w-full py-3 rounded-xl border border-[var(--border-color)] text-text-secondary hover:bg-[var(--bg-surface-hover)] transition-colors"
               >
                 Đăng ký lại
               </Link>
@@ -266,7 +266,7 @@ export function VerifyOtpContent() {
 
         {status === 'verifying' && (
           <>
-            <Loader2 className="w-12 h-12 mx-auto text-neon-violet animate-spin mb-4" />
+            <Loader2 className="w-12 h-12 mx-auto text-tone-violet animate-spin mb-4" />
             <h2 className="text-xl font-heading font-bold text-text-primary mb-2">
               Đang xác thực...
             </h2>

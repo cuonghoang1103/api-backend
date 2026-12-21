@@ -78,6 +78,8 @@ export interface AppSite {
     moTa: string;
     gia: string;
     ghiChu: string;
+    /** Hiện hai dòng "Giá trên web" (đọc từ /pro/plans) và "Giá trong app" thay cho một dòng giá. */
+    haiGia?: boolean;
     bang: DongSoSanh[];
   };
   congDong: {

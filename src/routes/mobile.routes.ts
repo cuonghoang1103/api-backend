@@ -1,4 +1,5 @@
 import { cauHinhQuyen, truongQuyen } from '../services/course/cheDoQuyen.js';
+import { tongGiayTinTheoKhoa } from '../services/course/thoiLuongVideo.js';
 import { Router, type Response } from 'express';
 import { prisma } from '../config/database.js';
 import type { ApiResponse } from '../types/index.js';
@@ -27,7 +28,6 @@ router.get('/home', async (req, res: Response<ApiResponse>, next) => {
           accessType: true,
           semesterId: true,
           totalLessons: true,
-          totalDurationSeconds: true,
           avgRating: true,
           instructor: { select: { username: true, avatarUrl: true } },
           semester: { select: { name: true, code: true } },
@@ -70,7 +70,7 @@ router.get('/home', async (req, res: Response<ApiResponse>, next) => {
     ]);
 
     // Serialize courses
-    const cfg = await cauHinhQuyen();
+    const [cfg, giay] = await Promise.all([cauHinhQuyen(), tongGiayTinTheoKhoa(featuredCourses.map((c) => c.id))]);
     const courses = featuredCourses.map((c) => ({
       id: c.id,
       title: c.title,
@@ -79,7 +79,7 @@ router.get('/home', async (req, res: Response<ApiResponse>, next) => {
       thumbnailUrl: c.thumbnailUrl,
       ...truongQuyen(c, cfg),
       totalLessons: c.totalLessons,
-      totalDurationSeconds: c.totalDurationSeconds,
+      totalDurationSeconds: giay.get(c.id) ?? 0,
       avgRating: Number(c.avgRating),
       instructorName: c.instructor?.username,
       instructorAvatar: c.instructor?.avatarUrl,
@@ -183,17 +183,16 @@ router.get('/semester/:id/courses', async (req, res: Response<ApiResponse>, next
         price: true,
         isFree: true,
         accessType: true,
-          semesterId: true,
+        semesterId: true,
         level: true,
         totalLessons: true,
-        totalDurationSeconds: true,
         avgRating: true,
         totalStudents: true,
         instructor: { select: { username: true, avatarUrl: true } },
       },
     });
 
-    const cfg = await cauHinhQuyen();
+    const [cfg, giay] = await Promise.all([cauHinhQuyen(), tongGiayTinTheoKhoa(courses.map((c) => c.id))]);
     const result = courses.map((c) => ({
       id: c.id,
       title: c.title,
@@ -203,7 +202,7 @@ router.get('/semester/:id/courses', async (req, res: Response<ApiResponse>, next
       ...truongQuyen(c, cfg),
       level: c.level,
       totalLessons: c.totalLessons,
-      totalDurationSeconds: c.totalDurationSeconds,
+      totalDurationSeconds: giay.get(c.id) ?? 0,
       avgRating: Number(c.avgRating),
       totalStudents: c.totalStudents,
       instructorName: c.instructor?.username,

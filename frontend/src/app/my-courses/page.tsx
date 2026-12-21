@@ -10,11 +10,28 @@ import { BookOpen, Loader2, Search } from 'lucide-react';
 import { coursesApi } from '@/lib/api';
 import MyCourseCard from '@/components/academy/MyCourseCard';
 import type { Enrollment } from '@/types';
+import { useTranslation } from '@/context/LocaleContext';
+import { pickLang } from '@/lib/utils';
+
+const CHU = {
+  en: {
+    tieuDe: 'My learning', mo: 'Track your enrolled courses and continue learning', tong: 'Total courses', dang: 'In progress', xong: 'Completed', tatCa: 'All',
+    tim: 'Search my courses…', dangTai: 'Loading', loi: 'Could not load your courses. Please try again.', thuLai: 'Try again', trong: 'No courses found',
+    trongLoc: 'No courses match this filter', trongTim: 'No courses match your search', chuaGhi: 'You haven’t enrolled in any courses yet', xemKhoa: 'Browse courses',
+  },
+  vi: {
+    tieuDe: 'Khoá học của tôi', mo: 'Theo dõi các khoá đã ghi danh và học tiếp', tong: 'Tổng số khoá', dang: 'Đang học', xong: 'Đã xong', tatCa: 'Tất cả',
+    tim: 'Tìm trong khoá của tôi…', dangTai: 'Đang tải', loi: 'Chưa tải được danh sách khoá. Bạn thử lại nhé.', thuLai: 'Thử lại', trong: 'Chưa có khoá nào ở đây',
+    trongLoc: 'Không có khoá nào khớp bộ lọc này', trongTim: 'Không có khoá nào khớp từ bạn tìm', chuaGhi: 'Bạn chưa ghi danh khoá nào', xemKhoa: 'Xem các khoá học',
+  },
+};
 
 export default function MyCoursesPage() {
   const { data: session, status } = useSession();
   const { isAuthenticated: isBackendAuth, isLoading: isBackendLoading } = useAuthStore();
   const router = useRouter();
+  const { locale } = useTranslation();
+  const t = CHU[locale];
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
   const [loading, setLoading] = useState(true);
   /** Tải hỏng ≠ chưa ghi danh khoá nào: không được in số 0 hay "You haven't enrolled". */
@@ -86,7 +103,7 @@ export default function MyCoursesPage() {
     if (filter === 'completed') return e.progressPercent === 100;
     return true;
   }).filter(e =>
-    !search || e.courseTitle.toLowerCase().includes(search.toLowerCase())
+    !search || pickLang(e.courseTitle, locale).toLowerCase().includes(search.toLowerCase())
   );
 
   const stats = {
@@ -96,7 +113,7 @@ export default function MyCoursesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-darkbg pt-20">
+    <div className="min-h-screen bg-[var(--bg-primary)] pt-20">
       {/* Hero */}
       <section className="relative py-12 overflow-hidden">
         <div className="absolute inset-0">
@@ -110,9 +127,9 @@ export default function MyCoursesPage() {
             transition={{ duration: 0.5 }}
           >
             <h1 className="text-3xl md:text-4xl font-heading font-bold text-text-primary mb-2">
-              My Learning
+              {t.tieuDe}
             </h1>
-            <p className="text-text-secondary">Track your enrolled courses and continue learning</p>
+            <p className="text-text-secondary">{t.mo}</p>
           </motion.div>
         </div>
       </section>
@@ -121,19 +138,19 @@ export default function MyCoursesPage() {
         {/* Stats */}
         <div className="grid grid-cols-1 gap-4 mb-8 sm:grid-cols-3">
           {[
-            { label: 'Total Courses', value: stats.total, color: 'text-neon-violet' },
-            { label: 'In Progress', value: stats.inProgress, color: 'text-yellow-400' },
-            { label: 'Completed', value: stats.completed, color: 'text-green-400' },
+            { label: t.tong, value: stats.total, color: 'text-tone-violet' },
+            { label: t.dang, value: stats.inProgress, color: 'text-tone-yellow' },
+            { label: t.xong, value: stats.completed, color: 'text-tone-green' },
           ].map((stat) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="bg-darkcard border border-darkborder rounded-2xl p-4 text-center"
+              className="bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl p-4 text-center"
             >
               {loading ? (
-                <span className="ct-skel mx-auto block h-8 w-12 rounded-lg" aria-label="Loading" />
+                <span className="ct-skel mx-auto block h-8 w-12 rounded-lg" aria-label={t.dangTai} />
               ) : (
                 <p className={`text-2xl font-heading font-bold ${stat.color}`}>{loiTai ? '—' : stat.value}</p>
               )}
@@ -150,8 +167,9 @@ export default function MyCoursesPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search my courses..."
-              className="w-full pl-10 pr-4 py-2.5 bg-darkcard border border-darkborder rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
+              placeholder={t.tim}
+              aria-label={t.tim}
+              className="w-full pl-10 pr-4 py-2.5 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-xl text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-neon-violet/50"
             />
           </div>
           <div className="flex gap-2">
@@ -161,11 +179,11 @@ export default function MyCoursesPage() {
                 onClick={() => setFilter(f)}
                 className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all ${
                   filter === f
-                    ? 'bg-neon-violet/20 border-neon-violet text-neon-violet'
-                    : 'bg-darkcard border-darkborder text-text-secondary hover:border-neon-violet/30'
+                    ? 'bg-neon-violet/20 border-neon-violet text-tone-violet'
+                    : 'bg-[var(--bg-card)] border-[var(--border-color)] text-text-secondary hover:border-neon-violet/30'
                 }`}
               >
-                {f === 'all' ? 'All' : f === 'in_progress' ? 'In Progress' : 'Completed'}
+                {f === 'all' ? t.tatCa : f === 'in_progress' ? t.dang : t.xong}
               </button>
             ))}
           </div>
@@ -174,31 +192,31 @@ export default function MyCoursesPage() {
         {/* Course grid */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="w-8 h-8 animate-spin text-neon-violet" />
+            <Loader2 className="w-8 h-8 animate-spin text-tone-violet" />
           </div>
         ) : loiTai ? (
           <div className="text-center py-20" role="alert">
-            <p className="text-text-secondary mb-6">Could not load your courses. Please try again.</p>
-            <button type="button" onClick={loadEnrollments} className="px-6 py-3 rounded-xl border border-darkborder text-text-primary font-medium hover:border-neon-violet/50">
-              Try again
+            <p className="text-text-secondary mb-6">{t.loi}</p>
+            <button type="button" onClick={loadEnrollments} className="px-6 py-3 rounded-xl border border-[var(--border-color)] text-text-primary font-medium hover:border-neon-violet/50">
+              {t.thuLai}
             </button>
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20">
             <BookOpen className="w-16 h-16 text-text-muted/30 mx-auto mb-4" />
-            <h3 className="text-xl font-heading font-bold text-text-primary mb-2">No courses found</h3>
+            <h3 className="text-xl font-heading font-bold text-text-primary mb-2">{t.trong}</h3>
             <p className="text-text-muted mb-6">{
               filter !== 'all'
-                ? 'No courses match this filter'
+                ? t.trongLoc
                 : search
-                ? 'No courses match your search'
-                : 'You haven\'t enrolled in any courses yet'
+                ? t.trongTim
+                : t.chuaGhi
             }</p>
             <Link
               href="/academy"
               className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-medium rounded-xl hover:opacity-90 transition-opacity"
             >
-              Browse Courses
+              {t.xemKhoa}
             </Link>
           </div>
         ) : (

@@ -469,6 +469,8 @@ async function serializeCourse(
   // empty field and a subsequent save wipes the uploaded video. Students
   // still get the redacted URL + a signed one at play time.
   const isAdminView = Boolean(options?.includeDraftLessons);
+  // MÀN SOẠN (/courses/admin/*, không có userId) nhận thời lượng GỐC: trả số đã lọc thì lần lưu bài kế tiếp ghi đè 0 vào cột.
+  const manSoan = isAdminView && !options?.userId;
   const hocThu = await baiHocThuCuaKhoa(courseId); // luật duy nhất: services/course/hocThu.ts
 
   const totalPublishedLessons = course.sections.reduce(
@@ -554,7 +556,7 @@ async function serializeCourse(
           slug: lesson.slug,
           description: lesson.description,
           lessonType: lesson.lessonType,
-          videoDurationSeconds: giayTin(lesson),
+          videoDurationSeconds: manSoan ? lesson.videoDurationSeconds : giayTin(lesson),
           coVideo: coVideo(lesson),
           thumbnailUrl: lesson.thumbnailUrl,
           // Màn soạn của admin nhận cờ GỐC trong CSDL (lưu lại không được làm đổi dữ liệu); mọi nơi khác theo luật học thử.
@@ -695,13 +697,14 @@ const CHON_THE_KHOA = {
 type HangTheKhoa = Prisma.CourseGetPayload<{ select: typeof CHON_THE_KHOA }>;
 
 /** Một thẻ khoá trong `GET /courses` — cùng tên trường với `serializeCourse`, bỏ phần nội dung. */
-export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean, cfg: CauHinhQuyen) {
+export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean, cfg: CauHinhQuyen, giay: number) {
   const { _count, category, instructor, semester, avgRating, ...con } = c;
   return {
     ...con,
     // Giá + nhãn miễn phí/Pro/trả phí theo chế độ ĐANG HIỆU LỰC (admin đặt), đè ba cột CSDL.
     // ⚠️ Số phải là Number (truongQuyen đã đổi) — Decimal ra JSON là CHUỖI, app iOS khai Double ⇒ giải mã hỏng câm.
     ...truongQuyen(c, cfg),
+    totalDurationSeconds: giay, // cột của khoá cộng từ số sai (WEB-30) — 0 thì thẻ khoá ẩn giờ
     avgRating: Number(avgRating),
     // Đếm thật, không lấy cột `totalStudents` — cột đó trôi vì không phải lối ghi danh nào cũng cộng vào.
     totalStudents: _count.enrollments,
@@ -808,14 +811,17 @@ router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
       prisma.course.count({ where }),
     ]);
     const cfg = await cauHinhQuyen();
-    const vaoHocDuoc = await khoaVaoHocDuoc(req.userId, danhSach, gon, cfg);
+    const [vaoHocDuoc, giay] = await Promise.all([
+      khoaVaoHocDuoc(req.userId, danhSach, gon, cfg),
+      tongGiayTinTheoKhoa(danhSach.map((c) => c.id)),
+    ]);
 
     // Có người đăng nhập ⇒ phản hồi mang isEnrolled riêng của họ ⇒ KHÔNG cho tầng cache chung giữ (22/10/2026).
     if (req.userId) res.set('Cache-Control', 'private, no-store');
     else if (gon) res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
     res.json({
       success: true,
-      data: danhSach.map((c) => dongGoiTheKhoa(c, vaoHocDuoc.has(c.id), cfg)),
+      data: danhSach.map((c) => dongGoiTheKhoa(c, vaoHocDuoc.has(c.id), cfg, giay.get(c.id) ?? 0)),
       pagination: { page: Number(page), limit: Number(size), total, totalPages: Math.ceil(total / Number(size)) },
     });
   } catch (error) { next(error); }

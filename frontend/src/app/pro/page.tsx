@@ -34,11 +34,12 @@ import { MusicNotes as PhMusic } from '@phosphor-icons/react/dist/csr/MusicNotes
 import { Gauge as PhGauge } from '@phosphor-icons/react/dist/csr/Gauge';
 import { SealCheck as PhSealCheck } from '@phosphor-icons/react/dist/csr/SealCheck';
 import type { Icon as PhIcon } from '@phosphor-icons/react/dist/lib/types';
-import { proApi, proBillingApi, walletApi, newIdempotencyKey, type ProPlan, type BankTransferInfo } from '@/lib/api';
+import { coursesApi, proApi, proBillingApi, walletApi, newIdempotencyKey, type ProPlan, type BankTransferInfo } from '@/lib/api';
 import { usePro } from '@/hooks/usePro';
 import { useAuthStore } from '@/store/authStore';
 import { useTranslation } from '@/context/LocaleContext';
-import { CHU_PRO, mucDangCo, nhanGoi, type ChuPro } from './chu';
+import { CHU_HAI_GIA } from '@/lib/giaPro';
+import { CHU_PRO, mucDangCo, nhanGoi, QUYEN_HIEN_TAI, quyenTuApi, type ChuPro } from './chu';
 
 const dongVN = (n: number) => `${n.toLocaleString('vi-VN')} đ`;
 
@@ -151,9 +152,6 @@ const NHOM_QUYEN: Array<{ mau: string; tone: string; icons: PhIcon[] }> = [
   { mau: 'from-indigo-500/20 to-violet-500/10', tone: '#2563EB', icons: [PhGauge, PhRobot, PhSealCheck] },
 ];
 
-/** Tổng số quyền lợi ĐANG CÓ — hiện ở hero để con số tự nói. */
-const TONG_QUYEN = CHU_PRO.vi.nhom.reduce((n, g) => n + mucDangCo(g).length, 0);
-
 export default function ProPage() {
   const { status, isPro, isLoading, refetch } = usePro();
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
@@ -164,6 +162,12 @@ export default function ProPage() {
   const [submitting, setSubmitting] = useState(false);
   const { locale } = useTranslation();
   const t = CHU_PRO[locale];
+  const gia = CHU_HAI_GIA[locale];
+  // Khoá nào cần Pro do admin đặt lúc chạy ⇒ hỏi máy chủ; lỗi mạng thì giữ mặc định an toàn (không bán thứ đang miễn phí).
+  const [quyen, setQuyen] = useState(QUYEN_HIEN_TAI);
+  useEffect(() => { coursesApi.quyenHoc().then((r) => setQuyen(quyenTuApi(r.data))).catch(() => {}); }, []);
+  /** Tổng số quyền lợi ĐANG CÓ — hiện ở hero để con số tự nói. */
+  const tongQuyen = t.nhom.reduce((n, g) => n + mucDangCo(g, quyen).length, 0);
   const soDep = (n: number) => n.toLocaleString(t.soDinhDang);
 
   // ── Mua gói Pro (13/09/2026) ──
@@ -327,7 +331,7 @@ export default function ProPage() {
             CuongThai <span className="ct-pro-chu bg-gradient-to-r from-amber-300 to-violet-300 bg-clip-text text-transparent">PRO</span>
           </h1>
           <p className="text-slate-400 mt-3 max-w-xl mx-auto">
-            {t.quyenLoi(TONG_QUYEN)}<b className="text-violet-300">AI Code</b>{t.aiCodeMoTa}
+            {t.quyenLoi(tongQuyen)}<b className="text-violet-300">AI Code</b>{t.aiCodeMoTa}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-5 text-xs text-slate-500">
             <span className="inline-flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-emerald-400" /> {t.camKet[0]}</span>
@@ -399,7 +403,7 @@ export default function ProPage() {
                 </Link>
               )}
               <div className="grid sm:grid-cols-2 gap-3">
-                {mucDangCo(g).map(({ muc: b, i }) => {
+                {mucDangCo(g, quyen).map(({ muc: b, i }) => {
                   const { icons, mau, tone } = NHOM_QUYEN[iNhom]!;
                   const Icon = icons[i]!;
                   return (
@@ -447,6 +451,14 @@ export default function ProPage() {
             {/* Thẻ gói. Con số so sánh được là GIÁ MỖI THÁNG — đó là thứ
                 duy nhất đặt bốn gói khác kỳ hạn lên cùng một thước đo, nên
                 nó được in to nhất, không phải tổng tiền. */}
+            {/* WEB-03: web và App Store có hai giá khác nhau — nói rõ, trung tính, không so sánh hộ. */}
+            <dl className="mb-4 grid gap-x-3 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
+              <dt className="font-semibold text-white">{gia.web}</dt>
+              <dd className="text-slate-400">{plans.map((p) => `${gia.thang(p.months)} ${dongVN(p.priceVnd)}`).join(' · ')}</dd>
+              <dt className="font-semibold text-white">{gia.app}</dt>
+              <dd className="text-slate-400">{gia.giaApp}</dd>
+              <dd className="text-xs text-slate-500 sm:col-span-2">{gia.giaiThich}</dd>
+            </dl>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5 pt-3">
               {plans.map((p) => {
                 const chon = chonGoi === p.code;

@@ -49,7 +49,7 @@
     {"chu":"演奏","doc":"yǎn zòu","nghia":"biểu diễn nhạc cụ","loai":"v","cap":"HSK6","nhom":"Biểu diễn & sự kiện","viDu":"他在音乐会上演奏钢琴。","viDuNghia":"Anh ấy biểu diễn piano tại buổi hòa nhạc."},
     {"chu":"演唱","doc":"yǎnchàng","nghia":"biểu diễn ca hát","loai":"v","cap":"HSK3","nhom":"Biểu diễn & sự kiện","viDu":"这位歌手今晚将在体育馆演唱。","viDuNghia":"Ca sĩ này tối nay sẽ biểu diễn tại nhà thi đấu thể thao."},
     {"chu":"现场","doc":"xiànchǎng","nghia":"địa điểm biểu diễn","loai":"n","cap":"HSK3","nhom":"Biểu diễn & sự kiện","viDu":"现场来了很多观众。","viDuNghia":"rất đông khán giả đã đến xem."},
-    {"chu":"主持人","doc":"zhǔchírén","nghia":"người dẫn chương trình","loai":"n","cap":"HSK6","nhom":"Biểu diễn & sự kiện","viDu":"主持人走上舞台。","viDuNghia":"người dẫn chương trình bước lên sân khấu."},
+    {"chu":"主持人","doc":"zhǔchírén","nghia":"người dẫn chương trình","loai":"n","cap":"HSK6","nhom":"Biểu diễn & sự kiện","viDu":"主持人走上舞台。","viDuNghia":"người dẫn chương trình bước lên sân khấu.","anh":"ai-tu-nguoi-dan-chuong-trinh-baf0"},
     {"chu":"直播","doc":"zhíbō","nghia":"phát trực tiếp","loai":"v","cap":"HSK3","nhom":"Biểu diễn & sự kiện","viDu":"演唱会正在直播。","viDuNghia":"buổi biểu diễn đang được phát trực tiếp."},
     {"chu":"鼓掌","doc":"gǔzhǎng","nghia":"vỗ tay","loai":"v","cap":"HSK5","nhom":"Biểu diễn & sự kiện","viDu":"观众一起鼓掌。","viDuNghia":"khán giả cùng vỗ tay.","anh":"clapping-hands"},
     {"chu":"演员","doc":"yǎnyuán","nghia":"diễn viên","loai":"n","cap":"HSK3","nhom":"Biểu diễn & sự kiện","viDu":"她是演员。","viDuNghia":"Cô ấy là diễn viên.","anh":"performing-arts"},

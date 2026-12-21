@@ -19,7 +19,8 @@
     "introduce myself",
     "enjoy myself"
    ],
-   "ghiChu": "\"by myself\" = một mình, tự mình."
+   "ghiChu": "\"by myself\" = một mình, tự mình.",
+   "anh": "ai-tu-chinh-toi-ban-than-toi-5462"
   },
   {
    "chu": "himself",
@@ -33,7 +34,8 @@
     "by himself",
     "hurt himself",
     "himself and others"
-   ]
+   ],
+   "anh": "ai-tu-chinh-anh-ay-ban-than-anh-ay-9b97"
   },
   {
    "chu": "herself",
@@ -47,7 +49,8 @@
     "by herself",
     "look after herself",
     "herself and others"
-   ]
+   ],
+   "anh": "ai-tu-chinh-co-ay-ban-than-co-ay-24e2"
   },
   {
    "chu": "itself",
@@ -61,7 +64,8 @@
     "by itself",
     "in itself",
     "repeat itself"
-   ]
+   ],
+   "anh": "ai-tu-chinh-no-ban-than-no-c824"
   },
   {
    "chu": "ourselves",
@@ -75,7 +79,8 @@
     "by ourselves",
     "enjoy ourselves",
     "help ourselves"
-   ]
+   ],
+   "anh": "ai-tu-chinh-chung-toi-ban-than-chung-ta-f563"
   },
   {
    "chu": "themselves",
@@ -89,7 +94,8 @@
     "by themselves",
     "among themselves",
     "enjoy themselves"
-   ]
+   ],
+   "anh": "ai-tu-chinh-ho-ban-than-ho-19a0"
   },
   {
    "chu": "mine",
@@ -103,7 +109,8 @@
     "a friend of mine",
     "is mine"
    ],
-   "ghiChu": "Không có danh từ theo sau: \"It is mine\" (không nói \"mine book\")."
+   "ghiChu": "Không có danh từ theo sau: \"It is mine\" (không nói \"mine book\").",
+   "anh": "ai-tu-cai-cua-toi-9d2a"
   },
   {
    "chu": "yours",
@@ -118,7 +125,8 @@
     "Yours sincerely",
     "Yours faithfully"
    ],
-   "ghiChu": "Kết thư trang trọng: \"Yours sincerely\" (biết tên người nhận), \"Yours faithfully\" (không biết tên)."
+   "ghiChu": "Kết thư trang trọng: \"Yours sincerely\" (biết tên người nhận), \"Yours faithfully\" (không biết tên).",
+   "anh": "ai-tu-cai-cua-ban-59f1"
   },
   {
    "chu": "hers",
@@ -132,7 +140,8 @@
     "a friend of hers",
     "is hers"
    ],
-   "ghiChu": "Không có dấu nháy: hers."
+   "ghiChu": "Không có dấu nháy: hers.",
+   "anh": "ai-tu-cai-cua-co-ay-a14a"
   },
   {
    "chu": "whose",
@@ -147,7 +156,8 @@
     "whose idea",
     "a friend whose"
    ],
-   "ghiChu": "Dễ nhầm với \"who's\" (= who is / who has)."
+   "ghiChu": "Dễ nhầm với \"who's\" (= who is / who has).",
+   "anh": "ai-tu-cua-ai-a5a5"
   },
   {
    "chu": "anybody",
@@ -161,7 +171,8 @@
     "anybody else",
     "anybody can",
     "if anybody"
-   ]
+   ],
+   "anh": "ai-tu-bat-ky-ai-56dd"
   },
   {
    "chu": "none",
@@ -176,7 +187,8 @@
     "none at all",
     "second to none"
    ],
-   "ghiChu": "none of + danh từ số nhiều/không đếm được."
+   "ghiChu": "none of + danh từ số nhiều/không đếm được.",
+   "anh": "ai-tu-khong-ai-khong-cai-nao-3b51"
   },
   {
    "chu": "either",
@@ -192,7 +204,8 @@
     "either side",
     "not … either"
    ],
-   "ghiChu": "Cuối câu phủ định dùng \"either\" thay cho \"too\": I don't like it either."
+   "ghiChu": "Cuối câu phủ định dùng \"either\" thay cho \"too\": I don't like it either.",
+   "anh": "ai-tu-mot-trong-hai-8365"
   },
   {
    "chu": "neither",
@@ -207,7 +220,8 @@
     "neither of",
     "me neither"
    ],
-   "ghiChu": "neither + danh từ số ít; đã mang nghĩa phủ định nên động từ ở khẳng định."
+   "ghiChu": "neither + danh từ số ít; đã mang nghĩa phủ định nên động từ ở khẳng định.",
+   "anh": "ai-tu-khong-cai-nao-trong-hai-0ff3"
   },
   {
    "chu": "such",
@@ -223,7 +237,8 @@
     "such … that",
     "as such"
    ],
-   "ghiChu": "such + (a) + tính từ + danh từ; so + tính từ: such a good film / so good."
+   "ghiChu": "such + (a) + tính từ + danh từ; so + tính từ: such a good film / so good.",
+   "anh": "ai-tu-nhu-the-nhu-vay-89aa"
   },
   {
    "chu": "whole",
@@ -242,7 +257,8 @@
    "hoTu": [
     "wholly (adv)"
    ],
-   "ghiChu": "\"On the whole\" = nhìn chung — dùng mở đầu kết luận."
+   "ghiChu": "\"On the whole\" = nhìn chung — dùng mở đầu kết luận.",
+   "anh": "ai-tu-toan-bo-ca-7b69"
   },
   {
    "chu": "less",
@@ -258,7 +274,8 @@
     "more or less",
     "much less"
    ],
-   "ghiChu": "less + danh từ không đếm được; fewer + danh từ đếm được (fewer cars)."
+   "ghiChu": "less + danh từ không đếm được; fewer + danh từ đếm được (fewer cars).",
+   "anh": "ai-tu-it-hon-6b85"
   },
   {
    "chu": "least",
@@ -273,7 +290,8 @@
     "the least",
     "last but not least",
     "not in the least"
-   ]
+   ],
+   "anh": "ai-tu-it-nhat-c873"
   },
   {
    "chu": "might",
@@ -289,7 +307,8 @@
     "might not",
     "might as well"
    ],
-   "ghiChu": "Dùng \"might/may\" để nói thận trọng (hedging) trong Writing."
+   "ghiChu": "Dùng \"might/may\" để nói thận trọng (hedging) trong Writing.",
+   "anh": "ai-tu-co-the-co-le-1333"
   },
   {
    "chu": "shall",
@@ -325,7 +344,8 @@
     "enable (v)",
     "unable (adj)"
    ],
-   "ghiChu": "\"be able to\" thay cho \"can\" ở các thì mà can không có (will be able to, have been able to)."
+   "ghiChu": "\"be able to\" thay cho \"can\" ở các thì mà can không có (will be able to, have been able to).",
+   "anh": "ai-tu-co-the-co-kha-nang-3fa4"
   },
   {
    "chu": "almost",
@@ -341,7 +361,8 @@
     "almost always",
     "almost never"
    ],
-   "ghiChu": "\"almost all students\" (không nói \"almost students\")."
+   "ghiChu": "\"almost all students\" (không nói \"almost students\").",
+   "anh": "ai-tu-gan-nhu-hau-nhu-7faa"
   },
   {
    "chu": "nearly",
@@ -360,7 +381,8 @@
    "hoTu": [
     "near (adj, prep)"
    ],
-   "ghiChu": "Dùng tốt khi mô tả số liệu: nearly half, nearly 40%."
+   "ghiChu": "Dùng tốt khi mô tả số liệu: nearly half, nearly 40%.",
+   "anh": "ai-tu-gan-suyt-d27e"
   },
   {
    "chu": "perhaps",
@@ -375,7 +397,8 @@
     "or perhaps",
     "perhaps because"
    ],
-   "ghiChu": "Trang trọng hơn \"maybe\" — hợp văn viết."
+   "ghiChu": "Trang trọng hơn \"maybe\" — hợp văn viết.",
+   "anh": "ai-tu-co-le-a311"
   },
   {
    "chu": "rather",
@@ -391,7 +414,8 @@
     "or rather",
     "rather difficult"
    ],
-   "ghiChu": "\"would rather + V\" = thích … hơn: I would rather stay at home."
+   "ghiChu": "\"would rather + V\" = thích … hơn: I would rather stay at home.",
+   "anh": "ai-tu-kha-hoi-b0fb"
   },
   {
    "chu": "especially",
@@ -406,7 +430,8 @@
     "especially when",
     "especially important"
    ],
-   "ghiChu": "Không đứng đầu câu trong văn viết trang trọng."
+   "ghiChu": "Không đứng đầu câu trong văn viết trang trọng.",
+   "anh": "ai-tu-dac-biet-la-nhat-la-cc52"
   },
   {
    "chu": "extremely",
@@ -423,7 +448,8 @@
    ],
    "hoTu": [
     "extreme (adj, n)"
-   ]
+   ],
+   "anh": "ai-tu-cuc-ky-vo-cung-4a4a"
   },
   {
    "chu": "definitely",
@@ -441,7 +467,8 @@
    "hoTu": [
     "definite (adj)"
    ],
-   "ghiChu": "Hay viết sai thành \"definately\"."
+   "ghiChu": "Hay viết sai thành \"definately\".",
+   "anh": "ai-tu-chac-chan-nhat-dinh-5f38"
   },
   {
    "chu": "certainly",
@@ -459,7 +486,8 @@
    "hoTu": [
     "certain (adj)",
     "certainty (n)"
-   ]
+   ],
+   "anh": "ai-tu-chac-chan-b6d0"
   },
   {
    "chu": "suddenly",
@@ -476,7 +504,8 @@
    ],
    "hoTu": [
     "sudden (adj)"
-   ]
+   ],
+   "anh": "ai-tu-dot-nhien-bat-ngo-27c2"
   },
   {
    "chu": "unfortunately",
@@ -496,7 +525,8 @@
     "fortunate (adj)",
     "fortune (n)"
    ],
-   "ghiChu": "Mở đầu lịch sự khi báo tin xấu trong email."
+   "ghiChu": "Mở đầu lịch sự khi báo tin xấu trong email.",
+   "anh": "ai-tu-that-khong-may-dang-tiec-la-b541"
   },
   {
    "chu": "mostly",
@@ -510,7 +540,8 @@
     "mostly because",
     "mostly used",
     "mostly made of"
-   ]
+   ],
+   "anh": "ai-tu-chu-yeu-phan-lon-0c50"
   },
   {
    "chu": "abroad",
@@ -526,7 +557,8 @@
     "live abroad",
     "work abroad"
    ],
-   "ghiChu": "Không dùng giới từ: go abroad (không nói \"go to abroad\")."
+   "ghiChu": "Không dùng giới từ: go abroad (không nói \"go to abroad\").",
+   "anh": "ai-tu-o-nuoc-ngoai-ra-nuoc-ngoai-d080"
   },
   {
    "chu": "alone",
@@ -542,7 +574,8 @@
     "all alone",
     "travel alone"
    ],
-   "ghiChu": "alone = một mình (trung tính); lonely = cô đơn (buồn)."
+   "ghiChu": "alone = một mình (trung tính); lonely = cô đơn (buồn).",
+   "anh": "ai-tu-mot-minh-f764"
   },
   {
    "chu": "anywhere",
@@ -556,7 +589,8 @@
     "anywhere else",
     "go anywhere",
     "anywhere in the world"
-   ]
+   ],
+   "anh": "ai-tu-bat-cu-dau-3a05"
   },
   {
    "chu": "everywhere",
@@ -570,7 +604,8 @@
     "everywhere else",
     "go everywhere",
     "look everywhere"
-   ]
+   ],
+   "anh": "ai-tu-o-khap-moi-noi-0d3d"
   },
   {
    "chu": "somewhere",
@@ -584,7 +619,8 @@
     "somewhere else",
     "somewhere near",
     "go somewhere"
-   ]
+   ],
+   "anh": "ai-tu-o-dau-do-ac49"
   },
   {
    "chu": "nowhere",
@@ -599,7 +635,8 @@
     "nowhere near",
     "out of nowhere",
     "get nowhere"
-   ]
+   ],
+   "anh": "ai-tu-khong-o-dau-ca-8115"
   },
   {
    "chu": "against",
@@ -615,7 +652,8 @@
     "be against",
     "against the wall"
    ],
-   "ghiChu": "\"for and against\" = ủng hộ và phản đối — hay gặp trong bài luận thảo luận."
+   "ghiChu": "\"for and against\" = ủng hộ và phản đối — hay gặp trong bài luận thảo luận.",
+   "anh": "ai-tu-chong-lai-phan-doi-f28d"
   },
   {
    "chu": "along",
@@ -630,7 +668,8 @@
     "along with",
     "get along",
     "all along"
-   ]
+   ],
+   "anh": "ai-tu-doc-theo-04cc"
   },
   {
    "chu": "among",
@@ -646,7 +685,8 @@
     "among others",
     "among friends"
    ],
-   "ghiChu": "among = giữa nhiều; between = giữa hai."
+   "ghiChu": "among = giữa nhiều; between = giữa hai.",
+   "anh": "ai-tu-o-giua-trong-so-ae7d"
   },
   {
    "chu": "onto",
@@ -660,7 +700,8 @@
     "get onto",
     "move onto",
     "onto the screen"
-   ]
+   ],
+   "anh": "ai-tu-len-tren-3e03"
   },
   {
    "chu": "towards",
@@ -676,7 +717,8 @@
     "move towards",
     "step towards"
    ],
-   "ghiChu": "Anh-Mỹ thường dùng \"toward\"."
+   "ghiChu": "Anh-Mỹ thường dùng \"toward\".",
+   "anh": "ai-tu-ve-phia-huong-toi-8e83"
   },
   {
    "chu": "per",
@@ -692,7 +734,8 @@
     "per cent",
     "per hour"
    ],
-   "ghiChu": "Hay gặp trong số liệu Task 1: per year, per person."
+   "ghiChu": "Hay gặp trong số liệu Task 1: per year, per person.",
+   "anh": "ai-tu-moi-cho-moi-aa03"
   },
   {
    "chu": "while",
@@ -708,7 +751,8 @@
     "after a while",
     "while others"
    ],
-   "ghiChu": "Còn dùng để đối lập: While some people agree, others do not."
+   "ghiChu": "Còn dùng để đối lập: While some people agree, others do not.",
+   "anh": "ai-tu-trong-khi-392f"
   },
   {
    "chu": "bit",
@@ -724,7 +768,8 @@
     "a bit of",
     "quite a bit"
    ],
-   "ghiChu": "\"a bit\" thân mật; trong văn viết dùng \"slightly\" hoặc \"somewhat\"."
+   "ghiChu": "\"a bit\" thân mật; trong văn viết dùng \"slightly\" hoặc \"somewhat\".",
+   "anh": "ai-tu-mot-chut-mot-it-6da1"
   }
  ]
 }

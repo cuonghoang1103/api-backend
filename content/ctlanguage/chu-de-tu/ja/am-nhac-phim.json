@@ -83,11 +83,11 @@
     {"chu":"予約する","doc":"よやくする","nghia":"đặt trước","loai":"v","cap":"N3","capUoc":true,"nhom":"Đi xem rạp","viDu":"映画の席を予約しました。","viDuDoc":"えいがのせきをよやくしました。","viDuNghia":"Tôi đã đặt chỗ xem phim."},
     {"chu":"ポップコーン","doc":"ポップコーン","nghia":"bắp rang bơ","loai":"n","cap":"N3","capUoc":true,"nhom":"Đi xem rạp","viDu":"ポップコーンを買いましょう。","viDuDoc":"ポップコーンをかいましょう。","viDuNghia":"Mua bắp rang bơ nhé.","anh":"popcorn"},
     {"chu":"ドリンク","doc":"ドリンク","nghia":"đồ uống","loai":"n","cap":"N3","capUoc":true,"nhom":"Đi xem rạp","anh":"cup-with-straw"},
-    {"chu":"スクリーン","doc":"スクリーン","nghia":"màn chiếu","loai":"n","cap":"N4","nhom":"Đi xem rạp","viDu":"スクリーンに映っています。","viDuDoc":"スクリーンにうつっています。","viDuNghia":"Đang chiếu trên màn hình."},
+    {"chu":"スクリーン","doc":"スクリーン","nghia":"màn chiếu","loai":"n","cap":"N4","nhom":"Đi xem rạp","viDu":"スクリーンに映っています。","viDuDoc":"スクリーンにうつっています。","viDuNghia":"Đang chiếu trên màn hình.","anh":"ai-tu-man-chieu-c6cb"},
     {"chu":"上映","doc":"じょうえい","nghia":"việc chiếu phim","loai":"n","cap":"N4","capUoc":true,"nhom":"Đi xem rạp","viDu":"来月、新しい映画が上映される。","viDuDoc":"らいげつ、あたらしいえいががじょうえいされる。","viDuNghia":"Tháng sau, bộ phim mới sẽ được chiếu."},
     {"chu":"上映時間","doc":"じょうえいじかん","nghia":"giờ chiếu phim","loai":"n","cap":"N3","capUoc":true,"nhom":"Đi xem rạp","viDu":"上映時間を確認します。","viDuDoc":"じょうえいじかんをかくにんします。","viDuNghia":"Tôi kiểm tra giờ chiếu phim."},
     {"chu":"チケット売り場","doc":"チケットうりば","nghia":"quầy bán vé","loai":"n","cap":"N3","capUoc":true,"nhom":"Đi xem rạp","viDu":"チケット売り場はあちらです。","viDuDoc":"チケットうりばはあちらです。","viDuNghia":"Quầy bán vé ở đằng kia.","anh":"ticket"},
-    {"chu":"料金","doc":"りょうきん","nghia":"giá vé","loai":"n","cap":"N3","nhom":"Đi xem rạp","viDu":"映画の料金はいくらですか。","viDuDoc":"えいがのりょうきんはいくらですか。","viDuNghia":"Giá vé xem phim là bao nhiêu?"},
+    {"chu":"料金","doc":"りょうきん","nghia":"giá vé","loai":"n","cap":"N3","nhom":"Đi xem rạp","viDu":"映画の料金はいくらですか。","viDuDoc":"えいがのりょうきんはいくらですか。","viDuNghia":"Giá vé xem phim là bao nhiêu?","anh":"ai-tu-gia-ve-1755"},
     {"chu":"満席","doc":"まんせき","nghia":"hết chỗ","loai":"n","cap":"N3","capUoc":true,"nhom":"Đi xem rạp","viDu":"この回は満席です。","viDuDoc":"このかいはまんせきです。","viDuNghia":"Suất chiếu này đã hết chỗ."},
     {"chu":"空席","doc":"くうせき","nghia":"ghế trống","loai":"n","cap":"N3","capUoc":true,"nhom":"Đi xem rạp","viDu":"まだ空席があります。","viDuDoc":"まだくうせきがあります。","viDuNghia":"Vẫn còn ghế trống."},
     {"chu":"前売り券","doc":"まえうりけん","nghia":"vé bán trước","loai":"n","cap":"N3","capUoc":true,"nhom":"Đi xem rạp","anh":"ticket"}

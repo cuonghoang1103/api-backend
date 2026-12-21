@@ -17,7 +17,7 @@
     {"chu":"烟花","doc":"Yānhuā","nghia":"pháo hoa","loai":"n","cap":"HSK6","nhom":"Năm mới","viDu":"新年夜里，天空中有很多烟花。","viDuNghia":"Đêm giao thừa, trên bầu trời có rất nhiều pháo hoa.","anh":"fireworks"},
     {"chu":"新春","doc":"xīnchūn","nghia":"dịp Tết","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Năm mới"},
     {"chu":"春运","doc":"chūnyùn","nghia":"mùa đi lại dịp Tết","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Năm mới","viDu":"春运期间车票很难买。","viDuNghia":"Dịp đi lại Tết rất khó mua vé."},
-    {"chu":"节日","doc":"jiérì","nghia":"ngày lễ","loai":"n","cap":"HSK2","nhom":"Các ngày lễ trong năm","viDu":"春节是中国的重要节日。","viDuNghia":"Tết Nguyên Đán là một ngày lễ quan trọng của Trung Quốc."},
+    {"chu":"节日","doc":"jiérì","nghia":"ngày lễ","loai":"n","cap":"HSK2","nhom":"Các ngày lễ trong năm","viDu":"春节是中国的重要节日。","viDuNghia":"Tết Nguyên Đán là một ngày lễ quan trọng của Trung Quốc.","anh":"ai-tu-ngay-le-53e8"},
     {"chu":"元旦","doc":"yuándàn","nghia":"Tết Dương lịch","loai":"n","cap":"HSK5","nhom":"Các ngày lễ trong năm","viDu":"元旦是一月一号。","viDuNghia":"Tết Dương lịch là ngày 1 tháng 1.","anh":"fireworks"},
     {"chu":"元宵节","doc":"Yuánxiāojié","nghia":"Tết Nguyên tiêu","loai":"n","cap":"HSK6","nhom":"Các ngày lễ trong năm","viDu":"元宵节的时候，街上有很多灯笼。","viDuNghia":"Vào dịp Tết Nguyên Tiêu, trên phố có rất nhiều đèn lồng."},
     {"chu":"清明节","doc":"Qīngmíngjié","nghia":"Tết Thanh minh","loai":"n","cap":"HSK6","nhom":"Các ngày lễ trong năm","viDu":"清明节，人们会去看望已经去世的家人。","viDuNghia":"Vào Tết Thanh Minh, mọi người sẽ đi thăm viếng người thân đã qua đời."},

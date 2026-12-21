@@ -639,7 +639,8 @@
         "number (n/v)",
         "numerous (adj)"
       ],
-      "ghiChu": "\"The number of + N số nhiều + V số ít\"; \"A number of + N số nhiều + V số nhiều\"."
+      "ghiChu": "\"The number of + N số nhiều + V số ít\"; \"A number of + N số nhiều + V số nhiều\".",
+      "anh": "ai-tu-so-luong-2cdc"
     },
     {
       "chu": "the amount of",
@@ -729,7 +730,8 @@
       "hoTu": [
         "quarter (n)"
       ],
-      "ghiChu": "Task 1 nên đổi % sang phân số cho đa dạng: 25% = a quarter, 75% = three quarters."
+      "ghiChu": "Task 1 nên đổi % sang phân số cho đa dạng: 25% = a quarter, 75% = three quarters.",
+      "anh": "ai-tu-mot-phan-tu-4e23"
     },
     {
       "chu": "a third of",
@@ -1374,7 +1376,8 @@
       ],
       "hoTu": [
         "annual (adj)"
-      ]
+      ],
+      "anh": "ai-tu-hang-nam-858d"
     },
     {
       "chu": "the remainder",

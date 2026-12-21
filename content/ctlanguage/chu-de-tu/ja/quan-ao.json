@@ -70,7 +70,7 @@
     {"chu":"ぴったり","doc":"ぴったり","nghia":"vừa khít","loai":"adv","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"サイズがぴったりだ。","viDuDoc":"サイズがぴったりだ。","viDuNghia":"Kích cỡ vừa khít."},
     {"chu":"ゆったり","doc":"ゆったり","nghia":"rộng rãi, thoải mái","loai":"adv","cap":"N3","capUoc":true,"nhom":"Chất liệu & kích cỡ","viDu":"ゆったりした服が好き。","viDuDoc":"ゆったりしたふくがすき。","viDuNghia":"Tôi thích quần áo rộng rãi."},
     {"chu":"きつい","doc":"きつい","nghia":"chật, bó","loai":"adj","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"このズボンはきつい。","viDuDoc":"このズボンはきつい。","viDuNghia":"Chiếc quần này chật."},
-    {"chu":"生地","doc":"きじ","nghia":"vải","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"柔らかい生地ですね。","viDuDoc":"やわらかいきじですね。","viDuNghia":"Vải mềm nhỉ."},
+    {"chu":"生地","doc":"きじ","nghia":"vải","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"柔らかい生地ですね。","viDuDoc":"やわらかいきじですね。","viDuNghia":"Vải mềm nhỉ.","anh":"ai-tu-vai-e911"},
     {"chu":"綿","doc":"めん","nghia":"vải cotton","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"綿で化粧を落とします。","viDuDoc":"めんでけしょうをおとします。","viDuNghia":"Tôi dùng bông để tẩy trang."},
     {"chu":"ウール","doc":"ウール","nghia":"len","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"このコートはウール製だ。","viDuDoc":"このコートはウールせいだ。","viDuNghia":"Áo khoác này làm bằng len.","anh":"yarn"},
     {"chu":"シルク","doc":"シルク","nghia":"lụa","loai":"n","cap":"N3","capUoc":true,"nhom":"Chất liệu & kích cỡ"},
@@ -81,7 +81,7 @@
     {"chu":"薄手","doc":"うすで","nghia":"loại vải mỏng","loai":"n","cap":"N3","capUoc":true,"nhom":"Chất liệu & kích cỡ"},
     {"chu":"丈","doc":"たけ","nghia":"độ dài áo, quần hoặc váy","loai":"n","cap":"N1","nhom":"Chất liệu & kích cỡ","viDu":"スカートの丈が長い。","viDuDoc":"スカートのたけがながい。","viDuNghia":"Chân váy dài."},
     {"chu":"色","doc":"いろ","nghia":"màu sắc","loai":"n","cap":"N5","nhom":"Chất liệu & kích cỡ","viDu":"ほかの色もありますか。","viDuDoc":"ほかのいろもありますか。","viDuNghia":"Có màu khác không?","anh":"artist-palette"},
-    {"chu":"柄","doc":"がら","nghia":"họa tiết","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"この柄が好きです。","viDuDoc":"このがらがすきです。","viDuNghia":"Tôi thích họa tiết này."},
+    {"chu":"柄","doc":"がら","nghia":"họa tiết","loai":"n","cap":"N3","nhom":"Chất liệu & kích cỡ","viDu":"この柄が好きです。","viDuDoc":"このがらがすきです。","viDuNghia":"Tôi thích họa tiết này.","anh":"ai-tu-hoa-tiet-6b01"},
     {"chu":"着る","doc":"きる","nghia":"mặc áo, váy","loai":"v","cap":"N5","nhom":"Mặc & thử đồ","viDu":"毎日同じ服を着ます。","viDuDoc":"まいにちおなじふくをきます。","viDuNghia":"Tôi mặc cùng một bộ quần áo mỗi ngày.","anh":"ai-tu-mac-ao-vay-63fa"},
     {"chu":"履く","doc":"はく","nghia":"mặc quần; đi giày, tất","loai":"v","cap":"N1","capUoc":true,"nhom":"Mặc & thử đồ","viDu":"靴を履いて外出します。","viDuDoc":"くつをはいてがいしゅつします。","viDuNghia":"Tôi mang giày rồi ra ngoài.","anh":"ai-tu-mac-quan-5909"},
     {"chu":"脱ぐ","doc":"ぬぐ","nghia":"cởi đồ","loai":"v","cap":"N5","nhom":"Mặc & thử đồ","viDu":"靴を脱いでください。","viDuDoc":"くつをぬいでください。","viDuNghia":"Xin hãy cởi giày ra.","anh":"ai-tu-coi-do-2f77"},
@@ -97,6 +97,6 @@
     {"chu":"鏡","doc":"かがみ","nghia":"gương","loai":"n","cap":"N5","nhom":"Mặc & thử đồ","viDu":"鏡で確認する。","viDuDoc":"かがみでかくにんする。","viDuNghia":"Tôi kiểm tra trong gương.","anh":"mirror"},
     {"chu":"着心地","doc":"きごこち","nghia":"cảm giác khi mặc","loai":"n","cap":"N3","capUoc":true,"nhom":"Mặc & thử đồ","viDu":"着心地がいい。","viDuDoc":"きごこちがいい。","viDuNghia":"Mặc rất thoải mái."},
     {"chu":"履き心地","doc":"はきごこち","nghia":"cảm giác khi đi giày","loai":"n","cap":"N3","capUoc":true,"nhom":"Mặc & thử đồ"},
-    {"chu":"交換する","doc":"こうかんする","nghia":"đổi hàng","loai":"v","cap":"N4","capUoc":true,"nhom":"Mặc & thử đồ","viDu":"別のサイズに交換できますか。","viDuDoc":"べつのサイズにこうかんできますか。","viDuNghia":"Tôi đổi sang cỡ khác được không?"},
+    {"chu":"交換する","doc":"こうかんする","nghia":"đổi hàng","loai":"v","cap":"N4","capUoc":true,"nhom":"Mặc & thử đồ","viDu":"別のサイズに交換できますか。","viDuDoc":"べつのサイズにこうかんできますか。","viDuNghia":"Tôi đổi sang cỡ khác được không?","anh":"ai-tu-doi-hang-7f0d"},
     {"chu":"直す","doc":"なおす","nghia":"sửa cho vừa","loai":"v","cap":"N5","nhom":"Mặc & thử đồ","viDu":"ズボンの丈を直してもらう。","viDuDoc":"ズボンのたけをなおしてもらう。","viDuNghia":"Tôi nhờ sửa độ dài quần.","anh":"ai-tu-sua-cho-vua-b7ef"}
   ]}

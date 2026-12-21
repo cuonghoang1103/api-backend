@@ -829,7 +829,8 @@
         "避免冲突",
         "不可避免"
       ],
-      "ghiChu": "避免 (tránh để việc xấu không xảy ra) khác 逃避 (trốn tránh trách nhiệm, hiện thực)."
+      "ghiChu": "避免 (tránh để việc xấu không xảy ra) khác 逃避 (trốn tránh trách nhiệm, hiện thực).",
+      "anh": "ai-tu-tranh-2b65"
     },
     {
       "chu": "采取",
@@ -1167,7 +1168,8 @@
         "存在问题",
         "存在差距",
         "不存在"
-      ]
+      ],
+      "anh": "ai-tu-ton-tai-78e4"
     },
     {
       "chu": "寻找",
@@ -1400,7 +1402,8 @@
         "推辞不了",
         "再三推辞"
       ],
-      "ghiChu": "推辞 = khách sáo từ chối (lời mời, quà); 拒绝 = từ chối dứt khoát."
+      "ghiChu": "推辞 = khách sáo từ chối (lời mời, quà); 拒绝 = từ chối dứt khoát.",
+      "anh": "ai-tu-tu-choi-1818"
     },
     {
       "chu": "描写",
@@ -1460,7 +1463,8 @@
       "cumTu": [
         "逐渐消失",
         "消失不见"
-      ]
+      ],
+      "anh": "ai-tu-bien-mat-059a"
     },
     {
       "chu": "消化",
@@ -1889,7 +1893,8 @@
         "等待机会",
         "等待通知"
       ],
-      "ghiChu": "等待 trang trọng hơn 等, thường đi với danh từ trừu tượng (机会, 结果)."
+      "ghiChu": "等待 trang trọng hơn 等, thường đi với danh từ trừu tượng (机会, 结果).",
+      "anh": "ai-tu-cho-doi-69ad"
     },
     {
       "chu": "答应",
@@ -2073,7 +2078,8 @@
         "节省开支",
         "节省能源"
       ],
-      "ghiChu": "省 ở đây đọc shěng (không đọc xǐng như trong 反省)."
+      "ghiChu": "省 ở đây đọc shěng (không đọc xǐng như trong 反省).",
+      "anh": "ai-tu-tiet-kiem-fd86"
     },
     {
       "chu": "运用",

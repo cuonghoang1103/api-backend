@@ -25,7 +25,8 @@
     "actor (n)",
     "activity (n)",
     "act (n)"
-   ]
+   ],
+   "anh": "ai-tu-hanh-dong-87a0"
   },
   {
    "chu": "advertise",
@@ -44,7 +45,8 @@
     "advertisement (n)",
     "advertising (n)",
     "advertiser (n)"
-   ]
+   ],
+   "anh": "ai-tu-quang-cao-5358"
   },
   {
    "chu": "allow",
@@ -62,7 +64,8 @@
    "hoTu": [
     "allowance (n)"
    ],
-   "ghiChu": "allow + tân ngữ + TO V. Bị động: be allowed to do."
+   "ghiChu": "allow + tân ngữ + TO V. Bị động: be allowed to do.",
+   "anh": "ai-tu-cho-phep-abdc"
   },
   {
    "chu": "appear",
@@ -81,7 +84,8 @@
     "appearance (n)",
     "disappear (v)"
    ],
-   "ghiChu": "\"It appears that…\" = có vẻ như — cách nói thận trọng."
+   "ghiChu": "\"It appears that…\" = có vẻ như — cách nói thận trọng.",
+   "anh": "ai-tu-xuat-hien-417c"
   },
   {
    "chu": "avoid",
@@ -101,7 +105,8 @@
     "avoidable (adj)",
     "avoidance (n)"
    ],
-   "ghiChu": "avoid + V-ing (không dùng \"to V\")."
+   "ghiChu": "avoid + V-ing (không dùng \"to V\").",
+   "anh": "ai-tu-tranh-2b65"
   },
   {
    "chu": "behave",
@@ -119,7 +124,8 @@
    ],
    "hoTu": [
     "behaviour (n)"
-   ]
+   ],
+   "anh": "ai-tu-cu-xu-hanh-xu-c294"
   },
   {
    "chu": "belong",
@@ -137,7 +143,8 @@
    "hoTu": [
     "belongings (n)"
    ],
-   "ghiChu": "Không dùng ở thì tiếp diễn: \"It belongs to me\"."
+   "ghiChu": "Không dùng ở thì tiếp diễn: \"It belongs to me\".",
+   "anh": "ai-tu-thuoc-ve-264d"
   },
   {
    "chu": "brush",
@@ -155,7 +162,8 @@
    "hoTu": [
     "brush (n)"
    ],
-   "ghiChu": "\"brush up on your English\" = ôn lại, mài lại tiếng Anh."
+   "ghiChu": "\"brush up on your English\" = ôn lại, mài lại tiếng Anh.",
+   "anh": "ai-tu-chai-danh-9f5e"
   },
   {
    "chu": "catch",
@@ -175,7 +183,8 @@
     "catch (n)",
     "catchy (adj)"
    ],
-   "ghiChu": "Quá khứ: caught /kɔːt/."
+   "ghiChu": "Quá khứ: caught /kɔːt/.",
+   "anh": "ai-tu-bat-chup-fc7f"
   },
   {
    "chu": "consider",
@@ -196,7 +205,8 @@
     "considerable (adj)",
     "considerate (adj)"
    ],
-   "ghiChu": "consider + V-ing. \"It is considered (to be)…\" hay dùng trong Writing."
+   "ghiChu": "consider + V-ing. \"It is considered (to be)…\" hay dùng trong Writing.",
+   "anh": "ai-tu-can-nhac-xem-xet-5ef1"
   },
   {
    "chu": "contain",
@@ -215,7 +225,8 @@
     "container (n)",
     "content (n)"
    ],
-   "ghiChu": "Không dùng ở thì tiếp diễn."
+   "ghiChu": "Không dùng ở thì tiếp diễn.",
+   "anh": "ai-tu-chua-bao-gom-81f5"
   },
   {
    "chu": "continue",
@@ -236,7 +247,8 @@
     "continuation (n)",
     "continually (adv)"
    ],
-   "ghiChu": "\"continue to rise/fall\" rất hữu ích khi mô tả xu hướng Task 1."
+   "ghiChu": "\"continue to rise/fall\" rất hữu ích khi mô tả xu hướng Task 1.",
+   "anh": "ai-tu-tiep-tuc-58ad"
   },
   {
    "chu": "cover",
@@ -255,7 +267,8 @@
    "hoTu": [
     "cover (n)",
     "coverage (n)"
-   ]
+   ],
+   "anh": "ai-tu-che-phu-5f4f"
   },
   {
    "chu": "cross",
@@ -274,7 +287,8 @@
    "hoTu": [
     "crossing (n)",
     "cross (n)"
-   ]
+   ],
+   "anh": "ai-tu-bang-qua-di-qua-fa9e"
   },
   {
    "chu": "depend",
@@ -294,7 +308,8 @@
     "independence (n)",
     "dependence (n)"
    ],
-   "ghiChu": "Luôn đi với ON (không dùng \"depend of/in\")."
+   "ghiChu": "Luôn đi với ON (không dùng \"depend of/in\").",
+   "anh": "ai-tu-phu-thuoc-tuy-thuoc-51e9"
   },
   {
    "chu": "destroy",
@@ -312,7 +327,8 @@
    "hoTu": [
     "destruction (n)",
     "destructive (adj)"
-   ]
+   ],
+   "anh": "ai-tu-pha-huy-tan-pha-6bc9"
   },
   {
    "chu": "disappear",
@@ -330,7 +346,8 @@
    "hoTu": [
     "disappearance (n)"
    ],
-   "ghiChu": "Một chữ s, hai chữ p. Không dùng bị động."
+   "ghiChu": "Một chữ s, hai chữ p. Không dùng bị động.",
+   "anh": "ai-tu-bien-mat-059a"
   },
   {
    "chu": "dream",
@@ -349,7 +366,8 @@
     "dream (n)",
     "dreamer (n)"
    ],
-   "ghiChu": "dream OF/ABOUT + V-ing."
+   "ghiChu": "dream OF/ABOUT + V-ing.",
+   "anh": "ai-tu-mo-mo-uoc-2d16"
   },
   {
    "chu": "earn",
@@ -369,7 +387,8 @@
     "earnings (n)",
     "earner (n)"
    ],
-   "ghiChu": "earn money (nhờ làm việc) khác win money (nhờ may mắn, thi đấu)."
+   "ghiChu": "earn money (nhờ làm việc) khác win money (nhờ may mắn, thi đấu).",
+   "anh": "ai-tu-kiem-0bc8"
   },
   {
    "chu": "employ",
@@ -389,7 +408,8 @@
     "employer (n)",
     "employment (n)",
     "unemployed (adj)"
-   ]
+   ],
+   "anh": "ai-tu-thue-tuyen-dung-6cd4"
   },
   {
    "chu": "exist",
@@ -409,7 +429,8 @@
     "existence (n)",
     "existing (adj)"
    ],
-   "ghiChu": "Không dùng tiếp diễn hay bị động."
+   "ghiChu": "Không dùng tiếp diễn hay bị động.",
+   "anh": "ai-tu-ton-tai-78e4"
   },
   {
    "chu": "expect",
@@ -430,7 +451,8 @@
     "expected (adj)",
     "unexpected (adj)"
    ],
-   "ghiChu": "\"is expected to rise\" dùng cho dự báo trong Task 1."
+   "ghiChu": "\"is expected to rise\" dùng cho dự báo trong Task 1.",
+   "anh": "ai-tu-mong-doi-du-kien-da17"
   },
   {
    "chu": "fight",
@@ -450,7 +472,8 @@
     "fight (n)",
     "fighter (n)"
    ],
-   "ghiChu": "Quá khứ: fought /fɔːt/."
+   "ghiChu": "Quá khứ: fought /fɔːt/.",
+   "anh": "ai-tu-danh-nhau-chien-dau-cf4a"
   },
   {
    "chu": "hit",
@@ -469,7 +492,8 @@
    "hoTu": [
     "hit (n)"
    ],
-   "ghiChu": "Ba dạng giống nhau: hit, hit, hit."
+   "ghiChu": "Ba dạng giống nhau: hit, hit, hit.",
+   "anh": "ai-tu-danh-dap-va-vao-43d2"
   },
   {
    "chu": "invent",
@@ -489,7 +513,8 @@
     "inventor (n)",
     "inventive (adj)"
    ],
-   "ghiChu": "invent = tạo ra cái chưa có; discover = tìm ra cái đã tồn tại."
+   "ghiChu": "invent = tạo ra cái chưa có; discover = tìm ra cái đã tồn tại.",
+   "anh": "ai-tu-phat-minh-d1aa"
   },
   {
    "chu": "kill",
@@ -508,7 +533,8 @@
     "killer (n)",
     "killing (n)"
    ],
-   "ghiChu": "\"kill time\" = giết thời gian."
+   "ghiChu": "\"kill time\" = giết thời gian.",
+   "anh": "ai-tu-giet-6391"
   },
   {
    "chu": "knock",
@@ -526,7 +552,8 @@
    "hoTu": [
     "knock (n)"
    ],
-   "ghiChu": "Chữ k câm."
+   "ghiChu": "Chữ k câm.",
+   "anh": "ai-tu-go-1403"
   },
   {
    "chu": "lead",
@@ -547,7 +574,8 @@
     "leadership (n)",
     "leading (adj)"
    ],
-   "ghiChu": "\"lead to + danh từ\" là cụm chỉ hệ quả quan trọng nhất trong Task 2. Quá khứ: led."
+   "ghiChu": "\"lead to + danh từ\" là cụm chỉ hệ quả quan trọng nhất trong Task 2. Quá khứ: led.",
+   "anh": "ai-tu-dan-dat-lanh-dao-9c2e"
   },
   {
    "chu": "lock",
@@ -565,7 +593,8 @@
    "hoTu": [
     "lock (n)",
     "unlock (v)"
-   ]
+   ],
+   "anh": "ai-tu-khoa-6691"
   },
   {
    "chu": "manage",
@@ -585,7 +614,8 @@
     "manager (n)",
     "management (n)"
    ],
-   "ghiChu": "\"manage to do\" = cố gắng và làm được."
+   "ghiChu": "\"manage to do\" = cố gắng và làm được.",
+   "anh": "ai-tu-quan-ly-a83b"
   },
   {
    "chu": "matter",
@@ -603,7 +633,8 @@
    "hoTu": [
     "matter (n)"
    ],
-   "ghiChu": "\"What's the matter?\" = Có chuyện gì thế?"
+   "ghiChu": "\"What's the matter?\" = Có chuyện gì thế?",
+   "anh": "ai-tu-quan-trong-co-y-nghia-5289"
   },
   {
    "chu": "mind",
@@ -622,7 +653,8 @@
    "hoTu": [
     "mind (n)"
    ],
-   "ghiChu": "\"Would you mind + V-ing?\" Trả lời đồng ý là \"No, not at all\"."
+   "ghiChu": "\"Would you mind + V-ing?\" Trả lời đồng ý là \"No, not at all\".",
+   "anh": "ai-tu-phien-ngai-a2af"
   },
   {
    "chu": "notice",
@@ -640,7 +672,8 @@
    "hoTu": [
     "notice (n)",
     "noticeable (adj)"
-   ]
+   ],
+   "anh": "ai-tu-nhan-thay-de-y-thay-34ce"
   },
   {
    "chu": "offer",
@@ -659,7 +692,8 @@
    "hoTu": [
     "offer (n)",
     "offering (n)"
-   ]
+   ],
+   "anh": "ai-tu-moi-de-nghi-565b"
   },
   {
    "chu": "organize",
@@ -679,7 +713,8 @@
     "organizer (n)",
     "organized (adj)"
    ],
-   "ghiChu": "Anh-Anh cũng viết \"organise\"."
+   "ghiChu": "Anh-Anh cũng viết \"organise\".",
+   "anh": "ai-tu-to-chuc-sap-xep-1ad1"
   },
   {
    "chu": "pick",
@@ -697,7 +732,8 @@
    ],
    "hoTu": [
     "pick (n)"
-   ]
+   ],
+   "anh": "ai-tu-chon-4087"
   },
   {
    "chu": "prevent",
@@ -717,7 +753,8 @@
     "prevention (n)",
     "preventive (adj)"
    ],
-   "ghiChu": "prevent + tân ngữ + FROM + V-ing."
+   "ghiChu": "prevent + tân ngữ + FROM + V-ing.",
+   "anh": "ai-tu-ngan-chan-phong-ngua-b695"
   },
   {
    "chu": "produce",
@@ -739,7 +776,8 @@
     "producer (n)",
     "productive (adj)"
    ],
-   "ghiChu": "Động từ nhấn âm hai; danh từ \"produce\" (nông sản) nhấn âm đầu."
+   "ghiChu": "Động từ nhấn âm hai; danh từ \"produce\" (nông sản) nhấn âm đầu.",
+   "anh": "ai-tu-san-xuat-tao-ra-1171"
   },
   {
    "chu": "promise",
@@ -758,7 +796,8 @@
    "hoTu": [
     "promise (n)",
     "promising (adj)"
-   ]
+   ],
+   "anh": "ai-tu-hua-98b5"
   },
   {
    "chu": "pronounce",
@@ -776,7 +815,8 @@
    "hoTu": [
     "pronunciation (n)"
    ],
-   "ghiChu": "Danh từ là pronUNciation (không có chữ \"o\" sau n) — rất hay viết sai."
+   "ghiChu": "Danh từ là pronUNciation (không có chữ \"o\" sau n) — rất hay viết sai.",
+   "anh": "ai-tu-phat-am-b092"
   },
   {
    "chu": "provide",
@@ -796,7 +836,8 @@
     "provider (n)",
     "provision (n)"
    ],
-   "ghiChu": "provide somebody WITH something / provide something FOR somebody."
+   "ghiChu": "provide somebody WITH something / provide something FOR somebody.",
+   "anh": "ai-tu-cung-cap-de4b"
   },
   {
    "chu": "pull",
@@ -833,7 +874,8 @@
    ],
    "hoTu": [
     "push (n)"
-   ]
+   ],
+   "anh": "ai-tu-day-018b"
   },
   {
    "chu": "reach",
@@ -872,7 +914,8 @@
    "hoTu": [
     "realization (n)"
    ],
-   "ghiChu": "Anh-Anh cũng viết \"realise\"."
+   "ghiChu": "Anh-Anh cũng viết \"realise\".",
+   "anh": "ai-tu-nhan-ra-2f6a"
   },
   {
    "chu": "recognize",
@@ -890,7 +933,8 @@
    "hoTu": [
     "recognition (n)",
     "recognizable (adj)"
-   ]
+   ],
+   "anh": "ai-tu-nhan-ra-2f6a"
   },
   {
    "chu": "refer",
@@ -909,7 +953,8 @@
     "reference (n)",
     "referral (n)"
    ],
-   "ghiChu": "Luôn đi với TO. Quá khứ gấp đôi r: referred."
+   "ghiChu": "Luôn đi với TO. Quá khứ gấp đôi r: referred.",
+   "anh": "ai-tu-nhac-den-de-cap-cd0c"
   },
   {
    "chu": "refuse",
@@ -927,7 +972,8 @@
    "hoTu": [
     "refusal (n)"
    ],
-   "ghiChu": "refuse + to V."
+   "ghiChu": "refuse + to V.",
+   "anh": "ai-tu-tu-choi-1818"
   },
   {
    "chu": "seem",
@@ -946,7 +992,8 @@
    "hoTu": [
     "seemingly (adv)"
    ],
-   "ghiChu": "seem + tính từ (seem happy), không dùng trạng từ."
+   "ghiChu": "seem + tính từ (seem happy), không dùng trạng từ.",
+   "anh": "ai-tu-co-ve-duong-nhu-2486"
   },
   {
    "chu": "separate",
@@ -966,7 +1013,8 @@
     "separation (n)",
     "separately (adv)"
    ],
-   "ghiChu": "Chính tả: sepArate (không phải \"seperate\"). Tính từ đọc /ˈseprət/."
+   "ghiChu": "Chính tả: sepArate (không phải \"seperate\"). Tính từ đọc /ˈseprət/.",
+   "anh": "ai-tu-tach-ra-chia-tach-437b"
   },
   {
    "chu": "shout",
@@ -984,7 +1032,8 @@
    "hoTu": [
     "shout (n)"
    ],
-   "ghiChu": "shout AT somebody = quát; shout TO somebody = gọi to."
+   "ghiChu": "shout AT somebody = quát; shout TO somebody = gọi to.",
+   "anh": "ai-tu-het-la-to-46ef"
   },
   {
    "chu": "shut",
@@ -1000,7 +1049,8 @@
     "shut your eyes",
     "shut up"
    ],
-   "ghiChu": "Ba dạng giống nhau: shut, shut, shut. \"Shut up\" là thô lỗ."
+   "ghiChu": "Ba dạng giống nhau: shut, shut, shut. \"Shut up\" là thô lỗ.",
+   "anh": "ai-tu-dong-khep-9011"
   },
   {
    "chu": "solve",
@@ -1020,7 +1070,8 @@
     "solution (n)",
     "solvable (adj)"
    ],
-   "ghiChu": "SOLVE a problem (không dùng \"solve a solution\" hay \"fix a solution\")."
+   "ghiChu": "SOLVE a problem (không dùng \"solve a solution\" hay \"fix a solution\").",
+   "anh": "ai-tu-giai-quyet-giai-8a32"
   },
   {
    "chu": "steal",
@@ -1040,7 +1091,8 @@
     "theft (n)",
     "thief (n)"
    ],
-   "ghiChu": "Quá khứ: stole, stolen. steal + đồ vật; rob + người/nơi chốn."
+   "ghiChu": "Quá khứ: stole, stolen. steal + đồ vật; rob + người/nơi chốn.",
+   "anh": "ai-tu-an-trom-lay-cap-7153"
   },
   {
    "chu": "succeed",
@@ -1061,7 +1113,8 @@
     "successful (adj)",
     "successfully (adv)"
    ],
-   "ghiChu": "succeed IN + V-ing (không dùng \"succeed to do\")."
+   "ghiChu": "succeed IN + V-ing (không dùng \"succeed to do\").",
+   "anh": "ai-tu-thanh-cong-e555"
   },
   {
    "chu": "suggest",
@@ -1080,7 +1133,8 @@
    "hoTu": [
     "suggestion (n)"
    ],
-   "ghiChu": "suggest + V-ing / suggest that… — KHÔNG nói \"suggest somebody to do\"."
+   "ghiChu": "suggest + V-ing / suggest that… — KHÔNG nói \"suggest somebody to do\".",
+   "anh": "ai-tu-goi-y-de-xuat-959e"
   },
   {
    "chu": "suppose",
@@ -1098,7 +1152,8 @@
    "hoTu": [
     "supposedly (adv)"
    ],
-   "ghiChu": "\"be supposed to do\" = được cho là phải làm, lẽ ra phải."
+   "ghiChu": "\"be supposed to do\" = được cho là phải làm, lẽ ra phải.",
+   "anh": "ai-tu-cho-rang-gia-su-13b3"
   },
   {
    "chu": "throw",
@@ -1117,7 +1172,8 @@
    "hoTu": [
     "throw (n)"
    ],
-   "ghiChu": "Quá khứ: threw, thrown."
+   "ghiChu": "Quá khứ: threw, thrown.",
+   "anh": "ai-tu-nem-quang-8a97"
   },
   {
    "chu": "wish",
@@ -1136,7 +1192,8 @@
    "hoTu": [
     "wish (n)"
    ],
-   "ghiChu": "\"I wish + quá khứ đơn\" để ước điều trái hiện tại: I wish I had more time."
+   "ghiChu": "\"I wish + quá khứ đơn\" để ước điều trái hiện tại: I wish I had more time.",
+   "anh": "ai-tu-uoc-mong-b750"
   },
   {
    "chu": "worry",
@@ -1156,7 +1213,8 @@
     "worrying (adj)",
     "worry (n)"
    ],
-   "ghiChu": "worry ABOUT something."
+   "ghiChu": "worry ABOUT something.",
+   "anh": "ai-tu-lo-lang-5f63"
   },
   {
    "chu": "sail",
@@ -1176,7 +1234,8 @@
     "sailing (n)",
     "sailor (n)",
     "sail (n)"
-   ]
+   ],
+   "anh": "ai-tu-di-thuyen-buom-di-tau-bien-206d"
   }
  ]
 }

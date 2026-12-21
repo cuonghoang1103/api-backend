@@ -509,7 +509,7 @@
     "linux"
    ],
    "muc": "co-ban",
-   "tomTat": "Liệt kê tất cả ổ đĩa, phân vùng và điểm gắn (mount point) dưới dạng sơ đồ cây trực quan.",
+   "tomTat": "Liệt kê các thiết bị khối mà kernel đang thấy (ổ đĩa, phân vùng, LVM, loop…) và điểm gắn (mount point) dưới dạng sơ đồ cây.",
    "moTa": "lsblk (list block devices) hiển thị mọi thiết bị lưu trữ dạng khối như ổ cứng SSD/HDD, NVMe, USB, phân vùng con và thiết bị LVM. Khác với `df` chỉ hiện phân vùng đã được gắn (mount), `lsblk` hiện cả ổ đĩa mới cắm vào chưa chia phân vùng hay chưa mount. Đây là lệnh ĐẦU TIÊN kỹ sư luôn gõ trước khi phân vùng (`fdisk`/`parted`), định dạng (`mkfs`) hay gắn ổ (`mount`) để chắc chắn không thao tác nhầm ổ.",
    "lienTuong": "Như sơ đồ cây các tủ hồ sơ và ngăn kéo trong kho: thấy cả ngăn đang dùng lẫn ngăn còn trống chưa dán nhãn.",
    "cuPhap": [
@@ -534,7 +534,7 @@
     },
     {
      "co": "-e, --exclude <major,...>",
-     "giai": "Ẩn các thiết bị theo mã major; dùng `-e 7` để ẩn hàng loạt thiết bị `loop` của Snap trên Ubuntu."
+     "giai": "Ẩn các thiết bị theo mã major; `-e 7` chỉ ẩn thiết bị major 7 (`loop`, vd các gói Snap trên Ubuntu). Thiết bị ảo khác (zram, device-mapper, RAID `md`…) vẫn hiện; bộ lọc chỉ áp cho thiết bị cấp trên cùng. Không ghi `-a` thì RAM disk (major 1) vốn đã bị ẩn sẵn."
     },
     {
      "co": "-a, --all",
@@ -551,9 +551,9 @@
    ],
    "viDu": [
     {
-     "tieuDe": "Xem nhanh sơ đồ tất cả ổ đĩa và phân vùng",
+     "tieuDe": "Xem nhanh sơ đồ ổ đĩa và phân vùng (ẩn loop)",
      "lenh": "lsblk -e 7",
-     "giai": "Liệt kê các ổ đĩa thật và ẩn bớt thiết bị ảo `loop` (mã major 7) trên Ubuntu.",
+     "giai": "Liệt kê thiết bị khối và ẩn bớt thiết bị `loop` (mã major 7) trên Ubuntu. `-e 7` không phải bộ lọc \"chỉ ổ thật\": ổ ảo của máy ảo (`vda`), zram, device-mapper vẫn hiện bình thường.",
      "ketQua": "NAME   MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nsda      8:0    0  100G  0 disk\n├─sda1   8:1    0  512M  0 part /boot/efi\n└─sda2   8:2    0 99.5G  0 part /\nsdb      8:16   0  200G  0 disk\n└─sdb1   8:17   0  200G  0 part /mnt/data"
     },
     {
@@ -565,12 +565,12 @@
     {
      "tieuDe": "Kiểm tra danh sách ổ vật lý là SSD hay HDD",
      "lenh": "lsblk -d -e 7 -o NAME,SIZE,ROTA,TRAN,MODEL",
-     "giai": "Cột `ROTA` bằng `0` là ổ SSD/NVMe không quay, bằng `1` là ổ cơ HDD; cột `TRAN` cho biết chuẩn SATA/NVMe/USB."
+     "giai": "Cột `ROTA` là kernel báo thiết bị có quay hay không: `1` thường là ổ cơ HDD, `0` thường là SSD/NVMe. Đây chỉ là gợi ý, không phải bằng chứng — ổ ảo trong máy ảo, ổ sau card RAID hay một số hộp USB có thể báo sai. Cột `TRAN` cho biết chuẩn SATA/NVMe/USB (trống với nhiều ổ ảo)."
     },
     {
      "tieuDe": "Xem riêng một ổ đĩa kèm đường dẫn đầy đủ",
      "lenh": "lsblk -p -o NAME,SIZE,FSTYPE,MOUNTPOINTS /dev/sdb",
-     "giai": "Hiện thẳng `/dev/sdb1` để bạn sao chép chính xác vào lệnh `mount` hoặc `mkfs`."
+     "giai": "Hiện thẳng đường dẫn đầy đủ như `/dev/sdb1`. Đừng chép tên này thẳng vào `mkfs`/`fdisk`: tên `sdX` có thể đổi giữa các lần khởi động hoặc cắm lại. Trước thao tác phá dữ liệu, đối chiếu nhiều thuộc tính ổn định (`lsblk -o NAME,SIZE,MODEL,SERIAL,WWN,MOUNTPOINTS`, hoặc đường dẫn trong `/dev/disk/by-id/`), chắc ổ không đang mount và đã có bản sao lưu."
     },
     {
      "tieuDe": "Xuất danh sách ổ đĩa dạng JSON cho script",
@@ -595,10 +595,16 @@
      "sua": "Chạy `sudo partprobe /dev/sdb` (hoặc `sudo udevadm settle`) rồi chạy lại `lsblk`."
     }
    ],
-   "canhBao": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`lsblk` chỉ giúp NHẬN DIỆN ổ — đừng dựa vào một cột duy nhất (tên `sdb`, `ROTA`, kích thước) rồi chạy `mkfs`/`fdisk`/`dd`. Xác minh bằng nhiều thuộc tính ổn định (SERIAL, WWN, `/dev/disk/by-id/…`, MODEL + SIZE), kiểm ổ không chứa phân vùng đang mount, và có bản sao lưu dữ liệu trước khi thao tác."
+    }
+   ],
    "meo": [
     "Tạo alias `alias lsblk='lsblk -e 7'` trong `~/.bashrc` nếu bạn dùng Ubuntu có nhiều gói Snap để kết quả luôn gọn sạch.",
-    "Muốn biết dung lượng còn trống bên trong thư mục, dùng `df -h`; muốn biết cấu trúc vật lý ổ đĩa và phân vùng chưa mount, dùng `lsblk`."
+    "Muốn biết dung lượng còn trống bên trong thư mục, dùng `df -h`; muốn biết cấu trúc vật lý ổ đĩa và phân vùng chưa mount, dùng `lsblk`.",
+    "Trong script, luôn chỉ rõ cột cần lấy (`-o NAME,SIZE,TYPE,MOUNTPOINTS`) và dùng dạng dễ phân tích (`-n` bỏ dòng tiêu đề, `-P` dạng KEY=\"giá trị\", hoặc `-J` JSON) thay vì cắt bảng mặc định — cột mặc định có thể đổi theo phiên bản util-linux (vd `MOUNTPOINT` → `MOUNTPOINTS` từ 2.37)."
    ],
    "khacBiet": "Chỉ có trên Linux (bộ `util-linux`). Trên macOS tương đương là `diskutil list`. Trên Windows PowerShell dùng `Get-Disk` và `Get-Partition`, hoặc `diskpart`.",
    "lienQuan": [
@@ -607,7 +613,8 @@
     "mount",
     "fdisk",
     "parted",
-    "diskutil"
+    "diskutil",
+    "findmnt"
    ],
    "muonLam": [
     "xem danh sách ổ cứng và phân vùng",
@@ -861,7 +868,8 @@
     "blkid",
     "df",
     "mkfs",
-    "diskutil"
+    "diskutil",
+    "findmnt"
    ],
    "muonLam": [
     "gắn ổ cứng mới vào linux",
@@ -1000,6 +1008,132 @@
     "target is busy",
     "lazy umount",
     "eject"
+   ]
+  },
+  {
+   "slug": "findmnt",
+   "ten": "findmnt",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Xem các hệ thống tập tin đang được gắn (mount) dạng cây, tìm xem một thư mục nằm trên mount nào, và kiểm /etc/fstab trước khi khởi động lại.",
+   "moTa": "`findmnt` (gói util-linux) đọc bảng mount của kernel (`/proc/self/mountinfo`) và in ra dạng cây: điểm gắn (TARGET), thiết bị nguồn (SOURCE), loại hệ thống tập tin (FSTYPE) và tuỳ chọn mount (OPTIONS). So với `mount` không tham số (in một danh sách dài khó đọc), findmnt lọc được theo đường dẫn, thiết bị, loại hệ thống tập tin và xuất dạng dễ phân tích cho script. Hai tình huống hay dùng nhất: biết một thư mục bất kỳ thực ra nằm trên phân vùng/ổ nào (`-T`), và kiểm `/etc/fstab` có lỗi không bằng `--verify` — một dòng fstab sai có thể khiến máy không khởi động được bình thường.",
+   "lienTuong": "Như tra sơ đồ toà nhà để biết căn phòng bạn đang đứng thuộc khu nhà nào, đi bằng cầu thang nào — chứ không chỉ biết số phòng.",
+   "cuPhap": [
+    "findmnt [tuỳ chọn]",
+    "findmnt [tuỳ chọn] <thiết-bị | điểm-gắn>",
+    "findmnt -T <đường-dẫn>",
+    "findmnt --verify"
+   ],
+   "tuyChon": [
+    {
+     "co": "-T, --target <đường-dẫn>",
+     "giai": "Tìm mount chứa đường dẫn đó: nếu đường dẫn không phải điểm gắn, findmnt lần ngược lên các thư mục cha tới khi gặp điểm gắn."
+    },
+    {
+     "co": "-t, --types <loại,...>",
+     "giai": "Chỉ hiện các loại hệ thống tập tin chỉ định, vd `-t ext4,xfs` (thêm tiền tố `no` để loại trừ, vd `-t notmpfs`)."
+    },
+    {
+     "co": "-s, --fstab",
+     "giai": "Đọc từ `/etc/fstab` thay vì bảng mount đang chạy — xem máy SẼ gắn gì khi khởi động."
+    },
+    {
+     "co": "-x, --verify",
+     "giai": "Kiểm nội dung bảng mount, mặc định là `/etc/fstab`: cú pháp, thiết bị/UUID có tồn tại, điểm gắn, loại hệ thống tập tin. Thêm `--verbose` để xem chi tiết từng dòng. Chỉ đọc, không gắn gì."
+    },
+    {
+     "co": "-D, --df",
+     "giai": "In kiểu giống `df` (SOURCE, FSTYPE, SIZE, USED, AVAIL, USE%, TARGET)."
+    },
+    {
+     "co": "-o, --output <cột,...>",
+     "giai": "Chọn cột cần in, vd `-o TARGET,SOURCE,FSTYPE,OPTIONS`; xem danh sách cột bằng `findmnt --help`."
+    },
+    {
+     "co": "-n, --noheadings / -l, --list / -J, --json",
+     "giai": "Bỏ dòng tiêu đề / in danh sách phẳng thay vì cây / xuất JSON — dùng cho script."
+    },
+    {
+     "co": "-M, --mountpoint <thư-mục>",
+     "giai": "Chỉ tìm đúng điểm gắn đó (không lần ngược lên thư mục cha như `-T`)."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Xem cây các hệ thống tập tin đang gắn",
+     "lenh": "findmnt",
+     "giai": "Kết quả thật thường dài hơn nhiều (proc, sysfs, cgroup, tmpfs…); thêm `-t ext4,xfs,vfat` hoặc `-D` để gọn. Output dưới đây chỉ là MINH HOẠ đã rút gọn.",
+     "ketQua": "TARGET      SOURCE    FSTYPE OPTIONS\n/           /dev/sda2 ext4   rw,relatime\n├─/boot/efi /dev/sda1 vfat   rw,relatime,fmask=0077,dmask=0077\n└─/mnt/data /dev/sdb1 ext4   rw,relatime"
+    },
+    {
+     "tieuDe": "Thư mục này nằm trên phân vùng nào?",
+     "lenh": "findmnt -T /var/lib/postgresql",
+     "giai": "Hữu ích khi cần biết dữ liệu thực sự nằm trên ổ nào (trước khi dọn đĩa, sao lưu hay chẩn đoán \"đầy đĩa\"). Ở ví dụ minh hoạ, thư mục không có mount riêng nên thuộc phân vùng gốc `/`.",
+     "ketQua": "TARGET SOURCE    FSTYPE OPTIONS\n/      /dev/sda2 ext4   rw,relatime"
+    },
+    {
+     "tieuDe": "Kiểm /etc/fstab trước khi khởi động lại",
+     "lenh": "sudo findmnt --verify --verbose",
+     "giai": "Chạy mỗi lần sửa `/etc/fstab`, TRƯỚC khi reboot: một UUID gõ sai hay ổ đã rút có thể khiến máy dừng ở chế độ khẩn cấp lúc khởi động. Lệnh chỉ đọc. Output minh hoạ khi có một dòng trỏ tới UUID không tồn tại (chữ cụ thể có thể khác theo phiên bản util-linux); khi sạch, dòng tóm tắt báo không có lỗi.",
+     "ketQua": "/mnt/backup\n   [E] unreachable source: UUID=1111-2222: No such file or directory\n\n0 parse errors, 1 error, 0 warnings"
+    },
+    {
+     "tieuDe": "Kiểm trong script xem một thư mục có đang được gắn ổ không",
+     "lenh": "mountpoint -q /mnt/data && echo \"da gan\" || echo \"CHUA gan\"",
+     "giai": "`mountpoint` (cũng thuộc util-linux) trả mã 0 nếu thư mục là điểm gắn, khác 0 nếu không (`-q` để không in gì). Dùng trước khi script sao lưu ghi vào `/mnt/data`: nếu ổ chưa gắn, dữ liệu sẽ bị ghi nhầm vào phân vùng gốc và có thể làm đầy đĩa hệ thống. Cách tương đương: `findmnt -M /mnt/data >/dev/null`."
+    },
+    {
+     "tieuDe": "Lấy nguồn và loại của một điểm gắn cho script",
+     "lenh": "findmnt -n -o SOURCE,FSTYPE /mnt/data",
+     "giai": "`-n` bỏ tiêu đề, `-o` chọn đúng cột — ổn định hơn cắt chữ từ output của `mount` hay `df`. Output minh hoạ.",
+     "ketQua": "/dev/sdb1 ext4"
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "findmnt không in gì và thoát mã 1",
+     "nguyenNhan": "Không có mount nào khớp điều kiện (vd `findmnt /mnt/data` khi ổ chưa gắn, hoặc gõ sai đường dẫn). Khác với `-T`, dạng `findmnt <thư-mục>` không lần ngược lên thư mục cha.",
+     "sua": "Dùng `findmnt -T <đường-dẫn>` để biết đường dẫn thuộc mount nào; kiểm ổ đã gắn chưa bằng `lsblk -f`."
+    },
+    {
+     "loi": "findmnt: unrecognized option '--verify'",
+     "nguyenNhan": "util-linux quá cũ (tuỳ chọn `--verify` có từ khoảng bản 2.29) — gặp trên distro rất cũ.",
+     "sua": "Kiểm phiên bản bằng `findmnt --version`; trên máy cũ, sau khi sửa fstab hãy chạy `sudo mount -a` (gắn các mục chưa gắn) để lộ lỗi trước khi reboot."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`findmnt` chỉ đọc, an toàn để chạy. Nhưng đừng dùng kết quả của nó làm bước duy nhất trước khi chạy lệnh phá dữ liệu (`mkfs`, `fdisk`, `umount -l`…): xác minh thêm bằng `lsblk -o NAME,SIZE,MODEL,SERIAL` và luôn có bản sao lưu."
+    }
+   ],
+   "meo": [
+    "Thêm `-t notmpfs,nosquashfs` (hoặc chỉ định `-t ext4,xfs,btrfs,vfat`) để bỏ bớt mount ảo khi chỉ quan tâm ổ thật.",
+    "Muốn xem cấu hình fstab theo dạng cây đẹp: `findmnt --fstab`; so với `findmnt` (đang chạy) để thấy mục nào trong fstab chưa được gắn."
+   ],
+   "khacBiet": "Chỉ có trên Linux (gói util-linux). macOS không có findmnt: dùng `mount` không tham số, `df <đường-dẫn>` để biết thư mục thuộc ổ nào, và `diskutil info <ổ>`. Windows PowerShell: `Get-Volume`, `Get-Partition`.",
+   "lienQuan": [
+    "mount",
+    "umount",
+    "lsblk",
+    "df",
+    "blkid"
+   ],
+   "muonLam": [
+    "xem ổ nào đang được mount",
+    "thư mục này nằm trên ổ nào",
+    "kiểm tra file fstab có lỗi không",
+    "kiểm tra thư mục đã được gắn ổ chưa trong script"
+   ],
+   "tuKhoa": [
+    "findmnt",
+    "mountpoint",
+    "mount point",
+    "fstab",
+    "verify fstab",
+    "util-linux"
    ]
   },
   {

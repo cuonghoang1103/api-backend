@@ -265,7 +265,7 @@
    ],
    "muc": "trung-cap",
    "tomTat": "Cài \"sạch\" đúng y package-lock.json: xoá node_modules cũ rồi cài lại — chuẩn cho CI và máy chủ.",
-   "moTa": "`npm ci` (clean install) chỉ cài theo package-lock.json, không bao giờ sửa lock hay package.json. Nó xoá `node_modules` hiện có rồi cài lại từ đầu, và báo lỗi ngay nếu lock không khớp package.json. Nhờ vậy mọi lần build trên CI, Docker hay máy chủ đều ra đúng cùng một bộ phiên bản.",
+   "moTa": "`npm ci` (clean install) chỉ cài theo package-lock.json, không bao giờ sửa lock hay package.json. Nó xoá `node_modules` hiện có rồi cài lại từ đầu, và báo lỗi ngay nếu lock không khớp package.json. Nhờ vậy các lần build trên CI, Docker hay máy chủ cài cùng một bộ phiên bản gói đã ghi trong lock. \"Cùng phiên bản\" chưa có nghĩa là kết quả y hệt tuyệt đối: còn phụ thuộc phiên bản npm/Node, cấu hình (`.npmrc`, registry), hệ điều hành và kiến trúc CPU (gói native, `optionalDependencies` chọn bản theo nền tảng), và script cài đặt của gói (`preinstall`/`install`/`postinstall` — npm ci VẪN chạy chúng, trừ khi thêm `--ignore-scripts`). Ghim phiên bản Node/npm (vd `engines`, `.nvmrc`, ảnh Docker có tag cụ thể) để thu hẹp khác biệt.",
    "lienTuong": "Như nấu đúng theo công thức đã chốt của nhà hàng: không được tự ý thay nguyên liệu, công thức lệch là dừng bếp hỏi lại.",
    "cuPhap": [
     "npm ci [tuỳ chọn]"
@@ -281,11 +281,11 @@
     },
     {
      "co": "--ignore-scripts",
-     "giai": "Không chạy script cài đặt của các gói."
+     "giai": "Không chạy lifecycle script (`preinstall`, `install`, `postinstall`, `prepare`…) của các gói lẫn của dự án — giảm rủi ro gói độc chạy mã lúc cài, nhưng gói cần biên dịch/tải binary lúc cài (vd `sharp`, `bcrypt`, `esbuild`) có thể không chạy được; kiểm kỹ sau khi bật."
     },
     {
      "co": "--no-audit",
-     "giai": "Bỏ bước kiểm tra lỗ hổng sau khi cài, cho nhanh hơn trên CI."
+     "giai": "Không gửi báo cáo audit lên registry trong lần cài này, cho nhanh hơn trên CI. Chỉ là tắt bước kiểm KÈM THEO lúc cài — vẫn nên có bước kiểm bảo mật riêng (`npm audit`, Dependabot…) trong quy trình."
     },
     {
      "co": "--no-fund",
@@ -300,18 +300,18 @@
     {
      "tieuDe": "Cài trên CI",
      "lenh": "npm ci",
-     "giai": "Bước chuẩn trong GitHub Actions sau `actions/setup-node`.",
+     "giai": "Bước chuẩn trong GitHub Actions sau `actions/setup-node` (nên ghim `node-version`). \"found 0 vulnerabilities\" chỉ nghĩa là không gói nào khớp CSDL lỗ hổng ĐÃ CÔNG BỐ lúc đó — không bảo đảm không có lỗ hổng chưa biết hay gói độc hại.",
      "ketQua": "added 312 packages, and audited 313 packages in 9s\n\nfound 0 vulnerabilities"
     },
     {
      "tieuDe": "Cài cho production, bỏ devDependencies",
      "lenh": "npm ci --omit=dev",
-     "giai": "Ảnh Docker nhẹ hơn vì không mang theo typescript, eslint…"
+     "giai": "Ảnh Docker nhẹ hơn vì không mang theo typescript, eslint… Nhưng nếu bước build cần công cụ trong devDependencies (tsc, vite, prisma…) thì build sẽ lỗi. Cách chuẩn là Dockerfile nhiều giai đoạn: giai đoạn build chạy `npm ci` đầy đủ rồi build; giai đoạn runtime chỉ chạy `npm ci --omit=dev` và chép thư mục kết quả build sang."
     },
     {
      "tieuDe": "Cài nhanh, bớt tiếng ồn trên CI",
      "lenh": "npm ci --no-audit --no-fund",
-     "giai": "Bỏ hai bước phụ không cần thiết cho bản build."
+     "giai": "Bỏ hai bước phụ trong lúc cài. `--no-audit` không có nghĩa là dự án không cần kiểm bảo mật — hãy chạy `npm audit` (hoặc công cụ quét phụ thuộc) ở một bước/lịch riêng."
     },
     {
      "tieuDe": "Chạy khi dự án chưa có package-lock.json",
@@ -1559,8 +1559,8 @@
     "windows"
    ],
    "muc": "co-ban",
-   "tomTat": "In danh sách gói đã cài kèm đúng phiên bản (dạng requirements) để người khác dựng lại môi trường y hệt.",
-   "moTa": "`pip freeze` liệt kê mọi gói trong môi trường hiện tại theo định dạng `tên==phiên-bản`, sắp xếp theo tên. Ghi ra `requirements.txt` để đồng đội hoặc máy chủ cài đúng các bản bạn đã chạy thử. Lưu ý nó ghi cả gói phụ thuộc gián tiếp, nên chạy trong venv sạch của dự án để danh sách không lẫn rác.",
+   "tomTat": "In danh sách gói đang cài trong môi trường hiện tại kèm phiên bản (dạng requirements) — ảnh chụp để người khác cài lại gần giống, không phải lockfile.",
+   "moTa": "`pip freeze` liệt kê các gói trong môi trường hiện tại, sắp theo tên; gói cài từ PyPI in dạng `tên==phiên-bản`, nhưng gói cài editable hiện dạng `-e ...` và gói cài từ URL/thư mục hiện dạng `tên @ file:///...` hoặc `tên @ git+https://...`. Ghi ra `requirements.txt` để đồng đội hoặc máy chủ cài lại các bản bạn đã chạy thử. Đây chỉ là ảnh chụp những gì đang cài, không phải lockfile do bộ giải phụ thuộc tạo ra (không có hash, không ghi nguồn index, không tách gói theo hệ điều hành/phiên bản Python) — cài lại ở máy khác còn phụ thuộc phiên bản Python, hệ điều hành/kiến trúc CPU, index gói và thư viện hệ thống, nên không bảo đảm \"y hệt\". Nó ghi cả gói phụ thuộc gián tiếp, nên chạy trong venv sạch của dự án để danh sách không lẫn rác.",
    "lienTuong": "Như chụp ảnh lại kệ gia vị đúng lúc món ăn ngon nhất — lần sau nấu lại theo đúng ảnh là ra vị cũ.",
    "cuPhap": [
     "pip freeze [tuỳ chọn]"
@@ -1597,12 +1597,12 @@
     {
      "tieuDe": "Ghi ra requirements.txt",
      "lenh": "pip freeze > requirements.txt",
-     "giai": "Ghi đè file cũ. Commit file này cùng code."
+     "giai": "Ghi đè file cũ. Trước khi commit, xem lại bằng `git diff requirements.txt`: kiểm không có dòng `-e`, `@ file:///` trỏ vào đường dẫn máy bạn, hay URL có token/mật khẩu (vd `git+https://user:token@...`). Muốn chủ động ghim phiên bản cho gói gián tiếp thì dùng file constraints riêng (`pip install -r requirements.txt -c constraints.txt`)."
     },
     {
-     "tieuDe": "Dựng lại môi trường ở máy khác",
+     "tieuDe": "Cài lại môi trường ở máy khác",
      "lenh": "pip install -r requirements.txt",
-     "giai": "Chạy trong venv mới tạo."
+     "giai": "Chạy trong venv mới tạo, nên cùng phiên bản Python. Kết quả gần giống chứ không chắc y hệt: gói có phần biên dịch (wheel) có thể khác theo hệ điều hành/kiến trúc, hoặc không có bản phù hợp. Cần tái lập chặt thì dùng lockfile có hash (`pip-tools` với `--generate-hashes`, `uv lock`, `poetry lock`)."
     },
     {
      "tieuDe": "Tìm phiên bản một gói",
@@ -4080,12 +4080,12 @@
      "giai": "Hiển thị chi tiết từng bước tải, giải nén, kiểm tra và hậu cài đặt."
     },
     {
-     "co": "-y, --yes",
-     "giai": "Không hỏi xác nhận trước khi tải và cài. Bản Homebrew mới mặc định hỏi `y/N` trước khi cài; thêm `-y` khi chạy trong script."
+     "co": "-y, --yes, --no-ask",
+     "giai": "Không hỏi xác nhận trước khi tải và cài. Homebrew bản mới mặc định ở chế độ hỏi (ask mode); thêm `-y` hoặc đặt biến `HOMEBREW_NO_ASK=1` khi chạy trong script. (Theo `brew install --help` của Homebrew 7.x; bản cũ có thể không có cờ này — kiểm bằng `brew install --help`.)"
     },
     {
      "co": "-f, --force",
-     "giai": "Cài formula mà không kiểm tra bản keg-only hoặc bản chưa di trú đã có; với cask thì ghi đè file ứng dụng đã tồn tại."
+     "giai": "Cài formula mà không kiểm tra bản keg-only hoặc bản chưa di trú đã cài trước đó; với cask thì ghi đè các file đã tồn tại (trừ binary/symlink không thuộc chính cask đó). Chỉ dùng khi hiểu vì sao lần cài thường bị chặn."
     },
     {
      "co": "-s, --build-from-source",
@@ -4139,10 +4139,15 @@
     {
      "loi": "Error: The `brew link` step did not complete successfully",
      "nguyenNhan": "Đã có sẵn file trùng tên trong `/opt/homebrew/bin` hoặc `/usr/local/bin` từ lần cài thủ công trước.",
-     "sua": "Xem file nào sẽ bị ghi đè bằng `brew link --overwrite <tên-gói> --dry-run`; nếu đúng là file cũ do bạn cài tay thì chạy `brew link --overwrite <tên-gói>`."
+     "sua": "Trước hết xem chính xác file nào sẽ bị XOÁ/ghi đè: `brew link --overwrite --dry-run <tên-gói>`. Kiểm từng file đó từ đâu ra (`ls -l <file>`; trên macOS có thể thử `pkgutil --file-info <file>` xem có thuộc bộ cài .pkg nào không) và sao lưu chúng (vd `cp -p <file> ~/backup-brew/`). Chỉ khi chắc đó là file cũ do bạn cài tay và không chương trình nào khác cần, mới chạy `brew link --overwrite <tên-gói>` — lệnh này xoá các file trùng tên trong prefix của Homebrew."
     }
    ],
-   "canhBao": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`brew link --overwrite` XOÁ file trùng tên trong `/opt/homebrew` hoặc `/usr/local` (có thể là chương trình bạn cài bằng bộ cài khác). Luôn chạy `--dry-run` trước để xem danh sách, sao lưu những file đó, rồi mới chạy thật."
+    }
+   ],
    "meo": [
     "Nếu chưa biết tên chính xác của gói, gõ `brew search <từ-khoá>` và xem mô tả chi tiết bằng `brew info <tên-gói>` trước khi cài.",
     "Gói cài theo phiên bản cố định như `postgresql@16` thường là keg-only (không tự gắn vào `PATH`); hãy đọc kỹ phần `Caveats` in ra ở cuối lệnh cài để thêm vào `~/.zshrc`."

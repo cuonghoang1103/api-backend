@@ -28,6 +28,15 @@ const DB_TEXT = `{
 }`;
 const DB = JSON.parse(DB_TEXT);
 
+// Phiên bản (21/12/2026, mục 68 danh sách rà soát): bài này và json-server GIẢ của máy chấm (frontend/…/cham/domAgent.ts —
+// "như json-server 0.17") theo json-server 0.17.4 (v0). npm dist-tag `latest` = 1.0.0-beta.15 (registry.npmjs.org, đo
+// 21/12/2026) ⇒ `npm i json-server` / `npx json-server` không ghi phiên bản sẽ cài v1. Khác biệt theo README chính thức
+// (github.com/typicode/json-server, mục "Migration Notes (v0 → v1)") + phần truy vấn của README v1.
+const BAN = {
+  en: '<p><b>Version:</b> this exercise and its grader follow <b>json-server 0.17.4</b> (v0). Install it pinned: <code>npm i -D json-server@0.17.4</code> (or run <code>npx json-server@0.17.4 …</code>). Without a version, <code>npm i json-server</code> and <code>npx json-server</code> now get the npm <code>latest</code> tag — <b>1.0.0-beta.15</b> when checked on 21/12/2026 — and v1 behaves differently: <code>id</code> is always a string (auto-generated when missing), <code>_expand</code> is gone (use <code>_embed</code>), pagination is <code>_page</code> + <code>_per_page</code> instead of <code>_limit</code>, and descending sort is written <code>_sort=-views</code>. Source: the official README, “Migration Notes (v0 → v1)”.</p>',
+  vi: '<p><b>Phiên bản:</b> bài này và máy chấm theo <b>json-server 0.17.4</b> (v0). Cài có ghim phiên bản: <code>npm i -D json-server@0.17.4</code> (hoặc chạy <code>npx json-server@0.17.4 …</code>). Không ghi phiên bản thì <code>npm i json-server</code> và <code>npx json-server</code> giờ lấy tag <code>latest</code> của npm — <b>1.0.0-beta.15</b> khi kiểm ngày 21/12/2026 — mà v1 chạy khác: <code>id</code> luôn là chuỗi (tự sinh nếu thiếu), bỏ <code>_expand</code> (dùng <code>_embed</code>), phân trang bằng <code>_page</code> + <code>_per_page</code> thay cho <code>_limit</code>, sắp giảm dần viết <code>_sort=-views</code>. Nguồn: README chính thức, mục “Migration Notes (v0 → v1)”.</p>',
+};
+
 export default doiDau({
   slug: 'fer202-11-ex26-json-server',
   ten: 'Exercise 26 — json-server',
@@ -40,8 +49,8 @@ export default doiDau({
       doKho: 'EASY', phut: 6,
       khaiNiem: ['npm', 'db.json', 'watch mode', 'port'], the: ['json-server', 'order', 'exercise-26'],
       moTa: {
-        en: '<p>You need a backend for the fetch/axios exercises before the real API exists. Put the steps in the right order, from installing the tool to calling it from React.</p>',
-        vi: '<p>Bạn cần backend cho các bài fetch/axios khi API thật chưa có. Hãy xếp các bước đúng thứ tự, từ cài công cụ tới gọi nó từ React.</p>',
+        en: '<p>You need a backend for the fetch/axios exercises before the real API exists. Put the steps in the right order, from installing the tool to calling it from React.</p>' + BAN.en,
+        vi: '<p>Bạn cần backend cho các bài fetch/axios khi API thật chưa có. Hãy xếp các bước đúng thứ tự, từ cài công cụ tới gọi nó từ React.</p>' + BAN.vi,
       },
       goiY: ['Không thể chạy server khi chưa có tệp dữ liệu.', 'Kiểm bằng trình duyệt trước khi viết code React.'],
       loiHayGap: ['Chạy React và json-server cùng cổng 3000 ⇒ xung đột cổng; dùng --port 9999.', 'Quên --watch ⇒ sửa db.json tay không thấy cập nhật.'],
@@ -49,9 +58,9 @@ export default doiDau({
       thuatNgu: [{ en: 'mock API', vi: 'API giả để phát triển giao diện trước' }],
       cauHoi: [
         o('s1', 'Order the steps', [
-          ['c', 'Run <code>npx json-server --watch db.json --port 9999</code>'],
+          ['c', 'Run <code>npx json-server --watch db.json --port 9999</code> (npx uses the 0.17.4 installed in the project)'],
           ['e', 'Call <code>http://localhost:9999/posts</code> from React with axios'],
-          ['a', 'Install: <code>npm install -g json-server</code> (or use npx)'],
+          ['a', 'Install the pinned version: <code>npm install -D json-server@0.17.4</code>'],
           ['d', 'Open <code>http://localhost:9999/posts</code> in the browser to check the JSON'],
           ['b', 'Create <code>db.json</code> with collections such as <code>posts</code> and <code>users</code>'],
         ], ['a', 'b', 'c', 'd', 'e'], 'Install → data file → start server → check in browser → use from React.|||Cài → tệp dữ liệu → chạy server → thử bằng trình duyệt → dùng từ React.'),
@@ -63,8 +72,8 @@ export default doiDau({
       doKho: 'MEDIUM', phut: 12,
       khaiNiem: ['routes from collections', 'filters', '_sort/_order/_limit', 'q search', 'POST ids'], the: ['json-server', 'table', 'exercise-26'],
       moTa: {
-        en: `<p>json-server serves this <code>db.json</code>:</p><pre>${DB_TEXT.replace(/</g, '&lt;')}</pre><p>For each request fill what the server returns. Requests are independent (each starts from this file).</p>`,
-        vi: `<p>json-server phục vụ <code>db.json</code> này:</p><pre>${DB_TEXT.replace(/</g, '&lt;')}</pre><p>Với mỗi request, điền kết quả server trả về. Các request độc lập (đều bắt đầu từ tệp này).</p>`,
+        en: `<p>json-server serves this <code>db.json</code>:</p><pre>${DB_TEXT.replace(/</g, '&lt;')}</pre><p>For each request fill what the server returns. Requests are independent (each starts from this file). Behaviour of <b>json-server 0.17.4</b> (numeric ids, <code>_limit</code>, <code>q</code>) — v1 differs, see the version note in the first exercise of this set.</p>`,
+        vi: `<p>json-server phục vụ <code>db.json</code> này:</p><pre>${DB_TEXT.replace(/</g, '&lt;')}</pre><p>Với mỗi request, điền kết quả server trả về. Các request độc lập (đều bắt đầu từ tệp này). Theo hành vi của <b>json-server 0.17.4</b> (id số, <code>_limit</code>, <code>q</code>) — v1 khác, xem ghi chú phiên bản ở bài đầu của bộ này.</p>`,
       },
       bang: [{
         ma: 'r', de: 'What comes back?',
@@ -96,8 +105,8 @@ export default doiDau({
       jsonServer: { base: B, db: DB },
       khaiNiem: ['_expand', '_embed', 'one request instead of N'], the: ['json-server', 'axios', 'exercise-26'],
       moTa: {
-        en: '<p>Show each post with its author\'s name and its number of comments using ONE request: <code>GET /posts?_expand=user&amp;_embed=comments</code>. <code>_expand=user</code> follows <code>userId</code> to attach <code>post.user</code>; <code>_embed=comments</code> attaches <code>post.comments</code> (comments whose <code>postId</code> matches).</p>',
-        vi: '<p>Hiện mỗi bài viết kèm tên tác giả và số bình luận chỉ bằng MỘT request: <code>GET /posts?_expand=user&amp;_embed=comments</code>. <code>_expand=user</code> theo <code>userId</code> để gắn <code>post.user</code>; <code>_embed=comments</code> gắn <code>post.comments</code> (comment có <code>postId</code> khớp).</p>',
+        en: '<p>Show each post with its author\'s name and its number of comments using ONE request: <code>GET /posts?_expand=user&amp;_embed=comments</code>. <code>_expand=user</code> follows <code>userId</code> to attach <code>post.user</code>; <code>_embed=comments</code> attaches <code>post.comments</code> (comments whose <code>postId</code> matches).</p><p><i><code>_expand</code> exists only in json-server v0 (this course uses 0.17.4); v1 removed it in favour of <code>_embed</code>.</i></p>',
+        vi: '<p>Hiện mỗi bài viết kèm tên tác giả và số bình luận chỉ bằng MỘT request: <code>GET /posts?_expand=user&amp;_embed=comments</code>. <code>_expand=user</code> theo <code>userId</code> để gắn <code>post.user</code>; <code>_embed=comments</code> gắn <code>post.comments</code> (comment có <code>postId</code> khớp).</p><p><i><code>_expand</code> chỉ có ở json-server v0 (khoá dùng 0.17.4); v1 đã bỏ, chỉ còn <code>_embed</code>.</i></p>',
       },
       yeuCau: [
         { en: 'Rows <code>li.post</code>: <code>.title</code>, <code>.author</code> (<code>by Binh</code>), <code>.comments</code> (<code>2 comments</code> / <code>1 comment</code> / <code>No comments</code>).', vi: 'Dòng <code>li.post</code>: <code>.title</code>, <code>.author</code> (<code>by Binh</code>), <code>.comments</code> (<code>2 comments</code> / <code>1 comment</code> / <code>No comments</code>).' },

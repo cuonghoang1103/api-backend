@@ -66,6 +66,11 @@ const REACTION_KEYS: ReactionType[] = ['LIKE', 'LOVE', 'HAHA', 'SAD', 'ANGRY'];
 
 const MAX_PREVIEW_LENGTH = 600;
 
+/** Lỗi phát do NGUỒN (tệp mất ⇒ 404, hoặc định dạng không phát được) — thử lại không giúp gì. */
+function laVideoMat(v: HTMLVideoElement): boolean {
+  return v.error?.code === 4; // MediaError.MEDIA_ERR_SRC_NOT_SUPPORTED
+}
+
 /**
  * Cắt phần xem trước của một bài dài.
  *
@@ -75,6 +80,7 @@ const MAX_PREVIEW_LENGTH = 600;
  * ta kéo dài tới dấu đóng nếu nó ở gần (khối code ngắn — xem trọn vẹn còn
  * hay hơn), còn không thì lùi về trước dấu mở.
  */
+
 function previewOf(text: string): string {
   let end = MAX_PREVIEW_LENGTH;
   const openFences = (text.slice(0, end).match(/```/g) || []).length;
@@ -1787,6 +1793,8 @@ function VideoPlayerModal({ src, onClose }: { src: string; onClose: () => void }
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  // Tệp video không còn (404 ⇒ MEDIA_ERR_SRC_NOT_SUPPORTED): thử lại vô ích, nói thẳng.
+  const [videoGone, setVideoGone] = useState(false);
   const hideControlsTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Pause EVERY inline feed video while this modal is open, and keep
@@ -1923,7 +1931,7 @@ function VideoPlayerModal({ src, onClose }: { src: string; onClose: () => void }
           onStalled={() => setIsBuffering(true)}
           onPlaying={() => { setIsBuffering(false); setVideoError(false); }}
           onCanPlay={() => setIsBuffering(false)}
-          onError={() => { setVideoError(true); setIsBuffering(false); }}
+          onError={(e) => { setVideoError(true); setVideoGone(laVideoMat(e.currentTarget)); setIsBuffering(false); }}
           onVolumeChange={() => {
             const v = videoRef.current;
             if (!v) return;
@@ -1947,12 +1955,15 @@ function VideoPlayerModal({ src, onClose }: { src: string; onClose: () => void }
             className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center"
             onClick={(e) => {
               e.stopPropagation();
+              if (videoGone) return;
               const v = videoRef.current;
               if (v) { setVideoError(false); setIsBuffering(true); v.load(); v.play().catch(() => {}); }
             }}
           >
-            <RotateCcw className="h-8 w-8 text-white" />
-            <span className="text-sm font-medium text-white">Không tải được video — chạm để thử lại</span>
+            {!videoGone && <RotateCcw className="h-8 w-8 text-white" />}
+            <span className="text-sm font-medium text-white">
+              {videoGone ? 'Video này không còn trên máy chủ' : 'Không tải được video — chạm để thử lại'}
+            </span>
           </div>
         )}
 
@@ -2755,6 +2766,8 @@ function MediaItem({
   // a retry affordance instead of a dead frame.
   const [isBuffering, setIsBuffering] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  // Tệp video không còn (404 ⇒ MEDIA_ERR_SRC_NOT_SUPPORTED): thử lại vô ích, nói thẳng.
+  const [videoGone, setVideoGone] = useState(false);
   // True while a VideoPlayerModal is open anywhere on the page. Inline
   // videos must NOT play while a modal is up (only the modal should have
   // sound/motion), and must resume — if still in view — once it closes.
@@ -2944,7 +2957,7 @@ function MediaItem({
             onWaiting={() => setIsBuffering(true)}
             onStalled={() => setIsBuffering(true)}
             onPlaying={() => { setIsBuffering(false); setVideoError(false); }}
-            onError={() => { setVideoError(true); setIsBuffering(false); }}
+            onError={(e) => { setVideoError(true); setVideoGone(laVideoMat(e.currentTarget)); setIsBuffering(false); }}
             // Retry autoplay once the media is actually playable. A
             // play() fired before data is buffered can no-op on some
             // browsers; flipping canPlay re-runs the play effect.
@@ -2996,12 +3009,15 @@ function MediaItem({
             className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/70 px-4 text-center"
             onClick={(e) => {
               e.stopPropagation();
+              if (videoGone) return;
               const v = videoRef.current;
               if (v) { setVideoError(false); setIsBuffering(true); v.load(); v.play().catch(() => {}); }
             }}
           >
-            <RotateCcw className="h-7 w-7 text-white" />
-            <span className="text-xs font-medium text-white">Không tải được video — chạm để thử lại</span>
+            {!videoGone && <RotateCcw className="h-7 w-7 text-white" />}
+            <span className="text-xs font-medium text-white">
+              {videoGone ? 'Video này không còn trên máy chủ' : 'Không tải được video — chạm để thử lại'}
+            </span>
           </div>
         )}
 

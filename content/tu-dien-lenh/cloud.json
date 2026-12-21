@@ -410,7 +410,7 @@
     {
      "tieuDe": "Tải bản sao lưu về máy",
      "lenh": "aws s3 cp s3://my-app-backups/postgres/shop-2026-11-30.dump ./",
-     "giai": "Tải xuống từ S3 ra internet có tính phí băng thông.",
+     "giai": "Tải xuống từ S3 ra internet có tính phí băng thông. Nếu thư mục đích đã có file cùng tên, nó bị GHI ĐÈ không hỏi — tải vào thư mục riêng hoặc đổi tên đích khi cần giữ bản cũ.",
      "ketQua": "download: s3://my-app-backups/postgres/shop-2026-11-30.dump to ./shop-2026-11-30.dump"
     },
     {
@@ -421,8 +421,8 @@
     },
     {
      "tieuDe": "Sao lưu Postgres thẳng lên S3",
-     "lenh": "pg_dump -Fc shop | aws s3 cp - s3://my-app-backups/postgres/shop-$(date +%F).dump --storage-class STANDARD_IA",
-     "giai": "`-` đọc từ stdin, không cần file tạm trên đĩa. Dump trên 50 GB thì thêm `--expected-size`."
+     "lenh": "set -o pipefail; pg_dump -Fc shop | aws s3 cp - s3://my-app-backups/postgres/shop-$(date +%F).dump --storage-class STANDARD_IA || echo \"SAO LUU LOI\" >&2",
+     "giai": "`-` đọc từ stdin, không cần file tạm trên đĩa. Dump trên 50 GB thì thêm `--expected-size`. Bẫy lớn: nếu `pg_dump` chết giữa chừng, `aws s3 cp` vẫn đẩy phần đã nhận lên và báo upload thành công — bạn có một bản sao lưu DỞ DANG trông như bình thường. `set -o pipefail` (bash) làm cả ống trả mã lỗi khi `pg_dump` lỗi; trong script thật hãy dừng hẳn (`exit 1`), xoá hoặc đánh dấu object hỏng, và định kỳ thử khôi phục: tối thiểu `aws s3 cp s3://.../shop-YYYY-MM-DD.dump - | pg_restore --list > /dev/null`, tốt hơn là khôi phục vào một CSDL thử."
     },
     {
      "tieuDe": "Đặt cache dài cho file tĩnh",
@@ -450,7 +450,7 @@
    "canhBao": [
     {
      "muc": "can-than",
-     "noiDung": "Đối tượng cùng tên ở đích bị ghi đè không hỏi (bật Versioning cho bucket quan trọng để còn bản cũ). Tải xuống ra internet và lưu trữ đều tính tiền — chép nhầm cả bucket vài trăm GB về máy là ra hoá đơn đáng kể."
+     "noiDung": "Đối tượng cùng tên ở đích bị ghi đè không hỏi; khi tải XUỐNG, file cục bộ cùng tên cũng bị ghi đè. Bật Versioning cho bucket quan trọng để còn bản cũ — nhưng Versioning không thay được bản sao lưu độc lập (khác tài khoản/khu vực, có khoá chống xoá), vì ai có quyền xoá bucket hoặc lộ khoá vẫn xoá được mọi phiên bản. Tải xuống ra internet và lưu trữ đều tính tiền — chép nhầm cả bucket vài trăm GB về máy là ra hoá đơn đáng kể."
     }
    ],
    "meo": [

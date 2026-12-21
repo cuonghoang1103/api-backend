@@ -23,16 +23,16 @@
         "rest",
         "table"
       ],
-      "problemHtml": "<p>A REST API for students lives at <code>/students</code>. For each operation fill the HTTP <b>method</b> (GET, POST, PUT, PATCH, DELETE), the <b>URI</b> (use <code>/students</code> or <code>/students/5</code>) and the usual <b>success status code</b>. Then match common error situations to their status code.</p><p><i>Tip: read every option before choosing — the wrong options are real mistakes students make in the FE exam.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
-      "problemHtmlVi": "<p>API REST cho sinh viên ở <code>/students</code>. Với mỗi thao tác điền <b>method</b> HTTP (GET, POST, PUT, PATCH, DELETE), <b>URI</b> (dùng <code>/students</code> hoặc <code>/students/5</code>) và <b>mã thành công</b> thường gặp. Sau đó ghép tình huống lỗi với mã trạng thái.</p><p><i>Mẹo: đọc hết các lựa chọn rồi mới chọn — các phương án sai đều là lỗi thật sinh viên hay mắc trong đề FE.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "problemHtml": "<p>A REST API for students lives at <code>/students</code>. For each operation fill the HTTP <b>method</b> (GET, POST, PUT, PATCH, DELETE), the <b>URI</b> (use <code>/students</code> or <code>/students/5</code>) and the usual <b>success status code</b>. Then match common error situations to their status code.</p><p><i>Tip: type your answer into every cell (no list to pick from) — spelling counts; capitals and extra spaces are ignored.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>API REST cho sinh viên ở <code>/students</code>. Với mỗi thao tác điền <b>method</b> HTTP (GET, POST, PUT, PATCH, DELETE), <b>URI</b> (dùng <code>/students</code> hoặc <code>/students/5</code>) và <b>mã thành công</b> thường gặp. Sau đó ghép tình huống lỗi với mã trạng thái.</p><p><i>Mẹo: gõ câu trả lời vào từng ô (không có danh sách để chọn) — phải đúng chính tả; chữ hoa/thường và dấu cách thừa không tính.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "Question → choose an option",
-          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
-          "explanation": "Each question is one check.|||Mỗi câu là một kiểm."
+          "input": "Each cell → type the value|||Mỗi ô → gõ giá trị",
+          "output": "Correct / Incorrect per cell + explanation after Submit|||Đúng / Sai từng ô + giải thích sau khi Nộp",
+          "explanation": "Each answer cell is one check.|||Mỗi ô trả lời là một kiểm."
         }
       ],
       "hintsJson": [

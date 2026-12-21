@@ -1793,7 +1793,7 @@
    "lienTuong": "Như vặn ba công tắc riêng cho chủ nhà, người cùng nhóm và khách ngoài để quyết định ai được nhìn vào, ai được sửa đồ và ai được mở cửa bước vào phòng.",
    "cuPhap": [
     "chmod [tuỳ chọn] <chế-độ> <file...>",
-    "chmod [tuỳ chọn] --reference=<file-mẫu> <file...>"
+    "chmod [tuỳ chọn] --reference=<file-mẫu> <file...>   # chỉ GNU (Linux)"
    ],
    "tuyChon": [
     {
@@ -1833,14 +1833,14 @@
      "ketQua": "-rwxr-xr-x 1 minh minh 412 Nov 30 09:00 deploy.sh"
     },
     {
-     "tieuDe": "Khoá chặt khoá bí mật SSH (bắt buộc để SSH chấp nhận)",
+     "tieuDe": "Khoá chặt khoá bí mật SSH",
      "lenh": "chmod 600 ~/.ssh/id_ed25519",
-     "giai": "`600` nghĩa là chỉ chủ sở hữu được đọc và ghi; nhóm và người khác hoàn toàn không có quyền."
+     "giai": "`600` nghĩa là chỉ chủ sở hữu được đọc và ghi; nhóm và người khác hoàn toàn không có quyền. Đây không phải mức duy nhất: OpenSSH chỉ từ chối khi nhóm hoặc người khác có BẤT KỲ quyền nào trên file khoá, nên `400` (chỉ chủ đọc) cũng được chấp nhận."
     },
     {
      "tieuDe": "Đặt quyền tiêu chuẩn cho thư mục web",
      "lenh": "chmod 755 /var/www/example.com",
-     "giai": "Chủ có toàn quyền (`7`), nhóm và người khác được vào thư mục và đọc (`5`) nhưng không được sửa hay xoá."
+     "giai": "Chủ có toàn quyền (`7`), nhóm và người khác được liệt kê và đi vào thư mục (`5`) nhưng không tạo, xoá hay đổi tên mục bên trong. Quyền của thư mục KHÔNG quyết định việc đọc/sửa NỘI DUNG từng file: một file `666` trong thư mục `755` vẫn bị người khác sửa được, còn file `600` thì họ không đọc được — kiểm cả quyền file (`ls -l`)."
     },
     {
      "tieuDe": "Chỉ thêm quyền ghi cho nhóm mà giữ nguyên các quyền khác",
@@ -1848,9 +1848,9 @@
      "giai": "Dạng ký hiệu giúp điều chỉnh đúng một quyền mà không sợ vô tình ghi đè các quyền còn lại."
     },
     {
-     "tieuDe": "Đổi quyền đệ quy an toàn cho thư mục dự án bằng chữ X viết hoa",
+     "tieuDe": "Đổi quyền đệ quy cho thư mục dự án bằng chữ X viết hoa",
      "lenh": "chmod -R u=rwX,g=rX,o= /srv/project",
-     "giai": "Chữ `X` hoa chỉ cấp quyền `x` cho thư mục hoặc file vốn đã có quyền `x`, không biến file văn bản thành file chạy."
+     "giai": "Chữ `X` hoa chỉ cấp quyền `x` cho thư mục hoặc cho file vốn đã có quyền `x` với ít nhất một đối tượng, nên không biến file văn bản thành file chạy. Nhưng `-R` vẫn đổi quyền HÀNG LOẠT: trước khi chạy, kiểm chủ sở hữu/nhóm (`ls -ld`, `stat`) có đúng như bạn nghĩ không, chắc đường dẫn là đúng thư mục, xem có ACL (`getfacl`) không, và lưu trạng thái cũ để khôi phục được (trên Linux: `getfacl -R /srv/project > quyen-cu.acl`, khôi phục bằng `setfacl --restore=quyen-cu.acl`)."
     },
     {
      "tieuDe": "Chỉ hiện những file thực sự đổi quyền (Linux)",
@@ -1867,8 +1867,8 @@
     },
     {
      "loi": "Permissions 0644 for '/home/minh/.ssh/id_ed25519' are too open.",
-     "nguyenNhan": "SSH từ chối dùng private key nếu nhóm hoặc người khác có quyền đọc file.",
-     "sua": "Đặt lại quyền chặt cho file khoá: `chmod 600 ~/.ssh/id_ed25519` và thư mục `.ssh`: `chmod 700 ~/.ssh`."
+     "nguyenNhan": "SSH từ chối dùng private key nếu nhóm hoặc người khác có bất kỳ quyền nào (đọc, ghi hay thực thi) trên file.",
+     "sua": "Đặt lại quyền chặt cho file khoá: `chmod 600 ~/.ssh/id_ed25519` (hoặc `400`) và thư mục `.ssh`: `chmod 700 ~/.ssh`."
     },
     {
      "loi": "bash: cd: mydir: Permission denied (zsh in: cd: permission denied: mydir)",
@@ -1898,7 +1898,8 @@
     "umask",
     "setfacl",
     "ls",
-    "stat"
+    "stat",
+    "namei"
    ],
    "muonLam": [
     "cấp quyền thực thi cho file sh",
@@ -2510,6 +2511,111 @@
     "posix acl",
     "default acl",
     "permissions"
+   ]
+  },
+  {
+   "slug": "namei",
+   "ten": "namei",
+   "hdh": [
+    "linux"
+   ],
+   "muc": "trung-cap",
+   "tomTat": "Đi lần lượt từng thành phần của một đường dẫn và in quyền, chủ sở hữu của mỗi thư mục — tìm ra thư mục nào đang chặn quyền truy cập.",
+   "moTa": "`namei` (gói util-linux) tách đường dẫn thành từng phần (`/`, `var`, `www`, …) và in thông tin từng phần, kể cả đi theo symlink tới đích cuối. Với `-l`, mỗi dòng có quyền và chủ/nhóm. Lý do nó hữu ích: muốn đọc `/var/www/app/index.html`, một user không chỉ cần quyền đọc file mà còn cần quyền `x` (đi qua) trên MỌI thư mục cha. Lỗi \"Permission denied\" / nginx trả 403 dù file đã `644` thường do một thư mục ở giữa thiếu quyền — `ls -l` từng cấp rất mất công, còn `namei -l` cho thấy cả chuỗi trong một lần.",
+   "lienTuong": "Như đi dọc hành lang kiểm từng cánh cửa từ cổng toà nhà tới phòng làm việc: chỉ cần một cửa khoá là không vào được, dù cửa phòng cuối mở toang.",
+   "cuPhap": [
+    "namei [tuỳ chọn] <đường-dẫn...>"
+   ],
+   "tuyChon": [
+    {
+     "co": "-l, --long",
+     "giai": "Dạng dài: tương đương `-m -o -v` — in quyền, chủ sở hữu, nhóm và căn cột cho dễ đọc. Dạng hay dùng nhất."
+    },
+    {
+     "co": "-m, --modes",
+     "giai": "In chuỗi quyền kiểu `ls -l` (vd `drwxr-x---`) cho từng thành phần."
+    },
+    {
+     "co": "-o, --owners",
+     "giai": "In chủ sở hữu và nhóm của từng thành phần."
+    },
+    {
+     "co": "-x, --mountpoints",
+     "giai": "Đánh dấu thư mục là điểm gắn (mount point) bằng chữ `D`."
+    },
+    {
+     "co": "-n, --nosymlinks",
+     "giai": "Không đi theo symlink (chỉ in chính link)."
+    },
+    {
+     "co": "-v, --vertical",
+     "giai": "Căn thẳng cột chuỗi quyền."
+    }
+   ],
+   "viDu": [
+    {
+     "tieuDe": "Tìm thư mục nào làm nginx báo 403",
+     "lenh": "namei -l /var/www/app/index.html",
+     "giai": "Đọc từ trên xuống: user `www-data` của nginx không phải `deploy` và không thuộc nhóm `deploy`, nên với thư mục `app` (`drwx------`) nó không có quyền `x` để đi qua — file `index.html` có `644` cũng vô ích. Sửa đúng chỗ: cấp quyền đi qua cho thư mục đó (vd `chmod o+x /var/www/app` hoặc dùng nhóm/ACL), không phải `chmod 777` cả cây. Output dưới đây là MINH HOẠ.",
+     "ketQua": "f: /var/www/app/index.html\ndrwxr-xr-x root   root   /\ndrwxr-xr-x root   root   var\ndrwxr-xr-x root   root   www\ndrwx------ deploy deploy app\n-rw-r--r-- deploy deploy index.html"
+    },
+    {
+     "tieuDe": "Xem một symlink thực ra trỏ tới đâu, qua những thư mục nào",
+     "lenh": "namei -l /etc/localtime",
+     "giai": "Dòng bắt đầu bằng `l` là symlink; namei đi tiếp theo đích và in cả chuỗi tới file thật. Output minh hoạ trên Ubuntu.",
+     "ketQua": "f: /etc/localtime\ndrwxr-xr-x root root /\ndrwxr-xr-x root root etc\nlrwxrwxrwx root root localtime -> /usr/share/zoneinfo/Asia/Ho_Chi_Minh\ndrwxr-xr-x root root   /\ndrwxr-xr-x root root   usr\ndrwxr-xr-x root root   share\ndrwxr-xr-x root root   zoneinfo\ndrwxr-xr-x root root   Asia\n-rw-r--r-- root root   Ho_Chi_Minh"
+    },
+    {
+     "tieuDe": "Kiểm lại bằng chính user dịch vụ",
+     "lenh": "sudo -u www-data test -r /var/www/app/index.html && echo \"doc duoc\" || echo \"KHONG doc duoc\"",
+     "giai": "`namei` chỉ in bit quyền; bước này thử thật bằng user của dịch vụ, nên tính cả nhóm phụ, ACL và các lớp như AppArmor/SELinux mà `namei` không thấy (riêng AppArmor/SELinux áp theo chương trình nên vẫn có thể khác khi chính nginx đọc)."
+    }
+   ],
+   "loiHayGap": [
+    {
+     "loi": "namei: failed to stat: /var/www/app/index.html: Permission denied",
+     "nguyenNhan": "Chính user đang chạy `namei` không đi qua được một thư mục trong chuỗi, nên namei không đọc được các phần phía sau (dòng cuối cùng in được thường là thư mục đang chặn).",
+     "sua": "Chạy `sudo namei -l <đường-dẫn>` để thấy toàn bộ chuỗi, rồi đối chiếu với user/nhóm thực sự cần truy cập."
+    },
+    {
+     "loi": "Quyền nhìn đúng hết mà vẫn bị từ chối",
+     "nguyenNhan": "`namei -l` không hiện ACL, thuộc tính (`chattr`), tuỳ chọn mount như `noexec`, hay chính sách AppArmor/SELinux.",
+     "sua": "Xem ACL bằng `getfacl`, mount bằng `findmnt -T <đường-dẫn>`, và log của AppArmor/SELinux (`journalctl -k`, `ausearch -m avc`); dùng `namei -x` để thấy chỗ nào là điểm gắn."
+    }
+   ],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`namei` chỉ đọc. Khi thấy thư mục chặn quyền, chỉ mở đúng quyền cần thiết ở đúng thư mục đó (thường là `x` cho nhóm/người khác trên thư mục, hoặc ACL cho riêng user dịch vụ) — đừng sửa bằng `chmod -R 777` hay mở quyền đọc cho cả thư mục chứa bí mật như `.env`, khoá SSH."
+    }
+   ],
+   "meo": [
+    "Nhớ: muốn mở một file cần quyền `x` trên MỌI thư mục cha; muốn liệt kê thư mục cần thêm `r`; muốn tạo/xoá/đổi tên file trong thư mục cần `w` + `x` trên thư mục đó.",
+    "`namei` nhận nhiều đường dẫn một lần: `namei -l /var/www/app /srv/data/upload` để so hai chỗ."
+   ],
+   "khacBiet": "Chỉ có trên Linux (gói util-linux). macOS không có `namei`: kiểm từng cấp bằng `ls -ld / /var /var/www ...` hoặc vòng lặp tự viết. Windows dùng `icacls <đường-dẫn>` cho từng thư mục.",
+   "lienQuan": [
+    "chmod",
+    "chown",
+    "ls",
+    "stat",
+    "getfacl",
+    "sudo",
+    "findmnt"
+   ],
+   "muonLam": [
+    "tìm thư mục nào chặn quyền truy cập",
+    "sửa lỗi permission denied khi mở file",
+    "nginx báo 403 forbidden do quyền thư mục",
+    "xem quyền của từng thư mục trên đường dẫn"
+   ],
+   "tuKhoa": [
+    "namei",
+    "permission denied",
+    "403",
+    "path permissions",
+    "directory traversal",
+    "util-linux"
    ]
   },
   {

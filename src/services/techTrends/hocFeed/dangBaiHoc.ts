@@ -8,6 +8,9 @@
  *
  * Bật tự đăng: `FEED_HOC_AUTOPOST=true` (MẶC ĐỊNH TẮT, giống mọi việc chạy
  * nền khác của repo). Số bài/ngày: `FEED_HOC_MOI_NGAY` (1–5, mặc định 3).
+ * KHÔNG lặp bài đã đăng (21/12/2026) — hết thư viện thì ngừng; `FEED_HOC_CHO_LAP=true`
+ * mới cho đăng lại bài cũ hơn 120 ngày. Lịch sử đọc tới 5000 bài (trước 200 ⇒
+ * bài đăng trước đó hơn 200 bài sẽ bị "quên" và đăng lại).
  * Nút chạy tay ở admin không phụ thuộc cờ.
  */
 import { prisma } from '../../../config/database.js';
@@ -27,7 +30,7 @@ const BAI_BY_ID = new Map(THU_VIEN.map((b) => [b.id, b]));
 const ID_THEO_DONG_DAU = new Map(THU_VIEN.map((b) => [dongDau(b), b.id]));
 
 /** Lịch sử bài học đã đăng (mới nhất trước), nhận ra bài theo dòng đầu. */
-export async function docLichSu(botId: number, gioiHan = 200): Promise<DaDang[]> {
+export async function docLichSu(botId: number, gioiHan = 5000): Promise<DaDang[]> {
   const rows = await prisma.socialPost.findMany({
     where: { authorId: botId, newsCategory: KENH_HOC },
     orderBy: { createdAt: 'desc' },
@@ -72,8 +75,12 @@ export async function dangBai(bai: BaiHoc, botId: number): Promise<number> {
 export async function dangBaiKeTiep(opts: { luot?: number; xemTruoc?: boolean } = {}): Promise<KetQuaDang> {
   const bot = await getCuongMiniBotUser();
   const lichSu = await docLichSu(bot.id);
-  const chon = chonBaiKeTiep(THU_VIEN, lichSu, { bayGio: Date.now(), khoaNgay: vnDateKey(), luot: opts.luot ?? lichSu.length });
-  if (!chon) return { posted: false, reason: 'het-bai' };
+  const choLap = String(process.env.FEED_HOC_CHO_LAP ?? 'false').toLowerCase() === 'true';
+  const chon = chonBaiKeTiep(THU_VIEN, lichSu, { bayGio: Date.now(), khoaNgay: vnDateKey(), luot: opts.luot ?? lichSu.length, choLap });
+  if (!chon) {
+    logger.warn('[hoc-feed] HẾT bài mới trong thư viện — ngừng đăng (không lặp bài cũ). Thêm bài vào thuVien*.ts', { daDang: lichSu.length, tong: THU_VIEN.length });
+    return { posted: false, reason: 'het-bai' };
+  }
   if (opts.xemTruoc) return { posted: false, reason: 'xem-truoc', id: chon.bai.id, lyDo: chon.lyDo };
 
   // Chặn đăng trùng trong ngày (hai tiến trình / bấm tay hai lần).

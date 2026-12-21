@@ -5,8 +5,10 @@
  * "Claude Code vs Antigravity", mọi bài cùng một khung chữ và một tấm bìa.
  * Ở đây mỗi lần chọn bài phải qua bốn luật, theo thứ tự:
  *
- *   1. KHÔNG LẶP: id đã đăng thì không đăng lại khi thư viện còn bài mới; hết
- *      bài mới thì chỉ cho đăng lại bài đã cũ hơn `KHONG_LAP_NGAY` ngày.
+ *   1. KHÔNG LẶP: id đã đăng thì KHÔNG BAO GIỜ đăng lại (21/12/2026, user: "đừng
+ *      trùng lại nội dung đã đăng"). Hết bài mới ⇒ trả null, cron ngừng đăng
+ *      cho tới khi thư viện có bài mới. Muốn cho đăng lại bài cũ hơn
+ *      `KHONG_LAP_NGAY` ngày như trước: `choLap: true` (env FEED_HOC_CHO_LAP=true).
  *   2. TRẦN công cụ AI: nhóm 'cong-cu-ai' tối đa 1 bài trong `CUA_SO_AI` bài
  *      gần nhất (≈ ≤ 7%) — người dùng chán bài so sánh AI.
  *   3. HẠN MỨC NHÓM: ưu tiên nhóm đang THIẾU nhiều nhất so với tỉ trọng mục
@@ -61,7 +63,7 @@ export interface ChonKetQua { bai: BaiHoc; lyDo: string[] }
 export function chonBaiKeTiep(
   thuVien: BaiHoc[],
   lichSu: DaDang[],
-  opts: { bayGio: number; khoaNgay: string; luot: number },
+  opts: { bayGio: number; khoaNgay: string; luot: number; choLap?: boolean },
 ): ChonKetQua | null {
   const daDang = new Map<string, number>(); // id -> lần đăng gần nhất
   for (const h of lichSu) if (!daDang.has(h.id)) daDang.set(h.id, h.luc);
@@ -70,7 +72,7 @@ export function chonBaiKeTiep(
   const nguong = opts.bayGio - KHONG_LAP_NGAY * 86_400_000;
   let ungVien = chuaDang.length
     ? chuaDang
-    : thuVien.filter((b) => (daDang.get(b.id) ?? 0) < nguong);
+    : opts.choLap ? thuVien.filter((b) => (daDang.get(b.id) ?? 0) < nguong) : [];
   const lyDo: string[] = [chuaDang.length ? `còn ${chuaDang.length} bài chưa đăng` : 'đã hết bài mới ⇒ đăng lại bài cũ'];
   if (!ungVien.length) return null;
 

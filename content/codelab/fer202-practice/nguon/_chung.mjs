@@ -96,11 +96,27 @@ export function tinh(q) {
     ? { loai, bang: q.bang.map((b) => ({ ...b, giaiThich: haiNgu(b.giaiThich) })) }
     : { loai, cauHoi: q.cauHoi.map((c) => ({ ...c, giaiThich: haiNgu(c.giaiThich) })) };
   const { cauHoi: _c, bang: _b, loai: _l, ...rest } = q;
-  // mẹo làm bài (cũng giữ đề ≥ 300 ký tự như seed yêu cầu)
-  const meo = {
+  // mẹo làm bài (cũng giữ đề ≥ 300 ký tự như seed yêu cầu) — THEO DẠNG BÀI (21/12/2026, mục 67): trước đây mọi dạng
+  // đều nhận mẹo "đọc hết các lựa chọn rồi mới chọn" + ví dụ "choose an option", kể cả bài điền bảng bằng chữ và bài sắp xếp.
+  const coChon = loai === 'table' && q.bang.some((b) => (b.cot || []).some((c) => Array.isArray(c.luaChon)));
+  const meo = loai === 'order' ? {
+    en: '<p><i>Tip: put the items in order by dragging them or with the ↑/↓ buttons — for each step ask what must already exist before it.</i></p>',
+    vi: '<p><i>Mẹo: sắp các mục bằng cách kéo-thả hoặc nút ↑/↓ — với mỗi bước, hỏi xem cần có gì TRƯỚC nó.</i></p>',
+  } : loai === 'table' && !coChon ? {
+    en: '<p><i>Tip: type your answer into every cell (no list to pick from) — spelling counts; capitals and extra spaces are ignored.</i></p>',
+    vi: '<p><i>Mẹo: gõ câu trả lời vào từng ô (không có danh sách để chọn) — phải đúng chính tả; chữ hoa/thường và dấu cách thừa không tính.</i></p>',
+  } : loai === 'table' ? {
+    en: '<p><i>Tip: pick a value in every cell — the wrong options are real mistakes students make in the FE exam.</i></p>',
+    vi: '<p><i>Mẹo: chọn giá trị cho mọi ô — các phương án sai đều là lỗi thật sinh viên hay mắc trong đề FE.</i></p>',
+  } : {
     en: '<p><i>Tip: read every option before choosing — the wrong options are real mistakes students make in the FE exam.</i></p>',
     vi: '<p><i>Mẹo: đọc hết các lựa chọn rồi mới chọn — các phương án sai đều là lỗi thật sinh viên hay mắc trong đề FE.</i></p>',
   };
+  const viDuMacDinh = loai === 'order'
+    ? { input: 'List of steps → drag or ↑/↓ into the right order|||Danh sách bước → kéo hoặc ↑/↓ cho đúng thứ tự', output: 'Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp', explanation: 'Each list is one check: the whole order must match.|||Mỗi danh sách là một kiểm: cả thứ tự phải khớp.' }
+    : loai === 'table'
+      ? { input: coChon ? 'Each cell → pick a value|||Mỗi ô → chọn một giá trị' : 'Each cell → type the value|||Mỗi ô → gõ giá trị', output: 'Correct / Incorrect per cell + explanation after Submit|||Đúng / Sai từng ô + giải thích sau khi Nộp', explanation: 'Each answer cell is one check.|||Mỗi ô trả lời là một kiểm.' }
+      : { input: 'Question → choose an option', output: 'Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp', explanation: 'Each question is one check.|||Mỗi câu là một kiểm.' };
   if (rest.moTa && typeof rest.moTa === 'object') rest.moTa = { en: rest.moTa.en + meo.en, vi: rest.moTa.vi + meo.vi };
   return {
     ngonNgu: 'text',
@@ -108,7 +124,7 @@ export function tinh(q) {
       { en: 'Answer every question in the answer panel, then press <b>Submit</b>.', vi: 'Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.' },
       { en: 'All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.', vi: 'Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.' },
     ],
-    viDu: q.viDu || [{ input: 'Question → choose an option', output: 'Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp', explanation: 'Each question is one check.|||Mỗi câu là một kiểm.' }],
+    viDu: q.viDu || [viDuMacDinh],
     ...rest,
     tests,
     khoiDau: { 'answers.md': `# ${typeof q.tieuDe === 'string' ? q.tieuDe : q.tieuDe.en}\n\nAnswer in the panel on the left (no code needed).\n\n${de}\n` },
@@ -121,8 +137,8 @@ export const lc = (...ds) => ds.map(([ma, noiDung]) => ({ ma, noiDung }));
 
 /** Nộp bài chung cho đề lớn. */
 export const NOP_BAI = {
-  en: 'Work directly in the editor (files on the right) or download the starter, run it locally with Vite/CRA (+ <code>npx json-server --watch database.json --port 9999</code> when the paper uses an API) and paste the files back. Press <b>Run</b> for the sample checks and <b>Submit</b> for full grading (hidden checks included).',
-  vi: 'Làm thẳng trong editor (các tệp bên phải) hoặc tải starter, chạy trên máy bằng Vite/CRA (+ <code>npx json-server --watch database.json --port 9999</code> khi đề dùng API) rồi dán lại tệp. Bấm <b>Chạy thử</b> để chạy kiểm mẫu, <b>Nộp</b> để chấm đủ (kể cả kiểm ẩn).',
+  en: 'Work directly in the editor (files on the right) or download the starter, run it locally with Vite/CRA (+ <code>npx json-server@0.17.4 --watch database.json --port 9999</code> when the paper uses an API — the grader follows json-server 0.17; a bare <code>npx json-server</code> now fetches the 1.0 beta, which behaves differently) and paste the files back. Press <b>Run</b> for the sample checks and <b>Submit</b> for full grading (hidden checks included).',
+  vi: 'Làm thẳng trong editor (các tệp bên phải) hoặc tải starter, chạy trên máy bằng Vite/CRA (+ <code>npx json-server@0.17.4 --watch database.json --port 9999</code> khi đề dùng API — máy chấm theo json-server 0.17; gõ <code>npx json-server</code> không kèm phiên bản giờ sẽ tải bản 1.0 beta, chạy khác) rồi dán lại tệp. Bấm <b>Chạy thử</b> để chạy kiểm mẫu, <b>Nộp</b> để chấm đủ (kể cả kiểm ẩn).',
 };
 
 /**

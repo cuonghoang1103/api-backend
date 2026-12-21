@@ -12,7 +12,7 @@ The invariant you actually need is not *"one loan per copy"* but *"at most one *
 
 ## What you will build
 
-- A **Spring Boot 3 + Java 17** REST API on **PostgreSQL**, with a **React (Vite)** front end
+- A **Spring Boot 3.4 + Java 21** REST API on **PostgreSQL**, with a **React (Vite)** front end
 - Two roles: **Member** (search, borrow, see their own loans) and **Librarian** (catalogue books, manage copies, take returns, chase overdues)
 - The **title ↔ physical copy** model — the most important modelling decision in this project
 - A lending core that **cannot double-lend a copy**, proven by a concurrency test

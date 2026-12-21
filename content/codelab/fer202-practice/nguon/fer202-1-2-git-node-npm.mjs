@@ -85,7 +85,9 @@ function satisfies(version, range) {
           'ver.cmd': v('node -v', 'node --version'),
           'init.cmd': v('npm init -y', 'npm init --yes'),
           'add.cmd': v('npm install axios', 'npm i axios'),
-          'dev.cmd': v('npm install -D json-server', 'npm i -D json-server', 'npm install --save-dev json-server', 'npm i --save-dev json-server'),
+          // 21/12/2026 (mục 68): nhận cả bản ghim phiên bản mà khoá khuyên dùng (json-server@0.17.4)
+          'dev.cmd': v('npm install -D json-server', 'npm i -D json-server', 'npm install --save-dev json-server', 'npm i --save-dev json-server',
+            'npm install -D json-server@0.17.4', 'npm i -D json-server@0.17.4', 'npm install --save-dev json-server@0.17.4', 'npm i --save-dev json-server@0.17.4'),
           'all.cmd': v('npm install', 'npm i', 'npm ci'),
           'start.cmd': v('npm start', 'npm run start'),
           'test.cmd': 'npm run lint',

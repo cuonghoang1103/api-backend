@@ -253,7 +253,7 @@
     },
     {
      "co": "-c copy",
-     "giai": "Chép nguyên luồng không mã hoá lại; dạng riêng `-c:v` (video), `-c:a` (âm thanh)."
+     "giai": "Chép nguyên luồng không mã hoá lại; dạng riêng `-c:v` (video), `-c:a` (âm thanh). Khi cắt bằng `-c copy`, điểm cắt phụ thuộc vị trí keyframe nên có thể lệch vài giây."
     },
     {
      "co": "-ss <thời điểm>",
@@ -303,7 +303,7 @@
     {
      "tieuDe": "Cắt đoạn từ giây 1 tới giây 3",
      "lenh": "ffmpeg -ss 00:00:01 -to 00:00:03 -i video.mp4 -c copy doan-cat.mp4",
-     "giai": "Với `-c copy` điểm cắt rơi vào khung hình chính gần nhất nên có thể lệch vài trăm ms; cần chính xác thì bỏ `-c copy` để mã hoá lại.",
+     "giai": "Với `-c copy` không có mã hoá lại nên đoạn cắt chỉ bắt đầu được ở một khung hình chính (keyframe). Khoảng cách giữa các keyframe (GOP) tuỳ cách video được mã hoá — thường 1–10 giây, có video còn thưa hơn — nên điểm cắt có thể lệch tới cả một khoảng GOP (vài giây), hoặc đầu đoạn bị đứng hình/đen tới keyframe kế tiếp. Cần chính xác tới khung hình thì bỏ `-c copy` để mã hoá lại (vd `-c:v libx264 -crf 20 -c:a aac`), chậm hơn nhưng đúng điểm.",
      "ketQua": "size=      69kB time=00:00:01.99 bitrate= 282.3kbits/s speed= 336x"
     },
     {

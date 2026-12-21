@@ -200,11 +200,11 @@ node -p <span class="tok-string">"process.versions.uv"</span></code></pre>
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.2</span>
 <h2>The event loop, phase by phase</h2>
-<p class="lead">The event loop is a <code>while</code> loop that never stops: "is there any finished work? run its callback; otherwise wait". It runs through six phases in a fixed order, over and over, until there is nothing left to wait for — at which point the process exits.</p>
+<p class="lead">The event loop is a <code>while</code> loop that never stops: "is there any finished work? run its callback; otherwise wait". Each turn walks the same phases in the same order, over and over, until there is nothing left to wait for — at which point the process exits.</p>
 
 <h3>The six phases</h3>
 <div class="lz-map">
-  <div class="lz-stage">One turn of the loop</div>
+  <div class="lz-stage">One turn of the loop (classic numbering, used by the slides and the video)</div>
   <div class="lz-node"><div class="lz-badge">1</div><div class="lz-nbody"><div class="lz-ntitle">timers</div><div class="lz-nsub">callbacks of setTimeout and setInterval whose time has come</div></div></div>
   <div class="lz-node"><div class="lz-badge">2</div><div class="lz-nbody"><div class="lz-ntitle">pending callbacks</div><div class="lz-nsub">some system-level callbacks deferred from the previous turn</div></div></div>
   <div class="lz-node"><div class="lz-badge">3</div><div class="lz-nbody"><div class="lz-ntitle">idle / prepare</div><div class="lz-nsub">internal to Node — you never see this</div></div></div>
@@ -212,7 +212,8 @@ node -p <span class="tok-string">"process.versions.uv"</span></code></pre>
   <div class="lz-node"><div class="lz-badge">5</div><div class="lz-nbody"><div class="lz-ntitle">check</div><div class="lz-nsub">setImmediate callbacks run here</div></div></div>
   <div class="lz-node"><div class="lz-badge">6</div><div class="lz-nbody"><div class="lz-ntitle">close</div><div class="lz-nsub">cleanup, e.g. socket.on('close')</div></div></div>
 </div>
-<p>Between <em>every</em> phase Node empties two extra queues first: <code>process.nextTick</code>, then the microtask queue (Promises). Those are not phases — they are jumped to at every opportunity, which is why they always feel "instant".</p>
+<div class="callout warn"><p><strong>Version note — Node.js 20 and later (libuv 1.45+), so also Node 22 used in this course.</strong> The official guide says: "Starting with libuv 1.45.0 (Node.js 20), timers are run after the poll phase in each event loop iteration. In earlier versions, timers were run before polling." For backwards compatibility libuv still runs timers <em>once</em> before entering the loop. So on Node 22 the real order is: <code>timers</code> (once, at start-up) → then every turn: <code>pending</code> → <code>idle/prepare</code> → <code>poll</code> → <code>check</code> → <code>close</code> → <code>timers</code>. The numbering 1–6 above (and in the slides, recorded from the classic diagram) is the pre-Node-20 picture. The rules you use every day do not change: setTimeout callbacks run in the timers phase, setImmediate callbacks in the check phase, and check always comes right after poll. Source: <a href="https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener">nodejs.org — The Node.js Event Loop</a> (checked 21/12/2026).</p></div>
+<p>Two extra queues are not phases: <code>process.nextTick</code> and the microtask queue (Promises). Node drains them after <em>every single callback</em> finishes — not only between phases (since Node 11, timers and immediates also drain them one callback at a time). In a CommonJS file the nextTick queue is drained before the microtask queue. They are jumped to at every opportunity, which is why they always feel "instant".</p>
 
 <h3>Prove the order yourself</h3>
 <pre><code class="language-javascript"><span class="tok-function">console.log</span>(<span class="tok-string">'[1] sync: first line'</span>);
@@ -239,8 +240,8 @@ immediate timeout
 immediate timeout 
 timeout immediate 
 immediate timeout</div>
-<p>Why? <code>setTimeout(fn, 0)</code> really means "after <em>at least</em> 1 ms": Node raises any delay below 1 ms to 1 ms, so there is no true 0. Whether that 1 ms deadline has already passed when the loop reaches the timers phase depends on how long the process took to start — microseconds of luck. So the order flips randomly.</p>
-<p>But inside an I/O callback the answer is <strong>always the same</strong>, because there we are already past the poll phase, and <code>check</code> comes immediately after it:</p>
+<p>Why? <code>setTimeout(fn, 0)</code> really means "after <em>at least</em> 1 ms": Node raises any delay below 1 ms to 1 ms, so there is no true 0. On Node 20+ libuv runs due timers once just before entering the loop. If the 1 ms deadline has already passed at that moment, the timeout prints first; if not, the timer waits until the end of the first turn, and the check phase (setImmediate) gets there first. Which case you hit depends on how long the process took to start — microseconds of luck. So the order flips randomly. The official guide calls this order "non-deterministic" outside an I/O cycle.</p>
+<p>But inside an I/O callback the answer is <strong>always the same</strong>, because an I/O callback runs <em>inside</em> the poll phase, and <code>check</code> comes immediately after poll — before the loop reaches timers again:</p>
 <pre><code class="language-typescript">fs.<span class="tok-function">readFile</span>(__filename, () =&gt; {
   <span class="tok-function">setTimeout</span>(() =&gt; process.stdout.<span class="tok-function">write</span>(<span class="tok-string">'timeout '</span>), <span class="tok-number">0</span>);
   <span class="tok-function">setImmediate</span>(() =&gt; process.stdout.<span class="tok-function">write</span>(<span class="tok-string">'immediate '</span>));
@@ -251,7 +252,7 @@ immediate timeout</div>
 <h3>Why timers are never exact</h3>
 <p><code>setTimeout(fn, 100)</code> promises "not earlier than 100 ms", never "exactly at 100 ms". If the loop is busy when the deadline arrives, your callback waits its turn. In lesson 2.4 you will measure a timer that should have fired every 100 ms arriving <strong>2873 ms</strong> late.</p>
 <div class="note-ct">This matters for scheduled jobs. A "run every minute" timer in a busy process drifts. That is why real scheduling on this site uses cron-style jobs that check the clock, rather than counting on <code>setInterval</code> to stay accurate over hours.</div>
-<a class="link-card dl" href="https://nodejs.org/docs/latest/api/../../../en/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener">
+<a class="link-card dl" href="https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener">
   <span class="lc-ico">🔄</span>
   <span class="lc-body"><span class="lc-title">Node.js — The event loop, timers and nextTick</span><span class="lc-sub">The official phase-by-phase walkthrough this lesson follows.</span></span>
 </a>
@@ -285,17 +286,17 @@ immediate timeout</div>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>The event loop runs in fixed phases: timers, pending, poll, check, close.</li><li>setTimeout callbacks run in the timers phase; setImmediate in the check phase.</li><li>setTimeout(0) vs setImmediate ordering is genuinely unpredictable outside I/O.</li><li>Timers fire at or after their delay, so they are never exact.</li></ul>
+<ul><li>The event loop walks fixed phases each turn. On Node 20+ (libuv 1.45+): timers once at start-up, then pending → poll → check → close → timers every turn.</li><li>nextTick and microtasks are drained after every callback, not only between phases.</li><li>setTimeout callbacks run in the timers phase; setImmediate in the check phase.</li><li>setTimeout(0) vs setImmediate ordering is genuinely unpredictable outside I/O.</li><li>Timers fire at or after their delay, so they are never exact.</li></ul>
 </div>
 
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2</span>
 <h2>Event loop, đi qua từng pha</h2>
-<p class="lead">Event loop là một vòng <code>while</code> không bao giờ dừng: "có việc nào xong chưa? xong thì chạy callback của nó; chưa thì chờ". Nó chạy qua sáu pha theo thứ tự cố định, lặp đi lặp lại, cho tới khi không còn gì để chờ — lúc đó tiến trình thoát.</p>
+<p class="lead">Event loop là một vòng <code>while</code> không bao giờ dừng: "có việc nào xong chưa? xong thì chạy callback của nó; chưa thì chờ". Mỗi vòng nó đi qua cùng các pha theo cùng một thứ tự, lặp đi lặp lại, cho tới khi không còn gì để chờ — lúc đó tiến trình thoát.</p>
 
 <h3>Sáu pha</h3>
 <div class="lz-map">
-  <div class="lz-stage">Một vòng của loop</div>
+  <div class="lz-stage">Một vòng của loop (cách đánh số kinh điển, dùng trong slide và video)</div>
   <div class="lz-node"><div class="lz-badge">1</div><div class="lz-nbody"><div class="lz-ntitle">timers</div><div class="lz-nsub">callback của setTimeout và setInterval đã tới hạn</div></div></div>
   <div class="lz-node"><div class="lz-badge">2</div><div class="lz-nbody"><div class="lz-ntitle">pending callbacks</div><div class="lz-nsub">vài callback mức hệ thống bị hoãn từ vòng trước</div></div></div>
   <div class="lz-node"><div class="lz-badge">3</div><div class="lz-nbody"><div class="lz-ntitle">idle / prepare</div><div class="lz-nsub">nội bộ của Node — bạn không bao giờ thấy</div></div></div>
@@ -303,7 +304,8 @@ immediate timeout</div>
   <div class="lz-node"><div class="lz-badge">5</div><div class="lz-nbody"><div class="lz-ntitle">check</div><div class="lz-nsub">callback của setImmediate chạy ở đây</div></div></div>
   <div class="lz-node"><div class="lz-badge">6</div><div class="lz-nbody"><div class="lz-ntitle">close</div><div class="lz-nsub">dọn dẹp, ví dụ socket.on('close')</div></div></div>
 </div>
-<p>Giữa <em>mỗi</em> pha, Node xả cạn hai hàng đợi phụ trước: <code>process.nextTick</code>, rồi tới hàng đợi microtask (Promise). Chúng không phải là pha — chúng được nhảy vào ở mọi cơ hội, nên lúc nào cũng có cảm giác "tức thì".</p>
+<div class="callout warn"><p><strong>Ghi chú phiên bản — Node.js 20 trở lên (libuv 1.45+), tức cả Node 22 của khoá này.</strong> Tài liệu chính thức viết: "Starting with libuv 1.45.0 (Node.js 20), timers are run after the poll phase in each event loop iteration. In earlier versions, timers were run before polling." (Từ libuv 1.45.0, tức Node.js 20, timers chạy SAU pha poll trong mỗi vòng; bản cũ chạy timers TRƯỚC poll.) Để giữ tương thích, libuv vẫn chạy timers <em>một lần</em> trước khi vào vòng lặp. Vậy trên Node 22 thứ tự thật là: <code>timers</code> (một lần lúc khởi động) → rồi mỗi vòng: <code>pending</code> → <code>idle/prepare</code> → <code>poll</code> → <code>check</code> → <code>close</code> → <code>timers</code>. Cách đánh số 1–6 ở trên (và trong slide, dựng theo sơ đồ kinh điển) là bức tranh trước Node 20. Các luật dùng hằng ngày không đổi: callback setTimeout chạy ở pha timers, setImmediate ở pha check, và check luôn đứng ngay sau poll. Nguồn: <a href="https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener">nodejs.org — The Node.js Event Loop</a> (kiểm 21/12/2026).</p></div>
+<p>Có hai hàng đợi phụ không phải là pha: <code>process.nextTick</code> và hàng đợi microtask (Promise). Node xả cạn chúng sau <em>từng callback</em> chạy xong — không chỉ giữa các pha (từ Node 11, cả timers và setImmediate cũng xả sau từng callback một). Trong tệp CommonJS, hàng nextTick được xả trước hàng microtask. Chúng được nhảy vào ở mọi cơ hội, nên lúc nào cũng có cảm giác "tức thì".</p>
 
 <h3>Tự chứng minh thứ tự</h3>
 <pre><code class="language-javascript"><span class="tok-function">console.log</span>(<span class="tok-string">'[1] đồng bộ: dòng đầu'</span>);
@@ -330,8 +332,8 @@ immediate timeout
 immediate timeout 
 timeout immediate 
 immediate timeout</div>
-<p>Vì sao? <code>setTimeout(fn, 0)</code> thật ra nghĩa là "sau <em>ít nhất</em> 1 mili giây": Node nâng mọi độ trễ dưới 1 ms lên thành 1 ms nên không có mốc 0 thật. Việc cái hạn 1 ms đó đã trôi qua hay chưa vào lúc vòng lặp chạm pha timers phụ thuộc vào tiến trình khởi động mất bao lâu — vài micro giây may rủi. Nên thứ tự đảo lung tung.</p>
-<p>Nhưng bên trong một callback I/O thì câu trả lời <strong>luôn luôn như nhau</strong>, vì ở đó ta đã đi qua pha poll rồi, mà <code>check</code> nằm ngay sau nó:</p>
+<p>Vì sao? <code>setTimeout(fn, 0)</code> thật ra nghĩa là "sau <em>ít nhất</em> 1 mili giây": Node nâng mọi độ trễ dưới 1 ms lên thành 1 ms nên không có mốc 0 thật. Từ Node 20, libuv chạy các timer đã tới hạn một lần ngay trước khi vào vòng lặp. Nếu lúc đó hạn 1 ms đã trôi qua thì timeout in trước; nếu chưa, timer phải đợi tới cuối vòng đầu tiên, và pha check (setImmediate) tới trước. Rơi vào trường hợp nào phụ thuộc vào tiến trình khởi động mất bao lâu — vài micro giây may rủi. Nên thứ tự đảo lung tung. Tài liệu chính thức gọi thứ tự này là "non-deterministic" (không tất định) khi ở ngoài một chu kỳ I/O.</p>
+<p>Nhưng bên trong một callback I/O thì câu trả lời <strong>luôn luôn như nhau</strong>, vì callback I/O chạy <em>ngay trong</em> pha poll, mà <code>check</code> nằm ngay sau poll — trước khi vòng lặp quay lại timers:</p>
 <pre><code class="language-typescript">fs.<span class="tok-function">readFile</span>(__filename, () =&gt; {
   <span class="tok-function">setTimeout</span>(() =&gt; process.stdout.<span class="tok-function">write</span>(<span class="tok-string">'timeout '</span>), <span class="tok-number">0</span>);
   <span class="tok-function">setImmediate</span>(() =&gt; process.stdout.<span class="tok-function">write</span>(<span class="tok-string">'immediate '</span>));
@@ -342,7 +344,7 @@ immediate timeout</div>
 <h3>Vì sao timer không bao giờ chính xác</h3>
 <p><code>setTimeout(fn, 100)</code> hứa "không sớm hơn 100 ms", chứ không bao giờ hứa "đúng 100 ms". Nếu vòng lặp đang bận lúc tới hạn, callback của bạn phải xếp hàng chờ. Ở bài 2.4 bạn sẽ tự đo một timer lẽ ra chạy mỗi 100 ms nhưng tới trễ <strong>2873 ms</strong>.</p>
 <div class="note-ct">Điều này quan trọng với các job chạy theo lịch. Một timer kiểu "chạy mỗi phút" trong tiến trình bận sẽ trôi dạt dần. Đó là lý do việc hẹn giờ thật trên website này dùng job kiểu cron có kiểm tra đồng hồ, thay vì trông cậy <code>setInterval</code> giữ được độ chính xác suốt nhiều giờ.</div>
-<a class="link-card dl" href="https://nodejs.org/docs/latest/api/../../../en/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener">
+<a class="link-card dl" href="https://nodejs.org/learn/asynchronous-work/event-loop-timers-and-nexttick" target="_blank" rel="noopener">
   <span class="lc-ico">🔄</span>
   <span class="lc-body"><span class="lc-title">Node.js — Vòng lặp sự kiện, timer và nextTick</span><span class="lc-sub">Bản đi qua từng pha chính thức mà bài này đi theo.</span></span>
 </a>
@@ -376,7 +378,7 @@ immediate timeout</div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>Event loop chạy theo các pha cố định: timers, pending, poll, check, close.</li><li>Callback setTimeout chạy ở pha timers; setImmediate ở pha check.</li><li>Thứ tự setTimeout(0) vs setImmediate thật sự không đoán được ngoài ngữ cảnh I/O.</li><li>Timer nổ đúng hoặc sau độ trễ, nên không bao giờ chính xác.</li></ul>
+<ul><li>Mỗi vòng, event loop đi qua các pha cố định. Từ Node 20 (libuv 1.45): timers chạy một lần lúc khởi động, rồi mỗi vòng pending → poll → check → close → timers.</li><li>nextTick và microtask được xả sau từng callback, không chỉ giữa các pha.</li><li>Callback setTimeout chạy ở pha timers; setImmediate ở pha check.</li><li>Thứ tự setTimeout(0) vs setImmediate thật sự không đoán được ngoài ngữ cảnh I/O.</li><li>Timer nổ đúng hoặc sau độ trễ, nên không bao giờ chính xác.</li></ul>
 </div>
 
 <div class="ml-en">
@@ -468,7 +470,7 @@ nextTick ran: 1000000 times</div>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">process.nextTick</span><span class="v">A callback run before any other queue, after the current operation.</span></div>
-  <div class="kv"><span class="k">Microtask</span><span class="v">A Promise-reaction callback, drained before the next phase.</span></div>
+  <div class="kv"><span class="k">Microtask</span><span class="v">A Promise-reaction callback, drained right after the current callback (so before the next phase).</span></div>
   <div class="kv"><span class="k">Microtask queue</span><span class="v">Where resolved-Promise callbacks wait their turn.</span></div>
   <div class="kv"><span class="k">Priority order</span><span class="v">nextTick drains first, then microtasks, then the loop continues.</span></div>
   <div class="kv"><span class="k">Starvation</span><span class="v">Endlessly refilling a high-priority queue so timers/I/O never run.</span></div>
@@ -476,7 +478,7 @@ nextTick ran: 1000000 times</div>
 </div>
 
 <h3>📌 Summary</h3>
-<ul><li>nextTick and microtasks are two priority queues outside the six phases.</li><li>nextTick runs first, then the microtask (Promise) queue, before any timer.</li><li>Both queues fully drain between phases, which is why they can starve the loop.</li><li>Prefer Promises in application code; reserve nextTick for low-level needs.</li></ul>
+<ul><li>nextTick and microtasks are two priority queues outside the six phases.</li><li>In a CommonJS file nextTick runs first, then the microtask (Promise) queue, before any timer (in an ES module the top-level code already runs inside a microtask, so Promises can come first — see lesson 2.2).</li><li>Both queues fully drain after every callback (not only between phases), which is why they can starve the loop. Source: nodejs.org — The Node.js Event Loop, section process.nextTick().</li><li>Prefer Promises in application code; reserve nextTick for low-level needs.</li></ul>
 </div>
 
 <div class="ml-vi">
@@ -536,7 +538,7 @@ nextTick đã chạy: 1000000 lần</div>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">process.nextTick</span><span class="v">Callback chạy trước mọi hàng đợi khác, sau thao tác hiện tại.</span></div>
-  <div class="kv"><span class="k">Microtask</span><span class="v">Callback phản ứng Promise, được rút cạn trước pha kế tiếp.</span></div>
+  <div class="kv"><span class="k">Microtask</span><span class="v">Callback phản ứng Promise, được rút cạn ngay sau callback đang chạy (nên trước pha kế tiếp).</span></div>
   <div class="kv"><span class="k">Hàng đợi microtask</span><span class="v">Nơi callback Promise-đã-resolve chờ tới lượt.</span></div>
   <div class="kv"><span class="k">Thứ tự ưu tiên</span><span class="v">nextTick rút trước, rồi microtask, rồi vòng lặp đi tiếp.</span></div>
   <div class="kv"><span class="k">Bỏ đói (starvation)</span><span class="v">Liên tục nạp lại hàng đợi ưu tiên cao để timer/I/O không chạy.</span></div>
@@ -544,7 +546,7 @@ nextTick đã chạy: 1000000 lần</div>
 </div>
 
 <h3>📌 Tóm tắt</h3>
-<ul><li>nextTick và microtask là hai hàng đợi ưu tiên nằm ngoài sáu pha.</li><li>nextTick chạy trước, rồi hàng đợi microtask (Promise), trước mọi timer.</li><li>Cả hai hàng đợi rút cạn giữa các pha, nên chúng có thể bỏ đói vòng lặp.</li><li>Ưu tiên Promise trong code ứng dụng; dành nextTick cho nhu cầu cấp thấp.</li></ul>
+<ul><li>nextTick và microtask là hai hàng đợi ưu tiên nằm ngoài sáu pha.</li><li>Trong tệp CommonJS, nextTick chạy trước, rồi hàng đợi microtask (Promise), trước mọi timer (trong ES module, code cấp cao nhất đã chạy bên trong một microtask nên Promise có thể chạy trước — xem bài 2.2).</li><li>Cả hai hàng đợi rút cạn sau từng callback (không chỉ giữa các pha), nên chúng có thể bỏ đói vòng lặp. Nguồn: nodejs.org — The Node.js Event Loop, mục process.nextTick().</li><li>Ưu tiên Promise trong code ứng dụng; dành nextTick cho nhu cầu cấp thấp.</li></ul>
 </div>
 `,
     },

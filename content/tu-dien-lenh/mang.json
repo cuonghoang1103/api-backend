@@ -6,7 +6,8 @@
    "ten": "curl",
    "hdh": [
     "linux",
-    "macos"
+    "macos",
+    "windows"
    ],
    "muc": "co-ban",
    "tomTat": "Gửi yêu cầu HTTP(S) từ terminal: gọi API, tải file, xem header — con dao đa năng của dân backend.",
@@ -67,12 +68,12 @@
     {
      "tieuDe": "Tải file về, giữ tên gốc, đi theo chuyển hướng",
      "lenh": "curl -LO https://example.com/files/report.pdf",
-     "giai": "`-L` đi theo chuyển hướng, `-O` lưu thành `report.pdf` ở thư mục hiện tại."
+     "giai": "`-L` đi theo chuyển hướng, `-O` lưu thành `report.pdf` ở thư mục hiện tại. Nếu đã có file cùng tên, curl GHI ĐÈ không hỏi; từ curl 7.83 có `--no-clobber` để tự đổi tên thay vì ghi đè. Nhớ kiểm tra file tải về (kích thước, checksum nếu nơi phát hành có công bố)."
     },
     {
      "tieuDe": "Gọi API kèm token",
      "lenh": "curl -s -H \"Authorization: Bearer $TOKEN\" https://api.example.com/me",
-     "giai": "Token đặt trong biến môi trường `TOKEN` thay vì gõ thẳng, để không lưu vào lịch sử shell."
+     "giai": "Token đặt trong biến môi trường `TOKEN` thay vì gõ thẳng, để không lưu vào lịch sử shell. Nhưng đây chưa phải bảo vệ đầy đủ: shell thay biến TRƯỚC khi chạy curl, nên token vẫn nằm trong đối số tiến trình (user khác trên máy có thể thấy qua `ps`), và có thể lọt vào môi trường tiến trình con hoặc log của CI. Kín hơn: để header trong file chỉ mình đọc được rồi dùng `-H @header.txt` (curl 7.55+), hoặc đưa tuỳ chọn vào file cấu hình `-K/--config <file>`."
     },
     {
      "tieuDe": "Gửi JSON bằng POST",
@@ -81,8 +82,8 @@
     },
     {
      "tieuDe": "Kiểm tra sức khoẻ dịch vụ trong script",
-     "lenh": "curl -fsS http://localhost:3000/health || echo \"API dang loi\"",
-     "giai": "`-f` biến mã HTTP 4xx/5xx thành lỗi, `-sS` im lặng nhưng vẫn in lỗi. Lệnh sau `||` chỉ chạy khi curl thất bại.",
+     "lenh": "curl -fsS --max-time 5 http://localhost:3000/health || { echo \"API dang loi\" >&2; exit 1; }",
+     "giai": "`-f` biến mã HTTP 4xx/5xx thành lỗi, `-sS` im lặng nhưng vẫn in lỗi, `--max-time 5` không để script treo. Khối sau `||` chỉ chạy khi curl thất bại và phải `exit 1` để giữ tín hiệu lỗi: nếu chỉ viết `|| echo ...` thì cả dòng trả mã 0 (echo thành công), script/CI tưởng mọi thứ ổn. Nhớ rằng HTTP 200 chỉ nói endpoint trả lời — ứng dụng có thật sự khoẻ hay không còn tuỳ endpoint `/health` kiểm những gì (CSDL, hàng đợi…).",
      "ketQua": "curl: (7) Failed to connect to localhost port 3000 after 0 ms: Couldn't connect to server\nAPI dang loi"
     },
     {
@@ -106,7 +107,7 @@
     {
      "loi": "curl: (60) SSL certificate problem: self-signed certificate",
      "nguyenNhan": "Máy chủ dùng chứng chỉ tự ký hoặc thiếu chứng chỉ trung gian nên curl không xác minh được.",
-     "sua": "Với máy dev của mình: chỉ định CA bằng `--cacert ca.crt`. Chỉ dùng `-k` để thử tạm, không bao giờ đưa `-k` vào code chạy thật."
+     "sua": "Sửa chuỗi tin cậy: với máy dev/nội bộ của mình thì chỉ định CA bằng `--cacert ca.crt`; nếu lỗi do máy chủ thiếu chứng chỉ trung gian thì sửa cấu hình máy chủ. Chỉ dùng `-k` để chẩn đoán tạm trên máy của chính bạn, không bao giờ đưa `-k` vào code hay script chạy thật."
     },
     {
      "loi": "Gọi API trả 404/500 nhưng script vẫn coi là thành công",
@@ -121,12 +122,12 @@
     },
     {
      "muc": "can-than",
-     "noiDung": "`-k`/`--insecure` tắt kiểm tra chứng chỉ, kẻ đứng giữa có thể đọc và sửa dữ liệu. Không dùng khi gửi mật khẩu, token."
+     "noiDung": "`-k`/`--insecure` tắt kiểm tra chứng chỉ: curl sẽ nói chuyện với BẤT KỲ máy nào đứng giữa đường mà không biết. Kể cả khi bạn không gửi mật khẩu hay token, kẻ đứng giữa vẫn giả được máy chủ và đưa cho bạn dữ liệu giả hoặc đã bị sửa (file tải về, script, phản hồi API). Hãy sửa chuỗi tin cậy thay vì tắt nó: chỉ định CA bằng `--cacert ca.crt`, hoặc bổ sung chứng chỉ trung gian còn thiếu ở phía máy chủ."
     }
    ],
    "meo": [
     "Thêm `| jq .` sau curl để in JSON đẹp và dễ đọc.",
-    "Trong cmd/PowerShell của Windows gọi đúng `curl.exe`; trên PowerShell 5.1, `curl` là bí danh của `Invoke-WebRequest`."
+    "Trên Windows 10 (1803 trở lên) và 11 có sẵn `curl.exe`. Trong cmd, gõ `curl` là chạy curl.exe; trong Windows PowerShell 5.1, `curl` (và `wget`) lại là bí danh của `Invoke-WebRequest` với cú pháp khác hẳn — gõ rõ `curl.exe`. PowerShell 7 đã bỏ bí danh này nên `curl` gọi thẳng curl.exe."
    ],
    "khacBiet": "Linux và macOS đều có curl sẵn, cờ giống nhau (khác nhau chủ yếu ở phiên bản). Windows 10/11 có `curl.exe` nhưng cách đặt dấu nháy trong cmd khác shell Unix. Lệnh tương đương: `wget` (thiên về tải file), `http` (HTTPie), PowerShell `Invoke-RestMethod`.",
    "lienQuan": [

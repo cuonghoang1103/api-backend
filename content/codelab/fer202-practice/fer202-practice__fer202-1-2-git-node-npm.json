@@ -149,16 +149,16 @@
         "npm",
         "table"
       ],
-      "problemHtml": "<p>Write the command for each task. Use the short forms you would type in a terminal (for example <code>npm i axios</code> is accepted for <code>npm install axios</code>).</p><p><i>Tip: read every option before choosing — the wrong options are real mistakes students make in the FE exam.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
-      "problemHtmlVi": "<p>Ghi lệnh cho mỗi việc. Dùng dạng bạn gõ trong terminal (ví dụ <code>npm i axios</code> được chấp nhận thay cho <code>npm install axios</code>).</p><p><i>Mẹo: đọc hết các lựa chọn rồi mới chọn — các phương án sai đều là lỗi thật sinh viên hay mắc trong đề FE.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "problemHtml": "<p>Write the command for each task. Use the short forms you would type in a terminal (for example <code>npm i axios</code> is accepted for <code>npm install axios</code>).</p><p><i>Tip: type your answer into every cell (no list to pick from) — spelling counts; capitals and extra spaces are ignored.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Ghi lệnh cho mỗi việc. Dùng dạng bạn gõ trong terminal (ví dụ <code>npm i axios</code> được chấp nhận thay cho <code>npm install axios</code>).</p><p><i>Mẹo: gõ câu trả lời vào từng ô (không có danh sách để chọn) — phải đúng chính tả; chữ hoa/thường và dấu cách thừa không tính.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "Question → choose an option",
-          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
-          "explanation": "Each question is one check.|||Mỗi câu là một kiểm."
+          "input": "Each cell → type the value|||Mỗi ô → gõ giá trị",
+          "output": "Correct / Incorrect per cell + explanation after Submit|||Đúng / Sai từng ô + giải thích sau khi Nộp",
+          "explanation": "Each answer cell is one check.|||Mỗi ô trả lời là một kiểm."
         }
       ],
       "hintsJson": [
@@ -260,7 +260,11 @@
                 "npm install -D json-server",
                 "npm i -D json-server",
                 "npm install --save-dev json-server",
-                "npm i --save-dev json-server"
+                "npm i --save-dev json-server",
+                "npm install -D json-server@0.17.4",
+                "npm i -D json-server@0.17.4",
+                "npm install --save-dev json-server@0.17.4",
+                "npm i --save-dev json-server@0.17.4"
               ],
               "all.cmd": [
                 "npm install",
@@ -315,16 +319,16 @@
         "git",
         "order"
       ],
-      "problemHtml": "<p>You edited <code>App.js</code> and want the change on GitHub. Order the commands you run, starting from checking what changed.</p><p><i>Tip: read every option before choosing — the wrong options are real mistakes students make in the FE exam.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
-      "problemHtmlVi": "<p>Bạn đã sửa <code>App.js</code> và muốn thay đổi lên GitHub. Xếp các lệnh theo thứ tự, bắt đầu từ việc xem đã đổi gì.</p><p><i>Mẹo: đọc hết các lựa chọn rồi mới chọn — các phương án sai đều là lỗi thật sinh viên hay mắc trong đề FE.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "problemHtml": "<p>You edited <code>App.js</code> and want the change on GitHub. Order the commands you run, starting from checking what changed.</p><p><i>Tip: put the items in order by dragging them or with the ↑/↓ buttons — for each step ask what must already exist before it.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn đã sửa <code>App.js</code> và muốn thay đổi lên GitHub. Xếp các lệnh theo thứ tự, bắt đầu từ việc xem đã đổi gì.</p><p><i>Mẹo: sắp các mục bằng cách kéo-thả hoặc nút ↑/↓ — với mỗi bước, hỏi xem cần có gì TRƯỚC nó.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "Question → choose an option",
+          "input": "List of steps → drag or ↑/↓ into the right order|||Danh sách bước → kéo hoặc ↑/↓ cho đúng thứ tự",
           "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
-          "explanation": "Each question is one check.|||Mỗi câu là một kiểm."
+          "explanation": "Each list is one check: the whole order must match.|||Mỗi danh sách là một kiểm: cả thứ tự phải khớp."
         }
       ],
       "hintsJson": [

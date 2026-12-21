@@ -3567,3 +3567,15 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (nhánh `ctlt/ai-thu-2112`):** `phuDeChuaLuu.ts › daNapCauMoi` — chỉ xuất khi `cauVi` đã có ĐỦ các câu vừa lưu (cùng mốc ±0,05 s, cùng chữ); hết 5 s chưa có ⇒ báo lỗi, không xuất. `SuaCau` đọc lại từ đĩa khi kho nháp của mục bị xoá lúc danh sách đang mở. Test `phuDeChuaLuu.test.ts` (+2). Kiểm lại trên app thử: bản xuất có cả phụ đề mềm lẫn cứng "KIEM THU BETA 2112", danh sách hết báo chưa lưu.
 - **Ảnh hưởng:** chỉ đường "Lưu rồi xuất" (mới thêm cùng nhánh, chưa phát hành); xuất thường không bị.
 - **Bài học:** "dữ liệu đã đổi" ≠ "dữ liệu đã sẵn sàng" — chờ đúng nội dung mong đợi, đừng chờ lần đổi đầu tiên; và kiểm bản xuất bằng khung hình thật, không chỉ luồng phụ đề mềm.
+### 21/12/2026 — Web (Bảng tin "Học mỗi ngày") — bot có thể đăng lại bài cũ: hết thư viện thì lặp bài >120 ngày, và lịch sử chỉ đọc 200 bài (HOCLAP2112)
+- **Triệu chứng:** (chưa xảy ra trên prod vì FEED_HOC_AUTOPOST đang tắt) mô phỏng: đăng hết 72 bài thì sau 120 ngày bot đăng lại bài cũ; khi tổng bài kênh `hoc` vượt 200, bài cũ hơn bị "quên" và có thể đăng lại sớm.
+- **Nguyên nhân:** `src/services/techTrends/hocFeed/lichHoc.ts` (`chonBaiKeTiep`) cho lặp sau `KHONG_LAP_NGAY`; `dangBaiHoc.ts › docLichSu(gioiHan = 200)`.
+- **Cách sửa:** mặc định KHÔNG BAO GIỜ lặp (hết bài ⇒ trả null + log WARN), `FEED_HOC_CHO_LAP=true` mới cho lặp; lịch sử đọc 5000 bài; test mô phỏng mỗi bài đúng một lần. Bật tự đăng 2 bài/ngày (10:00 + 18:00).
+- **Ảnh hưởng:** chỉ bot CuongMini kênh `hoc`; không đụng dữ liệu người dùng.
+- **Bài học:** luật "không trùng" phải đúng ở MỌI quy mô — giới hạn truy vấn lịch sử là một phần của luật chống lặp, không phải chi tiết hiệu năng.
+### 21/12/2026 — Web (Bảng tin) — 4 bài video (62/65/66/67) báo "Không tải được video — chạm để thử lại" mãi, vì tệp trên R2 đã mất (VIDEOMAT2112)
+- **Triệu chứng:** bài 62/65/66/67 (đăng thử 20–22/06/2026, 3 tài khoản) hiện ô lỗi kèm nút thử lại; bấm bao nhiêu lần cũng lỗi. `curl -I media.cuongthai.com/video/<key>.mp4` ⇒ 404 cả 4 tệp.
+- **Nguyên nhân:** tệp gốc không còn trên R2 (không có bản sao để khôi phục); `frontend/src/components/social/PostCard.tsx` coi mọi lỗi phát là lỗi mạng tạm thời.
+- **Cách sửa:** lỗi `MediaError` mã 4 (nguồn không phát được — 404) ⇒ hiện "Video này không còn trên máy chủ", bỏ nút thử lại; lỗi khác giữ nguyên. KHÔNG xoá/sửa bài của người dùng trong CSDL.
+- **Ảnh hưởng:** chỉ 4 bài cũ; người xem không còn bị mời thử lại vô ích.
+- **Bài học:** lỗi vĩnh viễn và lỗi tạm thời cần thông báo khác nhau; dữ liệu người khác đăng thì không tự xoá, chỉ hiển thị trung thực.

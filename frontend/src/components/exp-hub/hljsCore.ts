@@ -33,11 +33,24 @@ import ini from 'highlight.js/lib/languages/ini';
 import properties from 'highlight.js/lib/languages/properties';
 import groovy from 'highlight.js/lib/languages/groovy';
 import graphql from 'highlight.js/lib/languages/graphql';
+// 21/12/2026: thêm ngữ pháp mà nội dung Roadmap dùng (đo: ~4% khối code có nhãn — http, glsl, proto, objc… — hiện chữ trơn).
+import http from 'highlight.js/lib/languages/http';
+import glsl from 'highlight.js/lib/languages/glsl';
+import protobuf from 'highlight.js/lib/languages/protobuf';
+import r from 'highlight.js/lib/languages/r';
+import objectivec from 'highlight.js/lib/languages/objectivec';
+import gherkin from 'highlight.js/lib/languages/gherkin';
+import cmake from 'highlight.js/lib/languages/cmake';
+import lua from 'highlight.js/lib/languages/lua';
+import makefile from 'highlight.js/lib/languages/makefile';
+import scss from 'highlight.js/lib/languages/scss';
+import apache from 'highlight.js/lib/languages/apache';
 
 const REGISTER: Record<string, Parameters<typeof hljs.registerLanguage>[1]> = {
   javascript, typescript, python, java, sql, bash, json, yaml, xml, css, go,
   rust, php, ruby, csharp, cpp, c, kotlin, swift, dart, markdown, powershell,
   dockerfile, nginx, ini, properties, groovy, graphql,
+  http, glsl, protobuf, r, objectivec, gherkin, cmake, lua, makefile, scss, apache,
 };
 
 for (const [name, lang] of Object.entries(REGISTER)) hljs.registerLanguage(name, lang);

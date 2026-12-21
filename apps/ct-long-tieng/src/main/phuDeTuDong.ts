@@ -10,7 +10,7 @@ import path from 'node:path';
 import { vietSrt } from '../shared/duAn';
 import { chiaCauPhuDe, docKhoangLang, timTuDem, type TuNoi } from '../shared/lamSachTieng';
 import { clipTimestamps, locCauBia, vungAm, type DoanWhisper } from '../shared/locLoiBia';
-import { daCai, datViec, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
+import { daCai, datViec, giuCon, hangNangChay, pyVenv, thuMucPy } from './congCuAi';
 import { canMoHinh, LoiThieuMoHinh } from './moHinh';
 import { chayFfmpeg, doTep, layFfmpeg } from './doVideo';
 import { cauDung, kiemHuy, theoMuc } from './huyTheoMuc';
@@ -110,10 +110,10 @@ export async function taoPhuDe(tepVideo: string, mucId: string, ngonNgu: 'auto' 
       if (!vung.length) throw new Error('Không nghe thấy lời nói nào trong video (toàn im lặng).');
       const ketQua = await new Promise<{ language: string | null; segments: DoanWhisper[] }>((resolve, reject) => {
         // Model là thư mục cục bộ (config.json + weights.safetensors) ⇒ mlx_whisper nạp thẳng, không gọi HuggingFace.
-        const proc = theoMuc(spawn(pyVenv(), [kb, raw, thuMucMoHinh, ngonNgu, clipTimestamps(vung)], {
+        const proc = theoMuc(giuCon(spawn(pyVenv(), [kb, raw, thuMucMoHinh, ngonNgu, clipTimestamps(vung)], {
           windowsHide: true,
           env: { ...process.env, HF_HOME: path.join(thuMucPy(), 'hf'), HF_HUB_OFFLINE: '1', HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
-        }));
+        })));
         let ra = '';
         let duoi = '';
         proc.stdout.on('data', (b: Buffer) => { ra += b.toString(); });

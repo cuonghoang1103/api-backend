@@ -1177,7 +1177,7 @@ export default function AdminCoursesPage() {
                                     <span className={`inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform ${lesson.isPublished ? 'translate-x-6' : 'translate-x-1'}`} />
                                   </button>
                                   <span className={`text-xs font-medium ${lesson.isPublished ? 'text-emerald-400' : 'text-text-muted'}`}>{lesson.isPublished ? 'Published' : 'Draft'}</span>
-                                  <label className="flex items-center gap-1 text-xs text-text-muted ml-auto">
+                                  <label className="flex items-center gap-1 text-xs text-text-muted ml-auto" title="Từ 22/12/2026 cờ này không còn tự mở bài: khách học thử 2 bài đầu có nội dung của mỗi khoá. Ngoại lệ: src/services/course/hocThu.ts">
                                     <input type="checkbox" checked={lesson.isFreePreview} onChange={e => updateLesson(sIdx, lIdx, { isFreePreview: e.target.checked })} className="accent-neon-violet" /> Học thử
                                   </label>
                                 </div>

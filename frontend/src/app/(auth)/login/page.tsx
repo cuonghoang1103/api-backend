@@ -15,6 +15,7 @@ import { authApi } from '@/lib/api';
 import { TurnstileWidget } from '@/components/TurnstileWidget';
 import { NutDangNhapMxh } from '@/components/auth/NutDangNhapMxh';
 import { Button, Card, Input } from '@/components/ui';
+import { duongQuayVe, kemQuayVe } from '@/lib/duongQuayVe';
 import type { AuthResponse } from '@/types';
 
 const loginSchema = z.object({
@@ -51,7 +52,8 @@ function LoginForm() {
     const sp = new URLSearchParams(window.location.search);
     const cong = sp.get('dt_cong');
     const nonce = sp.get('dt_nonce');
-    if (!cong || !nonce) return '/oauth-callback';
+    // Đăng nhập web: mang theo trang cần quay về — trước 22/12/2026 rơi mất ⇒ Google/GitHub/Apple luôn về /feed.
+    if (!cong || !nonce) return kemQuayVe('/oauth-callback', duongQuayVe(sp), 'redirect');
     return `/oauth-callback?dt_cong=${encodeURIComponent(cong)}&dt_nonce=${encodeURIComponent(nonce)}`;
   };
 
@@ -96,7 +98,7 @@ function LoginForm() {
     defaultValues: { username: '', password: '' },
   });
 
-  const redirect = searchParams.get('callbackUrl') || searchParams.get('redirect');
+  const redirect = duongQuayVe(searchParams);
   const loginError = searchParams.get('error');
 
   useEffect(() => {
@@ -180,7 +182,7 @@ function LoginForm() {
         if (errorCode === 'EMAIL_NOT_VERIFIED') {
           const email = loginData.data?.email || data.username;
           setTimeout(() => {
-            router.push(`/verify-otp?email=${encodeURIComponent(email)}&resend=1`);
+            router.push(`/verify-otp?email=${encodeURIComponent(email)}&resend=1${redirect ? `&callbackUrl=${encodeURIComponent(redirect)}` : ''}`);
           }, 1500);
         }
         return;
@@ -237,16 +239,8 @@ function LoginForm() {
       // ─── Step 5: Redirect based on role ─────────────────────────
       const isAdmin = isAdminRole(profileRoles);
       // "/" is now the marketing landing; signed-in users belong on their feed.
-      let dest = '/feed';
-      if (isAdmin) {
-        dest = '/admin';
-      } else if (redirect && /^\/(?!\/)/.test(redirect)) {
-        // Only honour the callback if it's a relative internal path,
-        // not a full URL (open-redirect protection: something
-        // like //evil.com would otherwise bounce the user off-site
-        // after they sign in).
-        dest = redirect;
-      }
+      // `redirect` đã qua `duongNoiBo` (chống open redirect) — có thì luôn thắng, kể cả với admin.
+      const dest = redirect ?? (isAdmin ? '/admin' : '/feed');
 
       toast.success(`Welcome, ${data.username}!`);
 
@@ -373,7 +367,7 @@ function LoginForm() {
           <p className="text-center text-ct-text-2 text-ct-sm mt-6">
             Don&apos;t have an account?{' '}
             <Link
-              href="/register"
+              href={kemQuayVe('/register', redirect)}
               className="text-ct-accent-text hover:underline underline-offset-4 font-medium"
             >
               Sign Up

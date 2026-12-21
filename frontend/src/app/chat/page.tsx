@@ -45,27 +45,31 @@ import { CtcAssistantMessage, CtcUserMessage } from '@/components/chat/claude/Ct
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@/components/chat/claude/claudeChat.css';
+import { useL, type HamL } from '@/components/chat/useL';
+import { useTranslation } from '@/hooks/useTranslation';
 
 const KHOA_THANH_BEN = 'ctc-sidebar-open';
 const NGUONG_HOI = 24_000;
 const NGUONG_TU_CAT = 90_000;
 
 /** Lý do máy chủ hạ bậc ⇒ câu nói cho người dùng. */
-function cauHaBac(reason: unknown, label: string): string {
+function cauHaBac(reason: unknown, label: string, L: HamL): string {
   const r = String(reason ?? '');
-  if (r === 'pro_required') return `${label} dành cho tài khoản Pro — đã trả lời bằng CuongMini 3.11`;
-  if (r === 'claude_cham_tran') return `${label} đã chạm hạn mức hôm nay — đã trả lời bằng CuongMini 3.11`;
-  if (r === 'claude_khach') return `Đăng nhập để dùng ${label} — đã trả lời bằng CuongMini 3.11`;
-  return `${label} đang bận — đã trả lời bằng CuongMini 3.11`;
+  if (r === 'pro_required') return L(`${label} dành cho tài khoản Pro — đã trả lời bằng CuongMini 3.11`, `${label} is for Pro accounts — answered with CuongMini 3.11`);
+  if (r === 'claude_cham_tran') return L(`${label} đã chạm hạn mức hôm nay — đã trả lời bằng CuongMini 3.11`, `${label} reached today's limit — answered with CuongMini 3.11`);
+  if (r === 'claude_khach') return L(`Đăng nhập để dùng ${label} — đã trả lời bằng CuongMini 3.11`, `Log in to use ${label} — answered with CuongMini 3.11`);
+  return L(`${label} đang bận — đã trả lời bằng CuongMini 3.11`, `${label} is busy — answered with CuongMini 3.11`);
 }
 
-function loiChao(name?: string): string {
+function loiChao(L: HamL, name?: string): string {
   const h = new Date().getHours();
-  const buoi = h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối';
+  const buoi = L(h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối');
   return name ? `${buoi}, ${name}` : `${buoi}`;
 }
 
 export default function ChatPage() {
+  const L = useL();
+  const { locale } = useTranslation();
   const { isAuthenticated: isBackendAuth, user } = useAuthStore();
   const { status } = useSession();
   const { isPro } = usePro();
@@ -160,7 +164,7 @@ export default function ChatPage() {
       const moi = res.data?.data as ChatFolder;
       setFolders((c) => (c.some((f) => f.id === moi.id) ? c : [{ ...moi, _count: { sessions: 0 } }, ...c]));
       setView(`project:${moi.id}`);
-    } catch { toast.error('Không tạo được thư mục'); }
+    } catch { toast.error(L('Không tạo được thư mục', 'Could not create the project')); }
   };
   const xoaThuMuc = async (id: string) => {
     try {
@@ -169,8 +173,8 @@ export default function ChatPage() {
       setView((v) => (v === `project:${id}` ? 'projects' : v));
       if (duAnMoiRef.current === id) setDuAnMoi(null);
       setSessions(useChatStore.getState().sessions.map((s) => (s.folderId === id ? { ...s, folderId: null, folder: null } : s)));
-      toast.success('Đã xoá thư mục. Các cuộc bên trong vẫn còn.');
-    } catch { toast.error('Không xoá được thư mục'); }
+      toast.success(L('Đã xoá thư mục. Các cuộc bên trong vẫn còn.', 'Project deleted. Its chats are still here.'));
+    } catch { toast.error(L('Không xoá được thư mục', 'Could not delete the project')); }
   };
   const chuyenVaoThuMuc = async (sessionId: string, folderId: string | null) => {
     try {
@@ -178,7 +182,7 @@ export default function ChatPage() {
       const tm = folderId ? folders.find((f) => f.id === folderId) ?? null : null;
       setSessions(useChatStore.getState().sessions.map((s) => (s.sessionId === sessionId ? { ...s, folderId, folder: tm } : s)));
       void loadFolders();
-    } catch { toast.error('Không chuyển được cuộc trò chuyện'); }
+    } catch { toast.error(L('Không chuyển được cuộc trò chuyện', 'Could not move the chat')); }
   };
 
   // ─── Nạp danh sách phiên từ máy chủ, gộp với phiên chỉ có ở máy ──────────
@@ -216,7 +220,7 @@ export default function ChatPage() {
   useEffect(() => {
     if (!currentSessionId || isStreaming || soKyTu < NGUONG_TU_CAT) return;
     setContextReset(currentSessionId);
-    toast.info('Cuộc trò chuyện đã quá dài nên mình tự bắt đầu mạch mới — tin cũ vẫn còn trên màn hình');
+    toast.info(L('Cuộc trò chuyện đã quá dài nên mình tự bắt đầu mạch mới — tin cũ vẫn còn trên màn hình', 'This chat got too long, so I started a fresh thread. Earlier messages are still on screen.'));
   }, [currentSessionId, isStreaming, soKyTu, setContextReset]);
   useEffect(() => { setBoQuaCatMach(false); }, [currentSessionId]);
 
@@ -299,8 +303,8 @@ export default function ChatPage() {
       removeSession(sessionId);
       clearMessages(sessionId);
       if (useChatStore.getState().currentSessionId === sessionId) setCurrentSessionId(null);
-      toast.success('Đã xoá cuộc trò chuyện');
-    } catch { toast.error('Không xoá được'); }
+      toast.success(L('Đã xoá cuộc trò chuyện', 'Chat deleted'));
+    } catch { toast.error(L('Không xoá được', 'Could not delete')); }
   }, [removeSession, clearMessages, setCurrentSessionId, chiOMay]);
 
   /** Xoá nhiều cuộc một lần (màn Lịch sử trò chuyện → Chọn). */
@@ -310,8 +314,8 @@ export default function ChatPage() {
       if (lenMay.length) await api.post('/ai/chat/sessions/xoa-nhieu', { ids: lenMay });
       for (const id of ids) { removeSession(id); clearMessages(id); }
       if (ids.includes(useChatStore.getState().currentSessionId ?? '')) setCurrentSessionId(null);
-      toast.success(`Đã xoá ${ids.length} cuộc trò chuyện`);
-    } catch { toast.error('Không xoá được — thử lại sau'); }
+      toast.success(L(`Đã xoá ${ids.length} cuộc trò chuyện`, `Deleted ${ids.length} chats`));
+    } catch { toast.error(L('Không xoá được — thử lại sau', 'Could not delete. Try again later.')); }
   }, [chiOMay, removeSession, clearMessages, setCurrentSessionId]);
 
   /** Dọn các cuộc rỗng (robot desktop / bản cũ tạo sẵn mà chưa từng nhắn). */
@@ -326,8 +330,8 @@ export default function ChatPage() {
       }
       for (const s of rong) removeSession(s.sessionId);
       const n = Math.max(tuMay, rong.length);
-      toast.success(n > 0 ? `Đã dọn ${n} cuộc trò chuyện trống` : 'Không có cuộc trò chuyện trống nào');
-    } catch { toast.error('Không dọn được — thử lại sau'); }
+      toast.success(n > 0 ? L(`Đã dọn ${n} cuộc trò chuyện trống`, `Removed ${n} empty chats`) : L('Không có cuộc trò chuyện trống nào', 'No empty chats'));
+    } catch { toast.error(L('Không dọn được — thử lại sau', 'Could not clean up. Try again later.')); }
   }, [isAuthenticated, removeSession]);
 
   const doiTen = useCallback(async (sessionId: string, title: string) => {
@@ -335,14 +339,14 @@ export default function ChatPage() {
     setSessions(cu.map((s) => (s.sessionId === sessionId ? { ...s, title } : s)));
     if (chiOMay(sessionId)) return;
     try { await api.patch(`/ai/chat/sessions/${sessionId}`, { title }); }
-    catch { setSessions(cu); toast.error('Không đổi được tên'); }
+    catch { setSessions(cu); toast.error(L('Không đổi được tên', 'Could not rename')); }
   }, [setSessions, chiOMay]);
 
   const ghimPhien = useCallback(async (sessionId: string, pinned: boolean) => {
     const cu = useChatStore.getState().sessions;
     setSessions(cu.map((s) => (s.sessionId === sessionId ? ({ ...s, pinned } as ChatSession) : s)));
     try { await api.patch(`/ai/chat/sessions/${sessionId}`, { pinned }); }
-    catch { setSessions(cu); toast.error('Không ghim được'); }
+    catch { setSessions(cu); toast.error(L('Không ghim được', 'Could not pin')); }
   }, [setSessions]);
 
   /**
@@ -464,7 +468,7 @@ export default function ChatPage() {
       });
       if (!res.ok) {
         // 429 hết lượt / 401 / 5xx: máy chủ trả JSON có câu giải thích — hiện nó ngay trong hội thoại, không im lặng.
-        let loi = `Máy chủ trả lỗi ${res.status}`;
+        let loi = L(`Máy chủ trả lỗi ${res.status}`, `Server error ${res.status}`);
         try {
           const j = await res.json();
           loi = j?.error?.message || j?.message || (typeof j?.error === 'string' ? j.error : loi);
@@ -507,7 +511,7 @@ export default function ChatPage() {
                 const bac = getChatModel(data.effective);
                 if (useChatModelStore.getState().modelId !== bac.id) {
                   useChatModelStore.getState().setModelId(bac.id);
-                  toast.info(`Đã dùng ${bac.label} để đọc ảnh/tài liệu`);
+                  toast.info(L(`Đã dùng ${bac.label} để đọc ảnh/tài liệu`, `Used ${bac.label} to read images/documents`));
                 }
               }
               if (data.fellBack) {
@@ -516,10 +520,10 @@ export default function ChatPage() {
                 if (laGroq) {
                   // Model chính không phản hồi ⇒ lùi Groq (kém hơn). HIỆN RÕ "CuongMini Groq" + cảnh báo, không im lặng.
                   useChatModelStore.getState().setModelId('cuongmini-groq');
-                  toast.warning(`${requested.label} không phản hồi — đã trả lời bằng CuongMini Groq (dự phòng, có thể kém hơn)`, { duration: 7000 });
+                  toast.warning(L(`${requested.label} không phản hồi — đã trả lời bằng CuongMini Groq (dự phòng, có thể kém hơn)`, `${requested.label} did not respond — answered with CuongMini Groq (fallback, may be weaker)`), { duration: 7000 });
                 } else {
                   useChatModelStore.getState().setModelId(DEFAULT_CHAT_MODEL_ID);
-                  toast.info(cauHaBac(data.reason, requested.label));
+                  toast.info(cauHaBac(data.reason, requested.label, L));
                 }
               }
               continue;
@@ -548,9 +552,9 @@ export default function ChatPage() {
             }
             if (data.type === 'done') { if (typeof data.messageId === 'number') resolvedMessageId = data.messageId; continue; }
             if (data.type === 'error') {
-              const loi = typeof data.error === 'string' ? data.error : 'Không lấy được câu trả lời';
+              const loi = typeof data.error === 'string' ? data.error : L('Không lấy được câu trả lời', 'Could not get an answer');
               if (!assistantContent.trim()) {
-                assistantContent = `> ⚠️ **${loi}**\n>\n> Thử nhắn lại, hoặc hỏi ngắn hơn / tách nhỏ đề bài.`;
+                assistantContent = L(`> ⚠️ **${loi}**\n>\n> Thử nhắn lại, hoặc hỏi ngắn hơn / tách nhỏ đề bài.`, `> ⚠️ **${loi}**\n>\n> Try sending it again, ask something shorter, or split the problem up.`);
                 updateLastAssistantMessage(sessionId, assistantContent);
               }
               toast.error(loi);
@@ -598,7 +602,7 @@ export default function ChatPage() {
             const tm = foldersRef.current.find((f) => f.id === duAn) ?? null;
             setSessions(useChatStore.getState().sessions.map((x) => (x.sessionId === resolvedSessionId ? { ...x, folderId: duAn, folder: tm } : x)));
             void loadFoldersRef.current();
-          }).catch(() => toast.error('Không xếp được cuộc trò chuyện vào dự án'));
+          }).catch(() => toast.error(L('Không xếp được cuộc trò chuyện vào dự án', 'Could not add the chat to the project')));
         }
         useChatStore.setState((state) => {
           const { [sessionId!]: _bo, ...rest } = state.messages;
@@ -625,9 +629,9 @@ export default function ChatPage() {
       if (staticResp) {
         addMessage(sessionId, { id: tempId + 1, sessionId, role: 'assistant', content: staticResp.response, createdAt: new Date().toISOString() });
         setLimitedMode(true, 'AI unavailable - Using cached answers');
-        toast.info('AI tạm thời không phản hồi — đang dùng câu trả lời có sẵn');
+        toast.info(L('AI tạm thời không phản hồi — đang dùng câu trả lời có sẵn', 'The AI is not responding right now — using a saved answer'));
       } else {
-        toast.error('Không kết nối được tới CuongMini. Thử lại sau giây lát.');
+        toast.error(L('Không kết nối được tới CuongMini. Thử lại sau giây lát.', 'Could not reach CuongMini. Try again in a moment.'));
         setRobotEmotion('sad');
         removePendingMessage(sessionId, tempId);
       }
@@ -690,7 +694,7 @@ export default function ChatPage() {
   }, [titleMenu]);
 
   const userInfo = isAuthenticated && user
-    ? { name: user.displayName || user.username || 'Bạn', avatarUrl: user.avatarUrl, isPro }
+    ? { name: user.displayName || user.username || L('Bạn', 'You'), avatarUrl: user.avatarUrl, isPro }
     : null;
   const tenTuyChinh = useCtcPrefs((st) => st.tenGoi);
   const tenGoi = tenTuyChinh || user?.displayName?.split(' ').slice(-1)[0] || user?.username;
@@ -700,32 +704,33 @@ export default function ChatPage() {
   // ── Màn chào: chip chủ đề ⇒ mở danh sách gợi ý, bấm gợi ý ⇒ điền vào ô soạn (như claude.ai) ──
   const [chuDe, setChuDe] = useState<string | null>(null);
   const CHU_DE = useMemo(() => [
-    { id: 'viet', label: 'Viết', icon: PenLine, goiY: [
-      'Viết email xin nghỉ học gửi thầy cô, lịch sự và ngắn gọn',
-      'Viết phần giới thiệu bản thân cho CV thực tập IT',
-      'Viết lại đoạn văn sau cho mạch lạc và tự nhiên hơn:\n\n',
-      'Soạn bài đăng LinkedIn chia sẻ dự án mình vừa làm xong',
+    { id: 'viet', label: L('Viết', 'Write'), icon: PenLine, goiY: [
+      L('Viết email xin nghỉ học gửi thầy cô, lịch sự và ngắn gọn', 'Write a short, polite email asking my teacher for a day off'),
+      L('Viết phần giới thiệu bản thân cho CV thực tập IT', 'Write the summary section of a CV for an IT internship'),
+      L('Viết lại đoạn văn sau cho mạch lạc và tự nhiên hơn:\n\n', 'Rewrite this passage so it reads clearly and naturally:\n\n'),
+      L('Soạn bài đăng LinkedIn chia sẻ dự án mình vừa làm xong', 'Draft a LinkedIn post about a project I just finished'),
     ] },
-    { id: 'hoc', label: 'Học', icon: GraduationCap, goiY: [
-      'Giải thích độ phức tạp Big-O bằng ví dụ đời thường',
-      'Lập kế hoạch ôn thi 7 ngày cho môn ',
-      'Tạo 10 câu trắc nghiệm ôn tập về SQL JOIN, kèm đáp án',
-      'So sánh TCP và UDP thật dễ hiểu',
+    { id: 'hoc', label: L('Học', 'Learn'), icon: GraduationCap, goiY: [
+      L('Giải thích độ phức tạp Big-O bằng ví dụ đời thường', 'Explain Big-O complexity with everyday examples'),
+      L('Lập kế hoạch ôn thi 7 ngày cho môn ', 'Make a 7-day revision plan for '),
+      L('Tạo 10 câu trắc nghiệm ôn tập về SQL JOIN, kèm đáp án', 'Write 10 multiple-choice questions on SQL JOIN, with answers'),
+      L('So sánh TCP và UDP thật dễ hiểu', 'Compare TCP and UDP in simple terms'),
     ] },
     { id: 'code', label: 'Code', icon: Code2, goiY: [
-      'Review đoạn code này và chỉ ra lỗi:\n\n',
-      'Viết API REST CRUD bằng Express + Prisma cho bảng Student',
-      'Giải thích khi nào useEffect chạy trong React',
-      'Viết câu SQL lấy top 3 sinh viên điểm cao nhất mỗi lớp',
+      L('Review đoạn code này và chỉ ra lỗi:\n\n', 'Review this code and point out the bugs:\n\n'),
+      L('Viết API REST CRUD bằng Express + Prisma cho bảng Student', 'Write a CRUD REST API with Express + Prisma for a Student table'),
+      L('Giải thích khi nào useEffect chạy trong React', 'Explain when useEffect runs in React'),
+      L('Viết câu SQL lấy top 3 sinh viên điểm cao nhất mỗi lớp', 'Write a SQL query for the top 3 students in each class'),
     ] },
-    { id: 'song', label: 'Đời sống', icon: Coffee, goiY: [
-      'Gợi ý thực đơn 3 ngày cho sinh viên, tiết kiệm mà đủ chất',
-      'Lên lịch học và làm thêm hợp lý cho một tuần',
-      'Cách chuẩn bị cho buổi phỏng vấn thực tập đầu tiên',
-      'Gợi ý quà sinh nhật dưới 300 nghìn',
+    { id: 'song', label: L('Đời sống', 'Life'), icon: Coffee, goiY: [
+      L('Gợi ý thực đơn 3 ngày cho sinh viên, tiết kiệm mà đủ chất', 'Suggest a cheap, balanced 3-day meal plan for a student'),
+      L('Lên lịch học và làm thêm hợp lý cho một tuần', 'Plan a week that balances studying and a part-time job'),
+      L('Cách chuẩn bị cho buổi phỏng vấn thực tập đầu tiên', 'How to prepare for my first internship interview'),
+      L('Gợi ý quà sinh nhật dưới 300 nghìn', 'Birthday gift ideas under 300,000 VND'),
     ] },
-    { id: 'cuong', label: 'Về CuongHoang', icon: UserRound, goiY: suggestedPrompts.slice(0, 4).map((x) => x.prompt) },
-  ], [suggestedPrompts]);
+    { id: 'cuong', label: L('Về CuongHoang', 'About CuongHoang'), icon: UserRound, goiY: suggestedPrompts.slice(0, 4).map((x) => x.prompt) },
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- L giữ nguyên danh tính nên phải kèm locale
+  ], [suggestedPrompts, locale]);
   const chuDeMo = CHU_DE.find((c) => c.id === chuDe);
 
   // Chọn dự án cho cuộc mới (dưới ô soạn ở màn chào)
@@ -742,14 +747,14 @@ export default function ChatPage() {
     <div ref={duAnRef} style={{ position: 'relative' }}>
       <button type="button" className="ctc-below-btn" onClick={() => setDuAnMenu((v) => !v)} data-on={!!duAnDangChon} aria-haspopup="menu" aria-expanded={duAnMenu}>
         <FolderKanban size={15} />
-        <span>{duAnDangChon ? duAnDangChon.ten : 'Dự án'}</span>
+        <span>{duAnDangChon ? duAnDangChon.ten : L('Dự án', 'Projects')}</span>
         <ChevronDown size={13} />
       </button>
       {duAnMenu && (
         <div className="ctc-menu" style={{ left: 0, top: 'calc(100% + 6px)', minWidth: 230 }} role="menu">
-          <div className="ctc-menu-label">Bắt đầu trong dự án</div>
+          <div className="ctc-menu-label">{L('Bắt đầu trong dự án', 'Start in a project')}</div>
           <button type="button" className="ctc-menu-item" onClick={() => { setDuAnMoi(null); setDuAnMenu(false); }}>
-            Không thuộc dự án {!duAnMoi && <Check size={14} style={{ marginLeft: 'auto' }} />}
+            {L('Không thuộc dự án ', 'No project ')}{!duAnMoi && <Check size={14} style={{ marginLeft: 'auto' }} />}
           </button>
           {folders.map((f) => (
             <button key={f.id} type="button" className="ctc-menu-item" onClick={() => { setDuAnMoi(f.id); setDuAnMenu(false); }}>
@@ -759,7 +764,7 @@ export default function ChatPage() {
           ))}
           <div className="ctc-menu-sep" />
           <button type="button" className="ctc-menu-item" onClick={() => { setDuAnMenu(false); setView('projects'); }}>
-            <FolderKanban size={14} /> Quản lý dự án…
+            <FolderKanban size={14} />{L(' Quản lý dự án…', ' Manage projects…')}
           </button>
         </div>
       )}
@@ -812,8 +817,8 @@ export default function ChatPage() {
             placement={view === 'code' ? 'down' : 'up'}
           />
         </span>
-      ) : empty ? chonDuAn : <span className="ctc-disclaimer">CuongMini có thể nhầm. Hãy kiểm tra lại thông tin quan trọng.</span>}
-      placeholder={view === 'code' ? 'Mô tả việc cần làm với mã của bạn…' : empty ? 'Hôm nay mình giúp gì được cho bạn?' : 'Trả lời CuongMini…'}
+      ) : empty ? chonDuAn : <span className="ctc-disclaimer">{L('CuongMini có thể nhầm. Hãy kiểm tra lại thông tin quan trọng.', 'CuongMini can make mistakes. Double-check important information.')}</span>}
+      placeholder={view === 'code' ? L('Mô tả việc cần làm với mã của bạn…', 'Describe what you need done with your code…') : empty ? L('Hôm nay mình giúp gì được cho bạn?', 'How can I help you today?') : L('Trả lời CuongMini…', 'Reply to CuongMini…')}
     />
   );
 
@@ -853,10 +858,10 @@ export default function ChatPage() {
         <header className="ctc-top">
           {!sideOpen && (
             <>
-              <button type="button" className="ctc-icon-btn" onClick={() => doiThanhBen(true)} aria-label="Mở thanh bên" title="Mở thanh bên" data-testid="ctc-open-side">
+              <button type="button" className="ctc-icon-btn" onClick={() => doiThanhBen(true)} aria-label={L('Mở thanh bên', 'Open sidebar')} title={L('Mở thanh bên', 'Open sidebar')} data-testid="ctc-open-side">
                 <PanelLeftOpen size={18} />
               </button>
-              <button type="button" className="ctc-icon-btn" onClick={() => phienMoi()} aria-label="Cuộc trò chuyện mới" title="Cuộc trò chuyện mới">
+              <button type="button" className="ctc-icon-btn" onClick={() => phienMoi()} aria-label={L('Cuộc trò chuyện mới', 'New chat')} title={L('Cuộc trò chuyện mới', 'New chat')}>
                 <SquarePen size={17} />
               </button>
             </>
@@ -879,15 +884,15 @@ export default function ChatPage() {
                     if (e.key === 'Escape') setTitleEdit(null);
                   }}
                   onBlur={() => { const t = (titleEdit ?? '').trim(); setTitleEdit(null); if (t && t !== currentSession.title) void doiTen(currentSession.sessionId, t); }}
-                  aria-label="Tên cuộc trò chuyện"
+                  aria-label={L('Tên cuộc trò chuyện', 'Chat name')}
                 />
               ) : (
                 <div className="ctc-title-wrap">
                   {currentSession.folder?.ten && <span className="ctc-title-proj">{currentSession.folder.ten} /</span>}
-                  <button type="button" className="ctc-title-btn" onClick={() => setTitleEdit(currentSession.title || '')} title="Bấm để đổi tên">
-                    <span>{currentSession.title || 'Cuộc trò chuyện mới'}</span>
+                  <button type="button" className="ctc-title-btn" onClick={() => setTitleEdit(currentSession.title || '')} title={L('Bấm để đổi tên', 'Click to rename')}>
+                    <span>{currentSession.title || L('Cuộc trò chuyện mới', 'New chat')}</span>
                   </button>
-                  <button type="button" className="ctc-icon-btn" data-sm onClick={() => setTitleMenu((v) => !v)} aria-label="Tuỳ chọn cuộc trò chuyện" title="Tuỳ chọn">
+                  <button type="button" className="ctc-icon-btn" data-sm onClick={() => setTitleMenu((v) => !v)} aria-label={L('Tuỳ chọn cuộc trò chuyện', 'Chat options')} title={L('Tuỳ chọn', 'Options')}>
                     <ChevronDown size={14} />
                   </button>
                 </div>
@@ -895,10 +900,10 @@ export default function ChatPage() {
               {titleMenu && (
                 <div className="ctc-menu" style={{ left: 0, top: 'calc(100% + 4px)' }} role="menu">
                   <button type="button" className="ctc-menu-item" disabled={chiOMay(currentSession.sessionId)} onClick={() => { setTitleMenu(false); void ghimPhien(currentSession.sessionId, !currentSession.pinned); }}>
-                    <Pin size={15} /> {currentSession.pinned ? 'Bỏ ghim' : 'Ghim'}
+                    <Pin size={15} /> {currentSession.pinned ? L('Bỏ ghim', 'Unpin') : 'Ghim'}
                   </button>
                   <button type="button" className="ctc-menu-item" onClick={() => { setTitleMenu(false); setTitleEdit(currentSession.title || ''); }}>
-                    <Pencil size={15} /> Đổi tên
+                    <Pencil size={15} />{L(' Đổi tên', ' Rename')}
                   </button>
                   <div className="ctc-menu-sep" />
                   <button
@@ -907,10 +912,10 @@ export default function ChatPage() {
                     data-danger
                     onClick={() => {
                       setTitleMenu(false);
-                      if (window.confirm(`Xoá "${currentSession.title || 'cuộc trò chuyện này'}"? Không khôi phục được.`)) void xoaPhien(currentSession.sessionId);
+                      if (window.confirm(L(`Xoá "${currentSession.title || 'cuộc trò chuyện này'}"? Không khôi phục được.`, `Delete "${currentSession.title || 'this chat'}"? This cannot be undone.`))) void xoaPhien(currentSession.sessionId);
                     }}
                   >
-                    <Trash2 size={15} /> Xoá
+                    <Trash2 size={15} />{L(' Xoá', ' Delete')}
                   </button>
                 </div>
               )}
@@ -918,12 +923,12 @@ export default function ChatPage() {
           )}
 
           {!trangPhu && phienCodeHienTai && (
-            <span className="ctc-badge" title="Phiên CuongMini Code">Code{phienCodeHienTai.kho ? ` · ${phienCodeHienTai.kho.ten}` : ''}</span>
+            <span className="ctc-badge" title={L('Phiên CuongMini Code', 'CuongMini Code session')}>Code{phienCodeHienTai.kho ? ` · ${phienCodeHienTai.kho.ten}` : ''}</span>
           )}
           <span className="ctc-top-spacer" />
           {limitedMode && (
-            <button type="button" className="ctc-badge" style={{ border: 0, cursor: 'pointer' }} onClick={() => setLimitedMode(false, '')} title="Thử lại AI">
-              Chế độ tiết kiệm · thử lại
+            <button type="button" className="ctc-badge" style={{ border: 0, cursor: 'pointer' }} onClick={() => setLimitedMode(false, '')} title={L('Thử lại AI', 'Retry the AI')}>
+              {L('Chế độ tiết kiệm · thử lại', 'Saver mode · retry')}
             </button>
           )}
           <span className="ctc-hide-sm"><QuotaIndicator compact /></span>
@@ -956,7 +961,7 @@ export default function ChatPage() {
           <div className="ctc-home">
             <div className="ctc-home-hello">
               <CuongMiniPanda size={58} className="ctc-home-panda" />
-              <h1>{loiChao(tenGoi)}</h1>
+              <h1>{loiChao(L, tenGoi)}</h1>
             </div>
             <div className="ctc-dock-inner">{composer}</div>
             <div className="ctc-suggest">
@@ -970,7 +975,7 @@ export default function ChatPage() {
               <div className="ctc-suggest-list" role="list">
                 <div className="ctc-suggest-head">
                   <chuDeMo.icon size={15} /> <span>{chuDeMo.label}</span>
-                  <button type="button" className="ctc-icon-btn" data-sm aria-label="Đóng gợi ý" onClick={() => setChuDe(null)}><X size={14} /></button>
+                  <button type="button" className="ctc-icon-btn" data-sm aria-label={L('Đóng gợi ý', 'Close suggestions')} onClick={() => setChuDe(null)}><X size={14} /></button>
                 </div>
                 {chuDeMo.goiY.map((g) => (
                   <button key={g} type="button" role="listitem" onClick={() => { composerRef.current?.setText(g); setChuDe(null); }}>
@@ -999,9 +1004,9 @@ export default function ChatPage() {
                 )))}
                 {!isStreaming && !boQuaCatMach && soKyTu >= NGUONG_HOI && currentSessionId && (
                   <div className="ctc-notice" data-tone="warn">
-                    <span style={{ flex: 1 }}>Cuộc này đã dài — mỗi câu hỏi đang gửi lại ~{Math.round(soKyTu / 1000)}k ký tự. Bắt đầu mạch mới để trả lời nhanh và gọn hơn.</span>
-                    <button type="button" className="ctc-btn" onClick={() => { setContextReset(currentSessionId); toast.success('Đã bắt đầu mạch mới'); }}>Mạch mới</button>
-                    <button type="button" className="ctc-icon-btn" data-sm aria-label="Để sau" onClick={() => setBoQuaCatMach(true)}><X size={14} /></button>
+                    <span style={{ flex: 1 }}>{L('Cuộc này đã dài — mỗi câu hỏi đang gửi lại ~', 'This chat is long: every question resends ~')}{Math.round(soKyTu / 1000)}{L('k ký tự. Bắt đầu mạch mới để trả lời nhanh và gọn hơn.', 'k characters. Start a fresh thread for faster, tighter answers.')}</span>
+                    <button type="button" className="ctc-btn" onClick={() => { setContextReset(currentSessionId); toast.success(L('Đã bắt đầu mạch mới', 'Started a fresh thread')); }}>{L('Mạch mới', 'Fresh thread')}</button>
+                    <button type="button" className="ctc-icon-btn" data-sm aria-label={L('Để sau', 'Later')} onClick={() => setBoQuaCatMach(true)}><X size={14} /></button>
                   </div>
                 )}
               </div>
@@ -1009,7 +1014,7 @@ export default function ChatPage() {
             <div className="ctc-dock">
               <div className="ctc-dock-inner">
                 {!nearBottom && (
-                  <button type="button" className="ctc-to-bottom" onClick={() => { setNearBottom(true); toBottom(); }} aria-label="Cuộn xuống cuối">
+                  <button type="button" className="ctc-to-bottom" onClick={() => { setNearBottom(true); toBottom(); }} aria-label={L('Cuộn xuống cuối', 'Scroll to bottom')}>
                     <ArrowDown size={16} />
                   </button>
                 )}

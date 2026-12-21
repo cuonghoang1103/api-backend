@@ -5,6 +5,7 @@ import { useSession, signOut } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { useAuthStore } from '@/store/authStore';
+import { duongNoiBo } from '@/lib/duongQuayVe';
 
 /**
  * OAuth callback page — NextAuth redirects here after OAuth sign-in.
@@ -18,7 +19,7 @@ function OAuthCallbackContent() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectParam = searchParams?.get('redirect');
+  const redirectParam = duongNoiBo(searchParams?.get('redirect'));
   const [redirected, setRedirected] = useState(false);
 
   useEffect(() => {
@@ -168,11 +169,7 @@ function OAuthCallbackContent() {
 
       // Step 3: Redirect based on FRESH role (not cached NextAuth JWT role)
       setRedirected(true);
-      if (freshRole === 'ADMIN') {
-        router.replace('/admin');
-      } else {
-        router.replace(redirectParam || '/feed');
-      }
+      router.replace(redirectParam ?? (freshRole === 'ADMIN' ? '/admin' : '/feed'));
     };
 
     setupAndRedirect();

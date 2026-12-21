@@ -619,7 +619,12 @@ export interface Course {
   level: string;
   language: string;
   academyType?: string;
+  /** Chế độ ĐANG HIỆU LỰC: FREE | PRO | PAID | CODE. */
   accessType?: string;
+  /** ISO — đang miễn phí có hạn tới lúc này. */
+  mienPhiToi?: string | null;
+  /** Khoá "Sắp ra mắt" — chỉ có khung, chưa học được. */
+  comingSoon?: boolean;
   isFree: boolean;
   isFeatured: boolean;
   isPublished: boolean;

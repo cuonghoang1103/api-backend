@@ -24,6 +24,7 @@ export interface ThanhTrenHocV2Props {
   setLocale: (locale: 'vi' | 'en') => void;
   h: BoChuHocV2;
   overallProgress: number;
+  xemThu?: boolean;
   prevLesson: LessonDto | null;
   nextLesson: LessonDto | null;
   onChonBai: (lesson: LessonDto) => void;
@@ -44,6 +45,7 @@ export function ThanhTrenHocV2({
   setLocale,
   h,
   overallProgress,
+  xemThu = false,
   prevLesson,
   nextLesson,
   onChonBai,
@@ -105,7 +107,7 @@ export function ThanhTrenHocV2({
             {tenKhoa}
           </Link>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className={cn('flex shrink-0 items-center gap-2', xemThu && 'hidden')}>
             <div
               role="progressbar"
               aria-label={h.tienDoKhoa}

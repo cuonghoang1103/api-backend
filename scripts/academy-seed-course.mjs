@@ -100,7 +100,6 @@ const courseData = {
   // `documents: [{ title, url, mo_ta, loai, nhom }]` (có cấu trúc, 28/11/2026) ⇒ JSON vào cùng cột; web đọc bằng docTaiLieuKhoa().
   documentsNote: Array.isArray(c.documents) && c.documents.length ? JSON.stringify(c.documents) : (c.documentsNote ?? null),
   level: c.level ?? 'BEGINNER', language: c.language ?? 'Vietnamese',
-  accessType: 'FREE', isFree: true, price: 0,
   status: c.status ?? 'PUBLISHED', isPublished: (c.status ?? 'PUBLISHED') === 'PUBLISHED',
 };
 // Ảnh bìa: spec khai thumbnailUrl thì dùng; không thì tra COVER_MAP theo mã (ảnh
@@ -110,10 +109,12 @@ const courseData = {
 // bìa lại XOÁ bìa cũ về null — chính là lỗi "môn cũ mất ảnh bìa".)
 const cover = c.thumbnailUrl ?? COVER_MAP[c.courseCode];
 if (cover) courseData.thumbnailUrl = cover;
+// CHỈ cho khoá MỚI. Trước 22/12/2026 ba cột này nằm trong bản patch ⇒ mỗi deploy đặt khoá về miễn phí, giá 0, đè lựa chọn admin.
+const QUYEN_KHOA_MOI = { accessType: 'FREE', isFree: true, price: 0 };
 if (!course) {
   console.log(`  + course ${c.courseCode} "${c.title}" [${courseData.status}]`);
   if (APPLY) course = await prisma.course.create({
-    data: { ...courseData, slug: cslug, publishedAt: courseData.isPublished ? new Date() : null },
+    data: { ...courseData, ...QUYEN_KHOA_MOI, slug: cslug, publishedAt: courseData.isPublished ? new Date() : null },
     select: { id: true, slug: true },
   });
 } else {

@@ -16,6 +16,7 @@
 
 import { motion } from 'framer-motion';
 import { Scissors, X } from 'lucide-react';
+import { useL } from '@/components/chat/useL';
 
 interface Props {
   /** Số tin nhắn ĐANG được gửi lên model (sau mốc mạch mới). */
@@ -28,6 +29,7 @@ interface Props {
 }
 
 export default function ContextBar({ soTin, soKyTu, onMachMoi, onBoQua, skin }: Props) {
+  const L = useL();
   const studio = skin === 'studio';
   const nghin = Math.round(soKyTu / 1000);
 
@@ -43,8 +45,7 @@ export default function ContextBar({ soTin, soKyTu, onMachMoi, onBoQua, skin }: 
     >
       <Scissors className="h-3.5 w-3.5 shrink-0" style={{ color: studio ? 'var(--studio-accent)' : '#22d3ee' }} />
       <span className="flex-1">
-        Mạch này đã dài ({soTin} tin nhắn · ~{nghin}k ký tự) và được gửi lại ở <strong>mỗi</strong> câu hỏi.
-        Xong bài rồi thì cắt mạch cho đỡ tốn — tin nhắn cũ vẫn còn trên màn hình.
+        {L('Mạch này đã dài (', 'This thread is long (')}{soTin}{L(' tin nhắn · ~', ' messages · ~')}{nghin}{L('k ký tự) và được gửi lại ở ', 'k characters) and is resent with ')}<strong>{L('mỗi', 'every')}</strong>{L(' câu hỏi. Xong bài rồi thì cắt mạch cho đỡ tốn — tin nhắn cũ vẫn còn trên màn hình.', ' question. Done with this topic? Start fresh to save quota. Old messages stay on screen.')}
       </span>
       <button
         onClick={onMachMoi}
@@ -54,9 +55,9 @@ export default function ContextBar({ soTin, soKyTu, onMachMoi, onBoQua, skin }: 
             : 'bg-[#22d3ee]/15 text-[#22d3ee] hover:bg-[#22d3ee]/25'
         }`}
       >
-        Bắt đầu mạch mới
+        {L('Bắt đầu mạch mới', 'Start a fresh thread')}
       </button>
-      <button onClick={onBoQua} title="Để sau" className="shrink-0 rounded-lg p-1 transition-opacity hover:opacity-70">
+      <button onClick={onBoQua} title={L('Để sau', 'Later')} className="shrink-0 rounded-lg p-1 transition-opacity hover:opacity-70">
         <X className="h-3.5 w-3.5" />
       </button>
     </motion.div>

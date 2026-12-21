@@ -246,6 +246,7 @@ export default function TrangKhoaV2({
     !sapRaMat &&
     (coQuyenHoc ||
       accessType === 'FREE' ||
+      accessType === 'PRO' ||
       (isPaidCourse && COURSE_PAYMENT_ENABLED && !canNhapLaiMa));
 
   const nhanNutChinh = coQuyenHoc
@@ -254,7 +255,9 @@ export default function TrangKhoaV2({
       : t.batDau
     : accessType === 'FREE'
       ? t.batDau
-      : k.muaKhoaHoc;
+      : accessType === 'PRO'
+        ? k.nangCapPro
+        : k.muaKhoaHoc;
 
   const dangXuLyChinh = coQuyenHoc || accessType === 'FREE' ? enrolling : buying;
 
@@ -269,6 +272,10 @@ export default function TrangKhoaV2({
     }
     if (accessType === 'FREE') {
       void batDauHoc();
+      return;
+    }
+    if (accessType === 'PRO') {
+      router.push('/pro');
       return;
     }
     if (isPaidCourse && COURSE_PAYMENT_ENABLED) {
@@ -290,7 +297,8 @@ export default function TrangKhoaV2({
 
   const onMoBaiSoDo = useCallback(
     (lessonId: number) => {
-      if (coQuyenHoc) {
+      const hocThu = !course.isEnrolled && course.sections?.some((sec) => sec.lessons?.some((l) => l.id === lessonId && l.isFreePreview));
+      if (coQuyenHoc || hocThu) {
         router.push(duongBai(lessonId));
         return;
       }
@@ -307,7 +315,7 @@ export default function TrangKhoaV2({
         block: 'center',
       });
     },
-    [coQuyenHoc, router, duongBai, k.dangKyDeMoBai, accessType, batDauHoc],
+    [coQuyenHoc, course, router, duongBai, k.dangKyDeMoBai, accessType, batDauHoc],
   );
 
   const tenKhoa = giaiMa(pickLang(course.title, locale));
@@ -411,7 +419,9 @@ export default function TrangKhoaV2({
       : c.batDau
     : accessType === 'FREE'
       ? c.mienPhi
-      : dinhGiaVnd(giaGiam ?? giaGoc);
+      : accessType === 'PRO'
+        ? k.danhChoPro
+        : dinhGiaVnd(giaGiam ?? giaGoc);
 
   const phim = phimKhoa(course.slug);
   const moTaHtml = course.description ? goMaHoaKep(pickLang(course.description, locale).trim()) : '';

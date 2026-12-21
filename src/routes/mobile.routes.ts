@@ -1,3 +1,4 @@
+import { cauHinhQuyen, truongQuyen } from '../services/course/cheDoQuyen.js';
 import { Router, type Response } from 'express';
 import { prisma } from '../config/database.js';
 import type { ApiResponse } from '../types/index.js';
@@ -24,6 +25,7 @@ router.get('/home', async (req, res: Response<ApiResponse>, next) => {
           price: true,
           isFree: true,
           accessType: true,
+          semesterId: true,
           totalLessons: true,
           totalDurationSeconds: true,
           avgRating: true,
@@ -68,15 +70,14 @@ router.get('/home', async (req, res: Response<ApiResponse>, next) => {
     ]);
 
     // Serialize courses
+    const cfg = await cauHinhQuyen();
     const courses = featuredCourses.map((c) => ({
       id: c.id,
       title: c.title,
       slug: c.slug,
       shortDescription: c.shortDescription,
       thumbnailUrl: c.thumbnailUrl,
-      price: Number(c.price),
-      isFree: c.isFree,
-      accessType: c.accessType,
+      ...truongQuyen(c, cfg),
       totalLessons: c.totalLessons,
       totalDurationSeconds: c.totalDurationSeconds,
       avgRating: Number(c.avgRating),
@@ -182,6 +183,7 @@ router.get('/semester/:id/courses', async (req, res: Response<ApiResponse>, next
         price: true,
         isFree: true,
         accessType: true,
+          semesterId: true,
         level: true,
         totalLessons: true,
         totalDurationSeconds: true,
@@ -191,15 +193,14 @@ router.get('/semester/:id/courses', async (req, res: Response<ApiResponse>, next
       },
     });
 
+    const cfg = await cauHinhQuyen();
     const result = courses.map((c) => ({
       id: c.id,
       title: c.title,
       slug: c.slug,
       shortDescription: c.shortDescription,
       thumbnailUrl: c.thumbnailUrl,
-      price: Number(c.price),
-      isFree: c.isFree,
-      accessType: c.accessType,
+      ...truongQuyen(c, cfg),
       level: c.level,
       totalLessons: c.totalLessons,
       totalDurationSeconds: c.totalDurationSeconds,

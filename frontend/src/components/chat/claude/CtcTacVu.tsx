@@ -15,6 +15,7 @@ import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import type { MauThe } from './ctcCatalog';
 import { tuongDoi } from './CtcViews';
+import { useL, type HamL } from '@/components/chat/useL';
 
 type MauId = 'tom-tat-ngay' | 'theo-doi' | 'y-tuong' | 'tong-ket-tuan' | 'tu-dat' | 'hop-thu' | 'cuoc-hop';
 interface MauTv {
@@ -33,8 +34,8 @@ export const MAU_TAC_VU: MauTv[] = [
 
 const THU = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
 const hhmm = (p: number) => `${String(Math.floor(p / 60)).padStart(2, '0')}:${String(p % 60).padStart(2, '0')}`;
-export const dongLich = (lich: 'ngay' | 'tuan', gio: number, thu?: number | null) =>
-  lich === 'ngay' ? `Mỗi ngày lúc ${hhmm(gio)}` : `${THU[thu ?? 0]} hằng tuần lúc ${hhmm(gio)}`;
+export const dongLich = (L: HamL, lich: 'ngay' | 'tuan', gio: number, thu?: number | null) =>
+  lich === 'ngay' ? L(`Mỗi ngày lúc ${hhmm(gio)}`, `Every day at ${hhmm(gio)}`) : L(`${THU[thu ?? 0]} hằng tuần lúc ${hhmm(gio)}`, `Every ${L(THU[thu ?? 0])} at ${hhmm(gio)}`);
 
 interface TacVu {
   id: string; ten: string; mau: MauId; chuDe: string | null; loiNhac: string; lich: 'ngay' | 'tuan'; gio: number; thu: number | null;
@@ -67,8 +68,9 @@ function DongHoBamGio() {
 }
 
 function HopTao({ mau, onClose, onDone }: { mau: MauTv | null; onClose: () => void; onDone: (t: TacVu) => void }) {
+  const L = useL();
   const m = mau ?? { id: 'tu-dat' as MauId, ten: '', lich: 'ngay' as const, gio: 8 * 60 } as MauTv;
-  const [ten, setTen] = useState(mau && !mau.canChuDe ? mau.ten : '');
+  const [ten, setTen] = useState(mau && !mau.canChuDe ? L(mau.ten) : '');
   const [chuDe, setChuDe] = useState('');
   const [loiNhac, setLoiNhac] = useState('');
   const [lich, setLich] = useState<'ngay' | 'tuan'>(m.lich);
@@ -88,43 +90,43 @@ function HopTao({ mau, onClose, onDone }: { mau: MauTv | null; onClose: () => vo
         mau: m.id, ten: ten.trim() || undefined, chuDe: chuDe.trim() || undefined, loiNhac: m.id === 'tu-dat' ? loiNhac : undefined,
         lich, gio: h * 60 + p, thu: lich === 'tuan' ? thu : undefined,
       });
-      toast.success('Đã tạo tác vụ');
+      toast.success(L('Đã tạo tác vụ', 'Task created'));
       onDone(r.data.data as TacVu);
     } catch (e) {
-      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message ?? 'Không tạo được tác vụ');
+      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message ?? L('Không tạo được tác vụ', 'Could not create the task'));
     } finally { setDang(false); }
   };
   const thieu = (m.canChuDe && !chuDe.trim()) || (m.id === 'tu-dat' && !loiNhac.trim());
   return (
     <div className="ctc-modal-wrap" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
-      <div className="ctc-modal ctc-tv-modal" role="dialog" aria-modal="true" aria-label="Tác vụ mới">
-        <div className="ctc-modal-head"><b>{mau ? mau.ten : 'Thiết lập thủ công'}</b><span style={{ flex: 1 }} /><button type="button" className="ctc-icon-btn" aria-label="Đóng" onClick={onClose}><X size={17} /></button></div>
+      <div className="ctc-modal ctc-tv-modal" role="dialog" aria-modal="true" aria-label={L('Tác vụ mới', 'New task')}>
+        <div className="ctc-modal-head"><b>{mau ? L(mau.ten) : L('Thiết lập thủ công', 'Set up manually')}</b><span style={{ flex: 1 }} /><button type="button" className="ctc-icon-btn" aria-label={L('Đóng', 'Close')} onClick={onClose}><X size={17} /></button></div>
         <div className="ctc-tv-form">
           {mau && <p className="ctc-page-note" style={{ margin: 0 }}>{mau.mota}</p>}
-          <label><span>Tên tác vụ</span><input value={ten} maxLength={120} onChange={(e) => setTen(e.target.value)} placeholder={mau ? mau.ten : 'Ví dụ: Ôn 10 từ tiếng Nhật mỗi sáng'} /></label>
-          {m.canChuDe && <label><span>Chủ đề</span><input value={chuDe} maxLength={200} onChange={(e) => setChuDe(e.target.value)} placeholder={m.goiYChuDe} autoFocus /></label>}
+          <label><span>{L('Tên tác vụ', 'Task name')}</span><input value={ten} maxLength={120} onChange={(e) => setTen(e.target.value)} placeholder={mau ? L(mau.ten) : L('Ví dụ: Ôn 10 từ tiếng Nhật mỗi sáng', 'Example: Review 10 Japanese words every morning')} /></label>
+          {m.canChuDe && <label><span>{L('Chủ đề', 'Topic')}</span><input value={chuDe} maxLength={200} onChange={(e) => setChuDe(e.target.value)} placeholder={m.goiYChuDe && L(m.goiYChuDe)} autoFocus /></label>}
           {m.id === 'tu-dat' && (
-            <label><span>CuongMini cần làm gì mỗi lần chạy?</span>
-              <textarea rows={4} value={loiNhac} maxLength={2000} onChange={(e) => setLoiNhac(e.target.value)} placeholder="Ví dụ: Cho mình 10 từ vựng tiếng Nhật N3 kèm cách đọc và ví dụ" autoFocus />
+            <label><span>{L('CuongMini cần làm gì mỗi lần chạy?', 'What should CuongMini do each time?')}</span>
+              <textarea rows={4} value={loiNhac} maxLength={2000} onChange={(e) => setLoiNhac(e.target.value)} placeholder={L('Ví dụ: Cho mình 10 từ vựng tiếng Nhật N3 kèm cách đọc và ví dụ', 'Example: Give me 10 JLPT N3 words with readings and examples')} autoFocus />
             </label>
           )}
           <div className="ctc-tv-lich">
-            <label><span>Lặp lại</span>
-              <select className="ctc-select" value={lich} onChange={(e) => setLich(e.target.value as 'ngay' | 'tuan')}><option value="ngay">Hằng ngày</option><option value="tuan">Hằng tuần</option></select>
+            <label><span>{L('Lặp lại', 'Repeat')}</span>
+              <select className="ctc-select" value={lich} onChange={(e) => setLich(e.target.value as 'ngay' | 'tuan')}><option value="ngay">{L('Hằng ngày', 'Daily')}</option><option value="tuan">{L('Hằng tuần', 'Weekly')}</option></select>
             </label>
             {lich === 'tuan' && (
-              <label><span>Vào</span>
-                <select className="ctc-select" value={thu} onChange={(e) => setThu(Number(e.target.value))}>{THU.map((t, i) => <option key={i} value={i}>{t}</option>)}</select>
+              <label><span>{L('Vào', 'On')}</span>
+                <select className="ctc-select" value={thu} onChange={(e) => setThu(Number(e.target.value))}>{THU.map((t, i) => <option key={i} value={i}>{L(t)}</option>)}</select>
               </label>
             )}
-            <label><span>Lúc (giờ VN)</span><input type="time" value={gio} onChange={(e) => setGio(e.target.value || '08:00')} /></label>
+            <label><span>{L('Lúc (giờ VN)', 'At (Vietnam time)')}</span><input type="time" value={gio} onChange={(e) => setGio(e.target.value || '08:00')} /></label>
           </div>
-          <p className="ctc-page-note" style={{ margin: 0 }}>{dongLich(lich, Number(gio.slice(0, 2)) * 60 + Number(gio.slice(3, 5)), thu)} · kết quả ghi vào một cuộc trò chuyện riêng · dùng CuongMini 3.11, tính vào hạn mức chat của bạn.</p>
+          <p className="ctc-page-note" style={{ margin: 0 }}>{dongLich(L, lich, Number(gio.slice(0, 2)) * 60 + Number(gio.slice(3, 5)), thu)}{L(' · kết quả ghi vào một cuộc trò chuyện riêng · dùng CuongMini 3.11, tính vào hạn mức chat của bạn.', ' · results go to their own chat · uses CuongMini 3.11 and counts toward your chat quota.')}</p>
         </div>
         <div className="ctc-tv-foot">
-          <button type="button" className="ctc-btn" onClick={onClose}>Huỷ</button>
+          <button type="button" className="ctc-btn" onClick={onClose}>{L('Huỷ', 'Cancel')}</button>
           <button type="button" className="ctc-btn" data-primary disabled={thieu || dang} onClick={() => void tao()} data-testid="ctc-tv-tao">
-            {dang && <Loader2 size={14} className="animate-spin" />} Tạo tác vụ
+            {dang && <Loader2 size={14} className="animate-spin" />}{L(' Tạo tác vụ', ' Create task')}
           </button>
         </div>
       </div>
@@ -133,6 +135,7 @@ function HopTao({ mau, onClose, onDone }: { mau: MauTv | null; onClose: () => vo
 }
 
 export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onOpenChat: (sessionId: string) => void }) {
+  const L = useL();
   const [tab, setTab] = useState<'cua-ban' | 'mau'>('cua-ban');
   const [ds, setDs] = useState<TacVu[] | null>(null);
   const [q, setQ] = useState('');
@@ -146,7 +149,7 @@ export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onO
   const tai = useCallback(async () => {
     if (!signedIn) { setDs([]); return; }
     try { const r = await api.get('/ai/chat/tac-vu'); setDs((r.data.data as TacVu[]) ?? []); }
-    catch { setDs([]); toast.error('Không tải được tác vụ'); }
+    catch { setDs([]); toast.error(L('Không tải được tác vụ', 'Could not load tasks')); }
   }, [signedIn]);
   useEffect(() => { void tai(); }, [tai]);
   useEffect(() => {
@@ -165,19 +168,19 @@ export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onO
   }, [ds, q, loc, sapXep]);
 
   const moTao = (mau: MauTv | null) => {
-    if (!signedIn) { toast.info('Đăng nhập để tạo tác vụ'); return; }
+    if (!signedIn) { toast.info(L('Đăng nhập để tạo tác vụ', 'Log in to create tasks')); return; }
     setMenuMoi(false);
     setHop({ mau });
   };
   const batTat = async (t: TacVu) => {
     setDs((c) => c?.map((x) => (x.id === t.id ? { ...x, bat: !t.bat } : x)) ?? c);
     try { const r = await api.patch(`/ai/chat/tac-vu/${t.id}`, { bat: !t.bat }); setDs((c) => c?.map((x) => (x.id === t.id ? (r.data.data as TacVu) : x)) ?? c); }
-    catch { toast.error('Không đổi được'); void tai(); }
+    catch { toast.error(L('Không đổi được', 'Could not change it')); void tai(); }
   };
   const xoa = async (t: TacVu) => {
-    if (!window.confirm(`Xoá tác vụ "${t.ten}"? Cuộc trò chuyện chứa kết quả vẫn còn.`)) return;
+    if (!window.confirm(L(`Xoá tác vụ "${t.ten}"? Cuộc trò chuyện chứa kết quả vẫn còn.`, `Delete the task "${t.ten}"? The chat with its results stays.`))) return;
     try { await api.delete(`/ai/chat/tac-vu/${t.id}`); setDs((c) => c?.filter((x) => x.id !== t.id) ?? c); }
-    catch { toast.error('Không xoá được'); }
+    catch { toast.error(L('Không xoá được', 'Could not delete')); }
   };
   const chay = async (t: TacVu) => {
     setDangChay(t.id);
@@ -185,9 +188,9 @@ export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onO
       const r = await api.post(`/ai/chat/tac-vu/${t.id}/chay`, {}, { timeout: 180_000 });
       const moi = r.data.data as TacVu;
       setDs((c) => c?.map((x) => (x.id === t.id ? moi : x)) ?? c);
-      toast.success('Đã chạy xong', moi.sessionId ? { action: { label: 'Xem kết quả', onClick: () => onOpenChat(moi.sessionId!) } } : undefined);
+      toast.success(L('Đã chạy xong', 'Finished'), moi.sessionId ? { action: { label: L('Xem kết quả', 'View result'), onClick: () => onOpenChat(moi.sessionId!) } } : undefined);
     } catch (e) {
-      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message ?? 'Chạy hỏng');
+      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message ?? L('Chạy hỏng', 'Run failed'));
       void tai();
     } finally { setDangChay(null); }
   };
@@ -195,19 +198,19 @@ export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onO
   return (
     <div className="ctc-page ctc-page-wide">
       <div className="ctc-page-head">
-        <h1>Tác vụ đã lên lịch</h1>
+        <h1>{L('Tác vụ đã lên lịch', 'Scheduled tasks')}</h1>
         <div ref={menuRef} style={{ position: 'relative' }}>
           <button type="button" className="ctc-btn" data-primary onClick={() => setMenuMoi((v) => !v)} aria-haspopup="menu" aria-expanded={menuMoi} data-testid="ctc-tv-moi">
-            <Plus size={15} /> Tác vụ mới <ChevronDown size={14} />
+            <Plus size={15} />{L(' Tác vụ mới ', ' New task ')}<ChevronDown size={14} />
           </button>
           {menuMoi && (
             <div className="ctc-menu" style={{ right: 0, top: 'calc(100% + 6px)', minWidth: 250 }} role="menu">
-              <button type="button" className="ctc-menu-item" onClick={() => moTao(null)}><PenLine size={15} /> Thiết lập thủ công</button>
+              <button type="button" className="ctc-menu-item" onClick={() => moTao(null)}><PenLine size={15} />{L(' Thiết lập thủ công', ' Set up manually')}</button>
               <div className="ctc-menu-sep" />
-              <div className="ctc-menu-label">Từ mẫu</div>
+              <div className="ctc-menu-label">{L('Từ mẫu', 'From a template')}</div>
               {MAU_TAC_VU.map((m) => (
                 <button key={m.id} type="button" className="ctc-menu-item" disabled={!!m.sapCo} onClick={() => moTao(m)}>
-                  <m.icon size={15} /> {m.ten}{m.sapCo && <span className="ctc-soon">Sắp có</span>}
+                  <m.icon size={15} /> {L(m.ten)}{m.sapCo && <span className="ctc-soon">{L('Sắp có', 'Soon')}</span>}
                 </button>
               ))}
             </div>
@@ -216,17 +219,17 @@ export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onO
       </div>
 
       <div className="ctc-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={tab === 'cua-ban'} data-on={tab === 'cua-ban'} onClick={() => setTab('cua-ban')}>Của bạn{ds && ds.length ? ` (${ds.length})` : ''}</button>
-        <button type="button" role="tab" aria-selected={tab === 'mau'} data-on={tab === 'mau'} onClick={() => setTab('mau')}>Mẫu</button>
+        <button type="button" role="tab" aria-selected={tab === 'cua-ban'} data-on={tab === 'cua-ban'} onClick={() => setTab('cua-ban')}>{L('Của bạn', 'Yours')}{ds && ds.length ? ` (${ds.length})` : ''}</button>
+        <button type="button" role="tab" aria-selected={tab === 'mau'} data-on={tab === 'mau'} onClick={() => setTab('mau')}>{L('Mẫu', 'Templates')}</button>
       </div>
 
       {tab === 'cua-ban' ? (
         <>
           {(ds?.length ?? 0) > 0 && (
             <div className="ctc-toolbar">
-              <label className="ctc-page-search ctc-toolbar-search"><Search size={15} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm tác vụ…" /></label>
-              <select className="ctc-select" value={loc} onChange={(e) => setLoc(e.target.value as typeof loc)} aria-label="Lọc"><option value="tat-ca">Tất cả</option><option value="bat">Đang bật</option><option value="tat">Đã tắt</option></select>
-              <select className="ctc-select" value={sapXep} onChange={(e) => setSapXep(e.target.value as typeof sapXep)} aria-label="Sắp xếp"><option value="sap-chay">Sắp chạy</option><option value="ten">Tên A–Z</option><option value="moi">Mới tạo</option></select>
+              <label className="ctc-page-search ctc-toolbar-search"><Search size={15} /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder={L('Tìm tác vụ…', 'Search tasks…')} /></label>
+              <select className="ctc-select" value={loc} onChange={(e) => setLoc(e.target.value as typeof loc)} aria-label={L('Lọc', 'Filter')}><option value="tat-ca">{L('Tất cả', 'All')}</option><option value="bat">{L('Đang bật', 'On')}</option><option value="tat">{L('Đã tắt', 'Off')}</option></select>
+              <select className="ctc-select" value={sapXep} onChange={(e) => setSapXep(e.target.value as typeof sapXep)} aria-label={L('Sắp xếp', 'Sort')}><option value="sap-chay">{L('Sắp chạy', 'Next run')}</option><option value="ten">{L('Tên A–Z', 'Name A–Z')}</option><option value="moi">{L('Mới tạo', 'Newest')}</option></select>
             </div>
           )}
           {ds === null ? (
@@ -234,11 +237,11 @@ export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onO
           ) : ds.length === 0 ? (
             <div className="ctc-empty-big">
               <DongHoBamGio />
-              <h3>Chưa có tác vụ nào</h3>
-              <p>Để CuongMini tự làm việc theo lịch: tóm tắt tin mỗi sáng, theo dõi một chủ đề, tổng kết tuần học. Kết quả nằm sẵn trong một cuộc trò chuyện.</p>
+              <h3>{L('Chưa có tác vụ nào', 'No tasks yet')}</h3>
+              <p>{L('Để CuongMini tự làm việc theo lịch: tóm tắt tin mỗi sáng, theo dõi một chủ đề, tổng kết tuần học. Kết quả nằm sẵn trong một cuộc trò chuyện.', 'Let CuongMini work on a schedule: a morning news digest, tracking a topic, a weekly study review. Results wait for you in a chat.')}</p>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
-                <button type="button" className="ctc-btn" data-primary onClick={() => moTao(null)}><PenLine size={14} /> Thiết lập thủ công</button>
-                <button type="button" className="ctc-btn" onClick={() => setTab('mau')}>Xem mẫu</button>
+                <button type="button" className="ctc-btn" data-primary onClick={() => moTao(null)}><PenLine size={14} />{L(' Thiết lập thủ công', ' Set up manually')}</button>
+                <button type="button" className="ctc-btn" onClick={() => setTab('mau')}>{L('Xem mẫu', 'Browse templates')}</button>
               </div>
             </div>
           ) : (
@@ -252,22 +255,22 @@ export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onO
                     <div className="ctc-tv-info">
                       <b>{t.ten}</b>
                       <small>
-                        {dongLich(t.lich, t.gio, t.thu)}
-                        {t.bat ? ` · lần tới ${new Date(t.lanToi).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}` : ' · đang tắt'}
-                        {t.lanCuoi && ` · chạy ${tuongDoi(new Date(t.lanCuoi).getTime())}`}
+                        {dongLich(L, t.lich, t.gio, t.thu)}
+                        {t.bat ? L(` · lần tới ${new Date(t.lanToi).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}`, ` · next ${new Date(t.lanToi).toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}`) : L(' · đang tắt', ' · off')}
+                        {t.lanCuoi && L(` · chạy ${tuongDoi(L, new Date(t.lanCuoi).getTime())}`, ` · ran ${tuongDoi(L, new Date(t.lanCuoi).getTime())}`)}
                       </small>
-                      {t.loiCuoi && <small className="ctc-tv-loi">Lần trước hỏng: {t.loiCuoi}</small>}
+                      {t.loiCuoi && <small className="ctc-tv-loi">{L('Lần trước hỏng: ', 'Last run failed: ')}{t.loiCuoi}</small>}
                     </div>
-                    {t.sessionId && <button type="button" className="ctc-btn" onClick={() => onOpenChat(t.sessionId!)}><MessageSquare size={14} /> Kết quả</button>}
-                    <button type="button" className="ctc-icon-btn" title="Chạy ngay" aria-label="Chạy ngay" disabled={dangChay === t.id} onClick={() => void chay(t)}>
+                    {t.sessionId && <button type="button" className="ctc-btn" onClick={() => onOpenChat(t.sessionId!)}><MessageSquare size={14} />{L(' Kết quả', ' Result')}</button>}
+                    <button type="button" className="ctc-icon-btn" title={L('Chạy ngay', 'Run now')} aria-label={L('Chạy ngay', 'Run now')} disabled={dangChay === t.id} onClick={() => void chay(t)}>
                       {dangChay === t.id ? <Loader2 size={16} className="animate-spin" /> : <Play size={16} />}
                     </button>
-                    <button type="button" role="switch" aria-checked={t.bat} aria-label={t.bat ? 'Tắt tác vụ' : 'Bật tác vụ'} className="ctc-switch" data-on={t.bat} onClick={() => void batTat(t)}><span /></button>
-                    <button type="button" className="ctc-icon-btn" title="Xoá" aria-label="Xoá" onClick={() => void xoa(t)}><Trash2 size={16} /></button>
+                    <button type="button" role="switch" aria-checked={t.bat} aria-label={t.bat ? L('Tắt tác vụ', 'Turn task off') : L('Bật tác vụ', 'Turn task on')} className="ctc-switch" data-on={t.bat} onClick={() => void batTat(t)}><span /></button>
+                    <button type="button" className="ctc-icon-btn" title={L('Xoá', 'Delete')} aria-label={L('Xoá', 'Delete')} onClick={() => void xoa(t)}><Trash2 size={16} /></button>
                   </div>
                 );
               })}
-              {list.length === 0 && <p className="ctc-page-note">Không có tác vụ khớp.</p>}
+              {list.length === 0 && <p className="ctc-page-note">{L('Không có tác vụ khớp.', 'No matching tasks.')}</p>}
             </div>
           )}
         </>
@@ -277,14 +280,14 @@ export function ScheduledView({ signedIn, onOpenChat }: { signedIn: boolean; onO
             <div key={m.id} className="ctc-the" data-soon={!!m.sapCo}>
               <div className="ctc-the-top">
                 <span className="ctc-the-ic" data-mau={m.mau}><m.icon size={20} /></span>
-                {m.sapCo && <span className="ctc-soon">Sắp có</span>}
+                {m.sapCo && <span className="ctc-soon">{L('Sắp có', 'Soon')}</span>}
               </div>
-              <b>{m.ten}</b>
-              <p>{m.mota}</p>
-              <div className="ctc-tv-sched"><CalendarClock size={13} /> {dongLich(m.lich, m.gio, m.thu)}</div>
+              <b>{L(m.ten)}</b>
+              <p>{L(m.mota)}</p>
+              <div className="ctc-tv-sched"><CalendarClock size={13} /> {dongLich(L, m.lich, m.gio, m.thu)}</div>
               <div className="ctc-the-foot">
-                <small>{m.sapCo ?? 'CuongThai'}</small>
-                <button type="button" className="ctc-btn" disabled={!!m.sapCo} onClick={() => moTao(m)}>Dùng mẫu</button>
+                <small>{L(m.sapCo ?? 'CuongThai')}</small>
+                <button type="button" className="ctc-btn" disabled={!!m.sapCo} onClick={() => moTao(m)}>{L('Dùng mẫu', 'Use template')}</button>
               </div>
             </div>
           ))}

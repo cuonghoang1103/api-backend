@@ -66,6 +66,7 @@ export const ADMIN_NAV: AdminNavGroup[] = [
       { label: 'Course categories', vi: 'Danh mục khoá', href: '/admin/course-categories', icon: Tag, keywords: 'danh mục khoá học' },
       { label: 'Enrollments', vi: 'Học viên', href: '/admin/course-enrollments', icon: UsersRound, keywords: 'học viên khoá học' },
       { label: 'Academy (FPT)', vi: 'Academy (FPT)', href: '/admin/academy', icon: GraduationCap, keywords: 'fpt academy lms môn học học kỳ' },
+      { label: 'Course access', vi: 'Quyền học', href: '/admin/quyen-khoa-hoc', icon: KeyRound, keywords: 'quyền khoá học miễn phí pro trả phí học thử free access' },
       { label: 'Lessons', vi: 'Bài giảng', href: '/admin/lessons', icon: LibraryBig, keywords: 'bài giảng quản lý bài giảng' },
       { label: 'Code Lab', vi: 'Code Lab', href: '/admin/code-lab', icon: FlaskConical, keywords: 'bài tập lộ trình' },
       { label: 'Interview', vi: 'Phỏng vấn', href: '/admin/interview', icon: Briefcase, keywords: 'phỏng vấn interview simulator' },

@@ -108,7 +108,7 @@ for (const file of files) {
 
   const rows = await prisma.lesson.findMany({
     where: { section: { courseId: course.id } },
-    select: { id: true, slug: true, title: true },
+    select: { id: true, slug: true, title: true, videoUrl: true },
   });
   const bySlug = new Map(rows.map((r) => [r.slug, r]));
 
@@ -151,7 +151,12 @@ for (const file of files) {
         create: { lessonId: lesson.id, videoPlatform: headlinePlatform || 'EMBED', videoUrl: headline ?? null, ...data },
         update: { ...data, ...(headline ? { videoUrl: headline, videoPlatform: headlinePlatform || 'EMBED' } : {}) },
       });
-      if (headline) await prisma.lesson.update({ where: { id: lesson.id }, data: { videoUrl: headline } });
+      // Đổi video chính ⇒ thời lượng cũ là của video KHÁC (vd 4h20 của YouTube nằm lại sau khi gắn video VN): về 0 để
+      // người học đầu tiên báo lại đúng số, hoặc lấy `durationSeconds` nếu tệp có ghi.
+      const khaiBao = Math.round((data.defaultVideoTrack === 'VI' ? entry.vi : data.defaultVideoTrack === 'EN' ? entry.en : null)?.durationSeconds ?? 0);
+      const thoiLuong = khaiBao > 0 ? { videoDurationSeconds: khaiBao }
+        : headline && lesson.videoUrl && lesson.videoUrl !== headline ? { videoDurationSeconds: 0 } : {};
+      if (headline) await prisma.lesson.update({ where: { id: lesson.id }, data: { videoUrl: headline, ...thoiLuong } });
     }
     patched++;
   }

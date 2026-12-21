@@ -118,8 +118,9 @@ export function TheDangKyV2({
   const hienGiaTraPhi =
     !sapRaMat && !coQuyenHoc && !canNhapLaiMa && isPaidCourse && COURSE_PAYMENT_ENABLED;
   const hienGiaMa = !sapRaMat && !coQuyenHoc && !canNhapLaiMa && isCodeCourse;
+  const hienPro = !sapRaMat && !coQuyenHoc && !canNhapLaiMa && accessType === 'PRO';
   const hienKhoiTren =
-    sapRaMat || coQuyenHoc || hienGiaMienPhi || hienGiaTraPhi || hienGiaMa || coNutChinh;
+    sapRaMat || hienPro || coQuyenHoc || hienGiaMienPhi || hienGiaTraPhi || hienGiaMa || coNutChinh;
 
   const hienFormMa = !sapRaMat && !coQuyenHoc && (isPaidCourse || isCodeCourse || canNhapLaiMa);
   const laNutChinhMa = isCodeCourse || canNhapLaiMa || !COURSE_PAYMENT_ENABLED;
@@ -231,7 +232,16 @@ export function TheDangKyV2({
             </div>
           </div>
         ) : hienGiaMienPhi ? (
-          <p className="text-ct-h3 font-semibold tabular-nums text-ct-text">{c.mienPhi}</p>
+          <div>
+            <p className="text-ct-h3 font-semibold tabular-nums text-ct-text">{c.mienPhi}</p>
+            {course.mienPhiToi && (
+              <p className="mt-1 text-ct-sm text-ct-text-2">
+                {k.mienPhiToi(new Date(course.mienPhiToi).toLocaleDateString(nn === 'en' ? 'en-GB' : 'vi-VN'))}
+              </p>
+            )}
+          </div>
+        ) : hienPro ? (
+          <p className="text-ct-h4 font-semibold text-ct-text">{k.danhChoPro}</p>
         ) : hienGiaTraPhi ? (
           <div className="flex flex-wrap items-baseline gap-2 tabular-nums">
             <span className="text-ct-h3 font-semibold text-ct-text">{dinhGiaVnd(giaCuoi)}</span>
@@ -245,7 +255,7 @@ export function TheDangKyV2({
         ) : null}
 
         {!sapRaMat && coNutChinh && (
-          <div className={cn((coQuyenHoc || hienGiaMienPhi || hienGiaTraPhi || hienGiaMa) && 'mt-4')}>
+          <div className={cn((coQuyenHoc || hienPro || hienGiaMienPhi || hienGiaTraPhi || hienGiaMa) && 'mt-4')}>
             <Button
               ref={nutChinhRef as RefObject<HTMLButtonElement>}
               variant="primary"

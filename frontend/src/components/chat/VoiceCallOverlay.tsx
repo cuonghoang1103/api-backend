@@ -32,6 +32,7 @@ import { useSpeech } from '@/hooks/useSpeech';
 import { dangPhatEl } from '@/lib/giongEl';
 import { useMicLevel } from '@/hooks/useMicLevel';
 import type { ChatSkin } from '@/store/chatSkinStore';
+import { useL } from '@/components/chat/useL';
 
 type Phase = 'idle' | 'listening' | 'thinking' | 'speaking' | 'blocked';
 type Lang = 'VI' | 'EN';
@@ -65,6 +66,7 @@ export default function VoiceCallOverlay({
   /** Chữ ở góc trên trái (mặc định "cuongthai.com"). */
   brand?: React.ReactNode;
 }) {
+  const L = useL();
   const isStudio = skin === 'studio';
   const reduceMotion = useReducedMotion();
   const {
@@ -143,7 +145,7 @@ export default function VoiceCallOverlay({
       speak(answer, lang);
     } catch {
       if (closedRef.current) return;
-      toast.error('Không gửi được câu hỏi');
+      toast.error(L('Không gửi được câu hỏi', 'Could not send the question'));
       setPhase('idle');
     }
   }, [onAsk, muted, ttsSupported, speak, lang, stopListen]);
@@ -310,7 +312,7 @@ export default function VoiceCallOverlay({
     setPhase('listening');
     void startRecording(async (blob) => {
       setPhase('idle');
-      if (!blob) { toast.error('Không mở được micro'); return; }
+      if (!blob) { toast.error(L('Không mở được micro', 'Could not open the microphone')); return; }
       setUploading(true);
       try {
         const fd = new FormData();
@@ -319,11 +321,11 @@ export default function VoiceCallOverlay({
         const res = await fetch('/api/v1/ai/stt', { method: 'POST', body: fd });
         const json = await res.json();
         const text = json?.data?.text as string | undefined;
-        if (!res.ok || !json?.success) { toast.error(json?.message || 'Không nghe được'); return; }
-        if (!text?.trim()) { toast.info('Chưa nghe rõ, thử nói lại gần mic hơn'); return; }
+        if (!res.ok || !json?.success) { toast.error(json?.message || L('Không nghe được', 'Could not hear you')); return; }
+        if (!text?.trim()) { toast.info(L('Chưa nghe rõ, thử nói lại gần mic hơn', 'Didn\'t catch that. Try again closer to the mic.')); return; }
         void ask(text);
       } catch {
-        toast.error('Không gửi được đoạn ghi âm');
+        toast.error(L('Không gửi được đoạn ghi âm', 'Could not send the recording'));
       } finally {
         setUploading(false);
       }
@@ -348,7 +350,7 @@ export default function VoiceCallOverlay({
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label="Cuộc gọi với CuongMini"
+      aria-label={L('Cuộc gọi với CuongMini', 'Call with CuongMini')}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -358,7 +360,7 @@ export default function VoiceCallOverlay({
       {/* Đầu: ngôn ngữ nghe + trạng thái phụ */}
       <div className="flex items-center justify-between px-4 pt-4 sm:px-6">
         <div className={brand ? `flex items-center gap-2 ${textMain}` : `text-[11px] uppercase tracking-[0.18em] ${textFaint}`}>{brand ?? 'cuongthai.com'}</div>
-        <div role="group" aria-label="Ngôn ngữ nghe" className={`flex items-center gap-0.5 rounded-full border p-0.5 ${chip}`}>
+        <div role="group" aria-label={L('Ngôn ngữ nghe', 'Listening language')} className={`flex items-center gap-0.5 rounded-full border p-0.5 ${chip}`}>
           {(['VI', 'EN'] as Lang[]).map((l) => (
             <button
               key={l}
@@ -380,7 +382,7 @@ export default function VoiceCallOverlay({
         <button
           type="button"
           onClick={tapOrb}
-          aria-label={phase === 'speaking' ? 'Cắt lời' : 'Bắt đầu nói'}
+          aria-label={phase === 'speaking' ? L('Cắt lời', 'Interrupt') : L('Bắt đầu nói', 'Start talking')}
           className="relative flex h-40 w-40 items-center justify-center rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-[#6366f1]/40 sm:h-48 sm:w-48"
         >
           {/* Sóng lan — chỉ khi đang nghe/nói, và tắt hẳn nếu người dùng xin giảm chuyển động */}
@@ -445,14 +447,14 @@ export default function VoiceCallOverlay({
         </button>
 
         <div className="min-h-[3.5rem]">
-          <p className={`text-lg font-medium ${textMain}`} aria-live="polite">{label.vi}</p>
+          <p className={`text-lg font-medium ${textMain}`} aria-live="polite">{L(label.vi)}</p>
           {(() => {
             // Khi bật chen giọng thì câu gợi ý lúc máy nói phải nói ĐÚNG cách
             // dùng — bảo "chạm để cắt lời" trong khi nói chen cũng được là
             // giấu mất tính năng vừa làm.
             const goiY = phase === 'speaking' && chenBangGiong
-              ? 'Cứ nói chen vào — mình sẽ im ngay'
-              : label.hint;
+              ? L('Cứ nói chen vào — mình sẽ im ngay', 'Just talk over me and I\'ll stop right away')
+              : L(label.hint);
             return goiY ? <p className={`mt-1 text-[13px] ${textFaint}`}>{goiY}</p> : null;
           })()}
 
@@ -469,7 +471,7 @@ export default function VoiceCallOverlay({
                 exit={{ opacity: 0 }}
                 className={`line-clamp-2 text-[13px] ${textSoft}`}
               >
-                <span className={textFaint}>Bạn: </span>{heard}
+                <span className={textFaint}>{L('Bạn: ', 'You: ')}</span>{heard}
               </motion.p>
             )}
           </AnimatePresence>
@@ -492,7 +494,7 @@ export default function VoiceCallOverlay({
         {!sttSupported && (
           <div className="space-y-2">
             <p className={`text-[13px] ${textFaint}`}>
-              Trình duyệt này không nghe trực tiếp được — giữ nút rồi nói.
+              {L('Trình duyệt này không nghe trực tiếp được — giữ nút rồi nói.', 'This browser can\'t listen live. Hold the button and talk.')}
             </p>
             <button
               type="button"
@@ -501,7 +503,7 @@ export default function VoiceCallOverlay({
               className={`inline-flex h-12 items-center gap-2 rounded-full border px-6 text-sm font-medium transition-colors disabled:opacity-50 ${chip} ${textMain}`}
             >
               <Mic className="h-4 w-4" />
-              {recording ? 'Đang thu — bấm để gửi' : 'Bấm để nói'}
+              {recording ? L('Đang thu — bấm để gửi', 'Recording — tap to send') : L('Bấm để nói', 'Tap to talk')}
             </button>
           </div>
         )}
@@ -513,7 +515,7 @@ export default function VoiceCallOverlay({
           type="button"
           onClick={() => { setMicOff((v) => { if (!v) stopListen(); else setTimeout(beginListening, 0); return !v; }); }}
           aria-pressed={micOff}
-          aria-label={micOff ? 'Bật micro' : 'Tắt micro'}
+          aria-label={micOff ? L('Bật micro', 'Unmute microphone') : L('Tắt micro', 'Mute microphone')}
           className={`flex h-14 w-14 items-center justify-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6366f1]/50 ${chip} ${micOff ? 'text-rose-500' : textMain}`}
         >
           {micOff ? <MicOff className="h-5 w-5" /> : <Mic className="h-5 w-5" />}
@@ -522,7 +524,7 @@ export default function VoiceCallOverlay({
         <button
           type="button"
           onClick={hangUp}
-          aria-label="Kết thúc cuộc gọi"
+          aria-label={L('Kết thúc cuộc gọi', 'End call')}
           className="flex h-16 w-16 items-center justify-center rounded-full bg-rose-600 text-white shadow-[0_8px_28px_rgba(225,29,72,0.4)] transition-transform hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-rose-500/40 active:scale-95"
         >
           <PhoneOff className="h-6 w-6" />
@@ -532,7 +534,7 @@ export default function VoiceCallOverlay({
           type="button"
           onClick={() => { setMuted((v) => { if (!v) stopSpeak(); return !v; }); }}
           aria-pressed={muted}
-          aria-label={muted ? 'Bật tiếng CuongMini' : 'Tắt tiếng CuongMini'}
+          aria-label={muted ? L('Bật tiếng CuongMini', 'Turn CuongMini\'s voice on') : L('Tắt tiếng CuongMini', 'Turn CuongMini\'s voice off')}
           className={`flex h-14 w-14 items-center justify-center rounded-full border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6366f1]/50 ${chip} ${muted ? 'text-rose-500' : textMain}`}
         >
           {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
@@ -553,14 +555,14 @@ export default function VoiceCallOverlay({
             className={`rounded-full border px-3 py-1 text-[11.5px] transition-colors ${textFaint}`}
             style={{ borderColor: 'currentColor', opacity: 0.75 }}
             title={chenBangGiong
-              ? 'Đang bật. Loa ngoài mở to có thể rò tiếng vào micro làm nó tự ngắt lời — khi đó hãy tắt.'
-              : 'Đang tắt. Muốn cắt lời thì chạm vào vòng tròn.'}
+              ? L('Đang bật. Loa ngoài mở to có thể rò tiếng vào micro làm nó tự ngắt lời — khi đó hãy tắt.', 'On. Loud speakers can leak into the mic and make it interrupt itself; turn this off if that happens.')
+              : L('Đang tắt. Muốn cắt lời thì chạm vào vòng tròn.', 'Off. Tap the circle to interrupt.')}
           >
-            Ngắt lời bằng giọng: {chenBangGiong ? 'BẬT' : 'TẮT'}
+            {L('Ngắt lời bằng giọng: ', 'Interrupt by voice: ')}{chenBangGiong ? 'BẬT' : 'TẮT'}
           </button>
       </div>
       <p className={`pb-6 text-center text-[11px] ${textFaint}`}>
-        Cuộc gọi được lưu vào khung chat · Esc để kết thúc
+        {L('Cuộc gọi được lưu vào khung chat · Esc để kết thúc', 'The call is saved to the chat · Esc to end')}
       </p>
     </motion.div>
   );

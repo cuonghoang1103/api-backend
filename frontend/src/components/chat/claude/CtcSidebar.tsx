@@ -15,6 +15,7 @@ import {
 import type { ChatFolder, ChatSession } from '@/types';
 import { getImageUrl } from '@/lib/utils';
 import { CuongMiniPanda, CuongMiniWordmark } from './CuongMiniPanda';
+import { useL } from '@/components/chat/useL';
 
 export type SessionRow = ChatSession & { pinned?: boolean };
 export type CtcView = 'chat' | 'code' | 'recents' | 'projects' | 'artifacts' | 'scheduled' | 'customize' | `project:${string}`;
@@ -55,6 +56,7 @@ const NAV: Array<{ v: CtcView; label: string; icon: typeof Search }> = [
 ];
 
 export function CtcSidebar(p: Props) {
+  const L = useL();
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [moveFor, setMoveFor] = useState<string | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
@@ -106,7 +108,7 @@ export function CtcSidebar(p: Props) {
               if (e.key === 'Escape') setEditing(null);
             }}
             onBlur={() => commitRename(s.sessionId)}
-            aria-label="Tên mới"
+            aria-label={L('Tên mới', 'New name')}
           />
         </div>
       );
@@ -118,15 +120,15 @@ export function CtcSidebar(p: Props) {
           className="ctc-row-btn"
           onClick={() => p.onSelect(s.sessionId)}
           onDoubleClick={() => { setEditVal(s.title || ''); setEditing(s.sessionId); }}
-          title={`${s.title || 'Cuộc trò chuyện mới'} — bấm đúp để đổi tên`}
+          title={L(`${s.title || 'Cuộc trò chuyện mới'} — bấm đúp để đổi tên`, `${s.title || 'New chat'} — double-click to rename`)}
         >
-          <span>{s.title || 'Cuộc trò chuyện mới'}</span>
+          <span>{s.title || L('Cuộc trò chuyện mới', 'New chat')}</span>
         </button>
         <button
           type="button"
           className="ctc-icon-btn ctc-row-more"
           data-sm
-          aria-label="Tuỳ chọn"
+          aria-label={L('Tuỳ chọn', 'Options')}
           onClick={() => { setMenuFor((c) => (c === s.sessionId ? null : s.sessionId)); setMoveFor(null); }}
         >
           <MoreHorizontal size={16} />
@@ -135,9 +137,9 @@ export function CtcSidebar(p: Props) {
           <div ref={menuRef} className="ctc-menu" style={{ right: 0, top: 'calc(100% + 2px)' }} role="menu">
             {moveFor === s.sessionId ? (
               <>
-                <div className="ctc-menu-label">Chuyển vào dự án</div>
+                <div className="ctc-menu-label">{L('Chuyển vào dự án', 'Move to project')}</div>
                 <button type="button" className="ctc-menu-item" onClick={() => { setMenuFor(null); setMoveFor(null); p.onMoveToFolder(s.sessionId, null); }}>
-                  Không thuộc dự án {!s.folderId && <Check size={14} style={{ marginLeft: 'auto' }} />}
+                  {L('Không thuộc dự án ', 'No project ')}{!s.folderId && <Check size={14} style={{ marginLeft: 'auto' }} />}
                 </button>
                 {p.folders.map((f) => (
                   <button key={f.id} type="button" className="ctc-menu-item" onClick={() => { setMenuFor(null); setMoveFor(null); p.onMoveToFolder(s.sessionId, f.id); }}>
@@ -145,18 +147,18 @@ export function CtcSidebar(p: Props) {
                     {s.folderId === f.id && <Check size={14} style={{ marginLeft: 'auto' }} />}
                   </button>
                 ))}
-                {p.folders.length === 0 && <div className="ctc-menu-label">Chưa có dự án nào</div>}
+                {p.folders.length === 0 && <div className="ctc-menu-label">{L('Chưa có dự án nào', 'No projects yet')}</div>}
               </>
             ) : (
               <>
                 <button type="button" className="ctc-menu-item" disabled={p.chiOMay(s.sessionId)} onClick={() => { setMenuFor(null); p.onPin(s.sessionId, !s.pinned); }}>
-                  {s.pinned ? <PinOff size={15} /> : <Pin size={15} />} {s.pinned ? 'Bỏ ghim' : 'Ghim'}
+                  {s.pinned ? <PinOff size={15} /> : <Pin size={15} />} {s.pinned ? L('Bỏ ghim', 'Unpin') : 'Ghim'}
                 </button>
                 <button type="button" className="ctc-menu-item" onClick={() => { setMenuFor(null); setEditVal(s.title || ''); setEditing(s.sessionId); }}>
-                  <Pencil size={15} /> Đổi tên
+                  <Pencil size={15} />{L(' Đổi tên', ' Rename')}
                 </button>
                 <button type="button" className="ctc-menu-item" disabled={p.chiOMay(s.sessionId)} onClick={() => setMoveFor(s.sessionId)}>
-                  <FolderKanban size={15} /> Chuyển vào dự án
+                  <FolderKanban size={15} />{L(' Chuyển vào dự án', ' Move to project')}
                 </button>
                 <div className="ctc-menu-sep" />
                 <button
@@ -165,10 +167,10 @@ export function CtcSidebar(p: Props) {
                   data-danger
                   onClick={() => {
                     setMenuFor(null);
-                    if (window.confirm(`Xoá "${s.title || 'cuộc trò chuyện này'}"? Không khôi phục được.`)) p.onDelete(s.sessionId);
+                    if (window.confirm(L(`Xoá "${s.title || 'cuộc trò chuyện này'}"? Không khôi phục được.`, `Delete "${s.title || 'this chat'}"? This cannot be undone.`))) p.onDelete(s.sessionId);
                   }}
                 >
-                  <Trash2 size={15} /> Xoá
+                  <Trash2 size={15} />{L(' Xoá', ' Delete')}
                 </button>
               </>
             )}
@@ -179,59 +181,59 @@ export function CtcSidebar(p: Props) {
   };
 
   return (
-    <aside className="ctc-side" data-open={p.open} aria-label="Thanh bên CuongMini" aria-hidden={!p.open}>
+    <aside className="ctc-side" data-open={p.open} aria-label={L('Thanh bên CuongMini', 'CuongMini sidebar')} aria-hidden={!p.open}>
       <div className="ctc-side-inner">
         <div className="ctc-side-head">
-          <button type="button" className="ctc-brand" onClick={p.onNew} title="Cuộc trò chuyện mới">
+          <button type="button" className="ctc-brand" onClick={p.onNew} title={L('Cuộc trò chuyện mới', 'New chat')}>
             <CuongMiniPanda size={30} />
             <CuongMiniWordmark size={20} />
           </button>
-          <button type="button" className="ctc-icon-btn" onClick={p.onClose} aria-label="Đóng thanh bên" title="Đóng thanh bên">
+          <button type="button" className="ctc-icon-btn" onClick={p.onClose} aria-label={L('Đóng thanh bên', 'Close sidebar')} title={L('Đóng thanh bên', 'Close sidebar')}>
             <PanelLeftClose size={18} />
           </button>
         </div>
 
-        <div className="ctc-mode" role="tablist" aria-label="Chế độ">
+        <div className="ctc-mode" role="tablist" aria-label={L('Chế độ', 'Mode')}>
           <button type="button" role="tab" aria-selected={p.mode === 'chat'} data-on={p.mode === 'chat'} onClick={() => p.onMode('chat')}><MessageSquare size={14} /> Chat</button>
           <button type="button" role="tab" aria-selected={p.mode === 'code'} data-on={p.mode === 'code'} onClick={() => p.onMode('code')} data-testid="ctc-mode-code"><Code2 size={14} /> Code</button>
         </div>
 
         {p.mode === 'code' ? (
-        <nav className="ctc-nav" aria-label="Điều hướng CuongMini Code">
+        <nav className="ctc-nav" aria-label={L('Điều hướng CuongMini Code', 'CuongMini Code navigation')}>
           <button type="button" className="ctc-nav-item ctc-nav-new" onClick={() => p.onView('code')}>
             <span className="ctc-new-dot"><Plus size={15} strokeWidth={2.6} /></span>
-            <span>Tạo mới</span>
+            <span>{L('Tạo mới', 'New')}</span>
           </button>
           <button type="button" className="ctc-nav-item" onClick={p.onSearch}>
-            <span className="ctc-nav-ic"><Search size={17} /></span><span>Tìm kiếm</span>
+            <span className="ctc-nav-ic"><Search size={17} /></span><span>{L('Tìm kiếm', 'Search')}</span>
           </button>
           <button type="button" className="ctc-nav-item" data-on={p.view === 'artifacts'} onClick={() => p.onView('artifacts')}>
             <span className="ctc-nav-ic"><LayoutGrid size={17} /></span><span>Artifacts</span>
           </button>
           <button type="button" className="ctc-nav-item" data-on={p.view === 'customize'} onClick={() => p.onView('customize')}>
-            <span className="ctc-nav-ic"><SlidersHorizontal size={17} /></span><span>Tùy chỉnh</span>
+            <span className="ctc-nav-ic"><SlidersHorizontal size={17} /></span><span>{L('Tùy chỉnh', 'Customize')}</span>
           </button>
           <button type="button" className="ctc-nav-item" onClick={() => setKhacMo((v) => !v)} aria-expanded={khacMo}>
-            <span className="ctc-nav-ic"><MoreHorizontal size={17} /></span><span>Khác</span>
+            <span className="ctc-nav-ic"><MoreHorizontal size={17} /></span><span>{L('Khác', 'More')}</span>
             <ChevronDown size={14} style={{ marginLeft: 'auto', transform: khacMo ? 'rotate(180deg)' : undefined, transition: 'transform .15s' }} />
           </button>
           {khacMo && (
             <div className="ctc-nav-sub">
-              <button type="button" className="ctc-nav-item" onClick={() => p.onView('projects')}><span className="ctc-nav-ic"><FolderKanban size={16} /></span><span>Dự án</span></button>
-              <button type="button" className="ctc-nav-item" onClick={() => p.onView('scheduled')}><span className="ctc-nav-ic"><CalendarClock size={16} /></span><span>Tác vụ đã lên lịch</span></button>
-              <a className="ctc-nav-item" href="/download"><span className="ctc-nav-ic"><MonitorDown size={16} /></span><span>Tải app Desktop</span></a>
+              <button type="button" className="ctc-nav-item" onClick={() => p.onView('projects')}><span className="ctc-nav-ic"><FolderKanban size={16} /></span><span>{L('Dự án', 'Projects')}</span></button>
+              <button type="button" className="ctc-nav-item" onClick={() => p.onView('scheduled')}><span className="ctc-nav-ic"><CalendarClock size={16} /></span><span>{L('Tác vụ đã lên lịch', 'Scheduled tasks')}</span></button>
+              <a className="ctc-nav-item" href="/download"><span className="ctc-nav-ic"><MonitorDown size={16} /></span><span>{L('Tải app Desktop', 'Get the Desktop app')}</span></a>
             </div>
           )}
         </nav>
         ) : (
-        <nav className="ctc-nav" aria-label="Điều hướng CuongMini">
+        <nav className="ctc-nav" aria-label={L('Điều hướng CuongMini', 'CuongMini navigation')}>
           <button type="button" className="ctc-nav-item ctc-nav-new" onClick={p.onNew} data-testid="ctc-new">
             <span className="ctc-new-dot"><Plus size={15} strokeWidth={2.6} /></span>
-            <span>Tạo mới</span>
+            <span>{L('Tạo mới', 'New')}</span>
           </button>
           <button type="button" className="ctc-nav-item" onClick={p.onSearch} data-testid="ctc-search-open">
             <span className="ctc-nav-ic"><Search size={17} /></span>
-            <span>Tìm kiếm</span>
+            <span>{L('Tìm kiếm', 'Search')}</span>
           </button>
           {NAV.map(({ v, label, icon: Icon }) => (
             <button
@@ -242,7 +244,7 @@ export function CtcSidebar(p: Props) {
               onClick={() => p.onView(v)}
             >
               <span className="ctc-nav-ic"><Icon size={17} /></span>
-              <span>{label}</span>
+              <span>{L(label)}</span>
             </button>
           ))}
         </nav>
@@ -251,28 +253,28 @@ export function CtcSidebar(p: Props) {
         <div className="ctc-side-scroll">
           {ghim.length > 0 && (
             <>
-              <div className="ctc-group-label">Đã ghim</div>
+              <div className="ctc-group-label">{L('Đã ghim', 'Pinned')}</div>
               {ghim.map(dong)}
             </>
           )}
           <div className="ctc-group-label ctc-group-row">
-            <span>{p.mode === 'code' ? 'Phiên gần đây' : 'Gần đây'}</span>
+            <span>{p.mode === 'code' ? L('Phiên gần đây', 'Recent sessions') : L('Gần đây', 'Recent')}</span>
             {p.mode === 'code' ? (
               soCode > 0 && (
-                <select className="ctc-mini-select" value={locCode} onChange={(e) => setLocCode(e.target.value as typeof locCode)} aria-label="Lọc phiên Code">
-                  <option value="tat-ca">Tất cả</option>
-                  <option value="co-kho">Có repo</option>
-                  <option value="khong-kho">Không repo</option>
+                <select className="ctc-mini-select" value={locCode} onChange={(e) => setLocCode(e.target.value as typeof locCode)} aria-label={L('Lọc phiên Code', 'Filter Code sessions')}>
+                  <option value="tat-ca">{L('Tất cả', 'All')}</option>
+                  <option value="co-kho">{L('Có repo', 'With repo')}</option>
+                  <option value="khong-kho">{L('Không repo', 'Without repo')}</option>
                 </select>
               )
             ) : p.sessions.length > 0 && (
-              <button type="button" className="ctc-link" onClick={() => p.onView('recents')}>Xem tất cả</button>
+              <button type="button" className="ctc-link" onClick={() => p.onView('recents')}>{L('Xem tất cả', 'View all')}</button>
             )}
           </div>
           {ganDay.map(dong)}
           {p.mode === 'code'
-            ? ganDay.length === 0 && <div className="ctc-empty-side">{soCode ? 'Không có phiên khớp bộ lọc' : 'Chưa có phiên Code nào'}</div>
-            : p.sessions.length === 0 && <div className="ctc-empty-side">Chưa có cuộc trò chuyện nào</div>}
+            ? ganDay.length === 0 && <div className="ctc-empty-side">{soCode ? L('Không có phiên khớp bộ lọc', 'No sessions match the filter') : L('Chưa có phiên Code nào', 'No Code sessions yet')}</div>
+            : p.sessions.length === 0 && <div className="ctc-empty-side">{L('Chưa có cuộc trò chuyện nào', 'No chats yet')}</div>}
         </div>
 
         <div className="ctc-side-foot">
@@ -286,7 +288,7 @@ export function CtcSidebar(p: Props) {
               </span>
               <span style={{ minWidth: 0, flex: 1 }}>
                 <div className="ctc-user-name">{p.user.name}</div>
-                <div className="ctc-user-plan">{p.user.isPro ? 'Gói Pro' : 'Gói miễn phí'}</div>
+                <div className="ctc-user-plan">{p.user.isPro ? L('Gói Pro', 'Pro plan') : L('Gói miễn phí', 'Free plan')}</div>
               </span>
               <ChevronsUpDown size={15} className="ctc-user-chev" />
             </Link>
@@ -294,8 +296,8 @@ export function CtcSidebar(p: Props) {
             <Link href="/login" className="ctc-user">
               <span className="ctc-user-av"><LogIn size={14} /></span>
               <span style={{ minWidth: 0, flex: 1 }}>
-                <div className="ctc-user-name">Đăng nhập</div>
-                <div className="ctc-user-plan">Lưu lịch sử · dùng model Pro</div>
+                <div className="ctc-user-name">{L('Đăng nhập', 'Log in')}</div>
+                <div className="ctc-user-plan">{L('Lưu lịch sử · dùng model Pro', 'Save history · use Pro models')}</div>
               </span>
             </Link>
           )}

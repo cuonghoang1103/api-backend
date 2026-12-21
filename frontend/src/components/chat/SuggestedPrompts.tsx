@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useChatStore } from '@/store/chatStore';
 import { Database, ArrowUpRight } from 'lucide-react';
 import type { ChatSkin } from '@/store/chatSkinStore';
+import { useL } from '@/components/chat/useL';
 
 interface SuggestedPromptsProps {
   prompts: { id: string; label: string; icon: string; prompt: string }[];
@@ -32,6 +33,7 @@ const AI_PROMPTS = [
 ];
 
 export default function SuggestedPrompts({ onSelect, isLoading, skin = 'terminal' }: SuggestedPromptsProps) {
+  const L = useL();
   const { limitedMode, setLimitedMode } = useChatStore();
   const displayPrompts = limitedMode ? LIMITED_PROMPTS : AI_PROMPTS;
 
@@ -48,7 +50,7 @@ export default function SuggestedPrompts({ onSelect, isLoading, skin = 'terminal
       >
         <div className="flex items-center justify-between mb-3 px-1">
           <p className="text-xs font-medium tracking-wide text-[color:var(--studio-text-faint)]">
-            {limitedMode ? 'Câu trả lời có sẵn (chế độ tiết kiệm)' : 'Gợi ý mở đầu'}
+            {limitedMode ? L('Câu trả lời có sẵn (chế độ tiết kiệm)', 'Saved answers (saver mode)') : L('Gợi ý mở đầu', 'Conversation starters')}
           </p>
           <AnimatePresence mode="wait">
             {limitedMode && (
@@ -59,7 +61,7 @@ export default function SuggestedPrompts({ onSelect, isLoading, skin = 'terminal
                 onClick={() => setLimitedMode(false, '')}
                 className="rounded-full border border-[color:var(--studio-border)] bg-[var(--studio-panel)] px-3 py-1 text-[11px] font-medium text-[color:var(--studio-text-soft)] transition-colors hover:text-[color:var(--studio-text)]"
               >
-                Thử lại AI
+                {L('Thử lại AI', 'Retry the AI')}
               </motion.button>
             )}
           </AnimatePresence>
@@ -91,7 +93,7 @@ export default function SuggestedPrompts({ onSelect, isLoading, skin = 'terminal
 
         {limitedMode && (
           <p className="mt-3 text-center text-[11px] text-[color:var(--studio-text-faint)]">
-            Đang trả lời bằng nội dung lưu sẵn. AI sẽ trở lại khi hạn mức được đặt lại.
+            {L('Đang trả lời bằng nội dung lưu sẵn. AI sẽ trở lại khi hạn mức được đặt lại.', 'Answering from saved content. The AI returns when the quota resets.')}
           </p>
         )}
       </motion.div>

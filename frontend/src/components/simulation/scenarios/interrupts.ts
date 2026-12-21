@@ -1,22 +1,23 @@
 /**
  * Máy tính · CEA201 / OSG202 — ngắt và DMA.
  *
- * Câu hỏi: CPU chạy nhanh gấp hàng triệu lần ổ đĩa và bàn phím. Vậy nó làm gì
- * trong lúc chờ dữ liệu về? Có đúng hai câu trả lời, và cả hai đều được dùng
- * trong máy thật:
+ * Câu hỏi: CPU làm một bước trong chưa tới một nano giây, còn thiết bị I/O cần
+ * hàng chục micro giây trở lên. Vậy nó làm gì trong lúc chờ? Hai cách cơ bản,
+ * cả hai đều được dùng trong máy thật (và có thể kết hợp):
  *
- *   Hỏi vòng (polling)  — CPU liên tục hỏi "xong chưa?". Đơn giản, đáp ứng cực
- *                         nhanh, nhưng đốt sạch một lõi để chờ.
- *   Ngắt (interrupt)    — thiết bị TỰ gọi CPU khi xong. CPU đi làm việc khác
- *                         trong lúc chờ. Đây là cách gần như mọi thứ hoạt động.
+ *   Hỏi vòng (polling)  — CPU liên tục hỏi "xong chưa?". Đơn giản, đáp ứng
+ *                         nhanh với thiết bị nhanh, nhưng giữ một lõi bận.
+ *   Ngắt (interrupt)    — thiết bị TỰ báo CPU khi xong. CPU làm việc khác (nếu
+ *                         có việc) trong lúc chờ. Cách phổ biến với thiết bị chậm.
  *
  * Và khi dữ liệu lớn, ngay cả ngắt cũng chưa đủ: nếu CPU phải tự chép từng
  * byte từ thiết bị vào RAM thì nó lại bận cả thời gian truyền. DMA giải quyết
  * nốt phần đó — một khối phần cứng riêng chép dữ liệu thẳng vào RAM, chỉ báo
  * CPU đúng một lần khi xong.
  *
- * Đây cũng chính là nền tảng phần cứng của "I/O bất đồng bộ" mà bạn dùng hàng
- * ngày: `await fs.readFile()` không phải phép màu của ngôn ngữ — nó là ngắt.
+ * Ngắt + DMA nằm ở tận đáy của "I/O bất đồng bộ": `await fs.readFile()` trong
+ * Node đi qua threadpool của libuv → syscall → driver → thiết bị → ngắt → event
+ * loop (rà soát 21/12/2026 theo Node.js Learn + libuv design + OSTEP ch.36).
  */
 
 import { Timer } from 'lucide-react';
@@ -25,7 +26,7 @@ import type { I18nText, Scenario, ScenarioOptions, SimStep } from '../types';
 const nodes = [
   { id: 'cpu', label: 'CPU', kind: 'server' as const, x: 180, y: 300, sublabel: { vi: '3 GHz · 0,33ns/chu kỳ', en: '3 GHz · 0.33ns/cycle' } },
   { id: 'pic', label: 'Bộ điều khiển ngắt', kind: 'gateway' as const, x: 470, y: 150, sublabel: { vi: 'xếp hàng, đánh số ưu tiên', en: 'queues and prioritises' } },
-  { id: 'disk', label: 'Ổ SSD', kind: 'storage' as const, x: 760, y: 300, sublabel: { vi: '~100µs · chậm hơn 300.000 lần', en: '~100µs · 300,000× slower' } },
+  { id: 'disk', label: 'Ổ SSD', kind: 'storage' as const, x: 760, y: 300, sublabel: { vi: '~100µs (giả định) ≈ 300.000 chu kỳ', en: '~100µs (assumed) ≈ 300,000 cycles' } },
   { id: 'ram', label: 'RAM', kind: 'db' as const, x: 470, y: 470, sublabel: { vi: 'nơi dữ liệu phải tới', en: 'where the data must land' } },
   { id: 'dma', label: 'DMA', kind: 'worker' as const, x: 760, y: 470, sublabel: { vi: 'chép hộ CPU', en: 'copies on the CPU’s behalf' } },
 ];
@@ -58,8 +59,8 @@ function buildInterrupt(): SimStep[] {
     id: 'ask',
     title: { vi: 'CPU yêu cầu đọc một khối dữ liệu từ đĩa', en: 'The CPU asks the disk for a block' },
     detail: {
-      vi: 'Lệnh được gửi đi trong vài nano giây. Nhưng SSD cần khoảng 100 micro giây để trả lời — với CPU 3 GHz thì đó là ba trăm nghìn chu kỳ. Câu hỏi duy nhất đáng quan tâm là: ba trăm nghìn chu kỳ ấy dùng để làm gì?',
-      en: 'The command goes out in nanoseconds. But the SSD needs around 100 microseconds to answer — three hundred thousand cycles for a 3 GHz CPU. The only question that matters is: what are those three hundred thousand cycles spent on?',
+      vi: 'CPU là bộ xử lý chạy lệnh; RAM là bộ nhớ chính (nhanh, mất khi tắt điện); SSD là ổ lưu trữ (chậm hơn RAM nhiều, giữ dữ liệu khi tắt). CPU 3 GHz có 3 tỉ nhịp xung (chu kỳ) mỗi giây ⇒ 1 chu kỳ ≈ 0,33 ns. Giả định minh hoạ: SSD cần khoảng 100 µs (micro giây = một phần triệu giây) cho lần đọc này — thời gian thật tuỳ ổ và tải. 100 µs × 3·10⁹ chu kỳ/s = 300.000 chu kỳ danh định. Câu hỏi là: ba trăm nghìn chu kỳ ấy dùng vào việc gì?',
+      en: 'The CPU executes instructions; RAM is main memory (fast, lost on power-off); an SSD is storage (much slower than RAM, keeps data when off). A 3 GHz CPU has 3 billion clock ticks (cycles) per second ⇒ 1 cycle ≈ 0.33 ns. Illustrative assumption: the SSD needs about 100 µs (microseconds = millionths of a second) for this read — real timing depends on the drive and load. 100 µs × 3·10⁹ cycles/s = 300,000 nominal cycles. The question: what are those three hundred thousand cycles spent on?',
     },
     duration: 2600,
     edge: 'e_cpu_disk',
@@ -67,25 +68,25 @@ function buildInterrupt(): SimStep[] {
     nodeStates: { cpu: 'active', disk: 'processing' },
     packetLabel: 'đọc khối 4KB',
     sfx: 'click',
-    log: { vi: 'đọc sector 12480 · SSD cần ~100µs', en: 'read sector 12480 · SSD needs ~100µs' },
+    log: { vi: 'đọc sector 12480 · giả định SSD cần ~100µs', en: 'read sector 12480 · assume SSD needs ~100µs' },
   });
 
   push({
     id: 'poll',
-    title: { vi: 'Cách thứ nhất: hỏi vòng — và đốt sạch một lõi', en: 'Option one: polling — and burning a whole core' },
+    title: { vi: 'Cách thứ nhất: hỏi vòng — lõi này bận chờ', en: 'Option one: polling — this core busy-waits' },
     detail: {
-      vi: 'CPU lặp `while (!disk.ready()) {}`. Đơn giản tới mức không thể sai, và đáp ứng nhanh nhất có thể vì biết ngay khoảnh khắc dữ liệu sẵn sàng. Cái giá là ba trăm nghìn chu kỳ bị đốt để hỏi một câu mà câu trả lời là "chưa". Trên máy nhiều tác vụ thì đây là lãng phí không thể chấp nhận — nhưng trong vi điều khiển hoặc driver mạng siêu tốc, người ta vẫn cố tình dùng.',
-      en: 'The CPU loops `while (!disk.ready()) {}`. So simple it cannot be wrong, and as responsive as physically possible since it learns the instant data is ready. The price is three hundred thousand cycles burned asking a question whose answer is "not yet". On a multitasking machine that is unacceptable waste — yet in microcontrollers and ultra-low-latency network drivers people still choose it deliberately.',
+      vi: 'HỎI VÒNG (polling): CPU lặp `while (!disk.ready()) {}`, liên tục đọc thanh ghi trạng thái của thiết bị. Rất đơn giản, và có thể đáp ứng nhanh nhất khi thiết bị nhanh và có một lõi dành riêng, vì biết gần như ngay khi dữ liệu sẵn sàng (không tốn chi phí xử lý ngắt + chuyển ngữ cảnh). Cái giá: lõi đó tiêu ~300.000 chu kỳ chỉ để nghe “chưa”. Với thiết bị chậm trên máy nhiều tác vụ thì lãng phí; với thiết bị rất nhanh (driver mạng/NVMe hiệu năng cao) hoặc vi điều khiển, người ta vẫn chọn hỏi vòng, hoặc lai: hỏi vòng một lúc rồi chuyển sang ngắt.',
+      en: 'POLLING: the CPU loops `while (!disk.ready()) {}`, repeatedly reading the device’s status register. Very simple, and potentially the fastest response when the device is fast and a core is dedicated, since it notices almost immediately (no interrupt-handling + context-switch overhead). The price: that core spends ~300,000 cycles hearing “not yet”. For a slow device on a multitasking machine that is waste; for very fast devices (high-performance network/NVMe drivers) or microcontrollers people still poll, or go hybrid: poll briefly, then fall back to interrupts.',
     },
     duration: 3100,
     at: 'cpu',
     kind: 'ERROR',
     nodeStates: { cpu: 'error' },
     sfx: 'buzz',
-    log: { vi: 'while(!ready){} · 300.000 chu kỳ để hỏi "xong chưa?"', en: 'while(!ready){} · 300,000 cycles asking "done yet?"' },
+    log: { vi: 'while(!ready){} · ~300.000 chu kỳ hỏi "xong chưa?"', en: 'while(!ready){} · ~300,000 cycles asking "done yet?"' },
     teachingNote: {
-      vi: 'Hỏi lớp: hỏi vòng có bao giờ ĐÚNG không? Có — khi độ trễ quan trọng hơn cả một lõi CPU.',
-      en: 'Ask the class: is polling ever right? Yes — when latency matters more than an entire core.',
+      vi: 'Hỏi lớp: hỏi vòng có bao giờ ĐÚNG không? Có — khi thiết bị nhanh và độ trễ quan trọng hơn một lõi CPU (OSTEP ch.36: “interrupts not always better than polling”).',
+      en: 'Ask the class: is polling ever right? Yes — when the device is fast and latency matters more than a CPU core (OSTEP ch.36: “interrupts not always better than polling”).',
     },
   });
 
@@ -93,39 +94,39 @@ function buildInterrupt(): SimStep[] {
     id: 'switch',
     title: { vi: 'Cách thứ hai: CPU bỏ đi làm việc khác', en: 'Option two: the CPU goes and does something else' },
     detail: {
-      vi: 'Hệ điều hành ghi lại trạng thái tiến trình đang chờ, đánh dấu nó là "chờ I/O", rồi cho một tiến trình khác chạy. CPU không hề nhàn rỗi — nó chỉ đơn giản là không chờ. Đây chính là chuyển ngữ cảnh, và nó là lý do máy bạn mở được hai chục ứng dụng cùng lúc trên vài lõi.',
-      en: 'The operating system saves the waiting process’s state, marks it "blocked on I/O", and schedules a different process. The CPU is not idle — it simply is not waiting. This is a context switch, and it is why your machine runs twenty applications on a handful of cores.',
+      vi: 'Hệ điều hành cất trạng thái tiến trình A (đang chờ), đánh dấu nó “chờ I/O”, rồi cho tiến trình khác chạy — gọi là CHUYỂN NGỮ CẢNH (context switch). CPU chỉ làm việc khác được NẾU có việc sẵn sàng; nếu không có tiến trình nào chạy được, lõi chuyển sang trạng thái nghỉ (idle) để tiết kiệm điện. Cơ chế này là một lý do máy mở được hàng chục ứng dụng trên vài lõi.',
+      en: 'The operating system saves the state of process A (waiting), marks it “blocked on I/O”, and runs another process — a CONTEXT SWITCH. The CPU can only do other work IF something is ready to run; if nothing is, the core enters an idle state to save power. This is one reason a machine runs dozens of applications on a few cores.',
     },
     duration: 2900,
     at: 'cpu',
     kind: 'INTERNAL',
     nodeStates: { cpu: 'success' },
     sfx: 'swoosh',
-    log: { vi: 'tiến trình A → chờ I/O · CPU chạy tiến trình B', en: 'process A → blocked · CPU runs process B' },
+    log: { vi: 'tiến trình A → chờ I/O · CPU chạy B (nếu có, không thì nghỉ)', en: 'process A → blocked · CPU runs B (if any, else idles)' },
   });
 
   push({
     id: 'raise',
-    title: { vi: 'Đĩa xong việc và TỰ gọi CPU', en: 'The disk finishes and calls the CPU itself' },
+    title: { vi: 'Đĩa xong việc và TỰ báo CPU — ngắt (IRQ)', en: 'The disk finishes and signals the CPU — an interrupt (IRQ)' },
     detail: {
-      vi: 'Đây là chỗ đảo ngược chiều điều khiển. Thiết bị kéo một đường tín hiệu vật lý; bộ điều khiển ngắt nhận, gán số ưu tiên rồi báo lên CPU. CPU đang giữa chừng làm việc khác vẫn bị buộc phải dừng lại — ngắt không phải lời mời, nó là lệnh.',
-      en: 'This is where control inverts. The device raises a physical signal line; the interrupt controller receives it, assigns a priority and notifies the CPU. The CPU, mid-way through unrelated work, is forced to stop — an interrupt is not an invitation, it is a command.',
+      vi: 'Chiều điều khiển đảo ngược: thiết bị báo, CPU không phải hỏi. Yêu cầu ngắt (IRQ — Interrupt Request) có thể đi qua một chân tín hiệu (kiểu cũ), hoặc, với thiết bị PCIe hiện đại như SSD NVMe, thường là một lần GHI thông điệp (MSI/MSI-X). Bộ điều khiển ngắt (APIC trên x86, GIC trên ARM…) chọn lõi nhận và xét ưu tiên. Lõi nhận sẽ tạm dừng việc đang làm ở ranh giới lệnh — NẾU ngắt đó không bị che (mask) và mức ưu tiên cho phép; không thì ngắt chờ. Số IRQ do nền tảng/OS cấp: “IRQ 14” là kênh đĩa IDE kiểu cũ trên PC, ở đây chỉ là nhãn minh hoạ.',
+      en: 'Control inverts: the device reports, the CPU need not ask. An interrupt request (IRQ) can travel on a signal pin (the old way) or, for modern PCIe devices such as NVMe SSDs, typically as a message WRITE (MSI/MSI-X). The interrupt controller (APIC on x86, GIC on ARM…) picks the receiving core and applies priorities. That core pauses its current work at an instruction boundary — IF the interrupt is not masked and its priority allows; otherwise it stays pending. IRQ numbers are assigned by the platform/OS: “IRQ 14” was the legacy PC IDE disk channel and is only an illustrative label here.',
     },
     duration: 2900,
     edge: 'e_disk_pic',
     kind: 'EVENT',
     nodeStates: { disk: 'success', pic: 'processing' },
-    packetLabel: 'IRQ 14',
+    packetLabel: 'IRQ (minh hoạ)',
     sfx: 'ping',
-    log: { vi: 'đĩa kéo đường IRQ 14 · bộ điều khiển xếp hàng', en: 'disk raises IRQ 14 · controller queues it' },
+    log: { vi: 'đĩa báo ngắt (chân tín hiệu hoặc MSI) · bộ điều khiển xét ưu tiên', en: 'disk raises an IRQ (pin or MSI) · controller applies priority' },
   });
 
   push({
     id: 'handler',
     title: { vi: 'CPU nhảy vào trình xử lý ngắt, rồi quay lại y chỗ cũ', en: 'The CPU jumps to a handler, then returns exactly where it was' },
     detail: {
-      vi: 'Phần cứng cất trạng thái hiện tại, tra bảng vector ngắt để tìm địa chỉ trình xử lý, rồi nhảy tới đó. Xử lý xong thì khôi phục trạng thái và chạy tiếp đúng lệnh dang dở. Tiến trình bị ngắt không hề biết chuyện gì vừa xảy ra — và đây là lý do trình xử lý ngắt phải RẤT NGẮN: mọi thứ khác đang bị đóng băng chờ nó.',
-      en: 'The hardware saves the current state, looks up the handler address in the interrupt vector table, and jumps there. When done it restores the state and resumes the exact interrupted instruction. The interrupted process never knows anything happened — and this is why interrupt handlers must be VERY short: everything else is frozen while one runs.',
+      vi: 'Trên lõi nhận ngắt: phần cứng cất trạng thái tối thiểu, tra bảng vector ngắt để lấy địa chỉ TRÌNH XỬ LÝ NGẮT (handler — đoạn mã driver/kernel cho ngắt này), rồi nhảy tới đó. Xử lý xong thì khôi phục và chạy tiếp việc dang dở (hoặc bộ lập lịch chọn việc khác — ví dụ A vừa được đánh thức). Các lõi KHÁC vẫn chạy bình thường. Handler nên ngắn vì trong lúc chạy, lõi đó bận và thường che bớt các ngắt khác; phần việc nặng được HOÃN sang ngữ cảnh khác (trong Linux: softirq, threaded IRQ, workqueue). Ngắt lồng nhau có hay không tuỳ kiến trúc và ưu tiên.',
+      en: 'On the receiving core: the hardware saves minimal state, looks up the INTERRUPT HANDLER (the driver/kernel code for this interrupt) in the interrupt vector table, and jumps there. Afterwards it restores state and resumes the interrupted work (or the scheduler picks something else — e.g. the just-woken A). OTHER cores keep running normally. Handlers should be short because, while one runs, that core is busy and usually masks some other interrupts; heavy work is DEFERRED to another context (in Linux: softirq, threaded IRQs, workqueues). Whether interrupts nest depends on the architecture and priorities.',
     },
     duration: 3100,
     edge: 'e_pic_cpu',
@@ -133,21 +134,21 @@ function buildInterrupt(): SimStep[] {
     nodeStates: { pic: 'success', cpu: 'processing' },
     packetLabel: 'vector → handler',
     sfx: 'blip',
-    log: { vi: 'lưu trạng thái → handler → khôi phục → chạy tiếp', en: 'save state → handler → restore → resume' },
+    log: { vi: 'lưu trạng thái → handler (ngắn) → hoãn việc nặng → chạy tiếp · A sẵn sàng', en: 'save state → short handler → defer heavy work → resume · A runnable' },
   });
 
   push({
     id: 'async',
-    title: { vi: 'Và đây chính là thứ nằm dưới await', en: 'And this is what sits underneath await' },
+    title: { vi: 'Ngắt nằm tận đáy của await — qua nhiều lớp', en: 'Interrupts sit at the bottom of await — through several layers' },
     detail: {
-      vi: '`await fs.readFile()` trong Node.js không phải phép màu của ngôn ngữ. Nó là: gửi yêu cầu xuống kernel, đăng ký một hàm gọi lại, trả luồng về cho event loop chạy việc khác, và khi ngắt của đĩa tới thì hàm gọi lại được xếp vào hàng đợi. Toàn bộ mô hình bất đồng bộ mà bạn viết hàng ngày là lớp trừu tượng đặt trên cơ chế ngắt của phần cứng.',
-      en: '`await fs.readFile()` in Node.js is not language magic. It is: send the request to the kernel, register a callback, hand the thread back to the event loop for other work, and when the disk’s interrupt arrives, queue that callback. The entire async model you write daily is an abstraction over the hardware interrupt.',
+      vi: 'CALLBACK là hàm bạn đưa để được gọi lại khi việc xong; PROMISE là đối tượng đại diện cho kết quả sẽ có; `await` tạm dừng hàm async tới khi Promise xong, nhường luồng JS cho event loop. Với `await fs.promises.readFile()` trong Node: yêu cầu được giao cho một luồng trong threadpool của libuv (Node docs: mọi API file system trừ FSWatcher và bản sync dùng threadpool) → luồng đó gọi syscall `read()` và bị chặn → kernel, driver, thiết bị (DMA + ngắt) → kernel đánh thức luồng → libuv báo event loop → Promise resolve → mã sau `await` chạy. Nếu dữ liệu đã nằm trong page cache thì không cần chạm đĩa. Và không phải mọi `await` đều là I/O đĩa: socket mạng dùng epoll/kqueue, timer hay Promise thường không liên quan thiết bị.',
+      en: 'A CALLBACK is a function you hand over to be called when work finishes; a PROMISE is an object standing for a future result; `await` suspends the async function until the Promise settles, yielding the JS thread to the event loop. For `await fs.promises.readFile()` in Node: the request goes to a libuv threadpool thread (Node docs: all file system APIs except FSWatcher and the sync ones use the threadpool) → that thread makes a blocking `read()` syscall → kernel, driver, device (DMA + interrupt) → the kernel wakes the thread → libuv notifies the event loop → the Promise resolves → the code after `await` runs. If the data is already in the page cache, the disk is not touched. And not every `await` is disk I/O: network sockets use epoll/kqueue, and timers or plain Promises involve no device.',
     },
     duration: 3100,
     at: 'cpu',
     nodeStates: { cpu: 'success' },
     sfx: 'lock',
-    log: { vi: 'await = đăng ký callback + chờ ngắt', en: 'await = register callback + wait for the interrupt' },
+    log: { vi: 'readFile → threadpool → read() → đĩa → IRQ → event loop → Promise', en: 'readFile → threadpool → read() → disk → IRQ → event loop → Promise' },
   });
 
   return steps;
@@ -162,8 +163,8 @@ function buildDma(): SimStep[] {
     id: 'big',
     title: { vi: 'Lần này đọc 100MB, không phải 4KB', en: 'This time it is 100MB, not 4KB' },
     detail: {
-      vi: 'Ngắt đã giải quyết chuyện CHỜ. Nhưng còn chuyện CHÉP: dữ liệu phải đi từ thiết bị vào RAM, và nếu CPU tự làm việc đó thì nó lại bận suốt thời gian truyền — chỉ khác là bận chép thay vì bận chờ.',
-      en: 'Interrupts solved WAITING. But there is still COPYING: the data must travel from the device into RAM, and if the CPU does that itself it is busy for the entire transfer — just busy copying instead of busy waiting.',
+      vi: 'Ngắt giải quyết chuyện CHỜ. Còn chuyện CHÉP: dữ liệu phải đi từ thiết bị vào RAM qua BUS (đường truyền dữ liệu giữa các khối), và nếu CPU tự làm việc đó (gọi là PIO — programmed I/O) thì lõi đó bận suốt thời gian truyền — chỉ khác là bận chép thay vì bận chờ.',
+      en: 'Interrupts solve WAITING. There is still COPYING: the data must travel from the device into RAM over a BUS (the data path between blocks), and if the CPU does that itself (PIO — programmed I/O) that core is busy for the whole transfer — busy copying instead of busy waiting.',
     },
     duration: 2600,
     edge: 'e_cpu_disk',
@@ -177,8 +178,8 @@ function buildDma(): SimStep[] {
     id: 'byte',
     title: { vi: 'Nếu CPU tự chép: hàng triệu lệnh chỉ để chuyển byte', en: 'If the CPU copies: millions of instructions just moving bytes' },
     detail: {
-      vi: 'Mỗi vòng lặp là đọc một từ từ thiết bị rồi ghi vào RAM. Với 100MB thì đó là hàng chục triệu lần lặp — CPU chạy hết công suất mà không tính toán gì cả, chỉ làm băng chuyền. Và trong suốt thời gian đó, chẳng ứng dụng nào khác được chạy tử tế.',
-      en: 'Each iteration reads a word from the device and writes it into RAM. For 100MB that is tens of millions of iterations — the CPU at full tilt computing nothing, acting as a conveyor belt. And throughout, no other application gets a fair share.',
+      vi: 'Mỗi vòng lặp đọc một TỪ (word) từ thiết bị rồi ghi vào RAM. Với 100 MiB: từ 8 byte ⇒ ~13 triệu lần lặp, từ 4 byte ⇒ ~26 triệu (giả định mỗi lần chép một từ). Lõi đang chép chạy hết công suất mà chỉ làm băng chuyền; ứng dụng khác vẫn chạy trên các lõi khác, nhưng mất trọn phần thời gian của lõi này.',
+      en: 'Each iteration reads a WORD from the device and writes it into RAM. For 100 MiB: 8-byte words ⇒ ~13 million iterations, 4-byte words ⇒ ~26 million (assuming one word per copy). The copying core runs flat out acting as a conveyor belt; other applications still run on other cores, but lose this core’s time entirely.',
     },
     duration: 2900,
     edge: 'e_cpu_ram',
@@ -186,15 +187,15 @@ function buildDma(): SimStep[] {
     nodeStates: { cpu: 'error' },
     packetLabel: 'chép từng từ',
     sfx: 'buzz',
-    log: { vi: 'CPU bận 100% · không tính toán gì, chỉ chép', en: 'CPU at 100% · computing nothing, only copying' },
+    log: { vi: 'lõi này bận 100% · không tính toán gì, chỉ chép', en: 'this core at 100% · computing nothing, only copying' },
   });
 
   push({
     id: 'dma',
     title: { vi: 'DMA — giao việc chép cho một khối phần cứng riêng', en: 'DMA — hand the copying to dedicated hardware' },
     detail: {
-      vi: 'CPU chỉ nói đúng ba điều: lấy từ đâu, đặt vào đâu, bao nhiêu byte. Rồi nó đi làm việc khác thật sự. Bộ điều khiển DMA tự lấy quyền dùng bus và chuyển dữ liệu thẳng từ thiết bị vào RAM, không qua CPU một byte nào.',
-      en: 'The CPU states exactly three things: source, destination, byte count. Then it genuinely goes elsewhere. The DMA controller takes control of the bus and moves data straight from the device into RAM, with not a single byte passing through the CPU.',
+      vi: 'DMA (Direct Memory Access — truy cập bộ nhớ trực tiếp): driver trên CPU chỉ mô tả việc cần làm — lấy từ đâu, đặt vào đâu, bao nhiêu byte (thường là một danh sách nhiều đoạn, scatter-gather) — rồi CPU đi làm việc khác. Hình vẽ theo mô hình có MỘT bộ điều khiển DMA riêng; trong máy hiện đại, nhiều thiết bị (SSD NVMe, card mạng) tự làm “bus master”, có bộ máy DMA riêng và tự đọc/ghi RAM. Dữ liệu không đi qua thanh ghi của CPU.',
+      en: 'DMA (Direct Memory Access): the driver on the CPU only describes the job — source, destination, byte count (often a list of segments, scatter-gather) — and the CPU moves on. The picture models ONE separate DMA controller; in modern machines many devices (NVMe SSDs, network cards) act as “bus masters” with their own DMA engines and read/write RAM themselves. The data does not pass through CPU registers.',
     },
     duration: 3000,
     edge: 'e_disk_dma',
@@ -209,8 +210,8 @@ function buildDma(): SimStep[] {
     id: 'transfer',
     title: { vi: 'Dữ liệu chảy thẳng vào RAM trong lúc CPU tính việc khác', en: 'Data flows into RAM while the CPU computes something else' },
     detail: {
-      vi: 'Hai việc chạy song song thật sự, vì chúng dùng hai khối phần cứng khác nhau. Điểm chạm duy nhất là bus bộ nhớ — DMA có lúc phải giành quyền dùng bus với CPU, và đó là lý do một lần truyền lớn vẫn làm chậm máy đôi chút dù CPU rảnh.',
-      en: 'Two genuinely parallel activities, because they use different hardware blocks. Their only contact point is the memory bus — DMA must occasionally contend with the CPU for it, which is why a large transfer still slows the machine slightly even with a free CPU.',
+      vi: 'Hai việc chạy song song vì dùng hai khối phần cứng khác nhau. Chỗ chúng có thể đụng nhau là băng thông bus và bộ nhớ: DMA có lúc tranh với CPU, nên một lần truyền lớn có thể làm chậm máy đôi chút — mức độ tuỳ loại bus, bộ điều khiển bộ nhớ và tải lúc đó.',
+      en: 'Two activities run in parallel because they use different hardware blocks. Where they can collide is bus and memory bandwidth: DMA may contend with the CPU, so a large transfer can slow the machine slightly — how much depends on the bus, the memory controller and the load at the time.',
     },
     duration: 3000,
     edge: 'e_dma_ram',
@@ -218,31 +219,31 @@ function buildDma(): SimStep[] {
     nodeStates: { dma: 'processing', ram: 'processing', cpu: 'success' },
     packetLabel: '100MB',
     sfx: 'stream',
-    log: { vi: 'DMA đang chép · CPU chạy ứng dụng bình thường', en: 'DMA copying · CPU running apps normally' },
+    log: { vi: 'DMA đang chép · CPU chạy ứng dụng (có thể tranh băng thông)', en: 'DMA copying · CPU running apps (may share bandwidth)' },
   });
 
   push({
     id: 'done',
-    title: { vi: 'Xong thì báo CPU đúng MỘT lần', en: 'When finished, interrupt the CPU exactly ONCE' },
+    title: { vi: 'Xong thì báo CPU bằng ngắt — mô hình: một lần', en: 'When finished, interrupt the CPU — in the model: once' },
     detail: {
-      vi: 'Thay vì hàng chục triệu lần chạm, cả lần truyền 100MB chỉ tốn của CPU đúng một lần ngắt. Đây là lý do bạn chép được file lớn, phát video 4K hay tải mạng tốc độ cao mà máy vẫn mượt — CPU gần như không tham gia vào việc vận chuyển dữ liệu.',
-      en: 'Instead of tens of millions of touches, the entire 100MB transfer costs the CPU exactly one interrupt. This is why you can copy huge files, play 4K video or saturate a network link while the machine stays smooth — the CPU barely participates in moving data at all.',
+      vi: 'Trong mô hình này cả 100 MB chỉ tốn một ngắt. Thực tế driver thường chia thành nhiều yêu cầu/đoạn, mỗi yêu cầu xong có thể gây một ngắt — hoặc thiết bị GỘP ngắt (interrupt coalescing) để bớt số lần báo; CPU vẫn phải chuẩn bị yêu cầu, xử lý hoàn tất, và có thể còn chép thêm (ví dụ từ page cache sang bộ đệm của ứng dụng). Dù vậy số lần CPU phải can thiệp ít hơn hàng triệu lần chép từng từ — một lý do chép file lớn hay phát video 4K vẫn mượt.',
+      en: 'In this model the whole 100 MB costs one interrupt. In practice drivers usually split it into many requests/segments, each completion may raise an interrupt — or the device COALESCES interrupts to report less often; the CPU still prepares requests, handles completions, and may copy again (e.g. from the page cache into the application’s buffer). Even so, the CPU intervenes far fewer times than millions of word copies — one reason big file copies or 4K playback stay smooth.',
     },
     duration: 3000,
     edge: 'e_pic_cpu',
     kind: 'ACK',
     nodeStates: { dma: 'success', ram: 'success', cpu: 'active' },
-    packetLabel: 'xong · 1 ngắt',
+    packetLabel: 'xong · ngắt',
     sfx: 'success',
-    log: { vi: '100MB xong · CPU bị làm phiền đúng 1 lần', en: '100MB done · CPU disturbed exactly once' },
+    log: { vi: 'mô hình: 100MB xong · 1 ngắt (thực tế: nhiều đoạn / ngắt gộp)', en: 'model: 100MB done · 1 interrupt (real: segments / coalesced)' },
   });
 
   push({
     id: 'chain',
     title: { vi: 'Ba tầng, mỗi tầng gỡ một nút thắt', en: 'Three levels, each removing one bottleneck' },
     detail: {
-      vi: 'Hỏi vòng lãng phí thời gian CHỜ; ngắt gỡ nút đó. Chép thủ công lãng phí thời gian TRUYỀN; DMA gỡ nốt. Còn lại một nút cuối là chuyển ngữ cảnh giữa các tiến trình — và đó chính là chỗ mà mô hình I/O bất đồng bộ trong một luồng, kiểu Node.js, kiếm được phần lợi của nó.',
-      en: 'Polling wastes WAITING time; interrupts remove that. Manual copying wastes TRANSFER time; DMA removes that too. One bottleneck remains — context switching between processes — and that is precisely where single-threaded async I/O models like Node.js find their advantage.',
+      vi: 'Phân biệt bốn thứ hay bị gộp: DMA là PHẦN CỨNG chép dữ liệu; NGẮT là cơ chế thiết bị BÁO CPU; BỘ LẬP LỊCH (scheduler) của OS quyết định tiến trình/luồng nào chạy; còn async trong Node là MÔ HÌNH LẬP TRÌNH ở tầng ứng dụng — một luồng JS + event loop, không cần một luồng OS chờ cho mỗi kết nối, nên tiết kiệm bộ nhớ và chuyển ngữ cảnh khi có nhiều việc chờ đồng thời (lợi ích tuỳ workload). Hỏi vòng tốn thời gian CHỜ, ngắt gỡ nút đó; chép thủ công tốn thời gian TRUYỀN, DMA gỡ nốt.',
+      en: 'Separate four things that often get blurred: DMA is HARDWARE that copies data; an INTERRUPT is how a device SIGNALS the CPU; the OS SCHEDULER decides which process/thread runs; and async in Node is an application-level PROGRAMMING MODEL — one JS thread + an event loop, no OS thread parked per connection, which saves memory and context switches when many things wait at once (benefit depends on the workload). Polling costs WAITING time, interrupts remove that; manual copying costs TRANSFER time, DMA removes that.',
     },
     duration: 3100,
     at: 'cpu',
@@ -257,12 +258,69 @@ export const interruptsScenario: Scenario = {
   id: 'interrupts',
   name: { vi: 'Ngắt và DMA — CPU làm gì trong lúc chờ', en: 'Interrupts and DMA — what the CPU does while waiting' },
   tagline: {
-    vi: 'SSD chậm hơn CPU ba trăm nghìn chu kỳ mỗi lần đọc. Hỏi vòng thì đốt sạch một lõi để chờ; ngắt thì thiết bị tự gọi CPU khi xong. Và `await` mà bạn viết hàng ngày chính là lớp bọc quanh cơ chế đó.',
-    en: 'An SSD read costs the CPU three hundred thousand cycles of waiting. Polling burns a whole core; an interrupt lets the device call the CPU when it is ready. And the `await` you write daily is a wrapper around exactly that.',
+    vi: 'Một lần đọc SSD ~100 µs (giả định) ≈ 300.000 chu kỳ ở 3 GHz. Hỏi vòng giữ một lõi bận chờ; ngắt để thiết bị tự báo khi xong; DMA chép dữ liệu hộ CPU. Và `await fs.readFile()` cuối cùng cũng dựa trên các cơ chế đó — qua nhiều lớp.',
+    en: 'One SSD read ~100 µs (assumed) ≈ 300,000 cycles at 3 GHz. Polling keeps a core busy-waiting; an interrupt lets the device report when done; DMA copies data on the CPU’s behalf. And `await fs.readFile()` ultimately rests on these — through several layers.',
   },
   icon: Timer,
   accent: '#38bdf8',
   group: 'computer',
+  keywords: ['ngat', 'interrupt', 'IRQ', 'MSI', 'polling', 'hoi vong', 'DMA', 'bus master', 'handler', 'context switch', 'chuyen ngu canh', 'event loop', 'libuv', 'threadpool', 'await', 'CEA201', 'OSG202'],
+  // Kịch bản mượn màu của luồng HTTP — tên đúng nghĩa cho phần cứng/OS.
+  flowLabels: {
+    QUERY: { vi: 'Lệnh gửi thiết bị', en: 'Command to the device' },
+    ERROR: { vi: 'CPU bận vô ích', en: 'CPU busy for nothing' },
+    INTERNAL: { vi: 'Xử lý trong CPU / OS', en: 'Work inside CPU / OS' },
+    EVENT: { vi: 'Tín hiệu ngắt (IRQ)', en: 'Interrupt signal (IRQ)' },
+    RESPONSE: { vi: 'Dữ liệu chảy vào RAM (DMA)', en: 'Data flowing into RAM (DMA)' },
+    ACK: { vi: 'Ngắt báo hoàn tất', en: 'Completion interrupt' },
+  },
+  references: [
+    {
+      title: 'Node.js Learn — Don’t Block the Event Loop (or the Worker Pool)',
+      url: 'https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop',
+      kind: 'official',
+      note: {
+        vi: 'Mục Worker Pool: mọi API file system trừ fs.FSWatcher() và bản sync dùng threadpool của libuv.',
+        en: 'Worker Pool section: all file system APIs except fs.FSWatcher() and sync ones use libuv’s threadpool.',
+      },
+    },
+    {
+      title: 'libuv documentation (v1.x) — Design overview',
+      url: 'https://docs.libuv.org/en/v1.x/design.html',
+      kind: 'official',
+      note: {
+        vi: 'Mục File I/O: file I/O chặn chạy trong thread pool; mạng dùng epoll/kqueue/IOCP.',
+        en: 'File I/O section: blocking file I/O runs in a thread pool; network uses epoll/kqueue/IOCP.',
+      },
+    },
+    {
+      title: 'OSTEP (Arpaci-Dusseau) — Chapter 36: I/O Devices',
+      url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/file-devices.pdf',
+      kind: 'learn',
+      note: {
+        vi: '§36.3–36.5: hỏi vòng vs ngắt (ngắt không luôn tốt hơn, lai, livelock, gộp ngắt) và DMA.',
+        en: '§36.3–36.5: polling vs interrupts (not always better, hybrid, livelock, coalescing) and DMA.',
+      },
+    },
+    {
+      title: 'Linux kernel docs (7.4) — Linux generic IRQ handling',
+      url: 'https://docs.kernel.org/core-api/genericirq.html',
+      kind: 'official',
+      note: {
+        vi: 'request_irq / request_threaded_irq: handler ngắn + phần việc chạy trong luồng.',
+        en: 'request_irq / request_threaded_irq: short handler + work in a thread.',
+      },
+    },
+    {
+      title: 'Linux kernel docs (7.4) — The MSI Driver Guide HOWTO',
+      url: 'https://docs.kernel.org/PCI/msi-howto.html',
+      kind: 'official',
+      note: {
+        vi: '§4.2: MSI là một lần ghi từ thiết bị tới địa chỉ đặc biệt, thay cho ngắt theo chân tín hiệu.',
+        en: '§4.2: an MSI is a device write to a special address, replacing pin-based interrupts.',
+      },
+    },
+  ],
   lesson: {
     course: 'computer-organization-and-architecture',
     subject: 'CEA201',

@@ -1,10 +1,11 @@
 /**
  * Máy tính · CEA201 / OSG202 — bộ nhớ ảo, TLB và page fault.
  *
- * Mọi địa chỉ mà chương trình của bạn nhìn thấy đều là ĐỊA CHỈ GIẢ. Con trỏ in
- * ra `0x7ffd4a2b` không tương ứng với chân RAM nào cả — nó là địa chỉ ảo, và
- * mỗi tiến trình có một không gian ảo riêng bắt đầu từ 0. Hai chương trình
- * cùng in ra `0x1000` đang nói về hai vùng RAM hoàn toàn khác nhau.
+ * Trên hệ có MMU và bộ nhớ ảo (máy tính, điện thoại, máy chủ thông thường),
+ * địa chỉ mà chương trình NGƯỜI DÙNG thấy là địa chỉ ẢO. Con trỏ in ra
+ * `0x7ffd4a2b` được MMU dịch sang địa chỉ vật lý; mỗi tiến trình có không gian
+ * ảo riêng, nên hai chương trình cùng in `0x1000` thường trỏ hai khung RAM khác
+ * nhau (trừ vùng cố ý chia sẻ). Vi điều khiển không MMU thì không như vậy.
  *
  * Lớp dịch địa chỉ này giải quyết ba việc một lúc:
  *   - Cách ly: tiến trình A không thể chạm vào bộ nhớ của B, vì bảng trang của
@@ -14,8 +15,10 @@
  *   - Chia sẻ: cùng một thư viện được nạp một lần rồi ánh xạ vào nhiều tiến
  *     trình, mỗi tiến trình tưởng mình có bản riêng.
  *
- * Cái giá là mỗi lần chạm bộ nhớ phải tra bảng — và bảng đó cũng nằm trong
- * RAM, tức là một lần đọc biến thành hai. TLB tồn tại để xoá cái giá đó.
+ * Cái giá là phải dịch địa chỉ — và bảng trang cũng nằm trong RAM. TLB đệm các
+ * phép dịch gần đây để phần lớn lần truy cập khỏi phải tra bảng.
+ * Rà soát 21/12/2026 theo Linux kernel docs 7.4 (mm/page_tables, admin-guide/
+ * mm/concepts) + OSTEP ch.19/21. Số ns/µs/mục TLB là MINH HOẠ, tuỳ máy.
  */
 
 import { Grid3x3 } from 'lucide-react';
@@ -45,7 +48,7 @@ const PANELS: PanelSpec[] = [
     id: 'table',
     kind: 'table',
     title: { vi: 'Bảng trang của tiến trình', en: 'The process page table' },
-    hint: { vi: 'ảo → thật, mỗi trang 4KB', en: 'virtual → physical, 4KB pages' },
+    hint: { vi: 'trang ảo → khung vật lý · giả định trang 4 KiB', en: 'virtual page → physical frame · 4 KiB pages assumed' },
     x: 0,
     y: 220,
     w: 470,
@@ -68,8 +71,8 @@ const PANELS: PanelSpec[] = [
     layout: 'rows',
     lanes: [
       { id: 'tlb', label: 'TLB', sub: { vi: 'đệm dịch địa chỉ', en: 'translation cache' }, accent: '#34d399' },
-      { id: 'walk', label: 'Bảng trang', sub: { vi: 'nằm trong RAM', en: 'lives in RAM' }, accent: '#a78bfa' },
-      { id: 'ram', label: 'RAM', sub: { vi: 'khung vật lý', en: 'physical frame' }, accent: '#38bdf8' },
+      { id: 'walk', label: 'Bảng trang', sub: { vi: 'phép DỊCH · nằm trong RAM', en: 'TRANSLATION · lives in RAM' }, accent: '#a78bfa' },
+      { id: 'ram', label: 'Dữ liệu', sub: { vi: 'cache CPU hoặc RAM', en: 'CPU cache or RAM' }, accent: '#38bdf8' },
     ],
   },
   {
@@ -119,48 +122,57 @@ function buildTranslate(): SimStep[] {
 
   push(
     'alloc',
-    { vi: 'Xin 8MB — nhưng RAM chưa mất một byte nào', en: 'Ask for 8MB — and RAM gives up nothing yet' },
+    { vi: 'Xin 8 MiB — thường chưa tốn khung RAM nào', en: 'Ask for 8 MiB — usually no RAM frame yet' },
     {
-      vi: 'Cấp phát chỉ ghi vào bảng trang rằng "vùng ảo này hợp lệ". Không khung RAM nào được gán cả. Đây là lý do một tiến trình có thể xin nhiều bộ nhớ hơn lượng RAM đang có mà máy không hề hấn gì — cho tới lúc nó thật sự chạm vào.',
-      en: 'Allocation merely records in the page table that "this virtual range is valid". No physical frame is assigned. That is why a process can request more memory than the machine has and nothing happens — until it actually touches it.',
+      vi: 'Bộ nhớ được chia thành TRANG (page, ở đây giả định 4 KiB); RAM vật lý chia thành KHUNG (frame) cùng cỡ. 8 MiB = 2.048 trang. Trên Linux, một vùng lớn như vậy thường được cấp bằng ánh xạ ẨN DANH (anonymous mmap): kernel chỉ ghi nhận “vùng địa chỉ ảo này hợp lệ”, chưa gán khung — cấp phát LƯỜI. Nhưng đây là hành vi điển hình, không phải bảo đảm: runtime (V8 có thể khởi tạo vùng nhớ về 0), cấu hình overcommit và hệ điều hành đều ảnh hưởng.',
+      en: 'Memory is split into PAGES (4 KiB assumed here); physical RAM into FRAMES of the same size. 8 MiB = 2,048 pages. On Linux such a large region is typically an ANONYMOUS mmap: the kernel only records “this virtual range is valid” and assigns no frame — LAZY allocation. That is typical behaviour, not a guarantee: the runtime (V8 may zero-initialise memory), overcommit settings and the OS all matter.',
     },
     2600,
-    [lines([1]), row('t0', '0x0000–0x1FFF', '(chưa gán)', 'muted'), out('mmap 8MB · 0 khung RAM được cấp', 'muted')],
+    [lines([1]), row('t0', 'trang 0 … 2047 (8 MiB)', 'hợp lệ · chưa gán khung', 'muted'), out('mmap 8 MiB ẩn danh · thường 0 khung được cấp (Linux)', 'muted')],
     { sfx: 'click' }
   );
 
   push(
     'fault',
-    { vi: 'Chạm lần đầu → page fault, và đó là chuyện BÌNH THƯỜNG', en: 'First touch → a page fault, and that is NORMAL' },
+    { vi: 'Chạm lần đầu → page fault hợp lệ (minor)', en: 'First touch → a valid (minor) page fault' },
     {
-      vi: 'Ghi vào `buf[0]` thì CPU tra bảng, thấy trang chưa có khung, và ném ra một page fault. Nghe như lỗi nhưng không phải: kernel bắt lấy, tìm một khung RAM trống, ghi vào bảng, rồi cho lệnh chạy lại. Chương trình không biết gì đã xảy ra — nó chỉ thấy phép gán tốn hơi lâu.',
-      en: 'Writing `buf[0]` makes the CPU consult the table, find no frame for that page, and raise a page fault. It sounds like an error but is not: the kernel catches it, finds a free frame, records it, and restarts the instruction. The program never notices — the assignment merely took a while.',
+      vi: 'MMU (khối phần cứng dịch địa chỉ) dịch địa chỉ ảo (VA) sang địa chỉ vật lý (PA) nhờ BẢNG TRANG; mỗi mục (PTE) ghi số khung, cờ “có mặt” và QUYỀN (đọc/ghi/thực thi, user/kernel). Ghi `buf[0]`: PTE của trang 0 chưa có khung ⇒ MMU gây PAGE FAULT — một ngoại lệ, CPU tạm dừng luồng này để kernel xử lý. Ở đây truy cập HỢP LỆ: kernel lấy một khung trống, điền PTE rồi cho lệnh chạy lại — gọi là minor fault (không phải đọc đĩa). Luồng đó bị chặn trong lúc xử lý; có thể quan sát qua bộ đếm minflt.',
+      en: 'The MMU (the address-translation hardware) maps a virtual address (VA) to a physical address (PA) using the PAGE TABLE; each entry (PTE) holds the frame number, a “present” flag and PERMISSIONS (read/write/execute, user/kernel). Writing `buf[0]`: page 0’s PTE has no frame ⇒ the MMU raises a PAGE FAULT — an exception; the CPU pauses this thread for the kernel. The access is VALID here: the kernel takes a free frame, fills the PTE and restarts the instruction — a minor fault (no disk read). The thread is blocked meanwhile; it shows up in the minflt counter.',
     },
     3000,
     [
       lines([2]),
       step('walk', 'w1', 'tra bảng', 'không có khung', 'err'),
       row('t1', 'trang 0', 'khung 0x2A · vừa cấp', 'ok'),
-      out('page fault · cấp khung 0x2A · lệnh chạy lại', 'warn'),
+      out('page fault (minor, hợp lệ) · cấp khung 0x2A · lệnh chạy lại', 'warn'),
     ],
     {
       sfx: 'buzz',
       teachingNote: {
-        vi: 'Nhấn mạnh: page fault không phải lỗi. Nó là cơ chế cấp phát lười, xảy ra hàng nghìn lần mỗi giây.',
-        en: 'Stress: a page fault is not an error. It is lazy allocation, happening thousands of times a second.',
+        vi: 'Ba loại page fault: minor (hợp lệ, không đọc đĩa — như ở đây), major (hợp lệ nhưng phải đọc đĩa — nhánh “Khi RAM cạn”), và VI PHẠM (địa chỉ không hợp lệ/sai quyền ⇒ thường SIGSEGV).',
+        en: 'Three kinds of page fault: minor (valid, no disk — as here), major (valid but needs a disk read — see “When RAM runs out”), and a VIOLATION (invalid address/wrong permission ⇒ usually SIGSEGV).',
       },
     }
   );
 
   push(
     'walk',
-    { vi: 'Nhưng tra bảng cũng là một lần đọc RAM', en: 'But walking the table is itself a RAM read' },
+    { vi: '`buf[4096]` — trang 1, và cái giá của việc tra bảng', en: '`buf[4096]` — page 1, and the cost of walking the table' },
     {
-      vi: 'Bảng trang nằm trong RAM. Nếu mỗi lần chạm bộ nhớ đều phải tra bảng thì một lần đọc dữ liệu biến thành hai lần đọc RAM — và với bảng nhiều tầng như x86-64 (bốn tầng) thì thành năm. Không thể chấp nhận được.',
-      en: 'The page table lives in RAM. If every memory access had to walk it, one data read would become two RAM reads — and with a multi-level table like x86-64’s four levels, five. That is unacceptable.',
+      vi: '`buf[4096]` nằm ở trang 1 (giả định vùng nhớ căn đúng biên trang), nên lần chạm đầu cũng là minor fault và được cấp khung 0x2B. Điều đáng chú ý là phép DỊCH: bảng trang nằm trong RAM và có nhiều tầng — x86-64 thường 4 tầng (5 tầng nếu CPU và kernel bật). TRA BẢNG (page-table walk) nghĩa là đọc lần lượt từng tầng; nếu lần nào cũng phải tra từ RAM, một lần đọc dữ liệu kéo theo tới 4–5 lần đọc bảng. Thực tế các mục bảng cũng có thể nằm trong cache CPU và page-walk cache, nên chi phí thật tuỳ máy.',
+      en: '`buf[4096]` sits in page 1 (assuming the buffer is page-aligned), so its first touch is also a minor fault and gets frame 0x2B. What matters is TRANSLATION: the page table lives in RAM and has several levels — x86-64 usually 4 (5 if the CPU and kernel enable it). A PAGE-TABLE WALK reads each level in turn; if every access walked from RAM, one data read would drag in up to 4–5 table reads. In practice table entries may also sit in CPU caches and page-walk caches, so the real cost depends on the machine.',
     },
     2900,
-    [step('ram', 'r1', 'đọc dữ liệu', 'sau khi đã tra bảng', 'warn'), out('1 lần đọc dữ liệu = 2 lần chạm RAM', 'err')],
+    [
+      lines([3]),
+      row('t1b', 'trang 1', 'khung 0x2B · vừa cấp', 'ok'),
+      wipeSteps(),
+      step('tlb', 'm0', 'TLB miss', 'trang 1 chưa dịch lần nào', 'warn'),
+      step('walk', 'w1b', 'tra 4 tầng', 'PGD → PUD → PMD → PTE', 'warn'),
+      step('ram', 'r1', 'ghi dữ liệu', 'sau khi dịch xong', 'warn'),
+      out('trang 1: minor fault · cấp khung 0x2B', 'warn'),
+      out('không có TLB: 1 truy cập dữ liệu + tới 4 lần đọc bảng', 'err'),
+    ],
     { sfx: 'blip' }
   );
 
@@ -168,41 +180,41 @@ function buildTranslate(): SimStep[] {
     'tlb',
     { vi: 'TLB — đệm nhớ những phép dịch vừa dùng', en: 'The TLB — a cache of recent translations' },
     {
-      vi: 'TLB là một bảng rất nhỏ, vài chục tới vài trăm mục, nằm ngay trong CPU. Lần dịch nào vừa làm thì được nhớ lại. Chạm `buf[0]` lần thứ hai chỉ tốn một lần tra TLB — dưới một nano giây, không đụng RAM lần nào.',
-      en: 'The TLB is a very small table, tens to hundreds of entries, sitting inside the CPU. Any translation just performed is remembered. Touching `buf[0]` a second time costs one TLB lookup — under a nanosecond, with no RAM access at all.',
+      vi: 'TLB (Translation Lookaside Buffer) là bộ đệm nhỏ trong CPU nhớ các phép dịch trang → khung vừa dùng; số mục tuỳ CPU (từ vài chục ở tầng nhỏ nhất tới cỡ nghìn mục ở tầng lớn). Chạm `buf[0]` lần nữa: TLB HIT ⇒ có ngay khung 0x2A, KHÔNG phải tra bảng trang. Nhưng TLB chỉ bỏ được phần DỊCH — bản thân dữ liệu vẫn phải đọc/ghi, từ cache CPU nếu có, không thì từ RAM (hình: ô “Dữ liệu”). Độ trễ cụ thể là minh hoạ, tuỳ máy.',
+      en: 'The TLB (Translation Lookaside Buffer) is a small cache inside the CPU holding recent page → frame translations; its size depends on the CPU (tens of entries in the smallest level up to around a thousand in larger levels). Touching `buf[0]` again: TLB HIT ⇒ frame 0x2A at once, NO page-table walk. But the TLB only removes the TRANSLATION cost — the data itself must still be read/written, from a CPU cache if present, otherwise RAM (the “Data” row). Exact latencies are illustrative and machine-dependent.',
     },
     3000,
     [
       lines([4]),
       wipeSteps(),
       step('tlb', 'h1', 'TLB HIT', 'trang 0 → khung 0x2A', 'ok'),
-      step('ram', 'r2', 'đọc dữ liệu', 'chỉ 1 lần chạm RAM', 'ok'),
-      out('buf[0] lần 2 · TLB hit · <1ns', 'ok'),
+      step('ram', 'r2', 'ghi dữ liệu', 'cache hoặc RAM — không tra bảng', 'ok'),
+      out('buf[0] lần 2 · TLB hit · bỏ qua tra bảng', 'ok'),
     ],
     { sfx: 'ping' }
   );
 
   push(
     'thrash',
-    { vi: 'Và vì sao nhảy lung tung trong bộ nhớ lại chậm bất thường', en: 'And why jumping around memory is unusually slow' },
+    { vi: 'Vì sao truy cập rải rác trên vùng lớn có thể chậm hơn', en: 'Why scattered access over a large region can be slower' },
     {
-      vi: 'TLB chỉ nhớ được vài trăm trang, tức khoảng một megabyte. Một vòng lặp nhảy qua nhiều megabyte sẽ làm TLB trượt liên tục, và mỗi lần trượt là một lượt tra bảng bốn tầng. Đây là tầng lý do thứ hai — bên cạnh cache — khiến duyệt tuần tự nhanh hơn duyệt ngẫu nhiên.',
-      en: 'A TLB holds a few hundred pages, roughly a megabyte. A loop striding across many megabytes misses constantly, and every miss is a four-level table walk. This is the second reason — alongside the cache — that sequential access beats random access.',
+      vi: 'Phạm vi TLB phủ = số mục × kích thước trang. Ví dụ minh hoạ: 1.536 mục × 4 KiB ≈ 6 MiB. Truy cập NGẪU NHIÊN trải trên vùng lớn hơn nhiều so với phạm vi đó dễ gây TLB MISS, mỗi miss là một lượt tra bảng nhiều tầng (một phần có thể trúng cache). Duyệt tuần tự dùng trọn mỗi trang trước khi sang trang mới nên ít miss hơn — một lý do nữa, bên cạnh cache dữ liệu, khiến tuần tự THƯỜNG nhanh hơn; nhưng không phải luôn luôn. Trang lớn (huge page: 2 MiB/1 GiB trên x86) tăng phạm vi phủ, giảm miss.',
+      en: 'TLB reach = entries × page size. Illustrative example: 1,536 entries × 4 KiB ≈ 6 MiB. RANDOM access spread over a region much larger than that tends to cause TLB MISSES, each one a multi-level table walk (partly served from cache). Sequential access uses a whole page before moving on, so it misses less — another reason, besides the data cache, that sequential access is USUALLY faster; not always. Huge pages (2 MiB/1 GiB on x86) extend the reach and cut misses.',
     },
     2900,
-    [step('walk', 'w2', 'TLB miss', 'tra 4 tầng bảng', 'err'), out('nhảy > 1MB · TLB trượt liên tục', 'err')],
+    [wipeSteps(), step('tlb', 'm1', 'TLB MISS', 'trang ngoài phạm vi TLB', 'err'), step('walk', 'w2', 'tra bảng', 'nhiều tầng (một phần trúng cache)', 'err'), step('ram', 'r3', 'đọc dữ liệu', 'sau khi dịch', 'warn'), out('ngẫu nhiên ≫ phạm vi TLB (minh hoạ ~6 MiB) → miss nhiều hơn', 'err')],
     { sfx: 'error' }
   );
 
   push(
     'isolate',
-    { vi: 'Phần thưởng lớn nhất: cách ly giữa các tiến trình', en: 'The biggest payoff: isolation between processes' },
+    { vi: 'Phần thưởng lớn: cách ly giữa các tiến trình', en: 'A big payoff: isolation between processes' },
     {
-      vi: 'Tiến trình B có bảng trang riêng, và trong bảng đó không tồn tại mục nào trỏ tới khung của A. Nên B không thể đọc bộ nhớ của A dù cố tình — không phải vì bị kiểm tra và từ chối, mà vì địa chỉ đó đơn giản là không dịch được. Đây là nền tảng của mọi thứ bảo mật ở tầng hệ điều hành.',
-      en: 'Process B has its own page table, and that table contains no entry pointing at A’s frames. So B cannot read A’s memory even deliberately — not because a check refuses it, but because the address simply does not translate. This is the foundation of all OS-level security.',
+      vi: 'Tiến trình B có bảng trang riêng: cùng VA 0x0 nhưng trỏ khung 0x71, khác khung của A. Bảng của B thường không có mục nào trỏ tới khung riêng của A, và MMU còn kiểm BIT QUYỀN của PTE ở mỗi lần truy cập (ví dụ trang chỉ đọc, trang chỉ kernel); vi phạm ⇒ page fault và kernel thường gửi SIGSEGV. Có ngoại lệ CỐ Ý: thư viện dùng chung, bộ nhớ chia sẻ, copy-on-write sau fork — cùng một khung được ánh xạ vào nhiều tiến trình. Đây là một nền tảng quan trọng của bảo mật ở tầng hệ điều hành.',
+      en: 'Process B has its own page table: the same VA 0x0 maps to frame 0x71, not A’s frame. B’s table normally has no entry for A’s private frames, and the MMU also checks the PTE’s PERMISSION bits on every access (e.g. read-only or kernel-only pages); a violation ⇒ page fault, and the kernel usually sends SIGSEGV. There are DELIBERATE exceptions: shared libraries, shared memory, copy-on-write after fork — one frame mapped into several processes. This is an important foundation of OS-level security.',
     },
     2900,
-    [row('t2', 'tiến trình B · trang 0', 'khung 0x71 · khác hẳn', 'info'), out('cùng địa chỉ ảo 0x0 → hai khung RAM khác nhau', 'ok')],
+    [row('t2', 'tiến trình B · trang 0', 'khung 0x71 · khác hẳn', 'info'), out('cùng VA 0x0 → hai khung khác nhau (trừ vùng chia sẻ)', 'ok')],
     { sfx: 'lock' }
   );
 
@@ -216,53 +228,56 @@ function buildSwap(): SimStep[] {
 
   push(
     'full',
-    { vi: 'RAM đầy, nhưng chương trình vẫn xin thêm', en: 'RAM is full, and the program asks for more' },
+    { vi: 'RAM đầy, nhưng chương trình vẫn cần thêm khung', en: 'RAM is full, and the program needs more frames' },
     {
-      vi: 'Mọi khung đã có chủ. Kernel phải chọn một trang nào đó để đẩy ra đĩa, lấy chỗ cho trang mới. Cách chọn thường là "ít được dùng gần đây nhất" — giả định rằng thứ lâu không đụng tới thì sắp tới cũng không cần.',
-      en: 'Every frame is taken. The kernel must pick some page to push out to disk to make room. The choice is usually "least recently used" — betting that what has not been touched for a while will not be needed soon.',
+      vi: 'Mọi khung đã có chủ. Kernel phải THU HỒI (reclaim) khung. Có nhiều lựa chọn: trang page cache SẠCH (nội dung file chưa sửa) bỏ ngay được vì đọc lại từ file; trang file BẨN phải ghi về file trước; trang ẨN DANH (heap, stack) chỉ đẩy đi được nếu có SWAP (vùng đĩa dành cho trang ẩn danh). Kernel chọn theo kiểu xấp xỉ “ít được dùng gần đây nhất” (LRU) — ở đây là mô hình đơn giản hoá. Hình minh hoạ trường hợp trang ẩn danh và có swap.',
+      en: 'Every frame is taken. The kernel must RECLAIM frames. There are several options: CLEAN page-cache pages (unmodified file contents) can be dropped at once and re-read from the file; DIRTY file pages are written back first; ANONYMOUS pages (heap, stack) can only be pushed out if there is SWAP (disk space for anonymous pages). The kernel picks roughly “least recently used” (LRU) — simplified here. The picture shows the anonymous-page, swap-enabled case.',
     },
     2700,
-    [lines([1]), row('s0', 'trang 0', 'khung 0x2A', 'ok'), row('s1', 'trang 1', 'khung 0x2B', 'ok'), out('RAM đầy · cần chọn nạn nhân', 'warn')],
+    [lines([1]), row('s0', 'trang 0', 'khung 0x2A', 'ok'), row('s1', 'trang 1', 'khung 0x2B', 'ok'), out('RAM đầy · cần thu hồi khung (xấp xỉ LRU)', 'warn')],
     { sfx: 'click' }
   );
 
   push(
     'evict',
-    { vi: 'Đẩy một trang xuống đĩa, đánh dấu là "không có mặt"', en: 'Evict a page to disk, mark it "not present"' },
+    { vi: 'Đẩy trang ẩn danh ra swap, đánh dấu “không có mặt”', en: 'Push an anonymous page to swap, mark it “not present”' },
     {
-      vi: 'Nội dung trang được ghi ra vùng swap, khung RAM được thu hồi, và mục trong bảng trang đổi cờ thành không-có-mặt. Tiến trình sở hữu trang đó không được báo gì cả — nó vẫn tin rằng bộ nhớ của mình còn nguyên.',
-      en: 'The page contents are written to the swap area, the frame is reclaimed, and its page table entry flips to not-present. The owning process is told nothing — it still believes its memory is intact.',
+      vi: 'Trang 1 là trang ẩn danh: nội dung được ghi ra vùng swap, khung 0x2B được thu hồi, PTE đổi cờ thành KHÔNG CÓ MẶT (kèm vị trí trong swap). Tiến trình sở hữu không được báo — với nó, bộ nhớ vẫn nguyên; lần chạm sau sẽ lộ ra bằng độ trễ.',
+      en: 'Page 1 is anonymous: its contents are written to swap, frame 0x2B is reclaimed, and the PTE flips to NOT PRESENT (recording where it lives in swap). The owning process is not told — to it, memory looks intact; the next touch reveals it as latency.',
     },
     2900,
-    [row('s2', 'trang 1', 'ĐÃ ĐẨY RA ĐĨA', 'err'), out('swap out trang 1 · khung 0x2B được giải phóng', 'warn')],
+    [{ p: 'table', op: 'clear' }, row('s0b', 'trang 0', 'khung 0x2A', 'ok'), row('s2', 'trang 1', 'không có mặt · nằm trong swap', 'err'), out('swap out trang 1 · khung 0x2B được thu hồi', 'warn')],
     { sfx: 'stream' }
   );
 
   push(
     'back',
-    { vi: 'Khi tiến trình chạm lại trang đó — page fault, và lần này rất đắt', en: 'When the process touches that page again — a fault, and this time it is expensive' },
+    { vi: 'Chạm lại trang đó — major fault, đắt hơn nhiều', en: 'Touching that page again — a major fault, far more expensive' },
     {
-      vi: 'Lại là page fault, nhưng khác hẳn lần trước: kernel phải ĐỌC TỪ ĐĨA. Trên SSD mất khoảng 100 micro giây, chậm hơn RAM cỡ một nghìn lần. Chương trình đứng hình suốt thời gian đó mà không có cách nào biết vì sao.',
-      en: 'A page fault again, but a different kind: the kernel must READ FROM DISK. On an SSD that is roughly 100 microseconds, about a thousand times slower than RAM. The program freezes for that entire span with no way to know why.',
+      vi: 'Lại là page fault hợp lệ, nhưng là MAJOR fault: kernel phải ĐỌC TỪ ĐĨA (swap) vào một khung rồi mới cho lệnh chạy lại. Ví dụ minh hoạ: SSD ~100 µs so với truy cập RAM ~100 ns ⇒ cỡ 1.000 lần — số thật tuỳ máy. LUỒNG chạm trang đó bị chặn trong lúc chờ; luồng khác vẫn chạy. Quan sát được: bộ đếm majflt của tiến trình (/proc/<pid>/stat), `vmstat`, `perf`.',
+      en: 'A valid page fault again, but a MAJOR one: the kernel must READ FROM DISK (swap) into a frame before restarting the instruction. Illustrative: SSD ~100 µs vs a RAM access ~100 ns ⇒ around 1,000× — real numbers depend on the machine. The THREAD touching the page blocks meanwhile; other threads keep running. Observable: the process’s majflt counter (/proc/<pid>/stat), `vmstat`, `perf`.',
     },
     3000,
     [
-      lines([4]),
-      step('walk', 'v1', 'không có mặt', 'phải đọc từ đĩa', 'err'),
-      out('page fault (major) · đọc swap · ~100µs', 'err'),
+      lines([3]),
+      step('walk', 'v1', 'PTE: không có mặt', 'major fault · đọc từ swap', 'err'),
+      { p: 'table', op: 'clear' },
+      row('s0c', 'trang 0', 'khung 0x2A', 'ok'),
+      row('s3', 'trang 1', 'khung 0x2C · nạp lại từ swap', 'warn'),
+      out('buf[4096] · page fault (major) · đọc swap · ~100µs (minh hoạ)', 'err'),
     ],
     { sfx: 'error' }
   );
 
   push(
     'thrash',
-    { vi: 'Và nếu chuyện này lặp liên tục thì máy gần như đứng hẳn', en: 'And if this repeats constantly the machine effectively stops' },
+    { vi: 'Nếu chuyện này lặp liên tục: thrashing', en: 'If this repeats constantly: thrashing' },
     {
-      vi: 'Khi tập hợp trang đang dùng lớn hơn RAM, mỗi trang vừa nạp vào lại đẩy một trang khác đang cần ra. Máy dành phần lớn thời gian chuyển trang thay vì chạy chương trình — hiện tượng gọi là *thrashing*. Biểu hiện rất đặc trưng: CPU thấp, đĩa bận liên tục, mọi thứ chậm như bò.',
-      en: 'When the working set exceeds RAM, each page brought in evicts another page that is also needed. The machine spends most of its time shuffling pages instead of running code — this is *thrashing*. The signature is distinctive: low CPU, constantly busy disk, everything crawling.',
+      vi: 'TẬP LÀM VIỆC (working set) là tập trang mà chương trình đang thật sự dùng trong một khoảng thời gian. Nếu tổng tập làm việc của các tiến trình LỚN HƠN RAM, mỗi trang vừa nạp có thể đẩy ra một trang khác cũng đang cần — máy dành phần lớn thời gian chuyển trang thay vì chạy mã: *thrashing*. Không phải lúc nào cũng xảy ra (tuỳ mẫu truy cập, chính sách thu hồi). Dấu hiệu thường gặp: CPU dùng thấp, đĩa bận, swap-in/major fault liên tục; con số trong log là minh hoạ.',
+      en: 'The WORKING SET is the set of pages a program actually uses over a period. If the combined working sets EXCEED RAM, each page brought in may evict another that is also needed — the machine spends most of its time moving pages instead of running code: *thrashing*. It does not always happen (it depends on access patterns and reclaim policy). Typical signs: low CPU use, busy disk, constant swap-ins/major faults; the numbers in the log are illustrative.',
     },
     3000,
-    [out('thrashing · CPU 8% · đĩa 100% · máy như treo', 'err')],
+    [out('thrashing (minh hoạ) · CPU 8% · đĩa 100% · major fault liên tục', 'err')],
     { sfx: 'buzz' }
   );
 
@@ -270,8 +285,8 @@ function buildSwap(): SimStep[] {
     'lesson',
     { vi: 'Nối lại với thực tế vận hành', en: 'Tying it back to running real servers' },
     {
-      vi: 'Đây chính là giai đoạn "máy chậm lờ đờ nhưng chưa chết" mà bạn gặp trên VPS trước khi OOM killer ra tay. Swap không phải RAM thêm — nó là phanh giảm tốc, cho bạn thời gian phản ứng thay vì chết ngay. Nhìn thấy máy đang swap nhiều nghĩa là đã quá tải rồi, chứ không phải "vẫn còn chỗ".',
-      en: 'This is exactly the "sluggish but not dead" phase you meet on a VPS before the OOM killer steps in. Swap is not extra RAM — it is a brake that buys you reaction time instead of instant death. Seeing heavy swapping means you are already over budget, not that there is still room.',
+      vi: 'Trên VPS, giai đoạn “chậm lờ đờ nhưng chưa chết” có thể xuất hiện trước khi kernel hết cách thu hồi và gọi OOM KILLER (kết thúc một tiến trình để lấy lại bộ nhớ — Linux docs) — nhưng không phải lúc nào cũng theo trình tự đó; không có swap thì OOM có thể tới sớm hơn. Swap không phải RAM thêm: nó cho chỗ đặt trang ẩn danh ít dùng. “Swap đang dùng” chưa chắc là quá tải (trang ít dùng nằm yên trong swap là bình thường); dấu hiệu đáng lo là swap-in/major fault liên tục kèm độ trễ tăng.',
+      en: 'On a VPS, a “sluggish but not dead” phase can appear before the kernel runs out of reclaim options and invokes the OOM KILLER (terminating a process to recover memory — Linux docs) — but not always in that order; without swap, OOM may come sooner. Swap is not extra RAM: it is a place for rarely used anonymous pages. “Swap in use” is not proof of overload (idle pages parked in swap are normal); the worrying sign is constant swap-ins/major faults with rising latency.',
     },
     2900,
     [lines([])],
@@ -283,14 +298,56 @@ function buildSwap(): SimStep[] {
 
 export const virtualMemoryScenario: Scenario = {
   id: 'virtual-memory',
-  name: { vi: 'Bộ nhớ ảo — mọi con trỏ đều là địa chỉ giả', en: 'Virtual memory — every pointer is a fake address' },
+  name: { vi: 'Bộ nhớ ảo — con trỏ bạn thấy là địa chỉ ảo', en: 'Virtual memory — the pointers you see are virtual addresses' },
   tagline: {
-    vi: 'Hai chương trình cùng in ra địa chỉ 0x1000 đang nói về hai vùng RAM khác nhau. Cấp phát 8MB không tốn một byte RAM nào cho tới lúc chạm vào — và mỗi lần chạm đầu tiên là một page fault hoàn toàn bình thường.',
-    en: 'Two programs printing address 0x1000 are talking about different RAM. Allocating 8MB costs no physical memory until you touch it — and every first touch is a perfectly normal page fault.',
+    vi: 'Hai tiến trình cùng in địa chỉ 0x1000 thường trỏ hai khung RAM khác nhau. Trên Linux, cấp phát 8 MiB thường chưa tốn khung nào cho tới lúc chạm — lần chạm đầu là một page fault hợp lệ; TLB giúp khỏi tra bảng mỗi lần; RAM cạn thì có swap, major fault và có thể thrashing.',
+    en: 'Two processes printing address 0x1000 usually reach different RAM frames. On Linux, allocating 8 MiB typically uses no frame until touched — the first touch is a valid page fault; the TLB avoids walking the table each time; when RAM runs out come swap, major faults and possibly thrashing.',
   },
   icon: Grid3x3,
   accent: '#a78bfa',
   group: 'computer',
+  keywords: ['bo nho ao', 'virtual memory', 'page', 'trang', 'frame', 'khung', 'page table', 'bang trang', 'PTE', 'MMU', 'TLB', 'page fault', 'minor fault', 'major fault', 'swap', 'thrashing', 'working set', 'OOM', 'huge page', 'CEA201', 'OSG202'],
+  flowLabels: {
+    INTERNAL: { vi: 'Bước dịch địa chỉ / quản lý bộ nhớ', en: 'Address translation / memory management step' },
+  },
+  references: [
+    {
+      title: 'Linux kernel docs (7.4) — Page Tables',
+      url: 'https://docs.kernel.org/mm/page_tables.html',
+      kind: 'official',
+      note: {
+        vi: 'pfn/PAGE_SIZE (ví dụ 4KB, 16KB), nhiều tầng bảng (tới 5), MMU + TLB + page-walk cache, page fault hợp lệ/vi phạm, OOM. Nguồn Linux minh hoạ — không mô tả riêng V8/Uint8Array.',
+        en: 'pfn/PAGE_SIZE (e.g. 4KB, 16KB), multi-level tables (up to 5), MMU + TLB + page-walk caches, valid/invalid faults, OOM. Linux reference — not specific to V8/Uint8Array.',
+      },
+    },
+    {
+      title: 'Linux kernel docs (7.4) — Concepts overview (admin-guide/mm)',
+      url: 'https://docs.kernel.org/admin-guide/mm/concepts.html',
+      kind: 'official',
+      note: {
+        vi: 'Huge pages, page cache, bộ nhớ ẩn danh (đọc ⇒ trang số 0 dùng chung, ghi ⇒ cấp khung), reclaim, OOM killer.',
+        en: 'Huge pages, page cache, anonymous memory (read ⇒ shared zero page, write ⇒ new frame), reclaim, OOM killer.',
+      },
+    },
+    {
+      title: 'OSTEP — Chapter 19: Paging: Faster Translations (TLBs)',
+      url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf',
+      kind: 'learn',
+      note: { vi: 'TLB hit/miss, phạm vi phủ, ví dụ duyệt mảng.', en: 'TLB hits/misses, coverage, array-walk example.' },
+    },
+    {
+      title: 'OSTEP — Chapter 21: Beyond Physical Memory: Mechanisms',
+      url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf',
+      kind: 'learn',
+      note: { vi: 'Swap, bit có mặt, page fault phải đọc đĩa.', en: 'Swap space, the present bit, page faults that read disk.' },
+    },
+    {
+      title: 'Linux man-pages — proc_pid_stat(5)',
+      url: 'https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html',
+      kind: 'official',
+      note: { vi: 'Trường minflt / majflt: đếm minor và major fault của tiến trình.', en: 'Fields minflt / majflt: a process’s minor and major fault counts.' },
+    },
+  ],
   lesson: {
     course: 'computer-organization-and-architecture',
     subject: 'CEA201',
@@ -312,14 +369,14 @@ export const virtualMemoryScenario: Scenario = {
           label: 'Dịch địa chỉ & TLB',
           fullLabel: 'Page fault đầu tiên và vai trò của TLB',
           color: '#a78bfa',
-          hint: { vi: 'vì sao 1 lần đọc thành 2', en: 'why one read becomes two' },
+          hint: { vi: 'VA → PA, TLB, page fault', en: 'VA → PA, TLB, page faults' },
         },
         {
           value: 'swap',
           label: 'Khi RAM cạn',
           fullLabel: 'Đẩy trang ra đĩa và thrashing',
           color: '#f43f5e',
-          hint: { vi: 'chậm hơn RAM 1.000 lần', en: '1,000× slower than RAM' },
+          hint: { vi: 'reclaim, swap, major fault', en: 'reclaim, swap, major faults' },
         },
       ],
     },

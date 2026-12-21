@@ -5,22 +5,24 @@
  * ở mức từng bước? Câu trả lời gọn hơn người ta tưởng — CPU chỉ lặp đi lặp
  * lại đúng ba việc, mãi mãi, cho tới khi tắt máy:
  *
+ * (Mô hình dùng một bộ lệnh GIẢ LẬP đơn giản để học — không phải x86 hay ARM.)
+ *
  *   FETCH   — đọc lệnh tại địa chỉ mà PC đang trỏ, rồi tăng PC lên.
  *   DECODE  — nhìn mã lệnh, xác định đây là phép gì và toán hạng ở đâu.
  *   EXECUTE — cho ALU tính, hoặc đọc/ghi bộ nhớ, hoặc nhảy tới chỗ khác.
  *
  * Hai chi tiết hay bị bỏ qua nhưng lại là chìa khoá:
  *
- * 1. PC được tăng NGAY ở bước fetch, trước khi lệnh được thực thi. Nhờ vậy
+ * 1. Trong mô hình này PC được tăng NGAY ở bước fetch (quy ước cụ thể tuỳ ISA). Nhờ vậy
  *    lệnh nhảy chỉ cần ghi đè PC là xong — không có cơ chế "nhảy" riêng biệt
  *    nào cả, nhảy chỉ là gán giá trị cho một thanh ghi.
  * 2. Bộ nhớ không phân biệt lệnh với dữ liệu. Cùng một dãy byte, đọc qua
  *    đường lệnh thì thành lệnh, đọc qua đường dữ liệu thì thành số. Đây là
  *    kiến trúc von Neumann, và cũng là gốc rễ của cả một họ lỗ hổng bảo mật.
  *
- * Nhánh thứ hai cho thấy vì sao CPU thật không chạy tuần tự như vậy: nếu mỗi
- * lệnh phải đợi lệnh trước xong hẳn thì bốn trong năm tầng phần cứng luôn nằm
- * không. Đường ống (pipeline) lấp chỗ trống đó — và tạo ra vấn đề mới.
+ * Nhánh thứ hai: đường ống 5 tầng kinh điển. Rà soát 21/12/2026 theo Stanford
+ * EE108B (2008) bài 8–10: dòng thời gian chu kỳ 1→6 đúng với interlock +
+ * forwarding; LOAD R2 ngay trước ADD là load-use hazard ⇒ vẫn 1 bong bóng.
  */
 
 import { Cpu } from 'lucide-react';
@@ -71,7 +73,7 @@ const PANELS: PanelSpec[] = [
     id: 'regs',
     kind: 'lanes',
     title: { vi: 'Thanh ghi trong CPU', en: 'Registers inside the CPU' },
-    hint: { vi: 'PC tăng ngay ở bước fetch', en: 'PC increments during fetch' },
+    hint: { vi: 'mô hình: PC tăng ngay ở bước fetch', en: 'model: PC increments during fetch' },
     x: 482,
     y: 0,
     w: 518,
@@ -127,7 +129,7 @@ const PIPE_PANELS: PanelSpec[] = [
     id: 'pipe',
     kind: 'lanes',
     title: { vi: 'Năm tầng của đường ống', en: 'The five pipeline stages' },
-    hint: { vi: 'mỗi chu kỳ, mọi tầng đều đang làm việc', en: 'every stage busy every cycle' },
+    hint: { vi: 'mỗi hàng = trạng thái tầng ở chu kỳ đang xem', en: 'each row = that stage in the current cycle' },
     x: 482,
     y: 0,
     w: 518,
@@ -176,6 +178,23 @@ const stage = (lane: string, id: string, label: string, sub: string, tone: Tone 
 
 const clearStage = (lane: string): PanelOp => ({ p: 'pipe', op: 'clear', lane });
 
+const PIPE_LANES = ['if', 'id', 'ex', 'mem', 'wb'] as const;
+type PipeLane = (typeof PIPE_LANES)[number];
+
+/**
+ * Vẽ TRỌN trạng thái đường ống ở chu kỳ `n`: xoá cả năm tầng rồi đặt lại từng
+ * lệnh — tránh lệch hình kiểu “bong bóng ở EX mà ID vẫn còn lệnh của chu kỳ
+ * trước” (rà soát 21/12/2026). Khoá phần tử = `c<n>-<tầng>` để bước sau `tone`.
+ */
+const cyc = (n: number, at: Partial<Record<PipeLane, [string, string, Tone?]>>): PanelOp[] => {
+  const ops: PanelOp[] = PIPE_LANES.map((l) => clearStage(l));
+  for (const l of PIPE_LANES) {
+    const v = at[l];
+    if (v) ops.push(stage(l, `c${n}-${l}`, v[0], `chu kỳ ${n} · ${v[1]}`, v[2] ?? 'info'));
+  }
+  return ops;
+};
+
 type Push = (
   id: string,
   title: I18nText,
@@ -204,8 +223,8 @@ function buildCycle(): SimStep[] {
     'setup',
     { vi: 'Trước khi bắt đầu: chương trình và dữ liệu đều nằm trong bộ nhớ', en: 'Before we start: program and data both live in memory' },
     {
-      vi: 'Ô 0x00 tới 0x04 chứa năm lệnh; ô 0x10 và 0x11 chứa hai số cần cộng. Điều đáng chú ý: không có gì trong bộ nhớ đánh dấu "đây là lệnh" hay "đây là số". Chúng là những dãy bit y hệt nhau — cái quyết định là CPU đọc chúng qua đường nào.',
-      en: 'Cells 0x00 to 0x04 hold five instructions; 0x10 and 0x11 hold the two numbers to add. Note what is missing: nothing in memory marks anything as "code" or "data". They are identical bit patterns — what decides is which path the CPU reads them through.',
+      vi: 'Đây là bộ lệnh GIẢ LẬP (ISA — tập lệnh mà CPU hiểu) rút gọn để học, không phải x86 hay ARM. Ô 0x00 tới 0x04 chứa năm lệnh; ô 0x10 và 0x11 chứa hai số cần cộng. R1, R2, R3 là THANH GHI — ô nhớ siêu nhanh nằm ngay trong CPU. Trong bộ nhớ không có gì đánh dấu “đây là lệnh” hay “đây là số”: cùng là dãy bit — cái quyết định là CPU đọc chúng như lệnh hay như dữ liệu (kiến trúc von Neumann).',
+      en: 'This is a SIMULATED, simplified instruction set (ISA — the instructions a CPU understands) for learning, not x86 or ARM. Cells 0x00 to 0x04 hold five instructions; 0x10 and 0x11 hold the two numbers to add. R1, R2, R3 are REGISTERS — tiny, very fast storage inside the CPU. Nothing in memory marks “code” or “data”: both are bit patterns — what decides is whether the CPU reads them as an instruction or as data (von Neumann architecture).',
     },
     2700,
     [
@@ -225,8 +244,8 @@ function buildCycle(): SimStep[] {
     'fetch',
     { vi: 'FETCH — đọc lệnh tại PC, rồi tăng PC ngay', en: 'FETCH — read the instruction at PC, then increment PC' },
     {
-      vi: 'CPU đặt giá trị PC lên bus địa chỉ, bộ nhớ trả về nội dung ô đó, và lệnh được cất vào thanh ghi IR. Ngay sau đó PC tăng lên 0x01 — trước khi lệnh vừa lấy được thực thi. Chính thứ tự này làm cho lệnh nhảy trở nên đơn giản: nhảy chỉ là ghi đè PC.',
-      en: 'The CPU puts PC on the address bus, memory returns that cell’s contents, and the instruction is latched into IR. Immediately after, PC becomes 0x01 — before the fetched instruction has run at all. That ordering is what makes jumps simple: a jump is just overwriting PC.',
+      vi: 'PC (Program Counter) là thanh ghi giữ địa chỉ lệnh kế tiếp; IR (Instruction Register) giữ lệnh đang xử lý. CPU đặt PC lên BUS địa chỉ (đường dây nối CPU với bộ nhớ), bộ nhớ trả về nội dung ô đó, lệnh được cất vào IR. Trong mô hình này PC tăng lên 0x01 ngay ở bước fetch — trước khi lệnh vừa lấy được thực thi; quy ước chính xác (PC tăng lúc nào, đọc PC ra giá trị gì) tuỳ từng ISA. Với thứ tự này, lệnh nhảy chỉ cần ghi đè PC.',
+      en: 'PC (Program Counter) is the register holding the address of the next instruction; IR (Instruction Register) holds the one being processed. The CPU puts PC on the address BUS (the wires linking CPU and memory), memory returns that cell, and the instruction is latched into IR. In this model PC becomes 0x01 during fetch — before the fetched instruction runs; the exact rule (when PC advances, what reading PC returns) varies by ISA. With this ordering, a jump just overwrites PC.',
     },
     3000,
     [
@@ -280,8 +299,8 @@ function buildCycle(): SimStep[] {
     'repeat',
     { vi: 'Lặp lại — lệnh thứ hai đi trọn cùng ba bước đó', en: 'Repeat — the second instruction runs the same three steps' },
     {
-      vi: 'Không có gì mới: fetch tại 0x01, PC lên 0x02, decode, rồi nạp 5 vào R2. Toàn bộ "chạy chương trình" chỉ là vòng lặp này quay hàng tỉ lần mỗi giây. Một CPU 3 GHz quay khoảng ba tỉ vòng trong một giây.',
-      en: 'Nothing new: fetch at 0x01, PC goes to 0x02, decode, then load 5 into R2. All of "running a program" is this loop spinning billions of times per second. A 3 GHz CPU turns it roughly three billion times a second.',
+      vi: 'Không có gì mới: fetch tại 0x01, PC lên 0x02, decode, rồi nạp 5 vào R2. “Chạy chương trình” là vòng lặp này quay liên tục. Lưu ý: 3 GHz là tần số XUNG NHỊP danh định — 3 tỉ nhịp đồng hồ mỗi giây — không phải 3 tỉ lệnh xong mỗi giây. Một lệnh có thể tốn nhiều chu kỳ (ví dụ đọc RAM khi cache trượt), còn CPU siêu vô hướng có thể xong vài lệnh trong một chu kỳ; số lệnh/chu kỳ thay đổi theo chương trình.',
+      en: 'Nothing new: fetch at 0x01, PC goes to 0x02, decode, then load 5 into R2. “Running a program” is this loop turning continuously. Note: 3 GHz is the nominal CLOCK frequency — 3 billion clock ticks per second — not 3 billion instructions completed per second. One instruction may take many cycles (e.g. reading RAM on a cache miss), while a superscalar CPU may finish several in one cycle; instructions per cycle vary with the program.',
     },
     2700,
     [
@@ -298,8 +317,8 @@ function buildCycle(): SimStep[] {
     'alu',
     { vi: 'ADD — lần này ALU mới thật sự làm việc', en: 'ADD — now the ALU actually does something' },
     {
-      vi: 'Hai lệnh vừa rồi chỉ chuyển dữ liệu. `ADD` mới là lệnh đưa hai giá trị vào ALU — khối mạch chỉ biết làm cộng, trừ, AND, OR, dịch bit — và lấy kết quả ra. ALU không đọc bộ nhớ, không biết địa chỉ là gì; nó chỉ nhận hai số ở đầu vào và trả một số ở đầu ra.',
-      en: 'The previous two instructions only moved data. `ADD` is the one that feeds two values into the ALU — a block of circuitry that only knows how to add, subtract, AND, OR and shift — and takes the result back. The ALU never reads memory and knows nothing about addresses; it takes two numbers in and produces one out.',
+      vi: 'Hai lệnh vừa rồi chỉ chuyển dữ liệu. `ADD` mới đưa hai giá trị vào ALU (Arithmetic Logic Unit — khối mạch số học/logic: cộng, trừ, AND, OR, dịch bit…) và lấy kết quả ra. Trong mô hình này ALU không tự đọc bộ nhớ: nó nhận hai số ở đầu vào và trả một số ở đầu ra.',
+      en: 'The previous two instructions only moved data. `ADD` feeds two values into the ALU (Arithmetic Logic Unit — the arithmetic/logic circuitry: add, subtract, AND, OR, shift…) and takes the result back. In this model the ALU does not read memory itself: two numbers in, one number out.',
     },
     3100,
     [
@@ -317,8 +336,8 @@ function buildCycle(): SimStep[] {
     'store',
     { vi: 'STORE — và kết quả quay lại bộ nhớ', en: 'STORE — and the result goes back to memory' },
     {
-      vi: 'Ô 0x12 nhận giá trị 12. Chương trình `x = a + b` vừa chạy xong, tốn khoảng mười hai chu kỳ. Điều đáng suy nghĩ: mọi phần mềm bạn từng dùng — trình duyệt, trò chơi, mô hình AI — đều được xây từ đúng bốn loại việc này: chuyển dữ liệu, tính toán, so sánh, và nhảy.',
-      en: 'Cell 0x12 receives 12. The program `x = a + b` has finished, in about twelve cycles. Worth pausing on: every piece of software you have ever used — browsers, games, AI models — is built from exactly these four kinds of work: move data, compute, compare, and jump.',
+      vi: 'Ô 0x12 nhận giá trị 12. Cách đếm trong mô hình: mỗi lệnh 3 bước (fetch · decode · execute), mỗi bước 1 chu kỳ ⇒ 4 lệnh × 3 = 12 chu kỳ; HALT chưa tính (nó chỉ dừng máy, thêm fetch + decode là 14). CPU thật đếm khác hẳn — số chu kỳ mỗi lệnh tuỳ thiết kế và tuỳ bộ nhớ. Phần mềm phức tạp cũng quy về các loại việc cơ bản này: chuyển dữ liệu, tính toán, so sánh và nhảy.',
+      en: 'Cell 0x12 receives 12. How the model counts: 3 steps per instruction (fetch · decode · execute), 1 cycle per step ⇒ 4 instructions × 3 = 12 cycles; HALT is not counted (it just stops; its fetch + decode would make 14). Real CPUs count very differently — cycles per instruction depend on the design and on memory. Complex software still reduces to these basic kinds of work: move data, compute, compare and jump.',
     },
     3000,
     [
@@ -332,13 +351,13 @@ function buildCycle(): SimStep[] {
 
   push(
     'waste',
-    { vi: 'Nhưng cách chạy này lãng phí phần cứng khủng khiếp', en: 'But running this way wastes an enormous amount of hardware' },
+    { vi: 'Nhưng chạy tuần tự để phần cứng nằm chờ', en: 'But running sequentially leaves hardware waiting' },
     {
-      vi: 'Trong lúc ALU đang cộng, khối lấy lệnh nằm không. Trong lúc lấy lệnh, ALU nằm không. Mỗi thời điểm chỉ một phần năm số mạch đang làm việc — bốn phần năm còn lại chờ. Đó là lý do CPU thật không chạy tuần tự thế này; chọn "Đường ống 5 tầng" để xem cách lấp chỗ trống.',
-      en: 'While the ALU adds, the fetch unit idles. While fetching, the ALU idles. At any instant only a fifth of the circuitry is working — the other four fifths wait. That is why real CPUs do not run sequentially like this; pick "5-stage pipeline" to see how the gaps get filled.',
+      vi: 'Trong mô hình tuần tự này, lúc ALU đang cộng thì khối lấy lệnh nằm không; lúc lấy lệnh thì ALU nằm không — mỗi chu kỳ chỉ một khối chức năng bận. Vì vậy hầu hết CPU hiệu năng cao dùng đường ống (cùng nhiều kỹ thuật khác); một số vi điều khiển rất đơn giản vẫn chạy nhiều chu kỳ cho mỗi lệnh. Chọn “Đường ống 5 tầng” để xem cách lấp chỗ trống — và cái giá của nó.',
+      en: 'In this sequential model, while the ALU adds the fetch unit idles, and while fetching the ALU idles — each cycle only one functional block is busy. That is why most high-performance CPUs pipeline (among many other techniques); some very simple microcontrollers still take several cycles per instruction. Pick “5-stage pipeline” to see how the gaps are filled — and what it costs.',
     },
     2900,
-    [out('12 chu kỳ · mỗi lúc chỉ 1/5 phần cứng bận', 'warn')],
+    [out('12 chu kỳ (mô hình) · mỗi lúc chỉ một khối bận', 'warn')],
     { sfx: 'buzz' }
   );
 
@@ -356,11 +375,11 @@ function buildPipeline(): SimStep[] {
     'idea',
     { vi: 'Ý tưởng: chia CPU thành năm tầng làm việc đồng thời', en: 'The idea: split the CPU into five stages working at once' },
     {
-      vi: 'Giống một dây chuyền giặt là: đang sấy mẻ thứ nhất thì đã giặt được mẻ thứ hai. Mỗi tầng phần cứng làm đúng một việc và chuyển kết quả sang tầng kế. Chu kỳ 1 chỉ có tầng IF bận — dây chuyền còn đang được lấp đầy.',
-      en: 'Like a laundry line: while the first load dries, the second is already washing. Each hardware stage does exactly one job and hands its result to the next. In cycle 1 only IF is busy — the line is still filling.',
+      vi: 'Giống dây chuyền giặt là: đang sấy mẻ thứ nhất thì đã giặt mẻ thứ hai. Đây là ống 5 tầng kinh điển trong giáo trình (kiểu MIPS): IF lấy lệnh · ID giải mã và đọc thanh ghi · EX cho ALU tính (hoặc tính địa chỉ) · MEM đọc/ghi bộ nhớ dữ liệu · WB ghi kết quả vào thanh ghi. Mỗi tầng làm đúng một việc rồi chuyển sang tầng kế qua một thanh ghi đệm giữa hai tầng. Chu kỳ 1 chỉ có IF bận — ống đang được lấp đầy.',
+      en: 'Like a laundry line: while the first load dries, the second is already washing. This is the classic textbook 5-stage pipeline (MIPS-style): IF fetch · ID decode and read registers · EX the ALU computes (or forms an address) · MEM read/write data memory · WB write the result to a register. Each stage does one job and hands over through a pipeline register between stages. In cycle 1 only IF is busy — the pipeline is still filling.',
     },
     2700,
-    [lines([2]), stage('if', 's1', 'LOAD R1', 'chu kỳ 1', 'info'), out('chu kỳ 1 · IF: LOAD R1', 'muted')],
+    [lines([2]), ...cyc(1, { if: ['LOAD R1', 'lấy lệnh'] }), out('chu kỳ 1 · IF: LOAD R1', 'muted')],
     { sfx: 'click' }
   );
 
@@ -368,105 +387,124 @@ function buildPipeline(): SimStep[] {
     'fill',
     { vi: 'Chu kỳ 2 và 3 — dây chuyền lấp dần', en: 'Cycles 2 and 3 — the line fills up' },
     {
-      vi: 'Lệnh thứ nhất trôi xuống tầng ID, và ngay lúc đó tầng IF đã lấy lệnh thứ hai. Không tầng nào phải đợi tầng khác xong việc của cả lệnh — mỗi tầng chỉ cần xong PHẦN của mình trong chu kỳ này.',
-      en: 'The first instruction slides down to ID, and at that very moment IF is already fetching the second. No stage waits for another to finish a whole instruction — each only needs to finish ITS part within this cycle.',
+      vi: 'Chu kỳ 2: LOAD R1 trôi xuống ID, IF đã lấy LOAD R2. Chu kỳ 3 (hình): LOAD R1 ở EX tính địa chỉ 0x10, LOAD R2 ở ID, IF lấy ADD. Không tầng nào đợi tầng khác xong CẢ lệnh — mỗi tầng chỉ cần xong PHẦN của mình trong chu kỳ đó.',
+      en: 'Cycle 2: LOAD R1 slides to ID while IF fetches LOAD R2. Cycle 3 (shown): LOAD R1 in EX forms address 0x10, LOAD R2 in ID, IF fetches ADD. No stage waits for a WHOLE instruction to finish — each only finishes ITS part within the cycle.',
     },
     2800,
     [
-      lines([3]),
-      clearStage('if'),
-      stage('id', 's1b', 'LOAD R1', 'giải mã', 'info'),
-      stage('if', 's2', 'LOAD R2', 'chu kỳ 2', 'info'),
+      lines([4]),
+      ...cyc(3, { if: ['ADD', 'lấy lệnh'], id: ['LOAD R2', 'giải mã'], ex: ['LOAD R1', 'tính địa chỉ 0x10'] }),
       out('chu kỳ 2 · IF: LOAD R2 · ID: LOAD R1', 'muted'),
+      out('chu kỳ 3 · IF: ADD · ID: LOAD R2 · EX: LOAD R1', 'muted'),
     ],
     { sfx: 'blip' }
   );
 
   push(
     'full',
-    { vi: 'Chu kỳ 5 — dây chuyền đầy, năm lệnh cùng chạy', en: 'Cycle 5 — the pipeline is full, five instructions in flight' },
+    { vi: 'Chu kỳ 4 — gần đầy; lý tưởng thì mỗi chu kỳ một lệnh xong', en: 'Cycle 4 — nearly full; ideally one instruction completes per cycle' },
     {
-      vi: 'Đây là trạng thái mà đường ống sinh ra để đạt tới: mọi tầng đều bận, năm lệnh khác nhau đang ở năm giai đoạn khác nhau. Mỗi lệnh vẫn tốn năm chu kỳ để đi hết, nhưng cứ mỗi chu kỳ lại có một lệnh HOÀN THÀNH — thông lượng tăng gấp năm mà không cần tăng xung nhịp.',
-      en: 'This is the state the pipeline exists to reach: every stage busy, five different instructions at five different phases. Each instruction still takes five cycles end to end, but one instruction now COMPLETES every cycle — five times the throughput without raising the clock.',
+      vi: 'Bốn lệnh đang ở bốn giai đoạn khác nhau. Đây là lý do có đường ống: NẾU các lệnh không phụ thuộc nhau và ống đã đầy, mỗi chu kỳ có một lệnh rời WB — thông lượng (throughput, số lệnh xong mỗi đơn vị thời gian) lý tưởng là 1 lệnh/chu kỳ. Độ trễ (latency) của MỘT lệnh không giảm: vẫn 5 chu kỳ. So với chính thiết kế này chạy không ống (5 chu kỳ/lệnh), tăng tốc chỉ TIẾN TỚI 5× khi chuỗi lệnh dài, các tầng cân bằng và không có stall; đoạn 5 lệnh ở đây cần ít nhất 5 + 4 = 9 chu kỳ (lấp đầy + xả ống) thay vì 25.',
+      en: 'Four instructions at four different phases. This is why pipelines exist: IF instructions are independent and the pipe is full, one instruction leaves WB every cycle — ideal throughput (instructions finished per unit time) is 1 per cycle. The latency of ONE instruction does not drop: still 5 cycles. Versus this same design without pipelining (5 cycles per instruction), the speed-up only APPROACHES 5× for long instruction streams with balanced stages and no stalls; the 5 instructions here need at least 5 + 4 = 9 cycles (fill + drain) instead of 25.',
     },
-    3200,
+    3400,
     [
-      lines([2, 3, 4, 5, 6]),
-      clearStage('if'),
-      clearStage('id'),
-      stage('if', 'f5', 'HALT', '', 'info'),
-      stage('id', 'f4', 'STORE', '', 'info'),
-      stage('ex', 'f3', 'ADD', 'ALU đang cộng', 'ok'),
-      stage('mem', 'f2', 'LOAD R2', 'đọc 0x11', 'ok'),
-      stage('wb', 'f1', 'LOAD R1', 'ghi R1', 'ok'),
-      out('chu kỳ 5 · cả 5 tầng đều bận', 'ok'),
-      out('thông lượng: 1 lệnh xong mỗi chu kỳ', 'ok'),
+      lines([2, 3, 4, 5]),
+      ...cyc(4, {
+        if: ['STORE', 'lấy lệnh'],
+        id: ['ADD', 'đọc R1, R2'],
+        ex: ['LOAD R2', 'tính địa chỉ 0x11'],
+        mem: ['LOAD R1', 'đọc 0x10'],
+      }),
+      out('chu kỳ 4 · IF: STORE · ID: ADD · EX: LOAD R2 · MEM: LOAD R1', 'info'),
+      out('lý tưởng: 1 lệnh xong/chu kỳ · 5 lệnh ≥ 9 chu kỳ', 'ok'),
     ],
     {
       sfx: 'success',
       teachingNote: {
-        vi: 'Nhấn mạnh: độ trễ MỘT lệnh không giảm (vẫn 5 chu kỳ) — cái tăng là thông lượng.',
-        en: 'Stress: the latency of one instruction does not drop (still 5 cycles) — throughput is what rises.',
+        vi: 'Nhấn mạnh: độ trễ MỘT lệnh không giảm (vẫn 5 chu kỳ) — cái tăng là thông lượng, và chỉ khi không có stall.',
+        en: 'Stress: the latency of one instruction does not drop (still 5 cycles) — throughput is what rises, and only without stalls.',
       },
     }
   );
 
   push(
     'hazard',
-    { vi: 'Nhưng ADD cần R1 mà R1 chưa được ghi xong', en: 'But ADD needs R1, and R1 has not been written yet' },
+    { vi: 'Nhưng ADD cần R1 và R2 — cả hai chưa có trong thanh ghi', en: 'But ADD needs R1 and R2 — neither is in the register file yet' },
     {
-      vi: 'Đây là *data hazard*. Ở chu kỳ 5, lệnh `ADD` đang ở tầng EX và cần giá trị của R1 — nhưng `LOAD R1` mới vừa tới tầng WB, tức là R1 chưa thật sự được cập nhật khi ALU đọc nó. Nếu cứ để vậy, ALU sẽ cộng phải giá trị cũ, và kết quả sai một cách âm thầm.',
-      en: 'This is a *data hazard*. At cycle 5 the `ADD` sits in EX needing R1 — but `LOAD R1` has only just reached WB, so R1 is not actually updated when the ALU reads it. Left alone, the ALU adds a stale value and the result is silently wrong.',
+      vi: 'Đây là *data hazard* loại RAW (đọc sau ghi): lệnh sau cần kết quả của lệnh trước khi kết quả đó chưa sẵn sàng. Ở chu kỳ 4, ADD đang ở ID đọc thanh ghi. R1: LOAD R1 mới ở MEM, dữ liệu đọc xong cuối chu kỳ 4. R2: LOAD R2 còn ở EX (mới tính địa chỉ), dữ liệu chỉ có ở CUỐI MEM chu kỳ 5. Nếu cứ cho ADD vào EX ở chu kỳ 5, ALU sẽ cộng giá trị cũ của R2 — sai âm thầm. Phần cứng phải phát hiện điều này.',
+      en: 'This is a RAW (read-after-write) *data hazard*: a later instruction needs an earlier one’s result before it is ready. In cycle 4, ADD sits in ID reading registers. R1: LOAD R1 is only in MEM; its data arrives at the end of cycle 4. R2: LOAD R2 is still in EX (just forming the address); its data exists only at the END of MEM in cycle 5. Let ADD enter EX in cycle 5 and the ALU adds a stale R2 — silently wrong. The hardware has to detect this.',
     },
-    3200,
+    3300,
     [
-      stage('ex', 'h1', '⚠ ADD cần R1', 'R1 chưa ghi xong', 'err'),
-      out('data hazard: ADD đọc R1 trước khi WB ghi xong', 'err'),
+      { p: 'pipe', op: 'tone', key: 'c4-id', tone: 'err', sub: '⚠ cần R1, R2 — chưa ghi' },
+      { p: 'pipe', op: 'tone', key: 'c4-ex', tone: 'warn', sub: 'R2 có ở cuối MEM (chu kỳ 5)' },
+      { p: 'pipe', op: 'tone', key: 'c4-mem', tone: 'warn', sub: 'R1 có ở cuối chu kỳ 4' },
+      out('RAW hazard: ADD cần R1 (LOAD ở MEM), R2 (LOAD ở EX)', 'err'),
     ],
     { sfx: 'error' }
   );
 
   push(
     'stall',
-    { vi: 'Cách thô: chèn bong bóng, bắt cả đường ống đợi', en: 'The blunt fix: insert a bubble and make the pipeline wait' },
+    { vi: 'Chặn lại: giữ ADD ở ID, chèn bong bóng vào EX', en: 'Interlock: hold ADD in ID, insert a bubble into EX' },
     {
-      vi: 'Phần cứng nhận ra xung đột và nhét vào một chu kỳ rỗng — gọi là *bubble* hay *stall*. Nó đúng, nhưng mỗi bong bóng là một chu kỳ không lệnh nào hoàn thành. Chuỗi lệnh phụ thuộc nhau dày đặc có thể ăn mất phần lớn lợi ích của đường ống.',
-      en: 'The hardware detects the conflict and injects an empty cycle — a *bubble*, or stall. It is correct, but every bubble is a cycle in which nothing completes. A dense chain of dependent instructions can eat most of the pipeline’s benefit.',
+      vi: 'Khối khoá liên động (interlock) GIỮ ADD ở ID và giữ cả STORE ở IF, đồng thời nhét một *bubble* (chu kỳ rỗng, không làm gì) vào EX — gọi là *stall*. Các lệnh ĐI TRƯỚC vẫn chạy tiếp: LOAD R2 sang MEM, LOAD R1 hoàn thành ở WB ngay chu kỳ này. Nghĩa là stall không làm cả ống đứng yên; chỉ khi bong bóng trôi tới WB thì chu kỳ đó mới không có lệnh nào hoàn thành. Nếu KHÔNG có forwarding, ADD phải đợi R2 được ghi ở WB (chu kỳ 6, ghi nửa đầu – đọc nửa sau) ⇒ mất 2 bong bóng.',
+      en: 'The interlock HOLDS ADD in ID and STORE in IF, and injects a *bubble* (an empty, do-nothing slot) into EX — a *stall*. Instructions AHEAD keep moving: LOAD R2 goes to MEM, and LOAD R1 completes in WB this very cycle. So a stall does not freeze the whole pipe; only the cycle in which the bubble reaches WB has no instruction completing. WITHOUT forwarding, ADD must wait for R2 to be written in WB (cycle 6, write first half – read second half) ⇒ 2 bubbles.',
     },
-    3000,
+    3300,
     [
-      clearStage('ex'),
-      stage('ex', 'h2', '— bong bóng —', 'mất 1 chu kỳ', 'warn'),
-      out('chu kỳ 6 · stall: 0 lệnh hoàn thành', 'warn'),
+      ...cyc(5, {
+        if: ['STORE', 'giữ lại', 'warn'],
+        id: ['ADD', 'giữ lại · chờ R2', 'warn'],
+        ex: ['— bong bóng —', 'không làm gì', 'muted'],
+        mem: ['LOAD R2', 'đọc 0x11', 'ok'],
+        wb: ['LOAD R1', 'ghi R1 = 7 · xong', 'ok'],
+      }),
+      out('chu kỳ 5 · ADD + STORE giữ lại · EX: bong bóng', 'warn'),
+      out('LOAD R1 vẫn hoàn thành ở WB', 'ok'),
+      out('không forwarding: cần 2 bong bóng', 'warn'),
     ],
     { sfx: 'buzz' }
   );
 
   push(
     'forward',
-    { vi: 'Cách khéo: chuyển tiếp thẳng kết quả, không qua thanh ghi', en: 'The clever fix: forward the result without going through the register' },
+    { vi: 'Chuyển tiếp (forwarding) — nhưng load-use vẫn tốn 1 chu kỳ', en: 'Forwarding — but load-use still costs 1 cycle' },
     {
-      vi: 'Giá trị của R1 THỰC RA đã tồn tại — nó đang nằm ở đầu ra của tầng trước, chỉ là chưa kịp ghi vào ô thanh ghi. *Forwarding* nối thẳng đầu ra đó về đầu vào ALU. Không cần đợi ai cả, không mất chu kỳ nào, và đây là lý do CPU hiện đại chịu được những chuỗi lệnh phụ thuộc liên tiếp.',
-      en: 'R1’s value ALREADY exists — it is sitting at the previous stage’s output, merely not yet written into the register file. *Forwarding* wires that output straight back to the ALU input. Nobody waits, no cycle is lost, and this is why modern CPUs tolerate long chains of dependent instructions.',
+      vi: '*Forwarding* (bypass) nối thẳng đầu ra của tầng sau về đầu vào ALU, không đợi ghi vào thanh ghi. Ở chu kỳ 6, R2 vừa đọc xong cuối MEM được chuyển từ thanh ghi đệm MEM/WB vào ALU; R1 đã được ghi ở chu kỳ 5. Nhưng forwarding không thể chuyển thứ CHƯA CÓ: dữ liệu của LOAD chỉ xuất hiện ở cuối MEM, nên lệnh ngay sau dùng nó vẫn phải chờ 1 chu kỳ — gọi là *load-use hazard* (Stanford EE108B, bài 9, tr. 35–37). Phụ thuộc giữa hai lệnh ALU liền nhau thì forwarding cho 0 bong bóng. Trình biên dịch có thể chèn một lệnh độc lập giữa LOAD và ADD để lấp chỗ trống. Tổng: 5 lệnh ≈ 10 chu kỳ (lý tưởng 9).',
+      en: '*Forwarding* (bypass) wires a later stage’s output straight back to the ALU input, without waiting for the register write. In cycle 6, R2 — read at the end of MEM — is forwarded from the MEM/WB pipeline register into the ALU; R1 was written in cycle 5. But forwarding cannot pass on what does NOT EXIST yet: a LOAD’s data appears only at the end of MEM, so the very next instruction using it must still wait 1 cycle — a *load-use hazard* (Stanford EE108B, lecture 9, pp. 35–37). Between two back-to-back ALU instructions forwarding gives 0 bubbles. A compiler can schedule an independent instruction between the LOAD and the ADD to fill the slot. Total: 5 instructions ≈ 10 cycles (ideal 9).',
     },
-    3200,
+    3500,
     [
-      clearStage('ex'),
-      stage('ex', 'h3', 'ADD (đã forward)', 'lấy thẳng từ tầng trước', 'ok'),
-      out('chu kỳ 6 · forwarding: không mất chu kỳ nào', 'ok'),
+      ...cyc(6, {
+        if: ['HALT', 'lấy lệnh'],
+        id: ['STORE', 'giải mã'],
+        ex: ['ADD', 'R2 ← chuyển tiếp MEM/WB', 'ok'],
+        mem: ['— bong bóng —', 'trôi tiếp', 'muted'],
+        wb: ['LOAD R2', 'ghi R2 = 5', 'ok'],
+      }),
+      out('chu kỳ 6 · EX: ADD, R2 chuyển tiếp từ MEM/WB', 'ok'),
+      out('load-use: vẫn 1 bong bóng dù có forwarding', 'warn'),
+      out('tổng: 5 lệnh ≈ 10 chu kỳ (lý tưởng 9)', 'info'),
     ],
     { sfx: 'ping' }
   );
 
   push(
     'branch',
-    { vi: 'Và loại xung đột khó nhất: lệnh rẽ nhánh', en: 'And the hardest hazard of all: branches' },
+    { vi: 'Xung đột điều khiển: lệnh rẽ nhánh (ví dụ giả định)', en: 'Control hazards: branches (hypothetical example)' },
     {
-      vi: 'Khi gặp lệnh nhảy có điều kiện, CPU chưa biết lệnh kế tiếp nằm ở đâu cho tới khi điều kiện được tính xong — mà lúc đó tầng IF đã nạp sẵn vài lệnh rồi. Giải pháp thực tế là ĐOÁN: dự đoán nhánh, cứ chạy tiếp theo hướng đoán, và nếu đoán sai thì vứt bỏ những gì đã làm. Đoán đúng thì không mất gì; đoán sai tốn cỡ mười lăm chu kỳ trên CPU hiện đại.',
-      en: 'At a conditional jump the CPU does not know where the next instruction lives until the condition resolves — by which time IF has already fetched several. The practical answer is to GUESS: predict the branch, keep going down the predicted path, and discard the work if the guess was wrong. A correct guess costs nothing; a wrong one costs around fifteen cycles on a modern CPU.',
+      vi: 'Chương trình mẫu KHÔNG có nhánh, nên hãy giả sử ngay sau ADD có `JNZ R3, 0x00` (nhảy về đầu nếu R3 ≠ 0). Tới khi điều kiện được tính, IF đã lấy thêm lệnh ở địa chỉ kế. CPU có thể chờ (stall), hoặc ĐOÁN hướng nhánh, chạy tiếp theo hướng đoán và huỷ các lệnh đã lấy nếu đoán sai. Trong ống 5 tầng của giáo trình, chờ nhánh tốn khoảng 1–3 chu kỳ tuỳ nhánh được quyết ở tầng nào (EE108B bài 10, tr. 20–23). CPU hiện đại ống sâu hơn nên đoán sai tốn nhiều hơn; con số ~15 chu kỳ trong log chỉ là minh hoạ, tuỳ vi kiến trúc.',
+      en: 'The sample program has NO branch, so suppose right after ADD there is `JNZ R3, 0x00` (jump back if R3 ≠ 0). By the time the condition is known, IF has already fetched the next sequential instruction. The CPU can wait (stall), or GUESS the direction, continue down the guessed path and discard the fetched work on a miss. In the textbook 5-stage pipeline, waiting on a branch costs about 1–3 cycles depending on which stage resolves it (EE108B lecture 10, pp. 20–23). Modern, deeper pipelines pay more per miss; the ~15 cycles in the log are illustrative and depend on the microarchitecture.',
     },
-    3200,
-    [out('dự đoán nhánh: đoán đúng ~95% · đoán sai ≈ 15 chu kỳ', 'info')],
+    3300,
+    [
+      out('giả định: JNZ R3, 0x00 ngay sau ADD', 'muted'),
+      out('ống 5 tầng: chờ nhánh ~1–3 chu kỳ', 'info'),
+      out('minh hoạ ống sâu: đoán sai ≈ 15 chu kỳ', 'info'),
+      out('độ chính xác dự đoán: khoảng 85–98% (tuỳ)', 'info'),
+    ],
     { sfx: 'blip' }
   );
 
@@ -474,8 +512,8 @@ function buildPipeline(): SimStep[] {
     'why',
     { vi: 'Vì sao điều này đáng quan tâm khi viết phần mềm', en: 'Why this matters when you write software' },
     {
-      vi: 'Nó giải thích những chuyện tưởng như vô lý ở tầng cao: vì sao duyệt mảng theo thứ tự nhanh hơn nhảy lung tung (dự đoán nạp trước hoạt động tốt), vì sao mảng đã sắp xếp có thể chạy nhanh hơn mảng chưa sắp xếp trên cùng một đoạn mã (dự đoán nhánh đoán đúng liên tục), và vì sao đo hiệu năng bằng cách đếm số dòng lệnh gần như luôn sai.',
-      en: 'It explains things that look absurd at the high level: why iterating an array in order beats jumping around it (prefetch prediction works), why a sorted array can run faster than an unsorted one through identical code (the branch predictor keeps guessing right), and why counting lines of code is an almost always wrong way to estimate performance.',
+      vi: 'Nó giúp giải thích vài hiện tượng ở tầng cao: duyệt mảng theo thứ tự THƯỜNG nhanh hơn nhảy lung tung (bộ nạp trước và cache làm việc tốt); một vòng lặp có nhánh phụ thuộc dữ liệu CÓ THỂ chạy nhanh hơn trên mảng đã sắp xếp vì bộ dự đoán đoán đúng nhiều hơn — nhưng tuỳ workload, trình biên dịch (có thể bỏ nhánh bằng lệnh chọn có điều kiện hoặc vector hoá), phần cứng, và chưa tính chi phí sắp xếp. Và đếm số dòng lệnh thường không đủ để ước lượng hiệu năng — hãy đo.',
+      en: 'It helps explain a few high-level effects: iterating an array in order is USUALLY faster than jumping around (prefetching and caches work well); a loop with a data-dependent branch MAY run faster over a sorted array because the predictor guesses right more often — depending on the workload, the compiler (which may remove the branch with a conditional move or vectorise it), the hardware, and not counting the cost of sorting. And counting lines of code is usually not enough to estimate performance — measure.',
     },
     3100,
     [lines([])],
@@ -491,12 +529,45 @@ export const cpuCycleScenario: Scenario = {
   id: 'cpu-cycle',
   name: { vi: 'CPU — lấy lệnh, giải mã, thực thi', en: 'The CPU — fetch, decode, execute' },
   tagline: {
-    vi: 'CPU chỉ lặp đúng ba việc cho tới khi tắt máy. PC tăng NGAY ở bước lấy lệnh — nên "nhảy" chẳng qua là ghi đè một thanh ghi. Và chạy tuần tự thì bốn phần năm phần cứng luôn nằm không.',
-    en: 'A CPU repeats exactly three steps until you switch it off. PC increments during FETCH — so a "jump" is nothing but overwriting a register. And run sequentially, four fifths of the silicon sits idle.',
+    vi: 'Theo dõi một CPU mô hình lặp lấy lệnh · giải mã · thực thi qua từng chu kỳ, rồi xếp năm lệnh vào đường ống 5 tầng: thông lượng lý tưởng 1 lệnh/chu kỳ, và vì sao LOAD ngay trước ADD vẫn tốn 1 bong bóng dù có forwarding.',
+    en: 'Follow a model CPU through fetch · decode · execute cycle by cycle, then run five instructions through a 5-stage pipeline: ideal throughput of 1 per cycle, and why a LOAD right before an ADD still costs a bubble even with forwarding.',
   },
   icon: Cpu,
   accent: '#f59e0b',
   group: 'computer',
+  keywords: ['cpu', 'fetch decode execute', 'lay lenh', 'giai ma', 'thuc thi', 'PC', 'IR', 'ALU', 'thanh ghi', 'register', 'pipeline', 'duong ong', 'hazard', 'stall', 'bubble', 'forwarding', 'load-use', 'branch prediction', 'du doan nhanh', 'CEA201'],
+  flowLabels: {
+    INTERNAL: { vi: 'Bước trong CPU', en: 'Step inside the CPU' },
+  },
+  references: [
+    {
+      title: 'Stanford EE108B (Winter 2008) — Lecture 9: Pipeline Hazards (C. Kozyrakis)',
+      url: 'https://web.stanford.edu/class/archive/ee/ee108b/ee108b.1082/handouts/lect.09.PipelinedHazards.pdf',
+      kind: 'learn',
+      note: {
+        vi: 'Trang 33–35: load-use cần stall dù có forwarding (“1 cycle load-to-ALU delay”); trang 36–37: hình stall phần cứng.',
+        en: 'Pages 33–35: load-use needs a stall even with forwarding (“1 cycle load-to-ALU delay”); pages 36–37: hardware stall diagram.',
+      },
+    },
+    {
+      title: 'Stanford EE108B (Winter 2008) — Lecture 10: Pipeline Hazards 2',
+      url: 'https://web.stanford.edu/class/archive/ee/ee108b/ee108b.1082/handouts/lect.10.PipelineHazards2.pdf',
+      kind: 'learn',
+      note: {
+        vi: 'Trang 20–23: xử lý nhánh (stall ~3 chu kỳ, dời quyết định lên ID còn 1, dự đoán); trang 38: dự đoán nhánh đúng khoảng 85–98%.',
+        en: 'Pages 20–23: branch handling (stall ~3 cycles, resolve in ID for 1, prediction); page 38: branch prediction accuracy 85–98%.',
+      },
+    },
+    {
+      title: 'Stanford EE108B (Winter 2008) — Lecture 8: Pipelined Processor',
+      url: 'https://web.stanford.edu/class/archive/ee/ee108b/ee108b.1082/handouts/lect.08.PipelinedProcessor.pdf',
+      kind: 'learn',
+      note: {
+        vi: 'Trang 29: pipeline không giảm độ trễ một lệnh; tăng tốc tiềm năng = số tầng, bị giảm bởi tầng chậm nhất, lấp đầy/xả ống.',
+        en: 'Page 29: pipelining does not cut single-task latency; potential speed-up = number of stages, reduced by the slowest stage and fill/drain.',
+      },
+    },
+  ],
   lesson: {
     course: 'computer-organization-and-architecture',
     subject: 'CEA201',
@@ -518,14 +589,14 @@ export const cpuCycleScenario: Scenario = {
           label: 'Tuần tự từng lệnh',
           fullLabel: 'Một lệnh đi trọn ba bước',
           color: '#f59e0b',
-          hint: { vi: '12 chu kỳ, 1/5 phần cứng bận', en: '12 cycles, a fifth of the silicon busy' },
+          hint: { vi: '12 chu kỳ (mô hình 3 bước/lệnh)', en: '12 cycles (3-step model)' },
         },
         {
           value: 'pipeline',
           label: 'Đường ống 5 tầng',
           fullLabel: 'Năm lệnh cùng chạy + hazard',
           color: '#a78bfa',
-          hint: { vi: '1 lệnh xong mỗi chu kỳ', en: 'one instruction completes per cycle' },
+          hint: { vi: 'lý tưởng 1 lệnh/chu kỳ · có stall', en: 'ideal 1 per cycle · with stalls' },
         },
       ],
     },

@@ -9,9 +9,12 @@
  *   cổng logic  → AND, OR, XOR, NOT dựng từ vài transistor
  *   bộ cộng     → dựng từ vài cổng, và cộng được số nhiều bit
  *
- * Điểm đáng nhấn: KHÔNG có mạch nào "biết đếm". Bộ cộng chỉ là một bảng chân
- * trị được nối dây lại. Toàn bộ số học của máy tính nằm trên nhận xét rằng
- * cộng hai bit cho ra tổng đúng bằng XOR, và nhớ đúng bằng AND.
+ * Điểm đáng nhấn: bộ cộng là mạch TỔ HỢP — đầu ra chỉ phụ thuộc đầu vào hiện
+ * tại, nó là một bảng chân trị được nối dây lại (khác mạch TUẦN TỰ như bộ đếm,
+ * có lưu trạng thái). Phép cộng nhị phân dựng từ nhận xét: cộng hai bit (chưa
+ * có nhớ vào) cho tổng đúng bằng XOR, và nhớ đúng bằng AND.
+ * Rà soát 21/12/2026 theo MIT OCW 6.004 Spring 2017 (c2 digital abstraction,
+ * c8 ripple-carry Θ(N) · carry-lookahead Θ(log N)).
  */
 
 import { CircuitBoard } from 'lucide-react';
@@ -19,7 +22,7 @@ import type { PanelOp, PanelSpec } from '../panels';
 import type { I18nText, Scenario, ScenarioOptions, SimStep } from '../types';
 
 const GATE_CODE = [
-  '// Ba cổng đủ dựng mọi thứ',
+  '// Ba cổng dùng trong bài (cùng với NOT)',
   'AND(a,b)  → 1 chỉ khi cả hai là 1',
   'OR (a,b)  → 1 khi ít nhất một là 1',
   'XOR(a,b)  → 1 khi hai bit KHÁC nhau',
@@ -38,8 +41,9 @@ const ADD_CODE = [
   ' ─────────',
   '   1 0 0 1     (9)',
   '',
-  '// mỗi cột = một bộ cộng đầy đủ',
-  '// nhớ của cột này là đầu vào cột sau',
+  '// trọng số bit: 8 4 2 1 → 0110 = 4+2 = 6',
+  '// mỗi cột = một bộ cộng đầy đủ (a, b, cin)',
+  '// cout của cột này là cin của cột bên trái',
 ];
 
 const panels = (opts: ScenarioOptions): PanelSpec[] => [
@@ -58,16 +62,25 @@ const panels = (opts: ScenarioOptions): PanelSpec[] => [
     id: 'truth',
     kind: 'table',
     title: { vi: 'Bảng chân trị', en: 'Truth table' },
-    hint: { vi: 'toàn bộ "trí tuệ" của mạch nằm ở đây', en: 'all the circuit’s "intelligence" is here' },
+    hint:
+      opts.view === 'adder'
+        ? { vi: 'mỗi hàng = một cột của phép cộng', en: 'one row per column of the sum' }
+        : { vi: 'mọi tổ hợp đầu vào → đầu ra', en: 'every input combination → output' },
     x: 0,
     y: 284,
     w: 470,
     h: 276,
     accent: '#a78bfa',
-    columns: [
-      { key: 'i', label: 'a  b', flex: 0.8 },
-      { key: 'o', label: 'ra', flex: 1.2 },
-    ],
+    columns:
+      opts.view === 'adder'
+        ? [
+            { key: 'i', label: 'cột · a b cin', flex: 1.1 },
+            { key: 'o', label: 'tổng · cout', flex: 0.9 },
+          ]
+        : [
+            { key: 'i', label: 'a  b', flex: 0.8 },
+            { key: 'o', label: 'ra', flex: 1.2 },
+          ],
   },
   {
     id: 'circuit',
@@ -142,20 +155,20 @@ function buildGates(): SimStep[] {
     'switch',
     { vi: 'Dưới cùng chỉ có công tắc', en: 'At the very bottom there are only switches' },
     {
-      vi: 'Một transistor là công tắc điều khiển bằng điện: đưa điện áp vào chân điều khiển thì nó cho dòng đi qua, không thì chặn. Có điện = 1, không điện = 0. Toàn bộ máy tính được dựng từ hàng tỉ công tắc như vậy — không có gì huyền bí hơn thế ở tầng dưới cùng.',
-      en: 'A transistor is an electrically controlled switch: apply voltage to the gate and current flows, otherwise it blocks. Voltage present = 1, absent = 0. The entire computer is built from billions of such switches — there is nothing more mysterious than that at the bottom.',
+      vi: 'BIT là một chữ số nhị phân: chỉ có 0 hoặc 1. Trong mạch số, bit được mã hoá bằng MỨC ĐIỆN ÁP (không phải “có dòng hay không”): điện áp dưới một ngưỡng thấp đọc là 0, trên một ngưỡng cao đọc là 1, khoảng giữa bị cấm để nhiễu nhỏ không làm đổi bit. Đó là quy ước “logic dương” thường gặp; ngưỡng cụ thể tuỳ công nghệ. Transistor (MOSFET) đóng vai công tắc điều khiển bằng điện áp ở chân cổng: đủ áp thì dẫn, không thì ngắt. Máy tính dựng từ hàng tỉ công tắc như vậy.',
+      en: 'A BIT is a binary digit: only 0 or 1. Digital circuits encode a bit as a VOLTAGE LEVEL (not “current or no current”): below a low threshold reads as 0, above a high threshold reads as 1, and the band in between is forbidden so small noise cannot flip a bit. That is the common “positive logic” convention; exact thresholds depend on the technology. A transistor (MOSFET) acts as a switch controlled by the voltage on its gate: enough voltage and it conducts, otherwise it is off. Computers are built from billions of such switches.',
     },
     2600,
-    [lines([1]), sig('in', 'i0', 'điện áp', 'có = 1 · không = 0', 'muted'), out('transistor = công tắc điều khiển bằng điện', 'muted')],
+    [lines([1]), sig('in', 'i0', 'mức điện áp', 'thấp = 0 · cao = 1', 'muted'), out('transistor = công tắc điều khiển bằng điện áp', 'muted')],
     { sfx: 'click' }
   );
 
   push(
     'and',
-    { vi: 'AND — nối tiếp hai công tắc', en: 'AND — two switches in series' },
+    { vi: 'AND — hình dung bằng hai công tắc nối tiếp', en: 'AND — pictured as two switches in series' },
     {
-      vi: 'Đặt hai công tắc nối tiếp nhau thì dòng chỉ qua được khi CẢ HAI cùng đóng. Đó chính xác là phép AND, và bảng chân trị của nó chỉ có một dòng cho ra 1. Không cần lập trình gì — hành vi này là hệ quả trực tiếp của cách nối dây.',
-      en: 'Wire two switches in series and current flows only when BOTH are closed. That is exactly AND, and its truth table has just one row producing 1. Nothing was programmed — the behaviour follows directly from how the wires are arranged.',
+      vi: 'BẢNG CHÂN TRỊ liệt kê mọi tổ hợp đầu vào và đầu ra tương ứng — với 2 đầu vào là 4 hàng. Hình dung: hai công tắc nối tiếp (đóng = cho qua), đèn ở đầu ra chỉ sáng khi CẢ HAI cùng đóng — đúng phép AND, chỉ một hàng ra 1. Đây là ẩn dụ để nhớ; trong chip CMOS thật, AND thường dựng bằng NAND (nhánh transistor nối tiếp + song song) rồi thêm một cổng NOT. Không cần lập trình gì — hành vi đến từ cách nối dây.',
+      en: 'A TRUTH TABLE lists every input combination and its output — 4 rows for 2 inputs. Picture two switches in series (closed = pass): the lamp at the output lights only when BOTH are closed — exactly AND, with a single row giving 1. This is a memory aid; in a real CMOS chip AND is usually built as a NAND (series + parallel transistor branches) followed by a NOT. Nothing is programmed — the behaviour comes from the wiring.',
     },
     2900,
     [
@@ -164,7 +177,7 @@ function buildGates(): SimStep[] {
       trow('a2', '0  1', '0', 'muted'),
       trow('a3', '1  0', '0', 'muted'),
       trow('a4', '1  1', '1  ← chỉ dòng này', 'ok'),
-      sig('gate', 'g1', 'AND', 'hai công tắc nối tiếp', 'info'),
+      sig('gate', 'g1', 'AND', 'ẩn dụ: 2 công tắc nối tiếp', 'info'),
       out('AND: chỉ 1 khi cả hai là 1', 'info'),
     ],
     { sfx: 'blip' }
@@ -193,14 +206,20 @@ function buildGates(): SimStep[] {
 
   push(
     'insight',
-    { vi: 'Nhận xét làm nên toàn bộ số học của máy tính', en: 'The observation that gives computers arithmetic' },
+    { vi: 'Nhận xét làm nên phép cộng nhị phân', en: 'The observation behind binary addition' },
     {
-      vi: 'Viết ra bảng cộng hai bit: 0+0=0, 0+1=1, 1+0=1, 1+1=10 (tức tổng 0 nhớ 1). Bây giờ so cột tổng với bảng XOR — trùng khít. So cột nhớ với bảng AND — cũng trùng khít. Nghĩa là bạn không cần phát minh ra "mạch biết cộng": chỉ cần nối một XOR và một AND lại.',
-      en: 'Write out the two-bit addition table: 0+0=0, 0+1=1, 1+0=1, 1+1=10 (sum 0, carry 1). Now compare the sum column with the XOR table — identical. Compare the carry column with AND — also identical. So you never need to invent an "adding circuit": just wire one XOR and one AND together.',
+      vi: 'Bảng cộng hai bit (chưa có số nhớ từ cột trước): 0+0=0, 0+1=1, 1+0=1, 1+1=10 (tức tổng 0, NHỚ 1 sang cột kế). So cột tổng với bảng XOR — trùng khít. So cột nhớ với bảng AND — cũng trùng khít. Vậy chỉ cần đặt một XOR và một AND SONG SONG, cùng nhận chung hai đầu vào a, b (không nối tiếp nhau). Lưu ý: điều này chỉ đủ khi cộng HAI bit; cột có thêm nhớ vào thì cần mạch lớn hơn (bước sau).',
+      en: 'The two-bit addition table (no carry coming in yet): 0+0=0, 0+1=1, 1+0=1, 1+1=10 (sum 0, CARRY 1 into the next column). Compare the sum column with XOR — identical. Compare the carry column with AND — also identical. So you just place one XOR and one AND IN PARALLEL, both fed the same inputs a and b (not chained). Note: this only covers adding TWO bits; a column that also receives a carry needs a bigger circuit (next step).',
     },
     3200,
     [
       lines([6, 7, 8, 9]),
+      wipeTruth(),
+      trow('h1', '0  0', 'tổng 0 · nhớ 0', 'muted'),
+      trow('h2', '0  1', 'tổng 1 · nhớ 0', 'ok'),
+      trow('h3', '1  0', 'tổng 1 · nhớ 0', 'ok'),
+      trow('h4', '1  1', 'tổng 0 · nhớ 1', 'warn'),
+      sig('gate', 'g3', 'XOR ∥ AND', 'song song · chung a, b', 'info'),
       sig('sum', 's1', 'tổng = XOR(a,b)', '', 'ok'),
       sig('sum', 's2', 'nhớ = AND(a,b)', '', 'ok'),
       out('bảng cộng = XOR (tổng) + AND (nhớ)', 'ok'),
@@ -208,8 +227,8 @@ function buildGates(): SimStep[] {
     {
       sfx: 'success',
       teachingNote: {
-        vi: 'Đây là khoảnh khắc của cả bài: không có mạch nào "biết đếm", chỉ có bảng chân trị được nối dây.',
-        en: 'This is the moment: no circuit "knows how to count" — there is only a truth table wired up.',
+        vi: 'Khoảnh khắc của cả bài: mạch cộng không “hiểu” số — nó là bảng chân trị được nối dây (mạch tổ hợp). Bộ đếm thì khác: là mạch tuần tự, có lưu trạng thái.',
+        en: 'The key moment: the adder does not “understand” numbers — it is a truth table in wiring (combinational logic). A counter is different: sequential logic that stores state.',
       },
     }
   );
@@ -218,11 +237,11 @@ function buildGates(): SimStep[] {
     'half',
     { vi: 'Ghép lại: bộ cộng bán phần', en: 'Put them together: a half adder' },
     {
-      vi: 'Một XOR cho tổng, một AND cho nhớ — thế là có mạch cộng được hai bit. Gọi là "bán phần" vì nó chưa nhận được số nhớ từ cột trước; thêm khả năng đó thì thành bộ cộng đầy đủ, và bốn cái ghép lại là cộng được số 4 bit. Chọn "Bộ cộng 4 bit" để xem chúng nối với nhau ra sao.',
-      en: 'One XOR for the sum, one AND for the carry — and you have a circuit that adds two bits. It is called "half" because it cannot accept a carry from the previous column; add that and it becomes a full adder, and four of those chained together add 4-bit numbers. Pick "4-bit adder" to see how they connect.',
+      vi: 'Một XOR cho tổng, một AND cho nhớ — đó là BỘ CỘNG BÁN PHẦN (half adder): cộng được hai bit. “Bán phần” vì nó không có đầu vào cho số nhớ từ cột trước. BỘ CỘNG ĐẦY ĐỦ (full adder) nhận ba bit a, b, cin (nhớ vào) và cho tổng + cout (nhớ ra); một cách dựng phổ biến là 2 XOR, 2 AND, 1 OR. Bốn bộ đầy đủ nối chuỗi cộng được số 4 bit — chọn “Bộ cộng 4 bit” để xem.',
+      en: 'One XOR for the sum, one AND for the carry — that is a HALF ADDER: it adds two bits. “Half” because it has no input for a carry from the previous column. A FULL ADDER takes three bits a, b, cin (carry in) and outputs sum + cout (carry out); a common build is 2 XOR, 2 AND, 1 OR. Chain four full adders and you add 4-bit numbers — pick “4-bit adder” to see it.',
     },
     2900,
-    [out('bộ cộng bán phần = 1 XOR + 1 AND', 'ok')],
+    [out('bán phần = 1 XOR + 1 AND · đầy đủ: thêm cin', 'ok')],
     { sfx: 'lock' }
   );
 
@@ -238,13 +257,12 @@ function buildAdder(): SimStep[] {
     'setup',
     { vi: 'Cộng 0110 với 0011 — làm y như cộng tay', en: 'Add 0110 to 0011 — exactly like adding on paper' },
     {
-      vi: 'Bốn cột, mỗi cột một bộ cộng đầy đủ. Mỗi bộ nhận ba đầu vào: bit của số thứ nhất, bit của số thứ hai, và số nhớ từ cột bên phải. Nó trả về hai đầu ra: bit tổng của cột này, và số nhớ chuyển sang cột bên trái.',
-      en: 'Four columns, one full adder each. Each takes three inputs: a bit from the first number, a bit from the second, and the carry from the column to its right. It produces two outputs: this column’s sum bit, and a carry into the column on its left.',
+      vi: 'Mỗi vị trí bit có TRỌNG SỐ là lũy thừa của 2: từ phải sang trái 1, 2, 4, 8. Nên 0110 = 4 + 2 = 6 và 0011 = 2 + 1 = 3. Bốn cột, mỗi cột một bộ cộng đầy đủ nhận ba đầu vào: bit a, bit b và cin (nhớ vào, từ cột bên phải; cột 0 có cin = 0). Nó trả về bit tổng của cột này và cout (nhớ ra) sang cột bên trái. Bảng chân trị sẽ ghi từng cột một.',
+      en: 'Each bit position has a WEIGHT that is a power of 2: right to left 1, 2, 4, 8. So 0110 = 4 + 2 = 6 and 0011 = 2 + 1 = 3. Four columns, one full adder each, with three inputs: bit a, bit b and cin (carry in, from the column to the right; column 0 has cin = 0). It outputs this column’s sum bit and cout (carry out) to the column on its left. The truth table will log each column in turn.',
     },
     2700,
     [
-      lines([3, 4, 5, 6]),
-      trow('r1', 'a b nhớ', 'tổng · nhớ ra', 'muted'),
+      lines([3, 4, 5, 6, 8]),
       out('0110 (6) + 0011 (3)', 'info'),
     ],
     { sfx: 'click' }
@@ -258,7 +276,7 @@ function buildAdder(): SimStep[] {
       en: 'XOR(0,1) gives sum 1, AND(0,1) gives carry 0. This column is done, and since it produces no carry the next column is unaffected.',
     },
     2600,
-    [sig('c0', 'p0', '0 + 1 = 1', 'nhớ ra: 0', 'ok'), out('cột 0 → tổng 1 · nhớ 0', 'ok')],
+    [trow('k0', 'cột 0 · 0 1 0', '1 · 0', 'ok'), sig('c0', 'p0', '0 + 1 = 1', 'nhớ ra: 0', 'ok'), out('cột 0 → tổng 1 · nhớ 0', 'ok')],
     { sfx: 'blip' }
   );
 
@@ -270,7 +288,7 @@ function buildAdder(): SimStep[] {
       en: 'This is where a carry is born. XOR(1,1) = 0 so the sum bit is 0; AND(1,1) = 1 so there is a carry. That carry travels into column 2 and becomes the third input of the adder there.',
     },
     2800,
-    [sig('c1', 'p1', '1 + 1 = 0', 'nhớ ra: 1  →', 'warn'), out('cột 1 → tổng 0 · nhớ 1 sang cột 2', 'warn')],
+    [trow('k1', 'cột 1 · 1 1 0', '0 · 1', 'warn'), sig('c1', 'p1', '1 + 1 = 0', 'nhớ ra: 1  →', 'warn'), out('cột 1 → tổng 0 · nhớ 1 sang cột 2', 'warn')],
     { sfx: 'ping' }
   );
 
@@ -282,7 +300,7 @@ function buildAdder(): SimStep[] {
       en: 'This adder must sum three bits, not two — that is precisely what makes a full adder full. 1 + 0 + 1 = 10, so the sum is 0 and another carry is produced. The carry chain keeps propagating leftward.',
     },
     2800,
-    [sig('c2', 'p2', '1 + 0 + 1 = 0', 'nhớ ra: 1  →', 'warn'), out('cột 2 → tổng 0 · nhớ 1 sang cột 3', 'warn')],
+    [trow('k2', 'cột 2 · 1 0 1', '0 · 1', 'warn'), sig('c2', 'p2', '1 + 0 + 1 = 0', 'nhớ ra: 1  →', 'warn'), out('cột 2 → tổng 0 · nhớ 1 sang cột 3', 'warn')],
     { sfx: 'ping' }
   );
 
@@ -290,23 +308,23 @@ function buildAdder(): SimStep[] {
     'col3',
     { vi: 'Cột 3: 0 + 0 + nhớ 1 = 1 → kết quả 1001 = 9', en: 'Column 3: 0 + 0 + carry 1 = 1 → result 1001 = 9' },
     {
-      vi: 'Cột cuối nhận số nhớ và cho ra 1. Ghép bốn bit tổng lại: 1001, đúng bằng 9. Toàn bộ phép tính được thực hiện bởi tám cổng logic nối dây cố định — không có phần mềm, không có bước nào "suy nghĩ".',
-      en: 'The last column takes the carry and yields 1. Assemble the four sum bits: 1001, which is 9. The whole calculation was performed by eight logic gates in fixed wiring — no software, no step that "thinks".',
+      vi: 'Cột cuối nhận số nhớ và cho ra 1, nhớ ra 0. Ghép bốn bit tổng: 1001 = 8 + 1 = 9. Phép tính do bốn bộ cộng đầy đủ nối dây cố định thực hiện (với cách dựng 5 cổng/bộ là 20 cổng) — không có phần mềm nào chạy ở tầng này.',
+      en: 'The last column takes the carry and yields 1, carry out 0. Assemble the four sum bits: 1001 = 8 + 1 = 9. The work was done by four full adders in fixed wiring (20 gates with the 5-gate build) — no software runs at this level.',
     },
     3000,
-    [sig('c3', 'p3', '0 + 0 + 1 = 1', 'xong', 'ok'), out('kết quả: 1001 = 9  ✅', 'ok')],
+    [trow('k3', 'cột 3 · 0 0 1', '1 · 0', 'ok'), sig('c3', 'p3', '0 + 0 + 1 = 1', 'xong', 'ok'), out('kết quả: 1001 = 9  ✅', 'ok')],
     { sfx: 'success' }
   );
 
   push(
     'ripple',
-    { vi: 'Và vì sao cách này chậm khi số có nhiều bit', en: 'And why this gets slow for wide numbers' },
+    { vi: 'Vì sao bộ cộng “nhớ lan” chậm dần khi số nhiều bit', en: 'Why a ripple-carry adder slows down as numbers widen' },
     {
-      vi: 'Cột 3 không thể tính xong trước khi cột 2 cho ra số nhớ, mà cột 2 lại đợi cột 1. Số nhớ phải LAN qua từng cột theo thứ tự — với 64 bit là 64 chặng nối tiếp, và độ trễ đó đặt trần cho xung nhịp CPU. Vì thế CPU thật dùng mạch tính trước số nhớ, tốn nhiều cổng hơn hẳn nhưng cho ra kết quả gần như tức thì.',
-      en: 'Column 3 cannot finish before column 2 produces its carry, and column 2 waits on column 1. The carry must RIPPLE through every column in order — 64 sequential hops for 64-bit numbers, and that delay caps the CPU clock. Which is why real CPUs use carry-lookahead circuits: far more gates, but the answer arrives almost at once.',
+      vi: 'Mỗi cổng cần một khoảng thời gian hữu hạn để đầu ra ổn định (độ trễ lan truyền). Các phần không phụ thuộc nhau, như XOR(a,b) của mọi cột, tính SONG SONG được; nhưng ĐƯỜNG XẤU NHẤT là chuỗi nhớ: cột 3 phải đợi cin từ cột 2, cột 2 đợi cột 1. Trong bộ cộng nhớ lan (ripple-carry) N bit, trễ ≈ (N−1) × trễ cin→cout + trễ bit tổng cuối, tức tăng tuyến tính Θ(N) — với 64 bit là ~63 chặng. Trễ này có thể nằm trên ĐƯỜNG TỚI HẠN quyết định xung nhịp, tuỳ thiết kế. Bộ cộng nhìn trước số nhớ / prefix (carry-lookahead, Kogge-Stone…) tốn nhiều cổng hơn để giảm trễ xuống cỡ Θ(log N) — nhanh hơn nhiều, nhưng vẫn không tức thì.',
+      en: 'Every gate needs a finite time for its output to settle (propagation delay). Independent parts, such as XOR(a,b) in every column, can be computed IN PARALLEL; but the WORST-CASE PATH is the carry chain: column 3 waits for cin from column 2, which waits for column 1. In an N-bit ripple-carry adder the delay ≈ (N−1) × the cin→cout delay + the final sum bit, i.e. it grows linearly, Θ(N) — about 63 hops for 64 bits. This delay may sit on the CRITICAL PATH that sets the clock, depending on the design. Lookahead / prefix adders (carry-lookahead, Kogge-Stone…) spend more gates to cut the delay to roughly Θ(log N) — much faster, but still not instant.',
     },
     3100,
-    [lines([8, 9]), out('nhớ lan nối tiếp · 64 bit = 64 chặng → giới hạn xung nhịp', 'warn')],
+    [lines([9, 10]), out('nhớ lan: trễ Θ(N) · 64 bit ≈ 63 chặng cin→cout', 'warn'), out('lookahead / prefix: ≈ Θ(log N), tốn thêm cổng', 'info')],
     { sfx: 'lock' }
   );
 
@@ -317,12 +335,55 @@ export const logicGatesScenario: Scenario = {
   id: 'logic-gates',
   name: { vi: 'Cổng logic — làm sao transistor biết cộng', en: 'Logic gates — how transistors learn to add' },
   tagline: {
-    vi: 'Không có mạch nào "biết đếm". Cộng hai bit cho tổng đúng bằng XOR và nhớ đúng bằng AND — toàn bộ số học của máy tính dựng trên nhận xét đó, cộng với việc nối dây lại.',
-    en: 'No circuit "knows how to count". Adding two bits gives a sum identical to XOR and a carry identical to AND — all of computer arithmetic rests on that observation plus some wiring.',
+    vi: 'Cộng hai bit cho tổng đúng bằng XOR và nhớ đúng bằng AND. Từ nhận xét đó, nối dây thành bộ cộng bán phần, bộ cộng đầy đủ rồi bộ cộng 4 bit — và thấy vì sao số nhớ lan làm bộ cộng chậm dần.',
+    en: 'Adding two bits gives a sum identical to XOR and a carry identical to AND. From there, wire up a half adder, a full adder and a 4-bit adder — and see why the rippling carry slows the adder down.',
   },
   icon: CircuitBoard,
   accent: '#a78bfa',
   group: 'computer',
+  keywords: ['cong logic', 'logic gate', 'AND', 'OR', 'XOR', 'NOT', 'NAND', 'bang chan tri', 'truth table', 'bo cong', 'half adder', 'full adder', 'ripple carry', 'carry lookahead', 'nhi phan', 'binary', 'CEA201', 'CSI104'],
+  // Mọi bước là tín hiệu trong mạch — không có HTTP ở đây.
+  flowLabels: {
+    INTERNAL: { vi: 'Tín hiệu trong mạch', en: 'Signal in the circuit' },
+  },
+  references: [
+    {
+      title: 'MIT OCW 6.004 Computation Structures (Spring 2017) — 8.1 Annotated Slides',
+      url: 'https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/#7',
+      kind: 'learn',
+      note: {
+        vi: 'Đường nhớ xấu nhất của ripple-carry: trễ (N−1)·t(cin→cout) + bit tổng cuối, Θ(N); carry-select / lookahead Θ(log N).',
+        en: 'Ripple-carry worst path: (N−1)·t(cin→cout) + final sum bit, Θ(N); carry-select / lookahead Θ(log N).',
+      },
+    },
+    {
+      title: 'MIT OCW 6.004 (Spring 2017) — 2.1 The Digital Abstraction',
+      url: 'https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s1/',
+      kind: 'learn',
+      note: {
+        vi: 'Bit = mức điện áp: ≤ V_L là 0, ≥ V_H là 1, khoảng giữa là vùng cấm; biên nhiễu.',
+        en: 'Bits as voltage levels: ≤ V_L is 0, ≥ V_H is 1, forbidden zone in between; noise margins.',
+      },
+    },
+    {
+      title: 'MIT OCW 6.004 (Spring 2017) — 3.1 CMOS',
+      url: 'https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/',
+      kind: 'learn',
+      note: {
+        vi: 'MOSFET là công tắc điều khiển bằng điện áp; cổng CMOS đơn chỉ làm hàm đảo (NAND), nên AND = NAND + NOT.',
+        en: 'MOSFET as a voltage-controlled switch; a single CMOS gate is inverting (NAND), so AND = NAND + NOT.',
+      },
+    },
+    {
+      title: 'Nand2Tetris — Projects 1–2: Boolean Logic, Boolean Arithmetic',
+      url: 'https://www.nand2tetris.org/course',
+      kind: 'learn',
+      note: {
+        vi: 'Tự dựng cổng rồi half/full adder từ NAND, có trình mô phỏng.',
+        en: 'Build gates, then half/full adders, from NAND in a simulator.',
+      },
+    },
+  ],
   lesson: {
     course: 'computer-organization-and-architecture',
     subject: 'CEA201',

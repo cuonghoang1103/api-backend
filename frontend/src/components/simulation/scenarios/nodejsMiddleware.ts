@@ -20,11 +20,15 @@ import type { I18nText, Scenario, ScenarioOptions, SimStep } from '../types';
 const OK_CODE = [
   "app.use((req, res, next) => { log('1. logger'); next(); });",
   "app.use(express.json());",
-  "app.use('/api', (req, res, next) => { log('2. /api/*'); next(); });",
+  "app.use('/api', (req, res, next) => {",
+  "  log('2. /api/*');",
+  '  req.user = verify(req);  // giả định: { id: 7 }',
+  '  next();',
+  '});',
   '',
   "app.get('/api/notes',",
   "  (req, res, next) => { log('3. route-level'); next(); },",
-  "  (req, res)       => { log('4. handler'); res.json({ ok: true }); });",
+  "  (req, res) => { log('4. handler'); res.json({ ok: true }); });",
   '',
   "app.use((req, res, next) => { log('X. sau routes'); next(); });",
   'app.use(notFound);',
@@ -47,15 +51,19 @@ const ERR_CODE = [
   "app.use((req, res, next) => { log('1. logger'); next(); });",
   "app.use(express.json());",
   '',
-  "app.get('/api/notes', (req, res, next) => {",
-  '  const err = new Error(&#39;Note not found&#39;);',
+  "app.get('/api/notes/:id', async (req, res, next) => {",
+  '  const note = await db.note.find(req.params.id);',
+  '  if (note) return res.json(note);',
+  '  const err = new Error("Note not found");',
   '  err.status = 404;',
-  '  next(err);            // nhảy THẲNG tới error handler',
+  '  next(err);         // tới error handler kế tiếp',
   '});',
   '',
   'app.use(notFound);       // BỊ BỎ QUA',
   'app.use((err, req, res, next) => {   // BỐN tham số',
-  '  res.status(err.status || 500).json({ error: err.message });',
+  '  const status = err.status || 500;',
+  '  const msg = status < 500 ? err.message : "Lỗi server";',
+  '  res.status(status).json({ error: msg });',
   '});',
 ];
 
@@ -63,7 +71,7 @@ const ERR_CODE = [
 
 const CHAIN_LANES = [
   { id: 'logger', label: '1 · logger', sub: { vi: 'app.use — mọi request', en: 'app.use — every request' }, accent: '#7f92b4' },
-  { id: 'json', label: '2 · express.json()', sub: { vi: 'điền req.body', en: 'fills req.body' }, accent: '#7f92b4' },
+  { id: 'json', label: '2 · express.json()', sub: { vi: 'điền req.body nếu có JSON', en: 'fills req.body if JSON is sent' }, accent: '#7f92b4' },
   { id: 'api', label: "3 · app.use('/api')", sub: { vi: 'chỉ dưới /api', en: 'only under /api' }, accent: '#38bdf8' },
   { id: 'route', label: '4 · route-level', sub: { vi: 'chỉ route này', en: 'this route only' }, accent: '#38bdf8' },
   { id: 'handler', label: '5 · handler', sub: { vi: 'res.json — dây DỪNG', en: 'res.json — the chain STOPS' }, accent: '#34d399' },
@@ -158,8 +166,8 @@ function buildOk(): SimStep[] {
     'arrive',
     { vi: 'GET /api/notes tới nơi', en: 'GET /api/notes arrives' },
     {
-      vi: 'Express không "tìm route" trước. Nó đưa request vào ĐẦU dây chuyền và để từng mắt xích quyết định có đi tiếp hay không. Thứ tự khai báo trong file chính là thứ tự chạy — không có gì bí ẩn ở đây.',
-      en: 'Express does not "find the route" first. It drops the request at the START of the chain and lets each link decide whether to carry on. Declaration order in the file is execution order — there is no mystery here.',
+      vi: 'Request là yêu cầu client gửi lên (phương thức + đường dẫn + header + có thể có body); response là thứ server trả về. Middleware là hàm `(req, res, next)` chen giữa hai đầu; handler là hàm cuối cùng trả lời; route là cặp phương thức + đường dẫn. Express không "tìm route" trước: nó đi lần lượt từ ĐẦU dây chuyền theo thứ tự khai báo, mắt nào khớp đường dẫn (và phương thức, với `app.get`/`app.post`) thì chạy, không khớp thì bỏ qua — rồi mắt đang chạy quyết định có đi tiếp hay không.',
+      en: 'A request is what the client sends (method + path + headers + maybe a body); a response is what the server sends back. Middleware is a `(req, res, next)` function sitting between the two; a handler is the final function that answers; a route is a method + path pair. Express does not "find the route" first: it walks from the START of the chain in declaration order, runs each link whose path (and method, for `app.get`/`app.post`) matches, skips the rest — and the running link decides whether to carry on.',
     },
     2200,
     [lines([1]), at('logger'), field('f_url', 'req.url', '/api/notes'), field('f_m', 'req.method', 'GET')],
@@ -182,11 +190,11 @@ function buildOk(): SimStep[] {
     'json',
     { vi: 'Mắt 2 — express.json() điền req.body', en: 'Link 2 — express.json() fills req.body' },
     {
-      vi: 'Đây là lý do `req.body` tồn tại. Không có middleware này thì `req.body` là `undefined` — và đó là câu hỏi "vì sao req.body rỗng" mà mọi người mới học Express đều hỏi một lần.',
-      en: 'This is why `req.body` exists at all. Without this middleware `req.body` is `undefined` — the "why is req.body empty" question every Express beginner asks exactly once.',
+      vi: '`express.json()` chỉ phân tích body khi request CÓ body và `Content-Type` khớp `application/json`; khi đó `req.body` là object đã đọc. Ở Express 5 (bản giáo trình dùng), không có body, sai Content-Type hoặc thiếu parser thì `req.body` là `undefined` — Express 4 với body-parser 1.x thì cho `{}`. Request GET này không có body, nên `req.body` vẫn là `undefined`. Đây là gốc của câu hỏi "vì sao req.body rỗng" mà người mới học Express hay gặp.',
+      en: '`express.json()` only parses a body when the request HAS one and its `Content-Type` matches `application/json`; then `req.body` is the parsed object. On Express 5 (the version the course uses), no body, a mismatched Content-Type or no parser leaves `req.body` as `undefined` — Express 4 with body-parser 1.x gives `{}`. This GET has no body, so `req.body` stays `undefined`. That is the root of the "why is req.body empty" question beginners keep running into.',
     },
     2200,
-    [lines([2]), at('json'), ran('json', 'next()', 'đã đọc thân request', 'ok'), field('f_b', 'req.body', '{} (GET nên rỗng)', 'info')],
+    [lines([2]), at('json'), ran('json', 'next()', 'không có body để đọc', 'ok'), field('f_b', 'req.body', 'undefined (GET, không body — Express 5)', 'info')],
     { sfx: 'blip' }
   );
 
@@ -194,11 +202,11 @@ function buildOk(): SimStep[] {
     'api',
     { vi: 'Mắt 3 — chỉ chạy dưới /api', en: 'Link 3 — only runs under /api' },
     {
-      vi: '`app.use("/api", …)` là middleware CÓ PHẠM VI. Một request tới `/health` sẽ bỏ qua mắt này hoàn toàn. Đây là chỗ đặt xác thực cho cả một nhánh URL mà không phải nhắc lại ở từng route.',
-      en: '`app.use("/api", …)` is path-scoped middleware. A request to `/health` skips this link entirely. This is where authentication for a whole URL branch belongs, instead of being repeated on every route.',
+      vi: '`app.use("/api", …)` là middleware CÓ PHẠM VI: chạy cho mọi phương thức, miễn đường dẫn bắt đầu bằng `/api`. Một request tới `/health` bỏ qua mắt này hoàn toàn. Đây là chỗ đặt xác thực cho cả một nhánh URL: ví dụ gắn `req.user` (ở đây giả định hàm `verify` trả về `{ id: 7 }`) để các mắt sau dùng.',
+      en: '`app.use("/api", …)` is path-scoped middleware: it runs for any method as long as the path starts with `/api`. A request to `/health` skips this link entirely. This is where authentication for a whole URL branch belongs: for example attaching `req.user` (here we assume `verify` returns `{ id: 7 }`) for later links to use.',
     },
     2300,
-    [lines([3]), at('api'), ran('api', 'next()', 'khớp tiền tố /api', 'ok'), out('2. /api/*')],
+    [lines([3, 4, 5, 6, 7]), at('api'), ran('api', 'next()', 'khớp tiền tố /api', 'ok'), field('f_u', 'req.user', '{ id: 7 } (giả định từ verify)'), out('2. /api/*')],
     { sfx: 'ping' }
   );
 
@@ -206,11 +214,11 @@ function buildOk(): SimStep[] {
     'route',
     { vi: 'Mắt 4 — middleware riêng của route', en: 'Link 4 — route-level middleware' },
     {
-      vi: 'Đặt giữa đường dẫn và handler trong `app.get(path, mw, handler)`. Chỉ chạy cho đúng route này. Thường là kiểm quyền chi tiết: "người này có được sửa ghi chú này không".',
-      en: 'Sits between the path and the handler in `app.get(path, mw, handler)`. Runs for this route only. Typically fine-grained authorisation: "may this person edit this particular note".',
+      vi: 'Đặt giữa đường dẫn và handler trong `app.get(path, mw, handler)`. Chỉ chạy cho đúng route này (GET + `/api/notes`). Thường là kiểm quyền chi tiết dựa trên `req.user` mà mắt trước đã gắn: "người này có được xem ghi chú này không".',
+      en: 'Sits between the path and the handler in `app.get(path, mw, handler)`. Runs for this route only (GET + `/api/notes`). Typically fine-grained authorisation based on the `req.user` an earlier link attached: "may this person see this note".',
     },
     2200,
-    [lines([5, 6]), at('route'), ran('route', 'next()', 'kiểm quyền xong', 'ok'), field('f_u', 'req.user', '{ id: 7 }'), out('3. route-level')],
+    [lines([9, 10]), at('route'), ran('route', 'next()', 'kiểm quyền xong', 'ok'), out('3. route-level')],
     { sfx: 'ping' }
   );
 
@@ -218,11 +226,11 @@ function buildOk(): SimStep[] {
     'handler',
     { vi: 'Mắt 5 — handler trả lời, dây chuyền DỪNG', en: 'Link 5 — the handler responds, the chain STOPS' },
     {
-      vi: 'Cách kết thúc thứ hai: tự gửi phản hồi. `res.json()` chấm dứt dây chuyền tại đây — mọi middleware phía dưới KHÔNG chạy, kể cả `notFound`. Đó là lý do `notFound` phải đứng sau cùng mới đúng.',
-      en: 'The second legal ending: send a response yourself. `res.json()` terminates the chain here — every middleware below it does NOT run, including `notFound`. That is exactly why `notFound` only works when it sits last.',
+      vi: 'Cách kết thúc thứ hai: tự gửi phản hồi. `res.json()` gửi response; dây chuyền dừng ở đây vì handler này KHÔNG gọi `next()` — không phải vì `res.json()` tự cấm các mắt sau (gọi `next()` sau khi đã trả lời thì mắt sau vẫn chạy, chỉ là không được gửi phản hồi lần hai). Nên các middleware phía dưới, kể cả `notFound`, không chạy. Đó là lý do `notFound` phải đứng sau cùng.',
+      en: 'The second legal ending: send a response yourself. `res.json()` sends the response; the chain stops here because this handler does NOT call `next()` — not because `res.json()` forbids later links (call `next()` after responding and later links still run, they just must not respond a second time). So every middleware below, including `notFound`, does not run. That is why `notFound` has to sit last.',
     },
     2600,
-    [lines([7]), at('handler'), ran('handler', 'res.json()', 'dây chuyền dừng tại đây', 'ok'), out('4. handler'), out('→ 200 { ok: true }', 'ok')],
+    [lines([11]), at('handler'), ran('handler', 'res.json()', 'dây chuyền dừng tại đây', 'ok'), out('4. handler'), out('→ 200 { ok: true }', 'ok')],
     {
       sfx: 'success',
       teachingNote: {
@@ -241,7 +249,7 @@ function buildOk(): SimStep[] {
     },
     2500,
     [
-      lines([9, 10, 11]),
+      lines([13, 14, 15]),
       at(null),
       ran('notfound', 'KHÔNG chạy', 'đã có phản hồi rồi', 'warn'),
       ran('error', 'KHÔNG chạy', 'chỉ tới bằng next(err)', 'warn'),
@@ -253,7 +261,7 @@ function buildOk(): SimStep[] {
     'verdict',
     { vi: 'Ba cách kết thúc hợp lệ', en: 'Three legal endings' },
     {
-      vi: '`next()` đi tiếp · tự trả lời thì dừng · `next(err)` nhảy tới error handler. Có một cách thứ tư BẤT HỢP PHÁP: không làm gì cả. Chọn biến thể "Quên next()" để xem nó trông như thế nào — cảnh báo trước: nó trông như không có gì.',
+      vi: '`next()` đi tiếp · tự trả lời thì dừng · `next(err)` nhảy tới error handler. Có một cách thứ tư SAI: không làm gì cả. Chọn biến thể "Quên next()" để xem nó trông như thế nào — cảnh báo trước: nó trông như không có gì.',
       en: '`next()` carries on · responding stops the chain · `next(err)` jumps to the error handler. There is a fourth, ILLEGAL ending: doing none of them. Pick the "Forgot next()" variant to see what that looks like — fair warning: it looks like nothing.',
     },
     2700,
@@ -315,10 +323,10 @@ function buildHang(): SimStep[] {
 
   push(
     'hanging',
-    { vi: 'Request nằm đó — không lỗi, không log, không phản hồi', en: 'The request just sits there — no error, no log, no response' },
+    { vi: 'Request nằm đó — không lỗi, không log của handler, không phản hồi', en: 'The request just sits there — no error, no handler log, no response' },
     {
-      vi: 'Handler không bao giờ được gọi. Trình duyệt quay vòng chờ. Không có ngoại lệ nào ném ra, không dòng log nào xuất hiện, và Sentry cũng im lặng — không có gì để báo cả.',
-      en: 'The handler is never called. The browser spins. No exception is thrown, no log line appears, and Sentry stays quiet — there is nothing to report.',
+      vi: 'Handler không bao giờ được gọi. Trình duyệt quay vòng chờ. Nhật ký có dòng của logger và của `/api`, rồi dừng — dòng log của handler không bao giờ xuất hiện. Không có ngoại lệ nào ném ra, nên công cụ bắt lỗi như Sentry cũng không có gì để báo.',
+      en: 'The handler is never called. The browser spins. The log has the logger line and the `/api` line, then stops — the handler’s line never appears. No exception is thrown, so an error tracker like Sentry has nothing to report.',
     },
     2800,
     [at('api'), ran('route', 'không bao giờ tới', '', 'muted'), ran('handler', 'không bao giờ tới', '', 'muted'), out('(im lặng…)', 'muted')],
@@ -327,13 +335,13 @@ function buildHang(): SimStep[] {
 
   push(
     'timeout',
-    { vi: '30 giây sau: client tự bỏ cuộc', en: '30 seconds later: the client gives up' },
+    { vi: 'Một lúc sau (ví dụ 30 giây): client bỏ cuộc', en: 'A while later (say 30 seconds): the client gives up' },
     {
-      vi: 'Người dùng thấy "Network Error". Kết nối vẫn mở phía server cho tới khi hết hạn — mỗi request treo giữ một socket. Vài trăm request như vậy là hết chỗ.',
-      en: 'The user sees "Network Error". The connection stays open server-side until it times out — every hung request holds a socket. A few hundred of them and you are out.',
+      vi: 'Bao lâu thì bỏ cuộc là do client, proxy và cấu hình server quyết định — 30 giây ở đây chỉ là ví dụ. Người dùng thấy lỗi mạng hoặc hết giờ. Phía server, kết nối có thể còn mở tới khi server hết hạn chờ, hoặc đóng sớm khi client ngắt. Trong lúc đó mỗi request treo giữ một socket và ít bộ nhớ; treo đủ nhiều thì cạn tài nguyên — ngưỡng bao nhiêu tuỳ cấu hình, giao thức và máy.',
+      en: 'How long before giving up is decided by the client, proxies and server settings — 30 seconds here is only an example. The user sees a network or timeout error. Server-side, the connection may stay open until the server’s own timeout, or close early when the client disconnects. Meanwhile every hung request holds a socket and some memory; enough of them exhaust resources — where that limit sits depends on configuration, protocol and machine.',
     },
     2600,
-    [ran('api', 'TREO', 'giữ socket tới khi hết hạn', 'err'), out('✗ client: Network Error sau 30s', 'err')],
+    [ran('api', 'TREO', 'giữ socket tới khi hết giờ / client ngắt', 'err'), out('✗ client: hết giờ chờ (ví dụ 30s)', 'err')],
     { sfx: 'error' }
   );
 
@@ -341,8 +349,8 @@ function buildHang(): SimStep[] {
     'verdict',
     { vi: 'Cách bắt: nhìn nhật ký tìm chỗ ĐỨT', en: 'How to catch it: look for the BREAK in the log' },
     {
-      vi: 'Lỗi này không để lại dấu vết nào ngoài một dãy log dừng giữa chừng. Mẹo thực chiến: mỗi middleware log một dòng khi VÀO; request nào không có dòng cuối cùng là request bị nuốt, và mắt xích cuối cùng có log chính là thủ phạm.',
-      en: 'This bug leaves no trace except a log sequence that stops halfway. The practical trick: have every middleware log one line on ENTRY; any request missing the last line was swallowed, and the last link that logged is the culprit.',
+      vi: 'Lỗi này thường không để lại dấu vết nào ngoài một dãy log dừng giữa chừng. Mẹo thực chiến: gắn một ID tương quan (request id) vào mọi dòng log, log khi VÀO mỗi middleware và khi response xong hoặc kết nối đóng (sự kiện `finish` / `close` của `res`). Request có log vào mà không có `finish` là bị nuốt; mắt xích cuối cùng có log là nơi ĐẦU TIÊN cần nghi — chưa tự chứng minh nó là thủ phạm. Đừng ghi mật khẩu, token hay dữ liệu cá nhân vào log.',
+      en: 'This bug usually leaves no trace except a log sequence that stops halfway. The practical trick: put a correlation id (request id) on every log line, log on ENTRY to each middleware and when the response finishes or the connection closes (`res` `finish` / `close` events). A request with entry logs but no `finish` was swallowed; the last link that logged is the FIRST suspect — not proof of guilt on its own. Never log passwords, tokens or personal data.',
     },
     2900,
     [lines([]), at(null)],
@@ -363,11 +371,11 @@ function buildError(): SimStep[] {
     'arrive',
     { vi: 'Vẫn dây chuyền đó, tới handler', en: 'Same chain, down to the handler' },
     {
-      vi: 'Hai mắt đầu chạy như thường. Handler tra ghi chú trong cơ sở dữ liệu và không tìm thấy.',
-      en: 'The first two links run as usual. The handler looks the note up in the database and finds nothing.',
+      vi: 'Request `GET /api/notes/999` khớp route `/api/notes/:id` — `:id` là tham số đường dẫn, nên `req.params.id` là chuỗi `"999"`. Hai mắt đầu chạy như thường. Handler tra ghi chú trong cơ sở dữ liệu và không tìm thấy.',
+      en: 'The request `GET /api/notes/999` matches the route `/api/notes/:id` — `:id` is a path parameter, so `req.params.id` is the string `"999"`. The first two links run as usual. The handler looks the note up in the database and finds nothing.',
     },
     2200,
-    [lines([1, 2]), at('logger'), ran('logger', 'next()', 'đi tiếp'), ran('json', 'next()', 'đi tiếp'), field('f_url', 'req.url', '/api/notes/999')],
+    [lines([1, 2]), at('logger'), ran('logger', 'next()', 'đi tiếp'), ran('json', 'next()', 'đi tiếp'), field('f_url', 'req.url', '/api/notes/999'), field('f_id', 'req.params.id', '"999"')],
     { sfx: 'click' }
   );
 
@@ -375,11 +383,11 @@ function buildError(): SimStep[] {
     'throw',
     { vi: 'next(err) — cách kết thúc thứ ba', en: 'next(err) — the third legal ending' },
     {
-      vi: 'Truyền một đối số cho `next()` là đổi hẳn ý nghĩa: không còn là "đi tiếp" mà là "bỏ qua mọi thứ, tới thẳng chỗ xử lý lỗi".',
-      en: 'Passing an argument to `next()` changes its meaning entirely: no longer "carry on" but "skip everything, go straight to error handling".',
+      vi: 'Truyền một đối số cho `next()` (trừ chuỗi đặc biệt `"route"`/`"router"`) là đổi hẳn ý nghĩa: Express coi request này đang có lỗi, BỎ QUA mọi middleware và route THƯỜNG còn lại, và đi tới error handler kế tiếp theo thứ tự khai báo.',
+      en: 'Passing an argument to `next()` (other than the special strings `"route"`/`"router"`) changes its meaning entirely: Express treats this request as failed, SKIPS every remaining ordinary middleware and route, and moves to the next error handler in declaration order.',
     },
     2500,
-    [lines([4, 5, 6, 7]), at('route'), ran('route', 'next(err)', 'Error: Note not found', 'err'), field('f_e', 'err.status', '404', 'warn')],
+    [lines([4, 5, 7, 8, 9]), at('handler'), ran('handler', 'next(err)', 'Error: Note not found', 'err'), field('f_e', 'err.status', '404', 'warn')],
     { sfx: 'buzz' }
   );
 
@@ -391,7 +399,7 @@ function buildError(): SimStep[] {
       en: '`notFound` sits right below and never runs. Express skips every three-argument middleware until it meets one with FOUR arguments. The parameter count IS the signal — no flag, no special registration.',
     },
     2700,
-    [lines([10]), at('notfound'), ran('notfound', 'BỊ BỎ QUA', 'chỉ có 3 tham số', 'muted')],
+    [lines([12]), at('notfound'), ran('notfound', 'BỊ BỎ QUA', 'chỉ có 3 tham số', 'muted')],
     {
       sfx: 'blip',
       teachingNote: {
@@ -405,11 +413,11 @@ function buildError(): SimStep[] {
     'handle',
     { vi: 'errorHandler — bốn tham số mới được nhận lỗi', en: 'errorHandler — four parameters, and only then' },
     {
-      vi: '`(err, req, res, next)`. Đây là MỘT chỗ duy nhất trong cả ứng dụng biến lỗi thành phản hồi. Không còn `try/catch` rải rác ở từng route, không còn mỗi route trả một hình dạng lỗi khác nhau.',
-      en: '`(err, req, res, next)`. This is the single place in the whole application that turns errors into responses. No scattered `try/catch` in every route, no two routes returning differently-shaped errors.',
+      vi: '`(err, req, res, next)`. Đây là chỗ CHUNG biến các lỗi đã được chuyển vào Express — qua `next(err)`, `throw` đồng bộ trong handler, hay Promise bị từ chối mà Express 5 tự bắt — thành response. Không còn mỗi route trả một hình dạng lỗi khác nhau. Để ý dòng `msg`: lỗi 4xx mang thông điệp viết cho người dùng nên trả được; lỗi 5xx thì giấu chi tiết nội bộ, chỉ ghi vào log.',
+      en: '`(err, req, res, next)`. This is the SHARED place that turns errors already handed to Express — via `next(err)`, a synchronous `throw` in a handler, or a rejected promise Express 5 catches for you — into a response. No two routes returning differently-shaped errors. Note the `msg` line: a 4xx carries a message written for the user, so it can be sent; a 5xx hides internal detail and only goes to the log.',
     },
     2700,
-    [lines([11, 12, 13]), at('error'), ran('error', 'res.status(404)', 'một chỗ duy nhất', 'ok'), out('→ 404 { error: "Note not found" }', 'warn')],
+    [lines([13, 14, 15, 16, 17]), at('error'), ran('error', 'res.status(404)', 'một chỗ duy nhất', 'ok'), out('→ 404 { error: "Note not found" }', 'warn')],
     { sfx: 'success' }
   );
 
@@ -417,8 +425,8 @@ function buildError(): SimStep[] {
     'verdict',
     { vi: 'Một đường thoát, một hình dạng lỗi', en: 'One escape hatch, one error shape' },
     {
-      vi: 'Mọi lỗi trong ứng dụng đều đổ về đây, nên chỉ cần sửa MỘT chỗ là đổi được cách toàn hệ thống báo lỗi: thêm mã lỗi, thêm request-id, giấu chi tiết ở production. Bài 5.4 dựng cái error handler đó bằng khoảng hai mươi dòng viết một lần rồi thôi.',
-      en: 'Every error in the application funnels here, so changing ONE place changes how the whole system reports failure: add an error code, add a request id, hide details in production. Lesson 5.4 builds that handler in about twenty lines you write once and never touch again.',
+      vi: 'Mọi lỗi được chuyển vào Express từ route và middleware đều đổ về đây, nên sửa MỘT chỗ là đổi được cách cả API báo lỗi: thêm mã lỗi, thêm request-id, giấu chi tiết ở production. Lưu ý: đó không phải mọi lỗi của ứng dụng — lỗi ném trong callback bạn tự lên lịch (`setTimeout`, event emitter) nằm ngoài luồng request và không tự tới đây. Bài 5.4 dựng error handler đó bằng khoảng hai mươi dòng dùng chung.',
+      en: 'Every error handed to Express by routes and middleware funnels here, so changing ONE place changes how the whole API reports failure: add an error code, add a request id, hide details in production. Note: that is not every error in the application — an error thrown in a callback you scheduled yourself (`setTimeout`, an event emitter) lives outside the request flow and does not get here on its own. Lesson 5.4 builds that handler in about twenty shared lines.',
     },
     2900,
     [lines([]), at(null)],
@@ -440,6 +448,30 @@ export const nodejsMiddlewareScenario: Scenario = {
   icon: Link2,
   accent: '#38bdf8',
   group: 'nodejs',
+  keywords: ['express', 'middleware', 'next', 'next(err)', 'error handler', 'req.body', 'express.json', 'route', 'notFound', 'request treo', 'quen next'],
+  flowLabels: {
+    INTERNAL: { vi: 'Bước trong dây chuyền Express', en: 'Step in the Express chain' },
+  },
+  references: [
+    {
+      title: 'Express 5 — Using middleware',
+      url: 'https://expressjs.com/en/5x/guide/using-middleware/',
+      kind: 'official',
+      note: { vi: 'Middleware cấp ứng dụng / route, next(), next("route")', en: 'Application- and route-level middleware, next(), next("route")' },
+    },
+    {
+      title: 'Express 5 — Error handling',
+      url: 'https://expressjs.com/en/5x/guide/error-handling/',
+      kind: 'official',
+      note: { vi: 'next(err) bỏ qua middleware thường; Promise bị từ chối tự gọi next', en: 'next(err) skips ordinary middleware; rejected promises call next' },
+    },
+    {
+      title: 'Express 5 API — express.json()',
+      url: 'https://expressjs.com/en/5x/api/express/#expressjson',
+      kind: 'official',
+      note: { vi: 'req.body là undefined khi không có body / sai Content-Type', en: 'req.body is undefined with no body / mismatched Content-Type' },
+    },
+  ],
   lesson: {
     course: 'nodejs',
     code: '5.3',
@@ -465,16 +497,16 @@ export const nodejsMiddlewareScenario: Scenario = {
         {
           value: 'hang',
           label: 'Quên next()',
-          fullLabel: 'Cách kết thúc thứ tư — bất hợp pháp',
+          fullLabel: 'Cách kết thúc thứ tư — sai',
           color: '#f43f5e',
-          hint: { vi: 'treo 30 giây, không lỗi, không log', en: 'hangs 30s, no error, no log' },
+          hint: { vi: 'treo tới khi hết giờ, không lỗi', en: 'hangs until a timeout, no error' },
         },
         {
           value: 'error',
           label: 'next(err)',
           fullLabel: 'Nhảy thẳng tới error handler',
           color: '#f59e0b',
-          hint: { vi: 'bỏ qua mọi middleware 3 tham số', en: 'skips every 3-argument middleware' },
+          hint: { vi: 'bỏ qua middleware thường, tới error handler', en: 'skips ordinary middleware to the error handler' },
         },
       ],
     },

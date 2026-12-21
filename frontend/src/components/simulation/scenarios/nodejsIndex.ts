@@ -1,12 +1,14 @@
 /**
  * Node.js · Bài 7.5 — Chỉ mục, và cách đọc EXPLAIN ANALYZE.
  *
- * Mọi số đo lấy nguyên từ giáo trình, đo trên bảng "Note" 751.000 dòng, sau
- * một lệnh `ANALYZE` tường minh:
+ * Mọi số đo lấy nguyên từ giáo trình (s07-prisma.mjs: Node v22.21.0,
+ * PostgreSQL 15.4, Prisma 7.9.1, máy local), đo trên bảng "Note" 751.000 dòng,
+ * sau một lệnh `ANALYZE` tường minh. Mỗi con số là MỘT lần chạy — không suy
+ * ra cho workload khác:
  *
  *   trước chỉ mục : 28,618 ms · 30.233 trang 8KB (≈236MB) · Sort top-N heapsort
  *   sau chỉ mục   :  0,129 ms ·      5 trang     · KHÔNG còn node Sort
- *                   → nhanh hơn 222 lần
+ *                   → nhanh hơn ~222 lần (28,618 / 0,129) trong lần đo này
  *
  *   ghi 50.000 dòng:  2 chỉ mục 336ms · 3 chỉ mục 382ms (+14%) · 6 chỉ mục 552ms (+64%)
  *   chỉ mục vô hiệu:  slug =        0,065 ms  (Index Scan)
@@ -44,6 +46,7 @@ const INDEX_CODE = [
   '}',
   '',
   '$ npx prisma migrate dev --name index_note_author_created',
+  '# production: npx prisma migrate deploy',
 ];
 
 const WRITE_CODE = [
@@ -99,7 +102,7 @@ const panels = (opts: ScenarioOptions): PanelSpec[] => {
       accent: '#f59e0b',
       meters: [
         { id: 'ms', label: 'Execution Time', max: 75, unit: 'ms', threshold: 1, thresholdLabel: 'ngưỡng dễ chịu', accent: '#f43f5e' },
-        { id: 'pages', label: 'Trang 8KB phải chạm tới', max: 30_233, unit: 'trang', accent: '#f59e0b' },
+        { id: 'pages', label: 'Lượt chạm khối 8KB (Buffers)', max: 30_233, unit: 'khối', accent: '#f59e0b' },
         { id: 'thrown', label: 'Dòng đọc lên rồi vứt đi', max: 500_000, unit: 'dòng', accent: '#a78bfa' },
       ],
     },
@@ -179,8 +182,8 @@ function buildBefore(): SimStep[] {
     'query',
     { vi: 'Truy vấn bình thường nhất mà một API từng chạy', en: 'The most ordinary query an API ever runs' },
     {
-      vi: '"Hai mươi ghi chú mới nhất của một tác giả." Không có gì lạ trong câu SQL này, và đó chính là vấn đề — nhìn vào code thì không thể biết nó tốn bao nhiêu. Chỉ có `EXPLAIN ANALYZE` mới nói được.',
-      en: '"The twenty most recent notes by one author." Nothing about this SQL looks unusual, and that is the problem — you cannot tell what it costs by reading it. Only `EXPLAIN ANALYZE` can tell you.',
+      vi: '"Hai mươi ghi chú mới nhất của một tác giả." Không có gì lạ trong câu SQL này, và đó chính là vấn đề — nhìn vào code thì không biết được nó tốn bao nhiêu. `EXPLAIN (ANALYZE, BUFFERS)` CHẠY THẬT câu truy vấn rồi in kế hoạch thực thi dạng cây: mỗi dòng `->` là một node (một bước). `cost=a..b` là ƯỚC LƯỢNG của bộ lập kế hoạch, tính bằng đơn vị tuỳ ý — KHÔNG phải ms (a: chi phí trước khi ra dòng đầu, b: tổng); `actual time` là ms đo thật; `rows` là số dòng; `loops` là số lần node chạy. Số trong kịch bản: một lần chạy trên máy local, PostgreSQL 15.4, sau ANALYZE.',
+      en: '"The twenty most recent notes by one author." Nothing about this SQL looks unusual, and that is the problem — you cannot tell what it costs by reading it. `EXPLAIN (ANALYZE, BUFFERS)` really RUNS the query and prints the execution plan as a tree: each `->` line is a node (a step). `cost=a..b` is the planner’s ESTIMATE in arbitrary units — NOT ms (a: cost before the first row, b: total); `actual time` is measured ms; `rows` is the row count; `loops` is how many times the node ran. The numbers here: one run on a local machine, PostgreSQL 15.4, after ANALYZE.',
     },
     2400,
     [
@@ -197,8 +200,8 @@ function buildBefore(): SimStep[] {
     'seqscan',
     { vi: 'Đọc từ TRONG RA NGOÀI — và trong cùng là Seq Scan', en: 'Read it INSIDE OUT — and innermost is a Seq Scan' },
     {
-      vi: 'Kế hoạch in ra từ ngoài vào, nhưng nó CHẠY từ trong ra. Node trong cùng nói: PostgreSQL đã đọc toàn bộ bảng, huy động thêm hai worker, chỉ để tìm các dòng của tác giả số 7.',
-      en: 'A plan prints outside-in, but it RUNS inside-out. The innermost node says: PostgreSQL read the whole table, with two extra workers, just to find the rows belonging to author 7.',
+      vi: 'Kế hoạch in ra từ ngoài vào, nhưng dữ liệu chảy từ trong ra. Node trong cùng — Seq Scan (quét tuần tự: đọc mọi dòng của bảng) — nói: PostgreSQL đã đọc toàn bộ bảng, cùng hai worker song song (Parallel), chỉ để tìm các dòng của tác giả số 7. Phía trên, Sort sắp xếp theo `createdAt`, rồi Gather Merge gộp kết quả của các tiến trình.',
+      en: 'A plan prints outside-in, but data flows inside-out. The innermost node — a Seq Scan (sequential scan: read every row of the table) — says: PostgreSQL read the whole table, with two parallel workers, just to find the rows belonging to author 7. Above it, Sort orders by `createdAt`, then Gather Merge combines the processes’ results.',
     },
     2700,
     [
@@ -206,44 +209,44 @@ function buildBefore(): SimStep[] {
       plan('    -> Sort   Sort Key: "createdAt" DESC'),
       plan('      -> Parallel Seq Scan on "Note"', 'err'),
       plan('           Filter: ("authorId" = 7)', 'err'),
-      gauge('ms', 24.8, '24,8 ms', 'err'),
+      gauge('ms', 24.8, '24,8 ms (actual time của Seq Scan)', 'err'),
     ],
     { sfx: 'buzz' }
   );
 
   push(
     'removed',
-    { vi: 'Rows Removed by Filter: 163660 — trên MỖI worker', en: 'Rows Removed by Filter: 163660 — per worker' },
+    { vi: 'Rows Removed by Filter: 163660 — trung bình mỗi loop', en: 'Rows Removed by Filter: 163660 — average per loop' },
     {
-      vi: 'Ba tiến trình, mỗi tiến trình vứt đi 163.660 dòng: khoảng nửa triệu dòng được đọc lên rồi ném đi để lấy về hai mươi dòng. Đây là con số đầu tiên cần tìm trong mọi kế hoạch — "đọc bao nhiêu để vứt bao nhiêu".',
-      en: 'Three processes, each discarding 163,660 rows: roughly half a million rows read and thrown away to return twenty. This is the first number to look for in any plan — how much was read in order to be discarded.',
+      vi: 'Node này có `loops=3` (hai worker + tiến trình chính). Theo tài liệu PostgreSQL, với node chạy nhiều lần thì `rows` và các số đếm là TRUNG BÌNH mỗi lần, đã làm tròn — không có nghĩa mỗi tiến trình vứt đúng 163.660 dòng. Nhân với loops: ≈ 163.660 × 3 ≈ 491.000 dòng được đọc lên rồi bị lọc bỏ để lấy về hai mươi dòng. Đây là con số đáng tìm đầu tiên trong một kế hoạch — "đọc bao nhiêu để vứt bao nhiêu".',
+      en: 'This node has `loops=3` (two workers + the leader). Per the PostgreSQL docs, for a node that runs several times `rows` and these counters are PER-LOOP AVERAGES, rounded — not each process discarding exactly 163,660 rows. Multiply by loops: ≈ 163,660 × 3 ≈ 491,000 rows read and filtered out to return twenty. This is the first number worth finding in a plan — how much was read in order to be discarded.',
     },
     2800,
     [
       plan('           Rows Removed by Filter: 163660', 'err'),
-      gauge('thrown', 490_980, '490.980 dòng', 'err'),
+      gauge('thrown', 490_980, '≈ 491.000 dòng (163.660 × 3 loops)', 'err'),
     ],
     {
       sfx: 'error',
       teachingNote: {
-        vi: 'Chỉ vào hai dòng: Seq Scan + Rows Removed. Đó là dấu hiệu duy nhất cần nhớ.',
-        en: 'Point at two lines: Seq Scan + Rows Removed. That is the only signature to memorise.',
+        vi: 'Chỉ vào hai dòng: Seq Scan + Rows Removed lớn. Đó là dấu hiệu đầu tiên nên nhớ.',
+        en: 'Point at two lines: Seq Scan + a large Rows Removed. That is the first signature to memorise.',
       },
     }
   );
 
   push(
     'buffers',
-    { vi: 'Buffers: hit=16136 read=14097 → 236MB bị đi bộ qua', en: 'Buffers: hit=16136 read=14097 → 236MB walked' },
+    { vi: 'Buffers: hit=16136 read=14097 → 30.233 lượt chạm khối 8KB', en: 'Buffers: hit=16136 read=14097 → 30,233 8KB block accesses' },
     {
-      vi: '30.233 trang 8KB bị chạm tới cho một trang danh sách hai mươi dòng. `read` nghĩa là lấy từ đĩa chứ không phải từ cache — và nó còn đẩy dữ liệu của người khác ra khỏi cache trong lúc chạy.',
-      en: '30,233 8KB pages touched for one twenty-row list. `read` means it came from disk, not cache — and while it runs it evicts everybody else\'s data from that cache.',
+      vi: 'PostgreSQL đọc dữ liệu theo khối (trang) 8KB qua shared buffers — bộ đệm của chính nó. `hit` = khối đã có sẵn trong đó; `read` = khối phải nạp vào — có thể từ đĩa thật, cũng có thể từ cache của hệ điều hành, EXPLAIN không phân biệt. Các số đếm lượt truy cập khối của node này cộng các node con (một khối có thể bị đếm nhiều lần), nên 30.233 × 8KB ≈ 236MB là lượng dữ liệu ĐI QUA, không chứng minh 236MB đọc đĩa vật lý. Dòng Sort: chỉ giữ top 20 trong một heap nhỏ (26kB).',
+      en: 'PostgreSQL reads data in 8KB blocks (pages) through shared buffers — its own cache. `hit` = the block was already there; `read` = it had to be brought in — possibly from disk, possibly from the OS cache; EXPLAIN cannot tell. The counts are block accesses for this node plus its children (a block may be counted more than once), so 30,233 × 8KB ≈ 236MB is data PASSED THROUGH, not proof of 236MB of physical disk reads. The Sort line: only the top 20 are kept in a small heap (26kB).',
     },
     2700,
     [
       plan('  Buffers: shared hit=16136 read=14097', 'warn'),
       plan('  Sort Method: top-N heapsort  Memory: 26kB', 'warn'),
-      gauge('pages', 30_233, '30.233 trang ≈ 236MB', 'err'),
+      gauge('pages', 30_233, '30.233 lượt khối ≈ 236MB đi qua', 'err'),
     ],
     { sfx: 'blip' }
   );
@@ -252,8 +255,8 @@ function buildBefore(): SimStep[] {
     'verdict',
     { vi: 'Execution Time: 28,618 ms — con số trung thực', en: 'Execution Time: 28.618 ms — the honest number' },
     {
-      vi: '`cost` là phỏng đoán của bộ lập kế hoạch, `actual time` mới là chuyện đã xảy ra. 28 ms cho hai mươi dòng nghe còn chịu được — nó không hề chịu được: khối lượng này lặp lại cho MỖI request, tăng theo kích thước bảng. Năm mươi request mỗi giây nghĩa là năm mươi lần quét trọn bảng mỗi giây.',
-      en: '`cost` is the planner\'s guess; `actual time` is what happened. 28 ms for twenty rows sounds survivable — it is not: this work repeats on EVERY request and scales with the table. Fifty requests per second means fifty full-table scans per second.',
+      vi: '`cost` là phỏng đoán của bộ lập kế hoạch, `actual time` mới là chuyện đã xảy ra. 28 ms cho hai mươi dòng nghe còn chịu được — nhưng nếu mỗi request đều chạy truy vấn này với cùng kế hoạch, công việc lặp lại mỗi lần và tăng theo kích thước bảng. Ví dụ giả định: 50 request mỗi giây ≈ 50 lần quét trọn bảng mỗi giây, tranh CPU và I/O với mọi truy vấn khác.',
+      en: '`cost` is the planner\'s guess; `actual time` is what happened. 28 ms for twenty rows sounds survivable — but if every request runs this query with the same plan, the work repeats each time and grows with the table. A hypothetical: 50 requests per second ≈ 50 full-table scans per second, competing for CPU and I/O with every other query.',
     },
     2900,
     [
@@ -278,8 +281,8 @@ function buildAfter(): SimStep[] {
     'declare',
     { vi: 'Khai chỉ mục trong schema, không phải trên server', en: 'Declare the index in the schema, not on the server' },
     {
-      vi: 'Một chỉ mục chỉ tồn tại trên production là drift — bài 7.2 đã cho thấy điều đó dẫn tới đâu. Nó đi qua migration như mọi thay đổi lược đồ khác.',
-      en: 'An index that exists only on production is drift — lesson 7.2 showed where that leads. It ships through a migration like every other schema change.',
+      vi: 'Chỉ mục (index) là cấu trúc phụ — ở đây là cây B-tree — giúp tìm dòng mà không đọc cả bảng. Một chỉ mục chỉ tồn tại trên production là drift (lệch giữa lược đồ khai báo và CSDL thật) — bài 7.2 đã cho thấy điều đó dẫn tới đâu. Nó đi qua migration như mọi thay đổi lược đồ khác. Lưu ý: `prisma migrate dev` là lệnh cho máy phát triển — tài liệu Prisma dặn không dùng trên production; production áp migration bằng `prisma migrate deploy` trong quy trình triển khai. Với bảng lớn đang nhận ghi, `CREATE INDEX` thường chặn ghi tới khi dựng xong; `CREATE INDEX CONCURRENTLY` tránh điều đó nhưng có lưu ý riêng.',
+      en: 'An index is an auxiliary structure — here a B-tree — that finds rows without reading the whole table. An index that exists only on production is drift (the declared schema and the real database disagree) — lesson 7.2 showed where that leads. It ships through a migration like every other schema change. Note: `prisma migrate dev` is a development command — the Prisma docs say never to use it in production; production applies migrations with `prisma migrate deploy` in the deploy pipeline. On a large table taking writes, `CREATE INDEX` usually blocks writes until it finishes; `CREATE INDEX CONCURRENTLY` avoids that, with caveats of its own.',
     },
     2400,
     [
@@ -297,8 +300,8 @@ function buildAfter(): SimStep[] {
     'scan',
     { vi: 'Index Scan — 5 trang thay vì 30.233', en: 'Index Scan — 5 pages instead of 30,233' },
     {
-      vi: 'Cùng truy vấn đó, chạy lại. PostgreSQL đi qua năm trang, lấy hai mươi dòng rồi dừng. Không có dòng nào bị đọc lên để vứt đi.',
-      en: 'The same query, run again. PostgreSQL walks five pages, takes twenty rows and stops. Not one row is read in order to be discarded.',
+      vi: 'Cùng truy vấn đó, chạy lại. Index Scan: PostgreSQL đi theo cây B-tree tới đúng vùng `authorId = 7` (dòng `Index Cond`), chạm năm khối, lấy hai mươi dòng rồi dừng — vì có `LIMIT 20`. Không có dòng `Rows Removed by Filter`: không dòng nào bị đọc lên để vứt đi.',
+      en: 'The same query, run again. Index Scan: PostgreSQL follows the B-tree straight to the `authorId = 7` region (the `Index Cond` line), touches five blocks, takes twenty rows and stops — because of `LIMIT 20`. There is no `Rows Removed by Filter` line: no row is read in order to be discarded.',
     },
     2700,
     [
@@ -317,8 +320,8 @@ function buildAfter(): SimStep[] {
     'nosort',
     { vi: 'Node `Sort` BIẾN MẤT — đây là phần người ta hay bỏ sót', en: 'The `Sort` node is GONE — this is the part people miss' },
     {
-      vi: 'Chỉ mục lưu `createdAt` theo thứ tự giảm dần BÊN TRONG từng `authorId`, nên các dòng ra khỏi chỉ mục đã đúng thứ tự bạn yêu cầu. Không còn gì để sắp xếp. Nhanh hơn 222 lần, và một nửa phần thưởng đến từ chỗ này.',
-      en: 'The index stores `createdAt` in descending order WITHIN each `authorId`, so rows leave the index already in the order you asked for. There is nothing left to sort. 222× faster, and half of that prize comes from here.',
+      vi: 'Chỉ mục lưu `createdAt` theo thứ tự giảm dần BÊN TRONG từng `authorId`, nên các dòng ra khỏi chỉ mục đã đúng thứ tự bạn yêu cầu. Không còn gì để sắp xếp — và vì thế `LIMIT 20` dừng được ngay sau 20 dòng đầu, thay vì quét cả bảng rồi mới sắp. Trong lần đo này: 28,618 / 0,129 ≈ 222 lần nhanh hơn. Đó là con số của truy vấn này trên dữ liệu này, không phải hệ số áp cho mọi workload.',
+      en: 'The index stores `createdAt` in descending order WITHIN each `authorId`, so rows leave the index already in the order you asked for. Nothing is left to sort — and that is what lets `LIMIT 20` stop right after the first 20 rows instead of scanning the whole table and sorting. In this measurement: 28.618 / 0.129 ≈ 222× faster. That is this query on this data, not a factor for every workload.',
     },
     2900,
     [
@@ -330,8 +333,8 @@ function buildAfter(): SimStep[] {
     {
       sfx: 'success',
       teachingNote: {
-        vi: 'So hai cột: 28,618 → 0,129 ms · 30.233 trang → 5 · và không còn Sort.',
-        en: 'Compare the two bars: 28.618 → 0.129 ms · 30,233 pages → 5 · and no Sort.',
+        vi: 'So hai cột: 28,618 → 0,129 ms · 30.233 lượt khối → 5 · và không còn Sort.',
+        en: 'Compare the two bars: 28.618 → 0.129 ms · 30,233 block accesses → 5 · and no Sort.',
       },
     }
   );
@@ -340,11 +343,11 @@ function buildAfter(): SimStep[] {
     'order',
     { vi: 'Thứ tự cột trong chỉ mục là toàn bộ câu chuyện', en: 'The column order inside the index is the whole story' },
     {
-      vi: 'Quy tắc phủ được hầu hết chỉ mục thật: cột so sánh bằng `=` trước, rồi tới cột bạn `ORDER BY` hoặc so sánh khoảng (`>`/`<`), cuối cùng mới tới cột chỉ để lấy ra. Chỉ mục `(createdAt, authorId)` sẽ KHÔNG xoá được node Sort ở đây — cùng hai cột, đảo thứ tự, mất sạch phần thưởng.',
-      en: 'The rule of thumb that covers most real indexes: equality columns first, then the column you `ORDER BY` or range-scan, then anything you merely select. An index on `(createdAt, authorId)` would NOT have removed the sort here — same two columns, reversed, prize gone.',
+      vi: 'Quy tắc kinh nghiệm phủ được nhiều chỉ mục thật: cột so sánh bằng `=` trước, rồi tới cột bạn `ORDER BY` hoặc so sánh khoảng (`>`/`<`), cuối cùng mới tới cột chỉ để lấy ra. Đảo thành `(createdAt DESC, authorId)` thì B-tree VẪN trả dòng đúng thứ tự, nên vẫn không cần Sort và nhanh với tác giả viết nhiều (giáo trình đo lại 01/11/2026 trên 1.000.000 ghi chú: 0,118 ms). Nhưng nó phải đi qua ghi chú mới hơn của mọi người khác: với tác giả chỉ có 20 ghi chú cũ, nó đọc 3.844 trang trong 30,3 ms, so với 13 trang và 0,038 ms của `(authorId, createdAt DESC)`. Planner chọn theo thống kê dữ liệu — kiểm bằng EXPLAIN thay vì tin quy tắc.',
+      en: 'A rule of thumb that covers many real indexes: equality columns first, then the column you `ORDER BY` or range-scan, then anything you merely select. Reverse it to `(createdAt DESC, authorId)` and the B-tree STILL returns rows in order, so there is still no Sort and it is fast for a prolific author (the course re-measured on 1 Nov 2026 with 1,000,000 notes: 0.118 ms). But it has to walk past everyone else’s newer notes: for an author with 20 old notes it read 3,844 pages in 30.3 ms, versus 13 pages and 0.038 ms with `(authorId, createdAt DESC)`. The planner decides from data statistics — check with EXPLAIN instead of trusting the rule.',
     },
     2900,
-    [lines([5]), plan('(createdAt, authorId) → Sort quay lại', 'warn')],
+    [lines([5]), plan('(createdAt, authorId): tác giả ít bài ⇒ 3.844 trang', 'warn')],
     { sfx: 'lock' }
   );
 
@@ -362,8 +365,8 @@ function buildWrites(): SimStep[] {
     'two',
     { vi: '2 chỉ mục — 336 ms cho 50.000 dòng', en: '2 indexes — 336 ms per 50,000 rows' },
     {
-      vi: 'Mốc chuẩn: khoá chính và một `unique` trên `slug`. Đây là cái giá tối thiểu, vì hai chỉ mục đó không phải lựa chọn của ai cả.',
-      en: 'The baseline: the primary key plus a `unique` on `slug`. This is the floor, because neither of those two indexes was anybody\'s choice.',
+      vi: 'Mốc chuẩn: khoá chính và một `unique` trên `slug`. Hai chỉ mục này đỡ cho ràng buộc (không trùng id, không trùng slug), nên không bỏ được. Mỗi cấu hình: chèn 50.000 dòng, đo một lần trên máy local.',
+      en: 'The baseline: the primary key plus a `unique` on `slug`. These two back constraints (no duplicate id, no duplicate slug), so they cannot go. Each configuration: insert 50,000 rows, measured once on a local machine.',
     },
     2400,
     [
@@ -381,14 +384,15 @@ function buildWrites(): SimStep[] {
     'three',
     { vi: '3 chỉ mục — 382 ms (+14%)', en: '3 indexes — 382 ms (+14%)' },
     {
-      vi: 'Thêm đúng cái chỉ mục hữu ích ở phần trước. Ghi chậm đi 14%, đọc nhanh lên 222 lần. Đó là một cuộc đổi chác dễ chấp nhận — nhưng phải BIẾT là mình đang đổi chác.',
-      en: 'This adds exactly the useful index from the previous mode. Writes get 14% slower, reads get 222× faster. That is an easy trade — but you should know you are making one.',
+      vi: 'Thêm đúng cái chỉ mục hữu ích ở phần trước. Trong phép đo này: chèn hàng loạt chậm đi 14%, truy vấn ở phần trước nhanh lên khoảng 222 lần, và kích thước chỉ mục của bảng từ 47MB lên 62MB. Đó là một cuộc đổi chác dễ chấp nhận — nhưng phải BIẾT là mình đang đổi chác.',
+      en: 'This adds exactly the useful index from the previous mode. In this measurement: bulk inserts get 14% slower, the earlier query gets about 222× faster, and the table’s index size grows from 47MB to 62MB. That is an easy trade — but you should know you are making one.',
     },
     2600,
     [
       lines([5]),
       bar('3 chỉ mục', 382, '382', 'warn'),
       plan('3 chỉ mục (+ authorId,createdAt)  382ms   (+14%)', 'warn'),
+      plan('kích thước chỉ mục: 47MB → 62MB', 'warn'),
     ],
     { sfx: 'blip' }
   );
@@ -397,21 +401,20 @@ function buildWrites(): SimStep[] {
     'six',
     { vi: '6 chỉ mục — 552 ms (+64%), mua về con số không', en: '6 indexes — 552 ms (+64%), buying nothing' },
     {
-      vi: 'Ba chỉ mục thêm vào "cho chắc" trên `title`, `pinned`, `updatedAt` không làm truy vấn nào nhanh hơn, mà làm mọi lần ghi chậm thêm 44% so với bộ hữu ích. Kích thước chỉ mục của bảng cũng đi từ 47MB lên 62MB. Mỗi chỉ mục là một cấu trúc dữ liệu thứ hai mà cơ sở dữ liệu phải bảo trì trên MỌI `INSERT`, `UPDATE` và `DELETE`.',
-      en: 'Three speculative indexes on `title`, `pinned` and `updatedAt` made no query faster and made every write 44% slower than the useful set. The table\'s index size also went from 47MB to 62MB. Every index is a second data structure the database maintains on EVERY `INSERT`, `UPDATE` and `DELETE`.',
+      vi: 'Ba chỉ mục thêm vào "cho chắc" trên `title`, `pinned`, `updatedAt` không làm truy vấn nào trong bài nhanh hơn, mà làm phép chèn này chậm thêm 44% so với bộ hữu ích (552 / 382). Vì sao: mỗi `INSERT` phải thêm một mục vào TỪNG chỉ mục. `UPDATE` thì tuỳ — nếu không sửa cột nào mà chỉ mục tham chiếu và trang còn chỗ, PostgreSQL dùng HOT (heap-only tuple) và không cần mục chỉ mục mới; ngược lại mọi chỉ mục đều nhận mục mới. `DELETE` không gỡ mục chỉ mục ngay — VACUUM dọn sau, cũng tốn công.',
+      en: 'Three speculative indexes on `title`, `pinned` and `updatedAt` made no query in this lesson faster and made this insert 44% slower than the useful set (552 / 382). Why: every `INSERT` adds an entry to EACH index. `UPDATE` depends — if no column referenced by an index changes and the page has room, PostgreSQL uses HOT (heap-only tuple) and needs no new index entries; otherwise every index gets a new entry. `DELETE` does not remove index entries right away — VACUUM cleans them later, which also costs work.',
     },
     2900,
     [
       lines([6]),
       bar('6 chỉ mục', 552, '552', 'err'),
       plan('6 chỉ mục (+ title, pinned, updatedAt) 552ms (+64%)', 'err'),
-      plan('kích thước chỉ mục: 47MB → 62MB', 'err'),
     ],
     {
       sfx: 'error',
       teachingNote: {
-        vi: '"Thêm chỉ mục cho mọi cột xuất hiện trong WHERE" là lời khuyên TỒI.',
-        en: '"Index every column that appears in a WHERE" is bad advice.',
+        vi: '"Thêm chỉ mục cho mọi cột xuất hiện trong WHERE" là lời khuyên tồi: hãy cân chi phí ghi, dung lượng và lợi ích đọc bằng số đo.',
+        en: '"Index every column that appears in a WHERE" is bad advice: weigh write cost, size and read benefit with measurements.',
       },
     }
   );
@@ -420,11 +423,11 @@ function buildWrites(): SimStep[] {
     'rule',
     { vi: 'Luật: chỉ mục đi kèm bằng chứng, trong cùng một pull request', en: 'The rule: an index arrives with its evidence, in the same pull request' },
     {
-      vi: 'Chỉ mục hoá đúng những truy vấn chậm mà bạn ĐO ĐƯỢC, xác nhận bằng `EXPLAIN ANALYZE` rằng kế hoạch đã đổi, rồi xoá những chỉ mục không ai dùng — PostgreSQL tự chỉ ra chúng qua `pg_stat_user_indexes.idx_scan`. Trên cuongthai.com, thêm chỉ mục "cho chắc" vào bảng mà các job AI ghi vào hàng nghìn dòng đã làm chính các job đó chậm đi mà không đổi lại được gì.',
-      en: 'Index the slow queries you actually MEASURED, confirm with `EXPLAIN ANALYZE` that the plan changed, then delete the indexes nobody uses — PostgreSQL points them out through `pg_stat_user_indexes.idx_scan`. On cuongthai.com, "just in case" indexes on a table the AI jobs insert into by the thousand made those jobs measurably slower for no read benefit.',
+      vi: 'Chỉ mục hoá đúng những truy vấn chậm mà bạn ĐO ĐƯỢC, xác nhận bằng `EXPLAIN ANALYZE` rằng kế hoạch đã đổi. `pg_stat_user_indexes.idx_scan` = 0 là ứng viên để XEM XÉT, chưa phải lệnh xoá: kiểm thống kê được reset từ khi nào, chỉ mục có đỡ ràng buộc UNIQUE/khoá chính không, có truy vấn hiếm (báo cáo cuối tháng) hay replica nào dùng không (số đếm là của từng máy); xoá thì cũng đi qua migration và đo lại. Ví dụ hay gặp: bảng mà job nền ghi hàng nghìn dòng — chỉ mục thừa ở đó làm job chậm đi mà không giúp truy vấn nào.',
+      en: 'Index the slow queries you actually MEASURED and confirm with `EXPLAIN ANALYZE` that the plan changed. `pg_stat_user_indexes.idx_scan` = 0 marks a candidate to REVIEW, not an order to drop: check when statistics were last reset, whether the index backs a UNIQUE/primary-key constraint, whether a rare query (month-end report) or a replica uses it (counters are per server); dropping also goes through a migration and gets re-measured. A common case: a table a background job inserts thousands of rows into — surplus indexes there slow the job and help no query.',
     },
     3000,
-    [lines([9, 10]), plan('idx_scan = 0 → chỉ mục này chỉ tốn tiền', 'warn')],
+    [lines([9, 10]), plan('idx_scan = 0 → ứng viên để xem xét, chưa phải lệnh xoá', 'warn')],
     { sfx: 'lock' }
   );
 
@@ -442,8 +445,8 @@ function buildDefeated(): SimStep[] {
     'works',
     { vi: 'Có chỉ mục và dùng được — 0,065 ms', en: 'Indexed and usable — 0.065 ms' },
     {
-      vi: '`slug` có `unique`, và truy vấn so sánh thẳng cột với một giá trị. Index Scan, xong. Ba truy vấn tiếp theo đều chạy trên đúng bảng này, đúng chỉ mục này — và không truy vấn nào dùng được nó.',
-      en: '`slug` is unique, and the query compares the bare column with a value. Index Scan, done. The next three queries run on this same table with this same index — and not one of them can use it.',
+      vi: '`slug` có `unique`, và truy vấn so sánh thẳng cột với một giá trị. Index Scan, xong. Các truy vấn tiếp theo chạy trên đúng bảng này — và cách viết điều kiện khiến chỉ mục không dùng được cho chúng. "Không dùng được" ở đây nghĩa là điều kiện không khớp chỉ mục; bản thân chỉ mục vẫn hợp lệ (không phải trạng thái INVALID trong `pg_index`).',
+      en: '`slug` is unique, and the query compares the bare column with a value. Index Scan, done. The next queries run on this same table — and the way their conditions are written means the index cannot serve them. "Cannot serve" means the condition does not match the index; the index itself is still valid (not the INVALID state in `pg_index`).',
     },
     2400,
     [
@@ -476,8 +479,8 @@ function buildDefeated(): SimStep[] {
     {
       sfx: 'error',
       teachingNote: {
-        vi: 'Đây là bẫy hay gặp nhất: chỉ mục vẫn tồn tại, chỉ là không ai dùng được nó.',
-        en: 'The most common trap of all: the index still exists, it just cannot be used.',
+        vi: 'Bẫy rất hay gặp: chỉ mục vẫn tồn tại, chỉ là không dùng được cho điều kiện viết kiểu này.',
+        en: 'A very common trap: the index still exists, it just cannot serve a condition written this way.',
       },
     }
   );
@@ -486,8 +489,8 @@ function buildDefeated(): SimStep[] {
     'like',
     { vi: 'Dấu sao đứng đầu — B-Tree sắp xếp theo TIỀN TỐ', en: 'A leading wildcard — a B-tree sorts by PREFIX' },
     {
-      vi: "`LIKE '%4242'` không dùng được B-Tree, vì chỉ mục xếp theo tiền tố; `LIKE 'bulk%'` thì dùng được. Trong Prisma, `contains` dịch thành `LIKE '%…%'` và `mode: 'insensitive'` dịch thành `ILIKE` — cả hai đều là quét bảng. Muốn tìm kiếm \"chứa\" thật sự thì cần full-text search hoặc chỉ mục trigram.",
-      en: "`LIKE '%4242'` cannot use a B-tree, because the index is sorted by prefix; `LIKE 'bulk%'` can. In Prisma, `contains` compiles to `LIKE '%…%'` and `mode: 'insensitive'` compiles to `ILIKE` — both seq scans. Real \"contains\" search needs full-text search or a trigram index.",
+      vi: "`LIKE '%4242'` không dùng được B-Tree, vì chỉ mục xếp theo tiền tố. `LIKE 'bulk%'` dùng được KHI chỉ mục hợp collation: với collation mặc định en_US.utf8 giáo trình vẫn thấy Seq Scan (55,7 ms), tới khi có chỉ mục `(slug text_pattern_ops)` mới thành Index Scan (0,11 ms). Trong Prisma, `contains` dịch thành `LIKE '%…%'` và `mode: 'insensitive'` dịch thành `ILIKE` — cả hai không dùng được B-tree thường, trên bảng lớn là quét bảng. Tìm chuỗi con: chỉ mục trigram (`pg_trgm`, GIN/GiST) hỗ trợ `LIKE`/`ILIKE` dạng chứa; còn full-text search là tìm theo TỪ (có tách từ, gốc từ), không phải tìm chuỗi con.",
+      en: "`LIKE '%4242'` cannot use a B-tree, because the index is sorted by prefix. `LIKE 'bulk%'` can — IF the index fits the collation: with the default en_US.utf8 collation the course still saw a Seq Scan (55.7 ms) until an index on `(slug text_pattern_ops)` made it an Index Scan (0.11 ms). In Prisma, `contains` compiles to `LIKE '%…%'` and `mode: 'insensitive'` compiles to `ILIKE` — neither can use a plain B-tree, so on a big table they scan. For substring search, a trigram index (`pg_trgm`, GIN/GiST) supports `LIKE`/`ILIKE` contains-patterns; full-text search matches WORDS (tokenised, stemmed), not substrings.",
     },
     2800,
     [
@@ -501,10 +504,10 @@ function buildDefeated(): SimStep[] {
 
   push(
     'others',
-    { vi: 'Không có chỉ mục, sai kiểu, hoặc lọc quá lỏng', en: 'No index, wrong type, or too little selectivity' },
+    { vi: 'Không có chỉ mục, lệch kiểu, hoặc lọc quá lỏng', en: 'No index, mismatched types, or too little selectivity' },
     {
-      vi: '`title` đơn giản là không có chỉ mục: 31,801 ms. So sánh cột `text` với một con số có thể sinh ra một phép ép kiểu làm chỉ mục vô hiệu. Và chỉ mục trên `pinned` (đúng hai giá trị) thường bị bỏ qua có chủ ý — đọc 40% bảng thông qua chỉ mục còn chậm hơn đọc thẳng.',
-      en: '`title` simply has no index: 31.801 ms. Comparing a `text` column with a number can force a cast that disables the index. And an index on `pinned` (two possible values) is usually ignored on purpose — reading 40% of a table through an index is slower than reading it straight through.',
+      vi: '`title` đơn giản là không có chỉ mục: 31,801 ms. Lệch kiểu thì kết quả tuỳ kiểu cụ thể: cột `text` so với số (`slug = 4242`) thường báo lỗi `operator does not exist: text = integer`; còn cột số nguyên so với số thập phân (`"authorId" = 7.0`, kiểu numeric) thì cột bị ép sang numeric và chỉ mục trên nó không dùng được — kiểm bằng EXPLAIN. Còn `pinned` (hai giá trị): planner ước lượng theo thống kê; nếu điều kiện khớp phần lớn bảng (ví dụ 40%), đọc qua chỉ mục thường đắt hơn đọc thẳng nên nó chọn Seq Scan. Ít giá trị không tự quyết định: nếu chỉ 1% dòng có `pinned = true` thì chỉ mục vẫn có thể được dùng.',
+      en: '`title` simply has no index: 31.801 ms. With mismatched types the outcome depends on the exact types: a `text` column against a number (`slug = 4242`) usually errors with `operator does not exist: text = integer`; an integer column against a decimal (`"authorId" = 7.0`, numeric) gets the column cast to numeric, and its index cannot be used — check with EXPLAIN. As for `pinned` (two values): the planner estimates from statistics; if the condition matches most of the table (say 40%), reading through the index is usually dearer than reading straight through, so it picks a Seq Scan. Few distinct values do not decide it alone: if only 1% of rows have `pinned = true`, the index may still be used.',
     },
     2800,
     [
@@ -520,8 +523,8 @@ function buildDefeated(): SimStep[] {
     'count',
     { vi: '`count(*)` cũng không miễn phí — 40,018 ms', en: '`count(*)` is not free either — 40.018 ms' },
     {
-      vi: 'PostgreSQL không lưu sẵn số dòng: `count(*)` đọc bảng (hoặc trọn một chỉ mục) mỗi lần được gọi. Một endpoint danh sách trả về `{ items, total }` trả cái giá này ở MỌI trang. Với bảng lớn, hoặc bỏ con số chính xác khỏi hợp đồng API, hoặc lấy ước lượng của bộ lập kế hoạch: `SELECT reltuples FROM pg_class WHERE relname = \'Note\'` — vài micro-giây.',
-      en: 'PostgreSQL keeps no stored row count: `count(*)` reads the table (or a whole index) every single time. A list endpoint returning `{ items, total }` pays this on EVERY page. For big tables either drop the exact total from the API contract, or take the planner\'s estimate: `SELECT reltuples FROM pg_class WHERE relname = \'Note\'` — microseconds.',
+      vi: 'Vì MVCC (mỗi giao dịch thấy một ảnh chụp dữ liệu riêng), các giao dịch có thể thấy số dòng khác nhau, nên PostgreSQL không giữ sẵn một con số đếm chính xác: `count(*)` phải quét bảng hoặc một chỉ mục phù hợp theo ảnh chụp của giao dịch, mỗi lần được gọi. Một endpoint danh sách trả về `{ items, total }` trả cái giá này ở mỗi trang. Với bảng lớn, hoặc bỏ con số chính xác khỏi hợp đồng API, hoặc lấy ước lượng: `SELECT reltuples FROM pg_class WHERE relname = \'Note\'` — vài micro-giây. Nhưng `reltuples` chỉ là ước lượng CẢ BẢNG do ANALYZE/VACUUM cập nhật: có thể cũ, và không dùng được cho tổng sau `WHERE`.',
+      en: 'Because of MVCC (each transaction sees its own snapshot), transactions can see different row counts, so PostgreSQL keeps no exact stored count: `count(*)` must scan the table or a suitable index under the transaction’s snapshot, every time. A list endpoint returning `{ items, total }` pays this on each page. For big tables either drop the exact total from the API contract, or take an estimate: `SELECT reltuples FROM pg_class WHERE relname = \'Note\'` — microseconds. But `reltuples` is only a WHOLE-TABLE estimate refreshed by ANALYZE/VACUUM: it can be stale, and it cannot give a total after a `WHERE`.',
     },
     3000,
     [
@@ -543,12 +546,48 @@ export const nodejsIndexScenario: Scenario = {
   id: 'nodejs-index-explain',
   name: { vi: 'Chỉ mục và EXPLAIN ANALYZE', en: 'Indexes and EXPLAIN ANALYZE' },
   tagline: {
-    vi: 'Cùng một truy vấn trên 751.000 dòng: chưa có chỉ mục thì 28,618 ms và đi bộ qua 30.233 trang; có chỉ mục đúng thì 0,129 ms và năm trang — nhanh hơn 222 lần, chủ yếu vì node Sort biến mất. Kèm cái giá phải trả khi ghi và bốn cách chỉ mục âm thầm vô hiệu.',
-    en: 'The same query over 751,000 rows: with no index, 28.618 ms walking 30,233 pages; with the right index, 0.129 ms and five pages — 222× faster, mostly because the Sort node disappears. Plus the write tax, and four ways an index quietly does nothing.',
+    vi: 'Cùng một truy vấn trên 751.000 dòng (số đo giáo trình, PostgreSQL 15.4): chưa có chỉ mục thì 28,618 ms và 30.233 lượt chạm khối; có chỉ mục đúng thì 0,129 ms và năm khối — nhanh hơn ~222 lần trong lần đo này, vì chỉ mục trả dòng đã đúng thứ tự nên LIMIT dừng ngay sau 20 dòng. Kèm cái giá phải trả khi ghi và bốn cách viết điều kiện khiến chỉ mục không dùng được.',
+    en: 'The same query over 751,000 rows (course measurement, PostgreSQL 15.4): with no index, 28.618 ms and 30,233 block accesses; with the right index, 0.129 ms and five blocks — ~222× faster in this run, because the index returns rows already ordered so LIMIT stops after 20. Plus the write tax, and four ways a condition can stop an index from being used.',
   },
   icon: Search,
   accent: '#34d399',
   group: 'nodejs',
+  keywords: ['chi muc', 'index', 'explain', 'explain analyze', 'ke hoach thuc thi', 'query plan', 'seq scan', 'index scan', 'b-tree', 'postgresql', 'prisma', 'buffers', 'HOT', 'pg_trgm', 'count(*)', 'reltuples'],
+  flowLabels: {
+    INTERNAL: { vi: 'Bước của PostgreSQL', en: 'PostgreSQL step' },
+  },
+  references: [
+    {
+      title: 'PostgreSQL — 14.1 Using EXPLAIN',
+      url: 'https://www.postgresql.org/docs/current/using-explain.html',
+      kind: 'official',
+      note: { vi: 'Bản 19: cost là đơn vị tuỳ ý, loops & số trung bình, BUFFERS', en: 'v19: cost units, loops & per-loop averages, BUFFERS' },
+    },
+    {
+      title: 'PostgreSQL — 11.4 Indexes and ORDER BY',
+      url: 'https://www.postgresql.org/docs/current/indexes-ordering.html',
+      kind: 'official',
+      note: { vi: 'Chỉ mục đáp ứng ORDER BY, quét ngược, lợi ích với LIMIT', en: 'Indexes satisfying ORDER BY, backward scans, LIMIT' },
+    },
+    {
+      title: 'PostgreSQL — 66.7 Heap-Only Tuples (HOT)',
+      url: 'https://www.postgresql.org/docs/current/storage-hot.html',
+      kind: 'official',
+      note: { vi: 'Khi nào UPDATE không cần mục chỉ mục mới', en: 'When an UPDATE needs no new index entries' },
+    },
+    {
+      title: 'PostgreSQL — 11.7 Indexes on Expressions',
+      url: 'https://www.postgresql.org/docs/current/indexes-expressional.html',
+      kind: 'official',
+      note: { vi: 'Chỉ mục trên lower(col)', en: 'An index on lower(col)' },
+    },
+    {
+      title: 'PostgreSQL — pg_trgm: Index Support',
+      url: 'https://www.postgresql.org/docs/current/pgtrgm.html#PGTRGM-INDEX',
+      kind: 'official',
+      note: { vi: 'GIN/GiST trigram hỗ trợ LIKE/ILIKE dạng chứa', en: 'GIN/GiST trigram indexes for contains-style LIKE/ILIKE' },
+    },
+  ],
   lesson: {
     course: 'nodejs',
     code: '7.5',
@@ -567,7 +606,7 @@ export const nodejsIndexScenario: Scenario = {
         {
           value: 'before',
           label: 'Chưa có chỉ mục',
-          fullLabel: 'Seq Scan — 28,618 ms, vứt đi 490.980 dòng',
+          fullLabel: 'Seq Scan — 28,618 ms, ≈ 491.000 dòng bị lọc bỏ',
           color: '#f43f5e',
           hint: { vi: 'đọc trọn bảng để lấy hai mươi dòng', en: 'the whole table read to return twenty rows' },
         },
@@ -576,7 +615,7 @@ export const nodejsIndexScenario: Scenario = {
           label: 'Có chỉ mục',
           fullLabel: 'Index Scan — 0,129 ms, 5 trang, hết Sort',
           color: '#34d399',
-          hint: { vi: 'nhanh hơn 222 lần', en: '222× faster' },
+          hint: { vi: 'nhanh hơn ~222 lần trong lần đo này', en: '~222× faster in this run' },
         },
         {
           value: 'writes',
@@ -587,10 +626,10 @@ export const nodejsIndexScenario: Scenario = {
         },
         {
           value: 'defeated',
-          label: 'Chỉ mục vô hiệu',
-          fullLabel: 'lower() · LIKE %… · sai kiểu · count(*)',
+          label: 'Chỉ mục không dùng được',
+          fullLabel: 'lower() · LIKE %… · lệch kiểu · count(*)',
           color: '#a78bfa',
-          hint: { vi: 'chỉ mục vẫn còn đó, chỉ là không ai dùng được', en: 'the index is still there, just unusable' },
+          hint: { vi: 'chỉ mục vẫn còn đó, điều kiện không khớp nó', en: 'the index is still there, the condition does not match it' },
         },
       ],
     },

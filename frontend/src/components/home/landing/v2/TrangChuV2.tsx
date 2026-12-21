@@ -51,6 +51,10 @@ import { getLandingCopy } from '../landingCopy';
 const ICON_LO_TRINH: Record<string, LucideIcon> = { Monitor, Server, Infinity: InfinityIcon, Layers, Sparkles, Grid3x3 };
 const iconLoTrinh = (ten: string | null): LucideIcon => (ten && ICON_LO_TRINH[ten]) || Route;
 
+// "Vào học thử" của khách ⇒ bài học thử ĐẦU TIÊN của Java Core chuyên sâu (có video + bài đọc). Không ghi id/slug bài: trang
+// học tự mở bài thử đầu theo luật máy chủ (src/services/course/hocThu.ts), nên link không hỏng khi seed lại.
+const DUONG_HOC_THU = '/courses/java-core-chuyen-sau/learn';
+
 const KHUNG = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8';
 const THE =
   'rounded-ct-lg border border-ct-border bg-ct-surface transition-[border-color,box-shadow] duration-[120ms] ease-ct ct-anim';
@@ -336,7 +340,7 @@ function Hero({
               )
             ) : (
               <>
-                <Button href="/register" size="lg" rightIcon={<ArrowRight size={18} aria-hidden="true" />}>
+                <Button href={DUONG_HOC_THU} size="lg" rightIcon={<ArrowRight size={18} aria-hidden="true" />}>
                   {c.hero.batDau}
                 </Button>
                 <Button href="/courses" size="lg" variant="secondary">

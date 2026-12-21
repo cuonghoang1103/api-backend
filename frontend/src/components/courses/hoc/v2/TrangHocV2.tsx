@@ -81,6 +81,8 @@ export interface TrangHocV2Props {
   khungVideoRef: RefObject<HTMLDivElement>;
   khungNoiDungRef: RefObject<HTMLDivElement>;
   daDangNhap: boolean;
+  /** Khách / chưa ghi danh: chỉ mở bài học thử, giấu mọi thứ cần tài khoản. */
+  xemThu: boolean;
   certificate: { id: number; certificateNumber: string } | null;
   redeemCode: { code: string; expiresAt: string | null } | null;
   redeeming: boolean;
@@ -140,6 +142,7 @@ export default function TrangHocV2({
   khungVideoRef,
   khungNoiDungRef,
   daDangNhap,
+  xemThu,
   certificate,
   redeemCode,
   redeeming,
@@ -400,6 +403,7 @@ export default function TrangHocV2({
         setLocale={setLocale}
         h={h}
         overallProgress={overallProgress}
+        xemThu={xemThu}
         prevLesson={prevLesson}
         nextLesson={nextLesson}
         onChonBai={chonBaiV2}
@@ -432,6 +436,7 @@ export default function TrangHocV2({
               soBaiXong={soBaiXong}
               tongBai={tongBai}
               overallProgress={overallProgress}
+              xemThu={xemThu}
               isCompleted={isCompleted}
               lessonDuration={lessonDuration}
               expandedSections={expandedSections}
@@ -479,6 +484,7 @@ export default function TrangHocV2({
             khungVideoRef={khungVideoRef}
             khungNoiDungRef={khungNoiDungRef}
             daDangNhap={daDangNhap}
+            xemThu={xemThu}
             certificate={certificate}
             redeemCode={redeemCode}
             redeeming={redeeming}
@@ -549,6 +555,7 @@ export default function TrangHocV2({
                 soBaiXong={soBaiXong}
                 tongBai={tongBai}
                 overallProgress={overallProgress}
+                xemThu={xemThu}
                 isCompleted={isCompleted}
                 lessonDuration={lessonDuration}
                 expandedSections={expandedSections}
@@ -609,6 +616,7 @@ export default function TrangHocV2({
           slug={slug}
           h={h}
           daXong={isCompleted(currentLesson.id)}
+          xemThu={xemThu}
           savingProgress={savingProgress}
           prevLesson={prevLesson}
           nextLesson={nextLesson}

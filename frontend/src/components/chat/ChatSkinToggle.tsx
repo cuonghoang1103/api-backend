@@ -12,6 +12,7 @@ import { motion } from 'framer-motion';
 import { TerminalSquare, Sparkles } from 'lucide-react';
 import { useChatSkinStore, type ChatSkin } from '@/store/chatSkinStore';
 import { cn } from '@/lib/utils';
+import { useL } from '@/components/chat/useL';
 
 const OPTIONS: { id: ChatSkin; icon: typeof TerminalSquare; title: string }[] = [
   { id: 'terminal', icon: TerminalSquare, title: 'Giao diện Terminal (bản gốc)' },
@@ -25,6 +26,7 @@ export default function ChatSkinToggle({
   tone?: 'terminal' | 'studio';
   className?: string;
 }) {
+  const L = useL();
   const skin = useChatSkinStore((s) => s.skin);
   const setSkin = useChatSkinStore((s) => s.setSkin);
   const isStudioTone = tone === 'studio';
@@ -32,8 +34,8 @@ export default function ChatSkinToggle({
   return (
     <div
       role="group"
-      aria-label="Đổi giao diện chat"
-      title="Đổi giao diện chat"
+      aria-label={L('Đổi giao diện chat', 'Change chat theme')}
+      title={L('Đổi giao diện chat', 'Change chat theme')}
       className={cn(
         'relative flex items-center gap-0.5 rounded-full p-0.5',
         isStudioTone
@@ -50,8 +52,8 @@ export default function ChatSkinToggle({
             type="button"
             onClick={() => setSkin(id)}
             aria-pressed={active}
-            aria-label={title}
-            title={title}
+            aria-label={L(title)}
+            title={L(title)}
             className={cn(
               'relative flex h-7 w-8 items-center justify-center rounded-full transition-colors',
               active

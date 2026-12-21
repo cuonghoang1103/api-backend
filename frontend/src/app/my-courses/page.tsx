@@ -58,7 +58,7 @@ export default function MyCoursesPage() {
   useEffect(() => {
     if (!mounted || isLoading) return;
     if (!isAuthenticated) {
-      router.push('/login');
+      router.push('/login?callbackUrl=%2Fmy-courses');
     }
   }, [mounted, isLoading, isAuthenticated, router]);
 

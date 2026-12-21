@@ -41,14 +41,14 @@ interface YouTubePlayerInstance {
 
 let ytPlayerInstance: YouTubePlayerInstance | null = null;
 let ytContainerMounted = false;
-// Flag: true once the YouTube IFrame API has loaded and we've created
-// the hidden player. This player stays alive for the entire session,
-// which is critical for mobile: every new YouTube iframe starts in a
-// "no gesture yet" state and needs a user tap before it can autoplay.
-// By creating ONE hidden player on app load (or on first music interaction)
-// and keeping it alive, all subsequent track changes via loadVideoById()
-// inherit that gesture context — no more "ấn play nhiều lần mới nghe được".
-let ytPlayerWarmedUp = false;
+// One hidden player for the whole session: a new iframe starts without any
+// gesture context on phones, so it is created ONCE — by the first press of
+// play, already holding the chosen video — and every later track goes
+// through loadVideoById() on that same iframe.
+// `ytSanSang` = onReady đã bắn; trước đó các hàm (seekTo, mute…) chưa tồn tại trên player.
+let ytSanSang = false;
+// Video cần phát MỚI NHẤT: đổi bài trong lúc API/player còn đang nạp thì onReady đọc ở đây.
+let ytYeuCau: { videoId: string; startSeconds: number } | null = null;
 
 // Export for use by other components
 export function getYouTubePlayer(): YouTubePlayerInstance | null {
@@ -106,83 +106,26 @@ function ensureYouTubePlaying(player: YouTubePlayerInstance) {
 }
 
 /**
- * Create (or reuse) the hidden YouTube player so it can be "warmed up"
- * during the user-gesture window. Once created the iframe stays alive for
- * the session — every subsequent loadVideoById() call inherits its gesture
- * context, which eliminates the "ấn play nhiều lần mới nghe được" problem.
- *
- * On mobile, YouTube iframes require a user gesture before they can
- * autoplay. By creating this iframe while we're still inside a gesture
- * event (e.g. the user just tapped a search result), the iframe's
- * `activated` state is set and subsequent playVideo() calls succeed
- * even when they fire from setTimeout/requestAnimationFrame callbacks.
- *
- * NOTE: This function does NOT set up playback event listeners
- * (onStateChange, onEnded, onError). Those are set up by handleYouTubeTrack
- * when a real track is loaded. This keeps the warm-up player "dumb" —
- * it just creates the iframe in an activated state.
+ * iOS/Android có thể nuốt lần phát đầu: API nạp xong thì cử chỉ bấm đã hết hiệu lực (cũng xảy ra khi "nghe cùng nhau"
+ * phát bài do người khác chọn). Khi đó cú chạm KẾ TIẾP ở bất kỳ đâu gọi thẳng playVideo() trong chính cử chỉ ấy.
+ * Tự gỡ ngay khi player báo PLAYING.
  */
-function warmUpYouTubePlayer() {
-  if (ytPlayerWarmedUp || !window.YT?.Player) return;
-
-  mountYouTubeContainer();
-
-  // If a player already exists, just mark as warmed.
-  if (ytPlayerInstance) {
-    ytPlayerWarmedUp = true;
-    return;
-  }
-
-  const player = new window.YT.Player('youtube-player', {
-    height: '1',
-    width: '1',
-    videoId: 'dQw4w9WgXcQ', // dummy placeholder — never visible
-    playerVars: {
-      autoplay: 0,
-      controls: 0,
-      disablekb: 1,
-      enablejsapi: 1,
-      fs: 0,
-      iv_load_policy: 3,
-      modestbranding: 1,
-      origin: window.location.origin,
-      playsinline: 1,
-      rel: 0,
-      cc_load_policy: 0,
-    },
-    events: {
-      onReady: () => {
-        ytPlayerWarmedUp = true;
-        // Set volume to the user's saved level so the warm-up iframe
-        // doesn't blast audio if somehow play gets called on it.
-        if (ytMuted) {
-          ytPlayerInstance?.mute();
-        } else {
-          const ytVol = Math.round(Math.max(0, Math.min(1, useMusicStore.getState().volume)) * 100);
-          ytPlayerInstance?.setVolume(ytVol);
-          ytVolume = ytVol;
-        }
-      },
-      // ONE delegating onStateChange/onError, registered here at
-      // creation and NEVER again. They forward to the per-track
-      // `ytOnStateChange` / `ytOnError` refs, which handleYouTubeTrack
-      // swaps per track. This is the fix for the "queue jumps to the
-      // last song after ~7 tracks" bug: previously every track called
-      // player.addEventListener('onStateChange', ...) — and the YT
-      // IFrame API ACCUMULATES listeners (it does NOT replace), so on
-      // the Nth track all N handlers fired next() at once, skipping
-      // ~N tracks per end event. A single delegating listener fires
-      // exactly once.
-      onStateChange: (e: unknown) => {
-        const evt = e as { data: number };
-        ytOnStateChange?.(evt.data);
-      },
-      onError: (e: unknown) => {
-        ytOnError?.(e);
-      },
-    },
-  });
-  ytPlayerInstance = player;
+let ytGoMoKhoa: (() => void) | null = null;
+function choChamDeMoKhoa() {
+  if (ytGoMoKhoa || typeof document === 'undefined') return;
+  const moKhoa = () => {
+    if (!ytSanSang || !useMusicStore.getState().isPlaying) return;
+    try {
+      if (ytPlayerInstance?.getPlayerState?.() !== window.YT?.PlayerState?.PLAYING) ytPlayerInstance?.playVideo();
+    } catch { /* player vừa bị huỷ */ }
+  };
+  document.addEventListener('click', moKhoa, true);
+  document.addEventListener('touchend', moKhoa, true);
+  ytGoMoKhoa = () => {
+    document.removeEventListener('click', moKhoa, true);
+    document.removeEventListener('touchend', moKhoa, true);
+    ytGoMoKhoa = null;
+  };
 }
 
 function unmountYouTubeContainer() {
@@ -191,17 +134,17 @@ function unmountYouTubeContainer() {
   if (container) container.remove();
   ytContainerMounted = false;
   ytPlayerInstance = null;
-  ytPlayerWarmedUp = false;
+  ytSanSang = false;
+  ytYeuCau = null;
+  ytGoMoKhoa?.();
 }
 
 let ytVolume = 70;
 let ytMuted = false;
 
-// Module-level callback refs so warmUpYouTubePlayer can set them once
-// and handleYouTubeTrack can update them per track without recreating
-// the iframe. This is critical for mobile: destroying/recreating the
-// iframe per track resets the gesture context and causes the
-// "ấn play nhiều lần" problem.
+// Module-level callback refs: handleYouTubeTrack swaps them per track without
+// recreating the iframe (recreating resets the gesture context on mobile and
+// causes the "ấn play nhiều lần" problem).
 let ytOnStateChange: ((state: number) => void) | null = null;
 let ytOnEnded: (() => void) | null = null;
 let ytOnError: ((err: unknown) => void) | null = null;
@@ -214,30 +157,6 @@ function createYouTubePlayer(
   onEnded: () => void,
   onError: (err: unknown) => void,
 ): YouTubePlayerInstance {
-  // If we already have a warm player, we don't need to recreate it.
-  // The caller (handleYouTubeTrack) will use loadVideoById on the
-  // existing instance. This is the fix for the "ấn play nhiều lần"
-  // bug: previously, every new track destroyed and recreated the
-  // YouTube iframe, which reset its gesture context on mobile.
-  if (ytPlayerInstance) {
-    // Just swap the delegated callback refs — the player's SINGLE
-    // onStateChange/onError listeners (registered once at creation)
-    // already forward to these refs. Do NOT call addEventListener here:
-    // the YT IFrame API accumulates listeners, which was the root cause
-    // of the "queue jumps to the last song" bug.
-    ytOnStateChange = onStateChange;
-    ytOnEnded = onEnded;
-    ytOnError = onError;
-
-    // Invoke onReady to unblock the track-loading flow.
-    // The warm player is already initialized, so this is synchronous.
-    setTimeout(onReady, 0);
-    return ytPlayerInstance;
-  }
-
-  // Store callbacks so the warm-up player can pick them up.
-  // This allows handleYouTubeTrack to set up events even when
-  // the iframe was created by warmUpYouTubePlayer.
   ytOnStateChange = onStateChange;
   ytOnEnded = onEnded;
   ytOnError = onError;
@@ -265,6 +184,8 @@ function createYouTubePlayer(
     events: {
       onReady: (e: unknown) => {
         const evt = e as { target: YouTubePlayerInstance };
+        ytPlayerInstance = evt.target;
+        ytSanSang = true;
         ytVolume = evt.target.getVolume();
         onReady();
       },
@@ -274,6 +195,7 @@ function createYouTubePlayer(
       // of the player — no per-track accumulation.
       onStateChange: (e: unknown) => {
         const evt = e as { data: number };
+        if (evt.data === window.YT?.PlayerState?.PLAYING) ytGoMoKhoa?.();
         ytOnStateChange?.(evt.data);
       },
       onError: (e: unknown) => {
@@ -451,9 +373,8 @@ export default function MusicAudioController() {
     }, 500);
   }, [stopYouTubePolling, setCurrentTime, setDuration]);
 
-  // Mount YouTube container once
+  // Teardown only — the container is mounted by createYouTubePlayer, on the first press of play.
   useEffect(() => {
-    mountYouTubeContainer();
     return () => {
       stopYouTubePolling();
       if (ytPlayerInstance) {
@@ -464,72 +385,22 @@ export default function MusicAudioController() {
     };
   }, [stopYouTubePolling]);
 
-  // ── Warm up YouTube player on first user interaction ─────────────────
-  // This is the KEY fix for mobile: we create the hidden YouTube iframe
-  // during a user gesture (click/touch) so it inherits the gesture context.
-  // Once created, the iframe stays alive for the session. Every subsequent
-  // loadVideoById() inherits that context and can autoplay without
-  // additional taps. This eliminates the "ấn play nhiều lần mới nghe được"
-  // problem entirely.
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    const handleFirstInteraction = () => {
-      loadYouTubeAPI().then(() => {
-        // Only warm up if we don't already have a player.
-        // This is safe to call multiple times.
-        if (!ytPlayerWarmedUp && !ytPlayerInstance) {
-          warmUpYouTubePlayer();
-        }
-      });
-      // Remove listener after first interaction — one warm-up is enough.
-      document.removeEventListener('click', handleFirstInteraction, true);
-      document.removeEventListener('touchstart', handleFirstInteraction, true);
-    };
-
-    // If API is already loaded, warm up immediately.
-    if (window.YT?.Player) {
-      warmUpYouTubePlayer();
-    } else {
-      document.addEventListener('click', handleFirstInteraction, true);
-      document.addEventListener('touchstart', handleFirstInteraction, true);
-    }
-
-    return () => {
-      document.removeEventListener('click', handleFirstInteraction, true);
-      document.removeEventListener('touchstart', handleFirstInteraction, true);
-    };
-  }, []);
-
   // ── YouTube playback handler ──────────────────────────────────────
   const handleYouTubeTrack = useCallback(
     (videoId: string, shouldPlay: boolean, startSeconds = 0) => {
+      ytYeuCau = { videoId, startSeconds };
+
       if (!window.YT?.Player) {
-        // API not ready — trigger warm-up (creates the iframe during the
-        // current gesture context) and retry once the API loads.
+        // Lần bấm phát đầu tiên: nạp API rồi tạo player với đúng video đã chọn. Trong lúc chờ mà người dùng
+        // chuyển bài (hoặc sang nhạc thường ⇒ ytYeuCau = null) thì bỏ lượt này.
         loadYouTubeAPI().then(() => {
-          warmUpYouTubePlayer();
-          // Use setTimeout 0 to let the iframe initialize, then load the track.
-          // This gives YouTube's IFrame API time to be ready for loadVideoById.
-          setTimeout(() => {
-            handleYouTubeTrack(videoId, shouldPlay, startSeconds);
-          }, 50);
+          if (ytYeuCau?.videoId === videoId) handleYouTubeTrack(videoId, shouldPlay, startSeconds);
         });
         return;
       }
 
-      // Ensure iframe is created before we try to load the track.
-      // This handles the case where the API is ready but warmUp hasn't run yet.
-      if (!ytPlayerInstance) {
-        warmUpYouTubePlayer();
-        // Retry after warm-up — the iframe will be created synchronously
-        // (or microtask-delayed) so this recursive call will hit the
-        // ytPlayerInstance path below.
-        setTimeout(() => {
-          handleYouTubeTrack(videoId, shouldPlay, startSeconds);
-        }, 50);
-        return;
-      }
+      // Player đang được tạo: onReady tự nạp `ytYeuCau` mới nhất.
+      if (ytPlayerInstance && !ytSanSang) return;
 
       // Reuse the existing player whenever possible. Destroy+recreate per
       // track (the old behaviour) resets the iframe's user-gesture
@@ -586,13 +457,16 @@ export default function MusicAudioController() {
             try { player.setPlaybackRate(Math.max(0.5, Math.min(2, savedRate))); } catch { /* ignore */ }
           }
           startYouTubePolling(player);
-          if (wantPlay) ensureYouTubePlaying(player);
+          if (wantPlay) {
+            choChamDeMoKhoa();
+            ensureYouTubePlaying(player);
+          }
           return;
         } catch {
           // Player wedged — fall through to a clean recreate below.
           try { player.destroy(); } catch { /* ignore */ }
           ytPlayerInstance = null;
-          ytPlayerWarmedUp = false;
+          ytSanSang = false;
         }
       }
 
@@ -603,6 +477,12 @@ export default function MusicAudioController() {
         startSeconds,
         () => {
           // onReady
+          const yeuCau = ytYeuCau;
+          if (!yeuCau) return; // đã chuyển sang nhạc thường trong lúc player còn đang tạo
+          if (yeuCau.videoId !== videoId) {
+            handleYouTubeTrack(yeuCau.videoId, false, yeuCau.startSeconds);
+            return;
+          }
           if (ytMuted) {
             ytPlayerInstance?.mute();
           } else {
@@ -634,6 +514,7 @@ export default function MusicAudioController() {
           if (wantPlay) {
             const player = ytPlayerInstance!;
             player.playVideo();
+            choChamDeMoKhoa();
             // Autoplay-block detection: some browsers reject playVideo()
             // from onReady when it lands outside the user-gesture window —
             // the disc spins but no audio. ensureYouTubePlaying probes for
@@ -702,7 +583,8 @@ export default function MusicAudioController() {
 
   // Sync YouTube volume
   useEffect(() => {
-    if (!ytPlayerInstance) return;
+    ytMuted = isMuted; // onReady đọc cờ này
+    if (!ytPlayerInstance || !ytSanSang) return;
     if (isMuted) {
       ytPlayerInstance.mute();
       ytMuted = true;
@@ -723,7 +605,7 @@ export default function MusicAudioController() {
 
   // Seek YouTube
   useEffect(() => {
-    if (!ytPlayerInstance || !currentTrack) return;
+    if (!ytPlayerInstance || !ytSanSang || !currentTrack) return;
     // Skip if user is dragging the seek bar — the polling loop will update
     // currentTime naturally once they release, so there's no need to
     // constantly re-seek and fight the feedback loop.
@@ -997,6 +879,9 @@ export default function MusicAudioController() {
         audio.pause();
         audio.src = '';
       }
+      // Chưa bấm phát (bài khôi phục từ lần trước) ⇒ chưa đụng tới YouTube;
+      // hiệu ứng play/pause bên dưới tạo player ở lần bấm phát đầu tiên.
+      if (!ytPlayerInstance && !useMusicStore.getState().isPlaying) return;
       // Always pass shouldPlay=false at load time. The play/pause
       // effect below will start playback once the player is ready.
       // The store's currentTime at this point is whatever was last
@@ -1006,6 +891,7 @@ export default function MusicAudioController() {
     }
 
     // Local track: stop YouTube (don't destroy — we may come back)
+    ytYeuCau = null;
     if (ytPlayerInstance) {
       try { ytPlayerInstance.pauseVideo(); } catch { /* ignore */ }
     }
@@ -1128,7 +1014,14 @@ export default function MusicAudioController() {
 
     if (isYT) {
       const player = ytPlayerInstance;
-      if (!player) return;
+      if (!player) {
+        const { isYT: phatYT, videoId } = isYouTubeUrl(
+          getMediaUrl(currentTrack.localPath, currentTrack.audioUrl, currentTrack.id),
+        );
+        if (isPlaying && phatYT) handleYouTubeTrack(videoId, false, useMusicStore.getState().currentTime);
+        return;
+      }
+      if (!ytSanSang) return; // onReady tự phát nếu lúc đó store vẫn đang "phát"
       try {
         if (isPlaying) {
           player.playVideo();
@@ -1166,7 +1059,7 @@ export default function MusicAudioController() {
     } else {
       audio.pause();
     }
-  }, [isPlaying, currentTrack?.id, currentTrack?.audioUrl, ensureAnalyser]);
+  }, [isPlaying, currentTrack?.id, currentTrack?.audioUrl, ensureAnalyser, handleYouTubeTrack]);
 
   // End-of-track auto-advance is handled in the audio-init effect above:
   //   - `timeupdate` fires `next()` once when currentTime >= duration - 0.3

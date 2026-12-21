@@ -4,9 +4,8 @@ import type { Prisma } from '@prisma/client';
 import path from 'path';
 import { randomBytes } from 'crypto';
 import { prisma } from '../config/database.js';
-import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js';
+import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
-import { isProEffective } from '../services/pro.service.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
 import { docSlideHoi } from '../services/courseTutor.context.js';
@@ -23,7 +22,11 @@ import type { ApiResponse } from '../types/index.js';
 import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoaHoc.js';
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
-import { RIENG_ADMIN, assertCanAccessCourseContent, laRiengAdmin } from '../services/course/quyenNoiDung.js';
+import {
+  RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
+} from '../services/course/quyenNoiDung.js';
+import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
+import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
@@ -405,7 +408,7 @@ async function syncCourseStats(courseId: number) {
 
 async function serializeCourse(
   courseId: number,
-  options?: { includeDraftLessons?: boolean; userId?: number }
+  options?: { includeDraftLessons?: boolean; userId?: number; coGocHocThu?: boolean }
 ) {
   const course = await prisma.course.findUnique({
     where: { id: courseId },
@@ -453,77 +456,18 @@ async function serializeCourse(
       })
     : null;
 
-  // Decide whether the requesting user is allowed to see the full
-  // lesson content. We compute this ONCE here and apply it to every
-  // lesson in the response so the redaction logic is centralized.
-  //
-  //   - Free course + logged in: full content, no enrollment needed.
-  //   - Free course + anonymous: only isFreePreview lessons (frontend
-  //     shows a "đăng nhập để xem thêm" notice). No paywall.
-  //   - Paid course + not enrolled: redact content (no videoUrl,
-  //     no teachingNotes, no sourceCodeUrl, no documents).
-  //   - Paid course + enrolled: full content.
-  //   - Paid course + instructor: full content (their own course).
-  //   - includeDraftLessons: caller is admin; trust them.
-  //
-  // Edge case: a course can have `isFree=true` AND `price>0`
-  // (admin toggled the checkbox but also set a real price). We
-  // treat that as a paid course with free preview lessons —
-  // `isFree=true` then acts only as the global "previewable"
-  // signal, not a bypass.
-  //
-  // CRITICAL: we also check for a PAID/COMPLETED CourseOrder.
-  // An enrollment row alone is not enough — students who
-  // enrolled when the course was free keep their enrollment
-  // row after the admin flips on a price, and without this
-  // second check they would retain full access for free. This
-  // is the bug we just fixed (see also assertCanAccessCourseContent
-  // for the same pattern in the gating helper).
-  // `accessType` is the authoritative field. `isFree` is kept for backward
-  // compatibility: a course with `accessType='FREE'` OR the legacy
-  // `isFree=true && price<=0` bypasses enrollment.
-  const isFree = course.accessType === 'FREE' || (course.isFree && Number(course.price) <= 0);
-  const isCodeCourse = course.accessType === 'CODE';
-  const isOwner = options?.userId !== undefined && course.instructorId === options.userId;
-  // Expired enrollments do not grant access. Frontend receives enrollmentExpiresAt
-  // to surface the "access expired" message and offer re-purchase.
-  const enrollmentExpired = enrollment?.expiresAt
-    ? enrollment.expiresAt.getTime() < Date.now()
-    : false;
-  let hasPaidOrder = false;
-  if (options?.userId && !isFree && !isOwner) {
-    const order = await prisma.courseOrder.findFirst({
-      where: {
-        userId: options.userId,
-        courseId,
-        status: { in: ['PAID', 'COMPLETED'] },
-      },
-      select: { id: true },
-    });
-    hasPaidOrder = Boolean(order);
-  }
-  // CODE enrollment grants access for CODE courses (legacy) and PAID courses
-  // (admin "Trả phí or Mã kích hoạt" type). A FREE enrollment never unlocks a CODE/PAID course.
-  const isPaidOrCodeCourse = isCodeCourse || course.accessType === 'PAID';
-  const hasCodeEnrollment = enrollment?.source === 'CODE' && !enrollmentExpired;
-  // Pro members (and admins) unlock all courses without a code/order.
-  const hasProAccess = options?.userId && !isOwner ? await isProEffective(options.userId) : false;
-  const hasPaidAccess = options?.includeDraftLessons
-    || isOwner
-    || hasProAccess
-    // Free course: any LOGGED-IN user sees full content — no enrollment
-    // needed. Anonymous visitors still get only isFreePreview lessons (the
-    // frontend shows a "đăng nhập để xem thêm" notice). Only PAID/CODE
-    // courses require enrollment/payment/code (handled by the clauses below).
-    || (isFree && !isCodeCourse && Boolean(options?.userId))
-    || (hasPaidOrder && !enrollmentExpired)
-    || (isPaidOrCodeCourse && hasCodeEnrollment);
+  // Ai học được cả khoá: MỘT cửa duy nhất — quyenNoiDung.ts › coQuyenHocKhoa (chế độ khoá do admin đặt, Pro, đơn đã trả,
+  // mã kích hoạt, ghi danh trước khi khoá thôi miễn phí). Trước 22/12/2026 công thức này chép lại ở đây và trôi dần khỏi bản gốc.
+  const cheDo = truongQuyen(course, await cauHinhQuyen());
+  const hasPaidAccess = Boolean(options?.includeDraftLessons)
+    || (options?.userId ? await coQuyenHocKhoa(options.userId, courseId) : false);
 
   // Admin/builder view (includeDraftLessons): return the REAL DIRECT video
   // URL, never the redacted null — otherwise the /admin builder loads an
   // empty field and a subsequent save wipes the uploaded video. Students
   // still get the redacted URL + a signed one at play time.
   const isAdminView = Boolean(options?.includeDraftLessons);
+  const hocThu = await baiHocThuCuaKhoa(courseId); // luật duy nhất: services/course/hocThu.ts
 
   const totalPublishedLessons = course.sections.reduce(
     (sum, section) => sum + section.lessons.length,
@@ -543,14 +487,17 @@ async function serializeCourse(
     description: course.description,
     thumbnailUrl: course.thumbnailUrl,
     previewVideoUrl: course.previewVideoUrl,
-    price: Number(course.price),
-    discountPrice: course.discountPrice ? Number(course.discountPrice) : undefined,
+    // Màn soạn của admin nhận cột GỐC; mọi nơi khác nhận chế độ đang hiệu lực.
+    price: isAdminView ? Number(course.price) : cheDo.price,
+    discountPrice: isAdminView ? (course.discountPrice ? Number(course.discountPrice) : undefined) : cheDo.discountPrice,
+    mienPhiToi: cheDo.mienPhiToi,
+    cheDoQuyen: cheDo.accessType,
     discountExpiresAt: course.discountExpiresAt,
     level: course.level,
     language: course.language,
     academyType: course.academyType,
-    accessType: course.accessType,
-    isFree: course.isFree,
+    accessType: isAdminView ? course.accessType : cheDo.accessType,
+    isFree: isAdminView ? course.isFree : cheDo.isFree,
     isFeatured: course.isFeatured,
     isPublished: course.isPublished,
     publishedAt: course.publishedAt,
@@ -607,7 +554,8 @@ async function serializeCourse(
           lessonType: lesson.lessonType,
           videoDurationSeconds: lesson.videoDurationSeconds,
           thumbnailUrl: lesson.thumbnailUrl,
-          isFreePreview: lesson.isFreePreview,
+          // Màn soạn của admin nhận cờ GỐC trong CSDL (lưu lại không được làm đổi dữ liệu); mọi nơi khác theo luật học thử.
+          isFreePreview: isAdminView || options?.coGocHocThu ? lesson.isFreePreview : hocThu.has(lesson.id),
           isPublished: lesson.isPublished,
           sortOrder: lesson.sortOrder,
           createdAt: lesson.createdAt,
@@ -638,19 +586,27 @@ async function serializeCourse(
             sourceCodeUrl: lesson.details?.sourceCodeUrl,
             teachingNotes: lesson.details?.teachingNotes,
             details: lesson.details
-              ? { ...lesson.details, videoUrl: isAdminView ? lesson.details.videoUrl : redactDirectVideoUrl(platform, lesson.details.videoUrl) }
+              ? {
+                  ...lesson.details,
+                  // Cả ba cột video, không chỉ cột cũ: videoUrlVi/En từng lọt URL R2 gốc cạnh `videoTracks` đã che.
+                  ...(isAdminView ? {} : {
+                    videoUrl: redactDirectVideoUrl(platform, lesson.details.videoUrl),
+                    videoUrlVi: redactDirectVideoUrl(lesson.details.videoPlatformVi ?? 'DIRECT', lesson.details.videoUrlVi),
+                    videoUrlEn: redactDirectVideoUrl(lesson.details.videoPlatformEn ?? 'DIRECT', lesson.details.videoUrlEn),
+                  }),
+                }
               : lesson.details,
           };
         }
 
         // Not enrolled on a paid course: strip the paid content
-        // fields. Exception: isFreePreview lessons stay public
+        // fields. Exception: trial lessons (hocThu.ts) stay public
         // (with documents) so the marketing site can show what
         // the student would get. All other lessons hide their
         // document list too — even a doc ID would let an
         // attacker hit /documents/:id/download if they could
         // guess it.
-        if (lesson.isFreePreview) {
+        if (hocThu.has(lesson.id)) {
           const previewTracks = serializeVideoTracks(lesson.details, lesson.videoUrl);
           return {
             ...base,
@@ -680,6 +636,8 @@ async function serializeCourse(
           // depth, but it also stops any future code path that
           // exposes this object from leaking document IDs.
           documents: [],
+          // Đề bài tập (instructions…) cũng là nội dung khoá: trước 22/12/2026 khách đọc được ở mọi bài không học thử.
+          assignments: [],
         };
       }),
     })),
@@ -690,7 +648,9 @@ async function serializeCourse(
     // FREE course (hasPaidAccess) who has no enrollment row. Otherwise the
     // learn page bounces them back to the detail page. Anonymous users have
     // hasPaidAccess=false, so they still get the public detail page.
-    isEnrolled: Boolean(enrollment) || Boolean(options?.includeDraftLessons) || hasPaidAccess,
+    // Dòng ghi danh KHÔNG còn quyền học (khoá đã thôi miễn phí) không tính là đã ghi danh — chỉ giữ cho ghi danh HẾT HẠN, để
+    // trang nói đúng "đã hết hạn, gia hạn" (kèm enrollmentExpiresAt).
+    isEnrolled: hasPaidAccess || Boolean(enrollment?.expiresAt && enrollment.expiresAt.getTime() < Date.now()),
     // Admins / the instructor: surface an explicit flag so the detail page
     // can show a direct "Vào học ngay" button that bypasses the
     // free/code/paid enrollment options entirely.
@@ -732,13 +692,13 @@ const CHON_THE_KHOA = {
 type HangTheKhoa = Prisma.CourseGetPayload<{ select: typeof CHON_THE_KHOA }>;
 
 /** Một thẻ khoá trong `GET /courses` — cùng tên trường với `serializeCourse`, bỏ phần nội dung. */
-export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean) {
-  const { _count, category, instructor, semester, price, discountPrice, avgRating, ...con } = c;
+export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean, cfg: CauHinhQuyen) {
+  const { _count, category, instructor, semester, avgRating, ...con } = c;
   return {
     ...con,
-    // ⚠️ Number(...) bắt buộc — Decimal ra JSON là CHUỖI, app iOS khai Double ⇒ giải mã hỏng câm.
-    price: Number(price),
-    discountPrice: discountPrice ? Number(discountPrice) : undefined,
+    // Giá + nhãn miễn phí/Pro/trả phí theo chế độ ĐANG HIỆU LỰC (admin đặt), đè ba cột CSDL.
+    // ⚠️ Số phải là Number (truongQuyen đã đổi) — Decimal ra JSON là CHUỖI, app iOS khai Double ⇒ giải mã hỏng câm.
+    ...truongQuyen(c, cfg),
     avgRating: Number(avgRating),
     // Đếm thật, không lấy cột `totalStudents` — cột đó trôi vì không phải lối ghi danh nào cũng cộng vào.
     totalStudents: _count.enrollments,
@@ -756,15 +716,17 @@ export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean) {
 
 /**
  * Tập khoá mang `isEnrolled: true` cho người đang xem — truy vấn theo LÔ, không N+1.
- * `chiGhiDanh` (đường `?gon=1`): chỉ khoá có dòng ghi danh. Ngược lại giữ luật cũ của `serializeCourse`
- * (ghi danh HOẶC được đọc trọn: giảng viên, Pro/admin, khoá miễn phí, đơn đã trả) vì bản app cũ đọc nghĩa đó.
+ * `chiGhiDanh` (đường `?gon=1`): khoá có dòng ghi danh. Ngược lại: khoá VÀO HỌC ĐƯỢC, cùng luật với `isEnrolled` của trang
+ * chi tiết (`quyenXemBai` + ghi danh hết hạn) vì bản app cũ đọc nghĩa đó.
  */
-async function khoaVaoHocDuoc(userId: number | undefined, ds: HangTheKhoa[], chiGhiDanh: boolean): Promise<Set<number>> {
+async function khoaVaoHocDuoc(userId: number | undefined, ds: HangTheKhoa[], chiGhiDanh: boolean, cfg: CauHinhQuyen): Promise<Set<number>> {
   if (!userId || ds.length === 0) return new Set();
   const ids = ds.map((c) => c.id);
-  const ghiDanh = await prisma.enrollment.findMany({ where: { userId, courseId: { in: ids } }, select: { courseId: true } });
-  const ra = new Set(ghiDanh.map((r) => r.courseId));
-  if (chiGhiDanh) return ra;
+  const ghiDanh = await prisma.enrollment.findMany({
+    where: { userId, courseId: { in: ids } },
+    select: { courseId: true, status: true, source: true, expiresAt: true, enrolledAt: true },
+  });
+  if (chiGhiDanh) return new Set(ghiDanh.map((r) => r.courseId));
   const [pro, don] = await Promise.all([
     isProEffective(userId),
     prisma.courseOrder.findMany({
@@ -772,10 +734,15 @@ async function khoaVaoHocDuoc(userId: number | undefined, ds: HangTheKhoa[], chi
       select: { courseId: true },
     }),
   ]);
-  for (const d of don) ra.add(d.courseId);
+  const daTra = new Set(don.map((d) => d.courseId));
+  const theoKhoa = new Map(ghiDanh.map((g) => [g.courseId, g]));
+  const ra = new Set<number>();
   for (const c of ds) {
-    const mienPhi = c.accessType !== 'CODE' && (c.accessType === 'FREE' || (c.isFree && Number(c.price) <= 0));
-    if (pro || mienPhi || c.instructorId === userId) ra.add(c.id);
+    const h = hieuLuc(c, cfg);
+    const g = theoKhoa.get(c.id);
+    const hetHan = Boolean(g?.expiresAt && g.expiresAt.getTime() < Date.now());
+    const conQuyen = g?.status === 'ACTIVE' && (g.source === 'CODE' || daTra.has(c.id) || Boolean(h.giuTu && g.enrolledAt < h.giuTu));
+    if (h.kieu === 'FREE' || pro || c.instructorId === userId || hetHan || conQuyen) ra.add(c.id);
   }
   return ra;
 }
@@ -837,14 +804,15 @@ router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
       }),
       prisma.course.count({ where }),
     ]);
-    const vaoHocDuoc = await khoaVaoHocDuoc(req.userId, danhSach, gon);
+    const cfg = await cauHinhQuyen();
+    const vaoHocDuoc = await khoaVaoHocDuoc(req.userId, danhSach, gon, cfg);
 
     // Có người đăng nhập ⇒ phản hồi mang isEnrolled riêng của họ ⇒ KHÔNG cho tầng cache chung giữ (22/10/2026).
     if (req.userId) res.set('Cache-Control', 'private, no-store');
     else if (gon) res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
     res.json({
       success: true,
-      data: danhSach.map((c) => dongGoiTheKhoa(c, vaoHocDuoc.has(c.id))),
+      data: danhSach.map((c) => dongGoiTheKhoa(c, vaoHocDuoc.has(c.id), cfg)),
       pagination: { page: Number(page), limit: Number(size), total, totalPages: Math.ceil(total / Number(size)) },
     });
   } catch (error) { next(error); }
@@ -854,7 +822,7 @@ router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
 const CHON_MON_CHUONG_TRINH = {
   id: true, slug: true, title: true, courseCode: true,
   shortDescription: true, thumbnailUrl: true,
-  price: true, discountPrice: true, isFree: true,
+  price: true, discountPrice: true, isFree: true, accessType: true, semesterId: true,
   level: true, language: true,
   totalLessons: true, totalDurationSeconds: true,
   avgRating: true, totalReviews: true,
@@ -968,8 +936,11 @@ router.get('/chuong-trinh', optionalAuth, async (req, res: Response<ApiResponse>
 
     // Khoá mới có khung (bài chỉ là đoạn giới thiệu) ⇒ `dangSoan: true` — trang /courses gắn nhãn "Đang soạn".
     const soan = await demBaiDaSoan(ds.map((c) => c.id));
+    const cfg = await cauHinhQuyen();
+    const theoCheDo = (c: (typeof ds)[number]) => { const q = truongQuyen(c, cfg); return { ...q, discountPrice: q.discountPrice ?? null }; };
     const mon = ds.map((c) => ({
       ...dongGoiMonChuongTrinh(c, ghiDanh.get(c.id)),
+      ...theoCheDo(c),
       dangSoan: laDangSoan(soan.get(c.id)),
     }));
     const { nam, chuaXep } = xepChuongTrinh(mon);
@@ -998,6 +969,14 @@ router.get('/chuong-trinh', optionalAuth, async (req, res: Response<ApiResponse>
         },
       },
     });
+  } catch (error) { next(error); }
+});
+
+/** Hiện đang miễn phí tới đâu — trang /pro, trang khoá và app đọc để nói đúng câu chữ. Cấu hình: /admin/quyen-khoa-hoc. */
+router.get('/quyen-hoc', async (_req, res: Response<ApiResponse>, next) => {
+  try {
+    res.set('Cache-Control', 'public, max-age=30');
+    res.json({ success: true, data: await quyenHocCongKhai() });
   } catch (error) { next(error); }
 });
 
@@ -1145,7 +1124,7 @@ export function dongGoiMonGon<T extends { _count: { enrollments: number }; price
   return { ...c, price: Number(price), totalStudents: _count.enrollments };
 }
 
-router.get('/semester/:semesterId', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+router.get('/semester/:semesterId', optionalAuthConHan, async (req, res: Response<ApiResponse>, next) => {
   try {
     const semesterId = parseInt(req.params.semesterId, 10);
     // Public access: any user (including guests) can see PUBLISHED courses.
@@ -1153,7 +1132,9 @@ router.get('/semester/:semesterId', optionalAuth, async (req, res: Response<ApiR
     // editing in /admin/academy) by passing ?includeDraft=true. The public
     // /academy page never sets this, so it still only ever sees PUBLISHED
     // courses.
-    const includeDraft = String(req.query.includeDraft || '').toLowerCase() === 'true';
+    // Chỉ admin: trước 22/12/2026 cờ này không kiểm quyền ⇒ khách thêm ?includeDraft=true là thấy cả khoá nháp / ADMIN_ONLY.
+    const includeDraft = String(req.query.includeDraft || '').toLowerCase() === 'true'
+      && Boolean(req.userId) && await laAdminNguoiDung(req.userId!);
     const where = { semesterId, ...(includeDraft ? {} : { status: 'PUBLISHED' as const }) };
     const thuTu = [{ courseCode: 'asc' as const }, { createdAt: 'asc' as const }];
 
@@ -1177,6 +1158,7 @@ router.get('/semester/:semesterId', optionalAuth, async (req, res: Response<ApiR
      * đường MỚI, chọn bằng tham số — ai không truyền gì thì không đổi gì.
      */
     if (String(req.query.gon || '') === '1') {
+      const cfg = await cauHinhQuyen();
       const gon = await prisma.course.findMany({
         where,
         orderBy: thuTu,
@@ -1202,11 +1184,14 @@ router.get('/semester/:semesterId', optionalAuth, async (req, res: Response<ApiR
            */
           price: true,
           isFree: true,
+          accessType: true,
+          semesterId: true,
           level: true,
           _count: { select: { enrollments: { where: CHI_GHI_DANH_THAT } } },
         },
       });
-      res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
+      // Bản của admin có khoá nháp ⇒ không cho tầng cache chung giữ (khoá cache là URL, khách gõ đúng URL đó sẽ đọc được).
+      res.set('Cache-Control', includeDraft ? 'private, no-store' : 'public, max-age=120, stale-while-revalidate=600');
       res.json({
         success: true,
         // `totalStudents` lấy từ _count như đường cũ, không lấy cột đếm sẵn
@@ -1219,7 +1204,7 @@ router.get('/semester/:semesterId', optionalAuth, async (req, res: Response<ApiR
         // đúng ở `serializeCourse` (`price: Number(course.price)`); bản gọn
         // đầu tiên của tôi quên, và chỉ lộ ra khi soi KIỂU trong JSON thật
         // chứ không phải khi soi tên trường.
-        data: gon.map(dongGoiMonGon),
+        data: gon.map((c) => ({ ...dongGoiMonGon(c), ...truongQuyen(c, cfg) })),
       });
       return;
     }
@@ -1230,7 +1215,7 @@ router.get('/semester/:semesterId', optionalAuth, async (req, res: Response<ApiR
       select: { id: true },
     });
 
-    const serialized = await Promise.all(courses.map((course) => serializeCourse(course.id, req.userId ? { userId: req.userId } : undefined)));
+    const serialized = await Promise.all(courses.map((course) => serializeCourse(course.id, req.userId ? { userId: req.userId, coGocHocThu: includeDraft } : undefined)));
     // Có người đăng nhập ⇒ phản hồi mang isEnrolled riêng của họ ⇒ KHÔNG cho tầng cache chung giữ (22/10/2026).
     res.set('Cache-Control', req.userId ? 'private, no-store' : 'public, max-age=120, stale-while-revalidate=600');
     res.json({ success: true, data: serialized });
@@ -1614,26 +1599,12 @@ router.put('/lessons/:lessonId/detail', authenticate, requireAdmin('ROLE_ADMIN')
   } catch (error) { next(error); }
 });
 
-router.get('/:courseId/lessons/:lessonId', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: Response<ApiResponse>, next) => {
   try {
     const courseId = parseInt(req.params.courseId, 10);
     const lessonId = parseInt(req.params.lessonId, 10);
     if (isNaN(courseId) || isNaN(lessonId)) {
       throw new AppError('Invalid course or lesson id', 400);
-    }
-
-    // Paywall check FIRST, before any DB read that returns
-    // content. We use 'preview' mode so isFreePreview lessons
-    // are visible to guests (for the marketing course page) and
-    // the marketing call-to-action can still be rendered for
-    // non-enrolled logged-in users.
-    const access = await assertCanAccessCourseContent(req.userId, courseId, 'preview');
-    if (!access.isEnrolled) {
-      // Guest or non-enrolled user. Free-preview lessons are
-      // served (we'll filter in the response below). Any other
-      // lesson is paid content — refuse it.
-      // The actual gate happens in `showFull` below; this
-      // check is a fast-fail for the 99% case.
     }
 
     const lesson = await prisma.lesson.findFirst({
@@ -1660,78 +1631,34 @@ router.get('/:courseId/lessons/:lessonId', optionalAuth, async (req, res: Respon
     });
 
     if (!lesson) throw new AppError('Lesson not found', 404);
-
-    // For a paid course we also need a real payment on file.
-    // The helper in 'preview' mode lets an enrolled-but-not-paid
-    // user through so they can see preview lessons. Here we
-    // tighten the gate per-lesson: a paid lesson is only
-    // fully visible to a paying user (or admin / instructor).
-    let hasPaidOrder = false;
-    if (req.userId && access.isEnrolled) {
-      const paidOrderRow = await prisma.courseOrder.findFirst({
-        where: {
-          userId: req.userId,
-          courseId,
-          status: { in: ['PAID', 'COMPLETED'] },
-        },
-        select: { id: true },
-      });
-      hasPaidOrder = Boolean(paidOrderRow);
-    }
-
-    // Apply the same redaction rules as serializeCourse so the
-    // API surface here matches the /:slug endpoint.
-    // showFull is true when:
-    //   - free lesson (isFreePreview always shows for marketing), OR
-    //   - user has paid order (real access), OR
-    //   - user is admin/instructor (assertCanAccessCourseContent
-    //     returns isAdmin=true for those callers via the same
-    //     helper path, and access.isFree is true for genuinely
-    //     free courses), OR
-    //   - user has CODE enrollment
-    const showFull =
-      lesson.isFreePreview
-      || hasPaidOrder
-      || access.isAdmin
-      || access.isFree
-      || access.hasCodeEnrollment;
-
-    // Defense in depth: if the caller isn't enrolled AND the
-    // lesson isn't a free preview, refuse it. This blocks
-    // enumeration of paid lesson IDs by guests even when the
-    // paywall check above returned isEnrolled=false for them.
-    if (!showFull) {
-      throw new AppError(
-        'Vui long dang ky khoa hoc de xem noi dung nay',
-        req.userId ? 402 : 401,
-      );
-    }
+    // Quyền: một cửa duy nhất (quyenNoiDung.ts › quyenXemBai) — có quyền học khoá, hoặc là bài học thử.
+    const quyen = await quyenXemBai(req.userId, { id: lesson.id, courseId, isPublished: lesson.isPublished });
+    if (!lesson.isPublished && !quyen.laAdmin) throw new AppError('Lesson not found', 404);
+    if (!quyen.xem) throw loiBaiKhoa(req.userId);
 
     res.json({
       success: true,
       data: {
         ...lesson,
+        isFreePreview: quyen.laHocThu,
         videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
-        sourceCodeUrl: showFull ? lesson.details?.sourceCodeUrl : undefined,
-        teachingNotes: showFull ? lesson.details?.teachingNotes : undefined,
-        quizData: showFull ? lesson.details?.quizData : undefined,
+        sourceCodeUrl: lesson.details?.sourceCodeUrl,
+        // Ghi chú giảng dạy KHÔNG nằm trong phần học thử — như serializeCourse và /curriculum.
+        teachingNotes: quyen.day ? lesson.details?.teachingNotes : undefined,
+        quizData: lesson.details?.quizData,
         // For a private DIRECT video this returns a short-lived signed
         // GET URL the browser can stream; for YouTube/embed/external it
         // passes the URL through unchanged.
-        videoUrl: showFull ? await signDirectVideoUrl(lesson.details?.videoPlatform, lesson.videoUrl) : undefined,
+        videoUrl: await signDirectVideoUrl(lesson.details?.videoPlatform, lesson.videoUrl),
         // Same treatment per track, so the VN / EN / YT switcher can play a
         // private R2 recording without the raw object URL ever being public.
-        videoTracks: showFull ? await signVideoTracks(lesson.details, lesson.videoUrl) : undefined,
-        defaultVideoTrack: showFull
-          ? resolveDefaultVideoTrack(resolveVideoTracks(lesson.details, lesson.videoUrl), lesson.details)
-          : undefined,
+        videoTracks: await signVideoTracks(lesson.details, lesson.videoUrl),
+        defaultVideoTrack: resolveDefaultVideoTrack(resolveVideoTracks(lesson.details, lesson.videoUrl), lesson.details),
         // Lesson body text is paid content too. Even a free
         // preview gets the marketing copy via description, but
         // `content` (the full article) is gated.
-        content: showFull ? lesson.content : undefined,
-        documents: showFull
-          ? lesson.documents.map(serializeDocument)
-          : [],
+        content: lesson.content,
+        documents: lesson.documents.map(serializeDocument),
         assignments: lesson.assignments.map((assignment) => ({
           ...assignment,
           mySubmission: ('submissions' in assignment ? (assignment as typeof assignment & { submissions?: Array<unknown> }).submissions?.[0] : null) || null,
@@ -1743,24 +1670,13 @@ router.get('/:courseId/lessons/:lessonId', optionalAuth, async (req, res: Respon
   } catch (error) { next(error); }
 });
 
-router.get('/lessons/:lessonId/assignments', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+router.get('/lessons/:lessonId/assignments', optionalAuthConHan, async (req, res: Response<ApiResponse>, next) => {
   try {
     const lessonId = parseInt(req.params.lessonId, 10);
     if (isNaN(lessonId)) throw new AppError('Invalid lesson id', 400);
 
-    // Paywall: assignments (instructions, deadlines) are paid content. Without
-    // this gate a guest could enumerate lesson ids and read assignments for any
-    // paid/unpublished course. Resolve the lesson's course + free-preview flag
-    // and apply the same access check as the lesson-detail route.
-    const lessonMeta = await prisma.lesson.findUnique({
-      where: { id: lessonId },
-      select: { isFreePreview: true, section: { select: { courseId: true } } },
-    });
-    if (!lessonMeta?.section) throw new AppError('Lesson not found', 404);
-    const access = await assertCanAccessCourseContent(req.userId, lessonMeta.section.courseId, 'preview');
-    if (!lessonMeta.isFreePreview && !access.isEnrolled) {
-      throw new AppError('Vui long dang ky khoa hoc de xem noi dung nay', req.userId ? 402 : 401);
-    }
+    // Đề bài tập là nội dung khoá ⇒ cùng cửa quyền với bài học.
+    await chanBaiKhongQuyen(req.userId, lessonId);
 
     const assignments = await prisma.assignment.findMany({
       where: { lessonId },
@@ -2029,7 +1945,7 @@ export function khungSapRaMat<T extends Record<string, unknown>>(
   };
 }
 
-router.get('/:slug', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+router.get('/:slug', optionalAuthConHan, async (req, res: Response<ApiResponse>, next) => {
   try {
     const course = await prisma.course.findUnique({
       where: { slug: req.params.slug },
@@ -2060,6 +1976,13 @@ router.get('/:slug', optionalAuth, async (req, res: Response<ApiResponse>, next)
     // Khoá riêng admin: người khác nhận 404 y như khoá không tồn tại (xem quyenNoiDung.ts › RIENG_ADMIN).
     if (laRiengAdmin(course) && !isAdminViewer && course.instructorId !== req.userId) {
       throw new AppError('Course not found', 404);
+    }
+    // Khoá nháp: 404 với người ngoài (cửa bài học đã chặn khách từ trước, cửa này thì chưa). Ai đã ghi danh vẫn vào được.
+    if (!course.isPublished && !laSapRaMat(course) && !isAdminViewer && course.instructorId !== req.userId) {
+      const daGhiDanh = req.userId
+        ? await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: req.userId, courseId: course.id } }, select: { id: true } })
+        : null;
+      if (!daGhiDanh) throw new AppError('Course not found', 404);
     }
     const serializedCourse = await serializeCourse(
       course.id,
@@ -2127,7 +2050,7 @@ router.get('/:slug', optionalAuth, async (req, res: Response<ApiResponse>, next)
   } catch (error) { next(error); }
 });
 
-router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
+router.get('/:id/curriculum', optionalAuthConHan, async (req, res: Response<ApiResponse>, next) => {
   try {
     const courseId = parseInt(req.params.id, 10);
     if (isNaN(courseId)) {
@@ -2167,6 +2090,7 @@ router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiRespons
       || access.isAdmin
       || (access.isEnrolled && (hasPaidOrder || access.hasCodeEnrollment));
 
+    const hocThu = await baiHocThuCuaKhoa(courseId);
     const course = await prisma.course.findUnique({
       where: { id: courseId },
       include: {
@@ -2187,9 +2111,9 @@ router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiRespons
     if (!course) throw new AppError('Course not found', 404);
 
     // Apply the same redaction as serializeCourse: paid courses
-    // expose only lesson metadata, plus full content for
-    // isFreePreview lessons. We use the isFreePreview flag to
-    // filter the curriculum for the marketing view.
+    // expose only lesson metadata, plus the video of trial lessons
+    // (hocThu.ts). Mục lục luôn đủ bài (22/12/2026: trước đó bài khoá bị bỏ
+    // khỏi danh sách, app lùi về đường này thấy khoá chỉ có vài bài).
     const sections = course.sections.map(section => ({
       id: section.id,
       courseId: section.courseId,
@@ -2198,9 +2122,6 @@ router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiRespons
       sortOrder: section.sortOrder,
       isLocked: section.isLocked,
       lessons: section.lessons
-        // Only show lessons if: paid user has access, OR it's a
-        // free preview, OR (admin/instructor viewing draft).
-        .filter(lesson => hasFullAccess || lesson.isFreePreview || access.isAdmin)
         .map(lesson => {
           if (hasFullAccess) {
             return {
@@ -2211,7 +2132,7 @@ router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiRespons
               lessonType: lesson.lessonType,
               videoDurationSeconds: lesson.videoDurationSeconds,
               thumbnailUrl: lesson.thumbnailUrl,
-              isFreePreview: lesson.isFreePreview,
+              isFreePreview: access.isAdmin ? lesson.isFreePreview : hocThu.has(lesson.id),
               sortOrder: lesson.sortOrder,
               videoUrl: redactDirectVideoUrl(lesson.details?.videoPlatform, lesson.videoUrl),
               videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
@@ -2221,8 +2142,7 @@ router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiRespons
               teachingNotes: lesson.details?.teachingNotes,
             };
           }
-          // Not fully paid but the lesson is a free preview
-          return {
+          const mucLuc = {
             id: lesson.id,
             title: lesson.title,
             slug: lesson.slug,
@@ -2230,8 +2150,12 @@ router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiRespons
             lessonType: lesson.lessonType,
             videoDurationSeconds: lesson.videoDurationSeconds,
             thumbnailUrl: lesson.thumbnailUrl,
-            isFreePreview: lesson.isFreePreview,
+            isFreePreview: hocThu.has(lesson.id),
             sortOrder: lesson.sortOrder,
+          };
+          if (!hocThu.has(lesson.id)) return mucLuc;
+          return {
+            ...mucLuc,
             videoUrl: redactDirectVideoUrl(lesson.details?.videoPlatform, lesson.videoUrl),
             videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
             videoTracks: serializeVideoTracks(lesson.details, lesson.videoUrl),
@@ -2262,6 +2186,9 @@ router.get('/:id/progress', authenticate, async (req, res: Response<ApiResponse>
 // embeds via the IFrame API). We only fill in when the stored value is 0
 // (unknown), so the first accurate reading wins and no authed user can
 // overwrite an admin-set duration. Re-syncs the course/section totals.
+//
+// 22/12/2026: chỉ nhận số của ĐÚNG track mặc định (`track` trong body). Trước đó track nào đang phát cũng ghi được, nên
+// bài postgresql 0.2 mang 15574 giây (4h20 — video YouTube cả khoá) trong khi video chính dài vài phút.
 router.post('/lessons/:lessonId/duration', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const lessonId = parseInt(req.params.lessonId, 10);
@@ -2272,12 +2199,17 @@ router.post('/lessons/:lessonId/duration', authenticate, async (req, res: Respon
     }
     const lesson = await prisma.lesson.findUnique({
       where: { id: lessonId },
-      select: { id: true, videoDurationSeconds: true, section: { select: { courseId: true } } },
+      select: { id: true, videoUrl: true, videoDurationSeconds: true, details: true, section: { select: { courseId: true } } },
     });
     if (!lesson) throw new AppError('Lesson not found', 404);
 
+    const tracks = resolveVideoTracks(lesson.details, lesson.videoUrl);
+    // Client cũ không gửi `track`: chỉ tin khi bài có đúng một video.
+    const dungTrack = req.body?.track
+      ? normalizeVideoTrack(req.body.track) === resolveDefaultVideoTrack(tracks, lesson.details)
+      : tracks.length <= 1;
     let value = lesson.videoDurationSeconds;
-    if (lesson.videoDurationSeconds === 0) {
+    if (lesson.videoDurationSeconds === 0 && dungTrack) {
       await prisma.lesson.update({ where: { id: lessonId }, data: { videoDurationSeconds: seconds } });
       value = seconds;
       if (lesson.section?.courseId) await syncCourseStats(lesson.section.courseId);
@@ -2296,11 +2228,13 @@ router.post('/:id/enroll', authenticate, async (req, res: Response<ApiResponse>,
     // Only courses with accessType='FREE' (or legacy isFree=true with price=0)
     // can be enrolled via this endpoint. Paid/code courses must go through
     // their respective payment or code-activation flows.
-    const isFreeCourse = course.accessType === 'FREE' || (course.isFree && Number(course.price) <= 0);
-    if (!isFreeCourse) {
+    const { kieu } = await hieuLucKhoa(course);
+    if (kieu !== 'FREE') {
+      // Pro / đã mua… vốn vào học được ngay, không cần dòng ghi danh; tích bài đầu tiên là máy chủ tự ghi (source AUTO).
       throw new AppError(
-        'Khoa hoc nay hien tai chua mo miễn phí. Vui long mua hoac nhap ma kich hoat.',
+        kieu === 'PRO' ? 'Khoá này dành cho tài khoản Pro.' : 'Khoá này hiện không miễn phí. Mua khoá hoặc nhập mã kích hoạt để học.',
         402,
+        kieu === 'PRO' ? 'COURSE_PRO_ONLY' : 'COURSE_NOT_FREE',
       );
     }
 
@@ -2960,7 +2894,7 @@ router.get(
     try {
       const courseId = parseInt(req.params.courseId, 10);
       if (isNaN(courseId)) throw new AppError('Invalid course ID', 400, 'INVALID_ID');
-      await assertCanAccessCourseContent(req.userId, courseId, 'admin-or-enrolled');
+      await chanTaiLieu(req.userId, courseId);
       const docs = await prisma.courseDocument.findMany({
         where: { courseId, isActive: true },
         orderBy: { createdAt: 'asc' },
@@ -3169,7 +3103,7 @@ router.get(
       // (document.courseId) or lesson-level (via its section).
       const courseId = document.courseId ?? document.lesson?.section?.courseId;
       if (courseId) {
-        await assertCanAccessCourseContent(req.userId, courseId, 'admin-or-enrolled');
+        await chanTaiLieu(req.userId!, courseId);
       }
 
       // Atomic increment so two students clicking at the
@@ -3292,6 +3226,7 @@ export function docAnhDan(raw: unknown): { media_type: string; data: string }[] 
 // POST /api/v1/courses/lessons/:id/ai/ask — hỏi bất cứ điều gì về bài đang học.
 router.post('/lessons/:id(\\d+)/ai/ask', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
+    await chanBaiKhongQuyen(req.userId, Number(req.params.id)); // gia sư đọc nội dung bài ⇒ cùng cửa quyền
     const out = await askCourseTutor(Number(req.params.id), {
       userId: req.userId!,
       question: String(req.body?.question || ''),
@@ -3343,6 +3278,7 @@ router.post('/lessons/:id(\\d+)/ai/ask-stream', authenticate, async (req, res) =
   req.on('close', () => clearInterval(keepalive));
 
   try {
+    await chanBaiKhongQuyen(req.userId, Number(req.params.id));
     const out = await streamCourseTutor(
       Number(req.params.id),
       {
@@ -3437,6 +3373,7 @@ async function luuLuotHoi(
 router.get('/lessons/:id(\\d+)/ai/asks', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const lessonId = Number(req.params.id);
+    await chanBaiKhongQuyen(req.userId, lessonId); // câu trả lời của gia sư trích từ nội dung bài
     /* Trần 40 MỖI TRANG: đủ để một bài đông người hỏi vẫn có cái mà đọc, mà
        không biến một lời gọi thành vài trăm KB. Câu trả lời trả về NGUYÊN VĂN
        — cắt ở đây thì mục này mất hẳn ý nghĩa.

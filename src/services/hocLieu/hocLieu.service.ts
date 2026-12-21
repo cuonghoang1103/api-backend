@@ -9,14 +9,15 @@
  *   - Code Lab: codeLab.service (bộ luyện theo bài, đề theo slug) — cùng luật ẩn lời giải/kiểm ẩn của web.
  *   - Exam Room + Phòng thi mô phỏng PE/FE: exam.service / exam/moPhong.service — chỉ những gì web cho người này xem.
  *
- * QUYỀN: đúng luật web. Bài Courses/Academy ⇒ `xemTronBai` (services/course/quyenNoiDung.ts, cùng công thức trang học);
+ * QUYỀN: đúng luật web. Bài Courses/Academy ⇒ `quyenXemBai` (services/course/quyenNoiDung.ts, cùng công thức trang học);
  * không đủ quyền ⇒ chỉ mục lục + mô tả, không có nội dung. Đáp án đề thi chỉ qua `buildReview` (sau khi nộp — như web).
  * Hàm nào cũng CHỈ ĐỌC.
  */
 import { prisma } from '../../config/database.js';
 import { config } from '../../config/env.js';
 import { NotFoundError, BadRequestError } from '../../middleware/errorHandler.js';
-import { xemTronBai, laAdminNguoiDung } from '../course/quyenNoiDung.js';
+import { coQuyenHocKhoa, laAdminNguoiDung, quyenXemBai } from '../course/quyenNoiDung.js';
+import { baiHocThuCuaKhoa } from '../course/hocThu.js';
 import { quizTuDuLieuBai } from '../courseTutor.context.js';
 import * as phuDeSvc from '../video/phuDe.service.js';
 import * as codeLab from '../codeLab.service.js';
@@ -50,8 +51,9 @@ async function khoaTheoSlug(slug: string, userId: number) {
         select: {
           id: true, title: true,
           lessons: {
+            where: { isPublished: true },
             orderBy: { sortOrder: 'asc' },
-            select: { id: true, slug: true, title: true, lessonType: true, videoDurationSeconds: true, isFreePreview: true, videoUrl: true },
+            select: { id: true, slug: true, title: true, lessonType: true, videoDurationSeconds: true, videoUrl: true },
           },
         },
       },
@@ -72,7 +74,7 @@ export async function timKiem(userId: number, q: string, gioiHan = 25) {
       select: { slug: true, title: true, courseCode: true }, take: 10,
     }),
     prisma.lesson.findMany({
-      where: { title: { contains: like, mode: 'insensitive' }, section: { course: { isPublished: true } } },
+      where: { isPublished: true, title: { contains: like, mode: 'insensitive' }, section: { course: { isPublished: true } } },
       select: { id: true, slug: true, title: true, lessonType: true, section: { select: { course: { select: { slug: true, title: true } } } } },
       take: gioiHan,
     }),
@@ -104,7 +106,7 @@ export async function timKiem(userId: number, q: string, gioiHan = 25) {
 // ───────────────────────────── outline ─────────────────────────────
 export async function mucLucKhoa(userId: number, slug: string) {
   const c = await khoaTheoSlug(slug, userId);
-  const duXem = await xemTronBai(userId, c.id, false);
+  const [duXem, hocThu] = await Promise.all([coQuyenHocKhoa(userId, c.id), baiHocThuCuaKhoa(c.id)]);
   const sang = KHOA_SANG_SACH[slug];
   return {
     khoa: { slug: c.slug, ma: c.courseCode, ten: viTieuDe(c.title), moTa: c.shortDescription ? viTieuDe(c.shortDescription) : null, link: `${WEB()}/courses/${c.slug}` },
@@ -115,7 +117,7 @@ export async function mucLucKhoa(userId: number, slug: string) {
       bai: s.lessons.map((l) => ({
         id: l.id, slug: l.slug, ten: viTieuDe(l.title), loai: l.lessonType,
         phutVideo: l.videoDurationSeconds ? Math.round(l.videoDurationSeconds / 60) : undefined,
-        coVideo: !!l.videoUrl || undefined, mo: duXem || l.isFreePreview,
+        coVideo: !!l.videoUrl || undefined, mo: duXem || hocThu.has(l.id),
       })),
     })),
   };
@@ -149,7 +151,7 @@ export async function noiDungBaiKhoa(userId: number, slug: string, lesson: strin
   });
   if (!l) throw new NotFoundError(`Không có bài "${lesson}" trong khoá ${slug}`);
   const link = linkBaiKhoa(c.slug, l.slug);
-  if (!(await xemTronBai(userId, c.id, l.isFreePreview))) {
+  if (!(await quyenXemBai(userId, { id: l.id, courseId: c.id, isPublished: l.isPublished })).xem) {
     return { khoa: c.slug, bai: viTieuDe(l.title), link, khoa_noi_dung: true, moTa: l.description ? htmlSangMd(l.description) : null, ghiChu: 'Bài trả phí: người dùng chưa ghi danh/chưa mua khoá — trên web cũng bị khoá.' };
   }
   const en = !!o.english;

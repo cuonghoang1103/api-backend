@@ -36,6 +36,8 @@ import type { Course, LessonDto, LessonProgress, LessonDetail, LessonVideoTrack,
 import { useToMauCode } from '@/lib/toMauCode';
 import { LAB_SELECTOR } from '@/components/labs/selector';
 import { useUiV2 } from '@/lib/useUiV2';
+import { lamMoiPhien, xuLyHetPhien } from '@/lib/hetPhien';
+import KhoaBaiHoc, { NhacHocThu } from '@/components/courses/hoc/KhoaBaiHoc';
 import TrangHocV2, { type TrangHocV2Props } from '@/components/courses/hoc/v2/TrangHocV2';
 import { KhungChoHocV2, LoiHocV2 } from '@/components/courses/hoc/v2/KhungChoHocV2';
 import dynamic from 'next/dynamic';
@@ -255,7 +257,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     return () => { huy = true; don?.(); };
   }, [currentLesson?.id, currentLesson?.content, locale]);
   /* "💬 Hỏi slide này" trên chú thích từng ảnh slide (17/11/2026) — xem `nutHoiSlide.ts`. */
-  useNutHoiSlide(() => khungNoiDungRef.current, currentLesson?.id ?? null, [currentLesson?.id, currentLesson?.content, locale]);
+  // Đang xem thử (khách / chưa ghi danh): chỉ mở bài `isFreePreview`, không gọi API nào cần tài khoản.
+  const xemThu = Boolean(course && !course.isEnrolled);
+  useNutHoiSlide(() => (xemThu ? null : khungNoiDungRef.current), currentLesson?.id ?? null, [currentLesson?.id, currentLesson?.content, locale, xemThu]);
   // Only the setter is used now (we reset it on lesson change / completion);
   // the value itself is no longer read since we dropped the YouTube auto-mark.
   const [, setVideoCompleted] = useState(false);
@@ -304,19 +308,22 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     setLoadError(null);
     try {
       // Bản GỌN (không thân bài): bản đầy đủ của khoá redis nặng 5,3 MB và chặn cả trang; thân bài lấy theo TỪNG bài bên dưới.
-      const res = await coursesApi.getBySlug(slug, true);
-      const data = res.data.data as Course;
+      let data = (await coursesApi.getBySlug(slug, true)).data.data as Course;
       if (!data) {
         setLoadError('NOT_FOUND');
         return;
       }
-      if (!data.isEnrolled) {
-        // Authenticated but not enrolled — bounce back to the
-        // public course detail page so they can hit Enroll.
-        toast.error('Bạn chưa đăng ký khóa học này');
-        router.push(`/courses/${slug}`);
-        return;
+      const dangDangNhap = useAuthStore.getState().isAuthenticated;
+      if (!data.isEnrolled && dangDangNhap && data.accessType === 'FREE' && !data.comingSoon) {
+        // Đăng nhập + khoá miễn phí thì luôn có quyền ⇒ máy chủ coi mình là khách nghĩa là phiên đã mất cookie.
+        const kq = await lamMoiPhien();
+        if (kq === 'het') { void xuLyHetPhien(); return; }
+        if (kq === 'ok') data = ((await coursesApi.getBySlug(slug, true)).data.data as Course) ?? data;
       }
+      const thu = !data.isEnrolled;
+      // Khoá "Sắp ra mắt" chưa có gì để học ⇒ về trang giới thiệu.
+      if (thu && data.comingSoon) { router.push(`/courses/${slug}`); return; }
+      const baiHocThu = (data.sections ?? []).flatMap(s => s.lessons || []).filter(l => l.isFreePreview);
 
       // Enrollment expired: hasPaidAccess is false but enrollment row exists.
       if (data.enrollmentExpiresAt && !data.hasPaidAccess) {
@@ -336,6 +343,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
         data.accessType === 'FREE' ||
         Boolean(data.isFree);
       if (
+        !thu &&
         !bypassCodeGate &&
         !isPaidEnrollment &&
         data.enrollmentSource === 'CODE' &&
@@ -348,8 +356,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       setCourse(data);
 
       // Fixed course-level documents — shown at the top of Course Content.
-      // Không chờ: danh sách tài liệu không cần cho bài đang mở.
-      coursesApi.getCourseDocuments(data.id)
+      // Không chờ: danh sách tài liệu không cần cho bài đang mở. Khách / chưa ghi danh ⇒ đường này đòi quyền, không gọi.
+      if (!thu) void coursesApi.getCourseDocuments(data.id)
         .then((dr) => setCourseDocs((dr.data?.data as typeof courseDocs) ?? []))
         .catch(() => setCourseDocs([]));
 
@@ -360,7 +368,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       // Load progress
       // Progress is non-critical (failure ⇒ empty list). Requested here, awaited below, so it runs in PARALLEL
       // with the lesson body instead of delaying it; still set before the player mounts (resume position).
-      const tienDo = coursesApi.getProgress(data.id).then((r) => r.data.data || []).catch(() => []);
+      const tienDo: Promise<LessonProgress[]> = thu ? Promise.resolve([])
+        : coursesApi.getProgress(data.id).then((r) => r.data.data || []).catch(() => []);
 
       // Pick first lesson or last accessed, honouring ?lessonId= in URL.
       //
@@ -391,8 +400,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
         const target = (requestedLessonId && allLessons.find(l => l.id === requestedLessonId))
           || (requestedSlug && allLessons.find(l => l.slug === requestedSlug))
           || theoTienTo
+          || (thu ? baiHocThu[0] : undefined)
           || allLessons[0];
-        const chiTiet = target ? coursesApi.getLesson(data.id, target.id).then((r) => r?.data?.data ?? null).catch(() => null) : null;
+        const chiTiet = target && (!thu || target.isFreePreview) ? coursesApi.getLesson(data.id, target.id).then((r) => r?.data?.data ?? null).catch(() => null) : null;
         setProgress(await tienDo);
         if (target) {
           // `?t=<giây>&track=VI|EN|YT` (link mốc từ trang góp ý) ⇒ mở bài rồi tua tới đó, đúng track.
@@ -452,6 +462,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     // Let the new lesson re-resolve its own track (a lesson may not have the
     // one that was playing before).
     setVideoTrack(null);
+    if (!course.isEnrolled && !lesson.isFreePreview) return; // bài khoá: hiện ổ khoá, không gọi API để nhận 401/402
     try {
       const res = await coursesApi.getLesson(course.id, lesson.id);
       nhanChiTiet(lesson.id, res?.data?.data ?? null);
@@ -466,7 +477,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   const daXongBai = useCallback((lessonId: number) => progress.some(p => p.lessonId === lessonId && p.isCompleted), [progress]);
 
   const markComplete = async () => {
-    if (!course || !currentLesson || savingProgress) return;
+    if (!course || !currentLesson || savingProgress || xemThu) return;
     setSavingProgress(true);
     try {
       await coursesApi.updateProgress(course.id, {
@@ -496,7 +507,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   // omit isCompleted so a partial watch never flips completion state.
   const lastPosSaveRef = useRef(0);
   const savePosition = useCallback((seconds: number, force = false) => {
-    if (!course || !currentLesson || !Number.isFinite(seconds) || seconds < 1) return;
+    if (!course?.isEnrolled || !currentLesson || !Number.isFinite(seconds) || seconds < 1) return;
     const now = Date.now();
     if (!force && now - lastPosSaveRef.current < 12000) return;
     lastPosSaveRef.current = now;
@@ -526,13 +537,17 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
 
   // Record a lesson's measured duration once per session, and persist it
   // server-side (the API only fills in when the stored value is 0).
+  // Chỉ tính khi đang phát track MẶC ĐỊNH của bài: thời lượng của video YouTube kèm thêm không phải thời lượng bài.
   const reportedDurRef = useRef<Set<number>>(new Set());
+  const trackDoRef = useRef<{ track: VideoTrackKey | null; laMacDinh: boolean; guiDuoc: boolean }>({ track: null, laMacDinh: false, guiDuoc: false });
   const reportDuration = useCallback((lessonId: number, seconds: number) => {
     const secs = Math.round(seconds);
     if (!Number.isFinite(secs) || secs <= 0 || reportedDurRef.current.has(lessonId)) return;
+    const { track, laMacDinh, guiDuoc } = trackDoRef.current;
+    if (!laMacDinh || !track) return;
     reportedDurRef.current.add(lessonId);
     setDurationOverrides(prev => ({ ...prev, [lessonId]: secs }));
-    coursesApi.reportLessonDuration(lessonId, secs).catch(() => { /* best-effort */ });
+    if (guiDuoc) coursesApi.reportLessonDuration(lessonId, secs, track).catch(() => { /* best-effort */ });
   }, []);
 
   // Once every lesson is complete the backend has issued a certificate
@@ -603,6 +618,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     ?? videoTracks[0]?.track
     ?? null;
   const activeVideo = videoTracks.find(t => t.track === activeTrack) ?? null;
+  const trackMacDinh = videoTracks.find(t => t.track === currentLesson?.defaultVideoTrack)?.track ?? videoTracks[0]?.track ?? null;
+  trackDoRef.current = { track: activeTrack, laMacDinh: activeTrack === trackMacDinh, guiDuoc: !xemThu };
 
   // Restore the learner's sticky track preference once, on mount.
   useEffect(() => {
@@ -797,6 +814,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     khungVideoRef,
     khungNoiDungRef,
     daDangNhap,
+    xemThu,
     certificate,
     redeemCode,
     redeeming,
@@ -916,7 +934,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
             <div className="space-y-1">
               {/* 📁 Tài liệu khoá học (28/11/2026) — thẻ gọn ở đầu Course Content; bấm ⇒ thư viện kiểu Classroom
                   (link tham chiếu bấm được, mở tab mới + tệp tải về có xem trước). Luôn hiện, kể cả khi trống. */}
-              <KhoiTaiLieuBen ghiChu={course.documentsNote} tep={courseDocs} onMo={() => setThuVienMo(true)} />
+              {!xemThu && <KhoiTaiLieuBen ghiChu={course.documentsNote} tep={courseDocs} onMo={() => setThuVienMo(true)} />}
               {course.sections?.map(section => (
                 <div key={section.id} className="border border-darkborder/20 rounded-xl overflow-hidden">
                   <button
@@ -985,8 +1003,14 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
 
         {/* Main content */}
         <main className={`flex-1 min-w-0 overflow-y-auto thin-scroll ${isNarrow && sidebarOpen ? 'hidden' : ''}`}>
-          {currentLesson ? (
+          {currentLesson && xemThu && !currentLesson.isFreePreview ? (
             <div className="max-w-4xl mx-auto px-4 py-8">
+              <h2 className="text-2xl font-heading font-bold text-text-primary">{pickLang(currentLesson.title, locale)}</h2>
+              <KhoaBaiHoc slug={slug} lessonId={currentLesson.id} locale={locale === 'en' ? 'en' : 'vi'} daDangNhap={daDangNhap} accessType={course.accessType} />
+            </div>
+          ) : currentLesson ? (
+            <div className="max-w-4xl mx-auto px-4 py-8">
+              {xemThu && <NhacHocThu slug={slug} lessonId={currentLesson.id} locale={locale === 'en' ? 'en' : 'vi'} daDangNhap={daDangNhap} accessType={course.accessType} />}
               {/* Course-completion banner — appears once every lesson is
                   done. Links to the issued certificate and lets the
                   student redeem a one-time 10%-off code for their next
@@ -1049,7 +1073,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                   không biết có bài quiz chuyên sâu này". Giờ nó đứng ĐẦU trang,
                   bấm một cái là vào thi. Khối trong Lộ trình học vẫn giữ nguyên.
                   Chương chưa có câu nào thì khối tự ẩn. */}
-              {currentLesson.lessonType === 'QUIZ' && chuongCuaBai && (
+              {currentLesson.lessonType === 'QUIZ' && chuongCuaBai && !xemThu && (
                 <KhoiLuyenChuong
                   key={chuongCuaBai.sectionId}
                   courseId={course.id}
@@ -1072,7 +1096,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
               )}
 
               {/* EXERCISE / SOLUTION lesson — inline PDF (first PDF attachment). */}
-              {(currentLesson.lessonType === 'EXERCISE' || currentLesson.lessonType === 'SOLUTION') && (() => {
+              {!xemThu && (currentLesson.lessonType === 'EXERCISE' || currentLesson.lessonType === 'SOLUTION') && (() => {
                 const pdf = (currentLesson.documents || []).find(
                   (d) => (d.fileType || '').toLowerCase().includes('pdf')
                     || /\.pdf(\?|$)/i.test(d.fileUrl || '')
@@ -1216,21 +1240,25 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
 
                   {/* 📑 Mục lục video + "Hỏi phần này" / "Hỏi đoạn đang xem" / "Tóm tắt video" (17/11/2026). Nó cũng
                       công bố video cho gia sư ⇒ CuongMini nghe kèm phụ đề + giây đang xem ở mọi câu hỏi. */}
-                  <MucLucVideo
-                    lessonId={currentLesson.id}
-                    track={activeVideo?.url ? activeTrack : null}
-                    layGiay={layGiayVideo}
-                    tua={(g) => tuaToiMoc(g, null)}
-                  />
+                  {!xemThu && (
+                    <MucLucVideo
+                      lessonId={currentLesson.id}
+                      track={activeVideo?.url ? activeTrack : null}
+                      layGiay={layGiayVideo}
+                      tua={(g) => tuaToiMoc(g, null)}
+                    />
+                  )}
 
                   {/* 💻 Lệnh & code trong video (20/11/2026): mọi lệnh terminal + khối code trên hình, theo thứ tự, mốc bấm
                       để tua, giải thích từng cờ/dòng. Chỉ video riêng VI/EN; không có dữ liệu ⇒ không vẽ gì. */}
-                  <LenhTrongVideo
-                    lessonId={currentLesson.id}
-                    track={activeVideo?.url ? activeTrack : null}
-                    layGiay={layGiayVideo}
-                    tua={(g) => tuaToiMoc(g, null)}
-                  />
+                  {!xemThu && (
+                    <LenhTrongVideo
+                      lessonId={currentLesson.id}
+                      track={activeVideo?.url ? activeTrack : null}
+                      layGiay={layGiayVideo}
+                      tua={(g) => tuaToiMoc(g, null)}
+                    />
+                  )}
 
                   {/* 🏋️ Luyện tập trên Code Lab — NGAY dưới khung video (giọng
                       đọc cuối video chỉ vào đây). Khoá trong chương trình luyện
@@ -1266,11 +1294,13 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                     sẽ mở lại bài ĐẦU TIÊN của khoá. Trang này đã đọc sẵn tham
                     số đó ở chỗ `requestedLessonId`.
                   */}
-                  <MoiVaoPhongVideo
-                    lessonId={currentLesson.id}
-                    duongDanVe={`/courses/${slug}/learn?lessonId=${currentLesson.id}`}
-                    track={activeTrack}
-                  />
+                  {!xemThu && (
+                    <MoiVaoPhongVideo
+                      lessonId={currentLesson.id}
+                      duongDanVe={`/courses/${slug}/learn?lessonId=${currentLesson.id}`}
+                      track={activeTrack}
+                    />
+                  )}
 
                   {/* Góp ý nhanh NGAY dưới video (14/11/2026): chip loại + mốc video tự điền + danh sách góp ý của bài. */}
                   <GopYNhanhBai
@@ -1296,7 +1326,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                     <p className="text-text-secondary leading-relaxed">{moTaTheoNgonNgu(currentLesson.description, locale)}</p>
                   )}
                 </div>
-                <button
+                {!xemThu && <button
                   onClick={markComplete}
                   disabled={savingProgress || isCompleted(currentLesson.id)}
                   className={`shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all ${
@@ -1313,7 +1343,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                     <Circle className="w-4 h-4" />
                   )}
                   {isCompleted(currentLesson.id) ? 'Completed' : 'Mark as Complete'}
-                </button>
+                </button>}
               </div>
 
               {/* Lộ trình học tương tác — gập/mở, sinh từ course.sections + tiến độ thật.
@@ -1347,17 +1377,19 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
               {/* 🎯/🛠/🎓 Dự án xuyên suốt khoá (21/11/2026, docs/du-an-hop-dong.md): bài có vai trò trong dự án của khoá
                   (đăng ký đề tài / mốc / bảo vệ — tra theo slug trong spec dự án) ⇒ vẽ đúng khối ngay dưới nội dung bài.
                   Khoá không có dự án ⇒ không vẽ gì. */}
-              <DuAnTrongBai
-                courseSlug={slug}
-                lessonSlug={currentLesson.slug}
-                locale={locale}
-                daDangNhap={daDangNhap}
-                onXongMoc={() => { if (!isCompleted(currentLesson.id)) markComplete(); }}
-                denBai={(lessonSlug) => {
-                  const f = flatLessons.find((x) => x.lesson.slug === lessonSlug);
-                  if (f) { void selectLesson(f.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-                }}
-              />
+              {!xemThu && (
+                <DuAnTrongBai
+                  courseSlug={slug}
+                  lessonSlug={currentLesson.slug}
+                  locale={locale}
+                  daDangNhap={daDangNhap}
+                  onXongMoc={() => { if (!isCompleted(currentLesson.id)) markComplete(); }}
+                  denBai={(lessonSlug) => {
+                    const f = flatLessons.find((x) => x.lesson.slug === lessonSlug);
+                    if (f) { void selectLesson(f.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+                  }}
+                />
+              )}
 
               {/* Teaching notes — instructor's notes attached
                   to the lesson (LessonDetail.teachingNotes). Renders as
@@ -1381,7 +1413,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
 
               {/* Gia sư AI — hỏi bất cứ điều gì về bài đang học (bắt đầu từ đâu,
                   chỗ khó, kiến thức nền, tạo/chữa bài tập, review). Pro-gated. */}
-              {course && (
+              {course && !xemThu && (
                 <CourseTutor
                   lessonId={currentLesson.id}
                   courseCode={course.courseCode ?? undefined}
@@ -1422,7 +1454,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                   Liên kết đi qua endpoint download của backend
                   (/api/v1/courses/documents/:id/download) để
                   tăng downloadCount và bảo vệ URL thật của file. */}
-              {currentLesson.documents && currentLesson.documents.length > 0 && (
+              {!xemThu && currentLesson.documents && currentLesson.documents.length > 0 && (
                 <div className="bg-darkcard border border-darkborder/50 rounded-2xl p-6 mb-8">
                   <div className="flex items-center gap-2 mb-4">
                     <Download className="w-5 h-5 text-neon-violet" />

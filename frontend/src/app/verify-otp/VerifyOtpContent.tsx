@@ -8,12 +8,14 @@ import { CheckCircle2, XCircle, Loader2, Mail, Send, Clock } from 'lucide-react'
 import { authApi } from '@/lib/api';
 import { toast } from 'sonner';
 import { OtpInput } from '@/components/OtpInput';
+import { duongQuayVe, kemQuayVe } from '@/lib/duongQuayVe';
 
 type Status = 'verifying' | 'success' | 'error' | 'otp-form' | 'resending' | 'resent';
 
 export function VerifyOtpContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const veDangNhap = kemQuayVe('/login', searchParams ? duongQuayVe(searchParams) : null);
   const [email, setEmail] = useState('');
   const [wantsResend, setWantsResend] = useState(false);
   const [status, setStatus] = useState<Status>('otp-form');
@@ -57,7 +59,7 @@ export function VerifyOtpContent() {
       await authApi.verifyEmailOtp(email, codeToSubmit);
       setStatus('success');
       toast.success('Xác thực email thành công!');
-      setTimeout(() => router.push('/login'), 3000);
+      setTimeout(() => router.push(veDangNhap), 3000);
     } catch (err: unknown) {
       const error = err as { response?: { data?: { message?: string } } };
       const msg = error.response?.data?.message || 'Mã xác thực không chính xác';
@@ -226,7 +228,7 @@ export function VerifyOtpContent() {
               Tự động chuyển sang trang đăng nhập sau 3 giây...
             </p>
             <Link
-              href="/login"
+              href={veDangNhap}
               className="block w-full py-3 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white font-semibold"
             >
               Đăng nhập ngay

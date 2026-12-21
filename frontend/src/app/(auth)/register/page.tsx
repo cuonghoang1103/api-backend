@@ -15,6 +15,8 @@ import type { ApiError } from '@/lib/api';
 import { TurnstileWidget } from '@/components/TurnstileWidget';
 import { NutDangNhapMxh } from '@/components/auth/NutDangNhapMxh';
 import { Button, Card, Input } from '@/components/ui';
+import { duongQuayVe, kemQuayVe } from '@/lib/duongQuayVe';
+import { useTranslation } from '@/context/LocaleContext';
 
 const registerSchema = z
   .object({
@@ -49,6 +51,9 @@ export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [backendError, setBackendError] = useState('');
   const [registeredEmail, setRegisteredEmail] = useState('');
+  const { locale } = useTranslation();
+  const [quayVe, setQuayVe] = useState<string | null>(null);
+  useEffect(() => setQuayVe(duongQuayVe(new URLSearchParams(window.location.search))), []);
 
   // ─── CAPTCHA state ────────────────────────────────────────
   const [captchaSiteKey, setCaptchaSiteKey] = useState<string | null>(null);
@@ -149,7 +154,7 @@ export default function RegisterPage() {
   if (registeredEmail) {
     // Use replace to allow back-button to skip this state
     if (typeof window !== 'undefined') {
-      router.replace(`/verify-otp?email=${encodeURIComponent(registeredEmail)}&resend=1`);
+      router.replace(`/verify-otp?email=${encodeURIComponent(registeredEmail)}&resend=1${quayVe ? `&callbackUrl=${encodeURIComponent(quayVe)}` : ''}`);
     }
     return (
       <div className="min-h-screen bg-ct-canvas flex items-center justify-center px-4 py-12">
@@ -185,6 +190,18 @@ export default function RegisterPage() {
 
         {/* Form Card */}
         <Card padding="none" className="p-6 sm:p-8">
+          {/* Đặt trước cả biểu mẫu lẫn nút Google/GitHub/Apple: áp cho mọi cách đăng ký. */}
+          <p className="mb-5 text-ct-xs text-ct-text-2">
+            {locale === 'en' ? 'By signing up, with the form or with Google, GitHub or Apple, you agree to the ' : 'Bằng việc đăng ký, qua biểu mẫu hay Google, GitHub, Apple, bạn đồng ý với '}
+            <Link href="/dieu-khoan-su-dung" target="_blank" className="text-ct-accent-text underline underline-offset-4">
+              {locale === 'en' ? 'Terms of use' : 'Điều khoản sử dụng'}
+            </Link>
+            {locale === 'en' ? ' and the ' : ' và '}
+            <Link href="/chinh-sach-bao-mat" target="_blank" className="text-ct-accent-text underline underline-offset-4">
+              {locale === 'en' ? 'Privacy policy' : 'Chính sách bảo mật'}
+            </Link>
+            .
+          </p>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             {/* Backend error banner */}
             {backendError && (
@@ -325,13 +342,13 @@ export default function RegisterPage() {
             </div>
           </div>
 
-          <NutDangNhapMxh callbackUrl={() => '/oauth-callback'} />
+          <NutDangNhapMxh callbackUrl={() => kemQuayVe('/oauth-callback', quayVe, 'redirect')} />
 
           {/* Footer */}
           <p className="text-center text-ct-text-2 text-ct-sm mt-6">
             Already have an account?{' '}
             <Link
-              href="/login"
+              href={kemQuayVe('/login', quayVe)}
               className="text-ct-accent-text hover:underline underline-offset-4 font-medium"
             >
               Sign In

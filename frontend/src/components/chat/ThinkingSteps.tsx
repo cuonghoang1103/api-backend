@@ -17,6 +17,7 @@
 import { memo, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Brain, ChevronDown } from 'lucide-react';
+import { useL } from '@/components/chat/useL';
 
 /**
  * Tách chuỗi suy luận thô thành từng bước.
@@ -66,6 +67,7 @@ interface Props {
 }
 
 function ThinkingStepsInner({ reasoning, streaming, hasAnswer, skin }: Props) {
+  const L = useL();
   const steps = useMemo(() => parseThinkingSteps(reasoning || ''), [reasoning]);
   // Người dùng bấm rồi thì tôn trọng lựa chọn của họ; chưa bấm thì tự mở khi
   // đang nghĩ và tự thu khi câu trả lời bắt đầu ra.
@@ -105,10 +107,10 @@ function ThinkingStepsInner({ reasoning, streaming, hasAnswer, skin }: Props) {
         <Brain className={`h-3.5 w-3.5 ${streaming && !hasAnswer ? 'animate-pulse' : ''}`} style={{ color: cAccent }} />
         <span>
           {streaming && !hasAnswer
-            ? `CuongMini đang suy luận… (${steps.length} bước)`
-            : `Đã suy luận · ${steps.length} bước`}
+            ? L(`CuongMini đang suy luận… (${steps.length} bước)`, `CuongMini is reasoning… (${steps.length} steps)`)
+            : L(`Đã suy luận · ${steps.length} bước`, `Reasoned · ${steps.length} steps`)}
         </span>
-        <span className="opacity-60">{open ? (moHet ? '· thu gọn' : '· xem hết') : '· mở ra'}</span>
+        <span className="opacity-60">{open ? (moHet ? L('· thu gọn', '· collapse') : L('· xem hết', '· show all')) : L('· mở ra', '· expand')}</span>
         <ChevronDown
           className="h-3 w-3 transition-transform"
           style={{ transform: open ? 'rotate(180deg)' : 'none' }}
@@ -128,7 +130,7 @@ function ThinkingStepsInner({ reasoning, streaming, hasAnswer, skin }: Props) {
           >
             {conLai > 0 && (
               <li className="py-[3px] text-[12px] leading-5 opacity-60" style={{ color: cFaint }}>
-                … {conLai} bước trước đó (bấm dòng trên để xem hết)
+                … {conLai}{L(' bước trước đó (bấm dòng trên để xem hết)', ' earlier steps (click the line above to see all)')}
               </li>
             )}
             {hien.map((s, i) => {

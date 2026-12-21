@@ -40,6 +40,7 @@ import ChoThanBai from '@/components/courses/hoc/ChoThanBai';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
+import KhoaBaiHoc, { NhacHocThu } from '@/components/courses/hoc/KhoaBaiHoc';
 import GopYNhanhBai from '@/components/courses/gop-y/GopYNhanhBai';
 import { CourseTutor } from '@/components/academy/CourseTutor';
 import { CourseRoadmapPanel } from '@/components/academy/CourseRoadmap';
@@ -134,6 +135,7 @@ export interface NoiDungBaiV2Props {
   khungVideoRef: RefObject<HTMLDivElement>;
   khungNoiDungRef: RefObject<HTMLDivElement>;
   daDangNhap: boolean;
+  xemThu: boolean;
   certificate: { id: number; certificateNumber: string } | null;
   redeemCode: { code: string; expiresAt: string | null } | null;
   redeeming: boolean;
@@ -223,6 +225,7 @@ export function NoiDungBaiV2({
   khungVideoRef,
   khungNoiDungRef,
   daDangNhap,
+  xemThu,
   certificate,
   redeemCode,
   redeeming,
@@ -338,6 +341,25 @@ export function NoiDungBaiV2({
       : []),
   ];
 
+  if (xemThu && !currentLesson.isFreePreview) {
+    return (
+      <article className="mx-auto w-full max-w-[784px] px-4 pb-28 pt-6 sm:px-8 lg:pb-16 lg:pt-10">
+        {eyebrowChuong && (
+          <p className="truncate text-ct-caption uppercase tracking-[0.04em] text-ct-text-3">{eyebrowChuong}</p>
+        )}
+        <h1 className={cn(eyebrowChuong && 'mt-2', 'break-words text-ct-h2 font-semibold text-ct-text [text-wrap:balance]')}>
+          {tenBai}
+        </h1>
+        {moTaBai && <p className="mt-3 break-words text-ct-body-lg text-ct-text-2">{moTaBai}</p>}
+        <KhoaBaiHoc slug={slug} lessonId={currentLesson.id} locale={nn} daDangNhap={daDangNhap} accessType={course.accessType} />
+        <DieuHuongBaiV2
+          slug={slug} locale={locale} h={h} daXong={false} savingProgress={false} xemThu
+          prevLesson={prevLesson} nextLesson={nextLesson} onChonBai={onChonBai} onDanhDauXong={() => {}}
+        />
+      </article>
+    );
+  }
+
   const onKetThucVideo = () => {
     if (!isCompleted(currentLesson.id)) void markComplete();
     if (nextLesson) {
@@ -348,6 +370,8 @@ export function NoiDungBaiV2({
 
   return (
     <article className="mx-auto w-full max-w-[784px] px-4 pb-28 pt-6 sm:px-8 lg:pb-16 lg:pt-10">
+      {xemThu && <NhacHocThu slug={slug} lessonId={currentLesson.id} locale={nn} daDangNhap={daDangNhap} accessType={course.accessType} />}
+
       {/* 1. Certificate completion banner */}
       {certificate && (
         <section className="mb-8 rounded-ct-lg border border-ct-border bg-ct-success-bg p-5">
@@ -456,7 +480,7 @@ export function NoiDungBaiV2({
       <ChoThanBai bai={currentLesson} locale={nn} onThuLai={() => onChonBai(currentLesson)} />
 
       {/* 3. QUIZ */}
-      {currentLesson.lessonType === 'QUIZ' && chuongCuaBai && (
+      {currentLesson.lessonType === 'QUIZ' && chuongCuaBai && !xemThu && (
         <div className="mt-6 empty:hidden">
           <KhoiLuyenChuong
             key={chuongCuaBai.sectionId}
@@ -483,7 +507,8 @@ export function NoiDungBaiV2({
         )}
 
       {/* 4. EXERCISE / SOLUTION */}
-      {(currentLesson.lessonType === 'EXERCISE' || currentLesson.lessonType === 'SOLUTION') &&
+      {/* PDF đi qua đường tải tài liệu (cần ghi danh) ⇒ khách chỉ thấy tên tệp ở mục Tài liệu bên dưới. */}
+      {!xemThu && (currentLesson.lessonType === 'EXERCISE' || currentLesson.lessonType === 'SOLUTION') &&
         (() => {
           const pdf = (currentLesson.documents || []).find(
             (d) =>
@@ -626,19 +651,24 @@ export function NoiDungBaiV2({
           </div>
 
           <div className="mt-4 space-y-4 [&>*]:mt-0">
-            <MucLucVideo
-              lessonId={currentLesson.id}
-              track={activeVideo?.url ? activeTrack : null}
-              layGiay={layGiayVideo}
-              tua={(g) => tuaToiMoc(g, null)}
-            />
+            {/* Mục lục + lệnh trong video đọc /api/v1/video/* — cần đăng nhập. */}
+            {!xemThu && (
+              <MucLucVideo
+                lessonId={currentLesson.id}
+                track={activeVideo?.url ? activeTrack : null}
+                layGiay={layGiayVideo}
+                tua={(g) => tuaToiMoc(g, null)}
+              />
+            )}
 
-            <LenhTrongVideo
-              lessonId={currentLesson.id}
-              track={activeVideo?.url ? activeTrack : null}
-              layGiay={layGiayVideo}
-              tua={(g) => tuaToiMoc(g, null)}
-            />
+            {!xemThu && (
+              <LenhTrongVideo
+                lessonId={currentLesson.id}
+                track={activeVideo?.url ? activeTrack : null}
+                layGiay={layGiayVideo}
+                tua={(g) => tuaToiMoc(g, null)}
+              />
+            )}
 
             <LuyenTapCodeLab
               courseSlug={slug}
@@ -662,11 +692,13 @@ export function NoiDungBaiV2({
               </div>
             )}
 
-            <MoiVaoPhongVideo
-              lessonId={currentLesson.id}
-              duongDanVe={`/courses/${slug}/learn?lessonId=${currentLesson.id}`}
-              track={activeTrack}
-            />
+            {!xemThu && (
+              <MoiVaoPhongVideo
+                lessonId={currentLesson.id}
+                duongDanVe={`/courses/${slug}/learn?lessonId=${currentLesson.id}`}
+                track={activeTrack}
+              />
+            )}
 
             <GopYNhanhBai
               courseSlug={slug}
@@ -710,7 +742,7 @@ export function NoiDungBaiV2({
       )}
 
       {/* 7. Course project milestone + teaching notes */}
-      <div className="mt-8 empty:hidden">
+      {!xemThu && <div className="mt-8 empty:hidden">
         <DuAnTrongBai
           courseSlug={slug}
           lessonSlug={currentLesson.slug}
@@ -724,7 +756,7 @@ export function NoiDungBaiV2({
             if (f) onChonBai(f.lesson);
           }}
         />
-      </div>
+      </div>}
 
       {lessonDetail?.teachingNotes && (
         <section aria-labelledby={ghiChuId} className="mt-12 border-t border-ct-border pt-8">
@@ -745,7 +777,7 @@ export function NoiDungBaiV2({
       )}
 
       {/* 8. Notebook, self-check & AI tutor */}
-      <div className="mt-12 space-y-6 empty:hidden [&>*]:mb-0 [&>*]:mt-0">
+      {!xemThu && <div className="mt-12 space-y-6 empty:hidden [&>*]:mb-0 [&>*]:mt-0">
         <LuuVaoSoTay courseSlug={slug} lessonId={currentLesson.id} />
         <SoTayTuKiem lessonId={currentLesson.id} />
         <CourseTutor
@@ -755,7 +787,7 @@ export function NoiDungBaiV2({
           lessonTitle={tenBai}
           noiDungHtml={currentLesson.content ?? ''}
         />
-      </div>
+      </div>}
 
       {/* 9. Source code */}
       {lessonDetail?.sourceCodeUrl && (
@@ -784,7 +816,12 @@ export function NoiDungBaiV2({
       )}
 
       {/* 10. Attachments */}
-      {currentLesson.documents && currentLesson.documents.length > 0 && (
+      {xemThu && currentLesson.documents && currentLesson.documents.length > 0 && (
+        <p className="mt-12 border-t border-ct-border pt-8 text-ct-sm text-ct-text-2">
+          {h.taiLieuCanTaiKhoan} {currentLesson.documents.map((d) => d.title).join(', ')}
+        </p>
+      )}
+      {!xemThu && currentLesson.documents && currentLesson.documents.length > 0 && (
         <section aria-labelledby={taiLieuId} className="mt-12 border-t border-ct-border pt-8">
           <h2 id={taiLieuId} className="text-ct-h4 font-semibold text-ct-text">
             {h.taiLieuDinhKem}
@@ -892,6 +929,7 @@ export function NoiDungBaiV2({
         onChonBai={onChonBai}
         onDanhDauXong={() => void markComplete()}
         nutPhu={currentLesson.lessonType === 'QUIZ'}
+        xemThu={xemThu}
       />
     </article>
   );

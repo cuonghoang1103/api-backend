@@ -27,6 +27,8 @@
  *   - frontend polls up to 6×1.5s
  *   - even if user closes browser, IPN still processes the order
  */
+import { hieuLucKhoa } from '../services/course/cheDoQuyen.js';
+import { coQuyenHocKhoa } from '../services/course/quyenNoiDung.js';
 import { Router, Request, Response, NextFunction } from 'express';
 import rateLimit from 'express-rate-limit';
 import { Prisma } from '@prisma/client';
@@ -356,7 +358,8 @@ router.post('/course', orderCreateLimiter, authenticate, async (req: Request, re
       throw new AppError('Khoa hoc chua duoc xuat ban', 400);
     }
     chanSapRaMat(course); // khoá "Sắp ra mắt" không bán
-    const isPaid = course.accessType === 'PAID' || (!course.isFree && Number(course.price) > 0);
+    // Chế độ đang hiệu lực (admin đặt ở /admin/quyen-khoa-hoc), không đọc thẳng cột access_type.
+    const isPaid = (await hieuLucKhoa(course)).kieu === 'PAID' && Number(course.price) > 0;
     if (!isPaid) {
       throw new AppError('Khoa hoc nay khong chap nhan thanh toan. Vui long su dung nut mien phi hoac ma kich hoat.', 400);
     }
@@ -365,7 +368,8 @@ router.post('/course', orderCreateLimiter, authenticate, async (req: Request, re
     const existingEnrollment = await prisma.enrollment.findUnique({
       where: { userId_courseId: { userId: req.userId!, courseId } },
     });
-    if (existingEnrollment) {
+    // Chỉ chặn khi dòng ghi danh đó còn mở được khoá: người ghi danh hồi miễn phí mà khoá nay thu phí phải mua được.
+    if (existingEnrollment && await coQuyenHocKhoa(req.userId!, courseId)) {
       throw new AppError('Ban da dang ky khoa hoc nay roi', 409);
     }
 

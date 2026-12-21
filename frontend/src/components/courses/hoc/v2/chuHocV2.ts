@@ -123,6 +123,9 @@ export const CHU_HOC_V2 = {
     noiDungKhoaHoc: 'Nội dung khoá học',
     tomTatTienDo: (xong: number, tong: number, pct: number) =>
       `${xong.toLocaleString('vi-VN')}/${tong.toLocaleString('vi-VN')} bài · ${pct}%`,
+    tomTatHocThu: (thu: number) => (thu > 0 ? `${thu} bài học thử, mở ngay không cần tài khoản` : 'Đăng ký miễn phí để học'),
+    baiKhoa: 'Cần tài khoản hoặc ghi danh',
+    taiLieuCanTaiKhoan: 'Cần đăng nhập và ghi danh để tải:',
     taiLieuKhoaHoc: 'Tài liệu khoá học',
     loaiVideo: 'Video',
     loaiBaiDoc: 'Bài đọc',
@@ -203,6 +206,9 @@ export const CHU_HOC_V2 = {
       `${xong.toLocaleString('en-US')}/${tong.toLocaleString('en-US')} ${
         tong === 1 ? 'lesson' : 'lessons'
       } · ${pct}%`,
+    tomTatHocThu: (thu: number) => (thu > 0 ? `${thu} preview ${thu === 1 ? 'lesson' : 'lessons'}, open without an account` : 'Sign up free to start'),
+    baiKhoa: 'Needs an account or enrolment',
+    taiLieuCanTaiKhoan: 'Log in and enrol to download:',
     taiLieuKhoaHoc: 'Course documents',
     loaiVideo: 'Video',
     loaiBaiDoc: 'Reading',

@@ -12,6 +12,7 @@ import ThinkingSteps from './ThinkingSteps';
 import { api } from '@/lib/api';
 import type { ChatSkin } from '@/store/chatSkinStore';
 import { NguonCards } from './NguonCards';
+import { useL } from '@/components/chat/useL';
 
 // ── Inject cyberpunk scrollbar styles directly (bypasses Tailwind build pipeline) ──
 function ChatScrollStyles() {
@@ -130,6 +131,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
   isLastAssistant: boolean;
   skin?: ChatSkin;
 }) {
+  const L = useL();
   const [copied, setCopied] = useState(false);
   const [dlOpen, setDlOpen] = useState(false);
   const [dlBusy, setDlBusy] = useState(false);
@@ -144,10 +146,10 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
     setRated(kind); // optimistic — the widget stays out of the user's way
     try {
       await api.post('/ai/feedback', { messageId: msg.dbId, rating: kind === 'up' ? 5 : 1, feedbackType: 'thumbs' });
-      toast.success('Cảm ơn phản hồi của bạn!');
+      toast.success(L('Cảm ơn phản hồi của bạn!', 'Thanks for the feedback!'));
     } catch {
       setRated(null);
-      toast.error('Không gửi được phản hồi');
+      toast.error(L('Không gửi được phản hồi', 'Could not send feedback'));
     }
   };
 
@@ -165,7 +167,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
       setDlBusy(true);
       const node = noiDungRef.current;
       if (fmt === 'png') {
-        if (!node) throw new Error('chưa dựng xong nội dung');
+        if (!node) throw new Error(L('chưa dựng xong nội dung', 'the content is not ready yet'));
         await downloadRenderedPng(node, `${base}.png`);
       } else if (fmt === 'pdf') {
         // Chụp lại bản ĐÃ DỰNG (công thức + hình) thay vì dựng lại từ chữ
@@ -177,7 +179,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
       }
     } catch (e) {
       // Nói ra lý do: "Tải file thất bại" không giúp ai sửa được gì.
-      toast.error(`Tải file thất bại${e instanceof Error ? ` — ${e.message}` : ''}`);
+      toast.error(L(`Tải file thất bại${e instanceof Error ? ` — ${e.message}` : ''}`, `Download failed${e instanceof Error ? ` — ${e.message}` : ''}`));
     } finally {
       setDlBusy(false);
       setDlOpen(false);
@@ -247,7 +249,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
                     // Chưa có bước suy luận nào ⇒ vẫn phải nói gì đó, không thì
                     // bong bóng rỗng trông như hỏng.
                     if (msg.reasoning?.trim()) return null;
-                    return <span className="italic text-[color:var(--studio-text-faint)]">CuongMini đang suy luận…</span>;
+                    return <span className="italic text-[color:var(--studio-text-faint)]">{L('CuongMini đang suy luận…', 'CuongMini is reasoning…')}</span>;
                   }
                   return <ChatMarkdown content={raw} renderMath={!(isStreaming && isLastAssistant)} />;
                 })()}
@@ -282,7 +284,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
               <button
                 onClick={handleCopy}
                 className="rounded-md p-1 transition-colors hover:bg-[var(--studio-panel-soft)] hover:text-[color:var(--studio-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--studio-accent)]"
-                title="Chép câu trả lời"
+                title={L('Chép câu trả lời', 'Copy answer')}
               >
                 {copied ? <CheckCheck className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
               </button>
@@ -292,7 +294,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
                 <button
                   onClick={() => sendFeedback('up')}
                   disabled={!!rated}
-                  title="Câu trả lời hữu ích"
+                  title={L('Câu trả lời hữu ích', 'Helpful answer')}
                   className={`rounded-md p-1 transition-colors disabled:cursor-default ${rated === 'up' ? 'text-emerald-500' : 'hover:bg-[var(--studio-panel-soft)] hover:text-[color:var(--studio-text)]'}`}
                 >
                   <ThumbsUp className="h-3.5 w-3.5" />
@@ -300,7 +302,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
                 <button
                   onClick={() => sendFeedback('down')}
                   disabled={!!rated}
-                  title="Câu trả lời chưa tốt"
+                  title={L('Câu trả lời chưa tốt', 'Poor answer')}
                   className={`rounded-md p-1 transition-colors disabled:cursor-default ${rated === 'down' ? 'text-rose-500' : 'hover:bg-[var(--studio-panel-soft)] hover:text-[color:var(--studio-text)]'}`}
                 >
                   <ThumbsDown className="h-3.5 w-3.5" />
@@ -313,7 +315,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
                   onClick={() => setDlOpen((o) => !o)}
                   disabled={dlBusy}
                   className="rounded-md p-1 transition-colors hover:bg-[var(--studio-panel-soft)] hover:text-[color:var(--studio-text)] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--studio-accent)]"
-                  title="Tải câu trả lời"
+                  title={L('Tải câu trả lời', 'Download answer')}
                 >
                   {dlBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
                 </button>
@@ -410,7 +412,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
                   const raw = msg.content ?? '';
                   if (!raw.trim()) {
                     if (msg.reasoning?.trim()) return null;
-                    return <span className="text-[#64748b] italic">[CuongMini đang suy luận...]</span>;
+                    return <span className="text-[#64748b] italic">{L('[CuongMini đang suy luận...]', '[CuongMini is reasoning...]')}</span>;
                   }
                   return <ChatMarkdown content={raw} renderMath={!(isStreaming && isLastAssistant)} />;
                 })()}
@@ -482,7 +484,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
               <button
                 onClick={() => sendFeedback('up')}
                 disabled={!!rated}
-                title="Câu trả lời hữu ích"
+                title={L('Câu trả lời hữu ích', 'Helpful answer')}
                 className={`p-1 rounded-md transition-colors ${rated === 'up' ? 'text-green-400' : 'text-[#64748b] hover:text-green-400 hover:bg-green-400/5'} disabled:cursor-default`}
               >
                 <ThumbsUp className="w-3 h-3" />
@@ -490,7 +492,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
               <button
                 onClick={() => sendFeedback('down')}
                 disabled={!!rated}
-                title="Câu trả lời chưa tốt"
+                title={L('Câu trả lời chưa tốt', 'Poor answer')}
                 className={`p-1 rounded-md transition-colors ${rated === 'down' ? 'text-red-400' : 'text-[#64748b] hover:text-red-400 hover:bg-red-400/5'} disabled:cursor-default`}
               >
                 <ThumbsDown className="w-3 h-3" />
@@ -504,7 +506,7 @@ function MessageBubble({ msg, isStreaming, isLastAssistant, skin = 'terminal' }:
                 onClick={() => setDlOpen((o) => !o)}
                 disabled={dlBusy}
                 className="p-1 rounded-md text-[#64748b] hover:text-[#22d3ee] hover:bg-[#22d3ee]/5 transition-colors disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#22d3ee]/40"
-                title="Tải câu trả lời"
+                title={L('Tải câu trả lời', 'Download answer')}
               >
                 {dlBusy ? <Loader2 className="w-3 h-3 animate-spin" /> : <Download className="w-3 h-3" />}
               </button>
@@ -535,6 +537,7 @@ export default function ChatMessages({ messages, isStreaming, skin = 'terminal' 
   /** 'terminal' = bản gốc (mặc định). 'studio' = bản dễ nhìn. */
   skin?: ChatSkin;
 }) {
+  const L = useL();
   const containerRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLElement | null>(null);
@@ -652,7 +655,7 @@ export default function ChatMessages({ messages, isStreaming, skin = 'terminal' 
               exit={{ opacity: 0, y: 8, scale: 0.94 }}
               transition={{ duration: 0.18, ease: [0.32, 0.94, 0.6, 1] }}
               onClick={() => { userScrolledUp.current = false; scrollToBottom('smooth'); }}
-              aria-label="Cuộn xuống tin nhắn mới nhất"
+              aria-label={L('Cuộn xuống tin nhắn mới nhất', 'Scroll to the latest message')}
               className={
                 isStudio
                   ? `pointer-events-auto inline-flex h-10 items-center gap-1.5 rounded-full border
@@ -667,7 +670,7 @@ export default function ChatMessages({ messages, isStreaming, skin = 'terminal' 
               style={isStudio ? { boxShadow: 'var(--studio-shadow)' } : undefined}
             >
               <ArrowDown className="h-4 w-4" />
-              Về cuối
+              {L('Về cuối', 'To latest')}
             </motion.button>
           )}
         </AnimatePresence>

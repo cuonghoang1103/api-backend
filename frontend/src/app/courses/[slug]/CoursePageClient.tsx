@@ -619,6 +619,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const vaoDuoc = isAdminViewer
     || (accessType === 'FREE' && Boolean(course.isEnrolled))
     || (Boolean(course.hasPaidAccess) && course.enrollmentSource !== 'CODE');
+  /** Bài "Học thử" mở được dù chưa ghi danh (22/12/2026). */
+  const laHocThu = (id: number) => !course.isEnrolled && Boolean(course.sections?.some((sec) => sec.lessons?.some((l) => l.id === id && l.isFreePreview)));
   const duongBai = (lessonId?: number) => `/courses/${course.slug}/learn${lessonId ? `?lessonId=${lessonId}` : ''}`;
 
   const batDauHoc = async () => {
@@ -916,9 +918,9 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
             lang={en ? 'en' : 'vi'}
             yeuCau={requirementsList}
             hocDuoc={whatYouLearnList}
-            nhanVao={vaoDuoc ? undefined : (en ? 'Enroll to start' : 'Đăng ký để học')}
+            nhanVao={(id) => (vaoDuoc || laHocThu(id) ? undefined : (en ? 'Enroll to start' : 'Đăng ký để học'))}
             onVaoHoc={(id) => {
-              if (vaoDuoc) { router.push(duongBai(id)); return; }
+              if (vaoDuoc || laHocThu(id)) { router.push(duongBai(id)); return; }
               toast.info(en ? 'Enroll in the course to open this lesson' : 'Đăng ký khoá học để mở bài này');
               void batDauHoc();
             }}
@@ -1136,7 +1138,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                             );
                             return (
                               <li key={lesson.id}>
-                                {vaoDuoc && !locked && !sapRaMat ? (
+                                {(vaoDuoc && !locked && !sapRaMat) || (!sapRaMat && laHocThu(lesson.id)) ? (
                                   <Link href={duongBai(lesson.id)} className={`${s.hangKy} flex items-center gap-3 px-4 py-3`}>
                                     {noiDung}
                                     <ChevronRight className="h-4 w-4 shrink-0 text-[var(--k-ink-3)]" aria-hidden />

@@ -1,3 +1,4 @@
+import { hieuLucKhoa } from '../services/course/cheDoQuyen.js';
 import { Router, Response } from 'express';
 import { prisma } from '../config/database.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
@@ -379,12 +380,12 @@ router.post('/activate-code', authenticate, async (req, res: Response<ApiRespons
     // CODE = code-only courses (legacy). PAID = "Trả phí or Mã kích hoạt" (accepts both).
     const course = await prisma.course.findUnique({
       where: { id: courseId },
-      select: { id: true, title: true, accessType: true, isPublished: true, status: true },
+      select: { id: true, title: true, semesterId: true, accessType: true, isFree: true, price: true, isPublished: true, status: true },
     });
     if (!course) throw new AppError('Course not found', 404);
     chanSapRaMat(course); // khoá "Sắp ra mắt" chưa nhận mã kích hoạt
     if (!course.isPublished) throw new AppError('Khoa hoc chua duoc xuat ban', 400);
-    if (course.accessType !== 'CODE' && course.accessType !== 'PAID') {
+    if ((await hieuLucKhoa(course)).kieu === 'FREE') { // khoá miễn phí không cần mã; Pro / trả phí / mã đều nhận
       throw new AppError('Khoa hoc nay khong chap nhan ma kich hoat', 400);
     }
 

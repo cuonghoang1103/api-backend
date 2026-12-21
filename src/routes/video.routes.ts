@@ -18,9 +18,15 @@ import rateLimit from 'express-rate-limit';
 import { laNnVideo } from '../services/video/phuDeDaNgu.js';
 import { dichTiep } from '../services/video/dichPhuDe.js';
 import { trichHoc } from '../services/video/trichHoc.js';
+import { chanBaiKhongQuyen, coQuyenHocKhoa } from '../services/course/quyenNoiDung.js';
 
 const router = Router();
 router.use(authenticate);
+
+/** Phụ đề / lệnh trong video = lời giảng của bài ⇒ cùng cửa quyền với trang học (22/12/2026; trước đó chỉ cần đăng nhập). */
+const quyenBai = async (req: Request, _res: Response, next: (e?: unknown) => void) => {
+  try { await chanBaiKhongQuyen(req.userId, Number(req.params.lessonId)); next(); } catch (e) { next(e); }
+};
 
 const ok = (res: Response<ApiResponse>, data: unknown) => res.json({ success: true, data });
 
@@ -152,12 +158,12 @@ router.delete('/cua-toi/:id(\\d+)', param('id').isInt(), validate,
 
 router.get('/khoa/:id(\\d+)', param('id').isInt(), validate,
   async (req, res: Response<ApiResponse>, next) => {
-    try { ok(res, await svc.videoCuaKhoa(Number(req.params.id))); } catch (e) { next(e); }
+    try { ok(res, await coQuyenHocKhoa(req.userId!, Number(req.params.id)) ? await svc.videoCuaKhoa(Number(req.params.id)) : []); } catch (e) { next(e); }
   });
 
 // Hỏi ĐÚNG MỘT câu: bài này có phụ đề không? Trang học gọi mỗi lần đổi bài để
 // quyết có mời vào phòng học cùng AI hay không — xem `coPhuDe()`.
-router.get('/co-phu-de/:lessonId(\\d+)', param('lessonId').isInt(), validate,
+router.get('/co-phu-de/:lessonId(\\d+)', param('lessonId').isInt(), validate, quyenBai,
   async (req, res: Response<ApiResponse>, next) => {
     // `?track=VI|EN` (trang học đang mở video riêng) ⇒ hỏi phụ đề RIÊNG; thiếu ⇒ như cũ.
     try { ok(res, await svc.coPhuDe(Number(req.params.lessonId), chuanTrack(req.query.track))); } catch (e) { next(e); }
@@ -165,7 +171,7 @@ router.get('/co-phu-de/:lessonId(\\d+)', param('lessonId').isInt(), validate,
 
 // Mở phòng học video: có phụ đề thì trả đủ, chưa có thì trả video + `coPhuDe:false`.
 // Tách khỏi `/phu-de` (app iOS coi 404 ở đó là "chưa có phụ đề") — xem `phongHoc()`.
-router.get('/phong/:lessonId(\\d+)', param('lessonId').isInt(), validate,
+router.get('/phong/:lessonId(\\d+)', param('lessonId').isInt(), validate, quyenBai,
   async (req, res: Response<ApiResponse>, next) => {
     // `?track=VI|EN|YT|auto` — trình duyệt luôn gửi; thiếu (app iOS) ⇒ đường YouTube cũ y nguyên.
     const t = String(req.query.track ?? '').toLowerCase() === 'auto' ? 'auto' as const : chuanTrack(req.query.track);
@@ -174,13 +180,13 @@ router.get('/phong/:lessonId(\\d+)', param('lessonId').isInt(), validate,
 
 // "💻 Lệnh & code trong video" dưới trình phát (20/11/2026): lệnh terminal + khối code hiện trong video riêng, mốc +
 // giải thích. `?track=VI|EN|auto`; YT/không có/URL lệch ⇒ `coLenh:false` (không 404 — trang học hỏi mỗi lần đổi bài).
-router.get('/lenh/:lessonId(\\d+)', param('lessonId').isInt(), validate,
+router.get('/lenh/:lessonId(\\d+)', param('lessonId').isInt(), validate, quyenBai,
   async (req, res: Response<ApiResponse>, next) => {
     const t = String(req.query.track ?? '').toLowerCase() === 'auto' ? 'auto' as const : chuanTrack(req.query.track) ?? 'auto';
     try { ok(res, await svc.lenhVideo(Number(req.params.lessonId), t)); } catch (e) { next(e); }
   });
 
-router.get('/phu-de/:lessonId(\\d+)', param('lessonId').isInt(), validate,
+router.get('/phu-de/:lessonId(\\d+)', param('lessonId').isInt(), validate, quyenBai,
   async (req, res: Response<ApiResponse>, next) => {
     try { ok(res, await svc.phuDe(Number(req.params.lessonId))); } catch (e) { next(e); }
   });

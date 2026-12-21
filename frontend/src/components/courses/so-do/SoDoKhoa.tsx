@@ -503,7 +503,8 @@ export interface SoDoKhoaProps {
   yeuCau?: string[];
   hocDuoc?: string[];
   /** Nhãn nút "Vào học" (trang giới thiệu chưa đăng ký có thể đổi). */
-  nhanVao?: string;
+  /** Chữ trên nút "Vào học"; dạng hàm ⇒ quyết theo từng bài (bài học thử vẫn là "Vào học"). */
+  nhanVao?: string | ((lessonId: number) => string | undefined);
   /** Mở thẳng dạng toàn màn hình qua portal (không vẽ khung nội tuyến). */
   moToanMan?: boolean;
   /** Gọi khi thoát toàn màn hình (khi `moToanMan` bật). */
@@ -556,7 +557,7 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
   // Ngăn chi tiết + chế độ toàn màn hình đi qua PORTAL ra <body>: trang giới thiệu bọc nội dung trong `relative z-10`
   // (một stacking context) ⇒ `fixed` bên trong bị kẹt DƯỚI thanh điều hướng (z-40) dù z-index cao hơn (đo 28/11).
   const ngan = chon && typeof document !== 'undefined' ? createPortal(
-    <NganChiTiet n={chon} c={chuongChon} lang={lang} tatCa={tatCa} onChon={onChon} onDong={onDong} nhanVao={nhanVao}
+    <NganChiTiet n={chon} c={chuongChon} lang={lang} tatCa={tatCa} onChon={onChon} onDong={onDong} nhanVao={typeof nhanVao === 'function' ? nhanVao(chon.id) : nhanVao}
       onVaoHoc={(id) => { setChonId(null); thoatToanMan(); onVaoHoc(id); }} />,
     document.body,
   ) : null;

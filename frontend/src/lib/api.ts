@@ -2087,8 +2087,9 @@ export const coursesApi = {
   }) => api.get('/courses', { params }),
 
   // Report a lesson's measured video duration (0-fill only, server-side).
-  reportLessonDuration: (lessonId: number, seconds: number) =>
-    api.post(`/courses/lessons/${lessonId}/duration`, { seconds }),
+  // `track` bắt buộc đúng track mặc định của bài — xem chú thích ở máy chủ.
+  reportLessonDuration: (lessonId: number, seconds: number, track: string) =>
+    api.post(`/courses/lessons/${lessonId}/duration`, { seconds, track }),
 
   getFeatured: (limit = 6) =>
     api.get('/courses/featured', { params: { limit } }),

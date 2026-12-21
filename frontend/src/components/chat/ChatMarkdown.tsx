@@ -26,6 +26,7 @@ import { Check, Copy, Download, Play, Square } from 'lucide-react';
 import { usePythonSandbox, type KetQuaChay } from '@/hooks/usePythonSandbox';
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import { sanitizeSvg } from '@/lib/safeSvg';
+import { useL } from '@/components/chat/useL';
 
 const SyntaxHighlighter = dynamic(
   () => import('react-syntax-highlighter').then((m) => m.Prism),
@@ -44,6 +45,7 @@ const SyntaxHighlighter = dynamic(
  * được, mà SVG thì chạy được script. Lọc hỏng thì hiện mã gốc chứ không im lặng.
  */
 function SvgFigure({ source }: { source: string }) {
+  const L = useL();
   const [state, setState] = useState<{ svg: string | null; reason?: string }>({ svg: null, reason: 'ssr' });
 
   // Câu trả lời chảy về từng mẩu: giữa chừng chuỗi mới là NỬA cái SVG
@@ -62,13 +64,13 @@ function SvgFigure({ source }: { source: string }) {
     if (state.reason === 'drawing') {
       return (
         <div className="chat-figure my-3 flex h-32 items-center justify-center rounded-xl border text-xs opacity-60">
-          Đang vẽ hình…
+          {L('Đang vẽ hình…', 'Drawing…')}
         </div>
       );
     }
     return (
       <div className="my-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-500">
-        Không dựng được hình ({state.reason}).
+        {L('Không dựng được hình (', 'Could not render the figure (')}{state.reason}).
       </div>
     );
   }
@@ -98,6 +100,7 @@ function blobCua(dulieu: Uint8Array): Blob {
 const CHAY_DUOC = new Set(['python', 'py', 'python3']);
 
 function CodeBlock({ language, code }: { language: string; code: string }) {
+  const L = useL();
   const [copied, setCopied] = useState(false);
   const { chay, giet, dangChay, tienTrinh } = usePythonSandbox();
   const [kq, setKq] = useState<KetQuaChay | null>(null);
@@ -140,7 +143,7 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
           aria-label="Copy code"
         >
           {copied ? <Check size={12} className="text-[#4ade80]" /> : <Copy size={12} />}
-          {copied ? 'Đã chép' : 'Copy'}
+          {copied ? L('Đã chép', 'Copied') : 'Copy'}
         </button>
 
         {chayDuoc && (
@@ -148,10 +151,10 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
             type="button"
             onClick={() => (dangChay ? giet() : void bamChay())}
             className="ml-auto mr-2 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] text-[#94a3b8] transition-colors hover:text-[#4ade80]"
-            title={dangChay ? 'Dừng' : 'Chạy mã này ngay trong trình duyệt — không gửi lên máy chủ'}
+            title={dangChay ? L('Dừng', 'Stop') : L('Chạy mã này ngay trong trình duyệt — không gửi lên máy chủ', 'Run this code in your browser. Nothing is sent to the server.')}
           >
             {dangChay ? <Square size={12} /> : <Play size={12} />}
-            {dangChay ? 'Dừng' : 'Chạy'}
+            {dangChay ? L('Dừng', 'Stop') : L('Chạy', 'Run')}
           </button>
         )}
       </div>
@@ -186,7 +189,7 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
 
           {kq && !kq.ra && !kq.loi && !kq.file.length && (
             <p className="font-mono text-[11px] text-[#64748b]">
-              Chạy xong, không in ra gì. Dùng <code>print(...)</code> để xem kết quả.
+              {L('Chạy xong, không in ra gì. Dùng ', 'Finished with no output. Use ')}<code>print(...)</code>{L(' để xem kết quả.', ' to see results.')}
             </p>
           )}
 

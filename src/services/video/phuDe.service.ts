@@ -5,6 +5,8 @@
  * thức, không tải về và không bóc luồng. Đó vừa là điều kiện của YouTube,
  * vừa là điều kiện để qua App Review.
  */
+import { coQuyenHocKhoa } from '../course/quyenNoiDung.js';
+import { cauHinhQuyen, hieuLuc } from '../course/cheDoQuyen.js';
 import { prisma } from '../../config/database.js';
 import { NotFoundError, BadRequestError } from '../../middleware/errorHandler.js';
 import { transcribeWithGroq } from '../interview/voice/stt.js';
@@ -78,7 +80,8 @@ export async function thuVien(userId: number, nn?: NnVideo) {
      Anh) chỉ kèm khi nn = en. Không có `nn` (app CuongThai) ⇒ như cũ — nhưng chỉ video YouTube tiếng Anh, vì video
      Nhật/Trung/TikTok thêm từ CT Language không phát/học được ở màn tiếng Anh của app kia. */
   const coAcademy = !nn || nn === 'en';
-  const ds = !coAcademy ? [] : await prisma.lessonTranscript.findMany({
+  const tatCa = !coAcademy ? [] : await prisma.lessonTranscript.findMany({
+    where: { lesson: { isPublished: true, section: { course: { isPublished: true } } } },
     select: {
       lessonId: true, videoId: true, soCau: true, soTu: true,
       lesson: {
@@ -87,7 +90,7 @@ export async function thuVien(userId: number, nn?: NnVideo) {
           section: {
             select: {
               course: {
-                select: { id: true, title: true, slug: true, courseCode: true },
+                select: { id: true, title: true, slug: true, courseCode: true, accessType: true, semesterId: true, isFree: true, price: true },
               },
             },
           },
@@ -96,6 +99,12 @@ export async function thuVien(userId: number, nn?: NnVideo) {
     },
     orderBy: { lessonId: 'asc' },
   });
+  // Khoá trả phí / cần mã: chỉ hiện với người có quyền học (khoá miễn phí thì ai đăng nhập cũng có).
+  const cfg = await cauHinhQuyen();
+  const khoaCanQuyen = [...new Set(tatCa.map((d) => d.lesson.section.course).filter((c) => hieuLuc(c, cfg).kieu !== 'FREE').map((c) => c.id))];
+  const khongQuyen = new Set<number>();
+  for (const id of khoaCanQuyen) if (!(await coQuyenHocKhoa(userId, id))) khongQuyen.add(id);
+  const ds = tatCa.filter((d) => !khongQuyen.has(d.lesson.section.course.id));
 
   type Video = {
     lessonId: number; videoId: string; tieuDe: string; tieuDeVi: string | null;

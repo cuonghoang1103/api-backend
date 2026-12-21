@@ -93,6 +93,31 @@ export function optionalAuth(
   next();
 }
 
+/** Cùng trần với `authService.refreshToken`: token ký lâu hơn mức này không làm mới được nữa. */
+const CON_LAM_MOI_DUOC_GIAY = 30 * 24 * 3600;
+
+/**
+ * `optionalAuth` cho các đường mà câu trả lời KHÁC HẲN giữa khách và người học (nội dung khoá học).
+ *
+ * `optionalAuth` lặng lẽ coi JWT hết hạn (24 giờ) là khách ⇒ người đang đăng nhập mở app sau một đêm thấy khoá của mình bị
+ * khoá, chỉ còn bài học thử. Ở đây token ĐÚNG chữ ký, chỉ hết hạn và còn làm mới được ⇒ 401: web, iOS, Android đều tự gọi
+ * /auth/refresh rồi phát lại. Token hỏng / quá cũ ⇒ vẫn là khách như cũ.
+ */
+export function optionalAuthConHan(req: Request, res: Response, next: NextFunction): void {
+  const token = extractToken(req);
+  if (token) {
+    try {
+      jwt.verify(token, config.jwtSecret);
+    } catch (e) {
+      if (e instanceof jwt.TokenExpiredError) {
+        const iat = (jwt.decode(token) as { iat?: number } | null)?.iat ?? 0;
+        if (Date.now() / 1000 - iat < CON_LAM_MOI_DUOC_GIAY) { next(new UnauthorizedError('Token has expired')); return; }
+      }
+    }
+  }
+  optionalAuth(req, res, next);
+}
+
 export function requireRole(...roles: string[]) {
   return async (
     req: Request,

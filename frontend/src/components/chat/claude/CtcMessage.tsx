@@ -15,6 +15,7 @@ import ThinkingSteps from '../ThinkingSteps';
 import { NguonCards } from '../NguonCards';
 import { CuongMiniPanda } from './CuongMiniPanda';
 import { GauPixel } from './GauPixel';
+import { useL } from '@/components/chat/useL';
 
 /**
  * Chuẩn hoá NFC trước khi vẽ: model (nhất là đường Groq) đôi khi trả tiếng Việt dạng TỔ HỢP (NFD — chữ gốc + dấu
@@ -23,12 +24,13 @@ import { GauPixel } from './GauPixel';
 export const nfc = (t: string | undefined | null) => (t ? t.normalize('NFC') : '');
 
 function useCopy() {
+  const L = useL();
   const [ok, setOk] = useState(false);
   return {
     ok,
     copy: async (t: string) => {
       try { await navigator.clipboard.writeText(t); setOk(true); setTimeout(() => setOk(false), 1800); }
-      catch { toast.error('Không chép được'); }
+      catch { toast.error(L('Không chép được', 'Could not copy')); }
     },
   };
 }
@@ -48,6 +50,7 @@ interface UserProps {
 }
 
 export const CtcUserMessage = memo(function CtcUserMessage({ msg, locked, onEdit }: UserProps) {
+  const L = useL();
   const [editing, setEditing] = useState(false);
   const [val, setVal] = useState(msg.content);
   const taRef = useRef<HTMLTextAreaElement>(null);
@@ -87,13 +90,13 @@ export const CtcUserMessage = memo(function CtcUserMessage({ msg, locked, onEdit
               if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); save(); }
               if (e.key === 'Escape') { setEditing(false); setVal(msg.content); }
             }}
-            aria-label="Sửa tin nhắn"
+            aria-label={L('Sửa tin nhắn', 'Edit message')}
           />
           <div className="ctc-edit-foot">
-            <span className="ctc-edit-note">Gửi lại sẽ thay các tin phía sau trong cuộc này.</span>
+            <span className="ctc-edit-note">{L('Gửi lại sẽ thay các tin phía sau trong cuộc này.', 'Resending replaces the messages after this one.')}</span>
             <span style={{ display: 'flex', gap: 6 }}>
-              <button type="button" className="ctc-btn" onClick={() => { setEditing(false); setVal(msg.content); }}>Huỷ</button>
-              <button type="button" className="ctc-btn" data-primary disabled={!val.trim() || locked} onClick={save}>Gửi</button>
+              <button type="button" className="ctc-btn" onClick={() => { setEditing(false); setVal(msg.content); }}>{L('Huỷ', 'Cancel')}</button>
+              <button type="button" className="ctc-btn" data-primary disabled={!val.trim() || locked} onClick={save}>{L('Gửi', 'Send')}</button>
             </span>
           </div>
         </div>
@@ -107,7 +110,7 @@ export const CtcUserMessage = memo(function CtcUserMessage({ msg, locked, onEdit
         <div className="ctc-attach-row">
           {msg.images?.map((src, i) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={i} src={src} alt="Ảnh đính kèm" className="ctc-attach-img" />
+            <img key={i} src={src} alt={L('Ảnh đính kèm', 'Attached image')} className="ctc-attach-img" />
           ))}
           {msg.documentNames?.map((n, i) => (
             <div key={`d${i}`} className="ctc-file"><span className="ctc-file-ic"><FileText size={16} /></span><span>{n}</span></div>
@@ -116,11 +119,11 @@ export const CtcUserMessage = memo(function CtcUserMessage({ msg, locked, onEdit
       ) : null}
       {msg.content && <div className="ctc-bubble">{nfc(msg.content)}</div>}
       <div className="ctc-actions">
-        <button type="button" className="ctc-icon-btn" data-sm title={ok ? 'Đã chép' : 'Chép'} aria-label="Chép" onClick={() => void copy(msg.content)}>
+        <button type="button" className="ctc-icon-btn" data-sm title={ok ? L('Đã chép', 'Copied') : L('Chép', 'Copy')} aria-label={L('Chép', 'Copy')} onClick={() => void copy(msg.content)}>
           {ok ? <Check size={15} /> : <Copy size={15} />}
         </button>
         {msg.content && (
-          <button type="button" className="ctc-icon-btn" data-sm title="Sửa" aria-label="Sửa" disabled={locked} onClick={() => { setVal(msg.content); setEditing(true); }}>
+          <button type="button" className="ctc-icon-btn" data-sm title={L('Sửa', 'Edit')} aria-label={L('Sửa', 'Edit')} disabled={locked} onClick={() => { setVal(msg.content); setEditing(true); }}>
             <Pencil size={15} />
           </button>
         )}
@@ -139,6 +142,7 @@ interface AiProps {
 }
 
 export const CtcAssistantMessage = memo(function CtcAssistantMessage({ msg, streaming, isLast, locked, steps, onRegenerate }: AiProps) {
+  const L = useL();
   const { ok, copy } = useCopy();
   const [rated, setRated] = useState<null | 'up' | 'down'>(null);
   const empty = !msg.content?.trim();
@@ -157,14 +161,14 @@ export const CtcAssistantMessage = memo(function CtcAssistantMessage({ msg, stre
   }, [empty, streaming]);
 
   const rate = async (kind: 'up' | 'down') => {
-    if (!msg.dbId || rated) { if (!msg.dbId) toast.info('Đăng nhập để gửi đánh giá'); return; }
+    if (!msg.dbId || rated) { if (!msg.dbId) toast.info(L('Đăng nhập để gửi đánh giá', 'Log in to rate answers')); return; }
     setRated(kind);
     try {
       await api.post('/ai/feedback', { messageId: msg.dbId, rating: kind === 'up' ? 5 : 1, feedbackType: 'thumbs' });
-      toast.success('Cảm ơn phản hồi của bạn!');
+      toast.success(L('Cảm ơn phản hồi của bạn!', 'Thanks for the feedback!'));
     } catch {
       setRated(null);
-      toast.error('Không gửi được phản hồi');
+      toast.error(L('Không gửi được phản hồi', 'Could not send feedback'));
     }
   };
 
@@ -175,7 +179,7 @@ export const CtcAssistantMessage = memo(function CtcAssistantMessage({ msg, stre
           {steps?.map((b, i) => (
             <div key={i} className="ctc-step">
               {b.viec === 'tim' ? <Search size={13} /> : <BookOpen size={13} />}
-              <span>{b.viec === 'tim' ? 'Đang tìm trên web' : 'Đang đọc'}</span>
+              <span>{b.viec === 'tim' ? L('Đang tìm trên web', 'Searching the web') : L('Đang đọc', 'Reading')}</span>
               <em>{b.chu}</em>
             </div>
           ))}
@@ -187,8 +191,8 @@ export const CtcAssistantMessage = memo(function CtcAssistantMessage({ msg, stre
 
       {streaming && (empty || justDone) && (
         <div className={empty ? 'ctc-wait ctc-wait-big' : 'ctc-done'}>
-          <GauPixel mode="desk" size={116} state={empty ? 'thinking' : 'done'} title="CuongMini đang trả lời" />
-          {empty && <span>CuongMini đang suy nghĩ, bạn đợi mình chút nhé…</span>}
+          <GauPixel mode="desk" size={116} state={empty ? 'thinking' : 'done'} title={L('CuongMini đang trả lời', 'CuongMini is answering')} />
+          {empty && <span>{L('CuongMini đang suy nghĩ, bạn đợi mình chút nhé…', 'CuongMini is thinking, one moment…')}</span>}
         </div>
       )}
       {!(empty && streaming) && (
@@ -206,17 +210,17 @@ export const CtcAssistantMessage = memo(function CtcAssistantMessage({ msg, stre
       {!streaming && !empty && (
         <div className="ctc-actions" data-last={isLast}>
           {isLast && <span style={{ marginRight: 6, display: 'inline-flex' }}><CtcMark size={30} /></span>}
-          <button type="button" className="ctc-icon-btn" data-sm title={ok ? 'Đã chép' : 'Chép'} aria-label="Chép" onClick={() => void copy(msg.content)}>
+          <button type="button" className="ctc-icon-btn" data-sm title={ok ? L('Đã chép', 'Copied') : L('Chép', 'Copy')} aria-label={L('Chép', 'Copy')} onClick={() => void copy(msg.content)}>
             {ok ? <Check size={15} /> : <Copy size={15} />}
           </button>
-          <button type="button" className="ctc-icon-btn" data-sm data-on={rated === 'up'} title="Câu trả lời tốt" aria-label="Câu trả lời tốt" onClick={() => void rate('up')}>
+          <button type="button" className="ctc-icon-btn" data-sm data-on={rated === 'up'} title={L('Câu trả lời tốt', 'Good answer')} aria-label={L('Câu trả lời tốt', 'Good answer')} onClick={() => void rate('up')}>
             <ThumbsUp size={15} />
           </button>
-          <button type="button" className="ctc-icon-btn" data-sm data-on={rated === 'down'} title="Câu trả lời chưa tốt" aria-label="Câu trả lời chưa tốt" onClick={() => void rate('down')}>
+          <button type="button" className="ctc-icon-btn" data-sm data-on={rated === 'down'} title={L('Câu trả lời chưa tốt', 'Poor answer')} aria-label={L('Câu trả lời chưa tốt', 'Poor answer')} onClick={() => void rate('down')}>
             <ThumbsDown size={15} />
           </button>
           {onRegenerate && (
-            <button type="button" className="ctc-icon-btn" data-sm title="Tạo lại" aria-label="Tạo lại" disabled={locked} onClick={onRegenerate}>
+            <button type="button" className="ctc-icon-btn" data-sm title={L('Tạo lại', 'Regenerate')} aria-label={L('Tạo lại', 'Regenerate')} disabled={locked} onClick={onRegenerate}>
               <RotateCcw size={15} />
             </button>
           )}

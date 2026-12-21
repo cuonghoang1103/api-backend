@@ -120,3 +120,10 @@ test('ký tự điều khiển bị bỏ, code giữ thụt lề', () => {
   assert.equal(nc.tieuDe, 'AB');
   assert.equal(nc.code.ma, 'if (a) {\n    b();\n}');
 });
+
+test('22/12: luật nói rõ ngữ cảnh trang HIỆN TẠI thắng chủ đề cũ trong lịch sử chat', () => {
+  const r = docNguCanhTrang({ loai: 'mo-phong', tieuDe: 'Bốn tính chất OOP', duongDan: '/simulation?scenario=oop-pillars' });
+  const khoi = khoiNguCanhTrang((r as unknown as { nguCanh: never }).nguCanh);
+  assert.match(khoi, /Lịch sử chat phía trên có thể nói về chủ đề hoặc trang KHÁC/);
+  assert.ok(khoi.indexOf('3b.') < khoi.indexOf('<ngu_canh_trang>'), 'luật phải đứng trước khối dữ liệu');
+});

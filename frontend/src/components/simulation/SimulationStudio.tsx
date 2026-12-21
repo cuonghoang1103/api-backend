@@ -721,9 +721,11 @@ export default function SimulationStudio() {
               ref={stageWrapRef}
               className={
                 isFullscreen
-                  ? `sim-fs flex flex-col justify-center gap-2 overflow-y-auto bg-[#04050a] p-2 sm:p-3 ${pseudoFs ? 'fixed inset-0 z-[200]' : 'h-full w-full'}`
+                  ? `sim-fs flex flex-col justify-center gap-2 overflow-y-auto bg-[#04050a] p-2 sm:p-3 ${pseudoFs ? 'cm-duoi-chat fixed inset-0 z-[200]' : 'h-full w-full'}`
                   : 'space-y-3 bg-[#04050a]'
               }
+              /* CuongMini mở: lớp phủ lùi sang trái và nằm DƯỚI khung chat (.cm-duoi-chat, globals.css). */
+              style={pseudoFs ? { right: 'var(--cm-ben, 0px)' } : undefined}
             >
               <div className={isFullscreen ? 'mx-auto w-full max-w-[calc((100vh-11rem)*16/9)]' : ''}>
                 <SimulationStage

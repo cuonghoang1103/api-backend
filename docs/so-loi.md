@@ -3620,3 +3620,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** a688369a1 khôi phục đúng 5 tệp icon từ `0e0aa5fb6^` + chân trang về chữ "CuongThai" như cũ (bản dấu C vẫn lưu ở `~/Documents/nang-cap-giao-dien/2112-logo/` và `DauHieuCuongThai.tsx`, không dùng).
 - **Ảnh hưởng:** ~21/12 tới lúc deploy bản sửa, mọi người dùng thấy logo lạ; PWA/màn hình chính đã cài có thể giữ icon cũ trong bộ nhớ đệm tới khi thiết bị làm mới.
 - **Bài học:** logo/favicon/app icon là THƯƠNG HIỆU — đợt đổi giao diện không được động vào khi user chưa duyệt rõ ràng; soát diff `frontend/public/favicon*` + `apple-touch-icon` trước mỗi deploy giao diện.
+
+### 22/12/2026 — Web (Mô phỏng) — toàn màn hình giả che panel CuongMini (SIMFS2212)
+- **Triệu chứng:** ở `/simulation`, trình duyệt không cho toàn màn hình thật (vd. iPhone) ⇒ dùng lớp phủ giả; mở CuongMini thì panel nằm khuất phía sau.
+- **Nguyên nhân:** `SimulationStudio.tsx:724` phủ `fixed inset-0 z-[200]`, khung chat chỉ z 120; lớp phủ này thiếu `cm-duoi-chat` như StepPanel/BangBuocV2.
+- **Cách sửa:** thêm `cm-duoi-chat` (hạ z 105 khi chat mở) + `right: var(--cm-ben, 0px)`. Kiểm bằng tsc; chưa thử trên thiết bị thật.
+- **Ảnh hưởng:** chỉ người dùng toàn màn hình giả; không mất dữ liệu.
+- **Bài học:** lớp phủ cố định mới ở trang học phải gắn `cm-duoi-chat` ngay từ đầu.

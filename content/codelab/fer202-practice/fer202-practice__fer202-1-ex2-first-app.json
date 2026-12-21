@@ -23,16 +23,16 @@
         "order",
         "exercise-2"
       ],
-      "problemHtml": "<p>Order the steps from an empty folder to seeing your own text in the browser. The handout uses Create React App (<code>npx create-react-app my-app</code>); with Vite the commands are <code>npm create vite@latest</code> and <code>npm run dev</code>, but the steps are the same.</p><p><i>Tip: read every option before choosing — the wrong options are real mistakes students make in the FE exam.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
-      "problemHtmlVi": "<p>Xếp các bước từ thư mục trống tới khi thấy chữ của bạn trên trình duyệt. Handout dùng Create React App (<code>npx create-react-app my-app</code>); với Vite lệnh là <code>npm create vite@latest</code> và <code>npm run dev</code>, nhưng các bước giống nhau.</p><p><i>Mẹo: đọc hết các lựa chọn rồi mới chọn — các phương án sai đều là lỗi thật sinh viên hay mắc trong đề FE.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "problemHtml": "<p>Order the steps from an empty folder to seeing your own text in the browser. The handout uses Create React App (<code>npx create-react-app my-app</code>); with Vite the commands are <code>npm create vite@latest</code> and <code>npm run dev</code>, but the steps are the same.</p><p><i>Tip: put the items in order by dragging them or with the ↑/↓ buttons — for each step ask what must already exist before it.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xếp các bước từ thư mục trống tới khi thấy chữ của bạn trên trình duyệt. Handout dùng Create React App (<code>npx create-react-app my-app</code>); với Vite lệnh là <code>npm create vite@latest</code> và <code>npm run dev</code>, nhưng các bước giống nhau.</p><p><i>Mẹo: sắp các mục bằng cách kéo-thả hoặc nút ↑/↓ — với mỗi bước, hỏi xem cần có gì TRƯỚC nó.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "Question → choose an option",
+          "input": "List of steps → drag or ↑/↓ into the right order|||Danh sách bước → kéo hoặc ↑/↓ cho đúng thứ tự",
           "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
-          "explanation": "Each question is one check.|||Mỗi câu là một kiểm."
+          "explanation": "Each list is one check: the whole order must match.|||Mỗi danh sách là một kiểm: cả thứ tự phải khớp."
         }
       ],
       "hintsJson": [

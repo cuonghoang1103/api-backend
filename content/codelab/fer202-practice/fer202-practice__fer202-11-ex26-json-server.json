@@ -24,16 +24,16 @@
         "order",
         "exercise-26"
       ],
-      "problemHtml": "<p>You need a backend for the fetch/axios exercises before the real API exists. Put the steps in the right order, from installing the tool to calling it from React.</p><p><i>Tip: read every option before choosing — the wrong options are real mistakes students make in the FE exam.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
-      "problemHtmlVi": "<p>Bạn cần backend cho các bài fetch/axios khi API thật chưa có. Hãy xếp các bước đúng thứ tự, từ cài công cụ tới gọi nó từ React.</p><p><i>Mẹo: đọc hết các lựa chọn rồi mới chọn — các phương án sai đều là lỗi thật sinh viên hay mắc trong đề FE.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "problemHtml": "<p>You need a backend for the fetch/axios exercises before the real API exists. Put the steps in the right order, from installing the tool to calling it from React.</p><p><b>Version:</b> this exercise and its grader follow <b>json-server 0.17.4</b> (v0). Install it pinned: <code>npm i -D json-server@0.17.4</code> (or run <code>npx json-server@0.17.4 …</code>). Without a version, <code>npm i json-server</code> and <code>npx json-server</code> now get the npm <code>latest</code> tag — <b>1.0.0-beta.15</b> when checked on 21/12/2026 — and v1 behaves differently: <code>id</code> is always a string (auto-generated when missing), <code>_expand</code> is gone (use <code>_embed</code>), pagination is <code>_page</code> + <code>_per_page</code> instead of <code>_limit</code>, and descending sort is written <code>_sort=-views</code>. Source: the official README, “Migration Notes (v0 → v1)”.</p><p><i>Tip: put the items in order by dragging them or with the ↑/↓ buttons — for each step ask what must already exist before it.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn cần backend cho các bài fetch/axios khi API thật chưa có. Hãy xếp các bước đúng thứ tự, từ cài công cụ tới gọi nó từ React.</p><p><b>Phiên bản:</b> bài này và máy chấm theo <b>json-server 0.17.4</b> (v0). Cài có ghim phiên bản: <code>npm i -D json-server@0.17.4</code> (hoặc chạy <code>npx json-server@0.17.4 …</code>). Không ghi phiên bản thì <code>npm i json-server</code> và <code>npx json-server</code> giờ lấy tag <code>latest</code> của npm — <b>1.0.0-beta.15</b> khi kiểm ngày 21/12/2026 — mà v1 chạy khác: <code>id</code> luôn là chuỗi (tự sinh nếu thiếu), bỏ <code>_expand</code> (dùng <code>_embed</code>), phân trang bằng <code>_page</code> + <code>_per_page</code> thay cho <code>_limit</code>, sắp giảm dần viết <code>_sort=-views</code>. Nguồn: README chính thức, mục “Migration Notes (v0 → v1)”.</p><p><i>Mẹo: sắp các mục bằng cách kéo-thả hoặc nút ↑/↓ — với mỗi bước, hỏi xem cần có gì TRƯỚC nó.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "Question → choose an option",
+          "input": "List of steps → drag or ↑/↓ into the right order|||Danh sách bước → kéo hoặc ↑/↓ cho đúng thứ tự",
           "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
-          "explanation": "Each question is one check.|||Mỗi câu là một kiểm."
+          "explanation": "Each list is one check: the whole order must match.|||Mỗi danh sách là một kiểm: cả thứ tự phải khớp."
         }
       ],
       "hintsJson": [
@@ -51,7 +51,7 @@
         {
           "name": "answers.md",
           "language": "text",
-          "code": "# Set up a fake REST API with json-server — answer key\n\n1. Order the steps\n   Answer: a) Install: npm install -g json-server (or use npx)  →  b) Create db.json with collections such as posts and users  →  c) Run npx json-server --watch db.json --port 9999  →  d) Open http://localhost:9999/posts in the browser to check the JSON  →  e) Call http://localhost:9999/posts from React with axios\n   Install → data file → start server → check in browser → use from React. / Cài → tệp dữ liệu → chạy server → thử bằng trình duyệt → dùng từ React.\n"
+          "code": "# Set up a fake REST API with json-server — answer key\n\n1. Order the steps\n   Answer: a) Install the pinned version: npm install -D json-server@0.17.4  →  b) Create db.json with collections such as posts and users  →  c) Run npx json-server --watch db.json --port 9999 (npx uses the 0.17.4 installed in the project)  →  d) Open http://localhost:9999/posts in the browser to check the JSON  →  e) Call http://localhost:9999/posts from React with axios\n   Install → data file → start server → check in browser → use from React. / Cài → tệp dữ liệu → chạy server → thử bằng trình duyệt → dùng từ React.\n"
         }
       ],
       "solutionExplanationHtml": "<p>Cài → tạo db.json → chạy với --watch và cổng riêng → mở thử URL → gọi từ React.</p>",
@@ -67,7 +67,7 @@
             "muc": [
               {
                 "ma": "c",
-                "noiDung": "Run <code>npx json-server --watch db.json --port 9999</code>"
+                "noiDung": "Run <code>npx json-server --watch db.json --port 9999</code> (npx uses the 0.17.4 installed in the project)"
               },
               {
                 "ma": "e",
@@ -75,7 +75,7 @@
               },
               {
                 "ma": "a",
-                "noiDung": "Install: <code>npm install -g json-server</code> (or use npx)"
+                "noiDung": "Install the pinned version: <code>npm install -D json-server@0.17.4</code>"
               },
               {
                 "ma": "d",
@@ -133,16 +133,16 @@
         "table",
         "exercise-26"
       ],
-      "problemHtml": "<p>json-server serves this <code>db.json</code>:</p><pre>{\n  \"posts\": [\n    { \"id\": 1, \"title\": \"Hello json-server\", \"views\": 120, \"userId\": 1 },\n    { \"id\": 2, \"title\": \"React + axios\",     \"views\": 340, \"userId\": 2 },\n    { \"id\": 3, \"title\": \"Routing in React\",  \"views\": 90,  \"userId\": 1 },\n    { \"id\": 4, \"title\": \"Redux Toolkit\",     \"views\": 510, \"userId\": 3 },\n    { \"id\": 5, \"title\": \"Testing React\",     \"views\": 200, \"userId\": 2 }\n  ],\n  \"users\": [\n    { \"id\": 1, \"name\": \"An\" }, { \"id\": 2, \"name\": \"Binh\" }, { \"id\": 3, \"name\": \"Cuong\" }\n  ],\n  \"comments\": [\n    { \"id\": 1, \"postId\": 2, \"body\": \"Nice\" },\n    { \"id\": 2, \"postId\": 2, \"body\": \"Thanks\" },\n    { \"id\": 3, \"postId\": 4, \"body\": \"Great intro\" }\n  ]\n}</pre><p>For each request fill what the server returns. Requests are independent (each starts from this file).</p><p><i>Tip: read every option before choosing — the wrong options are real mistakes students make in the FE exam.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
-      "problemHtmlVi": "<p>json-server phục vụ <code>db.json</code> này:</p><pre>{\n  \"posts\": [\n    { \"id\": 1, \"title\": \"Hello json-server\", \"views\": 120, \"userId\": 1 },\n    { \"id\": 2, \"title\": \"React + axios\",     \"views\": 340, \"userId\": 2 },\n    { \"id\": 3, \"title\": \"Routing in React\",  \"views\": 90,  \"userId\": 1 },\n    { \"id\": 4, \"title\": \"Redux Toolkit\",     \"views\": 510, \"userId\": 3 },\n    { \"id\": 5, \"title\": \"Testing React\",     \"views\": 200, \"userId\": 2 }\n  ],\n  \"users\": [\n    { \"id\": 1, \"name\": \"An\" }, { \"id\": 2, \"name\": \"Binh\" }, { \"id\": 3, \"name\": \"Cuong\" }\n  ],\n  \"comments\": [\n    { \"id\": 1, \"postId\": 2, \"body\": \"Nice\" },\n    { \"id\": 2, \"postId\": 2, \"body\": \"Thanks\" },\n    { \"id\": 3, \"postId\": 4, \"body\": \"Great intro\" }\n  ]\n}</pre><p>Với mỗi request, điền kết quả server trả về. Các request độc lập (đều bắt đầu từ tệp này).</p><p><i>Mẹo: đọc hết các lựa chọn rồi mới chọn — các phương án sai đều là lỗi thật sinh viên hay mắc trong đề FE.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "problemHtml": "<p>json-server serves this <code>db.json</code>:</p><pre>{\n  \"posts\": [\n    { \"id\": 1, \"title\": \"Hello json-server\", \"views\": 120, \"userId\": 1 },\n    { \"id\": 2, \"title\": \"React + axios\",     \"views\": 340, \"userId\": 2 },\n    { \"id\": 3, \"title\": \"Routing in React\",  \"views\": 90,  \"userId\": 1 },\n    { \"id\": 4, \"title\": \"Redux Toolkit\",     \"views\": 510, \"userId\": 3 },\n    { \"id\": 5, \"title\": \"Testing React\",     \"views\": 200, \"userId\": 2 }\n  ],\n  \"users\": [\n    { \"id\": 1, \"name\": \"An\" }, { \"id\": 2, \"name\": \"Binh\" }, { \"id\": 3, \"name\": \"Cuong\" }\n  ],\n  \"comments\": [\n    { \"id\": 1, \"postId\": 2, \"body\": \"Nice\" },\n    { \"id\": 2, \"postId\": 2, \"body\": \"Thanks\" },\n    { \"id\": 3, \"postId\": 4, \"body\": \"Great intro\" }\n  ]\n}</pre><p>For each request fill what the server returns. Requests are independent (each starts from this file). Behaviour of <b>json-server 0.17.4</b> (numeric ids, <code>_limit</code>, <code>q</code>) — v1 differs, see the version note in the first exercise of this set.</p><p><i>Tip: type your answer into every cell (no list to pick from) — spelling counts; capitals and extra spaces are ignored.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All questions must be correct to get <b>Accepted</b>; the explanations appear after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>json-server phục vụ <code>db.json</code> này:</p><pre>{\n  \"posts\": [\n    { \"id\": 1, \"title\": \"Hello json-server\", \"views\": 120, \"userId\": 1 },\n    { \"id\": 2, \"title\": \"React + axios\",     \"views\": 340, \"userId\": 2 },\n    { \"id\": 3, \"title\": \"Routing in React\",  \"views\": 90,  \"userId\": 1 },\n    { \"id\": 4, \"title\": \"Redux Toolkit\",     \"views\": 510, \"userId\": 3 },\n    { \"id\": 5, \"title\": \"Testing React\",     \"views\": 200, \"userId\": 2 }\n  ],\n  \"users\": [\n    { \"id\": 1, \"name\": \"An\" }, { \"id\": 2, \"name\": \"Binh\" }, { \"id\": 3, \"name\": \"Cuong\" }\n  ],\n  \"comments\": [\n    { \"id\": 1, \"postId\": 2, \"body\": \"Nice\" },\n    { \"id\": 2, \"postId\": 2, \"body\": \"Thanks\" },\n    { \"id\": 3, \"postId\": 4, \"body\": \"Great intro\" }\n  ]\n}</pre><p>Với mỗi request, điền kết quả server trả về. Các request độc lập (đều bắt đầu từ tệp này). Theo hành vi của <b>json-server 0.17.4</b> (id số, <code>_limit</code>, <code>q</code>) — v1 khác, xem ghi chú phiên bản ở bài đầu của bộ này.</p><p><i>Mẹo: gõ câu trả lời vào từng ô (không có danh sách để chọn) — phải đúng chính tả; chữ hoa/thường và dấu cách thừa không tính.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",
       "examplesJson": [
         {
-          "input": "Question → choose an option",
-          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
-          "explanation": "Each question is one check.|||Mỗi câu là một kiểm."
+          "input": "Each cell → type the value|||Mỗi ô → gõ giá trị",
+          "output": "Correct / Incorrect per cell + explanation after Submit|||Đúng / Sai từng ô + giải thích sau khi Nộp",
+          "explanation": "Each answer cell is one check.|||Mỗi ô trả lời là một kiểm."
         }
       ],
       "hintsJson": [
@@ -281,8 +281,8 @@
         "axios",
         "exercise-26"
       ],
-      "problemHtml": "<p>Show each post with its author's name and its number of comments using ONE request: <code>GET /posts?_expand=user&amp;_embed=comments</code>. <code>_expand=user</code> follows <code>userId</code> to attach <code>post.user</code>; <code>_embed=comments</code> attaches <code>post.comments</code> (comments whose <code>postId</code> matches).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Rows <code>li.post</code>: <code>.title</code>, <code>.author</code> (<code>by Binh</code>), <code>.comments</code> (<code>2 comments</code> / <code>1 comment</code> / <code>No comments</code>).</li>\n  <li>Exactly one HTTP request.</li>\n</ul>",
-      "problemHtmlVi": "<p>Hiện mỗi bài viết kèm tên tác giả và số bình luận chỉ bằng MỘT request: <code>GET /posts?_expand=user&amp;_embed=comments</code>. <code>_expand=user</code> theo <code>userId</code> để gắn <code>post.user</code>; <code>_embed=comments</code> gắn <code>post.comments</code> (comment có <code>postId</code> khớp).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dòng <code>li.post</code>: <code>.title</code>, <code>.author</code> (<code>by Binh</code>), <code>.comments</code> (<code>2 comments</code> / <code>1 comment</code> / <code>No comments</code>).</li>\n  <li>Đúng một request HTTP.</li>\n</ul>",
+      "problemHtml": "<p>Show each post with its author's name and its number of comments using ONE request: <code>GET /posts?_expand=user&amp;_embed=comments</code>. <code>_expand=user</code> follows <code>userId</code> to attach <code>post.user</code>; <code>_embed=comments</code> attaches <code>post.comments</code> (comments whose <code>postId</code> matches).</p><p><i><code>_expand</code> exists only in json-server v0 (this course uses 0.17.4); v1 removed it in favour of <code>_embed</code>.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Rows <code>li.post</code>: <code>.title</code>, <code>.author</code> (<code>by Binh</code>), <code>.comments</code> (<code>2 comments</code> / <code>1 comment</code> / <code>No comments</code>).</li>\n  <li>Exactly one HTTP request.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hiện mỗi bài viết kèm tên tác giả và số bình luận chỉ bằng MỘT request: <code>GET /posts?_expand=user&amp;_embed=comments</code>. <code>_expand=user</code> theo <code>userId</code> để gắn <code>post.user</code>; <code>_embed=comments</code> gắn <code>post.comments</code> (comment có <code>postId</code> khớp).</p><p><i><code>_expand</code> chỉ có ở json-server v0 (khoá dùng 0.17.4); v1 đã bỏ, chỉ còn <code>_embed</code>.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Dòng <code>li.post</code>: <code>.title</code>, <code>.author</code> (<code>by Binh</code>), <code>.comments</code> (<code>2 comments</code> / <code>1 comment</code> / <code>No comments</code>).</li>\n  <li>Đúng một request HTTP.</li>\n</ul>",
       "inputSpec": null,
       "outputSpec": null,
       "constraints": "",

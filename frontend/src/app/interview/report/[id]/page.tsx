@@ -304,6 +304,7 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
   const [flagged, setFlagged] = useState(false);
   const t = makeT(lang);
   const det = turn.deterministicScore;
+  const ai = turn.turnScore?.criteria?.length ? turn.turnScore.criteria : null;
   const score = turn.turnScore?.final ?? turn.turnScore?.deterministic ?? det?.score ?? null;
 
   const flag = async () => {
@@ -330,7 +331,12 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
       {open && (
         <div className="px-4 pb-4 space-y-3">
           <Block label={t('yourAnswer')} text={turn.userAnswer || t('blank')} />
-          {det && (det.reliable === false ? (
+          {turn.mcq && (
+            <p className={`text-sm font-semibold ${turn.mcq.correct ? 'text-tone-emerald' : 'text-tone-red'}`}>
+              {turn.mcq.correct ? t('correct') : t('incorrect')}{!turn.mcq.correct && turn.mcq.correctText ? ` · ${t('dapAnDung')} ${turn.mcq.correctText}` : ''}
+            </p>
+          )}
+          {!turn.mcq && det && (det.reliable === false ? (
             <p className="text-xs text-text-muted leading-relaxed">{t('objSkipped')}</p>
           ) : (
             <div className="text-xs">
@@ -340,6 +346,26 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
               {det.redFlagsHit.map((k) => <span key={k} className="inline-block mr-1 mb-1 px-1.5 py-0.5 rounded bg-red-500/10 text-tone-red border border-red-500/30">⚠ {k}</span>)}
             </div>
           ))}
+          {det?.keywordList && <p className="text-xs text-tone-amber">{t('chiLietKe')}</p>}
+          {ai && (
+            <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.06] p-4">
+              <div className="text-xs font-semibold uppercase tracking-wide text-tone-amber mb-3">{t('aiGrading')}</div>
+              {turn.turnScore?.summary && <p className="text-sm text-text-secondary mb-3">{turn.turnScore.summary}</p>}
+              <div className="space-y-2">
+                {ai.map((c) => (
+                  <div key={c.id} className="text-sm border-t border-[var(--border-light)] pt-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-text-primary">{turn.rubric?.find((r) => r.id === c.id)?.criterion ?? c.id}</span>
+                      <span className="font-mono text-xs shrink-0" style={{ color: scoreColor(c.score * 25) }}>{c.score}/4</span>
+                    </div>
+                    <p className={`text-xs mt-0.5 ${c.evidence ? 'text-tone-emerald' : 'text-text-muted'}`}>{c.evidence ? `“${c.evidence}”` : t('noEvidence')}</p>
+                    {c.whatWasMissing && <p className="text-xs text-text-secondary mt-0.5">{t('missingLabel', { x: c.whatWasMissing })}</p>}
+                  </div>
+                ))}
+              </div>
+              {turn.needsReview && <p className="text-[11px] text-tone-amber mt-3">{t('needsReview')}</p>}
+            </div>
+          )}
           {turn.referenceAnswer && <Block label={t('modelAnswerShort')} text={turn.referenceAnswer} md />}
           <div className="flex justify-end">
             <button onClick={flag} disabled={flagged} className="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-tone-amber disabled:text-tone-emerald">

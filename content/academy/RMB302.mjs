@@ -547,7 +547,7 @@ export default {
   course: {
     courseCode: 'RMB302',
     slug: 'rmb302-research-methods-amp-quantitative-analysis',
-    title: 'Research Methods &amp; Quantitative Analysis',
+    title: 'Research Methods & Quantitative Analysis',
     level: 'BEGINNER',
     language: 'Vietnamese',
     status: 'PUBLISHED',

@@ -15,6 +15,7 @@ import { examApi } from '@/lib/api';
 import { pickLang, giaiMaThucThe } from '@/lib/utils';
 import ExamRichContent from '../../ExamRichContent';
 import ExamQuestionComments from '../../ExamQuestionComments';
+import { tenHien } from '../../danhSachDe';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
 import './../../exam.css';
 
@@ -136,7 +137,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
               {exam.code && <span className="exam-badge" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>{exam.code}</span>}
               {mock && <span className="exam-badge exam-badge-fe">{mock.mode === 'MOCK_PRACTICE' ? (isVi ? 'PEA + EOS · luyện' : 'PEA + EOS · practice') : (isVi ? 'PEA + EOS · thi' : 'PEA + EOS · exam')}</span>}
             </div>
-            <h1 className="text-xl font-bold mb-1">{pickLang(exam.title, L)}</h1>
+            <h1 className="text-xl font-bold mb-1">{tenHien(exam.title, L)}</h1>
             <div className="text-sm text-text-secondary flex items-center justify-center sm:justify-start gap-3 flex-wrap">
               <span>{isVi ? 'Điểm đạt' : 'Pass'}: ≥ {exam.passMark}</span>
               <span className="flex items-center gap-1"><ClockIcon className="w-4 h-4" />{mins}:{String(secs).padStart(2, '0')}</span>
@@ -160,7 +161,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
             return (
               <div key={q.id} className="exam-card p-5">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <div className="text-sm font-semibold text-text-secondary">{isVi ? 'Câu' : 'Question'} {i + 1} · {q.points}đ</div>
+                  <div className="text-sm font-semibold text-text-secondary">{isVi ? 'Câu' : 'Question'} {i + 1} · {q.points}{isVi ? 'đ' : ' pt'}</div>
                   {q.canSave !== false && (
                     <button onClick={() => toggleQBm(q.id)} className="exam-bm h-8 px-2.5 gap-1.5 text-xs font-semibold" data-on={qBm[q.id]?.on}
                       title={qBm[q.id]?.on ? (isVi ? 'Bỏ lưu câu' : 'Remove from notebook') : (isVi ? 'Lưu câu vào sổ tay' : 'Save to notebook')}>
@@ -264,7 +265,7 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
                 {/* Personal note — appears once the question is saved */}
                 {qBm[q.id]?.on && <NoteEditor qid={q.id} initial={qBm[q.id]?.note || ''} isVi={isVi} onSave={saveQNote} />}
 
-                {q.canSave !== false && <ExamQuestionComments questionId={q.id} />}
+                {q.canSave !== false && <ExamQuestionComments questionId={q.id} vi={isVi} />}
               </div>
             );
           })}

@@ -99,7 +99,7 @@ router.post('/attempts/:attemptId/pe/submit', authenticate, (req, res, next) => 
     next();
   });
 }, async (req: Request, res: Response<ApiResponse>, next) => {
-  try { res.json({ success: true, data: await svc.nopPeZip(id(req), req.userId!, req.file, req.body?.timeSpentSeconds) }); } catch (e) { next(e); }
+  try { res.json({ success: true, data: await svc.nopPeZip(id(req), req.userId!, req.file) }); } catch (e) { next(e); }
 });
 
 router.post('/attempts/:attemptId/pe/self-check', authenticate, async (req, res: Response<ApiResponse>, next) => {

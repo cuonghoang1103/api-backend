@@ -10,7 +10,7 @@
 import { prisma } from '../../config/database.js';
 import { ForbiddenError, NotFoundError } from '../../middleware/errorHandler.js';
 import { scheduleSm2, masteryFromState, qualityFromGrade } from '../srs/sm2.js';
-import { deterministicScore, type SynonymMap, type RubricCriterion } from './scoring.js';
+import { deterministicScore, withLanguagePairs, type RubricCriterion } from './scoring.js';
 import type { InterviewMasteryLevel } from '@prisma/client';
 
 const DRILL_LIMIT = (() => {
@@ -142,7 +142,7 @@ export async function gradeCard(
     if (q) {
       det = deterministicScore(
         answer,
-        { mustMention: q.mustMention, shouldMention: q.shouldMention, redFlags: q.redFlags, synonyms: (q.synonyms as unknown as SynonymMap) ?? {} },
+        { mustMention: q.mustMention, shouldMention: q.shouldMention, redFlags: q.redFlags, synonyms: withLanguagePairs(q.synonyms, [q.mustMention, q.mustMentionEn], [q.shouldMention, q.shouldMentionEn]) },
         { redFlagPenalty: redFlagPenalty() },
       );
       redFlagHit = det.redFlagsHit.length > 0;

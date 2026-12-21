@@ -526,7 +526,7 @@ export default {
   course: {
     courseCode: 'TPG302',
     slug: 'tpg302-typography-e-publication',
-    title: 'Typography &amp; E-publication',
+    title: 'Typography & E-publication',
     level: 'INTERMEDIATE',
     language: 'Vietnamese',
     status: 'PUBLISHED',

@@ -30,7 +30,7 @@ import { Tabs, type TabItem } from '@/components/ui/Tabs';
 import { cn } from '@/lib/utils';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import { roadmapIcon } from '../icons';
-import type { Lang, Strings } from '../roadmapUi';
+import { demTienDo, khoiHoc, type Lang, type Strings } from '../roadmapUi';
 import BangBuocV2, { type BuocDangMoV2 } from './BangBuocV2';
 import ChangLoTrinhV2 from './ChangLoTrinhV2';
 import {
@@ -179,16 +179,13 @@ export default function TrangMotLoTrinhV2({
 
   const viTri = useMemo(() => new Map(flat.map((x, idx) => [x.n.id, idx])), [flat]);
 
-  const doneCount = useMemo(
-    () => flat.reduce((acc, x) => acc + (done.has(x.n.id) ? 1 : 0), 0),
-    [flat, done],
-  );
+  const { xong: doneCount, tong, khoaXong } = useMemo(() => demTienDo(flat.map((x) => x.n), done), [flat, done]);
 
-  const total = data?.total ?? flat.length;
+  const total = data?.total ?? tong;
   const pct = total > 0 ? Math.min(100, Math.round((doneCount / total) * 100)) : 0;
 
   const linked = useMemo(
-    () => flat.reduce((acc, x) => acc + ((x.n.lessons?.length ?? 0) > 0 ? 1 : 0), 0),
+    () => demTienDo(flat.filter((x) => (x.n.lessons?.length ?? 0) > 0).map((x) => x.n), new Set()).tong,
     [flat],
   );
 
@@ -203,7 +200,7 @@ export default function TrangMotLoTrinhV2({
       ) {
         return false;
       }
-      if (loc === 'todo' && done.has(n.id)) return false;
+      if (loc === 'todo' && khoiHoc(n, khoaXong)) return false;
       if (loc === 'linked' && (n.lessons?.length ?? 0) === 0) return false;
       if (loc === 'core' && n.kind !== 'primary') return false;
       return true;
@@ -212,7 +209,7 @@ export default function TrangMotLoTrinhV2({
     return data.stages
       .map((st) => ({ ...st, nodes: st.nodes.filter(khop) }))
       .filter((st) => st.nodes.length > 0);
-  }, [data, khoaTim, loc, done]);
+  }, [data, khoaTim, loc, khoaXong]);
 
   const dangLoc = Boolean(khoaTim) || loc !== 'all';
 
@@ -658,10 +655,7 @@ export default function TrangMotLoTrinhV2({
                 >
                   <ol className="space-y-0.5">
                     {data.stages.map((st) => {
-                      const soXong = st.nodes.reduce(
-                        (acc, n) => acc + (done.has(n.id) ? 1 : 0),
-                        0,
-                      );
+                      const { xong: soXong, tong: tongChang } = demTienDo(st.nodes, done);
                       const trangThai = trangThaiTheoStage.get(st.stage) ?? 'todo';
                       const dangXem = changDangXem === st.stage;
 
@@ -704,7 +698,7 @@ export default function TrangMotLoTrinhV2({
                             </span>
 
                             <span className="mt-0.5 shrink-0 text-ct-caption tabular-nums text-ct-text-3">
-                              {`${dinhSo(soXong, lang)}/${dinhSo(st.nodes.length, lang)}`}
+                              {`${dinhSo(soXong, lang)}/${dinhSo(tongChang, lang)}`}
                             </span>
                           </button>
                         </li>

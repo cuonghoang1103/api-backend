@@ -14,6 +14,7 @@
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
 import { practiceTrackSlugFor } from './codeLab.practice.js';
+import { coVideo, tongGiayTin } from './course/thoiLuongVideo.js';
 
 export const NGUONG_BYTE = 4000;
 export const TI_LE_DA_SOAN = 0.2;
@@ -61,6 +62,7 @@ export interface BaoGomKhoa {
   dangSoan: boolean;
   soQuiz: number;
   soBaiVideo: number;
+  /** 0 = chưa biết chắc ⇒ giao diện ẩn (xem course/thoiLuongVideo.ts). */
   giayVideo: number;
   soBaiSlide: number;
   /** Số bài luyện Code Lab đã xuất bản trong track của khoá (0 = không có). */
@@ -76,7 +78,7 @@ export interface BaoGomKhoa {
  */
 export async function tinhBaoGom(
   course: { id: number; slug: string },
-  sections: Array<{ lessons: Array<{ lessonType: string; content: string | null; videoDurationSeconds: number }> }>,
+  sections: Array<{ lessons: Array<{ lessonType: string; content: string | null; videoDurationSeconds: number } & Parameters<typeof coVideo>[0]> }>,
 ): Promise<BaoGomKhoa> {
   const bai = sections.flatMap((s) => s.lessons);
   const soBaiDaSoan = bai.filter(laBaiDaSoan).length;
@@ -94,8 +96,8 @@ export async function tinhBaoGom(
     soBaiDaSoan,
     dangSoan: laDangSoan({ soBai: bai.length, soBaiDaSoan }),
     soQuiz: bai.filter((b) => b.lessonType === 'QUIZ').length,
-    soBaiVideo: bai.filter((b) => b.videoDurationSeconds > 0).length,
-    giayVideo: bai.reduce((t, b) => t + (b.videoDurationSeconds || 0), 0),
+    soBaiVideo: bai.filter((b) => coVideo(b)).length,
+    giayVideo: tongGiayTin(bai),
     soBaiSlide: bai.filter((b) => CO_SLIDE.test(b.content ?? '')).length,
     soBaiCodeLab: track && track.status === 'PUBLISHED' ? track._count.exercises : 0,
     soDeFE: de('FE'),

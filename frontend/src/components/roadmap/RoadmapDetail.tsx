@@ -21,7 +21,7 @@ import { roadmapApi, type RoadmapDetailT, type RoadmapNodeT, type RoadmapStageT 
 import { useAuthStore } from '@/store/authStore';
 import { useLocaleContext } from '@/context/LocaleContext';
 import { roadmapIcon } from './icons';
-import { LESSON_KIND, T, type Lang, type Strings } from './roadmapUi';
+import { demTienDo, khoiHoc, LESSON_KIND, T, type Lang, type Strings } from './roadmapUi';
 import StepPanel from './StepPanel';
 import { useUiV2 } from '@/lib/useUiV2';
 import TrangMotLoTrinhV2 from './v2/TrangMotLoTrinhV2';
@@ -166,7 +166,8 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
 
   const flat = useMemo(() => (data?.stages ?? []).flatMap((st) => st.nodes.map((n) => ({ n, st }))), [data]);
   const viTri = useMemo(() => new Map(flat.map((x, i) => [x.n.id, i])), [flat]);
-  const currentId = useMemo(() => flat.find((x) => !done.has(x.n.id))?.n.id ?? null, [flat, done]);
+  const { xong: doneCount, khoaXong } = useMemo(() => demTienDo(flat.map((x) => x.n), done), [flat, done]);
+  const currentId = useMemo(() => flat.find((x) => !khoiHoc(x.n, khoaXong))?.n.id ?? null, [flat, khoaXong]);
   const statusOf = useCallback((id: number): NodeStatus => (done.has(id) ? 'done' : id === currentId ? 'current' : 'todo'), [done, currentId]);
 
   const toggleDone = useCallback(async (nodeId: number) => {
@@ -195,7 +196,7 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
     buoc: changDangXem != null ? `${lang === 'vi' ? 'Đang xem giai đoạn' : 'Viewing stage'} ${changDangXem + 1}: ${data.stages.find((x) => x.stage === changDangXem)?.stageLabel ?? ''}` : undefined,
     noiDung: [
       data.description ?? '',
-      `${lang === 'vi' ? 'Tiến độ' : 'Progress'}: ${done.size}/${data.total}`,
+      `${lang === 'vi' ? 'Tiến độ' : 'Progress'}: ${doneCount}/${data.total}`,
       ...data.stages.map((st) => `${st.stage + 1}. ${st.stageLabel}: ${st.nodes.map((n) => `${n.title}${done.has(n.id) ? ' ✓' : ''}`).join(', ')}`),
     ].filter(Boolean).join('\n'),
     ngonNguTrang: lang === 'en' ? 'en' : 'vi',
@@ -206,12 +207,12 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
     if (!data) return [];
     const hop = (n: RoadmapNodeT) =>
       (!khoa || `${n.title} ${n.subtitle ?? ''} ${n.description ?? ''}`.toLowerCase().includes(khoa))
-      && (loc !== 'todo' || !done.has(n.id))
+      && (loc !== 'todo' || !khoiHoc(n, khoaXong))
       && (loc !== 'linked' || (n.lessons?.length ?? 0) > 0)
       && (loc !== 'core' || n.kind === 'primary');
     if (!khoa && loc === 'all') return data.stages;
     return data.stages.map((st) => ({ ...st, nodes: st.nodes.filter(hop) })).filter((st) => st.nodes.length > 0);
-  }, [data, khoa, loc, done]);
+  }, [data, khoa, loc, khoaXong]);
   const dangLoc = !!khoa || loc !== 'all';
   const soKhop = useMemo(() => chang.reduce((a, st) => a + st.nodes.length, 0), [chang]);
 
@@ -230,7 +231,6 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
   }, [data, chang]);
 
   const total = data?.total ?? 0;
-  const doneCount = flat.filter((x) => done.has(x.n.id)).length;
   const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
   const color = data?.color || '#6366f1';
   const linked = flat.filter((x) => (x.n.lessons?.length ?? 0) > 0).length;
@@ -354,8 +354,8 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
                 </p>
                 <ol className="space-y-0.5">
                   {data.stages.map((st) => {
-                    const xong = st.nodes.filter((n) => done.has(n.id)).length;
-                    const p = st.nodes.length ? xong / st.nodes.length : 0;
+                    const { xong, tong } = demTienDo(st.nodes, done);
+                    const p = tong ? xong / tong : 0;
                     const dang = changDangXem === st.stage;
                     return (
                       <li key={st.stage}>
@@ -372,7 +372,7 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
                               <span className="h-1 flex-1 overflow-hidden rounded-full" style={{ background: 'var(--bg-surface-hover)' }}>
                                 <span className="block h-full rounded-full transition-all" style={{ width: `${p * 100}%`, background: p === 1 ? '#22c55e' : color }} />
                               </span>
-                              <span className="text-[10px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>{xong}/{st.nodes.length}</span>
+                              <span className="text-[10px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>{xong}/{tong}</span>
                             </span>
                           </span>
                         </button>
@@ -416,12 +416,12 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
                 <div aria-hidden className="absolute bottom-0 left-[15px] top-2 hidden w-px sm:block" style={{ background: `linear-gradient(${color}66, ${color}10)` }} />
                 {chang.map((st) => {
                   const goc = data.stages.find((x) => x.stage === st.stage)!;
-                  const xong = goc.nodes.filter((n) => done.has(n.id)).length;
+                  const { xong, tong } = demTienDo(goc.nodes, done);
                   const daDong = dong.has(st.stage) && !dangLoc;
                   const daMo = dangLoc || moRong.has(st.stage);
                   const hien = daMo || st.nodes.length <= NGUONG ? st.nodes : st.nodes.slice(0, MO_SAN);
                   const conLai = st.nodes.length - hien.length;
-                  const het = xong === goc.nodes.length;
+                  const het = xong === tong;
                   return (
                     <section key={st.stage} id={`chang-${st.stage}`} data-stage={st.stage} className="relative mb-10 sm:pl-12">
                       <button type="button" onClick={() => setDong((p) => { const n = new Set(p); n.has(st.stage) ? n.delete(st.stage) : n.add(st.stage); return n; })}
@@ -434,9 +434,9 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
                           <span className="block text-lg font-bold leading-tight tracking-tight" style={{ color: 'var(--text-primary)' }}>{st.stageLabel}</span>
                           <span className="mt-1 flex items-center gap-2 text-xs" style={{ color: 'var(--text-secondary)' }}>
                             <span className="h-1 w-24 overflow-hidden rounded-full" style={{ background: 'var(--bg-surface-hover)' }}>
-                              <span className="block h-full rounded-full" style={{ width: `${(xong / goc.nodes.length) * 100}%`, background: het ? '#22c55e' : color }} />
+                              <span className="block h-full rounded-full" style={{ width: `${(xong / tong) * 100}%`, background: het ? '#22c55e' : color }} />
                             </span>
-                            <span className="tabular-nums">{xong}/{goc.nodes.length} {s.done}</span>
+                            <span className="tabular-nums">{xong}/{tong} {s.done}</span>
                           </span>
                         </span>
                         <ChevronDown size={18} className="shrink-0 transition" style={{ color: 'var(--text-secondary)', transform: daDong ? 'rotate(-90deg)' : undefined }} />

@@ -178,7 +178,7 @@ export function MucLucV2({
         />
       );
     }
-    if (lesson.videoDurationSeconds > 0) {
+    if (lesson.coVideo ?? lesson.videoDurationSeconds > 0) {
       return (
         <PlayCircle
           size={16}

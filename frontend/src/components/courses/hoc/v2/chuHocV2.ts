@@ -37,6 +37,7 @@ export function loaiBai(
     videoTracks?: ReadonlyArray<unknown> | null;
     videoDurationSeconds?: number | null;
     videoUrl?: string | null;
+    coVideo?: boolean;
   },
   tenDaChon?: string,
 ): LoaiBaiHocV2 {
@@ -52,6 +53,7 @@ export function loaiBai(
   }
 
   if (
+    lesson.coVideo ||
     (lesson.videoTracks && lesson.videoTracks.length > 0) ||
     (lesson.videoDurationSeconds ?? 0) > 0 ||
     Boolean(lesson.videoUrl)

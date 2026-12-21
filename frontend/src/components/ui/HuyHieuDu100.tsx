@@ -1,13 +1,13 @@
 'use client';
 
 /**
- * Dấu "DONE" trên thẻ khoá, hai màu (30/11/2026):
+ * Dấu "DONE" trên thẻ khoá, hai màu (30/11/2026) — trạng thái LÀM khoá, CHỈ admin thấy (WEB-27, `useSoDone`):
  * - xanh: khoá xong 100% (slide · bài giảng · video giọng mới · Code Lab · quiz chương · đề) — kiểu "Verified by CuongThai".
  * - đỏ: mọi bài đã có video giọng mới + slide, còn bổ sung bài tập / đề thi.
  * Nền tối mờ để nổi trên ảnh bìa. Nguồn: `lib/khoaDu100.ts`.
  */
 import { BadgeCheck } from 'lucide-react';
-import { khoaDu100 } from '@/lib/khoaDu100';
+import { useSoDone } from '@/hooks/useSoDone';
 import { Badge } from './Badge';
 
 const MAU = {
@@ -36,7 +36,7 @@ export default function HuyHieuDu100({
   bien?: 'anh' | 'phang';
   className?: string;
 }) {
-  const k = khoaDu100(slug);
+  const k = useSoDone()(slug);
   if (!k) return null;
   const m = MAU[k.mau];
   const tip = `${m.tip} — kiểm ngày ${k.ngay}${k.ghiChu ? ` · ${k.ghiChu}` : ''}`;

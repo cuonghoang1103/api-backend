@@ -17,6 +17,7 @@ import { AppError } from '../middleware/errorHandler.js';
 import { gradeCode, type PeGradeResult } from './exam.grading.service.js';
 import { baiDaLuu, thongKeDeThat, xemLaiMoPhong, MODE_STANDARD } from './exam/moPhong.service.js';
 import { cauHinhMon, MO_PHONG_MON } from './exam/moPhongConfig.js';
+import { thoiGianLamGiay } from './exam/thoiGianLam.js';
 
 // ── Shapes ────────────────────────────────────────────────────────────
 export type ExamKind = 'FE' | 'PE';
@@ -193,13 +194,13 @@ export async function startAttempt(examId: number, userId: number, aiAssisted = 
   const now = Date.now();
   if (existing && (!existing.expiresAt || existing.expiresAt.getTime() > now)) {
     // `saved`: bài đã tự lưu (PUT /attempts/:id/progress) — "Tiếp tục bài thi" không còn mất đáp án.
-    return { attemptId: existing.id, startedAt: existing.startedAt, expiresAt: existing.expiresAt, resumed: true, aiAssisted: existing.aiAssisted, saved: await baiDaLuu(existing.id) };
+    return { attemptId: existing.id, startedAt: existing.startedAt, expiresAt: existing.expiresAt, serverNow: new Date(now), resumed: true, aiAssisted: existing.aiAssisted, saved: await baiDaLuu(existing.id) };
   }
   // An expired in-progress attempt is auto-submitted (empty) before a new one.
   if (existing) {
     await prisma.examAttempt.update({
       where: { id: existing.id },
-      data: { status: 'EXPIRED', submittedAt: new Date() },
+      data: { status: 'EXPIRED', submittedAt: new Date(), timeSpentSeconds: thoiGianLamGiay(existing) },
     });
   }
 
@@ -230,7 +231,7 @@ export async function startAttempt(examId: number, userId: number, aiAssisted = 
       ...(thuTuCau ? { progress: { flags: [], idx: 0, thuTuCau } as object } : {}),
     },
   });
-  return { attemptId: created.id, startedAt: created.startedAt, expiresAt: created.expiresAt, resumed: false, aiAssisted: created.aiAssisted, thuTuCau };
+  return { attemptId: created.id, startedAt: created.startedAt, expiresAt: created.expiresAt, serverNow: new Date(now), resumed: false, aiAssisted: created.aiAssisted, thuTuCau };
 }
 
 /** Load an attempt owned by the user (throws on mismatch). */
@@ -275,9 +276,9 @@ export async function submitFinalExam(
   userId: number,
   answers: Record<string, number[]>,
   codeAnswers: Record<string, string> = {},
-  timeSpentSeconds?: number,
   integritySignals?: unknown,
 ) {
+  const nopLuc = Date.now(); // trước khi AI chấm câu code
   const attempt = await loadOwnedAttempt(attemptId, userId);
   if (attempt.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp rồi', 409);
   if (attempt.exam.kind !== 'FE') throw new AppError('Đề này không phải trắc nghiệm', 400);
@@ -347,7 +348,7 @@ export async function submitFinalExam(
     data: {
       status: 'GRADED',
       submittedAt: new Date(),
-      timeSpentSeconds: Math.max(0, Math.floor(timeSpentSeconds ?? 0)),
+      timeSpentSeconds: thoiGianLamGiay(attempt, nopLuc),
       score, maxScore: totalPoints, passed,
       answers: { ...answers, ...codeAnswers } as object,
       feedback: {

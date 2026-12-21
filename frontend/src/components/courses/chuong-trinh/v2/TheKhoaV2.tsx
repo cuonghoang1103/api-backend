@@ -5,7 +5,7 @@ import Link from 'next/link';
 import type { MonChuongTrinh } from '@/types';
 import { Badge } from '@/components/ui/Badge';
 import HuyHieuDu100 from '@/components/ui/HuyHieuDu100';
-import { khoaDu100 } from '@/lib/khoaDu100';
+import { useSoDone } from '@/hooks/useSoDone';
 import { cn, pickLang } from '@/lib/utils';
 import { AnhBia } from '../KhoaHoc';
 import { tenNganh, type BoChu, type NgonNgu } from '../chu';
@@ -15,16 +15,18 @@ function gioHopLe(giay: number, c: BoChu): string {
   return giay >= 3600 ? c.gio(giay) : '';
 }
 
-function coTrangThaiKhoa(m: MonChuongTrinh): boolean {
+function useCoTrangThaiKhoa(m: MonChuongTrinh): boolean {
+  const soDone = useSoDone();
   return Boolean(
     m.sapRaMat ||
       m.dangSoan ||
       (m.progress != null && m.progress >= 100) ||
-      khoaDu100(m.slug),
+      soDone(m.slug),
   );
 }
 
 function HuyHieuTrangThaiPhang({ m, c }: { m: MonChuongTrinh; c: BoChu }) {
+  const soDone = useSoDone();
   if (m.sapRaMat) return <Badge tone="accent">{c.sapRaMat}</Badge>;
   if (m.dangSoan) {
     return (
@@ -36,13 +38,14 @@ function HuyHieuTrangThaiPhang({ m, c }: { m: MonChuongTrinh; c: BoChu }) {
   if (m.progress != null && m.progress >= 100) {
     return <Badge tone="success">{c.daXong}</Badge>;
   }
-  if (khoaDu100(m.slug)) {
+  if (soDone(m.slug)) {
     return <HuyHieuDu100 slug={m.slug} bien="phang" />;
   }
   return null;
 }
 
 function HuyHieuTrangThaiAnh({ m, c }: { m: MonChuongTrinh; c: BoChu }) {
+  const soDone = useSoDone();
   if (m.sapRaMat) {
     return (
       <Badge className="border border-ct-border bg-ct-surface text-ct-accent-text shadow-ct-1">
@@ -67,7 +70,7 @@ function HuyHieuTrangThaiAnh({ m, c }: { m: MonChuongTrinh; c: BoChu }) {
       </Badge>
     );
   }
-  if (khoaDu100(m.slug)) {
+  if (soDone(m.slug)) {
     return (
       <HuyHieuDu100
         slug={m.slug}
@@ -127,9 +130,10 @@ export function HangKhoaV2({
   const gio = gioHopLe(m.totalDurationSeconds, c);
   const nganh = tenNganh(m.categorySlug, m.categoryName, nn);
   const cap = c.capDo[m.level] ?? m.level;
+  const soDone = useSoDone();
   const xong = m.progress != null && m.progress >= 100;
   const dangHocDo = Boolean(m.isEnrolled && m.progress != null && m.progress > 0 && m.progress < 100);
-  const coTrangThai = coTrangThaiKhoa(m);
+  const coTrangThai = useCoTrangThaiKhoa(m);
 
   const thongTinChinh: string[] = m.sapRaMat
     ? m.soBaiDuKien
@@ -206,7 +210,7 @@ export function HangKhoaV2({
 
         <div className="hidden sm:flex sm:items-center sm:gap-2 sm:justify-self-end">
           <HuyHieuTrangThaiPhang m={m} c={c} />
-          {xong && khoaDu100(m.slug) ? (
+          {xong && soDone(m.slug) ? (
             <HuyHieuDu100 slug={m.slug} bien="phang" />
           ) : (
             <Badge tone="neutral">{cap}</Badge>
@@ -232,9 +236,10 @@ export function TheKhoaV2({
   const gio = gioHopLe(m.totalDurationSeconds, c);
   const nganh = tenNganh(m.categorySlug, m.categoryName, nn);
   const cap = c.capDo[m.level] ?? m.level;
+  const soDone = useSoDone();
   const xong = m.progress != null && m.progress >= 100;
   const dangHocDo = Boolean(m.isEnrolled && m.progress != null && m.progress > 0 && m.progress < 100);
-  const coTrangThai = coTrangThaiKhoa(m);
+  const coTrangThai = useCoTrangThaiKhoa(m);
 
   const thongTinChinh: string[] = m.sapRaMat
     ? m.soBaiDuKien
@@ -301,7 +306,7 @@ export function TheKhoaV2({
             ) : (
               <>
                 <span className="truncate">{thongTinChinh.join(' · ')}</span>
-                {xong && khoaDu100(m.slug) ? (
+                {xong && soDone(m.slug) ? (
                   <HuyHieuDu100 slug={m.slug} bien="phang" />
                 ) : (
                   <Badge tone="neutral">{cap}</Badge>

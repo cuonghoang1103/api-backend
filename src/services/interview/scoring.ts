@@ -2,21 +2,22 @@
  * Deterministic coverage scoring (Pass A) — PURE, no LLM, free, instant.
  *
  * Checks an answer against a question's `mustMention` / `shouldMention` /
- * `redFlags` using SYNONYM + light FUZZY matching, not naive `includes()`.
- * Naive substring matching punishes correct answers that use different words —
- * that is a bug, not a feature (see the prompt's Pass A spec). This is the
+ * `redFlags` with the bilingual concept matcher in `khopY.ts` (Vietnamese or
+ * English wording, plurals, hyphens; denied statements don't count). It finds
+ * CONCEPTS, it does not judge reasoning — UI copy must not promise more. This is the
  * objective signal shown next to the user's self-assessment in STATIC mode,
  * and it is Pass A of the future hybrid pipeline.
  */
+
+import { khangDinhSai, neuY, nhoiTuKhoa, tachTu, type SynonymMap } from './khopY.js';
+
+export type { SynonymMap };
 
 export interface RubricCriterion {
   id: string;
   criterion: string;
   weight: number;
 }
-
-/** synonyms map: { canonicalTerm(lowercased): [alias, ...] } */
-export type SynonymMap = Record<string, string[]>;
 
 export interface DeterministicResult {
   mustHit: string[];
@@ -29,47 +30,16 @@ export interface DeterministicResult {
   score: number; // 0-100
   grade: LetterGrade;
   injectionAttempted: boolean;
+  /** Câu trả lời gần như chỉ là danh sách từ khoá ⇒ điểm bị chặn ở KEYWORD_LIST_CAP. */
+  keywordList: boolean;
 }
 
 export type LetterGrade = 'A' | 'B' | 'C' | 'D' | 'F';
 
 /** Default points removed per factual red flag (env-overridable at the caller). */
 export const DEFAULT_REDFLAG_PENALTY = 15;
-
-/** Lowercase, strip punctuation to spaces, collapse whitespace. */
-export function normalizeText(s: string): string {
-  return (s || '')
-    .toLowerCase()
-    .replace(/[`*_>#~]/g, ' ') // strip common markdown noise
-    .replace(/[^\p{L}\p{N}\s+.-]/gu, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-const collapse = (s: string) => s.replace(/[\s.-]/g, '');
-
-/**
- * Does `answer` mention `term` (or a synonym)? Matches on the normalized
- * answer both space-preserving (substring) and space-stripped (so "micro task"
- * ≈ "microtask" ≈ "micro-task"). Multi-word candidates match if the whole
- * phrase appears, OR every word appears somewhere (covers reordering).
- */
-export function mentions(answerNorm: string, term: string, synonyms: SynonymMap): boolean {
-  const answerFlat = collapse(answerNorm);
-  const candidates = [term, ...(synonyms[term.toLowerCase()] ?? [])];
-  for (const cand of candidates) {
-    const c = normalizeText(cand);
-    if (!c) continue;
-    if (answerNorm.includes(c)) return true;
-    if (answerFlat.includes(collapse(c))) return true;
-    // Split compound terms on space AND hyphen/slash so "try-catch" / "async/await"
-    // count as satisfied when both parts appear in the answer — code writes them as
-    // `try { … } catch` / `async … await`, never the literal hyphenated token.
-    const words = c.split(/[\s/-]+/).filter((w) => w.length > 2);
-    if (words.length > 1 && words.every((w) => answerNorm.includes(w))) return true;
-  }
-  return false;
-}
+/** Trần điểm khi chỉ liệt kê từ khoá, không giải thích. */
+export const KEYWORD_LIST_CAP = 40;
 
 /**
  * Heuristic prompt-injection detection over a candidate answer. Weak signal —
@@ -98,6 +68,23 @@ export function letterGrade(score: number): LetterGrade {
   return 'F';
 }
 
+/**
+ * Khoá tiếng Việt và khoá tiếng Anh của cùng một câu được sinh THEO CẶP (interview-backfill-mustmention-en.mjs) ⇒ coi là
+ * cách gọi khác của nhau, để câu trả lời ngôn ngữ nào cũng được nhận. Lệch số lượng ⇒ không ghép (tránh ghép nhầm).
+ */
+export function withLanguagePairs(synonyms: unknown, ...pairs: Array<[string[] | null | undefined, string[] | null | undefined]>): SynonymMap {
+  const out: SynonymMap = {};
+  if (synonyms && typeof synonyms === 'object') {
+    for (const [k, v] of Object.entries(synonyms)) if (Array.isArray(v)) out[k.toLowerCase()] = v.map(String);
+  }
+  const them = (a: string, b: string) => { const k = a.toLowerCase(); out[k] = [...(out[k] ?? []), b]; };
+  for (const [vi, en] of pairs) {
+    if (!vi?.length || vi.length !== en?.length) continue;
+    vi.forEach((v, i) => { them(v, en[i]); them(en[i], v); });
+  }
+  return out;
+}
+
 export interface DeterministicInput {
   mustMention: string[];
   shouldMention: string[];
@@ -117,28 +104,33 @@ export function deterministicScore(
   opts: { redFlagPenalty?: number } = {},
 ): DeterministicResult {
   const penalty = opts.redFlagPenalty ?? DEFAULT_REDFLAG_PENALTY;
-  const answerNorm = normalizeText(rawAnswer);
+  const vb = tachTu(rawAnswer);
   const synonyms = q.synonyms || {};
-
-  const mustHit: string[] = [];
-  const mustMiss: string[] = [];
-  for (const term of q.mustMention || []) {
-    (mentions(answerNorm, term, synonyms) ? mustHit : mustMiss).push(term);
-  }
-  const shouldHit: string[] = [];
-  const shouldMiss: string[] = [];
-  for (const term of q.shouldMention || []) {
-    (mentions(answerNorm, term, synonyms) ? shouldHit : shouldMiss).push(term);
-  }
-  const redFlagsHit = (q.redFlags || []).filter((f) => mentions(answerNorm, f, synonyms));
+  const sai = new Map<string, [number, number]>();
+  for (const f of q.redFlags || []) { const v = khangDinhSai(vb, f, synonyms); if (v) sai.set(f, v); }
+  const redFlagsHit = [...sai.keys()];
+  const doanSai = [...sai.values()];
+  const trung: Array<[number, number]> = [];
+  const chia = (ds: string[]): [string[], string[]] => {
+    const hit: string[] = [];
+    const miss: string[] = [];
+    for (const term of ds) {
+      const viTri = neuY(vb, term, synonyms, doanSai);
+      if (viTri) { hit.push(term); trung.push(viTri); } else miss.push(term);
+    }
+    return [hit, miss];
+  };
+  const [mustHit, mustMiss] = chia(q.mustMention || []);
+  const [shouldHit, shouldMiss] = chia(q.shouldMention || []);
+  const keywordList = nhoiTuKhoa(vb, trung);
 
   const mustTotal = (q.mustMention || []).length;
   const shouldTotal = (q.shouldMention || []).length;
-  const mustCoverage = mustTotal ? mustHit.length / mustTotal : shouldTotal ? shouldHit.length / shouldTotal : answerNorm.length > 40 ? 0.5 : 0;
+  const mustCoverage = mustTotal ? mustHit.length / mustTotal : shouldTotal ? shouldHit.length / shouldTotal : rawAnswer.trim().length > 40 ? 0.5 : 0;
   const shouldCoverage = shouldTotal ? shouldHit.length / shouldTotal : mustCoverage;
 
   let score = (mustCoverage * 0.7 + shouldCoverage * 0.3) * 100 - redFlagsHit.length * penalty;
-  score = Math.max(0, Math.min(100, Math.round(score)));
+  score = Math.max(0, Math.min(keywordList ? KEYWORD_LIST_CAP : 100, Math.round(score)));
 
   return {
     mustHit,
@@ -151,6 +143,7 @@ export function deterministicScore(
     score,
     grade: letterGrade(score),
     injectionAttempted: detectInjection(rawAnswer),
+    keywordList,
   };
 }
 

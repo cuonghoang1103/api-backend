@@ -24,6 +24,7 @@ import { examApi, examMockApi, type ExamHeader, type ExamTakingQuestion } from '
 import { pickLang, sanitizeHtml, stripInlineColors, giaiMaThucThe } from '@/lib/utils';
 import ExamRichContent from '../ExamRichContent';
 import ExamQuestionComments from '../ExamQuestionComments';
+import { tenHien } from '../danhSachDe';
 import CuongMiniPanel from './CuongMiniPanel';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import AnhDePhongTo from '@/components/exam/AnhDePhongTo';
@@ -126,9 +127,11 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
       const r = await examApi.start(examId, Object.keys(opts).length ? opts : undefined);
       setThuTuCau(r.data.data.thuTuCau ?? r.data.data.saved?.thuTuCau ?? null);
       setAttemptId(r.data.data.attemptId);
-      setExpiresAt(r.data.data.expiresAt ? new Date(r.data.data.expiresAt).getTime() : null);
+      // Đồng hồ theo giờ MÁY CHỦ: quy startedAt/expiresAt về đồng hồ máy người học (máy lệch giờ vẫn đếm đúng).
+      const lech = r.data.data.serverNow ? new Date(r.data.data.serverNow).getTime() - Date.now() : 0;
+      setExpiresAt(r.data.data.expiresAt ? new Date(r.data.data.expiresAt).getTime() - lech : null);
       setAiAssisted(!!r.data.data.aiAssisted);
-      startedRef.current = Date.now();
+      startedRef.current = new Date(r.data.data.startedAt).getTime() - lech; // lúc BẮT ĐẦU lượt, không phải lúc mở trang
       setNowMs(Date.now());
       // Bài đã tự lưu (22/11/2026) — trước đây "Tiếp tục bài thi" mở lại một tờ trắng.
       const saved = r.data.data.saved;
@@ -249,7 +252,7 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
    * Không đổi luật chống gian lận sẵn có (đếm rời tab, tự nộp…).
    */
   useNguCanhTrang(exam ? (() => {
-    const ten = pickLang(exam.title, L);
+    const ten = tenHien(exam.title, L);
     const dangThi = phase === 'taking' || phase === 'submitting';
     if (dangThi && !aiAssisted) return { loai: 'thi-that' as const, tieuDe: ten, chan: true };
     if (!dangThi) return { loai: 'luyen-thi' as const, tieuDe: ten, buoc: L === 'vi' ? 'Đang ở trang giới thiệu đề (chưa vào làm bài)' : 'On the exam intro page' };
@@ -311,7 +314,7 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
               {exam.source === 'REAL' && <span className="exam-badge exam-badge-real">{isVi ? 'Đề thật' : 'Real paper'}</span>}
               {exam.code && <span className="exam-badge" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>{exam.code}</span>}
             </div>
-            <h1 className="text-2xl font-bold mb-2">{pickLang(exam.title, L)}</h1>
+            <h1 className="text-2xl font-bold mb-2">{tenHien(exam.title, L)}</h1>
             {exam.description && <p className="text-text-secondary mb-4">{pickLang(exam.description, L)}</p>}
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-5">
@@ -417,7 +420,7 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
               <ArrowLeftIcon className="w-4 h-4" />
             </button>
             <div className="min-w-0">
-              <div className="text-sm font-semibold truncate">{pickLang(exam.title, L)}</div>
+              <div className="text-sm font-semibold truncate">{tenHien(exam.title, L)}</div>
               <div className="text-xs text-text-muted">{showProgress ? `${doneCount}/${totalQ} ${isVi ? 'đã làm' : 'done'} · ${progressPct}%` : (exam.peType || '')}
                 {exam.kind === 'FE' && thuTuCau && <span className="ml-1.5" title={isVi ? 'Thứ tự câu đã được đảo — đáp án giữ nguyên' : 'Question order shuffled — options unchanged'}>· 🔀 {isVi ? 'Đã đảo câu' : 'Shuffled'}</span>}
               </div>
@@ -471,7 +474,7 @@ export default function ExamRoomClient({ examId }: { examId: number }) {
 
           {/* Bình luận theo câu — chỉ trong chế độ CuongMini (đây là thi thử
               để học, không tính điểm nghiêm ngặt như đề thật). */}
-          {exam.kind === 'FE' && aiAssisted && <ExamQuestionComments key={q.id} questionId={q.id} />}
+          {exam.kind === 'FE' && aiAssisted && <ExamQuestionComments key={q.id} questionId={q.id} vi={isVi} />}
 
           {exam.kind === 'PE' && exam.peType === 'CODE' && (
             <CodeRunner exam={exam} L={L} isVi={isVi} zipFile={zipFile} setZipFile={setZipFile} />
@@ -690,7 +693,7 @@ function CodeRunner({ exam, L, isVi, zipFile, setZipFile }: {
       )}
       {exam.questions.filter((q) => q.kind === 'CODE').map((q, i) => (
         <div key={q.id} className="exam-card p-5">
-          <div className="text-sm font-semibold text-text-secondary mb-2">{isVi ? 'Câu' : 'Question'} {i + 1} · {q.points}đ{q.language ? ` · ${q.language}` : ''}</div>
+          <div className="text-sm font-semibold text-text-secondary mb-2">{isVi ? 'Câu' : 'Question'} {i + 1} · {q.points}{isVi ? 'đ' : ' pt'}{q.language ? ` · ${q.language}` : ''}</div>
           <div className="text-[15px] leading-relaxed"><Prompt html={q.prompt} L={L} /></div>
           {q.imageUrl && <QuestionImageToggle url={q.imageUrl} isVi={isVi} resetKey={q.id} className="my-3" />}
           {q.starterCode && (<div className="mt-3"><div className="text-xs text-text-muted mb-1">{isVi ? 'Mã cho sẵn' : 'Starter'}</div><pre className="exam-terminal">{q.starterCode}</pre></div>)}
@@ -723,7 +726,7 @@ function InlineCodeQuestion({ q, idx, total, L, isVi, value, onChange, flagged, 
     <div className="exam-card p-5 sm:p-6">
       <div className="flex items-center justify-between gap-2 mb-4">
         <div className="text-sm font-semibold text-text-secondary flex items-center gap-2">
-          <span>{isVi ? 'Câu' : 'Question'} {idx + 1}/{total} · {q.points}đ</span>
+          <span>{isVi ? 'Câu' : 'Question'} {idx + 1}/{total} · {q.points}{isVi ? 'đ' : ' pt'}</span>
           <span className="exam-badge exam-badge-pe">{isVi ? 'Lập trình' : 'Coding'}{q.language ? ` · ${q.language}` : ''}</span>
         </div>
         <button onClick={onFlag} className={`flex items-center gap-1 text-xs px-2 py-1 rounded-lg border ${flagged ? 'border-[var(--exam-warn)] text-[var(--exam-warn)]' : 'border-[var(--border-color)] text-text-muted'}`}>
@@ -784,7 +787,7 @@ function WriteRunner({ q, idx, total, L, isVi, value, onChange, imageFile, onIma
     <div className="exam-card p-5 sm:p-6">
       <div className="flex items-center gap-2 mb-3">
         <DocumentTextIcon className="w-5 h-5 text-[var(--exam-accent)]" />
-        <span className="text-sm font-semibold text-text-secondary">{isVi ? 'Câu' : 'Question'} {idx + 1}/{total} · {q.points}đ</span>
+        <span className="text-sm font-semibold text-text-secondary">{isVi ? 'Câu' : 'Question'} {idx + 1}/{total} · {q.points}{isVi ? 'đ' : ' pt'}</span>
       </div>
       <div className="mb-4 text-[15px] leading-relaxed"><Prompt html={q.prompt} L={L} /></div>
       {q.imageUrl && <QuestionImageToggle url={q.imageUrl} isVi={isVi} resetKey={q.id} className="mb-4" />}
@@ -842,7 +845,7 @@ function SpeakRunner({ exam, L, isVi, recordings, setRecordings, genPrompts, set
   return (
     <div className="space-y-4">
       <div className="exam-card p-5">
-        <div className="text-sm font-semibold text-text-secondary mb-2">{isVi ? 'Đề nói' : 'Speaking task'} · {q.points}đ</div>
+        <div className="text-sm font-semibold text-text-secondary mb-2">{isVi ? 'Đề nói' : 'Speaking task'} · {q.points}{isVi ? 'đ' : ' pt'}</div>
         <div className="text-[15px] leading-relaxed"><Prompt html={q.prompt} L={L} /></div>
       </div>
       {prompts.length === 0 && (

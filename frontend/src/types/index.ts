@@ -568,6 +568,8 @@ export interface LessonDto {
   lessonType: string;
   videoUrl?: string;
   videoDurationSeconds: number;
+  /** Bài có video (đọc từ liên kết, không từ thời lượng — thời lượng 0 nghĩa là chưa biết). */
+  coVideo?: boolean;
   thumbnailUrl?: string;
   isFreePreview: boolean;
   isPublished: boolean;

@@ -5,7 +5,7 @@
 // tự đăng lại sau khi trả lời trong panel chat — gắn nhãn riêng để phân biệt
 // với bình luận người thật. Theo đúng mẫu ArticleComments.tsx (Tech Trends).
 
-import { useEffect, useState, useCallback } from 'react';
+import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { toast } from 'react-hot-toast';
 import { MessageSquare, Loader2, Pencil, Trash2, Send, X, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
@@ -13,13 +13,16 @@ import { examApi, type ExamQuestionComment } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 
-function timeAgo(iso: string): string {
+/** Ngôn ngữ của phòng thi (nút EN/VI của trang), không phải ngôn ngữ chung. App desktop không truyền ⇒ tiếng Việt như cũ. */
+const NgonNgu = createContext(true);
+
+function timeAgo(iso: string, vi: boolean): string {
   const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
-  if (s < 60) return 'vừa xong';
-  if (s < 3600) return `${Math.floor(s / 60)} phút trước`;
-  if (s < 86400) return `${Math.floor(s / 3600)} giờ trước`;
-  if (s < 604800) return `${Math.floor(s / 86400)} ngày trước`;
-  try { return new Date(iso).toLocaleDateString('vi-VN'); } catch { return ''; }
+  if (s < 60) return vi ? 'vừa xong' : 'just now';
+  if (s < 3600) return `${Math.floor(s / 60)} ${vi ? 'phút trước' : 'min ago'}`;
+  if (s < 86400) return `${Math.floor(s / 3600)} ${vi ? 'giờ trước' : 'h ago'}`;
+  if (s < 604800) return `${Math.floor(s / 86400)} ${vi ? 'ngày trước' : 'd ago'}`;
+  try { return new Date(iso).toLocaleDateString(vi ? 'vi-VN' : 'en-GB'); } catch { return ''; }
 }
 
 function name(a: ExamQuestionComment['author']): string {
@@ -31,7 +34,7 @@ function errMsg(err: unknown, fallback: string): string {
   return r || fallback;
 }
 
-export default function ExamQuestionComments({ questionId }: { questionId: number }) {
+export default function ExamQuestionComments({ questionId, vi = true }: { questionId: number; vi?: boolean }) {
   const user = useAuthStore((s) => s.user);
   const isAuthed = useAuthStore((s) => s.isAuthenticated);
   const myId = user?.id ? Number(user.id) : null;
@@ -62,16 +65,17 @@ export default function ExamQuestionComments({ questionId }: { questionId: numbe
       after?.();
       await load();
     } catch (err) {
-      toast.error(errMsg(err, 'Gửi bình luận thất bại'));
+      toast.error(errMsg(err, vi ? 'Gửi bình luận thất bại' : 'Could not post the comment'));
     } finally { setPosting(false); }
   };
 
   return (
+    <NgonNgu.Provider value={vi}>
     <div className="mt-4 rounded-xl border" style={{ borderColor: 'var(--border-color)' }}>
       <button type="button" onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold"
         style={{ color: 'var(--text-secondary)' }}>
-        <MessageSquare className="h-4 w-4" /> Bình luận{total > 0 && !open ? ` (${total})` : ''}
+        <MessageSquare className="h-4 w-4" /> {vi ? 'Bình luận' : 'Comments'}{total > 0 && !open ? ` (${total})` : ''}
       </button>
 
       {open && (
@@ -79,25 +83,25 @@ export default function ExamQuestionComments({ questionId }: { questionId: numbe
           {isAuthed ? (
             <div className="mb-5 flex gap-2">
               <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={2}
-                placeholder="Comment, ask, or share how you read this question…"
+                placeholder={vi ? 'Bình luận, hỏi, hoặc chia sẻ cách bạn hiểu câu này…' : 'Comment, ask, or share how you read this question…'}
                 className="flex-1 resize-y rounded-lg border px-3 py-2 text-sm outline-none"
                 style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} />
               <button onClick={() => post(draft, null, () => setDraft(''))} disabled={posting || !draft.trim()}
                 className="inline-flex shrink-0 items-center gap-1.5 self-end rounded-lg px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
                 style={{ background: '#8b5cf6' }}>
-                {posting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} Gửi
+                {posting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {vi ? 'Gửi' : 'Send'}
               </button>
             </div>
           ) : (
             <div className="mb-5 rounded-lg border px-3 py-2 text-sm" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-              <Link href="/login" className="underline" style={{ color: '#8b5cf6' }}>Đăng nhập</Link> để bình luận.
+              <Link href="/login" className="underline" style={{ color: '#8b5cf6' }}>{vi ? 'Đăng nhập' : 'Log in'}</Link> {vi ? 'để bình luận.' : 'to comment.'}
             </div>
           )}
 
           {loading ? (
-            <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}><Loader2 className="h-4 w-4 animate-spin" /> Đang tải…</div>
+            <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}><Loader2 className="h-4 w-4 animate-spin" /> {vi ? 'Đang tải…' : 'Loading…'}</div>
           ) : comments.length === 0 ? (
-            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>Chưa có bình luận nào cho câu này. Hãy là người đầu tiên!</p>
+            <p className="text-sm" style={{ color: 'var(--text-muted)' }}>{vi ? 'Chưa có bình luận nào cho câu này. Hãy là người đầu tiên!' : 'No comments on this question yet. Be the first!'}</p>
           ) : (
             <ul className="space-y-4">
               {comments.map((c) => (
@@ -108,6 +112,7 @@ export default function ExamQuestionComments({ questionId }: { questionId: numbe
         </div>
       )}
     </div>
+    </NgonNgu.Provider>
   );
 }
 
@@ -147,6 +152,7 @@ const LONG_CONTENT_CHARS = 480;
  * (xem quy ước ở ChatMarkdown.tsx + globals.css `.chat-studio`).
  */
 function CollapsibleContent({ content, fadeTo }: { content: string; fadeTo: string }) {
+  const vi = useContext(NgonNgu);
   const [expanded, setExpanded] = useState(false);
   const long = content.length > LONG_CONTENT_CHARS;
   const MAX_PX = 220;
@@ -172,7 +178,7 @@ function CollapsibleContent({ content, fadeTo }: { content: string; fadeTo: stri
           className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
           style={{ color: '#8b5cf6' }}
         >
-          {expanded ? <>Thu gọn <ChevronUp className="h-3 w-3" /></> : <>Xem thêm <ChevronDown className="h-3 w-3" /></>}
+          {expanded ? <>{vi ? 'Thu gọn' : 'Show less'} <ChevronUp className="h-3 w-3" /></> : <>{vi ? 'Xem thêm' : 'Show more'} <ChevronDown className="h-3 w-3" /></>}
         </button>
       )}
     </div>
@@ -187,6 +193,7 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
   onReply: (content: string, parentId: number | null, after?: () => void) => void;
   posting: boolean;
 }) {
+  const vi = useContext(NgonNgu);
   const [replying, setReplying] = useState(false);
   const [replyText, setReplyText] = useState('');
   const [editing, setEditing] = useState(false);
@@ -200,15 +207,15 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
       await examApi.editQuestionComment(comment.id, editText.trim());
       setEditing(false);
       onChanged();
-    } catch (err) { toast.error(errMsg(err, 'Sửa thất bại')); }
+    } catch (err) { toast.error(errMsg(err, vi ? 'Sửa thất bại' : 'Could not save the edit')); }
   };
 
   const remove = async () => {
-    if (!window.confirm('Xoá bình luận này?')) return;
+    if (!window.confirm(vi ? 'Xoá bình luận này?' : 'Delete this comment?')) return;
     try {
       await examApi.deleteQuestionComment(comment.id);
       onChanged();
-    } catch (err) { toast.error(errMsg(err, 'Xoá thất bại')); }
+    } catch (err) { toast.error(errMsg(err, vi ? 'Xoá thất bại' : 'Could not delete')); }
   };
 
   return (
@@ -221,7 +228,7 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
             {comment.isAi && (
               <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase text-white" style={{ background: 'linear-gradient(90deg,#8b5cf6,#6366f1)' }}>AI</span>
             )}
-            <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{timeAgo(comment.createdAt)}{comment.isEdited ? ' · đã sửa' : ''}</span>
+            <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{timeAgo(comment.createdAt, vi)}{comment.isEdited ? (vi ? ' · đã sửa' : ' · edited') : ''}</span>
           </div>
           {editing ? (
             <div className="mt-2 flex gap-2">
@@ -242,12 +249,12 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
 
         <div className="mt-1 flex items-center gap-3 pl-1 text-[11px]" style={{ color: 'var(--text-muted)' }}>
           {isAuthed && (
-            <button onClick={() => setReplying((v) => !v)} className="hover:underline">Trả lời</button>
+            <button onClick={() => setReplying((v) => !v)} className="hover:underline">{vi ? 'Trả lời' : 'Reply'}</button>
           )}
           {mine && !editing && (
             <>
-              <button onClick={() => setEditing(true)} className="inline-flex items-center gap-1 hover:underline"><Pencil className="h-3 w-3" /> Sửa</button>
-              <button onClick={remove} className="inline-flex items-center gap-1 hover:underline"><Trash2 className="h-3 w-3" /> Xoá</button>
+              <button onClick={() => setEditing(true)} className="inline-flex items-center gap-1 hover:underline"><Pencil className="h-3 w-3" /> {vi ? 'Sửa' : 'Edit'}</button>
+              <button onClick={remove} className="inline-flex items-center gap-1 hover:underline"><Trash2 className="h-3 w-3" /> {vi ? 'Xoá' : 'Delete'}</button>
             </>
           )}
         </div>
@@ -256,14 +263,14 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
           <div className="mt-2 flex gap-2">
             <input value={replyText} onChange={(e) => setReplyText(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) onReply(replyText, comment.id, () => { setReplyText(''); setReplying(false); }); }}
-              placeholder={`Reply to ${comment.isAi ? 'CuongMini' : name(comment.author)}…`}
+              placeholder={`${vi ? 'Trả lời' : 'Reply to'} ${comment.isAi ? 'CuongMini' : name(comment.author)}…`}
               className="min-w-0 flex-1 rounded-lg border px-3 py-2 text-sm outline-none"
               style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} />
             <button onClick={() => onReply(replyText, comment.id, () => { setReplyText(''); setReplying(false); })}
               disabled={posting || !replyText.trim()}
               className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-50"
               style={{ background: 'rgba(139,92,246,.15)', color: '#8b5cf6' }}>
-              Gửi
+              {vi ? 'Gửi' : 'Send'}
             </button>
           </div>
         )}

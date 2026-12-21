@@ -196,8 +196,12 @@ describe('Phòng thi mô phỏng (HTTP + DB thật)', { skip: !RUN ? 'không có
     assert.equal(g2.data.answers['99999999'], undefined);
     assert.deepEqual(g2.data.progress, { flags: [g.data.questions[1].id], idx: 3 });
 
-    const n = await call(user, `/mock/attempts/${feId}/fe/submit`, 'POST', { answers: ans, timeSpentSeconds: 99 });
+    // WEB-26: làm được 10 phút, tải lại trang ⇒ trình duyệt gửi 3 giây; máy chủ phải ghi 10 phút.
+    await prisma.examAttempt.update({ where: { id: feId }, data: { startedAt: new Date(Date.now() - 600_000) } });
+    const n = await call(user, `/mock/attempts/${feId}/fe/submit`, 'POST', { answers: ans, timeSpentSeconds: 3 });
     assert.equal(n.status, 200, n.message);
+    const tgMoPhong = (await call(user, `/attempts/${feId}`)).data.attempt.timeSpentSeconds;
+    assert.ok(tgMoPhong >= 600 && tgMoPhong < 660, String(tgMoPhong));
     assert.equal((await call(user, `/mock/attempts/${feId}/fe/submit`, 'POST', { answers: ans })).status, 409);
     const r = await call(user, `/attempts/${feId}`);
     assert.equal(r.status, 200);
@@ -210,6 +214,27 @@ describe('Phòng thi mô phỏng (HTTP + DB thật)', { skip: !RUN ? 'không có
     assert.ok(r.data.chapterStats.theoClo.every((c: any) => /^CLO\d$/.test(c.khoa)));
     // câu quiz (id âm) không cho lưu sổ tay
     for (const q of r.data.questions) assert.equal(q.canSave, q.id > 0);
+  });
+
+  it('đề thường: tiếp tục sau khi tải lại vẫn tính từ lúc bắt đầu; nộp trễ bị chặn ở hạn giờ (WEB-26)', async () => {
+    const t = await call(user, `/${feExamId}/attempts`, 'POST', {});
+    assert.equal(t.status, 200, t.message);
+    const id = t.data.attemptId;
+    const bd = new Date(Date.now() - 300_000);
+    await prisma.examAttempt.update({ where: { id }, data: { startedAt: bd } });
+    const lai = await call(user, `/${feExamId}/attempts`, 'POST', {});
+    assert.equal(lai.data.resumed, true);
+    assert.equal(lai.data.attemptId, id);
+    assert.equal(new Date(lai.data.startedAt).getTime(), bd.getTime());
+    assert.ok(Math.abs(new Date(lai.data.serverNow).getTime() - Date.now()) < 5000);
+    const n = await call(user, `/attempts/${id}/submit-fe`, 'POST', { answers: {}, timeSpentSeconds: 7 });
+    assert.equal(n.status, 200, n.message);
+    assert.ok(n.data.attempt.timeSpentSeconds >= 300 && n.data.attempt.timeSpentSeconds < 360, String(n.data.attempt.timeSpentSeconds));
+
+    const t2 = await call(user, `/${feExamId}/attempts`, 'POST', {});
+    await prisma.examAttempt.update({ where: { id: t2.data.attemptId }, data: { startedAt: new Date(Date.now() - 7_200_000), expiresAt: new Date(Date.now() - 3_600_000) } });
+    const n2 = await call(user, `/attempts/${t2.data.attemptId}/submit-fe`, 'POST', { answers: {}, timeSpentSeconds: 999999 });
+    assert.equal(n2.data.attempt.timeSpentSeconds, 3600);
   });
 
   it('FE luyện: kiểm từng câu ⇒ có đáp án ngay, đáp án đã kiểm bị khoá', async () => {

@@ -13,7 +13,7 @@ import type { RoadmapNodeT, RoadmapStageT } from '@/lib/api';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
-import { LESSON_KIND, type Lang } from '../roadmapUi';
+import { demTienDo, LESSON_KIND, type Lang } from '../roadmapUi';
 import {
   NGUONG_CHANG_DAI,
   SO_BUOC_MO_SAN,
@@ -67,7 +67,7 @@ function HangBuocV2({
 
   const isDone = trangThai === 'done';
   const isCurrent = trangThai === 'current';
-  const isBranch = n.kind === 'alternative';
+  const isBranch = n.kind === 'alternative' || !!n.nhomChon;
   const isInfo = n.kind === 'info';
   const lessons = n.lessons ?? [];
   const tomTat = (n.subtitle || n.description || '').trim();
@@ -92,7 +92,7 @@ function HangBuocV2({
       node: (
         <span className="inline-flex items-center gap-1">
           <GitBranch size={12} aria-hidden="true" className="shrink-0" />
-          <span>{c.tuyChon}</span>
+          <span>{n.nhomChon ? c.chonMot : c.tuyChon}</span>
         </span>
       ),
     });
@@ -272,8 +272,7 @@ export default function ChangLoTrinhV2({
   const panelId = useId();
 
   const trangThai = trangThaiChang(allStageNodes, done, currentId);
-  const soXong = allStageNodes.reduce((acc, n) => acc + (done.has(n.id) ? 1 : 0), 0);
-  const tongBuocChang = allStageNodes.length;
+  const { xong: soXong, tong: tongBuocChang } = demTienDo(allStageNodes, done);
   const daXongChang = trangThai === 'done';
 
   const hienNodes =

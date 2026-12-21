@@ -128,6 +128,8 @@ export interface DeterministicResult {
   // (e.g. an English answer against a question that only has Vietnamese keys).
   // The UI hides the misleading objective score and defers to the AI grade.
   reliable?: boolean;
+  /** Gần như chỉ liệt kê từ khoá ⇒ điểm bị chặn ở 40. */
+  keywordList?: boolean;
 }
 
 export interface SubmitAnswerResponse {
@@ -202,6 +204,9 @@ export interface StoredTurnScore {
   divergence: number | null;
   grade: string;
   final?: number | null; // AI combined score (HYBRID/FULL_AI turns)
+  // Chi tiết AI chấm — chỉ hiện ở báo cáo (WEB-28), backend lưu sẵn trong turnScore.
+  summary?: string;
+  criteria?: AiCriterion[];
 }
 export interface StoredSelfScore {
   ratings?: Record<string, number>;
@@ -214,6 +219,8 @@ export interface ReportTurn {
   topic: string | null;
   questionText: string;
   userAnswer: string | null;
+  /** Trắc nghiệm: chọn đúng không + nội dung phương án đúng (chỉ có trong báo cáo). */
+  mcq?: { correct: boolean; correctText: string | null } | null;
   referenceAnswer: string | null;
   rubric: RubricCriterion[];
   deterministicScore: DeterministicResult | null;

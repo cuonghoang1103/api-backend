@@ -23,6 +23,7 @@ import { askExamTutor, askExamTutorStream, revealAnswer, getRelatedLesson, docTu
 import { isProEffective, laAdmin } from '../services/pro.service.js';
 import { listComments, createComment, updateComment, deleteComment } from '../services/examComment.service.js';
 import { luuTienDo } from '../services/exam/moPhong.service.js';
+import { thoiGianLamGiay } from '../services/exam/thoiGianLam.js';
 
 const router = Router();
 const zipUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 30 * 1024 * 1024 } });
@@ -456,8 +457,7 @@ router.post('/attempts/:attemptId/submit-fe', authenticate, async (req, res: Res
     // Progress Tests mix MCQ with 1–2 coding questions answered in-room.
     const codeAnswers = (req.body?.codeAnswers ?? {}) as Record<string, string>;
     const data = await examSvc.submitFinalExam(
-      Number(req.params.attemptId), req.userId!, answers, codeAnswers,
-      Number(req.body?.timeSpentSeconds) || 0, req.body?.integritySignals,
+      Number(req.params.attemptId), req.userId!, answers, codeAnswers, req.body?.integritySignals,
     );
     res.json({ success: true, data });
   } catch (e) { next(e); }
@@ -469,7 +469,8 @@ router.post('/attempts/:attemptId/submit-fe', authenticate, async (req, res: Res
 async function finalizePe(
   attemptId: number, userId: number,
   perQuestion: Array<{ questionId: number; grade: PeGradeResult }>,
-  extra: { answers?: object; timeSpentSeconds?: number; integritySignals?: unknown; gradingMode?: string } = {},
+  nopLuc: number, // lúc nhận bài, trước khi AI chấm
+  extra: { answers?: object; integritySignals?: unknown; gradingMode?: string } = {},
 ) {
   const attempt = await examSvc.loadOwnedAttempt(attemptId, userId);
   const totalPoints = num(attempt.exam.totalPoints) || 10;
@@ -481,7 +482,7 @@ async function finalizePe(
     where: { id: attemptId },
     data: {
       status: 'GRADED', submittedAt: new Date(),
-      timeSpentSeconds: Math.max(0, Math.floor(extra.timeSpentSeconds ?? attempt.timeSpentSeconds ?? 0)),
+      timeSpentSeconds: thoiGianLamGiay(attempt, nopLuc),
       score, maxScore: totalPoints, passed,
       gradingMode: extra.gradingMode ?? attempt.gradingMode ?? 'AI',
       answers: (extra.answers ?? (attempt.answers as object)) as object,
@@ -496,6 +497,7 @@ async function finalizePe(
 // graded against it, scores aggregated.
 router.post('/attempts/:attemptId/submit-code', authenticate, zipUpload.single('file'), async (req, res: Response<ApiResponse>, next) => {
   try {
+    const nopLuc = Date.now();
     const attemptId = Number(req.params.attemptId);
     const attempt = await examSvc.loadOwnedAttempt(attemptId, req.userId!);
     if (attempt.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp rồi', 409);
@@ -519,9 +521,8 @@ router.post('/attempts/:attemptId/submit-code', authenticate, zipUpload.single('
       });
       perQuestion.push({ questionId: q.id, grade });
     }
-    const data = await finalizePe(attemptId, req.userId!, perQuestion, {
+    const data = await finalizePe(attemptId, req.userId!, perQuestion, nopLuc, {
       answers: { zipUrl: stored.url, files: files.map((f) => f.name) },
-      timeSpentSeconds: Number(req.body?.timeSpentSeconds) || 0,
       gradingMode: 'AI',
     });
     res.json({ success: true, data });
@@ -529,11 +530,12 @@ router.post('/attempts/:attemptId/submit-code', authenticate, zipUpload.single('
 });
 
 // Submit PE (WRITE) — multipart: field `essays` (JSON string, { [questionId]:
-// englishText }), field `timeSpentSeconds`, and optionally one image per
+// englishText }), and optionally one image per
 // question under field `image_<questionId>` (SRS papers ask students to draw
 // a Context/Use-Case/ERD diagram — a text box alone can't answer that).
 router.post('/attempts/:attemptId/submit-write', authenticate, diagramUpload.any(), async (req, res: Response<ApiResponse>, next) => {
   try {
+    const nopLuc = Date.now();
     const attemptId = Number(req.params.attemptId);
     const attempt = await examSvc.loadOwnedAttempt(attemptId, req.userId!);
     if (attempt.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp rồi', 409);
@@ -565,9 +567,9 @@ router.post('/attempts/:attemptId/submit-write', authenticate, diagramUpload.any
       const grade = await gradeWrite({ userId: req.userId!, points: num(q.points), prompt: q.prompt, rubric: q.rubric, essay, image });
       perQuestion.push({ questionId: q.id, grade });
     }
-    const data = await finalizePe(attemptId, req.userId!, perQuestion, {
+    const data = await finalizePe(attemptId, req.userId!, perQuestion, nopLuc, {
       answers: { essays, ...(Object.keys(diagramUrls).length ? { diagramUrls } : {}) },
-      timeSpentSeconds: Number(req.body?.timeSpentSeconds) || 0, gradingMode: 'AI',
+      gradingMode: 'AI',
     });
     res.json({ success: true, data });
   } catch (e) { next(e); }
@@ -577,6 +579,7 @@ router.post('/attempts/:attemptId/submit-write', authenticate, diagramUpload.any
 // order) + questionId. Transcribes each then grades content + pronunciation.
 router.post('/attempts/:attemptId/submit-speak', authenticate, audioUpload.array('audio', 12), async (req, res: Response<ApiResponse>, next) => {
   try {
+    const nopLuc = Date.now();
     const attemptId = Number(req.params.attemptId);
     const attempt = await examSvc.loadOwnedAttempt(attemptId, req.userId!);
     if (attempt.status !== 'IN_PROGRESS') throw new AppError('Bài thi đã nộp rồi', 409);
@@ -601,8 +604,8 @@ router.post('/attempts/:attemptId/submit-speak', authenticate, audioUpload.array
       speakingPrompts: speakingPrompts.length ? speakingPrompts : transcripts.map((_, i) => ({ text: `Question ${i + 1}` })),
       transcripts, rubric: q.rubric, language,
     });
-    const data = await finalizePe(attemptId, req.userId!, [{ questionId: q.id, grade }], {
-      answers: { transcripts }, timeSpentSeconds: Number(req.body?.timeSpentSeconds) || 0, gradingMode: 'AI',
+    const data = await finalizePe(attemptId, req.userId!, [{ questionId: q.id, grade }], nopLuc, {
+      answers: { transcripts }, gradingMode: 'AI',
     });
     res.json({ success: true, data });
   } catch (e) { next(e); }

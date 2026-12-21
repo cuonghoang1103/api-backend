@@ -30,7 +30,7 @@ const CHU: Record<NgonNgu, Pick<ChuNoiBat, 'tieuDe' | 'moTa' | 'tab'> & { ky: (n
     lyDo: (y) => `Vì sao ở đây: ${y.join(' · ')}`,
     se: 'môn chuyên ngành SE',
     thi: 'có đề ôn PE/FE trong Phòng thi',
-    done: 'đủ video giọng mới',
+    done: 'đủ video bài giảng',
     moi: (d) => `vừa hoàn thiện ${d}`,
     cap: 'môn trung cấp trở lên',
   },

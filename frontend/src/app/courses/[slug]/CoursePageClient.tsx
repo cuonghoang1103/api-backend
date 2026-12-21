@@ -676,10 +676,10 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
 
   const ngonNgu = t.ngonNgu[course.language as keyof typeof t.ngonNgu] ?? course.language;
 
-  const kieuBai = (l: { lessonType: string; videoDurationSeconds: number }) =>
+  const kieuBai = (l: { lessonType: string; videoDurationSeconds: number; coVideo?: boolean }) =>
     l.lessonType === 'QUIZ'
       ? { icon: <ListChecks className="h-4 w-4" />, nhan: t.quizNgan }
-      : l.videoDurationSeconds > 0
+      : l.coVideo ?? l.videoDurationSeconds > 0
         ? { icon: <PlayCircle className="h-4 w-4" />, nhan: t.videoNgan }
         : { icon: <FileText className="h-4 w-4" />, nhan: t.baiDoc };
 

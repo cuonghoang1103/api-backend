@@ -10,7 +10,7 @@ import type { TienDoKhoa } from '@/components/courses/lo-trinh/chung';
 import { Badge } from '@/components/ui/Badge';
 import { EmptyState } from '@/components/ui/EmptyState';
 import HuyHieuDu100 from '@/components/ui/HuyHieuDu100';
-import { khoaDu100 } from '@/lib/khoaDu100';
+import { useSoDone } from '@/hooks/useSoDone';
 import { cn, pickLang } from '@/lib/utils';
 import {
   chiCoKhungFlm,
@@ -475,6 +475,7 @@ function HuyHieuMon({
   daXong: boolean;
   c: BoChuAcademyV2;
 }) {
+  const soDone = useSoDone();
   if (daXong) {
     return <Badge tone="success">{c.daXong}</Badge>;
   }
@@ -492,7 +493,7 @@ function HuyHieuMon({
       </Badge>
     );
   }
-  if (khoaDu100(muc.course.slug)) {
+  if (soDone(muc.course.slug)) {
     return <HuyHieuDu100 slug={muc.course.slug} bien="phang" />;
   }
   return null;
@@ -517,6 +518,7 @@ export function HangMonV2({
   const tenMon = giaiMa(pickLang(course.title, nn));
   const maMon = (course.courseCode || maDuPhong || '').trim();
   const pct = tienDo ? Math.max(0, Math.min(100, Math.round(tienDo.pct))) : 0;
+  const soDone = useSoDone();
   const daXong = Boolean(tienDo && pct >= 100);
   const dangHocDo = Boolean(tienDo && pct > 0 && pct < 100);
 
@@ -524,7 +526,7 @@ export function HangMonV2({
   const nhanBai = soBai > 0 ? c.soBai(soBai) : moNhat ? c.khungFlmNgan : c.soBai(0);
 
   const coHuyHieu = Boolean(
-    daXong || muc.isProject || muc.isOld || khoaDu100(course.slug),
+    daXong || muc.isProject || muc.isOld || soDone(course.slug),
   );
 
   return (

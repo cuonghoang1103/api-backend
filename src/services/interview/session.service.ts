@@ -17,7 +17,7 @@ import { BadRequestError, ForbiddenError, NotFoundError } from '../../middleware
 import type { InterviewLanguage, InterviewLevel } from '@prisma/client';
 import { planQuestionsMulti, LEVEL_LADDER } from './questionBank.service.js';
 import { requireTrack } from './taxonomy.service.js';
-import { deterministicScore, selfAssessmentScore, type RubricCriterion, type SynonymMap } from './scoring.js';
+import { deterministicScore, selfAssessmentScore, withLanguagePairs, type RubricCriterion } from './scoring.js';
 import { generateStaticReport } from './report.service.js';
 import { createReviewCardsForSession } from './drill.service.js';
 import { isAiAvailable, checkTokenQuota } from './llm/index.js';
@@ -375,7 +375,7 @@ export async function submitAnswer(
       mustMention: mustKw,
       shouldMention: shouldKw,
       redFlags: q?.redFlags ?? pcfg?.redFlags ?? [],
-      synonyms: (q?.synonyms as unknown as SynonymMap) ?? {},
+      synonyms: withLanguagePairs(q?.synonyms, [q?.mustMention, q?.mustMentionEn], [q?.shouldMention, q?.shouldMentionEn]),
     },
     { redFlagPenalty: redFlagPenalty() },
   );
@@ -576,13 +576,18 @@ export async function getReport(userId: number, sessionId: number) {
       const reliable = detObj?.reliable ?? (
         !isEn || !t.question || ((t.question.mustMentionEn?.length ?? 0) > 0)
       );
+      // Trắc nghiệm lưu id phương án — báo cáo hiện chữ + phương án đúng (trong buổi không hiện đúng/sai).
+      const opts = t.question?.type === 'MCQ' && Array.isArray(t.question.mcqOptions)
+        ? (t.question.mcqOptions as Array<{ id: string; text: string; correct?: boolean }>) : null;
+      const chon = opts?.find((o) => o.id === t.userAnswer);
       return {
       order: t.order,
       topic: t.question?.topic?.name ?? null,
       questionText: t.questionText,
-      userAnswer: t.userAnswer,
+      userAnswer: chon?.text ?? t.userAnswer,
+      mcq: opts && t.userAnswer ? { correct: !!chon?.correct, correctText: opts.find((o) => o.correct)?.text ?? null } : null,
       referenceAnswer: (isEn ? t.question?.referenceAnswerEn || t.question?.referenceAnswer : t.question?.referenceAnswer) ?? null,
-      rubric: (isEn && t.question?.rubricEn != null ? t.question.rubricEn : t.question?.rubric) ?? [],
+      rubric: (isEn && t.question?.rubricEn != null ? t.question.rubricEn : t.question?.rubric) ?? (t.question ? [] : personalizedSpecs(session.config)[t.order]?.rubric ?? []),
       deterministicScore: detObj ? { ...detObj, reliable } : detObj,
       selfScore: t.selfScore,
       turnScore: t.turnScore,

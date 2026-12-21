@@ -24,6 +24,7 @@ import { kyHopLe, nhomSapRaMat, xepChuongTrinh } from '../config/chuongTrinhKhoa
 import { SAP_RA_MAT, chanSapRaMat, laSapRaMat } from '../services/khoaSapRaMat.js';
 import { assertCanAccessCourseContent, laRiengAdmin } from '../services/course/quyenNoiDung.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
+import { coVideo, giayTin, tongGiayTin, tongGiayTinTheoKhoa } from '../services/course/thoiLuongVideo.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
 
@@ -553,7 +554,7 @@ async function serializeCourse(
     isFeatured: course.isFeatured,
     isPublished: course.isPublished,
     publishedAt: course.publishedAt,
-    totalDurationSeconds: course.totalDurationSeconds,
+    totalDurationSeconds: tongGiayTin(course.sections.flatMap((s) => s.lessons)),
     totalLessons: course.totalLessons,
     // Real enrollment count (accurate on every load) instead of the
     // drifting totalStudents counter — the counter wasn't incremented on
@@ -591,7 +592,7 @@ async function serializeCourse(
       sortOrder: section.sortOrder,
       isLocked: section.isLocked,
       lessonCount: section.lessons.length,
-      totalDurationSeconds: section.lessons.reduce((sum, lesson) => sum + lesson.videoDurationSeconds, 0),
+      totalDurationSeconds: tongGiayTin(section.lessons),
       createdAt: section.createdAt,
       updatedAt: section.updatedAt,
       lessons: section.lessons.map((lesson) => {
@@ -604,7 +605,8 @@ async function serializeCourse(
           slug: lesson.slug,
           description: lesson.description,
           lessonType: lesson.lessonType,
-          videoDurationSeconds: lesson.videoDurationSeconds,
+          videoDurationSeconds: giayTin(lesson),
+          coVideo: coVideo(lesson),
           thumbnailUrl: lesson.thumbnailUrl,
           isFreePreview: lesson.isFreePreview,
           isPublished: lesson.isPublished,
@@ -964,6 +966,7 @@ router.get('/chuong-trinh', optionalAuth, async (req, res: Response<ApiResponse>
       }
     }
 
+    const giay = await tongGiayTinTheoKhoa(ds.map((c) => c.id));
     const ghiDanh = new Map<number, { soBaiXong: number }>();
     if (req.userId && ds.length > 0) {
       const rows = await prisma.enrollment.findMany({
@@ -978,6 +981,7 @@ router.get('/chuong-trinh', optionalAuth, async (req, res: Response<ApiResponse>
     const mon = ds.map((c) => ({
       ...dongGoiMonChuongTrinh(c, ghiDanh.get(c.id)),
       dangSoan: laDangSoan(soan.get(c.id)),
+      totalDurationSeconds: giay.get(c.id) ?? 0, // cột của khoá cộng từ số sai (WEB-30) — 0 thì thẻ khoá ẩn giờ
     }));
     const { nam, chuaXep } = xepChuongTrinh(mon);
     const sapRaMat = nhomSapRaMat(sapRa.map((c) => ({
@@ -2043,7 +2047,8 @@ router.get('/:slug', optionalAuth, async (req, res: Response<ApiResponse>, next)
         category: true,
         instructor: { select: { id: true, username: true, avatarUrl: true, bio: true } },
         sections: {
-          include: { lessons: { where: { isPublished: true }, orderBy: { sortOrder: 'asc' } } },
+          // `details` (chỉ cột liên kết video) để đếm đúng bài có video.
+          include: { lessons: { where: { isPublished: true }, orderBy: { sortOrder: 'asc' }, include: { details: { select: { videoUrl: true, videoUrlVi: true, videoUrlEn: true, videoUrlYt: true, defaultVideoTrack: true } } } } },
           orderBy: { sortOrder: 'asc' },
         },
         reviews: { where: { isApproved: true }, take: 10, orderBy: { createdAt: 'desc' } },
@@ -2215,7 +2220,8 @@ router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiRespons
               slug: lesson.slug,
               description: lesson.description,
               lessonType: lesson.lessonType,
-              videoDurationSeconds: lesson.videoDurationSeconds,
+              videoDurationSeconds: giayTin(lesson),
+              coVideo: coVideo(lesson),
               thumbnailUrl: lesson.thumbnailUrl,
               isFreePreview: lesson.isFreePreview,
               sortOrder: lesson.sortOrder,
@@ -2234,7 +2240,8 @@ router.get('/:id/curriculum', optionalAuth, async (req, res: Response<ApiRespons
             slug: lesson.slug,
             description: lesson.description,
             lessonType: lesson.lessonType,
-            videoDurationSeconds: lesson.videoDurationSeconds,
+            videoDurationSeconds: giayTin(lesson),
+            coVideo: coVideo(lesson),
             thumbnailUrl: lesson.thumbnailUrl,
             isFreePreview: lesson.isFreePreview,
             sortOrder: lesson.sortOrder,

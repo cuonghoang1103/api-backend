@@ -536,7 +536,7 @@ export default {
   course: {
     courseCode: 'HMO102',
     slug: 'hmo102-introduction-to-tourism-amp-hospitality-industry',
-    title: 'Introduction to Tourism &amp; Hospitality industry',
+    title: 'Introduction to Tourism & Hospitality industry',
     level: 'BEGINNER',
     language: 'Vietnamese',
     status: 'PUBLISHED',

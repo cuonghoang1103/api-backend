@@ -110,4 +110,27 @@ describe('GET /courses/chuong-trinh (HTTP + DB thật)', { skip: !RUN }, () => {
     assert.equal(b.isEnrolled, false);
     assert.equal(b.progress, null);
   });
+
+  it('thời lượng: bài nào có video mà chưa biết dài bao nhiêu ⇒ khoá trả 0, không trả tổng sai (WEB-30)', async () => {
+    const c = await mk('video', { loTrinhKy: 3, loTrinhThuTu: 1, totalDurationSeconds: 43200 });
+    const sec = await prisma.courseSection.create({ data: { courseId: c.id, title: 's' } });
+    const bai = async (slug: string, giay: number, details?: Record<string, string>) => prisma.lesson.create({
+      data: { sectionId: sec.id, title: slug, slug: `${tag}-${slug}`, isPublished: true, videoDurationSeconds: giay, ...(details ? { details: { create: details } } : {}) },
+    });
+    await bai('doc', 0);
+    await bai('v1', 600, { videoUrlVi: 'https://r2.example/1.mp4' });
+    const v2 = await bai('v2', 0, { videoUrlVi: 'https://r2.example/2.mp4' });
+    const lay = async () => {
+      const r = (await (await fetch(`${base}/api/v1/courses/chuong-trinh`)).json()) as any;
+      return r.data.nam.flatMap((n: any) => n.ky).flatMap((k: any) => k.mon).find((m: any) => m.id === c.id).totalDurationSeconds;
+    };
+    assert.equal(await lay(), 0);
+    const ct = (await (await fetch(`${base}/api/v1/courses/${c.slug}?gon=1`)).json()) as any;
+    assert.deepEqual(ct.data.sections[0].lessons.map((l: any) => l.coVideo), [false, true, true]);
+    assert.equal(ct.data.totalDurationSeconds, 0);
+    assert.equal(ct.data.baoGom.giayVideo, 0);
+    assert.equal(ct.data.baoGom.soBaiVideo, 2);
+    await prisma.lesson.update({ where: { id: v2.id }, data: { videoDurationSeconds: 300 } });
+    assert.equal(await lay(), 900);
+  });
 });

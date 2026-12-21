@@ -29,7 +29,7 @@ const vungCua = (l: LuotTroLy): VungSua | null => {
 };
 import { ChipGoiYUi04, DauBuoc, GioTin, IconTl, KhoiDangLam, TheKetQua, useUi04 } from './troLyUi04';
 import { DanhSachPhienBan, IconPb, NutSoSanh, type QuayVe } from './PhienBanTroLy';
-import { boPhienBanDaXoa, gioPhienBan, khoaQuayVe, lenhQuayVe, luuPhienBanLuot } from './phienBanDung';
+import { boPhienBanDaXoa, cauTruocQuayVe, gioPhienBan, khoaQuayVe, lenhQuayVe, luuPhienBanLuot, luuTruocQuayVe, moTaTrangThai } from './phienBanDung';
 import { theoDoiCua } from './phienBanTay';
 import { SU_KIEN_PB_MOI } from './useSuaTayPhienBan';
 
@@ -174,15 +174,19 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     }
   };
   /** L4b: quay về một phiên bản = MỘT lệnh quayVePhienBan (⌘Z được); không xoá phiên bản nào. */
-  const quayVePb: QuayVe = (pb) => {
+  const quayVePb: QuayVe = (pb, ben = 'sau') => {
     if (dang) return 'Trợ lý đang làm — đợi xong hoặc bấm Dừng rồi quay về.';
-    // PBTAY: còn sửa tay chưa lưu ⇒ tự lưu chúng trước (bộ theo dõi của trình dựng), rồi mốc mới = bản vừa quay về.
-    const lam = () => thucHien(lenhQuayVe(pb), khoaQuayVe(pb.id)).loi ?? null;
+    // PBTRUOC 21/12: LUÔN lưu trạng thái hiện tại thành phiên bản "Trước khi quay về" (bộ theo dõi sửa tay của trình dựng;
+    // không có thì gọi thẳng máy), rồi MỘT lệnh quayVePhienBan tới bên đã chọn (⌘Z được), không xoá phiên bản nào.
+    const lam = () => thucHien(lenhQuayVe(pb, ben), khoaQuayVe(pb.id)).loi ?? null;
+    const cauTruoc = cauTruocQuayVe(pb, ben);
     const td = theoDoiCua(mucId);
-    const loi = td ? td.quayVe(lam) : lam();
+    if (!td) { const ht = lichSuDung()?.duAn() as DuAn | undefined; if (ht) void luuTruocQuayVe(mucId, ht, cauTruoc).then((l) => { if (l) them({ vai: 'tom-tat', chu: l }); }); }
+    const loi = td ? td.quayVe(lam, cauTruoc) : lam();
     if (loi) return loi;
     const cau = pb.cau.length > 60 ? `${pb.cau.slice(0, 59)}…` : pb.cau;
-    them({ vai: 'tom-tat', chu: `Đã quay về phiên bản ${gioPhienBan(pb.luc)}${cau ? ` (“${cau}”)` : ''}. ⌘Z để trở lại bản trước đó.` });
+    them({ vai: 'tom-tat', chu: `Đã quay về bản ${ben === 'truoc' ? 'TRƯỚC' : 'SAU'} của phiên bản ${gioPhienBan(pb.luc)}${cau ? ` (“${cau}”)` : ''} — ${moTaTrangThai(ben === 'truoc' ? pb.truoc : pb.sau)}. ⌘Z để trở lại bản trước đó.` });
+    datLamMoiPb((x) => x + 1);
     return null;
   };
   /** Dừng THẬT: lượt AI ⇒ huỷ claude -p / CuongMini của phiên; công thức chạy thẳng ⇒ bỏ các bước còn lại. */

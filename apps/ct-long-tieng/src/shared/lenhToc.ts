@@ -21,8 +21,14 @@ export interface LenhChayNguoc { loai: 'chayNguoc'; id?: string; tu?: number; de
 type KQ = { duAn: DuAn; loi?: string; idMoi?: string };
 type ApDung = (d: DuAn, l: never) => KQ;
 
-/** Dời mọi thứ theo thời gian dựng qua hàm f (T cũ ⇒ T mới). Âm thanh phụ giữ độ dài (nhạc không bị kéo giãn). */
-function doiThoiGian(d: DuAn, f: (T: number) => number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia'> {
+/**
+ * Dời mọi thứ theo thời gian dựng qua hàm f (T cũ ⇒ T mới). Âm thanh phụ + video phủ giữ độ dài (nhạc / B-roll không bị
+ * kéo giãn, chỉ dời điểm bắt đầu). KHÔNG BAO GIỜ bỏ lớp nào (P0 21/12: đổi tốc độ 1× → 1,8× → 1× từng mất 5/17 lớp).
+ * Dự án tắt liên kết (`lienKet === false`) ⇒ lớp phủ / video phủ / âm thanh phụ / mốc đứng yên ở giây dựng cũ.
+ */
+function doiThoiGian(d: DuAn, f: (T: number) => number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia' | 'videoPhu'> {
+  if (d.lienKet === false) return { lop: d.lop, amPhu: d.amPhu, danhDau: d.danhDau, anhBia: d.anhBia, videoPhu: d.videoPhu };
+  const videoPhu = d.videoPhu.map((v) => { const a = f(v.batDau); return a === v.batDau ? v : { ...v, batDau: tron(Math.max(0, a)) }; });
   const lop = d.lop.map((l) => {
     const a = f(l.batDau);
     const b = Math.max(a + 0.1, f(l.ketThuc));
@@ -33,7 +39,7 @@ function doiThoiGian(d: DuAn, f: (T: number) => number): Pick<DuAn, 'lop' | 'amP
     return a === m.batDau ? m : { ...m, batDau: tron(a), ketThuc: tron(a + (m.ketThuc - m.batDau)) };
   });
   const danhDau = d.danhDau.map((x) => { const t = f(x.t); return t === x.t ? x : { ...x, t: tron(t) }; });
-  return { lop, amPhu, danhDau, anhBia: { ...d.anhBia, t: tron(f(d.anhBia.t)) } };
+  return { lop, amPhu, danhDau, anhBia: { ...d.anhBia, t: tron(f(d.anhBia.t)) }, videoPhu };
 }
 
 /** Thay clip `cu` (vị trí i) bằng `moi` cùng khúc nguồn, khác tốc độ — dời mốc trong clip theo nội dung, phía sau dồn theo. */
@@ -75,8 +81,9 @@ export function apTocDo(d: DuAn, L: LenhTocDo): KQ {
 }
 
 /** Lớp đang hiện ở T (bắt đầu trước, kết thúc sau) kéo dài thêm `dai`; thứ bắt đầu từ T trở đi lùi `dai`. */
-function chenDoanDung(d: DuAn, T: number, dai: number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia'> {
+function chenDoanDung(d: DuAn, T: number, dai: number): Pick<DuAn, 'lop' | 'amPhu' | 'danhDau' | 'anhBia' | 'videoPhu'> {
   const r = doiThoiGian(d, (x) => (x >= T - 1e-6 ? x + dai : x));
+  if (d.lienKet === false) return r;
   r.lop = r.lop.map((l, k) => (d.lop[k].batDau < T - 1e-6 && d.lop[k].ketThuc > T + 1e-6 ? { ...l, ketThuc: tron(d.lop[k].ketThuc + dai) } : l));
   return r;
 }

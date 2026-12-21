@@ -24,6 +24,7 @@ import { useSuaTayPhienBan } from './useSuaTayPhienBan';
 import { useDuckingTuDong } from './duckingTuDongDung';
 import { docSrt } from '../../shared/srt';
 import { dinhDangThoiLuong } from '../../shared/tenTep';
+import { dangKyDuAnMo } from '../duAnDangMo';
 import type { MoPhat } from '../App';
 import { Icon } from '../Hinh';
 import { BangCongCu, type TabCongCu } from './BangCongCu';
@@ -265,11 +266,14 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
     if (!cu) return { duAn: null as unknown as DuAn, loi: 'Dự án chưa nạp xong.' };
     const r = thucHienLenh(cu, lenh, thoiLuong || Infinity, khoaGop, performance.now());
     if (r.kq.loi) baoToast(r.kq.loi);
-    else { demLenhLuot(khoaGop); suaTay.current?.ghiLenh(khoaGop, performance.now()); } // L4b lượt AI · PBTAY sửa tay
+    else { if (r.kq.canhBao) baoToast(r.kq.canhBao); demLenhLuot(khoaGop); suaTay.current?.ghiLenh(khoaGop, performance.now()); } // L4b lượt AI · PBTAY sửa tay
     lsRef.current = r.ls;
     datLs(r.ls);
     return r.kq;
   }, [thoiLuong, baoToast]);
+
+  // P0 21/12: đăng ký bản đang mở ⇒ màn "Xem bản gốc" của cùng mục chạy lệnh (đoạn con, sao, mốc) qua đây, không ghi đè đĩa.
+  useEffect(() => dangKyDuAnMo({ mucId, lay: () => lsRef.current?.hienTai ?? null, chay: (l, k) => thucHien(l, k ?? null) }), [mucId, thucHien]);
 
   const hoanTacF = useCallback(() => { if (lsRef.current) { const x = hoanTac(lsRef.current); lsRef.current = x; datLs(x); } }, []);
   const lamLaiF = useCallback(() => { if (lsRef.current) { const x = lamLai(lsRef.current); lsRef.current = x; datLs(x); } }, []);
@@ -645,6 +649,12 @@ export function TrinhDung({ mucId, baoToast, moPhat, dong }: {
             Proxy {dungProxy ? 'bật' : 'tắt'}{tlHien?.tienDoProxy != null ? ` · đang tạo ${tlHien.tienDoProxy}%` : ''}
           </button>
         )}
+        {/* 21/12 (LOPTOC): công tắc cho lệnh datLienKet — câu cảnh báo khi cắt mất lớp nhắc tới nó. */}
+        <button
+          className="nut trong nho" aria-pressed={duAn.lienKet !== false}
+          data-goi-y={duAn.lienKet === false ? 'Lớp phủ, video phủ, mốc đang ĐỨNG YÊN khi cắt / chèn / đổi tốc độ — bấm để cho đi theo clip' : 'Lớp phủ, video phủ, mốc đi theo clip khi cắt / chèn / đổi tốc độ — bấm để giữ chúng đứng yên'}
+          onClick={() => { const bat = duAn.lienKet === false; const r = thucHien({ loai: 'datLienKet', bat }); baoToast(r.loi ?? (bat ? 'Liên kết lớp: BẬT — lớp đi theo clip khi cắt / chèn.' : 'Liên kết lớp: TẮT — lớp đứng yên khi cắt / chèn. ⌘Z để hoàn tác.')); }}
+        >{Icon.link(12)} Liên kết lớp {duAn.lienKet === false ? 'tắt' : 'bật'}</button>
         <button className="nut nho" onClick={() => moPhat({ mucId })}>{Icon.phat(12)} Xem bản gốc</button>
         <button className="nut nho" onClick={() => { video.current?.pause(); datMoTuDung(true); }} data-goi-y="Gọi công cụ dung-video trên máy: cắt lặng, phụ đề Whisper, intro/outro, xuất dọc + ngang">{Icon.dungPhim(14)} Tự dựng</button>
         <NutDongBo mucId={mucId} duAn={duAn} m={m} mucs={mucs} tenNguon={tenNguon} thucHien={thucHien} baoToast={baoToast} viTriNguon={() => (clipHien ? { nguon: clipHien.nguon, t: video.current?.currentTime ?? clipHien.a } : null)} dungPhat={() => video.current?.pause()} />

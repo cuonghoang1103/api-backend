@@ -3280,3 +3280,15 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa (nhánh `ui/nen-tang-2112`):** Toaster theo `html.theme-dark` bằng MutationObserver, bỏ richColors; `styles/ui-v3.css` vẽ toast theo token (nền surface, viền, icon mang màu trạng thái) dưới ui-v2. MENU_HUE + bảng `TONE` mới (navTree) đều ≥ 3:1 trên nền trắng, theme tối nâng sáng bằng `color-mix(… 64%, #fff)`.
 - **Ảnh hưởng:** chỉ giao diện; người dùng `?ui=v1` giữ toast nền tối như cũ.
 - **Bài học:** màu chọn cho một theme phải đo tương phản ở CẢ hai theme; thành phần gốc nằm ngoài ThemeProvider thì đọc lớp trên `<html>`, đừng cứng giá trị.
+### 21/12/2026 — App CT Lồng Tiếng (Dựng › Phụ đề) — câu sửa chưa lưu vẫn bị xuất câu cũ, không cảnh báo (PHUDECHUALUU2112)
+- **Triệu chứng:** sửa chữ một câu phụ đề nhưng chưa bấm "Lưu N câu đã sửa" (nút nằm dưới đáy danh sách dài) ⇒ preview và bản xuất vẫn dùng câu cũ, hộp Xuất không nhắc gì (người dùng thử trên dự án YouTube 3 clip/59,2 s).
+- **Nguyên nhân:** `src/renderer/dung/PhuDeNangCao.tsx › SuaCau` giữ bản nháp trong state cục bộ của danh sách; `HopXuat.tsx` không biết có nháp nên xuất thẳng tệp `.srt` đã lưu.
+- **Cách sửa (nhánh `ctlt/ai-thu-2112`, CHƯA build/chạy trong app — chờ duyệt):** kho nháp chung `dung/phuDeChuaLuu.ts` (+4 test đơn vị); thanh Lưu dính đầu danh sách + dòng "● N câu CHƯA LƯU"; hộp Xuất hỏi "Lưu rồi xuất / Xuất bản đã lưu / Huỷ", lưu xong chờ phụ đề mới nạp lại rồi mới xuất (quá 5 s ⇒ báo lỗi, không xuất câu cũ). Không tự lưu âm thầm.
+- **Ảnh hưởng:** mọi người sửa phụ đề rồi xuất; không mất dữ liệu (tệp `.srt` chỉ đổi khi bấm Lưu). Xuất tự động của Trợ lý KHÔNG bị chặn bởi hộp hỏi (giới hạn còn lại).
+- **Bài học:** trạng thái "đã sửa nhưng chưa lưu" phải nhìn thấy được ở MỌI chỗ tiêu thụ dữ liệu đó (preview, xuất), không chỉ ở ô đang sửa.
+### 21/12/2026 — App CT Lồng Tiếng (Làm sạch tiếng) — "Dò + học ồn" khử ồn gần như không tác dụng khi ồn to hơn −50 dBFS (AFFTDNNF2112)
+- **Triệu chứng:** A/B trên nguồn tự dựng ồn hồng SNR 10 dB: nền trong khoảng lặng chỉ giảm ~2 dB (−30,2 → −32,3 dBFS, đo độc lập); SNR 20 dB giảm nhiều hơn chỉ nhờ cổng phổ khử vang chứ không nhờ khử ồn.
+- **Nguyên nhân:** `src/shared/lamSachThu.ts › chuoiLamSach` dựng `afftdn=nt=c:bn=<15 dải>:nr=..:rf=-80` mà không đặt `nf`; `bn` của afftdn là HÌNH phổ tương đối quanh sàn `nf` (mặc định −50 dBFS) ⇒ ồn −30 dBFS bị coi là "lời". Đo bằng ffmpeg: cùng chuỗi + `nf=<sàn đo>` ⇒ −30,2 → −39,5 dBFS (SNR10), −40,2 → −49,5 (SNR20); nr 18 hay 28 gần như không khác.
+- **Cách sửa (nhánh `ctlt/ai-thu-2112`, CHƯA build/chạy trong app — chờ duyệt):** thêm `:nf=<nenDb kẹp −80…−20>` khi có hồ sơ + sàn đo; test đơn vị mới trong `lamSachThu.test.ts` (chưa chạy).
+- **Ảnh hưởng:** mọi dự án bật khử ồn có hồ sơ học từ đoạn lặng; dự án cũ đã lưu cấu hình sẽ khử mạnh hơn sau bản sửa (cần cân nhắc khi phát hành). Nguồn sạch không bị ảnh hưởng (không có hồ sơ ⇒ nhánh `nf=…:tn=1` cũ).
+- **Bài học:** tham số bộ lọc ffmpeg phải kiểm bằng tín hiệu có SNR biết trước và đo ở khoảng lặng, không tin con số "đã áp dụng" hay bộ đo nội bộ của chính app.

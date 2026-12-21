@@ -39,6 +39,11 @@ describe('chuoiLamSach', () => {
     expect(s).toContain(`atrim=start_sample=${TRE_AFFTDN}`);
     expect(s.endsWith('apad=whole_dur=12.5')).toBe(true);
   });
+  it('có hồ sơ + sàn đo ⇒ đặt nf = sàn (bn là hình phổ tương đối quanh nf); sàn ngoài dải afftdn ⇒ kẹp −80…−20', () => {
+    expect(chuoiLamSach(bat({ hoSo: HO_SO, nenDb: -30.8 }), 5)).toMatch(/afftdn=nt=c:bn=[-\d.|]+:nr=18:rf=-80:nf=-30\.8,/);
+    expect(chuoiLamSach(bat({ hoSo: HO_SO, nenDb: -12 }), 5)).toContain(':rf=-80:nf=-20,');
+    expect(chuoiLamSach(bat({ hoSo: HO_SO, nenDb: -95 }), 5)).toContain(':rf=-80:nf=-80,');
+  });
   it('không có hồ sơ ⇒ afftdn bám ồn theo sàn đo được', () => {
     expect(chuoiLamSach(bat({ nenDb: -52 }), 5)).toContain('afftdn=nr=18:nf=-49:tn=1');
   });

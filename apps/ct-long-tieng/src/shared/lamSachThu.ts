@@ -143,8 +143,11 @@ export function chuoiLamSach(c: LamSachThu, tong: number): string | null {
   let xen = false;
   if (c.khuOn.bat) {
     const nr = NR_KHU_ON[c.khuOn.muc];
+    // Hồ sơ `bn` của afftdn là HÌNH phổ tương đối quanh sàn `nf` (mặc định −50 dBFS), không phải mức tuyệt đối: thiếu `nf` thì
+    // ồn to hơn −50 gần như không bị gỡ (đo 21/12: hồng SNR 10 dB, nền −30 ⇒ chỉ −2 dB với mọi nr 18/28; thêm nf = sàn đo ⇒ −9 dB).
+    const nfHoSo = c.nenDb !== undefined && Number.isFinite(c.nenDb) ? `:nf=${f2(Math.max(-80, Math.min(-20, c.nenDb)))}` : '';
     const dn = c.hoSo?.length === 15
-      ? `afftdn=nt=c:bn=${c.hoSo.map(f2).join('|')}:nr=${nr}:rf=-80`
+      ? `afftdn=nt=c:bn=${c.hoSo.map(f2).join('|')}:nr=${nr}:rf=-80${nfHoSo}`
       : `afftdn=nr=${nr}:nf=${f2(Math.max(-80, Math.min(-20, (c.nenDb ?? -50) + 3)))}:tn=1`;
     // Lọc ầm dưới 60 Hz trước: ồn quạt/điều hoà dồn ở dải thấp, afftdn không gỡ được phần dưới dải đầu (~80 Hz).
     f.push('highpass=f=60', dn, `atrim=start_sample=${TRE_AFFTDN}`, 'asetpts=PTS-STARTPTS');

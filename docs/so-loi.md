@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — App CT Lồng Tiếng (máy nhắc chữ) — bấm "Mở cửa sổ nhắc" báo đang mở nhưng người thử không thấy cửa sổ (NHACCHU2112)
+- **Triệu chứng:** GPT thử 0.4.8: bảng điều khiển báo "cửa sổ nhắc đang mở sát camera", bấm đưa lên + chạy nhưng màn hình quan sát không có cửa sổ nào.
+- **Nguyên nhân:** `src/main/nhacChu.ts › moNhacChu` cố ý `setContentProtection(true)` (≈ dòng 210 cũ) ⇒ macOS loại cửa sổ khỏi MỌI ảnh chụp / ghi / chia sẻ màn hình — người thử quan sát bằng ảnh chụp nên không bao giờ thấy; thêm nữa cửa sổ luôn mở ở màn hình TÍCH HỢP (có camera) kể cả khi người dùng đang nhìn màn hình ngoài; UI không nói điều nào trong hai điều đó.
+- **Cách sửa:** trạng thái có `cua` (màn hình nào, toạ độ, sát camera, ẩn khỏi chụp) + `moTaViTriCua` nói rõ bằng lời; nút "Đưa về màn hình này" (màn hình có con trỏ) và "Nháy để tìm"; công tắc mới "Ẩn khỏi ảnh chụp / ghi màn hình" (`anKhoiChup`, mặc định BẬT = hành vi cũ; tệp cài đặt cũ thiếu trường vẫn bật). Test `shared/nhacChu.test.ts`; kiểm trong app thử: mở → trạng thái báo đúng màn hình tích hợp, tắt/bật ẩn có hiệu lực, đóng ⇒ `cua: null`.
+- **Ảnh hưởng:** chỉ máy nhắc chữ; người dùng cũ không đổi hành vi (vẫn ẩn khỏi bản ghi).
+- **Bài học:** tính năng "vô hình có chủ đích" phải tự nói ra là nó vô hình — không thì người thử (và người dùng nhiều màn hình) sẽ báo là hỏng.
+
 ### 21/12/2026 — App CT Lồng Tiếng (dựng) — chỉ báo thời gian kẹt ở mốc cũ: hình vẫn phát/tua nhưng đồng hồ đứng (KETDAU2112)
 - **Triệu chứng:** GPT thử 0.4.8 (Multicam, sau hoàn tác Hero): ở cuối 16,3 s bấm phát ⇒ hình chạy lại từ đầu nhưng chỉ báo vẫn 16,3; dừng, tua 2 s ⇒ hình đổi, chỉ báo vẫn cuối; mở lại dự án mới hết. Tái hiện chắc chắn ở bản thử: tách tại 4,9 s → tua tới 10 s (clip 2) → ⌘Z ⇒ chỉ báo đứng 0:10.0 mãi, nút "Lùi 1 s" còn nhảy video về 9 s (tính từ mốc kẹt).
 - **Nguyên nhân:** `src/renderer/dung/TrinhDung.tsx › denClip` (≈ dòng 340) so "cùng tệp" với `chuoi[iClipRef.current]` của chuỗi MỚI; sau hoàn tác iClipRef = 1 mà chuỗi chỉ còn 1 clip ⇒ undefined ⇒ coi là khác tệp ⇒ đặt `viTriCho` chờ loadedmetadata, nhưng src không đổi nên sự kiện không bao giờ tới ⇒ `sangDung`/vòng phát luôn trả mốc chờ cũ. Speed ramp không phải thủ phạm.

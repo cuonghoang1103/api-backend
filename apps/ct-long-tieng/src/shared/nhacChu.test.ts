@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   bamGiong, boMarkdown, cauCuaViTri, chiaCau, chuanHoaCaiDatNhacChu, chuanTu, docKichBan, giongTu, ngonNguCua, tachTuChuan,
-  themGanDay, tuChuanCua, type TrangThaiBam,
+  moTaViTriCua, themGanDay, tuChuanCua, type TrangThaiBam,
 } from './nhacChu';
 
 const KB_EN = `Hi everyone, welcome back to the channel. Today we are going to learn how Docker containers work.
@@ -165,5 +165,25 @@ describe('cài đặt + gần đây', () => {
     expect(ds.length).toBe(12);
     expect(ds[0].id).toBe('moi');
     expect(ds.filter((x) => x.chu === 'chữ 5').length).toBe(1);
+  });
+});
+
+describe('NHACCHU2112 — báo rõ cửa sổ nhắc ở đâu, vì sao ảnh chụp không thấy', () => {
+  const v = { manHinh: 'màn hình tích hợp (có camera)', tichHop: true, soManHinh: 2, x: 100, y: 25, rong: 760, cao: 230, satCamera: true, anKhoiChup: true };
+  it('nói tên màn hình, gợi ý khi nhiều màn hình, nói rõ ẩn khỏi ảnh chụp', () => {
+    const m = moTaViTriCua(v);
+    expect(m).toMatch(/mép trên, giữa màn hình tích hợp/);
+    expect(m).toMatch(/2 màn hình/);
+    expect(m).toMatch(/ảnh chụp màn hình sẽ KHÔNG có nó/);
+    expect(moTaViTriCua({ ...v, soManHinh: 1, anKhoiChup: false })).not.toMatch(/màn hình —/);
+    expect(moTaViTriCua({ ...v, anKhoiChup: false })).toMatch(/đang HIỆN trong ảnh chụp/);
+    expect(moTaViTriCua(null)).toMatch(/đang đóng/);
+  });
+  it('cài đặt mới anKhoiChup: mặc định bật, tệp cũ thiếu trường vẫn bật, đổi được', () => {
+    expect(chuanHoaCaiDatNhacChu({}).anKhoiChup).toBe(true);
+    const cu = { ...chuanHoaCaiDatNhacChu({}) } as Record<string, unknown>;
+    delete cu.anKhoiChup;
+    expect(chuanHoaCaiDatNhacChu({ tocDo: 150 }, cu as never).anKhoiChup).toBe(true);
+    expect(chuanHoaCaiDatNhacChu({ anKhoiChup: false }).anKhoiChup).toBe(false);
   });
 });

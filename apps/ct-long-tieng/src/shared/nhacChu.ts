@@ -33,10 +33,15 @@ export interface CaiDatNhacChu {
   /** Nghe mic, đẩy vị trí theo chỗ đang đọc (cần Whisper trên máy). */
   bamGiong: boolean;
   ngonNgu: NgonNguNhacChu;
+  /**
+   * NHACCHU2112: ẩn cửa sổ nhắc khỏi ảnh chụp / ghi / chia sẻ màn hình (mặc định bật — khán giả không thấy kịch bản).
+   * Tắt khi cần kiểm thử bằng ảnh chụp màn hình hoặc hướng dẫn người khác qua chia sẻ màn hình.
+   */
+  anKhoiChup: boolean;
 }
 
 export const CAI_DAT_NHAC_CHU_MAC_DINH: CaiDatNhacChu = {
-  cheDo: 'cuon', tocDo: 140, coChu: 40, rong: 760, cao: 230, tuongPhan: 'cao', latGuong: false, bamGiong: true, ngonNgu: 'tu-nhan',
+  cheDo: 'cuon', tocDo: 140, coChu: 40, rong: 760, cao: 230, tuongPhan: 'cao', latGuong: false, bamGiong: true, ngonNgu: 'tu-nhan', anKhoiChup: true,
 };
 
 export const GIOI_HAN = { tocDo: [40, 320], coChu: [18, 120], rong: [360, 1800], cao: [120, 900] } as const;
@@ -91,12 +96,38 @@ export interface TrangThaiNhacChu {
   /** Mốc câu kể từ lần `datLaiMoc` cuối. */
   moc: MocCau[];
   mocTu: number;
+  /** NHACCHU2112: cửa sổ nhắc đang nằm ở đâu (null = đóng) — để bảng điều khiển nói rõ chỗ tìm. */
+  cua?: ViTriCuaNhacChu | null;
+}
+
+export interface ViTriCuaNhacChu {
+  /** Tên màn hình chứa cửa sổ ("màn hình tích hợp (có camera)" / tên màn ngoài). */
+  manHinh: string;
+  tichHop: boolean;
+  soManHinh: number;
+  x: number; y: number; rong: number; cao: number;
+  /** Cửa sổ đang dính mép trên giữa màn hình có camera. */
+  satCamera: boolean;
+  anKhoiChup: boolean;
+}
+
+/** NHACCHU2112: câu giải thích cho người dùng "cửa sổ nhắc ở đâu, vì sao có thể không thấy". */
+export function moTaViTriCua(v: ViTriCuaNhacChu | null | undefined): string {
+  if (!v) return 'Cửa sổ nhắc đang đóng.';
+  const cho = v.satCamera ? `mép trên, giữa ${v.manHinh}` : `${v.manHinh} (chỗ bạn đã kéo tới)`;
+  const nhieu = v.soManHinh > 1 ? ` Máy đang có ${v.soManHinh} màn hình — không thấy thì bấm "Đưa về màn hình này" (đưa tới màn hình đang có con trỏ chuột).` : '';
+  const chup = v.anKhoiChup
+    ? ' Cửa sổ được ẩn khỏi ảnh chụp / ghi / chia sẻ màn hình (để khán giả không thấy kịch bản) — ảnh chụp màn hình sẽ KHÔNG có nó dù mắt vẫn thấy.'
+    : ' Cửa sổ đang HIỆN trong ảnh chụp / ghi màn hình (đã tắt ẩn).';
+  return `Cửa sổ nhắc đang mở ở ${cho}.${nhieu}${chup}`;
 }
 
 export type LenhNhacChu =
   | { loai: 'chay' } | { loai: 'dung' } | { loai: 'chayDung' }
   | { loai: 'cau'; cau: number } | { loai: 'toi' } | { loai: 'lui' }
-  | { loai: 'tocDo'; delta: number } | { loai: 'datLaiMoc' } | { loai: 'satCamera' };
+  | { loai: 'tocDo'; delta: number } | { loai: 'datLaiMoc' } | { loai: 'satCamera' }
+  /** NHACCHU2112 (chỉ main xử lý): đưa cửa sổ tới màn hình có con trỏ / nháy để tìm. */
+  | { loai: 'veManHinhNay' } | { loai: 'timCua' };
 
 // ── Chuẩn hoá ────────────────────────────────────────────────────────────────
 
@@ -115,6 +146,7 @@ export function chuanHoaCaiDatNhacChu(v: unknown, cu: CaiDatNhacChu = CAI_DAT_NH
     latGuong: typeof o.latGuong === 'boolean' ? o.latGuong : cu.latGuong,
     bamGiong: typeof o.bamGiong === 'boolean' ? o.bamGiong : cu.bamGiong,
     ngonNgu: o.ngonNgu === 'en' || o.ngonNgu === 'vi' || o.ngonNgu === 'tu-nhan' ? o.ngonNgu : cu.ngonNgu,
+    anKhoiChup: typeof o.anKhoiChup === 'boolean' ? o.anKhoiChup : cu.anKhoiChup ?? true,
   };
 }
 

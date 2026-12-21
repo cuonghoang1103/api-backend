@@ -14,7 +14,7 @@ import { randomUUID } from 'node:crypto';
 import { KENH } from '../shared/ipc';
 import {
   CAI_DAT_NHAC_CHU_MAC_DINH, chuanHoaCaiDatNhacChu, chuanHoaChuKichBan, docKichBan, goiYQuanh, themGanDay, tieuDeTuChu,
-  type CaiDatNhacChu, type KichBanDoc, type KichBanLuu, type LenhNhacChu, type MocCau, type TrangThaiNhacChu,
+  type CaiDatNhacChu, type KichBanDoc, type KichBanLuu, type LenhNhacChu, type MocCau, type TrangThaiNhacChu, type ViTriCuaNhacChu,
 } from '../shared/nhacChu';
 import { NgheTrucTiep } from './ngheNhacChu';
 
@@ -98,7 +98,53 @@ export function trangThaiNhacChu(): TrangThaiNhacChu {
     ganDay: luu.ganDay.map((x) => ({ id: x.id, tieuDe: x.tieuDe, luc: x.luc, soCau: x.id === k?.id && kbDoc ? kbDoc.cau.length : docKichBan(x.chu).cau.length, dau: x.chu.slice(0, 140) })),
     moc,
     mocTu,
+    cua: viTriCua(),
   };
+}
+
+/** NHACCHU2112: cửa sổ nhắc đang ở màn hình nào (để bảng điều khiển nói rõ chỗ tìm). */
+function viTriCua(): ViTriCuaNhacChu | null {
+  if (!cua || cua.isDestroyed()) return null;
+  const b = cua.getBounds();
+  const ds = screen.getAllDisplays();
+  const d = screen.getDisplayMatching(b);
+  const sat = khungSatCamera({ ...luu.caiDat, rong: b.width, cao: b.height });
+  const ten = d.internal ? 'màn hình tích hợp (có camera)' : (d.label ? `màn hình "${d.label}"` : 'màn hình ngoài');
+  return {
+    manHinh: ten, tichHop: !!d.internal, soManHinh: ds.length, x: b.x, y: b.y, rong: b.width, cao: b.height,
+    satCamera: Math.abs(b.x - sat.x) < 8 && Math.abs(b.y - sat.y) < 8, anKhoiChup: luu.caiDat.anKhoiChup,
+  };
+}
+
+/** NHACCHU2112: đưa cửa sổ nhắc lên mép trên giữa màn hình đang có con trỏ chuột (người dùng vừa bấm nút ở đó). */
+function veManHinhNay(): void {
+  if (!cua || cua.isDestroyed()) return;
+  const wa = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
+  const b = cua.getBounds();
+  const rong = Math.min(b.width, wa.width);
+  const r = { x: Math.round(wa.x + (wa.width - rong) / 2), y: wa.y, width: rong, height: Math.min(b.height, wa.height) };
+  const sat = khungSatCamera({ ...luu.caiDat, rong: r.width, cao: r.height });
+  luu = { ...luu, viTriCua: Math.abs(r.x - sat.x) < 8 && Math.abs(r.y - sat.y) < 8 ? null : { x: r.x, y: r.y } };
+  ghiLuu();
+  datKhung(r);
+  cua.showInactive();
+  cua.moveTop();
+}
+
+/** NHACCHU2112: nháy cửa sổ 3 lần để mắt tìm ra (bỏ qua khi app thử ẩn cửa sổ — độ mờ 0). */
+function nhayCua(): void {
+  const w = cua;
+  if (!w || w.isDestroyed()) return;
+  w.showInactive();
+  w.moveTop();
+  if (w.getOpacity() === 0) return;
+  let i = 0;
+  const h = setInterval(() => {
+    if (w.isDestroyed()) { clearInterval(h); return; }
+    i += 1;
+    w.setOpacity(i % 2 ? 0.25 : 1);
+    if (i >= 6) { clearInterval(h); w.setOpacity(1); }
+  }, 200);
 }
 
 let henBao: NodeJS.Timeout | null = null;
@@ -150,7 +196,7 @@ function datKhung(r: Electron.Rectangle): void {
 export async function moNhacChu(): Promise<{ ok: boolean; loi?: string }> {
   napLuu();
   if (!mt) return { ok: false, loi: 'Máy nhắc chữ chưa khởi tạo.' };
-  if (cua && !cua.isDestroyed()) { cua.showInactive(); return { ok: true }; }
+  if (cua && !cua.isDestroyed()) { cua.showInactive(); cua.moveTop(); baoDoi(); return { ok: true }; }
   const m = mt;
   const w = new BrowserWindow({
     ...khungCua(),
@@ -172,7 +218,7 @@ export async function moNhacChu(): Promise<{ ok: boolean; loi?: string }> {
   });
   cua = w;
   // Không lọt vào bản ghi / chia sẻ màn hình (macOS: NSWindowSharingNone; Windows: WDA_EXCLUDEFROMCAPTURE).
-  w.setContentProtection(true);
+  w.setContentProtection(luu.caiDat.anKhoiChup);
   // Trên cả ứng dụng toàn màn hình (Keynote, VS Code toàn màn hình) và mọi Space.
   w.setAlwaysOnTop(true, 'screen-saver');
   w.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
@@ -247,6 +293,7 @@ export function datCaiDatNhacChu(v: unknown): TrangThaiNhacChu {
   const moi = chuanHoaCaiDatNhacChu(v, cu);
   luu = { ...luu, caiDat: moi };
   ghiLuu();
+  if (cua && !cua.isDestroyed() && moi.anKhoiChup !== cu.anKhoiChup) cua.setContentProtection(moi.anKhoiChup);
   if (cua && !cua.isDestroyed() && (moi.rong !== cu.rong || moi.cao !== cu.cao)) {
     const b = cua.getBounds();
     // Đang dính sát camera ⇒ giữ giữa; đã kéo đi chỗ khác ⇒ giữ tâm cũ.
@@ -262,7 +309,9 @@ export async function lenhNhacChu(v: unknown): Promise<void> {
   const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
   const loai = o.loai;
   if (loai === 'datLaiMoc') { moc = [{ cau: cauHienTai, luc: Date.now() }]; mocTu = Date.now(); baoDoi(); return; }
-  if (loai === 'satCamera') { luu = { ...luu, viTriCua: null }; ghiLuu(); datKhung(khungSatCamera(luu.caiDat)); return; }
+  if (loai === 'satCamera') { luu = { ...luu, viTriCua: null }; ghiLuu(); datKhung(khungSatCamera(luu.caiDat)); baoDoi(); return; }
+  if (loai === 'veManHinhNay') { veManHinhNay(); baoDoi(); return; }
+  if (loai === 'timCua') { nhayCua(); return; }
   let l: LenhNhacChu | null = null;
   if (loai === 'chay' || loai === 'dung' || loai === 'chayDung' || loai === 'toi' || loai === 'lui') l = { loai };
   else if (loai === 'cau' && typeof o.cau === 'number' && Number.isFinite(o.cau)) l = { loai, cau: Math.max(0, Math.floor(o.cau)) };

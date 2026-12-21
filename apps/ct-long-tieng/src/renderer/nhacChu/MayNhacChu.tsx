@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { cau } from '../cauNoi';
 import { Icon } from '../Hinh';
-import { docKichBan, GIOI_HAN, thoiGianDoc, type CaiDatNhacChu, type TrangThaiNhacChu } from '../../shared/nhacChu';
+import { docKichBan, GIOI_HAN, moTaViTriCua, thoiGianDoc, type CaiDatNhacChu, type TrangThaiNhacChu } from '../../shared/nhacChu';
 import './nhacChu.css';
 
 const phutGiay = (g: number) => `${Math.floor(g / 60)}:${String(Math.round(g % 60)).padStart(2, '0')}`;
@@ -65,10 +65,19 @@ export function MayNhacChu({ onDong }: { onDong: () => void }) {
       <div className="hop nc-hop" role="dialog" aria-modal="true" aria-label="Máy nhắc chữ">
         <div className="bang-dau">
           <h2>Máy nhắc chữ</h2>
-          <span className="phu">{s.mo ? 'cửa sổ nhắc đang mở sát camera' : 'đọc kịch bản khi tự quay'}</span>
+          <span className="phu">{s.mo ? (s.cua ? `cửa sổ nhắc đang mở · ${s.cua.manHinh}` : 'cửa sổ nhắc đang mở') : 'đọc kịch bản khi tự quay'}</span>
           <span className="gian" />
           <button className="nut trong nho vuong" aria-label="Đóng" onClick={onDong}>{Icon.dong(14)}</button>
         </div>
+        {s.mo && (
+          <div className="nc-vi-tri" role="status">
+            <span>{moTaViTriCua(s.cua)}</span>
+            <span className="nc-hang">
+              <button className="nut nho" data-goi-y="Đưa cửa sổ nhắc lên mép trên giữa màn hình đang có con trỏ chuột" onClick={() => void cau().nhacChuLenh({ loai: 'veManHinhNay' })}>Đưa về màn hình này</button>
+              <button className="nut nho trong" data-goi-y="Nháy cửa sổ nhắc vài lần để dễ thấy" onClick={() => void cau().nhacChuLenh({ loai: 'timCua' })}>Nháy để tìm</button>
+            </span>
+          </div>
+        )}
         <div className="nc-giua">
           <div className="nc-trai">
             <div className="nc-hang">
@@ -146,7 +155,11 @@ export function MayNhacChu({ onDong }: { onDong: () => void }) {
                 </div>
               </div>
             )}
-            <div className="nc-ghi-chu">Phím trong cửa sổ nhắc: Space chạy/dừng · ↑↓ tốc độ · ←→ câu · +/− cỡ chữ · M gương · C chế độ · G bám giọng. Cửa sổ nhắc không lọt vào bản ghi màn hình.</div>
+            <div className="dong" style={{ padding: '4px 0', borderTop: 0 }}>
+              <div className="mo-ta"><b>Ẩn khỏi ảnh chụp / ghi màn hình</b><small>{c.anKhoiChup ? 'Bật: khán giả và ảnh chụp màn hình không thấy cửa sổ nhắc (mắt bạn vẫn thấy).' : 'Tắt: cửa sổ nhắc hiện trong ảnh chụp / ghi / chia sẻ màn hình.'}</small></div>
+              <button className="cong-tac" role="switch" aria-checked={c.anKhoiChup} aria-label="Ẩn khỏi ảnh chụp màn hình" onClick={() => dat({ anKhoiChup: !c.anKhoiChup })} />
+            </div>
+            <div className="nc-ghi-chu">Phím trong cửa sổ nhắc: Space chạy/dừng · ↑↓ tốc độ · ←→ câu · +/− cỡ chữ · M gương · C chế độ · G bám giọng.</div>
             {s.ganDay.length > 0 && (
               <div className="nc-o">
                 <label>Gần đây</label>

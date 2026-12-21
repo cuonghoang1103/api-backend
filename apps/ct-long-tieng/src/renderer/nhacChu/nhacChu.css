@@ -54,3 +54,6 @@
 .nc-hop .nc-gan-day { display: flex; flex-direction: column; gap: 2px; }
 .nc-hop .nc-gan-day > div { display: flex; align-items: center; gap: 4px; }
 .nc-hop .nc-gan-day > div > button:first-child { flex: 1; justify-content: flex-start; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* NHACCHU2112: cửa sổ nhắc ở đâu + vì sao ảnh chụp không thấy nó */
+.nc-hop .nc-vi-tri { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--nhan, #7c5cff) 12%, transparent); border: 1px solid color-mix(in srgb, var(--nhan, #7c5cff) 35%, transparent); font-size: var(--co-12, 12px); line-height: 1.45; }
+.nc-hop .nc-vi-tri > span:first-child { flex: 1 1 320px; }

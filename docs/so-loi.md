@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — CT Lồng Tiếng: "Qua đen" / "Chớp trắng" ở khung xem tối/sáng nhất ĐÚNG chỗ nối, bản xuất tối hẳn ở 20 % đầu cửa
+- **Triệu chứng:** đo từng khung quanh chỗ nối 11,0 s (cửa 1 s, nguồn tổng hợp): bản xuất đen hẳn từ 10,63 s rồi sáng dần tới 11,5 s. Khung xem là hình chữ V đối xứng, tối nhất ở 11,0 s. Lệch chuẩn hoá tới 0,73 (ở 10,63 s bản xuất 0, khung xem 0,73).
+- **Nguyên nhân:** `renderer/dung/xemHieuUng.ts › cssXemTruoc` dùng `brightness(1 − p)` / `brightness(1 + 2p)` tuyến tính theo khoảng cách tới chỗ nối. xfade `fadeblack`/`fadewhite` của ffmpeg (phase 0,2) có đường cong khác hẳn.
+- **Cách sửa:** `trongSuotChuyenMau(P)` = (1 − P)·ss(0,2;1;P) + P·(1 − ss(0,8;1;P)) (khớp ffmpeg-static ±3 mức, `chuyenXem.test.ts`). Qua đen ⇒ `brightness(1 − w)`. Chớp trắng ⇒ `invert(1) brightness(1 − w) invert(1)` = (1 − w)·hình + w·trắng. Đo lại trong app: lệch lớn nhất 0,73 → 0,24.
+- **Ảnh hưởng:** chỉ khung xem; bản xuất không đổi. Vẫn còn lệch ≤ 0,24 ở nửa sau cửa (bản xuất của app tối hơn công thức xfade đo riêng, chưa rõ vì sao). "Mờ chéo" / whip / zoom vẫn là xem gần đúng.
+- **Bài học:** xem trước "gần đúng" phải đo so với bản xuất theo từng khung; một hình chữ V trông hợp lý vẫn có thể sai 70 %.
+
 ### 21/12/2026 — CT Lồng Tiếng: Ken Burns không hiện ở khung xem, và trong Multicam chỉ áp cho góc 1 (đổi góc là mất chuyển động, về góc 1 hình nhảy cỡ)
 - **Triệu chứng:** bật "Zoom chậm vào" trên dự án 2–3 góc: khung xem không đổi gì (đo mã vạch: tỉ lệ 1,0025 ở mọi giây), còn bản xuất góc 1 phóng 1,009→1,125 nhưng góc B/C đứng yên 1,000. Về lại góc 1 (khoảng 8,6–9 s) thì khung trong file "to hơn" hẳn preview. Undo về "Không" cũng không thấy preview đổi.
 - **Nguyên nhân:** `TrinhDung.tsx › KhungXem` không đọc `clip.chuyenDong` (chỉ bản xuất có zoompan). `shared/lenhXuat.ts` áp `locChuyenDong` lên luồng clip góc 1, mà góc 2..4 là video phủ (`videoPhuMulticam`) đè SAU đó nên không chịu chuyển động.

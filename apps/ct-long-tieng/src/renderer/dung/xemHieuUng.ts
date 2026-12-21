@@ -57,8 +57,12 @@ export function cssXemTruoc(d: DuAn, t: number, dauClip: number[]): { filter?: s
     else if (/zoom/.test(kieu)) { scale *= 1 + 0.35 * p; loc.push(`blur(${3 * p}px)`); }
     else if (/spin/.test(kieu)) { quay += (t < T ? -1 : 1) * 180 * (1 - k); scale *= 1 + 0.2 * p; }
     else if (/glitch|pixel/.test(kieu)) { dx += (Math.random() - 0.5) * 6 * p; loc.push(`hue-rotate(${90 * p}deg) contrast(${1 + p})`); }
-    else if (/flash|white/.test(kieu)) loc.push(`brightness(${1 + 2 * p})`);
-    else if (/den|black/.test(kieu)) loc.push(`brightness(${1 - p})`);
+    else if (/flash|white|den|black/.test(kieu)) {
+      // CHUYENXEM (21/12): đúng đường cong xfade fadeblack/fadewhite của bản xuất (đo: tối hẳn ở 20 % đầu cửa rồi sáng dần,
+      // KHÔNG đối xứng quanh chỗ nối như hình chữ V cũ). Khung = (1 − w)·hình + w·màu.
+      const w = trongSuotChuyenMau(1 - (t - (T - ch.dai / 2)) / ch.dai);
+      loc.push(/flash|white/.test(kieu) ? `invert(1) brightness(${(1 - w).toFixed(4)}) invert(1)` : `brightness(${(1 - w).toFixed(4)})`);
+    }
     else loc.push(`blur(${4 * p}px)`);
   }
   const tf: string[] = [];
@@ -66,6 +70,17 @@ export function cssXemTruoc(d: DuAn, t: number, dauClip: number[]): { filter?: s
   if (scale !== 1) tf.push(`scale(${scale})`);
   if (quay) tf.push(`rotate(${quay}deg)`);
   return { ...(loc.length ? { filter: loc.join(' ') } : {}), ...(tf.length ? { transform: tf.join(' ') } : {}) };
+}
+
+const ss = (a: number, b: number, x: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+/**
+ * Trọng số màu (đen / trắng) của xfade `fadeblack` / `fadewhite` (ffmpeg, phase 0,2) theo tiến độ P (1 → 0 trong cửa):
+ * khung = mix(mix(B, màu, ss(0,2;1;P)), mix(màu, A, ss(0,8;1;P)), P) ⇒ với A ≈ B: (1 − w)·hình + w·màu,
+ * w = (1 − P)·ss(0,2;1;P) + P·(1 − ss(0,8;1;P)). Đo khớp ffmpeg-static trên nền xám (chuyenXem.test.ts).
+ */
+export function trongSuotChuyenMau(P: number): number {
+  const q = Math.min(1, Math.max(0, P));
+  return (1 - q) * ss(0.2, 1, q) + q * (1 - ss(0.8, 1, q));
 }
 
 /**

@@ -8,8 +8,9 @@
  * không tự tạo mã khác, chủ mất vai ADMIN ⇒ mã chết) · cửa nội bộ 404 khi sai/thiếu khoá · dịch hỏi lại câu thiếu.
  */
 import assert from 'node:assert/strict';
+import dns from 'node:dns/promises';
 import type { AddressInfo } from 'node:net';
-import { after, before, describe, it } from 'node:test';
+import { after, before, describe, it, mock } from 'node:test';
 import express from 'express';
 import jwt from 'jsonwebtoken';
 
@@ -88,6 +89,12 @@ describe('CT Lồng Tiếng (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
 
   before(async () => {
     process.env.INTERNAL_API_TOKEN = KHOA_NOI_BO;
+    // taoViec tra DNS của link (chặn mạng nội bộ) ⇒ DNS giả, test không ra mạng.
+    mock.method(dns, 'lookup', async (ten: string) => {
+      if (ten === 'khong-co.test') throw Object.assign(new Error('x'), { code: 'ENOTFOUND' });
+      if (ten === 'cham.test') throw Object.assign(new Error('x'), { code: 'EAI_AGAIN' });
+      return [{ address: '93.184.216.34', family: 4 }, ...(ten === 'noi-bo.test' ? [{ address: '10.0.0.5', family: 4 }] : [])];
+    });
     const mod = await import('./longTieng.routes.js');
     const app = express();
     app.use(express.json());
@@ -103,6 +110,7 @@ describe('CT Lồng Tiếng (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
   });
 
   after(async () => {
+    mock.restoreAll();
     server?.close();
     if (tokenCu === undefined) delete process.env.INTERNAL_API_TOKEN; else process.env.INTERNAL_API_TOKEN = tokenCu;
     lt._chiDeKiemThu.datGoiDich(null);
@@ -130,6 +138,13 @@ describe('CT Lồng Tiếng (HTTP + DB thật)', { skip: !RUN ? 'không có CSDL
   it('kiểm đầu vào tạo việc', async () => {
     assert.equal((await web(admin, 'POST', '/jobs', {})).status, 400);
     assert.equal((await web(admin, 'POST', '/jobs', { url: 'ftp://x' })).status, 400);
+    for (const [url, status, code] of [
+      ['http://127.0.0.1:3000/', 400, 'LT_URL_NOI_BO'], ['http://0x7f000001/', 400, 'LT_URL_NOI_BO'], ['http://localhost./', 400, 'LT_URL_NOI_BO'],
+      ['https://noi-bo.test/v', 400, 'LT_URL_NOI_BO'], ['https://a:b@x.y/v', 400, 'LT_URL'], ['https://khong-co.test/', 400, 'LT_URL_TEN_MIEN'], ['https://cham.test/', 503, 'LT_URL_DNS'],
+    ] as const) {
+      const r = await web(admin, 'POST', '/jobs', { url });
+      assert.deepEqual([r.status, r.code], [status, code], url);
+    }
     assert.equal((await web(admin, 'POST', '/jobs', { url: 'https://x.y/v', goc: 0.9 })).status, 400);
     assert.equal((await web(admin, 'POST', '/jobs', { url: 'https://x.y/v', nhip: 'bay' })).status, 400);
     assert.equal((await web(admin, 'POST', '/jobs', { url: 'https://x.y/v', tep: { ten: 'a.mp4', kichThuoc: 1, kieu: 'video/mp4' } })).status, 400);

@@ -3634,3 +3634,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** thêm `cm-duoi-chat` (hạ z 105 khi chat mở) + `right: var(--cm-ben, 0px)`. Kiểm bằng tsc; chưa thử trên thiết bị thật.
 - **Ảnh hưởng:** chỉ người dùng toàn màn hình giả; không mất dữ liệu.
 - **Bài học:** lớp phủ cố định mới ở trang học phải gắn `cm-duoi-chat` ngay từ đầu.
+
+### 22/12/2026 — Web + trạm lồng tiếng — link có thể dẫn trạm vào mạng nội bộ (SSRFLT2212)
+- **Triệu chứng:** link `http://127.0.0.1…`, hoặc trang công khai chuyển hướng vào mạng nhà, vẫn được trạm tải. Phát hiện khi rà mã, chưa thấy bị lợi dụng (chưa soát lịch sử).
+- **Nguyên nhân:** `longTieng.service.ts › taoViec` chỉ kiểm `^https?://`; `tram.mts › layVideo` đưa thẳng link cho yt-dlp.
+- **Cách sửa:** backend kiểm mọi địa chỉ lúc nhận (`src/utils/diaChiMang.ts`); trạm chạy yt-dlp sau cổng lọc `congLoc.ts`, kiểm và ghim IP từng kết nối, không mở được cổng thì không tải.
+- **Ảnh hưởng:** chỉ admin gửi được link. Trạm máy nhà chạy bản 1.2 chỉnh riêng (chọn định dạng ≤ 1920 cả hai cạnh, NFE 32) khác repo 1.4: KHÔNG rsync nguyên repo, sẽ mất hai chỉnh đó.
+- **Bài học:** kiểm link lúc nhận chưa đủ vì chuyển hướng, mảnh HLS và DNS đổi xảy ra lúc tải; phép thử chặn phải có đối chứng "không cổng thì chạm thật".

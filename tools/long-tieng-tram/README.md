@@ -98,6 +98,11 @@ Cập nhật mã: lặp lại bước 1 rồi `systemctl --user restart vbg-long
   dòng tóm tắt hiện ở cột "bước" của việc trên web.
 - **Nhịp `cho-giong`** (mặc định): đọc nhanh tối đa 1,08×, câu dài hơn khe thì đoạn hình đó chiếu chậm (≤ 2×) rồi giữ khung —
   video ra dài hơn bản gốc, phải mã hoá lại hình (libx264 veryfast, CPU). `tang-toc` = bản mẫu (nhanh tới 1,3×, giữ nguyên hình).
+- **Cổng lọc mạng cho link (22/12/2026, `congLoc.ts`):** yt-dlp chỉ chạy kèm một proxy cục bộ sống đúng một lượt tải (127.0.0.1, cổng
+  + mật khẩu ngẫu nhiên). Mỗi kết nối — kể cả sau chuyển hướng, từng mảnh HLS, ffmpeg do yt-dlp gọi — được phân giải, kiểm địa chỉ
+  công khai rồi nối đúng địa chỉ vừa kiểm. Chỉ cổng 80/443, cổng ≥ 1024 ghi rõ trong link, và CDN Bilibili. Cổng lọc không mở được ⇒
+  không tải. Máy GPU chạy cùng mã (cần `node` ≥ 18 trên máy đó; thiếu ⇒ không tải ở đó). `~/.config/yt-dlp` bị bỏ qua. Log khi chặn:
+  `cổng lọc đã chặn: …`. `diaChiMang.ts` là bản chép của `src/utils/diaChiMang.ts` (test so từng byte).
 - **Link YouTube bị chặn ở máy nhà** ⇒ (nếu `LT_GPU=vast7`) thử một lần qua vast7, không vượt chặn gì thêm; hỏng ⇒ việc lỗi với lời
   nhắn "Hãy tải video trên máy bạn rồi kéo vào app".
 - **Video dài (1–3 giờ, 18/11):** trước khi dịch soạn TỪ ĐIỂN riêng của việc một lần (`POST /tu-dien`, mẫu rải đều cả bản

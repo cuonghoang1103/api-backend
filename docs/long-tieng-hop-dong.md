@@ -24,6 +24,10 @@ Mã chết theo chủ: chủ mã mất vai ADMIN / bị khoá ⇒ 403; mã thu h
 | `POST /jobs/:id/da-tai-ve` | app báo đã tải đủ ⇒ server xoá tệp kết quả trên R2 (không giữ bản sao video người khác lâu) |
 | `GET /ma-ket-noi` · `POST /ma-ket-noi { ten? }` · `DELETE /ma-ket-noi/:id` | (chỉ JWT) danh sách `{ id, ten, dau, tao, dungLanCuoi, thuHoi }` / tạo ⇒ `{ id, ma, ten, dau, tao }` (`ma` hiện MỘT lần) / thu hồi. Tối đa 20 mã còn hiệu lực. |
 
+**Link (22/12/2026):** `url` phải là http/https công khai, không kèm `user:pass@`. Sai ⇒ 400 `LT_URL`; trỏ vào mạng nội bộ (IP viết kiểu
+nào cũng vậy, hoặc tên miền có MỘT địa chỉ nội bộ) ⇒ 400 `LT_URL_NOI_BO`; tên miền không tồn tại ⇒ 400 `LT_URL_TEN_MIEN`; DNS lỗi tạm
+thời ⇒ 503 `LT_URL_DNS` (thử lại được). Backend không gọi thử tới link; trạm kiểm lại ở từng kết nối.
+
 Tệp R2: khoá riêng tư `long-tieng/<userId>/<jobId>/vao|ra/…` (jobId = UUID ngẫu nhiên; chỉ đi bằng URL ký). Dọn tự động (cron mỗi giờ,
 phút 43): chờ tải lên > 24 giờ ⇒ xoá việc; `huy` > 1 ngày ⇒ xoá dòng; kết quả `xong` chưa tải về > 7 ngày ⇒ xoá tệp (giữ dòng);
 `loi` > 7 ngày ⇒ xoá tệp vào; tệp mồ côi > 7 ngày ⇒ xoá. Tệp vào xoá ngay khi xong. `long-tieng/nhac/` (thư viện) không bao giờ bị dọn.

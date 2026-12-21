@@ -836,8 +836,8 @@ export const MO_RONG: Record<string, SeedStage[]> = {
         resources: [ off('Tài liệu chính thức GitHub Copilot', 'https://docs.github.com/en/copilot') ] },
       { title: 'Cursor', subtitle: 'IDE được thiết kế cho AI-assisted development', kind: 'alternative', side: 'left', icon: 'Zap', description: 'Cursor là IDE xây dựng xung quanh AI, hỗ trợ chỉnh sửa hợp tác ( multiplayer), diff view thông minh, và các mode AI như Agent, Composer phù hợp cho workflow hiện đại.',
         resources: [ off('Tài liệu chính thức Cursor', 'https://www.cursor.com/docs') ] },
-      { title: 'Antigravity', subtitle: 'Tính năng agent mode tự thực hiện tác vụ phức tạp', kind: 'info', side: 'right', icon: 'Zap', description: 'Antigravity là chế độ agent trong Claude Code cho phép AI tự đọc spec, viết code, chạy test, và sửa lỗi theo vòng lặp cho đến khi hoàn thành tác vụ mà không cần can thiệp thủ công.',
-        resources: [ art('roadmap.sh — Backend', 'https://roadmap.sh/backend') ] },
+      { title: 'Antigravity', subtitle: 'Google Antigravity — nền tảng/IDE agent lập trình của Google', kind: 'info', side: 'right', icon: 'Zap', description: 'Google Antigravity là công cụ lập trình "agent-first" của Google: agent tự lập kế hoạch, sửa code, chạy lệnh và kiểm bằng trình duyệt, rồi trình kết quả để người duyệt. Đây KHÔNG phải một chế độ của Claude Code (Claude Code có vòng lặp agent riêng trong terminal). Dùng công cụ nào cũng vậy: đọc lại diff, chạy test trước khi merge.',
+        resources: [ off('Google Antigravity — trang chính thức', 'https://antigravity.google') ] },
       { title: 'LLM hoạt động thế nào', subtitle: 'Transformer, attention mechanism và tokenization', kind: 'info', side: 'left', icon: 'Brain', description: 'Hiểu cách Large Language Model xử lý văn bản qua tokenization, embedding, và attention mechanism giúp backend developer tương tác với AI API hiệu quả hơn (prompt tối ưu, xử lý output).',
         resources: [ art('The Illustrated Transformer', 'https://jalammar.github.io/illustrated-transformer'), art('The Illustrated GPT-2', 'https://jalammar.github.io/illustrated-gpt2') ] },
       { title: 'AI-assisted vs Traditional Coding', subtitle: 'Khi nào dùng AI, khi nào viết tay', kind: 'info', side: 'right', icon: 'Brain', description: 'AI-assisted coding phù hợp với boilerplate, test, refactor, documentation. Viết tay vẫn cần cho logic nghiệp vụ phức tạp, kiến trúc hệ thống, và bảo trì code quan trọng. Biết phân biệt là kỹ năng cốt lõi.',
@@ -2804,7 +2804,7 @@ export const MO_RONG: Record<string, SeedStage[]> = {
         resources: [ off('render.com', 'https://render.com'), off('render.com', 'https://render.com/docs') ] },
       { title: 'Claude Code', subtitle: 'Công cụ AI coding từ Anthropic', side: 'right', icon: 'Code', description: 'Học cách dùng Claude Code — công cụ lập trình AI do Anthropic phát triển, hỗ trợ full project context, multi-file editing và terminal tích hợp. Đây là công cụ nền tảng để thực hành AI-assisted coding trong dự án thực tế.',
         resources: [ off('docs.anthropic.com', 'https://docs.anthropic.com/en/docs/claude-code') ] },
-      { title: 'So sánh các công cụ AI coding', subtitle: 'Claude Code, Copilot, Cursor, Windsurf', side: 'left', icon: 'Code', description: 'Tìm hiểu và so sánh các công cụ AI coding phổ biến: Claude Code, GitHub Copilot, Cursor, Windsurf (Antigravity), Tabnine. Mỗi công cụ có thế mạnh riêng về ngữ cảnh, tốc độ, tính năng agent và mô hình pricing — phù hợp với từng quy mô dự án.',
+      { title: 'So sánh các công cụ AI coding', subtitle: 'Claude Code, Copilot, Cursor, Windsurf', side: 'left', icon: 'Code', description: 'Tìm hiểu và so sánh các công cụ AI coding phổ biến: Claude Code, GitHub Copilot, Cursor, Windsurf, Google Antigravity, Tabnine. Mỗi công cụ có thế mạnh riêng về ngữ cảnh, tốc độ, tính năng agent và mô hình pricing — phù hợp với từng quy mô dự án.',
         resources: [ off('github.com', 'https://github.com/features/copilot'), off('cursor.com', 'https://www.cursor.com') ] },
       { title: 'How LLMs work', subtitle: 'Cách mô hình ngôn ngữ lớn hoạt động', side: 'right', icon: 'Brain', description: 'Hiểu cơ chế transformer, attention mechanism, tokenization và cách LLM tạo ra text. Kiến thức nền giúp điều chỉnh prompt hiệu quả hơn và debug output khi LLM sinh code sai hoặc thiếu context.',
         resources: [ art('en.wikipedia.org', 'https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)'), art('en.wikipedia.org', 'https://en.wikipedia.org/wiki/Large_language_model'), off('promptingguide.ai', 'https://www.promptingguide.ai') ] },
@@ -2818,7 +2818,7 @@ export const MO_RONG: Record<string, SeedStage[]> = {
         resources: [ art('roadmap.sh — Frontend', 'https://roadmap.sh/frontend') ] },
     ]},
     { label: 'CSS', nodes: [
-      { title: 'Antigravity', subtitle: 'Animation libraries nâng cao', side: 'right', icon: 'Zap', description: 'GSAP và Framer Motion là thư viện animation mạnh mẽ hơn CSS transitions thuần, hỗ trợ timeline, stagger, morph SVG, scroll-trigger và physics-based animation cho UI sinh động.',
+      { title: 'Antigravity', subtitle: 'Animation nâng cao (GSAP, Motion) — tuỳ chọn, học sau CSS transition/animation', kind: 'alternative', side: 'right', icon: 'Zap', description: 'Bước tuỳ chọn: GSAP và Motion (trước là Framer Motion) mạnh hơn CSS transition thuần — timeline, stagger, morph SVG, cuộn trang, chuyển động vật lý. Học khi đã vững CSS transition/@keyframes và cần hiệu ứng phức tạp. (Tên bước là nhãn cũ, không liên quan IDE Google Antigravity.)',
         resources: [ off('GSAP', 'https://gsap.com/'), off('Framer Motion', 'https://www.framer.com/motion/') ] },
     ]},
     { label: 'JavaScript', nodes: [

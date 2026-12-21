@@ -371,6 +371,10 @@ export const hashMapScenario: Scenario = {
   icon: Grid3x3,
   accent: '#a78bfa',
   group: 'oop',
+  references: [
+    { title: 'Java SE 21 — Object.hashCode() / equals() (hợp đồng)', url: 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()', kind: 'official' },
+    { title: 'Java SE 21 — HashMap (load factor, resize, containsKey vs get null)', url: 'https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html', kind: 'official' },
+  ],
   keywords: ['hashmap', 'hash', 'bam', 'bang bam', 'hashcode', 'equals', 'bucket', 'collision', 'va cham', 'map', 'dictionary'],
   lesson: {
     course: 'data-structures-and-algorithms',

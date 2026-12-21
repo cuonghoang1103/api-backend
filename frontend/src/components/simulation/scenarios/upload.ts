@@ -43,6 +43,77 @@ export const uploadScenario: Scenario = {
     slug: 'nodejs-10-1-nhan-file-multipart',
     title: { vi: 'Nhận file: multipart, base64, và cái giá phải trả', en: 'Receiving files: multipart, base64 and the cost' },
   },
+  // Mượn màu luồng HTTP; đặt tên đúng nghĩa (bản cũ hiện "DELETE" trên gói PUT
+  // độc hại và "Error 4xx / 5xx" trên sự cố không phải mã HTTP — rà soát 21/12).
+  flowLabels: {
+    POST: { vi: 'Request tới API', en: 'Request to the API' },
+    PUT: { vi: 'PUT thẳng lên R2', en: 'Direct PUT to R2' },
+    DELETE: { vi: 'PUT độc hại (đánh tráo)', en: 'Malicious PUT (spoofed)' },
+    TOKEN: { vi: 'URL ký sẵn', en: 'Presigned URL' },
+    EVENT: { vi: 'Việc nền', en: 'Background job' },
+    ERROR: { vi: 'Sự cố bảo mật / tài nguyên', en: 'Security / resource incident' },
+    RESPONSE: { vi: 'Kết quả / cách vá', en: 'Result / fix' },
+    INTERNAL: { vi: 'Kiểm tra trong API / worker', en: 'Checks inside API / worker' },
+  },
+  references: [
+    {
+      title: 'OWASP — File Upload Cheat Sheet',
+      url: 'https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html',
+      kind: 'learn',
+      note: { vi: 'Nhiều lớp: danh sách trắng, chữ ký file, giới hạn, lưu riêng, nosniff', en: 'Layers: allow-lists, file signatures, limits, separate storage, nosniff' },
+    },
+    {
+      title: 'sharp 0.35 — Constructor: limitInputPixels',
+      url: 'https://sharp.pixelplumbing.com/api-constructor/',
+      kind: 'official',
+      note: { vi: 'Mặc định 268.402.689 px (0x3FFF²); tin vào kích thước khai trong metadata', en: 'Default 268,402,689 px (0x3FFF²); trusts the dimensions in the metadata' },
+    },
+    {
+      title: 'Cloudflare R2 — Limits',
+      url: 'https://developers.cloudflare.com/r2/platform/limits/',
+      kind: 'official',
+      note: { vi: 'Tải đơn tối đa 5 GiB; multipart tới 4,995 TiB', en: 'Single upload up to 5 GiB; multipart up to 4.995 TiB' },
+    },
+    {
+      title: 'Cloudflare R2 — Presigned URLs',
+      url: 'https://developers.cloudflare.com/r2/api/s3/presigned-urls/',
+      kind: 'official',
+      note: { vi: 'Ký ContentType để giới hạn kiểu file được PUT', en: 'Sign ContentType to restrict the uploaded type' },
+    },
+    {
+      title: 'MDN — Set-Cookie (Domain, HttpOnly)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie',
+      kind: 'learn',
+    },
+    {
+      title: 'MDN — Same-origin policy',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy',
+      kind: 'learn',
+      note: { vi: 'localStorage tách theo origin', en: 'localStorage is per origin' },
+    },
+    {
+      title: 'MDN — X-Content-Type-Options',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options',
+      kind: 'learn',
+    },
+    {
+      title: 'MDN — Content-Disposition',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition',
+      kind: 'learn',
+    },
+    {
+      title: 'Node.js Learn — Don’t Block the Event Loop (or the Worker Pool)',
+      url: 'https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop',
+      kind: 'official',
+      note: { vi: 'Ít luồng phục vụ nhiều client; việc dài trên một luồng mới gây chặn', en: 'Few threads serve many clients; only long work on a thread blocks' },
+    },
+    {
+      title: 'Node.js Learn — Backpressuring in Streams',
+      url: 'https://nodejs.org/en/learn/modules/backpressuring-in-streams',
+      kind: 'official',
+      note: { vi: 'Streaming thay vì đệm cả file', en: 'Streaming instead of buffering whole files' },
+    },
+  ],
   nodes,
   edges,
   options: [
@@ -60,9 +131,9 @@ export const uploadScenario: Scenario = {
       label: { vi: 'Tình huống', en: 'Case' },
       defaultValue: 'none',
       choices: [
-        { value: 'none', label: 'Bình thường', color: '#34d399' },
-        { value: 'mime', label: 'Đánh tráo Content-Type', color: '#f43f5e', hint: { vi: 'Lỗ hổng thật, đã vá 28/07', en: 'Real vulnerability, patched 2026-07-28' } },
-        { value: 'bomb', label: 'Ảnh bom giải nén', color: '#fb923c', hint: { vi: '4 KB → 1,6 GB RAM', en: '4 KB → 1.6 GB of RAM' } },
+        { value: 'none', label: 'Bình thường', color: '#34d399', hint: { vi: 'Tình huống chỉ mô phỏng ở nhánh Presigned URL; nhánh Đẩy qua API luôn chạy luồng bình thường', en: 'Cases are simulated only in the Presigned URL branch; the Through-the-API branch always runs the normal flow' } },
+        { value: 'mime', label: 'Đánh tráo Content-Type', color: '#f43f5e', hint: { vi: 'Lỗ hổng thật, đã vá 28/07 — chỉ nhánh Presigned URL', en: 'Real vulnerability, patched 2026-07-28 — Presigned URL branch only' } },
+        { value: 'bomb', label: 'Ảnh bom giải nén', color: '#fb923c', hint: { vi: 'PNG 758 KB khai 256 MP — chỉ nhánh Presigned URL', en: '758 KB PNG declaring 256 MP — Presigned URL branch only' } },
       ],
     },
   ],
@@ -81,14 +152,14 @@ export const uploadScenario: Scenario = {
         packetLabel: 'multipart 24 MB',
         title: { vi: 'Đẩy 24 MB qua API', en: 'Push 24 MB through the API' },
         detail: {
-          vi: 'Toàn bộ file chảy qua tiến trình Node. Nghe thì đơn giản, nhưng hãy nhân lên: 50 người cùng tải ảnh 24 MB là 1,2 GB đi qua RAM và băng thông của một chiếc VPS 8 GB. Node chỉ có một luồng chính — trong lúc nó bận nhận byte thì mọi request khác phải xếp hàng.',
-          en: 'The entire file flows through the Node process. Sounds simple, until you multiply: fifty concurrent 24 MB uploads is 1.2 GB through the RAM and bandwidth of one 8 GB VPS. Node has a single main thread — while it is busy receiving bytes, every other request queues behind it.',
+          vi: 'Toàn bộ file chảy qua tiến trình Node. Hãy nhân lên: 50 người cùng tải ảnh 24 MB là 1,2 GB TỔNG DỮ LIỆU phải đi qua máy chủ — đó là lưu lượng mạng, không tự suy ra 1,2 GB RAM. RAM chỉ phình theo cỡ đó nếu code ĐỆM CẢ FILE vào bộ nhớ (vd. multer memoryStorage, đọc hết body rồi mới xử lý); STREAMING (đọc từng khúc, ghi tiếp sang đích, tôn trọng backpressure) chỉ giữ vài khúc nhỏ mỗi kết nối. Còn “8 GB” là dung lượng RAM của VPS, không phải băng thông. Về luồng: I/O mạng của Node là bất đồng bộ — một luồng chính vẫn phục vụ được nhiều kết nối đang tải lên cùng lúc, nên KHÔNG phải “nhận byte của một file thì mọi request khác xếp hàng”. Thứ thật sự chặn là callback chạy lâu trên luồng chính (parse/biến đổi đồng bộ cả file lớn, tính băm đồng bộ…); ngoài ra băng thông, CPU và bộ nhớ của máy có thể nghẽn khi nhiều file lớn cùng đổ về. (Lưu ý: lựa chọn “Tình huống” chỉ áp cho nhánh Presigned URL; nhánh này luôn chạy luồng bình thường — dù rủi ro đánh tráo kiểu file và ảnh bom vẫn tồn tại khi file đi qua API.)',
+          en: 'The entire file flows through the Node process. Multiply it: fifty concurrent 24 MB uploads is 1.2 GB of TOTAL DATA crossing the server — that is network traffic, it does not by itself mean 1.2 GB of RAM. RAM grows that much only if the code BUFFERS WHOLE FILES in memory (e.g. multer memoryStorage, reading the full body before processing); STREAMING (read a chunk, forward it, respect backpressure) keeps just a few small chunks per connection. And “8 GB” is the VPS’s RAM capacity, not its bandwidth. On threads: Node’s network I/O is asynchronous — one main thread can serve many concurrent uploads, so it is NOT true that “while receiving one file every other request queues”. What really blocks is a long-running callback on the main thread (synchronously parsing/transforming a large file, synchronous hashing…); beyond that, bandwidth, CPU and memory can saturate when many big files arrive together. (Note: the “Case” option applies only to the Presigned URL branch; this branch always runs the normal flow — although type-spoofing and image-bomb risks still exist when files pass through the API.)',
         },
         nodeStates: { client: 'active', api: 'processing' },
         sfx: 'swoosh',
         teachingNote: {
-          vi: 'Hỏi lớp: "API của bạn có nên là đường ống dẫn nước không?" — nó nên là bộ điều phối, không phải bộ vận chuyển.',
-          en: 'Ask: "should your API be a water pipe?" — it should be a coordinator, not a courier.',
+          vi: 'Hỏi lớp: "API của bạn có nên là đường ống dẫn nước không?" — thường nó nên là bộ điều phối, không phải bộ vận chuyển. Rồi hỏi tiếp: khi nào đẩy qua API vẫn hợp lý? (file nhỏ, cần kiểm/biến đổi trước khi lưu, kho không hỗ trợ URL ký sẵn.)',
+          en: 'Ask: "should your API be a water pipe?" — usually it should be a coordinator, not a courier. Then ask: when does proxying still make sense? (small files, content that must be checked/transformed before storing, storage without presigned URLs.)',
         },
       });
       steps.push({
@@ -100,8 +171,8 @@ export const uploadScenario: Scenario = {
         packetLabel: 'chuyển tiếp 24 MB',
         title: { vi: 'API lại chuyển tiếp 24 MB sang R2', en: 'The API forwards the same 24 MB to R2' },
         detail: {
-          vi: 'Cùng một khối dữ liệu đi qua mạng HAI lần và qua RAM của bạn một lần. Bạn trả tiền băng thông gấp đôi, chịu độ trễ gấp đôi, và ôm thêm rủi ro hết bộ nhớ. Presigned URL sinh ra để xoá bỏ chính chặng thừa này.',
-          en: 'The same payload crosses the network TWICE and passes through your RAM once. You pay double the bandwidth, wear double the latency and take on an out-of-memory risk. Presigned URLs exist precisely to delete this redundant hop.',
+          vi: 'Cùng một khối dữ liệu đi qua HAI chặng mạng: trình duyệt → API (băng thông vào của VPS) và API → R2 (băng thông ra của VPS), và đi qua tiến trình của bạn. Thời gian KHÔNG nhất thiết gấp đôi: nếu API stream (chuyển tiếp từng khúc trong lúc còn đang nhận), hai chặng chạy chồng lên nhau và tổng thời gian gần bằng chặng chậm hơn; nếu API đợi nhận xong cả file mới gửi đi thì mới cộng dồn — như con số minh hoạ ở đây (8,4 s + 5,2 s). Chi phí băng thông tuỳ nhà cung cấp VPS tính chiều vào/ra thế nào. Presigned URL bỏ hẳn chặng đi qua API này.',
+          en: 'The same payload crosses TWO network hops: browser → API (the VPS’s ingress) and API → R2 (the VPS’s egress), and passes through your process. Time is NOT necessarily doubled: if the API streams (forwarding chunks while still receiving), the hops overlap and the total is close to the slower hop; only if the API waits for the whole file before sending does it add up — as in the illustrative numbers here (8.4 s + 5.2 s). Bandwidth cost depends on how your VPS provider bills ingress/egress. A presigned URL removes this hop through the API entirely.',
         },
         nodeStates: { r2: 'processing' },
         sfx: 'swoosh',
@@ -116,8 +187,8 @@ export const uploadScenario: Scenario = {
         packetLabel: '201 Created',
         title: { vi: 'Xong — nhưng đã tốn gấp đôi', en: 'Done — at twice the cost' },
         detail: {
-          vi: 'Cách này chỉ chấp nhận được khi file nhỏ (dưới ~1 MB) hoặc khi bạn BẮT BUỘC phải kiểm nội dung trước khi lưu. Còn lại, hãy chuyển sang presigned URL và xem nhánh kia.',
-          en: 'This is acceptable only for small files (under ~1 MB) or when you genuinely must inspect the content before storing it. Otherwise switch to presigned URLs and watch the other branch.',
+          vi: 'Đây là đánh đổi, không phải luật cứng. Đẩy qua API hợp khi file nhỏ (ngưỡng ~1 MB chỉ là ví dụ — tuỳ băng thông, số người dùng, giới hạn body của proxy/nginx) hoặc khi bạn muốn kiểm/biến đổi nội dung TRƯỚC khi lưu, và nó đơn giản hơn về xác thực. Đổi lại API gánh băng thông và tài nguyên. Presigned URL nhẹ cho API nhưng KHÔNG miễn kiểm tra: vẫn cần ràng buộc chữ ký, giới hạn dung lượng, kiểm nội dung sau khi tải và cách ly trước khi công khai — xem nhánh kia.',
+          en: 'This is a trade-off, not a hard rule. Proxying fits small files (the ~1 MB threshold is only an example — it depends on bandwidth, user count, proxy/nginx body limits) or when you want to check/transform content BEFORE storing it, and it keeps auth simpler. The price is that the API carries the bandwidth and resources. Presigned URLs are light on the API but do NOT exempt you from checks: you still need signature constraints, size limits, post-upload content checks and quarantine before publishing — see the other branch.',
         },
         nodeStates: { api: 'success', client: 'success' },
         sfx: 'success',
@@ -209,7 +280,7 @@ export const uploadScenario: Scenario = {
       duration: 1700,
       latencyMs: 1900,
       packetLabel:
-        threat === 'mime' ? 'PUT text/html 😈' : threat === 'bomb' ? 'PUT 4 KB (20000×20000)' : 'PUT image/png 2,4 MB',
+        threat === 'mime' ? 'PUT text/html 😈' : threat === 'bomb' ? 'PUT 758 KB (16000×16000)' : 'PUT image/png 2,4 MB',
       title: {
         vi: threat === 'mime' ? 'Kẻ tấn công đổi Content-Type thành text/html' : 'Byte đi THẲNG tới R2 — không chạm API',
         en: threat === 'mime' ? 'The attacker switches Content-Type to text/html' : 'Bytes go STRAIGHT to R2 — the API is untouched',
@@ -237,8 +308,8 @@ export const uploadScenario: Scenario = {
         duration: 1600,
         title: { vi: 'Trang HTML nằm trên tên miền CDN của bạn', en: 'An HTML page now lives on your CDN domain' },
         detail: {
-          vi: 'File được phục vụ từ media.cuongthai.com với Content-Type text/html, nên trình duyệt sẽ THỰC THI nó. Kẻ tấn công gửi link cho người dùng đã đăng nhập, script chạy dưới tên miền của bạn, đọc được cookie và localStorage của miền đó. Đây là stored XSS, và nó không cần một dòng code lỗi nào ở phía backend.',
-          en: 'The file is served from media.cuongthai.com with Content-Type text/html, so the browser will EXECUTE it. The attacker sends the link to a logged-in user, the script runs under your domain and can read that domain\'s cookies and localStorage. That is stored XSS, and it required no buggy backend code at all.',
+          vi: 'Nếu file được phục vụ từ media.cuongthai.com với Content-Type text/html (và không có Content-Disposition: attachment), trình duyệt sẽ HIỂN THỊ và THỰC THI script trong đó, dưới origin https://media.cuongthai.com. Script đó đọc được gì tuỳ PHẠM VI: localStorage/sessionStorage tách theo origin nên nó chỉ thấy kho của chính media.cuongthai.com (thường trống), KHÔNG thấy kho của ứng dụng chính; cookie thì nó đọc được những cookie KHÔNG HttpOnly có phạm vi tới host này — cookie đặt `Domain=cuongthai.com` dùng chung cho mọi tên miền con là rủi ro lớn nhất; cookie HttpOnly thì script không đọc được (nhưng vì cùng “site”, trình duyệt vẫn gửi kèm chúng theo một số request tới tên miền chị em — đủ để thử tấn công kiểu CSRF). Thêm nữa: trang lừa đảo nằm trên tên miền thật của bạn rất dễ đánh lừa người dùng. Đây là stored XSS trên tên miền media — nó không cần một dòng code lỗi nào ở backend.',
+          en: 'If the file is served from media.cuongthai.com with Content-Type text/html (and no Content-Disposition: attachment), the browser will RENDER it and EXECUTE its script under the origin https://media.cuongthai.com. What that script can read depends on SCOPE: localStorage/sessionStorage are per origin, so it only sees media.cuongthai.com’s own storage (usually empty), NOT the main app’s; for cookies, it can read non-HttpOnly cookies scoped to this host — a cookie set with `Domain=cuongthai.com`, shared by every subdomain, is the biggest risk; HttpOnly cookies cannot be read by script (but being “same-site”, the browser still attaches them to some requests to sibling domains — enough to attempt CSRF-style attacks). On top of that, a phishing page on your real domain fools users easily. That is stored XSS on the media domain — it required no buggy backend code at all.',
         },
         payload: { url: 'https://media.cuongthai.com/avatars/2026/07/u1-9f2c1a7e.png', servedAs: 'text/html', risk: 'stored XSS' },
         nodeStates: { r2: 'error' },
@@ -251,8 +322,8 @@ export const uploadScenario: Scenario = {
         duration: 1600,
         title: { vi: 'Cách vá: ký cả Content-Type', en: 'The fix: sign the Content-Type too' },
         detail: {
-          vi: 'Đưa content-type vào danh sách header được ký. Từ đó, tải lên với kiểu khác chữ ký là R2 trả 403 — không cần thêm bất kỳ đoạn kiểm tra nào ở phía bạn, chính R2 cưỡng chế. Nên làm kèm hai lớp nữa: đặt Content-Disposition: attachment cho file người dùng tải lên, và phục vụ chúng từ một tên miền RIÊNG không dùng chung cookie với ứng dụng chính.',
-          en: 'Add content-type to the signed-headers list. From then on, uploading a different type than signed gets a 403 straight from R2 — no extra check on your side, the storage enforces it. Pair it with two more layers: set Content-Disposition: attachment on user uploads, and serve them from a SEPARATE domain that shares no cookies with the main app.',
+          vi: 'Đưa content-type vào danh sách header được ký. Từ đó, PUT với header Content-Type khác giá trị đã ký sẽ bị R2 từ chối (403, chữ ký không khớp) — riêng ĐIỀU KIỆN NÀY do R2 cưỡng chế. Nhưng chữ ký chỉ ràng buộc HEADER người tải gửi, KHÔNG xác thực byte bên trong: kẻ tấn công vẫn có thể gửi HTML/script với header “image/png”. Vì vậy vẫn giữ các lớp khác: kiểm nội dung sau khi tải (giải mã + mã hoá lại ảnh), để ở vùng CÁCH LY tới khi duyệt, phục vụ với Content-Type do server quyết định + `X-Content-Type-Options: nosniff`, đặt Content-Disposition: attachment cho file không phải ảnh, và phục vụ file người dùng từ một tên miền RIÊNG (khác site) không dùng chung cookie với ứng dụng chính.',
+          en: 'Add content-type to the signed-headers list. From then on, a PUT whose Content-Type header differs from the signed value is refused by R2 (403, signature mismatch) — THIS condition is enforced by R2 itself. But the signature binds only the HEADER the uploader sends; it does NOT validate the bytes inside: an attacker can still send HTML/script with an “image/png” header. So keep the other layers: check the content after upload (decode + re-encode images), hold it in QUARANTINE until approved, serve it with a server-chosen Content-Type + `X-Content-Type-Options: nosniff`, set Content-Disposition: attachment for non-image files, and serve user files from a SEPARATE domain (a different site) that shares no cookies with the main app.',
         },
         payload: { signedHeaders: 'host;content-type', onMismatch: '403 SignatureDoesNotMatch' },
         nodeStates: { r2: 'success', api: 'success' },
@@ -286,8 +357,8 @@ export const uploadScenario: Scenario = {
       packetLabel: 'job: xử lý ảnh',
       title: { vi: 'Đẩy việc xử lý sang worker', en: 'Hand processing off to a worker' },
       detail: {
-        vi: 'Người dùng đã có thể đi tiếp. Việc nặng (kiểm ảnh, tạo kích cỡ, chuyển webp) chạy nền — mô hình của kịch bản Microservices. Ảnh gốc nằm ở vùng CÁCH LY (khoá riêng, không công khai) cho tới khi worker duyệt xong; nếu không đạt thì xoá hoặc giữ lại để điều tra, không bao giờ công khai.',
-        en: 'The user can move on. Heavy work (checking, resizing, webp) runs in the background — the Microservices pattern. The original stays in QUARANTINE (a private key, not public) until the worker approves it; if it fails it is deleted or kept for investigation, never published.',
+        vi: 'Người dùng đã có thể đi tiếp. API (sau khi HEAD xác nhận) đẩy việc vào hàng đợi — hoặc dùng thông báo sự kiện của R2 — và worker đọc ảnh gốc từ R2; hình vẽ mũi tên đi từ R2 vì đó là nơi worker lấy byte. Việc nặng (kiểm ảnh, tạo kích cỡ, chuyển webp) chạy nền — mô hình của kịch bản Microservices. Ảnh gốc nằm ở vùng CÁCH LY (khoá riêng, không công khai) cho tới khi worker duyệt xong; nếu không đạt thì xoá hoặc giữ lại để điều tra, không bao giờ công khai.',
+        en: 'The user can move on. The API (after the HEAD check) enqueues a job — or R2 event notifications do — and the worker reads the original from R2; the arrow starts at R2 because that is where the worker gets the bytes. Heavy work (checking, resizing, webp) runs in the background — the Microservices pattern. The original stays in QUARANTINE (a private key, not public) until the worker approves it; if it fails it is deleted or kept for investigation, never published.',
       },
       nodeStates: { worker: 'processing' },
       sfx: 'swoosh',
@@ -300,18 +371,18 @@ export const uploadScenario: Scenario = {
         kind: 'ERROR',
         duration: 1800,
         latencyMs: 12000,
-        title: { vi: 'Ảnh 4 KB nở ra 1,6 GB trong RAM', en: 'A 4 KB image expands to 1.6 GB of RAM' },
+        title: { vi: 'Ảnh 758 KB khai 256 triệu điểm ảnh', en: 'A 758 KB image declaring 256 million pixels' },
         detail: {
-          vi: 'File PNG chỉ 4 KB nên vượt qua mọi kiểm tra kích thước. Nhưng bên trong khai báo 20.000 × 20.000 điểm ảnh. Khi sharp giải nén: 20000 × 20000 × 4 byte = 1,6 GB. VPS 8 GB có vài worker chạy song song là hết bộ nhớ, tiến trình bị hệ điều hành giết (exit 137), hàng đợi tắc.',
-          en: 'The PNG is only 4 KB, so it passes every size check. But its header declares 20,000 × 20,000 pixels. When sharp decompresses: 20000 × 20000 × 4 bytes = 1.6 GB. With a few workers in parallel on an 8 GB VPS the memory is gone, the OS kills the process (exit 137) and the queue backs up.',
+          vi: 'Một PNG một màu nén cực tốt: file 758 KB nhưng header khai 16.000 × 16.000 = 256 triệu điểm ảnh. Nó lọt qua mọi kiểm tra dung lượng/MIME/magic bytes (trần 10 MB ở bước 2). Và nó lọt cả giới hạn MẶC ĐỊNH của sharp: `limitInputPixels` mặc định 268.402.689 px (0x3FFF²) — lớn hơn 256 triệu. Nếu giải mã toàn bộ thành RGBA 8-bit thì cần cỡ 16000 × 16000 × 4 byte ≈ 1 GB; thực tế libvips (lõi của sharp) xử lý theo luồng nên một lần đo trên máy chủ của dự án này (sharp 0.35, số tuỳ máy): mỗi file ~99 MB RSS và ~208 ms CPU, 8 file cùng lúc (5,9 MB trên đường truyền) đẩy RSS lên thêm 445 MB — trong khi 8 ảnh chụp thật 6,85 MB (gấp 9 lần dung lượng) chỉ tốn 17 MB. Bộ nhớ thật tuỳ định dạng, decoder, thao tác (thao tác cần cả ảnh như xoay tốn hơn nhiều) và mức song song. Không có giới hạn đồng thời, một đợt ảnh như vậy có thể làm worker chạm trần bộ nhớ container và bị hệ điều hành giết (exit 137) — một KHẢ NĂNG, không phải kết cục chắc chắn.',
+          en: 'A single-colour PNG compresses absurdly well: the file is 758 KB but its header declares 16,000 × 16,000 = 256 million pixels. It passes every size/MIME/magic-byte check (the 10 MB cap from step 2). It also passes sharp’s DEFAULT limit: `limitInputPixels` defaults to 268,402,689 px (0x3FFF²) — more than 256 million. Fully decoded to 8-bit RGBA it would need about 16000 × 16000 × 4 bytes ≈ 1 GB; in practice libvips (sharp’s engine) streams, and one measurement on this project’s server (sharp 0.35, numbers vary by machine) found ~99 MB RSS and ~208 ms CPU per file, with 8 at once (5.9 MB on the wire) adding 445 MB of RSS — while 8 real 6.85 MB photos (nine times the bytes) cost 17 MB. Real memory depends on format, decoder, operation (whole-image operations such as rotation cost far more) and concurrency. Without a concurrency limit, a burst of such images can push a worker into its container memory limit and get it killed by the OS (exit 137) — a POSSIBILITY, not a certain outcome.',
         },
-        payload: { fileBytes: 4096, declaredPixels: 400_000_000, decompressedBytes: 1_600_000_000, ratio: '390000:1' },
+        payload: { fileBytes: 758_000, declaredPixels: 256_000_000, sharpDefaultLimit: 268_402_689, fullRgbaBytes: 1_024_000_000, measuredRssPerFile: '~99 MB', measured8Concurrent: '+445 MB RSS' },
         nodeStates: { worker: 'error' },
         sfx: 'error',
-        log: { vi: 'Killed process 8821 (node) total-vm:2.1GB · exit 137', en: 'Killed process 8821 (node) total-vm:2.1GB · exit 137' },
+        log: { vi: 'worker RSS +445 MB khi 8 ảnh bom giải mã cùng lúc (số đo trong dự án)', en: 'worker RSS +445 MB with 8 bomb images decoding at once (project measurement)' },
         teachingNote: {
-          vi: 'Bài học chung: giới hạn theo BYTE là chưa đủ, phải giới hạn theo thứ SẼ NỞ RA. Cùng nguyên lý với zip bomb và XML billion-laughs.',
-          en: 'The general lesson: limiting BYTES is not enough, you must limit what those bytes EXPAND INTO. Same principle as zip bombs and the XML billion-laughs attack.',
+          vi: 'Bài học chung: giới hạn theo BYTE là chưa đủ, phải giới hạn cả thứ SẼ NỞ RA (số điểm ảnh, số kênh) VÀ tài nguyên dùng để giải mã (số việc chạy đồng thời, bộ nhớ). Cùng nguyên lý với zip bomb và XML billion-laughs.',
+          en: 'The general lesson: limiting BYTES is not enough — also limit what they EXPAND INTO (pixels, channels) AND the resources spent decoding (concurrent jobs, memory). Same principle as zip bombs and the XML billion-laughs attack.',
         },
       });
       steps.push({
@@ -321,10 +392,10 @@ export const uploadScenario: Scenario = {
         duration: 1500,
         title: { vi: 'Cách vá: chặn theo SỐ ĐIỂM ẢNH, không theo dung lượng', en: 'The fix: cap PIXELS, not bytes' },
         detail: {
-          vi: 'sharp có tuỳ chọn limitInputPixels — đặt trần (ví dụ 100 triệu điểm ảnh) thì nó từ chối NGAY khi đọc header, trước khi cấp phát một byte bộ nhớ nào. Kèm theo: đọc metadata trước để kiểm width/height, đặt trần bộ nhớ cho container worker, và đưa file hỏng vào DLQ thay vì thử lại vô tận.',
-          en: 'sharp exposes limitInputPixels — set a ceiling (say 100 million pixels) and it refuses at header-parse time, before allocating a single byte. Alongside it: read metadata first to check width/height, cap the worker container\'s memory, and route poisoned files to a DLQ instead of retrying forever.',
+          vi: 'Theo tài liệu sharp 0.35: `limitInputPixels` — “không xử lý ảnh đầu vào có số điểm ảnh (width × height) vượt giới hạn này”, và nó GIẢ ĐỊNH kích thước khai trong metadata là đáng tin. Dự án đặt 100 triệu (~10000 × 10000, trên mọi máy ảnh điện thoại/DSLR phổ thông) thay cho mặc định 268 triệu. Phép so được làm khi đọc header, TRƯỚC khi giải mã dữ liệu điểm ảnh — nhưng không phải “trước khi cấp phát một byte nào”: bộ đệm chứa file đầu vào đã nằm trong RAM rồi. Kèm theo: đọc metadata trước để kiểm width/height và trả lỗi rõ ràng (“quá nhiều điểm ảnh” khác “không phải ảnh”); GIỚI HẠN SỐ ẢNH GIẢI MÃ ĐỒNG THỜI (dự án dùng 4); đặt trần bộ nhớ cho container worker; ghi trạng thái REJECTED vào CSDL và đưa file hỏng vào DLQ với số lần thử hữu hạn thay vì thử lại vô tận.',
+          en: 'Per the sharp 0.35 docs: `limitInputPixels` — “do not process input images where the number of pixels (width × height) exceeds this limit”, and it ASSUMES the dimensions in the metadata can be trusted. The project sets 100 million (~10000 × 10000, above every mainstream phone/DSLR) instead of the 268 million default. The comparison happens when the header is read, BEFORE pixel data is decoded — but not “before allocating a single byte”: the input file buffer is already in RAM. Alongside it: read metadata first to check width/height and return a clear error (“too many pixels” differs from “not an image”); LIMIT HOW MANY IMAGES DECODE AT ONCE (the project uses 4); cap the worker container’s memory; record REJECTED in the database and route poisoned files to a DLQ with a bounded number of attempts instead of retrying forever.',
         },
-        payload: { limitInputPixels: 100_000_000, onExceed: 'reject before allocation', containerMemLimit: '512m' },
+        payload: { limitInputPixels: 100_000_000, sharpDefault: 268_402_689, onExceed: 'reject before decoding pixels', maxConcurrentDecodes: 4, containerMemLimit: '512m (ví dụ / example)', status: 'REJECTED' },
         nodeStates: { worker: 'success', db: 'success' },
         sfx: 'lock',
       });

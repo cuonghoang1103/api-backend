@@ -22,7 +22,7 @@ import { useAuthStore } from '@/store/authStore';
 import { userName, workApi, workError, type DashboardWidget, type ProjectConfig, type WorkDashboard } from '@/lib/work-api';
 import ProjectHeader from '@/components/work/ProjectHeader';
 import IssueDrawer from '@/components/work/IssueDrawer';
-import { useLookups, useProject, useProjectRealtime, wk } from '@/components/work/hooks';
+import { useLookups, useProject, useProjectRealtime, wk, projectErrorTitle } from '@/components/work/hooks';
 import { Dialog, EmptyState, Field, Popover, Spinner, useToggle, PageLoading } from '@/components/work/ui';
 import { ConfirmDialog } from '@/components/work/settings/shared';
 import { defaultWidgets, WIDGET_META, WidgetBody } from '@/components/work/dashboards/widgets';
@@ -48,7 +48,7 @@ function DashboardsPageInner() {
   const { pid, config, isLoading, error } = useProject(decodeURIComponent(params.ws), decodeURIComponent(params.key).toUpperCase());
   if (isLoading) return <PageLoading />;
   if (error || !config || !pid) {
-    return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('dash.mayDeleted')} />;
+    return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('dash.mayDeleted')} />;
   }
   return <DashboardsView config={config} pid={pid} />;
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   DndContext,
   DragEndEvent,
@@ -9,7 +9,7 @@ import {
   DragStartEvent,
   MouseSensor,
   TouchSensor,
-  closestCenter,
+  useDroppable,
   useSensor,
   useSensors,
 } from '@dnd-kit/core';
@@ -31,6 +31,7 @@ const ReactPlayer = dynamicImport(() => import('react-player'), { ssr: false });
 import type { HubFile, HubLink } from '@/lib/api';
 import { hubApi, hubFileApi } from '@/lib/api';
 import { cn } from '@/lib/utils';
+import { taoVungThaKanban } from '@/lib/vungThaKanban';
 
 interface HubKanbanBoardProps {
   links: HubLink[];
@@ -47,6 +48,14 @@ const COLUMNS = [
   { id: 'learning', label: 'Dang hoc', color: 'text-neon-orange', borderColor: 'border-neon-orange/40' },
   { id: 'done', label: 'Hoan thanh', color: 'text-neon-emerald', borderColor: 'border-neon-emerald/40' },
 ];
+
+const vungTha = taoVungThaKanban({ laCot: (id) => COLUMNS.some((c) => c.id === id) });
+
+/** Khung cột là vùng thả — trước đây chỉ THẺ là vùng thả nên cột trống không nhận được gì. */
+function KhungCot({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
+  const { setNodeRef } = useDroppable({ id });
+  return <div ref={setNodeRef} className={className}>{children}</div>;
+}
 
 type CardItem = { type: 'link'; data: HubLink } | { type: 'file'; data: HubFile };
 
@@ -140,7 +149,7 @@ export default function HubKanbanBoard({
   return (
     <DndContext
       sensors={sensors}
-      collisionDetection={closestCenter}
+      collisionDetection={vungTha}
       onDragStart={handleDragStart}
       onDragOver={handleDragOver}
       onDragEnd={handleDragEnd}
@@ -149,8 +158,9 @@ export default function HubKanbanBoard({
         {COLUMNS.map((col) => {
           const colItems = getItemsForColumn(allItems, col.id);
           return (
-            <div
+            <KhungCot
               key={col.id}
+              id={col.id}
               className={cn(
                 'flex w-72 shrink-0 flex-col rounded-2xl border bg-darkcard/40 backdrop-blur-xl',
                 col.borderColor,
@@ -199,7 +209,7 @@ export default function HubKanbanBoard({
                   )}
                 </div>
               </SortableContext>
-            </div>
+            </KhungCot>
           );
         })}
       </div>

@@ -13,6 +13,7 @@ import { useTranslation } from '@/hooks/useTranslation';
 import { snippetCommentsApi } from '@/lib/exp-hub-api';
 import type { SnippetComment, SnippetCommentAuthor } from '@/types/exp-hub';
 import { ReactionBar } from './ReactionBar';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 function authorName(a: SnippetCommentAuthor | null, fallback: string): string {
   return a?.displayName || a?.fullName || a?.username || fallback;
@@ -182,14 +183,9 @@ function CommentItem({
     <li className={isReply ? 'ml-6 border-l border-[var(--border-color)] pl-3' : ''}>
       <div className="flex gap-2.5">
         {/* Avatar */}
-        {comment.author?.avatarUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={comment.author.avatarUrl} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
-        ) : (
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500/20 text-sm font-bold text-violet-600 dark:text-violet-300">
+        <AnhDaiDien src={comment.author?.avatarUrl} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" thay={<span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-violet-500/20 text-sm font-bold text-violet-600 dark:text-violet-300">
             {initial(comment.author)}
-          </span>
-        )}
+          </span>} />
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 text-sm">

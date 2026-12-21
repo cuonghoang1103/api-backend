@@ -15,6 +15,7 @@ import toast from 'react-hot-toast';
 import { messagingApi, type MessagingMessage } from '@/lib/api';
 import { useMessagingStore } from '@/store/messagingStore';
 import { cn } from '@/lib/utils';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 export default function ChuyenTiepModal({ tin, onDong }: { tin: MessagingMessage; onDong: () => void }) {
   const threads = useMessagingStore((s) => s.threads);
@@ -90,14 +91,9 @@ export default function ChuyenTiepModal({ tin, onDong }: { tin: MessagingMessage
             const tt = trangThai[t.id];
             return (
               <li key={t.id} className="flex items-center gap-3 rounded-xl px-2 py-2 hover:bg-[var(--ms-fill-2)]">
-                {t.peer?.avatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={t.peer.avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover" />
-                ) : (
-                  <div className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: 'var(--ms-brand)' }}>
+                <AnhDaiDien src={t.peer?.avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover" thay={<div className="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: 'var(--ms-brand)' }}>
                     {ten.charAt(0).toUpperCase()}
-                  </div>
-                )}
+                  </div>} />
                 <span className="min-w-0 flex-1 truncate text-[14px] text-text-primary">{ten}</span>
                 <button
                   type="button"

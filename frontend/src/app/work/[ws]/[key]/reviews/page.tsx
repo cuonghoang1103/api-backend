@@ -13,7 +13,7 @@ import { workError, type ProjectConfig } from '@/lib/work-api';
 import ProjectHeader from '@/components/work/ProjectHeader';
 import { PageFocusButton } from '@/components/work/shell/panes';
 import IssueDrawer from '@/components/work/IssueDrawer';
-import { useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import ReviewList from '@/components/work/quality/ReviewList';
 import ReviewDetail from '@/components/work/quality/ReviewDetail';
@@ -90,7 +90,7 @@ function Inner() {
   const params = useParams<{ ws: string; key: string }>();
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
   if (config.role === 'CLIENT' || config.clientView) return <EmptyState title={wt('school.notAvail')} body={wt('q6.notAvailBody')} />;
   return <ReviewsView config={config} pid={pid} />;
 }

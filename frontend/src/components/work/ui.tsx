@@ -479,7 +479,7 @@ export function priorityOf(priority: number) {
 export function PriorityIcon({ priority, size = 15, showLabel, className }: { priority: number; size?: number; showLabel?: boolean; className?: string }) {
   const p = priorityOf(priority);
   const Icon = p.value === 1 ? AlertOctagon : p.Icon;
-  const label = `${p.label} priority`;
+  const label = wt('status.prioAria', { level: p.label });
   return (
     <span title={label} aria-label={label} role="img" className={cn('inline-flex shrink-0 items-center gap-1.5', className)}>
       <Icon size={size} style={{ color: p.color }} strokeWidth={2.25} aria-hidden="true" />
@@ -571,10 +571,24 @@ export const Spinner = ({ size = 16 }: { size?: number }) => (
  * "một thanh tiêu đề + vài hàng" thay cho vòng quay trơ trọi giữa màn hình.
  * Dùng chung cho mọi trang /work để chỗ nào cũng tải trông như nhau.
  */
+/** Chờ quá 12 giây thì nói rõ và đưa nút tải lại — khung xương quay mãi thì không ai biết là đã hỏng (WEB-36). */
+const CHO_LAU_MS = 12_000;
+
 export function PageLoading({ rows = 6, label = wt('common.loading') }: { rows?: number; label?: string }) {
+  const [lau, setLau] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setLau(true), CHO_LAU_MS);
+    return () => window.clearTimeout(t);
+  }, []);
   return (
     <div role="status" aria-live="polite" className="flex h-full min-h-[200px] w-full flex-col gap-3 overflow-hidden p-5 md:p-6">
       <span className="sr-only">{label}</span>
+      {lau && (
+        <div className="flex flex-wrap items-center gap-3 rounded-[8px] border border-[var(--w-border)] bg-[var(--w-sunken)] px-3 py-2 text-[13px] text-[var(--w-text-2)]">
+          <span className="min-w-0 flex-1">{wt('common.loadingSlow')}</span>
+          <button type="button" className="w-btn" onClick={() => window.location.reload()}>{wt('common.retryLoad')}</button>
+        </div>
+      )}
       <div className="flex items-center gap-3" aria-hidden="true">
         <span className="w-skel h-6 w-6 !rounded-full" />
         <span className="w-skel h-4 w-[38%] max-w-[260px]" />
@@ -605,7 +619,10 @@ export function EmptyState({ title, body, action, icon }: { title: string; body?
   const notFound = NOT_FOUND_RE.test(title);
   const same = body && body.trim().replace(/[.!]$/, '').toLowerCase() === title.trim().replace(/[.!]$/, '').toLowerCase();
   const text = same ? (notFound ? wt('common.notFoundBody') : undefined) : body;
-  const act = action ?? (notFound ? (
+  const taiHong = title === wt('common.projectLoadFailed');
+  const act = taiHong ? (
+    <button type="button" className="w-btn w-btn-primary" onClick={() => window.location.reload()}>{wt('common.retryLoad')}</button>
+  ) : action ?? (notFound ? (
     <div className="flex flex-wrap items-center justify-center gap-2">
       <Link href="/work?tab=my-work" className="w-btn w-btn-primary">{wt('common.backToMyWork')}</Link>
       <Link href="/work?tab=workspaces" className="w-btn">{wt('common.workspaces')}</Link>

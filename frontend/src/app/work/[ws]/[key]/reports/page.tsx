@@ -9,7 +9,7 @@ import { Suspense, useCallback } from 'react';
 import { useParams, usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { workError, type ProjectConfig } from '@/lib/work-api';
 import ProjectHeader from '@/components/work/ProjectHeader';
-import { useLookups, useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useLookups, useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import { cn } from '@/lib/utils';
 import BurndownTab from '@/components/work/reports/BurndownTab';
@@ -163,7 +163,7 @@ function ReportsPageInner() {
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   if (isLoading) return <PageLoading />;
   if (error || !config || !pid) {
-    return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('dash.mayDeleted')} />;
+    return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('dash.mayDeleted')} />;
   }
   return <ReportsView config={config} pid={pid} />;
 }

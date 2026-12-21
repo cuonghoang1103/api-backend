@@ -5,6 +5,7 @@
  * Kiểu ở đây phải khớp với service backend — đổi một bên thì đổi bên kia.
  */
 import { api } from './api';
+import { cauQuaNhanh, giayPhaiCho, laTranChung } from './loiTam';
 import { localizeError } from '@/components/work/i18n/errors';
 import { translate, type WKey } from '@/components/work/i18n/core';
 import { currentWorkLocale } from '@/components/work/i18n/store';
@@ -1259,6 +1260,7 @@ export function workError(err: unknown, fallback?: string): string {
   // Máy chủ gửi sẵn câu song ngữ (vd 422 WORK_DIAGRAM_NO_SOURCE: message = "EN / VI", data.en + data.vi) ⇒ lấy đúng một vế.
   const both = e?.response?.data?.data;
   if (both && typeof both.en === 'string' && typeof both.vi === 'string') return currentWorkLocale() === 'vi' ? both.vi : both.en;
+  if (laTranChung(err)) return cauQuaNhanh(giayPhaiCho(err), currentWorkLocale() === 'vi');
   const server = e?.response?.data?.error || e?.response?.data?.message;
   // i18n 10/10: câu theo ngôn ngữ CT Work cho các mã/câu hay gặp (components/work/i18n/errors.ts). Máy chủ không đổi.
   const network = !e?.response && (e?.code === 'ERR_NETWORK' || !!e?.request);

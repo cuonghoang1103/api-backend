@@ -640,8 +640,8 @@ export default function NotesSidebar({
         )}
       </div>
 
-      {/* ── Bộ lọc nhanh: một dòng, cuộn ngang khi hẹp ── */}
-      <div className="mb-1.5 flex items-center gap-1 overflow-x-auto px-2 pb-0.5 [scrollbar-width:none]">
+      {/* ── Bộ lọc nhanh: hẹp thì xuống dòng (cuộn ngang giấu thanh cuộn ⇒ không ai thấy "Thùng rác") ── */}
+      <div className="mb-1.5 flex flex-wrap items-center gap-1 px-2 pb-0.5">
         <FilterPill active={filter === 'tree'} icon={<FolderTree className="h-3 w-3" />} label="Cây" onClick={() => cb.onChangeFilter('tree')} />
         <FilterPill active={filter === 'favorites'} icon={<Star className="h-3 w-3" />} label="Yêu thích" onClick={() => cb.onChangeFilter('favorites')} />
         <FilterPill active={filter === 'needs-review'} icon={<AlertCircle className="h-3 w-3" />} label="Cần ôn" onClick={() => cb.onChangeFilter('needs-review')} />

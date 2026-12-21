@@ -11,7 +11,7 @@ import { useParams } from 'next/navigation';
 import { workError } from '@/lib/work-api';
 import ProjectHeader from '@/components/work/ProjectHeader';
 import HelpButton from '@/components/work/help/HelpButton';
-import { useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import { ModuleOff, studioOn } from '@/components/work/studio/shared';
 import PortalView from '@/components/work/portal/PortalView';
@@ -22,7 +22,7 @@ function Inner() {
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   useProjectRealtime(pid);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : undefined} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : undefined} />;
   return (
     <div className="flex h-full flex-col">
       {/* tools={false}: khách không có khoá chỉnh sửa / AI — chỉ giữ nút trợ giúp. */}

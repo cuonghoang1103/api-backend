@@ -2,6 +2,7 @@ import type { status as En } from '../en/status';
 import type { Strings } from '../core';
 
 export const status: Strings<typeof En> = {
+  prioAria: 'Độ ưu tiên: {level}',
   prioHighest: 'Cao nhất',
   prioHigh: 'Cao',
   prioMedium: 'Trung bình',

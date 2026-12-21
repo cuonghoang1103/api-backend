@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { Heart, MessageSquare, Loader2, Pencil, Trash2, Send, X } from 'lucide-react';
 import { voiceApi, type VoiceComment } from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 function timeAgo(iso: string): string {
   const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
@@ -175,14 +176,9 @@ function CommentItem({
 
   return (
     <li className="flex gap-3">
-      {comment.author.avatarUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={comment.author.avatarUrl} alt={name(comment.author)} className="w-9 h-9 rounded-full object-cover shrink-0" />
-      ) : (
-        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center text-xs font-bold text-white shrink-0">
+      <AnhDaiDien src={comment.author.avatarUrl} alt={name(comment.author)} className="w-9 h-9 rounded-full object-cover shrink-0" thay={<div className="w-9 h-9 rounded-full bg-gradient-to-br from-neon-indigo to-neon-violet flex items-center justify-center text-xs font-bold text-white shrink-0">
           {name(comment.author).slice(0, 1).toUpperCase()}
-        </div>
-      )}
+        </div>} />
       <div className="min-w-0 flex-1">
         <div className="rounded-2xl bg-darkcard/60 border border-darkborder px-3.5 py-2.5">
           <div className="flex items-center gap-2">

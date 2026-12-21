@@ -1316,11 +1316,11 @@ function NotesPageInner() {
             <>
               {/* Đường dẫn trang cha, canh cùng bề rộng với thân ghi chú
                   (max-w-[760px] của editor) để không lệch khỏi cột chữ. */}
-              {(breadcrumb.length > 0 || treeSubjectFor(selected.subjectId)) && (
+              {/* Trang gốc: tên môn/chương đã có ngay trên tiêu đề (NoteEditor) ⇒ chỉ hiện khi có trang cha. */}
+              {breadcrumb.length > 0 && (
                 <div className="mx-auto w-full max-w-[760px] px-4 pt-4 sm:px-6">
                   <NoteBreadcrumb
                     trail={breadcrumb}
-                    subjectName={treeSubjectFor(selected.subjectId)?.name ?? null}
                     onOpen={(id) => { void selectNote(id); }}
                   />
                 </div>

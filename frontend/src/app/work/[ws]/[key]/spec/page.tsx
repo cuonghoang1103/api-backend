@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 import { workApi, workError, workStudioApi, workStudioKeys, type ProjectConfig } from '@/lib/work-api';
 import { workS6Api, workS6Keys, type SpecReview } from '@/lib/work-s6-api';
 import ProjectHeader from '@/components/work/ProjectHeader';
-import { useProject, useProjectRealtime } from '@/components/work/hooks';
+import { useProject, useProjectRealtime, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading, relativeTime } from '@/components/work/ui';
 import { Select } from '@/components/work/settings/shared';
 import { studioOn } from '@/components/work/studio/shared';
@@ -176,7 +176,7 @@ function SpecPage() {
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   useProjectRealtime(pid);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : undefined} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : undefined} />;
   const restricted = config.role === 'CLIENT';
   return (
     <div className="flex h-full flex-col">

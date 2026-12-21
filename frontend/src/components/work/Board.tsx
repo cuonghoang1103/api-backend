@@ -17,17 +17,18 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  closestCorners, DndContext, DragOverlay, KeyboardSensor, PointerSensor, useDroppable, useSensor, useSensors,
+  DndContext, DragOverlay, KeyboardSensor, TouchSensor, useDroppable, useSensor, useSensors,
   type DragEndEvent, type DragOverEvent, type DragStartEvent,
 } from '@dnd-kit/core';
 import {
-  SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy,
+  SortableContext, useSortable, verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { ChevronDown, ChevronRight, Layers, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { ChuotSensor, taoPhimKanban, taoVungThaKanban } from '@/lib/vungThaKanban';
 import {
   workApi, workError, workErrorStatus, type BoardColumn, type BoardData, type IssueCard, type ProjectConfig, type StatusCategory,
 } from '@/lib/work-api';
@@ -46,6 +47,8 @@ import { statusName, typeName } from '@/components/work/i18n/names';
 export { CardBody } from './board/BoardCard';
 
 const COL_W = 284;
+const laCot = (id: string | number) => typeof id === 'string' && id.startsWith('col:');
+const phimKanban = taoPhimKanban(laCot);
 /** Cột co giãn cho vừa màn hình: tối thiểu 260px (hẹp thì cuộn ngang), tối đa 380px. */
 const COL_STYLE = { flex: '1 0 0', minWidth: 260, maxWidth: 380 } as const;
 
@@ -72,7 +75,7 @@ function SortableCard({ issue, lk, onOpen, disabled, subtasks, inDone, showParen
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Translate.toString(transform), transition }}
-      className={cn('relative cursor-grab rounded-[8px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--w-accent-border)] active:cursor-grabbing', isDragging && 'opacity-35 [&>div]:border-dashed [&>div]:shadow-none')}
+      className={cn('relative cursor-grab touch-manipulation select-none rounded-[8px] [-webkit-touch-callout:none] outline-none focus-visible:ring-2 focus-visible:ring-[var(--w-accent-border)] active:cursor-grabbing', isDragging && 'opacity-35 [&>div]:border-dashed [&>div]:shadow-none')}
       {...attributes}
       // UX-A ARIA: dnd-kit gán role=button, mà thẻ có nút sub-task bên trong (nested-interactive).
       // Thẻ là một NHÓM có tên (mã + tiêu đề); Enter mở thẻ, Space nhấc lên kéo như cũ.
@@ -332,9 +335,13 @@ export default function Board({ config, lk, data, visible, onOpen, toolbarLeadin
   const active = activeId ? byId.get(activeId) : undefined;
 
   const sensors = useSensors(
-    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(ChuotSensor, { activationConstraint: { distance: 6 } }),
+    // Cảm ứng: giữ một nhịp rồi mới nhấc thẻ — vuốt nhanh vẫn là cuộn bảng.
+    useSensor(TouchSensor, { activationConstraint: { delay: 220, tolerance: 8 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: phimKanban }),
   );
+  const khungRef = useRef<HTMLDivElement>(null);
+  const vungTha = useMemo(() => taoVungThaKanban({ laCot, khung: () => khungRef.current?.getBoundingClientRect() }), []);
 
   const move = useMutation({
     mutationFn: (v: { num: number; statusId?: number; beforeIssueId: number | null; afterIssueId: number | null; version: number }) =>
@@ -404,6 +411,8 @@ export default function Board({ config, lk, data, visible, onOpen, toolbarLeadin
       }
       statusId = options[0];
     }
+    // Cùng cột nhưng khác làn: không có gì để đổi (đừng âm thầm đẩy thẻ xuống cuối cột).
+    if (statusId === undefined && t.lane !== lane) return;
 
     // Thứ tự mới trong ô đích: bỏ thẻ ra, chèn vào chỗ thả.
     const full = cells.get(lane)?.get(target.key) ?? [];
@@ -471,8 +480,8 @@ export default function Board({ config, lk, data, visible, onOpen, toolbarLeadin
       />
       <TruncatedStrip data={data} />
       <CardAgesCtx.Provider value={cardAges}>
-      <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd} onDragCancel={onDragCancel}>
-        <div className="min-h-0 flex-1 overflow-auto [scrollbar-gutter:stable]">
+      <DndContext sensors={sensors} collisionDetection={vungTha} onDragStart={onDragStart} onDragOver={onDragOver} onDragEnd={onDragEnd} onDragCancel={onDragCancel}>
+        <div ref={khungRef} className="min-h-0 flex-1 overflow-auto [scrollbar-gutter:stable]">
           <div className="flex min-h-full min-w-max flex-col px-4 pb-4">
             {/* Đầu cột — dính trên cùng khi cuộn dọc */}
             <div className="sticky top-0 z-[2] flex gap-3 bg-[var(--w-panel)] pb-1.5 pt-3">

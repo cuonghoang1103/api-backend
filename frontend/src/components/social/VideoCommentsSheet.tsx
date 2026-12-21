@@ -15,6 +15,7 @@ import { socialApi } from '@/lib/api';
 import { linkifyToNodes } from '@/lib/linkify';
 import { useFeedL } from '@/lib/feedLang';
 import ProAvatarRing, { ProTag } from '@/components/common/ProAvatarRing';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 export default function VideoCommentsSheet({
   post, onClose, onCommentAdded,
@@ -111,12 +112,7 @@ export default function VideoCommentsSheet({
                 <div key={c.id} className="flex items-start gap-2.5">
                   <ProAvatarRing isPro={pro} size="sm">
                     <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center overflow-hidden rounded-full bg-white/10 text-xs font-bold text-white/70">
-                      {u.avatarUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={u.avatarUrl} alt={display} className="h-full w-full object-cover" />
-                      ) : (
-                        display.charAt(0).toUpperCase()
-                      )}
+                      <AnhDaiDien src={u.avatarUrl} alt={display} className="h-full w-full object-cover" thay={display.charAt(0).toUpperCase()} />
                     </div>
                   </ProAvatarRing>
                   <div className="min-w-0 flex-1">

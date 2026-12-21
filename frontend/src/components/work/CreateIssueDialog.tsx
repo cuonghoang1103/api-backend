@@ -248,6 +248,8 @@ export default function CreateIssueDialog({ open, onClose, config, defaults, onC
       qc.invalidateQueries({ queryKey: wk.backlog(config.id) });
       const sprintName = issue.sprintId ? config.sprints.find((s) => s.id === issue.sprintId)?.name : null;
       toast.success(sprintName ? wt('create.createdIn', { key: lk.issueKey(issue.number), where: sprintName }) : level === 0 && config.type !== 'KANBAN' ? wt('create.createdBacklog', { key: lk.issueKey(issue.number) }) : wt('create.created', { key: lk.issueKey(issue.number) }), {
+        // Hộp còn mở ("tạo tiếp") ⇒ đừng che nút đóng ở góc trên phải.
+        ...(another ? { position: 'bottom-left' as const } : {}),
         action: onCreated ? { label: wt('common.open'), onClick: () => onCreated(issue.number) } : undefined,
       });
       if (another) {
@@ -338,7 +340,7 @@ export default function CreateIssueDialog({ open, onClose, config, defaults, onC
             <span>{wt('create.template')} <span className="font-medium text-[var(--w-text-2)]">{appliedTemplate.name}</span></span>
             <span aria-hidden>·</span>
             <button type="button" className="rounded-[3px] font-medium text-[var(--w-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--w-accent-border)]" onClick={clearTemplate}>
-              {wt('board.clear')}
+              {wt('board.clearTemplate')}
             </button>
           </div>
         ) : templateOfType && isDocEmpty(desc) ? (

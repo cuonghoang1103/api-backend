@@ -18,7 +18,7 @@ import {
 import IssueDrawer from '@/components/work/IssueDrawer';
 import ProjectHeader from '@/components/work/ProjectHeader';
 import { AssigneePicker } from '@/components/work/fields';
-import { useLookups, useProject, useProjectRealtime, wk } from '@/components/work/hooks';
+import { useLookups, useProject, useProjectRealtime, wk, projectErrorTitle } from '@/components/work/hooks';
 import { Dialog, EmptyState, isTyping, Popover, PriorityIcon, Spinner, useToggle, PageLoading } from '@/components/work/ui';
 import { ConfirmDialog } from '@/components/work/settings/shared';
 import { blobError, saveBlob } from '@/components/work/search/ExportMenu';
@@ -588,7 +588,7 @@ function Inner() {
   const { pid, config, isLoading, error } = useProject(params.ws, params.key);
   const cycleId = Number(params.cycleId);
   if (isLoading) return <PageLoading />;
-  if (error || !config || !pid) return <EmptyState title={wt('common.projectNotFound')} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
+  if (error || !config || !pid) return <EmptyState title={projectErrorTitle(error)} body={error ? workError(error) : wt('common.projectNotFoundBody')} />;
   if (!Number.isInteger(cycleId) || cycleId <= 0) return <EmptyState title={wt('tests.cycleNotFound')} />;
   return <CycleView config={config} pid={pid} cycleId={cycleId} />;
 }

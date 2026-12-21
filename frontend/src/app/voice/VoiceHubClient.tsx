@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { Search, Play, Eye, Heart, MessageSquare, Loader2, Radio, Youtube, Video, Mic } from 'lucide-react';
 import { voiceApi, type VoicePostCard, type VoiceSeries, type VoiceType } from '@/lib/api';
 import { VOICE_TYPE_ORDER, typeMeta, posterFor, formatDuration, formatVoiceDate } from './voiceMeta';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 function MediaIcon({ kind, className }: { kind: string; className?: string }) {
   if (kind === 'YOUTUBE') return <Youtube className={className} />;
@@ -63,12 +64,7 @@ function Card({ post }: { post: VoicePostCard }) {
     <Link href={`/voice/${post.slug}`} className="group block">
       <Poster post={post} />
       <div className="mt-3 flex gap-3">
-        {post.author?.avatarUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={post.author.avatarUrl} alt="" className="w-9 h-9 rounded-full object-cover shrink-0 mt-0.5" />
-        ) : (
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-neon-indigo to-neon-violet shrink-0 mt-0.5" />
-        )}
+        <AnhDaiDien src={post.author?.avatarUrl} alt="" className="w-9 h-9 rounded-full object-cover shrink-0 mt-0.5" thay={<div className="w-9 h-9 rounded-full bg-gradient-to-br from-neon-indigo to-neon-violet shrink-0 mt-0.5" />} />
         <div className="min-w-0">
           <h3 className="text-[15px] font-semibold text-text-primary leading-snug line-clamp-2 group-hover:text-neon-violet transition-colors">
             {post.title}

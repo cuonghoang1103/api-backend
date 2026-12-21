@@ -59,6 +59,7 @@ import SlashMenu, { type SlashMenuRef } from '@/components/notes/SlashMenu';
 import NoteTableOfContents from '@/components/notes/NoteTableOfContents';
 import NotePropertiesPanel from '@/components/notes/NotePropertiesPanel';
 import NoteFormatDiff from '@/components/notes/NoteFormatDiff';
+import AnhDaiDien from '@/components/common/AnhDaiDien';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -595,7 +596,7 @@ export default function NoteEditor({ note, tree, onSave, onDuplicate, ownerContr
                   style={{ backgroundColor: user.color }}
                   title={`${user.name}${user.id === collaboration.localUser.id ? ' (bạn)' : ''}`}
                 >
-                  {user.avatarUrl ? <img src={user.avatarUrl} alt="" className="h-full w-full object-cover" /> : user.name.slice(0, 1).toUpperCase()}
+                  <AnhDaiDien src={user.avatarUrl} alt="" className="h-full w-full object-cover" thay={user.name.slice(0, 1).toUpperCase()} />
                   <span className="sr-only">{user.name}{user.id === collaboration.localUser.id ? ' (bạn)' : ''}</span>
                 </span>
               ))}

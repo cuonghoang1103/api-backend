@@ -9,7 +9,7 @@ import {
   Archive, Blocks, Bot, Boxes, CalendarClock, Columns3, Download, Gauge, GitMerge, Github, Link2, MessageSquareShare, Shapes, SlidersHorizontal, Tag, TextCursorInput, Trash2, TriangleAlert, Upload, Users, Workflow, Zap,
 } from 'lucide-react';
 import { workError } from '@/lib/work-api';
-import { useProject } from '@/components/work/hooks';
+import { useProject, projectErrorTitle } from '@/components/work/hooks';
 import { EmptyState, PageLoading } from '@/components/work/ui';
 import { PageHeader, ReadOnlyNotice, SettingsLayout, type NavGroup, type TabDef } from '@/components/work/settings/shared';
 import ProjectHeader from '@/components/work/ProjectHeader';
@@ -116,7 +116,7 @@ function ProjectSettings() {
         <PageHeader title={wt('palette.projectSettings')} />
         <div className="min-h-0 flex-1 overflow-y-auto">
           <EmptyState
-            title={wt('common.projectNotFound')}
+            title={projectErrorTitle(error)}
             body={workError(error, wt('settings.projNotExist'))}
             action={
               <div className="flex flex-wrap justify-center gap-2">

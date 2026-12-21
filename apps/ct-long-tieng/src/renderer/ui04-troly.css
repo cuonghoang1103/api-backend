@@ -109,6 +109,15 @@ html.ui-04 {
       &.dung { border-color: color-mix(in srgb, var(--goc) 40%, var(--vien-nhat)); }
       &.loi { border-color: color-mix(in srgb, var(--do) 40%, var(--vien-nhat)); }
       &.da-hoan { opacity: 0.85; }
+      /* AIDIFF2112: bảng thay đổi + cảnh báo chữ chồng */
+      .bang-thay-doi { font-size: var(--co-11); color: var(--chu-phu);
+        summary { cursor: pointer; color: var(--chu-mo); }
+        ul { margin: 4px 0 0; padding-left: 16px; display: grid; gap: 2px; line-height: 1.45; }
+        li[data-loai="them"]::marker { content: "+ "; color: var(--viet); }
+        li[data-loai="sua"]::marker { content: "~ "; color: var(--goc); }
+        li[data-loai="xoa"]::marker { content: "− "; color: var(--do); }
+      }
+      .canh-bao-chong { color: var(--goc); }
     }
 
     /* Trạng thái trống + chip */

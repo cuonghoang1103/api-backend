@@ -28,6 +28,7 @@ const vungCua = (l: LuotTroLy): VungSua | null => {
   return VUNG.get(l) ?? null;
 };
 import { ChipGoiYUi04, DauBuoc, GioTin, IconTl, KhoiDangLam, TheKetQua, useUi04 } from './troLyUi04';
+import { bangThayDoi, canhBaoChuChong } from './troLyKeHoach';
 import { DanhSachPhienBan, IconPb, NutSoSanh, type QuayVe } from './PhienBanTroLy';
 import { boPhienBanDaXoa, cauTruocQuayVe, gioPhienBan, khoaQuayVe, lenhQuayVe, luuPhienBanLuot, luuTruocQuayVe, moTaTrangThai } from './phienBanDung';
 import { theoDoiCua } from './phienBanTay';
@@ -59,7 +60,8 @@ const TEN_CONG_CU: Record<string, string> = {
 
 /** Chế độ: sửa theo lời (mặc định) · lên ý tưởng (kịch bản/hook/shot list, không sửa) · dựng nháp trọn từ một câu. */
 const CHE_DO = {
-  sua: { ten: 'Sửa', goiY: 'Ví dụ: chữ “HÀ NỘI” sau người ở giây 2–5, kiểu nảy từng từ', dau: '' },
+  // AIDIFF2112: Sửa ⇒ nói kế hoạch TRƯỚC khi sửa + tránh chữ đè lớp chữ sẵn có (báo cáo GPT 21/12).
+  sua: { ten: 'Sửa', goiY: 'Ví dụ: chữ “HÀ NỘI” sau người ở giây 2–5, kiểu nảy từng từ', dau: '[CHẾ ĐỘ SỬA] Trước khi gọi công cụ sửa: doc_du_an để biết các lớp sẵn có, rồi viết KẾ HOẠCH 1–4 dòng (thêm / sửa / xoá gì, clip hay lớp nào, từ giây nào tới giây nào). Không đặt chữ mới đè lên lớp chữ đang hiện cùng lúc cùng chỗ — dời vị trí (kieu.y) hoặc thời gian, hoặc hỏi lại. Sửa xong tóm tắt ngắn. Yêu cầu: ' },
   'y-tuong': {
     ten: 'Lên ý tưởng', goiY: 'Ví dụ: Reel 30 giây giải thích Docker cho người mới, quay ở bàn làm việc',
     dau: '[CHẾ ĐỘ LÊN Ý TƯỞNG — chưa sửa bản dựng] Xem thư viện/khung/lời nếu liên quan, rồi đưa: 3 hook 3 giây đầu; kịch bản theo cảnh (lời + chữ trên màn hình); shot list (góc máy, khung dọc/ngang, ánh sáng, thời lượng); gợi ý buổi quay tới; phong cách dựng (nhịp cắt, chữ, nhạc, màu, chuyển cảnh). Ý người dùng: ',
@@ -428,6 +430,7 @@ export function TroLyAi({ mucId, thucHien }: { mucId: string; thucHien: ThucHien
     const ketQua = l?.ketQua && d.luot && cuoiLuot.get(d.luot) === i ? (
       <TheKetQua
         luot={l} vung={vungCua(l)} coDoi={l.truoc !== undefined && l.sau !== undefined && l.truoc !== l.sau} ban={dang}
+        thayDoi={bangThayDoi(l.truoc, l.sau)} canhBao={canhBaoChuChong(l.truoc, l.sau)}
         hoanTac={() => hoanTacLuot(l.id)} xem={() => xemLuot(l.id)}
         phu={l.phienBan ? <NutSoSanh mucId={mucId} id={l.phienBan} quayVe={quayVePb} /> : null}
       />

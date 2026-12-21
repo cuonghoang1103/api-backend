@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — App CT Lồng Tiếng (Trợ lý AI, chế độ Sửa) — AI đặt chữ đè lên lớp chữ sẵn có, không cho biết đã đổi gì (AIDIFF2112)
+- **Triệu chứng:** GPT thử 0.4.8: nhờ CuongMini (chế độ Sửa) thêm chữ ⇒ chữ mới nằm chồng lên chữ đã có cùng lúc cùng chỗ; thẻ kết quả chỉ ghi "Xong · n bước" + nút Hoàn tác, không nói lượt vừa thêm / sửa / xoá gì, ở giây nào.
+- **Nguyên nhân:** `src/renderer/dung/TroLyAi.tsx` › `CHE_DO.sua.dau = ''` (chế độ Sửa không dặn AI đọc lớp sẵn có / nói kế hoạch trước); `troLyUi04.tsx › TheKetQua` chỉ có vùng sửa (`vungThayDoi`) để làm nút Xem, không có bảng thay đổi, không kiểm chữ chồng.
+- **Cách sửa:** `renderer/dung/troLyKeHoach.ts` — `bangThayDoi` (rãnh chính / lớp / âm thanh / video phủ / cài đặt toàn bài, kèm mốc thời gian cũ → mới) + `canhBaoChuChong` (chữ mới hoặc vừa sửa đè chữ khác > 0,2 s, tâm lệch < 0,2 × 0,08 khung). Thẻ kết quả hiện "Đã đổi n mục — cả lượt là MỘT bước ⌘Z" + danh sách + cảnh báo ⚠; nút đổi tên "Bỏ thay đổi" (vẫn một bước ⌘Z, `kiemHoanTacLuot` cũ). Chế độ Sửa có lời dặn: `doc_du_an` → KẾ HOẠCH 1–4 dòng → mới gọi công cụ sửa, không đặt chữ đè. Test `troLyKeHoach.test.ts` (dựng đúng ca GPT trên lịch sử thật: cảnh báo 1 cặp, chữ góc trên không bị báo, Bỏ một lần về đúng bản trước). App thử: công thức "Look điện ảnh" ⇒ thẻ "Đã đổi 1 mục · Cài đặt toàn bài", Bỏ thay đổi ⇒ màu về 0.
+- **Ảnh hưởng:** AI vẫn áp thẳng (bảng là SAU khi áp, đọc như bản xem trước — Bỏ = một bước); "kế hoạch trước khi áp" chỉ là lời dặn cho mô hình, không phải cổng duyệt cứng.
+- **Bài học:** mọi thao tác hàng loạt do máy làm phải trả lại một bản kê đọc được (cái gì, ở đâu, lúc nào) — "Xong · 3 bước" không đủ để người dùng tin.
+
 ### 21/12/2026 — App CT Lồng Tiếng (công cụ AI trên máy) — thẻ "cần tải" Whisper / Demucs không nói nguồn tải và trạng thái từng phần (CANCAI2112)
 - **Triệu chứng:** GPT thử 0.4.8: Phụ đề Whisper / Tách giọng Demucs chỉ báo "cần tải thư viện Python (~1 GB) + model"; không rõ tải từ đâu, phần nào đã có, thiếu Python thì sao — nên không dám bấm.
 - **Nguyên nhân:** `src/renderer/dung/CongCuAi.tsx › CanGoi` và hộp `MoHinhAi.tsx › HopTaiMoHinh` chỉ hiện dung lượng + giấy phép; URL nguồn (Hugging Face, dl.fbaipublicfiles.com, PyPI ghim sha256) có sẵn trong `shared/moHinh.ts` / `khoaPip.ts` nhưng không đưa ra giao diện; đường có model của thẻ không hiện cảnh báo thiếu Python.

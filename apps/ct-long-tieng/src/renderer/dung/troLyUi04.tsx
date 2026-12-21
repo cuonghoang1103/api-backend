@@ -5,6 +5,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Icon } from '../Hinh';
 import { chuTienDo, gioPhut, mmss, tienDoLuot, type ChipGoiY, type LuotTroLy, type TtBuoc, type VungSua } from './troLyBuoc';
+import type { DongThayDoi } from './troLyKeHoach';
 import '../ui04-troly.css';
 
 const laUi04 = (): boolean => typeof document !== 'undefined' && document.documentElement.classList.contains('ui-04');
@@ -69,8 +70,10 @@ export function KhoiDangLam({ luot, dung, dangDung }: { luot: LuotTroLy | null; 
 }
 
 /** Thẻ kết quả cuối một lượt: tình trạng + Hoàn tác lượt + Xem chỗ sửa. */
-export function TheKetQua({ luot, vung, coDoi, ban, hoanTac, xem, phu }: {
+export function TheKetQua({ luot, vung, coDoi, ban, hoanTac, xem, phu, thayDoi = [], canhBao = [] }: {
   luot: LuotTroLy; vung: VungSua | null; coDoi: boolean; ban: boolean; hoanTac: () => void; xem: () => void;
+  /** AIDIFF2112: bảng thay đổi của lượt (troLyKeHoach.ts) + cảnh báo chữ chồng. */
+  thayDoi?: DongThayDoi[]; canhBao?: string[];
   /** L4b: nút So sánh + khung trước/sau (PhienBanTroLy.tsx) khi lượt đã lưu phiên bản. */
   phu?: ReactNode;
 }) {
@@ -91,9 +94,19 @@ export function TheKetQua({ luot, vung, coDoi, ban, hoanTac, xem, phu }: {
       {luot.daHoan ? (
         <div className="meta">Đã hoàn tác lượt này. ⇧⌘Z để làm lại.</div>
       ) : coDoi ? (
+        <>
+        {thayDoi.length > 0 && (
+          <details className="bang-thay-doi" open={thayDoi.length <= 6}>
+            <summary>Đã đổi {thayDoi.length} mục — cả lượt là MỘT bước ⌘Z</summary>
+            <ul aria-label="Thay đổi của lượt">
+              {thayDoi.map((d, i) => <li key={i} data-loai={d.loai}>{d.chu}</li>)}
+            </ul>
+          </details>
+        )}
+        {canhBao.map((c, i) => <div key={i} className="meta canh-bao-chong" role="alert">⚠ {c}</div>)}
         <div className="hang-nut">
-          <button className="nut nho" disabled={ban} onClick={hoanTac} data-goi-y="Gỡ thay đổi của lượt này" aria-label="Hoàn tác lượt này">
-            {Icon.hoanTac(12)} Hoàn tác
+          <button className="nut nho" disabled={ban} onClick={hoanTac} data-goi-y="Gỡ toàn bộ thay đổi của lượt này (một bước ⌘Z)" aria-label="Hoàn tác lượt này">
+            {Icon.hoanTac(12)} Bỏ thay đổi
           </button>
           {vung && (
             <button className="nut trong nho" onClick={xem} data-goi-y={vung.toanBai ? 'Phát từ đầu' : `Phát từ ngay trước chỗ vừa sửa (${mmss(vung.a)})`} aria-label="Xem chỗ vừa sửa">
@@ -101,6 +114,7 @@ export function TheKetQua({ luot, vung, coDoi, ban, hoanTac, xem, phu }: {
             </button>
           )}
         </div>
+        </>
       ) : (
         <div className="meta">Bản dựng không đổi.</div>
       )}

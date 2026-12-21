@@ -1025,17 +1025,29 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
   try {
     const enrollments = await prisma.enrollment.findMany({
       where: { userId: req.userId, status: 'ACTIVE' },
-      include: {
+      // CHỈ lấy cột cần dùng (21/12/2026): trước đây `include` kéo NGUYÊN hàng mọi bài học (cả nội dung bài) của
+      // mọi khoá đã ghi danh ⇒ tài khoản ghi danh nhiều khoá chờ ~26 s, nút chính ở trang chủ kẹt ô giữ chỗ.
+      select: {
+        id: true,
+        userId: true,
+        courseId: true,
+        enrolledAt: true,
+        expiresAt: true,
+        status: true,
         course: {
-          include: {
-            semester: true,
+          select: {
+            title: true,
+            slug: true,
+            thumbnailUrl: true,
+            courseCode: true,
+            semester: { select: { name: true } },
             sections: {
-              include: { lessons: { where: { isPublished: true } } },
+              select: { lessons: { where: { isPublished: true }, select: { id: true, title: true } } },
             },
           },
         },
-        lessonProgress: true,
-        certificate: true,
+        lessonProgress: { select: { lessonId: true, isCompleted: true, updatedAt: true } },
+        certificate: { select: { id: true, certificateNumber: true } },
       },
       orderBy: { enrolledAt: 'desc' },
     });

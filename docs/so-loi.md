@@ -3585,3 +3585,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** workflow dựng backend TRƯỚC rồi frontend với `NODE_HEAP_MB=11264` (runner 16GB không phải chia RAM); deploy lại bằng `--build-github`.
 - **Ảnh hưởng:** deploy trễ ~1,5 giờ; render máy nhà dừng ~70 phút; không mất dữ liệu.
 - **Bài học:** freeze một tiến trình không trả RAM — trước build nặng ở máy nhà phải đo `free -g` chứ không chỉ load; đường lùi `--build-github` phải được chạy thử định kỳ, nếu không nó mục dần theo kích thước bundle.
+
+### 21/12/2026 — Web — nút chính trang chủ thành "khung đen" ~26 s; code Roadmap đơn sắc (KHUNGDEN2112)
+- **Triệu chứng:** trang chủ đã đăng nhập: chỗ nút "Học tiếp" là một khối tối trống rất lâu; đo prod `GET /api/v1/courses/my` mất 25,8 s. Bài đọc bước Roadmap: code đơn sắc, chữ nhỏ, không nhãn ngôn ngữ, không nút chép (mục 74 danh sách GPT chưa làm).
+- **Nguyên nhân:** `src/routes/course.routes.ts` `/my` dùng `include` kéo NGUYÊN hàng mọi bài học (cả nội dung) của mọi khoá đã ghi danh chỉ để đếm; hero (`TrangChuV2.tsx`, bản sửa "hết nháy CTA" 5d0a6e00c) giữ ô giữ chỗ suốt lúc chờ. `BaiDocBuocV2.tsx` chưa có bộ tô màu.
+- **Cách sửa:** `/my` chỉ `select` cột cần; `useDuLieuTrangChu.ts` trần chờ 1,5 s rồi hiện CTA mặc định; `KhoiCodeV2.tsx` (highlight.js nạp lười qua exp-hub/hljsCore, nhãn ngôn ngữ, nút Chép, focus bàn phím, chữ 15px).
+- **Ảnh hưởng:** mọi người dùng đã đăng nhập có nhiều khoá ghi danh thấy hero hỏng ~26 s từ 5d0a6e00c; người đọc Roadmap khó đọc code.
+- **Bài học:** ô giữ chỗ chờ mạng phải có trần thời gian; endpoint đếm/tóm tắt không bao giờ `include` cả hàng có cột nội dung lớn — đo thời gian thật của API trước khi thêm trạng thái chờ phụ thuộc vào nó.

@@ -177,6 +177,76 @@
   border-radius: 0;
 }
 
+/* Khối code có đầu (nhãn ngôn ngữ + nút Chép) — KhoiCodeV2.tsx, mục 74 (21/12/2026). */
+.khoiCode {
+  margin-top: 0.875rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--c-code-border);
+  border-radius: var(--r-md);
+  background-color: var(--c-code-bg);
+  overflow: hidden;
+}
+.khoiCodeDau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem 0.3rem 0.875rem;
+  border-bottom: 1px solid var(--c-code-border);
+  font-size: var(--fs-caption);
+  color: #a6adbb;
+}
+.khoiCodeNhan {
+  font-family: var(--ff-mono);
+  letter-spacing: 0.02em;
+}
+.khoiCodeNut {
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--r-xs);
+  border: 1px solid transparent;
+  color: #d4d8e0;
+  background: transparent;
+  cursor: pointer;
+}
+.khoiCodeNut:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.khoiCodeNut:focus-visible,
+.khoiCode pre:focus-visible {
+  outline: 2px solid var(--c-focus, #8b7cf6);
+  outline-offset: -2px;
+}
+.baiDoc .khoiCode pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #d4d4d4;
+}
+/* Bảng màu token VS Code Dark+ (như .rich-content ở globals.css) — nền code tối ở cả hai giao diện nên dùng chung. */
+.khoiCode :global(.hljs-keyword),
+.khoiCode :global(.hljs-selector-tag),
+.khoiCode :global(.hljs-built_in) { color: #569cd6; }
+.khoiCode :global(.hljs-string),
+.khoiCode :global(.hljs-regexp) { color: #ce9178; }
+.khoiCode :global(.hljs-number),
+.khoiCode :global(.hljs-literal) { color: #b5cea8; }
+.khoiCode :global(.hljs-comment),
+.khoiCode :global(.hljs-quote) { color: #6a9955; font-style: italic; }
+.khoiCode :global(.hljs-title),
+.khoiCode :global(.hljs-function) { color: #dcdcaa; }
+.khoiCode :global(.hljs-type),
+.khoiCode :global(.hljs-class) { color: #4ec9b0; }
+.khoiCode :global(.hljs-name),
+.khoiCode :global(.hljs-tag) { color: #7ee787; }
+.khoiCode :global(.hljs-attr),
+.khoiCode :global(.hljs-attribute),
+.khoiCode :global(.hljs-variable),
+.khoiCode :global(.hljs-params),
+.khoiCode :global(.hljs-property) { color: #9cdcfe; }
+.khoiCode :global(.hljs-meta) { color: #c586c0; }
+
 .bangCuon {
   margin-top: 0.875rem;
   margin-bottom: 1rem;

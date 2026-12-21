@@ -85,6 +85,11 @@ export function useHocTiep(): { daDangNhap: boolean; muc: MucHocTiep[]; dangTai:
     }
     let huy = false;
     setDangTai(true);
+    // Trần chờ 1,5 s (21/12/2026): backend chậm thì hero hiện CTA mặc định thay vì ô giữ chỗ trống mãi (user thấy
+    // "khung đen" ~26 s). Kết quả về muộn vẫn cập nhật dải "Học tiếp" bên dưới.
+    const tran = setTimeout(() => {
+      if (!huy) setDangTai(false);
+    }, 1500);
     layData('/courses/my')
       .then((x) => {
         const ds = (Array.isArray(x) ? x : []) as Enrollment[];
@@ -107,6 +112,7 @@ export function useHocTiep(): { daDangNhap: boolean; muc: MucHocTiep[]; dangTai:
       });
     return () => {
       huy = true;
+      clearTimeout(tran);
     };
   }, [daDangNhap]);
 

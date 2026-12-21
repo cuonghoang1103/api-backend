@@ -443,7 +443,7 @@ export default function TrangKhoaV2({
                 <li aria-hidden="true" className="shrink-0">
                   /
                 </li>
-                <li aria-current="page" className="min-w-0 truncate text-ct-text-2">
+                <li aria-current="page" title={tenKhoa} className="min-w-0 truncate text-ct-text-2">
                   {isAcademy && course.courseCode ? giaiMa(course.courseCode) : tenKhoa}
                 </li>
               </ol>

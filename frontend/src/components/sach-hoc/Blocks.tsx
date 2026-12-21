@@ -237,15 +237,25 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
   const [checked, setChecked] = useState(false);
   const [shown, setShown] = useState<Record<number, boolean>>({});
   const [hints, setHints] = useState<Record<number, boolean>>({});
-  const results = b.items.map((it, i) => isRight(vals[i], it.answers));
+  /**
+   * 21/12/2026 (mục 78): câu dịch KHÁC đáp án mẫu chưa chắc là sai ("The infant sleeps." vẫn đúng).
+   * Người học tự xác nhận sau khi đối chiếu / hỏi gia sư ⇒ tính đúng, ghi rõ "tự xác nhận" — đáp án
+   * lưu là nội dung đã xác nhận, sửa câu là mất xác nhận. `daHoi`: câu đã gửi gia sư chấm (chống gửi trùng).
+   */
+  const [xacNhan, setXacNhan] = useState<Record<number, string>>({});
+  const [daHoi, setDaHoi] = useState<Record<number, string>>({});
+  const khopMau = b.items.map((it, i) => isRight(vals[i], it.answers));
+  const results = b.items.map((_, i) => khopMau[i] || (!!vals[i].trim() && xacNhan[i] === vals[i].trim()));
   const score = results.filter(Boolean).length;
+  const soTrong = vals.filter((v) => !v.trim()).length;
+  const soChuaKhop = b.items.length - score - soTrong;
 
   return (
-    <div className={s.quiz}>
+    <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>{b.title}</div>
       <div className={s.quizSub}>
         {b.kind === 'translate'
-          ? `Gõ câu tiếng ${ja ? 'Nhật (kana hoặc kanji đều được)' : zh ? 'Trung (gõ chữ Hán)' : 'Anh'}. Dịch khác đáp án mẫu mà vẫn đúng? Bấm "Nhờ gia sư chấm".`
+          ? `Gõ câu tiếng ${ja ? 'Nhật (kana hoặc kanji đều được)' : zh ? 'Trung (gõ chữ Hán)' : 'Anh'}. Máy chỉ so với đáp án mẫu — dịch khác mà vẫn đúng thì bấm "Nhờ gia sư chấm" hoặc tự xác nhận để tính điểm.`
           : 'Gõ đáp án vào ô trống rồi bấm Kiểm tra.'}
       </div>
       {b.items.map((it, i) => {
@@ -280,29 +290,64 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
             </div>
             {checked && vals[i].trim() && (
               <div className={s.feedback}>
-                {results[i] ? (
-                  <span className={s.good}><Check size={14} className="inline" /> Đúng</span>
+                {khopMau[i] ? (
+                  <span>
+                    <span className={s.good}><Check size={14} className="inline" /> Đúng</span>
+                    {it.why && <span className={s.loiGiai}><Inline text={it.why} /></span>}
+                  </span>
+                ) : results[i] ? (
+                  <span>
+                    <span className={s.good}><Check size={14} className="inline" /> Tính đúng (bạn tự xác nhận)</span>
+                    <span className={s.muted}> · Đáp án mẫu: <b>{it.answers[0]}</b> · </span>
+                    <button type="button" className={s.linkBtn} onClick={() => { const x = { ...xacNhan }; delete x[i]; setXacNhan(x); }}>Bỏ xác nhận</button>
+                  </span>
                 ) : (
                   <span>
-                    <span className={s.bad}><X size={14} className="inline" /> Chưa khớp đáp án mẫu. </span>
+                    {b.kind === 'translate' ? (
+                      <span className={s.chuaKhop}>Chưa khớp đáp án mẫu — chưa chắc là sai, câu dịch có thể đúng theo cách khác. </span>
+                    ) : (
+                      <span className={s.bad}><X size={14} className="inline" /> Chưa khớp đáp án mẫu. </span>
+                    )}
                     {shown[i] ? (
                       <span className={s.muted}>Đáp án: <b>{it.answers[0]}</b> </span>
                     ) : (
                       <button type="button" className={s.linkBtn} onClick={() => setShown({ ...shown, [i]: true })}>Xem đáp án</button>
                     )}
+                    {shown[i] && it.why && <span className={s.loiGiai}><Inline text={it.why} /></span>}
                     {b.kind === 'translate' && (
                       <>
+                        {' · '}
+                        {daHoi[i] === vals[i].trim() ? (
+                          <span className={s.muted}><Sparkles size={12} className="inline" /> Đã gửi gia sư — xem nhận xét ở khung CuongMini</span>
+                        ) : (
+                          <button
+                            type="button"
+                            className={s.linkBtn}
+                            onClick={() => {
+                              setDaHoi({ ...daHoi, [i]: vals[i].trim() });
+                              tutor.ask({
+                                label: `Chấm câu ${i + 1}: “${vals[i].trim().slice(0, 60)}”`,
+                                chu: it.q,
+                                cauHoi: `Câu tiếng Việt: "${it.q}". Tôi dịch: "${vals[i].trim()}". Đáp án mẫu: "${it.answers[0]}". Câu của tôi có đúng ngữ pháp và đúng nghĩa không (khác đáp án mẫu vẫn có thể đúng)? Mở đầu bằng một dòng kết luận: ĐÚNG / SAI / CHƯA CHẮC, rồi giải thích ngắn và sửa nếu cần.`,
+                              });
+                            }}
+                          >
+                            <Sparkles size={12} className="inline" /> Nhờ gia sư chấm
+                          </button>
+                        )}
                         {' · '}
                         <button
                           type="button"
                           className={s.linkBtn}
-                          onClick={() => tutor.ask({
-                            label: `Chấm câu ${i + 1}`,
-                            chu: it.q,
-                            cauHoi: `Câu tiếng Việt: "${it.q}". Tôi dịch: "${vals[i]}". Đáp án mẫu: "${it.answers[0]}". Câu của tôi đúng chưa? Nếu sai thì sai ở đâu và sửa thế nào?`,
-                          })}
+                          title="Sau khi đối chiếu đáp án mẫu hoặc gia sư xác nhận câu của bạn đúng — câu này sẽ được tính điểm, ghi rõ là tự xác nhận"
+                          onClick={() => {
+                            const nx = { ...xacNhan, [i]: vals[i].trim() };
+                            setXacNhan(nx);
+                            const sc = b.items.filter((x, k) => isRight(vals[k], x.answers) || (!!vals[k].trim() && nx[k] === vals[k].trim())).length;
+                            tutor.report(b.id, Math.round((sc / b.items.length) * 100));
+                          }}
                         >
-                          <Sparkles size={12} className="inline" /> Nhờ gia sư chấm
+                          Câu mình đúng — tính điểm
                         </button>
                       </>
                     )}
@@ -314,10 +359,16 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
         );
       })}
       <div className={s.quizFoot}>
-        {checked ? <span className={s.score}>Đúng {score}/{b.items.length}</span> : <span />}
+        {checked ? (
+          <span className={s.score}>
+            Đúng {score}/{b.items.length}
+            {soChuaKhop > 0 && <span className={s.scorePhu}> · {soChuaKhop} chưa khớp mẫu</span>}
+            {soTrong > 0 && <span className={s.scorePhu}> · {soTrong} câu chưa làm</span>}
+          </span>
+        ) : <span />}
         <div className="flex gap-2">
           {checked && (
-            <button type="button" className={s.btnGhost} onClick={() => { setVals(b.items.map(() => '')); setChecked(false); setShown({}); }}>
+            <button type="button" className={s.btnGhost} onClick={() => { setVals(b.items.map(() => '')); setChecked(false); setShown({}); setXacNhan({}); setDaHoi({}); }}>
               <RotateCcw size={14} /> Làm lại
             </button>
           )}
@@ -353,7 +404,7 @@ function Mcq({ b }: { b: Extract<Block, { t: 'mcq' }> }) {
   const done = Object.keys(pick).length;
   const score = b.items.filter((it, i) => pick[i] === it.correct).length;
   return (
-    <div className={s.quiz}>
+    <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>{b.title}</div>
       <div className={s.quizSub}>Chọn một đáp án. Chọn xong sẽ thấy ngay đúng sai và lý do.</div>
       {b.items.map((it, i) => {
@@ -379,7 +430,7 @@ function Mcq({ b }: { b: Extract<Block, { t: 'mcq' }> }) {
         );
       })}
       <div className={s.quizFoot}>
-        <span className={s.score}>{done ? `Đúng ${score}/${done} câu đã làm` : ''}</span>
+        <span className={s.score}>{done ? `Đã làm ${done}/${b.items.length} câu · đúng ${score}` : ''}</span>
         {done > 0 && (
           <button type="button" className={s.btnGhost} onClick={() => setPick({})}><RotateCcw size={14} /> Làm lại</button>
         )}
@@ -409,7 +460,7 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
     tutor.report(b.id, Math.round((right / b.items.length) * 100));
   };
   return (
-    <div className={s.quiz}>
+    <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>{b.title ?? 'Nghe và chép lại'}</div>
       <div className={s.quizSub}>Trong phòng thi bạn chỉ được nghe một lần. Hãy cố nghe ít lần nhất.</div>
       {b.items.map((it, i) => {
@@ -601,6 +652,22 @@ function renderBlock(b: Block, i: number) {
             );
           }
           case 'note':
+            // 21/12/2026 (mục 97): "Bản dịch …" là phần XEM SAU KHI LÀM — trước đây hiện sẵn ngay dưới bài, trái với
+            // hướng dẫn "làm xong mới mở". Nay thu gọn mặc định (details/summary: bấm hoặc Enter/Space để mở).
+            if (/^Bản dịch/i.test(b.title)) {
+              return (
+                <details key={i} className={`${s.note} ${s.note_info} ${s.noteGon}`}>
+                  <summary className={s.noteGonTom}>
+                    <span className={s.noteIcon} aria-hidden>📌</span>
+                    <span className={s.noteTitle}>{b.title}</span>
+                    <span className={s.noteGonGoi}>Làm xong rồi bấm để mở</span>
+                  </summary>
+                  <ul className={s.noteList}>
+                    {b.items.map((it, j) => <li key={j} className={s.noteItem}><Inline text={it} /></li>)}
+                  </ul>
+                </details>
+              );
+            }
             return (
               <div key={i} className={`${s.note} ${s[`note_${noteTone(b.title)}`]}`}>
                 {noteTone(b.title) === 'warn' ? (

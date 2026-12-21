@@ -30,7 +30,13 @@ export type SuKien =
   | { type: 'cau'; i: number; text: string; audioUrls: string[]; giongThat: string }
   | { type: 'xong'; noi: string; nghe: string; meta: MetaLuot; moc: MocLuot; duong: string; usd?: number }
   | { type: 'loi'; lyDo: string; message: string };
-export interface KetQuaCham { thang: 'band' | 'diem'; tong: number; tieuChi: { ma: string; ten: string; diem: number; nhanXet: string }[]; nhanXet: string; goiY: string[] }
+export interface KetQuaCham {
+  thang: 'band' | 'diem'; tong: number; tieuChi: { ma: string; ten: string; diem: number; nhanXet: string }[]; nhanXet: string; goiY: string[];
+  /** Tiêu chí không chấm (Phát âm — buổi chỉ có bản chữ), cỡ mẫu và độ tin cậy (21/12/2026, mục 90). */
+  khongCham?: { ma: string; ten: string; lyDo: string }[];
+  mau?: { soLuot: number; soTu: number };
+  doTinCay?: 'thap' | 'vua';
+}
 
 const data = <T,>(p: Promise<{ data?: { data?: T } }>) => p.then((r) => r.data?.data as T);
 

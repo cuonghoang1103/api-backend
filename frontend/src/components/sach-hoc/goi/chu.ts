@@ -8,7 +8,11 @@ export type NgonNguUI = 'vi' | 'en';
 
 export function ngonNguUI(): NgonNguUI {
   if (typeof document === 'undefined') return 'vi';
-  return /(?:^|;\s*)locale=en\b/.test(document.cookie) ? 'en' : 'vi';
+  // 21/12/2026 (mục 92): khung khoá học (bài giảng, gia sư, phụ đề, lời CuongMini) LUÔN tiếng Việt, nên cookie
+  // `locale=en` của trang chung làm phòng luyện nói xen "Pause / Resume / Sentence / Save to review / Session summary"
+  // giữa giao diện Việt. Nay chỉ đổi sang tiếng Anh khi người học CHỌN RIÊNG cho phòng luyện nói (localStorage
+  // `cuongmini:ui = en`), không theo locale của trang.
+  try { return localStorage.getItem('cuongmini:ui') === 'en' ? 'en' : 'vi'; } catch { return 'vi'; }
 }
 
 const CHU = {
@@ -46,7 +50,7 @@ const CHU = {
   uocBand: ['Ước lượng band IELTS', 'Estimate IELTS band'],
   uocTrinhDo: ['Ước lượng trình độ', 'Estimate level'],
   dangCham: ['Đang chấm…', 'Scoring…'],
-  uocLuongGhiChu: ['Ước lượng từ bản ghi chữ của buổi này — để định hướng, không phải điểm thi thật.', 'Estimated from this session’s transcript — a guide, not an official score.'],
+  uocLuongGhiChu: ['Chỉ để định hướng luyện tập — không phải điểm thi IELTS thật, không thay giám khảo.', 'A practice guide only — not an official IELTS score.'],
   dong: ['Đóng phòng', 'Close'],
   oLai: ['Luyện tiếp', 'Keep practising'],
   chuanBi: ['Chuẩn bị', 'Preparation'],

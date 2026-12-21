@@ -14,7 +14,7 @@ import { isReady, type Course } from './course';
 import type { Chuoi } from './ChaoBuoiSang';
 import s from './course.module.css';
 
-export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, onGoi }: {
+export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, onGoi, onMoBaiTap }: {
   course: Course;
   done: string[];
   scores: Record<string, number>;
@@ -22,6 +22,8 @@ export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, o
   onMoBai: (id: string) => void;
   onMoBuoi: (n: number) => void;
   onGoi: (cheDo: 'phat-am' | 'tro-chuyen') => void;
+  /** Mở đúng bài chứa bài tập + cuộn tới bài tập đó (mục 88). */
+  onMoBaiTap?: (lessonId: string, quizId: string) => void;
 }) {
   const [chuoi, setChuoi] = useState<Chuoi | null>(null);
   useEffect(() => {
@@ -36,12 +38,23 @@ export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, o
   const tongBai = ngay.reduce((t, d) => t + d.tong, 0);
   const tongXong = ngay.reduce((t, d) => t + d.xong, 0);
   const baiTiep = course.readyLessons.find((l) => l.kind !== 'intro' && !done.includes(l.id));
-  // Bài tập điểm thấp: id bài tập mở đầu bằng "bN-"/"dN-"… ⇒ tìm buổi qua tiền tố id bài cùng buổi.
+  /**
+   * Bài tập điểm thấp — 21/12/2026 (mục 88): trước đây chỉ suy ra BUỔI qua tiền tố id ("d1-…") rồi mở tổng quan
+   * buổi ⇒ ba dòng cùng ghi "Ngày 1", bấm đâu cũng về một chỗ. Nay tra mục lục bài tập (manifest: id → tên bài tập,
+   * bài chứa nó) ⇒ hiện tên bài tập + tên bài, bấm là mở thẳng bài và cuộn tới bài tập. Không tra được ⇒ lối cũ.
+   */
+  const mucBaiTap = useMemo(() => {
+    const m = new Map<string, { title: string; lessonId: string; n: number }>();
+    for (const d of course.days) for (const q of course.summary(d).quizzes) if (!m.has(q.id)) m.set(q.id, { title: q.title, lessonId: q.lessonId, n: d.n });
+    return m;
+  }, [course]);
   const yeu = useMemo(() => Object.entries(scores).filter(([, p]) => p < 70).sort((a, b) => a[1] - b[1]).slice(0, 5).map(([id, p]) => {
+    const q = mucBaiTap.get(id);
+    const bai = q ? course.allLessons.find((l) => l.id === q.lessonId) : undefined;
     const tienTo = /^([a-z]+\d+)-/.exec(id)?.[1];
-    const d = tienTo ? course.days.find((x) => x.lessons.some((l) => l.id.startsWith(`${tienTo}-`))) : undefined;
-    return { id, p, n: d?.n, ten: d ? course.dayName(d.n) : '' };
-  }), [scores, course]);
+    const d = q ? course.days.find((x) => x.n === q.n) : tienTo ? course.days.find((x) => x.lessons.some((l) => l.id.startsWith(`${tienTo}-`))) : undefined;
+    return { id, p, n: d?.n, ten: d ? course.dayName(d.n) : '', baiTap: q?.title, tenBai: bai?.title, lessonId: q?.lessonId };
+  }), [scores, course, mucBaiTap]);
   const tb = Object.values(scores).length ? Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / Object.values(scores).length) : null;
   const ten = course.lang === 'ja' ? 'tiếng Nhật' : course.lang === 'zh' ? 'tiếng Trung' : 'tiếng Anh';
 
@@ -82,12 +95,23 @@ export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, o
         <section className={s.hlKhoi}>
           <h4><AlertTriangle size={14} /> Bài tập nên làm lại</h4>
           {yeu.map((y) => (
-            <button key={y.id} type="button" className={s.hlDong} disabled={!y.n} onClick={() => y.n && onMoBuoi(y.n)}>
+            <button
+              key={y.id}
+              type="button"
+              className={s.hlDong}
+              disabled={!y.n && !y.lessonId}
+              title={y.lessonId ? `Mở bài "${y.tenBai ?? ''}" và tới bài tập này` : undefined}
+              onClick={() => { if (y.lessonId && onMoBaiTap) onMoBaiTap(y.lessonId, y.id); else if (y.n) onMoBuoi(y.n); }}
+            >
               <span className={s.hlDiem} data-thap={y.p < 50 || undefined}>{y.p}%</span>
-              <span>{y.ten || y.id}</span>
+              <span className={s.hlDongChu}>
+                <b>{y.baiTap ?? y.id}</b>
+                <small>{[y.ten, y.tenBai].filter(Boolean).join(' · ')}</small>
+              </span>
               <ChevronRight size={14} />
             </button>
           ))}
+          <p className={s.hlGhiChu}>Điểm lần làm gần nhất, dưới 70%. Làm lại đạt từ 70% là bài tự rời danh sách.</p>
         </section>
       )}
 

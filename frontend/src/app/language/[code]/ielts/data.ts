@@ -183,7 +183,7 @@ const D1_GRAMMAR: Lesson = {
       kind: 'translate',
       grammar: 'Câu đơn: S + V · S + V + O · S + V + C (be/seem/look + tính từ) · S + V + A. Nhớ thêm am/is/are trước tính từ.',
       items: [
-        { q: 'Em bé ngủ. (câu S + V)', hint: 'baby, sleep', answers: ['The baby sleeps.', 'Babies sleep.', 'A baby sleeps.'] },
+        { q: 'Em bé ngủ. (câu S + V)', hint: 'baby, sleep', answers: ['The baby sleeps.', 'Babies sleep.', 'A baby sleeps.', 'The infant sleeps.', 'An infant sleeps.', 'My baby sleeps.'] },
         { q: 'Tôi dùng Facebook. (S + V + O)', hint: 'use', answers: ['I use Facebook.'] },
         { q: 'Ứng dụng này miễn phí. (S + V + C)', hint: 'app, free', answers: ['This app is free.', 'The app is free.'] },
         { q: 'Bài đăng của cô ấy trông thú vị. (S + V + C)', hint: 'post, look, interesting', answers: ['Her post looks interesting.'] },

@@ -699,15 +699,20 @@
  * quang = từ đang học. Tô màu tuỳ hứng thì màu thành nhiễu.
  */
 
-/* dạ quang: từ đang học, điểm cần nhớ */
+/* dạ quang: từ đang học, điểm cần nhớ.
+ * 21/12/2026 (mục 86): trước đây là dải gradient chỉ tô 62% DƯỚI của hộp chữ ⇒ với cỡ chữ nhỏ (câu ví dụ) và
+ * font có phần trên cao cho dấu tiếng Việt, dải màu trông lệch/cụt, "như chỉ phủ một phần chữ". Nay tô CẢ hộp chữ
+ * (màu nhạt hơn để đủ tương phản với chữ đậm), lề ngang theo em, `box-decoration-break` giữ đều khi xuống dòng. */
 .hl {
-  padding: 0 3px;
-  border-radius: 4px;
-  background: linear-gradient(transparent 38%, #fde68a 38%);
+  padding: 0.05em 0.22em;
+  border-radius: 0.25em;
+  background: #fdeba6;
   color: inherit;
   font-weight: 650;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
-:global(html.theme-dark) .hl { background: linear-gradient(transparent 30%, rgba(250, 204, 21, 0.55) 30%); color: #fffbeb; }
+:global(html.theme-dark) .hl { background: rgba(250, 204, 21, 0.26); color: #fff7d6; }
 
 /* chữ đậm trong bài mang màu của loại bài, đậm hơn chữ thường */
 .p b, .cell b, .noteItem b, .exEn b { color: color-mix(in srgb, var(--k) 75%, var(--lh-ink)); font-weight: 700; }
@@ -2225,3 +2230,61 @@
 .boTapItem small { font-size: 12px; color: var(--lh-ink-3); }
 .boTapItem:hover { border-color: var(--lh-line); background: var(--lh-surface-2); }
 .boTapItemOn { border-color: var(--lh-accent); background: color-mix(in srgb, var(--lh-accent) 10%, var(--lh-surface)); }
+
+/* 21/12/2026 (mục 78): "chưa khớp đáp án mẫu" ở bài dịch KHÔNG phải "sai" — màu trung tính ấm, không đỏ. */
+.chuaKhop { color: #8a5a00; font-weight: 600; }
+:global(html.theme-dark) .chuaKhop { color: #f0c36e; }
+.scorePhu { font-weight: 500; color: var(--lh-ink-2); }
+/* Mục 87: nhãn khôi phục hội thoại + nút hỏi lại. */
+.khoiPhuc { display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; padding: 7px 10px; border-radius: 10px; background: var(--lh-surface-2); color: var(--lh-ink-2); font-size: 13px; line-height: 1.5; }
+.khoiPhuc svg { flex-shrink: 0; margin-top: 3px; }
+.nutHoiLai { margin-left: 8px; vertical-align: middle; }
+
+/* ── Mục 92 (21/12/2026): khung gia sư dễ đọc hơn ở 1024×660 + nút mở rộng ── */
+.thTrangThai { font-size: 12.5px; color: var(--lh-ink-2); }
+.thChao > p { font-size: 14px; }
+.turnA { font-size: 15px; }
+.turnQ { font-size: 14.5px; }
+.tutorRong .turnA { font-size: 16px; line-height: 1.75; }
+.tutorRong .turnQ { font-size: 15.5px; }
+.tutorRong .thChao > p, .tutorRong .chip { font-size: 14.5px; }
+.tutorRong .turnA :global(table) { font-size: 14.5px; }
+@media (min-width: 640px) {
+  .tutorSheetRong { width: min(760px, calc(100vw - 24px)); }
+}
+@media (min-width: 1280px) {
+  .layout.layoutGiaSuRong { grid-template-columns: 240px minmax(0, 1fr) 500px; }
+}
+@media (min-width: 1440px) {
+  .layout.layoutGiaSuRong { grid-template-columns: 260px minmax(0, 1fr) 580px; }
+}
+/* App desktop đo VÙNG NỘI DUNG (xem khối @container ctnoidung ở trên) — cỡ rộng không được phá bố cục 1–2 cột. */
+@container ctnoidung (max-width: 1023px) {
+  .layout.layoutGiaSuRong { grid-template-columns: minmax(0, 1fr); }
+}
+@container ctnoidung (min-width: 1024px) and (max-width: 1279px) {
+  .layout.layoutGiaSuRong { grid-template-columns: 250px minmax(0, 1fr); }
+}
+@media (max-width: 560px) { .nutRong { display: none; } }
+/* Mục 88: dòng "Bài tập nên làm lại" ghi tên bài tập + bài. */
+.hlDongChu { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.hlDongChu b { font-weight: 600; font-size: 13.5px; }
+.hlDongChu small { font-size: 12px; color: var(--lh-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hlGhiChu { margin: 6px 8px 0; font-size: 12px; color: var(--lh-ink-2); line-height: 1.5; }
+/* Mục 93: lời giải từng bước dưới câu điền. */
+.loiGiai { display: block; margin-top: 4px; padding: 6px 10px; border-left: 3px solid var(--lh-accent); border-radius: 0 8px 8px 0; background: var(--lh-accent-soft); color: var(--lh-ink); font-size: 14px; line-height: 1.6; }
+/* Mục 97: "Bản dịch" thu gọn mặc định. */
+.noteGon { display: block; }
+.noteGonTom { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; }
+.noteGonTom::-webkit-details-marker { display: none; }
+.noteGonTom:focus-visible { outline: 2px solid var(--lh-accent); outline-offset: 3px; border-radius: 6px; }
+.noteGonGoi { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--lh-accent); }
+.noteGon[open] .noteGonGoi { display: none; }
+.noteGon[open] .noteList { margin-top: 10px; }
+/* Mục 90/92: tổng kết buổi — chữ phụ to + sáng hơn; giới hạn ước lượng đặt sát điểm. */
+.goiTkO small, .goiTkTu small, .goiPhienTen small { font-size: 13px; color: rgba(237, 233, 254, 0.86); }
+.goiTieuChi span { font-size: 14px; color: rgba(237, 233, 254, 0.9); line-height: 1.5; }
+.goiTkCham { font-size: 15px; line-height: 1.6; }
+.goiTkGioiHan { padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); font-size: 13.5px; line-height: 1.55; color: rgba(237, 233, 254, 0.92); }
+.goiTkGioiHan[data-thap] { border-color: rgba(251, 191, 36, 0.5); background: rgba(251, 191, 36, 0.1); }
+.goiTieuChi > div[data-khong-cham] { background: transparent; border: 1px dashed rgba(255, 255, 255, 0.25); }

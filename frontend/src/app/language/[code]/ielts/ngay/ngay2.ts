@@ -390,9 +390,9 @@ const D2_WRITING: Lesson = {
       t: "table",
       head: ["Điểm cần biết", "Con số", "Giải thích thêm"],
       rows: [
-        ["Số từ (Word count)", "**Ít nhất 250 từ**", "Viết dưới 250 từ bị **trừ điểm** ở tiêu chí Task Response. Nên nhắm 260–300 từ; viết quá dài chỉ tốn thời gian và dễ sai."],
+        ["Số từ (Word count)", "**Ít nhất 250 từ**", "Viết dưới 250 từ thường bị **trừ điểm**, chủ yếu ở tiêu chí Task Response (mức trừ cụ thể không được công bố). Nên nhắm 260–300 từ; viết quá dài chỉ tốn thời gian và dễ sai."],
         ["Thời gian (Time)", "**40 phút**", "Cả bài Writing có 60 phút cho 2 task, không ai bấm giờ riêng. 40 phút là thời gian **nên dành** cho Task 2, còn 20 phút cho Task 1."],
-        ["Trọng số", "Task 2 **gấp đôi** Task 1", "Phần này sách chưa có: Task 2 chiếm khoảng 2/3 điểm Writing. Vì vậy nhiều người **làm Task 2 trước**."],
+        ["Trọng số", "Task 2 **gấp đôi** Task 1", "Task 2 chiếm khoảng 2/3 điểm Writing. Vì vậy nhiều người **làm Task 2 trước**. *(Bổ sung ngoài sách — nguồn: trang mô tả bài thi Writing của ielts.org.)*"],
       ],
     },
     {
@@ -461,10 +461,10 @@ const D2_WRITING: Lesson = {
         ["Mở bài — paraphrase", "It is often argued that young learners should start studying a second language at primary school.", "Người ta thường cho rằng trẻ nhỏ nên bắt đầu học ngôn ngữ thứ hai từ bậc tiểu học."],
         ["Mở bài — thesis", "I completely agree with this view for two main reasons.", "Tôi hoàn toàn đồng ý với quan điểm này vì hai lý do chính."],
         ["Thân bài 1 — ý chính", "Firstly, children learn new sounds and words more easily than adults.", "Thứ nhất, trẻ em học âm và từ mới dễ hơn người lớn."],
-        ["Thân bài 1 — giải thích", "This is because their brains are still flexible, so they can copy the sounds they hear without much effort.", "Đó là vì não của trẻ còn linh hoạt, nên trẻ có thể bắt chước những âm nghe được mà không mất nhiều công sức."],
-        ["Thân bài 1 — ví dụ", "For example, many Vietnamese children who start English at six can pronounce it almost like native speakers.", "Ví dụ, nhiều trẻ Việt Nam học tiếng Anh từ sáu tuổi có thể phát âm gần như người bản xứ."],
+        ["Thân bài 1 — giải thích", "This is because young children are often better at copying the sounds they hear, especially when they hear the language a lot.", "Đó là vì trẻ nhỏ thường bắt chước âm nghe được giỏi hơn, nhất là khi được nghe ngôn ngữ đó nhiều."],
+        ["Thân bài 1 — ví dụ", "For example, a six-year-old who hears and uses English every day may find it easier to pick up natural-sounding pronunciation than someone who only starts as an adult.", "Ví dụ, một em bé sáu tuổi được nghe và dùng tiếng Anh hằng ngày có thể bắt chước cách phát âm tự nhiên dễ hơn một người chỉ bắt đầu khi đã trưởng thành."],
         ["Thân bài 2 — ý chính", "Secondly, an early start gives children more opportunities in the future.", "Thứ hai, bắt đầu sớm cho trẻ nhiều cơ hội hơn trong tương lai."],
-        ["Thân bài 2 — giải thích", "Most universities and international companies require a good level of English, and children who start early usually reach that level sooner.", "Hầu hết trường đại học và công ty quốc tế đòi hỏi trình độ tiếng Anh tốt, và trẻ bắt đầu sớm thường đạt trình độ đó sớm hơn."],
+        ["Thân bài 2 — giải thích", "Many universities and international companies require a good level of English, and an early start gives children more years to reach that level.", "Nhiều trường đại học và công ty quốc tế đòi hỏi trình độ tiếng Anh tốt, và bắt đầu sớm cho trẻ nhiều năm hơn để đạt trình độ đó."],
         ["Thân bài 2 — ví dụ", "For instance, students who speak English well can win scholarships to study abroad.", "Chẳng hạn, học sinh giỏi tiếng Anh có thể giành học bổng du học."],
         ["Kết bài", "In conclusion, I believe learning a foreign language at primary school is highly beneficial because children learn faster and gain better chances later in life.", "Tóm lại, tôi tin học ngoại ngữ từ tiểu học rất có lợi vì trẻ học nhanh hơn và có nhiều cơ hội hơn sau này."],
       ],
@@ -514,9 +514,10 @@ const D2_WRITING: Lesson = {
       t: "note",
       title: "Ghi nhớ: điểm làm tròn thế nào",
       items: [
-        "Phần này sách chưa giảng. IELTS chỉ báo điểm theo bước **0.5** (5.0, 5.5, 6.0…). Trung bình ra số lẻ khác thì phải làm tròn.",
+        "IELTS chỉ báo điểm theo bước **0.5** (5.0, 5.5, 6.0…). Trung bình ra số lẻ khác thì phải làm tròn. *(Bổ sung ngoài sách.)*",
         "**Điểm tổng cả bài thi** (Overall — trung bình 4 kỹ năng Nghe, Đọc, Viết, Nói) làm tròn tới **0.5 gần nhất**, với luật chính thức: đuôi **.25 → lên .5**, đuôi **.75 → lên số nguyên kế tiếp**. Ví dụ 6.25 → **6.5**; 6.75 → **7.0**; 6.125 → **6.0**; 6.375 → **6.5**.",
-        "Điểm **từng bài Writing** thì IELTS không công bố công thức chi tiết. Giám khảo cũ thường chia sẻ rằng trung bình 4 tiêu chí được **làm tròn xuống** 0.5 gần nhất (6.75 → 6.5), rồi điểm Writing = Task 2 tính **gấp đôi** Task 1. Hãy coi đây là cách **ước lượng**, không phải luật chính thức.",
+        "Điểm **từng bài Writing** thì IELTS không công bố công thức chi tiết. Giám khảo cũ thường chia sẻ rằng trung bình 4 tiêu chí được **làm tròn xuống** 0.5 gần nhất (6.75 → 6.5), rồi điểm Writing = Task 2 tính **gấp đôi** Task 1. Hãy coi đây là cách **ước lượng**, không phải luật chính thức — và **đừng** áp luật làm tròn Overall (.25 → lên .5) cho điểm một bài viết. Khoá này (cả AI chấm Writing) dùng chung cách ước lượng này.",
+        "*Nguồn: luật làm tròn Overall theo trang “How IELTS is scored” của ielts.org; tỉ trọng Task 2 gấp đôi Task 1 theo trang mô tả bài thi Writing của ielts.org. Phần làm tròn điểm một bài là kinh nghiệm chia sẻ, không phải văn bản chính thức.*",
       ],
     },
     {
@@ -525,12 +526,12 @@ const D2_WRITING: Lesson = {
       title: "Tự tính điểm (6 câu) — ghi số dạng 6 hoặc 6.5",
       kind: "fill",
       items: [
-        { q: "Task 2: TR 6 · CC 6 · LR 6 · GRA 6 → điểm Task 2 = ___", answers: ["6", "6.0"] },
-        { q: "Task 2: TR 7 · CC 6 · LR 6 · GRA 5 → điểm Task 2 = ___", answers: ["6", "6.0"] },
-        { q: "Task 2: TR 6 · CC 5 · LR 6 · GRA 5 → điểm Task 2 = ___", answers: ["5.5"] },
-        { q: "Task 2: TR 8 · CC 7 · LR 7 · GRA 6 → điểm Task 2 = ___", answers: ["7", "7.0"] },
-        { q: "Overall: Nghe 7 · Đọc 6.5 · Viết 6 · Nói 6 → trung bình 6.375 → làm tròn thành ___", answers: ["6.5"] },
-        { q: "Overall: Nghe 6 · Đọc 6 · Viết 5.5 · Nói 5.5 → trung bình 5.75 → làm tròn thành ___", answers: ["6", "6.0"] },
+        { q: "Task 2: TR 6 · CC 6 · LR 6 · GRA 6 → điểm Task 2 = ___", answers: ["6", "6.0"], why: "(6 + 6 + 6 + 6) ÷ 4 = 24 ÷ 4 = **6.0** — chia hết, không cần làm tròn." },
+        { q: "Task 2: TR 7 · CC 6 · LR 6 · GRA 5 → điểm Task 2 = ___", answers: ["6", "6.0"], why: "(7 + 6 + 6 + 5) ÷ 4 = 24 ÷ 4 = **6.0**. Một tiêu chí cao (7) bù cho một tiêu chí thấp (5)." },
+        { q: "Task 2: TR 6 · CC 5 · LR 6 · GRA 5 → điểm Task 2 = ___", answers: ["5.5"], why: "(6 + 5 + 6 + 5) ÷ 4 = 22 ÷ 4 = **5.5** — đúng bước 0.5 nên giữ nguyên." },
+        { q: "Task 2: TR 8 · CC 7 · LR 7 · GRA 6 → điểm Task 2 = ___", answers: ["7", "7.0"], why: "(8 + 7 + 7 + 6) ÷ 4 = 28 ÷ 4 = **7.0**. (Nếu trung bình lẻ như 7.25 thì đây là điểm MỘT BÀI — ước lượng làm tròn xuống 7.0, không dùng luật Overall.)" },
+        { q: "Overall: Nghe 7 · Đọc 6.5 · Viết 6 · Nói 6 → trung bình 6.375 → làm tròn thành ___", answers: ["6.5"], why: "(7 + 6.5 + 6 + 6) ÷ 4 = 25.5 ÷ 4 = 6.375. Đây là điểm **Overall** (4 kỹ năng) ⇒ làm tròn tới 0.5 gần nhất: 6.375 gần 6.5 hơn 6.0 ⇒ **6.5**." },
+        { q: "Overall: Nghe 6 · Đọc 6 · Viết 5.5 · Nói 5.5 → trung bình 5.75 → làm tròn thành ___", answers: ["6", "6.0"], why: "(6 + 6 + 5.5 + 5.5) ÷ 4 = 23 ÷ 4 = 5.75. Luật **Overall** chính thức: đuôi **.75 → lên số nguyên kế tiếp** ⇒ **6.0**." },
       ],
     },
     {
@@ -584,7 +585,7 @@ const D2_SPEAKING: Lesson = {
         "Speaking **11–14 phút**, nói trực tiếp với giám khảo, **3 phần**.",
         "**Part 1** (4–5 phút): câu hỏi quen thuộc · **Part 2** (1 phút chuẩn bị + nói 1–2 phút theo cue card) · **Part 3** (4–5 phút): thảo luận sâu hơn.",
         "Chấm **4 tiêu chí**: trôi chảy · từ vựng · ngữ pháp · phát âm.",
-        "Không bao giờ trả lời cụt một chữ — luôn **trả lời + lý do + ví dụ**.",
+        "Tránh trả lời cụt một chữ — một khung **gợi ý** dễ dùng là **trả lời + lý do + ví dụ** (không phải công thức bắt buộc; giám khảo chấm độ tự nhiên, không đếm câu).",
       ],
     },
     { t: "h", text: "1. Tổng quan bài thi Nói" },
@@ -596,7 +597,7 @@ const D2_SPEAKING: Lesson = {
       t: "table",
       head: ["Phần", "Thời gian", "Giám khảo làm gì", "Bạn làm gì"],
       rows: [
-        ["**Part 1** — Introduction & Interview (Giới thiệu và phỏng vấn)", "4–5 phút", "Tự giới thiệu, hỏi tên, kiểm tra giấy tờ, rồi hỏi các câu **chung về bản thân**: quê quán, gia đình, học tập, công việc, sở thích.", "Trả lời ngắn gọn, tự nhiên, mỗi câu **2–3 câu** (khoảng 15–25 giây)."],
+        ["**Part 1** — Introduction & Interview (Giới thiệu và phỏng vấn)", "4–5 phút", "Tự giới thiệu, hỏi tên, kiểm tra giấy tờ, rồi hỏi các câu **chung về bản thân**: quê quán, gia đình, học tập, công việc, sở thích.", "Trả lời ngắn gọn, tự nhiên — gợi ý khoảng **2–3 câu** (15–25 giây), dài ngắn tuỳ câu hỏi."],
         ["**Part 2** — Long Turn (Lượt nói dài)", "3–4 phút", "Đưa bạn một **thẻ chủ đề** (cue card) có câu hỏi và các gợi ý, cùng giấy bút. Cho **1 phút chuẩn bị**, rồi để bạn nói; có thể hỏi thêm 1–2 câu ngắn sau đó.", "Ghi chú trong 1 phút, rồi nói liền **1–2 phút** (nên cố nói đủ 2 phút) theo các gợi ý trên thẻ."],
         ["**Part 3** — Discussion (Thảo luận)", "4–5 phút", "Hỏi các câu **sâu hơn, rộng hơn** liên quan tới chủ đề Part 2: ý kiến, so sánh, nguyên nhân, xu hướng xã hội.", "Nêu **ý kiến + lý do + ví dụ**, nói dài hơn Part 1 (khoảng 30–60 giây mỗi câu)."],
       ],
@@ -607,7 +608,7 @@ const D2_SPEAKING: Lesson = {
       title: "3 Part đặt cạnh nhau — độ khó tăng dần",
       caption: "Càng về sau câu trả lời càng **dài** và càng **trừu tượng**: Part 1 nói về **bạn**, Part 2 **kể một chuyện**, Part 3 bàn về **xã hội nói chung**.",
       cols: [
-        { title: "**Part 1** · 4–5 phút", anh: "speech-balloon", items: ["Câu hỏi **quen thuộc**: quê, học, việc, sở thích", "Khoảng 10–12 câu, 2–3 chủ đề", "Mỗi câu trả lời **2–3 câu** (15–25 giây)", "Thì hay dùng: **hiện tại đơn**"] },
+        { title: "**Part 1** · 4–5 phút", anh: "speech-balloon", items: ["Câu hỏi **quen thuộc**: quê, học, việc, sở thích", "Khoảng 10–12 câu, 2–3 chủ đề", "Gợi ý: mỗi câu trả lời **2–3 câu** (15–25 giây), linh hoạt", "Thì hay dùng: **hiện tại đơn**"] },
         { title: "**Part 2** · 3–4 phút", anh: "spiral-notepad", items: ["Một **cue card** + giấy bút", "**1 phút** chuẩn bị (ghi từ khoá)", "Nói liền **1–2 phút**, không bị ngắt", "Thì hay dùng: **quá khứ** khi kể chuyện"] },
         { title: "**Part 3** · 4–5 phút", anh: "thinking-face", items: ["Câu hỏi **sâu, rộng** nối từ chủ đề Part 2", "Ý kiến, so sánh, nguyên nhân, xu hướng", "Mỗi câu trả lời **30–60 giây**", "Nói về **người nói chung**, không chỉ bản thân"] },
       ],
@@ -616,7 +617,7 @@ const D2_SPEAKING: Lesson = {
       t: "note",
       title: "Ghi nhớ: 4 tiêu chí chấm Speaking",
       items: [
-        "Phần này sách chưa có. Giống Writing, Speaking chấm 4 tiêu chí, mỗi tiêu chí 25%:",
+        "Giống Writing, Speaking chấm 4 tiêu chí, mỗi tiêu chí 25% *(bổ sung ngoài sách — nguồn: IELTS Speaking band descriptors, ielts.org)*:",
         "**Fluency and Coherence** (Trôi chảy và mạch lạc): nói liền mạch, ít ngập ngừng, ý nối với nhau.",
         "**Lexical Resource** (Vốn từ): dùng từ đúng và đa dạng theo chủ đề.",
         "**Grammatical Range and Accuracy** (Ngữ pháp): đúng và có nhiều kiểu câu.",
@@ -627,7 +628,7 @@ const D2_SPEAKING: Lesson = {
     { t: "h", text: "2. Part 1 — Giới thiệu và phỏng vấn" },
     {
       t: "p",
-      text: "Part 1 là phần “làm nóng”: câu hỏi về những thứ **quen thuộc** để bạn bớt run. Đây là phần **dễ lấy điểm nhất**, nhưng rất nhiều người trả lời cụt một chữ (“Yes.”, “Hanoi.”) nên mất điểm trôi chảy.",
+      text: "Part 1 là phần “làm nóng”: câu hỏi về những thứ **quen thuộc** để bạn bớt run. Câu hỏi quen thuộc nên nhiều người thấy **dễ bắt đầu**, nhưng điểm vẫn chấm theo cả buổi nói — và rất nhiều người trả lời cụt một chữ (“Yes.”, “Hanoi.”) nên khó thể hiện độ trôi chảy.",
     },
     {
       t: "examples",
@@ -665,7 +666,7 @@ const D2_SPEAKING: Lesson = {
     },
     {
       t: "dialogue",
-      title: "Part 1 mẫu (khoảng band 6) — phần này sách chưa có",
+      title: "Part 1 mẫu — minh hoạ, ước lượng khoảng band 6 (bổ sung ngoài sách; bản chữ không đánh giá được phát âm và độ trôi chảy thật)",
       lines: [
         { who: "Examiner", role: "examiner", text: "Good morning. My name is Sarah. Could you tell me your full name, please?", vi: "Chào buổi sáng. Tôi tên là Sarah. Bạn có thể cho tôi biết họ tên đầy đủ không?" },
         { who: "Candidate", role: "candidate", text: "Good morning. My full name is Tran Minh Anh, but you can call me Anh.", vi: "Chào buổi sáng. Họ tên đầy đủ của tôi là Trần Minh Anh, nhưng chị có thể gọi tôi là Anh." },
@@ -720,7 +721,7 @@ const D2_SPEAKING: Lesson = {
     },
     {
       t: "dialogue",
-      title: "Part 2 mẫu (khoảng band 6) — phần này sách chưa có",
+      title: "Part 2 mẫu — minh hoạ, ước lượng khoảng band 6 (bổ sung ngoài sách; bản chữ không đánh giá được phát âm và độ trôi chảy thật)",
       lines: [
         { who: "Examiner", role: "examiner", text: "Now I'd like you to talk about a book you have read recently. You have one minute to prepare.", vi: "Bây giờ tôi muốn bạn nói về một cuốn sách bạn đọc gần đây. Bạn có một phút để chuẩn bị." },
         { who: "Candidate", role: "candidate", text: "I'd like to talk about The Alchemist, a short novel by the Brazilian writer Paulo Coelho. In Vietnamese it's called Nhà giả kim.", vi: "Tôi muốn nói về Nhà giả kim, một tiểu thuyết ngắn của nhà văn người Brazil Paulo Coelho." },
@@ -760,7 +761,7 @@ const D2_SPEAKING: Lesson = {
     },
     {
       t: "dialogue",
-      title: "Part 3 mẫu (khoảng band 6) — phần này sách chưa có",
+      title: "Part 3 mẫu — minh hoạ, ước lượng khoảng band 6 (bổ sung ngoài sách; bản chữ không đánh giá được phát âm và độ trôi chảy thật)",
       lines: [
         { who: "Examiner", role: "examiner", text: "Do young people in your country read as much as older people?", vi: "Người trẻ ở nước bạn có đọc sách nhiều như người lớn tuổi không?" },
         { who: "Candidate", role: "candidate", text: "I'd say they read just as much, but in a different way. Older people usually read newspapers and printed books, while young people read a lot on their phones, for example news articles and comics.", vi: "Tôi cho là họ đọc nhiều không kém, nhưng theo cách khác. Người lớn tuổi thường đọc báo và sách in, còn người trẻ đọc nhiều trên điện thoại, ví dụ bài báo và truyện tranh." },
@@ -793,7 +794,7 @@ const D2_SPEAKING: Lesson = {
     { t: "h", text: "5. Luyện nói" },
     {
       t: "p",
-      text: "Bấm nghe câu hỏi, ghi âm câu trả lời (15–25 giây mỗi câu), nghe lại rồi để AI chấm. Nhớ công thức: **trả lời thẳng → lý do → ví dụ**.",
+      text: "Bấm nghe câu hỏi, ghi âm câu trả lời (15–25 giây mỗi câu), nghe lại rồi để AI chấm. Khung gợi ý (không bắt buộc): **trả lời thẳng → lý do → ví dụ**. Band AI trả về là **ước lượng**, không phải điểm thi.",
     },
     {
       t: "speak",
@@ -907,6 +908,14 @@ const D2_HOMEWORK: Lesson = {
           correct: 0,
           why: "Đoạn văn: “It was **mainly caused by** the sudden fall in value of the Thai currency, the baht”. Việc nhà đầu tư rút tiền và khủng hoảng lan rộng là **hậu quả xảy ra sau**, không phải nguyên nhân chính.",
         },
+      ],
+    },
+    {
+      t: "note",
+      title: "Ghi chú: đoạn đọc đã giản lược",
+      items: [
+        "Đoạn văn viết cho bài luyện từ khoá nên nói gọn. Thực tế, việc Thái Lan thả nổi đồng baht (07/1997) thường được coi là **ngòi nổ**; nguyên nhân sâu xa gồm nợ ngắn hạn lớn bằng ngoại tệ, bong bóng tài sản và hệ thống tài chính yếu. Trong bài thi, bạn trả lời **theo đúng đoạn văn**, không theo hiểu biết riêng.",
+        "*Nguồn tham khảo: IMF, “The Asian Crisis: Causes and Cures”, Finance & Development, 06/1998.*",
       ],
     },
     {

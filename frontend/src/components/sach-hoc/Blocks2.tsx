@@ -543,7 +543,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
   const [done, setDone] = useState<Record<number, boolean>>({});
   const right = Object.values(done).filter(Boolean).length;
   return (
-    <div className={s.quiz}>
+    <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>🧩 {b.title}</div>
       <div className={s.quizSub}>Đọc nghĩa tiếng Việt, bấm các mảnh theo đúng thứ tự để ghép thành câu. Bấm mảnh đã chọn để gỡ ra.</div>
       {b.items.map((it, i) => (
@@ -560,7 +560,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
           })}
         />
       ))}
-      {Object.keys(done).length > 0 && <div className={s.quizFoot}><span className={s.score}>Đúng {right}/{Object.keys(done).length} câu đã làm</span></div>}
+      {Object.keys(done).length > 0 && <div className={s.quizFoot}><span className={s.score}>Đã làm {Object.keys(done).length}/{b.items.length} câu · đúng {right}</span></div>}
     </div>
   );
 }
@@ -591,7 +591,7 @@ function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
   };
   const right = Object.values(first).filter(Boolean).length;
   return (
-    <div className={s.quiz}>
+    <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>🈶 {b.title}</div>
       <div className={s.quizSub}>{b.note ?? 'Giống đề thi: chữ Hán KHÔNG có furigana. Đọc to trước, rồi bấm "Xem cách đọc" để kiểm tra. Câu chưa đọc được sẽ quay lại cuối lượt.'}</div>
       {doneAll ? (

@@ -48,7 +48,7 @@
     },
     {
      "co": "-1, --single-transaction",
-     "giai": "Gói cả file `-f` trong MỘT giao dịch: lỗi giữa chừng thì toàn bộ được hoàn tác."
+     "giai": "Gói các lệnh `-c`/`-f` trong MỘT giao dịch (BEGIN … COMMIT); kèm `ON_ERROR_STOP=1` thì lỗi giữa chừng sẽ ROLLBACK phần đã chạy trong giao dịch. Không có tác dụng như mong muốn nếu file tự có BEGIN/COMMIT, và các lệnh không chạy được trong giao dịch (`CREATE DATABASE`, `VACUUM`, `CREATE INDEX CONCURRENTLY`…) sẽ làm cả lượt thất bại."
     },
     {
      "co": "-A, --no-align / -t, --tuples-only",
@@ -81,12 +81,12 @@
     {
      "tieuDe": "Kết nối máy chủ từ xa bằng chuỗi URL",
      "lenh": "psql \"postgresql://app@203.0.113.10:5432/shop?sslmode=require\"",
-     "giai": "`sslmode=require` bắt buộc mã hoá đường truyền. Không ghi mật khẩu vào URL (lộ trong lịch sử shell) — để psql tự hỏi hoặc dùng file `~/.pgpass`."
+     "giai": "`sslmode=require` bắt buộc mã hoá đường truyền nhưng KHÔNG xác minh máy chủ là thật hay tên máy có khớp chứng chỉ không — kẻ đứng giữa vẫn có thể giả máy chủ. Kết nối qua mạng không tin cậy nên dùng `sslmode=verify-full` kèm `sslrootcert=<file CA>` (libpq kiểm cả chuỗi CA lẫn hostname). Không ghi mật khẩu vào URL (lộ trong lịch sử shell) — để psql tự hỏi hoặc dùng file `~/.pgpass`."
     },
     {
-     "tieuDe": "Chạy file SQL an toàn",
+     "tieuDe": "Chạy file SQL: dừng khi lỗi, gói một giao dịch",
      "lenh": "psql -d shop -v ON_ERROR_STOP=1 -1 -f schema.sql",
-     "giai": "Gặp câu lỗi là dừng và hoàn tác cả file, CSDL không bị bỏ dở nửa chừng."
+     "giai": "Gặp câu lỗi là dừng và ROLLBACK những gì đã chạy trong giao dịch, nên schema không bị bỏ dở nửa chừng. Nhưng đây không phải nút hoàn tác vạn năng: lệnh không chạy được trong giao dịch (`CREATE DATABASE`, `VACUUM`, `CREATE INDEX CONCURRENTLY`) sẽ làm cả lượt lỗi; giá trị sequence đã cấp không quay lại; tác động ra ngoài CSDL (hàm gọi dịch vụ ngoài, `COPY ... TO PROGRAM`, file đã ghi) không được hoàn tác. Vẫn cần sao lưu và chạy thử trên bản sao trước khi đụng production."
     },
     {
      "tieuDe": "Xuất bảng ra file CSV",
@@ -124,7 +124,7 @@
    "canhBao": [
     {
      "muc": "can-than",
-     "noiDung": "`-c` và `-f` chạy thẳng lên CSDL, không hỏi lại. Trước khi chạy file trên production, gõ `\\conninfo` hoặc kiểm `-h`/`-d` để chắc mình đang ở đúng máy, và nên kèm `-v ON_ERROR_STOP=1 -1`."
+     "noiDung": "`-c` và `-f` chạy thẳng lên CSDL, không hỏi lại. Trước khi chạy file trên production, gõ `\\conninfo` hoặc kiểm `-h`/`-d` để chắc mình đang ở đúng máy, và nên kèm `-v ON_ERROR_STOP=1 -1`. `ON_ERROR_STOP` + `-1` giảm rủi ro bỏ dở nửa chừng, không bảo đảm an toàn tuyệt đối — có bản sao lưu đã thử khôi phục mới là lưới đỡ thật."
     }
    ],
    "meo": [

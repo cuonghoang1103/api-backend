@@ -20,7 +20,7 @@
    "tuyChon": [
     {
      "co": "aux",
-     "giai": "(Kiểu BSD, không có dấu `-`) Hiện mọi tiến trình của mọi user (`a` + `x`), kèm cột USER, %CPU, %MEM, RSS và lệnh (`u`). Chạy giống nhau trên cả Linux và macOS."
+     "giai": "(Kiểu BSD, không có dấu `-`) Hiện mọi tiến trình của mọi user (`a` + `x`), kèm cột USER, %CPU, %MEM, RSS và lệnh (`u`). Chạy giống nhau trên cả Linux và macOS. Lưu ý trên Linux (procps): `%CPU` là tổng thời gian CPU đã dùng chia cho thời gian tiến trình đã sống — tức trung bình CẢ ĐỜI, không phải mức tức thời (xem tức thời bằng `top`/`pidstat`); `%MEM`/`RSS` tính cả trang bộ nhớ dùng chung (thư viện, shared memory) nên cộng các dòng lại sẽ vượt RAM thật."
     },
     {
      "co": "-e",
@@ -61,12 +61,12 @@
     {
      "tieuDe": "Tìm tiến trình Node.js đang chạy",
      "lenh": "ps -ef | grep '[n]ode'",
-     "giai": "Mẹo bọc chữ đầu trong `[n]` giúp loại bỏ luôn chính dòng lệnh `grep` khỏi kết quả tìm kiếm."
+     "giai": "Mẹo bọc chữ đầu trong `[n]` giúp loại bỏ luôn chính dòng lệnh `grep` khỏi kết quả tìm kiếm. Nhưng `ps | grep` vẫn khớp mọi dòng chứa chữ `node` ở BẤT KỲ đâu (tên user, đối số…) và mất ngữ cảnh cây cha-con; gọn và chính xác hơn là `pgrep -a node` (Linux) hoặc `ps -C node -o pid,ppid,etime,args` (Linux)."
     },
     {
      "tieuDe": "Tìm top 5 tiến trình ngốn RAM nhất (Linux)",
      "lenh": "ps aux --sort=-%mem | head -n 6",
-     "giai": "Xếp giảm dần theo phần trăm RAM (`-%mem`) rồi lấy dòng tiêu đề cộng 5 tiến trình đứng đầu."
+     "giai": "Xếp giảm dần theo phần trăm RAM (`-%mem`) rồi lấy dòng tiêu đề cộng 5 tiến trình đứng đầu. `%MEM` dựa trên RSS, gồm cả bộ nhớ dùng chung giữa các tiến trình, nên đây là ước lượng; muốn bộ nhớ riêng thật sự thì xem `PSS`/`USS` (vd `smem`, hoặc `/proc/<PID>/smaps_rollup`)."
     },
     {
      "tieuDe": "Kiểm tra nhanh vài cột của một PID cụ thể",
@@ -97,7 +97,12 @@
      "sua": "Thêm `ww` (không giới hạn bề rộng), ví dụ `ps auxww`."
     }
    ],
-   "canhBao": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "PID có thể được tái sử dụng: tiến trình bạn thấy lúc nãy có thể đã thoát và PID đó giờ thuộc chương trình khác. Trước khi `kill`, xác minh lại bằng `ps -p <PID> -o pid,user,lstart,args`. Ngoài ra cột lệnh (`args`) hiện đầy đủ đối số và mọi user trên máy đều xem được — mật khẩu/token truyền qua đối số dòng lệnh sẽ lộ ở đây; đừng chép nguyên output `ps aux` lên chỗ công khai."
+    }
+   ],
    "meo": [
     "Cột `STAT` có chữ `Z` là tiến trình zombie (đã chết nhưng cha chưa dọn); muốn dọn phải xử lý tiến trình cha (`PPID`), không thể `kill -9` chính zombie.",
     "Muốn chỉ lấy PID để đưa vào script, hãy dùng `pgrep` thay vì cắt chuỗi bằng `ps | grep | awk`."
@@ -2622,7 +2627,7 @@
    ],
    "muc": "co-ban",
    "tomTat": "Cho biết máy đã chạy liên tục bao lâu, có bao nhiêu phiên đăng nhập và mức tải trung bình (load average) 1, 5, 15 phút.",
-   "moTa": "`uptime` là lệnh kiểm tra sức khỏe nhanh nhất chỉ trong một dòng khi bạn vừa SSH vào một máy chủ. Nó in ra giờ hiện tại, thời gian máy đã hoạt động kể từ lần khởi động gần nhất (giúp phát hiện máy có vừa bị khởi động lại bất ngờ không), số phiên người dùng đang mở và 3 con số `load average` trong 1 phút, 5 phút và 15 phút gần nhất. So sánh `load average` với số nhân CPU (`nproc`) cho biết ngay máy đang rảnh hay đang quá tải.",
+   "moTa": "`uptime` là lệnh kiểm tra sức khỏe nhanh nhất chỉ trong một dòng khi bạn vừa SSH vào một máy chủ. Nó in ra giờ hiện tại, thời gian máy đã hoạt động kể từ lần khởi động gần nhất (giúp phát hiện máy có vừa bị khởi động lại bất ngờ không), số phiên người dùng đang mở và 3 con số `load average` trong 1 phút, 5 phút và 15 phút gần nhất. `load average` KHÔNG phải % CPU: nó là số tác vụ trung bình đang chạy hoặc đang xếp hàng chờ chạy; riêng trên Linux còn tính cả tác vụ ở trạng thái chờ không ngắt được (`D`, thường là đang chờ I/O đĩa hoặc NFS), nên load cao có thể do đĩa chậm chứ không phải CPU bận. So sánh với số nhân CPU (`nproc`) để có cảm nhận nhanh, rồi kiểm tiếp bằng `top`/`vmstat` (cột `wa`, `b`) trước khi kết luận.",
    "lienTuong": "Như liếc nhìn đồng hồ công-tơ-mét và đèn báo nhiệt độ động cơ ngay khi vừa ngồi lên xe: biết ngay xe chạy bao lâu rồi và máy có đang gồng quá sức không.",
    "cuPhap": [
     "uptime [tuỳ chọn]"
@@ -2667,7 +2672,7 @@
     {
      "tieuDe": "Đặt load average cạnh số nhân CPU để đánh giá nhanh",
      "lenh": "uptime && nproc",
-     "giai": "Nếu máy có 4 nhân CPU (`nproc` = 4) thì `load average` dưới 4.0 thường là ổn, vượt xa 4.0 kéo dài là dấu hiệu đang xếp hàng chờ CPU hoặc I/O đĩa."
+     "giai": "Nếu máy có 4 nhân CPU (`nproc` = 4) thì `load average` dưới 4.0 thường là ổn, vượt xa 4.0 kéo dài là dấu hiệu có tác vụ phải xếp hàng. Trên Linux số này gồm cả tác vụ chờ I/O (trạng thái `D`), nên cần xem thêm `top`/`vmstat` để biết nghẽn ở CPU hay ở đĩa."
     }
    ],
    "loiHayGap": [
@@ -2678,8 +2683,8 @@
     },
     {
      "loi": "Hiểu nhầm load average = 2.0 nghĩa là máy đang quá tải 200%",
-     "nguyenNhan": "`load average` là số tiến trình trung bình đang chạy hoặc đang chờ CPU/đĩa, KHÔNG phải phần trăm; nó phụ thuộc vào số nhân CPU của máy.",
-     "sua": "Luôn đối chiếu với số nhân (`nproc` trên Linux hoặc `sysctl -n hw.ncpu` trên macOS): `load 2.0` trên máy 8 nhân là rất nhẹ, chỉ khoảng 25% công suất."
+     "nguyenNhan": "`load average` là số tác vụ trung bình đang chạy hoặc chờ CPU — trên Linux tính cả tác vụ đang chờ I/O không ngắt được (trạng thái `D`) — KHÔNG phải phần trăm; ý nghĩa của nó phụ thuộc vào số nhân CPU của máy.",
+     "sua": "Luôn đối chiếu với số nhân (`nproc` trên Linux hoặc `sysctl -n hw.ncpu` trên macOS): `load 2.0` trên máy 8 nhân thường là nhẹ. Đừng quy đổi thẳng ra \"% công suất\": load cao mà CPU vẫn rảnh (xem `top`, cột `wa` của `vmstat`) thường là nghẽn I/O."
     }
    ],
    "canhBao": [],

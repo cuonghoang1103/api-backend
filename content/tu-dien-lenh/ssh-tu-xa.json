@@ -81,6 +81,11 @@
    ],
    "loiHayGap": [
     {
+     "loi": "The authenticity of host '203.0.113.10 (203.0.113.10)' can't be established. ED25519 key fingerprint is SHA256:… Are you sure you want to continue connecting (yes/no/[fingerprint])?",
+     "nguyenNhan": "Lần đầu kết nối tới máy này, `~/.ssh/known_hosts` chưa có host key của nó nên ssh không thể biết bên kia có đúng là máy chủ của bạn không. Gõ `yes` mù quáng nghĩa là tin luôn bất kỳ ai đang trả lời ở địa chỉ đó.",
+     "sua": "Lấy fingerprint thật qua một kênh tin cậy KHÁC rồi so từng ký tự trước khi gõ `yes`: chạy `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` trên console của máy chủ (web console/VNC của nhà cung cấp), hoặc xem fingerprint nhà cung cấp cloud/quản trị viên công bố (nhiều cloud in nó trong log khởi động máy). Cũng có thể dán thẳng fingerprint đúng vào dấu nhắc thay cho `yes` để ssh tự so. Không khớp ⇒ dừng lại, đừng nhập mật khẩu."
+    },
+    {
      "loi": "Permission denied (publickey).",
      "nguyenNhan": "Sai tên user, truyền nhầm file private key, hoặc public key chưa có trong `~/.ssh/authorized_keys` trên máy chủ.",
      "sua": "Chạy `ssh -vv user@host` để xem `ssh` đang thử file khóa nào, kiểm tra đúng user (`ubuntu`, `root`, `ec2-user`...) và truyền rõ `-i ~/.ssh/ten_khoa`."
@@ -88,12 +93,12 @@
     {
      "loi": "WARNING: UNPROTECTED PRIVATE KEY FILE! … Permissions 0644 for '/home/an/.ssh/id_ed25519' are too open.",
      "nguyenNhan": "File private key đang cho phép nhóm hoặc người dùng khác đọc nên OpenSSH từ chối sử dụng để bảo vệ bạn.",
-     "sua": "Siết lại quyền chỉ chủ sở hữu được đọc/ghi: `chmod 600 ~/.ssh/id_ed25519` và `chmod 700 ~/.ssh`."
+     "sua": "Siết lại quyền để nhóm và người khác không có bất kỳ quyền nào trên file khoá: `chmod 600 ~/.ssh/id_ed25519` (hoặc `400` nếu chỉ cần đọc — OpenSSH chấp nhận cả hai) và `chmod 700 ~/.ssh`."
     },
     {
      "loi": "WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!",
      "nguyenNhan": "Khóa nhận diện (host key) của máy chủ thay đổi so với bản ghi đã lưu trong `~/.ssh/known_hosts` — thường do bạn vừa cài lại VPS, hoặc có nguy cơ bị giả mạo trên mạng.",
-     "sua": "Xác nhận chắc chắn máy chủ vừa được cài lại/đổi IP, sau đó xoá bản ghi cũ bằng `ssh-keygen -R 203.0.113.10` rồi kết nối lại."
+     "sua": "Xác nhận chắc chắn máy chủ vừa được cài lại/đổi khoá (hỏi quản trị viên hoặc xem fingerprint mới qua console), sau đó xoá bản ghi cũ bằng `ssh-keygen -R 203.0.113.10` rồi kết nối lại và so fingerprint mới như lần đầu."
     },
     {
      "loi": "ssh: connect to host 203.0.113.10 port 22: Connection timed out",
@@ -104,7 +109,7 @@
    "canhBao": [
     {
      "muc": "can-than",
-     "noiDung": "Khi thấy cảnh báo `REMOTE HOST IDENTIFICATION HAS CHANGED!`, đừng vội xoá dòng trong `~/.ssh/known_hosts` trước khi xác nhận máy chủ thật sự vừa được cài lại, để tránh kết nối nhầm vào máy giả mạo (MITM). Cũng hạn chế bật `-A` trên máy chủ dùng chung."
+     "noiDung": "Lần ĐẦU kết nối, đừng gõ `yes` khi chưa so fingerprint host key với giá trị lấy qua kênh tin cậy độc lập (console máy chủ: `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`, hoặc fingerprint nhà cung cấp công bố). Khi thấy cảnh báo `REMOTE HOST IDENTIFICATION HAS CHANGED!`, đừng vội xoá dòng trong `~/.ssh/known_hosts` trước khi xác nhận máy chủ thật sự vừa được cài lại, để tránh kết nối nhầm vào máy giả mạo (MITM). Cũng hạn chế bật `-A` trên máy chủ dùng chung."
     }
    ],
    "meo": [

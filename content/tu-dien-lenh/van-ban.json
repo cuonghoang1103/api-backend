@@ -301,18 +301,18 @@
     {
      "tieuDe": "Đọc file cấu hình bỏ qua dòng chú thích và dòng trống",
      "lenh": "grep -Ev '^[[:space:]]*(#|$)' /etc/ssh/sshd_config",
-     "giai": "`-E` bật regex mở rộng, `-v` loại bỏ mọi dòng bắt đầu bằng `#` hoặc dòng trống, chỉ giữ lại cấu hình đang có hiệu lực. Kết quả dưới đây là file mặc định của Ubuntu 24.04 (gói openssh-server).",
+     "giai": "`-E` bật regex mở rộng, `-v` loại bỏ mọi dòng bắt đầu bằng `#` hoặc dòng trống, chỉ còn các dòng cấu hình được VIẾT trong file này. Kết quả dưới đây là file mặc định của Ubuntu 24.04 (gói openssh-server). Lưu ý: đây KHÔNG phải cấu hình đang có hiệu lực — `Include` kéo thêm các file trong `sshd_config.d/` (đọc trước những dòng phía sau nó), với mỗi từ khoá sshd lấy giá trị ĐẦU TIÊN đọc được, còn khối `Match` đổi giá trị theo user/địa chỉ. Muốn xem giá trị sshd thật sự dùng thì chạy `sudo sshd -T` (thêm `-C user=ten,host=ten,addr=ip` để tính cả khối `Match`).",
      "ketQua": "Include /etc/ssh/sshd_config.d/*.conf\nKbdInteractiveAuthentication no\nUsePAM yes\nX11Forwarding yes\nPrintMotd no\nAcceptEnv LANG LC_*\nSubsystem\tsftp\t/usr/lib/openssh/sftp-server"
     },
     {
      "tieuDe": "Tìm đệ quy trong thư mục nhưng loại trừ node_modules",
-     "lenh": "grep -rn --exclude-dir=node_modules --exclude-dir=.git \"api.example.com\" ./src",
-     "giai": "Tìm mọi chỗ gọi tới `api.example.com` trong `./src` mà không tốn thời gian quét thư mục thư viện."
+     "lenh": "grep -rnF --exclude-dir=node_modules --exclude-dir=.git \"api.example.com\" ./src",
+     "giai": "Tìm mọi chỗ gọi tới `api.example.com` trong `./src` mà không tốn thời gian quét thư mục thư viện. Cờ `-F` coi mẫu là chuỗi thuần: nếu không có nó, dấu `.` trong regex nghĩa là \"một ký tự bất kỳ\", nên mẫu cũng khớp nhầm `apixexample-com`. Muốn giữ regex thì escape dấu chấm: `\"api\\.example\\.com\"`."
     },
     {
      "tieuDe": "Trích riêng tất cả địa chỉ IPv4 xuất hiện trong log",
      "lenh": "grep -Eo '([0-9]{1,3}\\.){3}[0-9]{1,3}' access.log | sort -u",
-     "giai": "`-o` chỉ lấy phần khớp (địa chỉ IP) thay vì cả dòng log, rồi `sort -u` lọc trùng.",
+     "giai": "`-o` chỉ lấy phần khớp (địa chỉ IP) thay vì cả dòng log, rồi `sort -u` lọc trùng. Giới hạn: mẫu chỉ bắt dạng IPv4 viết bằng chấm, không kiểm giá trị từng octet (vẫn khớp `999.300.1.256` hay một phần của số phiên bản dài như `1.2.3.4.5`), và bỏ sót hoàn toàn địa chỉ IPv6. Đủ để liếc nhanh; cần chính xác thì kiểm lại bằng công cụ phân tích IP thật.",
      "ketQua": "192.168.1.10\n203.0.113.7\n203.0.113.42"
     },
     {
@@ -4105,15 +4105,15 @@
     },
     {
      "co": "set -o pipefail",
-     "giai": "Thiết lập cho Bash/Zsh: mã thoát của cả dây chuyền là mã lỗi của lệnh hỏng nằm bên PHẢI NHẤT (nếu có lệnh hỏng), thay vì luôn lấy mã thoát của lệnh cuối cùng. `/bin/sh` (dash) trên Ubuntu 24.04 không có tuỳ chọn này."
+     "giai": "Thiết lập cho Bash/Zsh: mã thoát của cả dây chuyền là mã lỗi của lệnh hỏng nằm bên PHẢI NHẤT (nếu có lệnh hỏng), thay vì luôn lấy mã thoát của lệnh cuối cùng. `/bin/sh` (dash) trên Ubuntu 24.04 không có tuỳ chọn này. Khi bật, mã khác 0 phải diễn giải theo TỪNG lệnh: `grep` không tìm thấy dòng nào trả 1 (không phải lỗi thật), còn lệnh bên trái bị kết thúc vì bên phải đóng ống sớm (vd `... | head -n 5`) thường trả 141 (SIGPIPE) — nhiều khi là bình thường. Xem mã của từng mắt xích bằng mảng `PIPESTATUS` (bash) / `pipestatus` (zsh)."
     },
     {
      "co": "| tee <file>",
-     "giai": "Chia nhánh luồng: vừa lưu bản sao dữ liệu ra file, vừa tiếp tục chuyền dòng chảy sang lệnh phía sau."
+     "giai": "Chia nhánh luồng: vừa lưu bản sao dữ liệu ra file, vừa tiếp tục chuyền dòng chảy sang lệnh phía sau. Mặc định `tee` GHI ĐÈ file (thêm `-a` để nối vào cuối)."
     },
     {
      "co": "| xargs <lệnh>",
-     "giai": "Chuyển từng dòng chảy ra từ ống dẫn thành đối số dòng lệnh cho các lệnh không tự đọc `stdin` (như `rm`, `cp`)."
+     "giai": "Biến dữ liệu từ ống dẫn thành đối số dòng lệnh cho các lệnh không tự đọc `stdin` (như `ls`, `cp`). Lưu ý: mặc định xargs tách theo MỌI khoảng trắng (không chỉ xuống dòng) và tự diễn giải dấu nháy, dấu `\\` — tên file có khoảng trắng/xuống dòng sẽ bị chia sai. Với tên file, dùng `find ... -print0 | xargs -0` hoặc `find ... -exec <lệnh> {} +`; với lệnh phá huỷ như `rm`, luôn xem trước (`echo`) — xem mục `xargs`."
     }
    ],
    "viDu": [
@@ -4126,7 +4126,7 @@
     {
      "tieuDe": "Thống kê top 5 địa chỉ IP truy cập nhiều nhất trong log Nginx",
      "lenh": "awk '{print $1}' access.log | sort | uniq -c | sort -nr | head -n 5",
-     "giai": "Chuỗi 5 lệnh kinh điển của SRE: cắt cột IP → sắp xếp → gom đếm → xếp giảm dần theo số lượng → lấy 5 dòng đầu.",
+     "giai": "Chuỗi 5 lệnh kinh điển của SRE: cắt cột IP → sắp xếp → gom đếm → xếp giảm dần theo số lượng → lấy 5 dòng đầu. Chỉ đúng khi cột 1 thật sự là IP khách — tức định dạng log mặc định `combined` của Nginx. Nếu Nginx đứng sau proxy/CDN/load balancer, cột 1 có thể toàn là IP của proxy; IP thật nằm ở header `X-Forwarded-For` (chỉ tin được khi cấu hình `real_ip` với proxy tin cậy, vì khách tự giả header này được). Log truy cập chứa IP, URL, có khi cả token trong query — là dữ liệu cá nhân/nhạy cảm, đừng chia sẻ nguyên văn.",
      "ketQua": "    412 203.0.113.15\n    289 203.0.113.7\n    104 192.168.1.24\n     53 192.168.1.8\n     19 203.0.113.42"
     },
     {
@@ -4142,12 +4142,12 @@
     {
      "tieuDe": "Vừa ghi đầy đủ log chạy test ra file, vừa lọc nhanh các dòng lỗi",
      "lenh": "./run-tests.sh 2>&1 | tee test.log | grep -i fail",
-     "giai": "`2>&1` gom luôn lỗi vào ống dẫn, `tee` giữ bản ghi đầy đủ ở `test.log`, còn màn hình chỉ hiện dòng `fail`."
+     "giai": "`2>&1` gom luôn lỗi vào ống dẫn, `tee` giữ bản ghi đầy đủ ở `test.log` (GHI ĐÈ file cũ mỗi lần chạy — dùng `tee -a` để nối), còn màn hình chỉ hiện dòng `fail`. Nếu `tee` không ghi được file (đầy đĩa, thiếu quyền) nó báo lỗi nhưng dữ liệu vẫn chảy tiếp. Mã thoát của cả dòng là của `grep` (1 khi không có dòng fail nào), không phải của bộ test — trong CI hãy dùng `set -o pipefail` hoặc kiểm `${PIPESTATUS[0]}`."
     },
     {
      "tieuDe": "Chuyển danh sách file tìm thấy thành tham số cho lệnh ls",
-     "lenh": "find ./logs -name '*.log' -mtime +7 | xargs ls -lh",
-     "giai": "`ls` không đọc tên file từ `stdin`, nên dùng `xargs` biến luồng dòng chữ thành tham số."
+     "lenh": "find ./logs -name '*.log' -mtime +7 -print0 | xargs -0 -r ls -lh --",
+     "giai": "`ls` không đọc tên file từ `stdin`, nên dùng `xargs` biến luồng thành đối số. `-print0` + `-0` tách tên bằng ký tự NUL nên tên có khoảng trắng, dấu nháy hay xuống dòng không bị chia sai (bản `find | xargs ls` trần sẽ hỏng với những tên đó); `-r` để GNU xargs không chạy `ls` khi không tìm thấy file nào (nếu không, `ls` chạy một lần không đối số và liệt kê thư mục hiện tại); `--` để tên bắt đầu bằng `-` không bị hiểu là cờ. Cách tương đương không cần xargs: `find ./logs -name '*.log' -mtime +7 -exec ls -lh -- {} +`."
     }
    ],
    "loiHayGap": [
@@ -4159,12 +4159,12 @@
     {
      "loi": "echo 'a.txt b.txt' | rm báo rm: missing operand",
      "nguyenNhan": "Các lệnh thao tác file như `rm`, `mv`, `cp`, `mkdir` chỉ nhận tên file qua đối số dòng lệnh chứ không đọc `stdin`.",
-     "sua": "Chèn `xargs` vào giữa (hoặc `xargs -0` kết hợp `find -print0` khi tên file có dấu cách)."
+     "sua": "Chèn `xargs` vào giữa (với tên file thì dùng `find -print0 | xargs -0`). Với lệnh xoá, LUÔN xem trước danh sách bằng `... | xargs -0 echo rm` rồi mới bỏ `echo` — một dòng sai là xoá nhầm không hoàn tác được."
     },
     {
      "loi": "Lệnh đầu trong pipeline bị lỗi nhưng CI/CD vẫn báo thành công (exit 0)",
      "nguyenNhan": "Mặc định mã thoát của dây chuyền là mã thoát của lệnh cuối cùng (ví dụ `tee` thành công trả về 0 dù lệnh chạy test trước nó đã hỏng).",
-     "sua": "Thêm `set -o pipefail` ở đầu Bash script để bắt lỗi bất kỳ mắt xích nào trong dây chuyền."
+     "sua": "Thêm `set -o pipefail` ở đầu Bash script để bắt lỗi bất kỳ mắt xích nào trong dây chuyền — rồi xử lý riêng các mã \"không hẳn là lỗi\" như `grep` trả 1 khi không khớp hay 141 (SIGPIPE) khi đứng trước `head`."
     }
    ],
    "canhBao": [],

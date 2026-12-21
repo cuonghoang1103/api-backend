@@ -1308,8 +1308,8 @@
     "windows"
    ],
    "muc": "trung-cap",
-   "tomTat": "Xem trước Terraform sẽ tạo/sửa/xoá gì trên hạ tầng thật — không thay đổi gì cả. Đọc kỹ trước mỗi lần apply.",
-   "moTa": "`terraform plan` so mã `.tf` với state và hạ tầng thật, rồi in kế hoạch: `+` tạo mới, `~` sửa tại chỗ, `-` xoá, `-/+` xoá rồi tạo lại. Dòng tổng kết \"Plan: X to add, Y to change, Z to destroy\" là chỗ phải nhìn đầu tiên. Lưu kế hoạch bằng `-out=tfplan` để `apply` đúng những gì đã duyệt.",
+   "tomTat": "Xem trước Terraform sẽ tạo/sửa/xoá gì trên hạ tầng thật — tự nó không apply thay đổi nào. Đọc kỹ trước mỗi lần apply.",
+   "moTa": "`terraform plan` so mã `.tf` với state và hạ tầng thật, rồi in kế hoạch: `+` tạo mới, `~` sửa tại chỗ, `-` xoá, `-/+` xoá rồi tạo lại. Dòng tổng kết \"Plan: X to add, Y to change, Z to destroy\" là chỗ phải nhìn đầu tiên. Lưu kế hoạch bằng `-out=tfplan` để `apply` đúng những gì đã duyệt. \"Không apply\" không có nghĩa là \"không đụng gì cả\": plan vẫn khoá state trên backend (người khác phải chờ), gọi API của provider để đọc trạng thái thật (cần thông tin đăng nhập, có thể tính phí API/bị giới hạn tốc độ), chạy các data source (một số như `external`, `http` thực sự chạy chương trình hoặc gửi request), và ghi file nếu có `-out`.",
    "lienTuong": "Như bản dự toán trước khi sửa nhà: liệt kê bức tường nào xây thêm, cái nào đập đi, để chủ nhà duyệt trước khi thợ vào làm.",
    "cuPhap": [
     "terraform plan [tuỳ chọn]"
@@ -1337,7 +1337,7 @@
     },
     {
      "co": "-refresh-only",
-     "giai": "Chỉ đồng bộ state với thực tế, không đổi hạ tầng."
+     "giai": "Chỉ so state với hạ tầng thật và đề xuất cập nhật STATE cho khớp, không đề xuất đổi hạ tầng. Nó cho biết CÁI GÌ đã lệch, không cho biết AI sửa hay VÌ SAO."
     },
     {
      "co": "-detailed-exitcode",
@@ -1366,9 +1366,9 @@
      "giai": "Biến khác nhau theo môi trường."
     },
     {
-     "tieuDe": "Phát hiện ai sửa tay trên console",
+     "tieuDe": "Phát hiện hạ tầng bị sửa ngoài Terraform (drift)",
      "lenh": "terraform plan -detailed-exitcode -refresh-only",
-     "giai": "Mã thoát 2 nghĩa là hạ tầng thật đã lệch so với state."
+     "giai": "Với `-detailed-exitcode`: mã 0 = không có gì khác, 2 = có thay đổi (ở chế độ `-refresh-only` nghĩa là hạ tầng thật đã lệch so với state), 1 = lỗi. Plan chỉ cho thấy thuộc tính nào khác; muốn biết AI sửa, lúc nào, từ đâu thì phải tra nhật ký kiểm toán của nhà cung cấp (AWS CloudTrail, Azure Activity Log, GCP Cloud Audit Logs)."
     },
     {
      "tieuDe": "Khi mọi thứ đã khớp",
@@ -1397,7 +1397,7 @@
    "canhBao": [
     {
      "muc": "can-than",
-     "noiDung": "plan không đổi hạ tầng nhưng output có thể chứa giá trị nhạy cảm, và file `-out` chứa cả bí mật dạng thô. Không dán output plan có mật khẩu lên kênh công khai; không commit file tfplan."
+     "noiDung": "plan không tự apply nhưng vẫn có tác động phụ: khoá state, gọi API provider, chạy data source, ghi file `-out`. Output có thể chứa giá trị nhạy cảm, và file `-out` chứa cả bí mật dạng thô. Không dán output plan có mật khẩu lên kênh công khai; không commit file tfplan."
     }
    ],
    "meo": [

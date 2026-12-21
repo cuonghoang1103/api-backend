@@ -1394,7 +1394,7 @@
    ],
    "muc": "co-ban",
    "tomTat": "Khôi phục file về phiên bản cũ (huỷ sửa chưa commit) hoặc gỡ file ra khỏi vùng staging mà không đụng tới nhánh.",
-   "moTa": "`git restore` chuyên xử lý việc khôi phục file, tách bạch rõ khỏi việc chuyển nhánh của `git switch`. Mặc định lệnh khôi phục thư mục làm việc (working tree), giúp bạn huỷ nhanh những chỉnh sửa sai trong một file. Khi thêm cờ `--staged`, nó chỉ gỡ file ra khỏi vùng đệm `git add` mà vẫn giữ nguyên nội dung bạn đã sửa trên máy — rất an toàn và đúng ý định.",
+   "moTa": "`git restore` chuyên xử lý việc khôi phục file, tách bạch rõ khỏi việc chuyển nhánh của `git switch`. Cần phân biệt hai nơi: thư mục làm việc (working tree — file bạn thấy trên đĩa) và vùng staging/index (những gì đã `git add`). Mặc định, không có cờ, lệnh khôi phục working tree LẤY TỪ INDEX: nó vứt các sửa đổi CHƯA stage, còn phần đã `git add` vẫn nằm nguyên trong index (và file trên đĩa trở về đúng bản đã stage). Thêm `--source=<commit>` để lấy từ commit khác; với `--staged` thì nguồn mặc định là `HEAD`. Khi thêm cờ `--staged`, nó chỉ gỡ file ra khỏi vùng đệm `git add` mà vẫn giữ nguyên nội dung bạn đã sửa trên máy — rất an toàn và đúng ý định.",
    "lienTuong": "Như lấy bản photocopy gốc trong tủ cất ra thay lại tờ giấy vừa viết hỏng, còn `--staged` là nhấc món đồ ra khỏi thùng đóng gói đặt lại lên bàn.",
    "cuPhap": [
     "git restore [tuỳ chọn] <đường-dẫn-file...>",
@@ -1431,7 +1431,7 @@
     {
      "tieuDe": "Huỷ bỏ các chỉnh sửa chưa stage của một file",
      "lenh": "git restore src/app.js",
-     "giai": "Đưa `src/app.js` về lại y hệt phiên bản trong staging (hoặc commit gần nhất nếu chưa stage)."
+     "giai": "Đưa `src/app.js` trên đĩa về đúng bản đang nằm trong index: phần sửa CHƯA stage mất hẳn, phần đã `git add` vẫn giữ (nếu chưa stage gì thì bản trong index trùng commit gần nhất). Trước khi chạy, xem chính xác thứ sắp mất bằng `git diff src/app.js` (khác biệt working tree ↔ index); phần đã stage xem bằng `git diff --staged src/app.js`."
     },
     {
      "tieuDe": "Gỡ một file vừa lỡ `git add` ra khỏi staging",
@@ -1447,7 +1447,7 @@
     {
      "tieuDe": "Đặt lại cả staging lẫn thư mục làm việc của một file về đúng HEAD",
      "lenh": "git restore --staged --worktree src/app.js",
-     "giai": "Xoá sạch mọi thay đổi của `src/app.js` ở cả vùng đệm lẫn trên đĩa, đưa về nguyên trạng commit hiện tại."
+     "giai": "Với `--staged` nguồn mặc định là `HEAD`, nên lệnh xoá sạch mọi thay đổi của `src/app.js` ở cả vùng đệm lẫn trên đĩa, đưa về nguyên trạng commit hiện tại. Đây là lệnh ghi đè không hoàn tác được: kiểm trước bằng `git diff HEAD -- src/app.js`, và nếu còn phân vân thì cất tạm bằng `git stash push -- src/app.js` trước."
     },
     {
      "tieuDe": "Chỉ huỷ từng đoạn sửa sai trong file bằng chế độ patch",
@@ -1458,7 +1458,7 @@
     {
      "tieuDe": "Lấy lại file vừa bị xoá nhầm trên đĩa",
      "lenh": "git restore docs/guide.md",
-     "giai": "Nếu file đã từng được commit vào Git và bạn lỡ chạy `rm docs/guide.md`, lệnh này phục hồi lại nguyên vẹn."
+     "giai": "Nếu file đã từng được commit vào Git và bạn lỡ chạy `rm docs/guide.md` (chưa stage việc xoá), lệnh này lấy lại bản trong index. Nếu đã `git rm` (việc xoá đã vào index) thì dùng `git restore --source=HEAD --staged --worktree docs/guide.md`."
     }
    ],
    "loiHayGap": [
@@ -1476,12 +1476,12 @@
    "canhBao": [
     {
      "muc": "nguy-hiem",
-     "noiDung": "`git restore <file>` (không có `--staged`) sẽ ghi đè và xoá vĩnh viễn mọi chỉnh sửa chưa commit trong file đó — không vào thùng rác và không cứu lại được bằng Git. Nếu chưa chắc chắn, hãy chạy `git diff <file>` hoặc cất tạm bằng `git stash` trước."
+     "noiDung": "`git restore <file>` (không có `--staged`) ghi đè file trên đĩa bằng bản trong index và xoá vĩnh viễn mọi chỉnh sửa CHƯA STAGE trong file đó — không vào thùng rác và không cứu lại được bằng Git (phần đã `git add` thì vẫn còn trong index). Thêm `--staged --worktree` hoặc `--source=...` thì mất cả phần đã stage. Nếu chưa chắc chắn, chạy `git diff <file>` và `git diff --staged <file>` để xem, hoặc cất tạm bằng `git stash` trước."
     }
    ],
    "meo": [
     "Nhớ quy tắc đơn giản: muốn unstage (huỷ `git add`) thì luôn thêm `--staged`; muốn huỷ sửa trên đĩa thì không thêm `--staged`.",
-    "Muốn khôi phục toàn bộ file đã sửa trong thư mục hiện tại về trạng thái staging, chạy `git restore .` — hãy cẩn thận trước khi bấm Enter."
+    "Muốn bỏ mọi sửa đổi chưa stage của các file trong thư mục hiện tại (đưa về bản trong index), chạy `git restore .` — xem `git diff` và cân nhắc `git stash` trước khi bấm Enter."
    ],
    "khacBiet": "Có sẵn trên các bản Git hiện đại ở cả Linux, macOS và Windows. Trên bản Git quá cũ không có `git restore`, dùng `git reset HEAD <file>` thay cho `--staged` và `git checkout -- <file>` thay cho khôi phục thư mục làm việc.",
    "lienQuan": [

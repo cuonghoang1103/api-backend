@@ -40,7 +40,7 @@
     },
     {
      "co": "-Force",
-     "giai": "Hiện cả file và thư mục ẩn (`Hidden`) hoặc hệ thống (`System`)."
+     "giai": "Hiện cả file và thư mục có thuộc tính ẩn (`Hidden`) hoặc hệ thống (`System`). Trên Windows, \"ẩn\" là một THUỘC TÍNH của file, không phụ thuộc tên; trên Linux/macOS, PowerShell theo quy ước Unix coi tên bắt đầu bằng dấu chấm là ẩn."
     },
     {
      "co": "-File",
@@ -67,9 +67,9 @@
      "ketQua": "    Directory: C:\\Projects\\demo\n\nMode                 LastWriteTime         Length Name\n----                 -------------         ------ ----\nd----          11/30/2026  9:15 AM                src\n-a---          11/30/2026  9:10 AM           1428 package.json\n-a---          11/30/2026  9:12 AM            312 README.md"
     },
     {
-     "tieuDe": "Hiện cả các file ẩn như .env và .gitignore",
+     "tieuDe": "Hiện cả file/thư mục ẩn",
      "lenh": "Get-ChildItem -Force",
-     "giai": "Thêm `-Force` để nhìn thấy các file có thuộc tính ẩn hoặc bắt đầu bằng dấu chấm."
+     "giai": "Thêm `-Force` để nhìn thấy các mục có thuộc tính Hidden/System. Trên Windows, file tên bắt đầu bằng dấu chấm như `.env`, `.gitignore` KHÔNG tự ẩn — `Get-ChildItem` thường hiện chúng ngay cả khi không có `-Force`; chỉ mục được đặt thuộc tính Hidden (vd thư mục `.git` mà Git for Windows đặt ẩn theo mặc định) mới cần cờ này. Trên Linux/macOS thì ngược lại: mọi tên bắt đầu bằng dấu chấm đều được coi là ẩn."
     },
     {
      "tieuDe": "Tìm tất cả file .log trong thư mục và mọi thư mục con",
@@ -90,7 +90,7 @@
     {
      "tieuDe": "Xem danh sách biến môi trường qua provider Env:",
      "lenh": "Get-ChildItem Env:",
-     "giai": "PowerShell coi biến môi trường như một ổ đĩa ảo nên `Get-ChildItem` liệt kê được toàn bộ tên và giá trị."
+     "giai": "PowerShell coi biến môi trường như một ổ đĩa ảo nên `Get-ChildItem` liệt kê được toàn bộ tên và giá trị. Cẩn thận: biến môi trường hay chứa bí mật (token, mật khẩu, chuỗi kết nối CSDL, khoá API) — đừng chụp màn hình hay dán nguyên output lên chat/issue. Chỉ cần tên thì dùng `Get-ChildItem Env: | Select-Object Name`."
     }
    ],
    "loiHayGap": [
@@ -102,7 +102,7 @@
     {
      "loi": "Get-ChildItem: Access to the path 'C:\\System Volume Information' is denied.",
      "nguyenNhan": "Khi quét `-Recurse` ở ổ hệ thống, gặp thư mục chỉ hệ thống mới có quyền đọc.",
-     "sua": "Thêm `-ErrorAction SilentlyContinue` để bỏ qua các thư mục không có quyền, hoặc chạy PowerShell với quyền Administrator nếu thật sự cần xem."
+     "sua": "Thu hẹp phạm vi trước (quét đúng thư mục cần, không quét cả ổ `C:\\`). `-ErrorAction SilentlyContinue` bỏ qua thư mục không có quyền nhưng nuốt luôn MỌI lỗi khác, nên kết quả có thể thiếu mà không báo gì; muốn vẫn biết chỗ nào bị bỏ qua thì dùng `-ErrorVariable loi -ErrorAction SilentlyContinue` rồi xem `$loi`. Chỉ chạy PowerShell bằng quyền Administrator khi thật sự cần xem thư mục hệ thống."
     },
     {
      "loi": "Không tìm thấy file có dấu ngoặc vuông như report[1].txt dù file có tồn tại",
@@ -110,7 +110,12 @@
      "sua": "Dùng `Get-ChildItem -LiteralPath 'report[1].txt'` để PowerShell đọc đúng nghĩa đen."
     }
    ],
-   "canhBao": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "`Get-ChildItem Env:` in cả GIÁ TRỊ biến môi trường — thường có token, mật khẩu, chuỗi kết nối. Không chia sẻ nguyên văn output. Với `-Recurse` trên ổ hệ thống, ưu tiên thu hẹp thư mục và chạy bằng quyền thường; chỉ dùng Administrator khi cần, và nhớ `-ErrorAction SilentlyContinue` có thể giấu việc kết quả bị thiếu."
+    }
+   ],
    "meo": [
     "Alias ngắn quen thuộc là `gci` và `dir`; trên Windows còn có alias `ls`, nhưng không dùng được cờ kiểu Unix như `ls -la`.",
     "Bạn có thể lọc nhanh file lớn hơn 10 MB bằng ống dẫn: `Get-ChildItem -Recurse -File | Where-Object Length -gt 10MB`."
@@ -2165,9 +2170,9 @@
      "giai": "Dùng `-FilterHashtable` để lọc thẳng mức `Level=1,2` (Critical/Error) trong 1 ngày gần nhất cực kỳ nhanh."
     },
     {
-     "tieuDe": "Kiểm tra lịch sử máy bị sập nguồn đột ngột (Event ID 41)",
+     "tieuDe": "Tìm các lần Windows không tắt sạch trước khi khởi động lại (Event ID 41)",
      "lenh": "Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-Kernel-Power'; Id=41} -MaxEvents 5",
-     "giai": "Event ID 41 của Kernel-Power ghi nhận những lần Windows khởi động lại mà trước đó không tắt máy đúng quy trình.",
+     "giai": "Event ID 41 của Kernel-Power chỉ ghi nhận: lần khởi động trước, hệ thống KHÔNG tắt sạch. Nó không tự chứng minh mất điện hay hỏng nguồn — nguyên nhân có thể là màn hình xanh (bug check), máy treo phải giữ nút nguồn, mất điện, hoặc lỗi phần cứng/driver. Điều tra tiếp: xem các trường bên trong sự kiện bằng `... | ForEach-Object { ([xml]$_.ToXml()).Event.EventData.Data }` — `BugcheckCode` khác 0 nghĩa là đã có bug check (tra tiếp sự kiện 1001 và file minidump trong `C:\\Windows\\Minidump`), `BugcheckCode` = 0 kèm `PowerButtonTimestamp` khác 0 thường là người dùng giữ nút nguồn; đối chiếu thêm Event ID 6008 (\"The previous system shutdown … was unexpected\") và các sự kiện ngay trước mốc giờ đó.",
      "ketQua": "   ProviderName: Microsoft-Windows-Kernel-Power\n\nTimeCreated                     Id LevelDisplayName Message\n-----------                     -- ---------------- -------\n11/28/2026 8:42:05 PM           41 Critical         The system has rebooted without cleanly shutting down first."
     },
     {
@@ -2178,14 +2183,14 @@
     {
      "tieuDe": "Đọc file .evtx đã sao lưu và xuất lỗi ra CSV",
      "lenh": "Get-WinEvent -FilterHashtable @{Path='C:\\backup\\system.evtx'; Level=2} | Select-Object TimeCreated, Id, ProviderName, Message | Export-Csv -Path \"errors.csv\" -NoTypeInformation",
-     "giai": "Phân tích file log mang từ máy chủ khác về rồi xuất bảng gọn gàng để gửi đồng nghiệp."
+     "giai": "Phân tích file log mang từ máy chủ khác về rồi xuất bảng gọn gàng. Trước khi gửi file CSV cho người khác, mở ra kiểm và che bớt: cột `Message` của nhật ký có thể chứa tên máy, tên người dùng, đường dẫn, địa chỉ IP, thậm chí đối số dòng lệnh có bí mật (nhất là log Security và PowerShell)."
     }
    ],
    "loiHayGap": [
     {
      "loi": "Get-WinEvent: No events were found that match the specified selection criteria.",
      "nguyenNhan": "Đây là điểm đặc trưng của `Get-WinEvent`: khi bộ lọc không khớp bản ghi nào, lệnh báo lỗi thay vì trả về rỗng.",
-     "sua": "Đây không phải lỗi cú pháp; nếu dùng trong script, thêm `-ErrorAction SilentlyContinue` để bỏ qua khi không có sự kiện khớp."
+     "sua": "Đây không phải lỗi cú pháp. Trong script, tránh `-ErrorAction SilentlyContinue` trần vì nó nuốt LUÔN các lỗi thật (thiếu quyền, sai tên log) khiến kết quả rỗng mà bạn không biết; nên bọc `try { ... -ErrorAction Stop } catch { ... }` và chỉ bỏ qua đúng trường hợp \"No events were found\"."
     },
     {
      "loi": "Get-WinEvent: Attempted to perform an unauthorized operation.",
@@ -2215,7 +2220,7 @@
    "muonLam": [
     "xem log lỗi windows",
     "tra event viewer bằng dòng lệnh",
-    "kiểm tra lý do máy tự tắt nguồn",
+    "kiểm tra vì sao máy tự khởi động lại / tắt không sạch",
     "đọc file evtx"
    ],
    "tuKhoa": [

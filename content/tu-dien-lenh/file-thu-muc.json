@@ -303,9 +303,9 @@
      "ketQua": "drwxr-xr-x 3 www-data www-data 4096 Nov 28 14:20 /var/www/html"
     },
     {
-     "tieuDe": "Liệt kê mỗi file trên một dòng để truyền qua lệnh khác",
+     "tieuDe": "Liệt kê mỗi file trên một dòng (để mắt xem)",
      "lenh": "ls -1 *.sql",
-     "giai": "Cờ `-1` ép in đúng một mục mỗi dòng; mẫu `*.sql` do shell mở rộng, nên chỉ các file có đuôi `.sql` được truyền cho `ls`."
+     "giai": "Cờ `-1` ép in đúng một mục mỗi dòng; mẫu `*.sql` do shell mở rộng, nên chỉ các file có đuôi `.sql` được truyền cho `ls`. Dạng này hợp để NGƯỜI đọc. Đừng phân tích output của `ls` trong script (nối sang `xargs`, `while read`…): tên có dấu cách, xuống dòng hay ký tự lạ sẽ bị tách sai hoặc hiển thị khác tên thật. Trong script hãy dùng glob trực tiếp (`for f in ./*.sql; do ...; done`) hoặc `find . -name '*.sql' -print0 | xargs -0 ...`."
     }
    ],
    "loiHayGap": [
@@ -1075,7 +1075,7 @@
    ],
    "muc": "co-ban",
    "tomTat": "Xoá vĩnh viễn file hoặc thư mục — KHÔNG đưa vào Thùng rác, cẩn thận tối đa khi dùng -rf.",
-   "moTa": "rm (Remove) gỡ bỏ mục nhập file khỏi hệ thống và giải phóng vùng đĩa lưu trữ ngay lập tức. Khác với bấm nút Delete trong giao diện đồ hoạ, rm KHÔNG chuyển file vào Thùng rác (Trash) và gần như không thể khôi phục trên hệ thống file Linux/macOS thông thường. Mặc định rm chỉ xoá file thường; muốn xoá thư mục có nội dung phải thêm cờ `-r`.",
+   "moTa": "rm (Remove) gỡ bỏ tên (mục nhập thư mục) của file. Vùng đĩa chỉ được giải phóng khi không còn tên nào khác trỏ tới dữ liệu đó (hard link) VÀ không còn tiến trình nào đang mở file — ví dụ xoá một file log mà dịch vụ vẫn đang ghi thì `df` chưa thấy trống thêm cho tới khi dịch vụ đóng file hoặc khởi động lại (tìm file kiểu này bằng `sudo lsof +L1`). Khác với bấm nút Delete trong giao diện đồ hoạ, rm KHÔNG chuyển file vào Thùng rác (Trash) và gần như không thể khôi phục trên hệ thống file Linux/macOS thông thường. Mặc định rm chỉ xoá file thường; muốn xoá thư mục có nội dung phải thêm cờ `-r`.",
    "lienTuong": "Như cho thẳng tài liệu vào máy huỷ giấy công nghiệp chứ không phải ném vào sọt rác dưới gầm bàn — bấm nút xong là không còn mảnh nào để nhặt lại.",
    "cuPhap": [
     "rm [tuỳ chọn] <file_hoặc_thư_mục...>"
@@ -1095,7 +1095,7 @@
     },
     {
      "co": "-I",
-     "giai": "Hỏi xác nhận MỘT lần duy nhất khi xoá trên 3 file hoặc khi xoá đệ quy — cân bằng giữa an toàn và tốc độ (GNU và macOS đều có)."
+     "giai": "Hỏi xác nhận MỘT lần khi xoá NHIỀU HƠN 3 file hoặc khi xoá đệ quy; xoá từ 3 file trở xuống thì không hỏi gì — cân bằng giữa an toàn và tốc độ (GNU coreutils và macOS đều có)."
     },
     {
      "co": "-d, --dir",
@@ -1120,7 +1120,7 @@
     {
      "tieuDe": "Xoá nhiều file theo mẫu có xác nhận an toàn",
      "lenh": "ls *.bak && rm -I *.bak",
-     "giai": "Luôn chạy `ls` xem trước danh sách file khớp mẫu `*.bak`, rồi mới xoá bằng `-I` để hỏi xác nhận một lần.",
+     "giai": "Luôn chạy `ls` xem trước danh sách file khớp mẫu `*.bak`, rồi mới xoá bằng `-I`. Lưu ý: `-I` chỉ hỏi khi xoá NHIỀU HƠN 3 file (hoặc xoá đệ quy) — ở đây có 4 file nên được hỏi một lần; nếu chỉ khớp 1–3 file thì `rm -I` xoá luôn không hỏi. Muốn chắc chắn được hỏi từng file thì dùng `-i`.",
      "ketQua": "app.conf.bak  db.sql.bak  nginx.conf.bak  redis.conf.bak\nrm: remove 4 arguments? y"
     },
     {
@@ -1135,9 +1135,9 @@
      "ketQua": "removed '-weird-file.txt'"
     },
     {
-     "tieuDe": "Xoá an toàn dùng biến trong shell script",
+     "tieuDe": "Chặn lỗi biến rỗng khi xoá bằng biến trong shell script",
      "lenh": "BUILD_DIR=\"/tmp/my-build\" && rm -rf \"${BUILD_DIR:?}\"/*",
-     "giai": "Cú pháp `${BUILD_DIR:?}` bắt shell báo lỗi và DỪNG NGAY nếu biến bị rỗng hoặc chưa đặt, chặn thảm hoạ `rm -rf /*`. Lưu ý: `*` không khớp file ẩn (bắt đầu bằng `.`), nên các file ẩn trong thư mục vẫn còn."
+     "giai": "Cú pháp `${BUILD_DIR:?}` bắt shell báo lỗi và DỪNG NGAY nếu biến bị rỗng hoặc chưa đặt, chặn thảm hoạ `rm -rf /*`. Nó chỉ chặn ĐÚNG một lỗi đó — biến có giá trị nhưng sai (vd `/`, `$HOME`, đường dẫn tương đối, có khoảng trắng) vẫn bị xoá. Trong script thật nên kiểm thêm đường dẫn đã chuẩn hoá (`realpath`) nằm trong phạm vi mong muốn trước khi xoá. Lưu ý: `*` không khớp file ẩn (bắt đầu bằng `.`), nên các file ẩn trong thư mục vẫn còn."
     }
    ],
    "loiHayGap": [
@@ -1164,7 +1164,7 @@
     },
     {
      "muc": "nguy-hiem",
-     "noiDung": "Trong script, không bao giờ viết trần `rm -rf $DIR/*`: nếu `$DIR` rỗng, lệnh sẽ thành `rm -rf /*`! Luôn bọc ngoặc kép và kiểm tra rỗng bằng `rm -rf \"${DIR:?}\"/*`."
+     "noiDung": "Trong script, không bao giờ viết trần `rm -rf $DIR/*`: nếu `$DIR` rỗng, lệnh sẽ thành `rm -rf /*`! Luôn bọc ngoặc kép và kiểm tra rỗng bằng `rm -rf \"${DIR:?}\"/*`. Kiểm rỗng chỉ là lớp đầu: với đường dẫn lấy từ biến/đầu vào, nên kiểm thêm nó nằm trong thư mục được phép (vd so `realpath` với tiền tố mong muốn) rồi mới xoá."
     }
    ],
    "meo": [
@@ -1577,7 +1577,7 @@
    ],
    "muc": "trung-cap",
    "tomTat": "Tìm file và thư mục trực tiếp trên ổ cứng theo tên, dung lượng, ngày sửa, quyền — rồi chạy lệnh xử lý hàng loạt.",
-   "moTa": "find duyệt trực tiếp cây thư mục theo thời gian thực để tìm file hoặc thư mục khớp với một hay nhiều điều kiện như tên, kích thước, thời gian sửa đổi hay quyền truy cập. Không giống locate, kết quả của find luôn mới nhất kể cả file vừa tạo một giây trước. Sau khi tìm thấy, bạn có thể kết hợp `-exec` hoặc `-delete` để xử lý tự động hàng loạt file.",
+   "moTa": "find duyệt trực tiếp cây thư mục theo thời gian thực để tìm file hoặc thư mục khớp với một hay nhiều điều kiện như tên, kích thước, thời gian sửa đổi hay quyền truy cập. Không giống `locate` (tra một cơ sở dữ liệu lập sẵn, có thể đã cũ), find đọc thẳng cây thư mục ngay lúc chạy nên thấy cả file vừa tạo — nhưng kết quả vẫn có thể thiếu nếu bạn không có quyền vào một thư mục, gặp lỗi đọc, hoặc cây thư mục đang thay đổi trong lúc find duyệt. Sau khi tìm thấy, bạn có thể kết hợp `-exec` hoặc `-delete` để xử lý tự động hàng loạt file.",
    "lienTuong": "Như tự mình đi mở từng ngăn tủ trong cả toà nhà để tìm hồ sơ theo đúng tiêu chí về ngày tháng và độ dày.",
    "cuPhap": [
     "find [thư-mục...] [biểu-thức-tìm-kiếm]"
@@ -1601,23 +1601,23 @@
     },
     {
      "co": "-mtime <ngày>",
-     "giai": "Lọc theo số ngày từ lần sửa gần nhất: `-7` là trong 7 ngày qua, `+30` là cũ hơn 30 ngày."
+     "giai": "Lọc theo thời điểm sửa nội dung, tính bằng số khoảng 24 giờ và phần lẻ bị bỏ (làm tròn xuống): `-7` là sửa trong vòng 7×24 giờ qua; `+30` nghĩa là ít nhất 31 khoảng 24 giờ trước (file sửa cách đây 30 ngày 23 giờ vẫn tính là 30 nên KHÔNG khớp); `30` là đúng 30 khoảng. Cần chính xác theo phút thì dùng `-mmin`, hoặc so với một file mốc bằng `-newer <file>`."
     },
     {
      "co": "-maxdepth <N>",
-     "giai": "Giới hạn độ sâu duyệt tối đa `N` cấp thư mục con (`1` là chỉ thư mục hiện tại). Nên đặt trước các điều kiện lọc."
+     "giai": "Giới hạn độ sâu duyệt: `0` = chỉ xét chính điểm bắt đầu (vd `.`), `1` = điểm bắt đầu và các mục nằm trực tiếp bên trong nó (không chui vào thư mục con), `2` = thêm một cấp nữa. Nên ghi ngay sau đường dẫn, trước các điều kiện lọc (GNU find in cảnh báo nếu đặt sau)."
     },
     {
      "co": "-not / !",
-     "giai": "Phủ định điều kiện đứng ngay sau nó, ví dụ `-not -path \"*/node_modules/*\"`."
+     "giai": "Phủ định điều kiện đứng ngay sau nó, ví dụ `-not -path \"*/node_modules/*\"`. Lưu ý: `-not -path` chỉ loại khỏi KẾT QUẢ — find vẫn chui vào duyệt toàn bộ bên trong (chậm, vẫn có thể báo lỗi quyền); muốn không vào hẳn thư mục đó thì dùng `-prune`."
     },
     {
      "co": "-exec <lệnh> {} +",
-     "giai": "Chạy `<lệnh>` trên các file tìm thấy (`{}` đại diện cho đường dẫn file; dấu `+` gom nhiều file vào một lần chạy cho nhanh)."
+     "giai": "Chạy `<lệnh>` trên các file tìm thấy (`{}` đại diện cho đường dẫn file). Dấu `+` gom nhiều đường dẫn vào mỗi lần chạy cho nhanh — nhưng danh sách dài sẽ bị chia thành nhiều lô (giới hạn độ dài dòng lệnh, ARG_MAX) nên lệnh vẫn có thể được gọi nhiều lần. Dạng `{} \\;` chạy lệnh một lần cho mỗi file."
     },
     {
      "co": "-delete",
-     "giai": "Xoá trực tiếp các file khớp điều kiện. Luôn phải đặt ở cuối cùng sau tất cả bộ lọc."
+     "giai": "Xoá trực tiếp các file khớp điều kiện. Luôn phải đặt ở cuối cùng sau tất cả bộ lọc. `-delete` tự bật `-depth` (duyệt nội dung bên trong trước thư mục chứa nó), nên KHÔNG dùng chung được với `-prune`: lệnh xem trước có `-prune` có thể cho danh sách khác hẳn lệnh thật có `-delete`. Khi xem trước, thêm `-depth` để thứ tự duyệt giống lúc xoá."
     }
    ],
    "viDu": [
@@ -1641,17 +1641,17 @@
     {
      "tieuDe": "Đếm tổng số dòng của mọi file Python trong thư mục src",
      "lenh": "find src -type f -name \"*.py\" -exec wc -l {} +",
-     "giai": "Truyền toàn bộ file tìm được vào `wc -l` trong một lần gọi duy nhất nhờ dấu `+`."
+     "giai": "Truyền các file tìm được vào `wc -l` theo lô nhờ dấu `+` (ít lần gọi hơn nhiều so với `\\;`). Khi có rất nhiều file, find chia thành vài lô và gọi `wc` vài lần, nên có thể thấy nhiều dòng `total`; muốn một con số tổng duy nhất thì dùng `find src -type f -name \"*.py\" -exec cat {} + | wc -l`."
     },
     {
      "tieuDe": "Liệt kê các file log cũ hơn 30 ngày để kiểm tra trước khi dọn",
      "lenh": "find /var/log/myapp -type f -name \"*.log\" -mtime +30",
-     "giai": "Chạy xem danh sách trước; khi chắc chắn đúng mới thêm `-delete` vào cuối lệnh."
+     "giai": "`-mtime +30` khớp file sửa cách đây ít nhất 31 khoảng 24 giờ (phần lẻ bị bỏ). Chạy xem danh sách trước; khi chắc chắn đúng mới thêm `-delete` vào cuối lệnh."
     },
     {
      "tieuDe": "Tìm các thư mục rỗng ở tối đa 2 cấp sâu",
      "lenh": "find . -maxdepth 2 -type d -empty",
-     "giai": "Phát hiện nhanh thư mục không chứa file nào trong dự án."
+     "giai": "Phát hiện nhanh thư mục không chứa file nào; `-maxdepth 2` gồm thư mục hiện tại, các thư mục con trực tiếp và một cấp bên dưới nữa."
     }
    ],
    "loiHayGap": [
@@ -1663,7 +1663,7 @@
     {
      "loi": "find: '/root': Permission denied",
      "nguyenNhan": "User thường không có quyền mở một số thư mục hệ thống khi tìm từ `/`.",
-     "sua": "Thêm `2>/dev/null` ở cuối để ẩn các dòng báo thiếu quyền, hoặc chạy kèm `sudo` nếu thực sự cần quét thư mục hệ thống."
+     "sua": "Cách tốt nhất là thu hẹp phạm vi: bắt đầu từ thư mục cụ thể thay vì `/`. `2>/dev/null` ẩn được các dòng thiếu quyền nhưng ẩn LUÔN mọi lỗi khác (gõ sai đường dẫn, lỗi đọc đĩa…), khiến kết quả thiếu mà bạn không hay; chỉ muốn bỏ dòng thiếu quyền thì lọc riêng, ví dụ `find / -name \"x.conf\" 2>&1 | grep -v 'Permission denied'`. Chỉ dùng `sudo` khi thật sự phải quét thư mục hệ thống — quyền root áp cho cả `-exec`/`-delete` đi kèm."
     },
     {
      "loi": "find: illegal option -- n (xảy ra khi chạy find -name \"*.txt\" mà không có đường dẫn, trên macOS)",
@@ -2700,7 +2700,8 @@
     "mount",
     "ncdu",
     "lsof",
-    "docker-system-df"
+    "docker-system-df",
+    "findmnt"
    ],
    "muonLam": [
     "kiểm tra dung lượng ổ cứng còn trống",
@@ -3198,7 +3199,7 @@
    ],
    "muc": "co-ban",
    "tomTat": "In vài dòng CUỐI của file — và với -f thì đứng chờ, dòng mới ghi vào là hiện ngay.",
-   "moTa": "tail đọc từ cuối file ngược lên, mặc định in 10 dòng cuối. Đây là lệnh số một để xem log: lỗi mới nhất luôn nằm ở cuối. Thêm -f (follow) thì tail không thoát mà ngồi canh file, ứng dụng ghi thêm dòng nào là dòng đó hiện ra ngay trên màn hình.",
+   "moTa": "tail lấy N dòng CUỐI của file (mặc định 10) và in ra theo đúng thứ tự gốc trong file — dòng cũ hơn ở trên, dòng mới nhất ở dưới cùng; nó không đảo ngược thứ tự (muốn đảo thì dùng `tac` trên Linux hoặc `tail -r` trên macOS). Đây là lệnh số một để xem log: lỗi mới nhất luôn nằm ở cuối. Thêm -f (follow) thì tail không thoát mà ngồi canh file, ứng dụng ghi thêm dòng nào là dòng đó hiện ra ngay trên màn hình.",
    "lienTuong": "Như lật thẳng tới trang cuối cuốn sổ nhật ký để đọc chuyện mới nhất, còn -f là ngồi cạnh người đang viết và đọc từng dòng họ vừa viết.",
    "cuPhap": [
     "tail [tuỳ chọn] [file...]"
@@ -3262,7 +3263,7 @@
     {
      "loi": "tail: cannot open '/var/log/syslog' for reading: Permission denied",
      "nguyenNhan": "File log của hệ thống chỉ root hoặc nhóm adm đọc được.",
-     "sua": "Chạy `sudo tail ...` hoặc thêm user vào nhóm adm: `sudo usermod -aG adm $USER` rồi đăng nhập lại."
+     "sua": "Chạy `sudo tail ...` cho lần đọc đó. Thêm user vào nhóm adm (`sudo usermod -aG adm $USER` rồi đăng nhập lại) cho phép đọc lâu dài TOÀN BỘ log hệ thống (kể cả log đăng nhập, có thể lẫn dữ liệu nhạy cảm) — chỉ làm với tài khoản quản trị tin cậy."
     },
     {
      "loi": "tail -f đứng yên dù ứng dụng vẫn ghi log",

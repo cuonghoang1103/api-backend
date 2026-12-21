@@ -919,7 +919,7 @@
     {
      "tieuDe": "50 dòng mới nhất của toàn hệ thống",
      "lenh": "sudo journalctl -n 50 --no-pager",
-     "giai": "Mỗi dòng: thời gian, tên máy, tiến trình[PID], nội dung.",
+     "giai": "Mỗi dòng: thời gian, tên máy, tiến trình[PID], nội dung. `-n 50` lấy 50 dòng cuối (mới nhất nằm dưới cùng); muốn đọc trong trình phân trang và nhảy thẳng tới cuối thì dùng `sudo journalctl -e`.",
      "ketQua": "Nov 30 10:02:09 vps systemd[1]: Started myapp.service - My Node API.\nNov 30 10:02:11 vps node[2311]: Error: listen EADDRINUSE: address already in use :::3000\nNov 30 10:02:11 vps systemd[1]: myapp.service: Main process exited, code=exited, status=1/FAILURE\nNov 30 10:02:11 vps systemd[1]: myapp.service: Failed with result 'exit-code'."
     },
     {
@@ -930,7 +930,7 @@
     {
      "tieuDe": "Log của một dịch vụ trong một khoảng giờ",
      "lenh": "journalctl -u nginx --since \"2026-11-30 08:00\" --until \"2026-11-30 09:00\"",
-     "giai": "Cần quyền đọc journal (sudo hoặc nhóm systemd-journal)."
+     "giai": "Cần quyền đọc journal: ưu tiên `sudo` cho lần đọc đó; nhóm `systemd-journal`/`adm` cho phép đọc toàn bộ log hệ thống nên chỉ cấp cho tài khoản quản trị tin cậy."
     },
     {
      "tieuDe": "Tìm theo từ khoá trong 1 giờ qua",
@@ -958,7 +958,7 @@
     {
      "loi": "Hint: You are currently not seeing messages from other users and the system.\n      Users in groups 'adm', 'systemd-journal' can see all messages.",
      "nguyenNhan": "User thường chỉ xem được log của chính mình.",
-     "sua": "Chạy với `sudo`, hoặc thêm user vào nhóm: `sudo usermod -aG systemd-journal $USER` rồi đăng nhập lại."
+     "sua": "Cách ít quyền nhất: chạy `sudo journalctl ...` cho từng lần cần đọc, hoặc chỉ xem log của chính bạn bằng `journalctl --user`. Thêm user vào nhóm (`sudo usermod -aG systemd-journal $USER`, hoặc `adm` trên Ubuntu/Debian) là cấp QUYỀN LỚN và lâu dài: user đó đọc được TOÀN BỘ log hệ thống — gồm log đăng nhập, lệnh sudo, và bất cứ bí mật nào dịch vụ lỡ in ra log. Chỉ làm với tài khoản quản trị tin cậy, rồi đăng xuất/đăng nhập lại để có hiệu lực."
     },
     {
      "loi": "-- No entries --",
@@ -968,7 +968,7 @@
     {
      "loi": "Specifying boot ID or boot offset has no effect, no persistent journal was found.",
      "nguyenNhan": "Journal chỉ lưu trong RAM (`/run/log/journal`), khởi động lại là mất, nên không có `-b -1`.",
-     "sua": "Tạo thư mục lưu lâu dài: `sudo mkdir -p /var/log/journal && sudo systemctl restart systemd-journald`."
+     "sua": "Bật lưu lâu dài (với `Storage=auto` mặc định, journald lưu vào đĩa khi thư mục tồn tại): `sudo mkdir -p /var/log/journal && sudo systemd-tmpfiles --create --prefix /var/log/journal && sudo systemctl restart systemd-journald`. Lưu bền thì log chiếm đĩa thật — đặt giới hạn trong `/etc/systemd/journald.conf` (vd `SystemMaxUse=500M`, mặc định khoảng 10% phân vùng, tối đa 4G) và nhớ log có thể chứa dữ liệu nhạy cảm nằm lại lâu trên đĩa. Khởi động lại journald trên máy đang chạy là thao tác hệ thống — làm lúc ít tải, kiểm lại bằng `journalctl --disk-usage`."
     }
    ],
    "canhBao": [],
@@ -989,7 +989,9 @@
     "xem log lỗi gần đây",
     "lọc log theo thời gian",
     "xem log lần khởi động trước",
-    "tìm log theo từ khoá"
+    "tìm log theo từ khoá",
+    "xem log mới nhất của hệ thống",
+    "xem N dòng log cuối"
    ],
    "tuKhoa": [
     "journalctl",

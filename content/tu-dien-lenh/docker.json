@@ -23,7 +23,7 @@
     },
     {
      "co": "-p, --publish <host:container>",
-     "giai": "Ánh xạ cổng từ máy thật vào container (vd `-p 8080:80` hoặc `-p 127.0.0.1:5432:5432`)."
+     "giai": "Ánh xạ cổng từ máy thật vào container (vd `-p 8080:80` hoặc `-p 127.0.0.1:5432:5432`). Không ghi IP thì Docker publish trên MỌI giao diện mạng của máy (0.0.0.0, và cả IPv6 `[::]`), tức máy khác trong LAN/Internet gọi tới được. Chỉ thử trên máy mình thì ghi rõ `127.0.0.1:`."
     },
     {
      "co": "-v, --volume <nguồn:đích>",
@@ -68,7 +68,7 @@
     {
      "tieuDe": "Chạy Nginx ở chế độ nền và mở cổng 8080",
      "lenh": "docker run -d --name web-demo -p 8080:80 nginx:alpine",
-     "giai": "Khởi chạy web server Nginx ở nền, truy cập tại `http://localhost:8080`.",
+     "giai": "Khởi chạy web server Nginx ở nền, truy cập tại `http://localhost:8080`. Lưu ý: `-p 8080:80` không ghi IP nên cổng mở trên MỌI giao diện mạng — máy khác cùng mạng (hoặc Internet nếu là VPS) cũng vào được. Trên Linux, Docker tự thêm luật iptables (bảng nat, chuỗi riêng của Docker) mà gói tin đi qua trước khi tới các luật của `ufw`, nên chặn bằng `ufw deny 8080` thường KHÔNG có tác dụng. Chỉ thử trên máy mình thì dùng `-p 127.0.0.1:8080:80`.",
      "ketQua": "4f8c2b1a9e7d3c6f5a0b8e1d2c4a6f9e3b7d1a5c8e2f4b6a9c1d3e5f7a8b9c0d"
     },
     {
@@ -79,7 +79,7 @@
     {
      "tieuDe": "Chạy PostgreSQL cục bộ kèm volume lưu dữ liệu",
      "lenh": "docker run -d --name pg-dev -e POSTGRES_PASSWORD=matkhau_dev -e POSTGRES_DB=hoclaptrinh -p 127.0.0.1:5432:5432 -v pgdata:/var/lib/postgresql/data postgres:16-alpine",
-     "giai": "Chỉ mở cổng 5432 trên `127.0.0.1` cho máy cục bộ và lưu database vào named volume `pgdata` để không mất dữ liệu khi xoá container."
+     "giai": "Chỉ mở cổng 5432 trên `127.0.0.1` cho máy cục bộ và lưu database vào named volume `pgdata` để không mất dữ liệu khi xoá container. `matkhau_dev` chỉ là mật khẩu mẫu để thử: mật khẩu gõ trên dòng lệnh lưu lại trong lịch sử shell và ai có quyền Docker cũng đọc được qua `docker inspect pg-dev`. Dùng thật thì để biến trong file có quyền hạn chế và nạp bằng `--env-file`, hoặc dùng secret (Compose/Swarm) với biến `POSTGRES_PASSWORD_FILE`."
     },
     {
      "tieuDe": "Gắn thư mục web tĩnh từ máy thật vào Nginx (chỉ đọc)",
@@ -112,7 +112,7 @@
    "canhBao": [
     {
      "muc": "can-than",
-     "noiDung": "Bind mount `-v /thư-mục-máy:/đích` mặc định cho container ĐỌC-GHI thẳng vào thư mục thật: lệnh xoá/ghi đè trong container sẽ làm mất file thật trên máy (thêm `:ro` nếu chỉ cần đọc). Không gắn `/` hay `/var/run/docker.sock` và không dùng `--privileged` tuỳ tiện — container khi đó gần như có quyền root trên máy chủ."
+     "noiDung": "Bind mount `-v /thư-mục-máy:/đích` mặc định cho container ĐỌC-GHI thẳng vào thư mục thật: lệnh xoá/ghi đè trong container sẽ làm mất file thật trên máy (thêm `:ro` nếu chỉ cần đọc). Không gắn `/` hay `/var/run/docker.sock` và không dùng `--privileged` tuỳ tiện — container khi đó gần như có quyền root trên máy chủ. Cổng publish không kèm IP (`-p 8080:80`) mở ra mọi giao diện mạng và trên Linux có thể vượt qua luật `ufw` — với dịch vụ chưa có xác thực, luôn ghi `-p 127.0.0.1:<cổng>:<cổng>`."
     }
    ],
    "meo": [

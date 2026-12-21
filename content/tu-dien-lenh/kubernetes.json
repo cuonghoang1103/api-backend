@@ -11,7 +11,7 @@
    ],
    "muc": "co-ban",
    "tomTat": "Liệt kê tài nguyên trong cụm Kubernetes như Pod, Deployment, Service hay Node kèm trạng thái hiện tại.",
-   "moTa": "`kubectl get` là lệnh bạn gõ nhiều nhất khi làm việc với Kubernetes để xem cụm đang có những tài nguyên gì và chúng sống hay chết. Mặc định lệnh in dạng bảng ngắn gọn cho namespace hiện tại, nhưng bạn có thể đổi sang dạng rộng (`-o wide`), YAML/JSON hoặc theo dõi trực tiếp (`-w`). Nhiều loại tài nguyên có tên viết tắt rất tiện như `po` (pods), `deploy` (deployments), `svc` (services), `ns` (namespaces) và `no` (nodes).",
+   "moTa": "`kubectl get` là lệnh bạn gõ nhiều nhất khi làm việc với Kubernetes để xem cụm đang có những tài nguyên gì và chúng sống hay chết. Mặc định lệnh in dạng bảng ngắn gọn; với tài nguyên thuộc namespace (Pod, Deployment, Service…) nó lấy namespace hiện tại của context, còn tài nguyên cấp cụm như Node, Namespace, PersistentVolume, StorageClass thì không thuộc namespace nào nên `-n` không có tác dụng với chúng (`kubectl api-resources --namespaced=false` liệt kê loại cấp cụm); nhưng bạn có thể đổi sang dạng rộng (`-o wide`), YAML/JSON hoặc theo dõi trực tiếp (`-w`). Nhiều loại tài nguyên có tên viết tắt rất tiện như `po` (pods), `deploy` (deployments), `svc` (services), `ns` (namespaces) và `no` (nodes).",
    "lienTuong": "Như cầm bảng điểm danh đi một vòng xem lớp học có bao nhiêu bạn đang ngồi học, bạn nào đang vắng mặt hay vừa gặp sự cố.",
    "cuPhap": [
     "kubectl get <loại-tài-nguyên> [tên...] [tuỳ chọn]",
@@ -21,7 +21,7 @@
    "tuyChon": [
     {
      "co": "-n, --namespace <tên>",
-     "giai": "Xem tài nguyên trong một namespace cụ thể thay vì namespace mặc định của context."
+     "giai": "Xem tài nguyên trong một namespace cụ thể thay vì namespace mặc định của context. Chỉ áp với tài nguyên có namespace; Node và các tài nguyên cấp cụm khác bỏ qua cờ này."
     },
     {
      "co": "-A, --all-namespaces",
@@ -56,7 +56,7 @@
     {
      "tieuDe": "Xem danh sách Pod trong namespace production",
      "lenh": "kubectl get pods -n production",
-     "giai": "Hiển thị nhanh số container sẵn sàng, trạng thái, số lần khởi động lại và tuổi của từng Pod.",
+     "giai": "Hiển thị nhanh số container sẵn sàng, trạng thái, số lần khởi động lại và tuổi của từng Pod. Đọc đúng: STATUS `Running` chỉ là container đã chạy; cột READY (vd `0/1`) mới cho biết readiness probe đã đạt chưa, và kể cả `1/1` cũng chưa chứng minh ứng dụng khoẻ — probe có thể quá sơ sài. Kiểm thêm bằng `kubectl describe`, log và gọi thử endpoint.",
      "ketQua": "NAME                     READY   STATUS             RESTARTS        AGE\napi-6d8f9b7c4-k2p9x      1/1     Running            0               3d\napi-6d8f9b7c4-m8q4z      1/1     Running            1               3d\nworker-5b4c9d8f7-r7v2n   0/1     CrashLoopBackOff   5 (2m10s ago)   12m"
     },
     {
@@ -78,12 +78,12 @@
     {
      "tieuDe": "Xuất cấu hình đầy đủ của một Service ra YAML",
      "lenh": "kubectl get svc api-svc -n production -o yaml",
-     "giai": "In toàn bộ cấu hình hiện tại đang lưu trên cụm để kiểm tra port, selector hoặc sao lưu."
+     "giai": "In cấu hình hiện tại đang lưu trên cụm để kiểm tra port, selector. Đây là ảnh chụp (snapshot) có lẫn trường do hệ thống sinh — `status`, `metadata.uid`, `resourceVersion`, `creationTimestamp`, với Service còn `clusterIP` — nên KHÔNG phải bản sao lưu để `kubectl apply` lại nguyên si (dễ lỗi xung đột hoặc ghi đè giá trị cũ). Nguồn sự thật nên là manifest trong Git; cần sao lưu cụm thì dùng công cụ chuyên dụng (vd Velero). Output có thể lộ tên nội bộ, IP, annotation — đừng dán tuỳ tiện lên chỗ công khai."
     },
     {
      "tieuDe": "Lọc các Pod không ở trạng thái Running",
      "lenh": "kubectl get pods -A --field-selector=status.phase!=Running",
-     "giai": "Nhanh chóng khoanh vùng những Pod đang Pending, Failed hoặc Succeeded trên toàn cụm."
+     "giai": "Nhanh chóng khoanh vùng những Pod đang Pending, Failed, Succeeded hoặc Unknown trên toàn cụm. Ngược lại, Pod `Running` vẫn có thể chưa Ready hoặc đang khởi động lại liên tục (CrashLoopBackOff hiện trong STATUS nhưng phase vẫn là Running) — xem thêm cột READY và RESTARTS."
     }
    ],
    "loiHayGap": [
@@ -103,7 +103,12 @@
      "sua": "Chạy `kubectl api-resources` để tra đúng tên và tên viết tắt các loại tài nguyên mà cụm hỗ trợ."
     }
    ],
-   "canhBao": [],
+   "canhBao": [
+    {
+     "muc": "can-than",
+     "noiDung": "Trước khi đọc kết quả hay chạy lệnh tiếp theo, kiểm bạn đang ở đúng cụm và namespace: `kubectl config current-context` và `kubectl config view --minify -o jsonpath='{..namespace}'` (rỗng nghĩa là `default`). Nhầm context giữa staging và production là lỗi rất hay gặp. Output (IP, tên Node, annotation, YAML) là thông tin hạ tầng — không chia sẻ tuỳ tiện."
+    }
+   ],
    "meo": [
     "Tạo alias `alias k=kubectl` trong shell và bật auto-completion (`kubectl completion bash` hoặc `zsh`) giúp gõ nhanh gấp đôi.",
     "Dùng `kubectl get all -n <ns>` để xem nhanh Pod, Service, Deployment, ReplicaSet trong namespace — nhưng lưu ý `all` không bao gồm ConfigMap, Secret hay Ingress."

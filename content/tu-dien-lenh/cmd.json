@@ -58,12 +58,12 @@
     {
      "tieuDe": "Hiện cả file ẩn và sắp xếp mới nhất lên đầu",
      "lenh": "dir /a /o-d",
-     "giai": "Thấy cả file cấu hình bị ẩn như `.env` hoặc `.git`, với file vừa sửa gần nhất nằm ngay đầu danh sách."
+     "giai": "`/a` hiện mọi mục kể cả mục có thuộc tính Hidden/System (vd thư mục `.git` mà Git for Windows đặt ẩn), với file vừa sửa gần nhất nằm đầu danh sách. Lưu ý: trên Windows, tên bắt đầu bằng dấu chấm như `.env` KHÔNG tự có thuộc tính Hidden — nó vẫn hiện với `dir` thường; \"ẩn\" là thuộc tính riêng (xem/đổi bằng `attrib`)."
     },
     {
      "tieuDe": "Chỉ in tên các file (bỏ thư mục và dòng tiêu đề)",
      "lenh": "dir /b /a-d",
-     "giai": "`/a-d` chỉ lấy mục KHÔNG phải thư mục (lọc theo thuộc tính nên file ẩn như `.env` cũng hiện), `/b` bỏ tiêu đề và tổng kết — rất hay dùng để tạo danh sách file sạch.",
+     "giai": "`/a-d` chỉ lấy mục KHÔNG phải thư mục, và vì có `/a` nên lấy cả file mang thuộc tính ẩn; `/b` bỏ tiêu đề và tổng kết — rất hay dùng để tạo danh sách file sạch. (`.env` hiện ở đây vì nó là file thường — tên có dấu chấm đầu không làm file bị ẩn trên Windows.)",
      "ketQua": ".env\npackage.json\nREADME.md"
     },
     {
@@ -96,7 +96,7 @@
    ],
    "canhBao": [],
    "meo": [
-    "Trong CMD có thể gõ `dir /b /s > danhsach.txt` để lưu danh sách toàn bộ đường dẫn file vào file văn bản.",
+    "Trong CMD có thể gõ `dir /b /s > danhsach.txt` để lưu danh sách toàn bộ đường dẫn file vào file văn bản. `>` GHI ĐÈ nếu `danhsach.txt` đã có; muốn nối thêm vào cuối thì dùng `>>`.",
     "Có thể đặt sẵn tuỳ chọn mặc định cho `dir` qua biến môi trường `DIRCMD`, ví dụ `set DIRCMD=/o:gn` để luôn xếp thư mục lên trước."
    ],
    "khacBiet": "Linux và macOS dùng lệnh `ls` (cờ dùng dấu `-` như `ls -la`). Trên PowerShell, `dir` là tên viết tắt (alias) trỏ tới `Get-ChildItem`, nên các cờ kiểu `/b` hay `/s` của CMD sẽ không dùng trực tiếp được trong PowerShell.",

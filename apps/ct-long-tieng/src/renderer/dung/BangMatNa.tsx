@@ -18,9 +18,11 @@ import { CongTac } from './BangCongCu';
 import { ThanhViec, useCongCu, viecCua } from './CongCuAi';
 import { hoiTaiMoHinh, useMoHinh } from '../MoHinhAi';
 import { datMatNa, useMatNa, type CongCuMatNa } from './matNaStore';
+import { HUONG_DAN_TAY_NAM, HUONG_DAN_TAY_NAM_GON } from './matNaHuongDan';
 import type { ThucHien } from './TrinhDung';
 
 let mucHienTai = '';
+
 
 const MAC_DINH_HU: Record<KieuHieuUngVung, HieuUngVung> = {
   xoa: { kieu: 'xoa', cach: 'tu-dong' }, mo: { kieu: 'mo', manh: 24 }, 'o-vuong': { kieu: 'o-vuong', co: 36 }, mau: { kieu: 'mau', mau: '#000000' },
@@ -187,6 +189,7 @@ export function BangMatNa({ duAn, doiTuong, t, thucHien }: { duAn: DuAn; doiTuon
             </div>
           </>
         )}
+        {!dangVe && tt.sua?.doiTuong === doiTuong && <span className="rong goi-y" role="note" aria-label="Hướng dẫn tay nắm">{HUONG_DAN_TAY_NAM}</span>}
         {dangVe && dangVe.kieu !== 'roto' && <span className="rong goi-y" role="status">{dangVe.kieu === 'duong' ? 'Bấm từng điểm trên khung xem; bấm lại điểm đầu, bấm đúp hoặc Enter để khép kín. Esc = huỷ.' : `Kéo trên KHUNG XEM để vẽ ${TEN_KIEU_MAT_NA[dangVe.kieu].toLowerCase()} (bấm một cái = hình mặc định). Esc = huỷ.`}</span>}
         {tn === null && <span className="rong goi-y">Đưa đầu phát vào {phu ? 'video phủ' : 'clip'} này để vẽ mặt nạ.</span>}
         {dangVe?.kieu === 'roto' && (
@@ -440,6 +443,9 @@ export function LopMatNa({ duAn, t, fw, fh, chon, thucHien, mucId }: { duAn: DuA
           {c.nhom === 'xoa' ? 'Xoá & tái tạo nền · ' : 'Che / làm mờ · '}
           {c.kieu === 'duong' ? 'bấm từng điểm quanh vật, bấm lại điểm đầu / bấm đúp / Enter để khép' : `kéo để vẽ ${TEN_KIEU_MAT_NA[c.kieu].toLowerCase()} (bấm một cái = hình mặc định)`} · Esc huỷ
         </div>
+      )}
+      {hs && !c && (
+        <div role="note" aria-label="Hướng dẫn tay nắm" style={{ position: 'absolute', left: 8, bottom: 8, maxWidth: 'calc(100% - 16px)', padding: '4px 8px', borderRadius: 6, background: 'rgba(0,0,0,.66)', color: '#fff', fontSize: 11, lineHeight: 1.35, pointerEvents: 'none', zIndex: 2 }}>{HUONG_DAN_TAY_NAM_GON}</div>
       )}
       <svg width={fw} height={fh} style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}>
         {vien.map(({ v, m, ds }) => {

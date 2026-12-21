@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — App CT Lồng Tiếng (mặt nạ) — bấm Chữ nhật / Elip "không thấy gì", vẽ xong không biết tay nắm nào làm gì (MATNATAY2112)
+- **Triệu chứng:** GPT thử 0.4.8: nút Chữ nhật / Elip chỉ đổi trạng thái chọn; khung xem tại 1,6 s không có khác biệt hay tay nắm nào.
+- **Nguyên nhân:** ở 0.4.8 nút chỉ bật chế độ vẽ (con trỏ chữ thập) — hình chỉ có khi KÉO trên khung xem, không có lời nào nói vậy (`src/renderer/dung/BangMatNa.tsx › LopMatNa`, bản cũ dòng ~293). Nhánh `ctlt/mat-na-2112` đã thêm lời "kéo để vẽ…" trên khung xem; nhưng sau khi vẽ, 9 tay nắm (góc / giữa cạnh / xoay) vẫn không có chú giải.
+- **Cách sửa:** `matNaHuongDan.ts` — lời hướng dẫn tay nắm, hiện ở bảng thuộc tính (đủ) và góc dưới khung xem (gọn) khi đang sửa hình; test `matNaHuongDan.test.ts` đối chiếu lời với tay nắm thật trong mã. Kiểm trong app thử (CDP): chọn clip → Elip ⇒ có lời "kéo để vẽ elip"; kéo ⇒ vùng `mo/elip` + 9 tay nắm + lời hướng dẫn.
+- **Ảnh hưởng:** chỉ giao diện mặt nạ; dữ liệu không đổi.
+- **Bài học:** nút bật "chế độ" mà không tự vẽ gì thì phải nói bước kế tiếp ngay chỗ mắt đang nhìn (khung xem), không chỉ ở bảng bên.
+
 ### 21/12/2026 — App CT Lồng Tiếng (máy nhắc chữ) — bấm "Mở cửa sổ nhắc" báo đang mở nhưng người thử không thấy cửa sổ (NHACCHU2112)
 - **Triệu chứng:** GPT thử 0.4.8: bảng điều khiển báo "cửa sổ nhắc đang mở sát camera", bấm đưa lên + chạy nhưng màn hình quan sát không có cửa sổ nào.
 - **Nguyên nhân:** `src/main/nhacChu.ts › moNhacChu` cố ý `setContentProtection(true)` (≈ dòng 210 cũ) ⇒ macOS loại cửa sổ khỏi MỌI ảnh chụp / ghi / chia sẻ màn hình — người thử quan sát bằng ảnh chụp nên không bao giờ thấy; thêm nữa cửa sổ luôn mở ở màn hình TÍCH HỢP (có camera) kể cả khi người dùng đang nhìn màn hình ngoài; UI không nói điều nào trong hai điều đó.

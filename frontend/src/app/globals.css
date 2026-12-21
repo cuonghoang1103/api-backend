@@ -6368,6 +6368,12 @@ html.theme-dark .chat-studio {
   background: var(--bg-surface-active, rgba(255, 255, 255, 0.04));
   line-height: 1.7;
 }
+/* "Thu gọn slide" của thanh Đi tới (components/courses/hoc/v2/NhayPhanBai.tsx, 21/12/2026): chỉ ẩn trên MÀN HÌNH —
+   DOM giữ nguyên, bản in vẫn đủ slide + lời giảng. Không đụng luật ẩn ngôn ngữ data-ml phía trên. */
+@media screen {
+  .rich-content.slide-gon .anh-slide,
+  .rich-content.slide-gon .giang { display: none; }
+}
 .rich-content .giang > :first-child { margin-top: 0; }
 .rich-content .giang > :last-child { margin-bottom: 0; }
 .rich-content .giang p { margin: 0.6rem 0; }

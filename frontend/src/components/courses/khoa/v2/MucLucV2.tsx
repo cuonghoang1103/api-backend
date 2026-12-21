@@ -289,7 +289,7 @@ export function MucLucV2({
                       {xongChuong ? <Check size={14} /> : soHienThi}
                     </span>
 
-                    <span className="min-w-0 flex-1 line-clamp-2 break-words text-ct-body font-medium text-ct-text">
+                    <span className="min-w-0 flex-1 break-words text-ct-body font-medium text-ct-text">
                       {ten}
                     </span>
 
@@ -347,7 +347,7 @@ export function MucLucV2({
                           {bieuTuongBai(lesson, tenBai)}
                           <span
                             className={cn(
-                              'min-w-0 flex-1 line-clamp-2 break-words',
+                              'min-w-0 flex-1 break-words',
                               sapRaMat ? 'text-ct-text-2' : 'text-ct-text',
                               moDuoc &&
                                 'ct-anim transition-colors duration-[120ms] group-hover:text-ct-accent-text',

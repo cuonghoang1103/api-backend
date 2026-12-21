@@ -232,10 +232,10 @@ export function MucLucHocV2({
                     <span className="flex min-w-0 flex-1 flex-col">
                       {/* 12/12/2026: chương và bài từng cùng cỡ chữ, cùng màu ⇒ khó phân biệt. Chương: nhãn
                           "CHƯƠNG n" màu nhấn + tên đậm, đậm màu; bài: chữ nhỏ hơn, nhạt hơn, thụt vào sau một vạch dọc. */}
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ct-accent">
+                      <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ct-accent-text">
                         {nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
                       </span>
-                      <span className="line-clamp-2 break-words text-ct-sm font-semibold leading-snug text-ct-text">
+                      <span className="break-words text-ct-sm font-semibold leading-snug text-ct-text">
                         {ten}
                       </span>
                     </span>
@@ -280,7 +280,7 @@ export function MucLucHocV2({
 
                             <span
                               className={cn(
-                                'min-w-0 flex-1 line-clamp-2 break-words',
+                                'min-w-0 flex-1 break-words',
                                 dangMo ? 'font-semibold text-ct-accent' : 'font-normal text-ct-text-2',
                               )}
                             >

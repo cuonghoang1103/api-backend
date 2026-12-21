@@ -64,6 +64,7 @@ import {
   type NgonNgu,
 } from './chuHocV2';
 import { DieuHuongBaiV2 } from './DieuHuongBaiV2';
+import NhayPhanBai from './NhayPhanBai';
 import s from './hocV2.module.css';
 
 const LuuVaoSoTay = dynamic(() => import('@/app/courses/[slug]/learn/LuuVaoSoTay'), { ssr: false });
@@ -235,6 +236,7 @@ export function NoiDungBaiV2({
   const ghiChuId = useId();
   const maNguonId = useId();
   const taiLieuId = useId();
+  const noiDungId = useId();
 
   if (!currentLesson) {
     return (
@@ -678,9 +680,21 @@ export function NoiDungBaiV2({
         </div>
       )}
 
-      {/* 6. Lesson text (no card, no heading) */}
+      {/* 6. Lesson text (no card, no heading). Bài dài có slide ⇒ thanh "Đi tới: Video · Slide · Bài đọc · Thực hành"
+          + nút thu gọn slide (NhayPhanBai, 21/12/2026). */}
+      {currentLesson.content && (
+        <NhayPhanBai
+          noiDungRef={khungNoiDungRef}
+          videoRef={khungVideoRef}
+          idNoiDung={noiDungId}
+          noiDung={currentLesson.content}
+          locale={locale}
+          coVideo={videoTracks.length > 0}
+        />
+      )}
       {currentLesson.content && (
         <div
+          id={noiDungId}
           ref={khungNoiDungRef}
           data-ml={locale}
           className={cn('rich-content', s.baiDoc, 'mt-8')}

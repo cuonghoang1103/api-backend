@@ -8,6 +8,10 @@
 /* ── 1. Layout & Chrome ── */
 
 .goc {
+  /* Chữ phụ trang học: cùng giá trị với .vungChu của /courses và /courses/[slug] (xem chuong-trinh/v2/v2.module.css). */
+  --c-text-3: #555A68;
+  --fs-xs: 0.875rem;
+  --lh-xs: 1.25rem;
   --neon-indigo: var(--c-accent-text);
   --neon-violet: var(--c-accent-text);
   --accent-color: var(--c-accent);
@@ -1366,4 +1370,8 @@
 
 .goc .baiDoc:global(.rich-content) :is(sub, sup, small) {
   font-size: max(0.75rem, 0.75em);
+}
+
+:global(html.theme-dark) .goc {
+  --c-text-3: #A4A9B8;
 }

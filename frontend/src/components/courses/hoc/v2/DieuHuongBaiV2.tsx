@@ -57,7 +57,7 @@ export function DieuHuongBaiV2({
             />
             <span className="min-w-0">
               <span className="block text-ct-xs text-ct-text-3">{h.nhanTruoc}</span>
-              <span className="block max-w-[220px] line-clamp-1 text-ct-sm font-medium text-ct-text">
+              <span title={tenTruoc} className="block max-w-[260px] line-clamp-2 break-words text-ct-sm font-medium text-ct-text">
                 {tenTruoc}
               </span>
             </span>
@@ -103,7 +103,7 @@ export function DieuHuongBaiV2({
             {tenTiep && (
               <span
                 title={tenTiep}
-                className="mt-1 block max-w-[220px] truncate text-ct-xs text-ct-text-3"
+                className="mt-1 block max-w-[260px] line-clamp-2 break-words text-ct-xs text-ct-text-2"
               >
                 {tenTiep}
               </span>

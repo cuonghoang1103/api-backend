@@ -65,7 +65,7 @@ export default function TrangV2({
   daiApp,
 }: TrangV2Props) {
   return (
-    <div className="min-h-screen bg-ct-canvas pb-20 pt-20 text-ct-text sm:pt-24">
+    <div className={`${v2s.vungChu} min-h-screen bg-ct-canvas pb-20 pt-20 text-ct-text sm:pt-24`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <DauTrangV2 duLieu={duLieu} loi={loi} c={c} nn={nn} />
 
@@ -541,7 +541,7 @@ function XemLoTrinhV2({
   }
 
   return (
-    <div className="mt-4 lg:mt-8 lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-10">
+    <div className="mt-4 lg:mt-8 lg:grid lg:grid-cols-[272px_minmax(0,1fr)] lg:gap-8">
       <ThanhHocKyDesktop
         nam={nam}
         kyGocMap={kyGocMap}
@@ -843,7 +843,7 @@ function KhungChoV2({ xem, c }: { xem: CheDoXem; c: BoChu }) {
       </div>
 
       {xem === 'lo-trinh' ? (
-        <div className="mt-4 lg:mt-8 lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-4 lg:mt-8 lg:grid lg:grid-cols-[272px_minmax(0,1fr)] lg:gap-8">
           <div className="hidden space-y-2 lg:block">
             <div className="mb-3 h-5 w-20 rounded-ct-xs bg-ct-surface-2" />
             {Array.from({ length: 8 }).map((_, i) => (

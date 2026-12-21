@@ -115,3 +115,17 @@
   color: var(--c-text) !important;
   border: 1px solid var(--c-border-strong);
 }
+
+/* Chữ phụ của riêng trang khoá học (21/12/2026, ghi chú rà soát "tăng cỡ và độ tương phản chữ phụ/menu").
+   Chỉ đè biến TRONG vùng trang khoá học — phần còn lại của web giữ token gốc (app/ui-v2.css).
+   Tương phản WCAG tính từ mã màu: tối #8E93A3→#A4A9B8 trên #131419: 6,00→7,8 ; trên #1A1B22: 5,60→7,31.
+   Sáng #5F6472→#555A68 trên #F1F1F5: 5,25→6,11 ; trên #FFFFFF: 5,91→6,89. Cỡ chữ phụ text-ct-xs 13px→14px. */
+.vungChu {
+  --c-text-3: #555A68;
+  --fs-xs: 0.875rem;
+  --lh-xs: 1.25rem;
+}
+
+:global(html.theme-dark) .vungChu {
+  --c-text-3: #A4A9B8;
+}

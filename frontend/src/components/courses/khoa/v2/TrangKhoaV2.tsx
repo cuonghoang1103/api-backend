@@ -425,7 +425,7 @@ export default function TrangKhoaV2({
   );
 
   return (
-    <div className="min-h-screen bg-ct-canvas pb-24 pt-20 text-ct-text sm:pt-24 lg:pb-20">
+    <div className={`${v2s.vungChu} min-h-screen bg-ct-canvas pb-24 pt-20 text-ct-text sm:pt-24 lg:pb-20`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-12">
           {/* ── Hero (cột trái hàng 1) ── */}

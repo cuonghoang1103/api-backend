@@ -118,7 +118,7 @@ export function ThanhHocKyDesktop({
                       title={tenKy}
                       aria-current={active ? 'location' : undefined}
                       className={cn(
-                        'ct-anim relative flex h-[34px] items-center gap-2.5 rounded-ct-sm px-2 text-ct-sm transition-colors duration-[120ms]',
+                        'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug transition-colors duration-[120ms]',
                         'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
                         active
                           ? `${v2s.dongActive} bg-ct-accent-soft font-medium text-ct-text`
@@ -138,7 +138,7 @@ export function ThanhHocKyDesktop({
                       >
                         {xongHet ? <Check size={14} aria-hidden="true" /> : k.so}
                       </span>
-                      <span className="min-w-0 flex-1 truncate">{tenKy}</span>
+                      <span className="min-w-0 flex-1 break-words">{tenKy}</span>
                       {coTienDo && (
                         <span className="shrink-0 text-ct-caption tabular-nums text-ct-text-3">
                           {soXong}/{monKy.length}
@@ -162,7 +162,7 @@ export function ThanhHocKyDesktop({
               title={c.khoaMoi}
               aria-current={dangXem === 'khoa-moi' ? 'location' : undefined}
               className={cn(
-                'ct-anim relative flex h-[34px] items-center gap-2.5 rounded-ct-sm px-2 text-ct-sm transition-colors duration-[120ms]',
+                'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug transition-colors duration-[120ms]',
                 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
                 dangXem === 'khoa-moi'
                   ? `${v2s.dongActive} bg-ct-accent-soft font-medium text-ct-text`
@@ -178,7 +178,7 @@ export function ThanhHocKyDesktop({
               >
                 <Sparkles size={16} aria-hidden="true" />
               </span>
-              <span className="min-w-0 flex-1 truncate">{c.khoaMoi}</span>
+              <span className="min-w-0 flex-1 break-words">{c.khoaMoi}</span>
             </a>
           )}
 
@@ -189,7 +189,7 @@ export function ThanhHocKyDesktop({
               title={c.tuChonTieuDe}
               aria-current={dangXem === 'tu-chon' ? 'location' : undefined}
               className={cn(
-                'ct-anim relative flex h-[34px] items-center gap-2.5 rounded-ct-sm px-2 text-ct-sm transition-colors duration-[120ms]',
+                'ct-anim relative flex min-h-[34px] items-center gap-2.5 rounded-ct-sm px-2 py-1.5 text-ct-sm leading-snug transition-colors duration-[120ms]',
                 'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ct-focus',
                 dangXem === 'tu-chon'
                   ? `${v2s.dongActive} bg-ct-accent-soft font-medium text-ct-text`
@@ -205,7 +205,7 @@ export function ThanhHocKyDesktop({
               >
                 <Sparkles size={16} aria-hidden="true" />
               </span>
-              <span className="min-w-0 flex-1 truncate">{c.tuChonNgan}</span>
+              <span className="min-w-0 flex-1 break-words">{c.tuChonNgan}</span>
               <span className="shrink-0 text-ct-caption tabular-nums text-ct-text-3">
                 {soTuChon}
               </span>

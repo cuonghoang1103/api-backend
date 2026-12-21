@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Loader2, Copy, CheckCheck, User, Send, Search, SquarePen, History, ImageIcon, GraduationCap, Maximize2, Minimize2, MessageSquare, Paperclip, FileText } from 'lucide-react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { usePro } from '@/hooks/usePro';
 import {
   FILE_ACCEPT, MAX_DOCS, MAX_DOC_BYTES, MAX_IMAGES, compressImage, docMediaType, readAsDataURL,
@@ -196,6 +196,13 @@ interface ChatModalProps {
 /** Máy chủ trả lỗi có câu giải thích (không phải mất mạng) — hiện nguyên câu, không thay bằng câu trả lời tĩnh. */
 class LoiMayChuChat extends Error {}
 
+/**
+ * Trang mở CuongMini thành PANEL BÊN PHẢI (≥1024px) thay vì khung nổi + nền mờ (21/12/2026).
+ * Ở /algorithms người học cần vừa xem bước mô phỏng / dòng code vừa hỏi — khung nổi che cột code và làm mờ cả hình.
+ * Panel ghi bề rộng vào biến CSS `--cm-ben` trên <html>; trang chủ động chừa lề phải bằng biến đó.
+ */
+const TRANG_PANEL_BEN = ['/algorithms'];
+
 export default function ChatModal({ onClose }: ChatModalProps) {
   const { isAuthenticated: isBackendAuth } = useAuthStore();
   const { status } = useSession();
@@ -236,6 +243,24 @@ export default function ChatModal({ onClose }: ChatModalProps) {
   /* Phóng to. Bài giảng có bảng, sơ đồ và công thức — 390px là chỗ người dùng
      phải cuộn ngang để đọc, đúng chữ "thô" trong lời than. */
   const [rong, datRong] = useState(false);
+  /* Panel bên phải (xem TRANG_PANEL_BEN). Chỉ khi màn đủ rộng; hẹp hơn thì vẫn khung nổi như cũ. */
+  const pathname = usePathname();
+  const [benPhai, datBenPhai] = useState(false);
+  useEffect(() => {
+    if (!TRANG_PANEL_BEN.includes(pathname ?? '') || typeof window === 'undefined' || !window.matchMedia) { datBenPhai(false); return; }
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const doi = () => datBenPhai(mq.matches);
+    doi();
+    mq.addEventListener?.('change', doi);
+    return () => mq.removeEventListener?.('change', doi);
+  }, [pathname]);
+  useEffect(() => {
+    if (!benPhai) return;
+    const root = document.documentElement;
+    root.style.setProperty('--cm-ben', rong ? '520px' : '380px');
+    root.classList.add('cm-ben-mo');
+    return () => { root.style.removeProperty('--cm-ben'); root.classList.remove('cm-ben-mo'); };
+  }, [benPhai, rong]);
   const [showPrompts, setShowPrompts] = useState(true);
   /* ── Lịch sử phiên ──
      Trước bản này khung nổi không có đường nào mở lại cuộc cũ; muốn xem là
@@ -778,7 +803,8 @@ finished: true,
 
   return (
     <>
-      {/* Backdrop */}
+      {/* Backdrop — không có ở chế độ panel bên: trang phía sau phải xem được, không mờ. */}
+      {!benPhai && (
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -786,6 +812,7 @@ finished: true,
         onClick={onClose}
         className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[110]"
       />
+      )}
 
       {/* Modal — Cyber OS Terminal panel */}
       <motion.div
@@ -795,10 +822,15 @@ finished: true,
         transition={{ type: 'spring', stiffness: 350, damping: 30 }}
         /* Bề rộng theo chế độ. `max-w`/`max-h` giữ nguyên nên ở cửa sổ hẹp
            hoặc màn điện thoại nó vẫn co lại như cũ, không tràn ra ngoài. */
-        className={`fixed bottom-24 right-6 z-[120] ${rong ? 'w-[720px] h-[680px]' : 'w-[390px] h-[580px]'} max-w-[calc(100vw-48px)] max-h-[calc(100dvh-140px)]
+        role="dialog"
+        aria-modal={benPhai ? undefined : true}
+        aria-label={L('Trợ lý CuongMini', 'CuongMini assistant')}
+        onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
+        className={`${benPhai
+            ? `fixed top-16 right-0 bottom-0 z-[120] ${rong ? 'w-[520px]' : 'w-[380px]'} rounded-none border-l`
+            : `fixed bottom-24 right-6 z-[120] ${rong ? 'w-[720px] h-[680px]' : 'w-[390px] h-[580px]'} max-w-[calc(100vw-48px)] max-h-[calc(100dvh-140px)] rounded-2xl border`}
           bg-[#0d1117]/95 backdrop-blur-xl
-          rounded-2xl
-          border border-[#22d3ee]/15
+          border-[#22d3ee]/15
           shadow-[0_0_40px_rgba(34,211,238,0.08),0_8px_32px_rgba(0,0,0,0.8)]
           flex flex-col overflow-hidden`}
           style={{ contain: 'layout style' }}
@@ -1084,7 +1116,7 @@ finished: true,
             )}
             <div className="relative">
               {/* Terminal prompt */}
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center gap-1 pointer-events-none select-none">
+              <div className="absolute left-3 top-2.5 h-5 flex items-center gap-1 pointer-events-none select-none">
                 <span className="text-[#22d3ee] font-mono text-xs font-bold">&gt;</span>
               </div>
 
@@ -1096,11 +1128,11 @@ finished: true,
                 onPaste={nhanDan}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
-                placeholder={L('enter command... (dán ảnh · kéo folder/.zip)', 'enter command... (paste images · drop a folder/.zip)')}
+                placeholder={L('Hỏi CuongMini… (dán ảnh, kéo tệp)', 'Ask CuongMini… (paste images, drop files)')}
                 rows={1}
                 className={`
-                  w-full pl-7 pr-12 py-2.5 bg-[#0a0a0f] rounded-xl text-xs text-[#f8fafc]
-                  placeholder:text-[#64748b]/40 font-mono focus:outline-none resize-none
+                  block w-full pl-7 pr-12 py-2.5 bg-[#0a0a0f] rounded-xl text-[13px] leading-5 text-[#f8fafc]
+                  placeholder:text-[#94a3b8]/70 font-mono focus:outline-none resize-none
                   transition-all disabled:opacity-50
                   ${focused
                     ? 'border border-[#22d3ee]/50 input-circuit-focus'
@@ -1117,7 +1149,7 @@ finished: true,
                 aria-label={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
                 title={isStreaming ? L('Dừng sinh câu trả lời', 'Stop generating') : L('Gửi', 'Send')}
                 className={`
-                  absolute right-1.5 bottom-1.5 w-8 h-8 rounded-lg flex items-center justify-center
+                  absolute right-1 bottom-1 w-8 h-8 rounded-lg flex items-center justify-center
                   transition-all overflow-hidden exec-btn-glitch
                   ${isStreaming
                     ? 'bg-gradient-to-r from-[#ef4444] to-[#dc2626] text-white shadow-[0_0_10px_rgba(239,68,68,0.35)]'

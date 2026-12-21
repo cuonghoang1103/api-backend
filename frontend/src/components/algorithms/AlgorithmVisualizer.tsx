@@ -2,9 +2,11 @@
 
 import { linkChiaSe } from '@/components/sach-hoc/moiTruong';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Pause, SkipBack, SkipForward, RotateCcw, Zap, Loader2, AlertCircle, ChevronRight, Share2, Check } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Play, Pause, SkipBack, SkipForward, RotateCcw, Zap, Loader2, AlertCircle, ChevronRight, Share2, Check, MessageCircle, Undo2 } from 'lucide-react';
+import { hoiCuongMini } from '@/store/hoiCuongMiniStore';
 import { CATALOG, CATEGORIES, type AlgoDef } from './catalog';
-import { runCode, buildFrames, type Frame, type TracerMeta } from './engine';
+import { runCode, buildFrames, type Frame, type TracerMeta, type TracerState } from './engine';
 import Array1DView from './Array1DView';
 import LogView from './LogView';
 import GraphView from './GraphView';
@@ -39,6 +41,75 @@ const SPEEDS = [
   { label: '8×', ms: 22 },
 ];
 const ARRAY_INPUT_CATEGORIES = ['Sorting', 'Searching', 'Two Pointers'];
+/** Thuật toán dùng giá trị làm CHỈ SỐ (mảng đếm / chữ số / số xô) ⇒ số âm làm sai hoặc vỡ mã mẫu. */
+const NON_NEGATIVE_ONLY = new Set(['counting-sort', 'radix-sort', 'bucket-sort']);
+const MAX_VALUES = 30;
+const MAX_ABS = 999;
+
+const ARRAY_RE = /\[\s*-?\d+(?:\s*,\s*-?\d+)*\s*\]/;
+const TARGET_RE = /const target = (-?\d+);/;
+
+/** Mảng số nguyên đầu tiên trong mã (đúng chỗ `applyInput` thay) — để ô nhập luôn khớp với mã đang hiện. */
+function extractArray(src: string): number[] | null {
+  const m = src.match(ARRAY_RE);
+  if (!m) return null;
+  try { const a = JSON.parse(m[0]); return Array.isArray(a) ? (a as number[]) : null; } catch { return null; }
+}
+function extractTarget(src: string): number | null {
+  const m = src.match(TARGET_RE);
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Đọc ô "Custom input". Trước 21/12/2026 mọi mẩu không phải số bị BỎ ÂM THẦM ("3,foo,2" ⇒ [3,2], không báo gì).
+ * Nay: báo rõ phần sai và không chạy cho tới khi sửa.
+ */
+function parseNumbers(text: string, algoId: string): { nums: number[]; error: string | null } {
+  const tokens = text.split(/[\s,;]+/).filter(Boolean);
+  if (!tokens.length) return { nums: [], error: 'Enter at least one integer, e.g. 5, 3, 8, 1.' };
+  const bad = tokens.filter((t) => !/^-?\d+$/.test(t));
+  if (bad.length) {
+    const list = bad.slice(0, 4).map((t) => `"${t}"`).join(', ');
+    return { nums: [], error: `Not an integer: ${list}${bad.length > 4 ? '…' : ''}. Use whole numbers separated by commas or spaces.` };
+  }
+  const nums = tokens.map(Number);
+  if (nums.length > MAX_VALUES) return { nums: [], error: `Too many values (${nums.length}). Use at most ${MAX_VALUES} so every bar stays readable.` };
+  const big = nums.filter((x) => Math.abs(x) > MAX_ABS);
+  if (big.length) return { nums: [], error: `Keep values between -${MAX_ABS} and ${MAX_ABS} (got ${big.slice(0, 3).join(', ')}).` };
+  if (NON_NEGATIVE_ONLY.has(algoId) && nums.some((x) => x < 0)) {
+    return { nums: [], error: 'This algorithm uses values as array positions (counts, digits or buckets), so the sample code needs numbers ≥ 0.' };
+  }
+  return { nums, error: null };
+}
+
+/** Tóm tắt trạng thái MỘT tracer ở bước đang xem — làm ngữ cảnh cho câu hỏi gửi CuongMini. */
+function summarizeTracer(st: TracerState): string {
+  const cap = (a: unknown[], n = 30) => (a.length > n ? a.slice(0, n).join(', ') + ', …' : a.join(', '));
+  switch (st.kind) {
+    case 'array1d':
+    case 'chart':
+      return `${st.title || 'Array'}: [${cap(st.data)}]` +
+        (st.selected.length ? `; đang xét chỉ số ${cap(st.selected, 10)}` : '') +
+        (st.patched.length ? `; vừa đổi/đã chốt chỉ số ${cap(st.patched, 10)}` : '');
+    case 'array2d':
+      return `${st.title || 'Table'}: ${st.data.length}×${st.data[0]?.length ?? 0}` +
+        (st.patched.length ? `; ô vừa ghi (hàng,cột) ${cap(st.patched, 6)}` : '') +
+        (st.selected.length ? `; ô đang đọc ${cap(st.selected, 6)}` : '');
+    case 'graph': {
+      const w = st.nodes.filter((n) => n.weight != null).map((n) => `${n.id}=${n.weight}`);
+      return `${st.title || 'Graph'} (${st.directed ? 'có hướng' : 'vô hướng'}): đã thăm ${cap(st.nodes.filter((n) => n.visited).map((n) => n.id), 20) || '—'}` +
+        `; đang chọn ${cap(st.nodes.filter((n) => n.selected).map((n) => n.id), 10) || '—'}` + (w.length ? `; nhãn đỉnh ${cap(w, 20)}` : '');
+    }
+    case 'grid': {
+      const count = (k: string) => st.states.filter((x) => x === k).length;
+      return `${st.title || 'Grid'} ${st.rows}×${st.cols}: start ${st.start ?? '?'}, goal ${st.goal ?? '?'}, đã thăm ${count('visited')}, biên ${count('frontier')}, ô đường đi ${count('path')}`;
+    }
+    case 'log':
+      return `${st.title || 'Console'} (dòng cuối): ${st.lines.slice(-3).join(' | ') || '—'}`;
+    default:
+      return '';
+  }
+}
 
 export default function AlgorithmVisualizer() {
   const [algoId, setAlgoId] = useState<string>(CATALOG[0].id);
@@ -52,7 +123,12 @@ export default function AlgorithmVisualizer() {
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [customInput, setCustomInput] = useState('');
+  const [customInput, setCustomInput] = useState(() => (extractArray(CATALOG[0].code) ?? []).join(', '));
+  const [targetInput, setTargetInput] = useState('');
+  const [inputError, setInputError] = useState<string | null>(null);
+  /** Mã của lần chạy gần nhất — hình đang hiện thuộc về mã NÀY; khác mã trong editor ⇒ báo "chưa chạy lại". */
+  const [ranCode, setRanCode] = useState<string>('');
+  const router = useRouter();
   const [maze, setMaze] = useState<number[][] | null>(null);
   const [mazeStart, setMazeStart] = useState<[number, number]>([0, 0]);
   const [mazeGoal, setMazeGoal] = useState<[number, number]>([0, 0]);
@@ -63,11 +139,22 @@ export default function AlgorithmVisualizer() {
   const showCustomInput = !!algo && ARRAY_INPUT_CATEGORIES.includes(algo.category);
   // Searching / two-pointer algorithms assume a sorted array — keep it sorted.
   const needsSorted = !!algo && (algo.category === 'Searching' || algo.category === 'Two Pointers');
+  const codeTarget = useMemo(() => (showCustomInput ? extractTarget(code) : null), [showCustomInput, code]);
+  const dirty = !running && ranCode !== '' && code !== ranCode;
+
+  /** Ô nhập lấy lại đúng mảng + target đang nằm trong mã (đổi thuật toán, khôi phục mẫu, Random). */
+  const syncInputsFrom = useCallback((src: string) => {
+    setCustomInput((extractArray(src) ?? []).join(', '));
+    const t = extractTarget(src);
+    setTargetInput(t == null ? '' : String(t));
+    setInputError(null);
+  }, []);
 
   const build = useCallback(async (src: string) => {
     setRunning(true);
     setError(null);
     setPlaying(false);
+    setRanCode(src);
     const res = await runCode(src);
     if (!res.ok) {
       setError(res.error || 'Unknown error');
@@ -92,7 +179,7 @@ export default function AlgorithmVisualizer() {
       if (c) shared = decodeURIComponent(escape(atob(c)));
     } catch { shared = null; }
     if (shared) { setAlgoId(''); setCode(shared); void build(shared); }
-    else { void build(CATALOG[0].code); }
+    else { syncInputsFrom(CATALOG[0].code); void build(CATALOG[0].code); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -101,6 +188,7 @@ export default function AlgorithmVisualizer() {
     if (!initRef.current) { initRef.current = true; return; }
     if (!algo) return;
     setCode(algo.code);
+    syncInputsFrom(algo.code);
     void build(algo.code);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [algoId]);
@@ -116,21 +204,42 @@ export default function AlgorithmVisualizer() {
     } catch { /* clipboard blocked — ignore */ }
   }, [code]);
 
-  // Replace the first plain-number array literal in the code, then re-run.
-  const applyInput = useCallback((nums: number[]) => {
-    const re = /\[\s*-?\d+(?:\s*,\s*-?\d+)*\s*\]/;
-    if (!nums.length || !re.test(code)) return;
+  // Replace the first plain-number array literal (and `const target = N;`) in the code, then re-run.
+  const applyInput = useCallback((nums: number[], target?: number | null) => {
+    if (!nums.length || !ARRAY_RE.test(code)) return;
     const arr = needsSorted ? [...nums].sort((a, b) => a - b) : nums;
-    const next = code.replace(re, '[' + arr.join(', ') + ']');
+    let next = code.replace(ARRAY_RE, '[' + arr.join(', ') + ']');
+    if (target != null && TARGET_RE.test(next)) next = next.replace(TARGET_RE, `const target = ${target};`);
     setCode(next);
+    setCustomInput(arr.join(', '));
+    setInputError(null);
     void build(next);
   }, [code, build, needsSorted]);
+
+  const applyFromFields = useCallback(() => {
+    const { nums, error: err } = parseNumbers(customInput, algoId);
+    if (err) { setInputError(err); return; }
+    let target: number | null = null;
+    if (codeTarget != null) {
+      const t = targetInput.trim();
+      if (!/^-?\d+$/.test(t) || Math.abs(Number(t)) > MAX_ABS * MAX_VALUES) { setInputError('Target must be a whole number.'); return; }
+      target = Number(t);
+    }
+    applyInput(nums, target);
+  }, [customInput, targetInput, codeTarget, algoId, applyInput]);
 
   const randomize = useCallback(() => {
     const n = 8 + Math.floor(Math.random() * 4); // 8–11 values
     const nums = Array.from({ length: n }, () => 1 + Math.floor(Math.random() * 20));
-    applyInput(nums);
-  }, [applyInput]);
+    applyInput(nums, codeTarget);
+  }, [applyInput, codeTarget]);
+
+  const resetSample = useCallback(() => {
+    if (!algo) return;
+    setCode(algo.code);
+    syncInputsFrom(algo.code);
+    void build(algo.code);
+  }, [algo, build, syncInputsFrom]);
 
   // For pathfinding algorithms, expose the maze as an editable grid.
   useEffect(() => {
@@ -168,6 +277,37 @@ export default function AlgorithmVisualizer() {
 
   const frame = frames[Math.min(step, lastStep)] || {};
   const currentLine = lines[Math.min(step, lastStep)] ?? null;
+  const ranLines = useMemo(() => ranCode.split('\n'), [ranCode]);
+  const currentLineText = currentLine && currentLine > 0 ? (ranLines[currentLine - 1] ?? '').trim() : '';
+  const lastLog = useMemo(() => {
+    for (const m of metas) { const st = frame[m.id]; if (st && st.kind === 'log' && st.lines.length) return st.lines[st.lines.length - 1]; }
+    return '';
+  }, [metas, frame]);
+
+  /**
+   * "Hỏi CuongMini về bước này": soạn sẵn câu hỏi KÈM trạng thái mô phỏng (thuật toán, bước, dòng code, dữ liệu) để
+   * trợ lý thấy đúng thứ người học đang nhìn. Trước 21/12 robot chung không biết gì về trang ⇒ "mình chưa thấy sơ đồ".
+   * Người dùng tự gõ thêm câu hỏi rồi bấm Gửi — mở khung không tự tốn lượt gọi model.
+   */
+  const askCuongMini = useCallback(() => {
+    const s = Math.min(step, lastStep);
+    const ctx: string[] = [];
+    ctx.push(`Mình đang học trên trang Algorithm Visualizer (cuongthai.com/algorithms): ${algo ? `"${algo.name}" (${algo.category}) — ${algo.description}` : 'mã tự viết (không thuộc mẫu nào)'}.`);
+    ctx.push('Trạng thái mô phỏng dưới đây do trang tính ra khi chạy mã (không phải do AI đoán):');
+    ctx.push(`- Bước ${s} / ${lastStep}${dirty ? ' (lưu ý: mã trong editor đã sửa sau lần chạy này)' : ''}`);
+    if (currentLine && currentLine > 0) {
+      const from = Math.max(1, currentLine - 2), to = Math.min(ranLines.length, currentLine + 2);
+      const snippet = ranLines.slice(from - 1, to).map((l, i) => `${from + i === currentLine ? '>>' : '  '} ${from + i}: ${l}`).join('\n');
+      ctx.push(`- Dòng code đang chạy: ${currentLine}\n\`\`\`js\n${snippet}\n\`\`\``);
+    }
+    for (const m of metas) { const st = frame[m.id]; if (st) { const t = summarizeTracer(st); if (t) ctx.push(`- ${t}`); } }
+    if (codeTarget != null) ctx.push(`- target = ${codeTarget}`);
+    ctx.push('');
+    ctx.push('Câu hỏi của mình: ');
+    let text = ctx.join('\n');
+    if (text.length > 2400) text = text.slice(0, 2300) + '\n…\nCâu hỏi của mình: ';
+    if (!hoiCuongMini(text)) router.push('/chat');
+  }, [step, lastStep, algo, dirty, currentLine, ranLines, metas, frame, codeTarget, router]);
 
   const togglePlay = () => {
     if (step >= lastStep) { setStep(0); setPlaying(true); }
@@ -176,9 +316,10 @@ export default function AlgorithmVisualizer() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-3 pt-20 pb-6 xl:pr-16 2xl:pr-20 lg:mt-16 lg:flex lg:h-[calc(100vh-4rem)] lg:flex-col lg:overflow-hidden lg:pb-2 lg:pt-3">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[220px_1fr_minmax(320px,0.9fr)] lg:min-h-0 lg:flex-1 lg:overflow-hidden">
+      {/* `--cm-ben`: bề rộng panel CuongMini bên phải (ChatModal đặt khi mở ở ≥1024px) ⇒ chừa chỗ thay vì bị che. */}
+      <div className="grid grid-cols-1 gap-4 transition-[margin] duration-200 lg:grid-cols-[200px_1fr_minmax(300px,0.9fr)] lg:[.cm-ben-mo_&]:grid-cols-[1fr_minmax(260px,0.85fr)] 2xl:[.cm-ben-mo_&]:grid-cols-[200px_1fr_minmax(300px,0.9fr)] lg:min-h-0 lg:flex-1 lg:overflow-hidden" style={{ marginRight: 'var(--cm-ben, 0px)' }}>
         {/* ── Left: algorithm tree (scrolls on its own) ────────── */}
-        <aside className="rounded-xl border p-3 lg:min-h-0 lg:overflow-y-auto" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))' }}>
+        <aside className="rounded-xl border p-3 lg:min-h-0 lg:overflow-y-auto lg:[.cm-ben-mo_&]:hidden 2xl:[.cm-ben-mo_&]:block" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))' }}>
           <h2 className="mb-3 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Algorithms</h2>
           <div className="space-y-4">
             {CATEGORIES.map((cat) => (
@@ -210,7 +351,7 @@ export default function AlgorithmVisualizer() {
         </aside>
 
         {/* ── Center: visualization + controls ─────────────────── */}
-        <main className="rounded-xl border p-4 lg:min-h-0 lg:overflow-y-auto" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))' }}>
+        <main className="flex flex-col rounded-xl border p-4 pb-0 lg:min-h-0 lg:overflow-y-auto" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))' }}>
           <div className="mb-3 flex items-start justify-between gap-3">
             <div>
               <h1 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>{algo?.name}</h1>
@@ -227,31 +368,56 @@ export default function AlgorithmVisualizer() {
           ) : null}
 
           {showCustomInput ? (
-            <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border p-2 text-sm" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))' }}>
-              <span className="text-xs font-medium" style={{ color: 'var(--text-secondary, #888)' }}>Custom input</span>
-              <input
-                type="text"
-                value={customInput}
-                onChange={(e) => setCustomInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') { const nums = customInput.split(/[\s,]+/).map(Number).filter((x) => Number.isFinite(x)); applyInput(nums); } }}
-                placeholder="e.g. 5, 3, 8, 1, 9, 2"
-                className="min-w-[160px] flex-1 rounded-md border bg-transparent px-2 py-1 text-sm outline-none"
-                style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.3))', color: 'var(--text-primary)' }}
-              />
-              <button
-                onClick={() => { const nums = customInput.split(/[\s,]+/).map(Number).filter((x) => Number.isFinite(x)); applyInput(nums); }}
-                className="rounded-md px-3 py-1 text-xs font-medium text-white"
-                style={{ background: 'var(--accent-color, #6366f1)' }}
-              >
-                Apply
-              </button>
-              <button
-                onClick={randomize}
-                className="rounded-md border px-3 py-1 text-xs font-medium"
-                style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.3))', color: 'var(--text-secondary, #888)' }}
-              >
-                🎲 Random
-              </button>
+            <div className="mb-3 rounded-lg border p-2 text-sm" style={{ borderColor: inputError ? '#ef4444' : 'var(--border-color, rgba(127,127,127,0.2))' }}>
+              <div className="flex flex-wrap items-center gap-2">
+                <label htmlFor="algo-input" className="text-xs font-medium" style={{ color: 'var(--text-secondary, #888)' }}>Custom input</label>
+                <input
+                  id="algo-input"
+                  type="text"
+                  inputMode="numeric"
+                  value={customInput}
+                  onChange={(e) => { setCustomInput(e.target.value); if (inputError) setInputError(null); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter') applyFromFields(); }}
+                  placeholder="e.g. 5, 3, 8, 1, 9, 2"
+                  aria-invalid={!!inputError}
+                  aria-describedby="algo-input-help"
+                  className="min-w-[160px] flex-1 rounded-md border bg-transparent px-2 py-1 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color,#6366f1)]"
+                  style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.3))', color: 'var(--text-primary)' }}
+                />
+                {codeTarget != null ? (
+                  <>
+                    <label htmlFor="algo-target" className="text-xs font-medium" style={{ color: 'var(--text-secondary, #888)' }}>Target</label>
+                    <input
+                      id="algo-target"
+                      type="text"
+                      inputMode="numeric"
+                      value={targetInput}
+                      onChange={(e) => { setTargetInput(e.target.value); if (inputError) setInputError(null); }}
+                      onKeyDown={(e) => { if (e.key === 'Enter') applyFromFields(); }}
+                      className="w-20 rounded-md border bg-transparent px-2 py-1 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-color,#6366f1)]"
+                      style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.3))', color: 'var(--text-primary)' }}
+                    />
+                  </>
+                ) : null}
+                <button
+                  onClick={applyFromFields}
+                  className="rounded-md px-3 py-1 text-xs font-medium text-white"
+                  style={{ background: 'var(--accent-color, #6366f1)' }}
+                >
+                  Apply
+                </button>
+                <button
+                  onClick={randomize}
+                  className="rounded-md border px-3 py-1 text-xs font-medium"
+                  style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.3))', color: 'var(--text-secondary, #888)' }}
+                >
+                  🎲 Random
+                </button>
+              </div>
+              <p id="algo-input-help" role={inputError ? 'alert' : undefined} className="mt-1.5 text-xs" style={{ color: inputError ? '#ef4444' : 'var(--text-secondary, #888)' }}>
+                {inputError
+                  ?? `Whole numbers, up to ${MAX_VALUES} values. Indexes start at 0.${needsSorted ? ' This algorithm needs a sorted array, so Apply sorts your numbers ascending first.' : ''}`}
+              </p>
             </div>
           ) : null}
 
@@ -286,8 +452,20 @@ export default function AlgorithmVisualizer() {
             ) : null}
           </div>
 
-          {/* controls */}
-          <div className="mt-4 space-y-2">
+          {/* controls — dính đáy cột giữa: log dài không còn đẩy nút điều khiển xuống khỏi màn hình */}
+          <div className="-mx-4 mt-auto space-y-2 border-t px-4 pb-3 pt-3 lg:sticky lg:bottom-0 lg:z-10" style={{ background: 'var(--bg-primary, #111)', borderColor: 'var(--border-color, rgba(127,127,127,0.2))' }}>
+            {currentLineText || lastLog ? (
+              <div className="space-y-0.5 text-xs" aria-live="polite">
+                {currentLineText ? (
+                  <div className="truncate font-mono" style={{ color: 'var(--text-primary)' }} title={currentLineText}>
+                    <span style={{ color: 'var(--text-secondary, #888)' }}>Line {currentLine}: </span>{currentLineText}
+                  </div>
+                ) : null}
+                {lastLog ? (
+                  <div className="truncate" style={{ color: 'var(--text-secondary, #888)' }} title={lastLog}>Console: {lastLog}</div>
+                ) : null}
+              </div>
+            ) : null}
             <input
               type="range"
               min={0}
@@ -307,6 +485,16 @@ export default function AlgorithmVisualizer() {
                 <button onClick={() => { setPlaying(false); setStep((s) => Math.min(lastStep, s + 1)); }} className="rounded-md p-2 hover:bg-black/5 dark:hover:bg-white/5" title="Step forward" style={{ color: 'var(--text-primary)' }}><SkipForward size={16} /></button>
               </div>
               <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={askCuongMini}
+                  disabled={frames.length === 0}
+                  className="flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium disabled:opacity-40"
+                  style={{ borderColor: 'var(--accent-color, #6366f1)', color: 'var(--accent-color, #6366f1)' }}
+                  title="Open CuongMini with this algorithm, step, code line and data filled in — then type your question"
+                >
+                  <MessageCircle size={13} /> Ask about this step
+                </button>
                 <span className="text-xs tabular-nums" style={{ color: 'var(--text-secondary, #888)' }}>Step {Math.min(step, lastStep)} / {lastStep}</span>
                 <div className="flex items-center gap-2" title="Playback speed — drag to slow down / speed up">
                   <Zap size={13} style={{ color: 'var(--text-secondary, #888)' }} />
@@ -330,8 +518,25 @@ export default function AlgorithmVisualizer() {
         {/* ── Right: code editor ───────────────────────────────── */}
         <aside className="flex flex-col rounded-xl border lg:min-h-0 lg:overflow-hidden" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))', minHeight: 420 }}>
           <div className="flex items-center justify-between border-b px-3 py-2" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))' }}>
-            <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>Code (JavaScript)</span>
+            <span
+              className="text-sm font-medium"
+              style={{ color: 'var(--text-primary)' }}
+              title="The visualizer executes JavaScript in a sandboxed Web Worker in your browser. Other languages (e.g. Java) are not executed here."
+            >
+              Code · JavaScript <span className="text-xs font-normal" style={{ color: 'var(--text-secondary, #888)' }}>(runs in your browser)</span>
+            </span>
             <div className="flex items-center gap-1.5">
+              {algo && code !== algo.code ? (
+                <button
+                  onClick={resetSample}
+                  className="flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium"
+                  style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.3))', color: 'var(--text-secondary, #888)' }}
+                  title="Restore the original sample code and input"
+                  disabled={running}
+                >
+                  <Undo2 size={13} /> Sample
+                </button>
+              ) : null}
               <button
                 onClick={share}
                 className="flex items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium"
@@ -346,8 +551,13 @@ export default function AlgorithmVisualizer() {
               </button>
             </div>
           </div>
+          {dirty ? (
+            <div className="border-b px-3 py-1.5 text-xs" role="status" style={{ borderColor: 'var(--border-color, rgba(127,127,127,0.2))', color: '#d97706' }}>
+              Code edited — the visualization still shows the previous run. Press <strong>Run ▶</strong> to update it.
+            </div>
+          ) : null}
           <div className="flex-1 overflow-hidden rounded-b-xl">
-            <CodeEditor value={code} onChange={setCode} highlightLine={currentLine} />
+            <CodeEditor value={code} onChange={setCode} highlightLine={dirty ? null : currentLine} />
           </div>
         </aside>
       </div>

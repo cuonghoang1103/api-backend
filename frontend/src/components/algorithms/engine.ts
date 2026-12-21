@@ -123,6 +123,14 @@ self.onmessage = function (e) {
     if (source != null) push({ op: 'g-estate', id: this.id, source: String(source), target: String(target), visited: true });
     if (weight != null) push({ op: 'g-nweight', id: this.id, node: String(target), weight: Number(weight) });
   };
+  // Bỏ tô một cạnh (visited + selected) — vd. Dijkstra: đỉnh v được cải thiện qua đường khác ⇒ cạnh tiền nhiệm cũ thôi là cạnh của cây đường đi.
+  GraphTracer.prototype.clearEdge = function (source, target) {
+    push({ op: 'g-estate', id: this.id, source: String(source), target: String(target), visited: false, selected: false });
+  };
+  // Đưa một đỉnh về trạng thái chưa thăm (để hoạt hoạ lại từ đầu, vd. lần lượt 4 kiểu duyệt cây).
+  GraphTracer.prototype.unvisit = function (target) {
+    push({ op: 'g-nstate', id: this.id, node: String(target), visited: false, selected: false });
+  };
   GraphTracer.prototype.leave = function (target, source) {
     push({ op: 'g-nstate', id: this.id, node: String(target), selected: false });
     if (source != null) push({ op: 'g-estate', id: this.id, source: String(source), target: String(target), selected: false });

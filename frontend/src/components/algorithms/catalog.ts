@@ -170,24 +170,27 @@ log.println('Sorted!');
 Tracer.delay();`;
 
 const binarySearch = `// Binary Search — find a target in a SORTED array by halving.
+// Indexes start at 0. Invariant: if target is in D, it lies inside D[lo..hi].
 const array = new Array1DTracer('Sorted array');
 const log = new LogTracer('Console');
 const D = [1, 3, 4, 6, 8, 9, 11, 14, 17, 20];
 const target = 14;
 array.set(D);
-log.println('Searching for ' + target);
+log.println('Searching for ' + target + ' (indexes start at 0)');
 Tracer.delay();
 
 let lo = 0, hi = D.length - 1, found = -1;
 while (lo <= hi) {
   const mid = (lo + hi) >> 1;
   array.select(mid);
+  log.println('lo=' + lo + ' hi=' + hi + ' mid=' + mid + ' → D[mid]=' + D[mid]);
   Tracer.delay();
   if (D[mid] === target) { found = mid; array.patch(mid); Tracer.delay(); break; }
   array.deselect(mid);
-  if (D[mid] < target) lo = mid + 1; else hi = mid - 1;
+  if (D[mid] < target) { log.println(D[mid] + ' < ' + target + ' ⇒ drop the left half, lo = ' + (mid + 1)); lo = mid + 1; }
+  else { log.println(D[mid] + ' > ' + target + ' ⇒ drop the right half, hi = ' + (mid - 1)); hi = mid - 1; }
 }
-log.println(found >= 0 ? 'Found at index ' + found : 'Not found');
+log.println(found >= 0 ? 'Found at index ' + found : 'Not found (lo > hi: the range is empty)');
 Tracer.delay();`;
 
 // ─── Graph algorithms ───────────────────────────────────────────────────────
@@ -246,8 +249,11 @@ dfs(start, null);
 log.println('DFS complete');
 Tracer.delay();`;
 
-const dijkstra = `// Dijkstra — shortest paths from a source in a weighted graph.
-const graph = new GraphTracer('Weighted graph');
+const dijkstra = `// Dijkstra — shortest paths from a source in a weighted DIRECTED graph.
+// Requires: every edge weight >= 0 (with a negative edge, use Bellman-Ford).
+// Purple edges = current shortest-path tree (each node's best predecessor);
+// when a node is improved, the edge from its old predecessor is un-highlighted.
+const graph = new GraphTracer('Weighted directed graph', true);
 const log = new LogTracer('Console');
 const P = { A:[0.10,0.50], B:[0.35,0.18], C:[0.35,0.82], D:[0.62,0.18], E:[0.62,0.82], F:[0.88,0.50] };
 for (const k in P) graph.addNode(k, null, P[k][0], P[k][1]);
@@ -258,29 +264,40 @@ for (const [u,v,w] of E) adj[u].push([v,w]);
 Tracer.delay();
 
 const dist = {}; for (const k in P) dist[k] = Infinity;
+const prev = {}; // best predecessor of each node
 const src = 'A'; dist[src] = 0;
 graph.updateNode(src, 0);
 const done = new Set();
-log.println('Source ' + src);
+log.println('Source ' + src + ' (dist 0). Others start at Infinity.');
 Tracer.delay();
 while (done.size < Object.keys(P).length) {
+  // Pick the unfinished node with the smallest tentative distance (ties: first in P).
   let u = null, best = Infinity;
   for (const k in P) if (!done.has(k) && dist[k] < best) { best = dist[k]; u = k; }
-  if (u == null) break;
+  if (u == null) { log.println('Remaining nodes are unreachable.'); break; }
   done.add(u);
   graph.visit(u); graph.select(u);
+  log.println('Pick ' + u + ' (dist ' + dist[u] + ') — now final.');
   Tracer.delay();
   for (const [v,w] of adj[u]) {
     if (dist[u] + w < dist[v]) {
+      const old = dist[v];
+      if (prev[v] != null) graph.clearEdge(prev[v], v);
       dist[v] = dist[u] + w;
+      prev[v] = u;
       graph.visit(v, u, dist[v]);
-      log.println('dist[' + v + '] = ' + dist[v]);
+      log.println('relax ' + u + '→' + v + ': ' + old + ' > ' + dist[u] + '+' + w + ' ⇒ dist[' + v + '] = ' + dist[v]);
       Tracer.delay();
     }
   }
   graph.deselect(u);
 }
 log.println('Shortest distances: ' + JSON.stringify(dist));
+for (const k in P) {
+  if (dist[k] === Infinity) { log.println(k + ': unreachable'); continue; }
+  const path = []; for (let x = k; x != null; x = prev[x]) path.unshift(x);
+  log.println(k + ': ' + path.join(' → ') + ' (' + dist[k] + ')');
+}
 Tracer.delay();`;
 
 // ─── Dynamic programming (2-D tables) ───────────────────────────────────────
@@ -1130,7 +1147,8 @@ let lo = 0, hi = D.length - 1, found = false;
 while (lo < hi) {
   array.select(lo); array.select(hi); Tracer.delay();
   const s = D[lo] + D[hi];
-  log.println(D[lo] + ' + ' + D[hi] + ' = ' + s);
+  const why = s === target ? ' = target' : s < target ? ' < ' + target + ' ⇒ need bigger: lo++' : ' > ' + target + ' ⇒ need smaller: hi--';
+  log.println('lo=' + lo + ' hi=' + hi + ': ' + D[lo] + ' + ' + D[hi] + ' = ' + s + why);
   if (s === target) { array.patch(lo); array.patch(hi); found = true; break; }
   array.deselect(lo); array.deselect(hi);
   if (s < target) lo++; else hi--;
@@ -1277,7 +1295,10 @@ log.println('LIS length = ' + Math.max.apply(null, dp));
 Tracer.delay();`;
 
 const subsetSum = `// Subset Sum (DP) — dp[i][s] = can the first i items reach sum s?
-const mat = new Array2DTracer('dp[i][s]  (1 = reachable)');
+// Row i = using items[0..i-1]; column s = the sum. Recurrence:
+//   dp[i][s] = dp[i-1][s]  (skip item)  OR  dp[i-1][s - item]  (take item, if s >= item)
+// Amber = the source cells being read; purple = the cell just written.
+const mat = new Array2DTracer('dp[i][s]  (rows i = items used, cols s = sum; 1 = reachable)');
 const log = new LogTracer('Console');
 const items = [3, 34, 4, 12, 5, 2];
 const target = 9;
@@ -1285,13 +1306,29 @@ const n = items.length;
 const dp = Array.from({ length: n + 1 }, () => new Array(target + 1).fill(0));
 for (let i = 0; i <= n; i++) dp[i][0] = 1;
 mat.set(dp);
+log.println('items ' + JSON.stringify(items) + ', target ' + target + '. Column 0 = 1 (empty subset).');
 Tracer.delay();
 for (let i = 1; i <= n; i++) for (let s = 1; s <= target; s++) {
-  dp[i][s] = dp[i - 1][s];
-  if (s >= items[i - 1] && dp[i - 1][s - items[i - 1]]) dp[i][s] = 1;
-  if (dp[i][s]) { mat.set(dp); mat.patch(i, s); Tracer.delay(); mat.depatch(i, s); }
+  const item = items[i - 1];
+  const skip = dp[i - 1][s];
+  const take = s >= item ? dp[i - 1][s - item] : 0;
+  dp[i][s] = skip || take ? 1 : 0;
+  mat.select(i - 1, s); if (s >= item) mat.select(i - 1, s - item);
+  mat.set(dp); mat.patch(i, s);
+  log.println('dp[' + i + '][' + s + '] (item ' + item + '): skip=' + skip + (s >= item ? ', take dp[' + (i - 1) + '][' + (s - item) + ']=' + take : ', take: item > s') + ' ⇒ ' + dp[i][s]);
+  Tracer.delay();
+  mat.depatch(i, s); mat.deselect(i - 1, s); if (s >= item) mat.deselect(i - 1, s - item);
 }
 log.println('Subset summing to ' + target + '? ' + (dp[n][target] ? 'YES' : 'NO'));
+if (dp[n][target]) {
+  // Trace back: if dp[i-1][s] is already true the item was not needed; otherwise it was taken.
+  const pick = []; let s = target;
+  for (let i = n; i > 0 && s > 0; i--) {
+    mat.patch(i, s);
+    if (!dp[i - 1][s]) { pick.push(items[i - 1]); s -= items[i - 1]; }
+  }
+  log.println('One subset: ' + pick.reverse().join(' + ') + ' = ' + target);
+}
 Tracer.delay();`;
 
 const ratInMaze = `// Rat in a Maze — backtracking: try Down/Right/Up/Left, undo at dead ends.
@@ -1373,13 +1410,21 @@ Tracer.delay();
 const pre = [], ino = [], post = [];
 function dfs(n) { if (!n) return; pre.push(n); dfs(kids[n][0]); ino.push(n); dfs(kids[n][1]); post.push(n); }
 dfs('A');
-log.println('Pre-order:  ' + pre.join(' '));
-for (const n of pre) { graph.visit(n); Tracer.delay(); }
-log.println('In-order:   ' + ino.join(' '));
-log.println('Post-order: ' + post.join(' '));
 const q = ['A'], lvl = [];
 while (q.length) { const n = q.shift(); lvl.push(n); for (const c of kids[n]) if (c) q.push(c); }
-log.println('Level-order: ' + lvl.join(' '));
+// Animate each order in turn: DFS orders use the call stack (recursion), level order uses a queue.
+const orders = [
+  ['Pre-order (root → left → right, DFS)', pre],
+  ['In-order (left → root → right, DFS)', ino],
+  ['Post-order (left → right → root, DFS)', post],
+  ['Level-order (BFS with a queue)', lvl],
+];
+for (const [name, seq] of orders) {
+  for (const k in pos) graph.unvisit(k);
+  log.println(name + ': ' + seq.join(' '));
+  Tracer.delay();
+  for (const n of seq) { graph.visit(n); graph.select(n); Tracer.delay(); graph.deselect(n); }
+}
 Tracer.delay();`;
 
 // ─── Wave 2 additions ───────────────────────────────────────────────────────

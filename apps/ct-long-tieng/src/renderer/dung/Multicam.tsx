@@ -14,12 +14,31 @@ import { TIEN_TO_LUOT, type KetQuaLenh, type Lenh } from '../../shared/lenh';
 import { doanMulticam, nguonGoc1Tai, videoPhuMulticam } from '../../shared/multicam';
 import { DAN_PHAT } from '../../shared/bamAm';
 import { apBam, datSan } from './amXemTruoc';
+import { kieuVuaGocXem } from './xemHieuUng';
 
 /** Màu nhận diện từng góc (token sẵn có). */
 export const MAU_GOC = ['var(--clip-video)', 'var(--clip-phu)', 'var(--clip-chu)', 'var(--clip-hinh)'];
 
-function GocVideo({ k, src, muon, hien, dangPhat, toc }: { k: number; src: string; muon: number | null; hien: boolean; dangPhat: boolean; toc: number }) {
+type KieuVuaGoc = ReturnType<typeof kieuVuaGocXem>;
+
+function GocVideo({ k, src, muon, hien, dangPhat, toc, vua, t }: { k: number; src: string; muon: number | null; hien: boolean; dangPhat: boolean; toc: number; vua: KieuVuaGoc; t: number }) {
   const ref = useRef<HTMLVideoElement>(null);
+  const nen = useRef<HTMLCanvasElement>(null);
+  // MCVUA — "giống góc 1" + nền mờ: vẽ khung hiện tại của chính góc này phóng đầy + mờ (như nền mờ của góc 1 trong TrinhDung).
+  useEffect(() => {
+    const cv = nen.current;
+    const v = ref.current;
+    if (!vua.nenMo || !hien || !cv || !v || !v.videoWidth) return;
+    const W = Math.max(2, Math.round(cv.clientWidth / 2));
+    const H = Math.max(2, Math.round(cv.clientHeight / 2));
+    cv.width = W;
+    cv.height = H;
+    const c = cv.getContext('2d');
+    if (!c) return;
+    const s = Math.max(W / v.videoWidth, H / v.videoHeight);
+    c.filter = 'blur(10px) brightness(0.9)';
+    c.drawImage(v, (W - v.videoWidth * s) / 2, (H - v.videoHeight * s) / 2, v.videoWidth * s, v.videoHeight * s);
+  }, [vua.nenMo, hien, t]);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -33,8 +52,11 @@ function GocVideo({ k, src, muon, hien, dangPhat, toc }: { k: number; src: strin
     } else apBam(el, muon, toc, 0, hien);
   }, [muon, dangPhat, hien, toc]);
   return (
-    <video ref={ref} data-mc={k} src={src} muted playsInline preload="auto"
-      style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: hien ? 1 : 0, pointerEvents: 'none' }} />
+    <>
+      {vua.nenMo && <canvas ref={nen} data-mc-nen={k} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: hien ? 1 : 0, pointerEvents: 'none' }} />}
+      <video ref={ref} data-mc={k} src={src} muted playsInline preload="auto"
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: vua.objectFit, objectPosition: vua.objectPosition, opacity: hien ? 1 : 0, pointerEvents: 'none' }} />
+    </>
   );
 }
 
@@ -42,6 +64,7 @@ export function MulticamXem({ duAn, srcCua, t, dangPhat }: { duAn: DuAn; srcCua:
   const m = duAn.multicam;
   const doan = useMemo(() => videoPhuMulticam(duAn), [duAn.chuoi, duAn.multicam]); // eslint-disable-line react-hooks/exhaustive-deps
   if (!m) return null;
+  const vua = kieuVuaGocXem(duAn);
   const hien = doan.find((v) => v.batDau <= t + 1e-6 && t < hetVideoPhu(v) - 1e-6) ?? null;
   const s = nguonGoc1Tai(duAn, t);
   return (
@@ -51,7 +74,7 @@ export function MulticamXem({ duAn, srcCua, t, dangPhat }: { duAn: DuAn; srcCua:
         if (!src) return null;
         const laHien = hien?.nguon === g.nguon;
         const muon = laHien && hien ? hien.a + (t - hien.batDau) : s === null ? null : g.lech + g.toc * s;
-        return <GocVideo key={g.nguon} k={j + 2} src={src} muon={muon !== null && g.dai !== undefined && muon > g.dai ? null : muon} hien={laHien} dangPhat={dangPhat} toc={g.toc} />;
+        return <GocVideo key={g.nguon} k={j + 2} src={src} muon={muon !== null && g.dai !== undefined && muon > g.dai ? null : muon} hien={laHien} dangPhat={dangPhat} toc={g.toc} vua={vua} t={t} />;
       })}
     </>
   );

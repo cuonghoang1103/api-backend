@@ -105,3 +105,14 @@ export function kenBurnsXem(d: Pick<DuAn, 'chuoi'>, t: number): string | undefin
 export function lopMauXem(d: DuAn): { toiVien: number; hat: number } {
   return { toiVien: d.mau.toiVien, hat: d.mau.hat };
 }
+
+/**
+ * MCVUA — cách khung xem đặt <video> của góc multicam 2..4: mặc định (thiếu / 'cat-phu') cắt phủ giữa = `object-fit: cover`
+ * như bản xuất (`scale…increase,crop`). 'giong-goc-1' theo `xuat.cachVua` như bản xuất (`locVua`): 'cat' = cover dời theo
+ * reX/reY (vùng cắt `vungCat` bắt đầu ở (nguồn − vùng)·re), 'nen-mo' = vừa khung (contain) trên nền mờ của chính góc đó.
+ */
+export function kieuVuaGocXem(d: Pick<DuAn, 'multicam' | 'xuat'>): { objectFit: 'cover' | 'contain'; objectPosition: string; nenMo: boolean } {
+  if (d.multicam?.vuaGoc !== 'giong-goc-1') return { objectFit: 'cover', objectPosition: '50% 50%', nenMo: false };
+  if (d.xuat.cachVua === 'nen-mo') return { objectFit: 'contain', objectPosition: '50% 50%', nenMo: true };
+  return { objectFit: 'cover', objectPosition: `${Math.round(d.xuat.reX * 1000) / 10}% ${Math.round(d.xuat.reY * 1000) / 10}%`, nenMo: false };
+}

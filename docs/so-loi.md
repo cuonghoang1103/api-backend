@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — CT Lồng Tiếng: xuất 16:9 "Nền mờ", góc multicam 2–4 vẫn cắt phủ trong khi góc 1 vừa khung (MCVUA)
+- **Triệu chứng:** xuất 16:9 với cách vừa "Nền mờ" từ nguồn dọc. Góc 1 (cam A) vừa khung trên nền mờ, cỡ ×0,563. Góc 3 (cam C) lại phủ kín khung, cỡ ×1,778. Đổi góc là hình nhảy cỡ.
+- **Nguyên nhân:** `locVideoPhu` luôn `scale…increase,crop` cho video phủ kín khung; `Multicam.tsx › GocVideo` luôn `object-fit: cover`. `xuat.cachVua` chỉ áp cho clip góc 1.
+- **Cách sửa:** KHÔNG đổi dự án đã lưu. Thêm tuỳ chọn `multicam.vuaGoc` ("Góc phụ: Cắt phủ / Giống góc 1", trong hộp Multicam; lệnh `datVuaGocMulticam`). Thiếu trường = cắt phủ. Multicam mới tạo cũng không ghi trường. "Giống góc 1" ⇒ `vuaGocMulticam` + `locVua` (cắt theo reX/reY / nền mờ của chính góc); khung xem dùng `kieuVuaGocXem`. Test tương thích: mở/lưu dự án cũ JSON không đổi (`mcVuaGoc.test.ts`); ffmpeg thật trong `chuyenGocXuat.test.ts`.
+- **Ảnh hưởng:** chỉ dự án Multicam mà góc khác tỉ lệ khung xuất, và chỉ khi người dùng chọn "Giống góc 1". Mặc định giữ nguyên hành vi cũ.
+- **Bài học:** đổi mặc định hiển thị của dự án đã lưu là đổi kết quả của người dùng. Thêm tuỳ chọn có giá trị mặc định = hành vi cũ, và test rằng mở/lưu không tự ghi trường mới.
+
+### 21/12/2026 — CT Lồng Tiếng: chuyển cảnh ở chỗ nối đang hiện góc multicam 2–4 biến mất trong bản xuất (CHUYENGOC)
+- **Triệu chứng:** dự án Multicam, góc 2 phủ qua chỗ nối có "Qua đen": khung xem tối rồi sáng lại, còn bản xuất phẳng (độ sáng 49,4 suốt cửa). Đo trên nguồn tổng hợp `ctlt-multicam-thu`.
+- **Nguyên nhân:** `shared/lenhXuat.ts` trộn chuyển cảnh (xfade) trong luồng clip góc 1. Góc 2..4 là video phủ (`locVideoPhu`) đè SAU xfade nên che mất nó.
+- **Cách sửa:** chỉ "Qua đen" / "Chớp trắng": `locLopChuyenMau` thêm lớp màu với alpha = đường cong fadeblack/fadewhite (`trongSuotChuyenMau`). Lớp nằm ngay sau các góc, trước video phủ người dùng và lớp chữ. Nó chỉ bật ở phần cửa mà góc (cờ `goc`) đang hiện. Kiểu khác chưa đổi hành vi: bảng thuộc tính hiện cảnh báo (`chuyenBiGocChe`). Test: `mcVuaGoc.test.ts` và `chuyenGocXuat.test.ts` (ffmpeg thật; khớp bản tham chiếu ±3 mức; lỗi cũ lệch > 30).
+- **Ảnh hưởng:** chỉ bản xuất dự án Multicam có Qua đen / Chớp trắng mà góc 2..4 phủ chỗ nối. Lệnh xuất mọi trường hợp khác không đổi một ký tự.
+- **Bài học:** thêm một lớp đè (multicam) thì phải soát mọi hiệu ứng nằm DƯỚI nó (Ken Burns, chuyển cảnh…). Kiểu không làm được thì cảnh báo trong UI, đừng để mất câm.
+
 ### 21/12/2026 — CT Lồng Tiếng: "Qua đen" / "Chớp trắng" ở khung xem tối/sáng nhất ĐÚNG chỗ nối, bản xuất tối hẳn ở 20 % đầu cửa
 - **Triệu chứng:** đo từng khung quanh chỗ nối 11,0 s (cửa 1 s, nguồn tổng hợp): bản xuất đen hẳn từ 10,63 s rồi sáng dần tới 11,5 s. Khung xem là hình chữ V đối xứng, tối nhất ở 11,0 s. Lệch chuẩn hoá tới 0,73 (ở 10,63 s bản xuất 0, khung xem 0,73).
 - **Nguyên nhân:** `renderer/dung/xemHieuUng.ts › cssXemTruoc` dùng `brightness(1 − p)` / `brightness(1 + 2p)` tuyến tính theo khoảng cách tới chỗ nối. xfade `fadeblack`/`fadewhite` của ffmpeg (phase 0,2) có đường cong khác hẳn.

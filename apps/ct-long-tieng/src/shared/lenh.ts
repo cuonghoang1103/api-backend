@@ -107,6 +107,7 @@ export type Lenh =
   | { loai: 'chuyenGoc'; t: number; goc: number; den?: number; caDoan?: boolean }
   | { loai: 'datCatMulticam'; cat?: Array<{ t: number; goc: number }>; catDung?: Array<{ t: number; goc: number }>; them?: boolean }
   | { loai: 'xoaMulticam' }
+  | { loai: 'datVuaGocMulticam'; vua: 'cat-phu' | 'giong-goc-1' }
   // Khối (compound clip) + vai (roles) — J2, shared/khoi.ts + shared/vai.ts
   | { loai: 'gopKhoi'; ids?: string[]; tu?: number; den?: number; cat?: boolean; ten?: string; trong?: string; vao?: string }
   | { loai: 'tachKhoi'; id: string }
@@ -193,6 +194,7 @@ export const MO_TA_LENH: Record<LoaiLenh, string> = {
   taoMulticam: 'Tạo CLIP MULTICAM 2–4 góc máy (kiểu Final Cut/Premiere): goc[0].nguon = góc 1 = nguồn đang trên rãnh chính (\'\' = video chính), goc[1..3] = mục thư viện video góc khác kèm lech/toc đã khớp sóng âm (t_góc = lech + toc·t_góc1; công cụ multicam_tao tự khớp), tinCay, dai (giây). tieng {muc, lech, toc} = tiếng chính (mic rời hoặc tiếng một góc) cho cả bản — đổi góc không nhảy tiếng; null = tiếng camera góc 1; bỏ trống = giữ nguyên. giuCat true = giữ điểm chuyển góc cũ. Góc ≠ 1 hiện thành video phủ phủ kín khung đúng giờ (xem trước = bản xuất).',
   chuyenGoc: 'Multicam: chuyển sang góc goc (1..4) từ giây DỰNG t (tới điểm chuyển kế). den = giây dựng kết thúc ⇒ chỉ đoạn [t, den) dùng góc đó; caDoan true = đổi góc của CẢ đoạn đang chứa t.',
   datCatMulticam: 'Multicam: đặt danh sách điểm chuyển góc. catDung [{t giây DỰNG, goc 1..4}] (mỗi điểm: từ t dùng góc goc tới điểm kế; thay toàn bộ, them true = chèn thêm) — hoặc cat [{t giây NGUỒN góc 1, goc}] (thay toàn bộ, dạng lưu trong dự án). Danh sách rỗng = cả bài góc 1.',
+  datVuaGocMulticam: 'Multicam: cách vừa khung của góc 2–4 khi tỉ lệ khác khung xuất. vua "cat-phu" (mặc định: cắt phủ giữa khung) | "giong-goc-1" (theo cách vừa của góc 1: cắt theo vị trí reframe / nền mờ).',
   xoaMulticam: 'Gỡ multicam (về một góc; gỡ luôn tiếng chính do multicam đặt).',
   gopKhoi: 'Gộp nhiều mục thành MỘT KHỐI (compound clip kiểu Final Cut): ids = mã mục (clip rãnh chính c…, lớp l…, video phủ vp…, âm phụ am…) và/hoặc mã khối k… (lồng khối); HOẶC tu/den (giây dựng) = gom mọi mục nằm trọn trong khoảng, cat (mặc định true) tách trước các mục cắt ngang hai mép. Clip rãnh chính trong khối phải liền nhau. ten = tên khối; trong = khối đang mở (gộp bên trong nó); vao = mã khối có sẵn để THÊM mục vào. Trả idMoi = mã khối. Nội dung không bị chép đi đâu ⇒ xem trước = bản xuất.',
   tachKhoi: 'Tách khối id: gỡ khối, các mục trả về như cũ ĐÚNG thời điểm (khối con lên một bậc).',
@@ -732,7 +734,7 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
       if (vao.slice(1).some((g) => !so(g.lech))) return { duAn: d, loi: 'Góc 2..4 cần lech (giây) — khớp sóng âm trước (multicam_tao / dong_bo_nguon).' };
       const cu = d.multicam;
       const giu = lenh.giuCat === true && cu && cu.goc.length === vao.length && cu.goc[0].nguon === ref;
-      const mc = chuanHoaMulticam({ goc: vao, cat: giu ? cu.cat : [], tieng: lenh.tieng === undefined ? cu?.tieng ?? null : lenh.tieng?.muc ?? null });
+      const mc = chuanHoaMulticam({ goc: vao, cat: giu ? cu.cat : [], tieng: lenh.tieng === undefined ? cu?.tieng ?? null : lenh.tieng?.muc ?? null, vuaGoc: cu?.vuaGoc });
       if (!mc) return { duAn: d, loi: 'Không tạo được multicam.' };
       let r: DuAn = { ...d, multicam: mc };
       if (lenh.tieng === null) r = { ...r, tiengThay: (r.tiengThay ?? []).filter((x) => x.nguon !== ref) };
@@ -811,6 +813,13 @@ export function apDung(d: DuAn, lenh: Lenh, thoiLuong = Infinity): KetQuaLenh {
     case 'ganVai': return ganVai(d, lenh.ids, lenh.vai, (id) => (d.khoi?.some((k) => k.id === id) ? Object.values(thanhVien(d, id)).flat() : null));
     case 'batTatVai': return batTatVai(d, lenh.vai, lenh.bat, lenh.thuGon);
     case 'datVai': return datVai(d, lenh);
+    case 'datVuaGocMulticam': {
+      const mc = d.multicam;
+      if (!mc) return { duAn: d, loi: 'Dự án chưa có multicam.' };
+      if (lenh.vua !== 'cat-phu' && lenh.vua !== 'giong-goc-1') return { duAn: d, loi: 'vua phải là cat-phu | giong-goc-1.' };
+      if ((mc.vuaGoc ?? 'cat-phu') === lenh.vua) return { duAn: d };
+      return { duAn: { ...d, multicam: { ...mc, vuaGoc: lenh.vua } } };
+    }
     case 'xoaMulticam': {
       const mc = d.multicam;
       if (!mc) return { duAn: d, loi: 'Dự án chưa có multicam.' };

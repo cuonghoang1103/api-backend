@@ -10,7 +10,8 @@ import { Icon } from '../Hinh';
 import { useState, type ReactNode } from 'react';
 import { noiSuy } from '../../shared/hoatHinh';
 import { coDuongCong, daiDung, TEN_DUONG_CONG, type DuongCong } from '../../shared/toc';
-import { CHUYEN_SAN } from '../../shared/hieuUng';
+import { CHUYEN_SAN, giaiChuyen } from '../../shared/hieuUng';
+import { chuyenBiGocChe, chuyenPhuDuocGoc } from '../../shared/multicam';
 import { ChuyenDongLop } from './BangChuyenDong';
 import { ThuocTinhMotion } from './Bang3d';
 import { ThuocTinhHinh } from './BangHinh';
@@ -320,6 +321,11 @@ export function BangThuocTinh({ duAn, lop, clip, am, vp, t, thucHien, datChon, t
                 {Object.entries(CHUYEN_SAN).map(([k, v]) => <option key={k} value={k}>{v.ten}</option>)}
                 {clip.chuyen && !CHUYEN_SAN[clip.chuyen.kieu] && <option value={clip.chuyen.kieu}>{clip.chuyen.kieu.replace('xfade:', 'Kho: ')}</option>}
               </select>
+              {clip.chuyen && !chuyenPhuDuocGoc(giaiChuyen(clip.chuyen.kieu)?.xfade) && chuyenBiGocChe(duAn, duAn.chuoi.findIndex((c) => c.id === clip.id)) && (
+                <p className="goi-y rong" role="note" data-canh-bao="chuyen-goc">
+                  ⚠ Chỗ nối này đang hiện góc multicam 2–4: bản xuất chỉ phủ được “Qua đen” / “Chớp trắng” lên góc — kiểu này sẽ bị góc che, không thấy trong file xuất.
+                </p>
+              )}
             </>
           )}
           <span className="rong hang" style={{ gap: 6 }}>

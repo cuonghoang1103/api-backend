@@ -185,7 +185,7 @@ export interface ThamSoXuat {
   /** Khung GL đã vẽ (mẫu tên ảnh, đánh số từ 0) phủ lên chỗ nối trước clip i. */
   chuyenGL?: Array<{ i: number; mau: string }>;
   /** Video phủ (B-roll / PiP / phông xanh) — chồng lên hình chính trước màu toàn bài. */
-  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number }; /** J3 — danh sách concat PNG mặt nạ (alpha): chỉ giữ phần video phủ trong mặt nạ. */ matNa?: string; /** Nguồn HDR / ma trận 601 ⇒ đổi về 709 ngay đầu vào như clip chính (`locVaoNguon`). */ hdr?: KieuHdr | null; maTran?: MaTranNguon | null; /** KBMC — góc multicam thay hình clip `clip` (chỉ số trong `clip`) có Ken Burns `kieu` ⇒ áp cùng chuyển động, cùng tiến độ. */ kb?: { kieu: string; clip: number } }>;
+  videoPhu?: Array<{ tep: string; a: number; b: number; batDau: number; vua: 'phu' | 'khung'; x: number; y: number; rong: number; bo: number; khoaMau: { mau: string; nguong: number; mem: number } | null; hinh?: 'tron'; vien?: { mau: string; day: number }; /** J3 — danh sách concat PNG mặt nạ (alpha): chỉ giữ phần video phủ trong mặt nạ. */ matNa?: string; /** Nguồn HDR / ma trận 601 ⇒ đổi về 709 ngay đầu vào như clip chính (`locVaoNguon`). */ hdr?: KieuHdr | null; maTran?: MaTranNguon | null; /** KBMC — góc multicam thay hình clip `clip` (chỉ số trong `clip`) có Ken Burns `kieu` ⇒ áp cùng chuyển động, cùng tiến độ. */ kb?: { kieu: string; clip: number }; /** Góc multicam (2..4) — chuyển cảnh màu ở chỗ nối phủ lên nó (CHUYENGOC). */ goc?: boolean; /** MCVUA — "Góc phụ: giống góc 1": vừa khung như góc 1 (cắt theo reX/reY / nền mờ) thay vì cắt phủ giữa. */ vuaGoc?: VuaKhung }>;
   /** J3 — tầng mặt nạ của clip rãnh chính: mỗi tầng một hiệu ứng + danh sách concat PNG (mặt nạ ở kênh alpha, thời gian dựng). Áp TRƯỚC video phủ. */
   tangMatNa?: Array<{ ds: string; hu: HieuUngVung }>;
   /** J3 — vật roto đứng TRƯỚC lớp "sau người": mặt nạ (concat PNG alpha) + tầng ảnh phủ sau + các khoảng (giây dựng) có vật. */
@@ -276,6 +276,19 @@ export function locVua(vao: string, vua: VuaKhung, W: number, H: number, ra: str
  * — MỘT chỗ cho bản xuất (`dungLenhXuat`) và khung nháp của tự kiểm (`main/khungNhap.ts`). `vao` = nhãn luồng video phủ
  * (vd `[7:v]`), `kMat` = chỉ số đầu vào mặt nạ PNG (nếu có). Trả các bộ lọc + nhãn luồng sau khi chồng.
  */
+/**
+ * CHUYENGOC — lớp màu (đen/trắng) dài `d` giây từ `o`, alpha = 255·w(P) với P = 1 − t/d: CÙNG công thức trọng số màu của xfade
+ * fadeblack/fadewhite (`renderer/dung/xemHieuUng.ts › trongSuotChuyenMau`). Vẽ alpha trên 2×2 rồi phóng (geq rẻ).
+ */
+export function locLopChuyenMau(mau: string, d: number, W: number, H: number, fps: number, o: number, ra: string): string {
+  const P = `(1-T/${s3(d)})`;
+  const ss = (a: number, b: number) => `(clip((${P}-${a})/${b - a},0,1)*clip((${P}-${a})/${b - a},0,1)*(3-2*clip((${P}-${a})/${b - a},0,1)))`;
+  const w = `((1-${P})*${ss(0.2, 1)}+${P}*(1-${ss(0.8, 1)}))`;
+  // Màu nền của xfade là Y = 0 (đen) / 255 (trắng), Cb = Cr = 128 — KHÔNG phải đen/trắng "hợp lệ" 16/235 của `color=c=black`
+  // (xfade.c: black[0] = 0, white[0] = max) ⇒ ghi thẳng giá trị để lớp phủ ra đúng khung xfade sẽ ra nếu không có góc.
+  return `color=c=${mau}:s=2x2:r=${fps}:d=${s3(d)},format=yuva444p,geq=lum='${mau === 'white' ? 255 : 0}':cb='128':cr='128':a='255*${w}',scale=${W}:${H},format=yuva420p,setpts=PTS+${s3(o)}/TB${ra}`;
+}
+
 /** Biểu thức enable cho khoảng NỬA MỞ [a, b) giây dựng (lề 0,5 ms chống sai số dấu phẩy động của t ở ô rơi đúng mép). */
 export const cuaNuaMo = (a: number, b: number): string => `gte(t,${s4(a - 0.0005)})*lt(t,${s4(b - 0.0005)})`;
 const s4 = (n: number) => String(Math.round(n * 10000) / 10000);
@@ -301,6 +314,13 @@ export function locVideoPhu(v: NonNullable<ThamSoXuat['videoPhu']>[number], j: n
   const kb = kbClip && v.vua === 'phu' ? kbClip : null;
   const s0 = kb ? Math.ceil((v.batDau - 0.0005) * fps - 1e-9) : 0;
   if (kb) chuoi[chuoi.length - 1] = `fps=${fps}:start_time=${s0}/${fps}`;
+  if (v.vua === 'phu' && v.vuaGoc) {
+    // MCVUA (21/12): góc phụ vừa khung GIỐNG góc 1 (cùng `locVua`: cắt theo reX/reY, nền mờ, giãn) — chỉ khi người dùng chọn.
+    const hau = [...(kb ? [locChuyenDong(kb.kieu, W, H, kb.daiTong, fps, s0 - kb.o0), `setpts=PTS+${s0}`] : []), 'format=yuva420p', 'tpad=stop_mode=clone:stop=2'];
+    loc.push(`${vao}${chuoi.join(',')}[vpg${j}]`, ...locVua(`[vpg${j}]`, v.vuaGoc, W, H, `[vp${j}]`, hau.join(',')));
+    loc.push(`${nhanG}[vp${j}]overlay=x=0:y=0:eof_action=pass:format=auto:enable='${cuaNuaMo(v.batDau, v.batDau + dai)}'[vpo${j}]`);
+    return { loc, ra: `[vpo${j}]` };
+  }
   if (v.vua === 'phu') {
     chuoi.push(`scale=${W}:${H}:force_original_aspect_ratio=increase`, `crop=${W}:${H}`, 'setsar=1');
     if (kb) chuoi.push(locChuyenDong(kb.kieu, W, H, kb.daiTong, fps, s0 - kb.o0), `setpts=PTS+${s0}`);
@@ -610,13 +630,43 @@ export function dungLenhXuat(t: ThamSoXuat): string[] {
     // J3 — hiệu ứng trong vùng mặt nạ của clip (làm mờ mặt, tô, chỉnh màu…): trước video phủ ⇒ B-roll / góc máy đè lên không dính.
     tangMn.forEach((m, j) => { loc.push(...locTangMatNa(m.hu, iMn0 + j, nhanG, `[mno${j}]`, `mn${j}`, W, H, t.fps, tong)); nhanG = `[mno${j}]`; });
     // Video phủ: B-roll phủ kín khung, hoặc khung nhỏ (PiP) có bo góc; phông xanh ⇒ chromakey.
+    // CHUYENGOC (21/12): chuyển cảnh nằm trong xfade của luồng clip ⇒ góc multicam (video phủ đè SAU) che mất nó. "Qua đen" /
+    // "Chớp trắng" phủ lại bằng lớp màu có độ trong suốt đúng đường cong fadeblack/fadewhite, CHỈ ở phần cửa mà góc 2..4 đang
+    // hiện (phần góc 1 đã mờ trong xfade), ngay sau các góc và trước video phủ / lớp chữ. Kiểu khác: chưa có tương đương.
+    const lopMau = (() => {
+      const ds: Array<{ mau: string; o: number; d: number; cua: string }> = [];
+      const goc = vp.filter((v) => v.goc).map((v) => [v.batDau, v.batDau + (v.b - v.a)] as const);
+      if (!goc.length) return ds;
+      let lech0 = 0;
+      for (let i = 1; i < t.clip.length; i += 1) {
+        lech0 += bt[i - 1].dai;
+        const ch = t.clip[i].chuyen;
+        const g = ch ? giaiChuyen(ch.kieu) : null;
+        if (!g || bt[i].d <= 0 || (g.xfade !== 'fadeblack' && g.xfade !== 'fadewhite')) continue;
+        const o = offsetXfade(lech0 - bt[i].d / 2, t.fps);
+        const d = bt[i].d;
+        const cua = goc.flatMap(([a, b]) => (Math.min(b, o + d) - Math.max(a, o) > 0.5 / t.fps ? [cuaNuaMo(Math.max(a, o), Math.min(b, o + d))] : []));
+        if (cua.length) ds.push({ mau: g.xfade === 'fadeblack' ? 'black' : 'white', o, d, cua: cua.join('+') });
+      }
+      return ds;
+    })();
+    let daPhuMau = false;
+    const phuMau = () => {
+      daPhuMau = true;
+      lopMau.forEach((m, k) => {
+        loc.push(locLopChuyenMau(m.mau, m.d, W, H, t.fps, m.o, `[cgm${k}]`), `${nhanG}[cgm${k}]overlay=0:0:eof_action=pass:format=auto:enable='${m.cua}'[cgo${k}]`);
+        nhanG = `[cgo${k}]`;
+      });
+    };
     vp.forEach((v, j) => {
+      if (!daPhuMau && !v.goc) phuMau(); // các góc multicam đứng đầu danh sách (trinhDung.ts) ⇒ lớp màu nằm ngay sau chúng
       const bk = v.kb && bt[v.kb.clip] ? bt[v.kb.clip] : null;
       const kbClip = bk && v.kb ? { kieu: v.kb.kieu, o0: oDauClip(dauT[v.kb.clip] - bk.padT - bk.tT / bk.vT, t.fps), daiTong: bk.padT + bk.tT / bk.vT + bk.dai + bk.tS / bk.vS + bk.padS } : undefined;
       const r = locVideoPhu(v, j, `[${iVp0 + j}:v]`, nhanG, W, H, t.fps, iVpMat.get(j), kbClip);
       loc.push(...r.loc);
       nhanG = r.ra;
     });
+    if (!daPhuMau) phuMau();
     // Motion blur (K2) sau xung + video phủ, như trước; đồ thị riêng (nhánh tmix chồng theo khoảng) — xem `locNhoeDoThi`.
     const nhoe = t.nhoe ? locNhoeDoThi(t.nhoe.manh, t.nhoe.khoang, '[vhx]', '[vh]') : [];
     loc.push(`${nhanG}${sau.length ? `${noiLocMau(sau)},` : ''}format=yuv420p,trim=duration=${s3(tong)}${nhoe.length ? '[vhx]' : '[vh]'}`, ...nhoe);

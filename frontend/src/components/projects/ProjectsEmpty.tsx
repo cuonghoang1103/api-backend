@@ -15,9 +15,11 @@ import { useProjectLang } from '@/lib/projectI18n';
 interface ProjectsEmptyProps {
  onClearFilters: () => void;
  hasFilters: boolean;
+ /** Có bộ lọc nào trong bảng "Bộ lọc" (danh mục/công nghệ/mức độ/trạng thái) đang bật không. */
+ panelFilters?: boolean;
 }
 
-export default function ProjectsEmpty({ onClearFilters, hasFilters }: ProjectsEmptyProps) {
+export default function ProjectsEmpty({ onClearFilters, hasFilters, panelFilters = false }: ProjectsEmptyProps) {
  const { L } = useProjectLang();
  return (
  <motion.div
@@ -62,7 +64,11 @@ export default function ProjectsEmpty({ onClearFilters, hasFilters }: ProjectsEm
  </h3>
  <p className="text-text-secondary text-sm leading-relaxed mb-6">
  {hasFilters
- ? L('Thử từ khoá khác, hoặc bỏ bớt bộ lọc mức độ / trạng thái.', 'Try a different keyword or relax the status / tech filters.')
+ // 21/12/2026: trước đây luôn khuyên "bỏ bộ lọc mức độ / trạng thái" — kể cả khi chỉ gõ từ
+ // khoá, lúc các bộ lọc đó còn ẩn sau nút "Bộ lọc" (ở 1024×660 chỉ thấy ô tìm + sắp xếp).
+ ? panelFilters
+ ? L('Thử từ khoá khác, hoặc mở nút "Bộ lọc" để bỏ bớt danh mục / công nghệ / mức độ / trạng thái đang chọn.', 'Try another keyword, or open "Filters" to relax the category / tech / level / status you picked.')
+ : L('Không dự án nào có từ khoá này trong tên, mô tả hay công nghệ. Thử từ khoá khác hoặc ngắn hơn.', 'No project mentions that keyword in its title, description or tech. Try a different or shorter keyword.')
  : L('Khi được đăng, các dự án sẽ hiện ở đây.', 'Once published, your projects will appear here in a grid.')}
  </p>
 

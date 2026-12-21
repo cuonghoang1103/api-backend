@@ -476,6 +476,7 @@ export default function ProjectsClient() {
           <ProjectsEmpty
             onClearFilters={clearAllFilters}
             hasFilters={Boolean(searchKeyword || categoryFilter || techFilter || levelFilter || statusFilter)}
+            panelFilters={Boolean(categoryFilter || techFilter || levelFilter || statusFilter)}
           />
         ) : (
           <motion.div

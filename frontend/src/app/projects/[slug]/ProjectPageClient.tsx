@@ -447,7 +447,7 @@ export default function ProjectDetailPage() {
  )}
 
  <MilestoneTimeline milestones={project.milestones ?? []} />
- <FeatureChecklist features={project.features ?? []} />
+ <FeatureChecklist features={project.features ?? []} projectStatus={project.status} />
 
  {/* Body: 2-column TOC + content
  ─────────────────────────────────────────────────────────

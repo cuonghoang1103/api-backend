@@ -7,6 +7,8 @@ import { useProjectLang } from '@/lib/projectI18n';
 
 interface FeatureChecklistProps {
  features: ProjectFeature[];
+ /** Trạng thái của CẢ dự án (COMPLETED/IN_PROGRESS/PLANNING…) — để giải thích khi lệch. */
+ projectStatus?: string | null;
 }
 
 const STATUS_META: Record<ProjectFeatureStatus, {
@@ -42,7 +44,7 @@ const STATUS_META: Record<ProjectFeatureStatus, {
  * safe icon next to each bullet so the status is conveyed
  * without relying on colour alone.
  */
-export default function FeatureChecklist({ features }: FeatureChecklistProps) {
+export default function FeatureChecklist({ features, projectStatus }: FeatureChecklistProps) {
  const { lang, L, pick } = useProjectLang();
  if (!features || features.length === 0) return null;
 
@@ -69,6 +71,16 @@ export default function FeatureChecklist({ features }: FeatureChecklistProps) {
  </h2>
  <span className="text-xs text-text-muted">{L(`${total} mục`, `${total} items`)}</span>
  </div>
+ {/* 21/12/2026: dự án ghi "Hoàn thành" mà mọi tính năng còn "Kế hoạch" (vd. Library Management
+ System) đọc như mâu thuẫn. Hai trường được cập nhật RIÊNG — nói rõ thay vì đoán tiến độ. */}
+ {projectStatus === 'COMPLETED' && grouped.DONE.length === 0 && grouped.IN_PROGRESS.length === 0 && (
+ <p className="-mt-3 mb-5 text-xs text-text-muted">
+ {L(
+ 'Dự án đã đánh dấu Hoàn thành, nhưng tiến độ từng tính năng dưới đây chưa được cập nhật — đây là danh sách tính năng theo đặc tả.',
+ 'The project is marked Completed, but per-feature progress below has not been updated yet — this is the spec feature list.',
+ )}
+ </p>
+ )}
  {/* items-start: without it, CSS Grid's default stretch makes
  every column match the TALLEST one — a lopsided status split
  (e.g. 12 done vs. 2 planned) turns the short columns into

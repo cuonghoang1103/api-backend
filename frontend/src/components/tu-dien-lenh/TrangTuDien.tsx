@@ -110,6 +110,9 @@ export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien
     const p = new URLSearchParams(window.location.search);
     const v = p.get('q'); if (v) datQ(v.slice(0, 120));
     const h = p.get('hdh'); if (h === 'linux' || h === 'macos' || h === 'windows') datHdh(h);
+    // Mức + "Đã lưu" cũng nằm trên URL (21/12/2026) ⇒ mở một lệnh rồi Back vẫn giữ nguyên bộ lọc.
+    const m = p.get('muc'); if (m && m in TEN_MUC) datMuc(m as MucDo);
+    if (p.get('luu') === '1') datChiLuu(true);
   }, []);
   // Ghi ngược ?q= (không thêm lịch sử).
   useEffect(() => {
@@ -117,11 +120,13 @@ export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien
       const u = new URL(window.location.href);
       if (q.trim()) u.searchParams.set('q', q.trim()); else u.searchParams.delete('q');
       if (hdh) u.searchParams.set('hdh', hdh); else u.searchParams.delete('hdh');
+      if (muc) u.searchParams.set('muc', muc); else u.searchParams.delete('muc');
+      if (chiLuu) u.searchParams.set('luu', '1'); else u.searchParams.delete('luu');
       const moi = `${u.pathname}${u.search}${u.hash}`;
       if (moi !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(window.history.state, '', moi);
     }, 300);
     return () => window.clearTimeout(t);
-  }, [q, hdh]);
+  }, [q, hdh, muc, chiLuu]);
   useEffect(() => { datSoHien(BUOC); }, [q, hdh, muc, chiLuu, nhom]);
 
   // Phím "/" ⇒ ô tìm (trừ khi đang gõ ở ô khác).
@@ -156,6 +161,18 @@ export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien
   const diToi = useCallback((slug: string) => { router.push(`/tu-dien-lenh/${slug}`); }, [router]);
 
   const tongHoc = d ? d.lenh.filter((m) => tapHoc.has(m.slug)).length : 0;
+  /**
+   * Số ở cột nhóm THEO bộ lọc HĐH/mức (21/12/2026). Trước đó cột luôn ghi tổng (791) trong khi lọc Linux chỉ ra 690 —
+   * người xem không biết số nào là số nào. Có lọc ⇒ "khớp / tổng" + dòng ghi chú.
+   */
+  const coLocDem = !!(hdh || muc);
+  const demLoc = useMemo(() => {
+    if (!d || !coLocDem) return null;
+    const loc = { hdh: hdh || undefined, muc: muc || undefined };
+    const theoNhom = new Map(d.nhom.map((g) => [g.id, timLenh(d.lenh, '', { ...loc, nhom: g.id }).length]));
+    return { tong: timLenh(d.lenh, '', loc).length, theoNhom };
+  }, [d, coLocDem, hdh, muc]);
+  const moTaLoc = [hdh ? TEN_HDH[hdh] : '', muc ? TEN_MUC[muc] : ''].filter(Boolean).join(' · ');
   const tieuDe = nhomHien ? `${nhomHien.icon} ${nhomHien.ten}` : 'Từ điển lệnh';
 
   return (
@@ -233,12 +250,13 @@ export default function TrangTuDien({ chiMuc, nhomDau }: { chiMuc?: ChiMucTuDien
       {!d ? <p className={s.taiLoi}>{loi || 'Đang tải từ điển…'}</p> : (
         <div className={s.luoi}>
           <aside className={s.cotTrai} aria-label="Nhóm lệnh">
+            {demLoc ? <p className={s.ghiLoc} style={{ margin: '0 0 8px', fontSize: 13 }}>Số lệnh khớp lọc {moTaLoc} / tổng</p> : null}
             <ul className={s.dsNhom}>
-              <li><Link href="/tu-dien-lenh" aria-current={!nhom ? 'page' : undefined}><span className={s.icon} aria-hidden>⌘</span>Tất cả<span className={s.dem}>{d.lenh.length}</span></Link></li>
+              <li><Link href="/tu-dien-lenh" aria-current={!nhom ? 'page' : undefined}><span className={s.icon} aria-hidden>⌘</span>Tất cả<span className={s.dem}>{demLoc ? `${demLoc.tong}/${d.lenh.length}` : d.lenh.length}</span></Link></li>
               {d.nhom.map((g) => (
                 <li key={g.id}>
                   <Link href={`/tu-dien-lenh/nhom/${g.id}`} aria-current={g.id === nhom ? 'page' : undefined}>
-                    <span className={s.icon} aria-hidden>{g.icon}</span>{g.ten}<span className={s.dem}>{g.so}</span>
+                    <span className={s.icon} aria-hidden>{g.icon}</span>{g.ten}<span className={s.dem}>{demLoc ? `${demLoc.theoNhom.get(g.id) ?? 0}/${g.so}` : g.so}</span>
                   </Link>
                 </li>
               ))}

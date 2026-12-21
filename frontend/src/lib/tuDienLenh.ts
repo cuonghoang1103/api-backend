@@ -79,7 +79,11 @@ const TU_DEM = new Set(['toi', 'minh', 'muon', 'cua', 'la', 'cho', 'cach', 'lam'
 const HO_LENH = new Set(['docker', 'kubectl', 'helm', 'git', 'gh', 'npm', 'aws', 'az', 'gcloud', 'terraform', 'ollama', 'prisma', 'brew',
   'pip', 'uv', 'claude', 'hf', 'openssl', 'gpg', 'redis-cli', 'ssh', 'ip', 'curl', 'python', 'node', 'nginx']);
 const tach = (s: string) => ` ${chuanHoa(s).replace(/[^a-z0-9]+/g, ' ').trim()} `;
-const coTu = (vb: string, t: string) => vb.includes(` ${t}`);
+/**
+ * Khớp từ. Từ NGẮN (< 4 ký tự) phải khớp nguyên từ (cho phép số nhiều "-s"): trước 21/12/2026 khớp tiền tố ⇒ "log" ăn cả
+ * "loginctl"/"logind", câu "xem log mới nhất" đẩy loginctl lên thứ 3 trên cả journalctl. Từ dài vẫn khớp tiền tố ("journ").
+ */
+const coTu = (vb: string, t: string) => (t.length >= 4 ? vb.includes(` ${t}`) : vb.includes(` ${t} `) || vb.includes(` ${t}s `));
 
 /** Điểm khớp của MỘT mục với câu tìm (đã chuẩn hoá). 0 = không khớp. */
 export function diemKhop(m: MucChiMuc, q: string): number {
@@ -107,7 +111,8 @@ export function diemKhop(m: MucChiMuc, q: string): number {
     if (coTu(ttT, t)) { d += 6; co = true; }
     if (co) khop++;
   }
-  const can = tu.length >= 3 ? tu.length - 1 : tu.length;
+  // Câu dài (≥ 4 từ) cho thiếu 2 từ: "xem log mới nhất" vẫn ra journalctl ("xem log lỗi gần đây") — điểm thấp hơn tail nên không đẩy tail xuống.
+  const can = tu.length >= 4 ? tu.length - 2 : tu.length >= 3 ? tu.length - 1 : tu.length;
   if (khop < can && d < 150) return 0;
   d += 25 * khop;
   const ho = ten.split(' ')[0];

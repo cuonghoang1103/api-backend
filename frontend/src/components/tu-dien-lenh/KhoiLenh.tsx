@@ -61,6 +61,9 @@ export default function KhoiLenh({ lenh, ketQua, nhan, onHoi, nhacLenh = '$' }: 
   lenh: string; ketQua?: string; nhan?: string; onHoi?: () => void; nhacLenh?: string;
 }) {
   const dong = lenh.split('\n');
+  // Xuống dòng cho output dài (21/12/2026): ở 1024px output grep/ls -l phải cuộn ngang. Chỉ đổi CÁCH HIỆN — nút Chép vẫn chép nguyên văn.
+  const [xuongDong, datXuongDong] = useState(false);
+  const raDai = !!ketQua && ketQua.split('\n').some((d) => d.length > 70);
   return (
     <div className={s.term}>
       <div className={s.termDau}>
@@ -69,6 +72,12 @@ export default function KhoiLenh({ lenh, ketQua, nhan, onHoi, nhacLenh = '$' }: 
         {onHoi ? (
           <button type="button" className={s.termNut} onClick={onHoi} title="Hỏi CuongMini về dòng lệnh này">
             <MessageCircleQuestion size={14} aria-hidden /> <span>Hỏi</span>
+          </button>
+        ) : null}
+        {raDai ? (
+          <button type="button" className={s.termNut} onClick={() => datXuongDong((v) => !v)} aria-pressed={xuongDong}
+            title={xuongDong ? 'Hiện output trên một dòng (cuộn ngang)' : 'Xuống dòng cho output dài (nội dung chép không đổi)'}>
+            <span>{xuongDong ? 'Không xuống dòng' : 'Xuống dòng'}</span>
           </button>
         ) : null}
         <NutChep chu={lenh} />
@@ -80,7 +89,10 @@ export default function KhoiLenh({ lenh, ketQua, nhan, onHoi, nhacLenh = '$' }: 
           </Fragment>
         ))}
       </pre>
-      {ketQua ? <pre className={`${s.termRa} ${s.mono}`} aria-label="Kết quả mẫu">{ketQua}</pre> : null}
+      {ketQua ? (
+        <pre className={`${s.termRa} ${s.mono}`} aria-label="Kết quả mẫu" tabIndex={0}
+          style={xuongDong ? { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } : undefined}>{ketQua}</pre>
+      ) : null}
     </div>
   );
 }

@@ -3,6 +3,7 @@
  * về, tải link bằng yt-dlp). Hàm thuần — có test.
  */
 import type { TrangThaiMayChu, Viec } from './hopDong';
+import { GIAI_DOAN, loiDeHieu } from './tienDoViec';
 
 export type LoaiChip = 'cho' | 'chay' | 'xong' | 'loi' | 'huy';
 
@@ -27,6 +28,10 @@ export interface HienThi {
   dangChay: boolean;
   /** Việc đã xong hẳn ở trạm (xong/lỗi/huỷ). */
   ketThuc: boolean;
+  /** TIENDO2112: chỉ số giai đoạn trong GIAI_DOAN (GIAI_DOAN.length = xong hết; null = không rõ, vd huỷ / lỗi trạm). */
+  giaiDoan?: number | null;
+  /** Lỗi: câu dễ hiểu + việc nên làm (câu gốc vẫn ở `buoc`). */
+  loiRo?: { chu: string; goiY: string };
 }
 
 const NHAN: Record<TrangThaiMayChu, string> = {
@@ -46,6 +51,14 @@ export function nhanTrangThai(t: TrangThaiMayChu): string {
 const pt = (a: number, b: number) => (b > 0 ? Math.min(100, Math.max(0, Math.round((a / b) * 100))) : null);
 
 export function tinhHienThi(v: Pick<Viec, 'trangThai' | 'buoc' | 'phanTram' | 'loi' | 'ketQua'>, c: CucBo = {}): HienThi {
+  const h = tinhHienThiGoc(v, c);
+  const giaiDoan = c.ytdlp || c.taiLen ? 0 : c.taiVe ? 4
+    : c.loiCucBo ? (c.loiCucBo.loai === 'tai-ve' ? 4 : 0)
+    : ({ cho_tai_len: 0, cho: 1, tai: 2, lam: 3, xong: c.daTaiVe || !v.ketQua.length ? GIAI_DOAN.length : 4, loi: null, huy: null } as Record<TrangThaiMayChu, number | null>)[v.trangThai] ?? null;
+  return { ...h, giaiDoan, ...(h.chip === 'loi' ? { loiRo: loiDeHieu(h.buoc) } : {}) };
+}
+
+function tinhHienThiGoc(v: Pick<Viec, 'trangThai' | 'buoc' | 'phanTram' | 'loi' | 'ketQua'>, c: CucBo): HienThi {
   const ketThuc = v.trangThai === 'xong' || v.trangThai === 'loi' || v.trangThai === 'huy';
 
   if (c.ytdlp) {

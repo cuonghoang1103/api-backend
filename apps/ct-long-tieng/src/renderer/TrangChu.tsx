@@ -3,6 +3,7 @@ import type { BaiNhacHienThi, TrangThaiApp, TuyChonViec, ViecHienThi } from '../
 import type { LoaiNhacNen, NgonNgu, Nhip } from '../shared/hopDong';
 import { dinhDangThoiLuong } from '../shared/tenTep';
 import { giayDaTroi } from '../shared/trangThai';
+import { dsGiaiDoan, GIAI_DOAN } from '../shared/tienDoViec';
 import { Icon } from './Hinh';
 import { NutNhacChu } from './nhacChu/NutNhacChu';
 
@@ -246,6 +247,23 @@ function NhacNenChon({ s, baoToast }: { s: TrangThaiApp; baoToast: (m: string) =
 
 const TEN_NGON_NGU: Record<string, string> = { auto: 'Tự nhận', zh: 'Trung → Việt', en: 'Anh → Việt' };
 
+/** TIENDO2112: 5 giai đoạn của một việc lồng tiếng — đã xong / đang / chờ / lỗi. */
+function tenBuocViec(h: ViecHienThi['hienThi']): string {
+  const i = h.giaiDoan ?? 0;
+  return i >= GIAI_DOAN.length ? 'Đã xong cả 5 bước' : `Bước ${i + 1}/${GIAI_DOAN.length}: ${GIAI_DOAN[i]}${h.chip === 'loi' ? ' — lỗi' : ''}`;
+}
+
+function BuocViec({ h, coNhan }: { h: ViecHienThi['hienThi']; coNhan: boolean }) {
+  const ds = dsGiaiDoan(h.giaiDoan ?? null, h.chip === 'loi');
+  const ten = tenBuocViec(h);
+  return (
+    <div className="buoc-viec" aria-label={ten} title={GIAI_DOAN.map((g, k) => `${k + 1}. ${g}`).join(' → ')}>
+      <ol>{GIAI_DOAN.map((g, k) => <li key={g} data-tt={ds[k]}><span>{g}</span></li>)}</ol>
+      {coNhan && <small>{ten}</small>}
+    </div>
+  );
+}
+
 function TheViec({ v, baoToast, moPhat }: { v: ViecHienThi; baoToast: (m: string) => void; moPhat: (id: string) => void }) {
   const bayGio = useBayGio();
   const h = v.hienThi;
@@ -286,13 +304,19 @@ function TheViec({ v, baoToast, moPhat }: { v: ViecHienThi; baoToast: (m: string
         {(!h.ketThuc || v.xong) && <span className="so" title="Tính từ lúc gửi việc, GỒM cả thời gian xếp hàng chờ trạm">{h.ketThuc ? 'Xong sau' : 'Đã gửi'} {dinhDangThoiLuong(giayDaTroi(v.tao, h.ketThuc ? v.xong : null, bayGio))}</span>}
         {v.thoiLuong ? <span className="so">Dài {dinhDangThoiLuong(v.thoiLuong)}</span> : null}
       </div>
+      {h.giaiDoan != null && h.chip !== 'huy' && <BuocViec h={h} coNhan={!coThanhTienDo} />}
       {coThanhTienDo && (
         <div className="tien-do">
-          <div className="buoc"><span>{h.buoc || '…'}</span><span>{h.phanTram !== null ? `${h.phanTram}%` : ''}</span></div>
+          <div className="buoc"><span>{h.giaiDoan != null ? `${tenBuocViec(h)} · ` : ''}{h.buoc || '…'}</span><span>{h.phanTram !== null ? `${h.phanTram}%` : ''}</span></div>
           <div className={`thanh-tien-do${h.phanTram === null ? ' vo-dinh' : ''}${h.chip === 'xong' ? ' xong' : ''}`}><i style={{ width: `${h.phanTram ?? 0}%` }} /></div>
         </div>
       )}
-      {h.chip === 'loi' && h.buoc && <div className="loi-chu">{h.buoc}</div>}
+      {h.chip === 'loi' && (h.loiRo ? (
+        <div className="loi-chu" role="alert">
+          <b>{h.loiRo.chu}</b> {h.loiRo.goiY}
+          {h.buoc && <details className="chi-tiet-loi"><summary>Chi tiết kỹ thuật</summary><span className="chon-duoc">{h.buoc}</span></details>}
+        </div>
+      ) : h.buoc && <div className="loi-chu">{h.buoc}</div>)}
     </article>
   );
 }

@@ -334,6 +334,18 @@ input[type='range']:active::-webkit-slider-thumb { background: var(--nhan); }
 .dong-viec .buoc { display: flex; justify-content: space-between; font-size: var(--co-11); color: var(--chu-phu); margin-bottom: 5px; gap: 12px; }
 .dong-viec .buoc span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dong-viec .loi-chu { grid-column: 2 / -1; margin-top: 6px; padding: 7px 9px; border-radius: var(--bo-1); background: var(--do-nen); color: var(--do); font-size: var(--co-11); user-select: text; overflow-wrap: anywhere; }
+.dong-viec .loi-chu b { font-weight: 600; }
+.dong-viec .chi-tiet-loi { margin-top: 4px; color: var(--chu-mo); }
+.dong-viec .chi-tiet-loi summary { cursor: pointer; }
+/* TIENDO2112: 5 giai đoạn */
+.dong-viec .buoc-viec { grid-column: 2 / -1; margin-top: 6px; display: grid; gap: 3px; }
+.dong-viec .buoc-viec ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; }
+.dong-viec .buoc-viec li { height: 3px; border-radius: 2px; background: var(--nen-sau); position: relative; }
+.dong-viec .buoc-viec li span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.dong-viec .buoc-viec li[data-tt="xong"] { background: var(--viet); }
+.dong-viec .buoc-viec li[data-tt="dang"] { background: var(--nhan); }
+.dong-viec .buoc-viec li[data-tt="loi"] { background: var(--do); }
+.dong-viec .buoc-viec small { font-size: var(--co-11); color: var(--chu-phu); }
 
 /* ── Thư viện: khay | lưới | thuộc tính ── */
 .tv { display: grid; grid-template-columns: 200px minmax(0, 1fr) 296px; height: 100%; gap: 1px; background: var(--nen); }

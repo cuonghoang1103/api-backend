@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 21/12/2026 — App CT Lồng Tiếng (hàng việc lồng tiếng) — thẻ việc không nói đang ở bước nào, lỗi là câu kỹ thuật (TIENDO2112)
+- **Triệu chứng:** GPT thử 0.4.8: thẻ việc chỉ có chip ("Đang lồng tiếng") + một dòng bước + thanh %, không biết còn mấy giai đoạn; lỗi hiện nguyên câu gốc (vd `read ECONNRESET`, `moov atom not found`) không kèm việc nên làm.
+- **Nguyên nhân:** `src/shared/trangThai.ts › tinhHienThi` chỉ trả `nhan/chip/buoc/phanTram`, không có khái niệm giai đoạn; `src/renderer/TrangChu.tsx › TheViec` in thẳng `h.buoc` vào `.loi-chu`.
+- **Cách sửa:** `shared/tienDoViec.ts` — `GIAI_DOAN` (Gửi video → Chờ trạm → Trạm tải video → Lồng tiếng → Tải về máy), `dsGiaiDoan`, `loiDeHieu` (mạng, mã kết nối 401/403, ổ đầy, tệp quá lớn, link bị chặn, trạm mất nhịp, video hỏng, không có lời nói, bước dịch ⇒ câu dễ hiểu + việc nên làm; không nhận ra ⇒ câu chung + "Chi tiết kỹ thuật"). `tinhHienThi` gắn `giaiDoan` + `loiRo`; thẻ có thanh 5 đoạn + "Bước x/5: … · bước trạm", lỗi in đậm câu dễ hiểu, câu gốc gập trong "Chi tiết kỹ thuật". Nút Thử lại / Tải trên máy này / Huỷ giữ nguyên. Test `shared/tienDoViec.test.ts`; app thử (máy chủ giả): 5 thẻ hiện đúng bước 2/5, 4/5, 5/5; việc lỗi link ⇒ câu dễ hiểu + gợi ý "Tải trên máy này", bấm Thử lại ⇒ về Bước 2/5.
+- **Ảnh hưởng:** chỉ hiển thị; không đổi giao thức trạm. Chưa có ước lượng thời gian còn lại (trạm không báo tốc độ) — vẫn chỉ "Đã gửi mm:ss".
+- **Bài học:** câu lỗi cho người dùng = chuyện gì xảy ra + bấm gì tiếp; câu gốc chỉ để gập lại cho người sửa.
+
 ### 21/12/2026 — App CT Lồng Tiếng (Trợ lý AI, chế độ Sửa) — AI đặt chữ đè lên lớp chữ sẵn có, không cho biết đã đổi gì (AIDIFF2112)
 - **Triệu chứng:** GPT thử 0.4.8: nhờ CuongMini (chế độ Sửa) thêm chữ ⇒ chữ mới nằm chồng lên chữ đã có cùng lúc cùng chỗ; thẻ kết quả chỉ ghi "Xong · n bước" + nút Hoàn tác, không nói lượt vừa thêm / sửa / xoá gì, ở giây nào.
 - **Nguyên nhân:** `src/renderer/dung/TroLyAi.tsx` › `CHE_DO.sua.dau = ''` (chế độ Sửa không dặn AI đọc lớp sẵn có / nói kế hoạch trước); `troLyUi04.tsx › TheKetQua` chỉ có vùng sửa (`vungThayDoi`) để làm nút Xem, không có bảng thay đổi, không kiểm chữ chồng.

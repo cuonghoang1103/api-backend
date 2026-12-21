@@ -75,7 +75,7 @@ const buildPanels = (opts: ScenarioOptions): PanelSpec[] => [
     id: 'loop',
     kind: 'lanes',
     title: { vi: 'Sáu pha của một vòng lặp', en: 'Six phases of one turn' },
-    hint: { vi: 'chạy theo đúng thứ tự này, lặp mãi', en: 'always this order, forever' },
+    hint: { vi: 'mô hình tài liệu Node · từ v20 timers chạy sau poll', en: 'Node docs model · since v20 timers run after poll' },
     x: 404,
     y: 0,
     w: 596,
@@ -182,13 +182,13 @@ function buildOrder(timerWins: boolean): SimStep[] {
     'timer',
     { vi: 'Dòng 3 — setTimeout KHÔNG chờ', en: 'Line 3 — setTimeout does NOT wait' },
     {
-      vi: '`setTimeout` chỉ ĐĂNG KÝ một callback với hạn "sau ít nhất 0ms" rồi trả về ngay. Callback xuống nằm ở pha timers, chờ tới lượt.',
-      en: '`setTimeout` merely REGISTERS a callback with an "after at least 0ms" deadline and returns instantly. The callback goes and sits in the timers phase.',
+      vi: '`setTimeout` chỉ ĐĂNG KÝ một callback rồi trả về ngay. Hạn “0ms” thực ra bị Node đổi thành 1ms (tài liệu timers: delay nhỏ hơn 1 được đặt thành 1), và đó là hạn TỐI THIỂU chứ không phải giờ chạy chính xác. Callback nằm chờ ở hàng timers.',
+      en: '`setTimeout` merely REGISTERS a callback and returns instantly. The “0ms” is actually turned into 1ms by Node (timers docs: a delay below 1 is set to 1), and it is a MINIMUM, not an exact firing time. The callback waits in the timers queue.',
     },
     1700,
     [
       line(3),
-      { p: 'loop', op: 'push', lane: 'timers', item: { id: 'q_timer', label: '[5] timeout 0', sub: '≥ 0ms', tone: 'warn' } },
+      { p: 'loop', op: 'push', lane: 'timers', item: { id: 'q_timer', label: '[5] timeout 0', sub: '0 → 1ms', tone: 'warn' } },
     ],
     { sfx: 'ping' }
   );
@@ -212,8 +212,8 @@ function buildOrder(timerWins: boolean): SimStep[] {
     'promise',
     { vi: 'Dòng 5 — microtask', en: 'Line 5 — microtask' },
     {
-      vi: 'Promise đã `resolve` sẵn, nên callback `.then` được xếp vào hàng microtask. Hàng này KHÔNG phải một pha: nó được dọn sạch ở mọi cơ hội.',
-      en: 'The promise is already resolved, so the `.then` callback is queued as a microtask. That queue is NOT a phase: it gets drained at every opportunity.',
+      vi: 'Promise đã `resolve` sẵn, nên callback `.then` được xếp vào hàng microtask NGAY ở dòng này — nhìn làn “microtask” bên phải. Hàng này KHÔNG phải một pha: nó được dọn sạch mỗi khi ngăn xếp trống giữa các callback.',
+      en: 'The promise is already resolved, so the `.then` callback is queued as a microtask RIGHT at this line — see the “microtask” lane on the right. That queue is NOT a phase: it is drained whenever the stack empties between callbacks.',
     },
     1700,
     [
@@ -225,7 +225,7 @@ function buildOrder(timerWins: boolean): SimStep[] {
 
   push(
     'tick',
-    { vi: 'Dòng 6 — nextTick còn chen trước cả microtask', en: 'Line 6 — nextTick cuts ahead of microtasks' },
+    { vi: 'Dòng 6 — nextTick (CommonJS: chạy trước microtask)', en: 'Line 6 — nextTick (CommonJS: before microtasks)' },
     {
       vi: '`process.nextTick` có hàng đợi RIÊNG. Trong ví dụ này (tệp CommonJS chạy bằng `node order.js`), mã chính xong là Node dọn hàng nextTick TRƯỚC rồi mới tới microtask, nên `[3]` ra trước `[4]`. Đây không phải luật tuyệt đối: ở module ESM (`.mjs`, `"type": "module"`) mã chính đã chạy bên trong hàng microtask nên `.then` ra trước nextTick; và nextTick xếp từ BÊN TRONG một microtask phải chờ hàng microtask dọn sạch.',
       en: '`process.nextTick` has its OWN queue. In this example (a CommonJS file run with `node order.js`), once the main script ends Node drains the nextTick queue FIRST and only then the microtasks, so `[3]` prints before `[4]`. That is not an absolute rule: in an ES module (`.mjs`, `"type": "module"`) the main code already runs inside the microtask queue, so `.then` comes before nextTick; and a nextTick queued from INSIDE a microtask waits until the microtask queue is empty.',
@@ -278,8 +278,8 @@ function buildOrder(timerWins: boolean): SimStep[] {
     'drain-tick',
     { vi: 'Dọn hàng nextTick trước', en: 'Drain nextTick first' },
     {
-      vi: 'Hàng `nextTick` được dọn trước tiên. Callback được đẩy lên ngăn xếp, chạy, in ra `[3]`, rồi rời đi.',
-      en: 'The `nextTick` queue goes first. Its callback is pushed onto the stack, runs, prints `[3]`, and leaves.',
+      vi: 'Trong ví dụ CommonJS này, hàng `nextTick` được dọn trước tiên. Callback được đẩy lên ngăn xếp, chạy, in ra `[3]`, rồi rời đi.',
+      en: 'In this CommonJS example the `nextTick` queue goes first. Its callback is pushed onto the stack, runs, prints `[3]`, and leaves.',
     },
     1800,
     [
@@ -314,12 +314,12 @@ function buildOrder(timerWins: boolean): SimStep[] {
     { vi: 'Vòng lặp bắt đầu quay — pha 1: timers', en: 'The loop starts turning — phase 1: timers' },
     timerWins
       ? {
-          vi: 'Tới pha timers, hạn 0ms ĐÃ trôi qua (quá trình khởi động tốn nhiều hơn 0ms), nên callback chạy ngay trong vòng đầu tiên: `[5]` in ra trước `[6]`.',
-          en: 'Reaching timers, the 0ms deadline has ALREADY passed (start-up took longer than 0ms), so the callback fires on this very first turn: `[5]` prints before `[6]`.',
+          vi: 'Tới pha timers, hạn 1ms ĐÃ trôi qua (khởi động tốn hơn 1ms), nên callback chạy ngay ở lượt timers đầu tiên: `[5]` in ra trước `[6]`. Ghi chú phiên bản: từ libuv 1.45 (Node 20), mỗi vòng chạy timers SAU pha poll; để tương thích, libuv vẫn chạy timers MỘT lần trước khi vào vòng lặp — chính là lượt đang vẽ ở đây (tài liệu Node “The Node.js Event Loop”).',
+          en: 'Reaching timers, the 1ms deadline has ALREADY passed (start-up took longer than 1ms), so the callback fires on this first timers pass: `[5]` prints before `[6]`. Version note: since libuv 1.45 (Node 20) each iteration runs timers AFTER the poll phase; for compatibility libuv still runs timers ONCE before entering the loop — the pass drawn here (Node docs “The Node.js Event Loop”).',
         }
       : {
-          vi: 'Tới pha timers, hạn 0ms CHƯA kịp trôi qua — quá trình khởi động lần này nhanh hơn một chút. Callback ở lại hàng, vòng lặp đi tiếp.',
-          en: 'Reaching timers, the 0ms deadline has NOT elapsed yet — this start-up happened to be a hair faster. The callback stays queued and the loop moves on.',
+          vi: 'Tới lượt timers, hạn 1ms CHƯA kịp trôi qua — lần khởi động này nhanh hơn một chút. Callback ở lại hàng, vòng lặp đi tiếp. (Từ Node 20/libuv 1.45 đây là lượt timers chạy một lần trước khi vào vòng lặp.)',
+          en: 'At the timers pass, the 1ms deadline has NOT elapsed yet — this start-up happened to be a hair faster. The callback stays queued and the loop moves on. (Since Node 20/libuv 1.45 this is the one timers pass run before entering the loop.)',
         },
     2000,
     timerWins
@@ -365,8 +365,8 @@ function buildOrder(timerWins: boolean): SimStep[] {
     'poll',
     { vi: 'Pha 4 — poll, trái tim của vòng lặp', en: 'Phase 4 — poll, the heart of the loop' },
     {
-      vi: 'Đây là nơi callback của I/O (đọc file, truy vấn CSDL, request mạng) được chạy. Và khi không còn gì để làm, đây cũng chính là nơi tiến trình NẰM NGỦ chờ việc — không đốt CPU.',
-      en: 'This is where I/O callbacks run — file reads, database queries, network requests. And when there is nothing to do, this is exactly where the process SLEEPS waiting for work, burning no CPU.',
+      vi: 'Đây là nơi phần lớn callback I/O (đọc file xong, socket có dữ liệu…) được chạy. Khi không còn việc sẵn sàng, tiến trình CHỜ ở đây (do hệ điều hành đánh thức, không đốt CPU) — nhưng chỉ chờ tối đa tới hạn timer gần nhất, và không chờ nếu đã có setImmediate.',
+      en: 'This is where most I/O callbacks run (file read finished, socket has data…). When nothing is ready, the process WAITS here (woken by the OS, burning no CPU) — but only until the nearest timer is due, and not at all if a setImmediate is pending.',
     },
     2000,
     [phase('poll')],
@@ -411,8 +411,8 @@ function buildOrder(timerWins: boolean): SimStep[] {
       'turn-2',
       { vi: 'Vòng thứ hai — giờ timer mới tới hạn', en: 'Second turn — now the timer is due' },
       {
-        vi: 'Vòng lặp quay lại pha timers. Lần này 0ms đã trôi qua từ lâu, callback chạy và in `[5]` — SAU `[6]`. Cùng một đoạn mã, thứ tự ngược lại với lần chạy trước.',
-        en: 'The loop comes back round to timers. This time 0ms has long since passed, so the callback runs and prints `[5]` — AFTER `[6]`. Same code, opposite order to the previous run.',
+        vi: 'Hạn 1ms giờ đã trôi qua, callback chạy và in `[5]` — SAU `[6]`. Cùng một đoạn mã, thứ tự ngược với lần chạy trước. (Hình vẽ theo mô hình sáu pha của tài liệu, timers ở đầu vòng sau; từ Node 20/libuv 1.45 lượt timers này chạy ngay sau poll/check của chính vòng đó — thứ tự in ra không đổi.)',
+        en: 'The 1ms deadline has now passed, so the callback runs and prints `[5]` — AFTER `[6]`. Same code, opposite order to the previous run. (The drawing follows the docs’ six-phase model with timers at the start of the next turn; since Node 20/libuv 1.45 this timers pass runs right after poll/check of the same iteration — the printed order is unchanged.)',
       },
       2100,
       [phase('timers'), { p: 'loop', op: 'shift', lane: 'timers' }, out('[5] timeout 0')],
@@ -425,8 +425,8 @@ function buildOrder(timerWins: boolean): SimStep[] {
     { vi: 'Không còn việc — tiến trình thoát', en: 'Nothing left — the process exits' },
     timerWins
       ? {
-          vi: 'Thứ tự lần này: 1 · 2 · 3 · 4 · 5 · 6. Nhưng hãy đổi tuỳ chọn "Lần chạy này" và chạy lại: `[6]` sẽ ra trước `[5]`. Cả hai đều ĐÚNG — `setTimeout(0)` nghĩa là "sau ít nhất 0ms", còn khởi động nhanh hay chậm là chuyện của vài micro giây may rủi.',
-          en: 'This run: 1 · 2 · 3 · 4 · 5 · 6. Now flip the "this run" option and watch `[6]` come out before `[5]`. Both are CORRECT — `setTimeout(0)` means "after at least 0ms", and whether start-up beat that deadline is a matter of a few microseconds of luck.',
+          vi: 'Thứ tự lần này: 1 · 2 · 3 · 4 · 5 · 6. Nhưng hãy đổi tuỳ chọn "Lần chạy này" và chạy lại: `[6]` sẽ ra trước `[5]`. Cả hai đều ĐÚNG — `setTimeout(0)` nghĩa là “sau ít nhất 1ms”, còn khởi động nhanh hay chậm là chuyện của vài micro giây may rủi.',
+          en: 'This run: 1 · 2 · 3 · 4 · 5 · 6. Now flip the "this run" option and watch `[6]` come out before `[5]`. Both are CORRECT — `setTimeout(0)` means “after at least 1ms”, and whether start-up beat that deadline is a matter of a few microseconds of luck.',
         }
       : {
           vi: 'Thứ tự lần này: 1 · 2 · 3 · 4 · 6 · 5. Đổi tuỳ chọn "Lần chạy này" thì `[5]` lại ra trước. Cả hai đều ĐÚNG: ở mã chính, `setTimeout(0)` so với `setImmediate` là cuộc đua không ai bảo đảm được. Chỉ BÊN TRONG một callback I/O thì thứ tự mới cố định — chọn kịch bản "Bên trong I/O" để thấy.',
@@ -513,7 +513,7 @@ function buildIo(): SimStep[] {
     2000,
     [
       { p: 'code', op: 'lines', value: [6, 7] },
-      { p: 'loop', op: 'push', lane: 'timers', item: { id: 'q_timer', label: '[3] timeout 0', sub: '≥ 0ms', tone: 'warn' } },
+      { p: 'loop', op: 'push', lane: 'timers', item: { id: 'q_timer', label: '[3] timeout 0', sub: '0 → 1ms', tone: 'warn' } },
       { p: 'loop', op: 'push', lane: 'check', item: { id: 'q_imm', label: '[2] immediate', tone: 'info' } },
     ],
     {
@@ -548,8 +548,8 @@ function buildIo(): SimStep[] {
     'timers',
     { vi: 'Timer phải chờ hết vòng, sang vòng sau', en: 'The timer waits out the turn' },
     {
-      vi: 'Pha timers nằm ở ĐẦU vòng, mà ta đang ở cuối vòng. Callback timer phải đợi close xong, vòng mới bắt đầu, rồi mới tới lượt: `[3]` in sau.',
-      en: 'The timers phase sits at the START of a turn, and we are at the end of one. The timer callback must wait for close, for a new turn to begin, and only then run: `[3]` prints last.',
+      vi: 'Trong mô hình sáu pha, timers đứng ở ĐẦU vòng còn ta đã qua đó, nên callback timer phải đợi tới lượt timers kế tiếp: `[3]` in sau. (Từ Node 20/libuv 1.45 lượt timers chạy sau poll trong cùng vòng — nhưng check vẫn tới trước, nên `[2]` trước `[3]` không đổi.)',
+      en: 'In the six-phase model timers sits at the START of the turn and we are past it, so the timer callback waits for the next timers pass: `[3]` prints after. (Since Node 20/libuv 1.45 the timers pass runs after poll within the same iteration — but check still comes first, so `[2]` before `[3]` holds.)',
     },
     2100,
     [{ p: 'stack', op: 'pop' }, phase('close')],
@@ -572,8 +572,8 @@ function buildIo(): SimStep[] {
     'verdict',
     { vi: 'Thứ tự này thì bảo đảm được', en: 'This order is guaranteed' },
     {
-      vi: 'Cùng hai dòng mã, ở mã chính thì thứ tự ngẫu nhiên, còn trong callback I/O thì cố định tuyệt đối. Không phải vì `setImmediate` "nhanh hơn", mà vì bạn đã đứng ở một vị trí xác định trong vòng lặp. Hiểu vị trí là hiểu Node.',
-      en: 'The same two lines: random order in the main module, absolutely fixed inside an I/O callback. Not because `setImmediate` is "faster", but because you are standing at a known position in the loop. Understand the position and you understand Node.',
+      vi: 'Cùng hai dòng mã: ở mã chính thì thứ tự không đoán trước được, còn khi cả hai được đăng ký bên trong một callback I/O thì setImmediate luôn chạy trước mọi timer (tài liệu Node). Không phải vì `setImmediate` “nhanh hơn”, mà vì bạn đang đứng ở một vị trí xác định trong vòng lặp. Hiểu vị trí là hiểu Node.',
+      en: 'Same two lines: in the main module the order is unpredictable, while when both are scheduled inside an I/O callback setImmediate always runs before any timer (Node docs). Not because `setImmediate` is “faster”, but because you stand at a known point in the loop. Understand the position and you understand Node.',
     },
     2400,
     [phase(null), line(0)],
@@ -594,6 +594,35 @@ export const nodejsEventLoopScenario: Scenario = {
     vi: 'Một luồng, một ngăn xếp, sáu pha và hai hàng đợi chen ngang. Xem đúng thứ tự sáu dòng in ra — và vì sao hai dòng cuối đổi chỗ được.',
     en: 'One thread, one stack, six phases and two queues that cut ahead. Watch the exact order of six printed lines — and why the last two can swap.',
   },
+  keywords: ['event loop', 'vong lap su kien', 'nexttick', 'microtask', 'promise', 'settimeout', 'setimmediate', 'libuv', 'poll', 'commonjs', 'esm'],
+  references: [
+    {
+      title: 'The Node.js Event Loop',
+      url: 'https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick',
+      kind: 'official',
+      note: {
+        vi: 'Sáu pha, nextTick, setImmediate vs setTimeout; ghi chú libuv 1.45 (Node 20): timers chạy sau poll, vẫn chạy một lần trước khi vào vòng.',
+        en: 'The phases, nextTick, setImmediate vs setTimeout; libuv 1.45 (Node 20) note: timers run after poll, still once before entering the loop.',
+      },
+    },
+    {
+      title: 'Node.js API — Timers (setTimeout)',
+      url: 'https://nodejs.org/api/timers.html',
+      kind: 'official',
+      note: { vi: 'delay nhỏ hơn 1 hoặc NaN được đặt thành 1 (Node v26 docs).', en: 'A delay below 1 or NaN is set to 1 (Node v26 docs).' },
+    },
+    {
+      title: 'Node.js API — process.nextTick() vs queueMicrotask()',
+      url: 'https://nodejs.org/api/process.html#when-to-use-queuemicrotask-vs-processnexttick',
+      kind: 'official',
+      note: { vi: 'Thứ tự nextTick/microtask khác nhau giữa CommonJS và ESM.', en: 'nextTick/microtask ordering differs between CommonJS and ESM.' },
+    },
+    {
+      title: 'Don’t Block the Event Loop (or the Worker Pool)',
+      url: 'https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop',
+      kind: 'learn',
+    },
+  ],
   icon: RotateCw,
   accent: '#34d399',
   group: 'nodejs',
@@ -638,7 +667,7 @@ export const nodejsEventLoopScenario: Scenario = {
           label: 'timeout thắng',
           fullLabel: '[5] timeout ra trước [6] immediate',
           color: '#f59e0b',
-          hint: { vi: 'khởi động lâu hơn 0ms', en: 'start-up took longer than 0ms' },
+          hint: { vi: 'khởi động lâu hơn 1ms', en: 'start-up took longer than 1ms' },
         },
         {
           value: 'immediate',

@@ -109,6 +109,17 @@ export const restApiScenario: Scenario = {
     slug: 'nodejs-6-1-tai-nguyen-phuong-thuc',
     title: { vi: 'Tài nguyên, phương thức, và REST thật sự là gì', en: 'Resources, methods, and what REST actually is' },
   },
+  keywords: ['rest', 'http', 'cors', 'preflight', 'options', 'jwt', 'etag', '304', '204', '201', 'nginx', 'x-forwarded-for', 'cache-control', 'prisma', 'tanstack query'],
+  references: [
+    { title: 'RFC 9110 — HTTP Semantics (GET §9.3.1, Content-Length §8.6, 201 §15.3.2)', url: 'https://www.rfc-editor.org/rfc/rfc9110.html', kind: 'official' },
+    { title: 'RFC 9111 — HTTP Caching (Authorization §3.5, private §5.2.2.7, public §5.2.2.9)', url: 'https://www.rfc-editor.org/rfc/rfc9111.html', kind: 'official' },
+    { title: 'MDN — Cross-Origin Resource Sharing (CORS)', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS', kind: 'learn' },
+    { title: 'Fetch Standard — CORS protocol, CORS-safelisted request header', url: 'https://fetch.spec.whatwg.org/#http-cors-protocol', kind: 'official' },
+    { title: 'RFC 8725 — JSON Web Token Best Current Practices', url: 'https://www.rfc-editor.org/rfc/rfc8725.html', kind: 'official' },
+    { title: 'nginx — ngx_http_proxy_module (proxy_read_timeout, X-Forwarded-For)', url: 'https://nginx.org/en/docs/http/ngx_http_proxy_module.html', kind: 'official' },
+    { title: 'PostgreSQL 19 docs — §28.1 Reliability (WAL, fsync)', url: 'https://www.postgresql.org/docs/current/wal-reliability.html', kind: 'official' },
+    { title: 'TanStack Query — Invalidations from Mutations', url: 'https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations', kind: 'learn' },
+  ],
   nodes,
   edges,
   options: [
@@ -138,9 +149,20 @@ export const restApiScenario: Scenario = {
         group: STATUS_TYPE_LABELS[s.type],
       })),
     },
+    {
+      id: 'origin',
+      label: { vi: 'Trang gọi API từ đâu', en: 'Where the calling page lives' },
+      defaultValue: 'same',
+      choices: [
+        { value: 'same', label: 'Same-origin', color: '#10b981', hint: { vi: 'cuongthai.com gọi cuongthai.com/api — không CORS, không preflight', en: 'cuongthai.com calls cuongthai.com/api — no CORS, no preflight' } },
+        { value: 'cross', label: 'Cross-origin', color: '#f59e0b', hint: { vi: 'localhost:3000 gọi cuongthai.com — có preflight OPTIONS (Authorization)', en: 'localhost:3000 calls cuongthai.com — preflight OPTIONS (Authorization)' } },
+      ],
+    },
   ],
 
-  build({ method = 'GET', status = '200' }) {
+  build({ method = 'GET', status = '200', origin = 'same' }) {
+    const cross = origin === 'cross';
+    const pageOrigin = cross ? 'http://localhost:3000' : 'https://cuongthai.com';
     const code = Number(status);
     // `stage` nói mã này phát sinh ở CHẶNG nào — đây là thứ khiến hoạt cảnh
     // trung thực: 429 chết ngay ở Nginx, 409 phải đi tới tận CSDL mới lộ ra.
@@ -159,7 +181,7 @@ export const restApiScenario: Scenario = {
       Host: 'cuongthai.com',
       Authorization: 'Bearer eyJhbGciOiJIUzI1NiIs…',
       ...(body ? { 'Content-Type': 'application/json' } : {}),
-      ...(method !== 'GET' ? { Origin: 'https://cuongthai.com' } : {}),
+      ...(cross || method !== 'GET' ? { Origin: pageOrigin } : {}),
       'Accept-Encoding': 'gzip, br',
     };
     const headerNames = Object.keys(reqHeaders)
@@ -175,13 +197,79 @@ export const restApiScenario: Scenario = {
       latencyMs: 38,
       title: { vi: 'Phân giải DNS + bắt tay TLS', en: 'DNS lookup + TLS handshake' },
       detail: {
-        vi: 'Trước khi byte dữ liệu đầu tiên rời máy, trình duyệt phải biết IP của cuongthai.com (DNS) rồi thoả thuận khoá mã hoá (TLS 1.3). Với keep-alive, chi phí này chỉ trả MỘT lần cho nhiều request sau đó — đây là lý do HTTP/2 và connection pooling quan trọng.',
-        en: 'Before a single byte leaves the machine the browser resolves cuongthai.com to an IP (DNS) and negotiates encryption keys (TLS 1.3). With keep-alive this cost is paid once and amortised across later requests — exactly why HTTP/2 and connection pooling matter.',
+        vi: 'Giả định của hoạt cảnh: đây là request ĐẦU TIÊN tới tên miền nên phải phân giải DNS (tên → IP) rồi bắt tay TLS 1.3 (thêm khoảng 1 vòng khứ hồi sau khi TCP đã mở). Con số 12ms/26ms trong nhật ký là minh hoạ. Với kết nối được giữ lại (keep-alive, HTTP/2 dùng chung một kết nối) hay DNS đã có trong bộ đệm, các request sau bỏ qua phần lớn chi phí này.',
+        en: 'Animation assumption: this is the FIRST request to the domain, so it must resolve DNS (name → IP) and then do a TLS 1.3 handshake (about one extra round trip after TCP is open). The 12ms/26ms in the log are illustrative. With a reused connection (keep-alive, HTTP/2 sharing one connection) or a cached DNS answer, later requests skip most of this cost.',
       },
       nodeStates: { client: 'processing' },
       sfx: 'blip',
       log: { vi: 'DNS 12ms · TLS 1.3 handshake 26ms · reuse=false', en: 'DNS 12ms · TLS 1.3 handshake 26ms · reuse=false' },
     });
+
+    /* ── 1b. Preflight (chỉ khi khác origin) ─────────────────────
+       Header Authorization không thuộc danh sách CORS-safelisted ⇒ MỌI
+       method ở đây đều cần preflight khi khác origin, kể cả GET. Hình vẽ
+       gộp chặng Nginx → Node: OPTIONS được proxy vào middleware CORS. */
+    if (cross) {
+      const acrh = ['authorization', ...(body ? ['content-type'] : [])].join(', ');
+      steps.push({
+        id: 'preflight-out',
+        edge: 'e_client_lb',
+        kind: 'INTERNAL',
+        duration: 1100,
+        latencyMs: 24,
+        packetLabel: 'OPTIONS (preflight)',
+        title: { vi: 'Trình duyệt hỏi trước: preflight OPTIONS', en: 'The browser asks first: preflight OPTIONS' },
+        detail: {
+          vi: `Trang ở ${pageOrigin} muốn gọi API ở https://cuongthai.com — KHÁC origin. Request này mang header Authorization (không thuộc danh sách CORS-safelisted)${body ? ' và Content-Type: application/json' : ''}, nên trình duyệt chưa gửi ${method} vội mà gửi một OPTIONS trước, hỏi “method ${method} với các header này có được phép không?”. Mã JavaScript không tự viết request này; trình duyệt làm thay.`,
+          en: `The page at ${pageOrigin} wants to call the API at https://cuongthai.com — a DIFFERENT origin. The request carries an Authorization header (not CORS-safelisted)${body ? ' and Content-Type: application/json' : ''}, so the browser holds back the ${method} and first sends an OPTIONS asking “is ${method} with these headers allowed?”. Your JavaScript does not write this request; the browser does.`,
+        },
+        headers: { Origin: pageOrigin, 'Access-Control-Request-Method': method, 'Access-Control-Request-Headers': acrh },
+        nodeStates: { client: 'active', lb: 'waiting' },
+        sfx: 'swoosh',
+        log: { vi: `→ OPTIONS ${route} (preflight)`, en: `→ OPTIONS ${route} (preflight)` },
+      });
+      steps.push({
+        id: 'preflight-mw',
+        at: 'mw',
+        kind: 'INTERNAL',
+        duration: 1100,
+        latencyMs: 2,
+        status: 204,
+        title: { vi: 'Middleware CORS trả lời preflight', en: 'The CORS middleware answers the preflight' },
+        detail: {
+          vi: `Nginx chuyển OPTIONS vào Node (hình gộp chặng này), middleware CORS so Origin với danh sách cho phép rồi trả 204 kèm các header Access-Control-Allow-*. Preflight KHÔNG mang token và không chạy tới handler hay CSDL. Nếu Origin không nằm trong danh sách, phản hồi thiếu các header đó ⇒ trình duyệt dừng luôn, ${method} thật không bao giờ được gửi.`,
+          en: `Nginx forwards the OPTIONS into Node (the drawing merges that hop); the CORS middleware checks the Origin against its allow-list and answers 204 with Access-Control-Allow-* headers. The preflight carries no token and never reaches the handler or database. If the Origin is not allowed, those headers are missing ⇒ the browser stops and the real ${method} is never sent.`,
+        },
+        headers: {
+          'Access-Control-Allow-Origin': pageOrigin,
+          'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE',
+          'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+          'Access-Control-Allow-Credentials': 'true',
+          'Access-Control-Max-Age': '600',
+          Vary: 'Origin',
+        },
+        nodeStates: { client: 'waiting', lb: 'active', mw: 'processing' },
+        sfx: 'click',
+      });
+      steps.push({
+        id: 'preflight-back',
+        edge: 'e_client_lb',
+        reverse: true,
+        kind: 'INTERNAL',
+        duration: 1000,
+        latencyMs: 22,
+        status: 204,
+        packetLabel: '204 preflight OK',
+        title: { vi: 'Preflight được chấp nhận — giờ mới gửi request thật', en: 'Preflight accepted — only now is the real request sent' },
+        detail: {
+          vi: 'Trình duyệt ghi nhớ kết quả trong Access-Control-Max-Age giây (ở đây 600; mỗi trình duyệt còn có trần riêng). Trong khoảng đó, request cùng kiểu tới cùng URL không cần preflight lại — vì thế trong DevTools đôi khi bạn thấy OPTIONS, đôi khi không. Cùng origin thì không có bước này.',
+          en: 'The browser caches the result for Access-Control-Max-Age seconds (600 here; each browser also has its own cap). Within that window a request of the same kind to the same URL skips the preflight — which is why DevTools sometimes shows an OPTIONS and sometimes not. Same-origin requests never have this step.',
+        },
+        nodeStates: { mw: 'idle', lb: 'idle', client: 'processing' },
+        sfx: 'ping',
+        log: { vi: '← 204 preflight · cache 600s', en: '← 204 preflight · cache 600s' },
+      });
+    }
 
     /* ── 2. Request rời client ────────────────────────────────── */
     steps.push({
@@ -193,8 +281,8 @@ export const restApiScenario: Scenario = {
       packetLabel: `${method} ${route.replace('/api/v1', '')}`,
       title: { vi: `Gửi ${method} ${route}`, en: `Send ${method} ${route}` },
       detail: {
-        vi: `Gói tin rời trình duyệt gồm dòng lệnh "${method} ${requestTarget} HTTP/1.1", các header (${headerNames}) và${body ? ' thân JSON' : ` KHÔNG kèm thân. RFC 9110 không cấm thân trong ${method}, nhưng nói nó "không có ngữ nghĩa chung" và không được đổi ý nghĩa request; nhiều server/proxy bỏ qua hoặc từ chối. Vì thế REST đặt tham số trên URL${method === 'GET' ? ' (query string — xem Bảng soi)' : ' (/posts/42)'}`}. Toàn bộ được mã hoá trong TLS: người ngồi cùng Wi-Fi thấy IP và tên miền, không thấy đường dẫn, header hay nội dung.`,
-        en: `The packet leaving the browser carries the request line "${method} ${requestTarget} HTTP/1.1", headers (${headerNames}) and${body ? ' a JSON body' : ` NO body. RFC 9110 does not forbid content in a ${method}, but says it has "no generally defined semantics" and cannot change the request's meaning; many servers and proxies ignore or reject it. That is why REST puts parameters in the URL${method === 'GET' ? ' (the query string — see the Inspector)' : ' (/posts/42)'}`}. All of it sits inside the TLS tunnel: someone on the same Wi-Fi sees the IP and hostname, never the path, headers or content.`,
+        vi: `Gói tin rời trình duyệt gồm dòng lệnh "${method} ${requestTarget} HTTP/1.1", các header (${headerNames}) và${body ? ' thân JSON' : ` KHÔNG kèm thân. RFC 9110 không cấm thân trong ${method}, nhưng nói nó "không có ngữ nghĩa chung" và không được đổi ý nghĩa request; nhiều server/proxy bỏ qua hoặc từ chối. Vì thế REST đặt tham số trên URL${method === 'GET' ? ' (query string — xem Bảng soi)' : ' (/posts/42)'}`}. Toàn bộ nằm trong TLS: người ngồi cùng Wi-Fi vẫn thấy METADATA — IP đích, kích thước và thời điểm gói, thường cả tên miền (qua truy vấn DNS hoặc trường SNI, trừ khi dùng DNS mã hoá/ECH) — nhưng không thấy đường dẫn, header hay nội dung. Sau điểm kết thúc TLS (ở đây là Nginx) dữ liệu lại ở dạng rõ.`,
+        en: `The packet leaving the browser carries the request line "${method} ${requestTarget} HTTP/1.1", headers (${headerNames}) and${body ? ' a JSON body' : ` NO body. RFC 9110 does not forbid content in a ${method}, but says it has "no generally defined semantics" and cannot change the request's meaning; many servers and proxies ignore or reject it. That is why REST puts parameters in the URL${method === 'GET' ? ' (the query string — see the Inspector)' : ' (/posts/42)'}`}. All of it sits inside TLS: someone on the same Wi-Fi still sees METADATA — the destination IP, packet sizes and timing, usually the hostname too (via the DNS query or the SNI field, unless encrypted DNS/ECH is used) — but not the path, headers or content. After the TLS termination point (Nginx here) the data is in the clear again.`,
       },
       headers: reqHeaders,
       query: reqQuery,
@@ -228,8 +316,8 @@ export const restApiScenario: Scenario = {
           sfx: 'error',
           log: { vi: 'limiting requests, excess: 12 by zone "api" · client: 113.161.44.9', en: 'limiting requests, excess: 12 by zone "api" · client: 113.161.44.9' },
           teachingNote: {
-            vi: 'Khoá đếm phải lấy phần tử CUỐI của X-Forwarded-For (do proxy tin cậy ghi). Lấy phần tử đầu là kẻ tấn công tự bịa IP và lách qua — dự án này đã dính đúng lỗi đó.',
-            en: 'Key the counter on the LAST X-Forwarded-For entry, the one your trusted proxy wrote. Keying on the first lets an attacker spoof an IP and walk straight through — this project once shipped exactly that bug.',
+            vi: 'Khoá đếm phải dựa trên địa chỉ do proxy TIN CẬY ghi: tại chính Nginx là $remote_addr; ở tầng sau, X-Forwarded-For là một CHUỖI nhiều IP và chỉ phần do proxy tin cậy nối vào mới đáng tin — với một tầng proxy là phần tử CUỐI, nhiều tầng thì đếm từ phải theo số proxy tin cậy. Lấy phần tử ĐẦU là kẻ tấn công tự bịa IP và lách qua — dự án này đã dính đúng lỗi đó.',
+            en: 'Key the counter on an address written by a TRUSTED proxy: at Nginx itself that is $remote_addr; further back, X-Forwarded-For is a LIST of IPs and only the part appended by trusted proxies is reliable — with one proxy tier that is the LAST entry, with several you count from the right by the number of trusted proxies. Keying on the FIRST entry lets an attacker spoof an IP and walk straight through — this project once shipped exactly that bug.',
           },
         });
       } else if (code === 502) {
@@ -242,8 +330,8 @@ export const restApiScenario: Scenario = {
           status: 502,
           title: { vi: 'Không kết nối được upstream — 502', en: 'Cannot reach the upstream — 502' },
           detail: {
-            vi: 'Nginx gõ cửa backend:5000 và nhận Connection refused. Container backend đã chết, đang khởi động lại, hoặc vừa bị đổi trong lúc deploy. Điểm nhận dạng: 502 xuất hiện GẦN NHƯ TỨC THÌ (vài mili giây) — nếu lỗi trả về nhanh, đó là 502 chứ không phải quá tải.',
-            en: 'Nginx knocks on backend:5000 and gets Connection refused. The backend container is dead, restarting, or was just swapped mid-deploy. The telltale sign: a 502 comes back ALMOST INSTANTLY (milliseconds) — a fast failure means 502, not overload.',
+            vi: 'Nginx gõ cửa backend:5000 và nhận Connection refused: tiến trình backend không lắng nghe (container chết, đang khởi động lại, hoặc vừa bị thay trong lúc deploy). Lỗi kiểu này thường về NHANH (vài mili giây) — nhưng tốc độ không đủ để chẩn đoán: 502 còn xảy ra khi upstream đóng kết nối giữa chừng hay trả phản hồi hỏng, còn 504 là proxy hết thời gian chờ (proxy_read_timeout…). Xem log của Nginx để biết đúng nguyên nhân.',
+            en: 'Nginx knocks on backend:5000 and gets Connection refused: the backend process is not listening (container dead, restarting, or swapped mid-deploy). This kind of failure usually comes back FAST (milliseconds) — but speed alone is not a diagnosis: a 502 also happens when the upstream closes mid-response or sends an invalid one, while a 504 is the proxy timing out (proxy_read_timeout…). Read the Nginx log for the actual cause.',
           },
           payload: ERROR_BODIES[502],
           nodeStates: { lb: 'error', api: 'error' },
@@ -264,8 +352,8 @@ export const restApiScenario: Scenario = {
           status: 504,
           title: { vi: 'Upstream quá chậm — Nginx bỏ cuộc sau 60 giây', en: 'Upstream too slow — Nginx gives up after 60s' },
           detail: {
-            vi: 'Khác 502 ở chỗ: backend VẪN SỐNG và VẪN ĐANG LÀM. Nginx chỉ hết kiên nhẫn và cắt kết nối. Đây là điều nguy hiểm nhất của 504 — client nhận lỗi và thường sẽ thử lại, trong khi lần chạy đầu vẫn đang xử lý ở phía sau. Với thao tác trừ tiền thì đó là trừ hai lần. Muốn an toàn thì thao tác phải bất biến khi lặp.',
-            en: 'Unlike a 502, the backend is ALIVE and STILL WORKING. Nginx merely ran out of patience and cut the connection. That is what makes 504 dangerous — the client sees an error and usually retries while the first attempt is still running behind the scenes. On a payment operation that is a double charge. The only safe answer is idempotency.',
+            vi: 'Khác 502 ở chỗ: backend VẪN SỐNG và VẪN ĐANG LÀM. Nginx chỉ hết kiên nhẫn và cắt kết nối. Đây là điều nguy hiểm nhất của 504 — client nhận lỗi và thường sẽ thử lại, trong khi lần chạy đầu vẫn đang xử lý ở phía sau. Với thao tác trừ tiền, thử lại mù quáng có thể thành trừ hai lần. Cách an toàn: thiết kế thao tác idempotent (ví dụ Idempotency-Key) và đặt timeout của proxy phù hợp với thời gian xử lý thật (proxy_read_timeout của Nginx mặc định 60 giây).',
+            en: 'Unlike a 502, the backend is ALIVE and STILL WORKING. Nginx merely ran out of patience and cut the connection. That is what makes 504 dangerous — the client sees an error and usually retries while the first attempt is still running behind the scenes. On a payment, a blind retry can become a double charge. The safe answer: make the operation idempotent (e.g. an Idempotency-Key) and set the proxy timeout to match real processing time (Nginx proxy_read_timeout defaults to 60 seconds).',
           },
           payload: ERROR_BODIES[504],
           nodeStates: { lb: 'error', api: 'processing' },
@@ -308,8 +396,8 @@ export const restApiScenario: Scenario = {
       latencyMs: 3,
       title: { vi: 'Nginx gỡ TLS và chọn upstream', en: 'Nginx terminates TLS and picks an upstream' },
       detail: {
-        vi: 'Nginx giải mã TLS, thêm header X-Forwarded-For (IP thật của khách) rồi proxy_pass sang container Node đang lắng nghe cổng nội bộ. Đây cũng là nơi áp rate limit và chặn body quá lớn (client_max_body_size) — chặn từ đây rẻ hơn để Node phải xử lý.',
-        en: 'Nginx decrypts TLS, appends X-Forwarded-For (the real client IP), then proxy_passes to the Node container on an internal port. It is also where rate limiting and client_max_body_size live — rejecting here is far cheaper than making Node do it.',
+        vi: 'Nginx kết thúc TLS (giải mã), NỐI địa chỉ khách vào header X-Forwarded-For (header này có thể đã chứa sẵn một chuỗi IP do client hay proxy trước ghi — chỉ phần do proxy tin cậy thêm mới đáng tin), rồi proxy_pass sang container Node ở cổng nội bộ. Đây cũng là nơi hợp lý để áp rate limit và chặn body quá lớn (client_max_body_size) — chặn ở đây rẻ hơn để Node phải xử lý.',
+        en: 'Nginx terminates TLS (decrypts), APPENDS the client address to X-Forwarded-For (the header may already carry a list of IPs written by the client or earlier proxies — only what trusted proxies appended is reliable), then proxy_passes to the Node container on an internal port. It is also a sensible place for rate limiting and client_max_body_size — rejecting here is cheaper than making Node do it.',
       },
       headers: { 'X-Forwarded-For': '113.161.44.9', 'X-Forwarded-Proto': 'https', 'X-Request-Id': 'req_8f21ac' },
       nodeStates: { client: 'idle', lb: 'processing' },
@@ -330,8 +418,8 @@ export const restApiScenario: Scenario = {
       packetLabel: 'proxy_pass',
       title: { vi: 'Chuyển tiếp vào tiến trình Node', en: 'Forward into the Node process' },
       detail: {
-        vi: 'Chặng này đi qua mạng nội bộ Docker nên gần như không tốn thời gian (<1ms). Nếu bạn thấy độ trễ ở đây tăng vọt, thủ phạm thường là upstream đã hết worker chứ không phải mạng.',
-        en: 'This hop rides the internal Docker network, so it costs well under a millisecond. If latency spikes here the culprit is usually an exhausted upstream worker pool, not the network.',
+        vi: 'Chặng này đi qua mạng nội bộ Docker trên cùng máy nên thường rất nhanh (<1ms là con số minh hoạ). Nếu độ trễ ở đây tăng vọt, nguyên nhân có thể là upstream đang bận/hết kết nối rảnh, CPU quá tải, hay cấu hình mạng — cần đo, không có một chẩn đoán duy nhất.',
+        en: 'This hop rides the internal Docker network on the same host, so it is usually very fast (<1ms is illustrative). If latency spikes here the cause may be a busy upstream with no free connections, CPU saturation or network configuration — measure it; there is no single diagnosis.',
       },
       nodeStates: { lb: 'active', api: 'processing' },
       sfx: 'swoosh',
@@ -360,11 +448,17 @@ export const restApiScenario: Scenario = {
       latencyMs: 1,
       title: { vi: 'CORS — kiểm tra Origin', en: 'CORS — check the Origin' },
       detail: {
-        vi: 'CORS là quy tắc của TRÌNH DUYỆT, không phải của server. Server chỉ trả về header Access-Control-Allow-Origin; trình duyệt mới là bên quyết định có cho JavaScript đọc phản hồi hay không. Ở hoạt cảnh này trang và API CÙNG origin (https://cuongthai.com) nên trình duyệt không áp CORS và KHÔNG gửi preflight — middleware chạy nhưng chỉ có tác dụng khi một trang ở origin KHÁC gọi sang (vd. localhost:3000 lúc dev). Khi đó, nếu request không "đơn giản" — method PUT/DELETE, header Authorization (không thuộc danh sách safelisted) hay Content-Type: application/json — trình duyệt gửi preflight OPTIONS (kèm Origin, Access-Control-Request-Method, Access-Control-Request-Headers) TRƯỚC cả bước 2 (Gửi …); hình động không vẽ vòng đó. Preflight bị từ chối thì request thật không bao giờ được gửi.',
-        en: 'CORS is a BROWSER rule, not a server rule. The server merely returns Access-Control-Allow-Origin; the browser decides whether JavaScript may read the response. In this animation the page and the API share ONE origin (https://cuongthai.com), so the browser applies no CORS and sends NO preflight — the middleware runs but only matters when a page on ANOTHER origin calls in (e.g. localhost:3000 in dev). Then, if the request is not "simple" — a PUT/DELETE method, an Authorization header (not CORS-safelisted) or Content-Type: application/json — the browser sends a preflight OPTIONS (with Origin, Access-Control-Request-Method, Access-Control-Request-Headers) BEFORE step 2 (Send …); the animation does not draw that round trip. If the preflight is refused, the real request is never sent.',
+        vi: cross
+          ? 'CORS là quy tắc của TRÌNH DUYỆT, không phải của server: server chỉ trả header Access-Control-Allow-*, trình duyệt quyết định có cho JavaScript đọc phản hồi hay không. Preflight đã qua ở đầu luồng; với request thật, middleware CORS vẫn gắn lại Access-Control-Allow-Origin: http://localhost:3000 (và Allow-Credentials) vào phản hồi — thiếu nó thì server vẫn xử lý xong, nhưng trình duyệt chặn không cho mã của bạn đọc kết quả.'
+          : 'CORS là quy tắc của TRÌNH DUYỆT, không phải của server. Server chỉ trả về header Access-Control-Allow-Origin; trình duyệt mới là bên quyết định có cho JavaScript đọc phản hồi hay không. Ở hoạt cảnh này trang và API CÙNG origin (https://cuongthai.com) nên trình duyệt không áp CORS và KHÔNG gửi preflight — middleware chạy nhưng chỉ có tác dụng khi một trang ở origin KHÁC gọi sang (vd. localhost:3000 lúc dev). Khi đó, nếu request không "đơn giản" — method PUT/DELETE, header Authorization (không thuộc danh sách safelisted) hay Content-Type: application/json — trình duyệt gửi preflight OPTIONS (kèm Origin, Access-Control-Request-Method, Access-Control-Request-Headers) TRƯỚC cả bước 2 (Gửi …); hình động không vẽ vòng đó. Preflight bị từ chối thì request thật không bao giờ được gửi.',
+        en: cross
+          ? 'CORS is a BROWSER rule, not a server rule: the server merely returns Access-Control-Allow-* headers, the browser decides whether JavaScript may read the response. The preflight passed at the start of the flow; on the real request the CORS middleware still adds Access-Control-Allow-Origin: http://localhost:3000 (and Allow-Credentials) to the response — without it the server still finishes the work, but the browser stops your code from reading the result.'
+          : 'CORS is a BROWSER rule, not a server rule. The server merely returns Access-Control-Allow-Origin; the browser decides whether JavaScript may read the response. In this animation the page and the API share ONE origin (https://cuongthai.com), so the browser applies no CORS and sends NO preflight — the middleware runs but only matters when a page on ANOTHER origin calls in (e.g. localhost:3000 in dev). Then, if the request is not "simple" — a PUT/DELETE method, an Authorization header (not CORS-safelisted) or Content-Type: application/json — the browser sends a preflight OPTIONS (with Origin, Access-Control-Request-Method, Access-Control-Request-Headers) BEFORE step 2 (Send …); the animation does not draw that round trip. If the preflight is refused, the real request is never sent.',
       },
+      // Cùng origin: trình duyệt không áp CORS nên header này không có tác dụng;
+      // vẫn hiện để thấy middleware gắn gì. Khác origin: đây là header quyết định.
       headers: {
-        'Access-Control-Allow-Origin': 'https://cuongthai.com',
+        'Access-Control-Allow-Origin': pageOrigin,
         'Access-Control-Allow-Credentials': 'true',
         Vary: 'Origin',
       },
@@ -386,8 +480,8 @@ export const restApiScenario: Scenario = {
         status: 401,
         title: { vi: 'Xác thực THẤT BẠI — token hết hạn', en: 'Auth FAILED — token expired' },
         detail: {
-          vi: 'jwt.verify() ném lỗi TokenExpiredError: trường exp đã ở quá khứ. Dây chuyền dừng ngay tại đây — handler và cơ sở dữ liệu KHÔNG bao giờ được chạm tới. Đây chính là điều khiến 401 rẻ hơn nhiều so với 500.',
-          en: 'jwt.verify() throws TokenExpiredError: the exp claim is in the past. The chain stops right here — the handler and the database are never touched. That is exactly why a 401 is far cheaper than a 500.',
+          vi: 'jwt.verify() ném lỗi TokenExpiredError: trường exp đã ở quá khứ. Dây chuyền dừng ngay tại đây — trong ví dụ này handler và CSDL không bị chạm tới, nên lượt 401 này rẻ. Nhưng đừng suy rộng “401 luôn rẻ hơn 500”: 500 cũng có thể phát sinh rất sớm, và hệ thống kiểm phiên trong CSDL thì 401 vẫn tốn một truy vấn.',
+          en: 'jwt.verify() throws TokenExpiredError: the exp claim is in the past. The chain stops right here — in this example neither the handler nor the database is touched, so this 401 is cheap. But do not generalise to “a 401 is always cheaper than a 500”: a 500 can also happen very early, and a system that checks sessions in the database still pays a query for its 401.',
         },
         payload: ERROR_BODIES[401],
         nodeStates: { mw: 'error' },
@@ -404,8 +498,8 @@ export const restApiScenario: Scenario = {
         packetLabel: 'JWT verify',
         title: { vi: 'Xác thực JWT', en: 'Verify the JWT' },
         detail: {
-          vi: 'Middleware lấy token từ header Authorization, kiểm chữ ký bằng khoá bí mật rồi đọc payload. Không có truy vấn CSDL nào ở bước này — đó là ưu điểm lớn nhất của JWT (không trạng thái) và cũng là nhược điểm: không thể thu hồi token ngay lập tức nếu không thêm một danh sách đen.',
-          en: 'The middleware pulls the token from the Authorization header, checks the signature against the secret and reads the payload. No database round trip happens here — JWT\'s greatest strength (statelessness) and its greatest weakness: you cannot revoke a token instantly without adding a denylist.',
+          vi: 'Middleware lấy token từ header Authorization rồi XÁC MINH (không chỉ giải mã): cố định thuật toán cho phép (ví dụ chỉ HS256), dùng đúng khoá, kiểm exp/nbf và iss/aud nếu hệ thống có nhiều bên (RFC 8725). Ở bước này không có truy vấn CSDL — ưu điểm của JWT không trạng thái, và cũng là nhược điểm: chỉ kiểm chữ ký thì không thu hồi được token trước hạn. Cách bù có đánh đổi: thời hạn ngắn + refresh có kiểm CSDL, danh sách chặn theo jti, hoặc số phiên bản token lưu trong CSDL.',
+          en: 'The middleware takes the token from the Authorization header and VERIFIES it (not just decodes): pin the allowed algorithm (e.g. only HS256), use the right key, check exp/nbf and iss/aud when several parties are involved (RFC 8725). No database query here — the upside of stateless JWT, and the downside: checking only the signature cannot revoke a token before expiry. Mitigations with trade-offs: short lifetimes + a refresh that re-checks the DB, a jti denylist, or a token version stored in the DB.',
         },
         payload: { sub: 1, email: 'cuong@cuongthai.com', role: 'ADMIN', iat: 1753689600, exp: 1753776000 },
         nodeStates: { mw: 'success' },
@@ -505,10 +599,10 @@ export const restApiScenario: Scenario = {
       detail: {
         vi: body
           ? 'Zod ép kiểu và cắt bỏ mọi trường lạ trong thân request. Nguyên tắc: không bao giờ truyền thẳng req.body xuống Prisma — nếu không, một trường "role":"ADMIN" lọt vào là leo thang đặc quyền.'
-          : 'Với GET/DELETE, phần cần kiểm là tham số truy vấn và tham số đường dẫn: page phải là số dương, id phải là số nguyên. Ép kiểu ở đây giúp tầng dưới luôn nhận dữ liệu sạch.',
+          : 'Với GET/DELETE, phần cần kiểm là tham số truy vấn và tham số đường dẫn: page phải là số dương, id phải là số nguyên. Ép kiểu ở đây giúp tầng dưới nhận dữ liệu đúng kiểu theo hợp đồng — nhưng kiểm hợp lệ không thay cho truy vấn tham số hoá ở tầng CSDL hay escape khi xuất ra HTML.',
         en: body
           ? 'Zod coerces types and strips unknown fields from the body. Rule: never pass req.body straight into Prisma — one stray "role":"ADMIN" is a privilege escalation.'
-          : 'For GET/DELETE the things to validate are the query and path params: page must be a positive number, id an integer. Coercing here means every layer below receives clean data.',
+          : 'For GET/DELETE the things to validate are the query and path params: page must be a positive number, id an integer. Coercing here gives lower layers data of the contracted types — but validation does not replace parameterised queries at the database or escaping on output to HTML.',
       },
       nodeStates: { mw: 'success' },
       sfx: 'click',
@@ -540,8 +634,8 @@ export const restApiScenario: Scenario = {
         packetLabel: 'SELECT updated_at',
         title: { vi: 'So ETag của client với bản trên server', en: 'Compare the client ETag against the server' },
         detail: {
-          vi: 'Client gửi kèm If-None-Match: "a1b2c3" — đó là ETag của bản nó đang giữ trong bộ đệm. Server chỉ cần biết ETag hiện tại, nên truy vấn ở đây rất nhẹ: lấy updated_at chứ không lấy toàn bộ nội dung. Lưu ý trung thực: 304 KHÔNG miễn phí — vẫn tốn một lượt đi về và một truy vấn nhỏ. Muốn miễn phí hẳn thì phải đệm ETag ở tầng CDN.',
-          en: 'The client sends If-None-Match: "a1b2c3" — the ETag of the copy in its cache. The server only needs the current ETag, so this query is cheap: fetch updated_at, not the whole row. An honest caveat: a 304 is NOT free — it still costs a round trip and a small query. Making it genuinely free means caching the ETag at the CDN tier.',
+          vi: 'Client gửi kèm If-None-Match: “a1b2c3” — ETag của bản nó đang giữ. Server chỉ cần biết ETag hiện tại, nên truy vấn ở đây nhẹ (lấy dấu thời gian/phiên bản, không lấy toàn bộ nội dung). Với một DANH SÁCH, ETag phải phản ánh mọi thay đổi của danh sách đó (thêm/xoá/sửa phần tử, phân trang), không chỉ một dòng. 304 KHÔNG miễn phí — vẫn tốn một lượt đi về và một truy vấn nhỏ; CDN có thể trả lời thay nếu được cấu hình phù hợp.',
+          en: 'The client sends If-None-Match: “a1b2c3” — the ETag of the copy it holds. The server only needs the current ETag, so the query is light (a timestamp/version, not the full content). For a LIST, the ETag must reflect every change to that list (items added/removed/edited, pagination), not just one row. A 304 is NOT free — it still costs a round trip and a small query; a CDN can answer instead if configured for it.',
         },
         payload: { clientETag: '"a1b2c3"', serverETag: '"a1b2c3"', match: true },
         headers: { 'If-None-Match': '"a1b2c3"' },
@@ -596,8 +690,8 @@ export const restApiScenario: Scenario = {
         packetLabel: '304 Not Modified',
         title: { vi: 'Trình duyệt dùng lại bản trong bộ đệm', en: 'The browser reuses its cached copy' },
         detail: {
-          vi: 'Với JavaScript ở tầng ứng dụng, 304 gần như vô hình: fetch/axios vẫn trả về dữ liệu bình thường vì trình duyệt đã ghép bản đệm vào. Bạn chỉ thấy nó khi mở tab Network và nhìn cột Size ghi "(disk cache)".',
-          en: 'From application JavaScript a 304 is nearly invisible: fetch and axios still hand you the data, because the browser spliced in its cached copy. You only notice it in the Network tab, where Size reads "(disk cache)".',
+          vi: 'Khi trình duyệt tự gửi điều kiện (dựa trên ETag nó đã lưu), 304 gần như vô hình với JavaScript: fetch/axios nhận dữ liệu như 200 vì trình duyệt ghép bản đệm vào. (Nếu chính mã của bạn tự đặt If-None-Match thì fetch sẽ trả 304 thẳng cho bạn.) Trong tab Network, dòng này hiện trạng thái 304 với kích thước nhỏ; còn nhãn “(disk cache)”/“(memory cache)” là khi trình duyệt dùng bản đệm mà KHÔNG hỏi server (còn trong max-age).',
+          en: 'When the browser adds the condition itself (from its stored ETag), a 304 is almost invisible to JavaScript: fetch/axios receive data like a 200 because the browser merges in the cached copy. (If your own code sets If-None-Match, fetch hands you the 304 directly.) In the Network tab this row shows status 304 with a small size; the “(disk cache)”/“(memory cache)” labels mean the browser used its copy WITHOUT asking the server (still within max-age).',
         },
         nodeStates: { lb: 'idle', client: 'success' },
         sfx: 'success',
@@ -616,16 +710,16 @@ export const restApiScenario: Scenario = {
         status: 500,
         title: { vi: 'Handler ném lỗi chưa bắt', en: 'Handler throws an unhandled error' },
         detail: {
-          vi: 'Prisma không lấy được kết nối: pool đã cạn (ECONNREFUSED). Lỗi bay lên error handler toàn cục. Điều BẮT BUỘC ở đây: log kèm requestId nhưng KHÔNG trả stack trace về client — stack là bản đồ chỉ đường cho kẻ tấn công.',
-          en: 'Prisma cannot obtain a connection: the pool is exhausted (ECONNREFUSED). The error bubbles up to the global error handler. The non-negotiable rule: log it with a requestId but NEVER return the stack trace to the client — a stack trace is a map for an attacker.',
+          vi: 'Prisma không kết nối được tới PostgreSQL: ECONNREFUSED nghĩa là cổng 5432 không có tiến trình lắng nghe (CSDL chết hoặc đang khởi động lại). Đừng nhầm với pool CẠN: khi đó request phải xếp hàng rồi hết thời gian chờ lấy kết nối (Prisma báo P2024), không phải ECONNREFUSED. Lỗi bay lên error handler toàn cục. Điều BẮT BUỘC: log kèm requestId nhưng KHÔNG trả stack trace về client.',
+          en: 'Prisma cannot reach PostgreSQL: ECONNREFUSED means nothing is listening on port 5432 (the database is down or restarting). Do not confuse it with an EXHAUSTED pool: then requests queue and time out waiting for a connection (Prisma reports P2024), not ECONNREFUSED. The error bubbles up to the global error handler. MANDATORY: log it with the requestId but do NOT return the stack trace to the client.',
         },
         payload: ERROR_BODIES[500],
         nodeStates: { api: 'error', db: 'error' },
         sfx: 'error',
         log: { vi: 'ERROR req_8f21ac PrismaClientInitializationError: ECONNREFUSED 5432', en: 'ERROR req_8f21ac PrismaClientInitializationError: ECONNREFUSED 5432' },
         teachingNote: {
-          vi: '500 nghĩa là "lỗi của chúng ta", 4xx nghĩa là "lỗi của phía gọi". Phân loại đúng thì biểu đồ cảnh báo mới có ý nghĩa.',
-          en: '5xx means "our fault", 4xx means "the caller\'s fault". Classify correctly or your alerting dashboards become meaningless.',
+          vi: 'Quy ước của HTTP: 5xx là lớp lỗi “server không thực hiện được yêu cầu hợp lệ”, 4xx là “yêu cầu có vấn đề”. Đó là PHÂN LOẠI phản hồi, không tự quy trách nhiệm cho ai; phân loại đúng thì biểu đồ cảnh báo mới có ý nghĩa.',
+          en: 'HTTP convention: 5xx means “the server failed to fulfil an apparently valid request”, 4xx means “the request has a problem”. It CLASSIFIES the response rather than assigning blame; classify correctly and your alert charts become meaningful.',
         },
       });
       return finishError(steps, code, method);
@@ -655,8 +749,8 @@ export const restApiScenario: Scenario = {
       packetLabel: method === 'GET' ? 'SELECT' : method === 'POST' ? 'INSERT' : method === 'PUT' ? 'UPDATE' : 'DELETE',
       title: { vi: 'Gửi truy vấn xuống PostgreSQL', en: 'Send the query to PostgreSQL' },
       detail: {
-        vi: 'Prisma mượn một kết nối rảnh từ pool và gửi câu lệnh đã tham số hoá. Tham số hoá ($1, $2) không chỉ giúp tái dùng execution plan — nó là hàng phòng thủ chính chống SQL injection, vì dữ liệu không bao giờ được ghép chuỗi vào câu lệnh.',
-        en: 'Prisma borrows a free connection from the pool and sends the parameterised statement. Parameterisation ($1, $2) does more than enable plan reuse — it is the primary defence against SQL injection, because data is never concatenated into the statement.',
+        vi: 'Prisma mượn một kết nối rảnh từ pool và gửi câu lệnh có tham số ($1, $2). Tham số hoá tách DỮ LIỆU khỏi câu lệnh nên giá trị người dùng không thể biến thành mã SQL — hàng phòng thủ chính chống SQL injection (tên bảng/cột động thì vẫn phải lọc bằng danh sách trắng, và raw SQL ghép chuỗi vẫn nguy hiểm). Việc tái dùng execution plan thì tuỳ driver và CSDL (prepared statement), không phải lúc nào cũng có.',
+        en: 'Prisma borrows an idle connection from the pool and sends a parameterised statement ($1, $2). Parameterisation separates DATA from the statement, so user values cannot become SQL code — the main defence against SQL injection (dynamic table/column names still need an allow-list, and string-built raw SQL stays dangerous). Plan reuse depends on the driver and database (prepared statements); it is not guaranteed.',
       },
       payload: { sql: sqlFor(method), params: method === 'GET' ? [20] : [42] },
       nodeStates: { api: 'waiting', db: 'processing' },
@@ -754,12 +848,12 @@ export const restApiScenario: Scenario = {
       detail: {
         vi:
           method === 'GET'
-            ? 'Bộ tối ưu chọn Index Scan trên created_at, đọc 20 dòng rồi trả về. Nếu cột này không có chỉ mục, kế hoạch sẽ đổi sang Seq Scan và chi phí tăng tuyến tính theo kích thước bảng.'
-            : 'PostgreSQL ghi thay đổi vào Write-Ahead Log TRƯỚC, rồi mới sửa các trang dữ liệu. Nhờ trật tự đó, mất điện giữa chừng vẫn khôi phục được — đây là chữ D (Durability) trong ACID.',
+            ? 'Bộ lập kế hoạch (planner) ở ví dụ này chọn Index Scan trên created_at: đọc theo thứ tự chỉ mục và dừng sau 20 dòng nhờ LIMIT. Lựa chọn này tuỳ thống kê và dữ liệu, không cố định. Không có chỉ mục phù hợp thì thường thành Seq Scan + Sort, chi phí tăng theo kích thước bảng (không nhất thiết đúng tuyến tính).'
+            : 'PostgreSQL ghi thay đổi vào Write-Ahead Log (WAL) TRƯỚC; trang dữ liệu được ghi ra đĩa sau (checkpoint/background writer). Với synchronous_commit = on, COMMIT chỉ trả về khi bản ghi WAL đã được flush — một lần flush có thể phục vụ nhiều giao dịch cùng lúc. Nhờ trật tự đó, sau sự cố có thể phát lại WAL để khôi phục (chữ D — Durability — trong ACID), với giả định ổ đĩa tôn trọng fsync (PostgreSQL 19 docs, chương 28 “Reliability and the Write-Ahead Log”).',
         en:
           method === 'GET'
-            ? 'The planner picks an Index Scan on created_at, reads 20 rows and returns. Without that index the plan degrades to a Seq Scan and cost grows linearly with table size.'
-            : 'PostgreSQL writes the change to the Write-Ahead Log FIRST, and only then modifies the data pages. That ordering is what survives a power cut — the D in ACID.',
+            ? 'In this example the planner picks an Index Scan on created_at: it reads in index order and stops after 20 rows thanks to LIMIT. The choice depends on statistics and data, it is not fixed. Without a suitable index it is typically a Seq Scan + Sort, with cost growing with table size (not necessarily exactly linearly).'
+            : 'PostgreSQL writes the change to the Write-Ahead Log (WAL) FIRST; data pages reach disk later (checkpoint/background writer). With synchronous_commit = on, COMMIT returns only once the WAL record is flushed — one flush can serve several concurrent transactions. That ordering lets a crash be recovered by replaying the WAL (the D — Durability — in ACID), assuming the disk honours fsync (PostgreSQL 19 docs, chapter 28 “Reliability and the Write-Ahead Log”).',
       },
       payload: { plan: method === 'GET' ? 'Index Scan using posts_created_at_idx' : 'ModifyTable → WAL flush', rowCount: method === 'GET' ? 20 : 1 },
       nodeStates: { db: 'success' },
@@ -777,8 +871,8 @@ export const restApiScenario: Scenario = {
       packetLabel: 'rows',
       title: { vi: 'CSDL trả kết quả về API', en: 'Database returns rows to the API' },
       detail: {
-        vi: 'Kết nối được trả lại pool ngay sau khi đọc xong. Quên trả kết nối (rò rỉ) là nguyên nhân kinh điển khiến hệ thống chết cứng dưới tải cao.',
-        en: 'The connection returns to the pool the moment the rows are read. Leaking connections instead is the classic reason a service seizes up under load.',
+        vi: 'Với một truy vấn đơn lẻ, kết nối được trả lại pool sau khi đọc xong kết quả (trong transaction thì giữ tới COMMIT/ROLLBACK). Mũi tên này là kết quả từ CSDL về API, chưa phải phản hồi HTTP. Giữ kết nối quá lâu hay quên trả (rò rỉ) là nguyên nhân kinh điển khiến hệ thống nghẽn dưới tải cao.',
+        en: 'For a single query the connection returns to the pool once the result is read (inside a transaction it is held until COMMIT/ROLLBACK). This arrow is the database result going back to the API, not yet the HTTP response. Holding connections too long or leaking them is the classic cause of a system choking under load.',
       },
       nodeStates: { db: 'idle', api: 'processing' },
       sfx: 'swoosh',
@@ -792,13 +886,20 @@ export const restApiScenario: Scenario = {
       duration: 850,
       latencyMs: 3,
       status: code,
-      title: { vi: 'Tuần tự hoá JSON + nén', en: 'Serialise JSON + compress' },
+      title: code === 204 ? { vi: 'Dựng phản hồi 204 — không có thân', en: 'Build the 204 — no body' } : { vi: 'Tuần tự hoá JSON + nén', en: 'Serialise JSON + compress' },
       detail: {
-        vi: 'Đối tượng JavaScript được chuyển thành chuỗi JSON, nén bằng gzip/brotli rồi gắn header. Đây cũng là chốt chặn cuối để loại bỏ trường nhạy cảm (passwordHash, email nội bộ) — lọc ở tầng serialize an toàn hơn là hy vọng mọi truy vấn đều nhớ select đúng cột.',
-        en: 'The JavaScript object becomes a JSON string, gets gzip/brotli compressed and receives its headers. It is also the last checkpoint to strip sensitive fields (passwordHash, internal email) — filtering at serialisation is safer than hoping every query remembered the right select.',
+        vi: code === 204
+          ? '204 nghĩa là KHÔNG có thân phản hồi: không có gì để tuần tự hoá hay nén, nên cũng không có Content-Type, Content-Encoding hay Content-Length (RFC 9110 §8.6 cấm server gửi Content-Length trong 204). Server chỉ gửi dòng trạng thái và vài header như Cache-Control.'
+          : 'Đối tượng JavaScript được chuyển thành chuỗi JSON, nén bằng gzip/brotli rồi gắn header. Cache-Control ở đây là private: phản hồi đi kèm Authorization và theo người dùng, nên chỉ trình duyệt của chính người đó được lưu — public sẽ cho phép cache CHUNG (CDN, proxy) lưu và phát cho người khác (RFC 9111 §3.5 và §5.2.2.7; chỉ dùng public cho dữ liệu thật sự công khai). Đây cũng là chốt chặn cuối để loại bỏ trường nhạy cảm (passwordHash, email nội bộ) — lọc ở tầng serialize an toàn hơn là hy vọng mọi truy vấn đều nhớ select đúng cột.',
+        en: code === 204
+          ? 'A 204 means NO response body: nothing to serialise or compress, hence no Content-Type, Content-Encoding or Content-Length (RFC 9110 §8.6 forbids a server from sending Content-Length in a 204). The server sends only the status line and a few headers such as Cache-Control.'
+          : 'The JavaScript object becomes a JSON string, gets gzip/brotli compressed and receives its headers. Cache-Control here is private: the response comes with Authorization and is per-user, so only that user\'s browser may store it — public would let SHARED caches (CDN, proxy) store it and serve it to others (RFC 9111 §3.5 and §5.2.2.7; use public only for truly public data). It is also the last checkpoint to strip sensitive fields (passwordHash, internal email) — filtering at serialisation is safer than hoping every query remembered the right select.',
       },
       payload: code === 204 ? undefined : successBody(method, code),
-      headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Encoding': 'br', 'Cache-Control': method === 'GET' ? 'public, max-age=60' : 'no-store', ETag: '"a1b2c3"' },
+      headers:
+        code === 204
+          ? { 'Cache-Control': 'no-store' }
+          : { 'Content-Type': 'application/json; charset=utf-8', 'Content-Encoding': 'br', 'Cache-Control': method === 'GET' ? 'private, max-age=60' : 'no-store', ...(method === 'GET' ? { ETag: '"a1b2c3"' } : {}) },
       nodeStates: { api: 'success' },
       sfx: 'click',
     });
@@ -814,7 +915,7 @@ export const restApiScenario: Scenario = {
       title: { vi: 'Phản hồi quay ra Nginx', en: 'Response travels back to Nginx' },
       detail: {
         vi: 'Nginx có thể thêm header bảo mật (HSTS, X-Content-Type-Options) và ghi access log ở chặng này.',
-        en: 'Nginx can attach security headers (HSTS, X-Content-Type-Options) and write the access log at this hop.',
+        en: 'Nginx can add security headers (HSTS, X-Content-Type-Options) and write the access log on this hop.',
       },
       nodeStates: { api: 'idle', lb: 'processing' },
       sfx: 'swoosh',
@@ -833,28 +934,28 @@ export const restApiScenario: Scenario = {
       detail: {
         vi:
           code === 201
-            ? 'Mã 201 phải kèm header Location trỏ tới tài nguyên vừa tạo. Nhờ đó client biết đường dẫn của thứ nó vừa sinh ra mà không phải đoán hay gọi thêm một request nữa.'
+            ? 'Mã 201 nghĩa là đã tạo tài nguyên mới. Nên kèm header Location trỏ tới nó (như ở đây) để client biết đường dẫn mà không phải đoán; RFC 9110 §15.3.2 không bắt buộc — thiếu Location thì tài nguyên chính được hiểu là URI đích của request.'
             : code === 204
-              ? 'Mã 204 nghĩa là "xong rồi, và không có gì để trả lại". Thân phản hồi RỖNG HOÀN TOÀN — kèm body vào là sai chuẩn và nhiều client sẽ không thèm đọc. Đây là mã đúng cho DELETE, hoặc cho PUT khi bạn không muốn trả lại bản ghi.'
+              ? 'Mã 204 nghĩa là “xong rồi, và không có gì để trả lại”: không có thân phản hồi, và cũng không có Content-Length (RFC 9110 §8.6). Thường dùng cho DELETE, hoặc PUT khi bạn không muốn trả lại bản ghi.'
               : 'Mã 200 nghĩa là yêu cầu đã được xử lý và thân phản hồi chứa dữ liệu.',
         en:
           code === 201
-            ? 'A 201 must carry a Location header pointing at the freshly created resource, so the client learns the path of what it just created without guessing or issuing another request.'
+            ? 'A 201 means a new resource was created. It should carry a Location header pointing at it (as here) so the client learns the path without guessing; RFC 9110 §15.3.2 does not require it — without Location the primary resource is taken to be the request\'s target URI.'
             : code === 204
-              ? 'A 204 means "done, and there is nothing to hand back". The body is COMPLETELY empty — attaching one violates the spec and many clients will not read it anyway. This is the right answer for DELETE, or for a PUT where you choose not to echo the record.'
+              ? 'A 204 means “done, and there is nothing to hand back”: no response body, and no Content-Length either (RFC 9110 §8.6). Typical for DELETE, or a PUT where you choose not to echo the record.'
               : 'A 200 means the request was handled and the body carries the data.',
       },
       headers:
         code === 201
           ? { Location: '/api/v1/posts/128', 'Content-Type': 'application/json' }
           : code === 204
-            ? { 'Content-Length': '0' }
+            ? { 'Cache-Control': 'no-store' }
             : { 'Content-Type': 'application/json' },
       // 204 KHÔNG có thân phản hồi — bảng soi phải trống đúng như thực tế.
       payload: code === 204 ? undefined : successBody(method, code),
       nodeStates: { lb: 'idle', client: 'success' },
       sfx: 'success',
-      log: { vi: `← ${code} ${method} ${route} · 74ms · 2.1 KB`, en: `← ${code} ${method} ${route} · 74ms · 2.1 KB` },
+      log: { vi: `← ${code} ${method} ${route} · 74ms${code === 204 ? '' : ' · 2.1 KB'}`, en: `← ${code} ${method} ${route} · 74ms${code === 204 ? '' : ' · 2.1 KB'}` },
     });
 
     steps.push({
@@ -864,8 +965,12 @@ export const restApiScenario: Scenario = {
       duration: 900,
       title: { vi: 'React cập nhật giao diện', en: 'React updates the UI' },
       detail: {
-        vi: 'TanStack Query ghi phản hồi vào cache theo query key, React render lại đúng những component đang đọc key đó. Lần gọi tiếp theo trong khoảng staleTime sẽ trả ngay từ bộ nhớ — không có request mạng nào cả.',
-        en: 'TanStack Query stores the response under its query key and React re-renders only the components reading that key. The next call inside staleTime is served straight from memory — no network request at all.',
+        vi: method === 'GET'
+          ? 'Ví dụ dùng TanStack Query: phản hồi GET được lưu vào cache theo query key, React render lại những component đang đọc key đó. Trong khoảng staleTime dữ liệu được coi là “tươi” nên thường không gọi mạng lại — nhưng invalidateQueries, refetch thủ công hay cấu hình refetch (ví dụ refetchOnMount: \'always\') vẫn gọi lại.'
+          : 'Ví dụ dùng TanStack Query: đây là một mutation, phản hồi của nó KHÔNG tự vào cache của các query (ví dụ danh sách bài) chỉ vì trùng đường dẫn. Cần chủ động invalidateQueries để tải lại, hoặc setQueryData để ghi thẳng kết quả — chọn theo thiết kế.',
+        en: method === 'GET'
+          ? 'Example with TanStack Query: the GET response is cached under its query key and React re-renders the components reading that key. Within staleTime the data counts as “fresh”, so usually no network call — but invalidateQueries, a manual refetch or refetch settings (e.g. refetchOnMount: \'always\') still refetch.'
+          : 'Example with TanStack Query: this is a mutation, and its response does NOT flow into the cache of queries (e.g. the post list) just because the path matches. Either invalidateQueries to reload, or setQueryData to write the result directly — a design choice.',
       },
       nodeStates: { client: 'success' },
       sfx: 'ping',
@@ -907,13 +1012,13 @@ function finishError(steps: SimStep[], code: number, method: string): SimStep[] 
     detail: {
       vi:
         code === 401
-          ? 'Axios interceptor bắt 401, thử gọi /auth/refresh một lần rồi phát lại request gốc. Nếu refresh cũng hỏng thì mới đăng xuất — nhờ vậy người dùng không bị đá ra ngoài chỉ vì token vừa hết hạn.'
+          ? 'Mẫu phổ biến: axios interceptor bắt 401 có mã TOKEN_EXPIRED (không phải mọi 401 — chữ ký sai hay tài khoản bị khoá thì refresh vô ích), gọi /auth/refresh MỘT lần bằng refresh credential riêng (thường là cookie HttpOnly), rồi phát lại request gốc. Nhiều request cùng 401 thì phải dùng chung một lượt refresh; chính lời gọi refresh bị 401 thì đăng xuất, không lặp vô hạn. Chỉ tự phát lại request an toàn/idempotent, hoặc có Idempotency-Key.'
           : code === 500
             ? 'Client nên hiển thị thông báo thân thiện kèm requestId. Có requestId, người dùng báo lỗi là bạn tìm ra đúng dòng log trong vài giây.'
             : 'Client hiển thị lỗi ngay cạnh trường dữ liệu gây ra nó, thay vì một hộp thoại chung chung.',
       en:
         code === 401
-          ? 'The axios interceptor catches the 401, tries /auth/refresh once and replays the original request. Only if the refresh also fails does it log the user out — so nobody gets kicked out merely because a token expired.'
+          ? 'Common pattern: an axios interceptor catches a 401 with code TOKEN_EXPIRED (not every 401 — a bad signature or a locked account makes refreshing pointless), calls /auth/refresh ONCE using a separate refresh credential (usually an HttpOnly cookie), then replays the original request. Concurrent 401s must share a single refresh; if the refresh call itself returns 401, log out instead of looping. Only auto-replay safe/idempotent requests, or ones carrying an Idempotency-Key.'
           : code === 500
             ? 'The client should show a friendly message plus the requestId. With that id, a user report maps to the exact log line in seconds.'
             : 'The client renders the error next to the field that caused it rather than in a generic dialog.',

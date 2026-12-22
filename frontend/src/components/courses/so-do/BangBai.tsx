@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { ChangRoadmap, NutRoadmap } from '@/lib/roadmapKhoa';
+import { tachTen } from '@/lib/soDoHoc';
 import { lopSoDo as s } from '@/components/so-do-hoc/SoDoHoc';
 
 const T = {
@@ -46,7 +47,7 @@ export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coTo
   // KH-15: web tiếng Anh mà nội dung chưa có bản dịch ⇒ nói rõ một nhãn, không để lẫn ngôn ngữ không giải thích.
   const chuaDich = lang === 'en' && /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test([n.hoc, n.lamDuoc, ...(x.namDuoc ?? [])].join(' '));
   const lk = (ds: NutRoadmap[], tieuDe: string, lop: string) => ds.length > 0 && (
-    <><h3>{tieuDe}</h3><div className={cn(s.lq, lop)}>{ds.map((k) => <button key={k.id} type="button" onClick={() => onChon(k.id)}><i>{k.so ?? '•'}</i><span>{k.ten}</span></button>)}</div></>
+    <><h3>{tieuDe}</h3><div className={cn(s.lq, lop)}>{ds.map((k) => <button key={k.id} type="button" onClick={() => onChon(k.id)}><i>{k.so ?? '•'}</i><span title={k.ten}>{tachTen(k.ten).ten}</span></button>)}</div></>
   );
   const duPhong = (
     <>

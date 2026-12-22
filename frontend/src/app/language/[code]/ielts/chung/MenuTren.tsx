@@ -9,23 +9,26 @@ import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import s from './cdt.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
 
 export type TrangMenu = 'khoa' | 'tap-2' | 'tap-3' | 'tap-4' | 'tap-5' | 'grammar' | 'the-tu' | 'thi-may' | 'so-loi';
 
-const MUC: { id: TrangMenu; href: string; ten: string }[] = [
+const MUC = (lg: Lg): { id: TrangMenu; href: string; ten: string }[] => ([
   { id: 'khoa', href: '/language/en/ielts', ten: 'IELTS Course' },
   // IELTS Tập 2 (12/11/2026) — khoá riêng ở /tap-2, dùng chung Online Test / Flashcards / Sổ lỗi.
-  { id: 'tap-2', href: '/language/en/ielts/tap-2', ten: 'Tập 2' },
-  { id: 'tap-3', href: '/language/en/ielts/tap-3', ten: 'Tập 3' },
-  { id: 'tap-4', href: '/language/en/ielts/tap-4', ten: 'Tập 4' },
-  { id: 'tap-5', href: '/language/en/ielts/tap-5', ten: 'Tập 5' },
+  { id: 'tap-2', href: '/language/en/ielts/tap-2', ten: CHU[lg].tap2 },
+  { id: 'tap-3', href: '/language/en/ielts/tap-3', ten: CHU[lg].tap3 },
+  { id: 'tap-4', href: '/language/en/ielts/tap-4', ten: CHU[lg].tap4 },
+  { id: 'tap-5', href: '/language/en/ielts/tap-5', ten: CHU[lg].tap5 },
   { id: 'grammar', href: '/language/en/ielts?bai=tra-cong-thuc', ten: 'Grammar' },
   { id: 'the-tu', href: '/language/en/ielts/the-tu', ten: 'Flashcards' },
   { id: 'thi-may', href: '/language/en/ielts/thi-may', ten: 'Online Test' },
-  { id: 'so-loi', href: '/language/en/ielts/so-loi', ten: 'Sổ lỗi' },
-];
+  { id: 'so-loi', href: '/language/en/ielts/so-loi', ten: CHU[lg].soLoi },
+]);
 
 export function MenuTren({ dang, children }: { dang: TrangMenu; children?: React.ReactNode }) {
+  const lg = useTranslation().locale;
   return (
     <nav className={s.menu} aria-label="IELTS">
       <NutDoiNgonNgu lop={s.doiNn} />
@@ -34,7 +37,7 @@ export function MenuTren({ dang, children }: { dang: TrangMenu; children?: React
         <span>CuongThai <b>IELTS</b></span>
       </Link>
       <div className={s.menuLinks}>
-        {MUC.map((m) => (
+        {MUC(lg).map((m) => (
           <Link key={m.id} href={m.href} className={`${s.menuA} ${m.id === dang ? s.menuOn : ''}`} aria-current={m.id === dang ? 'page' : undefined}>
             {m.ten}
           </Link>
@@ -102,12 +105,13 @@ export function useHienThi() {
 
 /** Cụm nút A− A+ · Aa (serif/sans) · ☾ (tối). */
 export function NutHienThi({ tc, doi }: { tc: TuyChon; doi: (p: Partial<TuyChon>) => void }) {
+  const tx = CHU[useTranslation().locale];
   return (
     <>
-      <button type="button" className={s.iconBtn} onClick={() => doi({ co: tc.co - 1 })} aria-label="Chữ nhỏ hơn" title="Chữ nhỏ hơn">A−</button>
-      <button type="button" className={s.iconBtn} onClick={() => doi({ co: tc.co + 1 })} aria-label="Chữ to hơn" title="Chữ to hơn">A+</button>
-      <button type="button" className={s.iconBtn} onClick={() => doi({ serif: !tc.serif })} aria-pressed={tc.serif} aria-label="Đổi kiểu chữ bài đọc (có chân / không chân)" title="Đổi kiểu chữ bài đọc (có chân / không chân)" style={{ fontFamily: tc.serif ? 'Georgia, serif' : undefined }}>Aa</button>
-      <button type="button" className={s.iconBtn} onClick={() => doi({ toi: !tc.toi })} aria-label={tc.toi ? 'Giao diện sáng' : 'Giao diện tối'} title={tc.toi ? 'Giao diện sáng' : 'Giao diện tối'}>{tc.toi ? '☀' : '☾'}</button>
+      <button type="button" className={s.iconBtn} onClick={() => doi({ co: tc.co - 1 })} aria-label={tx.chuNho} title={tx.chuNho}>A−</button>
+      <button type="button" className={s.iconBtn} onClick={() => doi({ co: tc.co + 1 })} aria-label={tx.chuTo} title={tx.chuTo}>A+</button>
+      <button type="button" className={s.iconBtn} onClick={() => doi({ serif: !tc.serif })} aria-pressed={tc.serif} aria-label={tx.kieuChu} title={tx.kieuChu} style={{ fontFamily: tc.serif ? 'Georgia, serif' : undefined }}>Aa</button>
+      <button type="button" className={s.iconBtn} onClick={() => doi({ toi: !tc.toi })} aria-label={tc.toi ? tx.sang : tx.toi} title={tc.toi ? tx.sang : tx.toi}>{tc.toi ? '☀' : '☾'}</button>
     </>
   );
 }

@@ -40,7 +40,8 @@ export interface TuyenWeb {
 
 const TUYEN_KHAC: readonly TuyenWeb[] = [
   /* ── Ngoại ngữ ── */
-  { mau: '/language', nap: () => import('@/app/language/page') },
+  // Phần client của trang: page.tsx là component MÁY CHỦ (hỏi App Store, đọc phong cách mặc định), app không vẽ được.
+  { mau: '/language', nap: () => import('@/app/language/LanguageLanding') },
   // TĨNH trước ĐỘNG — xem cảnh báo ở đầu tệp.
   { mau: '/language/notebook', nap: () => import('@/app/language/notebook/page') },
   // Trang trình diễn linh vật Gấu CT (29/11/2026, chưa gắn menu) — tĩnh, đứng trước `/language/:code`.
@@ -175,7 +176,7 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
      Thay màn native cũ (`features/codelab/CodeLabPage` bản 630 dòng, chỉ đọc
      đề + lời giải) bằng nguyên cây web: sổ bài nhiều tệp có lưu tiến độ, AI
      giảng bài, huấn luyện viên (vấn đáp, soát yêu cầu, chấm zip), Phòng Lab.
-     Đối chiếu bằng `find frontend/src/app/code-lab -name page.tsx` ⇒ 6 trang.
+     Đối chiếu bằng `find frontend/src/app/code-lab -name page.tsx` (bài kiểm so thẳng hai bên).
 
      ⚠️ TĨNH TRƯỚC ĐỘNG, HAI chỗ: `search`/`phong-lab` cùng hình dạng với
      `/code-lab/:trackSlug`, và `phong-lab/:id` cùng hình dạng với
@@ -195,6 +196,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/code-lab/search', nap: () => import('@/app/code-lab/search/page') },
   { mau: '/code-lab/phong-lab', nap: () => import('@/app/code-lab/phong-lab/page') },
   { mau: '/code-lab/phong-lab/:id', nap: () => import('@/app/code-lab/phong-lab/[id]/page') },
+  /* Luyện phỏng vấn: thiếu dòng này thì "phong-van" bị đọc thành mã track (23/12/2026). */
+  { mau: '/code-lab/phong-van', nap: () => import('@/app/code-lab/phong-van/page') },
   /* Sự cố (debug thật) — web thêm sau 04/10; app thiếu tuyến nên mở ra "Không tìm thấy" (08/11/2026). TĨNH trước động. */
   { mau: '/code-lab/su-co', nap: () => import('@/app/code-lab/su-co/page') },
   { mau: '/code-lab/su-co/:id', nap: () => import('@/app/code-lab/su-co/[id]/page') },
@@ -267,6 +270,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/tech-trends/:slug', nap: () => import('@/app/tech-trends/[slug]/page') },
   /* ⌨️ Từ điển lệnh (30/11/2026) — trang web là server component async (SSR cho SEO) nên app nạp THẲNG thành phần client
      (tự gọi API khi không có dữ liệu SSR). Tĩnh `/nhom/:nhom` đứng TRƯỚC `/:slug`. */
+  /* 🧰 Bộ công cụ (23/12/2026) — như Từ điển lệnh: nạp thẳng thành phần client, tự gọi API. */
+  { mau: '/bo-cong-cu', nap: () => import('@/components/bo-cong-cu/TrangBoCongCu') },
   { mau: '/tu-dien-lenh', nap: () => import('@/components/tu-dien-lenh/TrangTuDien') },
   { mau: '/tu-dien-lenh/nhom/:nhom', nap: () => import('@/components/tu-dien-lenh/TrangTuDien') },
   { mau: '/tu-dien-lenh/:slug', nap: () => import('@/components/tu-dien-lenh/TrangLenh') },
@@ -461,8 +466,8 @@ export const GOC_WEB: readonly string[] = [
   '/maker-lab', '/creator', '/projects', '/exp-hub',
   '/finance', '/forum', '/saved', '/profile', '/ho-so',
   '/tech-trends',
-  /* Từ điển lệnh (30/11/2026). */
-  '/tu-dien-lenh',
+  /* Từ điển lệnh (30/11/2026), Bộ công cụ (23/12/2026). */
+  '/tu-dien-lenh', '/bo-cong-cu',
   /* Khám phá cùng CuongMini (30/11/2026). */
   '/kham-pha',
   /* Phòng lab mô phỏng (01/11/2026): `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`. */

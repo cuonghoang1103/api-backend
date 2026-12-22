@@ -1,0 +1,83 @@
+{
+  "khoa": "testing",
+  "ngayKiem": "2026-12-23",
+  "sau": "tst-0-9-bat-dau-khi-khong-co",
+  "caiDat": "tst-0-2-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 4
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "17",
+      "bai": "tst-4-1-vi-sao",
+      "soBai": 3
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "tst-4-2-docker-db",
+      "soBai": 1
+    },
+    {
+      "id": "postman",
+      "muc": "toi",
+      "bai": "tst-10b-1-collection-bien",
+      "soBai": 9
+    },
+    {
+      "id": "bruno",
+      "muc": "toi",
+      "bai": "tst-10b-6-mock-cong-cu",
+      "soBai": 2
+    },
+    {
+      "id": "excel",
+      "muc": "nangcao",
+      "bai": "tst-10b-4-du-lieu",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Soạn bảng dữ liệu kiểm thử rồi lưu thành CSV UTF-8.",
+        "en": "Prepares a table of test data and saves it as UTF-8 CSV."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-4-1",
+    "tool-1-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "NetBeans và JUnit (SWT301)",
+        "en": "NetBeans and JUnit (SWT301)"
+      },
+      "oDay": {
+        "vi": "VS Code và Vitest; ý tưởng kiểm thử giống nhau",
+        "en": "VS Code and Vitest; the testing ideas are the same"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/testing-practice"
+    },
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

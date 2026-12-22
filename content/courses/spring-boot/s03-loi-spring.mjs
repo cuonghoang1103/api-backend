@@ -1925,7 +1925,7 @@ ${OUT38_GIAI}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ3 = [
   Q('When does an ApplicationContext create a singleton bean that is not marked @Lazy?|||ApplicationContext tạo một singleton bean không có @Lazy vào lúc nào?', [
     'On the first getBean call|||Ở lần gọi getBean đầu tiên',

@@ -1,0 +1,35 @@
+{
+  "khoa": "programming-fundamentals",
+  "ma": "PRF192",
+  "ngayKiem": "2026-12-23",
+  "sau": "prf192-tai-lieu-cong-cu",
+  "caiDat": "prf192-0-5-cai-dat-moi-truong",
+  "congCu": [
+    {
+      "id": "devcpp",
+      "muc": "ngay",
+      "soBai": 32
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 17
+    },
+    {
+      "id": "gcc",
+      "muc": "ngay",
+      "soBai": 18
+    },
+    {
+      "id": "wsl",
+      "muc": "toi",
+      "bai": "prf192-lab-9",
+      "soBai": 4
+    }
+  ],
+  "nhomVideo": [
+    "tool-16-1",
+    "tool-5-1",
+    "tool-15-1"
+  ]
+}

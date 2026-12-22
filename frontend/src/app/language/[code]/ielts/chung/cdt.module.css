@@ -439,8 +439,8 @@
 .theBo { padding: 16px; border: 1px solid var(--c-line); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
 .theBoDau { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; }
 .theBoKy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.theKy { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-bg); text-align: left; min-width: 0; }
-.theKy span { font-size: 11px; color: var(--c-ink-3); text-transform: uppercase; letter-spacing: 0.04em; }
+.theKy { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 8px 7px; border: 1px solid var(--c-line); border-radius: 8px; background: var(--c-bg); text-align: left; min-width: 0; }
+.theKy span { font-size: 11px; color: var(--c-ink-3); text-transform: uppercase; letter-spacing: 0; }
 .theKy b { font-size: 12.5px; line-height: 1.25; max-width: 100%; }
 .theKy:not(:disabled):hover { border-color: var(--c-brand); }
 .theKyMo { opacity: 0.55; }

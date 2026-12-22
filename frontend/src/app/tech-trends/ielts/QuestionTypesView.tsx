@@ -12,12 +12,14 @@
 import { useState } from 'react';
 import { ChevronDown, AlertTriangle, ListOrdered, Lightbulb, Headphones, FileText } from 'lucide-react';
 import type { QuestionTypeGuide } from './data/types';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
 
-const HARD_LABEL: Record<1 | 2 | 3, { text: string; cls: string }> = {
-  1: { text: 'Dễ', cls: 'bg-emerald-500/20 text-tone-emerald' },
-  2: { text: 'Vừa', cls: 'bg-amber-500/20 text-tone-amber' },
-  3: { text: 'Khó', cls: 'bg-rose-500/20 text-tone-rose' },
-};
+const HARD_LABEL = (lg: Lg): Record<1 | 2 | 3, { text: string; cls: string }> => ({
+  1: { text: CHU[lg].de, cls: 'bg-emerald-500/20 text-tone-emerald' },
+  2: { text: CHU[lg].vuaKho, cls: 'bg-amber-500/20 text-tone-amber' },
+  3: { text: CHU[lg].kho, cls: 'bg-rose-500/20 text-tone-rose' },
+});
 
 export default function QuestionTypesView({
   types, notes,
@@ -25,6 +27,7 @@ export default function QuestionTypesView({
   types: QuestionTypeGuide[];
   notes: { title: string; body: string }[];
 }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [open, setOpen] = useState<Record<string, boolean>>({ [types[0].id]: true });
   const [skill, setSkill] = useState<'Tất cả' | 'Nghe' | 'Đọc'>('Tất cả');
 
@@ -32,19 +35,13 @@ export default function QuestionTypesView({
 
   return (
     <div>
-      <p className="text-sm text-text-secondary leading-relaxed mb-4 rounded-xl border border-sky-500/25 bg-sky-500/[0.06] p-3">
-        Đây là phần <b className="text-text-primary">quan trọng nhất của chặng 2</b>. Người học ở mức này làm sai
-        thường không phải vì kém tiếng Anh mà vì không biết dạng câu hỏi đó đòi hỏi gì — làm thêm mười đề nữa
-        vẫn sai y hệt. Cách dùng đúng: đọc hết một lượt để biết có những dạng nào, rồi{' '}
-        <b className="text-text-primary">mỗi tuần luyện kỹ MỘT dạng</b>.
+      <p className="text-sm text-text-secondary leading-relaxed mb-4 rounded-xl border border-sky-500/25 bg-sky-500/[0.06] p-3">{tx.qt1}{' '}<b className="text-text-primary">{tx.qt2}</b>{tx.qt3}{' '}<b className="text-text-primary">{tx.qt4}</b>.
       </p>
 
       {/* Chiến lược chung */}
       <div className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] p-4 sm:p-5 mb-5">
         <p className="flex items-center gap-2 text-tone-amber text-sm font-semibold mb-3">
-          <Lightbulb className="w-4 h-4" />
-          Chiến lược chung — đọc trước khi vào từng dạng
-        </p>
+          <Lightbulb className="w-4 h-4" />{tx.chienLuoc}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           {notes.map((n, i) => (
             <div key={i} className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
@@ -70,7 +67,7 @@ export default function QuestionTypesView({
           >
             {s === 'Nghe' && <Headphones className="w-4 h-4" />}
             {s === 'Đọc' && <FileText className="w-4 h-4" />}
-            {s}
+            {tx.loc[s]}
             <span className="text-[10px] text-text-muted">
               ({s === 'Tất cả' ? types.length : types.filter((t) => t.skill === s).length})
             </span>
@@ -82,7 +79,7 @@ export default function QuestionTypesView({
       <div className="space-y-3">
         {visible.map((t) => {
           const isOpen = !!open[t.id];
-          const hard = HARD_LABEL[t.hard];
+          const hard = HARD_LABEL(lg)[t.hard];
           return (
             <div key={t.id} className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] overflow-hidden">
               <button
@@ -95,7 +92,7 @@ export default function QuestionTypesView({
                     t.skill === 'Nghe' ? 'bg-violet-500/20 text-tone-violet' : 'bg-sky-500/20 text-tone-sky'
                   }`}
                 >
-                  {t.skill}
+                  {tx.loc[t.skill]}
                 </span>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-text-primary leading-snug">{t.name}</p>
@@ -111,11 +108,11 @@ export default function QuestionTypesView({
                 <div className="px-4 pb-4 space-y-4">
                   <div className="grid gap-3 sm:grid-cols-2">
                     <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
-                      <p className="text-xs text-text-muted mb-1">Đề trông như thế nào</p>
+                      <p className="text-xs text-text-muted mb-1">{tx.deTrong}</p>
                       <p className="text-text-primary text-sm leading-relaxed">{t.looks}</p>
                     </div>
                     <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
-                      <p className="text-xs text-text-muted mb-1">Gặp bao nhiêu, ở đâu</p>
+                      <p className="text-xs text-text-muted mb-1">{tx.gapBao}</p>
                       <p className="text-text-primary text-sm leading-relaxed">{t.frequency}</p>
                     </div>
                   </div>
@@ -123,9 +120,7 @@ export default function QuestionTypesView({
                   {/* Các bước */}
                   <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-4">
                     <p className="flex items-center gap-2 text-tone-emerald text-sm font-semibold mb-2">
-                      <ListOrdered className="w-4 h-4" />
-                      Các bước làm — theo đúng thứ tự này
-                    </p>
+                      <ListOrdered className="w-4 h-4" />{tx.cacBuoc}</p>
                     <ol className="space-y-1.5">
                       {t.steps.map((s, i) => (
                         <li key={i} className="text-text-primary text-sm leading-relaxed flex gap-2">
@@ -139,9 +134,7 @@ export default function QuestionTypesView({
                   {/* Bẫy */}
                   <div className="rounded-xl border border-rose-500/25 bg-rose-500/[0.06] p-4">
                     <p className="flex items-center gap-2 text-tone-rose text-sm font-semibold mb-2">
-                      <AlertTriangle className="w-4 h-4" />
-                      Bẫy riêng của dạng này
-                    </p>
+                      <AlertTriangle className="w-4 h-4" />{tx.bay}</p>
                     <ul className="space-y-1.5">
                       {t.traps.map((x, i) => (
                         <li key={i} className="text-text-primary text-sm leading-relaxed flex gap-2">
@@ -155,10 +148,9 @@ export default function QuestionTypesView({
                   {/* Ví dụ */}
                   {t.example && (
                     <div className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4">
-                      <p className="text-xs text-text-muted mb-2">Ví dụ minh hoạ</p>
+                      <p className="text-xs text-text-muted mb-2">{tx.viDu}</p>
                       <p className="text-text-primary text-sm leading-relaxed">{t.example.q}</p>
-                      <p className="text-tone-emerald text-sm mt-2">
-                        Đáp án: <b>{t.example.answer}</b>
+                      <p className="text-tone-emerald text-sm mt-2">{tx.dapAn}{' '}<b>{t.example.answer}</b>
                       </p>
                       <p className="text-text-secondary text-xs mt-1.5 leading-relaxed">{t.example.why}</p>
                     </div>

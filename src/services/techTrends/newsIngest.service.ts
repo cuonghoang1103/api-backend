@@ -10,9 +10,11 @@
 import crypto from 'node:crypto';
 import { prisma } from '../../config/database.js';
 import { logger } from '../../utils/logger.js';
+import { taiCongKhai } from '../linkNgoai/taiAnToan.js';
 import { parseFeed, normaliseUrl, type FeedEntry } from './rss.js';
 
 const FETCH_TIMEOUT_MS = 12_000;
+const MAX_FEED_BYTES = 10 * 1024 * 1024;
 const MAX_ENTRIES_PER_FEED = 40;
 const MAX_PER_PUBLISHER = 2;
 const MIN_VIABLE_ITEMS = 5;
@@ -104,20 +106,11 @@ export async function seedDefaultFeeds(): Promise<{ created: number; existing: n
 }
 
 async function fetchFeed(url: string): Promise<FeedEntry[]> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
-  try {
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: { 'user-agent': USER_AGENT, accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
-      redirect: 'follow',
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const body = await res.text();
-    return parseFeed(body).slice(0, MAX_ENTRIES_PER_FEED);
-  } finally {
-    clearTimeout(timer);
-  }
+  const { byte } = await taiCongKhai(url, {
+    tranByte: MAX_FEED_BYTES, hetGioMs: FETCH_TIMEOUT_MS,
+    headers: { 'User-Agent': USER_AGENT, Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' },
+  });
+  return parseFeed(new TextDecoder().decode(byte)).slice(0, MAX_ENTRIES_PER_FEED);
 }
 
 export interface IngestResult {

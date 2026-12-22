@@ -1599,7 +1599,7 @@ ${OUT46_GIAI}`)}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ4 = [
   Q('LabController has @GetMapping("/{id}") and @GetMapping("/count"), declared in that order. What answers GET /labs/count?|||LabController có @GetMapping("/{id}") và @GetMapping("/count"), khai theo thứ tự đó. Hàm nào trả lời GET /labs/count?', [
     'one(long) — it was declared first|||one(long) — vì khai trước',

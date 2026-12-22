@@ -16,6 +16,7 @@ import { uploadImage, type UploadInput } from '../storage/uploadService.js';
 
 const execAsync = promisify(exec);
 const execFileAsync = promisify(execFile);
+const DINH_DANG_VIDEO = 'mov,mp4,m4a,3gp,3g2,mj2,matroska,webm,avi,flv,mpeg,mpegts,asf,ogg';
 
 const FFMPEG_PATH = process.env.FFMPEG_PATH || 'ffmpeg';
 
@@ -130,7 +131,9 @@ export async function extractVideoThumbnailFromUrl(
   try {
     await execFileAsync(
       FFMPEG_PATH,
-      ['-y', '-ss', '00:00:01', '-i', videoUrl, '-vframes', '1', '-q:v', '2', outputPath],
+      // Tệp do người dùng tải lên: chỉ nhận định dạng video thật. Danh sách phát (m3u8/mpd/concat) đội lốt .mp4 sẽ bảo
+      // ffmpeg mở tiếp các địa chỉ ghi bên trong, kể cả địa chỉ nội bộ.
+      ['-y', '-format_whitelist', DINH_DANG_VIDEO, '-ss', '00:00:01', '-i', videoUrl, '-vframes', '1', '-q:v', '2', outputPath],
       { timeout: 60000 },
     );
     outputExists = true;

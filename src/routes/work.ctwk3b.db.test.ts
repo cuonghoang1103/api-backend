@@ -234,6 +234,34 @@ describe('CT Work K-3b — đồng soạn thảo Docs (HTTP + WS + DB thật)', 
     a.c.close();
   });
 
+  it('chữ gõ được LƯU XUỐNG giữa lúc máy chủ đọc và ghi ⇒ vẫn còn (gốc so là bản máy chủ đã đọc)', async () => {
+    const pages = await import('../services/work/pages.service.js');
+    const r = await call(member, 'POST', `/projects/${pid}/pages`, { title: 'Race', contentJson: { type: 'doc', content: [P('dòng một'), P('dòng hai'), P('dòng ba')] } });
+    assert.equal(r.status, 201);
+    const num = r.data.number;
+    const a = await join(member2, num);
+    const daDoc = await pages.getPage(member.id, pid, num); // việc phía máy chủ đọc trang…
+    typeAt(a.c.doc, 0, 0, 'CHU-VUA-GO ');
+    const trongDb = async () => (await prisma.workPage.findFirstOrThrow({ where: { projectId: pid, number: num }, select: { contentText: true } })).contentText ?? '';
+    for (let i = 0; i < 50 && !(await trongDb()).includes('CHU-VUA-GO'); i++) await settle(100);
+    assert.ok((await trongDb()).includes('CHU-VUA-GO'), '…chữ người gõ đã kịp xuống CSDL…');
+    const moi = JSON.parse(JSON.stringify(daDoc.contentJson)); moi.content[2] = P('dòng ba máy điền');
+    await pages.updatePage(member.id, pid, num, { contentJson: moi, computedFrom: daDoc.contentJson, versionNote: 'thử' }); // …rồi mới ghi
+    await a.c.until(() => textOf(a.c.doc).includes('dòng ba máy điền'));
+    assert.ok(textOf(a.c.doc).includes('CHU-VUA-GO'), 'chữ người gõ không bị phép gộp coi là đã xoá');
+    a.c.close();
+  });
+
+  it('mọi việc phía máy chủ đọc trang rồi ghi lại đều khai bản đã đọc (computedFrom)', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const thieu: string[] = [];
+    for (const f of readdirSync('src/services/work').filter((x) => x.endsWith('.ts') && !x.endsWith('.test.ts') && x !== 'pages.service.ts' && x !== 'notion.service.ts')) {
+      const ma = readFileSync(`src/services/work/${f}`, 'utf8');
+      for (const m of ma.matchAll(/updatePage\(/g)) if (!/computedFrom:/.test(ma.slice(m.index, m.index + 420))) thieu.push(`${f}:${ma.slice(0, m.index).split('\n').length}`);
+    }
+    assert.deepEqual(thieu, []);
+  });
+
   it('khôi phục phiên bản khi trang đang đồng soạn ⇒ client đang mở thấy ngay', async () => {
     const a = await join(member, oldNum);
     const before = textOf(a.c.doc);

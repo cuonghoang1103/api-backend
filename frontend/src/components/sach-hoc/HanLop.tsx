@@ -15,10 +15,12 @@ import { useStrokeData } from './WriteBlock';
 import { openKanji, useKanjiDict } from './KanjiSheet';
 import s from './course.module.css';
 import k from './kanji.module.css';
+import { useChu } from './chu/useChu';
 
 const HUES = ['#1d4f91', '#b45309', '#0f766e', '#7c3aed', '#be123c', '#15803d'];
 
 export default function HanLop({ b }: { b: Extract<Block, { t: 'hanlop' }> }) {
+  const cx = useChu();
   const course = useCourse();
   const { dict, err } = useKanjiDict(course);
   const strokes = useStrokeData();
@@ -26,8 +28,8 @@ export default function HanLop({ b }: { b: Extract<Block, { t: 'hanlop' }> }) {
   const [seen, setSeen] = useState<Record<string, boolean>>({});
 
   if (!course?.kanji) return null;
-  if (err) return <div className={s.soonBox}>Không tải được thẻ chữ Hán — kiểm tra mạng rồi tải lại trang.</div>;
-  if (!dict) return <div className={s.soonBox} aria-busy="true">Đang tải thẻ chữ Hán…</div>;
+  if (err) return <div className={s.soonBox}>{cx.loiTheHan}</div>;
+  if (!dict) return <div className={s.soonBox} aria-busy="true">{cx.dangTaiHan}</div>;
   const lop = dict.lop[b.bai];
   if (!lop) return null;
   const chars = [...lop.chars];
@@ -36,10 +38,10 @@ export default function HanLop({ b }: { b: Extract<Block, { t: 'hanlop' }> }) {
     <div>
       <div className={k.lopBar}>
         <button type="button" className={s.btnGhost} aria-pressed={cover} onClick={() => { setCover(!cover); setSeen({}); }}>
-          {cover ? <Eye size={15} /> : <EyeOff size={15} />} {cover ? 'Hiện hết' : 'Che để tự kiểm tra'}
+          {cover ? <Eye size={15} /> : <EyeOff size={15} />} {cover ? cx.hienHet : cx.cheTuKiem}
         </button>
         <span className={s.muted}>
-          {cover ? 'Nhìn chữ, nói to âm Hán Việt + nghĩa + một từ đi chung, rồi chạm thẻ để xem.' : 'Chạm vào thẻ để xem hoạt hình nét, mọi từ đi chung và tập viết.'}
+          {cover ? cx.hanCheMo : cx.hanMo}
         </span>
       </div>
       <div className={k.lopGrid}>
@@ -55,9 +57,9 @@ export default function HanLop({ b }: { b: Extract<Block, { t: 'hanlop' }> }) {
               className={k.card}
               style={{ '--k': HUES[i % HUES.length] } as React.CSSProperties}
               onClick={() => (hide ? setSeen({ ...seen, [ch]: true }) : openKanji(ch))}
-              aria-label={hide ? `Chữ ${ch} — chạm để xem âm và nghĩa` : `Chữ ${ch}${h ? ` (${h.hv}, ${h.nghia})` : ''} — mở thẻ chi tiết`}
+              aria-label={hide ? cx.theCheX(ch) : cx.theMoX(ch, h ? ` (${h.hv}, ${h.nghia})` : '')}
             >
-              {net ? <span className={k.cardNet}>{net} nét</span> : null}
+              {net ? <span className={k.cardNet}>{cx.soNet(net)}</span> : null}
               <div className={k.cardTop}>
                 <span className={`${k.cardCh} ${k.mincho}`}>{ch}</span>
                 <div className={hide ? k.hidden : undefined} style={{ minWidth: 0 }}>
@@ -78,7 +80,7 @@ export default function HanLop({ b }: { b: Extract<Block, { t: 'hanlop' }> }) {
                   ))}
                 </div>
               ) : null}
-              <span className={k.cardHint}>{hide ? 'Chạm để xem ›' : 'Nét viết · từ đi chung · tập viết ›'}</span>
+              <span className={k.cardHint}>{hide ? cx.chamXemMui : cx.theGoi}</span>
             </button>
           );
         })}

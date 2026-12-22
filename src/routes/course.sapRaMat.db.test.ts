@@ -17,6 +17,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
 import { prisma } from '../config/database.js';
 import { errorHandler } from '../middleware/errorHandler.js';
+import { giuMacDinhChoTest } from '../services/course/cheDoQuyen.js';
 
 const RUN = process.env.WORK_DB_TEST === '1';
 const tag = `srm-${randomBytes(3).toString('hex')}`;
@@ -49,6 +50,7 @@ describe('Khoá "Sắp ra mắt" — hiện khung, khoá mọi cửa (HTTP + DB 
     app.use('/api/v1/payments', paymentRoutes);
     app.use('/api/v1/academy', academyRoutes);
     app.use(errorHandler);
+    giuMacDinhChoTest();
     server = app.listen(0);
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 

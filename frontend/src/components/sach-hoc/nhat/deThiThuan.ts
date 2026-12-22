@@ -82,7 +82,7 @@ export const hetGio = (l: LuotThi) => l.han > 0 && l.daDung >= l.han;
 export const soDaLam = (l: LuotThi) => l.ans.filter((a) => a != null).length;
 
 /** Câu nhắc trong hộp xác nhận nộp. */
-export function loiNhacNop(l: LuotThi): string {
+export function loiNhacNop(l: Pick<LuotThi, 'ans' | 'co'>): string {
   const chua = l.ans.filter((a) => a == null).length;
   const co = l.co.filter(Boolean).length;
   return (chua ? `Còn ${chua} câu chưa làm. ` : 'Đã làm đủ các câu. ') + (co ? `Có ${co} câu đang đánh dấu. ` : '') + 'Nộp rồi thì không sửa được nữa.';

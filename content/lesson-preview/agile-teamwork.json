@@ -97,22 +97,135 @@
      {
       "hoi": "\"Agile là không cần tài liệu.\" Sai ở đâu?",
       "dapAn": [
-       "Sai: tuyên ngôn nói vế phải vẫn có giá trị, chỉ là vế trái hơn",
+       "Sai: Agile bắt buộc phải viết xong tài liệu SRS trước khi bắt đầu",
        "Đúng rồi",
-       "Sai: Agile bắt buộc viết SRS trước"
+       "Sai: tuyên ngôn nói vế phải vẫn có giá trị, chỉ là vế trái hơn"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Một nhóm không viết tài liệu gì không phải là Agile; chỉ là thiếu tài liệu."
      },
      {
       "hoi": "Vì sao người nấu mang từng món lên cho nếm lại tốt hơn?",
       "dapAn": [
-       "Nấu nhanh hơn",
+       "Tốn ít nguyên liệu hơn",
        "Biết sớm hơn món nào cần sửa",
-       "Tốn ít nguyên liệu hơn"
+       "Nấu nhanh hơn vì được nghỉ giữa các món"
       ],
       "dung": 1,
       "vi": "Cùng người nấu, cùng công thức. Khác nhau ở chỗ biết sớm hơn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Ask ten people what Agile is and you will hear \"using Jira\", \"having sprints\", \"no documentation\". None of them is right. Agile is one idea: shorten the time between doing something and finding out whether it was right.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Finish one dish, bring it to Grandma to taste",
+       "mau": "Working software over comprehensive documentation"
+      },
+      {
+       "cau": "She wants the soup less salty, so you change it from the next dish on",
+       "mau": "Responding to change over following a plan"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Four values",
+     "tieuDe": "The four values, word for word",
+     "gioiThieu": "When the two sides conflict, the left side wins. The right side still has value.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "People",
+         "mau": "Individuals and interactions over processes and tools",
+         "truong": [
+          {
+           "v": "",
+           "t": "Individuals and interactions",
+           "nghia": "When a teammate is stuck, a 10-minute call beats three days of comments on a card."
+          },
+          {
+           "v": "",
+           "t": "processes and tools",
+           "nghia": "You still need a board and Git. The board serves the team, not the other way round."
+          }
+         ]
+        },
+        {
+         "ten": "Working software",
+         "mau": "Working software over comprehensive documentation",
+         "truong": [
+          {
+           "v": "",
+           "t": "Working software",
+           "nghia": "Show a screen running on real data before you show the SRS."
+          },
+          {
+           "v": "",
+           "t": "comprehensive documentation",
+           "nghia": "This does not mean dropping documentation. Write documents that somebody will read."
+          }
+         ]
+        },
+        {
+         "ten": "Customer",
+         "mau": "Customer collaboration over contract negotiation",
+         "truong": [
+          {
+           "v": "",
+           "t": "Customer collaboration",
+           "nghia": "Ask your lecturer small questions early."
+          },
+          {
+           "v": "",
+           "t": "contract negotiation",
+           "nghia": "Arguing at the end of term about what the project brief really meant is far too late."
+          }
+         ]
+        },
+        {
+         "ten": "Change",
+         "mau": "Responding to change over following a plan",
+         "truong": [
+          {
+           "v": "",
+           "t": "Responding to change",
+           "nghia": "Replan every sprint from what you learned at the last review."
+          },
+          {
+           "v": "",
+           "t": "following a plan",
+           "nghia": "Scrum has more planning meetings than waterfall. They are just shorter."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "\"Agile means no documentation.\" What is wrong with that?",
+      "dapAn": [
+       "Agile requires you to finish the whole SRS document before you start any work",
+       "Nothing, it is correct",
+       "The manifesto says the right side still has value, only less than the left"
+      ],
+      "dung": 2,
+      "vi": "A team that writes nothing down is not Agile. It just lacks documentation."
+     },
+     {
+      "hoi": "Why is it better to bring out each dish for tasting?",
+      "dapAn": [
+       "You use fewer ingredients",
+       "You find out sooner which dish needs fixing",
+       "You cook faster because you rest between dishes"
+      ],
+      "dung": 1,
+      "vi": "Same cook, same recipe. The only difference is finding out sooner."
      }
     ]
    }

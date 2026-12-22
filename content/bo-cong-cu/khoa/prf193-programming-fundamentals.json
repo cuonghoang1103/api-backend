@@ -1,0 +1,35 @@
+{
+  "khoa": "prf193-programming-fundamentals",
+  "ma": "PRF193",
+  "ngayKiem": "2026-12-23",
+  "sau": "prf193-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "devcpp",
+      "muc": "ngay",
+      "soBai": 10
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 7
+    },
+    {
+      "id": "gcc",
+      "muc": "ngay",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Biên dịch C trên máy Mac và Linux, thay Dev-C++ của phòng lab.",
+        "en": "Compiles C on Mac and Linux instead of the Dev-C++ in school labs."
+      },
+      "chiO": [
+        "macos",
+        "linux"
+      ]
+    }
+  ],
+  "nhomVideo": [
+    "tool-16-1",
+    "tool-5-1"
+  ]
+}

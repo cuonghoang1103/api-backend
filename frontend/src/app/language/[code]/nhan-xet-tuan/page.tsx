@@ -11,7 +11,14 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { apiNhanXetTuan, loiNhanXet, type BaoCaoTuan, type DanhSachTuan, type SoLieuTuan } from '@/lib/ctlanguage/nhanXetTuan';
+import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './nhanXet.module.css';
+import { type Tieng, useChu, useTieng } from '@/app/language/chu/chung';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { CHU_LOP } from '@/app/language/chu/lop';
+
+type Tx = (typeof CHU_LOP)['vi'];
 
 const ddmm = (ngay: string) => `${ngay.slice(8, 10)}/${ngay.slice(5, 7)}`;
 const KY: Record<string, string> = { doc: 'Reading', nghe: 'Listening', viet: 'Writing', noi: 'Speaking' };
@@ -19,7 +26,9 @@ const TIEU_CHI: Record<string, string> = {
   TR: 'Task Response / Achievement', CC: 'Coherence & Cohesion', LR: 'Lexical Resource', GRA: 'Grammar Range & Accuracy',
   fc: 'Fluency & Coherence', lr: 'Lexical Resource', gra: 'Grammar Range & Accuracy', p: 'Pronunciation',
 };
-const LOAI_VIEC: Record<string, string> = { hoc: 'Học', on: 'Ôn', thi: 'Thi', tu: 'Từ vựng' };
+const THU_EN: Record<string, string> = { T2: 'Mon', T3: 'Tue', T4: 'Wed', T5: 'Thu', T6: 'Fri', T7: 'Sat', CN: 'Sun' };
+const tenThu = (thu: string, nt: Tieng) => (nt === 'en' ? THU_EN[thu] ?? thu : thu);
+const LOAI_VIEC = (tx: Tx): Record<string, string> => ({ hoc: tx.hoc, on: tx.on, thi: tx.thi, tu: tx.tuVung });
 
 function docTuanUrl(): string | null {
   if (typeof window === 'undefined') return null;
@@ -33,16 +42,18 @@ function ghiTuanUrl(tuan: string) {
 }
 
 function Delta({ nay, truoc, donVi = '' }: { nay: number; truoc: number; donVi?: string }) {
+  const tx = useChu(CHU_LOP);
   const d = nay - truoc;
-  if (!truoc && !nay) return <div className={s.tileDelta}>tuần trước 0</div>;
+  if (!truoc && !nay) return <div className={s.tileDelta}>{tx.truocKhong}</div>;
   return (
     <div className={s.tileDelta}>
-      <span className={d > 0 ? s.up : d < 0 ? s.down : undefined}>{d > 0 ? '▲' : d < 0 ? '▼' : '='} {Math.abs(d)}{donVi}</span> so với tuần trước ({truoc}{donVi})
-    </div>
+      <span className={d > 0 ? s.up : d < 0 ? s.down : undefined}>{d > 0 ? '▲' : d < 0 ? '▼' : '='} {Math.abs(d)}{donVi}</span> {tx.soVoiTruoc(truoc, donVi)}</div>
   );
 }
 
 function SoLieu({ sl }: { sl: SoLieuTuan }) {
+  const tx = useChu(CHU_LOP);
+  const nt = useTieng();
   const baiXong = sl.khoa.reduce((a, k) => a + k.baiXong, 0);
   const baiXongTruoc = sl.khoa.reduce((a, k) => a + k.baiXongTruoc, 0);
   const tuMoi = sl.tuVung.ielts.moi + sl.tuVung.ctl.moi;
@@ -53,55 +64,51 @@ function SoLieu({ sl }: { sl: SoLieuTuan }) {
   return (
     <>
       <section className={s.card}>
-        <div className={s.cardHead}><h2 className={s.h2}>Số liệu tuần</h2><span className={s.note}>Do hệ thống tính — không phải AI ước đoán</span></div>
+        <div className={s.cardHead}><h2 className={s.h2}>{tx.soLieuTuan}</h2><span className={s.note}>{tx.doHeThong}</span></div>
         <div className={s.tiles}>
-          <div className={s.tile}><div className={s.tileLabel}>Ngày có học</div><div className={s.tileValue}>{sl.ngayHoc.so}/{sl.soNgayTinh}</div><Delta nay={sl.ngayHoc.so} truoc={sl.ngayHoc.truoc} /></div>
-          <div className={s.tile}><div className={s.tileLabel}>Thời gian (ước tính)</div><div className={s.tileValue}>{sl.phut.tong}′</div><Delta nay={sl.phut.tong} truoc={sl.phut.truoc} donVi="′" /></div>
-          <div className={s.tile}><div className={s.tileLabel}>Bài học xong</div><div className={s.tileValue}>{baiXong}</div><Delta nay={baiXong} truoc={baiXongTruoc} /></div>
-          <div className={s.tile}><div className={s.tileLabel}>Từ mới</div><div className={s.tileValue}>{tuMoi}</div><Delta nay={tuMoi} truoc={tuMoiTruoc} /></div>
-          <div className={s.tile}><div className={s.tileLabel}>Lượt thi máy</div><div className={s.tileValue}>{sl.thi.soLuot}</div><Delta nay={sl.thi.soLuot} truoc={sl.thi.soLuotTruoc} /></div>
-          <div className={s.tile}><div className={s.tileLabel}>Chuỗi ngày học</div><div className={s.tileValue}>{sl.chuoi}</div><div className={s.tileDelta}>ngày liên tiếp</div></div>
+          <div className={s.tile}><div className={s.tileLabel}>{tx.ngayCoHoc}</div><div className={s.tileValue}>{sl.ngayHoc.so}/{sl.soNgayTinh}</div><Delta nay={sl.ngayHoc.so} truoc={sl.ngayHoc.truoc} /></div>
+          <div className={s.tile}><div className={s.tileLabel}>{tx.thoiGian}</div><div className={s.tileValue}>{sl.phut.tong}′</div><Delta nay={sl.phut.tong} truoc={sl.phut.truoc} donVi="′" /></div>
+          <div className={s.tile}><div className={s.tileLabel}>{tx.baiXong}</div><div className={s.tileValue}>{baiXong}</div><Delta nay={baiXong} truoc={baiXongTruoc} /></div>
+          <div className={s.tile}><div className={s.tileLabel}>{tx.tuMoi}</div><div className={s.tileValue}>{tuMoi}</div><Delta nay={tuMoi} truoc={tuMoiTruoc} /></div>
+          <div className={s.tile}><div className={s.tileLabel}>{tx.luotThi}</div><div className={s.tileValue}>{sl.thi.soLuot}</div><Delta nay={sl.thi.soLuot} truoc={sl.thi.soLuotTruoc} /></div>
+          <div className={s.tile}><div className={s.tileLabel}>{tx.chuoiNgay}</div><div className={s.tileValue}>{sl.chuoi}</div><div className={s.tileDelta}>{tx.ngayLienTuan}</div></div>
         </div>
-        <div className={s.chart} role="img" aria-label="Phút học ước tính theo ngày">
+        <div className={s.chart} role="img" aria-label={tx.phutTheoNgay}>
           {sl.theoNgay.map((x) => (
-            <div key={x.ngay} className={s.col} title={`${x.thu} ${ddmm(x.ngay)}: ${x.phut} phút${x.coHoc ? '' : ' (không học)'}`}>
+            <div key={x.ngay} className={s.col} title={tx.phutNgay(tenThu(x.thu, nt), ddmm(x.ngay), x.phut, x.coHoc ? '' : tx.khongHoc)}>
               <span className={s.barVal}>{x.phut || (x.coHoc ? '✓' : '')}</span>
               <div className={`${s.bar} ${x.coHoc ? s.barOn : ''}`} style={{ height: `${Math.max(2, (x.phut / maxPhut) * 110)}px` }} />
-              <span className={s.barDay}>{x.thu}</span>
+              <span className={s.barDay}>{tenThu(x.thu, nt)}</span>
             </div>
           ))}
         </div>
-        <p className={s.note} style={{ marginTop: 8 }}>
-          Phút = {sl.phut.baiHoc}′ bài học (theo thời lượng bài) + {sl.phut.thiMay}′ thi máy + {sl.phut.appCTL}′ app CT Language + {sl.phut.onThe}′ ôn thẻ (≈12 giây/thẻ). Cột đậm = ngày có học.
-        </p>
+        <p className={s.note} style={{ marginTop: 8 }}>{tx.cachTinhPhut(sl.phut.baiHoc, sl.phut.thiMay, sl.phut.appCTL, sl.phut.onThe)}</p>
       </section>
 
       {(khoaCo.length > 0 || sl.tuVung.ielts.luotOn > 0 || sl.tuVung.ctl.tongThe > 0) && (
         <section className={s.card}>
-          <div className={s.cardHead}><h2 className={s.h2}>Khoá học & từ vựng</h2></div>
+          <div className={s.cardHead}><h2 className={s.h2}>{tx.khoaVaTu}</h2></div>
           <div className={s.rows}>
             {khoaCo.map((k) => (
               <div key={k.stage} className={s.row}>
-                <Link href={k.buoiKeTiep ? `${k.duong}?buoi=${k.buoiKeTiep}` : k.duong} className={s.link}>{k.ten}</Link>
-                <div className={s.track} title={`${k.daXongTong}/${k.tongBai} bài`}><div className={s.fill} style={{ width: `${k.tiLe}%` }} /></div>
-                <div className={s.rowMeta}>
-                  +{k.baiXong} bài · {k.tiLe}%{k.baiTap.tb != null ? ` · BT ${k.baiTap.tb}%` : ''}
-                </div>
+                <Link href={k.buoiKeTiep ? `${k.duong}?buoi=${k.buoiKeTiep}` : k.duong} className={s.link}>{tenNoiDung(k.ten, nt)}</Link>
+                <div className={s.track} title={tx.xBai(k.daXongTong, k.tongBai)}><div className={s.fill} style={{ width: `${k.tiLe}%` }} /></div>
+                <div className={s.rowMeta}>{tx.themBai(k.baiXong, k.tiLe, k.baiTap.tb != null ? ` · BT ${k.baiTap.tb}%` : '')}</div>
               </div>
             ))}
           </div>
           <ul className={s.list} style={{ marginTop: 12 }}>
             {sl.tuVung.ielts.luotOn > 0 && (
-              <li>Thẻ IELTS: {sl.tuVung.ielts.luotOn} lượt ôn, {sl.tuVung.ielts.moi} từ mới{sl.tuVung.ielts.tiLeNho != null ? `, nhớ ${sl.tuVung.ielts.tiLeNho}%` : ''} · đã thuộc {sl.tuVung.ielts.daThuoc} từ</li>
+              <li>{tx.theIelts(sl.tuVung.ielts.luotOn, sl.tuVung.ielts.moi, sl.tuVung.ielts.tiLeNho != null ? tx.nhoPhanTram(sl.tuVung.ielts.tiLeNho) : '', sl.tuVung.ielts.daThuoc)}</li>
             )}
             {sl.tuVung.ctl.tongThe > 0 && (
-              <li>Sổ tay CT Language: +{sl.tuVung.ctl.moi} từ, ôn {sl.tuVung.ctl.daOn} từ · nhớ sâu {sl.tuVung.ctl.nhoSau}/{sl.tuVung.ctl.tongThe} · đến hạn {sl.tuVung.ctl.denHan}</li>
+              <li>{tx.soTayCtl(sl.tuVung.ctl.moi, sl.tuVung.ctl.daOn, sl.tuVung.ctl.nhoSau, sl.tuVung.ctl.tongThe, sl.tuVung.ctl.denHan)}</li>
             )}
             {sl.tuVung.loTrinh && sl.tuVung.loTrinh.ngayDaXong > 0 && (
-              <li>Lộ trình từ vựng theo ngày: xong {sl.tuVung.loTrinh.ngayDaXong}/{sl.tuVung.loTrinh.tongNgay} ngày{sl.tuVung.loTrinh.ngayKeTiep ? ` · tiếp theo: ${sl.tuVung.loTrinh.ngayKeTiep.ten}` : ''}</li>
+              <li>{tx.loTrinhTu(sl.tuVung.loTrinh.ngayDaXong, sl.tuVung.loTrinh.tongNgay, sl.tuVung.loTrinh.ngayKeTiep ? tx.tiepTheo(tenNoiDung(sl.tuVung.loTrinh.ngayKeTiep.ten, nt)) : '')}</li>
             )}
             {(sl.soLoi.moi > 0 || sl.soLoi.denHan > 0) && (
-              <li>Sổ lỗi: {sl.soLoi.moi} câu sai mới, {sl.soLoi.vung} câu ôn vững, {sl.soLoi.denHan} câu đến hạn làm lại</li>
+              <li>{tx.soLoi(sl.soLoi.moi, sl.soLoi.vung, sl.soLoi.denHan)}</li>
             )}
           </ul>
         </section>
@@ -109,9 +116,9 @@ function SoLieu({ sl }: { sl: SoLieuTuan }) {
 
       {kyCo.length > 0 && (
         <section className={s.card}>
-          <div className={s.cardHead}><h2 className={s.h2}>Thi máy IELTS</h2>{sl.thi.bandTong != null && <span className={s.badge}>Full test: band {sl.thi.bandTong}</span>}</div>
+          <div className={s.cardHead}><h2 className={s.h2}>{tx.thiMayIelts}</h2>{sl.thi.bandTong != null && <span className={s.badge}>Full test: band {sl.thi.bandTong}</span>}</div>
           <table className={s.table}>
-            <thead><tr><th>Kỹ năng</th><th>Lượt</th><th>Band tuần này</th><th>Tuần trước</th><th>% đúng</th></tr></thead>
+            <thead><tr><th>{tx.kyNang}</th><th>{tx.luot}</th><th>{tx.bandTuanNay}</th><th>{tx.tuanTruoc}</th><th>{tx.phanTramDung}</th></tr></thead>
             <tbody>
               {kyCo.map((k) => {
                 const x = sl.thi.kyNang[k];
@@ -127,7 +134,7 @@ function SoLieu({ sl }: { sl: SoLieuTuan }) {
           </table>
           {[['Writing', sl.thi.tieuChiViet], ['Speaking', sl.thi.tieuChiNoi]].map(([ten, tc]) => tc && (
             <div key={ten as string} style={{ marginTop: 14 }}>
-              <div className={s.note} style={{ marginBottom: 6 }}>{ten as string} — trung bình từng tiêu chí (AI chấm ở phòng thi máy)</div>
+              <div className={s.note} style={{ marginBottom: 6 }}>{ten as string}{' '}{tx.tieuChi}</div>
               <div className={s.rows}>
                 {Object.entries(tc as Record<string, number>).map(([ma, band]) => (
                   <div key={ma} className={s.row}>
@@ -139,7 +146,7 @@ function SoLieu({ sl }: { sl: SoLieuTuan }) {
               </div>
             </div>
           ))}
-          {sl.thi.azure != null && <p className={s.note} style={{ marginTop: 8 }}>Điểm phát âm (Azure) trung bình các lượt Speaking: {sl.thi.azure}/100.</p>}
+          {sl.thi.azure != null && <p className={s.note} style={{ marginTop: 8 }}>{tx.azure(sl.thi.azure)}</p>}
         </section>
       )}
     </>
@@ -147,6 +154,8 @@ function SoLieu({ sl }: { sl: SoLieuTuan }) {
 }
 
 function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => void; dangTao: boolean }) {
+  const tx = useChu(CHU_LOP);
+  const nt = useTieng();
   const nx = bc.nhanXet;
   const sl = bc.soLieu;
   const hetLuot = bc.conLanTaoLai != null && bc.conLanTaoLai <= 0;
@@ -154,17 +163,18 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
     <div>
       <section className={s.card}>
         <div className={s.cardHead}>
-          <h2 className={s.h2}>Tuần {ddmm(bc.tuNgay)} – {ddmm(bc.denNgay)}{bc.dangDo ? ' (đang học, tính tới hôm nay)' : ''}</h2>
+          <h2 className={s.h2}>{tx.tuanTu(ddmm(bc.tuNgay), ddmm(bc.denNgay), bc.dangDo ? tx.dangHocTuan : '')}</h2>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-            <span className={`${s.badge} ${bc.nguon === 'ma' ? s.badgeWarn : ''}`} title={bc.nguon === 'ai' ? 'Chữ do CuongMini viết dựa trên số liệu' : 'AI chưa viết được — chữ do hệ thống tự soạn từ số liệu'}>
-              {bc.nguon === 'ai' ? 'CuongMini viết' : 'Bản tự động (chưa có AI)'}
+            <span className={`${s.badge} ${bc.nguon === 'ma' ? s.badgeWarn : ''}`} title={bc.nguon === 'ai' ? tx.chuCuongMini : tx.chuHeThong}>
+              {bc.nguon === 'ai' ? tx.cuongMiniViet : tx.banTuDong}
             </span>
             <button type="button" className={s.btn} onClick={onTaoLai} disabled={dangTao || hetLuot}
-              title={hetLuot ? 'Đã hết lượt tạo lại của tuần này' : 'Tính lại số liệu và viết lại nhận xét'}>
-              {dangTao ? 'Đang tạo…' : `Tạo lại${bc.conLanTaoLai != null ? ` (còn ${bc.conLanTaoLai})` : ''}`}
+              title={hetLuot ? tx.hetLuotTao : tx.tinhLai}>
+              {dangTao ? tx.dangTao : tx.taoLai(bc.conLanTaoLai != null ? tx.conLuot(bc.conLanTaoLai) : '')}
             </button>
           </span>
         </div>
+        <GhiChuTiengViet chu={nx.tongQuan} className={s.note} />
         <p className={s.lead}>{nx.tongQuan}</p>
       </section>
 
@@ -172,22 +182,22 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
 
       {nx.diemManh.length > 0 && (
         <section className={s.card}>
-          <div className={s.cardHead}><h2 className={s.h2}>Điểm mạnh</h2></div>
+          <div className={s.cardHead}><h2 className={s.h2}>{tx.diemManh}</h2></div>
           <ul className={s.list}>{nx.diemManh.map((x, i) => <li key={i}>{x}</li>)}</ul>
         </section>
       )}
 
       {bc.diemYeu.length > 0 && (
         <section className={s.card}>
-          <div className={s.cardHead}><h2 className={s.h2}>{bc.diemYeu.length} điểm yếu ưu tiên</h2><span className={s.note}>Xếp theo mức ảnh hưởng, mỗi điểm có số liệu làm bằng chứng</span></div>
+          <div className={s.cardHead}><h2 className={s.h2}>{tx.diemYeu(bc.diemYeu.length)}</h2><span className={s.note}>{tx.xepTheo}</span></div>
           {bc.diemYeu.map((y, i) => {
             const v = nx.diemYeu.find((x) => x.ma === y.ma);
             return (
               <div key={y.ma} className={s.weak}>
                 <div className={s.weakHead}><span className={s.weakNo}>{i + 1}</span><span className={s.weakTitle}>{y.tieuDe}</span></div>
                 <div className={s.evidence}>📊 {y.bangChung}</div>
-                {v && v.nhanXet !== y.bangChung && <p className={s.weakText}><b>Vì sao quan trọng:</b> {v.nhanXet}</p>}
-                {v && <p className={s.weakText}><b>Cách sửa:</b> {v.cachSua}</p>}
+                {v && v.nhanXet !== y.bangChung && <p className={s.weakText}><b>{tx.viSao}</b> {v.nhanXet}</p>}
+                {v && <p className={s.weakText}><b>{tx.cachSua}</b> {v.cachSua}</p>}
                 <Link href={y.lienKet.href} className={s.link}>{y.lienKet.nhan} →</Link>
               </div>
             );
@@ -196,14 +206,14 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
       )}
 
       <section className={s.card}>
-        <div className={s.cardHead}><h2 className={s.h2}>Kế hoạch tuần sau</h2><span className={s.note}>Bấm vào việc để mở đúng bài / ngày học</span></div>
+        <div className={s.cardHead}><h2 className={s.h2}>{tx.keHoach}</h2><span className={s.note}>{tx.bamViec}</span></div>
         <div className={s.plan}>
           {bc.keHoach.map((d) => (
             <div key={d.ngay} className={s.day}>
-              <div className={s.dayHead}>{d.thu}<span className={s.dayDate}>{ddmm(d.ngay)}</span></div>
+              <div className={s.dayHead}>{tenThu(d.thu, nt)}<span className={s.dayDate}>{ddmm(d.ngay)}</span></div>
               {d.viec.map((v, i) => (
                 <Link key={i} href={v.href} className={s.task}>
-                  {v.nhan}<span className={s.taskMeta}>{LOAI_VIEC[v.loai] ?? v.loai} · ~{v.phut} phút</span>
+                  {tenNoiDung(v.nhan, nt)}<span className={s.taskMeta}>{tx.viecPhut(LOAI_VIEC(tx)[v.loai] ?? v.loai, v.phut)}</span>
                 </Link>
               ))}
               {nx.keHoachGhiChu[d.thu] && <div className={s.dayNote}>{nx.keHoachGhiChu[d.thu]}</div>}
@@ -214,21 +224,21 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
 
       <div className={s.msg}>
         <span aria-hidden style={{ fontSize: 26 }}>🐻</span>
-        <div><div className={s.msgName}>CuongMini nhắn</div><p className={s.lead} style={{ fontSize: 15 }}>{nx.loiNhan}</p></div>
+        <div><div className={s.msgName}>{tx.cuongMiniNhan}</div><p className={s.lead} style={{ fontSize: 15 }}>{nx.loiNhan}</p></div>
       </div>
 
       {sl.nguonDuLieu && (
         <details className={s.card}>
-          <summary className={s.h2} style={{ cursor: 'pointer' }}>Nguồn dữ liệu của báo cáo này</summary>
+          <summary className={s.h2} style={{ cursor: 'pointer' }}>{tx.nguonDuLieu}</summary>
           <div className={s.src} style={{ marginTop: 12 }}>
             {sl.nguonDuLieu.map((n) => (
               <div key={n.ma} style={{ display: 'contents' }}>
                 <span className={n.co ? s.srcOk : s.srcNo}>{n.co ? '✓' : '–'}</span>
-                <span>{n.ten}{n.ghiChu && <span className={s.srcNote}> — {n.ghiChu}</span>}</span>
+                <span>{tenNoiDung(n.ten, nt)}{n.ghiChu && <span className={s.srcNote}> — {tenNoiDung(n.ghiChu, nt)}</span>}</span>
               </div>
             ))}
           </div>
-          <p className={s.note} style={{ marginTop: 10 }}>✓ = tuần này có dữ liệu. – = không có dữ liệu tuần này, hoặc máy chủ không lưu loại này.</p>
+          <p className={s.note} style={{ marginTop: 10 }}>{tx.nguonGiai}</p>
         </details>
       )}
     </div>
@@ -236,6 +246,7 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
 }
 
 export default function NhanXetTuanPage() {
+  const tx = useChu(CHU_LOP);
   const code = String(useParams().code ?? '');
   const isAuthenticated = useAuthStore((x) => x.isAuthenticated);
   const isHydrated = useAuthStore((x) => x.isHydrated);
@@ -292,52 +303,42 @@ export default function NhanXetTuanPage() {
 
   if (code !== 'en') {
     return (
-      <main className={s.root}><div className={`${s.wrap} ${s.center}`}>
-        Nhận xét tuần hiện có cho tiếng Anh. <Link href="/language/en/nhan-xet-tuan" className={s.link}>Mở nhận xét tiếng Anh</Link>
+      <main className={s.root}><div className={`${s.wrap} ${s.center}`}>{tx.chiTiengAnh}{' '}<Link href="/language/en/nhan-xet-tuan" className={s.link}>{tx.moNhanXetAnh}</Link>
       </div></main>
     );
   }
 
   return (
+    <AoTieng code="en">
     <main className={s.root}>
       <div className={s.wrap}>
-        <div className={s.top}>
-          <Link href="/language/en" className={s.back}>← Tiếng Anh</Link>
-        </div>
-        <h1 className={s.h1}>Nhận xét học tập tuần</h1>
-        <p className={s.sub}>CuongMini đọc số liệu thật của bạn (IELTS Tập 1–5, Giao tiếp, thi máy, sổ lỗi, thẻ từ, app CT Language) và chỉ đúng chỗ cần sửa.</p>
+        <h1 className={s.h1}>{tx.nhanXetHocTap}</h1>
+        <p className={s.sub}>{tx.nhanXetMo}</p>
 
         {!isHydrated ? (
-          <div className={s.center}><div className={s.spinner} />Đang tải…</div>
+          <div className={s.center}><div className={s.spinner} />{tx.dangTai}</div>
         ) : !isAuthenticated ? (
-          <div className={s.center}>
-            Cần đăng nhập để CuongMini đọc tiến độ học theo tài khoản của bạn.{' '}
-            <Link href="/login" className={s.link}>Đăng nhập</Link>
+          <div className={s.center}>{tx.canDangNhap}{' '}<Link href="/login" className={s.link}>{tx.dangNhap}</Link>
           </div>
         ) : (
           <div className={s.layout} style={{ marginTop: 20 }}>
-            <aside className={s.side} aria-label="Các tuần">
-              {ds?.ds.map((w) => (
-                <button key={w.tuan} type="button" className={`${s.week} ${chon === w.tuan ? s.weekOn : ''}`} onClick={() => void mo(w.tuan)}>
-                  {ddmm(w.tuNgay)} – {ddmm(w.denNgay)}{w.dangDo ? ' · dở' : ''}
-                  <div className={s.weekMeta}>{w.trong ? 'Chưa có hoạt động' : `${w.ngayHoc}/${w.soNgayTinh} ngày · ${w.phut}′ · ${w.baiXong} bài`}</div>
-                </button>
-              ))}
+            <aside className={s.side} aria-label={tx.cacTuan}>
+              <div className={s.dsTuan}>
+                {ds?.ds.map((w) => (
+                  <button key={w.tuan} type="button" className={`${s.week} ${chon === w.tuan ? s.weekOn : ''}`} onClick={() => void mo(w.tuan)}>
+                    {ddmm(w.tuNgay)} – {ddmm(w.denNgay)}{w.dangDo ? tx.dangDo : ''}
+                    <div className={s.weekMeta}>{w.trong ? tx.chuaHoatDong : tx.tomTatTuan(w.ngayHoc, w.soNgayTinh, w.phut, w.baiXong)}</div>
+                  </button>
+                ))}
+              </div>
               {ds && !coTuanNay && (
-                <button type="button" className={s.btn} disabled={dangTao} onClick={() => void tao(ds.tuanHienTai)}>
-                  + Tuần đang học (tới hôm nay)
-                </button>
+                <button type="button" className={s.btn} disabled={dangTao} onClick={() => void tao(ds.tuanHienTai)}>{tx.themTuanNay}</button>
               )}
               {ds && (
                 <>
                   <label className={s.toggle} style={{ marginTop: 10 }}>
-                    <input type="checkbox" checked={ds.caiDat.guiEmail} onChange={(e) => void doiEmail(e.target.checked)} />
-                    Gửi email tóm tắt mỗi tuần
-                  </label>
-                  <p className={s.sideNote}>
-                    Báo cáo tự tạo khi bạn mở trang sau mỗi tuần (thứ Hai → Chủ nhật).
-                    {ds.tranTaoLai != null ? ` Mỗi tuần được tạo lại tối đa ${ds.tranTaoLai} lần.` : ''}
-                  </p>
+                    <input type="checkbox" checked={ds.caiDat.guiEmail} onChange={(e) => void doiEmail(e.target.checked)} />{tx.guiEmail}</label>
+                  <p className={s.sideNote}>{tx.baoCaoTuTao(ds.tranTaoLai != null ? tx.tranTaoLai(ds.tranTaoLai) : '')}</p>
                 </>
               )}
             </aside>
@@ -345,18 +346,19 @@ export default function NhanXetTuanPage() {
             <div>
               {loi && <div className={s.error} role="alert">{loi}</div>}
               {dangTao ? (
-                <div className={`${s.card} ${s.center}`}><div className={s.spinner} />CuongMini đang đọc số liệu tuần của bạn và viết nhận xét… (thường 10–40 giây)</div>
+                <div className={`${s.card} ${s.center}`}><div className={s.spinner} />{tx.dangDocSoLieu}</div>
               ) : dangTai ? (
-                <div className={`${s.card} ${s.center}`}><div className={s.spinner} />Đang mở báo cáo…</div>
+                <div className={`${s.card} ${s.center}`}><div className={s.spinner} />{tx.dangMo}</div>
               ) : bc ? (
                 <BaoCao bc={bc} dangTao={dangTao} onTaoLai={() => void tao(bc.tuan, true)} />
               ) : ds && !loi ? (
-                <div className={`${s.card} ${s.center}`}>Chưa có báo cáo nào.</div>
+                <div className={`${s.card} ${s.center}`}>{tx.chuaCoBaoCao}</div>
               ) : null}
             </div>
           </div>
         )}
       </div>
     </main>
+    </AoTieng>
   );
 }

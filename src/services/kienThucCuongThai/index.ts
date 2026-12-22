@@ -141,7 +141,7 @@ function dungChiTiet(boGia: boolean): string {
     '',
     '## Các trang trên cuongthai.com (đường dẫn tương đối từ https://cuongthai.com)',
     // [nav] — chỉ mục KHÔNG gate hoặc gate theo cờ đang bật; bỏ mục chỉ admin thấy (/bang-hoc, /admin).
-    '- Học: /academy (môn Đại học FPT theo ngành và kỳ — slide, ghi chú, luyện đề) · /courses (khoá tự học xếp theo kỳ, từ dòng lệnh đầu tiên tới hệ thống thật) · /roadmap (lộ trình nghề: frontend, backend, DevOps, dữ liệu) · /hoc-tap (huấn luyện học kỳ: AI lập kế hoạch từng môn, báo nguy cơ trượt) · /my-courses (học tiếp) · /certificates/my (chứng chỉ khi học xong khoá).',
+    '- Học: /academy (môn Đại học FPT theo ngành và kỳ — slide, ghi chú, luyện đề) · /courses (khoá tự học xếp theo kỳ, từ dòng lệnh đầu tiên tới hệ thống thật) · /roadmap (lộ trình nghề: frontend, backend, DevOps, dữ liệu) · /hoc-tap (huấn luyện học kỳ: AI lập kế hoạch từng môn, báo nguy cơ trượt) · /my-courses (học tiếp) · /certificates/my (chứng nhận khi học xong khoá).',
     // [ctc] hoiDap "CT Courses có miễn phí không?" — phần mở học miễn phí, Pro mở khoá toàn bộ.
     `- Học miễn phí phần mở của Academy, khoá học, lộ trình và Code Lab; ${boGia ? 'tài khoản Pro' : 'gói Pro'} mở khoá toàn bộ bài học, đề luyện và nâng giới hạn AI.`,
     '- Thi & đọc: /exam (thi thử FE trắc nghiệm và PE code/viết/nói với đề thật, chấm tự động và bằng AI; cần đăng nhập để làm bài) · /exam/mo-phong (thi thử FE · PE theo môn) · /books (thư viện sách) · /tu-dien-lenh (từ điển lệnh terminal Linux/macOS/Windows/git/docker/cloud) · /kham-pha (video 10–15 phút về máy tính, Internet, AI…).',

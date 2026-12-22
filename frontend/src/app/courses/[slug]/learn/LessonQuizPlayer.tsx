@@ -97,7 +97,11 @@ export default function LessonQuizPlayer({
     if (submittedRef.current) return;
     submittedRef.current = true;
     setSubmitted(true);
-    if (luuLuotCho) ghi(() => coursesApi.submitLessonQuiz(luuLuotCho, mcAnswers));
+    if (luuLuotCho) ghi(async () => {
+      const r = await coursesApi.submitLessonQuiz(luuLuotCho, mcAnswers);
+      // Quiz này là phần cuối cùng còn thiếu ⇒ máy chủ vừa cấp chứng nhận, trang học hỏi lại để hiện băng chúc mừng.
+      if ((r.data as { data?: { certificateNumber?: string } })?.data?.certificateNumber) window.dispatchEvent(new Event('ct:chung-nhan'));
+    });
     onSubmitted?.();
   }, [onSubmitted, ghi, luuLuotCho, mcAnswers]);
   const submitRef = useRef(submit);

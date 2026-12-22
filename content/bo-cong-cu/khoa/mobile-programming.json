@@ -1,0 +1,17 @@
+{
+  "khoa": "mobile-programming",
+  "ma": "PRM392",
+  "ngayKiem": "2026-12-23",
+  "sau": "prm392-clo",
+  "caiDat": "prm392-cong-cu",
+  "congCu": [
+    {
+      "id": "android-studio",
+      "muc": "ngay",
+      "soBai": 3
+    }
+  ],
+  "nhomVideo": [
+    "tool-18-1"
+  ]
+}

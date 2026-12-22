@@ -1,0 +1,17 @@
+{
+  "khoa": "ui-ux-design",
+  "ma": "WDU203c",
+  "ngayKiem": "2026-12-23",
+  "sau": "wdu203c-clo",
+  "caiDat": "wdu203c-cong-cu",
+  "congCu": [
+    {
+      "id": "figma",
+      "muc": "ngay",
+      "soBai": 4
+    }
+  ],
+  "nhomVideo": [
+    "tool-17-1"
+  ]
+}

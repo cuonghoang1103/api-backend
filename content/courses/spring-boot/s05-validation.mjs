@@ -1326,7 +1326,7 @@ ${OUT55_GIAI}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ5 = [
   Q('A record field is annotated @Size(max = 80) only. The client sends "studentName": null. Result?|||Một trường record chỉ có @Size(max = 80). Client gửi "studentName": null. Kết quả?', [
     '400 — null has no length|||400 — null không có độ dài',

@@ -10,6 +10,7 @@
  */
 import { prisma } from '../../config/database.js';
 import { NGUONG_BYTE } from '../khoaDaSoan.js';
+import { laBaiKhongTinh, LOAI_BAI_KHONG_TINH } from './baiKhongTinh.js';
 import { COT_QUYEN, hieuLucKhoa } from './cheDoQuyen.js';
 import { SO_BAI_HOC_THU } from './hangSoHocThu.js';
 
@@ -33,7 +34,7 @@ export interface BaiXetHocThu {
 }
 
 /** Quiz, đáp án: không phải bài để học thử. */
-const LOAI_BO = new Set(['QUIZ', 'SOLUTION', 'EXAM', 'TEST']);
+const LOAI_BO = new Set(['QUIZ', 'SOLUTION', 'EXAM', 'TEST', LOAI_BAI_KHONG_TINH]);
 /** Trang danh mục tài liệu tham khảo đứng đầu nhiều môn Academy — không phải bài giảng. */
 const BAI_PHU = /(^|-)tai-lieu-tham-khao(-|$)/;
 
@@ -64,5 +65,8 @@ export async function baiHocThuCuaKhoa(courseId: number): Promise<Set<number>> {
     ORDER BY cs.sort_order, cs.id, l.sort_order, l.id`;
   if (!rows.length) return new Set();
   const c = await prisma.course.findUniqueOrThrow({ where: { id: courseId }, select: COT_QUYEN });
-  return new Set(chonBaiHocThu(rows[0]!.khoa, rows, NGOAI_LE, (await hieuLucKhoa(c)).soBaiThu));
+  const mo = new Set(chonBaiHocThu(rows[0]!.khoa, rows, NGOAI_LE, (await hieuLucKhoa(c)).soBaiThu));
+  // Bài Bộ công cụ không chiếm suất học thử nhưng luôn mở theo: xem trước cần cài gì thì mới quyết học hay không.
+  if (mo.size) for (const b of rows) if (laBaiKhongTinh(b.lessonType)) mo.add(b.id);
+  return mo;
 }

@@ -226,12 +226,23 @@ const nextConfig = {
           },
         ],
       },
+      // Khung phát podcast của trang Không gian (22/12/2026): podcast RSS phát thẳng từ máy chủ của từng podcast, tên miền nào cũng có.
+      // Thay vì mở `media-src https:` cho CẢ web, chỉ trang một thẻ <audio> này được phép; nó không có script, không gọi được gì khác.
+      {
+        source: '/podcast-phat.html',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'no-referrer' },
+          { key: 'Content-Security-Policy', value: "default-src 'none'; media-src https: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests" },
+        ],
+      },
       {
         // LOẠI TRỪ /playground: nó có bộ header riêng ở trên.
         // Cần thiết vì Next.js cho quy tắc này thắng quy tắc riêng bất kể đặt
         // trước hay sau (đã đo khi thử tách cache cho assets/). Không loại ra thì
         // CSP toàn site vẫn đè lên và sân chơi vẫn hỏng.
-        source: '/:path((?!playground(?:/|$)).*)',
+        source: '/:path((?!playground(?:/|$)|podcast-phat\\.html$).*)',
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },

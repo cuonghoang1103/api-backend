@@ -1,0 +1,506 @@
+[
+ {
+  "ma": "openverse:c98d6aa4-9807-4fe8-9c87-dd27bfdc20b7",
+  "ten": "Monday",
+  "tacGia": "Viktor Séthy",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1544399",
+  "giay": 228,
+  "tamTrang": "khong-loi,thu-gian"
+ },
+ {
+  "ma": "openverse:ce5b7b06-fe6b-4ebb-97aa-5f6da3a793a9",
+  "ten": "Inhale Part 2",
+  "tacGia": "Peter Rudenko",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1264971",
+  "giay": 189,
+  "tamTrang": "khong-loi,tap-trung"
+ },
+ {
+  "ma": "openverse:6e1be236-bb9c-46a1-b113-1a769d830559",
+  "ten": "Echoes of Fall",
+  "tacGia": "Razvan Veina",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1275144",
+  "giay": 169,
+  "tamTrang": "khong-loi,thu-gian"
+ },
+ {
+  "ma": "openverse:0dfbacbb-ed32-46e0-856f-950ca760902e",
+  "ten": "Peace Within",
+  "tacGia": "Peter Rudenko",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1265014",
+  "giay": 182,
+  "tamTrang": "khong-loi,ngu"
+ },
+ {
+  "ma": "openverse:7da0c30d-0d15-4d1e-9b99-6d2c44269657",
+  "ten": "Iced Spring Theme",
+  "tacGia": "Peter Rudenko",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1264964",
+  "giay": 146,
+  "tamTrang": "khong-loi,tap-trung"
+ },
+ {
+  "ma": "openverse:71ebee93-4105-493d-a069-1f3c31fc6571",
+  "ten": "Slow Motion Part 3",
+  "tacGia": "Peter Rudenko",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1264999",
+  "giay": 207,
+  "tamTrang": "khong-loi,ngu"
+ },
+ {
+  "ma": "openverse:47c08678-fc79-4141-8033-d81a3bf4216c",
+  "ten": "Inner Mechanics",
+  "tacGia": "Peter Rudenko",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1265060",
+  "giay": 293,
+  "tamTrang": "khong-loi,tap-trung"
+ },
+ {
+  "ma": "openverse:3604c9ba-e3fb-423f-8666-c046d3383969",
+  "ten": "Stay 17",
+  "tacGia": "Peter Rudenko",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1264972",
+  "giay": 151,
+  "tamTrang": "khong-loi,thu-gian"
+ },
+ {
+  "ma": "openverse:dab8f926-9299-45d4-87a4-046757bdaf30",
+  "ten": "Thursday",
+  "tacGia": "Viktor Séthy",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1544403",
+  "giay": 243,
+  "tamTrang": "khong-loi,thu-gian"
+ },
+ {
+  "ma": "openverse:11a886ea-5d5b-4d27-80a1-d78ee55816c6",
+  "ten": "Friday",
+  "tacGia": "Viktor Séthy",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1544404",
+  "giay": 289,
+  "tamTrang": "khong-loi,thu-gian"
+ },
+ {
+  "ma": "openverse:297e676f-18e5-478c-9a39-e707f56eb5be",
+  "ten": "Ambient Voyager",
+  "tacGia": "Zeropage",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/20231",
+  "giay": 235,
+  "tamTrang": "tap-trung"
+ },
+ {
+  "ma": "openverse:7ddc1cd0-615c-4b1d-997f-74b93335693f",
+  "ten": "Ambient India",
+  "tacGia": "Zeropage",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/20232",
+  "giay": 386,
+  "tamTrang": "tap-trung"
+ },
+ {
+  "ma": "openverse:6e80aa1f-c686-4b35-8d05-e5dbf3f5e917",
+  "ten": "DreamDance 32 [ambient]",
+  "tacGia": "Hardcore Scm",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1196239",
+  "giay": 350,
+  "tamTrang": "tap-trung,ngu"
+ },
+ {
+  "ma": "openverse:38258435-65ac-40b6-adc4-3dd493fc71db",
+  "ten": "Equilibrium [ambient]",
+  "tacGia": "Hardcore Scm",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1196245",
+  "giay": 378,
+  "tamTrang": "thu-gian,ngu"
+ },
+ {
+  "ma": "openverse:cd2d2688-fd4c-4104-b353-6073a08f709c",
+  "ten": "DreamDance 30 [ambient]",
+  "tacGia": "Hardcore Scm",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1196389",
+  "giay": 402,
+  "tamTrang": "tap-trung,ngu"
+ },
+ {
+  "ma": "openverse:b74ad847-cbd4-42c7-9f62-c208a198027e",
+  "ten": "Ambiental Abstract",
+  "tacGia": "Doxent Zsigmond",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1058132",
+  "giay": 233,
+  "tamTrang": "tap-trung"
+ },
+ {
+  "ma": "openverse:5fb5b6d9-2cdb-4a44-8d21-b633a4e4126d",
+  "ten": "Urawa Ambient Music Part 2",
+  "tacGia": "Ambient Samurai - Ichiro NAKAGAWA",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1189636",
+  "giay": 395,
+  "tamTrang": "ngu,tap-trung"
+ },
+ {
+  "ma": "openverse:f7fd3fa0-d8c3-4691-a67e-b68a837df02b",
+  "ten": "Urawa Ambient Music Part 1",
+  "tacGia": "Ambient Samurai - Ichiro NAKAGAWA",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1189633",
+  "giay": 225,
+  "tamTrang": "ngu,tap-trung"
+ },
+ {
+  "ma": "openverse:04ec8a9e-27b1-41be-b941-5547847bd9df",
+  "ten": "my love beside me",
+  "tacGia": "Giocol",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1320264",
+  "giay": 293,
+  "tamTrang": "thu-gian"
+ },
+ {
+  "ma": "openverse:83375cc1-ffa1-4af1-b766-c1641393d1c9",
+  "ten": "Free BGM For Meditation #1",
+  "tacGia": "Ambient Samurai - Ichiro NAKAGAWA",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1065109",
+  "giay": 451,
+  "tamTrang": "ngu"
+ },
+ {
+  "ma": "openverse:57a28b57-6e19-4b28-ac07-a7bfd01d499b",
+  "ten": "Free BGM For Meditation #3",
+  "tacGia": "Ambient Samurai - Ichiro NAKAGAWA",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1074586",
+  "giay": 400,
+  "tamTrang": "ngu"
+ },
+ {
+  "ma": "openverse:2039c941-2e56-465f-9698-248274bfe647",
+  "ten": "Free BGM For Meditation #4",
+  "tacGia": "Ambient Samurai - Ichiro NAKAGAWA",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1074585",
+  "giay": 359,
+  "tamTrang": "ngu"
+ },
+ {
+  "ma": "openverse:aeaf536d-de1e-443c-bfa1-57962d49f086",
+  "ten": "Free BGM For Meditation #9",
+  "tacGia": "Ambient Samurai - Ichiro NAKAGAWA",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1074580",
+  "giay": 271,
+  "tamTrang": "ngu"
+ },
+ {
+  "ma": "openverse:7768ad57-6637-4d9c-a26e-7a2da62c320e",
+  "ten": "Meditation at the Full Moon",
+  "tacGia": "Mark Subbotin",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/1446225",
+  "giay": 439,
+  "tamTrang": "ngu,thu-gian"
+ },
+ {
+  "ma": "openverse:6cec021b-06c9-492d-b5e5-ec1fab4b4c29",
+  "ten": "Rameau in Meditation",
+  "tacGia": "Lena Selyanina",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://www.jamendo.com/track/347139",
+  "giay": 273,
+  "tamTrang": "khong-loi,ngu"
+ },
+ {
+  "ma": "openverse:93e5b85b-d805-4b70-8e28-39f45be95cc6",
+  "ten": "Cool Guitar Background Music Thing",
+  "tacGia": "Seth_Makes_Sounds",
+  "giayPhep": "CC0 1.0",
+  "linkGoc": "https://freesound.org/people/Seth_Makes_Sounds/sounds/684980",
+  "giay": 165,
+  "tamTrang": "lofi"
+ },
+ {
+  "ma": "openverse:e55f8c2f-a12a-4fac-836f-fd56c0abcb21",
+  "ten": "Vanilla Lofi Beat",
+  "tacGia": "Seth_Makes_Sounds",
+  "giayPhep": "CC0 1.0",
+  "linkGoc": "https://freesound.org/people/Seth_Makes_Sounds/sounds/691510",
+  "giay": 185,
+  "tamTrang": "lofi,tap-trung"
+ },
+ {
+  "ma": "openverse:14cf6e26-84fe-425e-a595-d13e9106f4f4",
+  "ten": "Soul Beat",
+  "tacGia": "Seth_Makes_Sounds",
+  "giayPhep": "CC0 1.0",
+  "linkGoc": "https://freesound.org/people/Seth_Makes_Sounds/sounds/672038",
+  "giay": 151,
+  "tamTrang": "lofi,nang-luong"
+ },
+ {
+  "ma": "openverse:ec982276-c429-4281-9596-becfd2c9c1d2",
+  "ten": "Real Chill Beat",
+  "tacGia": "Seth_Makes_Sounds",
+  "giayPhep": "CC0 1.0",
+  "linkGoc": "https://freesound.org/people/Seth_Makes_Sounds/sounds/685302",
+  "giay": 170,
+  "tamTrang": "lofi"
+ },
+ {
+  "ma": "openverse:9295bac9-6259-4270-a28f-6b63259e8dd3",
+  "ten": "Aesthetic Lofi Loop",
+  "tacGia": "Seth_Makes_Sounds",
+  "giayPhep": "CC0 1.0",
+  "linkGoc": "https://freesound.org/people/Seth_Makes_Sounds/sounds/679187",
+  "giay": 160,
+  "tamTrang": "lofi,tap-trung"
+ },
+ {
+  "ma": "openverse:b87456d4-5fea-4e09-999d-1cce27cbbc37",
+  "ten": "keepin the pace",
+  "tacGia": "noel0319",
+  "giayPhep": "CC0 1.0",
+  "linkGoc": "https://freesound.org/people/noel0319/sounds/680399",
+  "giay": 202,
+  "tamTrang": "lofi,tap-trung"
+ },
+ {
+  "ma": "openverse:b73fa9d5-73e5-46a8-8ee6-b2af46346b10",
+  "ten": "FiLo-Chillare-AR04-2_46",
+  "tacGia": "AngeloRizzo",
+  "giayPhep": "CC0 1.0",
+  "linkGoc": "https://freesound.org/people/AngeloRizzo/sounds/652558",
+  "giay": 166,
+  "tamTrang": "lofi"
+ },
+ {
+  "ma": "openverse:463ed270-0637-42ec-88bf-a152ca23e98b",
+  "ten": "2020-03-30 XD250 Full Mix",
+  "tacGia": "Doctor_Dreamchip",
+  "giayPhep": "CC BY 4.0",
+  "linkGoc": "https://freesound.org/people/Doctor_Dreamchip/sounds/512313",
+  "giay": 232,
+  "tamTrang": "lofi,thu-gian"
+ },
+ {
+  "ma": "openverse:78359fc1-565c-4143-9614-e2621726cbe6",
+  "ten": "Dayum",
+  "tacGia": "loveless1017",
+  "giayPhep": "CC0 1.0",
+  "linkGoc": "https://freesound.org/people/loveless1017/sounds/455443",
+  "giay": 269,
+  "tamTrang": "lofi"
+ },
+ {
+  "ma": "wikimedia:89582466",
+  "ten": "Ambient 507050",
+  "tacGia": "Steve Combs",
+  "giayPhep": "CC BY 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=89582466",
+  "giay": 391,
+  "tamTrang": "tap-trung,ngu"
+ },
+ {
+  "ma": "wikimedia:90662609",
+  "ten": "Placid Ambient",
+  "tacGia": "MusicLFiles",
+  "giayPhep": "CC BY 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=90662609",
+  "giay": 141,
+  "tamTrang": "thu-gian,ngu"
+ },
+ {
+  "ma": "wikimedia:97381345",
+  "ten": "Spiritual Ambient",
+  "tacGia": "MusicLFiles",
+  "giayPhep": "CC BY 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=97381345",
+  "giay": 149,
+  "tamTrang": "thu-gian,ngu"
+ },
+ {
+  "ma": "wikimedia:122572955",
+  "ten": "Art Of Silence V2",
+  "tacGia": "Uniq",
+  "giayPhep": "CC BY 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=122572955",
+  "giay": 253,
+  "tamTrang": "tap-trung"
+ },
+ {
+  "ma": "wikimedia:90818447",
+  "ten": "Aurora",
+  "tacGia": "Kevin Hartnell",
+  "giayPhep": "CC BY 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=90818447",
+  "giay": 315,
+  "tamTrang": "tap-trung"
+ },
+ {
+  "ma": "wikimedia:90818456",
+  "ten": "Rue Lake",
+  "tacGia": "Kevin Hartnell",
+  "giayPhep": "CC BY 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=90818456",
+  "giay": 341,
+  "tamTrang": "tap-trung,thu-gian"
+ },
+ {
+  "ma": "wikimedia:155173375",
+  "ten": "Chopin, Nocturne số 2, Op. 9 No. 2",
+  "tacGia": "Frank Lévy (piano)",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=155173375",
+  "giay": 271,
+  "tamTrang": "khong-loi,ngu"
+ },
+ {
+  "ma": "wikimedia:155174151",
+  "ten": "Chopin, Nocturne số 1, Op. 9 No. 1",
+  "tacGia": "Olga Gurevich (piano)",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=155174151",
+  "giay": 337,
+  "tamTrang": "khong-loi,thu-gian"
+ },
+ {
+  "ma": "wikimedia:155173614",
+  "ten": "Chopin, Nocturne số 3, Op. 9 No. 3",
+  "tacGia": "Xuan He (piano)",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=155173614",
+  "giay": 418,
+  "tamTrang": "khong-loi,thu-gian"
+ },
+ {
+  "ma": "wikimedia:155173240",
+  "ten": "Chopin, Nocturne số 4, Op. 15 No. 1",
+  "tacGia": "Luke Faulkner (piano)",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=155173240",
+  "giay": 306,
+  "tamTrang": "khong-loi"
+ },
+ {
+  "ma": "wikimedia:155173239",
+  "ten": "Chopin, Nocturne số 5, Op. 15 No. 2",
+  "tacGia": "Luke Faulkner (piano)",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=155173239",
+  "giay": 204,
+  "tamTrang": "khong-loi,thu-gian"
+ },
+ {
+  "ma": "wikimedia:155173261",
+  "ten": "Chopin, Nocturne số 19, Op. 72 No. 1",
+  "tacGia": "Luke Faulkner (piano)",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=155173261",
+  "giay": 273,
+  "tamTrang": "khong-loi,ngu"
+ },
+ {
+  "ma": "wikimedia:155173385",
+  "ten": "Chopin, Nocturne số 20 (Đô thăng thứ)",
+  "tacGia": "Frank Lévy (piano)",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=155173385",
+  "giay": 225,
+  "tamTrang": "khong-loi,ngu"
+ },
+ {
+  "ma": "wikimedia:28117596",
+  "ten": "Mưa và giông ở Uetersen",
+  "tacGia": "Huhu Uet",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=28117596",
+  "giay": 334,
+  "tamTrang": "mua"
+ },
+ {
+  "ma": "wikimedia:23995498",
+  "ten": "Giông sau ngày hè nóng, phần 1",
+  "tacGia": "stephan",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=23995498",
+  "giay": 254,
+  "tamTrang": "mua"
+ },
+ {
+  "ma": "wikimedia:23995543",
+  "ten": "Giông sau ngày hè nóng, phần 2",
+  "tacGia": "stephan",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=23995543",
+  "giay": 254,
+  "tamTrang": "mua"
+ },
+ {
+  "ma": "wikimedia:23995597",
+  "ten": "Giông sau ngày hè nóng, phần 3",
+  "tacGia": "stephan",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=23995597",
+  "giay": 254,
+  "tamTrang": "mua"
+ },
+ {
+  "ma": "wikimedia:23995644",
+  "ten": "Giông sau ngày hè nóng, phần 4",
+  "tacGia": "stephan",
+  "giayPhep": "Phạm vi công cộng",
+  "linkGoc": "https://commons.wikimedia.org/?curid=23995644",
+  "giay": 254,
+  "tamTrang": "mua"
+ },
+ {
+  "ma": "wikimedia:92773996",
+  "ten": "Giông mùa hè trong rừng",
+  "tacGia": "Serg Childed",
+  "giayPhep": "CC BY-SA 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=92773996",
+  "giay": 534,
+  "tamTrang": "mua,thien-nhien"
+ },
+ {
+  "ma": "wikimedia:17365297",
+  "ten": "Sóng biển xô bờ",
+  "tacGia": "Luftrum",
+  "giayPhep": "CC BY 3.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=17365297",
+  "giay": 120,
+  "tamTrang": "thien-nhien,ngu"
+ },
+ {
+  "ma": "wikimedia:82120515",
+  "ten": "Sóng hồ Okeechobee",
+  "tacGia": "Andrew Migneault",
+  "giayPhep": "CC BY-SA 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=82120515",
+  "giay": 332,
+  "tamTrang": "thien-nhien,ngu"
+ },
+ {
+  "ma": "wikimedia:118086887",
+  "ten": "Chim hót buổi sáng",
+  "tacGia": "Matutinho",
+  "giayPhep": "CC BY-SA 4.0",
+  "linkGoc": "https://commons.wikimedia.org/?curid=118086887",
+  "giay": 433,
+  "tamTrang": "thien-nhien,tap-trung"
+ }
+]

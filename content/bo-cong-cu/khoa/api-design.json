@@ -1,0 +1,93 @@
+{
+  "khoa": "api-design",
+  "ngayKiem": "2026-12-23",
+  "sau": "api-0-9-bat-dau-khi-khong-co",
+  "caiDat": "api-0-2-bo-cong-cu",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 10
+    },
+    {
+      "id": "curl",
+      "muc": "ngay",
+      "soBai": 9
+    },
+    {
+      "id": "postman",
+      "muc": "ngay",
+      "soBai": 4,
+      "tuyChon": true
+    },
+    {
+      "id": "bruno",
+      "muc": "ngay",
+      "soBai": 3,
+      "tuyChon": true
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "18",
+      "bai": "api-12-2-xay-dung",
+      "soBai": 11
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "phienBan": "8.2",
+      "bai": "api-9-1-server-cache",
+      "soBai": 8
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "api-8-1-so-lieu",
+      "soBai": 5
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "api-12-2-xay-dung",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "ghiChu": {
+        "vi": "Để chạy lệnh dựng PostgreSQL trong một hộp riêng. Cài thẳng PostgreSQL lên máy thì không cần Docker.",
+        "en": "Runs PostgreSQL in its own box with one command. If you install PostgreSQL directly, you do not need Docker."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-4-1",
+    "tool-5-1",
+    "tool-1-1",
+    "tool-3-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "Postman (SDN302, SWT301)",
+        "en": "Postman (SDN302, SWT301)"
+      },
+      "oDay": {
+        "vi": "curl trong bài giảng; Postman hoặc Bruno mở cùng API đó",
+        "en": "curl in the lessons; Postman or Bruno call the same API"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/api-design-practice"
+    },
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

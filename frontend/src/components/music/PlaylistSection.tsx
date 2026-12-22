@@ -157,9 +157,10 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+        // 1 tới 3 playlist: thẻ nằm ngang, thấp. Thẻ vuông lớn chỉ khi có từ 4 cái, không thì một playlist chiếm nửa màn hình đầu.
+        <div className={playlists.length <= 3 ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3' : 'grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'}>
           {playlists.map((pl) => (
-            <PlaylistCard key={pl.id} playlist={pl} onClick={onPlaylistClick} />
+            <PlaylistCard key={pl.id} playlist={pl} onClick={onPlaylistClick} ngang={playlists.length <= 3} />
           ))}
         </div>
       )}
@@ -221,7 +222,7 @@ export default function PlaylistSection({ onPlaylistClick }: PlaylistSectionProp
                     ) : (
                       <div className="flex flex-col items-center gap-1 nhac-c3">
                         <Upload className="w-8 h-8" />
-                        <span className="text-xs">Chon anh bia</span>
+                        <span className="text-xs">Chọn ảnh bìa</span>
                       </div>
                     )}
                   </div>

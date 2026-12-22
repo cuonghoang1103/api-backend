@@ -33,6 +33,8 @@ import { BAND_STAGES } from '@/app/tech-trends/ielts/data/roadmap';
 import cs from '@/components/sach-hoc/course.module.css';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import s from './thi.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
 
 /* ── Hình dạng dữ liệu máy chủ trả về (payload kho nội dung) ─────────── */
 type Cau = { q: string; answer: string; alt?: string[]; why?: string; whyNot?: string; options?: string[]; kind?: string };
@@ -49,7 +51,7 @@ type KetQuaBand = { bandDoc: number | null; bandNghe: number | null; bandTong: n
 
 const KEY = 'ielts-phong-thi:luot';
 const THU_TU: Phase[] = ['nghe', 'doc', 'viet', 'ketqua'];
-const TEN: Record<Phase, string> = { nghe: 'Listening', doc: 'Reading', viet: 'Writing', ketqua: 'Kết quả' };
+const TEN = (lg: Lg): Record<Phase, string> => ({ nghe: 'Listening', doc: 'Reading', viet: 'Writing', ketqua: CHU[lg].ketQua });
 const GIONG: Voice[] = ['uk-nu', 'uk-nam', 'us-nu', 'us-nam'];
 
 const phutCua = (de: De, p: Phase) => (p === 'nghe' ? de.phan.nghe.phut : p === 'doc' ? de.phan.doc.phut : p === 'viet' ? de.phan.viet.phut : 0);
@@ -73,6 +75,7 @@ function cham(de: De, ans: Record<string, string>) {
 
 /* ── Đồng hồ ─────────────────────────────────────────────────────────── */
 function DongHo({ endAt, onHet }: { endAt: number; onHet: () => void }) {
+  const tx = CHU[useTranslation().locale];
   const [now, setNow] = useState(() => Date.now());
   const het = useRef(onHet);
   het.current = onHet;
@@ -85,7 +88,7 @@ function DongHo({ endAt, onHet }: { endAt: number; onHet: () => void }) {
   const mm = String(Math.floor(con / 60)).padStart(2, '0');
   const ss = String(con % 60).padStart(2, '0');
   return (
-    <span className={`${s.clock} ${con <= 300 ? s.clockLow : ''}`} role="timer" aria-label={`Còn ${mm} phút ${ss} giây`}>
+    <span className={`${s.clock} ${con <= 300 ? s.clockLow : ''}`} role="timer" aria-label={tx.dongHoConLai(mm, ss)}>
       <Clock size={15} /> {mm}:{ss}
     </span>
   );
@@ -93,12 +96,13 @@ function DongHo({ endAt, onHet }: { endAt: number; onHet: () => void }) {
 
 /* ── Một câu hỏi ─────────────────────────────────────────────────────── */
 function CauHoi({ k, n, c, v, set, xem }: { k: string; n: number; c: Cau; v: string; set: (k: string, v: string) => void; xem: boolean }) {
+  const tx = CHU[useTranslation().locale];
   const dung = xem && isCorrect(v, c.answer, c.alt);
   return (
     <div className={`${s.q} ${xem ? (dung ? s.qGood : s.qBad) : ''}`}>
       <div className={s.qText}><b className={s.qNum}>{n}</b> {c.q}</div>
       {c.options?.length ? (
-        <div className={s.opts} role="radiogroup" aria-label={`Câu ${n}`}>
+        <div className={s.opts} role="radiogroup" aria-label={tx.cau(n)}>
           {c.options.map((o) => (
             <label key={o} className={`${s.opt} ${v === o ? s.optOn : ''}`}>
               <input type="radio" name={k} checked={v === o} disabled={xem} onChange={() => set(k, o)} />
@@ -107,12 +111,12 @@ function CauHoi({ k, n, c, v, set, xem }: { k: string; n: number; c: Cau; v: str
           ))}
         </div>
       ) : (
-        <input className={s.gap} value={v} disabled={xem} onChange={(e) => set(k, e.target.value)} placeholder="Câu trả lời…" autoComplete="off" spellCheck={false} />
+        <input className={s.gap} value={v} disabled={xem} onChange={(e) => set(k, e.target.value)} placeholder={tx.cauTraLoi} autoComplete="off" spellCheck={false} />
       )}
       {xem && (
         <div className={s.why}>
-          {dung ? <span className={s.good}><Check size={14} className="inline" /> Đúng</span>
-            : <span className={s.bad}><X size={14} className="inline" /> {v ? <>Bạn chọn: <s>{v}</s> · </> : 'Bỏ trống · '}Đáp án: <b>{c.answer}</b></span>}
+          {dung ? <span className={s.good}><Check size={14} className="inline" />{' '}{tx.dung}</span>
+            : <span className={s.bad}><X size={14} className="inline" /> {v ? <>{tx.banChon}{' '}<s>{v}</s> · </> : tx.boTrong}{tx.dapAn}{' '}<b>{c.answer}</b></span>}
           {c.why && <div>{c.why}</div>}
           {!dung && c.whyNot && <div className={s.muted}>{c.whyNot}</div>}
         </div>
@@ -123,6 +127,7 @@ function CauHoi({ k, n, c, v, set, xem }: { k: string; n: number; c: Cau; v: str
 
 /* ── Phần Nghe ───────────────────────────────────────────────────────── */
 function PhanNghe({ l, set, xem, onPhat }: { l: Luot; set: (k: string, v: string) => void; xem: boolean; onPhat: (id: string) => void }) {
+  const tx = CHU[useTranslation().locale];
   const [dangPhat, setDangPhat] = useState<string | null>(null);
   /** Đang ở lời dẫn (đầu/cuối) của Part nào — để hiện nút bỏ qua ở chế độ luyện. */
   const [loiDan, setLoiDan] = useState<string | null>(null);
@@ -166,26 +171,26 @@ function PhanNghe({ l, set, xem, onPhat }: { l: Luot; set: (k: string, v: string
               </div>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                 {dangPhat === b.id && (xem || l.luyen) && (
-                  <button type="button" className={s.ghost} onClick={() => stopAudio()} aria-label="Dừng"><Square size={14} /></button>
+                  <button type="button" className={s.ghost} onClick={() => stopAudio()} aria-label={tx.dungPhat}><Square size={14} /></button>
                 )}
-                <button type="button" className={s.playBtn} onClick={phat} disabled={khoa} aria-label={dangPhat === b.id ? 'Phát lại từ đầu' : 'Phát bài nghe'}>
+                <button type="button" className={s.playBtn} onClick={phat} disabled={khoa} aria-label={dangPhat === b.id ? tx.phatLai : tx.phat}>
                   {dangPhat === b.id ? <RotateCcw size={18} /> : <Play size={20} />}
                 </button>
               </div>
             </div>
             {dangPhat === b.id && cho && <DemDocCau het={cho} onBoQua={l.luyen || xem ? skipClip : undefined} />}
             {l.luyen && loiDan === b.id && dangPhat === b.id && !cho && (
-              <div className={s.hint}>🎙️ Lời dẫn của đề · <button type="button" className={s.ghost} onClick={skipClip}>⏭ Bỏ qua</button></div>
+              <div className={s.hint}>{tx.loiDan}{' '}<button type="button" className={s.ghost} onClick={skipClip}>{tx.boQua}</button></div>
             )}
             {!xem && (
               <div className={s.hint}>
-                {khoa ? (dangPhat === b.id ? 'Đang phát — như thi thật, không dừng hay nghe lại được.' : 'Đã phát — như thi thật, mỗi bài chỉ nghe một lần.') : l.luyen ? 'Chế độ luyện: nghe lại được.' : 'Đọc trước câu hỏi, rồi bấm ▶. Chỉ nghe được MỘT lần.'}
+                {khoa ? (dangPhat === b.id ? tx.dangPhat : tx.daPhat) : l.luyen ? tx.cheDoLuyenNghe : tx.docTruoc}
               </div>
             )}
             {b.questions.map((c, ci) => { so++; const k = `n${bi}-${ci}`; return <CauHoi key={k} k={k} n={so} c={c} v={l.ans[k] ?? ''} set={set} xem={xem} />; })}
             {xem && (
               <details className={s.script}>
-                <summary>Lời thoại (transcript)</summary>
+                <summary>{tx.loiThoai}</summary>
                 {b.lines.map((x, i) => <p key={i}>{x.who ? <b>{x.who}: </b> : null}{x.text}</p>)}
               </details>
             )}
@@ -221,6 +226,7 @@ function PhanDoc({ l, set, xem }: { l: Luot; set: (k: string, v: string) => void
 
 /* ── Phần Viết ───────────────────────────────────────────────────────── */
 function ChamViet({ d, bai }: { d: DeViet; bai: string }) {
+  const tx = CHU[useTranslation().locale];
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<string | null>(null);
   const [err, setErr] = useState('');
@@ -229,18 +235,18 @@ function ChamViet({ d, bai }: { d: DeViet; bai: string }) {
     try {
       const r = await api.post('/ielts/ai/cham-viet', { bai, de: d.prompt, task: d.task.includes('1') ? 'Task 1' : 'Task 2' }, AI_TIMEOUT);
       const x = r.data?.data as { ketQua: string | null; lyDo?: string };
-      if (x?.ketQua) setRes(x.ketQua); else setErr(x?.lyDo === 'ai_unavailable' ? 'AI chấm bài đang tạm tắt.' : 'Chưa chấm được, thử lại nhé.');
+      if (x?.ketQua) setRes(x.ketQua); else setErr(x?.lyDo === 'ai_unavailable' ? tx.aiTat : tx.loiCham);
     } catch (e) {
       const m = loiMang(e);
-      setErr(m?.status === 401 ? 'Đăng nhập để AI chấm bài.' : m?.data?.message || 'Không kết nối được máy chấm.');
+      setErr(m?.status === 401 ? tx.canDangNhapCham : m?.data?.message || tx.loiMang);
     } finally { setBusy(false); }
   };
   return (
     <>
       <button type="button" className={cs.btn} disabled={busy || demTu(bai) < 20} onClick={chamAI}>
-        <Sparkles size={15} /> {busy ? 'AI đang chấm…' : 'Nhờ AI chấm theo 4 tiêu chí'}
+        <Sparkles size={15} /> {busy ? tx.dangCham : tx.nhoCham}
       </button>
-      {demTu(bai) < 20 && <span className={s.muted} style={{ marginLeft: 10 }}>Bài dưới 20 từ, chưa chấm được.</span>}
+      {demTu(bai) < 20 && <span className={s.muted} style={{ marginLeft: 10 }}>{tx.quaNgan}</span>}
       {err && <div className={s.bad} style={{ marginTop: 8 }}>{err}</div>}
       {res && <div className={s.aiBox}><ChatMarkdown content={res} renderMath={false} /></div>}
     </>
@@ -248,6 +254,7 @@ function ChamViet({ d, bai }: { d: DeViet; bai: string }) {
 }
 
 function PhanViet({ l, setViet, xem }: { l: Luot; setViet: (id: string, v: string) => void; xem: boolean }) {
+  const tx = CHU[useTranslation().locale];
   return (
     <>
       {l.de.phan.viet.de.map((d) => {
@@ -255,20 +262,20 @@ function PhanViet({ l, setViet, xem }: { l: Luot; setViet: (id: string, v: strin
         const min = d.minWords ?? (d.task.includes('1') ? 150 : 250);
         return (
           <section key={d.id} className={s.part}>
-            <div className={s.partNo}>{d.task}{d.minutes ? ` · gợi ý ${d.minutes} phút` : ''}</div>
+            <div className={s.partNo}>{d.task}{d.minutes ? tx.goiYPhut(d.minutes) : ''}</div>
             <div className={s.partTitle}>{d.title}</div>
             {d.figure && <div className={s.figure}><FigureView figure={d.figure} /></div>}
             {/* Đề có hình thì bỏ bảng markdown chép kèm trong đề (`| Bus | 20% |`) — hình đã vẽ đúng số đó. */}
             <div className={s.prompt}>{d.figure ? d.prompt.split('\n').filter((x) => !x.trim().startsWith('|')).join('\n').replace(/\n{3,}/g, '\n\n') : d.prompt}</div>
             {d.promptVi && <div className={s.muted} style={{ marginTop: 6 }}>{d.promptVi}</div>}
-            <textarea className={s.essay} value={bai} readOnly={xem} onChange={(e) => setViet(d.id, e.target.value)} placeholder="Viết bài ở đây…" spellCheck={false} />
-            <div className={demTu(bai) >= min ? s.good : s.muted} style={{ fontSize: 14, fontWeight: 600 }}>{demTu(bai)} / {min} từ</div>
+            <textarea className={s.essay} value={bai} readOnly={xem} onChange={(e) => setViet(d.id, e.target.value)} placeholder={tx.vietODay} spellCheck={false} />
+            <div className={demTu(bai) >= min ? s.good : s.muted} style={{ fontSize: 14, fontWeight: 600 }}>{tx.demTu(demTu(bai), min)}</div>
             {xem && (
               <div style={{ marginTop: 12 }}>
                 <ChamViet d={d} bai={bai} />
                 {d.sample && (
                   <details className={s.script}>
-                    <summary>Bài mẫu{d.sample.band ? ` (${d.sample.band})` : ''}</summary>
+                    <summary>{tx.baiMau(d.sample.band ? ` (${d.sample.band})` : '')}</summary>
                     <p style={{ whiteSpace: 'pre-wrap' }}>{d.sample.text}</p>
                     {d.sample.note && <p className={s.muted}>{d.sample.note}</p>}
                   </details>
@@ -286,6 +293,7 @@ function PhanViet({ l, setViet, xem }: { l: Luot; setViet: (id: string, v: strin
 type LichSu = { stage: string; muc: string; band: number | null; chiTiet: (KetQuaBand & { dungDoc?: number; cauDoc?: number; dungNghe?: number; cauNghe?: number }) | null; luc: string };
 
 export default function PhongThi() {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const { isAuthenticated } = useLangUser();
   const [l, setL] = useState<Luot | null>(null);
   const [chang, setChang] = useState('1');
@@ -320,7 +328,7 @@ export default function PhongThi() {
       window.scrollTo({ top: 0 });
     } catch (e) {
       const m = loiMang(e);
-      setErr(m?.status === 401 ? 'Đăng nhập để vào phòng thi (máy chủ lưu kết quả cho bạn).' : m?.data?.message || 'Không tải được đề, thử lại nhé.');
+      setErr(m?.status === 401 ? tx.canDangNhapThi : m?.data?.message || tx.loiDe);
     } finally { setBusy(false); }
   };
 
@@ -355,7 +363,7 @@ export default function PhongThi() {
   const stageLabel = (st: string) => {
     const i = Number(st.replace('stage', '')) - 1;
     const b = BAND_STAGES[i];
-    return b ? `Chặng ${i + 1} · band ${b.from}→${b.to}` : st;
+    return b ? tx.changBand(i + 1, b.from, b.to) : st;
   };
 
   return (
@@ -363,10 +371,10 @@ export default function PhongThi() {
       <div className={s.wrap}>
         <div className={s.top}>
           <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
-          <Link href="/language/en/ielts" className={s.back}><ArrowLeft size={16} /> Khoá IELTS</Link>
+          <Link href="/language/en/ielts" className={s.back}><ArrowLeft size={16} />{' '}{tx.veKhoa}</Link>
           {l && l.phase !== 'ketqua' && (
             <div className={s.bar}>
-              <span className={s.phaseName}>{TEN[l.phase]}</span>
+              <span className={s.phaseName}>{TEN(lg)[l.phase]}</span>
               <DongHo key={`${l.phase}-${l.endAt}`} endAt={l.endAt} onHet={sangPhanSau} />
             </div>
           )}
@@ -374,46 +382,41 @@ export default function PhongThi() {
 
         {!l && (
           <div className={s.intro}>
-            <h1 className={s.h1}>🎯 Phòng thi thử dựng tự động</h1>
-            <p className={s.lead}>
-              Đề do máy chủ dựng từ kho bài luyện (~30 câu/phần, một cột), đủ ba phần theo đúng thứ tự và đồng hồ của kỳ thi thật:
-              <b> Listening 30 phút → Reading 60 phút → Writing 60 phút</b>. Đồng hồ không tạm dừng, hết giờ tự sang phần sau.
-            </p>
-            <div className={s.warn} style={{ marginBottom: 12 }}>
-              🖥️ Muốn thi <b>giống máy thi thật</b> (toàn màn hình, đề 40 câu, Highlight/Note, phiếu điểm Test Report Form, Test đầu vào xếp lớp, đề đủ 4 kỹ năng)?{' '}
-              <Link href="/language/en/ielts/thi-may" style={{ textDecoration: 'underline', fontWeight: 600 }}>Vào Trung tâm luyện thi →</Link>
+            <h1 className={s.h1}>{tx.tieuDe}</h1>
+            <p className={s.lead}>{tx.moTa}<b>{' '}{tx.thuTu}</b>{tx.dongHo}</p>
+            <div className={s.warn} style={{ marginBottom: 12 }}>{tx.muonThi}{' '}<b>{tx.giongThat}</b>{' '}{tx.giongThatMo}{' '}<Link href="/language/en/ielts/thi-may" style={{ textDecoration: 'underline', fontWeight: 600 }}>{tx.vaoTrungTam}</Link>
             </div>
-            <div className={s.pickTitle}>Chọn độ khó (4 chặng kho cũ ≈ Tập 1–4 của lộ trình 5 tập, đích 8.0)</div>
+            <div className={s.pickTitle}>{tx.chonDoKho}</div>
             <div className={s.stages}>
               {BAND_STAGES.map((b, i) => (
                 <button key={b.id} type="button" className={`${s.stage} ${chang === String(i + 1) ? s.stageOn : ''}`} onClick={() => setChang(String(i + 1))}>
                   <span className={s.stageIcon}>{b.icon}</span>
-                  <span><b>Chặng {i + 1}</b> · band {b.from} → {b.to}</span>
-                  <span className={s.muted}>{b.title}</span>
+                  <span><b>{tx.chang(i + 1)}</b> · band {b.from} → {b.to}</span>
+                  <span className={s.muted}>{tx.tenChang[i] ?? b.title}</span>
                 </button>
               ))}
             </div>
             <label className={s.check}>
               <input type="checkbox" checked={luyen} onChange={(e) => setLuyen(e.target.checked)} />
-              <span><b>Chế độ luyện</b> — cho nghe lại bài Listening (thi thật chỉ nghe một lần). Mới bắt đầu thì nên bật.</span>
+              <span><b>{tx.cheDoLuyen}</b>{' '}{tx.cheDoLuyenMo}</span>
             </label>
-            <div className={s.warn}>⚠️ Đây là ĐỀ THỬ dựng từ kho bài luyện, không phải đề thi thật. Band chỉ là ước lượng quy đổi từ tỉ lệ đúng.</div>
-            {!isAuthenticated && <div className={s.bad} style={{ marginBottom: 10 }}>Cần đăng nhập để vào phòng thi.</div>}
-            <button type="button" className={cs.btn} disabled={busy} onClick={batDau}>{busy ? 'Đang dựng đề…' : 'Bắt đầu làm bài'}</button>
+            <div className={s.warn}>{tx.canhBao}{lg === 'en' && ` ${tx.giaiThichVi}`}</div>
+            {!isAuthenticated && <div className={s.bad} style={{ marginBottom: 10 }}>{tx.canDangNhap}</div>}
+            <button type="button" className={cs.btn} disabled={busy} onClick={batDau}>{busy ? tx.dangDung : tx.batDau}</button>
             {err && <div className={s.bad} style={{ marginTop: 10 }}>{err}</div>}
 
             {lichSu && lichSu.length > 0 && (
               <div className={s.history}>
-                <div className={s.pickTitle}>Các lượt đã thi</div>
+                <div className={s.pickTitle}>{tx.cacLuot}</div>
                 {lichSu.slice(0, 10).map((h) => (
                   <div key={h.muc} className={s.histRow}>
                     <span>{stageLabel(h.stage)}</span>
                     <span className={s.muted}>
-                      {h.chiTiet?.cauNghe ? `Nghe ${h.chiTiet.dungNghe}/${h.chiTiet.cauNghe}` : ''}
-                      {h.chiTiet?.cauDoc ? ` · Đọc ${h.chiTiet.dungDoc}/${h.chiTiet.cauDoc}` : ''}
+                      {h.chiTiet?.cauNghe ? tx.kqNghe(h.chiTiet.dungNghe ?? 0, h.chiTiet.cauNghe) : ''}
+                      {h.chiTiet?.cauDoc ? tx.kqDoc(h.chiTiet.dungDoc ?? 0, h.chiTiet.cauDoc) : ''}
                     </span>
                     <b>{h.band != null ? `≈ ${h.band}` : '—'}</b>
-                    <span className={s.muted}>{new Date(h.luc).toLocaleDateString('vi-VN')}</span>
+                    <span className={s.muted}>{new Date(h.luc).toLocaleDateString(lg === 'en' ? 'en-GB' : 'vi-VN')}</span>
                   </div>
                 ))}
               </div>
@@ -426,7 +429,7 @@ export default function PhongThi() {
             <div className={s.steps}>
               {(['nghe', 'doc', 'viet'] as Phase[]).map((p) => (
                 <span key={p} className={`${s.step} ${p === l.phase ? s.stepOn : THU_TU.indexOf(p) < THU_TU.indexOf(l.phase) ? s.stepDone : ''}`}>
-                  {TEN[p]} · {phutCua(l.de, p)}′
+                  {TEN(lg)[p]} · {phutCua(l.de, p)}′
                 </span>
               ))}
             </div>
@@ -436,13 +439,13 @@ export default function PhongThi() {
             <div className={s.foot}>
               {hoiNop ? (
                 <>
-                  <span>Nộp phần {TEN[l.phase]}? Không quay lại được.</span>
-                  <button type="button" className={cs.btn} onClick={sangPhanSau}>Nộp</button>
-                  <button type="button" className={s.ghost} onClick={() => setHoiNop(false)}>Làm tiếp</button>
+                  <span>{tx.hoiNop(TEN(lg)[l.phase])}</span>
+                  <button type="button" className={cs.btn} onClick={sangPhanSau}>{tx.nop}</button>
+                  <button type="button" className={s.ghost} onClick={() => setHoiNop(false)}>{tx.lamTiep}</button>
                 </>
               ) : (
                 <button type="button" className={cs.btn} onClick={() => setHoiNop(true)}>
-                  {l.phase === 'viet' ? 'Nộp bài & xem kết quả' : `Nộp phần ${TEN[l.phase]} → sang phần sau`}
+                  {l.phase === 'viet' ? tx.nopXem : tx.nopSang(TEN(lg)[l.phase])}
                 </button>
               )}
             </div>
@@ -451,21 +454,21 @@ export default function PhongThi() {
 
         {l && l.phase === 'ketqua' && kq && (
           <>
-            <h1 className={s.h1}>Kết quả · {stageLabel(l.de.chang)}{l.luyen ? ' · chế độ luyện' : ''}</h1>
+            <h1 className={s.h1}>{tx.ketQuaTen(stageLabel(l.de.chang))}{l.luyen ? tx.luyenSau : ''}</h1>
             <div className={s.scores}>
               <div className={s.score}><span>Listening</span><b>{kq.dungNghe}/{kq.cauNghe}</b><span className={s.muted}>{l.band?.bandNghe != null ? `≈ band ${l.band.bandNghe}` : ''}</span></div>
               <div className={s.score}><span>Reading</span><b>{kq.dungDoc}/{kq.cauDoc}</b><span className={s.muted}>{l.band?.bandDoc != null ? `≈ band ${l.band.bandDoc}` : ''}</span></div>
-              <div className={s.score}><span>Ước lượng (Nghe + Đọc)</span><b>{l.band?.bandTong != null ? l.band.bandTong : '…'}</b><span className={s.muted}>Writing: nhờ AI chấm bên dưới</span></div>
+              <div className={s.score}><span>{tx.uocLuong}</span><b>{l.band?.bandTong != null ? l.band.bandTong : '…'}</b><span className={s.muted}>{tx.vietNhoAi}</span></div>
             </div>
-            <div className={s.warn}>{l.de.canhBao}</div>
-            <h2 className={s.h2}>Listening — đáp án & lời giải</h2>
+            <div className={s.warn}>{lg === 'en' ? tx.canhBao : l.de.canhBao}</div>
+            <h2 className={s.h2}>{tx.giaiNghe}</h2>
             <PhanNghe l={l} set={setAns} xem onPhat={onPhat} />
-            <h2 className={s.h2}>Reading — đáp án & lời giải</h2>
+            <h2 className={s.h2}>{tx.giaiDoc}</h2>
             <PhanDoc l={l} set={setAns} xem />
-            <h2 className={s.h2}>Writing — bài của bạn</h2>
+            <h2 className={s.h2}>{tx.baiViet}</h2>
             <PhanViet l={l} setViet={setViet} xem />
             <div className={s.foot}>
-              <button type="button" className={cs.btn} onClick={() => { setL(null); window.scrollTo({ top: 0 }); }}>Thi đề khác</button>
+              <button type="button" className={cs.btn} onClick={() => { setL(null); window.scrollTo({ top: 0 }); }}>{tx.deKhac}</button>
             </div>
           </>
         )}

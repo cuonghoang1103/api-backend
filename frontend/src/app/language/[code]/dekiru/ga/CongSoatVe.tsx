@@ -11,10 +11,9 @@
 import { useId, useState, type KeyboardEvent } from 'react';
 import { Check, RotateCcw, X } from 'lucide-react';
 import { useTranslation } from '@/context/LocaleContext';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import { Inline } from '@/components/sach-hoc/Blocks';
-import { useCourse } from '@/components/sach-hoc/tutorContext';
 import { useTracNghiem, type KhoiMcq } from '@/components/sach-hoc/tracNghiem';
-import { TIENG, useAmBao } from './amBao';
 import { CHU } from './chu';
 import { boRuby, phimDapAn } from './tuyen';
 import { TauNho } from './TauNho';
@@ -40,7 +39,7 @@ function Cong({ so, kq, lac }: { so: number; kq?: boolean; lac?: boolean }) {
 export default function CongSoatVe({ b }: { b: KhoiMcq }) {
   const c = CHU[useTranslation().locale === 'vi' ? 'vi' : 'en'];
   const { pick, choose, done, score, lamLai } = useTracNghiem(b);
-  const am = useAmBao(useCourse()?.storageKey ?? 'sach-hoc');
+  const im = useIm();
   const id = useId();
   const [vuaSai, setVuaSai] = useState<Record<number, boolean>>({});
   const n = b.items.length;
@@ -50,7 +49,7 @@ export default function CongSoatVe({ b }: { b: KhoiMcq }) {
     const dung = j === b.items[i].correct;
     choose(i, j);
     if (!dung) setVuaSai((x) => ({ ...x, [i]: true }));
-    am.keu(dung ? TIENG.dung : TIENG.sai);
+    keu(dung ? 'congDung' : 'congSai');
   };
   // Đang đứng trong một câu: phím 1–6 hoặc a–f chọn thẳng đáp án.
   const phim = (e: KeyboardEvent, i: number) => {
@@ -79,7 +78,7 @@ export default function CongSoatVe({ b }: { b: KhoiMcq }) {
           <div key={i} className={s.cau} role="group" aria-labelledby={`${id}-${i}`} onKeyDown={(e) => phim(e, i)}>
             <p className={s.hoi} id={`${id}-${i}`}><span className="sr-only">{c.cau(i + 1, n)}: </span><Inline text={it.q} /></p>
             <Cong so={i + 1} kq={lam ? dung : undefined} lac={vuaSai[i]} />
-            <div className={s.dsDapAn} data-ngan={ngan || undefined}>
+            <div className={s.dsDapAn} {...im} data-ngan={ngan || undefined}>
               {it.options.map((o, j) => {
                 const tt = !lam ? undefined : j === it.correct ? 'dung' : j === da ? 'sai' : 'khac';
                 return (

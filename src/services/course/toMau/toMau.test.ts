@@ -4,10 +4,11 @@ import assert from 'node:assert/strict';
 import { loai, toMau, toHtml, type Mau } from './toMauLenh.js';
 import { toMauDong } from './toMauDong.js';
 import { toMauBai, toMauHtml } from './index.js';
+import { choNgat, nhacVo } from './voLenh.js';
 
 /** Gỡ đúng những gì bộ tô thêm vào — phải ra lại nội dung gốc từng ký tự. */
 function goMau(s: string): string {
-  const t = s.replace(/<p class="mau-chu-giai">[\s\S]*?<\/p>/g, '').replace(/ mau-xong"/g, '"').replace(/ class="mau-xong"/g, '');
+  const t = s.replace(/<p class="mau-chu-giai">[\s\S]*?<\/p>/g, '').replace(/ mau-xong(?: vo-\w+)?"/g, '"').replace(/ class="mau-xong(?: vo-\w+)?"/g, '');
   let ra = ''; let i = 0; const chong: boolean[] = [];
   for (const m of t.matchAll(/<span\b[^<>]*>|<\/span>/g)) {
     ra += t.slice(i, m.index); i = m.index! + m[0].length;
@@ -119,4 +120,90 @@ test('không có mã thì trả nguyên chuỗi; bài thứ hai lấy từ bộ 
   assert.equal(await toMauBai(null), null);
   const a = await toMauBai(BAI); const t = performance.now(); const b = await toMauBai(BAI);
   assert.equal(a, b); assert.ok(performance.now() - t < 5);
+});
+
+test('dấu nhắc của từng vỏ lệnh; dòng kết quả trông giống dấu nhắc thì không', () => {
+  const co: [string, string, string][] = [
+    ['$ ls -l', 'terminal', '$ '], ['root@w1:/# id', 'terminal', 'root@w1:/# '], ['[an@lab ~]$ id', 'terminal', '[an@lab ~]$ '],
+    ['test> const h = db.hello();', 'mongosh', 'test> '], ['ctshop> db.orders.find()', 'mongosh', 'ctshop> '], ['rs0 [direct: primary] ctshop> .exit', 'mongosh', 'rs0 [direct: primary] ctshop> '], ['ch1> 0.1 + 0.2', 'mongosh', 'ch1> '],
+    ['ctshop=# CREATE TABLE a (id int);', 'psql', 'ctshop=# '], ['gear=*> ROLLBACK;', 'psql', 'gear=*> '], ['labflow_app=> \\d labs', 'psql', 'labflow_app=> '],
+    ['sqlite> .schema users', 'sql', 'sqlite> '], ['mysql> SHOW TABLES;', 'sql', 'mysql> '], ['[ +0.01s] A> SELECT 1;', 'sql', '[ +0.01s] A> '], ['1> SELECT @@VERSION', 'sql', '1> '],
+    ['127.0.0.1:6379> SET a 1', 'redis', '127.0.0.1:6379> '], ['127.0.0.1:6379(TX)> INCR a', 'redis', '127.0.0.1:6379(TX)> '],
+    ['>>> import os', 'python', '>>> '], ['PS C:\\Users\\an> Get-Process', 'powershell', 'PS C:\\Users\\an> '], ['PS> $e.Count', 'powershell', 'PS> '], ["debug> sb('a.js', 13)", 'node', 'debug> '], ['jshell> int x = 1', 'jshell', 'jshell> '],
+  ];
+  for (const [d, vo, dau] of co) assert.deepEqual(nhacVo(d), { dau, vo }, d);
+  for (const d of ['push -> pull', '> api@1.0.0 dev', '>>> exit=0', '=> 5 vấn đề', 'classes -> target/x.jar', '# ghi chú', '% time     seconds', 'const a = 1;', 'x => x + 1', '302 -> http://a', '--> Mail']) assert.equal(nhacVo(d), null, d);
+});
+
+const VO_BAI = `<div class="out">test&gt; const h = db.hello(); ({ setName: h.setName })
+{
+  setName: 'rs0',
+  ok: true, // chú thích
+  n: 16777216
+}</div>
+<pre><code class="language-javascript">rs0 [direct: primary] test&gt; show dbs            // liệt kê
+rs0 [direct: primary] ctshop&gt; db.orders.find()</code></pre>
+<div class="out">ch5&gt; db.don.aggregate([
+...   { $match: { a: 'b' } },
+... ])
+[ { _id: 1 } ]</div>
+<div class="out">ctshop=# SELECT id FROM orders;
+ id
+----
+ 7
+(1 row)</div>
+<div class="out">127.0.0.1:6379&gt; SET k "v" EX 60
+OK</div>
+<div class="out">$ docker compose ps
+NAME      STATUS
+a   Up 6 seconds (healthy)
+b   Exited (1) 2 seconds ago
+Tests: 0 failed</div>`;
+
+test('mongosh, psql, redis: dấu nhắc mờ, lệnh theo ngôn ngữ của vỏ, kết quả theo kiểu dữ liệu', async () => {
+  const moi = await toMauHtml(VO_BAI);
+  assert.equal(goMau(moi), VO_BAI);
+  assert.match(moi, /class="out mau-xong vo-mongosh"><span class="mau-dl"><span class="mau-phu mau-nhac">test&gt; <\/span><span class="mau-co">const<\/span>/);
+  assert.match(moi, /<span class="mau-co">setName<\/span>: <span class="mau-giatri">'rs0'<\/span>/);
+  assert.match(moi, /<span class="mau-giatri">true<\/span>, <span class="mau-phu">\/\/ chú thích/);
+  assert.match(moi, /<pre class="mau-xong vo-mongosh">/);
+  assert.match(moi, /mau-nhac">rs0 \[direct: primary\] test&gt; <\/span><span class="mau-lenh">show/, 'chữ direct không phải từ khoá');
+  assert.match(moi, /<span class="mau-phu mau-nhac">\.\.\. <\/span> {2}\{ <span class="mau-co">\$match/, 'dòng nối vẫn là lệnh');
+  assert.match(moi, /vo-psql.*?mau-nhac">ctshop=# <\/span><span class="mau-co">SELECT/s);
+  assert.match(moi, /vo-redis.*?mau-nhac">127\.0\.0\.1:6379&gt; <\/span><span class="mau-lenh">SET/s);
+  assert.match(moi, /<span class="mau-duoc">Up<\/span>.*<span class="mau-duoc">healthy<\/span>/);
+  assert.match(moi, /<span class="mau-loi">Exited \(1\)<\/span>/);
+  assert.doesNotMatch(moi, /mau-loi">failed/, '"0 failed" không phải hỏng');
+});
+
+test('lệnh dài xuống dòng khi hiển thị, không thêm ký tự nào vào lệnh', async () => {
+  const l = `for i in $(seq 1 30); do s=$(docker inspect -f '{{.State.Health.Status}}; x' mgo-lab); [ "$s" = healthy ] && break; sleep 2; done; docker compose -p mgo ps`;
+  const manh = [0, ...choNgat(l), l.length]; const dong = manh.slice(1).map((x, i) => l.slice(manh[i], x));
+  assert.deepEqual(dong, ['for i in $(seq 1 30); ', `do s=$(docker inspect -f '{{.State.Health.Status}}; x' mgo-lab); `, '[ "$s" = healthy ] && break; ', 'sleep 2; ', 'done; ', 'docker compose -p mgo ps']);
+  assert.deepEqual(choNgat('ls; pwd'), []);
+  const html = `<div class="out">$ ${l.replace(/&/g, '&amp;')}\nxong</div>`;
+  const moi = await toMauHtml(html);
+  assert.equal(goMau(moi), html);
+  assert.equal((moi.match(/<span class="mau-xuong"><\/span>/g) ?? []).length, 5);
+});
+
+test('thẻ của bài vắt ngang lệnh: vẫn tô, chỉ không đóng khung', async () => {
+  const html = '<div class="out"><strong>$ ls -l</strong>\n$ pwd\n/home</div>';
+  const moi = await toMauHtml(html);
+  assert.equal(goMau(moi), html);
+  assert.equal((moi.match(/mau-dl/g) ?? []).length, 1);
+});
+
+test('HTML hỏng hoặc quá cỡ: xong nhanh, chữ gốc còn nguyên', async () => {
+  const n = 40_000;
+  const ca: Record<string, string> = {
+    'code không đóng': '<code>x '.repeat(n), 'pre không đóng': '<pre>x '.repeat(n), 'out không đóng': '<div class="out">$ ls '.repeat(n), 'code shell không đóng': '<code class="language-bash">$ ls '.repeat(n),
+    'span không đóng rồi mã': `${'<span>'.repeat(n)}${'<code>ls</code>'.repeat(5000)}`, 'thẻ đóng lạc loài': `${'<p>'.repeat(n)}${'</li>'.repeat(n)}<code>ls</code>`,
+    'thẻ cụt': `<code>ls</code>${'<code class="'.repeat(n)}`, 'một dòng dài': `<div class="out">${'a.b-c/'.repeat(9000)}</div>`, 'khối khổng lồ': `<pre>${'x y '.repeat(200_000)}</pre>`, 'cả bài khổng lồ': `<code>ls</code>${'chữ '.repeat(600_000)}`,
+  };
+  for (const [ten, s] of Object.entries(ca)) {
+    // Đo thời gian CPU, không đo đồng hồ: máy chạy test đang bận thì đồng hồ nói sai.
+    const t = process.cpuUsage(); const moi = await toMauHtml(s); const het = process.cpuUsage(t).user / 1000;
+    assert.equal(goMau(moi), s, ten); assert.ok(het < 3000, `${ten}: ${Math.round(het)} ms CPU`);
+  }
 });

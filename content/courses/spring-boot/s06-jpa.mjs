@@ -1842,7 +1842,7 @@ ${OUT66_GIAI}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ6 = [
   Q('Why can a Java record not be a JPA entity?|||Vì sao một record Java không làm entity JPA được?', [
     'Records cannot have annotations|||Record không gắn annotation được',

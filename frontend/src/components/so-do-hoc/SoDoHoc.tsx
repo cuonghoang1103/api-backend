@@ -100,12 +100,15 @@ function nutNguoi(c: ChangSoDo, lang: NguSoDo, donVi: SoDoHocProps['donVi']) {
 }
 
 // Đo chữ bằng canvas (nhớ kết quả) để cắt tên ở ranh giới từ. Phông về sau lần vẽ đầu ⇒ `useDoChu` cho vẽ lại đúng một lần.
+// Phông lấy từ trang đang chạy (ui-v2 là Inter, ui-v3 là Be Vietnam Pro rộng hơn) — không ghi cứng tên phông ở đây.
+let hoPhong = '';
+const layHoPhong = () => (hoPhong ||= getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif');
 let but: CanvasRenderingContext2D | null = null;
 const soDo = new Map<string, number>();
 const doChu = (phong: string) => (t: string) => {
   const k = `${phong}|${t}`; const cu = soDo.get(k); if (cu !== undefined) return cu;
   but ??= document.createElement('canvas').getContext('2d'); if (!but) return 0;
-  but.font = `${phong} Inter, system-ui, sans-serif`; const r = but.measureText(t).width;
+  but.font = `${phong} ${layHoPhong()}`; const r = but.measureText(t).width;
   if (soDo.size > 8000) soDo.clear();
   soDo.set(k, r); return r;
 };
@@ -113,7 +116,8 @@ function useDoChu(): number {
   const [luot, setLuot] = useState(0);
   useEffect(() => {
     let song = true;
-    void Promise.all(['600 15px Inter', '700 17px Inter', '400 13px Inter'].map((f) => document.fonts?.load(f, 'ếộữ abc'))).then(() => { if (song) { soDo.clear(); setLuot(1); } }).catch(() => { /* giữ bản đo bằng phông hệ thống */ });
+    hoPhong = '';
+    void Promise.all(['600 15px', '700 17px', '400 13px'].map((f) => document.fonts?.load(`${f} ${layHoPhong()}`, 'ếộữ abc'))).then(() => { if (song) { soDo.clear(); setLuot(1); } }).catch(() => { /* giữ bản đo bằng phông hệ thống */ });
     return () => { song = false; };
   }, []);
   return luot;
@@ -340,8 +344,8 @@ export default function SoDoHoc({
     return () => io.disconnect();
   }, [dangId, khoi, hep, mo]);
 
-  const [cho, setCho] = useState<{ sel: string; k: number } | null>(null);
-  useLayoutEffect(() => { if (cho) duaRaGiua(banRef.current, banRef.current?.querySelector<HTMLElement>(cho.sel), true); }, [cho]);
+  const [cho, setCho] = useState<{ sel: string; k: number; ngay?: boolean } | null>(null);
+  useLayoutEffect(() => { if (cho) duaRaGiua(banRef.current, banRef.current?.querySelector<HTMLElement>(cho.sel), !cho.ngay); }, [cho]);
   const moVaToi = useCallback((cid: number | null, sel: string) => {
     if (cid != null) setMo((p) => (p.has(cid) ? p : new Set(p).add(cid)));
     setCho({ sel, k: Date.now() });
@@ -479,7 +483,7 @@ export default function SoDoHoc({
             <span><i className={s.roi} />{t.daHoc}</span><span><i className={s.nay} />{t.dangHoc}</span><span><i />{t.chuaHoc}</span>
             {coTuyChon && <span><i className={s.chamCham} />{t.tuyChon}</span>}
             <div className={s.zo}>
-              {tongQuan && <button type="button" onClick={() => setMo(mo.size >= chang.length ? new Set() : new Set(chang.map((c) => c.id)))}>{mo.size >= chang.length ? t.gonHet : t.moHet}</button>}
+              {tongQuan && <button type="button" onClick={() => { const gon = mo.size >= chang.length; setMo(gon ? new Set() : new Set(chang.map((c) => c.id))); if (changDang != null) setCho({ sel: gon ? `[data-chang="${changDang}"]` : '[data-dang="1"]', k: Date.now(), ngay: true }); }}>{mo.size >= chang.length ? t.gonHet : t.moHet}</button>}
               <div className={s.thuPhong}>
                 <button type="button" aria-label={t.nho} onClick={() => doiZ((v) => v - 0.1)}>–</button>
                 <button type="button" aria-label={t.ve100} onClick={() => doiZ(() => 1)}>{Math.round(z * 100)}%</button>

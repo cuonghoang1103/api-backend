@@ -1,0 +1,78 @@
+{
+  "khoa": "system-design",
+  "ngayKiem": "2026-12-23",
+  "sau": "sysd-0-9-bat-dau-hoc-xong",
+  "caiDat": "sysd-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "postgresql",
+      "muc": "ngay",
+      "phienBan": "17",
+      "soBai": 4
+    },
+    {
+      "id": "redis",
+      "muc": "ngay",
+      "phienBan": "8.2",
+      "soBai": 2
+    },
+    {
+      "id": "drawio",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "phienBan": "22",
+      "bai": "sysd-1-2-nut-that",
+      "soBai": 32
+    },
+    {
+      "id": "k6",
+      "muc": "toi",
+      "bai": "sysd-1-2-nut-that",
+      "soBai": 16
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "sysd-1-1-uoc-luong",
+      "soBai": 1
+    },
+    {
+      "id": "wsl",
+      "muc": "toi",
+      "bai": "sysd-5-2-redis-lua",
+      "soBai": 2
+    },
+    {
+      "id": "vscode",
+      "muc": "nangcao",
+      "bai": "sysd-0-1-cai-dat",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Xem trước sơ đồ Mermaid bằng tiện ích Mermaid Preview.",
+        "en": "Previews Mermaid diagrams with the Mermaid Preview extension."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-7-1",
+    "tool-1-1",
+    "tool-3-1",
+    "tool-17-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

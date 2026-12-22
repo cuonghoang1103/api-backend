@@ -4,18 +4,22 @@
  * ⛔ Bảng và mọi hàm ở đây KHÔNG mang thân bài đầy đủ hay link video. Phần chỉ người có quyền xem bài mới nhận
  * (mô phỏng, các khối lệnh) do `docGiaoTrinh` cắt theo `quyenXemBai` — cùng luật học thử với trang học.
  */
+import { BAI_TINH_TIEN_DO } from '../baiKhongTinh.js';
 import { createHash } from 'node:crypto';
 import { Prisma, type LessonPreview } from '@prisma/client';
 import { prisma } from '../../../config/database.js';
 import { AppError } from '../../../middleware/errorHandler.js';
+import { taoGopLuot } from '../../../utils/hangDoi.js';
 import { logger } from '../../../utils/logger.js';
+import { taoLruByte } from '../../../utils/lruByte.js';
 import { pickLang } from '../../../utils/songNgu.js';
 import { laRiengAdmin, quyenXemBai } from '../quyenNoiDung.js';
 import { loai, toHtml, toMau, LOP, type Mau } from '../toMau/toMauLenh.js';
 import { LA_SHELL, tenShiki, toMauKhoi } from '../toMau/toMauKhoi.js';
 import { chonCauHoi, type CauQuiz } from './cauHoi.js';
+import { NHAY_THAT } from './dom.js';
 import { COT_RUT, COT_SOAN, type BaiSoan, type CauHoiBai, type HinhBai, type Khoi, type ManhNghia, type Phan, type TepSoan } from './kieu.js';
-import { noiBai, PHIEN_BAN_RUT, rutXemTruoc, soCuaBai, type BaiNoi, type KetQuaRut, type LenhRut, type MoXeRut, type NgonNgu } from './rut.js';
+import { laTiengViet, noiBai, PHIEN_BAN_RUT, rutXemTruoc, soCuaBai, type BaiNoi, type KetQuaRut, type LenhRut, type MoXeRut, type NgonNgu } from './rut.js';
 
 const J = (v: unknown) => (v == null ? Prisma.DbNull : (v as Prisma.InputJsonValue));
 export const bamSoanCua = (v: unknown) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
@@ -128,12 +132,19 @@ async function chonCauHoiKhoa(courseId: number, bai: { id: number; chuong: strin
   }
 }
 
-/** Sau khi admin lưu một bài: rút lại khoá chứa nó (chỉ bài đổi mới tốn công). Lỗi không được làm hỏng việc lưu. */
+/** Lưu mười bài liền nhau là một lượt rút, không phải mười lượt chạy chồng lên nhau trên cùng một khoá. */
+const gopKhoa = taoGopLuot(async (courseId: number) => {
+  try {
+    const c = await prisma.course.findUnique({ where: { id: courseId }, select: { slug: true } });
+    if (c) await dongBoKhoa(courseId, c.slug);
+  } catch (e) { logger.warn('[xemTruoc] đồng bộ sau khi lưu bài hỏng', { courseId, loi: (e as Error).message }); }
+}, 3000, 20_000);
+/** Sau khi admin lưu một bài: hẹn rút lại khoá chứa nó (chỉ bài đổi mới tốn công). Lỗi không được làm hỏng việc lưu. */
 export async function dongBoTheoBai(sectionId: number): Promise<void> {
   try {
-    const s = await prisma.courseSection.findUnique({ where: { id: sectionId }, select: { course: { select: { id: true, slug: true } } } });
-    if (s) await dongBoKhoa(s.course.id, s.course.slug);
-  } catch (e) { logger.warn('[xemTruoc] đồng bộ sau khi lưu bài hỏng', { sectionId, loi: (e as Error).message }); }
+    const s = await prisma.courseSection.findUnique({ where: { id: sectionId }, select: { courseId: true } });
+    if (s) gopKhoa(s.courseId);
+  } catch (e) { logger.warn('[xemTruoc] không hẹn được lượt đồng bộ', { sectionId, loi: (e as Error).message }); }
 }
 
 /** Nạp phần soạn tay của một khoá. Cột nào có trong tệp thì ghi nhãn `soan`, bộ rút không đụng nữa. */
@@ -215,7 +226,7 @@ export async function napRoadmapCu(khoa: string, meta: { bai: Record<string, MoT
 }
 
 // ─── Đọc ra ───────────────────────────────────────────────────────────────
-const boNhay = (s: string | null | undefined) => (s ?? '').replace(/`/g, '');
+const boNhay = (s: string | null | undefined) => (s ?? '').replace(/`/g, '').replaceAll(NHAY_THAT, '`');
 
 /** `GET /courses/:slug/roadmap`: 4 ý mỗi bài (khuôn cũ, app iOS/desktop vẫn đọc được) + phần rút. null = khoá chưa có gì. */
 export async function docRoadmapTuBang(slug: string, ngon: NgonNgu = 'vi') {
@@ -236,7 +247,7 @@ export async function docRoadmapTuBang(slug: string, ngon: NgonNgu = 'vi') {
   const bai: Record<string, unknown> = {};
   const khoaKhac = new Set<string>();
   // Dòng 'en' đè dòng 'vi' của cùng bài; bài không có bản tiếng Anh thì giữ bản tiếng Việt kèm nhãn ngôn ngữ.
-  for (const h of hang.sort((a) => (a.ngonNgu === ngon ? 1 : -1))) {
+  for (const h of hang.sort((a, b) => Number(a.ngonNgu === ngon) - Number(b.ngonNgu === ngon))) {
     if (!h.lesson.slug) continue;
     const m = h.moTa as unknown as MoTaCu | null;
     if (m?.chuong) chuong[h.lesson.slug] = m.chuong;
@@ -263,7 +274,7 @@ export async function docRoadmapTuBang(slug: string, ngon: NgonNgu = 'vi') {
 const an = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Chữ có `mã` giữa hai dấu nháy ngược ⇒ HTML an toàn, mã đã tô màu. */
 export function chuHtml(s: string | null | undefined): string {
-  return (s ?? '').split('`').map((x, i, ds) => (i % 2 && i < ds.length - 1 ? `<code>${toHtml(x)}</code>` : an(i % 2 ? `\`${x}` : x))).join('');
+  return (s ?? '').split('`').map((x, i, ds) => (i % 2 && i < ds.length - 1 ? `<code>${toHtml(x)}</code>` : an(i % 2 ? `\`${x}` : x))).join('').replaceAll(NHAY_THAT, '`');
 }
 const manhHtml = (ds: readonly ManhNghia[]) => ds.map((m) => (m.v ? `<span class="${LOP[m.v as Exclude<Mau, ''>]}">${an(m.t)}</span>` : an(m.t))).join('');
 /** Dòng log hay lệnh viết thành chuỗi ⇒ tự tô. */
@@ -349,6 +360,14 @@ export async function dungNoiDung(h: HangXemTruoc, xem: boolean) {
   };
 }
 
+type NoiDungRa = Awaited<ReturnType<typeof dungNoiDung>>;
+/**
+ * Dựng phần nội dung phải tô màu (Shiki) nên nhớ lại: trang này công khai, ai cũng mở được. Khoá có `capNhat` của dòng dữ liệu ⇒
+ * bài đổi thì tự thành khoá mới, kể cả khi script ở tiến trình khác ghi. Quyền xem vẫn hỏi lại ở mỗi lượt, `xem` chỉ chọn bản nào.
+ */
+const demNoiDung = taoLruByte<NoiDungRa>({ tranByte: 16 * 1024 * 1024, tranMuc: 500, coCua: (v) => JSON.stringify(v).length * 2 });
+export const _demNoiDung = demNoiDung;
+
 /**
  * Trang giáo trình / xem trước của một bài. Người chưa có quyền xem bài nhận phần giới thiệu (câu mở, học được gì, khái niệm,
  * nguồn, ba câu hỏi, một mẫu mổ xẻ) và `khoaPhan` kê phần nào đang khoá.
@@ -375,7 +394,7 @@ export async function docGiaoTrinh(khoaSlug: string, bai: string, userId: number
   }
   const h = l.xemTruoc.find((x) => x.ngonNgu === ngon) ?? l.xemTruoc.find((x) => x.ngonNgu === 'vi');
   const vi = l.xemTruoc.find((x) => x.ngonNgu === 'vi');
-  const viTri = await prisma.lesson.count({ where: { sectionId: l.section.id, OR: [{ sortOrder: { lt: l.sortOrder } }, { sortOrder: l.sortOrder, id: { lte: l.id } }] } });
+  const viTri = await prisma.lesson.count({ where: { sectionId: l.section.id, ...BAI_TINH_TIEN_DO, OR: [{ sortOrder: { lt: l.sortOrder } }, { sortOrder: l.sortOrder, id: { lte: l.id } }] } });
   const so = soCuaBai(pickLang(l.title, 'vi'), pickLang(l.section.title, 'vi'), viTri);
   const tenDu = pickLang(l.title, ngon).replace(/^\s*\d{1,2}\.\d{1,2}\s*[—–:.-]\s*/, '');
   const [ten, ...phu] = tenDu.split(/:\s+/);
@@ -391,8 +410,11 @@ export async function docGiaoTrinh(khoaSlug: string, bai: string, userId: number
     nenHocTruoc: (vi?.nenHocTruoc ?? []).map((i) => lienQuan.get(i)).filter(Boolean), dungLaiO: (vi?.dungLaiO ?? []).map((i) => lienQuan.get(i)).filter(Boolean),
     baiSau: ke ? { slug: ke.slug, so: soCuaBai(pickLang(ke.title, 'vi'), pickLang(l.section.title, 'vi'), viTri + 1), ten: pickLang(ke.title, ngon) } : null,
   };
-  if (!h) return { ...goc, coNoiDung: false, ngonNgu: ngon, moTa: pickLang(l.description ?? '', ngon) };
+  // Mô tả bài trong kho hầu hết chỉ có tiếng Việt: người đọc bản tiếng Anh thà không thấy còn hơn thấy lẫn.
+  const moTa0 = pickLang(l.description ?? '', ngon);
+  const moTa = ngon === 'en' && laTiengViet(moTa0) ? '' : moTa0;
+  if (!h) return { ...goc, coNoiDung: false, ngonNgu: ngon, moTa };
 
-  return { ...goc, coNoiDung: true, moTa: pickLang(l.description ?? '', ngon), ...(await dungNoiDung(h, xem)) };
+  return { ...goc, coNoiDung: true, moTa, ...(await demNoiDung.layHoacTao(`${h.lessonId}:${h.ngonNgu}:${h.capNhat.getTime()}:${xem ? 1 : 0}`, () => dungNoiDung(h, xem))) };
 }
 export type GiaoTrinhRa = Awaited<ReturnType<typeof docGiaoTrinh>>;

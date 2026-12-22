@@ -14,7 +14,8 @@
  * sau 1 m / 5 m / 30 m / 2 h; lần lỗi thứ 5 ⇒ FAILED. Một webhook có 20 lần FAILED liên tiếp ⇒ tự tắt + báo owner.
  *
  * CHỐNG SSRF: chỉ https, cổng 443, không user:pass trong URL; tên miền phải trỏ TOÀN BỘ về IP công khai (kiểm lúc
- * tạo VÀ mỗi lần gửi); không theo redirect (3xx = lỗi). Luật IP dùng chung resourceRules.blockedAddress.
+ * tạo VÀ mỗi lần gửi), và lần gửi nối ĐÚNG các IP vừa kiểm (linkNgoai/ghimIp — tên miền đổi
+ * câu trả lời DNS giữa hai lần hỏi không vào được mạng nội bộ); không theo redirect (3xx = lỗi). Luật IP dùng chung resourceRules.blockedAddress.
  * "Test" chỉ gửi `{type:"ping"}` — KHÔNG gửi sự kiện thật (bài học CTW-7).
  */
 
@@ -25,6 +26,7 @@ import type { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { BadRequestError, ForbiddenError, NotFoundError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
+import { goiGhimIp, type GoiGhim } from '../linkNgoai/ghimIp.js';
 import { audit } from './audit.js';
 import { AGENT_INBOX_TYPES } from './constants.js';
 import { loadWorkspaceAccess, agentForbidden } from './permissions.js';
@@ -41,7 +43,7 @@ const TIMEOUT_MS = 10_000;
 // ─── Mạng (thay được trong test) ─────────────────────────────────
 
 interface NetHooks {
-  fetch?: (url: string, init: RequestInit) => Promise<Response>;
+  fetch?: (url: string, init: GoiGhim) => Promise<Response>;
   lookup?: (host: string) => Promise<Array<{ address: string }>>;
 }
 let net: NetHooks = {};
@@ -64,10 +66,10 @@ export function parseWebhookUrl(raw: string): URL {
   return u;
 }
 
-/** Mọi IP của tên miền phải công khai. Ném AppError 400 (lúc tạo) — dispatcher bắt và ghi lỗi. */
-async function assertPublicTarget(u: URL): Promise<void> {
+/** Mọi IP của tên miền phải công khai — trả đúng các IP đó để lần gửi nối tới chúng. Ném AppError 400 (lúc tạo) — dispatcher bắt và ghi lỗi. */
+async function assertPublicTarget(u: URL): Promise<string[]> {
   const host = u.hostname.replace(/^\[|\]$/g, '');
-  if (isIP(host)) return; // đã kiểm ở parseWebhookUrl
+  if (isIP(host)) return [host]; // đã kiểm ở parseWebhookUrl
   let addrs: Array<{ address: string }>;
   try {
     addrs = net.lookup ? await net.lookup(host) : await lookup(host, { all: true });
@@ -76,6 +78,7 @@ async function assertPublicTarget(u: URL): Promise<void> {
   }
   if (!addrs.length) throw new BadRequestError(`The domain ${host} does not resolve`, 'WORK_WEBHOOK_URL');
   if (addrs.some((a) => blockedAddress(a.address))) throw new BadRequestError('This domain points to an internal address', 'WORK_WEBHOOK_URL');
+  return addrs.map((a) => a.address);
 }
 
 // ─── Chữ ký ──────────────────────────────────────────────────────
@@ -95,9 +98,10 @@ export function verifyWebhook(secret: string, headers: { signature: string; time
 
 async function post(url: string, secret: string, event: string, deliveryId: string, payload: unknown): Promise<{ ok: boolean; status?: number; error?: string }> {
   let u: URL;
+  let ips: string[];
   try {
     u = parseWebhookUrl(url);
-    await assertPublicTarget(u);
+    ips = await assertPublicTarget(u);
   } catch (err) {
     return { ok: false, error: (err as Error).message.slice(0, 200) };
   }
@@ -106,15 +110,15 @@ async function post(url: string, secret: string, event: string, deliveryId: stri
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
   try {
-    const init: RequestInit = {
-      method: 'POST', redirect: 'manual', signal: ctl.signal, body,
+    const init: GoiGhim = {
+      method: 'POST', ips, signal: ctl.signal, body,
       headers: {
         'Content-Type': 'application/json', 'User-Agent': 'CTWork-Webhook/1.0',
         'X-CTWork-Event': event, 'X-CTWork-Delivery': deliveryId, 'X-CTWork-Timestamp': ts,
         'X-CTWork-Signature': signWebhook(secret, ts, body),
       },
     };
-    const res = net.fetch ? await net.fetch(u.toString(), init) : await fetch(u.toString(), init);
+    const res = await (net.fetch ?? goiGhimIp)(u.toString(), init);
     void res.body?.cancel().catch(() => undefined);
     if (res.status >= 200 && res.status < 300) return { ok: true, status: res.status };
     return { ok: false, status: res.status, error: res.status >= 300 && res.status < 400 ? `Redirects are not followed (HTTP ${res.status})` : `HTTP ${res.status}` };

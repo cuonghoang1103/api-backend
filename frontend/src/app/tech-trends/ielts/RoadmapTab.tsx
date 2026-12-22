@@ -10,10 +10,13 @@ import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, Circle, AlertTriangle, Target, Flag, ArrowRight } from 'lucide-react';
 import { BAND_STAGES, IELTS_STATS } from './data/roadmap';
 import { STAGES } from './data/bundles';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 const CHECKPOINT_KEY = 'ielts:checkpoints:v1';
 
 export default function RoadmapTab({ onGoToStage }: { onGoToStage: (stageIdx: number) => void }) {
+  const tx = CHU[useTranslation().locale];
   const [open, setOpen] = useState<string>(BAND_STAGES[0].id);
   const [done, setDone] = useState<Record<string, boolean>>({});
   const [hydrated, setHydrated] = useState(false);
@@ -49,7 +52,7 @@ export default function RoadmapTab({ onGoToStage }: { onGoToStage: (stageIdx: nu
       {hydrated && (
         <div className="mb-5">
           <div className="flex items-center justify-between text-xs text-text-secondary mb-1.5">
-            <span>Mốc đã đạt</span>
+            <span>{tx.mocDat}</span>
             <span>{totalDone}/{IELTS_STATS.checkpoints}</span>
           </div>
           <div className="h-2 rounded-full bg-[var(--bg-surface-active)] overflow-hidden">
@@ -92,15 +95,11 @@ export default function RoadmapTab({ onGoToStage }: { onGoToStage: (stageIdx: nu
                       Band {stage.from} → {stage.to}
                     </span>
                     <span className="text-xs text-text-muted">{stage.duration}</span>
-                    <span className="text-xs text-text-muted">· Chặng {si + 1}</span>
+                    <span className="text-xs text-text-muted">{tx.changSau(si + 1)}</span>
                     {hasContent ? (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-tone-emerald">
-                        ĐÃ CÓ NỘI DUNG HỌC
-                      </span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-tone-emerald">{tx.coNoiDung}</span>
                     ) : (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-surface-hover)] text-text-muted">
-                        đang soạn
-                      </span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-surface-hover)] text-text-muted">{tx.dangSoan}</span>
                     )}
                   </div>
                   <p className="font-bold text-text-primary mt-1.5">{stage.title}</p>
@@ -124,12 +123,8 @@ export default function RoadmapTab({ onGoToStage }: { onGoToStage: (stageIdx: nu
                       className="w-full flex items-center justify-between gap-3 rounded-xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-left hover:bg-emerald-500/15 transition-colors"
                     >
                       <div>
-                        <p className="text-tone-emerald font-semibold text-sm">Nội dung học chặng này đã sẵn sàng</p>
-                        <p className="text-text-secondary text-xs mt-1 leading-relaxed">
-                          {bundle!.stats.lessons} bài học · {bundle!.stats.words} từ vựng ·{' '}
-                          {bundle!.stats.readings} bài đọc · {bundle!.stats.listenings} bài nghe ·{' '}
-                          {bundle!.stats.writings} đề viết · {bundle!.stats.gradedTotal} câu chấm điểm
-                          {bundle!.questionTypes ? ` · ${bundle!.questionTypes.length} dạng câu hỏi` : ''}
+                        <p className="text-tone-emerald font-semibold text-sm">{tx.sanSang}</p>
+                        <p className="text-text-secondary text-xs mt-1 leading-relaxed">{tx.thongKe(bundle!.stats.lessons, bundle!.stats.words, bundle!.stats.readings, bundle!.stats.listenings, bundle!.stats.writings, bundle!.stats.gradedTotal)}{bundle!.questionTypes ? tx.themDang(bundle!.questionTypes.length) : ''}
                         </p>
                       </div>
                       <ArrowRight className="w-5 h-5 text-tone-emerald shrink-0" />
@@ -138,9 +133,7 @@ export default function RoadmapTab({ onGoToStage }: { onGoToStage: (stageIdx: nu
 
                   <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.08] p-4">
                     <p className="flex items-center gap-2 text-tone-amber text-sm font-semibold mb-1.5">
-                      <Target className="w-4 h-4" />
-                      Việc quan trọng nhất chặng này
-                    </p>
+                      <Target className="w-4 h-4" />{tx.quanTrong}</p>
                     <p className="text-text-primary text-sm leading-relaxed">{stage.keyFocus}</p>
                   </div>
 
@@ -150,9 +143,9 @@ export default function RoadmapTab({ onGoToStage }: { onGoToStage: (stageIdx: nu
                         <p className="font-semibold text-text-primary flex items-center gap-2">
                           <span>{sk.icon}</span> {sk.skill}
                         </p>
-                        <p className="text-xs text-text-muted mt-2">Mỗi ngày</p>
+                        <p className="text-xs text-text-muted mt-2">{tx.moiNgay}</p>
                         <p className="text-text-secondary text-sm leading-relaxed">{sk.daily}</p>
-                        <p className="text-xs text-text-muted mt-2">Đạt được</p>
+                        <p className="text-xs text-text-muted mt-2">{tx.datDuoc}</p>
                         <p className="text-tone-emerald text-sm leading-relaxed">{sk.target}</p>
                         <p className="mt-2 text-xs text-tone-rose bg-rose-500/10 border border-rose-500/20 rounded-lg px-3 py-2 flex items-start gap-1.5">
                           <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
@@ -164,9 +157,7 @@ export default function RoadmapTab({ onGoToStage }: { onGoToStage: (stageIdx: nu
 
                   <div>
                     <p className="flex items-center gap-2 text-sm font-semibold text-text-primary mb-2">
-                      <Flag className="w-4 h-4 text-tone-sky" />
-                      Đủ những mốc này thì lên chặng sau
-                    </p>
+                      <Flag className="w-4 h-4 text-tone-sky" />{tx.duMoc}</p>
                     <ul className="space-y-2">
                       {stage.checkpoints.map((c, i) => {
                         const key = `${stage.id}:${i}`;

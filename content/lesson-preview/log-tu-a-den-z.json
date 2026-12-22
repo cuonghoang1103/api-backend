@@ -783,31 +783,31 @@
      {
       "hoi": "Dòng \"Failed password for invalid user postgres\" cho biết điều gì?",
       "dapAn": [
-       "Tài khoản postgres bị khoá",
        "Máy không có tài khoản tên postgres",
+       "Tài khoản postgres bị khoá",
        "postgres gõ sai mật khẩu của mình"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "\"invalid user\" nghĩa là tên đó không có trên máy. Ai đó đang đoán tên."
      },
      {
       "hoi": "Vì sao chạy `sudo grep -c 'Failed password'` ba lần ra ba con số?",
       "dapAn": [
-       "Đang bị tấn công liên tục",
        "grep đếm không ổn định",
-       "Lệnh của bạn cũng bị ghi vào auth.log"
+       "Lệnh của bạn cũng bị ghi vào auth.log",
+       "Máy đang bị tấn công liên tục từng giây"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "sudo ghi nguyên dòng lệnh. Dòng lệnh chứa cụm bạn đang tìm nên nó tự khớp."
      },
      {
       "hoi": "Một IP sai 7 lần rồi vào được. Việc đầu tiên nên làm?",
       "dapAn": [
-       "Bỏ qua, vì cuối cùng đã đúng mật khẩu",
        "Hỏi người dùng đó có phải họ không",
-       "Xoá auth.log cho gọn"
+       "Xoá auth.log cho gọn",
+       "Bỏ qua, vì cuối cùng đã đúng mật khẩu"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Có thể họ quên mật khẩu. Nếu không phải họ thì mật khẩu đã lộ, và đây là sự cố."
      }
     ],
@@ -849,6 +849,857 @@
       "url": "https://www.welivesecurity.com/en/eset-research/ebury-alive-unseen-400k-linux-servers-compromised-cryptotheft-financial-gain/"
      }
     ]
+   },
+   "en": {
+    "cauHoi": "`auth.log` is that gatehouse book for a Linux server: who got in, who tried, who became root. One line is easy to read. This lesson teaches you to connect the lines.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "\"Mr An, card checked, let in\"",
+       "mau": "Accepted publickey for hv from 192.168.56.20"
+      },
+      {
+       "cau": "\"Stranger, says he is Oracle from IT, turned away\"",
+       "mau": "Invalid user oracle from 192.168.56.88"
+      },
+      {
+       "cau": "\"Same stranger, now has a card, let in\"",
+       "mau": "Accepted password for dev from 192.168.56.88"
+      }
+     ],
+     "chuGiai": [
+      {
+       "v": "ai",
+       "t": "who"
+      },
+      {
+       "v": "tu",
+       "t": "where from"
+      },
+      {
+       "v": "ca",
+       "t": "by what means"
+      },
+      {
+       "v": "ok",
+       "t": "allowed"
+      },
+      {
+       "v": "xa",
+       "t": "refused"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read a log line",
+     "tieuDe": "Reading a line piece by piece",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Got in",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "05:15:47 lab7 "
+          },
+          {
+           "v": "le",
+           "t": "sshd[15433]"
+          },
+          {
+           "v": "nh",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "Accepted"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "password"
+          },
+          {
+           "v": "nh",
+           "t": " for "
+          },
+          {
+           "v": "ai",
+           "t": "dev"
+          },
+          {
+           "v": "nh",
+           "t": " from "
+          },
+          {
+           "v": "tu",
+           "t": "192.168.56.88"
+          },
+          {
+           "v": "nh",
+           "t": " port 46175 ssh2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "le",
+           "t": "sshd[15433]",
+           "nghia": "The program that wrote the line, and the number of the connection. Lines with the same number belong to the same knock on the door."
+          },
+          {
+           "v": "ok",
+           "t": "Accepted",
+           "nghia": "They got in."
+          },
+          {
+           "v": "ca",
+           "t": "password",
+           "nghia": "With a password. If this says `publickey` they used a key, and the line ends with that key's fingerprint."
+          },
+          {
+           "v": "ai",
+           "t": "dev",
+           "nghia": "The account that logged in."
+          },
+          {
+           "v": "tu",
+           "t": "192.168.56.88",
+           "nghia": "The address of the machine at the door."
+          }
+         ]
+        },
+        {
+         "ten": "Wrong password",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "05:15:45 lab7 "
+          },
+          {
+           "v": "le",
+           "t": "sshd[15382]"
+          },
+          {
+           "v": "nh",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "Failed"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "password"
+          },
+          {
+           "v": "nh",
+           "t": " for "
+          },
+          {
+           "v": "ai",
+           "t": "root"
+          },
+          {
+           "v": "nh",
+           "t": " from "
+          },
+          {
+           "v": "tu",
+           "t": "192.168.56.88"
+          },
+          {
+           "v": "nh",
+           "t": " port 48111 ssh2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Failed",
+           "nghia": "They did not get in."
+          },
+          {
+           "v": "ai",
+           "t": "root",
+           "nghia": "This machine never lets root in with a password, so you would see this line even if the password was right."
+          },
+          {
+           "v": "tu",
+           "t": "192.168.56.88",
+           "nghia": "The same unknown machine again."
+          }
+         ]
+        },
+        {
+         "ten": "No such user",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "05:15:36 lab7 "
+          },
+          {
+           "v": "le",
+           "t": "sshd[15359]"
+          },
+          {
+           "v": "nh",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "Invalid user"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "oracle"
+          },
+          {
+           "v": "nh",
+           "t": " from "
+          },
+          {
+           "v": "tu",
+           "t": "192.168.56.88"
+          },
+          {
+           "v": "nh",
+           "t": " port 36977"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Invalid user",
+           "nghia": "This name does not exist on the machine. Whoever typed it is guessing."
+          },
+          {
+           "v": "ai",
+           "t": "oracle",
+           "nghia": "A name that scanning tools like to try, along with postgres, admin and test."
+          }
+         ]
+        },
+        {
+         "ten": "Asking for root",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "05:15:51 lab7 "
+          },
+          {
+           "v": "le",
+           "t": "sudo"
+          },
+          {
+           "v": "nh",
+           "t": ":      "
+          },
+          {
+           "v": "ai",
+           "t": "dev"
+          },
+          {
+           "v": "nh",
+           "t": " : "
+          },
+          {
+           "v": "xa",
+           "t": "user NOT in sudoers"
+          },
+          {
+           "v": "nh",
+           "t": " ; TTY=pts/0 ; PWD=/home/dev ; "
+          },
+          {
+           "v": "ca",
+           "t": "USER=root"
+          },
+          {
+           "v": "nh",
+           "t": " ; "
+          },
+          {
+           "v": "tu",
+           "t": "COMMAND=/usr/bin/cat /etc/shadow"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "dev",
+           "nghia": "The person who typed the command."
+          },
+          {
+           "v": "xa",
+           "t": "user NOT in sudoers",
+           "nghia": "No sudo rights, but tried anyway. On a real machine, look closely at every line like this one."
+          },
+          {
+           "v": "ca",
+           "t": "USER=root",
+           "nghia": "Whose rights the command should run with."
+          },
+          {
+           "v": "tu",
+           "t": "COMMAND=…",
+           "nghia": "The exact command. Here it reads the file that holds the hashed passwords."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "26 seconds at the SSH door",
+     "gioiThieu": "Two machines knock on the server `lab7`. Press Run, watch the log appear line by line, and count the failures.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "trong": "Press Run and the log appears here.",
+       "nut": [
+        {
+         "id": "quen",
+         "ten": "Known machine",
+         "phu": ".20"
+        },
+        {
+         "id": "la",
+         "ten": "Unknown machine",
+         "phu": ".88"
+        },
+        {
+         "id": "sv",
+         "ten": "SSH port",
+         "phu": "lab7",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "quen",
+         "den": "sv",
+         "nhan": "dev",
+         "ketQua": "duoc",
+         "dong": "Accepted password for dev from 192.168.56.20"
+        },
+        {
+         "tu": "la",
+         "den": "sv",
+         "nhan": "dev",
+         "ketQua": "hong",
+         "dong": "Failed password for dev from 192.168.56.88",
+         "suyTu": [
+          "2 dev",
+          "7 from 192.168.56.88"
+         ]
+        },
+        {
+         "tu": "la",
+         "den": "sv",
+         "nhan": "dev",
+         "ketQua": "hong",
+         "dong": "Failed password for dev from 192.168.56.88",
+         "suyTu": [
+          "2 dev",
+          "7 from 192.168.56.88"
+         ]
+        },
+        {
+         "tu": "la",
+         "den": "sv",
+         "nhan": "oracle",
+         "ketQua": "hong",
+         "dong": "Failed password for invalid user oracle from 192.168.56.88",
+         "suyTu": [
+          "2 oracle",
+          "7 from 192.168.56.88",
+          "Failed password for invalid user postgres"
+         ]
+        },
+        {
+         "tu": "la",
+         "den": "sv",
+         "nhan": "oracle",
+         "ketQua": "hong",
+         "dong": "Failed password for invalid user oracle from 192.168.56.88",
+         "suyTu": [
+          "2 oracle",
+          "7 from 192.168.56.88",
+          "Failed password for invalid user postgres"
+         ]
+        },
+        {
+         "tu": "la",
+         "den": "sv",
+         "nhan": "postgres",
+         "ketQua": "hong",
+         "dong": "Failed password for invalid user postgres from 192.168.56.88",
+         "suyTu": [
+          "1 postgres",
+          "7 from 192.168.56.88",
+          "Failed password for invalid user postgres"
+         ]
+        },
+        {
+         "tu": "la",
+         "den": "sv",
+         "nhan": "root",
+         "ketQua": "hong",
+         "dong": "Failed password for root from 192.168.56.88"
+        },
+        {
+         "tu": "la",
+         "den": "sv",
+         "nhan": "root",
+         "ketQua": "hong",
+         "dong": "Failed password for root from 192.168.56.88"
+        },
+        {
+         "tu": "quen",
+         "den": "sv",
+         "nhan": "hv",
+         "ketQua": "duoc",
+         "dong": "Accepted publickey for hv from 192.168.56.20"
+        },
+        {
+         "tu": "la",
+         "den": "sv",
+         "nhan": "dev",
+         "ketQua": "duoc",
+         "dong": "Accepted password for dev from 192.168.56.88",
+         "nhanManh": true
+        }
+       ],
+       "dem": {
+        "nhan": "Machine .88 failed",
+        "donVi": "times",
+        "tu": "la",
+        "ketQua": "hong"
+       },
+       "ketLuan": "This is the red line: `192.168.56.88` got in after 7 failures. Either the user forgot the password or somebody guessed it. Phone them first, then treat it as an incident."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Count properly, and leave yourself out of it",
+     "gioiThieu": "Run the first command a few times.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "Wrong count",
+       "sac": "xa",
+       "lenh": "sudo grep -c 'Failed password' /var/log/auth.log",
+       "ketQua": [
+        [
+         "196"
+        ],
+        [
+         "197"
+        ],
+        [
+         "198"
+        ]
+       ],
+       "giaiThich": "The number grows on its own. `sudo` writes the command you just typed into `auth.log`, and that command contains the words \"Failed password\". Every search adds one more match."
+      },
+      {
+       "kieu": "lenh",
+       "nhan": "Right count",
+       "sac": "ok",
+       "lenh": "grep -c 'sshd\\[[0-9]*\\]: Failed password' a83.log",
+       "ketQua": [
+        [
+         "7"
+        ],
+        [
+         "7"
+        ],
+        [
+         "7"
+        ],
+        [
+         "7"
+        ]
+       ]
+      },
+      {
+       "kieu": "truong",
+       "muc": [
+        {
+         "v": "gv",
+         "t": "sshd\\[[0-9]*\\]:",
+         "nghia": "Only lines written by `sshd` count, so your own command stays out of it."
+        },
+        {
+         "v": "tu",
+         "t": "a83.log",
+         "nghia": "A copy of just the time window you care about. You can read a copy without `sudo`."
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "7 failures, 4 connections, 4 names",
+       "moTa": "The same data gives three answers. In a report, say which one you are counting.",
+       "nhom": [
+        {
+         "ten": "dev",
+         "ghiChu": "exists",
+         "so": 2
+        },
+        {
+         "ten": "oracle",
+         "ghiChu": "does not exist",
+         "so": 2
+        },
+        {
+         "ten": "postgres",
+         "ghiChu": "does not exist",
+         "so": 1
+        },
+        {
+         "ten": "root",
+         "ghiChu": "exists",
+         "so": 2
+        }
+       ]
+      },
+      {
+       "kieu": "chu",
+       "tieuDe": "The command that finds the red line",
+       "chu": ""
+      },
+      {
+       "kieu": "lenh",
+       "nhan": "awk",
+       "tinh": true,
+       "sacKetQua": "xa",
+       "lenh": "awk '/sshd\\[[0-9]+\\]: Failed password/{for(i=1;i<=NF;i++) if($i==\"from\") sai[$(i+1)]++} /sshd\\[[0-9]+\\]: Accepted/{for(i=1;i<=NF;i++) if($i==\"from\"){ip=$(i+1); if(sai[ip]>0) print \"RED: \" ip \" got in after \" sai[ip] \" failures\"}}' a83.log",
+       "suyTu": [
+        "/sshd\\[[0-9]+\\]: Failed password/{for(i=1;i<=NF;i++) if($i==\"from\") sai[$(i+1)]++} /sshd\\[[0-9]+\\]: Accepted/{for(i=1;i<=NF;i++) if($i==\"from\"){ip=$(i+1); if(sai[ip]>0) print \"ĐỎ: \" ip \" vào được sau \" sai[ip] \" lần sai"
+       ],
+       "hien": [
+        {
+         "v": "nh",
+         "t": "# remember how often each IP failed"
+        },
+        {
+         "v": "",
+         "t": "\n"
+        },
+        {
+         "v": "gv",
+         "t": "/sshd\\[[0-9]+\\]: Failed password/"
+        },
+        {
+         "v": "",
+         "t": " {\n  "
+        },
+        {
+         "v": "ca",
+         "t": "for"
+        },
+        {
+         "v": "",
+         "t": " (i=1; i<=NF; i++) "
+        },
+        {
+         "v": "ca",
+         "t": "if"
+        },
+        {
+         "v": "",
+         "t": " ($i=="
+        },
+        {
+         "v": "gv",
+         "t": "\"from\""
+        },
+        {
+         "v": "",
+         "t": ") "
+        },
+        {
+         "v": "ai",
+         "t": "sai"
+        },
+        {
+         "v": "",
+         "t": "[$(i+1)]++\n}\n"
+        },
+        {
+         "v": "nh",
+         "t": "# an IP that failed before and now gets in is printed"
+        },
+        {
+         "v": "",
+         "t": "\n"
+        },
+        {
+         "v": "gv",
+         "t": "/sshd\\[[0-9]+\\]: Accepted/"
+        },
+        {
+         "v": "",
+         "t": " {\n  "
+        },
+        {
+         "v": "ca",
+         "t": "for"
+        },
+        {
+         "v": "",
+         "t": " (i=1; i<=NF; i++) "
+        },
+        {
+         "v": "ca",
+         "t": "if"
+        },
+        {
+         "v": "",
+         "t": " ($i=="
+        },
+        {
+         "v": "gv",
+         "t": "\"from\""
+        },
+        {
+         "v": "",
+         "t": ") {\n    "
+        },
+        {
+         "v": "tu",
+         "t": "ip"
+        },
+        {
+         "v": "",
+         "t": "=$(i+1)\n    "
+        },
+        {
+         "v": "ca",
+         "t": "if"
+        },
+        {
+         "v": "",
+         "t": " ("
+        },
+        {
+         "v": "ai",
+         "t": "sai"
+        },
+        {
+         "v": "",
+         "t": "["
+        },
+        {
+         "v": "tu",
+         "t": "ip"
+        },
+        {
+         "v": "",
+         "t": "]>0) "
+        },
+        {
+         "v": "ca",
+         "t": "print"
+        },
+        {
+         "v": "",
+         "t": " "
+        },
+        {
+         "v": "gv",
+         "t": "\"RED: \""
+        },
+        {
+         "v": "",
+         "t": " "
+        },
+        {
+         "v": "tu",
+         "t": "ip"
+        },
+        {
+         "v": "",
+         "t": " "
+        },
+        {
+         "v": "gv",
+         "t": "\" got in after \""
+        },
+        {
+         "v": "",
+         "t": " "
+        },
+        {
+         "v": "ai",
+         "t": "sai"
+        },
+        {
+         "v": "",
+         "t": "["
+        },
+        {
+         "v": "tu",
+         "t": "ip"
+        },
+        {
+         "v": "",
+         "t": "] "
+        },
+        {
+         "v": "gv",
+         "t": "\" failures\""
+        },
+        {
+         "v": "",
+         "t": "\n  }\n}"
+        }
+       ],
+       "ketQua": [
+        [
+         "RED: 192.168.56.88 got in after 7 failures"
+        ]
+       ]
+      }
+     ]
+    },
+    "chuyenThat": [
+     {
+      "loai": "hacker",
+      "ten": "FritzFrog, 2020",
+      "chu": "A botnet that guessed SSH passwords at universities, banks and hospitals. Once inside, it added its own key to `authorized_keys`, so changing the password did not get rid of it."
+     },
+     {
+      "loai": "hacker",
+      "ten": "Ebury, 2024",
+      "chu": "About 400,000 servers infected since 2009. The attackers logged in with real, stolen passwords, so the log showed nothing but an ordinary `Accepted password` line. A quiet log does not mean a safe machine."
+     }
+    ],
+    "namDuoc": [
+     "One sshd line tells you everything: who, from where, by what means, and whether they got in.",
+     "A sudo line records the whole command, including any password you typed into it by accident.",
+     "Tie your search pattern to the program name, and work on a copy.",
+     "Lines, connections and names are three different counts.",
+     "A login that succeeds after many failures from the same IP is a red line."
+    ],
+    "khaiNiem": [
+     {
+      "ten": "Accepted",
+      "nghia": "The login succeeded. A `publickey` line also carries the key's fingerprint."
+     },
+     {
+      "ten": "Invalid user",
+      "nghia": "The name does not exist on this machine. Somebody is guessing names."
+     },
+     {
+      "ten": "[preauth]",
+      "v": "nh",
+      "nghia": "It happened before authentication finished, usually because the client gave up."
+     },
+     {
+      "ten": "NOT in sudoers",
+      "nghia": "A user without sudo rights tried to run a command as root."
+     },
+     {
+      "ten": "MaxAuthTries",
+      "v": "ca",
+      "nghia": "How many attempts one connection may make. The default is 6."
+     },
+     {
+      "ten": "password spraying",
+      "v": "xa",
+      "nghia": "Trying one common password on many accounts. MITRE calls it T1110.003."
+     }
+    ],
+    "cauHoi3": [
+     {
+      "hoi": "What does the line \"Failed password for invalid user postgres\" tell you?",
+      "dapAn": [
+       "This machine has no account called postgres",
+       "The postgres account is locked",
+       "The postgres user mistyped their own password"
+      ],
+      "dung": 0,
+      "vi": "\"invalid user\" means the name does not exist on the machine. Somebody is guessing names."
+     },
+     {
+      "hoi": "Why does running `sudo grep -c 'Failed password'` three times give three different numbers?",
+      "dapAn": [
+       "grep counts unreliably",
+       "Your own command is written to auth.log too",
+       "You are under constant attack this very second"
+      ],
+      "dung": 1,
+      "vi": "sudo records the whole command line. That line contains the very words you are searching for, so it matches itself."
+     },
+     {
+      "hoi": "One IP fails 7 times and then gets in. What do you do first?",
+      "dapAn": [
+       "Ask that user whether it was them",
+       "Delete auth.log to tidy up",
+       "Nothing, the password was right in the end"
+      ],
+      "dung": 0,
+      "vi": "They may simply have forgotten the password. If it was not them, the password has leaked and this is an incident."
+     }
+    ],
+    "thucHanh": {
+     "ten": "30 minutes of practice on a virtual machine",
+     "phut": 30,
+     "de": [
+      "List every Accepted line from today: method, user, IP.",
+      "Reproduce the self-counting trap, then write a command that gives the same number every time.",
+      "Type a wrong password for a name that exists and one that does not, and compare the two pairs of lines.",
+      "Run `sudo -l` as a user without rights and find the line it leaves behind."
+     ],
+     "dat": "the number stays the same on every run, and for each line you can say whether the account exists and how the person tried to log in."
+    },
+    "nguon": [
+     {
+      "ten": "sshd_config(5)",
+      "deLam": "LogLevel, MaxAuthTries, PermitRootLogin",
+      "url": "https://man.openbsd.org/sshd_config"
+     },
+     {
+      "ten": "sudoers(5), the section on logging",
+      "deLam": "What sudo records for each command",
+      "url": "https://www.sudo.ws/docs/man/sudoers.man/"
+     },
+     {
+      "ten": "MITRE ATT&CK T1110.003",
+      "deLam": "One password sprayed across many accounts",
+      "url": "https://attack.mitre.org/techniques/T1110/003/"
+     },
+     {
+      "ten": "Threatpost, 2020",
+      "deLam": "The FritzFrog botnet",
+      "url": "https://threatpost.com/fritzfrog-botnet-millions-ssh-servers/158489/"
+     },
+     {
+      "ten": "ESET, 2024",
+      "deLam": "Ebury, 400,000 servers",
+      "url": "https://www.welivesecurity.com/en/eset-research/ebury-alive-unseen-400k-linux-servers-compromised-cryptotheft-financial-gain/"
+     }
+    ],
+    "dichTu": {
+     "awk '/sshd\\[[0-9]+\\]: Failed password/{for(i=1;i<=NF;i++) if($i==\"from\") sai[$(i+1)]++} /sshd\\[[0-9]+\\]: Accepted/{for(i=1;i<=NF;i++) if($i==\"from\"){ip=$(i+1); if(sai[ip]>0) print \"RED: \" ip \" got in after \" sai[ip] \" failures\"}}' a83.log": "awk '/sshd\\[[0-9]+\\]: Failed password/{for(i=1;i<=NF;i++) if($i==\"from\") sai[$(i+1)]++} /sshd\\[[0-9]+\\]: Accepted/{for(i=1;i<=NF;i++) if($i==\"from\"){ip=$(i+1); if(sai[ip]>0) print \"ĐỎ: \" ip \" vào được sau \" sai[ip] \" lần sai\"}}' a83.log",
+     "RED: 192.168.56.88 got in after 7 failures": "ĐỎ: 192.168.56.88 vào được sau 7 lần sai"
+    }
    }
   },
   "log-7-5-kernel-dmesg": {
@@ -1219,8 +2070,8 @@
      {
       "hoi": "Log ghi \"python3 invoked oom-killer\". Tiến trình nào bị giết?",
       "dapAn": [
-       "python3, chắc chắn",
        "Cả máy khởi động lại",
+       "python3, vì tên nó đứng ngay đầu dòng log",
        "Chưa biết, phải đọc dòng Killed process"
       ],
       "dung": 2,
@@ -1229,12 +2080,397 @@
      {
       "hoi": "Một chương trình thoát với mã 139. Nghĩa là gì?",
       "dapAn": [
+       "Hết dung lượng đĩa",
        "Sập vì chạm vùng nhớ sai",
-       "Bị người khác tắt",
-       "Hết dung lượng đĩa"
+       "Bị người quản trị tắt bằng lệnh kill"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Mã thoát 128+N: 139 là SIGSEGV, 137 mới là SIGKILL."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A service dies and its own log shows no error at all. The Linux kernel has usually written down the reason in a different book. This lesson teaches you to open that book with `dmesg` and `journalctl -k` and read it line by line.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "\"02:10 asked flat 304 to leave: electrical overload\"",
+       "mau": "Memory cgroup out of memory: Killed process 10774 (python3)"
+      },
+      {
+       "cau": "\"03:40 lift 2 out of order\"",
+       "mau": "Buffer I/O error on dev dm-0, logical block 0, lost sync page write"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read a log line",
+     "tieuDe": "Reading a kernel line piece by piece",
+     "gioiThieu": "Real log lines from the lesson's virtual machine, with the times and the tails trimmed.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Out of memory",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Memory cgroup out of memory"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "Killed process"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "10774"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ai",
+           "t": "python3"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "ca",
+           "t": "total-vm"
+          },
+          {
+           "v": "",
+           "t": ":"
+          },
+          {
+           "v": "gv",
+           "t": "76596kB"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "anon-rss"
+          },
+          {
+           "v": "",
+           "t": ":"
+          },
+          {
+           "v": "gv",
+           "t": "61184kB"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "file-rss"
+          },
+          {
+           "v": "",
+           "t": ":"
+          },
+          {
+           "v": "gv",
+           "t": "6272kB"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "shmem-rss"
+          },
+          {
+           "v": "",
+           "t": ":"
+          },
+          {
+           "v": "gv",
+           "t": "0kB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Memory cgroup out of memory",
+           "nghia": "One service hit its own memory limit. The machine still has RAM to spare. Only a line that starts with \"Out of memory\" means the whole machine ran out."
+          },
+          {
+           "v": "xa",
+           "t": "Killed process",
+           "nghia": "The process that was killed, with its PID. Do not confuse it with the \"invoked oom-killer\" line, which only names the process that happened to ask for memory at the moment the limit was hit."
+          },
+          {
+           "v": "ca",
+           "t": "total-vm",
+           "nghia": "Virtual address space the process has reserved, most of it never touched."
+          },
+          {
+           "v": "ca",
+           "t": "anon-rss",
+           "nghia": "Heap and stack actually sitting in RAM: 59.75 MiB, right at the service's 60 MB limit. This is the number to look at."
+          },
+          {
+           "v": "ca",
+           "t": "file-rss",
+           "nghia": "Files mapped into memory, mostly libraries."
+          }
+         ],
+         "chuGiai": [
+          {
+           "v": "xa",
+           "t": "what broke"
+          },
+          {
+           "v": "ai",
+           "t": "which process"
+          },
+          {
+           "v": "ca",
+           "t": "name of the measurement"
+          },
+          {
+           "v": "gv",
+           "t": "value"
+          }
+         ]
+        },
+        {
+         "ten": "Failing disk",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Buffer I/O error"
+          },
+          {
+           "v": "",
+           "t": " on dev "
+          },
+          {
+           "v": "tu",
+           "t": "dm-0"
+          },
+          {
+           "v": "",
+           "t": ", logical block "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "xa",
+           "t": "lost sync page write"
+          },
+          {
+           "v": "",
+           "t": "\nEXT4-fs ("
+          },
+          {
+           "v": "tu",
+           "t": "dm-0"
+          },
+          {
+           "v": "",
+           "t": "): "
+          },
+          {
+           "v": "xa",
+           "t": "I/O error"
+          },
+          {
+           "v": "",
+           "t": " while writing superblock\n"
+          },
+          {
+           "v": "xa",
+           "t": "Aborting journal"
+          },
+          {
+           "v": "",
+           "t": " on device "
+          },
+          {
+           "v": "tu",
+           "t": "dm-0-8"
+          },
+          {
+           "v": "",
+           "t": ".\nEXT4-fs ("
+          },
+          {
+           "v": "tu",
+           "t": "dm-0"
+          },
+          {
+           "v": "",
+           "t": "): Remounting filesystem "
+          },
+          {
+           "v": "xa",
+           "t": "read-only"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Buffer I/O error",
+           "nghia": "Step 1: a write to the disk fails."
+          },
+          {
+           "v": "xa",
+           "t": "I/O error",
+           "nghia": "Step 2: the filesystem cannot write its own core metadata."
+          },
+          {
+           "v": "xa",
+           "t": "Aborting journal",
+           "nghia": "Step 3: ext4 stops its safety journal. This journal has nothing to do with journald."
+          },
+          {
+           "v": "xa",
+           "t": "read-only",
+           "nghia": "Step 4: the disk goes read-only to prevent further damage. Applications start reporting `Read-only file system`."
+          }
+         ],
+         "danhSo": true,
+         "chuGiai": [
+          {
+           "v": "xa",
+           "t": "what broke"
+          },
+          {
+           "v": "tu",
+           "t": "which disk"
+          },
+          {
+           "v": "gv",
+           "t": "value"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "A service asks for more than its share",
+     "gioiThieu": "The `an-ram` service is allowed exactly 60 MB. Go step by step to see who asks, who kills and who writes it down.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "app",
+         "ten": "python3",
+         "phu": "an-ram.service"
+        },
+        {
+         "id": "sd",
+         "ten": "systemd",
+         "phu": "lab7"
+        },
+        {
+         "id": "nhan",
+         "ten": "Linux kernel",
+         "phu": "kernel",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "sd",
+         "den": "nhan",
+         "nhan": "start",
+         "ketQua": "duoc",
+         "dong": "systemd[1]: Started an-ram.service"
+        },
+        {
+         "tu": "app",
+         "den": "nhan",
+         "nhan": "wants more RAM",
+         "ketQua": "hong",
+         "dong": "kernel: python3 invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0"
+        },
+        {
+         "tu": "nhan",
+         "den": "app",
+         "nhan": "SIGKILL",
+         "ketQua": "hong",
+         "dong": "kernel: Memory cgroup out of memory: Killed process 10774 (python3)",
+         "nhanManh": true
+        },
+        {
+         "tu": "nhan",
+         "den": "sd",
+         "nhan": "report back",
+         "ketQua": "hong",
+         "dong": "systemd[1]: an-ram.service: Main process exited, code=killed, status=9/KILL"
+        },
+        {
+         "tu": "sd",
+         "den": "nhan",
+         "nhan": "log the result",
+         "ketQua": "hong",
+         "dong": "systemd[1]: an-ram.service: Failed with result 'oom-kill'."
+        }
+       ],
+       "ketLuan": "The service never got to write a word about its own death. Two other books did: the kernel says who was killed, and systemd says `oom-kill`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The log says \"Memory cgroup out of memory\". What happened?",
+      "dapAn": [
+       "The whole machine ran out of RAM",
+       "One service or container hit its own limit",
+       "The disk is full"
+      ],
+      "dung": 1,
+      "vi": "\"Memory cgroup\" means a single cgroup hit its limit, not that the machine is out of RAM."
+     },
+     {
+      "hoi": "The log says \"python3 invoked oom-killer\". Which process was killed?",
+      "dapAn": [
+       "The whole machine restarted",
+       "python3 for certain, since its name comes first on that line",
+       "You cannot tell yet, look for the Killed process line"
+      ],
+      "dung": 2,
+      "vi": "The \"invoked\" line only names the process that asked for memory at the moment the limit was hit. The victim is on the `Killed process` line."
+     },
+     {
+      "hoi": "A program exits with code 139. What does that mean?",
+      "dapAn": [
+       "The disk is full",
+       "It crashed on a bad memory access",
+       "An administrator shut it down with kill"
+      ],
+      "dung": 1,
+      "vi": "Exit codes are 128+N: 139 is SIGSEGV, while SIGKILL gives 137."
      }
     ]
    }
@@ -1590,34 +2826,417 @@
      {
       "hoi": "Sau khi xoay, `app.log` cứ 0 byte còn `app.log.1` lớn dần. Vì sao?",
       "dapAn": [
-       "logrotate chưa chạy",
-       "Ứng dụng vẫn giữ tệp cũ, chưa ai báo nó mở lại",
-       "Đĩa đầy"
+       "Đĩa đầy",
+       "logrotate đã chép nhầm nội dung mới sang tệp cũ và xoá mất",
+       "Ứng dụng vẫn giữ tệp cũ, chưa ai báo nó mở lại"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Đổi tên không đổi tệp mà ứng dụng đang giữ. Cần `postrotate` gửi tín hiệu cho nó."
      },
      {
       "hoi": "Khi nào mới dùng `copytruncate`?",
       "dapAn": [
        "Luôn luôn, vì dễ nhất",
-       "Khi chương trình không mở lại được tệp, và chấp nhận mất chút ít",
-       "Khi cần giữ đủ mọi dòng"
+       "Khi tệp log rất lớn và bạn cần giữ lại đủ từng dòng một, không sót",
+       "Khi chương trình không mở lại được tệp, và chấp nhận mất chút ít"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Dòng ghi giữa lúc chép và lúc cắt bị mất: thí nghiệm của bài mất 2.000 dòng."
      },
      {
       "hoi": "`rm app.log` xong mà `df` vẫn tăng. Làm gì?",
       "dapAn": [
-       "Xoá thêm tệp khác",
+       "Khởi động lại máy ngay",
        "Tìm tiến trình còn mở tệp đã xoá và cho nó mở lại tệp",
-       "Khởi động lại máy ngay"
+       "Xoá thêm các tệp log cũ khác cho tới khi `df` giảm xuống"
       ],
       "dung": 1,
       "vi": "Chỗ trống chỉ trở lại khi mã mô tả tệp cuối cùng đóng."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "Logs only ever grow, and when the disk fills up the whole machine stops. `logrotate` renames the old file, opens a new one, compresses the rest and deletes the oldest. Simple enough, until the application keeps writing to the old file.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The manager puts a new book on the counter, and the cashier goes on writing in the old one",
+       "mau": "l-wx------ 1 hv hv 64 Nov 24 05:26 3 -> /var/log/shopapp/app.log.1"
+      },
+      {
+       "cau": "The manager tells the cashier to switch books",
+       "mau": "pkill -HUP -f '^python3 .*ghi.py /var/log/shopapp/app.log' || true"
+      },
+      {
+       "cau": "Photocopying the old book and blanking it while the cashier is still writing",
+       "mau": "copytruncate"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the config",
+     "tieuDe": "Reading a config you would really use",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "shop-day-du.conf",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "/var/log/shopapp/*.log"
+          },
+          {
+           "v": "",
+           "t": " {\n    "
+          },
+          {
+           "v": "ca",
+           "t": "su"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "hv adm"
+          },
+          {
+           "v": "",
+           "t": "\n    "
+          },
+          {
+           "v": "ca",
+           "t": "daily"
+          },
+          {
+           "v": "",
+           "t": "\n    "
+          },
+          {
+           "v": "ca",
+           "t": "maxsize"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "50M"
+          },
+          {
+           "v": "",
+           "t": "\n    "
+          },
+          {
+           "v": "ca",
+           "t": "rotate"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "14"
+          },
+          {
+           "v": "",
+           "t": "\n    "
+          },
+          {
+           "v": "ca",
+           "t": "dateext"
+          },
+          {
+           "v": "",
+           "t": "\n    "
+          },
+          {
+           "v": "ca",
+           "t": "compress"
+          },
+          {
+           "v": "",
+           "t": "\n    "
+          },
+          {
+           "v": "ca",
+           "t": "delaycompress"
+          },
+          {
+           "v": "",
+           "t": "\n    "
+          },
+          {
+           "v": "ca",
+           "t": "create"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "0640"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "hv adm"
+          },
+          {
+           "v": "",
+           "t": "\n    "
+          },
+          {
+           "v": "ca",
+           "t": "postrotate"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "su",
+           "nghia": "Rotate as the owner of the directory, not as root. Without it, logrotate refuses to run when the directory is group-writable."
+          },
+          {
+           "v": "ca",
+           "t": "maxsize",
+           "nghia": "Rotate ahead of schedule if the file has passed 50 MB when the timer fires."
+          },
+          {
+           "v": "ca",
+           "t": "rotate",
+           "nghia": "Keep 14 old copies. The 15th is deleted."
+          },
+          {
+           "v": "ca",
+           "t": "dateext",
+           "nghia": "Old files are named by date instead of `.1 .2 .3`, so they are never renamed again."
+          },
+          {
+           "v": "ca",
+           "t": "delaycompress",
+           "nghia": "Leave the most recent copy uncompressed, because the program may still be writing to it."
+          },
+          {
+           "v": "ca",
+           "t": "create",
+           "nghia": "Create a new, empty file with the right permissions and owner."
+          },
+          {
+           "v": "ca",
+           "t": "postrotate",
+           "nghia": "The command to run after rotating: this is where you tell the application to reopen its file."
+          }
+         ],
+         "chuGiai": [
+          {
+           "v": "tu",
+           "t": "which file"
+          },
+          {
+           "v": "ca",
+           "t": "setting"
+          },
+          {
+           "v": "gv",
+           "t": "value"
+          },
+          {
+           "v": "ai",
+           "t": "owner"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Renaming a file does not move the application",
+     "gioiThieu": "Version A creates a new file but forgets to tell the application. Press Run and watch where the log lines go. The lab prints this output in Vietnamese; it is translated here.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "app",
+         "ten": "Application",
+         "phu": "ghi.py"
+        },
+        {
+         "id": "lr",
+         "ten": "logrotate",
+         "phu": "root"
+        },
+        {
+         "id": "tep",
+         "ten": "Log directory",
+         "phu": "shopapp",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "app",
+         "den": "tep",
+         "nhan": "write",
+         "ketQua": "duoc",
+         "dong": "shop line 1",
+         "suyTu": [
+          "shop dong {n}"
+         ]
+        },
+        {
+         "tu": "lr",
+         "den": "tep",
+         "nhan": "rename",
+         "ketQua": "duoc",
+         "dong": "renaming /var/log/shopapp/app.log to /var/log/shopapp/app.log.1"
+        },
+        {
+         "tu": "lr",
+         "den": "tep",
+         "nhan": "create new file",
+         "ketQua": "duoc",
+         "dong": "creating new /var/log/shopapp/app.log mode = 0640 uid = 1000 gid = 4"
+        },
+        {
+         "tu": "app",
+         "den": "tep",
+         "nhan": "still writing",
+         "ketQua": "hong",
+         "dong": "3 -> /var/log/shopapp/app.log.1"
+        },
+        {
+         "tu": "app",
+         "den": "tep",
+         "nhan": "result",
+         "ketQua": "hong",
+         "dong": "-rw-r----- 1 hv adm      0 Nov 24 05:26 app.log",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "The new file has 0 bytes, and all 15,660 lines went into `app.log.1`. Renaming does not change the file the application holds open: same inode, new name."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Three ways to rotate, three outcomes",
+     "gioiThieu": "The same application numbers every line it writes, so you can tell exactly which lines are missing.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "python3 s08/dem.py /var/log/shopapp/app.log.tong /var/log/shopapp/app.log /var/log/shopapp/app.log.1",
+       "ketQua": [
+        [
+         "wrote 15680 lines · found 15680 · lost 0 · duplicated 0"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "create + postrotate",
+       "sac": "ok",
+       "giaiThich": "The application gets SIGHUP and reopens the file by name. Not a single line is lost. Use this whenever the program supports it."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "python3 s08/dem.py /var/log/shopapp/app.log.tong /var/log/shopapp/app.log /var/log/shopapp/app.log.1",
+       "ketQua": [
+        [
+         "wrote 1132000 lines · found 1130000 · lost 2000 · duplicated 0 · missing from line 438001 to 440000"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "copytruncate",
+       "sac": "xa",
+       "giaiThich": "Lines written between the copy and the truncate end up in neither file: 2,000 lines lost at roughly 140,000 lines a second."
+      },
+      {
+       "kieu": "chu",
+       "tieuDe": "Deleted, and the disk is still full",
+       "chu": "Running `rm` on a log that is still open does not free the space: `du` cannot see it, but `df` can."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Space in use, in MB",
+       "moTa": "It keeps growing after `rm` and only drops when the application reopens its file.",
+       "nhom": [
+        {
+         "ten": "958",
+         "ghiChu": "right after rm",
+         "so": 958
+        },
+        {
+         "ten": "971",
+         "ghiChu": "4 seconds later",
+         "so": 971
+        },
+        {
+         "ten": "938",
+         "ghiChu": "after SIGHUP",
+         "so": 938
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "sudo find /proc/[0-9]*/fd -lname '*(deleted)' 2>/dev/null",
+       "ketQua": [
+        [
+         "/proc/20529/fd/3"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Find files that are deleted but still open",
+       "giaiThich": "Then tell that service to reopen its file, or restart it. If you must empty a log right now, use `: > app.log` instead of `rm`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "After rotation, `app.log` stays at 0 bytes while `app.log.1` keeps growing. Why?",
+      "dapAn": [
+       "The disk is full",
+       "logrotate copied the new content into the old file by mistake and lost it",
+       "The application still holds the old file and nobody told it to reopen"
+      ],
+      "dung": 2,
+      "vi": "Renaming does not change the file the application holds open. It needs `postrotate` to send it a signal."
+     },
+     {
+      "hoi": "When should you use `copytruncate`?",
+      "dapAn": [
+       "Always, it is the easiest",
+       "When the log is very large and you have to keep every single line that is in it",
+       "When the program cannot reopen its file and losing a few lines is acceptable"
+      ],
+      "dung": 2,
+      "vi": "Lines written between the copy and the truncate are lost: 2,000 of them in this lesson's experiment."
+     },
+     {
+      "hoi": "You ran `rm app.log` and `df` still climbs. What now?",
+      "dapAn": [
+       "Reboot the machine at once",
+       "Find the process that still has the deleted file open and make it reopen",
+       "Delete more of the old log files until the number shown by `df` goes down"
+      ],
+      "dung": 1,
+      "vi": "The space only comes back when the last file descriptor is closed."
+     }
+    ],
+    "dichTu": {
+     "shop line 1": "shop dong 1",
+     "wrote 15680 lines · found 15680 · lost 0 · duplicated 0": "đã ghi 15680 dòng · thấy 15680 · mất 0 · trùng 0",
+     "wrote 1132000 lines · found 1130000 · lost 2000 · duplicated 0 · missing from line 438001 to 440000": "đã ghi 1132000 dòng · thấy 1130000 · mất 2000 · trùng 0 · mất từ dòng 438001 tới 440000"
+    }
    }
   },
   "log-1-2-giai-phau": {
@@ -1901,7 +3520,7 @@
           {
            "v": "gv",
            "t": "1880",
-           "nghia": "PID của tiến trình backend."
+           "nghia": "PID của tiến trình viết dòng này, ở đây là checkpointer."
           },
           {
            "v": "ca",
@@ -2082,32 +3701,521 @@
      {
       "hoi": "\"systemd[1]: ctw-api.service: Main process exited\" do ai viết, nói về ai?",
       "dapAn": [
-       "API viết, nói về systemd",
        "systemd viết, nói về dịch vụ API",
+       "API viết, nói về systemd",
        "nginx viết, nói về API"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nguồn là systemd, chủ thể là dịch vụ API. Đừng đổ lỗi cho chương trình ở trường nguồn."
      },
      {
       "hoi": "Vì sao `*48213` trong dòng lỗi nginx đáng ghi lại?",
       "dapAn": [
-       "Đó là mã lỗi",
        "Mọi dòng của cùng một kết nối dùng chung số này",
-       "Đó là số byte"
+       "Đó là số byte",
+       "Đó là mã lỗi, tra trong tài liệu nginx sẽ thấy"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Số kết nối, PID và request id là những trường dùng để nối các dòng thành một câu chuyện."
      },
      {
       "hoi": "Bản xuất CSV từ Windows không có tên máy và mức. Làm gì?",
       "dapAn": [
-       "Đoán theo nội dung",
-       "Ghi vào sổ là bản xuất đã mất trường đó",
-       "Bỏ dòng đó đi"
+       "Bỏ dòng đó đi",
+       "Đoán mức từ nội dung rồi điền vào chỗ trống",
+       "Ghi vào sổ là bản xuất đã mất trường đó"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Lỗ hổng cũng là phát hiện: ghi lại cái gì bị thiếu."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Every program writes logs in its own style, yet every line carries the same six pieces of information. Learn to spot those six and a format you have never seen stops being scary.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The date on the label",
+       "mau": "2026/11/20 14:08:15"
+      },
+      {
+       "cau": "The sender",
+       "mau": "systemd[1]"
+      },
+      {
+       "cau": "The tracking number, which lets you trace the whole journey",
+       "mau": "*48213"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read a log line",
+     "tieuDe": "The same six fields in five outfits",
+     "gioiThieu": "Go through the sources one by one. Find the time first, then the source, then the level.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "nginx",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "2026/11/20 14:08:15"
+          },
+          {
+           "v": "",
+           "t": " ["
+          },
+          {
+           "v": "xa",
+           "t": "error"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "le",
+           "t": "811#811"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "*48213"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "upstream timed out (110: Connection timed out)"
+          },
+          {
+           "v": "",
+           "t": " while reading response header from upstream, "
+          },
+          {
+           "v": "ca",
+           "t": "client:"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "192.0.2.31"
+          },
+          {
+           "v": "",
+           "t": ", server: cuongthai.example, "
+          },
+          {
+           "v": "ca",
+           "t": "request:"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "\"GET /api/v1/feed HTTP/1.1\""
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "upstream:"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "\"http://10.0.0.30:4000/api/v1/feed\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "2026/11/20 14:08:15",
+           "nghia": "The time, in the proxy's local time. No timezone offset."
+          },
+          {
+           "v": "xa",
+           "t": "error",
+           "nghia": "The level."
+          },
+          {
+           "v": "le",
+           "t": "811#811",
+           "nghia": "The source: the worker process, written as PID#thread."
+          },
+          {
+           "v": "ca",
+           "t": "*48213",
+           "nghia": "The connection number. Every line about the same connection shares it."
+          },
+          {
+           "v": "xa",
+           "t": "upstream timed out (110: Connection timed out)",
+           "nghia": "The message: nginx is fine, the app behind it did not answer in time."
+          },
+          {
+           "v": "ca",
+           "t": "upstream:",
+           "nghia": "The most valuable piece of context: the app nginx was waiting for."
+          }
+         ]
+        },
+        {
+         "ten": "journal",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "2026-11-20T14:06:02+07:00"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "api-01"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "systemd[1]"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "ctw-api.service"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "Main process exited"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "code"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "exited"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "status"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "1/FAILURE"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "2026-11-20T14:06:02+07:00",
+           "nghia": "The time in ISO 8601, with a timezone offset, so nobody can misread it."
+          },
+          {
+           "v": "tu",
+           "t": "api-01",
+           "nghia": "The machine."
+          },
+          {
+           "v": "le",
+           "t": "systemd[1]",
+           "nghia": "The source: who wrote the line. It is about the API service, but systemd wrote it."
+          },
+          {
+           "v": "gv",
+           "t": "1/FAILURE",
+           "nghia": "The outcome: it exited with an error."
+          }
+         ]
+        },
+        {
+         "ten": "PostgreSQL",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "2026-11-20 07:03:58.114 UTC"
+          },
+          {
+           "v": "",
+           "t": " ["
+          },
+          {
+           "v": "gv",
+           "t": "1880"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "ca",
+           "t": "LOG"
+          },
+          {
+           "v": "",
+           "t": ":  checkpoint starting: time"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "2026-11-20 07:03:58.114 UTC",
+           "nghia": "The time to the millisecond, with the timezone spelled out."
+          },
+          {
+           "v": "gv",
+           "t": "1880",
+           "nghia": "The PID of the process that wrote this line, here the checkpointer."
+          },
+          {
+           "v": "ca",
+           "t": "LOG",
+           "nghia": "The level, from PostgreSQL's own set of levels."
+          }
+         ]
+        },
+        {
+         "ten": "Node.js",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"level\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "50"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"time\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "1795158253088"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"pid\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "2318"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"hostname\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "\"api-01\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"msg\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "\"database query failed\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"level\"",
+           "nghia": "The level as a number: 50 means error in the pino library."
+          },
+          {
+           "v": "ca",
+           "t": "\"time\"",
+           "nghia": "Milliseconds since 1970, known as the epoch."
+          },
+          {
+           "v": "ca",
+           "t": "\"hostname\"",
+           "nghia": "The machine."
+          },
+          {
+           "v": "ca",
+           "t": "\"msg\"",
+           "nghia": "The message, in plain words."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "One failure, three log lines in three places",
+     "gioiThieu": "A user opens a page and has to wait. Follow that request and see what each layer writes down.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "khach",
+         "ten": "Client",
+         "phu": "192.0.2.31"
+        },
+        {
+         "id": "ng",
+         "ten": "nginx",
+         "phu": "proxy-01"
+        },
+        {
+         "id": "db",
+         "ten": "PostgreSQL",
+         "phu": "10.0.0.20:5432"
+        },
+        {
+         "id": "app",
+         "ten": "App",
+         "phu": "api-01"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "khach",
+         "den": "ng",
+         "nhan": "GET feed",
+         "dong": "client: 192.0.2.31, server: cuongthai.example, request: \"GET /api/v1/feed HTTP/1.1\""
+        },
+        {
+         "tu": "ng",
+         "den": "app",
+         "nhan": "pass on",
+         "dong": "upstream: \"http://10.0.0.30:4000/api/v1/feed\""
+        },
+        {
+         "tu": "app",
+         "den": "db",
+         "nhan": "connect",
+         "ketQua": "hong",
+         "dong": "\"message\": \"connect ECONNREFUSED 10.0.0.20:5432\""
+        },
+        {
+         "tu": "ng",
+         "den": "khach",
+         "nhan": "timeout",
+         "ketQua": "hong",
+         "dong": "2026/11/20 14:08:15 [error] 811#811: *48213 upstream timed out",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "The nginx line is the consequence. The app's line is the one that points to the cause. The source tells you who wrote the line, not necessarily where things broke."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "\"systemd[1]: ctw-api.service: Main process exited\": who wrote this, and about whom?",
+      "dapAn": [
+       "systemd wrote it, about the API service",
+       "The API wrote it, about systemd",
+       "nginx wrote it, about the API"
+      ],
+      "dung": 0,
+      "vi": "The source is systemd and the subject is the API service. Do not blame the program in the source field."
+     },
+     {
+      "hoi": "Why is `*48213` in an nginx error line worth writing down?",
+      "dapAn": [
+       "Every line from the same connection shares it",
+       "It is a byte count",
+       "It is an error code from the nginx documentation"
+      ],
+      "dung": 0,
+      "vi": "Connection numbers, PIDs and request ids are the fields that let you join lines into one story."
+     },
+     {
+      "hoi": "A CSV export from Windows has no machine name and no level. What do you do?",
+      "dapAn": [
+       "Throw those lines away",
+       "Guess the level from the content and fill it in",
+       "Write down that the export lost those fields"
+      ],
+      "dung": 2,
+      "vi": "A gap is a finding too: record what is missing."
      }
     ]
    }
@@ -2462,22 +4570,389 @@
      {
       "hoi": "`connect() failed (111: Connection refused)` thường đi cùng mã nào?",
       "dapAn": [
-       "404",
        "502",
-       "429"
+       "429",
+       "404"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Không có gì lắng nghe ở cổng app: app tắt hoặc đang khởi động lại."
      },
      {
       "hoi": "Vì sao access log mặc định không trả lời được \"có chậm không\"?",
       "dapAn": [
-       "Vì nó chỉ ghi lỗi",
-       "Vì định dạng combined không có thời gian xử lý",
-       "Vì nó ghi theo UTC"
+       "Vì nó chỉ ghi những yêu cầu bị lỗi mà thôi",
+       "Vì nó ghi theo UTC",
+       "Vì định dạng combined không có thời gian xử lý"
+      ],
+      "dung": 2,
+      "vi": "Cần thêm `$request_time`, `$upstream_response_time` và `$request_id`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "nginx keeps two logs. The access log records every request. The error log records only trouble, and it is the only place that says why. Read side by side, they explain most web incidents within minutes.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A receipt printed for every sale",
+       "mau": "\"GET /api/products HTTP/1.1\" 200 38"
+      },
+      {
+       "cau": "The manager's notebook, used only when something goes wrong",
+       "mau": "[error] 30#30: *32 open() \"/usr/share/nginx/html/.env\" failed (2: No such file or directory)"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read a log line",
+     "tieuDe": "Reading a line piece by piece",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "access.log",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "172.17.0.1"
+          },
+          {
+           "v": "",
+           "t": " - - ["
+          },
+          {
+           "v": "nh",
+           "t": "23/Nov/2026:20:34:33 +0000"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "ca",
+           "t": "\"GET /api/products HTTP/1.1\""
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "38"
+          },
+          {
+           "v": "",
+           "t": " \"-\" "
+          },
+          {
+           "v": "ai",
+           "t": "\"curl/8.18.0\""
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "rt"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "0.028"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "urt"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "0.029"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "rid"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "8363e368cc08ffc1fad0b25371c33dd3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "172.17.0.1",
+           "nghia": "Who connected to nginx. Behind a CDN or a load balancer this is the CDN's address."
+          },
+          {
+           "v": "nh",
+           "t": "23/Nov/2026:20:34:33 +0000",
+           "nghia": "When the request finished, with the server's timezone offset."
+          },
+          {
+           "v": "ca",
+           "t": "\"GET /api/products HTTP/1.1\"",
+           "nghia": "Method, path, protocol."
+          },
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "The status code. The 38 after it is the size of the body in bytes."
+          },
+          {
+           "v": "ai",
+           "t": "\"curl/8.18.0\"",
+           "nghia": "What the client claims to be. Trivial to fake."
+          },
+          {
+           "v": "ca",
+           "t": "rt",
+           "nghia": "How long the user waited, in seconds."
+          },
+          {
+           "v": "ca",
+           "t": "urt",
+           "nghia": "How long the app worked on it. A `-` means nginx answered by itself."
+          },
+          {
+           "v": "ca",
+           "t": "rid",
+           "nghia": "The request's id. nginx passes it to the app so that both logs share it."
+          }
+         ]
+        },
+        {
+         "ten": "error.log",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "2026/11/23 20:34:36"
+          },
+          {
+           "v": "",
+           "t": " ["
+          },
+          {
+           "v": "xa",
+           "t": "error"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "le",
+           "t": "30#30"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "*32"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "open() \"/usr/share/nginx/html/.env\" failed"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ": No such file or directory), "
+          },
+          {
+           "v": "ca",
+           "t": "client:"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "203.0.113.66"
+          },
+          {
+           "v": "",
+           "t": ", server: , "
+          },
+          {
+           "v": "ca",
+           "t": "request:"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "\"GET /.env HTTP/1.1\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "2026/11/23 20:34:36",
+           "nghia": "The time, in a different style from the access log."
+          },
+          {
+           "v": "le",
+           "t": "30#30",
+           "nghia": "Worker process and thread."
+          },
+          {
+           "v": "ca",
+           "t": "*32",
+           "nghia": "The connection number, the same on every error line from that connection."
+          },
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "The Linux errno: 2 is a missing file, 13 is permission denied, 111 is connection refused."
+          },
+          {
+           "v": "tu",
+           "t": "203.0.113.66",
+           "nghia": "A machine probing for a `.env` file."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "Where it is slow",
+     "tieuDe": "Is nginx slow, or the app?",
+     "gioiThieu": "Compare `rt` (how long the user waited) with `urt` (how long the app took) and you know which team to call.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "grep -E '\" (499|502|504) ' logs/access.log | awk '{print $9, $7, $(NF-2), $(NF-1)}' | sort -u -k1,1",
+       "ketQua": [
+        [
+         "499 /api/report rt=0.500 urt=0.500",
+         "502 /api/report rt=0.191 urt=0.191",
+         "504 /api/export rt=5.000 urt=5.000"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "`rt` equals `urt`, so all the time went into the app. A neat 5.000 is exactly `proxy_read_timeout`: a round number is a setting, not a coincidence."
+      },
+      {
+       "kieu": "truong",
+       "muc": [
+        {
+         "v": "xa",
+         "t": "499",
+         "nghia": "The client left before the answer came, here after 0.5 seconds."
+        },
+        {
+         "v": "xa",
+         "t": "502",
+         "nghia": "The app closed the connection or is not running."
+        },
+        {
+         "v": "xa",
+         "t": "504",
+         "nghia": "The app did not answer in time."
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Errors in error.log, counted by type",
+       "moTa": "Strip times, ids and quoted values before you count, or every line looks unique.",
+       "nhom": [
+        {
+         "ten": "connect() failed",
+         "ghiChu": "502, app down",
+         "so": 19
+        },
+        {
+         "ten": "open()",
+         "ghiChu": "404, scanners",
+         "so": 7
+        },
+        {
+         "ten": "limiting requests",
+         "ghiChu": "429",
+         "so": 6
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A line shows `rt=5.000 urt=5.000` and status 504. Who was slow?",
+      "dapAn": [
+       "The client's network",
+       "The app behind nginx",
+       "nginx"
       ],
       "dung": 1,
-      "vi": "Cần thêm `$request_time`, `$upstream_response_time` và `$request_id`."
+      "vi": "`rt` equal to `urt` means all the time went into the app, and nginx cut it off exactly at `proxy_read_timeout`."
+     },
+     {
+      "hoi": "Which status code usually goes with `connect() failed (111: Connection refused)`?",
+      "dapAn": [
+       "502",
+       "429",
+       "404"
+      ],
+      "dung": 0,
+      "vi": "Nothing is listening on the app's port: it is down or restarting."
+     },
+     {
+      "hoi": "Why can the default access log not tell you whether things are slow?",
+      "dapAn": [
+       "Because it only records the requests that failed",
+       "Because it is written in UTC",
+       "Because the combined format has no processing time"
+      ],
+      "dung": 2,
+      "vi": "You have to add `$request_time`, `$upstream_response_time` and `$request_id`."
      }
     ]
    }

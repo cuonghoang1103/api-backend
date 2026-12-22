@@ -20,23 +20,33 @@ import { CauBamDuoc, GIONG_MAC_DINH, KhungCTL, NutLuu, NutNghe, TraNhanh, capCss
 import { NutPhatAm } from '@/components/language/ctl/LuyenPhatAm';
 import { apiPodcast, loiMang, nnTuCode, type TapPodcast } from '@/lib/ctlanguage/api';
 import { ghiXongPodcast, khoPodcast } from '@/lib/ctlanguage/khoTrinhDuyet';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { CHU_NGHE_DOC } from '@/app/language/chu/ngheDoc';
+
+type Tx = (typeof CHU_NGHE_DOC)['vi'];
 
 type CheDo = 'songNgu' | 'goc' | 'ngheTruoc';
-const CHE_DO: { ma: CheDo; ten: string }[] = [{ ma: 'songNgu', ten: 'Song ngữ' }, { ma: 'goc', ten: 'Chỉ tiếng gốc' }, { ma: 'ngheTruoc', ten: 'Nghe trước' }];
+const CHE_DO = (tx: Tx): { ma: CheDo; ten: string }[] => ([{ ma: 'songNgu', ten: tx.songNgu }, { ma: 'goc', ten: tx.chiGoc }, { ma: 'ngheTruoc', ten: tx.ngheTruoc }]);
 const TOC = [0.6, 0.75, 0.9, 1, 1.15, 1.3];
-const MAU_NGUOI = ['var(--lh-accent)', '#ed7a45', '#5c9e6b'];
+const MAU_NGUOI = ['var(--lh-accent)', 'rgb(var(--a-cam))', 'rgb(var(--a-phu))'];
 const KHOA_CHE_DO = 'ctl:podcast:che-do';
 const KHOA_CACH_DOC = 'ctl:podcast:cach-doc';
 
 type Phat = { kieu: 'ca'; tu: number } | { kieu: 'cau'; ma: string } | null;
 
 export default function TapPodcastPage() {
+  const tx = useChu(CHU_NGHE_DOC);
+  const nt = useTieng();
+  const soThapPhan = (n: number) => (nt === 'en' ? String(n) : String(n).replace('.', ','));
   const p = useParams();
   const code = String(p.code);
   const id = String(p.id);
   const nn = nnTuCode(code);
   const [tap, setTap] = useState<TapPodcast | null>(null);
-  const [loi, setLoi] = useState<string | null>(null);
+  const [loiGoc, setLoi] = useState<unknown>(null);
+  const loi = loiGoc ? loiMang(loiGoc, nt) : null;
   const [cheDo, setCheDo] = useState<CheDo>('songNgu');
   const [cachDoc, setCachDoc] = useState(true);
   const [hienChu, setHienChu] = useState<Set<number>>(new Set());
@@ -59,7 +69,7 @@ export default function TapPodcastPage() {
   useEffect(() => {
     try {
       const v = localStorage.getItem(KHOA_CHE_DO) as CheDo | null;
-      if (v && CHE_DO.some((c) => c.ma === v)) setCheDo(v);
+      if (v && ['songNgu', 'goc', 'ngheTruoc'].includes(v)) setCheDo(v);
       if (localStorage.getItem(KHOA_CACH_DOC) === '0') setCachDoc(false);
     } catch { /* bỏ qua */ }
     setToc(getRate());
@@ -69,7 +79,7 @@ export default function TapPodcastPage() {
   useEffect(() => {
     if (!nn) return;
     let song = true;
-    apiPodcast.tap(nn, id).then((t) => song && setTap(t)).catch((e) => song && setLoi(loiMang(e)));
+    apiPodcast.tap(nn, id).then((t) => song && setTap(t)).catch((e) => song && setLoi(e));
     return () => { song = false; stopAudio(); };
   }, [nn, id]);
 
@@ -136,7 +146,7 @@ export default function TapPodcastPage() {
     return () => window.removeEventListener('keydown', f);
   }, [tap, tra, dangCaBai, hien, phatTu]);
 
-  const nguoiTen = useMemo(() => Object.fromEntries((tap?.nguoi ?? []).map((n) => [n.ten, n.vai ?? 'nhân vật'])), [tap]);
+  const nguoiTen = useMemo(() => Object.fromEntries((tap?.nguoi ?? []).map((n) => [n.ten, n.vai ?? tx.nhanVat])), [tap, tx]);
   const san = useMemo(() => tap?.tuVung.map((w) => ({ chu: w.chu, doc: w.doc, nghia: w.nghia, vd: w.vd })) ?? [], [tap]);
   const daLam = tap ? Object.keys(traLoi).length === tap.cauHoi.length : false;
   const soDung = tap ? tap.cauHoi.filter((c, i) => traLoi[i] === c.dung).length : 0;
@@ -151,36 +161,36 @@ export default function TapPodcastPage() {
     }
   };
 
-  if (!nn) return <KhungCTL code={code} dangO="podcast" tieuDe="Podcast"><div className={s.trong}>Podcast có cho tiếng Anh, tiếng Nhật và tiếng Trung.</div></KhungCTL>;
+  if (!nn) return <KhungCTL code={code} dangO="podcast" tieuDe="Podcast"><div className={s.trong}>{tx.podcastCo}</div></KhungCTL>;
 
   const cap = tap?.cap ?? '';
   const mauNguoi = (ai: string) => MAU_NGUOI[Math.max(0, tap?.nguoi.findIndex((n) => n.ma === ai) ?? 0) % 3]!;
 
   return (
-    <KhungCTL code={code} dangO="podcast" quayVe={`/language/${code}/podcast`} tieuDe={tap ? `Tập ${tap.so} · ${tap.cap}` : 'Podcast'}>
-      {loi ? <div className={s.loi}>{loi} <Link href={`/language/${code}/podcast`} style={{ textDecoration: 'underline' }}>Về danh sách</Link></div> : null}
-      {!tap && !loi ? <div className={s.trong}>Đang mở tập…</div> : null}
+    <KhungCTL code={code} dangO="podcast" quayVe={`/language/${code}/podcast`} tieuDe={tap ? tx.tapCap(tap.so, tap.cap) : 'Podcast'}>
+      {loi ? <div className={s.loi}>{loi} <Link href={`/language/${code}/podcast`} style={{ textDecoration: 'underline' }}>{tx.veDs}</Link></div> : null}
+      {!tap && !loi ? <div className={s.trong}>{tx.dangMoTap}</div> : null}
       {tap ? (
         <div className={s.playerLayout} style={capCss(cap)}>
           <div className={s.minh}>
             <div className={s.hero}>
               <span className={`${s.bia} ${s.biaLon}`}><PlayCircle size={34} /><span className={s.biaCap}>{tap.cap}</span></span>
               <div className={s.minh}>
-                <div className={s.heroCap}>{tap.cap} · {moTaCap(tap.cap)} · {tap.chuDe}</div>
+                <div className={s.heroCap}>{tap.cap} · {moTaCap(tap.cap, nt)} · {tenNoiDung(tap.chuDe, nt)}</div>
                 <h1 className={s.heroTitle}>{tap.tieuDe}</h1>
                 <div className={s.epViet}>{tap.tieuDeViet}</div>
                 <div className={s.epMeta}>
-                  <span><TextQuote size={13} /> {tap.loi.length} câu</span>
+                  <span><TextQuote size={13} /> {tx.soCau(tap.loi.length)}</span>
                   <span><Users size={13} /> {tap.nguoi.map((n) => n.ten).join(', ')}</span>
-                  {td.xong.includes(tap.id) ? <span className={s.xong}><CheckCircle2 size={13} /> Đã nghe xong{td.diem[tap.id] != null ? ` · ${td.diem[tap.id]}%` : ''}</span> : null}
+                  {td.xong.includes(tap.id) ? <span className={s.xong}><CheckCircle2 size={13} /> {tx.daNgheXong(td.diem[tap.id] != null ? ` · ${td.diem[tap.id]}%` : '')}</span> : null}
                 </div>
                 {tap.moTa ? <p className={s.note} style={{ marginTop: 8, fontSize: 14 }}>{tap.moTa}</p> : null}
               </div>
             </div>
 
             <div className={s.toolbar}>
-              <div className={s.seg} role="tablist" aria-label="Chế độ">
-                {CHE_DO.map((c) => (
+              <div className={s.seg} role="tablist" aria-label={tx.cheDo}>
+                {CHE_DO(tx).map((c) => (
                   <button key={c.ma} type="button" role="tab" aria-selected={cheDo === c.ma} className={s.segBtn} data-on={cheDo === c.ma || undefined}
                     onClick={() => { setCheDo(c.ma); try { localStorage.setItem(KHOA_CHE_DO, c.ma); } catch { /* bỏ qua */ } }}>{c.ten}</button>
                 ))}
@@ -188,26 +198,20 @@ export default function TapPodcastPage() {
               {nn !== 'en' ? (
                 <button type="button" className={s.chip} data-on={cachDoc || undefined}
                   onClick={() => { setCachDoc(!cachDoc); try { localStorage.setItem(KHOA_CACH_DOC, cachDoc ? '0' : '1'); } catch { /* bỏ qua */ } }}>
-                  {cachDoc ? <Eye size={14} /> : <EyeOff size={14} />} Cách đọc
-                </button>
+                  {cachDoc ? <Eye size={14} /> : <EyeOff size={14} />}{' '}{tx.cachDoc}</button>
               ) : null}
-              <label className={s.note} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                Tốc độ
-                <select className={s.select} value={toc} onChange={(e) => setRate(Number(e.target.value))}>
-                  {TOC.map((v) => <option key={v} value={v}>{String(v).replace('.', ',')}×</option>)}
+              <label className={s.note} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>{tx.tocDo}<select className={s.select} value={toc} onChange={(e) => setRate(Number(e.target.value))}>
+                  {TOC.map((v) => <option key={v} value={v}>{soThapPhan(v)}×</option>)}
                 </select>
               </label>
             </div>
-            <p className={s.note} style={{ marginBottom: 12 }}>
-              {cheDo === 'ngheTruoc' ? 'Nghe trước, đoán ý — bấm vào ô để hiện chữ.' : 'Bấm vào một từ để xem nghĩa, cách đọc và lưu vào sổ.'} Phím: Space nghe / dừng · ← → đổi câu.
-            </p>
+            <p className={s.note} style={{ marginBottom: 12 }}>{tx.huongDanPhim(cheDo === 'ngheTruoc' ? tx.huongDanNghe : tx.huongDanTu)}</p>
             {/* Mục 81: đường đi Nghe → tra từ → kiểm tra — câu hỏi hiểu bài nằm sâu trong cột phụ nên dễ bỏ sót. */}
             {tap.cauHoi.length > 0 && (
               <p style={{ margin: '-4px 0 12px' }}>
                 <button type="button" className={`${s.chip} ${s.chipNho}`}
                   onClick={() => { const el = document.getElementById('kiem-tra-hieu'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus({ preventScroll: true }); }}>
-                  <ListChecks size={13} /> Nghe xong? Tới Kiểm tra hiểu bài ({daLam ? `đúng ${soDung}/${tap.cauHoi.length}` : `${Object.keys(traLoi).length}/${tap.cauHoi.length} câu đã làm`})
-                </button>
+                  <ListChecks size={13} /> {tx.toiKiemTra(daLam ? tx.dungTren(soDung, tap.cauHoi.length) : tx.cauDaLam(Object.keys(traLoi).length, tap.cauHoi.length))}</button>
               </p>
             )}
 
@@ -223,36 +227,34 @@ export default function TapPodcastPage() {
                       <span className={s.dot} />
                       <span className={s.who}>{nguoi?.ten ?? d.ai}</span>
                       <button type="button" className={s.icoBtn} style={{ '--c': mau } as CSSProperties} data-on={(dangDocCau && phat?.kieu === 'cau' && phat.ma === `${i}-n`) || undefined}
-                        onClick={() => docCau(i)} aria-label="Nghe câu này" title="Nghe câu này">
+                        onClick={() => docCau(i)} aria-label={tx.ngheCau} title={tx.ngheCau}>
                         {phat?.kieu === 'cau' && phat.ma === `${i}-n` ? <Square size={11} fill="currentColor" /> : <Play size={13} fill="currentColor" />}
                       </button>
                       <button type="button" className={s.icoBtn} style={{ '--c': mau } as CSSProperties} data-on={(phat?.kieu === 'cau' && phat.ma === `${i}-c`) || undefined}
-                        onClick={() => docCau(i, true)} aria-label="Nghe chậm" title="Nghe chậm"><Snail size={14} /></button>
+                        onClick={() => docCau(i, true)} aria-label={tx.ngheCham} title={tx.ngheCham}><Snail size={14} /></button>
                       <button type="button" className={s.icoBtn} style={{ '--c': lapCau === i ? mau : 'var(--lh-ink-3)' } as CSSProperties} data-on={lapCau === i || undefined}
                         onClick={() => { const moi = lapCau === i ? null : i; setLapCau(moi); lapRef.current = moi; if (moi === i) docCau(i); }}
-                        aria-label="Lặp câu" title="Lặp câu này"><Repeat1 size={14} /></button>
+                        aria-label={tx.lapCau} title={tx.lapCauNay}><Repeat1 size={14} /></button>
                       <NutPhatAm gon cau={d.t} doc={d.doc} nghia={d.v} nn={nn} mauNut={mau} />
                     </div>
                     {che ? (
-                      <button type="button" className={s.che} onClick={() => setHienChu(new Set(hienChu).add(i))}><EyeOff size={16} /> Bấm để hiện chữ</button>
+                      <button type="button" className={s.che} onClick={() => setHienChu(new Set(hienChu).add(i))}><EyeOff size={16} /> {tx.bamHienChu}</button>
                     ) : (
                       <>
                         <CauBamDuoc chu={d.t} nn={nn} onTu={setTra} className={s.lineText} />
                         {cachDoc && nn !== 'en' && d.doc && d.doc !== d.t ? <div className={s.lineDoc}>{d.doc}</div> : null}
                         {cheDo === 'songNgu' || (cheDo === 'ngheTruoc' && hienChu.has(i)) ? <div className={s.lineViet}>{d.v}</div> : null}
                         <div className={s.lineTools}>
-                          <button type="button" className={`${s.chip} ${s.chipNho}`} onClick={() => phatTu(i)}><PlayCircle size={13} /> Nghe từ câu này</button>
+                          <button type="button" className={`${s.chip} ${s.chipNho}`} onClick={() => phatTu(i)}><PlayCircle size={13} /> {tx.ngheTuCau}</button>
                           {d.khac?.length ? (
                             <button type="button" className={`${s.chip} ${s.chipNho}`} data-on={moKhac.has(i) || undefined}
                               onClick={() => { const n = new Set(moKhac); if (n.has(i)) n.delete(i); else n.add(i); setMoKhac(n); }}>
-                              <ArrowLeftRight size={13} /> Cách nói khác · {d.khac.length}
-                            </button>
+                              <ArrowLeftRight size={13} /> {tx.cachKhac(d.khac.length)}</button>
                           ) : null}
                           {d.np?.length ? (
                             <button type="button" className={`${s.chip} ${s.chipNho}`} data-on={moNp.has(i) || undefined}
                               onClick={() => { const n = new Set(moNp); if (n.has(i)) n.delete(i); else n.add(i); setMoNp(n); }}>
-                              <Puzzle size={13} /> Ngữ pháp · {d.np.length}
-                            </button>
+                              <Puzzle size={13} /> {tx.nguPhapSo(d.np.length)}</button>
                           ) : null}
                         </div>
                         {moKhac.has(i) && d.khac?.length ? (
@@ -273,7 +275,8 @@ export default function TapPodcastPage() {
                           </div>
                         ) : null}
                         {moNp.has(i) && d.np?.length ? (
-                          <div className={s.box} style={{ '--c': '#7c3aed' } as CSSProperties}>
+                          <div className={s.box} style={{ '--c': 'rgb(var(--a-phu))' } as CSSProperties}>
+                            <GhiChuTiengViet chu={d.np[0]!.giai} className={s.note} />
                             {d.np.map((g, j) => (
                               <div key={j} className={s.boxItem}>
                                 <div className={s.npMau}>{g.mau}</div>
@@ -285,7 +288,7 @@ export default function TapPodcastPage() {
                                       {nn !== 'en' && g.vdDoc && g.vdDoc !== g.vd ? <div className={s.lineDoc}>{g.vdDoc}</div> : null}
                                       {g.vdV ? <div className={s.vocabNghia}>{g.vdV}</div> : null}
                                     </div>
-                                    <NutNghe chu={g.vd} nn={nn} mau="#7c3aed" />
+                                    <NutNghe chu={g.vd} nn={nn} mau="rgb(var(--a-phu))" />
                                   </div>
                                 ) : null}
                               </div>
@@ -300,15 +303,15 @@ export default function TapPodcastPage() {
             </div>
 
             <div className={s.playBar}>
-              <button type="button" className={s.playSide} onClick={() => phatTu(hien - 1)} disabled={hien <= 0} aria-label="Câu trước"><SkipBack size={20} /></button>
-              <button type="button" className={s.playMain} onClick={() => (dangCaBai ? stopAudio() : phatTu(hien))} aria-label={dangCaBai ? 'Tạm dừng' : 'Nghe cả bài'}>
+              <button type="button" className={s.playSide} onClick={() => phatTu(hien - 1)} disabled={hien <= 0} aria-label={tx.cauTruoc}><SkipBack size={20} /></button>
+              <button type="button" className={s.playMain} onClick={() => (dangCaBai ? stopAudio() : phatTu(hien))} aria-label={dangCaBai ? tx.tamDung : tx.ngheCaBai}>
                 {dangCaBai ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}
               </button>
-              <button type="button" className={s.playSide} onClick={() => phatTu(hien + 1)} disabled={hien >= tap.loi.length - 1} aria-label="Câu sau"><SkipForward size={20} /></button>
+              <button type="button" className={s.playSide} onClick={() => phatTu(hien + 1)} disabled={hien >= tap.loi.length - 1} aria-label={tx.cauSau}><SkipForward size={20} /></button>
               <div className={s.playInfo}>
-                <div className={s.playTitle}>{dangCaBai ? `Đang nghe câu ${hien + 1}/${tap.loi.length}` : 'Nghe cả bài'}</div>
+                <div className={s.playTitle}>{dangCaBai ? tx.dangNgheCau(hien + 1, tap.loi.length) : tx.ngheCaBai}</div>
                 <div className={s.thanh}><i style={{ width: `${((hien + (dangCaBai ? 1 : 0)) / Math.max(1, tap.loi.length)) * 100}%` }} /></div>
-                <div className={s.toc}>{String(toc).replace('.', ',')}× · đổi tốc độ ở thanh trên</div>
+                <div className={s.toc}>{tx.doiTocDo(soThapPhan(toc))}</div>
               </div>
             </div>
           </div>
@@ -317,14 +320,15 @@ export default function TapPodcastPage() {
             <div style={{ display: 'grid', gap: 14 }}>
               {tap.meo?.length ? (
                 <div className={`${s.card} ${s.cardPad}`}>
-                  <div className={s.h3} style={{ color: '#ea7a0c', display: 'flex', gap: 6, alignItems: 'center' }}><Lightbulb size={17} /> Mẹo dùng tiếng</div>
+                  <div className={s.h3} style={{ color: 'var(--lh-warn)', display: 'flex', gap: 6, alignItems: 'center' }}><Lightbulb size={17} /> {tx.meoDung}</div>
+                  <GhiChuTiengViet chu={tap.meo[0]} className={s.note} />
                   <ul style={{ marginTop: 8, display: 'grid', gap: 6, paddingLeft: 18, listStyle: 'disc', fontSize: 14, lineHeight: 1.55 }}>
                     {tap.meo.map((m, i) => <li key={i}>{m}</li>)}
                   </ul>
                 </div>
               ) : null}
               <div className={`${s.card} ${s.cardPad}`}>
-                <div className={s.h3} style={{ display: 'flex', gap: 6, alignItems: 'center' }}><TextQuote size={17} /> Từ vựng trong tập ({tap.tuVung.length})</div>
+                <div className={s.h3} style={{ display: 'flex', gap: 6, alignItems: 'center' }}><TextQuote size={17} /> {tx.tuVungTap(tap.tuVung.length)}</div>
                 <div style={{ marginTop: 4 }}>
                   {tap.tuVung.map((w, i) => (
                     <div key={i} className={s.vocabRow}>
@@ -340,11 +344,12 @@ export default function TapPodcastPage() {
                 </div>
               </div>
               <div className={`${s.card} ${s.cardPad}`}>
-                <div className={s.h3} style={{ color: '#db2777', display: 'flex', gap: 6, alignItems: 'center' }}><Heart size={17} /> Điều đáng nhớ</div>
+                <div className={s.h3} style={{ color: 'var(--lh-accent)', display: 'flex', gap: 6, alignItems: 'center' }}><Heart size={17} /> {tx.dieuDangNho}</div>
+                <GhiChuTiengViet chu={tap.yNghia} className={s.note} />
                 <p style={{ marginTop: 8, fontSize: 14.5, lineHeight: 1.6 }}>{tap.yNghia}</p>
               </div>
               <div className={`${s.card} ${s.cardPad}`} id="kiem-tra-hieu" tabIndex={-1} style={{ scrollMarginTop: 80, outline: 'none' }}>
-                <div className={s.h3} style={{ color: 'var(--lh-ok)', display: 'flex', gap: 6, alignItems: 'center' }}><ListChecks size={17} /> Kiểm tra hiểu bài</div>
+                <div className={s.h3} style={{ color: 'var(--lh-ok)', display: 'flex', gap: 6, alignItems: 'center' }}><ListChecks size={17} /> {tx.kiemTraHieu}</div>
                 {tap.cauHoi.map((c, i) => (
                   <div key={i} style={{ marginTop: 14 }}>
                     <div style={{ fontWeight: 650, fontSize: 14.5, lineHeight: 1.45 }}>{i + 1}. {c.hoi}</div>
@@ -365,9 +370,9 @@ export default function TapPodcastPage() {
                 ))}
                 {daLam ? (
                   <div className={s.bao} style={{ marginTop: 14 }}>
-                    <b>Đúng {soDung}/{tap.cauHoi.length} — đã đánh dấu nghe xong tập này.</b>{' '}
-                    {soDung === tap.cauHoi.length ? 'Xuất sắc! Thử nói theo vài câu khó nhé.' : 'Nghe lại đoạn liên quan rồi làm lại nhé.'}{' '}
-                    <button type="button" style={{ color: 'var(--lh-accent)', fontWeight: 700 }} onClick={() => setTraLoi({})}>Làm lại</button>
+                    <b>{tx.dungDaDanhDau(soDung, tap.cauHoi.length)}</b>{' '}
+                    {soDung === tap.cauHoi.length ? tx.xuatSac : tx.ngheLaiDoan}{' '}
+                    <button type="button" style={{ color: 'var(--lh-accent)', fontWeight: 700 }} onClick={() => setTraLoi({})}>{tx.lamLai}</button>
                   </div>
                 ) : null}
               </div>

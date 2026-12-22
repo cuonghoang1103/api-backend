@@ -1,0 +1,110 @@
+{
+  "khoa": "ide-va-do-nghe-dev",
+  "ngayKiem": "2026-12-23",
+  "sau": "ide-0-9-bat-dau-khi-khong-co",
+  "caiDat": "ide-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 10
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "24",
+      "soBai": 4
+    },
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 1
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 27
+    },
+    {
+      "id": "intellij",
+      "muc": "ngay",
+      "soBai": 28
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "ide-6-2-cai-tu-dong",
+      "soBai": 2
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "ide-2-1-du-an",
+      "soBai": 6
+    },
+    {
+      "id": "wsl",
+      "muc": "toi",
+      "bai": "ide-6-4-windows",
+      "soBai": 11
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "ide-2-5-cong-cu-kem",
+      "soBai": 1
+    },
+    {
+      "id": "dbeaver",
+      "muc": "toi",
+      "bai": "ide-2-5-cong-cu-kem",
+      "soBai": 2
+    },
+    {
+      "id": "postman",
+      "muc": "toi",
+      "bai": "ide-2-5-cong-cu-kem",
+      "soBai": 2
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "ide-3-2-cong-cu-hien-dai",
+      "soBai": 5
+    },
+    {
+      "id": "bruno",
+      "muc": "nangcao",
+      "bai": "ide-2-5-cong-cu-kem",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Lưu bộ thử API thành tệp chữ trong Git, thay cho Postman.",
+        "en": "Keeps API collections as text files in Git instead of Postman."
+      }
+    },
+    {
+      "id": "virtualbox",
+      "muc": "nangcao",
+      "bai": "ide-6-5-lab",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Có một máy sạch để thử script cài đặt của bạn.",
+        "en": "Gives you a clean machine to test your setup script on."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-6-1",
+    "tool-8-1",
+    "tool-15-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

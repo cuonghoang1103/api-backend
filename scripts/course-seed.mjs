@@ -51,6 +51,7 @@ import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
 import { withSimulation } from './lib/simulation-block.mjs';
 import { inKetQuaKiem, kiemDuAn, layDuAn, moiBai, vanTayDuAn } from './lib/du-an.mjs';
+import { chenBoCongCu, LOAI_BO_CONG_CU, xepBoCongCu } from './lib/bo-cong-cu.mjs';
 import { readFileSync } from 'node:fs';
 
 /* Bản đồ ảnh bìa content/courses/covers.json (slug → URL) — 21/12/2026, sổ lỗi ANHWEB2012.
@@ -76,7 +77,7 @@ function slugify(text) {
   return String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd')
     .toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
-const TYPES = new Set(['VIDEO', 'QUIZ', 'EXERCISE', 'SOLUTION', 'DOCUMENT']);
+const TYPES = new Set(['VIDEO', 'QUIZ', 'EXERCISE', 'SOLUTION', 'DOCUMENT', LOAI_BO_CONG_CU]);
 const normType = (t) => (TYPES.has(String(t || '').toUpperCase()) ? String(t).toUpperCase() : 'VIDEO');
 
 /* ── Simulation clip embedded INSIDE the lesson body ───────────────────────
@@ -92,7 +93,8 @@ const normType = (t) => (TYPES.has(String(t || '').toUpperCase()) ? String(t).to
 
 const isYouTube = (url) => /(?:youtube\.com|youtu\.be)/i.test(String(url));
 
-const spec = (await import(pathToFileURL(path.resolve(FILE)).href)).default;
+// 🧰 Bài "Bộ công cụ" (content/bo-cong-cu/khoa/<slug>.json) chen vào Chương 0 — xem lib.
+const spec = chenBoCongCu((await import(pathToFileURL(path.resolve(FILE)).href)).default);
 console.log(`── course-seed ${spec.course.slug} : ${APPLY ? 'APPLY' : 'DRY'} ──`);
 
 /* Guard: shortDescription is VarChar(500) and a bilingual "EN|||VI" string
@@ -102,8 +104,11 @@ if (sd && sd.length > 500) {
   console.error(`  ✗ shortDescription ${sd.length} ký tự > 500 (VarChar(500)) — rút ngắn trước khi seed.`);
   process.exit(1);
 }
-if (spec.course.title && spec.course.title.includes('|||')) {
-  console.error('  ✗ course.title phải là tên tiếng Anh NGẮN, KHÔNG "|||" (hiện ở SEO/admin dạng thô).');
+// Tên khoá: "EN" hoặc "EN|||VI" ĐỦ hai vế (23/12/2026 — trang khoá, SEO, sơ đồ đã đọc bằng pickLang). Trước đó chốt này từ chối
+// mọi "|||" ⇒ 4 khoá vừa đổi sang tên hai thứ tiếng (content-creator, deploy-vps, observability-monitoring, web-foundations)
+// thoát mã 1 và giữ nội dung cũ sau mỗi deploy.
+if (spec.course.title?.includes('|||') && (spec.course.title.split('|||').length !== 2 || spec.course.title.split('|||').some((x) => !x.trim()))) {
+  console.error('  ✗ course.title có "|||" thì phải đủ đúng hai vế "EN|||VI".');
   process.exit(1);
 }
 
@@ -375,11 +380,13 @@ if (course) {
       + (restSec.length ? ` (${restSec.length} section không có trong file, giữ lại phía sau)` : ''));
   } else if (SYNC && !APPLY) console.log('  ↕ syncOrder: sẽ đánh số lại section/bài theo thứ tự file');
 
+  if (!SYNC && APPLY && await xepBoCongCu(prisma, course.id, cslug)) console.log('  🧰 bài Bộ công cụ đưa về đúng chỗ');
+
   /* 4. Roll up counters shown on the course card (lessons / duration). ------
      totalLessons is displayed on every CourseCard; leaving it at 0 makes a
      60-lesson course advertise "0 lessons". */
   if (APPLY) {
-    const total = await prisma.lesson.count({ where: { section: { courseId: course.id }, isPublished: true } });
+    const total = await prisma.lesson.count({ where: { section: { courseId: course.id }, isPublished: true, lessonType: { not: LOAI_BO_CONG_CU } } });
     await prisma.course.update({ where: { id: course.id }, data: { totalLessons: total } });
     console.log(`  · totalLessons = ${total}`);
   }

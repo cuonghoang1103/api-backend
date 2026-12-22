@@ -27,6 +27,7 @@ import type { Block, LessonVideo, VideoMuc } from './types';
 import { laAppDesktop } from './moiTruong';
 import { stopAudio } from './audio';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
 
 /**
  * Trình phát của APP DESKTOP (04/10/2026). App chặn mọi khung nhúng nên `<iframe>`
@@ -73,8 +74,8 @@ export function neoId(lessonId: string, neo: string): string {
 }
 
 /** Nhãn ngắn của neo cho danh sách. */
-export function nhanNeo(neo: string): string {
-  return neo === 'dau-bai' ? 'Đầu bài' : chuanTieuDe(neo.replace(/^#/, ''));
+export function nhanNeo(neo: string, dauBai: string): string {
+  return neo === 'dau-bai' ? dauBai : chuanTieuDe(neo.replace(/^#/, ''));
 }
 
 export type NhomNeo = { neo: string; id: string; videos: VideoMuc[]; khoi: number | null };
@@ -142,6 +143,7 @@ let dangPhat: HTMLVideoElement | null = null;
 /* ── Một video mp4 ───────────────────────────────────────────────────────── */
 
 function MotVideoMp4({ v, first }: { v: LessonVideo; first: boolean }) {
+  const cx = useChu();
   const ref = useRef<HTMLVideoElement>(null);
   const [nho, setNho] = useState<Nho | null>(null);
   const daKhoiPhuc = useRef(false);
@@ -193,14 +195,14 @@ function MotVideoMp4({ v, first }: { v: LessonVideo; first: boolean }) {
       </div>
       <figcaption className={s.vidCap}>
         <div className={s.vidTitle}>
-          {first && <span className={s.vidTag}>Video chính</span>}
+          {first && <span className={s.vidTag}>{cx.videoChinh}</span>}
           {v.credit}
         </div>
         <div className={s.vidMeta}>
-          <span className={s.vidMetaTag}>Tiếng Việt · CuongThai</span>
+          <span className={s.vidMetaTag}>{cx.tiengVietCT}</span>
           {v.dur && <span>{v.dur}</span>}
-          {nho?.xong && <span className={s.vidXong}><Check size={13} /> Đã xem hết</span>}
-          {!nho?.xong && xemTiep > 0 && <span>Xem tiếp từ {gioPhut(xemTiep)}</span>}
+          {nho?.xong && <span className={s.vidXong}><Check size={13} /> {cx.daXemHet}</span>}
+          {!nho?.xong && xemTiep > 0 && <span>{cx.xemTiepTu(gioPhut(xemTiep))}</span>}
         </div>
         {v.note && <div className={s.vidNote}>{v.note}</div>}
       </figcaption>
@@ -211,6 +213,7 @@ function MotVideoMp4({ v, first }: { v: LessonVideo; first: boolean }) {
 /* ── Một video YouTube ───────────────────────────────────────────────────── */
 
 function MotVideo({ v, first, onXemTrongApp }: { v: LessonVideo; first: boolean; onXemTrongApp: (v: LessonVideo) => void }) {
+  const cx = useChu();
   const [on, setOn] = useState(false);
   const [title, channel] = v.credit.includes(' — ') ? [v.credit.split(' — ').slice(1).join(' — '), v.credit.split(' — ')[0]] : [v.credit, ''];
   const src =
@@ -240,24 +243,24 @@ function MotVideo({ v, first, onXemTrongApp }: { v: LessonVideo; first: boolean;
               if (laAppDesktop()) { window.open(`https://www.youtube.com/watch?v=${v.id}${v.start ? `&t=${v.start}s` : ''}`, '_blank'); return; }
               setOn(true);
             }}
-            aria-label={`Phát video: ${title}`}
+            aria-label={cx.phatVideo(title)}
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- ảnh bìa YouTube, không qua next/image */}
             <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" />
             <span className={s.vidPlay}><Play size={26} fill="currentColor" /></span>
             <span className={s.vidDur}>{v.dur}</span>
-            {laAppDesktop() && !khungApp() && <span className={s.vidNgoai}>Mở trên YouTube ↗</span>}
+            {laAppDesktop() && !khungApp() && <span className={s.vidNgoai}>{cx.moYoutube}</span>}
           </button>
         )}
       </div>
       <figcaption className={s.vidCap}>
         <div className={s.vidTitle}>
-          {first && <span className={s.vidTag}>Video chính</span>}
-          {v.lang === 'vi' && <span className={s.vidTag}>Tiếng Việt</span>}
+          {first && <span className={s.vidTag}>{cx.videoChinh}</span>}
+          {v.lang === 'vi' && <span className={s.vidTag}>{cx.tiengViet}</span>}
           {title}
         </div>
         <div className={s.vidNote}>{v.note}</div>
-        {channel && <div className={s.vidCredit}>Kênh: {channel} · YouTube</div>}
+        {channel && <div className={s.vidCredit}>{cx.kenh} {channel} · YouTube</div>}
       </figcaption>
     </figure>
   );
@@ -266,6 +269,7 @@ function MotVideo({ v, first, onXemTrongApp }: { v: LessonVideo; first: boolean;
 /* ── Khối đầu bài ────────────────────────────────────────────────────────── */
 
 export function VideoBai({ videos, id }: { videos: LessonVideo[]; id?: string }) {
+  const cx = useChu();
   /* App: MỘT trình phát cho cả bài (lớp phủ native chỉ có một) — đứng TRÊN lưới,
      rộng hết cột; bấm video khác là đổi video. */
   const [dangXem, datDangXem] = useState<LessonVideo | null>(null);
@@ -273,13 +277,13 @@ export function VideoBai({ videos, id }: { videos: LessonVideo[]; id?: string })
   const Khung = dangXem ? khungApp() : null;
   const chiMp4 = videos.every((v) => v.src);
   return (
-    <section className={`${s.vidBox} ${s.vidNeo}`} aria-label="Video bài giảng" id={id}>
+    <section className={`${s.vidBox} ${s.vidNeo}`} aria-label={cx.videoBaiGiang} id={id}>
       <div className={s.vidHead}>
-        <span>🎬 Video bài giảng</span>
+        <span>{cx.videoBaiGiangEmo}</span>
         <span className={s.quizSub}>
           {chiMp4
-            ? 'Xem video trước, rồi học và làm bài luyện ngay bên dưới. Chậm/nhanh quá thì chỉnh tốc độ trong ⋮ của video.'
-            : 'Xem video trước, rồi học phần bên dưới. Video tiếng Anh đã bật sẵn phụ đề — chậm quá thì chỉnh tốc độ 0.75× trong ⚙️ của video.'}
+            ? cx.videoMoVi
+            : cx.videoMoEn}
         </span>
       </div>
       {Khung && dangXem && (
@@ -303,15 +307,16 @@ export function VideoBai({ videos, id }: { videos: LessonVideo[]; id?: string })
 /* ── Khối dưới một mục (neo) ─────────────────────────────────────────────── */
 
 export function VideoTheoMuc({ nhom }: { nhom: NhomNeo[] }) {
+  const cx = useChu();
   const videos = nhom.flatMap((n) => n.videos.map(veLessonVideo));
   if (!videos.length) return null;
   return (
-    <section className={`${s.vidMuc} ${s.vidNeo}`} id={nhom[0]!.id} aria-label="Video giảng mục này">
+    <section className={`${s.vidMuc} ${s.vidNeo}`} id={nhom[0]!.id} aria-label={cx.videoMuc}>
       {/* neo phụ (hai neo khớp cùng tiêu đề) vẫn nhảy tới được */}
       {nhom.slice(1).map((n) => <span key={n.id} id={n.id} />)}
       <div className={s.vidMucHead}>
-        <Clapperboard size={16} aria-hidden /> Video giảng mục này
-        <span className={s.vidMucSub}>xem xong làm phần luyện ngay bên dưới</span>
+        <Clapperboard size={16} aria-hidden /> {cx.videoMuc}
+        <span className={s.vidMucSub}>{cx.videoMucPhu}</span>
       </div>
       <div className={s.vidMucGrid}>
         {videos.map((v) => <MotVideoMp4 key={v.id} v={v} first={false} />)}
@@ -323,6 +328,7 @@ export function VideoTheoMuc({ nhom }: { nhom: NhomNeo[] }) {
 /* ── "🎬 Video của bài" — danh sách đầu bài, bấm nhảy tới mục ────────────── */
 
 export function DanhSachVideoBai({ nhom }: { nhom: NhomNeo[] }) {
+  const cx = useChu();
   const [xong, setXong] = useState<Set<string>>(new Set());
   const ds = nhom.flatMap((n) => n.videos.map((m) => ({ n, v: veLessonVideo(m), giay: m.thoiLuongGiay ?? 0 })));
   useEffect(() => {
@@ -344,11 +350,11 @@ export function DanhSachVideoBai({ nhom }: { nhom: NhomNeo[] }) {
     window.setTimeout(() => el.classList.remove(s.vidNhay!), 1600);
   };
   return (
-    <nav className={s.vidList} aria-label="Video của bài">
+    <nav className={s.vidList} aria-label={cx.videoCuaBai}>
       <div className={s.vidListHead}>
-        <span>🎬 Video của bài</span>
+        <span>{cx.videoCuaBaiEmo}</span>
         <span className={s.vidListSub}>
-          {ds.length} video{tong ? ` · ${Math.round(tong / 60)} phút` : ''}{xong.size ? ` · đã xem ${xong.size}` : ''} — bấm để nhảy tới đúng mục
+          {cx.dsVideo(ds.length, Math.round(tong / 60), xong.size)}
         </span>
       </div>
       <ol className={s.vidListOl}>
@@ -360,7 +366,7 @@ export function DanhSachVideoBai({ nhom }: { nhom: NhomNeo[] }) {
               </span>
               <span className={s.vidListTen}>
                 <span className={s.vidListTitle}>{v.credit}</span>
-                <span className={s.vidListMuc}>{nhanNeo(n.neo)}</span>
+                <span className={s.vidListMuc}>{nhanNeo(n.neo, cx.dauBai)}</span>
               </span>
               {v.dur && <span className={s.vidListDur}>{v.dur}</span>}
             </button>

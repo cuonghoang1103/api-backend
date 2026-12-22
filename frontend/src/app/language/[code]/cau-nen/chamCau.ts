@@ -7,6 +7,7 @@
  * Anh–Mỹ (colour = color). KHÔNG bỏ qua lỗi chính tả một chữ: "work" / "works" khác nhau đúng một chữ và
  * đó lại là điểm ngữ pháp đang học — chỉ hiện chỗ khác để người học tự thấy.
  */
+import { CHU, type Lg } from './chuGiaoDien';
 
 const VIET_TAT: [RegExp, string][] = [
   [/\bwon't\b/g, 'will not'], [/\bcan't\b/g, 'cannot'], [/\bcan not\b/g, 'cannot'], [/\bshan't\b/g, 'shall not'],
@@ -87,11 +88,13 @@ export type KetQuaCham = {
   giong: number;
   /** Một câu nhận xét ngắn bằng tiếng Việt, suy từ bảng so (không gọi AI). */
   nhanXet: string;
+  /** Người học bấm "Không biết" để xem đáp án (không mời nhờ AI xem câu nữa). */
+  xemDapAn?: true;
 };
 
-export function cham(bai: string, c: { en: string; alt?: string[] }): KetQuaCham {
+export function cham(lg: Lg, bai: string, c: { en: string; alt?: string[] }): KetQuaCham {
   const ds = dapAn(c);
-  if (khop(bai, ds)) return { dung: true, gan: ds.find((d) => chuanHoa(d) === chuanHoa(bai)) ?? c.en, manh: [], giong: 1, nhanXet: 'Đúng!' };
+  if (khop(bai, ds)) return { dung: true, gan: ds.find((d) => chuanHoa(d) === chuanHoa(bai)) ?? c.en, manh: [], giong: 1, nhanXet: CHU[lg].dungCham };
   const tb = chuanHoa(bai).split(' ').filter(Boolean);
   let tot: { d: string; manh: Manh[]; giong: number } | null = null;
   for (const d of ds) {
@@ -102,31 +105,31 @@ export function cham(bai: string, c: { en: string; alt?: string[] }): KetQuaCham
     if (!tot || giong > tot.giong) tot = { d, manh, giong };
   }
   const t = tot!;
-  return { dung: false, gan: t.d, manh: t.manh, giong: t.giong, nhanXet: nhanXet(t.manh, tb, chuanHoa(t.d).split(' ')) };
+  return { dung: false, gan: t.d, manh: t.manh, giong: t.giong, nhanXet: nhanXet(lg, t.manh, tb, chuanHoa(t.d).split(' ')) };
 }
 
 const MAO_TU = new Set(['a', 'an', 'the']);
 const TRO = new Set(['am', 'is', 'are', 'was', 'were', 'do', 'does', 'did', 'have', 'has', 'will', 'be', 'been']);
 
-function nhanXet(manh: Manh[], bai: string[], mau: string[]): string {
-  if (!bai.length) return 'Bạn chưa gõ gì.';
+function nhanXet(lg: Lg, manh: Manh[], bai: string[], mau: string[]): string {
+  if (!bai.length) return CHU[lg].chuaGo;
   const thieu = manh.filter((x) => x.loai === 'thieu').map((x) => x.tu);
   const thua = manh.filter((x) => x.loai === 'thua').map((x) => x.tu);
   // Đủ từ mà khác chỗ ⇒ sai trật tự (lỗi dịch từng chữ theo thứ tự tiếng Việt).
   const sx = (a: string[]) => [...a].sort().join(' ');
-  if (sx(bai) === sx(mau)) return 'Đủ từ rồi nhưng **sai trật tự** — tiếng Anh không xếp chữ theo thứ tự tiếng Việt. Xem câu mẫu.';
+  if (sx(bai) === sx(mau)) return CHU[lg].saiTratTu;
   const y: string[] = [];
   const thieuMao = thieu.filter((w) => MAO_TU.has(w));
-  if (thieuMao.length && !thua.some((w) => MAO_TU.has(w))) y.push(`thiếu mạo từ **${thieuMao.join(', ')}**`);
+  if (thieuMao.length && !thua.some((w) => MAO_TU.has(w))) y.push(CHU[lg].thieuMao(thieuMao.join(', ')));
   const thieuTro = thieu.filter((w) => TRO.has(w));
-  if (thieuTro.length) y.push(`thiếu **${thieuTro.join(', ')}** (tiếng Việt không có chữ này nên hay bị quên)`);
+  if (thieuTro.length) y.push(CHU[lg].thieuTro(thieuTro.join(', ')));
   const s = thua.find((w) => thieu.includes(w.replace(/(es|s)$/, '')) || thieu.includes(`${w}s`) || thieu.includes(`${w}es`));
-  if (s) y.push(`xem lại đuôi **-s/-es** ở "${s}"`);
+  if (s) y.push(CHU[lg].xemDuoi(s));
   if (!y.length) {
-    if (thieu.length && thieu.length <= 3) y.push(`thiếu: **${thieu.join(' ')}**`);
-    if (thua.length && thua.length <= 3) y.push(`khác câu mẫu: **${thua.join(' ')}**`);
+    if (thieu.length && thieu.length <= 3) y.push(CHU[lg].thieu(thieu.join(' ')));
+    if (thua.length && thua.length <= 3) y.push(CHU[lg].khac(thua.join(' ')));
   }
-  return y.length ? `Gần rồi — ${y.join('; ')}.` : 'Chưa khớp câu mẫu. Có thể bạn nói cách khác mà vẫn đúng — bấm "Nhờ CuongMini xem".';
+  return y.length ? CHU[lg].ganRoi(y.join('; ')) : CHU[lg].chuaKhop;
 }
 
 /** Tách câu Anh thành mảnh để ghép (giữ dấu câu cuối dính chữ cuối, bỏ dấu phẩy). */

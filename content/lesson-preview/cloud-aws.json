@@ -1,0 +1,375 @@
+{
+ "khoa": "cloud-aws",
+ "bai": {
+  "aws-4-4-imds": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Máy EC2 nào cũng hỏi được địa chỉ `169.254.169.254`, kể cả để xin khoá tạm. Từ ngoài thì không ai với tới, trừ khi ứng dụng của bạn chịu tải hộ một liên kết.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Lễ tân đưa thẻ cho ai gọi từ trong phòng",
+       "mau": "169.254.169.254"
+      },
+      {
+       "cau": "Dịch vụ gọi hộ bất kỳ số nào bạn gõ",
+       "mau": "http://10.144.1.40:8080/preview?url="
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc phản hồi",
+     "tieuDe": "Thứ kẻ tấn công lấy được",
+     "gioiThieu": "Khoá ở đây là chỗ giữ của bộ giả lập, không phải khoá thật.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Khoá tạm",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"AccessKeyId\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "\"ASIAEXAMPLE0000000NN\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Token\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"EXAMPLE-SESSION-TOKEN\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Expiration\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"2026-11-19T22:00:00Z\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"ASIAEXAMPLE0000000NN\"",
+           "nghia": "Bắt đầu bằng ASIA là khoá tạm của role gắn vào máy."
+          },
+          {
+           "v": "ca",
+           "t": "\"Token\"",
+           "nghia": "Khoá tạm luôn đi kèm token này."
+          },
+          {
+           "v": "ca",
+           "t": "\"Expiration\"",
+           "nghia": "Lúc khoá hết hạn. Lỗ hổng còn mở thì kẻ xấu lại lấy bộ mới."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Nhờ máy chủ hỏi hộ",
+     "gioiThieu": "Ứng dụng \"xem trước liên kết\" tự tải URL người dùng đưa vào.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "h",
+         "ten": "Kẻ tấn công",
+         "phu": "ở ngoài"
+        },
+        {
+         "id": "app",
+         "ten": "Ứng dụng",
+         "phu": "/preview"
+        },
+        {
+         "id": "md",
+         "ten": "IMDS",
+         "phu": "169.254.169.254",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "h",
+         "den": "md",
+         "nhan": "hỏi thẳng",
+         "ketQua": "hong",
+         "dong": "từ ngoài: không tới được 169.254.169.254"
+        },
+        {
+         "tu": "h",
+         "den": "app",
+         "nhan": "nhờ tải hộ",
+         "dong": "curl -s \"http://10.144.1.40:8080/preview?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/\"; echo"
+        },
+        {
+         "tu": "app",
+         "den": "md",
+         "nhan": "tải hộ",
+         "dong": "http://169.254.169.254/latest/meta-data/iam/security-credentials/"
+        },
+        {
+         "tu": "app",
+         "den": "h",
+         "nhan": "tên role",
+         "ketQua": "hong",
+         "dong": "labflow-ec2-role",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Bật IMDSv2 bắt buộc thì cùng lệnh đó nhận `upstream HTTP 401`: phải mở phiên bằng PUT trước, SSRF thông thường không làm được."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Địa chỉ `169.254.169.254` không gọi được từ Internet. Vậy đã an toàn chưa?",
+      "dapAn": [
+       "Rồi, địa chỉ nội bộ thì không ai ngoài kia chạm tới được",
+       "Chỉ cần đổi cổng",
+       "Chưa, ứng dụng trong máy có thể bị nhờ hỏi hộ"
+      ],
+      "dung": 2,
+      "vi": "Đó chính là SSRF: máy chủ ở bên trong nên IMDS trả lời."
+     },
+     {
+      "hoi": "Vì sao IMDSv2 chặn được SSRF thông thường?",
+      "dapAn": [
+       "Vì nó mã hoá mọi dữ liệu trước khi gửi trả",
+       "Vì cần PUT lấy token rồi GET kèm header",
+       "Vì đổi địa chỉ"
+      ],
+      "dung": 1,
+      "vi": "SSRF thông thường chỉ gửi được GET và không thêm được header."
+     },
+     {
+      "hoi": "Bật IMDSv2 rồi, SDK trong máy có hỏng không?",
+      "dapAn": [
+       "Không, SDK tự lấy token",
+       "Phải viết lại mã",
+       "Có"
+      ],
+      "dung": 0,
+      "vi": "Chỉ phần mềm quá cũ mới gặp chuyện."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Any EC2 machine can ask the address `169.254.169.254` about itself, and even get temporary keys from it. Nobody outside can reach that address, unless your application agrees to fetch a link for them.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Reception hands a card to anyone calling from a room",
+       "mau": "169.254.169.254"
+      },
+      {
+       "cau": "A service that dials any number you type",
+       "mau": "http://10.144.1.40:8080/preview?url="
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the response",
+     "tieuDe": "What the attacker walks away with",
+     "gioiThieu": "These keys are placeholders from the emulator, not real ones.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Temporary key",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"AccessKeyId\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "\"ASIAEXAMPLE0000000NN\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Token\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"EXAMPLE-SESSION-TOKEN\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Expiration\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"2026-11-19T22:00:00Z\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"ASIAEXAMPLE0000000NN\"",
+           "nghia": "Starting with ASIA means a temporary key belonging to the role attached to the machine."
+          },
+          {
+           "v": "ca",
+           "t": "\"Token\"",
+           "nghia": "A temporary key always comes with this token."
+          },
+          {
+           "v": "ca",
+           "t": "\"Expiration\"",
+           "nghia": "When the key expires. As long as the hole is open, the attacker simply fetches a new set."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Getting the server to ask for you",
+     "gioiThieu": "A \"link preview\" application fetches whatever URL the user gives it. The lab prints this output in Vietnamese; it is translated here.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "h",
+         "ten": "Attacker",
+         "phu": "outside"
+        },
+        {
+         "id": "app",
+         "ten": "Application",
+         "phu": "/preview"
+        },
+        {
+         "id": "md",
+         "ten": "IMDS",
+         "phu": "169.254.169.254",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "h",
+         "den": "md",
+         "nhan": "ask directly",
+         "ketQua": "hong",
+         "dong": "from outside: 169.254.169.254 unreachable"
+        },
+        {
+         "tu": "h",
+         "den": "app",
+         "nhan": "fetch for me",
+         "dong": "curl -s \"http://10.144.1.40:8080/preview?url=http://169.254.169.254/latest/meta-data/iam/security-credentials/\"; echo"
+        },
+        {
+         "tu": "app",
+         "den": "md",
+         "nhan": "fetching",
+         "dong": "http://169.254.169.254/latest/meta-data/iam/security-credentials/"
+        },
+        {
+         "tu": "app",
+         "den": "h",
+         "nhan": "role name",
+         "ketQua": "hong",
+         "dong": "labflow-ec2-role",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "With IMDSv2 required, the same command gets `upstream HTTP 401`. You must open a session with a PUT first, and ordinary SSRF cannot do that."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`169.254.169.254` cannot be reached from the Internet. Is that enough?",
+      "dapAn": [
+       "Yes, nobody outside can ever reach an internal address like that",
+       "Yes, once you change the port",
+       "No, an application on the machine can be tricked into asking"
+      ],
+      "dung": 2,
+      "vi": "That is exactly what SSRF is: the server sits inside, so IMDS answers it."
+     },
+     {
+      "hoi": "Why does IMDSv2 stop ordinary SSRF?",
+      "dapAn": [
+       "It encrypts all the data before sending it back to you",
+       "It takes a PUT for a token, then a GET with a header",
+       "It moves to another address"
+      ],
+      "dung": 1,
+      "vi": "Ordinary SSRF can only send a GET and cannot add headers."
+     },
+     {
+      "hoi": "Does requiring IMDSv2 break the SDK on the machine?",
+      "dapAn": [
+       "No, the SDK fetches the token by itself",
+       "Yes, you must rewrite your code",
+       "Yes"
+      ],
+      "dung": 0,
+      "vi": "Only very old software has trouble."
+     }
+    ],
+    "dichTu": {
+     "from outside: 169.254.169.254 unreachable": "từ ngoài: không tới được 169.254.169.254"
+    }
+   }
+  }
+ }
+}

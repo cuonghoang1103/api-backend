@@ -1776,7 +1776,7 @@ ${MA97_CTRL}`)}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ9 = [
   Q('With only spring-boot-starter-security added and CSRF left on, a POST with the correct Basic password got 401. Why?|||Chỉ thêm spring-boot-starter-security và để CSRF bật, một lệnh POST đúng mật khẩu Basic nhận 401. Vì sao?', [
     'The password is only valid for GET|||Mật khẩu chỉ dùng được cho GET',

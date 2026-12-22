@@ -339,6 +339,16 @@ declare module '@/app/courses/[slug]/learn/LearnPageClient' {
   const LearnPageClient: ComponentType<{ slug: string }>;
   export default LearnPageClient;
 }
+declare module '@/app/courses/[slug]/giao-trinh/[bai]/TrangGiaoTrinhClient' {
+  import type { ComponentType } from 'react';
+  const TrangGiaoTrinhClient: ComponentType<{ slug: string; bai: string; banDau: unknown; ngonBanDau: 'vi' | 'en' }>;
+  export default TrangGiaoTrinhClient;
+}
+declare module '@/app/language/LanguageLanding' {
+  import type { ComponentType } from 'react';
+  const LanguageLanding: ComponentType; // `daiApp` là phần máy chủ web dựng sẵn, app không có
+  export default LanguageLanding;
+}
 declare module '@/app/courses/[slug]/learn/ExamReturnBanner' {
   import type { ComponentType } from 'react';
   const ExamReturnBanner: ComponentType;
@@ -377,6 +387,11 @@ declare module '@/app/*/page' {
 
 /* ⌨️ Từ điển lệnh (30/11/2026): trang web là server component async (SSR) ⇒ app nạp thẳng thành phần client; không có
    props thì nó tự gọi API theo useParams (dinhTuyenWeb). */
+declare module '@/components/bo-cong-cu/TrangBoCongCu' {
+  import type { ComponentType } from 'react';
+  const TrangBoCongCu: ComponentType;
+  export default TrangBoCongCu;
+}
 declare module '@/components/tu-dien-lenh/TrangTuDien' {
   import type { ComponentType } from 'react';
   const TrangTuDien: ComponentType;

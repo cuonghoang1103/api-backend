@@ -1,0 +1,57 @@
+{
+  "khoa": "git",
+  "ngayKiem": "2026-12-23",
+  "sau": "git-0-6-bat-dau-khi-khong-co-git",
+  "caiDat": "git-0-3-cai-dat-cau-hinh",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "phienBan": "2.56",
+      "soBai": 89
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 19
+    },
+    {
+      "id": "gh",
+      "muc": "toi",
+      "bai": "git-kd-3-dang-nhap-github",
+      "soBai": 9
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "git-2-4-bisect",
+      "soBai": 8
+    },
+    {
+      "id": "github-desktop",
+      "muc": "nangcao",
+      "bai": "git-14-2-gitlens-desktop",
+      "soBai": 3,
+      "ghiChu": {
+        "vi": "Cho bạn cùng nhóm chưa quen terminal: xem thay đổi, commit, đẩy lên GitHub.",
+        "en": "For teammates new to the terminal: view changes, commit and push."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-8-1",
+    "tool-5-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "Menu Team trong NetBeans",
+        "en": "The Team menu in NetBeans"
+      },
+      "oDay": {
+        "vi": "Lệnh git, cộng với thẻ Source Control của VS Code",
+        "en": "The git command, plus the Source Control tab in VS Code"
+      }
+    }
+  ]
+}

@@ -30,6 +30,7 @@ import {
   type NgonNgu,
 } from './chuHocV2';
 import { gioPhut } from '@/lib/thoiLuongKhoa';
+import { laBaiCongCu } from '@/lib/boCongCu';
 
 export interface MucLucHocV2Props {
   sections: CourseSection[];
@@ -205,9 +206,10 @@ export function MucLucHocV2({
           {sections.map((section, idx) => {
             const mo = expandedSections.has(section.id);
             const baiChuong = section.lessons ?? [];
-            const soBaiChuong = baiChuong.length || section.lessonCount || 0;
-            const soXongChuong = baiChuong.filter((l) => isCompleted(l.id)).length;
-            const xongChuong = baiChuong.length > 0 && soXongChuong === baiChuong.length;
+            const baiTinh = baiChuong.filter((l) => !laBaiCongCu(l)); // bài Bộ công cụ không tính tiến độ
+            const soBaiChuong = baiTinh.length || section.lessonCount || 0;
+            const soXongChuong = baiTinh.filter((l) => isCompleted(l.id)).length;
+            const xongChuong = baiTinh.length > 0 && soXongChuong === baiTinh.length;
             const panelId = `${tienToId}-chuong-${section.id}`;
 
             const tenChuongGoc = giaiMa(pickLang(section.title, locale));
@@ -217,7 +219,9 @@ export function MucLucHocV2({
             const gioChuong = gioPhut(sectionDuration(section), nn);
             // KH-16: bài quên ghi số lấy số theo vị trí (cùng hàm với sơ đồ khoá) — đủ chắc mới đánh, không thì để nguyên.
             const soGoc = mo ? baiChuong.map((l) => tachSo(giaiMa(pickLang(l.title, locale))).so) : [];
-            const soBai = mo ? danhSoBai(tenChuongGoc, soGoc) : [];
+            // Bài Bộ công cụ không mang số: bỏ nó ra khi đánh số theo vị trí, kẻo số các bài sau nhảy một nấc.
+            const soTinh = mo ? danhSoBai(tenChuongGoc, soGoc.filter((_, i) => !laBaiCongCu(baiChuong[i]))) : [];
+            const soBai = mo ? (() => { let j = 0; return baiChuong.map((l) => (laBaiCongCu(l) ? null : soTinh[j++] ?? null)); })() : [];
 
             return (
               <li key={section.id}>

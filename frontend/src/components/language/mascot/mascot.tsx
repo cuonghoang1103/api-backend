@@ -90,21 +90,27 @@ export function playMascotSound(kind: 'praise' | 'cheer' | 'sad' | 'wow' | 'hell
 }
 
 // ─── Free-text praise (separate from mascotData's per-mascot lines) ──
-const PRAISES = [
+const PRAISES_VI = [
   'Tuyệt vời! 🎉', 'Giỏi quá đi!', 'Chuẩn không cần chỉnh!', 'Đỉnh thật đấy!',
   'Yeahhh, đúng rồi!', 'Xuất sắc luôn!', 'Bạn học nhanh ghê!', 'Quá là siêu!',
 ];
-const COMFORTS = [
+const COMFORTS_VI = [
   'Không sao, thử lại nhé!', 'Suýt đúng rồi, tiếc ghê!', 'Sai một lần, nhớ mười lần!',
   'Câu này khó mà — cố lên!', 'Đừng buồn, mình học tiếp nha!', 'Hít thở sâu… làm lại nào! 💪',
 ];
-const COMBOS = ['Chuỗi %d câu đúng! 🔥', 'Combo x%d! Không cản nổi!', '%d câu liên tiếp — quá đỉnh! ⚡'];
+const COMBOS_VI = ['Chuỗi %d câu đúng! 🔥', 'Combo x%d! Không cản nổi!', '%d câu liên tiếp — quá đỉnh! ⚡'];
+/** Bản tiếng Anh, cùng nhóm. */
+const PRAISES_EN = ['Wonderful! 🎉', 'You nailed it!', 'Spot on!', 'Brilliant!', 'Yes, that is right!', 'Excellent work!', 'You learn so fast!', 'Superb!'];
+const COMFORTS_EN = ['No worries, try again!', 'So close!', 'One mistake helps you remember!', 'That was a tricky one. Keep going!', 'Chin up, let us carry on!', 'Deep breath… and again! 💪'];
+const COMBOS_EN = ['%d in a row! 🔥', 'Combo x%d! Unstoppable!', '%d correct answers straight. Amazing! ⚡'];
 
-export function praisePhrase(streak: number): string {
+export function praisePhrase(streak: number, nn: 'vi' | 'en' = 'vi'): string {
+  const COMBOS = nn === 'en' ? COMBOS_EN : COMBOS_VI, PRAISES = nn === 'en' ? PRAISES_EN : PRAISES_VI;
   if (streak >= 3) return COMBOS[streak % COMBOS.length].replace('%d', String(streak));
   return PRAISES[Math.floor(Math.random() * PRAISES.length)];
 }
-export function comfortPhrase(): string {
+export function comfortPhrase(nn: 'vi' | 'en' = 'vi'): string {
+  const COMFORTS = nn === 'en' ? COMFORTS_EN : COMFORTS_VI;
   return COMFORTS[Math.floor(Math.random() * COMFORTS.length)];
 }
 

@@ -27,15 +27,20 @@ export function layJson(s) {
   for (const x of thu) { try { return JSON.parse(x); } catch { /* thử tiếp */ } } return null;
 }
 function ghi(o) { mkdirSync(KHO, { recursive: true }); appendFileSync(path.join(KHO, 'luot.jsonl'), JSON.stringify({ luc: new Date().toISOString(), ...o }) + '\n'); }
+/** Soát: model claude-* ⇒ Claude Code; còn lại ⇒ agy (mặc định khi viết bằng Gemini: gemini-helium-high, khác model viết). */
+export const soat = (prompt, o) => (MODEL_SOAT.startsWith('claude-') ? claude(prompt, o) : gemini(prompt, { ...o, model: MODEL_SOAT }));
 /** Viết: mặc định Gemini. QUIZ_MODEL_VIET=claude-… ⇒ viết bằng Claude Code (tốn hạn mức gói Claude — chỉ dùng khi được phép). */
 export const viet = (prompt, o) => (MODEL_VIET.startsWith('claude-') ? claude(prompt, { ...o, model: o.model || MODEL_VIET, giay: 1500 }) : gemini(prompt, o));
-export async function gemini(prompt, { viec, giay = 900 } = {}) {
+let hetHan = null; // hết hạn mức ⇒ mọi lượt sau dừng ngay, không gõ cửa tiếp
+export async function gemini(prompt, { viec, giay = 900, model = MODEL_VIET } = {}) {
+  if (hetHan) throw new Error(hetHan);
+  if (/carbon/i.test(model)) throw new Error('Không dùng model Carbon');
   for (let lan = 1; lan <= 2; lan++) {
-    const t0 = Date.now(); const { ra, loi } = await chay(path.join(BIN, 'agy'), ['-p', prompt, '--model', MODEL_VIET, '--sandbox', '--print-timeout', `${giay}s`, '--output-format', 'json'], '', giay + 30);
+    const t0 = Date.now(); const { ra, loi } = await chay(path.join(BIN, 'agy'), ['-p', prompt, '--model', model, '--sandbox', '--print-timeout', `${giay}s`, '--output-format', 'json'], '', giay + 30);
     const d = layJson(ra) || {}; const chu = d.response ?? d.result ?? ''; const kq = layJson(chu);
-    ghi({ ai: MODEL_VIET, viec, lan, ms: Date.now() - t0, vao: prompt.length, ra: String(chu).length, usage: d.usage, ok: !!kq, loi: kq ? undefined : (String(d.error || '') + loi + String(chu)).slice(0, 300) });
+    ghi({ ai: model, viec, lan, ms: Date.now() - t0, vao: prompt.length, ra: String(chu).length, usage: d.usage, ok: !!kq, loi: kq ? undefined : (String(d.error || '') + loi + String(chu)).slice(0, 300) });
     if (kq) return kq;
-    const het = `${d.error || ''}${loi}${chu}${ra.slice(0, 2000)}`.match(/quota reached[^"]*?Resets in ([0-9hms]+)/i); if (het) throw new Error(`HẾT HẠN MỨC Gemini, hồi sau ${het[1]} — dừng, chạy lại lệnh cũ sẽ làm tiếp từ chỗ dở`);
+    const het = `${d.error || ''}${loi}${chu}${ra.slice(0, 2000)}`.match(/quota reached[^"]*?Resets in ([0-9hms]+)/i); if (het) { hetHan = `HẾT HẠN MỨC Gemini, hồi sau ${het[1]} — dừng, chạy lại lệnh cũ sẽ làm tiếp từ chỗ dở`; process.exitCode = 3; throw new Error(hetHan); }
   }
   throw new Error(`Gemini không trả JSON (${viec}) — xem luot.jsonl`);
 }

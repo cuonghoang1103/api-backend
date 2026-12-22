@@ -17,6 +17,8 @@ import { useCourse } from '../tutorContext';
 import type { Block } from '../types';
 import s from '../course.module.css';
 import c from './luyencau.module.css';
+import { useChuNhat } from '../chu/useChuNhat';
+import { Dam } from '../chu/nen';
 
 const bare = (t: string) => t.replace(/\{([^|}]+)\|[^}]+\}/g, '$1');
 /** Chữ để đặt vào ô: bỏ dấu cách, giữ dấu câu (dấu câu chiếm một ô như giấy thật). */
@@ -58,6 +60,7 @@ function To({ khoa, cot, hang, mo, tool, color, onActive, refOut }: {
   khoa: string; cot: number; hang: number; mo?: string[][]; tool: Tool; color: InkColor;
   onActive: () => void; refOut: (h: HandCanvasHandle | null) => void;
 }) {
+  const cx = useChuNhat();
   const save = useInkSaver(khoa);
   const [st, setSt] = useState<Stroke[]>([]);
   useEffect(() => { const v = loadInk<Luu>(khoa); if (v?.v === 1 && Array.isArray(v.st)) setSt(v.st); }, [khoa]);
@@ -75,13 +78,14 @@ function To({ khoa, cot, hang, mo, tool, color, onActive, refOut }: {
         designWidth={720}
         background={bg}
         onActive={onActive}
-        ariaLabel="Giấy ô vuông để viết tay"
+        ariaLabel={cx.giayO}
       />
     </div>
   );
 }
 
 export default function GiayViet({ b }: { b: Extract<Block, { t: 'giayViet' }> }) {
+  const cx = useChuNhat();
   const course = useCourse();
   const goc = `${course?.storageKey ?? 'sach'}:ink:${b.id}`;
   const [tool, setTool] = useState<Tool>('pen');
@@ -106,7 +110,7 @@ export default function GiayViet({ b }: { b: Extract<Block, { t: 'giayViet' }> }
   }, []);
 
   const xoaHet = () => {
-    if (!confirm('Xoá hết chữ đã viết ở phần này?')) return;
+    if (!confirm(cx.xoaPhanHoi)) return;
     try { Object.keys(localStorage).filter((k) => k.startsWith(goc)).forEach((k) => localStorage.removeItem(k)); } catch { /* bỏ qua */ }
     setLan((x) => x + 1);
   };
@@ -121,9 +125,9 @@ export default function GiayViet({ b }: { b: Extract<Block, { t: 'giayViet' }> }
       tool={tool} setTool={setTool} color={color} setColor={setColor}
       onUndo={() => active.current?.undo()}
       onClear={xoaHet}
-      clearLabel="Xoá hết"
+      clearLabel={cx.xoaHet}
     >
-      <button type="button" className={s.btnGhost} onClick={inTo}><Printer size={15} /> In tờ luyện</button>
+      <button type="button" className={s.btnGhost} onClick={inTo}><Printer size={15} /> {cx.inTo}</button>
     </InkTools>
   );
 
@@ -132,10 +136,10 @@ export default function GiayViet({ b }: { b: Extract<Block, { t: 'giayViet' }> }
       <div className={c.gvTitle}>✍️ {b.title}</div>
       {b.kieu === 'chep' ? (
         <>
-          <div className={s.quizSub}>Mỗi câu: nghe 🔊 → tô chữ mờ ở dòng trên → tự viết lại ở dòng dưới. Bật <b>Che câu</b> để viết lại theo trí nhớ.</div>
+          <div className={s.quizSub}><Dam t={cx.chepMo} /></div>
           <div className={c.row}>
             <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => setChe((x) => !x)} aria-pressed={che}>
-              {che ? <Eye size={15} /> : <EyeOff size={15} />} {che ? 'Hiện câu' : 'Che câu'}
+              {che ? <Eye size={15} /> : <EyeOff size={15} />} {che ? cx.hienCau : cx.cheCau}
             </button>
           </div>
           {tools}
@@ -153,7 +157,7 @@ export default function GiayViet({ b }: { b: Extract<Block, { t: 'giayViet' }> }
                     <div className={`${c.gvJa} ${c.jp} ${che ? c.che : ''}`}><Inline text={e.en} /></div>
                     <div className={c.gvVi}>{i + 1}. {e.vi}{e.ro && !che ? ` · ${e.ro}` : ''}</div>
                   </div>
-                  <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => play({ text: e.en })} aria-label="Nghe câu"><Volume2 size={15} /></button>
+                  <button type="button" className={`${c.btn} ${c.btnSm}`} onClick={() => play({ text: e.en })} aria-label={cx.ngheCau}><Volume2 size={15} /></button>
                 </div>
                 <To
                   khoa={`${goc}:${i}`}
@@ -186,9 +190,9 @@ export default function GiayViet({ b }: { b: Extract<Block, { t: 'giayViet' }> }
           />
           <div className={c.row}>
             <button type="button" className={`${c.btn} ${mau ? '' : c.btnPri}`} onClick={() => setMau((x) => !x)} aria-expanded={mau}>
-              {mau ? <EyeOff size={15} /> : <Eye size={15} />} {mau ? 'Ẩn bài mẫu' : 'Viết xong — xem bài mẫu'}
+              {mau ? <EyeOff size={15} /> : <Eye size={15} />} {mau ? cx.anBaiMau : cx.xemBaiMau}
             </button>
-            <button type="button" className={c.btn} onClick={() => play(b.mau.map((e) => ({ text: e.en })))}><Volume2 size={15} /> Nghe bài mẫu</button>
+            <button type="button" className={c.btn} onClick={() => play(b.mau.map((e) => ({ text: e.en })))}><Volume2 size={15} /> {cx.ngheBaiMau}</button>
           </div>
           {mau && (
             <div className={c.gvMau}>
@@ -199,7 +203,7 @@ export default function GiayViet({ b }: { b: Extract<Block, { t: 'giayViet' }> }
                   <div className={c.gvVi}>{e.vi}</div>
                 </div>
               ))}
-              <div className={s.quizSub}>So từng câu: đủ ý chưa · trợ từ đúng chưa · động từ / です ở cuối câu chưa · chữ Hán của lớp đã viết bằng chữ Hán chưa.</div>
+              <div className={s.quizSub}>{cx.soBaiMau}</div>
             </div>
           )}
         </>

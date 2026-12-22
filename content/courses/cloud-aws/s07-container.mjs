@@ -1200,10 +1200,10 @@ ${OUT_75_DON}
 // Viết đáp án đúng ở vị trí 1 cho dễ soát, rồi đặt lại vị trí theo XEP để đáp án không lộ quy luật.
 const XEP = [3, 1, 0, 2, 2, 0, 3, 1, 2, 0];
 let qi = 0;
-const Q = (question, options, correctIndex) => {
+const Q = (question, options, correctIndex, explanation) => {
   const t = XEP[qi++ % XEP.length], opts = [...options], [dung] = opts.splice(correctIndex, 1);
   opts.splice(t, 0, dung);
-  return { question, options: opts, correctIndex: t, points: 1 };
+  return { question, options: opts, correctIndex: t, points: 1, ...(explanation ? { explanation } : {}) };
 };
 const QUIZ7 = [
   Q('Someone pushed a new image to the existing tag v1 in a MUTABLE repository. What does a task pulling :v1 now run?|||Có người đẩy ảnh mới vào đúng tag v1 của một repository MUTABLE. Task kéo :v1 bây giờ chạy gì?', [

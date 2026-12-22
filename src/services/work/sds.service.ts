@@ -70,7 +70,7 @@ export async function fillDbDesignPage(userId: number, projectId: number, input:
   const doc = JSON.parse(JSON.stringify(page.contentJson ?? { type: 'doc', content: [] })) as PmNode;
   const n = fillDbDesign(doc, tables);
   if (!n) throw new BadRequestError(`Page DOC-${page.number} has no "Database Design" heading — use the Report 4 template`, 'WORK_NO_SECTION');
-  const updated = await updatePage(userId, projectId, page.number, { contentJson: doc, version: input.version ?? page.version, versionNote: `Database design tables from ${source.label} (${n} table${n === 1 ? '' : 's'})` });
+  const updated = await updatePage(userId, projectId, page.number, { contentJson: doc, computedFrom: page.contentJson ?? undefined, version: input.version ?? page.version, versionNote: `Database design tables from ${source.label} (${n} table${n === 1 ? '' : 's'})` });
   return { page: { number: page.number, title: page.title, version: (updated as { currentVersion?: number }).currentVersion ?? null }, tables: n, source };
 }
 
@@ -119,6 +119,6 @@ export async function fillReport4(userId: number, projectId: number, input: { pa
     else skipped.push({ part: 'classes', reason: r.error ?? (r.classes.length ? 'No "Class Specifications" heading on the page' : 'No classes found') });
   }
   if (!filled.length) return { filled, skipped, page: { number: page.number, title: page.title, version: page.currentVersion ?? null } };
-  const updated = await updatePage(userId, projectId, page.number, { contentJson: doc, version: input.version ?? page.version, versionNote: `Filled from project data: ${filled.join('; ')}`.slice(0, 480) });
+  const updated = await updatePage(userId, projectId, page.number, { contentJson: doc, computedFrom: page.contentJson ?? undefined, version: input.version ?? page.version, versionNote: `Filled from project data: ${filled.join('; ')}`.slice(0, 480) });
   return { filled, skipped, page: { number: page.number, title: page.title, version: (updated as { currentVersion?: number }).currentVersion ?? null } };
 }

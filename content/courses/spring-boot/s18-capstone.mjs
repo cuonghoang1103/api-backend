@@ -1337,7 +1337,7 @@ ${tl('https://www.postgresql.org/docs/16/transaction-iso.html', '🔒', 'Postgre
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ18 = [
   Q('In the LabFlow modular monolith, BookingService needs to know whether a lab needs approval. What may it use?|||Trong modular monolith LabFlow, BookingService cần biết một phòng có cần duyệt không. Nó được dùng gì?', [
     'The LabCatalog interface and the LabInfo record in vn.labflow.catalog|||Interface LabCatalog và record LabInfo trong vn.labflow.catalog',

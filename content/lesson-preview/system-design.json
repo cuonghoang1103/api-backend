@@ -8,7 +8,7 @@
      "ten": "cuốn sổ nợ của tiệm tạp hoá",
      "chu": "Cô chủ tiệm tạp hoá không bao giờ lấy bút xoá tẩy con số tổng nợ hôm qua rồi viết đè số mới lên. Lỡ ghi nhầm 500.000đ thay vì 50.000đ, cô ghi một dòng điều chỉnh mới ngay bên dưới trừ lại 450.000đ. Cuối tháng đối chiếu, cả hai bên đều nhìn thấy rõ sai ở đâu."
     },
-    "cauHoi": "Tiền không được mất, không được tự sinh ra, không được tiêu hai lần. Một cột `balance` cộng trừ trực tiếp gãy ở cả ba điều đó. Sổ cái bút toán kép hơn 500 năm tuổi thì không.",
+    "cauHoi": "Tiền không được mất, không được tự sinh ra, không được tiêu hai lần. Một cột `balance` cộng trừ trực tiếp gãy ở cả ba điều đó. Sổ cái bút toán kép, hơn 500 năm tuổi, cộng một chiếc khoá đúng chỗ thì không.",
     "noiLienTuong": {
      "cau": [
       {
@@ -200,7 +200,7 @@
          "nhanManh": true
         }
        ],
-       "ketLuan": "Lần ghi sau đè lên lần ghi trước: hai lần trừ mà số dư chỉ giảm một lần. Sổ cái tránh được vì mỗi lần rút là một dòng mới, không ghi đè số cũ."
+       "ketLuan": "Lần ghi sau đè lên lần ghi trước: hai lần trừ mà số dư chỉ giảm một lần. Sổ cái giữ đủ cả hai dòng nên không mất dấu. Muốn chặn rút quá số dư thì vẫn phải khoá dòng số dư bằng `SELECT ... FOR UPDATE` rồi mới kiểm."
       }
      ]
     },
@@ -208,8 +208,8 @@
      {
       "hoi": "Ghi nhầm một bút toán. Sửa thế nào cho đúng kiểu sổ cái?",
       "dapAn": [
-       "UPDATE dòng sai",
        "DELETE dòng sai",
+       "UPDATE dòng sai",
        "Ghi thêm một bút toán đảo"
       ],
       "dung": 2,
@@ -218,14 +218,245 @@
      {
       "hoi": "Vì sao không lưu tiền bằng số thập phân kiểu float?",
       "dapAn": [
-       "Tốn chỗ",
        "0.1 + 0.2 không ra đúng 0.3, cộng dồn thì lệch tiền",
-       "Chạy chậm"
+       "Chạy chậm",
+       "Vì cơ sở dữ liệu không có kiểu số nào lưu được phần thập phân"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Dùng số nguyên của đơn vị nhỏ nhất."
      }
     ]
+   },
+   "en": {
+    "lienTuong": {
+     "ten": "the corner shop's credit book",
+     "chu": "The shopkeeper never takes correction fluid to yesterday's total and writes a new number over it. If she puts down 500,000 VND instead of 50,000 VND by mistake, she adds a correcting line right below that takes 450,000 VND off. When they settle up at the end of the month, both sides can see exactly what went wrong."
+    },
+    "cauHoi": "Money must not vanish, must not appear out of nowhere, and must not be spent twice. A `balance` column that you add to and subtract from fails on all three. A double-entry ledger, an idea more than 500 years old, with a lock in the right place does not.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The shopkeeper never erases yesterday's debt, she only adds a correcting line",
+       "mau": "BEFORE UPDATE OR DELETE"
+      },
+      {
+       "cau": "Every coin that leaves one pocket has to land in another",
+       "mau": "SUM(DEBIT) === SUM(CREDIT)"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two people withdrawing at the same time",
+     "gioiThieu": "Real output from experiment B in the lesson. The lab prints this output in Vietnamese; it is translated here.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lost update",
+         "mau": [
+          {
+           "v": "ai",
+           "t": "Req-1"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "SUCCESS"
+          },
+          {
+           "v": "",
+           "t": " (read "
+          },
+          {
+           "v": "gv",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": ", subtract "
+          },
+          {
+           "v": "gv",
+           "t": "60000"
+          },
+          {
+           "v": "",
+           "t": ", write "
+          },
+          {
+           "v": "gv",
+           "t": "40000"
+          },
+          {
+           "v": "",
+           "t": ")\n"
+          },
+          {
+           "v": "ai",
+           "t": "Req-2"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "SUCCESS"
+          },
+          {
+           "v": "",
+           "t": " (read "
+          },
+          {
+           "v": "gv",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": ", subtract "
+          },
+          {
+           "v": "gv",
+           "t": "60000"
+          },
+          {
+           "v": "",
+           "t": ", write "
+          },
+          {
+           "v": "gv",
+           "t": "40000"
+          },
+          {
+           "v": "",
+           "t": ")\n=> Final balance in DB: "
+          },
+          {
+           "v": "xa",
+           "t": "40,000 VND"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "Req-1",
+           "nghia": "The first request reads a balance of 100000 and writes 40000."
+          },
+          {
+           "v": "ai",
+           "t": "Req-2",
+           "nghia": "The second request also reads 100000, because the first has not written yet."
+          },
+          {
+           "v": "xa",
+           "t": "40,000 VND",
+           "nghia": "The customer took 120,000 VND out of a 100,000 VND wallet, and the database still shows 40,000 VND."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Two withdrawals that overlap",
+     "gioiThieu": "The wallet holds 100,000 VND. Two requests each withdraw 60000.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "r1",
+         "ten": "Request 1",
+         "phu": "Req-1"
+        },
+        {
+         "id": "r2",
+         "ten": "Request 2",
+         "phu": "Req-2"
+        },
+        {
+         "id": "db",
+         "ten": "balance column",
+         "phu": "100000",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "r1",
+         "den": "db",
+         "nhan": "reads 100000",
+         "ketQua": "duoc",
+         "dong": "Req-1: read 100000",
+         "suyTu": [
+          "Req-1: THANH CONG (doc 100000"
+         ]
+        },
+        {
+         "tu": "r2",
+         "den": "db",
+         "nhan": "reads 100000",
+         "ketQua": "duoc",
+         "dong": "Req-2: read 100000",
+         "suyTu": [
+          "Req-2: THANH CONG (doc 100000"
+         ]
+        },
+        {
+         "tu": "r1",
+         "den": "db",
+         "nhan": "writes 40000",
+         "ketQua": "duoc",
+         "dong": "Req-1: SUCCESS (read 100000, subtract 60000, write 40000)"
+        },
+        {
+         "tu": "r2",
+         "den": "db",
+         "nhan": "writes 40000",
+         "ketQua": "hong",
+         "dong": "Req-2: SUCCESS (read 100000, subtract 60000, write 40000)",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "The later write covers the earlier one: two withdrawals, but the balance only drops once. A ledger keeps both rows, so nothing is lost from sight. To stop overspending you still have to lock the balance row with `SELECT ... FOR UPDATE` before checking it."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You recorded a wrong entry. How do you fix it the ledger way?",
+      "dapAn": [
+       "DELETE the wrong row",
+       "UPDATE the wrong row",
+       "Add a reversing entry"
+      ],
+      "dung": 2,
+      "vi": "A ledger is append-only. Both the mistake and the correction stay, so you can trace what went wrong."
+     },
+     {
+      "hoi": "Why not store money as a float?",
+      "dapAn": [
+       "0.1 + 0.2 is not exactly 0.3, and the error adds up to real money",
+       "It is slow",
+       "Because databases have no numeric type that can hold decimals exactly"
+      ],
+      "dung": 0,
+      "vi": "Use an integer in the smallest unit."
+     }
+    ],
+    "dichTu": {
+     "Req-1: SUCCESS (read 100000, subtract 60000, write 40000)": "Req-1: THANH CONG (doc 100000, tru 60000, ghi 40000)",
+     "Req-2: SUCCESS (read 100000, subtract 60000, write 40000)": "Req-2: THANH CONG (doc 100000, tru 60000, ghi 40000)",
+     "=> Final balance in DB: 40,000 VND": "=> So du cuoi trong DB: 40,000 VND",
+     "Req-1: read 100000": "Req-1: doc 100000",
+     "Req-2: read 100000": "Req-2: doc 100000"
+    }
    }
   }
  }

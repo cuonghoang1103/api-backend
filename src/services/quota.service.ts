@@ -42,6 +42,7 @@ async function getRedis(): Promise<ReturnType<typeof createClient>> {
     });
   }
   await _redis.connect();
+  if (process.env.NODE_TEST_CONTEXT) _redis.unref(); // test: kết nối không được giữ tiến trình sống
   return _redis;
 }
 

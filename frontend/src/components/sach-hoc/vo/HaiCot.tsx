@@ -9,6 +9,7 @@ import type { Block } from '../types';
 import { Blocks } from '../Blocks';
 import type { Cot } from './chiaTrang';
 import s from './vo.module.css';
+import { useChu } from '../chu/useChu';
 
 type Ben = 'nguon' | 'hoi';
 const khungCuon = (e: HTMLElement): HTMLElement => {
@@ -17,6 +18,7 @@ const khungCuon = (e: HTMLElement): HTMLElement => {
 };
 
 export function HaiCot({ blocks, cot, sauTieuDe, moHoi }: { blocks: Block[]; cot: Cot; sauTieuDe?: (i: number) => ReactNode; /** Đang nhảy tới một bài tập trong trang ⇒ mở thẻ Câu hỏi. */ moHoi: boolean }) {
+  const cx = useChu();
   const [ben, setBen] = useState<Ben>('nguon');
   const goc = useRef<HTMLDivElement>(null);
   const cho = useRef<Partial<Record<Ben, number>>>({});
@@ -36,16 +38,16 @@ export function HaiCot({ blocks, cot, sauTieuDe, moHoi }: { blocks: Block[]; cot
     k.scrollTo({ top: cho.current[ben] ?? Math.min(k.scrollTop, k.scrollTop + (tab?.parentElement ?? goc.current).getBoundingClientRect().top - nav), behavior: 'instant' }); // web đặt cuộn mượt toàn trang; ở đây phải tới nơi ngay
   }, [ben]);
   const ve = (tu: number, den: number) => (tu < den ? <Blocks blocks={blocks.slice(tu, den)} sauTieuDe={sauTieuDe ? (j) => sauTieuDe(tu + j) : undefined} /> : null);
-  const ten = cot.kieu === 'doc' ? 'Bài đọc' : 'Bài nghe';
+  const ten = cot.kieu === 'doc' ? cx.baiDoc : cx.baiNghe;
   return (
     <>
       {ve(0, cot.nguon)}
       <div ref={goc} className={s.haiCot} data-loai={cot.kieu} data-ben={ben}>
-        <div className={s.haiThe} role="group" aria-label={`Xem ${ten.toLowerCase()} hoặc câu hỏi`} data-hai-the>
-          {([['nguon', ten], ['hoi', 'Câu hỏi']] as const).map(([b, t]) => <button key={b} type="button" aria-pressed={ben === b} onClick={() => doi(b)}>{t}</button>)}
+        <div className={s.haiThe} role="group" aria-label={cx.xemHaiThe(ten.toLowerCase())} data-hai-the>
+          {([['nguon', ten], ['hoi', cx.cauHoi]] as const).map(([b, t]) => <button key={b} type="button" aria-pressed={ben === b} onClick={() => doi(b)}>{t}</button>)}
         </div>
         <div className={s.cotNguon} role="region" aria-label={ten} tabIndex={0}>{ve(cot.nguon, cot.hoi)}</div>
-        <div className={s.cotHoi} role="region" aria-label="Câu hỏi" tabIndex={0}>{ve(cot.hoi, cot.sau)}</div>
+        <div className={s.cotHoi} role="region" aria-label={cx.cauHoi} tabIndex={0}>{ve(cot.hoi, cot.sau)}</div>
       </div>
       {ve(cot.sau, blocks.length)}
     </>

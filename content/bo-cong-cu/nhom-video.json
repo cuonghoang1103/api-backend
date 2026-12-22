@@ -1,0 +1,866 @@
+{
+  "chung": {
+    "id": "tool-0-1",
+    "ten": {
+      "vi": "Công cụ hay terminal? Cần cài gì trước khi học",
+      "en": "Tools or terminal? What to install before you start"
+    }
+  },
+  "nhom": [
+    {
+      "id": "tool-1-1",
+      "ma": "co-so-du-lieu-quan-he",
+      "ten": {
+        "vi": "Cơ sở dữ liệu quan hệ: DBeaver, pgAdmin, SSMS và dòng lệnh",
+        "en": "Relational databases: DBeaver, pgAdmin, SSMS and the command line"
+      },
+      "ngan": {
+        "vi": "Database quan hệ",
+        "en": "Relational databases"
+      },
+      "congCu": [
+        "postgresql",
+        "dbeaver",
+        "pgadmin",
+        "sql-server",
+        "ssms",
+        "vscode-mssql",
+        "mysql"
+      ],
+      "viec": {
+        "vi": "Tạo database hoc_thu, tạo bảng sinh_vien, thêm hai dòng rồi xem lại.",
+        "en": "Create a database hoc_thu, a table sinh_vien, add two rows and read them back."
+      },
+      "ungDung": "DBeaver",
+      "buoc": [
+        {
+          "vi": "Bấm New Database Connection, chọn PostgreSQL, điền localhost, cổng 5432, user postgres, mật khẩu hoc123. Đánh dấu Show all databases, bấm Test Connection rồi Finish.",
+          "en": "Press New Database Connection, choose PostgreSQL, enter localhost, port 5432, user postgres, password hoc123. Tick Show all databases, press Test Connection, then Finish."
+        },
+        {
+          "vi": "Chuột phải Databases, Create New Database, đặt tên hoc_thu.",
+          "en": "Right-click Databases, Create New Database, name it hoc_thu."
+        },
+        {
+          "vi": "Mở hoc_thu, Schemas, public, chuột phải Tables, Create New Table. Thêm cột id và ten, đặt id làm khoá chính, bấm Save.",
+          "en": "Open hoc_thu, Schemas, public, right-click Tables, Create New Table. Add columns id and ten, make id the primary key, press Save."
+        },
+        {
+          "vi": "Mở thẻ Data, bấm Add new row, gõ hai dòng, bấm Save.",
+          "en": "Open the Data tab, press Add new row, type two rows and press Save."
+        }
+      ],
+      "phien": "$ docker exec -it pg-hoc psql -U postgres\npostgres=# CREATE DATABASE hoc_thu;\nCREATE DATABASE\npostgres=# \\c hoc_thu\nYou are now connected to database \"hoc_thu\" as user \"postgres\".\nhoc_thu=# CREATE TABLE sinh_vien (id int PRIMARY KEY, ten text NOT NULL);\nCREATE TABLE\nhoc_thu=# INSERT INTO sinh_vien VALUES (1, 'An'), (2, 'Binh');\nINSERT 0 2\nhoc_thu=# SELECT * FROM sinh_vien;\n id | ten\n----+------\n  1 | An\n  2 | Binh\n(2 rows)",
+      "khac": {
+        "vi": "Ứng dụng cho bạn nhìn thấy bảng và sửa nhanh. Lệnh thì chép lại được, đưa vào Git được và chạy được trên máy chủ không có màn hình.",
+        "en": "The app lets you see the table and edit quickly. Commands can be copied, kept in Git and run on a server that has no screen."
+      },
+      "diLam": {
+        "vi": "Mở DBeaver để đọc dữ liệu và viết truy vấn thử; thay đổi bảng thì viết thành tệp migration, chạy bằng lệnh.",
+        "en": "Use DBeaver to read data and draft queries; table changes go into a migration file run by command."
+      }
+    },
+    {
+      "id": "tool-2-1",
+      "ma": "mongodb",
+      "ten": {
+        "vi": "MongoDB: Compass, Atlas và mongosh",
+        "en": "MongoDB: Compass, Atlas and mongosh"
+      },
+      "ngan": {
+        "vi": "MongoDB",
+        "en": "MongoDB"
+      },
+      "congCu": [
+        "mongodb",
+        "compass",
+        "mongosh",
+        "atlas"
+      ],
+      "viec": {
+        "vi": "Tạo database hoc_thu có collection sinh_vien, thêm một tài liệu rồi xem lại.",
+        "en": "Create a database hoc_thu with a collection sinh_vien, add one document and read it back."
+      },
+      "ungDung": "MongoDB Compass",
+      "buoc": [
+        {
+          "vi": "Bấm Add new connection, dán chuỗi kết nối của khoá rồi bấm Connect.",
+          "en": "Press Add new connection, paste the course connection string and press Connect."
+        },
+        {
+          "vi": "Bấm dấu + cạnh tên kết nối, gõ Database Name là hoc_thu và Collection Name là sinh_vien, bấm Create Database.",
+          "en": "Press + next to the connection name, enter hoc_thu as Database Name and sinh_vien as Collection Name, press Create Database."
+        },
+        {
+          "vi": "Mở sinh_vien, bấm Add Data, Insert Document, dán tài liệu JSON rồi bấm Insert.",
+          "en": "Open sinh_vien, press Add Data, Insert Document, paste the JSON document and press Insert."
+        },
+        {
+          "vi": "Tài liệu hiện ngay trong thẻ Documents.",
+          "en": "The document appears in the Documents tab."
+        }
+      ],
+      "phien": "$ docker exec -it mongo-hoc mongosh --quiet\ntest> use hoc_thu\nswitched to db hoc_thu\nhoc_thu> db.sinh_vien.insertOne({ _id: 1, ten: 'An', lop: 'SE1801' })\n{ acknowledged: true, insertedId: 1 }\nhoc_thu> db.sinh_vien.find()\n[ { _id: 1, ten: 'An', lop: 'SE1801' } ]",
+      "khac": {
+        "vi": "Trong mongosh không có lệnh \"tạo database\": gõ use hoc_thu rồi ghi tài liệu đầu tiên là database tự xuất hiện. Compass bắt đặt tên cả hai ngay từ đầu.",
+        "en": "mongosh has no \"create database\" command: type use hoc_thu, write the first document, and the database appears. Compass asks for both names up front."
+      },
+      "diLam": {
+        "vi": "Compass để xem hình dạng tài liệu và kế hoạch truy vấn; việc lặp lại hằng ngày viết thành tệp .js chạy bằng mongosh.",
+        "en": "Compass to see document shapes and query plans; repeated jobs become .js files run with mongosh."
+      }
+    },
+    {
+      "id": "tool-3-1",
+      "ma": "redis-kafka",
+      "ten": {
+        "vi": "Redis Insight và Kafbat UI: nhìn vào cache và hàng đợi",
+        "en": "Redis Insight and Kafbat UI: look inside caches and queues"
+      },
+      "ngan": {
+        "vi": "Redis và Kafka",
+        "en": "Redis and Kafka"
+      },
+      "congCu": [
+        "redis",
+        "redis-insight",
+        "kafka",
+        "kafka-ui"
+      ],
+      "viec": {
+        "vi": "Lưu phiên đăng nhập của An, hết hạn sau 10 phút, rồi xem còn bao lâu.",
+        "en": "Store a login session for An that expires in 10 minutes, then check how long is left."
+      },
+      "ungDung": "Redis Insight",
+      "buoc": [
+        {
+          "vi": "Bấm Add Redis database, điền localhost và cổng 6379.",
+          "en": "Press Add Redis database, enter localhost and port 6379."
+        },
+        {
+          "vi": "Trong Browser bấm + Key, chọn kiểu String, tên phien:an, giá trị dang-hoc, TTL 600.",
+          "en": "In Browser press + Key, choose type String, name phien:an, value dang-hoc, TTL 600."
+        },
+        {
+          "vi": "Khoá hiện trong danh sách kèm cột TTL đang đếm lùi.",
+          "en": "The key appears in the list with a TTL that counts down."
+        }
+      ],
+      "phien": "$ docker exec -it redis-hoc redis-cli\n127.0.0.1:6379> SET phien:an dang-hoc EX 600\nOK\n127.0.0.1:6379> GET phien:an\n\"dang-hoc\"\n127.0.0.1:6379> TTL phien:an\n(integer) 600",
+      "khac": {
+        "vi": "Redis Insight vẽ các khoá thành cây và chỉ ra khoá nào tốn bộ nhớ. redis-cli trả lời nhanh hơn và luôn có sẵn cạnh máy chủ Redis.",
+        "en": "Redis Insight draws keys as a tree and shows which use most memory. redis-cli answers faster and is always next to the server."
+      },
+      "diLam": {
+        "vi": "Trên máy chủ thật chỉ có redis-cli, và không ai gõ KEYS * ở đó vì nó làm Redis đứng lại; dùng SCAN.",
+        "en": "Real servers only have redis-cli, and nobody types KEYS * there because it blocks Redis; use SCAN."
+      }
+    },
+    {
+      "id": "tool-4-1",
+      "ma": "api",
+      "ten": {
+        "vi": "Thử API: Postman, Bruno và curl",
+        "en": "Testing APIs: Postman, Bruno and curl"
+      },
+      "ngan": {
+        "vi": "Thử API",
+        "en": "API testing"
+      },
+      "congCu": [
+        "postman",
+        "bruno",
+        "curl"
+      ],
+      "viec": {
+        "vi": "Gửi một request POST có dữ liệu JSON rồi đọc mã trả về.",
+        "en": "Send a POST request with JSON and read the status code."
+      },
+      "ungDung": "Postman",
+      "buoc": [
+        {
+          "vi": "Bấm dấu + mở request mới, chọn POST, dán https://postman-echo.com/post.",
+          "en": "Press + for a new request, choose POST, paste https://postman-echo.com/post."
+        },
+        {
+          "vi": "Vào Body, chọn raw và JSON, gõ {\"ten\":\"An\"}.",
+          "en": "Open Body, choose raw and JSON, type {\"ten\":\"An\"}."
+        },
+        {
+          "vi": "Bấm Send. Mã 200 hiện ở góc phải, phần json trả lại đúng thứ vừa gửi.",
+          "en": "Press Send. Status 200 shows on the right and the json field returns what you sent."
+        }
+      ],
+      "phien": "$ curl -s -o /dev/null -w '%{http_code}\\n' -H 'Content-Type: application/json' -d '{\"ten\":\"An\"}' https://postman-echo.com/post\n200",
+      "khac": {
+        "vi": "Postman nhớ lịch sử, biến môi trường và bộ kiểm tra. curl chép vào tin nhắn hay báo lỗi là người khác chạy lại được y hệt.",
+        "en": "Postman remembers history, environments and tests. A curl line pasted in a chat or bug report can be re-run exactly by anyone."
+      },
+      "diLam": {
+        "vi": "Thiết kế và thử API bằng Postman hoặc Bruno; báo lỗi và kiểm tra trên máy chủ thì gửi nhau dòng curl.",
+        "en": "Design and try APIs in Postman or Bruno; share curl lines for bug reports and checks on servers."
+      }
+    },
+    {
+      "id": "tool-5-1",
+      "ma": "web-node",
+      "ten": {
+        "vi": "VS Code cho web, Node.js và React",
+        "en": "VS Code for the web, Node.js and React"
+      },
+      "ngan": {
+        "vi": "Web và Node.js",
+        "en": "Web and Node.js"
+      },
+      "congCu": [
+        "vscode",
+        "nodejs",
+        "chrome",
+        "react-devtools",
+        "stackblitz"
+      ],
+      "viec": {
+        "vi": "Tạo tệp chao.js in ra một câu rồi chạy nó.",
+        "en": "Create chao.js, print one line and run it."
+      },
+      "ungDung": "VS Code",
+      "buoc": [
+        {
+          "vi": "Mở thư mục học bằng File, Open Folder.",
+          "en": "Open your study folder with File, Open Folder."
+        },
+        {
+          "vi": "Bấm New File, đặt tên chao.js, gõ console.log(\"Hello\"), bấm Ctrl+S.",
+          "en": "Press New File, name it chao.js, type console.log(\"Hello\"), press Ctrl+S."
+        },
+        {
+          "vi": "Bấm F5, chọn Node.js: kết quả hiện trong Debug Console.",
+          "en": "Press F5 and choose Node.js: the result appears in the Debug Console."
+        }
+      ],
+      "phien": "$ mkdir hoc-node && cd hoc-node\n$ echo 'console.log(\"Hello\")' > chao.js\n$ node chao.js\nHello",
+      "khac": {
+        "vi": "VS Code gợi ý mã, tô màu và dừng chương trình ở từng dòng để xem biến. Terminal chạy đúng lệnh mà máy chủ và CI sẽ chạy.",
+        "en": "VS Code suggests code, colours it and stops at any line to inspect variables. The terminal runs the same command the server and CI will run."
+      },
+      "diLam": {
+        "vi": "Gõ mã trong VS Code, chạy lệnh ở terminal ngay bên dưới nó. Hai thứ dùng cùng lúc, không phải chọn một.",
+        "en": "Write in VS Code and run commands in the terminal right below it. You use both at once, not one or the other."
+      }
+    },
+    {
+      "id": "tool-6-1",
+      "ma": "java",
+      "ten": {
+        "vi": "IntelliJ, JDK và Maven cho Java, Spring Boot",
+        "en": "IntelliJ, the JDK and Maven for Java and Spring Boot"
+      },
+      "ngan": {
+        "vi": "Java",
+        "en": "Java"
+      },
+      "congCu": [
+        "jdk",
+        "intellij",
+        "netbeans",
+        "eclipse",
+        "maven",
+        "tomcat"
+      ],
+      "viec": {
+        "vi": "Tạo lớp Chao in ra một câu, biên dịch rồi chạy.",
+        "en": "Create a class Chao that prints one line, compile and run it."
+      },
+      "ungDung": "IntelliJ IDEA",
+      "buoc": [
+        {
+          "vi": "New Project, chọn Java, JDK 21, bấm Create.",
+          "en": "New Project, choose Java, JDK 21, press Create."
+        },
+        {
+          "vi": "Chuột phải thư mục src, New, Java Class, đặt tên Chao.",
+          "en": "Right-click src, New, Java Class, name it Chao."
+        },
+        {
+          "vi": "Gõ psvm rồi Tab, gõ sout rồi Tab, điền câu chào.",
+          "en": "Type psvm then Tab, sout then Tab, and fill in the greeting."
+        },
+        {
+          "vi": "Bấm tam giác xanh cạnh hàm main.",
+          "en": "Press the green triangle next to main."
+        }
+      ],
+      "phien": "$ echo 'public class Chao { public static void main(String[] a) { System.out.println(\"Chao ban\"); } }' > Chao.java\n$ javac Chao.java\n$ java Chao\nChao ban",
+      "khac": {
+        "vi": "Nút tam giác xanh gọi đúng javac và java giúp bạn. Biết hai lệnh đó thì đọc được lỗi khi dự án chạy trong Docker hay CI, nơi không có nút nào để bấm.",
+        "en": "The green triangle calls javac and java for you. Knowing both commands lets you read errors in Docker or CI, where there is no button."
+      },
+      "diLam": {
+        "vi": "Viết và gỡ lỗi trong IntelliJ; bản phát hành luôn được dựng bằng lệnh ./mvnw package trên máy CI.",
+        "en": "Write and debug in IntelliJ; releases are always built with ./mvnw package on a CI machine."
+      }
+    },
+    {
+      "id": "tool-7-1",
+      "ma": "container",
+      "ten": {
+        "vi": "Docker Desktop, OrbStack, Podman và lệnh docker",
+        "en": "Docker Desktop, OrbStack, Podman and the docker command"
+      },
+      "ngan": {
+        "vi": "Docker",
+        "en": "Docker"
+      },
+      "congCu": [
+        "docker-desktop",
+        "docker-engine",
+        "orbstack",
+        "podman-desktop",
+        "rancher-desktop"
+      ],
+      "viec": {
+        "vi": "Chạy một máy chủ web Nginx rồi xem nó sống hay chết.",
+        "en": "Run an Nginx web server and check that it is alive."
+      },
+      "ungDung": "Docker Desktop",
+      "buoc": [
+        {
+          "vi": "Ô tìm kiếm trên cùng gõ nginx, chọn ảnh chính thức, bấm Run.",
+          "en": "Search nginx at the top, choose the official image, press Run."
+        },
+        {
+          "vi": "Mở Optional settings, đặt tên web-thu, Host port 8080, bấm Run.",
+          "en": "Open Optional settings, name it web-thu, Host port 8080, press Run."
+        },
+        {
+          "vi": "Vào Containers: chấm xanh là đang chạy. Bấm vào tên để xem Logs.",
+          "en": "Open Containers: a green dot means running. Click the name to read Logs."
+        }
+      ],
+      "phien": "$ docker run -d --name web-thu -p 8080:80 nginx:1.27-alpine\n47acef92330d532e53c57deb73387de94b71b7eb6ded902885a321abea6f1201\n$ docker ps --filter name=web-thu --format 'table {{.Names}}\\t{{.Status}}'\nNAMES     STATUS\nweb-thu   Up 16 seconds\n$ curl -sI http://localhost:8080 | head -2\nHTTP/1.1 200 OK\nServer: nginx/1.27.5",
+      "khac": {
+        "vi": "Cửa sổ Docker Desktop hợp để nhìn: cái nào chạy, log gì, tốn bao nhiêu chỗ. Lệnh docker giống hệt nhau trên máy bạn và trên máy chủ Linux.",
+        "en": "The Docker Desktop window is good for looking: what runs, which logs, how much space. The docker command is identical on your machine and on a Linux server."
+      },
+      "diLam": {
+        "vi": "Máy chủ chỉ có Docker Engine và dòng lệnh. Công ty lớn phải mua gói cho Docker Desktop nên nhiều nơi dùng OrbStack, Podman hoặc Rancher Desktop.",
+        "en": "Servers have only Docker Engine and the command line. Large companies must pay for Docker Desktop, so many use OrbStack, Podman or Rancher Desktop."
+      }
+    },
+    {
+      "id": "tool-8-1",
+      "ma": "git",
+      "ten": {
+        "vi": "Git: GitHub Desktop, GitKraken, VS Code và lệnh git",
+        "en": "Git: GitHub Desktop, GitKraken, VS Code and the git command"
+      },
+      "ngan": {
+        "vi": "Git",
+        "en": "Git"
+      },
+      "congCu": [
+        "git",
+        "github-desktop",
+        "gitkraken",
+        "gh"
+      ],
+      "viec": {
+        "vi": "Lưu một thay đổi vào lịch sử rồi xem lại lịch sử.",
+        "en": "Save one change to the history, then read the history."
+      },
+      "ungDung": "GitHub Desktop",
+      "buoc": [
+        {
+          "vi": "File, New repository, đặt tên hoc-git, bấm Create repository.",
+          "en": "File, New repository, name it hoc-git, press Create repository."
+        },
+        {
+          "vi": "Sửa README.md bằng trình soạn mã: dòng thêm hiện màu xanh ở thẻ Changes.",
+          "en": "Edit README.md in your editor: added lines show in green in the Changes tab."
+        },
+        {
+          "vi": "Gõ lời nhắn ở ô Summary, bấm Commit to main.",
+          "en": "Type a message in Summary, press Commit to main."
+        },
+        {
+          "vi": "Mở thẻ History để xem lại.",
+          "en": "Open the History tab to look back."
+        }
+      ],
+      "phien": "$ git init hoc-git && cd hoc-git\nInitialized empty Git repository in /home/an/hoc-git/.git/\n$ echo '# Hoc Git' > README.md\n$ git add README.md\n$ git commit -m \"Them README\"\n[main (root-commit) 4b153b7] Them README\n 1 file changed, 1 insertion(+)\n$ git log --oneline\n4b153b7 Them README",
+      "khac": {
+        "vi": "Ứng dụng vẽ rõ thay đổi và cây nhánh. Lệnh làm được mọi việc, kể cả những ca khó như rebase, bisect, cứu commit bị mất.",
+        "en": "Apps draw changes and branches clearly. The command does everything, including hard cases such as rebase, bisect and recovering a lost commit."
+      },
+      "diLam": {
+        "vi": "Xem khác biệt và giải xung đột bằng VS Code hoặc IntelliJ; còn lại gõ lệnh. Trên máy chủ và CI chỉ có lệnh.",
+        "en": "View diffs and resolve conflicts in VS Code or IntelliJ; type the rest. Servers and CI only have the command."
+      }
+    },
+    {
+      "id": "tool-9-1",
+      "ma": "kubernetes",
+      "ten": {
+        "vi": "Kubernetes: Headlamp, Lens, k9s và kubectl",
+        "en": "Kubernetes: Headlamp, Lens, k9s and kubectl"
+      },
+      "ngan": {
+        "vi": "Kubernetes",
+        "en": "Kubernetes"
+      },
+      "congCu": [
+        "kubectl",
+        "kind",
+        "helm",
+        "headlamp",
+        "lens",
+        "k9s"
+      ],
+      "viec": {
+        "vi": "Chạy một ứng dụng 2 bản sao rồi tìm pod và log của nó.",
+        "en": "Run an app with 2 replicas, then find its pods and logs."
+      },
+      "ungDung": "Headlamp",
+      "buoc": [
+        {
+          "vi": "Mở Headlamp, chọn cụm kind.",
+          "en": "Open Headlamp and pick the kind cluster."
+        },
+        {
+          "vi": "Bấm Create, dán tệp YAML của Deployment rồi bấm Apply.",
+          "en": "Press Create, paste the Deployment YAML and press Apply."
+        },
+        {
+          "vi": "Vào Workloads, Pods: thấy hai pod Running. Bấm một pod, chọn Show Logs.",
+          "en": "Open Workloads, Pods: two pods are Running. Click one and choose Show Logs."
+        }
+      ],
+      "phien": "$ kubectl create deployment web-thu --image=nginx:1.27-alpine --replicas=2\ndeployment.apps/web-thu created\n$ kubectl get pods -l app=web-thu\n$ kubectl logs deployment/web-thu",
+      "khac": {
+        "vi": "Giao diện giúp thấy cả cụm trong một màn hình. Lệnh và tệp YAML mới là thứ để lại dấu vết: ai đổi gì, lúc nào, quay lại ra sao.",
+        "en": "A graphical view shows the whole cluster on one screen. Commands and YAML files leave a record: who changed what, when, and how to roll back."
+      },
+      "diLam": {
+        "vi": "Xem bằng Headlamp, Lens hoặc k9s; thay đổi đi qua tệp YAML trong Git, không bấm sửa trực tiếp trên cụm thật.",
+        "en": "Look with Headlamp, Lens or k9s; changes go through YAML in Git, not clicks on the live cluster."
+      }
+    },
+    {
+      "id": "tool-10-1",
+      "ma": "cloud",
+      "ten": {
+        "vi": "Cloud: Console so với CLI và Terraform",
+        "en": "Cloud: the Console versus the CLI and Terraform"
+      },
+      "ngan": {
+        "vi": "Cloud",
+        "en": "Cloud"
+      },
+      "congCu": [
+        "awscli",
+        "azure-cli",
+        "terraform",
+        "opentofu",
+        "ansible"
+      ],
+      "viec": {
+        "vi": "Tạo một kho chứa tệp S3 rồi liệt kê các kho.",
+        "en": "Create an S3 bucket and list your buckets."
+      },
+      "ungDung": "AWS Console",
+      "buoc": [
+        {
+          "vi": "Đăng nhập Console bằng tài khoản luyện tập, chọn đúng vùng ở góc phải trên.",
+          "en": "Sign in to the Console with your practice account and pick the right region at the top right."
+        },
+        {
+          "vi": "Tìm S3, bấm Create bucket, đặt tên không trùng ai, giữ nguyên Block all public access.",
+          "en": "Search S3, press Create bucket, pick a unique name, keep Block all public access on."
+        },
+        {
+          "vi": "Bấm Create bucket: kho hiện trong danh sách.",
+          "en": "Press Create bucket: it appears in the list."
+        }
+      ],
+      "phien": "$ aws s3 mb s3://ten-kho-cua-ban --region ap-southeast-1\nmake_bucket: ten-kho-cua-ban\n$ aws s3 ls",
+      "khac": {
+        "vi": "Console hợp để khám phá dịch vụ lạ. CLI làm lại được trong vài giây. Terraform còn nhớ trạng thái và xoá sạch được bằng một lệnh.",
+        "en": "The Console is good for exploring a new service. The CLI repeats the job in seconds. Terraform also remembers the state and removes everything with one command."
+      },
+      "diLam": {
+        "vi": "Nhiều đội cấm bấm tay trên tài khoản thật; mọi thay đổi viết bằng Terraform và được người khác duyệt.",
+        "en": "Many teams forbid manual clicks on production accounts; every change is written in Terraform and reviewed."
+      }
+    },
+    {
+      "id": "tool-11-1",
+      "ma": "giam-sat",
+      "ten": {
+        "vi": "Log, giám sát và đo tải: Grafana, lnav, k6, JMeter",
+        "en": "Logs, monitoring and load: Grafana, lnav, k6, JMeter"
+      },
+      "ngan": {
+        "vi": "Log và giám sát",
+        "en": "Logs and monitoring"
+      },
+      "congCu": [
+        "grafana",
+        "lnav",
+        "k6",
+        "jmeter"
+      ],
+      "viec": {
+        "vi": "Tìm mọi dòng lỗi 500 trong log của Nginx.",
+        "en": "Find every 500 error in an Nginx log."
+      },
+      "ungDung": "Grafana",
+      "buoc": [
+        {
+          "vi": "Mở Explore, chọn nguồn log Loki.",
+          "en": "Open Explore and pick the Loki log source."
+        },
+        {
+          "vi": "Chọn nhãn của Nginx, thêm bộ lọc dòng chứa 500, bấm Run query.",
+          "en": "Choose the Nginx label, add a line filter containing 500, press Run query."
+        },
+        {
+          "vi": "Kéo chuột chọn khoảng thời gian có đỉnh lỗi.",
+          "en": "Drag over the time range where errors peak."
+        }
+      ],
+      "phien": "$ grep '\" 500 ' /var/log/nginx/access.log | wc -l\n3\n$ awk '$9 == 500 {print $7}' /var/log/nginx/access.log | sort | uniq -c | sort -rn\n   2 /api/orders\n   1 /api/users",
+      "khac": {
+        "vi": "Grafana trả lời \"bắt đầu từ lúc nào, tăng hay giảm\" trên nhiều máy cùng lúc. grep và awk trả lời ngay trên một máy, không cần dựng gì.",
+        "en": "Grafana answers \"when did it start, is it rising\" across many machines. grep and awk answer at once on one machine, with nothing to set up."
+      },
+      "diLam": {
+        "vi": "Cảnh báo tới từ Grafana, người trực mở nó trước, sau đó SSH vào máy và đọc log bằng lệnh.",
+        "en": "The alert comes from Grafana; the on-call person opens it first, then SSHes in and reads logs by command."
+      }
+    },
+    {
+      "id": "tool-12-1",
+      "ma": "dotnet",
+      "ten": {
+        "vi": ".NET: Visual Studio, Rider và lệnh dotnet",
+        "en": ".NET: Visual Studio, Rider and the dotnet command"
+      },
+      "ngan": {
+        "vi": ".NET",
+        "en": ".NET"
+      },
+      "congCu": [
+        "dotnet",
+        "visual-studio",
+        "rider"
+      ],
+      "viec": {
+        "vi": "Tạo ứng dụng console rồi chạy.",
+        "en": "Create a console app and run it."
+      },
+      "ungDung": "Visual Studio",
+      "buoc": [
+        {
+          "vi": "Create a new project, chọn Console App (C#), bấm Next.",
+          "en": "Create a new project, choose Console App (C#), press Next."
+        },
+        {
+          "vi": "Đặt tên ChaoNet, chọn .NET 10, bấm Create.",
+          "en": "Name it ChaoNet, choose .NET 10, press Create."
+        },
+        {
+          "vi": "Bấm nút tam giác xanh hoặc F5.",
+          "en": "Press the green triangle or F5."
+        }
+      ],
+      "phien": "$ dotnet new console -n ChaoNet\n$ cd ChaoNet\n$ dotnet run\nHello, World!",
+      "khac": {
+        "vi": "Visual Studio có trình gỡ lỗi và thiết kế giao diện mạnh nhất cho .NET. Lệnh dotnet chạy như nhau trên Windows, macOS và Linux.",
+        "en": "Visual Studio has the strongest debugger and designers for .NET. The dotnet command works the same on Windows, macOS and Linux."
+      },
+      "diLam": {
+        "vi": "Viết trong Visual Studio hoặc Rider; máy CI dựng và phát hành bằng dotnet publish.",
+        "en": "Write in Visual Studio or Rider; CI builds and ships with dotnet publish."
+      }
+    },
+    {
+      "id": "tool-13-1",
+      "ma": "mang-bao-mat",
+      "ten": {
+        "vi": "Mạng và bảo mật: Wireshark, Packet Tracer, ZAP, Burp và dòng lệnh",
+        "en": "Networking and security: Wireshark, Packet Tracer, ZAP, Burp and the command line"
+      },
+      "ngan": {
+        "vi": "Mạng và bảo mật",
+        "en": "Networking and security"
+      },
+      "congCu": [
+        "wireshark",
+        "packet-tracer",
+        "nmap",
+        "zap",
+        "burp",
+        "openssl",
+        "ghidra"
+      ],
+      "viec": {
+        "vi": "Bắt gói tin DNS khi máy hỏi địa chỉ của một tên miền.",
+        "en": "Capture the DNS packets sent when your machine looks up a domain."
+      },
+      "ungDung": "Wireshark",
+      "buoc": [
+        {
+          "vi": "Chọn card mạng đang dùng (thường là Wi-Fi), bấm vây cá mập xanh.",
+          "en": "Pick the network card in use (often Wi-Fi) and press the blue fin."
+        },
+        {
+          "vi": "Gõ dns vào ô lọc phía trên, bấm Enter.",
+          "en": "Type dns in the filter box at the top and press Enter."
+        },
+        {
+          "vi": "Mở một trang web mới. Bấm vào gói tin để xem từng tầng.",
+          "en": "Open a new website. Click a packet to read each layer."
+        }
+      ],
+      "phien": "$ sudo tcpdump -n -c 2 port 53\n$ dig +short example.com",
+      "khac": {
+        "vi": "Wireshark giải nghĩa từng trường trong gói tin. tcpdump chạy được trên máy chủ, ghi ra tệp .pcap rồi mang về mở bằng Wireshark.",
+        "en": "Wireshark explains every field. tcpdump runs on a server and writes a .pcap file you can open in Wireshark later."
+      },
+      "diLam": {
+        "vi": "Bắt gói trên máy chủ bằng tcpdump, phân tích trên máy mình bằng Wireshark. Chỉ bắt và quét hệ thống bạn được phép.",
+        "en": "Capture on the server with tcpdump, analyse on your machine with Wireshark. Only capture or scan systems you are allowed to."
+      }
+    },
+    {
+      "id": "tool-14-1",
+      "ma": "python-du-lieu",
+      "ten": {
+        "vi": "Python và dữ liệu: JupyterLab, Colab, uv",
+        "en": "Python and data: JupyterLab, Colab, uv"
+      },
+      "ngan": {
+        "vi": "Python và dữ liệu",
+        "en": "Python and data"
+      },
+      "congCu": [
+        "python",
+        "uv",
+        "jupyter",
+        "colab"
+      ],
+      "viec": {
+        "vi": "Tính điểm trung bình của ba bài thi.",
+        "en": "Work out the average of three exam scores."
+      },
+      "ungDung": "JupyterLab",
+      "buoc": [
+        {
+          "vi": "Mở JupyterLab, chọn Python 3 trong mục Notebook.",
+          "en": "Open JupyterLab and choose Python 3 under Notebook."
+        },
+        {
+          "vi": "Gõ diem = [8, 7.5, 9] ở ô đầu, bấm Shift+Enter.",
+          "en": "Type diem = [8, 7.5, 9] in the first cell and press Shift+Enter."
+        },
+        {
+          "vi": "Ô tiếp theo gõ sum(diem) / len(diem): kết quả hiện ngay dưới.",
+          "en": "In the next cell type sum(diem) / len(diem): the answer appears below."
+        }
+      ],
+      "phien": "$ python3 -c \"diem=[8, 7.5, 9]; print(round(sum(diem)/len(diem), 2))\"\n8.17",
+      "khac": {
+        "vi": "Notebook giữ từng bước, biểu đồ và ghi chú cạnh nhau. Tệp .py chạy từ đầu tới cuối như nhau mỗi lần, nên dùng cho chương trình thật.",
+        "en": "A notebook keeps steps, charts and notes together. A .py file runs the same from top to bottom every time, so real programs use it."
+      },
+      "diLam": {
+        "vi": "Thử ý tưởng trong notebook, chốt rồi chuyển thành tệp .py có test.",
+        "en": "Explore in a notebook, then move the result into a tested .py file."
+      }
+    },
+    {
+      "id": "tool-15-1",
+      "ma": "linux-tren-windows",
+      "ten": {
+        "vi": "Linux trên máy bạn: WSL, máy ảo và terminal",
+        "en": "Linux on your machine: WSL, virtual machines and the terminal"
+      },
+      "ngan": {
+        "vi": "Linux trên máy bạn",
+        "en": "Linux on your machine"
+      },
+      "congCu": [
+        "wsl",
+        "virtualbox",
+        "multipass"
+      ],
+      "viec": {
+        "vi": "Tạo thư mục, tạo tệp ghi chú rồi tìm lại nó.",
+        "en": "Create a folder, create a note file and find it again."
+      },
+      "ungDung": "File Explorer",
+      "buoc": [
+        {
+          "vi": "Chuột phải, New, Folder, đặt tên hoc-linux.",
+          "en": "Right-click, New, Folder, name it hoc-linux."
+        },
+        {
+          "vi": "Mở thư mục, New, Text Document, gõ nội dung rồi lưu.",
+          "en": "Open the folder, New, Text Document, type and save."
+        },
+        {
+          "vi": "Gõ tên tệp vào ô tìm kiếm.",
+          "en": "Type the file name in the search box."
+        }
+      ],
+      "phien": "$ mkdir hoc-linux\n$ echo 'bai dau tien' > hoc-linux/ghi-chu.txt\n$ find . -name 'ghi-chu.txt'\n./hoc-linux/ghi-chu.txt\n$ grep -r 'dau tien' hoc-linux\nhoc-linux/ghi-chu.txt:bai dau tien",
+      "khac": {
+        "vi": "Kéo thả nhanh với vài tệp. Với một nghìn tệp, một dòng lệnh làm xong trong khi chuột chưa bấm xong mười cái.",
+        "en": "Dragging is quick for a few files. With a thousand files, one command finishes before you have clicked ten."
+      },
+      "diLam": {
+        "vi": "Phần lớn máy chủ chạy Linux và không cài giao diện, nên terminal là cách duy nhất để vào.",
+        "en": "Most servers run Linux without a desktop, so the terminal is the only way in."
+      }
+    },
+    {
+      "id": "tool-16-1",
+      "ma": "c-nhung",
+      "ten": {
+        "vi": "C và lập trình nhúng: Code::Blocks, Arduino IDE, GCC",
+        "en": "C and embedded: Code::Blocks, Arduino IDE, GCC"
+      },
+      "ngan": {
+        "vi": "C và nhúng",
+        "en": "C and embedded"
+      },
+      "congCu": [
+        "gcc",
+        "codeblocks",
+        "devcpp",
+        "arduino-ide",
+        "esp-idf"
+      ],
+      "viec": {
+        "vi": "Viết chương trình C in ra một câu rồi chạy.",
+        "en": "Write a C program that prints one line and run it."
+      },
+      "ungDung": "Code::Blocks",
+      "buoc": [
+        {
+          "vi": "File, New, Project, Console application, chọn C.",
+          "en": "File, New, Project, Console application, choose C."
+        },
+        {
+          "vi": "Mở main.c trong cây bên trái, sửa câu chào.",
+          "en": "Open main.c in the tree on the left and edit the greeting."
+        },
+        {
+          "vi": "Bấm F9 để biên dịch và chạy.",
+          "en": "Press F9 to build and run."
+        }
+      ],
+      "phien": "$ printf '#include <stdio.h>\\nint main(void) { puts(\"Chao ban\"); return 0; }\\n' > chao.c\n$ gcc -Wall chao.c -o chao\n$ ./chao\nChao ban",
+      "khac": {
+        "vi": "IDE gộp biên dịch và chạy vào một phím. gcc -Wall cho thấy cảnh báo mà IDE hay giấu, chính là chỗ lỗi con trỏ lộ ra.",
+        "en": "The IDE merges build and run into one key. gcc -Wall shows warnings the IDE often hides, which is where pointer bugs appear."
+      },
+      "diLam": {
+        "vi": "Mã nhúng được dựng bằng lệnh trên máy CI; IDE dùng để viết và nạp thử lên bo.",
+        "en": "Embedded code is built by command on CI; the IDE is for writing and flashing test boards."
+      }
+    },
+    {
+      "id": "tool-17-1",
+      "ma": "so-do-thiet-ke",
+      "ten": {
+        "vi": "Vẽ sơ đồ và giao diện: draw.io, StarUML, Figma",
+        "en": "Diagrams and interfaces: draw.io, StarUML, Figma"
+      },
+      "ngan": {
+        "vi": "Sơ đồ và thiết kế",
+        "en": "Diagrams and design"
+      },
+      "congCu": [
+        "drawio",
+        "staruml",
+        "visual-paradigm",
+        "figma"
+      ],
+      "viec": {
+        "vi": "Vẽ sơ đồ luồng đăng nhập có ba bước.",
+        "en": "Draw a three-step login flow."
+      },
+      "ungDung": "draw.io",
+      "buoc": [
+        {
+          "vi": "Mở app.diagrams.net, chọn Blank Diagram.",
+          "en": "Open app.diagrams.net and choose Blank Diagram."
+        },
+        {
+          "vi": "Kéo ba hình chữ nhật từ cột trái, gõ tên từng bước.",
+          "en": "Drag three rectangles from the left and name each step."
+        },
+        {
+          "vi": "Rê chuột vào cạnh hình, kéo mũi tên sang hình sau.",
+          "en": "Hover an edge and drag an arrow to the next shape."
+        }
+      ],
+      "phien": "flowchart LR\n  A[Nhap email] --> B[Kiem mat khau]\n  B --> C[Vao trang chu]",
+      "ngon": "markdown",
+      "khac": {
+        "vi": "Kéo thả cho hình đẹp và đúng ký hiệu UML của trường. Sơ đồ viết bằng chữ (Mermaid) nằm chung với mã, sửa một dòng là xong.",
+        "en": "Dragging gives neat pictures and the exact UML symbols school wants. Text diagrams (Mermaid) live next to the code; one edited line updates them."
+      },
+      "diLam": {
+        "vi": "Sơ đồ trong tài liệu kỹ thuật ngày càng hay viết bằng chữ để duyệt chung với mã; sơ đồ trình bày thì vẽ bằng draw.io hoặc Figma.",
+        "en": "Diagrams in technical docs are often written as text so they are reviewed with the code; presentation diagrams are drawn in draw.io or Figma."
+      }
+    },
+    {
+      "id": "tool-18-1",
+      "ma": "di-dong",
+      "ten": {
+        "vi": "Ứng dụng di động: Expo Go, Android Studio, Xcode",
+        "en": "Mobile apps: Expo Go, Android Studio, Xcode"
+      },
+      "ngan": {
+        "vi": "Di động",
+        "en": "Mobile"
+      },
+      "congCu": [
+        "expo-go",
+        "android-studio",
+        "xcode"
+      ],
+      "viec": {
+        "vi": "Chạy một app mới trên điện thoại thật hoặc máy ảo.",
+        "en": "Run a new app on a real phone or an emulator."
+      },
+      "ungDung": "Android Studio",
+      "buoc": [
+        {
+          "vi": "Mở Device Manager, bấm dấu + để tạo máy ảo Pixel.",
+          "en": "Open Device Manager and press + to create a Pixel device."
+        },
+        {
+          "vi": "Bấm tam giác để bật máy ảo.",
+          "en": "Press the triangle to start it."
+        },
+        {
+          "vi": "Trong terminal của dự án bấm phím a: app tự cài vào máy ảo.",
+          "en": "In the project terminal press the a key: the app installs on the emulator."
+        }
+      ],
+      "phien": "$ npx create-expo-app@latest app-dau-tien\n$ cd app-dau-tien\n$ npx expo start",
+      "khac": {
+        "vi": "Expo Go trên điện thoại thật nhẹ máy nhất, chỉ cần quét mã. Máy ảo cần cho nhiều cỡ màn hình và khi không có máy thật.",
+        "en": "Expo Go on a real phone is the lightest: just scan. An emulator helps with many screen sizes or when you have no phone."
+      },
+      "diLam": {
+        "vi": "Bản phát hành được dựng bằng lệnh trên máy CI, rồi thử trên nhiều máy thật trước khi lên cửa hàng.",
+        "en": "Releases are built by command on CI and tested on several real phones before the store."
+      }
+    }
+  ]
+}

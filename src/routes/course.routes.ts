@@ -9,6 +9,7 @@ import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
+import { capNeuDu } from '../services/chungNhan/dichVu.js';
 import { batDauQuiz, duocXemDapAnTheoBai, nopQuiz } from '../services/course/nopQuiz.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
 import { docSlideHoi } from '../services/courseTutor.context.js';
@@ -34,6 +35,7 @@ import { dongBoTheoBai } from '../services/course/xemTruoc/index.js';
 import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
+import { BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
@@ -411,7 +413,7 @@ async function syncCourseStats(courseId: number) {
     include: { lessons: true },
   });
 
-  const totalLessons = sections.reduce((sum, section) => sum + section.lessons.length, 0);
+  const totalLessons = sections.reduce((sum, section) => sum + section.lessons.filter((l) => !laBaiKhongTinh(l.lessonType)).length, 0);
   const totalDurationSeconds = (await tongThoiLuongTheoKhoa([courseId])).get(courseId)?.giay ?? 0;
 
   await prisma.course.update({
@@ -963,7 +965,7 @@ router.get('/chuong-trinh', optionalAuth, async (req, res: Response<ApiResponse>
     if (req.userId && ds.length > 0) {
       const rows = await prisma.enrollment.findMany({
         where: { userId: req.userId, courseId: { in: ds.map((c) => c.id) } },
-        select: { courseId: true, _count: { select: { lessonProgress: { where: { isCompleted: true } } } } },
+        select: { courseId: true, _count: { select: { lessonProgress: { where: { isCompleted: true, lesson: BAI_TINH_TIEN_DO } } } } },
       });
       for (const r of rows) ghiDanh.set(r.courseId, { soBaiXong: r._count.lessonProgress });
     }
@@ -1049,19 +1051,19 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
             courseCode: true,
             semester: { select: { name: true } },
             sections: {
-              select: { lessons: { where: { isPublished: true }, select: { id: true, title: true, slug: true } } },
+              select: { lessons: { where: { isPublished: true }, select: { id: true, title: true, slug: true, lessonType: true } } },
             },
           },
         },
-        lessonProgress: { select: { lessonId: true, isCompleted: true, updatedAt: true, lastPositionSeconds: true } },
+        lessonProgress: { select: { lessonId: true, isCompleted: true, lesson: { select: { lessonType: true } }, updatedAt: true, lastPositionSeconds: true } },
         certificate: { select: { id: true, certificateNumber: true } },
       },
       orderBy: { enrolledAt: 'desc' },
     });
 
     const serializedEnrollments = enrollments.map((enrollment) => {
-      const totalLessons = enrollment.course.sections.reduce((sum, section) => sum + section.lessons.length, 0);
-      const completedLessons = enrollment.lessonProgress.filter((item) => item.isCompleted).length;
+      const totalLessons = enrollment.course.sections.reduce((sum, section) => sum + section.lessons.filter((l) => !laBaiKhongTinh(l.lessonType)).length, 0);
+      const completedLessons = enrollment.lessonProgress.filter((item) => item.isCompleted && !laBaiKhongTinh(item.lesson.lessonType)).length;
       const progressPercent = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
       const lastProgress = [...enrollment.lessonProgress]
         .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())[0];
@@ -2280,6 +2282,11 @@ router.post('/:id/enroll', authenticate, async (req, res: Response<ApiResponse>,
   } catch (error) { next(error); }
 });
 
+/** Cấp chứng nhận nếu đã đủ; hỏng thì chỉ ghi log. */
+async function capTo(req: Request, courseId: number): Promise<string | null> {
+  try { return await capNeuDu(req.userId!, courseId, req.cookies?.locale === 'en' ? 'en' : 'vi'); } catch (e) { logger.warn('chứng nhận: cấp tờ hỏng', { courseId, userId: req.userId, error: (e as Error).message }); return null; }
+}
+
 router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const courseId = parseInt(req.params.id);
@@ -2347,12 +2354,13 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
     });
 
     const courseLessons = await prisma.lesson.count({
-      where: { section: { courseId } },
+      where: { section: { courseId }, ...BAI_TINH_TIEN_DO },
     });
     const completedCount = await prisma.lessonProgress.count({
       where: {
         enrollmentId: enrollment.id,
         isCompleted: true,
+        lesson: BAI_TINH_TIEN_DO,
       },
     });
 
@@ -2368,39 +2376,9 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
       },
     });
 
-    // Issue a certificate the moment the student reaches 100%. Idempotent:
-    // one certificate per (user, course). We swallow a unique-constraint
-    // race (two lessons finishing near-simultaneously) so it never 500s.
-    let certificateNumber: string | undefined;
-    if (isCourseComplete) {
-      const existingCert = await prisma.certificate.findUnique({
-        where: { userId_courseId: { userId: req.userId!, courseId } },
-        select: { certificateNumber: true },
-      });
-      if (existingCert) {
-        certificateNumber = existingCert.certificateNumber;
-      } else {
-        certificateNumber = `CUONGTHAI-${new Date().getFullYear()}-${randomBytes(5).toString('hex').toUpperCase()}`;
-        try {
-          await prisma.certificate.create({
-            data: {
-              userId: req.userId!,
-              courseId,
-              enrollmentId: enrollment.id,
-              certificateNumber,
-              issuedAt: new Date(),
-            },
-          });
-        } catch {
-          // Lost a race — read back whatever landed.
-          const c = await prisma.certificate.findUnique({
-            where: { userId_courseId: { userId: req.userId!, courseId } },
-            select: { certificateNumber: true },
-          });
-          certificateNumber = c?.certificateNumber;
-        }
-      }
-    }
+    // Chứng nhận: máy chủ tự tính lại đủ điều kiện (đủ bài VÀ quiz từng chương từ 80%), không tin "đã xong" ở lời gọi này.
+    // Lỗi khi cấp không được làm hỏng việc lưu tiến độ; lần đánh dấu hoặc lần nộp quiz sau sẽ cấp lại.
+    const certificateNumber = isCompleted ? (await capTo(req, courseId)) ?? undefined : undefined;
 
     res.json({ success: true, data: { ...progress, isCourseComplete, certificateNumber } });
   } catch (error) { next(error); }
@@ -3268,7 +3246,10 @@ router.post('/lessons/:id(\\d+)/quiz/start', authenticate, gioiHanQuiz, async (r
 router.post('/lessons/:id(\\d+)/quiz/submit', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
   try {
     await chanBaiKhongQuyen(req.userId, Number(req.params.id));
-    res.json({ success: true, data: await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers) });
+    const kq = await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers);
+    // Quiz có thể là phần cuối cùng còn thiếu của chứng nhận.
+    const bai = await prisma.lesson.findUnique({ where: { id: Number(req.params.id) }, select: { section: { select: { courseId: true } } } });
+    res.json({ success: true, data: { ...kq, certificateNumber: (bai && await capTo(req, bai.section.courseId)) ?? undefined } });
   } catch (e) { next(e); }
 });
 

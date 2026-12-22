@@ -47,7 +47,7 @@ describe('GET /courses/chuong-trinh (HTTP + DB thật)', { skip: !RUN }, () => {
     const a = await mk('k2-a', { loTrinhKy: 2, loTrinhThuTu: 1 });
     await mk('moi', {});
     await mk('nhap', { loTrinhKy: 2, loTrinhThuTu: 3, isPublished: false, status: 'DRAFT' });
-    const sem = await prisma.semester.create({ data: { name: `${tag} sem`, code: tag.slice(0, 20), ordinal: 99 } });
+    const sem = await prisma.semester.create({ data: { name: `${tag} sem`, code: tag.slice(0, 20), ordinal: 100_000 + Math.floor(Math.random() * 1e9) } });
     semesterId = sem.id;
     await mk('academy', { loTrinhKy: 2, loTrinhThuTu: 4, semesterId: sem.id });
 

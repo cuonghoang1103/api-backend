@@ -1010,7 +1010,7 @@ ${giai('Xem lời giải (hãy tự làm trước!)', `<p>Các tệp đổi so v
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ13 = [
   Q('ThongKeService.baoCao() calls this.theoPhong(code), which has @Cacheable. Called twice with three codes, how many real queries run?|||ThongKeService.baoCao() gọi this.theoPhong(code) có @Cacheable. Gọi hai lần với ba mã, có bao nhiêu truy vấn thật?', [
     '3: the second call hits the cache|||3: lần hai trúng cache',

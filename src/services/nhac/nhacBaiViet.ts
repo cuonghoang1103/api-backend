@@ -8,7 +8,8 @@
 import { prisma } from '../../config/database.js';
 import { config } from '../../config/env.js';
 import { getStorageProvider } from '../../storage/StorageProvider.js';
-import { quyenNhac } from '../musicAccess.service.js';
+import { quyenNhac, type NguoiNghe } from '../musicAccess.service.js';
+import { CHON_QUYEN, duocNgheTep, maCuaBai, type DongQuyen } from './cachNghe.js';
 import { maYouTube } from './nguonPhat.js';
 import { taoVe } from './veNghe.js';
 
@@ -38,8 +39,8 @@ export function linkSong(songId: number, userId: number | null): string {
   return `${config.publicBaseUrl.replace(/\/+$/, '')}/api/v1/songs/${songId}/phat?ve=${taoVe(userId, `s${songId}`)}`;
 }
 
-/** Song nào trong lô là bài CHÉP TỪ thư viện trang nhạc (so link/khoá R2 hoặc mã YouTube). */
-export async function songThuocThuVien(ds: DongSong[]): Promise<Set<number>> {
+/** Song nào trong lô là bài CHÉP TỪ thư viện trang nhạc (so link/khoá R2) ⇒ id song → dòng quyền của bài gốc. */
+export async function songThuocThuVien(ds: DongSong[]): Promise<Map<number, DongQuyen>> {
   const kho = getStorageProvider();
   const theoKhoa = new Map<string, number[]>();
   const them = (k: string, id: number) => { const m = theoKhoa.get(k); if (m) m.push(id); else theoKhoa.set(k, [id]); };
@@ -49,21 +50,26 @@ export async function songThuocThuVien(ds: DongSong[]): Promise<Set<number>> {
     const k = kho.keyFromUrl(s.audioUrl);
     if (k) them(k, s.id);
   }
-  if (!theoKhoa.size) return new Set();
+  if (!theoKhoa.size) return new Map();
   const khoa = [...theoKhoa.keys()];
   const bai = await prisma.musicTrack.findMany({
     where: { OR: [{ localPath: { in: khoa } }, { audioUrl: { in: khoa } }] },
-    select: { localPath: true, audioUrl: true },
+    select: CHON_QUYEN,
   });
-  const ra = new Set<number>();
-  for (const b of bai) for (const k of [b.localPath, b.audioUrl]) if (k) for (const id of theoKhoa.get(k) ?? []) ra.add(id);
+  const ra = new Map<number, DongQuyen>();
+  for (const b of bai) for (const k of [b.localPath, b.audioUrl]) if (k) for (const id of theoKhoa.get(k) ?? []) ra.set(id, b);
   return ra;
 }
 
-const moMot = (s: DongSong, userId: number | null): NhacBaiViet => ({
-  id: s.id, title: s.title, artist: s.artist, coverImage: s.coverImage ?? null,
-  audioUrl: !s.audioUrl ? null : maYouTube(s.audioUrl) ? s.audioUrl : linkSong(s.id, userId),
-  durationSeconds: s.durationSec ?? null,
+const linkMo = (s: DongSong, goc: DongQuyen | undefined, nguoi: NguoiNghe | null, userId: number | null): string | null => {
+  if (!s.audioUrl) return null;
+  if (maYouTube(s.audioUrl)) return s.audioUrl;
+  // Bài của người khác: chỉ quản trị nghe tệp; còn lại nhận link YouTube để mở (không phát nền trong bài viết được).
+  if (goc && nguoi && !duocNgheTep(goc, nguoi)) { const ma = maCuaBai(goc); return ma ? `https://www.youtube.com/watch?v=${ma}` : null; }
+  return linkSong(s.id, userId);
+};
+const moMot = (s: DongSong, link: string | null): NhacBaiViet => ({
+  id: s.id, title: s.title, artist: s.artist, coverImage: s.coverImage ?? null, audioUrl: link, durationSeconds: s.durationSec ?? null,
 });
 
 /** Mở khoá nhạc trong một lô bài viết ĐÃ serialize (sửa tại chỗ, trả lại chính nó). */
@@ -71,10 +77,10 @@ export async function moKhoaNhac<T>(bai: T[], userId: number | null | undefined)
   const cho = (bai as Array<{ musicTrack?: NhacBaiViet | null }>).filter((b) => b?.musicTrack && goc.has(b.musicTrack));
   if (!cho.length) return bai;
   const thuVien = await songThuocThuVien(cho.map((b) => goc.get(b.musicTrack!)!));
-  const duoc = thuVien.size > 0 && (await quyenNhac(userId)).duoc;
+  const nguoi = thuVien.size ? await quyenNhac(userId) : null;
   for (const b of cho) {
     const s = goc.get(b.musicTrack!)!;
-    if (!thuVien.has(s.id) || duoc) b.musicTrack = moMot(s, userId ?? null);
+    if (!thuVien.has(s.id) || nguoi?.duoc) b.musicTrack = moMot(s, linkMo(s, thuVien.get(s.id), nguoi, userId ?? null));
   }
   return bai;
 }
@@ -85,6 +91,6 @@ export async function moKhoaNhacMot<T>(bai: T, userId: number | null | undefined
 /** Danh sách/kết quả của `/songs`: bỏ bài thư viện nếu người gọi không được nghe, còn lại ký link. */
 export async function locSongs<T extends DongSong>(ds: T[], userId: number | null): Promise<T[]> {
   const thuVien = await songThuocThuVien(ds);
-  const duoc = thuVien.size === 0 || (await quyenNhac(userId)).duoc;
-  return ds.filter((s) => duoc || !thuVien.has(s.id)).map((s) => ({ ...s, audioUrl: moMot(s, userId).audioUrl }));
+  const nguoi = thuVien.size ? await quyenNhac(userId) : null;
+  return ds.filter((s) => !thuVien.has(s.id) || nguoi?.duoc).map((s) => ({ ...s, audioUrl: linkMo(s, thuVien.get(s.id), nguoi, userId) }));
 }

@@ -1,0 +1,107 @@
+{
+  "khoa": "devsecops",
+  "ngayKiem": "2026-12-23",
+  "sau": "dso-0-9-bat-dau-hoc-xong",
+  "caiDat": "dso-0-1-lab",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 13
+    },
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 28
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 49
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 18
+    },
+    {
+      "id": "jenkins",
+      "muc": "ngay",
+      "soBai": 40
+    },
+    {
+      "id": "openssl",
+      "muc": "ngay",
+      "soBai": 8
+    },
+    {
+      "id": "zap",
+      "muc": "ngay",
+      "soBai": 15
+    },
+    {
+      "id": "gh",
+      "muc": "toi",
+      "bai": "dso-2-1-neu-da-hoc",
+      "soBai": 10
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "17",
+      "bai": "dso-6-2-moi-truong",
+      "soBai": 7
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "phienBan": "7.4",
+      "bai": "dso-2-5-lo-roi",
+      "soBai": 3
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "dso-5-4-dockerfile",
+      "soBai": 8
+    },
+    {
+      "id": "terraform",
+      "muc": "toi",
+      "bai": "dso-5-3-iac",
+      "soBai": 3
+    },
+    {
+      "id": "kubectl",
+      "muc": "toi",
+      "bai": "dso-7-5-kiem-khi-deploy",
+      "soBai": 1
+    },
+    {
+      "id": "helm",
+      "muc": "toi",
+      "bai": "dso-5-3-iac",
+      "soBai": 1
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "dso-3-4-java",
+      "soBai": 3
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1",
+    "tool-15-1",
+    "tool-8-1",
+    "tool-7-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

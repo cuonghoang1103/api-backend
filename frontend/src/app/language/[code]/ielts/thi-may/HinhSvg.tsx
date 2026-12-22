@@ -2,12 +2,15 @@
 
 /** Vẽ sơ đồ/bản đồ của đề (kiểu `Hinh`) và biểu đồ Writing Task 1 bằng SVG thuần — sắc nét ở mọi cỡ, không thư viện. */
 import type { BieuDo, Hinh } from './de/types';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 
 export function HinhSvg({ hinh, nhan }: { hinh: Hinh; nhan?: string }) {
+  const tx = CHU[useTranslation().locale];
   return (
     <figure style={{ margin: 0 }}>
-      <svg viewBox={`0 0 ${hinh.w} ${hinh.h}`} role="img" aria-label={nhan ?? hinh.chuThich ?? 'Hình'} style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif' }}>
+      <svg viewBox={`0 0 ${hinh.w} ${hinh.h}`} role="img" aria-label={nhan ?? hinh.chuThich ?? tx.hinh} style={{ fontFamily: 'ui-sans-serif, system-ui, sans-serif' }}>
         <defs>
           <marker id="mui-ten" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />

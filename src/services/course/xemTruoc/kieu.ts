@@ -66,9 +66,11 @@ export interface BaiSoan {
   moPhong?: Phan;
   lenh?: Phan;
   cauHoi3?: CauHoiBai[];
+  /** Bản tiếng Anh: chữ do chương trình của bài in ra bằng tiếng Việt đã được dịch — dòng dịch ⇒ dòng gốc (chỉ bộ kiểm đọc). */
+  dichTu?: Record<string, string>;
 }
 export interface TepSoan { khoa: string; bai: Record<string, { trangThai: 'nhap' | 'da-soat'; vi?: BaiSoan; en?: BaiSoan }> }
 
-export const COT_SOAN = ['cauHoi', 'namDuoc', 'khaiNiem', 'thucHanh', 'nguon', 'chuyenThat', 'lienTuong', 'noiLienTuong', 'moXe', 'moPhong', 'lenh', 'cauHoi3'] as const satisfies readonly (keyof BaiSoan)[];
+export const COT_SOAN = ['cauHoi', 'namDuoc', 'khaiNiem', 'thucHanh', 'nguon', 'chuyenThat', 'lienTuong', 'noiLienTuong', 'moXe', 'moPhong', 'lenh', 'cauHoi3'] as const satisfies readonly Exclude<keyof BaiSoan, 'dichTu'>[];
 /** Cột bộ rút ghi; có tên trong `soanTay` thì bỏ qua. */
 export const COT_RUT = ['cauHoi', 'lienTuong', 'namDuoc', 'khaiNiem', 'thucHanh', 'nguon', 'chuyenThat', 'lenh', 'moXe', 'cauHoi3'] as const;

@@ -16,6 +16,9 @@ import {
 } from './types';
 import { STAGE_META, StageRenderer } from './stages';
 import { KanaResults } from './KanaResults';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export function KanaSession({
   groups,
@@ -28,6 +31,8 @@ export function KanaSession({
   onExit: () => void;
   reduced: boolean;
 }) {
+  const tx = useChu(CHU_CHU_CAI);
+  const nt = useTieng();
   const selectedGroups = useMemo(
     () => groups.filter((g) => settings.groupIds.includes(g.id)),
     [groups, settings.groupIds],
@@ -79,14 +84,12 @@ export function KanaSession({
   if (total === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-[var(--border-color)] py-12 text-center">
-        <p className="text-text-secondary">Không tạo được câu hỏi từ lựa chọn hiện tại.</p>
+        <p className="text-text-secondary">{tx.loiTaoCau}</p>
         <button
           type="button"
           onClick={onExit}
-          className="mt-3 rounded-xl bg-neon-violet px-4 py-2 text-sm font-semibold text-white"
-        >
-          Quay lại cài đặt
-        </button>
+          className="mt-3 rounded-xl bg-ao-nhan px-4 py-2 text-sm font-semibold text-ao-tren"
+        >{tx.veCaiDat}</button>
       </div>
     );
   }
@@ -108,38 +111,37 @@ export function KanaSession({
   // What's being practiced — so Hiragana vs Katakana is never ambiguous.
   const groupLabel =
     selectedGroups.length <= 2
-      ? selectedGroups.map((g) => g.name).join(' · ')
-      : `${selectedGroups[0].name} +${selectedGroups.length - 1} nhóm khác`;
+      ? selectedGroups.map((g) => tenNoiDung(g.name, nt)).join(' · ')
+      : tx.nhomKhac(tenNoiDung(selectedGroups[0].name, nt), selectedGroups.length - 1);
 
   return (
     <div className="mx-auto max-w-lg">
       {/* Header: groups + progress + score + exit */}
       <div className="mb-4">
-        <p className="mb-2 truncate text-center text-xs font-medium text-text-muted" title={selectedGroups.map((g) => g.name).join(', ')}>
-          Đang luyện: <span className="font-semibold text-text-secondary">{groupLabel}</span>
+        <p className="mb-2 truncate text-center text-xs font-medium text-text-muted" title={selectedGroups.map((g) => tenNoiDung(g.name, nt)).join(', ')}>{tx.dangLuyen}{' '}<span className="font-semibold text-text-secondary">{groupLabel}</span>
         </p>
         <div className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1 text-xs font-semibold text-text-secondary ring-1 ring-[var(--border-color)]">
-            <StageIcon size={13} className="text-neon-violet" />
-            {meta.name}
+            <StageIcon size={13} className="text-ao-nhan" />
+            {tx[meta.name]}
           </span>
           <span className="text-sm font-semibold text-text-secondary">
             {index + 1} / {total}
           </span>
           <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-neon-green">
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-dung">
               <Check size={14} /> {score}
             </span>
             <button
               type="button"
               onClick={() => {
-                if (window.confirm('Thoát bài luyện? Kết quả hiện tại sẽ không được lưu.')) {
-                  toast.info('Đã thoát bài luyện');
+                if (window.confirm(tx.hoiThoat)) {
+                  toast.info(tx.daThoat);
                   onExit();
                 }
               }}
-              aria-label="Thoát"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition hover:bg-neon-red/15 hover:text-neon-red"
+              aria-label={tx.thoat}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition hover:bg-ao-sai/15 hover:text-ao-sai"
             >
               <LogOut size={16} />
             </button>
@@ -147,7 +149,7 @@ export function KanaSession({
         </div>
         <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-[var(--bg-surface)]">
           <motion.div
-            className="h-full rounded-full bg-neon-violet"
+            className="h-full rounded-full bg-ao-nhan"
             initial={false}
             animate={{ width: `${progress}%` }}
             transition={{ duration: reduced ? 0 : 0.25, ease: 'easeOut' }}

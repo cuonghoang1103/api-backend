@@ -13,15 +13,17 @@ import { Inline } from './Blocks';
 import { mucHocTiep, type NhomDaXep } from './nhomHoc';
 import type { Lesson } from './types';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
 
 export function NutHocTiep({ nhom, done, onOpen, gon }: { nhom: NhomDaXep[]; done: string[]; onOpen: (l: Lesson) => void; gon?: boolean }) {
+  const cx = useChu();
   const tiep = mucHocTiep(nhom, done, isReady);
-  if (!tiep) return <div className={s.nhXongHet}><Check size={14} strokeWidth={3} /> Đã xong mọi mục của bài này</div>;
+  if (!tiep) return <div className={s.nhXongHet}><Check size={14} strokeWidth={3} /> {cx.xongMoiMuc}</div>;
   return (
     <button type="button" className={`${s.nhHocTiep} ${gon ? s.nhHocTiepGon : ''}`} onClick={() => onOpen(tiep.lesson)}>
       <PlayCircle size={gon ? 18 : 20} className={s.nhHocTiepIcon} aria-hidden />
       <span className="min-w-0">
-        <span className={s.nhHocTiepNhan}>Học tiếp · <span className={s.emo} aria-hidden>{tiep.nhom.bieuTuong} </span>{tiep.nhom.ten}</span>
+        <span className={s.nhHocTiepNhan}>{cx.hocTiep} · <span className={s.emo} aria-hidden>{tiep.nhom.bieuTuong} </span>{tiep.nhom.ten}</span>
         <span className={s.nhHocTiepTen}><Inline text={tiep.lesson.title} /></span>
       </span>
     </button>
@@ -39,6 +41,7 @@ export function NhomHocList({ nhom, done, moKey, mo, setMo, activeId, renderItem
   activeId?: string;
   renderItem: (l: Lesson, so: number) => ReactNode;
 }) {
+  const cx = useChu();
   const xong = new Set(done);
   const hienTai = mucHocTiep(nhom, done, isReady)?.nhom.id;
   return (
@@ -56,8 +59,8 @@ export function NhomHocList({ nhom, done, moKey, mo, setMo, activeId, renderItem
               <span className={s.nhChu}>
                 <span className={s.nhTen}><span className={s.emo} aria-hidden>{g.nhom.bieuTuong} </span>{g.nhom.ten}</span>
                 <span className={s.nhDem}>
-                  {g.lessons.length} mục · {daXong}/{coBai.length} xong
-                  {g.nhom.id === hienTai && <em className={s.nhDangHoc}>đang học</em>}
+                  {cx.mucXong(g.lessons.length, daXong, coBai.length)}
+                  {g.nhom.id === hienTai && <em className={s.nhDangHoc}>{cx.dangHocThuong}</em>}
                 </span>
               </span>
               {moN ? <ChevronDown size={16} className={s.nhMui} aria-hidden /> : <ChevronRight size={16} className={s.nhMui} aria-hidden />}

@@ -1345,7 +1345,7 @@ ${MA165_GIAI_SV}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ16 = [
   Q('Default pool of 10, an endpoint that holds a connection for 200 ms, 100 users. What did k6 show?|||Pool mặc định 10, một endpoint giữ kết nối 200 ms, 100 người dùng. k6 cho thấy gì?', [
     'About 500 req/s: more users, more throughput|||Khoảng 500 request/giây: nhiều người hơn thì thông lượng cao hơn',

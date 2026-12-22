@@ -1740,7 +1740,7 @@ ${tl('https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-scenarios.htm
 `;
 
 /* ═════ 3.8 — Kiểm tra + export ═════ */
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ3 = [
   Q('How many usable IPv4 addresses does a /24 subnet give you on AWS?|||Subnet /24 trên AWS cho bạn bao nhiêu địa chỉ IPv4 dùng được?', [
     '256|||256',

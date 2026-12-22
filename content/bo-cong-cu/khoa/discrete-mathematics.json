@@ -1,0 +1,17 @@
+{
+  "khoa": "discrete-mathematics",
+  "ma": "MAD101",
+  "ngayKiem": "2026-12-23",
+  "sau": "mad101-d0-5-bat-dau-tai-day",
+  "congCu": [
+    {
+      "id": "python",
+      "muc": "toi",
+      "bai": "mad101-d1-5-vi-tu-luong-tu",
+      "soBai": 9
+    }
+  ],
+  "nhomVideo": [
+    "tool-14-1"
+  ]
+}

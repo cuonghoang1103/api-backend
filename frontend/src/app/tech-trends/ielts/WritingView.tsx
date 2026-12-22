@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import type { StageBundle } from './data/bundles';
 import FigureView from './FigureView';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 function countWords(s: string): number {
   const t = s.trim();
@@ -25,6 +27,7 @@ function countWords(s: string): number {
 }
 
 export default function WritingView({ d }: { d: StageBundle }) {
+  const tx = CHU[useTranslation().locale];
   const WRITINGS = d.writings;
   const [id, setId] = useState(WRITINGS[0].id);
   const [showSample, setShowSample] = useState(false);
@@ -57,9 +60,7 @@ export default function WritingView({ d }: { d: StageBundle }) {
                 : 'bg-[var(--bg-surface-hover)] border-[var(--border-light)] text-text-secondary hover:text-text-primary'
             }`}
           >
-            <span className="text-[10px] font-bold text-tone-sky mr-1.5">{w.task}</span>
-            Đề {i + 1}
-          </button>
+            <span className="text-[10px] font-bold text-tone-sky mr-1.5">{w.task}</span>{tx.deSo(i + 1)}</button>
         ))}
       </div>
 
@@ -67,8 +68,8 @@ export default function WritingView({ d }: { d: StageBundle }) {
       <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5 mb-4">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-tone-sky">{task.task}</span>
-          <span className="text-xs text-text-muted">Tối thiểu {task.minWords} từ</span>
-          <span className="text-xs text-text-muted">· {task.minutes} phút</span>
+          <span className="text-xs text-text-muted">{tx.toiThieu(task.minWords)}</span>
+          <span className="text-xs text-text-muted">{tx.phutSau(task.minutes)}</span>
         </div>
         <h3 className="text-xl font-bold text-text-primary mt-2">{task.title}</h3>
 
@@ -90,9 +91,7 @@ export default function WritingView({ d }: { d: StageBundle }) {
           {/* Dàn ý */}
           <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-text-primary mb-3">
-              <ListOrdered className="w-4 h-4 text-tone-sky" />
-              Dàn ý — viết theo đúng thứ tự này
-            </p>
+              <ListOrdered className="w-4 h-4 text-tone-sky" />{tx.danY}</p>
             <div className="space-y-2">
               {task.outline.map((o, i) => (
                 <div key={i} className="flex gap-3 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
@@ -108,9 +107,7 @@ export default function WritingView({ d }: { d: StageBundle }) {
           {/* Cụm từ */}
           <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-text-primary mb-3">
-              <Quote className="w-4 h-4 text-tone-violet" />
-              Cụm từ dùng được ngay
-            </p>
+              <Quote className="w-4 h-4 text-tone-violet" />{tx.cumTu}</p>
             <div className="space-y-1.5">
               {task.phrases.map((p, i) => (
                 <div key={i} className="rounded-lg bg-[var(--bg-surface-hover)] px-3 py-2">
@@ -125,20 +122,16 @@ export default function WritingView({ d }: { d: StageBundle }) {
           <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-2">
               <p className="flex items-center gap-2 text-sm font-semibold text-text-primary">
-                <PenLine className="w-4 h-4 text-tone-emerald" />
-                Viết nháp tại đây
-              </p>
+                <PenLine className="w-4 h-4 text-tone-emerald" />{tx.vietNhap}</p>
               <div className="flex items-center gap-2">
                 <span className={`text-xs px-2 py-1 rounded-lg ${
                   enough ? 'bg-emerald-500/20 text-tone-emerald' : 'bg-[var(--bg-surface-hover)] text-text-secondary'
-                }`}>
-                  {words}/{task.minWords} từ
-                </span>
+                }`}>{tx.demTu(words, task.minWords)}</span>
                 {draft && (
                   <button
                     type="button"
                     onClick={() => setDraft('')}
-                    aria-label="Xoá nháp"
+                    aria-label={tx.xoaNhap}
                     className="p-1.5 rounded-lg text-text-muted hover:text-tone-rose transition-colors"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -153,10 +146,7 @@ export default function WritingView({ d }: { d: StageBundle }) {
               placeholder="Write your essay here, then open the model answer to compare…"
               className="w-full rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] px-3 py-2.5 text-sm text-text-primary placeholder:text-text-muted outline-none focus:border-emerald-400/50 leading-relaxed resize-y"
             />
-            <p className="text-xs text-text-muted mt-2 leading-relaxed">
-              Nháp này chỉ nằm trong trình duyệt và mất khi tải lại trang — chép ra chỗ khác nếu muốn giữ.
-              Viết xong nhớ soát theo bảng 8 điểm ở bài 39 (tab Bài học).
-            </p>
+            <p className="text-xs text-text-muted mt-2 leading-relaxed">{tx.nhapMo}</p>
           </div>
         </div>
 
@@ -165,30 +155,25 @@ export default function WritingView({ d }: { d: StageBundle }) {
           <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.05] p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2 mb-3">
               <p className="flex items-center gap-2 text-sm font-semibold text-tone-emerald">
-                <FileText className="w-4 h-4" />
-                Bài mẫu — {task.sample.band}
-              </p>
+                <FileText className="w-4 h-4" />{tx.baiMau(task.sample.band)}</p>
               <button
                 type="button"
                 onClick={() => setShowSample((v) => !v)}
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-secondary hover:text-text-primary transition-colors"
               >
                 {showSample ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                {showSample ? 'Ẩn' : 'Hiện bài mẫu'}
+                {showSample ? tx.an : tx.hienMau}
               </button>
             </div>
             {showSample ? (
               <>
                 <p className="text-text-primary text-sm leading-relaxed whitespace-pre-line">{task.sample.text}</p>
                 <p className="mt-3 pt-3 border-t border-emerald-500/20 text-tone-emerald text-xs leading-relaxed">
-                  <b>Vì sao bài này đạt:</b> {task.sample.note}
+                  <b>{tx.viSaoDat}</b> {task.sample.note}
                 </p>
               </>
             ) : (
-              <p className="text-sm text-text-secondary leading-relaxed">
-                Hãy TỰ VIẾT trước rồi mới mở. Đọc bài mẫu trước thì bạn sẽ chép ý của nó và tưởng mình viết
-                được — đây là cách nhanh nhất để mắc kẹt ở band 5.
-              </p>
+              <p className="text-sm text-text-secondary leading-relaxed">{tx.tuVietTruoc}</p>
             )}
           </div>
 
@@ -196,15 +181,11 @@ export default function WritingView({ d }: { d: StageBundle }) {
           {task.weakSample && (
             <div className="rounded-2xl border border-rose-500/25 bg-rose-500/[0.05] p-4 sm:p-5">
               <p className="flex items-center gap-2 text-sm font-semibold text-tone-rose mb-3">
-                <AlertTriangle className="w-4 h-4" />
-                Bài mẫu KÉM — {task.weakSample.band}
-              </p>
+                <AlertTriangle className="w-4 h-4" />{tx.mauKem(task.weakSample.band)}</p>
               <p className="text-text-secondary text-sm leading-relaxed whitespace-pre-line italic">
                 {task.weakSample.text}
               </p>
-              <p className="mt-3 pt-3 border-t border-rose-500/20 text-xs text-tone-rose font-semibold mb-2">
-                Bài này hỏng ở đâu:
-              </p>
+              <p className="mt-3 pt-3 border-t border-rose-500/20 text-xs text-tone-rose font-semibold mb-2">{tx.hongDau}</p>
               <ul className="space-y-1.5">
                 {task.weakSample.problems.map((p, i) => (
                   <li key={i} className="text-text-secondary text-xs leading-relaxed flex gap-2">
@@ -219,18 +200,16 @@ export default function WritingView({ d }: { d: StageBundle }) {
           {/* Lỗi hay mắc */}
           <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-text-primary mb-3">
-              <AlertTriangle className="w-4 h-4 text-tone-amber" />
-              Lỗi người Việt hay mắc ở đúng đề này
-            </p>
+              <AlertTriangle className="w-4 h-4 text-tone-amber" />{tx.loiHayMacDe}</p>
             <div className="space-y-3">
               {task.mistakes.map((m, i) => (
                 <div key={i} className="rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
                   <p className="text-sm text-tone-rose">
-                    <span className="text-tone-rose font-mono text-xs mr-1.5">SAI</span>
+                    <span className="text-tone-rose font-mono text-xs mr-1.5">{tx.saiHoa}</span>
                     {m.wrong}
                   </p>
                   <p className="text-sm text-tone-emerald mt-1">
-                    <span className="text-tone-emerald font-mono text-xs mr-1.5">ĐÚNG</span>
+                    <span className="text-tone-emerald font-mono text-xs mr-1.5">{tx.dungHoa}</span>
                     {m.right}
                   </p>
                   <p className="text-xs text-text-secondary mt-2 leading-relaxed">{m.why}</p>

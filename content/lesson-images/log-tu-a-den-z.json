@@ -1,0 +1,1698 @@
+{
+ "log-15-5-canh-bao": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-5-canh-bao-8c49f4fb29.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-5-canh-bao-8c49f4fb29-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một máy báo khói tròn màu trắng gắn dưới trần bếp gỗ, bên dưới trên mặt bếp có chiếc máy nướng bánh mì với hai lát bánh cháy sém bốc một làn khói mỏng.",
+   "en": "A round white smoke detector on a kitchen ceiling above a toaster with two burnt slices giving off a thin wisp of smoke."
+  },
+  "chuThich": {
+   "vi": "Máy kêu mỗi lần nướng bánh sẽ bị tháo pin. Cảnh báo log kêu nhầm quá nhiều cũng bị bỏ qua, đúng lúc có cháy thật.",
+   "en": "A detector that beeps at every slice of toast loses its battery. An alert that cries wolf gets ignored too, right when the real fire comes."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một máy báo khói tròn màu trắng gắn dưới trần bếp gỗ, bên dưới trên mặt bếp có chiếc máy nướng bánh mì với hai lát bánh cháy sém bốc một làn khói mỏng.\nVật chính: máy báo khói màu trắng và làn khói từ máy nướng bánh. Chỉ một điểm nhấn màu đỏ ở đèn nhỏ đang sáng trên máy báo khói.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5074b657b2"
+ },
+ "log-2-3-awk-sort-uniq": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-3-awk-sort-uniq-3956989985.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-3-awk-sort-uniq-3956989985-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Những lá phiếu giấy trắng gấp đôi được chia thành bốn chồng cao thấp khác nhau xếp thành hàng từ cao xuống thấp trên bàn gỗ, phía sau là một hộp phiếu bằng gỗ mở nắp.",
+   "en": "White paper ballots sorted into four piles from tallest to shortest on a wooden table, an open wooden ballot box behind them."
+  },
+  "chuThich": {
+   "vi": "Rút từng lá phiếu, chia chồng, đếm, rồi xếp từ cao xuống thấp: đúng thứ tự của awk, sort, uniq -c và sort -rn.",
+   "en": "Draw each ballot, sort into piles, count, then order from tallest: exactly what awk, sort, uniq -c and sort -rn do."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Những lá phiếu giấy trắng gấp đôi được chia thành bốn chồng cao thấp khác nhau xếp thành hàng từ cao xuống thấp trên bàn gỗ, phía sau là một hộp phiếu bằng gỗ mở nắp.\nVật chính: bốn chồng phiếu giấy xếp từ cao xuống thấp. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp giấy trên chồng phiếu cao nhất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "763d1bae6b"
+ },
+ "log-3-5-kich-thuoc-luu-tru": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-5-kich-thuoc-luu-tru-153601d5ac.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-5-kich-thuoc-luu-tru-153601d5ac-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc camera hành trình nhỏ màu đen đặt trên bàn gỗ, khe thẻ mở, một thẻ nhớ trơn không nhãn cắm nửa chừng, bên cạnh là hộp nhỏ đựng vài thẻ nhớ cũ.",
+   "en": "A small black dash camera on a wooden desk with a plain memory card half inserted, next to a small case holding older cards."
+  },
+  "chuThich": {
+   "vi": "Thẻ đầy thì camera ghi đè đoạn cũ nhất. Log Windows cũng quay vòng như thế, nên cần tăng dung lượng hoặc cất thẻ cũ trước khi mất.",
+   "en": "When the card is full the camera overwrites the oldest clip. Windows logs wrap the same way, so enlarge them or archive before the old part is gone."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc camera hành trình nhỏ màu đen đặt trên bàn gỗ, khe thẻ mở, một thẻ nhớ trơn không nhãn cắm nửa chừng, bên cạnh là hộp nhỏ đựng vài thẻ nhớ cũ.\nVật chính: camera hành trình và thẻ nhớ đang cắm nửa chừng. Chỉ một điểm nhấn màu đỏ ở chiếc thẻ nhớ đang cắm trong khe.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d20a128f6c"
+ },
+ "log-8-3-auth-log": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-3-auth-log-e21e12602b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-3-auth-log-e21e12602b-800.webp",
+  "rong": 1600,
+  "cao": 860,
+  "alt": {
+   "vi": "Cuốn sổ trực cổng mở trên bàn. Bốn dòng ghi tay, dòng 08:20 Vẫn người đó, có thẻ, cho vào được khoanh đỏ.",
+   "en": "A gate duty book open on a desk with four handwritten Vietnamese entries, the 08:20 entry, same person, has a badge, let in, circled in red."
+  },
+  "chuThich": {
+   "vi": "Sổ trực của bác bảo vệ. Từng dòng đều bình thường. Đọc cả trang mới thấy người bị từ chối hai lần đã quay lại và vào được.",
+   "en": "The guard's duty book. Every line looks normal. Only the whole page shows that the person refused twice came back and got in."
+  },
+  "loiNhac": "Hình mẫu dựng 3D (App), không vẽ bằng Gemini.",
+  "bamMoTa": "e21e12602b"
+ },
+ "log-0-2-dao-duc-phap-ly": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-0-2-dao-duc-phap-ly-29b36b7331.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-0-2-dao-duc-phap-ly-29b36b7331-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc camera an ninh gắn trên tường hành lang chung cư, ống kính hướng ra lối đi chung, bên cạnh là cánh cửa căn hộ khép kín treo tấm rèm vải nhỏ.",
+   "en": "A security camera on an apartment corridor wall pointing at the shared hallway, a private apartment door closed beside it."
+  },
+  "chuThich": {
+   "vi": "Camera được nhìn hành lang, không được nhìn vào phòng riêng. Quyền đọc log cũng có giới hạn: có lý do, có quyền, và chỉ lấy đúng phần cần.",
+   "en": "The camera may watch the hallway, never the private room. Reading logs has the same limits: a reason, a permission, and only the part you need."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc camera an ninh gắn trên tường hành lang chung cư, ống kính hướng ra lối đi chung, bên cạnh là cánh cửa căn hộ khép kín treo tấm rèm vải nhỏ.\nVật chính: camera hành lang và cánh cửa căn hộ khép kín. Chỉ một điểm nhấn màu đỏ ở tay nắm cửa căn hộ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e7f7d8e2cb"
+ },
+ "log-0-8-bat-dau-tai-day": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-0-8-bat-dau-tai-day-ea10ebb5de.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-0-8-bat-dau-tai-day-ea10ebb5de-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một hộp đen máy bay đã trầy xước đặt trên tấm vải bạt trong phòng điều tra, cạnh là đôi găng tay trắng và bộ tua vít.",
+   "en": "A scratched aircraft flight recorder on a canvas cloth in an investigation room, white gloves and screwdrivers beside it."
+  },
+  "chuThich": {
+   "vi": "Ngày thường chẳng ai mở hộp đen. Khi có chuyện, đó là thứ đầu tiên người ta đi tìm, và log của hệ thống cũng thế.",
+   "en": "On a normal day nobody opens the flight recorder. When something goes wrong it is the first thing people look for, and so are your logs."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một hộp đen máy bay đã trầy xước đặt trên tấm vải bạt trong phòng điều tra, cạnh là đôi găng tay trắng và bộ tua vít.\nVật chính: hộp đen máy bay. Chỉ một điểm nhấn màu đỏ ở thân hộp đen máy bay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "24ec20cc68"
+ },
+ "log-1-1-log-la-gi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-1-log-la-gi-1496bed7b4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-1-log-la-gi-1496bed7b4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn trực y tá ban đêm: một cuốn sổ giao ca mở với các dòng kẻ trống, bên cạnh là ống nghe và đồng hồ quả quýt.",
+   "en": "A night nurse's desk with an open shift logbook with empty ruled lines, a stethoscope and a pocket watch beside it."
+  },
+  "chuThich": {
+   "vi": "Y tá ghi từng việc kèm giờ để ca sau đọc lại được. Log là cuốn sổ giao ca của chương trình.",
+   "en": "Nurses write each event with its time so the next shift can read it. A log is a program's shift book."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn trực y tá ban đêm: một cuốn sổ giao ca mở với các dòng kẻ trống, bên cạnh là ống nghe và đồng hồ quả quýt.\nVật chính: cuốn sổ giao ca mở. Chỉ một điểm nhấn màu đỏ ở dây đánh dấu trang của cuốn sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b99d724a5d"
+ },
+ "log-1-2-giai-phau": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-2-giai-phau-e761d33a30.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-2-giai-phau-e761d33a30-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba kiện hàng bìa cứng trên bàn gỗ, mỗi kiện dán một tấm nhãn trống khác hẳn nhau: một nhãn trắng hình chữ nhật đứng, một nhãn vàng nằm ngang, một nhãn xanh nhạt hình vuông, bên cạnh có chiếc kính lúp.",
+   "en": "Three cardboard parcels on a wooden table, each with a blank label of a different shape and colour, a magnifying glass beside them."
+  },
+  "chuThich": {
+   "vi": "Mỗi hãng in nhãn một kiểu, nhưng nhãn nào cũng có ngày, người gửi, người nhận. Dòng log cũng vậy: học các trường, đừng học bố cục.",
+   "en": "Every carrier prints its label differently, yet each has a date, a sender and a receiver. Log lines are the same: learn the fields, not the layout."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba kiện hàng bìa cứng trên bàn gỗ, mỗi kiện dán một tấm nhãn trống khác hẳn nhau: một nhãn trắng hình chữ nhật đứng, một nhãn vàng nằm ngang, một nhãn xanh nhạt hình vuông, bên cạnh có chiếc kính lúp.\nVật chính: ba kiện hàng với ba tấm nhãn trống khác màu khác dáng. Chỉ một điểm nhấn màu đỏ ở sợi dây buộc kiện hàng ở giữa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b92893f314"
+ },
+ "log-1-3-muc-log": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-3-muc-log-ea2041de5f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-3-muc-log-ea2041de5f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên khay thép phòng cấp cứu xếp ba nhóm vòng đeo tay bệnh nhân bằng nhựa trơn: một nhóm xanh lá, một nhóm vàng, và một chiếc duy nhất nằm riêng phía trước.",
+   "en": "Plain plastic triage wristbands on a steel tray: a group of green, a group of yellow, and one set apart in front."
+  },
+  "chuThich": {
+   "vi": "Phòng cấp cứu xếp bệnh nhân theo màu để biết ai cần trước. Mức log cũng là một màu phân loại do chương trình chọn.",
+   "en": "An emergency room sorts patients by colour to see who comes first. A log level is the colour a program picks for its own message."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên khay thép phòng cấp cứu xếp ba nhóm vòng đeo tay bệnh nhân bằng nhựa trơn: một nhóm xanh lá, một nhóm vàng, và một chiếc duy nhất nằm riêng phía trước.\nVật chính: những chiếc vòng đeo tay phân loại bệnh nhân. Chỉ một điểm nhấn màu đỏ ở chiếc vòng nằm riêng phía trước.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c26f6a51a4"
+ },
+ "log-1-4-dinh-dang": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-4-dinh-dang-5e58d19fba.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-4-dinh-dang-5e58d19fba-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên bàn gỗ đặt cạnh nhau một mẩu giấy ghi tay nhàu với vài nét nguệch ngoạc không thành chữ, một cuộn hoá đơn in nhiệt trống, và một tờ biểu mẫu kẻ ô trống phẳng phiu.",
+   "en": "A crumpled handwritten note, a blank thermal receipt roll and a neat empty form with boxes lying side by side on a wooden table."
+  },
+  "chuThich": {
+   "vi": "Cùng một lần mua hàng có thể là giấy viết tay, hoá đơn in hay biểu mẫu. Người đọc dễ và máy đọc dễ là hai chuyện khác nhau.",
+   "en": "One purchase can be a scribbled note, a printed receipt or a form. Easy for people and easy for machines are two different things."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên bàn gỗ đặt cạnh nhau một mẩu giấy ghi tay nhàu với vài nét nguệch ngoạc không thành chữ, một cuộn hoá đơn in nhiệt trống, và một tờ biểu mẫu kẻ ô trống phẳng phiu.\nVật chính: ba dạng giấy của cùng một lần mua hàng. Chỉ một điểm nhấn màu đỏ ở chiếc ghim cài tờ biểu mẫu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "30729a615d"
+ },
+ "log-1-5-thoi-gian": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-5-thoi-gian-2ffc335602.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-5-thoi-gian-2ffc335602-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba chiếc đồng hồ treo tường tròn giống nhau treo thành hàng trên tường gỗ, mặt đồng hồ chỉ có vạch không có số, kim mỗi chiếc chỉ một giờ khác nhau.",
+   "en": "Three identical round wall clocks with tick marks only, in a row on a wooden wall, each showing a different time."
+  },
+  "chuThich": {
+   "vi": "Tám giờ, nhưng là tám giờ ở đâu? Log từ nhiều máy phải ghi rõ múi giờ, không thì ghép lại sẽ sai thứ tự.",
+   "en": "Eight o'clock, but where? Logs from many machines must state the time zone, or the merged order is wrong."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba chiếc đồng hồ treo tường tròn giống nhau treo thành hàng trên tường gỗ, mặt đồng hồ chỉ có vạch không có số, kim mỗi chiếc chỉ một giờ khác nhau.\nVật chính: ba chiếc đồng hồ chỉ ba giờ khác nhau. Chỉ một điểm nhấn màu đỏ ở kim giây của chiếc đồng hồ ở giữa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5e5f7da1fc"
+ },
+ "log-1-6-ban-do-nguon": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-6-ban-do-nguon-94854a8939.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-1-6-ban-do-nguon-94854a8939-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ phiếu mục lục thư viện cũ bằng gỗ với nhiều ngăn kéo nhỏ có khung nhãn trống, một ngăn đang kéo ra đầy phiếu, phía sau mờ là các kệ sách.",
+   "en": "An old wooden library card catalogue with many small drawers, one pulled open and full of cards, bookshelves blurred behind."
+  },
+  "chuThich": {
+   "vi": "Thư viện không bắt bạn lục từng kệ, mục lục chỉ đúng chỗ. Biết log nào nằm ở đâu cũng tiết kiệm như thế.",
+   "en": "A library does not make you search every shelf, the catalogue points the way. Knowing where each log lives saves you the same effort."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ phiếu mục lục thư viện cũ bằng gỗ với nhiều ngăn kéo nhỏ có khung nhãn trống, một ngăn đang kéo ra đầy phiếu, phía sau mờ là các kệ sách.\nVật chính: tủ phiếu mục lục có một ngăn kéo mở. Chỉ một điểm nhấn màu đỏ ở núm tay cầm của ngăn kéo đang mở.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "27bf5b0c0b"
+ },
+ "log-2-1-file-lon": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-1-file-lon-13c2e114d5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-1-file-lon-13c2e114d5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một cuốn sách rất dày mở ở những trang gần cuối, các trang đã lật dày cộp bên trái, một dải ruy băng kẹp giữa trang.",
+   "en": "A very thick book opened near its last pages, a ribbon marking the spot."
+  },
+  "chuThich": {
+   "vi": "Muốn đọc chương cuối thì lật tới cuối, không photo cả cuốn. tail và less mở tệp log nhiều GB đúng theo cách đó.",
+   "en": "To read the last chapter you flip to the end, you do not copy the whole book. tail and less open multi-gigabyte logs the same way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một cuốn sách rất dày mở ở những trang gần cuối, các trang đã lật dày cộp bên trái, một dải ruy băng kẹp giữa trang.\nVật chính: cuốn sách rất dày mở gần cuối. Chỉ một điểm nhấn màu đỏ ở dải ruy băng đánh dấu trang.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "97f8f52271"
+ },
+ "log-2-2-grep-regex": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-2-grep-regex-d4a7fcdde3.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-2-grep-regex-d4a7fcdde3-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một trang giấy đầy các dòng vạch xám mờ thay cho chữ, vài dòng ở giữa được tô bằng bút dạ quang vàng, cây bút mở nắp nằm bên cạnh.",
+   "en": "A page filled with faint grey bars instead of text, a few lines in the middle marked with a yellow highlighter, the open pen lying beside."
+  },
+  "chuThich": {
+   "vi": "grep tô sáng đúng những dòng khớp trong hàng triệu dòng. Nhưng nó tô theo ký tự bạn đưa, không theo ý bạn nghĩ.",
+   "en": "grep highlights the matching lines among millions. But it matches the characters you typed, not the meaning you had in mind."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một trang giấy in dày đặc các dòng vạch xám mờ thay cho chữ, ba dòng trong đó được tô bằng bút dạ quang, cây bút mở nắp nằm bên cạnh.\nVật chính: ba dòng được tô dạ quang giữa trang giấy. Chỉ một điểm nhấn màu đỏ ở vệt mực dạ quang trên ba dòng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f828ace4ce"
+ },
+ "log-2-4-jq": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-4-jq-40fed42a9c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-4-jq-40fed42a9c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bên trái là chồng thư viết tay gấp lộn xộn trong phong bì, bên phải là chồng tờ khai có ô kẻ trống xếp ngay ngắn trong khay gỗ.",
+   "en": "A messy pile of folded handwritten letters on the left, a tidy stack of blank forms with boxes in a wooden tray on the right."
+  },
+  "chuThich": {
+   "vi": "Tìm năm sinh trong tờ khai thì nhìn đúng ô là thấy, tìm trong lá thư thì phải đọc hết. Log JSON là tờ khai, jq đọc đúng ô.",
+   "en": "Finding a birth year on a form takes one glance at the right box, in a letter you read it all. JSON logs are forms and jq reads the box."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bên trái là chồng thư viết tay gấp lộn xộn trong phong bì, bên phải là chồng tờ khai có ô kẻ trống xếp ngay ngắn trong khay gỗ.\nVật chính: chồng tờ khai kẻ ô xếp ngay ngắn. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp trên chồng tờ khai.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d83e8888e7"
+ },
+ "log-2-6-cong-cu-khac": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-6-cong-cu-khac-ce99cb40f0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-6-cong-cu-khac-ce99cb40f0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hộp đồ nghề bằng gỗ mở, một chiếc búa tay cũ nằm ngoài, bên trong là súng bắn đinh, thước cuộn và ống thuỷ.",
+   "en": "An open wooden toolbox with an old hammer lying outside and a nail gun, a tape measure and a spirit level inside."
+  },
+  "chuThich": {
+   "vi": "Treo một bức tranh thì dùng búa, treo một trăm bức thì cần súng bắn đinh. Lệnh một dòng và công cụ chuyên dụng cũng chia việc như vậy.",
+   "en": "A hammer hangs one picture, a nail gun hangs a hundred. One-line commands and dedicated tools split the work the same way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Hộp đồ nghề bằng gỗ mở, một chiếc búa tay cũ nằm ngoài, bên trong là súng bắn đinh, thước cuộn và ống thuỷ.\nVật chính: hộp đồ nghề mở với búa và súng bắn đinh. Chỉ một điểm nhấn màu đỏ ở tay cầm của súng bắn đinh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "76cfbe02f6"
+ },
+ "log-3-1-tong-quan": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-1-tong-quan-79e9391c94.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-1-tong-quan-79e9391c94-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy lễ tân bằng gỗ của một toà nhà, trên quầy dựng bốn cuốn sổ bìa cứng gáy trơn khác màu, một cuốn đang mở trang trống.",
+   "en": "A wooden reception counter with four plain hardcover ledgers of different colours, one of them open on blank pages."
+  },
+  "chuThich": {
+   "vi": "Một toà nhà có nhiều cuốn sổ: khách ra vào, bảo trì, từng công ty. Windows cũng tách nhật ký Security, System và Application.",
+   "en": "One building keeps several books: visitors, maintenance, each tenant. Windows also separates Security, System and Application logs."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy lễ tân bằng gỗ của một toà nhà, trên quầy dựng bốn cuốn sổ bìa cứng gáy trơn khác màu, một cuốn đang mở trang trống.\nVật chính: bốn cuốn sổ bìa cứng khác màu. Chỉ một điểm nhấn màu đỏ ở gáy của một cuốn sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b39b124e6f"
+ },
+ "log-3-3-nhanh-ung-dung": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-3-nhanh-ung-dung-4ba8e5edab.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-3-nhanh-ung-dung-4ba8e5edab-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chùm phiếu đặt phòng họp trống kẹp trên bảng kẹp hồ sơ treo cạnh cửa phòng họp bằng kính mờ, dưới là chiếc bàn nhỏ có chuông lễ tân.",
+   "en": "A clipboard with blank booking slips hanging beside a frosted glass meeting-room door, a small table with a service bell below."
+  },
+  "chuThich": {
+   "vi": "Sổ lễ tân chỉ ghi ai vào. Phiếu đặt phòng ghi phòng nào, với ai. Log Operational là những phiếu chuyên môn đó.",
+   "en": "The front-desk book says who came in. The booking slip says which room and with whom. Operational logs are those specialist slips."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chùm phiếu đặt phòng họp trống kẹp trên bảng kẹp hồ sơ treo cạnh cửa phòng họp bằng kính mờ, dưới là chiếc bàn nhỏ có chuông lễ tân.\nVật chính: bảng kẹp phiếu đặt phòng treo cạnh cửa. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp của bảng hồ sơ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "38154e43e9"
+ },
+ "log-3-4-loc-luu": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-4-loc-luu-8881c5c23a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-4-loc-luu-8881c5c23a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc rây gỗ tròn đang giữ lại những viên sỏi to, cát mịn rơi thành đống nhỏ bên dưới trên bàn gỗ.",
+   "en": "A round wooden sieve holding back large pebbles while fine sand has fallen into a small heap on the table below."
+  },
+  "chuThich": {
+   "vi": "Rây tốt thì giữ lại, hôm sau dùng tiếp. Custom View là chiếc rây được đặt tên, khỏi dựng lại bộ lọc mỗi sáng thứ Hai.",
+   "en": "A good sieve is kept and used again tomorrow. A Custom View is a sieve with a name, so you need not rebuild the filter every Monday."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc rây gỗ tròn đang giữ lại những viên sỏi to, cát mịn rơi thành đống nhỏ bên dưới trên bàn gỗ.\nVật chính: chiếc rây giữ lại sỏi to. Chỉ một điểm nhấn màu đỏ ở một viên sỏi nằm giữa rây.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d42605bc1d"
+ },
+ "log-3-6-reliability-monitor": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-6-reliability-monitor-e7641ebeb1.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-6-reliability-monitor-e7641ebeb1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một cuốn sổ khám bệnh nhỏ mở trang trống có kẻ dòng, trên trang đặt nhiệt kế thuỷ tinh, bên cạnh là lọ thuốc không nhãn và vài viên thuốc trắng.",
+   "en": "A small medical record booklet open on blank ruled pages with a glass thermometer on it, an unlabelled pill bottle and white tablets beside."
+  },
+  "chuThich": {
+   "vi": "Nhìn sổ khám là thấy cơn đau bắt đầu sau ngày đổi thuốc. Reliability Monitor xếp crash và cài đặt trên cùng một trục thời gian như thế.",
+   "en": "The booklet shows the pain began after the new medicine. Reliability Monitor puts crashes and installs on one timeline in the same way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một cuốn sổ khám bệnh nhỏ mở trang trống có kẻ dòng, trên trang đặt nhiệt kế thuỷ tinh, bên cạnh là lọ thuốc không nhãn và vài viên thuốc trắng.\nVật chính: cuốn sổ khám bệnh mở. Chỉ một điểm nhấn màu đỏ ở nắp lọ thuốc.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4bedaa1e49"
+ },
+ "log-3-7-log-van-ban": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-7-log-van-ban-228c1b3331.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-7-log-van-ban-228c1b3331-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Góc bếp nhà hàng: một xâu hoá đơn trống xiên trên que sắt, bên cạnh là cuốn sổ tay nhỏ dính vài vết dầu mỡ và một vỏ trứng vỡ.",
+   "en": "A restaurant kitchen corner with blank receipts on a metal spike, a small greasy notebook and a cracked eggshell beside it."
+  },
+  "chuThich": {
+   "vi": "Hoá đơn ghi đơn bị huỷ, sổ tay nhà bếp ghi vì sao: hết trứng. Sự kiện báo có lỗi, log văn bản cho biết lý do.",
+   "en": "The receipt says the order was cancelled, the kitchen notebook says why: out of eggs. The event reports a failure, the text log explains it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Góc bếp nhà hàng: một xâu hoá đơn trống xiên trên que sắt, bên cạnh là cuốn sổ tay nhỏ dính vài vết dầu mỡ và một vỏ trứng vỡ.\nVật chính: que xiên hoá đơn và cuốn sổ tay nhà bếp. Chỉ một điểm nhấn màu đỏ ở bìa cuốn sổ tay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "394fddeee9"
+ },
+ "log-4-1-dang-nhap": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-1-dang-nhap-66cfb65bea.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-1-dang-nhap-66cfb65bea-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cận cảnh đầu đọc thẻ gắn trên cột cổng kiểm soát ở sảnh toà nhà, một chiếc thẻ nhựa trắng trơn đang đặt sát đầu đọc.",
+   "en": "A close view of a card reader on a lobby turnstile with a plain white plastic card held against it."
+  },
+  "chuThich": {
+   "vi": "Cổng ghi mọi lần quẹt thẻ, kể cả lần bị từ chối, và ghi cả cửa nào. Event 4624, 4625 cùng Logon Type trả lời đúng hai câu đó.",
+   "en": "The gate records every swipe, refusals included, and which door it was. Events 4624, 4625 and the Logon Type answer exactly those questions."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Cận cảnh đầu đọc thẻ gắn trên cột cổng kiểm soát ở sảnh toà nhà, một chiếc thẻ nhựa trắng trơn đang đặt sát đầu đọc.\nVật chính: đầu đọc thẻ và chiếc thẻ trắng trơn. Chỉ một điểm nhấn màu đỏ ở đèn báo nhỏ trên đầu đọc thẻ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d1622993c9"
+ },
+ "log-4-2-tai-khoan-dac-quyen": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-2-tai-khoan-dac-quyen-22bca3904f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-2-tai-khoan-dac-quyen-22bca3904f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn cấp thẻ nhân viên: một khay xếp nhiều thẻ trắng trơn có dây đeo xám, một chiếc thẻ có dây đeo khác màu được để riêng cạnh chiếc chìa khoá tủ.",
+   "en": "A badge-issuing desk with a tray of plain white cards on grey lanyards, one card with a different lanyard set apart beside a cabinet key."
+  },
+  "chuThich": {
+   "vi": "Phòng cấp thẻ ghi lại mỗi lần tuyển người, đổi quyền, khoá thẻ. Thẻ mở được phòng máy chủ là thẻ phải theo dõi kỹ nhất.",
+   "en": "The badge office records every hire, change and suspension. The badge that opens the server room is the one to watch most closely."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn cấp thẻ nhân viên: một khay xếp nhiều thẻ trắng trơn có dây đeo xám, một chiếc thẻ có dây đeo khác màu được để riêng cạnh chiếc chìa khoá tủ.\nVật chính: chiếc thẻ được để riêng. Chỉ một điểm nhấn màu đỏ ở dây đeo của chiếc thẻ để riêng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e37257bfb7"
+ },
+ "log-4-3-xoa-log-chinh-sach": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-3-xoa-log-chinh-sach-2602d479bf.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-3-xoa-log-chinh-sach-2602d479bf-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một đầu ghi camera an ninh trên kệ gỗ, một sợi dây cáp video bị rút khỏi cổng nằm lơ lửng, các dây khác vẫn cắm nguyên.",
+   "en": "A security video recorder on a wooden shelf with one cable pulled out and dangling while the others stay connected."
+  },
+  "chuThich": {
+   "vi": "Kẻ gian rút dây camera thì đoạn ghi có một khoảng đen, và khoảng đen đó cũng là bằng chứng. Xoá log để lại sự kiện 1102.",
+   "en": "Unplug the camera and the footage has a black gap, and that gap is evidence. Clearing the log leaves event 1102 behind."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một đầu ghi camera an ninh trên kệ gỗ, một sợi dây cáp video bị rút khỏi cổng nằm lơ lửng, các dây khác vẫn cắm nguyên.\nVật chính: sợi dây cáp bị rút khỏi đầu ghi. Chỉ một điểm nhấn màu đỏ ở đầu cắm của sợi cáp bị rút.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "abd7bdf11b"
+ },
+ "log-4-4-tat-may": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-4-tat-may-1d28b81e98.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-4-tat-may-1d28b81e98-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cửa cuốn sắt của một tiệm nhỏ đã kéo xuống hai phần ba lúc tối, bên trong đèn vàng còn sáng, chiếc ổ khoá treo mở ở mép cửa.",
+   "en": "A small shop's metal shutter pulled two-thirds down at night, warm light still on inside, an open padlock hanging at the edge."
+  },
+  "chuThich": {
+   "vi": "Đóng cửa đúng cách thì sổ có dòng đóng cửa. Sáng ra không thấy dòng đó nghĩa là đêm qua máy tắt đột ngột.",
+   "en": "A proper closing leaves a closing line in the book. If it is missing next morning, the machine went down without warning."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Cửa cuốn sắt của một tiệm nhỏ đã kéo xuống hai phần ba lúc tối, bên trong đèn vàng còn sáng, chiếc ổ khoá treo mở ở mép cửa.\nVật chính: cửa cuốn kéo xuống dở và ổ khoá. Chỉ một điểm nhấn màu đỏ ở chiếc ổ khoá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a3294c2522"
+ },
+ "log-4-5-dich-vu-ung-dung": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-5-dich-vu-ung-dung-a3cca11283.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-5-dich-vu-ung-dung-a3cca11283-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ gỗ treo tường của ban quản lý toà nhà, bên trong là một hàng thẻ chấm công trống cắm trong khe, một chiếc mũ bảo hộ trắng đặt dưới bàn.",
+   "en": "A wall-mounted wooden rack of blank punch cards in slots, a white hard hat on the desk below."
+  },
+  "chuThich": {
+   "vi": "Nhà thầu mới có thẻ, chấm công vào, chấm công ra. Dịch vụ Windows cũng để lại dấu: cài (7045), chạy và dừng (7036), chết giữa chừng (7034).",
+   "en": "A new contractor gets a card and clocks in and out. Windows services leave the same trail: installed (7045), started and stopped (7036), died (7034)."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ gỗ treo tường của ban quản lý toà nhà, bên trong là một hàng thẻ chấm công trống cắm trong khe, một chiếc mũ bảo hộ trắng đặt dưới bàn.\nVật chính: hàng thẻ chấm công trống trong khe. Chỉ một điểm nhấn màu đỏ ở một chiếc thẻ chấm công nhô cao hơn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3115221722"
+ },
+ "log-4-6-tien-trinh-tac-vu": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-6-tien-trinh-tac-vu-6952761ffe.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-6-tien-trinh-tac-vu-6952761ffe-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Thanh kẹp phiếu inox trong bếp nhà hàng treo một hàng phiếu gọi món trống, một phiếu bị kéo lệch xuống, phía dưới là chảo gang trên bếp.",
+   "en": "A steel ticket rail in a restaurant kitchen holding a row of blank order slips, one pulled down askew, a cast-iron pan on the stove below."
+  },
+  "chuThich": {
+   "vi": "Phiếu gọi món ghi món gì, làm thế nào, ai gọi, cho bàn nào. Event 4688 ghi đúng bốn điều đó cho mỗi tiến trình.",
+   "en": "An order slip says what dish, how to cook it, who ordered and for which table. Event 4688 records those four things for each process."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Thanh kẹp phiếu inox trong bếp nhà hàng treo một hàng phiếu gọi món trống, một phiếu bị kéo lệch xuống, phía dưới là chảo gang trên bếp.\nVật chính: hàng phiếu gọi món kẹp trên thanh inox. Chỉ một điểm nhấn màu đỏ ở góc của tờ phiếu bị kéo lệch.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ba62a665f6"
+ },
+ "log-4-7-rdp-tu-xa": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-7-rdp-tu-xa-b45849e361.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-7-rdp-tu-xa-b45849e361-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy lễ tân khách sạn bằng gỗ, phía sau là kệ ô vuông treo chìa khoá phòng có thẻ gỗ trơn, một ô trống không có chìa.",
+   "en": "A wooden hotel front desk with a pigeonhole rack of room keys on plain wooden tags, one slot empty."
+  },
+  "chuThich": {
+   "vi": "Rời phòng khác với trả phòng. Phiên RDP ngắt kết nối (24) vẫn còn đó, chỉ khi đăng xuất (23) thì chìa khoá mới về kệ.",
+   "en": "Leaving the room is not checking out. A disconnected RDP session (24) is still open, only logoff (23) returns the key to the rack."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy lễ tân khách sạn bằng gỗ, phía sau là kệ ô vuông treo chìa khoá phòng có thẻ gỗ trơn, một ô trống không có chìa.\nVật chính: kệ chìa khoá phòng có một ô trống. Chỉ một điểm nhấn màu đỏ ở tua chỉ của một chiếc chìa khoá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "dc279d218c"
+ },
+ "log-4-8-defender-update": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-8-defender-update-0741fe1ac0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-4-8-defender-update-0741fe1ac0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc túi vải đen đặt lẻ loi giữa sảnh trống lát đá, quanh túi có dây chắn căng giữa bốn cột nhỏ.",
+   "en": "A lone black fabric bag in the middle of an empty stone lobby, roped off by four small posts."
+  },
+  "chuThich": {
+   "vi": "Bảo vệ ghi hai dòng: đã thấy chiếc túi, rồi đã mang đi hay chưa. Với Defender, sự kiện 1116 là thấy, 1117 là đã xử lý.",
+   "en": "The guard writes two lines: bag found, then removed or not. In Defender, event 1116 means detected and 1117 means dealt with."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc túi vải đen đặt lẻ loi giữa sảnh trống lát đá, quanh túi có dây chắn căng giữa bốn cột nhỏ.\nVật chính: chiếc túi bị bỏ lại trong vòng dây chắn. Chỉ một điểm nhấn màu đỏ ở dây chắn quanh chiếc túi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2a08f65bc4"
+ },
+ "log-10-1-ma-trang-thai": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-1-ma-trang-thai-f518d6e03a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-1-ma-trang-thai-f518d6e03a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn lễ tân có chiếc điện thoại bàn cổ nhấc máy đặt cạnh, sau lưng là hành lang dài dẫn tới nhiều cánh cửa phòng đóng.",
+   "en": "An antique desk phone off the hook on a reception counter, a long corridor of closed office doors behind it."
+  },
+  "chuThich": {
+   "vi": "Có câu lễ tân tự trả lời, có câu phải chuyển vào phòng trong. Mã trạng thái cho biết nginx trả lời hay ứng dụng phía sau.",
+   "en": "Some questions the front desk answers itself, others go to an office at the back. The status code hints whether nginx or the app replied."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn lễ tân có chiếc điện thoại bàn cổ nhấc máy đặt cạnh, sau lưng là hành lang dài dẫn tới nhiều cánh cửa phòng đóng.\nVật chính: điện thoại bàn cổ trên quầy lễ tân. Chỉ một điểm nhấn màu đỏ ở ống nghe của chiếc điện thoại.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5973d3dc12"
+ },
+ "log-5-2-filterhashtable": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-2-filterhashtable-c6349597c3.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-2-filterhashtable-c6349597c3-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy kho hàng: đôi tay đeo găng đẩy một thùng hàng duy nhất lên mặt quầy, phía sau là các kệ cao đầy thùng giống nhau.",
+   "en": "A warehouse counter where gloved hands push a single box forward, tall shelves full of similar boxes behind."
+  },
+  "chuThich": {
+   "vi": "Đưa phiếu cho kho thì kho lấy đúng một thùng. Bảo chở hết ra rồi tự nhặt thì lâu. FilterHashtable lọc ngay tại kho.",
+   "en": "Hand over a slip and the store brings the one box. Hauling everything out to pick it yourself is slow. FilterHashtable filters at the source."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy kho hàng: nhân viên chỉ còn lại đôi tay đeo găng đẩy một thùng hàng duy nhất lên quầy, phía sau là các kệ cao đầy thùng giống nhau.\nVật chính: một thùng hàng duy nhất trên quầy kho. Chỉ một điểm nhấn màu đỏ ở dải băng dán trên thùng hàng đó.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0ec3e6b7d4"
+ },
+ "log-5-3-xpath-xml": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-3-xpath-xml-a2d9cc1774.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-3-xpath-xml-a2d9cc1774-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mô hình cắt dọc một toà nhà nhỏ bằng gỗ nhiều tầng nhiều phòng trống, một phòng ở tầng giữa sáng đèn.",
+   "en": "A small wooden cutaway model of a building with many empty rooms on several floors, one middle room lit."
+  },
+  "chuThich": {
+   "vi": "XPath là địa chỉ: toà nhà nào, tầng nào, phòng nào. Viết đúng địa chỉ thì tới thẳng căn phòng cần tìm.",
+   "en": "XPath is an address: which building, which floor, which room. Write it right and you walk straight to the room you need."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Mô hình cắt dọc một toà nhà nhỏ bằng gỗ nhiều tầng nhiều phòng trống, một phòng ở tầng giữa sáng đèn.\nVật chính: mô hình toà nhà cắt dọc với một phòng sáng đèn. Chỉ một điểm nhấn màu đỏ ở cánh cửa của phòng sáng đèn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "23a027efcf"
+ },
+ "log-5-4-wevtutil-cmd": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-4-wevtutil-cmd-cac9ca908f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-4-wevtutil-cmd-cac9ca908f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một vòng chìa khoá lớn của người bảo trì với rất nhiều chìa cũ khác nhau đặt trên tấm bản vẽ trống.",
+   "en": "A caretaker's large key ring with many old keys resting on a blank sheet of plan paper."
+  },
+  "chuThich": {
+   "vi": "Quầy lễ tân cho bạn xem, chùm chìa khoá cho bạn làm. wevtutil mở được mọi nhật ký, kể cả xoá, nên dùng cẩn thận.",
+   "en": "The front desk lets you look, the key ring lets you act. wevtutil opens every log, clearing included, so handle it with care."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một vòng chìa khoá lớn của người bảo trì với rất nhiều chìa cũ khác nhau đặt trên tấm bản vẽ trống.\nVật chính: vòng chìa khoá lớn. Chỉ một điểm nhấn màu đỏ ở một chiếc chìa bọc nhựa màu trong chùm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "12f56b0165"
+ },
+ "log-5-5-audit-policy": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-5-audit-policy-4d94396bf3.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-5-audit-policy-4d94396bf3-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc camera an ninh gắn ngay ngắn trên góc tường, sợi dây điện của nó buông thõng xuống, đầu phích cắm nằm trên sàn cạnh ổ điện trống.",
+   "en": "A security camera neatly mounted in a corner, its power cord hanging down with the plug lying on the floor beside an empty socket."
+  },
+  "chuThich": {
+   "vi": "Camera có đó nhưng chưa ai cắm điện, nên không có đoạn phim nào để mất. Chưa bật audit policy thì sự kiện chưa từng được ghi.",
+   "en": "The camera is there but was never plugged in, so there is no footage to lose. With audit policy off, the event was never written."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc camera an ninh gắn ngay ngắn trên góc tường, sợi dây điện của nó buông thõng xuống, đầu phích cắm nằm trên sàn cạnh ổ điện trống.\nVật chính: camera an ninh chưa cắm điện. Chỉ một điểm nhấn màu đỏ ở đầu phích cắm nằm trên sàn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f4a017b075"
+ },
+ "log-5-7-tu-xa-wef": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-7-tu-xa-wef-1da5026047.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-7-tu-xa-wef-1da5026047-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một bàn làm việc gỗ có chiếc máy fax cũ đang nhả ra một tờ giấy trống, bên cạnh là khay xếp nhiều tờ tương tự.",
+   "en": "An old fax machine on a wooden desk feeding out a blank sheet, a tray stacked with similar sheets beside it."
+  },
+  "chuThich": {
+   "vi": "Gọi hỏi từng chi nhánh thì chậm. Để chi nhánh nào cũng tự gửi trang quan trọng về, sổ ở đó có bị xé vẫn còn bản sao.",
+   "en": "Phoning every branch is slow. Let each one send its key pages in, and a torn book over there still leaves you a copy."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một bàn làm việc gỗ có chiếc máy fax cũ đang nhả ra một tờ giấy trống, bên cạnh là khay xếp nhiều tờ tương tự.\nVật chính: máy fax đang nhả giấy. Chỉ một điểm nhấn màu đỏ ở nút bấm trên máy fax.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2c8a88c626"
+ },
+ "log-6-1-unified-logging": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-1-unified-logging-66d8fd084c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-1-unified-logging-66d8fd084c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một đầu ghi mở nắp để lộ ba ổ cứng trơn xếp cạnh nhau, ổ đầu lớn hơn hẳn hai ổ còn lại, dây cáp gọn phía sau.",
+   "en": "An opened recorder showing three plain hard drives side by side, the first clearly larger than the others, tidy cables behind."
+  },
+  "chuThich": {
+   "vi": "Camera cửa chính giữ nhiều tuần, camera hành lang giữ một ngày, bãi xe không ghi. Unified log của macOS cũng giữ theo mức quan trọng.",
+   "en": "Front-door footage is kept for weeks, the hallway for a day, the car park not at all. The macOS unified log keeps by importance too."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một đầu ghi mở nắp để lộ ba ổ cứng trơn xếp cạnh nhau, ổ đầu lớn hơn hẳn hai ổ còn lại, dây cáp gọn phía sau.\nVật chính: ba ổ cứng trong đầu ghi mở nắp. Chỉ một điểm nhấn màu đỏ ở chốt khoá của ổ cứng lớn nhất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "83e5c48d8b"
+ },
+ "log-6-3-log-show-stream": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-3-log-show-stream-c81d6947bd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-3-log-show-stream-c81d6947bd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên bàn gỗ đặt ba vật: một xấp giấy sao kê trống kẹp ghim, một chiếc chuông bàn bằng đồng, và một phong bì lớn đã dán kín.",
+   "en": "Three things on a wooden desk: a clipped stack of blank statements, a brass bell and a large sealed envelope."
+  },
+  "chuThich": {
+   "vi": "Xem lại các dòng cũ, nghe báo ngay khi vừa xảy ra, hay đóng gói gửi người khác: show, stream và collect là ba việc trên cùng dữ liệu.",
+   "en": "Look back at old lines, get told the moment it happens, or pack it up for someone else: show, stream and collect on the same data."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên bàn gỗ đặt ba vật: một xấp giấy sao kê trống kẹp ghim, một chiếc chuông bàn bằng đồng, và một phong bì lớn đã dán kín.\nVật chính: xấp giấy, chiếc chuông và phong bì dán kín. Chỉ một điểm nhấn màu đỏ ở con dấu sáp trên phong bì.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "65579eb96d"
+ },
+ "log-6-4-predicate": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-4-predicate-343ddf48db.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-4-predicate-343ddf48db-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kệ giày gỗ dài với nhiều đôi giày da nâu và đen xếp hàng, chỉ một đôi được kéo ra khỏi hàng đặt trên ghế thử.",
+   "en": "A long wooden shoe rack with many brown and black leather pairs, one single pair pulled out onto a bench."
+  },
+  "chuThich": {
+   "vi": "Cỡ 42, màu nâu, dưới một triệu: mỗi điều kiện làm danh sách ngắn lại. Predicate lọc log ngay từ đầu, không đổ hết ra rồi mới tìm.",
+   "en": "Size 42, brown, under a million: each condition shortens the list. A predicate filters the log up front instead of dumping it all."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Kệ giày gỗ dài với nhiều đôi giày da nâu và đen xếp hàng, chỉ một đôi được kéo ra khỏi hàng đặt trên ghế thử.\nVật chính: đôi giày được chọn đặt trên ghế thử. Chỉ một điểm nhấn màu đỏ ở dây giày của đôi được chọn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "16685f4449"
+ },
+ "log-6-5-bao-mat-mac": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-5-bao-mat-mac-c30874d269.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-5-bao-mat-mac-c30874d269-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cánh cửa căn hộ gỗ có ba lớp khoá: chốt gạt, ổ khoá và dây xích an toàn đang cài, nhìn từ bên trong.",
+   "en": "An apartment door seen from inside with three layers of lock: a bolt, a cylinder lock and a fastened safety chain."
+  },
+  "chuThich": {
+   "vi": "Một cánh cửa nhiều lớp khoá, lớp nào cũng có sổ riêng. Trên Mac, đăng nhập, sudo, TCC và Gatekeeper mỗi thứ để lại một dấu.",
+   "en": "One door, several locks, each with its own record. On a Mac, logins, sudo, TCC and Gatekeeper each leave their own trace."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Cánh cửa căn hộ gỗ có ba lớp khoá: chốt gạt, ổ khoá và dây xích an toàn đang cài, nhìn từ bên trong.\nVật chính: ba lớp khoá trên cánh cửa. Chỉ một điểm nhấn màu đỏ ở dây xích an toàn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1c60c53182"
+ },
+ "log-7-1-journald-luu": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-1-journald-luu-caa21145c9.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-1-journald-luu-caa21145c9-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bên trái là một cuốn nhật ký dày mở trang trống, bên phải là một hộp phiếu gỗ dài đầy phiếu có tab phân ngăn nhiều màu nhạt.",
+   "en": "A thick open diary with blank pages on the left, a long wooden card box with pastel divider tabs on the right."
+  },
+  "chuThich": {
+   "vi": "Nhật ký thì phải lật từng trang, hộp phiếu có ngăn thì rút đúng tấm. journald lưu log theo kiểu hộp phiếu.",
+   "en": "A diary must be leafed through, a card box with tabs gives you the exact card. journald stores logs the card-box way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bên trái là một cuốn nhật ký dày mở trang trống, bên phải là một hộp phiếu gỗ dài đầy phiếu có tab phân ngăn nhiều màu nhạt.\nVật chính: hộp phiếu có tab phân ngăn. Chỉ một điểm nhấn màu đỏ ở một tab nhô lên trong hộp phiếu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "01ccfb3c14"
+ },
+ "log-7-3-journalctl-xuat": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-3-journalctl-xuat-c8f25cc2f6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-3-journalctl-xuat-c8f25cc2f6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên bàn gỗ đặt cạnh nhau một mẩu giấy nhỏ, một tờ giấy khổ lớn kẻ nhiều cột trống, và một bàn tính gỗ cũ.",
+   "en": "A small paper slip, a large sheet ruled in empty columns and an old wooden abacus side by side on a table."
+  },
+  "chuThich": {
+   "vi": "Cùng một bộ giao dịch: mẩu tin ngắn để liếc, bảng đủ cột để soi, tệp số liệu để tính. journalctl -o chọn kiểu nào.",
+   "en": "Same transactions: a short slip to glance at, a full sheet to inspect, raw figures to compute with. journalctl -o picks the shape."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên bàn gỗ đặt cạnh nhau một mẩu giấy nhỏ, một tờ giấy khổ lớn kẻ nhiều cột trống, và một bàn tính gỗ cũ.\nVật chính: ba dạng của cùng một bản sao kê. Chỉ một điểm nhấn màu đỏ ở các hạt ở một hàng của bàn tính.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "fee3d18d27"
+ },
+ "log-7-4-journald-cau-hinh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-4-journald-cau-hinh-2c12ca534d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-4-journald-cau-hinh-2c12ca534d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc bể nước kính vuông đầy sát miệng, vòi bên trên vẫn nhỏ nước, nước cũ chảy tràn qua một khe ở thành bể xuống khay.",
+   "en": "A square glass tank full to the brim with a tap dripping in and old water spilling through a side slot into a tray."
+  },
+  "chuThich": {
+   "vi": "Bể có cỡ cố định, nước mới vào thì nước cũ phải ra. SystemMaxUse và MaxRetentionSec quyết định log cũ đi lúc nào.",
+   "en": "The tank has a fixed size, so new water pushes old water out. SystemMaxUse and MaxRetentionSec decide when old logs go."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc bể nước kính vuông đầy sát miệng, vòi bên trên vẫn nhỏ nước, nước cũ chảy tràn qua một khe ở thành bể xuống khay.\nVật chính: bể nước kính đầy và khe tràn. Chỉ một điểm nhấn màu đỏ ở van nhỏ ở khe tràn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4a61e1d19c"
+ },
+ "log-7-5-kernel-dmesg": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-5-kernel-dmesg-bb6b5b10ab.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-5-kernel-dmesg-bb6b5b10ab-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ điện chính của toà nhà mở cửa, hàng cầu dao đen xếp thẳng hàng, một cầu dao bị gạt xuống khác các cầu dao còn lại.",
+   "en": "A building's main electrical panel open, a straight row of black breakers with one flipped down unlike the rest."
+  },
+  "chuThich": {
+   "vi": "Hộ bị cắt điện không tự ghi được mình bị cắt. Phải đọc sổ của toà nhà: dmesg là nơi nhân ghi việc giết tiến trình vì hết RAM.",
+   "en": "A flat that lost power cannot note it down. Read the building's own book: dmesg is where the kernel records killing a process for memory."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ điện chính của toà nhà mở cửa, hàng cầu dao đen xếp thẳng hàng, một cầu dao bị gạt xuống khác các cầu dao còn lại.\nVật chính: hàng cầu dao trong tủ điện. Chỉ một điểm nhấn màu đỏ ở cầu dao bị gạt xuống.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "93a3226bf6"
+ },
+ "log-8-1-var-log": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-1-var-log-1cb92bbdc4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-1-var-log-1cb92bbdc4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một kệ gỗ thấp dựng nhiều bìa hồ sơ giấy gáy trơn, một bìa rút ra nằm mở trên mặt kệ, trong có vài tờ giấy trống.",
+   "en": "A low wooden shelf of plain paper folders, one pulled out and lying open on top with a few blank sheets."
+  },
+  "chuThich": {
+   "vi": "Mỗi bìa hồ sơ một việc: khách ra vào, phòng máy, thư từ. Trong /var/log cũng thế, biết việc gì thì biết mở tệp nào.",
+   "en": "One folder per matter: visitors, plant room, post. /var/log is the same, know the matter and you know the file to open."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một kệ gỗ thấp dựng nhiều bìa hồ sơ giấy gáy trơn, một bìa rút ra nằm mở trên mặt kệ, trong có vài tờ giấy trống.\nVật chính: kệ bìa hồ sơ và một bìa đang mở. Chỉ một điểm nhấn màu đỏ ở dây buộc của bìa hồ sơ đang mở.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "035258aef8"
+ },
+ "log-8-2-rsyslog": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-2-rsyslog-b9f471aa7a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-2-rsyslog-b9f471aa7a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng phân loại thư: một tủ hộc gỗ phía sau, trên bàn là ba khay thư, một bàn tay đeo găng đang đặt phong bì trống vào khay giữa.",
+   "en": "A mail sorting room with a wooden pigeonhole behind and three trays on the table, a gloved hand placing a blank envelope in the middle one."
+  },
+  "chuThich": {
+   "vi": "Bưu điện phân loại theo phong bì, không đọc thư bên trong. rsyslog cũng nhìn nguồn và mức rồi mới chọn hộc.",
+   "en": "The post office sorts by the envelope, not the letter. rsyslog looks at facility and severity, then picks the box."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng phân loại thư: một tủ hộc gỗ phía sau, trên bàn là ba khay thư, một bàn tay đeo găng đang đặt phong bì trống vào khay giữa.\nVật chính: phong bì đang được đặt vào khay. Chỉ một điểm nhấn màu đỏ ở con tem trơn trên phong bì.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "530e4a8229"
+ },
+ "log-8-4-auditd": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-4-auditd-9872fb53cc.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-4-auditd-9872fb53cc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cận cảnh cảm biến từ gắn trên khung cửa thép và cánh cửa hé mở, một sợi dây mảnh chạy từ cảm biến vào ống trên tường.",
+   "en": "A close view of a magnetic sensor on a steel door frame with the door ajar, a thin wire running into a conduit in the wall."
+  },
+  "chuThich": {
+   "vi": "Sổ khách ghi điều khách nói. Cảm biến ghi cánh cửa đã mở thật. auditd nối thẳng vào nhân nên khó chối.",
+   "en": "The visitor book records what people say. The sensor records that the door did open. auditd is wired to the kernel, so it is hard to deny."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Cận cảnh cảm biến từ gắn trên khung cửa thép và cánh cửa hé mở, một sợi dây mảnh chạy từ cảm biến vào ống trên tường.\nVật chính: cảm biến cửa trên khung thép. Chỉ một điểm nhấn màu đỏ ở đèn nhỏ trên cảm biến.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0cee69c8db"
+ },
+ "log-8-5-logrotate": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-5-logrotate-022a9570e8.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-5-logrotate-022a9570e8-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy thu ngân gỗ: một cuốn sổ mới mở trang trống trên mặt quầy, ngăn dưới xếp gọn các cuốn sổ cũ buộc dây.",
+   "en": "A wooden cash counter with a fresh ledger open on top and a tidy stack of old ledgers tied with string on the shelf below."
+  },
+  "chuThich": {
+   "vi": "Mỗi tối thay cuốn mới, cất cuốn cũ, bỏ cuốn quá hạn. Nếu thu ngân vẫn ghi vào cuốn cũ thì cuốn mới trống trơn.",
+   "en": "Each night a new book goes out, the old is stored, the expired thrown away. If the cashier keeps writing in the old one, the new stays empty."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy thu ngân gỗ: một cuốn sổ mới mở trang trống trên mặt quầy, ngăn dưới xếp gọn các cuốn sổ cũ buộc dây.\nVật chính: cuốn sổ mới và chồng sổ cũ buộc dây. Chỉ một điểm nhấn màu đỏ ở dây buộc của cuốn sổ cũ trên cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "78f4af8a8b"
+ },
+ "log-9-1-console": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-1-console-c389b5b849.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-1-console-c389b5b849-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ghế lái xe buýt cũ, trên táp-lô có một cuốn sổ tay nhỏ gài bút, ngoài kính chắn gió là đường phố buổi sớm mờ sương.",
+   "en": "An old bus driver's seat with a small notebook and pen on the dashboard, a misty early street beyond the windscreen."
+  },
+  "chuThich": {
+   "vi": "Chuyện xảy ra trên xe chỉ có sổ của tài xế ghi. Lỗi trong trình duyệt cũng vậy: máy chủ không biết, Console mới biết.",
+   "en": "What happens on the bus is only in the driver's notebook. Browser errors are the same: the server never knows, the Console does."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Ghế lái xe buýt cũ, trên táp-lô có một cuốn sổ tay nhỏ gài bút, ngoài kính chắn gió là đường phố buổi sớm mờ sương.\nVật chính: cuốn sổ tay trên táp-lô xe buýt. Chỉ một điểm nhấn màu đỏ ở cây bút gài trong sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d2db264e16"
+ },
+ "log-9-2-network": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-2-network-dfec02f944.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-2-network-dfec02f944-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Băng chuyền phân loại bưu kiện trong kho nhìn từ trên, các thùng bìa trơn cách đều nhau, một đoạn bị dồn ứ nhiều thùng.",
+   "en": "A parcel sorting conveyor from above with evenly spaced plain boxes and one section where many boxes have piled up."
+  },
+  "chuThich": {
+   "vi": "Hàng tới trễ thì xem chặng nào bị ứ. Cột Timing của bảng Network cho biết request chờ ở đâu.",
+   "en": "When a parcel is late, look for the stage where it piled up. The Timing tab in the Network panel shows where a request waited."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Băng chuyền phân loại bưu kiện trong kho nhìn từ trên, các thùng bìa trơn cách đều nhau, một đoạn bị dồn ứ nhiều thùng.\nVật chính: đoạn băng chuyền bị dồn ứ. Chỉ một điểm nhấn màu đỏ ở một thùng hàng ở đầu chỗ dồn ứ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "75f580c18a"
+ },
+ "log-9-3-har": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-3-har-ef938bbaa2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-3-har-ef938bbaa2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên bàn gỗ đặt một cuộn băng video cũ không nhãn cạnh bàn phím nhập mã PIN bằng thép, nửa bàn phím bị che bởi một miếng vải mờ.",
+   "en": "An old unlabelled video cassette on a wooden table beside a steel PIN pad half covered by translucent cloth."
+  },
+  "chuThich": {
+   "vi": "Đoạn băng giúp điều tra nhưng cũng quay cả mã PIN của khách. Tệp HAR chứa cookie và token, phải che trước khi gửi đi.",
+   "en": "The tape helps the investigation but also shows customers' PINs. A HAR file holds cookies and tokens, so mask them before sharing."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên bàn gỗ đặt một cuộn băng video cũ không nhãn cạnh bàn phím nhập mã PIN bằng thép, nửa bàn phím bị che bởi một miếng vải mờ.\nVật chính: cuộn băng video và bàn phím mã PIN bị che. Chỉ một điểm nhấn màu đỏ ở mép miếng vải che.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2d35d52009"
+ },
+ "log-9-5-loi-nguoi-dung": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-5-loi-nguoi-dung-4d4c7968a0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-5-loi-nguoi-dung-4d4c7968a0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc hộp thư góp ý nhỏ bằng gỗ treo cạnh cửa quán ăn, một mẩu giấy trống gấp đôi đang thò ra ở khe.",
+   "en": "A small wooden suggestion box hanging beside a restaurant door, a folded blank note sticking out of its slot."
+  },
+  "chuThich": {
+   "vi": "Khách không nói thì quán không biết canh nguội. Bộ thu lỗi phía trình duyệt chính là chiếc hộp đó.",
+   "en": "If guests say nothing, the kitchen never learns the soup was cold. A browser error collector is that box."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc hộp thư góp ý nhỏ bằng gỗ treo cạnh cửa quán ăn, một mẩu giấy trống gấp đôi đang thò ra ở khe.\nVật chính: hộp thư góp ý bằng gỗ. Chỉ một điểm nhấn màu đỏ ở mẩu giấy thò ra ở khe hộp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "cfa0462928"
+ },
+ "log-10-2-nginx-access-error": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-2-nginx-access-error-b52c4c9040.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-2-nginx-access-error-b52c4c9040-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy tính tiền có máy in hoá đơn đang nhả một dải giấy trống rất dài cuộn xuống sàn, cạnh đó là một cuốn sổ tay mỏng đóng lại.",
+   "en": "A shop counter with a receipt printer feeding a very long blank strip that curls to the floor, a thin closed notebook beside it."
+  },
+  "chuThich": {
+   "vi": "Hoá đơn ghi mọi lần bán, sổ tay chỉ ghi sự cố. Access log dùng để đếm, error log dùng để biết vì sao.",
+   "en": "Receipts record every sale, the notebook only trouble. The access log is for counting, the error log is for knowing why."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy tính tiền có máy in hoá đơn đang nhả một dải giấy trống rất dài cuộn xuống sàn, cạnh đó là một cuốn sổ tay mỏng đóng lại.\nVật chính: dải hoá đơn dài và cuốn sổ tay mỏng. Chỉ một điểm nhấn màu đỏ ở bìa cuốn sổ tay mỏng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "62dc8a3a88"
+ },
+ "log-10-4-log-node": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-4-log-node-e9e258863f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-4-log-node-e9e258863f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một sợi chỉ kéo dài nối qua bốn chiếc hộp gỗ nhỏ khác nhau đặt thành hàng trên bàn, mỗi hộp mở nắp có tờ giấy trống bên trong.",
+   "en": "A single thread running through four different small wooden boxes in a row, each open with a blank sheet inside."
+  },
+  "chuThich": {
+   "vi": "Mỗi nơi ghi sổ riêng, một mã xuyên suốt nối chúng lại. Request id là sợi chỉ qua nginx, Node và cơ sở dữ liệu.",
+   "en": "Each place keeps its own book, one code ties them together. The request id is the thread through nginx, Node and the database."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một sợi chỉ kéo dài nối qua bốn chiếc hộp gỗ nhỏ khác nhau đặt thành hàng trên bàn, mỗi hộp mở nắp có tờ giấy trống bên trong.\nVật chính: sợi chỉ nối qua bốn chiếc hộp. Chỉ một điểm nhấn màu đỏ ở sợi chỉ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "05ba0287d5"
+ },
+ "log-10-6-java-slf4j-cau-hinh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-6-java-slf4j-cau-hinh-c4f849ae20.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-6-java-slf4j-cau-hinh-c4f849ae20-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ổ cắm điện tròn hai chân kiểu châu Âu trên tường gỗ, một phích cắm đang cắm dở, dây dẫn chạy vòng xuống bàn.",
+   "en": "A round two-pin wall socket on a wooden wall with a plug halfway in, its cord curling down to the desk."
+  },
+  "chuThich": {
+   "vi": "Cục sạc không cần biết điện đến từ đâu, chỉ cần đúng ổ cắm. Mã gọi SLF4J, còn Logback hay Log4j2 đứng phía sau.",
+   "en": "A charger need not know where the power comes from, only that the socket fits. Code calls SLF4J, Logback or Log4j2 stands behind it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Ổ cắm điện tròn hai chân kiểu châu Âu trên tường gỗ, một phích cắm đang cắm dở, dây dẫn chạy vòng xuống bàn.\nVật chính: phích cắm đang cắm vào ổ điện. Chỉ một điểm nhấn màu đỏ ở thân phích cắm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e24b347fc3"
+ },
+ "log-10-7-java-mdc-json-hieu-nang": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-7-java-mdc-json-hieu-nang-71fddfcd64.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-7-java-mdc-json-hieu-nang-71fddfcd64-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn đón khách hội thảo phủ khăn, trên đó xếp hàng nhiều thẻ tên trống có dây đeo xám, một thẻ có dây đeo khác màu.",
+   "en": "A conference welcome table with rows of blank name badges on grey lanyards, one with a different coloured lanyard."
+  },
+  "chuThich": {
+   "vi": "Đeo thẻ tên thì đi đâu cũng biết là ai. MDC đeo mã request lên luồng, dòng log nào sau đó cũng mang theo mã.",
+   "en": "With a badge on, everyone knows who you are. MDC pins the request id on the thread, so every later log line carries it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn đón khách hội thảo phủ khăn, trên đó xếp hàng nhiều thẻ tên trống có dây đeo xám, một thẻ có dây đeo khác màu.\nVật chính: hàng thẻ tên trống có dây đeo. Chỉ một điểm nhấn màu đỏ ở dây đeo của một thẻ tên.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1ed772ab78"
+ },
+ "log-10-8-log-cau-truc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-8-log-cau-truc-91a6ee2be1.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-8-log-cau-truc-91a6ee2be1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khay gỗ chia ô vuông đựng hạt đậu: ba ô phân loại đúng từng màu đậu, một ô bị đổ lẫn lộn nhiều loại.",
+   "en": "A wooden tray divided into squares of beans, three squares sorted by kind and one square with everything mixed."
+  },
+  "chuThich": {
+   "vi": "Mỗi người ghi một kiểu thì không cộng được cột nào. Thống nhất tên trường và định dạng thì máy đếm giúp bạn.",
+   "en": "If everyone writes it their own way, no column adds up. Agree on field names and formats, and machines can count for you."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Khay gỗ chia ô vuông đựng hạt đậu: ba ô phân loại đúng từng màu đậu, một ô bị đổ lẫn lộn nhiều loại.\nVật chính: khay chia ô với một ô lẫn lộn. Chỉ một điểm nhấn màu đỏ ở một hạt đậu trong ô lẫn lộn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "00186fad12"
+ },
+ "log-10-9-tan-cong-web": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-9-tan-cong-web-3d041926d4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-9-tan-cong-web-3d041926d4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Dấu chân người trên tuyết mới buổi sáng, đi dọc sát tường nhà gỗ, dừng lại dưới từng ô cửa sổ.",
+   "en": "Footprints in fresh morning snow running close along a wooden house and stopping under each window."
+  },
+  "chuThich": {
+   "vi": "Dấu chân dừng ở từng cửa sổ không phải của người đưa thư. Một IP thử lần lượt nhiều đường dẫn lạ cũng để lại dấu như vậy.",
+   "en": "Footprints that stop at every window are not the postman's. One IP trying odd paths one after another leaves the same trail."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Dấu chân người trên tuyết mới buổi sáng, đi dọc sát tường nhà gỗ, dừng lại dưới từng ô cửa sổ.\nVật chính: vệt dấu chân dừng dưới từng cửa sổ. Chỉ một điểm nhấn màu đỏ ở rèm của ô cửa sổ cuối cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9dccc95719"
+ },
+ "log-11-1-router-wifi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-1-router-wifi-1ccc99b015.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-1-router-wifi-1ccc99b015-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc bảng trắng nhỏ vừa lau còn vệt mực mờ treo cạnh cổng ký túc xá, giẻ lau bảng đặt trên gờ.",
+   "en": "A small whiteboard just wiped clean with faint smears, hanging beside a dormitory gate, an eraser on its ledge."
+  },
+  "chuThich": {
+   "vi": "Sổ là bảng trắng xoá mỗi tối thì không ai trả lời được chuyện thứ Ba. Log router thường mất khi khởi động lại, nên gửi ra ngoài.",
+   "en": "If the book is a whiteboard wiped every night, nobody can answer about Tuesday. Router logs often vanish on reboot, so ship them out."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc bảng trắng nhỏ vừa lau còn vệt mực mờ treo cạnh cổng ký túc xá, giẻ lau bảng đặt trên gờ.\nVật chính: bảng trắng vừa bị lau sạch. Chỉ một điểm nhấn màu đỏ ở chiếc bút dạ trên gờ bảng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "841d10aaac"
+ },
+ "log-11-2-dns": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-2-dns-e365f4e086.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-2-dns-e365f4e086-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bảng chỉ dẫn các công ty ở sảnh toà nhà bằng gỗ với nhiều thanh tên trống, một chiếc ghế và chuông hỏi đường phía dưới.",
+   "en": "A wooden lobby directory board with many blank name slats, a chair and a call bell below it."
+  },
+  "chuThich": {
+   "vi": "Ai hỏi đường tới đâu cũng lộ ra họ định gặp ai. Log DNS ghi lại câu hỏi, kể cả khi sau đó bị chặn.",
+   "en": "Asking for directions reveals who you want to meet. DNS logs keep the question, even when the visit was blocked."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bảng chỉ dẫn các công ty ở sảnh toà nhà bằng gỗ với nhiều thanh tên trống, một chiếc ghế và chuông hỏi đường phía dưới.\nVật chính: bảng chỉ dẫn với các thanh tên trống. Chỉ một điểm nhấn màu đỏ ở một thanh tên trống trên bảng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "64848dfb49"
+ },
+ "log-11-3-firewall-windows": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-3-firewall-windows-8383a3b7f2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-3-firewall-windows-8383a3b7f2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cánh cửa gỗ dày có mắt thần bằng đồng, trên chiếc kệ nhỏ cạnh cửa đặt một cuốn sổ nhỏ có bút buộc dây.",
+   "en": "A thick wooden door with a brass peephole, a small notebook with a tethered pen on the shelf beside it."
+  },
+  "chuThich": {
+   "vi": "Cửa khoá giữ người lạ ở ngoài dù có ghi sổ hay không. pfirewall.log chỉ có khi bạn bật việc ghi sổ đó.",
+   "en": "A locked door keeps strangers out whether or not you write it down. pfirewall.log exists only once you turn the book-keeping on."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Cánh cửa gỗ dày có mắt thần bằng đồng, trên chiếc kệ nhỏ cạnh cửa đặt một cuốn sổ nhỏ có bút buộc dây.\nVật chính: mắt thần trên cánh cửa và cuốn sổ cạnh cửa. Chỉ một điểm nhấn màu đỏ ở sợi dây buộc bút.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "79e63f3c23"
+ },
+ "log-11-4-ufw-iptables": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-4-ufw-iptables-75e4f6de32.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-4-ufw-iptables-75e4f6de32-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một con dấu gỗ và một hộp mực dấu nhỏ gần cạn đặt trên trang giấy có vài vết đóng dấu tròn nhạt dần.",
+   "en": "A wooden stamp and a nearly dry ink pad on a page with a few round stamp marks fading out."
+  },
+  "chuThich": {
+   "vi": "Hộp mực nhỏ nên chỉ vài người đầu có dấu. Giới hạn ghi của ufw làm log ít hơn số gói bị chặn thật.",
+   "en": "The ink pad is small, so only the first few get a mark. ufw's log limit means fewer lines than packets really blocked."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một con dấu gỗ và một hộp mực dấu nhỏ gần cạn đặt trên trang giấy có vài vết đóng dấu tròn nhạt dần.\nVật chính: con dấu gỗ và hộp mực gần cạn. Chỉ một điểm nhấn màu đỏ ở mực còn lại trong hộp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e9b16fb6a4"
+ },
+ "log-11-6-vpn": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-6-vpn-d7c2dc4ebe.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-6-vpn-d7c2dc4ebe-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Lối vào dành cho nhân viên ở bên hông toà nhà lúc chập tối, cánh cửa thép hé mở, một chiếc thẻ trắng rơi trên bậc thềm.",
+   "en": "A staff side entrance at dusk with the steel door ajar and a plain white badge dropped on the step."
+  },
+  "chuThich": {
+   "vi": "Thẻ rơi vào tay ai thì cửa vẫn mở cho người đó. Log VPN ghi đúng tên thẻ, chưa chắc đúng người.",
+   "en": "A dropped badge opens the door for whoever finds it. VPN logs name the badge correctly, not always the person."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Lối vào dành cho nhân viên ở bên hông toà nhà lúc chập tối, cánh cửa thép hé mở, một chiếc thẻ trắng rơi trên bậc thềm.\nVật chính: chiếc thẻ rơi trên bậc thềm. Chỉ một điểm nhấn màu đỏ ở dây đeo của chiếc thẻ rơi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "64578eecc7"
+ },
+ "log-12-1-postgres-log": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-12-1-postgres-log-376ea82eb6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-12-1-postgres-log-376ea82eb6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy lễ tân khách sạn nhỏ ban đêm: cuốn sổ trực mở trang trống dưới đèn bàn chao xanh, bên cạnh là chuông đồng.",
+   "en": "A small hotel desk at night with an open blank duty book under a green-shaded lamp and a brass bell beside it."
+  },
+  "chuThich": {
+   "vi": "Chỉ ghi có phàn nàn thì quản lý chẳng làm được gì. Log PostgreSQL có ích khi dòng nào cũng đủ giờ, ai, database nào.",
+   "en": "A note saying just complaint helps nobody. PostgreSQL logs are useful when every line has the time, the user and the database."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy lễ tân khách sạn nhỏ ban đêm: cuốn sổ trực mở trang trống dưới đèn bàn chao xanh, bên cạnh là chuông đồng.\nVật chính: cuốn sổ trực dưới đèn bàn. Chỉ một điểm nhấn màu đỏ ở cây bút máy trên trang sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3d49f73d7b"
+ },
+ "log-12-2-slow-query": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-12-2-slow-query-0098dfa6b1.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-12-2-slow-query-0098dfa6b1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc camera đo tốc độ trên cột thép bên quốc lộ lúc hoàng hôn, vệt đèn xe kéo dài phía dưới.",
+   "en": "A speed camera on a steel pole beside a highway at dusk with long car light trails below."
+  },
+  "chuThich": {
+   "vi": "Camera chỉ chụp xe chạy quá ngưỡng. log_min_duration_statement cũng chỉ ghi câu SQL chậm hơn mức bạn đặt.",
+   "en": "The camera only photographs cars over the limit. log_min_duration_statement likewise records only SQL slower than your threshold."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc camera đo tốc độ trên cột thép bên quốc lộ lúc hoàng hôn, vệt đèn xe kéo dài phía dưới.\nVật chính: camera đo tốc độ trên cột. Chỉ một điểm nhấn màu đỏ ở vệt đèn hậu của một chiếc xe.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1c674b423f"
+ },
+ "log-12-3-kiem-toan-db": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-12-3-kiem-toan-db-50df352ee7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-12-3-kiem-toan-db-50df352ee7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cầu thang bộ trong toà nhà cũ nhìn từ dưới lên, trên tường chiếu nghỉ có camera nhỏ, tay vịn gỗ xoắn lên nhiều tầng.",
+   "en": "An old building's stairwell seen from below with a small camera on the landing wall, a wooden handrail spiralling upward."
+  },
+  "chuThich": {
+   "vi": "Khách ghi sổ tầng ba rồi đi thang bộ lên tầng bảy. pgAudit ghi điều thật sự đã chạy, không chỉ câu lệnh được gõ.",
+   "en": "A visitor signs for floor three and walks up to seven. pgAudit records what really ran, not only the text that was typed."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cầu thang bộ trong toà nhà cũ nhìn từ dưới lên, trên tường chiếu nghỉ có camera nhỏ, tay vịn gỗ xoắn lên nhiều tầng.\nVật chính: cầu thang bộ và camera ở chiếu nghỉ. Chỉ một điểm nhấn màu đỏ ở đèn nhỏ trên camera.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "775313ecfa"
+ },
+ "log-13-1-docker-logs": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-13-1-docker-logs-fd15a87c6a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-13-1-docker-logs-fd15a87c6a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Đài kiểm soát không lưu lúc bình minh nhìn từ đường băng, một máy bay nhỏ đỗ phía trước.",
+   "en": "An airport control tower at dawn seen from the runway with a small aircraft parked in front."
+  },
+  "chuThich": {
+   "vi": "Hộp đen ghi tổ lái nói gì, đài kiểm soát ghi máy bay cất và hạ lúc nào. docker logs và docker events cũng chia nhau như vậy.",
+   "en": "The recorder keeps what the crew said, the tower keeps take-offs and landings. docker logs and docker events split the job that way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Đài kiểm soát không lưu lúc bình minh nhìn từ đường băng, một máy bay nhỏ đỗ phía trước.\nVật chính: đài kiểm soát và chiếc máy bay. Chỉ một điểm nhấn màu đỏ ở đèn trên đỉnh đài kiểm soát.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "13ffa950f1"
+ },
+ "log-13-2-kubernetes": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-13-2-kubernetes-2ea17a8e32.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-13-2-kubernetes-2ea17a8e32-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng bệnh yên tĩnh có hai giường trắng gọn gàng, một giường trống vừa dọn, cuối giường kia treo bảng kẹp hồ sơ trống.",
+   "en": "A quiet hospital room with two neat white beds, one just vacated, a blank chart clipboard hanging at the foot of the other."
+  },
+  "chuThich": {
+   "vi": "Bệnh nhân chuyển giường thì nhật ký cũ dễ mất theo. Pod bị thay thì xem log --previous và kubectl get events.",
+   "en": "When a patient changes beds the old notes can go missing. When a pod is replaced, check logs --previous and kubectl get events."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng bệnh yên tĩnh có hai giường trắng gọn gàng, một giường trống vừa dọn, cuối giường kia treo bảng kẹp hồ sơ trống.\nVật chính: giường trống và bảng hồ sơ cuối giường. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp trên bảng hồ sơ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e9eb05a96d"
+ },
+ "log-13-3-cdn-proxy": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-13-3-cdn-proxy-d97e80671e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-13-3-cdn-proxy-d97e80671e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một kiện hàng trên bàn dán chồng ba lớp nhãn trống, góc lớp trên cùng đang bong để lộ lớp dưới.",
+   "en": "A parcel on a table with three blank labels stuck on top of each other, the corner of the top one peeling to show those beneath."
+  },
+  "chuThich": {
+   "vi": "Nhãn bưu cục dán thì tin được, nhãn người gửi tự viết thì không. Với X-Forwarded-For, chỉ tin phần do proxy của mình thêm.",
+   "en": "Trust the label your own depot stuck on, not the one the sender wrote. In X-Forwarded-For, trust only what your proxy added."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một kiện hàng trên bàn dán chồng ba lớp nhãn trống, góc lớp trên cùng đang bong để lộ lớp dưới.\nVật chính: ba lớp nhãn dán chồng trên kiện hàng. Chỉ một điểm nhấn màu đỏ ở góc nhãn đang bong.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0bcc03bc02"
+ },
+ "log-13-4-cloud": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-13-4-cloud-5cc49181d5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-13-4-cloud-5cc49181d5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mô hình một toà chung cư nhỏ bằng bìa cứng lúc tối, vài ô cửa sổ sáng đèn vàng, dưới cổng có hàng rào và chòi gác nhỏ.",
+   "en": "A cardboard model of an apartment block at night with a few lit windows, a gate and a tiny guard booth below."
+  },
+  "chuThich": {
+   "vi": "Trong nhà là chuyện của cư dân, ổ khoá và cổng có sổ riêng. Trên cloud cũng vậy: log ứng dụng, CloudTrail và flow log là ba cuốn.",
+   "en": "Inside is the residents' business, locks and the gate have their own books. In the cloud: app logs, CloudTrail and flow logs are three books."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Mô hình một toà chung cư nhỏ bằng bìa cứng lúc tối, vài ô cửa sổ sáng đèn vàng, dưới cổng có hàng rào và chòi gác nhỏ.\nVật chính: mô hình chung cư có ô cửa sáng đèn. Chỉ một điểm nhấn màu đỏ ở thanh chắn ở cổng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "dcfd1e3e3b"
+ },
+ "log-14-1-brute-force": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-1-brute-force-c178629d42.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-1-brute-force-c178629d42-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc xô kim loại đầy chìa khoá cũ đặt trước ngưỡng cửa gỗ, vài chìa rơi vãi quanh ổ khoá đồng.",
+   "en": "A metal bucket full of old keys in front of a wooden door, a few keys scattered below the brass lock."
+  },
+  "chuThich": {
+   "vi": "Một cửa, cả xô chìa: đó là brute force. Nhìn log thấy cùng một tài khoản sai hàng trăm lần trong vài phút.",
+   "en": "One door and a whole bucket of keys: that is brute force. In the log, one account fails hundreds of times within minutes."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc xô kim loại đầy chìa khoá cũ đặt trước ngưỡng cửa gỗ, vài chìa rơi vãi quanh ổ khoá đồng.\nVật chính: xô chìa khoá trước cánh cửa. Chỉ một điểm nhấn màu đỏ ở một chiếc chìa rơi trên ngưỡng cửa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5ad7f3f05c"
+ },
+ "log-14-2-dang-nhap-la": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-2-dang-nhap-la-78e6c33eac.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-2-dang-nhap-la-78e6c33eac-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chùm đèn pin rọi vào cửa trước toà nhà lúc nửa đêm, xe đẩy dụng cụ lau dọn đứng một mình trước cửa kính.",
+   "en": "A torch beam on a building's front door at midnight, a cleaning trolley standing alone before the glass."
+  },
+  "chuThich": {
+   "vi": "Xe lau dọn thì quen, nhưng quen lúc bảy giờ sáng ở cửa sau. Có đường nền mới biết lúc hai giờ sáng là lạ.",
+   "en": "The trolley is familiar, but at seven in the morning by the back door. Only a baseline tells you two a.m. is strange."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chùm đèn pin rọi vào cửa trước toà nhà lúc nửa đêm, xe đẩy dụng cụ lau dọn đứng một mình trước cửa kính.\nVật chính: xe đẩy lau dọn đứng trước cửa lúc nửa đêm. Chỉ một điểm nhấn màu đỏ ở chiếc xô trên xe đẩy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e2401c975d"
+ },
+ "log-14-3-leo-thang": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-3-leo-thang-ebb47aa5cd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-3-leo-thang-ebb47aa5cd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cửa sổ gỗ hé mở một khe nhỏ, trên bệ cửa đặt một chiếc chìa khoá mới sáng bóng cạnh chìa khoá cũ.",
+   "en": "A wooden window left ajar, a shiny newly cut key next to an old one on the sill."
+  },
+  "chuThich": {
+   "vi": "Kẻ trộm đánh thêm chìa và để hé cửa sổ để lần sau vào lại. Trong log: tài khoản mới, khoá SSH mới, cron mới.",
+   "en": "A thief cuts a spare key and leaves a window ajar for next time. In logs: a new account, a new SSH key, a new cron job."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cửa sổ gỗ hé mở một khe nhỏ về đêm, trên bệ cửa đặt một chiếc chìa khoá mới sáng bóng cạnh chìa khoá cũ.\nVật chính: cửa sổ hé mở và hai chiếc chìa khoá. Chỉ một điểm nhấn màu đỏ ở vòng đeo của chiếc chìa mới.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "342a88ba6b"
+ },
+ "log-14-4-xoa-dau-vet": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-4-xoa-dau-vet-cc3e8aa987.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-4-xoa-dau-vet-cc3e8aa987-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cuốn sổ mở với một trang đã bị xé, mép cuống giấy răng cưa còn sát gáy, các trang bên cạnh trống.",
+   "en": "An open book with one page torn out, the ragged stub still at the spine, blank pages around it."
+  },
+  "chuThich": {
+   "vi": "Trang bị xé thì cuống giấy vẫn còn. Khoảng trống thời gian và bản log đã gửi sang máy khác tố cáo việc xoá.",
+   "en": "A torn page leaves its stub. A gap in time and the copy already sent elsewhere give the deletion away."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cuốn sổ mở với một trang đã bị xé, mép cuống giấy răng cưa còn sát gáy, các trang bên cạnh trống.\nVật chính: mép cuống giấy của trang bị xé. Chỉ một điểm nhấn màu đỏ ở sợi chỉ khâu gáy sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4816a55931"
+ },
+ "log-14-5-dong-thoi-gian": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-5-dong-thoi-gian-7b4b25e14f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-5-dong-thoi-gian-7b4b25e14f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba chiếc đồng hồ khác loại đặt cạnh nhau trên bàn: đồng hồ quả quýt, đồng hồ đeo tay, đồng hồ để bàn, mặt chỉ có vạch, kim chỉ hơi lệch nhau.",
+   "en": "A pocket watch, a wristwatch and a desk clock side by side with tick-only faces, their hands slightly out of step."
+  },
+  "chuThich": {
+   "vi": "Ba nhân chứng, ba chiếc đồng hồ lệch nhau. Phải đưa về một giờ chung rồi mới nói được việc nào xảy ra trước.",
+   "en": "Three witnesses, three clocks out of step. Bring them to one time first, then decide what happened before what."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba chiếc đồng hồ khác loại đặt cạnh nhau trên bàn: đồng hồ quả quýt, đồng hồ đeo tay, đồng hồ để bàn, mặt chỉ có vạch, kim chỉ hơi lệch nhau.\nVật chính: ba chiếc đồng hồ chỉ lệch nhau. Chỉ một điểm nhấn màu đỏ ở kim phút của đồng hồ để bàn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f04a2d2125"
+ },
+ "log-14-6-mitre-attack": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-6-mitre-attack-1df37b072d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-6-mitre-attack-1df37b072d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một bức tường ghim bản đồ gồm rất nhiều thẻ trống xếp thành cột đều nhau, vài thẻ được nối bằng một sợi chỉ.",
+   "en": "A pinboard with many blank cards arranged in even columns, a few joined by one thread."
+  },
+  "chuThich": {
+   "vi": "Mọi bệnh viện gọi cùng một bệnh bằng cùng một mã. ATT&CK cho các đội an ninh một bảng tên chung, và cho thấy cột nào mình chưa nhìn tới.",
+   "en": "Every hospital uses one code for one disease. ATT&CK gives security teams shared names, and shows which columns you cannot see."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một bức tường ghim bản đồ gồm rất nhiều thẻ trống xếp thành cột đều nhau, vài thẻ được nối bằng một sợi chỉ.\nVật chính: các cột thẻ trống trên tường. Chỉ một điểm nhấn màu đỏ ở sợi chỉ nối vài tấm thẻ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8148fa4d03"
+ },
+ "log-14-7-siem-sigma": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-7-siem-sigma-fd2a179c6d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-14-7-siem-sigma-fd2a179c6d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ điều khiển báo cháy treo tường mở nắp, rất nhiều sợi dây gọn gàng từ các hướng đi vào một bảng đèn, một đèn sáng.",
+   "en": "A wall-mounted fire alarm panel opened up, many tidy wires running in to one board of lamps with a single lamp lit."
+  },
+  "chuThich": {
+   "vi": "Một cảm biến có thể nhầm, hai phòng cùng tầng trong một phút thì không. SIEM nối nhiều nguồn log để báo đúng.",
+   "en": "One sensor may be wrong, two rooms on a floor within a minute are not. A SIEM joins many log sources to raise the right alarm."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ điều khiển báo cháy treo tường mở nắp, rất nhiều sợi dây gọn gàng từ các hướng đi vào một bảng đèn, một đèn sáng.\nVật chính: tủ báo cháy với các bó dây. Chỉ một điểm nhấn màu đỏ ở chiếc đèn đang sáng trên bảng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a3b8ed7484"
+ },
+ "log-15-1-vi-sao-tap-trung": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-1-vi-sao-tap-trung-86e2db942b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-1-vi-sao-tap-trung-86e2db942b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Năm cuốn sổ nhỏ giống nhau chụm lại quanh một tập hồ sơ lớn mở trên bàn gỗ, tập hồ sơ có các bản sao trang trống.",
+   "en": "Five identical small notebooks gathered around one large open binder holding copies of blank pages."
+  },
+  "chuThich": {
+   "vi": "Năm chi nhánh, năm cuốn sổ, một nơi xem chung. Gom log về một chỗ thì so được và máy hỏng vẫn còn bản sao.",
+   "en": "Five branches, five books, one place to read them. Central logs let you compare, and a dead machine still leaves its copy."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Năm cuốn sổ nhỏ giống nhau chụm lại quanh một tập hồ sơ lớn mở trên bàn gỗ, tập hồ sơ có các bản sao trang trống.\nVật chính: tập hồ sơ lớn gom bản sao từ năm cuốn sổ. Chỉ một điểm nhấn màu đỏ ở dây buộc tập hồ sơ lớn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e14a964d3f"
+ },
+ "log-15-2-loki-grafana": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-2-loki-grafana-f3d11badf0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-2-loki-grafana-f3d11badf0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kho hàng có các thùng nhựa lớn xếp trên kệ, mỗi thùng dán miếng nhãn trơn màu khác nhau, một thùng được kéo ra để lộ các gói nhỏ bên trong.",
+   "en": "Large storage bins on warehouse shelves, each with a plain sticker of a different colour, one pulled out to show small packets inside."
+  },
+  "chuThich": {
+   "vi": "Tìm đúng thùng theo nhãn, rồi mới lục trong thùng. Loki chỉ đánh chỉ mục nhãn, phần còn lại quét từng dòng.",
+   "en": "Find the bin by its label, then search inside. Loki indexes only labels and scans the lines for the rest."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kho hàng có các thùng nhựa lớn xếp trên kệ, mỗi thùng dán miếng nhãn trơn màu khác nhau, một thùng được kéo ra để lộ các gói nhỏ bên trong.\nVật chính: thùng được kéo ra khỏi kệ. Chỉ một điểm nhấn màu đỏ ở miếng nhãn trên thùng được kéo ra.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "927bf326ac"
+ },
+ "log-15-3-elk": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-3-elk-61b540c395.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-3-elk-61b540c395-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn thủ thư với hàng chục tấm phiếu trống xếp thành hình quạt quanh một cuốn sách duy nhất.",
+   "en": "A librarian's desk with dozens of blank cards fanned out around a single book."
+  },
+  "chuThich": {
+   "vi": "Viết sẵn phiếu cho mọi từ của mọi cuốn thì tìm tức thì, nhưng tốn công và tốn chỗ. Elasticsearch đổi dung lượng lấy tốc độ như thế.",
+   "en": "Writing a card for every word makes finding instant but costs work and space. Elasticsearch trades storage for speed the same way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn thủ thư với hàng chục tấm phiếu trống xếp thành hình quạt quanh một cuốn sách duy nhất.\nVật chính: những tấm phiếu trống xếp quanh một cuốn sách. Chỉ một điểm nhấn màu đỏ ở bìa cuốn sách.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "99660039ec"
+ },
+ "log-15-4-windows-ve-trung-tam": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-4-windows-ve-trung-tam-2251442edf.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-4-windows-ve-trung-tam-2251442edf-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng camera nhỏ khoá cửa lưới sắt, bên trong là tủ máy ghi hình có đèn nhỏ, nhiều sợi cáp từ trần đi vào.",
+   "en": "A small recording room behind a locked steel mesh door, a cabinet of recorders with tiny lights and many cables coming from the ceiling."
+  },
+  "chuThich": {
+   "vi": "Kẻ trộm xé được cuốn sổ ở quầy, không với tới phòng ghi hình khoá riêng. Gửi sự kiện Windows ra máy khác cũng vì thế.",
+   "en": "A thief can tear the front-desk book but cannot reach the locked recording room. That is why Windows events go to another machine."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng camera nhỏ khoá cửa lưới sắt, bên trong là tủ máy ghi hình có đèn nhỏ, nhiều sợi cáp từ trần đi vào.\nVật chính: tủ máy ghi hình sau cửa lưới. Chỉ một điểm nhấn màu đỏ ở ổ khoá trên cửa lưới.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4cd8ce8fa6"
+ },
+ "log-16-1-luu-bao-lau": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-1-luu-bao-lau-4d95601dcb.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-1-luu-bao-lau-4d95601dcb-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ngăn kéo bàn gỗ mở, bên trong chia ba ngăn: một ngăn đầy hoá đơn trống vụn, một ngăn có vài tờ phẳng, một ngăn có một phong bì dày.",
+   "en": "An open desk drawer in three compartments: crumpled blank receipts, a few flat sheets, and one thick envelope."
+  },
+  "chuThich": {
+   "vi": "Hoá đơn siêu thị giữ một tuần, giấy bảo hành giữ hai năm. Mỗi loại log cũng cần một thời hạn riêng.",
+   "en": "Grocery receipts stay a week, warranty papers two years. Each kind of log needs its own time limit too."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Ngăn kéo bàn gỗ mở, bên trong chia ba ngăn: một ngăn đầy hoá đơn trống vụn, một ngăn có vài tờ phẳng, một ngăn có một phong bì dày.\nVật chính: ngăn kéo chia ba ngăn giấy tờ. Chỉ một điểm nhấn màu đỏ ở dây buộc phong bì dày.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f152c2798a"
+ },
+ "log-16-2-dung-luong-chi-phi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-2-dung-luong-chi-phi-7dc690e9eb.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-2-dung-luong-chi-phi-7dc690e9eb-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Vòi nước đồng cũ nhỏ từng giọt xuống chiếc xô kẽm đã đầy tràn, nước loang trên nền gỗ.",
+   "en": "An old brass tap dripping into a zinc bucket already overflowing onto the wooden floor."
+  },
+  "chuThich": {
+   "vi": "Từng giọt thì rẻ, nhỏ cả tháng thì thành tiền. Log debug quên tắt trên production cũng chảy đều như vậy.",
+   "en": "Each drip is cheap, a month of dripping is a bill. Debug logging left on in production leaks the same way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Vòi nước đồng cũ nhỏ từng giọt xuống chiếc xô kẽm đã đầy tràn, nước loang trên nền gỗ.\nVật chính: vòi nước nhỏ giọt và chiếc xô tràn. Chỉ một điểm nhấn màu đỏ ở tay vặn của vòi nước.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "976420e010"
+ },
+ "log-16-3-khong-log-bi-mat": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-3-khong-log-bi-mat-e0a3808eab.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-3-khong-log-bi-mat-e0a3808eab-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cuốn sổ khách mở trang trống, giữa trang có một chiếc chìa khoá nhà bị kẹp lại bằng băng dính trong.",
+   "en": "An open visitor book with blank pages and a house key taped in the middle of one page."
+  },
+  "chuThich": {
+   "vi": "Ghi ai tới lúc nào là đủ, đừng dán luôn chìa khoá vào sổ. Log cả request là chép mật khẩu và token vào chỗ nhiều người đọc.",
+   "en": "Write who came and when, do not tape the key into the book. Logging whole requests copies passwords and tokens where many can read."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cuốn sổ khách mở trang trống, giữa trang có một chiếc chìa khoá nhà bị kẹp lại bằng băng dính trong.\nVật chính: chiếc chìa khoá dán trong cuốn sổ. Chỉ một điểm nhấn màu đỏ ở băng dính giữ chiếc chìa khoá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9f3039fdef"
+ },
+ "log-16-4-toan-ven-quyen": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-4-toan-ven-quyen-18c61c3004.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-4-toan-ven-quyen-18c61c3004-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chiếc hộp thép nhỏ gắn chặt vào tường có khe bỏ một chiều, một thẻ nhớ trơn đang nằm nửa trong khe.",
+   "en": "A small steel box bolted to a wall with a one-way slot, a plain memory card halfway in."
+  },
+  "chuThich": {
+   "vi": "Bỏ vào được, lấy ra thì không. Bản sao log cần một nơi mà người có quyền xoá ở máy gốc cũng không với tới.",
+   "en": "Things go in, nothing comes out. A log copy needs a place that even the admin of the original machine cannot reach."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Chiếc hộp thép nhỏ gắn chặt vào tường có khe bỏ một chiều, một thẻ nhớ trơn đang nằm nửa trong khe.\nVật chính: hộp thép có khe một chiều. Chỉ một điểm nhấn màu đỏ ở thẻ nhớ ở khe hộp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b7da2af258"
+ },
+ "log-16-5-nep-hang-ngay": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-5-nep-hang-ngay-b8980677f1.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-5-nep-hang-ngay-b8980677f1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Máy bay cánh quạt nhỏ đỗ trên sân bay lúc bình minh, bậc chặn bánh xe đặt dưới bánh, trên cánh có bảng kẹp danh sách kiểm trống.",
+   "en": "A small propeller plane parked at dawn with wheel chocks, a clipboard with a blank checklist on the wing."
+  },
+  "chuThich": {
+   "vi": "Bay cả nghìn lần vẫn đi một vòng kiểm máy bay. Xem log mười phút mỗi sáng thì điều lạ mới nổi lên.",
+   "en": "After a thousand flights the pilot still walks around the plane. Ten minutes of logs each morning is what makes the odd thing stand out."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Máy bay cánh quạt nhỏ đỗ trên sân bay lúc bình minh, bậc chặn bánh xe đặt dưới bánh, trên cánh có bảng kẹp danh sách kiểm trống.\nVật chính: chiếc máy bay nhỏ và bảng danh sách kiểm. Chỉ một điểm nhấn màu đỏ ở dải vải đánh dấu gắn ở ống đo gió.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ad40c9e0e1"
+ },
+ "log-16-6-chinh-sach-log": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-6-chinh-sach-log-f457932abf.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-16-6-chinh-sach-log-f457932abf-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cánh cửa tủ lạnh trắng trong bếp chung, một tờ giấy trống ngắn được giữ bằng hai nam châm tròn.",
+   "en": "A white fridge door in a shared kitchen with one short blank sheet held by two round magnets."
+  },
+  "chuThich": {
+   "vi": "Nội quy dài thì không ai đọc, tờ giấy trên tủ lạnh thì ai cũng đọc. Chính sách log nên dài đúng một trang.",
+   "en": "Nobody reads the long contract, everybody reads the note on the fridge. A logging policy should fit on one page."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cánh cửa tủ lạnh trắng trong bếp chung, một tờ giấy trống ngắn được giữ bằng hai nam châm tròn.\nVật chính: tờ giấy ngắn trên cửa tủ lạnh. Chỉ một điểm nhấn màu đỏ ở một chiếc nam châm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2a0ba52f38"
+ },
+ "log-17-3-nghe-chung-chi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-17-3-nghe-chung-chi-d0af5e908f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-17-3-nghe-chung-chi-d0af5e908f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba chiếc ống nghe giống nhau treo trên ba móc gỗ, dưới mỗi móc là một chiếc túi nghề khác nhau: túi cứu thương, cặp da, hộp dụng cụ.",
+   "en": "Three identical stethoscopes on wooden hooks, each above a different bag: a first-aid kit, a leather briefcase and a tool case."
+  },
+  "chuThich": {
+   "vi": "Cùng một ống nghe, ba bác sĩ nghe ba thứ khác nhau. SOC, SRE và backend cũng đọc cùng log với câu hỏi khác nhau.",
+   "en": "Same stethoscope, three doctors listening for different things. SOC, SRE and backend read the same logs with different questions."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba chiếc ống nghe giống nhau treo trên ba móc gỗ, dưới mỗi móc là một chiếc túi nghề khác nhau: túi cứu thương, cặp da, hộp dụng cụ.\nVật chính: ba chiếc ống nghe giống nhau. Chỉ một điểm nhấn màu đỏ ở ống dây của chiếc ống nghe ở giữa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4db8988003"
+ },
+ "log-18-1-de-bai": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-1-de-bai-28ec2fceb7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-1-de-bai-28ec2fceb7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cánh cửa gỗ sau của tiệm nhỏ có vết cạy ở mép khung gần ổ khoá, vụn gỗ rơi trên bậc thềm buổi sáng.",
+   "en": "The back door of a small shop with pry marks near the lock and wood splinters on the step in morning light."
+  },
+  "chuThich": {
+   "vi": "Chỉ thấy vết cạy thì chưa biết chuyện gì đã xảy ra. Đề bài cuối khoá: ghép nhiều cuốn sổ để kể lại đêm đó.",
+   "en": "Pry marks alone do not tell the story. The final case: join several logs to reconstruct that night."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cánh cửa gỗ sau của tiệm nhỏ có vết cạy ở mép khung gần ổ khoá, vụn gỗ rơi trên bậc thềm buổi sáng.\nVật chính: vết cạy trên khung cửa. Chỉ một điểm nhấn màu đỏ ở dải băng chắn ngang tay nắm cửa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "21222fbb61"
+ },
+ "log-18-2-thu-thap": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-2-thu-thap-00d5fbf5d9.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-2-thu-thap-00d5fbf5d9-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Túi tang vật bằng nhựa trong đã dán niêm phong, bên trong là một ổ cứng nhỏ trơn, cạnh là đôi găng tay và bút.",
+   "en": "A sealed clear evidence bag containing a small plain hard drive, with gloves and a pen beside it."
+  },
+  "chuThich": {
+   "vi": "Niêm phong rách là biết đã có người chạm vào. Mã băm SHA-256 là con niêm phong của tệp log.",
+   "en": "A broken seal shows someone touched it. A SHA-256 hash is the seal on a log file."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Túi tang vật bằng nhựa trong đã dán niêm phong, bên trong là một ổ cứng nhỏ trơn, cạnh là đôi găng tay và bút.\nVật chính: túi tang vật niêm phong. Chỉ một điểm nhấn màu đỏ ở dải niêm phong trên miệng túi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "07754afb64"
+ },
+ "log-18-3-dieu-tra": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-3-dieu-tra-e859b02a76.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-3-dieu-tra-e859b02a76-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc áo len xám trên bàn có một sợi len tuột ra, sợi len chạy ngoằn ngoèo tới một nút thắt nhỏ.",
+   "en": "A grey wool sweater on a table with one loose strand trailing across the wood to a small knot."
+  },
+  "chuThich": {
+   "vi": "Lần theo một đầu sợi tới nút kế tiếp, đừng cắt cả áo. Từ một IP tới một tài khoản, rồi tới một tệp.",
+   "en": "Follow one strand to the next knot, do not cut the sweater. From an IP to an account, then to a file."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc áo len xám trên bàn có một sợi len tuột ra, sợi len chạy ngoằn ngoèo tới một nút thắt nhỏ.\nVật chính: sợi len tuột ra từ chiếc áo. Chỉ một điểm nhấn màu đỏ ở nút thắt trên sợi len.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c48341ece9"
+ },
+ "log-0-1-moi-truong-lab": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-0-1-moi-truong-lab-d903cdd426.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-0-1-moi-truong-lab-d903cdd426-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khoang lái của một chiếc xe tập lái nhìn từ cửa bên phụ mở, sàn xe bên ghế phụ có thêm một bàn đạp phanh, thảm sàn cao su đen, ngoài kính là sân tập trống có cọc tiêu.",
+   "en": "The front of a driving-school car seen through the open passenger door, with an extra brake pedal on the passenger side and an empty practice yard outside."
+  },
+  "chuThich": {
+   "vi": "Người học lái tập trên xe có thêm bàn đạp phanh, trong sân kín. Máy lab cũng vậy: sai là chuyện bình thường và sửa lại được.",
+   "en": "Learners practise in a car with a second brake, in a closed yard. Your lab is that car: mistakes are normal and can be undone."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khoang lái của một chiếc xe tập lái nhìn từ cửa bên phụ mở, sàn xe bên ghế phụ có thêm một bàn đạp phanh, thảm sàn cao su đen, ngoài kính là sân tập trống có cọc tiêu.\nVật chính: bàn đạp phanh phụ ở ghế bên cạnh người lái. Chỉ một điểm nhấn màu đỏ ở bàn đạp phanh phụ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a6bb4cb0a8"
+ },
+ "log-18-5-bao-cao": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-5-bao-cao-23e2cb19cf.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-5-bao-cao-23e2cb19cf-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một tờ giấy trống gọn gàng đặt trên cùng, bên dưới là xấp phim X-quang và giấy xét nghiệm dày, ống nghe đặt cạnh.",
+   "en": "One neat blank page on top of a thick pile of X-ray films and lab papers, a stethoscope beside it."
+  },
+  "chuThich": {
+   "vi": "Bệnh nhân cần một trang nói rõ, xấp xét nghiệm để đính kèm. Báo cáo sự cố cũng mở đầu bằng năm câu cho người không đọc log.",
+   "en": "The patient needs one clear page, the test results go in the appendix. An incident report opens with five lines for people who do not read logs."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một tờ giấy trống gọn gàng đặt trên cùng, bên dưới là xấp phim X-quang và giấy xét nghiệm dày, ống nghe đặt cạnh.\nVật chính: tờ giấy tóm tắt đặt trên xấp hồ sơ dày. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp giữ tờ giấy trên cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "67f94e91d8"
+ },
+ "log-18-6-tu-dung-kich-ban": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-6-tu-dung-kich-ban-d36b206007.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-6-tu-dung-kich-ban-d36b206007-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn phòng thoát hiểm nhìn từ trên: hộp gỗ có nhiều ổ khoá, chìa khoá, la bàn không chữ và đồng hồ cát.",
+   "en": "An escape-room table from above: a wooden box with several padlocks, keys, a plain compass and an hourglass."
+  },
+  "chuThich": {
+   "vi": "Dựng câu đố thì đi ngược từ cửa ra. Tự tạo một vụ tấn công có đáp án là cách kiểm mình đã hiểu log tới đâu.",
+   "en": "You build a puzzle backwards from the exit. Making your own attack case with an answer sheet tests how well you understand logs."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn phòng thoát hiểm nhìn từ trên: hộp gỗ có nhiều ổ khoá, chìa khoá, la bàn không chữ và đồng hồ cát.\nVật chính: chiếc hộp gỗ nhiều ổ khoá. Chỉ một điểm nhấn màu đỏ ở một ổ khoá trên hộp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9e8da1eeaa"
+ },
+ "log-5-6-sysmon": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-6-sysmon-c75b3e6d07.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-6-sysmon-c75b3e6d07-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Buồng lái máy bay cánh quạt cũ nhìn từ giữa hai ghế, bảng đồng hồ kim loại xám mặt trơn không số, hàng cần gạt ở giữa, ngoài kính là bầu trời xanh.",
+   "en": "An old propeller aircraft cockpit seen between the seats, grey metal panel with plain-faced gauges, a row of levers, blue sky outside."
+  },
+  "chuThich": {
+   "vi": "Danh sách hành khách chỉ nói ai lên máy bay. Sysmon ghi lại mọi cần gạt đã được chạm: tiến trình nào, lúc nào, do ai gọi.",
+   "en": "A passenger list only says who boarded. Sysmon records every lever that was touched: which process, when, and who started it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Buồng lái máy bay cánh quạt cũ nhìn từ giữa hai ghế, bảng đồng hồ kim loại xám mặt trơn không số, hàng cần gạt ở giữa, ngoài kính là bầu trời xanh.\nVật chính: hàng cần gạt trong buồng lái. Chỉ một điểm nhấn màu đỏ ở núm của một chiếc cần gạt.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "6c1910bd8d"
+ },
+ "log-10-3-apache-iis": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-3-apache-iis-4278e8987a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-3-apache-iis-4278e8987a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai cuốn sổ nhỏ bìa khác màu mở cạnh nhau trên bàn trắng, trang bên trong đều có một khung ảnh xám trống và vài vạch xám, nhưng khung ảnh ở hai vị trí khác nhau.",
+   "en": "Two small booklets with different covers open side by side on a white table, each page with an empty grey photo box and grey bars in different places."
+  },
+  "chuThich": {
+   "vi": "Hộ chiếu nước nào cũng có tên và ngày sinh, chỉ khác chỗ in. Log Apache và IIS cũng vậy: cùng thông tin, khác tên cột và thứ tự.",
+   "en": "Every passport has a name and a birth date, just printed in different places. Apache and IIS logs are alike: same facts, different field names and order."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai cuốn sổ nhỏ bìa khác màu mở cạnh nhau trên bàn trắng, trang bên trong đều có một khung ảnh xám trống và vài vạch xám, nhưng khung ảnh ở hai vị trí khác nhau.\nVật chính: hai trang giấy tờ cùng nội dung khác bố cục. Chỉ một điểm nhấn màu đỏ ở dây đánh dấu trang của một cuốn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1ca13756c1"
+ },
+ "log-10-5-log-spring": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-5-log-spring-43ac7ab20b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-10-5-log-spring-43ac7ab20b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng bệnh sáng sủa, tấm bìa kẹp bệnh án có bảng kẻ cột để trống treo ở chân giường, chăn trắng gấp gọn.",
+   "en": "A bright hospital room with a clipboard of empty ruled columns hanging at the foot of a neatly made bed."
+  },
+  "chuThich": {
+   "vi": "Bác sĩ chỉ đọc cột mình cần vì cột nào cũng ở đúng chỗ. Một dòng log Spring cũng có chỗ cố định cho giờ, mức, luồng và lớp.",
+   "en": "Doctors read only the column they need because every column keeps its place. A Spring log line also has fixed spots for time, level, thread and class."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng bệnh sáng sủa, tấm bìa kẹp bệnh án có bảng kẻ cột để trống treo ở chân giường, chăn trắng gấp gọn.\nVật chính: bìa kẹp bệnh án có các cột trống. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp trên bìa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "6ee62a0874"
+ },
+ "log-11-5-goi-tin": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-5-goi-tin-5150aa715a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-11-5-goi-tin-5150aa715a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ven đường ban ngày, hai chiếc ô tô trơn vừa va nhẹ, cản trước chạm cản sau, trên kính chắn gió của xe phía sau thấy rõ một camera hành trình nhỏ.",
+   "en": "A roadside by day where two plain cars have just bumped, a small dashcam clearly visible on the rear car's windscreen."
+  },
+  "chuThich": {
+   "vi": "Hai tài xế kể hai kiểu, camera thì không cãi. Bắt gói tin cho thấy thật sự ai gửi gì, nhưng nó ghi cả chuyện riêng nên chỉ bắt khi được phép.",
+   "en": "Two drivers tell two stories, the camera does not argue. A packet capture shows who really sent what, but it records private things too, so capture only with permission."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ven đường ban ngày, hai chiếc ô tô trơn vừa va nhẹ, cản trước chạm cản sau, trên kính chắn gió của xe phía sau thấy rõ một camera hành trình nhỏ.\nVật chính: camera hành trình trên kính chiếc xe phía sau. Chỉ một điểm nhấn màu đỏ ở tam giác cảnh báo đặt trên mặt đường.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "862ba9bfe5"
+ },
+ "log-17-1-cau-hoi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-17-1-cau-hoi-1a27adaea5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-17-1-cau-hoi-1a27adaea5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn khám của bác sĩ ban ngày: ống nghe cuộn gọn, một khay chỉ có đúng một ống nghiệm, ghế bệnh nhân để trống đối diện.",
+   "en": "A doctor's desk by day with a coiled stethoscope, a tray holding exactly one test tube, and an empty patient chair opposite."
+  },
+  "chuThich": {
+   "vi": "Bác sĩ giỏi hỏi trước, đoán vài khả năng rồi chỉ định đúng một xét nghiệm. Trả lời phỏng vấn về log cũng nên đi theo trình tự đó.",
+   "en": "A good doctor asks first, weighs a few causes, then orders one telling test. Answer log interview questions in that order too."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn khám của bác sĩ ban ngày: ống nghe cuộn gọn, một khay chỉ có đúng một ống nghiệm, ghế bệnh nhân để trống đối diện.\nVật chính: ống nghe và một ống nghiệm duy nhất. Chỉ một điểm nhấn màu đỏ ở nắp ống nghiệm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e42f0c73d6"
+ },
+ "log-17-2-tinh-huong": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-17-2-tinh-huong-7978d9b197.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-17-2-tinh-huong-7978d9b197-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân tập lái ban ngày nhìn từ trên cao, một chiếc ô tô nhỏ màu trắng đang đi giữa hàng cọc tiêu qua khúc cua chữ S.",
+   "en": "A driving test yard by day from above, a small white car threading an S-bend between cones."
+  },
+  "chuThich": {
+   "vi": "Thuộc biển báo chưa chắc lái được. Vòng đọc log cũng thế: người ta nhìn xem bạn soi chỗ nào trước và giải thích ra sao.",
+   "en": "Knowing the signs does not mean you can drive. A log-reading round is the same: they watch where you look first and how you explain it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân tập lái ban ngày nhìn từ trên cao, một chiếc ô tô nhỏ màu trắng đang đi giữa hàng cọc tiêu qua khúc cua chữ S.\nVật chính: chiếc ô tô nhỏ giữa hàng cọc tiêu. Chỉ một điểm nhấn màu đỏ ở một chiếc cọc tiêu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b971ff9389"
+ },
+ "log-18-4-dong-thoi-gian": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-4-dong-thoi-gian-adbaaff99b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-18-4-dong-thoi-gian-adbaaff99b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân bóng cỏ xanh ban ngày nhìn từ khán đài, bên đường biên có máy quay trên chân ba, quả bóng nằm ở vòng tròn giữa sân.",
+   "en": "A green football pitch by day from the stands, a camera on a tripod at the touchline and a ball on the centre circle."
+  },
+  "chuThich": {
+   "vi": "Kể trận đấu theo từng phút, kèm góc máy làm chứng. Dòng thời gian sự cố cũng vậy: mỗi mốc phải có một dòng log chứng minh.",
+   "en": "A match report goes minute by minute with footage to back it. An incident timeline works the same: every entry needs a log line as proof."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân bóng cỏ xanh ban ngày nhìn từ khán đài, bên đường biên có máy quay trên chân ba, quả bóng nằm ở vòng tròn giữa sân.\nVật chính: máy quay bên đường biên. Chỉ một điểm nhấn màu đỏ ở lá cờ ở góc sân.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9f91ebdcfc"
+ },
+ "log-2-5-powershell-text": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-5-powershell-text-bdee35db67.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-5-powershell-text-bdee35db67-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn phân loại cúc áo ban ngày: khay gỗ chia thành các cột đều nhau, mỗi cột đựng một loại cúc, bên cạnh là một đống cúc lẫn lộn.",
+   "en": "A bright table with a wooden tray divided into neat columns, each holding one kind of button, beside a mixed heap of buttons."
+  },
+  "chuThich": {
+   "vi": "Đã vào đúng cột thì gom, đếm, xếp thứ tự đều dễ. PowerShell biến từng dòng log thành một hàng có các cột mang tên.",
+   "en": "Once things sit in columns, grouping, counting and sorting are easy. PowerShell turns each log line into a row with named columns."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn phân loại cúc áo ban ngày: khay gỗ chia thành các cột đều nhau, mỗi cột đựng một loại cúc, bên cạnh là một đống cúc lẫn lộn.\nVật chính: khay gỗ chia cột đựng cúc theo loại. Chỉ một điểm nhấn màu đỏ ở một chiếc cúc trong khay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "979779a1ba"
+ },
+ "log-3-2-doc-su-kien": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-2-doc-su-kien-f7dcb4fbd2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-2-doc-su-kien-f7dcb4fbd2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn giao nhận ở bưu cục ban ngày, một kiện hàng bìa trơn dán phiếu gửi để trống: phần trên của phiếu là dải ô kẻ đều, phần dưới là một khoảng trống lớn.",
+   "en": "A post office counter by day with a plain cardboard parcel carrying a blank shipping slip, neat boxes at the top and one large empty area below."
+  },
+  "chuThich": {
+   "vi": "Phần đầu phiếu gửi hàng lúc nào cũng giống nhau, phần thân mới nói về kiện này. Sự kiện Windows cũng có System là phần đầu, EventData là phần thân.",
+   "en": "The top of a shipping slip never changes, the body describes this parcel. A Windows event has System as the header and EventData as the body."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn giao nhận ở bưu cục ban ngày, một kiện hàng bìa trơn dán phiếu gửi để trống: phần trên của phiếu là dải ô kẻ đều, phần dưới là một khoảng trống lớn.\nVật chính: tờ phiếu gửi dán trên kiện hàng. Chỉ một điểm nhấn màu đỏ ở sợi dây buộc kiện hàng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "99d490111d"
+ },
+ "log-5-1-get-winevent": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-1-get-winevent-75d0df94b7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-5-1-get-winevent-75d0df94b7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ phiếu tra cứu bằng gỗ trong thư viện sáng, một ngăn kéo dài được kéo ra để lộ hàng phiếu trống, một phiếu được rút nhô lên cao hơn.",
+   "en": "A wooden card catalogue in a bright library, one long drawer pulled out with rows of blank cards and one card standing higher."
+  },
+  "chuThich": {
+   "vi": "Event Viewer là đi dọc kệ mở từng cuốn. Get-WinEvent là tủ phiếu: nói rõ điều kiện rồi nhận đúng danh sách cần.",
+   "en": "Event Viewer is walking the shelves book by book. Get-WinEvent is the catalogue: state your conditions and get exactly that list."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ phiếu tra cứu bằng gỗ trong thư viện sáng, một ngăn kéo dài được kéo ra để lộ hàng phiếu trống, một phiếu được rút nhô lên cao hơn.\nVật chính: ngăn phiếu tra cứu đang mở. Chỉ một điểm nhấn màu đỏ ở tấm phiếu được rút nhô lên.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1ad793abd6"
+ },
+ "log-6-2-console-app": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-2-console-app-f74b1bd9b3.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-6-2-console-app-f74b1bd9b3-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Nhà chứa máy bay ban ngày, trên bàn kim loại có chiếc hộp ghi dữ liệu bay hình trụ và khối vuông trầy xước, cạnh là một tập báo cáo bìa trơn.",
+   "en": "An aircraft hangar by day, a scratched flight recorder on a metal table beside a plain report folder."
+  },
+  "chuThich": {
+   "vi": "Hộp đen ghi từng giây, bản báo cáo chỉ ghi lúc có chuyện. Trên Mac, unified log là dữ liệu liên tục, crash report là bản báo cáo đó.",
+   "en": "The recorder runs every second, the report covers only the incident. On a Mac, unified logging is the recorder and a crash report is the report."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Nhà chứa máy bay ban ngày, trên bàn kim loại có chiếc hộp ghi dữ liệu bay hình trụ và khối vuông trầy xước, cạnh là một tập báo cáo bìa trơn.\nVật chính: hộp ghi dữ liệu bay và tập báo cáo. Chỉ một điểm nhấn màu đỏ ở vỏ của hộp ghi dữ liệu bay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3d1ade9414"
+ },
+ "log-7-2-journalctl-loc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-2-journalctl-loc-483a0da1d8.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-7-2-journalctl-loc-483a0da1d8-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy lễ tân toà nhà bên cửa kính lớn, cuốn sổ khách mở rộng có các cột kẻ trống, một cây thước trong đặt dọc theo một cột.",
+   "en": "A building reception desk by a tall window, a guest book open with empty ruled columns and a clear ruler laid along one column."
+  },
+  "chuThich": {
+   "vi": "Ai lên tầng 7 chiều thứ Ba? Lọc theo cột chứ không đọc cả sổ. Các cờ của journalctl cũng lọc theo dịch vụ, thời gian và mức như vậy.",
+   "en": "Who went to floor 7 on Tuesday afternoon? Filter the columns, do not read the whole book. journalctl flags filter by unit, time and priority the same way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy lễ tân toà nhà bên cửa kính lớn, cuốn sổ khách mở rộng có các cột kẻ trống, một cây thước trong đặt dọc theo một cột.\nVật chính: cuốn sổ khách nhiều cột. Chỉ một điểm nhấn màu đỏ ở chiếc bút đặt trên sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b6769e7343"
+ },
+ "log-9-4-net-export": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-4-net-export-d902493b78.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-9-4-net-export-d902493b78-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bên trong xe buýt thành phố ban ngày nhìn về phía kính trước, một camera hành trình nhỏ gắn trên kính, phía trước là con đường có rào chắn đi vòng.",
+   "en": "Inside a city bus by day looking at the windscreen, a small dashcam on the glass and a road with a detour barrier ahead."
+  },
+  "chuThich": {
+   "vi": "Tấm vé chỉ ghi đi từ đâu tới đâu, camera thấy cả đoạn đi vòng. Khi tab Network chưa đủ, NetLog cho thấy từng bước bên trong trình duyệt.",
+   "en": "A ticket shows only start and stop, the camera saw the detour. When the Network tab is not enough, NetLog shows every step inside the browser."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bên trong xe buýt thành phố ban ngày nhìn về phía kính trước, một camera hành trình nhỏ gắn trên kính, phía trước là con đường có rào chắn đi vòng.\nVật chính: camera hành trình trên kính trước xe buýt. Chỉ một điểm nhấn màu đỏ ở tay vịn cạnh cửa xe.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c9bc547f89"
+ }
+}

@@ -18,6 +18,7 @@ import { useMicro } from '../useMicro';
 import { anhUrl } from '../HinhSlide';
 import { chuDoc } from './nganHangThuan';
 import st from './nganhang.module.css';
+import { useChuNhat } from '../chu/useChuNhat';
 
 type Cham = {
   diem: number; dungTrongTam: boolean; nhanXet: string; loi: { goc: string; sua: string; vi: string }[];
@@ -25,19 +26,11 @@ type Cham = {
 };
 type KetQua = { chu?: string | null; tuGo?: boolean; cham?: Cham | null; err?: string };
 
-const TEN_MUC: Record<1 | 2 | 3, string> = { 1: 'Cơ bản', 2: 'Vừa', 3: 'Nâng cao' };
 const KHOA = 'dekiru-thi-noi-ai-v1';
 const docDiem = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(KHOA) || '{}'); } catch { return {}; } };
-const LY_DO: Record<string, string> = {
-  khong_nghe_thay: 'Chưa nghe thấy bạn nói — nói to, gần micro hơn rồi ghi lại nhé.',
-  stt_unavailable: 'Máy nghe đang bận — thử lại, hoặc bấm "Gõ thay vì nói".',
-  ai_unavailable: 'AI chấm đang tạm tắt — bấm "Xem câu mẫu" để tự so.',
-  het_han_muc: 'Hôm nay đã dùng hết hạn mức AI — mai thử lại, hoặc tự so với câu mẫu.',
-  het_luot_ngay: 'Bạn đã chấm rất nhiều câu hôm nay (hết lượt trong ngày) — mai luyện tiếp nhé.',
-  loi_ai: 'AI chưa chấm được câu này — bấm nộp lại.',
-};
 
 export default function ThiNoiAi({ b }: { b: Extract<Block, { t: 'thiNoiAi' }> }) {
+  const cx = useChuNhat();
   const [i, setI] = useState(0);
   const [kq, setKq] = useState<Record<number, KetQua>>({});
   const [best, setBest] = useState<Record<string, number>>({});
@@ -58,26 +51,26 @@ export default function ThiNoiAi({ b }: { b: Extract<Block, { t: 'thiNoiAi' }> }
     return (
       <section className={st.root}>
         <div className={st.card}>
-          <div className={st.title}>🏁 Kết quả — {b.title ?? 'Thi nói với AI'}</div>
+          <div className={st.title}>🏁 {cx.ketQua} — {b.title ?? cx.thiNoi}</div>
           <div className={st.ketQua}>
             <b>{tb === null ? '—' : String(tb).replace('.', ',')}</b>
-            <span>điểm trung bình /10 · AI đã chấm {coDiem.length}/{tong} câu</span>
+            <span>{cx.diemTbNoi(coDiem.length, tong)}</span>
           </div>
           <table className={st.tongKet}>
-            <thead><tr><th>#</th><th>Câu hỏi</th><th>Điểm</th></tr></thead>
+            <thead><tr><th>#</th><th>{cx.cauHoi}</th><th>{cx.diemCot}</th></tr></thead>
             <tbody>
               {b.cau.map((x, k) => (
                 <tr key={k}>
                   <td>{k + 1}</td>
-                  <td className={st.jp}><Inline text={x.hoi} /> <span className={st.vi}>({TEN_MUC[x.muc]})</span></td>
+                  <td className={st.jp}><Inline text={x.hoi} /> <span className={st.vi}>({cx.mucNoi[x.muc]})</span></td>
                   <td>{typeof kq[k]?.cham?.diem === 'number' ? String(kq[k]!.cham!.diem).replace('.', ',') : '—'}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <div className={st.row}>
-            {yeu.length > 0 && <button type="button" className={st.btn} onClick={() => { setXong(false); setI(yeu[0]); }}><RotateCcw size={14} /> Luyện lại câu dưới 7 điểm ({yeu.length})</button>}
-            <button type="button" className={st.ghost} onClick={() => { setKq({}); setI(0); setXong(false); }}>Thi lại từ đầu</button>
+            {yeu.length > 0 && <button type="button" className={st.btn} onClick={() => { setXong(false); setI(yeu[0]); }}><RotateCcw size={14} /> {cx.lai7} ({yeu.length})</button>}
+            <button type="button" className={st.ghost} onClick={() => { setKq({}); setI(0); setXong(false); }}>{cx.thiLai}</button>
           </div>
         </div>
       </section>
@@ -85,22 +78,22 @@ export default function ThiNoiAi({ b }: { b: Extract<Block, { t: 'thiNoiAi' }> }
   }
 
   return (
-    <section className={st.root} aria-label={b.title ?? 'Thi nói với AI'}>
+    <section className={st.root} aria-label={b.title ?? cx.thiNoi}>
       <div className={st.head}>
-        <div className={st.title}>🤖🎤 {b.title ?? (b.kieu === 'tranh' ? 'Thi nói với AI — nhìn tranh trả lời' : 'Thi nói với AI — nói về bản thân')}</div>
+        <div className={st.title}>🤖🎤 {b.title ?? (b.kieu === 'tranh' ? cx.thiNoiTranh : cx.thiNoiMinh)}</div>
         <div className={st.sub}>
           {b.kieu === 'tranh'
-            ? 'Như câu có tranh của đề JPD113: nhìn tranh + thẻ thông tin, nghe câu hỏi, trả lời TRỌN CÂU bằng đúng thông tin trên thẻ.'
-            : 'Giám khảo hỏi về chính bạn (tên, nước, trường, tuổi, sinh nhật, sở thích…) — trả lời bằng thông tin THẬT của bạn, trọn câu.'}
-          {' '}{tong} câu từ cơ bản → nâng cao. Ghi âm hoặc gõ ⇒ AI chấm /10, sửa lỗi, gợi ý câu hay hơn.
+            ? cx.noiTranhMo
+            : cx.noiMinhMo}
+          {' '}{cx.noiChung(tong)}
         </div>
       </div>
       <div className={st.row}>
         <button type="button" className={st.ghost} aria-pressed={anChu} onClick={() => setAnChu(!anChu)}>
-          {anChu ? <EyeOff size={14} /> : <Eye size={14} />} {anChu ? 'Đang ẩn chữ câu hỏi (như thi thật)' : 'Ẩn chữ câu hỏi'}
+          {anChu ? <EyeOff size={14} /> : <Eye size={14} />} {anChu ? cx.dangAnChu : cx.anChuHoi}
         </button>
         <button type="button" className={st.ghost} aria-pressed={!hienVi} onClick={() => setHienVi(!hienVi)}>
-          {hienVi ? 'Ẩn nghĩa tiếng Việt' : 'Hiện nghĩa tiếng Việt'}
+          {hienVi ? cx.anNghia : cx.hienNghia}
         </button>
       </div>
       <Cau
@@ -128,6 +121,7 @@ function Cau({ c, so, tong, bai, anChu, hienVi, tuDoc, kq, best, onKq, onTiep, o
   c: CauNoiAi; so: number; tong: number; bai: number; anChu: boolean; hienVi: boolean; tuDoc: boolean; kq?: KetQua; best?: number;
   onKq: (r: KetQua) => void; onTiep: () => void; onLui?: () => void;
 }) {
+  const cx = useChuNhat();
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [goMode, setGoMode] = useState(false);
@@ -157,11 +151,11 @@ function Cau({ c, so, tong, bai, anChu, hienVi, tuDoc, kq, best, onKq, onTiep, o
       const r = await api.post('/ielts/ai/cham-noi-nhat', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       if (my !== luot.current) return;
       const d = r.data?.data as { chu: string | null; tuGo?: boolean; cham: Cham | null; lyDo?: string };
-      onKq(d?.cham ? { chu: d.chu, tuGo: d.tuGo, cham: d.cham } : { chu: d?.chu, err: LY_DO[d?.lyDo ?? 'loi_ai'] ?? LY_DO.loi_ai });
+      onKq(d?.cham ? { chu: d.chu, tuGo: d.tuGo, cham: d.cham } : { chu: d?.chu, err: cx.loiNoi[d?.lyDo ?? 'loi_ai'] ?? cx.loiNoi.loi_ai });
     } catch (e) {
       if (my !== luot.current) return;
       const st0 = (e as { response?: { status?: number } })?.response?.status;
-      onKq({ err: st0 === 401 ? 'Đăng nhập để AI chấm. Trong lúc đó: bấm "Xem câu mẫu" và tự so câu của bạn.' : st0 === 429 ? 'Bạn nộp hơi nhanh — nghỉ vài phút rồi thử lại.' : 'Không gửi được câu trả lời — kiểm tra mạng rồi thử lại.' });
+      onKq({ err: st0 === 401 ? cx.noi401 : st0 === 429 ? cx.noi429 : cx.noiLoi });
     } finally {
       if (my === luot.current) setBusy(false);
     }
@@ -172,17 +166,17 @@ function Cau({ c, so, tong, bai, anChu, hienVi, tuDoc, kq, best, onKq, onTiep, o
   return (
     <div className={st.card}>
       <div className={st.cardHead}>
-        <span className={st.muc} data-m={c.muc}>{TEN_MUC[c.muc]}</span>
-        <span>Câu {so}/{tong}{typeof best === 'number' ? ` · điểm cao nhất của bạn: ${String(best).replace('.', ',')}/10` : ''}</span>
+        <span className={st.muc} data-m={c.muc}>{cx.mucNoi[c.muc]}</span>
+        <span>{cx.cauTren(so, tong)}{typeof best === 'number' ? ` · ${cx.caoNhatNoi(best)}` : ''}</span>
       </div>
 
       {c.anh && (
         <div className={st.tranh}>
           {/* eslint-disable-next-line @next/next/no-img-element -- ảnh tĩnh trên CDN của web */}
-          <img src={anhUrl(c.anh)} alt="Tranh câu hỏi" loading="lazy" decoding="async" />
+          <img src={anhUrl(c.anh)} alt={cx.tranhHoi} loading="lazy" decoding="async" />
           {c.the?.length ? (
             <div className={`${st.theTT} ${st.jp}`}>
-              <b>Thẻ thông tin</b>
+              <b>{cx.theThongTin}</b>
               {c.the.map((x) => <span key={x}><Inline text={x} /></span>)}
             </div>
           ) : null}
@@ -195,41 +189,41 @@ function Cau({ c, so, tong, bai, anChu, hienVi, tuDoc, kq, best, onKq, onTiep, o
           <div className={`${st.q} ${st.jp} ${anChu && !ch ? st.an : ''}`}><Inline text={c.hoi} /></div>
           {hienVi && <div className={`${st.vi} ${anChu && !ch ? st.an : ''}`}>{c.vi}</div>}
           <div className={st.row} style={{ marginTop: 6 }}>
-            <button type="button" className={st.ghost} onClick={nghe}><Volume2 size={15} /> Nghe câu hỏi</button>
+            <button type="button" className={st.ghost} onClick={nghe}><Volume2 size={15} /> {cx.ngheCauHoi}</button>
           </div>
         </div>
       </div>
 
       <div className={st.row}>
         {!goMode && (mic.trangThai === 'ghi' ? (
-          <button type="button" className={`${st.btn} ${st.rec}`} onClick={mic.dung}><Square size={14} /> Xong</button>
+          <button type="button" className={`${st.btn} ${st.rec}`} onClick={mic.dung}><Square size={14} /> {cx.xongNut}</button>
         ) : (
           <button type="button" className={st.btn} onClick={() => { luot.current += 1; setBlob(null); setUrl(null); void mic.batDau(); }} disabled={mic.trangThai === 'mo' || busy}>
-            <Mic size={15} /> {mic.trangThai === 'mo' ? 'Đang mở micro…' : blob ? 'Ghi lại' : 'Trả lời (ghi âm)'}
+            <Mic size={15} /> {mic.trangThai === 'mo' ? cx.dangMoMic : blob ? cx.ghiLai : cx.traLoiGhi}
           </button>
         ))}
-        {!goMode && mic.trangThai === 'ghi' && <span className={st.meter} title="Mức micro"><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span>}
+        {!goMode && mic.trangThai === 'ghi' && <span className={st.meter} title={cx.mucMic}><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span>}
         <button type="button" className={st.ghost} aria-pressed={goMode} onClick={() => setGoMode(!goMode)} disabled={mic.trangThai === 'ghi'}>
-          <Keyboard size={15} /> {goMode ? 'Đang gõ — bấm để nói' : 'Gõ thay vì nói'}
+          <Keyboard size={15} /> {goMode ? cx.dangGo : cx.goThay}
         </button>
       </div>
       {goMode && (
         <textarea className={`${st.textarea} ${st.jp}`} value={text} onChange={(e) => setText(e.target.value)} lang="ja"
-          placeholder="Gõ câu trả lời bằng tiếng Nhật (hiragana / chữ Hán)…" rows={2} />
+          placeholder={cx.goTraLoiO} rows={2} />
       )}
       {!goMode && url && <audio src={url} controls style={{ width: '100%', maxWidth: 360 }} />}
       {mic.loi && <div className={`${st.res} ${st.resNo}`}>{mic.loi}</div>}
 
       <div className={st.row}>
         <button type="button" className={st.btn} onClick={nop} disabled={!coBai || busy || mic.trangThai === 'ghi'}>
-          <Send size={14} /> {busy ? 'AI đang chấm…' : 'Nộp cho AI chấm'}
+          <Send size={14} /> {busy ? cx.aiDangCham : cx.nopAi}
         </button>
-        <button type="button" className={st.ghost} aria-pressed={mau} onClick={() => setMau(!mau)}>{mau ? 'Ẩn câu mẫu' : 'Xem câu mẫu'}</button>
+        <button type="button" className={st.ghost} aria-pressed={mau} onClick={() => setMau(!mau)}>{mau ? cx.anMau : cx.xemMau}</button>
       </div>
 
       {mau && (
         <div className={st.goiY}>
-          <b>Câu trả lời mẫu (thay thông tin của bạn vào)</b>
+          <b>{cx.mauThay}</b>
           {c.mau.map((m) => (
             <button key={m} type="button" className={`${st.jp} ${st.manh}`} style={{ textAlign: 'left' }} onClick={() => play({ text: chuDoc(m), voice: 'ja-nu' })}>
               <Volume2 size={13} style={{ marginRight: 6, opacity: 0.6 }} /><Inline text={m} />
@@ -238,15 +232,15 @@ function Cau({ c, so, tong, bai, anChu, hienVi, tuDoc, kq, best, onKq, onTiep, o
         </div>
       )}
 
-      {kq?.err && <div className={`${st.res} ${st.resNo}`}>{kq.err}{kq.chu ? <span>Máy nghe được: “{kq.chu}”</span> : null}</div>}
+      {kq?.err && <div className={`${st.res} ${st.resNo}`}>{kq.err}{kq.chu ? <span>{cx.mayNghe}: “{kq.chu}”</span> : null}</div>}
 
       {ch && (
         <div className={st.card} style={{ boxShadow: 'none' }}>
           <div className={st.diem}>
             <b>{String(ch.diem).replace('.', ',')}<small style={{ fontSize: 16 }}>/10</small></b>
-            <span className={`${st.res} ${ch.dungTrongTam ? st.resOk : st.resNo}`} style={{ padding: '4px 10px' }}>{ch.dungTrongTam ? '✅ Trả lời đúng câu hỏi' : '⚠️ Chưa đúng câu hỏi'}</span>
+            <span className={`${st.res} ${ch.dungTrongTam ? st.resOk : st.resNo}`} style={{ padding: '4px 10px' }}>{ch.dungTrongTam ? cx.dungTrongTam : cx.lechTrongTam}</span>
           </div>
-          {kq?.chu && <div className={st.vi}>{kq.tuGo ? 'Bạn gõ' : 'Máy nghe được'}: <span className={st.jp}>“{kq.chu}”</span></div>}
+          {kq?.chu && <div className={st.vi}>{kq.tuGo ? cx.banGo : `${cx.mayNghe}:`} <span className={st.jp}>“{kq.chu}”</span></div>}
           {ch.nhanXet && <div style={{ fontSize: 15, lineHeight: 1.6 }}>{ch.nhanXet}</div>}
           {ch.loi.length > 0 && (
             <ul className={st.loiList}>
@@ -255,27 +249,27 @@ function Cau({ c, so, tong, bai, anChu, hienVi, tuDoc, kq, best, onKq, onTiep, o
           )}
           {ch.cauDung && (
             <div className={st.goiY}>
-              <b>✅ Câu đúng</b>
+              <b>{cx.cauDungEmo}</b>
               <button type="button" className={`${st.jp} ${st.manh}`} style={{ textAlign: 'left' }} onClick={() => play({ text: ch.cauDung, voice: 'ja-nu' })}><Volume2 size={13} style={{ marginRight: 6, opacity: 0.6 }} />{ch.cauDung}</button>
               {ch.cauDungRo && <span className={st.ro}>{ch.cauDungRo}</span>}
             </div>
           )}
           {ch.cauNangCao && (
             <div className={st.goiY}>
-              <b>🚀 Nói hay hơn (vẫn trong phạm vi bài)</b>
+              <b>{cx.noiHayHon}</b>
               <button type="button" className={`${st.jp} ${st.manh}`} style={{ textAlign: 'left' }} onClick={() => play({ text: ch.cauNangCao, voice: 'ja-nu' })}><Volume2 size={13} style={{ marginRight: 6, opacity: 0.6 }} />{ch.cauNangCao}</button>
               {ch.cauNangCaoRo && <span className={st.ro}>{ch.cauNangCaoRo}</span>}
               {ch.nghiaNangCao && <span className={st.vi}>{ch.nghiaNangCao}</span>}
             </div>
           )}
-          <div className={st.vi}>⚠️ Điểm do AI ước lượng từ chữ máy nghe được — không phải điểm thi thật.</div>
+          <div className={st.vi}>{cx.uocLuongAi}</div>
         </div>
       )}
 
       <div className={st.row}>
-        {onLui && <button type="button" className={st.ghost} onClick={onLui}>← Câu trước</button>}
+        {onLui && <button type="button" className={st.ghost} onClick={onLui}>{cx.cauTruocMui}</button>}
         <span className={st.flex} />
-        <button type="button" className={ch ? st.btn : st.ghost} onClick={onTiep}>{so < tong ? <>Câu tiếp <ArrowRight size={15} /></> : 'Xem kết quả'}</button>
+        <button type="button" className={ch ? st.btn : st.ghost} onClick={onTiep}>{so < tong ? <>{cx.cauTiep} <ArrowRight size={15} /></> : cx.xemKetQua}</button>
       </div>
     </div>
   );

@@ -1,0 +1,53 @@
+{
+  "khoa": "nwc204-computer-networking",
+  "ma": "NWC204",
+  "ngayKiem": "2026-12-23",
+  "sau": "nwc204-1-1-mang-la-gi-thanh-phan-to-po",
+  "congCu": [
+    {
+      "id": "packet-tracer",
+      "muc": "ngay",
+      "soBai": 16
+    },
+    {
+      "id": "wireshark",
+      "muc": "ngay",
+      "soBai": 12
+    },
+    {
+      "id": "virtualbox",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "python",
+      "muc": "toi",
+      "bai": "nwc204-4b-1-he-nhi-phan-va-chuyen-doi-8-bit",
+      "soBai": 3
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "nwc204-6-1-khung-ethernet-va-dia-chi-mac",
+      "soBai": 4
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "nwc204-11-2-cau-hinh-va-chia-subnet-ipv6",
+      "soBai": 3
+    },
+    {
+      "id": "wsl",
+      "muc": "toi",
+      "bai": "nwc204-7-1-dac-tinh-tang-mang-va-goi-ipv4",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1",
+    "tool-15-1",
+    "tool-7-1",
+    "tool-14-1"
+  ]
+}

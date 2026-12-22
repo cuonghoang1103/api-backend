@@ -1,0 +1,238 @@
+{
+ "khoa": "dsa-interview",
+ "bai": {
+  "dsa-2-1-hai-con-tro": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Tìm hai số có tổng cho trước trong mảng đã sắp xếp mà không cần hai vòng lồng. Hai chỉ số đi về phía nhau, mỗi bước bỏ hẳn một ứng viên và nói được vì sao.",
+    "moXe": {
+     "nhan": "Đọc mã",
+     "tieuDe": "Mỗi dòng một lý do",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Vòng lặp",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "while"
+          },
+          {
+           "v": "",
+           "t": " (l < r) {\n    const sum = nums[l] + nums[r];\n    if (sum === target) "
+          },
+          {
+           "v": "ok",
+           "t": "return [l + 1, r + 1];"
+          },
+          {
+           "v": "",
+           "t": "\n    if (sum < target) "
+          },
+          {
+           "v": "gv",
+           "t": "l++;"
+          },
+          {
+           "v": "",
+           "t": "\n    else "
+          },
+          {
+           "v": "ai",
+           "t": "r--;"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "while",
+           "nghia": "Hai phần tử phải khác nhau nên dùng `<`, không phải `<=`."
+          },
+          {
+           "v": "gv",
+           "t": "l++;",
+           "nghia": "Tổng còn nhỏ: `nums[l]` quá nhỏ với mọi bạn ghép còn lại."
+          },
+          {
+           "v": "ai",
+           "t": "r--;",
+           "nghia": "Tổng quá lớn: `nums[r]` quá lớn với mọi bạn ghép còn lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ba lời giải cho cùng đáp án",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "npx tsx two-sum-ii.ts",
+       "ketQua": [
+        [
+         "twoSum([2,7,11,15], 9) = [1,2]   binary = [1,2]   brute = [1,2]",
+         "twoSum([1,2,3], 100) = []   binary = []   brute = []"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Đối chiếu với vét cạn",
+       "sac": "ok",
+       "giaiThich": "Đáp án giống nhau, chỉ khác chi phí: O(n), O(n log n) và O(n²)."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Người phỏng vấn hỏi: vì sao được phép bỏ `nums[r]`?",
+      "dapAn": [
+       "Vì đề bảo thế",
+       "Vì bạn ghép nhỏ nhất còn lại cũng đã làm tổng vượt",
+       "Vì mảng đã sắp xếp thì phần tử cuối luôn là phần tử thừa"
+      ],
+      "dung": 1,
+      "vi": "Nói được câu này là đã chứng minh xong thuật toán."
+     },
+     {
+      "hoi": "Mảng chưa sắp xếp, cần cặp có tổng cho trước, không giới hạn bộ nhớ. Dùng gì?",
+      "dapAn": [
+       "Hash map",
+       "Tìm nhị phân",
+       "Hai con trỏ ngay"
+      ],
+      "dung": 0,
+      "vi": "Hai con trỏ cần thứ tự mới biết nên dời phía nào."
+     },
+     {
+      "hoi": "Dấu hiệu nào gợi ý hai con trỏ?",
+      "dapAn": [
+       "\"đếm tần suất\" và \"chuỗi con dài nhất\"",
+       "\"đường đi ngắn nhất\"",
+       "\"mảng đã sắp xếp\" và \"tại chỗ\""
+      ],
+      "dung": 2,
+      "vi": "Thứ tự cho biết dời về phía nào, còn tại chỗ thì loại hash map."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Find two numbers with a given sum in a sorted array, without a nested loop. Two indexes walk towards each other, and every step throws out one candidate for a reason you can state.",
+    "moXe": {
+     "nhan": "Read the code",
+     "tieuDe": "A reason for every line",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The loop",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "while"
+          },
+          {
+           "v": "",
+           "t": " (l < r) {\n    const sum = nums[l] + nums[r];\n    if (sum === target) "
+          },
+          {
+           "v": "ok",
+           "t": "return [l + 1, r + 1];"
+          },
+          {
+           "v": "",
+           "t": "\n    if (sum < target) "
+          },
+          {
+           "v": "gv",
+           "t": "l++;"
+          },
+          {
+           "v": "",
+           "t": "\n    else "
+          },
+          {
+           "v": "ai",
+           "t": "r--;"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "while",
+           "nghia": "The two elements must be different, so it is `<`, not `<=`."
+          },
+          {
+           "v": "gv",
+           "t": "l++;",
+           "nghia": "The sum is too small: `nums[l]` is too small for every partner left."
+          },
+          {
+           "v": "ai",
+           "t": "r--;",
+           "nghia": "The sum is too big: `nums[r]` is too big for every partner left."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Three solutions, the same answers",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "npx tsx two-sum-ii.ts",
+       "ketQua": [
+        [
+         "twoSum([2,7,11,15], 9) = [1,2]   binary = [1,2]   brute = [1,2]",
+         "twoSum([1,2,3], 100) = []   binary = []   brute = []"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Checked against brute force",
+       "sac": "ok",
+       "giaiThich": "The answers match and only the cost differs: O(n), O(n log n) and O(n²)."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The interviewer asks: why are you allowed to drop `nums[r]`?",
+      "dapAn": [
+       "Because the problem says so",
+       "Because even the smallest partner left pushes the sum over the target",
+       "Because in a sorted array the last element is always one you do not need"
+      ],
+      "dung": 1,
+      "vi": "Say that sentence and you have proved the algorithm."
+     },
+     {
+      "hoi": "The array is not sorted, you need a pair with a given sum, and memory is no concern. What do you use?",
+      "dapAn": [
+       "Hash map",
+       "Binary search",
+       "Two pointers right away"
+      ],
+      "dung": 0,
+      "vi": "Two pointers need the order to know which side to move."
+     },
+     {
+      "hoi": "Which clue suggests two pointers?",
+      "dapAn": [
+       "\"count the frequency\" and \"longest substring\"",
+       "\"shortest path\"",
+       "\"sorted array\" and \"in place\""
+      ],
+      "dung": 2,
+      "vi": "The order tells you which side to move, and \"in place\" rules out a hash map."
+     }
+    ]
+   }
+  }
+ }
+}

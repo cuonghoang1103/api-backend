@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/typescript/bia-c0137d7e29.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/typescript/bia-c0137d7e29-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bảng đồ chơi ghép hình bằng gỗ có các lỗ tròn, vuông, tam giác, từng khối đang nằm đúng lỗ của nó, một khối vuông để ngoài cạnh lỗ tròn.",
+   "en": "A wooden shape-sorting board with round, square and triangular holes, each block in its place, a square block left beside the round hole."
+  },
+  "chuThich": {
+   "vi": "Khối vuông không lọt lỗ tròn, và bạn biết ngay trước khi ấn mạnh. TypeScript báo sai hình dạng dữ liệu từ lúc gõ mã.",
+   "en": "A square block will not fit a round hole, and you know before you push. TypeScript flags wrong shapes while you type."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bảng đồ chơi ghép hình bằng gỗ có các lỗ tròn, vuông, tam giác, từng khối đang nằm đúng lỗ của nó, một khối vuông để ngoài cạnh lỗ tròn.\nVật chính: khối vuông không lọt lỗ tròn. Chỉ một điểm nhấn màu đỏ ở khối vuông để ngoài.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5355d2732b"
+ }
+}

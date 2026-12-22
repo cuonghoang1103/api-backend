@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/backend/bia-4970e642fc.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/backend/bia-4970e642fc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bếp nhà hàng sáng sủa nhìn qua ô cửa chuyển món, trên bậu cửa có một đĩa món vừa xong, phía sau là bếp inox và nồi đang bốc hơi.",
+   "en": "A bright restaurant kitchen seen through its serving hatch, one finished dish on the ledge, steel stoves and steaming pots behind."
+  },
+  "chuThich": {
+   "vi": "Khách chỉ thấy đĩa món ở ô cửa. Backend là căn bếp phía sau: nhận yêu cầu, lấy nguyên liệu, trả kết quả đúng.",
+   "en": "Guests only see the plate at the hatch. The backend is the kitchen behind it: take the order, fetch ingredients, return the right dish."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bếp nhà hàng sáng sủa nhìn qua ô cửa chuyển món, trên bậu cửa có một đĩa món vừa xong, phía sau là bếp inox và nồi đang bốc hơi.\nVật chính: ô cửa chuyển món nối bếp với phòng ăn. Chỉ một điểm nhấn màu đỏ ở chiếc chuông nhỏ trên bậu cửa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f745d5881e"
+ }
+}

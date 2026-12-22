@@ -1,6 +1,8 @@
 /** Quét MỌI trường hiển thị của lộ trình: đủ VI + EN, không ký tự lỗi, không thẻ thô, tên ngắn vừa khung. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+// @ts-expect-error — tiện ích thuần .mjs dùng chung với giáo trình, không có kiểu
+import { chuVietLot, coDauViet } from '../../scripts/chu-viet-khong-dau.mjs';
 import { ROADMAP_SEED } from './roadmap.seed.js';
 import { docNoiDung, khoaBuoc } from './roadmap.noiDung.js';
 import { baiEn, buocEn, docEn, taiNguyenEn } from './roadmap.en.js';
@@ -20,7 +22,7 @@ const LOI: Array<[string, RegExp]> = [
 const soat = (noi: string, s: string, en: boolean): string[] => [
   ...LOI.filter(([, re]) => re.test(s)).map(([ten]) => `${noi}: ${ten}: ${s.slice(0, 80)}`),
   ...(s !== s.normalize('NFC') ? [`${noi}: chưa NFC`] : []),
-  ...(en && (VIET.test(s.replace(TEN_RIENG, '')) || VIET_KHONG_DAU.test(s)) ? [`${noi}: chữ Việt trong EN: ${s.slice(0, 80)}`] : []),
+  ...(en && (VIET.test(s.replace(TEN_RIENG, '')) || coDauViet(s.replace(TEN_RIENG, '')) || VIET_KHONG_DAU.test(s) || chuVietLot(s).length > 0) ? [`${noi}: chữ Việt trong EN: ${s.slice(0, 80)}`] : []),
 ];
 
 test('mọi lộ trình, chặng, bước, tài nguyên, bài học có đủ bản EN và chữ sạch ở cả hai bản', () => {

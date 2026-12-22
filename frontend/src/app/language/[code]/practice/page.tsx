@@ -22,6 +22,9 @@ import { MascotRow, MascotScene } from '@/components/language/mascot/MascotScene
 import { Mascot } from '@/components/language/mascot/mascot';
 import { useMotion } from '@/lib/motion';
 import { dailyMascot, mascotName } from '@/lib/mascotData';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { CHU_LUYEN } from '@/app/language/chu/luyen';
 
 const PATH_OFFSETS = [0, 44, 64, 44, 0, -44, -64, -44];
 
@@ -67,11 +70,11 @@ function Connector({ fromX, toX, done }: { fromX: number; toX: number; done: boo
 
 // Per-unit visual themes — rotate so each stage feels like a new chapter.
 const UNIT_THEMES = [
-  { grad: 'from-neon-violet/15 to-neon-cyan/10', ring: 'ring-neon-violet/25', text: 'text-neon-violet', bar: 'bg-neon-violet', badge: 'bg-neon-violet', bubble: 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' },
-  { grad: 'from-neon-cyan/15 to-neon-green/10', ring: 'ring-neon-cyan/25', text: 'text-neon-cyan', bar: 'bg-neon-cyan', badge: 'bg-neon-cyan', bubble: 'bg-neon-cyan/20 text-neon-cyan ring-neon-cyan/40' },
-  { grad: 'from-neon-orange/15 to-neon-pink/10', ring: 'ring-neon-orange/25', text: 'text-neon-orange', bar: 'bg-neon-orange', badge: 'bg-neon-orange', bubble: 'bg-neon-orange/20 text-neon-orange ring-neon-orange/40' },
-  { grad: 'from-neon-pink/15 to-neon-violet/10', ring: 'ring-neon-pink/25', text: 'text-neon-pink', bar: 'bg-neon-pink', badge: 'bg-neon-pink', bubble: 'bg-neon-pink/20 text-neon-pink ring-neon-pink/40' },
-  { grad: 'from-neon-green/15 to-neon-cyan/10', ring: 'ring-neon-green/25', text: 'text-neon-green', bar: 'bg-neon-green', badge: 'bg-neon-green', bubble: 'bg-neon-green/20 text-neon-green ring-neon-green/40' },
+  { grad: 'bg-ao-nhan/10', ring: 'ring-ao-nhan/25', text: 'text-ao-nhan', bar: 'bg-ao-nhan', badge: 'bg-ao-nhan', bubble: 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' },
+  { grad: 'bg-ao-phu/10', ring: 'ring-ao-phu/25', text: 'text-ao-phu', bar: 'bg-ao-phu', badge: 'bg-ao-phu', bubble: 'bg-ao-phu/20 text-ao-phu ring-ao-phu/40' },
+  { grad: 'bg-ao-cam/10', ring: 'ring-ao-cam/25', text: 'text-ao-cam', bar: 'bg-ao-cam', badge: 'bg-ao-cam', bubble: 'bg-ao-cam/20 text-ao-cam ring-ao-cam/40' },
+  { grad: 'bg-ao-nhan/10', ring: 'ring-ao-nhan/25', text: 'text-ao-nhan', bar: 'bg-ao-nhan', badge: 'bg-ao-nhan', bubble: 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' },
+  { grad: 'bg-ao-dung/10', ring: 'ring-ao-dung/25', text: 'text-ao-dung', bar: 'bg-ao-dung', badge: 'bg-ao-dung', bubble: 'bg-ao-dung/20 text-ao-dung ring-ao-dung/40' },
 ];
 
 /**
@@ -83,6 +86,8 @@ const UNIT_THEMES = [
  * special two stay special.
  */
 function PracticeGreeting({ dailyPct, streak }: { dailyPct: number; streak: number }) {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   // Rotates daily so the cast takes turns greeting the learner. Resolved in an
   // effect too: dailyMascot() reads the clock, and the server's day and the
   // browser's day can differ — picking during SSR would hydrate-mismatch.
@@ -90,21 +95,23 @@ function PracticeGreeting({ dailyPct, streak }: { dailyPct: number; streak: numb
   useEffect(() => { setId(dailyMascot()); }, []);
 
   if (dailyPct >= 100) {
-    return <MascotScene context="done" text="Mục tiêu hôm nay xong rồi! Ta tự hào về con 👑" size={64} className="mb-4" />;
+    return <MascotScene context="done" text={tx.vuaXong} size={64} className="mb-4" />;
   }
   if (dailyPct === 0 && streak > 0) {
-    return <MascotScene context="streak" text={`Chuỗi ${streak} ngày đang cháy! Làm một bài giữ lửa nào 🔥`} size={64} className="mb-4" />;
+    return <MascotScene context="streak" text={tx.chuoiChay(streak)} size={64} className="mb-4" />;
   }
 
-  const name = mascotName(id);
+  const name = mascotName(id, nt);
   const text =
     dailyPct > 0
-      ? `Sắp chạm mục tiêu hôm nay rồi (${dailyPct}%) — cố thêm chút nữa nha! 🔥`
-      : `Chào bạn, ${name} đây! Làm một bài ngắn để khởi động nhé 💪`;
+      ? tx.sapCham(dailyPct)
+      : tx.chaoLuyen(name);
   return <MascotRow character={id} emotion="happy" text={text} size={64} className="mb-4" />;
 }
 
 export default function PracticePage() {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   const code = String(useParams().code);
   const { isAuthenticated } = useLangUser();
   const { isPro } = usePro();
@@ -160,15 +167,15 @@ export default function PracticePage() {
       // Shake the node itself: the toast says why, the shake says WHICH.
       setShakeKey(l.lessonKey);
       setTimeout(() => setShakeKey(null), 400);
-      toast.info('Hoàn thành bài trước để mở khóa bài này.');
+      toast.info(tx.xongBaiTruoc);
       return;
     }
-    if (data && data.state.hearts <= 0) { toast.info('Bạn đã hết tim — chờ hồi phục rồi luyện tiếp nhé.'); return; }
+    if (data && data.state.hearts <= 0) { toast.info(tx.hetTimCho); return; }
     setActive(l);
   };
 
   const onFinished = (result: PracticeCompleteResult) => {
-    toast.success(`+${result.xpGained} XP${result.leveledUp ? ` · Vương miện ${result.crown}!` : ''}`);
+    toast.success(`+${result.xpGained} XP${result.leveledUp ? tx.vuongMienCham(result.crown) : ''}`);
     load();
     setBoard(null); // leaderboard changed
     setAch(null);   // XP/badges changed → refetch on next visit
@@ -181,7 +188,7 @@ export default function PracticePage() {
       const res = await languageApi.practiceReminder({ languageCode: code, enabled: !data.state.reminderEnabled, hour: data.state.reminderHour });
       setData((d) => (d ? { ...d, state: res.data.data } : d));
     } catch {
-      toast.error('Không lưu được cài đặt nhắc.');
+      toast.error(tx.loiNhac);
     } finally {
       setSavingReminder(false);
     }
@@ -189,11 +196,11 @@ export default function PracticePage() {
 
   if (!isAuthenticated) {
     return (
-      <SectionShell code={code} title="Luyện tập" icon={<Dumbbell className="text-neon-violet" />}>
+      <SectionShell code={code} title={tx.luyenTap} icon={<Dumbbell className="text-ao-nhan" />}>
         <div className="py-10">
-          <EmptyState emoji="🏋️" title="Đăng nhập để luyện tập" hint="Theo dõi XP, chuỗi ngày và vương miện của bạn." />
+          <EmptyState emoji="🏋️" title={tx.dangNhapLuyen} hint={tx.dangNhapLuyenMo} />
           <div className="mt-5 text-center">
-            <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-neon-violet px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">Đăng nhập</Link>
+            <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan px-5 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90">{tx.dangNhap}</Link>
           </div>
         </div>
       </SectionShell>
@@ -204,51 +211,46 @@ export default function PracticePage() {
   const dailyPct = st && st.dailyGoalXp > 0 ? Math.min(100, Math.round((st.dailyXp / st.dailyGoalXp) * 100)) : 0;
 
   return (
-    <SectionShell code={code} title="Luyện tập" icon={<Dumbbell className="text-neon-violet" />}>
+    <SectionShell code={code} title={tx.luyenTap} icon={<Dumbbell className="text-ao-nhan" />}>
       {loading ? (
-        <div className="flex items-center justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-neon-violet" /></div>
+        <div className="flex items-center justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-ao-nhan" /></div>
       ) : !data || data.units.length === 0 ? (
-        <EmptyState emoji="🧩" title="Chưa có bài luyện tập" hint="Cần các danh mục từ vựng (≥4 từ) để tạo bài. Quản trị viên có thể thêm trong trang admin." />
+        <EmptyState emoji="🧩" title={tx.chuaCoBai} hint={tx.chuaCoBaiMo} />
       ) : (
         <div className="mx-auto max-w-lg">
           <PracticeGreeting dailyPct={dailyPct} streak={st?.streak ?? 0} />
 
           {/* HUD */}
-          <div className="mb-4 flex items-center gap-3 rounded-2xl bg-[var(--bg-surface)] bg-gradient-to-r from-neon-violet/5 via-transparent to-neon-cyan/5 px-4 py-3 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-neon-violet/10 px-2 py-0.5 text-sm font-bold text-neon-violet ring-1 ring-neon-violet/25" title={`Cấp độ ${st!.level} · ${st!.xpIntoLevel}/${st!.xpForLevel} XP đến cấp sau`}><Star size={15} className="fill-neon-violet" /> Lv{st!.level}</span>
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-neon-orange" title="Chuỗi ngày"><Flame size={18} /> {st!.streak}</span>
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-neon-pink" title="Tim"><Heart size={18} className="fill-neon-pink" /> {st!.hearts}</span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-neon-violet" title="Tổng XP"><Zap size={18} /> {st!.xp}</span>
-            <div className="ml-auto flex items-center gap-2" title="Mục tiêu hôm nay">
+          <div className="mb-4 flex items-center gap-3 rounded-2xl bg-[var(--bg-surface)] px-4 py-3 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/10 px-2 py-0.5 text-sm font-bold text-ao-nhan ring-1 ring-ao-nhan/25" title={tx.capDoXp(st!.level, st!.xpIntoLevel, st!.xpForLevel)}><Star size={15} className="fill-ao-nhan" /> Lv{st!.level}</span>
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ao-cam" title={tx.chuoiNgay}><Flame size={18} /> {st!.streak}</span>
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ao-nhan" title={tx.tim}><Heart size={18} className="fill-ao-nhan" /> {st!.hearts}</span>
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-ao-nhan" title={tx.tongXp}><Zap size={18} /> {st!.xp}</span>
+            <div className="ml-auto flex items-center gap-2" title={tx.mucTieuHomNay}>
               <ProgressRing value={dailyPct} size={40} stroke={5} label={`${st!.dailyXp}`} />
               <span className="text-xs text-text-muted">/{st!.dailyGoalXp} XP</span>
             </div>
           </div>
 
           {/* Tabs */}
-          <div className="mb-5 flex items-center gap-2">
-            <button onClick={() => setTab('path')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'path' ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
-              <Dumbbell size={15} /> Lộ trình bài học
-            </button>
-            <button onClick={() => setTab('board')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'board' ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
-              <Trophy size={15} /> Xếp hạng tuần
-            </button>
-            <button onClick={() => setTab('ach')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'ach' ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
-              <Award size={15} /> Thành tựu
-            </button>
-            <Link href={`/language/${code}/roadmap`} className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-neon-violet"><Route size={14} /> Lộ trình</Link>
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            <button onClick={() => setTab('path')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'path' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
+              <Dumbbell size={15} /> {tx.loTrinhBai}</button>
+            <button onClick={() => setTab('board')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'board' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
+              <Trophy size={15} /> {tx.xepHangTuan}</button>
+            <button onClick={() => setTab('ach')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'ach' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
+              <Award size={15} /> {tx.thanhTuu}</button>
+            <Link href={`/language/${code}/roadmap`} className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-ao-nhan"><Route size={14} /> {tx.loTrinh}</Link>
           </div>
 
           {tab === 'path' ? (
             <>
               {st!.hearts <= 0 && (
-                <p className="mb-4 rounded-xl bg-neon-orange/10 px-3 py-2 text-center text-xs text-neon-orange ring-1 ring-neon-orange/25">
+                <p className="mb-4 rounded-xl bg-ao-cam/10 px-3 py-2 text-center text-xs text-ao-cam ring-1 ring-ao-cam/25">
                   {/* Say the cap and both ways out. The old copy gave a rate
                       and a countdown and never mentioned that finishing the
                       daily goal refills everything — so waiting looked like the
-                      only option it wasn't. */}
-                  Hết tim — hồi 1 tim mỗi 12 phút (tối đa {st!.maxHearts}){st!.heartsFullInMin ? `, tim tiếp theo sau ~${st!.heartsFullInMin} phút` : ''}. Xong mục tiêu hôm nay là đầy tim ngay.
-                </p>
+                      only option it wasn't. */}{tx.hetTim(st!.maxHearts, st!.heartsFullInMin ? tx.timTiep(st!.heartsFullInMin) : '')}</p>
               )}
 
               <div className="space-y-10">
@@ -265,16 +267,16 @@ export default function PracticePage() {
                     return (
                       <section key={unit.key}>
                         {/* Unit banner — numbered, themed, with progress */}
-                        <div className={`mb-5 overflow-hidden rounded-2xl bg-gradient-to-r ${theme.grad} p-4 ring-1 ${theme.ring}`}>
+                        <div className={`mb-5 overflow-hidden rounded-2xl ${theme.grad} p-4 ring-1 ${theme.ring}`}>
                           <div className="flex items-center gap-3">
                             <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lg font-black ${theme.text}`}>{ui + 1}</span>
                             <div className="min-w-0 flex-1">
-                              <p className={`text-[10px] font-bold uppercase tracking-wider ${theme.text} opacity-80`}>Chặng {ui + 1}</p>
-                              <p className="truncate text-base font-bold text-text-primary">{unit.label}</p>
+                              <p className={`text-[10px] font-bold uppercase tracking-wider ${theme.text} opacity-80`}>{tx.changSo(ui + 1)}</p>
+                              <p className="truncate text-base font-bold text-text-primary">{tenNoiDung(unit.label, nt)}</p>
                             </div>
                             <div className="shrink-0 text-right">
-                              <p className={`text-sm font-bold ${theme.text}`}>{done}/{unit.lessons.length} bài</p>
-                              <p className="text-[10px] text-text-muted">{words > 0 ? `${words} từ` : ''}{gold > 0 ? ` · ${gold} 👑` : ''}</p>
+                              <p className={`text-sm font-bold ${theme.text}`}>{tx.xBai(done, unit.lessons.length)}</p>
+                              <p className="text-[10px] text-text-muted">{words > 0 ? tx.soTu(words) : ''}{gold > 0 ? ` · ${gold} 👑` : ''}</p>
                             </div>
                           </div>
                           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/20">
@@ -307,9 +309,7 @@ export default function PracticePage() {
                                     animate={m.reduce ? undefined : { y: [0, -4, 0] }}
                                     transition={{ duration: 1.2, repeat: Infinity }}
                                     className="mb-1 rounded-lg bg-state-current px-2.5 py-1 font-round text-[10px] font-extrabold uppercase tracking-wide text-[#4A3600] shadow-lg"
-                                  >
-                                    Bắt đầu
-                                  </motion.span>
+                                  >{tx.batDau}</motion.span>
                                 )}
 
                                 {/* The current node is the ONE looping animation
@@ -318,7 +318,7 @@ export default function PracticePage() {
                                 <motion.button
                                   type="button"
                                   onClick={() => onLessonClick(l)}
-                                  aria-label={l.name}
+                                  aria-label={tenNoiDung(l.name, nt)}
                                   animate={shakeKey === l.lessonKey ? m.shake.animate : undefined}
                                   transition={m.shake.transition}
                                   {...(isCurrent && !l.locked ? m.pulseRing : {})}
@@ -327,7 +327,7 @@ export default function PracticePage() {
                                     l.locked
                                       ? 'bg-[var(--bg-surface)] text-text-muted opacity-40 ring-[var(--border-color)]'
                                       : l.crown >= 5
-                                        ? 'bg-neon-orange/20 text-neon-orange ring-neon-orange/40'
+                                        ? 'bg-ao-cam/20 text-ao-cam ring-ao-cam/40'
                                         : l.crown > 0
                                           ? 'bg-state-done text-white ring-state-done/30'
                                           : isCurrent
@@ -337,7 +337,7 @@ export default function PracticePage() {
                                 >
                                   {l.locked ? <Lock size={22} /> : l.crown >= 5 ? <Crown size={26} /> : l.icon ? <span className="text-2xl leading-none" aria-hidden>{l.icon}</span> : l.crown > 0 ? <Check size={26} strokeWidth={3} /> : <Dumbbell size={24} />}
                                   {!l.locked && l.crown > 0 && (
-                                    <span className="absolute -bottom-1 -right-1 inline-flex items-center gap-0.5 rounded-full bg-neon-orange px-1.5 py-0.5 text-[10px] font-bold text-white"><Crown size={9} /> {l.crown}</span>
+                                    <span className="absolute -bottom-1 -right-1 inline-flex items-center gap-0.5 rounded-full bg-ao-cam px-1.5 py-0.5 text-[10px] font-bold text-ao-tren"><Crown size={9} /> {l.crown}</span>
                                   )}
                                   {!l.locked && l.bestScore > 0 && l.crown < 5 && (
                                     <span className="absolute -top-1 -left-1 rounded-full bg-[var(--bg-surface)] px-1.5 py-0.5 text-[9px] font-bold text-text-secondary ring-1 ring-[var(--border-color)]">{l.bestScore}%</span>
@@ -356,9 +356,9 @@ export default function PracticePage() {
                                   </span>
                                 )}
 
-                                <span className={`mt-1.5 max-w-[9rem] truncate text-center font-round text-xs font-bold ${l.locked ? 'text-text-muted' : 'text-text-secondary'}`}>{l.name}</span>
+                                <span className={`mt-1.5 max-w-[9rem] truncate text-center font-round text-xs font-bold ${l.locked ? 'text-text-muted' : 'text-text-secondary'}`}>{tenNoiDung(l.name, nt)}</span>
                                 {!l.locked && l.wordCount > 0 && (
-                                  <span className="text-[10px] text-text-muted">{l.wordCount} từ</span>
+                                  <span className="text-[10px] text-text-muted">{tx.soTu(l.wordCount)}</span>
                                 )}
                                 {isLast && unit.lessons.every((x) => x.crown > 0) && (
                                   // A real checkpoint: it marks a unit actually
@@ -366,8 +366,7 @@ export default function PracticePage() {
                                   // reward behind one, and a chest that opens
                                   // onto nothing is a lie.
                                   <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-state-done/15 px-3 py-1.5 font-round text-xs font-extrabold text-state-done ring-1 ring-state-done/30">
-                                    <Trophy size={13} /> Xong chặng {ui + 1}
-                                  </span>
+                                    <Trophy size={13} /> {tx.xongChang(ui + 1)}</span>
                                 )}
                               </motion.div>
                             );
@@ -383,14 +382,14 @@ export default function PracticePage() {
               <div className="mt-8 flex items-center gap-3 rounded-2xl bg-[var(--bg-surface)] px-4 py-3 ring-1 ring-[var(--border-color)]">
                 <Bell size={18} className="text-text-secondary" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-text-primary">Nhắc học hằng ngày</p>
-                  <p className="text-xs text-text-muted">Nhắc bạn giữ chuỗi ngày lúc {String(st!.reminderHour).padStart(2, '0')}:00</p>
+                  <p className="text-sm font-medium text-text-primary">{tx.nhacHoc}</p>
+                  <p className="text-xs text-text-muted">{tx.nhacLuc(String(st!.reminderHour).padStart(2, '0'))}</p>
                 </div>
-                <button type="button" onClick={toggleReminder} disabled={savingReminder} aria-pressed={st!.reminderEnabled} className={`relative h-6 w-11 shrink-0 rounded-full transition disabled:opacity-60 ${st!.reminderEnabled ? 'bg-neon-green' : 'bg-[var(--border-color)]'}`}>
+                <button type="button" onClick={toggleReminder} disabled={savingReminder} aria-pressed={st!.reminderEnabled} className={`relative h-6 w-11 shrink-0 rounded-full transition disabled:opacity-60 ${st!.reminderEnabled ? 'bg-ao-dung' : 'bg-[var(--border-color)]'}`}>
                   <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${st!.reminderEnabled ? 'left-[22px]' : 'left-0.5'}`} />
                 </button>
               </div>
-              <p className="mt-2 text-center text-[11px] text-text-muted">Nhắc trong ứng dụng khi bạn quay lại. Nhắc qua email sẽ được bổ sung sau.</p>
+              <p className="mt-2 text-center text-[11px] text-text-muted">{tx.nhacMo}</p>
             </>
           ) : tab === 'board' ? (
             <LeaderboardView board={board} loading={boardLoading} />
@@ -410,55 +409,56 @@ export default function PracticePage() {
 const BADGE_ICON: Record<string, typeof Award> = { Sparkles, BookOpenCheck, Flame, Zap, Crown, Award, Star };
 
 function AchievementsView({ ach, loading }: { ach: AchievementsResult | null; loading: boolean }) {
-  if (loading) return <div className="flex items-center justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-neon-violet" /></div>;
-  if (!ach) return <EmptyState emoji="🏅" title="Chưa có thành tựu" hint="Hoàn thành bài học để mở khóa huy hiệu và lên cấp!" />;
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
+  if (loading) return <div className="flex items-center justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-ao-nhan" /></div>;
+  if (!ach) return <EmptyState emoji="🏅" title={tx.chuaCoTt} hint={tx.chuaCoTtMo} />;
   const pct = ach.level.xpForLevel > 0 ? Math.min(100, Math.round((ach.level.xpIntoLevel / ach.level.xpForLevel) * 100)) : 0;
   return (
     <div className="space-y-5">
       {/* Level card */}
-      <div className="rounded-2xl bg-[var(--bg-surface)] bg-gradient-to-br from-neon-violet/10 to-transparent p-4 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
+      <div className="rounded-2xl bg-[var(--bg-surface)] p-4 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-neon-violet/15 text-lg font-black text-neon-violet ring-1 ring-neon-violet/30">{ach.level.level}</span>
+          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ao-nhan/15 text-lg font-black text-ao-nhan ring-1 ring-ao-nhan/30">{ach.level.level}</span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold text-text-primary">Cấp độ {ach.level.level}</p>
-            <p className="text-xs text-text-muted">{ach.level.xpIntoLevel} / {ach.level.xpForLevel} XP đến cấp {ach.level.level + 1}</p>
+            <p className="text-sm font-bold text-text-primary">{tx.capDo(ach.level.level)}</p>
+            <p className="text-xs text-text-muted">{tx.xpDen(ach.level.xpIntoLevel, ach.level.xpForLevel, ach.level.level + 1)}</p>
           </div>
-          <span className="inline-flex items-center gap-1 text-sm font-semibold text-neon-violet"><Zap size={14} /> {ach.level.xp}</span>
+          <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-nhan"><Zap size={14} /> {ach.level.xp}</span>
         </div>
         <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[var(--bg-primary)]">
-          <div className="h-full rounded-full bg-neon-gradient transition-all" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-ao-nhan transition-all" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
       {/* Badges */}
       <div>
         <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-text-muted">
-          <Award size={14} /> Huy hiệu · {ach.earnedCount}/{ach.badges.length}
-        </p>
+          <Award size={14} /> {tx.huyHieu(ach.earnedCount, ach.badges.length)}</p>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {ach.badges.map((b) => {
             const Icon = BADGE_ICON[b.icon] ?? Award;
             const pctB = Math.round(b.progress * 100);
             return (
-              <div key={b.id} className={`rounded-2xl p-3 ring-1 transition ${b.earned ? 'bg-neon-violet/10 ring-neon-violet/40' : 'bg-[var(--bg-surface)] ring-[var(--border-color)]'}`}>
+              <div key={b.id} className={`rounded-2xl p-3 ring-1 transition ${b.earned ? 'bg-ao-nhan/10 ring-ao-nhan/40' : 'bg-[var(--bg-surface)] ring-[var(--border-color)]'}`}>
                 <div className="flex items-center gap-2">
-                  <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${b.earned ? 'bg-neon-violet/20 text-neon-violet' : 'bg-[var(--bg-primary)] text-text-muted'}`}>
+                  <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${b.earned ? 'bg-ao-nhan/20 text-ao-nhan' : 'bg-[var(--bg-primary)] text-text-muted'}`}>
                     <Icon size={18} className={b.earned && (b.icon === 'Flame' || b.icon === 'Star') ? 'fill-current' : ''} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className={`truncate text-xs font-bold ${b.earned ? 'text-text-primary' : 'text-text-secondary'}`}>{b.label}</p>
-                    <p className="truncate text-[10px] text-text-muted">{b.description}</p>
+                    <p className={`truncate text-xs font-bold ${b.earned ? 'text-text-primary' : 'text-text-secondary'}`}>{tenNoiDung(b.label, nt)}</p>
+                    <p className="truncate text-[10px] text-text-muted">{tenNoiDung(b.description, nt)}</p>
                   </div>
                 </div>
                 {!b.earned && (
                   <div className="mt-2">
                     <div className="h-1.5 overflow-hidden rounded-full bg-[var(--bg-primary)]">
-                      <div className="h-full rounded-full bg-neon-violet/50" style={{ width: `${pctB}%` }} />
+                      <div className="h-full rounded-full bg-ao-nhan/50" style={{ width: `${pctB}%` }} />
                     </div>
                     <p className="mt-1 text-right text-[10px] text-text-muted">{Math.min(b.current, b.goal)}/{b.goal}</p>
                   </div>
                 )}
-                {b.earned && <p className="mt-2 text-right text-[10px] font-semibold text-neon-green">✓ Đã đạt</p>}
+                {b.earned && <p className="mt-2 text-right text-[10px] font-semibold text-ao-dung">{tx.daDat}</p>}
               </div>
             );
           })}
@@ -469,32 +469,33 @@ function AchievementsView({ ach, loading }: { ach: AchievementsResult | null; lo
 }
 
 function LeaderboardView({ board, loading }: { board: Leaderboard | null; loading: boolean }) {
-  if (loading) return <div className="flex items-center justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-neon-violet" /></div>;
+  const tx = useChu(CHU_LUYEN);
+  if (loading) return <div className="flex items-center justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-ao-nhan" /></div>;
   if (!board || (board.entries.length === 0 && (!board.me || board.me.weeklyXp === 0))) {
-    return <EmptyState emoji="🏆" title="Chưa có ai lên bảng tuần này" hint="Hoàn thành bài học để nhận XP và leo hạng!" />;
+    return <EmptyState emoji="🏆" title={tx.chuaCoHang} hint={tx.chuaCoHangMo} />;
   }
   const medal = (rank: number) => (rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`);
   const inList = board.me && board.entries.some((e) => e.isMe);
   return (
     <div>
-      <p className="mb-3 text-center text-xs text-text-muted">Xếp hạng theo XP trong tuần này</p>
+      <p className="mb-3 text-center text-xs text-text-muted">{tx.xepTheoXp}</p>
       <ul className="space-y-1.5">
         {board.entries.map((e) => (
-          <li key={e.userId} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 ${e.isMe ? 'bg-neon-violet/10 ring-neon-violet/40' : 'bg-[var(--bg-surface)] ring-[var(--border-color)]'}`}>
+          <li key={e.userId} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 ${e.isMe ? 'bg-ao-nhan/10 ring-ao-nhan/40' : 'bg-[var(--bg-surface)] ring-[var(--border-color)]'}`}>
             <span className="w-8 shrink-0 text-center text-sm font-bold text-text-secondary">{medal(e.rank)}</span>
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neon-violet/15 text-xs font-bold text-neon-violet">{e.name.slice(0, 1).toUpperCase()}</span>
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{e.name}{e.isMe ? ' (bạn)' : ''}</span>
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-neon-violet"><Zap size={14} /> {e.weeklyXp}</span>
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ao-nhan/15 text-xs font-bold text-ao-nhan">{e.name.slice(0, 1).toUpperCase()}</span>
+            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{e.name}{e.isMe ? tx.banNgoac : ''}</span>
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-nhan"><Zap size={14} /> {e.weeklyXp}</span>
           </li>
         ))}
       </ul>
       {board.me && !inList && (
         <div className="mt-3 border-t border-[var(--border-color)] pt-3">
-          <div className="flex items-center gap-3 rounded-xl bg-neon-violet/10 px-3 py-2.5 ring-1 ring-neon-violet/40">
+          <div className="flex items-center gap-3 rounded-xl bg-ao-nhan/10 px-3 py-2.5 ring-1 ring-ao-nhan/40">
             <span className="w-8 shrink-0 text-center text-sm font-bold text-text-secondary">{board.me.rank ? `#${board.me.rank}` : '—'}</span>
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neon-violet/15 text-xs font-bold text-neon-violet">{board.me.name.slice(0, 1).toUpperCase()}</span>
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{board.me.name} (bạn)</span>
-            <span className="inline-flex items-center gap-1 text-sm font-semibold text-neon-violet"><Zap size={14} /> {board.me.weeklyXp}</span>
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ao-nhan/15 text-xs font-bold text-ao-nhan">{board.me.name.slice(0, 1).toUpperCase()}</span>
+            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{tx.tenBan(board.me.name)}</span>
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-nhan"><Zap size={14} /> {board.me.weeklyXp}</span>
           </div>
         </div>
       )}

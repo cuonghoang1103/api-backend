@@ -87,7 +87,7 @@ export const CHU_MOT_LO_TRINH_V2 = {
     tuKiemTraTieuDe: 'Tự kiểm tra',
 
     // Breadcrumb & navigation
-    breadcrumbNhan: 'Breadcrumb',
+    breadcrumbNhan: 'Đường dẫn trang',
     trangChu: 'Trang chủ',
     loTrinh: 'Lộ trình',
     tatCaLoTrinh: 'Tất cả lộ trình',

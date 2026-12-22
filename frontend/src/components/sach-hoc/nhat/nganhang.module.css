@@ -20,7 +20,7 @@
   --nh-warn-soft: var(--lh-warn-soft, var(--c-warning-bg));
   display: flex; flex-direction: column; gap: 12px; margin: 18px 0 26px; color: var(--nh-ink);
 }
-.jp { font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
+.jp { font-family: var(--font-inter), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; }
 .box { padding: 16px; border: 1px dashed var(--lh-line, var(--c-border)); border-radius: 14px; color: var(--lh-ink-2, var(--c-text-2)); font-size: 14px; }
 
 .head { display: flex; flex-direction: column; gap: 2px; }

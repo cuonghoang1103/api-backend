@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/openclaw/bia-7ef5b00302.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/openclaw/bia-7ef5b00302-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn làm việc sáng có một chiếc khay thư gỗ nhiều ngăn, một chuông nhỏ và một chùm chìa khoá chỉ có đúng ba chiếc.",
+   "en": "A bright desk with a multi-slot wooden letter tray, a small bell and a key ring holding exactly three keys."
+  },
+  "chuThich": {
+   "vi": "Trợ lý làm việc thay bạn thì chỉ đưa đúng những chìa khoá cần dùng. Trợ lý AI tự chạy cũng phải giới hạn quyền như thế.",
+   "en": "A helper acting for you gets only the keys it needs. An AI assistant that runs by itself needs the same limits."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn làm việc sáng có một chiếc khay thư gỗ nhiều ngăn, một chuông nhỏ và một chùm chìa khoá chỉ có đúng ba chiếc.\nVật chính: khay thư nhiều ngăn và chùm ba chìa khoá. Chỉ một điểm nhấn màu đỏ ở một chiếc chìa trong chùm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e8b6cd5597"
+ }
+}

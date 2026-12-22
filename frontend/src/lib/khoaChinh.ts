@@ -26,6 +26,14 @@ export const KHOA_CHINH: Record<string, KhoaChinh> = {
   },
 };
 
+/** Tên và cấp độ khoá chính bằng tiếng Anh. */
+const TEN_EN: Record<string, { ten: string; capDo: string }> = {
+  ja: { ten: 'できる日本語 → N2', capDo: 'From zero → JLPT N2' },
+  en: { ten: 'IELTS Foundation', capDo: 'From zero → IELTS 5.0+' },
+  zh: { ten: 'CH · Chinese', capDo: 'From zero → HSK 6' },
+};
+export const tenKhoaChinh = (code: string, nn: 'vi' | 'en'): { ten: string; capDo: string } => (nn === 'en' && TEN_EN[code]) || KHOA_CHINH[code];
+
 /** Khoá phụ cùng ngôn ngữ — hiện trong 🧰 Công cụ của khoá chính. */
 export const KHOA_PHU: Record<string, { href: string; ten: string }[]> = {
   ja: [{ href: '/language/ja/jp', ten: 'JP · Từ 0 đến N1 (khoá JLPT tự học)' }],

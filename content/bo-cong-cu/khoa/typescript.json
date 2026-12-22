@@ -1,0 +1,34 @@
+{
+  "khoa": "typescript",
+  "ngayKiem": "2026-12-23",
+  "sau": "typescript-0-9-bat-dau-tai-day-2",
+  "caiDat": "typescript-0-3-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 1
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 5
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/typescript-practice"
+    },
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

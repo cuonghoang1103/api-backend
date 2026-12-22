@@ -15,6 +15,7 @@ import {
   BadgeCheck, BookOpen, Code2, Download, ExternalLink, Eye, FileText, FolderOpen, Globe, GraduationCap, Inbox, Loader2,
   PlayCircle, ScrollText, Search, Wrench, X, type LucideIcon,
 } from 'lucide-react';
+import { CongCuTrongTaiLieu } from '@/components/bo-cong-cu/DaiCongCu';
 import {
   docTaiLieuKhoa, dungLuong, kieuTep, linkTimKiem, NHAN_LOAI, type LoaiTaiLieu, type MucTaiLieu,
 } from '@/lib/taiLieuKhoa';
@@ -123,11 +124,13 @@ function TheTep({ d, coTheXem, dangXem, onXem, linkTai }: {
 type LocLoai = 'tat-ca' | LoaiTaiLieu;
 
 export function ThuVienTaiLieu({
-  mo, dong, tenKhoa, ghiChu, tep, coTheXem, dangXemId, onXem, linkTai, laAdmin,
+  mo, dong, tenKhoa, ghiChu, tep, coTheXem, dangXemId, onXem, linkTai, laAdmin, slugKhoa, locale = 'vi',
 }: {
   mo: boolean; dong: () => void; tenKhoa: string; ghiChu?: string | null; tep: TepKhoa[];
   coTheXem: (d: TepKhoa) => boolean; dangXemId: number | null; onXem: (d: TepKhoa) => void; linkTai: (d: TepKhoa) => string;
   laAdmin?: boolean;
+  /** Có slug ⇒ đầu ngăn có khối "Bộ công cụ" của khoá (link tải + phiên bản). */
+  slugKhoa?: string; locale?: 'vi' | 'en';
 }) {
   const kq = useMemo(() => docTaiLieuKhoa(ghiChu), [ghiChu]);
   const [tim, setTim] = useState('');
@@ -210,6 +213,7 @@ export function ThuVienTaiLieu({
 
         {/* Thân ngăn */}
         <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-6 thin-scroll">
+          {slugKhoa && loc === 'tat-ca' && <div className="mb-8 empty:hidden"><CongCuTrongTaiLieu slug={slugKhoa} locale={locale} tim={tim} /></div>}
           {trong ? (
             <div className="mx-auto flex max-w-md flex-col items-center py-16 text-center">
               <span className="mb-4 flex h-16 w-16 items-center justify-center rounded-3xl" style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}>

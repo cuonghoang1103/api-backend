@@ -692,6 +692,10 @@ function CertsSection({ profile, onChanged }: { profile: CvProfile; onChanged: (
   return (
     <Card>
       <div className="flex items-center gap-2"><AwardIcon className="h-4 w-4 text-[var(--text-secondary)]" /><h2 className="text-base font-semibold">{dn('Chứng chỉ')}</h2></div>
+      <p className="mt-1 text-xs text-[var(--text-secondary)]">
+        {dn('Tờ của web và tờ nơi khác cấp nằm ở trang Chứng nhận, bấm Đưa vào CV ở đó là hiện ở đây.')}{' '}
+        <Link href="/certificates/my" className="font-medium underline underline-offset-2">{dn('Mở trang Chứng nhận')}</Link>
+      </p>
       {profile.certifications.length > 0 && (
         <ul className="mt-3 space-y-1.5">
           {profile.certifications.map((c) => (

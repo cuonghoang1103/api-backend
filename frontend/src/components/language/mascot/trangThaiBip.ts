@@ -62,6 +62,17 @@ const KHO: Record<string, string[]> = {
   ],
 };
 
+/** Bản tiếng Anh, cùng nhóm, cùng số câu. */
+const KHO_EN: typeof KHO = {
+  vang7: ['Did you leave me? 😢', 'A whole week without you… I kept waiting.', 'I missed you! Shall we study together again?', 'Seven days without you. One tiny lesson is enough today.'],
+  vang3: ['Where have you been these days?', 'Shall we carry on? I have been waiting.', 'Three days already… I was a bit sad. Study for a little while?'],
+  vang1: ['Oh, you are back!', 'What shall we learn today?', 'Welcome back! I am ready.'],
+  due: ['You have {due} cards waiting!', 'Review these {due} cards first, then a new lesson.', 'I spotted {due} cards due today 🔍'],
+  streak: ['A {streak}-day streak, well done!', '{streak} days in a row. Keep the fire going! 🔥', 'Your {streak}-day flame is burning. Do not let it go out!'],
+  moi: ['Let us begin!', 'Hi, I am the CT Bear! What shall we learn today?', 'A little every day is enough. Off we go!'],
+  tiep: ['Let us continue {khoa} today 🐻', 'Back to {khoa}. I am coming with you!'],
+};
+
 function chon(bank: string[], seed?: number | string): string {
   if (!bank.length) return '';
   let i: number;
@@ -71,15 +82,16 @@ function chon(bank: string[], seed?: number | string): string {
   return bank[i];
 }
 
-export function loiTheoTinhHinh(t: TinhHinh, seed?: number | string): LoiBip {
+export function loiTheoTinhHinh(t: TinhHinh, seed?: number | string, nn: 'vi' | 'en' = 'vi'): LoiBip {
+  const kho = nn === 'en' ? KHO_EN : KHO;
   const v = t.vangNgay;
-  if (v !== null && v >= 7) return { emotion: 'miss', text: chon(KHO.vang7, seed) };
-  if (v !== null && v >= 3) return { emotion: v >= 5 ? 'lonely' : 'sad', text: chon(KHO.vang3, seed) };
-  if (t.due && t.due > 0) return { emotion: t.due >= 20 ? 'think' : 'inspect', text: chon(KHO.due, seed).replace('{due}', String(t.due)) };
-  if (t.streak && t.streak >= 3) return { emotion: 'streak', text: chon(KHO.streak, seed).replace('{streak}', String(t.streak)) };
-  if (v !== null && v >= 1) return { emotion: 'comeback', text: chon(KHO.vang1, seed) };
-  if (t.tenKhoa) return { emotion: 'happy', text: chon(KHO.tiep, seed).replace('{khoa}', t.tenKhoa) };
-  return { emotion: 'happy', text: chon(KHO.moi, seed) };
+  if (v !== null && v >= 7) return { emotion: 'miss', text: chon(kho.vang7, seed) };
+  if (v !== null && v >= 3) return { emotion: v >= 5 ? 'lonely' : 'sad', text: chon(kho.vang3, seed) };
+  if (t.due && t.due > 0) return { emotion: t.due >= 20 ? 'think' : 'inspect', text: chon(kho.due, seed).replace('{due}', String(t.due)) };
+  if (t.streak && t.streak >= 3) return { emotion: 'streak', text: chon(kho.streak, seed).replace('{streak}', String(t.streak)) };
+  if (v !== null && v >= 1) return { emotion: 'comeback', text: chon(kho.vang1, seed) };
+  if (t.tenKhoa) return { emotion: 'happy', text: chon(kho.tiep, seed).replace('{khoa}', t.tenKhoa) };
+  return { emotion: 'happy', text: chon(kho.moi, seed) };
 }
 
 /* ── Mốc mở trang gần nhất ── */

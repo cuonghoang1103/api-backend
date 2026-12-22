@@ -8,10 +8,12 @@
  *     (oauth/crypto.ts sealToken, AAD gắn đúng dự án + nhà cung cấp). Token KHÔNG BAO GIỜ trả về client, không vào log,
  *     không vào thông báo lỗi; đệm của repo dùng token tách theo dự án (dự án khác không đọc ké được qua đệm).
  *   - Trần: file > 1 MB ⇒ báo quá lớn; file nhị phân ⇒ báo không xem được; patch của một commit cắt ở ~800 KB.
- *   - GitLab tự host: chỉ https, không localhost / IP nội bộ (chặn SSRF qua URL lấy từ webhook).
+ *   - GitLab tự host: chỉ https, không localhost / IP nội bộ, kiểm cả IP mà tên miền trỏ tới và nối đúng IP đó
+ *     (chặn SSRF + DNS rebinding qua URL lấy từ webhook hoặc link repo người dùng dán).
  */
 
 import { AppError, BadRequestError } from '../../middleware/errorHandler.js';
+import { goiMotChang, ipCongKhai } from '../linkNgoai/taiAnToan.js';
 import { openToken, sealToken } from './oauth/crypto.js';
 
 export type SourceProvider = 'GITHUB' | 'GITLAB';
@@ -29,6 +31,8 @@ export interface RepoTarget {
 }
 
 export const MAX_FILE_BYTES = 1_000_000;
+/** Trần thân một câu trả lời JSON của máy chủ mã nguồn. */
+const TRAN_TRA_VE = 12 * MAX_FILE_BYTES;
 const MAX_PATCH_TOTAL = 800_000;
 const MAX_PATCH_FILE = 200_000;
 
@@ -46,7 +50,14 @@ export function validReadTokenShape(t: string): boolean {
 // ─── Gọi đi (thay được trong test) ───────────────────────────────
 
 type FetchLike = (url: string, init: { method?: string; headers: Record<string, string>; signal?: AbortSignal; redirect?: RequestRedirect }) => Promise<Response>;
-let fetchImpl: FetchLike = (url, init) => fetch(url, init);
+/** Hai máy chủ cố định gọi thẳng (giữ kết nối). GitLab tự host là địa chỉ NGƯỜI DÙNG khai ⇒ kiểm IP rồi nối đúng IP đó. */
+const HOST_TIN = new Set(['api.github.com', 'gitlab.com']);
+const goiThat: FetchLike = async (url, init) => {
+  const u = new URL(url);
+  if (HOST_TIN.has(u.host)) return fetch(url, init);
+  return goiMotChang(url, { headers: init.headers, redirect: 'manual', signal: init.signal, tranByte: TRAN_TRA_VE, ips: await ipCongKhai(u) });
+};
+let fetchImpl: FetchLike = goiThat;
 
 /**
  * Gọi đi KHÔNG tự theo chuyển hướng (QA 18/10/2026): `fetch` mặc định theo 3xx tới BẤT KỲ đâu — kể cả `http://` và IP
@@ -78,7 +89,7 @@ export function clearSourceCache(): void {
 }
 /** CHỈ cho test: thay `fetch` (mock) — `null` trả về fetch thật. Xoá luôn đệm + trạng thái hạn mức. */
 export function __setGitFetchForTests(f: FetchLike | null): void {
-  fetchImpl = f ?? ((url, init) => fetch(url, init));
+  fetchImpl = f ?? goiThat;
   cache.clear();
   inflight.clear();
   limits.clear();
@@ -168,7 +179,7 @@ async function getJson<T>(t: RepoTarget, path: string, ttlMs: number): Promise<T
     }
     if (!res.ok) throw new AppError(`${host} answered ${res.status} — try again in a moment`, 502, 'WORK_GIT_UPSTREAM');
     const len = Number(res.headers.get('content-length'));
-    if (Number.isFinite(len) && len > 12 * MAX_FILE_BYTES) throw new AppError('The response is too large to show here', 413, 'WORK_GIT_TOO_LARGE');
+    if (Number.isFinite(len) && len > TRAN_TRA_VE) throw new AppError('The response is too large to show here', 413, 'WORK_GIT_TOO_LARGE');
     let data: T;
     try {
       data = (await res.json()) as T;

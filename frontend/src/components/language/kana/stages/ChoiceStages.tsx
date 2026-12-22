@@ -13,9 +13,12 @@ import {
   type StageProps,
 } from '../types';
 import { AnswerBar, OptionButton, PromptTile, type OptionState } from './common';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 // ─── Stage 1: Multiple choice (kana → romaji) ────────────────────
 export function MultipleChoiceStage({ target, pool, onResult, onNext, reduced }: StageProps) {
+  const tx = useChu(CHU_CHU_CAI);
   const options = useMemo(
     () => shuffle([target.romaji, ...distractorRomaji(pool, target.romaji, 3)]),
     [target, pool],
@@ -38,7 +41,7 @@ export function MultipleChoiceStage({ target, pool, onResult, onNext, reduced }:
 
   return (
     <div>
-      <PromptTile hint="Kana này đọc là gì?">{target.kana}</PromptTile>
+      <PromptTile hint={tx.kanaDocGi}>{target.kana}</PromptTile>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {options.map((opt) => (
           <OptionButton key={opt} state={stateOf(opt)} disabled={answered} onClick={() => choose(opt)}>
@@ -60,6 +63,7 @@ export function MultipleChoiceStage({ target, pool, onResult, onNext, reduced }:
 
 // ─── Stage 2: Reversed choice (romaji → kana) ────────────────────
 export function ReversedChoiceStage({ target, pool, onResult, onNext, reduced }: StageProps) {
+  const tx = useChu(CHU_CHU_CAI);
   const options = useMemo(
     () => shuffle([target.kana, ...distractorKana(pool, target.kana, 3)]),
     [target, pool],
@@ -82,7 +86,7 @@ export function ReversedChoiceStage({ target, pool, onResult, onNext, reduced }:
 
   return (
     <div>
-      <PromptTile hint="Chọn kana đúng">{target.romaji}</PromptTile>
+      <PromptTile hint={tx.chonKana}>{target.romaji}</PromptTile>
       <div className="mt-4 grid grid-cols-2 gap-3">
         {options.map((opt) => (
           <OptionButton
@@ -112,6 +116,7 @@ export function ReversedChoiceStage({ target, pool, onResult, onNext, reduced }:
 type Tile = { key: string; label: string; item: KanaItem; col: 'kana' | 'romaji' };
 
 export function FindPairStage({ pool, onResult, onNext, reduced }: StageProps) {
+  const tx = useChu(CHU_CHU_CAI);
   const set = useMemo(() => {
     // Pick up to 5 items with distinct kana AND distinct romaji.
     const chosen: KanaItem[] = [];
@@ -196,12 +201,12 @@ export function FindPairStage({ pool, onResult, onNext, reduced }: StageProps) {
             transition={{ duration: 0.35 }}
             className={`min-h-[3rem] rounded-xl border px-3 py-2.5 text-center text-xl font-semibold transition ${
               isMatched
-                ? 'border-neon-green/50 bg-neon-green/10 text-neon-green opacity-40'
+                ? 'border-ao-dung/50 bg-ao-dung/10 text-ao-dung opacity-40'
                 : wrong.has(tile.key)
-                  ? 'border-neon-red/60 bg-neon-red/15 text-neon-red'
+                  ? 'border-ao-sai/60 bg-ao-sai/15 text-ao-sai'
                   : isSelected
-                    ? 'border-neon-violet/70 bg-neon-violet/15 text-neon-violet ring-2 ring-neon-violet/40'
-                    : 'border-[var(--border-color)] bg-[var(--bg-surface)] text-text-primary hover:border-neon-violet/40'
+                    ? 'border-ao-nhan/70 bg-ao-nhan/15 text-ao-nhan ring-2 ring-ao-nhan/40'
+                    : 'border-[var(--border-color)] bg-[var(--bg-surface)] text-text-primary hover:border-ao-nhan/40'
             }`}
           >
             {tile.label}
@@ -213,9 +218,7 @@ export function FindPairStage({ pool, onResult, onNext, reduced }: StageProps) {
 
   return (
     <div>
-      <p className="mb-3 text-center text-sm text-text-muted">
-        Ghép mỗi kana với romaji tương ứng — {matched.size}/{set.length} cặp
-      </p>
+      <p className="mb-3 text-center text-sm text-text-muted">{tx.ghepKana(matched.size, set.length)}</p>
       <div className="grid grid-cols-2 gap-3 sm:gap-4">
         {renderCol(kanaTiles)}
         {renderCol(romajiTiles)}
@@ -223,7 +226,7 @@ export function FindPairStage({ pool, onResult, onNext, reduced }: StageProps) {
       {done && (
         <AnswerBar
           status={mistakes === 0 ? 'correct' : 'wrong'}
-          solution={mistakes === 0 ? undefined : `${mistakes} lần ghép sai`}
+          solution={mistakes === 0 ? undefined : tx.ghepSai(mistakes)}
           onNext={onNext}
           reduced={reduced}
         />

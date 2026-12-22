@@ -157,34 +157,224 @@
      {
       "hoi": "Vì sao đổi một biến `let` không làm màn hình đổi?",
       "dapAn": [
+       "Vì phải dùng var",
        "Vì React không nhìn thấy việc đó, và mỗi lần gọi hàm nó về lại 0",
-       "Vì thiếu async",
-       "Vì phải dùng var"
+       "Vì `let` trong hàm là hằng số, phải đổi sang `var` thì React mới theo dõi"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Gọi hàm set mới là báo React gọi lại component."
      },
      {
       "hoi": "State là object có tên và tuổi. Gọi `setX({ ten: 'An' })` thì tuổi ra sao?",
       "dapAn": [
        "Giữ nguyên",
-       "Biến mất",
-       "Báo lỗi"
+       "Báo lỗi",
+       "Biến mất"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Hàm set của hook thay cả object, không gộp."
      },
      {
       "hoi": "\"Render lại\" có nghĩa là DOM đã đổi không?",
       "dapAn": [
-       "Có, luôn luôn",
        "Không, React so JSX mới với cũ rồi chỉ sửa chỗ khác",
+       "Có, mỗi lần render React dựng lại toàn bộ DOM của trang",
        "Chỉ ở chế độ dev"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Một component có thể render và trả đúng JSX cũ."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "A component is a function, and React calls it to get JSX. To change the screen you must give React a reason to call again and a place to keep a value between calls. That place is `useState`.",
+    "moXe": {
+     "nhan": "Read the code",
+     "tieuDe": "A button that adds three but shows one",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Wrong",
+         "mau": "setSoLuot(soLuot + 1);\nsetSoLuot(soLuot + 1);\nsetSoLuot(soLuot + 1);\nconsole.log('right after three sets, soLuot =', soLuot);",
+         "truong": [
+          {
+           "v": "",
+           "t": "setSoLuot(soLuot + 1)",
+           "nghia": "In this render `soLuot` (the booking count) is always 0, so all three lines ask for \"use 1 next time\"."
+          },
+          {
+           "v": "",
+           "t": "console.log",
+           "nghia": "It still prints 0. Calling the setter does not change the variable you are holding."
+          }
+         ],
+         "ma": "tsx"
+        },
+        {
+         "ten": "With a function",
+         "mau": "setSoLuot((n) => n + 1);\nsetSoLuot((n) => n + 1);\nsetSoLuot((n) => n + 1);",
+         "truong": [
+          {
+           "v": "",
+           "t": "(n) => n + 1",
+           "nghia": "React queues the functions and hands each one the result of the one before."
+          },
+          {
+           "v": "",
+           "t": "setSoLuot",
+           "nghia": "Asks for only one render in the future. React batches all three calls."
+          }
+         ],
+         "ma": "tsx"
+        }
+       ]
+      }
+     ],
+     "gioiThieu": "The lab prints this output in Vietnamese; it is translated here."
+    },
+    "moPhong": {
+     "tieuDe": "How the queue works",
+     "gioiThieu": "Press the \"+3\" button that uses functions once, and watch n being passed along.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "nut",
+         "ten": "Button",
+         "phu": "onClick"
+        },
+        {
+         "id": "hang",
+         "ten": "Queue",
+         "phu": "inside React"
+        },
+        {
+         "id": "man",
+         "ten": "Screen",
+         "phu": "next render",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "nut",
+         "den": "hang",
+         "nhan": "queue 1",
+         "dong": "setSoLuot((n) => n + 1);"
+        },
+        {
+         "tu": "nut",
+         "den": "hang",
+         "nhan": "queue 2",
+         "dong": "setSoLuot((n) => n + 1);"
+        },
+        {
+         "tu": "nut",
+         "den": "hang",
+         "nhan": "queue 3",
+         "dong": "setSoLuot((n) => n + 1);"
+        },
+        {
+         "tu": "hang",
+         "den": "man",
+         "nhan": "in turn",
+         "ketQua": "duoc",
+         "dong": "n → n + 1 three times: 0 → 1 → 2 → 3"
+        }
+       ],
+       "trong": "Press Run to watch the queue.",
+       "ketLuan": "When the next value depends on the previous one, pass the setter a function. Pass a value and all three calls use the same snapshot."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Measured, not told",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "Press the wrong button once",
+       "sac": "xa",
+       "lenh": "setSoLuot(soLuot + 1);",
+       "ma": "tsx",
+       "tinh": true,
+       "ketQua": [
+        [
+         "[snapshot] after the wrong button: Count: 1 | console: [ 'right after three sets, soLuot = 0' ]"
+        ]
+       ],
+       "giaiThich": "One click gives 1, not 3, and the console still prints 0."
+      },
+      {
+       "kieu": "lenh",
+       "nhan": "Then press the function button",
+       "sac": "ok",
+       "lenh": "setSoLuot((n) => n + 1);",
+       "ma": "tsx",
+       "tinh": true,
+       "ketQua": [
+        [
+         "[snapshot] after the function button: Count: 4"
+        ]
+       ],
+       "giaiThich": "From 1 to 4: the full 3 were added."
+      },
+      {
+       "kieu": "lenh",
+       "nhan": "A plain variable, pressed three times",
+       "sac": "xa",
+       "lenh": "let soLuot = 0;",
+       "ma": "tsx",
+       "tinh": true,
+       "ketQua": [
+        [
+         "[plain variable] screen: 0 booked | console: [ 'soLuot = 1', 'soLuot = 2', 'soLuot = 3' ]"
+        ]
+       ],
+       "giaiThich": "The variable does change, but nobody tells React, so the screen stands still."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does changing a `let` variable not change the screen?",
+      "dapAn": [
+       "You have to use var",
+       "React never sees it, and every call resets the variable to 0",
+       "A `let` inside a function is constant, so React can only follow `var`"
+      ],
+      "dung": 1,
+      "vi": "Only calling the setter tells React to call the component again."
+     },
+     {
+      "hoi": "State is an object with a name and an age. You call `setX({ ten: 'An' })`, where `ten` is the name. What happens to the age?",
+      "dapAn": [
+       "It stays",
+       "You get an error",
+       "It is gone"
+      ],
+      "dung": 2,
+      "vi": "A hook's setter replaces the whole object. It does not merge."
+     },
+     {
+      "hoi": "Does \"re-rendered\" mean the DOM has changed?",
+      "dapAn": [
+       "No, React compares the new JSX with the old and only touches what differs",
+       "Yes, on every render React throws the page away and builds the whole DOM again",
+       "Only in dev mode"
+      ],
+      "dung": 0,
+      "vi": "A component can render and return exactly the same JSX."
+     }
+    ],
+    "dichTu": {
+     "console.log('right after three sets, soLuot =', soLuot);": "console.log('ngay sau ba lần set, soLuot =', soLuot);",
+     "[snapshot] after the wrong button: Count: 1 | console: [ 'right after three sets, soLuot = 0' ]": "[snapshot] sau nut sai: Số lượt: 1 | console: [ 'ngay sau ba lần set, soLuot = 0' ]",
+     "[snapshot] after the function button: Count: 4": "[snapshot] sau nut theo ham: Số lượt: 4",
+     "[plain variable] screen: 0 booked | console: [ 'soLuot = 1', 'soLuot = 2', 'soLuot = 3' ]": "[bien thuong] man hinh: Đã đặt 0 lượt | console: [ 'soLuot = 1', 'soLuot = 2', 'soLuot = 3' ]"
+    }
    }
   }
  }

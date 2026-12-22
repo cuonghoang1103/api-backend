@@ -1031,7 +1031,7 @@ ${giai('Xem lời giải chính thức (tự làm trước!)', `<p>Mọi thứ t
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ15 = [
   Q('LabFlow carries the RabbitMQ starter but no broker is running. What did the three health endpoints return?|||LabFlow có starter RabbitMQ nhưng không broker nào chạy. Ba endpoint health trả gì?', [
     'All three 503|||Cả ba 503',

@@ -1,0 +1,45 @@
+{
+  "khoa": "java-core-chuyen-sau",
+  "ngayKiem": "2026-12-23",
+  "sau": "jvc-0-9-bat-dau-khi-khong-co",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 54
+    },
+    {
+      "id": "intellij",
+      "muc": "ngay",
+      "soBai": 7
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "jvc-1-5-jit",
+      "soBai": 2
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "jvc-7-3-nang-cap-java",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "NetBeans (PRO192, LAB211)",
+        "en": "NetBeans (PRO192, LAB211)"
+      },
+      "oDay": {
+        "vi": "javac, java và IntelliJ",
+        "en": "javac, java and IntelliJ"
+      }
+    }
+  ]
+}

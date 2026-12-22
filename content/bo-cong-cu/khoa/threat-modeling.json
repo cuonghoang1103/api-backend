@@ -1,0 +1,23 @@
+{
+  "khoa": "threat-modeling",
+  "ngayKiem": "2026-12-23",
+  "sau": "tm-0-9-bat-dau-hoc-xong",
+  "caiDat": "tm-0-2-cai-dat",
+  "congCu": [
+    {
+      "id": "drawio",
+      "muc": "ngay",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-17-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Không muốn cài: draw.io chạy ngay trong trình duyệt và lưu về máy bạn.",
+      "en": "Prefer not to install: draw.io runs in the browser and saves to your computer.",
+      "link": "https://app.diagrams.net/"
+    }
+  ]
+}

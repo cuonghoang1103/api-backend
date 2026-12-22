@@ -1324,7 +1324,30 @@ export const musicAccessApi = {
     ),
 };
 
+export interface BaiNhacMo {
+  ma: string; title: string; artist: string; durationSeconds: number | null; coverImage: string | null;
+  giayPhep: string; linkGiayPhep: string; linkNguon: string; ghiCong: string; nguon: string;
+  /** Đã có bản trong thư viện chung (id bài). */
+  trackId: number | null; linkNghe: string;
+}
+export interface GoiYYouTube { id: number; trackId: number; videoId: string; tieuDe: string; kenh: string; giay: number | null; diem: number }
+export interface SuaBaiNhac { title?: string; artist?: string; coverImage?: string | null; tamTrang?: string[]; coQuyenPhat?: boolean; nguonQuyen?: string; hocBai?: boolean }
+
 export const musicApi = {
+  /** Bản tìm được trên YouTube cho bài chưa nối mã (nghe tạm, không gán vào bài). */
+  banYouTube: (id: string | number) =>
+    api.get<{ data: { videoId: string; tieuDe: string; kenh: string } | null }>(`/music/tracks/${id}/ban-youtube`).then((r) => r.data.data),
+  timNhacMo: (q: string) => api.get<{ data: BaiNhacMo[] }>('/music/nguon-mo/tim', { params: { q } }).then((r) => r.data.data),
+  luuNhacMo: (ma: string) => api.post<{ data: Record<string, unknown> }>('/music/nguon-mo/luu', { ma }, { timeout: 180000 }).then((r) => r.data.data),
+  theoTamTrang: (khoa: string) =>
+    api.get<{ data: { khoa: string; ten: string; thuVien: Array<Record<string, unknown>>; nhacMo: BaiNhacMo[] } }>(`/music/tam-trang/${khoa}`).then((r) => r.data.data),
+  suaBai: (id: string | number, b: SuaBaiNhac) => api.patch<{ data: Record<string, unknown> }>(`/music/admin/tracks/${id}/thong-tin`, b).then((r) => r.data.data),
+  goiYYouTube: () =>
+    api.get<{ data: Array<{ id: number; title: string; artist: string; durationSeconds: number | null; goiY: GoiYYouTube[] }> }>('/music/admin/goi-y-youtube').then((r) => r.data.data),
+  timGoiYYouTube: (soBai: number) => api.post<{ data: { daTim: number; loi: string | null } }>('/music/admin/goi-y-youtube/tim', { soBai }, { timeout: 180000 }).then((r) => r.data.data),
+  quyetGoiYYouTube: (id: number, duyet: boolean) => api.post(`/music/admin/goi-y-youtube/${id}`, { duyet }),
+  canSuaTen: () =>
+    api.get<{ data: Array<{ id: number; title: string; artist: string; deXuat: { title: string; artist: string } }> }>('/music/admin/can-sua-ten').then((r) => r.data.data),
   getTracks: (params?: { page?: number; size?: number; keyword?: string; category?: 'NORMAL' | 'REMIX' }) =>
     api.get('/music/tracks', { params }),
   getTrack: (id: number) => api.get(`/music/tracks/${id}`),

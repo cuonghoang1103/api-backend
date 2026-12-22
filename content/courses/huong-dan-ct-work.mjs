@@ -5,9 +5,8 @@
  * slug bài = `slugWeb` của tập (ctw-01-bat-dau …) — đừng đổi: video map, bảng Trợ giúp
  * (frontend/src/components/work/help/videos.ts) và xuat/gan-web.mts đều khớp theo đúng slug này.
  *
- * Nội dung bài: tiếng Việt (giọng video là tiếng Việt), soạn từ lời thoại của từng tập. KHÔNG dùng khối
- * .ml-en/.ml-vi, nên trang học hiện cùng một bản ở cả hai ngôn ngữ giao diện — `course-content-check.mjs`
- * sẽ báo "ml-en=0 ml-vi=0" cho mọi bài, đó là CỐ Ý, không phải lỗi. Tiêu đề bài/phần vẫn song ngữ "EN|||VI".
+ * Nội dung bài: song ngữ .ml-en/.ml-vi (22/12/2026). Bản tiếng Việt ở đây, soạn từ lời thoại của từng tập; bản tiếng Anh
+ * ở ./huong-dan-ct-work/en.mjs, cùng khung (thiếu mục, lệch số dòng là ném lỗi lúc nạp). Giọng video là tiếng Việt.
  * Thân bài là HTML (trang học render HTML đã sanitize, KHÔNG render markdown) — chỉ dùng thẻ sanitizeHtml cho phép.
  *
  * Video: content/course-videos/huong-dan-ct-work.mjs (tsx xuat/gan-web.mts huong-dan-ct-work điền link R2).
@@ -17,26 +16,42 @@
  * Seed: tự chạy trong deploy (Step 3.12b của deploy.sh, deploy-nha.sh chạy lại khối đó).
  */
 
+import { EN, PHAN_EN } from './huong-dan-ct-work/en.mjs';
+
 const WORK = 'https://cuongthai.com/work';
 const li = (xs) => xs.map((x) => `<li>${x}</li>`).join('');
 
-/** Dựng thân một bài. Mọi chuỗi là HTML nội dòng đã viết tay (không có < > & trần). */
-function bai({ phan, tap, mo, hoc, y = [], buoc, meo, lam, tomTat, tiep }) {
+const CHU = {
+  vi: { tap: 'Tập', hoc: '🎯 Bạn sẽ học được', y: '🧭 Hiểu trước khi bấm', buoc: '🛠️ Làm từng bước', meo: '💡 Mẹo &amp; chỗ hay vướng', lam: '🧪 Làm theo ngay trên CT Work', mo: 'Mở CT Work → cuongthai.com/work', tomTat: '📌 Tóm tắt', tiep: 'Tập sau:' },
+  en: { tap: 'Episode', hoc: '🎯 What you will learn', y: '🧭 Understand before you click', buoc: '🛠️ Step by step', meo: '💡 Tips &amp; common snags', lam: '🧪 Try it in CT Work now', mo: 'Open CT Work → cuongthai.com/work', tomTat: '📌 Summary', tiep: 'Next episode:' },
+};
+
+/** Dựng thân một bài ở một thứ tiếng. Mọi chuỗi là HTML nội dòng đã viết tay (không có < > & trần). */
+function than(ngon, { phan, tap, mo, hoc, y = [], buoc, meo, lam, tomTat, tiep }) {
+  const c = CHU[ngon];
   return [
-    `<span class="eyebrow">${phan} · Tập ${tap}/12</span>`,
+    `<span class="eyebrow">${phan} · ${c.tap} ${tap}/12</span>`,
     `<p class="lead">${mo}</p>`,
-    '<h3>🎯 Bạn sẽ học được</h3>',
+    `<h3>${c.hoc}</h3>`,
     `<ul>${li(hoc)}</ul>`,
-    ...(y.length ? ['<h3>🧭 Hiểu trước khi bấm</h3>', ...y.map((p) => `<p>${p}</p>`)] : []),
-    '<h3>🛠️ Làm từng bước</h3>',
+    ...(y.length ? [`<h3>${c.y}</h3>`, ...y.map((p) => `<p>${p}</p>`)] : []),
+    `<h3>${c.buoc}</h3>`,
     ...buoc.map(([tieuDe, cac]) => `<h4>${tieuDe}</h4>\n<ol>${li(cac)}</ol>`),
-    '<h3>💡 Mẹo &amp; chỗ hay vướng</h3>',
+    `<h3>${c.meo}</h3>`,
     `<ul>${li(meo)}</ul>`,
-    `<div class="callout ok"><p><strong>🧪 Làm theo ngay trên CT Work</strong></p><ol>${li(lam)}</ol><p><a href="${WORK}" target="_blank" rel="noopener">Mở CT Work → cuongthai.com/work</a></p></div>`,
-    '<h3>📌 Tóm tắt</h3>',
+    `<div class="callout ok"><p><strong>${c.lam}</strong></p><ol>${li(lam)}</ol><p><a href="${WORK}" target="_blank" rel="noopener">${c.mo}</a></p></div>`,
+    `<h3>${c.tomTat}</h3>`,
     `<ul>${li(tomTat)}</ul>`,
-    tiep ? `<p><em>Tập sau:</em> ${tiep}</p>` : '',
+    tiep ? `<p><em>${c.tiep}</em> ${tiep}</p>` : '',
   ].filter(Boolean).join('\n');
+}
+/** Số dòng của từng mục: hai thứ tiếng phải bằng nhau, không thì người đọc bản này thiếu bước mà bản kia có. */
+const khung = (b) => JSON.stringify([b.hoc.length, (b.y ?? []).length, b.buoc.map(([, x]) => x.length), b.meo.length, b.lam.length, b.tomTat.length, !!b.tiep]);
+function bai(vi) {
+  const en = EN[vi.tap];
+  if (!en || khung(en) !== khung(vi)) throw new Error(`huong-dan-ct-work tập ${vi.tap}: bản tiếng Anh thiếu hoặc lệch khung (${en ? khung(en) : 'không có'} ≠ ${khung(vi)})`);
+  const phanEn = PHAN_EN[Number(/\d/.exec(vi.phan)[0])];
+  return `<div class="ml-en">\n${than('en', { ...en, phan: phanEn, tap: vi.tap })}\n</div>\n<div class="ml-vi">\n${than('vi', vi)}\n</div>`;
 }
 
 const P1 = 'Phần 1 · Người dùng mới &amp; thành viên';

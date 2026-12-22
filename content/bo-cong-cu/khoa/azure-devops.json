@@ -1,0 +1,94 @@
+{
+  "khoa": "azure-devops",
+  "ngayKiem": "2026-12-23",
+  "sau": "azd-0-9-bat-dau-khi-khong-co",
+  "caiDat": "azd-0-1-lab",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 14
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 17
+    },
+    {
+      "id": "azure-cli",
+      "muc": "ngay",
+      "soBai": 64
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "azd-4-5-aci",
+      "soBai": 1
+    },
+    {
+      "id": "terraform",
+      "muc": "toi",
+      "bai": "azd-10-3-pipeline-iac",
+      "soBai": 4
+    },
+    {
+      "id": "kubectl",
+      "muc": "toi",
+      "bai": "azd-5-3-aks-deploy",
+      "soBai": 2
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "azd-3-2-private",
+      "soBai": 7
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "azd-3-3-ra-ngoai",
+      "soBai": 6
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "azd-9-6-artifacts",
+      "soBai": 2
+    },
+    {
+      "id": "gh",
+      "muc": "toi",
+      "bai": "azd-9-8-github-actions-azure",
+      "soBai": 1
+    },
+    {
+      "id": "vscode",
+      "muc": "nangcao",
+      "bai": "azd-9-1-neu-da-hoc-ci",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Tiện ích Azure Pipelines báo lỗi cú pháp YAML ngay lúc gõ.",
+        "en": "The Azure Pipelines extension flags YAML mistakes as you type."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-10-1",
+    "tool-15-1",
+    "tool-8-1",
+    "tool-1-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import type { Block, SoDo as SoDoBlock } from './types';
 import { Inline } from './Blocks';
 import { anhUrl } from './HinhSlide';
 import d from './sodo.module.css';
+import { useChu } from './chu/useChu';
 
 const FigureView = dynamic(() => import('@/app/tech-trends/ielts/FigureView'), { ssr: false });
 
@@ -22,6 +23,7 @@ function Anh({ anh }: { anh: string }) {
 }
 
 function Timeline({ b }: { b: Extract<SoDoBlock, { kind: 'timeline' }> }) {
+  const cx = useChu();
   return (
     <div className={d.tl}>
       {b.marks.map((m, i) => {
@@ -51,9 +53,9 @@ function Timeline({ b }: { b: Extract<SoDoBlock, { kind: 'timeline' }> }) {
       <div className={d.tlHang}>
         <div />
         <div className={d.tlTruc}>
-          <span>◀ Quá khứ</span>
-          <b>Bây giờ</b>
-          <span>Tương lai ▶</span>
+          <span>{cx.quaKhu}</span>
+          <b>{cx.bayGio}</b>
+          <span>{cx.tuongLai}</span>
         </div>
       </div>
     </div>
@@ -111,18 +113,12 @@ function Compare({ b }: { b: Extract<SoDoBlock, { kind: 'compare' }> }) {
   );
 }
 
-const NHAN: Record<SoDoBlock['kind'], string> = {
-  timeline: '🕒 Trục thời gian',
-  flow: '🧭 Sơ đồ các bước',
-  mindmap: '🧠 Sơ đồ tư duy',
-  compare: '⚖️ So sánh',
-};
-
 export function SoDo({ b }: { b: SoDoBlock }) {
+  const cx = useChu();
   return (
     <figure className={d.khung}>
       <div className={d.tieuDe}>
-        <span className={d.loai}>{NHAN[b.kind]}</span>
+        <span className={d.loai}>{cx.loaiSoDo[b.kind]}</span>
         {b.title && <span className={d.ten}><Inline text={b.title} /></span>}
       </div>
       {b.kind === 'timeline' && <Timeline b={b} />}

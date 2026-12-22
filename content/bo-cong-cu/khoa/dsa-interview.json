@@ -1,0 +1,47 @@
+{
+  "khoa": "dsa-interview",
+  "ngayKiem": "2026-12-23",
+  "sau": "dsa-0-9-bat-dau-khi-khong-co",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 6
+    },
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 67
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 2,
+      "phu": true
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "dsa-4-1-co-ban",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-6-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/dsa-interview-practice"
+    },
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

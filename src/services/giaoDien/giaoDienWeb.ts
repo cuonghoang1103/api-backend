@@ -15,14 +15,14 @@ export type ChuDeWeb = (typeof CHU_DE_HOP_LE)[number];
 export const NEN_ADMIN_HOP_LE = ['nau', 'xanh', 'mua'] as const;
 export type NenAdmin = (typeof NEN_ADMIN_HOP_LE)[number];
 
-export const KHOA_CO_VO = ['nhat', 'anh', 'trung'] as const;
+export const KHOA_CO_VO = ['nhat', 'anh', 'trung', 'sanh'] as const;
 export const VO_HOP_LE = ['moi', 'cu'] as const;
 export type VoKhoa = Record<(typeof KHOA_CO_VO)[number], (typeof VO_HOP_LE)[number]>;
 
 export interface GiaoDienWeb { chuDeMacDinh: ChuDeWeb; epTatCa: boolean; nenAdmin: NenAdmin; voKhoa: VoKhoa; capNhat: string | null }
 
 const KHOA = 'giao_dien_web';
-export const GIAO_DIEN_MAC_DINH: GiaoDienWeb = { chuDeMacDinh: 'macDinh', epTatCa: false, nenAdmin: 'nau', voKhoa: { nhat: 'moi', anh: 'moi', trung: 'moi' }, capNhat: null }; // khớp MAC_DINH_KHOA ở frontend/src/lib/voGiaoDien.ts
+export const GIAO_DIEN_MAC_DINH: GiaoDienWeb = { chuDeMacDinh: 'macDinh', epTatCa: false, nenAdmin: 'nau', voKhoa: { nhat: 'moi', anh: 'moi', trung: 'moi', sanh: 'moi' }, capNhat: null }; // khớp MAC_DINH_KHOA ở frontend/src/lib/voGiaoDien.ts
 
 let dem: { v: GiaoDienWeb; luc: number } | null = null;
 const DEM_MS = 60_000;

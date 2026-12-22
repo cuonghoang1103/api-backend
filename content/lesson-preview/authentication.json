@@ -1,0 +1,518 @@
+{
+ "khoa": "authentication",
+ "bai": {
+  "auth-5-5-cuoc-dua-refresh": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai tab của cùng một trình duyệt cùng đổi token một lúc. Bộ phát hiện trộm ngây thơ thấy một token dùng hai lần và đăng xuất người thật. Một chốt bảo mật như vậy sớm muộn cũng bị tắt.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Hai thu ngân cùng chộp một phiếu giảm giá",
+       "mau": "tab B → new token lfid_rt_n7li… (raced=true)"
+      },
+      {
+       "cau": "Quy tắc cứng nhắc: dùng hai lần là gian lận",
+       "mau": "tab B → REUSE_DETECTED"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai lần chạy, khác nhau một con số",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Có ân hạn",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "grace window"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "gv",
+           "t": "10 s"
+          },
+          {
+           "v": "",
+           "t": " (LabFlow ID default):\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab A"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_n7li…"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab B"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_n7li…"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ok",
+           "t": "raced=true"
+          },
+          {
+           "v": "",
+           "t": ")\n  "
+          },
+          {
+           "v": "ca",
+           "t": "same token?"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "grace window",
+           "nghia": "Khoảng ân hạn: trong đó, lần dùng thứ hai nhận lại đúng token mới của lần đầu."
+          },
+          {
+           "v": "ok",
+           "t": "raced=true",
+           "nghia": "Hệ thống nhận ra đây là cuộc đua, không phải trộm."
+          }
+         ]
+        },
+        {
+         "ten": "Không ân hạn",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "grace window"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " (naive rotation — the false positive):\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab A"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_2EKL…"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab B"
+          },
+          {
+           "v": "",
+           "t": " → "
+          },
+          {
+           "v": "xa",
+           "t": "REUSE_DETECTED"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "Không có ân hạn: token đã dùng thì luôn bị coi là tái dùng."
+          },
+          {
+           "v": "xa",
+           "t": "REUSE_DETECTED",
+           "nghia": "Cả họ token bị thu hồi. Người thật vừa bị đăng xuất."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hai tab, một cookie",
+     "gioiThieu": "Tab B đến sau tab A chừng 50 ms, vẫn trong khoảng ân hạn.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Tab A",
+         "phu": "cùng cookie"
+        },
+        {
+         "id": "b",
+         "ten": "Tab B",
+         "phu": "cùng cookie"
+        },
+        {
+         "id": "sv",
+         "ten": "Máy chủ",
+         "phu": "/refresh",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "sv",
+         "nhan": "refresh",
+         "ketQua": "duoc",
+         "dong": "xoay token, đánh dấu đã dùng, cache cái con mới"
+        },
+        {
+         "tu": "b",
+         "den": "sv",
+         "nhan": "refresh",
+         "ketQua": "hong",
+         "dong": "cùng cookie, ~50 ms sau, token giờ đã dùng"
+        },
+        {
+         "tu": "sv",
+         "den": "b",
+         "nhan": "token mới",
+         "ketQua": "duoc",
+         "dong": "trả cái con đã cache ⇒ cả hai tab vẫn đăng nhập"
+        }
+       ],
+       "ketLuan": "Đến sau 11 giây thì hết ân hạn: vẫn là `REUSE_DETECTED`. Chịu được cuộc đua mà vẫn bắt được kẻ cắp."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đặt khoảng ân hạn mười phút cho chắc. Hỏng ở đâu?",
+      "dapAn": [
+       "Tab B bị đăng xuất",
+       "Tab B bị đăng xuất mỗi mười phút dù không ai trộm token",
+       "Token bị trộm đã xoay vẫn dùng được trong mười phút"
+      ],
+      "dung": 2,
+      "vi": "Cửa sổ quá dài là dựng lại đúng cái lỗ mình vừa đóng."
+     },
+     {
+      "hoi": "Chạy hai máy chủ sau bộ cân tải. Bộ nhớ ân hạn phải để ở đâu?",
+      "dapAn": [
+       "Chỗ dùng chung giữa các máy chủ",
+       "Trong trình duyệt",
+       "Trong bộ nhớ riêng của từng máy"
+      ],
+      "dung": 0,
+      "vi": "Tab A và tab B có thể rơi vào hai máy khác nhau."
+     },
+     {
+      "hoi": "Vì sao một cảnh báo giả ở đây tệ đến thế?",
+      "dapAn": [
+       "Tốn băng thông",
+       "Chốt bảo mật phạt người thật sẽ bị tắt, và bảo vệ biến mất",
+       "Làm chậm máy chủ"
+      ],
+      "dung": 1,
+      "vi": "Tính đúng của một chốt gồm cả việc không phạt người ngay thẳng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Two tabs of the same browser refresh their token at the same moment. A naive theft detector sees one token used twice and logs the real user out. Sooner or later somebody switches a safeguard like that off.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Two cashiers grab the same coupon",
+       "mau": "tab B → new token lfid_rt_n7li… (raced=true)"
+      },
+      {
+       "cau": "The rigid rule: used twice means fraud",
+       "mau": "tab B → REUSE_DETECTED"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two runs, one number apart",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "With a grace window",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "grace window"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "gv",
+           "t": "10 s"
+          },
+          {
+           "v": "",
+           "t": " (LabFlow ID default):\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab A"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_n7li…"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab B"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_n7li…"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ok",
+           "t": "raced=true"
+          },
+          {
+           "v": "",
+           "t": ")\n  "
+          },
+          {
+           "v": "ca",
+           "t": "same token?"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "grace window",
+           "nghia": "The grace window: inside it, a second use gets the same new token as the first."
+          },
+          {
+           "v": "ok",
+           "t": "raced=true",
+           "nghia": "The system recognises a race, not a theft."
+          }
+         ]
+        },
+        {
+         "ten": "No grace window",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "grace window"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " (naive rotation — the false positive):\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab A"
+          },
+          {
+           "v": "",
+           "t": " → new token "
+          },
+          {
+           "v": "gv",
+           "t": "lfid_rt_2EKL…"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ai",
+           "t": "tab B"
+          },
+          {
+           "v": "",
+           "t": " → "
+          },
+          {
+           "v": "xa",
+           "t": "REUSE_DETECTED"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "No grace at all: a token that has been used always counts as reuse."
+          },
+          {
+           "v": "xa",
+           "t": "REUSE_DETECTED",
+           "nghia": "The whole token family is revoked. A real user has just been logged out."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Two tabs, one cookie",
+     "gioiThieu": "Tab B arrives about 50 ms after tab A, well inside the grace window.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Tab A",
+         "phu": "same cookie"
+        },
+        {
+         "id": "b",
+         "ten": "Tab B",
+         "phu": "same cookie"
+        },
+        {
+         "id": "sv",
+         "ten": "Server",
+         "phu": "/refresh",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "sv",
+         "nhan": "refresh",
+         "ketQua": "duoc",
+         "dong": "rotates the token, marks it used, caches the new child"
+        },
+        {
+         "tu": "b",
+         "den": "sv",
+         "nhan": "refresh",
+         "ketQua": "hong",
+         "dong": "same cookie, ~50 ms later, the token is now used"
+        },
+        {
+         "tu": "sv",
+         "den": "b",
+         "nhan": "new token",
+         "ketQua": "duoc",
+         "dong": "return the cached child ⇒ both tabs stay signed in"
+        }
+       ],
+       "ketLuan": "After 11 seconds the grace window is over and it is `REUSE_DETECTED` again. It survives the race and still catches the thief."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You set the grace window to ten minutes to be safe. What goes wrong?",
+      "dapAn": [
+       "Tab B gets logged out",
+       "Tab B gets logged out every ten minutes even when nobody stole a token",
+       "A stolen token that was already rotated keeps working for ten minutes"
+      ],
+      "dung": 2,
+      "vi": "A long window reopens the very hole you just closed."
+     },
+     {
+      "hoi": "You run two servers behind a load balancer. Where must the grace memory live?",
+      "dapAn": [
+       "Somewhere all the servers share",
+       "In the browser",
+       "In the private memory of each server"
+      ],
+      "dung": 0,
+      "vi": "Tab A and tab B may land on different machines."
+     },
+     {
+      "hoi": "Why is a false alarm so harmful here?",
+      "dapAn": [
+       "It wastes bandwidth",
+       "A safeguard that punishes real users gets switched off, and the protection is gone",
+       "It slows the server down"
+      ],
+      "dung": 1,
+      "vi": "For a safeguard to be correct, it must also leave honest people alone."
+     }
+    ]
+   }
+  }
+ }
+}

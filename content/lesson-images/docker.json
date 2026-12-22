@@ -1,0 +1,18 @@
+{
+ "dk-0-5-bat-dau-tai-day": {
+  "url": "https://media.cuongthai.com/lesson-hinh/docker/dk-0-5-bat-dau-tai-day-f3c75d3a7f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/docker/dk-0-5-bat-dau-tai-day-f3c75d3a7f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bến cảng lúc chiều muộn: bên trái là đống hàng lộn xộn gồm thùng phuy, bao tải, két gỗ, bên phải là các container thép cùng kích thước xếp chồng ngay ngắn, trên thép không có chữ.",
+   "en": "A harbour at dusk: a messy heap of barrels, sacks and crates on the left, identical steel shipping containers stacked neatly on the right."
+  },
+  "chuThich": {
+   "vi": "Trước đây mỗi món hàng một hình dạng. Thùng tiêu chuẩn làm cho cảng nào cũng bốc được, và Docker image làm điều đó cho phần mềm.",
+   "en": "Cargo once came in every shape. A standard box let any port handle it, and a Docker image does the same for software."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bến cảng lúc chiều muộn: bên trái là đống hàng lộn xộn gồm thùng phuy, bao tải, két gỗ, bên phải là các container thép cùng kích thước xếp chồng ngay ngắn, trên thép không có chữ.\nVật chính: đống hàng lộn xộn đối diện với chồng container ngay ngắn. Chỉ một điểm nhấn màu đỏ ở một container trong chồng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "bb91c630fe"
+ }
+}

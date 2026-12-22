@@ -273,6 +273,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
   const tuDienLenhUrls: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/tu-dien-lenh`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/bo-cong-cu`, changeFrequency: 'monthly', priority: 0.8 },
     ...tuDienLenh.nhom.map((id) => ({ url: `${SITE_URL}/tu-dien-lenh/nhom/${id}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     ...tuDienLenh.lenh.map((slug) => ({ url: `${SITE_URL}/tu-dien-lenh/${slug}`, changeFrequency: 'monthly' as const, priority: 0.5 })),
   ]

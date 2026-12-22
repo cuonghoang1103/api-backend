@@ -30,6 +30,9 @@ import { useNutHoiSlide } from '@/components/academy/giaSu/nutHoiSlide';
 import LuyenTapCodeLab from '@/components/courses/LuyenTapCodeLab';
 import { KhoiTaiLieuBen, ThuVienTaiLieu } from '@/components/courses/tai-lieu/TaiLieuKhoa';
 import { baiHocDau } from '@/lib/hocNhanh';
+import { boBaiCongCu, laBaiCongCu } from '@/lib/boCongCu';
+import BaiBoCongCu from '@/components/bo-cong-cu/BaiBoCongCu';
+import { DaiCongCu } from '@/components/bo-cong-cu/DaiCongCu';
 import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
 import DuAnTrongBai from '@/components/courses/du-an/DuAnTrongBai';
 import LessonQuizPlayer, { type QuizData } from './LessonQuizPlayer';
@@ -281,6 +284,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   const [previewingDocId, setPreviewingDocId] = useState<number | null>(null);
   // Certificate (earned at 100%) + the 10%-off code redeemed from it.
   const [certificate, setCertificate] = useState<{ id: number; certificateNumber: string } | null>(null);
+  // Đủ bài mà máy chủ chưa cấp chứng nhận (còn quiz dưới 80%) ⇒ nói rõ, không để người học chờ một tờ không tới.
+  const [thieuQuiz, setThieuQuiz] = useState(false);
+  const [lanHoiCn, setLanHoiCn] = useState(0);
   const [redeemCode, setRedeemCode] = useState<{ code: string; expiresAt: string | null } | null>(null);
   const [redeeming, setRedeeming] = useState(false);
 
@@ -476,7 +482,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   const daXongBai = useCallback((lessonId: number) => progress.some(p => p.lessonId === lessonId && p.isCompleted), [progress]);
 
   const markComplete = async () => {
-    if (!course || !currentLesson || savingProgress || xemThu) return;
+    if (!course || !currentLesson || savingProgress || xemThu || laBaiCongCu(currentLesson)) return; // bài Bộ công cụ không tính tiến độ
     setSavingProgress(true);
     try {
       await coursesApi.updateProgress(course.id, {
@@ -544,9 +550,15 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           const c = res.data?.data as { id: number; certificateNumber: string } | undefined;
           if (c?.id) setCertificate({ id: c.id, certificateNumber: c.certificateNumber });
         })
-        .catch(() => { /* not issued yet / race — the effect re-runs on next progress change */ });
+        .catch((e) => { if ((e as { response?: { status?: number } })?.response?.status === 404) setThieuQuiz(true); });
     }
-  }, [progress, course, certificate]);
+  }, [progress, course, certificate, lanHoiCn]);
+  // Nộp quiz xong mà máy chủ vừa cấp tờ ⇒ LessonQuizPlayer báo qua sự kiện này, hỏi lại ngay.
+  useEffect(() => {
+    const nghe = () => setLanHoiCn((n) => n + 1);
+    window.addEventListener('ct:chung-nhan', nghe);
+    return () => window.removeEventListener('ct:chung-nhan', nghe);
+  }, []);
 
   const handleRedeem = async () => {
     if (!certificate || redeeming) return;
@@ -796,6 +808,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     daDangNhap,
     xemThu,
     certificate,
+    thieuQuiz: thieuQuiz && !certificate,
     redeemCode,
     redeeming,
     handleRedeem,
@@ -869,7 +882,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
         <SoDoKhoa
           slug={slug}
           tenKhoa={pickLang(course.title, locale)}
-          sections={course.sections}
+          sections={boBaiCongCu(course.sections ?? [])}
           xong={daXongBai}
           hienTai={currentLesson?.id ?? null}
           lang={locale === 'en' ? 'en' : 'vi'}
@@ -895,6 +908,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
         onXem={(d) => { void previewDocument(d); }}
         linkTai={(d) => coursesApi.downloadDocumentUrl(d.id)}
         laAdmin={Boolean(course.isAdmin)}
+        slugKhoa={slug}
+        locale={locale === 'en' ? 'en' : 'vi'}
       />
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
@@ -994,9 +1009,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                       <Award className="w-6 h-6" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-heading font-bold text-text-primary">🎉 Chúc mừng! Bạn đã hoàn thành khóa học</h3>
+                      <h3 className="text-lg font-heading font-bold text-text-primary">Chúc mừng! Bạn đã hoàn thành khóa học</h3>
                       <p className="text-sm text-text-secondary mt-0.5">
-                        Chứng chỉ đã được cấp. Xem/in chứng chỉ và đổi mã giảm 10% cho khóa học tiếp theo.
+                        Chứng nhận đã được cấp. Xem, tải chứng nhận và đổi mã giảm 10% cho khóa học tiếp theo.
                       </p>
                       <div className="flex items-center gap-3 mt-3 flex-wrap">
                         <Link
@@ -1004,7 +1019,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                           target="_blank"
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white text-sm font-medium hover:opacity-90 transition-opacity"
                         >
-                          <Award className="w-4 h-4" /> Xem chứng chỉ
+                          <Award className="w-4 h-4" /> Xem chứng nhận
                         </Link>
                         {redeemCode ? (
                           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-darkbg border border-green-500/40 text-sm">
@@ -1299,7 +1314,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                     <p className="text-text-secondary leading-relaxed">{moTaTheoNgonNgu(currentLesson.description, locale)}</p>
                   )}
                 </div>
-                {!xemThu && <button
+                {!xemThu && !laBaiCongCu(currentLesson) && <button
                   onClick={markComplete}
                   disabled={savingProgress || isCompleted(currentLesson.id)}
                   className={`shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all ${
@@ -1323,7 +1338,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                   Thay bản đồ HTML tĩnh cũ; bấm bài là nhảy tới bài đó. */}
               {course.sections && course.sections.length > 0 && (
                 <CourseRoadmapPanel
-                  sections={course.sections}
+                  sections={boBaiCongCu(course.sections)}
                   isCompleted={isCompleted}
                   currentLessonId={currentLesson.id}
                   overallProgress={overallProgress}
@@ -1335,7 +1350,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
 
               {/* Text content */}
               <ChoThanBai bai={currentLesson} locale={locale} onThuLai={() => void selectLesson(currentLesson)} />
-              {currentLesson.content && (
+              {currentIndex === 0 && (() => { const bcc = flatLessons.find((f) => laBaiCongCu(f.lesson)); return bcc ? <div className="mb-8"><DaiCongCu slug={slug} locale={locale === 'en' ? 'en' : 'vi'} onMo={() => { void selectLesson(bcc.lesson); }} /></div> : null; })()}
+              {laBaiCongCu(currentLesson) && <div className="mb-8"><BaiBoCongCu slug={slug} locale={locale === 'en' ? 'en' : 'vi'} tenKhoa={pickLang(course.title, locale)} duPhong={<div data-ml={locale} className="rich-content" dangerouslySetInnerHTML={{ __html: sanitizeHtml(currentLesson.content || '') }} />} /></div>}
+              {currentLesson.content && !laBaiCongCu(currentLesson) && (
                 <div className="bg-darkcard border border-darkborder/50 rounded-2xl p-6 mb-8">
                   <div className="flex items-center gap-2 mb-4">
                     <BookOpen className="w-5 h-5 text-neon-violet" />

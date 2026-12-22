@@ -15,6 +15,7 @@ import { PrismaClient } from '@prisma/client';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { chenBoCongCu, LOAI_BO_CONG_CU } from './lib/bo-cong-cu.mjs';
 
 const args = process.argv.slice(2);
 const APPLY = args.includes('--apply');
@@ -31,7 +32,7 @@ for (const d of ACADEMY ? ['content/academy'] : ['content/courses']) {
 let tongBai = 0, tongChuong = 0;
 for (const f of tep) {
   let m;
-  try { m = (await import(pathToFileURL(path.resolve(f)).href)).default; } catch { continue; }
+  try { m = (await import(pathToFileURL(path.resolve(f)).href)).default; if (!ACADEMY) m = chenBoCongCu(m); } catch { continue; }
   const slug = m?.course?.slug; if (!slug || (CHI && slug !== CHI)) continue;
   const course = await prisma.course.findUnique({ where: { slug }, select: { id: true } });
   if (!course) continue;
@@ -60,7 +61,7 @@ for (const f of tep) {
   if (APPLY && mo.length) {
     await prisma.lesson.deleteMany({ where: { id: { in: [...moIds] } } });
     if (chuongMo.length) await prisma.courseSection.deleteMany({ where: { id: { in: chuongMo.map((s) => s.id) } } });
-    const con = await prisma.lesson.count({ where: { section: { courseId: course.id } } });
+    const con = await prisma.lesson.count({ where: { section: { courseId: course.id }, lessonType: { not: LOAI_BO_CONG_CU } } });
     await prisma.course.update({ where: { id: course.id }, data: { totalLessons: con } }).catch(() => {});
     console.log(`  ✂ đã xoá ${mo.length} bài + ${chuongMo.length} chương; còn ${con} bài`);
   }

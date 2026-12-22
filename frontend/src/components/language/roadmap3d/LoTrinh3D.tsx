@@ -9,8 +9,10 @@ import { hoTro3D } from './hoTro3D';
 import { GauCT } from '@/components/linh-vat';
 import { MascotBubble } from '../mascot/MascotBubble';
 import type { SanKhauLoTrinh, ViTriChang, ViTriNhan } from './sanKhauLoTrinh';
-import type { ChangLoTrinh, NutLoTrinh } from './loTrinhData';
+import { chuChang, type ChangLoTrinh, type NutLoTrinh } from './loTrinhData';
 import s from './loTrinh.module.css';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_LOP } from '@/app/language/chu/lop';
 
 export default function LoTrinh3D({
   code,
@@ -30,6 +32,8 @@ export default function LoTrinh3D({
   loiGau: string;
   onChon: (n: number) => void;
 }) {
+  const tx = useChu(CHU_LOP);
+  const nt = useTieng();
   const khungRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sk = useRef<SanKhauLoTrinh | null>(null);
@@ -149,19 +153,19 @@ export default function LoTrinh3D({
     return () => { io?.disconnect(); document.removeEventListener('visibilitychange', capNhat); };
   }, [san]);
 
-  const mocChu = (x: NutLoTrinh) => x.loai === 'kiemtra' ? '🚩 Kiểm tra' : x.loai === 'thithu' ? (code === 'ja' ? '⛩️ Thi thử' : '🎯 Thi thử') : x.loai === 'khotu' ? '📚 Kho từ' : '';
+  const mocChu = (x: NutLoTrinh) => x.loai === 'kiemtra' ? tx.bienKiemTra : x.loai === 'thithu' ? (code === 'ja' ? tx.bienThiNhat : tx.bienThi) : x.loai === 'khotu' ? tx.bienKho : '';
 
   return (
     <div ref={khungRef} className={s.khung3d}>
       {hong ? (
-        <div className={s.lui2d}>Máy này không vẽ được 3D — lộ trình hiện ở danh sách bên cạnh.</div>
+        <div className={s.lui2d}>{tx.khong3D}</div>
       ) : (
         <>
           <canvas key={lan} ref={canvasRef} className={s.canvas} style={{ opacity: san ? 1 : 0, transition: 'opacity .6s ease' }} aria-hidden="true" />
           <div className={s.phu} aria-hidden="true">
             {chang.map((c, i) => (
               <span key={c.key} ref={(el) => { changRef.current[i] = el; }} className={s.nhanChang} style={{ '--c': c.mau, display: 'none' } as CSSProperties}>
-                {c.ten}
+                {chuChang(code, c, nt).ten}
               </span>
             ))}
             {nut.map((x, i) => {
@@ -196,10 +200,10 @@ export default function LoTrinh3D({
             )}
             <div className={s.goc}>
               {chang.map((c) => (
-                <span key={c.key} className={s.chip} style={{ '--c': c.mau } as CSSProperties}><i className={s.chipCham} /> {c.ten} {c.xong}/{c.nut.length}</span>
+                <span key={c.key} className={s.chip} style={{ '--c': c.mau } as CSSProperties}><i className={s.chipCham} /> {chuChang(code, c, nt).ten} {c.xong}/{c.nut.length}</span>
               ))}
             </div>
-            <span className={s.huongDan}>Cuộn danh sách để đi · kéo để xoay · bấm bệ để mở bài</span>
+            <span className={s.huongDan}>{tx.huongDan3D}</span>
           </div>
         </>
       )}

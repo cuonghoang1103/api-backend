@@ -20,18 +20,22 @@ import { useAuthStore } from '@/store/authStore';
 import { apiPhatAm, type ChamPhatAm, type KetQuaPhatAm, type LuotPhatAm } from '@/lib/ctlanguage/api';
 import type { NnCTL } from '@/lib/ctlanguage/soTu';
 import { GIONG_MAC_DINH, css as s, phat } from './chung';
+import { type Tieng, loiMayChu, useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_LUYEN } from '@/app/language/chu/luyen';
+
+type Tx = (typeof CHU_LUYEN)['vi'];
 
 const KHOA_GIONG = 'ctl:phat-am:giong';
-const TEN_THANH = ['Thanh nhẹ', 'Thanh 1 (ngang cao)', 'Thanh 2 (đi lên)', 'Thanh 3 (xuống rồi lên)', 'Thanh 4 (rơi mạnh)'];
+const TEN_THANH = (tx: Tx) => ([tx.thanhNhe, tx.thanh1, tx.thanh2, tx.thanh3, tx.thanh4]);
 
 /** Câu cho người học khi lượt chấm không ra điểm (app `PhatAmCTL.cauLyDo`). */
-function cauLyDo(lyDo?: string, thongBao?: string): string {
-  if (thongBao) return thongBao;
+function cauLyDo(tx: Tx, nt: Tieng, lyDo?: string, thongBao?: string): string {
+  if (thongBao && nt === 'vi') return thongBao; // máy chủ chỉ có câu tiếng Việt
   switch (lyDo) {
-    case 'chua_co_khoa': return 'Chấm phát âm đang tạm nghỉ. Bạn vẫn nghe mẫu và tự ghi âm để so được.';
-    case 'het_luot_thang': return 'Máy chấm phát âm đã hết hạn mức tháng này — thử lại sau nhé.';
-    case 'khong_nghe_thay': return 'Chưa nghe rõ — đọc to, gần micro hơn và đọc đúng câu mẫu.';
-    default: return 'Máy chấm đang trục trặc, thử lại sau ít phút.';
+    case 'chua_co_khoa': return tx.loiNghi;
+    case 'het_luot_thang': return tx.loiHanMuc;
+    case 'khong_nghe_thay': return tx.loiChuaRo;
+    default: return tx.loiMayCham;
   }
 }
 const mau = (d?: number) => ((d ?? 0) >= 80 ? 'var(--lh-ok)' : (d ?? 0) >= 60 ? 'var(--lh-warn)' : 'var(--lh-bad)');
@@ -40,6 +44,7 @@ const boRuby = (t: string) => t.replace(/\{([^|}]+)\|[^}]+\}/g, '$1').trim();
 
 /** Nút mở màn nói theo. `gon` = chỉ biểu tượng micro (cạnh nút nghe của một câu). */
 export function NutPhatAm({ cau, doc, nghia, nn, gon, mauNut }: { cau: string; doc?: string | null; nghia?: string | null; nn: NnCTL; gon?: boolean; mauNut?: string }) {
+  const tx = useChu(CHU_LUYEN);
   const [dich, setDich] = useState<Element | null>(null);
   const ref = useRef<HTMLButtonElement>(null);
   // Hộp mở qua portal vào khung CT Language gần nhất (`data-ctl-root` — giữ biến màu sáng/tối): dòng podcast đang đọc có
@@ -49,13 +54,12 @@ export function NutPhatAm({ cau, doc, nghia, nn, gon, mauNut }: { cau: string; d
     <>
       {gon ? (
         <button ref={ref} type="button" className={s.icoBtn} style={mauNut ? ({ '--c': mauNut } as CSSProperties) : undefined}
-          onClick={mo} aria-label="Nói theo · chấm phát âm" title="Nói theo · chấm phát âm">
+          onClick={mo} aria-label={tx.noiTheo} title={tx.noiTheo}>
           <Mic size={14} />
         </button>
       ) : (
         <button ref={ref} type="button" className={`${s.chip} ${s.chipNho}`} onClick={mo}>
-          <Mic size={13} /> Nói theo · chấm phát âm
-        </button>
+          <Mic size={13} /> {tx.noiTheo}</button>
       )}
       {dich ? createPortal(<LuyenPhatAm cau={cau} doc={doc} nghia={nghia} nn={nn} dong={() => setDich(null)} />, dich) : null}
     </>
@@ -63,6 +67,8 @@ export function NutPhatAm({ cau, doc, nghia, nn, gon, mauNut }: { cau: string; d
 }
 
 export function LuyenPhatAm({ cau, doc, nghia, nn, dong }: { cau: string; doc?: string | null; nghia?: string | null; nn: NnCTL; dong: () => void }) {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   const dangNhap = useAuthStore((x) => x.isAuthenticated);
   const cauMau = boRuby(cau);
   const docGui = doc?.trim() && doc.trim() !== cauMau ? doc.trim() : null;
@@ -99,26 +105,26 @@ export function LuyenPhatAm({ cau, doc, nghia, nn, dong }: { cau: string; doc?: 
       if (r.luot) setLuot(r.luot);
       if (r.ketQua) setKq(r);
       else {
-        setLoi(cauLyDo(r.lyDo, r.thongBao));
+        setLoi(cauLyDo(tx, nt, r.lyDo, r.thongBao));
         if (r.lyDo === 'chua_co_khoa') setLuot((l) => ({ ...(l ?? {}), batChua: false }));
       }
     } catch (e) {
       const res = (e as { response?: { status?: number; data?: { message?: string; code?: string } } })?.response;
-      if (!res) { setChamLai(true); setLoi('Không gửi được bản ghi (mạng?) — bản ghi vẫn giữ, bấm “Chấm lại”.'); }
-      else if (res.status === 401) setLoi('Phiên đăng nhập đã hết — đăng nhập lại để chấm phát âm.');
+      if (!res) { setChamLai(true); setLoi(tx.loiGuiGhi); }
+      else if (res.status === 401) setLoi(tx.hetPhien);
       else {
         if (res.data?.code === 'CTL_PHAT_AM_HET_LUOT') { setCanPro(luot?.laPro !== true); setLuot((l) => ({ ...(l ?? {}), conLai: 0 })); }
-        setLoi(res.data?.message ?? 'Chưa chấm được bản ghi lúc này — thử lại sau ít phút nhé.');
+        setLoi(loiMayChu(e, nt, tx.loiCham));
       }
     } finally { setDangCham(false); }
-  }, [cauMau, nn, giongAnh, docGui, luot?.laPro]);
+  }, [cauMau, nn, giongAnh, docGui, luot?.laPro, nt, tx]);
 
   const mic = useMicro({
     toiDaMs: 15_000,
     tuDung: { imMs: 1200 },
     onXong: (goc, { coTieng }) => {
       setBan({ goc, url: URL.createObjectURL(goc) });
-      if (!coTieng) { setLoi('Mình chưa nghe thấy bạn nói gì — bấm micro rồi đọc to câu trên nhé.'); return; }
+      if (!coTieng) { setLoi(tx.chuaNghe); return; }
       if (duocCham) void cham(goc);
     },
   });
@@ -143,15 +149,15 @@ export function LuyenPhatAm({ cau, doc, nghia, nn, dong }: { cau: string; doc?: 
   };
 
   const dangGhi = mic.trangThai === 'ghi';
-  const trangThai = mic.trangThai === 'mo' ? 'Đang mở micro…' : dangGhi ? 'Đang nghe — đọc to câu trên, nói xong máy tự dừng'
-    : dangCham ? 'Đang chấm…' : kq?.ketQua ? 'Bấm để đọc lại' : duocCham ? 'Bấm micro rồi đọc to (tối đa 15 giây)' : 'Bấm micro để tự ghi âm';
+  const trangThai = mic.trangThai === 'mo' ? tx.dangMoMic : dangGhi ? tx.dangNghe
+    : dangCham ? tx.dangCham : kq?.ketQua ? tx.bamDocLai : duocCham ? tx.bamDoc15 : tx.bamTuGhi;
 
   return (
-    <div className={s.mo} onClick={dong} role="dialog" aria-modal="true" aria-label="Nói theo · chấm phát âm" data-ctl-phat-am>
+    <div className={s.mo} onClick={dong} role="dialog" aria-modal="true" aria-label={tx.noiTheo} data-ctl-phat-am>
       <div className={s.moHop} style={{ width: 'min(100%, 36rem)', maxHeight: 'min(90vh, 820px)' }} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span className={s.dangLabel} style={{ flex: 1 }}>Nói theo · chấm phát âm</span>
-          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label="Đóng"><X size={16} /></button>
+          <span className={s.dangLabel} style={{ flex: 1 }}>{tx.noiTheo}</span>
+          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label={tx.dong}><X size={16} /></button>
         </div>
 
         {/* Câu mẫu */}
@@ -160,19 +166,19 @@ export function LuyenPhatAm({ cau, doc, nghia, nn, dong }: { cau: string; doc?: 
           <div style={{ fontSize: [...cauMau].length > 14 ? 22 : 34, fontWeight: 750, lineHeight: 1.3, marginTop: 2 }}>{cauMau}</div>
           {nghia ? <div className={s.vocabNghia} style={{ marginTop: 4 }}>{nghia}</div> : null}
           <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-            <button type="button" className={s.btn} onClick={ngheMau}><Volume2 size={16} /> Nghe mẫu</button>
+            <button type="button" className={s.btn} onClick={ngheMau}><Volume2 size={16} /> {tx.ngheMau}</button>
             {ban && !dangGhi ? (
               <button type="button" className={`${s.btn} ${s.btnPhu}`} onClick={ngheBanMinh}>
-                {ngheBan ? <Square size={14} fill="currentColor" /> : <UserRound size={16} />} {ngheBan ? 'Dừng' : 'Nghe bản của bạn'}
+                {ngheBan ? <Square size={14} fill="currentColor" /> : <UserRound size={16} />} {ngheBan ? tx.dung : tx.ngheCuaBan}
               </button>
             ) : null}
           </div>
           {nn === 'en' ? (
-            <div className={s.seg} style={{ marginTop: 12 }} role="radiogroup" aria-label="Chấm theo giọng">
+            <div className={s.seg} style={{ marginTop: 12 }} role="radiogroup" aria-label={tx.chamTheoGiong}>
               {(['us', 'uk'] as const).map((g) => (
                 <button key={g} type="button" role="radio" aria-checked={giongAnh === g} className={s.segBtn} data-on={giongAnh === g || undefined}
                   onClick={() => { setGiongAnh(g); try { localStorage.setItem(KHOA_GIONG, g); } catch { /* bỏ qua */ } }}>
-                  {g === 'us' ? '🇺🇸 Giọng Mỹ' : '🇬🇧 Giọng Anh'}
+                  {g === 'us' ? tx.giongMy : tx.giongAnh}
                 </button>
               ))}
             </div>
@@ -182,7 +188,7 @@ export function LuyenPhatAm({ cau, doc, nghia, nn, dong }: { cau: string; doc?: 
         {/* Ghi âm */}
         <div style={{ display: 'grid', justifyItems: 'center', gap: 10, marginTop: 18, textAlign: 'center' }}>
           <button type="button" onClick={() => (dangGhi ? mic.dung() : void mic.batDau())} disabled={dangCham || mic.trangThai === 'mo'}
-            aria-label={dangGhi ? 'Dừng ghi' : 'Ghi âm và chấm'}
+            aria-label={dangGhi ? tx.dungGhi : tx.ghiVaCham}
             style={{
               width: 80, height: 80, borderRadius: 999, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fff',
               background: dangGhi ? '#dc2626' : 'var(--lh-accent)', boxShadow: `0 0 0 ${dangGhi ? 4 + Math.round(mic.muc * 16) : 0}px color-mix(in srgb, ${dangGhi ? '#dc2626' : 'var(--lh-accent)'} 25%, transparent)`,
@@ -192,21 +198,21 @@ export function LuyenPhatAm({ cau, doc, nghia, nn, dong }: { cau: string; doc?: 
           </button>
           <div className={s.note} style={{ fontWeight: 600 }}>{trangThai}</div>
           {mic.loi || loi ? <div style={{ color: 'var(--lh-warn)', fontSize: 13.5 }}>{mic.loi || loi}</div> : null}
-          {chamLai && ban ? <button type="button" className={s.btn} onClick={() => void cham(ban.goc)}>Chấm lại</button> : null}
-          {canPro ? <Link href="/pro" className={s.btn}>Nâng cấp Pro</Link> : null}
+          {chamLai && ban ? <button type="button" className={s.btn} onClick={() => void cham(ban.goc)}>{tx.chamLai}</button> : null}
+          {canPro ? <Link href="/pro" className={s.btn}>{tx.nangPro}</Link> : null}
           {!dangNhap ? (
-            <Link href="/login" className={s.btn}>Đăng nhập để AI chấm phát âm</Link>
+            <Link href="/login" className={s.btn}>{tx.dangNhapCham}</Link>
           ) : chuaBat ? (
-            <div className={s.note}>Chấm phát âm đang tạm nghỉ — bạn vẫn ghi âm rồi nghe lại để tự so với mẫu.</div>
+            <div className={s.note}>{tx.nghiTuSo}</div>
           ) : luot?.conLai != null && luot.tran != null ? (
-            <div className={s.note}>Còn {luot.conLai}/{luot.tran} lượt chấm hôm nay{luot.laPro ? ' · Pro' : ''}</div>
+            <div className={s.note}>{tx.conLuot(luot.conLai, luot.tran, luot.laPro ? ' · Pro' : '')}</div>
           ) : null}
         </div>
 
         {kq?.ketQua ? <KetQua k={kq.ketQua} nn={nn} /> : null}
         {kq?.goiY?.length ? (
           <div className={s.box} style={{ marginTop: 14 }}>
-            <div className={s.h3}>Gợi ý sửa</div>
+            <div className={s.h3}>{tx.goiYSua}</div>
             {kq.goiY.map((g, i) => (
               <div key={i} style={{ display: 'flex', gap: 8, marginTop: 8, fontSize: 14.5, lineHeight: 1.5 }}>
                 <Lightbulb size={15} style={{ flex: 'none', marginTop: 3, color: 'var(--lh-warn)' }} /> <span>{g}</span>
@@ -214,15 +220,14 @@ export function LuyenPhatAm({ cau, doc, nghia, nn, dong }: { cau: string; doc?: 
             ))}
           </div>
         ) : null}
-        <p className={s.note} style={{ marginTop: 14, fontSize: 12 }}>
-          Bản ghi được gửi qua máy chủ CuongThai tới Microsoft Azure Speech để chấm, không được lưu lại. Điểm do máy chấm — dùng để tự luyện, không phải điểm thi.
-        </p>
+        <p className={s.note} style={{ marginTop: 14, fontSize: 12 }}>{tx.ghiAmLuuY}</p>
       </div>
     </div>
   );
 }
 
 function KetQua({ k, nn }: { k: ChamPhatAm; nn: NnCTL }) {
+  const tx = useChu(CHU_LUYEN);
   const tong = k.diem?.tong ?? 0;
   const thanh = (ten: string, d?: number) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5 }}>
@@ -236,9 +241,9 @@ function KetQua({ k, nn }: { k: ChamPhatAm; nn: NnCTL }) {
   const r = 38, cv = 2 * Math.PI * r;
   const thieu = (k.tu ?? []).filter((w) => w.loi === 'Omission');
   return (
-    <div className={`${s.card} ${s.cardPad}`} style={{ marginTop: 16 }} aria-label="Kết quả chấm">
+    <div className={`${s.card} ${s.cardPad}`} style={{ marginTop: 16 }} aria-label={tx.ketQuaCham}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ position: 'relative', width: 92, height: 92, flex: 'none' }} aria-label={`Điểm phát âm ${Math.round(tong)} trên 100`}>
+        <div style={{ position: 'relative', width: 92, height: 92, flex: 'none' }} aria-label={tx.diemPa(Math.round(tong))}>
           <svg width={92} height={92} style={{ transform: 'rotate(-90deg)' }} aria-hidden>
             <circle cx={46} cy={46} r={r} fill="none" stroke="var(--lh-surface-2)" strokeWidth={9} />
             <circle cx={46} cy={46} r={r} fill="none" stroke={mau(tong)} strokeWidth={9} strokeLinecap="round" strokeDasharray={cv} strokeDashoffset={cv * (1 - Math.max(0.02, tong / 100))} />
@@ -249,20 +254,20 @@ function KetQua({ k, nn }: { k: ChamPhatAm; nn: NnCTL }) {
           </div>
         </div>
         <div style={{ flex: 1, display: 'grid', gap: 7 }}>
-          {thanh('Chính xác', k.diem?.chinhXac)}
-          {thanh('Trôi chảy', k.diem?.troiChay)}
-          {thanh('Đầy đủ', k.diem?.dayDu)}
-          {k.diem?.ngonDieu != null ? thanh('Ngữ điệu', k.diem.ngonDieu) : null}
+          {thanh(tx.dcChinhXac, k.diem?.chinhXac)}
+          {thanh(tx.dcTroiChay, k.diem?.troiChay)}
+          {thanh(tx.dcDayDu, k.diem?.dayDu)}
+          {k.diem?.ngonDieu != null ? thanh(tx.dcNguDieu, k.diem.ngonDieu) : null}
         </div>
       </div>
-      <div className={s.dangLabel} style={{ marginTop: 14 }}>{nn === 'zh' ? 'Từng chữ' : nn === 'ja' ? 'Từng từ' : 'Từng từ · từng âm'}</div>
+      <div className={s.dangLabel} style={{ marginTop: 14 }}>{nn === 'zh' ? tx.tungChu : nn === 'ja' ? tx.tungTu : tx.tungAm}</div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
         {nn === 'zh' && k.chuThanh?.length ? k.chuThanh.map((c, i) => (
           <div key={i} style={{ textAlign: 'center', padding: '6px 8px', borderRadius: 10, background: `color-mix(in srgb, ${mau(c.diem)} 12%, transparent)`, border: c.nghiNgoThanh ? '1.2px solid var(--lh-bad)' : '1.2px solid transparent' }}>
             <div style={{ fontSize: 11.5, color: 'var(--lh-ink-2)', fontWeight: 600 }}>{c.pinyin ?? ' '}</div>
             <div style={{ fontSize: 26, color: mau(c.diem) }}>{c.chu}</div>
             <div style={{ fontSize: 10.5, fontWeight: 700, color: c.nghiNgoThanh ? 'var(--lh-bad)' : mau(c.diem) }}>
-              {c.nghiNgoThanh && c.thanh != null ? TEN_THANH[c.thanh] ?? 'Thanh nhẹ' : Math.round(c.diem ?? 0)}
+              {c.nghiNgoThanh && c.thanh != null ? TEN_THANH(tx)[c.thanh] ?? tx.thanhNhe : Math.round(c.diem ?? 0)}
             </div>
           </div>
         )) : (k.tu ?? []).map((w, i) => {
@@ -272,20 +277,20 @@ function KetQua({ k, nn }: { k: ChamPhatAm; nn: NnCTL }) {
           return (
             <div key={i} style={{ textAlign: 'center', padding: '6px 9px', borderRadius: 9, background: `color-mix(in srgb, ${m} 10%, transparent)`, border: (w.diem ?? 0) < 60 && !th && !thua ? '1.2px solid var(--lh-bad)' : '1.2px solid transparent' }}>
               <div style={{ fontSize: 17, fontWeight: 700, color: m, textDecoration: th ? 'line-through' : undefined }}>{w.tu}</div>
-              {th ? <div style={{ fontSize: 10.5, color: 'var(--lh-ink-3)' }}>đọc thiếu</div>
-                : thua ? <div style={{ fontSize: 10.5, color: 'var(--lh-ink-3)' }}>đọc thừa</div>
+              {th ? <div style={{ fontSize: 10.5, color: 'var(--lh-ink-3)' }}>{tx.docThieuNho}</div>
+                : thua ? <div style={{ fontSize: 10.5, color: 'var(--lh-ink-3)' }}>{tx.docThuaNho}</div>
                   : am.length ? <div style={{ display: 'flex', gap: 2, justifyContent: 'center' }}>{am.map((a, j) => <span key={j} style={{ fontSize: 12, fontWeight: 600, color: mau(a.diem) }}>{a.am}</span>)}</div>
                     : <div style={{ fontSize: 11, fontWeight: 600, color: m }}>{Math.round(w.diem ?? 0)}</div>}
             </div>
           );
         })}
       </div>
-      {nn === 'zh' && thieu.length ? <div style={{ marginTop: 8, fontSize: 13, color: 'var(--lh-bad)' }}>Đọc thiếu: {thieu.map((w) => w.tu).join(', ')}</div> : null}
-      {k.ngheRa ? <div className={s.note} style={{ marginTop: 10 }}>Máy nghe ra: “{k.ngheRa}”</div> : null}
+      {nn === 'zh' && thieu.length ? <div style={{ marginTop: 8, fontSize: 13, color: 'var(--lh-bad)' }}>{tx.docThieu(thieu.map((w) => w.tu).join(', '))}</div> : null}
+      {k.ngheRa ? <div className={s.note} style={{ marginTop: 10 }}>{tx.mayNgheRa(k.ngheRa)}</div> : null}
       <div style={{ display: 'flex', gap: 14, marginTop: 10, fontSize: 11.5, color: 'var(--lh-ink-3)', flexWrap: 'wrap' }}>
-        <span><span style={{ color: 'var(--lh-ok)' }}>●</span> Tốt ≥ 80</span>
-        <span><span style={{ color: 'var(--lh-warn)' }}>●</span> Gần đúng</span>
-        <span><span style={{ color: 'var(--lh-bad)' }}>●</span> Cần sửa &lt; 60</span>
+        <span><span style={{ color: 'var(--lh-ok)' }}>●</span> {tx.totTren}</span>
+        <span><span style={{ color: 'var(--lh-warn)' }}>●</span> {tx.ganDung}</span>
+        <span><span style={{ color: 'var(--lh-bad)' }}>●</span> {tx.canSua}</span>
       </div>
     </div>
   );

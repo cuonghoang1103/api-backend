@@ -1,0 +1,41 @@
+{
+  "khoa": "los201-linux-and-open-source-platform",
+  "ma": "LOS201",
+  "ngayKiem": "2026-12-23",
+  "sau": "los201-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "virtualbox",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "los201-5-1-package-management",
+      "soBai": 2
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "los201-6-1-networking-services",
+      "soBai": 1
+    },
+    {
+      "id": "gcc",
+      "muc": "toi",
+      "bai": "los201-7-1-open-source-dev-tools",
+      "soBai": 7
+    }
+  ],
+  "nhomVideo": [
+    "tool-15-1",
+    "tool-16-1",
+    "tool-8-1"
+  ]
+}

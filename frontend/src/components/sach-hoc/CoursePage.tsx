@@ -17,7 +17,7 @@ import type { VoBaiProps } from './vo/kieu';
 import { chiaTrang, mocTrang } from './vo/chiaTrang';
 import { TracNghiemCtx, type KhoiMcq } from './tracNghiem';
 import { quenBaiLam } from './nhoBaiLam';
-import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
+import { setDefaultVoice, AI_TIMEOUT, dangPhatTieng, getRate, setRate, onRate, stopAudio } from './audio';
 import { useTienDo, type Plan } from './useTienDo';
 import { TongQuanBuoi, dayDone } from './TongQuan';
 import { NhomHocList, NutHocTiep } from './NhomHocList';
@@ -35,9 +35,16 @@ const ChaoBuoiSang = dynamic(() => import('./ChaoBuoiSang'), { ssr: false });
 import { daChaoHomNay, ghiDaChao } from './chaoNgay';
 import { HuanLuyen } from './HuanLuyen';
 import { CongCu } from './CongCu';
+import NutTiengNen from '@/components/tieng-nen/NutTiengNen';
 // 📖 Bản sách (in được) — chunk riêng, chỉ tải khi mở ?sach=N.
-const BanSach = dynamic(() => import('./BanSach'), { ssr: false, loading: () => <div className={s.soonBox} aria-busy="true">Đang dựng bản sách…</div> });
+function ChoSach() {
+  const cx = useChu(); return <div className={s.soonBox} aria-busy="true">{cx.dungSach}</div>; }
+const BanSach = dynamic(() => import('./BanSach'), { ssr: false, loading: () => <ChoSach /> });
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
+import { khoaTheoNgonNgu, type KhoaEn } from './chu/khoa';
+import { GhiChuTiengViet } from './chu/GhiChuTiengViet';
+import { useNgonNgu } from './chu/nen';
 
 /** Thứ khung giao cho trang tổng quan RIÊNG của một khoá (prop `tongQuan`) — cùng dữ liệu với KeHoach. */
 export type TongQuanProps = {
@@ -93,8 +100,10 @@ function viewToQuery(v: View): [string, string] {
  * Kế hoạch & tiến độ. Nội dung đến từ `course` (vd. IELTS trong
  * app/language/[code]/ielts/data.ts).
  */
-export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo, nutPhongCach, voBai, tran = false }: {
+export default function CoursePage({ course: goc, en, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo, mucAmThanh, nutPhongCach, voBai, tran = false }: {
   course: Course;
+  /** Tên khoá, tên bài, tên nhóm bằng tiếng Anh. Không truyền ⇒ chỉ dịch phần chung (đơn vị, loại bài). */
+  en?: KhoaEn;
   /** Khối thêm ở đầu mỗi bài (vd. thẻ 📷 Sách gốc của Dekiru, chỉ hiện với tài khoản được phép). */
   lessonExtra?: (lesson: Lesson, dayN: number | undefined) => ReactNode;
   /** Trang tổng quan riêng, thay "Kế hoạch & tiến độ" chung (vd. ga tàu của Dekiru). Không truyền ⇒ như cũ. */
@@ -105,6 +114,8 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   khung?: string;
   /** Chỗ thứ hai để đổi phong cách học (NutVoGiaoDien): cuối trang tổng quan và trong ngăn Công cụ. */
   nutVo?: ReactNode;
+  /** Mục Âm thanh trong ngăn Công cụ (language/vo/MucAmThanh). */
+  mucAmThanh?: ReactNode;
   /** Nút "Phong cách học" trên thanh trên cùng, nhận lớp nút của khung đang đứng (NutPhongCach). Khoá có một phong cách thì không truyền. */
   nutPhongCach?: (lop: string) => ReactNode;
   /** Vỏ trang bài học mới (chia trang, tab các phần) cho những buổi nó nhận. Không truyền ⇒ trang bài như cũ. */
@@ -112,6 +123,10 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   /** Trang tổng quan riêng tràn cả màn: không thanh trên, không cột gia sư (tự đặt nút của mình). */
   tran?: boolean;
 }) {
+  const cx = useChu();
+  const ngonNgu = useNgonNgu();
+  /** Khoá theo ngôn ngữ giao diện: cùng id, cùng khoá lưu, cùng nội dung; chỉ tên hiện ra khác. */
+  const course = useMemo(() => khoaTheoNgonNgu(goc, ngonNgu, en), [goc, ngonNgu, en]);
   const DAYS = course.days;
   const INTRO = course.intro;
   const READY_LESSONS = course.readyLessons;
@@ -304,7 +319,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   const dungVoBai = !!voBai && !!dayVo && (view.t === 'lesson' || view.t === 'day') && voBai.nhanBuoi(dayVo.n) && dayVo.lessons.some(isReady);
   const tranMan = tran && !!tongQuan && view.t === 'plan';
 
-  const viewTitle = lesson && trangMo && dungVoBai ? `${lesson.title} · ${trangMo.ten}` : lesson ? lesson.title : view.t === 'day' ? `Tổng quan buổi ${view.n}` : view.t === 'sach' ? `Bản sách — ${course.dayName(view.n)}` : 'Kế hoạch & tiến độ';
+  const viewTitle = lesson && trangMo && dungVoBai ? `${lesson.title} · ${trangMo.ten}` : lesson ? lesson.title : view.t === 'day' ? cx.tongQuanBuoi(view.n, course.dayName(view.n)) : view.t === 'sach' ? `${cx.banSach} — ${course.dayName(view.n)}` : cx.keHoach;
   const contextText = useMemo(() => {
     // Chưa tải xong thì gia sư chỉ có tên + mục tiêu bài.
     if (lesson && trangMo && dungVoBai) return lessonText({ ...lesson, title: `${lesson.title} · ${trangMo.ten}`, blocks: trangMo.blocks });
@@ -364,17 +379,17 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
       }, AI_TIMEOUT);
       const d = res.data?.data as { traLoi: string | null; lyDo?: string } | undefined;
       if (d?.traLoi) finish({ a: d.traLoi });
-      else finish({ err: d?.lyDo === 'ai_unavailable' ? 'Gia sư AI đang tạm tắt. Bạn thử lại sau nhé.' : 'Gia sư chưa trả lời được. Thử hỏi lại nhé.' });
+      else finish({ err: d?.lyDo === 'ai_unavailable' ? cx.giaSuTat : cx.giaSuChua });
     } catch (e) {
       const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      finish({ err: msg || 'Không kết nối được tới gia sư. Kiểm tra mạng rồi thử lại.' });
+      finish({ err: msg || cx.giaSuMang });
     } finally {
       askingRef.current = false;
       setAsking(false);
       setSelection('');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated, selection, viewTitle, contextText, turns, khoaGiaSu]);
+  }, [isAuthenticated, selection, viewTitle, contextText, turns, khoaGiaSu, cx]);
   /** Hỏi lại một lượt lỗi / bị gián đoạn: bỏ lượt hỏng, gửi lại đúng câu hỏi gốc. */
   const hoiLai = useCallback((i: number) => {
     const t = turns[i];
@@ -459,7 +474,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
           {isDone ? <Check size={11} strokeWidth={3} /> : so ?? null}
         </span>
         <span className="min-w-0">
-          <span className={s.tocKind}>{sub ?? course.label(l.kind)}{so != null && l.minutes ? ` · ~${l.minutes} phút` : ''}</span>
+          <span className={s.tocKind}>{sub ?? course.label(l.kind)}{so != null && l.minutes ? ` · ~${cx.phut(l.minutes)}` : ''}</span>
           {/* {漢字|かな} ⇒ ruby (ẩn theo nút "Ẩn furigana"), không hiện thô cú pháp. */}
           <Inline text={l.title} />
         </span>
@@ -471,7 +486,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   const baiTapIds = (full?.blocks ?? []).flatMap((b) => (['quiz', 'mcq', 'dictation', 'build', 'readkanji', 'write'].includes(b.t) && 'id' in b && b.id ? [String(b.id)] : []));
   const daLam = baiTapIds.filter((id) => tien.scores[id] !== undefined);
   const xoaDiem = () => {
-    if (!window.confirm(`Xoá điểm và đáp án đã làm của ${daLam.length} bài tập trong bài này? Bạn sẽ làm lại từ đầu.`)) return;
+    if (!window.confirm(cx.xoaDiemHoi(daLam.length))) return;
     tien.clearScores(daLam);
     quenBaiLam(course.storageKey, baiTapIds);
     setLuotLam((n) => n + 1); // dựng lại các bài tập ở trạng thái trống
@@ -568,12 +583,12 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               onTrang={setTrangMo}
               rate={rate}
               onRate={setRate}
-              giaSu={anGiaSu ? null : <GiaSu {...tutorProps} onClose={() => doiGiaSu(true)} closeLabel="Ẩn gia sư (bài giảng rộng hơn)" />}
+              giaSu={anGiaSu ? null : <GiaSu {...tutorProps} onClose={() => doiGiaSu(true)} closeLabel={cx.anGiaSu} />}
               onHoi={moGiaSu}
-              onTuKiem={() => ask({ label: `Kiểm tra cả buổi ${dayVo.n}`, y: 'kiemtra', chu: `Buổi ${dayVo.n}` })}
+              onTuKiem={() => ask({ label: cx.kiemCaBuoi(dayVo.n, course.dayName(dayVo.n)), y: 'kiemtra', chu: `Buổi ${dayVo.n}` })}
               nutChu={isZh ? [
-                { ten: furi ? 'Ẩn pinyin trên chữ' : 'Hiện pinyin trên chữ', doi: () => setFuri(!furi) },
-                { ten: roma ? 'Ẩn dòng pinyin' : 'Hiện dòng pinyin', doi: () => setRoma(!roma) },
+                { ten: furi ? cx.anPinyinChu : cx.hienPinyinChu, doi: () => setFuri(!furi) },
+                { ten: roma ? cx.anPinyinDong : cx.hienPinyinDong, doi: () => setRoma(!roma) },
               ] : undefined}
               giayRef={articleRef}
               nutVo={nutVo}
@@ -586,30 +601,30 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
             <NutDoiNgonNgu lop={`${s.iconBtn} ${s.doiNgonNgu}`} />
             <span className={s.barTitle}>{course.title}</span>
             {course.boTap && course.boTap.length > 1 && (
-              <nav className={s.boTapBar} aria-label="Chọn tập">
+              <nav className={s.boTapBar} aria-label={cx.chonTap}>
                 {course.boTap.map((t, i) => (
                   <Link key={t.href} href={t.href} className={`${s.boTapPill} ${tapDangMo === i ? s.boTapPillOn : ''}`} title={`${t.ten} — ${t.mota}`} aria-current={tapDangMo === i ? 'page' : undefined}>
-                    {t.ten.replace(/^Tập\s*/, 'T')}
+                    {t.ten.replace(/^Tập\s*/, 'T').replace(/^Book\s*/, 'B')}
                   </Link>
                 ))}
               </nav>
             )}
             <button type="button" className={`${s.iconBtn} ${s.barProgress}`} onClick={() => go({ t: 'plan' })}>
-              <CalendarDays size={15} /> {baiXong}/{baiCo.length}<span className={s.btnLabel}>&nbsp;bài · {doneDays}/{DAYS.length} buổi</span>
+              <CalendarDays size={15} /> {baiXong}/{baiCo.length}<span className={s.btnLabel}>&nbsp;{cx.chipTien(doneDays, DAYS.length, course.unit.toLowerCase())}</span>
               <span className={s.chipVach} aria-hidden><i style={{ width: `${ptKhoa}%` }} /></span>
             </button>
             {isJa && (
-              <button type="button" className={s.iconBtn} onClick={() => setFuri(!furi)} aria-pressed={furi} aria-label={isZh ? 'Pinyin trên chữ' : 'Furigana'} title={isZh ? 'Bật/tắt pinyin trên chữ' : 'Bật/tắt furigana'}>
-                {isZh ? <ruby>汉<rt style={{ visibility: 'visible' }}>hàn</rt></ruby> : <ruby>漢<rt style={{ visibility: 'visible' }}>かん</rt></ruby>}<span className={s.btnLabel}>{isZh ? (furi ? 'Ẩn pinyin trên chữ' : 'Hiện pinyin trên chữ') : furi ? 'Ẩn furigana' : 'Hiện furigana'}</span>
+              <button type="button" className={s.iconBtn} onClick={() => setFuri(!furi)} aria-pressed={furi} aria-label={isZh ? cx.pinyinTrenChu : 'Furigana'} title={isZh ? cx.batPinyin : cx.batFuri}>
+                {isZh ? <ruby>汉<rt style={{ visibility: 'visible' }}>hàn</rt></ruby> : <ruby>漢<rt style={{ visibility: 'visible' }}>かん</rt></ruby>}<span className={s.btnLabel}>{isZh ? (furi ? cx.anPinyinChu : cx.hienPinyinChu) : furi ? cx.anFuri : cx.hienFuri}</span>
               </button>
             )}
             {isJa && (
-              <button type="button" className={s.iconBtn} onClick={() => setRoma(!roma)} aria-pressed={roma} aria-label={isZh ? 'Dòng pinyin' : 'Romaji'} title={isZh ? 'Bật/tắt dòng pinyin' : 'Bật/tắt romaji'}>
-                <span style={{ fontFamily: 'var(--font-jetbrains-mono), monospace', fontSize: 13 }}>Aa</span><span className={s.btnLabel}>{isZh ? (roma ? 'Ẩn dòng pinyin' : 'Hiện dòng pinyin') : roma ? 'Ẩn romaji' : 'Hiện romaji'}</span>
+              <button type="button" className={s.iconBtn} onClick={() => setRoma(!roma)} aria-pressed={roma} aria-label={isZh ? cx.dongPinyin : 'Romaji'} title={isZh ? cx.batDongPinyin : cx.batRomaji}>
+                <span style={{ fontFamily: 'var(--font-jetbrains-mono), monospace', fontSize: 13 }}>Aa</span><span className={s.btnLabel}>{isZh ? (roma ? cx.anPinyinDong : cx.hienPinyinDong) : roma ? cx.anRomaji : cx.hienRomaji}</span>
               </button>
             )}
             {/* Tốc độ đọc cho mọi nút 🔊 — nhớ trên máy. */}
-            <div className={s.rateGroup} role="group" aria-label="Tốc độ nghe">
+            <div className={s.rateGroup} role="group" aria-label={cx.tocDoNghe}>
               <span className={s.btnLabel}>🔊</span>
               {[0.75, 1, 1.25].map((r) => (
                 <button key={r} type="button" className={`${s.rateBtn} ${rate === r ? s.rateOn : ''}`} onClick={() => setRate(r)}>
@@ -618,27 +633,28 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               ))}
             </div>
             {nutPhongCach?.(`${s.iconBtn} ${s.phongCachNut}`)}
-            <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} aria-label="Công cụ" title="Công cụ & tra cứu: theo kỹ năng, kho từ, sổ tay, AI…">
-              <Wrench size={16} /><span className={s.btnLabel}>Công cụ</span>
+            <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} aria-label={cx.congCu} title={cx.congCuTip}>
+              <Wrench size={16} /><span className={s.btnLabel}>{cx.congCu}</span>
             </button>
-            <button type="button" className={`${s.iconBtn} ${s.tocBtn} ${rongTrang ? s.tocBtnHien : ''}`} onClick={() => setTocOpen(true)} aria-label="Mục lục" title="Mục lục" aria-expanded={tocOpen}>
-              <List size={17} /><span className={s.btnLabel}>Mục lục</span>
+            <NutTiengNen lang={ngonNgu} className={s.iconBtn} coGiong={dangPhatTieng} coIcon={17} />
+            <button type="button" className={`${s.iconBtn} ${s.tocBtn} ${rongTrang ? s.tocBtnHien : ''}`} onClick={() => setTocOpen(true)} aria-label={cx.mucLuc} title={cx.mucLuc} aria-expanded={tocOpen}>
+              <List size={17} /><span className={s.btnLabel}>{cx.mucLuc}</span>
             </button>
-            <button type="button" className={`${s.tutorBtn} ${anGiaSu ? s.tutorBtnHien : ''}`} onClick={moGiaSu} aria-label="Mở gia sư AI" title="Mở gia sư AI">
-              <RobotAI size={22} /><span className={s.btnLabel}>Gia sư</span>
+            <button type="button" className={`${s.tutorBtn} ${anGiaSu ? s.tutorBtnHien : ''}`} onClick={moGiaSu} aria-label={cx.moGiaSu} title={cx.moGiaSu}>
+              <RobotAI size={22} /><span className={s.btnLabel}>{cx.giaSu}</span>
             </button>
           </div>
         </div>}
 
         {!dungVoBai && <div className={`${s.layout} ${rongTrang ? s.layoutTrang : ''} ${anGiaSu || tranMan ? s.layoutRong : giaSuRong ? s.layoutGiaSuRong : ''}`}>
           {rongTrang && tocOpen && <div className={s.tocMan} onClick={() => setTocOpen(false)} />}
-          <nav className={tocOpen ? s.tocOpen : s.toc} aria-label="Mục lục khoá học">
+          <nav className={tocOpen ? s.tocOpen : s.toc} aria-label={cx.mucLucKhoa}>
             <div className={s.tocClose}>
-              <button ref={dongMucLucRef} type="button" className={s.iconBtn} onClick={() => setTocOpen(false)} aria-label="Đóng mục lục"><X size={18} /></button>
+              <button ref={dongMucLucRef} type="button" className={s.iconBtn} onClick={() => setTocOpen(false)} aria-label={cx.dongMucLuc}><X size={18} /></button>
             </div>
             {course.boTap && course.boTap.length > 1 && (
               <div className={s.boTapToc}>
-                <div className={s.boTapTocHead}>Lộ trình {course.boTap.length} tập — đang ở {course.boTap[tapDangMo]?.ten ?? '…'}</div>
+                <div className={s.boTapTocHead}>{cx.loTrinhTap(course.boTap.length, course.boTap[tapDangMo]?.ten ?? '…')}</div>
                 <div className={s.boTapTocList}>
                   {course.boTap.map((t, i) => (
                     <Link key={t.href} href={t.href} className={`${s.boTapItem} ${tapDangMo === i ? s.boTapItemOn : ''}`} aria-current={tapDangMo === i ? 'page' : undefined}>
@@ -659,12 +675,12 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                 <span className={s.ghimIcon} aria-hidden>あ</span>
                 <span className={s.ghimChu}>
                   <b>{course.ghim.title}</b>
-                  <small>Bảng chữ cái · chữ Hán · từ vựng theo bài</small>
+                  <small>{cx.ghimMo}</small>
                 </span>
               </button>
             )}
             <button type="button" className={s.tocPlan} onClick={() => go({ t: 'plan' })} style={view.t === 'plan' ? { borderColor: 'var(--lh-accent)' } : undefined}>
-              <CalendarDays size={16} /> Kế hoạch & tiến độ
+              <CalendarDays size={16} /> {cx.keHoach}
             </button>
             {(course.links ?? []).map((k) => (
               <Link key={k.href} href={k.href} className={s.tocPlan}>{khung ? k.label.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '') : k.label}</Link>
@@ -679,22 +695,22 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                   <button type="button" className={s.theBaiDau} aria-expanded={dangMo} onClick={() => setPhuMo(!dangMo)}>
                     <span className={s.theBaiSo} aria-hidden>📚</span>
                     <span className={s.theBaiChu}>
-                      <span className={s.theBaiNhan}>{phu.length > 1 ? 'Mở đầu · tra cứu · ôn thi' : 'Mở đầu'}</span>
-                      <span className={s.theBaiTen}>{phu.length > 1 ? `Bắt đầu tại đây + ${phu.length - 1} mục tra cứu, ôn thi` : INTRO.title}</span>
-                      <span className={s.theBaiTien}><small>{xongPhu}/{phu.length} đã xem</small></span>
+                      <span className={s.theBaiNhan}>{phu.length > 1 ? cx.phuNhieu : cx.moDau}</span>
+                      <span className={s.theBaiTen}>{phu.length > 1 ? cx.phuTen(phu.length - 1) : INTRO.title}</span>
+                      <span className={s.theBaiTien}><small>{cx.daXem(xongPhu, phu.length)}</small></span>
                     </span>
                     <span className={s.theBaiMui} aria-hidden>{dangMo ? '▾' : '▸'}</span>
                   </button>
                   {dangMo && (
                     <div className={s.theBaiThan}>
-                      {tocItem(INTRO, 'Mở đầu')}
-                      {(course.extras ?? []).map((l) => tocItem(l, 'Tra cứu'))}
+                      {tocItem(INTRO, cx.moDau)}
+                      {(course.extras ?? []).map((l) => tocItem(l, cx.traCuu))}
                     </div>
                   )}
                 </div>
               );
             })()}
-            <div className={s.theBaiMucLuc}>Các bài</div>
+            <div className={s.theBaiMucLuc}>{cx.cacBaiTieuDe}</div>
             {DAYS.map((d) => {
               const ready = d.lessons.some(isReady);
               const isDone = dayDone(d, tien.done);
@@ -717,15 +733,15 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                       setDayMo(d.n);
                       go({ t: 'day', n: d.n });
                     }}
-                    title={ready ? `${course.dayName(d.n)} — ${ten}` : 'Sắp có'}
+                    title={ready ? `${course.dayName(d.n)} — ${ten}` : cx.sapCo}
                   >
                     <span className={s.theBaiSo} aria-hidden>{isDone ? <Check size={18} strokeWidth={3} /> : so}</span>
                     <span className={s.theBaiChu}>
                       <span className={s.theBaiNhan}>
                         {course.dayName(d.n)}
-                        {trangThai === 'dang' && <em className={s.theBaiChip}>Đang học</em>}
-                        {trangThai === 'do' && <em className={`${s.theBaiChip} ${s.theBaiChipMoi}`}>Học dở</em>}
-                        {trangThai === 'sap' && <em className={`${s.theBaiChip} ${s.theBaiChipSap}`}>Sắp có</em>}
+                        {trangThai === 'dang' && <em className={s.theBaiChip}>{cx.dangHoc}</em>}
+                        {trangThai === 'do' && <em className={`${s.theBaiChip} ${s.theBaiChipMoi}`}>{cx.hocDo}</em>}
+                        {trangThai === 'sap' && <em className={`${s.theBaiChip} ${s.theBaiChipSap}`}>{cx.sapCo}</em>}
                       </span>
                       <span className={s.theBaiTen}>{ten}</span>
                       {ready && (
@@ -744,7 +760,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                         className={`${s.theBaiTongQuan} ${view.t === 'day' && view.n === d.n ? s.tocDayBtnActive : ''}`}
                         onClick={() => go({ t: 'day', n: d.n })}
                       >
-                        <span className={s.emo} aria-hidden>📋 </span>Tổng quan {course.dayName(d.n).toLowerCase()} — lộ trình &amp; video
+                        <span className={s.emo} aria-hidden>📋 </span>{cx.tongQuanMuc(course.dayName(d.n))}
                       </button>
                       {(() => {
                         // Nhóm HỌC (29/11/2026, chung với app iOS): nhóm có số + Học tiếp; khoá không khai ⇒ cách cũ.
@@ -777,7 +793,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                                 <span className={s.tocNhomTen}>{n.ten}</span>
                                 <small className={s.tocDem}>{n.lessons.length - chuaXong}/{n.lessons.length} {moN ? '▾' : '▸'}</small>
                               </button>
-                              {n.batDau && <div className={s.tocNhomBatDau}>★ Bắt đầu ở đây</div>}
+                              {n.batDau && <div className={s.tocNhomBatDau}>★ {cx.batDauDay}</div>}
                               {moN && <p className={s.tocNhomMota}>{n.mota}</p>}
                               {moN && n.lessons.map((l) => tocItem(l))}
                             </div>
@@ -839,7 +855,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
             {view.t === 'day' && day && day.lessons.some(isReady) && (
               <div className={s.nutSach}>
                 <button type="button" className={s.btnGhost} onClick={() => go({ t: 'sach', n: day.n })}>
-                  <BookOpen size={15} /> Xem bản sách · in ra giấy / PDF
+                  <BookOpen size={15} /> {cx.xemBanSach}
                 </button>
               </div>
             )}
@@ -851,7 +867,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                 scores={tien.scores}
                 plan={tien.plan}
                 onOpen={open}
-                onAskDay={() => ask({ label: `Kiểm tra cả buổi ${day.n}`, y: 'kiemtra', chu: `Buổi ${day.n}` })}
+                onAskDay={() => ask({ label: cx.kiemCaBuoi(day.n, course.dayName(day.n)), y: 'kiemtra', chu: `Buổi ${day.n}` })}
               />
             )}
 
@@ -869,18 +885,19 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                   </div>
                 </header>
                 <div className={s.goal}>
-                  <b>Mục tiêu (Aims):</b> {lesson.goal}
+                  <b>{cx.mucTieuAims}</b> {lesson.goal}
                   <span className={s.muted} style={{ marginLeft: 8, whiteSpace: 'nowrap' }}>
-                    <Clock size={13} className="inline" style={{ marginTop: -2 }} /> ~{lesson.minutes} phút
+                    <Clock size={13} className="inline" style={{ marginTop: -2 }} /> ~{cx.phut(lesson.minutes)}
                   </span>
                 </div>
                 {day && (
                   <div className={s.nutSach}>
                     <button type="button" className={s.linkBtn} onClick={() => go({ t: 'sach', n: day.n })}>
-                      <BookOpen size={14} className="inline" style={{ marginTop: -2 }} /> Bản sách cả {course.dayName(day.n).toLowerCase()} (in được)
+                      <BookOpen size={14} className="inline" style={{ marginTop: -2 }} /> {cx.banSachCa(course.dayName(day.n))}
                     </button>
                   </div>
                 )}
+                {!full?.blocks?.every((b) => b.t === 'chia') && <GhiChuTiengViet />}
                 {dauBai}
 
                 {full ? (
@@ -893,11 +910,11 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                   />
                 ) : loadErr === day?.n ? (
                   <div className={s.soonBox} role="alert">
-                    Không tải được nội dung bài (mạng chập chờn hoặc web vừa cập nhật).{' '}
-                    <button type="button" className={s.linkBtn} onClick={() => setRetry((r) => r + 1)}>Thử lại</button>
+                    {cx.loiTaiNoiDung}{' '}
+                    <button type="button" className={s.linkBtn} onClick={() => setRetry((r) => r + 1)}>{cx.thuLai}</button>
                   </div>
                 ) : (
-                  <div className={s.soonBox} aria-busy="true">Đang tải bài…</div>
+                  <div className={s.soonBox} aria-busy="true">{cx.dangTaiBai}</div>
                 )}
 
                 <div className={s.pager}>
@@ -908,11 +925,11 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                   ) : <span />}
                   <div className="flex flex-wrap gap-2">
                     <button type="button" className={s.btnGhost} onClick={markDone}>
-                      <Check size={15} /> {tien.done.includes(lesson.id) ? 'Đã học xong' : 'Đánh dấu đã học'}
+                      <Check size={15} /> {tien.done.includes(lesson.id) ? cx.daHocXong : cx.danhDau}
                     </button>
                     {daLam.length > 0 && (
                       <button type="button" className={s.btnGhost} onClick={xoaDiem}>
-                        <RotateCcw size={15} /> Xoá điểm và làm lại
+                        <RotateCcw size={15} /> {cx.xoaDiem}
                       </button>
                     )}
                     {next ? (
@@ -924,7 +941,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                           open(next);
                         }}
                       >
-                        Bài tiếp: {next.title} <ArrowRight size={15} />
+                        {cx.baiTiepNhan} {next.title} <ArrowRight size={15} />
                       </button>
                     ) : day ? (
                       <button
@@ -935,7 +952,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                           go({ t: 'day', n: day.n });
                         }}
                       >
-                        Xem tổng kết buổi {day.n} <ArrowRight size={15} />
+                        {cx.xemTongKet(day.n, course.dayName(day.n))} <ArrowRight size={15} />
                       </button>
                     ) : null}
                   </div>
@@ -946,13 +963,13 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
 
           {!anGiaSu && !tranMan && (
             <aside className={s.tutorCol}>
-              <GiaSu {...tutorProps} onClose={() => doiGiaSu(true)} closeLabel="Ẩn gia sư (bài giảng rộng hơn)" />
+              <GiaSu {...tutorProps} onClose={() => doiGiaSu(true)} closeLabel={cx.anGiaSu} />
             </aside>
           )}
         </div>}
 
         {/* Thẻ chữ Hán: chạm chữ Hán bất kỳ trong bài (chỉ khoá có dữ liệu chữ Hán). */}
-        <CongCu course={course} mo={congCuMo} dong={dongCongCu} moBai={open} dau={nutVo} />
+        <CongCu course={course} mo={congCuMo} dong={dongCongCu} moBai={open} dau={mucAmThanh ? <>{mucAmThanh}{nutVo}</> : nutVo} />
         {course.kanji && <KanjiHost course={course} />}
 
         {chaoMo && (
@@ -970,7 +987,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
           />
         )}
         {goiMo && (
-          <GoiGiaSu ngonNgu={course.lang} stage={course.stage} cheDoDau={cheDoGoi} danhSach={danhSachGoi} maBai={lesson?.id} chuDe={lesson ? lesson.title : 'những âm người Việt hay đọc sai'} onClose={dongGoi} />
+          <GoiGiaSu ngonNgu={course.lang} stage={course.stage} cheDoDau={cheDoGoi} danhSach={danhSachGoi} maBai={lesson?.id} chuDe={lesson ? lesson.title : cx.amHaySai} onClose={dongGoi} />
         )}
 
         {sheetOpen && (

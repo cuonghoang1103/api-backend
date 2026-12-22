@@ -147,8 +147,11 @@ export const CHU_HOC_V2 = {
 
     chucMungHoanThanh: 'Chúc mừng! Bạn đã hoàn thành khoá học',
     moTaChungChi:
-      'Chứng chỉ đã được cấp. Xem chứng chỉ hoặc đổi mã giảm 10% cho khoá học tiếp theo.',
-    xemChungChi: 'Xem chứng chỉ',
+      'Chứng nhận đã được cấp. Xem chứng nhận hoặc đổi mã giảm 10% cho khoá học tiếp theo.',
+    xemChungChi: 'Xem chứng nhận',
+    thieuQuizTieuDe: 'Bạn đã học đủ bài, còn thiếu quiz',
+    thieuQuizMoTa: 'Chứng nhận được cấp ngay khi quiz mỗi chương từ 80%. Làm lại bao nhiêu lần cũng được, lấy lần tốt nhất. Quiz làm trước 22/12/2026 chưa được lưu điểm, làm lại một lượt là được.',
+    xemConThieu: 'Xem chương còn thiếu',
     doiMaGiam: 'Đổi mã giảm 10%',
     saoChepMa: 'Sao chép mã giảm giá',
     daSaoChepMa: 'Đã sao chép mã',
@@ -233,6 +236,9 @@ export const CHU_HOC_V2 = {
     moTaChungChi:
       'Your certificate has been issued. View it or redeem a 10% discount code for your next course.',
     xemChungChi: 'View certificate',
+    thieuQuizTieuDe: 'All lessons done, quizzes still to pass',
+    thieuQuizMoTa: 'Your certificate is issued as soon as every chapter quiz reaches 80%. Retake them as often as you like; the best attempt counts. Scores from before 22 December 2026 were not saved, so one more attempt is all it takes.',
+    xemConThieu: 'See what is left',
     doiMaGiam: 'Redeem 10% code',
     saoChepMa: 'Copy discount code',
     daSaoChepMa: 'Code copied',

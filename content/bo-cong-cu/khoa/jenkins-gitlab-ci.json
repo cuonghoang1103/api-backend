@@ -1,0 +1,99 @@
+{
+  "khoa": "jenkins-gitlab-ci",
+  "ngayKiem": "2026-12-23",
+  "sau": "jgc-0-9-bat-dau-khi-khong-co",
+  "caiDat": "jgc-0-1-lab",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 39
+    },
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 48
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 34
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 30
+    },
+    {
+      "id": "jenkins",
+      "muc": "ngay",
+      "soBai": 74
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "jgc-3-4-lab",
+      "soBai": 15
+    },
+    {
+      "id": "kubectl",
+      "muc": "toi",
+      "bai": "jgc-3-2-k8s-agent",
+      "soBai": 2
+    },
+    {
+      "id": "kind",
+      "muc": "toi",
+      "bai": "jgc-3-2-k8s-agent",
+      "soBai": 1
+    },
+    {
+      "id": "helm",
+      "muc": "toi",
+      "bai": "jgc-8-5-gitlab-khac",
+      "soBai": 1
+    },
+    {
+      "id": "openssl",
+      "muc": "toi",
+      "bai": "jgc-4-4-ben-ngoai",
+      "soBai": 5
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "jgc-7-5-services-lich",
+      "soBai": 3
+    },
+    {
+      "id": "awscli",
+      "muc": "toi",
+      "bai": "jgc-4-4-ben-ngoai",
+      "soBai": 1
+    },
+    {
+      "id": "grafana",
+      "muc": "nangcao",
+      "bai": "jgc-10-3-giam-sat",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Vẽ xu hướng hàng đợi và thời gian chạy của máy CI.",
+        "en": "Charts queue length and build time of your CI server."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-7-1",
+    "tool-15-1",
+    "tool-8-1",
+    "tool-4-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

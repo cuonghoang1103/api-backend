@@ -1,0 +1,72 @@
+{
+  "khoa": "nhung-iot-chuyen-sau",
+  "ngayKiem": "2026-12-23",
+  "sau": "emb-0-9-bat-dau-khi-khong-co",
+  "congCu": [
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 35
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 37
+    },
+    {
+      "id": "gcc",
+      "muc": "ngay",
+      "soBai": 30
+    },
+    {
+      "id": "arduino-ide",
+      "muc": "toi",
+      "bai": "emb-5-4-build-nap",
+      "soBai": 12
+    },
+    {
+      "id": "esp-idf",
+      "muc": "toi",
+      "bai": "emb-11-1-esp32-tong-quan",
+      "soBai": 54
+    },
+    {
+      "id": "grafana",
+      "muc": "toi",
+      "bai": "emb-13-3-du-lieu-chuoi-thoi-gian",
+      "soBai": 8
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "emb-13-2-backend-node",
+      "soBai": 1
+    },
+    {
+      "id": "vscode",
+      "muc": "toi",
+      "bai": "emb-6-5-cau-truc-du-an",
+      "soBai": 2
+    },
+    {
+      "id": "wireshark",
+      "muc": "toi",
+      "bai": "emb-10-4-logic-analyzer",
+      "soBai": 2
+    }
+  ],
+  "nhomVideo": [
+    "tool-16-1",
+    "tool-5-1",
+    "tool-15-1",
+    "tool-11-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

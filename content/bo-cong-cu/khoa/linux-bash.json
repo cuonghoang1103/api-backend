@@ -1,0 +1,82 @@
+{
+  "khoa": "linux-bash",
+  "ngayKiem": "2026-12-23",
+  "sau": "lnx-0-6-bat-dau-khi-khong-co",
+  "caiDat": "lnx-0-3-cai-dat",
+  "congCu": [
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 81
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 16
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 10
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "lnx-9-2-curl",
+      "soBai": 16
+    },
+    {
+      "id": "python",
+      "muc": "toi",
+      "bai": "lnx-9-1-giao-dien-cong-dns",
+      "soBai": 3
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "lnx-8-4-tuy-bien-shell",
+      "soBai": 3
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "lnx-8-3-bien-moi-truong-bi-mat",
+      "soBai": 3
+    },
+    {
+      "id": "nmap",
+      "muc": "toi",
+      "bai": "lnx-17-1-tam-lenh-con-thieu",
+      "soBai": 1
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "lnx-lab-1",
+      "soBai": 2
+    },
+    {
+      "id": "grafana",
+      "muc": "nangcao",
+      "bai": "lnx-16-3-tu-dong-hoa-giam-sat",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Theo dõi nhiều máy khi script tự viết không còn đủ.",
+        "en": "Watches many machines once your own scripts are not enough."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-15-1",
+    "tool-7-1",
+    "tool-5-1",
+    "tool-4-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

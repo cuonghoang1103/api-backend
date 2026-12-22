@@ -1,0 +1,63 @@
+{
+  "khoa": "nestjs",
+  "ngayKiem": "2026-12-23",
+  "sau": "nst-0-9-bat-dau-khi-khong-co",
+  "caiDat": "nst-0-1-moi-truong-lab",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 5
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "nst-2-4-scope-lifecycle",
+      "soBai": 7
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "16",
+      "bai": "nst-6-1-prisma",
+      "soBai": 5
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "bai": "nst-9-5-moc-du-an",
+      "soBai": 11
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "nst-1-3-controller",
+      "soBai": 5
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "nst-3-5-interceptor",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-3-1",
+    "tool-7-1",
+    "tool-1-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

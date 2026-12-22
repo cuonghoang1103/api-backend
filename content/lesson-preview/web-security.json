@@ -122,9 +122,9 @@
      {
       "hoi": "Vì sao dấu nháy đơn nguy hiểm khi nối chuỗi SQL?",
       "dapAn": [
-       "Vì nó làm tràn bộ nhớ",
+       "Vì trình duyệt cấm",
        "Vì nó đóng chuỗi sớm, phần sau thành cú pháp SQL",
-       "Vì trình duyệt cấm"
+       "Vì PostgreSQL coi mọi dấu nháy là bắt đầu một chú thích"
       ],
       "dung": 1,
       "vi": "Dữ liệu vượt ranh giới và được đọc như câu lệnh."
@@ -132,22 +132,170 @@
      {
       "hoi": "Cột kiểu số, không có dấu nháy bao quanh. Có bị SQLi không?",
       "dapAn": [
-       "Không, vì không có nháy để đóng",
        "Có, nối thẳng vào vẫn chèn được",
+       "Không, vì phải có dấu nháy để đóng thì mới chèn được",
        "Chỉ trên MySQL"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "`WHERE id = ` rồi nối thẳng giá trị người dùng thì họ viết tiếp được cả điều kiện."
      },
      {
       "hoi": "Cách sửa tận gốc?",
       "dapAn": [
-       "Lọc bỏ dấu nháy",
-       "Truy vấn tham số hoá",
-       "Giấu thông báo lỗi"
+       "Lọc bỏ hết mọi dấu nháy",
+       "Giấu thông báo lỗi",
+       "Truy vấn tham số hoá"
+      ],
+      "dung": 2,
+      "vi": "Lệnh và dữ liệu đi hai đường riêng. Lọc ký tự thì luôn sót."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "SQL injection happens when user data crosses the line and becomes part of the command. One single quote is enough to get past a login screen if the backend glues strings together.",
+    "lienTuong": {
+     "ten": "the request slip in a records office",
+     "chu": "The clerk in a records office follows one printed slip and nothing else: \"Find me the file of the student named: [blank].\" Normally a student writes `Minh` and gets exactly one file. An attacker writes a whole new command into the blank."
+    },
+    "moXe": {
+     "nhan": "Read the SQL",
+     "tieuDe": "The SQL after the strings are glued together",
+     "gioiThieu": "Only try this on your own database. Trying it on somebody else's system is illegal.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Login",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "WHERE"
+          },
+          {
+           "v": "",
+           "t": " email = "
+          },
+          {
+           "v": "gv",
+           "t": "'admin@labflow.local'"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "--"
+          },
+          {
+           "v": "nh",
+           "t": "' AND password_hash = '...'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "'admin@labflow.local'",
+           "nghia": "The quote typed by the attacker closes the email string earlier than intended."
+          },
+          {
+           "v": "xa",
+           "t": "--",
+           "nghia": "Starts an SQL comment: everything after it is ignored."
+          },
+          {
+           "v": "nh",
+           "t": "AND password_hash",
+           "nghia": "The password check is still there, but now it is only a comment."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "From the email box to admin",
+     "gioiThieu": "Follow one string through three stops.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "x",
+         "ten": "Attacker",
+         "phu": "email box"
+        },
+        {
+         "id": "app",
+         "ten": "Backend",
+         "phu": "joins strings"
+        },
+        {
+         "id": "db",
+         "ten": "Database",
+         "phu": "SQL parser",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "x",
+         "den": "app",
+         "nhan": "send",
+         "dong": "admin@labflow.local' --"
+        },
+        {
+         "tu": "app",
+         "den": "db",
+         "nhan": "joins strings",
+         "ketQua": "hong",
+         "dong": "WHERE email = 'admin@labflow.local' --' AND password_hash = '...'"
+        },
+        {
+         "tu": "db",
+         "den": "app",
+         "nhan": "returns row",
+         "ketQua": "hong",
+         "dong": "The database returns the admin row without checking any password",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "The fix is a parameterised query: the shape of the command is fixed first and the data travels separately, so it can never become syntax."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why is a single quote dangerous when you build SQL by joining strings?",
+      "dapAn": [
+       "The browser forbids it",
+       "It closes the string early, and the rest becomes SQL syntax",
+       "It starts a comment, and everything that follows it is ignored"
       ],
       "dung": 1,
-      "vi": "Lệnh và dữ liệu đi hai đường riêng. Lọc ký tự thì luôn sót."
+      "vi": "The data crosses the line and is read as a command."
+     },
+     {
+      "hoi": "The column is numeric, with no quotes around the value. Is SQL injection still possible?",
+      "dapAn": [
+       "Yes, gluing the value in still lets people inject",
+       "No, there is no quote to close, so nothing can be injected",
+       "Only on MySQL"
+      ],
+      "dung": 0,
+      "vi": "Glue user input straight after `WHERE id = ` and they can go on writing the condition."
+     },
+     {
+      "hoi": "What is the real fix?",
+      "dapAn": [
+       "Strip every quote out",
+       "Hide the error messages",
+       "Parameterised queries"
+      ],
+      "dung": 2,
+      "vi": "Commands and data travel separately. Filtering characters always misses something."
      }
     ]
    }

@@ -46,6 +46,9 @@ function ModeToggle({ active }: { active: 'normal' | 'remix' }) {
       >
         Remix
       </Link>
+      <Link href="/music/khong-gian" className={base} style={{ color: 'rgba(255,255,255,0.72)' }}>
+        Không gian
+      </Link>
     </div>
   );
 }
@@ -137,10 +140,10 @@ export default function RemixClient() {
                       WebkitTextFillColor: 'transparent',
                     }}
                   >
-                    REMIX BOOTH
+                    Remix
                   </h1>
                   <p className="text-[9px] font-mono tracking-[0.2em] uppercase text-white/40">
-                    DJ RX3 · Live Deck
+                    Bản mix và remix
                   </p>
                 </div>
               </div>
@@ -154,7 +157,8 @@ export default function RemixClient() {
                     whileTap={{ scale: 0.95 }}
                     className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono transition-all"
                     style={{ background: `${NEON_B}15`, border: `1px solid ${NEON_B}33`, color: NEON_B }}
-                    title="Now playing"
+                    title="Mở trình phát toàn màn hình"
+                    aria-label="Mở trình phát toàn màn hình"
                   >
                     <Headphones className="w-3.5 h-3.5" />
                   </motion.button>

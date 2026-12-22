@@ -1,0 +1,47 @@
+'use client';
+
+/** Mọi trang học viết thành chữ, ba cột theo ngôn ngữ. Có ở cuối con phố, và là thân của phong cách Cổ điển. */
+import { useState } from 'react';
+import Link from 'next/link';
+import type { MaTieng } from '@/lib/tienDoBaKhoa';
+import { KHOA_CHINH } from '@/lib/khoaChinh';
+import type { ChuNN } from './chuNgoaiNgu';
+import { moiDoNghe } from './doNghe';
+import type { Tiem } from './useNgoaiNgu';
+import s from './danhSach.module.css';
+
+export function DanhSach({ tiem, c, nn }: { tiem: Tiem[]; c: ChuNN; nn: 'vi' | 'en' }) {
+  /** Điện thoại: mỗi ngôn ngữ gập lại, bấm tên để mở (link vẫn nằm sẵn trong trang). Màn rộng luôn mở cả ba. */
+  const [mo, setMo] = useState<string[]>([]);
+  const so = (n: number) => n.toLocaleString(nn === 'vi' ? 'vi-VN' : 'en-US');
+  return (
+    <div className={s.cot}>
+      {tiem.map((t) => (
+        <section key={t.code} aria-labelledby={`ds-${t.code}`} data-gap={!mo.includes(t.code) || undefined}>
+          <h3 id={`ds-${t.code}`}>
+            <span className={s.rong}>{t.ten[nn]}</span>
+            <button type="button" className={s.hep} aria-expanded={mo.includes(t.code)} onClick={() => setMo((x) => (x.includes(t.code) ? x.filter((y) => y !== t.code) : [...x, t.code]))}>{t.ten[nn]}</button>
+          </h3>
+          <Link href={t.href} className={s.chinh}>
+            <b>{c.khoaChinh}: {t.toi}</b>
+            <span>{t.bai !== null && c.daHoc(t.bai)}{t.due > 0 && `, ${c.canOn(t.due)}`}</span>
+            {nn === 'vi' && <span>{KHOA_CHINH[t.code].mota}</span>}
+          </Link>
+          <ul>
+            {moiDoNghe(t.code as MaTieng).map((d) => {
+              const n = d.dem ? t.counts?.[d.dem] : undefined;
+              return (
+                <li key={d.href}>
+                  <Link href={d.href}>
+                    <b>{d.ten[nn]}</b>
+                    <span>{d.mo[nn]}{d.pro ? ` (${c.pro})` : ''}{n === undefined ? '' : n > 0 ? `, ${d.dem === 'words' ? c.tuVung(so(n)) : c.muc(so(n))}` : `, ${c.sapCo}`}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,57 @@
+{
+  "khoa": "web-design",
+  "ma": "WED201c",
+  "ngayKiem": "2026-12-23",
+  "sau": "wed201c-dieu-kien-qua-mon",
+  "caiDat": "wed201c-cai-dat",
+  "congCu": [
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 36
+    },
+    {
+      "id": "chrome",
+      "muc": "ngay",
+      "soBai": 48
+    },
+    {
+      "id": "figma",
+      "muc": "ngay",
+      "soBai": 7
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "wed201c-d5-3-pha-code",
+      "soBai": 7
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "wed201c-d1-9-lab",
+      "soBai": 12
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "wed201c-d3-9-validate-form",
+      "soBai": 1
+    },
+    {
+      "id": "github-desktop",
+      "muc": "nangcao",
+      "bai": "wed201c-d1-8-tro-nang-xuat-ban",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Đẩy trang lên GitHub Pages mà không phải tạo token.",
+        "en": "Pushes your page to GitHub Pages without creating a token."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-17-1",
+    "tool-8-1"
+  ]
+}

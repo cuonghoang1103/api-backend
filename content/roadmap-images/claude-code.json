@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/claude-code/bia-e89c5fa1f4.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/claude-code/bia-e89c5fa1f4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn mộc sáng cạnh cửa sổ: một chiếc bào đang lướt trên tấm ván, phoi gỗ cuộn lại, bản vẽ nét không chữ ghim trên tường.",
+   "en": "A bright carpentry bench by a window, a hand plane gliding over a board with curls of shavings, a wordless line sketch pinned on the wall."
+  },
+  "chuThich": {
+   "vi": "Dụng cụ sắc giúp làm nhanh, nhưng người thợ vẫn đo và kiểm. Claude Code viết mã nhanh, bạn đặt yêu cầu và soát lại.",
+   "en": "A sharp tool speeds the work, the carpenter still measures and checks. Claude Code writes fast, you set the goal and review."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn mộc sáng cạnh cửa sổ: một chiếc bào đang lướt trên tấm ván, phoi gỗ cuộn lại, bản vẽ nét không chữ ghim trên tường.\nVật chính: chiếc bào trên tấm ván. Chỉ một điểm nhấn màu đỏ ở tay nắm của chiếc bào.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d4b27b9d45"
+ }
+}

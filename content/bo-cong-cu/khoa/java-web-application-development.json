@@ -1,0 +1,138 @@
+{
+  "khoa": "java-web-application-development",
+  "ma": "PRJ301",
+  "ngayKiem": "2026-12-23",
+  "sau": "prj301-hoc-the-nao",
+  "caiDat": "prj301-cai-moi-truong",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "17",
+      "soBai": 1
+    },
+    {
+      "id": "tomcat",
+      "muc": "ngay",
+      "phienBan": "10.1",
+      "soBai": 94
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 1,
+      "tuyChon": true,
+      "phu": true,
+      "canO": [
+        "macos",
+        "linux"
+      ],
+      "ghiChu": {
+        "vi": "Chạy SQL Server trong một hộp riêng. macOS bắt buộc vì SQL Server không có bản cài cho máy Mac; Linux dùng cách này là gọn nhất. Windows cài thẳng cơ sở dữ liệu lên máy thì không cần.",
+        "en": "Runs SQL Server in its own box. Required on macOS, because SQL Server has no Mac installer, and the tidiest way on Linux. Not needed on Windows if you install the databases directly."
+      }
+    },
+    {
+      "id": "sql-server",
+      "muc": "ngay",
+      "soBai": 44
+    },
+    {
+      "id": "netbeans",
+      "muc": "ngay",
+      "soBai": 37
+    },
+    {
+      "id": "ssms",
+      "muc": "ngay",
+      "soBai": 8
+    },
+    {
+      "id": "vscode-mssql",
+      "muc": "ngay",
+      "soBai": 15,
+      "ghiChu": {
+        "vi": "Nối vào SQL Server trong VS Code: tạo bảng, viết truy vấn. Cài VS Code trước.",
+        "en": "Connect to SQL Server inside VS Code: create tables and write queries. Install VS Code first."
+      },
+      "tuyChon": true,
+      "phu": true
+    },
+    {
+      "id": "dbeaver",
+      "muc": "ngay",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Máy Mac và Linux dùng thay SSMS; mở được cả SQL Server và PostgreSQL.",
+        "en": "Replaces SSMS on Mac and Linux; opens both SQL Server and PostgreSQL."
+      },
+      "tuyChon": true,
+      "phu": true
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "prj301-asm-2",
+      "soBai": 2
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "prj301-upload",
+      "soBai": 2
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "prj301-slide-cs6-1",
+      "soBai": 2
+    },
+    {
+      "id": "drawio",
+      "muc": "toi",
+      "bai": "prj301-asm-wireframe",
+      "soBai": 2
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "prj301-slide-prj1-1",
+      "soBai": 7
+    },
+    {
+      "id": "intellij",
+      "muc": "nangcao",
+      "bai": "prj301-cai-moi-truong",
+      "soBai": 5,
+      "ghiChu": {
+        "vi": "Thay NetBeans nếu bạn đã quen. Phòng thi vẫn dùng NetBeans.",
+        "en": "Replaces NetBeans if you already know it. The exam room still uses NetBeans."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1",
+    "tool-1-1",
+    "tool-7-1",
+    "tool-5-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "NetBeans, Tomcat và SQL Server",
+        "en": "NetBeans, Tomcat and SQL Server"
+      },
+      "oDay": {
+        "vi": "Dùng đúng bộ đó, đúng phiên bản Tomcat 10.1",
+        "en": "Exactly that set, with Tomcat 10.1"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

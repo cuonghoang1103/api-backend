@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/nodejs/bia-a8a7d32fe5.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/nodejs/bia-a8a7d32fe5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy gọi món ngoài trời ban ngày với một hàng thiết bị báo rung tròn đặt trên quầy, phía sau bếp đang nấu nhiều món cùng lúc.",
+   "en": "An outdoor food counter by day with a row of round pager discs, several dishes cooking at once in the kitchen behind."
+  },
+  "chuThich": {
+   "vi": "Nhận đơn xong phát máy báo rồi phục vụ người kế tiếp, không đứng chờ bếp. Node.js làm việc với nhiều kết nối theo kiểu đó.",
+   "en": "Take the order, hand over a pager, serve the next guest, never wait by the stove. Node.js handles many connections that way."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy gọi món ngoài trời ban ngày với một hàng thiết bị báo rung tròn đặt trên quầy, phía sau bếp đang nấu nhiều món cùng lúc.\nVật chính: hàng thiết bị báo rung trên quầy. Chỉ một điểm nhấn màu đỏ ở một thiết bị báo rung đang sáng đèn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7353648b7e"
+ }
+}

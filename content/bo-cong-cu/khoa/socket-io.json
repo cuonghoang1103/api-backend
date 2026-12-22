@@ -1,0 +1,75 @@
+{
+  "khoa": "socket-io",
+  "ngayKiem": "2026-12-23",
+  "sau": "io-0-0-start-here-2",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 33
+    },
+    {
+      "id": "chrome",
+      "muc": "ngay",
+      "soBai": 18
+    },
+    {
+      "id": "curl",
+      "muc": "ngay",
+      "soBai": 7
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "io-5-3-redis-down",
+      "soBai": 5
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "phienBan": "7",
+      "bai": "io-lab-4",
+      "soBai": 16
+    },
+    {
+      "id": "wsl",
+      "muc": "toi",
+      "bai": "io-lab-4",
+      "soBai": 11
+    },
+    {
+      "id": "react-devtools",
+      "muc": "nangcao",
+      "bai": "io-10-4-q34",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Kiểm danh sách tin nhắn trong state có được nối thêm đúng không.",
+        "en": "Checks that new messages are appended to state correctly."
+      }
+    },
+    {
+      "id": "grafana",
+      "muc": "nangcao",
+      "bai": "io-5-4-checklist",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Theo dõi số kết nối của từng worker.",
+        "en": "Tracks the number of connections per worker."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-4-1",
+    "tool-3-1",
+    "tool-15-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

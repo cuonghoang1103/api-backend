@@ -4,7 +4,7 @@
  * ra từ dữ liệu cũ hoặc ẩn. Tiến độ người học vẫn là tập id bước, không đổi khoá.
  */
 import type { AnhSoDo, ChangSoDo, OSoDo } from './soDoHoc';
-import { chuSach, coChuViet, tachTen } from './soDoHoc';
+import { chuSach, tachTen } from './soDoHoc';
 
 export type LoaiBuocT = 'hoc' | 'thuc-hanh' | 'kiem-tra' | 'du-an';
 export type NhomLoTrinhT = 'nen-tang' | 'nghe' | 'ky-nang' | 'di-lam' | 'san-pham';
@@ -19,8 +19,8 @@ export interface ChangVao { stage: number; stageLabel: string; tenNgan?: string;
 
 /**
  * Bản tiếng Anh của dữ liệu lộ trình: API trả thêm `titleEn`, `descriptionEn`, `lamDuocEn` (bước) · `stageLabelEn`, `tenNganEn` (chặng) ·
- * `titleEn` (tài nguyên) · `tenEn`, `nguonEn` (bài học). Thiếu bản Anh ⇒ giữ tiếng Việt. `subtitle` chưa có bản Anh nên ẩn khi nó là
- * tiếng Việt. Làm MỘT chỗ ngay sau khi nhận dữ liệu ⇒ sơ đồ, bảng bước, trang kiểu cũ và ngữ cảnh CuongMini cùng một thứ tiếng.
+ * `titleEn` (tài nguyên) · `tenEn`, `nguonEn` (bài học). Thiếu bản Anh ⇒ giữ tiếng Việt. `subtitle` chưa có bản Anh nên ẩn ở bản
+ * tiếng Anh. Làm MỘT chỗ ngay sau khi nhận dữ liệu ⇒ sơ đồ, bảng bước, trang kiểu cũ và ngữ cảnh CuongMini cùng một thứ tiếng.
  */
 type Obj = Record<string, unknown>;
 const lay = (o: Obj, k: string): unknown => (typeof o[`${k}En`] === 'string' && (o[`${k}En`] as string).trim() ? o[`${k}En`] : o[k]);
@@ -51,12 +51,12 @@ const boSoChang = (st: Obj): Obj => {
   const bo = (v: unknown) => (typeof v === 'string' ? v.replace(new RegExp(`^${Number(st.stage) + 1}\\s*[·.:)–—-]\\s*(?=\\S)`, 'u'), '') : v);
   return { ...st, stageLabel: bo(st.stageLabel), ...(st.tenNgan === undefined ? {} : { tenNgan: bo(st.tenNgan) }) };
 };
-/** Phụ đề lặp lại đúng tên bước (chỉ khác hoa thường) hoặc còn tiếng Việt ở bản Anh ⇒ không hiện. */
+/** Phụ đề lặp lại đúng tên bước (chỉ khác hoa thường) ⇒ không hiện. Bản Anh ẩn mọi phụ đề chưa dịch, kể cả
+ *  loại không dấu ("GraphQL client cho Android") mà phép tìm dấu không thấy. */
 const boPhuTrung = (n: Obj, en: boolean): Obj => {
   const gon = (v: unknown) => String(v ?? '').toLowerCase().replace(/[\s.…]+/g, ' ').trim();
-  return n.subtitle && (gon(n.subtitle) === gon(n.title) || (en && coViet(n.subtitle))) ? { ...n, subtitle: null } : n;
+  return n.subtitle && ((en && !n.subtitleEn) || gon(n.subtitle) === gon(n.title)) ? { ...n, subtitle: null } : n;
 };
-const coViet = (v: unknown) => typeof v === 'string' && coChuViet(v);
 
 /** Sơ đồ dài hơn mức này mở ra ở mức tổng quan (chỉ chặng + tiến độ); ngắn hơn thì hiện hết như khoá học. */
 export const NGUONG_TONG_QUAN = 40;

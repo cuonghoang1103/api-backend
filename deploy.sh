@@ -1088,6 +1088,7 @@ for route in \
     fb/webhook \
     toc-do-mang/ping \
     tu-dien-lenh \
+    bo-cong-cu \
     kham-pha \
     voice-mini/voices \
     messages/threads \
@@ -1139,6 +1140,7 @@ for route in \
     flying-pencil/tts/voices \
     landing/promos \
     giao-dien \
+    khong-gian \
     landing/stats \
     code-lab/groups \
     code-lab/lab-rooms \

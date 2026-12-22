@@ -13,6 +13,8 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef } from 'react';
 import type { CharacterJson } from 'hanzi-writer';
 import { api } from '@/lib/api';
+import { useChu, useMoiNhat } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export type WriterMode = 'animate' | 'trace' | 'quiz';
 
@@ -45,7 +47,11 @@ interface Props {
   tuChay?: boolean;
 }
 
-const MAU_CU = { strokeColor: '#a78bfa', radicalColor: '#22d3ee', outlineColor: 'rgba(148,163,184,0.28)', drawingColor: '#22c55e', highlightColor: '#f59e0b' };
+/** Màu nét theo áo của trang đang đứng (biến --a-* ở components/language/ao). hanzi-writer chỉ hiểu "rgb(r,g,b)" nên phải đọc ra số. */
+function mauTheoAo(o: HTMLElement) {
+  const v = getComputedStyle(o), doc = (ten: string, lui: string) => `rgb(${(v.getPropertyValue(ten).trim() || lui).split(/\s+/).join(',')})`;
+  return { strokeColor: doc('--a-nhan', '156 32 24'), radicalColor: doc('--a-phu', '32 80 104'), outlineColor: 'rgba(148,120,90,0.32)', drawingColor: doc('--a-dung', '34 92 52'), highlightColor: doc('--a-cam', '201 138 20') };
+}
 /** Bộ thủ vẫn khác màu phần còn lại: đó là móc để nhớ chữ. */
 const MAU_GIAY = { strokeColor: '#1a0f0c', radicalColor: '#a01c10', outlineColor: 'rgba(60,30,20,0.2)', drawingColor: '#1a0f0c', highlightColor: '#c2392a' };
 
@@ -55,7 +61,7 @@ const dataCache = new Map<string, CharacterJson>();
 
 /** Fetch one character's geometry from OUR backend. The library's default
  *  loader points at a CDN the CSP would refuse. */
-async function loadChar(c: string, lang: 'ja' | 'zh', onError?: (m: string) => void): Promise<CharacterJson> {
+async function loadChar(c: string, lang: 'ja' | 'zh', thieu?: (c: string) => void): Promise<CharacterJson> {
   const key = `${lang}:${c}`;
   const hit = dataCache.get(key);
   if (hit) return hit;
@@ -65,7 +71,7 @@ async function loadChar(c: string, lang: 'ja' | 'zh', onError?: (m: string) => v
     dataCache.set(key, data);
     return data;
   } catch (e) {
-    onError?.(`Chưa có dữ liệu nét cho chữ "${c}".`);
+    thieu?.(c);
     throw e;
   }
 }
@@ -74,6 +80,8 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
   { char, lang = 'ja', size = 260, mode, showOutline = true, showGrid = true, onQuizComplete, onStrokeWrong, onStrokeRight, onReady, onError, loadData, kieu, tuChay = true },
   ref,
 ) {
+  const tx = useChu(CHU_CHU_CAI);
+  const txMoi = useMoiNhat(tx);
   const holder = useRef<HTMLDivElement | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const writer = useRef<any>(null);
@@ -89,7 +97,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
     let created: unknown = null;
     setLoading(true);
     const nap = (c: string, onErr?: (m: string) => void) =>
-      cbs.current.loadData ? cbs.current.loadData(c) : loadChar(c, lang, onErr);
+      cbs.current.loadData ? cbs.current.loadData(c) : loadChar(c, lang, onErr && ((ch) => onErr(txMoi.current.chuaCoNet(ch))));
 
     (async () => {
       try {
@@ -107,7 +115,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
           strokeAnimationSpeed: 1,
           delayBetweenStrokes: 180,
           // The radical keeps its own colour — it is the memory hook.
-          ...(kieu === 'giay' ? MAU_GIAY : MAU_CU),
+          ...(kieu === 'giay' ? MAU_GIAY : mauTheoAo(holder.current)),
           drawingWidth: 22,
           // Beginners' strokes are rough; the library's default is unforgiving
           // enough that a correct stroke often reads as wrong.
@@ -128,7 +136,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
 
         if (alive) setLoading(false);
       } catch {
-        if (alive) { setLoading(false); cbs.current.onError?.('Không tải được bộ vẽ chữ.'); }
+        if (alive) { setLoading(false); cbs.current.onError?.(txMoi.current.loiBoVe); }
       }
     })();
 
@@ -138,7 +146,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
       try { (created as { cancelQuiz?: () => void } | null)?.cancelQuiz?.(); } catch { /* not quizzing */ }
       writer.current = null;
     };
-  }, [char, lang, size, showOutline, kieu]);
+  }, [char, lang, size, showOutline, kieu, txMoi]);
 
   const animate = useCallback(() => {
     writer.current?.animateCharacter?.();
@@ -208,7 +216,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
       <div ref={holder} className="absolute inset-0 touch-none" />
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="h-6 w-6 animate-spin rounded-full border-2 border-neon-violet border-t-transparent" />
+          <span className="h-6 w-6 animate-spin rounded-full border-2 border-ao-nhan border-t-transparent" />
         </div>
       )}
     </div>

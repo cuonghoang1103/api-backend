@@ -1,0 +1,466 @@
+{
+ "khoa": "nginx",
+ "bai": {
+  "nginx-2-1-bon-loai-location": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Gần như ai cũng nghĩ Nginx đọc các khối `location` từ trên xuống rồi lấy cái khớp đầu tiên. Nó không làm vậy. Tiền tố đua nhau bằng độ dài, regex đua nhau bằng vị trí.",
+    "moXe": {
+     "nhan": "Đọc cấu hình",
+     "tieuDe": "Bốn cách viết location",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cấu hình",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "="
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "^~"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a/tinh"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "~"
+          },
+          {
+           "v": "",
+           "t": " \\.php\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "~*"
+          },
+          {
+           "v": "",
+           "t": " \\.(jpg|gif)\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "=",
+           "nghia": "Khớp chính xác từng ký tự. Trúng là dừng ngay, không khối nào khác được xét."
+          },
+          {
+           "v": "gv",
+           "t": "^~",
+           "nghia": "Tiền tố ưu tiên: đã là tiền tố dài nhất thì bỏ qua hẳn vòng regex."
+          },
+          {
+           "v": "ai",
+           "t": "~",
+           "nghia": "Regex, phân biệt hoa thường."
+          },
+          {
+           "v": "ai",
+           "t": "~*",
+           "nghia": "Regex, không phân biệt hoa thường."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Vì sao /a/x.php rơi vào khối 3",
+     "gioiThieu": "Một yêu cầu đi qua ba vòng xét.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "kh",
+         "ten": "Yêu cầu",
+         "phu": "/a/x.php"
+        },
+        {
+         "id": "bang",
+         "ten": "Khớp = và ^~",
+         "phu": "bước 1, 3"
+        },
+        {
+         "id": "tt",
+         "ten": "Tiền tố",
+         "phu": "bước 2"
+        },
+        {
+         "id": "rx",
+         "ten": "Regex",
+         "phu": "bước 4"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "kh",
+         "den": "bang",
+         "nhan": "bằng đúng?",
+         "ketQua": "hong",
+         "dong": "Có cái nào khớp CHÍNH XÁC không?"
+        },
+        {
+         "tu": "kh",
+         "den": "tt",
+         "nhan": "dài nhất?",
+         "ketQua": "duoc",
+         "dong": "Tìm tiền tố khớp DÀI NHẤT"
+        },
+        {
+         "tu": "tt",
+         "den": "rx",
+         "nhan": "thử regex",
+         "dong": "Thử đám regex, theo thứ tự file"
+        },
+        {
+         "tu": "rx",
+         "den": "kh",
+         "nhan": "thắng",
+         "ketQua": "duoc",
+         "dong": "/a/x.php             -> 3. ~ .php          (regex, phan biet hoa thuong)"
+        }
+       ],
+       "trong": "Bấm Chạy để xem Nginx xét từng vòng.",
+       "ketLuan": "Tiền tố dài nhất là `/a` thường, không có `^~`, nên regex được thử và nó thắng. Có `^~` thì yêu cầu đã dừng ở tiền tố."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Kéo một khối tiền tố lên đầu tệp thì đổi gì?",
+      "dapAn": [
+       "Nó được ưu tiên hơn",
+       "Nginx báo lỗi",
+       "Không đổi gì"
+      ],
+      "dung": 2,
+      "vi": "Tiền tố so bằng độ dài, không phải vị trí. Thứ tự trong tệp chỉ có nghĩa với regex."
+     },
+     {
+      "hoi": "`location /api` có vớ luôn `/api-docs` không?",
+      "dapAn": [
+       "Có",
+       "Chỉ khi có dấu ~",
+       "Không, vì khác đoạn đường dẫn"
+      ],
+      "dung": 0,
+      "vi": "Tiền tố nghĩa là \"bắt đầu bằng\", không dừng ở dấu gạch chéo."
+     },
+     {
+      "hoi": "Điểm health-check bị gọi mỗi giây nên viết kiểu nào?",
+      "dapAn": [
+       "~*",
+       "= ",
+       "^~"
+      ],
+      "dung": 1,
+      "vi": "Khớp chính xác kết thúc ngay sau một phép so sánh."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Almost everyone thinks Nginx reads `location` blocks from top to bottom and takes the first match. It does not. Prefixes compete on length, regexes compete on position.",
+    "moXe": {
+     "nhan": "Read the config",
+     "tieuDe": "Four ways to write a location",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Config",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "="
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "^~"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a/tinh"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "~"
+          },
+          {
+           "v": "",
+           "t": " \\.php\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ai",
+           "t": "~*"
+          },
+          {
+           "v": "",
+           "t": " \\.(jpg|gif)\n"
+          },
+          {
+           "v": "ca",
+           "t": "location"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "/a"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "=",
+           "nghia": "Matches exactly, character for character. A hit ends the search and no other block is considered."
+          },
+          {
+           "v": "gv",
+           "t": "^~",
+           "nghia": "A priority prefix: if it is the longest prefix, the regex round is skipped."
+          },
+          {
+           "v": "ai",
+           "t": "~",
+           "nghia": "A regex, case-sensitive."
+          },
+          {
+           "v": "ai",
+           "t": "~*",
+           "nghia": "A regex, case-insensitive."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Why /a/x.php lands in block 3",
+     "gioiThieu": "One request goes through three rounds.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "kh",
+         "ten": "Request",
+         "phu": "/a/x.php"
+        },
+        {
+         "id": "bang",
+         "ten": "= and ^~",
+         "phu": "steps 1, 3"
+        },
+        {
+         "id": "tt",
+         "ten": "Prefixes",
+         "phu": "step 2"
+        },
+        {
+         "id": "rx",
+         "ten": "Regex",
+         "phu": "step 4"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "kh",
+         "den": "bang",
+         "nhan": "exact match?",
+         "ketQua": "hong",
+         "dong": "Is there an EXACT match?"
+        },
+        {
+         "tu": "kh",
+         "den": "tt",
+         "nhan": "longest?",
+         "ketQua": "duoc",
+         "dong": "Find the LONGEST matching prefix"
+        },
+        {
+         "tu": "tt",
+         "den": "rx",
+         "nhan": "try regexes",
+         "dong": "Try the regexes, in file order"
+        },
+        {
+         "tu": "rx",
+         "den": "kh",
+         "nhan": "wins",
+         "ketQua": "duoc",
+         "dong": "/a/x.php             -> 3. ~ .php          (regex, case-sensitive)"
+        }
+       ],
+       "trong": "Press Run to watch Nginx go round by round.",
+       "ketLuan": "The longest prefix is the plain `/a`, without `^~`, so the regexes get their turn and one wins. With `^~` the request would have stopped at the prefix."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You move a prefix block to the top of the file. What changes?",
+      "dapAn": [
+       "It gets priority",
+       "Nginx reports an error",
+       "Nothing"
+      ],
+      "dung": 2,
+      "vi": "Prefixes compete on length, not position. File order matters only for regexes."
+     },
+     {
+      "hoi": "Does `location /api` also catch `/api-docs`?",
+      "dapAn": [
+       "Yes",
+       "Only with a ~",
+       "No, it is a different path segment"
+      ],
+      "dung": 0,
+      "vi": "A prefix means \"starts with\". It does not stop at a slash."
+     },
+     {
+      "hoi": "A health check is hit every second. Which form should you use?",
+      "dapAn": [
+       "~*",
+       "= ",
+       "^~"
+      ],
+      "dung": 1,
+      "vi": "An exact match ends after a single comparison."
+     }
+    ],
+    "dichTu": {
+     "Is there an EXACT match?": "Có cái nào khớp CHÍNH XÁC không?",
+     "/a/x.php             -> 3. ~ .php          (regex, case-sensitive)": "/a/x.php             -> 3. ~ .php          (regex, phan biet hoa thuong)"
+    }
+   }
+  }
+ }
+}

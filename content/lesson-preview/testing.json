@@ -1,0 +1,422 @@
+{
+ "khoa": "testing",
+ "bai": {
+  "tst-3-3-qua-da": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một test đáng giá đúng bằng số bug nó bắt được. Cài một bug thật vào mã: bộ test dùng mock tràn lan vẫn xanh, bộ dùng fake thì đỏ đúng chỗ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng một bug, hai bộ test",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "ok",
+           "t": " ✓"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "demo3/qua-da-mock.test.js"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "gv",
+           "t": "2 tests"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "nh",
+           "t": "3ms"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": " ❯"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "demo3/qua-da-fake.test.js"
+          },
+          {
+           "v": "",
+           "t": " (2 tests | "
+          },
+          {
+           "v": "xa",
+           "t": "1 failed"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "nh",
+           "t": "33ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": " ✓",
+           "nghia": "Mock: xanh hết. Bug sẽ lên production."
+          },
+          {
+           "v": "xa",
+           "t": "1 failed",
+           "nghia": "Fake: luật nghiệp vụ có chạy thật, nên bug lộ ra."
+          }
+         ]
+        },
+        {
+         "ten": "Thông báo",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "-   \"status\": \"PENDING\","
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "+   \"status\": \"CONFIRMED\","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "-   \"status\": \"PENDING\",",
+           "nghia": "Mong đợi: 31 chỗ thì phải chờ duyệt."
+          },
+          {
+           "v": "xa",
+           "t": "+   \"status\": \"CONFIRMED\",",
+           "nghia": "Nhận được: luật duyệt đã bị xoá mất."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Cài một bug rồi xem ai bắt được",
+     "gioiThieu": "Công cụ thay đúng một đoạn mã, chạy test, rồi trả tệp về như cũ.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "cc",
+         "ten": "thu-loi.mjs",
+         "phu": "cài bug"
+        },
+        {
+         "id": "sv",
+         "ten": "service.js",
+         "phu": "luật duyệt"
+        },
+        {
+         "id": "mock",
+         "ten": "Test mock",
+         "phu": "bookLab giả"
+        },
+        {
+         "id": "fake",
+         "ten": "Test fake",
+         "phu": "bookLab thật"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "cc",
+         "den": "sv",
+         "nhan": "cài bug",
+         "ketQua": "hong",
+         "dong": "needsApproval(input) ? 'PENDING' : 'CONFIRMED'  →  'CONFIRMED'"
+        },
+        {
+         "tu": "sv",
+         "den": "mock",
+         "nhan": "xanh",
+         "ketQua": "hong",
+         "dong": "✓ demo3/qua-da-mock.test.js (2 tests) 3ms"
+        },
+        {
+         "tu": "sv",
+         "den": "fake",
+         "nhan": "đỏ",
+         "ketQua": "duoc",
+         "dong": "❯ demo3/qua-da-fake.test.js (2 tests | 1 failed) 33ms"
+        }
+       ],
+       "ketLuan": "Test đỏ ở đây mới là tin tốt. Test dùng mock không chạy lấy một luật nghiệp vụ nào."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lưu thêm một cột, người dùng không thấy gì khác mà test đỏ. Test đó sai ở đâu?",
+      "dapAn": [
+       "Nó phải kiểm thêm từng cột trong cơ sở dữ liệu nữa",
+       "Nó kiểm cách gọi từng tham số, không kiểm kết quả",
+       "Chạy chậm"
+      ],
+      "dung": 1,
+      "vi": "Test bám chi tiết bên trong thì vỡ mỗi lần dọn mã."
+     },
+     {
+      "hoi": "Nên thay cái gì bằng fake?",
+      "dapAn": [
+       "Mọi hàm",
+       "Các luật nghiệp vụ, vì chúng hay thay đổi nhất",
+       "Thứ nằm ngoài hệ thống, như máy gửi thư"
+      ],
+      "dung": 2,
+      "vi": "Giữ luật nghiệp vụ chạy thật, đó là thứ cần kiểm."
+     },
+     {
+      "hoi": "Làm sao biết một bộ test có giá trị?",
+      "dapAn": [
+       "Cài thử một bug xem nó có đỏ không",
+       "Đếm số test",
+       "Xem độ phủ có vượt tám mươi phần trăm không"
+      ],
+      "dung": 0,
+      "vi": "Bộ test không đỏ khi mã sai thì không bảo vệ gì cả."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A test is worth exactly the bugs it catches. Plant a real bug in the code: the suite full of mocks stays green, and the one built on fakes goes red in the right place.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One bug, two test suites",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Result",
+         "mau": [
+          {
+           "v": "ok",
+           "t": " ✓"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "demo3/qua-da-mock.test.js"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "gv",
+           "t": "2 tests"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "nh",
+           "t": "3ms"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": " ❯"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "demo3/qua-da-fake.test.js"
+          },
+          {
+           "v": "",
+           "t": " (2 tests | "
+          },
+          {
+           "v": "xa",
+           "t": "1 failed"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "nh",
+           "t": "33ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": " ✓",
+           "nghia": "Mocks: all green. The bug ships to production."
+          },
+          {
+           "v": "xa",
+           "t": "1 failed",
+           "nghia": "Fakes: the business rules really run, so the bug shows."
+          }
+         ]
+        },
+        {
+         "ten": "Message",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "-   \"status\": \"PENDING\","
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "+   \"status\": \"CONFIRMED\","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "-   \"status\": \"PENDING\",",
+           "nghia": "Expected: a booking for 31 seats waits for approval."
+          },
+          {
+           "v": "xa",
+           "t": "+   \"status\": \"CONFIRMED\",",
+           "nghia": "Received: the approval rule is gone."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Plant a bug and see who catches it",
+     "gioiThieu": "The tool replaces one piece of code, runs the tests, then puts the file back.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "cc",
+         "ten": "thu-loi.mjs",
+         "phu": "plants the bug"
+        },
+        {
+         "id": "sv",
+         "ten": "service.js",
+         "phu": "approval rule"
+        },
+        {
+         "id": "mock",
+         "ten": "Mock tests",
+         "phu": "fake bookLab"
+        },
+        {
+         "id": "fake",
+         "ten": "Fake-based tests",
+         "phu": "real bookLab"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "cc",
+         "den": "sv",
+         "nhan": "plants the bug",
+         "ketQua": "hong",
+         "dong": "needsApproval(input) ? 'PENDING' : 'CONFIRMED'  →  'CONFIRMED'"
+        },
+        {
+         "tu": "sv",
+         "den": "mock",
+         "nhan": "green",
+         "ketQua": "hong",
+         "dong": "✓ demo3/qua-da-mock.test.js (2 tests) 3ms"
+        },
+        {
+         "tu": "sv",
+         "den": "fake",
+         "nhan": "red",
+         "ketQua": "duoc",
+         "dong": "❯ demo3/qua-da-fake.test.js (2 tests | 1 failed) 33ms"
+        }
+       ],
+       "ketLuan": "Here, a red test is the good news. The mock-based tests never run a single business rule."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You store one more column, users notice nothing, and a test goes red. What is wrong with that test?",
+      "dapAn": [
+       "It should have checked every column of the table too",
+       "It checks how each argument is passed, not the result",
+       "It is slow"
+      ],
+      "dung": 1,
+      "vi": "A test tied to internal details breaks every time you tidy the code."
+     },
+     {
+      "hoi": "What should you replace with a fake?",
+      "dapAn": [
+       "Every function",
+       "The business rules, since they change the most often",
+       "Things outside your system, such as the mail server"
+      ],
+      "dung": 2,
+      "vi": "Let the business rules run for real. They are what you want to check."
+     },
+     {
+      "hoi": "How do you know whether a test suite is worth anything?",
+      "dapAn": [
+       "Plant a bug and see whether it goes red",
+       "Count the tests",
+       "Check that the coverage is above eighty percent"
+      ],
+      "dung": 0,
+      "vi": "A suite that stays green when the code is wrong protects nothing."
+     }
+    ]
+   }
+  }
+ }
+}

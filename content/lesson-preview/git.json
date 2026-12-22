@@ -185,7 +185,7 @@
      {
       "hoi": "Bạn rẽ nhánh, làm hai commit, `main` chưa có gì mới. `git merge` làm gì?",
       "dapAn": [
-       "Tạo commit hợp nhất",
+       "Tạo một commit hợp nhất có hai commit cha trên main",
        "Chỉ dời con trỏ main tới commit cuối của nhánh",
        "Báo xung đột"
       ],
@@ -195,22 +195,233 @@
      {
       "hoi": "\"Ba\" trong hợp nhất ba chiều là những gì?",
       "dapAn": [
-       "Ba nhánh",
        "Hai đầu nhánh cộng tổ tiên chung",
-       "Ba người review"
+       "Ba người review",
+       "Nhánh của bạn, nhánh main và nhánh release"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Git so mỗi đầu nhánh với tổ tiên chung để biết bên nào thêm, bên nào xoá."
      },
      {
       "hoi": "Muốn `git pull` báo lỗi thay vì âm thầm tạo commit hợp nhất?",
       "dapAn": [
-       "--squash",
        "--no-ff",
+       "--squash",
        "--ff-only"
       ],
       "dung": 2,
       "vi": "`--ff-only` từ chối hợp nhất trừ khi đó là fast-forward."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "`git merge` does one of two things, depending on the shape of the history. Understand both and you can answer \"why is there a merge commit sometimes and not others?\".",
+    "moXe": {
+     "nhan": "Read the graph",
+     "tieuDe": "Read the graph from the bottom up",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "git log --graph",
+         "mau": "*   8c4f2a1 (HEAD -> main) Merge branch 'feature/login'\n|\\\n| * 1a2b3c4 (feature/login) fix: reject expired refresh tokens\n| * 9e2d4b7 feat(auth): add refresh token rotation\n* | 5f7a9c2 fix(feed): stop 500 when a post has no author\n|/\n* 7b3e9d1 refactor(api): extract pagination into a helper",
+         "truong": [
+          {
+           "v": "gv",
+           "t": "7b3e9d1",
+           "nghia": "The merge base: the common ancestor, where the two sides split."
+          },
+          {
+           "v": "gv",
+           "t": "5f7a9c2",
+           "nghia": "Somebody else's work, which landed on `main` while you were busy."
+          },
+          {
+           "v": "gv",
+           "t": "1a2b3c4",
+           "nghia": "The last commit on your branch."
+          },
+          {
+           "v": "gv",
+           "t": "8c4f2a1",
+           "nghia": "The merge commit has two parents: `HEAD^1` is the main side, `HEAD^2` is the branch side."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "A three-way merge, step by step",
+     "gioiThieu": "Both branches have moved on, so Git cannot simply move a pointer.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "main",
+         "ten": "main",
+         "phu": "5f7a9c2"
+        },
+        {
+         "id": "nhanh",
+         "ten": "feature/login",
+         "phu": "1a2b3c4"
+        },
+        {
+         "id": "goc",
+         "ten": "Common ancestor",
+         "phu": "7b3e9d1"
+        },
+        {
+         "id": "merge",
+         "ten": "New commit",
+         "phu": "8c4f2a1",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "main",
+         "den": "goc",
+         "nhan": "find the base",
+         "dong": "git merge-base main feature/login"
+        },
+        {
+         "tu": "goc",
+         "den": "nhanh",
+         "nhan": "diff A→C",
+         "dong": "Diff A→C and A→D"
+        },
+        {
+         "tu": "goc",
+         "den": "main",
+         "nhan": "diff A→D",
+         "dong": "What did each side change relative to the shared starting point?"
+        },
+        {
+         "tu": "main",
+         "den": "merge",
+         "nhan": "parent 1",
+         "ketQua": "duoc",
+         "dong": "parent 1 = main (D)"
+        },
+        {
+         "tu": "nhanh",
+         "den": "merge",
+         "nhan": "parent 2",
+         "ketQua": "duoc",
+         "dong": "parent 2 = feature (C)"
+        },
+        {
+         "tu": "main",
+         "den": "merge",
+         "nhan": "done",
+         "ketQua": "duoc",
+         "dong": "Merge made by the 'ort' strategy.",
+         "nhanManh": false
+        }
+       ],
+       "trong": "Press Run to see what Git does.",
+       "ketLuan": "Because it knows the common ancestor, Git can tell \"you added this line\" from \"they deleted it\". Lines changed on both sides become a conflict."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "One command, two results",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git merge feature/login",
+       "ketQua": [
+        [
+         "Updating 7b3e9d1..1a2b3c4",
+         "Fast-forward"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "main has not moved",
+       "sac": "ok",
+       "giaiThich": "No new commit. Git just slides the `main` pointer to `1a2b3c4`, and the history stays a straight line."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git merge feature/login",
+       "ketQua": [
+        [
+         "Merge made by the 'ort' strategy."
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Both sides have moved on",
+       "giaiThich": "There is a new merge commit with two parents."
+      },
+      {
+       "kieu": "truong",
+       "muc": [
+        {
+         "v": "ca",
+         "t": "--no-ff",
+         "nghia": "Always create a merge commit, so that every feature leaves a trace in the history."
+        },
+        {
+         "v": "ca",
+         "t": "--ff-only",
+         "nghia": "Refuse unless a fast-forward is possible. A good match for `git pull`."
+        },
+        {
+         "v": "ca",
+         "t": "--squash",
+         "nghia": "Squash every change on the branch into one lump that you commit once."
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git merge --abort",
+       "ketQua": [
+        [
+         ""
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Changing your mind halfway",
+       "giaiThich": "In the middle of a conflict: put everything back as it was before the merge."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You branch off, make two commits, and `main` has nothing new. What does `git merge` do?",
+      "dapAn": [
+       "Create a new merge commit on main with two parent commits",
+       "Just move the main pointer to the branch's last commit",
+       "Report a conflict"
+      ],
+      "dung": 1,
+      "vi": "That is a fast-forward: main is an ancestor of the branch, so there is nothing to reconcile."
+     },
+     {
+      "hoi": "What are the \"three\" in a three-way merge?",
+      "dapAn": [
+       "The two branch tips plus their common ancestor",
+       "Three reviewers",
+       "Your own branch, the main branch and the release branch"
+      ],
+      "dung": 0,
+      "vi": "Git compares each tip with the common ancestor to learn which side added and which side removed."
+     },
+     {
+      "hoi": "You want `git pull` to fail rather than quietly create a merge commit. Which option?",
+      "dapAn": [
+       "--no-ff",
+       "--squash",
+       "--ff-only"
+      ],
+      "dung": 2,
+      "vi": "`--ff-only` refuses to merge unless it is a fast-forward."
      }
     ]
    }

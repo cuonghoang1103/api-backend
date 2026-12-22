@@ -13,7 +13,11 @@ import {
   ghiLuaChon, guiDiem, taiXepHang, tachFuri, xuCuaVan,
   type BoDe, type CachHien, type CheDo, type DongXepHang, type KetQuaVan, type KqGuiDiem, type LuaChon, type MucCoKhoa, type MucTroChoi, type NnGame,
 } from './khung';
+import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './trochoi.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
+import { tenBo } from './tenBo';
 
 // ─── Ngôn ngữ đang chơi + âm thanh ───────────────────────────────────────────────────────────────────────────────
 
@@ -75,40 +79,46 @@ export function ChuNhat({ jp, kana = true, className }: { jp: string; kana?: boo
 // ─── Khung trang ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 export function KhungTrang({ code, tieuDe, children, rong }: { code: string; tieuDe: string; children: ReactNode; rong?: boolean }) {
-  const ten = code === 'ja' || code === 'zh' || code === 'en' ? TEN_NN[code] : code.toUpperCase();
+  const lg = useTranslation().locale, tx = CHU[lg];
+  const ten = code === 'ja' || code === 'zh' || code === 'en' ? TEN_NN(lg)[code] : code.toUpperCase();
   return (
-    <div className={s.root}>
-      <div className={`${s.wrap} ${rong ? s.wrapRong : ''}`}>
-        <div className={s.duongDan}>
-          <Link href={`/language/${code}?hub=1`} className={s.back}>← Học {ten}</Link>
-          <span className={s.duongDanSep}>/</span>
-          <Link href={`/language/${code}/tro-choi`} className={s.back}>Trò chơi</Link>
-          <span className={s.duongDanSep}>/</span>
-          <span className={s.duongDanDay}>{tieuDe}</span>
+    <AoTieng code={code} tran>
+      <div className={s.root}>
+        <div className={`${s.wrap} ${rong ? s.wrapRong : ''}`}>
+          <div className={s.duongDan}>
+            <Link href={`/language/${code}?hub=1`} className={s.back}>{ten}</Link>
+            <span className={s.duongDanSep}>/</span>
+            <Link href={`/language/${code}/tro-choi`} className={s.back}>{tx.troChoi}</Link>
+            <span className={s.duongDanSep}>/</span>
+            <span className={s.duongDanDay}>{tieuDe}</span>
+          </div>
+          {children}
         </div>
-        {children}
       </div>
-    </div>
+    </AoTieng>
   );
 }
 
 /** Mã ngôn ngữ chưa có trò chơi (không phải ja / zh / en). */
 export function ChuaCoNgonNgu({ code }: { code: string }) {
+  const tx = CHU[useTranslation().locale];
   return (
+    <AoTieng code={code} tran>
     <div className={s.root}>
       <div className={s.wrap}>
         <div className={s.the} style={{ textAlign: 'center', padding: 40, marginTop: 40 }}>
           <Gau tamTrang="cho" size={110} />
-          <h2 className={s.h2}>Trò chơi có cho tiếng Nhật, tiếng Trung và tiếng Anh</h2>
-          <p className={s.mo}>Mục đang mở: <b>{code}</b>.</p>
+          <h2 className={s.h2}>{tx.coCho}</h2>
+          <p className={s.mo}>{tx.dangMo}{' '}<b>{code}</b>.</p>
           <div className={s.hangNut} style={{ justifyContent: 'center' }}>
-            <Link href="/language/ja/tro-choi" className={s.nutPhu}>Tiếng Nhật</Link>
-            <Link href="/language/zh/tro-choi" className={s.nutPhu}>Tiếng Trung</Link>
-            <Link href="/language/en/tro-choi" className={s.nutPhu}>Tiếng Anh</Link>
+            <Link href="/language/ja/tro-choi" className={s.nutPhu}>{tx.tiengNhat}</Link>
+            <Link href="/language/zh/tro-choi" className={s.nutPhu}>{tx.tiengTrung}</Link>
+            <Link href="/language/en/tro-choi" className={s.nutPhu}>{tx.tiengAnh}</Link>
           </div>
         </div>
       </div>
     </div>
+    </AoTieng>
   );
 }
 
@@ -134,15 +144,16 @@ export type MoTaGame = {
   donVi: string;
 };
 
-const TEN_NHOM_BO: Record<BoDe['nhom'], string> = { dekiru: 'Dekiru · theo bài', 'chu-de': 'Theo chủ đề', 'bo-sung': 'Bộ bổ sung', cap: 'Thư viện ngữ pháp · theo cấp' };
+const TEN_NHOM_BO = (lg: Lg): Record<BoDe['nhom'], string> => ({ dekiru: CHU[lg].nDekiru, 'chu-de': CHU[lg].nChuDe, 'bo-sung': CHU[lg].nBoSung, cap: CHU[lg].nCap });
 
 export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
   game: MoTaGame; nn: NnGame; bo: BoDe[] | null; muc: MucCoKhoa[] | null; loi?: string | null; canh: ReactNode; phien: number;
   onBatDau: (l: LuaChon, deVan: MucCoKhoa[]) => void;
 }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [lc, setLc] = useState<LuaChon>(() => game.macDinh(nn));
   const [san, setSan] = useState(false);
-  useEffect(() => { setLc(docLuaChon(game.ma, nn, game.macDinh(nn))); setSan(true); }, [game, nn]);
+  useEffect(() => { setLc(docLuaChon(game.ma, nn, game.macDinh(nn))); setSan(true); }, [game.ma, nn]); // eslint-disable-line react-hooks/exhaustive-deps -- đổi ngôn ngữ đổi `game` nhưng không được đổi lựa chọn
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const so = useMemo(() => (san ? docSoNho(nn) : {}), [san, nn, phien]);
   const cachHien = game.cachHien(nn);
@@ -173,7 +184,7 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
       <div className={s.sanhCanh}>
         {canh}
         <div className={s.sanhTen}>
-          <div className={s.kicker}>CT Language · Trò chơi · {TEN_NN[nn]}</div>
+          <div className={s.kicker}>{tx.duongSanh(TEN_NN(lg)[nn])}</div>
           <h1 className={s.h1}>{game.ten}</h1>
           <p className={s.khauHieu}>{game.khauHieu}</p>
         </div>
@@ -182,52 +193,50 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
       <div className={s.sanhLuoi}>
         <NutVideoHuongDan ma={game.ma} ten={game.ten} nn={nn} />
         <section className={s.the}>
-          <h3 className={s.h3}>1 · Chọn bộ {game.donVi} <span className={s.mo}>(chạm để bật/tắt)</span></h3>
+          <h3 className={s.h3}>{tx.chonBo(game.donVi)}{' '}<span className={s.mo}>{tx.chamBat}</span></h3>
           {loi && <p className={s.canhBao}>{loi}</p>}
-          {!bo && !loi && <TaiGau chu={`Đang nạp bộ ${game.donVi}…`} co={140} />}
+          {!bo && !loi && <TaiGau chu={tx.dangNap(game.donVi)} co={140} />}
           {nhom.map(({ n, ds }) => (
             <div key={n} className={s.nhomBo}>
-              <div className={s.nhomBoTen}>{TEN_NHOM_BO[n]}</div>
+              <div className={s.nhomBoTen}>{TEN_NHOM_BO(lg)[n]}</div>
               <div className={`${s.dayBai} ${n === 'dekiru' ? '' : s.dayBo}`}>
                 {ds.map((b) => {
                   const bat = boChon.includes(b.ma);
                   const pt = b.so ? Math.round((b.thuoc / b.so) * 100) : 0;
                   const it = b.so < 4;
                   return (
-                    <button key={b.ma} type="button" onClick={() => batBo(b.ma)} disabled={it} title={it ? `Chưa đủ ${game.donVi} dùng được cho trò này` : undefined}
+                    <button key={b.ma} type="button" onClick={() => batBo(b.ma)} disabled={it} title={it ? tx.chuaDuTu(game.donVi) : undefined}
                       className={`${s.chipBai} ${bat ? s.chipBat : ''}`} aria-pressed={bat}>
                       <span className={s.chipVong} style={{ ['--pt' as string]: `${pt}%` }}><b>{n === 'dekiru' ? b.ma.slice(2) : b.so}</b></span>
-                      <span className={s.chipChu}>{b.ten}<small>{it ? 'chưa đủ ảnh/câu' : `${b.so} ${game.donVi}${b.toiHan ? ` · ${b.toiHan} cần ôn` : ''}`}</small></span>
+                      <span className={s.chipChu}>{tenBo(lg, b)}<small>{it ? tx.chuaDuAnh : `${b.so} ${game.donVi}${b.toiHan ? tx.canOn(b.toiHan) : ''}`}</small></span>
                     </button>
                   );
                 })}
               </div>
               {n === 'dekiru' && (
                 <div className={s.hangNut}>
-                  <button type="button" className={s.nutPhu} onClick={() => sua({ bo: ['dk1', 'dk2', 'dk3'] })}>JPD113 · Bài 1–3</button>
-                  <button type="button" className={s.nutPhu} onClick={() => sua({ bo: ['dk4', 'dk5', 'dk6', 'dk7'] })}>JPD123 · Bài 4–7</button>
-                  <button type="button" className={s.nutPhu} onClick={() => sua({ bo: ds.map((b) => b.ma) })}>Cả 10 bài</button>
+                  <button type="button" className={s.nutPhu} onClick={() => sua({ bo: ['dk1', 'dk2', 'dk3'] })}>{tx.bai13}</button>
+                  <button type="button" className={s.nutPhu} onClick={() => sua({ bo: ['dk4', 'dk5', 'dk6', 'dk7'] })}>{tx.bai47}</button>
+                  <button type="button" className={s.nutPhu} onClick={() => sua({ bo: ds.map((b) => b.ma) })}>{tx.ca10}</button>
                 </div>
               )}
             </div>
           ))}
-          <div className={s.soNho} aria-label="Sổ nhớ của bộ đang chọn">
+          <div className={s.soNho} aria-label={tx.soNhoBo}>
             {tk.hop.map((n, i) => (
-              <div key={i} className={s.soNhoO} title={`${TEN_HOP[i]}: ${n} ${game.donVi}`}>
+              <div key={i} className={s.soNhoO} title={`${TEN_HOP(lg)[i]}: ${lg === 'en' && n === 1 ? `1 ${game.donVi.slice(0, -1)}` : `${n} ${game.donVi}`}`}>
                 <div className={s.soNhoCot}><i style={{ height: `${deVan.length ? Math.max(n ? 6 : 0, (n / deVan.length) * 100) : 0}%` }} data-h={i} /></div>
-                <b>{n}</b><small>{TEN_HOP[i]}</small>
+                <b>{n}</b><small>{TEN_HOP(lg)[i]}</small>
               </div>
             ))}
           </div>
           <p className={s.mo}>
-            <b>{deVan.length}</b> {game.donVi} trong ván · <b>{tk.toiHan}</b> tới hạn ôn sẽ ra trước. Trả lời đúng ⇒ lên một hộp và hẹn gặp lại xa hơn
-            (10 phút → 1 → 3 → 7 → 16 ngày); sai ⇒ về hộp “Vừa gặp”. Sổ nhớ dùng chung mọi trò{' '}
-            <SoNhoDongBo />.
+            <b>{deVan.length}</b>{' '}{tx.trongVan(game.donVi)}{' '}<b>{tk.toiHan}</b>{' '}{tx.giaiThichHop}{' '}<SoNhoDongBo />.
           </p>
         </section>
 
         <section className={s.the}>
-          <h3 className={s.h3}>2 · Cách chơi</h3>
+          <h3 className={s.h3}>{tx.cachChoi}</h3>
           <div className={s.luaChonCot}>
             {game.cheDo.map((c) => (
               <button key={c.ma} type="button" onClick={() => sua({ cheDo: c.ma })} className={`${s.luaChon} ${lc.cheDo === c.ma ? s.luaChonBat : ''}`} aria-pressed={lc.cheDo === c.ma}>
@@ -237,7 +246,7 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
           </div>
           {cachHien.length > 1 && (
             <>
-              <h3 className={s.h3} style={{ marginTop: 18 }}>3 · Đề hiện gì</h3>
+              <h3 className={s.h3} style={{ marginTop: 18 }}>{tx.deHien}</h3>
               <div className={s.luaChonCot}>
                 {cachHien.map((c) => (
                   <button key={c.ma} type="button" onClick={() => sua({ cachHien: c.ma })} className={`${s.luaChon} ${lc.cachHien === c.ma ? s.luaChonBat : ''}`} aria-pressed={lc.cachHien === c.ma}>
@@ -250,20 +259,21 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
           {nn !== 'en' && (
             <label className={s.congTac}>
               <input type="checkbox" checked={lc.kana} onChange={(e) => sua({ kana: e.target.checked })} />
-              <span>{TEN_PHU[nn]}</span>
+              <span>{TEN_PHU(lg)[nn]}</span>
             </label>
           )}
         </section>
 
         <section className={`${s.the} ${s.theHuongDan}`}>
-          <h3 className={s.h3}>Luật chơi</h3>
+          <h3 className={s.h3}>{tx.luatChoi}</h3>
           <ul className={s.huongDan}>
             {game.huongDan.map(([i, c]) => <li key={c}><span>{i}</span>{c}</li>)}
           </ul>
+          {lg === 'en' && <p className={s.mo} style={{ marginTop: 10 }}>{game.loaiDe === 'cau' ? tx.giaiThichVi : tx.nghiaVi}</p>}
           <div className={s.batDau}>
-            <div className={s.kyLuc}><small>Kỷ lục của bạn</small><b>{kyLuc || '—'}</b></div>
+            <div className={s.kyLuc}><small>{tx.kyLucBan}</small><b>{kyLuc || '—'}</b></div>
             <button type="button" className={s.nutChinh} disabled={!du} onClick={() => onBatDau({ ...lc, bo: boChon }, deVan)}>
-              {muc ? (du ? '▶ Bắt đầu' : `Cần ít nhất ${game.soTuToiThieu} ${game.donVi}`) : `Đang nạp bộ ${game.donVi}…`}
+              {muc ? (du ? tx.batDau : tx.canItNhat(game.soTuToiThieu, game.donVi)) : tx.dangNap(game.donVi)}
             </button>
           </div>
         </section>
@@ -274,15 +284,17 @@ export function SanhVan({ game, nn, bo, muc, loi, canh, phien, onBatDau }: {
 
 /** Dòng nhỏ: sổ nhớ đang đi theo tài khoản hay chỉ trên máy. */
 export function SoNhoDongBo() {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const { isAuthenticated } = useLangUser();
   return isAuthenticated
-    ? <span>— <b>đồng bộ tài khoản</b> (web · app desktop · app iOS)</span>
-    : <span>— đang lưu trên máy này; <Link href="/login" className={s.lienKet}>đăng nhập</Link> để gộp vào tài khoản</span>;
+    ? <span>{lg === 'en' ? '' : '— '}<b>{tx.dongBo}</b>{' '}{tx.dongBoMo}</span>
+    : <span>{tx.luuMay}{lg === 'en' ? '' : ' '}<Link href="/login" className={s.lienKet}>{tx.dangNhap}</Link>{' '}{tx.gopTaiKhoan}</span>;
 }
 
 // ─── Màn kết ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGame; kq: KetQuaVan; code: string; onChoiLai: () => void; onVeSanh: () => void }) {
+  const tx = CHU[useTranslation().locale];
   const { isAuthenticated } = useLangUser();
   const [tt, setTt] = useState<{ kyLucMoi: boolean; xu: number; tongXu: number; chuoi: number } | null>(null);
   const [gui, setGui] = useState<KqGuiDiem | null | 'dang' | 'khach'>('dang');
@@ -321,36 +333,36 @@ export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGam
     <div className={s.ket} style={{ ['--c1' as string]: game.mau[0], ['--c2' as string]: game.mau[1] }}>
       {xeChay && <XeMayChayNgang onXong={() => setXeChay(false)} />}
       <div className={s.ketDau}>
-        <Gau tamTrang={sao >= 3 ? 'thang' : sao === 2 ? 'vui' : sao === 1 ? 'cho' : 'buon'} size={128} skin={skinTheoNgonNgu(kq.nn)} nhan={sao >= 2 ? 'Gấu CT ăn mừng' : sao === 1 ? 'Gấu CT' : 'Gấu CT hơi buồn'} />
+        <Gau tamTrang={sao >= 3 ? 'thang' : sao === 2 ? 'vui' : sao === 1 ? 'cho' : 'buon'} size={128} skin={skinTheoNgonNgu(kq.nn)} nhan={sao >= 2 ? tx.gauMung : sao === 1 ? tx.gauCt : tx.gauBuon} />
         <div>
-          <div className={s.kicker}>{kq.ly ?? 'Xong ván'} · {game.ten}</div>
-          <div className={s.ketDiem}>{kq.diem}<small> điểm</small></div>
-          <div className={s.sao} aria-label={`${sao} trên 3 sao`}>{[1, 2, 3].map((i) => <span key={i} className={i <= sao ? s.saoBat : ''} style={{ animationDelay: `${i * 0.18}s` }}>★</span>)}</div>
-          {tt?.kyLucMoi && kq.diem > 0 && <div className={s.kyLucMoi}>🏆 Kỷ lục mới!</div>}
+          <div className={s.kicker}>{kq.ly ?? tx.xongVan} · {game.ten}</div>
+          <div className={s.ketDiem}>{kq.diem}<small>{' '}{tx.diemSau}</small></div>
+          <div className={s.sao} aria-label={tx.saoTren(sao)}>{[1, 2, 3].map((i) => <span key={i} className={i <= sao ? s.saoBat : ''} style={{ animationDelay: `${i * 0.18}s` }}>★</span>)}</div>
+          {tt?.kyLucMoi && kq.diem > 0 && <div className={s.kyLucMoi}>{tx.kyLucMoi}</div>}
           {(tuyetDoi || chuoi7) && (
             <div className={s.ketHuyHieu}>
-              {tuyetDoi && <span title="Không sai câu nào"><HuyHieuGau loai="diemTuyetDoi" kichThuoc={72} /></span>}
-              {chuoi7 && <span title={`${tt?.chuoi} ngày liên tiếp`}><HuyHieuGau loai="chuoi7" kichThuoc={72} /></span>}
+              {tuyetDoi && <span title={tx.khongSai}><HuyHieuGau loai="diemTuyetDoi" kichThuoc={72} /></span>}
+              {chuoi7 && <span title={tx.ngayLien(tt?.chuoi ?? 0)}><HuyHieuGau loai="chuoi7" kichThuoc={72} /></span>}
             </div>
           )}
         </div>
       </div>
       <div className={s.ketSo}>
-        <div><b>{kq.dung}</b><small>đúng</small></div>
-        <div><b>{kq.sai}</b><small>sai</small></div>
-        <div><b>{tiLe}%</b><small>chính xác</small></div>
-        <div><b>×{kq.comboMax}</b><small>combo dài nhất</small></div>
-        {kq.cheDo === 'vuot-chang' && kq.chang > 0 && <div><b>{kq.chang}</b><small>chặng qua</small></div>}
-        <div><b>+{tt?.xu ?? 0}</b><small>xu (có {tt?.tongXu ?? 0})</small></div>
-        {!!tt?.chuoi && <div><b>🔥 {tt.chuoi}</b><small>ngày liên tiếp</small></div>}
+        <div><b>{kq.dung}</b><small>{tx.dung}</small></div>
+        <div><b>{kq.sai}</b><small>{tx.sai}</small></div>
+        <div><b>{tiLe}%</b><small>{tx.chinhXac}</small></div>
+        <div><b>×{kq.comboMax}</b><small>{tx.comboDai}</small></div>
+        {kq.cheDo === 'vuot-chang' && kq.chang > 0 && <div><b>{kq.chang}</b><small>{tx.changQua}</small></div>}
+        <div><b>+{tt?.xu ?? 0}</b><small>{tx.xuCo(tt?.tongXu ?? 0)}</small></div>
+        {!!tt?.chuoi && <div><b>🔥 {tt.chuoi}</b><small>{tx.ngayLienTiep}</small></div>}
       </div>
 
       {game.coMayChu && (
         <div className={s.ketMayChu}>
-          {gui === 'dang' ? 'Đang gửi điểm lên bảng xếp hạng…'
-            : gui === 'khach' ? 'Đăng nhập để ghi tên lên bảng xếp hạng tuần (chung với app iOS).'
-              : gui?.daNhan || gui?.trung ? `Đã ghi điểm lên bảng xếp hạng tuần${gui.kyLuc ? ' — kỷ lục mới của bạn trên máy chủ!' : '.'}`
-                : kq.diem > 0 ? 'Chưa gửi được điểm (ngoại tuyến?) — kỷ lục vẫn lưu trên máy.' : 'Ván 0 điểm không lên bảng xếp hạng.'}
+          {gui === 'dang' ? tx.dangGui
+            : gui === 'khach' ? tx.khachBang
+              : gui?.daNhan || gui?.trung ? tx.daGhi(gui.kyLuc ? tx.kyLucMayChu : '.')
+                : kq.diem > 0 ? tx.chuaGui : tx.van0}
           {bang && (
             <ol className={s.bang}>
               {bang.map((d) => <li key={d.nguoi.id}><span>{d.hang}</span><b>{d.nguoi.ten}</b><i>{d.diem}</i></li>)}
@@ -361,7 +373,7 @@ export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGam
 
       {saiGon.length > 0 && (
         <div className={s.onSai}>
-          <h3 className={s.h3}>Ôn lại {saiGon.length} từ vừa sai <span className={s.mo}>— chạm để nghe; ván sau các từ này ra trước</span></h3>
+          <h3 className={s.h3}>{tx.onTuSai(saiGon.length)}{' '}<span className={s.mo}>{tx.onTuSaiMo}</span></h3>
           <div className={s.onSaiLuoi}>
             {saiGon.map((m) => (
               <button key={m.k} type="button" className={s.theTu} onClick={() => noi(m)}>
@@ -377,7 +389,7 @@ export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGam
 
       {cauSai.length > 0 && (
         <div className={s.onSai}>
-          <h3 className={s.h3}>Ôn lại {cauSai.length} câu vừa sai <span className={s.mo}>— chạm để nghe câu đáp đúng; ván sau ra trước</span></h3>
+          <h3 className={s.h3}>{tx.onCauSai(cauSai.length)}{' '}<span className={s.mo}>{tx.onCauSaiMo}</span></h3>
           <div className={s.onSaiCau}>
             {cauSai.map((c) => (
               <button key={c.k} type="button" className={s.theCau} onClick={() => noiChu(c.dapAn)}>
@@ -391,9 +403,9 @@ export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGam
       )}
 
       <div className={s.hangNut} style={{ justifyContent: 'center', marginTop: 22 }}>
-        <button type="button" className={s.nutChinh} onClick={onChoiLai}>↻ Chơi lại</button>
-        <button type="button" className={s.nutPhu} onClick={onVeSanh}>Đổi bộ / chế độ</button>
-        <Link href={`/language/${code}/tro-choi`} className={s.nutPhu}>Trò khác</Link>
+        <button type="button" className={s.nutChinh} onClick={onChoiLai}>{tx.choiLai}</button>
+        <button type="button" className={s.nutPhu} onClick={onVeSanh}>{tx.doiBo}</button>
+        <Link href={`/language/${code}/tro-choi`} className={s.nutPhu}>{tx.troKhac}</Link>
       </div>
     </div>
   );

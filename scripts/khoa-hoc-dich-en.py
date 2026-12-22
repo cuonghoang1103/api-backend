@@ -42,7 +42,17 @@ def che(s):
     n = len(g2)
     return re.sub(r'⟦H(\d+)⟧', lambda m: f'⟦{n + int(m[1])}⟧', c), g2 + giu
 
+SO_CACH = re.compile(r'(?<![\d.,])(?<!\d )\d{1,3}(?: \d{3}){1,2}(?! ?\d|[.,]\d)')  # không ăn dãy mã "200 201 204 …"
+def so_phay(s, vi):
+    """Nguồn viết "10 000" ⇒ "10,000". Chỉ đổi con số có đúng dạng đó trong câu gốc."""
+    for x in sorted(set(SO_CACH.findall(vi)), key=len, reverse=True): s = s.replace(x, x.replace(' ', ','))
+    return s
+
+# "từ số 0": bộ kiểm giữ con số nên mô hình viết "from 0"; tiếng Anh là "from scratch"
+TU_SO_0 = re.compile(r'\bfrom 0(?=[ ,.;:)](?!to \d))')
+
 def soat(vi, en):
+    vi = so_phay(vi, vi)
     loi = [x for x in D.soat(vi, en, [], []) if not x.startswith(('gạch đầu', 'dòng đánh', 'độ dài'))]
     if '|||' in en: loi.append('có dấu |||')
     if vi.count(';') > 2 and vi.count(';') != en.count(';'): loi.append(f"dấu ; {vi.count(';')} → {en.count(';')}")
@@ -97,10 +107,14 @@ def tach(a):
     print(f'{n} câu · tới lô {sl} ở {a.ra}')
 
 def duyet(a):
+    # <lô>/tay.json: { "<mã băm>": "<EN>" } — câu người soát sửa tay, thắng bản máy và không qua bộ kiểm (vd. câu phải trích chữ "Đặng")
+    f = os.path.join(a.ra, 'tay.json'); tay = json.load(open(f)) if os.path.exists(f) else {}
     for f in sorted(glob.glob(a.ra + '/*.lo.json')):
         r = D.tra_loi(f[:-8]); lot = dict(zip(r, D.chu_lot([re.sub(r'⟦\d+⟧', '`x`', x[0]) for x in r.values()])))
         for i, m in enumerate(json.load(open(f)), 1):
             en = re.sub(r'^\[context:[^\n]*\]\n', '', r[i][0]).strip() if i in r else None
+            if en: en = so_phay(en, m['che'])
+            if m['bam'] in tay: m = {**m, 'giu': []}; yield f, i, m, tay[m['bam']], []; continue
             yield f, i, m, en, soat(m['che'], en) + ([f'chữ Việt không dấu: {lot[i][:6]}'] if lot[i] else []) if en else ['chưa có']
 
 def kiem(a):
@@ -113,7 +127,7 @@ def kiem(a):
 def ghep(a):
     os.makedirs(KHO, exist_ok=True); moi = collections.defaultdict(dict); lai = set()
     for f, i, m, en, loi in duyet(a):
-        if en and not loi: moi[m['khoa']][m['bam']] = D.mo(en, m['giu'], [])
+        if en and not loi: moi[m['khoa']][m['bam']] = TU_SO_0.sub('from scratch', D.mo(en, m['giu'], []))
         elif en: lai.add(f)
     for k, x in moi.items():
         f = os.path.join(KHO, k + '.json'); cu = json.load(open(f)) if os.path.exists(f) else {}

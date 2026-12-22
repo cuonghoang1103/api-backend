@@ -1,5 +1,7 @@
 'use client';
 
+import { useMoTaBaiEn } from '@/lib/useMoTaBaiEn';
+import { laBaiCongCu } from '@/lib/boCongCu';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -45,8 +47,8 @@ function formatDuration(seconds: number, en = false): string {
   if (!seconds || seconds < 60) return '';
   const h = Math.floor(seconds / 3600);
   const m = Math.round((seconds % 3600) / 60);
-  if (h > 0) return en ? `${h}h${m ? ` ${m}m` : ''}` : `${h} giờ${m ? ` ${m} phút` : ''}`;
-  return en ? `${m} min` : `${m} phút`;
+  if (h > 0) return en ? `${h}h${m ? ` ${m}m` : ''}` : `${h}\u00a0giờ${m ? ` ${m}\u00a0phút` : ''}`;
+  return en ? `${m}\u00a0min` : `${m}\u00a0phút`;
 }
 
 function formatPrice(price: number, isFree: boolean, en = false): string {
@@ -353,6 +355,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const t = CHU_KHOA[en ? 'en' : 'vi'];
   const c = CHU[en ? 'en' : 'vi'];
   const [course, setCourse] = useState<Course | null>(initialCourse);
+  useMoTaBaiEn(slug, course, setCourse, locale);
   const [reviews, setReviews] = useState<CourseReview[]>([]);
   const [moSoDo, setMoSoDo] = useState(false);
   const [loading, setLoading] = useState(!initialCourse);
@@ -592,8 +595,8 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const sapRaMat = Boolean((course as { comingSoon?: boolean }).comingSoon);
   const khungSRM = course as { soChuongDuKien?: number; soBaiDuKien?: number };
   const isCodeCourse = accessType === 'CODE';
-  const whatYouLearnList = tachGachDauDong(course.whatYouLearn);
-  const requirementsList = tachCauDai(tachGachDauDong(course.requirements));
+  const whatYouLearnList = tachGachDauDong(pickLang(course.whatYouLearn ?? '', locale));
+  const requirementsList = tachCauDai(tachGachDauDong(pickLang(course.requirements ?? '', locale)));
   const isAdminViewer = Boolean((course as any).isAdmin);
   const isAcademy = (course as { academyType?: string }).academyType === 'FPT' || course.semesterId != null;
 
@@ -608,7 +611,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
 
   // ── Số liệu thật — số 0 KHÔNG hiện ("0 phút · 0 học viên" trông như khoá chết).
   const sections = course.sections ?? [];
-  const allLessons = sections.flatMap((sec) => sec.lessons ?? []);
+  const allLessons = sections.flatMap((sec) => sec.lessons ?? []).filter((l) => !laBaiCongCu(l)); // bài Bộ công cụ không tính vào số bài, tiến độ
   const firstLesson = baiHocDau(allLessons); // KH-13: bỏ qua bài đề cương
   const bg = course.baoGom ?? null;
   const soChuong = sapRaMat ? (khungSRM.soChuongDuKien ?? sections.length) : sections.length;
@@ -905,7 +908,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
               aria-label={en ? 'Course introduction film' : 'Phim giới thiệu khoá học'}
             />
             <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-gray-400">
-              <span>🎬 {en ? `Course film · ${phimKhoa(course.slug)!.phut} min` : `Phim giới thiệu khoá · ${phimKhoa(course.slug)!.phut} phút`}</span>
+              <span>🎬 {en ? `Course film · ${phimKhoa(course.slug)!.phut}\u00a0min` : `Phim giới thiệu khoá · ${phimKhoa(course.slug)!.phut}\u00a0phút`}</span>
               <span>{en ? 'Real measurements · AI-illustrated scenes' : 'Số liệu đo thật · cảnh minh hoạ bằng AI'}</span>
             </figcaption>
           </figure>
@@ -1187,7 +1190,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
             {course.description && (
               <section aria-labelledby="mo-ta" className={`${s.the} rounded-2xl p-5 sm:p-6`}>
                 <h2 id="mo-ta" className="mb-4 font-heading text-xl font-bold text-[var(--k-ink)]">{t.moTa}</h2>
-                <CourseDescription html={course.description} />
+                <CourseDescription html={pickLang(course.description, locale)} />
               </section>
             )}
 

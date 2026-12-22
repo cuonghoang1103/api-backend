@@ -238,7 +238,7 @@
       "dapAn": [
        "liveness",
        "readiness",
-       "Cả hai"
+       "Cả hai cùng lúc"
       ],
       "dung": 1,
       "vi": "Khởi động lại app không chữa được cơ sở dữ liệu. Liveness giết, readiness chỉ tạm ngắt."
@@ -246,21 +246,21 @@
      {
       "hoi": "App nghe `127.0.0.1`, vào container gọi thử vẫn chạy mà probe hỏng. Vì sao?",
       "dapAn": [
-       "Sai mã HTTP",
-       "kubelet gọi vào IP của Pod, không phải localhost trong container",
-       "Thiếu quyền root"
+       "Thiếu quyền root",
+       "Vì probe chỉ chấp nhận cổng 80, cổng nào khác nó cũng bỏ qua hết",
+       "kubelet gọi vào IP của Pod, không phải localhost trong container"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Hãy nghe `0.0.0.0`."
      },
      {
       "hoi": "App cần gần hai phút mới khởi động xong. Dùng gì?",
       "dapAn": [
-       "Tăng `timeoutSeconds`",
        "`startupProbe` với đủ số lần thử",
+       "Đặt `livenessProbe` gọi thật dày",
        "Bỏ mọi probe"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Liveness không chờ readiness. Muốn nó chờ app khởi động thì phải khai startupProbe."
      }
     ]
@@ -500,7 +500,7 @@
       "dapAn": [
        "liveness",
        "readiness",
-       "Both"
+       "Both at once"
       ],
       "dung": 1,
       "vi": "Restarting the app does not cure the database. Liveness kills, readiness only takes it out of rotation."
@@ -508,21 +508,21 @@
      {
       "hoi": "The app listens on `127.0.0.1`. It answers from inside the container, yet the probe fails. Why?",
       "dapAn": [
-       "A wrong HTTP status",
-       "The kubelet calls the Pod's IP, not localhost inside the container",
-       "It needs root"
+       "It needs root",
+       "The probe only accepts port 80 and ignores any other port you declare",
+       "The kubelet calls the Pod's IP, not localhost inside the container"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Listen on `0.0.0.0`."
      },
      {
       "hoi": "The app needs almost two minutes to start. What do you use?",
       "dapAn": [
-       "A higher `timeoutSeconds`",
        "A `startupProbe` with enough attempts",
+       "A `livenessProbe` that runs very often",
        "No probes at all"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Liveness does not wait for readiness. If it must wait for the app to start, declare a startupProbe."
      }
     ]

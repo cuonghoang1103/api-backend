@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { KhungApp } from '@/components/appsite/ui';
+import TheoNgonNgu from '@/components/appsite/TheoNgonNgu';
 import { CTLANGUAGE_SITE } from './site';
+import { CTLANGUAGE_SITE_EN } from './site.en';
 
 /** Trang chủ app CT Language trong mục My Language (17/11/2026) — khung + thanh mục con + chân trang dùng chung. */
 export const metadata: Metadata = {
@@ -18,5 +20,5 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default function CtLanguageAppLayout({ children }: { children: React.ReactNode }) {
-  return <KhungApp site={CTLANGUAGE_SITE}>{children}</KhungApp>;
+  return <TheoNgonNgu vi={<KhungApp site={CTLANGUAGE_SITE}>{children}</KhungApp>} en={<KhungApp site={CTLANGUAGE_SITE_EN}>{children}</KhungApp>} />;
 }

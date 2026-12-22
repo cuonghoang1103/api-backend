@@ -7,7 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useNgonNguDe } from '@/app/exam/useNgonNguDe';
 import { examMockApi, type MockHistory, type MockOverview } from '@/lib/api';
-import { loiCua, phongThiApi, type DeCuaMon, type LoaiDe, type TrangMon } from '@/lib/phongThi/api';
+import { loiCua, phongThiApi, type DeCuaMon, type LoaiDe, type TrangMon, type MonDau } from '@/lib/phongThi/api';
 import { useAuthStore } from '@/store/authStore';
 import ChonCach from './ChonCach';
 import { HopNgayThi, type CuaToi } from './SapThi';
@@ -20,7 +20,8 @@ type The = 'fe' | 'pe' | 'pt' | 'chuong' | 'tien-bo';
 type Cach = 'thi' | 'luyen' | 'cuongmini';
 const nho = new Map<string, TrangMon>();
 
-export default function TrangMotMon({ ma }: { ma: string }) {
+/** `dau`: thông tin bìa máy chủ gửi sẵn, để hình và tên môn có ngay lúc vẽ lần đầu, không chờ danh sách đề. */
+export default function TrangMotMon({ ma, dau }: { ma: string; dau?: MonDau | null }) {
   const sp = useSearchParams();
   const router = useRouter();
   const [L] = useNgonNguDe();
@@ -61,7 +62,7 @@ export default function TrangMotMon({ ma }: { ma: string }) {
   }, [ma, dangNhap]);
   useEffect(() => { try { setVeMon(`/exam${sessionStorage.getItem('pt-ve') ?? ''}`); } catch { /* chế độ riêng tư */ } }, []);
 
-  const mon = d?.mon;
+  const mon: MonDau | undefined = d?.mon ?? dau ?? undefined;
   const the: The = theChon ?? (!mon || mon.fe ? 'fe' : mon.pe ? 'pe' : mon.pt ? 'pt' : 'chuong');
   const loai: LoaiDe | null = the === 'fe' ? 'FE' : the === 'pe' ? 'PE' : the === 'pt' ? 'PT' : null;
   const cungLoai = useMemo(() => (d?.de ?? []).filter((x) => x.loai === loai), [d, loai]);

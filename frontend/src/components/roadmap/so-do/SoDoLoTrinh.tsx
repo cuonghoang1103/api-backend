@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { ArrowLeft, BookOpen, FlaskConical, Hammer, List, ListChecks } from 'lucide-react';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import { gioChu, lienQuan, nguCua, soNhieu } from '@/lib/soDoHoc';
-import { doiHinh, dungSoDoLoTrinh, NGUONG_TONG_QUAN, type BuocVao, type HinhLoTrinh, type LoaiBuocT } from '@/lib/soDoLoTrinh';
+import { dungSoDoLoTrinh, NGUONG_TONG_QUAN, type BuocVao, type LoaiBuocT } from '@/lib/soDoLoTrinh';
 import SoDoHoc, { KhungChoSoDo, lopSoDo as s, type LoaiO, type TheDang } from '@/components/so-do-hoc/SoDoHoc';
 import { demTienDo } from '../roadmapUi';
 import BangBuocV2, { type BuocDangMoV2 } from '../v2/BangBuocV2';
@@ -19,13 +19,13 @@ import type { TrangMotLoTrinhV2Props } from '../v2/TrangMotLoTrinhV2';
 
 const T = {
   vi: {
-    tim: 'Tìm trong lộ trình', ve: 'Tất cả lộ trình', kieuCu: 'Dạng danh sách', gioiThieu: 'Lộ trình này', khoa: 'Học trọn bằng khoá trên web', phu: (n: number) => `phủ ${n} bước`,
-    mo: 'Mở bước này', xong: 'Đánh dấu xong', viTri: (a: number, b: number, g: string) => `Xong ${a} trên ${b} bước${g ? `, còn ${g}` : ''}`, tong: (b: number, g: string) => `${b} bước${g ? `, khoảng ${g}` : ''}`,
+    tim: 'Tìm trong lộ trình', ve: 'Tất cả lộ trình', kieuCu: 'Dạng danh sách', gioiThieu: 'Lộ trình này', khoa: 'Học trọn bằng khoá trên web', phu: (n: number) => `phủ ${n}\u00a0bước`,
+    mo: 'Mở bước này', xong: 'Đánh dấu xong', viTri: (a: number, b: number, g: string) => `Xong ${a} trên ${b}\u00a0bước${g ? `, còn ${g}` : ''}`, tong: (b: number, g: string) => `${b}\u00a0bước${g ? `, khoảng ${g}` : ''}`,
     dangNhap: 'Đăng nhập để lưu tiến độ', dangTai: 'Đang tải lộ trình', loai: { hoc: 'Bước học', 'thuc-hanh': 'Thực hành', 'kiem-tra': 'Kiểm tra', 'du-an': 'Dự án' },
   },
   en: {
-    tim: 'Search this roadmap', ve: 'All roadmaps', kieuCu: 'List view', gioiThieu: 'About this roadmap', khoa: 'Courses here that cover it', phu: (n: number) => `covers ${n} ${soNhieu(n, 'step')}`,
-    mo: 'Open this step', xong: 'Mark as done', viTri: (a: number, b: number, g: string) => `${a} of ${b} ${soNhieu(b, 'step')} done${g ? `, ${g} left` : ''}`, tong: (b: number, g: string) => `${b} ${soNhieu(b, 'step')}${g ? `, about ${g}` : ''}`,
+    tim: 'Search this roadmap', ve: 'All roadmaps', kieuCu: 'List view', gioiThieu: 'About this roadmap', khoa: 'Courses here that cover it', phu: (n: number) => `covers ${n}\u00a0${soNhieu(n, 'step')}`,
+    mo: 'Open this step', xong: 'Mark as done', viTri: (a: number, b: number, g: string) => `${a} of ${b}\u00a0${soNhieu(b, 'step')} done${g ? `, ${g} left` : ''}`, tong: (b: number, g: string) => `${b}\u00a0${soNhieu(b, 'step')}${g ? `, about ${g}` : ''}`,
     dangNhap: 'Sign in to save your progress', dangTai: 'Loading roadmap', loai: { hoc: 'Learn', 'thuc-hanh': 'Practice', 'kiem-tra': 'Check', 'du-an': 'Project' },
   },
 };
@@ -38,13 +38,12 @@ export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done,
   const triggerRef = useRef<HTMLElement | null>(null);
   const [hep, setHep] = useState(false);
 
-  const hinh = (data as { hinh?: Record<string, HinhLoTrinh> } | null)?.hinh;
   const phang = useMemo(() => (data?.stages ?? []).flatMap((st) => st.nodes.map((n) => ({ n, st }))), [data]);
   const viTriId = useMemo(() => new Map(phang.map((x, i) => [x.n.id, i])), [phang]);
   const { xong: soXong, tong } = useMemo(() => demTienDo(phang.map((x) => x.n), done), [phang, done]);
   // Chưa học bước nào ⇒ không đánh dấu "bạn đang ở đây" (0% thì không chặng nào màu tím), chỉ có nút Bắt đầu.
   const dangId = soXong > 0 ? currentId : null;
-  const { chang, canTruoc } = useMemo(() => dungSoDoLoTrinh(data?.stages ?? [], done, dangId, lang, hinh), [data, done, dangId, lang, hinh]);
+  const { chang, canTruoc } = useMemo(() => dungSoDoLoTrinh(data?.stages ?? [], done, dangId, lang), [data, done, dangId, lang]);
   const lq = useMemo(() => lienQuan(activeId, canTruoc, viTriId), [activeId, canTruoc, viTriId]);
   const loai = useMemo(() => Object.fromEntries((Object.keys(ICON) as LoaiBuocT[]).map((k) => [k, { nhan: t.loai[k], icon: ICON[k] }])) as Record<string, LoaiO>, [t]);
 
@@ -77,7 +76,6 @@ export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done,
   const mo = i >= 0 ? phang[i] : undefined;
   const buoc: BuocDangMoV2 | null = mo ? { node: mo.n, stageLabel: mo.st.stageLabel, stageNo: mo.st.stage + 1, stepIndex: i, totalSteps: phang.length } : null;
   const nut = (ds: number[]) => ds.map((x) => phang[viTriId.get(x)!].n);
-  const bia = doiHinh(hinh?._bia, lang);
   const bang = (
     <BangBuocV2
       slug={slug} tenLoTrinh={data.title} active={buoc} lang={lang} oldStrings={chuCu} c={c} done={done} currentId={currentId} isAuthenticated={isAuthenticated}
@@ -102,8 +100,6 @@ export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done,
         )}
         dauTrai={(
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element -- ảnh R2 đã có sẵn bản 800 px */}
-            {bia && <img src={bia.url800 || bia.url} alt={bia.alt} title={bia.chuThich} width={bia.rong} height={bia.cao} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.hidden = true; }} style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 8, marginBottom: 10 }} />}
             <h3>{t.gioiThieu}</h3>{data.description && <p lang={nguCua(data.description, lang)}>{data.description}</p>}
             {!isAuthenticated && <p style={{ marginTop: 8 }}><Link href={`/login?callbackUrl=${encodeURIComponent(`/roadmap/${slug}`)}`}>{t.dangNhap}</Link></p>}
           </>

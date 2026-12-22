@@ -146,29 +146,29 @@
      {
       "hoi": "SCAN trả về mẻ rỗng nhưng con trỏ khác 0. Làm gì?",
       "dapAn": [
-       "Dừng, hết khoá rồi",
        "Gọi tiếp với con trỏ đó",
+       "Dừng, hết khoá rồi",
        "Báo lỗi"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "`MATCH` lọc sau khi đã lấy về, nên mẻ rỗng là chuyện thường."
      },
      {
       "hoi": "Đặt `COUNT` thật lớn cho nhanh. Hỏng ở đâu?",
       "dapAn": [
-       "Không hỏng gì",
-       "Mỗi lời gọi thành một thao tác chặn kéo dài",
-       "Mất khoá"
+       "Mất khoá",
+       "Redis từ chối mọi giá trị `COUNT` lớn hơn một nghìn",
+       "Mỗi lời gọi thành một thao tác chặn kéo dài"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Quá cao thì phá hỏng ý nghĩa của SCAN. Khoảng hữu dụng là 100 tới 1000."
      },
      {
       "hoi": "Cùng một khoá xuất hiện ở hai mẻ. Có phải lỗi không?",
       "dapAn": [
-       "Có",
+       "Chỉ ở bản cũ",
        "Không, SCAN không bảo đảm không trùng",
-       "Chỉ ở bản cũ"
+       "Có, SCAN phải trả mỗi khoá đúng một lần"
       ],
       "dung": 1,
       "vi": "Cần chính xác thì khử trùng lặp bằng một `Set`."
@@ -318,29 +318,29 @@
      {
       "hoi": "SCAN returns an empty batch but the cursor is not 0. What do you do?",
       "dapAn": [
-       "Stop, there are no more keys",
        "Call again with that cursor",
+       "Stop, there are no more keys",
        "Report an error"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "`MATCH` filters after the keys are fetched, so an empty batch is perfectly normal."
      },
      {
       "hoi": "You set a huge `COUNT` to go faster. What goes wrong?",
       "dapAn": [
-       "Nothing",
-       "Every call becomes one long blocking operation",
-       "Keys get lost"
+       "Keys get lost",
+       "Redis refuses any `COUNT` that is larger than a thousand",
+       "Every call becomes one long blocking operation"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Too high a value defeats the purpose of SCAN. The useful range is 100 to 1000."
      },
      {
       "hoi": "The same key shows up in two batches. Is that a bug?",
       "dapAn": [
-       "Yes",
+       "Only in old versions",
        "No, SCAN never promises there are no duplicates",
-       "Only in old versions"
+       "Yes, SCAN must return each key exactly once, by design"
       ],
       "dung": 1,
       "vi": "If you need exact results, remove duplicates with a `Set`."

@@ -386,7 +386,7 @@ const vi = {
   chuoiPhu: (nn: 'en' | 'ja' | 'zh', n: number, daHoc: boolean, kyLuc: boolean) => (n === 0 ? (nn === 'zh' ? 'Hôm nay bắt đầu chuỗi ngày học mới nhé!' : 'Hôm nay mình bắt đầu một chuỗi mới nhé!') : `Bạn đã học ${n} ngày liên tiếp!${daHoc ? '' : ` Học thêm một bài hôm nay là thành ${n + 1} ngày.`}${kyLuc ? ' Kỷ lục mới!' : ''}`),
   tienDoPhu: (nn: 'en' | 'ja' | 'zh', x: number, t: number) => `Bạn đã học xong ${x}/${t} bài (${t ? Math.round((x / t) * 100) : 0}%).`,
   chaoLai: 'Chào mừng quay lại',
-  chuoiNho: (k: number) => `ngày liên tiếp${k > 1 ? ` · kỷ lục ${k}` : ''}`,
+  chuoiNho: (_nn: 'en' | 'ja' | 'zh', k: number) => `ngày liên tiếp${k > 1 ? ` · kỷ lục ${k}` : ''}`,
   kyLuc: 'Kỷ lục',
   tuan14: '14 ngày gần nhất',
   daHocBai: (x: number, t: number) => `Đã học **${x}/${t}** bài`,
@@ -999,7 +999,8 @@ const en: typeof vi = {
   chuoiPhu: (nn, n, daHoc, kyLuc) => (nn === 'en' ? '' : n === 0 ? 'Let’s start a new streak today!' : `You’re on a ${n}-day streak!${daHoc ? '' : ` One more section today makes it ${n + 1}.`}${kyLuc ? ' A new record!' : ''}`),
   tienDoPhu: (nn, x, t) => (nn === 'en' ? '' : `You have finished ${x} of ${t} sections (${t ? Math.round((x / t) * 100) : 0}%).`),
   chaoLai: 'Welcome back',
-  chuoiNho: (k) => `day streak${k > 1 ? ` · best ${k}` : ''}`,
+  /** Khoá tiếng Anh đã có chữ "-day streak" ngay trên nên dòng nhỏ chỉ ghi kỷ lục. */
+  chuoiNho: (nn, k) => [nn === 'en' ? '' : 'day streak', k > 1 ? `best ${k}` : ''].filter(Boolean).join(' · '),
   kyLuc: 'Record',
   tuan14: 'Last 14 days',
   daHocBai: (x, t) => `**${x}/${t}** sections done`,

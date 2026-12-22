@@ -1,3 +1,4 @@
+import { dangXemTiengAnh, ghepSongNguKhoa } from '@/lib/songNguKhoa';
 import axios, { type AxiosError, type AxiosInstance } from 'axios';
 import { lamMoiPhien, xuLyHetPhien } from '@/lib/hetPhien';
 import { baoNhacTuPhanHoi, vaiChoUrl } from './work-vai';
@@ -2174,8 +2175,12 @@ export const coursesApi = {
 
   // `gon`: bản gọn cho TRANG GIỚI THIỆU — bỏ `content` của từng bài (89%
   // payload) vì trang đó chỉ vẽ mục lục. Trang HỌC phải gọi không có cờ này.
-  getBySlug: (slug: string, gon?: boolean) =>
-    api.get(`/courses/${slug}`, gon ? { params: { gon: 1 } } : undefined),
+  // Đang xem tiếng Anh ⇒ xin luôn mô tả EN của từng bài (mặc định không gửi vì làm gói nặng thêm hơn 30%).
+  getBySlug: (slug: string, gon?: boolean, en = dangXemTiengAnh()) =>
+    api.get(`/courses/${slug}`, { params: { ...(gon ? { gon: 1 } : {}), ...(en ? { en: 1 } : {}) } }).then((r) => {
+      if (r.data?.data) r.data.data = ghepSongNguKhoa(r.data.data);
+      return r;
+    }),
 
   getReviews: (courseId: number) =>
     api.get(`/courses/${courseId}/reviews`),
@@ -2191,7 +2196,10 @@ export const coursesApi = {
 
   /** `mau`: nhận thân bài đã tô màu lệnh, log, mã sẵn ở máy chủ (CSDL và mọi nơi khác vẫn là bản gốc). */
   getLesson: (courseId: number, lessonId: number, mau = false) =>
-    api.get(`/courses/${courseId}/lessons/${lessonId}`, mau ? { params: { mau: 1 } } : undefined),
+    api.get(`/courses/${courseId}/lessons/${lessonId}`, mau ? { params: { mau: 1 } } : undefined).then((r) => {
+      if (r.data?.data) r.data.data = ghepSongNguKhoa(r.data.data);
+      return r;
+    }),
 
   getProgress: (courseId: number) =>
     api.get(`/courses/${courseId}/progress`),

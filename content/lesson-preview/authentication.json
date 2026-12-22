@@ -229,21 +229,21 @@
      {
       "hoi": "Đặt khoảng ân hạn mười phút cho chắc. Hỏng ở đâu?",
       "dapAn": [
-       "Tốn RAM",
-       "Token bị trộm đã xoay vẫn dùng được trong mười phút",
-       "Tab B bị đăng xuất"
+       "Access token cũng sống thêm mười phút",
+       "Tab B bị đăng xuất mỗi mười phút dù không ai trộm token",
+       "Token bị trộm đã xoay vẫn dùng được trong mười phút"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Cửa sổ quá dài là dựng lại đúng cái lỗ mình vừa đóng."
      },
      {
       "hoi": "Chạy hai máy chủ sau bộ cân tải. Bộ nhớ ân hạn phải để ở đâu?",
       "dapAn": [
-       "Trong từng tiến trình",
        "Chỗ dùng chung giữa các máy chủ",
-       "Trong trình duyệt"
+       "Trong trình duyệt",
+       "Trong bộ nhớ riêng của từng máy"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Tab A và tab B có thể rơi vào hai máy khác nhau."
      },
      {
@@ -484,21 +484,21 @@
      {
       "hoi": "You set the grace window to ten minutes to be safe. What goes wrong?",
       "dapAn": [
-       "It eats RAM",
-       "A stolen token that was already rotated keeps working for ten minutes",
-       "Tab B gets logged out"
+       "The access token lives ten minutes longer too",
+       "Tab B gets logged out every ten minutes even when nobody stole a token",
+       "A stolen token that was already rotated keeps working for ten minutes"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A long window reopens the very hole you just closed."
      },
      {
       "hoi": "You run two servers behind a load balancer. Where must the grace memory live?",
       "dapAn": [
-       "Inside each process",
        "Somewhere all the servers share",
-       "In the browser"
+       "In the browser",
+       "In the private memory of each server"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Tab A and tab B may land on different machines."
      },
      {

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { HuongDanApp } from '@/components/appsite/trang';
+import TheoNgonNgu from '@/components/appsite/TheoNgonNgu';
 import { CTLANGUAGE_SITE } from '../site';
+import { CTLANGUAGE_SITE_EN } from '../site.en';
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
@@ -10,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <HuongDanApp site={CTLANGUAGE_SITE} />;
+  return <TheoNgonNgu vi={<HuongDanApp site={CTLANGUAGE_SITE} />} en={<HuongDanApp site={CTLANGUAGE_SITE_EN} />} />;
 }

@@ -32,6 +32,7 @@ import { chamPhatAm, type KetQuaPhatAm } from './phatAm.service.js';
 import { synthesizeCuongMini } from '../makerlab/tts.js';
 import { logger } from '../../utils/logger.js';
 import { boSungTheNN } from './theNgoaiNgu.js';
+import { docGiaoDien, theoGiaoDienNoi } from './giaoDienEn.js';
 import { quyenEl, moLuongEl, ghiDungEl } from '../giong/elevenlabs.js';
 
 const GIONG_GIA_SU = 'en-GB-AdaMultilingualNeural';
@@ -841,7 +842,7 @@ const heThongHoi = (nn: NgonNgu) => [
   'Chỉ trả về lời nói, không gì khác.',
 ].join('\n');
 
-export async function hoiGiaSu(userId: number, b: { cauHoi?: unknown; mau?: unknown; chuDe?: unknown; giong?: unknown; ngonNgu?: unknown }) {
+export async function hoiGiaSu(userId: number, b: { cauHoi?: unknown; mau?: unknown; chuDe?: unknown; giong?: unknown; ngonNgu?: unknown; giaoDien?: unknown }) {
   const nn = docNgonNgu(b.ngonNgu);
   if (!isAiAvailable()) return { lyDo: 'ai_unavailable' as const };
   if (!demLuot(userId)) return { lyDo: 'het_luot_ngay' as const };
@@ -853,7 +854,7 @@ export async function hoiGiaSu(userId: number, b: { cauHoi?: unknown; mau?: unkn
   // import động: troChuyenLuong.service nhập ngược file này (docGiaSuTheoGiong).
   const { traLoiNhanhLanguage } = await import('./troChuyen/troChuyenLuong.service.js');
   const kq = await traLoiNhanhLanguage({
-    userId, maxTokens: 300, system: heThongHoi(nn),
+    userId, maxTokens: 300, system: theoGiaoDienNoi(heThongHoi(nn), docGiaoDien(b.giaoDien), nn, false),
     content: `${chuDe ? `Đang học: ${chuDe}\n` : ''}${mau ? `Câu mẫu đang luyện: "${mau}"\n` : ''}Người học hỏi: "${cauHoi}"`,
   });
   const noi = boSungTheNN((kq.text ?? '').replace(/```[a-z]*|```/g, '').trim(), nn);

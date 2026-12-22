@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import TieuDeTab from './TieuDeTab';
 
 /**
  * Archivo của phòng đĩa than: biển hiệu, tiêu đề của con phố và áo tiếng Anh ở mọi trang luyện (components/language/ao). Không nạp
@@ -19,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function LanguageLayout({ children }: { children: React.ReactNode }) {
-  return <div className={archivo.variable}>{children}</div>;
+  return <div className={archivo.variable}><TieuDeTab />{children}</div>;
 }

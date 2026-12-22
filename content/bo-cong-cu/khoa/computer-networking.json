@@ -1,0 +1,21 @@
+{
+  "khoa": "computer-networking",
+  "ma": "NWC203c",
+  "ngayKiem": "2026-12-23",
+  "sau": "nwc203c-gioi-thieu",
+  "congCu": [
+    {
+      "id": "wireshark",
+      "muc": "ngay",
+      "soBai": 4
+    },
+    {
+      "id": "packet-tracer",
+      "muc": "ngay",
+      "soBai": 3
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1"
+  ]
+}

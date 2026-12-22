@@ -54,7 +54,7 @@ export default function PhongThi({ luot }: { luot: number }) {
               : <p className={g.mo} role="status">{t('Đang mở phòng thi', 'Opening the room')}</p>}
           </div>
         </div>
-      ) : d.kieu === 'ZIP' ? <PhongZip luot={luot} L={L} duongThoat={d.duongThoat} tieuDe={tieuDe} />
+      ) : d.kieu === 'ZIP' ? <PhongZip luot={luot} L={L} duongThoat={d.duongThoat} tieuDe={tieuDe} tenGon={{ ngan: d.ngan, ky: d.ky }} />
         : d.kieu === 'FE' ? <PhongFe d={d} tieuDe={tieuDe} L={L} />
           : <KhungVietNoi d={d} tieuDe={tieuDe} L={L} />}
     </NgonNguPhong>
@@ -88,7 +88,7 @@ function PhongFe({ d, tieuDe, L }: { d: DuLieuPhong; tieuDe: string; L: 'en' | '
 
   return (
     <>
-      <KhungThi L={L} tieuDe={tieuDe} luot={luot} cau={cau} dau={{ traLoi: d.traLoi ?? {}, co: d.co ?? [], viTri: d.viTri ?? 0 }} duongThoat={d.duongThoat} luu={luu} nop={nop} kiem={kiem} loiNhac={loiNhac} khiMoCau={khiMoCau}
+      <KhungThi L={L} tieuDe={tieuDe} tenGon={{ ngan: d.de?.ngan, ky: d.de?.ky }} luot={luot} cau={cau} dau={{ traLoi: d.traLoi ?? {}, co: d.co ?? [], viTri: d.viTri ?? 0 }} duongThoat={d.duongThoat} luu={luu} nop={nop} kiem={kiem} loiNhac={loiNhac} khiMoCau={khiMoCau}
         nutCau={cungAi ? () => <button type="button" className={g.phu} onClick={() => setMoAi(true)}>{t('Hỏi CuongMini', 'Ask CuongMini')}</button>
           : !dangThi && robotSan ? (_c, i) => <button type="button" className={g.phu} onClick={() => hoiCuongMini(t(`Giảng giúp mình câu ${i + 1}, vì sao đáp án đúng?`, `Explain question ${i + 1}: why is the answer right?`))}>{t('Hỏi CuongMini', 'Ask CuongMini')}</button> : undefined}
         duoiCau={dangThi ? undefined : (c, i, daXem) => (c.id > 0 && (cungAi || daXem) ? <div style={{ marginTop: 22 }}><BaoSai key={`b${c.id}`} cauId={c.id} so={i + 1} tenDe={tieuDe} L={L} /><ExamQuestionComments key={c.id} questionId={c.id} vi={L === 'vi'} /></div> : null)} />

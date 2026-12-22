@@ -1,0 +1,53 @@
+{
+  "khoa": "hsf302-working-with-spring-framework",
+  "ma": "HSF302",
+  "ngayKiem": "2026-12-23",
+  "sau": "hsf302-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 4,
+      "phu": true
+    },
+    {
+      "id": "intellij",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "dbeaver",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "postman",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "mysql",
+      "muc": "toi",
+      "bai": "hsf302-3-1-spring-boot",
+      "soBai": 1
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "hsf302-3-1-spring-boot",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "ghiChu": {
+        "vi": "Để chạy lệnh dựng MySQL trong một hộp riêng. Cài thẳng MySQL lên máy thì không cần Docker.",
+        "en": "Runs MySQL in its own box with one command. If you install MySQL directly, you do not need Docker."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1",
+    "tool-1-1",
+    "tool-4-1"
+  ]
+}

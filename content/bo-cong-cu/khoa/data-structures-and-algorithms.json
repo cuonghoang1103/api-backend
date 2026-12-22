@@ -1,0 +1,43 @@
+{
+  "khoa": "data-structures-and-algorithms",
+  "ma": "CSD201",
+  "ngayKiem": "2026-12-23",
+  "sau": "csd201-big-o",
+  "caiDat": "csd201-cai-dat",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 1
+    },
+    {
+      "id": "eclipse",
+      "muc": "ngay",
+      "soBai": 16
+    },
+    {
+      "id": "intellij",
+      "muc": "nangcao",
+      "bai": "csd201-cai-dat",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Thay Eclipse. IDE Java nào cũng làm được bài của môn.",
+        "en": "Replaces Eclipse. Any Java IDE works for this subject."
+      }
+    },
+    {
+      "id": "netbeans",
+      "muc": "nangcao",
+      "bai": "csd201-cai-dat",
+      "soBai": 3,
+      "ghiChu": {
+        "vi": "Thay Eclipse nếu bạn đã quen NetBeans từ PRO192.",
+        "en": "Replaces Eclipse if you already know NetBeans from PRO192."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1"
+  ]
+}

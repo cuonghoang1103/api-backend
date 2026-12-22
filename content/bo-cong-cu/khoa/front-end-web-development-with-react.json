@@ -1,0 +1,59 @@
+{
+  "khoa": "front-end-web-development-with-react",
+  "ma": "FER202",
+  "ngayKiem": "2026-12-23",
+  "sau": "fer202-0-3-chuan-dau-ra",
+  "caiDat": "fer202-0-4-tai-lieu-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 17
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 3
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "fer202-1-ex3-git",
+      "soBai": 2
+    },
+    {
+      "id": "react-devtools",
+      "muc": "toi",
+      "bai": "fer202-1-3-slot1-slides",
+      "soBai": 4
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "fer202-1-3-slot1-slides",
+      "soBai": 13
+    },
+    {
+      "id": "figma",
+      "muc": "nangcao",
+      "bai": "fer202-moc-1",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Vẽ phác các màn hình chính trước khi viết React.",
+        "en": "Sketches the main screens before you write React."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-8-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

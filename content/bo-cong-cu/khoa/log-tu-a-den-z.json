@@ -1,0 +1,103 @@
+{
+  "khoa": "log-tu-a-den-z",
+  "ngayKiem": "2026-12-23",
+  "sau": "log-0-9-bat-dau-hoc-xong",
+  "caiDat": "log-0-1-moi-truong-lab",
+  "congCu": [
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 10
+    },
+    {
+      "id": "virtualbox",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "log-10-6-java-slf4j-cau-hinh",
+      "soBai": 4
+    },
+    {
+      "id": "grafana",
+      "muc": "toi",
+      "bai": "log-15-2-loki-grafana",
+      "soBai": 21
+    },
+    {
+      "id": "lnav",
+      "muc": "toi",
+      "bai": "log-2-6-cong-cu-khac",
+      "soBai": 2
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "17",
+      "bai": "log-12-3-kiem-toan-db",
+      "soBai": 2
+    },
+    {
+      "id": "nmap",
+      "muc": "toi",
+      "bai": "log-11-4-ufw-iptables",
+      "soBai": 3
+    },
+    {
+      "id": "python",
+      "muc": "toi",
+      "bai": "log-7-5-kernel-dmesg",
+      "soBai": 3
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "log-9-1-console",
+      "soBai": 8
+    },
+    {
+      "id": "excel",
+      "muc": "toi",
+      "bai": "log-2-6-cong-cu-khac",
+      "soBai": 5
+    },
+    {
+      "id": "sql-server",
+      "muc": "nangcao",
+      "bai": "log-12-4-mysql-sqlserver",
+      "soBai": 4,
+      "ghiChu": {
+        "vi": "Đọc ERRORLOG của SQL Server ở dự án .NET, ngân hàng.",
+        "en": "Read the SQL Server ERRORLOG in .NET and banking projects."
+      }
+    },
+    {
+      "id": "ssms",
+      "muc": "nangcao",
+      "bai": "log-12-4-mysql-sqlserver",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Mở SQL Server Logs bằng cửa sổ, gộp cả log Windows.",
+        "en": "Opens SQL Server Logs in a window, together with Windows logs."
+      }
+    },
+    {
+      "id": "wireshark",
+      "muc": "nangcao",
+      "bai": "log-11-5-goi-tin",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Mở tệp gói tin .pcap khi log không đủ để kết luận.",
+        "en": "Opens .pcap packet files when logs are not enough to decide."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-11-1",
+    "tool-15-1",
+    "tool-5-1",
+    "tool-7-1"
+  ]
+}

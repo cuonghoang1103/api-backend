@@ -9,6 +9,7 @@ cuối khoá của trang Chứng nhận dùng lại được nguyên khung. Tài
 <KhungThi
   L="vi"                       // 'vi' | 'en'
   tieuDe="Docker, thi cuối khoá"
+  tenGon={{ ngan: 'Docker', ky: null }}   // thanh trên ở điện thoại, giữ dưới 12 ký tự
   luot={{ id, cheDo: 'thi', batDau, hetHan, gioMayChu }}   // hetHan null = không đồng hồ
   cau={cau}                    // CauPhong[], xem dưới; KHÔNG kèm đáp án
   dau={{ traLoi, co, viTri }}  // bài đã lưu để làm tiếp

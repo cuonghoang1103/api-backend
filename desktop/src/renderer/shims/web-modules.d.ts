@@ -392,6 +392,11 @@ declare module '@/app/*/page' {
 
 /* ⌨️ Từ điển lệnh (30/11/2026): trang web là server component async (SSR) ⇒ app nạp thẳng thành phần client; không có
    props thì nó tự gọi API theo useParams (dinhTuyenWeb). */
+declare module '@/components/bo-cong-cu/TrangBoCongCu' {
+  import type { ComponentType } from 'react';
+  const TrangBoCongCu: ComponentType;
+  export default TrangBoCongCu;
+}
 declare module '@/components/tu-dien-lenh/TrangTuDien' {
   import type { ComponentType } from 'react';
   const TrangTuDien: ComponentType;

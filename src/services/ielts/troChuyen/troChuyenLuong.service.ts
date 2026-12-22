@@ -30,6 +30,7 @@ import { dauNgayVn } from '../../agent/anthropicChinhHang/hanMuc.js';
 import { docGiaSuTheoGiong, docGiong, type GiongGoi } from '../goiGiaSu.service.js';
 import { azureNgoai } from '../docTo.service.js';
 import { boSungTheNN } from '../theNgoaiNgu.js';
+import { docGiaoDien, theoGiaoDien, theoGiaoDienNoi } from '../giaoDienEn.js';
 import { cauMoDau, docNN, timChuDe, type ChuDe, type NgonNguTC } from './chuDe.js';
 import {
   BoCatCau, chonDuong, docCaiDat, docMeta, dungPrompt, loiNoiSach, sachLichSu, thanhTinNhan,
@@ -155,6 +156,8 @@ export interface VaoLuot {
   chuDeId?: unknown;
   tenBai?: unknown;
   giong?: unknown;
+  /** 'en' = web đang ở giao diện tiếng Anh (giaoDienEn.ts). */
+  giaoDien?: unknown;
   /** Giọng phần NGOẠI NGỮ (mã `GIONG` của docTo: us-nam, uk-nu, ja-nam…) — app CT Language gửi theo giọng người học chọn. */
   giongNgoai?: unknown;
   lichSu?: unknown;
@@ -264,7 +267,7 @@ export async function chayLuot(userId: number, v: VaoLuot, gui: (e: SuKienTC) =>
   if (signal?.aborted) return;
 
   // 2) Model chảy chữ → cắt câu → TTS từng câu.
-  const system = dungPrompt(nn, chuDe);
+  const system = theoGiaoDienNoi(dungPrompt(nn, chuDe), docGiaoDien(v.giaoDien), nn, true);
   const messages = thanhTinNhan(lichSu, nghe);
   const bo = new BoCatCau();
   let full = '';
@@ -464,7 +467,7 @@ export async function goiChamNoi(userId: number, system: string, user: string): 
   return raw;
 }
 
-export async function chamBuoi(userId: number, b: { ngonNgu?: unknown; chuDeId?: unknown; tenBai?: unknown; luot?: unknown }): Promise<KetQuaCham | { lyDo: string }> {
+export async function chamBuoi(userId: number, b: { ngonNgu?: unknown; chuDeId?: unknown; tenBai?: unknown; luot?: unknown; giaoDien?: unknown }): Promise<KetQuaCham | { lyDo: string }> {
   const nn = docNN(b.ngonNgu);
   const chuDe = timChuDe(nn, b.chuDeId, String(b.tenBai ?? ''));
   const luot = sachLichSu(b.luot, 30);
@@ -480,7 +483,7 @@ export async function chamBuoi(userId: number, b: { ngonNgu?: unknown; chuDeId?:
     'Trả về DUY NHẤT một JSON: {"tieuChi":[{"ma":"FC|LR|GRA hoặc troi_chay|tu_vung|ngu_phap","ten":"tên tiếng Việt","diem":số,"nhanXet":"1 câu tiếng Việt cụ thể, trích ví dụ"}],"nhanXet":"2 câu tổng quát tiếng Việt","goiY":["3 việc cụ thể để lên điểm"]}',
   ].join('\n');
   const user = luot.map((t) => `${t.ai ? 'Giám khảo' : 'Người học'}: ${t.text.replace(/\[\/?en\]/gi, '')}`).join('\n');
-  const raw = await goiChamNoi(userId, system, user);
+  const raw = await goiChamNoi(userId, theoGiaoDien(system, docGiaoDien(b.giaoDien)), user);
   const kq = docKetQuaCham(raw, nn);
   return kq ? { ...kq, mau, doTinCay: doTinCayMau(mau) } : { lyDo: 'loi_ai' };
 }

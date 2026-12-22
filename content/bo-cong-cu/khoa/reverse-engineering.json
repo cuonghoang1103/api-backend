@@ -1,0 +1,34 @@
+{
+  "khoa": "reverse-engineering",
+  "ngayKiem": "2026-12-23",
+  "sau": "rev-0-9-bat-dau-hoc-xong",
+  "caiDat": "rev-0-1-lab",
+  "congCu": [
+    {
+      "id": "virtualbox",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "ghidra",
+      "muc": "ngay",
+      "soBai": 9
+    },
+    {
+      "id": "gcc",
+      "muc": "ngay",
+      "soBai": 13
+    },
+    {
+      "id": "wireshark",
+      "muc": "toi",
+      "bai": "rev-8-3-dong",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1",
+    "tool-16-1",
+    "tool-15-1"
+  ]
+}

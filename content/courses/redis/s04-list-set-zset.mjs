@@ -720,7 +720,7 @@ redis-cli SINTER tag:redis tag:docker</code></pre>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Sets against the other structures, with RAM measured from Node.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Sets against the other structures, with RAM measured from Node.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -728,7 +728,7 @@ redis-cli SINTER tag:redis tag:docker</code></pre>
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Set so với các cấu trúc khác, có đo RAM từ Node.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Set so với các cấu trúc khác, có đo RAM từ Node.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>
@@ -1697,7 +1697,7 @@ zset
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Lists, sets and sorted sets with RAM measured from Node — the choice from this lesson, on a memory bill.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Lists, sets and sorted sets with RAM measured from Node — the choice from this lesson, on a memory bill.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -1705,7 +1705,7 @@ zset
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">List, set và sorted set có đo RAM từ Node — lựa chọn của bài này, hiện ra trên hoá đơn bộ nhớ.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">List, set và sorted set có đo RAM từ Node — lựa chọn của bài này, hiện ra trên hoá đơn bộ nhớ.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>

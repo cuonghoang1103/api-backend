@@ -10,6 +10,7 @@
  */
 import { prisma } from '../../config/database.js';
 import { config } from '../../config/env.js';
+import { BAI_TINH_TIEN_DO } from '../course/baiKhongTinh.js';
 import { dauTuanVN, ngayVN, danhGiaMon, chuoiNgay, veBaoCao, deXuat, type MonTienDo, type TongHop, type Diem, type CodeLabTongHop } from './tienDo.js';
 
 const WEB = () => (config.frontendUrl || 'https://cuongthai.com').replace(/\/+$/, '');
@@ -106,8 +107,8 @@ export async function tinhTienDo(userId: number, bayGio = new Date()): Promise<T
   }
   const khoaIds = [...theoKhoa.keys()];
   const [tongBai, daXong] = await Promise.all([
-    khoaIds.length ? prisma.lesson.groupBy({ by: ['sectionId'], where: { section: { courseId: { in: khoaIds } } }, _count: { _all: true } }) : Promise.resolve([]),
-    khoaIds.length ? prisma.lessonProgress.findMany({ where: { enrollment: { userId, courseId: { in: khoaIds } }, isCompleted: true }, select: { enrollment: { select: { courseId: true } } } }) : Promise.resolve([]),
+    khoaIds.length ? prisma.lesson.groupBy({ by: ['sectionId'], where: { section: { courseId: { in: khoaIds } }, ...BAI_TINH_TIEN_DO }, _count: { _all: true } }) : Promise.resolve([]),
+    khoaIds.length ? prisma.lessonProgress.findMany({ where: { enrollment: { userId, courseId: { in: khoaIds } }, isCompleted: true, lesson: BAI_TINH_TIEN_DO }, select: { enrollment: { select: { courseId: true } } } }) : Promise.resolve([]),
   ]);
   const secKhoa = khoaIds.length ? await prisma.courseSection.findMany({ where: { courseId: { in: khoaIds } }, select: { id: true, courseId: true } }) : [];
   const khoaCuaSec = new Map(secKhoa.map((s) => [s.id, s.courseId]));

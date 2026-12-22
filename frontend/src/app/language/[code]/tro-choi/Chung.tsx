@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useTieng } from '@/app/language/chu/chung';
 import { play, setDefaultVoice, stopAudio } from '@/components/sach-hoc/audio';
 import type { Voice } from '@/components/sach-hoc/types';
 import { useLangUser } from '@/components/language/primitives';
@@ -322,6 +323,7 @@ export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGam
   const tong = kq.dung + kq.sai;
   const tiLe = tong ? Math.round((kq.dung / tong) * 100) : 0;
   const sao = tiLe >= 90 && kq.dung >= 8 ? 3 : tiLe >= 70 && kq.dung >= 5 ? 2 : kq.dung >= 1 ? 1 : 0;
+  const nnGiaoDien = useTieng();
   const tuyetDoi = kq.sai === 0 && kq.dung >= 8;
   const chuoi7 = (tt?.chuoi ?? 0) >= 7;
   // Kỷ lục mới ⇒ gấu phóng xe máy ngang màn hình một lượt.
@@ -341,8 +343,8 @@ export function KetThuc({ game, kq, code, onChoiLai, onVeSanh }: { game: MoTaGam
           {tt?.kyLucMoi && kq.diem > 0 && <div className={s.kyLucMoi}>{tx.kyLucMoi}</div>}
           {(tuyetDoi || chuoi7) && (
             <div className={s.ketHuyHieu}>
-              {tuyetDoi && <span title={tx.khongSai}><HuyHieuGau loai="diemTuyetDoi" kichThuoc={72} /></span>}
-              {chuoi7 && <span title={tx.ngayLien(tt?.chuoi ?? 0)}><HuyHieuGau loai="chuoi7" kichThuoc={72} /></span>}
+              {tuyetDoi && <span title={tx.khongSai}><HuyHieuGau tieng={nnGiaoDien} loai="diemTuyetDoi" kichThuoc={72} /></span>}
+              {chuoi7 && <span title={tx.ngayLien(tt?.chuoi ?? 0)}><HuyHieuGau tieng={nnGiaoDien} loai="chuoi7" kichThuoc={72} /></span>}
             </div>
           )}
         </div>

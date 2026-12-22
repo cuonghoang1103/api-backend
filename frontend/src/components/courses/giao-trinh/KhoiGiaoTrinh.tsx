@@ -10,6 +10,9 @@ import { demKhop, diemGoi, duongNoi, soDaToi, xepNut } from './buocLogic';
 import type { KhoiBuocRa, KhoiDemRa, KhoiLenhRa, KhoiMoXeRa, KhoiRa, TruongRa } from './kieu';
 import s from './giaoTrinh.module.css';
 
+/** Tên mã dài (BufferedInputStream) xuống dòng ở ranh giới từ, không bẻ giữa chữ. */
+const ngat = (t: string) => t.replace(/([a-z0-9])(?=[A-Z])|([.(\[_])(?=\w)/g, '$&\u200b');
+
 export type Ngon = 'vi' | 'en';
 const CHU = {
   vi: { chay: 'Chạy', chayLai: 'Chạy lại', dung: 'Dừng', tungBuoc: 'Từng bước', lamLai: 'Làm lại', trong: 'Bấm Chạy để kết quả hiện ra ở đây.', chep: 'Chép', daChep: 'Đã chép', chonDong: 'Chọn dòng', lan: 'lần', ketQua: 'Kết quả mô phỏng' },
@@ -83,7 +86,7 @@ function MoPhongBuoc({ k, ngon }: { k: KhoiBuocRa; ngon: Ngon }) {
         </svg>
         {k.nut.slice(0, 4).map((x) => (
           <div key={x.id} className={cn(s.may, s[vt.get(x.id)?.lop ?? ''], ev && st.di && ev.den === x.id && (ev.ketQua === 'duoc' ? s.duoc : ev.ketQua === 'hong' ? s.hong : ''))}>
-            {x.ten}{x.phu && <small>{x.phu}</small>}
+            {ngat(x.ten)}{x.phu && <small>{ngat(x.phu)}</small>}
           </div>
         ))}
         {goi && ev && <div className={cn(s.goi, st.di && s.goiDi)} style={{ left: `${goi.x}%`, top: `${goi.y}%` }} aria-hidden="true">{ev.nhan}</div>}
@@ -163,7 +166,7 @@ function Dem({ k, ngon }: { k: KhoiDemRa; ngon: Ngon }) {
       {k.moTa && <H the="p" h={k.moTa} />}
       <div className={s.o4}>
         {k.nhom.map((x) => (
-          <div key={x.ten}><b>{x.ten}</b>{x.ghiChu && <small>{x.ghiChu}</small>}
+          <div key={x.ten}><b>{ngat(x.ten)}</b>{x.ghiChu && <small>{x.ghiChu}</small>}
             {cham ? <span role="img" aria-label={String(x.so)}>{Array.from({ length: x.so }, (_, i) => <i key={i} />)}</span>
               : <><span className="mau-giatri" style={{ fontWeight: 600 }}>{x.so.toLocaleString(ngon === 'en' ? 'en-GB' : 'vi-VN')}</span>{x.so > 0 && <span className={s.thanh} style={{ width: `${(x.so / lon) * 100}%` }} />}</>}
           </div>

@@ -153,7 +153,7 @@ export default function MucLucVideo({ lessonId, track, layGiay, tua }: {
                     {p.ten}
                   </button>
                   <span className="hidden shrink-0 text-[11px] tabular-nums sm:inline" style={{ color: 'var(--gsb-chu-3)' }}>
-                    {Math.max(1, Math.round((denCua(parts, i, thoiLuong) - p.t) / 60))} phút
+                    {Math.max(1, Math.round((denCua(parts, i, thoiLuong) - p.t) / 60))}{"\u00a0"}phút
                   </span>
                   <button type="button" onClick={() => datMoLoi(moLoiGiang ? null : i)} className="gsb-nut-tron" style={{ height: 26, minWidth: 26 }}
                     aria-expanded={moLoiGiang} title="Xem lời giảng của phần này">

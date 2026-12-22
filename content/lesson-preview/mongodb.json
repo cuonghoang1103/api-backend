@@ -288,29 +288,29 @@
      {
       "hoi": "Explain báo trả về 23 mà đã xét một triệu tài liệu. Kết luận?",
       "dapAn": [
+       "Máy chủ hết RAM",
        "Truy vấn sai cú pháp",
-       "Thiếu index cho trường đang lọc",
-       "Máy chủ hết RAM"
+       "Thiếu index cho trường đang lọc"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "COLLSCAN: máy chủ phải nhìn từng đơn một."
      },
      {
       "hoi": "Dữ liệu tăng mười lần. Truy vấn COLLSCAN đổi thế nào?",
       "dapAn": [
        "Không đổi",
-       "Chậm chừng mười lần",
-       "Nhanh hơn nhờ cache"
+       "Nhanh hơn nhờ cache",
+       "Chậm chừng mười lần"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Cái giá tăng theo cỡ collection."
      },
      {
       "hoi": "Collection mới tạo đã có sẵn index nào?",
       "dapAn": [
-       "Không có",
+       "Mọi trường",
        "`_id_`",
-       "Mọi trường"
+       "Không có"
       ],
       "dung": 1,
       "vi": "MongoDB luôn tự tạo index cho `_id`."
@@ -603,29 +603,29 @@
      {
       "hoi": "Explain says 23 returned and a million documents examined. What do you conclude?",
       "dapAn": [
+       "The server is out of RAM",
        "The query has a syntax error",
-       "The field you filter on has no index",
-       "The server is out of RAM"
+       "The field you filter on has no index"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "COLLSCAN: the server has to look at every order, one by one."
      },
      {
       "hoi": "The data grows tenfold. What happens to a COLLSCAN query?",
       "dapAn": [
        "Nothing changes",
-       "It gets about ten times slower",
-       "It gets faster thanks to the cache"
+       "It gets faster thanks to the cache",
+       "It gets about ten times slower"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The cost grows with the size of the collection."
      },
      {
       "hoi": "Which index does a brand-new collection already have?",
       "dapAn": [
-       "None",
+       "One on every field",
        "`_id_`",
-       "One on every field"
+       "None"
       ],
       "dung": 1,
       "vi": "MongoDB always creates an index on `_id` by itself."
@@ -806,7 +806,7 @@
      {
       "hoi": "Validator `$jsonSchema` có chặn được đơn của khách không tồn tại không?",
       "dapAn": [
-       "Có",
+       "Có, vì nó tra `customerId` trong collection khách",
        "Không, nó chỉ kiểm hình dạng của một tài liệu",
        "Có, nếu bật strict"
       ],
@@ -816,21 +816,21 @@
      {
       "hoi": "Dự án nào hợp với MongoDB hơn?",
       "dapAn": [
-       "Sổ cái tiền phải khớp từng đồng",
        "Danh mục sản phẩm mỗi loại một bộ thuộc tính",
-       "Lịch học nối sinh viên, lớp, phòng, giảng viên"
+       "Lịch học nối sinh viên, lớp, phòng, giảng viên",
+       "Sổ cái ngân hàng, nơi mọi dòng phải khớp nhau từng đồng"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mỗi sản phẩm được đọc trọn một khối, và hình dạng khác nhau là chuyện thường."
      },
      {
       "hoi": "\"Chọn MongoDB để khỏi thiết kế database\" sai ở đâu?",
       "dapAn": [
-       "MongoDB tốn tiền",
-       "Nó cần thiết kế nhiều hơn từ đầu, vì schema đi theo truy vấn",
-       "Không sai"
+       "Không sai",
+       "MongoDB vẫn bắt khai báo đủ mọi trường trước khi chèn dữ liệu",
+       "Nó cần thiết kế nhiều hơn từ đầu, vì schema đi theo truy vấn"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bỏ qua thiết kế thì lỗi `stauts` sẽ lặp lại ở quy mô lớn."
      }
     ]
@@ -1003,7 +1003,7 @@
      {
       "hoi": "Can a `$jsonSchema` validator stop an order from a customer who does not exist?",
       "dapAn": [
-       "Yes",
+       "Yes, it looks up `customerId` in the customers collection",
        "No, it only checks the shape of one document",
        "Yes, with strict turned on"
       ],
@@ -1013,21 +1013,21 @@
      {
       "hoi": "Which project suits MongoDB better?",
       "dapAn": [
-       "A money ledger that must balance to the last coin",
        "A product catalogue where every category has its own attributes",
-       "A timetable linking students, classes, rooms and lecturers"
+       "A timetable linking students, classes, rooms and lecturers",
+       "A bank ledger where every row must balance to the last coin of all"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Each product is read as one block, and different shapes are normal."
      },
      {
       "hoi": "What is wrong with \"pick MongoDB to skip database design\"?",
       "dapAn": [
-       "MongoDB costs money",
-       "It needs more design up front, because the schema follows your queries",
-       "Nothing"
+       "Nothing",
+       "MongoDB still makes you declare every field before you can insert any data",
+       "It needs more design up front, because the schema follows your queries"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Skip the design and the `stauts` mistake comes back at scale."
      }
     ]
@@ -1244,31 +1244,31 @@
      {
       "hoi": "Bỏ `127.0.0.1:` khỏi dòng `ports` thì sao?",
       "dapAn": [
-       "Chạy nhanh hơn",
        "Cơ sở dữ liệu không mật khẩu mở ra cả mạng",
-       "Container không lên"
+       "Container không lên",
+       "Container chỉ nhận kết nối từ các container khác"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mặc định Docker mở trên mọi giao diện. Đó là cách nhiều cơ sở dữ liệu bị xoá sạch."
      },
      {
       "hoi": "`docker compose -p mgo down` xong `up -d` lại. Dữ liệu còn không?",
       "dapAn": [
-       "Mất",
-       "Còn, vì nằm trong volume có tên",
-       "Còn một nửa"
+       "Còn một nửa",
+       "Mất, vì `down` xoá luôn cả volume",
+       "Còn, vì nằm trong volume có tên"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Chỉ `down -v` mới xoá volume."
      },
      {
       "hoi": "Một máy thôi, sao vẫn chạy replica set?",
       "dapAn": [
        "Cho nhanh",
-       "Vì transaction và change stream cần nó",
-       "Vì Docker bắt buộc"
+       "Vì Docker bắt buộc",
+       "Vì transaction và change stream cần nó"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Bật từ đầu thì lab không phải dựng lại khi tới các chương đó."
      }
     ]
@@ -1482,31 +1482,31 @@
      {
       "hoi": "What if you drop `127.0.0.1:` from the `ports` line?",
       "dapAn": [
-       "It runs faster",
        "A database with no password is open to the whole network",
-       "The container will not start"
+       "The container will not start",
+       "Only the other containers can still connect to the database"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "By default Docker publishes on every interface. That is how many databases got wiped."
      },
      {
       "hoi": "You run `docker compose -p mgo down`, then `up -d` again. Is the data still there?",
       "dapAn": [
-       "Gone",
-       "Yes, it lives in a named volume",
-       "Half of it"
+       "Half of it",
+       "No, `down` removes the volume as well",
+       "Yes, it lives in a named volume"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Only `down -v` removes the volume."
      },
      {
       "hoi": "Why run a replica set with a single machine?",
       "dapAn": [
        "For speed",
-       "Transactions and change streams need it",
-       "Docker requires it"
+       "Docker requires it",
+       "Transactions and change streams need it"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Turn it on now and you never rebuild the lab for those chapters."
      }
     ]
@@ -1689,31 +1689,31 @@
      {
       "hoi": "Gõ nhầm `db.oders.insertOne(…)`. Chuyện gì xảy ra?",
       "dapAn": [
-       "Báo lỗi không có collection",
        "Lặng lẽ tạo collection thứ hai tên oders",
+       "Báo lỗi không có collection",
        "Tự sửa thành orders"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lần ghi đầu tiên tạo ra collection. Tiện, và cũng nguy hiểm."
      },
      {
       "hoi": "Lấy số điện thoại làm `_id` có nên không?",
       "dapAn": [
-       "Nên, vì không trùng",
-       "Không, `_id` không sửa được mà người ta đổi số",
-       "Nên, vì ngắn"
+       "Nên, vì số điện thoại của mỗi người là duy nhất",
+       "Nên, vì ngắn",
+       "Không, `_id` không sửa được mà người ta đổi số"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Muốn \"đổi\" thì phải chèn bản sao với id mới rồi xoá bản cũ."
      },
      {
       "hoi": "Đường link hoá đơn chứa ObjectId. Có coi đó là bí mật được không?",
       "dapAn": [
-       "Được, nó dài 12 byte",
        "Không, nó lộ thời điểm tạo và các id gần nhau rất giống nhau",
-       "Được nếu dùng HTTPS"
+       "Được nếu dùng HTTPS",
+       "Được, vì 12 byte ngẫu nhiên thì không ai đoán ra nổi trong đời"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Vẫn phải kiểm người xem có quyền hay không."
      }
     ]
@@ -1893,31 +1893,31 @@
      {
       "hoi": "You mistype `db.oders.insertOne(…)`. What happens?",
       "dapAn": [
-       "An error: no such collection",
        "A second collection called oders quietly appears",
+       "An error: no such collection",
        "It is corrected to orders"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The first write creates a collection. Handy, and risky."
      },
      {
       "hoi": "Is a phone number a good `_id`?",
       "dapAn": [
-       "Yes, it is unique",
-       "No, `_id` cannot be changed and people change numbers",
-       "Yes, it is short"
+       "Yes, since a phone number is always unique to one person",
+       "Yes, it is short",
+       "No, `_id` cannot be changed and people change numbers"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "To \"change\" it you insert a copy with a new id and delete the old one."
      },
      {
       "hoi": "An invoice link contains an ObjectId. Can you treat it as a secret?",
       "dapAn": [
-       "Yes, it is 12 bytes long",
        "No, it reveals its creation time and nearby ids look alike",
-       "Yes, over HTTPS"
+       "Yes, over HTTPS",
+       "Yes, nobody could ever guess 12 fully random bytes"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "You still have to check that the viewer has permission."
      }
     ]
@@ -2060,31 +2060,31 @@
      {
       "hoi": "Giá sản phẩm nên lưu kiểu gì?",
       "dapAn": [
-       "double",
        "Decimal128",
-       "chuỗi"
+       "chuỗi",
+       "double"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Double lệch khi cộng dồn, còn chuỗi thì không so lớn bé được."
      },
      {
       "hoi": "`{ s: { $gt: 3 } }` trên trường chứa '5' trả về gì?",
       "dapAn": [
+       "Báo lỗi kiểu",
        "Tài liệu đó",
-       "Rỗng, không báo lỗi",
-       "Báo lỗi kiểu"
+       "Rỗng, không báo lỗi"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "So bằng số thì chỉ nhìn các giá trị số."
      },
      {
       "hoi": "8 giờ sáng ở Hà Nội được lưu thành mấy giờ?",
       "dapAn": [
-       "08:00 kèm múi giờ",
        "01:00 UTC, không kèm múi giờ",
+       "08:00 kèm múi giờ",
        "Tuỳ máy chủ"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Date chỉ là một thời điểm. Đổi múi giờ là việc của lúc hiển thị và lúc lọc."
      }
     ]
@@ -2224,31 +2224,31 @@
      {
       "hoi": "Which type should a price use?",
       "dapAn": [
-       "double",
        "Decimal128",
-       "string"
+       "string",
+       "double"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Doubles drift as you add, and strings cannot be compared by size."
      },
      {
       "hoi": "What does `{ s: { $gt: 3 } }` return on a field that holds '5'?",
       "dapAn": [
+       "A type error",
        "That document",
-       "Nothing, and no error",
-       "A type error"
+       "Nothing, and no error"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A numeric comparison only looks at numeric values."
      },
      {
       "hoi": "What is stored for 8 a.m. in Hanoi?",
       "dapAn": [
-       "08:00 with a timezone",
        "01:00 UTC, with no timezone",
+       "08:00 with a timezone",
        "It depends on the server"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "A Date is only an instant. Timezones matter when you display or filter."
      }
     ]
@@ -2457,7 +2457,7 @@
      {
       "hoi": "Đơn có `customerId: 'KH9999'` mà khách đó không tồn tại. Validator nói gì?",
       "dapAn": [
-       "Từ chối",
+       "Từ chối, vì khách không tồn tại",
        "Cho qua, vì nó khớp mẫu",
        "Cảnh báo"
       ],
@@ -2468,7 +2468,7 @@
       "hoi": "Khác nhau giữa `warn` và `error`?",
       "dapAn": [
        "`warn` vẫn nhận và ghi log, `error` thì từ chối",
-       "Không khác",
+       "`warn` từ chối rồi gửi email, `error` thì chỉ từ chối",
        "`error` chậm hơn"
       ],
       "dung": 0,
@@ -2477,11 +2477,11 @@
      {
       "hoi": "`moderate` để yên loại tài liệu nào?",
       "dapAn": [
-       "Tài liệu mới chèn",
-       "Tài liệu cũ vốn đã sai luật",
-       "Mọi tài liệu"
+       "Tài liệu mới chèn mà thiếu trường",
+       "Mọi tài liệu",
+       "Tài liệu cũ vốn đã sai luật"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Nhờ vậy dữ liệu cũ vẫn sửa được trong lúc bạn dọn dần."
      }
     ]
@@ -2687,7 +2687,7 @@
      {
       "hoi": "An order has `customerId: 'KH9999'` but no such customer exists. What does the validator say?",
       "dapAn": [
-       "Rejected",
+       "Rejected, there is no such customer",
        "Accepted, it matches the pattern",
        "A warning"
       ],
@@ -2698,7 +2698,7 @@
       "hoi": "What is the difference between `warn` and `error`?",
       "dapAn": [
        "`warn` accepts and logs, `error` rejects",
-       "None",
+       "`warn` rejects and sends mail, `error` only rejects",
        "`error` is slower"
       ],
       "dung": 0,
@@ -2707,11 +2707,11 @@
      {
       "hoi": "Which documents does `moderate` leave alone?",
       "dapAn": [
-       "Newly inserted ones",
-       "Old ones that already break the rules",
-       "All of them"
+       "New documents with a missing field",
+       "All of them",
+       "Old ones that already break the rules"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "So old data can still be edited while you clean it up."
      }
     ]
@@ -2957,31 +2957,31 @@
      {
       "hoi": "Container mongo ăn hết RAM máy ảo. Kiểm gì trước?",
       "dapAn": [
-       "Có bị rò rỉ bộ nhớ không",
        "Kích thước bộ đệm được phép và giới hạn của container",
+       "Có truy vấn nào bị rò rỉ bộ nhớ và chưa đóng con trỏ không",
        "Phiên bản Docker"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Không đặt giới hạn thì nó tính theo RAM của cả máy."
      },
      {
       "hoi": "Ghi với `j: false` rồi mất điện ngay. Có thể mất gì?",
       "dapAn": [
        "Không mất gì",
-       "Lệnh ghi trong khoảng tới 100 ms cuối",
-       "Cả cơ sở dữ liệu"
+       "Cả cơ sở dữ liệu",
+       "Lệnh ghi trong khoảng tới 100 ms cuối"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Journal được đẩy xuống đĩa theo chu kỳ đó."
      },
      {
       "hoi": "Vì sao `cp -r /data/db` lúc máy chủ đang chạy không phải bản sao lưu?",
       "dapAn": [
-       "Vì thiếu quyền",
        "Vì các tệp được chép ở những thời điểm khác nhau",
+       "Vì lệnh `cp` không đọc được tệp đang có tiến trình mở",
        "Vì tệp bị nén"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Dữ liệu, index và journal không khớp nhau thì không mở lại được."
      }
     ]
@@ -3224,31 +3224,31 @@
      {
       "hoi": "A mongo container eats all the RAM of a VM. What do you check first?",
       "dapAn": [
-       "Whether it leaks memory",
        "The allowed cache size and the container limit",
+       "Whether some query leaks memory or left a cursor open",
        "The Docker version"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Without a limit it calculates from the RAM of the whole machine."
      },
      {
       "hoi": "You write with `j: false` and the power goes. What can you lose?",
       "dapAn": [
        "Nothing",
-       "Writes from up to the last 100 ms",
-       "The whole database"
+       "The whole database",
+       "Writes from up to the last 100 ms"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "That is how often the journal goes to disk."
      },
      {
       "hoi": "Why is `cp -r /data/db` on a running server not a backup?",
       "dapAn": [
-       "Missing permissions",
        "The files are copied at different moments",
+       "`cp` cannot read a file that another process holds open",
        "The files are compressed"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Data, indexes and journal that do not match cannot be opened again."
      }
     ]
@@ -3450,31 +3450,31 @@
      {
       "hoi": "Job nhập dữ liệu có thể chạy lại nhiều lần. Chọn cách nào?",
       "dapAn": [
-       "Mỗi dòng một `_id` tất định, `ordered: false`, coi E11000 là \"đã có\"",
-       "Xoá hết rồi nhập lại",
-       "Để MongoDB tự sinh id"
+       "Xoá sạch collection rồi nhập lại từ đầu mỗi lần chạy, cho chắc chắn",
+       "Để MongoDB tự sinh id",
+       "Mỗi dòng một `_id` tất định, `ordered: false`, coi E11000 là \"đã có\""
       ],
-      "dung": 0,
-      "vi": "Chạy lại bao nhiêu lần cũng ra cùng một kết quả."
+      "dung": 2,
+      "vi": "Chạy lại bao nhiêu lần cũng ra cùng một kết quả, và không lúc nào collection bị trống."
      },
      {
       "hoi": "Index unique trên email có chặn `An@Example.com` khi đã có `an@example.com` không?",
       "dapAn": [
-       "Có",
        "Không, nó so từng byte nên khác hoa thường là khác",
+       "Có, vì email theo chuẩn thì không phân biệt hoa thường",
        "Tuỳ phiên bản"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Chuẩn hoá email về chữ thường trước khi ghi."
      },
      {
       "hoi": "Trong Node.js, vòng lặp chèn cùng một object ba lần. Lần hai ra sao?",
       "dapAn": [
-       "Chèn bình thường",
-       "E11000, vì driver đã ghi `_id` vào chính object đó",
-       "Bị bỏ qua"
+       "Bị bỏ qua",
+       "Chèn bình thường, vì mỗi lần chèn đều có một `_id` mới",
+       "E11000, vì driver đã ghi `_id` vào chính object đó"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Mỗi lần chèn hãy dùng một object mới."
      }
     ]
@@ -3673,31 +3673,31 @@
      {
       "hoi": "An import job may run more than once. What do you choose?",
       "dapAn": [
-       "A deterministic `_id` per row, `ordered: false`, and treat E11000 as \"already there\"",
-       "Delete everything and import again",
-       "Let MongoDB generate the ids"
+       "Drop the whole collection and import everything again on every run, just to be safe",
+       "Let MongoDB generate the ids",
+       "A deterministic `_id` per row, `ordered: false`, and treat E11000 as \"already there\""
       ],
-      "dung": 0,
-      "vi": "However often it runs, the result is the same."
+      "dung": 2,
+      "vi": "However often it runs the result is the same, and the collection is never empty in between."
      },
      {
       "hoi": "Does a unique index stop `An@Example.com` when `an@example.com` exists?",
       "dapAn": [
-       "Yes",
        "No, it compares byte by byte, so case matters",
+       "Yes, since e-mail addresses ignore letter case",
        "It depends on the version"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lower-case the email before you write it."
      },
      {
       "hoi": "In Node.js a loop inserts the same object three times. What happens the second time?",
       "dapAn": [
-       "It inserts normally",
-       "E11000, because the driver put an `_id` on that very object",
-       "It is skipped"
+       "It is skipped",
+       "It inserts normally, since each insert gets a brand new `_id`",
+       "E11000, because the driver put an `_id` on that very object"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Use a new object for every insert."
      }
     ]
@@ -3898,19 +3898,19 @@
      {
       "hoi": "`{ status: { $ne: 'PAID' } }` có lấy cả đơn không có trường status không?",
       "dapAn": [
-       "Có",
        "Không",
+       "Có",
        "Báo lỗi"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Thiếu trường thì cũng \"không phải PAID\". Job hoàn tiền chạy theo điều kiện này là nguy hiểm."
      },
      {
       "hoi": "`{ phone: null }` khớp những khách nào?",
       "dapAn": [
-       "Chỉ người có phone bằng null",
+       "Không ai",
        "Cả người có null lẫn người không có trường phone",
-       "Không ai"
+       "Chỉ người có trường phone và giá trị bằng null"
       ],
       "dung": 1,
       "vi": "Muốn chỉ lấy null tường minh thì dùng `{ $type: 'null' }`."
@@ -4120,19 +4120,19 @@
      {
       "hoi": "Does `{ status: { $ne: 'PAID' } }` include orders with no status field?",
       "dapAn": [
-       "Yes",
        "No",
+       "Yes",
        "It fails"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "A missing field is also \"not PAID\". A refund job built on this is dangerous."
      },
      {
       "hoi": "Which customers does `{ phone: null }` match?",
       "dapAn": [
-       "Only those whose phone is null",
+       "Nobody",
        "Those with null and those with no phone field",
-       "Nobody"
+       "Only those whose phone field exists and is null"
       ],
       "dung": 1,
       "vi": "For an explicit null only, use `{ $type: 'null' }`."
@@ -4153,7 +4153,7 @@
   "mgo-2-3-mang-long": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Hỏi \"hoá đơn nào có món từ 10 triệu và mua từ 3 chiếc\" mà MongoDB trả về cả hoá đơn có một laptop và ba gói cáp. Nó trả lời đúng câu bạn viết, chỉ là không phải câu bạn định hỏi.",
+    "cauHoi": "Hỏi \"hoá đơn nào có món từ 10 triệu và mua từ 3 chiếc\" mà MongoDB trả về cả hoá đơn có một laptop và ba khoá học giá rẻ. Nó trả lời đúng câu bạn viết, chỉ là không phải câu bạn định hỏi.",
     "moXe": {
      "nhan": "Đọc đơn hàng",
      "tieuDe": "Một đơn lọt lưới",
@@ -4283,31 +4283,31 @@
      {
       "hoi": "Khi nào cần `$elemMatch`?",
       "dapAn": [
-       "Khi có từ hai điều kiện trên cùng một phần tử mảng",
-       "Mỗi khi truy vấn mảng",
-       "Khi mảng rỗng"
+       "Khi mảng rỗng",
+       "Mỗi khi truy vấn một trường nằm trong mảng tài liệu con",
+       "Khi có từ hai điều kiện trên cùng một phần tử mảng"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Một điều kiện thì dấu chấm là đủ."
      },
      {
       "hoi": "Tìm đơn có ít nhất 4 món. Viết thế nào?",
       "dapAn": [
-       "`{ items: { $size: { $gte: 4 } } }`",
        "`{ 'items.3': { $exists: true } }`",
+       "`{ items: { $size: { $gte: 4 } } }`",
        "`{ items: 4 }`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "`$size` chỉ nhận một con số. Phần tử ở chỉ số 3 có tồn tại nghĩa là có ít nhất 4."
      },
      {
       "hoi": "`{ 'variants.size': 'M', 'variants.stock': { $lt: 10 } }` có đúng là áo cỡ M sắp hết không?",
       "dapAn": [
-       "Đúng",
        "Không, có thể cỡ khác mới là cỡ sắp hết",
-       "Chỉ đúng khi có index"
+       "Chỉ đúng khi có index",
+       "Đúng, hai điều kiện luôn xét trên cùng một phần tử"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Truy vấn này trả ba áo, trong khi chỉ một áo thật sự sắp hết cỡ M."
      }
     ]
@@ -4443,31 +4443,31 @@
      {
       "hoi": "When do you need `$elemMatch`?",
       "dapAn": [
-       "When two or more conditions apply to the same array element",
-       "For every query on an array",
-       "When the array is empty"
+       "When the array is empty",
+       "Every time you query a field inside an array of documents",
+       "When two or more conditions apply to the same array element"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "With a single condition, dot notation is enough."
      },
      {
       "hoi": "Find orders with at least 4 items. How?",
       "dapAn": [
-       "`{ items: { $size: { $gte: 4 } } }`",
        "`{ 'items.3': { $exists: true } }`",
+       "`{ items: { $size: { $gte: 4 } } }`",
        "`{ items: 4 }`"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "`$size` only takes a number. If the element at index 3 exists, there are at least 4."
      },
      {
       "hoi": "Does `{ 'variants.size': 'M', 'variants.stock': { $lt: 10 } }` mean size M is running out?",
       "dapAn": [
-       "Yes",
        "No, it may be another size that is running out",
-       "Only with an index"
+       "Only with an index",
+       "Yes, both conditions always look at one element"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "It returns three shirts, but only one is really short of size M."
      }
     ]
@@ -4701,11 +4701,11 @@
      {
       "hoi": "PATCH một sản phẩm trả `matchedCount: 1, modifiedCount: 0`. API nên trả gì?",
       "dapAn": [
-       "404",
-       "Thành công, vì sản phẩm có thật và đã đúng giá trị",
-       "500"
+       "500",
+       "404, vì không có tài liệu nào thật sự được sửa cả đâu",
+       "Thành công, vì sản phẩm có thật và đã đúng giá trị"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "404 là khi `matchedCount` bằng 0."
      },
      {
@@ -4956,11 +4956,11 @@
      {
       "hoi": "A PATCH on a product returns `matchedCount: 1, modifiedCount: 0`. What should the API answer?",
       "dapAn": [
-       "404",
-       "Success: the product exists and already has that value",
-       "500"
+       "500",
+       "404, because no document was actually modified by it all",
+       "Success: the product exists and already has that value"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "404 is for `matchedCount` equal to 0."
      },
      {
@@ -5110,14 +5110,14 @@
          "den": "k",
          "nhan": "ghi 0",
          "ketQua": "duoc",
-         "dong": "{ $inc: { stock: -1 } }"
+         "dong": "$set stock − 1"
         },
         {
          "tu": "b",
          "den": "k",
          "nhan": "ghi 0",
          "ketQua": "hong",
-         "dong": "{ $inc: { stock: -1 } }",
+         "dong": "$set stock − 1",
          "nhanManh": true
         }
        ],
@@ -5158,19 +5158,19 @@
      {
       "hoi": "Vì sao hai worker không bao giờ nhận trùng một việc?",
       "dapAn": [
+       "Vì MongoDB khoá cả collection trong lúc một worker tìm",
        "Vì chúng chạy lệch giờ",
-       "Vì tìm và đánh dấu là một thao tác nguyên tử",
-       "Vì có khoá cả collection"
+       "Vì tìm và đánh dấu là một thao tác nguyên tử"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Worker tới sau thấy việc đó không còn ở trạng thái chờ nữa."
      },
      {
       "hoi": "Xoá mềm thì phải nhớ điều gì ở mọi truy vấn?",
       "dapAn": [
        "Thêm `xoaLuc: null`",
-       "Sắp theo `_id`",
-       "Dùng transaction"
+       "Dùng transaction",
+       "Sắp theo `_id`"
       ],
       "dung": 0,
       "vi": "Quên một chỗ là bình luận đã xoá hiện lại."
@@ -5299,14 +5299,14 @@
          "den": "k",
          "nhan": "write 0",
          "ketQua": "duoc",
-         "dong": "{ $inc: { stock: -1 } }"
+         "dong": "$set stock − 1"
         },
         {
          "tu": "b",
          "den": "k",
          "nhan": "write 0",
          "ketQua": "hong",
-         "dong": "{ $inc: { stock: -1 } }",
+         "dong": "$set stock − 1",
          "nhanManh": true
         }
        ],
@@ -5347,19 +5347,19 @@
      {
       "hoi": "Why do two workers never get the same job?",
       "dapAn": [
+       "MongoDB locks the whole collection while a worker looks",
        "They run at different times",
-       "Finding and marking are a single atomic operation",
-       "The whole collection is locked"
+       "Finding and marking are a single atomic operation"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The later worker finds the job is no longer waiting."
      },
      {
       "hoi": "With soft delete, what must every query remember?",
       "dapAn": [
        "To add `xoaLuc: null` (`xoaLuc` is the deletion time)",
-       "To sort by `_id`",
-       "To use a transaction"
+       "To use a transaction",
+       "To sort by `_id`"
       ],
       "dung": 0,
       "vi": "Forget it once and deleted comments come back."
@@ -5570,9 +5570,9 @@
      {
       "hoi": "Sắp theo `luc` mà nhiều bình luận trùng thời điểm. Trang 2 có thể bị gì?",
       "dapAn": [
-       "Không sao",
+       "Báo lỗi",
        "Một bình luận hiện hai lần hoặc biến mất",
-       "Báo lỗi"
+       "Không sao, `_id` luôn tự được dùng để phân định"
       ],
       "dung": 1,
       "vi": "Thêm `_id` làm tiêu chí phá hoà thì thứ tự mới xác định."
@@ -5580,18 +5580,18 @@
      {
       "hoi": "Muốn tên người Việt sắp đúng bảng chữ cái?",
       "dapAn": [
-       "`.collation({ locale: 'vi' })`",
        "Sắp trong app sau khi phân trang",
+       "`.collation({ locale: 'vi' })`",
        "Lưu tên không dấu rồi sắp"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Sắp sau khi phân trang thì mỗi trang đúng nhưng cả danh sách sai."
      },
      {
       "hoi": "Phân trang keyset đánh đổi điều gì?",
       "dapAn": [
        "Không nhảy thẳng tới một số trang bất kỳ được",
-       "Chậm hơn skip",
+       "Chậm hơn `skip` khi người dùng xem các trang sau",
        "Không sắp xếp được"
       ],
       "dung": 0,
@@ -5795,9 +5795,9 @@
      {
       "hoi": "You sort by `luc` (the time) and many comments share it. What can go wrong on page 2?",
       "dapAn": [
-       "Nothing",
+       "An error",
        "A comment shows twice or disappears",
-       "An error"
+       "Nothing, `_id` always breaks the tie for you"
       ],
       "dung": 1,
       "vi": "Add `_id` as a tie-breaker and the order is fixed."
@@ -5805,24 +5805,4801 @@
      {
       "hoi": "How do you sort Vietnamese names correctly?",
       "dapAn": [
-       "`.collation({ locale: 'vi' })`",
        "Sort in the app after paging",
+       "`.collation({ locale: 'vi' })`",
        "Store names without accents and sort those"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Sort after paging and each page is right while the list as a whole is wrong."
      },
      {
       "hoi": "What do you give up with keyset paging?",
       "dapAn": [
        "You cannot jump straight to any page number",
-       "It is slower than skip",
+       "It gets slower than `skip` on the later pages",
        "You cannot sort"
       ],
       "dung": 0,
       "vi": "In return, every page is as fast as the first."
      }
     ]
+   }
+  },
+  "mgo-3-1-nhung-hay-tham-chieu": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Giá laptop vừa tăng 20%. Nếu hoá đơn cũ tra giá từ bảng sản phẩm, 91 đơn đã bán hôm trước bỗng đổi số tiền. Nhúng hay tham chiếu là chuyện của câu hỏi đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Giá hôm nay và giá lúc mua",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Sản phẩm",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "_id"
+          },
+          {
+           "v": "",
+           "t": ": 'SP002',\nprice: Decimal128("
+          },
+          {
+           "v": "xa",
+           "t": "'22809600.0'"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'22809600.0'",
+           "nghia": "Giá hôm nay, sau khi tăng."
+          }
+         ]
+        },
+        {
+         "ten": "Trong đơn 1",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "productId"
+          },
+          {
+           "v": "",
+           "t": ": 'SP002',\nprice: Decimal128("
+          },
+          {
+           "v": "ok",
+           "t": "'19008000'"
+          },
+          {
+           "v": "",
+           "t": "),\nqty: 1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'19008000'",
+           "nghia": "Giá khách đã trả, chép vào đơn lúc mua. Không được đổi theo."
+          },
+          {
+           "v": "ca",
+           "t": "productId",
+           "nghia": "Vẫn giữ id để mở lại trang sản phẩm."
+          }
+         ]
+        },
+        {
+         "ten": "Nếu chỉ tham chiếu",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ { _id: null, "
+          },
+          {
+           "v": "ca",
+           "t": "soDon"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "91"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "lech"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "91"
+          },
+          {
+           "v": "",
+           "t": " } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "soDon",
+           "nghia": "Số đơn có sản phẩm này."
+          },
+          {
+           "v": "ca",
+           "t": "lech",
+           "nghia": "Số đơn hiện tổng tiền khác với số đã thu."
+          },
+          {
+           "v": "xa",
+           "t": "91",
+           "nghia": "Tất cả."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Dựng 2.000 trang đơn hàng",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Tổng thời gian, mili giây",
+       "moTa": "Mỗi trang cần đơn hàng và tên khách.",
+       "nhom": [
+        {
+         "ten": "2 truy vấn/trang",
+         "ghiChu": "4.000 lượt gọi",
+         "so": 2182
+        },
+        {
+         "ten": "$lookup",
+         "ghiChu": "ghép trên máy chủ",
+         "so": 1775
+        },
+        {
+         "ten": "nhúng sẵn",
+         "ghiChu": "có sẵn trong đơn",
+         "so": 751
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Email khách hay đổi. Nhúng vào mọi đơn hàng thì sao?",
+      "dapAn": [
+       "Tốt, đọc nhanh và không mất gì",
+       "Mỗi lần đổi phải sửa hàng loạt đơn, và có thể sót",
+       "MongoDB tự cập nhật mọi bản sao nên không có vấn đề gì"
+      ],
+      "dung": 1,
+      "vi": "Thứ hay đổi mà phải luôn đúng thì tham chiếu."
+     },
+     {
+      "hoi": "Bắt đầu thiết kế từ đâu?",
+      "dapAn": [
+       "Từ các màn hình và truy vấn hay chạy nhất",
+       "Từ sơ đồ bảng đã chuẩn hoá theo dạng chuẩn ba",
+       "Từ số collection"
+      ],
+      "dung": 0,
+      "vi": "Thứ được đọc cùng nhau thì nên nằm cùng nhau."
+     },
+     {
+      "hoi": "Nhúng cả hồ sơ khách vào đơn rồi trả đơn qua API, rủi ro gì?",
+      "dapAn": [
+       "Lộ những trường không định cho xem",
+       "Trùng id",
+       "Chậm"
+      ],
+      "dung": 0,
+      "vi": "Chỉ nhúng đúng những trường màn hình cần."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The laptop just went up 20%. If old invoices look the price up in the products table, 91 orders already paid suddenly change their total. That is what embed or reference is about.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Today's price and the price paid",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Product",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "_id"
+          },
+          {
+           "v": "",
+           "t": ": 'SP002',\nprice: Decimal128("
+          },
+          {
+           "v": "xa",
+           "t": "'22809600.0'"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'22809600.0'",
+           "nghia": "Today's price, after the rise."
+          }
+         ]
+        },
+        {
+         "ten": "In order 1",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "productId"
+          },
+          {
+           "v": "",
+           "t": ": 'SP002',\nprice: Decimal128("
+          },
+          {
+           "v": "ok",
+           "t": "'19008000'"
+          },
+          {
+           "v": "",
+           "t": "),\nqty: 1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'19008000'",
+           "nghia": "What the customer paid, copied into the order. It must not follow."
+          },
+          {
+           "v": "ca",
+           "t": "productId",
+           "nghia": "The id stays, so you can still open the product page."
+          }
+         ]
+        },
+        {
+         "ten": "If you only reference",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ { _id: null, "
+          },
+          {
+           "v": "ca",
+           "t": "soDon"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "91"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "lech"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "91"
+          },
+          {
+           "v": "",
+           "t": " } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "soDon",
+           "nghia": "`soDon`: orders that contain this product."
+          },
+          {
+           "v": "ca",
+           "t": "lech",
+           "nghia": "`lech`: orders whose total no longer matches what was paid."
+          },
+          {
+           "v": "xa",
+           "t": "91",
+           "nghia": "Every one of them."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Build 2,000 order pages",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Total time, milliseconds",
+       "moTa": "Each page needs the order and the customer name.",
+       "nhom": [
+        {
+         "ten": "2 queries/page",
+         "ghiChu": "4,000 calls",
+         "so": 2182
+        },
+        {
+         "ten": "$lookup",
+         "ghiChu": "joined on the server",
+         "so": 1775
+        },
+        {
+         "ten": "embedded",
+         "ghiChu": "already in the order",
+         "so": 751
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A customer's email changes often. What if you embed it in every order?",
+      "dapAn": [
+       "Good: reads are fast and it costs nothing",
+       "Each change rewrites many orders and may miss some",
+       "MongoDB updates every copy by itself, so nothing at all"
+      ],
+      "dung": 1,
+      "vi": "If it changes and must stay correct, reference it."
+     },
+     {
+      "hoi": "Where does the design start?",
+      "dapAn": [
+       "From the screens and the most frequent queries",
+       "From a table diagram normalised to third normal form",
+       "From the number of collections"
+      ],
+      "dung": 0,
+      "vi": "Data read together should live together."
+     },
+     {
+      "hoi": "You embed the full customer in an order and return it from the API. What is the risk?",
+      "dapAn": [
+       "It leaks fields nobody should see",
+       "Duplicate ids",
+       "Slow"
+      ],
+      "dung": 0,
+      "vi": "Embed only the fields the screen needs."
+     }
+    ],
+    "dichTu": {
+     "2 queries/page": "2 truy vấn/trang",
+     "embedded": "nhúng sẵn"
+    }
+   }
+  },
+  "mgo-3-2-quan-he": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một người có vài địa chỉ, một sản phẩm có nghìn đánh giá, một trang web có triệu lượt xem. Cùng gọi là \"một nhiều\", nhưng ba cách lưu khác hẳn nhau.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đếm trước khi chọn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Con trỏ về cha",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ _id: 'SP002', n: "
+          },
+          {
+           "v": "gv",
+           "t": "1591"
+          },
+          {
+           "v": "",
+           "t": " }\n"
+          },
+          {
+           "v": "ok",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1591",
+           "nghia": "Số đánh giá của sản phẩm này."
+          },
+          {
+           "v": "ok",
+           "t": "3",
+           "nghia": "Số tài liệu phải đọc để hiện ba đánh giá mới nhất, nhờ index ghép."
+          }
+         ]
+        },
+        {
+         "ten": "Mảng id trong cha",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ _id: 'SP002', soId: "
+          },
+          {
+           "v": "gv",
+           "t": "1591"
+          },
+          {
+           "v": "",
+           "t": ", coByte: "
+          },
+          {
+           "v": "xa",
+           "t": "27564"
+          },
+          {
+           "v": "",
+           "t": " },\n{ keys: 2766, docs: "
+          },
+          {
+           "v": "xa",
+           "t": "1591"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "27564",
+           "nghia": "Tài liệu sản phẩm phình ra vì mang theo mọi id."
+          },
+          {
+           "v": "xa",
+           "t": "1591",
+           "nghia": "Vẫn muốn ba đánh giá mà phải đọc tất cả."
+          }
+         ]
+        },
+        {
+         "ten": "Trần",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "17.4"
+          },
+          {
+           "v": "",
+           "t": " byte mỗi id ⇒ trần 16 MiB ≈ "
+          },
+          {
+           "v": "xa",
+           "t": "964821"
+          },
+          {
+           "v": "",
+           "t": " id"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "17.4",
+           "nghia": "Mỗi id trong mảng tốn chừng này byte."
+          },
+          {
+           "v": "xa",
+           "t": "964821",
+           "nghia": "Chưa tới một triệu là hết chỗ. Lượt xem một ngày có thể vượt."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hai mảng, một lần chết giữa chừng",
+     "gioiThieu": "Sinh viên giữ danh sách lớp, lớp giữ danh sách sinh viên. Đăng ký là phải ghi cả hai.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "App",
+         "phu": "đăng ký"
+        },
+        {
+         "id": "s",
+         "ten": "SV1",
+         "phu": "sinh viên"
+        },
+        {
+         "id": "l",
+         "ten": "L2",
+         "phu": "lớp"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "s",
+         "nhan": "ghi 1",
+         "ketQua": "duoc",
+         "dong": "db.sv.updateOne({ _id: 'SV1' }, { $addToSet: { lop: 'L2' } })"
+        },
+        {
+         "tu": "a",
+         "den": "l",
+         "nhan": "ghi 2",
+         "ketQua": "hong",
+         "dong": "[ { lop: 'L2', sv: 'SV1' } ]",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "SV1 tin mình ở lớp L2, còn L2 không biết. Một collection đăng ký với index không trùng thì chỉ có một lần ghi."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Tối đa 5 địa chỉ mỗi khách. Lưu thế nào?",
+      "dapAn": [
+       "Một collection riêng, mỗi địa chỉ một tài liệu",
+       "Mảng id",
+       "Nhúng mảng, kèm giới hạn trong validator"
+      ],
+      "dung": 2,
+      "vi": "Ít, có trần, và luôn đọc cùng khách."
+     },
+     {
+      "hoi": "Quan hệ sinh viên và lớp có thêm tiến độ học. Để ở đâu?",
+      "dapAn": [
+       "Trong lớp",
+       "Trong collection nối",
+       "Trong mảng của sinh viên"
+      ],
+      "dung": 1,
+      "vi": "Thuộc tính của mối quan hệ thì ở cùng mối quan hệ."
+     },
+     {
+      "hoi": "\"Người theo dõi\" của một người nổi tiếng nên lưu thế nào?",
+      "dapAn": [
+       "Một mảng trong hồ sơ",
+       "Một chuỗi dài",
+       "Mỗi lượt theo dõi một tài liệu"
+      ],
+      "dung": 2,
+      "vi": "Không có trần thì không được nằm trong mảng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A person has a few addresses, a product has a thousand reviews, a page has a million views. All \"one-to-many\", and three very different designs.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Count before you choose",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Child points to parent",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ _id: 'SP002', n: "
+          },
+          {
+           "v": "gv",
+           "t": "1591"
+          },
+          {
+           "v": "",
+           "t": " }\n"
+          },
+          {
+           "v": "ok",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1591",
+           "nghia": "Reviews for this product."
+          },
+          {
+           "v": "ok",
+           "t": "3",
+           "nghia": "Documents read to show the three newest, thanks to a compound index."
+          }
+         ]
+        },
+        {
+         "ten": "Ids in the parent",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ _id: 'SP002', soId: "
+          },
+          {
+           "v": "gv",
+           "t": "1591"
+          },
+          {
+           "v": "",
+           "t": ", coByte: "
+          },
+          {
+           "v": "xa",
+           "t": "27564"
+          },
+          {
+           "v": "",
+           "t": " },\n{ keys: 2766, docs: "
+          },
+          {
+           "v": "xa",
+           "t": "1591"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "27564",
+           "nghia": "The product document swells, carrying every id."
+          },
+          {
+           "v": "xa",
+           "t": "1591",
+           "nghia": "You still want three reviews, but all of them are read."
+          }
+         ]
+        },
+        {
+         "ten": "The ceiling",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "17.4"
+          },
+          {
+           "v": "",
+           "t": " bytes per id ⇒ 16 MiB limit ≈ "
+          },
+          {
+           "v": "xa",
+           "t": "964821"
+          },
+          {
+           "v": "",
+           "t": " ids"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "17.4",
+           "nghia": "What each id costs inside the array."
+          },
+          {
+           "v": "xa",
+           "t": "964821",
+           "nghia": "Under a million and it is full. One day of page views can pass that."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Two arrays and a crash in between",
+     "gioiThieu": "The student keeps a list of classes and the class keeps a list of students. Enrolling writes both.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "App",
+         "phu": "enrol"
+        },
+        {
+         "id": "s",
+         "ten": "SV1",
+         "phu": "student"
+        },
+        {
+         "id": "l",
+         "ten": "L2",
+         "phu": "class"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "s",
+         "nhan": "write 1",
+         "ketQua": "duoc",
+         "dong": "db.sv.updateOne({ _id: 'SV1' }, { $addToSet: { lop: 'L2' } })"
+        },
+        {
+         "tu": "a",
+         "den": "l",
+         "nhan": "write 2",
+         "ketQua": "hong",
+         "dong": "[ { lop: 'L2', sv: 'SV1' } ]",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "SV1 believes it is in L2, and L2 has never heard of it. An enrolment collection with a unique index needs a single write."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "At most 5 addresses per customer. How do you store them?",
+      "dapAn": [
+       "A separate collection with one document per address",
+       "An array of ids",
+       "An embedded array, with the limit in the validator"
+      ],
+      "dung": 2,
+      "vi": "Few, bounded, and always read with the customer."
+     },
+     {
+      "hoi": "Student and class now also have progress. Where does it live?",
+      "dapAn": [
+       "In the class",
+       "In a linking collection",
+       "In the student's array"
+      ],
+      "dung": 1,
+      "vi": "A property of the relationship lives with the relationship."
+     },
+     {
+      "hoi": "How do you store the followers of a celebrity?",
+      "dapAn": [
+       "An array in the profile",
+       "A long string",
+       "One document per follow"
+      ],
+      "dung": 2,
+      "vi": "If it has no limit it must not be in an array."
+     }
+    ],
+    "dichTu": {
+     "17.4 bytes per id ⇒ 16 MiB limit ≈ 964821 ids": "17.4 byte mỗi id ⇒ trần 16 MiB ≈ 964821 id"
+    }
+   }
+  },
+  "mgo-3-5-anti-pattern": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bài đăng nổi tiếng, bình luận nằm hết trong một mảng. Bình luận thứ 4.166 không ghi được nữa. Trước đó, mỗi lần thêm đã chậm dần mà không ai để ý.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Chậm dần rồi gãy",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$push",
+         "mau": [
+          {
+           "v": "",
+           "t": "sau  500 bình luận:  "
+          },
+          {
+           "v": "gv",
+           "t": "1.9 MB"
+          },
+          {
+           "v": "",
+           "t": ", 500 lượt $push mất "
+          },
+          {
+           "v": "ok",
+           "t": "2523 ms"
+          },
+          {
+           "v": "",
+           "t": "\nsau 3500 bình luận: "
+          },
+          {
+           "v": "gv",
+           "t": "13.4 MB"
+          },
+          {
+           "v": "",
+           "t": ", 500 lượt $push mất "
+          },
+          {
+           "v": "xa",
+           "t": "10618 ms"
+          },
+          {
+           "v": "",
+           "t": "\nlượt "
+          },
+          {
+           "v": "ca",
+           "t": "4166"
+          },
+          {
+           "v": "",
+           "t": ": lỗi 10334 — Resulting document after update is larger than "
+          },
+          {
+           "v": "xa",
+           "t": "16777216"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "2523 ms",
+           "nghia": "Lô 500 bình luận đầu tiên."
+          },
+          {
+           "v": "xa",
+           "t": "10618 ms",
+           "nghia": "Cũng 500 bình luận, chậm hơn bốn lần. Mỗi lần thêm là ghi lại cả tài liệu."
+          },
+          {
+           "v": "xa",
+           "t": "16777216",
+           "nghia": "Trần 16 MB. Từ đây không ai bình luận được nữa."
+          }
+         ]
+        },
+        {
+         "ten": "Tài liệu phình",
+         "mau": [
+          {
+           "v": "",
+           "t": "ten: "
+          },
+          {
+           "v": "ok",
+           "t": "'gon'"
+          },
+          {
+           "v": "",
+           "t": ",\nMB_dulieu: 0.4,\nMB_doc_vao_cache: "
+          },
+          {
+           "v": "ok",
+           "t": "0.4"
+          },
+          {
+           "v": "",
+           "t": "\nten: "
+          },
+          {
+           "v": "xa",
+           "t": "'phinh'"
+          },
+          {
+           "v": "",
+           "t": ",\nMB_dulieu: 586.4,\nMB_doc_vao_cache: "
+          },
+          {
+           "v": "xa",
+           "t": "516.1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'gon'",
+           "nghia": "Collection gọn: đọc vào cache đúng phần cần."
+          },
+          {
+           "v": "xa",
+           "t": "516.1",
+           "nghia": "Cũng chỉ hỏi tên và giá, mà kéo hơn 500 MB vào cache vì ảnh nằm trong tài liệu."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Mỗi index đều phải trả tiền",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "MB index cho cùng 20.000 tài liệu",
+       "moTa": "Tám index kia chưa từng được truy vấn nào dùng.",
+       "nhom": [
+        {
+         "ten": "x1",
+         "ghiChu": "chỉ có _id",
+         "so": 0.52
+        },
+        {
+         "ten": "x9",
+         "ghiChu": "thêm 8 index",
+         "so": 4.47
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Mỗi khách hàng một collection thì sao?",
+      "dapAn": [
+       "Hàng nghìn tệp mở, máy chủ có thể sập",
+       "MongoDB chỉ cho tạo một trăm collection",
+       "Nhanh hơn, vì mỗi truy vấn chỉ đọc một tệp nhỏ"
+      ],
+      "dung": 0,
+      "vi": "Dùng chung một collection, thêm trường mã khách và index."
+     },
+     {
+      "hoi": "Làm sao biết index nào thừa?",
+      "dapAn": [
+       "`$indexStats`",
+       "Đoán",
+       "`db.stats()`"
+      ],
+      "dung": 0,
+      "vi": "Số lần dùng bằng 0 sau một thời gian đủ dài thì cân nhắc bỏ."
+     },
+     {
+      "hoi": "Ảnh sản phẩm nên để ở đâu?",
+      "dapAn": [
+       "Trong tài liệu, đổi ảnh thành chuỗi chữ dài",
+       "Kho tệp, tài liệu chỉ giữ đường dẫn",
+       "Trong index"
+      ],
+      "dung": 1,
+      "vi": "Danh sách không cần ảnh gốc mà vẫn phải trả giá cho nó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A popular post keeps every comment in one array. The 4,166th cannot be saved. Long before that each one was getting slower and nobody noticed.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Slower and slower, then broken",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$push",
+         "mau": [
+          {
+           "v": "",
+           "t": "after  500 comments:  "
+          },
+          {
+           "v": "gv",
+           "t": "1.9 MB"
+          },
+          {
+           "v": "",
+           "t": ", 500 $push calls took "
+          },
+          {
+           "v": "ok",
+           "t": "2523 ms"
+          },
+          {
+           "v": "",
+           "t": "\nafter 3500 comments: "
+          },
+          {
+           "v": "gv",
+           "t": "13.4 MB"
+          },
+          {
+           "v": "",
+           "t": ", 500 $push calls took "
+          },
+          {
+           "v": "xa",
+           "t": "10618 ms"
+          },
+          {
+           "v": "",
+           "t": "\ncall "
+          },
+          {
+           "v": "ca",
+           "t": "4166"
+          },
+          {
+           "v": "",
+           "t": ": error 10334 — Resulting document after update is larger than "
+          },
+          {
+           "v": "xa",
+           "t": "16777216"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "2523 ms",
+           "nghia": "The first 500 comments."
+          },
+          {
+           "v": "xa",
+           "t": "10618 ms",
+           "nghia": "The same 500, four times slower. Every addition rewrites the whole document."
+          },
+          {
+           "v": "xa",
+           "t": "16777216",
+           "nghia": "The 16 MB limit. From here on nobody can comment."
+          }
+         ]
+        },
+        {
+         "ten": "Bloated",
+         "mau": [
+          {
+           "v": "",
+           "t": "ten: "
+          },
+          {
+           "v": "ok",
+           "t": "'gon'"
+          },
+          {
+           "v": "",
+           "t": ",\nMB_dulieu: 0.4,\nMB_doc_vao_cache: "
+          },
+          {
+           "v": "ok",
+           "t": "0.4"
+          },
+          {
+           "v": "",
+           "t": "\nten: "
+          },
+          {
+           "v": "xa",
+           "t": "'phinh'"
+          },
+          {
+           "v": "",
+           "t": ",\nMB_dulieu: 586.4,\nMB_doc_vao_cache: "
+          },
+          {
+           "v": "xa",
+           "t": "516.1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'gon'",
+           "nghia": "`gon` means lean: only what is needed enters the cache."
+          },
+          {
+           "v": "xa",
+           "t": "516.1",
+           "nghia": "`phinh` means bloated: it asks for the same name and price, but drags over 500 MB in because the images sit in the documents."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Every index has a price",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "MB of index for the same 20,000 documents",
+       "moTa": "No query has ever used those eight extra ones.",
+       "nhom": [
+        {
+         "ten": "x1",
+         "ghiChu": "only _id",
+         "so": 0.52
+        },
+        {
+         "ten": "x9",
+         "ghiChu": "plus 8 more",
+         "so": 4.47
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What about one collection per customer?",
+      "dapAn": [
+       "Thousands of open files, and the server may crash",
+       "MongoDB allows only a hundred collections",
+       "It is faster, because each query reads one small file"
+      ],
+      "dung": 0,
+      "vi": "Share one collection, with a customer field and an index."
+     },
+     {
+      "hoi": "How do you find useless indexes?",
+      "dapAn": [
+       "`$indexStats`",
+       "Guess",
+       "`db.stats()`"
+      ],
+      "dung": 0,
+      "vi": "If the usage count stays at 0 for long enough, consider dropping it."
+     },
+     {
+      "hoi": "Where do product images belong?",
+      "dapAn": [
+       "Inside the document, turned into one long piece of text",
+       "In file storage, with only the link in the document",
+       "In an index"
+      ],
+      "dung": 1,
+      "vi": "Lists do not need the original image, yet they pay for it."
+     }
+    ],
+    "dichTu": {
+     "after 500 comments: 1.9 MB, 500 $push calls took 2523 ms": "sau  500 bình luận:  1.9 MB, 500 lượt $push mất 2523 ms",
+     "after  500 comments:  1.9 MB, 500 $push calls took 2523 ms": "sau  500 bình luận:  1.9 MB, 500 lượt $push mất 2523 ms",
+     "after 3500 comments: 13.4 MB, 500 $push calls took 10618 ms": "sau 3500 bình luận: 13.4 MB, 500 lượt $push mất 10618 ms",
+     "call 4166: error 10334 — Resulting document after update is larger than 16777216": "lượt 4166: lỗi 10334 — Resulting document after update is larger than 16777216"
+    }
+   }
+  },
+  "mgo-4-2-explain": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Truy vấn trả 1.669 đơn, nhưng máy chủ đã mở 9.909 đơn để tìm ra chúng. Con số đó chỉ hiện ra khi bạn hỏi `explain`.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc từ dưới lên",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "executionStats",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "nReturned"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1669"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "totalKeysExamined"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "9909"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "totalDocsExamined"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "9909"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1669",
+           "nghia": "Số tài liệu bạn nhận được."
+          },
+          {
+           "v": "gv",
+           "t": "9909",
+           "nghia": "Số khoá index đã đi qua."
+          },
+          {
+           "v": "xa",
+           "t": "9909",
+           "nghia": "Số tài liệu phải mở ra xem. Càng gần 1669 càng tốt."
+          }
+         ]
+        },
+        {
+         "ten": "Từng tầng",
+         "mau": [
+          {
+           "v": "",
+           "t": "stage: "
+          },
+          {
+           "v": "ok",
+           "t": "'IXSCAN'"
+          },
+          {
+           "v": "",
+           "t": ",\nstage: "
+          },
+          {
+           "v": "xa",
+           "t": "'FETCH'"
+          },
+          {
+           "v": "",
+           "t": ",\nstage: "
+          },
+          {
+           "v": "ai",
+           "t": "'SORT'"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'IXSCAN'",
+           "nghia": "Chạy đầu tiên: đi theo index trạng thái."
+          },
+          {
+           "v": "xa",
+           "t": "'FETCH'",
+           "nghia": "Mở từng đơn để kiểm tỉnh, vì index không có tỉnh."
+          },
+          {
+           "v": "ai",
+           "t": "'SORT'",
+           "nghia": "Sắp trong bộ nhớ, vì index không theo ngày."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ép dùng index kia thì sao",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Khoá phải đọc cho cùng một câu hỏi",
+       "moTa": "Bộ lập kế hoạch đã chọn đúng. `hint` chỉ để so sánh, đừng để lại trong code.",
+       "nhom": [
+        {
+         "ten": "trangThai_1",
+         "ghiChu": "nó tự chọn",
+         "so": 9909
+        },
+        {
+         "ten": "tinh_1_ngay_-1",
+         "ghiChu": "bị ép",
+         "so": 167223
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Thấy `COLLSCAN` nghĩa là gì?",
+      "dapAn": [
+       "Có lỗi",
+       "Dùng index",
+       "Đọc cả collection"
+      ],
+      "dung": 2,
+      "vi": "Bảng nhỏ thì không sao, bảng lớn thì thiếu index."
+     },
+     {
+      "hoi": "Cùng truy vấn, đổi trạng thái từ NEW sang DELIVERED, sao lại đổi index?",
+      "dapAn": [
+       "Ngẫu nhiên",
+       "DELIVERED chiếm hơn nửa số đơn nên index trạng thái không giúp gì",
+       "Vì chữ DELIVERED nằm đầu bảng chữ cái nên MongoDB đọc index khác đi"
+      ],
+      "dung": 1,
+      "vi": "Index chỉ có ích khi nó loại được phần lớn dữ liệu."
+     },
+     {
+      "hoi": "Số nào đáng tin hơn khi so hai cách viết?",
+      "dapAn": [
+       "Mili giây",
+       "Số khoá và tài liệu đã đọc",
+       "Độ dài câu lệnh"
+      ],
+      "dung": 1,
+      "vi": "Mili giây đổi theo máy và cache, số tài liệu thì không."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The query returns 1,669 orders, but the server opened 9,909 to find them. You only see that number when you ask `explain`.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Read it from the bottom up",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "executionStats",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "nReturned"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1669"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "totalKeysExamined"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "9909"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "totalDocsExamined"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "9909"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1669",
+           "nghia": "Documents you received."
+          },
+          {
+           "v": "gv",
+           "t": "9909",
+           "nghia": "Index keys walked."
+          },
+          {
+           "v": "xa",
+           "t": "9909",
+           "nghia": "Documents opened. The closer to 1669, the better."
+          }
+         ]
+        },
+        {
+         "ten": "Stage by stage",
+         "mau": [
+          {
+           "v": "",
+           "t": "stage: "
+          },
+          {
+           "v": "ok",
+           "t": "'IXSCAN'"
+          },
+          {
+           "v": "",
+           "t": ",\nstage: "
+          },
+          {
+           "v": "xa",
+           "t": "'FETCH'"
+          },
+          {
+           "v": "",
+           "t": ",\nstage: "
+          },
+          {
+           "v": "ai",
+           "t": "'SORT'"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'IXSCAN'",
+           "nghia": "First: follow the status index."
+          },
+          {
+           "v": "xa",
+           "t": "'FETCH'",
+           "nghia": "Open each order to check the province, which the index lacks."
+          },
+          {
+           "v": "ai",
+           "t": "'SORT'",
+           "nghia": "Sort in memory, because the index is not in date order."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "What if you force the other index",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Keys read for the same question",
+       "moTa": "The planner was right. `hint` is for comparing, not for leaving in your code.",
+       "nhom": [
+        {
+         "ten": "trangThai_1",
+         "ghiChu": "its own choice",
+         "so": 9909
+        },
+        {
+         "ten": "tinh_1_ngay_-1",
+         "ghiChu": "forced",
+         "so": 167223
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does `COLLSCAN` mean?",
+      "dapAn": [
+       "An error",
+       "An index was used",
+       "The whole collection was read"
+      ],
+      "dung": 2,
+      "vi": "Fine on a small collection. On a large one an index is missing."
+     },
+     {
+      "hoi": "The same query, but the status changes from NEW to DELIVERED. Why a different index?",
+      "dapAn": [
+       "Random",
+       "Over half the orders are DELIVERED, so the status index does not help",
+       "DELIVERED comes early in the alphabet, so MongoDB reads the index differently"
+      ],
+      "dung": 1,
+      "vi": "An index helps only when it rules out most of the data."
+     },
+     {
+      "hoi": "Which number is better for comparing two versions?",
+      "dapAn": [
+       "Milliseconds",
+       "Keys and documents examined",
+       "The length of the query"
+      ],
+      "dung": 1,
+      "vi": "Milliseconds change with the machine and the cache. Documents examined do not."
+     }
+    ]
+   }
+  },
+  "mgo-3-3-pattern-1": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trang sản phẩm hiện ba đánh giá mới nhất và điểm trung bình. Tính lại từ hơn nghìn đánh giá ở mỗi lần mở trang thì phí. Bài này chỉ cách để sẵn, và cách biết khi nào con số để sẵn bị sai.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Con số để sẵn bị lệch",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đối soát",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ { _id: 'SP002', "
+          },
+          {
+           "v": "ca",
+           "t": "goc"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1597"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "giuSan"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "1596"
+          },
+          {
+           "v": "",
+           "t": " } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1597",
+           "nghia": "Đếm lại từ các đánh giá thật."
+          },
+          {
+           "v": "xa",
+           "t": "1596",
+           "nghia": "Con số để sẵn. Có người nhập một đánh giá bằng tệp CSV mà quên cộng."
+          }
+         ]
+        },
+        {
+         "ten": "Thuộc tính",
+         "mau": [
+          {
+           "v": "",
+           "t": "attrs: [\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'ramGB', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 8 },\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'ssdGB', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 256 },\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'cpu', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 'i5' }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "k",
+           "nghia": "Tên thuộc tính."
+          },
+          {
+           "v": "gv",
+           "t": "v",
+           "nghia": "Giá trị. Một index trên k và v là lọc được mọi thuộc tính, kể cả loại hàng chưa bán."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bản chép cần có index",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Tài liệu phải xem để tìm đơn của một khách",
+       "moTa": "Tên khách đã chép vào đơn, nhưng thiếu index thì vẫn phải đọc hết.",
+       "nhom": [
+        {
+         "ten": "Không có index",
+         "ghiChu": "đọc hết",
+         "so": 2000
+        },
+        {
+         "ten": "có index",
+         "ghiChu": "customer._id",
+         "so": 20
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chép tên khách vào đơn hàng. Khi khách đổi tên thì sao?",
+      "dapAn": [
+       "Không ai cần sửa",
+       "Bạn phải tự cập nhật những đơn còn mở",
+       "MongoDB tự sửa mọi đơn qua tham chiếu"
+      ],
+      "dung": 1,
+      "vi": "Đơn đã xong thì giữ nguyên tên lúc mua."
+     },
+     {
+      "hoi": "Vì sao chỉ nhúng ba đánh giá mới nhất?",
+      "dapAn": [
+       "Cho đẹp",
+       "Vì trang chỉ hiện ba cái, phần còn lại để ở collection riêng",
+       "Vì MongoDB chỉ cho phép nhúng tối đa ba phần tử trong mảng"
+      ],
+      "dung": 1,
+      "vi": "Phần nóng ở trong, phần nguội ở ngoài."
+     },
+     {
+      "hoi": "Con số tính sẵn cần đi kèm việc gì?",
+      "dapAn": [
+       "Một index text",
+       "Một bản sao lưu",
+       "Một phép đếm lại định kỳ để bắt sai lệch"
+      ],
+      "dung": 2,
+      "vi": "Rồi sẽ có một đường ghi nào đó quên cập nhật nó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A product page shows the three latest reviews and the average score. Working that out from over a thousand reviews on every visit is waste. This lesson shows how to keep it ready, and how to notice when it goes wrong.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A stored number drifts",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Reconcile",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ { _id: 'SP002', "
+          },
+          {
+           "v": "ca",
+           "t": "goc"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1597"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "giuSan"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "1596"
+          },
+          {
+           "v": "",
+           "t": " } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1597",
+           "nghia": "Counted again from the real reviews (`goc`: the source)."
+          },
+          {
+           "v": "xa",
+           "t": "1596",
+           "nghia": "The stored number (`giuSan`: kept ready). Someone imported a review from a CSV and forgot to add it."
+          }
+         ]
+        },
+        {
+         "ten": "Attributes",
+         "mau": [
+          {
+           "v": "",
+           "t": "attrs: [\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'ramGB', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 8 },\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'ssdGB', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 256 },\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'cpu', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 'i5' }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "k",
+           "nghia": "The attribute name."
+          },
+          {
+           "v": "gv",
+           "t": "v",
+           "nghia": "The value. One index on k and v can filter every attribute, even for products you do not sell yet."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "A copy needs an index",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Documents examined to find one customer's orders",
+       "moTa": "The customer is copied into each order, but without an index everything is still read.",
+       "nhom": [
+        {
+         "ten": "without the index",
+         "ghiChu": "reads all",
+         "so": 2000
+        },
+        {
+         "ten": "with it",
+         "ghiChu": "customer._id",
+         "so": 20
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The customer name is copied into orders. What if they change it?",
+      "dapAn": [
+       "Nobody has to",
+       "You update the open orders yourself",
+       "MongoDB fixes every order through the reference"
+      ],
+      "dung": 1,
+      "vi": "Finished orders keep the name from the time of purchase."
+     },
+     {
+      "hoi": "Why embed only the three newest reviews?",
+      "dapAn": [
+       "It looks better",
+       "The page shows three, the rest stay in their own collection",
+       "MongoDB does not allow more than three embedded elements"
+      ],
+      "dung": 1,
+      "vi": "Hot data inside, cold data outside."
+     },
+     {
+      "hoi": "What must come with every stored total?",
+      "dapAn": [
+       "A text index",
+       "A backup",
+       "A regular recount that catches drift"
+      ],
+      "dung": 2,
+      "vi": "Sooner or later some write path forgets to update it."
+     }
+    ]
+   }
+  },
+  "mgo-4-5-covered-chi-phi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Sáu index trên một collection, ba cái chưa từng được dùng. Mỗi lần chèn vẫn phải cập nhật đủ sáu. Bài này cho biết cách tìm ra và bỏ chúng mà không sợ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ai đang ngồi không",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$indexStats",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ name: '_id_', ops: Long("
+          },
+          {
+           "v": "ok",
+           "t": "'150000'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'khach_1', ops: Long("
+          },
+          {
+           "v": "ai",
+           "t": "'2'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'ngay_1_khach_1', ops: Long("
+          },
+          {
+           "v": "xa",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'tinh_1_khach_1', ops: Long("
+          },
+          {
+           "v": "xa",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ") }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'150000'",
+           "nghia": "Số lần index này được dùng."
+          },
+          {
+           "v": "xa",
+           "t": "'0'",
+           "nghia": "Chưa lần nào kể từ khi máy chủ khởi động. Khởi động hôm qua thì chưa kết luận được."
+          }
+         ]
+        },
+        {
+         "ten": "Không mở tài liệu",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ stage: "
+          },
+          {
+           "v": "ok",
+           "t": "'COUNT ← COUNT_SCAN'"
+          },
+          {
+           "v": "",
+           "t": ", n: "
+          },
+          {
+           "v": "gv",
+           "t": "14"
+          },
+          {
+           "v": "",
+           "t": ", docs: "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'COUNT ← COUNT_SCAN'",
+           "nghia": "Đếm ngay trên index."
+          },
+          {
+           "v": "gv",
+           "t": "14",
+           "nghia": "Kết quả."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Không phải mở tài liệu nào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cái giá lúc sửa",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để sửa 50.000 tài liệu",
+       "moTa": "Trường khách nằm trong cả năm index của c5. Mỗi lần đổi là xoá và chèn lại năm khoá.",
+       "nhom": [
+        {
+         "ten": "c1",
+         "ghiChu": "một index",
+         "so": 1756
+        },
+        {
+         "ten": "c5",
+         "ghiChu": "năm index",
+         "so": 2965
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Thế nào là truy vấn được phủ?",
+      "dapAn": [
+       "Truy vấn không có điều kiện lọc",
+       "Truy vấn chỉ trả về một tài liệu duy nhất",
+       "Mọi trường cần thiết đã có trong index"
+      ],
+      "dung": 2,
+      "vi": "Nhớ bỏ `_id` ra khỏi kết quả nếu index không có nó."
+     },
+     {
+      "hoi": "Muốn bỏ một index mà sợ có ai đang cần?",
+      "dapAn": [
+       "Để đó",
+       "Ẩn nó đi trước, theo dõi, rồi mới bỏ",
+       "Đổi tên nó rồi chờ xem ai báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Hiện lại thì tức thì, còn dựng lại trên collection lớn thì rất lâu."
+     },
+     {
+      "hoi": "Có `{ khach: 1, ngay: -1, tong: 1 }` rồi thì `{ khach: 1 }` có thừa không?",
+      "dapAn": [
+       "Không",
+       "Thường là thừa",
+       "Tuỳ phiên bản"
+      ],
+      "dung": 1,
+      "vi": "Phần đầu của index lớn làm được việc của index nhỏ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Six indexes on one collection, three never used. Every insert still updates all six. This lesson shows how to find them and drop them without fear.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who is doing nothing",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$indexStats",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ name: '_id_', ops: Long("
+          },
+          {
+           "v": "ok",
+           "t": "'150000'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'khach_1', ops: Long("
+          },
+          {
+           "v": "ai",
+           "t": "'2'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'ngay_1_khach_1', ops: Long("
+          },
+          {
+           "v": "xa",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'tinh_1_khach_1', ops: Long("
+          },
+          {
+           "v": "xa",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ") }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'150000'",
+           "nghia": "How many times this index was used."
+          },
+          {
+           "v": "xa",
+           "t": "'0'",
+           "nghia": "Never since the server started. If it started yesterday, that proves nothing yet."
+          }
+         ]
+        },
+        {
+         "ten": "No documents opened",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ stage: "
+          },
+          {
+           "v": "ok",
+           "t": "'COUNT ← COUNT_SCAN'"
+          },
+          {
+           "v": "",
+           "t": ", n: "
+          },
+          {
+           "v": "gv",
+           "t": "14"
+          },
+          {
+           "v": "",
+           "t": ", docs: "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'COUNT ← COUNT_SCAN'",
+           "nghia": "Counts on the index itself."
+          },
+          {
+           "v": "gv",
+           "t": "14",
+           "nghia": "The answer."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Not one document opened."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The price when you update",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to update 50,000 documents",
+       "moTa": "The customer field is in all five indexes of c5. Each change removes and inserts five keys.",
+       "nhom": [
+        {
+         "ten": "c1",
+         "ghiChu": "one index",
+         "so": 1756
+        },
+        {
+         "ten": "c5",
+         "ghiChu": "five indexes",
+         "so": 2965
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What is a covered query?",
+      "dapAn": [
+       "A query with no filter",
+       "One that always returns just a single document",
+       "Every field it needs is already in the index"
+      ],
+      "dung": 2,
+      "vi": "Remember to leave out `_id` if the index does not contain it."
+     },
+     {
+      "hoi": "You want to drop an index but someone may need it. What do you do?",
+      "dapAn": [
+       "Leave it",
+       "Hide it first, watch, then drop",
+       "Rename it and see who complains"
+      ],
+      "dung": 1,
+      "vi": "Unhiding is instant, while rebuilding on a big collection takes ages."
+     },
+     {
+      "hoi": "With `{ khach: 1, ngay: -1, tong: 1 }` in place, is `{ khach: 1 }` redundant?",
+      "dapAn": [
+       "No",
+       "Usually yes",
+       "It depends on the version"
+      ],
+      "dung": 1,
+      "vi": "The front of the larger index does the small one's job."
+     }
+    ]
+   }
+  },
+  "mgo-3-4-pattern-2": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cảm biến ghi một số đo mỗi phút. 100.800 tài liệu nhỏ, hay gom mỗi giờ thành một? Cùng một câu trả lời, một bên đọc 1.440 tài liệu, bên kia đọc 24.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Gom nhỏ và ngoại lệ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Một xô",
+         "mau": [
+          {
+           "v": "",
+           "t": "sensor: "
+          },
+          {
+           "v": "tu",
+           "t": "'S3'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "gv",
+           "t": "n: 60"
+          },
+          {
+           "v": "",
+           "t": ",\ntong: "
+          },
+          {
+           "v": "ok",
+           "t": "1551.6"
+          },
+          {
+           "v": "",
+           "t": ",\nmin: 24.3,\nmax: 27.4,\ndo: [ { p: 0, t: 24.6 }, { p: 1, t: 24.3 }, { p: 2, t: 25.7 } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "n: 60",
+           "nghia": "60 số đo của một giờ nằm trong một tài liệu."
+          },
+          {
+           "v": "ok",
+           "t": "1551.6",
+           "nghia": "Tổng tính sẵn. Muốn trung bình cả ngày chỉ cần cộng 24 con số này."
+          }
+         ]
+        },
+        {
+         "ten": "Ngoại lệ",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ productId: 'SP010', n: "
+          },
+          {
+           "v": "ok",
+           "t": "1000"
+          },
+          {
+           "v": "",
+           "t": " },\n{ productId: 'SP010', n: "
+          },
+          {
+           "v": "ok",
+           "t": "1000"
+          },
+          {
+           "v": "",
+           "t": " },\n{ productId: 'SP010', n: "
+          },
+          {
+           "v": "gv",
+           "t": "500"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1000",
+           "nghia": "Một cuốn sách bán quá chạy: phần tràn được chia thành từng tài liệu 1.000 người mua."
+          },
+          {
+           "v": "gv",
+           "t": "500",
+           "nghia": "Những cuốn bình thường không phải trả giá cho trường hợp hiếm này."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng 100.800 số đo",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "MB index",
+       "moTa": "Gom lại thì index chỉ có một mục mỗi giờ.",
+       "nhom": [
+        {
+         "ten": "doLe",
+         "ghiChu": "mỗi số đo một tài liệu",
+         "so": 3.63
+        },
+        {
+         "ten": "doGom",
+         "ghiChu": "gom theo giờ",
+         "so": 0.09
+        },
+        {
+         "ten": "doTs",
+         "ghiChu": "time series có sẵn",
+         "so": 0.02
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dự án mới có dữ liệu cảm biến trên MongoDB 8. Chọn gì trước?",
+      "dapAn": [
+       "Mỗi số đo một tài liệu",
+       "Time series collection",
+       "Tự gom xô"
+      ],
+      "dung": 1,
+      "vi": "Nó tự gom và nén giúp bạn."
+     },
+     {
+      "hoi": "Đổi hình dạng tài liệu khi web đang chạy. Bước đầu là gì?",
+      "dapAn": [
+       "Sửa hết dữ liệu",
+       "Tắt web",
+       "Code đọc được cả bản cũ lẫn mới"
+      ],
+      "dung": 2,
+      "vi": "Rồi chuyển dần từng ít, và ghi `schemaVersion`."
+     },
+     {
+      "hoi": "Lấy mọi danh mục con cháu của \"Máy tính\" bằng một truy vấn đơn giản. Lưu gì ở mỗi danh mục?",
+      "dapAn": [
+       "Danh sách mọi tổ tiên",
+       "Danh sách con",
+       "Id của danh mục cha trực tiếp"
+      ],
+      "dung": 0,
+      "vi": "Đổi lại, dời một nhánh thì phải sửa cả nhánh."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A sensor writes once a minute. Keep 100,800 tiny documents, or one per hour? The same answer reads 1,440 documents one way and 24 the other.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Buckets and outliers",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "One bucket",
+         "mau": [
+          {
+           "v": "",
+           "t": "sensor: "
+          },
+          {
+           "v": "tu",
+           "t": "'S3'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "gv",
+           "t": "n: 60"
+          },
+          {
+           "v": "",
+           "t": ",\ntong: "
+          },
+          {
+           "v": "ok",
+           "t": "1551.6"
+          },
+          {
+           "v": "",
+           "t": ",\nmin: 24.3,\nmax: 27.4,\ndo: [ { p: 0, t: 24.6 }, { p: 1, t: 24.3 }, { p: 2, t: 25.7 } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "n: 60",
+           "nghia": "The 60 readings of an hour live in one document."
+          },
+          {
+           "v": "ok",
+           "t": "1551.6",
+           "nghia": "A sum kept ready (`tong`). The average for a day only adds 24 of these."
+          }
+         ]
+        },
+        {
+         "ten": "Outlier",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ productId: 'SP010', n: "
+          },
+          {
+           "v": "ok",
+           "t": "1000"
+          },
+          {
+           "v": "",
+           "t": " },\n{ productId: 'SP010', n: "
+          },
+          {
+           "v": "ok",
+           "t": "1000"
+          },
+          {
+           "v": "",
+           "t": " },\n{ productId: 'SP010', n: "
+          },
+          {
+           "v": "gv",
+           "t": "500"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1000",
+           "nghia": "One book sells too well: the overflow goes into documents of 1,000 buyers each."
+          },
+          {
+           "v": "gv",
+           "t": "500",
+           "nghia": "Ordinary books pay nothing for this rare case."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The same 100,800 readings",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "MB of index",
+       "moTa": "With buckets the index has one entry per hour.",
+       "nhom": [
+        {
+         "ten": "doLe",
+         "ghiChu": "one document per reading",
+         "so": 3.63
+        },
+        {
+         "ten": "doGom",
+         "ghiChu": "one per hour",
+         "so": 0.09
+        },
+        {
+         "ten": "doTs",
+         "ghiChu": "built-in time series",
+         "so": 0.02
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A new project with sensor data on MongoDB 8. What do you try first?",
+      "dapAn": [
+       "One document per reading",
+       "A time series collection",
+       "Hand-made buckets"
+      ],
+      "dung": 1,
+      "vi": "It groups and compresses for you."
+     },
+     {
+      "hoi": "You change the document shape on a live site. What comes first?",
+      "dapAn": [
+       "Convert all the data",
+       "Take the site down",
+       "Make the code read both old and new"
+      ],
+      "dung": 2,
+      "vi": "Then convert in small batches and keep a `schemaVersion`."
+     },
+     {
+      "hoi": "You want every sub-category of Computers with one simple query. What does each category store?",
+      "dapAn": [
+       "A list of all its ancestors",
+       "Its children",
+       "Only the id of its direct parent"
+      ],
+      "dung": 0,
+      "vi": "In return, moving a branch means updating all of it."
+     }
+    ]
+   }
+  },
+  "mgo-4-3-compound-esr": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cùng ba trường, hai thứ tự khác nhau. Một index đọc 125.575 khoá rồi còn phải sắp, index kia đọc 20.216 và không phải sắp gì. Quy tắc nằm gọn trong ba chữ: E, S, R.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai thứ tự, một truy vấn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "So sánh",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERS"
+          },
+          {
+           "v": "",
+           "t": ": { n: 20, keys: "
+          },
+          {
+           "v": "xa",
+           "t": "125575"
+          },
+          {
+           "v": "",
+           "t": ", docs: 20, ms: "
+          },
+          {
+           "v": "xa",
+           "t": "103"
+          },
+          {
+           "v": "",
+           "t": " },\n"
+          },
+          {
+           "v": "ok",
+           "t": "ESR"
+          },
+          {
+           "v": "",
+           "t": ": { n: 20, keys: "
+          },
+          {
+           "v": "ok",
+           "t": "20216"
+          },
+          {
+           "v": "",
+           "t": ", docs: 20, ms: "
+          },
+          {
+           "v": "ok",
+           "t": "19"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ERS",
+           "nghia": "Bằng, Khoảng, Sắp. Tổng tiền đứng trước ngày, nên phải gom hết rồi mới sắp."
+          },
+          {
+           "v": "ok",
+           "t": "ESR",
+           "nghia": "Bằng, Sắp, Khoảng. Index đã theo ngày, cứ đi từ mới nhất và dừng khi đủ."
+          }
+         ]
+        },
+        {
+         "ten": "Sắp tràn ra đĩa",
+         "mau": [
+          {
+           "v": "",
+           "t": "stage: 'SORT',\nnReturned: 1000000,\ntotalDataSizeSorted_MB: "
+          },
+          {
+           "v": "xa",
+           "t": "263.6"
+          },
+          {
+           "v": "",
+           "t": ",\nmemLimit_MB: "
+          },
+          {
+           "v": "gv",
+           "t": "100"
+          },
+          {
+           "v": "",
+           "t": ",\nusedDisk: "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100",
+           "nghia": "Mỗi lần sắp chỉ được dùng 100 MB bộ nhớ."
+          },
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "Vượt thì ghi tạm ra đĩa, chậm hẳn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lọc trạng thái bằng PAID, lọc tổng tiền lớn hơn một mức, sắp theo ngày. Index?",
+      "dapAn": [
+       "`{ trangThai: 1, tong: 1, ngay: -1 }`",
+       "`{ trangThai: 1, ngay: -1, tong: 1 }`",
+       "Ba index riêng"
+      ],
+      "dung": 1,
+      "vi": "Bằng, rồi sắp, rồi khoảng."
+     },
+     {
+      "hoi": "Quy tắc này có luôn đúng không?",
+      "dapAn": [
+       "Luôn đúng, vì đổi thứ tự cột cũng không đổi cách index hoạt động",
+       "Không bao giờ đúng",
+       "Không, khi khoảng chỉ còn vài đơn thì để khoảng trước lại tốt hơn"
+      ],
+      "dung": 2,
+      "vi": "Đo bằng explain với dữ liệu thật."
+     },
+     {
+      "hoi": "Index `{ trangThai: 1, ngay: -1 }` có giúp truy vấn chỉ lọc theo ngày không?",
+      "dapAn": [
+       "Không, thiếu cột đầu",
+       "Chỉ khi sắp tăng",
+       "Có"
+      ],
+      "dung": 0,
+      "vi": "Như tìm theo tên trong danh bạ xếp theo họ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The same three fields in two orders. One index reads 125,575 keys and still has to sort. The other reads 20,216 and sorts nothing. The rule fits in three letters: E, S, R.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two orders, one query",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Compare",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERS"
+          },
+          {
+           "v": "",
+           "t": ": { n: 20, keys: "
+          },
+          {
+           "v": "xa",
+           "t": "125575"
+          },
+          {
+           "v": "",
+           "t": ", docs: 20, ms: "
+          },
+          {
+           "v": "xa",
+           "t": "103"
+          },
+          {
+           "v": "",
+           "t": " },\n"
+          },
+          {
+           "v": "ok",
+           "t": "ESR"
+          },
+          {
+           "v": "",
+           "t": ": { n: 20, keys: "
+          },
+          {
+           "v": "ok",
+           "t": "20216"
+          },
+          {
+           "v": "",
+           "t": ", docs: 20, ms: "
+          },
+          {
+           "v": "ok",
+           "t": "19"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ERS",
+           "nghia": "Equality, Range, Sort. The amount comes before the date, so it collects everything and then sorts."
+          },
+          {
+           "v": "ok",
+           "t": "ESR",
+           "nghia": "Equality, Sort, Range. The index is already by date: start from the newest and stop when there is enough."
+          }
+         ]
+        },
+        {
+         "ten": "A sort that spills",
+         "mau": [
+          {
+           "v": "",
+           "t": "stage: 'SORT',\nnReturned: 1000000,\ntotalDataSizeSorted_MB: "
+          },
+          {
+           "v": "xa",
+           "t": "263.6"
+          },
+          {
+           "v": "",
+           "t": ",\nmemLimit_MB: "
+          },
+          {
+           "v": "gv",
+           "t": "100"
+          },
+          {
+           "v": "",
+           "t": ",\nusedDisk: "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100",
+           "nghia": "Each sort may use 100 MB of memory."
+          },
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "Past that it writes to disk, and slows right down."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Status equals PAID, amount above a limit, sorted by date. Which index?",
+      "dapAn": [
+       "`{ trangThai: 1, tong: 1, ngay: -1 }`",
+       "`{ trangThai: 1, ngay: -1, tong: 1 }`",
+       "Three separate indexes"
+      ],
+      "dung": 1,
+      "vi": "Equality, then sort, then range."
+     },
+     {
+      "hoi": "Is the rule always right?",
+      "dapAn": [
+       "Always, because the order of fields never changes how the index works",
+       "Never",
+       "No, when the range leaves only a few orders, putting it first wins"
+      ],
+      "dung": 2,
+      "vi": "Measure with explain on real data."
+     },
+     {
+      "hoi": "Does `{ trangThai: 1, ngay: -1 }` help a query on the date alone?",
+      "dapAn": [
+       "No, the first field is missing",
+       "Only ascending",
+       "Yes"
+      ],
+      "dung": 0,
+      "vi": "Like searching first names in a book sorted by surname."
+     }
+    ]
+   }
+  },
+  "mgo-4-6-truy-van-cham": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ô tìm kiếm có index mà vẫn mất 620 mili giây. Thiếu đúng một ký tự: dấu `^` ở đầu mẫu tìm. Bài này đi tìm truy vấn chậm từ log tới thủ phạm.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Từ log tới nguyên nhân",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Slow query",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"ns\":\"ch4.don\",\"planSummary\":"
+          },
+          {
+           "v": "xa",
+           "t": "\"COLLSCAN\""
+          },
+          {
+           "v": "",
+           "t": ",\"keysExamined\":"
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ",\"docsExamined\":"
+          },
+          {
+           "v": "xa",
+           "t": "1000000"
+          },
+          {
+           "v": "",
+           "t": ",\"nreturned\":null,\"durationMillis\":"
+          },
+          {
+           "v": "gv",
+           "t": "355"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"COLLSCAN\"",
+           "nghia": "Đọc cả collection."
+          },
+          {
+           "v": "xa",
+           "t": "1000000",
+           "nghia": "Một triệu đơn được mở ra xem."
+          },
+          {
+           "v": "gv",
+           "t": "355",
+           "nghia": "Mặc định chỉ thao tác trên 100 mili giây mới được ghi vào log."
+          }
+         ]
+        },
+        {
+         "ten": "Tìm kiếm",
+         "mau": [
+          {
+           "v": "",
+           "t": "regex: "
+          },
+          {
+           "v": "ok",
+           "t": "'/^KH0123/'"
+          },
+          {
+           "v": "",
+           "t": ",\nkeys: "
+          },
+          {
+           "v": "ok",
+           "t": "198"
+          },
+          {
+           "v": "",
+           "t": ",\nregex: "
+          },
+          {
+           "v": "xa",
+           "t": "'/0123/'"
+          },
+          {
+           "v": "",
+           "t": ",\nkeys: "
+          },
+          {
+           "v": "xa",
+           "t": "1000000"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'/^KH0123/'",
+           "nghia": "Biết chữ đầu nên nhảy thẳng tới một đoạn của index."
+          },
+          {
+           "v": "xa",
+           "t": "'/0123/'",
+           "nghia": "Ở giữa chuỗi: phải xem hết một triệu khoá. Vẫn ghi IXSCAN, đừng bị lừa."
+          }
+         ]
+        },
+        {
+         "ten": "maxTimeMS",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "MaxTimeMSExpired"
+          },
+          {
+           "v": "",
+           "t": " (mã "
+          },
+          {
+           "v": "gv",
+           "t": "50"
+          },
+          {
+           "v": "",
+           "t": "): operation exceeded time limit"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "MaxTimeMSExpired",
+           "nghia": "Hết hạn giờ thì máy chủ dừng và nhả tài nguyên."
+          },
+          {
+           "v": "gv",
+           "t": "50",
+           "nghia": "Mã lỗi để app trả lời khách cho tử tế."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Một truy vấn nhanh chạy hàng nghìn lần, một truy vấn chậm chạy một lần. Nhìn con số nào để chọn?",
+      "dapAn": [
+       "Tổng thời gian",
+       "Số dòng trả về",
+       "Lần chạy lâu nhất"
+      ],
+      "dung": 0,
+      "vi": "Gom theo hình dạng truy vấn rồi cộng lại."
+     },
+     {
+      "hoi": "Truy vấn đang chạy làm nghẽn máy chủ. Làm gì ngay?",
+      "dapAn": [
+       "Tìm bằng `currentOp` rồi `killOp`",
+       "Thêm RAM",
+       "Khởi động lại máy chủ cho sạch hẳn"
+      ],
+      "dung": 0,
+      "vi": "Rồi mới đi sửa index."
+     },
+     {
+      "hoi": "Làm sao để không ai lỡ đưa truy vấn quét cả bảng lên máy thật?",
+      "dapAn": [
+       "Tắt log",
+       "Nhắc nhau",
+       "Bật `notablescan` ở môi trường test"
+      ],
+      "dung": 2,
+      "vi": "Thiếu index là test đỏ ngay."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A search box with an index still takes 620 milliseconds. It is missing one character: the `^` at the start of the pattern. This lesson tracks slow queries from the log to the culprit.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "From the log to the cause",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Slow query",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"ns\":\"ch4.don\",\"planSummary\":"
+          },
+          {
+           "v": "xa",
+           "t": "\"COLLSCAN\""
+          },
+          {
+           "v": "",
+           "t": ",\"keysExamined\":"
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ",\"docsExamined\":"
+          },
+          {
+           "v": "xa",
+           "t": "1000000"
+          },
+          {
+           "v": "",
+           "t": ",\"nreturned\":null,\"durationMillis\":"
+          },
+          {
+           "v": "gv",
+           "t": "355"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"COLLSCAN\"",
+           "nghia": "The whole collection was read."
+          },
+          {
+           "v": "xa",
+           "t": "1000000",
+           "nghia": "A million orders opened."
+          },
+          {
+           "v": "gv",
+           "t": "355",
+           "nghia": "By default only operations over 100 milliseconds are logged."
+          }
+         ]
+        },
+        {
+         "ten": "Search",
+         "mau": [
+          {
+           "v": "",
+           "t": "regex: "
+          },
+          {
+           "v": "ok",
+           "t": "'/^KH0123/'"
+          },
+          {
+           "v": "",
+           "t": ",\nkeys: "
+          },
+          {
+           "v": "ok",
+           "t": "198"
+          },
+          {
+           "v": "",
+           "t": ",\nregex: "
+          },
+          {
+           "v": "xa",
+           "t": "'/0123/'"
+          },
+          {
+           "v": "",
+           "t": ",\nkeys: "
+          },
+          {
+           "v": "xa",
+           "t": "1000000"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'/^KH0123/'",
+           "nghia": "The first letters are known, so it jumps to one part of the index."
+          },
+          {
+           "v": "xa",
+           "t": "'/0123/'",
+           "nghia": "Anywhere in the text: all million keys are checked. It still says IXSCAN, so do not be fooled."
+          }
+         ]
+        },
+        {
+         "ten": "maxTimeMS",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "MaxTimeMSExpired"
+          },
+          {
+           "v": "",
+           "t": " (code "
+          },
+          {
+           "v": "gv",
+           "t": "50"
+          },
+          {
+           "v": "",
+           "t": "): operation exceeded time limit"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "MaxTimeMSExpired",
+           "nghia": "Out of time, so the server stops and frees its resources."
+          },
+          {
+           "v": "gv",
+           "t": "50",
+           "nghia": "The code your app checks to answer politely."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A fast query runs thousands of times, a slow one runs once. Which number decides?",
+      "dapAn": [
+       "The total time",
+       "Rows returned",
+       "The longest run"
+      ],
+      "dung": 0,
+      "vi": "Group by query shape and add up."
+     },
+     {
+      "hoi": "A running query is choking the server. What do you do now?",
+      "dapAn": [
+       "Find it with `currentOp`, then `killOp`",
+       "Add RAM",
+       "Restart the whole server to clear it all"
+      ],
+      "dung": 0,
+      "vi": "Then go and fix the index."
+     },
+     {
+      "hoi": "How do you stop full scans from reaching production?",
+      "dapAn": [
+       "Turn off logging",
+       "Remind people",
+       "Turn on `notablescan` in the test environment"
+      ],
+      "dung": 2,
+      "vi": "A missing index turns the test red."
+     }
+    ],
+    "dichTu": {
+     "MaxTimeMSExpired (code 50): operation exceeded time limit": "MaxTimeMSExpired (mã 50): operation exceeded time limit"
+    }
+   }
+  },
+  "mgo-5-1-pipeline-co-ban": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Báo cáo doanh thu mọi thành phố đều bằng 0. Không có lỗi nào. Có người gõ `$totl`. Pipeline không cãi bạn, nên phải biết cách kiểm từng chặng.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đi qua từng chặng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đếm từng chặng",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ "
+          },
+          {
+           "v": "tu",
+           "t": "banDau"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "tu",
+           "t": "sauMatch"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "903"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "tu",
+           "t": "sauGroup"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "banDau",
+           "nghia": "Số đơn lúc đầu."
+          },
+          {
+           "v": "gv",
+           "t": "903",
+           "nghia": "Sau `$match`: chỉ còn đơn đã trả tiền."
+          },
+          {
+           "v": "ok",
+           "t": "6",
+           "nghia": "Sau `$group`: mỗi thành phố một dòng."
+          }
+         ]
+        },
+        {
+         "ten": "Thiếu dấu đô la",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ { _id: "
+          },
+          {
+           "v": "xa",
+           "t": "'shipTo.city'"
+          },
+          {
+           "v": "",
+           "t": ", soDon: "
+          },
+          {
+           "v": "xa",
+           "t": "903"
+          },
+          {
+           "v": "",
+           "t": " } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'shipTo.city'",
+           "nghia": "Thiếu `$` thì đây là một chữ, không phải trường. Mọi đơn rơi vào một nhóm."
+          }
+         ]
+        },
+        {
+         "ten": "Gõ sai tên",
+         "mau": [
+          {
+           "v": "",
+           "t": "doanhThu: "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Trường `totl` không có thật, cộng cái không có thì ra 0."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`$match` nên đặt ở đâu?",
+      "dapAn": [
+       "Cuối",
+       "Càng sớm càng tốt",
+       "Đâu cũng được"
+      ],
+      "dung": 1,
+      "vi": "Ít dữ liệu đi tiếp hơn, và chỉ ở đầu nó mới dùng được index."
+     },
+     {
+      "hoi": "`$avg` của trường `pages` khi chỉ 8 trong 60 sản phẩm có trường đó?",
+      "dapAn": [
+       "Báo lỗi",
+       "Chia cho 8",
+       "Chia cho 60"
+      ],
+      "dung": 1,
+      "vi": "Hãy ghi rõ bạn đang tính trung bình của ai."
+     },
+     {
+      "hoi": "`$first` trong `$group` mà không `$sort` trước thì sao?",
+      "dapAn": [
+       "Lấy cái máy chủ đọc trúng trước",
+       "Cái cũ nhất, vì `_id` tăng dần",
+       "Báo lỗi"
+      ],
+      "dung": 0,
+      "vi": "Hôm nay đúng, mai có thể khác."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The revenue report shows 0 for every city, with no error. Somebody typed `$totl`. A pipeline never argues, so you need to know how to check each stage.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Stage by stage",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Count each stage",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ "
+          },
+          {
+           "v": "tu",
+           "t": "banDau"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "tu",
+           "t": "sauMatch"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "903"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "tu",
+           "t": "sauGroup"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "banDau",
+           "nghia": "`banDau`: orders at the start."
+          },
+          {
+           "v": "gv",
+           "t": "903",
+           "nghia": "After `$match`: only paid orders."
+          },
+          {
+           "v": "ok",
+           "t": "6",
+           "nghia": "After `$group`: one row per city."
+          }
+         ]
+        },
+        {
+         "ten": "Missing dollar",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ { _id: "
+          },
+          {
+           "v": "xa",
+           "t": "'shipTo.city'"
+          },
+          {
+           "v": "",
+           "t": ", soDon: "
+          },
+          {
+           "v": "xa",
+           "t": "903"
+          },
+          {
+           "v": "",
+           "t": " } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'shipTo.city'",
+           "nghia": "Without `$` this is text, not a field. Every order falls into one group."
+          }
+         ]
+        },
+        {
+         "ten": "A typo",
+         "mau": [
+          {
+           "v": "",
+           "t": "doanhThu: "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "There is no field `totl`, and adding nothing gives 0."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Where does `$match` belong?",
+      "dapAn": [
+       "At the end",
+       "As early as possible",
+       "Anywhere"
+      ],
+      "dung": 1,
+      "vi": "Less data flows on, and only at the start can it use an index."
+     },
+     {
+      "hoi": "`$avg` of `pages` when only 8 of 60 products have it?",
+      "dapAn": [
+       "An error",
+       "Divide by 8",
+       "Divide by 60"
+      ],
+      "dung": 1,
+      "vi": "Say clearly whose average it is."
+     },
+     {
+      "hoi": "`$first` in a `$group` without a `$sort` before it?",
+      "dapAn": [
+       "Whatever the server happened to read first",
+       "The oldest, since `_id` always goes up",
+       "An error"
+      ],
+      "dung": 0,
+      "vi": "Right today, different tomorrow."
+     }
+    ]
+   }
+  },
+  "mgo-5-2-unwind-lookup": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Doanh thu 110 tỉ. Cả công ty vui, tới khi có người nhận ra số thật là 36,9 tỉ. Mỗi đơn đã được cộng một lần cho mỗi món hàng trong đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Tách mảng thì nhân dòng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cộng sai",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "dung_khongTrai"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "ok",
+           "t": "'36926959600'"
+          },
+          {
+           "v": "",
+           "t": "),\n"
+          },
+          {
+           "v": "tu",
+           "t": "sai_congSauUnwind"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "xa",
+           "t": "'110864794000'"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'36926959600'",
+           "nghia": "Cộng tổng tiền trước khi tách."
+          },
+          {
+           "v": "xa",
+           "t": "'110864794000'",
+           "nghia": "Cộng sau khi tách: gấp ba lần thật."
+          }
+         ]
+        },
+        {
+         "ten": "Dòng biến mất",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ _id: "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ", items: 'A' },\n{ _id: "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ", items: 'B' },\n{ _id: "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": ", items: 'C' }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Đơn 1 có hai món nên thành hai dòng."
+          },
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Đơn 2 và đơn 3 không có món nào, và biến mất khỏi báo cáo."
+          }
+         ]
+        },
+        {
+         "ten": "$lookup",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ strategy: "
+          },
+          {
+           "v": "xa",
+           "t": "'NestedLoopJoin'"
+          },
+          {
+           "v": "",
+           "t": ", ms: "
+          },
+          {
+           "v": "xa",
+           "t": "4741"
+          },
+          {
+           "v": "",
+           "t": ", soDonTimDuoc: 385 }\n{ strategy: "
+          },
+          {
+           "v": "ok",
+           "t": "'IndexedLoopJoin'"
+          },
+          {
+           "v": "",
+           "t": ", ms: "
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": ", keys: 385, soDonTimDuoc: 385 }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'NestedLoopJoin'",
+           "nghia": "Không có index bên kia: quét cả collection cho từng khách."
+          },
+          {
+           "v": "ok",
+           "t": "'IndexedLoopJoin'",
+           "nghia": "Có index trên `foreignField`: 6 mili giây."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Năm khách chi nhiều nhất kèm tên. Đặt `$lookup` ở đâu?",
+      "dapAn": [
+       "Sau `$limit`",
+       "Đầu tiên",
+       "Trước `$group`"
+      ],
+      "dung": 0,
+      "vi": "Ghép 5 lần thay cho hàng nghìn lần."
+     },
+     {
+      "hoi": "Muốn giữ cả đơn không có món nào khi tách mảng?",
+      "dapAn": [
+       "`$match`",
+       "`includeArrayIndex`",
+       "`preserveNullAndEmptyArrays: true`"
+      ],
+      "dung": 2,
+      "vi": "Báo cáo số đơn thì gần như luôn cần nó."
+     },
+     {
+      "hoi": "`$lookup` không tìm thấy gì thì trả về gì?",
+      "dapAn": [
+       "Bỏ tài liệu đó",
+       "null",
+       "Mảng rỗng"
+      ],
+      "dung": 2,
+      "vi": "Rồi `$unwind` ngay sau đó mới làm mất tài liệu."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Revenue of 110 billion. The whole company celebrates until someone notices the real figure is 36.9. Each order had been added once for every item in it.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Unwinding multiplies rows",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The wrong sum",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "dung_khongTrai"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "ok",
+           "t": "'36926959600'"
+          },
+          {
+           "v": "",
+           "t": "),\n"
+          },
+          {
+           "v": "tu",
+           "t": "sai_congSauUnwind"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "xa",
+           "t": "'110864794000'"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'36926959600'",
+           "nghia": "Totals added before unwinding."
+          },
+          {
+           "v": "xa",
+           "t": "'110864794000'",
+           "nghia": "Added afterwards: three times the truth."
+          }
+         ]
+        },
+        {
+         "ten": "Rows that vanish",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ _id: "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ", items: 'A' },\n{ _id: "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ", items: 'B' },\n{ _id: "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": ", items: 'C' }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Order 1 has two items, so two rows."
+          },
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Orders 2 and 3 have no items and drop out of the report."
+          }
+         ]
+        },
+        {
+         "ten": "$lookup",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ strategy: "
+          },
+          {
+           "v": "xa",
+           "t": "'NestedLoopJoin'"
+          },
+          {
+           "v": "",
+           "t": ", ms: "
+          },
+          {
+           "v": "xa",
+           "t": "4741"
+          },
+          {
+           "v": "",
+           "t": ", soDonTimDuoc: 385 }\n{ strategy: "
+          },
+          {
+           "v": "ok",
+           "t": "'IndexedLoopJoin'"
+          },
+          {
+           "v": "",
+           "t": ", ms: "
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": ", keys: 385, soDonTimDuoc: 385 }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'NestedLoopJoin'",
+           "nghia": "No index on the other side: a full scan for every customer."
+          },
+          {
+           "v": "ok",
+           "t": "'IndexedLoopJoin'",
+           "nghia": "With an index on `foreignField`: 6 milliseconds."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The five top spenders with their names. Where does `$lookup` go?",
+      "dapAn": [
+       "After `$limit`",
+       "First",
+       "Before `$group`"
+      ],
+      "dung": 0,
+      "vi": "Five joins instead of thousands."
+     },
+     {
+      "hoi": "You want to keep orders without items when unwinding?",
+      "dapAn": [
+       "`$match`",
+       "`includeArrayIndex`",
+       "`preserveNullAndEmptyArrays: true`"
+      ],
+      "dung": 2,
+      "vi": "A report that counts orders almost always needs it."
+     },
+     {
+      "hoi": "What does `$lookup` give when nothing matches?",
+      "dapAn": [
+       "The document is dropped",
+       "null",
+       "An empty array"
+      ],
+      "dung": 2,
+      "vi": "It is the `$unwind` right after that loses the document."
+     }
+    ]
+   }
+  },
+  "mgo-6-1-nguyen-tu-mot-tai-lieu": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bốn tiến trình, mỗi cái bỏ 50 món vào cùng một giỏ. Đáng lẽ 200, giỏ chỉ có 197. Ba món biến mất vì ai cũng ghi lại cả giỏ theo trí nhớ của mình.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ghi mù và ghi có kiểm",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Hai giỏ",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "GIO-THO"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "197"
+          },
+          {
+           "v": "",
+           "t": " món, tong 1871500, v undefined\n"
+          },
+          {
+           "v": "ok",
+           "t": "GIO-VER"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " món, tong 1900000, v "
+          },
+          {
+           "v": "gv",
+           "t": "200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "197",
+           "nghia": "Đọc giỏ, thêm món, ghi lại cả giỏ. Ai ghi sau thì đè mất món của người trước."
+          },
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "Chỉ ghi khi số phiên bản còn đúng như lúc đọc. Lệch thì đọc lại."
+          },
+          {
+           "v": "gv",
+           "t": "200",
+           "nghia": "Số phiên bản tăng một sau mỗi lần ghi."
+          }
+         ]
+        },
+        {
+         "ten": "Hết hàng",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "matchedCount",
+           "nghia": "Điều kiện \"còn từ 2 chiếc\" nằm trong bộ lọc."
+          },
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Không khớp nghĩa là hết hàng. Không đọc số này là trả lời khách sai."
+          }
+         ]
+        },
+        {
+         "ten": "409",
+         "mau": [
+          {
+           "v": "",
+           "t": "tab điện thoại → "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " {\"v\":1}\ntab laptop     → "
+          },
+          {
+           "v": "xa",
+           "t": "409"
+          },
+          {
+           "v": "",
+           "t": " {\"loi\":\"Giỏ đã đổi ở nơi khác, tải lại rồi thử lại\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "Người tới trước thắng."
+          },
+          {
+           "v": "xa",
+           "t": "409",
+           "nghia": "Người sau được báo là dữ liệu đã đổi, thay vì lặng lẽ đè lên."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`updateMany` cộng 1 điểm cho mọi người bị ngắt giữa chừng. Chạy lại luôn được không?",
+      "dapAn": [
+       "Nó tự hoàn tác",
+       "Không, có người sẽ được cộng hai lần",
+       "Được, vì lệnh cộng chạy lại không đổi kết quả"
+      ],
+      "dung": 1,
+      "vi": "Đánh dấu ai đã được cộng ngay trong cùng lệnh đó."
+     },
+     {
+      "hoi": "Sửa nhiều trường trong một tài liệu có cần transaction không?",
+      "dapAn": [
+       "Cần, nếu không có trường đổi trước trường sau",
+       "Không, một tài liệu luôn đổi trọn vẹn",
+       "Chỉ khi có mảng"
+      ],
+      "dung": 1,
+      "vi": "Đó là lý do nên để những thứ đổi cùng nhau vào chung một tài liệu."
+     },
+     {
+      "hoi": "Chuyển tiền bằng hai lệnh rời. Người khác có thể thấy gì?",
+      "dapAn": [
+       "Số tiền bị nhân đôi, có mặt ở cả hai bên",
+       "Lỗi",
+       "Lúc tiền đã rời bên này mà chưa tới bên kia"
+      ],
+      "dung": 2,
+      "vi": "Bài sau dùng transaction để đóng khe đó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Four processes each add 50 items to one cart. It should hold 200 and has 197. Three vanished because everybody wrote the whole cart back from memory.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Blind writes and checked writes",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Two carts",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "PLAIN"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "197"
+          },
+          {
+           "v": "",
+           "t": " items, total 1871500, v undefined\n"
+          },
+          {
+           "v": "ok",
+           "t": "VERSIONED"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " items, total 1900000, v "
+          },
+          {
+           "v": "gv",
+           "t": "200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "197",
+           "nghia": "Read the cart, add an item, write it all back. The later writer wipes out the earlier one."
+          },
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "Write only if the version is still the one you read. If not, read again."
+          },
+          {
+           "v": "gv",
+           "t": "200",
+           "nghia": "The version goes up by one with every write."
+          }
+         ]
+        },
+        {
+         "ten": "Sold out",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "matchedCount",
+           "nghia": "The condition \"at least 2 left\" is part of the filter."
+          },
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "No match means sold out. Ignore this number and you lie to the customer."
+          }
+         ]
+        },
+        {
+         "ten": "409",
+         "mau": [
+          {
+           "v": "",
+           "t": "phone tab  → "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " {\"v\":1}\nlaptop tab → "
+          },
+          {
+           "v": "xa",
+           "t": "409"
+          },
+          {
+           "v": "",
+           "t": " {\"loi\":\"The cart changed elsewhere, reload and try again\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "The first one wins."
+          },
+          {
+           "v": "xa",
+           "t": "409",
+           "nghia": "The second is told the data has changed, instead of silently overwriting it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "An `updateMany` adding 1 point to everyone is cut off halfway. Can you just run it again?",
+      "dapAn": [
+       "It rolls back by itself",
+       "No, some people would get it twice",
+       "Yes, adding again never changes the result"
+      ],
+      "dung": 1,
+      "vi": "Mark who has been done in the same update."
+     },
+     {
+      "hoi": "Do you need a transaction to change several fields of one document?",
+      "dapAn": [
+       "Yes, or one field may change before the other",
+       "No, a single document always changes as a whole",
+       "Only with arrays"
+      ],
+      "dung": 1,
+      "vi": "That is why things that change together belong in one document."
+     },
+     {
+      "hoi": "You move money with two separate updates. What may others see?",
+      "dapAn": [
+       "The same money present on both sides at the same time",
+       "An error",
+       "The money gone from one side and not yet on the other"
+      ],
+      "dung": 2,
+      "vi": "The next lesson closes that gap with a transaction."
+     }
+    ],
+    "dichTu": {
+     "PLAIN: 197 items, total 1871500, v undefined": "GIO-THO: 197 món, tong 1871500, v undefined",
+     "VERSIONED: 200 items, total 1900000, v 200": "GIO-VER: 200 món, tong 1900000, v 200",
+     "phone tab  → 200 {\"v\":1}": "tab điện thoại → 200 {\"v\":1}",
+     "laptop tab → 409 {\"loi\":\"The cart changed elsewhere, reload and try again\"}": "tab laptop     → 409 {\"loi\":\"Giỏ đã đổi ở nơi khác, tải lại rồi thử lại\"}"
+    }
+   }
+  },
+  "mgo-6-2-transaction": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "30 đơn thành công, mà hàm của bạn đã chạy 261 lần. Đó không phải lỗi, đó là cách transaction của MongoDB làm việc. Vì vậy đừng gửi email ở trong đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Tranh nhau thì làm lại",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đặt hàng",
+         "mau": [
+          {
+           "v": "",
+           "t": "kết quả 40 đơn: {\"ok\":"
+          },
+          {
+           "v": "ok",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": ",\"het\":"
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": "}\ncallback đã chạy: "
+          },
+          {
+           "v": "xa",
+           "t": "261"
+          },
+          {
+           "v": "",
+           "t": " lần cho "
+          },
+          {
+           "v": "ok",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": " đơn commit"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "30",
+           "nghia": "Đúng bằng số hàng trong kho."
+          },
+          {
+           "v": "gv",
+           "t": "10",
+           "nghia": "Bị từ chối vì hết hàng."
+          },
+          {
+           "v": "xa",
+           "t": "261",
+           "nghia": "Hai transaction đụng cùng một tài liệu thì một bên phải huỷ và chạy lại từ đầu."
+          }
+         ]
+        },
+        {
+         "ten": "Quên session",
+         "mau": [
+          {
+           "v": "",
+           "t": "transaction huỷ: cổng thanh toán từ chối\nví AN: "
+          },
+          {
+           "v": "ok",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": "\nnhật ký còn lại: [{\"vi\":\"AN\",\"tien\":"
+          },
+          {
+           "v": "xa",
+           "t": "-50000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "100000",
+           "nghia": "Ví được trả lại đủ."
+          },
+          {
+           "v": "xa",
+           "t": "-50000",
+           "nghia": "Nhưng dòng nhật ký vẫn còn, vì lệnh đó quên truyền `session` nên nằm ngoài transaction."
+          }
+         ]
+        },
+        {
+         "ten": "Để quá lâu",
+         "mau": [
+          {
+           "v": "",
+           "t": "commit sau "
+          },
+          {
+           "v": "gv",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": " giây: "
+          },
+          {
+           "v": "xa",
+           "t": "NoSuchTransaction"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "NoSuchTransaction",
+           "nghia": "Máy chủ đã tự huỷ transaction mở quá hạn. Mặc định là 60 giây, bài này đặt 3 để thử."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lỗi \"Transaction numbers are only allowed on a replica set member\" nghĩa là gì?",
+      "dapAn": [
+       "Sai mật khẩu",
+       "MongoDB đang chạy một mình, chưa bật replica set",
+       "Hai máy chủ đang dùng trùng nhau một số transaction"
+      ],
+      "dung": 1,
+      "vi": "Một thành viên cũng được, miễn là khởi tạo."
+     },
+     {
+      "hoi": "Gửi email xác nhận nên đặt ở đâu?",
+      "dapAn": [
+       "Trong hàm của transaction",
+       "Trước khi mở",
+       "Sau khi commit xong"
+      ],
+      "dung": 2,
+      "vi": "Trong đó thì khách có thể nhận nhiều thư."
+     },
+     {
+      "hoi": "Khi nào mới cần transaction nhiều tài liệu?",
+      "dapAn": [
+       "Khi hai tài liệu phải đổi cùng nhau và không gộp làm một được",
+       "Không bao giờ",
+       "Mọi lần ghi vào từ hai trường trở lên trong cùng một tài liệu"
+      ],
+      "dung": 0,
+      "vi": "Thiết kế tốt thì ít khi cần."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "30 orders went through and your function ran 261 times. That is not a bug, it is how MongoDB transactions work. So never send an e-mail from inside one.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Collide and start over",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Ordering",
+         "mau": [
+          {
+           "v": "",
+           "t": "result of 40 orders: {\"ok\":"
+          },
+          {
+           "v": "ok",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": ",\"het\":"
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": "}\ncallback ran: "
+          },
+          {
+           "v": "xa",
+           "t": "261"
+          },
+          {
+           "v": "",
+           "t": " times for "
+          },
+          {
+           "v": "ok",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": " committed orders"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "30",
+           "nghia": "Exactly what was in stock."
+          },
+          {
+           "v": "gv",
+           "t": "10",
+           "nghia": "Refused, sold out."
+          },
+          {
+           "v": "xa",
+           "t": "261",
+           "nghia": "When two transactions touch one document, one is cancelled and starts again."
+          }
+         ]
+        },
+        {
+         "ten": "Forgotten session",
+         "mau": [
+          {
+           "v": "",
+           "t": "transaction cancelled: the payment gateway refused\nwallet AN: "
+          },
+          {
+           "v": "ok",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": "\nlog left behind: [{\"vi\":\"AN\",\"tien\":"
+          },
+          {
+           "v": "xa",
+           "t": "-50000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "100000",
+           "nghia": "The wallet is back to normal."
+          },
+          {
+           "v": "xa",
+           "t": "-50000",
+           "nghia": "But the log entry stayed, because that call forgot `session` and ran outside the transaction."
+          }
+         ]
+        },
+        {
+         "ten": "Too slow",
+         "mau": [
+          {
+           "v": "",
+           "t": "commit after "
+          },
+          {
+           "v": "gv",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": " seconds: "
+          },
+          {
+           "v": "xa",
+           "t": "NoSuchTransaction"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "NoSuchTransaction",
+           "nghia": "The server cancelled a transaction that stayed open too long. The default is 60 seconds, set to 3 here."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does \"Transaction numbers are only allowed on a replica set member\" mean?",
+      "dapAn": [
+       "Wrong password",
+       "MongoDB runs standalone, without a replica set",
+       "Two servers are using the same transaction number"
+      ],
+      "dung": 1,
+      "vi": "A single member is enough, as long as it is initialised."
+     },
+     {
+      "hoi": "Where should the confirmation e-mail be sent?",
+      "dapAn": [
+       "Inside the transaction function",
+       "Before it starts",
+       "After the commit"
+      ],
+      "dung": 2,
+      "vi": "Inside, a customer could get several."
+     },
+     {
+      "hoi": "When do you need a multi-document transaction?",
+      "dapAn": [
+       "When two documents must change together and cannot be one",
+       "Never",
+       "Whenever you write two or more fields of the same document"
+      ],
+      "dung": 0,
+      "vi": "A good design rarely needs one."
+     }
+    ],
+    "dichTu": {
+     "result of 40 orders: {\"ok\":30,\"het\":10}": "kết quả 40 đơn: {\"ok\":30,\"het\":10}",
+     "callback ran: 261 times for 30 committed orders": "callback đã chạy: 261 lần cho 30 đơn commit",
+     "transaction cancelled: the payment gateway refused": "transaction huỷ: cổng thanh toán từ chối",
+     "wallet AN: 100000": "ví AN: 100000",
+     "log left behind: [{\"vi\":\"AN\",\"tien\":-50000": "nhật ký còn lại: [{\"vi\":\"AN\",\"tien\":-50000",
+     "commit after 8 seconds: NoSuchTransaction": "commit sau 8 giây: NoSuchTransaction"
+    }
    }
   }
  }

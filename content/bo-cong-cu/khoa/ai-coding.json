@@ -1,0 +1,35 @@
+{
+  "khoa": "ai-coding",
+  "ngayKiem": "2026-12-23",
+  "sau": "ai-0-9-bat-dau-khi-khong-co",
+  "caiDat": "ai-0-2-chon-cong-cu",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 3
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-8-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

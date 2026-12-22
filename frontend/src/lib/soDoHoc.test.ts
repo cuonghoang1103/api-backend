@@ -135,7 +135,7 @@ test('catTu: cắt ở ranh giới từ, không để dấu treo', () => {
 });
 
 test('tiếng Anh: thời lượng và số nhiều', () => {
-  assert.deepEqual([gioChu(19, 'en'), gioChu(116, 'en'), gioChu(120, 'en'), gioChu(0, 'en'), gioChu(116, 'vi')], ['19 min', '1 h 56 min', '2 h', '', '1 giờ 56 phút']);
+  assert.deepEqual([gioChu(19, 'en'), gioChu(116, 'en'), gioChu(120, 'en'), gioChu(0, 'en'), gioChu(116, 'vi')], ['19~min', '1~h 56~min', '2~h', '', '1~giờ 56~phút'].map((x) => x.replaceAll('~', '\u00a0')));
   assert.deepEqual([soNhieu(1, 'step'), soNhieu(2, 'step'), soNhieu(0, 'step')], ['step', 'steps', 'steps']);
 });
 

@@ -1,0 +1,68 @@
+{
+  "khoa": "multiplatform-mobile-app-development",
+  "ma": "MMA301",
+  "ngayKiem": "2026-12-23",
+  "sau": "mma301-chuan-dau-ra",
+  "caiDat": "mma301-cong-cu",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 16
+    },
+    {
+      "id": "android-studio",
+      "muc": "ngay",
+      "soBai": 6
+    },
+    {
+      "id": "xcode",
+      "muc": "ngay",
+      "soBai": 7
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "expo-go",
+      "muc": "ngay",
+      "soBai": 21
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "mma301-d3-5-redux-toolkit",
+      "soBai": 12
+    },
+    {
+      "id": "react-devtools",
+      "muc": "toi",
+      "bai": "mma301-d1-5-virtual-dom-render",
+      "soBai": 6
+    },
+    {
+      "id": "figma",
+      "muc": "nangcao",
+      "bai": "mma301-d1-8-styled-components-theme",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Lấy màu và cỡ chữ (design token) từ bản thiết kế vào app.",
+        "en": "Brings colours and text sizes (design tokens) from the design into the app."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-18-1",
+    "tool-5-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

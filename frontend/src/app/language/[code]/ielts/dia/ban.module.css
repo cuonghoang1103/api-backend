@@ -145,9 +145,11 @@
 
 
 @container (max-width: 480px) {
-  .nutTren { gap: 8px; padding: 12px 10px 0; }
+  /* một hàng vuốt ngang như tủ chữ và trang bài, mép phải mờ dần cho biết còn nút */
+  .nutTren { flex-wrap: nowrap; justify-content: flex-start; gap: 8px; padding: 12px 44px 14px 10px; overflow-x: auto; scroll-padding-inline: 10px 46px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 46px), transparent); }
+  .nutTren::-webkit-scrollbar { display: none; }
   .nutTren > div { display: contents; }
-  .nutTren .nhan { flex: 1 1 auto; padding: 0 10px; font-size: 15px; letter-spacing: 0; }
+  .nutTren .nhan { flex: none; padding: 0 12px; font-size: 15px; letter-spacing: 0; }
   .thu { gap: 0; }
   .lich > div { padding: 8% 6% 9%; }
 }

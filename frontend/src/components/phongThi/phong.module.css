@@ -4,6 +4,8 @@
 .dau h1 { font-size: 17px; line-height: 1.35; font-weight: 700; }
 .dau p { font-size: 14px; color: var(--n2); }
 .tde { min-width: 0; flex: 1; }
+/* Bản đầy đủ và bản gọn của tên đề, tiến độ, nút thoát. */
+.hep { display: none; }
 .tde h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gio { margin-left: auto; font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
 .gio[data-gap='true'] { color: var(--cam); }
@@ -109,5 +111,18 @@
   .pt .pa button { font-size: calc(16px * var(--co, 1)); min-height: 56px; padding: 9px 14px 9px 9px; gap: 12px; }
   .bangCc { position: fixed; right: 12px; left: 12px; top: 66px; width: auto; }
 }
-@media (max-width: 420px) { .dau { gap: 8px; padding: 8px 12px; } .pt .dau button, .pt .dau a { padding: 0 11px; } .gio { font-size: 19px; } }
+@media (max-width: 600px) {
+  .rong { display: none; }
+  .hep { display: inline; }
+  .dau { gap: 8px; padding: 8px 12px; }
+  .pt .dau button, .pt .dau a { padding: 0 11px; }
+  .pt .thoat { min-width: 44px; padding: 0 !important; font-size: 19px; }
+  .gio { font-size: 19px; }
+}
+@media (max-width: 380px) {
+  .dau { gap: 6px; padding: 8px 8px; }
+  .dau h1 { font-size: 14px; letter-spacing: -.01em; }
+  .pt .dau > button:last-child, .pt .dau > a:last-child { font-size: 15px; padding: 0 9px; }
+  .gio { font-size: 17.5px; }
+}
 @media (prefers-reduced-motion: reduce) { .vach i { transition: none; } }

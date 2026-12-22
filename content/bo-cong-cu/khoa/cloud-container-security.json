@@ -1,0 +1,50 @@
+{
+  "khoa": "cloud-container-security",
+  "ngayKiem": "2026-12-23",
+  "sau": "ccs-0-9-bat-dau-hoc-xong",
+  "caiDat": "ccs-0-1-lab",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 56
+    },
+    {
+      "id": "kubectl",
+      "muc": "ngay",
+      "soBai": 10
+    },
+    {
+      "id": "kind",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "awscli",
+      "muc": "ngay",
+      "soBai": 7
+    },
+    {
+      "id": "podman-desktop",
+      "muc": "nangcao",
+      "bai": "ccs-6-2-non-root",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Chạy container không cần tiến trình nền chạy bằng quyền root, để so với Docker.",
+        "en": "Runs containers without a root background process, to compare with Docker."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-9-1",
+    "tool-7-1",
+    "tool-10-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

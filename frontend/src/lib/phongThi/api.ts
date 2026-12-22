@@ -9,6 +9,8 @@ export interface MonThi {
   ma: string; ten: string; ky: number | null; nhom: NhomMon; hinh: string; web: boolean; tuKhoa: string;
   fe: number; pe: number; pt: number; kys: string[]; coTron: boolean;
 }
+/** Phần bìa của một môn. */
+export type MonDau = Omit<MonThi, 'kys' | 'coTron'>;
 export interface LuotThi {
   id: number; examId: number | null; cheDo: 'thi' | 'luyen' | 'cuongmini'; loai: LoaiDe; ma: string; tenMon: string; ky: string | null; nhan: string;
   luc: string; soCau: number; daLam: number; diem: number | null; thang: number; diemDat: number; dat: boolean | null;
@@ -34,11 +36,12 @@ export interface CauPhong {
   daKiem?: boolean; correctIndexes?: number[]; explanation?: string | null;
 }
 export interface LuotPhong { id: number; cheDo: 'thi' | 'luyen' | 'cuongmini'; batDau: string; hetHan: string | null; gioMayChu: string; daoCau?: boolean }
-export interface DePhong { id: number; ma: string | null; ten: string; thangDiem: number; diemDat: number; given: { url: string; ten: string } | null; soDapAn?: number; thamKhao?: boolean }
+/** `ngan` = mã môn (khoá web: loại đề), `ky` = học kỳ: hai mảnh của tên gọn trên điện thoại. */
+export interface DePhong { id: number; ma: string | null; ten: string; ngan?: string; ky?: string | null; thangDiem: number; diemDat: number; given: { url: string; ten: string } | null; soDapAn?: number; thamKhao?: boolean }
 export interface DuLieuPhong {
   kieu: 'FE' | 'VIET' | 'NOI' | 'CODE' | 'ZIP'; trangThai: string; duongKetQua: string; duongThoat: string;
   /** Chỉ khi kieu = ZIP. */
-  tenDe?: string; ma?: string | null;
+  tenDe?: string; ma?: string | null; ngan?: string; ky?: string | null;
   luot?: LuotPhong; de?: DePhong; cau?: CauPhong[]; traLoi?: Record<string, unknown>; co?: number[]; viTri?: number;
 }
 export interface KetQuaCau { dung: boolean | null; dapAn: number[]; giaiThich: string | null; chon: number[]; baiMau?: string | null; ketQuaMau?: string | null }

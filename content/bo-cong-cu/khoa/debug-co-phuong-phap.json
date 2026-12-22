@@ -1,0 +1,128 @@
+{
+  "khoa": "debug-co-phuong-phap",
+  "ngayKiem": "2026-12-23",
+  "sau": "dbg-0-9-bat-dau-khi-khong-co",
+  "caiDat": "dbg-0-1-moi-truong-lab",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "phienBan": "29",
+      "soBai": 10
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 15
+    },
+    {
+      "id": "intellij",
+      "muc": "ngay",
+      "soBai": 18,
+      "tuyChon": true
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "dbg-5-1-console",
+      "soBai": 21
+    },
+    {
+      "id": "postman",
+      "muc": "toi",
+      "bai": "dbg-6-2-curl-postman",
+      "soBai": 9
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "phienBan": "22",
+      "bai": "dbg-3-1-launch-json",
+      "soBai": 12
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "dbg-9-1-bisect-run",
+      "soBai": 6
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "dbg-9-3-phu-thuoc",
+      "soBai": 2
+    },
+    {
+      "id": "tomcat",
+      "muc": "toi",
+      "bai": "dbg-4-1-co-ban",
+      "soBai": 6
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "16",
+      "bai": "dbg-7-4-khoa",
+      "soBai": 6
+    },
+    {
+      "id": "dbeaver",
+      "muc": "toi",
+      "bai": "dbg-7-4-khoa",
+      "soBai": 5
+    },
+    {
+      "id": "bruno",
+      "muc": "toi",
+      "bai": "dbg-6-2-curl-postman",
+      "soBai": 3
+    },
+    {
+      "id": "react-devtools",
+      "muc": "toi",
+      "bai": "dbg-5-4-storage-react",
+      "soBai": 4
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "dbg-6-1-phan-tang",
+      "soBai": 5
+    },
+    {
+      "id": "python",
+      "muc": "toi",
+      "bai": "dbg-2-4-python",
+      "soBai": 2
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "bai": "dbg-8-3-cache",
+      "soBai": 1
+    },
+    {
+      "id": "k6",
+      "muc": "nangcao",
+      "bai": "dbg-8-1-race",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Bắn nhiều yêu cầu cùng lúc để ép lỗi tranh chấp hiện ra.",
+        "en": "Sends many requests at once so a race condition shows itself."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-6-1",
+    "tool-7-1",
+    "tool-4-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

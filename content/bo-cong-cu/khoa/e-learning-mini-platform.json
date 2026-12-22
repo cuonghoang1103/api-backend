@@ -1,0 +1,49 @@
+{
+  "khoa": "e-learning-mini-platform",
+  "ma": "INT605",
+  "ngayKiem": "2026-12-23",
+  "sau": "int605-tech-stack",
+  "caiDat": "int605-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "18",
+      "soBai": 2
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 6
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "16",
+      "bai": "int605-docker",
+      "soBai": 1
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "int605-grading-core",
+      "soBai": 5
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-7-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

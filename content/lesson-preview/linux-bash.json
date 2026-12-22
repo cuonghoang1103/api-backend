@@ -211,29 +211,29 @@
      {
       "hoi": "Muốn `cd` vào một thư mục thì cần quyền nào trên nó?",
       "dapAn": [
+       "x",
        "r",
-       "w",
-       "x"
+       "w"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "`x` trên thư mục là đi xuyên qua. `r` chỉ để liệt kê tên."
      },
      {
       "hoi": "Tệp chỉ đọc, của root, nằm trong thư mục của bạn. Bạn xoá được không?",
       "dapAn": [
-       "Không, vì tệp của root",
-       "Được, vì xoá là quyền trên thư mục",
-       "Chỉ khi có sudo"
+       "Không, vì tệp chỉ đọc và thuộc về root",
+       "Chỉ khi có sudo",
+       "Được, vì xoá là quyền trên thư mục"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Xoá tệp là sửa danh sách tên trong thư mục."
      },
      {
       "hoi": "Bạn là chủ tệp mang `r--rwxrwx`. Ghi được không?",
       "dapAn": [
-       "Được, vì nhóm có w",
+       "Được, vì mọi người đều có w",
        "Không, chỉ bộ ba của chủ được xét",
-       "Được, vì mọi người đều có w"
+       "Được, vì hệ thống lấy quyền rộng nhất trong ba bộ"
       ],
       "dung": 1,
       "vi": "Quyền không cộng dồn, và lớp rộng rãi nhất không thắng."
@@ -448,29 +448,29 @@
      {
       "hoi": "Which right on a directory do you need to `cd` into it?",
       "dapAn": [
+       "x",
        "r",
-       "w",
-       "x"
+       "w"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "On a directory, `x` means passing through. `r` only lets you list the names."
      },
      {
       "hoi": "A read-only file owned by root sits in your directory. Can you delete it?",
       "dapAn": [
-       "No, it belongs to root",
-       "Yes, deleting is a right on the directory",
-       "Only with sudo"
+       "No, the file is read-only and belongs to root",
+       "Only with sudo",
+       "Yes, deleting is a right on the directory"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Deleting a file means editing the list of names in its directory."
      },
      {
       "hoi": "You own a file with `r--rwxrwx`. Can you write to it?",
       "dapAn": [
-       "Yes, the group has w",
+       "Yes, everybody has w",
        "No, only the owner's triplet is checked",
-       "Yes, everybody has w"
+       "Yes, the widest of the three triplets always wins"
       ],
       "dung": 1,
       "vi": "Rights are not added up, and the most generous class does not win."

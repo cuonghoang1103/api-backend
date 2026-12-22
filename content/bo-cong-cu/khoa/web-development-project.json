@@ -1,0 +1,118 @@
+{
+  "khoa": "web-development-project",
+  "ma": "WDP301",
+  "ngayKiem": "2026-12-23",
+  "sau": "wdp301-clo",
+  "caiDat": "wdp301-cong-cu",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "ghiChu": {
+        "vi": "Để chạy lệnh dựng MongoDB Community trong một hộp riêng. Cài thẳng MongoDB Community lên máy thì không cần Docker.",
+        "en": "Runs MongoDB Community in its own box with one command. If you install MongoDB Community directly, you do not need Docker."
+      }
+    },
+    {
+      "id": "mongodb",
+      "muc": "ngay",
+      "soBai": 4
+    },
+    {
+      "id": "atlas",
+      "muc": "ngay",
+      "soBai": 15
+    },
+    {
+      "id": "postman",
+      "muc": "ngay",
+      "soBai": 19
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "wdp301-d6-2-git-flow-nhom",
+      "soBai": 9
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "phienBan": "22",
+      "bai": "wdp301-d1-4-thu-thap-yeu-cau",
+      "soBai": 9
+    },
+    {
+      "id": "compass",
+      "muc": "toi",
+      "bai": "wdp301-d2-4-mongoose-sau",
+      "soBai": 2
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "wdp301-d2-3-thiet-ke-rest-api",
+      "soBai": 9
+    },
+    {
+      "id": "vscode",
+      "muc": "toi",
+      "bai": "wdp301-d2-2-thiet-ke-sds-csdl",
+      "soBai": 9
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "wdp301-d2-5-lab",
+      "soBai": 14
+    },
+    {
+      "id": "excel",
+      "muc": "toi",
+      "bai": "wdp301-d1-3-lap-nhom-moi-truong",
+      "soBai": 8
+    },
+    {
+      "id": "drawio",
+      "muc": "toi",
+      "bai": "wdp301-d2-2-thiet-ke-sds-csdl",
+      "soBai": 2
+    },
+    {
+      "id": "figma",
+      "muc": "toi",
+      "bai": "wdp301-d1-5-viet-srs",
+      "soBai": 2
+    },
+    {
+      "id": "expo-go",
+      "muc": "nangcao",
+      "bai": "wdp301-d5-3-client-react-native",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Chạy phần client React Native trên điện thoại thật.",
+        "en": "Runs the React Native client on a real phone."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-2-1",
+    "tool-4-1",
+    "tool-7-1",
+    "tool-5-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Không chạy được Docker: tạo cụm M0 miễn phí trên MongoDB Atlas, tạo database ngay trên trang web ở mục Browse Collections.",
+      "en": "Cannot run Docker: create a free M0 cluster on MongoDB Atlas and create the database on its website under Browse Collections.",
+      "link": "https://www.mongodb.com/cloud/atlas/register"
+    },
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

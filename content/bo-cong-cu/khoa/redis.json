@@ -1,0 +1,87 @@
+{
+  "khoa": "redis",
+  "ngayKiem": "2026-12-23",
+  "sau": "rd-0-0-start-here-2",
+  "caiDat": "rd-0-2-cai-dat",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 11
+    },
+    {
+      "id": "redis",
+      "muc": "ngay",
+      "phienBan": "7.4",
+      "soBai": 74,
+      "ghiChu": {
+        "vi": "Bài 0.2 chạy ảnh redis:7.4-alpine. redis-cli có sẵn bên trong.",
+        "en": "Lesson 0.2 runs the redis:7.4-alpine image. redis-cli is included."
+      },
+      "sanCo": true
+    },
+    {
+      "id": "curl",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "phienBan": "22",
+      "bai": "rd-lab-1",
+      "soBai": 16
+    },
+    {
+      "id": "python",
+      "muc": "toi",
+      "bai": "rd-3-3-bitmap",
+      "soBai": 11
+    },
+    {
+      "id": "wsl",
+      "muc": "toi",
+      "bai": "rd-lab-9",
+      "soBai": 14
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "rd-lab-1",
+      "soBai": 1
+    },
+    {
+      "id": "redis-insight",
+      "muc": "nangcao",
+      "bai": "rd-12-3-bo-cong-cu",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Nhìn khoá nào tốn bộ nhớ, đọc slowlog bằng cửa sổ.",
+        "en": "Shows which keys use memory and reads the slow log in a window."
+      }
+    },
+    {
+      "id": "grafana",
+      "muc": "nangcao",
+      "bai": "rd-12-4-giam-sat",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Bảng theo dõi dựng từ số liệu INFO của Redis.",
+        "en": "A dashboard built from the Redis INFO numbers."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-3-1",
+    "tool-7-1",
+    "tool-4-1",
+    "tool-15-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

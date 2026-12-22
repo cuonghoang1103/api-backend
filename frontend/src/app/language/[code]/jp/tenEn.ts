@@ -1,0 +1,40 @@
+/** Tên bằng tiếng Anh của khoá JP (tiếng Nhật từ 0 tới N1) cho giao diện EN. Nội dung bài vẫn ở data.ts + bai/. Test: chu/khoaAnh.test.ts. */
+import type { KhoaEn } from '@/components/sach-hoc/chu/khoa';
+
+/** Tên bài theo số bài (0 → 24); chữ Nhật là mẫu câu của bài. */
+const BAI = [
+  'Kana: hiragana, katakana, voiced and combined sounds, long vowels, っ', 'N5 · Greetings and introductions — N は N です', 'N5 · Things around us — これ・それ・あれ, この N, の', 'N5 · Where is it? How much? — ここ・そこ・あそこ, どこ, いくら',
+  'N5 · Times and dates — 〜時〜分, 曜日, から・まで', 'N5 · Going places: where, how, who with — 行きます・来ます・帰ります, へ, で, と', 'N5 · Eating and daily life — を, で (place), 〜ませんか, 〜ましょう', 'N5 · Giving and receiving — あげます・もらいます, に, もう〜ました',
+  'N5 · い and な adjectives — describing people, things and places', 'N5 · Liking, being good at, understanding — 〜が好き・上手・わかります, から (reason)', 'N5 · Where things are — あります・います, 上・下・中・となり', 'N5 · Counting — つ, 人, 枚, 台, 本, 〜だけ',
+  'N5 · Past and comparison — 〜かったです, より, いちばん', 'N5 · Wanting — 〜がほしい, 〜たい, 〜に行きます (going to do something)', 'N5 · て form ① — requests 〜てください, in progress 〜ています', 'N5 · て form ② — permission 〜てもいい, prohibition 〜てはいけません',
+  'N5 · Joining actions — 〜て、〜て, 〜てから, linking adjectives', 'N5 · ない form — 〜ないでください, 〜なければなりません', 'N5 · Dictionary form — 〜ことができます, 趣味は〜こと, 〜まえに', 'N5 · た form — 〜たことがあります, 〜たり〜たり, 〜たあとで',
+  'N5 · Plain style — casual talk with friends', 'N5 · Thinking and saying — 〜と思います, 〜と言いました', 'N5 · Clauses that describe a noun — 私が住んでいる町', 'N5 · When, if, while — 〜とき, 〜と, 〜ながら', 'N5 · Review and N5 mock test',
+];
+/** Bài đã soạn: khoá = mã bài. */
+const TEN: Record<string, string> = {
+  'b0-hiragana': 'Hiragana ① — the 46 basic kana (清音 せいおん)', 'b0-dakuon': 'Hiragana ② — voiced が ざ だ ば and semi-voiced ぱ (濁音・半濁音)', 'b0-youon': 'Hiragana ③ — combined kana きゃ しゅ ちょ… (拗音 ようおん)', 'b0-katakana': 'Katakana — loanwords and foreign names',
+  'b0-am-dac-biet': 'Small っ, long vowels, ん and the particles は・へ・を', 'b0-chao-hoi': 'Everyday greetings, classroom phrases and numbers 0–10', 'b0-bai-tap': 'Lesson 0 exercises — kana check',
+  'b1-hoi-thoai': 'Dialogue: はじめまして — meeting for the first time', 'b1-tu-vung': 'Lesson 1 vocabulary — people, jobs, countries, ages, introductions', 'b1-ngu-phap': 'Lesson 1 grammar — N は N です, じゃありません, ですか, も, question words', 'b1-kanji': 'Lesson 1 kanji — 人 日 本 学 生 先 名 国',
+  'b1-nghe': 'Lesson 1 listening — JLPT N5 style', 'b1-noi': 'Lesson 1 speaking — introduce yourself and ask someone new', 'b1-bai-tap': 'Lesson 1 homework',
+  'b2-hoi-thoai': 'Dialogue: これは何ですか — asking about things and owners', 'b2-tu-vung': 'Vocabulary: things around us, “what?”, “whose?”', 'b2-ngu-phap': 'Grammar: これ・それ・あれ, この N, N の N, だれの', 'b2-kanji': 'Kanji: 何・本・車・電・話・語・友・気',
+  'b2-nghe': 'Listening: what is it and whose is it?', 'b2-noi': 'Speaking: point, ask and say whose it is', 'b2-bai-tap': 'Lesson 2 exercises — translation, particles, sentence building, reading',
+  'b3-hoi-thoai': 'Dialogue: トイレはどこですか・これはいくらですか', 'b3-tu-vung': 'Vocabulary: places, buildings, shopping, prices', 'b3-ngu-phap': 'Grammar: ここ・そこ・あそこ, どこ, こちら, どこの N, numbers, いくら', 'b3-kanji': 'Kanji: 円・百・千・万・店・入・出・口・国',
+  'b3-nghe': 'Listening: where, which floor, how much?', 'b3-noi': 'Speaking: asking the way, the floor and the price', 'b3-bai-tap': 'Lesson 3 exercises — translation, word choice, sentence building, reading',
+  'b4-hoi-thoai': 'Dialogue: いま なんじですか・なんじから なんじまでですか', 'b4-tu-vung': 'Vocabulary: hours, parts of the day, weekdays, dates, daily schedule', 'b4-ngu-phap': 'Grammar: ～時～分, 半, 午前・午後, 曜日, ～月～日, から・まで', 'b4-kanji': 'Kanji: 時・分・半・午・前・後・月・火・水・木・金・土',
+  'b4-nghe': 'Listening: what time, which day, what date?', 'b4-noi': 'Speaking: the time, your timetable, your birthday', 'b4-bai-tap': 'Lesson 4 exercises — translation, word choice, sentence building, reading',
+  'b5-hoi-thoai': 'Dialogue: どこへ 行きましたか・なんで 行きますか・いつ かえりますか', 'b5-tu-vung': 'Vocabulary: movement verbs, transport, destinations, weeks, months and years', 'b5-ngu-phap': 'Grammar: ます form (4 forms), N へ 行きます・来ます・かえります, で, と, いつ', 'b5-kanji': 'Kanji: 行・来・今・先・年・週・毎・休',
+  'b5-nghe': 'Listening: where, how, who with, when?', 'b5-noi': 'Speaking: talk about a trip — where, how, who with, when', 'b5-bai-tap': 'Lesson 5 exercises — translation, particles, sentence building, reading', 'b5-kiem-tra': 'Checkpoint test 1 (Lessons 0–5) — JLPT N5 style',
+};
+
+export const JP_EN: KhoaEn = {
+  title: 'JP · Japanese from zero to N1',
+  giaSu: 'Japanese tutor',
+  ngay: (d) => BAI[d.n - 1],
+  bai: (l) => {
+    if (l.id === 'bat-dau') return { title: 'Start here: the path from zero to N1', goal: 'See what the course teaches, the path from N5 to N1, and how to study each day so you can speak, not only read.' };
+    // Bài chưa soạn mang tên của cả buổi.
+    const t = TEN[l.id] ?? BAI[Number(/^b(\d+)-1$/.exec(l.id)?.[1] ?? -1)];
+    return t ? { title: t } : undefined;
+  },
+  chuoi: { '🏫 Bài giảng trên lớp (Dekiru)': '🏫 Class lectures (Dekiru)' },
+};

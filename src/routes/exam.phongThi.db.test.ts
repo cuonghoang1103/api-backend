@@ -144,6 +144,7 @@ describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
     const l = await goi(ba, `/mock/${MA}/fe`, 'POST', { deId: de.coDap, cheDo: 'luyen' });
     const p = (await goi(ba, `/attempts/${l.data.attemptId}/phong`)).data;
     assert.ok(het(p.cau, sach)); assert.equal(p.de.thamKhao, true);
+    assert.deepEqual([p.de.ngan, p.de.ky], [MA, 'SU26'], 'tên gọn cho thanh trên ở điện thoại');
     await goi(ba, `/attempts/${l.data.attemptId}/phong/kiem`, 'POST', { cauId: p.cau[0].id, chon: [0] });
     assert.deepEqual((await goi(ba, `/attempts/${l.data.attemptId}/phong`)).data.cau.map((q: any) => goc.test(q.imageUrl)), [true, ...Array(9).fill(false)]);
     assert.ok(het((await goi(ba, `/attempts/${l.data.attemptId}`)).data.questions, sach));

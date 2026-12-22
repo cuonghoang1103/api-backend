@@ -10,6 +10,7 @@
  *  • ĐỦ HAI THỨ TIẾNG: thiếu bản `en` là ĐỎ; bản `en` cùng khung với bản `vi` (cùng khối, bước, đáp án đúng), không sót chữ Việt,
  *    và đối chiếu với phần tiếng Anh của bài. Chữ do chương trình của bài in ra bằng tiếng Việt thì được dịch, nhưng phải kê
  *    `dichTu: { "dòng tiếng Anh": "dòng gốc" }` — dòng gốc có trong bài và hai dòng mang cùng những con số.
+ *    `dichTu: { "Lan": "Lan" }` — tên người hay tên biến giữ nguyên, đã có người xác nhận không phải quên dịch.
  *  • Chữ lỗi: thẻ thô, `&amp;`, `**`, ký tự thay thế, dấu ngược lẻ.
  */
 import fs from 'node:fs';
@@ -17,6 +18,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseFragment, serialize } from 'parse5';
 import { chuVietLot, CO_DAU, coDauViet, giongHet } from './chu-viet-khong-dau.mjs';
+import { soiDapAn } from './xep-dap-an.mjs';
 
 const giaiMa = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&hellip;/g, '…').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&');
 /** Chữ của bài theo từng dòng; thẻ khối tính là xuống dòng. */
@@ -61,6 +63,7 @@ export function namTrong(cau, dong) {
   return true;
 }
 const soTrong = (s) => [...String(s).matchAll(/(?<![\p{L}\d.,])\d+(?:[.,]\d+)*/gu)].map((m) => m[0].replace(/[.,]$/, '')).filter((x) => Number(x) > 3 || /[.,]/.test(x));
+const THEO_CHO = /(?:cách|câu|phương án|đáp án|ý|lựa chọn) (?:thứ (?:nhất|hai|ba)|đầu tiên|cuối cùng|[ABC123](?![\p{L}\d]))|(?:hai|2) (?:cái|cách|phương án|đáp án) (?:đầu|sau|cuối)|\b(?:option|answer|choice) [ABC123]\b|\bthe (?:first|second|third|last) (?:option|answer|choice|one|is|are)\b|\bthe (?:first|last) two\b/iu;
 const chuMau = (m) => (typeof m === 'string' ? m : m.map((x) => x.t).join(''));
 
 /** Khoá kỹ thuật và mã nguồn: không phải chữ cho người đọc. */
@@ -127,6 +130,8 @@ export function kiemBai(d, html, ngon = null) {
     if (!(c.dung >= 0 && c.dung < c.dapAn.length) || c.dapAn.length < 2) loi.push(`câu hỏi ${i + 1}: đáp án đúng ngoài danh sách`);
     if (new Set(c.dapAn).size !== c.dapAn.length) loi.push(`câu hỏi ${i + 1}: hai phương án trùng nhau`);
     loiVan(`câu hỏi ${i + 1}`, `${c.hoi} ${c.dapAn[c.dung]} ${c.vi}`);
+    // Phương án bị xáo chỗ (xep-dap-an.mjs), nên lời giải không được gọi theo thứ tự.
+    const theoCho = String(c.vi).match(THEO_CHO); if (theoCho) loi.push(`câu hỏi ${i + 1}: lời giải gọi phương án theo chỗ đứng ("${theoCho[0]}"), hãy nêu tên nó`);
   }
   for (const n of d.nguon ?? []) if (!html.includes(n.url.replace(/&/g, '&amp;')) && !html.includes(n.url)) loi.push(`nguồn không có trong bài: ${n.url}`);
   // Tiêu đề và nhãn hiện ra là chữ trơn: dấu ngược sẽ lòi nguyên hình.
@@ -135,7 +140,7 @@ export function kiemBai(d, html, ngon = null) {
   const chuHien = (o, k) => (Array.isArray(o) ? o.flatMap((x) => chuHien(x, k)) : o && typeof o === 'object' ? Object.entries(o).flatMap(([a, v]) => (KHONG_HIEN.has(a) || v === 'duoc' || v === 'hong' ? [] : chuHien(v, a))) : typeof o === 'string' ? [[k, o]] : []);
   for (const [k, s] of chuHien(d)) {
     if (!['lenh', 'hien', 'dong', 'mau', 'ketQua', 't'].includes(k)) for (const x of loiChu(s)) loi.push(`${x} ở ${k}: ${s.slice(0, 80)}`);
-    const lot = ngon === 'en' && k !== 'lenh' ? chuVietLot(s, { ma: ['dong', 'mau', 'ketQua', 't'].includes(k) && s.length > 24 }) : [];
+    const lot = ngon === 'en' && k !== 'lenh' && d.dichTu?.[s.trim()] !== s.trim() ? chuVietLot(s, { ma: ['dong', 'mau', 'ketQua', 't'].includes(k) && s.length > 24 }) : [];
     if (lot.length) loi.push(`chữ Việt không dấu trong bản tiếng Anh, ${k}: ${lot.join(' ')} — "${s.slice(0, 80)}"`);
     if (ngon === 'en' && coDauViet(s)) loi.push(`còn chữ Việt trong bản tiếng Anh, ${k}: ${s.slice(0, 80)}`);
   }
@@ -147,7 +152,7 @@ export function kiemHaiNgon(b, html) {
   for (const n of ['vi', 'en']) {
     if (!b[n]) loi.push(`[${n}] thiếu bản này`); else loi.push(...kiemBai(b[n], html, n).map((x) => `[${n}] ${x}`));
   }
-  for (const x of giongHet(b.vi, b.en, [...KHONG_HIEN])) if (x.nghi && !/^(?:duoc|hong)$/.test(x.chu) && !/\.lenh$/.test(x.duong)) loi.push(`quên dịch ${x.duong}: "${x.chu}"`);
+  for (const x of giongHet(b.vi, b.en, [...KHONG_HIEN])) if (x.nghi && b.en.dichTu?.[x.chu.trim()] !== x.chu.trim() && !/^(?:duoc|hong)$/.test(x.chu) && !/\.lenh$/.test(x.duong)) loi.push(`quên dịch ${x.duong}: "${x.chu}"`);
   if (b.vi && b.en && khung(b.vi) !== khung(b.en)) loi.push('hai thứ tiếng khác khung (số khối, số bước, đáp án đúng hoặc màu)');
   return loi;
 }
@@ -160,6 +165,7 @@ export async function kiemTatCa(goc = process.cwd(), chi = null) {
     if (chi && t.khoa !== chi) continue;
     const spec = (await import(pathToFileURL(path.join(goc, 'content/courses', `${t.khoa}.mjs`)).href)).default;
     const bai = new Map(spec.sections.flatMap((x) => x.lessons ?? []).map((l) => [l.slug, l]));
+    for (const x of soiDapAn(t.bai)) kq.loi.push(`${t.khoa} ${x}`);
     for (const [slug, b] of Object.entries(t.bai)) {
       const l = bai.get(slug);
       if (!l) { kq.loi.push(`${t.khoa}/${slug}: không có bài này`); continue; }

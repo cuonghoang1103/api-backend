@@ -144,7 +144,7 @@ export const OPEN_PALETTE_EVENT = 'ct:open-palette';
  * checks every tree href resolves to its own menu here).
  */
 export const MENU_PREFIXES: Record<MenuId, string[]> = {
-  learn: ['/academy', '/courses', '/roadmap', '/hoc-tap', '/bang-hoc', '/exam', '/books', '/tu-dien-lenh', '/kham-pha', '/my-courses', '/certificates'],
+  learn: ['/academy', '/courses', '/roadmap', '/hoc-tap', '/bang-hoc', '/exam', '/books', '/tu-dien-lenh', '/bo-cong-cu', '/kham-pha', '/my-courses', '/certificates'],
   practice: ['/code-lab', '/algorithms', '/simulation', '/maker-lab', '/interview', '/cv', '/language'],
   // `/language/app` (trang chủ app CT Language) nằm ở "Gói & cửa hàng" của menu AI & Công cụ dù là trang con của
   // `/language` (Luyện tập) — tiền tố dài hơn thắng.

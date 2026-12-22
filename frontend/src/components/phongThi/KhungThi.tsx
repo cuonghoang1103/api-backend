@@ -15,7 +15,7 @@ import { useAnKhungWeb } from '@/lib/phongThi/anKhungWeb';
 import type { CauPhong, KetQuaCau, LuotPhong } from '@/lib/phongThi/api';
 import { loiCua } from '@/lib/phongThi/api';
 import { bangGio, docTraLoi } from '@/lib/phongThi/luot';
-import CongCuPhong, { useCoChu } from './CongCuPhong';
+import CongCuPhong, { NutThoat, TenDe, type TenGon, useCoChu } from './CongCuPhong';
 import TrangDeAnh from './TrangDeAnh';
 import { chiChuCai, chu, dem, Hop, type L } from './dungChung';
 import g from './goc.module.css';
@@ -28,6 +28,8 @@ export interface KhungThiProps {
   L: L;
   /** Tên hiện trên đầu phòng, đã theo ngôn ngữ. */
   tieuDe: string;
+  /** Tên gọn cho thanh trên ở điện thoại, vd { ngan: 'JPD113', ky: 'SU26' }; bỏ trống thì cắt bớt tieuDe. */
+  tenGon?: TenGon;
   luot: LuotPhong;
   cau: CauPhong[];
   dau: { traLoi: Record<string, unknown>; co: number[]; viTri: number };
@@ -210,8 +212,8 @@ export default function KhungThi(p: KhungThiProps) {
   return (
     <div className={`${g.goc} ${s.pt}`} data-ml={L} style={{ ['--co' as string]: co }}>
       <header className={s.dau}>
-        <button type="button" className={g.phu} onClick={() => setHoi('thoat')}>{t('Thoát', 'Leave')}</button>
-        <div className={s.tde}><h1 title={p.tieuDe}>{p.tieuDe}</h1><p>{t(`Đã làm ${soLam} trên ${cau.length} câu`, `${soLam} of ${cau.length} done`)}{luot.daoCau ? t(', đã đảo thứ tự', ', shuffled') : ''}</p></div>
+        <NutThoat L={L} onClick={() => setHoi('thoat')} />
+        <TenDe dai={p.tieuDe} gon={p.tenGon} tienDo={`${t(`Đã làm ${soLam} trên ${cau.length} câu`, `${soLam} of ${cau.length} done`)}${luot.daoCau ? t(', đã đảo thứ tự', ', shuffled') : ''}`} tienDoGon={`${soLam}/${cau.length}`} />
         {tinhGio && <div className={s.gio} role="timer" data-gap={con < 120_000} aria-label={t(`Còn ${Math.max(0, Math.ceil(con / 60_000))} phút`, `${Math.max(0, Math.ceil(con / 60_000))} minutes left`)}>{bangGio(con)}</div>}
         <CongCuPhong L={L} co={co} datCo={datCo} />
         <button type="button" className={g.chinh} disabled={dangNop} onClick={() => { setMoDs(false); setHoi('nop'); }}>{dangNop ? t('Đang nộp', 'Submitting') : t('Nộp bài', 'Submit')}</button>

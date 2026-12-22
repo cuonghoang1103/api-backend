@@ -83,7 +83,7 @@ Trả về {"vi": <khuôn>, "en": <khuôn>, "dichTu": {}}. Khuôn:
  "noiLienTuong": [{"cau":"một vế của liên tưởng đời thường CÓ TRONG BÀI","mau":"dòng log/lệnh/mã tương ứng trong bài"}],   // 2-3 cặp, chỉ khi bài có liên tưởng
  "moXe": {"tieuDe":"...","gioiThieu":"...","muc":[{"ten":"tên nút, tối đa 3 chữ","mau":"một mẫu 1-10 dòng chép từ bài","ma":"ngôn ngữ nếu là mã nguồn, vd sql","danhSo":false,"truong":[{"t":"mảnh nằm nguyên văn trong mau","v":"","nghia":"giải nghĩa 1-2 câu"}]}]},   // 1-4 mẫu, mỗi mẫu 2-7 mảnh
  "moPhong": {"tieuDe":"...","gioiThieu":"...","nut":[{"id":"a","ten":"tên ngắn","phu":"địa chỉ hay tên máy","dich":false}],"buoc":[{"tu":"a","den":"b","nhan":"tối đa 2 chữ","ketQua":"duoc|hong|","dong":"dòng log/lệnh/kết quả chép từ bài","nhanManh":false}],"ketLuan":"..."},   // việc diễn ra theo THỨ TỰ giữa 2-4 bên; 3-12 bước; nhanManh chỉ cho dòng đáng báo động
- "cauHoi3": [{"hoi":"...","dapAn":["...","...","..."],"dung":0,"vi":"vì sao, 1-2 câu"}]   // 3 câu kiểm tra HIỂU, không hỏi thuộc lòng, đáp án sai phải hợp lý
+ "cauHoi3": [{"hoi":"...","dapAn":["...","...","..."],"dung":0,"vi":"vì sao, 1-2 câu"}]   // 3 câu kiểm tra HIỂU, không hỏi thuộc lòng, đáp án sai phải hợp lý và dài ngang đáp án đúng, "vi" không nhắc thứ tự phương án
 }
 Màu "v": le lệnh/chương trình, ca cờ/tên trường/cách làm, gv giá trị/con số, tu đường dẫn/địa chỉ/dịch vụ, ai người/tiến trình, xa hỏng, ok được, nh giờ/phụ. Không chắc thì để "".
 ${loi?.length ? `\nLần trước máy bắt được các lỗi sau, sửa hết:\n${loi.slice(0, 20).map((x) => `- ${x}`).join('\n')}\n` : ''}

@@ -1,0 +1,55 @@
+{
+  "khoa": "nextjs",
+  "ngayKiem": "2026-12-23",
+  "sau": "nextjs-0-0-bat-dau-2",
+  "caiDat": "nextjs-0-3-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 72
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "nextjs-5-5-fetch-va-cuoc-dua",
+      "soBai": 41
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "nextjs-7-5-do-dung-doan",
+      "soBai": 38
+    },
+    {
+      "id": "react-devtools",
+      "muc": "toi",
+      "bai": "nextjs-7-5-do-dung-doan",
+      "soBai": 4
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "nextjs-20-3-docker",
+      "soBai": 3
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-4-1",
+    "tool-7-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

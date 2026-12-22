@@ -6,7 +6,7 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { chotLuotHetGio, dapAnDe, loadOwnedAttempt, submitFinalExam, traDeChoNguoiLam } from '../exam.service.js';
 import { revealAnswer } from '../examTutor.service.js';
 import { baiDaLuu, kiemCauLuyen, layDeFe, nopFe, MODE_LUYEN, MODE_STANDARD } from './moPhong.service.js';
-import { diemDat, nhanDe } from './loaiDe.js';
+import { diemDat, hocKyDe, loaiDe, nhanDe } from './loaiDe.js';
 
 export type CheDoPhong = 'thi' | 'luyen' | 'cuongmini';
 /** FE = trắc nghiệm (có thể kèm câu gõ code) · VIET · NOI · CODE = nộp .zip cho AI chấm · ZIP = nộp .zip, tự chấm theo tiêu chí. */
@@ -22,14 +22,14 @@ export async function layPhong(attemptId: number, userId: number) {
   const ketQua = `/exam/attempt/${a.id}`;
 
   if (a.mode !== MODE_STANDARD) {
-    const p = a.paper as { loai?: string; nguon?: string; title?: string; code?: string | null; deThat?: { title: string; nhan?: string }; cau?: unknown[] } | null;
-    if (p?.loai === 'PE') return { kieu: 'ZIP' as KieuPhong, trangThai: a.status, duongKetQua: ketQua, duongThoat: duongMon(ma), tenDe: p.nguon === 'EXAM' ? nhanDe({ kind: 'PE', code: p.code ?? null, title: p.title ?? '' }) : p.title ?? '', ma };
+    const p = a.paper as { loai?: string; nguon?: string; title?: string; code?: string | null; deThat?: { title: string; nhan?: string; code?: string | null }; cau?: unknown[] } | null;
+    if (p?.loai === 'PE') return { kieu: 'ZIP' as KieuPhong, trangThai: a.status, duongKetQua: ketQua, duongThoat: duongMon(ma), tenDe: p.nguon === 'EXAM' ? nhanDe({ kind: 'PE', code: p.code ?? null, title: p.title ?? '' }) : p.title ?? '', ma, ngan: c?.courseCode ?? 'PE', ky: hocKyDe({ code: p.code ?? null, title: p.title ?? '' })?.ky ?? null };
     const d = await layDeFe(attemptId, userId);
     const luyen = d.attempt.mode === MODE_LUYEN;
     return {
       kieu: 'FE' as KieuPhong, trangThai: d.attempt.status, duongKetQua: ketQua, duongThoat: duongMon(ma),
       luot: { id: a.id, cheDo: (a.aiAssisted ? 'cuongmini' : luyen ? 'luyen' : 'thi') as CheDoPhong, batDau: d.attempt.startedAt, hetHan: d.attempt.expiresAt, gioMayChu: d.attempt.serverNow },
-      de: { id: a.examId, ma, ten: p?.deThat ? p.deThat.nhan ?? p.deThat.title : `mixed paper, ${d.questions.length} questions|||đề trộn ${d.questions.length} câu`, thangDiem: d.paper.thangDiem, diemDat: d.paper.diemDat, given: null, soDapAn: d.questions.filter((q) => q.coDapAn).length, thamKhao: d.questions.some((q) => q.chiAnh && q.coDapAn) },
+      de: { id: a.examId, ma, ngan: c?.courseCode ?? 'FE', ky: p?.deThat ? hocKyDe({ code: p.deThat.code ?? null, title: p.deThat.title })?.ky ?? null : null, ten: p?.deThat ? p.deThat.nhan ?? p.deThat.title : `mixed paper, ${d.questions.length} questions|||đề trộn ${d.questions.length} câu`, thangDiem: d.paper.thangDiem, diemDat: d.paper.diemDat, given: null, soDapAn: d.questions.filter((q) => q.coDapAn).length, thamKhao: d.questions.some((q) => q.chiAnh && q.coDapAn) },
       cau: d.questions.map((q) => ({ ...q, kind: 'MCQ' as const, nhom: q.nhomTen, points: 1, language: null, starterCode: null, expectedOutput: null })),
       traLoi: d.answers as Record<string, unknown>, co: d.progress.flags, viTri: d.progress.idx,
     };
@@ -51,7 +51,7 @@ export async function layPhong(attemptId: number, userId: number) {
     kieu, trangThai: a.status, duongKetQua: ketQua, duongThoat: duongMon(ma),
     luot: { id: a.id, cheDo: (a.aiAssisted ? 'cuongmini' : a.expiresAt || kieu !== 'FE' ? 'thi' : 'luyen') as CheDoPhong, batDau: a.startedAt, hetHan: a.expiresAt, gioMayChu: new Date(), daoCau: !!luu.thuTuCau?.length },
     de: {
-      id: a.examId, ma, ten: nhanDe(a.exam), thangDiem: thang, diemDat: diemDat(thang),
+      id: a.examId, ma, ngan: c?.courseCode ?? loaiDe(a.exam), ky: hocKyDe(a.exam)?.ky ?? null, ten: nhanDe(a.exam), thangDiem: thang, diemDat: diemDat(thang),
       given: a.exam.attachmentUrl ? { url: a.exam.attachmentUrl, ten: a.exam.attachmentName ?? '' } : null,
       soDapAn: dapAnDe(a.exam).soDapAn, thamKhao: dapAnDe(a.exam).thamKhao,
     },

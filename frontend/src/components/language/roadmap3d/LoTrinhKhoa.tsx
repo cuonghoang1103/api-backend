@@ -14,6 +14,7 @@ import { SectionShell, ProgressRing, useLangUser } from '@/components/language/p
 import { MascotRow } from '@/components/language/mascot/MascotScene';
 import { useTienDo } from '@/components/sach-hoc/useTienDo';
 import type { Course } from '@/components/sach-hoc/course';
+import { khoaTheoNgonNgu, type KhoaEn } from '@/components/sach-hoc/chu/khoa';
 import { KHOA_CHINH, tenKhoaChinh } from '@/lib/khoaChinh';
 import { chuChang, chuNhan, donViHien, dungLoTrinh, loiBip, type NutLoTrinh } from './loTrinhData';
 import LoTrinh3D from './LoTrinh3D';
@@ -26,6 +27,12 @@ const NAP_KHOA: Record<string, () => Promise<Course>> = {
   ja: () => import('@/app/language/[code]/dekiru/data').then((m) => m.DEKIRU),
   en: () => import('@/app/language/[code]/ielts/data').then((m) => m.IELTS),
   zh: () => import('@/app/language/[code]/ch/data').then((m) => m.CH),
+};
+/** Tên bài tiếng Anh của khoá, chỉ tải khi giao diện là EN. */
+const NAP_TEN_EN: Record<string, () => Promise<KhoaEn>> = {
+  ja: () => import('@/app/language/[code]/dekiru/tenEn').then((m) => m.DEKIRU_EN),
+  en: () => import('@/app/language/[code]/ielts/ten-en/tap1').then((m) => m.IELTS_T1_EN),
+  zh: () => import('@/app/language/[code]/ch/tenEn').then((m) => m.CH_EN),
 };
 
 export const coLoTrinhKhoa = (code: string) => !!NAP_KHOA[code] && !!KHOA_CHINH[code];
@@ -55,7 +62,15 @@ function Than({ code, course }: { code: string; course: Course }) {
   const { isAuthenticated } = useLangUser();
   const { done } = useTienDo(isAuthenticated, course.stage, course.storageKey);
   const giam = useReducedMotion();
-  const lt = useMemo(() => dungLoTrinh(code, course, done), [code, course, done]);
+  const [tenEn, setTenEn] = useState<KhoaEn>();
+  useEffect(() => {
+    if (nt !== 'en') return;
+    let alive = true;
+    NAP_TEN_EN[code]?.().then((e) => { if (alive) setTenEn(() => e); }).catch(() => { /* mất mạng: giữ tên gốc */ });
+    return () => { alive = false; };
+  }, [code, nt]);
+  const tenHien = useMemo(() => (tenEn ? khoaTheoNgonNgu(course, nt, tenEn) : course), [course, nt, tenEn]);
+  const lt = useMemo(() => dungLoTrinh(code, course, done, tenHien), [code, course, done, tenHien]);
   const donVi = donViHien(course.unit, nt) || tx.bai;
   const href = KHOA_CHINH[code].href;
   const moBai = useCallback((n: number) => router.push(`${href}?buoi=${n}`), [router, href]);

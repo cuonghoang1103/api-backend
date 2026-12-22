@@ -15,6 +15,23 @@ export function useCoChu(): [number, (d: number) => void] {
   return [co, (d) => setCo((c) => { const v = Math.round(Math.max(0.85, Math.min(1.5, c + d)) * 100) / 100; try { localStorage.setItem(KHOA, String(v)); } catch { /* bỏ qua */ } return v; })];
 }
 
+/** Tên gọn của đề cho thanh trên ở điện thoại: dòng trên "JPD113", dòng dưới "SU26, 0/30". Một dòng "ENW492c SU24" không đủ chỗ ở 360. */
+export interface TenGon { ngan?: string; ky?: string | null }
+/** Nút thoát: chữ ở màn hình rộng, dấu mũi tên ở điện thoại để nhường chỗ cho tên đề và đồng hồ. */
+export function NutThoat({ L, onClick }: { L: L; onClick: () => void }) {
+  const chu2 = chu(L)('Thoát', 'Leave');
+  return <button type="button" className={`${g.phu} ${s.thoat}`} aria-label={chu2} onClick={onClick}><span className={s.rong}>{chu2}</span><span className={s.hep} aria-hidden="true">←</span></button>;
+}
+/** Tên đề và tiến độ. Điện thoại hiện bản gọn, trọn chữ; bản đầy đủ vẫn đọc được qua `title`. */
+export function TenDe({ dai, gon, tienDo, tienDoGon }: { dai: string; gon?: TenGon; tienDo: string; tienDoGon: string }) {
+  return (
+    <div className={s.tde}>
+      <h1 title={dai}><span className={s.rong}>{dai}</span><span className={s.hep}>{gon?.ngan || dai}</span></h1>
+      <p><span className={s.rong}>{tienDo}</span><span className={s.hep}>{[gon?.ky, tienDoGon].filter(Boolean).join(', ')}</span></p>
+    </div>
+  );
+}
+
 export default function CongCuPhong({ L, co, datCo }: { L: L; co: number; datCo: (d: number) => void }) {
   const t = chu(L);
   const { theme, toggleTheme } = useTheme();

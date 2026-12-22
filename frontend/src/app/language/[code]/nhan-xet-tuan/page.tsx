@@ -15,6 +15,7 @@ import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './nhanXet.module.css';
 import { type Tieng, useChu, useTieng } from '@/app/language/chu/chung';
 import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { cauNhanXet } from '@/app/language/chu/nhanXet';
 import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
 import { CHU_LOP } from '@/app/language/chu/lop';
 
@@ -28,7 +29,7 @@ const TIEU_CHI: Record<string, string> = {
 };
 const THU_EN: Record<string, string> = { T2: 'Mon', T3: 'Tue', T4: 'Wed', T5: 'Thu', T6: 'Fri', T7: 'Sat', CN: 'Sun' };
 const tenThu = (thu: string, nt: Tieng) => (nt === 'en' ? THU_EN[thu] ?? thu : thu);
-const LOAI_VIEC = (tx: Tx): Record<string, string> => ({ hoc: tx.hoc, on: tx.on, thi: tx.thi, tu: tx.tuVung });
+const LOAI_VIEC = (tx: Tx): Record<string, string> => ({ hoc: tx.hoc, on: tx.on, thi: tx.thi, tu: tx.viecTu });
 
 function docTuanUrl(): string | null {
   if (typeof window === 'undefined') return null;
@@ -93,7 +94,7 @@ function SoLieu({ sl }: { sl: SoLieuTuan }) {
               <div key={k.stage} className={s.row}>
                 <Link href={k.buoiKeTiep ? `${k.duong}?buoi=${k.buoiKeTiep}` : k.duong} className={s.link}>{tenNoiDung(k.ten, nt)}</Link>
                 <div className={s.track} title={tx.xBai(k.daXongTong, k.tongBai)}><div className={s.fill} style={{ width: `${k.tiLe}%` }} /></div>
-                <div className={s.rowMeta}>{tx.themBai(k.baiXong, k.tiLe, k.baiTap.tb != null ? ` · BT ${k.baiTap.tb}%` : '')}</div>
+                <div className={s.rowMeta}>{tx.themBai(k.baiXong, k.tiLe, k.baiTap.tb != null ? tx.diemBt(k.baiTap.tb) : '')}</div>
               </div>
             ))}
           </div>
@@ -174,8 +175,8 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
             </button>
           </span>
         </div>
-        <GhiChuTiengViet chu={nx.tongQuan} className={s.note} />
-        <p className={s.lead}>{nx.tongQuan}</p>
+        <GhiChuTiengViet chu={cauNhanXet(nx.tongQuan, nt)} className={s.note} />
+        <p className={s.lead}>{cauNhanXet(nx.tongQuan, nt)}</p>
       </section>
 
       <SoLieu sl={sl} />
@@ -183,7 +184,7 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
       {nx.diemManh.length > 0 && (
         <section className={s.card}>
           <div className={s.cardHead}><h2 className={s.h2}>{tx.diemManh}</h2></div>
-          <ul className={s.list}>{nx.diemManh.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          <ul className={s.list}>{nx.diemManh.map((x, i) => <li key={i}>{cauNhanXet(x, nt)}</li>)}</ul>
         </section>
       )}
 
@@ -194,11 +195,11 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
             const v = nx.diemYeu.find((x) => x.ma === y.ma);
             return (
               <div key={y.ma} className={s.weak}>
-                <div className={s.weakHead}><span className={s.weakNo}>{i + 1}</span><span className={s.weakTitle}>{y.tieuDe}</span></div>
-                <div className={s.evidence}>📊 {y.bangChung}</div>
-                {v && v.nhanXet !== y.bangChung && <p className={s.weakText}><b>{tx.viSao}</b> {v.nhanXet}</p>}
-                {v && <p className={s.weakText}><b>{tx.cachSua}</b> {v.cachSua}</p>}
-                <Link href={y.lienKet.href} className={s.link}>{y.lienKet.nhan} →</Link>
+                <div className={s.weakHead}><span className={s.weakNo}>{i + 1}</span><span className={s.weakTitle}>{cauNhanXet(y.tieuDe, nt)}</span></div>
+                <div className={s.evidence}>📊 {cauNhanXet(y.bangChung, nt)}</div>
+                {v && v.nhanXet !== y.bangChung && <p className={s.weakText}><b>{tx.viSao}</b> {cauNhanXet(v.nhanXet, nt)}</p>}
+                {v && <p className={s.weakText}><b>{tx.cachSua}</b> {cauNhanXet(v.cachSua, nt)}</p>}
+                <Link href={y.lienKet.href} className={s.link}>{cauNhanXet(y.lienKet.nhan, nt)} →</Link>
               </div>
             );
           })}
@@ -213,7 +214,7 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
               <div className={s.dayHead}>{tenThu(d.thu, nt)}<span className={s.dayDate}>{ddmm(d.ngay)}</span></div>
               {d.viec.map((v, i) => (
                 <Link key={i} href={v.href} className={s.task}>
-                  {tenNoiDung(v.nhan, nt)}<span className={s.taskMeta}>{tx.viecPhut(LOAI_VIEC(tx)[v.loai] ?? v.loai, v.phut)}</span>
+                  {cauNhanXet(v.nhan, nt)}<span className={s.taskMeta}>{tx.viecPhut(LOAI_VIEC(tx)[v.loai] ?? v.loai, v.phut)}</span>
                 </Link>
               ))}
               {nx.keHoachGhiChu[d.thu] && <div className={s.dayNote}>{nx.keHoachGhiChu[d.thu]}</div>}
@@ -224,7 +225,7 @@ function BaoCao({ bc, onTaoLai, dangTao }: { bc: BaoCaoTuan; onTaoLai: () => voi
 
       <div className={s.msg}>
         <span aria-hidden style={{ fontSize: 26 }}>🐻</span>
-        <div><div className={s.msgName}>{tx.cuongMiniNhan}</div><p className={s.lead} style={{ fontSize: 15 }}>{nx.loiNhan}</p></div>
+        <div><div className={s.msgName}>{tx.cuongMiniNhan}</div><p className={s.lead} style={{ fontSize: 15 }}>{cauNhanXet(nx.loiNhan, nt)}</p></div>
       </div>
 
       {sl.nguonDuLieu && (

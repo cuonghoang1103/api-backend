@@ -25,6 +25,7 @@ import { Target } from '@phosphor-icons/react/dist/csr/Target';
 import { MapTrifold } from '@phosphor-icons/react/dist/csr/MapTrifold';
 import { PlayCircle } from '@phosphor-icons/react/dist/csr/PlayCircle';
 import { Exam } from '@phosphor-icons/react/dist/csr/Exam';
+import { Wrench } from '@phosphor-icons/react/dist/csr/Wrench';
 import { Books } from '@phosphor-icons/react/dist/csr/Books';
 import { Certificate } from '@phosphor-icons/react/dist/csr/Certificate';
 import { Code } from '@phosphor-icons/react/dist/csr/Code';
@@ -223,6 +224,10 @@ export const NAV_TREE: NavMenu[] = [
             title: { en: 'Library', vi: 'Thư viện sách' },
             desc: { en: 'Practical books on technology, thinking and people skills.', vi: 'Sách thực hành về công nghệ, tư duy và kỹ năng làm việc.' },
             keywords: 'sach books' },
+          { href: '/bo-cong-cu', icon: Wrench,
+            title: { en: 'Toolkit', vi: 'Bộ công cụ' },
+            desc: { en: 'What to install for each path, with official download links and setup commands.', vi: 'Mỗi hướng học cần cài gì, link tải chính thức và lệnh cài.' },
+            keywords: 'bo cong cu toolkit cai dat install tai download vscode docker intellij dbeaver compass postman' },
           { href: '/tu-dien-lenh', icon: Terminal,
             title: { en: 'Command dictionary', vi: 'Từ điển lệnh' },
             desc: { en: '700 everyday terminal commands — Linux, macOS, Windows, git, docker, cloud — with copyable examples.', vi: '700 lệnh terminal hằng ngày — Linux, macOS, Windows, git, docker, cloud — có ví dụ bấm là chép.' },

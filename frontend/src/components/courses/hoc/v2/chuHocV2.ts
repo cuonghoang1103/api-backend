@@ -158,7 +158,7 @@ export const CHU_HOC_V2 = {
     hanDungMa: (ngay: string) => `Hạn dùng đến ${ngay} · dùng 1 lần cho khoá tiếp theo`,
 
     chuongSo: (so: number, ten: string) => (ten ? `Chương ${so} · ${ten}` : `Chương ${so}`),
-    phutDocNhan: (phut: number) => `${phut.toLocaleString('vi-VN')} phút đọc`,
+    phutDocNhan: (phut: number) => `${phut.toLocaleString('vi-VN')}\u00a0phút đọc`,
     baiThu: (so: number, tong: number) =>
       `Bài ${so.toLocaleString('vi-VN')}/${tong.toLocaleString('vi-VN')}`,
 
@@ -247,7 +247,7 @@ export const CHU_HOC_V2 = {
 
     chuongSo: (so: number, ten: string) =>
       ten ? `Chapter ${so} · ${ten}` : `Chapter ${so}`,
-    phutDocNhan: (phut: number) => `${phut.toLocaleString('en-US')} min read`,
+    phutDocNhan: (phut: number) => `${phut.toLocaleString('en-US')}\u00a0min read`,
     baiThu: (so: number, tong: number) =>
       `Lesson ${so.toLocaleString('en-US')} of ${tong.toLocaleString('en-US')}`,
 

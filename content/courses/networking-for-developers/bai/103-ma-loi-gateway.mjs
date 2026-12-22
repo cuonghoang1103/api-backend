@@ -12,7 +12,7 @@ export default {
   slug: 'netdev-10-4-ma-loi-gateway',
   type: 'LESSON',
   isFreePreview: true,
-  description: 'Bốn mã 5xx đến từ PHÍA TRƯỚC app (proxy/biên), mô tả trạng thái BACKEND: 502 (tới được nhưng trả lời hỏng/chết), 503 (không backend khoẻ), 504 (quá chậm qua read timeout), 524 (Cloudflare, origin im quá ~100s). Khác 500 (app tự ném). Đo thật 502 (upstream chết) + 504 (backend 3s vs timeout 1s). Sự cố thật: vòng lặp khởi động lại backend Exited(137) ⇒ 502 bảy phút; khôi phục bằng docker start. Chẩn đoán: đọc MÃ + curl từng chặng.',
+  description: 'Bốn mã 5xx đến từ PHÍA TRƯỚC app (proxy/biên), mô tả trạng thái BACKEND: 502 (không nối được, hoặc trả lời hỏng), 503 (tạm không phục vụ), 504 (quá chậm qua read timeout), 524 (Cloudflare, origin im quá 125 giây). Khác 500 (app tự ném). Đo thật 502 (upstream chết) + 504 (backend 3s vs timeout 1s). Sự cố thật: vòng lặp khởi động lại backend Exited(137) ⇒ 502 bảy phút; khôi phục bằng docker start. Chẩn đoán: đọc MÃ + curl từng chặng.',
   content: `${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.4</span>
@@ -21,10 +21,10 @@ export default {
 
 <h3>The four codes at a glance</h3>
 ${kv([
-  ['502 Bad Gateway', 'The proxy reached the backend but got a broken/empty reply. Backend misbehaved.'],
-  ['503 Service Unavailable', 'No healthy backend to send to (all down / overloaded).'],
+  ['502 Bad Gateway', 'The proxy could not connect to the backend, or it connected and got a broken/empty reply.'],
+  ['503 Service Unavailable', 'Temporarily unavailable: overloaded, in maintenance, or a load balancer with no healthy backend left. (nginx itself answers 502 in that last case; HAProxy, AWS ALB and Kubernetes ingresses answer 503.)'],
   ['504 Gateway Timeout', 'The backend did not answer within the read timeout. Backend too slow.'],
-  ['524 (Cloudflare)', 'Cloudflare-specific 504: origin silent past ~100 s (see Chapter 8).'],
+  ['524 (Cloudflare)', 'Cloudflare-specific 504: origin silent past the limit — 125 s by default today, about 100 s in older documents (see Chapter 8).'],
 ])}
 <p>All four come from <strong>in front of</strong> your app, describing the backend as <strong>broken</strong> (502), <strong>missing</strong> (503) or <strong>too slow</strong> (504/524). Crucially, a <code>500</code> is different: that is <em>your own code</em> throwing an exception. 500 = my app broke; 502 = the proxy says my backend broke.</p>
 
@@ -35,10 +35,10 @@ ${run('c104-codes', 'curl', 2)}
 
 <h3>What each one is really saying</h3>
 <ul>
-<li><strong>502</strong> — "I found your backend and it misbehaved": it crashed mid-response, closed early, returned garbage, or was not listening. First check: is the backend actually up and listening? <code>curl</code> it directly.</li>
-<li><strong>503</strong> — "I have no healthy backend to send to": all backends are down or marked unhealthy, or the LB is shedding load. Fix: add capacity, fix the health check.</li>
+<li><strong>502</strong> — "I could not get a usable reply from your backend": nothing was listening, or it crashed mid-response, closed early, or returned garbage. First check: is the backend actually up and listening? <code>curl</code> it directly.</li>
+<li><strong>503</strong> — "I have no healthy backend to send to": all backends are down or marked unhealthy, or the LB is shedding load (nginx says 502 when every backend is down). Fix: add capacity, fix the health check.</li>
 <li><strong>504</strong> — "the backend is up but too slow": it exceeded the read timeout. Fix: speed it up, or move long work off the request (202 + poll, Chapter 8).</li>
-<li><strong>524</strong> — Cloudflare's own: the origin connected but stayed silent past ~100 s. Same fix as 504 at the edge.</li>
+<li><strong>524</strong> — Cloudflare's own: the origin connected but stayed silent past 125 s (the current default; Enterprise plans can raise it). Same fix as 504 at the edge.</li>
 </ul>
 
 <div class="pitfall co-tieu-de">
@@ -59,21 +59,21 @@ ${run('c104-codes', 'curl', 2)}
 <ol>
 <li>On the lab, reproduce the 502 (<code>:8082</code>) and the 504 (<code>:8080/slow</code>). State which backend problem each represents.</li>
 <li>For the sustained 502, write the first thing to check and why (hint: the backend, not the proxy).</li>
-<li>Map each of 502 / 503 / 504 / 524 to "backend broken / missing / too slow / silent past ~100 s".</li>
+<li>Map each of 502 / 503 / 504 / 524 to "backend broken / missing / too slow / silent past 125 s".</li>
 <li>Explain how a <code>500</code> differs from a <code>502</code>.</li>
 </ol>
 <p><strong>Done when:</strong> you reproduced 502 (dead upstream) and 504 (slow backend vs timeout); your first check for a sustained 502 is "is the backend up and listening?" (curl it directly); your mapping is correct; and you can say a 500 is the app throwing while a 502 is the proxy reporting a bad backend.</p>
 <details><summary>Solution</summary>
-<p>502 = dead/broken upstream (the proxy connected to nothing); 504 = the backend took 3 s against a 1 s timeout. For a sustained 502, check the backend first — is the process up and listening on the expected port? (The cuongthai outage was a crash loop; the proxy was fine.) Mapping: 502 broken, 503 missing/none healthy, 504 too slow, 524 silent past ~100 s (Cloudflare). A 500 is your application code throwing an exception; a 502 is a proxy in front of it reporting that the backend misbehaved — different layers entirely.</p>
+<p>502 = dead/broken upstream (the proxy connected to nothing); 504 = the backend took 3 s against a 1 s timeout. For a sustained 502, check the backend first — is the process up and listening on the expected port? (The cuongthai outage was a crash loop; the proxy was fine.) Mapping: 502 broken, 503 missing/none healthy, 504 too slow, 524 silent past 125 s (Cloudflare). A 500 is your application code throwing an exception; a 502 is a proxy in front of it reporting that the backend misbehaved — different layers entirely.</p>
 </details>
 </div>
 
 <h3>🗂 Key terms</h3>
 ${kv([
-  ['502 Bad Gateway', 'Proxy reached the backend but got a broken/empty reply.'],
+  ['502 Bad Gateway', 'The proxy could not connect to the backend, or got a broken/empty reply from it.'],
   ['503 Service Unavailable', 'No healthy backend available (down / overloaded).'],
   ['504 Gateway Timeout', 'The backend did not answer within the read timeout.'],
-  ['524', 'Cloudflare 504: origin connected but silent past ~100 s.'],
+  ['524', 'Cloudflare 504: origin connected but silent past 125 s (default).'],
   ['500 Internal Server Error', 'Your own app threw — a different layer from 502.'],
   ['proxy_read_timeout', 'How long nginx waits for the backend before 504.'],
 ])}
@@ -98,10 +98,10 @@ ${L('https://developers.cloudflare.com/support/troubleshooting/http-status-codes
 
 <h3>Bốn mã trong một cái nhìn</h3>
 ${kv([
-  ['502 Bad Gateway', 'Proxy tới được backend nhưng nhận trả lời hỏng/rỗng. Backend hành xử sai.'],
-  ['503 Service Unavailable', 'Không backend khoẻ nào để gửi tới (tất cả down / quá tải).'],
+  ['502 Bad Gateway', 'Proxy không nối được tới backend, hoặc nối được mà nhận trả lời hỏng/rỗng.'],
+  ['503 Service Unavailable', 'Tạm thời không phục vụ: quá tải, đang bảo trì, hoặc bộ cân tải không còn backend khoẻ nào. (Riêng nginx hết backend khoẻ thì trả 502; HAProxy, AWS ALB và Kubernetes ingress trả 503.)'],
   ['504 Gateway Timeout', 'Backend không trả lời trong timeout đọc. Backend quá chậm.'],
-  ['524 (Cloudflare)', '504 riêng Cloudflare: origin im quá ~100s (xem Chương 8).'],
+  ['524 (Cloudflare)', '504 riêng Cloudflare: origin im quá hạn — mặc định hiện nay 125 giây, tài liệu cũ ghi khoảng 100 (xem Chương 8).'],
 ])}
 <p>Cả bốn đến từ <strong>phía trước</strong> app của bạn, mô tả backend là <strong>hỏng</strong> (502), <strong>thiếu</strong> (503) hay <strong>quá chậm</strong> (504/524). Quan trọng, một <code>500</code> thì khác: đó là <em>mã của chính bạn</em> ném một ngoại lệ. 500 = app tôi hỏng; 502 = proxy nói backend tôi hỏng.</p>
 
@@ -112,10 +112,10 @@ ${run('c104-codes', 'curl', 2)}
 
 <h3>Mỗi cái thật sự đang nói gì</h3>
 <ul>
-<li><strong>502</strong> — "tôi tìm thấy backend của bạn và nó hành xử sai": nó sập giữa câu trả lời, đóng sớm, trả rác, hay không nghe. Kiểm đầu: backend có thật sự đang chạy và nghe không? <code>curl</code> nó trực tiếp.</li>
-<li><strong>503</strong> — "tôi không có backend khoẻ nào để gửi tới": mọi backend down hay bị đánh dấu không khoẻ, hay LB đang giảm tải. Sửa: thêm dung lượng, sửa kiểm sức khoẻ.</li>
+<li><strong>502</strong> — "tôi không lấy được câu trả lời dùng được từ backend": không ai nghe ở cổng đó, hoặc nó sập giữa câu trả lời, đóng sớm, trả rác. Kiểm đầu: backend có thật sự đang chạy và nghe không? <code>curl</code> nó trực tiếp.</li>
+<li><strong>503</strong> — "tôi không có backend khoẻ nào để gửi tới": mọi backend down hay bị đánh dấu không khoẻ, hay LB đang giảm tải (nginx thì trả 502 khi mọi backend đều chết). Sửa: thêm dung lượng, sửa kiểm sức khoẻ.</li>
 <li><strong>504</strong> — "backend đang chạy nhưng quá chậm": nó vượt timeout đọc. Sửa: tăng tốc nó, hoặc đưa việc dài ra khỏi yêu cầu (202 + hỏi lại, Chương 8).</li>
-<li><strong>524</strong> — của riêng Cloudflare: origin nối được nhưng im quá ~100 giây. Cùng cách sửa như 504 ở biên.</li>
+<li><strong>524</strong> — của riêng Cloudflare: origin nối được nhưng im quá 125 giây (mặc định hiện nay; gói Enterprise tăng được). Cùng cách sửa như 504 ở biên.</li>
 </ul>
 
 <div class="pitfall co-tieu-de">
@@ -136,21 +136,21 @@ ${run('c104-codes', 'curl', 2)}
 <ol>
 <li>Trên lab, tái hiện 502 (<code>:8082</code>) và 504 (<code>:8080/slow</code>). Nói mỗi cái biểu thị bài toán backend nào.</li>
 <li>Với 502 kéo dài, viết thứ đầu tiên cần kiểm và vì sao (gợi ý: backend, không phải proxy).</li>
-<li>Ánh xạ mỗi 502 / 503 / 504 / 524 tới "backend hỏng / thiếu / quá chậm / im quá ~100s".</li>
+<li>Ánh xạ mỗi 502 / 503 / 504 / 524 tới "backend hỏng / thiếu / quá chậm / im quá 125 giây".</li>
 <li>Giải thích một <code>500</code> khác một <code>502</code> thế nào.</li>
 </ol>
 <p><strong>Đạt khi:</strong> bạn tái hiện 502 (upstream chết) và 504 (backend chậm vs timeout); kiểm đầu của bạn cho một 502 kéo dài là "backend có đang chạy và nghe không?" (curl nó trực tiếp); ánh xạ của bạn đúng; và bạn nói được một 500 là app ném còn một 502 là proxy báo một backend tồi.</p>
 <details><summary>Lời giải</summary>
-<p>502 = upstream chết/hỏng (proxy nối tới không gì); 504 = backend mất 3 giây so với timeout 1 giây. Với một 502 kéo dài, kiểm backend trước — tiến trình có đang chạy và nghe trên cổng mong đợi không? (Sự cố cuongthai là một vòng lặp sập; proxy ổn.) Ánh xạ: 502 hỏng, 503 thiếu/không khoẻ, 504 quá chậm, 524 im quá ~100s (Cloudflare). Một 500 là mã ứng dụng của bạn ném một ngoại lệ; một 502 là một proxy phía trước nó báo backend hành xử sai — hoàn toàn khác tầng.</p>
+<p>502 = upstream chết/hỏng (proxy nối tới không gì); 504 = backend mất 3 giây so với timeout 1 giây. Với một 502 kéo dài, kiểm backend trước — tiến trình có đang chạy và nghe trên cổng mong đợi không? (Sự cố cuongthai là một vòng lặp sập; proxy ổn.) Ánh xạ: 502 hỏng, 503 thiếu/không khoẻ, 504 quá chậm, 524 im quá 125 giây (Cloudflare). Một 500 là mã ứng dụng của bạn ném một ngoại lệ; một 502 là một proxy phía trước nó báo backend hành xử sai — hoàn toàn khác tầng.</p>
 </details>
 </div>
 
 <h3>🗂 Thuật ngữ trong bài</h3>
 ${kv([
-  ['502 Bad Gateway', 'Proxy tới được backend nhưng nhận trả lời hỏng/rỗng.'],
+  ['502 Bad Gateway', 'Proxy không nối được tới backend, hoặc nhận trả lời hỏng/rỗng từ nó.'],
   ['503 Service Unavailable', 'Không backend khoẻ nào sẵn (down / quá tải).'],
   ['504 Gateway Timeout', 'Backend không trả lời trong timeout đọc.'],
-  ['524', '504 Cloudflare: origin nối được nhưng im quá ~100s.'],
+  ['524', '504 Cloudflare: origin nối được nhưng im quá 125 giây (mặc định).'],
   ['500 Internal Server Error', 'App của chính bạn ném — khác tầng với 502.'],
   ['proxy_read_timeout', 'nginx chờ backend bao lâu trước khi 504.'],
 ])}

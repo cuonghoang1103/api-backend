@@ -145,27 +145,27 @@
      {
       "hoi": "Danh sách bản ghi DNS có tên, hay thêm bớt. Dùng gì?",
       "dapAn": [
-       "count",
        "for_each",
+       "count",
        "Chép tay từng khối"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Thứ có tên thì địa chỉ nên là tên, không phải vị trí."
      },
      {
       "hoi": "Đổi từ `count` sang `for_each`, plan báo xoá ba tạo ba. Làm gì?",
       "dapAn": [
-       "Gõ yes",
-       "Viết khối `moved` nối địa chỉ cũ với địa chỉ mới",
-       "Xoá state"
+       "Xoá state",
+       "Gõ yes, vì ba máy tạo lại cũng giống hệt ba máy cũ",
+       "Viết khối `moved` nối địa chỉ cũ với địa chỉ mới"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Vật vẫn là vật cũ, chỉ đổi địa chỉ trong state."
      },
      {
       "hoi": "Đưa thẳng một `list(string)` vào `for_each` thì sao?",
       "dapAn": [
-       "Chạy bình thường",
+       "Chạy bình thường, thứ tự giữ nguyên",
        "Báo lỗi, phải đổi bằng `toset()`",
        "Tự bỏ phần tử trùng"
       ],
@@ -316,27 +316,27 @@
      {
       "hoi": "A list of named DNS records that changes often. What do you use?",
       "dapAn": [
-       "count",
        "for_each",
+       "count",
        "Copy each block by hand"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Things with names should be addressed by name, not by position."
      },
      {
       "hoi": "You switch from `count` to `for_each` and the plan says destroy three, create three. What now?",
       "dapAn": [
-       "Type yes",
-       "Write `moved` blocks that map old addresses to new ones",
-       "Delete the state"
+       "Delete the state",
+       "Type yes, since the three new ones will be identical to the old",
+       "Write `moved` blocks that map old addresses to new ones"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The objects are the same. Only their addresses in the state have changed."
      },
      {
       "hoi": "What happens if you pass a `list(string)` straight to `for_each`?",
       "dapAn": [
-       "It works",
+       "It works, and keeps the order as is",
        "It fails, convert it with `toset()`",
        "It drops duplicates by itself"
       ],

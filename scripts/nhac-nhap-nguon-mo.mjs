@@ -20,8 +20,8 @@ const nap = (m) => import(fs.existsSync(path.join(goc, 'dist')) ? `../dist/${m}.
 const { layBaiMo, luuBaiMo } = await nap('services/nhac/nguonMo');
 const { prisma } = await nap('config/database');
 const ds = JSON.parse(fs.readFileSync(path.join(goc, 'content/nhac/nhac-mo.json'), 'utf8'));
-const chu = GHI ? await prisma.user.findFirst({ where: { roles: { some: { role: { name: 'ROLE_ADMIN' } } } }, orderBy: { id: 'asc' }, select: { id: true } }) : null;
-if (GHI && !chu) { console.error('Không tìm thấy tài khoản quản trị để đứng tên.'); process.exit(1); }
+const chu = await prisma.user.findFirst({ where: { roles: { some: { role: { name: { in: ['ADMIN', 'ROLE_ADMIN'] } } } } }, orderBy: { id: 'asc' }, select: { id: true } });
+if (!chu) { console.error('Không tìm thấy tài khoản quản trị để đứng tên.'); process.exit(1); }
 
 let ok = 0; let loi = 0;
 for (const [i, b] of ds.entries()) {

@@ -2,7 +2,7 @@
 
 /**
  * Trang Ngoại ngữ kiểu CON PHỐ (22/12/2026): ba cửa tiệm, mỗi ngôn ngữ một tiệm đúng thế giới của khoá đó — tiệm đĩa than, nhà ga,
- * tiệm thuốc trăm chữ. Có thẻ đến hạn thì tiệm sáng đèn. Trời theo Khung cảnh (giờ, mùa, mưa) và nút sáng/tối của web.
+ * tiệm thuốc trăm chữ. Ban đêm tiệm nào cũng lên đèn; tiệm đang học hay có thẻ đến hạn thì sáng rực. Trời theo Khung cảnh (giờ, mùa, mưa) và nút sáng/tối của web.
  * Dưới phố là quầy đồ nghề: mỗi món một trang luyện. Cuối trang là danh sách chữ thường, đủ mọi trang.
  *
  * Ảnh tiệm dựng bằng Blender (kịch bản ở scripts/hinh/pho-ngoai-ngu/): nền ban ngày, nền ban đêm, và một lớp CHỈ có ánh đèn,
@@ -85,7 +85,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
 
         <nav className={s.pho} aria-label={c.cacKhoa}>
           <ul ref={day}>
-            {tiem.map((t) => <CuaTiem key={t.code} t={t} c={c} nn={nn} laTiep={sanSang && t.code === tiep?.code} />)}
+            {tiem.map((t) => <CuaTiem key={t.code} t={t} c={c} nn={nn} laTiep={sanSang && t.code === tiep?.code} hieuUng={kc.hieuUng} />)}
           </ul>
         </nav>
         <div className={s.duong}>
@@ -143,11 +143,13 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
   );
 }
 
-function CuaTiem({ t, c, nn, laTiep }: { t: Tiem; c: ChuNN; nn: 'vi' | 'en'; laTiep: boolean }) {
+function CuaTiem({ t, c, nn, laTiep, hieuUng }: { t: Tiem; c: ChuNN; nn: 'vi' | 'en'; laTiep: boolean; hieuUng: boolean }) {
+  const ruc = t.due > 0 || t.tu > 0 || (t.bai ?? 0) > 0;
   return (
-    <li className={s.tiem} data-tiem={t.code} data-den={t.due > 0 ? 'sang' : undefined}>
+    <li className={s.tiem} data-tiem={t.code} data-den={ruc ? 'ruc' : 'vua'}>
       <Link href={t.href}>
         <span className={s.nha} aria-hidden /><span className={s.den} aria-hidden />
+        {ruc && <span className={s.song} data-chay={hieuUng || undefined} aria-hidden><i /><i /><i /></span>}
         {t.code === 'ja' && <DongHo />}
         <span className={s.bien}>
           {t.code === 'zh' && <i lang="zh" aria-hidden>百字柜</i>}

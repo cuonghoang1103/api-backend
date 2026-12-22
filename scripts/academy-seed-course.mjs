@@ -40,6 +40,7 @@ import { PrismaClient } from '@prisma/client';
 import { withSimulation } from './lib/simulation-block.mjs';
 import { inKetQuaKiem, kiemDuAn, layDuAn, moiBai, vanTayDuAn } from './lib/du-an.mjs';
 import { ganMuc0Flm } from './lib/academy-muc0-flm.mjs';
+import { chenBoCongCu, LOAI_BO_CONG_CU, xepBoCongCu } from './lib/bo-cong-cu.mjs';
 import { readFileSync } from 'node:fs';
 
 const prisma = new PrismaClient();
@@ -64,11 +65,12 @@ function slugify(text) {
   return String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd')
     .toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
-const TYPES = new Set(['VIDEO', 'QUIZ', 'EXERCISE', 'SOLUTION', 'DOCUMENT']);
+const TYPES = new Set(['VIDEO', 'QUIZ', 'EXERCISE', 'SOLUTION', 'DOCUMENT', LOAI_BO_CONG_CU]);
 const normType = (t) => (TYPES.has(String(t || '').toUpperCase()) ? String(t).toUpperCase() : 'VIDEO');
 
 // Mục 0 FLM (_muc0-flm/) + chương slide của trường (_slide-flm/) được ghép vào môn — xem lib.
-const spec = await ganMuc0Flm((await import(pathToFileURL(path.resolve(FILE)).href)).default, FILE);
+// 🧰 Bài "Bộ công cụ" chen SAU CÙNG, khi chương đã đủ — xem lib/bo-cong-cu.mjs.
+const spec = chenBoCongCu(await ganMuc0Flm((await import(pathToFileURL(path.resolve(FILE)).href)).default, FILE));
 console.log(`── academy-seed ${spec.course.courseCode} : ${APPLY ? 'APPLY' : 'DRY'} ──`);
 
 /* Dự án xuyên suốt khoá (21/11/2026, docs/du-an-hop-dong.md): kiểm `duAn` + cờ bài trên spec ĐÃ ghép Mục 0 FLM.
@@ -286,6 +288,8 @@ if (SYNC && course && APPLY) {
   }
 } else if (SYNC && !APPLY) console.log('  ↕ syncOrder: would renumber sections/lessons to file order');
 
+if (!SYNC && course && APPLY && await xepBoCongCu(prisma, course.id, course.slug)) console.log('  🧰 bài Bộ công cụ đưa về đúng chỗ');
+
 /* 5. Đồng bộ số liệu khoá (totalLessons/totalDurationSeconds) --------------- */
 // Thẻ ở /academy và endpoint danh sách (course.routes.ts ?gon=1) hiển thị CỘT
 // `course.totalLessons` đã lưu, KHÔNG đếm lại (cố ý, để tránh join bảng bài mỗi
@@ -294,7 +298,7 @@ if (SYNC && course && APPLY) {
 // `total_lessons` = 0 (mặc định) và thẻ báo "0 bài" dù đã có bài. Đếm lại y hệt
 // syncCourseStats: tổng số bài + tổng thời lượng video của mọi section.
 if (APPLY && course) {
-  const secs = await prisma.courseSection.findMany({ where: { courseId: course.id }, include: { lessons: { select: { videoDurationSeconds: true } } } });
+  const secs = await prisma.courseSection.findMany({ where: { courseId: course.id }, include: { lessons: { where: { lessonType: { not: LOAI_BO_CONG_CU } }, select: { videoDurationSeconds: true } } } });
   const totalLessons = secs.reduce((s, x) => s + x.lessons.length, 0);
   const totalDurationSeconds = secs.reduce((s, x) => s + x.lessons.reduce((a, l) => a + (l.videoDurationSeconds || 0), 0), 0);
   await prisma.course.update({ where: { id: course.id }, data: { totalLessons, totalDurationSeconds } });

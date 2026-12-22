@@ -23,6 +23,7 @@ import { ghiXongPodcast, khoPodcast } from '@/lib/ctlanguage/khoTrinhDuyet';
 import { useChu, useTieng } from '@/app/language/chu/chung';
 import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
 import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { useNoiDung } from '@/app/language/chu/noiDung';
 import { CHU_NGHE_DOC } from '@/app/language/chu/ngheDoc';
 
 type Tx = (typeof CHU_NGHE_DOC)['vi'];
@@ -39,6 +40,7 @@ type Phat = { kieu: 'ca'; tu: number } | { kieu: 'cau'; ma: string } | null;
 export default function TapPodcastPage() {
   const tx = useChu(CHU_NGHE_DOC);
   const nt = useTieng();
+  const nd = useNoiDung('podcast');
   const soThapPhan = (n: number) => (nt === 'en' ? String(n) : String(n).replace('.', ','));
   const p = useParams();
   const code = String(p.code);
@@ -178,13 +180,14 @@ export default function TapPodcastPage() {
               <div className={s.minh}>
                 <div className={s.heroCap}>{tap.cap} · {moTaCap(tap.cap, nt)} · {tenNoiDung(tap.chuDe, nt)}</div>
                 <h1 className={s.heroTitle}>{tap.tieuDe}</h1>
-                <div className={s.epViet}>{tap.tieuDeViet}</div>
+                {/* Tập tiếng Anh: tên gốc đã là tiếng Anh nên giao diện EN không cần dòng nghĩa. */}
+                {nt === 'en' && tap.nn === 'en' ? null : <div className={s.epViet}>{nd(tap.tieuDeViet)}</div>}
                 <div className={s.epMeta}>
                   <span><TextQuote size={13} /> {tx.soCau(tap.loi.length)}</span>
                   <span><Users size={13} /> {tap.nguoi.map((n) => n.ten).join(', ')}</span>
                   {td.xong.includes(tap.id) ? <span className={s.xong}><CheckCircle2 size={13} /> {tx.daNgheXong(td.diem[tap.id] != null ? ` · ${td.diem[tap.id]}%` : '')}</span> : null}
                 </div>
-                {tap.moTa ? <p className={s.note} style={{ marginTop: 8, fontSize: 14 }}>{tap.moTa}</p> : null}
+                {tap.moTa ? <p className={s.note} style={{ marginTop: 8, fontSize: 14 }}>{nd(tap.moTa)}</p> : null}
               </div>
             </div>
 

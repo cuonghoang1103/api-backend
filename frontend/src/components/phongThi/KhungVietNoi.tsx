@@ -9,7 +9,7 @@ import { examApi } from '@/lib/api';
 import { loiCua, type CauPhong, type DuLieuPhong } from '@/lib/phongThi/api';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
 import { bangGio } from '@/lib/phongThi/luot';
-import CongCuPhong, { useCoChu } from './CongCuPhong';
+import CongCuPhong, { NutThoat, TenDe, useCoChu } from './CongCuPhong';
 import TrangDeAnh from './TrangDeAnh';
 import { chu, dem, Hop, ten, type L } from './dungChung';
 import g from './goc.module.css';
@@ -77,8 +77,8 @@ export default function KhungVietNoi({ d, tieuDe, L }: { d: DuLieuPhong; tieuDe:
   return (
     <div className={`${g.goc} ${s.pt}`} data-ml={L} style={{ ['--co' as string]: co }}>
       <header className={s.dau}>
-        <button type="button" className={g.phu} onClick={() => setHoi('thoat')}>{t('Thoát', 'Leave')}</button>
-        <div className={s.tde}><h1 title={tieuDe}>{tieuDe}</h1><p>{kieu === 'NOI' ? t(`Đã thu ${soLam} trên ${tong} câu`, `${soLam} of ${tong} recorded`) : kieu === 'CODE' ? (zip ? t('Đã chọn file nộp', 'File ready') : t('Chưa chọn file nộp', 'No file yet')) : t(`Đã viết ${soLam} trên ${tong} câu`, `${soLam} of ${tong} answered`)}</p></div>
+        <NutThoat L={L} onClick={() => setHoi('thoat')} />
+        <TenDe dai={tieuDe} gon={{ ngan: d.de?.ngan, ky: d.de?.ky }} tienDo={kieu === 'NOI' ? t(`Đã thu ${soLam} trên ${tong} câu`, `${soLam} of ${tong} recorded`) : kieu === 'CODE' ? (zip ? t('Đã chọn file nộp', 'File ready') : t('Chưa chọn file nộp', 'No file yet')) : t(`Đã viết ${soLam} trên ${tong} câu`, `${soLam} of ${tong} answered`)} tienDoGon={kieu === 'CODE' ? (zip ? t('Có file', 'File ready') : t('Chưa có file', 'No file')) : `${soLam}/${tong}`} />
         {hetHan && <div className={s.gio} role="timer" data-gap={con < 120_000}>{bangGio(con)}</div>}
         <CongCuPhong L={L} co={co} datCo={datCo} />
         <button type="button" className={g.chinh} disabled={dangNop} onClick={() => setHoi('nop')}>{chuNut}</button>

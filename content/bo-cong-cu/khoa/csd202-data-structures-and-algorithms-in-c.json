@@ -1,0 +1,17 @@
+{
+  "khoa": "csd202-data-structures-and-algorithms-in-c",
+  "ma": "CSD202",
+  "ngayKiem": "2026-12-23",
+  "sau": "csd202-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "gcc",
+      "muc": "ngay",
+      "soBai": 7,
+      "phu": true
+    }
+  ],
+  "nhomVideo": [
+    "tool-16-1"
+  ]
+}

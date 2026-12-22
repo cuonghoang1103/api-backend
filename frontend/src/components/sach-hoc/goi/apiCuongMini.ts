@@ -45,7 +45,7 @@ export const dsPhien = (stage: string) => data<{ items: PhienTomTat[] }>(api.get
 export const layPhien = (stage: string, muc: string) => data<{ muc: string; duLieu: DuLieuPhien }>(api.get('/ielts/cuongmini/phien', { params: { stage, muc } }));
 export const luuPhien = (stage: string, muc: string, duLieu: DuLieuPhien) => api.put('/ielts/cuongmini/phien', { stage, muc, duLieu });
 export const xoaPhien = (stage: string, muc: string) => api.delete('/ielts/cuongmini/phien', { params: { stage, muc } });
-export const chamBuoi = (b: { ngonNgu: NgonNguGoi; chuDeId: string; tenBai: string; luot: { ai: boolean; text: string }[] }) =>
+export const chamBuoi = (b: { ngonNgu: NgonNguGoi; chuDeId: string; tenBai: string; luot: { ai: boolean; text: string }[]; giaoDien: 'vi' | 'en' }) =>
   data<KetQuaCham | { lyDo: string }>(api.post('/ielts/ai/tro-chuyen/cham', b, AI_TIMEOUT));
 export const layChuoi = (stage: string) => data<{ chuoi: number; kyLuc: number; daHocHomNay: boolean }>(api.get('/ielts/chuoi', { params: { stage } }));
 export const ghiNgayHoc = (stage: string) => api.post('/ielts/chuoi/ghi', { stage });

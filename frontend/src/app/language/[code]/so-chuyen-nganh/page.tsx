@@ -14,7 +14,7 @@ import { apiSoChuyenNganh, laBoDeThi, loiMang, nnTuCode, type BoChuyenNganh } fr
 import { useSoTu } from '@/lib/ctlanguage/dongBo';
 import { nguonSoCn, soTheoNguon, theTrongSo } from '@/lib/ctlanguage/soTu';
 import { tenTieng, useChu, useTieng } from '@/app/language/chu/chung';
-import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { useNoiDung } from '@/app/language/chu/noiDung';
 import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 const monCua = (b: BoChuyenNganh, docDeThi: string) => (b.ma.startsWith('doc-de-thi') ? docDeThi : b.ten.split(' · ')[0] ?? b.ten);
@@ -22,6 +22,7 @@ const monCua = (b: BoChuyenNganh, docDeThi: string) => (b.ma.startsWith('doc-de-
 export default function SoChuyenNganhPage() {
   const tx = useChu(CHU_CHU_CAI);
   const nt = useTieng();
+  const nd = useNoiDung('chuyenNganh');
   const code = String(useParams().code);
   const nn = nnTuCode(code);
   const so = useSoTu();
@@ -38,7 +39,7 @@ export default function SoChuyenNganhPage() {
   }, [nn]);
 
   const q = tim.trim().toLowerCase();
-  const loc = useMemo(() => (bo ?? []).filter((b) => !q || b.ten.toLowerCase().includes(q) || (b.moTa ?? '').toLowerCase().includes(q) || tenNoiDung(b.ten, nt).toLowerCase().includes(q) || (b.mau ?? []).some((m) => m.toLowerCase().includes(q))), [bo, q, nt]);
+  const loc = useMemo(() => (bo ?? []).filter((b) => !q || b.ten.toLowerCase().includes(q) || (b.moTa ?? '').toLowerCase().includes(q) || nd(b.ten).toLowerCase().includes(q) || (b.mau ?? []).some((m) => m.toLowerCase().includes(q))), [bo, q, nd]);
   const deThi = loc.filter((b) => laBoDeThi(b.ma));
   const nghe = loc.filter((b) => !laBoDeThi(b.ma));
   const theoMon = useMemo(() => {
@@ -62,9 +63,9 @@ export default function SoChuyenNganhPage() {
       <Link key={b.ma} href={`/language/${code}/so-chuyen-nganh/${b.ma}`} className={s.epCard} style={{ '--c1': 'var(--lh-accent)' } as CSSProperties}>
         <span className={s.loIco}>{laBoDeThi(b.ma) ? <GraduationCap size={20} /> : <Briefcase size={20} />}</span>
         <span className={s.minh}>
-          <span className={s.epTitle} style={{ display: 'block' }}>{tenNoiDung(b.ten, nt)}</span>
+          <span className={s.epTitle} style={{ display: 'block' }}>{nd(b.ten)}</span>
           <span className={s.baiMau} style={{ display: 'block' }}>{tx.scnTu(b.soTu ?? 0, (b.mau ?? []).slice(0, 3).join(' · '))}</span>
-          {b.moTa ? <span className={`${s.note} ${s.ten2}`}>{tenNoiDung(b.moTa, nt)}</span> : null}
+          {b.moTa ? <span className={`${s.note} ${s.ten2}`}>{nd(b.moTa)}</span> : null}
           {n != null ? <span className={s.xong} style={{ fontSize: 12.5 }}><Check size={12} style={{ display: 'inline' }} /> {tx.daLuuVaoSo(n, b.soTu ?? 0)}</span> : null}
         </span>
         <ChevronRight size={16} style={{ color: 'var(--lh-ink-3)', flex: 'none', alignSelf: 'center' }} />

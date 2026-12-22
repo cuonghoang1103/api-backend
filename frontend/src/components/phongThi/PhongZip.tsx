@@ -16,7 +16,7 @@ import { loiCua } from '@/lib/phongThi/api';
 import { bangGio } from '@/lib/phongThi/luot';
 import { giaiMaThucThe, pickLang, sanitizeHtml } from '@/lib/utils';
 import { useNguCanhTrang } from '@/store/nguCanhTrangStore';
-import CongCuPhong, { useCoChu } from './CongCuPhong';
+import CongCuPhong, { NutThoat, TenDe, type TenGon, useCoChu } from './CongCuPhong';
 import TrangDeAnh from './TrangDeAnh';
 import { chu, dem, diem1, Hop, ten, type L } from './dungChung';
 import g from './goc.module.css';
@@ -27,7 +27,7 @@ type The = 'de' | 'chuan-bi' | 'nop';
 type Chon = Record<string, Record<string, number>>;
 const MUC_AI: Record<string, [string, string]> = { dat: ['Đạt', 'Met'], mot_phan: ['Một phần', 'Partly'], chua: ['Chưa', 'Missing'], khong_ro: ['Không rõ', 'Unclear'] };
 
-export default function PhongZip({ luot, L, duongThoat, tieuDe }: { luot: number; L: L; duongThoat: string; tieuDe: string }) {
+export default function PhongZip({ luot, L, duongThoat, tieuDe, tenGon }: { luot: number; L: L; duongThoat: string; tieuDe: string; tenGon?: TenGon }) {
   const t = chu(L); const tRef = useRef(t); tRef.current = t;
   const router = useRouter();
   const [d, setD] = useState<MockPeAttempt | null>(null);
@@ -96,8 +96,8 @@ export default function PhongZip({ luot, L, duongThoat, tieuDe }: { luot: number
   return (
     <div className={`${g.goc} ${s.pt}`} data-ml={L} style={{ ['--co' as string]: co }}>
       <header className={s.dau}>
-        <button type="button" className={g.phu} onClick={() => (dangThi ? setHoi('thoat') : router.push(duongThoat))}>{t('Thoát', 'Leave')}</button>
-        <div className={s.tde}><h1 title={tieuDe}>{tieuDe}</h1><p>{dangThi ? t(`Đạt từ ${diem1(p.diemDat, L)} trên ${p.thangDiem}`, `Pass mark ${diem1(p.diemDat, L)} of ${p.thangDiem}`) : t('Đã nộp', 'Submitted')}</p></div>
+        <NutThoat L={L} onClick={() => (dangThi ? setHoi('thoat') : router.push(duongThoat))} />
+        <TenDe dai={tieuDe} gon={tenGon} tienDo={dangThi ? t(`Đạt từ ${diem1(p.diemDat, L)} trên ${p.thangDiem}`, `Pass mark ${diem1(p.diemDat, L)} of ${p.thangDiem}`) : t('Đã nộp', 'Submitted')} tienDoGon={!dangThi ? t('đã nộp', 'handed in') : tenGon?.ky ? '' : t(`Đạt từ ${diem1(p.diemDat, L)}`, `Pass ${diem1(p.diemDat, L)}`)} />
         {hetHan && <div className={s.gio} role="timer" data-gap={con < 300_000}>{bangGio(con)}</div>}
         <CongCuPhong L={L} co={co} datCo={datCo} />
         {dangThi && the !== 'nop' && <button type="button" className={g.chinh} onClick={() => setThe('nop')}>{t('Nộp bài', 'Submit')}</button>}

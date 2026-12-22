@@ -114,19 +114,19 @@
      {
       "hoi": "Trang tĩnh ở Next.js 16, `fetch` trần. Giá có luôn mới không?",
       "dapAn": [
-       "Có, vì mặc định không cache",
-       "Không, trang tĩnh fetch một lần lúc build",
-       "Chỉ khi tải lại"
+       "Chỉ khi tải lại",
+       "Có, vì `fetch` trần luôn gọi lại ở mỗi yêu cầu",
+       "Không, trang tĩnh fetch một lần lúc build"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "\"Không cache mặc định\" không có nghĩa là \"luôn mới\"."
      },
      {
       "hoi": "Vừa ghi xong, `revalidatePath` đã gọi mà màn hình vẫn cũ. Lớp nào giữ?",
       "dapAn": [
-       "Data Cache",
+       "Bộ nhớ đệm của PostgreSQL",
        "Router Cache trong trình duyệt",
-       "PostgreSQL"
+       "Data Cache trên máy chủ"
       ],
       "dung": 1,
       "vi": "Đó là một lớp riêng ở phía trình duyệt."
@@ -254,19 +254,19 @@
      {
       "hoi": "A static page on Next.js 16 with a bare `fetch`. Is the price always fresh?",
       "dapAn": [
-       "Yes, nothing is cached by default",
-       "No, a static page fetches once, at build time",
-       "Only after a reload"
+       "Only after a reload",
+       "Yes, a bare `fetch` runs again on every single request",
+       "No, a static page fetches once, at build time"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "\"Not cached by default\" does not mean \"always fresh\"."
      },
      {
       "hoi": "You saved a change and called `revalidatePath`, yet the screen is still old. Which layer is holding on?",
       "dapAn": [
-       "Data Cache",
+       "The buffer cache in PostgreSQL",
        "The Router Cache in the browser",
-       "PostgreSQL"
+       "The Data Cache on the server"
       ],
       "dung": 1,
       "vi": "That is a separate layer, on the browser side."

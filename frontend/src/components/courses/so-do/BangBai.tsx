@@ -11,11 +11,11 @@ import { lopSoDo as s } from '@/components/so-do-hoc/SoDoHoc';
 const T = {
   vi: {
     dong: 'Đóng', moRong: 'Mở rộng', thuNho: 'Thu nhỏ', nam: 'Học xong bạn nắm được', hoc: 'Học gì', khai: 'Khái niệm trong bài', truoc: 'Cần biết trước', sau: 'Sẽ dùng lại ở', kem: 'Học kèm khoá', nguon: 'Nguồn học',
-    lab: (p: number | null) => (p ? `Thực hành, ${p} phút` : 'Thực hành'), dat: 'Đạt khi: ', xemDu: 'Xem trước đầy đủ bài này', luiBai: 'Bài trước', toiBai: 'Bài sau', aria: 'Chi tiết bài', tiengViet: '', chuongHoc: 'Trong chương này',
+    lab: (p: number | null) => (p ? `Thực hành, ${p}\u00a0phút` : 'Thực hành'), dat: 'Đạt khi: ', xemDu: 'Xem trước đầy đủ bài này', luiBai: 'Bài trước', toiBai: 'Bài sau', aria: 'Chi tiết bài', tiengViet: '', chuongHoc: 'Trong chương này',
   },
   en: {
     dong: 'Close', moRong: 'Expand', thuNho: 'Collapse', nam: 'After this lesson you can', hoc: 'What you learn', khai: 'Key terms', truoc: 'Know first', sau: 'Used again in', kem: 'Pairs with course', nguon: 'Sources',
-    lab: (p: number | null) => (p ? `Practice, ${p} min` : 'Practice'), dat: 'Done when: ', xemDu: 'Full lesson preview', luiBai: 'Previous', toiBai: 'Next', aria: 'Lesson details', tiengViet: 'The description below is currently available in Vietnamese only.', chuongHoc: 'In this chapter',
+    lab: (p: number | null) => (p ? `Practice, ${p}\u00a0min` : 'Practice'), dat: 'Done when: ', xemDu: 'Full lesson preview', luiBai: 'Previous', toiBai: 'Next', aria: 'Lesson details', tiengViet: 'The description below is currently available in Vietnamese only.', chuongHoc: 'In this chapter',
   },
 };
 

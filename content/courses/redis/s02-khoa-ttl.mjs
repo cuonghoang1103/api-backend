@@ -270,7 +270,7 @@ redis-cli MEMORY USAGE "$(redis-cli --scan | awk '{print length($0), $0}' | sort
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Keys and structures from Node, with RAM measured: naming and layout show up in the memory bill.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Keys and structures from Node, with RAM measured: naming and layout show up in the memory bill.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -278,7 +278,7 @@ redis-cli MEMORY USAGE "$(redis-cli --scan | awk '{print length($0), $0}' | sort
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Khoá và cấu trúc từ Node, có đo RAM: cách đặt tên và bố trí hiện ra ngay trên hoá đơn bộ nhớ.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Khoá và cấu trúc từ Node, có đo RAM: cách đặt tên và bố trí hiện ra ngay trên hoá đơn bộ nhớ.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>

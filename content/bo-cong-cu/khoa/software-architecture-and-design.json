@@ -1,0 +1,60 @@
+{
+  "khoa": "software-architecture-and-design",
+  "ma": "SWD392",
+  "ngayKiem": "2026-12-23",
+  "sau": "swd392-hoc-the-nao",
+  "caiDat": "swd392-cai-cong-cu-uml",
+  "congCu": [
+    {
+      "id": "drawio",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "visual-paradigm",
+      "muc": "ngay",
+      "soBai": 9
+    },
+    {
+      "id": "staruml",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "intellij",
+      "muc": "toi",
+      "bai": "swd392-slide-swd27-1",
+      "soBai": 6
+    },
+    {
+      "id": "sql-server",
+      "muc": "toi",
+      "bai": "swd392-slide-swd14-2",
+      "soBai": 2
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "swd392-slide-swd14-2",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "ghiChu": {
+        "vi": "Để chạy lệnh dựng SQL Server Developer trong một hộp riêng. Cài thẳng SQL Server Developer lên máy thì không cần Docker.",
+        "en": "Runs SQL Server Developer in its own box with one command. If you install SQL Server Developer directly, you do not need Docker."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-17-1",
+    "tool-6-1",
+    "tool-1-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Không muốn cài: draw.io chạy ngay trong trình duyệt và lưu về máy bạn.",
+      "en": "Prefer not to install: draw.io runs in the browser and saves to your computer.",
+      "link": "https://app.diagrams.net/"
+    }
+  ]
+}

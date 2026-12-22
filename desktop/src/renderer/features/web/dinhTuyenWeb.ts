@@ -273,6 +273,8 @@ const TUYEN_KHAC: readonly TuyenWeb[] = [
   { mau: '/tech-trends/:slug', nap: () => import('@/app/tech-trends/[slug]/page') },
   /* ⌨️ Từ điển lệnh (30/11/2026) — trang web là server component async (SSR cho SEO) nên app nạp THẲNG thành phần client
      (tự gọi API khi không có dữ liệu SSR). Tĩnh `/nhom/:nhom` đứng TRƯỚC `/:slug`. */
+  /* 🧰 Bộ công cụ (23/12/2026) — như Từ điển lệnh: nạp thẳng thành phần client, tự gọi API. */
+  { mau: '/bo-cong-cu', nap: () => import('@/components/bo-cong-cu/TrangBoCongCu') },
   { mau: '/tu-dien-lenh', nap: () => import('@/components/tu-dien-lenh/TrangTuDien') },
   { mau: '/tu-dien-lenh/nhom/:nhom', nap: () => import('@/components/tu-dien-lenh/TrangTuDien') },
   { mau: '/tu-dien-lenh/:slug', nap: () => import('@/components/tu-dien-lenh/TrangLenh') },
@@ -467,8 +469,8 @@ export const GOC_WEB: readonly string[] = [
   '/maker-lab', '/creator', '/projects', '/exp-hub',
   '/finance', '/forum', '/saved', '/profile', '/ho-so',
   '/tech-trends',
-  /* Từ điển lệnh (30/11/2026). */
-  '/tu-dien-lenh',
+  /* Từ điển lệnh (30/11/2026), Bộ công cụ (23/12/2026). */
+  '/tu-dien-lenh', '/bo-cong-cu',
   /* Khám phá cùng CuongMini (30/11/2026). */
   '/kham-pha',
   /* Phòng lab mô phỏng (01/11/2026): `/cpu-lab` (+ `/cpu-lab/3d`), `/os-lab`, `/net-lab`. */

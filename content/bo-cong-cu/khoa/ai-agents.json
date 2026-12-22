@@ -1,0 +1,29 @@
+{
+  "khoa": "ai-agents",
+  "ngayKiem": "2026-12-23",
+  "sau": "agt-0-9-bat-dau-khi-khong-co",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "soBai": 1,
+      "phu": true
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 0,
+      "phu": true
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

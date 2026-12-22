@@ -1,0 +1,34 @@
+{
+  "khoa": "software-requirements",
+  "ma": "SWR302",
+  "ngayKiem": "2026-12-23",
+  "sau": "swr302-chuan-dau-ra",
+  "caiDat": "swr302-tai-lieu-cong-cu",
+  "congCu": [
+    {
+      "id": "drawio",
+      "muc": "ngay",
+      "soBai": 9
+    },
+    {
+      "id": "visual-paradigm",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "staruml",
+      "muc": "ngay",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-17-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Không muốn cài: draw.io chạy ngay trong trình duyệt và lưu về máy bạn.",
+      "en": "Prefer not to install: draw.io runs in the browser and saves to your computer.",
+      "link": "https://app.diagrams.net/"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ import {
   usePrefersReducedMotion,
 } from '@/components/language/primitives';
 import { useChu } from '@/app/language/chu/chung';
+import { useNoiDung } from '@/app/language/chu/noiDung';
 import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
 import { CHU_VIET } from '@/app/language/chu/viet';
 
@@ -178,6 +179,7 @@ function GrammarRow({
   onExplain: () => void;
 }) {
   const tx = useChu(CHU_VIET);
+  const nd = useNoiDung('nguPhap');
   const panelId = `grammar-panel-${point.id}`;
   const headerId = `grammar-header-${point.id}`;
   const examples = point.examples ?? [];
@@ -194,7 +196,7 @@ function GrammarRow({
       >
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-heading text-base font-semibold text-text-primary">{point.title}</span>
+            <span className="font-heading text-base font-semibold text-text-primary">{nd(point.title)}</span>
             {point.level && (
               <span className="rounded-full bg-ao-nhan/15 px-2 py-0.5 text-[11px] font-medium text-ao-nhan ring-1 ring-ao-nhan/30">
                 {point.level}
@@ -203,7 +205,7 @@ function GrammarRow({
           </div>
           {/* A grammar structure IS the lesson — clipping it to one line hides
               the half that matters ("Vます → Vたい" becomes "Vます → V…"). */}
-          <p className="mt-1 break-words font-mono text-sm text-ao-phu">{point.structure}</p>
+          <p className="mt-1 break-words font-mono text-sm text-ao-phu">{nd(point.structure ?? '')}</p>
         </div>
         <motion.span
           aria-hidden

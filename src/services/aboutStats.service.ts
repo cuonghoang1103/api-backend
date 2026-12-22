@@ -10,6 +10,7 @@
  * Cùng luật với `landingStats.service.ts` — xem file đó trước khi sửa file này:
  * đừng thêm số nào không đếm được từ DB.
  */
+import { BAI_TINH_TIEN_DO } from './course/baiKhongTinh.js';
 import { prisma } from '../config/database.js';
 
 /**
@@ -50,7 +51,7 @@ export async function getAboutStats(): Promise<AboutStats> {
   const results = await Promise.allSettled([
     prisma.codeExercise.count(),
     prisma.examQuestion.count(),
-    prisma.lesson.count(),
+    prisma.lesson.count({ where: BAI_TINH_TIEN_DO }),
     prisma.course.count(),
     prisma.roadmapNode.count(),
     prisma.langVocabWord.count(),

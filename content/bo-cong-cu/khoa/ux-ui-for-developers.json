@@ -1,0 +1,29 @@
+{
+  "khoa": "ux-ui-for-developers",
+  "ngayKiem": "2026-12-23",
+  "sau": "uxui-0-9-bat-dau-hoc-xong",
+  "caiDat": "uxui-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "soBai": 0,
+      "phu": true
+    },
+    {
+      "id": "figma",
+      "muc": "ngay",
+      "soBai": 9
+    }
+  ],
+  "nhomVideo": [
+    "tool-17-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

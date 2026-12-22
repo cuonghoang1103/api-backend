@@ -1090,7 +1090,7 @@ Moving 4096 slots from 10.0.1.5:6379 to 10.0.1.11:6379
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">The right data structure can save far more RAM than adding nodes — try it before moving to Cluster.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">The right data structure can save far more RAM than adding nodes — try it before moving to Cluster.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -1098,7 +1098,7 @@ Moving 4096 slots from 10.0.1.5:6379 to 10.0.1.11:6379
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Đúng cấu trúc dữ liệu có thể tiết kiệm RAM hơn hẳn việc thêm nút — thử trước khi lên Cluster.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Đúng cấu trúc dữ liệu có thể tiết kiệm RAM hơn hẳn việc thêm nút — thử trước khi lên Cluster.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>

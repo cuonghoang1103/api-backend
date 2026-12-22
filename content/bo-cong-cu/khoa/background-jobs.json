@@ -1,0 +1,62 @@
+{
+  "khoa": "background-jobs",
+  "ngayKiem": "2026-12-23",
+  "sau": "job-0-9-bat-dau-khi-khong-co",
+  "caiDat": "job-0-2-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 1
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 9
+    },
+    {
+      "id": "redis",
+      "muc": "ngay",
+      "phienBan": "8.2",
+      "soBai": 12
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "job-3-2-idempotent",
+      "soBai": 2
+    },
+    {
+      "id": "grafana",
+      "muc": "toi",
+      "bai": "job-8-1-giam-sat",
+      "soBai": 2
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "job-8-4-deploy",
+      "soBai": 2
+    },
+    {
+      "id": "kafka",
+      "muc": "toi",
+      "bai": "job-7-3-kafka",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-3-1",
+    "tool-7-1",
+    "tool-1-1",
+    "tool-11-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

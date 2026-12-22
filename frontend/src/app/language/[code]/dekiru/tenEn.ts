@@ -5,6 +5,7 @@
 import type { KhoaEn } from '@/components/sach-hoc/chu/khoa';
 import type { Lesson } from '@/components/sach-hoc/types';
 import { CACH_DOC } from './ga/tenGa';
+import { tenBuoiEn } from './tenBuoiEn';
 
 /** Mục theo khuôn: phần sau "b<số>-" của mã mục. */
 const KHUON: Record<string, string> = {
@@ -27,13 +28,13 @@ const RIENG: Record<string, { title: string; goal?: string }> = {
   'chia-dong-tu': { title: 'Verb and adjective forms, Lessons 3–15', goal: 'Tell the verb groups apart, make every form in the textbook, and know which pattern uses it and in which lesson.' },
   'on-tap-the': { title: 'Card review: vocabulary, kanji, grammar (8 ways)', goal: 'Review the vocabulary, class kanji and grammar patterns of any lesson in 8 ways, from flashcards to a 20-question test.' },
   'cuongmini-kana': { title: 'CuongMini_Kana Practice', goal: 'Practise kana first, then the kanji, vocabulary and grammar of any lesson, 10–15 minutes a day.' },
-  'de-luyen-b6-7': { title: 'Practice test, Lessons 6–7: vocabulary, kanji, grammar (40 questions)' },
-  'on113-cau-truc': { title: 'JPD113 review (Lessons 1–3): speaking exam format, scoring, 27 sample questions, study plan' }, 'on113-ngu-phap-tu-vung': { title: 'JPD113 review (Lessons 1–3): grammar ポイント 1–23 and all the vocabulary' },
-  'on113-doc-to': { title: 'JPD113 review (Lessons 1–3): reading aloud for 40 points' }, 'on113-noi-mau': { title: 'JPD113 review (Lessons 1–3): model answers to 27 speaking questions' },
-  'on113-de-tong-hop': { title: 'JPD113 review (Lessons 1–3): full practice paper (45 min, 100 points, 77 questions)' }, 'on113-loi-mat-diem': { title: 'JPD113 review (Lessons 1–3): mistakes that cost points, and how to fix them' },
-  'cuoi-ky-cau-truc': { title: 'JPD123 final (Lessons 4–7): format, scoring, strategy for each part' }, 'cuoi-ky-ngu-phap': { title: 'All the grammar of Lessons 4–7 on one page' }, 'cuoi-ky-chu-han': { title: 'Kanji of Lessons 4–7: 42 characters, readings, common words, look-alikes' },
-  'cuoi-ky-chia-dong-tu': { title: 'Conjugation: ます form, て form and their patterns, with practice' }, 'cuoi-ky-nghe': { title: 'Listening, Lessons 4–7: 43 new recordings in the exam style' }, 'cuoi-ky-noi': { title: 'JPD123 speaking exam: guide, model answers, picture questions, reading aloud' },
-  'cuoi-ky-de-luyen': { title: 'JPD123 final practice paper: 8 parts, 100+ questions, explained' }, 'cuoi-ky-chua-slot': { title: 'Slot 20 (Test 2) and Slot 30 (review), worked through in detail' },
+  'de-luyen-b6-7': { title: 'Practice test, Lessons 6–7: vocabulary, kanji, grammar (40 questions)', goal: 'Get used to the 20% test on Lessons 6–7: 10 vocabulary, 12 kanji and 18 grammar questions, each explained with the ポイント to review.' },
+  'on113-cau-truc': { title: 'JPD113 review (Lessons 1–3): speaking exam format, scoring, 27 sample questions, study plan', goal: 'Know the parts of the JPD113 speaking exam, how it is marked and what the 27 sample questions ask, with a strategy and a 7-day plan.' }, 'on113-ngu-phap-tu-vung': { title: 'JPD113 review (Lessons 1–3): grammar ポイント 1–23 and all the vocabulary', goal: 'All the grammar of Lessons 1–3 (23 ポイント), the key vocabulary and the numbers you need for the speaking exam, with exercises to check yourself.' },
+  'on113-doc-to': { title: 'JPD113 review (Lessons 1–3): reading aloud for 40 points', goal: 'After 30 seconds of preparation, read aloud 100–110 characters with 4 kanji words without furigana, 4 katakana words and 70–80 hiragana, without a slip.' }, 'on113-noi-mau': { title: 'JPD113 review (Lessons 1–3): model answers to 27 speaking questions', goal: 'Answer all 27 sample questions in full sentences with the right particles and はい／いいえ, answer from a picture, and rehearse a whole exam.' },
+  'on113-de-tong-hop': { title: 'JPD113 review (Lessons 1–3): full practice paper (45 min, 100 points, 77 questions)', goal: 'Do a timed paper that covers Lessons 1–3, mark it yourself and see what to practise before the JPD113 speaking exam.' }, 'on113-loi-mat-diem': { title: 'JPD113 review (Lessons 1–3): mistakes that cost points, and how to fix them', goal: 'Spot and fix the 20 most common mistakes in Lessons 1–3 (numbers, particles, はい／いいえ, negatives, question words) and see what each one costs.' },
+  'cuoi-ky-cau-truc': { title: 'JPD123 final (Lessons 4–7): format, scoring, strategy for each part', goal: 'Know the parts of the JPD123 final and how speaking is marked, with a strategy and a 7-day plan.' }, 'cuoi-ky-ngu-phap': { title: 'All the grammar of Lessons 4–7 on one page', goal: 'ONE page with all the grammar of Lessons 4–7: formulas, examples in romaji, question–answer pairs, confusing pairs and common mistakes.' }, 'cuoi-ky-chu-han': { title: 'Kanji of Lessons 4–7: 42 characters, readings, common words, look-alikes', goal: 'Read and recognise all 42 kanji of Lessons 4–7 in words, as in the exam, and tell look-alikes apart.' },
+  'cuoi-ky-chia-dong-tu': { title: 'Conjugation: ます form, て form and their patterns, with practice', goal: 'Spot groups 1 / 2 / 3, make the ます form and above all the て form of the 49 class verbs, then use them in てください・ています・ましょうか.' }, 'cuoi-ky-nghe': { title: 'Listening, Lessons 4–7: 43 new recordings in the exam style', goal: 'Practise the listening formats of the final: numbers, times and places, ○ ×, gap filling, long dialogues, each with answers and traps.' }, 'cuoi-ky-noi': { title: 'JPD123 speaking exam: guide, model answers, picture questions, reading aloud', goal: 'Know how the speaking exam runs (Reading 45 + Q&A 45 + manner 10), have an answer for EVERY question type in Lessons 4–7, and know what to do when you miss a word.' },
+  'cuoi-ky-de-luyen': { title: 'JPD123 final practice paper: 8 parts, 100+ questions, explained', goal: 'Try a full timed paper (particles, question words, multiple choice, word forms, reading, translation, kanji), mark it and find your weak spots.' }, 'cuoi-ky-chua-slot': { title: 'Slot 20 (Test 2) and Slot 30 (review), worked through in detail', goal: 'Rework every question of the class review slides (文法復習 ×4, 漢字 ×4, 聴解 Lessons 4–7) and see why each answer is right.' },
   'b0-hiragana': { title: 'Hiragana: the 46 basic kana' }, 'b0-dakuon': { title: 'Voiced kana (が ざ だ ば ぱ) and combined kana (きゃ しゅ ちょ…)' }, 'b0-katakana': { title: 'Katakana: writing loanwords' },
   'b0-am-dac-biet': { title: 'Small っ, long vowels, ん, and the particles は・へ・を' }, 'b0-chao-hoi': { title: 'Greetings, classroom phrases and exam-room manners' }, 'b0-bai-tap': { title: 'Lesson 0 exercises: all the kana' },
 };
@@ -45,7 +46,8 @@ function bai(l: Lesson): { title?: string; goal?: string } | undefined {
   const sl = /^slide-tong-hop-b(\d+)$/.exec(l.id);
   if (sl) return { title: `Vocabulary and grammar slides · Lesson ${sl[1]}` };
   const m = /^b(\d+)-(.+)$/.exec(l.id), ten = m && KHUON[m[2]];
-  return ten ? { title: `${ten} · Lesson ${m[1]}` } : undefined;
+  const t = ten ? `${ten} · Lesson ${m[1]}` : tenBuoiEn(l);
+  return t ? { title: t } : undefined;
 }
 
 export const DEKIRU_EN: KhoaEn = {

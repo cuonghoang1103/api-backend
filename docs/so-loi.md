@@ -27,6 +27,20 @@
 - **Bài học:** mã do người dùng gõ thì so không phân biệt hoa thường, còn mã hiển thị lấy từ CSDL.
 
 
+### 23/12/2026 — Lộ trình + bài học — hình minh hoạ là ảnh chụp ẩn dụ, trang chính trùng khối "Toàn cảnh" (HINHSAI2312)
+- **Triệu chứng:** chủ máy thấy /roadmap rối và trùng; ảnh thuyền, đàn, tủ lạnh trong bài không giúp hiểu bài.
+- **Nguyên nhân:** hiểu "ảnh minh hoạ" thành ảnh chụp do AI vẽ, sinh hàng loạt rồi đưa lên mà chưa cho xem mẫu; khối mới chồng lên danh sách cũ thay vì thay thế.
+- **Cách sửa:** bỏ khối Toàn cảnh và mọi ảnh chụp ở lộ trình; gỡ 224 hình khỏi `content/lesson-images` (tệp trên kho còn nguyên, kê khai lưu riêng), giữ một hình của bài `auth.log`.
+- **Ảnh hưởng:** 8 khoá, từ lượt tám (01:42 23/12). Không mất chữ hay bài nào.
+- **Bài học:** hình trong bài phải là sơ đồ, mô phỏng, code, tính toán. Đổi kiểu hàng loạt thì gửi vài mẫu, được duyệt mới nhân ra.
+
+### 23/12/2026 — Script nhập nhạc — chạy `--ghi` trên web thật báo "Không tìm thấy tài khoản quản trị", không nhập bài nào (NHAPNHAC2312)
+- **Triệu chứng:** lượt chạy thử (không ghi) báo 56/56 bài ổn, tới lượt `--ghi` thì dừng ngay, chưa ghi gì.
+- **Nguyên nhân:** `scripts/nhac-nhap-nguon-mo.mjs:23` chỉ tìm vai trò `ROLE_ADMIN`, còn web thật dùng `ADMIN`. Lượt chạy thử bỏ qua bước tìm tài khoản nên không lộ.
+- **Cách sửa:** tìm cả `ADMIN` lẫn `ROLE_ADMIN` như `cron.service.ts`, `gopY.service.ts`.
+- **Ảnh hưởng:** không mất dữ liệu; 56 bài lùi sang sau lượt chín.
+- **Bài học:** lượt chạy thử phải đi qua mọi bước chuẩn bị của lượt thật, chỉ bỏ đúng lệnh ghi.
+
 ### 23/12/2026 — App desktop + Web — "Luyện phỏng vấn" không mở được trong app, "Bảng học" không sáng mục menu (TUYENPV2312)
 - **Triệu chứng:** hai test đỏ sẵn trên main. Trong app, `/code-lab/phong-van` bị đọc thành bộ đề tên "phong-van" nên báo không có. Trên web, mở `/bang-hoc` thì menu Học không gạch chân.
 - **Nguyên nhân:** trang thêm ở web nhưng quên bảng tuyến `dinhTuyenWeb.ts` và `MENU_PREFIXES` (`navLabels.ts`). Test đã bắt đúng mà không nằm trong `npm test` nên không ai thấy.
@@ -47,6 +61,41 @@
 - **Cách sửa:** `linkNgoai/ghimIp.ts` nhận thêm POST, HEAD, trần thân; mọi nơi trên nối đúng IP vừa kiểm. YouTube dựng lại link từ mã video, link nhạc lạ tải có rào về tệp tạm, ffmpeg chỉ nhận định dạng video thật. Ba danh sách dải IP gom về `utils/diaChiMang.ts`.
 - **Ảnh hưởng:** chưa thấy ai khai thác. Test: `linkNgoai/moiNoiTai.test.ts`.
 - **Bài học:** URL người dùng đưa vào thì gọi `taiCongKhai` hoặc `ipCongKhai` + `goiMotChang`, không `fetch` thẳng. Chương trình con (ffmpeg, yt-dlp) cũng là một nơi tải.
+
+### 23/12/2026 — Seed khoá học — 4 khoá giữ nội dung cũ sau lượt tám mà deploy vẫn xanh (SEEDTENHAI2312)
+- **Triệu chứng:** content-creator, deploy-vps, observability-monitoring, web-foundations seed thoát mã 1; người học vẫn thấy bản cũ.
+- **Nguyên nhân:** commit b63d65185 đổi `course.title` sang "EN|||VI", mà `scripts/course-seed.mjs` coi `|||` trong tên khoá là lỗi soạn.
+- **Cách sửa:** commit 6ec21b4f2: nhận tên có đúng hai vế khác rỗng, thiếu một vế vẫn báo lỗi.
+- **Ảnh hưởng:** 4 khoá, từ lượt tám tới lần seed sau.
+- **Bài học:** đổi dạng một trường nội dung thì chạy seed thật trên CSDL tạm cho đúng các khoá vừa đổi, không chỉ chạy tsc.
+
+### 23/12/2026 — Khoá học (trang bài kiểu giáo trình) — bấm nút giữa ở "Tự kiểm tra" là gần như đúng hết (DAPANGIUA2312)
+- **Triệu chứng:** 463/532 câu có đáp án đúng ở vị trí thứ hai, và 86% câu ở năm khoá lớn có đáp án đúng là phương án dài nhất. Người học không cần hiểu bài vẫn đúng.
+- **Nguyên nhân:** 178 bài soạn trong `content/lesson-preview/` do một người viết theo thói quen, `scripts/kiem-giao-trinh.mjs` không có phép kiểm nào về vị trí hay độ dài.
+- **Cách sửa:** `scripts/xep-dap-an.mjs` rải đều ba vị trí theo băm (192/191/191), viết lại 319 phương án sai ở cả hai thứ tiếng cho đủ ý; bộ kiểm báo đỏ khi một vị trí hoặc "dài nhất" vượt 40% trong một khoá.
+- **Ảnh hưởng:** 31 khoá, chưa lên production lúc phát hiện.
+- **Bài học:** câu hỏi đúng từng câu vẫn hỏng cả bộ; phải nhìn phân bố của cả tập.
+
+### 23/12/2026 — Khoá học (trang bài kiểu giáo trình) — 17/178 bài soạn có câu sai kiến thức dù mọi dòng log đều đúng (GTKIENTHUC2312)
+- **Triệu chứng:** ví dụ "so `->` với chữ thì im lặng" (PostgreSQL báo lỗi), "`128 == 128` sai" (chỉ hai `Integer` mới sai), "committed là RAM đang chiếm", "trigger thiếu RETURN nuốt dòng".
+- **Nguyên nhân:** bộ kiểm chỉ đối chiếu log, lệnh, con số với bài gốc; lời giải thích do người soạn tự rút gọn nên mất điều kiện (kiểu cột, điểm bắt đầu, phiên bản). Bốn bài gốc cũng sai theo.
+- **Cách sửa:** sửa 17 bài và 15 chỗ nhẹ, kiểm lại bằng PostgreSQL 18.4 và JDK 21 (commit 9030d9e8a); sửa cả bài gốc jvc-1-3, jvc-6-1, mgo-2-3, netdev-10-4.
+- **Ảnh hưởng:** phần soạn tay của trang bài kiểu giáo trình, chưa lên production lúc phát hiện.
+- **Bài học:** câu nào nói "im lặng", "luôn", "không bao giờ", "mặc định" thì phải chạy thử hoặc ghi rõ điều kiện trước khi đăng.
+
+### 23/12/2026 — Web (/roadmap, khoá học) — chữ "h" rơi xuống dòng riêng: "53 steps, 99 / h" (NGATDONVI2312)
+- **Triệu chứng:** ở 390px, ô lộ trình trong Toàn cảnh in "53 steps, 99" rồi chữ "h" đứng một mình ở dòng dưới.
+- **Nguyên nhân:** số và đơn vị nối bằng khoảng trắng thường ở `ToanCanh.tsx`, `gioChu`, `gioPhut` và các bảng chữ của lộ trình, khoá học.
+- **Cách sửa:** số + giờ/phút/bước (VI và EN) nối bằng `\u00a0`; `catVua` không tách từ ở khoảng trắng này.
+- **Ảnh hưởng:** chỉ là cách xuống dòng, số liệu không đổi.
+- **Bài học:** in số kèm đơn vị thì luôn dùng khoảng trắng không ngắt.
+
+### 23/12/2026 — Web (/language) — ban đêm người mới thấy ba tiệm tối om như đóng cửa, robot đè lời gấu ở điện thoại (PHODEM2312)
+- **Triệu chứng:** khách chưa học mở trang buổi tối: cả ba tiệm gần như đen, nút "Vào học" chìm vào nền. Ở 390px nút robot CuongMini nằm đè lên chữ trong bong bóng của gấu.
+- **Nguyên nhân:** `pho.module.css` chỉ bật lớp đèn khi có thẻ đến hạn, mà người mới thì không bao giờ có. Bong bóng gấu kéo tới sát mép phải, đúng cột của nút robot.
+- **Cách sửa:** ban đêm tiệm nào cũng lên đèn mức vừa; đang học hoặc có thẻ đến hạn thì sáng rực, có thêm chi tiết động. Nút Vào học ban đêm nền sáng, viền vàng. Lòng đường chừa 74px bên phải ở điện thoại.
+- **Ảnh hưởng:** mọi khách và người mới mở trang buổi tối, từ khi có con phố.
+- **Bài học:** xem thử trang phải có đủ ca "người mới, chưa có dữ liệu" × "ban đêm"; dữ liệu mẫu lúc nào cũng đẹp hơn người thật.
 
 ### 23/12/2026 — Web (tiếng Anh) — trang Nhận xét tuần trên điện thoại: nút và ghi chú bị ép thành cột một chữ một dòng (NXTUAN390)
 - **Triệu chứng:** /language/en/nhan-xet-tuan ở 390px: "+ Tuần đang học", ô gửi email và ghi chú đứng cạnh nhau thành các cột rất hẹp, cao gần nửa màn hình.

@@ -25,6 +25,12 @@ export const BANG_HUY_HIEU: Record<HuyHieuGauMa, {
   diemTuyetDoi: { vong: '#F6A93B', vongBong: '#D98A1F', long: '#FFD84D', bieuCam: 'vui', skin: 'sieuAnhHung', phuKien: 'matNa', chu: '100%' },
 };
 
+/** Chữ dưới chân huy chương và tên đọc ở giao diện tiếng Anh. */
+const HUY_HIEU_EN: Record<HuyHieuGauMa, { chu: string | null; ten: string }> = {
+  chuoi7: { chu: '7 days', ten: '7-day streak' }, giaiTuan: { chu: 'Rank 1', ten: 'Weekly champion' }, bai100: { chu: '100 lessons', ten: '100 lessons' },
+  totNghiep: { chu: null, ten: 'Course complete' }, tu1000: { chu: '1000 words', ten: '1000 words' }, diemTuyetDoi: { chu: '100%', ten: 'Perfect score' },
+};
+
 const SAO_TROI: ReadonlyArray<readonly [number, number, number, number]> = [
   [52, 104, 5, 0], [70, 190, 3.5, 0.4], [190, 84, 4, 0.8], [196, 196, 5, 0.2], [44, 150, 3, 1.1], [150, 62, 3, 0.6], [92, 66, 4, 1.3],
 ];
@@ -106,17 +112,21 @@ export interface HuyHieuGauProps {
   khongChu?: boolean;
   dongDay?: boolean;
   nhan?: string;
+  /** Ngôn ngữ của chữ trên huy chương. */
+  tieng?: 'vi' | 'en';
   className?: string;
 }
 
-export function HuyHieuGau({ loai, kichThuoc = 120, khoa = false, khongChu = false, dongDay = true, nhan, className }: HuyHieuGauProps) {
+export function HuyHieuGau({ loai, kichThuoc = 120, khoa = false, khongChu = false, dongDay = true, nhan, tieng = 'vi', className }: HuyHieuGauProps) {
   const id = `hh${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const ref = useRef<SVGSVGElement>(null);
   const b = BANG_HUY_HIEU[loai];
   const dong = dongDay && !khoa;
   useChopMat(ref, dong && BANG_BIEU_CAM[b.bieuCam].mat === 'mo');
-  const nhanDoc = nhan ?? `Huy hiệu ${TEN_HUY_HIEU[loai]}${khoa ? ' (chưa đạt)' : ''}`;
-  const rongChu = b.chu ? Math.max(58, b.chu.length * 11 + 26) : 0;
+  const en = tieng === 'en' ? HUY_HIEU_EN[loai] : null;
+  const chu = en ? en.chu : b.chu;
+  const nhanDoc = nhan ?? (en ? `Badge: ${en.ten}${khoa ? ' (not earned yet)' : ''}` : `Huy hiệu ${TEN_HUY_HIEU[loai]}${khoa ? ' (chưa đạt)' : ''}`);
+  const rongChu = chu ? Math.max(58, chu.length * 11 + 26) : 0;
 
   return (
     <svg
@@ -149,11 +159,11 @@ export function HuyHieuGau({ loai, kichThuoc = 120, khoa = false, khongChu = fal
       </g>
       <TruocHuyHieu loai={loai} />
 
-      {b.chu && !khongChu && (
+      {chu && !khongChu && (
         <g data-lop="huy-hieu-bang-chu">
           <path d={vien(120 - rongChu / 2, 232, rongChu, 30, 15)} fill={b.vongBong} />
           <path d={vien(120 - rongChu / 2, 230, rongChu, 28, 14)} fill="#FFFFFF" />
-          <text className={c.chuHuyHieu} x={120} y={250} fill={b.vongBong}>{b.chu}</text>
+          <text className={c.chuHuyHieu} x={120} y={250} fill={b.vongBong}>{chu}</text>
         </g>
       )}
     </svg>

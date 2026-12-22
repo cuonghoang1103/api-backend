@@ -4,6 +4,7 @@
  * ⛔ Bảng và mọi hàm ở đây KHÔNG mang thân bài đầy đủ hay link video. Phần chỉ người có quyền xem bài mới nhận
  * (mô phỏng, các khối lệnh) do `docGiaoTrinh` cắt theo `quyenXemBai` — cùng luật học thử với trang học.
  */
+import { BAI_TINH_TIEN_DO } from '../baiKhongTinh.js';
 import { createHash } from 'node:crypto';
 import { Prisma, type LessonPreview } from '@prisma/client';
 import { prisma } from '../../../config/database.js';
@@ -393,7 +394,7 @@ export async function docGiaoTrinh(khoaSlug: string, bai: string, userId: number
   }
   const h = l.xemTruoc.find((x) => x.ngonNgu === ngon) ?? l.xemTruoc.find((x) => x.ngonNgu === 'vi');
   const vi = l.xemTruoc.find((x) => x.ngonNgu === 'vi');
-  const viTri = await prisma.lesson.count({ where: { sectionId: l.section.id, OR: [{ sortOrder: { lt: l.sortOrder } }, { sortOrder: l.sortOrder, id: { lte: l.id } }] } });
+  const viTri = await prisma.lesson.count({ where: { sectionId: l.section.id, ...BAI_TINH_TIEN_DO, OR: [{ sortOrder: { lt: l.sortOrder } }, { sortOrder: l.sortOrder, id: { lte: l.id } }] } });
   const so = soCuaBai(pickLang(l.title, 'vi'), pickLang(l.section.title, 'vi'), viTri);
   const tenDu = pickLang(l.title, ngon).replace(/^\s*\d{1,2}\.\d{1,2}\s*[—–:.-]\s*/, '');
   const [ten, ...phu] = tenDu.split(/:\s+/);

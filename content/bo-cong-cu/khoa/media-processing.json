@@ -1,0 +1,31 @@
+{
+  "khoa": "media-processing",
+  "ngayKiem": "2026-12-23",
+  "sau": "mp-0-0-start-here-2",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "ffmpeg",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "mp-9-1-symptoms",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

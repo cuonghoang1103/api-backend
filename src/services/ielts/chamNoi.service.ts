@@ -12,6 +12,7 @@
  * bỏ. Giọng nói là dữ liệu sinh trắc học; giữ lại một bản sao "để cải thiện
  * dịch vụ" là thứ phải xin phép riêng, và ở đây không có nhu cầu đó.
  */
+import { docGiaoDien, theoGiaoDien } from './giaoDienEn.js';
 import { transcribeWithGroq } from '../interview/voice/stt.js';
 import { isAiAvailable, llmComplete } from '../interview/llm/index.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
@@ -37,7 +38,7 @@ const HE_THONG_A0 = [
 
 export async function chamBaiNoi(
   userId: number,
-  input: { audio: Buffer; filename: string; mimetype: string; cauHoi?: string; part?: string; muc?: 'a0' },
+  input: { audio: Buffer; filename: string; mimetype: string; cauHoi?: string; part?: string; muc?: 'a0'; giaoDien?: unknown },
 ) {
   const a0 = input.muc === 'a0';
   if (!input.audio?.length) throw new BadRequestError('Thiếu audio');
@@ -83,7 +84,7 @@ export async function chamBaiNoi(
     feature: 'chat',
     userId,
     maxTokens: 1000,
-    system: a0 ? HE_THONG_A0 : [
+    system: theoGiaoDien(a0 ? HE_THONG_A0 : [
       'Bạn là giám khảo IELTS Speaking. Trả lời bằng TIẾNG VIỆT.',
       'Được dùng **đậm** cho tên tiêu chí và band. App dựng markdown thật.',
       '',
@@ -97,7 +98,7 @@ export async function chamBaiNoi(
       'Sau đó: "NÓI LẠI THẾ NÀY" — viết lại câu trả lời ở mức cao hơn một band,',
       'giữ nguyên ý của người học chứ không thay bằng ý khác.',
       'Kết thúc bằng đúng một dòng: "⚠️ Band này do AI ước lượng từ bản phiên âm, không phải điểm thi thật."',
-    ].join('\n'),
+    ].join('\n'), docGiaoDien(input.giaoDien)),
     messages: [{
       role: 'user',
       content: (a0 ? 'Mức: người mới bắt đầu (A0)\n' : `Phần: ${input.part ?? 'Part 1'}\n`)

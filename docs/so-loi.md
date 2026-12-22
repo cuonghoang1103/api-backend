@@ -4302,3 +4302,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** gói tải `frontend/public/tai-lieu/<khoá>-tep-bai.zip` + hộp hướng dẫn trong bài; soát trọn 4 khoá, sửa lỗi kiến thức hai ngôn ngữ; cân lại quiz; ghim `js-yaml@4`; đổi `URL.pathname` sang `fileURLToPath`.
 - **Ảnh hưởng:** nội dung 4 khoá; vài video đã dựng còn nói theo bản cũ (danh sách trong báo cáo soát).
 - **Bài học:** bài lab phải chạy lại trong thư mục trống chỉ với những gì bài đưa ra; khoá jenkins-gitlab-ci và kubernetes còn dòng `npm install js-yaml` chưa ghim.
+
+## 23/12/2026 — Bài học dạy API và tham số mà bản mới im lặng bỏ qua (LOITHOI2312)
+- **Triệu chứng:** làm đúng theo bài mà không có gì xảy ra và không có lỗi: `propTypes` không cảnh báo, `defaultProps` ra `undefined`, `connection_limit` trên URL không đổi cỡ pool, `...StyleSheet.absoluteFillObject` làm lớp phủ mất vị trí, `prisma db seed` thoát mã 0 mà bảng trống.
+- **Nguyên nhân:** React 19, Prisma 7, React Native 0.85, Next.js 16, Tailwind 4 và Spring Boot 4 đổi hoặc gỡ các tên này; bài viết theo bản cũ mà không ghi bản nào, còn lệnh cài không ghim phiên bản nên người học nhận bản mới.
+- **Cách sửa:** quét content/courses và content/academy theo hướng dẫn nâng cấp chính thức cùng metadata Boot 4.1.2, chạy thử từng kết luận, ghi rõ bản nào còn đúng và cách viết mới, ghim phiên bản trong lệnh cài; cả VI và EN.
+- **Ảnh hưởng:** chỉ nội dung; 13 khoá và môn, thêm lời giải 5 đề FER202. Cần seed lại. Năm video còn nói theo bản cũ, đã ghi danh sách.
+- **Bài học:** lệnh cài trong bài phải ghim bản lớn; mỗi lần thư viện lên bản lớn thì quét kho theo danh sách "removed" của hãng, ưu tiên thứ bị bỏ qua mà không báo lỗi.

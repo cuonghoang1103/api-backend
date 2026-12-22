@@ -199,16 +199,17 @@ function OBai({ o, dau, style, lang, loai, onChon, lop }: { o: OSoDo; dau?: stri
   const t = CHU[lang];
   const xong = o.trangThai === 'xong';
   const Icon = xong ? Check : loai?.icon ?? Check;
-  const phu = [o.tuyChon ? t.tuyChon : '', o.phu || (o.ben === 'phai' && !o.don ? loai?.nhan ?? '' : '')].filter(Boolean).join(' · ');
-  // Tên dài mà không có phần phụ ⇒ cho hai dòng.
-  const haiDong = !phu && o.ten.length > 30;
+  // Tên dài: bước thực hành (tên là một câu hỏi) hoặc tên không có phần phụ ⇒ cho hai dòng, phần phụ còn trong tooltip.
+  const phuGoc = [o.tuyChon ? t.tuyChon : '', o.phu || (o.ben === 'phai' && !o.don ? loai?.nhan ?? '' : '')].filter(Boolean).join(' · ');
+  const haiDong = o.ten.length > 30 && (!phuGoc || (o.ben === 'phai' && !o.don));
+  const phu = haiDong && !o.tuyChon ? '' : haiDong ? t.tuyChon : phuGoc;
   const thoiGian = gioChu(o.phut, lang);
   return (
     <button
       type="button" data-o={o.id} data-tt={o.thuTu} title={`${o.so ? `${o.so} ` : ''}${o.tenDu}`} style={style} onClick={() => onChon(o.id)}
       aria-label={[`${o.so ?? ''} ${o.tenDu}`.trim(), loai?.nhan, thoiGian, xong ? t.daHoc : t.chuaHoc, o.tuyChon ? t.tuyChon : '', dau === 'tr' ? t.canTruoc : dau === 'sa' ? t.dungLai : ''].filter(Boolean).join(', ')}
       aria-current={dau === 'xem' ? 'true' : undefined}
-      className={cn(s.bai, (o.ben === 'phai') !== Boolean(o.don) && s.phaiO, haiDong && s.haiDong, o.tuyChon && s.tuyChon, xong && s.roiO, dau === 'xem' && s.xem, dau === 'tr' && s.truoc, dau === 'sa' && s.sau, lop)}
+      className={cn(s.bai, (o.ben === 'phai') !== Boolean(o.don) && s.phaiO, haiDong && !phu && s.haiDong, o.tuyChon && s.tuyChon, xong && s.roiO, dau === 'xem' && s.xem, dau === 'tr' && s.truoc, dau === 'sa' && s.sau, lop)}
     >
       <Icon aria-hidden="true" strokeWidth={xong ? 2.6 : 2} />
       <b>{o.so ? `${o.so} ` : ''}{o.ten}</b>
@@ -289,7 +290,7 @@ export default function SoDoHoc({
   }, [dangId, khoi, co]);
 
   // Đổi cỡ khung (mở/đóng bảng, xoay máy) hoặc chọn ô khác ⇒ ô đang chọn phải còn nằm trọn trong khung.
-  const chonTruoc = useRef<number | null>(chonId);
+  const chonTruoc = useRef<number | null>(null); // null ⇒ ô mở sẵn từ đường dẫn (?buoc=) cũng được mở chặng và đưa vào tầm nhìn
   useLayoutEffect(() => {
     const vuaDoi = chonTruoc.current !== chonId; chonTruoc.current = chonId;
     if (chonId == null || !vuaDoi) return;

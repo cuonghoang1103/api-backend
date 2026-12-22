@@ -166,7 +166,7 @@ export function dungRoadmap(
       const md = b.slug ? meta?.bai?.[b.slug] : undefined;
       const trangThai: TrangThai = xong(b.id) ? 'xong' : b.id === nutHienTai ? 'dang' : 'chua';
       if (md && !md.dangSoan) soCoMoTa++;
-      const moTa = cat(chonNgu(b.description, lang));
+      const moTa = cat(chonNgu(b.description, lang), 900);
       const nutMoi: NutRoadmap = {
         id: b.id, slug: b.slug ?? String(b.id), ten: tenBai, so, loai, ben: LOAI_PHAI.has(loai) ? 'phai' : 'trai',
         thoiLuong: Math.max(0, Number(b.videoDurationSeconds) || 0), trangThai, hocThu: Boolean(b.isFreePreview), thuTu: thuTu++,

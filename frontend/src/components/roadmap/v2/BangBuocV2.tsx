@@ -780,7 +780,7 @@ export default function BangBuocV2({
 
         {/* Sticky drawer footer */}
         <footer className="shrink-0 border-t border-ct-border bg-ct-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <Button
               variant="secondary"
               size="md"
@@ -806,7 +806,8 @@ export default function BangBuocV2({
               aria-label={c.hoiCuongMiniNhan}
               onClick={hoiCuongMiniVeBuoc}
             >
-              <span className="hidden sm:inline">{c.hoiCuongMini}</span>
+              {/* Cột 400 px của sơ đồ: chỉ còn biểu tượng (tên đầy đủ ở aria-label), không thì nút "Bước tiếp" bị đẩy ra ngoài. */}
+              <span className={cot ? 'sr-only' : 'hidden sm:inline'}>{c.hoiCuongMini}</span>
             </Button>
 
             {hienTai.nextId !== null && (

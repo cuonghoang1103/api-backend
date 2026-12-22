@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { canHaiBen, chiaPhan, danhSoBai, KT, lienQuan, mmss, tachTen, timTrongSoDo, xepChang, type ChangSoDo, type OSoDo } from './soDoHoc';
-import { dungSoDoLoTrinh, dungToanCanh, KTC, loaiBuoc, type BuocVao, type LoTrinhVao } from './soDoLoTrinh';
+import { dungSoDoLoTrinh, dungToanCanh, loaiBuoc, type BuocVao, type LoTrinhVao } from './soDoLoTrinh';
 
 const o = (id: number, p: Partial<OSoDo> = {}): OSoDo => ({ id, so: null, ten: `Bài ${id}`, phu: '', tenDu: `Bài ${id}`, moTa: '', loai: 'bai', ben: 'trai', trangThai: 'chua', phut: 10, thuTu: id, ...p });
 const ch = (ds: OSoDo[]): ChangSoDo => ({ id: 1, so: 1, nhan: 'Chương 1', ten: 'C', phu: '', moTa: '', o: ds, tong: ds.length, xong: 0, phut: 0, trangThai: 'chua' });
@@ -111,12 +111,11 @@ test('lộ trình: dữ liệu cũ (thiếu trường mới) vẫn dựng đư�
   assert.equal(loaiBuoc(b(9, 'X', { loaiBuoc: 'kiem-tra' })), 'kiem-tra');
 });
 
-test('toàn cảnh: nhóm từ API thắng, dây chỉ nối hai cột kề và không cắt ô', () => {
+test('toàn cảnh: nhóm từ API thắng, thiếu thì suy theo slug; quan hệ hai chiều, bỏ slug lạ', () => {
   const r = (slug: string, p: Partial<LoTrinhVao> = {}): LoTrinhVao => ({ slug, title: slug, type: 'skill', nodeCount: 10, doneCount: 0, ...p });
-  const t = dungToanCanh([r('git'), r('react', { truoc: ['git', 'khong-co'] }), r('frontend', { type: 'role', truoc: ['git', 'react'], doneCount: 3 }), r('la', { nhom: 'san-pham' })]);
-  assert.deepEqual(t.o.map((x) => [x.slug, x.nhom, x.cot]), [['git', 'nen-tang', 0], ['react', 'ky-nang', 1], ['frontend', 'nghe', 2], ['la', 'san-pham', 3]]);
-  assert.deepEqual(t.day.map((d) => `${d.tu}>${d.den}`), ['git>react', 'react>frontend']);
-  assert.deepEqual(t.o[0].sau, ['react', 'frontend']);
-  assert.equal(t.o[2].trangThai, 'dang');
-  for (const { d } of t.day) for (const [x, y] of diemTren(d)) for (const q of t.o) assert.ok(!(x > q.x + 0.01 && x < q.x + KTC.wO - 0.01 && y > q.y && y < q.y + KTC.o));
+  const t = dungToanCanh([r('git'), r('react', { truoc: ['git', 'khong-co'] }), r('frontend', { type: 'role', truoc: ['git', 'react'], doneCount: 3 }), r('la', { nhom: 'san-pham', doneCount: 10 })]);
+  assert.deepEqual([...t].map(([n, d]) => [n, d.map((x) => x.slug)]), [['nen-tang', ['git']], ['nghe', ['frontend']], ['san-pham', ['la']], ['ky-nang', ['react']]]);
+  assert.deepEqual(t.get('nen-tang')![0].sau, ['react', 'frontend']);
+  assert.deepEqual(t.get('ky-nang')![0].truoc, ['git']);
+  assert.deepEqual([t.get('nghe')![0].trangThai, t.get('san-pham')![0].trangThai], ['dang', 'xong']);
 });

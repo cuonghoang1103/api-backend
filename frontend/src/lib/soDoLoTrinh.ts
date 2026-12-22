@@ -74,8 +74,8 @@ export interface LoTrinhVao {
   bia?: HinhLoTrinh | null;
 }
 export interface OToanCanh {
-  slug: string; ten: string; nhom: NhomLoTrinhT; cot: number; hang: number; x: number; y: number;
-  tong: number; xong: number; phut: number; trangThai: TrangThaiToanCanh; truoc: string[]; sau: string[]; bia: HinhLoTrinh | null;
+  slug: string; ten: string; nhom: NhomLoTrinhT; tong: number; xong: number; phut: number; trangThai: TrangThaiToanCanh;
+  truoc: string[]; sau: string[]; bia: HinhLoTrinh | null;
 }
 export type TrangThaiToanCanh = 'xong' | 'dang' | 'chua';
 
@@ -89,33 +89,22 @@ export function nhomLoTrinh(r: LoTrinhVao): NhomLoTrinhT {
   return r.type === 'role' ? 'nghe' : 'ky-nang';
 }
 
-export const KTC = { rong: 1180, o: 42, khe: 6, dau: 64, wO: 200, cot: [0, 245, 490, 735, 980] } as const;
-const THU_TU_COT: NhomLoTrinhT[] = ['nen-tang', 'ky-nang', 'nghe', 'di-lam', 'san-pham'];
+/** Đường đi chính trái sang phải; "ky-nang" là dải đỡ nằm dưới, học khi nghề cần tới. */
+export const DUONG_CHINH: readonly NhomLoTrinhT[] = ['nen-tang', 'nghe', 'di-lam', 'san-pham'];
 
-/**
- * Năm cột trái sang phải: nền tảng → kỹ năng → nghề → đi làm → sản phẩm. Dây nối chỉ vẽ giữa hai cột KỀ nhau (nằm gọn trong
- * khe, không cắt ô); quan hệ xa hơn hiện bằng viền màu khi rê hoặc chọn một ô.
- */
-export function dungToanCanh(ds: readonly LoTrinhVao[]): { o: OToanCanh[]; cao: number; day: Array<{ tu: string; den: string; d: string }>; cot: Array<{ nhom: NhomLoTrinhT; x: number; so: number }> } {
-  const nhom = new Map(ds.map((r) => [r.slug, nhomLoTrinh(r)]));
-  const coCot = THU_TU_COT.filter((n) => ds.some((r) => nhom.get(r.slug) === n));
+/** Gom lộ trình theo nhóm (giữ thứ tự máy chủ trả), nối hai chiều "nên học trước" ↔ "học tiếp được"; bỏ slug lạ. */
+export function dungToanCanh(ds: readonly LoTrinhVao[]): Map<NhomLoTrinhT, OToanCanh[]> {
   const co = new Set(ds.map((r) => r.slug));
-  const o: OToanCanh[] = [];
-  coCot.forEach((n, cot) => {
-    ds.filter((r) => nhom.get(r.slug) === n).forEach((r, hang) => {
-      const tong = r.soBuoc ?? r.nodeCount; const xong = Math.min(tong, r.soXong ?? r.doneCount);
-      o.push({
-        slug: r.slug, ten: r.title, nhom: n, cot, hang, x: KTC.cot[cot], y: KTC.dau + hang * (KTC.o + KTC.khe), tong, xong, phut: r.tongPhut ?? 0,
-        trangThai: tong > 0 && xong >= tong ? 'xong' : xong > 0 ? 'dang' : 'chua', truoc: [...new Set(r.truoc ?? [])].filter((s) => co.has(s) && s !== r.slug), sau: [], bia: r.bia ?? null,
-      });
-    });
+  const o = ds.map((r): OToanCanh => {
+    const tong = r.soBuoc ?? r.nodeCount; const xong = Math.min(tong, r.soXong ?? r.doneCount);
+    return {
+      slug: r.slug, ten: r.title, nhom: nhomLoTrinh(r), tong, xong, phut: r.tongPhut ?? 0, trangThai: tong > 0 && xong >= tong ? 'xong' : xong > 0 ? 'dang' : 'chua',
+      truoc: [...new Set(r.truoc ?? [])].filter((x) => co.has(x) && x !== r.slug), sau: [], bia: r.bia ?? null,
+    };
   });
   const theo = new Map(o.map((x) => [x.slug, x]));
   o.forEach((x) => x.truoc.forEach((t) => theo.get(t)!.sau.push(x.slug)));
-  const day = o.flatMap((x) => x.truoc.map((t) => theo.get(t)!).filter((t) => t.cot === x.cot - 1).map((t) => {
-    const x1 = t.x + KTC.wO; const y1 = t.y + KTC.o / 2; const y2 = x.y + KTC.o / 2; const g = (x1 + x.x) / 2;
-    return { tu: t.slug, den: x.slug, d: `M${x1},${y1}C${g},${y1} ${g},${y2} ${x.x},${y2}` };
-  }));
-  const cao = Math.max(0, ...o.map((x) => x.y + KTC.o)) + 8;
-  return { o, cao, day, cot: coCot.map((n, i) => ({ nhom: n, x: KTC.cot[i], so: o.filter((x) => x.nhom === n).length })) };
+  const ra = new Map<NhomLoTrinhT, OToanCanh[]>();
+  for (const n of [...DUONG_CHINH, 'ky-nang'] as const) { const c = o.filter((x) => x.nhom === n); if (c.length) ra.set(n, c); }
+  return ra;
 }

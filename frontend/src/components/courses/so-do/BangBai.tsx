@@ -10,11 +10,11 @@ import { lopSoDo as s } from '@/components/so-do-hoc/SoDoHoc';
 const T = {
   vi: {
     dong: 'Đóng', moRong: 'Mở rộng', thuNho: 'Thu nhỏ', nam: 'Học xong bạn nắm được', hoc: 'Học gì', khai: 'Khái niệm trong bài', truoc: 'Cần biết trước', sau: 'Sẽ dùng lại ở', kem: 'Học kèm khoá', nguon: 'Nguồn học',
-    lab: (p: number | null) => (p ? `Thực hành, ${p} phút` : 'Thực hành'), dat: 'Đạt khi: ', xemDu: 'Xem trước đầy đủ bài này', luiBai: 'Bài trước', toiBai: 'Bài sau', aria: 'Chi tiết bài', chuongHoc: 'Trong chương này',
+    lab: (p: number | null) => (p ? `Thực hành, ${p} phút` : 'Thực hành'), dat: 'Đạt khi: ', xemDu: 'Xem trước đầy đủ bài này', luiBai: 'Bài trước', toiBai: 'Bài sau', aria: 'Chi tiết bài', tiengViet: '', chuongHoc: 'Trong chương này',
   },
   en: {
     dong: 'Close', moRong: 'Expand', thuNho: 'Collapse', nam: 'After this lesson you can', hoc: 'What you learn', khai: 'Key terms', truoc: 'Know first', sau: 'Used again in', kem: 'Pairs with course', nguon: 'Sources',
-    lab: (p: number | null) => (p ? `Practice, ${p} min` : 'Practice'), dat: 'Done when: ', xemDu: 'Full lesson preview', luiBai: 'Previous', toiBai: 'Next', aria: 'Lesson details', chuongHoc: 'In this chapter',
+    lab: (p: number | null) => (p ? `Practice, ${p} min` : 'Practice'), dat: 'Done when: ', xemDu: 'Full lesson preview', luiBai: 'Previous', toiBai: 'Next', aria: 'Lesson details', tiengViet: 'Content in Vietnamese', chuongHoc: 'In this chapter',
   },
 };
 
@@ -43,6 +43,8 @@ export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coTo
     if (layConTro) dauRef.current?.focus({ preventScroll: true });
   }, [n.id, layConTro]);
   const x = n.xemTruoc;
+  // KH-15: web tiếng Anh mà nội dung chưa có bản dịch ⇒ nói rõ một nhãn, không để lẫn ngôn ngữ không giải thích.
+  const chuaDich = lang === 'en' && /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test([n.hoc, n.lamDuoc, ...(x.namDuoc ?? [])].join(' '));
   const lk = (ds: NutRoadmap[], tieuDe: string, lop: string) => ds.length > 0 && (
     <><h3>{tieuDe}</h3><div className={cn(s.lq, lop)}>{ds.map((k) => <button key={k.id} type="button" onClick={() => onChon(k.id)}><i>{k.so ?? '•'}</i><span>{k.ten}</span></button>)}</div></>
   );
@@ -66,6 +68,7 @@ export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coTo
         <p className={s.mo}>{meta}</p>
         <h2 ref={dauRef} tabIndex={-1}>{ten.ten}</h2>
         {ten.phu && <p className={s.mo}>{ten.phu}</p>}
+        {chuaDich && !coGiaoTrinh && <p className={s.mo}>{t.tiengViet}</p>}
         {ruot ? ruot({ bai: n.id, duPhong, onCo: setCoGiaoTrinh }) : duPhong}
         {n.canBiet && truoc.length === 0 && <><h3>{t.truoc}</h3><p className={s.doan}>{n.canBiet}</p></>}
         {lk(truoc, t.truoc, s.lqTruoc)}

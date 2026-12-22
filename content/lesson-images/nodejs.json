@@ -1,0 +1,1378 @@
+{
+ "nodejs-0-0-start-here-1": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-0-0-start-here-1-cdd4b329d4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-0-0-start-here-1-cdd4b329d4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quán cà phê nhỏ nhìn từ phía khách, một bàn tay đặt chiếc khay trống lên quầy, sau quầy là cánh cửa bếp khép hờ thấy hơi nước bốc lên.",
+   "en": "A hand placing an empty tray on a café counter, with a half-open kitchen door and steam behind."
+  },
+  "chuThich": {
+   "vi": "Khách đứng ngoài quầy gọi món, bếp phía sau chuẩn bị rồi đưa ra. Trình duyệt là khách, backend là phần bếp mà khách không nhìn thấy.",
+   "en": "The customer orders at the counter and the kitchen behind prepares it. The browser is the customer, and the backend is the kitchen nobody out front can see."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quán cà phê nhỏ nhìn từ phía khách, một bàn tay đặt chiếc khay trống lên quầy, sau quầy là cánh cửa bếp khép hờ thấy hơi nước bốc lên.\nVật chính: chiếc khay trên quầy và cửa bếp phía sau. Chỉ một điểm nhấn màu đỏ ở chiếc khăn vắt trên cửa bếp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a3c80407e1"
+ },
+ "nodejs-1-1-bien-pham-vi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-1-bien-pham-vi-96b4855cc0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-1-bien-pham-vi-96b4855cc0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba chiếc hộp gỗ mở nắp lồng vào nhau từ lớn tới nhỏ trên bàn sáng, trong hộp nhỏ nhất có một viên bi, hộp giữa có một chiếc chìa khoá.",
+   "en": "Three open wooden boxes nested from large to small, a marble in the smallest and a key in the middle one."
+  },
+  "chuThich": {
+   "vi": "Đứng trong hộp nhỏ, bạn nhìn ra được các hộp bao ngoài, chiều ngược lại thì không. Phạm vi biến cũng vậy: let và const chỉ sống trong khối chứa nó.",
+   "en": "From inside the small box you can look outward, never the other way round. Scope works like that: let and const live only inside the block that holds them."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba chiếc hộp gỗ mở nắp lồng vào nhau từ lớn tới nhỏ trên bàn sáng, trong hộp nhỏ nhất có một viên bi, hộp giữa có một chiếc chìa khoá.\nVật chính: ba hộp gỗ lồng nhau. Chỉ một điểm nhấn màu đỏ ở viên bi trong hộp nhỏ nhất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3728a7d0ea"
+ },
+ "nodejs-1-2-ham-closure-this": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-2-ham-closure-this-98da420e7b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-2-ham-closure-this-98da420e7b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Con đường mòn trong rừng buổi sáng, một người đi bộ nhìn từ phía sau đeo ba lô vải có bình nước và cuộn dây thừng gắn bên ngoài, ngôi nhà gỗ đã lùi xa phía sau hàng cây.",
+   "en": "A hiker seen from behind on a forest path with a canvas backpack, a cabin far off among the trees."
+  },
+  "chuThich": {
+   "vi": "Rời nhà đã xa, người đi bộ vẫn có đồ trong ba lô để dùng. Closure cũng là hàm mang theo các biến xung quanh nơi nó được tạo ra, dù đoạn code ấy đã chạy xong.",
+   "en": "Far from the cabin, the hiker still has what was packed. A closure is a function carrying the variables from where it was created, even after that code has finished."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Con đường mòn trong rừng buổi sáng, một người đi bộ nhìn từ phía sau đeo ba lô vải có bình nước và cuộn dây thừng gắn bên ngoài, ngôi nhà gỗ đã lùi xa phía sau hàng cây.\nVật chính: chiếc ba lô trên lưng người đi bộ. Chỉ một điểm nhấn màu đỏ ở cuộn dây thừng trên ba lô.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8abf8e9dd3"
+ },
+ "nodejs-1-3-object-tham-chieu": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-3-object-tham-chieu-402fdc38f2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-3-object-tham-chieu-402fdc38f2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một ngôi nhà gỗ thu nhỏ trên bàn, có hai sợi dây cùng buộc vào tay nắm cửa của nó, đầu kia của mỗi sợi dây buộc vào một tấm thẻ giấy trống.",
+   "en": "A small model house with two strings tied to its door handle, each leading to its own blank card."
+  },
+  "chuThich": {
+   "vi": "Hai tấm thẻ nhưng chỉ có một ngôi nhà. Gán object cho biến khác là chép địa chỉ, nên sửa qua biến này thì biến kia cũng thấy đổi.",
+   "en": "Two cards, but only one house. Assigning an object to another variable copies the address, so a change made through one shows up through the other."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một ngôi nhà gỗ thu nhỏ trên bàn, có hai sợi dây cùng buộc vào tay nắm cửa của nó, đầu kia của mỗi sợi dây buộc vào một tấm thẻ giấy trống.\nVật chính: hai tấm thẻ cùng nối tới một ngôi nhà. Chỉ một điểm nhấn màu đỏ ở cánh cửa của ngôi nhà.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e822f2b0e3"
+ },
+ "nodejs-1-4-bat-dong-bo": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-4-bat-dong-bo-d0c456a45e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-4-bat-dong-bo-d0c456a45e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quán ăn sáng sủa, trên bàn khách có một thiết bị báo món hình tròn trơn đang sáng đèn viền, cạnh đó là cuốn sách vải khép lại và cốc nước, xa xa là quầy bếp.",
+   "en": "A round restaurant pager glowing on a table beside a closed book and a glass of water, the counter in the distance."
+  },
+  "chuThich": {
+   "vi": "Cầm chuông báo rồi về bàn làm việc khác, món xong thì chuông rung. Promise cũng là lời hẹn có kết quả sau, trong lúc chờ Node vẫn phục vụ request khác.",
+   "en": "Take the pager, sit down and do something else until it buzzes. A Promise is a result that comes later, and Node keeps serving other requests in the meantime."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quán ăn sáng sủa, trên bàn khách có một thiết bị báo món hình tròn trơn đang sáng đèn viền, cạnh đó là cuốn sách vải khép lại và cốc nước, xa xa là quầy bếp.\nVật chính: chiếc chuông báo món trên bàn. Chỉ một điểm nhấn màu đỏ ở đèn viền của chiếc chuông báo.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "afe2d4d89c"
+ },
+ "nodejs-1-5-module": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-5-module-688fece125.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-1-5-module-688fece125-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai ổ cắm điện gắn trên tường trắng có hình lỗ cắm khác nhau, bên dưới là hai chiếc phích cắm khác kiểu và một cục chuyển đổi nằm trên kệ gỗ.",
+   "en": "Two wall sockets with different hole shapes, two matching plugs and an adapter on a wooden shelf."
+  },
+  "chuThich": {
+   "vi": "Hai kiểu ổ cắm cùng cho điện nhưng phích phải đúng loại. Node cũng có CommonJS và ES Modules, nhìn đuôi tệp và trường type trong package.json để biết tệp thuộc hệ nào.",
+   "en": "Both sockets give power, but the plug has to match. Node has CommonJS and ES Modules, and the file extension and the type field in package.json tell you which one a file uses."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai ổ cắm điện gắn trên tường trắng có hình lỗ cắm khác nhau, bên dưới là hai chiếc phích cắm khác kiểu và một cục chuyển đổi nằm trên kệ gỗ.\nVật chính: hai kiểu ổ cắm và cục chuyển đổi. Chỉ một điểm nhấn màu đỏ ở cục chuyển đổi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f6ed83bca1"
+ },
+ "nodejs-10-1-nhan-file-multipart": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-10-1-nhan-file-multipart-dafcefa661.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-10-1-nhan-file-multipart-dafcefa661-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sàn chuyển hàng sáng, một băng chuyền con lăn đang chuyển các thùng giấy trơn thẳng lên kệ, bên cạnh là một người nhìn từ phía sau ôm chồng thùng cao quá đầu.",
+   "en": "Plain boxes rolling along a conveyor onto shelves while a person seen from behind struggles with a stack taller than their head."
+  },
+  "chuThich": {
+   "vi": "Ôm cả chồng một lúc thì sớm muộn cũng ngã, đi từng thùng thì nhẹ. Upload giữ nguyên file trong RAM cũng vậy, vài người gửi video là đủ làm máy chủ hết bộ nhớ, nên hãy stream.",
+   "en": "Carry the whole stack at once and you will fall, but box by box it is easy. Keeping entire uploads in RAM lets a few users with videos exhaust the server, so stream them."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sàn chuyển hàng sáng, một băng chuyền con lăn đang chuyển các thùng giấy trơn thẳng lên kệ, bên cạnh là một người nhìn từ phía sau ôm chồng thùng cao quá đầu.\nVật chính: băng chuyền chuyển từng thùng và người ôm cả chồng. Chỉ một điểm nhấn màu đỏ ở chiếc thùng trên băng chuyền.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f482d77cc5"
+ },
+ "nodejs-10-2-object-storage-presigned": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-10-2-object-storage-presigned-f588be67f3.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-10-2-object-storage-presigned-f588be67f3-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy kho gửi hàng lớn có dãy kệ thùng phía sau, một bàn tay khách đưa tấm vé giấy trơn có đục lỗ thẳng cho người trong kho, bàn lễ tân ở bên cạnh để trống.",
+   "en": "A customer's hand giving a plain punched ticket straight to a warehouse worker, shelves of boxes behind and an empty reception desk to the side."
+  },
+  "chuThich": {
+   "vi": "Lễ tân chỉ viết vé, còn hàng khách mang thẳng vào kho. URL ký sẵn cũng vậy: API cấp chữ ký có hạn, trình duyệt gửi file thẳng tới kho lưu trữ mà không đi qua API.",
+   "en": "Reception only writes the ticket, and customers take their goods straight to the warehouse. With a presigned URL the API issues a time-limited signature and the browser uploads directly to storage."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy kho gửi hàng lớn có dãy kệ thùng phía sau, một bàn tay khách đưa tấm vé giấy trơn có đục lỗ thẳng cho người trong kho, bàn lễ tân ở bên cạnh để trống.\nVật chính: tấm vé đưa thẳng cho kho. Chỉ một điểm nhấn màu đỏ ở tấm vé.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "88df5464a5"
+ },
+ "nodejs-10-3-kiem-file-that": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-10-3-kiem-file-that-c21e7abe89.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-10-3-kiem-file-that-c21e7abe89-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn kiểm hàng sáng, một hộp giấy trơn mở nắp để lộ củ khoai tây thay vì quả táo như các hộp mở khác bên cạnh đang đựng táo, một bàn tay cầm kính lúp soi vào.",
+   "en": "Open plain boxes of apples and one identical box holding potatoes instead, with a hand examining it through a magnifying glass."
+  },
+  "chuThich": {
+   "vi": "Hộp ngoài giống hệt nhau, mở ra mới biết bên trong là gì. Đuôi file và MIME chỉ là lời khai của client, hãy đọc các byte đầu và mã hoá lại ảnh.",
+   "en": "The boxes look identical until you open them. A file extension and MIME type are only what the client claims, so read the first bytes and re-encode images."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn kiểm hàng sáng, một hộp giấy trơn mở nắp để lộ củ khoai tây thay vì quả táo như các hộp mở khác bên cạnh đang đựng táo, một bàn tay cầm kính lúp soi vào.\nVật chính: chiếc hộp đựng khoai tây giữa các hộp táo. Chỉ một điểm nhấn màu đỏ ở những quả táo trong các hộp khác.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "63c4bc1d79"
+ },
+ "nodejs-10-4-phuc-vu-media-cache": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-10-4-phuc-vu-media-cache-54e8a6928d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-10-4-phuc-vu-media-cache-54e8a6928d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Góc phố buổi sáng có quầy bánh mì nhỏ với giỏ bánh đầy cho người đi bộ nhìn từ phía sau mua, phía xa cuối phố là lò bánh lớn có ống khói.",
+   "en": "A small bread stall on a street corner serving a passer-by seen from behind, with the big bakery and its chimney far down the street."
+  },
+  "chuThich": {
+   "vi": "Mua ở quầy đầu phố thì khỏi đi tới tận lò. CDN cũng giữ bản sao gần người xem, còn header Cache-Control nói bản sao đó được dùng trong bao lâu.",
+   "en": "Buying at the corner saves a trip to the bakery. A CDN also keeps copies close to viewers, and the Cache-Control header says how long a copy may be used."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Góc phố buổi sáng có quầy bánh mì nhỏ với giỏ bánh đầy cho người đi bộ nhìn từ phía sau mua, phía xa cuối phố là lò bánh lớn có ống khói.\nVật chính: quầy bánh gần khách và lò bánh ở xa. Chỉ một điểm nhấn màu đỏ ở tấm bạt che của quầy bánh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c5b70f690a"
+ },
+ "nodejs-11-1-websocket-co-ban": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-11-1-websocket-co-ban-5c3d980ef8.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-11-1-websocket-co-ban-5c3d980ef8-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai chiếc cốc giấy nối với nhau bằng một sợi dây căng thẳng giữa hai cửa sổ của hai căn nhà đối diện, mỗi bên có một bàn tay cầm cốc.",
+   "en": "Two paper cups joined by a taut string between facing windows, a hand holding each one."
+  },
+  "chuThich": {
+   "vi": "Dây đã căng thì bên nào có chuyện cũng nói được ngay, khỏi chạy sang gõ cửa hỏi mãi. WebSocket cũng giữ một kết nối mở để máy chủ chủ động báo tin.",
+   "en": "Once the string is tight either side can speak at once, with no more running over to ask. A WebSocket keeps one connection open so the server can send news on its own."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai chiếc cốc giấy nối với nhau bằng một sợi dây căng thẳng giữa hai cửa sổ của hai căn nhà đối diện, mỗi bên có một bàn tay cầm cốc.\nVật chính: sợi dây căng nối hai chiếc cốc. Chỉ một điểm nhấn màu đỏ ở sợi dây nối.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "401620ab60"
+ },
+ "nodejs-11-2-ws-vs-socketio-rooms": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-11-2-ws-vs-socketio-rooms-6995e6280d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-11-2-ws-vs-socketio-rooms-6995e6280d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hành lang lớp học nhìn từ trên, ba cánh cửa phòng, chỉ một phòng cửa mở có ánh sáng và những chiếc ghế xếp vòng tròn, hai phòng kia đóng cửa yên tĩnh.",
+   "en": "Three classroom doors along a corridor, only one open and lit with chairs in a circle, the others shut."
+  },
+  "chuThich": {
+   "vi": "Nói trong phòng nào thì chỉ người ở phòng đó nghe. Room của Socket.IO cũng chọn người nhận tin như vậy, nên ai được vào phòng phải do máy chủ kiểm tra.",
+   "en": "Speak in one room and only the people there hear it. Socket.IO rooms choose who receives a message the same way, so the server must check who is allowed to join."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hành lang lớp học nhìn từ trên, ba cánh cửa phòng, chỉ một phòng cửa mở có ánh sáng và những chiếc ghế xếp vòng tròn, hai phòng kia đóng cửa yên tĩnh.\nVật chính: phòng mở cửa có ghế xếp vòng tròn. Chỉ một điểm nhấn màu đỏ ở chiếc loa cầm tay đặt trên một chiếc ghế.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "82a372c24f"
+ },
+ "nodejs-11-3-xac-thuc-phan-quyen-socket": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-11-3-xac-thuc-phan-quyen-socket-b59311fdfa.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-11-3-xac-thuc-phan-quyen-socket-b59311fdfa-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hành lang văn phòng, một người nhìn từ phía sau đeo thẻ trơn đã qua cổng xoay và đang đứng trước cánh cửa phòng họp có ổ khoá thứ hai.",
+   "en": "A person seen from behind with a blank badge, already past a turnstile and now facing a meeting-room door with its own lock."
+  },
+  "chuThich": {
+   "vi": "Qua cổng toà nhà rồi thì cửa từng phòng vẫn phải kiểm lại. Socket xác thực một lần lúc kết nối, nhưng mỗi sự kiện vào phòng hay đọc tin đều cần kiểm quyền.",
+   "en": "Getting past the turnstile does not open every room. A socket authenticates once when it connects, but every event that joins a room or reads messages still needs its own permission check."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hành lang văn phòng, một người nhìn từ phía sau đeo thẻ trơn đã qua cổng xoay và đang đứng trước cánh cửa phòng họp có ổ khoá thứ hai.\nVật chính: cổng xoay phía sau và ổ khoá thứ hai trước mặt. Chỉ một điểm nhấn màu đỏ ở dây đeo của chiếc thẻ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "df9aaa5761"
+ },
+ "nodejs-11-4-scale-adapter-backpressure": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-11-4-scale-adapter-backpressure-c59f0c87ea.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-11-4-scale-adapter-backpressure-c59f0c87ea-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai ngôi nhà ở hai bên con suối, một đường dây nối hai chiếc chuông gió bằng đồng treo ở hai hiên nhà.",
+   "en": "Two houses on opposite banks of a stream with a line joining the brass wind chimes on their porches."
+  },
+  "chuThich": {
+   "vi": "Kéo chuông bên này mà không có dây thì nhà bên kia chẳng nghe gì. Hai tiến trình Socket.IO cũng cần adapter như Redis để tin phát ở bên này tới được người bên kia.",
+   "en": "Ring the bell here without the line and the other house hears nothing. Two Socket.IO processes also need an adapter such as Redis so a message sent on one reaches users on the other."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai ngôi nhà ở hai bên con suối, giữa là một đường dây nối hai chiếc chuông gió bằng đồng treo ở hai hiên, dây đang căng rung theo gió.\nVật chính: đường dây nối hai chiếc chuông. Chỉ một điểm nhấn màu đỏ ở dải vải buộc ở giữa đường dây.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7c591aabdb"
+ },
+ "nodejs-12-1-redis-co-ban": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-1-redis-co-ban-99f9c84f1c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-1-redis-co-ban-99f9c84f1c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Người đi bộ nhìn từ phía sau xách một chiếc xô nhỏ trên con đường làng dài dẫn tới giếng nước, cạnh giếng là chiếc xe kéo có sẵn nhiều xô rỗng.",
+   "en": "A person seen from behind carrying one small bucket along a long village road to a well, where a cart with many empty buckets stands."
+  },
+  "chuThich": {
+   "vi": "Múc nước chỉ mất vài giây, đi đường mới lâu, nên chở nhiều xô một chuyến. Với Redis, phần lớn thời gian nằm ở vòng đi về, hãy gộp lệnh bằng pipeline hoặc MGET.",
+   "en": "Filling a bucket takes seconds, and the walk takes the time, so carry many per trip. With Redis most of the time is the round trip, so group commands with a pipeline or MGET."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Người đi bộ nhìn từ phía sau xách một chiếc xô nhỏ trên con đường làng dài dẫn tới giếng nước, cạnh giếng là chiếc xe kéo có sẵn nhiều xô rỗng.\nVật chính: con đường dài và chiếc xe chở nhiều xô. Chỉ một điểm nhấn màu đỏ ở chiếc xô nhỏ trên tay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "42eb121676"
+ },
+ "nodejs-12-2-cache-aside": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-2-cache-aside-cfe853240a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-2-cache-aside-cfe853240a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bếp nhà hàng sáng, mặt quầy có vài hộp thức ăn đã sơ chế trong tầm tay, xa phía sau là cánh cửa kho lạnh lớn đang đóng.",
+   "en": "Prepared ingredient containers within reach on a restaurant counter, with a large closed cold-room door far behind."
+  },
+  "chuThich": {
+   "vi": "Thứ hay dùng để ngay trên quầy, hết mới đi vào kho lấy rồi bày thêm. Cache-aside cũng tìm trong Redis trước, thiếu thì đọc database rồi cất lại kèm hạn dùng.",
+   "en": "Keep what you use often on the counter and walk to the cold room only when it runs out. Cache-aside checks Redis first, and on a miss reads the database and stores the result with an expiry."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bếp nhà hàng sáng, mặt quầy có vài hộp thức ăn đã sơ chế trong tầm tay, xa phía sau là cánh cửa kho lạnh lớn đang đóng.\nVật chính: các hộp đồ trong tầm tay và cửa kho lạnh ở xa. Chỉ một điểm nhấn màu đỏ ở hộp cà chua cắt sẵn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "42ef845018"
+ },
+ "nodejs-12-3-cau-truc-du-lieu": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-3-cau-truc-du-lieu-6167dd4735.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-3-cau-truc-du-lieu-6167dd4735-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai vali giống nhau mở nắp trên giường, vali bên trái đồ gấp cuộn ngăn nắp trong túi chia ngăn và còn trống nửa chỗ, vali bên phải cùng chừng ấy đồ nhét lộn xộn đầy tràn.",
+   "en": "Two identical open suitcases with the same clothes, one neatly packed and half empty, the other messy and overflowing."
+  },
+  "chuThich": {
+   "vi": "Cùng chừng ấy đồ, xếp khéo thì vali còn trống một nửa. Trong Redis, chọn đúng cấu trúc như hash hay bitmap cũng giữ cùng dữ liệu mà tốn ít RAM hơn nhiều.",
+   "en": "The same clothes packed well leave half the case empty. In Redis, choosing the right structure, such as a hash or a bitmap, stores the same data in far less RAM."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai vali giống nhau mở nắp trên giường, vali bên trái đồ gấp cuộn ngăn nắp trong túi chia ngăn và còn trống nửa chỗ, vali bên phải cùng chừng ấy đồ nhét lộn xộn đầy tràn.\nVật chính: vali gọn còn chỗ trống và vali lộn xộn đầy tràn. Chỉ một điểm nhấn màu đỏ ở chiếc áo len trong mỗi vali.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e15da1a317"
+ },
+ "nodejs-12-4-nguyen-tu-rate-limit-lock": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-4-nguyen-tu-rate-limit-lock-7942977637.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-4-nguyen-tu-rate-limit-lock-7942977637-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cửa xoay một người bằng kim loại ở lối vào công viên, một người nhìn từ phía sau đang ở trong ô cửa, phía sau là vài người xếp hàng chờ.",
+   "en": "A single-person metal turnstile gate at a park entrance with one person seen from behind inside it and others waiting."
+  },
+  "chuThich": {
+   "vi": "Cửa vừa cho qua vừa đếm trong cùng một nhịp nên không ai lách được. Giới hạn tần suất cũng cần kiểm và tăng trong một bước nguyên tử, ví dụ bằng một script Lua.",
+   "en": "The gate counts and lets you through in one motion, so nobody slips past. A rate limit also needs to check and increment in one atomic step, for example in a Lua script."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cửa xoay một người bằng kim loại ở lối vào công viên, một người nhìn từ phía sau đang ở trong ô cửa, phía sau là vài người xếp hàng chờ.\nVật chính: cửa xoay chỉ vừa một người. Chỉ một điểm nhấn màu đỏ ở chiếc mũ của người đang qua cửa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1beaea6d45"
+ },
+ "nodejs-12-5-pubsub-streams": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-5-pubsub-streams-d627ab3c03.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-5-pubsub-streams-d627ab3c03-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn cạnh cửa sổ có một chiếc radio gỗ cũ đang bật và bên cạnh là một cuốn sổ dày bìa vải khép hờ có dải đánh dấu.",
+   "en": "An old wooden radio playing beside a thick cloth-covered logbook with a ribbon marker."
+  },
+  "chuThich": {
+   "vi": "Radio phát xong là qua, ai không nghe lúc đó thì lỡ. Pub/Sub cũng vậy, còn Stream giống cuốn sổ: tin được ghi lại, quay về đọc tiếp từ chỗ đánh dấu.",
+   "en": "Once the radio has played something it is gone, and whoever was not listening missed it. Pub/Sub is like that, while a Stream is the logbook: messages are kept and you resume from your marker."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn cạnh cửa sổ có một chiếc radio gỗ cũ đang bật và bên cạnh là một cuốn sổ dày bìa vải khép hờ có dải đánh dấu.\nVật chính: chiếc radio và cuốn sổ có dải đánh dấu. Chỉ một điểm nhấn màu đỏ ở dải đánh dấu của cuốn sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2ed2410ab7"
+ },
+ "nodejs-12-6-van-hanh-production": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-6-van-hanh-production-f8193df3a7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-12-6-van-hanh-production-f8193df3a7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kho sách nhỏ có một lối đi hẹp duy nhất, một người thủ thư nhìn từ phía sau đẩy chiếc xe chở toàn bộ sách chắn kín cả lối đi, vài người khác đứng chờ ngoài đầu lối.",
+   "en": "A narrow library aisle completely blocked by a huge cart of books pushed by a librarian seen from behind, people waiting at the end."
+  },
+  "chuThich": {
+   "vi": "Dọn cả kho trong một chuyến thì không ai đi qua được. Lệnh KEYS cũng quét hết một lần và chặn mọi lệnh khác, còn SCAN đi từng đoạn nhỏ nên người khác vẫn chen được.",
+   "en": "Move everything in one go and nobody can pass. KEYS also scans it all at once and blocks every other command, while SCAN works in small steps and lets others in between."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kho sách nhỏ có một lối đi hẹp duy nhất, một người thủ thư nhìn từ phía sau đẩy chiếc xe chở toàn bộ sách chắn kín cả lối đi, vài người khác đứng chờ ngoài đầu lối.\nVật chính: xe sách chắn kín lối đi. Chỉ một điểm nhấn màu đỏ ở chiếc xe đẩy sách.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "68f7778f13"
+ },
+ "nodejs-13-1-vi-sao-hang-doi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-1-vi-sao-hang-doi-740f5a3969.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-1-vi-sao-hang-doi-740f5a3969-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy gọi món sáng sủa, thanh kẹp phiếu bằng kim loại treo dãy phiếu giấy trống, một bàn tay thu ngân vừa kẹp thêm một phiếu, trong bếp phía sau chảo đang bốc khói.",
+   "en": "A row of blank order slips on a metal rail above a counter, a cashier's hand clipping another one, a pan steaming in the kitchen behind."
+  },
+  "chuThich": {
+   "vi": "Thu ngân nhận đơn, kẹp phiếu rồi tiếp khách sau, không vào bếp nấu. Request cũng chỉ nên đưa việc gửi email hay xử lý ảnh vào hàng đợi rồi trả lời ngay.",
+   "en": "The cashier clips the slip and serves the next guest instead of cooking. A request should also just queue the email or image job and answer right away."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy gọi món sáng sủa, thanh kẹp phiếu bằng kim loại treo dãy phiếu giấy trống, một bàn tay thu ngân vừa kẹp thêm một phiếu, trong bếp phía sau chảo đang bốc khói.\nVật chính: dãy phiếu trống trên thanh kẹp. Chỉ một điểm nhấn màu đỏ ở chiếc chảo trong bếp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7c340cac9f"
+ },
+ "nodejs-13-2-bullmq-co-ban": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-2-bullmq-co-ban-451ad5e333.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-2-bullmq-co-ban-451ad5e333-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bếp nhà hàng nhìn từ phía sau hai đầu bếp đứng cạnh nhau, mỗi người đang với tay lấy một tờ phiếu trống khác nhau từ cùng một thanh kẹp phiếu.",
+   "en": "Two cooks seen from behind, each taking a different blank slip from the same order rail."
+  },
+  "chuThich": {
+   "vi": "Hai đầu bếp chung một thanh phiếu, mỗi phiếu chỉ một người lấy. Trong BullMQ, nhiều worker cùng nhận việc từ một queue, muốn làm nhanh hơn thì thêm worker.",
+   "en": "Two cooks share one rail, and each slip goes to one of them. In BullMQ several workers take jobs from the same queue, and you add workers to get through more."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bếp nhà hàng nhìn từ phía sau hai đầu bếp đứng cạnh nhau, mỗi người đang với tay lấy một tờ phiếu trống khác nhau từ cùng một thanh kẹp phiếu.\nVật chính: hai bàn tay lấy hai phiếu khác nhau. Chỉ một điểm nhấn màu đỏ ở chiếc khăn vắt vai của một đầu bếp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7a56c63298"
+ },
+ "nodejs-13-3-thu-lai-va-idempotent": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-3-thu-lai-va-idempotent-1197f2a0d4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-3-thu-lai-va-idempotent-1197f2a0d4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tường gạch cạnh cửa thang máy, một ngón tay đang bấm nút gọi tròn trơn đã sáng đèn sẵn, cửa thang máy còn đóng.",
+   "en": "A finger pressing a plain round lift button that is already lit, the lift doors still closed."
+  },
+  "chuThich": {
+   "vi": "Nút đã sáng thì bấm thêm lần nữa cũng chỉ một thang tới. Job có thể bị chạy lại sau lỗi, nên hãy viết sao cho chạy hai lần vẫn chỉ trừ tiền một lần.",
+   "en": "Once the button is lit, pressing it again still brings one lift. A job may run again after a failure, so write it so that running twice charges only once."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tường gạch cạnh cửa thang máy, một ngón tay đang bấm nút gọi tròn trơn đã sáng đèn sẵn, cửa thang máy còn đóng.\nVật chính: nút gọi đã sáng đèn. Chỉ một điểm nhấn màu đỏ ở vòng đèn quanh nút bấm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5b142034a3"
+ },
+ "nodejs-13-4-lich-trinh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-4-lich-trinh-8165edba34.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-4-lich-trinh-8165edba34-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bến phà nhỏ buổi sáng, dãy xe đạp và xe đẩy xếp hàng chờ, một chiếc xe cứu hoả nhỏ sơn trơn đang được đưa lên phà trước tất cả.",
+   "en": "A small plain fire truck boarding a river ferry ahead of a line of bicycles and carts."
+  },
+  "chuThich": {
+   "vi": "Xe khẩn lên phà trước, nhưng chuyến phà đang chạy giữa sông thì nó vẫn phải chờ quay lại. Job ưu tiên cao cũng chen lên đầu hàng đợi mà không cắt ngang job đang chạy.",
+   "en": "The urgent truck boards first, but it still waits for the ferry already crossing. A high-priority job moves to the front of the queue without interrupting the one already running."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bến phà nhỏ buổi sáng, dãy xe đạp và xe đẩy xếp hàng chờ, một chiếc xe cứu hoả nhỏ sơn trơn đang được đưa lên phà trước tất cả.\nVật chính: chiếc xe ưu tiên lên phà trước hàng chờ. Chỉ một điểm nhấn màu đỏ ở chiếc xe cứu hoả.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c4a317867e"
+ },
+ "nodejs-13-5-worker-chet-va-van-hanh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-5-worker-chet-va-van-hanh-c16cc10d15.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-13-5-worker-chet-va-van-hanh-c16cc10d15-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Đường chạy tiếp sức trên sân vận động trống, một chiếc gậy tiếp sức nằm trên mặt đường chạy, bàn tay của người chạy kế tiếp đang nhặt nó lên.",
+   "en": "A runner's hand picking up a relay baton left lying on a stadium track."
+  },
+  "chuThich": {
+   "vi": "Người trước ngã, gậy vẫn còn đó cho người sau nhặt chạy tiếp. Khi worker chết giữa chừng, BullMQ đợi khoá hết hạn rồi trả job về hàng đợi cho worker khác.",
+   "en": "One runner falls and the baton is still there for the next. When a worker dies halfway, BullMQ waits for its lock to expire and puts the job back for another worker."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Đường chạy tiếp sức trên sân vận động trống, một chiếc gậy tiếp sức nằm trên mặt đường chạy, bàn tay của người chạy kế tiếp đang nhặt nó lên.\nVật chính: chiếc gậy tiếp sức đang được nhặt. Chỉ một điểm nhấn màu đỏ ở chiếc gậy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "66f5fd1f25"
+ },
+ "nodejs-14-1-vi-sao-test": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-1-vi-sao-test-a1bf19a0a7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-1-vi-sao-test-a1bf19a0a7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Xưởng may sáng, một bàn tay cầm thước dây đo kiểm chiếc cổ áo vừa may xong, bên cạnh là chồng áo hoàn chỉnh gấp gọn chờ đóng gói.",
+   "en": "A hand checking a freshly sewn collar with a tape measure next to a stack of finished folded shirts."
+  },
+  "chuThich": {
+   "vi": "Sai ở cổ áo thì sửa ngay lúc này rẻ hơn nhiều so với tháo cả chiếc áo. Unit test nhanh và rẻ nên chạy thường xuyên, còn test cả hệ thống chậm hơn thì giữ số ít.",
+   "en": "A wrong collar is far cheaper to fix now than after the shirt is done. Unit tests are quick and cheap, so run them constantly, and keep the slower whole-system tests few."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Xưởng may sáng, một bàn tay cầm thước dây đo kiểm chiếc cổ áo vừa may xong, bên cạnh là chồng áo hoàn chỉnh gấp gọn chờ đóng gói.\nVật chính: thước dây trên cổ áo và chồng áo đã xong. Chỉ một điểm nhấn màu đỏ ở chiếc thước dây.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ed921ca9d5"
+ },
+ "nodejs-14-2-unit-test": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-2-unit-test-13179621f8.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-2-unit-test-13179621f8-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trường bắn cung trong nhà, một mũi tên cắm giữa tấm bia tròn trơn, phía sau bia là bức tường đầy lỗ thủng của những mũi tên bắn trượt.",
+   "en": "An arrow in the centre of a plain round target, with a wall full of holes from missed arrows behind it."
+  },
+  "chuThich": {
+   "vi": "Bia phải có lúc trượt thì trúng mới có ý nghĩa. Một bài test không bao giờ đỏ thì chẳng kiểm gì, nên hãy thử làm hỏng code để thấy nó đỏ trước.",
+   "en": "A hit only means something if a miss is possible. A test that can never fail checks nothing, so break the code once and watch it go red."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trường bắn cung trong nhà, một mũi tên cắm giữa tấm bia tròn trơn, phía sau bia là bức tường đầy lỗ thủng của những mũi tên bắn trượt.\nVật chính: mũi tên trúng tâm và những lỗ trên tường. Chỉ một điểm nhấn màu đỏ ở tâm của tấm bia.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d4ce72f27e"
+ },
+ "nodejs-14-3-supertest": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-3-supertest-82bcf9f0b0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-3-supertest-82bcf9f0b0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy nhận hàng của cửa tiệm, một bàn tay khách đưa gói hàng trơn qua ô cửa, bên trong thấy lối đi qua bàn kiểm và kệ hàng phía sau.",
+   "en": "A customer's hand passing a plain parcel through a shop hatch, the checking table and shelves visible behind."
+  },
+  "chuThich": {
+   "vi": "Muốn biết cả tiệm có chạy đúng không thì gửi đồ qua đúng ô cửa của khách. supertest cũng gọi API từ bên ngoài, đi qua router, middleware và error handler thật.",
+   "en": "To know whether the whole shop works, send something in through the customer's hatch. supertest calls the API from outside, through the real router, middleware and error handler."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy nhận hàng của cửa tiệm, một bàn tay khách đưa gói hàng trơn qua ô cửa, bên trong thấy lối đi qua bàn kiểm và kệ hàng phía sau.\nVật chính: gói hàng đi vào từ đúng ô cửa của khách. Chỉ một điểm nhấn màu đỏ ở sợi dây buộc gói hàng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "361330517c"
+ },
+ "nodejs-14-4-db-that": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-4-db-that-1260c57337.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-4-db-that-1260c57337-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân tập lái xe có những cọc nhựa xếp hàng, chiếc xe tập trơn đứng giữa sân, ngay sau hàng rào là con phố thật đông xe đạp và người đi bộ nhìn từ xa.",
+   "en": "A driving practice yard with plastic cones and a plain car, and a real busy street with bicycles beyond the fence."
+  },
+  "chuThich": {
+   "vi": "Tập với cọc thì cọc không bao giờ lao ra bất ngờ như trên phố. Repo giả cũng không có ràng buộc hay giới hạn độ dài cột, nên cần thêm test chạy trên database thật.",
+   "en": "Cones never step out in front of you the way a street does. A fake repository has no constraints or column limits either, so also run tests against a real database."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân tập lái xe có những cọc nhựa xếp hàng, chiếc xe tập trơn đứng giữa sân, ngay sau hàng rào là con phố thật đông xe đạp và người đi bộ nhìn từ xa.\nVật chính: sân tập có cọc và con phố thật phía sau. Chỉ một điểm nhấn màu đỏ ở những chiếc cọc nhựa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "063b64190b"
+ },
+ "nodejs-14-5-do-phu-flaky-ci": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-5-do-phu-flaky-ci-efbcd78523.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-14-5-do-phu-flaky-ci-efbcd78523-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trần nhà trắng có một máy báo khói tròn trơn, bên dưới một bàn tay cầm que diêm vừa tắt đưa làn khói mỏng lên gần máy để thử.",
+   "en": "A hand holding a just-extinguished match so a thin line of smoke rises to a plain round smoke alarm on a white ceiling."
+  },
+  "chuThich": {
+   "vi": "Máy im lặng chưa chắc là nhà an toàn, đưa khói lên thử mới biết. Độ phủ 100% cũng chỉ nói dòng code đã chạy, không nói test có phát hiện được lỗi hay không.",
+   "en": "A silent alarm does not prove the house is safe, so test it with smoke. Full coverage only says the lines ran, not that the tests would catch a bug."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trần nhà trắng có một máy báo khói tròn trơn, bên dưới một bàn tay cầm que diêm vừa tắt đưa làn khói mỏng lên gần máy để thử.\nVật chính: làn khói đưa lên máy báo khói. Chỉ một điểm nhấn màu đỏ ở đèn báo nhỏ trên máy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "787fc0558a"
+ },
+ "nodejs-15-1-log-co-cau-truc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-1-log-co-cau-truc-6a009e6e58.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-1-log-co-cau-truc-6a009e6e58-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy tiệm tạp hoá nhỏ buổi tối, ngăn kéo tiền bằng gỗ mở ra gần trống, bên cạnh là chiếc móc sắt cắm hoá đơn trống trơn không có tờ nào.",
+   "en": "A small shop counter at night with an almost empty wooden cash drawer and a receipt spike holding no receipts."
+  },
+  "chuThich": {
+   "vi": "Tiền thiếu mà không có hoá đơn nào thì chẳng ai biết sai từ lúc nào. Log có cấu trúc để lại bằng chứng của từng request, nhờ vậy sự cố hôm qua vẫn truy ra được.",
+   "en": "The till is short and with no receipts nobody can say when it went wrong. Structured logs leave evidence for every request, so yesterday's problem can still be traced."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy tiệm tạp hoá nhỏ buổi tối, ngăn kéo tiền bằng gỗ mở ra gần trống, bên cạnh là chiếc móc sắt cắm hoá đơn trống trơn không có tờ nào.\nVật chính: ngăn kéo tiền và chiếc móc hoá đơn không có tờ nào. Chỉ một điểm nhấn màu đỏ ở chiếc tạp dề treo cạnh quầy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "436d32e230"
+ },
+ "nodejs-15-2-request-id": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-2-request-id-31418cf72a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-2-request-id-31418cf72a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bếp nhà hàng đang nấu ba nồi cùng lúc, tay cầm mỗi nồi buộc một dải vải màu khác nhau, trên bàn ra món có ba chiếc khay buộc dải vải cùng màu tương ứng.",
+   "en": "Three pots cooking at once, each handle tied with a different coloured cloth strip matching a strip on one of three trays."
+  },
+  "chuThich": {
+   "vi": "Ba món nấu xen nhau, nhờ dải vải mà biết nồi nào của bàn nào. Request id cũng gắn vào mọi dòng log, lọc theo nó là ra trọn câu chuyện của một request.",
+   "en": "Three orders cook together, and the strips show which pot belongs to which table. A request id is attached to every log line, so filtering by it gives the full story of one request."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bếp nhà hàng đang nấu ba nồi cùng lúc, tay cầm mỗi nồi buộc một dải vải màu khác nhau, trên bàn ra món có ba chiếc khay buộc dải vải cùng màu tương ứng.\nVật chính: các dải vải cùng màu trên nồi và khay. Chỉ một điểm nhấn màu đỏ ở dải vải ở nồi giữa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "01ca680ad5"
+ },
+ "nodejs-15-3-chi-phi-va-tim-kiem": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-3-chi-phi-va-tim-kiem-1b95e60e03.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-3-chi-phi-va-tim-kiem-1b95e60e03-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng chứa đồ chật kín những chồng thùng giấy trơn cao tới trần, một người nhìn từ phía sau cầm đèn pin đứng tìm giữa lối đi hẹp.",
+   "en": "A storeroom packed to the ceiling with plain boxes, a person seen from behind searching the narrow aisle with a torch."
+  },
+  "chuThich": {
+   "vi": "Cất mọi thứ thì tốn chỗ, mà lúc cần lại khó tìm. Log cũng tốn tiền giữ và tốn công đọc, nên lấy mẫu các request bình thường và giữ đủ các request lỗi.",
+   "en": "Keep everything and you pay for the space and still cannot find things. Logs cost money to store and time to search, so sample the normal requests and keep every failed one."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng chứa đồ chật kín những chồng thùng giấy trơn cao tới trần, một người nhìn từ phía sau cầm đèn pin đứng tìm giữa lối đi hẹp.\nVật chính: người tìm đồ giữa những chồng thùng. Chỉ một điểm nhấn màu đỏ ở chiếc thùng đang được rọi đèn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a73b4b2270"
+ },
+ "nodejs-15-4-metrics-prometheus": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-4-metrics-prometheus-47a432d3fd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-4-metrics-prometheus-47a432d3fd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bảng đồng hồ nước gắn trên tường gạch ngoài trời, bốn chiếc đồng hồ tròn mặt trơn chỉ có kim nối với bốn ống nước, ống cuối cùng rỉ vài giọt.",
+   "en": "Four round gauges with plain faces and needles on pipes along a brick wall outdoors, the last pipe dripping."
+  },
+  "chuThich": {
+   "vi": "Mỗi đồng hồ chỉ giữ một con số, dù bao nhiêu nước chảy qua cũng vậy. Metric rẻ vì thế, nhưng gắn nhãn theo từng người dùng là mỗi người thêm một chiếc đồng hồ mới.",
+   "en": "Each gauge holds one number however much water flows through. Metrics are cheap for that reason, but a label per user adds a new gauge for every single person."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bảng đồng hồ nước gắn trên tường gạch ngoài trời, bốn chiếc đồng hồ tròn mặt trơn chỉ có kim nối với bốn ống nước, ống cuối cùng rỉ vài giọt.\nVật chính: bốn chiếc đồng hồ mặt trơn. Chỉ một điểm nhấn màu đỏ ở kim của chiếc đồng hồ cuối.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "23c02ce2b2"
+ },
+ "nodejs-15-5-opentelemetry-trace": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-5-opentelemetry-trace-11d06e081f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-5-opentelemetry-trace-11d06e081f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn gỗ ngoài trời có tấm bản đồ đường mòn vẽ tay không chữ, dọc con đường đặt các viên sỏi cách nhau không đều, có một đoạn rất dài giữa hai viên sỏi.",
+   "en": "A hand-drawn unlabelled trail map with pebbles placed along the path at uneven gaps, one gap much longer than the rest."
+  },
+  "chuThich": {
+   "vi": "Biết cả chuyến mất ba tiếng chưa đủ, phải biết chặng nào ngốn thời gian. Trace chia một request thành từng span, nên thấy ngay đoạn nào chậm.",
+   "en": "Knowing the trip took three hours is not enough, you need to know which stretch used them up. A trace splits a request into spans, so the slow part stands out."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn gỗ ngoài trời có tấm bản đồ đường mòn vẽ tay không chữ, dọc con đường đặt các viên sỏi cách nhau không đều, có một đoạn rất dài giữa hai viên sỏi.\nVật chính: đoạn đường dài giữa hai viên sỏi. Chỉ một điểm nhấn màu đỏ ở viên sỏi ở cuối đoạn dài.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4257ffa359"
+ },
+ "nodejs-15-6-health-check-canh-bao": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-6-health-check-canh-bao-f39545e7a2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-15-6-health-check-canh-bao-f39545e7a2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng khám sáng, một bàn tay bác sĩ bắt mạch cổ tay bệnh nhân nằm nghỉ, trên bàn cạnh giường là ống nghe và chiếc chuông bấm để bàn.",
+   "en": "A doctor's hand checking the pulse of a resting patient, with a stethoscope and a small desk bell on the bedside table."
+  },
+  "chuThich": {
+   "vi": "Còn mạch là còn sống, nhưng có làm việc được chưa lại là câu hỏi khác. Liveness và readiness cũng tách ra như vậy, đừng khởi động lại container chỉ vì database đang chậm.",
+   "en": "A pulse means alive, while being ready to work is another question. Liveness and readiness are separate in the same way, so do not restart a container just because the database is slow."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng khám sáng, một bàn tay bác sĩ bắt mạch cổ tay bệnh nhân nằm nghỉ, trên bàn cạnh giường là ống nghe và chiếc chuông bấm để bàn.\nVật chính: bàn tay bắt mạch và chiếc chuông để bàn. Chỉ một điểm nhấn màu đỏ ở dây của ống nghe.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "280a658e32"
+ },
+ "nodejs-16-2-nut-that-that-su": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-2-nut-that-that-su-87d4bc8e32.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-2-nut-that-that-su-87d4bc8e32-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chiếc đồng hồ cát lớn đứng trên bàn gỗ sáng, cát nằm đầy ở bầu trên và chảy qua cổ thắt rất hẹp thành dòng mảnh.",
+   "en": "A large hourglass on a light wooden table, sand piled above a very narrow neck and running through as a thin thread."
+  },
+  "chuThich": {
+   "vi": "Làm bầu trên rộng thêm thì cát cũng không chảy nhanh hơn. Tối ưu JavaScript cũng ít tác dụng khi gần hết thời gian nằm ở một câu truy vấn, hãy tìm đúng chỗ thắt.",
+   "en": "A wider top bulb does not make the sand run faster. Tuning JavaScript helps little when almost all the time is in one query, so find the real bottleneck."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chiếc đồng hồ cát lớn đứng trên bàn gỗ sáng, cát nằm đầy ở bầu trên và chảy qua cổ thắt rất hẹp thành dòng mảnh.\nVật chính: cổ thắt hẹp của đồng hồ cát. Chỉ một điểm nhấn màu đỏ ở cát trong đồng hồ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c6f1c7393c"
+ },
+ "nodejs-16-3-nen-va-duong-truyen": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-3-nen-va-duong-truyen-191d083f59.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-3-nen-va-duong-truyen-191d083f59-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Giường phẳng có chiếc chăn bông trong túi hút chân không đã ép dẹp, bên cạnh là chiếc chăn y hệt còn phồng to, một chiếc bơm tay nhỏ nằm giữa.",
+   "en": "A duvet flattened in a vacuum bag beside an identical fluffy one, with a small hand pump between them."
+  },
+  "chuThich": {
+   "vi": "Ép chăn thì đỡ chật xe nhưng phải tốn sức bơm. Nén response cũng đổi CPU lấy băng thông: mức vừa phải thì lời, mức cao nhất tốn thời gian mà chẳng nhỏ hơn bao nhiêu.",
+   "en": "Flattening the duvet saves space but costs effort. Compressing a response trades CPU for bandwidth: a moderate level pays off, and the highest one costs far more time for little gain."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Giường phẳng có chiếc chăn bông trong túi hút chân không đã ép dẹp, bên cạnh là chiếc chăn y hệt còn phồng to, một chiếc bơm tay nhỏ nằm giữa.\nVật chính: chăn ép dẹp cạnh chăn còn phồng. Chỉ một điểm nhấn màu đỏ ở chiếc bơm tay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "634bc36fb6"
+ },
+ "nodejs-16-4-cluster-mo-rong": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-4-cluster-mo-rong-98aad643e0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-4-cluster-mo-rong-98aad643e0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bếp nhà hàng có bốn đầu bếp nhìn từ phía sau đứng chờ quanh một chiếc lò nướng duy nhất, trên bàn bốn khay bánh chưa nướng.",
+   "en": "Four cooks seen from behind waiting around a single oven, four trays of unbaked bread on the table."
+  },
+  "chuThich": {
+   "vi": "Thêm đầu bếp mà vẫn một chiếc lò thì bánh không ra nhanh hơn. Cluster giúp khi nghẽn ở CPU của Node, còn nghẽn ở database thì thêm tiến trình gần như không đổi gì.",
+   "en": "More cooks with one oven do not bake faster. Cluster helps when Node's CPU is the limit, but when the database is, extra processes change almost nothing."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bếp nhà hàng có bốn đầu bếp nhìn từ phía sau đứng chờ quanh một chiếc lò nướng duy nhất, trên bàn bốn khay bánh chưa nướng.\nVật chính: bốn người chờ một chiếc lò. Chỉ một điểm nhấn màu đỏ ở chiếc găng tay lò nướng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "dc3d961cd6"
+ },
+ "nodejs-16-5-ro-ri-bo-nho": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-5-ro-ri-bo-nho-2ee9ac93cc.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-5-ro-ri-bo-nho-2ee9ac93cc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng khách nhỏ ngập những chồng báo cũ giấy trơn không chữ xếp cao quanh chiếc ghế bành, chỉ còn một lối đi hẹp, trên sàn có thêm một chồng mới.",
+   "en": "A small living room filled with tall stacks of blank paper around an armchair, leaving only a narrow path."
+  },
+  "chuThich": {
+   "vi": "Mỗi ngày giữ thêm một ít, tới lúc không còn chỗ ngồi. Cache không có trần và listener không gỡ cũng giữ mãi trong bộ nhớ, nên hãy đặt giới hạn và dọn khi xong.",
+   "en": "Keep a little more each day and one day there is nowhere to sit. A cache without a limit and listeners never removed stay in memory too, so set a cap and clean up."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng khách nhỏ ngập những chồng báo cũ giấy trơn không chữ xếp cao quanh chiếc ghế bành, chỉ còn một lối đi hẹp, trên sàn có thêm một chồng mới.\nVật chính: những chồng giấy cao quanh ghế bành. Chỉ một điểm nhấn màu đỏ ở chiếc gối trên ghế bành.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0f1f67b595"
+ },
+ "nodejs-16-6-toi-uu-vo-ich": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-6-toi-uu-vo-ich-aa3ed5650d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-16-6-toi-uu-vo-ich-aa3ed5650d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Đường làng buổi sáng, một chiếc xe đạp chở phía sau chiếc tủ gỗ to nặng, một bàn tay đang tháo chiếc chuông nhỏ khỏi ghi đông cho nhẹ.",
+   "en": "A hand removing the small bell from a bicycle that carries a huge heavy wooden cabinet on the back."
+  },
+  "chuThich": {
+   "vi": "Tháo chiếc chuông thì nhẹ thật, nhưng cái tủ vẫn còn nguyên trên xe. Tăng tốc một phần chỉ chiếm vài phần trăm thời gian thì cả request gần như không nhanh hơn.",
+   "en": "Taking off the bell does save weight, but the cabinet is still there. Speeding up a part that takes a few percent of the time leaves the whole request almost as slow."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Đường làng buổi sáng, một chiếc xe đạp chở phía sau chiếc tủ gỗ to nặng, một bàn tay đang tháo chiếc chuông nhỏ khỏi ghi đông cho nhẹ.\nVật chính: chiếc chuông nhỏ được tháo và chiếc tủ nặng phía sau. Chỉ một điểm nhấn màu đỏ ở chiếc chuông xe đạp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "757309a1a8"
+ },
+ "nodejs-17-1-anh-docker": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-1-anh-docker-e4d5e48fc8.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-1-anh-docker-e4d5e48fc8-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trước hiên nhà có hai kiện hàng: bên trái là thùng gỗ khổng lồ chứa cả bàn thợ và những chiếc ghế đẩu, bên phải là hộp nhỏ chỉ vừa một chiếc ghế gấp.",
+   "en": "A giant crate holding a workbench and stools beside a small box with just a folding chair in it."
+  },
+  "chuThich": {
+   "vi": "Khách chỉ cần chiếc ghế, không cần cả xưởng mộc đi kèm. Build nhiều giai đoạn cũng để công cụ build ở lại, ảnh Docker cuối chỉ mang thứ cần để chạy.",
+   "en": "The customer needs the chair, not the workshop. A multi-stage build leaves the build tools behind, and the final Docker image carries only what is needed to run."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trước hiên nhà hai kiện hàng chuyển đi: bên trái là thùng gỗ khổng lồ chứa cả bàn thợ, cưa và ghế, bên phải là hộp nhỏ chỉ vừa một chiếc ghế gấp.\nVật chính: kiện hàng khổng lồ cạnh hộp nhỏ. Chỉ một điểm nhấn màu đỏ ở chiếc ghế gấp trong hộp nhỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "14cd4bbf10"
+ },
+ "nodejs-17-2-cache-tang": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-2-cache-tang-c8c2101f12.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-2-cache-tang-c8c2101f12-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chồng khăn gấp cao trên kệ gỗ sáng, một bàn tay đang rút chiếc khăn ở gần đáy ra làm các khăn phía trên xô lệch.",
+   "en": "A hand pulling a towel from near the bottom of a tall folded stack, making everything above it shift."
+  },
+  "chuThich": {
+   "vi": "Đụng vào chiếc khăn gần đáy thì mọi chiếc ở trên phải xếp lại. Tầng Docker cũng vậy: đặt npm ci trước phần chép mã hay đổi, để sửa mã không phải cài lại từ đầu.",
+   "en": "Touch a towel near the bottom and everything above must be folded again. Docker layers work that way: run npm ci before copying the code that changes often, so an edit does not reinstall everything."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chồng khăn gấp cao trên kệ gỗ sáng, một bàn tay đang rút chiếc khăn ở gần đáy chồng ra, các khăn phía trên nghiêng đổ xuống.\nVật chính: chiếc khăn bị rút ở gần đáy chồng. Chỉ một điểm nhấn màu đỏ ở chiếc khăn đang bị rút.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b29ad6a038"
+ },
+ "nodejs-17-3-pid-1-tat-em": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-3-pid-1-tat-em-d4c7864dbf.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-3-pid-1-tat-em-d4c7864dbf-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quán ăn nhỏ lúc chiều muộn, rèm đã kéo xuống nửa chừng, bên trong còn đúng một bàn hai người đang ăn nốt, các ghế khác đã úp lên bàn.",
+   "en": "A small restaurant with its blinds half down, two last guests still eating at one table while the other chairs are upturned on tables."
+  },
+  "chuThich": {
+   "vi": "Quán ngừng nhận khách mới nhưng vẫn để bàn cuối ăn xong. Tắt êm cũng thế: nhận SIGTERM thì thôi nhận request mới, trả lời nốt request đang chạy rồi mới thoát.",
+   "en": "The restaurant takes no new guests but lets the last table finish. A graceful shutdown is the same: on SIGTERM stop accepting requests, finish the ones in progress, then exit."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quán ăn nhỏ lúc chiều muộn, cửa ra vào đã khép và tấm rèm kéo xuống nửa chừng, bên trong một bàn còn khách nhìn từ phía sau đang ăn nốt, các ghế khác đã úp lên bàn.\nVật chính: bàn khách cuối cùng còn ăn trong quán đã khép cửa. Chỉ một điểm nhấn màu đỏ ở chiếc khăn trải bàn của khách cuối.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0450368440"
+ },
+ "nodejs-17-4-bi-mat-cau-hinh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-4-bi-mat-cau-hinh-721b345495.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-4-bi-mat-cau-hinh-721b345495-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cuốn sổ dày mở trên bàn gỗ sáng, trang bên phải dán một miếng giấy che hình chữ nhật, một bàn tay lật góc miếng giấy lên thấy chiếc chìa khoá dẹt kẹp bên dưới.",
+   "en": "A hand lifting the corner of a paper patch on a notebook page to reveal a flat key hidden beneath."
+  },
+  "chuThich": {
+   "vi": "Dán giấy che lên thì chìa khoá vẫn nằm bên dưới. Xoá bí mật ở tầng sau của ảnh Docker cũng chỉ là che đi, nên hãy dùng secret mount hoặc đưa vào lúc chạy.",
+   "en": "Covering the key with paper does not remove it. Deleting a secret in a later Docker layer only hides it, so use a secret mount or pass it in at run time."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cuốn sổ dày mở trên bàn gỗ sáng, trang bên phải dán một miếng giấy che hình chữ nhật, một bàn tay lật góc miếng giấy lên thấy chiếc chìa khoá dẹt kẹp bên dưới.\nVật chính: miếng giấy che và chiếc chìa khoá bên dưới. Chỉ một điểm nhấn màu đỏ ở dải ruy băng của cuốn sổ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "441c9d21f3"
+ },
+ "nodejs-17-5-deploy-khong-gian-doan": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-5-deploy-khong-gian-doan-5ffcabf0c6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-5-deploy-khong-gian-doan-5ffcabf0c6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai cây cầu gỗ nhỏ song song bắc qua con suối, cây cầu mới đã xong và có người đi bộ nhìn từ phía sau đang qua, cây cầu cũ bên cạnh vừa được chăng dây ngưng dùng.",
+   "en": "Two small parallel wooden bridges, a walker seen from behind crossing the new one while the old one is roped off."
+  },
+  "chuThich": {
+   "vi": "Cầu mới đi được rồi mới chuyển người sang, cầu cũ tháo sau, nên không ai phải đứng chờ. Deploy blue-green cũng chuyển lưu lượng khi bản mới đã qua health check.",
+   "en": "People move to the new bridge once it works, and the old one comes down later, so nobody waits. A blue-green deploy switches traffic only after the new version passes its health check."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai cây cầu gỗ nhỏ song song bắc qua con suối, cây cầu mới đã xong và có người đi bộ nhìn từ phía sau đang qua, cây cầu cũ bên cạnh vừa được chăng dây ngưng dùng.\nVật chính: người đi trên cầu mới, cầu cũ đã chăng dây. Chỉ một điểm nhấn màu đỏ ở sợi dây chăng ngang cầu cũ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "79b0ccb2ee"
+ },
+ "nodejs-17-6-deploy-hong-quay-lui": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-6-deploy-hong-quay-lui-a228f48582.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-17-6-deploy-hong-quay-lui-a228f48582-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Căn phòng vừa sửa xong sáng sủa, một ngón tay bật công tắc trên tường nhưng bóng đèn trần vẫn tắt, trên sàn còn chiếc bóng đèn cũ trong hộp giấy trơn.",
+   "en": "A finger on a wall switch while the ceiling bulb stays dark, with the old bulb kept in a plain box on the floor."
+  },
+  "chuThich": {
+   "vi": "Thợ báo xong, nhưng phải bật thử từng công tắc mới biết đèn có sáng. Sau deploy hãy gọi thử các route chính, và giữ sẵn ảnh bản cũ theo tag để quay lui ngay.",
+   "en": "The electrician says it is done, but you only know by trying each switch. After a deploy, call the main routes, and keep the previous image under its own tag so you can roll back at once."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Căn phòng vừa sửa xong sáng sủa, một ngón tay bật công tắc trên tường nhưng bóng đèn trần vẫn tắt, trên sàn còn chiếc bóng đèn cũ trong hộp giấy trơn.\nVật chính: công tắc đã bật và bóng đèn vẫn tắt. Chỉ một điểm nhấn màu đỏ ở chiếc hộp đựng bóng đèn cũ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8f256a07a5"
+ },
+ "nodejs-18-1-tang-va-trach-nhiem": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-1-tang-va-trach-nhiem-86ecc4861e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-1-tang-va-trach-nhiem-86ecc4861e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ngôi nhà búp bê ba tầng bằng gỗ mở mặt trước ngoài hiên nắng, tầng trên là phòng khách, tầng giữa là bếp, tầng dưới là kho chứa đồ, có cầu thang nối từng tầng.",
+   "en": "A three-storey open-front dolls' house with a parlour on top, a kitchen in the middle and a storeroom below, joined by stairs."
+  },
+  "chuThich": {
+   "vi": "Khách ngồi phòng khách, bếp nấu, kho giữ đồ, muốn xuống kho phải đi qua bếp. Route, service và tầng dữ liệu cũng mỗi tầng một việc, route không nên chạy thẳng xuống database.",
+   "en": "Guests sit upstairs, the kitchen cooks, the store keeps supplies, and you reach the store through the kitchen. Routes, services and data access each have one job, and a route should not go straight to the database."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ngôi nhà búp bê ba tầng bằng gỗ mở mặt trước ngoài hiên nắng, tầng trên là phòng khách, tầng giữa là bếp, tầng dưới là kho chứa đồ, có cầu thang nối từng tầng.\nVật chính: ba tầng nhà với ba loại phòng. Chỉ một điểm nhấn màu đỏ ở chiếc cầu thang nối các tầng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e31df941df"
+ },
+ "nodejs-18-2-to-chuc-ma-nguon": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-2-to-chuc-ma-nguon-e360d49dd6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-2-to-chuc-ma-nguon-e360d49dd6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Giá sách trong phòng làm việc có hai cách xếp: tầng trên xếp sách trơn theo màu, tầng dưới mỗi ô gom sách, dụng cụ và mẫu vật của một chủ đề như cây cỏ, vỏ sò, đá.",
+   "en": "A shelf with plain books sorted by colour on top and compartments below that each hold the books, tools and samples of one subject: plants, shells, stones."
+  },
+  "chuThich": {
+   "vi": "Muốn tìm hiểu vỏ sò thì một ô ở dưới là đủ mọi thứ. Xếp mã theo tính năng cũng vậy, sửa một chức năng chỉ cần mở một thư mục thay vì đi khắp routes, services, models.",
+   "en": "To study shells, one lower compartment has everything. Grouping code by feature is like that: changing one feature means opening one folder, not hopping between routes, services and models."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Giá sách trong phòng làm việc có hai cách xếp: tầng trên xếp sách trơn theo màu, tầng dưới mỗi ô gom sách, dụng cụ và mẫu vật của một chủ đề như cây cỏ, vỏ sò, đá.\nVật chính: các ô gom đồ theo chủ đề. Chỉ một điểm nhấn màu đỏ ở chiếc hộp nhỏ ở ô vỏ sò.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "90ccaef9ab"
+ },
+ "nodejs-18-3-ghep-noi-ranh-gioi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-3-ghep-noi-ranh-gioi-317866e8aa.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-3-ghep-noi-ranh-gioi-317866e8aa-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Nhiều con rối gỗ nhỏ buộc chung với nhau bằng một mớ dây rối trên bàn, một bàn tay nhấc một con lên kéo theo mấy con khác.",
+   "en": "Small wooden puppets tied together by tangled strings, several being dragged along as a hand lifts one."
+  },
+  "chuThich": {
+   "vi": "Nhấc một con mà mấy con khác đi theo là chúng dính vào nhau quá chặt. Module cũng thế, nếu sửa cái này luôn phải sửa cái kia thì hãy cắt bớt sợi dây giữa chúng.",
+   "en": "Lift one and others follow, which means they are tied too tightly. Modules are the same: if changing one always forces you to change another, cut some of the strings between them."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Nhiều con rối gỗ nhỏ buộc chung với nhau bằng một mớ dây rối trên bàn, một bàn tay nhấc một con lên kéo theo mấy con khác.\nVật chính: mớ dây nối các con rối. Chỉ một điểm nhấn màu đỏ ở con rối đang được nhấc.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "093f0dcbfe"
+ },
+ "nodejs-18-4-monolith-hay-tach": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-4-monolith-hay-tach-946f2decf0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-4-monolith-hay-tach-946f2decf0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một ngôi nhà lớn nhiều phòng sáng đèn bên trái, bên phải là ba căn nhà nhỏ cách xa nhau trên đồng cỏ nối bằng lối mòn, một người nhìn từ phía sau cầm chiếc khay đi giữa hai căn nhà.",
+   "en": "One large house with many lit rooms on the left and three small houses far apart on the right, a person seen from behind carrying a tray between them."
+  },
+  "chuThich": {
+   "vi": "Ở chung một nhà thì bưng khay sang phòng bên chỉ vài bước, tách ra ba nhà thì chuyến nào cũng phải đi đường. Tách dịch vụ thêm mạng vào mỗi lời gọi, nên chỉ tách khi có số đo cho thấy cần.",
+   "en": "Inside one house the next room is a few steps away, but between three houses every trip takes a walk. Splitting services puts the network into each call, so split only when measurements show you need it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một ngôi nhà lớn nhiều phòng sáng đèn bên trái, bên phải là ba căn nhà nhỏ cách xa nhau trên đồng cỏ nối bằng lối mòn, một người nhìn từ phía sau cầm chiếc khay đi giữa hai căn nhà.\nVật chính: ngôi nhà lớn và ba căn nhà nhỏ có lối mòn. Chỉ một điểm nhấn màu đỏ ở chiếc khăn phủ trên khay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e6fc4e68ef"
+ },
+ "nodejs-18-5-quyet-dinh-kho-dao-nguoc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-5-quyet-dinh-kho-dao-nguoc-1d51fb4dc8.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-18-5-quyet-dinh-kho-dao-nguoc-1d51fb4dc8-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai cánh cửa gỗ trên một bức tường đá trong vườn: cánh bên trái là cửa lắc hai chiều đang hé, cánh bên phải mặt ngoài phẳng không có tay nắm vừa khép lại.",
+   "en": "Two doors in a garden stone wall, a swing door standing ajar and another with a flat outer face and no handle, just closed."
+  },
+  "chuThich": {
+   "vi": "Cửa lắc thì qua rồi quay lại được, cửa không tay nắm thì không. Phần lớn quyết định kỹ thuật là loại đầu nên chọn nhanh, còn loại sau thì dừng lại nghĩ kỹ và ghi rõ lý do.",
+   "en": "You can come back through the swing door, but not through the one with no handle. Most technical decisions are the first kind, so decide fast, and for the second kind slow down and write down why."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai cánh cửa gỗ trên một bức tường đá trong vườn: cánh bên trái là cửa lắc hai chiều đang hé, cánh bên phải mặt ngoài phẳng không có tay nắm vừa khép lại.\nVật chính: cửa hai chiều và cửa không có tay nắm. Chỉ một điểm nhấn màu đỏ ở cánh cửa hai chiều.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5f0c7b365d"
+ },
+ "nodejs-2-1-runtime-la-gi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-2-1-runtime-la-gi-f229f6e2fa.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-2-1-runtime-la-gi-f229f6e2fa-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai gian bếp giống nhau nhìn cạnh nhau qua một bức tường ngăn, gian bên trái kín bốn phía, gian bên phải có cánh cửa mở ra con phố đầy nắng.",
+   "en": "Two similar kitchens side by side, the left one closed in, the right one with a door open to a sunny street."
+  },
+  "chuThich": {
+   "vi": "Cùng một công thức nấu, nhưng chỉ bếp bên phải có cửa ra phố. Chrome và Node cùng chạy JavaScript, còn Node mở được tới tệp, mạng và chương trình khác trên máy.",
+   "en": "The recipe is the same, but only the right kitchen opens to the street. Chrome and Node both run JavaScript, and Node can also reach files, the network and other programs."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai gian bếp giống nhau nhìn cạnh nhau qua một bức tường ngăn, gian bên trái kín bốn phía, gian bên phải có cánh cửa mở ra con phố đầy nắng.\nVật chính: cánh cửa mở ra phố của gian bếp bên phải. Chỉ một điểm nhấn màu đỏ ở cánh cửa mở.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c00ead8d99"
+ },
+ "nodejs-2-2-event-loop": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-2-2-event-loop-75d4b6d54c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-2-2-event-loop-75d4b6d54c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bưu điện cũ có sáu ô quầy gỗ xếp thành vòng cung, chỉ có một nhân viên nhìn từ phía sau đang đi tới quầy tiếp theo, vài quầy có chồng phong bì chờ.",
+   "en": "An old post office with six wooden counters in an arc and one clerk, seen from behind, walking to the next one."
+  },
+  "chuThich": {
+   "vi": "Một nhân viên đi qua từng quầy theo đúng thứ tự, quầy nào có việc thì làm rồi đi tiếp. Event loop cũng ghé từng pha như vậy, hết vòng này tới vòng khác.",
+   "en": "One clerk visits each counter in a fixed order, does the work waiting there and moves on. The event loop goes through its phases the same way, round after round."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bưu điện cũ có sáu ô quầy gỗ xếp thành vòng cung, chỉ có một nhân viên nhìn từ phía sau đang đi tới quầy tiếp theo, vài quầy có chồng phong bì chờ.\nVật chính: một nhân viên đi vòng qua các quầy. Chỉ một điểm nhấn màu đỏ ở chồng phong bì ở quầy tiếp theo.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "52ea1c4f38"
+ },
+ "nodejs-2-4-chan-event-loop": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-2-4-chan-event-loop-3849b03876.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-2-4-chan-event-loop-3849b03876-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cây cầu gỗ một làn qua sông, một chiếc máy kéo chở đầy cỏ khô đi rất chậm, phía sau là nhiều người đi xe đạp phải chờ.",
+   "en": "A slow tractor pulling hay on a one-lane wooden bridge, with a group of cyclists stuck behind it."
+  },
+  "chuThich": {
+   "vi": "Cầu chỉ có một làn nên một chiếc xe chậm bắt cả hàng phải đợi. Một phép tính đồng bộ nặng cũng chặn event loop, và mọi request khác đứng chờ.",
+   "en": "With one lane, a single slow vehicle holds up everyone. A heavy synchronous calculation blocks the event loop the same way, and every other request waits."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cây cầu gỗ một làn qua sông, một chiếc máy kéo chở đầy cỏ khô đi rất chậm giữa cầu, phía sau là hàng dài xe đạp và xe máy nhỏ phải chờ.\nVật chính: máy kéo chậm giữa cầu và hàng xe chờ. Chỉ một điểm nhấn màu đỏ ở chiếc máy kéo.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "df497f95d7"
+ },
+ "nodejs-2-5-worker-threads": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-2-5-worker-threads-63caea4943.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-2-5-worker-threads-63caea4943-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy tiệm bánh có một người đứng bán nhìn từ phía sau, qua cửa kính thấy phòng bên có người khác đang nhào khối bột lớn.",
+   "en": "A bakery counter with one seller, and through a glass door another person kneading a large dough in the next room."
+  },
+  "chuThich": {
+   "vi": "Người bán giao phần nhào bột cho người ở phòng bên nên vẫn tiếp khách đều. Worker thread cũng nhận việc tính nặng, để luồng chính rảnh tay trả lời request.",
+   "en": "The seller hands the kneading to someone next door and keeps serving customers. A worker thread takes the heavy computation so the main thread stays free to answer requests."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy tiệm bánh có một người đứng bán nhìn từ phía sau, qua cửa kính thấy phòng bên có người khác đang nhào khối bột lớn.\nVật chính: người nhào bột ở phòng bên và quầy bán trống trải. Chỉ một điểm nhấn màu đỏ ở chiếc tạp dề của người nhào bột.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "582f1d06c4"
+ },
+ "nodejs-3-1-path-fs": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-1-path-fs-1bc52853a2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-1-path-fs-1bc52853a2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khu vườn có hàng rào gỗ thấp bao quanh, lối đi lát đá dẫn thẳng tới nhà kho nhỏ, một lối mòn khác lách qua khe hở của hàng rào ra ngoài khu vườn.",
+   "en": "A garden inside a low wooden fence, a stone path to a shed and another track slipping out through a gap in the fence."
+  },
+  "chuThich": {
+   "vi": "Lối đi trong vườn thì ổn, lối lách qua khe rào là ra khỏi khu đất. Đường dẫn chứa .. do người dùng gửi cũng có thể thoát khỏi thư mục uploads, nên hãy resolve rồi kiểm lại.",
+   "en": "The path inside the garden is fine, but the one through the gap leaves the property. A user-supplied path with .. can escape the uploads folder too, so resolve it and check where it ends up."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khu vườn có hàng rào gỗ thấp bao quanh, lối đi lát đá dẫn thẳng tới nhà kho nhỏ, một lối mòn khác lách qua khe hở của hàng rào ra ngoài khu vườn.\nVật chính: khe hở trên hàng rào. Chỉ một điểm nhấn màu đỏ ở cánh cổng nhỏ của khu vườn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f8857866f3"
+ },
+ "nodejs-3-2-buffer": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-2-buffer-9dffdfb158.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-2-buffer-9dffdfb158-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Thớt gỗ sáng, một chiếc bánh quy hình ngôi sao bị dao cắt lệch ngang giữa thành hai mảnh, cạnh đó là một chiếc bánh ngôi sao khác còn nguyên.",
+   "en": "A star-shaped biscuit cut in half by a knife next to a whole star biscuit on a wooden board."
+  },
+  "chuThich": {
+   "vi": "Cắt giữa ngôi sao thì hai nửa không còn là ngôi sao. Chữ tiếng Việt có dấu có thể dài vài byte, cắt Buffer giữa chừng là chữ bị vỡ.",
+   "en": "Cut through the middle of a star and neither half is a star. An accented Vietnamese letter can take several bytes, so slicing a Buffer inside one breaks it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Thớt gỗ sáng, một chiếc bánh quy hình ngôi sao bị dao cắt lệch ngang giữa thành hai mảnh, cạnh đó là một chiếc bánh ngôi sao khác còn nguyên.\nVật chính: chiếc bánh ngôi sao bị cắt lệch. Chỉ một điểm nhấn màu đỏ ở cán dao.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "00ff7ec1b8"
+ },
+ "nodejs-3-3-stream": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-3-stream-516dd5957c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-3-stream-516dd5957c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Vườn cây buổi sáng, một ống tre dẫn nước suối chảy đều vào chiếc xô gỗ nhỏ, bên cạnh là một bể đá rất lớn đang cạn.",
+   "en": "A bamboo pipe carrying a steady flow of spring water into a small wooden bucket beside a huge empty stone tank."
+  },
+  "chuThich": {
+   "vi": "Nước chảy tới đâu dùng tới đó thì chỉ cần một chiếc xô. Stream cũng xử lý tệp lớn theo từng mẩu, khỏi phải chứa cả tệp trong bộ nhớ.",
+   "en": "Use the water as it flows and a bucket is enough. A stream handles a large file piece by piece, with no need to hold the whole file in memory."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Vườn cây buổi sáng, một ống tre dẫn nước suối chảy đều vào chiếc xô gỗ nhỏ, bên cạnh là một bể đá rất lớn đang cạn.\nVật chính: dòng nước chảy đều qua ống tre. Chỉ một điểm nhấn màu đỏ ở chiếc gáo trên miệng xô.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e2f2d31e29"
+ },
+ "nodejs-3-4-eventemitter": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-4-eventemitter-79d8faf632.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-4-eventemitter-79d8faf632-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân đình làng buổi sớm, một chiếc trống lớn vừa được dùi gõ, quanh sân ba cánh cửa nhà khác nhau đang mở ra.",
+   "en": "A large drum just struck in a village courtyard while three different doors open around it."
+  },
+  "chuThich": {
+   "vi": "Người gõ trống không cần biết ai đang nghe, nhà nào quan tâm thì mở cửa. EventEmitter cũng chỉ phát sự kiện, bao nhiêu bên nghe đều được gọi lần lượt.",
+   "en": "The drummer does not need to know who is listening, and each house that cares opens its door. An EventEmitter just emits an event, and every listener is called in turn."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân đình làng buổi sớm, một chiếc trống lớn vừa được dùi gõ, quanh sân ba cánh cửa nhà khác nhau đang mở ra.\nVật chính: chiếc trống và ba cánh cửa đang mở. Chỉ một điểm nhấn màu đỏ ở mặt bên của chiếc trống.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "109669de30"
+ },
+ "nodejs-3-5-http-server": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-5-http-server-bfe5637973.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-3-5-http-server-bfe5637973-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn làm việc sáng có một chiếc đồng hồ cơ treo tường đã tháo mặt sau, bánh răng và lò xo lộ ra rõ, vài dụng cụ sửa đồng hồ đặt cạnh.",
+   "en": "A mechanical clock with its back removed, gears and spring exposed, with small repair tools beside it."
+  },
+  "chuThich": {
+   "vi": "Mở nắp ra mới thấy kim chạy nhờ những bánh răng nào. Tự viết server bằng node:http một lần, bạn sẽ hiểu Express đang làm hộ mình những việc gì.",
+   "en": "Only with the back off can you see which gears move the hands. Write one server with plain node:http and you will understand what Express does for you."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn làm việc sáng có một chiếc đồng hồ cơ treo tường đã tháo mặt sau, bánh răng và lò xo lộ ra rõ, vài dụng cụ sửa đồng hồ đặt cạnh.\nVật chính: bộ bánh răng lộ ra bên trong đồng hồ. Chỉ một điểm nhấn màu đỏ ở tay cầm của chiếc tua vít nhỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1f3819e731"
+ },
+ "nodejs-4-1-package-json": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-4-1-package-json-3991c80970.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-4-1-package-json-3991c80970-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn bếp có một tấm thẻ công thức trống dựng trên giá nhỏ, bên trái là nguyên liệu gồm trứng, bột, cà chua, bên phải là dao và thớt để riêng.",
+   "en": "A blank recipe card on a stand between ingredients on the left and a knife and board on the right."
+  },
+  "chuThich": {
+   "vi": "Khách ăn nguyên liệu, còn dao thớt chỉ dùng trong bếp. package.json cũng tách dependencies cần khi chạy với devDependencies chỉ cần lúc phát triển.",
+   "en": "Guests eat the ingredients, while the knife and board stay in the kitchen. package.json separates dependencies needed at runtime from devDependencies used only during development."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn bếp có một tấm thẻ công thức trống dựng trên giá nhỏ, bên trái là nguyên liệu gồm trứng, bột, cà chua, bên phải là dao và thớt để riêng.\nVật chính: tấm thẻ trống giữa nguyên liệu và dụng cụ. Chỉ một điểm nhấn màu đỏ ở những quả cà chua.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "6314a2a001"
+ },
+ "nodejs-4-2-semver-lockfile": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-4-2-semver-lockfile-c29a01fe15.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-4-2-semver-lockfile-c29a01fe15-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai lọ thuỷ tinh gia vị giống nhau trên kệ bếp, một lọ có dây niêm phong buộc quanh nắp, lọ kia mở nắp và đang được một bàn tay đổ thêm gia vị mới vào.",
+   "en": "Two similar spice jars, one sealed with a cord around its lid, the other open and being topped up by hand."
+  },
+  "chuThich": {
+   "vi": "Lọ niêm phong thì hôm nay hay tháng sau vẫn đúng thứ đó. Lockfile cũng chốt chính xác từng phiên bản, npm ci cài theo đúng như vậy trên mọi máy.",
+   "en": "The sealed jar holds the same thing today and next month. A lockfile pins the exact version of every package, and npm ci installs exactly that on every machine."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai lọ thuỷ tinh gia vị giống nhau trên kệ bếp, một lọ có dây niêm phong buộc quanh nắp, lọ kia mở nắp và đang được một bàn tay đổ thêm gia vị mới vào.\nVật chính: lọ có niêm phong và lọ đang bị đổ thêm. Chỉ một điểm nhấn màu đỏ ở dây niêm phong.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "bdd0405662"
+ },
+ "nodejs-4-3-bao-mat-npm": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-4-3-bao-mat-npm-d95582667e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-4-3-bao-mat-npm-d95582667e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cửa sau bếp nhà hàng, chồng cao hàng chục thùng giấy trơn vừa được giao, một bàn tay đang dùng đèn pin soi vào chiếc thùng hé mở.",
+   "en": "A tall stack of plain delivery boxes at a kitchen back door, a hand shining a torch into one half-open box."
+  },
+  "chuThich": {
+   "vi": "Bạn chỉ chọn một nhà cung cấp mà hàng chục thùng của người khác cùng theo vào bếp. Cài một gói npm cũng kéo theo cả cây phụ thuộc, nên xem kỹ trước khi thêm.",
+   "en": "You chose one supplier, and dozens of other people's boxes came along. Installing one npm package brings a whole tree of dependencies, so look carefully before adding it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cửa sau bếp nhà hàng, chồng cao hàng chục thùng giấy trơn vừa được giao, một bàn tay đang dùng đèn pin soi vào chiếc thùng hé mở.\nVật chính: chồng thùng hàng và chiếc thùng đang được soi. Chỉ một điểm nhấn màu đỏ ở chiếc thùng hé mở.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "cf32953b7e"
+ },
+ "nodejs-5-1-tu-http-toi-express": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-5-1-tu-http-toi-express-54f3c19a71.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-5-1-tu-http-toi-express-54f3c19a71-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khu đất xây nhà buổi sáng, bên trái là đống gạch và thùng vữa, bên phải là bộ khung nhà gỗ đã dựng sẵn cột và khung cửa.",
+   "en": "A building site with bricks and mortar on the left and a ready wooden house frame on the right."
+  },
+  "chuThich": {
+   "vi": "Có gạch và vữa thì xây gì cũng được nhưng tường nào cũng tự làm. Express giống bộ khung dựng sẵn trên node:http, bạn chỉ lo các phòng của mình.",
+   "en": "With bricks and mortar you can build anything, one wall at a time. Express is a ready frame on top of node:http, so you only design your own rooms."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khu đất xây nhà buổi sáng, bên trái là đống gạch và thùng vữa, bên phải là bộ khung nhà gỗ đã dựng sẵn cột và khung cửa.\nVật chính: bộ khung nhà dựng sẵn cạnh đống gạch. Chỉ một điểm nhấn màu đỏ ở những viên gạch.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f534cb45f3"
+ },
+ "nodejs-5-2-dinh-tuyen": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-5-2-dinh-tuyen-18b664bd20.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-5-2-dinh-tuyen-18b664bd20-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sảnh khách sạn nhỏ, tủ ô chìa khoá bằng gỗ sau quầy lễ tân, một bàn tay đang lấy chiếc chìa ở ô đầu tiên của hàng trên, các ô dưới vẫn còn chìa.",
+   "en": "A hand taking the key from the first slot of a wooden key rack behind a small hotel desk."
+  },
+  "chuThich": {
+   "vi": "Lễ tân dò từ trên xuống, ô nào hợp trước thì đưa chìa ô đó. Express cũng dừng ở route khớp đầu tiên, nên route cụ thể phải đặt trước route có tham số.",
+   "en": "The clerk checks from the top and hands over the first key that fits. Express also stops at the first matching route, so put specific routes before ones with parameters."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sảnh khách sạn nhỏ, tủ ô chìa khoá bằng gỗ sau quầy lễ tân, một bàn tay đang lấy chiếc chìa ở ô đầu tiên của hàng trên, các ô dưới vẫn còn chìa.\nVật chính: bàn tay lấy chìa ở ô đầu tiên. Chỉ một điểm nhấn màu đỏ ở dải tua treo trên chiếc chìa đang được lấy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "186f4bdfeb"
+ },
+ "nodejs-5-3-middleware": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-5-3-middleware-a2ac4bbf30.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-5-3-middleware-a2ac4bbf30-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sảnh sân bay nhìn từ trên cao, một lối đi có ba trạm nối tiếp nhau: quầy nhận hành lý, cổng soi, cửa lên máy bay, một hành khách nhìn từ phía sau kéo vali đi qua trạm đầu.",
+   "en": "A single airport path through three stations in a row, with a traveller seen from behind pulling a suitcase past the first."
+  },
+  "chuThich": {
+   "vi": "Ai cũng qua các trạm theo đúng một thứ tự, trạm nào cũng có thể giữ lại. Middleware của Express chạy đúng như vậy: gọi next để đi tiếp hoặc trả lời ngay.",
+   "en": "Everyone passes the stations in the same order, and any station can stop them. Express middleware works that way: call next to continue, or answer right there."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sảnh sân bay nhìn từ trên cao, một lối đi có ba trạm nối tiếp nhau: quầy nhận hành lý, cổng soi, cửa lên máy bay, một hành khách nhìn từ phía sau kéo vali đi qua trạm đầu.\nVật chính: ba trạm nối tiếp trên một lối đi. Chỉ một điểm nhấn màu đỏ ở chiếc vali của hành khách.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "09d65cf5e7"
+ },
+ "nodejs-5-4-xu-ly-loi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-5-4-xu-ly-loi-30c3c3bdb0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-5-4-xu-ly-loi-30c3c3bdb0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hành lang bệnh viện sáng sủa có nhiều cửa phòng, tất cả mũi tên trơn trên sàn đều dẫn về một quầy tiếp nhận duy nhất ở cuối hành lang.",
+   "en": "A bright hospital corridor whose doors all lead to one reception desk at the far end."
+  },
+  "chuThich": {
+   "vi": "Chuyện xảy ra ở phòng nào cũng đưa về một quầy xử lý. Trong Express, mọi lỗi nên đổ về một error handler có bốn tham số để trả lời theo cùng một mẫu.",
+   "en": "Whatever happens in any room is brought to one desk. In Express, send every error to one handler with four parameters so all answers follow the same format."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hành lang bệnh viện sáng sủa có nhiều cửa phòng, tất cả mũi tên trơn trên sàn đều dẫn về một quầy tiếp nhận duy nhất ở cuối hành lang.\nVật chính: quầy tiếp nhận ở cuối hành lang. Chỉ một điểm nhấn màu đỏ ở chiếc hộp sơ cứu trên quầy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "11a2925170"
+ },
+ "nodejs-6-1-tai-nguyen-phuong-thuc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-1-tai-nguyen-phuong-thuc-1491e71c21.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-1-tai-nguyen-phuong-thuc-1491e71c21-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ gỗ nhiều ngăn kéo giống nhau, mỗi ngăn có tay nắm đồng, một ngăn đang mở và một bàn tay đặt vào đó chiếc khăn gấp gọn.",
+   "en": "A wooden cabinet of identical drawers, one open with a hand placing a folded cloth inside."
+  },
+  "chuThich": {
+   "vi": "Mỗi ngăn có một chỗ cố định, còn bạn có thể xem, cất thêm, thay hoặc dọn đi. REST cũng để danh từ trong URL và để GET, POST, PUT, DELETE nói việc cần làm.",
+   "en": "Each drawer has a fixed place, and you can look, add, replace or clear. REST keeps the noun in the URL and lets GET, POST, PUT and DELETE say what to do."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ gỗ nhiều ngăn kéo giống nhau, mỗi ngăn có tay nắm đồng, một ngăn đang mở và một bàn tay đặt vào đó chiếc khăn gấp gọn.\nVật chính: ngăn kéo đang mở và bàn tay. Chỉ một điểm nhấn màu đỏ ở chiếc khăn gấp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5f75458b21"
+ },
+ "nodejs-6-2-ma-trang-thai": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-2-ma-trang-thai-ffb5b87496.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-2-ma-trang-thai-ffb5b87496-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bến cảng nhỏ lúc hoàng hôn, trên cột gỗ cao có ba lá cờ vải trơn khác màu xếp dọc đang bay, thuyền buồm ngoài xa.",
+   "en": "Three plain flags of different colours flying from a harbour mast at sunset with a sailing boat in the distance."
+  },
+  "chuThich": {
+   "vi": "Thuyền ngoài xa chỉ cần nhìn màu cờ là biết nên vào bến hay chờ. Client cũng đọc mã trạng thái trước tiên, nên trả đúng mã thì nó mới biết nên sửa dữ liệu hay thử lại.",
+   "en": "A boat far out reads the flag to know whether to come in or wait. Clients read the status code first, so the right code tells them whether to fix the data or try again."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bến cảng nhỏ lúc hoàng hôn, trên cột gỗ cao có ba lá cờ vải trơn khác màu xếp dọc đang bay, thuyền buồm ngoài xa.\nVật chính: ba lá cờ trơn trên cột. Chỉ một điểm nhấn màu đỏ ở lá cờ dưới cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "be9ffdf1aa"
+ },
+ "nodejs-6-3-validate-schema": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-3-validate-schema-468e56854f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-3-validate-schema-468e56854f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trò chơi xếp hình bằng gỗ, chiếc hộp có các lỗ hình tròn, vuông, tam giác, một bàn tay đưa khối hình sao tới nhưng không lọt lỗ nào.",
+   "en": "A wooden shape-sorting box with round, square and triangular holes and a hand holding a star block that fits none."
+  },
+  "chuThich": {
+   "vi": "Khối nào đúng hình mới lọt vào hộp. Lược đồ zod cũng đứng ngay ở cửa: dữ liệu sai hình bị trả lại trước khi chạm tới phần còn lại của code.",
+   "en": "Only blocks with the right shape get into the box. A zod schema stands at the door too, turning away data of the wrong shape before it reaches the rest of the code."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trò chơi xếp hình bằng gỗ, chiếc hộp có các lỗ hình tròn, vuông, tam giác, một bàn tay đưa khối hình sao tới nhưng không lọt lỗ nào.\nVật chính: khối hình sao trước chiếc hộp có lỗ. Chỉ một điểm nhấn màu đỏ ở khối hình sao.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "74db732a7e"
+ },
+ "nodejs-6-4-phan-trang": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-4-phan-trang-c8fbbebb5a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-4-phan-trang-c8fbbebb5a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kệ sách dài kín sách bìa trơn, một dải ruy băng kẹp giữa hai cuốn để đánh dấu chỗ dừng, một bàn tay đang rút cuốn kế tiếp ngay sau dải ruy băng.",
+   "en": "A long shelf of plain-spined books with a ribbon marking the stopping place and a hand pulling out the next book."
+  },
+  "chuThich": {
+   "vi": "Có dải đánh dấu thì lấy tiếp ngay từ chỗ đó, khỏi đếm lại từ đầu kệ. Phân trang bằng cursor cũng nhớ dòng cuối đã đọc, còn OFFSET phải đi qua hết các dòng trước.",
+   "en": "With a marker you continue from that spot instead of counting from the start. Cursor pagination remembers the last row read, while OFFSET has to walk past every earlier row."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kệ sách dài kín sách bìa trơn, một dải ruy băng kẹp giữa hai cuốn để đánh dấu chỗ dừng, một bàn tay đang rút cuốn kế tiếp ngay sau dải ruy băng.\nVật chính: dải đánh dấu và cuốn sách kế tiếp. Chỉ một điểm nhấn màu đỏ ở dải ruy băng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c90b7cfa5e"
+ },
+ "nodejs-6-5-hop-dong-api": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-5-hop-dong-api-4ed9da59df.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-6-5-hop-dong-api-4ed9da59df-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn gỗ sáng, hai nửa của một thanh gỗ bẻ đôi được hai bàn tay ghép lại khớp khít đường gãy.",
+   "en": "Two hands fitting the halves of a snapped wooden stick back together along the break."
+  },
+  "chuThich": {
+   "vi": "Hai bên mỗi người giữ một nửa, ghép lại phải khớp thì mới tin nhau. Client giữ ETag của bản mình đã đọc, gửi kèm If-Match, lệch với bản hiện tại thì máy chủ từ chối ghi đè.",
+   "en": "Each side keeps one half, and trust comes from the fit. The client keeps the ETag of the version it read and sends it in If-Match, and the server refuses to overwrite when it no longer matches."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn gỗ sáng, hai nửa của một thanh gỗ bẻ đôi được hai bàn tay ghép lại khớp khít đường gãy.\nVật chính: hai nửa thanh gỗ khớp nhau. Chỉ một điểm nhấn màu đỏ ở sợi chỉ quấn quanh một nửa thanh gỗ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7d84f90fb6"
+ },
+ "nodejs-7-1-ket-noi-va-pool": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-1-ket-noi-va-pool-c973798fe7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-1-ket-noi-va-pool-c973798fe7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trạm xe buýt đường quê buổi sáng, một chiếc xe buýt nhỏ sơn trơn đang đỗ, vài hành khách nhìn từ phía sau xếp hàng chờ lên, một chiếc xe khác đang chạy tới từ xa.",
+   "en": "A small plain bus at a country stop with passengers seen from behind in line and another bus coming in the distance."
+  },
+  "chuThich": {
+   "vi": "Vài chiếc xe chạy đi chạy lại chở được rất nhiều người, không cần mỗi khách một xe. Connection pool cũng giữ sẵn vài kết nối cho các truy vấn mượn rồi trả.",
+   "en": "A few buses going back and forth carry many people without one car each. A connection pool keeps a few connections open for queries to borrow and return."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trạm xe buýt đường quê buổi sáng, một chiếc xe buýt nhỏ sơn trơn đang đỗ, vài hành khách nhìn từ phía sau xếp hàng chờ lên, một chiếc xe khác đang chạy tới từ xa.\nVật chính: xe buýt ở trạm và hàng người chờ. Chỉ một điểm nhấn màu đỏ ở chiếc ô gập trên tay một hành khách.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "fbecc3297f"
+ },
+ "nodejs-7-2-luoc-do-va-migration": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-2-luoc-do-va-migration-a2b1387fe6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-2-luoc-do-va-migration-a2b1387fe6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng khách đang sửa một bức tường có tấm bạt nhựa che, cùng lúc ở nửa phòng bên kia bàn ăn vẫn dọn bữa sáng với bát đũa đầy đủ.",
+   "en": "A living room with one wall under repair behind plastic sheeting while breakfast is set on the table in the other half."
+  },
+  "chuThich": {
+   "vi": "Nhà đang có người ở mà vẫn phải sửa, nên làm từng bước nhỏ và cẩn thận. Migration cũng đổi bảng trong lúc ứng dụng chạy, trên dữ liệu không tạo lại được.",
+   "en": "The family still lives here, so the repair goes in small careful steps. A migration also changes tables while the app is running, on data that cannot be recreated."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng khách đang sửa một bức tường có tấm bạt nhựa che, cùng lúc ở nửa phòng bên kia bàn ăn vẫn dọn bữa sáng với bát đũa đầy đủ.\nVật chính: nửa phòng đang sửa và bàn ăn vẫn dùng. Chỉ một điểm nhấn màu đỏ ở chiếc xô của thợ sửa nhà.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "42e64ae496"
+ },
+ "nodejs-7-3-crud-transaction": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-3-crud-transaction-4d1b7754d1.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-3-crud-transaction-4d1b7754d1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bập bênh gỗ nhỏ kiểu cân thăng bằng trên bàn, hai bàn tay cùng lúc đặt hai chiếc túi vải bằng nhau lên hai đầu, đòn cân nằm ngang.",
+   "en": "Two hands placing equal cloth pouches on both ends of a small wooden balance at the same moment."
+  },
+  "chuThich": {
+   "vi": "Chỉ đặt một bên thì cân đổ, nên hai việc phải xong cùng nhau. Transaction cũng gói các lệnh ghi lại: tất cả thành công, hoặc quay về như chưa làm gì.",
+   "en": "Load only one side and the balance tips, so both must happen together. A transaction wraps several writes: all succeed, or everything goes back as if nothing happened."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bập bênh gỗ nhỏ kiểu cân thăng bằng trên bàn, hai bàn tay cùng lúc đặt hai chiếc túi vải bằng nhau lên hai đầu, đòn cân nằm ngang.\nVật chính: hai túi vải đặt cùng lúc lên hai đầu cân. Chỉ một điểm nhấn màu đỏ ở dây buộc của một chiếc túi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d75dfd5822"
+ },
+ "nodejs-7-4-quan-he-va-n-plus-1": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-4-quan-he-va-n-plus-1-c7cf2d2d9e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-4-quan-he-va-n-plus-1-c7cf2d2d9e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Lối đi từ cửa bếp ra vườn cà chua, một dãy dấu chân ướt đi đi về về nhiều lần, trên bậc cửa có nhiều chiếc bát nhỏ mỗi bát một quả cà chua, cạnh đó là chiếc rổ lớn còn trống.",
+   "en": "Many small bowls each holding one tomato on a kitchen step, wet footprints going back and forth to the garden, a large empty basket nearby."
+  },
+  "chuThich": {
+   "vi": "Mang rổ thì đi một chuyến là đủ, đằng này mỗi quả một chuyến. Bẫy N+1 cũng gửi thêm một truy vấn cho từng dòng, hãy gom lại bằng include hoặc một câu IN.",
+   "en": "One trip with the basket would do, instead of one trip per tomato. The N+1 trap sends an extra query for every row, so gather them with include or a single IN query."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Lối đi từ cửa bếp ra vườn cà chua, một dãy dấu chân ướt đi đi về về nhiều lần, trên bậc cửa có nhiều chiếc bát nhỏ mỗi bát một quả cà chua, cạnh đó là chiếc rổ lớn còn trống.\nVật chính: nhiều bát nhỏ một quả và chiếc rổ lớn trống. Chỉ một điểm nhấn màu đỏ ở những quả cà chua.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "6b02836011"
+ },
+ "nodejs-7-5-chi-muc-va-explain": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-5-chi-muc-va-explain-b775904181.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-5-chi-muc-va-explain-b775904181-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ phích thư viện bằng gỗ, một ngăn nhỏ kéo ra đầy thẻ giấy trống có các thẻ phân mục nhô cao, phía sau là các kệ sách cao kín.",
+   "en": "An open drawer of a wooden library card catalogue with blank cards and raised dividers, tall full bookshelves behind."
+  },
+  "chuThich": {
+   "vi": "Tra tủ phích trước rồi đi thẳng tới đúng kệ, khỏi dò từng cuốn. Chỉ mục giúp PostgreSQL làm vậy, và EXPLAIN ANALYZE cho thấy nó có thật sự dùng chỉ mục không.",
+   "en": "Check the card drawer and walk straight to the right shelf. An index lets PostgreSQL do that, and EXPLAIN ANALYZE shows whether it is really used."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ phích thư viện bằng gỗ, một ngăn nhỏ kéo ra đầy thẻ giấy trống có các thẻ phân mục nhô cao, phía sau là các kệ sách cao kín.\nVật chính: ngăn phích đang mở trước kệ sách. Chỉ một điểm nhấn màu đỏ ở một thẻ phân mục nhô cao.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "cd0a558919"
+ },
+ "nodejs-7-6-hop-dong-api-voi-du-lieu-that": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-6-hop-dong-api-voi-du-lieu-that-644c41f9d6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-7-6-hop-dong-api-voi-du-lieu-that-644c41f9d6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Rạp hát trống nhìn từ trên, hai bàn tay của hai người cùng đặt lên lưng một chiếc ghế nhung, các ghế khác xung quanh đều trống.",
+   "en": "Two people's hands on the back of the same velvet seat in an empty theatre."
+  },
+  "chuThich": {
+   "vi": "Cả hai đều thấy ghế trống rồi cùng bước tới. Kiểm rồi mới chèn cũng lọt kiểu này, nên hãy để ràng buộc duy nhất của database quyết định và trả 409 cho người đến sau.",
+   "en": "Both saw the seat was free and both walked over. Checking before inserting fails the same way, so let a unique constraint in the database decide and return 409 to the one who comes second."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Rạp hát trống nhìn từ trên, hai bàn tay của hai người cùng đặt lên lưng một chiếc ghế nhung, các ghế khác xung quanh đều trống.\nVật chính: hai bàn tay trên cùng một chiếc ghế. Chỉ một điểm nhấn màu đỏ ở chiếc ghế nhung.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "498670f64a"
+ },
+ "nodejs-8-1-mat-khau-va-bam": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-8-1-mat-khau-va-bam-5cfaad23d5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-8-1-mat-khau-va-bam-5cfaad23d5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn bếp có chiếc máy xay cà phê quay tay, bên trái là bát hạt cà phê, bên phải là ngăn kéo máy đầy bột cà phê mịn.",
+   "en": "A hand-cranked coffee grinder with a bowl of beans on one side and a drawer of fine ground coffee on the other."
+  },
+  "chuThich": {
+   "vi": "Hạt xay thành bột thì không ai ghép lại thành hạt được. Băm mật khẩu cũng một chiều, máy chủ chỉ băm lại thứ bạn gõ rồi so, không bao giờ cần biết mật khẩu gốc.",
+   "en": "Ground coffee cannot be put back into beans. Password hashing is one-way too: the server hashes what you type and compares, and never needs the original."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn bếp có chiếc máy xay cà phê quay tay, bên trái là bát hạt cà phê, bên phải là ngăn kéo máy đầy bột cà phê mịn.\nVật chính: hạt cà phê và bột đã xay. Chỉ một điểm nhấn màu đỏ ở núm tay quay của máy xay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d65144ad02"
+ },
+ "nodejs-8-2-jwt-access-refresh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-8-2-jwt-access-refresh-376a849e32.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-8-2-jwt-access-refresh-376a849e32-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy lễ hội ngoài trời có mái vải, một bàn tay đang đeo chiếc vòng giấy trơn vào cổ tay khách, cạnh đó là xấp vòng giấy mới và chiếc hộp gỗ khoá kín.",
+   "en": "A hand fastening a plain paper wristband on a guest at a festival desk, spare bands and a locked wooden box beside."
+  },
+  "chuThich": {
+   "vi": "Đeo vòng rồi thì qua cổng chỉ cần giơ tay, và vòng chỉ dùng trong ngày. Access token cũng ngắn hạn để đi lại nhanh, hết hạn thì dùng refresh token cất kỹ để đổi cái mới.",
+   "en": "With a wristband you just raise your hand at the gate, and it is only good for the day. An access token is short-lived for quick checks, and a well-kept refresh token gets you a new one."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy lễ hội ngoài trời có mái vải, một bàn tay đang đeo chiếc vòng giấy trơn vào cổ tay khách, cạnh đó là xấp vòng giấy mới và chiếc hộp gỗ khoá kín.\nVật chính: vòng giấy trên cổ tay khách. Chỉ một điểm nhấn màu đỏ ở chiếc vòng giấy đang đeo.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e0505e0e27"
+ },
+ "nodejs-8-4-cookie-csrf-thu-hoi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-8-4-cookie-csrf-thu-hoi-5acf5f5ff0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-8-4-cookie-csrf-thu-hoi-5acf5f5ff0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chùm chìa khoá cũ nằm trên bàn thợ khoá, một bàn tay đang thay lõi ổ khoá mới vào cánh cửa gỗ đặt nằm.",
+   "en": "A hand fitting a new lock cylinder into a wooden door while a ring of old keys lies on the bench."
+  },
+  "chuThich": {
+   "vi": "Thay lõi khoá thì mọi chiếc chìa cũ đều hết tác dụng cùng lúc. Đăng xuất mọi nơi cũng cần máy chủ thu hồi phiên, xoá cookie ở một máy là chưa đủ.",
+   "en": "Replace the lock and every old key stops working at once. Signing out everywhere also needs the server to revoke the sessions, and clearing one device's cookie is not enough."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chùm chìa khoá cũ nằm trên bàn thợ khoá, một bàn tay đang thay lõi ổ khoá mới vào cánh cửa gỗ đặt nằm.\nVật chính: lõi khoá mới đang lắp vào cửa. Chỉ một điểm nhấn màu đỏ ở chiếc vòng của chùm chìa cũ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0dba0c4600"
+ },
+ "nodejs-9-1-header-csp-cors": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-9-1-header-csp-cors-e6d17bad1c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-9-1-header-csp-cors-e6d17bad1c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cổng sắt vào một khu vườn lớn, người gác nhìn từ phía sau đứng cạnh cổng, chỉ một xe chở hoa được mở cổng cho vào, hai xe đẩy khác chờ ở ngoài.",
+   "en": "A gatekeeper seen from behind letting one flower cart into a large garden while two other carts wait outside."
+  },
+  "chuThich": {
+   "vi": "Người gác chỉ mở cổng cho xe có trong danh sách chủ nhà đưa. CSP cũng là danh sách bạn gửi cho trình duyệt, nguồn nào không có tên thì script từ đó không được chạy.",
+   "en": "The gatekeeper opens only for carts on the owner's list. A CSP is the list you send the browser, and scripts from a source that is not on it do not run."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cổng sắt vào một khu vườn lớn, người gác nhìn từ phía sau đứng cạnh cổng, chỉ một xe chở hoa được mở cổng cho vào, hai xe đẩy khác chờ ở ngoài.\nVật chính: người gác và xe chở hoa qua cổng. Chỉ một điểm nhấn màu đỏ ở chiếc xe chở hoa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ebc38a354d"
+ },
+ "nodejs-9-2-xss-va-sanitize": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-9-2-xss-va-sanitize-f174be58e0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-9-2-xss-va-sanitize-f174be58e0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn gỗ có chiếc hộp quà bìa trơn mở nắp, bên trong giữa lớp giấy lót là một chiếc bẫy chuột bằng gỗ đang giương sẵn, một bàn tay dừng lại phía trên.",
+   "en": "A set mousetrap hidden in the paper lining of an open plain gift box, with a hand stopped above it."
+  },
+  "chuThich": {
+   "vi": "Món quà của người lạ trông vô hại cho tới khi mở ra. Ghi chú chứa script cũng vậy: lưu thì yên, hiện ra không escape là chạy ngay trong phiên của người xem.",
+   "en": "A stranger's gift looks harmless until you open it. A note containing a script is quiet in storage, and if shown without escaping it runs inside the viewer's own session."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn gỗ có chiếc hộp quà bìa trơn mở nắp, bên trong giữa lớp giấy lót là một chiếc bẫy chuột bằng gỗ đang giương sẵn, một bàn tay dừng lại phía trên.\nVật chính: chiếc bẫy chuột trong hộp quà. Chỉ một điểm nhấn màu đỏ ở dây ruy băng của hộp quà.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "cc2d956dcf"
+ },
+ "nodejs-9-3-dau-vao-doc-hai": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-9-3-dau-vao-doc-hai-9bd9b5b960.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-9-3-dau-vao-doc-hai-9bd9b5b960-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cửa nhận hàng của nhà kho có một thanh gỗ chắn ngang phía trên giới hạn chiều cao, một xe đẩy chất thùng cao quá mức đang bị thanh chắn giữ lại, một xe đẩy thấp khác đã vào trong.",
+   "en": "A warehouse entrance with a height bar stopping an overloaded cart while a lower cart is already inside."
+  },
+  "chuThich": {
+   "vi": "Thanh chắn dừng xe quá khổ ngay ở cửa, trước khi nó làm kẹt cả kho. Giới hạn thân request và độ dài từng trường cũng chặn đầu vào quá cỡ trước khi server phải xử lý.",
+   "en": "The bar stops an oversized cart at the door before it jams the whole warehouse. Limits on body size and field length also stop oversized input before the server has to process it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cửa nhận hàng của nhà kho có một thanh gỗ chắn ngang phía trên giới hạn chiều cao, một xe đẩy chất thùng cao quá mức đang bị thanh chắn giữ lại, một xe đẩy thấp khác đã vào trong.\nVật chính: thanh chắn chiều cao và chiếc xe chất quá cao. Chỉ một điểm nhấn màu đỏ ở thanh chắn ngang.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b42da0187f"
+ },
+ "nodejs-9-4-bi-mat-va-phu-thuoc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-9-4-bi-mat-va-phu-thuoc-80f478aa6d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/nodejs/nodejs-9-4-bi-mat-va-phu-thuoc-80f478aa6d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trước cửa nhà buổi sáng, tấm thảm chùi chân trơn bị lật lên một góc để lộ chiếc chìa khoá giấu bên dưới, bên cạnh là chậu cây.",
+   "en": "A plain doormat lifted at one corner to reveal a key hidden underneath, beside a potted plant."
+  },
+  "chuThich": {
+   "vi": "Ai cũng biết phải lật thảm lên tìm chìa. Bí mật để trong mã hay trong thông báo lỗi cũng dễ thấy như vậy, hãy đưa vào biến môi trường và chỉ trả cho client một mã request.",
+   "en": "Everyone knows to look under the mat. A secret in the code or in an error message is just as easy to find, so keep it in the environment and give clients only a request id."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trước cửa nhà buổi sáng, tấm thảm chùi chân trơn bị lật lên một góc để lộ chiếc chìa khoá giấu bên dưới, bên cạnh là chậu cây.\nVật chính: chiếc chìa khoá lộ ra dưới thảm. Chỉ một điểm nhấn màu đỏ ở sợi dây buộc trên chìa khoá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "084042232a"
+ }
+}

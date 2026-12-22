@@ -232,7 +232,7 @@ const NGUON = [
 ].join('\n');
 
 const THE = [
-  lienKet({ khoa: 'docker', bai: 'dk-4-1-dockerfile-dau-tien', title: 'Docker 4.1 — Dockerfile đầu tiên, và ngữ cảnh dựng', sub: 'Vì sao "COPY . ." gửi 599 MB cho Docker trước cả khi dựng.', cta: 'Mở bài →' }),
+  lienKet({ khoa: 'docker', bai: 'dk-4-1-dockerfile-dau-tien', title: 'Docker 4.1 — Dockerfile đầu tiên, và ngữ cảnh dựng', sub: 'Vì sao chép cả thư mục là gửi 599 MB cho Docker trước cả khi dựng.', cta: 'Mở bài →' }),
   lienKet({ khoa: 'docker', bai: 'dk-6-1-multi-stage', title: 'Docker 6.1 — Dựng nhiều tầng, cho tử tế', sub: 'Nền của bốn tầng deps / build / prod-deps / runtime.', cta: 'Mở bài →' }),
   lienKet({ khoa: 'docker', bai: 'dk-6-2-chon-anh-nen', title: 'Docker 6.2 — Chọn ảnh nền, và cái bẫy musl', sub: 'slim hay alpine: đo chứ đừng tin lời đồn.', cta: 'Mở bài →' }),
   lienKet({ khoa: 'docker', bai: 'dk-1-3-vong-doi', title: 'Docker 1.3 — Vòng đời container, và PID 1', sub: 'Vì sao npm start làm docker stop thoát mã 1.', cta: 'Mở bài →' }),

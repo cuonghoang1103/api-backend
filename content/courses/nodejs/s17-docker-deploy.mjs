@@ -430,7 +430,7 @@ docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/me/app:1.4.2 -
 <ul><li>Layer order decides cache reuse: install dependencies before copying source.</li><li>A changed layer invalidates every layer after it, so order matters.</li><li>.dockerignore shrinks the build context dramatically.</li><li>Build for the target machine's architecture, not just your own.</li></ul>
 <a class="link-card lien-ket-cheo" href="/courses/docker/learn?lessonSlug=dk-5-2-thu-tu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Go deeper in Docker — lesson 5.2: ordering, the four-minute rebuild made six seconds</span><span class="lc-sub">Measured here: one edited line rebuilds in 4.36 s with COPY . . first and 0.47 s with package*.json first (9.3×); .dockerignore cuts the context from 66.16 MB to 465 B.</span></span>
+  <span class="lc-body"><span class="lc-title">Go deeper in Docker — lesson 5.2: ordering, the four-minute rebuild made six seconds</span><span class="lc-sub">Measured here: one edited line rebuilds in 4.36 s when the whole folder is copied first and in 0.47 s when package*.json goes first (9.3×); .dockerignore cuts the context from 66.16 MB to 465 B.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -554,7 +554,7 @@ docker buildx build --platform linux/amd64,linux/arm64 -t ghcr.io/me/app:1.4.2 -
 <ul><li>Thứ tự tầng quyết định tái dùng cache: cài phụ thuộc trước khi chép source.</li><li>Một tầng đổi vô hiệu mọi tầng sau nó, nên thứ tự quan trọng.</li><li>.dockerignore thu nhỏ build context rất nhiều.</li><li>Build cho kiến trúc của máy đích, không chỉ máy của bạn.</li></ul>
 <a class="link-card lien-ket-cheo" href="/courses/docker/learn?lessonSlug=dk-5-2-thu-tu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Học sâu hơn ở Docker — bài 5.2: thứ tự, bốn phút build lại thành sáu giây</span><span class="lc-sub">Đo ở đây: sửa một dòng, build lại 4,36 s khi COPY . . đứng trước và 0,47 s khi chép package*.json trước (9,3×); .dockerignore cắt context từ 66,16 MB xuống 465 B.</span></span>
+  <span class="lc-body"><span class="lc-title">Học sâu hơn ở Docker — bài 5.2: thứ tự, bốn phút build lại thành sáu giây</span><span class="lc-sub">Đo ở đây: sửa một dòng, build lại 4,36 s khi chép cả thư mục trước và 0,47 s khi chép package*.json trước (9,3×); .dockerignore cắt context từ 66,16 MB xuống 465 B.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>

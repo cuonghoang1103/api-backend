@@ -220,6 +220,7 @@ node_modules
 .git
 .env
 .env.*
+.next
 dist
 build
 coverage
@@ -483,6 +484,7 @@ node_modules
 .git
 .env
 .env.*
+.next
 dist
 build
 coverage

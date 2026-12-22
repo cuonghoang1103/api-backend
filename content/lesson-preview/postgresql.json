@@ -2895,7 +2895,7 @@
       "hoi": "Vì sao một câu INSERT sáu dòng nhanh hơn sáu câu?",
       "dapAn": [
        "Vì PostgreSQL bỏ qua mọi ràng buộc",
-       "Vì ít chữ hơn",
+       "PostgreSQL chèn sáu dòng đó song song",
        "Một chuyến đi về và một giao dịch"
       ],
       "dung": 2,
@@ -3044,7 +3044,7 @@
       "hoi": "Why is one six-row INSERT faster than six?",
       "dapAn": [
        "PostgreSQL skips all the constraints",
-       "Fewer characters",
+       "PostgreSQL inserts the six rows in parallel",
        "One round trip and one transaction"
       ],
       "dung": 2,
@@ -7412,7 +7412,7 @@
      {
       "hoi": "Vì sao OFFSET lớn thì chậm?",
       "dapAn": [
-       "Vì mạng chậm",
+       "Các dòng bị bỏ qua cũng gửi qua mạng",
        "Vì phải đọc rồi vứt hết các dòng trước đó",
        "Vì PostgreSQL phải sắp xếp lại bảng hai lần"
       ],
@@ -7623,7 +7623,7 @@
      {
       "hoi": "Why is a large OFFSET slow?",
       "dapAn": [
-       "The network",
+       "The skipped rows are sent over the network too",
        "Every earlier row is read and thrown away",
        "PostgreSQL has to sort the whole table twice"
       ],
@@ -8572,8 +8572,8 @@
      {
       "hoi": "Con số trong báo cáo to bất thường. Kiểm gì trước?",
       "dapAn": [
-       "Công thức SUM",
        "Kiểu dữ liệu của cột đang cộng, vì có thể bị tràn số",
+       "Múi giờ của máy chủ",
        "Số dòng sau khi JOIN, bỏ hết hàm tổng hợp ra"
       ],
       "dung": 2,
@@ -8767,8 +8767,8 @@
      {
       "hoi": "A number in a report is far too big. What do you check first?",
       "dapAn": [
-       "The SUM",
        "The data type of the column you add up, since it may have overflowed",
+       "The server's time zone",
        "The row count after the JOIN, with every aggregate removed"
       ],
       "dung": 2,
@@ -10410,7 +10410,7 @@
      {
       "hoi": "Dạng nào có thể chạy lại cho từng dòng bên ngoài?",
       "dapAn": [
-       "Trong FROM, vì phải ghép với từng dòng",
+       "Trong FROM, không có LATERAL đi kèm",
        "Trong SELECT, có nhắc tới dòng ngoài",
        "Không dạng nào"
       ],
@@ -10532,7 +10532,7 @@
      {
       "hoi": "Which kind may run again for every outer row?",
       "dapAn": [
-       "In FROM, since it has to join with each row",
+       "In FROM, without LATERAL in front of it",
        "In SELECT, when it refers to the outer row",
        "None"
       ],
@@ -11959,7 +11959,7 @@
      {
       "hoi": "Đoán 5 dòng, thật ra 500.000. Làm gì trước?",
       "dapAn": [
-       "Thêm RAM",
+       "Thêm RAM cho máy chủ",
        "Chạy `ANALYZE` để cập nhật thống kê",
        "Viết lại truy vấn cho bớt dòng ước lượng"
       ],
@@ -12072,7 +12072,7 @@
      {
       "hoi": "It expected 5 rows and got 500,000. What first?",
       "dapAn": [
-       "Add RAM",
+       "Add RAM to the server",
        "Run `ANALYZE` to refresh the statistics",
        "Rewrite the query so that it guesses fewer rows"
       ],
@@ -12533,7 +12533,7 @@
       "hoi": "Dùng nó cho việc gì ngoài sơ đồ tổ chức?",
       "dapAn": [
        "Bình luận trả lời lồng nhau, danh mục con",
-       "Sắp xếp",
+       "Sắp xếp danh sách theo tên",
        "Tính tổng doanh thu của cửa hàng theo từng tháng"
       ],
       "dung": 0,
@@ -12681,7 +12681,7 @@
       "hoi": "What else is it good for besides org charts?",
       "dapAn": [
        "Nested replies and sub-categories",
-       "Sorting",
+       "Sorting a list by name",
        "Adding up the revenue for every month"
       ],
       "dung": 0,
@@ -12844,9 +12844,9 @@
      {
       "hoi": "Đồng hạng mà thứ tự cứ đổi mỗi lần chạy. Sửa sao?",
       "dapAn": [
-       "Chạy lại",
+       "Dùng DISTINCT để bỏ các hạng trùng nhau",
        "Thêm một cột không trùng vào ORDER BY",
-       "Dùng DISTINCT để bỏ các hạng trùng nhau"
+       "Chạy lại truy vấn"
       ],
       "dung": 1,
       "vi": "Thường là id."
@@ -13005,9 +13005,9 @@
      {
       "hoi": "Tied rows change order on every run. How do you fix it?",
       "dapAn": [
-       "Run it again",
+       "Use DISTINCT to drop equal ranks",
        "Add a unique column to ORDER BY",
-       "Use DISTINCT to drop equal ranks"
+       "Run the query again"
       ],
       "dung": 1,
       "vi": "Usually the id."
@@ -13463,7 +13463,7 @@
      {
       "hoi": "Bọc cột ngày trong một hàm rồi so sánh thì vấn đề là gì?",
       "dapAn": [
-       "Kết quả có thể sai lệch một ngày",
+       "PostgreSQL báo lỗi cú pháp ngay",
        "Index trên cột đó không dùng được",
        "Không có"
       ],
@@ -13633,7 +13633,7 @@
      {
       "hoi": "What goes wrong when you wrap a date column in a function and compare?",
       "dapAn": [
-       "The result may be off by one whole day or so",
+       "PostgreSQL reports a syntax error at once",
        "The index on that column cannot be used",
        "Nothing"
       ],
@@ -17780,8 +17780,8 @@
      {
       "hoi": "`VACUUM FULL` trên bảng đang phục vụ khách thì sao?",
       "dapAn": [
+       "Bảng bị xoá rồi nạp lại từ bản sao lưu",
        "Chỉ chậm hơn một chút, khách vẫn đọc được",
-       "Dữ liệu bị mất",
        "Bảng bị khoá hẳn tới khi xong"
       ],
       "dung": 2,
@@ -17917,8 +17917,8 @@
      {
       "hoi": "`VACUUM FULL` on a live table: what happens?",
       "dapAn": [
+       "The table is dropped and restored from a backup",
        "A little slower, but customers can still read",
-       "Data is lost",
        "The table is locked until it finishes"
       ],
       "dung": 2,
@@ -18907,7 +18907,7 @@
       "dapAn": [
        "Nên, để mọi nơi hiện cùng một tên",
        "Không, hoá đơn ghi tên lúc mua",
-       "Tuỳ màu"
+       "Tuỳ"
       ],
       "dung": 1,
       "vi": "Bản chép có chủ ý thì không phải là dữ liệu cũ."

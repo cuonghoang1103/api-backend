@@ -817,8 +817,8 @@
       "hoi": "Dự án nào hợp với MongoDB hơn?",
       "dapAn": [
        "Danh mục sản phẩm mỗi loại một bộ thuộc tính",
-       "Sổ cái ngân hàng, nơi mọi dòng phải khớp nhau từng đồng",
-       "Lịch học nối sinh viên, lớp, phòng"
+       "Lịch học nối sinh viên, lớp, phòng, giảng viên",
+       "Sổ cái ngân hàng, nơi mọi dòng phải khớp nhau từng đồng"
       ],
       "dung": 0,
       "vi": "Mỗi sản phẩm được đọc trọn một khối, và hình dạng khác nhau là chuyện thường."
@@ -1014,8 +1014,8 @@
       "hoi": "Which project suits MongoDB better?",
       "dapAn": [
        "A product catalogue where every category has its own attributes",
-       "A bank ledger where every row must balance to the last coin of all",
-       "A timetable linking students, classes and rooms"
+       "A timetable linking students, classes, rooms and lecturers",
+       "A bank ledger where every row must balance to the last coin of all"
       ],
       "dung": 0,
       "vi": "Each product is read as one block, and different shapes are normal."
@@ -3455,7 +3455,7 @@
        "Mỗi dòng một `_id` tất định, `ordered: false`, coi E11000 là \"đã có\""
       ],
       "dung": 2,
-      "vi": "Chạy lại bao nhiêu lần cũng ra cùng một kết quả."
+      "vi": "Chạy lại bao nhiêu lần cũng ra cùng một kết quả, và không lúc nào collection bị trống."
      },
      {
       "hoi": "Index unique trên email có chặn `An@Example.com` khi đã có `an@example.com` không?",
@@ -3678,7 +3678,7 @@
        "A deterministic `_id` per row, `ordered: false`, and treat E11000 as \"already there\""
       ],
       "dung": 2,
-      "vi": "However often it runs, the result is the same."
+      "vi": "However often it runs the result is the same, and the collection is never empty in between."
      },
      {
       "hoi": "Does a unique index stop `An@Example.com` when `an@example.com` exists?",
@@ -5990,9 +5990,9 @@
      {
       "hoi": "Email khách hay đổi. Nhúng vào mọi đơn hàng thì sao?",
       "dapAn": [
-       "MongoDB tự cập nhật mọi bản sao nên không có vấn đề gì",
+       "Tốt, đọc nhanh và không mất gì",
        "Mỗi lần đổi phải sửa hàng loạt đơn, và có thể sót",
-       "Tốt, đọc nhanh"
+       "MongoDB tự cập nhật mọi bản sao nên không có vấn đề gì"
       ],
       "dung": 1,
       "vi": "Thứ hay đổi mà phải luôn đúng thì tham chiếu."
@@ -6182,9 +6182,9 @@
      {
       "hoi": "A customer's email changes often. What if you embed it in every order?",
       "dapAn": [
-       "MongoDB updates every copy by itself, so nothing at all",
+       "Good: reads are fast and it costs nothing",
        "Each change rewrites many orders and may miss some",
-       "Good, reads are fast"
+       "MongoDB updates every copy by itself, so nothing at all"
       ],
       "dung": 1,
       "vi": "If it changes and must stay correct, reference it."
@@ -6785,7 +6785,7 @@
       "hoi": "Mỗi khách hàng một collection thì sao?",
       "dapAn": [
        "Hàng nghìn tệp mở, máy chủ có thể sập",
-       "Gọn gàng",
+       "MongoDB chỉ cho tạo một trăm collection",
        "Nhanh hơn, vì mỗi truy vấn chỉ đọc một tệp nhỏ"
       ],
       "dung": 0,
@@ -6972,7 +6972,7 @@
       "hoi": "What about one collection per customer?",
       "dapAn": [
        "Thousands of open files, and the server may crash",
-       "It is tidy",
+       "MongoDB allows only a hundred collections",
        "It is faster, because each query reads one small file"
       ],
       "dung": 0,
@@ -7368,7 +7368,7 @@
       "dapAn": [
        "Random",
        "Over half the orders are DELIVERED, so the status index does not help",
-       "The status index only covers values from the first half of the alphabet"
+       "DELIVERED comes early in the alphabet, so MongoDB reads the index differently"
       ],
       "dung": 1,
       "vi": "An index helps only when it rules out most of the data."
@@ -8578,7 +8578,7 @@
      {
       "hoi": "Quy tắc này có luôn đúng không?",
       "dapAn": [
-       "Luôn đúng, vì thứ tự cột trong index không ảnh hưởng tới kết quả",
+       "Luôn đúng, vì đổi thứ tự cột cũng không đổi cách index hoạt động",
        "Không bao giờ đúng",
        "Không, khi khoảng chỉ còn vài đơn thì để khoảng trước lại tốt hơn"
       ],

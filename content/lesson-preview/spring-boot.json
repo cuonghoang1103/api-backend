@@ -1383,7 +1383,7 @@
       "dapAn": [
        "Vì kẻ gian thêm trường admin là được cấp quyền",
        "Vì Jackson không đọc được JSON vào lớp có `@Entity`",
-       "Vì chậm"
+       "Entity không có constructor rỗng"
       ],
       "dung": 0,
       "vi": "Dùng một record chỉ có đúng những trường cho phép gửi lên."
@@ -1550,7 +1550,7 @@
       "dapAn": [
        "Someone adds an admin field and gets the role",
        "Jackson cannot read JSON into an `@Entity` class",
-       "It is slow"
+       "Entities have no empty constructor"
       ],
       "dung": 0,
       "vi": "Use a record holding only the fields clients may send."
@@ -2235,7 +2235,7 @@
      {
       "hoi": "Why does `Runnable r = () -> count++;` not compile?",
       "dapAn": [
-       "A `Runnable` may not touch any outside variable at all",
+       "A `Runnable` may not call any other method at all",
        "No return type",
        "A local variable used in a lambda must not change"
       ],
@@ -3066,10 +3066,10 @@
     },
     "cauHoi3": [
      {
-      "hoi": "Viết xong pipeline mà không thấy gì in ra. Vì sao?",
+      "hoi": "Danh sách có năm phần tử, viết xong pipeline mà không thấy gì in ra. Vì sao?",
       "dapAn": [
        "Lỗi in",
-       "Danh sách ban đầu rỗng nên không có gì để in ra",
+       "Stream chỉ in khi chạy trên hàm `main` chứ không phải ở chỗ khác",
        "Thiếu thao tác kết thúc như toList hay count"
       ],
       "dung": 2,
@@ -3226,10 +3226,10 @@
     },
     "cauHoi3": [
      {
-      "hoi": "You wrote a pipeline and nothing is printed. Why?",
+      "hoi": "The list has five elements, you wrote a pipeline, and nothing is printed. Why?",
       "dapAn": [
        "Printing failed",
-       "The source list was empty, so there was nothing to print",
+       "A stream only prints when the program runs inside main",
        "There is no terminal operation such as toList or count"
       ],
       "dung": 2,
@@ -3721,7 +3721,7 @@
       "dapAn": [
        "Quên tắt executor, luồng của nó vẫn chờ việc",
        "Vì `main` phải gọi `System.exit` thì mới thoát",
-       "Vòng lặp vô hạn"
+       "Còn chữ chưa in hết ra màn hình"
       ],
       "dung": 0,
       "vi": "Dùng try-with-resources hoặc gọi `shutdown()`."
@@ -3884,7 +3884,7 @@
       "dapAn": [
        "The executor was never shut down and its threads wait for work",
        "Every Java program has to call System.exit at the end to stop",
-       "An infinite loop"
+       "Some output is still waiting to be printed"
       ],
       "dung": 0,
       "vi": "Use try-with-resources, or call `shutdown()`."
@@ -5463,7 +5463,7 @@
       "dapAn": [
        "Trường để final được, test không cần Spring, thiếu là biết ngay",
        "Vì constructor chạy nhanh hơn việc gán trường, và Spring bắt buộc vậy",
-       "Vì ngắn hơn"
+       "Chỉ cách này mới tiêm được nhiều phụ thuộc"
       ],
       "dung": 0,
       "vi": "Constructor dài quá cũng là tín hiệu: lớp này ôm quá nhiều việc."
@@ -5629,7 +5629,7 @@
       "dapAn": [
        "Fields can be final, tests need no Spring, and anything missing shows at once",
        "A constructor runs faster than setting a field, and Spring requires it anyway",
-       "It is shorter"
+       "Only this way can inject several dependencies"
       ],
       "dung": 0,
       "vi": "A constructor that is too long is a signal too: the class does too much."
@@ -5776,8 +5776,8 @@
       "hoi": "`@Repository` có gì hơn `@Component`?",
       "dapAn": [
        "Lỗi cơ sở dữ liệu được đổi sang lỗi chung của Spring",
-       "Nó tự sinh ra câu SQL từ tên của các hàm trong lớp đó",
-       "Không có gì"
+       "Nó mở giao dịch cho mọi hàm",
+       "Nó tự sinh ra câu SQL từ tên của các hàm trong lớp đó"
       ],
       "dung": 0,
       "vi": "Đổi loại cơ sở dữ liệu thì phần bắt lỗi không phải sửa."
@@ -5921,8 +5921,8 @@
       "hoi": "What does `@Repository` add to `@Component`?",
       "dapAn": [
        "Database errors are translated into Spring's own",
-       "It writes the SQL for you from the names of the methods",
-       "Nothing"
+       "It opens a transaction for every method",
+       "It writes the SQL for you from the names of the methods"
       ],
       "dung": 0,
       "vi": "Change databases and your error handling stays the same."
@@ -9345,8 +9345,8 @@
      {
       "hoi": "Lỗi không lường trước thì trả gì cho người gọi?",
       "dapAn": [
+       "500 kèm cả stack trace",
        "200 kèm một trường error mô tả chi tiết lỗi",
-       "Cả stack trace",
        "500, một câu chung và một mã để tra"
       ],
       "dung": 2,
@@ -9489,8 +9489,8 @@
      {
       "hoi": "What do you return for an unexpected error?",
       "dapAn": [
+       "500 with the full stack trace",
        "200 with an error field that describes every detail of it",
-       "The stack trace",
        "500, a general sentence and an id to look up"
       ],
       "dung": 2,
@@ -10972,9 +10972,9 @@
      {
       "hoi": "Tắt open-in-view xong gặp `LazyInitializationException`. Sửa ở đâu?",
       "dapAn": [
-       "Bật lại open-in-view",
+       "Đổi hết quan hệ sang EAGER để luôn có sẵn dữ liệu",
        "Lấy đủ dữ liệu trong service, trả về DTO",
-       "Đổi hết quan hệ sang EAGER để luôn có sẵn dữ liệu"
+       "Tăng cỡ kho kết nối"
       ],
       "dung": 1,
       "vi": "Lỗi đó chỉ đúng chỗ truy vấn còn thiếu."
@@ -11101,9 +11101,9 @@
      {
       "hoi": "You turn off open-in-view and get `LazyInitializationException`. Where is the fix?",
       "dapAn": [
-       "Turn open-in-view back on",
+       "Make every relation EAGER so that the data is always there",
        "Load what you need in the service and return a DTO",
-       "Make every relation EAGER so that the data is always there"
+       "Make the connection pool bigger"
       ],
       "dung": 1,
       "vi": "That error points at the query you forgot."
@@ -11265,7 +11265,7 @@
       "vi": "Kho kết nối nhỏ có thể tự khoá."
      },
      {
-      "hoi": "Cả lô chạy trong một giao dịch, mỗi món gọi một hàm có giao dịch của bean khác. Muốn bỏ qua món lỗi mà giữ các món còn lại?",
+      "hoi": "Cả lô chạy trong một giao dịch, mỗi món gọi một hàm có giao dịch của bean khác. Muốn bỏ qua món lỗi mà giữ các món còn lại? Món lỗi vi phạm ràng buộc của cơ sở dữ liệu.",
       "dapAn": [
        "Không làm được",
        "Chỉ cần try/catch quanh từng món trong vòng lặp",
@@ -11418,7 +11418,7 @@
       "vi": "A small pool can lock itself up."
      },
      {
-      "hoi": "A batch runs in one transaction and each item calls a transactional method on another bean. How do you skip a bad item and keep the rest?",
+      "hoi": "A batch runs in one transaction and each item calls a transactional method on another bean. How do you skip a bad item and keep the rest? The bad item breaks a database constraint.",
       "dapAn": [
        "Impossible",
        "Just put a try/catch around each item in the loop",

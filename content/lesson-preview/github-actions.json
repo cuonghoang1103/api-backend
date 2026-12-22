@@ -247,7 +247,7 @@
      {
       "hoi": "Vì sao đừng bật `true` cho việc công bố bản cài?",
       "dapAn": [
-       "Vì tốn tiền hơn",
+       "GitHub cấm huỷ lượt chạy có tải tệp",
        "Vì lượt bị huỷ vẫn bị tính tiền trọn một giờ chạy máy",
        "Vì lượt bị huỷ dừng giữa hai bước, để lại bản dở dang"
       ],
@@ -500,7 +500,7 @@
      {
       "hoi": "Why should you not use `true` when publishing an installer?",
       "dapAn": [
-       "It costs more",
+       "GitHub forbids cancelling a run that uploads files",
        "A cancelled run is still billed for one full hour of machine time on GitHub",
        "A cancelled run stops between two steps and leaves a half-finished release"
       ],

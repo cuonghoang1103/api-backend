@@ -190,8 +190,8 @@
       "hoi": "Cổng đã mở theo `ss -ltn`. Chuyển khách sang được chưa?",
       "dapAn": [
        "Chưa, phải `/health` trả 200",
-       "Được, cổng mở là app đã sẵn sàng",
-       "Chờ thêm một giây"
+       "Được, nhưng phải khởi động lại Nginx trước",
+       "Được, cổng mở là app đã sẵn sàng"
       ],
       "dung": 0,
       "vi": "App mở cổng nhưng còn lạnh vẫn trả 500."
@@ -199,7 +199,7 @@
      {
       "hoi": "Vì sao phải chờ một chút sau reload rồi mới dừng bản cũ?",
       "dapAn": [
-       "Cho chắc",
+       "Để trình duyệt của khách tải lại trang",
        "Nginx cần thời gian để ghi hết log xuống đĩa rồi mới dừng",
        "Worker Nginx cũ còn chuyển yêu cầu tới bản cũ"
       ],
@@ -406,8 +406,8 @@
       "hoi": "`ss -ltn` shows the port is open. Can you switch the traffic now?",
       "dapAn": [
        "No, wait until `/health` returns 200",
-       "Yes, an open port means the app is ready",
-       "Wait one more second"
+       "Yes, once Nginx has been restarted",
+       "Yes, an open port means the app is ready"
       ],
       "dung": 0,
       "vi": "An app with its port open can still be cold and answer 500."
@@ -415,7 +415,7 @@
      {
       "hoi": "Why wait a moment after the reload before stopping the old version?",
       "dapAn": [
-       "Just to be safe",
+       "So that the users' browsers reload the page",
        "Nginx needs that short time to flush all of its log files to disk",
        "Old Nginx workers are still sending requests to the old version"
       ],

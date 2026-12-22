@@ -126,7 +126,7 @@
       "dapAn": [
        "Bộ nhớ đệm của PostgreSQL",
        "Router Cache trong trình duyệt",
-       "Data Cache"
+       "Data Cache trên máy chủ"
       ],
       "dung": 1,
       "vi": "Đó là một lớp riêng ở phía trình duyệt."
@@ -266,7 +266,7 @@
       "dapAn": [
        "The buffer cache in PostgreSQL",
        "The Router Cache in the browser",
-       "Data Cache"
+       "The Data Cache on the server"
       ],
       "dung": 1,
       "vi": "That is a separate layer, on the browser side."

@@ -63,6 +63,7 @@ export function namTrong(cau, dong) {
   return true;
 }
 const soTrong = (s) => [...String(s).matchAll(/(?<![\p{L}\d.,])\d+(?:[.,]\d+)*/gu)].map((m) => m[0].replace(/[.,]$/, '')).filter((x) => Number(x) > 3 || /[.,]/.test(x));
+const THEO_CHO = /(?:cách|câu|phương án|đáp án|ý|lựa chọn) (?:thứ (?:nhất|hai|ba)|đầu tiên|cuối cùng|[ABC123](?![\p{L}\d]))|(?:hai|2) (?:cái|cách|phương án|đáp án) (?:đầu|sau|cuối)|\b(?:option|answer|choice) [ABC123]\b|\bthe (?:first|second|third|last) (?:option|answer|choice|one|is|are)\b|\bthe (?:first|last) two\b/iu;
 const chuMau = (m) => (typeof m === 'string' ? m : m.map((x) => x.t).join(''));
 
 /** Khoá kỹ thuật và mã nguồn: không phải chữ cho người đọc. */
@@ -129,6 +130,8 @@ export function kiemBai(d, html, ngon = null) {
     if (!(c.dung >= 0 && c.dung < c.dapAn.length) || c.dapAn.length < 2) loi.push(`câu hỏi ${i + 1}: đáp án đúng ngoài danh sách`);
     if (new Set(c.dapAn).size !== c.dapAn.length) loi.push(`câu hỏi ${i + 1}: hai phương án trùng nhau`);
     loiVan(`câu hỏi ${i + 1}`, `${c.hoi} ${c.dapAn[c.dung]} ${c.vi}`);
+    // Phương án bị xáo chỗ (xep-dap-an.mjs), nên lời giải không được gọi theo thứ tự.
+    const theoCho = String(c.vi).match(THEO_CHO); if (theoCho) loi.push(`câu hỏi ${i + 1}: lời giải gọi phương án theo chỗ đứng ("${theoCho[0]}"), hãy nêu tên nó`);
   }
   for (const n of d.nguon ?? []) if (!html.includes(n.url.replace(/&/g, '&amp;')) && !html.includes(n.url)) loi.push(`nguồn không có trong bài: ${n.url}`);
   // Tiêu đề và nhãn hiện ra là chữ trơn: dấu ngược sẽ lòi nguyên hình.

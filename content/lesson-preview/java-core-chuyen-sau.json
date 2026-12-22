@@ -2812,8 +2812,8 @@
       "hoi": "Vì sao yêu cầu đầu tiên sau khi deploy thường chậm?",
       "dapAn": [
        "Mã chưa được biên dịch, mọi thứ nóng lại từ đầu",
-       "Vì trình duyệt phải tải lại toàn bộ trang từ đầu",
-       "Mạng chậm"
+       "Heap còn trống nên GC chạy nhiều hơn",
+       "Vì trình duyệt phải tải lại toàn bộ trang từ đầu"
       ],
       "dung": 0,
       "vi": "Mã máy chỉ nằm trong RAM, tắt JVM là mất. Hãy làm nóng trước khi nhận tải."
@@ -2988,8 +2988,8 @@
       "hoi": "Why is the first request after a deploy often slow?",
       "dapAn": [
        "Nothing is compiled yet, so it all warms up again",
-       "The browser has to download the whole page once again",
-       "A slow network"
+       "An empty heap makes the GC run more often",
+       "The browser has to download the whole page once again"
       ],
       "dung": 0,
       "vi": "Compiled code lives in RAM and dies with the JVM. Warm up before taking traffic."
@@ -3231,7 +3231,7 @@
        "Ép kết quả sang `long`"
       ],
       "dung": 0,
-      "vi": "Cách thứ ba vẫn sai: phép cộng đã tràn trước khi ép kiểu."
+      "vi": "Ép sang long vẫn sai: phép cộng đã tràn trước khi ép kiểu."
      }
     ]
    },
@@ -3447,7 +3447,7 @@
        "Cast the result to `long`"
       ],
       "dung": 0,
-      "vi": "The third is still wrong: the sum overflows before the cast."
+      "vi": "Casting is still wrong: the sum overflows before the cast."
      }
     ]
    }
@@ -7185,10 +7185,10 @@
     },
     "cauHoi3": [
      {
-      "hoi": "`peek` rồi `count()` mà không thấy in gì. Vì sao?",
+      "hoi": "Danh sách có năm phần tử, `peek` rồi `count()` mà không thấy in gì. Vì sao?",
       "dapAn": [
        "Vì `peek` chỉ in khi stream chạy song song trên nhiều luồng",
-       "Danh sách rỗng",
+       "Thiếu `System.out.flush()`",
        "Đã biết sẵn số phần tử nên không cần đi qua chúng"
       ],
       "dung": 2,
@@ -7317,10 +7317,10 @@
     },
     "cauHoi3": [
      {
-      "hoi": "`peek` followed by `count()` prints nothing. Why?",
+      "hoi": "The list has five elements, and `peek` followed by `count()` prints nothing. Why?",
       "dapAn": [
        "Because `peek` only prints when the stream is running in parallel",
-       "The list is empty",
+       "A missing `System.out.flush()`",
        "The size is already known, so the elements are never visited"
       ],
       "dung": 2,
@@ -9176,10 +9176,10 @@
       "dapAn": [
        "Chiếm chỗ của bể chung, nơi khác chậm theo",
        "Không chạy",
-       "Mỗi lời gọi tự có một luồng mới của riêng nó"
+       "Việc đó chạy ngay trên luồng đang gọi nó"
       ],
       "dung": 0,
-      "vi": "Luôn đưa một executor riêng cho việc ngồi chờ."
+      "vi": "Luôn đưa một executor riêng cho việc ngồi chờ. Máy chỉ có 1–2 CPU thì Java 21 tạo luồng mới cho từng lời gọi, cũng không có giới hạn."
      }
     ]
    },
@@ -9318,10 +9318,10 @@
       "dapAn": [
        "It occupies the shared pool and slows everything else",
        "It does not run",
-       "Every single call gets a brand new thread all of its own"
+       "The work runs right there on the thread that called it"
       ],
       "dung": 0,
-      "vi": "Always pass your own executor for work that waits."
+      "vi": "Always pass your own executor for work that waits. With only 1–2 CPUs Java 21 starts a new thread per call instead, with no limit either."
      }
     ]
    }
@@ -11083,7 +11083,7 @@
       "hoi": "Việc cha gửi việc con vào cùng một bể rồi ngồi chờ. Rủi ro?",
       "dapAn": [
        "Bể tự tạo thêm luồng nên không có rủi ro gì",
-       "Chỉ chậm hơn một chút",
+       "Việc con chạy xong trước khi việc cha bắt đầu",
        "Bể đầy việc cha thì không ai chạy việc con"
       ],
       "dung": 2,
@@ -11264,7 +11264,7 @@
       "hoi": "A parent job submits a child to the same pool and waits. The risk?",
       "dapAn": [
        "None, the pool simply adds more threads when needed",
-       "Only a little slower",
+       "The child finishes before the parent starts",
        "If parents fill the pool, nobody runs the children"
       ],
       "dung": 2,
@@ -13245,7 +13245,7 @@
          ]
         },
         {
-         "ten": "Nhà máy",
+         "ten": "Static factory",
          "mau": [
           {
            "v": "",
@@ -13393,7 +13393,7 @@
          ]
         },
         {
-         "ten": "Factory method",
+         "ten": "Static factory",
          "mau": [
           {
            "v": "",

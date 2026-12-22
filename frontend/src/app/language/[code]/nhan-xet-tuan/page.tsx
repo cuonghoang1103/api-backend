@@ -316,12 +316,14 @@ export default function NhanXetTuanPage() {
         ) : (
           <div className={s.layout} style={{ marginTop: 20 }}>
             <aside className={s.side} aria-label="Các tuần">
-              {ds?.ds.map((w) => (
-                <button key={w.tuan} type="button" className={`${s.week} ${chon === w.tuan ? s.weekOn : ''}`} onClick={() => void mo(w.tuan)}>
-                  {ddmm(w.tuNgay)} – {ddmm(w.denNgay)}{w.dangDo ? ' · dở' : ''}
-                  <div className={s.weekMeta}>{w.trong ? 'Chưa có hoạt động' : `${w.ngayHoc}/${w.soNgayTinh} ngày · ${w.phut}′ · ${w.baiXong} bài`}</div>
-                </button>
-              ))}
+              <div className={s.dsTuan}>
+                {ds?.ds.map((w) => (
+                  <button key={w.tuan} type="button" className={`${s.week} ${chon === w.tuan ? s.weekOn : ''}`} onClick={() => void mo(w.tuan)}>
+                    {ddmm(w.tuNgay)} – {ddmm(w.denNgay)}{w.dangDo ? ' · dở' : ''}
+                    <div className={s.weekMeta}>{w.trong ? 'Chưa có hoạt động' : `${w.ngayHoc}/${w.soNgayTinh} ngày · ${w.phut}′ · ${w.baiXong} bài`}</div>
+                  </button>
+                ))}
+              </div>
               {ds && !coTuanNay && (
                 <button type="button" className={s.btn} disabled={dangTao} onClick={() => void tao(ds.tuanHienTai)}>
                   + Tuần đang học (tới hôm nay)

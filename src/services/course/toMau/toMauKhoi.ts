@@ -58,6 +58,7 @@ async function layBo(ngon: string): Promise<Bo | null> {
   boHua ??= import('shiki').then((m) => m.createHighlighter({ themes: [GIAO_DIEN], langs: [] }) as Promise<Bo>);
   try {
     const bo = await boHua;
+    boSan = bo;
     if (!daNap.has(ngon)) { await bo.loadLanguage(ngon as BundledLanguage); daNap.add(ngon); }
     return bo;
   } catch (e) {
@@ -68,12 +69,26 @@ async function layBo(ngon: string): Promise<Bo | null> {
   }
 }
 
+/** Nạp sẵn ngôn ngữ để `toMauKhoiNgay` dùng được. */
+export async function napNgon(ds: Iterable<string>): Promise<void> {
+  for (const ma of ds) { const n = tenShiki(ma); if (n) await layBo(n); }
+}
+let boSan: Bo | null = null;
+
 /** Tô một khối. Trả null khi không tô được hoặc chữ ghép lại không khớp từng ký tự (thà không màu). */
 export async function toMauKhoi(chu: string, ma: string, bietLenh?: ReadonlySet<string>): Promise<Manh[] | null> {
   const ngon = tenShiki(ma);
   if (!ngon || chu.length > 60_000) return null;
   const bo = await layBo(ngon);
-  if (!bo) return null;
+  return bo ? toVoi(bo, chu, ngon, bietLenh) : null;
+}
+/** Như trên nhưng không chờ: chỉ dùng được ngôn ngữ đã nạp (`napNgon`). */
+export function toMauKhoiNgay(chu: string, ma: string, bietLenh?: ReadonlySet<string>): Manh[] | null {
+  const ngon = tenShiki(ma);
+  return ngon && boSan && daNap.has(ngon) && chu.length <= 60_000 ? toVoi(boSan, chu, ngon, bietLenh) : null;
+}
+
+function toVoi(bo: Bo, chu: string, ngon: string, bietLenh?: ReadonlySet<string>): Manh[] | null {
   const dong = bo.codeToTokensBase(chu, { lang: ngon as BundledLanguage, theme: 'mau-nghia' as BundledTheme, tokenizeMaxLineLength: 2000 });
   const ra: Manh[] = [];
   const them = (v: Mau, t: string) => { const c = ra[ra.length - 1]; if (c && c.v === v) c.t += t; else if (t) ra.push({ v, t }); };

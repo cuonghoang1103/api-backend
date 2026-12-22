@@ -2,7 +2,7 @@
  * Tô màu lệnh, log, mã trong THÂN BÀI HỌC ở máy chủ (mục 4b, 22/12/2026) — `GET /courses/:id/lessons/:id?mau=1`.
  *
  * ⛔ Không bao giờ ghi kết quả vào CSDL: đây là lớp trình bày. Bất biến (test soi cả kho bài): gỡ các thẻ
- * `<span class="mau-…">`, lớp `mau-xong`/`mau-log` và dòng chú giải ra thì được đúng nội dung gốc từng ký tự.
+ * `<span class="mau-…">`, lớp `mau-xong`/`vo-…` và dòng chú giải ra thì được đúng nội dung gốc từng ký tự.
  * Đụng vào ba chỗ: `<code>` trong câu, `<pre><code class="language-…">`, `<div class="out">` (phiên terminal). Chữ thường,
  * bảng, slide, sơ đồ mermaid, phòng lab, thẻ liên kết giữ nguyên.
  * Kết quả nhớ theo băm nội dung ⇒ bài không đổi thì chỉ tô một lần cho mọi người học.
@@ -11,10 +11,11 @@ import { createHash } from 'node:crypto';
 import { logger } from '../../../utils/logger.js';
 import { LOP, loai, toMau, tuDau, type Manh, type Mau } from './toMauLenh.js';
 import { dauNhac, toMauDong } from './toMauDong.js';
-import { LA_SHELL, tenShiki, toMauKhoi } from './toMauKhoi.js';
+import { LA_SHELL, napNgon, tenShiki, toMauKhoi, toMauKhoiNgay } from './toMauKhoi.js';
+import { choNgat, nhacVo, VO, type TenVo } from './voLenh.js';
 
 /** Đổi luật tô thì tăng số này (khoá của bộ đệm). */
-export const PHIEN_BAN_TO_MAU = 1;
+export const PHIEN_BAN_TO_MAU = 2;
 
 const TEN_KY_TU: Record<string, string> = {
   lt: '<', gt: '>', amp: '&', quot: '"', apos: "'", nbsp: ' ', hellip: '…', rarr: '→', larr: '←', mdash: '—', ndash: '–', times: '×', middot: '·', ge: '≥', le: '≤',
@@ -50,22 +51,33 @@ function bocTach(ruot: string): BocTach {
 }
 
 /** Ghép màu vào ruột HTML gốc; thẻ có sẵn giữ nguyên chỗ (đóng lớp màu trước thẻ, mở lại sau). */
-function ghep(b: BocTach, manh: Manh[]): string | null {
+function ghep(b: BocTach, manh: Manh[], khoi: readonly { tu: number; den: number }[] = [], ngat: readonly number[] = []): string | null {
+  // Khung của một lệnh chỉ bọc được khi trong khoảng đó không có thẻ nào của bài (thẻ vắt chéo thì hỏng cây HTML).
+  const moO = new Set<number>(); const dongO = new Set<number>();
+  for (const x of khoi) if (!b.the.some((t) => t.o >= x.tu && t.o <= x.den)) { moO.add(x.tu); dongO.add(x.den); }
+  const ngatO = new Set(ngat);
   let ra = '';
   let k = 0;
   let nt = 0;
-  for (const { v, t } of manh) {
+  for (const { v, t, nhac } of manh) {
     const het = k + t.length;
-    const mo = v ? `<span class="${LOP[v]}">` : '';
+    const mo = v ? `<span class="${LOP[v]}${nhac ? ' mau-nhac' : ''}">` : '';
     let dangMo = false;
     while (k < het) {
       while (nt < b.the.length && b.the[nt]!.o === k) { if (dangMo) { ra += '</span>'; dangMo = false; } ra += b.the[nt]!.t; nt += 1; }
+      if (dongO.has(k) || moO.has(k) || ngatO.has(k)) {
+        if (dangMo) { ra += '</span>'; dangMo = false; }
+        if (dongO.has(k)) ra += '</span>';
+        if (moO.has(k)) ra += '<span class="mau-dl">';
+        if (ngatO.has(k)) ra += '<span class="mau-xuong"></span>';
+      }
       if (mo && !dangMo) { ra += mo; dangMo = true; }
       ra += b.goc[k]!;
       k += 1;
     }
     if (dangMo) ra += '</span>';
   }
+  if (dongO.has(k)) ra += '</span>';
   if (k !== b.goc.length) return null;
   while (nt < b.the.length) { ra += b.the[nt]!.t; nt += 1; }
   return ra;
@@ -123,6 +135,9 @@ function lenhCuaBai(html: string): Set<string> {
   for (const m of html.matchAll(/<code class="[^"]*language-(\w+)[^"]*"[^>]*>([\s\S]*?)<\/code>/g)) if (LA_SHELL.has(m[1]!)) tim(bocTach(m[2]!).chu, true);
   return ra;
 }
+
+/** Dòng có chữ đầu tiên của khối đã mang dấu nhắc ⇒ phiên gõ lệnh; dấu nhắc nằm giữa một tệp mã thì chỉ là chuỗi. */
+const laPhien = (chu: string) => { const d = chu.split('\n').find((x) => x.trim() && !/^\s*(?:#|\/\/|--)/.test(x)); return !!d && !!nhacVo(d); };
 
 const nhuong = () => new Promise<void>((r) => { setImmediate(r); });
 
@@ -185,18 +200,25 @@ export async function toMauHtml(html: string): Promise<string> {
     const b = bocTach(html.slice(ruotTu, ruotHet));
     let ds: Manh[] | null = null;
     let soLog = 0;
-    const phienShell = b.chu.split('\n').some((x) => dauNhac(x));
-    if (ten === 'pre' && tenShiki(ngonNgu) && !(LA_SHELL.has(ngonNgu) && phienShell)) {
+    // Khối mã có dấu nhắc của một vỏ lệnh (mongosh, psql…) là phiên gõ lệnh chứ không phải một tệp mã.
+    const vo = new Set<TenVo>();
+    for (const x of b.chu.split('\n')) { const n = nhacVo(x); if (n) vo.add(n.vo); }
+    let khoi: { tu: number; den: number }[] = [];
+    let ngat: number[] = [];
+    let voDau: TenVo | null = null;
+    if (ten === 'pre' && tenShiki(ngonNgu) && !(vo.size && (LA_SHELL.has(ngonNgu) || laPhien(b.chu)))) {
       ds = await toMauKhoi(b.chu, ngonNgu, biet).catch((e: Error) => { logger.warn('[toMau] khối tô hỏng', { ngonNgu, loi: e.message }); return null; });
+      if (LA_SHELL.has(ngonNgu)) { let o = 0; for (const x of b.chu.split('\n')) { ngat.push(...choNgat(x).map((y) => o + y)); o += x.length + 1; } }
     } else {
-      const kq = toMauDong(b.chu, biet);
+      await napNgon([...vo].map((x) => VO[x].ma ?? '').filter(Boolean));
+      const kq = toMauDong(b.chu, biet, (c, ma) => toMauKhoiNgay(c, ma, biet));
+      ({ khoi, ngat, vo: voDau } = kq);
       ds = kq.manh;
       soLog = kq.soLog;
     }
-    const moi = ds && khop(ds, b.chu) ? ghep(b, ds) : null;
+    const moi = ds && khop(ds, b.chu) ? ghep(b, ds, khoi, ngat) : null;
     ra.push(html.slice(cuoi, m.index));
-    if (ten === 'pre') theMo = themLop(theMo, 'mau-xong');
-    else theMo = themLop(theMo, 'mau-xong');
+    theMo = themLop(theMo, `mau-xong${voDau ? ` vo-${voDau}` : ''}`);
     ra.push(theMo, html.slice(moHet, ruotTu), moi ?? html.slice(ruotTu, ruotHet), html.slice(ruotHet, d.het));
     void moCode;
     cuoi = d.het;

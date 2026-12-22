@@ -287,7 +287,7 @@ min: 0, max: 31, avg: 4.18 (412 samples)</div>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Strings next to hashes and sets, driven from ioredis with memory measured.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Strings next to hashes and sets, driven from ioredis with memory measured.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -295,7 +295,7 @@ min: 0, max: 31, avg: 4.18 (412 samples)</div>
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Chuỗi đặt cạnh hash và set, điều khiển bằng ioredis và có đo bộ nhớ.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Chuỗi đặt cạnh hash và set, điều khiển bằng ioredis và có đo bộ nhớ.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>
@@ -903,7 +903,7 @@ export async function monthlyActive() {
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Bitmaps against the other structures, measured from Node — why the right type is worth so much RAM.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Bitmaps against the other structures, measured from Node — why the right type is worth so much RAM.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -911,7 +911,7 @@ export async function monthlyActive() {
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Bitmap so với các cấu trúc khác, đo từ Node — vì sao chọn đúng kiểu tiết kiệm nhiều RAM đến thế.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Bitmap so với các cấu trúc khác, đo từ Node — vì sao chọn đúng kiểu tiết kiệm nhiều RAM đến thế.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>
@@ -1184,7 +1184,7 @@ sitewide uniques today:    412884  (union of 1,284 page HLLs, 41ms)</div>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Memory-frugal counting measured from Node, alongside the exact structures it replaces.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Memory-frugal counting measured from Node, alongside the exact structures it replaces.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -1192,7 +1192,7 @@ sitewide uniques today:    412884  (union of 1,284 page HLLs, 41ms)</div>
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Đếm tiết kiệm bộ nhớ đo từ Node, đặt cạnh các cấu trúc chính xác mà nó thay thế.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Đếm tiết kiệm bộ nhớ đo từ Node, đặt cạnh các cấu trúc chính xác mà nó thay thế.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>

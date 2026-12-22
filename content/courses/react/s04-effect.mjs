@@ -1336,7 +1336,7 @@ ${SD.baCauVi}
       slug: 'rx-4-3-vong-lap',
       type: 'LESSON',
       isFreePreview: true,
-      description: 'Vòng lặp vô hạn đo trong Chromium thật (46.167 lượt render, 887 lỗi trong 3 giây), object và hàm tạo mới mỗi lần render làm effect chạy mãi (4 lần so với 1), useCallback đúng lúc, closure cũ trong setInterval ("Cũ: 1 giây" so với "Mới: 5 giây"), useEffectEvent của React 19.2, và để oxlint đếm dependency.',
+      description: 'Vòng lặp vô hạn đo trong Chromium thật (46.167 lượt render, 887 lỗi trong 3 giây), object và hàm tạo mới mỗi lần render làm effect chạy mãi (4 lần so với 1), useCallback đúng lúc, closure cũ trong setInterval ("Cũ: 1 giây" so với "Mới: 5 giây"), useEffectEvent (có từ React 19.2, khoá dùng 19.3), và để oxlint đếm dependency.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.3</span>

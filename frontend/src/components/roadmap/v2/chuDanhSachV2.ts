@@ -68,7 +68,7 @@ export const CHU_DANH_SACH_V2 = {
     hocTiep: 'Học tiếp',
     hocTiepAria: (ten: string) => `Học tiếp: ${ten}`,
     tienDoDangHoc: (xong: number, tong: number, pct: number) =>
-      `${dinhSo(xong, 'vi')}/${dinhSo(tong, 'vi')} bước · ${pct}%`,
+      `${dinhSo(xong, 'vi')}/${dinhSo(tong, 'vi')}\u00a0bước · ${pct}%`,
     tienDoThanhAria: (ten: string, pct: number) => `Tiến độ ${ten}: ${pct}%`,
 
     timKiemNhan: 'Tìm lộ trình',
@@ -85,12 +85,12 @@ export const CHU_DANH_SACH_V2 = {
 
     theMetaNgan: (chang: number, buoc: number, coBai: number) =>
       coBai > 0
-        ? `${dinhSo(chang, 'vi')} chặng · ${dinhSo(buoc, 'vi')} bước · ${dinhSo(coBai, 'vi')} có bài`
-        : `${dinhSo(chang, 'vi')} chặng · ${dinhSo(buoc, 'vi')} bước`,
+        ? `${dinhSo(chang, 'vi')} chặng · ${dinhSo(buoc, 'vi')}\u00a0bước · ${dinhSo(coBai, 'vi')} có bài`
+        : `${dinhSo(chang, 'vi')} chặng · ${dinhSo(buoc, 'vi')}\u00a0bước`,
     theMetaDayDu: (chang: number, buoc: number, coBai: number) =>
       coBai > 0
-        ? `${dinhSo(chang, 'vi')} chặng · ${dinhSo(buoc, 'vi')} bước · ${dinhSo(coBai, 'vi')} bước có bài học trên web`
-        : `${dinhSo(chang, 'vi')} chặng · ${dinhSo(buoc, 'vi')} bước`,
+        ? `${dinhSo(chang, 'vi')} chặng · ${dinhSo(buoc, 'vi')}\u00a0bước · ${dinhSo(coBai, 'vi')}\u00a0bước có bài học trên web`
+        : `${dinhSo(chang, 'vi')} chặng · ${dinhSo(buoc, 'vi')}\u00a0bước`,
     daXong: 'Đã xong',
     tienDoTheSr: (pct: number) => `Đã học ${pct}%`,
 
@@ -115,7 +115,7 @@ export const CHU_DANH_SACH_V2 = {
     hocTiep: 'Continue',
     hocTiepAria: (ten: string) => `Continue: ${ten}`,
     tienDoDangHoc: (xong: number, tong: number, pct: number) =>
-      `${dinhSo(xong, 'en')}/${dinhSo(tong, 'en')} ${tong === 1 ? 'step' : 'steps'} · ${pct}%`,
+      `${dinhSo(xong, 'en')}/${dinhSo(tong, 'en')}\u00a0${tong === 1 ? 'step' : 'steps'} · ${pct}%`,
     tienDoThanhAria: (ten: string, pct: number) => `${ten} progress: ${pct}%`,
 
     timKiemNhan: 'Search learning paths',
@@ -131,13 +131,13 @@ export const CHU_DANH_SACH_V2 = {
 
 
     theMetaNgan: (chang: number, buoc: number, coBai: number) => {
-      const goc = `${dinhSo(chang, 'en')} ${chang === 1 ? 'stage' : 'stages'} · ${dinhSo(buoc, 'en')} ${buoc === 1 ? 'step' : 'steps'}`;
+      const goc = `${dinhSo(chang, 'en')} ${chang === 1 ? 'stage' : 'stages'} · ${dinhSo(buoc, 'en')}\u00a0${buoc === 1 ? 'step' : 'steps'}`;
       return coBai > 0 ? `${goc} · ${dinhSo(coBai, 'en')} with lessons` : goc;
     },
     theMetaDayDu: (chang: number, buoc: number, coBai: number) => {
-      const goc = `${dinhSo(chang, 'en')} ${chang === 1 ? 'stage' : 'stages'} · ${dinhSo(buoc, 'en')} ${buoc === 1 ? 'step' : 'steps'}`;
+      const goc = `${dinhSo(chang, 'en')} ${chang === 1 ? 'stage' : 'stages'} · ${dinhSo(buoc, 'en')}\u00a0${buoc === 1 ? 'step' : 'steps'}`;
       return coBai > 0
-        ? `${goc} · ${dinhSo(coBai, 'en')} ${coBai === 1 ? 'step' : 'steps'} with on-site lessons`
+        ? `${goc} · ${dinhSo(coBai, 'en')}\u00a0${coBai === 1 ? 'step' : 'steps'} with on-site lessons`
         : goc;
     },
     daXong: 'Completed',

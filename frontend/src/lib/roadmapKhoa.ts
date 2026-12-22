@@ -215,6 +215,6 @@ export function thoiLuongChu(giay: number, lang: 'vi' | 'en' = 'vi'): string {
   const p = Math.round(giay / 60);
   if (p <= 0) return '';
   const h = Math.floor(p / 60); const m = p % 60;
-  if (lang === 'en') return h ? `${h}h${m ? ` ${m}m` : ''}` : `${m} min`;
-  return h ? `${h} giờ${m ? ` ${m} phút` : ''}` : `${m} phút`;
+  if (lang === 'en') return h ? `${h}h${m ? ` ${m}m` : ''}` : `${m}\u00a0min`;
+  return h ? `${h}\u00a0giờ${m ? ` ${m}\u00a0phút` : ''}` : `${m}\u00a0phút`;
 }

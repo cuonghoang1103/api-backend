@@ -41,14 +41,14 @@ export default function ToanCanh({ ds, loading, lang }: { ds: RoadmapListItemT[]
           return (
             <Link
               key={o.slug} href={`/roadmap/${o.slug}`} onMouseEnter={() => setXem(o.slug)} onFocus={() => setXem(o.slug)} onBlur={() => setXem(null)}
-              aria-label={[o.ten, `${o.tong} ${t.buoc(o.tong)}`, tt, o.truoc.length ? `${t.truoc}: ${ten(o.truoc)}` : '', o.sau.length ? `${t.sau}: ${ten(o.sau)}` : ''].filter(Boolean).join('. ')}
+              aria-label={[o.ten, `${o.tong}\u00a0${t.buoc(o.tong)}`, tt, o.truoc.length ? `${t.truoc}: ${ten(o.truoc)}` : '', o.sau.length ? `${t.sau}: ${ten(o.sau)}` : ''].filter(Boolean).join('. ')}
               title={o.ten} lang={nguCua(o.ten, lang)}
               className={cn(s.o, bia && s.coBia, o.trangThai === 'xong' && s.xong, o.trangThai === 'dang' && s.dang, o.slug === xem && s.xem, dangXem?.truoc.includes(o.slug) && s.truoc, dangXem?.sau.includes(o.slug) && s.sau)}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- ảnh thu nhỏ R2, tải lười */}
               {bia && <img src={bia.url800 || bia.url} alt="" width={38} height={38} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />}
               <strong>{o.ten}</strong>
-              <small>{o.trangThai === 'dang' ? `${o.xong}/${o.tong} ${t.buoc(o.tong)}` : o.trangThai === 'xong' ? t.xong : [`${o.tong} ${t.buoc(o.tong)}`, o.phut ? `${Math.round(o.phut / 60)} ${t.gio}` : ''].filter(Boolean).join(', ')}</small>
+              <small>{o.trangThai === 'dang' ? `${o.xong}/${o.tong}\u00a0${t.buoc(o.tong)}` : o.trangThai === 'xong' ? t.xong : [`${o.tong}\u00a0${t.buoc(o.tong)}`, o.phut ? `${Math.round(o.phut / 60)}\u00a0${t.gio}` : ''].filter(Boolean).join(', ')}</small>
               {o.trangThai === 'dang' && <i style={{ width: `${(100 * o.xong) / o.tong}%` }} />}
             </Link>
           );

@@ -6,6 +6,8 @@
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Check, X, ArrowRight } from 'lucide-react';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export type OptionState = 'idle' | 'correct' | 'wrong' | 'muted';
 
@@ -57,6 +59,7 @@ export function AnswerBar({
   onNext: () => void;
   reduced: boolean;
 }) {
+  const tx = useChu(CHU_CHU_CAI);
   const btnRef = useRef<HTMLButtonElement | null>(null);
   useEffect(() => {
     btnRef.current?.focus();
@@ -84,11 +87,10 @@ export function AnswerBar({
         </span>
         <div className="leading-tight">
           <p className={`text-sm font-semibold ${correct ? 'text-ao-dung' : 'text-ao-sai'}`}>
-            {correct ? 'Chính xác!' : 'Chưa đúng'}
+            {correct ? tx.chinhXac : tx.chuaDung}
           </p>
           {!correct && solution && (
-            <p className="text-sm text-text-secondary">
-              Đáp án: <span className="font-semibold text-text-primary">{solution}</span>
+            <p className="text-sm text-text-secondary">{tx.dapAn}{' '}<span className="font-semibold text-text-primary">{solution}</span>
             </p>
           )}
         </div>
@@ -98,9 +100,7 @@ export function AnswerBar({
         type="button"
         onClick={onNext}
         className="inline-flex items-center gap-1.5 rounded-xl bg-ao-nhan px-4 py-2 text-sm font-semibold text-ao-tren transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50"
-      >
-        Tiếp theo
-        <ArrowRight size={16} />
+      >{tx.tiepTheo}<ArrowRight size={16} />
       </button>
     </motion.div>
   );

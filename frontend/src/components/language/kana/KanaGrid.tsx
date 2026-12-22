@@ -16,6 +16,8 @@ import type { VocabLang } from '@/lib/notesTts';
 import type { AlphabetItem } from '@/types/language';
 import { getImageUrl } from '@/lib/utils';
 import { KanaStudyPanel } from './KanaStudyPanel';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export type KanaMode = 'gojuon' | 'yoon' | 'flat';
 
@@ -125,6 +127,7 @@ function KanaCell({
   showNote?: boolean;
   code?: string;
 }) {
+  const tx = useChu(CHU_CHU_CAI);
   const speakable = speakableOf(item, code);
   // The corner SpeakerButton owns the actual TTS/audio; the cell forwards to it.
   const wrapRef = useRef<HTMLSpanElement>(null);
@@ -171,7 +174,7 @@ function KanaCell({
           }
         }}
         title={item.note ?? undefined}
-        aria-label={`${item.character}${item.romanization ? ` (${item.romanization})` : ''} — nhấn để nghe, nhấn đúp để xem đầy đủ`}
+        aria-label={tx.chuNhanNghe(item.character, item.romanization ? ` (${item.romanization})` : '')}
         className={`card group relative flex cursor-pointer select-none flex-col items-center justify-center gap-1 rounded-xl transition hover:border-ao-nhan/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50 ${
           isLong ? 'min-h-[6rem] p-2' : 'aspect-square p-1'
         }`}
@@ -231,6 +234,7 @@ function KanaCellDetail({
   onClose: () => void;
   code?: string;
 }) {
+  const tx = useChu(CHU_CHU_CAI);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -265,7 +269,7 @@ function KanaCellDetail({
         <button
           type="button"
           onClick={onClose}
-          aria-label="Đóng"
+          aria-label={tx.dong}
           className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted transition hover:bg-[var(--bg-surface)] hover:text-text-primary"
         >
           <X size={18} />
@@ -330,12 +334,13 @@ export default function KanaGrid({
   /** Language code ('ja' | 'en' | 'zh' …) — drives per-cell TTS voice & text. */
   code?: string;
 }) {
+  const tx = useChu(CHU_CHU_CAI);
   const order = mode === 'yoon' ? YOON_ORDER : GOJUON_ORDER;
 
   const built = useMemo(() => (mode === 'flat' ? null : buildRows(items, order)), [items, order, mode]);
 
   if (items.length === 0) {
-    return <p className="py-8 text-center text-sm text-text-muted">Nhóm này chưa có chữ.</p>;
+    return <p className="py-8 text-center text-sm text-text-muted">{tx.nhomChuaCoChu}</p>;
   }
 
   // ── Flat: simple wrapped row (special marks っ / ー, IPA, pinyin …) ──

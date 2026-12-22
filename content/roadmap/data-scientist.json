@@ -1072,6 +1072,632 @@
    }
   ]
  },
+ "_chang": {
+  "Statistics": {
+   "tenNgan": "Thống kê"
+  },
+  "Exploratory Data Analysis": {
+   "tenNgan": "Khám phá dữ liệu"
+  },
+  "Machine Learning": {
+   "tenNgan": "Học máy"
+  },
+  "MLOps & Thực hành": {
+   "tenNgan": "MLOps & nghề"
+  }
+ },
+ "Statistics › Xác suất có điều kiện và Bayes": {
+  "body": "**Vì sao cần:** Xét nghiệm dương tính chưa chắc bệnh. Nhầm chỗ này thì đọc sai mọi mô hình phân loại.\n\n### Ý chính\n\n- Tỉ lệ nền quyết định nhiều hơn bạn nghĩ\n- P(A|B) khác P(B|A)\n- Dùng bảng 1.000 người cho dễ thấy\n\n### Lỗi hay gặp\n\n- Bỏ qua tỉ lệ nền\n\n### Làm ngay (60 phút)\n\nBệnh có tỉ lệ 1%, xét nghiệm đúng 95% cả hai chiều. Lập bảng 10.000 người rồi mô phỏng bằng Python.\n\n**Đạt khi:** Mô phỏng khớp tính tay, sai số dưới 1 điểm phần trăm.\n\n### Tự kiểm tra\n\n1. Làm xét nghiệm hai lần thì sao?\n2. Mô hình phát hiện gian lận giống chỗ nào?",
+  "lessons": [
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d2-5-dieu-kien-toan-phan",
+    "ten": "2.5 — Xác suất có điều kiện, quy tắc nhân và xác suất toàn phần",
+    "nguon": "Statistics and Probability · Chương 2",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d2-7-bayes-di-sau",
+    "ten": "2.7 — Định lý Bayes đi sâu: tỉ lệ nền, xét nghiệm và lọc thư rác",
+    "nguon": "Statistics and Probability · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "python",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tính và giải thích được xác suất có điều kiện."
+  }
+ },
+ "Statistics › Phân phối hay gặp": {
+  "body": "**Vì sao cần:** Chọn đúng phân phối giúp bạn biết con số nào là bình thường, con số nào đáng ngờ.\n\n### Ý chính\n\n- Nhị thức, Poisson, chuẩn, mũ\n- Trung bình và độ lệch\n- Nhìn biểu đồ trước\n\n### Lỗi hay gặp\n\n- Coi mọi thứ là phân phối chuẩn\n\n### Làm ngay (60 phút)\n\nSinh mẫu cho bốn phân phối, vẽ, rồi ghép mỗi cái với một tình huống: lượt truy cập, chiều cao, thời gian chờ, số lỗi.\n\n**Đạt khi:** Giải thích được từng cặp ghép.\n\n### Tự kiểm tra\n\n1. Thu nhập có chuẩn không?\n2. Trung vị hơn trung bình khi nào?",
+  "lessons": [
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d3-5-deu-nhi-thuc",
+    "ten": "3.5 — Phân phối đều rời rạc và phân phối nhị thức",
+    "nguon": "Statistics and Probability · Chương 3",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d3-8-poisson",
+    "ten": "3.8 — Phân phối Poisson: đếm sự kiện hiếm theo thời gian và không gian",
+    "nguon": "Statistics and Probability · Chương 3",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d4-7-chuan-di-sau",
+    "ten": "4.7 — Phân phối chuẩn đi sâu: chuẩn hoá, tra bảng và tính ngược",
+    "nguon": "Statistics and Probability · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d4-9-phan-phoi-mu",
+    "ten": "4.9 — Phân phối mũ: thời gian giữa các sự kiện, và tính không nhớ",
+    "nguon": "Statistics and Probability · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Nhận ra phân phối phù hợp với dữ liệu."
+  }
+ },
+ "Statistics › Khoảng tin cậy và kiểm định": {
+  "body": "**Vì sao cần:** \"Có khác biệt không, và khác bao nhiêu\" là câu hỏi bạn sẽ trả lời mỗi tuần.\n\n### Ý chính\n\n- Khoảng tin cậy nói nhiều hơn p\n- p không phải xác suất giả thuyết đúng\n- Ý nghĩa thống kê khác ý nghĩa thực tế\n\n### Lỗi hay gặp\n\n- Thử 20 lần rồi báo lần có p nhỏ\n\n### Làm ngay (75 phút)\n\nSo điểm hai lớp: vẽ, tính khoảng tin cậy cho hiệu, viết kết luận cho người không học thống kê.\n\n**Đạt khi:** Kết luận không dùng chữ \"chứng minh\" và nêu được độ lớn.\n\n### Tự kiểm tra\n\n1. Mẫu nhỏ ảnh hưởng gì?\n2. Sai lầm loại nào đắt hơn ở bài này?",
+  "lessons": [
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d7-4-ci-t",
+    "ten": "7.4 — Khoảng tin cậy cho trung bình khi chưa biết σ: phân phối t",
+    "nguon": "Statistics and Probability · Chương 7",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d8-2-nen-kiem-dinh",
+    "ten": "8.2 — Logic của kiểm định: H₀ và H₁, sai lầm loại I và II, α, β và lực kiểm định",
+    "nguon": "Statistics and Probability · Chương 8",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d8-4-kiem-dinh-t",
+    "ten": "8.4 — Kiểm định trung bình khi chưa biết σ: kiểm định t",
+    "nguon": "Statistics and Probability · Chương 8",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-hai-trung-binh",
+    "ten": "9.1 — Hiệu hai trung bình: rơi vào trường hợp nào trong ba",
+    "nguon": "Statistics and Probability · Chương 9",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 75,
+   "batBuoc": true,
+   "lamDuoc": "Kiểm định và viết kết luận trung thực."
+  }
+ },
+ "Statistics › Thiết kế thử nghiệm A/B": {
+  "body": "**Vì sao cần:** Đây là việc hay được hỏi nhất ở các công ty sản phẩm.\n\n### Ý chính\n\n- Một thước đo chính, chốt trước\n- Tính cỡ mẫu trước khi chạy\n- Không dừng khi thấy đẹp\n\n### Lỗi hay gặp\n\n- Nhìn kết quả mỗi ngày rồi dừng lúc có lợi\n\n### Làm ngay (60 phút)\n\nTính cỡ mẫu để thấy mức tăng từ 5% lên 6%. Mô phỏng việc nhìn mỗi ngày và đếm báo động giả.\n\n**Đạt khi:** Có hai con số báo động giả: nhìn một lần và nhìn mỗi ngày.\n\n### Tự kiểm tra\n\n1. Thước đo phụ nào canh tác dụng xấu?\n2. Người dùng quay lại nhiều lần tính sao?",
+  "lessons": [
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d9-6-hai-ty-le-di-sau",
+    "ten": "9.6 — Hai tỷ lệ đi sâu: kiểm định gộp và khoảng tin cậy",
+    "nguon": "Statistics and Probability · Chương 9",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d7-5-ci-ty-le",
+    "ten": "7.5 — Khoảng tin cậy mẫu lớn cho tỷ lệ, và chọn cỡ mẫu",
+    "nguon": "Statistics and Probability · Chương 7",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "python",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Thiết kế được một thử nghiệm A/B có cỡ mẫu."
+  }
+ },
+ "Statistics › Dự án: báo cáo thống kê trọn vẹn": {
+  "body": "**Vì sao cần:** Trọn một vòng từ câu hỏi tới kết luận, không dùng học máy.\n\n### Ý chính\n\n- Câu hỏi trước dữ liệu\n- Nêu giả định\n- Giới hạn viết rõ\n\n### Lỗi hay gặp\n\n- Đi tìm câu hỏi sau khi thấy kết quả\n\n### Làm ngay (180 phút)\n\nLàm Computer project của khoá Xác suất thống kê bằng Python với dữ liệu bạn chọn.\n\n**Đạt khi:** Người khác chạy lại ra cùng số, báo cáo dưới 4 trang.\n\n### Tự kiểm tra\n\n1. Giả định nào yếu nhất?\n2. Dữ liệu nào sẽ làm bạn đổi kết luận?",
+  "lessons": [
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d11-2-computer-project-a-z",
+    "ten": "A.2 — Computer project từ A đến Z: dữ liệu, câu hỏi, phân tích, báo cáo và bảo vệ",
+    "nguon": "Statistics and Probability · Computer project — thống kê bằng phần mề",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-phan-mem-thong-ke",
+    "ten": "A.1 — Thống kê trong Excel & Python (computer project)",
+    "nguon": "Statistics and Probability · Computer project — thống kê bằng phần mề",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "MAS291"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Có một báo cáo thống kê tái lập được."
+  }
+ },
+ "Exploratory Data Analysis › Đặt câu hỏi trước khi mở dữ liệu": {
+  "body": "**Vì sao cần:** Mô hình tốt cho câu hỏi sai vẫn là việc vô ích.\n\n### Ý chính\n\n- Ai quyết định gì dựa trên kết quả\n- Đơn vị phân tích là gì\n- Sai theo hướng nào đắt hơn\n\n### Lỗi hay gặp\n\n- Bắt đầu bằng \"em có bộ dữ liệu này\"\n\n### Làm ngay (40 phút)\n\nViết đề bài một trang cho: dự đoán sinh viên bỏ học. Nêu biến mục tiêu, thời điểm dự đoán, việc làm sau đó.\n\n**Đạt khi:** Người khác đọc và nói đúng mô hình dùng để làm gì.\n\n### Tự kiểm tra\n\n1. Lúc dự đoán bạn biết những cột nào?\n2. Không dùng mô hình thì làm sao?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-1-2",
+    "ten": "1.2 — Đặt bài toán: biến mục tiêu, đơn vị phân tích, chỉ số và baseline",
+    "nguon": "Data Science · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-1-3",
+    "ten": "1.3 — Từ câu hỏi tới kế hoạch: chi phí sai lầm, tính khả thi và dùng dữ liệu có trách nhiệm",
+    "nguon": "Data Science · Chương 1",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Viết được đề bài dữ liệu rõ quyết định."
+  }
+ },
+ "Exploratory Data Analysis › Dữ liệu gọn gàng": {
+  "body": "**Vì sao cần:** Đưa dữ liệu về dạng chuẩn thì mọi công cụ đều dùng được.\n\n### Ý chính\n\n- Mỗi biến một cột, mỗi quan sát một dòng\n- Kiểu đúng: ngày, số, nhóm\n- Giá trị thiếu có lý do\n\n### Lỗi hay gặp\n\n- Điền trung bình cho mọi chỗ thiếu\n\n### Làm ngay (50 phút)\n\nLấy một bảng tính lộn xộn, đưa về dạng gọn, ghi quyết định cho từng loại thiếu và trùng.\n\n**Đạt khi:** Chạy lại từ tệp gốc ra đúng tệp sạch, không sửa tay.\n\n### Tự kiểm tra\n\n1. Thiếu ngẫu nhiên hay có quy luật?\n2. Xoá dòng làm lệch nhóm nào?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-3-1",
+    "ten": "3.1 — Dữ liệu tidy: mỗi biến một cột, mỗi quan sát một dòng",
+    "nguon": "Data Science · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-3-2",
+    "ten": "3.2 — Kiểu dữ liệu, bản ghi trùng và giá trị thiếu",
+    "nguon": "Data Science · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-3-3",
+    "ten": "3.3 — Chuỗi, ngày tháng, ngoại lai và ghép bảng an toàn",
+    "nguon": "Data Science · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Làm sạch dữ liệu bằng code chạy lại được."
+  }
+ },
+ "Exploratory Data Analysis › Đọc quan hệ mà không vội kết luận": {
+  "body": "**Vì sao cần:** Tương quan đẹp là cách nhanh nhất để nói sai một cách tự tin.\n\n### Ý chính\n\n- So nhóm, tương quan, biến gây nhiễu\n- Nghịch lý Simpson\n- Luôn vẽ\n\n### Lỗi hay gặp\n\n- Báo hệ số tương quan mà không vẽ\n\n### Làm ngay (45 phút)\n\nVẽ bốn bộ Anscombe và một ví dụ Simpson, viết điều mỗi biểu đồ cho thấy mà con số giấu.\n\n**Đạt khi:** Nêu được một biến gây nhiễu hợp lý cho dữ liệu của bạn.\n\n### Tự kiểm tra\n\n1. Nhóm nào đang bị trộn?\n2. Thí nghiệm nào trả lời được nhân quả?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-4-1",
+    "ten": "4.1 — Khám phá một biến: tâm, độ phân tán, hình dạng và tần số",
+    "nguon": "Data Science · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-4-2",
+    "ten": "4.2 — Quan hệ giữa các biến: so sánh nhóm, tương quan và nghịch lý Simpson",
+    "nguon": "Data Science · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d10-6-tuong-quan",
+    "ten": "10.6 — Tương quan: r, R² và kiểm định ρ = 0",
+    "nguon": "Statistics and Probability · Chương 10",
+    "kieu": "video",
+    "academy": true,
+    "ma": "MAS291"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Mô tả quan hệ trong dữ liệu đúng mức."
+  }
+ },
+ "Machine Learning › Mốc so sánh và chia dữ liệu": {
+  "body": "**Vì sao cần:** Không có mốc thì 90% chính xác không nói lên điều gì.\n\n### Ý chính\n\n- Mốc: luôn đoán nhóm đông nhất\n- Tập kiểm tra dùng một lần\n- Dữ liệu theo thời gian chia theo thời gian\n\n### Lỗi hay gặp\n\n- Chỉnh mô hình bằng tập kiểm tra\n\n### Làm ngay (50 phút)\n\nDựng mốc ngu ngốc và một mô hình đơn giản cho bài bỏ học, chia ba phần đúng cách.\n\n**Đạt khi:** Bảng so mốc và mô hình trên tập kiểm định.\n\n### Tự kiểm tra\n\n1. Lớp 5% thì 95% chính xác có tốt không?\n2. Một sinh viên nằm hai tập có sao không?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-6-1",
+    "ten": "6.1 — Tập train, validation và test; baseline và quá khớp",
+    "nguon": "Data Science · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-6-2",
+    "ten": "6.2 — Kiểm định chéo và tinh chỉnh siêu tham số",
+    "nguon": "Data Science · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/mcl201-machine-learning/learn?lessonSlug=mcl201-2-1-workflow-data-prep",
+    "ten": "2.1 — Quy trình ML & chuẩn bị dữ liệu",
+    "nguon": "Machine learning · Chapter 2 — ML workflow & data preparati",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MCL201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Đánh giá mô hình so với một mốc hợp lý."
+  }
+ },
+ "Machine Learning › Rò rỉ dữ liệu": {
+  "body": "**Vì sao cần:** Kết quả quá đẹp thường là lỗi, và chỉ lộ khi đã đưa vào dùng.\n\n### Ý chính\n\n- Cột biết trước tương lai\n- Chuẩn hoá trước khi chia\n- Bản ghi trùng giữa hai tập\n\n### Lỗi hay gặp\n\n- Ăn mừng khi đạt 99%\n\n### Làm ngay (45 phút)\n\nCố ý tạo ba kiểu rò rỉ trong bài bỏ học, đo điểm tăng giả, rồi sửa bằng Pipeline.\n\n**Đạt khi:** Bảng điểm có rò rỉ và không rò rỉ cho cả ba kiểu.\n\n### Tự kiểm tra\n\n1. Cột nào trong dữ liệu của bạn đáng ngờ?\n2. Pipeline chặn được kiểu nào?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-6-3",
+    "ten": "6.3 — Rò rỉ dữ liệu: vì sao kết quả quá đẹp thường là sai",
+    "nguon": "Data Science · Chương 6",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-5-3",
+    "ten": "5.3 — Pipeline và ColumnTransformer: tiền xử lý không thể rò rỉ",
+    "nguon": "Data Science · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Phát hiện và chặn được rò rỉ dữ liệu."
+  }
+ },
+ "Machine Learning › Cây, rừng và boosting": {
+  "body": "**Vì sao cần:** Với dữ liệu bảng, nhóm này vẫn là lựa chọn đầu tiên ở nhiều nơi.\n\n### Ý chính\n\n- Cây dễ đọc, dễ học vẹt\n- Rừng giảm dao động\n- Boosting mạnh nhưng cần chỉnh\n\n### Lỗi hay gặp\n\n- Chỉnh 12 tham số cùng lúc\n\n### Làm ngay (60 phút)\n\nSo hồi quy logistic, rừng và boosting trên cùng cách chia, ghi điểm, thời gian, độ dễ giải thích.\n\n**Đạt khi:** Chọn một mô hình và viết 5 câu lý do, có cả lý do không phải điểm số.\n\n### Tự kiểm tra\n\n1. Chênh 0,5 điểm có đáng phức tạp hơn không?\n2. Mô hình học vẹt lộ ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-7-2",
+    "ten": "7.2 — Hồi quy logistic: xác suất cho bài toán phân loại",
+    "nguon": "Data Science · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-7-3",
+    "ten": "7.3 — Cây quyết định: luật nếu-thì học từ dữ liệu",
+    "nguon": "Data Science · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-7-4",
+    "ten": "7.4 — Rừng ngẫu nhiên và gradient boosting: tổ hợp cây (trực giác)",
+    "nguon": "Data Science · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/mcl201-machine-learning/learn?lessonSlug=mcl201-7-1-trees-forests-ensembles",
+    "ten": "7.1 — Cây quyết định, random forest & ensemble",
+    "nguon": "Machine learning · Chapter 7 — Decision trees & random fore",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MCL201"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được mô hình cho dữ liệu bảng."
+  }
+ },
+ "Machine Learning › Chọn thước đo và ngưỡng": {
+  "body": "**Vì sao cần:** Ngưỡng 0,5 là mặc định của thư viện, không phải của bài toán.\n\n### Ý chính\n\n- Precision, recall và chi phí sai\n- Đường ROC và PR\n- Chọn ngưỡng theo tiền hoặc sức người\n\n### Lỗi hay gặp\n\n- Báo mỗi accuracy khi lớp lệch\n\n### Làm ngay (50 phút)\n\nMỗi cuộc gọi giúp sinh viên tốn 50.000 đồng, mỗi ca giữ được đáng 2 triệu. Tìm ngưỡng lợi nhất.\n\n**Đạt khi:** Biểu đồ lợi ích theo ngưỡng và một ngưỡng có lý do.\n\n### Tự kiểm tra\n\n1. Chỉ gọi được 100 người thì đổi thế nào?\n2. Xác suất của mô hình có tin được không?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-8-2",
+    "ten": "8.2 — Chỉ số phân loại: ma trận nhầm lẫn, precision, recall, F1",
+    "nguon": "Data Science · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-8-3",
+    "ten": "8.3 — Ngưỡng, đường ROC và PR, và chọn theo chi phí",
+    "nguon": "Data Science · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-3-1-classification",
+    "ten": "3.1 — Phân loại & độ đo",
+    "nguon": "Machine Learning · Module 3 — Supervised learning: Classifi",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "AIL303m"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Chọn ngưỡng theo hậu quả thật."
+  }
+ },
+ "Machine Learning › Giải thích mô hình và công bằng": {
+  "body": "**Vì sao cần:** Người bị ảnh hưởng có quyền hỏi vì sao.\n\n### Ý chính\n\n- Tầm quan trọng của đặc trưng có nhiều cách tính\n- Lỗi theo từng nhóm\n- Giải thích không phải nhân quả\n\n### Lỗi hay gặp\n\n- Chỉ báo điểm trung bình\n\n### Làm ngay (50 phút)\n\nTính lỗi theo giới tính, ngành, năm học. Viết đoạn \"không nên dùng mô hình này khi\".\n\n**Đạt khi:** Có bảng lỗi theo nhóm và hai giới hạn cụ thể.\n\n### Tự kiểm tra\n\n1. Nhóm nào thiệt nhất?\n2. Bỏ cột giới tính đã đủ công bằng chưa?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-10-1",
+    "ten": "10.1 — Đặc trưng nào quan trọng? Hệ số, impurity và permutation importance",
+    "nguon": "Data Science · Chương 10",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-10-2",
+    "ten": "10.2 — Đặc trưng làm dự đoán thay đổi thế nào? Partial dependence và ICE",
+    "nguon": "Data Science · Chương 10",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-10-3",
+    "ten": "10.3 — Phân tích sai số theo nhóm con và giới hạn của việc giải thích",
+    "nguon": "Data Science · Chương 10",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/mcl201-machine-learning/learn?lessonSlug=mcl201-8-1-ai-ethics-deployment",
+    "ten": "8.1 — Nhập môn AI/deep learning, đạo đức dữ liệu & triển khai kinh doanh",
+    "nguon": "Machine learning · Chapter 8 — AI/deep learning & ethics",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "MCL201"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Giải thích mô hình và nêu giới hạn trung thực."
+  }
+ },
+ "Machine Learning › Dự án: dự đoán có quyết định đi kèm": {
+  "body": "**Vì sao cần:** Ghép mọi bước của chặng vào một báo cáo người quản lý đọc được.\n\n### Ý chính\n\n- Đề bài, mốc, mô hình, ngưỡng, giới hạn\n- Một trang tóm tắt\n- Code chạy lại một lệnh\n\n### Lỗi hay gặp\n\n- Báo cáo toàn tên thuật toán\n\n### Làm ngay (240 phút)\n\nHoàn thành bài bỏ học hoặc bài bạn chọn, theo phần dự án cuối khoá của DSI201.\n\n**Đạt khi:** Người không học dữ liệu đọc một trang và nói được nên làm gì.\n\n### Tự kiểm tra\n\n1. Nếu không triển khai thì học được gì?\n2. Dữ liệu sang năm có còn đúng?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-12-1",
+    "ten": "12.1 — Trình bày kết quả: câu trả lời trước, luôn kèm độ bất định",
+    "nguon": "Data Science · Chương 12",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-12-2",
+    "ten": "12.2 — Dự án cuối khoá thu nhỏ, phần 1: đặt bài toán, làm sạch và khám phá dữ liệu giao hàng",
+    "nguon": "Data Science · Chương 12",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-12-3",
+    "ten": "12.3 — Dự án cuối khoá thu nhỏ, phần 2: mô hình, đánh giá, diễn giải và báo cáo",
+    "nguon": "Data Science · Chương 12",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Có dự án học máy gắn với quyết định thật."
+  }
+ },
+ "MLOps & Thực hành › Notebook tái lập được": {
+  "body": "**Vì sao cần:** Notebook chỉ chạy trên máy bạn thì chưa phải kết quả.\n\n### Ý chính\n\n- Chạy lại từ đầu\n- Khoá phiên bản và hạt ngẫu nhiên\n- Tách hàm ra tệp để test\n\n### Lỗi hay gặp\n\n- Chạy ô không theo thứ tự\n\n### Làm ngay (45 phút)\n\nĐưa notebook của bạn cho người khác chạy trên máy sạch, sửa tới khi ra cùng số.\n\n**Đạt khi:** Hai máy ra cùng kết quả bằng một lệnh.\n\n### Tự kiểm tra\n\n1. Trạng thái ẩn nằm ở ô nào?\n2. Dữ liệu lớn để đâu thay vì Git?",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-11-1",
+    "ten": "11.1 — Notebook tái lập được: trạng thái ẩn, seed và cấu trúc dự án",
+    "nguon": "Data Science · Chương 11",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-11-2",
+    "ten": "11.2 — Môi trường, phiên bản cố định và lưu mô hình kèm metadata",
+    "nguon": "Data Science · Chương 11",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-11-3",
+    "ten": "11.3 — Quản lý phiên bản bằng git cho dự án dữ liệu",
+    "nguon": "Data Science · Chương 11",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Giao được phân tích người khác chạy lại được."
+  }
+ },
+ "MLOps & Thực hành › Đưa mô hình thành API": {
+  "body": "**Vì sao cần:** Mô hình nằm trong notebook chưa giúp được ai.\n\n### Ý chính\n\n- Lưu cả pipeline, không chỉ mô hình\n- Kiểm đầu vào\n- Ghi phiên bản mô hình vào kết quả\n\n### Lỗi hay gặp\n\n- Xử lý dữ liệu lúc phục vụ khác lúc huấn luyện\n\n### Làm ngay (60 phút)\n\nBọc mô hình bằng FastAPI, đóng Docker, gọi thử 100 lần và ghi độ trễ.\n\n**Đạt khi:** Đầu vào sai trả lỗi rõ, kết quả khớp notebook trên 20 dòng.\n\n### Tự kiểm tra\n\n1. Quay về mô hình cũ thế nào?\n2. Cột thiếu thì từ chối hay điền?",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-4-1-dockerfile-dau-tien",
+    "ten": "4.1 — Dockerfile đầu tiên, và ngữ cảnh dựng",
+    "nguon": "Docker · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/fastapi",
+    "ten": "fastapi",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-9-5-lab",
+    "ten": "9.5 — 🧪 Lab 9: Backend AI Python/FastAPI & Sidecar Lai LabFlow + 🛠 Mốc dự án 9",
+    "nguon": "Building AI Apps with LLMs · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Phục vụ mô hình qua API có kiểm đầu vào."
+  }
+ },
+ "MLOps & Thực hành › Theo dõi mô hình sau khi chạy": {
+  "body": "**Vì sao cần:** Mô hình không hỏng kêu to, nó sai dần.\n\n### Ý chính\n\n- Phân phối đầu vào đổi\n- Nhãn đến muộn\n- Ngưỡng để huấn luyện lại hoặc tắt\n\n### Lỗi hay gặp\n\n- Huấn luyện lại tự động mà không kiểm\n\n### Làm ngay (45 phút)\n\nMô phỏng dữ liệu đổi theo tháng, vẽ điểm và một chỉ số lệch, đặt ngưỡng báo.\n\n**Đạt khi:** Cảnh báo đến trước khi điểm tụt quá mức bạn đặt.\n\n### Tự kiểm tra\n\n1. Chưa có nhãn thì theo dõi gì?\n2. Ai được quyền tắt mô hình?",
+  "lessons": [
+   {
+    "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-5-1-capstone",
+    "ten": "5.1 — Mini Capstone: dự án ML đầu-cuối",
+    "nguon": "Machine Learning · Module 5 — Mini Capstone",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "AIL303m"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",
+    "ten": "9.1 — Một cảnh báo là lời hứa sẽ đánh thức ai đó",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có kế hoạch theo dõi mô hình đang dùng."
+  }
+ },
+ "MLOps & Thực hành › Phỏng vấn Data Scientist": {
+  "body": "**Vì sao cần:** Vòng hỏi thường gồm SQL, xác suất, một ca sản phẩm và dự án.\n\n### Ý chính\n\n- Nói giả định trước\n- Ca sản phẩm bắt đầu bằng thước đo\n- Kể dự án: quyết định nào đã đổi\n\n### Lỗi hay gặp\n\n- Nhảy vào thuật toán\n\n### Làm ngay (45 phút)\n\nTrả lời trong 15 phút: \"Số đơn tuần này giảm 10%, bạn làm gì?\". Ghi âm và tự chấm.\n\n**Đạt khi:** Có ít nhất ba giả thuyết, dữ liệu để kiểm và thứ tự kiểm.\n\n### Tự kiểm tra\n\n1. Bạn kiểm lỗi đo trước chưa?\n2. Khi nào thì nói \"chưa đủ dữ liệu\"?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-6-lab-mock-backend",
+    "ten": "4.6 — Lab: phỏng vấn thử backend 45 phút có kịch bản và phiếu chấm",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "sql",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn với AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Trả lời được ca sản phẩm bằng suy luận có thứ tự."
+  }
+ },
  "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
   "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: PostgreSQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
   "lessons": [

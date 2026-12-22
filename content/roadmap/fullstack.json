@@ -641,6 +641,276 @@
    }
   ]
  },
+ "_chang": {
+  "Phần nối giữa hai đầu": {
+   "tenNgan": "Phần nối hai đầu"
+  }
+ },
+ "Phần nối giữa hai đầu › Bản đồ: cái gì học ở lộ trình nào": {
+  "body": "**Vì sao cần:** Lộ trình này cố ý ngắn. Full Stack là Frontend cộng Backend cộng phần nối. Chiều sâu từng bên nằm ở hai lộ trình riêng.\n\n### Ý chính\n\n- Mới bắt đầu: đi hết lộ trình này để có một sản phẩm chạy được\n- Muốn sâu giao diện: sang Frontend\n- Muốn sâu máy chủ: sang Backend\n- Chặng này dạy đúng chỗ hai bên chạm nhau\n\n### Lỗi hay gặp\n\n- Học cả ba lộ trình cùng lúc\n\n### Làm ngay (20 phút)\n\nMở hai lộ trình Frontend và Backend, đánh dấu 10 bước bạn yếu nhất ở mỗi bên. Chọn một bên để đi sâu trước.\n\n**Đạt khi:** Có danh sách 20 bước và một câu nói vì sao chọn bên đó trước.\n\n### Tự kiểm tra\n\n1. Việc gần nhất của bạn cần bên nào hơn?\n2. Bên còn lại cần tới mức nào là đủ?",
+  "lessons": [
+   {
+    "href": "/roadmap/frontend",
+    "ten": "Lộ trình Frontend",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/roadmap/backend",
+    "ten": "Lộ trình Backend",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-5-full-stack-picture",
+    "ten": "10.5 — Bức tranh full-stack, và điều tiếp theo",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết đi sâu bên nào trước và học tiếp ở đâu."
+  }
+ },
+ "Phần nối giữa hai đầu › Hợp đồng API giữa hai bên": {
+  "body": "**Vì sao cần:** Phần lớn lỗi ghép nối là do hai bên hiểu khác nhau về cùng một trường dữ liệu.\n\n### Ý chính\n\n- Viết hợp đồng trước khi code\n- Lỗi cũng có dạng cố định\n- Đổi hợp đồng thì thêm, không bỏ ngay\n\n### Lỗi hay gặp\n\n- Giao diện đoán tên trường\n- Mỗi API trả lỗi một kiểu\n\n### Làm ngay (45 phút)\n\nViết OpenAPI cho 4 đường dẫn của một tính năng, dựng máy chủ giả từ đó, làm giao diện chạy trên máy chủ giả.\n\n**Đạt khi:** Thay máy chủ giả bằng thật mà giao diện không phải sửa.\n\n### Tự kiểm tra\n\n1. Ai được đổi hợp đồng?\n2. Trường có thể rỗng ghi thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-7-6-lab",
+    "ten": "7.6 — Lab 7: hàng chờ thiết kế trước, từ hợp đồng tới code chạy thật (có thang chấm)",
+    "nguon": "API & System Design · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-1-5-lab",
+    "ten": "1.5 — Lab 1: báo hỏng thiết bị (thiết kế, dựng, chứng minh — có thang chấm)",
+    "nguon": "API & System Design · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
+    "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
+    "nguon": "Node.js · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Hai bên làm song song trên cùng một hợp đồng."
+  }
+ },
+ "Phần nối giữa hai đầu › Kiểu dùng chung từ máy chủ tới giao diện": {
+  "body": "**Vì sao cần:** Đổi tên một trường mà trình biên dịch chỉ ra mọi chỗ hỏng thì ngủ ngon hơn.\n\n### Ý chính\n\n- Một schema sinh ra kiểu và phép kiểm\n- Kiểm lúc chạy ở biên\n- Không gửi thẳng bản ghi cơ sở dữ liệu ra ngoài\n\n### Lỗi hay gặp\n\n- Ép kiểu `as` cho dữ liệu từ API\n\n### Làm ngay (45 phút)\n\nViết schema bằng Zod, dùng cho cả kiểm đầu vào ở máy chủ và form ở giao diện. Đổi tên một trường.\n\n**Đạt khi:** Trình biên dịch báo ở cả hai phía sau khi đổi tên.\n\n### Tự kiểm tra\n\n1. Vì sao kiểu không thay được phép kiểm lúc chạy?\n2. Trường nào không được lộ ra?",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-6-lab-schema-nguon-su-that",
+    "ten": "Lab 13 — Schema là nguồn sự thật duy nhất",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-2-parse-safeparse",
+    "ten": "13.2 — parse so với safeParse",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-11-3-api-envelope-errors",
+    "ten": "11.3 — Envelope kết quả API",
+    "nguon": "TypeScript · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Dùng một schema cho cả hai phía."
+  }
+ },
+ "Phần nối giữa hai đầu › Đăng nhập xuyên hai phía": {
+  "body": "**Vì sao cần:** Đăng nhập chạm cả cookie, CORS, máy chủ và giao diện. Làm đúng một lần, dùng lại mãi.\n\n### Ý chính\n\n- Cookie HttpOnly, SameSite, Secure\n- Hết hạn thì làm mới một lần rồi thử lại\n- Quyền kiểm ở máy chủ, giao diện chỉ ẩn nút\n\n### Lỗi hay gặp\n\n- Lưu token ở localStorage\n- Chỉ ẩn nút mà không chặn API\n\n### Làm ngay (60 phút)\n\nLàm đăng nhập với giao diện và API khác cổng. Thử: hết hạn, đăng xuất ở tab khác, gọi API trực tiếp khi không có quyền.\n\n**Đạt khi:** Ba ca đều đúng, ca cuối trả 403.\n\n### Tự kiểm tra\n\n1. CORS bảo vệ ai?\n2. Vì sao ẩn nút không phải bảo mật?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-7-5-https-cors",
+    "ten": "7.5 — HTTPS và CORS",
+    "nguon": "Nền tảng Lập trình Web · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-8-1-mat-khau-va-bam",
+    "ten": "8.1 — Lưu mật khẩu: vì sao gần như mọi cách đều sai",
+    "nguon": "Node.js · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-3-7-lab-phien-cookie",
+    "ten": "Lab 3 — Lớp phiên của LabFlow ID",
+    "nguon": "Authentication · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Làm đăng nhập đúng khi giao diện và API tách nhau."
+  }
+ },
+ "Phần nối giữa hai đầu › Dữ liệu máy chủ trong giao diện": {
+  "body": "**Vì sao cần:** Hiện dữ liệu cũ, bấm hai lần, mất mạng: ba lỗi người dùng thấy đầu tiên.\n\n### Ý chính\n\n- Đủ bốn trạng thái: tải, rỗng, lỗi, có dữ liệu\n- Cập nhật lạc quan có hoàn tác\n- Bỏ kết quả của yêu cầu cũ\n\n### Lỗi hay gặp\n\n- Chép dữ liệu máy chủ vào state rồi quên làm mới\n\n### Làm ngay (50 phút)\n\nLàm danh sách có tìm kiếm và nút thích cập nhật ngay. Làm chậm và làm hỏng API để thử.\n\n**Đạt khi:** API hỏng thì nút trở lại như cũ, gõ nhanh không hiện kết quả sai thứ tự.\n\n### Tự kiểm tra\n\n1. Khi nào không nên cập nhật lạc quan?\n2. Cache nào phải xoá sau khi thêm?",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-6-1-fetch",
+    "ten": "6.1 — Fetch trong effect, và vì sao đau đầu: MSW, cuộc đua đo thật, AbortController",
+    "nguon": "React · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-6-2-tanstack",
+    "ten": "6.2 — TanStack Query: useQuery, query key, staleTime/gcTime, status và fetchStatus",
+    "nguon": "React · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-8-1-do",
+    "ten": "8.1 — Đo bằng React Profiler: 200 bác sĩ, một cú bấm, số đo thật",
+    "nguon": "React · Chương 8",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Giao diện đúng cả khi mạng chậm và API lỗi."
+  }
+ },
+ "Phần nối giữa hai đầu › Tải tệp từ trình duyệt tới kho lưu trữ": {
+  "body": "**Vì sao cần:** Gần như ứng dụng nào cũng có ảnh, và đây là cửa tấn công quen thuộc.\n\n### Ý chính\n\n- Địa chỉ ký sẵn, tải thẳng lên kho\n- Kiểm loại và kích thước ở máy chủ\n- Tên tệp do mình đặt\n\n### Lỗi hay gặp\n\n- Tin phần mở rộng của tệp\n- Đẩy tệp lớn qua API\n\n### Làm ngay (50 phút)\n\nLàm tải ảnh đại diện: xem trước, tiến độ, giới hạn 2 MB. Thử đổi đuôi một tệp không phải ảnh.\n\n**Đạt khi:** Tệp giả bị từ chối ở máy chủ, tải dở không để rác mãi.\n\n### Tự kiểm tra\n\n1. Ai dọn tệp mồ côi?\n2. Vì sao không phục vụ tệp người dùng từ cùng tên miền?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-2-4-presigned",
+    "ten": "2.4 — URL ký sẵn và tải lên thẳng từ trình duyệt",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-10-1-nhan-file-multipart",
+    "ten": "10.1 — Nhận file: multipart, base64, và cái giá phải trả bằng RAM",
+    "nguon": "Node.js · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-6-2-upload",
+    "ten": "6.2 — Tải file lên an toàn",
+    "nguon": "Web Security · Chương 6",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Làm tải tệp an toàn từ đầu tới cuối."
+  }
+ },
+ "Phần nối giữa hai đầu › Test đi xuyên hai phía": {
+  "body": "**Vì sao cần:** Test từng nửa đều xanh mà ghép lại vẫn hỏng là chuyện thường.\n\n### Ý chính\n\n- Ít test đầu cuối, chọn luồng ra tiền hoặc mất dữ liệu\n- Dữ liệu riêng cho mỗi lần chạy\n- Không chờ bằng số giây\n\n### Lỗi hay gặp\n\n- Viết 200 test đầu cuối\n\n### Làm ngay (60 phút)\n\nViết 3 test Playwright: đăng ký, luồng chính, một ca bị từ chối. Chạy trong CI với cơ sở dữ liệu thật.\n\n**Đạt khi:** Chạy 10 lần liên tiếp đều xanh.\n\n### Tự kiểm tra\n\n1. Luồng nào đáng test nhất?\n2. Test chập chờn thì làm gì?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-1-playwright",
+    "ten": "7.1 — Playwright: test trình duyệt đầu tiên",
+    "nguon": "Testing · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-2-luong",
+    "ten": "7.2 — Test luồng người dùng thật",
+    "nguon": "Testing · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-4-1-vi-sao",
+    "ten": "4.1 — Vì sao cơ sở dữ liệu thật hơn cơ sở dữ liệu giả: lỗi tranh chấp Chương 2, sửa và chứng minh",
+    "nguon": "Testing · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có vài test chặn đúng lỗi ghép nối."
+  }
+ },
+ "Phần nối giữa hai đầu › Đưa cả hai lên cùng một tên miền": {
+  "body": "**Vì sao cần:** Chạy ở localhost che mất CORS, cookie, biến môi trường và thứ tự triển khai.\n\n### Ý chính\n\n- Một proxy, hai đường\n- Migration trước, code sau, và code cũ vẫn chạy được\n- Khoá bí mật không vào gói giao diện\n\n### Lỗi hay gặp\n\n- Khoá API nằm trong biến lộ ra trình duyệt\n- Đổi cơ sở dữ liệu làm hỏng bản đang chạy\n\n### Làm ngay (60 phút)\n\nTriển khai cả hai sau nginx có HTTPS. Đổi tên một cột theo hai bước mà không ngừng dịch vụ.\n\n**Đạt khi:** Trong lúc đổi, vòng lặp gọi API không thấy lỗi nào.\n\n### Tự kiểm tra\n\n1. Triển khai giao diện trước hay API trước?\n2. Quay lui thì cơ sở dữ liệu ra sao?",
+  "lessons": [
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-0-5-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Deploy là gì, đã tiến hoá thế nào, và vì sao nó quan trọng với bạn",
+    "nguon": "Deploy lên VPS · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-1-anh-docker",
+    "ten": "17.1 — Ảnh Docker: từ 440MB xuống 58,8MB",
+    "nguon": "Node.js · Chương 17",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-14-2-env-secrets",
+    "ten": "14.2 — Biến môi trường và khoá bí mật",
+    "nguon": "Nền tảng Lập trình Web · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-10-5-nginx-lap-rap",
+    "ten": "10.5 — nginx đứng trước, và cả cái file",
+    "nguon": "Docker · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Triển khai cả hai phía không làm gián đoạn."
+  }
+ },
+ "Phần nối giữa hai đầu › Mốc: một tính năng dọc hoàn chỉnh": {
+  "body": "**Vì sao cần:** Một tính năng đi trọn từ nút bấm tới cơ sở dữ liệu, có test và đang chạy, đáng giá hơn mười tính năng dở.\n\n### Ý chính\n\n- Hợp đồng, kiểu, giao diện, API, dữ liệu, test, triển khai\n- Làm trọn một lát trước khi mở rộng\n\n### Lỗi hay gặp\n\n- Làm xong toàn bộ API rồi mới làm giao diện\n\n### Làm ngay (180 phút)\n\nChọn một tính năng, ví dụ đặt phòng, làm trọn lát dọc trong một tuần.\n\n**Đạt khi:** Người lạ dùng được trên địa chỉ công khai, và bạn kể được đường đi của dữ liệu qua từng tệp.\n\n### Tự kiểm tra\n\n1. Chỗ nào hai bên hiểu nhầm nhau?\n2. Lát tiếp theo nhanh hơn vì đã có gì?",
+  "lessons": [
+   {
+    "href": "/courses/fullstack-project",
+    "ten": "Khoá Dự án Full-stack",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-bao-ve-du-an",
+    "ten": "🎓 Hoàn thiện và bảo vệ dự án cuối khoá",
+    "nguon": "Nền tảng Lập trình Web · Chương 15",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Làm trọn một tính năng từ giao diện tới triển khai.",
+   "canTruoc": [
+    "Phần nối giữa hai đầu › Hợp đồng API giữa hai bên",
+    "Phần nối giữa hai đầu › Test đi xuyên hai phía"
+   ]
+  }
+ },
  "Frontend cơ bản › Thực hành chặng: Frontend cơ bản": {
   "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 2 — Mọi trang bằng HTML ngữ nghĩa**: Mốc dự án 2/15 — áp kiến thức Chương 2 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 4 — Trang biết phản ứng: dữ liệu, vẽ lại, sự kiện**: Mốc dự án 4/15 — áp kiến thức Chương 4 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Mốc dự án 3 — Bố cục và giao diện trên mọi màn hình**: Mốc dự án 3/15 — áp kiến thức Chương 3 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: HTML & CSS**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: JavaScript**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
   "lessons": [
@@ -1082,6 +1352,29 @@
     "Dự án tổng hợp › Dự án: một sản phẩm nhỏ từ giao diện tới triển khai"
    ],
    "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
+ },
+ "Phần nối giữa hai đầu › Kiểm tra chặng: Phần nối hai đầu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 13 — 10 câu tình huống (TypeScript)\n- 6.5 — Kiểm tra Chương 6: lấy dữ liệu (React)\n\n### Tự trả lời\n\n1. Việc gần nhất của bạn cần bên nào hơn?\n2. Ai được đổi hợp đồng?\n3. Vì sao kiểu không thay được phép kiểm lúc chạy?\n4. CORS bảo vệ ai?\n5. Khi nào không nên cập nhật lạc quan?\n6. Ai dọn tệp mồ côi?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-13-5-quiz",
+    "ten": "Kiểm tra Chương 13 — 10 câu tình huống",
+    "nguon": "TypeScript · Chương 13",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-6-5-kiem-tra",
+    "ten": "6.5 — Kiểm tra Chương 6: lấy dữ liệu",
+    "nguon": "React · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Phần nối hai đầu đã nắm, phần nào cần học lại."
   }
  }
 }

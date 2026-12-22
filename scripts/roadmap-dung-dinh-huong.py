@@ -26,7 +26,7 @@ for x in open(sys.argv[1], encoding='utf-8'):
     if b['khoa']: b['nguonRepo'] = True; bai[f"{b['khoa']}/{b['bai']}"] = b
 KH = dict(a.split('=') for a in '''k=kubernetes ka=kubernetes-admin-cka jg=jenkins-gitlab-ci iac=infrastructure-as-code llm=llm-apps dbg=debug-co-phuong-phap
 lgc=doc-code-cu-va-refactor log=log-tu-a-den-z tst=testing agl=agile-teamwork pv=interview-prep dsa=dsa-interview tak=tieng-anh-ky-thuat-di-lam
-ide=ide-va-do-nghe-dev dm5=du-an-mot-minh-5-vai perf=performance-load-testing dso=devsecops aws=cloud-aws sysd=system-design sa=software-architecture
+ide=ide-va-do-nghe-dev dm5=du-an-mot-minh-5-vai perf=performance-load-testing dso=devsecops aws=cloud-aws kafka=kafka sysd=system-design sa=software-architecture
 mg=mongodb nest=nestjs api=api-design auth=authentication ws=web-security bg=background-jobs jv=java-core-chuyen-sau sb=spring-boot pg=postgresql
 git=git ga=github-actions lnx=linux-bash net=networking-for-developers ngx=nginx obs=observability-monitoring dep=deploy-vps doc=docker
 vh=van-hanh-he-thong-lon os=operating-systems-for-developers rx=react nx=nextjs ts=typescript wf=web-foundations nd=nodejs rd=redis cr=content-creator
@@ -79,9 +79,11 @@ def ref(x):
 
 tach = lambda s: [x.strip() for x in (s or '').split(';;') if x.strip()]
 khoa = lambda c, t: f'{c.strip()} › {t.strip()}'
-lots, tong_url = [], []
+lots, mo_rong, tong_url = [], {}, []
 D = os.path.join(R, 'content/roadmap/_nguon')
-for f in sorted(os.listdir(D)):
+# mo-rong/<slug>.txt: BỔ SUNG bước cho lộ trình kỹ thuật có sẵn (chặng trùng nhãn ⇒ nối thêm, nhãn mới ⇒ chặng mới); bài cũ giữ nguyên
+for f in sorted(os.listdir(D)) + sorted('mo-rong/' + x for x in os.listdir(os.path.join(D, 'mo-rong'))):
+    them = f.startswith('mo-rong/')
     if not f.endswith('.txt'): continue
     rm, chang, b = {'stages': []}, None, None
     for ln in open(os.path.join(D, f), encoding='utf-8').read().split('\n'):
@@ -96,7 +98,8 @@ for f in sorted(os.listdir(D)):
             if k not in ('vi', 'y', 'loi', 'lam', 'dat', 'hoi', 'hoc', 'nguon', 'duoc', 'truoc', 'du', 'luuy'): raise SystemExit(f'{f}: dòng lạ: {ln[:80]}')
             b[k] = v.strip()
     noi, viTri = {'_chang': {c['label']: {'tenNgan': c['ngan']} for c in rm['stages']}}, {}
-    seed = {k: rm[k] for k in ('slug', 'title', 'type', 'icon', 'color')}; seed['description'] = rm['mota']; seed['stages'] = []
+    seed = {'slug': rm['slug']} if them else {**{k: rm[k] for k in ('slug', 'title', 'type', 'icon', 'color')}, 'description': rm['mota']}
+    seed['stages'] = []
     for c in rm['stages']:
         if len(c['ngan']) > 28: loi.append(f"{f}: tên ngắn dài quá: {c['ngan']}")
         ns = []
@@ -132,12 +135,17 @@ for f in sorted(os.listdir(D)):
             if not ls and not n['resources']: loi.append(f"{f} › {b['t']}: không có chỗ học nào")
             ns.append(n)
         seed['stages'].append({'label': c['label'], 'nodes': ns})
-    lots.append(seed)
+    if them: mo_rong[seed['slug']] = seed['stages']
+    else: lots.append(seed)
     n = sum(len(s['nodes']) for s in seed['stages']); m = sum(1 for k, v in noi.items() if k != '_chang' and v.get('lessons'))
     print(f"{seed['slug']}: {len(seed['stages'])} chặng · {n} bước · {m} có bài trên web · {sum(v['soDo']['phut'] for k, v in noi.items() if k != '_chang') // 60} giờ")
+    if not loi and them:
+        P = os.path.join(R, f"content/roadmap/{seed['slug']}.json"); cu = json.load(open(P, encoding='utf-8'))
+        noi = {**cu, **noi, '_chang': {**cu.get('_chang', {}), **noi['_chang']}}
     if not loi: json.dump(noi, open(os.path.join(R, f"content/roadmap/{seed['slug']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 if loi: print('\n'.join('✗ ' + x for x in loi)); sys.exit(1)
 ts = '/** SINH TỰ ĐỘNG bằng scripts/roadmap-dung-dinh-huong.py từ content/roadmap/_nguon/*.txt — đừng sửa tay. */\nimport type { SeedRoadmap } from \'./roadmap.seed.js\';\n\nexport const DINH_HUONG: SeedRoadmap[] = ' + json.dumps(lots, ensure_ascii=False, indent=1) + ';\n'
+ts += '\n/** Bước bổ sung cho lộ trình kỹ thuật có sẵn — nguồn: _nguon/mo-rong/<slug>.txt. */\nexport const MO_RONG_CHANG: Record<string, SeedRoadmap[\'stages\']> = ' + json.dumps(mo_rong, ensure_ascii=False, indent=1) + ';\n'
 open(os.path.join(R, 'src/services/roadmap.seed.dinh-huong.ts'), 'w', encoding='utf-8').write(ts)
 if len(sys.argv) > 3: json.dump(sorted(set(tong_url)), open(sys.argv[3], 'w'))
 print(f'✓ {len(lots)} lộ trình · {len(set(tong_url))} link ngoài')

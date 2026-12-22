@@ -3,6 +3,335 @@ import type { SeedRoadmap } from './roadmap.seed.js';
 
 export const DINH_HUONG: SeedRoadmap[] = [
  {
+  "slug": "go-loi-co-phuong-phap",
+  "title": "Gỡ lỗi có phương pháp",
+  "type": "skill",
+  "icon": "Bug",
+  "color": "#be123c",
+  "description": "Tìm nguyên nhân thay vì đoán: tái hiện, khoanh vùng, thử một giả thuyết mỗi lần, rồi chặn lỗi quay lại. Có trình gỡ lỗi, trình duyệt, API, cơ sở dữ liệu, Git và sự cố khi đang chạy thật.",
+  "stages": [
+   {
+    "label": "1 · Phương pháp",
+    "nodes": [
+     {
+      "title": "Vòng lặp gỡ lỗi",
+      "subtitle": "The debugging loop",
+      "kind": "primary",
+      "description": "Có trình tự cố định khi gặp lỗi.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Debugging: 9 Indispensable Rules",
+        "url": "https://debuggingrules.com/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Tái hiện chắc chắn",
+      "subtitle": "Reproduce reliably",
+      "kind": "primary",
+      "description": "Tạo được bản tái hiện nhỏ nhất.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Stack Overflow: minimal reproducible example",
+        "url": "https://stackoverflow.com/help/minimal-reproducible-example"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Khoanh vùng bằng chia đôi",
+      "subtitle": "Bisect the problem",
+      "kind": "primary",
+      "description": "Thu hẹp phạm vi lỗi bằng ít lần thử nhất.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "git bisect",
+        "url": "https://git-scm.com/docs/git-bisect"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Đọc thông báo và stack trace",
+      "subtitle": "Read messages and traces",
+      "kind": "primary",
+      "description": "Rút được nguyên nhân từ stack trace.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Node.js: Errors",
+        "url": "https://nodejs.org/api/errors.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: năm lỗi, năm nhật ký",
+      "subtitle": "Project: five bugs, five logs",
+      "kind": "primary",
+      "description": "Có mẫu nhật ký gỡ lỗi của riêng mình.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Chromium: bug reporting guidelines",
+        "url": "https://www.chromium.org/for-testers/bug-reporting-guidelines/"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "2 · Trình gỡ lỗi",
+    "nodes": [
+     {
+      "title": "Breakpoint và đi từng bước",
+      "subtitle": "Breakpoints and stepping",
+      "kind": "primary",
+      "description": "Dùng trình gỡ lỗi thay cho in ra màn hình.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "VS Code: Debugging",
+        "url": "https://code.visualstudio.com/docs/debugtest/debugging"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Gỡ lỗi Java và Spring",
+      "subtitle": "Debug Java and Spring",
+      "kind": "primary",
+      "description": "Gỡ lỗi được ứng dụng Spring Boot.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "IntelliJ IDEA: Debugging",
+        "url": "https://www.jetbrains.com/help/idea/debugging-code.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Gắn vào tiến trình đang chạy",
+      "subtitle": "Attach to a running process",
+      "kind": "alternative",
+      "description": "Gắn trình gỡ lỗi vào ứng dụng trong container.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Node.js: Debugging",
+        "url": "https://nodejs.org/en/learn/getting-started/debugging"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: dạy lại một ca khó",
+      "subtitle": "Project: teach a hard bug",
+      "kind": "primary",
+      "description": "Kể được một ca gỡ lỗi có đầu có đuôi.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "VS Code: Node.js debugging",
+        "url": "https://code.visualstudio.com/docs/nodejs/nodejs-debugging"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "3 · Web, API, cơ sở dữ liệu",
+    "nodes": [
+     {
+      "title": "DevTools của trình duyệt",
+      "subtitle": "Browser DevTools",
+      "kind": "primary",
+      "description": "Tìm lỗi giao diện bằng đúng tab DevTools.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Chrome DevTools",
+        "url": "https://developer.chrome.com/docs/devtools"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Lần theo một request",
+      "subtitle": "Follow a request",
+      "kind": "primary",
+      "description": "Xác định đúng tầng gây lỗi API.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "curl manual",
+        "url": "https://curl.se/docs/manpage.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Lỗi ở cơ sở dữ liệu",
+      "subtitle": "Database bugs",
+      "kind": "primary",
+      "description": "Tìm được lỗi kết quả sai, truy vấn chậm và deadlock.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "PostgreSQL: Using EXPLAIN",
+        "url": "https://www.postgresql.org/docs/current/using-explain.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: một lỗi xuyên ba tầng",
+      "subtitle": "Project: a three-layer bug",
+      "kind": "primary",
+      "description": "Truy được một lỗi từ giao diện tới dữ liệu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Playwright: Trace viewer",
+        "url": "https://playwright.dev/docs/trace-viewer"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "4 · Lỗi khó và lỗi quay lại",
+    "nodes": [
+     {
+      "title": "Đồng thời, thời gian, trạng thái cũ",
+      "subtitle": "Concurrency, time, stale state",
+      "kind": "primary",
+      "description": "Tái hiện và sửa được lỗi phụ thuộc thời điểm.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "PostgreSQL: Concurrency Control",
+        "url": "https://www.postgresql.org/docs/current/mvcc.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Tìm commit và thư viện gây lỗi",
+      "subtitle": "Find the breaking change",
+      "kind": "primary",
+      "description": "Tìm đúng thay đổi gây lỗi bằng máy.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "git bisect",
+        "url": "https://git-scm.com/docs/git-bisect"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Rò rỉ bộ nhớ và chậm dần",
+      "subtitle": "Leaks and slowdowns",
+      "kind": "alternative",
+      "description": "Nhận ra và tìm được chỗ rò rỉ bộ nhớ.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Chrome DevTools: Memory",
+        "url": "https://developer.chrome.com/docs/devtools/memory-problems"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: chặn lỗi quay lại",
+      "subtitle": "Project: prevent regressions",
+      "kind": "primary",
+      "description": "Biến mỗi lỗi đã sửa thành một lớp chắn.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Google Testing Blog",
+        "url": "https://testing.googleblog.com/"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "5 · Khi đang chạy thật",
+    "nodes": [
+     {
+      "title": "Gỡ lỗi trên production an toàn",
+      "subtitle": "Debug production safely",
+      "kind": "primary",
+      "description": "Có quy tắc an toàn khi chạm vào hệ thống thật.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Google SRE Book: Effective Troubleshooting",
+        "url": "https://sre.google/sre-book/effective-troubleshooting/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Log và chỉ số làm trình gỡ lỗi",
+      "subtitle": "Logs and metrics as a debugger",
+      "kind": "primary",
+      "description": "Dựng lại chuyện đã xảy ra từ log.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "OpenTelemetry: Observability primer",
+        "url": "https://opentelemetry.io/docs/concepts/observability-primer/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Báo lỗi và postmortem",
+      "subtitle": "Bug reports and postmortems",
+      "kind": "primary",
+      "description": "Viết báo cáo lỗi và postmortem người khác dùng được.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Google SRE Book: Postmortem Culture",
+        "url": "https://sre.google/sre-book/postmortem-culture/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Dự án cuối: mười lỗi",
+      "subtitle": "Capstone: ten bugs",
+      "kind": "primary",
+      "description": "Có mười ca gỡ lỗi làm bằng chứng nghề.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Google SRE Book: Managing Incidents",
+        "url": "https://sre.google/sre-book/managing-incidents/"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   }
+  ]
+ },
+ {
   "slug": "kinh-doanh-phap-ly",
   "title": "Tiền, thuế và pháp lý căn bản cho người làm phần mềm ở Việt Nam",
   "type": "skill",
@@ -801,6 +1130,1113 @@ export const DINH_HUONG: SeedRoadmap[] = [
       "kind": "primary",
       "description": "Tự chạy được một chiến dịch tìm việc có số liệu.",
       "resources": [],
+      "side": "center"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "lap-trinh-co-ban",
+  "title": "Lập trình cơ bản",
+  "type": "skill",
+  "icon": "Code2",
+  "color": "#4d7c0f",
+  "description": "Từ dòng code đầu tiên tới một chương trình nhỏ có tệp dữ liệu, chia hàm gọn và có test. Dùng C để hiểu máy, có bài Python và JavaScript song song. Học xong thì sang lộ trình Tư duy, Git, DSA hoặc một nghề.",
+  "stages": [
+   {
+    "label": "1 · Chương trình đầu tiên",
+    "nodes": [
+     {
+      "title": "Lập trình là gì, máy chạy code ra sao",
+      "subtitle": "What programming is",
+      "kind": "primary",
+      "description": "Viết, chạy và đọc được lỗi của chương trình đầu tiên.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "CS50x",
+        "url": "https://cs50.harvard.edu/x/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dựng môi trường viết code",
+      "subtitle": "Set up your tools",
+      "kind": "primary",
+      "description": "Có chỗ viết, chạy và gỡ lỗi code.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "VS Code: C/C++",
+        "url": "https://code.visualstudio.com/docs/languages/cpp"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Biến, kiểu và nhập xuất",
+      "subtitle": "Variables, types, I/O",
+      "kind": "primary",
+      "description": "Nhập, tính và in dữ liệu đúng kiểu.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "Floating point guide",
+        "url": "https://floating-point-gui.de/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Toán tử và biểu thức",
+      "subtitle": "Operators and expressions",
+      "kind": "primary",
+      "description": "Viết được điều kiện đúng ở ranh giới.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "cppreference: C operator precedence",
+        "url": "https://en.cppreference.com/w/c/language/operator_precedence"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: máy tính hoá đơn",
+      "subtitle": "Project: bill calculator",
+      "kind": "primary",
+      "description": "Có chương trình tính tiền chạy đúng ở ranh giới.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "cppreference: printf",
+        "url": "https://en.cppreference.com/w/c/io/fprintf"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "2 · Điều khiển luồng",
+    "nodes": [
+     {
+      "title": "Rẽ nhánh",
+      "subtitle": "Branching",
+      "kind": "primary",
+      "description": "Viết được rẽ nhánh phủ hết các ca.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "MDN: Making decisions",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Vòng lặp",
+      "subtitle": "Loops",
+      "kind": "primary",
+      "description": "Viết vòng lặp đúng ở cả hai đầu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Python Tutor: xem code chạy từng dòng",
+        "url": "https://pythontutor.com/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Vòng lặp lồng nhau",
+      "subtitle": "Nested loops",
+      "kind": "primary",
+      "description": "Dùng vòng lồng và ước lượng số bước.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "CS50: Algorithms",
+        "url": "https://cs50.harvard.edu/x/weeks/3/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Truy vết bằng tay và gỡ lỗi",
+      "subtitle": "Trace and debug",
+      "kind": "primary",
+      "description": "Tìm lỗi bằng cách truy vết thay vì đoán.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "VS Code: Debugging",
+        "url": "https://code.visualstudio.com/docs/debugtest/debugging"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Dự án: trò chơi đoán số",
+      "subtitle": "Project: number guessing game",
+      "kind": "primary",
+      "description": "Có một trò chơi nhỏ chịu được nhập sai.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "MDN: Guess the number",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/A_first_splash"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "3 · Hàm và cách tổ chức",
+    "nodes": [
+     {
+      "title": "Viết và gọi hàm",
+      "subtitle": "Write and call functions",
+      "kind": "primary",
+      "description": "Tách được chương trình thành các hàm rõ việc.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "MDN: Functions",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Phạm vi biến và ngăn xếp lời gọi",
+      "subtitle": "Scope and the call stack",
+      "kind": "primary",
+      "description": "Giải thích biến nào sống ở đâu, tới khi nào.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Python Tutor",
+        "url": "https://pythontutor.com/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Kiểm thử hàm của mình",
+      "subtitle": "Test your own functions",
+      "kind": "primary",
+      "description": "Có bộ kiểm nhỏ cho hàm tự viết.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "cppreference: assert",
+        "url": "https://en.cppreference.com/w/c/error/assert"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Đệ quy nhập môn",
+      "subtitle": "Intro to recursion",
+      "kind": "alternative",
+      "description": "Viết được hàm đệ quy có ca dừng đúng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "CS50: Data Structures",
+        "url": "https://cs50.harvard.edu/x/weeks/5/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: chương trình có menu",
+      "subtitle": "Project: a menu program",
+      "kind": "primary",
+      "description": "Tổ chức được một chương trình nhiều chức năng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Google C++ Style Guide: Functions",
+        "url": "https://google.github.io/styleguide/cppguide.html"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "4 · Dữ liệu và bộ nhớ",
+    "nodes": [
+     {
+      "title": "Mảng và các mẫu duyệt",
+      "subtitle": "Arrays and traversal patterns",
+      "kind": "primary",
+      "description": "Dùng thành thạo năm mẫu duyệt mảng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "CS50: Arrays",
+        "url": "https://cs50.harvard.edu/x/weeks/2/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Chuỗi ký tự",
+      "subtitle": "Strings",
+      "kind": "primary",
+      "description": "Xử lý và kiểm được dữ liệu chữ.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "cppreference: C strings",
+        "url": "https://en.cppreference.com/w/c/string/byte"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Con trỏ và bộ nhớ",
+      "subtitle": "Pointers and memory",
+      "kind": "primary",
+      "description": "Giải thích được địa chỉ, tham chiếu và cấp phát.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "AddressSanitizer",
+        "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Gộp dữ liệu bằng struct và object",
+      "subtitle": "Structs and objects",
+      "kind": "primary",
+      "description": "Mô hình được một thứ ngoài đời bằng dữ liệu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "MDN: Object basics",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Object_basics"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: quản lý danh sách trong bộ nhớ",
+      "subtitle": "Project: in-memory list manager",
+      "kind": "primary",
+      "description": "Có chương trình quản lý đủ thêm, xem, sửa, xoá, tìm.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "cppreference: struct",
+        "url": "https://en.cppreference.com/w/c/language/struct"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "5 · Tệp, thư viện, dự án thật",
+    "nodes": [
+     {
+      "title": "Đọc và ghi tệp",
+      "subtitle": "Read and write files",
+      "kind": "primary",
+      "description": "Lưu và nạp dữ liệu từ tệp, chịu được dòng hỏng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Python: csv",
+        "url": "https://docs.python.org/3/library/csv.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Đọc tài liệu và dùng thư viện",
+      "subtitle": "Read docs, use libraries",
+      "kind": "primary",
+      "description": "Tự học được một hàm mới từ tài liệu gốc.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Python Standard Library",
+        "url": "https://docs.python.org/3/library/"
+       },
+       {
+        "type": "official",
+        "title": "DevDocs",
+        "url": "https://devdocs.io/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Viết code cho người khác đọc",
+      "subtitle": "Write readable code",
+      "kind": "primary",
+      "description": "Viết code người khác đọc hiểu nhanh.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Google Style Guides",
+        "url": "https://google.github.io/styleguide/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: sổ theo dõi có lưu tệp",
+      "subtitle": "Project: a tracker with file storage",
+      "kind": "primary",
+      "description": "Có một chương trình của riêng mình, dùng thật và nằm trên GitHub.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "GitHub: About READMEs",
+        "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "linux-co-ban",
+  "title": "Linux và dòng lệnh",
+  "type": "skill",
+  "icon": "Terminal",
+  "color": "#b45309",
+  "description": "Từ dấu nhắc đầu tiên tới một máy chủ tự dựng, chạy dịch vụ và chẩn đoán được khi hỏng. Học được trên macOS, WSL2 hoặc một máy ảo. Mỗi bước có việc gõ tay và tiêu chí đạt.",
+  "stages": [
+   {
+    "label": "1 · Dấu nhắc và hệ thống tệp",
+    "nodes": [
+     {
+      "title": "Có một shell Linux thật để tập",
+      "subtitle": "Get a real Linux shell",
+      "kind": "primary",
+      "description": "Có một môi trường Linux để tập mà không sợ hỏng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Install WSL",
+        "url": "https://learn.microsoft.com/en-us/windows/wsl/install"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Đi lại trong cây thư mục",
+      "subtitle": "Navigate the filesystem",
+      "kind": "primary",
+      "description": "Biết mình đang ở đâu và tìm được thứ cần tìm.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Filesystem Hierarchy Standard",
+        "url": "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Tạo, chép, chuyển, xoá an toàn",
+      "subtitle": "Create, copy, move, delete safely",
+      "kind": "primary",
+      "description": "Thao tác hàng loạt với tệp mà không mất dữ liệu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "GNU Coreutils",
+        "url": "https://www.gnu.org/software/coreutils/manual/coreutils.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Tìm bằng find và grep",
+      "subtitle": "Find things with find and grep",
+      "kind": "primary",
+      "description": "Tìm được tệp và nội dung trên máy lạ.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "GNU Findutils",
+        "url": "https://www.gnu.org/software/findutils/"
+       },
+       {
+        "type": "official",
+        "title": "GNU grep",
+        "url": "https://www.gnu.org/software/grep/manual/grep.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Dự án: sửa gói bàn giao lộn xộn",
+      "subtitle": "Project: fix a messy handover",
+      "kind": "primary",
+      "description": "Dọn được một thư mục lạ mà không làm mất gì.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "GNU tar",
+        "url": "https://www.gnu.org/software/tar/manual/tar.html"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "2 · Ống dẫn và xử lý văn bản",
+    "nodes": [
+     {
+      "title": "Ba dòng chuẩn và chuyển hướng",
+      "subtitle": "Standard streams",
+      "kind": "primary",
+      "description": "Điều khiển được kết quả và lỗi đi đâu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Bash: Redirections",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Redirections.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Ghép lệnh bằng ống dẫn",
+      "subtitle": "Compose with pipes",
+      "kind": "primary",
+      "description": "Trả lời câu hỏi về dữ liệu văn bản bằng một dòng lệnh.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Bash: Pipelines",
+        "url": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "sed và awk vừa đủ dùng",
+      "subtitle": "Just enough sed and awk",
+      "kind": "primary",
+      "description": "Sửa và tổng hợp văn bản không cần mở trình soạn thảo.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "GNU sed",
+        "url": "https://www.gnu.org/software/sed/manual/sed.html"
+       },
+       {
+        "type": "official",
+        "title": "GNU awk",
+        "url": "https://www.gnu.org/software/gawk/manual/gawk.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: điều tra một sự cố bằng log",
+      "subtitle": "Project: investigate from logs",
+      "kind": "primary",
+      "description": "Tìm ra nguyên nhân sự cố từ tệp log bằng dòng lệnh.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "journalctl",
+        "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "3 · Quyền, người dùng, tiến trình",
+    "nodes": [
+     {
+      "title": "Đọc và đổi quyền",
+      "subtitle": "Read and change permissions",
+      "kind": "primary",
+      "description": "Đặt đúng quyền cho tệp dùng chung.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "chmod(1)",
+        "url": "https://man7.org/linux/man-pages/man1/chmod.1.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Người dùng, nhóm và sudo",
+      "subtitle": "Users, groups and sudo",
+      "kind": "primary",
+      "description": "Cấp đúng quyền quản trị cần thiết.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "sudoers",
+        "url": "https://www.sudo.ws/docs/man/sudoers.man/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Tiến trình và tín hiệu",
+      "subtitle": "Processes and signals",
+      "kind": "primary",
+      "description": "Dừng một tiến trình đúng cách và giải thích được.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "signal(7)",
+        "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Dự án: máy nhiều người dùng",
+      "subtitle": "Project: a shared machine",
+      "kind": "primary",
+      "description": "Dựng được một máy dùng chung có phân quyền đúng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "CIS Benchmarks: giới thiệu",
+        "url": "https://www.cisecurity.org/cis-benchmarks"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "4 · Viết script Bash",
+    "nodes": [
+     {
+      "title": "Biến, dấu nháy, điều kiện",
+      "subtitle": "Variables, quoting, conditions",
+      "kind": "primary",
+      "description": "Viết được script nhỏ không vỡ khi gặp dữ liệu lạ.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Bash Reference Manual",
+        "url": "https://www.gnu.org/software/bash/manual/bash.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Vòng lặp, hàm và tham số",
+      "subtitle": "Loops, functions, arguments",
+      "kind": "primary",
+      "description": "Viết script có tham số, chạy thử được trước.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "ShellCheck",
+        "url": "https://www.shellcheck.net/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Script chịu được lỗi",
+      "subtitle": "Scripts that fail safely",
+      "kind": "primary",
+      "description": "Viết script tự dọn và tự báo khi hỏng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "ShellCheck Wiki",
+        "url": "https://www.shellcheck.net/wiki/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Dự án: script sao lưu có kiểm chứng",
+      "subtitle": "Project: a verified backup script",
+      "kind": "primary",
+      "description": "Có script sao lưu tự kiểm được bằng khôi phục.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "GNU tar",
+        "url": "https://www.gnu.org/software/tar/manual/tar.html"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "5 · Mạng, dịch vụ, vận hành",
+    "nodes": [
+     {
+      "title": "SSH và chuyển tệp",
+      "subtitle": "SSH and file transfer",
+      "kind": "primary",
+      "description": "Vào máy chủ và chuyển tệp an toàn.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "OpenSSH manual",
+        "url": "https://www.openssh.com/manual.html"
+       },
+       {
+        "type": "official",
+        "title": "rsync",
+        "url": "https://download.samba.org/pub/rsync/rsync.1"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Gói phần mềm, đĩa và log",
+      "subtitle": "Packages, disk and logs",
+      "kind": "primary",
+      "description": "Tìm ra thứ làm đầy đĩa và đọc log dịch vụ.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Ubuntu Server documentation",
+        "url": "https://documentation.ubuntu.com/server/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Chạy ứng dụng bằng systemd",
+      "subtitle": "Run an app with systemd",
+      "kind": "primary",
+      "description": "Biến một chương trình thành dịch vụ tự phục hồi.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "systemd.service",
+        "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Chẩn đoán một máy chủ lạ",
+      "subtitle": "Diagnose an unfamiliar server",
+      "kind": "primary",
+      "description": "Chẩn đoán máy chủ lạ theo một trình tự cố định.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "The USE Method (Brendan Gregg)",
+        "url": "https://www.brendangregg.com/usemethod.html"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: máy chủ từ số 0",
+      "subtitle": "Project: a server from scratch",
+      "kind": "primary",
+      "description": "Tự dựng và vận hành được một máy chủ Linux.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "nginx: Beginner's Guide",
+        "url": "https://nginx.org/en/docs/beginners_guide.html"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "mang-may-tinh",
+  "title": "Mạng máy tính cho lập trình viên",
+  "type": "skill",
+  "icon": "Network",
+  "color": "#0369a1",
+  "description": "Hiểu một request đi qua những đâu, đọc được gói tin, và chẩn đoán đúng tầng khi mạng hỏng. Đủ cho backend, DevOps, an ninh và phỏng vấn; không đi vào cấu hình thiết bị của hãng.",
+  "stages": [
+   {
+    "label": "1 · Bức tranh toàn cảnh",
+    "nodes": [
+     {
+      "title": "Hành trình của một địa chỉ web",
+      "subtitle": "What happens when you open a URL",
+      "kind": "primary",
+      "description": "Kể được đường đi của một request kèm số đo.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "MDN: How the web works",
+        "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Mô hình tầng và đóng gói",
+      "subtitle": "Layers and encapsulation",
+      "kind": "primary",
+      "description": "Đọc được một gói tin theo từng tầng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Wireshark User’s Guide",
+        "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Cổng và socket",
+      "subtitle": "Ports and sockets",
+      "kind": "primary",
+      "description": "Giải quyết được lỗi cổng và địa chỉ nghe.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "ss(8)",
+        "url": "https://man7.org/linux/man-pages/man8/ss.8.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Dự án: giải phẫu một request",
+      "subtitle": "Project: dissect one request",
+      "kind": "primary",
+      "description": "Chứng minh được đường đi của một request bằng dữ liệu thật.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Chrome DevTools: Network",
+        "url": "https://developer.chrome.com/docs/devtools/network"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "2 · Địa chỉ, định tuyến, DNS",
+    "nodes": [
+     {
+      "title": "IPv4, CIDR và chia mạng con",
+      "subtitle": "IPv4, CIDR and subnetting",
+      "kind": "primary",
+      "description": "Chia được dải địa chỉ cho một hệ thống.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "RFC 1918",
+        "url": "https://www.rfc-editor.org/rfc/rfc1918"
+       },
+       {
+        "type": "official",
+        "title": "RFC 4632: CIDR",
+        "url": "https://www.rfc-editor.org/rfc/rfc4632"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "NAT và mạng Docker",
+      "subtitle": "NAT and Docker networks",
+      "kind": "primary",
+      "description": "Giải thích và sửa được lỗi kết nối giữa container.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Docker: Networking",
+        "url": "https://docs.docker.com/engine/network/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "DNS từ gốc tới bản ghi",
+      "subtitle": "DNS from root to record",
+      "kind": "primary",
+      "description": "Đọc và lên kế hoạch đổi DNS không làm gián đoạn.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "RFC 1034",
+        "url": "https://www.rfc-editor.org/rfc/rfc1034"
+       },
+       {
+        "type": "article",
+        "title": "Cloudflare: What is DNS?",
+        "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: chuyển máy chủ không gián đoạn",
+      "subtitle": "Project: move a server",
+      "kind": "primary",
+      "description": "Chuyển được một dịch vụ sang máy khác có kế hoạch quay lui.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "dig",
+        "url": "https://bind9.readthedocs.io/en/latest/manpages.html"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "3 · TCP, UDP và TLS",
+    "nodes": [
+     {
+      "title": "TCP: bắt tay, tin cậy, đóng",
+      "subtitle": "TCP end to end",
+      "kind": "primary",
+      "description": "Đọc được vòng đời một kết nối TCP.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "RFC 9293: TCP",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "UDP và QUIC",
+      "subtitle": "UDP and QUIC",
+      "kind": "primary",
+      "description": "Chọn được giữa TCP và UDP có lý do.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "RFC 9000: QUIC",
+        "url": "https://www.rfc-editor.org/rfc/rfc9000"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "TLS và chứng chỉ",
+      "subtitle": "TLS and certificates",
+      "kind": "primary",
+      "description": "Kiểm và theo dõi được chứng chỉ của một trang.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "RFC 8446: TLS 1.3",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+       },
+       {
+        "type": "official",
+        "title": "Let’s Encrypt: How it works",
+        "url": "https://letsencrypt.org/how-it-works/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Dự án: siết HTTPS cho một trang",
+      "subtitle": "Project: harden HTTPS",
+      "kind": "primary",
+      "description": "Siết được HTTPS và chứng minh kết quả.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Mozilla: Server Side TLS",
+        "url": "https://wiki.mozilla.org/Security/Server_Side_TLS"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "4 · HTTP, cache, cân bằng tải",
+    "nodes": [
+     {
+      "title": "HTTP từ 1.1 tới 3",
+      "subtitle": "HTTP 1.1 to 3",
+      "kind": "primary",
+      "description": "Đọc và viết được request HTTP đúng ngữ nghĩa.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "RFC 9110: HTTP Semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+       },
+       {
+        "type": "official",
+        "title": "MDN: HTTP",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Cache và CDN",
+      "subtitle": "Caching and CDNs",
+      "kind": "primary",
+      "description": "Viết được chính sách cache an toàn.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "RFC 9111: HTTP Caching",
+        "url": "https://www.rfc-editor.org/rfc/rfc9111"
+       },
+       {
+        "type": "official",
+        "title": "MDN: HTTP caching",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Proxy và cân bằng tải",
+      "subtitle": "Proxies and load balancing",
+      "kind": "primary",
+      "description": "Đọc đúng lỗi cổng và cấu hình được cân bằng tải.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "nginx: HTTP Load Balancing",
+        "url": "https://docs.nginx.com/nginx/admin-guide/load-balancer/http-load-balancer/"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Kết nối thời gian thực",
+      "subtitle": "Real-time connections",
+      "kind": "primary",
+      "description": "Chọn đúng kiểu kết nối thời gian thực.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "MDN: Server-sent events",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
+       },
+       {
+        "type": "official",
+        "title": "RFC 6455: WebSocket",
+        "url": "https://www.rfc-editor.org/rfc/rfc6455"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: tầng vào của một hệ thống",
+      "subtitle": "Project: build the edge",
+      "kind": "primary",
+      "description": "Dựng được tầng vào chịu được một máy hỏng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "nginx documentation",
+        "url": "https://nginx.org/en/docs/"
+       }
+      ],
+      "side": "center"
+     }
+    ]
+   },
+   {
+    "label": "5 · Chẩn đoán và phỏng vấn",
+    "nodes": [
+     {
+      "title": "Công cụ đo đường đi",
+      "subtitle": "Path measurement tools",
+      "kind": "primary",
+      "description": "Đo và nói được mạng chậm ở đâu.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "curl: everything",
+        "url": "https://everything.curl.dev/"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Bắt và đọc gói tin",
+      "subtitle": "Capture and read packets",
+      "kind": "primary",
+      "description": "Dùng gói tin làm bằng chứng khi gỡ lỗi.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "tcpdump",
+        "url": "https://www.tcpdump.org/manpages/tcpdump.1.html"
+       }
+      ],
+      "side": "right"
+     },
+     {
+      "title": "Bảng kiểm theo tầng",
+      "subtitle": "Layer-by-layer checklist",
+      "kind": "primary",
+      "description": "Có bảng kiểm riêng để khoanh lỗi mạng.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Node.js: Common system errors",
+        "url": "https://nodejs.org/api/errors.html#common-system-errors"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Trả lời câu hỏi mạng khi phỏng vấn",
+      "subtitle": "Networking interview answers",
+      "kind": "primary",
+      "description": "Trả lời trôi chảy câu hỏi mạng kinh điển.",
+      "resources": [
+       {
+        "type": "article",
+        "title": "What happens when…",
+        "url": "https://github.com/alex/what-happens-when"
+       }
+      ],
+      "side": "left"
+     },
+     {
+      "title": "Dự án: chẩn đoán một sự cố",
+      "subtitle": "Project: diagnose an outage",
+      "kind": "primary",
+      "description": "Chẩn đoán trọn một sự cố mạng và viết lại.",
+      "resources": [
+       {
+        "type": "official",
+        "title": "Google SRE Book: Postmortem Culture",
+        "url": "https://sre.google/sre-book/postmortem-culture/"
+       }
+      ],
       "side": "center"
      }
     ]
@@ -3430,3 +4866,1075 @@ export const DINH_HUONG: SeedRoadmap[] = [
   ]
  }
 ];
+
+/** Bước bổ sung cho lộ trình kỹ thuật có sẵn — nguồn: _nguon/mo-rong/<slug>.txt. */
+export const MO_RONG_CHANG: Record<string, SeedRoadmap['stages']> = {
+ "cloud-architect": [
+  {
+   "label": "Nền tảng Cloud",
+   "nodes": [
+    {
+     "title": "Tài khoản an toàn và trần chi phí",
+     "subtitle": "Safe account and budgets",
+     "kind": "primary",
+     "description": "Có tài khoản học tập không sợ hoá đơn bất ngờ.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS Budgets",
+       "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Máy ảo và ổ đĩa",
+     "subtitle": "Compute and block storage",
+     "kind": "primary",
+     "description": "Dựng máy ảo không cần cấu hình tay.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Amazon EC2 User Guide",
+       "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Kho đối tượng và chọn chỗ lưu",
+     "subtitle": "Storage choices",
+     "kind": "primary",
+     "description": "Chọn được nơi lưu theo cách dùng và chi phí.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Amazon S3: Storage classes",
+       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Cơ sở dữ liệu quản lý sẵn",
+     "subtitle": "Managed databases",
+     "kind": "primary",
+     "description": "Chọn và khôi phục được cơ sở dữ liệu trên cloud.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Amazon RDS: Backup and restore",
+       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_CommonTasks.BackupRestore.html"
+      }
+     ],
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "label": "Thiết kế theo Well-Architected",
+   "nodes": [
+    {
+     "title": "Từ yêu cầu tới quyết định",
+     "subtitle": "Requirements to decisions",
+     "kind": "primary",
+     "description": "Biến yêu cầu mơ hồ thành mục tiêu kiến trúc.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS Well-Architected",
+       "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Tự co giãn và cân bằng tải",
+     "subtitle": "Autoscaling and load balancing",
+     "kind": "primary",
+     "description": "Dựng được tầng ứng dụng tự co giãn.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "EC2 Auto Scaling",
+       "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Tách rời bằng hàng đợi và sự kiện",
+     "subtitle": "Decouple with queues and events",
+     "kind": "primary",
+     "description": "Tách hai dịch vụ để lỗi không lan.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Amazon SQS: Dead-letter queues",
+       "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Container trên cloud",
+     "subtitle": "Containers in the cloud",
+     "kind": "primary",
+     "description": "Chạy container trên cloud và bảo vệ được lựa chọn.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Amazon ECS",
+       "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Dự án: chạy một buổi đánh giá kiến trúc",
+     "subtitle": "Project: run an architecture review",
+     "kind": "primary",
+     "description": "Dẫn được một buổi đánh giá kiến trúc.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS Well-Architected Tool",
+       "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/intro.html"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  },
+  {
+   "label": "Mạng, Danh tính & Bảo mật",
+   "nodes": [
+    {
+     "title": "Dựng VPC ba tầng",
+     "subtitle": "Build a three-tier VPC",
+     "kind": "primary",
+     "description": "Dựng được mạng ba tầng đúng ranh giới.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Amazon VPC",
+       "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Viết và thu hẹp chính sách IAM",
+     "subtitle": "Write least-privilege policies",
+     "kind": "primary",
+     "description": "Viết được quyền tối thiểu và bỏ khoá dài hạn.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "IAM: Best practices",
+       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Mã hoá, bí mật, phát hiện",
+     "subtitle": "Encryption, secrets, detection",
+     "kind": "primary",
+     "description": "Có kế hoạch phát hiện và xử lý khi lộ khoá.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS CloudTrail",
+       "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Dự án: nền tài khoản cho một công ty nhỏ",
+     "subtitle": "Project: a small landing zone",
+     "kind": "primary",
+     "description": "Dựng được nền nhiều tài khoản có luật chặn.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS Control Tower",
+       "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  },
+  {
+   "label": "Hạ tầng bằng code và vận hành",
+   "nodes": [
+    {
+     "title": "Terraform cho hạ tầng cloud",
+     "subtitle": "Terraform on the cloud",
+     "kind": "primary",
+     "description": "Quản lý hạ tầng cloud bằng code.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Terraform: AWS tutorials",
+       "url": "https://developer.hashicorp.com/terraform/tutorials/aws-get-started"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Đường ống triển khai",
+     "subtitle": "Delivery pipeline",
+     "kind": "primary",
+     "description": "Có đường ống triển khai an toàn lên cloud.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "GitHub: OIDC in AWS",
+       "url": "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Quan sát và cảnh báo",
+     "subtitle": "Observability on the cloud",
+     "kind": "primary",
+     "description": "Biết hệ thống hỏng trước khi người dùng gọi.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Google SRE Workbook: Alerting on SLOs",
+       "url": "https://sre.google/workbook/alerting-on-slos/"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Diễn tập khôi phục thảm hoạ",
+     "subtitle": "Disaster recovery drill",
+     "kind": "primary",
+     "description": "Chứng minh được thời gian khôi phục bằng số.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS: Disaster recovery options",
+       "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  },
+  {
+   "label": "Chi phí, Đa cloud & Chứng chỉ",
+   "nodes": [
+    {
+     "title": "Đọc và cắt hoá đơn",
+     "subtitle": "Read and cut the bill",
+     "kind": "primary",
+     "description": "Giải thích và giảm được chi phí một hệ thống.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS Pricing Calculator",
+       "url": "https://calculator.aws/"
+      },
+      {
+       "type": "official",
+       "title": "FinOps Framework",
+       "url": "https://www.finops.org/framework/"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Di chuyển lên cloud",
+     "subtitle": "Cloud migration",
+     "kind": "primary",
+     "description": "Lập được kế hoạch di chuyển theo đợt.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS Prescriptive Guidance: 7 Rs",
+       "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Ôn thi có đề thử",
+     "subtitle": "Exam prep with mocks",
+     "kind": "alternative",
+     "description": "Biết mình sẵn sàng thi hay chưa bằng điểm đề thử.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS Certified Solutions Architect – Associate",
+       "url": "https://aws.amazon.com/certification/certified-solutions-architect-associate/"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Phỏng vấn kiến trúc cloud",
+     "subtitle": "Cloud architecture interviews",
+     "kind": "primary",
+     "description": "Bảo vệ được một thiết kế cloud trước người phản biện.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "AWS Architecture Center",
+       "url": "https://aws.amazon.com/architecture/"
+      }
+     ],
+     "side": "left"
+    }
+   ]
+  }
+ ],
+ "data-engineer": [
+  {
+   "label": "Nền tảng",
+   "nodes": [
+    {
+     "title": "Python cho công việc dữ liệu",
+     "subtitle": "Python for data work",
+     "kind": "primary",
+     "description": "Viết được bước xử lý tệp lớn bền.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Python: csv",
+       "url": "https://docs.python.org/3/library/csv.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Gọi API nguồn cho đúng",
+     "subtitle": "Pull from source APIs",
+     "kind": "primary",
+     "description": "Kéo dữ liệu từ API không thiếu không trùng.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "GitHub REST: pagination",
+       "url": "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Thiết kế cơ sở dữ liệu nguồn",
+     "subtitle": "Source database design",
+     "kind": "primary",
+     "description": "Đánh giá được bảng nguồn trước khi nạp.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "PostgreSQL: Constraints",
+       "url": "https://www.postgresql.org/docs/current/ddl-constraints.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Linux, Docker và Git đủ dùng",
+     "subtitle": "Ops basics for data",
+     "kind": "primary",
+     "description": "Đóng gói được một bước dữ liệu.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Docker: Build best practices",
+       "url": "https://docs.docker.com/build/building/best-practices/"
+      }
+     ],
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "label": "Mô hình hoá & Kho dữ liệu",
+   "nodes": [
+    {
+     "title": "Chọn mức chi tiết của bảng sự kiện",
+     "subtitle": "Declare the grain",
+     "kind": "primary",
+     "description": "Tuyên bố đúng mức chi tiết cho bảng sự kiện.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Kimball: Grain",
+       "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Chiều thay đổi theo thời gian",
+     "subtitle": "Slowly changing dimensions",
+     "kind": "primary",
+     "description": "Giữ được lịch sử của một chiều.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "dbt: Snapshots",
+       "url": "https://docs.getdbt.com/docs/build/snapshots"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Kimball, Inmon, Data Vault",
+     "subtitle": "Modeling approaches",
+     "kind": "alternative",
+     "description": "Đọc và chọn được cách mô hình hoá.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Kimball techniques",
+       "url": "https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Hàm cửa sổ cho phân tích",
+     "subtitle": "Window functions",
+     "kind": "primary",
+     "description": "Viết được truy vấn phân tích theo thời gian.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "PostgreSQL: Window Functions",
+       "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Dự án: kho dữ liệu nhỏ cho cửa hàng",
+     "subtitle": "Project: a small warehouse",
+     "kind": "primary",
+     "description": "Có một kho dữ liệu nhỏ đối soát được.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "dbt: How we structure projects",
+       "url": "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  },
+  {
+   "label": "Ingest: Batch, CDC & Streaming",
+   "nodes": [
+    {
+     "title": "Nạp tăng dần và chạy lại an toàn",
+     "subtitle": "Incremental and idempotent loads",
+     "kind": "primary",
+     "description": "Viết bước nạp chạy lại được.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "PostgreSQL: INSERT … ON CONFLICT",
+       "url": "https://www.postgresql.org/docs/current/sql-insert.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Kafka: topic, partition, offset",
+     "subtitle": "Kafka core concepts",
+     "kind": "primary",
+     "description": "Giải thích và chạy được luồng Kafka cơ bản.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Apache Kafka: Introduction",
+       "url": "https://kafka.apache.org/intro"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Dạng dữ liệu và đổi lược đồ",
+     "subtitle": "Serialization and schema evolution",
+     "kind": "primary",
+     "description": "Đổi lược đồ không làm gãy bên đọc.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Apache Avro: Specification",
+       "url": "https://avro.apache.org/docs/"
+      },
+      {
+       "type": "official",
+       "title": "Protocol Buffers: Updating",
+       "url": "https://protobuf.dev/programming-guides/proto3/#updating"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Đúng một lần nghĩa là gì",
+     "subtitle": "Delivery guarantees",
+     "kind": "primary",
+     "description": "Xử lý sự kiện không đếm trùng.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Kafka: Message Delivery Semantics",
+       "url": "https://kafka.apache.org/documentation/#semantics"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Dự án: luồng sự kiện vào kho",
+     "subtitle": "Project: events to warehouse",
+     "kind": "primary",
+     "description": "Có luồng sự kiện vào kho chịu được lỗi.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Debezium tutorial",
+       "url": "https://debezium.io/documentation/reference/stable/tutorial.html"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  },
+  {
+   "label": "Dữ liệu lớn & Lakehouse",
+   "nodes": [
+    {
+     "title": "Khi nào cần dữ liệu lớn",
+     "subtitle": "Do you need big data?",
+     "kind": "primary",
+     "description": "Quyết định có cần hệ phân tán không bằng số.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "DuckDB: Why DuckDB",
+       "url": "https://duckdb.org/why_duckdb"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Phân vùng và lệch dữ liệu",
+     "subtitle": "Partitioning and skew",
+     "kind": "primary",
+     "description": "Chọn được cách phân vùng hợp lý.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Spark: Performance Tuning",
+       "url": "https://spark.apache.org/docs/latest/sql-performance-tuning.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Dự án: hồ dữ liệu thu nhỏ",
+     "subtitle": "Project: a mini lakehouse",
+     "kind": "primary",
+     "description": "Dùng được bảng có phiên bản trên kho đối tượng.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Delta Lake quickstart",
+       "url": "https://docs.delta.io/latest/quick-start.html"
+      },
+      {
+       "type": "official",
+       "title": "Apache Iceberg",
+       "url": "https://iceberg.apache.org/spark-quickstart/"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  },
+  {
+   "label": "Điều phối, Chất lượng & Vận hành",
+   "nodes": [
+    {
+     "title": "Lập lịch bằng DAG",
+     "subtitle": "Orchestrate with DAGs",
+     "kind": "primary",
+     "description": "Điều phối được đường ống có thử lại và chạy bù.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Apache Airflow: Best Practices",
+       "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Kiểm chất lượng tự động",
+     "subtitle": "Automated data tests",
+     "kind": "primary",
+     "description": "Chặn dữ liệu xấu trước khi tới người đọc.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "dbt: Data tests",
+       "url": "https://docs.getdbt.com/docs/build/data-tests"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Dữ liệu cá nhân và quyền truy cập",
+     "subtitle": "Privacy and access",
+     "kind": "primary",
+     "description": "Bảo vệ được dữ liệu cá nhân trong kho.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "PostgreSQL: Row Security",
+       "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Phỏng vấn Data Engineer",
+     "subtitle": "Data engineering interviews",
+     "kind": "primary",
+     "description": "Trình bày được một thiết kế đường ống dữ liệu.",
+     "resources": [
+      {
+       "type": "article",
+       "title": "Data Engineering Cookbook",
+       "url": "https://github.com/andkret/Cookbook"
+      }
+     ],
+     "side": "left"
+    }
+   ]
+  }
+ ],
+ "data-scientist": [
+  {
+   "label": "Statistics",
+   "nodes": [
+    {
+     "title": "Xác suất có điều kiện và Bayes",
+     "subtitle": "Conditional probability",
+     "kind": "primary",
+     "description": "Tính và giải thích được xác suất có điều kiện.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Seeing Theory",
+       "url": "https://seeing-theory.brown.edu/"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Phân phối hay gặp",
+     "subtitle": "Common distributions",
+     "kind": "primary",
+     "description": "Nhận ra phân phối phù hợp với dữ liệu.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "SciPy: Statistics",
+       "url": "https://docs.scipy.org/doc/scipy/tutorial/stats.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Khoảng tin cậy và kiểm định",
+     "subtitle": "Intervals and tests",
+     "kind": "primary",
+     "description": "Kiểm định và viết kết luận trung thực.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "ASA: Statement on p-values",
+       "url": "https://www.tandfonline.com/doi/full/10.1080/00031305.2016.1154108"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Thiết kế thử nghiệm A/B",
+     "subtitle": "A/B testing",
+     "kind": "primary",
+     "description": "Thiết kế được một thử nghiệm A/B có cỡ mẫu.",
+     "resources": [
+      {
+       "type": "article",
+       "title": "How Not To Run an A/B Test",
+       "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Dự án: báo cáo thống kê trọn vẹn",
+     "subtitle": "Project: a full statistical report",
+     "kind": "primary",
+     "description": "Có một báo cáo thống kê tái lập được.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Our World in Data",
+       "url": "https://ourworldindata.org/"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  },
+  {
+   "label": "Exploratory Data Analysis",
+   "nodes": [
+    {
+     "title": "Đặt câu hỏi trước khi mở dữ liệu",
+     "subtitle": "Frame the question",
+     "kind": "primary",
+     "description": "Viết được đề bài dữ liệu rõ quyết định.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Google: Problem framing",
+       "url": "https://developers.google.com/machine-learning/problem-framing"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Dữ liệu gọn gàng",
+     "subtitle": "Tidy data",
+     "kind": "primary",
+     "description": "Làm sạch dữ liệu bằng code chạy lại được.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Tidy Data (Hadley Wickham)",
+       "url": "https://vita.had.co.nz/papers/tidy-data.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Đọc quan hệ mà không vội kết luận",
+     "subtitle": "Relationships without overclaiming",
+     "kind": "primary",
+     "description": "Mô tả quan hệ trong dữ liệu đúng mức.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Matplotlib: Anscombe’s quartet",
+       "url": "https://matplotlib.org/stable/gallery/specialty_plots/anscombe.html"
+      }
+     ],
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "label": "Machine Learning",
+   "nodes": [
+    {
+     "title": "Mốc so sánh và chia dữ liệu",
+     "subtitle": "Baselines and splits",
+     "kind": "primary",
+     "description": "Đánh giá mô hình so với một mốc hợp lý.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "scikit-learn: Dummy estimators",
+       "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#dummy-estimators"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Rò rỉ dữ liệu",
+     "subtitle": "Data leakage",
+     "kind": "primary",
+     "description": "Phát hiện và chặn được rò rỉ dữ liệu.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "scikit-learn: Common pitfalls",
+       "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Cây, rừng và boosting",
+     "subtitle": "Trees and boosting",
+     "kind": "primary",
+     "description": "Chọn được mô hình cho dữ liệu bảng.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "scikit-learn: Ensembles",
+       "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Chọn thước đo và ngưỡng",
+     "subtitle": "Metrics and thresholds",
+     "kind": "primary",
+     "description": "Chọn ngưỡng theo hậu quả thật.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "scikit-learn: Tuning the decision threshold",
+       "url": "https://scikit-learn.org/stable/modules/classification_threshold.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Giải thích mô hình và công bằng",
+     "subtitle": "Explain and check fairness",
+     "kind": "primary",
+     "description": "Giải thích mô hình và nêu giới hạn trung thực.",
+     "resources": [
+      {
+       "type": "article",
+       "title": "Interpretable Machine Learning",
+       "url": "https://christophm.github.io/interpretable-ml-book/"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Dự án: dự đoán có quyết định đi kèm",
+     "subtitle": "Project: predict and decide",
+     "kind": "primary",
+     "description": "Có dự án học máy gắn với quyết định thật.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Kaggle Learn",
+       "url": "https://www.kaggle.com/learn"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  },
+  {
+   "label": "MLOps & Thực hành",
+   "nodes": [
+    {
+     "title": "Notebook tái lập được",
+     "subtitle": "Reproducible notebooks",
+     "kind": "primary",
+     "description": "Giao được phân tích người khác chạy lại được.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Jupyter: nbconvert execute",
+       "url": "https://nbconvert.readthedocs.io/en/latest/execute_api.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Đưa mô hình thành API",
+     "subtitle": "Serve a model as an API",
+     "kind": "primary",
+     "description": "Phục vụ mô hình qua API có kiểm đầu vào.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "scikit-learn: Model persistence",
+       "url": "https://scikit-learn.org/stable/model_persistence.html"
+      },
+      {
+       "type": "official",
+       "title": "FastAPI",
+       "url": "https://fastapi.tiangolo.com/"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Theo dõi mô hình sau khi chạy",
+     "subtitle": "Monitor a model in use",
+     "kind": "primary",
+     "description": "Có kế hoạch theo dõi mô hình đang dùng.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Google: Rules of ML",
+       "url": "https://developers.google.com/machine-learning/guides/rules-of-ml"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Phỏng vấn Data Scientist",
+     "subtitle": "Data science interviews",
+     "kind": "primary",
+     "description": "Trả lời được ca sản phẩm bằng suy luận có thứ tự.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Google: Data analysis guide",
+       "url": "https://developers.google.com/machine-learning/guides/good-data-analysis"
+      }
+     ],
+     "side": "left"
+    }
+   ]
+  }
+ ],
+ "fullstack": [
+  {
+   "label": "Phần nối giữa hai đầu",
+   "nodes": [
+    {
+     "title": "Bản đồ: cái gì học ở lộ trình nào",
+     "subtitle": "Map: what to learn where",
+     "kind": "primary",
+     "description": "Biết đi sâu bên nào trước và học tiếp ở đâu.",
+     "resources": [],
+     "side": "left"
+    },
+    {
+     "title": "Hợp đồng API giữa hai bên",
+     "subtitle": "The API contract",
+     "kind": "primary",
+     "description": "Hai bên làm song song trên cùng một hợp đồng.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "OpenAPI Specification",
+       "url": "https://spec.openapis.org/oas/latest.html"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Kiểu dùng chung từ máy chủ tới giao diện",
+     "subtitle": "End-to-end types",
+     "kind": "primary",
+     "description": "Dùng một schema cho cả hai phía.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Zod",
+       "url": "https://zod.dev/"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Đăng nhập xuyên hai phía",
+     "subtitle": "Auth across the stack",
+     "kind": "primary",
+     "description": "Làm đăng nhập đúng khi giao diện và API tách nhau.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "OWASP: Session Management",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      },
+      {
+       "type": "official",
+       "title": "MDN: CORS",
+       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+      }
+     ],
+     "side": "left"
+    },
+    {
+     "title": "Dữ liệu máy chủ trong giao diện",
+     "subtitle": "Server state in the UI",
+     "kind": "primary",
+     "description": "Giao diện đúng cả khi mạng chậm và API lỗi.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "TanStack Query",
+       "url": "https://tanstack.com/query/latest/docs/framework/react/overview"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Tải tệp từ trình duyệt tới kho lưu trữ",
+     "subtitle": "File upload end to end",
+     "kind": "primary",
+     "description": "Làm tải tệp an toàn từ đầu tới cuối.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "OWASP: File Upload",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Test đi xuyên hai phía",
+     "subtitle": "End-to-end testing",
+     "kind": "primary",
+     "description": "Có vài test chặn đúng lỗi ghép nối.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "Playwright: Best Practices",
+       "url": "https://playwright.dev/docs/best-practices"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Đưa cả hai lên cùng một tên miền",
+     "subtitle": "Ship both behind one domain",
+     "kind": "primary",
+     "description": "Triển khai cả hai phía không làm gián đoạn.",
+     "resources": [
+      {
+       "type": "official",
+       "title": "nginx: Reverse Proxy",
+       "url": "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/"
+      }
+     ],
+     "side": "right"
+    },
+    {
+     "title": "Mốc: một tính năng dọc hoàn chỉnh",
+     "subtitle": "Milestone: one vertical slice",
+     "kind": "primary",
+     "description": "Làm trọn một tính năng từ giao diện tới triển khai.",
+     "resources": [
+      {
+       "type": "article",
+       "title": "Vertical slice (Agile Alliance)",
+       "url": "https://www.agilealliance.org/glossary/"
+      }
+     ],
+     "side": "center"
+    }
+   ]
+  }
+ ]
+};

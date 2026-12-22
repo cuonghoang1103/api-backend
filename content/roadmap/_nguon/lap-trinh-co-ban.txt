@@ -1,0 +1,260 @@
+@slug lap-trinh-co-ban
+@title Lập trình cơ bản
+@type skill
+@icon Code2
+@color #4d7c0f
+@mota Từ dòng code đầu tiên tới một chương trình nhỏ có tệp dữ liệu, chia hàm gọn và có test. Dùng C để hiểu máy, có bài Python và JavaScript song song. Học xong thì sang lộ trình Tư duy, Git, DSA hoặc một nghề.
+# 1 · Chương trình đầu tiên | Chương trình đầu tiên
+## Lập trình là gì, máy chạy code ra sao | What programming is | hoc | 30
+vi: Biết code đi đâu sau khi nhấn chạy thì thông báo lỗi thôi đáng sợ.
+y: Mã nguồn được dịch rồi máy mới chạy ;; Lỗi lúc dịch khác lỗi lúc chạy ;; Máy làm đúng thứ bạn viết, không phải thứ bạn nghĩ
+loi: Chép code mà không chạy từng phần
+lam: Viết chương trình in tên bạn. Cố ý bỏ dấu chấm phẩy, sai tên hàm, thiếu ngoặc. Ghi thông báo của từng lỗi.
+dat: Bạn chỉ đúng dòng sai từ thông báo trong cả ba ca.
+hoi: Trình biên dịch làm gì? ;; Vì sao lỗi báo ở dòng 7 mà sai ở dòng 6?
+hoc: prf:1.1 prf:1.2 prf:1.3 cl:c
+nguon: *CS50x => https://cs50.harvard.edu/x/
+duoc: Viết, chạy và đọc được lỗi của chương trình đầu tiên.
+## Dựng môi trường viết code | Set up your tools | thuc-hanh | 40
+vi: Trình soạn thảo có gợi ý và trình gỡ lỗi tiết kiệm cho bạn hàng trăm giờ về sau.
+y: Một trình soạn thảo, một trình biên dịch ;; Chạy được bằng một phím ;; Biết thư mục dự án nằm ở đâu
+loi: Cài năm công cụ một lúc ;; Lưu code trên Desktop không có thư mục
+lam: Cài VS Code và trình biên dịch C (hoặc dùng Code Lab trên web), chạy chương trình bằng nút và bằng terminal.
+dat: Cả hai cách ra cùng kết quả, bạn dừng được chương trình ở một breakpoint.
+hoi: Terminal và nút Run khác gì? ;; Tệp chạy được nằm ở đâu?
+hoc: prf:0.5 ide:1.1 cl:c
+nguon: *VS Code: C/C++ => https://code.visualstudio.com/docs/languages/cpp
+duoc: Có chỗ viết, chạy và gỡ lỗi code.
+## Biến, kiểu và nhập xuất | Variables, types, I/O | hoc | 45
+vi: Chương trình có ích phải nhớ được dữ liệu và nói chuyện với người dùng.
+y: Kiểu quyết định giá trị chứa được và phép tính ;; Số thực có sai số ;; Luôn khởi tạo biến
+loi: Chia hai số nguyên rồi ngạc nhiên mất phần thập phân ;; Quên `&` trong `scanf`
+lam: Viết chương trình nhập điểm ba bài và trọng số, in điểm trung bình hai chữ số.
+dat: Đúng với ba bộ số bạn tính tay, kể cả điểm 0 và 10.
+hoi: 7 / 2 ra bao nhiêu trong C và trong Python? ;; Vì sao 0.1 + 0.2 lạ?
+hoc: prf:2.1 prf:2.2 prf:2.3 cl:c cl:python
+nguon: Floating point guide => https://floating-point-gui.de/
+duoc: Nhập, tính và in dữ liệu đúng kiểu.
+truoc: Lập trình là gì, máy chạy code ra sao
+## Toán tử và biểu thức | Operators and expressions | hoc | 30
+vi: Phần lớn điều kiện sai là do thứ tự ưu tiên hoặc nhầm `=` với `==`.
+y: `%` để xét chẵn lẻ, chu kỳ ;; Thêm ngoặc cho rõ ;; `&&` dừng sớm khi vế trái sai
+loi: `if (a = 5)` ;; `0 < x < 10` không đúng như toán
+lam: Viết biểu thức cho: năm nhuận, số có hai chữ số, trong giờ hành chính. Thử mỗi cái với 5 giá trị.
+dat: Cả 15 lần thử đúng, có giá trị ở ranh giới.
+hoi: -7 % 3 bằng mấy trong ngôn ngữ của bạn? ;; Vì sao `&&` nên để điều kiện rẻ trước?
+hoc: prf:3.1 prf193-programming-fundamentals:2.2 cl:c
+nguon: *cppreference: C operator precedence => https://en.cppreference.com/w/c/language/operator_precedence
+duoc: Viết được điều kiện đúng ở ranh giới.
+## Dự án: máy tính hoá đơn | Project: bill calculator | du-an | 60
+vi: Chương trình nhỏ nhưng có người dùng, có tiền, có làm tròn.
+y: Nhập số lượng và giá ;; Thuế, giảm giá ;; In thẳng cột
+loi: Để số thực làm tiền mà không nghĩ tới làm tròn
+lam: Viết chương trình nhập 3 món, tính tổng, giảm 10% khi trên 500.000 đồng, cộng thuế, in hoá đơn.
+dat: Khớp máy tính tay ở ba ca: dưới, đúng bằng và trên ngưỡng giảm giá.
+hoi: Giảm giá trước hay thuế trước? ;; Nhập số âm thì sao?
+hoc: prf:prf192-lab-2 cl:c
+nguon: *cppreference: printf => https://en.cppreference.com/w/c/io/fprintf
+duoc: Có chương trình tính tiền chạy đúng ở ranh giới.
+du: Bạn tự viết được chương trình nhập, tính, in mà không mở lại bài.
+# 2 · Điều khiển luồng | Điều khiển luồng
+## Rẽ nhánh | Branching | hoc | 35
+vi: Chương trình biết chọn mới xử lý được tình huống khác nhau.
+y: Xếp điều kiện từ hẹp tới rộng ;; Thoát sớm cho gọn ;; Mọi ca đều có đường đi
+loi: Quên `break` trong `switch` ;; Hai nhánh chồng nhau
+lam: Viết hàm xếp loại điểm và một bảng 8 giá trị kiểm, có 4 giá trị nằm đúng mốc.
+dat: Cả 8 giá trị đúng, điểm ngoài 0 tới 10 bị từ chối.
+hoi: Điểm 8,0 thuộc loại nào, vì sao? ;; Khi nào `switch` gọn hơn `if`?
+hoc: prf:4.1 prf193-programming-fundamentals:3.1 cl:c wf:4.1
+nguon: *MDN: Making decisions => https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals
+duoc: Viết được rẽ nhánh phủ hết các ca.
+## Vòng lặp | Loops | hoc | 45
+vi: Lặp là lúc máy hơn người. Sai một bước ở đầu hoặc cuối là lỗi hay gặp nhất.
+y: `for` khi biết số lần, `while` khi chờ điều kiện ;; Ba câu: bắt đầu, dừng, đổi gì mỗi vòng ;; Kiểm vòng 0 và vòng cuối
+loi: `<=` thay vì `<` ;; Quên thay đổi biến điều kiện
+lam: Viết tính tổng, đếm số chẵn, tìm số lớn nhất của dãy nhập tới khi gặp 0. Kẻ bảng truy vết cho dãy 4 số.
+dat: Bảng truy vết khớp giá trị in ra ở từng vòng.
+hoi: Dãy rỗng thì số lớn nhất là gì? ;; Làm sao chắc vòng lặp sẽ dừng?
+hoc: prf:4.2 prf193-programming-fundamentals:3.2 prf193-programming-fundamentals:3.3 cl:c cl:python
+nguon: *Python Tutor: xem code chạy từng dòng => https://pythontutor.com/
+duoc: Viết vòng lặp đúng ở cả hai đầu.
+truoc: Rẽ nhánh
+## Vòng lặp lồng nhau | Nested loops | thuc-hanh | 40
+vi: Bảng, ma trận, so từng cặp đều cần nó, và đây là chỗ bạn thấy code chậm lần đầu.
+y: Vòng ngoài là hàng, vòng trong là cột ;; Số bước nhân với nhau ;; Tách vòng trong thành hàm
+loi: Dùng chung biến đếm cho hai vòng
+lam: In tam giác sao, bảng cửu chương, rồi tìm mọi cặp số trong dãy có tổng bằng 10. Đếm số phép so sánh.
+dat: Nói được với 1.000 phần tử thì so khoảng bao nhiêu lần.
+hoi: Gấp đôi dữ liệu thì lâu gấp mấy? ;; Có cặp nào bị đếm hai lần không?
+hoc: prf:4.2 dsa:0.2 cl:c
+nguon: *CS50: Algorithms => https://cs50.harvard.edu/x/weeks/3/
+duoc: Dùng vòng lồng và ước lượng số bước.
+## Truy vết bằng tay và gỡ lỗi | Trace and debug | thuc-hanh | 35
+vi: Đọc được code chạy trong đầu là kỹ năng nền cho mọi thứ sau này.
+y: Bảng: dòng, biến, giá trị ;; In có nhãn hoặc dùng breakpoint ;; Sửa một chỗ rồi chạy lại
+loi: Đổi thử từng thứ tới khi chạy
+lam: Lấy ba đoạn code sai trong bài "10 lỗi C kinh điển", tìm lỗi bằng bảng truy vết trước khi chạy.
+dat: Tìm được ít nhất 2 trên 3 lỗi mà chưa chạy.
+hoi: Giá trị nào khác dự đoán đầu tiên? ;; Vì sao chỉ nên sửa một chỗ mỗi lần?
+hoc: prf:prf192-n1-1-debug prf:prf192-n1-2-loi-kinh-dien dbg:1.1
+nguon: *VS Code: Debugging => https://code.visualstudio.com/docs/debugtest/debugging
+duoc: Tìm lỗi bằng cách truy vết thay vì đoán.
+## Dự án: trò chơi đoán số | Project: number guessing game | du-an | 60
+vi: Trò chơi buộc bạn ghép nhập, rẽ nhánh, lặp và trạng thái.
+y: Số bí mật, số lượt, gợi ý ;; Chơi lại ;; Chặn nhập sai
+loi: Nhập chữ làm chương trình lặp vô tận
+lam: Viết trò đoán số 1 tới 100, tối đa 7 lượt, có gợi ý và chơi lại. Nhập chữ phải được nhắc lại.
+dat: Bạn bè chơi 3 ván không cần hỏi gì, nhập bậy không vỡ.
+hoi: Vì sao 7 lượt là đủ nếu chơi khéo? ;; Trạng thái nào phải đặt lại khi chơi ván mới?
+hoc: prf:prf192-lab-4 cl:c cl:javascript
+nguon: *MDN: Guess the number => https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/A_first_splash
+duoc: Có một trò chơi nhỏ chịu được nhập sai.
+du: Cho một vòng lặp lạ, bạn nói được nó chạy mấy lần và dừng vì sao.
+# 3 · Hàm và cách tổ chức | Hàm & tổ chức
+## Viết và gọi hàm | Write and call functions | hoc | 45
+vi: Hàm đặt tên cho một ý, để bạn nghĩ ở mức cao hơn.
+y: Một hàm một việc ;; Vào qua tham số, ra qua giá trị trả về ;; Tên là động từ
+loi: Hàm vừa tính vừa in ;; Dùng biến toàn cục để truyền dữ liệu
+lam: Tách chương trình hoá đơn thành 4 hàm, hàm tính không in gì.
+dat: Bạn đổi cách in mà không đụng hàm tính.
+hoi: Tham số khác đối số thế nào? ;; Vì sao hàm tính không nên in?
+hoc: prf:5.1 prf:5.2 cl:c
+nguon: *MDN: Functions => https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Functions
+duoc: Tách được chương trình thành các hàm rõ việc.
+## Phạm vi biến và ngăn xếp lời gọi | Scope and the call stack | hoc | 35
+vi: Giải thích được vì sao biến "biến mất" và vì sao stack trace trông như vậy.
+y: Biến cục bộ sống trong một lần gọi ;; Mỗi lần gọi thêm một khung ;; Tham số được chép
+loi: Tưởng đổi tham số là đổi biến ngoài
+lam: Vẽ ngăn xếp cho hàm gọi hàm gọi hàm, rồi kiểm bằng cửa sổ Call Stack của trình gỡ lỗi.
+dat: Hình vẽ khớp với trình gỡ lỗi ở điểm sâu nhất.
+hoi: Hai hàm cùng có biến `i`, có đụng nhau không? ;; Đệ quy quên dừng thì báo gì?
+hoc: prf:5.3 dbg:2.1
+nguon: *Python Tutor => https://pythontutor.com/
+duoc: Giải thích biến nào sống ở đâu, tới khi nào.
+truoc: Viết và gọi hàm
+## Kiểm thử hàm của mình | Test your own functions | thuc-hanh | 40
+vi: Bộ kiểm nhỏ cho bạn sửa code mà không lo.
+y: Vào, ra mong đợi, so ;; Ca thường, ca biên, ca sai ;; Chạy lại sau mỗi lần sửa
+loi: Chỉ thử một giá trị đẹp
+lam: Viết 8 phép kiểm bằng `assert` cho hai hàm. Cố ý sửa sai hàm và xem phép kiểm nào bắt được.
+dat: Mọi lỗi cố ý đều bị ít nhất một phép kiểm bắt.
+hoi: Phép kiểm nào thừa? ;; Lỗi nào chưa bị bắt?
+hoc: tst:1.1 tst:1.4 cl:testing-practice
+nguon: *cppreference: assert => https://en.cppreference.com/w/c/error/assert
+duoc: Có bộ kiểm nhỏ cho hàm tự viết.
+## Đệ quy nhập môn | Intro to recursion | hoc | 45 | tuychon
+vi: Cây, thư mục, nhiều thuật toán tự nhiên là đệ quy.
+y: Ca dừng trước ;; Bài nhỏ hơn cùng dạng ;; Tin rằng lời gọi nhỏ đúng
+loi: Quên ca dừng ;; Dùng đệ quy cho việc một vòng lặp đủ
+lam: Viết giai thừa, tổng chữ số, đảo chuỗi bằng đệ quy và bằng vòng lặp.
+dat: Vẽ được cây lời gọi cho một ví dụ.
+hoi: Cách nào dễ đọc hơn, ở bài nào? ;; Sâu 100.000 lần thì sao?
+hoc: csd:csd201-on-ch3 cl:c
+nguon: *CS50: Data Structures => https://cs50.harvard.edu/x/weeks/5/
+duoc: Viết được hàm đệ quy có ca dừng đúng.
+## Dự án: chương trình có menu | Project: a menu program | du-an | 90
+vi: Lần đầu bạn tự quyết định chia code thế nào.
+y: Vẽ các hàm trước ;; `main` chỉ điều phối ;; Mỗi mục menu một hàm
+loi: Viết hết vào `main` rồi mới tách
+lam: Làm Workshop 2 của PRF192 hoặc chương trình đổi đơn vị có 5 mục, mỗi mục một hàm có kiểm.
+dat: `main` dưới 40 dòng, thêm mục thứ sáu chỉ sửa hai chỗ.
+hoi: Hàm nào dài nhất, tách được không? ;; Tên nào phải đọc hai lần mới hiểu?
+hoc: prf:prf192-5-workshop2 prf:prf192-lab-5
+nguon: *Google C++ Style Guide: Functions => https://google.github.io/styleguide/cppguide.html
+duoc: Tổ chức được một chương trình nhiều chức năng.
+du: Bạn thấy khó chịu khi một hàm làm hai việc.
+# 4 · Dữ liệu và bộ nhớ | Dữ liệu & bộ nhớ
+## Mảng và các mẫu duyệt | Arrays and traversal patterns | hoc | 50
+vi: Gần như mọi bài đều quy về duyệt một dãy.
+y: Chỉ số từ 0 ;; Đếm, tổng, lớn nhất, tìm, lọc là năm mẫu ;; C không kiểm vượt mảng cho bạn
+loi: Truy cập phần tử thứ n ;; Tìm lớn nhất bắt đầu từ 0 khi có số âm
+lam: Viết năm hàm cho năm mẫu trên cùng một mảng điểm.
+dat: Đúng với mảng 1 phần tử, toàn số bằng nhau và có số âm.
+hoi: Vì sao vượt mảng đôi khi vẫn "chạy"? ;; Mảng rỗng trả gì?
+hoc: prf:8.1 prf:8.3 cl:c dsa:1.1
+nguon: *CS50: Arrays => https://cs50.harvard.edu/x/weeks/2/
+duoc: Dùng thành thạo năm mẫu duyệt mảng.
+## Chuỗi ký tự | Strings | hoc | 40
+vi: Tên, email, mật khẩu, tệp: phần lớn dữ liệu đời thật là chuỗi.
+y: Chuỗi C là mảng kết thúc bằng `\0` ;; So nội dung khác so địa chỉ ;; Chữ có dấu chiếm nhiều byte
+loi: So chuỗi C bằng `==` ;; Nhập chuỗi không giới hạn độ dài
+lam: Viết hàm kiểm mã sinh viên dạng hai chữ và sáu số, và hàm đếm từ trong câu.
+dat: Từ chối đúng 6 chuỗi sai kiểu bạn tự nghĩ ra.
+hoi: "Đạt" dài mấy ký tự, mấy byte? ;; Khoảng trắng đầu cuối xử lý sao?
+hoc: prf:9.1 prf:9.2 prf193-programming-fundamentals:4.1 cl:c cl:javascript
+nguon: *cppreference: C strings => https://en.cppreference.com/w/c/string/byte
+duoc: Xử lý và kiểm được dữ liệu chữ.
+## Con trỏ và bộ nhớ | Pointers and memory | hoc | 60
+vi: Học một lần trong C, bạn hiểu tham chiếu ở mọi ngôn ngữ khác.
+y: Con trỏ là địa chỉ ;; Hàm đổi được biến ngoài qua địa chỉ ;; Xin bộ nhớ thì phải trả
+loi: Dùng con trỏ đã giải phóng ;; Quên kiểm `malloc` trả NULL
+lam: Viết hàm hoán đổi hai số, rồi mảng động tự lớn. Vẽ hình bộ nhớ trước khi code.
+dat: Chạy với AddressSanitizer không báo lỗi.
+hoi: `*p` và `&x` khác gì? ;; Python có con trỏ không, dưới dạng nào?
+hoc: prf:6.1 prf193-programming-fundamentals:6.1 prf193-programming-fundamentals:6.3 prf:prf192-n2-1-stack-heap cl:c
+nguon: *AddressSanitizer => https://clang.llvm.org/docs/AddressSanitizer.html
+duoc: Giải thích được địa chỉ, tham chiếu và cấp phát.
+truoc: Mảng và các mẫu duyệt
+## Gộp dữ liệu bằng struct và object | Structs and objects | hoc | 35
+vi: Sinh viên có mã, tên, điểm: chúng phải đi cùng nhau.
+y: Một struct một khái niệm ;; Mảng struct thay cho nhiều mảng song song ;; Bước đệm tới lập trình hướng đối tượng
+loi: Ba mảng song song rồi sắp xếp một mảng
+lam: Tạo danh sách 5 sinh viên, sắp theo điểm giảm dần, cùng điểm thì theo tên.
+dat: Thông tin không bị lẫn giữa các sinh viên sau khi sắp.
+hoi: Vì sao mảng song song dễ sai? ;; Struct thêm hàm thì thành gì?
+hoc: prf:8.4 prf193-programming-fundamentals:4.2 pro:1.1 cl:c
+nguon: *MDN: Object basics => https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Object_basics
+duoc: Mô hình được một thứ ngoài đời bằng dữ liệu.
+## Dự án: quản lý danh sách trong bộ nhớ | Project: in-memory list manager | du-an | 120
+vi: Thêm, xem, sửa, xoá, tìm là xương sống của mọi phần mềm quản lý.
+y: Mã không trùng ;; Tìm không phân biệt hoa thường ;; Kiểm dữ liệu khi nhập
+loi: Xoá phần tử giữa mảng làm hỏng thứ tự
+lam: Viết chương trình quản lý sách hoặc thiết bị với 5 chức năng, dùng mảng struct.
+dat: Bộ 10 thao tác bạn viết sẵn cho kết quả đúng, xoá phần tử cuối và duy nhất không vỡ.
+hoi: Danh sách đầy thì sao? ;; Chức năng nào trùng code nhiều nhất?
+hoc: prf:prf192-8-workshop3 prf:prf192-lab-8
+nguon: *cppreference: struct => https://en.cppreference.com/w/c/language/struct
+duoc: Có chương trình quản lý đủ thêm, xem, sửa, xoá, tìm.
+du: Bạn chọn được cách cất dữ liệu trước khi viết code.
+# 5 · Tệp, thư viện, dự án thật | Tệp & dự án đầu tay
+## Đọc và ghi tệp | Read and write files | hoc | 45
+vi: Tắt chương trình mà dữ liệu còn, đó là lúc nó có ích thật.
+y: Mở, kiểm mở được, đọc, đóng ;; Chế độ ghi xoá nội dung cũ ;; Ghi tệp tạm rồi đổi tên cho an toàn
+loi: Không kiểm tệp có tồn tại ;; Giả định mọi dòng đều đúng dạng
+lam: Thêm lưu và nạp CSV vào chương trình quản lý. Cho nó đọc một tệp có 2 dòng hỏng.
+dat: Dòng hỏng được báo và bỏ qua, dòng tốt vẫn nạp đủ.
+hoi: Đang ghi mà mất điện thì sao? ;; Tên có dấu phẩy thì CSV thế nào?
+hoc: prf:10.1 prf:10.2 prf193-programming-fundamentals:8.1 cl:c cl:python
+nguon: *Python: csv => https://docs.python.org/3/library/csv.html
+duoc: Lưu và nạp dữ liệu từ tệp, chịu được dòng hỏng.
+## Đọc tài liệu và dùng thư viện | Read docs, use libraries | thuc-hanh | 35
+vi: Lập trình viên đọc nhiều hơn viết. Đọc được tài liệu gốc thì không phụ thuộc bài hướng dẫn.
+y: Tìm: nhận gì, trả gì, lỗi khi nào ;; Chạy ví dụ nhỏ trước ;; Dùng cái có sẵn trước khi tự viết
+loi: Chép ví dụ mà không đổi giá trị xem có hiểu không
+lam: Đọc tài liệu ba hàm chưa dùng bao giờ, viết ví dụ 5 dòng cho mỗi hàm và một ca làm nó báo lỗi.
+dat: Giải thích được ba hàm mà không mở lại tài liệu.
+hoi: Phần nào của trang tài liệu bạn đọc trước? ;; Phiên bản có quan trọng không?
+hoc: prf:7.1 prf:7.2 dbg:2.5 tak:1.1
+nguon: *Python Standard Library => https://docs.python.org/3/library/ ;; *DevDocs => https://devdocs.io/
+duoc: Tự học được một hàm mới từ tài liệu gốc.
+## Viết code cho người khác đọc | Write readable code | hoc | 35
+vi: Hai tháng sau, "người khác" chính là bạn.
+y: Tên nói ý định ;; Hàm ngắn ;; Ghi chú vì sao, không ghi chú làm gì
+loi: Biến `a1`, `tmp2` ;; Ghi chú lặp lại dòng code
+lam: Lấy code tuần đầu của bạn, đổi tên và tách hàm, giữ nguyên kết quả nhờ bộ kiểm.
+dat: Một bạn cùng lớp đọc và nói đúng chương trình làm gì trong 2 phút.
+hoi: Tên nào đổi xong thì bỏ được ghi chú? ;; Bộ kiểm có phải sửa không?
+hoc: git:0.1 lgc:2.1 wf:10.1
+nguon: *Google Style Guides => https://google.github.io/styleguide/
+duoc: Viết code người khác đọc hiểu nhanh.
+## Dự án: sổ theo dõi có lưu tệp | Project: a tracker with file storage | du-an | 240
+vi: Chương trình hoàn chỉnh đầu tiên mang tên bạn. Đưa lên GitHub được.
+y: Chọn thứ bạn dùng thật: chi tiêu, giờ học ;; Lưu tệp, thống kê theo tháng ;; README và bộ kiểm
+loi: Tham mười chức năng ;; Không có bản chạy được giữa chừng
+lam: Viết trong một tuần, bản chạy được đầu tiên ngay ngày 2. Đẩy lên GitHub kèm README.
+dat: Bạn dùng nó 7 ngày liền, sửa ít nhất 2 thứ sau khi dùng, người khác chạy được theo README.
+hoi: Chức năng nào bạn bỏ đi, vì sao? ;; Lỗi nào chỉ lộ khi dùng thật?
+hoc: prf:prf192-lab-10 prf:prf192-n4-1-du-an-c git:1.3 cl:python
+nguon: *GitHub: About READMEs => https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+duoc: Có một chương trình của riêng mình, dùng thật và nằm trên GitHub.
+du: Có ý tưởng nhỏ, bạn tự làm ra được trong một tuần. Sang Git, Tư duy giải quyết vấn đề, rồi DSA.

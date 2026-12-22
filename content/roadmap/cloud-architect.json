@@ -543,6 +543,752 @@
    }
   ]
  },
+ "_chang": {
+  "Nền tảng Cloud": {
+   "tenNgan": "Nền tảng Cloud"
+  },
+  "Thiết kế theo Well-Architected": {
+   "tenNgan": "Well-Architected"
+  },
+  "Mạng, Danh tính & Bảo mật": {
+   "tenNgan": "Mạng & bảo mật"
+  },
+  "Hạ tầng bằng code và vận hành": {
+   "tenNgan": "IaC & vận hành"
+  },
+  "Chi phí, Đa cloud & Chứng chỉ": {
+   "tenNgan": "Chi phí & chứng chỉ"
+  }
+ },
+ "Nền tảng Cloud › Tài khoản an toàn và trần chi phí": {
+  "body": "**Vì sao cần:** Sự cố đầu tiên của người học cloud thường là hoá đơn.\n\n### Ý chính\n\n- Khoá tài khoản gốc bằng MFA\n- Cảnh báo ngân sách trước khi tạo gì\n- Xoá tài nguyên sau mỗi buổi\n\n### Lỗi hay gặp\n\n- Dùng khoá truy cập của tài khoản gốc\n\n### Làm ngay (40 phút)\n\nBật MFA, tạo ngân sách 5 USD với ba mức cảnh báo, tạo người dùng riêng để học.\n\n**Đạt khi:** Nhận được thư cảnh báo thử, tài khoản gốc không có khoá truy cập.\n\n### Tự kiểm tra\n\n1. Cảnh báo có tự dừng tài nguyên không?\n2. Thứ gì hay bị quên nhất?\n\n> Mức miễn phí và giá thay đổi theo thời gian. Xem trang giá trước khi tạo tài nguyên.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-1-tai-khoan",
+    "ten": "0.1 — Tài khoản AWS an toàn: root, MFA và cảnh báo ngân sách trước tiên",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-13-5-don-dep",
+    "ten": "13.5 — Dọn sạch mọi thứ: danh sách \"còn gì đang tính tiền\"",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 13",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Có tài khoản học tập không sợ hoá đơn bất ngờ."
+  }
+ },
+ "Nền tảng Cloud › Máy ảo và ổ đĩa": {
+  "body": "**Vì sao cần:** Hiểu một máy ảo thì mới hiểu dịch vụ quản lý đang làm hộ bạn điều gì.\n\n### Ý chính\n\n- Loại máy theo CPU, bộ nhớ\n- Khởi tạo bằng user data\n- Ổ sống lâu hơn máy\n\n### Lỗi hay gặp\n\n- Cấu hình bằng tay rồi chụp ảnh máy\n\n### Làm ngay (60 phút)\n\nLàm lab chương 4 của khoá AWS: máy tự cài ứng dụng khi khởi động, đọc metadata qua IMDSv2.\n\n**Đạt khi:** Xoá máy, tạo lại, ứng dụng chạy mà không cần đăng nhập vào.\n\n### Tự kiểm tra\n\n1. Dữ liệu nào mất khi tắt máy?\n2. Vì sao IMDSv2?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-4-1-ec2",
+    "ten": "4.1 — Tạo và kết nối EC2",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-4-2-user-data",
+    "ten": "4.2 — Khởi tạo bằng user data",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-4-3-ebs",
+    "ten": "4.3 — Ổ EBS, snapshot và instance store",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-4-4-imds",
+    "ten": "4.4 — Instance metadata, IMDSv2 và vụ Capital One",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-4-7-lab-4",
+    "ten": "4.7 — Lab chương 4 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 4",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Dựng máy ảo không cần cấu hình tay."
+  }
+ },
+ "Nền tảng Cloud › Kho đối tượng và chọn chỗ lưu": {
+  "body": "**Vì sao cần:** Khối, tệp, đối tượng: chọn sai làm tiền và độ trễ tăng cùng lúc.\n\n### Ý chính\n\n- Đối tượng cho tệp lớn, rẻ\n- Khối cho cơ sở dữ liệu\n- Lớp lưu trữ và vòng đời\n\n### Lỗi hay gặp\n\n- Bucket công khai\n\n### Làm ngay (45 phút)\n\nĐặt vòng đời cho bucket log: 30 ngày chuyển lớp lạnh, 180 ngày xoá. Tính tiền trước và sau với 1 TB.\n\n**Đạt khi:** Bảng tính có đơn giá, ngày xem giá.\n\n### Tự kiểm tra\n\n1. Lấy từ lớp lạnh tốn gì?\n2. Ai đọc được bucket này?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-2-1-s3",
+    "ten": "2.1 — Bucket và object S3",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-2-3-quyen",
+    "ten": "2.3 — Quyền S3: Block Public Access, bucket policy, ACL và mã hoá",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-2-5-phien-ban-vong-doi",
+    "ten": "2.5 — Phiên bản, luật vòng đời và lớp lưu trữ",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-2-6-lo-bucket",
+    "ten": "2.6 — Góc hacker: bucket công khai làm lộ hàng triệu bản ghi",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được nơi lưu theo cách dùng và chi phí."
+  }
+ },
+ "Nền tảng Cloud › Cơ sở dữ liệu quản lý sẵn": {
+  "body": "**Vì sao cần:** Dữ liệu là phần khó thay nhất của kiến trúc.\n\n### Ý chính\n\n- Quan hệ hay key-value theo cách truy vấn\n- Dự phòng nhiều vùng khác bản đọc\n- Sao lưu phải thử khôi phục\n\n### Lỗi hay gặp\n\n- Dùng bản đọc làm dự phòng rồi mất dữ liệu\n\n### Làm ngay (45 phút)\n\nLàm lab chương 6: dựng RDS, sao lưu, khôi phục về một thời điểm.\n\n**Đạt khi:** Biết khôi phục mất bao nhiêu phút và mất bao nhiêu dữ liệu.\n\n### Tự kiểm tra\n\n1. Khi nào DynamoDB hợp hơn?\n2. Kết nối từ Lambda vướng gì?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-6-1-rds",
+    "ten": "6.1 — RDS cho PostgreSQL",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-6-2-van-hanh-rds",
+    "ten": "6.2 — Sao lưu, Multi-AZ và bản đọc",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-6-4-dynamodb",
+    "ten": "6.4 — DynamoDB: key-value ở mọi quy mô",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-6-5-elasticache",
+    "ten": "6.5 — ElastiCache và chọn cơ sở dữ liệu",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-6-6-lab-6",
+    "ten": "6.6 — Lab chương 6 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 6",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Chọn và khôi phục được cơ sở dữ liệu trên cloud."
+  }
+ },
+ "Thiết kế theo Well-Architected › Từ yêu cầu tới quyết định": {
+  "body": "**Vì sao cần:** Kiến trúc sư được trả tiền để hỏi đúng, trước khi vẽ.\n\n### Ý chính\n\n- Chuyển lời nói thành số: tải, trễ, mất bao lâu\n- Ràng buộc: tiền, người, luật\n- Ghi ADR\n\n### Lỗi hay gặp\n\n- Vẽ sơ đồ trước khi biết số người dùng\n\n### Làm ngay (45 phút)\n\nVới yêu cầu \"hệ thống không được chết\", viết 8 câu hỏi và chuyển thành mục tiêu có số.\n\n**Đạt khi:** Mỗi mục tiêu đo được và có giá tiền kèm theo.\n\n### Tự kiểm tra\n\n1. 99,9% cho phép hỏng bao lâu một tháng?\n2. Ai trả cho 99,99%?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-1-1-yeu-cau",
+    "ten": "1.1 — Từ yêu cầu tới quyết định kiến trúc trên cloud",
+    "nguon": "Cloud Architecture · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-1-2-sau-tru-cot",
+    "ten": "1.2 — Sáu trụ cột: vận hành xuất sắc, bảo mật, tin cậy, hiệu năng, chi phí, bền vững",
+    "nguon": "Cloud Architecture · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Biến yêu cầu mơ hồ thành mục tiêu kiến trúc."
+  }
+ },
+ "Thiết kế theo Well-Architected › Tự co giãn và cân bằng tải": {
+  "body": "**Vì sao cần:** Tải tăng gấp mười trong một giờ là chuyện có thật vào ngày bán hàng.\n\n### Ý chính\n\n- Máy không giữ trạng thái\n- Co giãn theo chỉ số gần với tải\n- Khởi động chậm thì co giãn vô ích\n\n### Lỗi hay gặp\n\n- Co giãn theo CPU cho việc chờ mạng\n\n### Làm ngay (60 phút)\n\nLàm lab chương 5: nhóm tự co giãn sau ALB, bắn tải, tắt một máy.\n\n**Đạt khi:** Có biểu đồ số máy theo tải và số request lỗi khi mất máy.\n\n### Tự kiểm tra\n\n1. Cơ sở dữ liệu có chịu được khi web co giãn không?\n2. Thu nhỏ quá nhanh thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-5-1-alb",
+    "ten": "5.1 — Application Load Balancer",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-5-2-auto-scaling",
+    "ten": "5.2 — Auto Scaling group",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-5-6-lab-5",
+    "ten": "5.6 — Lab chương 5 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 5",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được tầng ứng dụng tự co giãn."
+  }
+ },
+ "Thiết kế theo Well-Architected › Tách rời bằng hàng đợi và sự kiện": {
+  "body": "**Vì sao cần:** Bên nhận chết mà bên gửi vẫn sống là dấu hiệu kiến trúc tốt.\n\n### Ý chính\n\n- Hàng đợi hấp thụ đỉnh tải\n- Hàng chờ thư chết\n- Xử lý trùng phải an toàn\n\n### Lỗi hay gặp\n\n- Không ai nhìn hàng chờ thư chết\n\n### Làm ngay (60 phút)\n\nLàm lab chương 9: tải ảnh lên S3 kích hoạt Lambda xử lý, có hàng chờ thư chết.\n\n**Đạt khi:** Ảnh hỏng vào hàng chờ thư chết và có cảnh báo.\n\n### Tự kiểm tra\n\n1. Tin đến hai lần thì sao?\n2. Khi nào sự kiện làm hệ thống khó hiểu hơn?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-9-1-sqs",
+    "ten": "9.1 — Hàng đợi SQS: standard, FIFO và dead-letter",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-9-2-sns",
+    "ten": "9.2 — SNS phát tán và thông báo",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-9-3-eventbridge",
+    "ten": "9.3 — EventBridge: bus sự kiện và lịch",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-9-5-lab-9",
+    "ten": "9.5 — Lab chương 9 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tách hai dịch vụ để lỗi không lan."
+  }
+ },
+ "Thiết kế theo Well-Architected › Container trên cloud": {
+  "body": "**Vì sao cần:** Phần lớn ứng dụng mới chạy bằng container. Chọn nơi chạy là quyết định tốn kém nếu đổi sau.\n\n### Ý chính\n\n- ECS, EKS, App Runner khác nhau ở phần bạn phải lo\n- Quyền cho từng tác vụ\n- Ảnh ký và quét\n\n### Lỗi hay gặp\n\n- Chọn EKS cho một dịch vụ\n\n### Làm ngay (60 phút)\n\nLàm lab chương 7: chạy API trên Fargate sau ALB.\n\n**Đạt khi:** Triển khai bản mới không rớt request, có bảng so ba lựa chọn cho dự án của bạn.\n\n### Tự kiểm tra\n\n1. Nhóm hai người nên chọn gì?\n2. Chi phí nền của từng cách?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-7-2-ecs-khai-niem",
+    "ten": "7.2 — Khái niệm ECS: cluster, task definition, service",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-7-3-fargate",
+    "ten": "7.3 — Chạy API trên Fargate sau ALB",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-7-4-so-sanh",
+    "ten": "7.4 — Chọn: EC2 vs ECS vs EKS vs App Runner",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-7-5-lab-7",
+    "ten": "7.5 — Lab chương 7 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 7",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Chạy container trên cloud và bảo vệ được lựa chọn."
+  }
+ },
+ "Thiết kế theo Well-Architected › Dự án: chạy một buổi đánh giá kiến trúc": {
+  "body": "**Vì sao cần:** Đánh giá hệ thống có sẵn là việc kiến trúc sư làm nhiều hơn vẽ mới.\n\n### Ý chính\n\n- Sáu trụ cột, câu hỏi theo rủi ro\n- Xếp việc theo ảnh hưởng\n- Không quá năm đề xuất\n\n### Lỗi hay gặp\n\n- Danh sách 60 việc không ai làm\n\n### Làm ngay (120 phút)\n\nĐánh giá dự án của bạn hoặc LabFlow theo khung, viết báo cáo hai trang.\n\n**Đạt khi:** Năm đề xuất, mỗi cái có rủi ro, công sức và cách kiểm đã xong.\n\n### Tự kiểm tra\n\n1. Rủi ro nào bạn chấp nhận?\n2. Ai quyết định chấp nhận?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-1-3-review",
+    "ten": "1.3 — Chạy một buổi Well-Architected Review và biến kết quả thành kế hoạch",
+    "nguon": "Cloud Architecture · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-13-3-well-architected",
+    "ten": "13.3 — Well-Architected Framework",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-13-6-lab-13",
+    "ten": "13.6 — Lab chương 13 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 13",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Dẫn được một buổi đánh giá kiến trúc."
+  }
+ },
+ "Mạng, Danh tính & Bảo mật › Dựng VPC ba tầng": {
+  "body": "**Vì sao cần:** Mạng sai từ đầu rất khó sửa khi đã có dữ liệu.\n\n### Ý chính\n\n- Tầng công khai, ứng dụng, dữ liệu\n- Bảng định tuyến quyết định công khai hay riêng\n- NAT tốn tiền, endpoint tiết kiệm\n\n### Lỗi hay gặp\n\n- Đặt cơ sở dữ liệu ở subnet công khai\n\n### Làm ngay (75 phút)\n\nLàm lab chương 3: VPC hai vùng, ba tầng, vào máy riêng bằng SSM.\n\n**Đạt khi:** Không có máy ứng dụng nào có địa chỉ công khai, vẫn vào quản trị được.\n\n### Tự kiểm tra\n\n1. Security group khác NACL thế nào?\n2. Dải địa chỉ có chồng mạng công ty không?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-3-1-vpc-subnet",
+    "ten": "3.1 — VPC, CIDR và subnet",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-3-2-route-igw",
+    "ten": "3.2 — Bảng định tuyến và Internet gateway: public vs private",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-3-3-security-group",
+    "ten": "3.3 — Security group và NACL",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-3-4-nat-endpoint",
+    "ten": "3.4 — NAT gateway và VPC endpoint",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-3-6-vao-may",
+    "ten": "3.6 — Vào máy private: bastion, SSM và flow logs",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-3-7-lab-3",
+    "ten": "3.7 — Lab chương 3 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 75,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được mạng ba tầng đúng ranh giới."
+  }
+ },
+ "Mạng, Danh tính & Bảo mật › Viết và thu hẹp chính sách IAM": {
+  "body": "**Vì sao cần:** Phần lớn vụ lộ dữ liệu trên cloud là do quyền, không phải do phá mã.\n\n### Ý chính\n\n- Hành động, tài nguyên, điều kiện\n- Role tạm thời thay khoá dài hạn\n- OIDC cho CI\n\n### Lỗi hay gặp\n\n- `\"Action\": \"*\"` tạm rồi quên\n\n### Làm ngay (60 phút)\n\nLàm lab chương 1: viết chính sách cho một ứng dụng, thử hành động bị cấm, cho GitHub Actions vào bằng OIDC.\n\n**Đạt khi:** CI triển khai được mà không có khoá nào trong kho mã.\n\n### Tự kiểm tra\n\n1. Từ chối rõ ràng thắng gì?\n2. Tìm quyền thừa bằng cách nào?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-2-doc-policy",
+    "ten": "1.2 — Đọc và viết policy IAM bằng JSON",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-3-toi-thieu",
+    "ten": "1.3 — Quyền tối thiểu trong thực tế",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-5-role-sts",
+    "ten": "1.5 — Role và thông tin xác thực tạm (STS)",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-6-oidc",
+    "ten": "1.6 — Role cho máy: OIDC từ GitHub Actions",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-8-lab-1",
+    "ten": "1.8 — Lab chương 1 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Viết được quyền tối thiểu và bỏ khoá dài hạn."
+  }
+ },
+ "Mạng, Danh tính & Bảo mật › Mã hoá, bí mật, phát hiện": {
+  "body": "**Vì sao cần:** Giả định sẽ có lúc bị lọt. Bạn cần biết sớm và giới hạn thiệt hại.\n\n### Ý chính\n\n- Khoá mã hoá có quyền riêng\n- Bí mật xoay vòng\n- Nhật ký gọi API bật mọi vùng\n\n### Lỗi hay gặp\n\n- Bí mật trong biến môi trường hiện trên bảng điều khiển\n\n### Làm ngay (45 phút)\n\nChuyển bí mật của ứng dụng sang Secrets Manager. Viết kịch bản: khoá bị lộ lúc 3 giờ sáng, làm gì trong 30 phút đầu.\n\n**Đạt khi:** Kịch bản có lệnh thật, đã chạy thử với khoá giả.\n\n### Tự kiểm tra\n\n1. Nhật ký lưu ở đâu để kẻ vào được không xoá?\n2. Ai nhận cảnh báo?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-6-3-bi-mat",
+    "ten": "6.3 — Secrets Manager và Parameter Store",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-10-4-tracing",
+    "ten": "10.4 — Truy vết và kiểm toán: X-Ray, CloudTrail, Config",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-13-4-bao-mat",
+    "ten": "13.4 — Dịch vụ bảo mật: KMS, GuardDuty, Security Hub, Organizations",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-1-7-lo-khoa",
+    "ten": "1.7 — Góc hacker: khoá lộ, đào coin và CloudTrail",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có kế hoạch phát hiện và xử lý khi lộ khoá."
+  }
+ },
+ "Mạng, Danh tính & Bảo mật › Dự án: nền tài khoản cho một công ty nhỏ": {
+  "body": "**Vì sao cần:** Tách môi trường bằng tài khoản là ranh giới chắc nhất trên cloud.\n\n### Ý chính\n\n- Tài khoản riêng cho thử và thật\n- Luật chặn ở mức tổ chức\n- Nhật ký về một nơi\n\n### Lỗi hay gặp\n\n- Một tài khoản cho mọi thứ\n\n### Làm ngay (150 phút)\n\nThiết kế và dựng bằng Terraform (hoặc trình bày kế hoạch `plan`) cho ba tài khoản, có luật cấm tắt nhật ký.\n\n**Đạt khi:** Thử tắt nhật ký từ tài khoản con bị từ chối.\n\n### Tự kiểm tra\n\n1. Người mới vào công ty nhận quyền thế nào?\n2. Người nghỉ việc thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-0-2-cai-dat",
+    "ten": "0.2 — Dựng lab: AWS Organization có ngân sách, tài khoản miễn phí Azure và GCP, công cụ vẽ sơ đồ và tính giá",
+    "nguon": "Cloud Architecture · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-14-2-landing-zone",
+    "ten": "14.2 — Dựng landing zone và mạng bằng Terraform",
+    "nguon": "Cloud Architecture · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-10-3-chinh-sach-ma",
+    "ten": "10.3 — Quản trị bằng code ở tầm tổ chức",
+    "nguon": "Cloud Architecture · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 150,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được nền nhiều tài khoản có luật chặn."
+  }
+ },
+ "Hạ tầng bằng code và vận hành › Terraform cho hạ tầng cloud": {
+  "body": "**Vì sao cần:** Không có code thì không ai biết hệ thống đang thế nào, kể cả bạn.\n\n### Ý chính\n\n- `plan` đọc kỹ trước `apply`\n- State để xa, có khoá\n- Module cho phần lặp\n\n### Lỗi hay gặp\n\n- Sửa tay trên bảng điều khiển rồi quên\n\n### Làm ngay (75 phút)\n\nLàm lab chương 11: dựng VPC và ứng dụng bằng Terraform, sửa tay một thứ rồi phát hiện lệch.\n\n**Đạt khi:** `plan` chỉ ra đúng chỗ lệch, xoá dựng lại ra hệ thống giống hệt.\n\n### Tự kiểm tra\n\n1. State chứa bí mật không?\n2. Đổi tên tài nguyên thì sao?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-11-2-terraform",
+    "ten": "11.2 — Terraform cơ bản trên AWS: init, plan, apply, destroy",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-11-3-bien-module",
+    "ten": "11.3 — Biến, output và module",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-11-4-state",
+    "ten": "11.4 — State: backend S3, khoá và lệch cấu hình",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-11-5-lab-11",
+    "ten": "11.5 — Lab chương 11 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-1-5-lab",
+    "ten": "1.6 — 🧪 Lab 1: mỗi thứ một chủ + 🛠 Mốc dự án 1",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 75,
+   "batBuoc": true,
+   "lamDuoc": "Quản lý hạ tầng cloud bằng code."
+  }
+ },
+ "Hạ tầng bằng code và vận hành › Đường ống triển khai": {
+  "body": "**Vì sao cần:** Kiến trúc tốt là kiến trúc thay đổi được mỗi ngày.\n\n### Ý chính\n\n- Kế hoạch hạ tầng trên PR\n- Triển khai cuốn chiếu hoặc xanh lam\n- Quay lui một lệnh\n\n### Lỗi hay gặp\n\n- Cho CI quyền quản trị\n\n### Làm ngay (60 phút)\n\nLàm lab chương 12: đẩy ảnh, triển khai ECS, `plan` trên PR.\n\n**Đạt khi:** Bản hỏng không nhận tải thật và tự quay lui.\n\n### Tự kiểm tra\n\n1. Kiểm sức khoẻ của bạn bắt được lỗi nào?\n2. Ai duyệt thay đổi hạ tầng?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-12-1-pipeline",
+    "ten": "12.1 — Đường ống: build, test, đẩy lên ECR",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-12-2-deploy-ecs",
+    "ten": "12.2 — Deploy lên ECS: cuốn chiếu và blue/green",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-12-3-terraform-ci",
+    "ten": "12.3 — Terraform trong CI: plan trên PR, apply có duyệt",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-12-4-lab-12",
+    "ten": "12.4 — Lab chương 12 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/github-actions",
+    "ten": "github-actions",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có đường ống triển khai an toàn lên cloud."
+  }
+ },
+ "Hạ tầng bằng code và vận hành › Quan sát và cảnh báo": {
+  "body": "**Vì sao cần:** Không đo thì lời hứa về độ sẵn sàng chỉ là lời hứa.\n\n### Ý chính\n\n- Log, chỉ số, truy vết\n- Cảnh báo theo điều người dùng thấy\n- Chi phí log cũng là chi phí\n\n### Lỗi hay gặp\n\n- 40 cảnh báo CPU\n\n### Làm ngay (50 phút)\n\nLàm lab chương 10: bảng theo dõi, ba cảnh báo có ích, truy vết một request chậm.\n\n**Đạt khi:** Gây lỗi cố ý, cảnh báo tới trong dưới 5 phút.\n\n### Tự kiểm tra\n\n1. Cảnh báo nào nên xoá?\n2. Giữ log bao lâu?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-10-1-logs",
+    "ten": "10.1 — CloudWatch Logs và Logs Insights",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-10-2-metrics",
+    "ten": "10.2 — Chỉ số, chỉ số tự định nghĩa và dashboard",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-10-3-alarms",
+    "ten": "10.3 — Cảnh báo đáng có, gửi qua SNS",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-10-5-lab-10",
+    "ten": "10.5 — Lab chương 10 + câu hỏi phỏng vấn",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-1-loi-hua-danh-thuc",
+    "ten": "9.1 — Một cảnh báo là lời hứa sẽ đánh thức ai đó",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Biết hệ thống hỏng trước khi người dùng gọi."
+  }
+ },
+ "Hạ tầng bằng code và vận hành › Diễn tập khôi phục thảm hoạ": {
+  "body": "**Vì sao cần:** Kế hoạch chưa diễn tập là giấy.\n\n### Ý chính\n\n- Sao lưu, chờ sẵn tối thiểu, chờ nóng\n- Đo thời gian và dữ liệu mất thật\n- Người, không chỉ máy\n\n### Lỗi hay gặp\n\n- Sao lưu cùng vùng, cùng tài khoản\n\n### Làm ngay (120 phút)\n\nTheo bài diễn tập của khoá Kiến trúc cloud: xoá tầng dữ liệu trong môi trường tập, khôi phục, bấm giờ.\n\n**Đạt khi:** Có số đo so với mục tiêu và ba việc sửa sau diễn tập.\n\n### Tự kiểm tra\n\n1. Bước nào chờ một người cụ thể?\n2. Lần tới diễn tập khi nào?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-14-4-dr-chi-phi",
+    "ten": "14.4 — Diễn tập DR và báo cáo chi phí: chứng minh RTO và chi phí mỗi buổi lab",
+    "nguon": "Cloud Architecture · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-6-2-van-hanh-rds",
+    "ten": "6.2 — Sao lưu, Multi-AZ và bản đọc",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-16-3-chiu-loi",
+    "ten": "16.3 — Thiết kế kiến trúc chịu lỗi",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 16",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Chứng minh được thời gian khôi phục bằng số."
+  }
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Đọc và cắt hoá đơn": {
+  "body": "**Vì sao cần:** Kiến trúc sư không nói được tiền thì đề xuất không qua cửa.\n\n### Ý chính\n\n- Gắn thẻ mọi thứ\n- Ba khoản lớn nhất trước\n- Tiền truyền dữ liệu hay bị quên\n\n### Lỗi hay gặp\n\n- Mua cam kết ba năm khi chưa ổn định\n\n### Làm ngay (45 phút)\n\nƯớc tính chi phí hệ thống LabFlow bằng công cụ tính giá, rồi giảm 30% mà không giảm độ sẵn sàng.\n\n**Đạt khi:** Bảng trước, sau, đánh đổi và ngày xem giá.\n\n### Tự kiểm tra\n\n1. Khoản nào tăng theo người dùng?\n2. Tắt ban đêm được không?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-13-1-hoa-don",
+    "ten": "13.1 — Hiểu hoá đơn: Cost Explorer và tag",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-13-2-toi-uu",
+    "ten": "13.2 — Cẩm nang tối ưu chi phí",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-14-1-kien-truc",
+    "ten": "14.1 — Kiến trúc và ước tính chi phí",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-4-5-gia",
+    "ten": "4.5 — Giá máy: on-demand, Spot, Savings Plans, Graviton",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Giải thích và giảm được chi phí một hệ thống."
+  }
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Di chuyển lên cloud": {
+  "body": "**Vì sao cần:** Phần lớn việc thật là đưa hệ thống cũ lên, không phải xây mới.\n\n### Ý chính\n\n- Bảy cách: từ bỏ tới viết lại\n- Vẽ phụ thuộc trước\n- Dữ liệu di chuyển cuối và khó nhất\n\n### Lỗi hay gặp\n\n- Bê nguyên lên rồi trả tiền gấp đôi\n\n### Làm ngay (50 phút)\n\nLập kế hoạch ba đợt cho một công ty có 6 ứng dụng, ghi lý do chọn cách cho từng cái.\n\n**Đạt khi:** Mỗi đợt có điều kiện quay lui.\n\n### Tự kiểm tra\n\n1. Ứng dụng nào nên bỏ?\n2. Hai bên chạy song song bao lâu?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-12-1-bay-r",
+    "ten": "12.1 — Bảy chữ R: bỏ, giữ, chuyển nguyên, dời, đổi nền, mua mới, viết lại",
+    "nguon": "Cloud Architecture · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-12-2-kham-pha-tco",
+    "ten": "12.2 — Khảo sát, vẽ phụ thuộc và lập bài toán tổng chi phí sở hữu",
+    "nguon": "Cloud Architecture · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-12-3-song-di-chuyen",
+    "ten": "12.3 — Chia đợt di chuyển, đưa workload đầu tiên lên, và chuyển hẳn",
+    "nguon": "Cloud Architecture · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-12-4-di-chuyen-du-lieu",
+    "ten": "12.4 — Di chuyển CSDL: DMS, logical replication và downtime tối thiểu",
+    "nguon": "Cloud Architecture · Chương 12",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Lập được kế hoạch di chuyển theo đợt."
+  }
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Ôn thi có đề thử": {
+  "body": "**Vì sao cần:** Chứng chỉ giúp qua vòng hồ sơ. Đề thử cho biết đã sẵn sàng chưa.\n\n### Ý chính\n\n- Học theo domain\n- Ghi lý do loại từng đáp án\n- Chỉ đi thi khi đề thử ổn định\n\n### Lỗi hay gặp\n\n- Học thuộc đề rò rỉ\n\n### Làm ngay (180 phút)\n\nLàm đề thử trong khoá AWS, bấm giờ, phân loại câu sai theo domain, học lại hai domain yếu nhất.\n\n**Đạt khi:** Hai đề thử liên tiếp trên 80%.\n\n### Tự kiểm tra\n\n1. Câu sai do không biết hay do đọc vội?\n2. Lệ phí và lịch thi hiện tại là bao nhiêu?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-16-1-ban-do",
+    "ten": "16.1 — Bản đồ đề: bốn domain thiết kế",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-16-6-de-thu",
+    "ten": "16.6 — Đề thử đầy đủ và học gì tiếp",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-15-4-de-thu",
+    "ten": "15.4 — Đề thử và mẹo loại đáp án",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 15",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-13-1-saa",
+    "ten": "13.1 — AWS Certified Solutions Architect – Associate (SAA-C03): phạm vi và cách ôn",
+    "nguon": "Cloud Architecture · Chương 13",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 180,
+   "batBuoc": false,
+   "lamDuoc": "Biết mình sẵn sàng thi hay chưa bằng điểm đề thử."
+  }
+ },
+ "Chi phí, Đa cloud & Chứng chỉ › Phỏng vấn kiến trúc cloud": {
+  "body": "**Vì sao cần:** Người hỏi xem bạn đánh đổi thế nào khi thiếu thông tin.\n\n### Ý chính\n\n- Hỏi trước, vẽ sau\n- Nói phương án đã loại\n- Kết bằng chi phí và rủi ro\n\n### Lỗi hay gặp\n\n- Nhét mọi dịch vụ vào một sơ đồ\n\n### Làm ngay (45 phút)\n\nTrình bày 30 phút thiết kế hệ thống đặt vé cho 50.000 người cùng lúc, có người phản biện.\n\n**Đạt khi:** Người nghe nhắc lại được hai đánh đổi chính của bạn.\n\n### Tự kiểm tra\n\n1. Phần nào bạn cắt nếu ngân sách giảm nửa?\n2. Bạn đo thành công bằng gì?",
+  "lessons": [
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-13-4-phong-van",
+    "ten": "13.4 — Vòng phỏng vấn kiến trúc cloud: thiết kế trên bảng, chi phí và đánh đổi",
+    "nguon": "Cloud Architecture · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-architecture/learn?lessonSlug=cloudarch-14-5-bao-ve",
+    "ten": "14.5 — Tài liệu kiến trúc, ADR và bảo vệ thiết kế",
+    "nguon": "Cloud Architecture · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-9-5-lab",
+    "ten": "9.5 — 🧪 Lab 9: Kiểm toán Đặt vé Chống Double-Booking (StagePass) & 🛠 Mốc dự án 9",
+    "nguon": "System Design in Practice · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Bảo vệ được một thiết kế cloud trước người phản biện."
+  }
+ },
  "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
   "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **0.2 — Lab 0: kiểm kê server dựng tay + Mốc dự án 0**: Viết bảng kiểm kê hạ tầng dựng tay, cho máy soát và đối chiếu với server, đọc plan Terraform thật, rồi làm Mốc 0 cho đề tài dự án của bạn.\n- **2.6 — Lab 2: cấu hình Terraform đầu tiên qua bốn pull request + Mốc dự án 2**: Sửa một cấu hình apply xanh mà sai: gộp bằng for_each không xoá gì, dựng chốt chặn có kiểm ngược, đọc plan đã lưu, rồi viết cấu hình đầu tiên cho đề tài của bạn.\n- **Code Lab: Linux & Bash**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: Networking for Developers — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
   "lessons": [
@@ -807,6 +1553,29 @@
     "Dự án tổng hợp › Dự án: thiết kế và dựng một hệ thống trên cloud có ngân sách"
    ],
    "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
+ },
+ "Hạ tầng bằng code và vận hành › Kiểm tra chặng: IaC & vận hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.6 — Kiểm tra Chương 11 (Cloud Fundamentals (AWS))\n- 10.6 — Kiểm tra Chương 10 (Cloud Fundamentals (AWS))\n\n### Tự trả lời\n\n1. State chứa bí mật không?\n2. Kiểm sức khoẻ của bạn bắt được lỗi nào?\n3. Cảnh báo nào nên xoá?\n4. Bước nào chờ một người cụ thể?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-11-6-quiz",
+    "ten": "11.6 — Kiểm tra Chương 11",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-10-6-quiz",
+    "ten": "10.6 — Kiểm tra Chương 10",
+    "nguon": "Cloud Fundamentals (AWS) · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng IaC & vận hành đã nắm, phần nào cần học lại."
   }
  }
 }

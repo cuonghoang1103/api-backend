@@ -25,19 +25,23 @@ export const TOAN_CANH: Record<string, { nhom: NhomLoTrinhId; truoc: string[] }>
   // Nền tảng — ai cũng cần, học trước khi chọn nghề
   'sinh-vien-se': { nhom: 'nen-tang', truoc: [] },
   'tu-duy-giai-quyet-van-de': { nhom: 'nen-tang', truoc: [] },
+  'lap-trinh-co-ban': { nhom: 'nen-tang', truoc: [] },
   git: { nhom: 'nen-tang', truoc: [] },
-  dsa: { nhom: 'nen-tang', truoc: ['tu-duy-giai-quyet-van-de'] },
+  'linux-co-ban': { nhom: 'nen-tang', truoc: [] },
+  'mang-may-tinh': { nhom: 'nen-tang', truoc: ['linux-co-ban'] },
+  'go-loi-co-phuong-phap': { nhom: 'nen-tang', truoc: ['lap-trinh-co-ban', 'git'] },
+  dsa: { nhom: 'nen-tang', truoc: ['lap-trinh-co-ban', 'tu-duy-giai-quyet-van-de'] },
   sql: { nhom: 'nen-tang', truoc: ['tu-duy-giai-quyet-van-de'] },
   // Nghề
   frontend: { nhom: 'nghe', truoc: ['tu-duy-giai-quyet-van-de', 'git'] },
   backend: { nhom: 'nghe', truoc: ['git', 'sql'] },
   fullstack: { nhom: 'nghe', truoc: ['frontend', 'backend'] },
-  devops: { nhom: 'nghe', truoc: ['git', 'backend'] },
+  devops: { nhom: 'nghe', truoc: ['linux-co-ban', 'mang-may-tinh', 'backend'] },
   qa: { nhom: 'nghe', truoc: ['tu-duy-giai-quyet-van-de', 'git'] },
   'ai-engineer': { nhom: 'nghe', truoc: ['python', 'backend'] },
   'cloud-architect': { nhom: 'nghe', truoc: ['devops', 'system-design'] },
   'software-architect': { nhom: 'nghe', truoc: ['backend', 'system-design'] },
-  'cyber-security': { nhom: 'nghe', truoc: ['git', 'backend'] },
+  'cyber-security': { nhom: 'nghe', truoc: ['linux-co-ban', 'mang-may-tinh', 'lap-trinh-co-ban'] },
   'data-analyst': { nhom: 'nghe', truoc: ['sql'] },
   'data-scientist': { nhom: 'nghe', truoc: ['python', 'data-analyst'] },
   'data-engineer': { nhom: 'nghe', truoc: ['python', 'sql'] },
@@ -46,13 +50,13 @@ export const TOAN_CANH: Record<string, { nhom: NhomLoTrinhId; truoc: string[] }>
   'game-dev': { nhom: 'nghe', truoc: ['dsa', 'git'] },
   blockchain: { nhom: 'nghe', truoc: ['backend'] },
   // Kỹ năng / công nghệ
-  'nguoi-kiem-soat-ai': { nhom: 'ky-nang', truoc: ['tu-duy-giai-quyet-van-de', 'git'] },
+  'nguoi-kiem-soat-ai': { nhom: 'ky-nang', truoc: ['tu-duy-giai-quyet-van-de', 'go-loi-co-phuong-phap'] },
   typescript: { nhom: 'ky-nang', truoc: ['git'] },
   react: { nhom: 'ky-nang', truoc: ['typescript'] },
   nodejs: { nhom: 'ky-nang', truoc: ['typescript', 'sql'] },
-  java: { nhom: 'ky-nang', truoc: ['tu-duy-giai-quyet-van-de'] },
-  python: { nhom: 'ky-nang', truoc: ['tu-duy-giai-quyet-van-de'] },
-  docker: { nhom: 'ky-nang', truoc: ['git'] },
+  java: { nhom: 'ky-nang', truoc: ['lap-trinh-co-ban'] },
+  python: { nhom: 'ky-nang', truoc: ['lap-trinh-co-ban'] },
+  docker: { nhom: 'ky-nang', truoc: ['git', 'linux-co-ban'] },
   kubernetes: { nhom: 'ky-nang', truoc: ['docker'] },
   mongodb: { nhom: 'ky-nang', truoc: ['sql'] },
   'system-design': { nhom: 'ky-nang', truoc: ['backend'] },
@@ -61,7 +65,7 @@ export const TOAN_CANH: Record<string, { nhom: NhomLoTrinhId; truoc: string[] }>
   openclaw: { nhom: 'ky-nang', truoc: ['claude-code'] },
   go: { nhom: 'ky-nang', truoc: ['git'] },
   rust: { nhom: 'ky-nang', truoc: ['git'] },
-  cpp: { nhom: 'ky-nang', truoc: ['tu-duy-giai-quyet-van-de'] },
+  cpp: { nhom: 'ky-nang', truoc: ['lap-trinh-co-ban'] },
   // Đi làm
   'ky-nang-di-lam': { nhom: 'di-lam', truoc: ['sinh-vien-se'] },
   leetcode: { nhom: 'di-lam', truoc: ['dsa'] },
@@ -144,7 +148,8 @@ export function soDoCacBuoc(buoc: readonly BuocVao[], tep: SoDoTep): Map<number,
       canTruoc,
       lamDuoc: sd.lamDuoc?.trim() || null,
     });
-    if (b.kind === 'primary' && !b.nhomChon) chinhTruoc = b.id;
+    // bước tuỳ chọn không chặn bước sau (Cyber Security có hơn 200 bước tuỳ chọn)
+    if (b.kind === 'primary' && sd.batBuoc !== false && !b.nhomChon) chinhTruoc = b.id;
   });
   return ra;
 }

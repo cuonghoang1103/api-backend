@@ -2489,6 +2489,16 @@ export const THUC_HANH: Record<string, Record<string, SeedNode[]>> = {
     "icon": "Trophy",
     "description": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
    }
+  ],
+  "Phần nối giữa hai đầu": [
+   {
+    "title": "Kiểm tra chặng: Phần nối hai đầu",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Phần nối hai đầu đã nắm, phần nào cần học lại."
+   }
   ]
  },
  "ai-engineer": {
@@ -7743,6 +7753,16 @@ export const THUC_HANH: Record<string, Record<string, SeedNode[]>> = {
     "icon": "Trophy",
     "description": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
    }
+  ],
+  "Hạ tầng bằng code và vận hành": [
+   {
+    "title": "Kiểm tra chặng: IaC & vận hành",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng IaC & vận hành đã nắm, phần nào cần học lại."
+   }
   ]
  },
  "phong-van-java-backend": {
@@ -7981,6 +8001,58 @@ export const THUC_HANH: Record<string, Record<string, SeedNode[]>> = {
    }
   ]
  },
+ "go-loi-co-phuong-phap": {
+  "1 · Phương pháp": [
+   {
+    "title": "Kiểm tra chặng: Phương pháp gỡ lỗi",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Phương pháp gỡ lỗi đã nắm, phần nào cần học lại."
+   }
+  ],
+  "2 · Trình gỡ lỗi": [
+   {
+    "title": "Kiểm tra chặng: Trình gỡ lỗi",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Trình gỡ lỗi đã nắm, phần nào cần học lại."
+   }
+  ],
+  "3 · Web, API, cơ sở dữ liệu": [
+   {
+    "title": "Kiểm tra chặng: Web, API & dữ liệu",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Web, API & dữ liệu đã nắm, phần nào cần học lại."
+   }
+  ],
+  "4 · Lỗi khó và lỗi quay lại": [
+   {
+    "title": "Kiểm tra chặng: Lỗi khó",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Lỗi khó đã nắm, phần nào cần học lại."
+   }
+  ],
+  "5 · Khi đang chạy thật": [
+   {
+    "title": "Kiểm tra chặng: Sự cố production",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Sự cố production đã nắm, phần nào cần học lại."
+   }
+  ]
+ },
  "kinh-doanh-phap-ly": {
   "1 · Tiền của bản thân": [
    {
@@ -8092,6 +8164,162 @@ export const THUC_HANH: Record<string, Record<string, SeedNode[]>> = {
     "side": "right",
     "icon": "Check",
     "description": "Biết chắc phần nào của chặng Tìm việc & phỏng vấn đã nắm, phần nào cần học lại."
+   }
+  ]
+ },
+ "lap-trinh-co-ban": {
+  "1 · Chương trình đầu tiên": [
+   {
+    "title": "Kiểm tra chặng: Chương trình đầu tiên",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Chương trình đầu tiên đã nắm, phần nào cần học lại."
+   }
+  ],
+  "2 · Điều khiển luồng": [
+   {
+    "title": "Kiểm tra chặng: Điều khiển luồng",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Điều khiển luồng đã nắm, phần nào cần học lại."
+   }
+  ],
+  "3 · Hàm và cách tổ chức": [
+   {
+    "title": "Kiểm tra chặng: Hàm & tổ chức",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Hàm & tổ chức đã nắm, phần nào cần học lại."
+   }
+  ],
+  "4 · Dữ liệu và bộ nhớ": [
+   {
+    "title": "Kiểm tra chặng: Dữ liệu & bộ nhớ",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Dữ liệu & bộ nhớ đã nắm, phần nào cần học lại."
+   }
+  ],
+  "5 · Tệp, thư viện, dự án thật": [
+   {
+    "title": "Kiểm tra chặng: Tệp & dự án đầu tay",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Tệp & dự án đầu tay đã nắm, phần nào cần học lại."
+   }
+  ]
+ },
+ "linux-co-ban": {
+  "1 · Dấu nhắc và hệ thống tệp": [
+   {
+    "title": "Kiểm tra chặng: Dấu nhắc & tệp",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Dấu nhắc & tệp đã nắm, phần nào cần học lại."
+   }
+  ],
+  "2 · Ống dẫn và xử lý văn bản": [
+   {
+    "title": "Kiểm tra chặng: Ống dẫn & văn bản",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Ống dẫn & văn bản đã nắm, phần nào cần học lại."
+   }
+  ],
+  "3 · Quyền, người dùng, tiến trình": [
+   {
+    "title": "Kiểm tra chặng: Quyền & tiến trình",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Quyền & tiến trình đã nắm, phần nào cần học lại."
+   }
+  ],
+  "4 · Viết script Bash": [
+   {
+    "title": "Kiểm tra chặng: Script Bash",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Script Bash đã nắm, phần nào cần học lại."
+   }
+  ],
+  "5 · Mạng, dịch vụ, vận hành": [
+   {
+    "title": "Kiểm tra chặng: Dịch vụ & vận hành",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Dịch vụ & vận hành đã nắm, phần nào cần học lại."
+   }
+  ]
+ },
+ "mang-may-tinh": {
+  "1 · Bức tranh toàn cảnh": [
+   {
+    "title": "Kiểm tra chặng: Bức tranh chung",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Bức tranh chung đã nắm, phần nào cần học lại."
+   }
+  ],
+  "2 · Địa chỉ, định tuyến, DNS": [
+   {
+    "title": "Kiểm tra chặng: Địa chỉ & DNS",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Địa chỉ & DNS đã nắm, phần nào cần học lại."
+   }
+  ],
+  "3 · TCP, UDP và TLS": [
+   {
+    "title": "Kiểm tra chặng: Vận chuyển & TLS",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Vận chuyển & TLS đã nắm, phần nào cần học lại."
+   }
+  ],
+  "4 · HTTP, cache, cân bằng tải": [
+   {
+    "title": "Kiểm tra chặng: HTTP & cân bằng tải",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng HTTP & cân bằng tải đã nắm, phần nào cần học lại."
+   }
+  ],
+  "5 · Chẩn đoán và phỏng vấn": [
+   {
+    "title": "Kiểm tra chặng: Chẩn đoán mạng",
+    "subtitle": "Check yourself",
+    "kind": "primary",
+    "side": "right",
+    "icon": "Check",
+    "description": "Biết chắc phần nào của chặng Chẩn đoán mạng đã nắm, phần nào cần học lại."
    }
   ]
  },

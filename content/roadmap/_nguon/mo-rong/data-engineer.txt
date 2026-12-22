@@ -1,0 +1,216 @@
+@slug data-engineer
+# Nền tảng | Nền tảng
+## Python cho công việc dữ liệu | Python for data work | thuc-hanh | 60
+vi: Phần lớn mã nối các hệ dữ liệu viết bằng Python.
+y: Đọc theo luồng, không nạp hết ;; Hàm thuần để test được ;; Kiểu và lỗi rõ ràng
+loi: `read()` cả tệp 5 GB
+lam: Viết chương trình đọc CSV 1 triệu dòng, lọc dòng hỏng ra tệp riêng, ghi kết quả, dùng bộ nhớ ổn định.
+dat: Bộ nhớ không tăng theo kích thước tệp, số dòng vào bằng tốt cộng hỏng.
+hoi: Generator giúp gì? ;; Dòng hỏng nên bỏ hay dừng?
+hoc: dsi201-data-science:2.1 cl:python
+nguon: *Python: csv => https://docs.python.org/3/library/csv.html
+duoc: Viết được bước xử lý tệp lớn bền.
+## Gọi API nguồn cho đúng | Pull from source APIs | thuc-hanh | 50
+vi: Nguồn dữ liệu hay phân trang, giới hạn tốc độ và lỗi giữa chừng.
+y: Phân trang bằng con trỏ ;; Chờ tăng dần khi bị giới hạn ;; Lưu bản thô trước khi biến đổi
+loi: Mất trang cuối ;; Thử lại liên tục không nghỉ
+lam: Kéo dữ liệu từ một API công khai có phân trang, dừng giữa chừng rồi chạy tiếp từ chỗ dở.
+dat: Không thiếu, không trùng bản ghi sau khi chạy tiếp.
+hoi: Lưu vị trí ở đâu? ;; Vì sao giữ bản thô?
+hoc: dsi201-data-science:2.2 api:3.1
+nguon: *GitHub REST: pagination => https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api
+duoc: Kéo dữ liệu từ API không thiếu không trùng.
+## Thiết kế cơ sở dữ liệu nguồn | Source database design | hoc | 45
+vi: Không hiểu bảng nguồn thì kho dữ liệu sẽ sai một cách tự tin.
+y: Khoá, chuẩn hoá, ràng buộc ;; Cột thời gian cập nhật là vàng ;; Xoá mềm hay xoá thật
+loi: Tin cột `updated_at` mà không kiểm
+lam: Vẽ lược đồ một ứng dụng 8 bảng, ghi cột nào dùng để nạp tăng dần và rủi ro.
+dat: Mỗi bảng có cách phát hiện thêm, sửa, xoá.
+hoi: Bảng không có thời gian cập nhật thì làm sao? ;; Xoá thật thì phát hiện bằng gì?
+hoc: pg:3.1 pg:3.2 tbi301c-technology-for-bi-analysts:1.2
+nguon: *PostgreSQL: Constraints => https://www.postgresql.org/docs/current/ddl-constraints.html
+duoc: Đánh giá được bảng nguồn trước khi nạp.
+## Linux, Docker và Git đủ dùng | Ops basics for data | thuc-hanh | 45
+vi: Đường ống chạy trên máy chủ, không chạy trên máy bạn.
+y: Đóng gói bằng Docker ;; Bí mật qua biến môi trường ;; Script chạy lại được
+loi: Ghi mật khẩu vào notebook
+lam: Đóng gói chương trình CSV vào ảnh Docker, chạy với tệp gắn từ ngoài, bí mật truyền qua biến.
+dat: Máy khác chạy ra cùng kết quả bằng một lệnh.
+hoi: Tệp kết quả nằm đâu khi container xoá? ;; Phiên bản thư viện khoá ở đâu?
+hoc: doc:4.1 doc:7.1 lnx:6.1 git:1.3
+nguon: *Docker: Build best practices => https://docs.docker.com/build/building/best-practices/
+duoc: Đóng gói được một bước dữ liệu.
+# Mô hình hoá & Kho dữ liệu | Mô hình & kho dữ liệu
+## Chọn mức chi tiết của bảng sự kiện | Declare the grain | hoc | 40
+vi: Chọn sai mức chi tiết thì mọi phép cộng sau đó sai.
+y: Một dòng là một cái gì, viết thành câu ;; Không trộn hai mức ;; Số cộng được và không cộng được
+loi: Để đơn hàng và dòng hàng chung một bảng
+lam: Viết câu mức chi tiết cho ba bảng: bán hàng, tồn kho, lượt truy cập. Chỉ ra số nào cộng qua ngày được.
+dat: Ba câu rõ, chỉ đúng tồn kho không cộng qua ngày.
+hoi: Tỉ lệ có cộng được không? ;; Đổi mức sau khi đã nạp thì sao?
+hoc: tbi301c-technology-for-bi-analysts:2.1 tbi301c-technology-for-bi-analysts:2.2
+nguon: *Kimball: Grain => https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/
+duoc: Tuyên bố đúng mức chi tiết cho bảng sự kiện.
+## Chiều thay đổi theo thời gian | Slowly changing dimensions | thuc-hanh | 50
+vi: Khách đổi thành phố thì doanh thu tháng trước thuộc thành phố nào?
+y: Loại 1 ghi đè, loại 2 giữ lịch sử ;; Khoá thay thế, ngày hiệu lực ;; Chọn theo câu hỏi kinh doanh
+loi: Giữ lịch sử mọi cột
+lam: Viết SQL nạp chiều khách hàng loại 2. Đổi thành phố của một khách hai lần rồi hỏi doanh thu theo từng thời điểm.
+dat: Tổng doanh thu không đổi dù hỏi theo cách nào.
+hoi: Nạp lại cùng tệp thì có thêm dòng không? ;; Cột nào không đáng giữ lịch sử?
+hoc: tbi301c-technology-for-bi-analysts:2.3 cl:sql
+nguon: *dbt: Snapshots => https://docs.getdbt.com/docs/build/snapshots
+duoc: Giữ được lịch sử của một chiều.
+## Kimball, Inmon, Data Vault | Modeling approaches | hoc | 30 | tuychon
+vi: Biết để đọc được hệ thống có sẵn, không phải để tranh luận.
+y: Kimball bắt đầu từ câu hỏi ;; Inmon bắt đầu từ mô hình chung ;; Data Vault cho nguồn hay đổi
+loi: Chọn cách phức tạp nhất cho nhóm ba người
+lam: Với một công ty 5 nguồn và 3 người dữ liệu, chọn một cách và viết 5 câu lý do.
+dat: Nêu được điều kiện khiến bạn đổi ý.
+hoi: Cách nào ra báo cáo đầu tiên nhanh nhất? ;; Trả giá ở đâu?
+hoc: tbi301c-technology-for-bi-analysts:2.4
+nguon: *Kimball techniques => https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/
+duoc: Đọc và chọn được cách mô hình hoá.
+## Hàm cửa sổ cho phân tích | Window functions | thuc-hanh | 50
+vi: Xếp hạng, cộng dồn, so với kỳ trước: việc hằng ngày của người làm dữ liệu.
+y: `PARTITION BY`, `ORDER BY`, khung ;; `ROW_NUMBER` để bỏ trùng ;; `LAG` để so kỳ trước
+loi: Quên khung mặc định khi có giá trị bằng nhau
+lam: Viết ba truy vấn: bỏ bản ghi trùng giữ bản mới nhất, doanh thu cộng dồn, tăng trưởng so tháng trước.
+dat: Khớp với tính tay trên 12 dòng.
+hoi: `RANK` khác `DENSE_RANK` thế nào? ;; Tháng không có đơn thì sao?
+hoc: pg:8.1 tbi301c-technology-for-bi-analysts:4.3 cl:postgresql-practice
+nguon: *PostgreSQL: Window Functions => https://www.postgresql.org/docs/current/tutorial-window.html
+duoc: Viết được truy vấn phân tích theo thời gian.
+## Dự án: kho dữ liệu nhỏ cho cửa hàng | Project: a small warehouse | du-an | 180
+vi: Ghép nguồn, mô hình sao và báo cáo thành thứ người khác dùng được.
+y: Ba lớp: thô, sạch, phục vụ ;; Một bảng sự kiện, bốn chiều ;; Năm câu hỏi kinh doanh
+loi: Báo cáo đọc thẳng bảng thô
+lam: Dựng trên PostgreSQL bằng Docker, nạp 100.000 đơn, trả lời năm câu hỏi bằng SQL.
+dat: Tổng doanh thu ở lớp phục vụ khớp nguồn tới từng đồng.
+hoi: Câu hỏi nào khó trả lời, vì mô hình hay vì dữ liệu? ;; Thêm nguồn thứ hai đổi gì?
+hoc: pg:16.1 cl:postgresql-practice
+nguon: *dbt: How we structure projects => https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview
+duoc: Có một kho dữ liệu nhỏ đối soát được.
+# Ingest: Batch, CDC & Streaming | Nạp dữ liệu
+## Nạp tăng dần và chạy lại an toàn | Incremental and idempotent loads | thuc-hanh | 60
+vi: Đường ống nào cũng sẽ hỏng giữa chừng. Câu hỏi là chạy lại có trùng không.
+y: Mốc nước cao ;; `INSERT … ON CONFLICT` hoặc thay cả phân vùng ;; Bản ghi đến muộn cần cửa sổ đọc lùi
+loi: Nối thêm mỗi lần chạy
+lam: Viết bước nạp tăng dần. Chạy ba lần, giết giữa chừng ở lần hai.
+dat: Kết quả ba lần giống hệt nhau.
+hoi: Mốc lưu trước hay sau khi ghi? ;; Đọc lùi bao lâu là đủ?
+hoc: pg:4.1 bg:1.1
+nguon: *PostgreSQL: INSERT … ON CONFLICT => https://www.postgresql.org/docs/current/sql-insert.html
+duoc: Viết bước nạp chạy lại được.
+## Kafka: topic, partition, offset | Kafka core concepts | hoc | 60
+vi: Kafka là nơi sự kiện chảy qua ở phần lớn hệ dữ liệu lớn.
+y: Thứ tự chỉ trong một partition ;; Offset do bên đọc giữ ;; Khoá quyết định partition
+loi: Mong thứ tự trên cả topic
+lam: Chạy Kafka bằng Docker, gửi 1.000 sự kiện có khoá, đọc bằng hai consumer cùng nhóm.
+dat: Chỉ ra sự kiện nào vào partition nào và vì sao.
+hoi: Ba consumer, hai partition thì sao? ;; Đọc lại từ đầu bằng cách nào?
+hoc: kafka:0.1 kafka:0.2 kafka:1.1 kafka:1.2
+nguon: *Apache Kafka: Introduction => https://kafka.apache.org/intro
+duoc: Giải thích và chạy được luồng Kafka cơ bản.
+## Dạng dữ liệu và đổi lược đồ | Serialization and schema evolution | hoc | 45
+vi: Bên gửi thêm một trường không được làm bên nhận chết.
+y: JSON dễ đọc, Avro và Protobuf có lược đồ ;; Thêm trường có mặc định là an toàn ;; Kho lược đồ chung
+loi: Đổi nghĩa của trường cũ
+lam: Viết hai phiên bản lược đồ, kiểm bên đọc cũ đọc được dữ liệu mới và ngược lại.
+dat: Bảng bốn ô tương thích, ô nào hỏng ghi lý do.
+hoi: Đổi tên trường làm thế nào cho an toàn? ;; Ai duyệt thay đổi lược đồ?
+hoc: kafka:0.3 api:11.1
+nguon: *Apache Avro: Specification => https://avro.apache.org/docs/ ;; *Protocol Buffers: Updating => https://protobuf.dev/programming-guides/proto3/#updating
+duoc: Đổi lược đồ không làm gãy bên đọc.
+## Đúng một lần nghĩa là gì | Delivery guarantees | hoc | 40
+vi: Đếm tiền hai lần tệ hơn đếm chậm.
+y: Nhiều nhất, ít nhất, đúng một lần về hiệu quả ;; Ghi có khoá chống trùng ;; Lưu offset cùng kết quả
+loi: Tin cờ "exactly once" cho cả hệ thống
+lam: Viết consumer cộng tiền. Giết nó sau khi ghi nhưng trước khi xác nhận offset, chạy lại.
+dat: Tổng vẫn đúng.
+hoi: Khoá chống trùng lấy ở đâu? ;; Giữ khoá bao lâu?
+hoc: bg:2.1 kafka:1.3
+nguon: *Kafka: Message Delivery Semantics => https://kafka.apache.org/documentation/#semantics
+duoc: Xử lý sự kiện không đếm trùng.
+## Dự án: luồng sự kiện vào kho | Project: events to warehouse | du-an | 180
+vi: Ghép luồng và lô: đúng thứ nhà tuyển dụng hỏi.
+y: Nguồn sinh sự kiện, Kafka, bước nạp, kho ;; Hàng chờ cho sự kiện hỏng ;; Đo độ trễ
+loi: Sự kiện hỏng làm tắc cả luồng
+lam: Dựng luồng đơn hàng tới kho ở chặng trước. Gửi 1% sự kiện hỏng, giết consumer 2 lần.
+dat: Tổng khớp nguồn, sự kiện hỏng nằm ở hàng chờ riêng, biết độ trễ trung vị.
+hoi: Độ trễ này có đáng với câu hỏi kinh doanh không? ;; Theo dõi gì để biết đang tụt lại?
+hoc: kafka:1.5 kafka:0.3 cl:docker
+nguon: *Debezium tutorial => https://debezium.io/documentation/reference/stable/tutorial.html
+duoc: Có luồng sự kiện vào kho chịu được lỗi.
+# Dữ liệu lớn & Lakehouse | Dữ liệu lớn
+## Khi nào cần dữ liệu lớn | Do you need big data? | hoc | 30
+vi: Rất nhiều "dữ liệu lớn" vừa trong một máy. Chọn sai là trả tiền cho phức tạp.
+y: Ước lượng: số dòng nhân byte ;; Một máy với DuckDB làm được nhiều hơn bạn nghĩ ;; Phân tán có giá của nó
+loi: Dựng cụm Spark cho 2 GB
+lam: Ước lượng dữ liệu một năm của ứng dụng bạn. Thử tổng hợp 50 triệu dòng Parquet bằng DuckDB trên máy bạn.
+dat: Có số đo thời gian và một ngưỡng để đổi sang phân tán.
+hoi: Nút thắt là đọc đĩa, CPU hay bộ nhớ? ;; Ai vận hành cụm?
+hoc: bdi302c-big-data:1.1 sysd:0.1
+nguon: *DuckDB: Why DuckDB => https://duckdb.org/why_duckdb
+duoc: Quyết định có cần hệ phân tán không bằng số.
+## Phân vùng và lệch dữ liệu | Partitioning and skew | hoc | 45
+vi: Hai chỗ khiến công việc Spark chạy 3 giờ thay vì 10 phút.
+y: Phân vùng theo cột hay lọc ;; Tệp quá nhỏ làm chậm ;; Một khoá quá nóng làm lệch
+loi: Phân vùng theo mã khách hàng
+lam: Ghi cùng dữ liệu theo ba cách phân vùng, đo một truy vấn lọc theo ngày.
+dat: Bảng ba cách, số tệp đọc và thời gian.
+hoi: Bao nhiêu tệp là quá nhiều? ;; Khoá nóng xử lý sao?
+hoc: bdi302c-big-data:3.1
+nguon: *Spark: Performance Tuning => https://spark.apache.org/docs/latest/sql-performance-tuning.html
+duoc: Chọn được cách phân vùng hợp lý.
+## Dự án: hồ dữ liệu thu nhỏ | Project: a mini lakehouse | du-an | 150
+vi: Hiểu lakehouse nhanh nhất là tự ghi, sửa, quay về phiên bản cũ trên máy mình.
+y: Tệp Parquet trong kho kiểu S3 ;; Định dạng bảng có phiên bản ;; Ba lớp dữ liệu
+loi: Sửa tệp Parquet bằng tay
+lam: Dùng MinIO và Delta Lake hoặc Iceberg: ghi, sửa một dòng, thêm cột, đọc phiên bản hôm qua.
+dat: Truy vấn được cả hai phiên bản và giải thích tệp nào đổi.
+hoi: Xoá một dòng thì đĩa đổi ra sao? ;; Dọn phiên bản cũ rủi ro gì?
+hoc: tbi301c-technology-for-bi-analysts:7.4 aws:2.1
+nguon: *Delta Lake quickstart => https://docs.delta.io/latest/quick-start.html ;; *Apache Iceberg => https://iceberg.apache.org/spark-quickstart/
+duoc: Dùng được bảng có phiên bản trên kho đối tượng.
+# Điều phối, Chất lượng & Vận hành | Điều phối & vận hành
+## Lập lịch bằng DAG | Orchestrate with DAGs | thuc-hanh | 60
+vi: Cron không biết bước trước hỏng. Bộ điều phối thì biết, thử lại và báo.
+y: Mỗi việc nhỏ, chạy lại được ;; Thử lại có giới hạn ;; Chạy bù cho ngày cũ
+loi: Đặt xử lý nặng trong bộ điều phối
+lam: Đưa đường ống của bạn vào Airflow hoặc Dagster trên máy, làm hỏng một bước, chạy bù 7 ngày.
+dat: Chạy bù không trùng dữ liệu, có cảnh báo khi hỏng.
+hoi: Ngày logic khác ngày chạy thế nào? ;; Hai lần chạy chồng nhau thì sao?
+hoc: tbi301c-technology-for-bi-analysts:3.3 lnx:11.2
+nguon: *Apache Airflow: Best Practices => https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html
+duoc: Điều phối được đường ống có thử lại và chạy bù.
+## Kiểm chất lượng tự động | Automated data tests | thuc-hanh | 50
+vi: Báo cáo sai âm thầm làm mất lòng tin lâu hơn báo cáo trễ.
+y: Không rỗng, duy nhất, trong khoảng, khớp khoá ngoài ;; So số dòng với hôm qua ;; Chặn trước khi tới báo cáo
+loi: 200 cảnh báo không ai đọc
+lam: Thêm 8 phép kiểm vào kho của bạn, bơm dữ liệu xấu, xem báo cáo có bị chặn không.
+dat: Mọi dữ liệu xấu cố ý đều bị chặn hoặc cảnh báo.
+hoi: Phép kiểm nào nên dừng, phép nào chỉ cảnh báo? ;; Ai nhận cảnh báo?
+hoc: tbi301c-technology-for-bi-analysts:3.4 dsi201-data-science:3.2
+nguon: *dbt: Data tests => https://docs.getdbt.com/docs/build/data-tests
+duoc: Chặn dữ liệu xấu trước khi tới người đọc.
+## Dữ liệu cá nhân và quyền truy cập | Privacy and access | hoc | 40
+vi: Kho dữ liệu gom mọi thứ nhạy cảm vào một chỗ.
+y: Chỉ gom thứ cần ;; Che hoặc băm cột nhạy cảm ;; Quyền theo vai và nhật ký truy cập
+loi: Chép dữ liệu thật về máy để thử
+lam: Phân loại cột trong kho của bạn, che ba cột nhạy cảm, tạo vai chỉ xem được bản đã che.
+dat: Đăng nhập bằng vai đó không đọc được giá trị gốc.
+hoi: Người dùng xin xoá dữ liệu thì xoá ở đâu? ;; Bản sao lưu thì sao?
+hoc: tbi301c-technology-for-bi-analysts:8.1 tbi301c-technology-for-bi-analysts:8.2
+nguon: *PostgreSQL: Row Security => https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+duoc: Bảo vệ được dữ liệu cá nhân trong kho.
+## Phỏng vấn Data Engineer | Data engineering interviews | hoc | 45
+vi: Vòng hỏi thường gồm SQL, mô hình, một bài thiết kế đường ống và dự án của bạn.
+y: SQL có cửa sổ và bỏ trùng ;; Vẽ đường ống, nói chỗ hỏng ;; Kể dự án bằng số
+loi: Liệt kê công cụ thay vì quyết định
+lam: Trả lời trong 20 phút: "Thiết kế báo cáo doanh thu cập nhật mỗi 5 phút cho 10 triệu đơn một ngày".
+dat: Có ước lượng, sơ đồ, hai chỗ hỏng và cách phục hồi.
+hoi: Người dùng có thật cần 5 phút không? ;; Bản rẻ hơn là gì?
+hoc: sysd:0.1 pv:4.6 trang:/interview=Luyện_phỏng_vấn_với_AI
+nguon: Data Engineering Cookbook => https://github.com/andkret/Cookbook
+duoc: Trình bày được một thiết kế đường ống dữ liệu.

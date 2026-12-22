@@ -92,7 +92,7 @@ def tach(a):
     os.makedirs(a.ra, exist_ok=True)
     tat = sorted(os.path.basename(f)[:-5] for f in glob.glob(ND + '/*.json'))
     ds = a.slug.split(',') if a.slug else [s for s in UU_TIEN if s in tat] + [s for s in tat if s not in UU_TIEN]
-    lo, n, dai, sl = [], 0, 0, len(glob.glob(a.ra + '/*.lo.json'))
+    lo, n, dai, sl = [], 0, 0, max([int(m[0]) for f in glob.glob(a.ra + '/*.json') if (m := re.match(r'\d+', os.path.basename(f)))] or [0])
     dang = {(m['slug'], m['khoa']) for f in glob.glob(a.ra + '/*.lo.json') for m in json.load(open(f))}
     def day():
         nonlocal lo, dai, sl
